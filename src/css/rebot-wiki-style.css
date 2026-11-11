@@ -349,6 +349,54 @@
   border-radius: 16px;
 }
 
+/* 主步骤中的分阶段操作：沿用编号与引导线，使用更小的圆圈和标题。 */
+.rebot-step-flow--substeps {
+  margin: 1.5rem 0 0;
+}
+
+.rebot-step-flow--substeps > .rebot-step-item {
+  padding: 0 0 1.75rem 2.75rem;
+}
+
+.rebot-step-flow--substeps > .rebot-step-item:last-child {
+  padding-bottom: 0;
+}
+
+.rebot-step-flow--substeps > .rebot-step-item > .rebot-step-number {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-width: 1.5px;
+  font-size: 0.72rem;
+}
+
+.rebot-step-flow--substeps > .rebot-step-item:not(:last-child)::after {
+  top: 2.2rem;
+  bottom: 0.45rem;
+  left: 0.89rem;
+}
+
+.rebot-step-flow--substeps > .rebot-step-item > .rebot-step-content > h5 {
+  min-height: 1.85rem;
+  margin: 0 0 0.85rem;
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+/* 窄屏只缩进标题，正文和代码块保留父步骤内的可用宽度。 */
+@media (max-width: 560px) {
+  .rebot-step-flow--substeps > .rebot-step-item {
+    padding-left: 0;
+  }
+
+  .rebot-step-flow--substeps > .rebot-step-item:not(:last-child)::after {
+    display: none;
+  }
+
+  .rebot-step-flow--substeps > .rebot-step-item > .rebot-step-content > h5 {
+    padding-left: 2.45rem;
+  }
+}
+
 /* 步骤状态：只强化层级，不改变简洁的纵向布局 */
 .rebot-step-item--optional > .rebot-step-number {
   border-color: #d97706;
