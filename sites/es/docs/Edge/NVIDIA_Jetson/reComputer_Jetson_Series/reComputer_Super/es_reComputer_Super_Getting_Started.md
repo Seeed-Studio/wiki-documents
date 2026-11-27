@@ -9,10 +9,10 @@ image: https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/sup
 slug: /recomputer_jetson_super_getting_started
 sku: E2025032601,114110314,114110312,114110313,114110311
 last_update:
-  date: 06/19/2025
+  date: 11/27/2026
   author: Yaohui
 createdAt: '2025-03-26'
-updatedAt: '2026-09-28'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/es/recomputer_jetson_super_getting_started/
 ---
 
@@ -375,24 +375,36 @@ Aquí necesitamos descargar la imagen del sistema en nuestro PC con Ubuntu corre
   <tbody>
     <tr>
       <td rowSpan={4}>7.2</td>
-      <td> Orin Nano 4GB</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBbvOytYiQ5TpwiSraaD3npAZpCvsperY8OedbHtL4aoXs?e=qNrb0P">Download</a></td>
-      <td>b3acb95bf1064067029ce8159d48f8a<br />e5633a5ca4d9bb34fa955a39c5f2838ed</td>
+      <td>Orin Nano 4GB (J3010)</td>
+      <td>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAJ2OWc4JSuQZqSDwD2wpS3AfJ6gxAYvPIZebMV_qwSMRE">Download</a><br />
+        <code style={{overflowWrap: 'anywhere'}}>mfi_recomputer-super-orin-nano-4g-j401-7.2.0-39.2.0-2026-11-19.tar.gz</code>
+      </td>
+      <td style={{overflowWrap: 'anywhere'}}>7ca15e6d7a5d56edaf14ba6c89653da8ab5c9609cbc8b0e7122bad32a4906a9d</td>
     </tr>
     <tr>
-      <td>Orin Nano 8GB</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCumgxDQ7-SQ4c-zNL1Lv6fAazr7M2ao0XhSVLQskdbPF4?e=9MeULa">Download</a></td>
-      <td>2b851a7a19105e1e2dd6903881e9e682<br />7b45c85151ce6a2dabda9928b97ae9e7</td>
+      <td>Orin Nano 8GB (J3011)</td>
+      <td>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCgyfuv-RpyRK3mKZFIPHL7AcKf11k-PWbWEbgSXoOpdpw">Download</a><br />
+        <code style={{overflowWrap: 'anywhere'}}>mfi_recomputer-super-orin-nano-8g-j401-7.2.0-39.2.0-2026-11-19.tar.gz</code>
+      </td>
+      <td style={{overflowWrap: 'anywhere'}}>f52939a539a01ca33cd930760d3cec405950df8c70959da3d3623a9a56f1ae77</td>
     </tr>
     <tr>
-      <td>Orin NX 8GB</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAcA60i9AaiS7uPpL0EDCEYAcxlBthGLIC28GjY_DmdG7I?e=1Zklz1">Download</a></td>
-      <td>290ebf050e74dd30a3f17ab690772a21<br />a421abf0e8efcf89ff6c4fc2fe8e1ab7</td>
+      <td>Orin NX 8GB (J4011)</td>
+      <td>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCZU-s3PwuVRa0LXRyQJA16ASqYNUzgf4k7BwvsISfgcUk">Download</a><br />
+        <code style={{overflowWrap: 'anywhere'}}>mfi_recomputer-super-orin-nx-8g-j401-7.2.0-39.2.0-2026-11-19.tar.gz</code>
+      </td>
+      <td style={{overflowWrap: 'anywhere'}}>4c89e708fd7432916b3dc305bb164ba3a35b6d685235aa2e75860b2ce0fa081d</td>
     </tr>
     <tr>
-      <td>Orin NX 16GB</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQB-xhKB8WtjT7NNVuoLnQAGAcW7ZxofeJjIa8Z9-ULwux0?e=8GNboV">Download</a></td>
-      <td>ca333821c991da20db5cf9737e6439dc<br />ecf4d5e295ed33a981d4eea856cb3220</td>
+      <td>Orin NX 16GB (J4012)</td>
+      <td>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAsDMK2qkVTSL_4ASUPHHVOAbVsMniSE0fEKJMvMDVT7aw">Download</a><br />
+        <code style={{overflowWrap: 'anywhere'}}>mfi_recomputer-super-orin-nx-16g-j401-7.2.0-39.2.0-2026-11-19.tar.gz</code>
+      </td>
+      <td style={{overflowWrap: 'anywhere'}}>b8f2b2d096bf96c11f31d0db110a854330db58f0959948b302cc3081a0144c55</td>
     </tr>
     <tr>
       <td rowSpan={4}>6.2</td>
@@ -472,7 +484,7 @@ La siguiente imagen es para Orin Nano 8GB
 cd <path-to-image>
 sudo tar xpf mfi_xxxx.tar.gz
 # For JetPack 6.2 example: sudo tar xpf mfi_recomputer-super-orin-nx-16g-j401-6.2-36.4.3-2026-02-05.tar.gz
-# For JetPack 7.2 example: sudo tar xpf mfi_recomputer-super-orin-nx-16g-7.2.0-39.2.0-2026-06-19.tar.gz
+# For JetPack 7.2 example: sudo tar xpf mfi_recomputer-super-orin-nx-16g-j401-7.2.0-39.2.0-2026-11-19.tar.gz
 ```
 
 **Paso 2:** Ejecuta el siguiente comando para flashear el sistema JetPack en el SSD NVMe:
