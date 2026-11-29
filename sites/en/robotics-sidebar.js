@@ -267,6 +267,7 @@ const sidebars = {
   ReachyMiniSidebar: [
     backToRobotics(),
     { type: 'doc', id: `${K}/ReachyMini/ReachyMini_Getting_Started`, label: 'Getting Started' },
+    { type: 'doc', id: `${K}/ReachyMini/faq/reachymini_troubleshooting`, label: 'FAQ and Self-Check Guide' },
     {
       type: 'category',
       label: 'Development Cases',
