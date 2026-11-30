@@ -107,7 +107,7 @@ O Seeed Studio XIAO RP2040 é compatível com a placa de expansão Seeed Studio 
     <tr>
       <td><strong>Flash</strong></td>
       <td colspan="2">2 MB Flash onboard</td>
-    </tr]
+    </tr>
     <tr>
       <td><strong>Interface</strong></td>
       <td>

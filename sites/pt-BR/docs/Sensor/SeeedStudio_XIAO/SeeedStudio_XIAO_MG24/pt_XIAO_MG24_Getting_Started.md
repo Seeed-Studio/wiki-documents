@@ -73,7 +73,7 @@ import TabItem from '@theme/TabItem';
   <tr>
     <th>Flash</th>
     <td colspan="2">1536KB + 4MB Onboard</td>
-  </tr]
+  </tr>
   <tr>
     <th>LEDs</th>
     <td colspan="2">1x LED de usuário<br/>1x LED de alimentação</td>
