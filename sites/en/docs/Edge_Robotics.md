@@ -224,6 +224,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <h4>Quick Start</h4>
         <a href="/reachymini_platforms_reachy_mini_get_started/">Reachy Mini (Wireless) Quick Start</a>
         <a href="/reachymini_platforms_reachy_mini_lite_get_started/">Reachy Mini Lite Quick Start</a>
+        <a href="/reachymini_self_check/">Reachy Mini FAQ and Self-Check Guide</a>
       </div>
       <div className="mini-track">
         <h4>Development Cases</h4>
