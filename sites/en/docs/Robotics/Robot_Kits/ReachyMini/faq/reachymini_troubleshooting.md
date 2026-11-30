@@ -12,6 +12,8 @@ sku: 100090917,100025004
 last_update:
   date: 11/27/2026
   author: ZhuYuan
+translation:
+  skip: [zh-CN]
 createdAt: '2026-11-23'
 updatedAt: '2026-11-23'
 url: https://wiki.seeedstudio.com/reachymini_self_check/
