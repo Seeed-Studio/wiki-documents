@@ -11,6 +11,7 @@ keywords:
   - GraspNet
   - Hand-eye calibration
 slug: /rebot_arm_b601_rs_python_visual_grasping
+image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/obb.gif
 sku: 100019336
 last_update:
   date: 2026-11-24

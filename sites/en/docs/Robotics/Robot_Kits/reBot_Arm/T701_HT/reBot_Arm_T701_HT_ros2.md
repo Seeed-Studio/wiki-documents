@@ -11,6 +11,7 @@ keywords:
   - RViz2
   - QP IK
 slug: /rebot_t701_ht_ros2
+image: https://raw.githubusercontent.com/Welt-liu/T701_ROS2_SDK/main/assets/docs/rviz_overview.png
 translation:
   skip: [zh-CN]
 last_update:
