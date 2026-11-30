@@ -296,6 +296,7 @@ const sidebars = {
   ReachyMiniSidebar: [
     backToRobotics(),
     { type: 'doc', id: `${K}/ReachyMini/cn_ReachyMini_Getting_Started`, label: '快速入门' },
+    { type: 'doc', id: `${K}/ReachyMini/faq/cn_reachymini_troubleshooting`, label: '常见问题与自我排查流程' },
     {
       type: 'category',
       label: '开发案例集成',
