@@ -8,6 +8,7 @@ keywords:
   - gravity compensation
   - Pinocchio
 slug: /rebot_b601_dm_holoscan_gravity_compensation
+image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png
 sku: 100065783, 100095532
 last_update:
   date: 2026-11-25
