@@ -25,6 +25,18 @@ import { getL4TData } from '@site/src/components/jetson/DownloadLink';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 const RUGGED_PRODUCTS = ['j4012rugged', 'j3011rugged'];
+const J601_PRODUCTS = {
+  j6015robotics: {
+    module: 'AGX Thor T5000',
+    board: 'recomputer-thor-carrier-j6015',
+    recoveryId: '0955:7026',
+  },
+  j6014robotics: {
+    module: 'AGX Thor T4000',
+    board: 'recomputer-thor-carrier-j6014',
+    recoveryId: '0955:7226',
+  },
+};
 
 const normalizeLang = (lang = 'en') => {
   const l = String(lang).toLowerCase();
@@ -799,11 +811,12 @@ export const VerifySHA256 = ({ lang }) => {
   const obj = getL4TData(product, l4t);
   const filename = obj?.filename || 'mfi_xxxx.tar.gz';
   const texts = useLocalizedTexts(lang);
+  const isJ601 = Boolean(J601_PRODUCTS[product]);
   return (
     <>
       <p>{texts.verifySha256Intro}</p>
       <CodeBlock language="bash">
-        {RUGGED_PRODUCTS.includes(product) ? `sha256sum ${filename}` : `sha256sum mfi_xxxx.tar.gz
+        {RUGGED_PRODUCTS.includes(product) || isJ601 ? `sha256sum ${filename}` : `sha256sum mfi_xxxx.tar.gz
 # ${texts.forExample}
 # sha256sum ${filename}`}
       </CodeBlock>
@@ -2148,6 +2161,97 @@ export const RecoveryJ501Robotics = ({ lang }) => {
   );
 };
 
+export const PrepareRequirementsJ601 = ({ lang }) => {
+  const product = useJetsonStore(state => state.product);
+  const texts = useLocalizedTexts(lang);
+  const j601 = J601_PRODUCTS[product];
+  if (!j601) return null;
+
+  return (
+    <div>
+      <ul>
+        <li>J601 carrier board with an NVIDIA Jetson {j601.module} module and suitable cooling</li>
+        <li>NVMe M.2 2280 SSD installed in the Key M slot</li>
+        <li>19–48 V DC power supply connected through XT30</li>
+        <li>{texts.ubuntuHost}: physical Ubuntu 22.04 or 24.04 PC with at least 220 GB of free storage</li>
+        <li>{texts.usbTypeC}</li>
+        <li>HDMI display, keyboard, and mouse for first boot</li>
+      </ul>
+      <p>{texts.hostRecommendationText}</p>
+      <p>For software flashing with Seeed Jetson DevelopTool, follow the <a href="/jetson/recomputer_robotics_j601/getting_started/#flash-jetpack">J601 getting started guide</a> or watch the <a href="https://www.youtube.com/watch?v=O2rlSOdYujE" target="_blank" rel="noopener noreferrer">flashing tutorial</a>.</p>
+      <div className="alert alert--warning" role="alert">
+        Flashing erases data on the target NVMe SSD. Back up important data before starting, and keep power and USB connected until flashing completes.
+      </div>
+    </div>
+  );
+};
+
+export const RecoveryJ601 = ({ lang }) => {
+  const product = useJetsonStore(state => state.product);
+  const texts = useLocalizedTexts(lang);
+  const j601 = J601_PRODUCTS[product];
+  if (!j601) return null;
+
+  return (
+    <div>
+      <p>{texts.recoveryModeNote}</p>
+      <details style={{ marginBottom: '1em' }}>
+        <summary>{texts.stepByStep}</summary>
+        <ol>
+          <li>With the board powered off, connect the host PC to the <strong>USB 3.0 Type-C recovery/flashing port (J4)</strong>. The USB 2.0 Type-C debug port (J3) is a separate connector.</li>
+          <li>Press and hold <strong>RECOVERY</strong>.</li>
+          <li>Connect the 19–48 V DC power supply through XT30.</li>
+          <li>Release <strong>RECOVERY</strong> after two seconds.</li>
+        </ol>
+        <img
+          src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_03.jpg"
+          alt="J601 USB-C flashing port and recovery button connections"
+          width={600}
+          style={{ maxWidth: '100%', height: 'auto' }}
+          loading="lazy"
+        />
+      </details>
+      <p>{texts.afterRecoveryMode}</p>
+      <CodeBlock language="bash">lsusb</CodeBlock>
+      <p>{texts.recoveryModeIds}</p>
+      <p>{j601.module}: <code>{j601.recoveryId} NVIDIA Corp.</code></p>
+      <img
+        src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_02.jpg"
+        alt="Ubuntu host lsusb output while a J601 is in Force Recovery Mode"
+        width={800}
+        style={{ maxWidth: '100%', height: 'auto' }}
+        loading="lazy"
+      />
+      <p>If the expected ID is missing, check the data cable and recovery port, then repeat the recovery sequence before continuing.</p>
+    </div>
+  );
+};
+
+export const ResourcesJ601 = () => {
+  const product = useJetsonStore(state => state.product);
+  if (!J601_PRODUCTS[product]) return null;
+
+  return (
+    <div className="card margin-bottom--lg">
+      <div className="card__header"><h3>reComputer Robotics J601 Resources</h3></div>
+      <div className="card__body">
+        <ul>
+          <li><a href="/jetson/recomputer_robotics_j601/getting_started/">Getting Started &amp; Software Flashing</a></li>
+          <li><a href="/jetson/recomputer_robotics_j601/hardware_and_interface_usage/">Hardware &amp; I/O</a></li>
+          <li><a href="https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_J601_datasheet.pdf" target="_blank" rel="noopener noreferrer">Carrier Board Datasheet</a></li>
+          <li><a href="https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20J601%20Carrier%20Board_V1.0_SCH_260612.pdf" target="_blank" rel="noopener noreferrer">Carrier Board Schematic</a></li>
+          <li><a href="https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_J601.stp" target="_blank" rel="noopener noreferrer">3D Mechanical Model</a></li>
+          <li><a href="https://github.com/Seeed-Studio/Linux_for_Tegra" target="_blank" rel="noopener noreferrer">BSP &amp; Device-Tree Source</a></li>
+          <li><a href="https://www.seeedstudio.com/reComputer-J601-Carrier-Board-for-Jetson-AGX-Thortm-T5000-T4000.html" target="_blank" rel="noopener noreferrer">J601 Carrier Board</a></li>
+          <li><a href="https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-NVIDIA_Jetson_Catalog_V1.4.pdf" target="_blank" rel="noopener noreferrer">Jetson Product Catalog</a></li>
+          <li><a href="https://files.seeedstudio.com/wiki/reComputer-Jetson/seeed_jetson_agx_new_series.pdf" target="_blank" rel="noopener noreferrer">Jetson AGX One Pager</a></li>
+          <li><a href="https://www.seeedstudio.com/blog/wp-content/uploads/2023/07/Seeed_NVIDIA_Jetson_Success_Cases_and_Examples.pdf" target="_blank" rel="noopener noreferrer">Jetson Success Cases</a></li>
+        </ul>
+      </div>
+    </div>
+  );
+};
+
 /**
  * ExtractFile
  * -----------
@@ -2180,6 +2284,7 @@ export const ExtractAndFlash = ({ lang }) => {
   const obj = getL4TData(product, l4t);
   const filename = obj?.filename || 'mfi_xxxx.tar.gz';
   const isRugged = RUGGED_PRODUCTS.includes(product);
+  const j601 = J601_PRODUCTS[product];
   const foldername = obj?.foldername || (isRugged ? '<extracted-bsp-directory>' : 'mfi_xxxx');
   const texts = useLocalizedTexts(lang);
 
@@ -2188,9 +2293,10 @@ export const ExtractAndFlash = ({ lang }) => {
       <p>
         <strong>{texts.step1Extract}</strong> {texts.extractImageFile}
       </p>
+      {j601 && <p>Wait for the download to finish before extracting it.</p>}
 
       <CodeBlock language="bash">
-        {isRugged ? `cd ${texts.pathToImage}
+        {isRugged || j601 ? `cd ${texts.pathToImage}
 sudo tar xpf ${filename}` : `cd ${texts.pathToImage}
 sudo tar xpf  mfi_xxxx.tar.gz
 # ${texts.forExample}
@@ -2206,7 +2312,8 @@ sudo tar xpf  mfi_xxxx.tar.gz
       )}
 
       <CodeBlock language="bash">
-        {isRugged ? `cd ${foldername}
+        {j601 ? `cd ${foldername}
+sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --network usb0 ${j601.board} external` : isRugged ? `cd ${foldername}
 sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --network usb0 --showlogs` : `cd mfi_xxxx
 # ${texts.forExample}
 # cd ${foldername}
