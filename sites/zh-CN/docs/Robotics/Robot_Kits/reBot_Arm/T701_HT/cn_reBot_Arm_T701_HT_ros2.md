@@ -48,7 +48,7 @@ T701-HT ROS 2 SDK 提供关节控制、多点轨迹、QP 逆运动学、夹爪�
 
 :::note[与 Python SDK 分别安装]
 
-本章使用系统 Python 3.10 和 SDK 内的 `.venv`，无需激活快速开始中的 `t701-ht` Conda 环境。同一时间只用一套 SDK 控制同一块通信板。现有的 [Pinocchio](./cn_reBot_Arm_T701_HT_pinocchio.md) 和 [VR 遥操作](./cn_reBot_Arm_T701_HT_vr.md) 页面介绍的是 Python SDK 例程；ROS 2 包尚未包含 VR 输入接收器、MoveIt、`ros2_control` 插件或 Gazebo 物理仿真。
+本章使用系统 Python 3.10 和 SDK 内的 `.venv`，无需激活快速开始中的 `t701-ht` Conda 环境。同一时间只用一套 SDK 控制同一块通信板。现有的 [Pinocchio](https://wiki.seeedstudio.com/cn/rebot_t701_ht_pinocchio/) 和 [VR 遥操作](https://wiki.seeedstudio.com/cn/rebot_t701_ht_vr/) 页面介绍的是 Python SDK 例程；ROS 2 包尚未包含 VR 输入接收器、MoveIt、`ros2_control` 插件或 Gazebo 物理仿真。
 
 :::
 
@@ -203,7 +203,7 @@ python3.10 -m venv --system-site-packages .venv
 </TabItem>
 <TabItem value="real" label="连接真机">
 
-先按 [快速开始](./cn_reBot_Arm_T701_HT_Getting_Started.md) 完成装配、供电和零点确认。本章使用独立的 ROS 2 SDK 目录和配置。
+先按 [快速开始](https://wiki.seeedstudio.com/cn/rebot_t701_ht_getting_started/) 完成装配、供电和零点确认。本章使用独立的 ROS 2 SDK 目录和配置。
 
 :::warning[首次运行真机]
 

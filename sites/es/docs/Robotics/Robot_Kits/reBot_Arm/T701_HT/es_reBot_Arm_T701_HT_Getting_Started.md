@@ -391,7 +391,7 @@ Para control de cinco parámetros de un solo motor, retroalimentación de estado
 
 Consulta [T701 HT con Pinocchio](https://wiki.seeedstudio.com/es/rebot_t701_ht_pinocchio/) para comprobaciones de cinemática directa e inversa, trayectorias cartesianas y ejemplos de control por teclado.
 
-Para temas, servicios, acciones de trayectoria, RViz2 y simulación cinemática en ROS 2, consulta el [ROS 2 SDK](./reBot_Arm_T701_HT_ros2.md). Instala ese SDK por separado siguiendo sus propias instrucciones.
+Para temas, servicios, acciones de trayectoria, RViz2 y simulación cinemática en ROS 2, consulta el [ROS 2 SDK](https://wiki.seeedstudio.com/es/rebot_t701_ht_ros2/). Instala ese SDK por separado siguiendo sus propias instrucciones.
 
   </div>
 </div>

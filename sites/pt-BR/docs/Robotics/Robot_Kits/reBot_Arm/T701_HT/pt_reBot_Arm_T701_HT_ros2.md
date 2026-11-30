@@ -50,7 +50,7 @@ O [repositório do SDK](https://github.com/Welt-liu/T701_ROS2_SDK) inclui códig
 
 :::note[Instale separadamente do Python SDK]
 
-Este capítulo usa o Python 3.10 do sistema e o `.venv` do SDK; você não precisa ativar o ambiente Conda `t701-ht` do Guia de Início Rápido. Execute apenas um SDK por vez em uma placa de comunicação. As páginas existentes de [Pinocchio](./reBot_Arm_T701_HT_pinocchio.md) e [Teleoperação em VR](./reBot_Arm_T701_HT_vr.md) descrevem exemplos do Python SDK. Este pacote ROS 2 não inclui um receptor de entrada de VR, MoveIt, um plugin `ros2_control` ou simulação física no Gazebo.
+Este capítulo usa o Python 3.10 do sistema e o `.venv` do SDK; você não precisa ativar o ambiente Conda `t701-ht` do Guia de Início Rápido. Execute apenas um SDK por vez em uma placa de comunicação. As páginas existentes de [Pinocchio](https://wiki.seeedstudio.com/pt-br/rebot_t701_ht_pinocchio/) e [Teleoperação em VR](https://wiki.seeedstudio.com/pt-br/rebot_t701_ht_vr/) descrevem exemplos do Python SDK. Este pacote ROS 2 não inclui um receptor de entrada de VR, MoveIt, um plugin `ros2_control` ou simulação física no Gazebo.
 
 :::
 
@@ -205,7 +205,7 @@ Para parar o movimento simulado imediatamente e desabilitar o controle:
 </TabItem>
 <TabItem value="real" label="Connect hardware">
 
-Siga o [Guia de Início Rápido](./reBot_Arm_T701_HT_Getting_Started.md) para montar e ligar o robô e verificar suas posições zero. Este capítulo usa o diretório e a configuração separados do ROS 2 SDK.
+Siga o [Guia de Início Rápido](https://wiki.seeedstudio.com/pt-br/rebot_t701_ht_getting_started/) para montar e ligar o robô e verificar suas posições zero. Este capítulo usa o diretório e a configuração separados do ROS 2 SDK.
 
 :::warning[Primeira execução em hardware]
 

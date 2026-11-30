@@ -50,7 +50,7 @@ T701-HT ROS 2 SDK は、関節制御、多点軌道、QP 逆運動学、グリ�
 
 :::note[Python SDK とは別にインストール]
 
-この章ではシステムの Python 3.10 と SDK の `.venv` を使用します。クイックスタートで作成した `t701-ht` Conda 環境を有効化する必要はありません。1 枚の通信ボードに対して同時に実行できる SDK は 1 つだけです。既存の [Pinocchio](./reBot_Arm_T701_HT_pinocchio.md) と [VR Teleoperation](./reBot_Arm_T701_HT_vr.md) のページでは、Python SDK のサンプルを説明しています。この ROS 2 パッケージには、VR 入力レシーバ、MoveIt、`ros2_control` プラグイン、Gazebo 物理シミュレーションは含まれていません。
+この章ではシステムの Python 3.10 と SDK の `.venv` を使用します。クイックスタートで作成した `t701-ht` Conda 環境を有効化する必要はありません。1 枚の通信ボードに対して同時に実行できる SDK は 1 つだけです。既存の [Pinocchio](https://wiki.seeedstudio.com/ja/rebot_t701_ht_pinocchio/) と [VR Teleoperation](https://wiki.seeedstudio.com/ja/rebot_t701_ht_vr/) のページでは、Python SDK のサンプルを説明しています。この ROS 2 パッケージには、VR 入力レシーバ、MoveIt、`ros2_control` プラグイン、Gazebo 物理シミュレーションは含まれていません。
 
 :::
 
@@ -205,7 +205,7 @@ python3.10 -m venv --system-site-packages .venv
 </TabItem>
 <TabItem value="real" label="ハードウェア接続">
 
-[Quick Start](./reBot_Arm_T701_HT_Getting_Started.md) に従ってロボットを組み立てて給電し、ゼロ位置を確認してください。この章では、別の ROS 2 SDK ディレクトリと設定を使用します。
+[Quick Start](https://wiki.seeedstudio.com/ja/rebot_t701_ht_getting_started/) に従ってロボットを組み立てて給電し、ゼロ位置を確認してください。この章では、別の ROS 2 SDK ディレクトリと設定を使用します。
 
 :::warning[初めてのハードウェア実行]
 

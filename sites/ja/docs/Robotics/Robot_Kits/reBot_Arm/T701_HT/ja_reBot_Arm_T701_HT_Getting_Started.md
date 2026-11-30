@@ -391,7 +391,7 @@ python t701_ht_gravity_compensation.py
 
 順運動学および逆運動学のチェック、デカルト軌道、キーボード制御の例については、[T701 HT with Pinocchio](https://wiki.seeedstudio.com/ja/rebot_t701_ht_pinocchio/) を参照してください。
 
-ROS 2 のトピック、サービス、軌道アクション、RViz2、および運動学シミュレーションについては、[ROS 2 SDK](./reBot_Arm_T701_HT_ros2.md) を参照してください。その SDK は専用の手順に従って別途インストールしてください。
+ROS 2 のトピック、サービス、軌道アクション、RViz2、および運動学シミュレーションについては、[ROS 2 SDK](https://wiki.seeedstudio.com/ja/rebot_t701_ht_ros2/) を参照してください。その SDK は専用の手順に従って別途インストールしてください。
 
   </div>
 </div>
