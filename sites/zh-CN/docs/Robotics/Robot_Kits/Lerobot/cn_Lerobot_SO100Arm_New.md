@@ -1,11 +1,7 @@
 ---
-description: 本 Wiki 提供 SO-ARM100 / SO-ARM101 的组装、调试、数据采集和训练教程。
-title: SO-Arm 和 Lerobot
-keywords:
-  - LeRobot
-  - Hugging Face
-  - Arm
-  - Robotics
+description: "用 LeRobot 配置 Seeed SO-101，完成组装、校准、遥操作、数据采集和训练。教程也标明适用 SO-100 的步骤。"
+title: "Seeed SO-101 LeRobot 入门教程"
+keywords: ["Seeed SO-101","lerobot SO-101","LeRobot","Hugging Face","Arm","Robotics"]
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_so100m_new
 aliases:
@@ -18,6 +14,7 @@ createdAt: '2025-01-08'
 updatedAt: '2026-09-23'
 url: https://wiki.seeedstudio.com/cn/lerobot_so100m_new/
 ---
+
 import '/src/css/rebot-wiki-style.css';
 import '/src/css/soarm101-pinocchio-style.css';
 import CodeBlock from '@theme/CodeBlock';
@@ -25,7 +22,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
 
-# 基于 LeRobot 的 SO-ARM100 / SO-ARM101 机械臂入门教程
+# Seeed SO-101 LeRobot 入门教程（含 SO-100）
 
 <div className="sensecraft-banner soarm-sensecraft">
   <div className="sensecraft-banner__copy">
@@ -549,6 +546,8 @@ SO101 的舵机校准初始化与 SO100 方法和代码一致，只是需要注�
 后续我们用 F1–F6 表示 Follower 机械臂的 1–6 号关节舵机，用 L1–L6 表示 Leader 机械臂的 1–6 号关节舵机。对应的舵机型号、关节与减速比信息如下。
 
 
+<div className="wiki-responsive-table" role="group" aria-label="舵机型号、减速比、对应机械臂关节" tabIndex={0}>
+
 | 舵机型号                                     | 减速比 | 对应机械臂关节 |
 | -------------------------------------------- | ------ | -------------- |
 | ST-3215-C044(7.4V)                           | 1:191  | L1             |
@@ -556,6 +555,8 @@ SO101 的舵机校准初始化与 SO100 方法和代码一致，只是需要注�
 | ST-3215-C044(7.4V)                           | 1:191  | L3             |
 | ST-3215-C046(7.4V)                           | 1:147  | L4–L6         |
 | ST-3215-C001(7.4V) / C018(12 V) / C047(12 V) | 1:345  | F1–F6         |
+
+</div>
 
 :::danger
 注意，达摩院版本的soarm主臂和从臂均是5V的
@@ -610,16 +611,24 @@ sudo chmod 666 /dev/ttyACM1`}
 **Leader 舵机校准参考图**
 
 
+<div className="wiki-responsive-table" role="group" aria-label="Leader机械臂6号舵机校准、Leader机械臂5号舵机校准、Leader机械臂4号舵机校准、Leader机械臂3号舵机校准、Leader机械臂2号舵机校准、Leader机械臂1号舵机校准" tabIndex={0}>
+
 |                              **Leader机械臂6号舵机校准**                              |                              **Leader机械臂5号舵机校准**                              |                              **Leader机械臂4号舵机校准**                              |                              **Leader机械臂3号舵机校准**                              |                              **Leader机械臂2号舵机校准**                              |                              **Leader机械臂1号舵机校准**                              |
 | :------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: |
 | ![SO-ARM101 Leader 机械臂 L6 舵机连接到电机总线适配器](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L6.jpg) | ![SO-ARM101 Leader 机械臂 L5 舵机连接到电机总线适配器](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L5.jpg) | ![SO-ARM101 Leader 机械臂 L4 舵机连接到电机总线适配器](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L4.jpg) | ![SO-ARM101 Leader 机械臂 L3 舵机连接到电机总线适配器](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L3.jpg) | ![SO-ARM101 Leader 机械臂 L2 舵机连接到电机总线适配器](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L2.jpg) | ![SO-ARM101 Leader 机械臂 L1 舵机连接到电机总线适配器](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L1.jpg) |
 
+</div>
+
 **Follower 舵机校准参考图**
 
+
+<div className="wiki-responsive-table" role="group" aria-label="Follower机械臂6号舵机校准、Follower机械臂5号舵机校准、Follower机械臂4号舵机校准、Follower机械臂3号舵机校准、Follower机械臂2号舵机校准、Follower机械臂1号舵机校准" tabIndex={0}>
 
 |                             **Follower机械臂6号舵机校准**                             |                             **Follower机械臂5号舵机校准**                             |                             **Follower机械臂4号舵机校准**                             |                             **Follower机械臂3号舵机校准**                             |                             **Follower机械臂2号舵机校准**                             |                             **Follower机械臂1号舵机校准**                             |
 | :------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: |
 | ![SO-ARM101 Follower 机械臂 F6 舵机连接到电机总线适配器](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F6.jpg) | ![SO-ARM101 Follower 机械臂 F5 舵机连接到电机总线适配器](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F5.jpg) | ![SO-ARM101 Follower 机械臂 F4 舵机连接到电机总线适配器](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F4.jpg) | ![SO-ARM101 Follower 机械臂 F3 舵机连接到电机总线适配器](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F3.jpg) | ![SO-ARM101 Follower 机械臂 F2 舵机连接到电机总线适配器](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F2.jpg) | ![SO-ARM101 Follower 机械臂 F1 舵机连接到电机总线适配器](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F1.jpg) |
+
+</div>
 
 :::tip
 再次提醒，请确保舵机关节 ID 和齿轮比与 **SO-ARM101** 的严格对应。
@@ -701,6 +710,8 @@ sudo chmod 666 /dev/ttyACM1`}
 **组装领导臂**
 
 
+<div className="wiki-responsive-table" role="group" aria-label="步骤 1、步骤 2、步骤 3、步骤 4、步骤 5、步骤 6" tabIndex={0}>
+
 |                                         **步骤 1**                                         |                                         **步骤 2**                                         |                                         **步骤 3**                                         |                                         **步骤 4**                                         |                                         **步骤 5**                                         |                                         **步骤 6**                                         |
 | :-----------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------: |
 | ![SO-ARM101 Leader 机械臂组装第 1 步，展示舵机安装到 3D 打印支架](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L1.jpg) | ![SO-ARM101 Leader 机械臂组装第 2 步，展示舵机线缆穿过支架](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L2.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L3.jpg) | ![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L4.jpg) | ![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L5.jpg) | ![fig6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L6.jpg) |
@@ -711,6 +722,8 @@ sudo chmod 666 /dev/ttyACM1`}
 |                                         **步骤 19**                                         |                                         **步骤 20**                                         |                                                                                            |                                                                                            |                                                                                            |                                                                                            |
 | ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L22.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L23.jpg) |                                                                                            |                                                                                            |                                                                                            |                                                                                            |
 
+</div>
+
 **组装从动臂**
 
 :::tip
@@ -720,6 +733,8 @@ sudo chmod 666 /dev/ttyACM1`}
 :::
 
 
+<div className="wiki-responsive-table" role="group" aria-label="步骤 1、步骤 2、步骤 3、步骤 4、步骤 5、步骤 6" tabIndex={0}>
+
 |                                         **步骤 1**                                         |                                         **步骤 2**                                         |                                         **步骤 3**                                         |                                          **步骤 4**                                          |                                         **步骤 5**                                         |                                         **步骤 6**                                         |
 | :-----------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------: |
 | ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F1.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F2.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F3.jpg) | ![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F3.5.jpg) | ![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F4.jpg) | ![fig6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F5.jpg) |
@@ -727,6 +742,8 @@ sudo chmod 666 /dev/ttyACM1`}
 | ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F6.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F7.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F8.jpg) |  ![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F9.jpg)  | ![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F11.jpg) | ![fig6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F12.jpg) |
 |                                         **步骤 13**                                         |                                         **步骤 14**                                         |                                         **步骤 15**                                         |                                         **步骤 16**                                         |                                         **步骤 17**                                         |                                                                                            |
 | ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F13.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F14.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F15.jpg) | ![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F16.jpg) | ![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F17.jpg) |                                                                                            |
+
+</div>
 
 </details>
 </section>
@@ -1462,20 +1479,28 @@ echo $HF_USER`}
 <h3>常用记录参数</h3>
 
 
+<div className="wiki-responsive-table" role="group" aria-label="参数、描述、默认值" tabIndex={0}>
+
 | 参数                       | 描述                                          | 默认值 |
 | -------------------------- | --------------------------------------------- | ------ |
 | `--dataset.episode_time_s` | 每个 episode 的持续时间，单位为秒。           | 60     |
 | `--dataset.reset_time_s`   | 每个 episode 结束后的环境重置时间，单位为秒。 | 60     |
 | `--dataset.num_episodes`   | 要记录的 episode 总数。                       | 50     |
 
+</div>
+
 <h3>录制过程中的键盘控制</h3>
 
+
+<div className="wiki-responsive-table" role="group" aria-label="键、动作" tabIndex={0}>
 
 | 键           | 动作                                          |
 | ------------ | --------------------------------------------- |
 | →（右箭头） | 提前结束当前 episode 或 reset，进入下一阶段。 |
 | ←（左箭头） | 取消当前 episode，并重新录制。                |
 | ESC          | 立即停止会话，编码视频，并上传数据集。        |
+
+</div>
 
 :::tip
 假设你正在执行“将红色方块抓取并放入盒子”的任务：如果方块掉落或本次动作质量较差，可以先将机械臂操控至休息状态，然后按下左箭头键舍弃当前 episode；如果任务提前完成，也可以按下右箭头键跳过剩余等待时间，直接进入下一个 episode 的准备阶段。
@@ -1592,7 +1617,7 @@ echo $HF_USER`}
 
 **训练**
 
-要训练一个控制您机器人策略，使用 `python -m lerobot.scripts.train` 脚本。需要一些参数。以下是一个示例命令：
+使用 `lerobot-train` 训练控制机械臂的策略。可先运行 `lerobot-train --help` 查看当前版本支持的参数，再参考下面的训练命令。
 
 <CodeBlock language="bash">
 {`lerobot-train \
@@ -1639,11 +1664,17 @@ echo $HF_USER`}
 
 命令解释
 
-- **数据集指定**：我们通过 `--dataset.repo_id=\${HF_USER}/so101_test` 参数提供了数据集。
-- **训练步数**：我们通过 `--steps=300000` 修改训练步数，算法默认为800000，根据自己的任务难易程度，来进行调整，如果不确定，可以调高一些，因为训练过程中会生成检查点，评估可以从检查点开始。
-- **策略类型**：我们使用 `policy.type=act` 提供了策略，同样你可以更换[act,diffusion,pi0,pi0fast,pi0fast,sac,smolvla]等策略，这将从 `configuration_act.py` 加载配置。重要的是，这个策略会自动适应您机器人（例如 `laptop` 和 `phone`）的电机状态、电机动作和摄像头数量，这些信息已保存在您的数据集中。
-- **设备选择**：我们提供了 `policy.device=cuda`，因为我们正在 NVIDIA GPU 上进行训练，但您可以使用 `policy.device=mps` 在 Apple Silicon 上进行训练。
-- **可视化工具**：我们提供了 `wandb.enable=true` 来使用 [Weights and Biases](https://docs.wandb.ai/quickstart) 可视化训练图表。这是可选的，但如果您使用它，请确保您已通过运行 `wandb login` 登录。
+<div className="wiki-responsive-table" role="group" aria-label="项目、说明" tabIndex={0}>
+
+| 项目 | 说明 |
+| --- | --- |
+| 数据集指定 | 我们通过 `--dataset.repo_id=\${HF_USER}/so101_test` 参数提供了数据集。 |
+| 训练步数 | 我们通过 `--steps=300000` 修改训练步数，算法默认为800000，根据自己的任务难易程度，来进行调整，如果不确定，可以调高一些，因为训练过程中会生成检查点，评估可以从检查点开始。 |
+| 策略类型 | 我们使用 `policy.type=act` 提供了策略，同样你可以更换[act,diffusion,pi0,pi0fast,pi0fast,sac,smolvla]等策略，这将从 `configuration_act.py` 加载配置。重要的是，这个策略会自动适应您机器人（例如 `laptop` 和 `phone`）的电机状态、电机动作和摄像头数量，这些信息已保存在您的数据集中。 |
+| 设备选择 | 我们提供了 `policy.device=cuda`，因为我们正在 NVIDIA GPU 上进行训练，但您可以使用 `policy.device=mps` 在 Apple Silicon 上进行训练。 |
+| 可视化工具 | 我们提供了 `wandb.enable=true` 来使用 [Weights and Biases](https://docs.wandb.ai/quickstart) 可视化训练图表。这是可选的，但如果您使用它，请确保您已通过运行 `wandb login` 登录。 |
+
+</div>
 
 **评估**
 
@@ -1831,9 +1862,15 @@ SmolVLA 是“底座模型”，要在你的桌面、你的相机、你的夹爪
 
 它要解决的“泛化”大致分三层（举例帮助理解）：
 
-- **物理层**：没见过的勺子/盘子，也能知道该怎么抓（把手/边缘），并在杂乱环境中操作。
-- **语义层**：理解“该放哪里/用什么工具”，例如鞋子应该进鞋柜、衣服进洗衣篮。
-- **环境层**：适应更真实的“乱糟糟”场景，例如家庭、办公室、医院等。
+<div className="wiki-responsive-table" role="group" aria-label="项目、说明" tabIndex={0}>
+
+| 项目 | 说明 |
+| --- | --- |
+| 物理层 | 没见过的勺子/盘子，也能知道该怎么抓（把手/边缘），并在杂乱环境中操作。 |
+| 语义层 | 理解“该放哪里/用什么工具”，例如鞋子应该进鞋柜、衣服进洗衣篮。 |
+| 环境层 | 适应更真实的“乱糟糟”场景，例如家庭、办公室、医院等。 |
+
+</div>
 
 在 LeRobot 里使用它：把策略类型设为 `--policy.type=pi05` 即可
 
@@ -1989,10 +2026,16 @@ python -c "import flash_attn; print(f'Flash Attention {flash_attn.__version__} i
 
 参数说明（最常需要修改的几项）：
 
-- `--dataset.repo_id`：你的训练数据集（Hub 上的 `用户名/数据集名` 或本地缓存对应的 `repo_id`）。
-- `--output_dir`：训练输出目录（权重/检查点会放在这里）。
-- `--steps`、`--batch_size`：训练步数与 batch，大模型对显存很敏感，跑不动就先减小 `batch_size`。
-- `--policy.repo_id`：如果你要把模型推到 Hub，填你希望创建的模型仓库名。
+<div className="wiki-responsive-table" role="group" aria-label="参数或字段、说明" tabIndex={0}>
+
+| 参数或字段 | 说明 |
+| --- | --- |
+| `--dataset.repo_id` | 你的训练数据集（Hub 上的 `用户名/数据集名` 或本地缓存对应的 `repo_id`）。 |
+| `--output_dir` | 训练输出目录（权重/检查点会放在这里）。 |
+| `--steps` | 、`--batch_size`：训练步数与 batch，大模型对显存很敏感，跑不动就先减小 `batch_size`。 |
+| `--policy.repo_id` | 如果你要把模型推到 Hub，填你希望创建的模型仓库名。 |
+
+</div>
 
 **验证（上机运行/评估）**
 
@@ -2063,8 +2106,14 @@ pip install "lerobot[peft]"`}
 
 **PEFT 关键参数说明**
 
-- `--peft.method_type`：选择要使用的 PEFT 方法。LoRA（Low-Rank Adapter）是最常用的方法之一。
-- `--peft.r`：LoRA 的 rank。一般来说，rank 越大可表达能力越强，但参数量与显存占用也会增加。
+<div className="wiki-responsive-table" role="group" aria-label="参数或字段、说明" tabIndex={0}>
+
+| 参数或字段 | 说明 |
+| --- | --- |
+| `--peft.method_type` | 选择要使用的 PEFT 方法。LoRA（Low-Rank Adapter）是最常用的方法之一。 |
+| `--peft.r` | LoRA 的 rank。一般来说，rank 越大可表达能力越强，但参数量与显存占用也会增加。 |
+
+</div>
 
 **指定要注入 LoRA 的层（可选）**
 
@@ -2129,19 +2178,27 @@ LoRA 的学习率通常可以比全量微调更大一个量级（常见经验：
 关键的 `accelerate` 参数说明如下。
 
 
+<div className="wiki-responsive-table" role="group" aria-label="参数、说明" tabIndex={0}>
+
 | 参数                     | 说明                                                |
 | ------------------------ | --------------------------------------------------- |
 | `--multi_gpu`            | 启用多 GPU 训练。                                   |
 | `--num_processes=2`      | 使用的 GPU 数量，通常等于 GPU 张数。                |
 | `--mixed_precision=fp16` | 使用 fp16 混合精度；如果硬件支持，也可以使用 bf16。 |
 
+</div>
+
 请注意，**bf16 需要硬件支持**，并非所有 GPU 都可以使用。
 
+
+<div className="wiki-responsive-table" role="group" aria-label="精度类型、硬件支持情况" tabIndex={0}>
 
 | 精度类型 | 硬件支持情况                                  |
 | -------- | --------------------------------------------- |
 | fp16     | 几乎所有 NVIDIA GPU 均支持。                  |
 | bf16     | 仅部分较新的 GPU 支持，如 Ampere 及更新架构。 |
+
+</div>
 
 如果你的 GPU 不支持 bf16，请在 `accelerate` 配置中选择 fp16，或在命令行中显式指定 fp16。
 
@@ -2158,6 +2215,8 @@ LoRA 的学习率通常可以比全量微调更大一个量级（常见经验：
 单机多 GPU 的常见配置如下。
 
 
+<div className="wiki-responsive-table" role="group" aria-label="配置项、建议选择" tabIndex={0}>
+
 | 配置项              | 建议选择                                          |
 | ------------------- | ------------------------------------------------- |
 | Compute environment | This machine                                      |
@@ -2165,6 +2224,8 @@ LoRA 的学习率通常可以比全量微调更大一个量级（常见经验：
 | Number of processes | 使用的 GPU 数量，通常等于 GPU 张数                |
 | GPU ids to use      | 直接回车，表示使用所有 GPU                        |
 | Mixed precision     | 优先选择 fp16；确认 GPU 支持 bf16 时也可选择 bf16 |
+
+</div>
 
 完成配置后，可以直接使用以下命令进行训练。
 
@@ -2464,10 +2525,14 @@ macOS：
 在异步推理中，有两个同步推理没有的额外参数需要调整：
 
 
+<div className="wiki-responsive-table" role="group" aria-label="参数、建议初始值、说明" tabIndex={0}>
+
 | 参数                 | 建议初始值 | 说明                                                                                           |
 | -------------------- | ---------: | ---------------------------------------------------------------------------------------------- |
 | actions_per_chunk    |         50 | 策略一次输出多少动作。典型值：10-50。                                                          |
 | chunk_size_threshold |        0.5 | 当动作队列剩余比例 ≤ chunk_size_threshold 时，客户端会发送一个新的动作块。值的范围为 [0, 1]。 |
+
+</div>
 
 当 --debug_visualize_queue_size=True 时，会在运行时绘制动作队列大小的变化情况。
 

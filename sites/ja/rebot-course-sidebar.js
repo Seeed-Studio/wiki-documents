@@ -188,6 +188,7 @@ const sidebars = {
           items: [
             { type: 'doc', id: `${P}/ja_Paper_Reading_SMOLVLA`, label: 'SmolVLA — 手頃な Vision-Language-Action モデル' },
             { type: 'doc', id: `${P}/ja_Paper_Reading_EVO1`, label: 'Evo-1 — 軽量 VLA' },
+            { type: 'doc', id: `${P}/ja_Paper_Reading_NAT_VLA`, label: 'NAT VLA — Streaming de tokens de acción' },
           ],
         },
         {
@@ -248,6 +249,7 @@ const sidebars = {
             { type: 'doc', id: `${P}/ja_Paper_Reading_LONG_WAM`, label: 'Long-WAM — 履歴・未来予測・制御' },
             { type: 'doc', id: `${P}/ja_Paper_Reading_FLUX3`, label: 'FLUX 3 Action — 同時予測と効率的な実行' },
             { type: 'doc', id: `${P}/ja_Paper_Reading_COSMOS3`, label: 'Cosmos 3 — オムニモーダルな世界・アクション方策' },
+            { type: 'doc', id: `${P}/ja_Paper_Reading_PRAXIS_1`, label: 'Praxis-1 — 動画事前学習からロボット制御へ' },
           ],
         },
         {

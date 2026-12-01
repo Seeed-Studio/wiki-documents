@@ -1,6 +1,6 @@
 // 语言切换器 - 生产环境优化版本
-// 生成时间: 2026-12-01 09:50:18 (北京时间)
-// 多语言页面: 2736 个
+// 生成时间: 2026-12-01 16:52:20 (北京时间)
+// 多语言页面: 2738 个
 
 (function() {
   'use strict';
@@ -7436,6 +7436,13 @@
     "ja",
     "pt"
   ],
+  "/robotics/paper_reading_nat_vla": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/robotics/paper_reading_pi0": [
     "cn",
     "en",
@@ -7451,6 +7458,13 @@
     "pt"
   ],
   "/robotics/paper_reading_pi0_fast": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_praxis_1": [
     "cn",
     "en",
     "es",
