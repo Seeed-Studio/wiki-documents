@@ -384,10 +384,12 @@ sudo apt install qemu-user-static sshpass abootimg nfs-kernel-server libxml2-uti
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+{/* Legacy DRAM PCN notice, retained for reference.
 :::caution
 NVIDIA はモジュールで使用される DRAM を更新しました。新しいモジュールとの互換性を確保するため、JetPack もそれに合わせて更新しています。現在安定してサポートされているバージョンは `JetPack 5.1.3` です。
 モジュール上の DRAM が `Hynix` 製の場合（チップパッケージ上のマーキングで判別できます）、`JetPack 5.1.3` をフラッシュすることを推奨します。
 :::
+*/}
 
 <Tabs>
 <TabItem value="JP5.1.1" label="JP5.1.1">
