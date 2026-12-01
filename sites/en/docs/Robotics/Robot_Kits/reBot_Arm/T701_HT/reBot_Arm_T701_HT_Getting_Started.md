@@ -49,7 +49,7 @@ import TabItem from '@theme/TabItem';
 The reBot Arm T701 is an open-source bimanual robotic platform from Seeed Studio for Physical AI, robot learning, and real-world data collection. It builds on the open-source design of the reBot Arm B601 and gives developers a single platform for collecting data and studying coordinated two-arm tasks.
 
 - **Bimanual configuration.** Two 7-DOF arms mount to a single torso. CAN bus motors drive the joints, and each arm has its own gripper.
-- **Vision and edge computing.** The platform has mounting points for RealSense D405 wrist cameras, a D435 head camera, and an NVIDIA Jetson Orin compute module. **The Basic version does not include cameras.**
+- **Vision and edge computing.** The platform has mounting points for RealSense D405 wrist cameras, a D435i head camera, and an NVIDIA Jetson Orin compute module. **The Basic version does not include cameras.**
 - **Open-source resources.** CAD files, the bill of materials (BOM), assembly guides, and software are released in stages according to the project roadmap.
 
 ## Safety Disclaimer and Risk Notice
@@ -172,6 +172,76 @@ With power disconnected, plug the **XT30 2+2 cable harness** extending from the 
   <span className="rebot-step-number" aria-hidden="true">3</span>
   <div className="rebot-step-content">
 
+### Install the Camera Brackets (Basic)
+
+<section aria-labelledby="install-d405-wrist-camera-bracket">
+
+#### Install the D405 Wrist Camera Bracket {#install-d405-wrist-camera-bracket}
+
+| Item | Quantity (both arms) | Notes |
+| --- | ---: | --- |
+| [D405 wrist camera bracket (STEP)](https://github.com/Seeed-Projects/reBot-Arm-T701/blob/main/hardware/reBot_T701/3D_Printed_Parts/Part_01_D405_Wrist_Camera_Bracket.step) | 2 pcs (1 per arm) | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/camera-bracket-reference.png" width={240} alt="CAD rendering of the gripper-mounted bracket for the D405 wrist camera" /> |
+| [RealSense D405 depth camera](https://www.seeedstudio.com/RealSense-D405-3D-Camera-p-6758.html) | 2 pcs (1 per arm) | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/1/-/1-100000540-realsense-d405-3d-camera.jpg" width={240} alt="RealSense D405 depth camera" loading="lazy" /> |
+| M3 × 8 socket head cap screw | 4 pcs (2 per arm) | Secures the printed bracket to the wrist assembly |
+| M3 × 6 socket head cap screw | 4 pcs (2 per arm) | Secures the D405 camera to the printed bracket |
+
+**Bracket installation steps**
+
+The photos show one arm. Repeat these steps for the other arm.
+
+<div className="rebot-power-gallery">
+  <figure className="rebot-power-gallery-item">
+    <figcaption>1. Loosen the screws on the green wrist cover of one arm.</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d405-01-loosen-wrist-cover-screws.jpg" alt="Screws on both sides of the green wrist cover" loading="lazy" />
+  </figure>
+  <figure className="rebot-power-gallery-item">
+    <figcaption>2. Remove the green wrist cover.</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d405-02-remove-wrist-cover.jpg" alt="Wrist assembly with both halves of the green cover removed" loading="lazy" />
+  </figure>
+  <figure className="rebot-power-gallery-item">
+    <figcaption>3. Secure the 3D-printed bracket to the wrist assembly with two M3 × 8 socket head cap screws.</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d405-03-secure-wrist-camera-bracket.jpg" alt="White printed bracket mounted to the wrist assembly" loading="lazy" />
+  </figure>
+  <figure className="rebot-power-gallery-item">
+    <figcaption>4. Refit the green wrist cover around the wrist assembly.</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d405-04-refit-wrist-cover.jpg" alt="Fitting the green cover back around the wrist assembly" loading="lazy" />
+  </figure>
+  <figure className="rebot-power-gallery-item">
+    <figcaption>5. Tighten the green wrist cover screws.</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d405-05-tighten-wrist-cover-screws.jpg" alt="Green wrist cover secured with the white bracket protruding from it" loading="lazy" />
+  </figure>
+</div>
+
+</section>
+
+<section aria-labelledby="install-d435i-head-camera-bracket">
+
+#### Install the D435i Head Camera Bracket {#install-d435i-head-camera-bracket}
+
+| Item | Quantity | Notes |
+| --- | ---: | --- |
+| [D435i head camera bracket (STEP)](https://github.com/Seeed-Projects/reBot-Arm-T701/blob/main/hardware/reBot_T701/3D_Printed_Parts/Part_01_D435i_Head_Camera_Bracket.step) | 1 | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d435-bracket-preview.png" width={240} alt="CAD rendering of the D435i head camera bracket" /> |
+| [Intel RealSense D435i depth camera](https://www.seeedstudio.com/Intel-RealSense-Depth-Camera-D435i-p-4423.html) | 1 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/i/n/intel_realsense_d435i_34_1_1.jpg" width={240} alt="Intel RealSense D435i depth camera" loading="lazy" /> |
+| M3 × 10 countersunk screw | 4 | Secures the printed bracket to the torso column |
+| M3 × 8 countersunk screw | 2 | Secures the D435i camera to the printed bracket |
+
+**Bracket mounting location**
+
+First secure the D435i camera to the 3D-printed bracket. Then secure the assembled bracket and camera to the front of the torso column at the position shown below.
+
+<div align="center">
+  <img width={420} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d435i-head-camera-bracket-location.jpg" alt="D435i head camera bracket on the front of the torso column" loading="lazy" />
+</div>
+
+</section>
+
+</div>
+</div>
+
+<div className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">4</span>
+  <div className="rebot-step-content">
+
 ### Install the Shoulder Covers
 
 1. Fit the upper and lower halves of each green cover together around the shoulder.
@@ -200,7 +270,7 @@ With power disconnected, plug the **XT30 2+2 cable harness** extending from the 
 </div>
 
 <div className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">4</span>
+  <span className="rebot-step-number" aria-hidden="true">5</span>
   <div className="rebot-step-content">
 
 ### Install the Torso Cover
