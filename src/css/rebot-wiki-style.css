@@ -1425,3 +1425,38 @@ html[data-theme='dark'] .get-one-now-panel {
     padding: 0.8rem 1.25rem;
   }
 }
+
+/* 宽表格横向滚动。仅作用于显式标记 .wiki-responsive-table 的容器；
+   页面需按需引用本文件后才会生效，不会自动应用到普通表格。 */
+.theme-doc-markdown .wiki-responsive-table {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin-block: var(--ifm-paragraph-margin-bottom);
+  overflow-x: auto;
+}
+
+.theme-doc-markdown .wiki-responsive-table:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.theme-doc-markdown .wiki-responsive-table > table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  table-layout: auto;
+}
+
+.theme-doc-markdown .wiki-responsive-table :is(th, td) {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.theme-doc-markdown .wiki-responsive-table :is(th, td) code {
+  white-space: normal;
+}
+
+.theme-doc-markdown .wiki-responsive-table table:has(tr > :nth-child(4)) :is(th, td) {
+  min-width: 7rem;
+}

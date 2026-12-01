@@ -13,8 +13,6 @@ updatedAt: '2026-09-16'
 url: https://wiki.seeedstudio.com/cn/lerobot_dataset_tool/
 ---
 
-import '/src/css/wiki-responsive-tables.css';
-
 import '/src/css/rebot-wiki-style.css';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

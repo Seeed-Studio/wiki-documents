@@ -17,8 +17,6 @@ translation:
 url: https://wiki.seeedstudio.com/lerobot_so100m_new/
 ---
 
-import '/src/css/wiki-responsive-tables.css';
-
 import '/src/css/rebot-wiki-style.css';
 import '/src/css/soarm101-pinocchio-style.css';
 import CodeBlock from '@theme/CodeBlock';

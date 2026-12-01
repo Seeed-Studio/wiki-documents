@@ -12,8 +12,6 @@ createdAt: '2026-06-29'
 updatedAt: '2026-11-24'
 ---
 
-import '/src/css/wiki-responsive-tables.css';
-
 import '/src/css/rebot-wiki-style.css';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
