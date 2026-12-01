@@ -12,16 +12,16 @@ image: https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/1000061
 slug: /ai_robotics_seeed_agx_orin_dev_kit_getting_started
 sku: 100003716,100006184
 last_update:
-  date: 08/10/2026
+  date: 12/01/2026
   author: Zuhao
 createdAt: '2026-05-26'
-updatedAt: '2026-08-10'
+updatedAt: '2026-12-01'
 url: https://wiki.seeedstudio.com/ja/ai_robotics_seeed_agx_orin_dev_kit_getting_started/
 ---
 
 # JetPack のフラッシュとインターフェースの使用方法 | reComputer Classic J501
 
-reComputer Classic J501 は、NVIDIA® Jetson AGX Orin™ モジュール（32GB/64GB）を搭載した高性能でコンパクトなエッジAIコンピュータであり、NVIDIA Jetson AGX Orin Developer Kit とピン互換の代替として最大 275 TOPS の AI 性能を提供します。1× 10GbE Ethernet、4× USB 3.2 Type-A ポート、M.2 Key M（NVMe Gen4）および Key E（WiFi/BT）スロット、PCIe 拡張スロット、40ピン拡張ヘッダ、8レーン MIPI CSI カメラ拡張を備え、大規模モデルのデプロイ、Vision-Language Navigation（VLN）、Vision-Language Action（VLA）などのワークロード向けにエッジ側推論能力を提供します。
+reComputer Classic J501 は、NVIDIA® Jetson AGX Orin™ モジュール（32GB/64GB）を搭載した高性能でコンパクトなエッジAIコンピュータであり、NVIDIA Jetson AGX Orin Developer Kit とピン互換の代替としてJ5011（32GB、JetPack 7.2 Super モード）では最大 241 TOPS、J5012（64GB）では最大 275 TOPS の AI 性能を提供します。1× 10GbE Ethernet、4× USB 3.2 Type-A ポート、M.2 Key M（NVMe Gen4）および Key E（WiFi/BT）スロット、PCIe 拡張スロット、40ピン拡張ヘッダ、8レーン MIPI CSI カメラ拡張を備え、大規模モデルのデプロイ、Vision-Language Navigation（VLN）、Vision-Language Action（VLA）などのワークロード向けにエッジ側推論能力を提供します。
 
 本製品は JetPack 7.2（JetPack 6.2 と互換）をサポートし、公式 NVIDIA BSP のフラッシュおよび `sudo apt upgrade` によるシステムアップデートに対応、CUDA、TensorRT、DeepStream、Isaac ROS、PyTorch、ROS 2/1 などのツールチェーンやフレームワークと互換性があり、自律ロボット、インテリジェントビジョン、マルチセンサーフュージョンなどのエッジAIシステム開発を加速します。
 
@@ -40,7 +40,7 @@ reComputer Classic J501 は、NVIDIA® Jetson AGX Orin™ モジュール（32GB
 
 ## 主な特長
 
-- **高性能 AI**: Jetson AGX Orin 32/64GB モジュール、Ampere アーキテクチャ GPU + NVDLA v2.0 を搭載し、最大 275 TOPS（INT8）を実現。大規模言語モデルのデプロイやエンボディドAIアプリケーションをターゲットとしています
+- **高性能 AI**: Jetson AGX Orin 32/64GB モジュール、Ampere アーキテクチャ GPU + NVDLA v2.0 を搭載し、J5011 は JetPack 7.2 Super モードで最大 241 TOPS、J5012 は最大 275 TOPS（INT8）を実現。大規模言語モデルのデプロイやエンボディドAIアプリケーションをターゲットとしています
 - **NVIDIA Jetson エコシステムとの完全互換**: 公式 NVIDIA BSP のフラッシュ、`sudo apt upgrade` によるシステムアップデート、SDK Manager による環境構築をサポートし、CUDA / TensorRT / DeepStream がすぐに利用可能
 - **豊富な接続性**: M.2 Key M（NVMe Gen4）+ M.2 Key E（WiFi/BT）；1× 10GbE；4× USB 3.2 Type-A；2× USB Type-C（電源 / リカバリ）
 - **充実した拡張性**: PCIe スロット（電気的 x8）；40ピンヘッダ（I2C、I2S、SPI、UART、GPIO、CAN、PWM）；8× CSI カメラ BTB コネクタ
@@ -54,7 +54,7 @@ reComputer Classic J501 は、NVIDIA® Jetson AGX Orin™ モジュール（32GB
 | Item          | reComputer Classic J501 (32G / J5011)                 | reComputer Classic J501 (64G / J5012)                  |
 | ------------- | ----------------------------------------------------- | ------------------------------------------------------ |
 | Module        | NVIDIA Jetson AGX Orin 32GB                           | NVIDIA Jetson AGX Orin 64GB                            |
-| AI Performance | 200 TOPS (INT8)                                      | 275 TOPS (INT8)                                        |
+| AI Performance | 241 TOPS (INT8, Super mode)                                      | 275 TOPS (INT8)                                        |
 | GPU           | 1792-core NVIDIA Ampere, 56 Tensor Cores              | 2048-core NVIDIA Ampere, 64 Tensor Cores               |
 | CPU           | 8-core Arm Cortex-A78AE, 2MB L2 + 4MB L3              | 12-core Arm Cortex-A78AE, 3MB L2 + 6MB L3              |
 | Memory        | 32GB 256-bit LPDDR5 @ 204.8 GB/s                      | 64GB 256-bit LPDDR5 @ 204.8 GB/s                       |
@@ -62,7 +62,11 @@ reComputer Classic J501 は、NVIDIA® Jetson AGX Orin™ モジュール（32GB
 | Video Decode (H.265) | 1×8K30 \| 2×4K60 \| 4×4K30 \| 9×1080p60 \| 18×1080p30 | 1×8K30 \| 3×4K60 \| 7×4K30 \| 11×1080p60 \| 22×1080p30 |
 | DL / Vision Accelerator | 2× NVDLA v2.0 / PVA v2.0                      | 2× NVDLA v2.0 / PVA v2.0                               |
 | Onboard Storage | 64GB eMMC 5.1                                       | 64GB eMMC 5.1                                          |
-| Power         | 15W – 40W                                             | 15W – 60W                                              |
+| Power         | 15W – 60W (Super mode)                                             | 15W – 60W                                              |
+
+:::note
+上記の J5011 の数値は、Super 対応 BSP と対応する電力プロファイルを使用した **JetPack 7.2 Super モード**に適用されます。241 TOPS はスパース INT8 のピーク性能です。15–60 W は**モジュールの電力枠**であり、キャリアボードと周辺機器の消費電力はシステム全体の消費電力に別途加算されます。[J5011 製品仕様](https://www.seeedstudio.com/reComputer-Classic-J5011-p-6880.html)と [NVIDIA の電力モードおよびモジュール TDP ドキュメント](https://docs.nvidia.com/jetson/archives/r39.2/DeveloperGuide/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html)を参照してください。
+:::
 
 ### キャリアボード仕様
 
