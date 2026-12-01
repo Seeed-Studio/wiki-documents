@@ -808,7 +808,8 @@ async function translateWithClaude(text, targetLang, maxRetries = 2, isChunk = f
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       try {
         const response = await openai.chat.completions.create({
-          model: 'gpt-5.1',
+          model: 'gpt-6.1-terra',
+          reasoning_effort: 'none',
           max_completion_tokens: 20000,
           temperature: 0,
           messages: [
@@ -836,7 +837,8 @@ async function translateWithClaude(text, targetLang, maxRetries = 2, isChunk = f
       console.log(`📡 调用ChatGPT API (尝试 ${attempt}/${maxRetries})...`);
 
       const response = await openai.chat.completions.create({
-        model: 'gpt-5.1',
+        model: 'gpt-6.1-terra',
+        reasoning_effort: 'none',
         max_completion_tokens: 20000,
         temperature: 0,
         messages: [
