@@ -8,7 +8,7 @@ keywords:
   - SSD1306
   - U8g2
   - xvf3800
-image: https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_board_overview.jpg
+image: https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_case.png
 slug: /respeaker_44mm_xiao_i2c_display
 sku: 100066841,100065276
 last_update:

@@ -10,7 +10,7 @@ last_update:
   date: 6/12/2024
   author: Lakshantha/Youjiang
 createdAt: '2023-03-02'
-updatedAt: '2026-09-28'
+updatedAt: '2026-11-04'
 url: https://wiki.seeedstudio.com/es/reComputer_J4012_Flash_Jetpack/
 ---
 
@@ -30,7 +30,7 @@ La placa portadora J401 es una potente placa de expansión que admite módulos N
 ## Características
 
 - **Placa portadora de rendimiento excepcional:** Admite el módulo NVIDIA Jetson Orin NX/Nano, aprovechando una potente capacidad de cómputo para abordar tareas difíciles con facilidad
-- **Conectividad versátil:** Ofrece 1 puerto Gigabit Ethernet para redes, 4 puertos USB 3.2 Type-A (10 Gbps), 1 puerto USB2.0 Type-C y 1 conector CAN para una rápida transferencia de datos
+- **Conectividad versátil:** Ofrece 1 puerto Ethernet Gigabit para redes, 4 puertos USB 3.2 Type-A (10Gbps), 1 puerto USB2.0 Type-C, 1 conector CAN para transferencia rápida de datos
 - **Almacenamiento flexible y expansión inalámbrica:** Equipada con 1 ranura M.2 Key M 2280 y 1 ranura M.2 Key E, ofreciendo amplio espacio para un almacenamiento flexible y expansión de conectividad inalámbrica
 - **Periféricos avanzados compatibles:** Incorpora 2 conectores de cámara CSI de 15 pines, 1 HDMI 2.1, 1 ventilador y 1 RTC para múltiples periféricos
 - **Amplio rango de voltajes de entrada:** De 9-19 V CC, proporcionando flexibilidad en las opciones de alimentación
@@ -132,7 +132,7 @@ La placa portadora J401 es una potente placa de expansión que admite módulos N
     </tr>
     <tr>
       <td>Red</td>
-      <td colSpan={4}>1* Gigabit Ethernet (10/100/1000M)</td>
+      <td colSpan={4}>1* Ethernet Gigabit (10/100/1000M)</td>
     </tr>
     <tr>
       <td>USB</td>
@@ -187,9 +187,9 @@ La placa portadora J401 es una potente placa de expansión que admite módulos N
 
 ## Flashear JetPack
 
-Aquí mostraremos cómo flashear [Jetpack](https://developer.nvidia.com/embedded/jetpack) en un SSD NVMe conectado al reComputer J4012/ J4011/ J3010 y J3011. Todos estos dispositivos incluyen en su interior la placa portadora J401 y el procedimiento de flasheo es el mismo para todos.
+Aquí mostraremos cómo flashear [Jetpack](https://developer.nvidia.com/embedded/jetpack) en un SSD NVMe conectado al reComputer J4012/ J4011/ J3010 y J3011. Todos estos dispositivos incluyen la placa portadora J401 en su interior y el procedimiento de flasheo es el mismo para todos.
 
-La serie reComputer J40/ J30 viene con JetPack 5.1.3 preinstalado en el SSD NVMe incluido, por lo que no es necesario flashearlo. Sin embargo, si quieres volver a flashearlo con JetPack, puedes seguir esta guía.
+La serie reComputer J40/ J30 viene con JetPack 5.1.3 preinstalado en el SSD NVMe incluido, por lo que no necesitas flashearlo. Sin embargo, si quieres volver a flashearlo con JetPack, puedes seguir esta guía.
 
 ### Módulo compatible
 
@@ -206,7 +206,7 @@ La serie reComputer J40/ J30 viene con JetPack 5.1.3 preinstalado en el SSD NVMe
 
 :::info
 Recomendamos que utilices dispositivos host físicos con Ubuntu en lugar de máquinas virtuales.
-Consulta la siguiente tabla para preparar la máquina host.
+Consulta la tabla siguiente para preparar la máquina host.
 
 <table style={{textAlign: 'center'}}>
   <tbody>
@@ -248,13 +248,13 @@ Consulta la siguiente tabla para preparar la máquina host.
 
 :::
 
-:::tip ¿Vas a flashear desde Windows? Usa Seeed Jetson DevelopTool
+:::tip ¿Flasheando desde Windows? Usa Seeed Jetson DevelopTool
 
-El flujo de flasheo manual requiere un ordenador host con **Ubuntu**. Si vas a flashear desde un ordenador **Windows**, usa [**Seeed Jetson DevelopTool**](/jetson_developtool_overview/), nuestra GUI todo-en-uno compatible con **hosts Windows** que te permite flashear con un solo clic, sin necesidad de comandos.
+El flujo de flasheo manual requiere un PC host con **Ubuntu**. Si estás flasheando desde un ordenador con **Windows**, utiliza [**Seeed Jetson DevelopTool**](/es/jetson_developtool_overview/) — nuestra interfaz gráfica todo en uno que admite **hosts Windows** y permite un flasheo sencillo con un solo clic (Flash Center) sin necesidad de comandos.
 
-- [Descripción general de Seeed Jetson DevelopTool](/jetson_developtool_overview/)
-- [Instalación (Ubuntu / Windows)](/jetson_developtool_installation/)
-- [Flashear firmware con Flash Center](/jetson_developtool_flash_firmware/)
+- [Descripción general de Seeed Jetson DevelopTool](/es/jetson_developtool_overview/)
+- [Instalación (Ubuntu / Windows)](/es/jetson_developtool_installation/)
+- [Flashear firmware con Flash Center](/es/jetson_developtool_flash_firmware/)
 
 :::
 
@@ -262,7 +262,7 @@ El flujo de flasheo manual requiere un ordenador host con **Ubuntu**. Si vas a f
 
 :::note
 
-- No recomendamos utilizar máquinas virtuales ni Ubuntu con arquitectura ARM para el flasheo.
+- No recomendamos usar máquinas virtuales ni Ubuntu en arquitectura ARM para flashear.
 - Antes de continuar con los pasos de instalación, debemos asegurarnos de que la placa esté en modo de recuperación forzada.
 
 :::
@@ -273,15 +273,15 @@ El flujo de flasheo manual requiere un ordenador host con **Ubuntu**. Si vas a f
 
 <summary> Paso a paso </summary>
 
-**Paso 1.** Utiliza un cable puente para conectar el pin **FC REC** y el pin **GND**.
+**Paso 1.** Usa un cable puente para conectar el pin **FC REC** y el pin **GND**.
 
 <table align="center">
 <thead>
   <tr>
     <th> </th>
-    <th>Encabezado de botón</th>
+    <th>Cabecera de botón</th>
     <th>Descripción</th>
-    <th>Encabezado de botón</th>
+    <th>Cabecera de botón</th>
     <th>Descripción</th>
   </tr>
 </thead>
@@ -326,7 +326,7 @@ El flujo de flasheo manual requiere un ordenador host con **Ubuntu**. Si vas a f
 </tbody>
 </table>
 
-**Paso 2.** Enciende la reComputer conectando el cable incluido del adaptador de corriente y conecta la placa al PC host con Ubuntu con un cable de transmisión de datos USB Type-C
+**Paso 2.** Enciende el reComputer conectando el cable incluido desde el adaptador de corriente y conecta la placa al PC host con Ubuntu con un cable de transmisión de datos USB Type-C
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/2.png"/></div>
 
@@ -384,17 +384,19 @@ sudo apt install qemu-user-static sshpass abootimg nfs-kernel-server libxml2-uti
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+{/* Legacy DRAM PCN notice, retained for reference.
 :::caution
-NVIDIA ha actualizado la DRAM utilizada en sus módulos. Para garantizar la compatibilidad con los nuevos módulos, hemos actualizado JetPack en consecuencia. La versión actualmente estable y compatible es `JetPack 5.1.3`.
-Si la DRAM de tu módulo es de `Hynix` (esto se puede identificar por las marcas en el encapsulado del chip), se recomienda flashear `JetPack 5.1.3`.
+NVIDIA has updated the DRAM used in its modules. To ensure compatibility with the new modules, we have updated JetPack accordingly. The currently stable and supported version is `JetPack 5.1.3`.
+If the DRAM on your module is from `Hynix` (this can be identified from the markings on the chip package), it is recommended to flash `JetPack 5.1.3`.
 :::
+*/}
 
 <Tabs>
 <TabItem value="JP5.1.1" label="JP5.1.1">
 
-Aquí usaremos NVIDIA L4T 35.3.1 para instalar Jetpack 5.1.1 en la reComputer
+Aquí usaremos NVIDIA L4T 35.3.1 para instalar Jetpack 5.1.1 en el reComputer
 
-**Paso 1:** [Descarga](https://developer.nvidia.com/embedded/jetson-linux-r3531) los controladores de NVIDIA en el PC host. Los controladores necesarios se muestran a continuación:
+**Paso 1:** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3531) los controladores de NVIDIA en el PC host. Los controladores necesarios se muestran a continuación:
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
 
@@ -440,7 +442,7 @@ Si tu dispositivo Jetson tarda mucho en abrir el escritorio, vuelve a conectar l
 
 **Paso 5 (Opcional):** Instalar Nvidia Jetpack SDK
 
-Abre la terminal en el **dispositivo Jetson** y ejecuta los siguientes comandos:
+Abre el terminal en el **dispositivo Jetson** y ejecuta los siguientes comandos:
 
 ```bash
 sudo apt update
@@ -451,9 +453,9 @@ sudo apt install nvidia-jetpack
 
 <TabItem value="JP5.1.2" label="JP5.1.2">
 
-Aquí usaremos NVIDIA L4T 35.4.1 para instalar Jetpack 5.1.2 en la reComputer
+Aquí usaremos NVIDIA L4T 35.4.1 para instalar Jetpack 5.1.2 en el reComputer
 
-**Paso 1:** [Descarga](https://developer.nvidia.com/embedded/jetson-linux-r3541) los controladores de NVIDIA en el PC host. Los controladores necesarios se muestran a continuación:
+**Paso 1:** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3541) los controladores de NVIDIA en el PC host. Los controladores necesarios se muestran a continuación:
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
 
@@ -519,7 +521,7 @@ Si tu dispositivo Jetson tarda mucho en abrir el escritorio, vuelve a conectar l
 
 **Paso 7 (Opcional):** Instalar Nvidia Jetpack SDK
 
-Abre la terminal en el **dispositivo Jetson** y ejecuta los siguientes comandos:
+Abre el terminal en el **dispositivo Jetson** y ejecuta los siguientes comandos:
 
 ```bash
 sudo apt update
@@ -530,7 +532,7 @@ sudo apt install nvidia-jetpack
 
 <TabItem value="JP5.1.3" label="JP5.1.3">
 
-Aquí instalaremos Jetpack 5.1.3 en la reComputer.
+Aquí instalaremos Jetpack 5.1.3 en el reComputer.
 
 **Paso 1:** Descarga la imagen del sistema en tu PC con Ubuntu correspondiente al módulo Jetson que estás utilizando:
 
@@ -554,21 +556,21 @@ Aquí instalaremos Jetpack 5.1.3 en la reComputer.
     <tr>
       <td>Orin NX 8GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EcAN8eoa1m1MvKCN4p4VkMIBMZWuIj4OFrcH4uUx0Amxvg?e=Re90iJ" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EcAN8eoa1m1MvKCN4p4VkMIBMZWuIj4OFrcH4uUx0Amxvg?e=Re90iJ" target="_blank" rel="noopener noreferrer">Descargar</a>
       </td>
       <td>4FDD5F05EE83F425AD1D8E2768BDF35FA68D3F1143B09C2FB9537CBFD1A9D5EC</td>
     </tr>
     <tr>
       <td>Orin Nano 8GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZnkTHuxWIxHtwNs5mzjnPIBiFuB-Ym8zYVJb13Cnl0uqg?e=2U9i4S" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZnkTHuxWIxHtwNs5mzjnPIBiFuB-Ym8zYVJb13Cnl0uqg?e=2U9i4S" target="_blank" rel="noopener noreferrer">Descargar</a>
       </td>
       <td>6A002620B6E40673A39710F0ECC1C56CB5750480B799F97BB7DE4A5B6F49C527</td>
     </tr>
     <tr>
       <td>Orin Nano 4GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/ERwQtvZuYzdAoue4OzAH5kUBah_jgt9sPTNj2CeFRZTdNg?e=lbFjb6" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/ERwQtvZuYzdAoue4OzAH5kUBah_jgt9sPTNj2CeFRZTdNg?e=lbFjb6" target="_blank" rel="noopener noreferrer">Descargar</a>
       </td>
       <td>63A3D59185BDB286452CA7774DD528F5087249B8065D902C9181703010B7836A</td>
     </tr>
@@ -633,40 +635,40 @@ Aquí usaremos NVIDIA L4T 36.3 para instalar Jetpack 6.0 en el reComputer
     <tr>
       <td>Orin NX 16GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EavQHXoSEg9PuLs4vuujXLcB0-GW6Ti1zHGL2UHzgS6TWg?e=J7oRrf" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EavQHXoSEg9PuLs4vuujXLcB0-GW6Ti1zHGL2UHzgS6TWg?e=J7oRrf" target="_blank" rel="noopener noreferrer">Descargar</a>
       </td>
       <td>
-        <a href="https://szseeedstudio-my.sharepoint.cn/:u:/g/personal/youjiang_yu_szseeedstudio_partner_onmschina_cn/EbEZRxHDtgBDjBrHK_7ltfEB6JBa3VGXLx3meNc0OJUL_g?e=8MNsTg" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://szseeedstudio-my.sharepoint.cn/:u:/g/personal/youjiang_yu_szseeedstudio_partner_onmschina_cn/EbEZRxHDtgBDjBrHK_7ltfEB6JBa3VGXLx3meNc0OJUL_g?e=8MNsTg" target="_blank" rel="noopener noreferrer">Descargar</a>
       </td>
       <td>20b38d9524327fd714c37cb293036006e070b5335d6b4f6978a862be51c3db52</td>
     </tr>
     <tr>
       <td>Orin NX 8GB</td>
       <td>
-      <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EcfUdbmSiOBFo_Po-Cui3jkBDORKexZ4S43Jde5XApqdeQ?e=zqealW" target="_blank" rel="noopener noreferrer">Download</a>
+      <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EcfUdbmSiOBFo_Po-Cui3jkBDORKexZ4S43Jde5XApqdeQ?e=zqealW" target="_blank" rel="noopener noreferrer">Descargar</a>
       </td>
       <td>
-      <a href="https://szseeedstudio-my.sharepoint.cn/:u:/g/personal/youjiang_yu_szseeedstudio_partner_onmschina_cn/EQawJy3jmKBAmJgHght-vVUBHbsC3vtlvMsYfW7vsie3LQ?e=vor3t3" target="_blank" rel="noopener noreferrer">Download</a>
+      <a href="https://szseeedstudio-my.sharepoint.cn/:u:/g/personal/youjiang_yu_szseeedstudio_partner_onmschina_cn/EQawJy3jmKBAmJgHght-vVUBHbsC3vtlvMsYfW7vsie3LQ?e=vor3t3" target="_blank" rel="noopener noreferrer">Descargar</a>
       </td>
       <td>da966e7616ed86b45e184b6db9c3eb81e779a5f4524f6c3c5610e56c53532fe1</td>
     </tr>
     <tr>
       <td>Orin Nano 8GB</td>
       <td>
-      <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EauK-aXvruxHsC1-bAmTwZkBNB0PsvPX6S6oV4Q1UrAUFw?e=rytWvU" target="_blank" rel="noopener noreferrer">Download</a>
+      <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EauK-aXvruxHsC1-bAmTwZkBNB0PsvPX6S6oV4Q1UrAUFw?e=rytWvU" target="_blank" rel="noopener noreferrer">Descargar</a>
       </td>
       <td>
-      <a href="https://szseeedstudio-my.sharepoint.cn/:u:/g/personal/youjiang_yu_szseeedstudio_partner_onmschina_cn/EeJP8SNF76BKiJg2e-FKNd4BhJwlWiMbLcT6Y286tRO7JQ?e=ct6qLf" target="_blank" rel="noopener noreferrer">Download</a>
+      <a href="https://szseeedstudio-my.sharepoint.cn/:u:/g/personal/youjiang_yu_szseeedstudio_partner_onmschina_cn/EeJP8SNF76BKiJg2e-FKNd4BhJwlWiMbLcT6Y286tRO7JQ?e=ct6qLf" target="_blank" rel="noopener noreferrer">Descargar</a>
       </td>
       <td>e0fa101c5df6f507d123c2332e9fedea0ac54f8a5253cb28e71fdff01147fa68</td>
     </tr>
     <tr>
       <td>Orin Nano 4GB</td>
       <td>
-      <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EcHfrgY9GxVNiwGh6YTB50cBCc5QcKgnGpTZQfv94x4VNw?e=Rl73Zh" target="_blank" rel="noopener noreferrer">Download</a>
+      <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EcHfrgY9GxVNiwGh6YTB50cBCc5QcKgnGpTZQfv94x4VNw?e=Rl73Zh" target="_blank" rel="noopener noreferrer">Descargar</a>
       </td>
       <td>
-      <a href="https://szseeedstudio-my.sharepoint.cn/:u:/g/personal/youjiang_yu_szseeedstudio_partner_onmschina_cn/ERQJluPq9X1LmpLXTSGZVMwBVg9ikWw8veG2aOdHv504Gw?e=hujab4" target="_blank" rel="noopener noreferrer">Download</a>
+      <a href="https://szseeedstudio-my.sharepoint.cn/:u:/g/personal/youjiang_yu_szseeedstudio_partner_onmschina_cn/ERQJluPq9X1LmpLXTSGZVMwBVg9ikWw8veG2aOdHv504Gw?e=hujab4" target="_blank" rel="noopener noreferrer">Descargar</a>
       </td>
       <td>80ebeac0a843baa2c3104ee6341d44f39a2cfab1c9c725e176c7b2a219b79dfc</td>
     </tr>
@@ -740,28 +742,28 @@ Aquí usaremos NVIDIA L4T 36.4 para instalar Jetpack 6.1 en el reComputer
     <tr>
       <td>Orin NX 16GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAeJrT8r6rJSKVpp2_32UtQAZJzy4wNyCuHqVSCy0f-q4U?e=84CkEW" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAeJrT8r6rJSKVpp2_32UtQAZJzy4wNyCuHqVSCy0f-q4U?e=84CkEW" target="_blank" rel="noopener noreferrer">Descargar</a>
       </td>
       <td> b848e327b87c408565b899a11c52022b42df6de4f3dce1e5470cb2a7baccc898 </td>
     </tr>
     <tr>
       <td>Orin NX 8GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQB9gz3ZuAZ1Rb_ml6eY-5eCAV-k2piT1qWtbedMSEUfyzk?e=LTL5kI" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQB9gz3ZuAZ1Rb_ml6eY-5eCAV-k2piT1qWtbedMSEUfyzk?e=LTL5kI" target="_blank" rel="noopener noreferrer">Descargar</a>
       </td>
       <td> 3839c99fc9e2da1f35de824c42b7bb56f9660d8f4a6ce68b196c6cb50d5d4fb4 </td>
     </tr>
     <tr>
       <td>Orin Nano 8GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQDfJ9e2HfndQKxZp7e2_A_0Ab97_Oe0zA53nK6AZ6EHDYs?e=B3tvCO" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQDfJ9e2HfndQKxZp7e2_A_0Ab97_Oe0zA53nK6AZ6EHDYs?e=B3tvCO" target="_blank" rel="noopener noreferrer">Descargar</a>
       </td>
       <td> a0863e7209351f9165cf6bd2d756a6a726b2e8fc1fa54b5d66279d5b136a3a33 </td>
     </tr>
     <tr>
       <td>Orin Nano 4GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQDrUdIOhLv6SrDpKbnUCnfgAR9URACZr46gifnBSEdOphA?e=TNUkWg" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQDrUdIOhLv6SrDpKbnUCnfgAR9URACZr46gifnBSEdOphA?e=TNUkWg" target="_blank" rel="noopener noreferrer">Descargar</a>
       </td>
       <td> a40edfbcda9a7a07fbf72ca4e3149d171236f5ede2c4e3a5e243da77562f9b13 </td>
     </tr>
@@ -814,7 +816,7 @@ Aquí usaremos NVIDIA L4T 36.4.3 para instalar Jetpack 6.2 en el reComputer
 
 :::danger
 Si estás utilizando un módulo **Orin NX 16GB/8GB**, **no habilites el modo MAXN SUPER**.
-La capacidad de refrigeración de la placa carrier reComputer J401 es insuficiente para soportarlo, y forzar este modo puede provocar daños permanentes en el módulo.
+La capacidad de refrigeración de la placa carrier reComputer J401 es insuficiente para soportarlo, y forzar este modo puede causar daños permanentes al módulo.
 :::
 
 **Paso 1:** Descarga la imagen del sistema en tu PC con Ubuntu correspondiente al módulo Jetson que estás utilizando:
@@ -879,7 +881,7 @@ sudo tar xpf mfi_xxxx.tar.gz
 # For example: sudo tar xpf mfi_recomputer-orin-nano-8g-j401-6.2-36.4.3-2025-04-07.tar.gz
 ```
 
-**Paso 3:** Ve al directorio descomprimido y ejecuta el siguiente comando para grabar el sistema JetPack en el SSD NVMe:
+**Paso 3:** Navega al directorio descomprimido y ejecuta el siguiente comando para flashear el sistema JetPack en el SSD NVMe:
 
 ```bash
 cd mfi_xxxx
@@ -907,11 +909,11 @@ Completa la **Configuración del sistema** según tus necesidades.
 
 <TabItem value="JP7.2" label="JP7.2">
 
-Aquí utilizaremos NVIDIA L4T 39.2.0 para instalar JetPack 7.2 en la serie reComputer Classic.
+Aquí usaremos NVIDIA L4T 39.2.0 para instalar JetPack 7.2 en la serie reComputer Classic.
 
 :::danger
 Si estás utilizando un módulo **Orin NX 16GB/8GB**, **no habilites el modo MAXN SUPER**.
-La capacidad de refrigeración de la placa carrier reComputer J401 es insuficiente para soportarlo, y forzar este modo puede provocar daños permanentes en el módulo.
+La capacidad de refrigeración de la placa carrier reComputer J401 es insuficiente para soportarlo, y forzar este modo puede causar daños permanentes al módulo.
 :::
 
 **Paso 1:** Descarga la imagen del sistema en tu PC con Ubuntu correspondiente al módulo Jetson que estás utilizando:
@@ -971,7 +973,7 @@ sudo tar xpf mfi_xxxx.tar.gz
 # For example: sudo tar xpf mfi_recomputer-orin-nx-16g-j401-7.2.0-39.2.0-2026-08-28.tar.gz
 ```
 
-**Paso 3:** Ve al directorio descomprimido y ejecuta el siguiente comando para grabar el sistema JetPack en el SSD NVMe:
+**Paso 3:** Navega al directorio descomprimido y ejecuta el siguiente comando para flashear el sistema JetPack en el SSD NVMe:
 
 ```bash
 cd mfi_xxxx
@@ -1023,7 +1025,7 @@ Completa la **Configuración del sistema** según tus necesidades.
 
 ## Soporte técnico y debate sobre el producto
 
-Gracias por elegir nuestros productos. Estamos aquí para ofrecerte diferentes tipos de soporte y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para adaptarnos a diferentes preferencias y necesidades.
+Gracias por elegir nuestros productos. Estamos aquí para ofrecerte diferentes tipos de soporte y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para adaptarnos a distintas preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

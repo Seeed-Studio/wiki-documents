@@ -436,7 +436,9 @@ function generateEnhancedPrompt(targetLang, pathPrefix, isChunk = false, chunkIn
 ${glossaryPairs}
 
 3. **Front Matter处理**：
-   - 只翻译 title 和 description 字段的值
+   - 只翻译 title、description、sidebar_label、pagination_label 和 keywords 字段的自然语言内容
+   - 翻译 keywords 时，保持列表数量及顺序不变，保留产品名称、型号、品牌及技术缩写
+   - 其他字段的名称、值、数据类型及结构必须保持不变
    - **不要修改 slug 字段的值，也不要为 slug 添加任何语言前缀**
 
 4. **缩进保持**：
@@ -808,7 +810,8 @@ async function translateWithClaude(text, targetLang, maxRetries = 2, isChunk = f
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       try {
         const response = await openai.chat.completions.create({
-          model: 'gpt-5.1',
+          model: 'gpt-6.1-terra',
+          reasoning_effort: 'none',
           max_completion_tokens: 20000,
           temperature: 0,
           messages: [
@@ -836,7 +839,8 @@ async function translateWithClaude(text, targetLang, maxRetries = 2, isChunk = f
       console.log(`📡 调用ChatGPT API (尝试 ${attempt}/${maxRetries})...`);
 
       const response = await openai.chat.completions.create({
-        model: 'gpt-5.1',
+        model: 'gpt-6.1-terra',
+        reasoning_effort: 'none',
         max_completion_tokens: 20000,
         temperature: 0,
         messages: [

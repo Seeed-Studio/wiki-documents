@@ -7,12 +7,12 @@ keywords:
   - jetapck
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /flash/jetpack_to_selected_product
-sku: E2025032601,114110314,110110191,100020039,114110311,114110327,102111001,114993489,110110146,114110247,E24081601,100003716,100006184,100046979,100002634
+sku: E2025032601,114110314,110110191,100020039,114110311,114110327,102111001,114993489,110110146,114110247,E24081601,100003716,100006184,100046979,100002634,100060965
 last_update:
-  date: 10/22/2026
+  date: 11/30/2026
   author: robotics group
 createdAt: '2025-06-27'
-updatedAt: '2026-10-22'
+updatedAt: '2026-11-30'
 url: https://wiki.seeedstudio.com/es/flash/jetpack_to_selected_product/
 ---
 
@@ -23,6 +23,7 @@ import { PrepareRequirementsMini,PrepareRequirementsRobotics, PrepareRequirement
 import { ProductSelect } from '@site/src/components/jetson/JetsonSelect';
 import { RecoveryRobotics, RecoveryMini, RecoverySuper, RecoveryClassic, RecoveryIndustrial, RecoveryReserver, RecoveryJ501, RecoveryJ501Mini, RecoveryJ501Robotics} from '@site/src/components/jetson/FlashCodeBlock'; 
 import {PrepareRequirementsRugged, RecoveryRugged} from '@site/src/components/jetson/FlashCodeBlock';
+import {PrepareRequirementsJ601, RecoveryJ601, ResourcesJ601} from '@site/src/components/jetson/FlashCodeBlock';
 import {productOptions as sharedProductOptions} from '@site/src/components/jetson/productData';
 
 <style>
@@ -129,6 +130,20 @@ export const productOptions = [
     l4t: ["39.2.0","36.4.3"],
     img: 'https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110310-recomputer-robotics_2.jpg',
     interfaceUsage: 'https://wiki.seeedstudio.com/es/recomputer_jetson_robotics_j401_getting_started/#interfaces-usage:~:text=to%20your%20needs.-,Interfaces%20Usage%E2%80%8B,interfaces%20of%20the%20Robotics%20J401%20board%20and%20how%20to%20use%20them.,-M.2%20Key'
+  },
+  {
+    value: 'j6015robotics',
+    label: 'reComputer J6015 (AGX Thor T5000)',
+    l4t: ["39.2.0"],
+    img: 'https://files.seeedstudio.com/wiki/other/2-reComputer-J6015.jpg',
+    interfaceUsage: 'https://wiki.seeedstudio.com/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/',
+  },
+  {
+    value: 'j6014robotics',
+    label: 'reComputer J6014 (AGX Thor T4000)',
+    l4t: ["39.2.0"],
+    img: 'https://files.seeedstudio.com/wiki/other/2-reComputer-J6015.jpg',
+    interfaceUsage: 'https://wiki.seeedstudio.com/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/',
   },
   {
     value: 'j4012classic', 
@@ -325,7 +340,7 @@ export const productOptions = [
   }}>
     <div className="alert__heading" style={{display: 'flex', alignItems: 'center'}}>
       <span style={{fontSize: '1.5rem', marginRight: '0.5rem'}}>🚀</span>
-      JetPack 6.2 con MAXN Super Mode
+      JetPack 6.2 con modo MAXN Super
     </div>
     <p>Configuraciones de rendimiento mejoradas ahora disponibles para los módulos Orin Nano y Orin NX. <a href="https://developer.nvidia.com/blog/nvidia-jetpack-6-2-brings-super-mode-to-nvidia-jetson-orin-nano-and-jetson-orin-nx-modules/" target="_blank">Más información</a></p>
     <div className="margin-top--md" style={{display: 'flex', justifyContent: 'center', gap: '0.75rem', flexWrap: 'wrap'}}>
@@ -375,6 +390,7 @@ export const productOptions = [
     <PrepareRequirementsJ501 />
     <PrepareRequirementsJ501Mini />
     <PrepareRequirementsJ501Robotics />
+    <PrepareRequirementsJ601 />
   </div>
 </div>
 
@@ -392,6 +408,7 @@ export const productOptions = [
     <RecoveryJ501 />
     <RecoveryJ501Mini />
     <RecoveryJ501Robotics />
+    <RecoveryJ601 />
   </div>
 </div>
 
@@ -401,7 +418,7 @@ export const productOptions = [
   <div className="card__body">
     <div className="admonition admonition-info">
       <div className="admonition-content">
-        <p><strong>Instala las dependencias de flasheo requeridas en tu PC host:</strong></p>
+        <p><strong>Instala las dependencias de flasheo necesarias en tu PC host:</strong></p>
       </div>
     </div>
 
@@ -472,6 +489,8 @@ export const productOptions = [
 
 ## 📚 Recursos y ejemplos
 
+<ResourcesJ601 />
+
 <div className="row margin-bottom--xl">
   <div className="col col--4">
     <div className="card height--full">
@@ -517,7 +536,7 @@ export const productOptions = [
         <h3>🔧 Código fuente</h3>
       </div>
       <div className="card__body">
-        <p>Accede al código fuente y las modificaciones de Linux for Tegra (L4T) personalizado por Seeed.</p>
+        <p>Accede al código fuente y las modificaciones del Linux for Tegra (L4T) personalizado de Seeed.</p>
       </div>
       <div className="card__footer">
         <a href="https://github.com/Seeed-Studio/Linux_for_Tegra" target="_blank" rel="noopener noreferrer"
@@ -534,7 +553,7 @@ export const productOptions = [
 
 ## 🤝 Soporte técnico y debate sobre el producto
 
-Gracias por elegir nuestros productos. Estamos aquí para ofrecerte diferentes tipos de soporte y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para adaptarnos a distintas preferencias y necesidades.
+Gracias por elegir nuestros productos. Estamos aquí para ofrecerte diferentes tipos de soporte y garantizar que tu experiencia con ellos sea lo más fluida posible. Ofrecemos varios canales de comunicación para adaptarnos a distintas preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

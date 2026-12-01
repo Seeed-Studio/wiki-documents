@@ -155,6 +155,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/rebot_t701_ht_getting_started/"><span className="step-index" aria-hidden="true">→</span><b>Quick Start</b></a>
         <a className="step-card" href="/rebot_t701_ht_control_mit/"><span className="step-index" aria-hidden="true">→</span><b>MIT Control SDK</b></a>
         <a className="step-card" href="/rebot_t701_ht_pinocchio/"><span className="step-index" aria-hidden="true">→</span><b>Pinocchio</b></a>
+        <a className="step-card" href="/rebot_t701_ht_ros2/"><span className="step-index" aria-hidden="true">→</span><b>ROS 2 SDK</b></a>
         <a className="step-card" href="/rebot_t701_ht_vr/"><span className="step-index" aria-hidden="true">→</span><b>VR Teleoperation</b></a>
       </div>
     </div>
@@ -223,6 +224,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <h4>Quick Start</h4>
         <a href="/reachymini_platforms_reachy_mini_get_started/">Reachy Mini (Wireless) Quick Start</a>
         <a href="/reachymini_platforms_reachy_mini_lite_get_started/">Reachy Mini Lite Quick Start</a>
+        <a href="/reachymini_self_check/">Reachy Mini FAQ and Self-Check Guide</a>
       </div>
       <div className="mini-track">
         <h4>Development Cases</h4>
