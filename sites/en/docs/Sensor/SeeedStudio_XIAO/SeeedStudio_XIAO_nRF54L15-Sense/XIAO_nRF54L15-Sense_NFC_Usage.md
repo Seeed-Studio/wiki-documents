@@ -7,6 +7,10 @@ keywords:
   - nfc
   - ncs
 slug: /xiao_nrf54l15_nfc
+image: https://files.seeedstudio.com/wiki/XIAO_nRF54L15/NFC/10.gif
+last_update:
+  date: 11/25/2026
+  author: lsw
 url: https://wiki.seeedstudio.com/xiao_nrf54l15_nfc/
 createdAt: '2026-11-25'
 updatedAt: '2026-11-25'
