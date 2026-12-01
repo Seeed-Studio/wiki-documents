@@ -43,7 +43,7 @@ This kit combines the XIAO nRF52840 and Wio-SX1262, supporting BLE5.0, Thread, Z
 | [Wio-SX1262](https://www.seeedstudio.com/Wio-SX1262-for-XIAO-p-6379.html) | **LoRa Module:** Semtech SX1262  <br /> **Frequency:** 862&#126;930MHz |  
 | **Wireless** | Bluetooth 5.0 / NFC |  
 | **Interface** | **XIAO nRF52840:**  <br /> - 1x UART, 1x I²C, 1x SPI (connects to SX1262)  <br /> - 1x NFC, 1x SWD, 11x GPIO (PWM)  <br /> - 6x ADC  <br /> **Wio-SX1262:**  <br />  - 1x SPI (connects to XIAO nRF52840) |  
-| **Power** | **Input Voltage:**  <br /> - Type-C: 5V  <br /> - Battery (BAT): 3.7V nominal Li-ion (4.2V full-charge)  <br /> **Battery Charging Current:** 50mA / 100mA  <br /> **Standby Power Consumption:** &lt;5µA |  
+| **Power** | **Input Voltage:**  <br /> - Type-C: 5V  <br /> - Battery (BAT): 3.7V nominal Li-ion (4.2V full-charge)  <br /> **Battery Charging Current:** 50mA / 100mA  <br /> **Standby Power Consumption:** &lt;5µA (XIAO nRF52840 board deep-sleep; whole-kit Meshtastic consumption differs — see the Consumption Calculation Sheet on the [product page](https://www.seeedstudio.com/XIAO-nRF52840-Wio-SX1262-Kit-for-Meshtastic-p-6400.html)). |  
 | **Operating Temperature** | -40°C &#126; 65°C |  
 | **Dimensions** | 21 x 17.8 mm (XIAO PCB footprint); assembled stack: 21 x 17 x 22 mm |  
 
@@ -60,6 +60,8 @@ This kit combines the XIAO nRF52840 and Wio-SX1262, supporting BLE5.0, Thread, Z
 ## Get Started
 
 The XIAO nRF52840 & Wio-SX1262 Kit comes pre-flashed with the Meshtastic firmware, allowing you to get started quickly.
+
+Connect the included IPEX FPC LoRa antenna to the Wio-SX1262 IPEX connector before first use. Do not transmit without an antenna connected.
 
 ### Flash Firmware
 
@@ -83,17 +85,25 @@ Connect the kit to your PC, select the device to `Seeed` → `Seeed XIAO nRF5284
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/filw-flash.png" alt="pir" width={800} height="auto" /></p>
 
-Click `Enter DFU Mode`, there will be a serial port named `XIAO-xxx`, click and connect it, and there should be a driver named `XIAO-xxx` display.
+Click `Enter DFU Mode` and select the serial port named `XIAO-xxx`; a USB drive named `XIAO-xxx` (UF2 bootloader) appears. Click `Download UF2` in the flasher to save the firmware file, then drag the .uf2 onto the `XIAO-xxx` drive; the device reboots after copying. If the drive does not appear, double-click the RST button to enter DFU mode (required on older bootloaders).
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/52840-connect.png" alt="pir" width={800} height="auto" /></p>
 
-Drag the UF2 file to the DFU drive. Firmware should be flashed after the file is downloaded and the device reboots.
+If the device does not boot, double-click RST to mount the `XIAO-xxx` UF2 drive and drag a fresh .uf2 to recover.
 
 ### Check the Node Name
 
 Visit [Meshtastic Flasher](https://flasher.meshtastic.org/) and open the `Serial Monitor`, search for `nodenum` to find the corresponding node ID.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/device-name3.png" alt="pir" width={800} height="auto" /></p>
+
+:::tip
+The last four digits of nodenum are the device-name suffix in the app (e.g., nodenum 0x9e20d02c → Meshtastic_d02c).
+:::
+
+### Connected to battery
+
+Use a qualified 3.7 V Li-ion battery with protection circuit. When soldering, the negative pad is the side closest to the USB port; positive is away from USB. Charging current is selectable 50 mA / 100 mA via P0.13 (see [XIAO nRF52840 wiki](https://wiki.seeedstudio.com/XIAO_BLE/)).
 
 ### Connect via App
 
@@ -172,12 +182,42 @@ Connect a [L76K GNSS Module](https://www.seeedstudio.com/L76K-GNSS-Module-for-Se
 
 Note: the Wio-SX1262 shipped with the XIAO ESP32-S3 kit uses a different pin configuration and is not cross-compatible with this kit.
 
+## FAQ & Troubleshooting
+
+### Device not detected / can't enter flash mode?
+
+ESP32-S3: unplug USB, hold BOOT, plug back in. nRF52840: double-click RST to mount the XIAO-xxx UF2 drive.
+
+### Bluetooth won't pair / asks for a PIN?
+
+Default pairing PIN is 123456; ensure BLE is on, forget the device and re-pair.
+
+### No GPS fix / position missing?
+
+Confirm the GNSS antenna is attached and the module is not plugged backwards; set GPS Mode = ENABLED; go outdoors with sky view; allow ~30 s cold start.
+
+### Battery shows "Plugged in" or a wrong level?
+
+On USB the app reports "Plugged in". The ESP32-S3 has no battery ADC, so on-battery level is unknown/inaccurate; the nRF52840 kit can read battery voltage.
+
+### Device won't transmit / can't reach peers?
+
+Set the LoRa region first; use the same channel + modem preset as peers; keep the LoRa antenna connected.
+
+### Settings/channels gone after flashing?
+
+"Full Erase and Install" wipes all node config; export before flashing and re-import afterwards.
+
+### How to update firmware?
+
+ESP32-S3: Web Flasher / serial (no OTA). nRF52840: UF2 drag-and-drop / Web Flasher; recover a non-booting device by double-click RST and dragging a fresh .uf2.
+
 ## Resource
 ### File Resources
 
 - **[PDF]** [Xiao Reference Design](https://files.seeedstudio.com/wiki/XIAO/XIAO-Reference-Design.pdf)
-- **[PDF]** [Seeed Studio XlAO nRF52840 BLE Communication Distance Test Report](https://files.seeedstudio.com/wiki/XIAO-BLE/Seeed_XIAO_BLE_nRF52840_BLE_Communication_Distance_Test_Report.pdf)
-- **[ZIP]** [Seeed Studio XlAO nRF52840 CE |FCC|MIC](https://files.seeedstudio.com/wiki/XIAO-BLE/XIAO-nRF52840-CE-FCC-MIC.zip)
+- **[PDF]** [Seeed Studio XIAO nRF52840 BLE Communication Distance Test Report](https://files.seeedstudio.com/wiki/XIAO-BLE/Seeed_XIAO_BLE_nRF52840_BLE_Communication_Distance_Test_Report.pdf)
+- **[ZIP]** [Seeed Studio XIAO nRF52840 CE |FCC|MIC](https://files.seeedstudio.com/wiki/XIAO-BLE/XIAO-nRF52840-CE-FCC-MIC.zip)
 - **[PDF]** [nRF52840 datasheet](https://files.seeedstudio.com/wiki/XIAO-BLE/nRF52840_PS_v1.5.pdf)
 - **[PDF]** [Seeed Studio XIAO nRF52840 Schematic](https://files.seeedstudio.com/wiki/XIAO-BLE/Seeed-Studio-XIAO-nRF52840-Sense-v1.1.pdf)
 - **[ZIP]** [Seeed Studio XIAO nRF52840 KiCAD file](https://files.seeedstudio.com/wiki/XIAO-BLE/SeeedStudio_XIAO_nRF52840_v1.1_SCH&PCB.zip)
