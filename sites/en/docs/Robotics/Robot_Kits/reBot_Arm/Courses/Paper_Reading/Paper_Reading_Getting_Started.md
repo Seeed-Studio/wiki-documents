@@ -25,10 +25,10 @@ translation:
   skip: [zh-CN]
 sku: 100019336,100065783,100095532,100063143,100045679,100040187,114993666,114993667,114993668,101090144
 last_update:
-  date: 2026-10-22
+  date: 2026-12-01
   author: LiuJunJie
 createdAt: '2026-10-16'
-updatedAt: '2026-11-20'
+updatedAt: '2026-12-01'
 url: https://wiki.seeedstudio.com/robotics/paper_reading_getting_started/
 ---
 
@@ -101,6 +101,7 @@ import '/src/css/paper-reading-style.css';
       <ul className="paper-reading-directory-list">
         <li><a href="/robotics/paper_reading_smolvla/">SmolVLA — Affordable Vision-Language-Action Models</a></li>
         <li><a href="/robotics/paper_reading_evo1/">Evo-1 — Lightweight VLA</a></li>
+        <li><a href="/robotics/paper_reading_nat_vla/">NAT VLA — Streaming Action Tokens</a></li>
       </ul>
       <h3>Part 3 · π Robot Foundation Models</h3>
       <ul className="paper-reading-directory-list">
@@ -131,6 +132,7 @@ import '/src/css/paper-reading-style.css';
         <li><a href="/robotics/paper_reading_long_wam/">Long-WAM — History, Future Prediction and Control</a></li>
         <li><a href="/robotics/paper_reading_flux3/">FLUX 3 Action — Joint Prediction and Efficient Execution</a></li>
         <li><a href="/robotics/paper_reading_cosmos3/">Cosmos 3 — Omnimodal World-Action Policies</a></li>
+        <li><a href="/robotics/paper_reading_praxis_1/">Praxis-1 — From Video Pretraining to Robot Control</a></li>
       </ul>
       <h3>Part 6 · Unified Evaluation &amp; Research Summary</h3>
       <span className="paper-reading-update-badge">

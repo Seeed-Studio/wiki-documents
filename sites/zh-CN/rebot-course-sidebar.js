@@ -188,6 +188,7 @@ const sidebars = {
           items: [
             { type: 'doc', id: 'Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/cn_Paper_Reading_SMOLVLA', label: 'SmolVLA 论文精读' },
             { type: 'doc', id: 'Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/cn_Paper_Reading_EVO1', label: 'Evo-1 论文精读' },
+            { type: 'doc', id: 'Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/cn_Paper_Reading_NAT_VLA', label: 'NAT VLA 论文精读' },
           ],
         },
         // 已迁移文章使用分类；尚无文章的部分保留标题。
@@ -237,6 +238,7 @@ const sidebars = {
             { type: 'doc', id: 'Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/cn_Paper_Reading_LONG_WAM', label: 'Long-WAM 论文精读' },
             { type: 'doc', id: 'Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/cn_Paper_Reading_FLUX3', label: 'FLUX 3 Action 技术报告精读' },
             { type: 'doc', id: 'Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/cn_Paper_Reading_COSMOS3', label: 'Cosmos 3 技术报告精读' },
+            { type: 'doc', id: 'Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/cn_Paper_Reading_PRAXIS_1', label: 'Praxis-1 技术报告精读' },
           ],
         },
         {
