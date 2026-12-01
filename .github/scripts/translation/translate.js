@@ -436,7 +436,9 @@ function generateEnhancedPrompt(targetLang, pathPrefix, isChunk = false, chunkIn
 ${glossaryPairs}
 
 3. **Front Matter处理**：
-   - 只翻译 title 和 description 字段的值
+   - 只翻译 title、description、sidebar_label、pagination_label 和 keywords 字段的自然语言内容
+   - 翻译 keywords 时，保持列表数量及顺序不变，保留产品名称、型号、品牌及技术缩写
+   - 其他字段的名称、值、数据类型及结构必须保持不变
    - **不要修改 slug 字段的值，也不要为 slug 添加任何语言前缀**
 
 4. **缩进保持**：
