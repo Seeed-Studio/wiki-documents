@@ -1,6 +1,6 @@
 ---
 title: Guia rápido do reBot Arm T701 HT
-sidebar_label: Quick Start
+sidebar_label: Início Rápido
 description: Desembale e monte o reBot Arm T701 HT, instale o SDK no Ubuntu, verifique o feedback das articulações, defina as posições zero e execute as demonstrações.
 keywords:
   - reBot

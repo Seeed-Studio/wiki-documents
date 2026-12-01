@@ -1,6 +1,6 @@
 ---
 title: reBot Arm T701 HT クイックスタート
-sidebar_label: Quick Start
+sidebar_label: クイックスタート
 description: reBot Arm T701 HT を開梱して組み立て、Ubuntu に SDK をインストールし、関節のフィードバックを確認してゼロ位置を設定し、デモを実行します。
 keywords:
   - reBot
