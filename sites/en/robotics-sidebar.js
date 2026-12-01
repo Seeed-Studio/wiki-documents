@@ -267,6 +267,7 @@ const sidebars = {
   ReachyMiniSidebar: [
     backToRobotics(),
     { type: 'doc', id: `${K}/ReachyMini/ReachyMini_Getting_Started`, label: 'Getting Started' },
+    { type: 'doc', id: `${K}/ReachyMini/faq/reachymini_troubleshooting`, label: 'FAQ and Self-Check Guide' },
     {
       type: 'category',
       label: 'Development Cases',
@@ -303,6 +304,7 @@ const sidebars = {
     `${K}/reBot_Arm/T701_HT/reBot_Arm_T701_HT_Getting_Started`,
     `${K}/reBot_Arm/T701_HT/reBot_Arm_T701_HT_control_mit`,
     `${K}/reBot_Arm/T701_HT/reBot_Arm_T701_HT_pinocchio`,
+    `${K}/reBot_Arm/T701_HT/reBot_Arm_T701_HT_ros2`,
     `${K}/reBot_Arm/T701_HT/reBot_Arm_T701_HT_vr`,
   ],
 

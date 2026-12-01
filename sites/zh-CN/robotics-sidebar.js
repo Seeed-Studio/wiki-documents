@@ -296,6 +296,7 @@ const sidebars = {
   ReachyMiniSidebar: [
     backToRobotics(),
     { type: 'doc', id: `${K}/ReachyMini/cn_ReachyMini_Getting_Started`, label: '快速入门' },
+    { type: 'doc', id: `${K}/ReachyMini/faq/cn_reachymini_troubleshooting`, label: '常见问题与自我排查流程' },
     {
       type: 'category',
       label: '开发案例集成',
@@ -340,6 +341,7 @@ const sidebars = {
         `${K}/reBot_Arm/T701_HT/cn_reBot_Arm_T701_HT_Getting_Started`,
         `${K}/reBot_Arm/T701_HT/cn_reBot_Arm_T701_HT_control_mit`,
         `${K}/reBot_Arm/T701_HT/cn_reBot_Arm_T701_HT_pinocchio`,
+        `${K}/reBot_Arm/T701_HT/cn_reBot_Arm_T701_HT_ros2`,
         `${K}/reBot_Arm/T701_HT/cn_reBot_Arm_T701_HT_vr`,
       ],
     },
