@@ -1,7 +1,7 @@
 ---
-description: Configura el agarre visual sobre mesa en el reBot Arm B601-RS con una Orbbec Gemini 336 y YOLOE. Previsualiza agarres OBB, realiza la calibración mano-ojo y ejecuta el brazo con backends opcionales AnyGrasp o GraspNet-Baseline.
-title: reBot-RS Multi-Backend Visual Grasping
-sidebar_label: reBot-RS Multi-Backend Visual Grasping
+description: Configura la sujeción visual sobre mesa en el reBot Arm B601-RS con una Orbbec Gemini 336 y YOLOE. Previsualiza agarres OBB, realiza la calibración mano-ojo y ejecuta el brazo con backends opcionales AnyGrasp o GraspNet-Baseline.
+title: reBot-RS Sujeción Visual Multi-Backend
+sidebar_label: reBot-RS Sujeción Visual Multi-Backend
 keywords:
   - reBot Arm B601-RS
   - RGB-D
@@ -11,6 +11,7 @@ keywords:
   - GraspNet
   - Calibración mano-ojo
 slug: /rebot_arm_b601_rs_python_visual_grasping
+image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/obb.gif
 sku: 100019336
 last_update:
   date: 2026-11-24
@@ -52,13 +53,13 @@ import TabItem from '@theme/TabItem';
 
 <p className="text--center"><strong>AnyGrasp · GraspNet · OBB · Calibración mano-ojo · YOLOE</strong></p>
 
-Este tutorial utiliza una Orbbec Gemini 336 montada en el efector final del reBot Arm B601-RS para identificar y agarrar objetos sobre la mesa. YOLOE segmenta objetos usando etiquetas de texto. El backend de agarre estima poses de agarre a partir del contorno objetivo y los datos de profundidad. Tras la calibración mano-ojo, el software transforma los candidatos al marco de referencia de la base del robot y comprueba los límites del espacio de trabajo y la cinemática inversa (IK).
+Este tutorial utiliza una Orbbec Gemini 336 montada en el efector final del reBot Arm B601-RS para identificar y agarrar objetos sobre una mesa. YOLOE segmenta los objetos usando etiquetas de texto. El backend de sujeción estima poses de agarre a partir del contorno objetivo y los datos de profundidad. Tras la calibración mano-ojo, el software transforma los candidatos al marco de referencia de la base del robot y comprueba los límites del espacio de trabajo y la cinemática inversa (IK).
 
-Comienza previsualizando candidatos de agarre desde el backend de caja delimitadora orientada (OBB) filtrada. Luego calibra la cámara y prueba un agarre con el brazo. Usa AnyGrasp o GraspNet-Baseline para estimar poses de agarre de seis grados de libertad a partir de nubes de puntos. Para un flujo de trabajo de pick-and-place con ROS 2, consulta el método ROS 2 en la [Demostración de agarre visual B601-RS](https://wiki.seeedstudio.com/es/rebot_arm_b601_rs_grasping_demo/).
+Empieza previsualizando candidatos de agarre desde el backend filtrado de caja delimitadora orientada (OBB). Luego calibra la cámara y prueba un agarre con el brazo. Usa AnyGrasp o GraspNet-Baseline para estimar poses de agarre de seis grados de libertad a partir de nubes de puntos. Para un flujo de trabajo de pick-and-place con ROS 2, consulta el método ROS 2 en la [Demostración de Sujeción Visual B601-RS](https://wiki.seeedstudio.com/es/rebot_arm_b601_rs_grasping_demo/).
 
 ## Prepara el hardware y el host
 
-- **Brazo robótico.** Reúne un reBot Arm B601-RS, una garra, una fuente de alimentación adecuada y un adaptador USB-a-CAN configurado. Completa primero el montaje, el ajuste de la posición cero y las comprobaciones básicas de comunicación. [Inicio rápido del B601-RS](https://wiki.seeedstudio.com/es/rebot_b601_rs_getting_started/)
+- **Brazo robótico.** Reúne un reBot Arm B601-RS, una pinza, una fuente de alimentación adecuada y un adaptador USB-a-CAN configurado. Completa primero el montaje, la configuración de la posición cero y las comprobaciones básicas de comunicación. [Inicio rápido del B601-RS](https://wiki.seeedstudio.com/es/rebot_b601_rs_getting_started/)
 - **Cámara.** Usa una Orbbec Gemini 336, un cable de datos USB 3.0 y un soporte de cámara para el efector final. El proyecto también proporciona controladores para la Orbbec Gemini 2, RealSense D405 y RealSense D435i. Vuelve a comprobar la vista de la cámara y repite la calibración mano-ojo después de sustituir la cámara o el soporte. [Configuración del SDK de la cámara](https://github.com/LAN-GER/Rebot-Arm-B601-Visual-Grasping/blob/main/docs/sdk_setup.md#cameras)
 - **Host.** Usa una máquina Ubuntu x86-64 con escritorio gráfico, Git y curl. Los scripts crean un entorno Conda llamado `rebot` con Python 3.10. AnyGrasp y GraspNet-Baseline requieren una GPU NVIDIA y un controlador compatibles.
 - **Objeto de prueba y tablero de calibración.** Prepara un plátano u otro objeto de la lista de clases configurada. Para la calibración mano-ojo, fija de forma segura un tablero de calibración ArUco a la superficie de trabajo. [Descarga el tablero ArUco de 100 mm (PDF)](https://raw.githubusercontent.com/LAN-GER/Rebot-Arm-B601-Visual-Grasping/main/examples/hand_eye/boards/aruco_100mm.pdf)
@@ -74,7 +75,7 @@ cd Rebot-Arm-B601-Visual-Grasping
 
 Abre `config/default.yaml` y establece `camera.type` para que coincida con tu dispositivo. Los valores predeterminados de la Gemini 336 son `orbbec_gemini336`, 640 × 480 y 30 FPS. Establece `camera.serial` si tienes varias cámaras del mismo modelo. Selecciona el modelo antes de ejecutar el script de configuración para que instale el controlador correspondiente.
 
-**Elige configuración automática o manual.** La configuración automática te permite instalar lo que necesitas, desde una previsualización de cámara OBB en la CPU hasta todos los backends de agarre. Elige la configuración manual para instalar las dependencias componente por componente.
+**Elige configuración automática o manual.** La configuración automática te permite instalar lo que necesites, desde una previsualización de cámara OBB en la CPU hasta todos los backends de sujeción. Elige la configuración manual para instalar las dependencias componente por componente.
 
 <div className={styles.page}>
 <GraspingTabs defaultValue="automatic" queryString="grasping-setup">
@@ -90,9 +91,9 @@ Abre `config/default.yaml` y establece `camera.type` para que coincida con tu di
   <div className="rebot-step-content">
     <h4>Comprueba e instala las dependencias</h4>
 
-Elige uno de los siguientes conjuntos de comandos. Ejecuta en orden la comprobación inicial, el script de configuración y la comprobación posterior a la instalación. Si la comprobación inicial informa de dependencias que faltan, continúa con el comando de configuración. Puedes desconectar la cámara y el brazo durante la configuración.
+Elige uno de los conjuntos de comandos siguientes. Ejecuta en orden la comprobación inicial, el script de configuración y la comprobación posterior a la instalación. Si la comprobación inicial informa de dependencias que faltan, continúa con el comando de configuración. Puedes desconectar la cámara y el brazo durante la configuración.
 
-**Solo para previsualización de cámara OBB**, puedes usar la CPU. Después de instalar y activar el entorno, continúa con la Sección 2.
+**Solo para la previsualización de cámara OBB**, puedes usar la CPU. Después de instalar y activar el entorno, continúa con la Sección 2.
 
 ```bash
 bash scripts/check_env.sh --backend obb
@@ -100,7 +101,7 @@ bash scripts/setup_env.sh --backend obb
 bash scripts/check_env.sh --backend obb
 ```
 
-**Para agarre OBB con el brazo**, añade `--robot` para instalar y comprobar el SDK de control del B601. OBB puede ejecutarse en la CPU.
+**Para sujeción OBB con el brazo**, añade `--robot` para instalar y comprobar el SDK de control del B601. OBB puede ejecutarse en la CPU.
 
 ```bash
 bash scripts/check_env.sh --backend obb --robot
@@ -118,7 +119,7 @@ bash scripts/check_env.sh
 
 - **Instala un único backend de nube de puntos.** Usa `--backend anygrasp` o `--backend graspnet` en los comandos de configuración y comprobación. Añade `--robot` si planeas agarrar con el brazo. Si la descarga de los pesos de GraspNet falla, añade `--checkpoint-file /path/to/checkpoint-rs.tar` al comando de configuración y sustituye la ruta por tu copia local.
 - **Revisa los cambios.** El script instala los componentes que faltan y reutiliza los SDK de Git existentes. Muestra los cambios y pregunta antes de cambiar versiones de dependencias, compilaciones de Conda o ramas de SDK. Introduce `y` para confirmar. Pulsar Enter, introducir `n` o ejecutar de forma no interactiva omite estos cambios. Consulta los cambios aplicados debajo de `----`.
-- **Comprueba el resultado.** Revisa el resumen debajo de `----`. El código de salida `3` significa que solo quedan elementos `[MANUAL]`. Para AnyGrasp, configura la licencia y los pesos como se describe a continuación. Para agarre con el brazo, genera la matriz mano-ojo en la Sección 3. Después de proporcionar los archivos para tu configuración, vuelve a ejecutar la comprobación con las mismas opciones.
+- **Comprueba el resultado.** Revisa el resumen debajo de `----`. El código de salida `3` significa que solo quedan elementos `[MANUAL]`. Para AnyGrasp, configura la licencia y los pesos como se describe más abajo. Para sujeción con el brazo, genera la matriz mano-ojo en la Sección 3. Después de proporcionar los archivos para tu configuración, vuelve a ejecutar la comprobación con las mismas opciones.
 
 </div>
 </div>
@@ -283,7 +284,7 @@ Para usar AnyGrasp, obtén la licencia oficial y los pesos de detección, luego 
 <div className="rebot-step-item" role="listitem">
   <span className="rebot-step-number" aria-hidden="true">1</span>
   <div className="rebot-step-content">
-    <h4>Obtén el ID de características de la máquina</h4>
+    <h4>Obtén el ID de característica de la máquina</h4>
 
 En la máquina que ejecutará la inferencia, usa la interfaz de red que utilizarás en el despliegue. Selecciona `1` para obtener el `feature_id`, luego úsalo para solicitar la licencia y los pesos correspondientes. [Official AnyGrasp license registration](https://github.com/graspnet/anygrasp_sdk/tree/main/license_registration)
 
@@ -337,22 +338,22 @@ bash scripts/anygrasp_license.sh --backend anygrasp_filtered 2 "/path/to/deliver
   <div className="rebot-step-content">
     <h4>Verifica la instalación</h4>
 
-Revisa el estado de la licencia y los pesos debajo de `----`. `[PARTIAL]` y el código de salida `3` significan que la licencia está lista y que los pesos de detección aún faltan. Una vez que tengas los pesos, pasa la ruta a `checkpoint_detection.tar` directamente a la opción `2`. Si el script informa `[ERROR]`, comprueba la causa indicada, como una discrepancia en el ID de la máquina o pesos ilegibles. Vuelve a ejecutar la comprobación del entorno de AnyGrasp.
+Revisa el estado de la licencia y los pesos debajo de `----`. `[PARTIAL]` y el código de salida `3` significan que la licencia está lista y que los pesos de detección aún faltan. Una vez que tengas los pesos, pasa la ruta a `checkpoint_detection.tar` directamente a la opción `2`. Si el script informa `[ERROR]`, revisa la causa indicada, como una discrepancia en el ID de la máquina o pesos ilegibles. Vuelve a ejecutar la comprobación del entorno de AnyGrasp.
 
 ```bash
 bash scripts/check_env.sh --backend anygrasp
 ```
 
-Una vez que la comprobación pase, usa la vista previa de cámara de AnyGrasp en la Sección 5 para verificar la carga del modelo y la inferencia.
+Una vez que la comprobación se complete correctamente, usa la vista previa de cámara de AnyGrasp en la Sección 5 para verificar la carga del modelo y la inferencia.
 
 </div>
 </div>
 
 </div>
 
-## 2. Previsualizar fotogramas de la cámara y candidatos de agarre
+## 2. Previsualiza fotogramas de la cámara y candidatos de agarre
 
-Ejecuta `conda activate rebot` antes de lanzar los ejemplos. Usan `scripts/run_python.sh` para ejecutar Python desde ese entorno. De forma predeterminada, el lanzador aísla `rebot` de `PYTHONPATH`, `LD_LIBRARY_PATH` y paquetes Python de usuario heredados, de modo que no se carguen dependencias de ROS Humble u otros entornos. [Python launcher](https://github.com/LAN-GER/Rebot-Arm-B601-Visual-Grasping/blob/main/docs/sdk_setup.md#python-launcher)
+Ejecuta `conda activate rebot` antes de lanzar los ejemplos. Estos usan `scripts/run_python.sh` para ejecutar Python desde ese entorno. De forma predeterminada, el lanzador aísla `rebot` de `PYTHONPATH`, `LD_LIBRARY_PATH` y de los paquetes de usuario de Python heredados, para que no se carguen dependencias de ROS Humble u otros entornos. [Python launcher](https://github.com/LAN-GER/Rebot-Arm-B601-Visual-Grasping/blob/main/docs/sdk_setup.md#python-launcher)
 
 <div className="rebot-step-flow" role="list">
 
@@ -389,14 +390,14 @@ bash examples/obb_filtered/run.sh
   <div className="rebot-step-content">
     <h4>Compara candidatos de agarre</h4>
 
-Pulsa **G** en la ventana de imagen para guardar una captura y comparar los candidatos sin filtrar y filtrados para el mismo fotograma. Confirma que la máscara cubre el objetivo y que el centro de agarre filtrado y el eje de apertura de la pinza se adaptan al objeto. Pulsa **Q** o **Esc** para salir. Para inspeccionar la calidad de la segmentación o de la nube de puntos, ejecuta `bash examples/camera_check/run.sh --target-class "yellow banana"`. [Filtered OBB details](https://github.com/LAN-GER/Rebot-Arm-B601-Visual-Grasping/blob/main/docs/obb_filtered.md)
+Pulsa **G** en la ventana de imagen para guardar una captura y comparar los candidatos sin filtrar y filtrados para el mismo fotograma. Confirma que la máscara cubre el objetivo y que el centro de agarre filtrado y el eje de apertura de la pinza se adaptan al objeto. Pulsa **Q** o **Esc** para salir. Para inspeccionar la segmentación o la calidad de la nube de puntos, ejecuta `bash examples/camera_check/run.sh --target-class "yellow banana"`. [Filtered OBB details](https://github.com/LAN-GER/Rebot-Arm-B601-Visual-Grasping/blob/main/docs/obb_filtered.md)
 
 </div>
 </div>
 
 </div>
 
-## 3. Realizar la calibración mano-ojo
+## 3. Realiza la calibración mano-ojo
 
 <div className="rebot-step-flow" role="list">
 
@@ -429,7 +430,7 @@ bash examples/hand_eye/run.sh --check-marker
   <div className="rebot-step-content">
     <h4>Comprueba la conexión del brazo</h4>
 
-En `sdk/reBotArm_control_py/config/rebotarm.yaml`, confirma que `hardware_yaml: rebotarm_rs.yaml` está configurado. Comprueba la interfaz CAN y el modelo cinemático para ese perfil de hardware. Sustituye el `can0` de ejemplo por el nombre de la interfaz que configuraste. [SDK de control B601-RS y configuración CAN](https://wiki.seeedstudio.com/es/rebot_arm_b601_rs_pinocchio_meshcat/)
+En `sdk/reBotArm_control_py/config/rebotarm.yaml`, confirma que `hardware_yaml: rebotarm_rs.yaml` está configurado. Comprueba la interfaz CAN y el modelo cinemático para ese perfil de hardware. Sustituye el `can0` de ejemplo por el nombre de la interfaz que configuraste. [B601-RS control SDK and CAN setup](https://wiki.seeedstudio.com/es/rebot_arm_b601_rs_pinocchio_meshcat/)
 
 ```bash
 ip -details link show can0
@@ -454,7 +455,7 @@ bash examples/hand_eye/run.sh
 ```
 
 <div className="text--center">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/Cal.gif" alt="Demostración de calibración automática mano-ojo de reBot Arm B601-RS" width={1138} height={640} loading="lazy" style={{ height: 'auto' }} />
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/Cal.gif" alt="Demostración de calibración automática mano-ojo del reBot Arm B601-RS" width={1138} height={640} loading="lazy" style={{ height: 'auto' }} />
 </div>
 
 </div>
@@ -465,9 +466,9 @@ bash examples/hand_eye/run.sh
   <div className="rebot-step-content">
     <h4>Verifica el resultado de la calibración</h4>
 
-Confirma que el terminal informa `[OK] Saved to .../hand_eye.npz` para la ejecución actual. Si el script informa menos de 15 muestras válidas, ajusta la posición de la placa o la iluminación para que el marcador sea visible desde más poses y luego ejecuta la calibración de nuevo.
+Confirma que la terminal informa `[OK] Saved to .../hand_eye.npz` para la ejecución actual. Si el script informa menos de 15 muestras válidas, ajusta la posición de la placa o la iluminación para que el marcador sea visible desde más poses y luego ejecuta la calibración de nuevo.
 
-El archivo de calibración de Gemini 336 es `config/calibration/orbbec_gemini336/hand_eye.npz`. Para otras cámaras, la salida va al directorio de modelo correspondiente bajo `config/calibration/`. En `config/default.yaml`, comprueba `calibration.hand_eye_path`. Las rutas relativas se resuelven desde `config/`. Luego comprueba las dependencias del brazo y el archivo de calibración.
+El archivo de calibración de la Gemini 336 es `config/calibration/orbbec_gemini336/hand_eye.npz`. Para otras cámaras, la salida va al directorio de modelo correspondiente bajo `config/calibration/`. En `config/default.yaml`, comprueba `calibration.hand_eye_path`. Las rutas relativas se resuelven desde `config/`. Luego comprueba las dependencias del brazo y el archivo de calibración.
 
 ```bash
 bash scripts/check_env.sh --backend obb --robot
@@ -508,7 +509,7 @@ bash examples/obb_filtered/run.sh --execute --target-class "yellow banana"
 Espera a que el brazo se detenga en la pose de espera. Pulsa **G** en la ventana de imagen para capturar la escena actual y seleccionar un candidato de sujeción filtrado que supere las comprobaciones. El programa omite el intento si no encuentra objetivo o ningún candidato ejecutable. Pulsa **Q** o **Esc** para finalizar la sesión.
 
 <div className="text--center">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/obb.gif" alt="Demostración de sujeción OBB filtrada con reBot Arm B601-RS" loading="lazy" style={{ height: 'auto' }} />
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/obb.gif" alt="Demostración de sujeción OBB filtrada del reBot Arm B601-RS" loading="lazy" style={{ height: 'auto' }} />
 </div>
 
 </div>
@@ -519,7 +520,7 @@ Espera a que el brazo se detenga en la pose de espera. Pulsa **G** en la ventana
   <div className="rebot-step-content">
     <h4>Inspecciona los resultados</h4>
 
-Abre el directorio de ejecución impreso en el terminal. El directorio `result/snapshot-NNN/` contiene el `frame.npz` capturado, los candidatos y planes de sujeción en `result.json`, y los resultados sin filtrar frente a filtrados en `comparison.png` y `comparison.json`. Después de que comience un intento de sujeción, el programa también escribe `execution.json`. El campo `object_held` registra el estado de agarre informado por el controlador.
+Abre el directorio de ejecución impreso en la terminal. El directorio `result/snapshot-NNN/` contiene el `frame.npz` capturado, los candidatos de sujeción y planes en `result.json`, y los resultados sin filtrar frente a filtrados en `comparison.png` y `comparison.json`. Después de que comience un intento de sujeción, el programa también escribe `execution.json`. El campo `object_held` registra el estado de agarre informado por el controlador.
 
 </div>
 </div>
@@ -541,7 +542,7 @@ Después de completar la configuración del entorno en la Sección 1 y colocar l
 bash examples/anygrasp_filtered/run.sh --target-class "yellow banana"
 ```
 
-Pulsa **G** en la ventana de imagen para guardar una instantánea. El panel izquierdo muestra la referencia de nube de puntos sin filtrar y el panel derecho muestra el resultado filtrado. El orden de clases predeterminado es `pen`, `orange` y `yellow banana`. Pulsa **1**, **2** o **3** en la ventana de imagen para cambiar de clase. Después de revisar los candidatos, pulsa **Q** o **Esc** para salir de la vista previa.
+Pulsa **G** en la ventana de imagen para guardar una instantánea. El panel izquierdo muestra la referencia de la nube de puntos sin filtrar y el panel derecho muestra el resultado filtrado. El orden de clases predeterminado es `pen`, `orange` y `yellow banana`. Pulsa **1**, **2** o **3** en la ventana de imagen para cambiar de clase. Después de revisar los candidatos, pulsa **Q** o **Esc** para salir de la vista previa.
 
 Después de verificar la vista previa y la calibración mano-ojo, comprueba las dependencias del brazo.
 
@@ -559,13 +560,13 @@ Una vez que las comprobaciones se superen, ejecuta el siguiente comando para ini
 bash examples/anygrasp_filtered/run.sh --target-class "yellow banana" --execute
 ```
 
-Espera a que el brazo se detenga en la pose de espera. Pulsa **G** en la ventana de imagen para capturar un nuevo fotograma y ejecutar un candidato del panel derecho que supere las comprobaciones de espacio de trabajo e IK. Pulsa **Q** o **Esc** para finalizar la sesión. [Detalles de AnyGrasp filtrado](https://github.com/LAN-GER/Rebot-Arm-B601-Visual-Grasping/blob/main/examples/anygrasp_filtered/README.md)
+Espera a que el brazo se detenga en la pose de espera. Pulsa **G** en la ventana de imagen para capturar un fotograma nuevo y ejecutar un candidato del panel derecho que supere las comprobaciones de espacio de trabajo e IK. Pulsa **Q** o **Esc** para finalizar la sesión. [Filtered AnyGrasp details](https://github.com/LAN-GER/Rebot-Arm-B601-Visual-Grasping/blob/main/examples/anygrasp_filtered/README.md)
 
 <div className="rebot-power-gallery">
-  <figure className="rebot-power-gallery-item">
+  <figure className={`rebot-power-gallery-item ${styles.demoFrame}`}>
     <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/any.gif" alt="Demostración AnyGrasp 1" width={1138} height={640} loading="lazy" />
   </figure>
-  <figure className="rebot-power-gallery-item">
+  <figure className={`rebot-power-gallery-item ${styles.demoFrame}`}>
     <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/anygrasp.gif" alt="Demostración AnyGrasp 2" width={1024} height={640} loading="lazy" />
   </figure>
 </div>
@@ -585,7 +586,7 @@ bash examples/graspnet_camera/run.sh
 
 Pulsa **G** o **Space** en la ventana de la cámara para generar candidatos y luego revísalos en la ventana de nube de puntos. Pulsa **R** para reanudar la transmisión en vivo. Después de revisar los candidatos, pulsa **Q** o **Esc** para salir de la vista previa.
 
-Completa la calibración mano-ojo y la comprobación de conexión del brazo en la Sección 3, luego comprueba las dependencias para la sujeción con GraspNet.
+Completa la calibración mano-ojo y la comprobación de conexión del brazo en la Sección 3, luego comprueba las dependencias para sujetar con GraspNet.
 
 ```bash
 bash scripts/check_env.sh --backend graspnet --robot
@@ -601,7 +602,7 @@ Una vez que las comprobaciones se superen, ejecuta el siguiente comando para ini
 bash examples/graspnet_grasp/run.sh --target-class "yellow banana"
 ```
 
-Espera a que el brazo se detenga en la pose de espera. Pulsa **G** o **Space** en la ventana de imagen para ejecutar la inferencia y realizar una sujeción alcanzable. Pulsa **Q** o **Esc** para finalizar la sesión y devolver el brazo a su posición inicial. [Ejemplo de brazo con GraspNet](https://github.com/LAN-GER/Rebot-Arm-B601-Visual-Grasping/blob/main/examples/graspnet_grasp/README.md)
+Espera a que el brazo se detenga en la pose de espera. Pulsa **G** o **Space** en la ventana de imagen para ejecutar la inferencia y realizar una sujeción alcanzable. Pulsa **Q** o **Esc** para finalizar la sesión y devolver el brazo a su posición inicial. [GraspNet arm example](https://github.com/LAN-GER/Rebot-Arm-B601-Visual-Grasping/blob/main/examples/graspnet_grasp/README.md)
 
 </TabItem>
 
@@ -610,12 +611,12 @@ Espera a que el brazo se detenga en la pose de espera. Pulsa **G** o **Space** e
 
 ## Solución de problemas
 
-- **La cámara no puede grabar.** Comprueba `camera.type`, el número de serie y los permisos USB. Confirma que la cámara admite la resolución y la frecuencia de fotogramas seleccionadas y vuelve a ejecutar el comando de captura en la Sección 2.
+- **La cámara no puede grabar.** Comprueba `camera.type`, el número de serie y los permisos USB. Confirma que la cámara admite la resolución y la frecuencia de fotogramas seleccionadas y luego vuelve a ejecutar el comando de captura en la Sección 2.
 - **El brazo permanece inmóvil después de pulsar G.**
-  - **OBB filtrado o AnyGrasp.** Confirma que el comando incluye `--execute`. Comprueba `result.json` y los registros del terminal para ver si el detector no encontró el objetivo, si la nube de puntos no superó las comprobaciones de calidad, si el candidato estaba fuera del espacio de trabajo o si IK no encontró solución.
-  - **GraspNet-Baseline.** Confirma que estás ejecutando `examples/graspnet_grasp/run.sh`. Con `--dry-run`, el programa omite el movimiento de sujeción. Comprueba el terminal por una calibración mano-ojo ausente o no válida, o una indicación de que ningún candidato es alcanzable.
-- **El candidato se ve correcto en la imagen, pero la sujeción está desfasada.** Comprueba si el soporte de la cámara se ha movido, si la matriz mano-ojo pertenece a la cámara actual y si `planning.T_grasp_tcp` coincide con la garra actual. Después de confirmar un desfase a lo largo de la dirección de aproximación, usa `--insertion-depth-mm` con los backends filtrados para anular la distancia de inserción adicional para la ejecución, en milímetros. OBB filtrado tiene un valor predeterminado de 0 mm y AnyGrasp filtrado tiene un valor predeterminado de 5 mm. Comprueba el candidato y la holgura entre la garra y la mesa después de cada ajuste.
-- **La comprobación del entorno informa `[MANUAL]`.** El código de salida `3` significa que debes proporcionar manualmente los elementos restantes, como la licencia de AnyGrasp, los pesos de detección o la matriz mano-ojo. Añade los archivos y vuelve a ejecutar la comprobación con los mismos argumentos. [Solución de problemas del entorno y del SDK](https://github.com/LAN-GER/Rebot-Arm-B601-Visual-Grasping/blob/main/docs/sdk_setup.md)
+  - **OBB filtrado o AnyGrasp.** Confirma que el comando incluye `--execute`. Comprueba `result.json` y los registros de la terminal para ver si el detector no encontró el objetivo, si la nube de puntos no superó las comprobaciones de calidad, si el candidato estaba fuera del espacio de trabajo o si IK no encontró solución.
+  - **GraspNet-Baseline.** Confirma que estás ejecutando `examples/graspnet_grasp/run.sh`. Con `--dry-run`, el programa omite el movimiento de sujeción. Comprueba la terminal para ver si falta la calibración mano-ojo o es inválida, o si indica que ningún candidato es alcanzable.
+- **El candidato se ve correcto en la imagen, pero la sujeción está desplazada.** Comprueba si el soporte de la cámara se ha movido, si la matriz mano-ojo pertenece a la cámara actual y si `planning.T_grasp_tcp` coincide con la garra actual. Después de confirmar un desplazamiento a lo largo de la dirección de aproximación, usa `--insertion-depth-mm` con los backends filtrados para anular la distancia de inserción adicional para la ejecución, en milímetros. OBB filtrado tiene un valor predeterminado de 0 mm y AnyGrasp filtrado tiene un valor predeterminado de 5 mm. Comprueba el candidato y la holgura entre la garra y la mesa después de cada ajuste.
+- **La comprobación del entorno informa `[MANUAL]`.** El código de salida `3` significa que debes proporcionar manualmente los elementos restantes, como la licencia de AnyGrasp, los pesos de detección o la matriz mano-ojo. Añade los archivos y vuelve a ejecutar la comprobación con los mismos argumentos. [Environment and SDK troubleshooting](https://github.com/LAN-GER/Rebot-Arm-B601-Visual-Grasping/blob/main/docs/sdk_setup.md)
 - **Falta un script antiguo.** Inicia cada ejemplo con el archivo `run.sh` en su directorio. Los lanzadores de compatibilidad están bajo `scripts/legacy/`, por ejemplo `bash scripts/legacy/anygrasp.sh`. Ejecuta `bash scripts/run_python.sh -m rebot_grasp --help` para ver las opciones de la CLI del proyecto.
 
 Para la lista completa de puntos de entrada y convenciones de coordenadas, consulta el [índice de ejemplos](https://github.com/LAN-GER/Rebot-Arm-B601-Visual-Grasping/blob/main/examples/README.md) y la [arquitectura del proyecto](https://github.com/LAN-GER/Rebot-Arm-B601-Visual-Grasping/blob/main/docs/architecture.md).

@@ -223,6 +223,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <h4>快速入门</h4>
         <a href="/cn/reachymini_platforms_reachy_mini_get_started/">Reachy Mini 无线版快速入门</a>
         <a href="/cn/reachymini_platforms_reachy_mini_lite_get_started/">Reachy Mini Lite 快速入门</a>
+        <a href="/cn/reachymini_self_check/">Reachy Mini 常见问题与自我排查流程</a>
       </div>
       <div className="mini-track">
         <h4>开发案例</h4>

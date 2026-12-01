@@ -24,6 +24,21 @@
   line-height: 1.8;
 }
 
+.demoFrame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 8 / 5;
+}
+
+figure.demoFrame > img {
+  flex: none;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  border-radius: 0;
+}
+
 .comparison {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -267,6 +267,7 @@ const sidebars = {
   ReachyMiniSidebar: [
     backToRobotics(),
     { type: 'doc', id: `${K}/ReachyMini/ja_ReachyMini_Getting_Started`, label: 'はじめに' },
+    { type: 'doc', id: `${K}/ReachyMini/faq/ja_reachymini_troubleshooting`, label: 'FAQと自己診断ガイド' },
     {
       type: 'category',
       label: '開発事例',

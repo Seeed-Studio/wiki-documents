@@ -19,6 +19,8 @@ updatedAt: '2026-11-25'
 url: https://wiki.seeedstudio.com/cn/meshtastic_long_text_transmission/
 ---
 
+# 使用 SenseCAP T1000-E 和 OSHI Mesh 实现长文本传输
+
 ## 介绍
 
 ### LoRa 中的短文本 vs. 长文本

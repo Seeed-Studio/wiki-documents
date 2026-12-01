@@ -7,12 +7,12 @@ keywords:
   - jetapck
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /flash/jetpack_to_selected_product
-sku: E2025032601,114110314,110110191,100020039,114110311,114110327,102111001,114993489,110110146,114110247,E24081601,100003716,100006184,100046979,100002634
+sku: E2025032601,114110314,110110191,100020039,114110311,114110327,102111001,114993489,110110146,114110247,E24081601,100003716,100006184,100046979,100002634,100060965
 last_update:
-  date: 10/22/2026
+  date: 11/30/2026
   author: robotics group
 createdAt: '2025-06-27'
-updatedAt: '2026-10-22'
+updatedAt: '2026-11-30'
 url: https://wiki.seeedstudio.com/pt-br/flash/jetpack_to_selected_product/
 ---
 
@@ -23,6 +23,7 @@ import { PrepareRequirementsMini,PrepareRequirementsRobotics, PrepareRequirement
 import { ProductSelect } from '@site/src/components/jetson/JetsonSelect';
 import { RecoveryRobotics, RecoveryMini, RecoverySuper, RecoveryClassic, RecoveryIndustrial, RecoveryReserver, RecoveryJ501, RecoveryJ501Mini, RecoveryJ501Robotics} from '@site/src/components/jetson/FlashCodeBlock'; 
 import {PrepareRequirementsRugged, RecoveryRugged} from '@site/src/components/jetson/FlashCodeBlock';
+import {PrepareRequirementsJ601, RecoveryJ601, ResourcesJ601} from '@site/src/components/jetson/FlashCodeBlock';
 import {productOptions as sharedProductOptions} from '@site/src/components/jetson/productData';
 
 <style>
@@ -35,8 +36,8 @@ import {productOptions as sharedProductOptions} from '@site/src/components/jetso
 </style> 
 
 {/*
-  A seleção suspensa do Jetson
-  Para selecionar o produto e a versão do Jetson Linux (JetPack SDK)
+  The Jetson drop down selection
+  To select the product and Jetson Linux (JetPack SDK) Version
 */}
 
 
@@ -129,6 +130,20 @@ export const productOptions = [
     l4t: ["39.2.0","36.4.3"],
     img: 'https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110310-recomputer-robotics_2.jpg',
     interfaceUsage: 'https://wiki.seeedstudio.com/pt-br/recomputer_jetson_robotics_j401_getting_started/#interfaces-usage:~:text=to%20your%20needs.-,Interfaces%20Usage%E2%80%8B,interfaces%20of%20the%20Robotics%20J401%20board%20and%20how%20to%20use%20them.,-M.2%20Key'
+  },
+  {
+    value: 'j6015robotics',
+    label: 'reComputer J6015 (AGX Thor T5000)',
+    l4t: ["39.2.0"],
+    img: 'https://files.seeedstudio.com/wiki/other/2-reComputer-J6015.jpg',
+    interfaceUsage: 'https://wiki.seeedstudio.com/pt-br/jetson/recomputer_robotics_j601/hardware_and_interface_usage/',
+  },
+  {
+    value: 'j6014robotics',
+    label: 'reComputer J6014 (AGX Thor T4000)',
+    l4t: ["39.2.0"],
+    img: 'https://files.seeedstudio.com/wiki/other/2-reComputer-J6015.jpg',
+    interfaceUsage: 'https://wiki.seeedstudio.com/pt-br/jetson/recomputer_robotics_j601/hardware_and_interface_usage/',
   },
   {
     value: 'j4012classic', 
@@ -332,7 +347,7 @@ export const productOptions = [
       <a href="https://seeedstudio88-my.sharepoint.com/:w:/r/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/_layouts/15/Doc.aspx?sourcedoc=%7B152BF560-D35A-4895-86B9-26D71EF7F578%7D&file=Jetson%20BSP%20release%20note.docx&action=default&mobileredirect=true&DefaultItemOpen=1" target="_blank" rel="noopener noreferrer"
         style={{display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.55rem', height: '44px', padding: '0 18px', borderRadius: '999px', background: 'linear-gradient(135deg, #6fbf3a 0%, #5aaa28 100%)', color: '#fff', fontSize: '0.95rem', fontWeight: 700, textDecoration: 'none', border: '1px solid rgba(255,255,255,0.18)', boxShadow: '0 10px 24px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06) inset', whiteSpace: 'nowrap', lineHeight: 1}}>
         <span aria-hidden="true" style={{fontSize: '1.05rem', lineHeight: 1, display: 'inline-flex'}}>📋</span>
-        <span style={{lineHeight: 1, display: 'inline-block'}}>Notas de lançamento do BSP</span>
+        <span style={{lineHeight: 1, display: 'inline-block'}}>Nota de lançamento do BSP</span>
         <span aria-hidden="true" style={{opacity: 0.85, lineHeight: 1, display: 'inline-flex'}}>↗</span>
       </a>
       <a href="https://seeedstudio88-my.sharepoint.com/:x:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EX8k1puq5J1IgMZKYYdmuqgB_EtGjxSB7_-hRjUGjTa0dQ?e=1QSozj" target="_blank" rel="noopener noreferrer"
@@ -375,6 +390,7 @@ export const productOptions = [
     <PrepareRequirementsJ501 />
     <PrepareRequirementsJ501Mini />
     <PrepareRequirementsJ501Robotics />
+    <PrepareRequirementsJ601 />
   </div>
 </div>
 
@@ -392,6 +408,7 @@ export const productOptions = [
     <RecoveryJ501 />
     <RecoveryJ501Mini />
     <RecoveryJ501Robotics />
+    <RecoveryJ601 />
   </div>
 </div>
 
@@ -471,6 +488,8 @@ export const productOptions = [
 </div> 
 
 ## 📚 Recursos e exemplos
+
+<ResourcesJ601 />
 
 <div className="row margin-bottom--xl">
   <div className="col col--4">
