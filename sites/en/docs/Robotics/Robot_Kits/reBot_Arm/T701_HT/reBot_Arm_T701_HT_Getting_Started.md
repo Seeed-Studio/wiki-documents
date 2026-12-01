@@ -180,7 +180,7 @@ With power disconnected, plug the **XT30 2+2 cable harness** extending from the 
 
 | Item | Quantity (both arms) | Notes |
 | --- | ---: | --- |
-| [D405 wrist camera bracket (STEP)](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/D405_Bracket.STEP) | 2 pcs (1 per arm) | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/camera-bracket-reference.png" width={240} alt="CAD rendering of the gripper-mounted bracket for the D405 wrist camera" /> |
+| [D405 wrist camera bracket (STEP)](https://github.com/Seeed-Projects/reBot-Arm-T701/blob/main/hardware/reBot_T701/3D_Printed_Parts/Part_01_D405_Wrist_Camera_Bracket.step) | 2 pcs (1 per arm) | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/camera-bracket-reference.png" width={240} alt="CAD rendering of the gripper-mounted bracket for the D405 wrist camera" /> |
 | [RealSense D405 depth camera](https://www.seeedstudio.com/RealSense-D405-3D-Camera-p-6758.html) | 2 pcs (1 per arm) | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/1/-/1-100000540-realsense-d405-3d-camera.jpg" width={240} alt="RealSense D405 depth camera" loading="lazy" /> |
 | M3 × 8 socket head cap screw | 4 pcs (2 per arm) | Secures the printed bracket to the wrist assembly |
 | M3 × 6 socket head cap screw | 4 pcs (2 per arm) | Secures the D405 camera to the printed bracket |
@@ -220,7 +220,7 @@ The photos show one arm. Repeat these steps for the other arm.
 
 | Item | Quantity | Notes |
 | --- | ---: | --- |
-| [D435i head camera bracket (STEP)](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/D435_Bracket.STEP) | 1 | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d435-bracket-preview.png" width={240} alt="CAD rendering of the D435i head camera bracket" /> |
+| [D435i head camera bracket (STEP)](https://github.com/Seeed-Projects/reBot-Arm-T701/blob/main/hardware/reBot_T701/3D_Printed_Parts/Part_01_D435i_Head_Camera_Bracket.step) | 1 | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d435-bracket-preview.png" width={240} alt="CAD rendering of the D435i head camera bracket" /> |
 | [Intel RealSense D435i depth camera](https://www.seeedstudio.com/Intel-RealSense-Depth-Camera-D435i-p-4423.html) | 1 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/i/n/intel_realsense_d435i_34_1_1.jpg" width={240} alt="Intel RealSense D435i depth camera" loading="lazy" /> |
 | M3 × 10 countersunk screw | 4 | Secures the printed bracket to the torso column |
 | M3 × 8 countersunk screw | 2 | Secures the D435i camera to the printed bracket |

@@ -174,7 +174,7 @@ reBot Arm T701 是 Seeed Studio 推出的开源双臂机器人平台，面向物
 
 | 物料 | 数量（双臂合计） | 备注 |
 | --- | ---: | --- |
-| [支架本体（STEP）](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/D405_Bracket.STEP) | 2 件（每侧 1 件） | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/camera-bracket-reference.png" width={240} alt="D405 夹爪相机支架 CAD 示意图" /> |
+| [支架本体（STEP）](https://github.com/Seeed-Projects/reBot-Arm-T701/blob/main/hardware/reBot_T701/3D_Printed_Parts/Part_01_D405_Wrist_Camera_Bracket.step) | 2 件（每侧 1 件） | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/camera-bracket-reference.png" width={240} alt="D405 夹爪相机支架 CAD 示意图" /> |
 | [RealSense D405 深度相机](https://www.seeedstudio.com/RealSense-D405-3D-Camera-p-6758.html) | 2 台（每侧 1 台） | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/1/-/1-100000540-realsense-d405-3d-camera.jpg" width={240} alt="RealSense D405 深度相机" loading="lazy" /> |
 | M3 × 8 杯头螺丝 | 4 颗（每侧 2 颗） | 将打印支架固定到腕部结构件 |
 | M3 × 6 杯头螺丝 | 4 颗（每侧 2 颗） | 将 D405 相机固定到打印支架 |
@@ -214,7 +214,7 @@ reBot Arm T701 是 Seeed Studio 推出的开源双臂机器人平台，面向物
 
 | 物料 | 数量 | 备注 |
 | --- | ---: | --- |
-| [支架本体（STEP）](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/D435_Bracket.STEP) | 1 件 | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d435-bracket-preview.png" width={240} alt="D435i 头部相机支架 CAD 示意图" /> |
+| [支架本体（STEP）](https://github.com/Seeed-Projects/reBot-Arm-T701/blob/main/hardware/reBot_T701/3D_Printed_Parts/Part_01_D435i_Head_Camera_Bracket.step) | 1 件 | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d435-bracket-preview.png" width={240} alt="D435i 头部相机支架 CAD 示意图" /> |
 | [Intel RealSense D435i 深度相机](https://www.seeedstudio.com/Intel-RealSense-Depth-Camera-D435i-p-4423.html) | 1 台 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/i/n/intel_realsense_d435i_34_1_1.jpg" width={240} alt="Intel RealSense D435i 深度相机" loading="lazy" /> |
 | M3 × 10 沉头螺丝 | 4 颗 | 将打印支架固定到躯干立柱 |
 | M3 × 8 沉头螺丝 | 2 颗 | 将 D435i 相机固定到打印支架 |
