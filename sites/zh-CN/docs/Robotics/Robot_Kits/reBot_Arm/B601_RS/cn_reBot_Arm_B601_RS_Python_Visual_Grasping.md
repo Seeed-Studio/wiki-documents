@@ -562,10 +562,10 @@ bash examples/anygrasp_filtered/run.sh --target-class "yellow banana" --execute
 等待机械臂停在准备位。在图像窗口按 **G** 重新采集一帧，并从右侧通过工作范围和 IK 检查的候选中选取抓取。按 **Q** 或 **Esc** 结束会话。[过滤版 AnyGrasp 说明](https://github.com/LAN-GER/Rebot-Arm-B601-Visual-Grasping/blob/main/examples/anygrasp_filtered/README_zh.md)
 
 <div className="rebot-power-gallery">
-  <figure className="rebot-power-gallery-item">
+  <figure className={`rebot-power-gallery-item ${styles.demoFrame}`}>
     <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/any.gif" alt="AnyGrasp 演示 1" width={1138} height={640} loading="lazy" />
   </figure>
-  <figure className="rebot-power-gallery-item">
+  <figure className={`rebot-power-gallery-item ${styles.demoFrame}`}>
     <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/anygrasp.gif" alt="AnyGrasp 演示 2" width={1024} height={640} loading="lazy" />
   </figure>
 </div>
