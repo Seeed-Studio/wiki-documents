@@ -60,6 +60,10 @@ import '/src/css/rebot-wiki-style.css';
 
 本教程介绍如何通过在工作空间 `rebotarm_ros2` 中运行 ROS2 实现对 reBot Arm B601-RS 的控制。该工作空间将接入 Pinocchio 逆运动学、轨迹规划和重力补偿功能的 `reBotArm_control_py` 机械臂 Python SDK 封装为 ROS2 topic、service 和 action，方便用户接入上层规划、RViz 可视化、重力补偿、夹爪控制和二次开发流程。
 
+<div className="video-container">
+  <iframe width="900" height="600" src="https://player.bilibili.com/player.html?bvid=BV1jkyBzPE67&autoplay=0&muted=1" title="reBot Arm B601-RS ROS 2 教程：基础控制、重力补偿与 MoveIt 2 规划" frameBorder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
+
 :::note
 本文默认以 `Ubuntu 24.04 + ROS2 Jazzy` 为主要环境。ROS2 Humble / Ubuntu 22.04 可参考相同流程使用。
 :::

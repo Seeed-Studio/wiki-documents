@@ -563,10 +563,10 @@ bash examples/anygrasp_filtered/run.sh --target-class "yellow banana" --execute
 Wait for the arm to stop at the ready pose. Press **G** in the image window to capture a fresh frame and execute a candidate from the right panel that passes the workspace and IK checks. Press **Q** or **Esc** to end the session. [Filtered AnyGrasp details](https://github.com/LAN-GER/Rebot-Arm-B601-Visual-Grasping/blob/main/examples/anygrasp_filtered/README.md)
 
 <div className="rebot-power-gallery">
-  <figure className="rebot-power-gallery-item">
+  <figure className={`rebot-power-gallery-item ${styles.demoFrame}`}>
     <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/any.gif" alt="AnyGrasp demo 1" width={1138} height={640} loading="lazy" />
   </figure>
-  <figure className="rebot-power-gallery-item">
+  <figure className={`rebot-power-gallery-item ${styles.demoFrame}`}>
     <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/anygrasp.gif" alt="AnyGrasp demo 2" width={1024} height={640} loading="lazy" />
   </figure>
 </div>
