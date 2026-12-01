@@ -107,7 +107,7 @@ J401 キャリアボードは、NVIDIA Jetson Orin NX/Nano モジュールをサ
       <td>ビジョンアクセラレータ</td>
       <td colSpan={2}>/</td>
       <td colSpan={2}>1x PVA v2</td>
-    </tr]
+    </tr>
     <tr>
       <td>ストレージ</td>
       <td colSpan={4}>128GB NVMe SSD</td>

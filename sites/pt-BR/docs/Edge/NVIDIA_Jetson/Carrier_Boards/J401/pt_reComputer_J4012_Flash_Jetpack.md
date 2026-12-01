@@ -149,7 +149,7 @@ A placa carrier J401 é uma poderosa placa de expansão que suporta módulos NVI
     <tr>
       <td>Ventoinha</td>
       <td colSpan={4}>1* conector de ventoinha de 4 pinos (5V PWM)</td>
-    </tr]
+    </tr>
     <tr>
       <td>CAN</td>
       <td colSpan={4}>1* CAN</td>
