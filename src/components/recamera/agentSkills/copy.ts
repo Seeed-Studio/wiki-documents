@@ -1,4 +1,4 @@
-import { detectReCameraLocale, type ReCameraLocale } from '../recamera/i18n';
+import { detectReCameraLocale, type ReCameraLocale } from '../i18n';
 
 export interface AgentSkillsCopy {
   eyebrow: string;

@@ -7,7 +7,7 @@ import {
   resourceTabs,
 } from './productData';
 import { createReCameraTranslator, localizeReCameraHref } from './i18n';
-import { AgentSkillsSection } from '../agentSkills';
+import { AgentSkillsSection } from './agentSkills';
 import {
   CameraIcon,
   CpuIcon,

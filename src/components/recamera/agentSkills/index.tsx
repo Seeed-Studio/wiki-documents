@@ -4,7 +4,7 @@ import { useLocation } from '@docusaurus/router';
 
 import { SKILLS, LANDING_SKILLS, type SkillAgent, type SkillId } from './data';
 import { getAgentSkillsCopy } from './copy';
-import { localizeReCameraHref } from '../recamera/i18n';
+import { localizeReCameraHref } from '../i18n';
 import styles from './index.module.scss';
 
 async function copyToClipboard(text: string): Promise<void> {
