@@ -190,9 +190,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/cn/soarm101_xiao_microros_wireless_teleoperation/"><span className="step-index">6</span><div><b>SO-ARM 无线遥操作</b></div></a>
         <a className="step-card" href="/cn/soarm_amazinghand_teleop/"><span className="step-index">7</span><div><b>SO-ARM结合Amazing Hand灵巧手</b></div></a>
         <a className="step-card" href="/cn/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and_deploy_on_jetson_thor/"><span className="step-index">8</span><div><b>SO101 与 NVIDIA GR00T</b></div></a>
-        <a className="step-card" href="/cn/simulate_soarm101_by_leisaac/"><span className="step-index">9</span><div><b>LeIsaac 仿真</b></div></a>
-        <a className="step-card" href="/cn/training_soarm101_policy_with_isaacLab/"><span className="step-index">10</span><div><b>Isaac Lab 强化学习</b></div></a>
-        <a className="step-card" href="/cn/soarm101_isaac_sim_dli/"><span className="step-index">11</span><div><b>SO-ARM101 与 Isaac Sim</b></div></a>
+        <a className="step-card" href="/cn/soarm101_isaac_sim_dli/"><span className="step-index">9</span><div><b>SO-ARM101 与 Isaac Sim</b></div></a>
         <a className="step-card optional" href="/cn/control_robotic_arm_via_phospho/"><span className="step-index">+</span><div><b>Phospho LeRobot</b></div></a>
       </div>
     </div>
