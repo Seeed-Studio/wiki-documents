@@ -7,7 +7,7 @@ keywords:
 image: https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/Seeed-Studio-XIAO-ESP32C5_1.webp
 slug: /xiao_esp32c5_getting_started
 last_update:
-  date: 7/9/2026
+  date: 12/01/2026
   author: Zeller
   sidebar_position: 0
 createdAt: '2025-12-15'
@@ -337,6 +337,15 @@ Please be careful not to short-circuit the positive and negative terminals and b
 1. Please use qualified batteries that meet the specifications.
 2. XIAO can be connected to your computer device via data cable while using the battery, rest assured that XIAO has a built-in circuit protection chip, which is safe.
 3. When XIAO ESP32-C5 is powered by a battery, the **C LED** will light up. You can use this as a basis for determining whether charging management has been carried out.
+
+:::note
+
+**Expansion Board Battery Power Limitation**
+
+When the XIAO ESP32-C5 is plugged into the [XIAO Expansion Board](https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html), powering only the expansion board’s JST connector with a 3.7 V LiPo battery **cannot supply stable power to the C5**.
+
+This happens because the 3.3 V regulated output from the expansion board connects to the C5’s `3V3_OUT` pin, which is a power output pin with reverse-current protection.
+:::
 
 ### Check the battery voltage
 

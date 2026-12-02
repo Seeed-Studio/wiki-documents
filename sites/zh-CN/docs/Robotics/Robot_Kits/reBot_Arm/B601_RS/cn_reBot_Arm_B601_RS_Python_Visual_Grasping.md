@@ -24,6 +24,7 @@ url: https://wiki.seeedstudio.com/cn/rebot_arm_b601_rs_python_visual_grasping/
 
 import '/src/css/rebot-wiki-style.css';
 import GraspingTabs from '@site/src/components/robotics/RebotGraspingTabs';
+import GraspingDemoVideo from '@site/src/components/robotics/GraspingDemoVideo';
 import styles from '@site/src/components/robotics/rebot-grasping-demo.module.css';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -562,11 +563,11 @@ bash examples/anygrasp_filtered/run.sh --target-class "yellow banana" --execute
 等待机械臂停在准备位。在图像窗口按 **G** 重新采集一帧，并从右侧通过工作范围和 IK 检查的候选中选取抓取。按 **Q** 或 **Esc** 结束会话。[过滤版 AnyGrasp 说明](https://github.com/LAN-GER/Rebot-Arm-B601-Visual-Grasping/blob/main/examples/anygrasp_filtered/README_zh.md)
 
 <div className="rebot-power-gallery">
-  <figure className="rebot-power-gallery-item">
-    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/any.gif" alt="AnyGrasp 演示 1" width={1138} height={640} loading="lazy" />
+  <figure className={`rebot-power-gallery-item ${styles.demoFrame}`}>
+    <GraspingDemoVideo src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/anygrasp-arm-demo.mp4" poster="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/anygrasp-arm-poster.webp" label="AnyGrasp 真机抓取演示" />
   </figure>
-  <figure className="rebot-power-gallery-item">
-    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/anygrasp.gif" alt="AnyGrasp 演示 2" width={1024} height={640} loading="lazy" />
+  <figure className={`rebot-power-gallery-item ${styles.demoFrame}`}>
+    <GraspingDemoVideo src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/anygrasp-software-demo.mp4" poster="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/anygrasp-software-poster.webp" label="AnyGrasp 软件与点云演示" />
   </figure>
 </div>
 

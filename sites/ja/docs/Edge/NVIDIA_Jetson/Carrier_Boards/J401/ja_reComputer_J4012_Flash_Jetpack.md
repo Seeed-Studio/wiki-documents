@@ -10,7 +10,7 @@ last_update:
   date: 6/12/2024
   author: Lakshantha/Youjiang
 createdAt: '2023-03-02'
-updatedAt: '2026-09-28'
+updatedAt: '2026-11-04'
 url: https://wiki.seeedstudio.com/ja/reComputer_J4012_Flash_Jetpack/
 ---
 
@@ -25,7 +25,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
             <strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong>
 </a></div>
 
-J401 キャリアボードは、NVIDIA Jetson Orin NX/Nano モジュールをサポートする高性能な拡張ボードです。1xGbE ポート、データ転送用の 1x CAN、SSD 用の M.2 Key M、WiFi/BlueTooth 用の M.2 Key E、2 つの CSI、そして高品質なビデオキャプチャと表示のための 1 つの HDMI を備えています。さらに、4x USB 3.2 ポート、ファン、RTC、柔軟な 9-19V 電源も搭載しています。これらすべてにより、さまざまな産業オートメーションシステムにおいて信頼性が高く、強力な AI アプリケーションを構築できます。
+J401 キャリアボードは、NVIDIA Jetson Orin NX/Nano モジュールをサポートする高性能な拡張ボードです。1xGbE ポート、データ転送用の 1x CAN、SSD 用の M.2 Key M、WiFi/BlueTooth 用の M.2 Key E、2 つの CSI、そして高品質なビデオキャプチャと表示のための 1 つの HDMI を備えています。また、4x USB 3.2 ポート、ファン、RTC、柔軟な 9-19V 電源も搭載しています。これらすべてにより、さまざまな産業オートメーションシステムにおいて信頼性が高く、強力な AI アプリケーションを構築できます。
 
 ## 特長
 
@@ -40,7 +40,7 @@ J401 キャリアボードは、NVIDIA Jetson Orin NX/Nano モジュールをサ
 <table>
   <thead>
     <tr>
-      <th>Specifications</th>
+      <th>仕様</th>
       <th><a href="https://www.seeedstudio.com/reComputer-J3010-w-o-power-adapter-p-5631.html?queryID=e8d0ae9b2e338e8a860f07dacef58f6e&objectID=5631&indexName=bazaar_retailer_products">reComputer J3010</a></th>
       <th><a href="https://www.seeedstudio.com/reComputer-J3011-p-5590.html">reComputer J3011</a></th>
       <th><a href="https://www.seeedstudio.com/reComputer-J4011-w-o-power-adapter-p-5629.html?queryID=5577f61da645361a7aad9179bc04efc2&objectID=5629&indexName=bazaar_retailer_products">reComputer J4011</a></th>
@@ -160,7 +160,7 @@ J401 キャリアボードは、NVIDIA Jetson Orin NX/Nano モジュールをサ
     </tr>
     <tr>
       <td>RTC</td>
-      <td colSpan={4}>RTC 2 ピン、RTC ソケット（CR1220 をサポート、同梱なし）</td>
+      <td colSpan={4}>RTC 2 ピン、RTC ソケット（CR1220 をサポート、ただし同梱されていません）</td>
     </tr>
     <tr>
       <td>電源</td>
@@ -205,14 +205,14 @@ reComputer J40/ J30 シリーズには、付属の NVMe SSD に JetPack 5.1.3 �
 - USB Type-C データ転送ケーブル
 
 :::info
-仮想マシンではなく、物理的な Ubuntu ホストデバイスを使用することを推奨します。
+物理的な Ubuntu ホストデバイスを使用し、仮想マシンは使用しないことを推奨します。
 ホストマシンを準備するために、以下の表を参照してください。
 
 <table style={{textAlign: 'center'}}>
   <tbody>
     <tr>
-        <td  rowspan="2"> JetPack Version </td>
-        <td class="dbon" colspan="4"> Ubuntu Version (Host Computer) </td>
+        <td  rowspan="2"> JetPack バージョン </td>
+        <td class="dbon" colspan="4"> Ubuntu バージョン（ホストコンピュータ） </td>
     </tr>
     <tr>
         <td > 18.04 </td>
@@ -248,13 +248,13 @@ reComputer J40/ J30 シリーズには、付属の NVMe SSD に JetPack 5.1.3 �
 
 :::
 
-:::tip Windows からフラッシュする場合: Seeed Jetson DevelopTool を使用
+:::tip Windows からフラッシュしますか？Seeed Jetson DevelopTool を使用してください
 
-手動でのフラッシュ作業には **Ubuntu** ホスト PC が必要です。**Windows** コンピュータからフラッシュする場合は、[**Seeed Jetson DevelopTool**](/jetson_developtool_overview/) を使用してください。**Windows ホスト**に対応したオールインワン GUI で、コマンド入力不要、ワンクリックの簡単操作でフラッシュできます。
+手動フラッシュフローには **Ubuntu** ホスト PC が必要です。**Windows** コンピュータからフラッシュする場合は、[**Seeed Jetson DevelopTool**](/ja/jetson_developtool_overview/) を使用してください。これは **Windows ホスト** をサポートし、コマンド不要で簡単にワンクリックフラッシュ（Flash Center）を可能にするオールインワン GUI です。
 
-- [Seeed Jetson DevelopTool 概要](/jetson_developtool_overview/)
-- [インストール (Ubuntu / Windows)](/jetson_developtool_installation/)
-- [Flash Center でファームウェアをフラッシュ](/jetson_developtool_flash_firmware/)
+- [Seeed Jetson DevelopTool 概要](/ja/jetson_developtool_overview/)
+- [インストール（Ubuntu / Windows）](/ja/jetson_developtool_installation/)
+- [Flash Center でファームウェアをフラッシュ](/ja/jetson_developtool_flash_firmware/)
 
 :::
 
@@ -273,7 +273,7 @@ reComputer J40/ J30 シリーズには、付属の NVMe SSD に JetPack 5.1.3 �
 
 <summary> ステップバイステップ </summary>
 
-**Step 1.** ジャンパワイヤを使用して、**FC REC** ピンと **GND** ピンを接続します。
+**Step 1.** ジャンパワイヤを使用して **FC REC** ピンと **GND** ピンを接続します。
 
 <table align="center">
 <thead>
@@ -326,11 +326,11 @@ reComputer J40/ J30 シリーズには、付属の NVMe SSD に JetPack 5.1.3 �
 </tbody>
 </table>
 
-**ステップ 2.** 付属のケーブルで電源アダプタと接続して reComputer の電源を入れ、USB Type-C データ転送ケーブルでボードを Ubuntu ホスト PC に接続します
+**Step 2.** 電源アダプタに付属のケーブルを接続して reComputer の電源を入れ、USB Type-C データ転送ケーブルでボードを Ubuntu ホスト PC に接続します
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/2.png"/></div>
 
-**ステップ 3.** Linux ホスト PC でターミナルウィンドウを開き、`lsusb` コマンドを入力します。使用している Jetson SoM に応じて、返された内容に次のいずれかの出力が含まれていれば、ボードは強制リカバリモードになっています。
+**Step 3.** Linux ホスト PC でターミナルウィンドウを開き、`lsusb` コマンドを入力します。使用している Jetson SoM に応じて、返された内容に以下のいずれかの出力が含まれていれば、ボードは強制リカバリモードになっています。
 
 - Orin NX 16GB の場合: **0955:7323 NVidia Corp**
 - Orin NX 8GB の場合: **0955:7423 NVidia Corp**
@@ -341,7 +341,7 @@ reComputer J40/ J30 シリーズには、付属の NVMe SSD に JetPack 5.1.3 �
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png"/></div>
 
-**ステップ 4.** ジャンパワイヤを取り外します
+**Step 4.** ジャンパワイヤを取り外します
 
 </details>
 <!-- 
@@ -384,21 +384,23 @@ sudo apt install qemu-user-static sshpass abootimg nfs-kernel-server libxml2-uti
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+{/* Legacy DRAM PCN notice, retained for reference.
 :::caution
-NVIDIA はモジュールで使用される DRAM を更新しました。新しいモジュールとの互換性を確保するため、JetPack もそれに合わせて更新しています。現在安定してサポートされているバージョンは `JetPack 5.1.3` です。
-モジュール上の DRAM が `Hynix` 製の場合（チップパッケージ上のマーキングで判別できます）、`JetPack 5.1.3` をフラッシュすることを推奨します。
+NVIDIA has updated the DRAM used in its modules. To ensure compatibility with the new modules, we have updated JetPack accordingly. The currently stable and supported version is `JetPack 5.1.3`.
+If the DRAM on your module is from `Hynix` (this can be identified from the markings on the chip package), it is recommended to flash `JetPack 5.1.3`.
 :::
+*/}
 
 <Tabs>
 <TabItem value="JP5.1.1" label="JP5.1.1">
 
 ここでは NVIDIA L4T 35.3.1 を使用して、reComputer に Jetpack 5.1.1 をインストールします
 
-**ステップ 1:** ホスト PC 上で [Download](https://developer.nvidia.com/embedded/jetson-linux-r3531) から NVIDIA ドライバをダウンロードします。必要なドライバは以下のとおりです:
+**Step 1:** ホスト PC 上で [Download](https://developer.nvidia.com/embedded/jetson-linux-r3531) から NVIDIA ドライバをダウンロードします。必要なドライバは以下のとおりです:
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
 
-**ステップ 2:** これらのファイルが含まれているフォルダに移動し、**Jetson_Linux_R35.3.1_aarch64** と **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64** を展開して、変更を適用し、必要な前提パッケージをインストールします
+**Step 2:** これらのファイルが含まれているフォルダに移動し、**Jetson_Linux_R35.3.1_aarch64** と **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64** を展開して変更を適用し、必要な前提パッケージをインストールします
 
 ```sh
 tar xf Jetson_Linux_R35.3.1_aarch64
@@ -408,7 +410,7 @@ sudo ./apply_binaries.sh
 sudo ./tools/l4t_flash_prerequisites.sh
 ```
 
-**ステップ 3（任意）:** デバイスの起動完了後に Ubuntu インストールウィザードを表示させないように、ユーザー名、パスワード、およびホスト名を設定します
+**Step 3 (Optional):** デバイスの起動完了後に Ubuntu インストールウィザードで入力する必要がないように、ユーザー名、パスワード、およびホスト名を設定します
 
 ```sh
 sudo tools/l4t_create_default_user.sh -u {USERNAME} -p {PASSWORD} -a -n {HOSTNAME} --accept-license
@@ -420,7 +422,7 @@ sudo tools/l4t_create_default_user.sh -u {USERNAME} -p {PASSWORD} -a -n {HOSTNAM
 sudo tools/l4t_create_default_user.sh -u nvidia -p nvidia -a -n nvidia-desktop --accept-license
 ```
 
-**ステップ 4:** システムを NVMe SSD にフラッシュします
+**Step 4:** システムを NVMe SSD にフラッシュします
 
 ```sh
 sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
@@ -438,7 +440,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 Jetson デバイスがデスクトップを表示するまでに長時間かかる場合は、電源を再接続してください。
 :::
 
-**ステップ 5（任意）:** Nvidia Jetpack SDK をインストールします
+**Step 5 (Optional):** Nvidia Jetpack SDK をインストールします
 
 **Jetson デバイス** 上でターミナルを開き、次のコマンドを実行してください:
 
@@ -453,11 +455,11 @@ sudo apt install nvidia-jetpack
 
 ここでは NVIDIA L4T 35.4.1 を使用して、reComputer に Jetpack 5.1.2 をインストールします
 
-**ステップ 1:** ホスト PC 上で [Download](https://developer.nvidia.com/embedded/jetson-linux-r3541) から NVIDIA ドライバをダウンロードします。必要なドライバは以下のとおりです:
+**Step 1:** ホスト PC 上で [Download](https://developer.nvidia.com/embedded/jetson-linux-r3541) から NVIDIA ドライバをダウンロードします。必要なドライバは以下のとおりです:
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
 
-**ステップ 2:** これらのファイルが含まれているフォルダに移動し、**Jetson_Linux_R35.4.1_aarch64** と **Tegra_Linux_Sample-Root-Filesystem_R35.4.1_aarch64** を展開して、変更を適用し、必要な前提パッケージをインストールします
+**Step 2:** これらのファイルが含まれているフォルダに移動し、**Jetson_Linux_R35.4.1_aarch64** と **Tegra_Linux_Sample-Root-Filesystem_R35.4.1_aarch64** を展開して変更を適用し、必要な前提パッケージをインストールします
 
 ```sh
 tar xf Jetson_Linux_R35.4.1_aarch64.tbz2
@@ -467,15 +469,15 @@ sudo ./apply_binaries.sh
 sudo ./tools/l4t_flash_prerequisites.sh
 ```
 
-次に、JP5.1.2 に必要な NVIDIA のパッチを適用する必要があります。これは公式の NVIDIA JetPack リリースノートのセクション 4.2.3 で[こちら](https://docs.nvidia.com/jetson/archives/r35.4.1/ReleaseNotes/Jetson_Linux_Release_Notes_r35.4.1.pdf)のように説明されています。
+次に、JP5.1.2 に必要であり、公式 NVIDIA JetPack リリースノートのセクション 4.2.3 で説明されている、NVIDIA からのパッチを適用する必要があります。詳細は[こちら](https://docs.nvidia.com/jetson/archives/r35.4.1/ReleaseNotes/Jetson_Linux_Release_Notes_r35.4.1.pdf)を参照してください。
 
-**ステップ 3:** 次のディレクトリに移動します
+**Step 3:** 次のディレクトリに移動します
 
 ```sh
 cd Linux_for_Tegra/bootloader/t186ref/BCT
 ```
 
-**ステップ 4:** **"tegra234-mb2-bct-scr-p3767-0000.dts"** ファイルを開き、**tfc** セクションの下に次の行を追加します
+**Step 4:** **"tegra234-mb2-bct-scr-p3767-0000.dts"** ファイルを開き、**tfc** セクションの下に次の行を追加します
 
 ```sh
 tfc {
@@ -485,7 +487,7 @@ tfc {
     };
 ```
 
-**ステップ 5（任意）:** **"Linux_for_Tegra"** ディレクトリに移動し、以下のコマンドを入力してユーザー名、パスワード、およびホスト名を設定し、デバイスの起動完了後に Ubuntu インストールウィザードを表示させないようにします
+**Step 5 (Optional):** **"Linux_for_Tegra"** ディレクトリに移動し、以下のコマンドを入力してユーザー名、パスワード、およびホスト名を設定します。これにより、デバイスの起動完了後に Ubuntu インストールウィザードで入力する必要がなくなります
 
 ```sh
 cd Linux_for_Tegra
@@ -498,7 +500,7 @@ sudo tools/l4t_create_default_user.sh -u {USERNAME} -p {PASSWORD} -a -n {HOSTNAM
 sudo tools/l4t_create_default_user.sh -u nvidia -p nvidia -a -n nvidia-desktop --accept-license
 ```
 
-**ステップ 6:** システムを NVMe SSD にフラッシュします
+**Step 6:** システムを NVMe SSD にフラッシュします
 
 ```bash
 
@@ -517,7 +519,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1   -c t
 Jetson デバイスがデスクトップを表示するまでに長時間かかる場合は、電源を再接続してください。
 :::
 
-**ステップ 7（任意）:** Nvidia Jetpack SDK をインストールします
+**Step 7 (Optional):** Nvidia Jetpack SDK をインストールします
 
 **Jetson デバイス** 上でターミナルを開き、次のコマンドを実行してください:
 
@@ -532,7 +534,7 @@ sudo apt install nvidia-jetpack
 
 ここでは reComputer に Jetpack 5.1.3 をインストールします。
 
-**ステップ 1:** 使用している Jetson モジュールに対応するシステムイメージを Ubuntu PC にダウンロードします:
+**Step 1:** 使用している Jetson モジュールに対応するシステムイメージを Ubuntu PC にダウンロードします:
 
 <div class="table-center">
 <table style={{textAlign: 'center'}}>
@@ -554,21 +556,21 @@ sudo apt install nvidia-jetpack
     <tr>
       <td>Orin NX 8GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EcAN8eoa1m1MvKCN4p4VkMIBMZWuIj4OFrcH4uUx0Amxvg?e=Re90iJ" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EcAN8eoa1m1MvKCN4p4VkMIBMZWuIj4OFrcH4uUx0Amxvg?e=Re90iJ" target="_blank" rel="noopener noreferrer">ダウンロード</a>
       </td>
       <td>4FDD5F05EE83F425AD1D8E2768BDF35FA68D3F1143B09C2FB9537CBFD1A9D5EC</td>
     </tr>
     <tr>
       <td>Orin Nano 8GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZnkTHuxWIxHtwNs5mzjnPIBiFuB-Ym8zYVJb13Cnl0uqg?e=2U9i4S" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZnkTHuxWIxHtwNs5mzjnPIBiFuB-Ym8zYVJb13Cnl0uqg?e=2U9i4S" target="_blank" rel="noopener noreferrer">ダウンロード</a>
       </td>
       <td>6A002620B6E40673A39710F0ECC1C56CB5750480B799F97BB7DE4A5B6F49C527</td>
     </tr>
     <tr>
       <td>Orin Nano 4GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/ERwQtvZuYzdAoue4OzAH5kUBah_jgt9sPTNj2CeFRZTdNg?e=lbFjb6" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/ERwQtvZuYzdAoue4OzAH5kUBah_jgt9sPTNj2CeFRZTdNg?e=lbFjb6" target="_blank" rel="noopener noreferrer">ダウンロード</a>
       </td>
       <td>63A3D59185BDB286452CA7774DD528F5087249B8065D902C9181703010B7836A</td>
     </tr>
@@ -579,10 +581,10 @@ sudo apt install nvidia-jetpack
 :::info
 ダウンロードしたファームウェアの完全性を検証するには、SHA256 ハッシュ値を比較します。
 
-Ubuntu ホストマシンでターミナルを開き、`sha256sum <File>` コマンドを実行して、ダウンロードしたファイルの SHA256 ハッシュ値を取得します。結果のハッシュが wiki に記載されている SHA256 ハッシュと一致すれば、ダウンロードしたファームウェアが完全かつ破損していないことが確認できます。
+Ubuntu ホストマシンでターミナルを開き、コマンド `sha256sum <File>` を実行して、ダウンロードしたファイルの SHA256 ハッシュ値を取得します。結果のハッシュが wiki に記載されている SHA256 ハッシュと一致すれば、ダウンロードしたファームウェアが完全かつ破損していないことが確認できます。
 :::
 
-**Step 2:** ダウンロードしたイメージファイルを展開します：
+**Step 2:** ダウンロードしたイメージファイルを解凍します：
 
 ```bash
 sudo tar xpf mfi_xxxx.tar.gz
@@ -615,7 +617,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 <TabItem value="JP6.0" label="JP6.0">
 
-ここでは NVIDIA L4T 36.3 を使用して、reComputer に Jetpack 6.0 をインストールします。
+ここでは NVIDIA L4T 36.3 を使用して、reComputer に Jetpack 6.0 をインストールします
 
 **Step 1:** 使用している Jetson モジュールに対応するシステムイメージを Ubuntu PC にダウンロードします：
 
@@ -633,40 +635,40 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
     <tr>
       <td>Orin NX 16GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EavQHXoSEg9PuLs4vuujXLcB0-GW6Ti1zHGL2UHzgS6TWg?e=J7oRrf" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EavQHXoSEg9PuLs4vuujXLcB0-GW6Ti1zHGL2UHzgS6TWg?e=J7oRrf" target="_blank" rel="noopener noreferrer">ダウンロード</a>
       </td>
       <td>
-        <a href="https://szseeedstudio-my.sharepoint.cn/:u:/g/personal/youjiang_yu_szseeedstudio_partner_onmschina_cn/EbEZRxHDtgBDjBrHK_7ltfEB6JBa3VGXLx3meNc0OJUL_g?e=8MNsTg" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://szseeedstudio-my.sharepoint.cn/:u:/g/personal/youjiang_yu_szseeedstudio_partner_onmschina_cn/EbEZRxHDtgBDjBrHK_7ltfEB6JBa3VGXLx3meNc0OJUL_g?e=8MNsTg" target="_blank" rel="noopener noreferrer">ダウンロード</a>
       </td>
       <td>20b38d9524327fd714c37cb293036006e070b5335d6b4f6978a862be51c3db52</td>
     </tr>
     <tr>
       <td>Orin NX 8GB</td>
       <td>
-      <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EcfUdbmSiOBFo_Po-Cui3jkBDORKexZ4S43Jde5XApqdeQ?e=zqealW" target="_blank" rel="noopener noreferrer">Download</a>
+      <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EcfUdbmSiOBFo_Po-Cui3jkBDORKexZ4S43Jde5XApqdeQ?e=zqealW" target="_blank" rel="noopener noreferrer">ダウンロード</a>
       </td>
       <td>
-      <a href="https://szseeedstudio-my.sharepoint.cn/:u:/g/personal/youjiang_yu_szseeedstudio_partner_onmschina_cn/EQawJy3jmKBAmJgHght-vVUBHbsC3vtlvMsYfW7vsie3LQ?e=vor3t3" target="_blank" rel="noopener noreferrer">Download</a>
+      <a href="https://szseeedstudio-my.sharepoint.cn/:u:/g/personal/youjiang_yu_szseeedstudio_partner_onmschina_cn/EQawJy3jmKBAmJgHght-vVUBHbsC3vtlvMsYfW7vsie3LQ?e=vor3t3" target="_blank" rel="noopener noreferrer">ダウンロード</a>
       </td>
       <td>da966e7616ed86b45e184b6db9c3eb81e779a5f4524f6c3c5610e56c53532fe1</td>
     </tr>
     <tr>
       <td>Orin Nano 8GB</td>
       <td>
-      <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EauK-aXvruxHsC1-bAmTwZkBNB0PsvPX6S6oV4Q1UrAUFw?e=rytWvU" target="_blank" rel="noopener noreferrer">Download</a>
+      <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EauK-aXvruxHsC1-bAmTwZkBNB0PsvPX6S6oV4Q1UrAUFw?e=rytWvU" target="_blank" rel="noopener noreferrer">ダウンロード</a>
       </td>
       <td>
-      <a href="https://szseeedstudio-my.sharepoint.cn/:u:/g/personal/youjiang_yu_szseeedstudio_partner_onmschina_cn/EeJP8SNF76BKiJg2e-FKNd4BhJwlWiMbLcT6Y286tRO7JQ?e=ct6qLf" target="_blank" rel="noopener noreferrer">Download</a>
+      <a href="https://szseeedstudio-my.sharepoint.cn/:u:/g/personal/youjiang_yu_szseeedstudio_partner_onmschina_cn/EeJP8SNF76BKiJg2e-FKNd4BhJwlWiMbLcT6Y286tRO7JQ?e=ct6qLf" target="_blank" rel="noopener noreferrer">ダウンロード</a>
       </td>
       <td>e0fa101c5df6f507d123c2332e9fedea0ac54f8a5253cb28e71fdff01147fa68</td>
     </tr>
     <tr>
       <td>Orin Nano 4GB</td>
       <td>
-      <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EcHfrgY9GxVNiwGh6YTB50cBCc5QcKgnGpTZQfv94x4VNw?e=Rl73Zh" target="_blank" rel="noopener noreferrer">Download</a>
+      <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EcHfrgY9GxVNiwGh6YTB50cBCc5QcKgnGpTZQfv94x4VNw?e=Rl73Zh" target="_blank" rel="noopener noreferrer">ダウンロード</a>
       </td>
       <td>
-      <a href="https://szseeedstudio-my.sharepoint.cn/:u:/g/personal/youjiang_yu_szseeedstudio_partner_onmschina_cn/ERQJluPq9X1LmpLXTSGZVMwBVg9ikWw8veG2aOdHv504Gw?e=hujab4" target="_blank" rel="noopener noreferrer">Download</a>
+      <a href="https://szseeedstudio-my.sharepoint.cn/:u:/g/personal/youjiang_yu_szseeedstudio_partner_onmschina_cn/ERQJluPq9X1LmpLXTSGZVMwBVg9ikWw8veG2aOdHv504Gw?e=hujab4" target="_blank" rel="noopener noreferrer">ダウンロード</a>
       </td>
       <td>80ebeac0a843baa2c3104ee6341d44f39a2cfab1c9c725e176c7b2a219b79dfc</td>
     </tr>
@@ -677,10 +679,10 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 :::info
 ダウンロードしたファームウェアの完全性を検証するには、SHA256 ハッシュ値を比較します。
 
-Ubuntu ホストマシンでターミナルを開き、`sha256sum <File>` コマンドを実行して、ダウンロードしたファイルの SHA256 ハッシュ値を取得します。結果のハッシュが wiki に記載されている SHA256 ハッシュと一致すれば、ダウンロードしたファームウェアが完全かつ破損していないことが確認できます。
+Ubuntu ホストマシンでターミナルを開き、コマンド `sha256sum <File>` を実行して、ダウンロードしたファイルの SHA256 ハッシュ値を取得します。結果のハッシュが wiki に記載されている SHA256 ハッシュと一致すれば、ダウンロードしたファームウェアが完全かつ破損していないことが確認できます。
 :::
 
-**Step 2:** ダウンロードしたイメージファイルを展開します：
+**Step 2:** ダウンロードしたイメージファイルを解凍します：
 
 ```bash
 sudo tar xpf mfi_xxxx.tar.gz
@@ -723,7 +725,7 @@ sudo apt install -y iwlwifi-modules
 
 <TabItem value="JP6.1" label="JP6.1">
 
-ここでは NVIDIA L4T 36.4 を使用して、reComputer に Jetpack 6.1 をインストールします。
+ここでは NVIDIA L4T 36.4 を使用して、reComputer に Jetpack 6.1 をインストールします
 
 **Step 1:** 使用している Jetson モジュールに対応するシステムイメージを Ubuntu PC にダウンロードします：
 
@@ -740,28 +742,28 @@ sudo apt install -y iwlwifi-modules
     <tr>
       <td>Orin NX 16GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAeJrT8r6rJSKVpp2_32UtQAZJzy4wNyCuHqVSCy0f-q4U?e=84CkEW" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAeJrT8r6rJSKVpp2_32UtQAZJzy4wNyCuHqVSCy0f-q4U?e=84CkEW" target="_blank" rel="noopener noreferrer">ダウンロード</a>
       </td>
       <td> b848e327b87c408565b899a11c52022b42df6de4f3dce1e5470cb2a7baccc898 </td>
     </tr>
     <tr>
       <td>Orin NX 8GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQB9gz3ZuAZ1Rb_ml6eY-5eCAV-k2piT1qWtbedMSEUfyzk?e=LTL5kI" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQB9gz3ZuAZ1Rb_ml6eY-5eCAV-k2piT1qWtbedMSEUfyzk?e=LTL5kI" target="_blank" rel="noopener noreferrer">ダウンロード</a>
       </td>
       <td> 3839c99fc9e2da1f35de824c42b7bb56f9660d8f4a6ce68b196c6cb50d5d4fb4 </td>
     </tr>
     <tr>
       <td>Orin Nano 8GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQDfJ9e2HfndQKxZp7e2_A_0Ab97_Oe0zA53nK6AZ6EHDYs?e=B3tvCO" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQDfJ9e2HfndQKxZp7e2_A_0Ab97_Oe0zA53nK6AZ6EHDYs?e=B3tvCO" target="_blank" rel="noopener noreferrer">ダウンロード</a>
       </td>
       <td> a0863e7209351f9165cf6bd2d756a6a726b2e8fc1fa54b5d66279d5b136a3a33 </td>
     </tr>
     <tr>
       <td>Orin Nano 4GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQDrUdIOhLv6SrDpKbnUCnfgAR9URACZr46gifnBSEdOphA?e=TNUkWg" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQDrUdIOhLv6SrDpKbnUCnfgAR9URACZr46gifnBSEdOphA?e=TNUkWg" target="_blank" rel="noopener noreferrer">ダウンロード</a>
       </td>
       <td> a40edfbcda9a7a07fbf72ca4e3149d171236f5ede2c4e3a5e243da77562f9b13 </td>
     </tr>
@@ -772,10 +774,10 @@ sudo apt install -y iwlwifi-modules
 :::info
 ダウンロードしたファームウェアの完全性を検証するには、SHA256 ハッシュ値を比較します。
 
-Ubuntu ホストマシンでターミナルを開き、`sha256sum <File>` コマンドを実行して、ダウンロードしたファイルの SHA256 ハッシュ値を取得します。結果のハッシュが wiki に記載されている SHA256 ハッシュと一致すれば、ダウンロードしたファームウェアが完全かつ破損していないことが確認できます。
+Ubuntu ホストマシンでターミナルを開き、コマンド `sha256sum <File>` を実行して、ダウンロードしたファイルの SHA256 ハッシュ値を取得します。結果のハッシュが wiki に記載されている SHA256 ハッシュと一致すれば、ダウンロードしたファームウェアが完全かつ破損していないことが確認できます。
 :::
 
-**Step 2:** ダウンロードしたイメージファイルを展開します：
+**Step 2:** ダウンロードしたイメージファイルを解凍します：
 
 ```bash
 sudo tar xpf mfi_xxxx.tar.gz
@@ -798,26 +800,26 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 フラッシュコマンドの実行には 2〜10 分かかる場合があります。
 :::
 
-**Step 4:** ボード上の HDMI コネクタを使用して J401 をディスプレイに接続し、初期設定を完了します：
+**ステップ 4:** ボード上の HDMI コネクタを使用して J401 をディスプレイに接続し、初期設定を完了します：
 
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
 
 :::info
-ニーズに応じて **System Configuration** を完了してください。
+ご自身のニーズに応じて **System Configuration** を完了してください。
 :::
 
 </TabItem>
 
 <TabItem value="JP6.2" label="JP6.2">
 
-ここでは NVIDIA L4T 36.4.3 を使用して、reComputer に Jetpack 6.2 をインストールします。
+ここでは NVIDIA L4T 36.4.3 を使用して、reComputer に Jetpack 6.2 をインストールします
 
 :::danger
 **Orin NX 16GB/8GB** モジュールを使用している場合は、**MAXN SUPER モードを有効にしないでください**。
-reComputer J401 キャリアボードの冷却能力ではこのモードをサポートするには不十分であり、このモードを強制するとモジュールが永久的な損傷を受ける可能性があります。
+reComputer J401 キャリアボードの冷却能力ではこのモードをサポートするには不十分であり、このモードを強制するとモジュールが永久的に損傷する可能性があります。
 :::
 
-**ステップ 1：** 使用している Jetson モジュールに対応したシステムイメージを Ubuntu PC にダウンロードします：
+**ステップ 1:** 使用している Jetson モジュールに対応するシステムイメージを Ubuntu PC にダウンロードします：
 
 <div class="table-center">
 <table style={{textAlign: 'center'}}>
@@ -864,22 +866,22 @@ reComputer J401 キャリアボードの冷却能力ではこのモードをサ�
 :::info
 ダウンロードしたファームウェアの完全性を検証するには、SHA256 ハッシュ値を比較します。
 
-Ubuntu ホストマシンでターミナルを開き、コマンド `sha256sum <File>` を実行して、ダウンロードしたファイルの SHA256 ハッシュ値を取得します。出力されたハッシュ値が wiki に記載されている SHA256 ハッシュと一致すれば、ダウンロードしたファームウェアが完全かつ破損していないことが確認できます。
+Ubuntu ホストマシンでターミナルを開き、`sha256sum <File>` コマンドを実行して、ダウンロードしたファイルの SHA256 ハッシュ値を取得します。結果のハッシュが wiki に記載されている SHA256 ハッシュと一致すれば、ダウンロードしたファームウェアが完全かつ破損していないことが確認できます。
 :::
 
 :::note
-`super mode` を有効にすると消費電力と発熱が増加するため、[reComputer J4011](https://www.seeedstudio.com/reComputer-J4011-p-5585.html) および [reComputer J4012](https://www.seeedstudio.com/reComputer-J4012-p-5586.html?qid=eyJjX3NlYXJjaF9xdWVyeSI6Iko0MDEyIiwiY19zZWFyY2hfcmVzdWx0X3BvcyI6MiwiY190b3RhbF9yZXN1bHRzIjo4LCJjX3NlYXJjaF9yZXN1bHRfdHlwZSI6IlByb2R1Y3QiLCJjX3NlYXJjaF9maWx0ZXJzIjoic3RvcmVDb2RlOltyZXRhaWxlcl0ifQ%3D%3D) は最高モードでは安定して動作できません。そのため、このアップデートにはこれら 2 製品は含まれていません。
+`super mode` を有効にした後は消費電力と発熱が増加するため、[reComputer J4011](https://www.seeedstudio.com/reComputer-J4011-p-5585.html) および [reComputer J4012](https://www.seeedstudio.com/reComputer-J4012-p-5586.html?qid=eyJjX3NlYXJjaF9xdWVyeSI6Iko0MDEyIiwiY19zZWFyY2hfcmVzdWx0X3BvcyI6MiwiY190b3RhbF9yZXN1bHRzIjo4LCJjX3NlYXJjaF9yZXN1bHRfdHlwZSI6IlByb2R1Y3QiLCJjX3NlYXJjaF9maWx0ZXJzIjoic3RvcmVDb2RlOltyZXRhaWxlcl0ifQ%3D%3D) は最高モードで安定動作できません。そのため、このアップデートにはこれら 2 製品は含まれていません。
 現在、新バージョンの reComputer を設計中です。続報をお待ちください！
 :::
 
-**ステップ 2：** ダウンロードしたイメージファイルを解凍します：
+**ステップ 2:** ダウンロードしたイメージファイルを解凍します：
 
 ```bash
 sudo tar xpf mfi_xxxx.tar.gz
 # For example: sudo tar xpf mfi_recomputer-orin-nano-8g-j401-6.2-36.4.3-2025-04-07.tar.gz
 ```
 
-**ステップ 3：** 解凍したディレクトリに移動し、次のコマンドを実行して JetPack システムを NVMe SSD にフラッシュします：
+**ステップ 3:** 解凍したディレクトリに移動し、次のコマンドを実行して Jetpack システムを NVMe SSD にフラッシュします：
 
 ```bash
 cd mfi_xxxx
@@ -895,12 +897,12 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 フラッシュコマンドの実行には 2〜10 分かかる場合があります。
 :::
 
-**ステップ 4：** ボード上の HDMI コネクタを使用して J401 をディスプレイに接続し、初期設定を完了します：
+**ステップ 4:** ボード上の HDMI コネクタを使用して J401 をディスプレイに接続し、初期設定を完了します：
 
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
 
 :::info
-ニーズに応じて **System Configuration** を完了してください。
+ご自身のニーズに応じて **System Configuration** を完了してください。
 :::
 
 </TabItem>
@@ -911,10 +913,10 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 :::danger
 **Orin NX 16GB/8GB** モジュールを使用している場合は、**MAXN SUPER モードを有効にしないでください**。
-reComputer J401 キャリアボードの冷却能力ではこのモードをサポートするには不十分であり、このモードを強制するとモジュールが永久的な損傷を受ける可能性があります。
+reComputer J401 キャリアボードの冷却能力ではこのモードをサポートするには不十分であり、このモードを強制するとモジュールが永久的に損傷する可能性があります。
 :::
 
-**ステップ 1：** 使用している Jetson モジュールに対応したシステムイメージを Ubuntu PC にダウンロードします：
+**ステップ 1:** 使用している Jetson モジュールに対応するシステムイメージを Ubuntu PC にダウンロードします：
 
 <div class="table-center">
 <table style={{textAlign: 'center'}}>
@@ -961,17 +963,17 @@ reComputer J401 キャリアボードの冷却能力ではこのモードをサ�
 :::info
 ダウンロードしたファームウェアの完全性を検証するには、SHA256 ハッシュ値を比較します。
 
-Ubuntu ホストマシンでターミナルを開き、コマンド `sha256sum <File>` を実行して、ダウンロードしたファイルの SHA256 ハッシュ値を取得します。出力されたハッシュ値が wiki に記載されている SHA256 ハッシュと一致すれば、ダウンロードしたファームウェアが完全かつ破損していないことが確認できます。
+Ubuntu ホストマシンでターミナルを開き、`sha256sum <File>` コマンドを実行して、ダウンロードしたファイルの SHA256 ハッシュ値を取得します。結果のハッシュが wiki に記載されている SHA256 ハッシュと一致すれば、ダウンロードしたファームウェアが完全かつ破損していないことが確認できます。
 :::
 
-**ステップ 2：** ダウンロードしたイメージファイルを解凍します：
+**ステップ 2:** ダウンロードしたイメージファイルを解凍します：
 
 ```bash
 sudo tar xpf mfi_xxxx.tar.gz
 # For example: sudo tar xpf mfi_recomputer-orin-nx-16g-j401-7.2.0-39.2.0-2026-08-28.tar.gz
 ```
 
-**ステップ 3：** 解凍したディレクトリに移動し、次のコマンドを実行して JetPack システムを NVMe SSD にフラッシュします：
+**ステップ 3:** 解凍したディレクトリに移動し、次のコマンドを実行して Jetpack システムを NVMe SSD にフラッシュします：
 
 ```bash
 cd mfi_xxxx
@@ -987,12 +989,12 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 フラッシュコマンドの実行には 2〜10 分かかる場合があります。
 :::
 
-**ステップ 4：** ボード上の HDMI コネクタを使用して J401 をディスプレイに接続し、初期設定を完了します：
+**ステップ 4:** ボード上の HDMI コネクタを使用して J401 をディスプレイに接続し、初期設定を完了します：
 
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
 
 :::info
-ニーズに応じて **System Configuration** を完了してください。
+ご自身のニーズに応じて **System Configuration** を完了してください。
 :::
 
 </TabItem>
@@ -1010,7 +1012,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 - [Seeed Jetson シリーズ カタログ](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-NVIDIA_Jetson_Catalog_V1.4.pdf)
 - [Seeed Studio Edge AI 導入事例](https://www.seeedstudio.com/blog/wp-content/uploads/2023/07/Seeed_NVIDIA_Jetson_Success_Cases_and_Examples.pdf)
 - [Seeed Jetson シリーズ比較](https://www.seeedstudio.com/blog/nvidia-jetson-comparison-nano-tx2-nx-xavier-nx-agx-orin/)
-- [Seeed Jetson デバイス一覧](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-Jetson-one-pager.pdf)
+- [Seeed Jetson デバイス一覧（1 ページ）](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-Jetson-one-pager.pdf)
 - [Jetson examples](https://github.com/Seeed-Projects/jetson-examples)
 - [reComputer-Jetson-for-Beginners](https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners)
 
@@ -1021,9 +1023,9 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
   triggerValue={typeof window !== 'undefined' ? window.location.href : ''}
 />
 
-## 技術サポート & 製品ディスカッション
+## 技術サポートと製品ディスカッション
 
-弊社製品をお選びいただきありがとうございます。弊社は、製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートを提供しています。お好みやニーズに応じて選択いただけるよう、複数のコミュニケーションチャネルをご用意しています。
+弊社製品をお選びいただきありがとうございます。私たちは、製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートを提供しています。お好みやニーズに応じてお選びいただける、複数のコミュニケーションチャネルをご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

@@ -24,6 +24,26 @@
   line-height: 1.8;
 }
 
+.demoFrame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 8 / 5;
+}
+
+figure.demoFrame > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+figure.demoFrame > video:fullscreen {
+  object-fit: contain;
+  background: #000;
+}
+
 .comparison {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

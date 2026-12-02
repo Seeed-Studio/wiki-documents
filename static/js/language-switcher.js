@@ -1,6 +1,6 @@
 // 语言切换器 - 生产环境优化版本
-// 生成时间: 2026-11-30 14:09:10 (北京时间)
-// 多语言页面: 2731 个
+// 生成时间: 2026-12-01 16:52:20 (北京时间)
+// 多语言页面: 2738 个
 
 (function() {
   'use strict';
@@ -5700,7 +5700,7 @@
     "ja",
     "pt"
   ],
-  "/zephcore_getting_started": [
+  "/zephcore_getting_started_l1": [
     "cn",
     "en",
     "es",
@@ -6883,6 +6883,13 @@
     "ja",
     "pt"
   ],
+  "/reachymini_self_check": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/reachymini_intro": [
     "cn",
     "en",
@@ -7429,6 +7436,13 @@
     "ja",
     "pt"
   ],
+  "/robotics/paper_reading_nat_vla": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/robotics/paper_reading_pi0": [
     "cn",
     "en",
@@ -7444,6 +7458,13 @@
     "pt"
   ],
   "/robotics/paper_reading_pi0_fast": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_praxis_1": [
     "cn",
     "en",
     "es",
@@ -15345,6 +15366,34 @@
     "pt"
   ],
   "/xiao_midi_synthesizer": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/xiao_robot_kit_ai_assisted_development": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/xiao_robot_kit_application": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/xiao_robot_kit_getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/xiao_robot_kit_hardware_experiments": [
     "cn",
     "en",
     "es",

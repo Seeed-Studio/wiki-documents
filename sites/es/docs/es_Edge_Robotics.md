@@ -10,7 +10,7 @@ keywords:
   - lerobot
   - learning
   - reinforcement learning
-image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
+image: https://files.seeedstudio.com/wiki/robotics/homepage/robotics-social-preview.webp
 slug: /robotics_page
 last_update:
   date: 07/04/2026
@@ -34,7 +34,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
   <section className="hero-panel">
     <div>
       <span className="eyebrow">Wiki de Robótica de Seeed Studio</span>
-      <h2>¿No estás seguro de por dónde empezar? Elige el kit de robot que tienes</h2>
+      <h2>¿No sabes por dónde empezar? Elige el kit de robot que tienes</h2>
     </div>
   </section>
 
@@ -55,13 +55,13 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
   </summary>
   <div className="product-body">
     <div className="learning-group">
-      <h4>Inicio rápido y SDK</h4>
+      <h4>Inicio Rápido y SDK</h4>
       <div className="learning-steps">
         <a className="step-card" href="/es/rebot_b601_rs_getting_started/"><span className="step-index">1</span><div><b>Inicio rápido de reBot-RS</b></div></a>
         <a className="step-card" href="/es/rebot_arm_b601_rs_lerobot/"><span className="step-index">2</span><div><b>reBot-RS con LeRobot</b></div></a>
         <a className="step-card" href="/es/rebot_arm_b601_rs_pinocchio_meshcat/"><span className="step-index">3</span><div><b>reBot-RS con Pinocchio</b></div></a>
         <a className="step-card" href="/es/rebot_arm_b601_rs_mit_control/"><span className="step-index">4</span><div><b>SDK de motor de reBot-RS</b></div></a>
-        <a className="step-card" href="/es/sensecraft_robotics/"><span className="step-index">🖥️</span><div><b>VLA sin código: Plataforma de Robótica SenseCraft</b></div></a>
+        <a className="step-card" href="/es/sensecraft_robotics/"><span className="step-index">🖥️</span><div><b>VLA sin código: Plataforma SenseCraft Robotics</b></div></a>
       </div>
     </div>
     <div className="learning-group">
@@ -103,12 +103,12 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
   </summary>
   <div className="product-body">
     <div className="learning-group">
-      <h4>Inicio rápido y SDK</h4>
+      <h4>Inicio Rápido y SDK</h4>
       <div className="learning-steps">
         <a className="step-card" href="/es/rebot_b601_dm_getting_started/"><span className="step-index">1</span><div><b>Inicio rápido de reBot-DM</b></div></a>
         <a className="step-card" href="/es/rebot_arm_b601_dm_lerobot/"><span className="step-index">2</span><div><b>reBot-DM con LeRobot</b></div></a>
         <a className="step-card" href="/es/rebot_arm_b601_dm_pinocchio_meshcat/"><span className="step-index">3</span><div><b>reBot-DM con Pinocchio</b></div></a>
-        <a className="step-card" href="/es/sensecraft_robotics/"><span className="step-index">🖥️</span><div><b>VLA sin código: Plataforma de Robótica SenseCraft</b></div></a>
+        <a className="step-card" href="/es/sensecraft_robotics/"><span className="step-index">🖥️</span><div><b>VLA sin código: Plataforma SenseCraft Robotics</b></div></a>
       </div>
     </div>
     <div className="learning-group">
@@ -145,7 +145,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
 
 <details id="rebot-t701-ht" className="product-card rebot product-card--cover">
   <summary className="product-head">
-    <img className="t701-ht-cover" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-cover.webp" alt="" width={921} height={904} loading="lazy" decoding="async" draggable={false} />
+    <img className="t701-ht-cover" src="https://files.seeedstudio.com/wiki/robotics/homepage/rebot-t701-ht-home.webp" alt="" width={1600} height={900} loading="lazy" decoding="async" draggable={false} />
     <h3>reBot Arm T701 HT</h3>
   </summary>
   <div className="product-body">
@@ -162,7 +162,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
     <div className="learning-group">
       <h4>Recursos comunes</h4>
       <div className="rebot-resource-list">
-        <a href="https://github.com/Seeed-Projects/reBot-Arm-T701-SDK/tree/main/T701-HT_URDF" target="_blank" rel="noopener noreferrer">Modelos de descripción y simulación (URDF / Mesh)</a>
+        <a href="https://github.com/Seeed-Projects/reBot-Arm-T701-SDK/tree/main/T701-HT_URDF" target="_blank" rel="noopener noreferrer">Modelos de descripción y simulación (URDF / Malla)</a>
         <a href="https://github.com/Seeed-Projects/reBot-Arm-T701/blob/main/hardware/reBot_T701/README_zh.md" target="_blank" rel="noopener noreferrer">Documentación de hardware y lista de materiales (BOM)</a>
       </div>
     </div>
@@ -189,11 +189,9 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
       <div className="learning-steps">
         <a className="step-card" href="/es/lerobot_double_arm_so_arm_training/"><span className="step-index">5</span><div><b>Entrenamiento SO-ARM de doble brazo</b></div></a>
         <a className="step-card" href="/es/soarm101_xiao_microros_wireless_teleoperation/"><span className="step-index">6</span><div><b>Teleoperación inalámbrica SO-ARM</b></div></a>
-        <a className="step-card" href="/es/soarm_amazinghand_teleop/"><span className="step-index">7</span><div><b>SO-ARM con la mano hábil Amazing Hand</b></div></a>
+        <a className="step-card" href="/es/soarm_amazinghand_teleop/"><span className="step-index">7</span><div><b>SO-ARM con mano hábil Amazing Hand</b></div></a>
         <a className="step-card" href="/es/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and_deploy_on_jetson_thor/"><span className="step-index">8</span><div><b>SO101 y NVIDIA GR00T</b></div></a>
-        <a className="step-card" href="/es/simulate_soarm101_by_leisaac/"><span className="step-index">9</span><div><b>Simulación LeIsaac</b></div></a>
-        <a className="step-card" href="/es/training_soarm101_policy_with_isaacLab/"><span className="step-index">10</span><div><b>Aprendizaje por refuerzo con Isaac Lab</b></div></a>
-        <a className="step-card" href="/es/soarm101_isaac_sim_dli/"><span className="step-index">11</span><div><b>SO-ARM101 con Isaac Sim</b></div></a>
+        <a className="step-card" href="/es/soarm101_isaac_sim_dli/"><span className="step-index">9</span><div><b>SO-ARM101 con Isaac Sim</b></div></a>
         <a className="step-card optional" href="/es/control_robotic_arm_via_phospho/"><span className="step-index">+</span><div><b>Phospho LeRobot</b></div></a>
       </div>
     </div>
@@ -224,6 +222,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <h4>Inicio rápido</h4>
         <a href="/es/reachymini_platforms_reachy_mini_get_started/">Inicio rápido de Reachy Mini (inalámbrico)</a>
         <a href="/es/reachymini_platforms_reachy_mini_lite_get_started/">Inicio rápido de Reachy Mini Lite</a>
+        <a href="/es/reachymini_self_check/">Preguntas frecuentes y guía de autoevaluación de Reachy Mini</a>
       </div>
       <div className="mini-track">
         <h4>Casos de desarrollo</h4>

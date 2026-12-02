@@ -1,12 +1,7 @@
 ---
-description: "如何用 Seeed_RoboController 工具调试 SO-ARM 舵机：检测舵机、修正 ID、写入中位值，并在 Windows、Ubuntu 和 Mac 上读取状态。"
-title: SO-Arm 舵机调试工具
-keywords:
-  - Lerobot
-  - SO-ARM
-  - Robotics
-  - Servo
-  - Calibration
+description: "使用 Seeed SO-101 舵机调试工具检测舵机、修改 ID、设置中位值和读取状态。"
+title: "Seeed SO-101 舵机调试工具"
+keywords: ["Seeed SO-101","lerobot SO-101 servo debugging","Lerobot","SO-ARM","Robotics","Servo","Calibration"]
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/debug_tool.webp
 slug: /lerobot_steering_gear_debugging_tool
 last_update:
@@ -16,11 +11,12 @@ url: https://wiki.seeedstudio.com/cn/lerobot_steering_gear_debugging_tool/
 createdAt: '2026-06-30'
 updatedAt: '2026-09-16'
 ---
+
 import '/src/css/rebot-wiki-style.css';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# LeRobot 中 SO-ARM 的舵机调试工具
+# Seeed SO-101 舵机调试工具
 
 <div align="center">
   <img
@@ -303,6 +299,8 @@ python -m src.gui.factory_calibration_tool --port1 /dev/ttyUSB0 --port2 /dev/tty
 
 #### 舵机状态字段
 
+<div className="wiki-responsive-table" role="group" aria-label="界面字段、含义" tabIndex={0}>
+
 | 界面字段 | 含义 |
 | --- | --- |
 | `Pos` | 位置 |
@@ -315,13 +313,19 @@ python -m src.gui.factory_calibration_tool --port1 /dev/ttyUSB0 --port2 /dev/tty
 | `Model` | 型号和权限 |
 | `Status` | 正常、过流或过载 |
 
+</div>
+
 ### 高级工具 {#6高级工具}
+
+<div className="wiki-responsive-table" role="group" aria-label="功能、用途" tabIndex={0}>
 
 | 功能 | 用途 |
 | --- | --- |
 | 寄存器读写 | 读取或写入指定寄存器地址的数据。 |
 | 修改波特率 | 调整舵机的串口通信速率。 |
 | 恢复出厂设置 | 将舵机恢复到出厂设置。 |
+
+</div>
 
 <div align="center">
     <img width={800}
