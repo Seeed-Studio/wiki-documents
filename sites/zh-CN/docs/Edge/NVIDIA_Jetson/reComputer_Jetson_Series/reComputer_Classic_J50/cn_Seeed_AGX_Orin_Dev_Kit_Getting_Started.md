@@ -12,16 +12,16 @@ image: https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/1000061
 slug: /ai_robotics_seeed_agx_orin_dev_kit_getting_started
 sku: 100003716,100006184
 last_update:
-  date: 08/10/2026
+  date: 12/01/2026
   author: Zuhao
 createdAt: '2026-05-26'
-updatedAt: '2026-08-10'
+updatedAt: '2026-12-01'
 url: https://wiki.seeedstudio.com/cn/ai_robotics_seeed_agx_orin_dev_kit_getting_started/
 ---
 
 # 刷写 JetPack 与接口使用 | reComputer Classic J501
 
-reComputer Classic J501 是一款围绕 NVIDIA® Jetson AGX Orin™ 模块（32GB/64GB）构建的高性能、紧凑型边缘 AI 计算机，最高 275 TOPS AI 算力，可直接替代 NVIDIA Jetson AGX Orin Developer Kit。它配备 1 路 10GbE 万兆以太网、4× USB 3.2 Type-A、M.2 Key M（NVMe Gen4）与 Key E（WiFi/BT）插槽、PCIe 扩展插槽、40 针扩展排针及 8 路 MIPI CSI 摄像头扩展，可为大模型部署、视觉语言导航（VLN）与视觉语言动作（VLA）等负载提供边缘侧推理能力。
+reComputer Classic J501 是一款围绕 NVIDIA® Jetson AGX Orin™ 模块（32GB/64GB）构建的高性能、紧凑型边缘 AI 计算机，J5011（32GB，JetPack 7.2 Super 模式）最高可达 241 TOPS，J5012（64GB）最高可达 275 TOPS，可直接替代 NVIDIA Jetson AGX Orin Developer Kit。它配备 1 路 10GbE 万兆以太网、4× USB 3.2 Type-A、M.2 Key M（NVMe Gen4）与 Key E（WiFi/BT）插槽、PCIe 扩展插槽、40 针扩展排针及 8 路 MIPI CSI 摄像头扩展，可为大模型部署、视觉语言导航（VLN）与视觉语言动作（VLA）等负载提供边缘侧推理能力。
 
 产品支持 JetPack 7.2（兼容 JetPack 6.2），支持刷写 NVIDIA 官方 BSP 与 `sudo apt upgrade` 系统更新，兼容 CUDA、TensorRT、DeepStream、Isaac ROS、PyTorch、ROS 2/1 等工具链与框架，加速自主机器人、智能视觉与多传感器融合等边缘 AI 系统开发。
 
@@ -40,7 +40,7 @@ reComputer Classic J501 是一款围绕 NVIDIA® Jetson AGX Orin™ 模块（32G
 
 ## 关键特性
 
-- **高性能 AI**：搭载 Jetson AGX Orin 32/64GB 模块，Ampere 架构 GPU + NVDLA v2.0，最高 275 TOPS（INT8），面向大语言模型部署与具身智能应用
+- **高性能 AI**：搭载 Jetson AGX Orin 32/64GB 模块，Ampere 架构 GPU + NVDLA v2.0，J5011 在 JetPack 7.2 Super 模式下最高可达 241 TOPS，J5012 最高可达 275 TOPS（INT8），面向大语言模型部署与具身智能应用
 - **完全兼容 NVIDIA Jetson 生态**：支持刷写 NVIDIA 官方 BSP、`sudo apt upgrade` 系统更新、SDK Manager 配置环境；CUDA / TensorRT / DeepStream 开箱即用
 - **丰富连接性**：M.2 Key M（NVMe Gen4）+ M.2 Key E（WiFi/BT）；1 路 10GbE；4 路 USB 3.2 Type-A；2 路 USB Type-C（供电 / Recovery）
 - **全功能扩展**：PCIe 插槽（x8 电气）；40 针排针（I2C、I2S、SPI、UART、GPIO、CAN、PWM）；8 路 CSI 摄像头 BTB 连接器
@@ -54,7 +54,7 @@ reComputer Classic J501 是一款围绕 NVIDIA® Jetson AGX Orin™ 模块（32G
 | 项目          | reComputer Classic J501（32G / J5011）                  | reComputer Classic J501（64G / J5012）                   |
 | ----------- | ----------------------------------------------------- | ------------------------------------------------------ |
 | 模块          | NVIDIA Jetson AGX Orin 32GB                           | NVIDIA Jetson AGX Orin 64GB                            |
-| AI 性能       | 200 TOPS（INT8）                                        | 275 TOPS（INT8）                                         |
+| AI 性能       | 241 TOPS（INT8，Super 模式）                                        | 275 TOPS（INT8）                                         |
 | GPU         | 1792 核 NVIDIA Ampere，56 Tensor Core                   | 2048 核 NVIDIA Ampere，64 Tensor Core                    |
 | CPU         | 8 核 Arm Cortex-A78AE，2MB L2 + 4MB L3                  | 12 核 Arm Cortex-A78AE，3MB L2 + 6MB L3                  |
 | 内存          | 32GB 256-bit LPDDR5 @ 204.8 GB/s                      | 64GB 256-bit LPDDR5 @ 204.8 GB/s                       |
@@ -62,7 +62,11 @@ reComputer Classic J501 是一款围绕 NVIDIA® Jetson AGX Orin™ 模块（32G
 | 视频解码（H.265） | 1×8K30 \| 2×4K60 \| 4×4K30 \| 9×1080p60 \| 18×1080p30 | 1×8K30 \| 3×4K60 \| 7×4K30 \| 11×1080p60 \| 22×1080p30 |
 | DL / 视觉加速器  | 2× NVDLA v2.0 / PVA v2.0                              | 2× NVDLA v2.0 / PVA v2.0                               |
 | 板载存储        | 64GB eMMC 5.1                                         | 64GB eMMC 5.1                                          |
-| 功耗          | 15W – 40W                                             | 15W – 60W                                              |
+| 功耗          | 15W – 60W（Super 模式）                                             | 15W – 60W                                              |
+
+:::note
+以上 J5011 参数适用于 **JetPack 7.2 Super 模式**，需要使用支持 Super 模式的 BSP 和对应功率配置。241 TOPS 为稀疏 INT8 峰值性能；15–60 W 为**模组功率预算**，载板及外设功耗需另外计入整机功耗。参见 [J5011 产品规格](https://www.seeedstudio.com/reComputer-Classic-J5011-p-6880.html)及 [NVIDIA 功率模式与模组 TDP 文档](https://docs.nvidia.com/jetson/archives/r39.2/DeveloperGuide/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html)。
+:::
 
 ### 载板规格
 

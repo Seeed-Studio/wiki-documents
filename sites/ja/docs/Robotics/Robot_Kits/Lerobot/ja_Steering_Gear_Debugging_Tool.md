@@ -1,12 +1,7 @@
 ---
-description: "Seeed_RoboController ツールを使用して SO-ARM サーボをデバッグする方法：Windows、Ubuntu、Mac 上でサーボの検出、ID 修正、ニュートラル値の書き込み、ステータスの読み取りを行います。"
-title: SO-Arm デバッグツール
-keywords:
-  - Lerobot
-  - SO-ARM
-  - ロボティクス
-  - サーボ
-  - キャリブレーション
+description: "Seeed SO-101 サーボデバッグツールを使用して、サーボの検出、IDの変更、ニュートラル位置の設定、状態の読み取りを行います。"
+title: "Seeed SO-101 サーボデバッグツール"
+keywords: ["Seeed SO-101","lerobot SO-101 サーボデバッグ","Lerobot","SO-ARM","ロボティクス","サーボ","キャリブレーション"]
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_steering_gear_debugging_tool
 last_update:
@@ -14,14 +9,14 @@ last_update:
   author: ZhangJiaQuan
 url: https://wiki.seeedstudio.com/ja/lerobot_steering_gear_debugging_tool/
 createdAt: '2026-06-29'
-updatedAt: '2026-09-16'
+updatedAt: '2026-11-24'
 ---
 
 import '/src/css/rebot-wiki-style.css';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# LeRobot における SO-ARM 用ステアリングギアデバッグツール
+# Seeed SO-101 サーボデバッグツール
 
 <div align="center">
   <img
@@ -48,7 +43,7 @@ import TabItem from '@theme/TabItem';
 
 ## はじめに
 
-ステアリングギアデバッグツール（Seeed_RoboController）は、LeRobot における SO-ARM ロボットアーム用のグラフィカルなデバッグツールです。このツールを使用すると、サーボの状態を素早く検出し、サーボ ID を再キャリブレーションし、ニュートラル値を書き込み、個々のサーボを制御し、ロボットアームのキャリブレーションファイルを管理できます。これにより、リーダーアームおよびフォロワーアームの組み立て、デバッグ、保守が容易になります。
+ステアリングギアデバッグツール（Seeed_RoboController）は、LeRobotのSO-ARMロボットアーム向けのグラフィカルなデバッグツールです。このツールを使用すると、サーボの状態の迅速な検出、サーボIDの再キャリブレーション、ニュートラル値の書き込み、個々のサーボの制御、ロボットアームのキャリブレーションファイルの管理が可能になり、リーダーアームとフォロワーアームの組み立て、デバッグ、保守が容易になります。
 
 ## 1. インストール
 
@@ -60,7 +55,7 @@ import TabItem from '@theme/TabItem';
 
 <h4>リポジトリをクローンする</h4>
 
-<p className="rebot-step-label">Step 1</p>
+<p className="rebot-step-label">ステップ 1</p>
 
 ```bash
 git clone https://github.com/Seeed-Projects/Seeed_RoboController.git
@@ -75,9 +70,9 @@ git clone https://github.com/Seeed-Projects/Seeed_RoboController.git
 
 <h4>依存関係をインストールする</h4>
 
-<p className="rebot-step-label">Step 2</p>
+<p className="rebot-step-label">ステップ 2</p>
 
-既存の LeRobot 仮想環境内に依存関係をインストールします。スタンドアロンでインストールする場合は、新しい仮想環境を作成して、システムの Python に影響を与えないようにしてください。
+既存のLeRobot仮想環境に依存関係をインストールします。単独でインストールする場合は、システムのPythonに影響を与えないよう、新しい仮想環境を作成してください。
 
 ```bash
 pip install -r requirements.txt
@@ -92,13 +87,13 @@ pip install -r requirements.txt
 
 <h4>環境を確認する</h4>
 
-<p className="rebot-step-label">Step 3</p>
+<p className="rebot-step-label">ステップ 3</p>
 
 ```bash
 python setup.py
 ```
 
-もし [OK] Environment check passed と表示されれば、プロジェクトを実行する準備が整っています。
+[OK] 環境チェックに合格しましたと表示されれば、プロジェクトを実行する準備が整っています。
 
 </div>
 </section>
@@ -109,12 +104,12 @@ python setup.py
 
 <h4>ツールを起動する</h4>
 
-<p className="rebot-step-label">Step 4</p>
+<p className="rebot-step-label">ステップ 4</p>
 
 <Tabs defaultValue="interactive">
-<TabItem value="interactive" label="インタラクティブなポート選択">
+<TabItem value="interactive" label="対話形式でポートを選択">
 
-起動後、インターフェースでシリアルポートを選択します。
+起動後、画面でシリアルポートを選択します。
 
 ```bash
 python -m src.gui.factory_calibration_tool
@@ -123,7 +118,7 @@ python -m src.gui.factory_calibration_tool
 </TabItem>
 <TabItem value="manual" label="ポートを手動で指定">
 
-ポートが占有されている場合は、手動で指定できます。以下のコマンドでは、Linux のデバイスパスの例を使用しています。
+ポートが使用中の場合は、手動で指定できます。以下のコマンドでは、Linuxのデバイスパスを例として使用しています。
 
 ```bash
 python -m src.gui.factory_calibration_tool --port1 /dev/ttyUSB0 --port2 /dev/ttyUSB1
@@ -137,9 +132,9 @@ python -m src.gui.factory_calibration_tool --port1 /dev/ttyUSB0 --port2 /dev/tty
 
 </div>
 
-## 2. クイックスタート（リーダーアームおよびフォロワーアームに適用）
+## 2. はじめに（リーダーアームとフォロワーアームに適用）
 
-まずサーボ検出を確認します。配線とシリアルポートを確認した後もサーボ ID の重複が疑われる場合のみ、次の 2 つのステップに進んでください。
+まずサーボの検出状態を確認します。配線とシリアルポートを確認した後もサーボIDの重複が疑われる場合にのみ、次の2つのステップに進んでください。
 
 <div className="rebot-step-flow">
 
@@ -147,18 +142,18 @@ python -m src.gui.factory_calibration_tool --port1 /dev/ttyUSB0 --port2 /dev/tty
 <span className="rebot-step-number">1</span>
 <div className="rebot-step-content">
 
-### サーボが正常かどうかを確認する {#1-サーボが正常かどうかを確認する}
+### サーボが正常かどうかを確認する {#1-check-whether-the-servos-are-normal}
 
-<p className="rebot-step-label">Step 1</p>
+<p className="rebot-step-label">ステップ 1</p>
 
-シリアルポートピッカーでポートを選択します。ツールがサーボ 1〜6 を認識すれば、検出チェックは合格です。
+シリアルポート選択画面でポートを選択します。ツールがサーボ1～6を認識すれば、検出チェックは合格です。
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/debug_tool.webp" />
 </div>
 
-サーボが 1 つ欠けている場合は、その配線を確認し、ツールを一度閉じてから再度開いてください。それでも表示されない場合は、サーボ ID の重複を確認します。例えば、誤ってサーボキャリブレーションコマンドを実行すると、サーボ ID が変更されることがあります。
+サーボが表示されない場合は、配線を確認してからツールを閉じ、再度開いてください。それでも表示されない場合は、サーボIDの重複を確認してください。例えば、サーボのキャリブレーションコマンドを誤って実行すると、サーボIDが変更されることがあります。
 
 <div align="center">
     <img width={800}
@@ -172,46 +167,46 @@ python -m src.gui.factory_calibration_tool --port1 /dev/ttyUSB0 --port2 /dev/tty
 <span className="rebot-step-number">2</span>
 <div className="rebot-step-content">
 
-### サーボのワイヤハーネスを取り外す {#2-サーボのワイヤハーネスを取り外す}
+### サーボのワイヤーハーネスを取り外す {#2-remove-the-servo-wire-harnesses}
 
-<p className="rebot-step-label">Step 2</p>
+<p className="rebot-step-label">ステップ 2</p>
 
-まず、サーボ 6 とサーボ 5 の間の接続ワイヤハーネスを取り外します。
+まず、サーボ6とサーボ5の間の接続用ワイヤーハーネスを取り外します。
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/03.webp" />
 </div>
 
-次に、サーボ 5 とサーボ 4 の間の接続ワイヤハーネスを取り外します。
+次に、サーボ5とサーボ4の間の接続用ワイヤーハーネスを取り外します。
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/04.webp" />
 </div>
 
-サーボ 4 とサーボ 3 の間の接続ワイヤハーネスを取り外します。
+サーボ4とサーボ3の間の接続用ワイヤーハーネスを取り外します。
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/05.webp" />
 </div>
 
-サーボ 3 とサーボ 2 の間の接続ワイヤハーネスを取り外します。
+サーボ3とサーボ2の間の接続用ワイヤーハーネスを取り外します。
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/06.webp" />
 </div>
 
-サーボ 2 とサーボ 1 の間の接続ワイヤハーネスを取り外します。
+サーボ2とサーボ1の間の接続用ワイヤーハーネスを取り外します。
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/07.webp" />
 </div>
 
-サーボ 1 と制御ボードの間の接続ワイヤハーネスを取り外します。
+サーボ1と制御ボードの間の接続用ワイヤーハーネスを取り外します。
 
 <div align="center">
     <img width={800}
@@ -225,61 +220,61 @@ python -m src.gui.factory_calibration_tool --port1 /dev/ttyUSB0 --port2 /dev/tty
 <span className="rebot-step-number">3</span>
 <div className="rebot-step-content">
 
-### サーボ ID を再キャリブレーションする {#3-サーボ-id-を再キャリブレーションする}
+### サーボIDを再キャリブレーションする {#3-recalibrate-servo-ids}
 
-<p className="rebot-step-label">Step 3</p>
+<p className="rebot-step-label">ステップ 3</p>
 
-:::caution サーボ ID は 1 つずつ書き込む
-ID を書き込むときは、対象のサーボ 1 台だけをシリアルバスに接続してください。例えば、ID 4 を 6 に変更すると、そのバス上の ID 4 を持つすべてのサーボが変更されます。
+:::caution サーボIDは一度に1つずつ書き込む
+IDを書き込む際は、シリアルバスにサーボを1つだけ接続してください。例えば、ID 4を6に変更すると、そのバス上のID 4を持つすべてのサーボが変更されます。
 :::
 
-サーボ 6 を、図のようにドライバボードに直接接続します。他のサーボも同じ方法で、アームを分解せずに行います。
+図のようにサーボ6をドライバーボードに直接接続します。他のサーボにも同じ方法を使用し、アームを分解する必要はありません。
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/09.webp" />
 </div>
 
-接続されているサーボがサーボ 6 なのに、ツール上では ID 4 のみが表示される場合は、そのサーボの ID を 6 に戻します。
+接続したサーボがサーボ6であるにもかかわらず、ツールにID 4しか表示されない場合は、そのサーボのIDを6に戻します。
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/10.png" />
 </div>
 
-インターフェースで ID 4 を選択し、6 に変更します。残りのサーボも 1 台ずつ確認して修正してください。
+画面でID 4を選択し、6に変更します。残りのサーボも1つずつ確認して修正します。
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/11.png" />
 </div>
 
-ID を修正したら、サーボのハーネスを 1 本ずつ再接続します。
+IDを修正した後、サーボのハーネスを1つずつ再接続します。
 
 </div>
 </section>
 
 </div>
 
-### サーボにニュートラル値を書き込む {#4-サーボにニュートラル値を書き込む}
+### サーボにニュートラル値を書き込む {#4-write-the-neutral-value-to-the-servo}
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/12.jpg" />
 </div>
 
-1. **Serial Port Neutral Test** をクリックし、アームの位置を上の画像と比較します。おおよそ一致していれば、ニュートラル値は正しいです。
-2. 一致しない場合は、アームをニュートラル位置に動かし、**Serial Port Neutral Calibration** をクリックして、現在位置をサーボのニュートラル値として保存します。
-3. **Serial Port Disable Motors** をクリックする前に、アームを支えてください。サーボの保持トルクが失われます。
+1. **Serial Port Neutral Test**をクリックし、アームの位置を上の画像と比較します。おおむね一致していれば、ニュートラル値は正しい状態です。
+2. 一致しない場合は、アームをニュートラル位置に移動し、**Serial Port Neutral Calibration**をクリックして現在の位置をサーボのニュートラル値として保存します。
+3. **Serial Port Disable Motors**をクリックする前にアームを支えてください。サーボの保持トルクが失われます。
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/13.png" />
 </div>
 
-### 単一サーボ制御 {#5-単一サーボ制御}
+### 単一サーボの制御 {#5-single-servo-control}
 
-インターフェースには、各サーボがデフォルトでニュートラル位置として表示されます。
+画面には、デフォルトで各サーボがニュートラル位置に表示されます。
 
 <div align="center">
     <img width={800}
@@ -288,11 +283,11 @@ ID を修正したら、サーボのハーネスを 1 本ずつ再接続しま�
 
 #### サーボの位置を調整する
 
-1. 選択したサーボのトルクを有効にするか、すべてのサーボのトルクを有効にするコントロールを使用します。
+1. 選択したサーボのトルクを有効にするか、すべてのサーボのトルクを有効にする操作を使用します。
 2. 選択したサーボのスライダーをゆっくり動かし、対応する関節の動きを確認します。
 
 :::caution 機械的な可動範囲に注意
-アームの構造上、関節の可動範囲には制限があります。スライダーはゆっくり動かし、0 や最大値に設定することは避けてください。トルクを無効にする前に、アームを支えてください。
+アームの構造によって関節の可動範囲は制限されています。スライダーをゆっくり動かし、0や最大値に設定しないでください。トルクを無効にする前にアームを支えてください。
 :::
 
 <div align="center">
@@ -300,9 +295,11 @@ ID を修正したら、サーボのハーネスを 1 本ずつ再接続しま�
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/21.png" />
 </div>
 
-個々のサーボのニュートラル位置をキャリブレーションしたり、保存されているニュートラル位置、最小位置、最大位置をクリアしたりすることもできます。
+個々のサーボのニュートラル位置をキャリブレーションしたり、保存されたニュートラル位置、最小位置、最大位置を消去したりすることもできます。
 
-#### サーボステータスフィールド
+#### サーボの状態フィールド
+
+<div className="wiki-responsive-table" role="group" aria-label="Field, Meaning" tabIndex={0}>
 
 | フィールド | 意味 |
 | --- | --- |
@@ -312,17 +309,23 @@ ID を修正したら、サーボのハーネスを 1 本ずつ再接続しま�
 | `Spd` | 速度 |
 | `Load` | トルク |
 | `Cur` | 電流 |
-| `Mov` | 動作ステータス |
+| `Mov` | 動作状態 |
 | `Model` | モデルと権限 |
-| `Status` | Normal、Overcurrent、Overload のいずれか |
+| `Status` | 正常、過電流、または過負荷 |
 
-### 高度なツール {#6-高度なツール}
+</div>
 
-| ツール | 目的 |
+### 高度なツール {#6-advanced-tools}
+
+<div className="wiki-responsive-table" role="group" aria-label="Tool, Purpose" tabIndex={0}>
+
+| ツール | 用途 |
 | --- | --- |
-| レジスタ読み書き | 指定したレジスタアドレスのデータを読み書きします。 |
-| ボーレート変更 | サーボのシリアル通信速度を調整します。 |
-| 工場出荷時設定に復元 | サーボを工場出荷時設定にリセットします。 |
+| レジスタの読み書き | 指定したレジスタアドレスのデータを読み書きします。 |
+| ボーレートの変更 | サーボのシリアル通信速度を調整します。 |
+| 工場出荷時設定の復元 | サーボを工場出荷時の設定にリセットします。 |
+
+</div>
 
 <div align="center">
     <img width={800}

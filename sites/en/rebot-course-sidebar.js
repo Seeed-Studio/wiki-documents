@@ -239,6 +239,11 @@ const sidebars = {
               "type": "doc",
               "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_EVO1",
               "label": "Evo-1 — Lightweight VLA"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_NAT_VLA",
+              "label": "NAT VLA — Streaming Action Tokens"
             }
           ]
         },
@@ -371,6 +376,11 @@ const sidebars = {
               "type": "doc",
               "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_COSMOS3",
               "label": "Cosmos 3 — Omnimodal World-Action Policies"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_PRAXIS_1",
+              "label": "Praxis-1 — From Video Pretraining to Robot Control"
             }
           ]
         },
