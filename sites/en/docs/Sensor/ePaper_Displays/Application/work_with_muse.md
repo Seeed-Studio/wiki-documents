@@ -293,8 +293,6 @@ Read the three lines: Muse asked for `pomodoro.start` (line 1), the firmware acc
 
 **Who designed what?** Muse did none of the drawing. Muse only does two things: understand your sentence ("user wants a 1-minute pomodoro") and pick a tool. The toolbox is the command registry the firmware advertises when it connects — the `noise_control.cpp` diff the agent made, each command described in plain English so Muse can judge when to use it. Once `pomodoro.start` is invoked, everything on screen — the counting task, the title updates, the completion event — is executed by *your* C code, compiled into the firmware. Muse never writes code and never sees the screen.
 
-<!-- TODO: 截图（可选补充）：App 完成通知（pomodoro.finished 推送弹窗） -->
-
 :::tip
 **Same sentence, different toolbox.** Say "Start a 1-minute pomodoro" to an E1001 running the stock web-flasher firmware and you get something completely different — Muse improvises with whatever generic commands that device advertises, because `pomodoro.start` is not in its toolbox. That is the whole pattern in one comparison: the device advertises what it *can* do, the AI decides *when* to do it. Writing firmware commands is how you put new tools into Muse's hands — you never program Muse itself. Swap the pomodoro logic for a relay, a sensor poller or a robot arm and nothing else changes.
 :::
