@@ -1,11 +1,7 @@
 ---
-description: このWikiでは、SO-ARM100 / SO-ARM101向けに、組み立て、キャリブレーション、テレオペレーション、カメラ、データセット記録、学習、評価、デプロイのコツまで含めた、完全なLeRobotワークフローを提供します。
-title: SO-Arm LeRobot チュートリアル
-keywords:
-  - Lerobot
-  - Huggingface
-  - Arm
-  - Robotics
+description: "Seeed SO-101 を LeRobot でセットアップします。組み立てとキャリブレーションから、遠隔操作、データ収集、学習までを説明します。このガイドでは、SO-100 に適用できる手順も紹介します。"
+title: "LeRobot で Seeed SO-101 を使い始める"
+keywords: ["Seeed SO-101","lerobot SO-101","Lerobot","Huggingface","アーム","ロボティクス"]
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_so100m_new
 aliases:
@@ -15,7 +11,7 @@ last_update:
   date: 3/11/2026
   author: ZhangJiaQuan
 createdAt: '2025-06-05'
-updatedAt: '2026-09-23'
+updatedAt: '2026-11-23'
 translation:
   skip: [zh-CN]
 url: https://wiki.seeedstudio.com/ja/lerobot_so100m_new/
@@ -28,22 +24,22 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
 
-# LeRobot における SO-ARM100 および SO-ARM101 ロボットアーム入門
+# LeRobot で Seeed SO-101 を使い始める（SO-100 にも対応）
 
 <div className="sensecraft-banner soarm-sensecraft">
   <div className="sensecraft-banner__copy">
     <span className="sensecraft-banner__badge">⚡ ノーコード · 環境構築不要</span>
-    <p className="sensecraft-banner__title">セットアップをスキップして、1つのアプリから reBot Arm と LeRobot を実行</p>
-    <p className="sensecraft-banner__lead">SenseCraft Robotics は、SO-ARM101、reBot Arm 102 + B601-RS および B601-DM 向けの、Seeed のノーコードプラットフォームです。アームを接続し、キャリブレーションを行い、デモを収集し、ガイド付きインターフェースから学習と推論を実行できます — Python 環境もターミナルも不要です。</p>
+    <p className="sensecraft-banner__title">セットアップを省略 — 1つのアプリで reBot Arm と LeRobot を実行</p>
+    <p className="sensecraft-banner__lead">SenseCraft Robotics は、SO-ARM101、reBot Arm 102 + B601-RS、B601-DM に対応した Seeed のノーコードプラットフォームです。ガイド付きインターフェースからアームの接続、キャリブレーション、デモンストレーションの収集、学習、推論を実行できます。Python 環境やターミナルは不要です。</p>
     <ul className="sensecraft-banner__points">
       <li>✅ 6ステップのガイド付きワークフロー</li>
-      <li>✅ クラウド学習 — ローカルGPU不要</li>
+      <li>✅ クラウド学習 — ローカル GPU 不要</li>
       <li>✅ Windows / macOS クライアント</li>
       <li>✅ SO-ARM101 · B601-RS · B601-DM</li>
     </ul>
   </div>
   <div className="sensecraft-banner__actions">
-    <a className="sensecraft-banner__cta" href="https://sensecraft.seeed.cc/en/download?utm_source=rebot_wiki&utm_medium=wiki&utm_campaign=sensecraft_banner" target="_blank" rel="noopener noreferrer">SenseCraft Robotics へ移動 ↗</a>
+    <a className="sensecraft-banner__cta" href="https://sensecraft.seeed.cc/en/download?utm_source=rebot_wiki&utm_medium=wiki&utm_campaign=sensecraft_banner" target="_blank" rel="noopener noreferrer">SenseCraft Robotics へ ↗</a>
     <a className="sensecraft-banner__link" href="/ja/sensecraft_robotics/">ソフトウェアガイド</a>
   </div>
 </div>
@@ -71,40 +67,40 @@ import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
 </p>
 
 <p align="center">
-  <strong>低コストオープンソースアーム · LeRobot エコシステム · 模倣学習 · 実機ロボットへのデプロイ</strong>
+  <strong>低コストのオープンソースアーム · LeRobot エコシステム · 模倣学習 · 実機ロボットへの展開</strong>
 </p>
 
-このWikiでは、LeRobot における SO-ARM100 / SO-ARM101 の完全なワークフロー、すなわちハードウェアセットアップ、サーボ設定、アームキャリブレーション、テレオペレーション、カメラ統合、データセット記録、可視化、リプレイ、ポリシー学習、評価、およびデプロイのコツまでを順を追って説明します。
+この Wiki では、LeRobot における SO-ARM100 / SO-ARM101 の一連のワークフローを説明します。ハードウェアのセットアップ、サーボの設定、アームのキャリブレーション、遠隔操作、カメラの統合、データセットの記録、可視化、再生、ポリシーの学習、評価、展開のヒントを紹介します。
 
 <GitHubStarButton owner="Seeed-Projects" repo="lerobot" />
 
-:::caution 安全上の警告 — モーションプログラムを実行する前に作業エリアを必ず片付けてください
-ロボットアームを動かす可能性のあるプログラムを実行する前に、作業エリアから1メートル以内の範囲にある貴重品、壊れやすい物、工具、ケーブル、および無関係な物体を取り除いてください。デバッグや動作中は、人がアームの可動範囲に近づかないようにしてください。
+:::caution 安全上の警告 — 動作プログラムを実行する前に作業スペースを片付けてください
+ロボットアームを動かす可能性のあるプログラムを実行する前に、作業スペースから1メートル以内にある貴重品、壊れやすい物、工具、ケーブル、その他の不要な物を取り除いてください。デバッグ中および操作中は、アームの可動範囲に人が近づかないようにしてください。
 
-- アームに通電した後は、関節、モーター、リンク、グリッパー、エンドツールには触れないでください。
-- サーボ設定、キャリブレーション、テレオペレーション、データセット記録、リプレイ、ポリシー評価を行う前に、アームがしっかりと固定されていることを確認してください。
-- 少なくとも1メートルの安全距離を保ち、周囲の人にもアームが突然動く可能性があることを理解してもらってください。
-- 異常な動き、異音、振動、ケーブルの緩み、電源接触不良、通信断などが発生した場合は、直ちにプログラムを停止し、電源を切ってから点検してください。
-- サーボケーブル、USBケーブル、電源コネクタ、モーター制御ボードのケーブルを抜き差しする前には、必ず電源を切ってください。
+- アームの電源を入れた後は、関節、モーター、リンク、グリッパー、先端工具に触れないでください。
+- サーボのセットアップ、キャリブレーション、遠隔操作、データセットの記録、再生、ポリシーの評価を行う前に、アームがしっかりと固定されていることを確認してください。
+- 少なくとも1メートルの安全距離を保ち、アームが突然動く可能性があることを周囲の人に周知してください。
+- 異常な動き、騒音、振動、ケーブルの緩み、電源の接触不良、通信の途絶が発生した場合は、直ちにプログラムを停止し、電源を切ってから点検してください。
+- サーボケーブル、USB ケーブル、電源コネクタ、モーター制御基板のケーブルを抜き差しする前に、電源を切ってください。
 :::
 
 <div className="rebot-page soarm-guide">
 
 ## 推奨学習パス
 
-SO-ARM10x を初めてセットアップする場合は、テレオペレーション、カメラ、データセット、学習、評価に進む前に、ハードウェア準備、環境構築、およびキャリブレーションを完了してください。
+SO-ARM10x を初めてセットアップする場合は、遠隔操作、カメラ、データセット、学習、評価に進む前に、ハードウェアの準備、環境構築、キャリブレーションを完了してください。
 
 <div className="rebot-step-flow soarm-learning-path">
 <div className="soarm-pino-step-header">
-  セットアップからデプロイまでのあなたの道筋
+  セットアップから展開までの道のり
 </div>
 
 <section className="rebot-step-item">
 <span className="rebot-step-number">1</span>
 <div className="rebot-step-content">
-<h4><a href="#概要">キットを理解する</a></h4>
+<h4><a href="#overview">キットを理解する</a></h4>
 <p className="rebot-step-label">準備</p>
-<p>SO-ARM100 / SO-ARM101 のバージョン、モータータイプ、電圧、および BOM を確認します。</p>
+<p>SO-ARM100 / SO-ARM101 のバージョン、モーターの種類、電圧、部品表を確認します。</p>
 </div>
 </section>
 
@@ -113,7 +109,7 @@ SO-ARM10x を初めてセットアップする場合は、テレオペレーシ�
 <div className="rebot-step-content">
 <h4><a href="#install-lerobot">LeRobot をインストールする</a></h4>
 <p className="rebot-step-label">環境</p>
-<p>Miniforge、Seeed 検証済みの LeRobot リポジトリ、ffmpeg、PyTorch、およびカメラ依存関係をセットアップします。</p>
+<p>Miniforge、Seeed が検証済みの LeRobot リポジトリ、ffmpeg、PyTorch、カメラの依存関係をセットアップします。</p>
 </div>
 </section>
 
@@ -122,16 +118,16 @@ SO-ARM10x を初めてセットアップする場合は、テレオペレーシ�
 <div className="rebot-step-content">
 <h4><a href="#setup-motors-assembly">モーターを設定して組み立てる</a></h4>
 <p className="rebot-step-label">ハードウェア</p>
-<p>サーボIDとボーレートを設定し、リーダーアームとフォロワーアームを組み立てます。</p>
+<p>サーボの ID とボーレートを設定し、リーダーアームとフォロワーアームを組み立てます。</p>
 </div>
 </section>
 
 <section className="rebot-step-item">
 <span className="rebot-step-number">4</span>
 <div className="rebot-step-content">
-<h4><a href="#calibration">キャリブレーションとテレオペレーション</a></h4>
+<h4><a href="#calibration">キャリブレーションと遠隔操作を行う</a></h4>
 <p className="rebot-step-label">制御</p>
-<p>両方のアームをキャリブレーションし、リーダーからフォロワーへの制御チェーンが安定していることを確認します。</p>
+<p>両方のアームをキャリブレーションし、リーダーからフォロワーへの制御系が安定していることを確認します。</p>
 </div>
 </section>
 
@@ -140,16 +136,16 @@ SO-ARM10x を初めてセットアップする場合は、テレオペレーシ�
 <div className="rebot-step-content">
 <h4><a href="#camera">カメラを追加してデータを記録する</a></h4>
 <p className="rebot-step-label">データ</p>
-<p>OpenCV、RealSense、または Orbbec カメラを接続し、クリーンで再現性のあるエピソードを記録します。</p>
+<p>OpenCV、RealSense、または Orbbec のカメラを接続し、品質が高く再現性のあるエピソードを記録します。</p>
 </div>
 </section>
 
 <section className="rebot-step-item">
 <span className="rebot-step-number">6</span>
 <div className="rebot-step-content">
-<h4><a href="#training">ポリシーを学習・評価する</a></h4>
+<h4><a href="#training">ポリシーを学習して評価する</a></h4>
 <p className="rebot-step-label">AI</p>
-<p>まず ACT から始め、その後 SmolVLA、Pi0、Pi0.5、GR00T、PEFT、非同期推論を試してみてください。</p>
+<p>ACT から始め、SmolVLA、Pi0、Pi0.5、GR00T、PEFT、非同期推論を試します。</p>
 </div>
 </section>
 </div>
@@ -159,16 +155,16 @@ SO-ARM10x を初めてセットアップする場合は、テレオペレーシ�
 <section id="overview" className="section-card">
   <div className="section-title">
     <span>概要</span>
-    <h2>プロジェクト紹介</h2>
-    <p>SO-ARM10x は、オープンソースで低コストなロボットアームと LeRobot エコシステムを組み合わせ、データ収集、模倣学習、実機ロボットへのデプロイを実現します。</p>
+    <h2>プロジェクトの紹介</h2>
+    <p>SO-ARM10x は、オープンソースの低コストロボットアームと LeRobot エコシステムを組み合わせ、データ収集、模倣学習、実機ロボットへの展開を実現します。</p>
   </div>
 
 :::tip
-このガイドは、Seeed によって検証された LeRobot セットアップに従っています。新しいバージョンを使用する前に、[依存関係の要件](https://github.com/Seeed-Projects/lerobot/blob/main/pyproject.toml)を確認してください。
+このガイドは、Seeed が検証済みの LeRobot セットアップに従っています。新しいバージョンを使用する前に、[依存関係の要件](https://github.com/Seeed-Projects/lerobot/blob/main/pyproject.toml)を確認してください。
 :::
 
 :::caution
-Seeed Studio はキットのハードウェア品質に責任を負います。ソフトウェアチュートリアルは、可能な限り公式の LeRobot ドキュメントに従っています。解決できないソフトウェアや依存関係の問題に遭遇した場合は、このページ末尾の FAQ を確認し、[LeRobot GitHub リポジトリ](https://github.com/huggingface/lerobot) または [LeRobot Discord チャンネル](https://discord.gg/8TnwDdjFGU) に問題を報告してください。
+Seeed Studio はキットのハードウェア品質に責任を負います。ソフトウェアのチュートリアルは、可能な限り公式の LeRobot ドキュメントに従っています。解決できないソフトウェアや依存関係の問題が発生した場合は、このページの末尾にある FAQ を確認し、[LeRobot GitHub リポジトリ](https://github.com/huggingface/lerobot)または [LeRobot Discord チャンネル](https://discord.gg/8TnwDdjFGU)に問題を報告してください。
 :::
 
 </section>
@@ -179,26 +175,26 @@ Seeed Studio はキットのハードウェア品質に責任を負います。�
   <div className="section-title">
     <span>3D プリント</span>
     <h2>3D プリントガイド</h2>
-    <p>キット版アーム用のプリント設定と STL ダウンロードです。</p>
+    <p>キット版アームのプリント設定と STL ファイルのダウンロード。</p>
   </div>
 
 <details className="rebot-demo-details">
 <summary>プリント設定とダウンロードを表示</summary>
 
-**推奨プリント設定**（一般的な FDM プリンタでテスト済み）:
+**推奨プリント設定**（一般的な FDM プリンターで検証済み）：
 
-- 材料: PLA+
-- ノズル / レイヤー高さ: 0.4mm ノズルで 0.2mm レイヤー、または 0.6mm ノズルで 0.4mm レイヤー
-- インフィル: 15%
-- サポート: 45°より急な傾斜を無視して全面にサポートを付けるが、水平方向のネジ穴にはサポートを付けない
+- 材料：PLA+
+- ノズル / 積層ピッチ：0.4mm ノズルで積層ピッチ 0.2mm、または 0.6mm ノズルで積層ピッチ 0.4mm
+- インフィル：15%
+- サポート：45°より急な傾斜を除くすべての箇所に配置。水平なネジ穴にはサポートを配置しない
 
-**ダウンロードしてプリント:**
+**ダウンロードとプリント：**
 
-リーダーおよびフォロワーのすべてのパーツは1つの STL ファイルにまとめられており、サポートを最小限にするようすでに向きが調整されています — ダウンロードしてそのままプリントしてください:
+リーダーとフォロワーのすべての部品は1つの STL ファイルにまとめられており、サポートを最小限に抑える向きに配置済みです。ダウンロードしてプリントするだけです：
 
-[SO-ARM101 プリントファイル (soarm101.stl) をダウンロード](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/soarm101.stl)
+[SO-ARM101 プリントファイル（soarm101.stl）をダウンロード](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/soarm101.stl)
 
-**オプション:** ソフトグリッパー（TPU フィンガー）やカメラマウントインサートをプリントします — ファイルは [soarm_soft_gripper](https://github.com/xiehuangbao888/soarm_soft_gripper.git) リポジトリにあります。
+**オプション：** ソフトグリッパー（TPU 製の指）またはカメラマウント用インサートをプリントできます。ファイルは [soarm_soft_gripper](https://github.com/xiehuangbao888/soarm_soft_gripper.git) リポジトリにあります。
 
 </details>
 
@@ -210,34 +206,34 @@ Seeed Studio はキットのハードウェア品質に責任を負います。�
   <div className="section-title">
     <span>環境</span>
     <h2>初期システム環境</h2>
-    <p>インストール前に、Ubuntu、Jetson、CUDA、Python、PyTorch、Torchvision の要件を確認します。</p>
+    <p>インストール前に、Ubuntu、Jetson、CUDA、Python、PyTorch、Torchvision の要件を確認してください。</p>
   </div>
 
-**Ubuntu x86 の場合:**
+**Ubuntu x86 の場合：**
 
 - Ubuntu 22.04
 - CUDA 12+
 - Python 3.12
 - Torch 2.6+
 
-**Jetson Orin の場合:**
+**Jetson Orin の場合：**
 
-- Jetson JetPack 6.0 および 6.1（JetPack 6.2 はまだサポートされていません）
+- Jetson JetPack 6.0 および 6.1。JetPack 6.2 はまだサポートされていません
 - Python 3.12
 - Torch 2.3+
 
 </section>
 
-## LeRobot をインストール
+## LeRobot のインストール
 
 <section id="install-lerobot" className="section-card">
   <div className="section-title">
-    <span>Step 1</span>
-    <h2>LeRobot をインストール</h2>
-    <p>Miniforge、Seeed 検証済みの LeRobot リポジトリ、ffmpeg、PyTorch、およびハードウェア固有の依存関係をインストールします。</p>
+    <span>ステップ 1</span>
+    <h2>LeRobot のインストール</h2>
+    <p>Miniforge、Seeed が検証済みの LeRobot リポジトリ、ffmpeg、PyTorch、ハードウェア固有の依存関係をインストールします。</p>
   </div>
 
-pytorch や torchvision などの環境は、使用している CUDA に基づいてインストールする必要があります。
+pytorch や torchvision などの環境は、使用する CUDA に合わせてインストールする必要があります。
 
 <Tabs defaultValue="Jetson">
 
@@ -246,8 +242,8 @@ pytorch や torchvision などの環境は、使用している CUDA に基づ�
 <section className="rebot-step-item">
 <span className="rebot-step-number">1</span>
 <div className="rebot-step-content">
-<h4>Miniforge をインストール</h4>
-<p className="rebot-step-label">Step 1</p>
+<h4>Miniforge をインストールする</h4>
+<p className="rebot-step-label">ステップ 1</p>
 
 <CodeBlock language="bash">
 {`wget https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-aarch64.sh
@@ -294,15 +290,15 @@ source ~/.bashrc`}
 </CodeBlock>
 
 :::tip
-これは通常、libsvtav1 エンコーダーでコンパイルされた、あなたのプラットフォーム向けの ffmpeg 7.X をインストールします。libsvtav1 がサポートされていない場合（`ffmpeg -encoders` でサポートされているエンコーダーを確認）、次のことができます：
+通常、このコマンドでは、お使いのプラットフォーム向けに libsvtav1 エンコーダーを使用してコンパイルされた ffmpeg 7.X がインストールされます。libsvtav1 がサポートされていない場合（`ffmpeg -encoders` でサポートされているエンコーダーを確認できます）は、次の方法を使用できます：
 
-- [任意のプラットフォーム] 明示的に ffmpeg 7.X をインストールします：
+- [すべてのプラットフォーム] 次のコマンドで ffmpeg 7.X を明示的にインストールします：
 
 <CodeBlock language="bash">
 {`conda install ffmpeg=7.1.1 -c conda-forge`}
 </CodeBlock>
 
-- [Linux のみ] ffmpeg のビルド依存関係をインストールし、libsvtav1 を有効にしてソースから ffmpeg をコンパイルし、`which ffmpeg` を使ってインストールに対応する ffmpeg バイナリを使用していることを確認します。
+- [Linux のみ] ffmpeg のビルド依存関係をインストールし、libsvtav1 を使用してソースから ffmpeg をコンパイルします。また、`which ffmpeg` でインストールしたものに対応する ffmpeg バイナリを使用していることを確認します。
 
 このようなエラーが発生した場合は、このコマンドも使用できます。
 
@@ -318,7 +314,7 @@ source ~/.bashrc`}
 <section className="rebot-step-item">
 <span className="rebot-step-number">5</span>
 <div className="rebot-step-content">
-<h4>LeRobot とモーター依存関係をインストールする</h4>
+<h4>LeRobot とモーターの依存関係をインストールする</h4>
 <p className="rebot-step-label">ステップ 5</p>
 
 <CodeBlock language="bash">
@@ -330,18 +326,18 @@ source ~/.bashrc`}
 <section className="rebot-step-item">
 <span className="rebot-step-number">6</span>
 <div className="rebot-step-content">
-<h4>Jetson 依存関係をインストールする</h4>
+<h4>Jetson の依存関係をインストールする</h4>
 <p className="rebot-step-label">ステップ 6</p>
 
-Jetson JetPack 6.0 および 6.1 デバイス向け（このステップを実行する前に、ステップ 5 に従って [Pytorch-gpu と Torchvision](https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners/tree/main/3-Basic-Tools-and-Getting-Started/3.5-Pytorch) を必ずインストールしてください）：
+Jetson JetPack 6.0 および 6.1 デバイスの場合（このステップを実行する前に、ステップ 5 から [Pytorch-gpu と Torchvision](https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners/tree/main/3-Basic-Tools-and-Getting-Started/3.5-Pytorch) を必ずインストールしてください）：
 
 <CodeBlock language="bash">
-{`conda install -y -c conda-forge "opencv>=4.10.0.84"  # conda を通して OpenCV とその他の依存関係をインストールします。このステップは Jetson JetPack 6.0 および 6.1 のみ対象です
-conda remove opencv   # OpenCV をアンインストール
-pip3 install opencv-python==4.10.0.84  # その後、pip3 で opencv-python をインストール
+{`conda install -y -c conda-forge "opencv>=4.10.0.84"  # Install OpenCV and other dependencies through conda, this step is only for Jetson JetPack 6.0 and 6.1
+conda remove opencv   # Uninstall OpenCV
+pip3 install opencv-python==4.10.0.84  # Then install opencv-python via pip3
 conda install -y -c conda-forge ffmpeg
 conda uninstall numpy
-pip3 install numpy==1.26.0  # これは torchvision と一致している必要があります`}
+pip3 install numpy==1.26.0  # This should match torchvision`}
 </CodeBlock>
 
 </div>
@@ -352,16 +348,16 @@ pip3 install numpy==1.26.0  # これは torchvision と一致している必要�
 <h4>PyTorch と Torchvision を確認する</h4>
 <p className="rebot-step-label">ステップ 7</p>
 
-pip を介して lerobot 環境をインストールすると、元の Pytorch と Torchvision がアンインストールされ、CPU 版の Pytorch と Torchvision がインストールされるため、Python で確認を行う必要があります。
+pip で lerobot 環境をインストールすると、元の Pytorch と Torchvision がアンインストールされ、CPU 版の Pytorch と Torchvision がインストールされるため、Python で確認する必要があります。
 
 <CodeBlock language="python">
-{`python   # ターミナルで Python を起動するコマンド
+{`python   # Command to start Python in the terminal
 import torch
 print(torch.cuda.is_available())
-exit()   # Python を終了`}
+exit()   # Exit Python`}
 </CodeBlock>
 
-出力結果が `False` の場合、現在の環境は CPU 版の PyTorch を使用しています。Jetson で GPU 対応の PyTorch と Torchvision が必要な場合は、[このチュートリアル](https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners/blob/main/3-Basic-Tools-and-Getting-Started/3.3-Pytorch-and-Tensorflow/README.md#installing-pytorch-on-recomputer-nvidia-jetson) に従ってインストールしてください。GPU での学習または推論が必要な環境では、最終的な確認結果は `True` である必要があります。
+出力結果が `False` の場合、現在の環境では CPU 版の PyTorch が使用されています。Jetson で GPU 対応の PyTorch と Torchvision が必要な場合は、[このチュートリアル](https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners/blob/main/3-Basic-Tools-and-Getting-Started/3.3-Pytorch-and-Tensorflow/README.md#installing-pytorch-on-recomputer-nvidia-jetson)に従ってインストールしてください。GPU による学習や推論が必要な環境では、最終的な確認結果が `True` になる必要があります。
 
 </div>
 </section>
@@ -381,9 +377,9 @@ exit()   # Python を終了`}
 {`wget https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
 chmod +x Miniforge3-Linux-x86_64.sh
 ./Miniforge3-Linux-x86_64.sh
-# インストールが完了したら：
+# Once the installation is complete:
 source ~/.bashrc
-# すべてのシェルを初期化
+# Initialize all shells
 conda init --all`}
 </CodeBlock>
 
@@ -424,15 +420,15 @@ conda init --all`}
 </CodeBlock>
 
 :::tip
-これは通常、libsvtav1 エンコーダーでコンパイルされた、あなたのプラットフォーム向けの ffmpeg 7.X をインストールします。libsvtav1 がサポートされていない場合（`ffmpeg -encoders` でサポートされているエンコーダーを確認）、次のことができます：
+通常、このコマンドでは、お使いのプラットフォーム向けに libsvtav1 エンコーダーを使用してコンパイルされた ffmpeg 7.X がインストールされます。libsvtav1 がサポートされていない場合（`ffmpeg -encoders` でサポートされているエンコーダーを確認できます）は、次の方法を使用できます：
 
-- [任意のプラットフォーム] 明示的に ffmpeg 7.X をインストールします：
+- [すべてのプラットフォーム] 次のコマンドで ffmpeg 7.X を明示的にインストールします：
 
 <CodeBlock language="bash">
 {`conda install ffmpeg=7.1.1 -c conda-forge`}
 </CodeBlock>
 
-- [Linux のみ] ffmpeg のビルド依存関係をインストールし、libsvtav1 を有効にしてソースから ffmpeg をコンパイルし、`which ffmpeg` を使ってインストールに対応する ffmpeg バイナリを使用していることを確認します。
+- [Linux のみ] ffmpeg のビルド依存関係をインストールし、libsvtav1 を使用してソースから ffmpeg をコンパイルします。また、`which ffmpeg` でインストールしたものに対応する ffmpeg バイナリを使用していることを確認します。
 
 このようなエラーが発生した場合は、このコマンドも使用できます。
 
@@ -448,11 +444,11 @@ conda init --all`}
 <section className="rebot-step-item">
 <span className="rebot-step-number">5</span>
 <div className="rebot-step-content">
-<h4>LeRobot とモーター依存関係をインストールする</h4>
+<h4>LeRobot とモーターの依存関係をインストールする</h4>
 <p className="rebot-step-label">ステップ 5</p>
 
 :::tip
-新しく構成した Ubuntu 22.04 VM、特に最小インストールでは、`gcc` やその他の C ビルドツールがデフォルトでインストールされていない場合があります。その場合、feetech 依存関係付きで LeRobot をインストールしようとすると、`evdev` Python パッケージをビルドできないため失敗することがあります。
+新しく構成した Ubuntu 22.04 の仮想マシン、特に最小構成でインストールした場合は、`gcc` などの C ビルドツールがデフォルトでインストールされていないことがあります。その場合、Python パッケージの `evdev` をビルドできないため、feetech の依存関係を含む LeRobot のインストールが失敗することがあります。
 
 まず基本的なビルドツールをインストールします：
 
@@ -461,7 +457,7 @@ conda init --all`}
 sudo apt install build-essential`}
 </CodeBlock>
 
-インストール後、LeRobot のインストールコマンドを再実行してください。
+インストール後、LeRobot のインストールコマンドを再実行します。
 :::
 
 <CodeBlock language="bash">
@@ -476,20 +472,20 @@ sudo apt install build-essential`}
 <h4>PyTorch と Torchvision を確認する</h4>
 <p className="rebot-step-label">ステップ 6</p>
 
-pip を介して lerobot 環境をインストールすると、元の Pytorch と Torchvision がアンインストールされ、CPU 版の Pytorch と Torchvision がインストールされるため、Python で確認を行う必要があります。
+pip で lerobot 環境をインストールすると、元の Pytorch と Torchvision がアンインストールされ、CPU 版の Pytorch と Torchvision がインストールされるため、Python で確認する必要があります。
 
 <CodeBlock language="python">
-{`python   # ターミナルで Python を起動するコマンド
+{`python   # Command to start Python in the terminal
 import torch
 print(torch.cuda.is_available())
-exit()   # Python を終了`}
+exit()   # Exit Python`}
 </CodeBlock>
 
-出力結果が `False` の場合、現在の環境は CPU 版の PyTorch を使用しています。GPU トレーニングや推論が必要な場合は、[公式 PyTorch ガイド](https://pytorch.org/index.html) に従って、CUDA バージョンに対応した Pytorch と Torchvision のバージョンをインストールしてください。NVIDIA GPU を搭載し GPU アクセラレーションが必要な環境では、最終的な確認結果は `True` である必要があります。
+出力結果が `False` の場合、現在の環境では CPU 版の PyTorch が使用されています。GPU による学習や推論が必要な場合は、[PyTorch の公式ガイド](https://pytorch.org/index.html)に従って、CUDA のバージョンに対応する Pytorch と Torchvision をインストールしてください。GPU アクセラレーションが必要な NVIDIA GPU 搭載環境では、最終的な確認結果が `True` になる必要があります。
 
 :::tip
 
-注意：NVIDIA RTX 50 シリーズ GPU には、プレビュー版の CUDA 12.8 以上が必要です。
+注：NVIDIA RTX 50 シリーズの GPU には、CUDA 12.8 以降のプレビュー版が必要です。
 
 ダウンロードコマンドは次のとおりです：
 
@@ -509,25 +505,27 @@ exit()   # Python を終了`}
 
 </section>
 
-## モーターを設定しアームを組み立てる
+## モーターを設定してアームを組み立てる
 
 <section id="setup-motors-assembly" className="section-card">
   <div className="section-title">
-    <span>Step 2</span>
-    <h2>モーターを設定しアームを組み立てる</h2>
-    <p>サーボ ID とボーレートを設定し、配線と電源を確認してから、リーダーアームとフォロワーアームを組み立てます。</p>
+    <span>ステップ 2</span>
+    <h2>モーターを設定してアームを組み立てる</h2>
+    <p>サーボの ID とボーレートを設定し、配線と電源を確認してから、リーダーアームとフォロワーアームを組み立てます。</p>
   </div>
 
 :::tip
-あらかじめ組み立て済みの SO-ARM101 を使用していますか？モーターの組み立てはスキップして、直接[アームのキャリブレーションのセクション](#calibration)に進んでください。
+組み立て済みの SO-ARM101 を使用していますか？モーターの組み立てをスキップして、[アームのキャリブレーションのセクション](#キャリブレーション)に直接進んでください。
 :::
 <details className="rebot-demo-details">
 
 <summary> キット版の場合は、以下の手順に従ってください </summary>
 
-SO-ARM101 のサーボキャリブレーションおよび初期化プロセスは、方法とコードの両方において SO-ARM100 と同じです。ただし、SO-ARM101 のリーダーアームの最初の 3 つの関節のギア比は SO-ARM100 とは異なるため、それらを区別して慎重にキャリブレーションすることが重要です。
+SO-ARM101 のサーボのキャリブレーションと初期化の手順は、方法とコードの両方において SO-ARM100 と同じです。ただし、SO-ARM101 のリーダーアームの最初の 3 つの関節のギア比は SO-ARM100 と異なるため、区別して慎重にキャリブレーションしてください。
 
-モーターを設定するには、1 つのバスサーボアダプターと 6 個のモーターをリーダーアーム用に割り当て、同様にもう 1 つのバスサーボアダプターと 6 個のモーターをフォロワーアーム用に割り当てます。フォロワー用か F、リーダー用か L、そして ID が 1 から 6 のどれかを各モーターに書き込んでラベル付けしておくと便利です。**F1–F6** を **フォロワーアーム** の関節 1〜6、**L1–L6** を **リーダーアーム** の関節 1〜6 を表すものとして使用します。対応するサーボモデル、関節の割り当て、およびギア比の詳細は次のとおりです：
+モーターを設定するには、リーダーアーム用にバスサーボアダプター 1 個とモーター 6 個を割り当て、同様にフォロワーアーム用にもう一方のバスサーボアダプターとモーター 6 個を割り当てます。各モーターに、フォロワー用の F かリーダー用の L かと、1 から 6 までの ID を記したラベルを付けると便利です。**F1～F6** は**フォロワーアーム**の関節 1～6 を、**L1～L6** は**リーダーアーム**の関節 1～6 を表します。対応するサーボのモデル、関節の割り当て、ギア比の詳細は次のとおりです：
+
+<div className="wiki-responsive-table" role="group" aria-label="Servo Model, Gear Ratio, Corresponding Joints" tabIndex={0}>
 
 | サーボモデル                            | ギア比 | 対応する関節         |
 |----------------------------------------|------------|------------------------------|
@@ -537,23 +535,25 @@ SO-ARM101 のサーボキャリブレーションおよび初期化プロセス�
 | ST-3215-C046(7.4V)                           | 1:147      | L4–L6                        |
 | ST-3215-C001(7.4V) / C018(12V) / C047(12V)             | 1:345      | F1–F6                        |
 
+</div>
+
 :::danger
-DAMO Academy版のSO-ARMでは、リーダーアームとフォロワーアームの両方に**5 Vの電源**を使用します。
+DAMO Academy 版の SO-ARM では、リーダーアームとフォロワーアームの両方に**5 V 電源**を使用します。
 :::
 
 :::danger
-ここで、モーターバスに 5V または 12V の電源を接続する必要があります。STS3215 7.4V モーターには 5V、STS3215 12V モーターには 12V を使用します。リーダーアームは常に 7.4V モーターを使用するため、12V と 7.4V のモーターが混在している場合は、必ず正しい電源を接続してください。そうしないとモーターが焼損するおそれがあります。次に、モーターバスを USB 経由でコンピュータに接続します。USB からは電源が供給されないため、電源と USB の両方を接続する必要があることに注意してください。
+ここで、5V または 12V の電源をモーターバスに接続します。STS3215 7.4V モーターには 5V、STS3215 12V モーターには 12V を使用します。リーダーアームには常に 7.4V モーターを使用するため、12V と 7.4V のモーターがある場合は、正しい電源を接続するよう注意してください。誤るとモーターが焼損するおそれがあります。次に、モーターバスを USB でコンピューターに接続します。USB からは電力が供給されないため、電源と USB の両方を接続する必要があります。
 :::
 
 <div className="image-frame">
     <img width={800}
-    src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/all_motos.png" alt="SO-ARM101 リーダーおよびフォロワーサーボ。L1 から L6 および F1 から F6 までのラベルとギア比付き" />
+    src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/all_motos.png" alt="SO-ARM101 leader and follower servos labeled L1 to L6 and F1 to F6 with gear ratios" />
 </div>
 
-***以下はコードによるキャリブレーション手順です。上の画像の配線サーボを参照しながらキャリブレーションを行ってください***
+***以下はコードによるキャリブレーション手順です。上の図のサーボ配線を参考にキャリブレーションしてください***
 
-アームに対応する USB ポートを見つける
-各アームに対して正しいポートを見つけるには、ユーティリティスクリプトを 2 回実行します：
+アームに対応する USB ポートを確認する
+各アームの正しいポートを確認するには、ユーティリティスクリプトを 2 回実行します：
 
 <CodeBlock language="bash">
 {`lerobot-find-port`}
@@ -573,14 +573,14 @@ Reconnect the USB cable.`}
 </CodeBlock>
 
 :::tip
-USB を抜くことを忘れないでください。そうしないとインターフェースが検出されません。
+USB ケーブルを必ず取り外してください。取り外さないとインターフェースが検出されません。
 :::
 
-フォロワーアームのポートを特定したときの出力例（例：Mac では `/dev/tty.usbmodem575E0031751`、Linux では `/dev/ttyACM0` の可能性あり）：
+フォロワーアームのポートを特定する際の出力例（Mac では `/dev/tty.usbmodem575E0031751`、Linux では `/dev/ttyACM0` など）：
 
-リーダーアームのポートを特定したときの出力例（例：`/dev/tty.usbmodem575E0032081`、Linux では `/dev/ttyACM1` の可能性あり）：
+リーダーアームのポートを特定する際の出力例（`/dev/tty.usbmodem575E0032081`、Linux では `/dev/ttyACM1` など）：
 
-USB ポートへのアクセス権を付与する必要がある場合は、次を実行します：
+次のコマンドを実行して、USB ポートへのアクセス権を付与する必要がある場合があります：
 
 <CodeBlock language="bash">
 {`sudo chmod 666 /dev/ttyACM0
@@ -589,31 +589,39 @@ sudo chmod 666 /dev/ttyACM1`}
 
 :::tip
 
-アームを接続する際、最初に接続したデバイスは ttyACM0（スレーブ／フォロワーアーム）に割り当てられ、2 番目に接続したデバイスは ttyACM1（マスター／リーダーアーム）に割り当てられます。
+アームを接続すると、最初に接続したデバイスには ttyACM0（スレーブ／フォロワーアーム）が割り当てられ、2 番目に接続したデバイスには ttyACM1（マスター／リーダーアーム）が割り当てられます。
 
 :::
 
 **モーターを設定する**
 
-**リーダーサーボのキャリブレーション参照画像**
+**リーダーサーボのキャリブレーション参考画像**
 
-| **リーダーアーム ジョイント 6 キャリブレーション** | **リーダーアーム ジョイント 5 キャリブレーション** | **リーダーアーム ジョイント 4 キャリブレーション** | **リーダーアーム ジョイント 3 キャリブレーション** | **リーダーアーム ジョイント 2 キャリブレーション** | **リーダーアーム ジョイント 1 キャリブレーション** |
+<div className="wiki-responsive-table" role="group" aria-label="Leader Arm Joint 6 Calibration, Leader Arm Joint 5 Calibration, Leader Arm Joint 4 Calibration, Leader Arm Joint 3 Calibration, Leader Arm Joint 2 Calibration, Leader Arm Joint 1 Calibration" tabIndex={0}>
+
+| **リーダーアーム関節 6 のキャリブレーション** | **リーダーアーム関節 5 のキャリブレーション** | **リーダーアーム関節 4 のキャリブレーション** | **リーダーアーム関節 3 のキャリブレーション** | **リーダーアーム関節 2 のキャリブレーション** | **リーダーアーム関節 1 のキャリブレーション** |
 |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
-| ![SO-ARM101 リーダーアームサーボ L6 がモーターバスアダプタに接続されている様子](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L6.jpg) | ![SO-ARM101 リーダーアームサーボ L5 がモーターバスアダプタに接続されている様子](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L5.jpg) | ![SO-ARM101 リーダーアームサーボ L4 がモーターバスアダプタに接続されている様子](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L4.jpg) |![SO-ARM101 リーダーアームサーボ L3 がモーターバスアダプタに接続されている様子](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L3.jpg) |![SO-ARM101 リーダーアームサーボ L2 がモーターバスアダプタに接続されている様子](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L2.jpg) |![SO-ARM101 リーダーアームサーボ L1 がモーターバスアダプタに接続されている様子](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L1.jpg) |
+| ![モーターバスアダプターに接続された SO-ARM101 リーダーアームのサーボ L6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L6.jpg) | ![モーターバスアダプターに接続された SO-ARM101 リーダーアームのサーボ L5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L5.jpg) | ![モーターバスアダプターに接続された SO-ARM101 リーダーアームのサーボ L4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L4.jpg) |![モーターバスアダプターに接続された SO-ARM101 リーダーアームのサーボ L3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L3.jpg) |![モーターバスアダプターに接続された SO-ARM101 リーダーアームのサーボ L2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L2.jpg) |![モーターバスアダプターに接続された SO-ARM101 リーダーアームのサーボ L1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L1.jpg) |
 
-**フォロワーサーボのキャリブレーション参照画像**
+</div>
 
-| **フォロワーアーム ジョイント 6 キャリブレーション** | **フォロワーアーム ジョイント 5 キャリブレーション** | **フォロワーアーム ジョイント 4 キャリブレーション** | **フォロワーアーム ジョイント 3 キャリブレーション** | **フォロワーアーム ジョイント 2 キャリブレーション** | **フォロワーアーム ジョイント 1 キャリブレーション** |
+**フォロワーサーボのキャリブレーション参考画像**
+
+<div className="wiki-responsive-table" role="group" aria-label="Follower Arm Joint 6 Calibration, Follower Arm Joint 5 Calibration, Follower Arm Joint 4 Calibration, Follower Arm Joint 3 Calibration, Follower Arm Joint 2 Calibration, Follower Arm Joint 1 Calibration" tabIndex={0}>
+
+| **フォロワーアーム関節 6 のキャリブレーション** | **フォロワーアーム関節 5 のキャリブレーション** | **フォロワーアーム関節 4 のキャリブレーション** | **フォロワーアーム関節 3 のキャリブレーション** | **フォロワーアーム関節 2 のキャリブレーション** | **フォロワーアーム関節 1 のキャリブレーション** |
 |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
-| ![SO-ARM101 フォロワーアームサーボ F6 がモーターバスアダプタに接続されている様子](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F6.jpg) | ![SO-ARM101 フォロワーアームサーボ F5 がモーターバスアダプタに接続されている様子](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F5.jpg) | ![SO-ARM101 フォロワーアームサーボ F4 がモーターバスアダプタに接続されている様子](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F4.jpg) |![SO-ARM101 フォロワーアームサーボ F3 がモーターバスアダプタに接続されている様子](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F3.jpg) |![SO-ARM101 フォロワーアームサーボ F2 がモーターバスアダプタに接続されている様子](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F2.jpg) |![SO-ARM101 フォロワーアームサーボ F1 がモーターバスアダプタに接続されている様子](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F1.jpg) |
+| ![モーターバスアダプターに接続された SO-ARM101 フォロワーアームのサーボ F6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F6.jpg) | ![モーターバスアダプターに接続された SO-ARM101 フォロワーアームのサーボ F5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F5.jpg) | ![モーターバスアダプターに接続された SO-ARM101 フォロワーアームのサーボ F4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F4.jpg) |![モーターバスアダプターに接続された SO-ARM101 フォロワーアームのサーボ F3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F3.jpg) |![モーターバスアダプターに接続された SO-ARM101 フォロワーアームのサーボ F2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F2.jpg) |![モーターバスアダプターに接続された SO-ARM101 フォロワーアームのサーボ F1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F1.jpg) |
+
+</div>
 
 :::tip
-繰り返しになりますが、サーボジョイントの ID とギア比が必ず SO-ARM101 のものと厳密に一致していることを確認してください。
+サーボの関節 ID とギア比が SO-ARM101 の仕様と正確に一致していることを、改めて確認してください。
 :::
 
-**フォロワーアームサーボのキャリブレーション**
+**フォロワーアームのサーボをキャリブレーションする**
 
-コンピュータからフォロワーアームのコントローラボードに USB ケーブルを接続し、電源を接続します。その後、次のコマンドを実行します。
+コンピューターからの USB ケーブルと電源をフォロワーアームのコントローラーボードに接続します。次に、以下のコマンドを実行します。
 
 <CodeBlock language="bash">
 {`lerobot-setup-motors \\
@@ -621,39 +629,39 @@ sudo chmod 666 /dev/ttyACM1`}
     --robot.port=/dev/ttyACM0  # <- paste here the port found at previous step`}
 </CodeBlock>
 
-次の指示が表示されるはずです。
+次の指示が表示されます。
 
 <CodeBlock language="bash">
 {`Connect the controller board to the 'gripper' motor only and press enter.`}
 </CodeBlock>
 
-指示どおり、グリッパーのモーターを接続します。このとき、ボードに接続されているモーターがそれだけであり、かつそのモーター自体がまだ他のモーターとデイジーチェーン接続されていないことを確認してください。[Enter] を押すと、スクリプトがそのモーターの ID とボーレートを自動的に設定します。
+指示に従って、グリッパーのモーターを接続します。ボードに接続されているモーターがこれだけであり、モーター自体がまだ他のモーターにデイジーチェーン接続されていないことを確認してください。[Enter] を押すと、スクリプトがそのモーターの ID とボーレートを自動的に設定します。
 
-その後、次のメッセージが表示されるはずです：
+続いて、次のメッセージが表示されます：
 
 <CodeBlock language="bash">
 {`'gripper' motor id set to 6`}
 </CodeBlock>
 
-続いて次の指示が表示されます：
+その後、次の指示が表示されます：
 
 <CodeBlock language="bash">
 {`Connect the controller board to the 'wrist_roll' motor only and press enter.`}
 </CodeBlock>
 
-コントローラボードから 3 ピンケーブルを外して構いませんが、反対側はグリッパーモーターに接続したままで問題ありません。すでに正しい位置にあるためです。次に、別の 3 ピンケーブルを手首ロールモーターに接続し、それをコントローラボードに接続します。前のモーターと同様に、ボードに接続されているモーターがそれだけであり、そのモーター自体が他のモーターに接続されていないことを確認してください。
+3 ピンケーブルをコントローラーボードから取り外します。反対側はすでに正しい位置にあるため、グリッパーモーターに接続したままで構いません。次に、別の 3 ピンケーブルを手首の回転モーターに接続し、コントローラーボードにつなぎます。前のモーターと同様に、ボードに接続されているモーターがこれだけであり、モーター自体が他のモーターに接続されていないことを確認してください。
 
 :::caution
-指示に従って、各モーターに対して同じ操作を繰り返してください。
+指示に従って、各モーターに対して同じ操作を繰り返します。
 :::
 
 :::tip
-Enter を押す前に、毎回配線を確認してください。例えば、ボードを操作している間に電源ケーブルが外れてしまうことがあります。
+各手順で Enter を押す前に配線を確認してください。例えば、ボードを操作している間に電源ケーブルが外れることがあります。
 :::
 
-完了するとスクリプトは終了し、その時点でモーターは使用可能な状態になります。各モーターから次のモーターへ 3 ピンケーブルを接続し、最初のモーター（ID=1 の「shoulder pan」）からのケーブルをコントローラボードに接続します。コントローラボードはアームのベースに取り付けることができます。
+すべて完了するとスクリプトが終了し、モーターを使用できるようになります。各モーターを 3 ピンケーブルで次のモーターに接続し、最初のモーター（ID が 1 の「肩のパン」）からのケーブルをコントローラーボードに接続します。コントローラーボードはアームのベースに取り付けることができます。
 
-**リーダーアームサーボのキャリブレーション**
+**リーダーアームのサーボをキャリブレーションする**
 
 リーダーアームについても同じ手順を実行します。
 
@@ -672,38 +680,46 @@ Enter を押す前に、毎回配線を確認してください。例えば、�
 
 :::tip
 
-- SO-ARM101 の両腕組み立て手順は SO-ARM100 と同じです。唯一の違いは、SO-ARM101 ではケーブルクリップが追加されていることと、リーダーアーム側のジョイントサーボのギア比が異なることです。そのため、SO100 と SO101 のどちらも以下の内容を参照して組み立てることができます。
-- 組み立て前に、モーターの型番、ギア比、および電源電圧をもう一度確認してください。SO101 を購入した場合は、上記のサーボモデルおよびジョイント対応表を参照して、F1〜F6 と L1〜L6 を区別してください。
+- SO-ARM101 の両アームの組み立て手順は SO-ARM100 と同じです。違いは、SO-ARM101 にケーブルクリップが追加されていることと、リーダーアームの関節サーボのギア比が異なることだけです。そのため、SO100 と SO101 のどちらも以下の内容を参考に組み立てることができます。
+- 組み立てる前に、モーターのモデル、ギア比、電源電圧をもう一度確認してください。SO101 を購入した場合は、上記のサーボモデルと関節の対応表を参照して、F1～F6 と L1～L6 を区別してください。
 
 :::
 
-**リーダーアームの組み立て**
+**リーダーアームを組み立てる**
 
-| **ステップ 1** | **ステップ 2** | **ステップ 3** | **ステップ 4** | **ステップ 5** | **ステップ 6** |
+<div className="wiki-responsive-table" role="group" aria-label="Step 1, Step 2, Step 3, Step 4, Step 5, Step 6" tabIndex={0}>
+
+| **手順 1** | **手順 2** | **手順 3** | **手順 4** | **手順 5** | **手順 6** |
 |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
-| ![SO-ARM101 リーダーアーム組み立てステップ 1。サーボが 3D プリントブラケットに取り付けられている様子](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L1.jpg) | ![SO-ARM101 リーダーアーム組み立てステップ 2。サーボケーブルがブラケット内を配線されている様子](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L2.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L3.jpg) |![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L4.jpg) |![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L5.jpg) |![fig6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L6.jpg) |
-| **ステップ 7** | **ステップ 8** | **ステップ 9** | **ステップ 10** | **ステップ 11** | **ステップ 12** |
-| ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L7.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L8.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L9.jpg) |![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L10.jpg) |![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L11.jpg) |![fig6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L12.jpg) |
-| **ステップ 13** | **ステップ 14** | **ステップ 15** | **ステップ 16** | **ステップ 17** | **ステップ 18** |
-| ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L13.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L14.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L15.jpg) |![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L16.jpg) |![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L18.jpg) |![fig6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L21.jpg) |
-| **ステップ 19** | **ステップ 20** |
-| ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L22.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L23.jpg) |
+| ![3D プリントされたブラケットにサーボを取り付ける SO-ARM101 リーダーアームの組み立て手順 1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L1.jpg) | ![ブラケットにサーボケーブルを通す SO-ARM101 リーダーアームの組み立て手順 2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L2.jpg) | ![図 3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L3.jpg) |![図 4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L4.jpg) |![図 5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L5.jpg) |![図 6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L6.jpg) |
+| **手順 7** | **手順 8** | **手順 9** | **手順 10** | **手順 11** | **手順 12** |
+| ![図 1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L7.jpg) | ![図 2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L8.jpg) | ![図 3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L9.jpg) |![図 4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L10.jpg) |![図 5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L11.jpg) |![図 6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L12.jpg) |
+| **手順 13** | **手順 14** | **手順 15** | **手順 16** | **手順 17** | **手順 18** |
+| ![図 1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L13.jpg) | ![図 2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L14.jpg) | ![図 3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L15.jpg) |![図 4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L16.jpg) |![図 5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L18.jpg) |![図 6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L21.jpg) |
+| **手順 19** | **手順 20** |
+| ![図 1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L22.jpg) | ![図 2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L23.jpg) |
+
+</div>
 
 **フォロワーアームの組み立て**
 
 :::tip
 
-- フォロワーアームの組み立て手順は、基本的にリーダーアームと同じです。唯一の違いは、ステップ12以降のエンドエフェクタ（グリッパーとハンドル）の取り付け方法です。
+- フォロワーアームの組み立て手順は、基本的にリーダーアームと同じです。唯一の違いは、ステップ12以降のエンドエフェクター（グリッパーとハンドル）の取り付け方法です。
 
 :::
 
-| **Step 1** | **Step 2** | **Step 3** | **Step 4** | **Step 5** | **Step 6** |
+<div className="wiki-responsive-table" role="group" aria-label="Step 1, Step 2, Step 3, Step 4, Step 5, Step 6" tabIndex={0}>
+
+| **ステップ1** | **ステップ2** | **ステップ3** | **ステップ4** | **ステップ5** | **ステップ6** |
 |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
-| ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F1.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F2.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F3.jpg) |![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F3.5.jpg) |![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F4.jpg) |![fig6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F5.jpg) |
-| **Step 7** | **Step 8** | **Step 9** | **Step 10** | **Step 11** | **Step 12** |
-| ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F6.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F7.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F8.jpg) |![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F9.jpg) |![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F11.jpg) |![fig6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F12.jpg) |
-| **Step 13** | **Step 14** | **Step 15** | **Step 16** | **Step 17** |
-| ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F13.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F14.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F15.jpg) |![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F16.jpg) |![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F17.jpg) |
+| ![図1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F1.jpg) | ![図2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F2.jpg) | ![図3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F3.jpg) |![図4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F3.5.jpg) |![図5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F4.jpg) |![図6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F5.jpg) |
+| **ステップ7** | **ステップ8** | **ステップ9** | **ステップ10** | **ステップ11** | **ステップ12** |
+| ![図1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F6.jpg) | ![図2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F7.jpg) | ![図3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F8.jpg) |![図4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F9.jpg) |![図5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F11.jpg) |![図6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F12.jpg) |
+| **ステップ13** | **ステップ14** | **ステップ15** | **ステップ16** | **ステップ17** |
+| ![図1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F13.jpg) | ![図2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F14.jpg) | ![図3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F15.jpg) |![図4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F16.jpg) |![図5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F17.jpg) |
+
+</div>
 
 </details>
 
@@ -713,17 +729,17 @@ Enter を押す前に、毎回配線を確認してください。例えば、�
 
 <section id="calibration" className="section-card">
   <div className="section-title">
-    <span>Step 3</span>
+    <span>ステップ3</span>
     <h2>ロボットアームのキャリブレーション</h2>
-    <p>フォロワーアームとリーダーアームをキャリブレーションし、物理的な位置がソフトウェア上の状態と一致するようにします。</p>
+    <p>フォロワーアームとリーダーアームをキャリブレーションし、物理的な位置をソフトウェア上の状態と一致させます。</p>
   </div>
 
-**実行前に：** 作業空間の半径1メートル以内から貴重品と無関係な人を退避させてください。アームがしっかりと固定されていること、電源とケーブルが正しく接続されていることを確認してください。
+**実行前：** 作業範囲の1メートル以内から貴重品を移動し、関係者以外の人を遠ざけてください。アームがしっかりと固定され、電源とケーブルが正しく接続されていることを確認してください。
 
-SO100 と SO101 のコードは互換性があり、SO100 ユーザーは SO101 のパラメータとコードを使用できます。キャリブレーションでは、同じ物理位置でリーダーとフォロワーの位置値を揃えることで、同一モデルのロボット間で学習済みポリシーを転移できるようにします。
+SO100とSO101のコードには互換性があり、SO100のユーザーはSO101のパラメーターとコードを使用できます。キャリブレーションにより、同じ物理位置におけるリーダーとフォロワーの位置値が一致し、学習済みポリシーを同じモデルのロボット間で移行できるようになります。
 
 :::danger
-**SO101 Arm Kit Standard Edition** を購入した場合、すべての電源は 5V です。**SO101 Arm Kit Pro Edition** を購入した場合、リーダーアームは各ステップで 5V 電源を使用してキャリブレーションおよび動作させ、フォロワーアームは各ステップで 12V 電源を使用してキャリブレーションおよび動作させる必要があります。
+**SO101 Arm Kit Standard Edition**をご購入の場合、すべての電源は5Vです。**SO101 Arm Kit Pro Edition**をご購入の場合、リーダーアームはすべての手順で5V電源を使用してキャリブレーションおよび操作し、フォロワーアームはすべての手順で12V電源を使用してキャリブレーションおよび操作してください。
 :::
 
 <div className="rebot-step-flow">
@@ -732,13 +748,13 @@ SO100 と SO101 のコードは互換性があり、SO100 ユーザーは SO101 
 <span className="rebot-step-number">1</span>
 <div className="rebot-step-content">
 
-<h3>アームを接続し、ポートを確認する</h3>
+<h3>アームを接続してポートを確認する</h3>
 
-<p className="rebot-step-label">Step 1</p>
+<p className="rebot-step-label">ステップ1</p>
 
-6つのサーボをそれぞれの3ピンインターフェースで接続し、ベースサーボをドライバボードに接続し、アームの電源ケーブルとデータケーブルを接続します。
+6個のサーボを3ピンインターフェースで接続し、ベースのサーボをドライバーボードに接続してから、アームの電源ケーブルとデータケーブルを接続します。
 
-Linux PC と Jetson デバイスでは、通常、最初と2番目に接続された USB デバイスが `ttyACM0` と `ttyACM1` にマッピングされます。コマンドを実行する前に、実際のリーダーおよびフォロワーのポートを確認してください。
+Linux PCとJetsonデバイスでは通常、最初と2番目に接続されたUSBデバイスがそれぞれ`ttyACM0`と`ttyACM1`に割り当てられます。コマンドを実行する前に、リーダーとフォロワーの実際のポートを確認してください。
 
 シリアルポートへのアクセス権を付与します：
 
@@ -755,9 +771,9 @@ Linux PC と Jetson デバイスでは、通常、最初と2番目に接続さ�
 
 ### フォロワーアームのキャリブレーション
 
-<p className="rebot-step-label">Step 2</p>
+<p className="rebot-step-label">ステップ2</p>
 
-次のコマンドを実行してフォロワーアームをキャリブレーションします：
+次のコマンドを実行して、フォロワーアームをキャリブレーションします：
 
 <CodeBlock language="bash">
 {`lerobot-calibrate \\
@@ -766,9 +782,9 @@ Linux PC と Jetson デバイスでは、通常、最初と2番目に接続さ�
     --robot.id=my_awesome_follower_arm  # <- Give the robot a unique name`}
 </CodeBlock>
 
-すべての関節を可動範囲の中央付近に動かします。Enter を押した後、各関節を可動範囲いっぱいまで動かしてください。
+すべての関節を可動範囲の中央に移動します。Enterキーを押した後、各関節を可動範囲全体にわたって動かします。
 
-LeRobot リポジトリの更新により、リーダーおよびフォロワーのキャリブレーション中に、ターミナルがサーボ5から信号を受信しない場合があります。本ガイドではこれは正常な挙動として説明されています。
+LeRobotリポジトリの更新により、リーダーとフォロワーのキャリブレーション中に端末がサーボ5からの信号を受信しない場合がありますが、このガイドでは正常な動作としています。
 
 </div>
 </section>
@@ -779,9 +795,9 @@ LeRobot リポジトリの更新により、リーダーおよびフォロワー
 
 ### リーダーアームのキャリブレーション
 
-<p className="rebot-step-label">Step 3</p>
+<p className="rebot-step-label">ステップ3</p>
 
-リーダーアームについても、次のコマンドを使用して同じ手順を繰り返します：
+次のコマンドを使用して、リーダーアームでも同じ手順を繰り返します：
 
 <CodeBlock language="bash">
 {`lerobot-calibrate \\
@@ -790,7 +806,7 @@ LeRobot リポジトリの更新により、リーダーおよびフォロワー
     --teleop.id=my_awesome_leader_arm  # <- Give the robot a unique name`}
 </CodeBlock>
 
-シリアル接続に失敗した場合は、ポートのマッピングと権限を確認してください。トラブルシューティングについては FAQ を参照してください。
+シリアル接続に失敗した場合は、ポートの割り当てとアクセス権を確認してください。トラブルシューティングについてはFAQを参照してください。
 
 </div>
 </section>
@@ -800,23 +816,23 @@ LeRobot リポジトリの更新により、リーダーおよびフォロワー
 ### ロボットアームの再キャリブレーション
 
 <details className="rebot-demo-details">
-<summary>再キャリブレーションのオプションを表示</summary>
+<summary>再キャリブレーションの方法を見る</summary>
 
-ロボットアームを再キャリブレーションする必要がある場合、次の2つのオプションがあります：
+ロボットアームを再キャリブレーションする必要がある場合は、2つの方法があります：
 
-**オプション1：ローカルのキャリブレーションファイルを削除する**
+**方法1：ローカルのキャリブレーションファイルを削除する**
 
-再キャリブレーションを行う前に、`~/.cache/huggingface/lerobot/calibration/robots` または `~/.cache/huggingface/lerobot/calibration/teleoperators` 配下のファイルを完全に削除してください。そうしないと、これらのディレクトリ内の JSON ファイルに前回のキャリブレーションデータが保存されているため、システムがエラープロンプトを出す可能性があります。
+再キャリブレーションの前に、`~/.cache/huggingface/lerobot/calibration/robots`または`~/.cache/huggingface/lerobot/calibration/teleoperators`内のファイルを完全に削除してください。以前のキャリブレーションデータがこれらのディレクトリ内のJSONファイルに保存されているため、削除しないとシステムにエラーが表示される場合があります。
 
-**オプション2：キャリブレーションコマンドで再キャリブレーションを選択する**
+**方法2：キャリブレーションコマンドで再キャリブレーションを選択する**
 
-ターミナルでキャリブレーションコマンドを直接実行します。アームが以前にキャリブレーションされている場合、次のプロンプトが表示されます：
+端末でキャリブレーションコマンドを直接実行します。アームが以前にキャリブレーションされている場合は、次のプロンプトが表示されます：
 
 <CodeBlock language="bash">
 {`Press ENTER to use provided calibration file associated with the id my_awesome_leader_arm, or type 'c' and press ENTER to run calibration:`}
 </CodeBlock>
 
-再キャリブレーションを開始するには `c` と入力して **Enter** を押します。既存のキャリブレーションデータを保持して使用するには、そのまま **Enter** を押します。
+`c`を入力して**Enter**キーを押すと、再キャリブレーションが開始されます。**Enter**キーをそのまま押すと、既存のキャリブレーションデータを保持して使用します。
 
 </details>
 
@@ -825,15 +841,15 @@ LeRobot リポジトリの更新により、リーダーおよびフォロワー
   loading="lazy" width="900" height="600" src="https://www.youtube.com/embed/22n6f5xH9Dk?si=2QTzn1CDbsSv6Y_H" title="youtube video player" frameBorder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 </div>
 
-### （オプション）Seeed Studio SoARM クイックツールによる中立位置キャリブレーション
+### （任意）Seeed Studio SoARMクイックツールによる中央位置のキャリブレーション
 
-ロボットのキャリブレーションや動作中に、次のようなエラーが表示される場合があります：
+ロボットのキャリブレーション中または動作中に、次のようなエラーが表示される場合：
 
 `Magnitude 30841 exceeds 2047 (max for sign_bit_index=11)`
 
-これは通常、サーボの現在位置／ゼロオフセットが異常で、読み取られる角度が想定範囲を超えていることを意味します。その場合、Seeed Studio の SoARM ツールを使用して**中立位置キャリブレーション**（現在位置を中間値 **2048** として書き込み）を行い、その後にアーム全体のキャリブレーションをやり直すことができます。
+これは通常、サーボの現在位置またはゼロオフセットに異常があり、読み取った角度が想定範囲を超えていることを意味します。その場合は、Seeed StudioのSoARMツールを使用して**中央位置のキャリブレーション**を行い（現在位置を中央値の**2048**として書き込み）、その後アーム全体のキャリブレーションをやり直すことができます。
 
-#### 1) GitHub からツールをクローンし、依存関係をインストールする
+#### 1) GitHubからツールをクローンし、依存関係をインストールする
 
 <CodeBlock language="bash">
 {`git clone https://github.com/Seeed-Projects/Seeed_RoboController.git
@@ -841,42 +857,42 @@ cd Seeed_RoboController
 pip install -r requirements.txt`}
 </CodeBlock>
 
-#### 2) 中立位置キャリブレーションと検証
+#### 2) 中央位置のキャリブレーションと検証
 
 スクリプトの場所：
 
-- `src/tools/servo_middle_calibration.py`: 中立位置キャリブレーション（現在位置を **2048** として書き込み）
-- `src/tools/servo_disable.py`: サーボトルクを無効化（手で関節を回しやすくする）
-- `src/tools/servo_center_test.py`: **2048** に移動してキャリブレーション結果を検証
+- `src/tools/servo_middle_calibration.py`：中央位置のキャリブレーション（現在位置を**2048**として書き込み）
+- `src/tools/servo_disable.py`：サーボのトルクを無効化（関節を手で回しやすくする）
+- `src/tools/servo_center_test.py`：**2048**に移動してキャリブレーション結果を検証
 
-次の順番で実行します（コマンドは対話的にポートの選択を求めます）：
+順番に実行します（各コマンドでポートの選択を求められます）：
 
-1. （オプション）トルクを無効化して、手動で関節を調整する：
+1. （任意）関節を手動で調整するためにトルクを無効にします：
 
 <CodeBlock language="bash">
 {`python -m src.tools.servo_disable`}
 </CodeBlock>
 
-2. 中立位置キャリブレーションを実行する（現在位置を 2048 に設定）：
+2. 中央位置のキャリブレーションを行います（現在位置を2048に設定）：
 
 <CodeBlock language="bash">
 {`python -m src.tools.servo_middle_calibration`}
 </CodeBlock>
 
-3. 検証：サーボを 2048 に移動し、想定される中立位置に戻るか確認する：
+3. 検証：サーボを2048に移動し、想定される中央位置に戻るか確認します：
 
 <CodeBlock language="bash">
 {`python -m src.tools.servo_center_test`}
 </CodeBlock>
 
-中立位置キャリブレーションの後、上記の `lerobot-calibrate` の手順に戻り、アーム全体のキャリブレーションをやり直してください。
+中央位置のキャリブレーション後、上記の`lerobot-calibrate`の手順に戻り、アーム全体のキャリブレーションをやり直してください。
 
-上記のエラーが発生した場合は、Steering Gear Debugging Tool を使用してデバッグできます。これは Windows、Ubuntu、Mac をサポートしています。
+上記のエラーが発生した場合は、ステアリングギアデバッグツールを使用してデバッグできます。Windows、Ubuntu、Macに対応しています。
 
 <div className="rebot-buy-button-group soarm-tool-button">
   <span className="rebot-buy-button-glow" aria-hidden="true"></span>
   <a className="rebot-buy-button" href="/ja/lerobot_steering_gear_debugging_tool">
-    <span>Steering Gear Debugging Tool チュートリアルを開く</span>
+    <span>ステアリングギアデバッグツールのチュートリアルを開く</span>
     <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
       <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
       <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
@@ -885,13 +901,13 @@ pip install -r requirements.txt`}
 </div>
 </section>
 
-## テレオペレーション
+## 遠隔操作
 
 <section id="teleoperation" className="section-card">
   <div className="section-title">
-    <span>Step 4</span>
-    <h2>テレオペレーション</h2>
-    <p>カメラを追加したりデータを収集したりする前に、リーダーからフォロワーへのテレオペレーションテストを実行します。</p>
+    <span>ステップ4</span>
+    <h2>遠隔操作</h2>
+    <p>カメラの追加やデータ収集の前に、リーダーからフォロワーへの遠隔操作テストを実行します。</p>
   </div>
 
   <div className="safety-alert compact">
@@ -899,16 +915,16 @@ pip install -r requirements.txt`}
     <div className="safety-alert-content">
       <strong>実行前の安全確認</strong>
       <p>
-        ロボットアームの作業空間の半径1メートル以内から、貴重品と無関係な人を退避させてください。
-        このセクションを実行する前に、アームがしっかりと固定されていること、電源とケーブルが正しく接続されていることを確認してください。
+        ロボットアームの作業範囲の1メートル以内から貴重品を移動し、関係者以外の人を遠ざけてください。
+        このセクションを実行する前に、アームがしっかりと固定され、電源とケーブルが正しく接続されていることを確認してください。
       </p>
     </div>
   </div>
 
-**シンプルなテレオペ**
-これでロボットをテレオペレーションする準備が整いました！次のシンプルなスクリプトを実行します（カメラには接続せず、表示もしません）:
+**シンプルな遠隔操作**
+これでロボットを遠隔操作する準備が整いました！次のシンプルなスクリプトを実行します（カメラへの接続や映像の表示は行いません）：
 
-ロボットに関連付けられた id はキャリブレーションファイルを保存するために使用されます。同じ構成を使用する場合、テレオペレーション、記録、評価の際には同じ id を使用することが重要です。
+ロボットに関連付けられた ID は、キャリブレーションファイルの保存に使用されます。同じ構成を使用する場合は、遠隔操作、記録、評価の際に同じ ID を使用することが重要です。
 
 <CodeBlock language="bash">
 {`sudo chmod 666 /dev/ttyACM*`}
@@ -924,10 +940,10 @@ pip install -r requirements.txt`}
     --teleop.id=my_awesome_leader_arm`}
 </CodeBlock>
 
-teleoperate コマンドは自動的に以下を行います：
+遠隔操作コマンドは、次の処理を自動的に行います：
 
-1. 不足しているキャリブレーションを特定し、キャリブレーション手順を開始します。
-2. ロボットとテレオペデバイスに接続し、テレオペレーションを開始します。
+1. 不足しているキャリブレーションを検出し、キャリブレーション手順を開始します。
+2. ロボットと遠隔操作デバイスを接続し、遠隔操作を開始します。
 
 <div className="video-container">
 <iframe
@@ -936,19 +952,19 @@ teleoperate コマンドは自動的に以下を行います：
 
 </section>
 
-## カメラを追加する
+## カメラの追加
 
 <section id="camera" className="section-card">
   <div className="section-title">
-    <span>Step 5</span>
-    <h2>カメラを追加する</h2>
-    <p>OpenCV、RealSense、または Orbbec カメラを追加し、データセットを記録する前に画像ストリームを確認します。</p>
+    <span>ステップ 5</span>
+    <h2>カメラの追加</h2>
+    <p>OpenCV、RealSense、または Orbbec のカメラを追加し、データセットを記録する前に画像ストリームを確認します。</p>
   </div>
 
 <details className="rebot-demo-details">
 <summary> RealSense D435i/D405 を使用する場合 </summary>
 
-RealSense 深度カメラは LeRobot に RGB-D 認識機能を提供し、物体認識、点群再構成、テーブルトップマニピュレーションなどのタスクに適しています。ここで推奨されるモデルは **RealSense D405** と **RealSense D435i** です。
+RealSense 深度カメラは LeRobot に RGB-D 認識機能を提供し、物体認識、点群再構成、卓上での物体操作などのタスクに適しています。ここでは **RealSense D405** と **RealSense D435i** を推奨します。
 
 **RealSense D405**
 
@@ -957,7 +973,7 @@ RealSense 深度カメラは LeRobot に RGB-D 認識機能を提供し、物体
     src="https://files.seeedstudio.com/wiki/robotics/Sensor/Camera/RealsenseD405/D405.jpg" alt="Intel RealSense D405 close-range depth camera" />
 </div>
 
-RealSense D405 は短距離ステレオ深度カメラであり、テーブルトップロボットマニピュレーションなどの高精度な近距離タスク向けに設計されており、一般的な動作距離は **7 cm 〜 50 cm** です。
+RealSense D405 は、卓上でのロボットによる物体操作など、高精度な近距離タスク向けに設計された短距離ステレオ深度カメラで、標準的な動作範囲は **7 cm～50 cm** です。
 
 **RealSense D435i**
 
@@ -966,11 +982,11 @@ RealSense D405 は短距離ステレオ深度カメラであり、テーブル�
     src="https://files.seeedstudio.com/wiki/robotics/Sensor/Camera/RealsenseD435i/D435i_1.jpg" alt="" />
 </div>
 
-RealSense D435i は深度センシング、RGB 画像、および IMU を組み合わせており、3D 再構成、SLAM、ロボット環境認識などの中距離〜近距離アプリケーションに適しています。
+RealSense D435i は深度センシング、RGB 撮影、IMU を組み合わせており、3D 再構成、SLAM、ロボットの環境認識など、中距離から近距離の用途に適しています。
 
-**1. カメラ用ブランチに切り替える**
+**1. カメラ用ブランチへの切り替え**
 
-現在のカメラサポートは `DepthCameraSupport` ブランチで利用できます：
+現在、カメラのサポートは `DepthCameraSupport` ブランチで利用できます：
 
 <CodeBlock language="bash">
 {`git checkout DepthCameraSupport
@@ -989,7 +1005,7 @@ git pull origin DepthCameraSupport`}
 {`DepthCameraSupport`}
 </CodeBlock>
 
-**2. RealSense を編集可能モードでインストールする**
+**2. RealSense を編集可能モードでインストール**
 
 RealSense のみを使用する場合：
 
@@ -997,30 +1013,30 @@ RealSense のみを使用する場合：
 {`pip install -e ".[realsense]"`}
 </CodeBlock>
 
-**3. カメラの権限を付与する**
+**3. カメラのアクセス権限を付与**
 
 <CodeBlock language="bash">
 {`chmod a+rw /dev/bus/usb/*/*`}
 </CodeBlock>
 
-**4. カメラを検出する**
+**4. カメラの検出**
 
 <CodeBlock language="bash">
 {`lerobot-find-cameras realsense`}
 </CodeBlock>
 
-このステップでは次の情報が出力されます：
+この手順では次の情報が出力されます：
 
-- カメラモデル
+- カメラのモデル
 - シリアル番号
 - USB 情報
-- デフォルトのストリーム構成
+- デフォルトのストリーム設定
 
 取得した `Serial number` を、以下のカメラコマンドの `serial_number_or_name` パラメータに入力します。
 
 **5. RealSense の例**
 
-デュアル RealSense テスト：
+RealSense 2 台のテスト：
 
 <CodeBlock language="bash">
 {`lerobot-teleoperate \\
@@ -1080,9 +1096,9 @@ RealSense のみを使用する場合：
 
 **6. パラメータに関する注意事項**
 
-- `depth_alpha` は深度画像のスケーリング係数を制御し、表示結果や対象距離範囲に応じて調整できます。
-- 3 台以上の深度カメラを接続する場合は、全体の安定性を高めるために `fps` を `15` に下げることを推奨します。
-- 安定性とリアルタイム性のバランスを取るため、解像度は `640x480` に保つことを推奨します。
+- `depth_alpha` は深度画像のスケーリング係数を制御し、表示結果や対象の距離範囲に応じて調整できます。
+- 3 台以上の深度カメラを接続する場合は、全体的な安定性を高めるために `fps` を `15` に下げることを推奨します。
+- 安定性とリアルタイム性能のバランスを高めるため、解像度は `640x480` に維持することを推奨します。
 
 </details>
 
@@ -1105,18 +1121,18 @@ RealSense のみを使用する場合：
   </a>
 </div>
 
-Orbbec Gemini 2 はロボットアプリケーション向けの高性能 RGB-D カメラであり、正確な深度とカラーのアライメントを備えた同期 RGB および深度ストリームを提供します。ステレオ深度センシングと内蔵 6 軸 IMU を組み合わせることで、物体検出、3D 認識、マッピング、ナビゲーションなどのロボットタスクに適しています。そのコンパクトな設計と完全な Orbbec SDK サポートにより、研究用途と実環境での導入の両方に適しています。
+Orbbec Gemini 2 はロボット用途向けの高性能 RGB-D カメラで、同期された RGB ストリームと深度ストリームを提供し、深度画像とカラー画像を正確に位置合わせします。ステレオ深度センシングと内蔵の 6 軸 IMU を組み合わせることで、物体検出、3D 認識、マッピング、ナビゲーションなどのロボットタスクに適しています。コンパクトな設計と Orbbec SDK の完全なサポートにより、研究と実環境への導入の両方に適しています。
 
 <div className="image-frame">
     <img width={400}
     src="https://files.seeedstudio.com/wiki/robotics/Sensor/Camera/Orbbec_Gemini_336/orbbec336.webp" alt="" />
 </div>
 
-Gemini 336 は Gemini 330 シリーズの新しいメンバーです。Gemini 335 の優れた深度性能を受け継ぎつつ、反射の多い屋内エリア、高ダイナミックシーンの暗部、明るい屋外環境における深度画像品質をさらに向上させています。ロボットアプリケーションにおいては、認識、自己位置推定、マニピュレーションなどのタスクに対して、より安定した高品質の深度データを提供できます。
+Gemini 336 は Gemini 330 シリーズの新製品です。Gemini 335 の優れた深度性能を受け継ぎ、反射のある屋内、高ダイナミックレンジのシーンにおける暗い領域、明るい屋外環境での深度画像の品質をさらに向上させています。ロボット用途では、認識、自己位置推定、物体操作などのタスクに、より安定した高品質の深度データを提供できます。
 
-**1. カメラ用ブランチに切り替える**
+**1. カメラ用ブランチへの切り替え**
 
-現在のカメラサポートは `DepthCameraSupport` ブランチで利用できます：
+現在、カメラのサポートは `DepthCameraSupport` ブランチで利用できます：
 
 <CodeBlock language="bash">
 {`git checkout DepthCameraSupport
@@ -1135,7 +1151,7 @@ git pull origin DepthCameraSupport`}
 {`DepthCameraSupport`}
 </CodeBlock>
 
-**2. LeRobot を編集可能モードでインストールする**
+**2. LeRobot を編集可能モードでインストール**
 
 Orbbec のみを使用する場合：
 
@@ -1143,7 +1159,7 @@ Orbbec のみを使用する場合：
 {`pip install -e ".[orbbec]"`}
 </CodeBlock>
 
-**3. カメラの権限を付与する**
+**3. カメラのアクセス権限を付与**
 
 <CodeBlock language="bash">
 {`chmod a+rw /dev/bus/usb/*/*`}
@@ -1151,9 +1167,9 @@ Orbbec のみを使用する場合：
 
 **4. USBFS キャッシュサイズの設定**
 
-デフォルトでは、USBFS キャッシュサイズは 16 MB に設定されています。この値は高解像度画像、複数のデータストリーム、および複数デバイスのシナリオには不十分です。ユーザーはキャッシュサイズを最大 128 MB まで増やすことができます。
+デフォルトでは、USBFS のキャッシュサイズは 16 MB です。この値は、高解像度画像、複数のデータストリーム、複数デバイスを使用する場合には不十分です。キャッシュサイズは最大 128 MB まで増やすことができます。
 
-USBFS キャッシュサイズを確認する
+USBFS キャッシュサイズの確認
 <CodeBlock language="bash">
 {`cat /sys/module/usbcore/parameters/usbfs_memory_mb`}
 </CodeBlock>
@@ -1169,24 +1185,24 @@ USBFS キャッシュサイズを一時的に増やす
 
 :::
 
-**5. カメラを検出する**
+**5. カメラの検出**
 
 <CodeBlock language="bash">
 {`lerobot-find-cameras orbbec`}
 </CodeBlock>
 
-このステップでは次の情報が出力されます：
+この手順では次の情報が出力されます：
 
-- カメラモデル（Name）
-- シリアル番号（Serial number）
+- カメラのモデル（名前）
+- シリアル番号（シリアル番号）
 - USB 情報
-- デフォルトのストリーム構成
+- デフォルトのストリーム設定
 
 取得した `Serial Number` を、以下に示すカメラコマンドの `serial_number_or_name` パラメータに入力します。
 
 **6. Orbbec の例**
 
-単一 Orbbec テスト：
+Orbbec 1 台のテスト：
 
 <CodeBlock language="bash">
 {`lerobot-teleoperate \\
@@ -1221,7 +1237,7 @@ USBFS キャッシュサイズを一時的に増やす
   --display_data=true`}
 </CodeBlock>
 
-単一 Orbbec カメラテスト + 標準カメラテスト：
+Orbbec カメラ単体テスト + 標準カメラテスト：
 
 <CodeBlock language="bash">
 {`  lerobot-teleoperate \\
@@ -1264,18 +1280,18 @@ USBFS キャッシュサイズを一時的に増やす
 </CodeBlock>
 
 :::tip
-標準カメラと単一の Orbbec カメラを一緒に使用する場合は、最初に Orbbec カメラを接続し、その後に標準カメラを接続することを推奨します。
+Orbbec カメラを1台の標準カメラと併用する場合は、Orbbec カメラを先に接続し、その後に標準カメラを接続することをお勧めします。
 
-カメラ ID を検出するために lerobot-find-cameras opencv コマンドを実行すると、Orbbec カメラが連続する 3 つのカメラ番号を占有していることがわかります。したがって、標準カメラの番号が最後に割り当てられるように、標準カメラは最後に接続することをお勧めします。
+lerobot-find-cameras opencv コマンドを実行してカメラ ID を検出すると、Orbbec カメラには連続する3つのカメラ番号が割り当てられます。そのため、標準カメラを最後に接続し、その番号が末尾に割り当てられるようにすることをお勧めします。
 :::
 
-**7. パラメータの注意事項**
+**7. パラメータに関する注意事項**
 
-- `depth_alpha` は深度画像のスケーリング係数を制御します。`0.2` を初期値として、表示結果に基づいて微調整してください。
-- 3 台以上の深度カメラを接続する場合は、安定性を高めるために `fps` を `15` に下げることを推奨します。
-- より安定した表示とデータ転送のために、解像度は `640x480` に保つことを推奨します。
+- `depth_alpha` は深度画像のスケーリング係数を制御します。まず `0.2` に設定し、表示結果に応じて微調整してください。
+- 深度カメラを3台以上接続する場合は、安定性を高めるために `fps` を `15` に下げることをお勧めします。
+- 表示とデータ転送をより安定させるため、解像度は `640x480` に保つことをお勧めします。
 
-カメラ関連のエラーについては、このページの最後にある FAQ セクションを参照してください。
+カメラ関連のエラーについては、このページの末尾にある FAQ セクションを参照してください。
 
 </details>
 
@@ -1285,18 +1301,18 @@ USBFS キャッシュサイズを一時的に増やす
 
 
 :::tip
-SO100 と SO101 のコードは互換性があります。SO100 のユーザーは、SO101 のパラメータとコードをそのまま利用して動作させることができます。
+SO100 と SO101 のコードには互換性があります。SO100 のユーザーは、SO101 のパラメータとコードをそのまま使用して操作できます。
 :::
 
-カメラをインスタンス化するには、カメラ識別子が必要です。この識別子は、コンピュータを再起動したりカメラを再接続したりすると変更される場合があり、この挙動は主にオペレーティングシステムに依存します。
+カメラをインスタンス化するには、カメラ識別子が必要です。この識別子は、コンピューターの再起動やカメラの再接続によって変わる場合があります。この動作は主にオペレーティングシステムに依存します。
 
-システムに接続されているカメラのインデックスを見つけるには、次のスクリプトを実行します：
+システムに接続されているカメラのインデックスを確認するには、次のスクリプトを実行します：
 
 <CodeBlock language="python">
 {`lerobot-find-cameras opencv # or realsense for Intel Realsense cameras`}
 </CodeBlock>
 
-ターミナルには次の情報が出力されます。
+ターミナルに次の情報が表示されます。
 
 <CodeBlock language="text">
 {`--- Detected Cameras ---
@@ -1314,13 +1330,13 @@ Camera #0:
 (more cameras ...)`}
 </CodeBlock>
 
-各カメラで撮影された画像は、`outputs/captured_images` ディレクトリで確認できます。
+各カメラで撮影した画像は、`outputs/captured_images` ディレクトリにあります。
 
 :::warning
-Intel RealSense カメラを macOS で使用する際に、次のようなエラーが発生することがあります：OSError finding RealSense cameras: failed to set power state。これは、同じコマンドを sudo 権限で実行することで解決できます。なお、macOS で RealSense カメラを使用する場合は不安定です。
+macOS で Intel RealSense カメラを使用すると、RealSense カメラの検出時に電源状態の設定に失敗するエラーが発生する場合があります。この問題は、同じコマンドを sudo で権限を付与して実行することで解決できます。macOS での RealSense カメラの使用は不安定であることに注意してください。
 :::
 
-その後、次のコードを実行することで、テレオペレーション中にコンピュータ上でカメラ映像を表示できるようになります。これは、最初のデータセットを記録する前にセットアップを準備するのに役立ちます。
+次のコードを実行すると、遠隔操作中にカメラの映像をコンピューターに表示できます。これは、最初のデータセットを記録する前に環境を準備する際に役立ちます。
 
 <CodeBlock language="bash">
 {`lerobot-teleoperate \\
@@ -1334,13 +1350,13 @@ Intel RealSense カメラを macOS で使用する際に、次のようなエラ
     --display_data=true`}
 </CodeBlock>
 
-カメラが複数ある場合は、`--robot.cameras` を変更してカメラを追加できます。`index_or_path` の形式は、`python -m lerobot.find_cameras opencv` によって出力されるカメラ ID の末尾の数字によって決まることに注意してください。
+カメラが複数ある場合は、`--robot.cameras` を変更してカメラを追加できます。index_or_path の形式に注意してください。これは `python -m lerobot.find_cameras opencv` が出力するカメラ ID の末尾の数字によって決まります。
 
 :::tip
-`fourcc: "MJPG"` 形式の画像は圧縮されています。より高い解像度を試すこともできますし、`YUYV` 形式を試すこともできます。ただし後者では画像の解像度と FPS が低下し、ロボットアームの動作にラグが生じます。現在、`MJPG` 形式では、`1920*1080` の解像度で `30FPS` を維持しながら 3 台のカメラをサポートできます。とはいえ、同じ USB ハブ経由で 2 台のカメラをコンピュータに接続することは依然として推奨されません。
+`fourcc: "MJPG"` 形式の画像は圧縮されています。より高い解像度や `YUYV` 形式も試すことができます。ただし、後者では画像の解像度と FPS が低下し、ロボットアームの動作に遅延が生じます。現在、`MJPG` 形式では、`1920*1080` の解像度で `30FPS` を維持しながら3台のカメラを使用できます。ただし、同じ USB ハブを介して2台のカメラをコンピューターに接続することは推奨されません。
 :::
 
-例えば、サイドカメラを追加したい場合：
+例えば、側面カメラを追加する場合：
 
 <CodeBlock language="bash">
 {`lerobot-teleoperate \\
@@ -1355,11 +1371,11 @@ Intel RealSense カメラを macOS で使用する際に、次のようなエラ
 </CodeBlock>
 
 :::tip
-`fourcc: "MJPG"` 形式の画像は圧縮されています。より高い解像度を試すこともできますし、`YUYV` 形式を試すこともできます。ただし後者では画像の解像度と FPS が低下し、ロボットアームの動作にラグが生じます。現在、`MJPG` 形式では、`1920*1080` の解像度で `30FPS` を維持しながら 3 台のカメラをサポートできます。とはいえ、同じ USB ハブ経由で 2 台のカメラをコンピュータに接続することは依然として推奨されません。
+`fourcc: "MJPG"` 形式の画像は圧縮されています。より高い解像度や `YUYV` 形式も試すことができます。ただし、後者では画像の解像度と FPS が低下し、ロボットアームの動作に遅延が生じます。現在、`MJPG` 形式では、`1920*1080` の解像度で `30FPS` を維持しながら3台のカメラを使用できます。ただし、同じ USB ハブを介して2台のカメラをコンピューターに接続することは推奨されません。
 :::
 
 :::tip
-このようなバグが見つかった場合。
+このような不具合が発生した場合：
 
 <div className="image-frame">
     <img width={800}
@@ -1387,7 +1403,7 @@ rerun のバージョンをダウングレードすることで問題を解決�
 
 **カメラマウントの取り付け**
 
-クリーンなデータ収集のためにカメラ位置を固定します。トップダウン＋手首、トップダウン＋サイドビューなど、自由なマルチアングル調整をサポートします。通常の USB カメラや D435i、D405、Gemini 2 などの深度カメラに対応しています。SO-ARM101 および reBot ロボットアームと互換性があります。データ収集実験ボックスと組み合わせて使用することができ、ダウンロードしたデータセットやモデルをそのまま再利用できます。
+カメラの位置を固定して、品質の高いデータを収集できます。真上からの視点と手首の視点、真上からの視点と側面の視点など、複数の角度を自由に調整できます。通常の USB カメラや、D435i、D405、Gemini 2 などの深度カメラに対応しています。SO-ARM101 および reBot ロボットアームと互換性があります。データ収集実験ボックスと併用でき、ダウンロードしたデータセットやモデルをそのまま再利用できます。
 
 <div class="video-container">
 <iframe
@@ -1413,12 +1429,12 @@ rerun のバージョンをダウングレードすることで問題を解決�
 
 <section id="record-dataset" className="section-card">
   <div className="section-title">
-    <span>Step 6</span>
+    <span>ステップ 6</span>
     <h2>データセットの記録</h2>
-    <p>ローカルデータセットを記録するか Hugging Face Hub にアップロードし、データセットをクリーンかつ一貫した状態に保ちます。</p>
+    <p>データセットをローカルに記録するか、Hugging Face Hub にアップロードし、データセットの品質と一貫性を維持します。</p>
   </div>
 
-  - データセットをローカルに保存したい場合は、そのまま実行できます：
+  - データセットをローカルに保存する場合は、直接実行できます：
 
 <CodeBlock language="bash">
 {`lerobot-record \\
@@ -1438,22 +1454,22 @@ rerun のバージョンをダウングレードすることで問題を解決�
     --dataset.reset_time_s=30`}
 </CodeBlock>
 
-このうち、`repo_id` は任意に変更でき、`push_to_hub=false` です。最終的に、データセットはホームフォルダ内の `~/.cache/huggingface/lerobot` ディレクトリに保存され、前述の `seeedstudio123/test` フォルダが作成されます。
+このうち、`repo_id` は任意に変更でき、`push_to_hub=false` とします。最終的に、データセットはホームフォルダー内の `~/.cache/huggingface/lerobot` ディレクトリに保存され、そこに上記の `seeedstudio123/test` フォルダーが作成されます。
 
-- Hugging Face hub の機能を使ってデータセットをアップロードしたい場合で、まだ行っていない場合は、[Hugging Face settings](https://huggingface.co/settings/tokens) で作成できる書き込み権限付きトークンを使用してログインしていることを確認してください：
+- Hugging Face Hub の機能を使ってデータセットをアップロードする場合、まだログインしていなければ、[Hugging Face の設定](https://huggingface.co/settings/tokens)で生成できる書き込み権限付きトークンを使用してログインしてください：
 
 <CodeBlock language="bash">
 {`huggingface-cli login --token \${HUGGINGFACE_TOKEN} --add-to-git-credential`}
 </CodeBlock>
 
-これらのコマンドを実行するために、Hugging Face リポジトリ名を変数に保存します：
+これらのコマンドを実行するために、Hugging Face のリポジトリ名を変数に格納します：
 
 <CodeBlock language="bash">
 {`HF_USER=$(huggingface-cli whoami | head -n 1)
 echo $HF_USER`}
 </CodeBlock>
 
-5 エピソードを記録し、データセットを Hub にアップロードします：
+5つのエピソードを記録し、データセットを Hub にアップロードします：
 
 <CodeBlock language="bash">
 {`lerobot-record \\
@@ -1473,54 +1489,62 @@ echo $HF_USER`}
     --dataset.reset_time_s=30`}
 </CodeBlock>
 
-このような行がたくさん表示されます：
+次のような行が多数表示されます：
 
 <CodeBlock language="bash">
 {`INFO 2024-08-10 15:02:58 ol_robot.py:219 dt:33.34 (30.0hz) dtRlead: 5.06 (197.5hz) dtWfoll: 0.25 (3963.7hz) dtRfoll: 6.22 (160.7hz) dtRlaptop: 32.57 (30.7hz) dtRphone: 33.84 (29.5hz)`}
 </CodeBlock>
 
-**Record 関数**
+**記録機能**
 
-**record** 関数は、ロボットの動作中にデータを取得および管理するための一連のツールを提供します。
+**記録**機能は、ロボットの動作中にデータを取得・管理するためのツールを提供します。
 
-**1. データ保存**
+**1. データの保存**
 
-- データは `LeRobotDataset` 形式で保存され、記録中にディスクへ保存されます。
-- 既定では、記録後にデータセットはあなたの Hugging Face ページにプッシュされます。
-- アップロードを無効にするには、次を使用します：`--dataset.push_to_hub=False`
+- データは `LeRobotDataset` 形式で、記録中にディスクへ保存されます。
+- デフォルトでは、記録後にデータセットが Hugging Face のページにプッシュされます。
+- アップロードを無効にするには、`--dataset.push_to_hub=False` を使用します。
 
 **2. チェックポイントと再開**
 
 - 記録中にチェックポイントが自動的に作成されます。
-- 中断後に再開するには、次を付けて同じコマンドを再実行します：`--resume=true`
+- 中断後に再開するには、同じコマンドに `--resume=true` を付けて再実行します。
 
-⚠️ 重要な注意：再開する際は、`--dataset.num_episodes` を「データセット全体の目標エピソード数」ではなく、「追加で記録したいエピソード数」に設定してください。
+⚠️ 重要な注意：再開時は、`--dataset.num_episodes` に追加で記録するエピソード数を設定してください（データセットの目標総エピソード数ではありません）。
 
-- 最初から記録をやり直すには、データセットディレクトリを**手動で削除**します。
+- 最初から記録を開始するには、データセットのディレクトリを**手動で削除**してください。
 
 **3. 記録パラメータ**
 
-コマンドライン引数を使ってデータ記録の流れを設定します：
+コマンドライン引数を使用してデータ記録の流れを設定します：
 
-| パラメータ | 説明 | デフォルト |
+<div className="wiki-responsive-table" role="group" aria-label="Parameter, Description, Default" tabIndex={0}>
+
+| パラメータ | 説明 | デフォルト値 |
 |-----------|-------------|---------|
-| --dataset.episode_time_s | 1 エピソードあたりのデータ記録時間（秒） | 60 |
+| --dataset.episode_time_s | データの各エピソードの長さ（秒） | 60 |
 | --dataset.reset_time_s | 各エピソード後の環境リセット時間（秒） | 60 |
 | --dataset.num_episodes | 記録するエピソードの総数 | 50 |
 
+</div>
+
 **4. 記録中のキーボード操作**
 
-キーボードショートカットを使ってデータ記録の流れを制御します：
+キーボードショートカットを使用してデータ記録の流れを制御します：
 
-| キー | 動作 |
+<div className="wiki-responsive-table" role="group" aria-label="Key, Action" tabIndex={0}>
+
+| キー | 操作 |
 |-----|--------|
-| →（右矢印） | 現在のエピソードを早期終了／リセットし、次へ進む。 |
-| ←（左矢印） | 現在のエピソードをキャンセルし、録り直す。 |
-| ESC | セッションを即座に停止し、動画をエンコードしてデータセットをアップロードする。 |
+| →（右矢印） | 現在のエピソードまたはリセットを早期終了し、次に進みます。 |
+| ←（左矢印） | 現在のエピソードをキャンセルし、再記録します。 |
+| ESC | セッションを直ちに停止し、動画をエンコードしてデータセットをアップロードします。 |
+
+</div>
 
 :::tip
 
-キーボードが動作しない場合は、別バージョンの pynput をインストールする必要があるかもしれません。
+キーボードが動作しない場合は、別のバージョンの pynput をインストールする必要がある場合があります。
 
 <CodeBlock language="bash">
 {`pip install pynput==1.6.8`}
@@ -1530,21 +1554,21 @@ echo $HF_USER`}
 
 **データ収集のヒント**
 
-- タスクの提案：さまざまな位置にある物体を把持し、ビンの中に置く。
-- 規模：50 エピソード以上を記録する（位置ごとに 10 エピソード）。
+- タスクの提案：さまざまな位置にある物体をつかみ、容器に入れます。
+- 規模：50 エピソード以上を記録します（各位置につき 10 エピソード）。
 - 一貫性：
-  - カメラを固定したままにする。
-  - 同一の把持動作を維持する。
-  - 操作対象の物体がカメラ映像内に見えるようにする。
-- 段階的な発展：
-  - まずは信頼性の高い把持を実現してから、（新しい位置、手法、カメラ調整などの）バリエーションを追加する。
-  - 失敗を防ぐため、複雑さを急激に増やすことは避ける。
+  - カメラを固定したままにします。
+  - つかむ動作を同じに保ちます。
+  - 操作する物体がカメラ映像に映るようにします。
+- 段階的な進行：
+  - バリエーション（新しい位置、手法、カメラの調整）を加える前に、確実につかめるようにします。
+  - 失敗を防ぐため、急激に複雑さを増やさないようにします。
 
-💡 経験則：カメラ画像だけを見て、あなた自身がそのタスクを実行できる状態であるべきです。
+💡 目安：カメラ映像だけを見て、自分でタスクを実行できるようにしてください。
 
-この重要なトピックをさらに深く知りたい場合は、良いデータセットとは何かについて執筆した[ブログ記事](https://huggingface.co/blog/lerobot-datasets#what-makes-a-good-dataset)を参照してください。
+この重要なトピックをさらに詳しく知りたい場合は、良いデータセットの条件について執筆した[ブログ記事](https://huggingface.co/blog/lerobot-datasets#what-makes-a-good-dataset)をご覧ください。
 
-記録中のキーボードショートカットに関する問題については、このページの最後にある FAQ セクションを参照してください。
+記録中のキーボードショートカットに関する問題については、このページの末尾にある FAQ セクションを参照してください。
 <div className="video-container">
 <iframe
   loading="lazy" width="900" height="600" src="https://www.youtube.com/embed/wc-qh7UFkuQ?si=-eDB73KgUksyJXa-" title="YouTube video player" frameBorder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
@@ -1556,36 +1580,36 @@ echo $HF_USER`}
 
 <section id="visualize-dataset" className="section-card">
   <div className="section-title">
-    <span>Dataset</span>
+    <span>データセット</span>
     <h2>データセットの可視化</h2>
-    <p>学習前に、記録された画像・アクション・エピソードを確認します。</p>
+    <p>学習前に記録された画像、動作、エピソードを確認します。</p>
   </div>
 
 :::tip
-SO100 と SO101 のコードは互換性があります。SO100 のユーザーは、SO101 のパラメータとコードをそのまま利用して動作させることができます。
+SO100 と SO101 のコードには互換性があります。SO100 のユーザーは、SO101 のパラメータとコードをそのまま使用して操作できます。
 :::
 
-もし `--control.push_to_hub=true` を使ってデータセットを Hub にアップロードしている場合は、次で示される repo id をコピー＆ペーストすることで、[オンラインでデータセットを可視化](https://huggingface.co/spaces/lerobot/visualize_dataset)できます：
+`--control.push_to_hub=true` を使用してデータセットをハブにアップロードした場合は、次のコマンドで表示されるリポジトリ ID をコピーして貼り付けることで、[データセットをオンラインで可視化](https://huggingface.co/spaces/lerobot/visualize_dataset)できます：
 
 <CodeBlock language="bash">
 {`echo \${HF_USER}/so101_test`}
 </CodeBlock>
 
-もし `--dataset.push_to_hub=false` でアップロードしていない場合でも、次のようにローカルで可視化できます：
+`--dataset.push_to_hub=false` を使用してアップロードしなかった場合は、次のコマンドでローカルでも可視化できます：
 
 <CodeBlock language="bash">
 {`lerobot-dataset-viz \\
   --repo-id \${HF_USER}/so101_test \\`}
 </CodeBlock>
 
-もし `--dataset.push_to_hub=false` でアップロードしている場合でも、次のようにローカルで可視化できます：
+`--dataset.push_to_hub=false` を使用してアップロードする場合は、次のコマンドでローカルでも可視化できます：
 
 <CodeBlock language="bash">
 {`lerobot-dataset-viz \\
   --repo-id seeed_123/so101_test \\`}
 </CodeBlock>
 
-**ここで、`seeed_123` はデータ収集時に定義したカスタムの `repo_id` 名です。**
+**ここで、`seeed_123` はデータ収集時に定義したカスタム `repo_id` 名です。**
 
 <div className="image-frame">
     <img width={800}
@@ -1594,22 +1618,22 @@ SO100 と SO101 のコードは互換性があります。SO100 のユーザー�
 
 </section>
 
-## データセットのリプレイ
+## データセットの再生
 
 <section id="replay-dataset" className="section-card">
   <div className="section-title">
-    <span>Dataset</span>
-    <h2>データセットのリプレイ</h2>
-    <p>実機アーム上で記録済みエピソードを再生し、アクションの一貫性を確認します。</p>
+    <span>データセット</span>
+    <h2>データセットの再生</h2>
+    <p>記録したエピソードを実機のアームで再生し、動作の一貫性を確認します。</p>
   </div>
 
   :::tip
-SO100 と SO101 のコードは互換性があります。SO100 のユーザーは、SO101 のパラメータとコードをそのまま利用して動作させることができます。
+SO100 と SO101 のコードには互換性があります。SO100 のユーザーは、SO101 のパラメータとコードをそのまま使用して操作できます。
 :::
 
-便利な機能として `replay` 関数があり、これを使うと自分で記録した任意のエピソードや、公開されている任意のデータセットのエピソードを再生できます。この機能により、ロボットの動作の再現性をテストし、同一モデルのロボット間での転移性を評価できます。
+便利な機能として `replay` 関数があります。これを使用すると、自分で記録したエピソードや、任意のデータセットに含まれるエピソードを再生できます。この関数は、ロボットの動作の再現性をテストし、同じモデルのロボット間での転用可能性を評価するのに役立ちます。
 
-以下のコマンド、または API のサンプルを使って、ロボット上で最初のエピソードをリプレイできます：
+以下のコマンドまたは API の例を使用して、最初のエピソードをロボットで再生できます：
 
 <CodeBlock language="bash">
 {`lerobot-replay \\
@@ -1621,9 +1645,9 @@ SO100 と SO101 のコードは互換性があります。SO100 のユーザー�
     --dataset.episode=0 \\`}
 </CodeBlock>
 
-ロボットは、あなたが記録したものと同様の動きを再現するはずです。
+ロボットは、記録した動作と同様の動きを再現するはずです。
 
-このコマンドでは、`dataset.root` がデータセットへの物理パスを指定し、`dataset.repo_id` はデータ収集中に定義したカスタム名です。
+このコマンドでは、`dataset.root` はデータセットへの物理パスを指定し、dataset.`repo_id` はデータ収集時に定義したカスタム名です。
 
 </section>
 
@@ -1631,7 +1655,7 @@ SO100 と SO101 のコードは互換性があります。SO100 のユーザー�
 
 <section id="training" className="section-card">
   <div className="section-title">
-    <span>Step 7</span>
+    <span>ステップ 7</span>
     <h2>学習と評価</h2>
     <p>ACT、SmolVLA、Pi0、Pi0.5、GR00T、PEFT、非同期推論などのポリシーを学習・評価します。</p>
   </div>
@@ -1640,7 +1664,7 @@ SO100 と SO101 のコードは互換性があります。SO100 のユーザー�
 
 <summary>[ACT](https://huggingface.co/docs/lerobot/act) </summary>
 
-[ACT](https://huggingface.co/docs/lerobot/act) を参照してください
+[ACT](https://huggingface.co/docs/lerobot/act) を参照してください。
 
 ロボットを制御するポリシーを学習するには、[lerobot-train](https://github.com/huggingface/lerobot/blob/main/src/lerobot/scripts/train.py) スクリプトを使用します。
 
@@ -1658,7 +1682,7 @@ SO100 と SO101 のコードは互換性があります。SO100 のユーザー�
 </CodeBlock>
 
 
-**ローカルデータセットで学習したい場合は、`repo_id` がデータ収集時に使用したものと一致していることを確認し、`--policy.push_to_hub=False` を追加してください。**
+**ローカルのデータセットで学習する場合は、`repo_id` がデータ収集時に使用したものと一致していることを確認し、`--policy.push_to_hub=False` を追加してください。**
 
 <CodeBlock language="bash">
 {`lerobot-train \\
@@ -1674,7 +1698,7 @@ SO100 と SO101 のコードは互換性があります。SO100 のユーザー�
 
 :::tip
 
-RTX 50 シリーズ GPU を使用している場合は、学習コマンドに --dataset.video_backend=pyav を追加する必要があります。これは、torchvision のプレビュー版で不足している API を回避するためです。完全な学習コマンドは次のようになります：
+RTX 50 シリーズの GPU を使用している場合は、学習コマンドに --dataset.video_backend=pyav を追加する必要があります。これにより、torchvision のプレビュー版で不足している API を回避できます。完全な学習コマンドは次のようになります：
 
 <CodeBlock language="bash">
 {`lerobot-train \\
@@ -1690,21 +1714,27 @@ RTX 50 シリーズ GPU を使用している場合は、学習コマンドに -
 
 :::
 
-それぞれ説明します：
+各項目を説明します：
 
-- **データセット指定**：`--dataset.repo_id=\${HF_USER}/so101_test` パラメータでデータセットを指定します。
-- **学習ステップ数**：`--steps=300000` を使って学習ステップ数を変更します。アルゴリズムのデフォルトは 800000 ステップであり、タスクの難易度や学習中の loss を見ながら調整できます。
-- **ポリシータイプ**：`policy.type=act` でポリシーを指定します。同様に、[`act`, `diffusion`, `pi0`, `pi0fast`, `pi0fast`, `sac`, `smolvla`] などのポリシーを切り替えることができ、その場合は `configuration_act.py` から設定が読み込まれます。重要な点として、このポリシーは、データセット内にすでに保存されている情報に基づき、ロボット（例：`laptop` や `phone`）のモータ状態・モータアクション・カメラ数に自動的に適応します。
-- **デバイス選択**：Nvidia GPU 上で学習しているため `policy.device=cuda` を指定していますが、Apple Silicon で学習する場合は `policy.device=mps` を使用できます。
-- **可視化ツール**：学習チャートを [Weights and Biases](https://docs.wandb.ai/quickstart) で可視化するために `wandb.enable=true` を指定します。これは任意ですが、使用する場合は `wandb login` を実行してログインしていることを確認してください。
+<div className="wiki-responsive-table" role="group" aria-label="Item, Description" tabIndex={0}>
+
+| 項目 | 説明 |
+| --- | --- |
+| データセットの指定 | パラメータ `--dataset.repo_id=\${HF_USER}/so101_test` でデータセットを指定します。 |
+| 学習ステップ数 | `--steps=300000` を使用して学習ステップ数を変更します。アルゴリズムのデフォルトは 800000 ステップで、タスクの難易度や学習中の損失を確認しながら調整できます。 |
+| ポリシーの種類 | `policy.type=act` でポリシーを指定します。同様に、[`act`, `diffusion`, `pi0`, `pi0fast`, `pi0fast`, `sac`, `smolvla`] などのポリシーを切り替えることができ、`configuration_act.py` から設定が読み込まれます。重要な点として、この情報はすでにデータセットに保存されているため、このポリシーはロボット（例：`laptop` と `phone`）のモーターの状態、モーターの動作、カメラの数に自動的に適応します。 |
+| デバイスの選択 | Nvidia GPU で学習するため `policy.device=cuda` を指定していますが、Apple Silicon での学習には `policy.device=mps` を使用できます。 |
+| 可視化ツール | [Weights and Biases](https://docs.wandb.ai/quickstart) を使用して学習グラフを可視化するために `wandb.enable=true` を指定します。これは任意ですが、使用する場合は `wandb login` を実行してログインしていることを確認してください。 |
+
+</div>
 
 **評価**
 
 :::tip
-SO100 と SO101 のコードは互換性があります。SO100 のユーザーは、SO101 のパラメータとコードをそのまま利用して動作させることができます。
+SO100 と SO101 のコードには互換性があります。SO100 のユーザーは、SO101 のパラメータとコードをそのまま使用して操作できます。
 :::
 
-`lerobot/record.py` の [`record` 関数](https://github.com/huggingface/lerobot/blob/main/lerobot/record.py)を、ポリシーのチェックポイントを入力として指定して使用できます。例えば、次のコマンドを実行して 10 エピソード分の評価を記録します：
+[`lerobot/record.py`](https://github.com/huggingface/lerobot/blob/main/lerobot/record.py) の `record` 関数に、ポリシーのチェックポイントを入力として渡すことができます。例えば、次のコマンドを実行すると、評価用のエピソードを10件記録できます：
 
 <CodeBlock language="bash">
 {`lerobot-record \\
@@ -1718,7 +1748,7 @@ SO100 と SO101 のコードは互換性があります。SO100 のユーザー�
   --policy.path=\${HF_USER}/my_policy`}
 </CodeBlock>
 
-例えば次のようになります：
+例：
 
 <CodeBlock language="bash">
 {`lerobot-record \\
@@ -1732,13 +1762,13 @@ SO100 と SO101 のコードは互換性があります。SO100 のユーザー�
   --policy.path=outputs/train/act_so101_test/checkpoints/last/pretrained_model`}
 </CodeBlock>
 
-1. `--policy.path` パラメータは、ポリシー学習結果の重みファイルへのパスを示します（例：`outputs/train/act_so101_test/checkpoints/last/pretrained_model`）。モデル学習結果の重みファイルを Hub にアップロードした場合は、モデルリポジトリ（例：`\${HF_USER}/act_so100_test`）を使用することもできます。
+1. `--policy.path` パラメータは、ポリシーの学習結果の重みファイルへのパスを示します（例：`outputs/train/act_so101_test/checkpoints/last/pretrained_model`）。モデルの学習結果の重みファイルを Hub にアップロードした場合は、モデルリポジトリ（例：`\${HF_USER}/act_so100_test`）も使用できます。
 
-2. データセット名 `dataset.repo_id` は `eval_` で始まります。この操作により、評価中の動画とデータが別々に記録され、`seeed/eval_test123` のような `eval_` で始まるフォルダに保存されます。
+2. データセット名 `dataset.repo_id` は `eval_` で始まります。この操作では、評価中の動画とデータが別途記録され、`seeed/eval_test123` のような `eval_` で始まるフォルダに保存されます。
 
-3. 評価段階で `File exists: 'home/xxxx/.cache/huggingface/lerobot/xxxxx/seeed/eval_xxxx'` に遭遇した場合は、まず `eval_` で始まるフォルダを削除してから、再度プログラムを実行してください。
+3. 評価中に `File exists: 'home/xxxx/.cache/huggingface/lerobot/xxxxx/seeed/eval_xxxx'` が表示された場合は、まず `eval_` で始まるフォルダを削除してから、プログラムを再実行してください。
 
-4. `mean is infinity. You should either initialize with stats as an argument or use a pretrained model` が表示された場合は、`--robot.cameras` パラメータ内の front や side といったキーワードが、データセット収集時に使用したものと厳密に一致している必要があることに注意してください。
+4. `mean is infinity. You should either initialize with stats as an argument or use a pretrained model` が表示された場合は、`--robot.cameras` パラメータ内の前面や側面などのキーワードが、データセットの収集時に使用したものと完全に一致している必要があることに注意してください。
 
 <div className="video-container">
 <iframe
@@ -1750,11 +1780,11 @@ SO100 と SO101 のコードは互換性があります。SO100 のユーザー�
 <details className="rebot-demo-details">
 <summary> SmolVLA </summary>
 
-[SmolVLA](https://huggingface.co/docs/lerobot/smolvla) は、Hugging Face が提供するロボティクス向け軽量ファウンデーションモデルです。LeRobot データセット上で簡単にファインチューニングできるよう設計されており、開発を加速するのに役立ちます。
+[SmolVLA](https://huggingface.co/docs/lerobot/smolvla) は、Hugging Face のロボット工学向け軽量基盤モデルです。LeRobot データセットで簡単にファインチューニングできるように設計されており、開発の加速に役立ちます！
 
-**環境をセットアップする**
+**環境のセットアップ**
 
-次を実行して SmolVLA の依存関係をインストールします：
+次のコマンドを実行して、SmolVLA の依存関係をインストールします：
 
 <CodeBlock language="bash">
 {`pip install -e ".[smolvla]"`}
@@ -1762,11 +1792,11 @@ SO100 と SO101 のコードは互換性があります。SO100 のユーザー�
 
 **自分のデータで SmolVLA をファインチューニングする**
 
-[smolvla_base](https://hf.co/lerobot/smolvla_base)（事前学習済み 4.5 億パラメータモデル）を使用し、自分のデータでファインチューニングします。モデルを 20k ステップ学習するには、単一の A100 GPU でおおよそ 4 時間かかります。ステップ数は、性能とユースケースに応じて調整してください。
+事前学習済みの4億5000万パラメータモデル [smolvla_base](https://hf.co/lerobot/smolvla_base) を使用し、自分のデータでファインチューニングします。モデルを2万ステップ学習するには、A100 GPU 1基でおよそ4時間かかります。性能とユースケースに応じてステップ数を調整してください。
 
-GPU デバイスがない場合は、[Google Colab](https://colab.research.google.com/github/huggingface/notebooks/blob/main/lerobot/training-smolvla.ipynb) 上のノートブックを使って学習できます。
+GPU デバイスがない場合は、[Google Colab](https://colab.research.google.com/github/huggingface/notebooks/blob/main/lerobot/training-smolvla.ipynb) のノートブックを使用して学習できます。
 
-`--dataset.repo_id` を使って、トレーニングスクリプトにデータセットを渡します。インストールをテストしたい場合は、[SmolVLA Paper](https://huggingface.co/papers/2506.01844) 用に収集したデータセットの 1 つを使う、次のコマンドを実行してください。
+`--dataset.repo_id` を使用して、データセットを学習スクリプトに渡します。インストールをテストする場合は、[SmolVLA 論文](https://huggingface.co/papers/2506.01844)のために収集したデータセットの1つを使用する、次のコマンドを実行してください。
 
 <CodeBlock language="bash">
 {`lerobot-train \\
@@ -1781,18 +1811,18 @@ GPU デバイスがない場合は、[Google Colab](https://colab.research.googl
 </CodeBlock>
 
 :::tip
-GPU に余裕があり、ロード時間が短いままであれば、小さいバッチサイズから始めて徐々に増やしていくことができます。
+小さなバッチサイズから始め、GPU が許す範囲で、読み込み時間が短いまま維持される限り、段階的に増やすことができます。
 :::
 
-ファインチューニングは一種のアートです。ファインチューニング用オプションの完全な一覧を確認するには、次を実行してください。
+ファインチューニングは一筋縄ではいきません。ファインチューニングのオプションの全体像を確認するには、次を実行します。
 
 <CodeBlock language="bash">
 {`lerobot-train --help`}
 </CodeBlock>
 
-**ファインチューニング済みモデルを評価し、リアルタイムで動かす**
+**ファインチューニング済みモデルを評価し、リアルタイムで実行する**
 
-エピソードを記録する場合と同様に、HuggingFace Hub にログインしておくことを推奨します。対応する手順は次を参照してください：[データセットを記録する](https://huggingface.co/docs/lerobot/il_robots)。ログイン後は、次のようにして自分のセットアップで推論を実行できます：
+エピソードを記録する場合と同様に、HuggingFace Hub にログインしておくことをお勧めします。対応する手順は、[データセットの記録](https://huggingface.co/docs/lerobot/il_robots)を参照してください。ログイン後、次の操作でお使いの環境で推論を実行できます：
 
 <CodeBlock language="bash">
 {`lerobot-rollout \\
@@ -1807,29 +1837,29 @@ GPU に余裕があり、ロード時間が短いままであれば、小さい�
 </CodeBlock>
 
 
-評価セットアップに応じて、評価スイート用に記録する時間（duration）やエピソード数を設定できます。
+評価環境に応じて、評価スイートで記録する時間とエピソード数を設定できます。
 
 </details>
 
 <details className="rebot-demo-details">
 <summary> LIBERO </summary>
 
-[LIBERO](https://huggingface.co/docs/lerobot/libero) は、生涯にわたるロボット学習を研究するために設計されたベンチマークです。ロボットは工場で一度だけ事前学習されるのではなく、時間の経過とともに人間のユーザーと一緒に学習と適応を続ける必要がある、という考えに基づいています。この継続的な適応は、意思決定における生涯学習（LLDM）と呼ばれ、真にパーソナライズされたヘルパーロボットを構築するための重要なステップです。
+[LIBERO](https://huggingface.co/docs/lerobot/libero) は、ロボットの生涯学習を研究するために設計されたベンチマークです。ロボットは工場で一度だけ事前学習されるのではなく、人間のユーザーとともに継続的に学習し、適応していく必要があるという考えに基づいています。この継続的な適応は、意思決定における生涯学習（LLDM）と呼ばれ、真にパーソナライズされた支援者となるロボットを構築するための重要なステップです。
 
 - 📄 [LIBERO 論文](https://arxiv.org/abs/2306.03310)
-- 💻 [オリジナルの LIBERO リポジトリ](https://github.com/Lifelong-Robot-Learning/LIBERO)
+- 💻 [LIBERO の元のリポジトリ](https://github.com/Lifelong-Robot-Learning/LIBERO)
 
-**LIBERO を用いた評価**
+**LIBERO による評価**
 
-**LeRobot** では、LIBERO をフレームワークに移植し、主に軽量 Vision-Language-Action モデルである [SmolVLA](https://huggingface.co/docs/lerobot/en/smolvla) の**評価**に使用しました。
+**LeRobot** では、LIBERO をフレームワークに移植し、主に軽量な視覚・言語・行動モデルである [SmolVLA](https://huggingface.co/docs/lerobot/en/smolvla) の**評価**に使用しました。
 
-LIBERO は現在、**マルチ評価対応シミュレーション**の一部となっており、フラグを 1 つ指定するだけで、ポリシーを **単一のタスクスイート** または **複数スイート横断** でベンチマークできます。
+LIBERO は現在、**複数評価に対応したシミュレーション**の一部となっており、フラグを指定するだけで、**単一のタスクスイート**または**複数のスイートを同時に**使用してポリシーをベンチマークできます。
 
-LIBERO をインストールするには、LeRobot 公式手順に従った後、次を実行するだけです：`pip install -e ".[libero]"`
+LIBERO をインストールするには、LeRobot の公式手順に従った後、次を実行します：`pip install -e ".[libero]"`
 
-***単一スイート評価***
+***単一スイートでの評価***
 
-1 つの LIBERO スイート上でポリシーを評価します：
+1つの LIBERO スイートでポリシーを評価します：
 
 <CodeBlock language="bash">
 {`lerobot-eval \\
@@ -1840,13 +1870,19 @@ LIBERO をインストールするには、LeRobot 公式手順に従った後�
   --eval.n_episodes=3`}
 </CodeBlock>
 
-- `--env.task` はスイート（`libero_object`、`libero_spatial` など）を選択します。
-- `--eval.batch_size` は並列実行する環境数を制御します。
-- `--eval.n_episodes` は実行するエピソードの総数を設定します。
+<div className="wiki-responsive-table" role="group" aria-label="Option or field, Description" tabIndex={0}>
 
-***マルチスイート評価***
+| オプションまたはフィールド | 説明 |
+| --- | --- |
+| `--env.task` | スイート（`libero_object`、`libero_spatial` など）を選択します。 |
+| `--eval.batch_size` | 並列実行する環境の数を制御します。 |
+| `--eval.n_episodes` | 実行するエピソードの総数を設定します。 |
 
-複数のスイートにまたがってポリシーを一度にベンチマークします：
+</div>
+
+***複数スイートでの評価***
+
+複数のスイートでポリシーを同時にベンチマークします：
 
 <CodeBlock language="bash">
 {`lerobot-eval \\
@@ -1857,9 +1893,9 @@ LIBERO をインストールするには、LeRobot 公式手順に従った後�
   --eval.n_episodes=2`}
 </CodeBlock>
 
-- マルチスイート評価には、カンマ区切りのリストを `--env.task` に渡します。
+- 複数スイートで評価するには、`--env.task` にカンマ区切りのリストを渡します。
 
-**トレーニングコマンド例**
+**学習コマンドの例**
 
 <CodeBlock language="bash">
 {`lerobot-train \\
@@ -1880,7 +1916,7 @@ LIBERO をインストールするには、LeRobot 公式手順に従った後�
 
 **レンダリングに関する注意**
 
-LeRobot はシミュレーションに MuJoCo を使用します。学習または評価を行う前に、レンダリングバックエンドを設定する必要があります：
+LeRobot はシミュレーションに MuJoCo を使用します。学習または評価の前に、レンダリングバックエンドを設定する必要があります：
 
 - `export MUJOCO_GL=egl` → ヘッドレスサーバー向け（例：HPC、クラウド）
 
@@ -1889,7 +1925,7 @@ LeRobot はシミュレーションに MuJoCo を使用します。学習また�
 <details className="rebot-demo-details">
 <summary>[Pi0](https://huggingface.co/docs/lerobot/pi0) </summary>
 
-[Pi0](https://huggingface.co/docs/lerobot/pi0) を参照してください
+[Pi0](https://huggingface.co/docs/lerobot/pi0) を参照してください。
 
 <CodeBlock language="bash">
 {`pip install -e ".[pi]"`}
@@ -1934,7 +1970,7 @@ LeRobot はシミュレーションに MuJoCo を使用します。学習また�
 <details className="rebot-demo-details">
 <summary>[Pi0.5](https://huggingface.co/docs/lerobot/pi05) </summary>
 
-[Pi0.5](https://huggingface.co/docs/lerobot/pi05) を参照してください
+[Pi0.5](https://huggingface.co/docs/lerobot/pi05) を参照してください。
 
 <CodeBlock language="bash">
 {`pip install -e ".[pi]"`}
@@ -1980,20 +2016,20 @@ LeRobot はシミュレーションに MuJoCo を使用します。学習また�
 <details className="rebot-demo-details">
 <summary>[GR00T N1.5](https://huggingface.co/docs/lerobot/groot) </summary>
 
-公式ドキュメントを参照してください: [GR00T N1.5](https://huggingface.co/docs/lerobot/groot)。
+公式ドキュメントを参照してください：[GR00T N1.5](https://huggingface.co/docs/lerobot/groot)。
 
-GR00T N1.5 は、より汎用的なロボット推論とスキル学習のための NVIDIA 製オープン基盤モデルです。これは**クロスエンボディメント**モデルであり、**言語**や**画像**などのマルチモーダル入力を受け取り、異なる環境にまたがってマニピュレーションタスクを実行できます。
+GR00T N1.5 は、より汎用的なロボットの推論とスキル学習のための NVIDIA のオープンな基盤モデルです。**異なるロボット形態に対応する**モデルであり、**言語**や**画像**などのマルチモーダル入力を受け取り、さまざまな環境で操作タスクを実行できます。
 
-LeRobot では、重要なのはポリシータイプを `--policy.type=groot` に設定することです。GR00T N1.5 は環境要件が高く（FlashAttention に依存し、CUDA GPU が必要）、まず ACT / Pi0 をエンドツーエンドで動作させてから GR00T を試すことを推奨します。
+LeRobot では、ポリシーの種類を `--policy.type=groot` に設定することが重要です。GR00T N1.5 は環境要件が高いことに注意してください（FlashAttention に依存し、CUDA 対応 GPU が必要です）。まず ACT / Pi0 を一連の流れで動作させてから、GR00T を試すことをお勧めします。
 
 **インストール（重要）**
 
-現在の公式ドキュメントによると、GR00T N1.5 には `flash-attn` が必要であり、CUDA 対応ハードウェアでのみ使用できます。
+現在の公式ドキュメントによると、GR00T N1.5 には `flash-attn` が必要で、CUDA 対応ハードウェアでのみ使用できます。
 
-推奨される手順順序:
+推奨される手順：
 
-1. まずベース環境（Python、CUDA、ドライバなど）を準備します。この時点では `lerobot` をインストールしないでください。
-2. 使用している CUDA バージョンに対応した PyTorch をインストールします（CUDA バージョンによっては異なる `--index-url` が必要になる場合があります。PyTorch のインストールページに従ってください）。
+1. まず基本環境（Python、CUDA、ドライバーなど）を準備します。この時点では `lerobot` をインストール**しないでください**。
+2. 使用する CUDA のバージョンに対応した PyTorch をインストールします（CUDA のバージョンによって異なる `--index-url` が必要になる場合があります。PyTorch のインストールページに従ってください）。
 
 <CodeBlock language="bash">
 {`pip install "torch>=2.2.1,<2.8.0" "torchvision>=0.21.0,<0.23.0"`}
@@ -2001,15 +2037,15 @@ LeRobot では、重要なのはポリシータイプを `--policy.type=groot` �
 
 :::tip
 
-RTX 50 シリーズ GPU を使用している場合、次の要件を満たす必要があります: Python=3.10、CUDA=12.8、Torch=2.7.1
+RTX 50 シリーズ GPU を使用する場合は、次の要件を満たす必要があります：Python=3.10、CUDA=12.8、Torch=2.7.1
 
-ダウンロードコマンドは次のとおりです:
+ダウンロードコマンドは次のとおりです：
 <CodeBlock language="bash">
 {`pip install torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cu128`}
 </CodeBlock>
 :::
 
-3. `flash-attn` のビルド依存関係をインストールし、その後 `flash-attn` 本体をインストールします。
+3. `flash-attn` のビルド依存関係をインストールしてから、`flash-attn` 本体をインストールします。
 
 <CodeBlock language="bash">
 {`pip install ninja "packaging>=24.2,<26.0"
@@ -2019,27 +2055,27 @@ python -c "import flash_attn; print(f'Flash Attention {flash_attn.__version__} i
 
 :::tip
 
-RTX 50 シリーズ GPU を使用している場合、次の要件を満たす必要があります: flash_attn=2.8.0
+RTX 50 シリーズ GPU を使用する場合は、次の要件を満たす必要があります：flash_attn=2.8.0
 
-ダウンロードコマンドは次のとおりです:
+ダウンロードコマンドは次のとおりです：
 <CodeBlock language="bash">
 {`pip install flash_attn==2.8.0.post2 torch==2.7.1 --no-build-isolation`}
 </CodeBlock>
 :::
 
-4. `groot` のオプション依存関係付きで LeRobot をインストールします（`lerobot[groot]`）。
+4. `groot` のオプション依存関係（`lerobot[groot]`）を含めて LeRobot をインストールします。
 
 <CodeBlock language="bash">
 {`pip install "lerobot[groot]"`}
 </CodeBlock>
 
 :::tip
-もし `flash-attn` のインストールに失敗する場合、多くは (1) PyTorch/CUDA の不整合、(2) ビルド依存関係の不足、(3) 環境が新しすぎる／古すぎる、のいずれかが原因です。まず公式の GR00T ドキュメントと PyTorch のインストール手順を突き合わせて確認してください。
+`flash-attn` のインストールに失敗する場合、通常は（1）PyTorch と CUDA の不一致、（2）ビルド依存関係の不足、または（3）環境が新しすぎるか古すぎることが原因です。まず GR00T の公式ドキュメントと PyTorch のインストール手順を照らし合わせて確認してください。
 :::
 
 **学習（ファインチューニング）**
 
-公式ドキュメントには `accelerate launch --multi_gpu ...` を用いたマルチ GPU の例が掲載されています。単一 GPU しか持っていない場合でも、まず単一プロセスの実行を動作させることから始めることができます（正確なサポート内容や引数は公式ドキュメントに依存します）。
+公式ドキュメントには、`accelerate launch --multi_gpu ...` を使用したマルチ GPU の例が掲載されています。GPU が 1 つしかない場合でも、まず単一プロセスでの実行を試すことができます（正確な対応状況や引数は公式ドキュメントを参照してください）。
 
 <CodeBlock language="bash">
 {`accelerate launch \\
@@ -2062,9 +2098,9 @@ RTX 50 シリーズ GPU を使用している場合、次の要件を満たす�
   --job_name=$JOB_NAME`}
 </CodeBlock>
 
-**ロボット上での検証（評価）**
+**実機での検証（評価）**
 
-学習後は、他のポリシーと同様に `lerobot-record` を使って評価とリプレイの記録を行うことができます。公式ドキュメントには両腕ロボットの例が含まれていますが、SO101 の単腕ユーザーは `left_arm_port/right_arm_port` 形式の引数は不要です。
+学習後は、他のポリシーと同様に `lerobot-record` を使用して評価とリプレイの記録ができます。公式ドキュメントには両腕の例が掲載されていますが、SO101 の単腕ユーザーは `left_arm_port/right_arm_port` のような引数を指定する必要はありません。
 
 <CodeBlock language="bash">
 {`lerobot-record \\
@@ -2082,18 +2118,18 @@ RTX 50 シリーズ GPU を使用している場合、次の要件を満たす�
   --dataset.reset_time_s=10`}
 </CodeBlock>
 
-ライセンス: Apache 2.0（元の GR00T リポジトリと同じ）。
+ライセンス：Apache 2.0（元の GR00T リポジトリと同じ）。
 
 </details>
 
 <details className="rebot-demo-details">
-<summary>（オプション）パラメータ効率の良いファインチューニング（PEFT）</summary>
+<summary>（オプション）パラメーター効率の高いファインチューニング（PEFT）</summary>
 
-PEFT（Parameter-Efficient Fine-Tuning）は、大規模な事前学習済みモデルが新しいタスクに適応する際に、**すべてのパラメータを更新せずに**済むようにする手法とツールの総称です。事前学習済みの LeRobot ポリシー（例: SmolVLA、Pi0）では、多くの場合、小さな「アダプタ」パラメータ群（例: LoRA）のみを学習することで、VRAM 使用量と学習コストを削減しつつ、フルファインチューニングに近い性能を達成できます。
+PEFT（パラメーター効率の高いファインチューニング）は、大規模な事前学習済みモデルを**すべてのパラメーターを更新せずに**新しいタスクへ適応させるための手法やツールの総称です。事前学習済みの LeRobot ポリシー（SmolVLA、Pi0 など）では、少数の「アダプター」パラメーター（LoRA など）だけを学習することで、VRAM の使用量と学習コストを削減しながら、フルファインチューニングに近い性能を得られる場合があります。
 
 **インストール**
 
-LeRobot を `peft` のオプション依存関係付きでインストールした後、学習時に PEFT 関連の引数を使用できます。
+オプションの `peft` 依存関係を含めて LeRobot をインストールすると、学習時に PEFT 関連の引数を使用できます。
 
 <CodeBlock language="bash">
 {`pip install -e ".[peft]"`}
@@ -2103,11 +2139,11 @@ LeRobot を `peft` のオプション依存関係付きでインストールし�
 {`pip install "lerobot[peft]"`}
 </CodeBlock>
 
-より詳しい概念と手法については、[🤗 PEFT ドキュメント](https://huggingface.co/docs/peft/index)を参照してください。
+その他の概念と手法：[🤗 PEFT ドキュメント](https://huggingface.co/docs/peft/index)。
 
-**例: LoRA を用いた SmolVLA のファインチューニング（LIBERO `libero_spatial` サブタスク）**
+**例：LoRA を使用した SmolVLA のファインチューニング（LIBERO の `libero_spatial` サブタスク）**
 
-この例では、`HuggingFaceVLA/libero` データセット上で LoRA を用いて `lerobot/smolvla_base` をファインチューニングします。引数名は LeRobot のバージョンに依存するため、`lerobot-train --help` も併せて確認することを推奨します。
+この例では、`HuggingFaceVLA/libero` データセットで LoRA を使用して `lerobot/smolvla_base` をファインチューニングします。引数名は LeRobot のバージョンによって異なるため、`lerobot-train --help` も確認することをお勧めします。
 
 <CodeBlock language="bash">
 {`lerobot-train \\
@@ -2126,49 +2162,55 @@ LeRobot を `peft` のオプション依存関係付きでインストールし�
   --peft.r=64`}
 </CodeBlock>
 
-**主要な PEFT 引数**
+**主な PEFT 引数**
 
-- `--peft.method_type`: 使用する PEFT 手法を選択します。LoRA（Low-Rank Adapter）は最も一般的な選択肢の一つです。
-- `--peft.r`: LoRA のランク。ランクを高くすると通常は表現能力が増しますが、パラメータ数と VRAM 使用量も増加します。
+<div className="wiki-responsive-table" role="group" aria-label="Option or field, Description" tabIndex={0}>
 
-**LoRA を挿入するレイヤー／モジュールの選択（オプション）**
+| オプションまたはフィールド | 説明 |
+| --- | --- |
+| `--peft.method_type` | PEFT の手法を選択します。LoRA（低ランクアダプター）は最も一般的な選択肢の一つです。 |
+| `--peft.r` | LoRA のランクです。ランクを高くすると通常は容量が増えますが、パラメーター数と VRAM 使用量も増加します。 |
 
-デフォルトでは、PEFT は通常、最も重要な射影レイヤー（例: attention の `q_proj`、`v_proj`）に LoRA を挿入し、状態／アクションの射影も対象に含める場合があります。カスタマイズしたい場合は、`--peft.target_modules` を使用します。
+</div>
 
-一般的なパターン:
+**LoRA を適用する層やモジュールの選択（オプション）**
 
-1) モジュール名のサフィックスのリストを指定する（例）:
+デフォルトでは、PEFT は通常、最も重要な射影層（アテンションの `q_proj`、`v_proj` など）に LoRA を適用し、状態やアクションの射影も対象にする場合があります。カスタマイズするには `--peft.target_modules` を使用します。
+
+一般的なパターン：
+
+1) モジュール名の接尾辞のリストを指定します（例）：
 
 <CodeBlock language="bash">
 {`--peft.target_modules="['q_proj', 'v_proj']"`}
 </CodeBlock>
 
-2) 正規表現を指定する（例。モデル内の実際のモジュール名に合わせて調整してください）:
+2) 正規表現を指定します（例。モデル内の実際のモジュール名に合わせて調整してください）：
 
 <CodeBlock language="bash">
 {`--peft.target_modules='(model\\\\.vlm_with_expert\\\\.lm_expert\\\\..*\\\\.(down|gate|up)_proj|.*\\\\.(state_proj|action_in_proj|action_out_proj|action_time_mlp_in|action_time_mlp_out))'`}
 </CodeBlock>
 
-**一部のモジュールをフル学習する（オプション）**
+**一部のモジュールを完全に学習する（オプション）**
 
-一部のモジュールを（LoRA の挿入だけでなく）完全に学習させたい場合は、`--peft.full_training_modules` を使用します。例えば、`state_proj` のみをフル学習するには次のようにします:
+一部のモジュールを（LoRA を適用するだけでなく）完全に学習させたい場合は、`--peft.full_training_modules` を使用します。例えば、`state_proj` のみを完全に学習させるには、次のようにします：
 
 <CodeBlock language="bash">
 {`--peft.full_training_modules="['state_proj']"`}
 </CodeBlock>
 
-**学習率の目安（経験則）**
+**学習率の推奨値（目安）**
 
-LoRA の学習率は、フルファインチューニングよりもおおよそ 10 倍高く設定されることが多いです。例えば、フルファインチューニングで一般的に `1e-4` を用いる場合、LoRA では `1e-3` から始めることができます。学習率スケジューラを使用する場合、最終的な学習率は目安として `1e-4` 前後になることが多いです。
+LoRA の学習率は、フルファインチューニングの約 10 倍に設定されることがよくあります。例えば、フルファインチューニングで一般的に `1e-4` を使用する場合、LoRA では `1e-3` から始められます。学習率スケジューラーを使用する場合、最終的な学習率は目安として `1e-4` 程度になることがよくあります。
 
 </details>
 
 <details className="rebot-demo-details">
-<summary>（オプション）Accelerate を用いたマルチ GPU 学習</summary>
+<summary>（オプション）Accelerate を使用したマルチ GPU 学習</summary>
 
 **学習手順**
 
-方法 1: CLI フラグを使用する。
+方法 1：CLI フラグを使用します。
 
 1. `lerobot` 環境に `accelerate` をインストールします。
 
@@ -2176,7 +2218,7 @@ LoRA の学習率は、フルファインチューニングよりもおおよそ
 {`pip install accelerate`}
 </CodeBlock>
 
-2. `accelerate launch` と `--multi_gpu` および `--num_processes` フラグを使ってマルチ GPU 学習を起動します。
+2. `accelerate launch` と `--multi_gpu` および `--num_processes` フラグを使用して、マルチ GPU 学習を開始します。
 
 <CodeBlock language="bash">
 {`accelerate launch \\
@@ -2200,36 +2242,40 @@ $(which lerobot-train) \\
 --wandb.enable=true`}
 </CodeBlock>
 
-主要な `accelerate` フラグ:
+主な `accelerate` フラグ：
 
-- `--multi_gpu`: マルチ GPU 学習を有効にします。
-- `--num_processes`: 使用する GPU の数（通常はマシン上で利用可能な GPU の数と同じにします）。
-- `--mixed_precision=fp16`: fp16 の混合精度を使用します（ハードウェアが対応している場合は bf16 も使用できます）。
+- `--multi_gpu`：マルチ GPU トレーニングを有効にします。
+- `--num_processes`：使用する GPU の数（通常はマシンで利用可能な GPU の数と同じ）。
+- `--mixed_precision=fp16`：fp16 混合精度を使用します（ハードウェアが対応していれば、bf16 も使用できます）。
 
-注意: **bf16 にはハードウェアのサポートが必要**であり、すべての GPU で利用できるわけではありません。
+注意：**bf16 にはハードウェアの対応が必要**であり、すべての GPU で利用できるわけではありません。
 
-| 精度 | ハードウェアサポート |
+<div className="wiki-responsive-table" role="group" aria-label="Precision, Hardware support" tabIndex={0}>
+
+| 精度 | ハードウェアの対応 |
 |--|--|
-| fp16 | ほぼすべての NVIDIA GPU でサポート |
-| bf16 | 一部の新しい GPU（Ampere 以降）のみサポート |
+| fp16 | ほぼすべての NVIDIA GPU で対応 |
+| bf16 | 一部の新しい GPU（Ampere 以降）でのみ対応 |
 
-GPU が bf16 をサポートしていない場合は、Accelerate の設定で fp16 を選択するか、明示的に fp16 を指定してください。
+</div>
 
-方法 2: `accelerate` の設定ファイルを使用する（オプション）。
+GPU が bf16 に対応していない場合は、Accelerate の設定で fp16 を選択するか、fp16 を明示的に指定してください。
 
-複数 GPU で頻繁に学習を行う場合、設定を保存して同じフラグを毎回入力しなくて済むようにできます。
+方法 2：`accelerate` の設定ファイルを使用する（任意）。
 
-`accelerate config` は、ハードウェア構成（GPU の数、混合精度など）を設定ファイルに保存し、その後 `accelerate launch` を実行する際にこれらのオプションを再入力しなくて済むようにします。これは LeRobot の学習ロジック自体を変更するものではなく、CLI 入力の繰り返しを減らすだけです。
+複数の GPU で頻繁にトレーニングする場合は、設定を保存することで、同じフラグを繰り返し入力せずに済みます。
 
-マルチ GPU をたまにしか使わない場合（または今回が初めての場合）は、ここはスキップしてもまったく問題ありません。
+`accelerate config` はハードウェア構成（GPU の数、混合精度など）を設定ファイルに保存するため、後で `accelerate launch` を実行する際にこれらのオプションを再入力する必要がありません。LeRobot のトレーニングロジックは変更されず、CLI での繰り返し入力が減るだけです。
 
-対話的な設定では、一般的な「1 台のマシン + 複数 GPU」のシナリオにおいて、典型的な選択肢は次のとおりです：
+マルチ GPU をたまにしか使用しない場合や、初めて使用する場合は、この手順を省略してもまったく問題ありません。
+
+対話形式の設定では、一般的な「単一マシン + 複数 GPU」の場合、通常は次のように選択します：
 
 - 計算環境：このマシン
-- マシン数：1
-- プロセス数：使用したい GPU の数
-- 使用する GPU ID：Enter を押す（すべての GPU を使用）
-- 混合精度：fp16 を推奨。GPU が対応していることを理解している場合のみ bf16 を選択
+- マシンの数：1
+- プロセスの数：使用する GPU の数
+- 使用する GPU の ID：Enter キーを押す（すべての GPU を使用）
+- 混合精度：fp16 を推奨。GPU が対応していると分かっている場合のみ bf16 を選択
 
 <CodeBlock language="bash">
 {`accelerate config`}
@@ -2251,13 +2297,13 @@ GPU が bf16 をサポートしていない場合は、Accelerate の設定で f
 --wandb.enable=true`}
 </CodeBlock>
 
-**マルチ GPU がハイパーパラメータに与える影響（とその調整方法）**
+**マルチ GPU がハイパーパラメータに与える影響と調整方法**
 
-LeRobot は、トレーニング動作が暗黙のうちに変わってしまうことを避けるため、GPU の数に応じて学習率やトレーニングステップ数を自動調整しません。これは、他のいくつかの分散トレーニングフレームワークとは異なります。
+LeRobot は、トレーニングの動作が意図せず変わることを避けるため、GPU の数に基づいて学習率やトレーニングステップ数を自動調整しません。これは、他の一部分散トレーニングフレームワークとは異なります。
 
-マルチ GPU 用にハイパーパラメータを調整したい場合、一般的なアプローチは次のとおりです：
+マルチ GPU 向けにハイパーパラメータを調整する場合、一般的な方法は次のとおりです：
 
-- **ステップ数**：有効バッチサイズは（batch_size × num_gpus）だけ増加するため、見えるサンプル総数を同程度に保つには、ステップ数をおおよそ `1 / num_gpus` に比例するように減らすことができます。
+- **ステップ数**：実効バッチサイズが増加するため（バッチサイズ × GPU 数）、処理するサンプルの総数を同程度に保つには、ステップ数をおおむね `1 / num_gpus` に比例して減らすことができます。
 
 <CodeBlock language="bash">
 {`accelerate launch --num_processes=2 $(which lerobot-train) \\
@@ -2271,8 +2317,8 @@ LeRobot は、トレーニング動作が暗黙のうちに変わってしまう
 --policy=act`}
 </CodeBlock>
 
-- **学習率**：各ステップで使用されるサンプル数が増えるため、多くの場合、学習率を GPU の数に対して線形にスケーリングできます：
-  new_lr = single_gpu_lr × num_gpus
+- **学習率**：各ステップで使用するサンプルが増えるため、多くの場合、学習率を GPU の数に比例して増やすことができます：
+  新しい学習率 = 単一 GPU の学習率 × GPU 数
 
 <CodeBlock language="bash">
 {`accelerate launch --num_processes=2 $(which lerobot-train) \\
@@ -2284,73 +2330,77 @@ LeRobot は、トレーニング動作が暗黙のうちに変わってしまう
 --policy=act`}
 </CodeBlock>
 
-これらは厳密なルールではなく、一般的なヒューリスティクスです。よく分からない場合は、トレーニングが安定している限り、学習率やステップ数を変更せずにそのままにしておくこともできます。
+これらは厳密なルールではなく、一般的な経験則です。判断に迷う場合は、トレーニングが安定している限り、学習率とステップ数を変更せずに使用することもできます。
 
-高度な設定やトラブルシューティングについては、Accelerate のドキュメントを参照してください：[Accelerate](https://huggingface.co/docs/accelerate/index)。
+高度な設定とトラブルシューティングについては、Accelerate のドキュメントを参照してください：[Accelerate](https://huggingface.co/docs/accelerate/index)。
 
 </details>
 
 <details className="rebot-demo-details">
 
-<summary>（オプション）非同期推論</summary>
+<summary>（任意）非同期推論</summary>
 
-非同期推論が有効になっていない場合、LeRobot の制御フローは**従来型の逐次 / 同期推論**として理解できます：ポリシーはまず一連のアクションチャンクを予測し、そのチャンクを実行し、その後になって次の予測を待ちます。
+非同期推論が有効でない場合、LeRobot の制御フローは**従来の逐次／同期推論**として理解できます。ポリシーはまず一連のアクションを予測し、その一連のアクションを実行してから、次の予測を待ちます。
 
-大きなモデルでは、次のアクションチャンクを待っている間にロボットが目に見えて一時停止することがあります。
+大規模なモデルでは、次のアクションチャンクを待つ間にロボットが目に見えて停止することがあります。
 
-非同期推論の目的は、現在のアクションチャンクをロボットに実行させながら、次のチャンクを先行して計算することで、アイドル時間を減らし応答性を向上させることです。
+非同期推論の目的は、ロボットが現在のアクションチャンクを実行している間に次のチャンクを事前に計算し、待機時間を減らして応答性を向上させることです。
 
 非同期推論は、**ACT、OpenVLA、Pi0、SmolVLA** などの**チャンクベースのアクションポリシー**を含む、LeRobot がサポートするポリシーに適用できます。
 
-推論が実際の制御から切り離されるため、非同期推論は、より強力な計算リソースを持つマシンを活用してロボットの推論を行うのにも役立ちます。
+推論は実際の制御から切り離されているため、非同期推論を使用すると、より高い計算能力を持つマシンを活用してロボットの推論を実行することもできます。
 
-非同期推論の詳細については、[Hugging Face のブログ](https://huggingface.co/blog/async-robot-inference)を参照してください。
+非同期推論の詳細は、[Hugging Face のブログ](https://huggingface.co/blog/async-robot-inference)をご覧ください。
 
-まず、いくつかの基本的な概念を紹介します：
+まず、基本的な概念をいくつか紹介します：
 
-- **クライアント**：ロボットアームとカメラに接続し、観測データ（画像やロボットの姿勢など）を収集してサーバーに送信し、サーバーから返されるアクションチャンクを受信して順番に実行します。
+<div className="wiki-responsive-table" role="group" aria-label="Item, Description" tabIndex={0}>
 
-- **サーバー**：計算リソースを提供するデバイスです。カメラデータとロボットアームのデータを受け取り、推論（すなわち計算）を行ってアクションチャンクを生成し、それをクライアントに送り返します。ロボットアームとカメラに接続された同じデバイスでも、同一 LAN 上の別のコンピュータでも、インターネット上でレンタルしたクラウドサーバーでもかまいません。
+| 項目 | 説明 |
+| --- | --- |
+| クライアント | ロボットアームとカメラに接続し、観測データ（画像やロボットの姿勢など）を収集してサーバーに送信します。また、サーバーから返されたアクションチャンクを受信し、順番に実行します。 |
+| サーバー | 計算リソースを提供するデバイスです。カメラとロボットアームのデータを受信し、推論（計算）を実行してアクションチャンクを生成し、クライアントに返します。ロボットアームとカメラに接続された同じデバイス、同じローカルネットワーク上の別のコンピューター、またはインターネット上のレンタルクラウドサーバーを使用できます。 |
+| アクションチャンク | サーバー側でのポリシー推論によって得られる、一連のロボットアームのアクションコマンドです。 |
 
-- **アクションチャンク**：サーバー側でのポリシー推論によって得られる、一連のロボットアームのアクションコマンドです。
+</div>
 
 非同期推論の 3 つのデプロイシナリオ
 
-1. 単一マシンでのデプロイ
+1. 単一マシンへのデプロイ
 
 ロボット、カメラ、クライアント、サーバーがすべて同じデバイス上にあります。
 
-これは最も単純なケースです：サーバーは 127.0.0.1 で待ち受けでき、クライアントも 127.0.0.1:port に接続できます。公式ドキュメントのコマンド例はこのシナリオを想定しています。
+これは最も単純なケースです。サーバーは 127.0.0.1 で待ち受け、クライアントも 127.0.0.1:ポートに接続できます。公式ドキュメントのコマンド例はこのシナリオを対象としています。
 
-2. LAN デプロイ
+2. LAN へのデプロイ
 
-ロボットとカメラは軽量なデバイスに接続され、ポリシーサーバーは同じローカルネットワーク内の別の高性能マシン上で動作します。
+ロボットとカメラを軽量なデバイスに接続し、ポリシーサーバーを同じローカルネットワーク上の別の高性能なマシンで実行します。
 
 この場合、サーバーは他のマシンからアクセス可能なアドレスで待ち受ける必要があり、クライアントも 127.0.0.1 ではなくサーバーの LAN IP に接続する必要があります。
 
-3. ネットワーク越し / クラウドデプロイ
+3. ネットワーク間／クラウドへのデプロイ
 
-ポリシーサーバーはパブリックにアクセス可能なクラウドホスト上で動作し、クライアントはインターネット経由でそれに接続します。
+ポリシーサーバーを外部からアクセス可能なクラウドホストで実行し、クライアントはパブリックインターネット経由で接続します。
 
-この方法では、クラウドホストのより強力な GPU を利用できます。ネットワーク状態が良好な場合、往復のネットワーク時間（ネットワークレイテンシ）は推論時間と比べて相対的に小さい場合もありますが、これは実際のネットワーク環境に依存します。
+この方法では、クラウドホストのより高性能な GPU を使用できます。ネットワークの状態が良好な場合、ネットワークの往復時間（ネットワーク遅延）が推論時間に比べて比較的小さくなることもありますが、実際のネットワーク環境によって異なります。
 
-セキュリティに関する注意：LeRobot の非同期推論パイプラインには、認証されていない gRPC + pickle デシリアライズに関連するリスクがあります。サーバー上に重要な情報や重要なサービスがある場合、パブリックなデプロイでサービスをインターネットに直接公開することは推奨されません。より安全な方法は、VPN や SSH トンネリングを使用するか、少なくともセキュリティグループで許可する送信元 IP を自分のクライアントのパブリック IP にできるだけ制限することです。
+セキュリティ上の注意：LeRobot の非同期推論パイプラインには、認証されていない gRPC と pickle のデシリアライズに関連するリスクがあります。サーバーに重要な情報やサービスがある場合、公開デプロイでサービスをインターネットに直接公開することは推奨されません。より安全な方法として、VPN または SSH トンネリングを使用するか、少なくともセキュリティグループで許可する送信元 IP を自分のクライアントのパブリック IP に制限してください。
 
-**非同期推論デプロイの始め方**
+**非同期推論のデプロイを始める**
 
-**ステップ 1：環境構築**
+**ステップ 1：環境のセットアップ**
 
-まず、非同期推論に必要な追加の依存関係を pip でインストールします。クライアントとサーバーの両方で、追加の依存関係付きで lerobot をインストールする必要があります：
+まず、pip を使用して非同期推論に必要な追加の依存関係をインストールします。クライアントとサーバーの両方に、lerobot と追加の依存関係をインストールする必要があります：
 
 <CodeBlock language="bash">
 {`pip install -e ".[async]"`}
 </CodeBlock>
 
-**ステップ 2：ネットワーク設定と確認**
+**ステップ 2：ネットワークの設定と確認**
 
 1. **プロキシの問題**
 
-現在使用しているターミナルでプロキシが設定されており、接続の挙動がおかしい場合は、一時的にプロキシ環境変数を解除できます：
+現在のターミナルでプロキシを使用するように設定されており、接続が正常に動作しない場合は、プロキシの環境変数を一時的に解除できます：
 
 <CodeBlock language="bash">
 {`unset http_proxy https_proxy ftp_proxy all_proxy HTTP_PROXY HTTPS_PROXY FTP_PROXY ALL_PROXY`}
@@ -2358,31 +2408,31 @@ LeRobot は、トレーニング動作が暗黙のうちに変わってしまう
 
 注意：上記のコマンドは現在のターミナルセッションにのみ影響します。別のターミナルウィンドウを開いた場合は、再度実行する必要があります。
 
-2. **ファイアウォール / セキュリティグループでポートを開く**
+2. **ファイアウォール／セキュリティグループでポートを開く**
 
-単一マシンでのデプロイ：通常はこの手順をスキップできます。
+単一マシンへのデプロイ：通常、この手順は省略できます。
 
-LAN デプロイ：サーバー側で待ち受けポートを開く必要があります。
+LAN へのデプロイ：サーバー側で待ち受けポートを開く必要があります。
 
-LAN 構成で待ち受けポートを開く例（サーバー側で実行）：
+LAN 環境で待ち受けポートを開く例（サーバー側で実行）：
 
 <CodeBlock language="bash">
 {`sudo ufw allow 8080/tcp`}
 </CodeBlock>
 
-クラウドデプロイ：クラウドサーバーのセキュリティグループでこのポートを開く必要があり、可能な限り送信元 IP を制限することを推奨します。
+クラウドへのデプロイ：クラウドサーバーのセキュリティグループでこのポートを開く必要があります。また、送信元 IP をできる限り制限することを推奨します。
 
-クラウドサーバー上で実行している場合：
+クラウドサーバーで実行する場合：
 
-サーバー管理コンソールのセキュリティグループでポート 8080 を開くか、すでに開いている別のポートを使用します。クラウドサービスプラットフォームごとに操作方法が異なるため、利用しているクラウドプロバイダのドキュメントを参照してください。
+サーバー管理コンソールのセキュリティグループでポート 8080 を開くか、すでに開いている別のポートを使用してください。操作方法はクラウドサービスのプラットフォームによって異なるため、クラウドプロバイダーのドキュメントを参照してください。
 
-3. **IP アドレスの確認**
+3. **IP アドレスを確認する**
 
-単一マシンでのデプロイではこの手順はスキップできます（単一マシンの IP アドレスは常に 127.0.0.1 です）。
+単一マシンへのデプロイでは、この手順を省略できます（単一マシンの IP アドレスは常に 127.0.0.1 です）。
 
-LAN デプロイの場合：
+LAN へのデプロイの場合：
 
-サーバー側の LAN IP アドレスを確認して覚えておく必要があります。クライアントが接続する際に入力すべきなのは、クライアント自身の IP ではなく、policy_server を実行しているマシンの LAN IP です。
+サーバー側の LAN IP アドレスを確認し、控えておく必要があります。クライアントが接続する際に入力するのは、クライアント自身の IP ではなく、policy_server を実行しているマシンの LAN IP です。
 
 Linux / Jetson / Raspberry Pi：
 
@@ -2390,15 +2440,15 @@ Linux / Jetson / Raspberry Pi：
 {`hostname -I`}
 </CodeBlock>
 
-複数のアドレスが表示される場合は、一般的に現在の LAN ネットワークインターフェースに対応するもの（例：192.168.x.x）を選びます。
+複数のアドレスが表示された場合は、通常、現在の LAN ネットワークインターフェースに対応するものを選択します。例えば 192.168.x.x です。
 
-次のコマンドを使うこともできます：
+次のコマンドを使用することもできます：
 
 <CodeBlock language="bash">
 {`ip addr`}
 </CodeBlock>
 
-を実行して、現在接続されているネットワークインターフェースの inet フィールドを確認します。
+現在接続されているネットワークインターフェースの inet フィールドを確認します。
 
 Windows：
 
@@ -2406,7 +2456,7 @@ Windows：
 {`ipconfig`}
 </CodeBlock>
 
-IPv4 Address . . . . . . . . . . . : 192.168.14.140 のようなフィールドを探します。それがそのマシンの LAN IP アドレスです。
+IPv4 Address . . . . . . . . . . . : 192.168.14.140 のようなフィールドを探します。これがそのマシンの LAN IP アドレスです。
 
 macOS：
 
@@ -2414,13 +2464,13 @@ macOS：
 {`ifconfig`}
 </CodeBlock>
 
-現在接続されているネットワークインターフェースに対応する inet フィールドを探します。それが LAN IP アドレスです。
+現在接続されているネットワークインターフェースに対応する inet フィールドを探します。これが LAN IP アドレスです。
 
-サーバー側の LAN IP アドレスを覚えておく必要があります。ここではそれを `<LAN IP address>` と表記します。
+サーバー側の LAN IP アドレスを控えておきます。以降はこれを `<LAN IP address>` と表記します。
 
-クラウドサーバーでのデプロイの場合：
+クラウドサーバーへのデプロイの場合：
 
-サーバーのコントロールパネルでパブリック IP を探します。通常、次のいずれかの名称になっています：
+サーバーのコントロールパネルでパブリック IP を探します。通常、次のいずれかの名前で表示されます：
 
 Public IPv4
 
@@ -2432,21 +2482,21 @@ EIP
 
 Public IP
 
-パブリック IP アドレスを覚えておく必要があります。ここではそれを `<server public IP>` と表記します。
+パブリック IP アドレスを控えておきます。以降はこれを `<server public IP>` と表記します。
 
 4. **接続テスト**
 
-単一マシンでのデプロイ：この手順はスキップできます。
+単一マシンへのデプロイ：この手順は省略できます
 
-LAN / クラウドデプロイ：クライアント側からサーバーポートに到達できるかテストすることを推奨します。テスト例は次のとおりです：
+LAN / クラウドへのデプロイ：クライアント側からサーバーのポートに接続できるかテストすることを推奨します。テスト例は次のとおりです：
 
-LAN 例：クライアント側で実行
+LAN の例：クライアント側で実行
 
 <CodeBlock language="bash">
 {`nc -vz <LAN IP address> 8080`}
 </CodeBlock>
 
-クラウド例：クライアント側で実行
+クラウドの例：クライアント側で実行
 
 <CodeBlock language="bash">
 {`nc -vz <server public IP> 8080`}
@@ -2454,9 +2504,9 @@ LAN 例：クライアント側で実行
 
 **ステップ 3：サービスを起動する**
 
-**シナリオ A：単一マシンでのデプロイ**
+**シナリオ A：単一マシンへのデプロイ**
 
-1 つのターミナルでローカルサービスを起動します：
+ターミナルでローカルサービスを起動します：
 
 <CodeBlock language="bash">
 {`python -m lerobot.async_inference.policy_server \\
@@ -2464,23 +2514,11 @@ LAN 例：クライアント側で実行
 --port=8080`}
 </CodeBlock>
 
-正常に起動したら、このターミナルは開いたままにしておく必要があります。別のコマンドを実行するには、新しいターミナルを開いてください。
+正常に起動したら、このターミナルを開いたままにしてください。他のコマンドを実行するには、新しいターミナルを開く必要があります。
 
-**シナリオ B：LAN デプロイ**
+**シナリオ B：LAN へのデプロイ**
 
-サーバー側で実行：
-
-<CodeBlock language="bash">
-{`python -m lerobot.async_inference.policy_server \\
---host=0.0.0.0 \\
---port=8080`}
-</CodeBlock>
-
-この場合、クライアントが接続する際の `--server_address` には、`<LAN IP address>:8080` のようにサーバー側の LAN IP アドレスを指定する必要があります。
-
-**シナリオ C：クラウドサーバーデプロイ**
-
-サーバー側で実行：
+サーバー側で実行します：
 
 <CodeBlock language="bash">
 {`python -m lerobot.async_inference.policy_server \\
@@ -2488,11 +2526,23 @@ LAN 例：クライアント側で実行
 --port=8080`}
 </CodeBlock>
 
-この場合、クライアントが接続する際の `--server_address` には、`<server public IP>:8080` のようにサーバーのパブリック IP アドレスを指定する必要があります。
+この場合、クライアントが接続する際の `--server_address` には、`<LAN IP address>:8080` のようにサーバー側の LAN IP アドレスを指定します。
 
-**ステップ 4: 推論パラメータを選択する**
+**シナリオ C：クラウドサーバーへのデプロイ**
 
-クライアント側で以下を実行します：
+サーバー側で実行します：
+
+<CodeBlock language="bash">
+{`python -m lerobot.async_inference.policy_server \\
+--host=0.0.0.0 \\
+--port=8080`}
+</CodeBlock>
+
+この場合、クライアントが接続する際の `--server_address` には、`<server public IP>:8080` のようにサーバーのパブリック IP アドレスを指定します。
+
+**ステップ 4：推論パラメータを選択する**
+
+クライアント側で実行します：
 
 <CodeBlock language="bash">
 {`python -m lerobot.async_inference.robot_client \\
@@ -2515,19 +2565,19 @@ LAN 例：クライアント側で実行
 
 - `--server_address`
 
-ポリシーサーバーのアドレスとポートを指定します。`<ip address>` は 127.0.0.1（ローカルマシン）、`<LAN IP address>`（LAN）、または `<server public IP>`（クラウドサーバー）に置き換えてください。
+ポリシーサーバーのアドレスとポートを指定します。`<ip address>` は、127.0.0.1（ローカルマシン）、`<LAN IP address>`（LAN）、または `<server public IP>`（クラウドサーバー）に置き換えてください。
 
 - `--robot.type, --robot.port, --robot.id, --robot.cameras`
 
-ハードウェアデバイスのパラメータです。これらはデータセット収集時に使用したパラメータと一致させる必要があります。
+ハードウェアデバイスのパラメータです。データセットの収集時に使用したパラメータと一致させてください。
 
 - `--task`
 
-タスクの説明です。SmolVLA のようなビジョン・ランゲージポリシーは、このタスクテキストに基づいて行動のターゲットを判断できます。
+タスクの説明です。SmolVLA などの視覚言語ポリシーは、タスクのテキストに基づいて動作対象を判断できます。
 
 - `--policy_type`
 
-ここを具体的なポリシー名に置き換えます。例えば：
+具体的なポリシー名に置き換えます。例：
 
 - smolvla
 
@@ -2545,78 +2595,78 @@ cuda、mps、または cpu を指定できます。
 
 - `--actions_per_chunk=50`
 
-1 回の推論で出力されるアクション数を指定します。
+各推論で出力するアクションの数を指定します。
 
-この値が大きいほど：
+この値を大きくすると：
 
-利点：アクションバッファに十分な余裕ができ、枯渇しにくくなります
-欠点：予測ホライズンが長くなるため、制御誤差がより顕著に蓄積する可能性があります
+利点：アクションバッファに余裕ができ、枯渇しにくくなります
+欠点：予測範囲が長くなるため、制御誤差の蓄積が目立つ可能性があります
 
 - `--chunk_size_threshold=0.5`
 
-次のアクションチャンクをサーバーに要求するタイミングを指定します。
+サーバーに次のアクションチャンクを要求するタイミングを指定します。
 
-これは通常 0〜1 の範囲のしきい値です。
+これはしきい値で、通常は 0 から 1 の範囲です。
 
-概念的には、現在のアクションキューの残りの割合がこのしきい値を下回ったときに、クライアントが事前に新しい観測を送信し、次のアクションチャンクを要求する、という意味になります。
+現在のアクションキューの残りの割合がこのしきい値を下回ると、クライアントは新しい観測データを事前に送信し、次のアクションチャンクを要求します。
 
-ここで 0.5 に設定するということは、次のことを意味します：
+ここで 0.5 に設定すると、次のようになります：
 
-現在のアクションチャンクが約半分消費されたときに
+現在のアクションチャンクが約半分消費されると
 
-クライアントが次のアクションチャンクの要求を開始します
+クライアントは次のアクションチャンクの要求を開始します
 
-この値が大きいほど、リクエスト送信の頻度が高くなり、システムの応答性は向上しますが、サーバーへの負荷も増加します。
+この値が大きいほど要求の送信頻度が高くなり、システムの応答性が向上しますが、サーバーの負荷も増加します。
 
-この値が小さいほど、挙動は同期推論に近づきます。
+この値が小さいほど、動作は同期推論に近づきます。
 
 - `--aggregate_fn_name=weighted_average`
 
-重なり合うアクション区間の集約方法を指定します。
+重複するアクション区間の集約方法を指定します。
 
-非同期推論では、古いアクションチャンクがまだ完全に実行されていないうちに、新しいアクションチャンクがすでに到着している場合があります。
+非同期推論では、古いアクションチャンクの実行が完了する前に、新しいアクションチャンクが到着する場合があります。
 
-その場合、2 つのチャンクは時間区間の一部で重なり合うため、それらを最終的に実行されるアクションに統合するための集約関数が必要になります。
+その場合、2 つのチャンクは時間区間の一部で重複するため、最終的に実行するアクションにまとめる集約関数が必要です。
 
-weighted_average の意味は：
+weighted_average の意味は次のとおりです：
 
-重み付き平均を用いて重なり部分を融合する、ということです。
+加重平均を使用して重複部分を統合します。
 
-これにより、通常はアクションの切り替えがよりスムーズになり、急激な変化が減少します。
+これにより通常、アクションの切り替えが滑らかになり、急激な変化が抑えられます。
 
 - `--debug_visualize_queue_size=True`
 
 実行時にアクションキューのサイズを可視化するかどうかを指定します。
 
-有効にすると、キューが頻繁に底をついていないかをより直接的に確認できるため、actions_per_chunk と chunk_size_threshold のチューニングに役立ちます。
+有効にすると、キューが頻繁に底をついているかどうかを直接確認しやすくなり、actions_per_chunk と chunk_size_threshold の調整に役立ちます。
 
-**ステップ 5: ロボットの挙動に基づいてパラメータを調整する**
+**ステップ 5：ロボットの動作に基づいてパラメータを調整する**
 
-非同期推論では、同期推論には存在しない、調整が必要な追加パラメータが 2 つあります：
+非同期推論には、同期推論には存在しない、調整が必要な追加パラメータが 2 つあります：
 
 パラメータ 推奨初期値 説明
 
-actions_per_chunk 50 ポリシーが一度に出力するアクション数。典型的な値：10〜50。
+actions_per_chunk 50 ポリシーが一度に出力するアクションの数。一般的な値：10～50。
 
-chunk_size_threshold 0.5 アクションキューの残りの割合が chunk_size_threshold 以下になったときに、クライアントが新しいアクションチャンクを要求します。値の範囲は [0, 1] です。
+chunk_size_threshold 0.5 アクションキューの残りの割合が chunk_size_threshold 以下になると、クライアントは新しいアクションチャンクの要求を送信します。値の範囲は [0, 1] です。
 
---debug_visualize_queue_size=True のとき、実行時にアクションキューサイズの変化がプロットされます。
+--debug_visualize_queue_size=True の場合、実行時にアクションキューのサイズの変化がグラフに表示されます。
 
-非同期推論でバランスを取るべきなのは、サーバーがアクションチャンクを生成する速度が、クライアントがアクションチャンクを消費する速度以上であることです。そうでない場合、アクションキューが空になり、ロボットは再びカクつき始めます（これはキューの可視化で曲線が下限に張り付く形で確認できます）。
+非同期推論でバランスを取る必要があるのは、サーバーがアクションチャンクを生成する速度が、クライアントがアクションチャンクを消費する速度以上でなければならないという点です。そうでない場合、アクションキューが空になり、ロボットの動作が再び途切れ始めます（キューの可視化では、曲線が底に達することで確認できます）。
 
-サーバーがアクションチャンクを生成する速度は、モデルサイズ、デバイスタイプ、VRAM / メモリ、GPU の計算能力などの要因の影響を受けます。
+サーバーがアクションチャンクを生成する速度は、モデルサイズ、デバイスの種類、VRAM / メモリ、GPU の演算能力などの要因に影響されます。
 
-クライアントがアクションチャンクを消費する速度は、設定された実行 fps の影響を受けます。
+クライアントがアクションチャンクを消費する速度は、設定された実行 fps に影響されます。
 
-キューが頻繁に空になる場合は、actions_per_chunk を増やす、chunk_size_threshold を増やす、または fps を下げる必要があります。
+キューが頻繁に空になる場合は、actions_per_chunk を増やすか、chunk_size_threshold を増やすか、fps を下げる必要があります。
 
-キューの曲線が頻繁に変動していても、キュー内の残りアクションが常に十分である場合は、chunk_size_threshold を適切に下げることができます。
+キューの曲線が頻繁に変動していても、キュー内の残りのアクションが常に十分にある場合は、chunk_size_threshold を適宜下げることができます。
 
 一般的には：
 
-actions_per_chunk の経験的な範囲は 10〜50 です
+actions_per_chunk の経験的な範囲は 10～50 です
 
-chunk_size_threshold の経験的な範囲は 0.5〜0.7 であり、チューニング時には 0.5 から始めて徐々に増やしていくことを推奨します
+chunk_size_threshold の経験的な範囲は 0.5～0.7 です。調整時は 0.5 から始め、徐々に増やすことを推奨します
 
 </details>
 
@@ -2626,15 +2676,15 @@ chunk_size_threshold の経験的な範囲は 0.5〜0.7 であり、チューニ
 {`TypeError: stack(): argument 'tensors' (position 1) must be tuple of Tensors, not Column`}
 </CodeBlock>
 
-次のコマンドを実行して解決を試してください：
+次のコマンドを実行して解決を試みてください：
 
 <CodeBlock language="bash">
 {`pip install datasets==2.19`}
 </CodeBlock>
 
-学習には数時間かかるはずです。`outputs/train/act_so100_test/checkpoints` にチェックポイントが保存されます。
+トレーニングには数時間かかります。チェックポイントは `outputs/train/act_so100_test/checkpoints` に保存されます。
 
-チェックポイントから学習を再開するには、以下は `act_so101_test` ポリシーの `last` チェックポイントから再開するためのコマンド例です：
+チェックポイントからトレーニングを再開するには、次のコマンド例のように `act_so101_test` ポリシーの `last` チェックポイントを使用します：
 
 <CodeBlock language="bash">
 {`lerobot-train \\
@@ -2642,16 +2692,16 @@ chunk_size_threshold の経験的な範囲は 0.5〜0.7 であり、チューニ
   --resume=true`}
 </CodeBlock>
 
-**ポリシーチェックポイントをアップロードする**
+**ポリシーのチェックポイントをアップロードする**
 
-学習が完了したら、最新のチェックポイントを次のコマンドでアップロードします：
+トレーニングが完了したら、次のコマンドで最新のチェックポイントをアップロードします：
 
 <CodeBlock language="bash">
 {`huggingface-cli upload \${HF_USER}/act_so101_test \\
   outputs/train/act_so101_test/checkpoints/last/pretrained_model`}
 </CodeBlock>
 
-中間チェックポイントをアップロードすることもできます：
+次のコマンドで中間チェックポイントをアップロードすることもできます：
 
 <CodeBlock language="bash">
 {`CKPT=010000
@@ -2661,19 +2711,19 @@ huggingface-cli upload \${HF_USER}/act_so101_test\${CKPT} \\
 
 </section>
 
-## FAQ
+## よくある質問
 
 <section id="faq" className="section-card">
   <div className="section-title">
-    <span>FAQ</span>
-    <h2>FAQ</h2>
-    <p>ポート、サーボ ID、ffmpeg、カメラ、データセット、評価、学習に関するトラブルシューティングを一元的にまとめています。</p>
+    <span>よくある質問</span>
+    <h2>よくある質問</h2>
+    <p>ポート、サーボ ID、ffmpeg、カメラ、データセット、評価、トレーニングに関するトラブルシューティングをまとめています。</p>
   </div>
 
 <details className="rebot-demo-details">
-<summary>どの LeRobot リポジトリを使うべきですか？</summary>
+<summary>どの LeRobot リポジトリを使用すればよいですか？</summary>
 
-この wiki で推奨されているリポジトリを使用してください：
+この Wiki で推奨されているリポジトリを使用してください：
 
 <CodeBlock language="bash">
 {`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot`}
@@ -2684,7 +2734,7 @@ huggingface-cli upload \${HF_USER}/act_so101_test\${CKPT} \\
 </details>
 
 <details className="rebot-demo-details">
-<summary>サーボ ID 設定中に `Motor 'gripper' was not found` と表示される</summary>
+<summary>サーボ ID の設定中に `Motor 'gripper' was not found` が表示される</summary>
 
 次のエラーが表示された場合：
 
@@ -2705,7 +2755,7 @@ huggingface-cli upload \${HF_USER}/act_so101_test\${CKPT} \\
 {`sudo chmod 666 /dev/ttyACM*`}
 </CodeBlock>
 
-また、リーダーアームとフォロワーアームが想定どおりのポートにマッピングされているかも再確認してください。
+リーダーアームとフォロワーアームが想定どおりのポートに割り当てられているかも再確認してください。
 
 </details>
 
@@ -2731,7 +2781,7 @@ ffmpeg 7.1.1 をインストールしてください：
 </details>
 
 <details className="rebot-demo-details">
-<summary>`Present_Position` sync read failed</summary>
+<summary>`Present_Position` の同期読み取りに失敗する</summary>
 
 次のメッセージが表示された場合：
 
@@ -2739,41 +2789,41 @@ ffmpeg 7.1.1 をインストールしてください：
 {`ConnectionError: Failed to sync read 'Present_Position' on ids=[1,2,3,4,5,6] after 1 tries. [TxRxResult] There is no status packet!`}
 </CodeBlock>
 
-該当するアームの電源が入っているか、バスサーボのデータケーブルが緩んでいたり外れていたりしないかを確認してください。サーボの LED が消灯している場合、そのサーボより前のケーブルが緩んでいる可能性があります。
+該当するアームの電源が入っているか、バスサーボのデータケーブルが緩んでいたり外れたりしていないか確認してください。サーボの LED が消灯している場合、そのサーボの手前のケーブルが緩んでいる可能性があります。
 
 </details>
 
 <details className="rebot-demo-details">
-<summary>キャリブレーション中に `Magnitude 30841 exceeds 2047` と表示される</summary>
+<summary>キャリブレーション中に `Magnitude 30841 exceeds 2047` が発生する</summary>
 
-次のメッセージが表示された場合：
+次のエラーが表示された場合：
 
 <CodeBlock language="text">
 {`Magnitude 30841 exceeds 2047 (max for sign_bit_index=11)`}
 </CodeBlock>
 
-一度アームの電源を切って再起動し、再度キャリブレーションを行ってください。問題が解決しない場合は、Seeed Studio SoARM クイックキャリブレーションツールを使用して中立位置キャリブレーションとサーボ ID 検証を行い、その後にアーム全体のキャリブレーションをやり直してください。
+アームの電源を切って再起動し、再度キャリブレーションしてください。問題が解決しない場合は、Seeed Studio SoARM クイックキャリブレーションツールを使用して中間位置のキャリブレーションとサーボ ID の確認を行い、その後アーム全体のキャリブレーションをやり直してください。
 
 </details>
 
 <details className="rebot-demo-details">
 <summary>修理や部品交換後に再キャリブレーションするにはどうすればよいですか？</summary>
 
-古いキャリブレーションファイルを削除してから、再キャリブレーションを行ってください：
+古いキャリブレーションファイルを削除し、再キャリブレーションしてください：
 
 <CodeBlock language="bash">
 {`rm -rf ~/.cache/huggingface/lerobot/calibration/robots
 rm -rf ~/.cache/huggingface/lerobot/calibration/teleoperators`}
 </CodeBlock>
 
-キャリブレーション情報は、これらのディレクトリ内の JSON ファイルとして保存されています。ハードウェアが変更されたにもかかわらず古いキャリブレーションファイルが残っていると、LeRobot が古いオフセットを再利用してしまう可能性があります。
+キャリブレーション情報は、これらのディレクトリに JSON ファイルとして保存されます。ハードウェアを変更しても古いキャリブレーションファイルが残っていると、LeRobot が古いオフセットを再利用する可能性があります。
 
 </details>
 
 <details className="rebot-demo-details">
-<summary>録画中にキーボードショートカットが動作しない</summary>
+<summary>記録中にキーボードショートカットが機能しない</summary>
 
-データセット録画中に右矢印キー、左矢印キー、または ESC キーが反応しない場合は、まず `$DISPLAY` 環境変数が設定されているか確認してください。`pynput` をダウングレードしてみることもできます：
+データセットの記録中に右矢印キー、左矢印キー、または ESC キーが反応しない場合は、まず環境変数 `$DISPLAY` が設定されていることを確認してください。`pynput` のダウングレードも試せます：
 
 <CodeBlock language="bash">
 {`pip install pynput==1.6.8`}
@@ -2782,47 +2832,47 @@ rm -rf ~/.cache/huggingface/lerobot/calibration/teleoperators`}
 </details>
 
 <details className="rebot-demo-details">
-<summary>録画中に失敗したエピソードはどのように扱えばよいですか？</summary>
+<summary>記録中に失敗したエピソードはどう処理すればよいですか？</summary>
 
-物体が落下したり、グリッパがつかみ損ねたり、エピソードの品質が低い場合は、アームを安全な待機姿勢に戻し、左矢印キーを押してそのエピソードを破棄して再録画してください。タスクが早く終了し、ロボットが待機姿勢に戻っている場合は、右矢印キーを押すことで、残り時間をすべて待たずに次のエピソードへ進むことができます。
-
-</details>
-
-<details className="rebot-demo-details">
-<summary>データセット収集中に何に注意すべきですか？</summary>
-
-カメラ位置、カメラ角度、および周囲の照明を安定させてください。録画時とデプロイ時の環境に大きな差異があるとポリシーが失敗する可能性があるため、カメラビュー内に不安定な背景や人の通行が入らないようにしてください。
-
-開始前に `--dataset.num_episodes` を十分大きな値に設定してください。必要な場合を除き、録画を途中で手動停止しないでください。平均値や分散などのデータセット統計量は収集完了後に計算され、学習に必要となるためです。
+物体が落下した場合、グリッパーがつかみ損ねた場合、またはエピソードの品質が低い場合は、アームを安全な待機姿勢に戻し、左矢印キーを押してエピソードを破棄し、再記録してください。タスクが早く終了してロボットが待機姿勢に戻った場合は、右矢印キーを押すと、残り時間をすべて待たずに次のエピソードに進めます。
 
 </details>
 
 <details className="rebot-demo-details">
-<summary>録画済みデータセットを削除または変更するには？</summary>
+<summary>データセットの収集時に注意すべきことは何ですか？</summary>
 
-録画済みデータセットの削除や編集については、データセットツールのチュートリアルを参照してください：
+カメラの位置、角度、周囲の照明を一定に保ってください。記録環境と運用環境の差が大きいとポリシーが失敗する可能性があるため、カメラの視野内に変化しやすい背景や通行人が入らないようにしてください。
 
-[Dataset Tool](/ja/lerobot_dataset_tool)
+開始前に `--dataset.num_episodes` を十分な数に設定してください。平均や分散などのデータセット統計は収集完了後に計算され、学習に必要となるため、必要な場合を除き、記録を途中で手動停止しないでください。
+
+</details>
+
+<details className="rebot-demo-details">
+<summary>記録済みのデータセットを削除または変更するにはどうすればよいですか？</summary>
+
+記録済みデータセットの削除や編集については、データセットツールのチュートリアルを参照してください：
+
+[データセットツール](/ja/lerobot_dataset_tool)
 
 </details>
 
 <details className="rebot-demo-details">
 <summary>USB カメラの画像データを読み取れない</summary>
 
-USB カメラを USB ハブ経由で接続するのは避けてください。十分な画像伝送帯域を確保するため、可能であれば USB 3.0 ポートを使用し、デバイスに直接接続してください。
+USB カメラを USB ハブ経由で接続しないでください。画像転送に十分な帯域幅を確保するため、デバイスに直接接続し、できれば USB 3.0 ポートを使用してください。
 
 </details>
 
 <details className="rebot-demo-details">
 <summary>Orbbec カメラのタイムアウトまたはシリアル番号の不一致</summary>
 
-フレーム待機中にタイムアウトが表示される場合は、カメラを一度抜き差ししてください。次のようなメッセージが表示される場合：
+フレームの待機中にタイムアウトが発生した場合は、カメラを取り外して再接続してください。次のエラーが表示された場合：
 
 <CodeBlock language="text">
 {`No Orbbec camera found for 'XXXX'`}
 </CodeBlock>
 
-カメラ検出コマンドを実行し、実際のシリアル番号で `serial_number_or_name` を更新してください：
+カメラ検出コマンドを実行し、`serial_number_or_name` を実際のシリアル番号に更新してください：
 
 <CodeBlock language="bash">
 {`lerobot-find-cameras orbbec`}
@@ -2831,9 +2881,9 @@ USB カメラを USB ハブ経由で接続するのは避けてください。�
 </details>
 
 <details className="rebot-demo-details">
-<summary>評価中に `File exists` が表示される</summary>
+<summary>評価中に `File exists` が発生する</summary>
 
-評価時に `eval_` ディレクトリがすでに存在すると報告された場合は、既存の評価フォルダを先に削除してから、プログラムを再実行してください。
+評価時に `eval_` ディレクトリがすでに存在すると報告された場合は、既存の評価フォルダを削除してからプログラムを再実行してください。
 
 <CodeBlock language="text">
 {`File exists: 'home/xxxx/.cache/huggingface/lerobot/xxxxx/seeed/eval_xxxx'`}
@@ -2842,28 +2892,28 @@ USB カメラを USB ハブ経由で接続するのは避けてください。�
 </details>
 
 <details className="rebot-demo-details">
-<summary>評価中に `mean is infinity` が表示される</summary>
+<summary>評価中に `mean is infinity` が発生する</summary>
 
-次のようなメッセージが表示される場合：
+次のエラーが表示された場合：
 
 <CodeBlock language="text">
 {`mean is infinity. You should either initialize with stats as an argument or use a pretrained model`}
 </CodeBlock>
 
-`front` や `side` など、`--robot.cameras` のカメラキーが、データセット録画時に使用したキーと完全に一致していることを確認してください。
+`--robot.cameras` 内の `front` や `side` などのカメラキーが、データセットの記録時に使用したキーと完全に一致していることを確認してください。
 
 </details>
 
 <details className="rebot-demo-details">
 <summary>`TypeError: stack(): argument 'tensors' must be tuple of Tensors`</summary>
 
-次のようなメッセージが表示される場合：
+次のエラーが表示された場合：
 
 <CodeBlock language="text">
 {`TypeError: stack(): argument 'tensors' (position 1) must be tuple of Tensors, not Column`}
 </CodeBlock>
 
-互換性のある datasets バージョンをインストールしてみてください：
+互換性のあるバージョンの datasets をインストールしてみてください：
 
 <CodeBlock language="bash">
 {`pip install datasets==2.19`}
@@ -2872,9 +2922,9 @@ USB カメラを USB ハブ経由で接続するのは避けてください。�
 </details>
 
 <details className="rebot-demo-details">
-<summary>`rerun` に `scalar` 属性がない</summary>
+<summary>`rerun` に属性 `scalar` がない</summary>
 
-次のようなメッセージが表示される場合：
+次のエラーが表示された場合：
 
 <CodeBlock language="text">
 {`AttributeError: module 'rerun' has no attribute 'scalar'. Did you mean: 'scalars'?`}
@@ -2891,12 +2941,12 @@ rerun SDK をダウングレードしてください：
 <details className="rebot-demo-details">
 <summary>ACT の学習には通常どのくらい時間がかかりますか？</summary>
 
-おおよその目安として、50 エピソードで ACT を学習する場合、ノート PC の RTX 3060 8GB では約 6 時間、RTX 4090 や A100 では約 2〜3 時間かかります。実際の時間は、データセットサイズ、画像解像度、バッチサイズ、およびハードウェアによって異なります。
+おおよその目安として、50 エピソードで ACT を学習する場合、ノートパソコンの RTX 3060 8GB では約 6 時間、RTX 4090 または A100 では約 2～3 時間かかります。実際の時間はデータセットのサイズ、画像解像度、バッチサイズ、ハードウェアによって異なります。
 
 </details>
 
 :::tip
-この FAQ を確認しても解決しないソフトウェアや依存関係の問題が発生した場合は、[LeRobot GitHub リポジトリ](https://github.com/huggingface/lerobot) または [LeRobot Discord チャンネル](https://discord.gg/8TnwDdjFGU) に報告してください。
+この FAQ を確認しても解決しないソフトウェアや依存関係の問題が発生した場合は、[LeRobot の GitHub リポジトリ](https://github.com/huggingface/lerobot)または [LeRobot の Discord チャンネル](https://discord.gg/8TnwDdjFGU)に報告してください。
 :::
 
 </section>
@@ -2906,24 +2956,24 @@ rerun SDK をダウングレードしてください：
 
 <section id="references" className="section-card">
   <div className="section-title">
-    <span>参考文献</span>
+    <span>参考資料</span>
     <h2>引用</h2>
-    <p>関連するドキュメント、プロジェクト、論文、および外部リソース。</p>
+    <p>関連するドキュメント、プロジェクト、論文、外部リソース。</p>
   </div>
 
-[Chinese Document](https://wiki.seeedstudio.com/cn/lerobot_so100m_new/)
+[中国語ドキュメント](https://wiki.seeedstudio.com/cn/lerobot_so100m_new/)
 
-TheRobotStudio プロジェクト: [SO-ARM10x](https://github.com/TheRobotStudio/SO-ARM100)
+TheRobotStudio プロジェクト：[SO-ARM10x](https://github.com/TheRobotStudio/SO-ARM100)
 
-Huggingface プロジェクト: [Lerobot](https://github.com/huggingface/lerobot/tree/main)
+Huggingface プロジェクト：[Lerobot](https://github.com/huggingface/lerobot/tree/main)
 
-Dnsty: [Jetson Containers](https://github.com/dusty-nv/jetson-containers/tree/master/packages/robots/lerobot)
+Dnsty：[Jetson Containers](https://github.com/dusty-nv/jetson-containers/tree/master/packages/robots/lerobot)
 
 [Jetson AI Lab](https://www.jetson-ai-lab.com/lerobot.html)
 
 [Diffusion Policy](https://diffusion-policy.cs.columbia.edu/)
 
-[ACT or ALOHA](https://tonyzhaozh.github.io/aloha/)
+[ACT または ALOHA](https://tonyzhaozh.github.io/aloha/)
 
 [TDMPC](https://www.nicklashansen.com/td-mpc/)
 
@@ -2931,23 +2981,23 @@ Dnsty: [Jetson Containers](https://github.com/dusty-nv/jetson-containers/tree/ma
 
 </section>
 
-## 技術サポート & 製品ディスカッション
+## 技術サポートと製品に関するディスカッション
 
 <section id="support" className="section-card">
   <div className="section-title">
     <span>サポート</span>
-    <h2>技術サポート & 製品ディスカッション</h2>
-    <p>製品に関する質問について、Seeed Studio に連絡し、コミュニティディスカッションに参加しましょう。</p>
+    <h2>技術サポートと製品に関するディスカッション</h2>
+    <p>製品に関するご質問は、Seeed Studio にお問い合わせいただくか、コミュニティのディスカッションにご参加ください。</p>
   </div>
 
-弊社製品をお選びいただきありがとうございます。製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートをご用意しています。お好みやニーズに応じて選べる複数のコミュニケーションチャネルを提供しています。
+弊社製品をお選びいただきありがとうございます。製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートを提供しています。ご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
 
 
 <div className="path-grid">
-  <a className="path-card" href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer"><strong>Forum</strong><span>Seeed フォーラムで製品や技術的な質問をしてください。</span></a>
-  <a className="path-card" href="https://www.seeedstudio.com/contacts" target="_blank" rel="noopener noreferrer"><strong>Email Support</strong><span>Seeed Studio サポートに直接連絡してください。</span></a>
-  <a className="path-card" href="https://discord.gg/eWkprNDMU7" target="_blank" rel="noopener noreferrer"><strong>Discord</strong><span>Discord 上の Seeed コミュニティに参加してください。</span></a>
-  <a className="path-card" href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" target="_blank" rel="noopener noreferrer"><strong>GitHub Discussion</strong><span>wiki コンテンツやドキュメントに関する問題を議論してください。</span></a>
+  <a className="path-card" href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer"><strong>フォーラム</strong><span>Seeed フォーラムで製品や技術に関する質問をしてください。</span></a>
+  <a className="path-card" href="https://www.seeedstudio.com/contacts" target="_blank" rel="noopener noreferrer"><strong>メールサポート</strong><span>Seeed Studio のサポートに直接お問い合わせください。</span></a>
+  <a className="path-card" href="https://discord.gg/eWkprNDMU7" target="_blank" rel="noopener noreferrer"><strong>Discord</strong><span>Discord の Seeed コミュニティに参加してください。</span></a>
+  <a className="path-card" href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" target="_blank" rel="noopener noreferrer"><strong>GitHub ディスカッション</strong><span>Wiki の内容やドキュメントの問題について話し合いましょう。</span></a>
 </div>
 
 

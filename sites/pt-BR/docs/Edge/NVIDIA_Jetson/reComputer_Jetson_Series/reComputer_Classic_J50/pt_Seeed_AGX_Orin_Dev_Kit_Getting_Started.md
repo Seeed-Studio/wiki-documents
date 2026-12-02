@@ -12,16 +12,16 @@ image: https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/1000061
 slug: /ai_robotics_seeed_agx_orin_dev_kit_getting_started
 sku: 100003716,100006184
 last_update:
-  date: 08/10/2026
+  date: 12/01/2026
   author: Zuhao
 createdAt: '2026-05-26'
-updatedAt: '2026-08-10'
+updatedAt: '2026-12-01'
 url: https://wiki.seeedstudio.com/pt-br/ai_robotics_seeed_agx_orin_dev_kit_getting_started/
 ---
 
 # Gravar JetPack e Uso de Interfaces | reComputer Classic J501
 
-O reComputer Classic J501 é um computador de IA de borda compacto e de alto desempenho, construído em torno do módulo NVIDIA® Jetson AGX Orin™ (32GB/64GB), oferecendo até 275 TOPS de desempenho de IA como um substituto direto para o NVIDIA Jetson AGX Orin Developer Kit. Ele possui 1x Ethernet 10GbE, 4x portas USB 3.2 Type-A, slots M.2 Key M (NVMe Gen4) e Key E (WiFi/BT), um slot de expansão PCIe, um conector de expansão de 40 pinos e expansão de câmera MIPI CSI de 8 pistas, fornecendo capacidades de inferência na borda para cargas de trabalho como implantação de modelos grandes, Vision-Language Navigation (VLN) e Vision-Language Action (VLA).
+O reComputer Classic J501 é um computador de IA de borda compacto e de alto desempenho, construído em torno do módulo NVIDIA® Jetson AGX Orin™ (32GB/64GB), oferecendo até 241 TOPS no J5011 (32GB, modo Super do JetPack 7.2) e 275 TOPS no J5012 (64GB) como um substituto direto para o NVIDIA Jetson AGX Orin Developer Kit. Ele possui 1x Ethernet 10GbE, 4x portas USB 3.2 Type-A, slots M.2 Key M (NVMe Gen4) e Key E (WiFi/BT), um slot de expansão PCIe, um conector de expansão de 40 pinos e expansão de câmera MIPI CSI de 8 pistas, fornecendo capacidades de inferência na borda para cargas de trabalho como implantação de modelos grandes, Vision-Language Navigation (VLN) e Vision-Language Action (VLA).
 
 O produto suporta JetPack 7.2 (compatível com JetPack 6.2), suporta gravação do BSP oficial da NVIDIA e atualizações de sistema via `sudo apt upgrade`, e é compatível com toolchains e frameworks incluindo CUDA, TensorRT, DeepStream, Isaac ROS, PyTorch e ROS 2/1, acelerando o desenvolvimento de sistemas de IA de borda como robôs autônomos, visão inteligente e fusão de múltiplos sensores.
 
@@ -40,7 +40,7 @@ O produto suporta JetPack 7.2 (compatível com JetPack 6.2), suporta gravação 
 
 ## Principais recursos
 
-- **IA de alto desempenho**: Equipado com o módulo Jetson AGX Orin 32/64GB, GPU com arquitetura Ampere + NVDLA v2.0, até 275 TOPS (INT8), voltado para implantação de grandes modelos de linguagem e aplicações de IA incorporada
+- **IA de alto desempenho**: Equipado com o módulo Jetson AGX Orin 32/64GB, GPU com arquitetura Ampere + NVDLA v2.0, até 241 TOPS no J5011 com o modo Super do JetPack 7.2 ou 275 TOPS no J5012 (INT8), voltado para implantação de grandes modelos de linguagem e aplicações de IA incorporada
 - **Totalmente compatível com o ecossistema NVIDIA Jetson**: Suporta gravação do BSP oficial da NVIDIA, atualizações de sistema `sudo apt upgrade` e configuração de ambiente via SDK Manager; CUDA / TensorRT / DeepStream funcionam imediatamente
 - **Conectividade rica**: M.2 Key M (NVMe Gen4) + M.2 Key E (WiFi/BT); 1x 10GbE; 4x USB 3.2 Type-A; 2x USB Type-C (Alimentação / Recuperação)
 - **Expansão completa**: Slot PCIe (x8 elétrico); conector de 40 pinos (I2C, I2S, SPI, UART, GPIO, CAN, PWM); 8x conectores BTB de câmera CSI
@@ -54,7 +54,7 @@ O produto suporta JetPack 7.2 (compatível com JetPack 6.2), suporta gravação 
 | Item          | reComputer Classic J501 (32G / J5011)                 | reComputer Classic J501 (64G / J5012)                  |
 | ------------- | ----------------------------------------------------- | ------------------------------------------------------ |
 | Module        | NVIDIA Jetson AGX Orin 32GB                           | NVIDIA Jetson AGX Orin 64GB                            |
-| AI Performance | 200 TOPS (INT8)                                      | 275 TOPS (INT8)                                        |
+| AI Performance | 241 TOPS (INT8, modo Super)                                      | 275 TOPS (INT8)                                        |
 | GPU           | 1792-core NVIDIA Ampere, 56 Tensor Cores              | 2048-core NVIDIA Ampere, 64 Tensor Cores               |
 | CPU           | 8-core Arm Cortex-A78AE, 2MB L2 + 4MB L3              | 12-core Arm Cortex-A78AE, 3MB L2 + 6MB L3              |
 | Memory        | 32GB 256-bit LPDDR5 @ 204.8 GB/s                      | 64GB 256-bit LPDDR5 @ 204.8 GB/s                       |
@@ -62,7 +62,11 @@ O produto suporta JetPack 7.2 (compatível com JetPack 6.2), suporta gravação 
 | Video Decode (H.265) | 1×8K30 \| 2×4K60 \| 4×4K30 \| 9×1080p60 \| 18×1080p30 | 1×8K30 \| 3×4K60 \| 7×4K30 \| 11×1080p60 \| 22×1080p30 |
 | DL / Vision Accelerator | 2× NVDLA v2.0 / PVA v2.0                      | 2× NVDLA v2.0 / PVA v2.0                               |
 | Onboard Storage | 64GB eMMC 5.1                                       | 64GB eMMC 5.1                                          |
-| Power         | 15W – 40W                                             | 15W – 60W                                              |
+| Power         | 15W – 60W (modo Super)                                             | 15W – 60W                                              |
+
+:::note
+Os valores do J5011 acima se aplicam ao **modo Super do JetPack 7.2**, com um BSP compatível e o perfil de potência correspondente. Os 241 TOPS representam o desempenho máximo em INT8 esparso. A faixa de 15–60 W corresponde ao **orçamento de potência do módulo**; a placa carrier e os periféricos acrescentam consumo ao sistema. Consulte as [especificações do J5011](https://www.seeedstudio.com/reComputer-Classic-J5011-p-6880.html) e a [documentação da NVIDIA sobre modos de potência e TDP do módulo](https://docs.nvidia.com/jetson/archives/r39.2/DeveloperGuide/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html).
+:::
 
 ### Especificações da placa carrier
 
