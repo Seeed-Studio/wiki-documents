@@ -24,7 +24,7 @@ updatedAt: '2026-12-01'
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/muse_00_device_scene.jpg" style={{width:800, height:'auto'}}/></div>
 
-[**Muse**](https://muse.ai) is the AI assistant in the Muse app. With the open source [Muse Gadget SDK](https://github.com/Seeed-Projects/seeedstudio-muse-gadget-sdk), your Seeed ePaper display becomes a **Muse gadget**: it joins your Wi-Fi and talks to Muse, so you can chat with Muse in the app and have it show pictures, time, weather and more right on the e-paper screen. The reTerminal E1001 and E1002 also report the room's temperature and humidity to Muse, so you can simply ask "What's the temperature in my room?".
+[**Muse**](https://gadgets.muse.ai) is the AI assistant in the Muse app. With the open source [Muse Gadget SDK](https://github.com/Seeed-Projects/seeedstudio-muse-gadget-sdk), your Seeed ePaper display becomes a **Muse gadget**: it joins your Wi-Fi and talks to Muse, so you can chat with Muse in the app and have it show pictures, time, weather and more right on the e-paper screen. The reTerminal E1001 and E1002 also report the room's temperature and humidity to Muse, so you can simply ask "What's the temperature in my room?".
 
 This page walks you through the whole process: installing the firmware with the web flasher, binding the device to your Muse account in the app, and asking Muse to put content on the display.
 
@@ -176,7 +176,7 @@ The Muse Gadget ecosystem spans three repositories. Knowing which one you are wo
 
 **[Seeed-Projects/seeedstudio-muse-gadget-sdk](https://github.com/Seeed-Projects/seeedstudio-muse-gadget-sdk)** — Seeed's copy, and **the repository you clone and build from**. It is the upstream SDK plus Seeed's device support: board configurations for the reTerminal E1001/E1002/Sticky, SenseCAP Watcher/Indicator and XIAO displays, the web flasher, and this project's daily documentation. Everything in this section happens inside a checkout of it.
 
-**Your own fork** — your public GitHub copy of the Seeed repository, where your project code lives. You develop on a branch from it, and when you build something generally useful — device support, board-neutral features, fixes — you submit it back to the Seeed repository as a pull request. If you join the [Muse Gadget Challenge](https://codecraft.seeed.cc/hub/contest/muse-gadget-challenge), the same fork is what you publish to [CodeCraft Hub](https://codecraft.seeed.cc/hub/); the [challenge guide](https://github.com/Seeed-Projects/seeedstudio-muse-gadget-sdk/blob/main/challenge/README.md) covers that setup.
+**Your own fork** — your public GitHub copy of the Seeed repository, where your project code lives. You develop on a branch from it, and when you build something generally useful — device support, board-neutral features, fixes — you submit it back to the Seeed repository as a pull request. If you join the [Muse Gadget Challenge](https://codecraft.seeed.cc/hub/) (see the SDK's [challenge guide](https://github.com/Seeed-Projects/seeedstudio-muse-gadget-sdk/blob/main/challenge/README.md)), the same fork is what you publish to CodeCraft Hub.
 
 ### Let your coding agent do the work
 
@@ -204,7 +204,7 @@ cd seeedstudio-muse-gadget-sdk
 Three things stay with you, not the agent: **the SDK token** (`mgst_…` from [gadgets.muse.ai](https://gadgets.muse.ai/settings/sdk-tokens) — you paste it, the agent puts it in the build config and never commits it), **the hardware** (plugging in, pressing the green button, watching the screen), and **the go/no-go call** on every step the agent proposes.
 
 :::note
-**Windows + WSL users:** WSL cannot see your USB serial port by default. Share it with [usbipd-win](https://learn.microsoft.com/windows/dev-environment/wsl/connect-usb): in an admin PowerShell run `usbipd list`, find the board's BUSID (`1a86:7523` for the reTerminal's CH340), then `usbipd bind --busid <BUSID>` and `usbipd attach --wsl --busid <BUSID>`. Re-run `attach` after every replug or WSL restart.
+**Windows + WSL users:** WSL cannot see your USB serial port by default. Share it with [usbipd-win](https://learn.microsoft.com/windows/wsl/connect-usb): in an admin PowerShell run `usbipd list`, find the board's BUSID (`1a86:7523` for the reTerminal's CH340), then `usbipd bind --busid <BUSID>` and `usbipd attach --wsl --busid <BUSID>`. Re-run `attach` after every replug or WSL restart.
 :::
 
 After flashing, the device shows **Ready to pair over Bluetooth** — bind it in the Muse app exactly as in [Step 2](#step-2-binding--configure) above.
@@ -268,7 +268,7 @@ tools/board.sh reterminal-e1001 flash
     <a href="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/muse_chat_for_pomodoro.jpg" target="_blank"><p><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/muse_chat_for_pomodoro.jpg" alt="Muse confirms the pomodoro.start command" width="300"/></p></a>
 </div>
 
-What you should see: Muse confirms the start, the e-paper title shows `Pomodoro 00:60` counting down, `Time is up!` when it finishes, and the Muse app receives the completion notification — pushed by *your* code, not by anything built into the SDK.
+What you should see: Muse confirms the start, the e-paper title shows `Pomodoro 00:59` counting down, `Time is up!` when it finishes, and the Muse app receives the completion notification — pushed by *your* code, not by anything built into the SDK.
 
 <div class="get_one_now_container" align="center">
     <a href="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/muse_pomodoro_black.jpg" target="_blank"><p><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/muse_pomodoro_black.jpg" alt="Pomodoro countdown on the reTerminal E1001" width="500"/></p></a>
