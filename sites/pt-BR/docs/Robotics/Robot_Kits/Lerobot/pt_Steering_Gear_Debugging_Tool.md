@@ -1,12 +1,7 @@
 ---
-description: "Como depurar servos SO-ARM com a ferramenta Seeed_RoboController: detectar servos, corrigir IDs, gravar valores neutros e ler o status no Windows, Ubuntu e Mac."
-title: Ferramenta de Depuração SO-Arm
-keywords:
-  - Lerobot
-  - SO-ARM
-  - Robótica
-  - Servo
-  - Calibração
+description: "Use a ferramenta de depuração de servos Seeed SO-101 para detectar servos, alterar seus IDs, definir posições neutras e ler o status."
+title: "Ferramenta de depuração de servos Seeed SO-101"
+keywords: ["Seeed SO-101","depuração de servos lerobot SO-101","Lerobot","SO-ARM","Robótica","Servo","Calibração"]
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_steering_gear_debugging_tool
 last_update:
@@ -14,14 +9,14 @@ last_update:
   author: ZhangJiaQuan
 url: https://wiki.seeedstudio.com/pt-br/lerobot_steering_gear_debugging_tool/
 createdAt: '2026-06-29'
-updatedAt: '2026-09-16'
+updatedAt: '2026-11-24'
 ---
 
 import '/src/css/rebot-wiki-style.css';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Ferramenta de Depuração de Engrenagem de Direção para SO-ARM no LeRobot
+# Ferramenta de depuração de servos Seeed SO-101
 
 <div align="center">
   <img
@@ -29,14 +24,14 @@ import TabItem from '@theme/TabItem';
     width={800}
     height={600}
     style={{height: 'auto'}}
-    alt="Kits de braço robótico SO-ARM100 e SO-ARM101"
+    alt="SO-ARM100 and SO-ARM101 robotic arm kits"
   />
 </div>
 
 <div className="rebot-buy-button-group">
   <span className="rebot-buy-button-glow" aria-hidden="true"></span>
   <a className="rebot-buy-button" href="https://www.seeedstudio.com/SO-101-Assembled-Kit-Pro-p-6691.html" target="_blank" rel="noopener noreferrer">
-    <span>Obtenha o Kit SO-ARM101</span>
+    <span>Adquira o kit SO-ARM101</span>
     <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
       <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
       <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
@@ -48,7 +43,7 @@ import TabItem from '@theme/TabItem';
 
 ## Introdução
 
-A Ferramenta de Depuração de Engrenagem de Direção (Seeed_RoboController) é uma ferramenta gráfica de depuração para braços robóticos SO-ARM no LeRobot. Com esta ferramenta, você pode detectar rapidamente o status dos servos, recalibrar IDs de servos, gravar valores neutros, controlar servos individuais e gerenciar arquivos de calibração do braço robótico, facilitando a montagem, depuração e manutenção dos braços líder e seguidor.
+A ferramenta de depuração de servos (Seeed_RoboController) é uma ferramenta gráfica de depuração para braços robóticos SO-ARM no LeRobot. Com ela, você pode detectar rapidamente o status dos servos, recalibrar seus IDs, gravar valores neutros, controlar servos individualmente e gerenciar arquivos de calibração dos braços robóticos, facilitando a montagem, a depuração e a manutenção dos braços líder e seguidor.
 
 ## 1. Instalação
 
@@ -60,7 +55,7 @@ A Ferramenta de Depuração de Engrenagem de Direção (Seeed_RoboController) é
 
 <h4>Clone o repositório</h4>
 
-<p className="rebot-step-label">Passo 1</p>
+<p className="rebot-step-label">Etapa 1</p>
 
 ```bash
 git clone https://github.com/Seeed-Projects/Seeed_RoboController.git
@@ -75,9 +70,9 @@ git clone https://github.com/Seeed-Projects/Seeed_RoboController.git
 
 <h4>Instale as dependências</h4>
 
-<p className="rebot-step-label">Passo 2</p>
+<p className="rebot-step-label">Etapa 2</p>
 
-Instale as dependências no seu ambiente virtual LeRobot existente. Para uma instalação independente, crie um novo ambiente virtual para evitar afetar o Python do sistema.
+Instale as dependências no ambiente virtual LeRobot existente. Para uma instalação independente, crie um novo ambiente virtual para evitar afetar o Python do sistema.
 
 ```bash
 pip install -r requirements.txt
@@ -92,13 +87,13 @@ pip install -r requirements.txt
 
 <h4>Verifique o ambiente</h4>
 
-<p className="rebot-step-label">Passo 3</p>
+<p className="rebot-step-label">Etapa 3</p>
 
 ```bash
 python setup.py
 ```
 
-Se retornar [OK] Environment check passed, o projeto está pronto para ser executado.
+Se retornar [OK] Verificação do ambiente aprovada, o projeto estará pronto para execução.
 
 </div>
 </section>
@@ -109,10 +104,10 @@ Se retornar [OK] Environment check passed, o projeto está pronto para ser execu
 
 <h4>Inicie a ferramenta</h4>
 
-<p className="rebot-step-label">Passo 4</p>
+<p className="rebot-step-label">Etapa 4</p>
 
 <Tabs defaultValue="interactive">
-<TabItem value="interactive" label="Seleção interativa de porta">
+<TabItem value="interactive" label="Seleção interativa de portas">
 
 Selecione as portas seriais na interface após a inicialização.
 
@@ -123,7 +118,7 @@ python -m src.gui.factory_calibration_tool
 </TabItem>
 <TabItem value="manual" label="Especificar portas manualmente">
 
-Se as portas estiverem ocupadas, você pode especificá-las manualmente. O comando abaixo usa caminhos de dispositivo Linux como exemplo.
+Se as portas estiverem ocupadas, você poderá especificá-las manualmente. O comando abaixo usa exemplos de caminhos de dispositivos Linux.
 
 ```bash
 python -m src.gui.factory_calibration_tool --port1 /dev/ttyUSB0 --port2 /dev/ttyUSB1
@@ -137,9 +132,9 @@ python -m src.gui.factory_calibration_tool --port1 /dev/ttyUSB0 --port2 /dev/tty
 
 </div>
 
-## 2. Primeiros Passos (Aplicável ao Braço Líder e ao Braço Seguidor)
+## 2. Primeiros passos (aplicável aos braços líder e seguidor)
 
-Comece verificando a detecção dos servos. Continue para os dois próximos passos apenas se você ainda suspeitar de IDs de servos duplicados após verificar a fiação e a porta serial.
+Comece verificando a detecção dos servos. Prossiga para as duas etapas seguintes somente se ainda suspeitar de IDs de servo duplicados após verificar a fiação e a porta serial.
 
 <div className="rebot-step-flow">
 
@@ -147,18 +142,18 @@ Comece verificando a detecção dos servos. Continue para os dois próximos pass
 <span className="rebot-step-number">1</span>
 <div className="rebot-step-content">
 
-### Verificar se os servos estão normais {#1-verificar-se-os-servos-estão-normais}
+### Verifique se os servos estão funcionando normalmente {#1-check-whether-the-servos-are-normal}
 
-<p className="rebot-step-label">Passo 1</p>
+<p className="rebot-step-label">Etapa 1</p>
 
-Selecione a porta no seletor de porta serial. A verificação de detecção é aprovada se a ferramenta reconhecer os servos 1–6.
+Selecione a porta no seletor de portas seriais. A verificação de detecção é aprovada se a ferramenta reconhecer os servos de 1 a 6.
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/debug_tool.webp" />
 </div>
 
-Se um servo estiver ausente, verifique sua fiação, depois feche e reabra a ferramenta. Se ele ainda não aparecer, verifique se há IDs de servos duplicados. Por exemplo, executar o comando de calibração de servo por engano pode alterar os IDs dos servos.
+Se um servo não aparecer, verifique sua fiação e feche e reabra a ferramenta. Se ele ainda não aparecer, verifique se há IDs de servo duplicados. Por exemplo, executar o comando de calibração de servos por engano pode alterar os IDs dos servos.
 
 <div align="center">
     <img width={800}
@@ -172,46 +167,46 @@ Se um servo estiver ausente, verifique sua fiação, depois feche e reabra a fer
 <span className="rebot-step-number">2</span>
 <div className="rebot-step-content">
 
-### Remover os chicotes de fios dos servos {#2-remover-os-chicotes-de-fios-dos-servos}
+### Remova os chicotes de fios dos servos {#2-remove-the-servo-wire-harnesses}
 
-<p className="rebot-step-label">Passo 2</p>
+<p className="rebot-step-label">Etapa 2</p>
 
-Primeiro remova o chicote de fios de conexão entre o servo 6 e o servo 5.
+Primeiro, remova o chicote de fios que conecta o servo 6 ao servo 5.
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/03.webp" />
 </div>
 
-Em seguida, remova o chicote de fios de conexão entre o servo 5 e o servo 4.
+Em seguida, remova o chicote de fios que conecta o servo 5 ao servo 4.
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/04.webp" />
 </div>
 
-Remova o chicote de fios de conexão entre o servo 4 e o servo 3.
+Remova o chicote de fios que conecta o servo 4 ao servo 3.
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/05.webp" />
 </div>
 
-Remova o chicote de fios de conexão entre o servo 3 e o servo 2.
+Remova o chicote de fios que conecta o servo 3 ao servo 2.
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/06.webp" />
 </div>
 
-Remova o chicote de fios de conexão entre o servo 2 e o servo 1.
+Remova o chicote de fios que conecta o servo 2 ao servo 1.
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/07.webp" />
 </div>
 
-Remova o chicote de fios de conexão entre o servo 1 e a placa de controle.
+Remova o chicote de fios que conecta o servo 1 à placa de controle.
 
 <div align="center">
     <img width={800}
@@ -225,15 +220,15 @@ Remova o chicote de fios de conexão entre o servo 1 e a placa de controle.
 <span className="rebot-step-number">3</span>
 <div className="rebot-step-content">
 
-### Recalibrar IDs dos servos {#3-recalibrar-ids-dos-servos}
+### Recalibre os IDs dos servos {#3-recalibrate-servo-ids}
 
-<p className="rebot-step-label">Passo 3</p>
+<p className="rebot-step-label">Etapa 3</p>
 
-:::caution Grave IDs de servos um de cada vez
+:::caution Grave os IDs dos servos um de cada vez
 Conecte apenas um servo ao barramento serial ao gravar seu ID. Por exemplo, alterar o ID 4 para 6 altera todos os servos com ID 4 nesse barramento.
 :::
 
-Conecte o servo 6 diretamente à placa controladora, como mostrado. Use o mesmo método para outros servos sem desmontar o braço.
+Conecte o servo 6 diretamente à placa de acionamento, conforme mostrado. Use o mesmo método para os outros servos sem desmontar o braço.
 
 <div align="center">
     <img width={800}
@@ -247,52 +242,52 @@ Se o servo conectado for o servo 6, mas a ferramenta mostrar apenas o ID 4, alte
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/10.png" />
 </div>
 
-Selecione o ID 4 na interface e altere-o para 6. Verifique e corrija os servos restantes um de cada vez.
+Selecione o ID 4 na interface e altere-o para 6. Verifique e corrija os demais servos um de cada vez.
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/11.png" />
 </div>
 
-Reconecte os chicotes de fios dos servos um de cada vez após corrigir os IDs.
+Reconecte os chicotes dos servos um de cada vez após corrigir os IDs.
 
 </div>
 </section>
 
 </div>
 
-### Gravar o valor neutro no servo {#4-gravar-o-valor-neutro-no-servo}
+### Grave o valor neutro no servo {#4-write-the-neutral-value-to-the-servo}
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/12.jpg" />
 </div>
 
-1. Clique em **Serial Port Neutral Test** e compare a posição do braço com a imagem acima. Se elas corresponderem aproximadamente, o valor neutro está correto.
-2. Se não corresponderem, mova o braço para a posição neutra e clique em **Serial Port Neutral Calibration** para salvar a posição atual como o valor neutro do servo.
-3. Sustente o braço antes de clicar em **Serial Port Disable Motors**. Os servos perderão o torque de sustentação.
+1. Clique em **Serial Port Neutral Test** e compare a posição do braço com a imagem acima. Se forem aproximadamente iguais, o valor neutro está correto.
+2. Se não forem iguais, mova o braço para a posição neutra e clique em **Serial Port Neutral Calibration** para salvar a posição atual como o valor neutro do servo.
+3. Apoie o braço antes de clicar em **Serial Port Disable Motors**. Os servos perderão o torque de retenção.
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/13.png" />
 </div>
 
-### Controle de servo único {#5-controle-de-servo-único}
+### Controle individual de servo {#5-single-servo-control}
 
-A interface mostra cada servo em sua posição neutra por padrão.
+Por padrão, a interface mostra cada servo em sua posição neutra.
 
 <div align="center">
     <img width={800}
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/14.png" />
 </div>
 
-#### Ajustar a posição de um servo
+#### Ajuste a posição de um servo
 
-1. Ative o torque para o servo selecionado ou use o controle que ativa o torque para todos os servos.
-2. Mova lentamente o controle deslizante do servo selecionado e observe a movimentação da junta correspondente.
+1. Ative o torque do servo selecionado ou use o controle que ativa o torque de todos os servos.
+2. Mova lentamente o controle deslizante do servo selecionado e observe o movimento da articulação correspondente.
 
-:::caution Atenção aos limites mecânicos
-A estrutura do braço limita o curso das juntas. Mova o controle deslizante lentamente e evite configurá-lo em 0 ou em seu valor máximo. Sustente o braço antes de desativar o torque.
+:::caution Observe os limites mecânicos
+A estrutura do braço limita o movimento das articulações. Mova o controle deslizante lentamente e evite defini-lo como 0 ou como seu valor máximo. Apoie o braço antes de desativar o torque.
 :::
 
 <div align="center">
@@ -300,9 +295,11 @@ A estrutura do braço limita o curso das juntas. Mova o controle deslizante lent
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/debug_tool/21.png" />
 </div>
 
-Você também pode calibrar a posição neutra de um servo individual ou limpar suas posições armazenadas de neutro, mínimo e máximo.
+Você também pode calibrar a posição neutra de um servo individual ou apagar suas posições neutra, mínima e máxima armazenadas.
 
 #### Campos de status do servo
+
+<div className="wiki-responsive-table" role="group" aria-label="Field, Meaning" tabIndex={0}>
 
 | Campo | Significado |
 | --- | --- |
@@ -314,15 +311,21 @@ Você também pode calibrar a posição neutra de um servo individual ou limpar 
 | `Cur` | Corrente |
 | `Mov` | Status de movimento |
 | `Model` | Modelo e permissões |
-| `Status` | Normal, Overcurrent ou Overload |
+| `Status` | Normal, sobrecorrente ou sobrecarga |
 
-### Ferramentas avançadas {#6-ferramentas-avançadas}
+</div>
+
+### Ferramentas avançadas {#6-advanced-tools}
+
+<div className="wiki-responsive-table" role="group" aria-label="Tool, Purpose" tabIndex={0}>
 
 | Ferramenta | Finalidade |
 | --- | --- |
 | Leitura/gravação de registrador | Ler ou gravar dados em um endereço de registrador especificado. |
-| Alterar taxa de baud | Ajustar a taxa de comunicação serial do servo. |
-| Restaurar configurações de fábrica | Redefinir o servo para suas configurações de fábrica. |
+| Alterar taxa de transmissão | Ajustar a taxa de comunicação serial do servo. |
+| Restaurar configurações de fábrica | Redefinir o servo para as configurações de fábrica. |
+
+</div>
 
 <div align="center">
     <img width={800}
