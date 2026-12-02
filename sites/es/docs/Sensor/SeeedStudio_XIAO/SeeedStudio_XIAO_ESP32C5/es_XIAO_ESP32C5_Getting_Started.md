@@ -7,7 +7,7 @@ keywords:
 image: https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/Seeed-Studio-XIAO-ESP32C5_1.webp
 slug: /xiao_esp32c5_getting_started
 last_update:
-  date: 7/9/2026
+  date: 12/01/2026
   author: Zeller
   sidebar_position: 0
 createdAt: '2025-12-15'
@@ -50,24 +50,24 @@ url: https://wiki.seeedstudio.com/es/xiao_esp32c5_getting_started/
     <tbody>
         <tr>
             <th>Procesador</th>
-            <td>ESP32-C5 RISC-V de 32 bits @240 MHz</td>
-            <td>ESP32R8N8 Xtensa LX7 de 32 bits de doble núcleo @240 MHz</td>
-            <td>ESP32-C3 RISC-V de 32 bits @160 MHz</td>
-            <td>ESP32-C6 RISC-V de 32 bits @160 MHz</td>
+            <td>ESP32-C5 RISC-V de 32 bits a 240 MHz</td>
+            <td>ESP32R8N8 Xtensa LX7 de 32 bits y doble núcleo a 240 MHz</td>
+            <td>ESP32-C3 RISC-V de 32 bits a 160 MHz</td>
+            <td>ESP32-C6 RISC-V de 32 bits a 160 MHz</td>
         </tr>
         <tr>
             <th>Conectividad inalámbrica</th>
-            <td>**Wi-Fi 6 de doble banda de 2.4 GHz y 5 GHz** y Bluetooth 5 (LE)</td>
-            <td>Wi-Fi de 2.4 GHz y Bluetooth 5 (LE)</td>
-            <td>Wi-Fi de 2.4 GHz y Bluetooth 5 (LE)</td>
-            <td> Wi-Fi 6 de 2.4 GHz, Bluetooth 5 (LE)</td>
+            <td>**Wi-Fi 6 de doble banda de 2,4 GHz y 5 GHz** y Bluetooth 5 (LE)</td>
+            <td>Wi-Fi de 2,4 GHz y Bluetooth 5 (LE)</td>
+            <td>Wi-Fi de 2,4 GHz y Bluetooth 5 (LE)</td>
+            <td> Wi-Fi 6 de 2,4 GHz, Bluetooth 5 (LE)</td>
         </tr>
         <tr>
             <th>Memoria</th>
-            <td>8 MB PSRAM y 8 MB Flash</td>
-            <td>8 MB PSRAM y 8 MB Flash</td>
-            <td>400 KB SRAM, 4 MB Flash</td>
-            <td>512KB SRAM , 4MB Flash</td>
+            <td>8 MB de PSRAM y 8 MB de memoria flash</td>
+            <td>8 MB de PSRAM y 8 MB de memoria flash</td>
+            <td>400 KB de SRAM, 4 MB de memoria flash</td>
+            <td>512 KB de SRAM, 4 MB de memoria flash</td>
         </tr>
         <tr>
             <th>Interfaces</th>
@@ -77,7 +77,7 @@ url: https://wiki.seeedstudio.com/es/xiao_esp32c5_getting_started/
             <td>I2C / UART / SPI</td>
         </tr>
         <tr>
-            <th>Pines PWM/Analógicos</th>
+            <th>Pines PWM/analógicos</th>
             <td>11 / 5</td>
             <td>11 / 9</td>
             <td>11 / 4</td>
@@ -85,17 +85,17 @@ url: https://wiki.seeedstudio.com/es/xiao_esp32c5_getting_started/
         </tr>
         <tr>
             <th>Botones integrados</th>
-            <td>Botón de reinicio / Boot</td>
-            <td>Botón de reinicio / Boot</td>
-            <td>Botón de reinicio / Boot</td>
-            <td>Botón de reinicio / Botón de Boot</td>
+            <td>Botón de reinicio / arranque</td>
+            <td>Botón de reinicio / arranque</td>
+            <td>Botón de reinicio / arranque</td>
+            <td>Botón de reinicio / botón de arranque</td>
         </tr>
         <tr>
-            <th>LEDs integrados</th>
-            <td>LED de carga / USER LED</td>
-            <td>LED de carga / USER LED</td>
+            <th>LED integrados</th>
+            <td>LED de carga / usuario</td>
+            <td>LED de carga / usuario</td>
             <td>LED de carga</td>
-            <td>LED de carga / USER LED</td>
+            <td>LED de carga / usuario</td>
         </tr>
         <tr>
             <th>Chip de carga de batería</th>
@@ -109,28 +109,28 @@ url: https://wiki.seeedstudio.com/es/xiao_esp32c5_getting_started/
 
 ### Características
 
-- **CPU potente:** ESP32-C5, procesador RISC-V de 32 bits de un solo núcleo que funciona hasta 240 MHz
-- **Subsistema Wi-Fi completo:** Subsistema Wi-Fi 6 de doble banda (2.4 GHz y 5 GHz) compatible con IEEE 802.11 a/b/g/n/ac/ax, que admite Station, SoftAP, operación concurrente SoftAP+Station y modo promiscuo (monitor).
+- **CPU potente:** ESP32-C5, procesador RISC-V de 32 bits y un solo núcleo que funciona hasta a 240 MHz
+- **Subsistema Wi-Fi completo:** Subsistema Wi-Fi 6 de doble banda (2,4 GHz y 5 GHz) compatible con IEEE 802.11 a/b/g/n/ac/ax, que admite los modos estación, SoftAP, funcionamiento simultáneo SoftAP+estación y modo promiscuo (monitor).
 - **Subsistema Bluetooth LE:** Admite funciones de Bluetooth 5 y Bluetooth mesh
-- **Mejor rendimiento RF:** Antena RF externa incluida.
+- **Mejor rendimiento de RF:** Incluye una antena de RF externa.
 - **Chip de carga de batería:** Admite la gestión de carga y descarga de baterías de litio.
-- **Ricos recursos integrados en el chip:** 384 KB de SRAM integrada, 320 KB de ROM
-- **Tamaño ultra pequeño:** Tan pequeño como un pulgar (21x17.8 mm), factor de forma clásico de la serie XIAO para dispositivos wearables y proyectos pequeños
-- **Funciones de seguridad fiables**: Aceleradores de hardware criptográfico que admiten AES-128/256, hash de la familia SHA, HMAC, un periférico dedicado de firma digital y Secure Boot (V2).
-- **Interfaces ricas**: 1×I2C, 1×SPI, 2×UART, hasta 11×GPIO (compatibles con PWM), 5×canales ADC y una interfaz de almohadillas de conexión JTAG (almohadillas en el lado inverso).
-- Componentes en un solo lado, diseño de montaje en superficie
+- **Abundantes recursos integrados:** 384 KB de SRAM y 320 KB de ROM integrados en el chip
+- **Tamaño ultrapequeño:** Tan pequeño como un pulgar (21x17,8 mm), con el formato clásico de la serie XIAO para dispositivos portátiles y proyectos pequeños
+- **Funciones de seguridad fiables**: Aceleradores criptográficos por hardware compatibles con AES-128/256, funciones hash de la familia SHA, HMAC, un periférico dedicado de firma digital y arranque seguro (V2).
+- **Amplia variedad de interfaces**: 1×I2C, 1×SPI, 2×UART, hasta 11×GPIO (compatibles con PWM), 5×canales ADC y una interfaz JTAG con contactos de conexión (en la parte posterior).
+- Componentes en una sola cara y diseño de montaje superficial
 
 ## Descripción general del hardware
 
 <div className="interactive_pinout_container">
-  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=c5" target="_blank" rel="noopener noreferrer">Explora el pinout interactivo</a>
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=c5" target="_blank" rel="noopener noreferrer">Explora el diagrama interactivo de pines</a>
 </div>
 
 ### Parte frontal
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/XIAO_ESP32-C5_front_pinout.png" style={{width:1000, height:'auto'}}/></div>
 
-### Parte trasera
+### Parte posterior
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/XIAO_ESP32-C5_back_pinout.png" style={{width:1000, height:'auto'}}/></div>
 
@@ -138,7 +138,7 @@ url: https://wiki.seeedstudio.com/es/xiao_esp32c5_getting_started/
 
 | Pin XIAO                | Función   | Pin del chip  | Funciones alternativas       | Descripción                  |
 | :--------------------: | :-------: | :-------: | :----------------------: | :-------------------------- |
-| 5V                     | VBUS       |           |                          | Entrada/Salida de alimentación           |
+| 5V                     | VBUS       |           |                          | Entrada/salida de alimentación           |
 | GND                    |            |           |                          |                              |
 | 3V3                    | 3V3_OUT    |           |                          | Salida de alimentación                 |
 | D0                     | Analógico     | GPIO1     | LP_UART_DSRN, LP_GPIO1   | GPIO, ADC                    |
@@ -156,24 +156,24 @@ url: https://wiki.seeedstudio.com/es/xiao_esp32c5_getting_started/
 | MTDI                   |            | GPIO3     | LP_I2C_SCL, LP_GPIO3     | JTAG, ADC                    |
 | MTCK                   |            | GPIO4     | LP_UART_RXD, LP_GPIO4    | JTAG, ADC                    |
 | MTMS                   |            | GPIO2     | LP_I2C_SDA, LP_GPIO2     | JTAG, ADC                    |
-| ADC_BAT                |            | GPIO6    |                          | Leer el valor de voltaje de la batería   |
-| ADC_CRL                |            | GPIO26    |                          | Controla (habilita/deshabilita) el circuito de medición para ahorrar energía.   |
-| Reset                  |            | CHIP_EN   |                          | EN                           |
-| Boot                   |            | GPIO28    |                          | Entrar en modo Boot              |
+| ADC_BAT                |            | GPIO6    |                          | Lee el valor de tensión de BAT   |
+| ADC_CRL                |            | GPIO26    |                          | Controla (activa/desactiva) el circuito de medición para ahorrar energía.   |
+| Reinicio                  |            | CHIP_EN   |                          | EN                           |
+| Arranque                   |            | GPIO28    |                          | Entrar en modo de arranque              |
 | U.FL-R-SMT1            |            | LNA_IN    |                          | Antena UFL                  |
-| CHARGE_LED             |            | VCC_3V3   |                          | CHG-LED_Red                  |
-| USER_LED               |            | GPIO27    |                          | Luz de usuario_Amarillo            |
+| CHARGE_LED             |            | VCC_3V3   |                          | LED de carga rojo                  |
+| USER_LED               |            | GPIO27    |                          | LED de usuario amarillo            |
 ## Primeros pasos
 
-Para permitirte comenzar más rápido con la XIAO ESP32-C5, lee la preparación de hardware y software a continuación para preparar la XIAO.
+Para que puedas empezar a usar XIAO ESP32-C5 más rápidamente, consulta la preparación del hardware y el software a continuación.
 
 ### Hardware
 
 Necesitas preparar lo siguiente:
 
 - 1 x [Seeed Studio XIAO ESP32-C5](https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C5-p-6609.html)
-- 1 x Ordenador
-- 1 x Cable USB tipo C
+- 1 x ordenador
+- 1 x cable USB tipo C
 
 <div class="table-center">
  <table>
@@ -195,18 +195,18 @@ Necesitas preparar lo siguiente:
 </div>
 
 :::tip
-Algunos cables USB solo pueden suministrar energía y no pueden transferir datos. Si no tienes un cable USB o no sabes si tu cable USB puede transmitir datos, puedes consultar [Seeed USB Type-C support USB 3.1](https://www.seeedstudio.com/USB-3-1-Type-C-to-A-Cable-1-Meter-3-1A-p-4085.html).
+Algunos cables USB solo pueden suministrar energía y no pueden transferir datos. Si no tienes un cable USB o no sabes si el tuyo puede transmitir datos, puedes consultar el [cable USB tipo C de Seeed compatible con USB 3.1](https://www.seeedstudio.com/USB-3-1-Type-C-to-A-Cable-1-Meter-3-1A-p-4085.html).
 :::
 
 ### Software
 
-La herramienta de programación recomendada para la XIAO ESP32-C5 es el Arduino IDE, por lo que debes completar la instalación de Arduino como parte de la preparación del software.
+La herramienta de programación recomendada para XIAO ESP32-C5 es Arduino IDE, por lo que debes completar la instalación de Arduino como parte de la preparación del software.
 
 :::tip
-Si es la primera vez que usas Arduino, te recomendamos encarecidamente que consultes [Getting Started with Arduino](https://wiki.seeedstudio.com/es/Getting_Started_with_Arduino/).
+Si es la primera vez que usas Arduino, te recomendamos encarecidamente consultar [Primeros pasos con Arduino](https://wiki.seeedstudio.com/es/Getting_Started_with_Arduino/).
 :::
 
-- **Paso 1.** Descarga e instala la versión estable de Arduino IDE de acuerdo con tu sistema operativo.
+- **Paso 1.** Descarga e instala la versión estable de Arduino IDE correspondiente a tu sistema operativo.
 
   <div class="download_arduino_container" style={{textAlign: 'center'}}>
       <a class="download_arduino_item" href="https://www.arduino.cc/en/software"><strong><span><font color={'FFFFFF'} size={"4"}>Descargar Arduino IDE</font></span></strong></a>
@@ -214,21 +214,21 @@ Si es la primera vez que usas Arduino, te recomendamos encarecidamente que consu
   <br></br>
 
 - **Paso 2.** Inicia la aplicación Arduino.
-- **Paso 3.**  Abre BOARDS MANAGER -> Busca **esp32** -> Instala la versión 3.3.5 o una versión superior
+- **Paso 3.**  Abre BOARDS MANAGER -> Busca **esp32** -> Instala la versión 3.3.5 o una versión posterior
 
  <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/board_2.png" style={{width:800, height:'auto'}}/></div>
 
-### Cargar programa
+### Cargar un programa
 
-Tomemos como ejemplo un programa de iluminación a continuación
+Tomemos como ejemplo el siguiente programa de iluminación
 
-**Paso 1.** Selecciona **XIAO_ESP32C5** y el PUERTO. Si no conoces el PUERTO, puedes volver a insertar y retirar el XIAO_ESP3-2C5 para comprobarlo.
+**Paso 1.** Selecciona **XIAO_ESP32C5** y el puerto. Si no sabes cuál es el puerto, puedes conectar y desconectar el XIAO_ESP3-2C5 para comprobarlo.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/select_board.png" style={{width:800, height:'auto'}}/></div>
 
-**Paso 2.** Pega el código en tu Sketch
+**Paso 2.** Pega el código en tu sketch
 
-**LED_BUILTIN** corresponde al **LED L** en la placa de desarrollo.
+**LED_BUILTIN** corresponde al **LED L** de la placa de desarrollo.
 
 ```cpp
 void setup() {
@@ -248,21 +248,21 @@ void loop() {
 }
 ```
 
-**Paso 3.** Haz clic y carga
+**Paso 3.** Haz clic y carga el programa
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/upload_1.png" style={{width:800, height:'auto'}}/></div><br/>
 
-Demostración del efecto:
+Demostración del resultado:
 
-Después de cargar el programa, verás que el indicador L parpadea a intervalos de 1 segundo y, al mismo tiempo, el monitor serie imprimirá LED ON y LED OFF.
+Después de cargar el programa, verás que el indicador L parpadea a intervalos de 1 segundo y, al mismo tiempo, el monitor serie mostrará LED ENCENDIDO y LED APAGADO.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/upload_2.gif" style={{width:300, height:'auto'}}/></div>
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/uoload_2.png" style={{width:800, height:'auto'}}/></div>
 
-## Modo de sueño profundo
+## Modo de suspensión profunda
 
-El XIAO ESP32-C5 incorpora funciones de sueño profundo y de activación. En este ejemplo se utiliza un disparo de nivel alto en el pin **D0** para despertar el dispositivo del sueño profundo.<br/>
-Es importante tener en cuenta que esta es una opción configurable, ya que el hardware admite tanto disparos de nivel alto como de nivel bajo para adaptarse a diferentes diseños de circuitos.
+El XIAO ESP32-C5 cuenta con funciones de suspensión profunda y activación. Este ejemplo utiliza una señal de nivel alto en el pin **D0** para activar el dispositivo desde la suspensión profunda.<br/>
+Es importante tener en cuenta que esta opción es configurable, ya que el hardware admite señales de activación tanto de nivel alto como de nivel bajo para adaptarse a diferentes diseños de circuitos.
 
 ```cpp
 #define WAKEUP_PIN D0 // LP_GPIO1
@@ -310,40 +310,49 @@ void setup(){
 void loop(){}
 ```
 
-Si eres lo suficientemente rápido como para encender el monitor serie antes de que el XIAO entre en sueño profundo, entonces podrás ver el mensaje de salida como se muestra a continuación. Esto significa que el XIAO ahora está **dormido**. Luego también puedes verlo y activarlo presionando el botón. También puedes observar el estado de encendido y apagado del **LED L** para comprobar si el dispositivo se ha despertado. Una vez que se despierte, mostrará un efecto de parpadeo.
+Si abres el monitor serie con suficiente rapidez antes de que el XIAO entre en suspensión profunda, podrás ver el mensaje de salida que se muestra a continuación. Esto significa que el XIAO está ahora **en suspensión**. También puedes comprobarlo y activarlo pulsando el botón. Puedes observar el estado de encendido o apagado del **LED L** para comprobar si el dispositivo se ha activado. Una vez activado, parpadeará.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/deepsleepmode_1.png" style={{width:800, height:'auto'}}/></div>
 
 :::tip
-Después de entrar en el modo de sueño profundo, el puerto del XIAO desaparecerá y tendrás que despertarlo para volver a ver su número de puerto.
+Después de entrar en el modo de suspensión profunda, el puerto del XIAO desaparecerá y tendrás que activarlo para volver a ver su número de puerto.
 :::
 
 :::caution
-El XIAO ESP32-C5 admite activación por GPIO y por temporizador. Para evitar la pérdida de capacidades de depuración de hardware y el aumento de la dificultad en el flasheo de firmware durante el desarrollo de bajo consumo, se recomienda encarecidamente que los pines JTAG (MTMS, MTDI, MTCK, MTDO) se reserven para uso exclusivo y no se utilicen como fuentes de activación para el modo de sueño profundo.
+El XIAO ESP32-C5 admite la activación mediante GPIO y temporizador. Para evitar la pérdida de las capacidades de depuración de hardware y una mayor dificultad al flashear el firmware durante el desarrollo de bajo consumo, se recomienda encarecidamente reservar los pines JTAG (MTMS, MTDI, MTCK, MTDO) para su uso específico y no emplearlos como fuentes de activación del modo de suspensión profunda.
 :::
 
 ## Uso de la batería
 
-El XIAO ESP32-C5 es capaz de utilizar una batería de litio de 3,7 V como entrada de alimentación. Puedes consultar el siguiente diagrama para el método de cableado.
+El XIAO ESP32-C5 puede utilizar una batería de litio de 3,7 V como fuente de alimentación. Puedes consultar el siguiente diagrama para conocer el método de conexión.
 
 <div align="center"><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/battery_wiring.png" alt="pir" width="800" height="auto"/></div>
 
 :::caution
-Ten cuidado de no cortocircuitar los terminales positivo y negativo y quemar la batería y el equipo al soldar.
+Al soldar, ten cuidado de no cortocircuitar los terminales positivo y negativo y quemar la batería y el equipo.
 :::
 
-**Instrucciones sobre el uso de baterías:**
+**Instrucciones para el uso de baterías:**
 
-1. Utiliza baterías calificadas que cumplan con las especificaciones.
-2. El XIAO puede conectarse a tu dispositivo informático mediante un cable de datos mientras utiliza la batería; ten la seguridad de que el XIAO tiene un chip de protección de circuito incorporado, lo cual es seguro.
-3. Cuando el XIAO ESP32-C5 se alimenta con una batería, el **LED C** se encenderá. Puedes usar esto como base para determinar si se ha realizado la gestión de carga.
+1. Utiliza baterías homologadas que cumplan las especificaciones.
+2. El XIAO puede conectarse al ordenador mediante un cable de datos mientras utiliza la batería. Puedes estar tranquilo, ya que el XIAO incorpora un chip de protección de circuitos que garantiza la seguridad.
+3. Cuando el XIAO ESP32-C5 recibe alimentación de una batería, el **LED C** se encenderá. Puedes utilizarlo para determinar si se ha realizado la gestión de carga.
+
+:::note
+
+**Limitación de alimentación por batería de la placa de expansión**
+
+Cuando el XIAO ESP32-C5 está conectado a la [placa de expansión XIAO](https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html), alimentar únicamente el conector JST de la placa de expansión con una batería LiPo de 3,7 V **no puede suministrar alimentación estable al C5**.
+
+Esto ocurre porque la salida regulada de 3,3 V de la placa de expansión se conecta al pin `3V3_OUT` del C5, que es un pin de salida de alimentación con protección contra corriente inversa.
+:::
 
 ### Comprobar el voltaje de la batería
 
-El XIAO ESP32-C5 está equipado con el chip de carga de batería SGM40567 y el chip de adquisición de voltaje de batería TPS22916CYFPR. Puedes habilitar el **BAT_VOLT_PIN_EN** para activar la función de adquisición de voltaje de la batería y leer el voltaje de la batería a través del **BAT_VOLT_PIN**.
+El XIAO ESP32-C5 está equipado con el chip de carga de batería SGM40567 y el chip de adquisición de voltaje de batería TPS22916CYFPR. Puedes habilitar **BAT_VOLT_PIN_EN** para activar la función de adquisición del voltaje de la batería y leerlo a través de **BAT_VOLT_PIN**.
 
 :::tip
-En el XIAO ESP32C5, el pin correspondiente a BAT_VOLT_PIN es GPIO6, y el pin correspondiente a BAT_VOLT_PIN_EN es GPIO26.
+En el XIAO ESP32C5, el pin correspondiente a BAT_VOLT_PIN es GPIO6 y el pin correspondiente a BAT_VOLT_PIN_EN es GPIO26.
 :::
 
 ```cpp
@@ -369,33 +378,33 @@ void loop() {
 
 - **`analogReadMilliVolts(BAT_Voltage_Read)`**
 
-  - Esta función se utiliza para leer el voltaje analógico actual desde el pin `BAT_VOLT_PIN` y devolver un valor de voltaje calibrado en milivoltios (mV).
-  - A diferencia de la `analogRead()` convencional, que solo proporciona un valor ADC bruto, `analogReadMilliVolts()` aplica automáticamente los parámetros de calibración de fábrica integrados en el chip. Esto da como resultado una mayor precisión, una mejor linealidad en la medición de voltaje y elimina la necesidad de una conversión manual de ADC a voltaje.
-  - Durante el proceso de muestreo de voltaje, se realiza un **muestreo repetido 16 veces** mediante un bucle `for`, y los resultados se acumulan. El propósito del muestreo múltiple es suprimir el ruido transitorio y los errores discretos, mejorando así la estabilidad de la medición. Finalmente, el valor acumulado se divide por el número de muestras (16) para obtener un valor de voltaje promedio más suave y fiable.
+  - Esta función se utiliza para leer el voltaje analógico actual del pin `BAT_VOLT_PIN` y devolver un valor de voltaje calibrado en milivoltios (mV).
+  - A diferencia de la función convencional `analogRead()`, que solo proporciona un valor ADC sin procesar, `analogReadMilliVolts()` aplica automáticamente los parámetros de calibración de fábrica integrados en el chip. Esto proporciona una mayor precisión y una mejor linealidad en la medición del voltaje, y elimina la necesidad de convertir manualmente el valor ADC a voltaje.
+  - Durante el proceso de muestreo del voltaje, se realiza un **muestreo repetido 16 veces** mediante un bucle `for` y se acumulan los resultados. El propósito del muestreo múltiple es reducir el ruido transitorio y los errores discretos, mejorando así la estabilidad de la medición. Por último, el valor acumulado se divide por el número de muestras (16) para obtener un valor de voltaje promedio más uniforme y fiable.
 
 <div align="center"><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/battery_print_1.png" alt="pir" width="800" height="auto"/></div>
 
 :::tip
-Según la hoja de datos, el rango efectivo de medición del ESP32-C5 cubre 0~3300 mV. Por lo tanto, el circuito de adquisición de voltaje de batería incorporado del XIAO ESP32-C5 está diseñado con dos resistencias de 100K para la división de voltaje, lo que permite una lectura precisa de los valores.
+Según la hoja de datos, el rango de medición efectivo del ESP32-C5 abarca de 0 a 3300 mV. Por lo tanto, el circuito integrado de adquisición del voltaje de la batería del XIAO ESP32-C5 está diseñado con dos resistencias de 100K para dividir el voltaje, lo que permite leer los valores con precisión.
 :::
 
 ## Recursos
 
 **Diseño de hardware**
-- **📄[Datasheet]** [Espressif ESP32-C5 Datasheet](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/esp32-c5_datasheet_en.pdf )
-- **📄[Esquemático]** [Esquemático del XIAO ESP32-C5](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/Seeed_Studio_XIAO_ESP32C5.pdf )
+- **📄[Hoja de datos]** [Hoja de datos del Espressif ESP32-C5](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/esp32-c5_datasheet_en.pdf )
+- **📄[Esquema]** [Esquema del XIAO ESP32-C5](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/Seeed_Studio_XIAO_ESP32C5.pdf )
 - **🗃️[Archivos de diseño de PCB]** [Proyecto KiCad del XIAO ESP32-C5](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/Seeed_Studio_XIAO_ESP32C5.zip )
 - **🗃️[Bibliotecas de diseño de PCB]** 
-  - [Huella KiCad de la Serie XIAO](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip)
-  - [Símbolos SCH KiCad de la Serie XIAO](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
-- **📄[Diagrama de pines]** [Hoja de pines del XIAO ESP32-C5](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/XIAO_ESP32C5_Pinout.xlsx )
+  - [Huellas de KiCad de XIAO Serie](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip)
+  - [Símbolos esquemáticos de KiCad de XIAO Serie](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
+- **📄[Diagrama de pines]** [Hoja de distribución de pines del XIAO ESP32-C5](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/XIAO_ESP32C5_Pinout.xlsx )
 
 **Diseño mecánico**
 - **📄[Modelo 3D]** [Modelo 3D del XIAO ESP32-C5](https://grabcad.com/library/seeed-studio-xiao-esp32-c5-1 )
 
-## Soporte técnico y debate sobre el producto
+## Soporte técnico y debate sobre productos
 
-Gracias por elegir nuestros productos. Estamos aquí para ofrecerte diferentes tipos de soporte y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para adaptarnos a diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte distintos tipos de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

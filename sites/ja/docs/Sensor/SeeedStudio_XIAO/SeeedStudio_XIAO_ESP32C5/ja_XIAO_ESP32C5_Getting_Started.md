@@ -1,5 +1,5 @@
 ---
-title: Seeed Studio XIAO ESP32-C5 入門ガイド
+title: Seeed Studio XIAO ESP32-C5 入門
 description: ''
 keywords:
   - xiao
@@ -7,7 +7,7 @@ keywords:
 image: https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/Seeed-Studio-XIAO-ESP32C5_1.webp
 slug: /xiao_esp32c5_getting_started
 last_update:
-  date: 7/9/2026
+  date: 12/01/2026
   author: Zeller
   sidebar_position: 0
 createdAt: '2025-12-15'
@@ -50,10 +50,10 @@ url: https://wiki.seeedstudio.com/ja/xiao_esp32c5_getting_started/
     <tbody>
         <tr>
             <th>プロセッサ</th>
-            <td>ESP32-C5 RISC-V 32-bit @240 MHz</td>
-            <td>ESP32R8N8 32-bit Xtensa LX7 デュアルコア @240 MHz</td>
-            <td>ESP32-C3 32-bit RISC-V @160 MHz</td>
-            <td>ESP32-C6 32-bit RISC-V @160 MHz</td>
+            <td>ESP32-C5 RISC-V 32ビット @240 MHz</td>
+            <td>ESP32R8N8 32ビット Xtensa LX7 デュアルコア @240 MHz</td>
+            <td>ESP32-C3 32ビット RISC-V @160 MHz</td>
+            <td>ESP32-C6 32ビット RISC-V @160 MHz</td>
         </tr>
         <tr>
             <th>無線接続</th>
@@ -64,10 +64,10 @@ url: https://wiki.seeedstudio.com/ja/xiao_esp32c5_getting_started/
         </tr>
         <tr>
             <th>メモリ</th>
-            <td>8 MB PSRAM & 8 MB Flash</td>
-            <td>8 MB PSRAM & 8 MB Flash</td>
-            <td>400 KB SRAM, 4 MB Flash</td>
-            <td>512KB SRAM , 4MB Flash</td>
+            <td>8 MB PSRAM & 8 MB フラッシュ</td>
+            <td>8 MB PSRAM & 8 MB フラッシュ</td>
+            <td>400 KB SRAM、4 MB フラッシュ</td>
+            <td>512KB SRAM、4MB フラッシュ</td>
         </tr>
         <tr>
             <th>インターフェース</th>
@@ -85,17 +85,17 @@ url: https://wiki.seeedstudio.com/ja/xiao_esp32c5_getting_started/
         </tr>
         <tr>
             <th>オンボードボタン</th>
-            <td>Reset / Boot ボタン</td>
-            <td>Reset / Boot ボタン</td>
-            <td>Reset / Boot ボタン</td>
-            <td>Reset ボタン / Boot ボタン</td>
+            <td>リセット / ブートボタン</td>
+            <td>リセット / ブートボタン</td>
+            <td>リセット / ブートボタン</td>
+            <td>リセットボタン / ブートボタン</td>
         </tr>
         <tr>
             <th>オンボード LED</th>
-            <td>充電 / USER LED</td>
-            <td>充電 / USER LED</td>
+            <td>充電 / ユーザー LED</td>
+            <td>充電 / ユーザー LED</td>
             <td>充電 LED</td>
-            <td>充電 / USER LED</td>
+            <td>充電 / ユーザー LED</td>
         </tr>
         <tr>
             <th>バッテリー充電チップ</th>
@@ -109,21 +109,21 @@ url: https://wiki.seeedstudio.com/ja/xiao_esp32c5_getting_started/
 
 ### 特長
 
-- **高性能 CPU：** ESP32-C5、最大 240 MHz で動作する 32­bit RISC­-V シングルコアプロセッサ
-- **完全な Wi­Fi サブシステム：** IEEE 802.11 a/b/g/n/ac/ax に準拠したデュアルバンド Wi-Fi 6 サブシステム（2.4 GHz および 5 GHz）で、Station、SoftAP、SoftAP+Station 同時動作、およびプロミスキャス（モニタ）モードをサポートします。
+- **高性能 CPU：** 最大 240 MHz で動作する ESP32-C5、32ビット RISC-V シングルコアプロセッサ
+- **充実した Wi-Fi サブシステム：** IEEE 802.11 a/b/g/n/ac/ax に準拠したデュアルバンド Wi-Fi 6 サブシステム（2.4 GHz および 5 GHz）。ステーション、ソフト AP、ソフト AP とステーションの同時動作、およびプロミスキャス（モニター）モードをサポートします。
 - **Bluetooth LE サブシステム：** Bluetooth 5 および Bluetooth メッシュの機能をサポート
-- **優れた RF 性能：** 外部 RF アンテナを搭載。
+- **優れた RF 性能：** 外部 RF アンテナを付属。
 - **バッテリー充電チップ：** リチウムバッテリーの充放電管理をサポート。
-- **豊富なオンチップリソース：** 384 KB オンチップ SRAM、320 KB ROM
-- **超小型サイズ：** 親指ほどの大きさ（21x17.8mm）の XIAO シリーズクラシックフォームファクタで、ウェアラブルデバイスや小型プロジェクトに最適
-- **信頼性の高いセキュリティ機能：** AES-128/256、SHA ファミリハッシュ、HMAC、専用デジタル署名ペリフェラル、および Secure Boot (V2) をサポートする暗号ハードウェアアクセラレータ。
-- **豊富なインターフェース：** 1×I2C、1×SPI、2×UART、最大 11×GPIO（PWM 対応）、5×ADC チャンネル、および JTAG（裏面パッド）のボンディングパッドインターフェース。
-- 片面実装コンポーネント、表面実装設計
+- **豊富なオンチップリソース：** 384 KB のオンチップ SRAM、320 KB の ROM
+- **超小型サイズ：** 親指ほどの大きさ（21x17.8mm）の XIAO シリーズの定番フォームファクターで、ウェアラブルデバイスや小規模なプロジェクトに適しています
+- **信頼性の高いセキュリティ機能**：AES-128/256、SHA ファミリーのハッシュ、HMAC をサポートする暗号化ハードウェアアクセラレータ、専用のデジタル署名周辺機器、およびセキュアブート（V2）。
+- **豊富なインターフェース**：1×I2C、1×SPI、2×UART、最大 11×GPIO（PWM 対応）、5×ADC チャンネル、および JTAG（裏面のパッド）ボンディングパッドインターフェース。
+- 片面部品実装、表面実装設計
 
 ## ハードウェア概要
 
 <div className="interactive_pinout_container">
-  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=c5" target="_blank" rel="noopener noreferrer">インタラクティブピン配置を確認</a>
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=c5" target="_blank" rel="noopener noreferrer">インタラクティブなピン配置を見る</a>
 </div>
 
 ### 表面
@@ -136,43 +136,43 @@ url: https://wiki.seeedstudio.com/ja/xiao_esp32c5_getting_started/
 
 ## ピンマップ
 
-| XIAO ピン              | 機能       | チップピン | 代替機能                    | 説明                          |
+| XIAO ピン                | 機能   | チップピン  | 代替機能       | 説明                  |
 | :--------------------: | :-------: | :-------: | :----------------------: | :-------------------------- |
-| 5V                     | VBUS       |           |                          | 電源入力/出力                |
+| 5V                     | VBUS       |           |                          | 電源入力/出力           |
 | GND                    |            |           |                          |                              |
-| 3V3                    | 3V3_OUT    |           |                          | 電源出力                     |
-| D0                     | アナログ   | GPIO1     | LP_UART_DSRN, LP_GPIO1   | GPIO、ADC                    |
+| 3V3                    | 3V3_OUT    |           |                          | 電源出力                 |
+| D0                     | アナログ     | GPIO1     | LP_UART_DSRN, LP_GPIO1   | GPIO, ADC                    |
 | D1                     |            | GPIO0     | LP_UART_DTRN, LP_GPIO0   | GPIO                         |
 | D2                     |            | GPIO25    |                          | GPIO                         |
 | D3                     |            | GPIO7     | SDIO_DATA1               | GPIO                         |
-| D4                     | SDA        | GPIO23    |                          | GPIO、I2C データ             |
-| D5                     | SCL        | GPIO24    |                          | GPIO、I2C クロック           |
-| D6                     | TX         | GPIO11    |                          | GPIO、UART 送信              |
-| D7                     | RX         | GPIO12    |                          | GPIO、UART 受信              |
-| D8                     | SCK        | GPIO8     |                          | GPIO、SPI クロック           |
-| D9                     | MISO       | GPIO9     |                          | GPIO、SPI データ             |
-| D10                    | MOSI       | GPIO10    |                          | GPIO、SPI データ             |
+| D4                     | SDA        | GPIO23    |                          | GPIO、I2C データ               |
+| D5                     | SCL        | GPIO24    |                          | GPIO、I2C クロック              |
+| D6                     | TX         | GPIO11    |                          | GPIO、UART 送信          |
+| D7                     | RX         | GPIO12    |                          | GPIO、UART 受信           |
+| D8                     | SCK        | GPIO8     |                          | GPIO、SPI クロック              |
+| D9                     | MISO       | GPIO9     |                          | GPIO、SPI データ               |
+| D10                    | MOSI       | GPIO10    |                          | GPIO、SPI データ               |
 | MTDO                   |            | GPIO5     | LP_UART_TXD, LP_GPIO5    | JTAG                         |
-| MTDI                   |            | GPIO3     | LP_I2C_SCL, LP_GPIO3     | JTAG、ADC                    |
-| MTCK                   |            | GPIO4     | LP_UART_RXD, LP_GPIO4    | JTAG、ADC                    |
-| MTMS                   |            | GPIO2     | LP_I2C_SDA, LP_GPIO2     | JTAG、ADC                    |
-| ADC_BAT                |            | GPIO6    |                          | BAT 電圧値を読み取る         |
-| ADC_CRL                |            | GPIO26    |                          | 省電力のため測定回路を制御（有効/無効）します。   |
-| Reset                  |            | CHIP_EN   |                          | EN                           |
-| Boot                   |            | GPIO28    |                          | ブートモードに入る           |
-| U.FL-R-SMT1            |            | LNA_IN    |                          | UFL アンテナ                 |
-| CHARGE_LED             |            | VCC_3V3   |                          | CHG-LED_赤                   |
+| MTDI                   |            | GPIO3     | LP_I2C_SCL, LP_GPIO3     | JTAG, ADC                    |
+| MTCK                   |            | GPIO4     | LP_UART_RXD, LP_GPIO4    | JTAG, ADC                    |
+| MTMS                   |            | GPIO2     | LP_I2C_SDA, LP_GPIO2     | JTAG, ADC                    |
+| ADC_BAT                |            | GPIO6    |                          | BAT 電圧値を読み取る   |
+| ADC_CRL                |            | GPIO26    |                          | 省電力のために測定回路を制御（有効化/無効化）する。   |
+| リセット                  |            | CHIP_EN   |                          | EN                           |
+| ブート                   |            | GPIO28    |                          | ブートモードに入る              |
+| U.FL-R-SMT1            |            | LNA_IN    |                          | UFL アンテナ                  |
+| CHARGE_LED             |            | VCC_3V3   |                          | 充電 LED_赤                  |
 | USER_LED               |            | GPIO27    |                          | ユーザーライト_黄            |
 ## はじめに
 
-XIAO ESP32-C5 をすばやく使い始められるように、以下のハードウェアおよびソフトウェアの準備を読んで、XIAO を準備してください。
+XIAO ESP32-C5 をすぐに使い始められるよう、以下のハードウェアとソフトウェアの準備を確認し、XIAO を準備してください。
 
 ### ハードウェア
 
-次のものを用意する必要があります：
+以下のものを用意してください：
 
 - 1 x [Seeed Studio XIAO ESP32-C5](https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C5-p-6609.html)
-- 1 x コンピュータ
+- 1 x コンピューター
 - 1 x USB Type-C ケーブル
 
 <div class="table-center">
@@ -195,40 +195,40 @@ XIAO ESP32-C5 をすばやく使い始められるように、以下のハード
 </div>
 
 :::tip
-一部の USB ケーブルは電源供給のみで、データ転送ができません。USB ケーブルを持っていない場合や、お使いの USB ケーブルがデータ転送に対応しているか分からない場合は、[Seeed USB Type-C support USB 3.1](https://www.seeedstudio.com/USB-3-1-Type-C-to-A-Cable-1-Meter-3-1A-p-4085.html) を確認してください。
+USB ケーブルの中には、電源供給のみが可能で、データを転送できないものがあります。USB ケーブルをお持ちでない場合や、お使いの USB ケーブルがデータ転送に対応しているか分からない場合は、[USB 3.1 対応 Seeed USB Type-C ケーブル](https://www.seeedstudio.com/USB-3-1-Type-C-to-A-Cable-1-Meter-3-1A-p-4085.html)をご確認ください。
 :::
 
 ### ソフトウェア
 
-XIAO ESP32-C5 に推奨される開発ツールは Arduino IDE です。そのため、ソフトウェアの準備として Arduino のインストールを完了する必要があります。
+XIAO ESP32-C5 の推奨プログラミングツールは Arduino IDE です。そのため、ソフトウェアの準備として Arduino のインストールを完了する必要があります。
 
 :::tip
-初めて Arduino を使用する場合は、[Getting Started with Arduino](https://wiki.seeedstudio.com/ja/Getting_Started_with_Arduino/) を参照することを強くお勧めします。
+Arduino を初めて使用する場合は、[Arduino 入門](https://wiki.seeedstudio.com/ja/Getting_Started_with_Arduino/)を参照することを強くお勧めします。
 :::
 
-- **Step 1.** お使いのオペレーティングシステムに応じて、安定版の Arduino IDE をダウンロードしてインストールします。
+- **ステップ 1.** お使いのオペレーティングシステムに合わせて、Arduino IDE の安定版をダウンロードしてインストールします。
 
   <div class="download_arduino_container" style={{textAlign: 'center'}}>
       <a class="download_arduino_item" href="https://www.arduino.cc/en/software"><strong><span><font color={'FFFFFF'} size={"4"}>Arduino IDE をダウンロード</font></span></strong></a>
   </div>
   <br></br>
 
-- **Step 2.** Arduino アプリケーションを起動します。
-- **Step 3.**  BOARDS MANAGER を開き、**esp32** を検索し、バージョン 3.3.5 以上をインストールします。
+- **ステップ 2.** Arduino アプリケーションを起動します。
+- **ステップ 3.**  BOARDS MANAGER を開く -> **esp32** を検索 -> バージョン 3.3.5 以降をインストール
 
  <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/board_2.png" style={{width:800, height:'auto'}}/></div>
 
-### プログラムのアップロード
+### プログラムの書き込み
 
-以下では、点灯プログラムを例として説明します
+以下では、点灯プログラムを例に説明します。
 
-**ステップ 1.** **XIAO_ESP32C5** とポートを選択します。ポートが分からない場合は、XIAO_ESP3-2C5 を抜き差しして確認してください。
+**ステップ 1.** **XIAO_ESP32C5** とポートを選択します。ポートがわからない場合は、XIAO_ESP3-2C5 を抜き差しして確認できます。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/select_board.png" style={{width:800, height:'auto'}}/></div>
 
-**ステップ 2.** スケッチにコードを貼り付けます
+**ステップ 2.** スケッチにコードを貼り付けます。
 
-**LED_BUILTIN** は、開発ボード上の **L LED** に対応します。
+**LED_BUILTIN** は開発ボード上の **L LED** に対応します。
 
 ```cpp
 void setup() {
@@ -248,21 +248,21 @@ void loop() {
 }
 ```
 
-**ステップ 3.** クリックしてアップロードします
+**ステップ 3.** クリックして書き込みます。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/upload_1.png" style={{width:800, height:'auto'}}/></div><br/>
 
 動作例：
 
-プログラムをアップロードすると、L インジケータが 1 秒間隔で点滅し、同時にシリアルモニタには LED ON と LED OFF が表示されます。
+プログラムを書き込むと、L インジケーターが 1 秒間隔で点滅し、同時にシリアルモニターに LED の点灯と消灯が表示されます。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/upload_2.gif" style={{width:300, height:'auto'}}/></div>
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/uoload_2.png" style={{width:800, height:'auto'}}/></div>
 
 ## ディープスリープモード
 
-XIAO ESP32-C5 には、ディープスリープおよびウェイクアップ機能が搭載されています。この例では、ピン **D0** のハイレベルトリガを利用して、ディープスリープからデバイスをウェイクアップします。<br/>
-これはハードウェアがハイレベルおよびローレベルトリガの両方をサポートしており、さまざまな回路設計に対応できるよう、設定可能なオプションであることに注意してください。
+XIAO ESP32-C5 はディープスリープ機能とウェイクアップ機能を備えています。この例では、ピン **D0** のハイレベルトリガーを使用して、デバイスをディープスリープから復帰させます。<br/>
+ハードウェアはさまざまな回路設計に対応するため、ハイレベルとローレベルの両方のトリガーをサポートしており、この設定は変更可能です。
 
 ```cpp
 #define WAKEUP_PIN D0 // LP_GPIO1
@@ -310,37 +310,46 @@ void setup(){
 void loop(){}
 ```
 
-XIAO がディープスリープに入る前に素早くシリアルモニタをオンにできれば、下図のようなメッセージ出力を確認できます。これは、XIAO が現在**スリープ状態**であることを意味します。その後、ボタンを押すことで状態を確認し、起動させることもできます。また、デバイスがウェイクアップしたかどうかを確認するために、**L LED** のオン・オフ状態を観察することもできます。ウェイクアップすると、点滅動作を示します。
+XIAO がディープスリープに入る前に素早くシリアルモニターを開くと、以下のようなメッセージが表示されます。これは XIAO が**スリープ中**であることを意味します。その後、ボタンを押して復帰させ、状態を確認できます。また、**L LED** の点灯状態を観察することで、デバイスが復帰したかどうかを確認できます。復帰すると、LED が点滅します。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/deepsleepmode_1.png" style={{width:800, height:'auto'}}/></div>
 
 :::tip
-ディープスリープモードに入ると、XIAO のポートは表示されなくなり、再びポート番号を確認するにはウェイクアップさせる必要があります！
+ディープスリープモードに入ると XIAO のポートが表示されなくなります。ポート番号を再び確認するには、XIAO を復帰させる必要があります。
 :::
 
 :::caution
-XIAO ESP32-C5 は GPIO ウェイクアップおよびタイマーウェイクアップをサポートしています。低消費電力開発時にハードウェアデバッグ機能の喪失やファームウェア書き込みの難易度が上がることを防ぐため、JTAG（MTMS、MTDI、MTCK、MTDO）ピンは専用として確保し、ディープスリープモードのウェイクアップソースとして使用しないことを強く推奨します。
+XIAO ESP32-C5 は GPIO ウェイクアップとタイマーウェイクアップをサポートしています。低消費電力開発時にハードウェアデバッグ機能が失われたり、ファームウェアの書き込みが困難になったりすることを防ぐため、JTAG（MTMS、MTDI、MTCK、MTDO）ピンは専用用途に確保し、ディープスリープモードのウェイクアップソースとして使用しないことを強く推奨します。
 :::
 
 ## バッテリーの使用
 
-XIAO ESP32-C5 は、3.7V リチウムバッテリーを電源入力として使用することができます。配線方法については、以下の図を参照してください。
+XIAO ESP32-C5 は、3.7V リチウムバッテリーを電源入力として使用できます。配線方法については、以下の図を参照してください。
 
 <div align="center"><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/battery_wiring.png" alt="pir" width="800" height="auto"/></div>
 
 :::caution
-はんだ付けの際には、プラス端子とマイナス端子を短絡させてバッテリーや機器を損傷させないよう、十分注意してください。
+はんだ付けの際は、プラス端子とマイナス端子をショートさせてバッテリーや機器を焼損しないように注意してください。
 :::
 
 **バッテリー使用上の注意：**
 
-1. 規格を満たした認定バッテリーを使用してください。
-2. バッテリー使用中でも、XIAO はデータケーブルを介してコンピュータ機器に接続できます。XIAO には保護回路チップが内蔵されているため、安全にご使用いただけます。
-3. XIAO ESP32-C5 がバッテリーで給電されている場合、**C LED** が点灯します。これを基準として、充電管理が行われているかどうかを判断できます。
+1. 仕様を満たす適切なバッテリーを使用してください。
+2. バッテリー使用中でも、XIAO をデータケーブルでコンピューターに接続できます。XIAO には回路保護チップが内蔵されているため、安全に使用できます。
+3. XIAO ESP32-C5 にバッテリーから電力を供給すると、**C LED** が点灯します。これを充電管理が行われているかどうかの判断に利用できます。
+
+:::note
+
+**拡張ボードのバッテリー給電に関する制限**
+
+XIAO ESP32-C5 を [XIAO 拡張ボード](https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html)に接続した場合、拡張ボードの JST コネクターにのみ 3.7 V LiPo バッテリーから電力を供給しても、**C5 に安定した電力を供給することはできません**。
+
+これは、拡張ボードの安定化された 3.3 V 出力が、逆電流保護機能を備えた電源出力ピンである C5 の `3V3_OUT` ピンに接続されているためです。
+:::
 
 ### バッテリー電圧の確認
 
-XIAO ESP32-C5 には、SGM40567 バッテリー充電チップと TPS22916CYFPR バッテリー電圧取得チップが搭載されています。**BAT_VOLT_PIN_EN** を有効にすることでバッテリー電圧取得機能を起動し、**BAT_VOLT_PIN** を通じてバッテリー電圧を読み取ることができます。
+XIAO ESP32-C5 には、SGM40567 バッテリー充電チップと TPS22916CYFPR バッテリー電圧取得チップが搭載されています。**BAT_VOLT_PIN_EN** を有効にしてバッテリー電圧取得機能を起動し、**BAT_VOLT_PIN** を通じてバッテリー電圧を読み取ることができます。
 
 :::tip
 XIAO ESP32C5 では、BAT_VOLT_PIN に対応するピンは GPIO6、BAT_VOLT_PIN_EN に対応するピンは GPIO26 です。
@@ -369,33 +378,33 @@ void loop() {
 
 - **`analogReadMilliVolts(BAT_Voltage_Read)`**
 
-  - この関数は、`BAT_VOLT_PIN` ピンから現在のアナログ電圧を読み取り、ミリボルト（mV）単位の較正済み電圧値を返すために使用されます。
-  - 従来の `analogRead()` が生の ADC 値のみを提供するのとは異なり、`analogReadMilliVolts()` はチップに組み込まれた工場出荷時のキャリブレーションパラメータを自動的に適用します。これにより、電圧測定の精度が向上し、線形性が改善され、手動での ADC から電圧への変換が不要になります。
-  - 電圧サンプリング処理中は、`for` ループを通じて **16 回の繰り返しサンプリング** を行い、その結果を加算します。複数回サンプリングを行う目的は、瞬間的なノイズや離散誤差を抑制し、測定の安定性を高めることです。最後に、累積値をサンプル数（16）で割ることで、より滑らかで信頼性の高い平均電圧値を得ます。
+  - この関数は、`BAT_VOLT_PIN` ピンから現在のアナログ電圧を読み取り、校正済みの電圧値をミリボルト（mV）単位で返します。
+  - 生の ADC 値のみを返す従来の `analogRead()` とは異なり、`analogReadMilliVolts()` はチップに組み込まれた工場出荷時の校正パラメーターを自動的に適用します。これにより、電圧測定の精度と直線性が向上し、ADC 値を手動で電圧に変換する必要がなくなります。
+  - 電圧のサンプリングでは、`for` ループを使用して**16 回の繰り返しサンプリング**を行い、結果を累積します。複数回サンプリングする目的は、過渡的なノイズやばらつきによる誤差を抑え、測定の安定性を向上させることです。最後に、累積値をサンプル数（16）で割ることで、より滑らかで信頼性の高い平均電圧値を得ます。
 
 <div align="center"><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/battery_print_1.png" alt="pir" width="800" height="auto"/></div>
 
 :::tip
-データシートによると、ESP32-C5 の有効測定範囲は 0～3300 mV をカバーしています。そのため、XIAO ESP32-C5 の内蔵バッテリー電圧取得回路は、2 つの 100K 抵抗による分圧設計となっており、値を正確に読み取ることができます。
+データシートによると、ESP32-C5 の有効測定範囲は 0～3300 mV です。そのため、XIAO ESP32-C5 の内蔵バッテリー電圧取得回路は、2 つの 100K 抵抗で分圧するように設計されており、値を正確に読み取ることができます。
 :::
 
 ## リソース
 
 **ハードウェア設計**
-- **📄[Datasheet]** [Espressif ESP32-C5 データシート](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/esp32-c5_datasheet_en.pdf )
-- **📄[Schematic]** [XIAO ESP32-C5 回路図](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/Seeed_Studio_XIAO_ESP32C5.pdf )
-- **🗃️[PCB Design Files]** [XIAO ESP32-C5 KiCad プロジェクト](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/Seeed_Studio_XIAO_ESP32C5.zip )
-- **🗃️[PCB Design Libraries]** 
+- **📄[データシート]** [Espressif ESP32-C5 データシート](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/esp32-c5_datasheet_en.pdf )
+- **📄[回路図]** [XIAO ESP32-C5 回路図](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/Seeed_Studio_XIAO_ESP32C5.pdf )
+- **🗃️[PCB 設計ファイル]** [XIAO ESP32-C5 KiCad プロジェクト](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/Seeed_Studio_XIAO_ESP32C5.zip )
+- **🗃️[PCB 設計ライブラリ]** 
   - [XIAO シリーズ KiCad フットプリント](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip)
-  - [XIAO シリーズ KiCad SCH シンボル](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
-- **📄[Pinout Diagram]** [XIAO ESP32-C5 ピン配置シート](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/XIAO_ESP32C5_Pinout.xlsx )
+  - [XIAO シリーズ KiCad 回路図シンボル](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
+- **📄[ピン配置図]** [XIAO ESP32-C5 ピン配置シート](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/XIAO_ESP32C5_Pinout.xlsx )
 
-**メカニカル設計**
-- **📄[3D Model]** [XIAO ESP32-C5 3D モデル](https://grabcad.com/library/seeed-studio-xiao-esp32-c5-1 )
+**機械設計**
+- **📄[3D モデル]** [XIAO ESP32-C5 3D モデル](https://grabcad.com/library/seeed-studio-xiao-esp32-c5-1 )
 
-## 技術サポート & 製品ディスカッション
+## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートをご用意しています。お好みやニーズに応じて選択いただけるよう、複数のコミュニケーションチャネルを提供しています。
+弊社製品をお選びいただき、ありがとうございます。製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートを提供しています。ご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
