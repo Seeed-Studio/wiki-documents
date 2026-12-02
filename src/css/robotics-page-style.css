@@ -597,14 +597,14 @@ html[data-theme='dark'] .robotics-quicklinks {
 }
 
 #rebot-rs {
-  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp');
+  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/rebot-rs-home.webp');
 }
 #rebot-rs .product-head h3 {
   max-width: none;
   white-space: nowrap;
 }
 #rebot-dm {
-  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png');
+  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/rebot-dm-home.webp');
 }
 #rebot-dm .product-head h3 {
   max-width: none;
@@ -625,7 +625,7 @@ html[data-theme='dark'] .robotics-quicklinks {
   pointer-events: none;
 }
 #soarm {
-  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp');
+  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/soarm-home.webp');
 }
 #soarm.product-card--cover .product-head {
   background:
@@ -651,7 +651,7 @@ html[data-theme='dark'] .robotics-quicklinks {
   white-space: nowrap;
 }
 #amazinghand {
-  --rp-cover: url('https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-100063642_amazing_hand_right-1_1.jpg');
+  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/amazinghand-home.webp');
 }
 #amazinghand.product-card--cover .product-head {
   background:
@@ -662,10 +662,10 @@ html[data-theme='dark'] .robotics-quicklinks {
 }
 
 #lekiwi {
-  --rp-cover: url('https://media-cdn.seeedstudio.com/media/catalog/product/f/u/full-kit-0_annotation.jpg');
+  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/lekiwi-home.webp');
 }
 #stackforce {
-  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/projects/stackfoce/stackforce_showcase.png');
+  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/stackforce-home.webp');
 }
 #stackforce .product-head h3 {
   max-width: none;
@@ -675,10 +675,10 @@ html[data-theme='dark'] .robotics-quicklinks {
   --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/Reachymini/funny/Reachy-mini-wake-up-companion.webp');
 }
 #starai {
-  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/cello.png');
+  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/starai-home.webp');
 }
 #atom {
-  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/projects/humanoid/atom-s/atom_s_showcase.png');
+  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/atom-s-home.webp');
 }
 
 @media (max-width: 560px) {
