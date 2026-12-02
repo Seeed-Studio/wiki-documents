@@ -10,7 +10,7 @@ keywords:
   - lerobot
   - learning
   - reinforcement learning
-image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
+image: https://files.seeedstudio.com/wiki/robotics/homepage/robotics-social-preview.webp
 slug: /robotics_page
 last_update:
   date: 07/04/2026
@@ -145,7 +145,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
 
 <details id="rebot-t701-ht" className="product-card rebot product-card--cover">
   <summary className="product-head">
-    <img className="t701-ht-cover" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-cover.webp" alt="" width={921} height={904} loading="lazy" decoding="async" draggable={false} />
+    <img className="t701-ht-cover" src="https://files.seeedstudio.com/wiki/robotics/homepage/rebot-t701-ht-home.webp" alt="" width={1600} height={900} loading="lazy" decoding="async" draggable={false} />
     <h3>reBot Arm T701 HT</h3>
   </summary>
   <div className="product-body">
@@ -191,9 +191,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/pt-br/soarm101_xiao_microros_wireless_teleoperation/"><span className="step-index">6</span><div><b>Teleoperação Sem Fio SO-ARM</b></div></a>
         <a className="step-card" href="/pt-br/soarm_amazinghand_teleop/"><span className="step-index">7</span><div><b>SO-ARM com Amazing Hand Mão Hábil</b></div></a>
         <a className="step-card" href="/pt-br/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and_deploy_on_jetson_thor/"><span className="step-index">8</span><div><b>SO101 e NVIDIA GR00T</b></div></a>
-        <a className="step-card" href="/pt-br/simulate_soarm101_by_leisaac/"><span className="step-index">9</span><div><b>Simulação LeIsaac</b></div></a>
-        <a className="step-card" href="/pt-br/training_soarm101_policy_with_isaacLab/"><span className="step-index">10</span><div><b>Aprendizado por Reforço Isaac Lab</b></div></a>
-        <a className="step-card" href="/pt-br/soarm101_isaac_sim_dli/"><span className="step-index">11</span><div><b>SO-ARM101 com Isaac Sim</b></div></a>
+        <a className="step-card" href="/pt-br/soarm101_isaac_sim_dli/"><span className="step-index">9</span><div><b>SO-ARM101 com Isaac Sim</b></div></a>
         <a className="step-card optional" href="/pt-br/control_robotic_arm_via_phospho/"><span className="step-index">+</span><div><b>Phospho LeRobot</b></div></a>
       </div>
     </div>
