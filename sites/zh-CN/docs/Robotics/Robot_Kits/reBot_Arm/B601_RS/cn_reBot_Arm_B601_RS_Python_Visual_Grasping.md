@@ -24,6 +24,7 @@ url: https://wiki.seeedstudio.com/cn/rebot_arm_b601_rs_python_visual_grasping/
 
 import '/src/css/rebot-wiki-style.css';
 import GraspingTabs from '@site/src/components/robotics/RebotGraspingTabs';
+import GraspingDemoVideo from '@site/src/components/robotics/GraspingDemoVideo';
 import styles from '@site/src/components/robotics/rebot-grasping-demo.module.css';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -563,10 +564,10 @@ bash examples/anygrasp_filtered/run.sh --target-class "yellow banana" --execute
 
 <div className="rebot-power-gallery">
   <figure className={`rebot-power-gallery-item ${styles.demoFrame}`}>
-    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/any.gif" alt="AnyGrasp 演示 1" width={1138} height={640} loading="lazy" />
+    <GraspingDemoVideo src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/anygrasp-arm-demo.mp4" poster="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/anygrasp-arm-poster.webp" label="AnyGrasp 真机抓取演示" />
   </figure>
   <figure className={`rebot-power-gallery-item ${styles.demoFrame}`}>
-    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/anygrasp.gif" alt="AnyGrasp 演示 2" width={1024} height={640} loading="lazy" />
+    <GraspingDemoVideo src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/anygrasp-software-demo.mp4" poster="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rs_python_visual_grasping/anygrasp-software-poster.webp" label="AnyGrasp 软件与点云演示" />
   </figure>
 </div>
 
