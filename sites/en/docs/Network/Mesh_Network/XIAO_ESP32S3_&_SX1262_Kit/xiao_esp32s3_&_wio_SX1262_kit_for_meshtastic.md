@@ -5,8 +5,8 @@ image: https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/2.png
 slug: /xiao_esp32s3_&_wio_SX1262_kit_for_meshtastic
 sidebar_position: 1
 last_update:
-  date: 12/11/2025
-  author: Michelle Huang
+  date: 12/01/2026
+  author: Advent Jiang
 createdAt: '2024-10-09'
 updatedAt: '2026-09-18'
 url: https://wiki.seeedstudio.com/xiao_esp32s3_&_wio_SX1262_kit_for_meshtastic/
@@ -22,14 +22,14 @@ url: https://wiki.seeedstudio.com/xiao_esp32s3_&_wio_SX1262_kit_for_meshtastic/
 ## Flash Firmware
 
 :::note
-Please flash the firmware onto your device if you purchased the XIAO ESP32S3 & Wio-SX1262 Kit before **October 24, 2024** by following this step-by-step tutorial. Please `don't use NRF-OTA` to update the firmware, it may cause the device to be completely dead.
+Please flash the firmware onto your device if you purchased the XIAO ESP32S3 & Wio-SX1262 Kit before **October 24, 2024** by following this step-by-step tutorial. OTA (over-the-air) updates are not supported on this kit. Please update firmware via the Meshtastic Web Flasher or serial flashing.
 :::
 
 **Step 1**: Firstly, open a browser and visit https://flasher.meshtastic.org/# requires Chrome or Edge browser.
 
 **Step 2**: Then, use a suitable USB cable to connect the device to the PC. You may need to turn off, then **press and hold the BOOT button** while plugging in the USB cable.
 
-**Step 3**: Follow the following instruction provided to perform the subsequent flashing operations. Select the Device as "**Seeed XIAO S3**", Firmware as **the lastest** one, and then click "**Flash**". Don't forget to tick "**Full Erase and Install**" if you want to cover previous firmware.
+**Step 3**: Follow the following instruction provided to perform the subsequent flashing operations. Select the Device as "**Seeed Xiao ESP32-S3**", Firmware as **the lastest** one, and then click "**Flash**". Don't forget to tick "**Full Erase and Install**" if you want to cover previous firmware.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/flashfirmware1.gif" style={{width:700, height:'auto'}}/></div>
 
@@ -67,7 +67,7 @@ If you want to connect the battery for XIAO, we recommend you to purchase qualif
 
 After flashing firmware and downloading Meshtastic app, Expansion board would be a good tool for connection and additional application such as adding grove sensors and modules easily.
 
-**Step 1**: Ensure that the device to be connected (such as "device") is turned on and in a discoverable state. And open the Meshtastic app on your mobile phone.
+**Step 1**: Ensure that the device to be connected is turned on and in a discoverable state. And open the Meshtastic app on your mobile phone.
 
 **Step 2**: In the Meshtastic app, there is an "+" icon on bottom right. Click it to let the app start scanning for nearby connectable devices. Then select the corresponding device ID showing on OLED display.
 
@@ -124,7 +124,7 @@ The compatible SX-1262 can only be bought within the kit.
 
 2. Distance and signal strength
 
-- The distance between the two devices cannot be too far. After initail testing, the communication distance of XIAO ESP32S3 for Meshtastic with 2 dbm IPEX antenna is over 2.5 km. Generally speaking, in a more open environment, can be over 20 km.
+- The distance between the two devices cannot be too far. After initail testing, the communication distance of XIAO ESP32S3 for Meshtastic with 2 dBi IPEX antenna is over 2.5 km. Generally speaking, in a more open environment, can be over 20 km.
 
 3. Network Settings
 
@@ -168,7 +168,7 @@ In the meshtastic application, the Wio-SX1262 with XIAO esp32s3 kit is capable o
 
 **Step 1**: Connect the Grove DHT20 sensor of the XIAO Expansion Board
 
-**Step 2**: Enable `Detection Sensor` in Meshtastic APP
+**Step 2**: In the Meshtastic app, open Module Configuration → Telemetry and enable Environment Metrics. The Grove DHT20 (AHT20-compatible, I²C address 0x38) is detected automatically at startup.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/13.PNG" style={{width:350, height:'auto'}}/></div>
 

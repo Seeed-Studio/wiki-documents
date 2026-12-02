@@ -1,60 +1,60 @@
 ---
-description: Meshtastic baseado no Kit XIAO ESP32S3 & Wio-SX1262
-title: Introdução ao Kit XIAO ESP32-S3 & Wio-SX1262
+description: Meshtastic baseado no kit XIAO ESP32S3 e Wio-SX1262
+title: Primeiros passos com o kit XIAO ESP32-S3 e Wio-SX1262
 image: https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/2.png
 slug: /xiao_esp32s3_&_wio_SX1262_kit_for_meshtastic
 sidebar_position: 1
 last_update:
-  date: 12/11/2025
-  author: Michelle Huang
+  date: 12/01/2026
+  author: Advent Jiang
 createdAt: '2024-10-09'
 updatedAt: '2026-09-18'
 url: https://wiki.seeedstudio.com/pt-br/xiao_esp32s3_&_wio_SX1262_kit_for_meshtastic/
 ---
 
 
-[Meshtastic®](https://meshtastic.org/) é uma rede mesh descentralizada, off-grid e de código aberto, criada para rodar em dispositivos acessíveis e de baixo consumo de energia. A Seeed Studio oferece uma ampla gama de dispositivos Meshtastic prontos para uso, para entusiastas e usuários industriais. O Kit XIAO ESP32S3 & Wio-SX1262 é uma solução flexível para desenvolvedores e makers de Meshtastic.
+[Meshtastic®](https://meshtastic.org/) é uma rede mesh descentralizada, de código aberto e independente de infraestrutura, criada para funcionar em dispositivos acessíveis e de baixo consumo de energia. A Seeed Studio oferece uma ampla variedade de dispositivos Meshtastic prontos para uso por entusiastas e usuários industriais. O kit XIAO ESP32S3 e Wio-SX1262 é uma solução flexível para desenvolvedores e makers do Meshtastic.
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html" target="_blank">
             <strong><span><font color={'FFFFFF'} size={"4"}> Adquira agora </font></span></strong>
     </a>
 </div>
-## Gravar firmware
+## Gravar o firmware
 
 :::note
-Grave o firmware no seu dispositivo se você comprou o Kit XIAO ESP32S3 & Wio-SX1262 antes de **24 de outubro de 2024**, seguindo este tutorial passo a passo. Por favor, `don't use NRF-OTA` para atualizar o firmware, isso pode fazer com que o dispositivo pare de funcionar completamente.
+Se você comprou o kit XIAO ESP32S3 e Wio-SX1262 antes de **24 de outubro de 2024**, grave o firmware no dispositivo seguindo este tutorial passo a passo. Atualizações OTA (sem fio) não são compatíveis com este kit. Atualize o firmware pelo Meshtastic Web Flasher ou por gravação serial.
 :::
 
-**Passo 1**: Primeiro, abra um navegador e acesse https://flasher.meshtastic.org/#, é necessário usar o navegador Chrome ou Edge.
+**Passo 1**: Primeiro, abra um navegador e acesse https://flasher.meshtastic.org/#. É necessário usar o navegador Chrome ou Edge.
 
-**Passo 2**: Em seguida, use um cabo USB adequado para conectar o dispositivo ao PC. Talvez seja necessário desligar e então **manter pressionado o botão BOOT** enquanto conecta o cabo USB.
+**Passo 2**: Em seguida, use um cabo USB adequado para conectar o dispositivo ao PC. Talvez seja necessário desligá-lo e **manter o botão BOOT pressionado** enquanto conecta o cabo USB.
 
-**Passo 3**: Siga as instruções fornecidas para realizar as operações de gravação subsequentes. Selecione o dispositivo como "**Seeed XIAO S3**", o firmware como **o mais recente**, e então clique em "**Flash**". Não se esqueça de marcar "**Full Erase and Install**" se quiser sobrescrever o firmware anterior.
+**Passo 3**: Siga as instruções abaixo para realizar as operações de gravação. Selecione "**Seeed Xiao ESP32-S3**" em Device, a versão **mais recente** em Firmware e clique em "**Flash**". Não se esqueça de marcar "**Full Erase and Install**" se quiser substituir o firmware anterior.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/flashfirmware1.gif" style={{width:700, height:'auto'}}/></div>
 
 ## Visão geral do software
 
-O Meshtastic oferece softwares para múltiplas plataformas para os usuários escolherem, incluindo aplicativo Android, aplicativo Apple e cliente web. Também fornece Python CLI, Linux Native e métodos de integração para uso por desenvolvedores.
+O Meshtastic oferece softwares para várias plataformas, incluindo aplicativo para Android, aplicativo para Apple e cliente web. Também oferece CLI Python, Linux nativo e métodos de integração para desenvolvedores.
 
 Para informações específicas, consulte [o site oficial do Meshtastic](https://meshtastic.org/docs/software/).
 
-- [Android App](https://meshtastic.org/docs/category/android-app/): O aplicativo Android está disponível no repositório F-Droid e na Google Play Store. Ele permite conectar-se ao seu dispositivo Meshtastic a partir do seu telefone Android via Bluetooth, Wi-Fi (se estiver na mesma rede) ou USB On-The-Go (OTG).
-- [Apple App](https://meshtastic.org/docs/category/apple-apps/): Está disponível na App Store. Por padrão, o aplicativo Meshtastic para iOS oferece suporte ao uso de mapas offline nativos da Apple.
-- [Web Client](https://meshtastic.org/docs/software/web-client/): O Meshtastic Web é um cliente Meshtastic que roda diretamente no seu navegador.
-- [Python CLI](https://meshtastic.org/docs/software/python/cli/): O pacote python pip instala um executável de linha de comando "meshtastic", que exibe os pacotes enviados pela rede em JSON e permite ver informações de depuração serial dos dispositivos Meshtastic.
-- [Linux Native](https://meshtastic.org/docs/software/linux-native/): O software do dispositivo também pode ser executado em uma máquina Linux nativa graças ao framework Portduino.
-- [Meshtastic Integrations](https://meshtastic.org/docs/software/integrations/): O ecossistema Meshtastic é altamente extensível e permite fácil integração com diversos produtos e projetos de software existentes.
+- [Aplicativo para Android](https://meshtastic.org/docs/category/android-app/): O aplicativo para Android está disponível no repositório F-Droid e na Google Play Store. Ele permite conectar seu telefone Android ao dispositivo Meshtastic via Bluetooth, Wi-Fi (se estiverem na mesma rede) ou USB On-The-Go (OTG).
+- [Aplicativo para Apple](https://meshtastic.org/docs/category/apple-apps/): Está disponível na App Store. Por padrão, o aplicativo Meshtastic para iOS oferece suporte ao uso do Apple Maps nativo offline.
+- [Cliente web](https://meshtastic.org/docs/software/web-client/): O Meshtastic Web é um cliente Meshtastic executado diretamente no navegador.
+- [CLI Python](https://meshtastic.org/docs/software/python/cli/): O pacote pip do Python instala um executável de linha de comando "meshtastic", que exibe os pacotes enviados pela rede como JSON e permite visualizar informações de depuração serial dos dispositivos Meshtastic.
+- [Linux nativo](https://meshtastic.org/docs/software/linux-native/): O software do dispositivo também pode ser executado em uma máquina Linux nativa graças ao framework Portduino.
+- [Integrações Meshtastic](https://meshtastic.org/docs/software/integrations/): O ecossistema Meshtastic é altamente extensível e permite a integração fácil com diversos produtos e projetos de software existentes.
 
 ## Conexão do dispositivo
 
-Antes de usar o Meshtastic, o dispositivo precisa ser conectado primeiro. Existem dois métodos de conexão. O primeiro é usar uma placa de expansão, e as informações correspondentes serão exibidas no display. Em seguida, a configuração pode ser realizada na plataforma correspondente de acordo com as informações exibidas. O segundo é conectar o XIAO e o módulo Wio-SX1262 e usar uma ferramenta de porta serial para obter o ID do nó e a senha.
+Antes de usar o Meshtastic, é necessário conectar o dispositivo. Há dois métodos de conexão. O primeiro é usar uma placa de expansão, que exibirá as informações correspondentes na tela. Em seguida, a configuração pode ser realizada na plataforma correspondente de acordo com as informações exibidas. O segundo é conectar o XIAO ao módulo Wio-SX1262 e usar uma ferramenta de porta serial para obter o ID e a senha do nó.
 
-### Conectado à bateria
+### Conexão à bateria
 
-O XIAO ESP32S3 possui um chip de gerenciamento de energia integrado que permite que o XIAO ESP32S3 seja alimentado de forma independente usando uma bateria ou que a bateria seja carregada pela porta USB do XIAO ESP32S3.
+O XIAO ESP32S3 possui um chip integrado de gerenciamento de energia que permite alimentá-lo de forma independente usando uma bateria ou carregar a bateria pela porta USB do XIAO ESP32S3.
 
-Se você quiser conectar a bateria ao XIAO, recomendamos que compre uma bateria recarregável `3.7V lithium` qualificada com `protection circuit`. Ao soldar a bateria, tenha cuidado para distinguir entre os terminais positivo e negativo. O terminal negativo da alimentação deve ser o lado mais próximo da porta USB, e o terminal positivo da alimentação é o lado mais distante da porta USB.
+Se quiser conectar uma bateria ao XIAO, recomendamos adquirir uma bateria recarregável de `3.7V lithium` de qualidade, com `protection circuit`. Ao soldar a bateria, tenha cuidado para distinguir os terminais positivo e negativo. O terminal negativo da alimentação deve ficar no lado mais próximo da porta USB, e o terminal positivo, no lado mais distante da porta USB.
 
 
 
@@ -63,15 +63,15 @@ Se você quiser conectar a bateria ao XIAO, recomendamos que compre uma bateria 
 </div>
 
 
-### Conectado à placa de expansão
+### Conexão à placa de expansão
 
-Após gravar o firmware e baixar o aplicativo Meshtastic, a placa de expansão será uma boa ferramenta para conexão e aplicações adicionais, como adicionar facilmente sensores e módulos Grove.
+Após gravar o firmware e baixar o aplicativo Meshtastic, a placa de expansão é uma boa opção para conexão e aplicações adicionais, como adicionar facilmente sensores e módulos Grove.
 
-**Passo 1**: Certifique-se de que o dispositivo a ser conectado (como o "device") esteja ligado e em estado detectável. E abra o aplicativo Meshtastic no seu celular.
+**Passo 1**: Certifique-se de que o dispositivo a ser conectado esteja ligado e detectável. Abra o aplicativo Meshtastic no celular.
 
-**Passo 2**: No aplicativo Meshtastic, há um ícone "+" no canto inferior direito. Clique nele para que o aplicativo comece a procurar dispositivos conectáveis próximos. Em seguida, selecione o ID de dispositivo correspondente exibido no display OLED.
+**Passo 2**: No aplicativo Meshtastic, há um ícone "+" no canto inferior direito. Toque nele para que o aplicativo comece a procurar dispositivos próximos disponíveis para conexão. Em seguida, selecione o ID do dispositivo correspondente exibido na tela OLED.
 
-**Passo 3**: Depois de selecionar corretamente, insira o código exibido no display OLED. Pressione o botão para alternar a tela.
+**Passo 3**: Após selecionar o dispositivo correto, insira o código exibido na tela OLED. Pressione o botão para alternar a tela.
 
 **Funções do botão:**
 
@@ -79,9 +79,9 @@ Após gravar o firmware e baixar o aplicativo Meshtastic, a placa de expansão s
 - Pressione duas vezes para transmitir.
 - Pressione três vezes para alternar o modo GPS.
 
-**Passo 4**: Defina a região LoRa, então o dispositivo será reiniciado.
+**Passo 4**: Defina a região LoRa e o dispositivo será reiniciado.
 
-**Passo 5**: Após a reinicialização, o status do dispositivo pode ser verificado no aplicativo Meshtastic e no display OLED.
+**Passo 5**: Após a reinicialização, o status do dispositivo pode ser verificado no aplicativo Meshtastic e na tela OLED.
 
 <div class="video-container">
 <iframe class="youtube-video-r" src="https://www.youtube.com/embed/dzqx32lBJso" title="Configuring Wio-SX1262 with XIAO ESP32S3 kit as Meshtastic device" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -89,52 +89,52 @@ Após gravar o firmware e baixar o aplicativo Meshtastic, a placa de expansão s
 
 ### Ferramenta de porta serial
 
-Selecione uma ferramenta de depuração de porta serial de sua preferência. Abaixo, usarei o Comtool no Mac como exemplo. Selecione a conexão **serial**, escolha **a porta correspondente**, configure a taxa de transmissão como **115200** e ative **RTS e DTR**. Abra a conexão e você poderá ver os dados de conexão.
-Pesquise por "**nodenum**" para encontrar o ID de nó correspondente. A **senha padrão é 123456**.
+Escolha uma ferramenta de depuração de porta serial de sua preferência. A seguir, usaremos o Comtool no Mac como exemplo. Selecione a conexão **serial**, escolha **a porta correspondente**, configure a taxa de transmissão para **115200** e ative **RTS e DTR**. Abra a conexão para visualizar os dados de conexão.
+Pesquise por "**nodenum**" para encontrar o ID do nó correspondente. A **senha padrão é 123456**.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/11.png" style={{width:700, height:'auto'}}/></div>
 
 :::tip
-Os últimos quatro dígitos de nodenum são o ID do número do dispositivo descoberto pelo aplicativo Meshtastic. Por exemplo, "nodenum 0x9e20d02c" é "Meshtastic_d02c" no Meshtastic.
+Os últimos quatro dígitos de nodenum são o ID do dispositivo detectado pelo aplicativo Meshtastic. Por exemplo, "nodenum 0x9e20d02c" corresponde a "Meshtastic_d02c" no Meshtastic.
 :::
 
 
-### Conectado ao SX-1262
+### Conexão ao SX-1262
 
-O SX-1262 pode ser conectado ao Xiao ESP32-S3 por meio da interface B2B. O SX-1262 usa SPI para se comunicar com o Xiao ESP32-S3.
+O SX-1262 pode ser conectado ao Xiao ESP32-S3 pela interface B2B. O SX-1262 usa SPI para se comunicar com o Xiao ESP32-S3.
 
-O diagrama a seguir mostra o mapeamento de pinos B2B entre o XIAO ESP32S3 e o Wio-SX1262.
+O diagrama a seguir mostra o mapeamento dos pinos B2B entre o XIAO ESP32S3 e o Wio-SX1262.
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/img/ESP32-S3B2B%E5%BA%A7%E5%AD%90%E5%BC%95%E8%84%9A%E5%9B%BE.png" style={{width:700, height:'auto'}} alt="Mapeamento de pinos B2B entre XIAO ESP32S3 e Wio-SX1262"/>
+  <img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/img/ESP32-S3B2B%E5%BA%A7%E5%AD%90%E5%BC%95%E8%84%9A%E5%9B%BE.png" style={{width:700, height:'auto'}} alt="B2B pin mapping between XIAO ESP32S3 and Wio-SX1262"/>
 </div>
 :::warning
-O SX-1262 compatível só pode ser comprado dentro do kit.
+O SX-1262 compatível só pode ser adquirido como parte do kit.
 :::
 ## Comunicação com o Wio Tracker T1000-E
 
-**Passo 1**. Conecte o Wio Tracker T1000-E seguindo o [wiki](https://wiki.seeedstudio.com/pt-br/sensecap_t1000_e/#get-started-1).
+**Passo 1**. Conecte o Wio Tracker T1000-E seguindo a [wiki](https://wiki.seeedstudio.com/pt-br/sensecap_t1000_e/#primeiros-passos-1).
 
-**Passo 2**. Certifique-se de que a seguinte configuração seja igual à sua configuração no XIAO ESP32S3 para Meshatastic.
+**Passo 2**. Certifique-se de que as configurações a seguir sejam iguais às do XIAO ESP32S3 para Meshtastic.
 
-1. Ativação e configuração do dispositivo
+1. Ativação e configuração dos dispositivos
 
-- Certifique-se de que ambos os dispositivos estejam ligados e em condições normais de funcionamento.
-- A função de comunicação sem fio do dispositivo (como Bluetooth, LoRa, etc.) deve estar ativada. Verifique as configurações relevantes para garantir que não tenha sido desligada ou restringida acidentalmente.
+- Certifique-se de que ambos os dispositivos estejam ligados e funcionando normalmente.
+- A função de comunicação sem fio dos dispositivos, como Bluetooth, LoRa etc., deve estar ativada. Verifique as configurações relevantes para garantir que ela não esteja desativada ou restrita acidentalmente.
 
 2. Distância e intensidade do sinal
 
-- A distância entre os dois dispositivos não pode ser muito grande. Após testes iniciais, a distância de comunicação do XIAO ESP32S3 para Meshtastic com antena IPEX de 2 dBm é superior a 2,5 km. De modo geral, em um ambiente mais aberto, pode ser superior a 20 km.
+- A distância entre os dois dispositivos não pode ser excessiva. Após testes iniciais, a distância de comunicação do XIAO ESP32S3 para Meshtastic com antena IPEX de 2 dBi é superior a 2,5 km. Em geral, em um ambiente mais aberto, pode ultrapassar 20 km.
 
 3. Configurações de rede
 
-- Certifique-se de que os dispositivos estejam no mesmo modo de rede ou configuração de canal. Defina facilmente o mesmo 'lora region' e 'Modem preset' usando o aplicativo Meshtastic.
+- Certifique-se de que os dispositivos estejam no mesmo modo de rede ou com a mesma configuração de canal. Defina facilmente os mesmos valores de 'lora region' e 'Modem preset' usando o aplicativo Meshtastic.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/12.png" style={{width:350, height:'auto'}}/></div>
 
 **Passo 3**. Comunique-se com o Wio Tracker T1000-E
 
-Depois de conectado, você pode começar a enviar e receber mensagens pela rede Meshtastic. As mensagens podem ser em formato de texto ou podem oferecer recursos adicionais, dependendo das capacidades dos dispositivos e do aplicativo. Você também pode monitorar a atividade da rede e ver quais dispositivos estão atualmente conectados e ativos.
+Após a conexão, você pode começar a enviar e receber mensagens pela rede Meshtastic. As mensagens podem ser de texto ou oferecer recursos adicionais, dependendo das capacidades dos dispositivos e do aplicativo. Você também pode monitorar a atividade da rede e ver quais dispositivos estão conectados e ativos no momento.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/3.gif" style={{width:350, height:'auto'}}/></div>
 
@@ -144,14 +144,14 @@ Depois de conectado, você pode começar a enviar e receber mensagens pela rede 
 
 ## Conexão de sensores
 
-No aplicativo Meshtastic, o Wio-SX1262 com o kit XIAO esp32s3 é capaz de suportar uma ampla variedade de sensores. Quando usado em conjunto com a placa de expansão XIAO, ele pode suportar inúmeros sensores Grove, consulte [aqui](https://github.com/meshtastic/firmware/blob/3f1c86f9535279fd17eaaab6e10a06f09915b7e4/src/detect/ScanI2C.h#L10). Além disso, quando combinado com o módulo adicional GNSS, forma o menor módulo dentro do Meshtastic que possui funcionalidade de GPS.
+Na aplicação Meshtastic, o kit Wio-SX1262 com XIAO esp32s3 é capaz de oferecer suporte a uma ampla variedade de sensores. Quando usado com a placa de expansão XIAO, ele pode oferecer suporte a diversos sensores Grove; consulte [aqui](https://github.com/meshtastic/firmware/blob/3f1c86f9535279fd17eaaab6e10a06f09915b7e4/src/detect/ScanI2C.h#L10). Além disso, quando combinado com o módulo adicional GNSS, ele forma o menor módulo do Meshtastic com funcionalidade GPS.
 
-### Sensor de Temperatura e Umidade
+### Sensor de temperatura e umidade
 
 <div class="table-center">
   <table align="center">
     <tr>
-      <th>Sensor de Temperatura e Umidade DHT20</th>
+      <th>Sensor de temperatura e umidade DHT20</th>
     </tr>
     <tr>
       <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Grove-Temperature-Humidity-Sensor/Tem-humidity-sensor1.jpg" style={{width:250, height:'auto'}}/></div></td>
@@ -166,9 +166,9 @@ No aplicativo Meshtastic, o Wio-SX1262 com o kit XIAO esp32s3 é capaz de suport
   </table>
 </div>
 
-**Passo 1**: Conecte o sensor Grove DHT20 na Placa de Expansão XIAO
+**Passo 1**: Conecte o sensor Grove DHT20 da placa de expansão XIAO
 
-**Passo 2**: Ative `Detection Sensor` no aplicativo Meshtastic
+**Passo 2**: No aplicativo Meshtastic, abra Module Configuration → Telemetry e ative Environment Metrics. O Grove DHT20 (compatível com AHT20, endereço I²C 0x38) é detectado automaticamente na inicialização.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32S3_for_Meshtastic_LoRa/13.PNG" style={{width:350, height:'auto'}}/></div>
 
@@ -192,69 +192,69 @@ No aplicativo Meshtastic, o Wio-SX1262 com o kit XIAO esp32s3 é capaz de suport
   </table>
 </div>
 
-## Configuração Inicial
+## Configuração inicial
 
 :::note
-Para mais detalhes, consulte o [Meshtastic](https://meshtastic.org/docs).
+Para mais detalhes, consulte [Meshtastic](https://meshtastic.org/docs).
 :::
 
-### Configuração de Rádio
+### Configuração do rádio
 
-Há várias seções de configuração no firmware Meshtastic, elas são divididas para que possam ser enviadas como pequenas mensagens de administração pela malha.
-
-| Nome | Descrição |
-| ---- | ---- |
-| [Bluetooth](https://meshtastic.org/docs/configuration/radio/bluetooth/) | As opções de configuração de Bluetooth são: Ativado, Modo de Pareamento e PIN Fixo. |
-| [Channels](https://meshtastic.org/docs/configuration/radio/channels/) | As opções de configuração de Canais são: Índice, Função e Configurações. |
-| [Device](https://meshtastic.org/docs/configuration/radio/device/) | As opções de configuração de Dispositivo são: Função do Dispositivo, Saída Serial, Log de Depuração e Restauração de Fábrica. |
-| [Display](https://meshtastic.org/docs/configuration/radio/display/) | As opções de configuração de Tela são: Duração da Tela Ligada, Intervalo do Carrossel Automático, Sempre Apontar para o Norte e Formato de GPS. |
-| [LoRa](https://meshtastic.org/docs/configuration/radio/lora/) | As opções de configuração de LoRa são: Região, Pré-ajuste do Modem, Máximo de Saltos, Potência de Transmissão, Largura de Banda, Fator de Espalhamento, Taxa de Codificação, Deslocamento de Frequência, Transmissão Desativada e Ignorar Matriz de Entrada. |
-| [Network](https://meshtastic.org/docs/configuration/radio/network/) | As opções de configuração de Rede são: WiFi Ativado, SSID do WiFi, PSK do WiFi, Modo WiFi e Servidor NTP. |
-| [Position](https://meshtastic.org/docs/configuration/radio/position/) | As opções de configuração de Posição são: GPS Ativado, Intervalo de Atualização do GPS, Tempo de Tentativa do GPS, Posição Fixa, Transmissão Inteligente, Intervalo de Transmissão e Flags de Pacote de Posição. |
-| [Power](https://meshtastic.org/docs/configuration/radio/power/) | As opções de configuração de Energia são: Corrente de Carga, Economia de Energia, Desligar após perda de energia, Substituição do Multiplicador ADC, Intervalo de Espera do Bluetooth, Intervalo de Light Sleep e Intervalo Mínimo de Ativação. |
-| [User](https://meshtastic.org/docs/configuration/radio/user/) | As opções de configuração de Usuário são: Nome Longo, Nome Curto e Possui Licença. |
-
-### Configuração de Módulos
-
-Os módulos estão incluídos no firmware e permitem que os usuários ampliem a funcionalidade de sua malha ou dispositivo.
+Há várias seções de configuração no firmware Meshtastic, separadas para que possam ser enviadas como pequenas mensagens administrativas pela rede mesh.
 
 | Nome | Descrição |
 | ---- | ---- |
-| [Ambient Lighting](https://meshtastic.org/docs/configuration/module/ambient-lighting/) | Ajuste o brilho dos LEDs RGB I2C NCP5623. |
-| [Audio](https://meshtastic.org/docs/configuration/module/audio/) | Ative o suporte para comunicações de voz Codec2 em determinados dispositivos. |
-| [Canned Message](https://meshtastic.org/docs/configuration/module/canned-message/) | Defina várias mensagens predefinidas para serem enviadas diretamente do dispositivo com o uso de um dispositivo de entrada como um codificador rotativo. |
-| [Detection Sensor](https://meshtastic.org/docs/configuration/module/detection-sensor/) | Configure um pino GPIO para ser monitorado para o status alto/baixo especificado e enviar alertas de texto. |
-| [External Notification](https://meshtastic.org/docs/configuration/module/external-notification/) | Mensagens recebidas podem alertá-lo usando circuitos que você conecta ao dispositivo (LEDs, buzinas, etc.). |
-| [MQTT](https://meshtastic.org/docs/configuration/module/mqtt/) | Encaminhe pacotes para um servidor MQTT. Isso permite que usuários na malha local se comuniquem com usuários em outra malha pela internet. |
-| [Neighbor Info](https://meshtastic.org/docs/configuration/module/neighbor-info/)| Envie informações sobre vizinhos de 0 salto para a malha. |
-| [Paxcounter](https://meshtastic.org/docs/configuration/module/paxcounter/) | Conte o número de dispositivos BLE e WiFi que passam por um nó. |
-| [Range Test](https://meshtastic.org/docs/configuration/module/range-test/) | Envie mensagens com localização GPS em um intervalo para testar a distância em que seus dispositivos podem se comunicar. Requer (pelo menos) um dispositivo configurado como transmissor e um como receptor. O(s) receptor(es) registrará(ão) todas as mensagens recebidas em um CSV. |
-| [Remote Hardware](https://meshtastic.org/docs/configuration/module/remote-hardware/) | Defina e leia o status de um GPIO remotamente pela malha. |
-| [Serial Module](https://meshtastic.org/docs/configuration/module/serial/) | Envie mensagens pela malha enviando strings por uma porta serial. |
-| [Store & Forward](https://meshtastic.org/docs/configuration/module/store-and-forward-module/) | Armazena mensagens em um dispositivo para entrega depois que clientes desconectados retornam à malha. |
-| [Telemetry](https://meshtastic.org/docs/configuration/module/telemetry/) | Conecte sensores ao dispositivo e transmita leituras em intervalos regulares para a malha. |
-| [Traceroute](https://meshtastic.org/docs/configuration/module/traceroute/) | Acompanhe quais nós são usados para encaminhar uma mensagem até um determinado destino. |
+| [Bluetooth](https://meshtastic.org/docs/configuration/radio/bluetooth/) | As opções de configuração do Bluetooth são: ativado, modo de pareamento e PIN fixo. |
+| [Canais](https://meshtastic.org/docs/configuration/radio/channels/) | As opções de configuração dos canais são: índice, função e configurações. |
+| [Dispositivo](https://meshtastic.org/docs/configuration/radio/device/) | As opções de configuração do dispositivo são: função do dispositivo, saída serial, registro de depuração e restauração de fábrica. |
+| [Tela](https://meshtastic.org/docs/configuration/radio/display/) | As opções de configuração da tela são: duração da tela ligada, intervalo do carrossel automático, apontar sempre para o norte e formato do GPS. |
+| [LoRa](https://meshtastic.org/docs/configuration/radio/lora/) | As opções de configuração do LoRa são: região, predefinição do modem, máximo de saltos, potência de transmissão, largura de banda, fator de espalhamento, taxa de codificação, deslocamento de frequência, transmissão desativada e lista de entradas a ignorar. |
+| [Rede](https://meshtastic.org/docs/configuration/radio/network/) | As opções de configuração da rede são: Wi-Fi ativado, SSID do Wi-Fi, PSK do Wi-Fi, modo Wi-Fi e servidor NTP. |
+| [Posição](https://meshtastic.org/docs/configuration/radio/position/) | As opções de configuração de posição são: GPS ativado, intervalo de atualização do GPS, tempo de tentativa do GPS, posição fixa, transmissão inteligente, intervalo de transmissão e sinalizadores do pacote de posição. |
+| [Energia](https://meshtastic.org/docs/configuration/radio/power/) | As opções de configuração de energia são: corrente de carga, economia de energia, desligamento após perda de energia, substituição do multiplicador ADC, intervalo de espera do Bluetooth, intervalo de suspensão leve e intervalo mínimo de ativação. |
+| [Usuário](https://meshtastic.org/docs/configuration/radio/user/) | As opções de configuração do usuário são: nome longo, nome curto e possui licença. |
+
+### Configuração dos módulos
+
+Os módulos estão incluídos no firmware e permitem que os usuários ampliem as funcionalidades da rede mesh ou do dispositivo.
+
+| Nome | Descrição |
+| ---- | ---- |
+| [Iluminação ambiente](https://meshtastic.org/docs/configuration/module/ambient-lighting/) | Ajusta o brilho dos LEDs RGB I2C NCP5623. |
+| [Áudio](https://meshtastic.org/docs/configuration/module/audio/) | Ativa o suporte a comunicações de voz Codec2 em determinados dispositivos. |
+| [Mensagem predefinida](https://meshtastic.org/docs/configuration/module/canned-message/) | Define uma série de mensagens predefinidas para envio direto do dispositivo usando um dispositivo de entrada, como um codificador rotativo. |
+| [Sensor de detecção](https://meshtastic.org/docs/configuration/module/detection-sensor/) | Configura um pino GPIO para monitorar o estado alto ou baixo especificado e enviar alertas de texto. |
+| [Notificação externa](https://meshtastic.org/docs/configuration/module/external-notification/) | As mensagens recebidas podem gerar alertas usando circuitos conectados ao dispositivo (LEDs, buzzers etc.). |
+| [MQTT](https://meshtastic.org/docs/configuration/module/mqtt/) | Encaminha pacotes para um servidor MQTT. Isso permite que usuários da rede mesh local se comuniquem com usuários de outra rede mesh pela internet. |
+| [Informações dos vizinhos](https://meshtastic.org/docs/configuration/module/neighbor-info/)| Envia informações sobre vizinhos a 0 saltos para a rede mesh. |
+| [Paxcounter](https://meshtastic.org/docs/configuration/module/paxcounter/) | Conta o número de dispositivos BLE e Wi-Fi que passam por um nó. |
+| [Teste de alcance](https://meshtastic.org/docs/configuration/module/range-test/) | Envia mensagens com a localização GPS em intervalos regulares para testar a distância de comunicação entre os dispositivos. Requer pelo menos um dispositivo configurado como emissor e outro como receptor. Os receptores registram todas as mensagens recebidas em um arquivo CSV. |
+| [Hardware remoto](https://meshtastic.org/docs/configuration/module/remote-hardware/) | Define e lê o estado de um GPIO remotamente pela rede mesh. |
+| [Módulo serial](https://meshtastic.org/docs/configuration/module/serial/) | Envia mensagens pela rede mesh por meio de cadeias de caracteres enviadas por uma porta serial. |
+| [Armazenar e encaminhar](https://meshtastic.org/docs/configuration/module/store-and-forward-module/) | Armazena mensagens em um dispositivo para entrega após clientes desconectados retornarem à rede mesh. |
+| [Telemetria](https://meshtastic.org/docs/configuration/module/telemetry/) | Conecta sensores ao dispositivo e transmite leituras à rede mesh em intervalos regulares. |
+| [Rastreamento de rota](https://meshtastic.org/docs/configuration/module/traceroute/) | Rastreia quais nós são usados para encaminhar uma mensagem até determinado destino. |
 ## Recursos
-- **[PDF]**[Diagrama Esquemático do SX1262 compatível com Xiao ESP32-S3](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Schematic_Diagram_Wio-SX1262_for_XIAO.pdf)
-- **[PDF]**[Datasheet do Módulo Wio-SX1262](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Wio-SX1262_Module_Datasheet.pdf)
-- **[RAR]**[Arquivo 3D do Wio-SX1262 para XIAO](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Wio-SX1262_for_XIAO_3D_file.rar)
-- **[PDF]** [Esquemático do Seeed Studio XIAO ESP32S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_SCH_v1.2.pdf)
-- [Biblioteca Kicad do Kit XIAO ESP32S3](https://github.com/Seeed-Studio/OPL_Kicad_Library/tree/master/Seeed%20Studio%20Wio%20SX1262%20for%20XIAO%20ESP32S3)
+- **[PDF]**[Diagrama esquemático do SX1262 compatível com Xiao ESP32-S3](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Schematic_Diagram_Wio-SX1262_for_XIAO.pdf)
+- **[PDF]**[Folha de dados do módulo Wio-SX1262](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Wio-SX1262_Module_Datasheet.pdf)
+- **[RAR]**[Arquivo 3D do Wio-SX1262 para XlAO](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Wio-SX1262_for_XIAO_3D_file.rar)
+- **[PDF]** [Esquema do Seeed Studio XIAO ESP32S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_SCH_v1.2.pdf)
+- [Biblioteca KiCad do kit XIAO ESP32S3](https://github.com/Seeed-Studio/OPL_Kicad_Library/tree/master/Seeed%20Studio%20Wio%20SX1262%20for%20XIAO%20ESP32S3)
 - **[STEP]** [Modelo 3D do Seeed Studio XIAO ESP32S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-3d_model.zip)
 - **[ZIP]** [Bibliotecas Eagle do Seeed Studio XIAO ESP32S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_v1.1_SCH&PCB_230327.zip)
-- **[DXF]** [Dimensões em DXF do Seeed Studio XIAO ESP32S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_v1.1_Dimensioning.dxf)
-- **[LBR]** [Footprint Eagle do Seeed Studio XIAO ESP32S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/Seeed-Studio-XIAO-ESP32S3-footprint-eagle.lbr)
+- **[DXF]** [Dimensões do Seeed Studio XIAO ESP32S3 em DXF](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_v1.1_Dimensioning.dxf)
+- **[LBR]** [Pegada Eagle do Seeed Studio XIAO ESP32S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/Seeed-Studio-XIAO-ESP32S3-footprint-eagle.lbr)
 - **[ZIP]** [Firmware de fábrica do Seeed Studio XIAO ESP32S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-firmware-20240814.zip)
 - **[XLSX]** [Planilha de pinagem do Seeed Studio XIAO ESP32S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Sense_Pinout.xlsx)
-- 🔗 **[Kicad]** [FootPrint do Seeed Studio XIAO ESP32S3](https://github.com/Seeed-Studio/OPL_Kicad_Library/tree/master/Seeed%20Studio%20XIAO%20Series%20Library)
-- [Arquivo 3D do case](https://www.thingiverse.com/thing:6888371)
-## Recursos do Curso
+- 🔗 **[Kicad]** [Pegada do Seeed Studio XIAO ESP32S3](https://github.com/Seeed-Studio/OPL_Kicad_Library/tree/master/Seeed%20Studio%20XIAO%20Series%20Library)
+- [Arquivo 3D da caixa](https://www.thingiverse.com/thing:6888371)
+## Recursos do curso
 
 <div align="middle"><img width="400" src="https://mjrovai.github.io/XIAO_Big_Power_Small_Board-ebook/cover.jpg" /></div>
 
-- **[Ebook]** [XIAO: Big Power, Small Board Mastering Arduino and TinyML](https://mjrovai.github.io/XIAO_Big_Power_Small_Board-ebook/)
+- **[Ebook]** [XIAO: Grande potência, placa pequena — Dominando Arduino e TinyML](https://mjrovai.github.io/XIAO_Big_Power_Small_Board-ebook/)
 
-## Suporte Técnico e Discussão de Produto
+## Suporte técnico e discussão sobre produtos
 
 <p style={{textAlign: 'center'}}>
   <a href="https://www.facebook.com/groups/1755190828846458" target="_blank">
