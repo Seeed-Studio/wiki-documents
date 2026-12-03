@@ -1,4 +1,5 @@
 ---
+draft: true
 description: Getting Started with reComputer Mini J401 v2
 title: Getting Started with reComputer Mini J401 v2
 keywords:
