@@ -274,7 +274,7 @@ source ~/.bashrc`}
 <p className="rebot-step-label">Step 3</p>
 
 <CodeBlock language="bash">
-{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot`}
+{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot && git -C ~/lerobot checkout --detach d490e472a5d1a207cfe0255caaaf74b6d66e4656`}
 </CodeBlock>
 
 </div>
@@ -318,7 +318,7 @@ If you encounter an error like this, you can use this command too.
 <p className="rebot-step-label">Step 5</p>
 
 <CodeBlock language="bash">
-{`cd ~/lerobot && pip install -e ".[feetech]"`}
+{`cd ~/lerobot && python -m pip install -e ".[feetech,core_scripts,training]"`}
 </CodeBlock>
 
 </div>
@@ -404,7 +404,7 @@ conda init --all`}
 <p className="rebot-step-label">Step 3</p>
 
 <CodeBlock language="bash">
-{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot`}
+{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot && git -C ~/lerobot checkout --detach d490e472a5d1a207cfe0255caaaf74b6d66e4656`}
 </CodeBlock>
 
 </div>
@@ -461,7 +461,7 @@ After installation, rerun the LeRobot installation command.
 :::
 
 <CodeBlock language="bash">
-{`cd ~/lerobot && pip install -e ".[feetech]"`}
+{`cd ~/lerobot && python -m pip install -e ".[feetech,core_scripts,training]"`}
 </CodeBlock>
 
 </div>
@@ -989,8 +989,14 @@ The RealSense D435i combines depth sensing, RGB imaging, and an IMU, making it s
 Current camera support is available on the `DepthCameraSupport` branch:
 
 <CodeBlock language="bash">
-{`git checkout DepthCameraSupport
-git pull origin DepthCameraSupport`}
+{`if ! conda run -n lerobot-depth python --version >/dev/null 2>&1; then
+  conda create -y -n lerobot-depth python=3.12
+fi
+conda activate lerobot-depth
+if [ ! -d "$HOME/lerobot-depth/.git" ]; then
+  git clone --single-branch --branch DepthCameraSupport https://github.com/Seeed-Projects/lerobot.git "$HOME/lerobot-depth"
+fi
+cd "$HOME/lerobot-depth" && git pull --ff-only`}
 </CodeBlock>
 
 Confirm the current branch:
@@ -1010,7 +1016,7 @@ Expected output:
 If you only use RealSense:
 
 <CodeBlock language="bash">
-{`pip install -e ".[realsense]"`}
+{`pip install -e ".[realsense,feetech]"`}
 </CodeBlock>
 
 **3. Grant Camera Permissions**
@@ -1135,8 +1141,14 @@ Gemini 336 is a new member of the Gemini 330 series. It inherits the strong dept
 Current camera support is available on the `DepthCameraSupport` branch:
 
 <CodeBlock language="bash">
-{`git checkout DepthCameraSupport
-git pull origin DepthCameraSupport`}
+{`if ! conda run -n lerobot-depth python --version >/dev/null 2>&1; then
+  conda create -y -n lerobot-depth python=3.12
+fi
+conda activate lerobot-depth
+if [ ! -d "$HOME/lerobot-depth/.git" ]; then
+  git clone --single-branch --branch DepthCameraSupport https://github.com/Seeed-Projects/lerobot.git "$HOME/lerobot-depth"
+fi
+cd "$HOME/lerobot-depth" && git pull --ff-only`}
 </CodeBlock>
 
 Confirm the current branch:
@@ -1156,7 +1168,7 @@ Expected output:
 If you only use Orbbec:
 
 <CodeBlock language="bash">
-{`pip install -e ".[orbbec]"`}
+{`pip install -e ".[orbbec,feetech]"`}
 </CodeBlock>
 
 **3. Grant Camera Permissions**
@@ -1188,7 +1200,7 @@ If you still encounter the `timeout error TimeoutError: Timed out waiting for fr
 **5. Detect Cameras**
 
 <CodeBlock language="bash">
-{`lerobot-find-cameras orbbec`}
+{`conda run --no-capture-output -n lerobot-depth lerobot-find-cameras orbbec`}
 </CodeBlock>
 
 This step will output:
@@ -1350,7 +1362,7 @@ Then you will be able to display the cameras on your computer while you are tele
     --display_data=true`}
 </CodeBlock>
 
-If you have more cameras, you can change `--robot.cameras` to add cameras. You should note the format of the index_or_path, which is determined by the last digit of the camera ID output by `python -m lerobot.find_cameras opencv`.
+If you have more cameras, you can change `--robot.cameras` to add cameras. You should note the format of the index_or_path, which is determined by the last digit of the camera ID output by `lerobot-find-cameras opencv`.
 
 :::tip
 Images in the `fourcc: "MJPG"` format are compressed. You can try higher resolutions, and you may also attempt the `YUYV` format. However, the latter will reduce the image resolution and FPS, leading to lag in the robotic arm's operation. Currently, under the `MJPG` format, it can support 3 cameras at a resolution of `1920*1080` while maintaining `30FPS`. That said, connecting 2 cameras to a computer via the same USB HUB is still not recommended.
@@ -1437,7 +1449,8 @@ Fix the camera position for clean data collection. It supports free multi-angle 
   - If you want to save the dataset locally, you can run it directly:
 
 <CodeBlock language="bash">
-{`lerobot-record \\
+{`conda activate lerobot
+lerobot-record \\
     --robot.type=so101_follower \\
     --robot.port=/dev/ttyACM0 \\
     --robot.id=my_awesome_follower_arm \\
@@ -1446,6 +1459,7 @@ Fix the camera position for clean data collection. It supports free multi-angle 
     --teleop.port=/dev/ttyACM1 \\
     --teleop.id=my_awesome_leader_arm \\
     --display_data=true \\
+    --dataset.no_stamp=true \\
     --dataset.repo_id=seeedstudio123/test \\
     --dataset.num_episodes=5 \\
     --dataset.single_task="Grab the black cube" \\
@@ -1459,20 +1473,21 @@ Among them, `repo_id` can be modified customarily, and `push_to_hub=false`. Fina
 - If you want to use the Hugging Face hub features for uploading your dataset and you haven't previously done it, make sure you've logged in using a write-access token, which can be generated from the [Hugging Face settings](https://huggingface.co/settings/tokens):
 
 <CodeBlock language="bash">
-{`huggingface-cli login --token \${HUGGINGFACE_TOKEN} --add-to-git-credential`}
+{`hf auth login --token \${HUGGINGFACE_TOKEN} --add-to-git-credential`}
 </CodeBlock>
 
 Store your Hugging Face repository name in a variable to run these commands:
 
 <CodeBlock language="bash">
-{`HF_USER=$(huggingface-cli whoami | head -n 1)
+{`HF_USER=$(python -c "from huggingface_hub import whoami; print(whoami()['name'])")
 echo $HF_USER`}
 </CodeBlock>
 
 Record 5 episodes and upload your dataset to the hub:
 
 <CodeBlock language="bash">
-{`lerobot-record \\
+{`conda activate lerobot
+lerobot-record \\
     --robot.type=so101_follower \\
     --robot.port=/dev/ttyACM0 \\
     --robot.id=my_awesome_follower_arm \\
@@ -1481,6 +1496,7 @@ Record 5 episodes and upload your dataset to the hub:
     --teleop.port=/dev/ttyACM1 \\
     --teleop.id=my_awesome_leader_arm \\
     --display_data=true \\
+    --dataset.no_stamp=true \\
     --dataset.repo_id=\${HF_USER}/record-test \\
     --dataset.num_episodes=5 \\
     --dataset.single_task="Grab the black cube" \\
@@ -1599,14 +1615,14 @@ If you didn't upload with `--dataset.push_to_hub=false`, you can also visualize 
 
 <CodeBlock language="bash">
 {`lerobot-dataset-viz \\
-  --repo-id \${HF_USER}/so101_test \\`}
+  --repo-id \${HF_USER}/so101_test`}
 </CodeBlock>
 
 If you upload with `--dataset.push_to_hub=false`, you can also visualize it locally with:
 
 <CodeBlock language="bash">
 {`lerobot-dataset-viz \\
-  --repo-id seeed_123/so101_test \\`}
+  --repo-id seeed_123/so101_test`}
 </CodeBlock>
 
 **Here, `seeed_123` is the custom `repo_id` name defined when collecting data.**
@@ -1677,7 +1693,7 @@ To train a policy to control your robot, use the [lerobot-train](https://github.
   --output_dir=outputs/train/act_so101_test \\
   --job_name=act_so101_test \\
   --policy.device=cuda \\
-  --wandb.enable=false \\
+  --trackio.enable=false \\
   --steps=300000`}
 </CodeBlock>
 
@@ -1691,7 +1707,7 @@ To train a policy to control your robot, use the [lerobot-train](https://github.
   --output_dir=outputs/train/act_so101_test \\
   --job_name=act_so101_test \\
   --policy.device=cuda \\
-  --wandb.enable=false \\
+  --trackio.enable=false \\
   --policy.push_to_hub=false\\
   --steps=300000`}
 </CodeBlock>
@@ -1707,7 +1723,7 @@ If you are using an RTX 50-series GPU, you must append --dataset.video_backend=p
   --policy.type=act \\
   --output_dir=outputs/train/act_so101_test \\
   --policy.device=cuda \\
-  --wandb.enable=false \\
+  --trackio.enable=false \\
   --policy.push_to_hub=false \\
   --steps=300000 \\`}
 </CodeBlock>
@@ -1737,12 +1753,14 @@ The SO100 and SO101 codes are compatible. Users of SO100 can directly utilize SO
 You can use the `record` function from [`lerobot/record.py`](https://github.com/huggingface/lerobot/blob/main/lerobot/record.py) but with a policy checkpoint as input. For instance, run this command to record 10 evaluation episodes:
 
 <CodeBlock language="bash">
-{`lerobot-record \\
+{`lerobot-rollout \\
+  --strategy.type=episodic \\
   --robot.type=so100_follower \\
   --robot.port=/dev/ttyACM0 \\
   --robot.cameras="{ up: {type: opencv, index_or_path: /dev/video10, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: intelrealsense, serial_number_or_name: 233522074606, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}" \\
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
+  --dataset.no_stamp=true \\
   --dataset.repo_id=\${HF_USER}/eval_so100 \\
   --dataset.single_task="Put lego brick into the transparent box" \\
   --policy.path=\${HF_USER}/my_policy`}
@@ -1751,12 +1769,14 @@ You can use the `record` function from [`lerobot/record.py`](https://github.com/
 such as:
 
 <CodeBlock language="bash">
-{`lerobot-record \\
+{`lerobot-rollout \\
+  --strategy.type=episodic \\
   --robot.type=so101_follower \\
   --robot.port=/dev/ttyACM0 \\
   --robot.cameras="{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"},   side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}" \\
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
+  --dataset.no_stamp=true \\
   --dataset.repo_id=seeed/eval_test123 \\
   --dataset.single_task="Put lego brick into the transparent box" \\
   --policy.path=outputs/train/act_so101_test/checkpoints/last/pretrained_model`}
@@ -1787,7 +1807,8 @@ such as:
 Install SmolVLA dependencies by running:
 
 <CodeBlock language="bash">
-{`pip install -e ".[smolvla]"`}
+{`conda activate lerobot
+python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,smolvla]"`}
 </CodeBlock>
 
 **Finetune SmolVLA on your data**
@@ -1807,7 +1828,7 @@ Pass your dataset to the training script using `--dataset.repo_id`. If you want 
   --output_dir=outputs/train/my_smolvla \\
   --job_name=my_smolvla_training \\
   --policy.device=cuda \\
-  --wandb.enable=true`}
+  --trackio.enable=true`}
 </CodeBlock>
 
 :::tip
@@ -1826,14 +1847,16 @@ Similarly for when recording an episode, it is recommended that you are logged i
 
 <CodeBlock language="bash">
 {`lerobot-rollout \\
-  --strategy.type=base \\
+  --strategy.type=episodic \\
   --policy.path=\${HF_USER}/act_policy \\
   --robot.type=so101_follower \\
   --robot.port=/dev/ttyACM0 \\
-  --robot.cameras=="{ front: {type: opencv, index_or_path: 8, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}" \\
+  --robot.cameras="{ front: {type: opencv, index_or_path: 8, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}" \\
   --display_data=true \\
-  --task="Your task description" \\ # can be skipped for ACT
-  --duration=60`}
+  --dataset.single_task="Your task description" \\
+  --dataset.repo_id=\${HF_USER}/eval_so101 \\
+  --dataset.num_episodes=10 \\
+  --dataset.episode_time_s=60`}
 </CodeBlock>
 
 
@@ -1928,7 +1951,8 @@ LeRobot uses MuJoCo for simulation. You need to set the rendering backend before
 Refer to [Pi0](https://huggingface.co/docs/lerobot/pi0)
 
 <CodeBlock language="bash">
-{`pip install -e ".[pi]"`}
+{`conda activate lerobot
+python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,pi]"`}
 </CodeBlock>
 
 **Train**
@@ -1954,12 +1978,14 @@ Refer to [Pi0](https://huggingface.co/docs/lerobot/pi0)
 **Evaluate**
 
 <CodeBlock language="bash">
-{`lerobot-record \\
+{`lerobot-rollout \\
+  --strategy.type=episodic \\
   --robot.type=so101_follower \\
   --robot.port=/dev/ttyACM0 \\
   --robot.cameras="{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"},   side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30,fourcc: "MJPG"}}" \\
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
+  --dataset.no_stamp=true \\
   --dataset.repo_id=seeed/eval_test123 \\
   --dataset.single_task="Put lego brick into the transparent box" \\
   --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model`}
@@ -1973,7 +1999,8 @@ Refer to [Pi0](https://huggingface.co/docs/lerobot/pi0)
 Refer to [Pi0.5](https://huggingface.co/docs/lerobot/pi05)
 
 <CodeBlock language="bash">
-{`pip install -e ".[pi]"`}
+{`conda activate lerobot
+python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,pi]"`}
 </CodeBlock>
 
 **Train**
@@ -1988,7 +2015,7 @@ Refer to [Pi0.5](https://huggingface.co/docs/lerobot/pi05)
     --policy.pretrained_path=lerobot/pi05_base \\
     --policy.compile_model=true \\
     --policy.gradient_checkpointing=true \\
-    --wandb.enable=true \\
+    --trackio.enable=true \\
     --policy.dtype=bfloat16 \\
     --policy.freeze_vision_encoder=false \\
     --policy.train_expert_only=false \\
@@ -2000,12 +2027,14 @@ Refer to [Pi0.5](https://huggingface.co/docs/lerobot/pi05)
 **Evaluate**
 
 <CodeBlock language="bash">
-{`lerobot-record \\
+{`lerobot-rollout \\
+  --strategy.type=episodic \\
   --robot.type=so101_follower \\
   --robot.port=/dev/ttyACM0 \\
   --robot.cameras="{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"},   side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30,fourcc: "MJPG"}}" \\
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
+  --dataset.no_stamp=true \\
   --dataset.repo_id=seeed/eval_test123 \\
   --dataset.single_task="Put lego brick into the transparent box" \\
   --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model`}
@@ -2032,7 +2061,11 @@ Recommended order:
 2. Install PyTorch for your CUDA version (different CUDA versions may require a different `--index-url`; follow the PyTorch install page).
 
 <CodeBlock language="bash">
-{`pip install "torch>=2.2.1,<2.8.0" "torchvision>=0.21.0,<0.23.0"`}
+{`if ! conda run -n lerobot-groot-n15 python --version >/dev/null 2>&1; then
+  conda create -y -n lerobot-groot-n15 python=3.12
+fi
+conda activate lerobot-groot-n15
+pip install torch==2.7.1 torchvision==0.22.1`}
 </CodeBlock>
 
 :::tip
@@ -2041,7 +2074,11 @@ If you are using an RTX 50 Series GPU, the following requirements must be met: P
 
 The download command is as follows:
 <CodeBlock language="bash">
-{`pip install torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cu128`}
+{`if ! conda run -n lerobot-groot-n15 python --version >/dev/null 2>&1; then
+  conda create -y -n lerobot-groot-n15 python=3.12
+fi
+conda activate lerobot-groot-n15
+pip install torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cu128`}
 </CodeBlock>
 :::
 
@@ -2066,7 +2103,8 @@ The download command is as follows:
 4. Install LeRobot with the `groot` optional dependencies (`lerobot[groot]`).
 
 <CodeBlock language="bash">
-{`pip install "lerobot[groot]"`}
+{`conda activate lerobot-groot-n15
+python -m pip install "lerobot[groot,feetech]==0.5.1"`}
 </CodeBlock>
 
 :::tip
@@ -2078,7 +2116,8 @@ If `flash-attn` installation fails, it is usually due to (1) a PyTorch/CUDA mism
 The official docs provide a multi-GPU example with `accelerate launch --multi_gpu ...`. If you only have a single GPU, you can still start by getting a single-process run working first (exact support/arguments depend on the official docs).
 
 <CodeBlock language="bash">
-{`accelerate launch \\
+{`conda activate lerobot-groot-n15
+accelerate launch \\
   --multi_gpu \\
   --num_processes=$NUM_GPUS \\
   $(which lerobot-train) \\
@@ -2103,10 +2142,11 @@ The official docs provide a multi-GPU example with `accelerate launch --multi_gp
 After training, you can evaluate and record replays with `lerobot-record` like other policies. The official docs include a bimanual example; SO101 single-arm users do not need `left_arm_port/right_arm_port`-style arguments.
 
 <CodeBlock language="bash">
-{`lerobot-record \\
+{`conda activate lerobot-groot-n15
+lerobot-record \\
   --robot.type=bi_so_follower \\
-  --robot.left_arm_port=/dev/ttyACM1 \\
-  --robot.right_arm_port=/dev/ttyACM0 \\
+  --robot.left_arm_config.port=/dev/ttyACM1 \\
+  --robot.right_arm_config.port=/dev/ttyACM0 \\
   --robot.id=bimanual_follower \\
   --robot.cameras='{ right: {"type": "opencv", "index_or_path": 0, "width": 640, "height": 480, "fps": 30}, left: {"type": "opencv", "index_or_path": 2, "width": 640, "height": 480, "fps": 30}, top: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30} }' \\
   --display_data=true \\
@@ -2132,11 +2172,13 @@ PEFT (Parameter-Efficient Fine-Tuning) is a family of methods and tools that hel
 After installing LeRobot with the optional `peft` dependencies, you can use PEFT-related arguments in training.
 
 <CodeBlock language="bash">
-{`pip install -e ".[peft]"`}
+{`conda activate lerobot
+python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,peft]"`}
 </CodeBlock>
 
 <CodeBlock language="bash">
-{`pip install "lerobot[peft]"`}
+{`conda activate lerobot
+python -m pip install "lerobot[feetech,core_scripts,training,peft] @ git+https://github.com/Seeed-Projects/lerobot.git@d490e472a5d1a207cfe0255caaaf74b6d66e4656"`}
 </CodeBlock>
 
 More concepts and methods: [🤗 PEFT documentation](https://huggingface.co/docs/peft/index).
@@ -2222,24 +2264,14 @@ Method 1: Use CLI flags.
 
 <CodeBlock language="bash">
 {`accelerate launch \\
-
---multi_gpu \\
-
 --num_processes=2 \\
-
 $(which lerobot-train) \\
-
 --dataset.repo_id=\${HF_USER}/my_dataset \\
-
 --policy.type=act \\
-
 --policy.repo_id=\${HF_USER}/my_trained_policy \\
-
 --output_dir=outputs/train/act_multi_gpu \\
-
 --job_name=act_multi_gpu \\
-
---wandb.enable=true`}
+--trackio.enable=true`}
 </CodeBlock>
 
 Key `accelerate` flags:
@@ -2282,19 +2314,13 @@ In the interactive configuration, for the common “single machine + multiple GP
 </CodeBlock>
 
 <CodeBlock language="bash">
-{`accelerate launch $(which lerobot-train) \\
-
+{`accelerate launch --num_processes=2 $(which lerobot-train) \\
 --dataset.repo_id=\${HF_USER}/my_dataset \\
-
 --policy.type=act \\
-
 --policy.repo_id=\${HF_USER}/my_trained_policy \\
-
 --output_dir=outputs/train/act_multi_gpu \\
-
 --job_name=act_multi_gpu \\
-
---wandb.enable=true`}
+--trackio.enable=true`}
 </CodeBlock>
 
 **How multi-GPU affects hyperparameters (and how to adjust)**
@@ -2307,14 +2333,10 @@ If you want to adjust hyperparameters for multi-GPU, a common approach is:
 
 <CodeBlock language="bash">
 {`accelerate launch --num_processes=2 $(which lerobot-train) \\
-
 --batch_size=8 \\
-
 --steps=50000 \\
-
 --dataset.repo_id=lerobot/pusht \\
-
---policy=act`}
+--policy.type=act`}
 </CodeBlock>
 
 - **Learning rate**: since each step uses more samples, you can often scale the learning rate linearly with the number of GPUs:
@@ -2322,12 +2344,9 @@ If you want to adjust hyperparameters for multi-GPU, a common approach is:
 
 <CodeBlock language="bash">
 {`accelerate launch --num_processes=2 $(which lerobot-train) \\
-
 --optimizer.lr=2e-4 \\
-
 --dataset.repo_id=lerobot/pusht \\
-
---policy=act`}
+--policy.type=act`}
 </CodeBlock>
 
 These are not strict rules; they are common heuristics. If you’re unsure, you can also keep the learning rate and steps unchanged as long as training remains stable.
@@ -2393,7 +2412,8 @@ Security note: the LeRobot async inference pipeline has a risk related to unauth
 First, use pip to install the additional dependencies required for asynchronous inference. Both the client and the server need to have lerobot installed along with the extra dependencies:
 
 <CodeBlock language="bash">
-{`pip install -e ".[async]"`}
+{`python -m venv "$HOME/.venvs/lerobot-async"
+"$HOME/.venvs/lerobot-async/bin/python" -m pip install "lerobot[async,core_scripts,feetech,smolvla]==0.6.1"`}
 </CodeBlock>
 
 **Step 2: Network configuration and checks**
@@ -2493,13 +2513,13 @@ LAN / cloud deployment: it is recommended to test from the client side whether t
 LAN example: run on the client side
 
 <CodeBlock language="bash">
-{`nc -vz <LAN IP address> 8080`}
+{`nc -vz "YOUR_SERVER_IP" 8080`}
 </CodeBlock>
 
 Cloud example: run on the client side
 
 <CodeBlock language="bash">
-{`nc -vz <server public IP> 8080`}
+{`nc -vz "YOUR_SERVER_IP" 8080`}
 </CodeBlock>
 
 **Step 3: Start the service**
@@ -2509,7 +2529,7 @@ Cloud example: run on the client side
 Start the local service in one terminal:
 
 <CodeBlock language="bash">
-{`python -m lerobot.async_inference.policy_server \\
+{`"$HOME/.venvs/lerobot-async/bin/python" -m lerobot.async_inference.policy_server \\
 --host=127.0.0.1 \\
 --port=8080`}
 </CodeBlock>
@@ -2521,7 +2541,7 @@ After it starts successfully, you need to keep this terminal open. You will need
 Run on the server side:
 
 <CodeBlock language="bash">
-{`python -m lerobot.async_inference.policy_server \\
+{`"$HOME/.venvs/lerobot-async/bin/python" -m lerobot.async_inference.policy_server \\
 --host=0.0.0.0 \\
 --port=8080`}
 </CodeBlock>
@@ -2533,7 +2553,7 @@ In this case, when the client connects, the `--server_address` should be the ser
 Run on the server side:
 
 <CodeBlock language="bash">
-{`python -m lerobot.async_inference.policy_server \\
+{`"$HOME/.venvs/lerobot-async/bin/python" -m lerobot.async_inference.policy_server \\
 --host=0.0.0.0 \\
 --port=8080`}
 </CodeBlock>
@@ -2545,8 +2565,8 @@ In this case, when the client connects, the `--server_address` should be the ser
 Run on the client side:
 
 <CodeBlock language="bash">
-{`python -m lerobot.async_inference.robot_client \\
---server_address=<ip address>:8080 \\
+{`"$HOME/.venvs/lerobot-async/bin/python" -m lerobot.async_inference.robot_client \\
+--server_address="YOUR_SERVER_IP:8080" \\
 --robot.type=so100_follower \\
 --robot.port=/dev/tty.usbmodem585A0076841 \\
 --robot.id=follower_so100 \\
@@ -2679,7 +2699,7 @@ If you encounter the following error:
 Try running the following command to resolve it:
 
 <CodeBlock language="bash">
-{`pip install datasets==2.19`}
+{`python -m pip install "datasets>=4.8,<6"`}
 </CodeBlock>
 
 Training should take several hours. You will find checkpoints in `outputs/train/act_so100_test/checkpoints`.
@@ -2697,7 +2717,7 @@ To resume training from a checkpoint, below is an example command to resume from
 Once training is done, upload the latest checkpoint with:
 
 <CodeBlock language="bash">
-{`huggingface-cli upload \${HF_USER}/act_so101_test \\
+{`hf upload \${HF_USER}/act_so101_test \\
   outputs/train/act_so101_test/checkpoints/last/pretrained_model`}
 </CodeBlock>
 
@@ -2705,7 +2725,7 @@ You can also upload intermediate checkpoints with:
 
 <CodeBlock language="bash">
 {`CKPT=010000
-huggingface-cli upload \${HF_USER}/act_so101_test\${CKPT} \\
+hf upload \${HF_USER}/act_so101_test\${CKPT} \\
   outputs/train/act_so101_test/checkpoints/\${CKPT}/pretrained_model`}
 </CodeBlock>
 
@@ -2726,7 +2746,7 @@ huggingface-cli upload \${HF_USER}/act_so101_test\${CKPT} \\
 Use the repository recommended in this wiki:
 
 <CodeBlock language="bash">
-{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot`}
+{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot && git -C ~/lerobot checkout --detach d490e472a5d1a207cfe0255caaaf74b6d66e4656`}
 </CodeBlock>
 
 This version has been verified with SO-ARM10x. The upstream LeRobot repository changes quickly, so command arguments, dataset formats, and dependencies may differ from this tutorial.
@@ -2875,7 +2895,7 @@ If you see a timeout while waiting for frames, unplug and reconnect the camera. 
 run the camera detection command and update `serial_number_or_name` with the actual serial number:
 
 <CodeBlock language="bash">
-{`lerobot-find-cameras orbbec`}
+{`conda run --no-capture-output -n lerobot-depth lerobot-find-cameras orbbec`}
 </CodeBlock>
 
 </details>
@@ -2916,7 +2936,7 @@ If you see:
 try installing the compatible datasets version:
 
 <CodeBlock language="bash">
-{`pip install datasets==2.19`}
+{`python -m pip install "datasets>=4.8,<6"`}
 </CodeBlock>
 
 </details>

@@ -200,14 +200,14 @@ sudo apt update
 sudo apt install -y ffmpeg
 
 # Clone the repository
-git clone https://github.com/Seeed-Projects/lerobot.git
+git clone https://github.com/Seeed-Projects/lerobot.git && git -C lerobot checkout --detach d490e472a5d1a207cfe0255caaaf74b6d66e4656
 
 # Create a virtual environment with Python 3.12
 uv venv --python 3.12 .venv
 source .venv/bin/activate
 
 # Install LeRobot with the dataset and visualization extras
-uv pip install -e "./lerobot[dataset,viz]"
+uv pip install -e "./lerobot[core_scripts,feetech,training]"
 
 # Install the SO-ARM101 servo dependency
 uv pip install feetech-servo-sdk

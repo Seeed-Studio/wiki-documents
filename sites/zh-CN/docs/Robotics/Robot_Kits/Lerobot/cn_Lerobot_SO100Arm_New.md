@@ -292,7 +292,7 @@ source ~/.bashrc`}
 <p className="rebot-step-label">第 3 步</p>
 
 <CodeBlock language="bash">
-{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot`}
+{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot && git -C ~/lerobot checkout --detach d490e472a5d1a207cfe0255caaaf74b6d66e4656`}
 </CodeBlock>
 
 </div>
@@ -331,7 +331,7 @@ ffmpeg 相关异常说明已统一整理到文末 FAQ。
 <p className="rebot-step-label">第 5 步</p>
 
 <CodeBlock language="bash">
-{`cd ~/lerobot && pip install -e ".[feetech]"`}
+{`cd ~/lerobot && python -m pip install -e ".[feetech,core_scripts,training]"`}
 </CodeBlock>
 
 </div>
@@ -420,7 +420,7 @@ conda init --all`}
 <p className="rebot-step-label">第 3 步</p>
 
 <CodeBlock language="bash">
-{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot`}
+{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot && git -C ~/lerobot checkout --detach d490e472a5d1a207cfe0255caaaf74b6d66e4656`}
 </CodeBlock>
 
 </div>
@@ -472,7 +472,7 @@ sudo apt install build-essential`}
 :::
 
 <CodeBlock language="bash">
-{`cd ~/lerobot && pip install -e ".[feetech]"`}
+{`cd ~/lerobot && python -m pip install -e ".[feetech,core_scripts,training]"`}
 </CodeBlock>
 
 </div>
@@ -639,8 +639,8 @@ sudo chmod 666 /dev/ttyACM1`}
 将 USB 线从电脑连接到从动臂的舵机驱动板，并接通电源。然后，运行以下命令。
 
 <CodeBlock language="bash">
-{`lerobot-setup-motors \
-    --robot.type=so101_follower \
+{`lerobot-setup-motors \\
+    --robot.type=so101_follower \\
     --robot.port=/dev/ttyACM0`}
 </CodeBlock>
 
@@ -679,8 +679,8 @@ sudo chmod 666 /dev/ttyACM1`}
 对领导臂重复相同的步骤。
 
 <CodeBlock language="bash">
-{`lerobot-setup-motors \
-    --teleop.type=so101_leader \
+{`lerobot-setup-motors \\
+    --teleop.type=so101_leader \\
     --teleop.port=/dev/ttyACM0`}
 </CodeBlock>
 
@@ -799,9 +799,9 @@ Linux PC 和 Jetson 通常将先后插入的设备映射到 `ttyACM0` 和 `ttyAC
 运行以下命令校准从动臂：
 
 <CodeBlock language="bash">
-{`lerobot-calibrate \
-    --robot.type=so101_follower \
-    --robot.port=/dev/ttyACM0 \
+{`lerobot-calibrate \\
+    --robot.type=so101_follower \\
+    --robot.port=/dev/ttyACM0 \\
     --robot.id=my_awesome_follower_arm`}
 </CodeBlock>
 
@@ -823,9 +823,9 @@ Linux PC 和 Jetson 通常将先后插入的设备映射到 `ttyACM0` 和 `ttyAC
 使用与从动臂相同的方法，运行以下命令校准领导臂：
 
 <CodeBlock language="bash">
-{`lerobot-calibrate \
-    --teleop.type=so101_leader \
-    --teleop.port=/dev/ttyACM1 \
+{`lerobot-calibrate \\
+    --teleop.type=so101_leader \\
+    --teleop.port=/dev/ttyACM1 \\
     --teleop.id=my_awesome_leader_arm`}
 </CodeBlock>
 
@@ -899,12 +899,12 @@ Linux PC 和 Jetson 通常将先后插入的设备映射到 `ttyACM0` 和 `ttyAC
 运行遥操作：
 
 <CodeBlock language="bash">
-{`lerobot-teleoperate \
-    --robot.type=so101_follower \
-    --robot.port=/dev/ttyACM0 \
-    --robot.id=my_awesome_follower_arm \
-    --teleop.type=so101_leader \
-    --teleop.port=/dev/ttyACM1 \
+{`lerobot-teleoperate \\
+    --robot.type=so101_follower \\
+    --robot.port=/dev/ttyACM0 \\
+    --robot.id=my_awesome_follower_arm \\
+    --teleop.type=so101_leader \\
+    --teleop.port=/dev/ttyACM1 \\
     --teleop.id=my_awesome_leader_arm`}
 </CodeBlock>
 
@@ -953,8 +953,14 @@ RealSense D435i 集成深度感知、RGB 成像和 IMU，适合三维重建、SL
 当前相机支持位于 `DepthCameraSupport` 分支上：
 
 <CodeBlock language="bash">
-{`git checkout DepthCameraSupport
-git pull origin DepthCameraSupport`}
+{`if ! conda run -n lerobot-depth python --version >/dev/null 2>&1; then
+  conda create -y -n lerobot-depth python=3.12
+fi
+conda activate lerobot-depth
+if [ ! -d "$HOME/lerobot-depth/.git" ]; then
+  git clone --single-branch --branch DepthCameraSupport https://github.com/Seeed-Projects/lerobot.git "$HOME/lerobot-depth"
+fi
+cd "$HOME/lerobot-depth" && git pull --ff-only`}
 </CodeBlock>
 
 确认当前分支：
@@ -974,7 +980,7 @@ git pull origin DepthCameraSupport`}
 如果你只使用 RealSense：
 
 <CodeBlock language="bash">
-{`pip install -e ".[realsense]"`}
+{`pip install -e ".[realsense,feetech]"`}
 </CodeBlock>
 
 **3. 赋予相机权限**
@@ -1007,10 +1013,10 @@ git pull origin DepthCameraSupport`}
 双 RealSense 测试：
 
 <CodeBlock language="bash">
-{`lerobot-teleoperate \
-  --robot.type=so101_follower \
-  --robot.port=/dev/ttyACM0 \
-  --robot.id=my_awesome_follower_arm \
+{`lerobot-teleoperate \\
+  --robot.type=so101_follower \\
+  --robot.port=/dev/ttyACM0 \\
+  --robot.id=my_awesome_follower_arm \\
   --robot.cameras='{
     d435i_color: {
       type: realsense_d435i_color,
@@ -1055,10 +1061,10 @@ git pull origin DepthCameraSupport`}
       rotation: 0,
       warmup_s: 5
     }
-  }' \
-  --teleop.type=so101_leader \
-  --teleop.port=/dev/ttyACM1 \
-  --teleop.id=my_awesome_leader_arm \
+  }' \\
+  --teleop.type=so101_leader \\
+  --teleop.port=/dev/ttyACM1 \\
+  --teleop.id=my_awesome_leader_arm \\
   --display_data=true`}
 </CodeBlock>
 
@@ -1102,8 +1108,14 @@ Gemini 336 是 Gemini 330 系列中的新成员，继承了 Gemini 335 出色的
 当前相机支持位于 `DepthCameraSupport` 分支上：
 
 <CodeBlock language="bash">
-{`git checkout DepthCameraSupport
-git pull origin DepthCameraSupport`}
+{`if ! conda run -n lerobot-depth python --version >/dev/null 2>&1; then
+  conda create -y -n lerobot-depth python=3.12
+fi
+conda activate lerobot-depth
+if [ ! -d "$HOME/lerobot-depth/.git" ]; then
+  git clone --single-branch --branch DepthCameraSupport https://github.com/Seeed-Projects/lerobot.git "$HOME/lerobot-depth"
+fi
+cd "$HOME/lerobot-depth" && git pull --ff-only`}
 </CodeBlock>
 
 确认当前分支：
@@ -1123,7 +1135,7 @@ git pull origin DepthCameraSupport`}
 如果你只使用 Orbbec：
 
 <CodeBlock language="bash">
-{`pip install -e ".[orbbec]"`}
+{`pip install -e ".[orbbec,feetech]"`}
 </CodeBlock>
 
 **3. 赋予相机权限**
@@ -1155,7 +1167,7 @@ Orbbec 相机相关异常说明已统一整理到文末 FAQ。
 **5. 检测相机**
 
 <CodeBlock language="bash">
-{`lerobot-find-cameras orbbec`}
+{`conda run --no-capture-output -n lerobot-depth lerobot-find-cameras orbbec`}
 </CodeBlock>
 
 该命令会输出以下信息：
@@ -1172,10 +1184,10 @@ Orbbec 相机相关异常说明已统一整理到文末 FAQ。
 单 Orbbec 测试：
 
 <CodeBlock language="bash">
-{`lerobot-teleoperate \
-  --robot.type=so101_follower \
-  --robot.port=/dev/ttyACM0 \
-  --robot.id=my_awesome_follower_arm \
+{`lerobot-teleoperate \\
+  --robot.type=so101_follower \\
+  --robot.port=/dev/ttyACM0 \\
+  --robot.id=my_awesome_follower_arm \\
   --robot.cameras='{
     orbbec_color: {
       type: orbbec_color,
@@ -1197,20 +1209,20 @@ Orbbec 相机相关异常说明已统一整理到文末 FAQ。
       rotation: 0,
       warmup_s: 5
     }
-  }' \
-  --teleop.type=so101_leader \
-  --teleop.port=/dev/ttyACM1 \
-  --teleop.id=my_awesome_leader_arm \
+  }' \\
+  --teleop.type=so101_leader \\
+  --teleop.port=/dev/ttyACM1 \\
+  --teleop.id=my_awesome_leader_arm \\
   --display_data=true`}
 </CodeBlock>
 
 单 Orbbec 测试 + 普通相机测试：
 
 <CodeBlock language="bash">
-{`lerobot-teleoperate \
-  --robot.type=so101_follower \
-  --robot.port=/dev/ttyACM0 \
-  --robot.id=my_awesome_follower_arm \
+{`lerobot-teleoperate \\
+  --robot.type=so101_follower \\
+  --robot.port=/dev/ttyACM0 \\
+  --robot.id=my_awesome_follower_arm \\
   --robot.cameras='{
     orbbec_color: {
       type: orbbec_color,
@@ -1239,10 +1251,10 @@ Orbbec 相机相关异常说明已统一整理到文末 FAQ。
      height: 480,
      fps: 30,
      fourcc: "MJPG"}
-  }' \
-  --teleop.type=so101_leader \
-  --teleop.port=/dev/ttyACM1 \
-  --teleop.id=my_awesome_leader_arm \
+  }' \\
+  --teleop.type=so101_leader \\
+  --teleop.port=/dev/ttyACM1 \\
+  --teleop.id=my_awesome_leader_arm \\
   --display_data=true`}
 </CodeBlock>
 
@@ -1269,7 +1281,8 @@ Orbbec 相机相关异常说明已统一整理到文末 FAQ。
 要查找连接到您系统的摄像头的**摄像头索引**，请运行以下脚本：
 
 <CodeBlock language="bash">
-{`lerobot-find-cameras opencv # or realsense for Intel Realsense cameras`}
+{`conda activate lerobot
+lerobot-find-cameras opencv # or realsense for Intel Realsense cameras`}
 </CodeBlock>
 
 终端会打印相关摄像头信息。
@@ -1295,14 +1308,14 @@ Camera #0:
 之后，您就可以在遥控操作时在电脑上显示摄像头画面了，只需运行以下代码即可。这对于在录制第一个数据集之前准备您的设置非常有用。
 
 <CodeBlock language="bash">
-{`lerobot-teleoperate \
-    --robot.type=so101_follower \
-    --robot.port=/dev/ttyACM0 \
-    --robot.id=my_awesome_follower_arm \
-    --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-    --teleop.type=so101_leader \
-    --teleop.port=/dev/ttyACM1 \
-    --teleop.id=my_awesome_leader_arm \
+{`lerobot-teleoperate \\
+    --robot.type=so101_follower \\
+    --robot.port=/dev/ttyACM0 \\
+    --robot.id=my_awesome_follower_arm \\
+    --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \\
+    --teleop.type=so101_leader \\
+    --teleop.port=/dev/ttyACM1 \\
+    --teleop.id=my_awesome_leader_arm \\
     --display_data=true`}
 </CodeBlock>
 
@@ -1310,19 +1323,19 @@ Camera #0:
 `fourcc: "MJPG"`格式图像是经过压缩后的图像，你可以尝试更高分辨率，当然你可以尝试`YUYV`格式图像，但是这会导致图像的分辨率和FPS降低导致机械臂运行卡顿。目前`MJPG`格式下可支持`3`个摄像头`1920*1080`分辨率并且保持`30FPS`, 但是依然不推荐2 个摄像头通过同一个USB Hub接入电脑。同时，如果摄像头接在 USB 2.0 的接口，也可能会出现无法读取的问题，建议优先使用 USB 3.0 接口并尽量直连设备。
 :::
 
-如果您有更多摄像头，可以通过更改 `--robot.cameras` 参数来添加。您应该注意`index_or_path` 的格式，它由 `python -m lerobot.find_cameras opencv` 命令输出的摄像头 ID 的最后一位数字决定。
+如果您有更多摄像头，可以通过更改 `--robot.cameras` 参数来添加。您应该注意`index_or_path` 的格式，它由 `lerobot-find-cameras opencv` 命令输出的摄像头 ID 的最后一位数字决定。
 
 例如，如果你想添加摄像头:
 
 <CodeBlock language="bash">
-{`lerobot-teleoperate \
-    --robot.type=so101_follower \
-    --robot.port=/dev/ttyACM0 \
-    --robot.id=my_awesome_follower_arm \
-    --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-    --teleop.type=so101_leader \
-    --teleop.port=/dev/ttyACM1 \
-    --teleop.id=my_awesome_leader_arm \
+{`lerobot-teleoperate \\
+    --robot.type=so101_follower \\
+    --robot.port=/dev/ttyACM0 \\
+    --robot.id=my_awesome_follower_arm \\
+    --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \\
+    --teleop.type=so101_leader \\
+    --teleop.port=/dev/ttyACM1 \\
+    --teleop.id=my_awesome_leader_arm \\
     --display_data=true`}
 </CodeBlock>
 
@@ -1398,20 +1411,22 @@ Camera #0:
 
 如果你只想先在本地验证流程，可以直接运行下面的命令。`repo_id` 可按需要自定义；当 `push_to_hub=false` 时，数据集会保存在 `~/.cache/huggingface/lerobot` 下，并创建对应的 `seeedstudio123/test` 文件夹。
 <CodeBlock language="bash">
-{`lerobot-record \
-    --robot.type=so101_follower \
-    --robot.port=/dev/ttyACM0 \
-    --robot.id=my_awesome_follower_arm \
-    --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-    --teleop.type=so101_leader \
-    --teleop.port=/dev/ttyACM1 \
-    --teleop.id=my_awesome_leader_arm \
-    --display_data=true \
-    --dataset.repo_id=seeedstudio123/test \
-    --dataset.num_episodes=5 \
-    --dataset.single_task="Grab the black cube" \
-    --dataset.push_to_hub=false \
-    --dataset.episode_time_s=30 \
+{`conda activate lerobot
+lerobot-record \\
+    --robot.type=so101_follower \\
+    --robot.port=/dev/ttyACM0 \\
+    --robot.id=my_awesome_follower_arm \\
+    --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \\
+    --teleop.type=so101_leader \\
+    --teleop.port=/dev/ttyACM1 \\
+    --teleop.id=my_awesome_leader_arm \\
+    --display_data=true \\
+    --dataset.no_stamp=true \\
+    --dataset.repo_id=seeedstudio123/test \\
+    --dataset.num_episodes=5 \\
+    --dataset.single_task="Grab the black cube" \\
+    --dataset.push_to_hub=false \\
+    --dataset.episode_time_s=30 \\
     --dataset.reset_time_s=30`}
 </CodeBlock>
   </details>
@@ -1421,31 +1436,33 @@ Camera #0:
 
 如果你希望使用 Hugging Face Hub 管理数据集，请先使用具有写入权限的 token 登录。Token 可在 [Hugging Face 设置](https://huggingface.co/settings/tokens) 中生成。
 <CodeBlock language="bash">
-{`huggingface-cli login --token \${HUGGINGFACE_TOKEN} --add-to-git-credential`}
+{`hf auth login --token \${HUGGINGFACE_TOKEN} --add-to-git-credential`}
 </CodeBlock>
 
 将 Hugging Face 用户名保存到变量中，方便后续命令复用：
 <CodeBlock language="bash">
-{`HF_USER=$(huggingface-cli whoami | head -n 1)
+{`HF_USER=$(python -c "from huggingface_hub import whoami; print(whoami()['name'])")
 echo $HF_USER`}
 </CodeBlock>
 
 下面的命令会记录 5 个 episode，并将数据集上传到 Hub：
 <CodeBlock language="bash">
-{`lerobot-record \
-    --robot.type=so101_follower \
-    --robot.port=/dev/ttyACM0 \
-    --robot.id=my_awesome_follower_arm \
-    --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-    --teleop.type=so101_leader \
-    --teleop.port=/dev/ttyACM1 \
-    --teleop.id=my_awesome_leader_arm \
-    --display_data=true \
-    --dataset.repo_id=\${HF_USER}/record-test \
-    --dataset.num_episodes=5 \
-    --dataset.single_task="Grab the black cube" \
-    --dataset.push_to_hub=true \
-    --dataset.episode_time_s=30 \
+{`conda activate lerobot
+lerobot-record \\
+    --robot.type=so101_follower \\
+    --robot.port=/dev/ttyACM0 \\
+    --robot.id=my_awesome_follower_arm \\
+    --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \\
+    --teleop.type=so101_leader \\
+    --teleop.port=/dev/ttyACM1 \\
+    --teleop.id=my_awesome_leader_arm \\
+    --display_data=true \\
+    --dataset.no_stamp=true \\
+    --dataset.repo_id=\${HF_USER}/record-test \\
+    --dataset.num_episodes=5 \\
+    --dataset.single_task="Grab the black cube" \\
+    --dataset.push_to_hub=true \\
+    --dataset.episode_time_s=30 \\
     --dataset.reset_time_s=30`}
 </CodeBlock>
 
@@ -1539,17 +1556,17 @@ echo $HF_USER`}
 如果您没有使用 `--dataset.push_to_hub=false` ，并上传了数据，您也可以在本地通过以下命令进行可视化：
 
 <CodeBlock language="bash">
-{`lerobot-dataset-viz \
+{`lerobot-dataset-viz \\
   --repo-id \${HF_USER}/so101_test`}
 </CodeBlock>
 
 如果您使用了 `--dataset.push_to_hub=false` ，没有上传数据，您也可以通过以下命令在本地进行可视化：
 
 <CodeBlock language="bash">
-{`lerobot-dataset-viz \
-  --repo-id seeedstudio123 \
-  --root ~/.cache/huggingface/lerobot/seeedstudio123 \
-  --episode-index 0 \
+{`lerobot-dataset-viz \\
+  --repo-id seeedstudio123 \\
+  --root ~/.cache/huggingface/lerobot/seeedstudio123 \\
+  --episode-index 0 \\
   --display-compressed-images false`}
 </CodeBlock>
 
@@ -1572,12 +1589,12 @@ echo $HF_USER`}
 现在，尝试在您的机器人上重播第一个数据集（数据保存在本地）：
 
 <CodeBlock language="bash">
-{`lerobot-replay \
-  --robot.type=so101_follower \
-  --robot.port=/dev/ttyACM0 \
-  --robot.id=my_awesome_follower_arm \
-  --dataset.repo_id=seeedstudio123 \
-  --dataset.root=~/.cache/huggingface/lerobot/seeedstudio123 \
+{`lerobot-replay \\
+  --robot.type=so101_follower \\
+  --robot.port=/dev/ttyACM0 \\
+  --robot.id=my_awesome_follower_arm \\
+  --dataset.repo_id=seeedstudio123 \\
+  --dataset.root=~/.cache/huggingface/lerobot/seeedstudio123 \\
   --dataset.episode=0`}
 </CodeBlock>
 
@@ -1620,27 +1637,27 @@ echo $HF_USER`}
 使用 `lerobot-train` 训练控制机械臂的策略。可先运行 `lerobot-train --help` 查看当前版本支持的参数，再参考下面的训练命令。
 
 <CodeBlock language="bash">
-{`lerobot-train \
-  --dataset.repo_id=\${HF_USER}/so101_test \
-  --policy.type=act \
-  --output_dir=outputs/train/act_so101_test \
-  --job_name=act_so101_test \
-  --policy.device=cuda \
-  --wandb.enable=false \
+{`lerobot-train \\
+  --dataset.repo_id=\${HF_USER}/so101_test \\
+  --policy.type=act \\
+  --output_dir=outputs/train/act_so101_test \\
+  --job_name=act_so101_test \\
+  --policy.device=cuda \\
+  --trackio.enable=false \\
   --steps=300000`}
 </CodeBlock>
 
 **如果您想在本地数据集上进行训练，请确保 `repo_id` 与数据收集时使用的名称匹配，并添加 `--policy.push_to_hub=false`。**
 
 <CodeBlock language="bash">
-{`lerobot-train \
-  --dataset.repo_id=seeedstudio123/test \
-  --policy.type=act \
-  --output_dir=outputs/train/act_so101_test \
-  --job_name=act_so101_test \
-  --policy.device=cuda \
-  --wandb.enable=false \
-  --policy.push_to_hub=false\
+{`lerobot-train \\
+  --dataset.repo_id=seeedstudio123/test \\
+  --policy.type=act \\
+  --output_dir=outputs/train/act_so101_test \\
+  --job_name=act_so101_test \\
+  --policy.device=cuda \\
+  --trackio.enable=false \\
+  --policy.push_to_hub=false\\
   --steps=300000`}
 </CodeBlock>
 
@@ -1649,14 +1666,14 @@ echo $HF_USER`}
 如果您是 RTX 50 系列显卡，在训练时需要增加--dataset.video_backend=pyav部分，绕过 Torchvision 预览版的 API 缺失，即训练命令为：
 
 <CodeBlock language="bash">
-{`lerobot-train \
-  --dataset.repo_id=seeedstudio123/test \
-  --dataset.video_backend=pyav \
-  --policy.type=act \
-  --output_dir=outputs/train/act_so101_test \
-  --policy.device=cuda \
-  --wandb.enable=false \
-  --policy.push_to_hub=false \
+{`lerobot-train \\
+  --dataset.repo_id=seeedstudio123/test \\
+  --dataset.video_backend=pyav \\
+  --policy.type=act \\
+  --output_dir=outputs/train/act_so101_test \\
+  --policy.device=cuda \\
+  --trackio.enable=false \\
+  --policy.push_to_hub=false \\
   --steps=300000`}
 </CodeBlock>
 
@@ -1681,15 +1698,17 @@ echo $HF_USER`}
 您可以使用 [`lerobot/record.py`](https://github.com/huggingface/lerobot/blob/main/lerobot/record.py) 中的 `record` 功能，但需要将策略训练结果训练结果权重文件作为输入。例如，运行以下命令记录 10 个评估回合：
 
 <CodeBlock language="bash">
-{`lerobot-rollout \
-  --strategy.type=base \
-  --policy.path=\${HF_USER}/act_policy \
-  --robot.type=so101_follower \
-  --robot.port=/dev/ttyACM0 \
-  --robot.cameras=="{ front: {type: opencv, index_or_path: 8, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}" \
-  --display_data=true \
-  --task="Your task description" \ # can be skipped for ACT
-  --duration=60`}
+{`lerobot-rollout \\
+  --strategy.type=episodic \\
+  --policy.path=\${HF_USER}/act_policy \\
+  --robot.type=so101_follower \\
+  --robot.port=/dev/ttyACM0 \\
+  --robot.cameras="{ front: {type: opencv, index_or_path: 8, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}" \\
+  --display_data=true \\
+  --dataset.single_task="Your task description" \\
+  --dataset.repo_id=\${HF_USER}/eval_so101 \\
+  --dataset.num_episodes=10 \\
+  --dataset.episode_time_s=60`}
 </CodeBlock>
 
 1. `--policy.path` 参数，指示您的策略训练结果权重文件的路径（例如 `outputs/train/act_so101_test/checkpoints/last/pretrained_model`）。如果您将模型训练结果权重文件上传到 Hub，也可以使用模型仓库（例如 `\${HF_USER}/act_so100_test`）。
@@ -1712,7 +1731,8 @@ SmolVLA 是 Hugging Face 提供的**轻量级机器人基础模型**（foundatio
 - 输出：一段连续的动作（action chunk），用来驱动机械臂执行任务
 
 <CodeBlock language="bash">
-{`pip install -e ".[smolvla]"`}
+{`conda activate lerobot
+python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,smolvla]"`}
 </CodeBlock>
 
 **收集数据集（建议）**
@@ -1731,15 +1751,15 @@ SmolVLA 是“底座模型”，要在你的桌面、你的相机、你的夹爪
 如果你没有可用的 GPU，可以考虑用 Colab 的 notebook 方式训练（见官方教程）。
 
 <CodeBlock language="bash">
-{`lerobot-train \
-  --policy.path=lerobot/smolvla_base \
-  --dataset.repo_id=\${HF_USER}/mydataset \
-  --batch_size=64 \
-  --steps=20000 \
-  --output_dir=outputs/train/my_smolvla \
-  --job_name=my_smolvla_training \
-  --policy.device=cuda \
-  --wandb.enable=true`}
+{`lerobot-train \\
+  --policy.path=lerobot/smolvla_base \\
+  --dataset.repo_id=\${HF_USER}/mydataset \\
+  --batch_size=64 \\
+  --steps=20000 \\
+  --output_dir=outputs/train/my_smolvla \\
+  --job_name=my_smolvla_training \\
+  --policy.device=cuda \\
+  --trackio.enable=true`}
 </CodeBlock>
 
 提示：
@@ -1752,15 +1772,17 @@ SmolVLA 是“底座模型”，要在你的桌面、你的相机、你的夹爪
 评估阶段会加载你微调后的模型，让机器人执行任务，并把评估过程录成一个新数据集（便于回看视频、复盘效果）。
 
 <CodeBlock language="bash">
-{`lerobot-record \
-  --robot.type=so101_follower \
-  --robot.port=/dev/ttyACM0 \
-  --robot.id=my_blue_follower_arm \
-  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-  --dataset.single_task="Grasp a lego block and put it in the bin." \
-  --dataset.repo_id=\${HF_USER}/eval_DATASET_NAME_test \
-  --dataset.episode_time_s=50 \
-  --dataset.num_episodes=10 \
+{`lerobot-rollout \\
+  --strategy.type=episodic \\
+  --robot.type=so101_follower \\
+  --robot.port=/dev/ttyACM0 \\
+  --robot.id=my_blue_follower_arm \\
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \\
+  --dataset.single_task="Grasp a lego block and put it in the bin." \\
+  --dataset.no_stamp=true \\
+  --dataset.repo_id=\${HF_USER}/eval_DATASET_NAME_test \\
+  --dataset.episode_time_s=50 \\
+  --dataset.num_episodes=10 \\
   --policy.path=\${HF_USER}/FINETUNE_MODEL_NAME`}
 </CodeBlock>
 
@@ -1795,14 +1817,16 @@ SmolVLA 是“底座模型”，要在你的桌面、你的相机、你的夹爪
 在 LeRobot 里使用它很简单：训练时把策略类型设为 `--policy.type=pi0` 即可（不重复赘述 ACT 里讲过的通用训练/评估概念）。
 
 <CodeBlock language="bash">
-{`pip install -e ".[pi]"`}
+{`conda activate lerobot
+python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,pi]"`}
 </CodeBlock>
 
 :::tip
 如果你使用的是较旧的 LeRobot 版本（例如 0.4.0），安装 `pi` 依赖时可能需要从 GitHub 源安装（官方说明后续补丁会修复）：
 
 <CodeBlock language="bash">
-{`pip install "lerobot[pi]@git+https://github.com/huggingface/lerobot.git"`}
+{`conda activate lerobot
+python -m pip install "lerobot[feetech,core_scripts,training,pi] @ git+https://github.com/Seeed-Projects/lerobot.git@d490e472a5d1a207cfe0255caaaf74b6d66e4656"`}
 </CodeBlock>
 
 :::
@@ -1810,20 +1834,20 @@ SmolVLA 是“底座模型”，要在你的桌面、你的相机、你的夹爪
 **训练**
 
 <CodeBlock language="bash">
-{`lerobot-train \
-    --dataset.repo_id=your_dataset \
-    --policy.type=pi0 \
-    --output_dir=./outputs/pi0_training \
-    --job_name=pi0_training \
-    --policy.pretrained_path=lerobot/pi0_base \
-    --policy.repo_id=your_repo_id \
-    --policy.compile_model=true \
-    --policy.gradient_checkpointing=true \
-    --policy.dtype=bfloat16 \
-    --policy.freeze_vision_encoder=false \
-    --policy.train_expert_only=false \
-    --steps=3000 \
-    --policy.device=cuda \
+{`lerobot-train \\
+    --dataset.repo_id=your_dataset \\
+    --policy.type=pi0 \\
+    --output_dir=./outputs/pi0_training \\
+    --job_name=pi0_training \\
+    --policy.pretrained_path=lerobot/pi0_base \\
+    --policy.repo_id=your_repo_id \\
+    --policy.compile_model=true \\
+    --policy.gradient_checkpointing=true \\
+    --policy.dtype=bfloat16 \\
+    --policy.freeze_vision_encoder=false \\
+    --policy.train_expert_only=false \\
+    --steps=3000 \\
+    --policy.device=cuda \\
     --batch_size=32`}
 </CodeBlock>
 
@@ -1838,16 +1862,18 @@ SmolVLA 是“底座模型”，要在你的桌面、你的相机、你的夹爪
 **验证**
 
 <CodeBlock language="bash">
-{`lerobot-record \
-  --robot.type=so101_follower \
-  --robot.port=/dev/ttyACM0 \
-  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-  --robot.id=my_awesome_follower_arm \
-  --display_data=false \
-  --dataset.repo_id=\${HF_USER}/eval_my_pi0_test \
-  --dataset.single_task="Put lego brick into the transparent box" \
-  --dataset.episode_time_s=50 \
-  --dataset.num_episodes=10 \
+{`lerobot-rollout \\
+  --strategy.type=episodic \\
+  --robot.type=so101_follower \\
+  --robot.port=/dev/ttyACM0 \\
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \\
+  --robot.id=my_awesome_follower_arm \\
+  --display_data=false \\
+  --dataset.no_stamp=true \\
+  --dataset.repo_id=\${HF_USER}/eval_my_pi0_test \\
+  --dataset.single_task="Put lego brick into the transparent box" \\
+  --dataset.episode_time_s=50 \\
+  --dataset.num_episodes=10 \\
   --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model`}
 </CodeBlock>
 
@@ -1875,14 +1901,16 @@ SmolVLA 是“底座模型”，要在你的桌面、你的相机、你的夹爪
 在 LeRobot 里使用它：把策略类型设为 `--policy.type=pi05` 即可
 
 <CodeBlock language="bash">
-{`pip install -e ".[pi]"`}
+{`conda activate lerobot
+python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,pi]"`}
 </CodeBlock>
 
 :::tip
 如果你使用的是较旧的 LeRobot 版本（例如 0.4.0），安装 `pi` 依赖时可能需要从 GitHub 源安装（官方说明后续补丁会修复）：
 
 <CodeBlock language="bash">
-{`pip install "lerobot[pi]@git+https://github.com/huggingface/lerobot.git"`}
+{`conda activate lerobot
+python -m pip install "lerobot[feetech,core_scripts,training,pi] @ git+https://github.com/Seeed-Projects/lerobot.git@d490e472a5d1a207cfe0255caaaf74b6d66e4656"`}
 </CodeBlock>
 
 :::
@@ -1890,21 +1918,21 @@ SmolVLA 是“底座模型”，要在你的桌面、你的相机、你的夹爪
 **训练**
 
 <CodeBlock language="bash">
-{`lerobot-train \
-    --dataset.repo_id=your_dataset \
-    --policy.type=pi05 \
-    --output_dir=./outputs/pi05_training \
-    --job_name=pi05_training \
-    --policy.repo_id=your_repo_id \
-    --policy.pretrained_path=lerobot/pi05_base \
-    --policy.compile_model=true \
-    --policy.gradient_checkpointing=true \
-    --wandb.enable=true \
-    --policy.dtype=bfloat16 \
-    --policy.freeze_vision_encoder=false \
-    --policy.train_expert_only=false \
-    --steps=3000 \
-    --policy.device=cuda \
+{`lerobot-train \\
+    --dataset.repo_id=your_dataset \\
+    --policy.type=pi05 \\
+    --output_dir=./outputs/pi05_training \\
+    --job_name=pi05_training \\
+    --policy.repo_id=your_repo_id \\
+    --policy.pretrained_path=lerobot/pi05_base \\
+    --policy.compile_model=true \\
+    --policy.gradient_checkpointing=true \\
+    --trackio.enable=true \\
+    --policy.dtype=bfloat16 \\
+    --policy.freeze_vision_encoder=false \\
+    --policy.train_expert_only=false \\
+    --steps=3000 \\
+    --policy.device=cuda \\
     --batch_size=32`}
 </CodeBlock>
 
@@ -1919,16 +1947,18 @@ SmolVLA 是“底座模型”，要在你的桌面、你的相机、你的夹爪
 **验证**
 
 <CodeBlock language="bash">
-{`lerobot-record \
-  --robot.type=so101_follower \
-  --robot.port=/dev/ttyACM0 \
-  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-  --robot.id=my_awesome_follower_arm \
-  --display_data=false \
-  --dataset.repo_id=\${HF_USER}/eval_my_pi05_test \
-  --dataset.single_task="Put lego brick into the transparent box" \
-  --dataset.episode_time_s=50 \
-  --dataset.num_episodes=10 \
+{`lerobot-rollout \\
+  --strategy.type=episodic \\
+  --robot.type=so101_follower \\
+  --robot.port=/dev/ttyACM0 \\
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \\
+  --robot.id=my_awesome_follower_arm \\
+  --display_data=false \\
+  --dataset.no_stamp=true \\
+  --dataset.repo_id=\${HF_USER}/eval_my_pi05_test \\
+  --dataset.single_task="Put lego brick into the transparent box" \\
+  --dataset.episode_time_s=50 \\
+  --dataset.num_episodes=10 \\
   --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model`}
 </CodeBlock>
 
@@ -1963,7 +1993,11 @@ pip install "torch>=2.2.1,<2.8.0" "Torchvision>=0.21.0,<0.23.0"`}
 下载命令如下：
 
 <CodeBlock language="bash">
-{`pip install torch==2.7.1 Torchvision==0.22.1 torchaudio==2.7.1 --index-url https://download.PyTorch.org/whl/cu128`}
+{`if ! conda run -n lerobot-groot-n15 python --version >/dev/null 2>&1; then
+  conda create -y -n lerobot-groot-n15 python=3.12
+fi
+conda activate lerobot-groot-n15
+pip install torch==2.7.1 Torchvision==0.22.1 torchaudio==2.7.1 --index-url https://download.PyTorch.org/whl/cu128`}
 </CodeBlock>
 
 :::
@@ -1990,7 +2024,8 @@ python -c "import flash_attn; print(f'Flash Attention {flash_attn.__version__} i
 4. 安装 LeRobot 的 groot 依赖：
 
 <CodeBlock language="bash">
-{`pip install "lerobot[groot]"`}
+{`conda activate lerobot-groot-n15
+python -m pip install "lerobot[groot,feetech]==0.5.1"`}
 </CodeBlock>
 
 :::tip
@@ -2004,23 +2039,24 @@ python -c "import flash_attn; print(f'Flash Attention {flash_attn.__version__} i
 多 GPU（变量需要自己替换）：
 
 <CodeBlock language="bash">
-{`accelerate launch \
-  --multi_gpu \
-  --num_processes=$NUM_GPUS \
-  $(which lerobot-train) \
-  --output_dir=$OUTPUT_DIR \
-  --save_checkpoint=true \
-  --batch_size=$BATCH_SIZE \
-  --steps=$NUM_STEPS \
-  --save_freq=$SAVE_FREQ \
-  --log_freq=$LOG_FREQ \
-  --policy.push_to_hub=true \
-  --policy.type=groot \
-  --policy.repo_id=$REPO_ID \
-  --policy.tune_diffusion_model=false \
-  --dataset.repo_id=$DATASET_ID \
-  --wandb.enable=true \
-  --wandb.disable_artifact=true \
+{`conda activate lerobot-groot-n15
+accelerate launch \\
+  --multi_gpu \\
+  --num_processes=$NUM_GPUS \\
+  $(which lerobot-train) \\
+  --output_dir=$OUTPUT_DIR \\
+  --save_checkpoint=true \\
+  --batch_size=$BATCH_SIZE \\
+  --steps=$NUM_STEPS \\
+  --save_freq=$SAVE_FREQ \\
+  --log_freq=$LOG_FREQ \\
+  --policy.push_to_hub=true \\
+  --policy.type=groot \\
+  --policy.repo_id=$REPO_ID \\
+  --policy.tune_diffusion_model=false \\
+  --dataset.repo_id=$DATASET_ID \\
+  --wandb.enable=true \\
+  --wandb.disable_artifact=true \\
   --job_name=$JOB_NAME`}
 </CodeBlock>
 
@@ -2042,18 +2078,19 @@ python -c "import flash_attn; print(f'Flash Attention {flash_attn.__version__} i
 训练完成后可以像其它策略一样用 `lerobot-record` 做评估/录制回放。下面是官方给的“双臂”示例（仅供参考；SO101 单臂用户不需要 `left_arm_port/right_arm_port` 这类参数）：
 
 <CodeBlock language="bash">
-{`lerobot-record \
-  --robot.type=bi_so_follower \
-  --robot.left_arm_port=/dev/ttyACM1 \
-  --robot.right_arm_port=/dev/ttyACM0 \
-  --robot.id=bimanual_follower \
-  --robot.cameras='{ right: {"type": "opencv", "index_or_path": 0, "width": 640, "height": 480, "fps": 30}, left: {"type": "opencv", "index_or_path": 2, "width": 640, "height": 480, "fps": 30}, top: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30} }' \
-  --display_data=true \
-  --dataset.repo_id=\${HF_USER}/eval_groot_bimanual \
-  --dataset.num_episodes=10 \
-  --dataset.single_task="Grab and handover the red cube to the other arm" \
-  --policy.path=\${HF_USER}/groot-bimanual \
-  --dataset.episode_time_s=30 \
+{`conda activate lerobot-groot-n15
+lerobot-record \\
+  --robot.type=bi_so_follower \\
+  --robot.left_arm_config.port=/dev/ttyACM1 \\
+  --robot.right_arm_config.port=/dev/ttyACM0 \\
+  --robot.id=bimanual_follower \\
+  --robot.cameras='{ right: {"type": "opencv", "index_or_path": 0, "width": 640, "height": 480, "fps": 30}, left: {"type": "opencv", "index_or_path": 2, "width": 640, "height": 480, "fps": 30}, top: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30} }' \\
+  --display_data=true \\
+  --dataset.repo_id=\${HF_USER}/eval_groot_bimanual \\
+  --dataset.num_episodes=10 \\
+  --dataset.single_task="Grab and handover the red cube to the other arm" \\
+  --policy.path=\${HF_USER}/groot-bimanual \\
+  --dataset.episode_time_s=30 \\
   --dataset.reset_time_s=10`}
 </CodeBlock>
 
@@ -2072,12 +2109,14 @@ PEFT（Parameter-Efficient Fine-Tuning，参数高效微调）是一套“参数
 
 <CodeBlock language="bash">
 {`# 方式一：源码安装（在 lerobot 仓库根目录）
-pip install -e ".[peft]"`}
+conda activate lerobot
+python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,peft]"`}
 </CodeBlock>
 
 <CodeBlock language="bash">
 {`# 方式二：pip 安装
-pip install "lerobot[peft]"`}
+conda activate lerobot
+python -m pip install "lerobot[feetech,core_scripts,training,peft] @ git+https://github.com/Seeed-Projects/lerobot.git@d490e472a5d1a207cfe0255caaaf74b6d66e4656"`}
 </CodeBlock>
 
 更多适配方法与概念说明可参考官方文档：
@@ -2088,19 +2127,19 @@ pip install "lerobot[peft]"`}
 下面示例展示如何在 `HuggingFaceVLA/libero` 数据集上，对 `lerobot/smolvla_base` 进行 LoRA 微调。参数名称以当前 LeRobot 版本为准，建议同时参考 `lerobot-train --help`。
 
 <CodeBlock language="bash">
-{`lerobot-train \
-  --policy.path=lerobot/smolvla_base \
-  --policy.repo_id=\${HF_USER}/my_libero_smolvla_peft \
-  --dataset.repo_id=HuggingFaceVLA/libero \
-  --env.type=libero \
-  --env.task=libero_spatial \
-  --output_dir=outputs/train/my_libero_smolvla_peft \
-  --job_name=my_libero_smolvla_peft \
-  --policy.device=cuda \
-  --steps=10000 \
-  --batch_size=32 \
-  --optimizer.lr=1e-3 \
-  --peft.method_type=LORA \
+{`lerobot-train \\
+  --policy.path=lerobot/smolvla_base \\
+  --policy.repo_id=\${HF_USER}/my_libero_smolvla_peft \\
+  --dataset.repo_id=HuggingFaceVLA/libero \\
+  --env.type=libero \\
+  --env.task=libero_spatial \\
+  --output_dir=outputs/train/my_libero_smolvla_peft \\
+  --job_name=my_libero_smolvla_peft \\
+  --policy.device=cuda \\
+  --steps=10000 \\
+  --batch_size=32 \\
+  --optimizer.lr=1e-3 \\
+  --peft.method_type=LORA \\
   --peft.r=64`}
 </CodeBlock>
 
@@ -2163,16 +2202,15 @@ LoRA 的学习率通常可以比全量微调更大一个量级（常见经验：
 接着运行以下命令开始多卡训练。
 
 <CodeBlock language="bash">
-{`accelerate launch \
-  --multi_gpu \
-  --num_processes=2 \
-  $(which lerobot-train) \
-  --dataset.repo_id=\${HF_USER}/my_dataset \
-  --policy.type=act \
-  --policy.repo_id=\${HF_USER}/my_trained_policy \
-  --output_dir=outputs/train/act_multi_gpu \
-  --job_name=act_multi_gpu \
-  --wandb.enable=true`}
+{`accelerate launch \\
+  --num_processes=2 \\
+  $(which lerobot-train) \\
+  --dataset.repo_id=\${HF_USER}/my_dataset \\
+  --policy.type=act \\
+  --policy.repo_id=\${HF_USER}/my_trained_policy \\
+  --output_dir=outputs/train/act_multi_gpu \\
+  --job_name=act_multi_gpu \\
+  --trackio.enable=true`}
 </CodeBlock>
 
 关键的 `accelerate` 参数说明如下。
@@ -2230,13 +2268,13 @@ LoRA 的学习率通常可以比全量微调更大一个量级（常见经验：
 完成配置后，可以直接使用以下命令进行训练。
 
 <CodeBlock language="bash">
-{`accelerate launch $(which lerobot-train) \
-  --dataset.repo_id=\${HF_USER}/my_dataset \
-  --policy.type=act \
-  --policy.repo_id=\${HF_USER}/my_trained_policy \
-  --output_dir=outputs/train/act_multi_gpu \
-  --job_name=act_multi_gpu \
-  --wandb.enable=true`}
+{`accelerate launch --num_processes=2 $(which lerobot-train) \\
+  --dataset.repo_id=\${HF_USER}/my_dataset \\
+  --policy.type=act \\
+  --policy.repo_id=\${HF_USER}/my_trained_policy \\
+  --output_dir=outputs/train/act_multi_gpu \\
+  --job_name=act_multi_gpu \\
+  --trackio.enable=true`}
 </CodeBlock>
 
 ### 多 GPU 训练参数调整
@@ -2248,11 +2286,11 @@ LeRobot 不会根据 GPU 数量自动调整学习率或训练步骤，以避免�
 多 GPU 会使有效 batch size 增大，即 `batch_size × num_gpus`。例如单卡训练时 `batch_size = 8`、`steps = 100000`；双卡训练时，如果 `batch_size` 仍为 8，有效 batch size 变为 16，`steps` 可以减少为 50000。
 
 <CodeBlock language="bash">
-{`accelerate launch --num_processes=2 $(which lerobot-train) \
-  --batch_size=8 \
-  --steps=50000 \
-  --dataset.repo_id=lerobot/pusht \
-  --policy=act`}
+{`accelerate launch --num_processes=2 $(which lerobot-train) \\
+  --batch_size=8 \\
+  --steps=50000 \\
+  --dataset.repo_id=lerobot/pusht \\
+  --policy.type=act`}
 </CodeBlock>
 
 **学习率调整**
@@ -2263,10 +2301,10 @@ LeRobot 不会根据 GPU 数量自动调整学习率或训练步骤，以避免�
 - 例如单卡学习率 `optimizer.lr=1e-4`，使用 2 张 GPU 时可以改为 `2e-4`
 
 <CodeBlock language="bash">
-{`accelerate launch --num_processes=2 $(which lerobot-train) \
-  --optimizer.lr=2e-4 \
-  --dataset.repo_id=lerobot/pusht \
-  --policy=act`}
+{`accelerate launch --num_processes=2 $(which lerobot-train) \\
+  --optimizer.lr=2e-4 \\
+  --dataset.repo_id=lerobot/pusht \\
+  --policy.type=act`}
 </CodeBlock>
 
 这些调整不是强制规则，而是常见经验做法。如果不确定如何调整，也可以先保持学习率和训练步数不变，只要训练过程稳定，结果依然可用。
@@ -2317,7 +2355,8 @@ LeRobot 不会根据 GPU 数量自动调整学习率或训练步骤，以避免�
 首先，使用 pip 安装运行异步推理所需的额外依赖。客户端和服务器端均需要安装 lerobot 并安装额外依赖：
 
 <CodeBlock language="bash">
-{`pip install -e ".[async]"`}
+{`python -m venv "$HOME/.venvs/lerobot-async"
+"$HOME/.venvs/lerobot-async/bin/python" -m pip install "lerobot[async,core_scripts,feetech,smolvla]==0.6.1"`}
 </CodeBlock>
 
 **Step2: 网络配置与检查**
@@ -2405,13 +2444,13 @@ macOS：
 局域网示例：在客户端运行
 
 <CodeBlock language="bash">
-{`nc -vz <局域网IP地址> 8080`}
+{`nc -vz "YOUR_SERVER_IP" 8080`}
 </CodeBlock>
 
 云端示例：在客户端运行
 
 <CodeBlock language="bash">
-{`nc -vz <服务器公网IP> 8080`}
+{`nc -vz "YOUR_SERVER_IP" 8080`}
 </CodeBlock>
 
 **Step3: 启动服务**
@@ -2421,8 +2460,8 @@ macOS：
 在一个终端中启动本地服务：
 
 <CodeBlock language="bash">
-{`python -m lerobot.async_inference.policy_server \
-  --host=127.0.0.1 \
+{`"$HOME/.venvs/lerobot-async/bin/python" -m lerobot.async_inference.policy_server \\
+  --host=127.0.0.1 \\
   --port=8080`}
 </CodeBlock>
 
@@ -2433,8 +2472,8 @@ macOS：
 在服务器端运行：
 
 <CodeBlock language="bash">
-{`python -m lerobot.async_inference.policy_server \
-  --host=0.0.0.0 \
+{`"$HOME/.venvs/lerobot-async/bin/python" -m lerobot.async_inference.policy_server \\
+  --host=0.0.0.0 \\
   --port=8080`}
 </CodeBlock>
 
@@ -2445,8 +2484,8 @@ macOS：
 在服务器端运行：
 
 <CodeBlock language="bash">
-{`python -m lerobot.async_inference.policy_server \
-  --host=0.0.0.0 \
+{`"$HOME/.venvs/lerobot-async/bin/python" -m lerobot.async_inference.policy_server \\
+  --host=0.0.0.0 \\
   --port=8080`}
 </CodeBlock>
 
@@ -2457,19 +2496,19 @@ macOS：
 在客户端运行：
 
 <CodeBlock language="bash">
-{`python -m lerobot.async_inference.robot_client \
-  --server_address=<ip地址>:8080 \
-  --robot.type=so100_follower \
-  --robot.port=/dev/tty.usbmodem585A0076841 \
-  --robot.id=follower_so100 \
-  --robot.cameras="{ laptop: {type: opencv, index_or_path: 0, width: 1920, height: 1080, fps: 30}, phone: {type: opencv, index_or_path: 0, width: 1920, height: 1080, fps: 30}}" \
-  --task="dummy" \
-  --policy_type=your_policy_type \
-  --pretrained_name_or_path=user/model \
-  --policy_device=cuda \
-  --actions_per_chunk=50 \
-  --chunk_size_threshold=0.5 \
-  --aggregate_fn_name=weighted_average \
+{`"$HOME/.venvs/lerobot-async/bin/python" -m lerobot.async_inference.robot_client \\
+  --server_address="YOUR_SERVER_IP:8080" \\
+  --robot.type=so100_follower \\
+  --robot.port=/dev/tty.usbmodem585A0076841 \\
+  --robot.id=follower_so100 \\
+  --robot.cameras="{ laptop: {type: opencv, index_or_path: 0, width: 1920, height: 1080, fps: 30}, phone: {type: opencv, index_or_path: 0, width: 1920, height: 1080, fps: 30}}" \\
+  --task="dummy" \\
+  --policy_type=your_policy_type \\
+  --pretrained_name_or_path=user/model \\
+  --policy_device=cuda \\
+  --actions_per_chunk=50 \\
+  --chunk_size_threshold=0.5 \\
+  --aggregate_fn_name=weighted_average \\
   --debug_visualize_queue_size=True`}
 </CodeBlock>
 
@@ -2570,8 +2609,8 @@ macOS：
 要从某个训练结果权重文件恢复训练，下面是一个从 `act_so101_test` 策略的最后一个训练结果权重文件恢复训练的示例命令：
 
 <CodeBlock language="bash">
-{`lerobot-train \
-  --config_path=outputs/train/act_so101_test/checkpoints/last/pretrained_model/train_config.json \
+{`lerobot-train \\
+  --config_path=outputs/train/act_so101_test/checkpoints/last/pretrained_model/train_config.json \\
   --resume=true`}
 </CodeBlock>
 </section>
@@ -2751,7 +2790,7 @@ macOS：
 
 通常说明配置中的序列号与当前在线设备不一致。请先运行：
 <CodeBlock language="bash">
-{`lerobot-find-cameras orbbec`}
+{`conda run --no-capture-output -n lerobot-depth lerobot-find-cameras orbbec`}
 </CodeBlock>
 
 确认实际 `serial` 后，再更新命令中的 `serial_number_or_name`。
@@ -2797,7 +2836,7 @@ macOS：
 
 可以尝试安装指定版本的 `datasets`：
 <CodeBlock language="bash">
-{`pip install datasets==2.19`}
+{`python -m pip install "datasets>=4.8,<6"`}
 </CodeBlock>
   </details>
 
@@ -3038,8 +3077,8 @@ SO-ARM 使用舵机，不适合做真正的重力补偿/力矩控制（子豪兄
 <details className="rebot-demo-details">
 <summary>校准命令和校准文件在哪里？</summary>
 
-- follower：`python -m lerobot.calibrate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm`
-- leader：`python -m lerobot.calibrate --teleop.type=so101_leader --teleop.port=/dev/tty.usbmodem... --teleop.id=my_awesome_leader_arm`
+- follower：`lerobot-calibrate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm`
+- leader：`lerobot-calibrate --teleop.type=so101_leader --teleop.port=/dev/tty.usbmodem... --teleop.id=my_awesome_leader_arm`
 - 校准文件：`~/.cache/huggingface/lerobot/calibration/teleoperators/so101_leader/my_awesome_leader_arm.json`（robot 目录下同理）。校准异常时删掉本地校准文件重新校准。
 
 </details>
