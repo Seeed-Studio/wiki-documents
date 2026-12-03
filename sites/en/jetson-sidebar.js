@@ -162,6 +162,13 @@ const sidebars = {
           },
           {
             type: 'category',
+            label: 'reComputer Mini J30/40 v2',
+            items: [
+              'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Mini_J40_V2/reComputer_Mini_J401_V2_Getting_Started',
+            ],
+          },
+          {
+            type: 'category',
             label: 'reComputer Rugged J40',
             items: [
               'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Rugged_J40/reComputer_Rugged_J40_Getting_Started',
