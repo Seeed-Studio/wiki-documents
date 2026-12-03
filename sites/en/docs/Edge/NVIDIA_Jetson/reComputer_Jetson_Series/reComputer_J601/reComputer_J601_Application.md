@@ -10,7 +10,7 @@ image: https://files.seeedstudio.com/wiki/other/J601-demo-cover.png
 slug: /jetson/recomputer_j601/application
 last_update:
   date: 12/02/2026
-  author: Seeed Studio
+  author: Dayu
 createdAt: '2026-12-02'
 updatedAt: '2026-12-02'
 url: https://wiki.seeedstudio.com/jetson/recomputer_j601/application/
