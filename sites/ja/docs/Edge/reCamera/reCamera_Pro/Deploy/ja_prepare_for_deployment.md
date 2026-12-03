@@ -1,10 +1,10 @@
 ---
-description: reCamera Pro の本番展開前チェックリスト — フィールドに出す前に、電源、ネットワーク、時刻、ストレージ、AI モデル、再起動動作を確認します。
-title: 展開前チェックリスト
+description: reCamera Pro の導入前チェックリスト — デバイスを現場に設置する前に、電源、ネットワーク、時刻、ストレージ、AI モデル、再起動時の動作を確認します。
+title: 導入前チェックリスト
 keywords:
   - reCamera
   - reCamera Pro
-  - 展開
+  - 導入
   - チェックリスト
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_deploy_checklist
@@ -12,10 +12,10 @@ sku: 10003420
 sidebar_position: 1
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Rick
 url: https://wiki.seeedstudio.com/ja/recamera_pro_deploy_checklist/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 展開前チェックリスト

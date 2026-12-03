@@ -1,23 +1,23 @@
 ---
-description: Envía resultados de detección de IA desde reCamera Pro a sistemas externos mediante HTTP o puerto serie UART.
-title: Enviar resultados de detección por HTTP o UART
+description: Envía los resultados de detección de IA de reCamera Pro a sistemas externos mediante HTTP o el puerto serie UART.
+title: Enviar resultados de detección mediante HTTP o UART
 keywords:
   - reCamera
   - reCamera Pro
   - HTTP
   - UART
-  - AI inference
-  - detection output
+  - inferencia de IA
+  - salida de detección
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_http_uart
 sku: 10003420
 sidebar_position: 11
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/es/recamera_pro_http_uart/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Enviar resultados de detección por HTTP o UART

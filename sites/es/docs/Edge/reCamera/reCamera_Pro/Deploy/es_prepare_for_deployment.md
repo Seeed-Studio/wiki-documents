@@ -1,21 +1,21 @@
 ---
-description: Una lista de verificación previa al despliegue para reCamera Pro - verifica la alimentación, la red, la hora, el almacenamiento, el modelo de IA y el comportamiento de reinicio antes de que el dispositivo salga al campo.
-title: Lista de verificación previa al despliegue
+description: "Una lista de comprobación previa al despliegue de reCamera Pro: verifica la alimentación, la red, la hora, el almacenamiento, el modelo de IA y el comportamiento tras el reinicio antes de instalar el dispositivo en campo."
+title: Lista de comprobación previa al despliegue
 keywords:
   - reCamera
   - reCamera Pro
-  - deployment
-  - checklist
+  - despliegue
+  - lista de comprobación
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_deploy_checklist
 sku: 10003420
 sidebar_position: 1
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Rick
 url: https://wiki.seeedstudio.com/es/recamera_pro_deploy_checklist/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Lista de verificación previa al despliegue

@@ -1,5 +1,5 @@
 ---
-description: Desarrolla canalizaciones de captura de cámara, captura y reproducción de audio, inferencia RKNN y transmisión RTSP en tus propias aplicaciones reCamera Pro.
+description: Desarrolla canalizaciones de captura de cámara, captura y reproducción de audio, inferencia RKNN y transmisión RTSP en tus propias aplicaciones de reCamera Pro.
 title: Desarrollo de cámara, audio e inferencia
 keywords:
   - reCamera
@@ -9,17 +9,17 @@ keywords:
   - RKNN
   - ALSA
   - RTSP
-  - Edge AI
+  - IA en el borde
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_media_dev
 sku: 10003420
 sidebar_position: 5
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/es/recamera_pro_media_dev/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Desarrollo de cámara, audio e inferencia
