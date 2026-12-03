@@ -70,3 +70,28 @@ export const roboticsJ601DocNav = {
     ),
   },
 };
+
+const RECOMPUTER_J601_GETTING_STARTED = '/jetson/recomputer_j601/getting_started/';
+const RECOMPUTER_J601_APPLICATION = '/jetson/recomputer_j601/application/';
+
+export const recomputerJ601DocNav = {
+  ariaLabel: 'reComputer J601 complete-system documentation',
+  items: [
+    {
+      to: RECOMPUTER_J601_GETTING_STARTED,
+      label: 'Quick Start',
+      hint: 'Overview & flash',
+    },
+    {
+      to: '/jetson/recomputer_j601/hardware_and_interface_usage/',
+      label: 'Hardware & I/O',
+      hint: 'Interfaces & expansion',
+    },
+  ],
+  application: {
+    to: `${RECOMPUTER_J601_GETTING_STARTED}#applications`,
+    label: 'Application',
+    hint: 'Robotics & Physical AI',
+    activePaths: [RECOMPUTER_J601_APPLICATION],
+  },
+};
