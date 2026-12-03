@@ -200,7 +200,7 @@ sudo apt update
 sudo apt install -y ffmpeg
 
 # Clone the repository
-git clone https://github.com/Seeed-Projects/lerobot.git && git -C lerobot checkout --detach d490e472a5d1a207cfe0255caaaf74b6d66e4656
+git clone https://github.com/Seeed-Projects/lerobot.git
 
 # Create a virtual environment with Python 3.12
 uv venv --python 3.12 .venv

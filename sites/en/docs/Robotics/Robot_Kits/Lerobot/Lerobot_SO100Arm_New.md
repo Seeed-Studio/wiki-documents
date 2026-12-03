@@ -274,7 +274,7 @@ source ~/.bashrc`}
 <p className="rebot-step-label">Step 3</p>
 
 <CodeBlock language="bash">
-{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot && git -C ~/lerobot checkout --detach d490e472a5d1a207cfe0255caaaf74b6d66e4656`}
+{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot`}
 </CodeBlock>
 
 </div>
@@ -404,7 +404,7 @@ conda init --all`}
 <p className="rebot-step-label">Step 3</p>
 
 <CodeBlock language="bash">
-{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot && git -C ~/lerobot checkout --detach d490e472a5d1a207cfe0255caaaf74b6d66e4656`}
+{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot`}
 </CodeBlock>
 
 </div>
@@ -2746,7 +2746,7 @@ hf upload \${HF_USER}/act_so101_test\${CKPT} \\
 Use the repository recommended in this wiki:
 
 <CodeBlock language="bash">
-{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot && git -C ~/lerobot checkout --detach d490e472a5d1a207cfe0255caaaf74b6d66e4656`}
+{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot`}
 </CodeBlock>
 
 This version has been verified with SO-ARM10x. The upstream LeRobot repository changes quickly, so command arguments, dataset formats, and dependencies may differ from this tutorial.

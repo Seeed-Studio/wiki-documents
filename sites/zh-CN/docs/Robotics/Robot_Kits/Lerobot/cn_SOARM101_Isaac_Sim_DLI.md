@@ -203,7 +203,7 @@ sudo apt update
 sudo apt install -y ffmpeg
 
 # 下载仓库
-git clone https://github.com/Seeed-Projects/lerobot.git && git -C lerobot checkout --detach d490e472a5d1a207cfe0255caaaf74b6d66e4656
+git clone https://github.com/Seeed-Projects/lerobot.git
 
 # 创建虚拟环境（Python 3.12）
 uv venv --python 3.12 .venv

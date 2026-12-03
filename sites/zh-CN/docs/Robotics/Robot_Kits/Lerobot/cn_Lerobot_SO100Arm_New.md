@@ -292,7 +292,7 @@ source ~/.bashrc`}
 <p className="rebot-step-label">第 3 步</p>
 
 <CodeBlock language="bash">
-{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot && git -C ~/lerobot checkout --detach d490e472a5d1a207cfe0255caaaf74b6d66e4656`}
+{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot`}
 </CodeBlock>
 
 </div>
@@ -420,7 +420,7 @@ conda init --all`}
 <p className="rebot-step-label">第 3 步</p>
 
 <CodeBlock language="bash">
-{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot && git -C ~/lerobot checkout --detach d490e472a5d1a207cfe0255caaaf74b6d66e4656`}
+{`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot`}
 </CodeBlock>
 
 </div>
