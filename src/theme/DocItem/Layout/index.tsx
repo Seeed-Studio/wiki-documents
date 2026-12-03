@@ -12,7 +12,7 @@ import DocItemContent from '@theme/DocItem/Content';
 import DocBreadcrumbs from '@theme/DocBreadcrumbs';
 import type { Props } from '@theme/DocItem/Layout';
 import styles from './styles.module.css';
-import Comment from '../../../components/comment';
+import DeferredComment from '../../../components/comment/DeferredComment';
 import { useLocation } from '@docusaurus/router';
 import { judgeHomePath } from '../../../utils/jsUtils';
 import TopNav from '../../../components/topNav';
@@ -126,7 +126,7 @@ export default function DocItemLayout({ children }: Props): JSX.Element {
           </article>
           <DocItemPaginator />
         </div>
-        {!hideComment && <Comment />}
+        {!hideComment && <DeferredComment key={location.pathname} />}
       </div>
       <TopNav></TopNav>
       {docTOC.desktop && (
