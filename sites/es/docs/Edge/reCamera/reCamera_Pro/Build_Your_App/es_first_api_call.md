@@ -1,5 +1,5 @@
 ﻿---
-description: Guía rápida de tres pasos para realizar tu primera llamada a la API de reCamera Pro: inicia sesión, obtén un token y realiza una llamada a la API.
+description: Guía rápida de tres pasos para realizar tu primera llamada a la API de reCamera Pro - inicia sesión, obtén un token y realiza una llamada a la API.
 title: Tu primera llamada a la API
 keywords:
   - reCamera
