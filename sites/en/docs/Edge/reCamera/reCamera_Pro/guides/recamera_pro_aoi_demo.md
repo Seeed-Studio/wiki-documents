@@ -15,7 +15,7 @@ slug: /recamera_pro_aoi_demo
 sku: 10003420
 sidebar_position: 2
 last_update:
-  date: 12/2/2026
+  date: 12/3/2026
   author: Rick
 url: https://wiki.seeedstudio.com/recamera_pro_aoi_demo/
 createdAt: '2026-11-13'
@@ -115,12 +115,12 @@ With the parts in the BOM below assembled, the finished station looks like this:
 | 1 | reCamera Pro | RV1126B, reCamera OS | 1 | vision + app runtime |
 | 2 | reCamera Pro base board | with J7 10-pin MX1.25 header | 1 | provides UART4 + power |
 | 3 | Seeed XIAO ESP32-C5 | MicroPython-capable dev board | 1 | turntable controller |
-| 4 | DS3218 digital servo | 20 kg·cm, 50 Hz PWM | 1 | rotates the 4-slot dial |
+| 4 | DS3218 digital servo | 20 kg·cm, **270° version**, 50 Hz PWM | 1 | rotates the turntable disc |
 | 5 | WS2812B LED ring | 16 pixels, 5 V | 1 | PASS/FAIL verdict indicator |
 | 6 | Power supply | 5 V / 4 A DC adapter | 1 | servo + LED ring (not USB!) |
 | 7 | MX1.25 cable | 10-pin or individual pigtails | 1 | J7 breakout |
 | 8 | Dupont wires | F/M as needed | ~6 | XIAO ↔ J7 / servo / LED |
-| 9 | Turntable dial | 4 PCB slots, 3D-printed | 1 | mounted on servo horn |
+| 9 | Servo turntable disc (3D-printed) | Ø160 × 5 mm, PETG (PLA OK) | 1 | STL in the repo: [`hardware/servo_disc_160mm_DS3218_v4.stl`](https://github.com/xr686/recamera-pro-aoi-demo/blob/main/hardware/servo_disc_160mm_DS3218_v4.stl) — 0.2 mm layers, 3 walls, **100% infill**, no supports; mounts on the DS3218 25T horn with 4× **M3×5** screws |
 | 10 | PCB test samples | boards with known component counts | 4 | 1 intact + 3 with parts removed |
 | 11 | 2020 aluminum extrusion | 15 cm | 2 | frame uprights |
 | 12 | 2020 aluminum extrusion | 30 cm | 1 | frame base beam |
@@ -146,7 +146,7 @@ An **optional fourth layer** is the on-device MIPI display UI (`aoi_display`), w
 - A PC (Linux/macOS/Windows) with **Python 3.8+**, `pip`, and SSH/SCP clients. `install.py` additionally needs `paramiko`; the XIAO flashing scripts need `esptool` and `mpremote` (installed by `prep.sh`).
 - The parts listed in the [BOM](#hardware-preparation) above, including a **5 V / 4 A power supply** for the servo and LED ring.
 - 4 PCB test samples: one **intact reference board** (station 1) and three boards with some components removed (stations 2–4). Identical layouts work best — the golden template is shared by all stations.
-- A 3D-printed (or otherwise fabricated) 4-slot turntable dial that mounts on the DS3218 servo horn and holds each PCB flat under the lens.
+- A 3D-printed turntable disc that mounts on the DS3218 servo horn and holds each PCB flat under the lens — the final STL (v4, Ø160 × 5 mm) is in the repo under [`hardware/`](https://github.com/xr686/recamera-pro-aoi-demo/tree/main/hardware) (PETG preferred, 100% infill; fasten with **M3×5** screws — M3×8 would hit the servo case).
 ## Wiring
 
 Only **three signal wires** run between the reCamera Pro and the XIAO (TX, RX, GND). The servo and LED ring are powered from the external 5 V supply, never from the XIAO or the camera.
@@ -660,7 +660,7 @@ The archive contains the detection app log, conductor log, calibration server lo
 ## Resources
 
 - Full source, scripts and docs: **[github.com/xr686/recamera-pro-aoi-demo](https://github.com/xr686/recamera-pro-aoi-demo)**
-- Wiring table & photos: [`docs/wiring.md`](https://github.com/xr686/recamera-pro-aoi-demo/blob/main/docs/wiring.md) · BOM: [`docs/bom.md`](https://github.com/xr686/recamera-pro-aoi-demo/blob/main/docs/bom.md)
+- Wiring table & photos: [`docs/wiring.md`](https://github.com/xr686/recamera-pro-aoi-demo/blob/main/docs/wiring.md) · BOM: [`docs/bom.md`](https://github.com/xr686/recamera-pro-aoi-demo/blob/main/docs/bom.md) · Turntable disc STL + print notes: [`hardware/`](https://github.com/xr686/recamera-pro-aoi-demo/tree/main/hardware)
 - Board scripts guide: [`board-scripts/README.md`](https://github.com/xr686/recamera-pro-aoi-demo/blob/main/board-scripts/README.md) · Firmware guide: [`xiao-firmware/README.md`](https://github.com/xr686/recamera-pro-aoi-demo/blob/main/xiao-firmware/README.md)
 - Related wiki pages: [Send detection results over HTTP or UART](/recamera_pro_http_uart/) · [Upload and configure an RKNN model](/recamera_pro_rknn_upload/) · [Terminal, SSH and debug UART](/recamera_pro_terminal/)
 - Model source: [lukemitter7/Component-Detection](https://huggingface.co/datasets/lukemitter7/Component-Detection) v.5 · Pipeline inspiration: [MukeshSankhla/Edge-Ai-Vision-Inspection](https://github.com/MukeshSankhla/Edge-Ai-Vision-Inspection)
