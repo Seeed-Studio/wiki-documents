@@ -1,0 +1,191 @@
+import React, {useCallback, useRef, useState} from 'react';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import wikiAiConfig from './config.js';
+import {createAgentSession} from './api/session.mjs';
+import {normalizeQuota} from './api/quota.mjs';
+import {normalizeIntegration} from './api/sessionState.mjs';
+import {translate} from './i18n.mjs';
+import ChatLauncher from './components/ChatLauncher';
+import ChatPanel from './components/ChatPanel';
+import {
+  adoptServerConversation,
+  conversationMessageCount,
+  ensureConversation,
+  replaceConversation,
+  updateConversationMode,
+} from './storage/conversation.mjs';
+import {WikiThemeProvider} from './themeMode.jsx';
+import {WikiUiProvider} from './uiContext.jsx';
+
+function storedMode(mode) {
+  if (mode === 'real' || mode === 'agent') {
+    return mode;
+  }
+  return 'mock';
+}
+
+function integrationFromRecord(record) {
+  if (!record || record.mode !== 'agent') {
+    return normalizeIntegration(null);
+  }
+  return normalizeIntegration(record.agentSession && record.agentSession.integration);
+}
+
+function bootConversation() {
+  const boot = ensureConversation(wikiAiConfig.usesHeaderVisitor() ? 'agent' : 'mock');
+  if (!wikiAiConfig.usesHeaderVisitor()) {
+    return boot;
+  }
+  const session = boot.record && boot.record.agentSession;
+  if (boot.ok && boot.record && boot.record.mode === 'agent' && session && session.server === true) {
+    return boot;
+  }
+  return replaceConversation('agent');
+}
+
+export default function WikiAI() {
+  const {i18n} = useDocusaurusContext();
+  const t = useCallback((key, vars) => translate(i18n.currentLocale, key, vars), [i18n.currentLocale]);
+  const [boot] = useState(() => bootConversation());
+  const [serverBacked, setServerBacked] = useState(() => Boolean(boot.record && boot.record.agentSession && boot.record.agentSession.server === true));
+  const [open, setOpen] = useState(false);
+  const [openedOnce, setOpenedOnce] = useState(false);
+  const [maximized, setMaximized] = useState(false);
+  const [mode, setMode] = useState(storedMode(boot.record.mode));
+  const [conversationId, setConversationId] = useState(boot.record.conversationId);
+  const conversationRef = useRef(boot.record.conversationId);
+  const [storageStatus, setStorageStatus] = useState(boot.ok ? 'saved' : boot.status);
+  const [messageCount, setMessageCount] = useState(boot.record.messages.length);
+  const [notice, setNotice] = useState('');
+  const [creating, setCreating] = useState(false);
+  const [integration, setIntegration] = useState(() => integrationFromRecord(boot.record));
+
+  const hasMessages = () => Math.max(messageCount, conversationMessageCount()) > 0;
+
+  const applyReplacement = (result) => {
+    conversationRef.current = result.record.conversationId;
+    setConversationId(result.record.conversationId);
+    setStorageStatus(result.ok ? 'saved' : result.status);
+    setMessageCount(0);
+    setNotice('');
+  };
+
+  const handleMessageCount = (count, id) => {
+    if (id === conversationRef.current) {
+      setMessageCount(count);
+    }
+  };
+
+  const startAgentSession = async () => {
+    if (creating) {
+      return;
+    }
+    setCreating(true);
+    setNotice('');
+    try {
+      const session = await createAgentSession();
+      const adopted = adoptServerConversation({
+        conversationId: session.conversationId,
+        expiresAt: session.expiresAt,
+        integration: session.integration,
+        quota: session.quota,
+      });
+      if (!adopted.ok || !adopted.record) {
+        setNotice(t('session.createFailed'));
+        return;
+      }
+      applyReplacement(adopted);
+      setIntegration(session.integration);
+      setServerBacked(true);
+      setMode('agent');
+    } catch {
+      setNotice(t('session.createFailed'));
+    } finally {
+      setCreating(false);
+    }
+  };
+
+  const handleNewChat = () => {
+    if (creating) {
+      return;
+    }
+    if (hasMessages() && !window.confirm(t('confirm.newChat'))) {
+      return;
+    }
+    if (mode === 'agent') {
+      startAgentSession();
+      return;
+    }
+    applyReplacement(replaceConversation(mode));
+  };
+
+  const handleMode = (next) => {
+    if (next === mode || creating) {
+      return;
+    }
+    const dirty = hasMessages();
+    if (dirty && !window.confirm(t('confirm.switchMode'))) {
+      return;
+    }
+    if (next === 'agent') {
+      startAgentSession();
+      return;
+    }
+    setIntegration(normalizeIntegration(null));
+    if (dirty) {
+      applyReplacement(replaceConversation(next));
+    } else {
+      const updated = updateConversationMode(next);
+      if (updated.status && updated.status !== 'needs_reset') {
+        setStorageStatus(updated.ok ? 'saved' : updated.status);
+      }
+    }
+    setMode(next);
+  };
+
+  return (
+    <WikiThemeProvider>
+    <WikiUiProvider
+      value={{
+        t,
+        locale: i18n.currentLocale,
+        mode,
+        notice,
+        creating,
+        quota: normalizeQuota(boot.record.quota),
+        integration,
+        supportEmailNotice: typeof window !== 'undefined' && window.__WIKI_AI_SUPPORT_EMAIL_NOTICE__ === true,
+        onNewChat: handleNewChat,
+      }}>
+      {open ? null : (
+        <ChatLauncher
+          onOpen={() => {
+            setOpenedOnce(true);
+            setOpen(true);
+            if (wikiAiConfig.usesHeaderVisitor() && !serverBacked) {
+              startAgentSession();
+            }
+          }}
+        />
+      )}
+      {openedOnce ? (
+        <ChatPanel
+          open={open}
+          maximized={maximized}
+          mode={mode}
+          conversationId={conversationId}
+          storageStatus={storageStatus}
+          notice={notice}
+          creating={creating}
+          onClose={() => setOpen(false)}
+          onToggleMaximize={() => setMaximized((current) => !current)}
+          onNewChat={handleNewChat}
+          onMode={handleMode}
+          onStorageStatus={setStorageStatus}
+          onMessageCount={handleMessageCount}
+        />
+      ) : null}
+    </WikiUiProvider>
+    </WikiThemeProvider>
+  );
+}

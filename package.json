@@ -32,10 +32,13 @@
     "generatewiki": "yarn generate-jetson-config && node scripts/generateWiki.js",
     "generate-lang-map": "node scripts/generate-language-map.js",
     "generate-jetson-config": "node scripts/generate-jetson-config.js",
-    "normalize-frontmatter": "node scripts/normalize-frontmatter.js"
+    "normalize-frontmatter": "node scripts/normalize-frontmatter.js",
+    "postinstall": "node tools/wiki-ai/patch-docsearch-keydown.cjs"
   },
   "dependencies": {
     "@ant-design/icons": "^5.4.0",
+    "@assistant-ui/react": "0.15.38",
+    "@assistant-ui/react-markdown": "0.14.26",
     "@babel/helper-split-export-declaration": "^7.24.7",
     "@docusaurus/core": "3.8.1",
     "@docusaurus/faster": "3.8.1",
@@ -67,6 +70,7 @@
     "react-toastify": "^10.0.6",
     "react-tweet": "^3.2.2",
     "rehype-katex": "^7.0.0",
+    "remark-gfm": "4.0.1",
     "remark-math": "6.0.0",
     "sass": "^1.89.1",
     "swiper": "12.1.2",
