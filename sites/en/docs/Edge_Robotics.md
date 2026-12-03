@@ -192,6 +192,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/soarm_amazinghand_teleop/"><span className="step-index">7</span><div><b>SO-ARM with Amazing Hand Dexterous Hand</b></div></a>
         <a className="step-card" href="/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and_deploy_on_jetson_thor/"><span className="step-index">8</span><div><b>SO101 and NVIDIA GR00T</b></div></a>
         <a className="step-card" href="/soarm101_isaac_sim_dli/"><span className="step-index">9</span><div><b>SO-ARM101 with Isaac Sim</b></div></a>
+        <a className="step-card" href="/so_arm101_google_deepmind_plugin_control/"><span className="step-index">10</span><div><b>SO-101 with DeepMind AI Agent</b></div></a>
         <a className="step-card optional" href="/control_robotic_arm_via_phospho/"><span className="step-index">+</span><div><b>Phospho LeRobot</b></div></a>
       </div>
     </div>
