@@ -1,6 +1,6 @@
 // 语言切换器 - 生产环境优化版本
-// 生成时间: 2026-12-01 16:52:20 (北京时间)
-// 多语言页面: 2738 个
+// 生成时间: 2026-12-03 11:04:11 (北京时间)
+// 多语言页面: 2743 个
 
 (function() {
   'use strict';
@@ -4475,6 +4475,13 @@
     "ja",
     "pt"
   ],
+  "/recamera_pro_aoi_demo": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/recamera_pro_frigate": [
     "cn",
     "en",
@@ -5183,6 +5190,27 @@
     "pt"
   ],
   "/wio_lr2021_dev_kit_flrc_image_transmission_demo": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/wio_lr2021_dev_kit_zephyr_getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/wio_lr2021_dev_kit_zephyr_peripheral_samples": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/wio_lr2021_dev_kit_zephyr_radio_samples": [
     "cn",
     "en",
     "es",
@@ -6604,6 +6632,13 @@
     "pt"
   ],
   "/lerobot_double_arm_so_arm_training": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/so_arm101_google_deepmind_plugin_control": [
     "cn",
     "en",
     "es",
