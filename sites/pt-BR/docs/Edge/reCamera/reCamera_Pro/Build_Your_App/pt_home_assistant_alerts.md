@@ -1,23 +1,23 @@
 ---
-description: Integre a reCamera Pro com o Home Assistant para enviar uma mensagem e um snapshot da câmera quando um som específico for detectado, usando MQTT.
-title: 'Home Assistant: Alerta com Foto Disparado por Som'
+description: Integre a reCamera Pro ao Home Assistant para enviar uma mensagem e uma captura da câmera quando um som específico for detectado, usando MQTT.
+title: 'Home Assistant: Alerta com foto acionado por som'
 keywords:
   - reCamera
   - reCamera Pro
   - Home Assistant
   - MQTT
-  - Detecção de Som
-  - Edge AI
+  - Detecção de som
+  - IA na borda
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/Application/reCamera_HA_Voice_Capture/reCamera-PRO_Voice_Capture.gif
 slug: /recamera_pro_ha_sound_alert
 sku: 10003420
 sidebar_position: 13
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_ha_sound_alert/
-createdAt: '2026-07-30'
-updatedAt: '2026-09-23'
+createdAt: '2026-07-28'
+updatedAt: '2026-09-21'
 ---
 
 # Integração da reCamera Pro com Home Assistant: Alerta com Foto Disparado por Som

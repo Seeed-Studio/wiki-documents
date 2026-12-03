@@ -1,20 +1,20 @@
 ---
-description: この Wiki では、デバイス上のスピーカーを使用してオーディオを再生する方法について簡単に紹介します。
-title: オーディオ再生と音量制御
+description: この Wiki では、デバイスのスピーカーを使用して音声を再生する方法を簡単に紹介します。
+title: 音声の再生と音量の調整
 keywords:
   - reCamera
   - reCamera Pro
-  - Speaker
+  - スピーカー
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_speaker_usage
 sku: 10003420
 sidebar_position: 8
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/ja/recamera_pro_speaker_usage/
 createdAt: '2026-07-09'
-updatedAt: '2026-09-23'
+updatedAt: '2026-09-21'
 ---
 
 # reCamera Pro スピーカーの使用方法

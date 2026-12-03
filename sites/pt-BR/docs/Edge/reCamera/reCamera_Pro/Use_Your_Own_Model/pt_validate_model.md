@@ -1,6 +1,6 @@
 ---
-description: Verifique se um modelo personalizado é executado corretamente na reCamera Pro — confira o status da inferência, FPS, saída de detecção e uso de recursos.
-title: Validar Desempenho do Modelo
+description: Verifique se um modelo personalizado funciona corretamente na reCamera Pro — confira o status da inferência, o FPS, os resultados da detecção e o uso de recursos.
+title: Validar o desempenho do modelo
 keywords:
   - reCamera
   - reCamera Pro
@@ -14,10 +14,10 @@ sku: 10003420
 sidebar_position: 5
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_model_validate/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Validar Desempenho do Modelo

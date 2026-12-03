@@ -1,5 +1,5 @@
 ---
-description: 将 reCamera Pro 连接到你的 Wi-Fi 网络，找到其局域网 IP 地址，并从直接 USB 连接切换到完全无线管理。
+description: 将 reCamera Pro 连接到 Wi-Fi 网络，查找其局域网 IP 地址，并从 USB 直连切换到完全无线管理。
 title: 通过 Wi-Fi 访问设备
 keywords:
   - reCamera
@@ -12,10 +12,10 @@ sku: 10003420
 sidebar_position: 3
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/cn/recamera_pro_wifi_access/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 通过 Wi-Fi 访问设备

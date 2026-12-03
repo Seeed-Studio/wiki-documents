@@ -1,6 +1,6 @@
 ---
-description: 使用 MQTT 将 reCamera Pro 与 Home Assistant 集成，在检测到特定声音时发送消息和摄像头快照。
-title: Home Assistant：声音触发拍照告警
+description: 将 reCamera Pro 与 Home Assistant 集成，通过 MQTT 在检测到特定声音时发送消息和摄像头快照。
+title: 'Home Assistant：声音触发拍照提醒'
 keywords:
   - reCamera
   - reCamera Pro
@@ -14,10 +14,10 @@ sku: 10003420
 sidebar_position: 13
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/cn/recamera_pro_ha_sound_alert/
-createdAt: '2026-07-30'
-updatedAt: '2026-09-23'
+createdAt: '2026-07-28'
+updatedAt: '2026-09-21'
 ---
 
 # reCamera Pro 与 Home Assistant 集成：声音触发拍照告警

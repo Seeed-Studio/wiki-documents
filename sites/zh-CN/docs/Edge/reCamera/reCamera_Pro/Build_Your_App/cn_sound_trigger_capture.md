@@ -1,22 +1,22 @@
 ---
-description: 在 reCamera Pro 上部署已训练的声音模型并配置声音事件触发器，以在检测到特定声音时自动拍照或录音。
-title: 通过声音触发采集
+description: 在 reCamera Pro 上部署训练好的声音模型并配置声音事件触发器，以自动拍照或录音。
+title: 通过声音触发拍摄
 keywords:
   - reCamera
   - reCamera Pro
-  - sound trigger
-  - acoustic lab
-  - recording
+  - 声音触发
+  - 声学实验室
+  - 录音
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_sound_trigger
 sku: 10003420
 sidebar_position: 9
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: sizhaozhou
 url: https://wiki.seeedstudio.com/cn/recamera_pro_sound_trigger/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 通过声音触发采集

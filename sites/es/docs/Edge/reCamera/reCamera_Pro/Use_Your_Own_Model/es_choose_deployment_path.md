@@ -1,10 +1,10 @@
 ---
-description: Elige cómo desplegar un modelo de IA personalizado en reCamera Pro - sube un modelo RKNN preentrenado, convierte ONNX mediante SenseCraft o usa RKNN-Toolkit2 localmente.
-title: Elige una ruta de despliegue de modelo
+description: "Elige cómo implementar un modelo de IA personalizado en reCamera Pro: carga un modelo RKNN preentrenado, convierte ONNX mediante SenseCraft o utiliza RKNN-Toolkit2 localmente."
+title: Elige una ruta de implementación del modelo
 keywords:
   - reCamera
   - reCamera Pro
-  - model deployment
+  - implementación de modelos
   - RKNN
   - SenseCraft
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
@@ -13,10 +13,10 @@ sku: 10003420
 sidebar_position: 1
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Rick
 url: https://wiki.seeedstudio.com/es/recamera_pro_model_path/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Elige una ruta de despliegue de modelo

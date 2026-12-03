@@ -1,23 +1,23 @@
 ---
-description: Todos os downloads oficiais do reCamera Pro em um só lugar — imagens de firmware, ferramentas de gravação, drivers, toolkits de conversão e recursos de desenvolvimento.
-title: Downloads e Notas de Lançamento
+description: Todos os downloads oficiais do reCamera Pro em um só lugar — imagens de firmware, ferramentas de gravação, drivers, kits de ferramentas de conversão e recursos de desenvolvimento.
+title: Downloads e notas de versão
 keywords:
   - reCamera
   - reCamera Pro
   - download
   - firmware
   - Debian 13
-  - notas de lançamento
+  - notas de versão
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_downloads
 sku: 10003420
 sidebar_position: 5
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Rick
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_downloads/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Downloads e Notas de Lançamento
