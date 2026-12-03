@@ -1,22 +1,22 @@
 ---
-description: Sube un archivo de modelo RKNN a reCamera Pro, configura las categorías de detección y establece los parámetros de postprocesamiento.
+description: Sube un archivo de modelo RKNN a reCamera Pro, configura las categorías de detección y establece los parámetros de posprocesamiento.
 title: Subir y configurar un modelo RKNN
 keywords:
   - reCamera
   - reCamera Pro
   - RKNN
-  - model upload
-  - detection categories
+  - carga de modelos
+  - categorías de detección
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_rknn_upload
 sku: 10003420
 sidebar_position: 2
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/es/recamera_pro_rknn_upload/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Subir y configurar un modelo RKNN

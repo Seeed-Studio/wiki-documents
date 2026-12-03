@@ -243,6 +243,7 @@ const sidebars = {
         `${K}/Lerobot/es_SOARM101_XIAO_MicroROS_Wireless_Teleoperation`,
         `${K}/Lerobot/es_Fine_tune_GR00T_N1.5_for_LeRobot_SO_Arm_and_Deploy_on_Jetson_Thor`,
         `${K}/Lerobot/es_SOARM101_Isaac_Sim_DLI`,
+        `${K}/Lerobot/es_DeepMind`,
       ],
     },
   ],
@@ -268,6 +269,7 @@ const sidebars = {
   ReachyMiniSidebar: [
     backToRobotics(),
     { type: 'doc', id: `${K}/ReachyMini/es_ReachyMini_Getting_Started`, label: 'Primeros pasos' },
+    { type: 'doc', id: `${K}/ReachyMini/faq/es_reachymini_troubleshooting`, label: 'Preguntas frecuentes y guía de auto-diagnóstico' },
     {
       type: 'category',
       label: 'Casos de desarrollo',
@@ -304,6 +306,7 @@ const sidebars = {
     `${K}/reBot_Arm/T701_HT/es_reBot_Arm_T701_HT_Getting_Started`,
     `${K}/reBot_Arm/T701_HT/es_reBot_Arm_T701_HT_control_mit`,
     `${K}/reBot_Arm/T701_HT/es_reBot_Arm_T701_HT_pinocchio`,
+    `${K}/reBot_Arm/T701_HT/es_reBot_Arm_T701_HT_ros2`,
     `${K}/reBot_Arm/T701_HT/es_reBot_Arm_T701_HT_vr`,
   ],
 

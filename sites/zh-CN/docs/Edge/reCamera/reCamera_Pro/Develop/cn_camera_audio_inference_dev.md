@@ -1,6 +1,6 @@
 ---
-description: 在您自己的 reCamera Pro 应用中开发相机采集、音频采集与回放、RKNN 推理以及 RTSP 流媒体管线。
-title: 相机、音频与推理开发
+description: 在您自己的 reCamera Pro 应用中开发摄像头采集、音频采集与播放、RKNN 推理和 RTSP 流媒体管线。
+title: 摄像头、音频与推理开发
 keywords:
   - reCamera
   - reCamera Pro
@@ -9,17 +9,17 @@ keywords:
   - RKNN
   - ALSA
   - RTSP
-  - Edge AI
+  - 边缘 AI
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_media_dev
 sku: 10003420
 sidebar_position: 5
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/cn/recamera_pro_media_dev/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 相机、音频与推理开发

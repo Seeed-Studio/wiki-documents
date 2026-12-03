@@ -1,5 +1,5 @@
 ---
-description: reCamera Pro 部署前检查清单——在设备投入现场前，验证电源、网络、时间、存储、AI 模型以及重启行为。
+description: reCamera Pro 部署前检查清单——在设备投入现场使用前，验证电源、网络、时间、存储、AI 模型和重启行为。
 title: 部署前检查清单
 keywords:
   - reCamera
@@ -12,10 +12,10 @@ sku: 10003420
 sidebar_position: 1
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Rick
 url: https://wiki.seeedstudio.com/cn/recamera_pro_deploy_checklist/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 部署前检查清单

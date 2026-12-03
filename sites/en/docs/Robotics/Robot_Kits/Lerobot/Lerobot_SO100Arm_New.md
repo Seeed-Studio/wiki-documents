@@ -1,11 +1,7 @@
 ---
-description: This wiki provides a complete LeRobot workflow for SO-ARM100 / SO-ARM101, including assembly, calibration, teleoperation, cameras, dataset recording, training, evaluation, and deployment tips.
-title: SO-Arm LeRobot Tutorial
-keywords:
-  - Lerobot
-  - Huggingface
-  - Arm
-  - Robotics
+description: "Set up Seeed SO-101 with LeRobot, from assembly and calibration to teleoperation, data collection, and training. The guide also covers applicable steps for the SO-100."
+title: "Getting Started with Seeed SO-101 in LeRobot"
+keywords: ["Seeed SO-101","lerobot SO-101","Lerobot","Huggingface","Arm","Robotics"]
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_so100m_new
 aliases:
@@ -28,7 +24,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
 
-# Getting Started with SO-ARM100 and SO-ARM101 Robotic Arms in LeRobot
+# Getting Started with Seeed SO-101 in LeRobot (also covers SO-100)
 
 <div className="sensecraft-banner soarm-sensecraft">
   <div className="sensecraft-banner__copy">
@@ -529,6 +525,8 @@ The servo calibration and initialization process for SO-ARM101 is the same as th
 
 To configure the motors designate one bus servo adapter and 6 motors for your leader arm, and similarly the other bus servo adapter and 6 motors for the follower arm. It's convenient to label them and write on each motor if it's for the follower F or for the leader L and it's ID from 1 to 6. We use **F1–F6** to represent joints 1 to 6 of the **Follower Arm**, and **L1–L6** to represent joints 1 to 6 of the **Leader Arm**. The corresponding servo model, joint assignments, and gear ratio details are as follows:
 
+<div className="wiki-responsive-table" role="group" aria-label="Servo Model, Gear Ratio, Corresponding Joints" tabIndex={0}>
+
 | Servo Model                            | Gear Ratio | Corresponding Joints         |
 |----------------------------------------|------------|------------------------------|
 | ST-3215-C044(7.4V)                            | 1:191      | L1                           |
@@ -536,6 +534,8 @@ To configure the motors designate one bus servo adapter and 6 motors for your le
 | ST-3215-C044(7.4V)                           | 1:191      | L3                           |
 | ST-3215-C046(7.4V)                           | 1:147      | L4–L6                        |
 | ST-3215-C001(7.4V) / C018(12V) / C047(12V)             | 1:345      | F1–F6                        |
+
+</div>
 
 :::danger
 For the DAMO Academy version of SO-ARM, both the Leader Arm and the Follower Arm use a **5 V power supply**.
@@ -597,15 +597,23 @@ When connecting the arms, the first device plugged in will be assigned to ttyACM
 
 **Leader servo calibration reference images**
 
+<div className="wiki-responsive-table" role="group" aria-label="Leader Arm Joint 6 Calibration, Leader Arm Joint 5 Calibration, Leader Arm Joint 4 Calibration, Leader Arm Joint 3 Calibration, Leader Arm Joint 2 Calibration, Leader Arm Joint 1 Calibration" tabIndex={0}>
+
 | **Leader Arm Joint 6 Calibration** | **Leader Arm Joint 5 Calibration** | **Leader Arm Joint 4 Calibration** | **Leader Arm Joint 3 Calibration** | **Leader Arm Joint 2 Calibration** | **Leader Arm Joint 1 Calibration** |
 |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
 | ![SO-ARM101 leader arm servo L6 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L6.jpg) | ![SO-ARM101 leader arm servo L5 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L5.jpg) | ![SO-ARM101 leader arm servo L4 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L4.jpg) |![SO-ARM101 leader arm servo L3 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L3.jpg) |![SO-ARM101 leader arm servo L2 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L2.jpg) |![SO-ARM101 leader arm servo L1 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L1.jpg) |
 
+</div>
+
 **Follower servo calibration reference images**
+
+<div className="wiki-responsive-table" role="group" aria-label="Follower Arm Joint 6 Calibration, Follower Arm Joint 5 Calibration, Follower Arm Joint 4 Calibration, Follower Arm Joint 3 Calibration, Follower Arm Joint 2 Calibration, Follower Arm Joint 1 Calibration" tabIndex={0}>
 
 | **Follower Arm Joint 6 Calibration** | **Follower Arm Joint 5 Calibration** | **Follower Arm Joint 4 Calibration** | **Follower Arm Joint 3 Calibration** | **Follower Arm Joint 2 Calibration** | **Follower Arm Joint 1 Calibration** |
 |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
 | ![SO-ARM101 follower arm servo F6 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F6.jpg) | ![SO-ARM101 follower arm servo F5 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F5.jpg) | ![SO-ARM101 follower arm servo F4 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F4.jpg) |![SO-ARM101 follower arm servo F3 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F3.jpg) |![SO-ARM101 follower arm servo F2 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F2.jpg) |![SO-ARM101 follower arm servo F1 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F1.jpg) |
+
+</div>
 
 :::tip
 Again, please make sure that the servo joint IDs and gear ratios strictly correspond to those of the SO-ARM101.
@@ -679,6 +687,8 @@ Do the same steps for the leader arm.
 
 **Assemble Leader Arm**
 
+<div className="wiki-responsive-table" role="group" aria-label="Step 1, Step 2, Step 3, Step 4, Step 5, Step 6" tabIndex={0}>
+
 | **Step 1** | **Step 2** | **Step 3** | **Step 4** | **Step 5** | **Step 6** |
 |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
 | ![SO-ARM101 leader arm assembly step 1 showing a servo attached to the 3D-printed bracket](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L1.jpg) | ![SO-ARM101 leader arm assembly step 2 showing servo cable routing through the bracket](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L2.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L3.jpg) |![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L4.jpg) |![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L5.jpg) |![fig6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L6.jpg) |
@@ -689,6 +699,8 @@ Do the same steps for the leader arm.
 | **Step 19** | **Step 20** |
 | ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L22.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L23.jpg) |
 
+</div>
+
 **Assemble Follower Arm**
 
 :::tip
@@ -697,6 +709,8 @@ Do the same steps for the leader arm.
 
 :::
 
+<div className="wiki-responsive-table" role="group" aria-label="Step 1, Step 2, Step 3, Step 4, Step 5, Step 6" tabIndex={0}>
+
 | **Step 1** | **Step 2** | **Step 3** | **Step 4** | **Step 5** | **Step 6** |
 |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
 | ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F1.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F2.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F3.jpg) |![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F3.5.jpg) |![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F4.jpg) |![fig6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F5.jpg) |
@@ -704,6 +718,8 @@ Do the same steps for the leader arm.
 | ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F6.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F7.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F8.jpg) |![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F9.jpg) |![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F11.jpg) |![fig6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F12.jpg) |
 | **Step 13** | **Step 14** | **Step 15** | **Step 16** | **Step 17** |
 | ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F13.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F14.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F15.jpg) |![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F16.jpg) |![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F17.jpg) |
+
+</div>
 
 </details>
 
@@ -1502,21 +1518,29 @@ The **record** function provides a suite of tools for capturing and managing dat
 
 Set the flow of data recording using command-line arguments:
 
+<div className="wiki-responsive-table" role="group" aria-label="Parameter, Description, Default" tabIndex={0}>
+
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | --dataset.episode_time_s | Duration per data episode (seconds) | 60 |
 | --dataset.reset_time_s | Environment reset time after each episode (seconds) | 60 |
 | --dataset.num_episodes | Total episodes to record | 50 |
 
+</div>
+
 **4. Keyboard Controls During Recording**
 
 Control the data recording flow using keyboard shortcuts:
+
+<div className="wiki-responsive-table" role="group" aria-label="Key, Action" tabIndex={0}>
 
 | Key | Action |
 |-----|--------|
 | → (Right Arrow) | Early-stop current episode/reset; move to next. |
 | ← (Left Arrow) | Cancel current episode; re-record it. |
 | ESC | Stop session immediately, encode videos, and upload dataset. |
+
+</div>
 
 :::tip
 
@@ -1692,11 +1716,17 @@ If you are using an RTX 50-series GPU, you must append --dataset.video_backend=p
 
 Let's explain it:
 
-- **Dataset specification**: We provide the dataset via the parameter `--dataset.repo_id=\${HF_USER}/so101_test`.
-- **Training steps**: We modify the number of training steps using `--steps=300000`. The algorithm defaults to 800000 steps, and you can adjust it based on the difficulty of your task and by observing the loss during training.
-- **Policy type**: We provide the policy with `policy.type=act`. Similarly, you can switch between policies such as [`act`, `diffusion`, `pi0`, `pi0fast`, `pi0fast`, `sac`, `smolvla`]., which will load the configuration from `configuration_act.py`. Importantly, this policy will automatically adapt to your robot's (e.g., `laptop` and `phone`) motor states, motor actions, and the number of cameras, as this information is already stored in your dataset.
-- **Device selection**: We provide `policy.device=cuda` because we are training on an Nvidia GPU, but you can use `policy.device=mps` for training on Apple Silicon.
-- **Visualization tool**: We provide `wandb.enable=true` to visualize training charts using [Weights and Biases](https://docs.wandb.ai/quickstart). This is optional, but if you use it, ensure you have logged in by running `wandb login`.
+<div className="wiki-responsive-table" role="group" aria-label="Item, Description" tabIndex={0}>
+
+| Item | Description |
+| --- | --- |
+| Dataset specification | We provide the dataset via the parameter `--dataset.repo_id=\${HF_USER}/so101_test`. |
+| Training steps | We modify the number of training steps using `--steps=300000`. The algorithm defaults to 800000 steps, and you can adjust it based on the difficulty of your task and by observing the loss during training. |
+| Policy type | We provide the policy with `policy.type=act`. Similarly, you can switch between policies such as [`act`, `diffusion`, `pi0`, `pi0fast`, `pi0fast`, `sac`, `smolvla`]., which will load the configuration from `configuration_act.py`. Importantly, this policy will automatically adapt to your robot's (e.g., `laptop` and `phone`) motor states, motor actions, and the number of cameras, as this information is already stored in your dataset. |
+| Device selection | We provide `policy.device=cuda` because we are training on an Nvidia GPU, but you can use `policy.device=mps` for training on Apple Silicon. |
+| Visualization tool | We provide `wandb.enable=true` to visualize training charts using [Weights and Biases](https://docs.wandb.ai/quickstart). This is optional, but if you use it, ensure you have logged in by running `wandb login`. |
+
+</div>
 
 **Evaluate**
 
@@ -1840,9 +1870,15 @@ Evaluate a policy on one LIBERO suite:
   --eval.n_episodes=3`}
 </CodeBlock>
 
-- `--env.task` picks the suite (`libero_object`, `libero_spatial`, etc.).
-- `--eval.batch_size` controls how many environments run in parallel.
-- `--eval.n_episodes` sets how many episodes to run in total.
+<div className="wiki-responsive-table" role="group" aria-label="Option or field, Description" tabIndex={0}>
+
+| Option or field | Description |
+| --- | --- |
+| `--env.task` | picks the suite (`libero_object`, `libero_spatial`, etc.). |
+| `--eval.batch_size` | controls how many environments run in parallel. |
+| `--eval.n_episodes` | sets how many episodes to run in total. |
+
+</div>
 
 ***Multi-suite evaluation***
 
@@ -2128,8 +2164,14 @@ This example fine-tunes `lerobot/smolvla_base` with LoRA on the `HuggingFaceVLA/
 
 **Key PEFT arguments**
 
-- `--peft.method_type`: Select the PEFT method. LoRA (Low-Rank Adapter) is one of the most common options.
-- `--peft.r`: LoRA rank. Higher rank usually increases capacity, but also increases parameter count and VRAM usage.
+<div className="wiki-responsive-table" role="group" aria-label="Option or field, Description" tabIndex={0}>
+
+| Option or field | Description |
+| --- | --- |
+| `--peft.method_type` | Select the PEFT method. LoRA (Low-Rank Adapter) is one of the most common options. |
+| `--peft.r` | LoRA rank. Higher rank usually increases capacity, but also increases parameter count and VRAM usage. |
+
+</div>
 
 **Choose which layers/modules to inject LoRA into (optional)**
 
@@ -2208,10 +2250,14 @@ Key `accelerate` flags:
 
 Please note: **bf16 requires hardware support** and is not available on all GPUs.
 
+<div className="wiki-responsive-table" role="group" aria-label="Precision, Hardware support" tabIndex={0}>
+
 | Precision | Hardware support |
 |--|--|
 | fp16 | Supported by almost all NVIDIA GPUs |
 | bf16 | Only supported by some newer GPUs (Ampere and later) |
+
+</div>
 
 If your GPU does not support bf16, choose fp16 in the Accelerate configuration, or specify fp16 explicitly.
 
@@ -2308,11 +2354,15 @@ You can read more about asynchronous inference in the [blog by Hugging Face](htt
 
 Let us first introduce some basic concepts:
 
-- **Client**: connects to the robotic arm and cameras, collects observation data (such as images and robot poses), sends these observations to the server, and receives the action chunks returned by the server and executes them in order.
+<div className="wiki-responsive-table" role="group" aria-label="Item, Description" tabIndex={0}>
 
-- **Server**: the device that provides compute resources. It receives camera data and robotic arm data, performs inference (that is, computation) to produce action chunks, and sends them back to the client. It can be the same device connected to the robotic arm and cameras, another computer on the same local network, or a rented cloud server on the Internet.
+| Item | Description |
+| --- | --- |
+| Client | connects to the robotic arm and cameras, collects observation data (such as images and robot poses), sends these observations to the server, and receives the action chunks returned by the server and executes them in order. |
+| Server | the device that provides compute resources. It receives camera data and robotic arm data, performs inference (that is, computation) to produce action chunks, and sends them back to the client. It can be the same device connected to the robotic arm and cameras, another computer on the same local network, or a rented cloud server on the Internet. |
+| Action chunk | a sequence of robotic arm action commands obtained by policy inference on the server side. |
 
-- **Action chunk**: a sequence of robotic arm action commands obtained by policy inference on the server side.
+</div>
 
 Three deployment scenarios for asynchronous inference
 

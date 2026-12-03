@@ -1,14 +1,14 @@
 ---
-description: Este artigo explica como usar o giroscópio ICM-42670-P integrado da reCamera Pro para coletar dados de velocidade angular, implementar detecção de inclinação e agitação do dispositivo e reproduzir avisos de voz pelo alto-falante quando acionado.
-title: Detecção de Inclinação e Agitação
+description: Este artigo explica como usar o giroscópio integrado ICM-42670-P da reCamera Pro para coletar dados de velocidade angular, implementar a detecção de inclinação e agitação do dispositivo e reproduzir alertas de voz pelo alto-falante quando acionados.
+title: Detecção de inclinação e agitação
 keywords:
   - reCamera
   - reCamera Pro
   - IMU
-  - Gyroscope
+  - Giroscópio
   - ICM-42670-P
-  - Tilt Detection
-  - Shake Detection
+  - Detecção de inclinação
+  - Detecção de agitação
   - ALSA
   - aplay
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/Application/reCamera_PRO_IMU_Detect/reCamera_PRO-IMU-Detect.gif
@@ -17,10 +17,10 @@ sku: 10003420
 sidebar_position: 10
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_imu_tilt_shake_detection/
 createdAt: '2026-07-16'
-updatedAt: '2026-09-23'
+updatedAt: '2026-09-21'
 ---
 
 # Usando a IMU integrada da reCamera Pro para detecção de inclinação e agitação

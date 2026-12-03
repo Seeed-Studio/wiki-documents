@@ -1,22 +1,22 @@
 ---
-description: 在视频上叠加通道名称、日期/时间和序列号（OSD），并在 reCamera Pro 上使用隐私遮罩隐藏敏感区域。
+description: 在 reCamera Pro 的视频上叠加通道名称、日期/时间和序列号（OSD），并使用隐私遮罩隐藏敏感区域。
 title: OSD 叠加与隐私遮罩
 keywords:
   - reCamera
   - reCamera Pro
   - OSD
-  - privacy mask
-  - image masking
+  - 隐私遮罩
+  - 图像遮罩
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_osd_masks
 sku: 10003420
 sidebar_position: 4
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/cn/recamera_pro_osd_masks/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # OSD 叠加与隐私遮罩

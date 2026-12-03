@@ -16,38 +16,46 @@
     {
         "product": "j4012s",
         "l4t": "39.2.0",
-        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQB-xhKB8WtjT7NNVuoLnQAGAcW7ZxofeJjIa8Z9-ULwux0?e=8GNboV",
+        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAsDMK2qkVTSL_4ASUPHHVOAbVsMniSE0fEKJMvMDVT7aw",
         "mirrorlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQDt08wmY21ATJaU8NZ0vAzUAYi1CjW17NXVMd0NdC5qRAk?e=CSOkBf",
-        "filename": "mfi_recomputer-super-orin-nx-16g-j401-7.2.0-39.2.0-2026-07-31.tar.gz",
+        "filename": "mfi_recomputer-super-orin-nx-16g-j401-7.2.0-39.2.0-2026-11-19.tar.gz",
         "foldername": "mfi_recomputer-orin-super-j401",
-        "sha256": "ca333821c991da20db5cf9737e6439dcecf4d5e295ed33a981d4eea856cb3220"
+        "sha256": "b8f2b2d096bf96c11f31d0db110a854330db58f0959948b302cc3081a0144c55",
+        "stableFilename": "mfi_recomputer-super-orin-nx-16g-j401-7.2.0-39.2.0-2026-07-31.tar.gz",
+        "stableSha256": "ca333821c991da20db5cf9737e6439dcecf4d5e295ed33a981d4eea856cb3220"
     },
     {
         "product": "j4011s",
         "l4t": "39.2.0",
-        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAcA60i9AaiS7uPpL0EDCEYAcxlBthGLIC28GjY_DmdG7I?e=1Zklz1",
+        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCZU-s3PwuVRa0LXRyQJA16ASqYNUzgf4k7BwvsISfgcUk",
         "mirrorlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQCGFV45fF3ZQY8l084qj5JHAaRDJdUOkgfpCodzXowNI5c?e=KkELx1",
-        "filename": "mfi_recomputer-super-orin-nx-8g-j401-7.2.0-39.2.0-2026-07-31.tar.gz",
+        "filename": "mfi_recomputer-super-orin-nx-8g-j401-7.2.0-39.2.0-2026-11-19.tar.gz",
         "foldername": "mfi_recomputer-orin-super-j401",
-        "sha256": "290ebf050e74dd30a3f17ab690772a21a421abf0e8efcf89ff6c4fc2fe8e1ab7"
+        "sha256": "4c89e708fd7432916b3dc305bb164ba3a35b6d685235aa2e75860b2ce0fa081d",
+        "stableFilename": "mfi_recomputer-super-orin-nx-8g-j401-7.2.0-39.2.0-2026-07-31.tar.gz",
+        "stableSha256": "290ebf050e74dd30a3f17ab690772a21a421abf0e8efcf89ff6c4fc2fe8e1ab7"
     },
     {
         "product": "j3011s",
         "l4t": "39.2.0",
-        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCumgxDQ7-SQ4c-zNL1Lv6fAazr7M2ao0XhSVLQskdbPF4?e=9MeULa",
+        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCgyfuv-RpyRK3mKZFIPHL7AcKf11k-PWbWEbgSXoOpdpw",
         "mirrorlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQDFEKDfgr0CS7jHtF-JwR0KAZC0l4XMAUKFW4Tsq2960iU?e=PI5PkJ",
-        "filename": "mfi_recomputer-super-orin-nano-8g-j401-7.2.0-39.2.0-2026-07-31.tar.gz",
+        "filename": "mfi_recomputer-super-orin-nano-8g-j401-7.2.0-39.2.0-2026-11-19.tar.gz",
         "foldername": "mfi_recomputer-orin-super-j401",
-        "sha256": "2b851a7a19105e1e2dd6903881e9e6827b45c85151ce6a2dabda9928b97ae9e7"
+        "sha256": "f52939a539a01ca33cd930760d3cec405950df8c70959da3d3623a9a56f1ae77",
+        "stableFilename": "mfi_recomputer-super-orin-nano-8g-j401-7.2.0-39.2.0-2026-07-31.tar.gz",
+        "stableSha256": "2b851a7a19105e1e2dd6903881e9e6827b45c85151ce6a2dabda9928b97ae9e7"
     },
     {
         "product": "j3010s",
         "l4t": "39.2.0",
-        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBbvOytYiQ5TpwiSraaD3npAZpCvsperY8OedbHtL4aoXs?e=qNrb0P",
+        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAJ2OWc4JSuQZqSDwD2wpS3AfJ6gxAYvPIZebMV_qwSMRE",
         "mirrorlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQCV69WYpn_UQJdspFy9nF_RAasSxjXtRsD-9tSaG0JmlOM?e=9F5lLm",
-        "filename": "mfi_recomputer-super-orin-nano-4g-j401-7.2.0-39.2.0-2026-07-31.tar.gz",
+        "filename": "mfi_recomputer-super-orin-nano-4g-j401-7.2.0-39.2.0-2026-11-19.tar.gz",
         "foldername": "mfi_recomputer-orin-super-j401",
-        "sha256": "b3acb95bf1064067029ce8159d48f8ae5633a5ca4d9bb34fa955a39c5f2838ed"
+        "sha256": "7ca15e6d7a5d56edaf14ba6c89653da8ab5c9609cbc8b0e7122bad32a4906a9d",
+        "stableFilename": "mfi_recomputer-super-orin-nano-4g-j401-7.2.0-39.2.0-2026-07-31.tar.gz",
+        "stableSha256": "b3acb95bf1064067029ce8159d48f8ae5633a5ca4d9bb34fa955a39c5f2838ed"
     },
     {
         "product": "j4012s",
@@ -240,38 +248,46 @@
     {
         "product": "j4012robotics",
         "l4t": "39.2.0",
-        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQA9PyE77GhDQLTpgDmAZ8kzAdqGsOC33XuaA6i60KX2k6s",
+        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBWcZ484WLCQo7dVS9cZ1dkASdApXEdy48PYh74pdYVPzM",
         "mirrorlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQDqVVHOlgc7T6b5LbNYFImdAaUr2OlKT1IkQKk2P89lCW8",
-        "filename": "mfi_recomputer-robo-orin-nx-16g-j401-gmsl-7.2.0-39.2.0-2026-08-19.tar.gz",
-        "foldername": "mfi_recomputer-robo-orin",
-        "sha256": "93130562F8C5EA02857C01BCB49B7626"
+        "filename": "mfi_recomputer-robo-orin-nx-16g-j401-gmsl-7.2.0-39.2.0-2026-11-16.tar.gz",
+        "foldername": "mfi_recomputer-orin-robotics-j401-gmsl",
+        "sha256": "7bef9d165a62fc8d0d899b22530598f90f412bd00450bf0b92be10049a3f7735",
+        "stableFilename": "mfi_recomputer-robo-orin-nx-16g-j401-gmsl-7.2.0-39.2.0-2026-06-22.tar.gz",
+        "stableSha256": "6d9086d692a0f40fad02c75df1ff56aed9b368320bb2bfe3a777692513529697"
     },
     {
         "product": "j4011robotics",
         "l4t": "39.2.0",
-        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBw84cKdsnuRYQLA1pkfg3mAY1x0HW0UMppZbnaDBaV6XI",
+        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAcbCDN78XVR4tfWz6ci3LaAZSSW9QnYA5gRyV6FEsFWwo",
         "mirrorlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBw84cKdsnuRYQLA1pkfg3mAY1x0HW0UMppZbnaDBaV6XI",
-        "filename": "mfi_recomputer-robo-orin-nx-8g-j401-gmsl-7.2.0-39.2.0-2026-06-22.tar.gz",
-        "foldername": "mfi_recomputer-robo-orin",
-        "sha256": "2712fe373afb3dff8202cdd9288b266f080b76837eb13161918efd80111d9035"
+        "filename": "mfi_recomputer-robo-orin-nx-8g-j401-gmsl-7.2.0-39.2.0-2026-11-16.tar.gz",
+        "foldername": "mfi_recomputer-orin-robotics-j401-gmsl",
+        "sha256": "95c33335c473e17c7244851030a5b10a7db94b805bffca2c4cc3b6f91ff05b4d",
+        "stableFilename": "mfi_recomputer-robo-orin-nx-8g-j401-gmsl-7.2.0-39.2.0-2026-06-22.tar.gz",
+        "stableSha256": "2712fe373afb3dff8202cdd9288b266f080b76837eb13161918efd80111d9035"
     },
     {
         "product": "j3011robotics",
         "l4t": "39.2.0",
-        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBxz11HG6naSak2wIytiRbXAaqxhsgIWFaVR9H9GfGWqus",
+        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQChCUynXPIQRanM6qJwgo4EAdibbuHZHvsmxplgMchIhao",
         "mirrorlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBxz11HG6naSak2wIytiRbXAaqxhsgIWFaVR9H9GfGWqus",
-        "filename": "mfi_recomputer-robo-orin-nano-8g-j401-gmsl-7.2.0-39.2.0-2026-06-22.tar.gz",
-        "foldername": "mfi_recomputer-robo-orin",
-        "sha256": "23b68b43e630d166e5079f72509c71ea0e13f76e372ddd06fe22df5494ad3f41"
+        "filename": "mfi_recomputer-robo-orin-nano-8g-j401-gmsl-7.2.0-39.2.0-2026-11-16.tar.gz",
+        "foldername": "mfi_recomputer-orin-robotics-j401-gmsl",
+        "sha256": "3740695ac249acc97808801304029b10fd4a28061b438362dd7d584c774735b9",
+        "stableFilename": "mfi_recomputer-robo-orin-nano-8g-j401-gmsl-7.2.0-39.2.0-2026-06-22.tar.gz",
+        "stableSha256": "23b68b43e630d166e5079f72509c71ea0e13f76e372ddd06fe22df5494ad3f41"
     },
     {
         "product": "j3010robotics",
         "l4t": "39.2.0",
-        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQCXU7mPG_OyR7z-VhF3E5j8AcmgsCPAZAuXSdKduZUKtHQ",
+        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQA-2O74DXkSTp_gVyfbPTQsAZMxA6lcFT31M-4_tWNoXAQ",
         "mirrorlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQCXU7mPG_OyR7z-VhF3E5j8AcmgsCPAZAuXSdKduZUKtHQ",
-        "filename": "mfi_recomputer-robo-orin-nano-4g-j401-gmsl-7.2.0-39.2.0-2026-06-22.tar.gz",
-        "foldername": "mfi_recomputer-robo-orin",
-        "sha256": "6c499899d6c00a1661a48974d4dfc734e9cbfefc06fc9c5c02ac7040dd1f2eb8"
+        "filename": "mfi_recomputer-robo-orin-nano-4g-j401-gmsl-7.2.0-39.2.0-2026-11-16.tar.gz",
+        "foldername": "mfi_recomputer-orin-robotics-j401-gmsl",
+        "sha256": "2cc433a22e2966e0f6eefab22d344adbda2d8bfc984268439ba1fa039a6197b5",
+        "stableFilename": "mfi_recomputer-robo-orin-nano-4g-j401-gmsl-7.2.0-39.2.0-2026-06-22.tar.gz",
+        "stableSha256": "6c499899d6c00a1661a48974d4dfc734e9cbfefc06fc9c5c02ac7040dd1f2eb8"
     },
     {
         "product": "j4012classic",
@@ -1126,5 +1142,23 @@
         "filename": "mfi_seeed-agx-orin-32g-7.2.0-39.2.0-2026-08-04.tar.gz",
         "foldername": "mfi_seeed-agx-orin-32g-7.2.0-39.2.0-2026-08-04",
         "sha256": "55e2acfbec97313dbacb04c80c6684422e169c1e5299228d424f8807bd7be4bd"
+    },
+    {
+        "product": "j6015robotics",
+        "l4t": "39.2.0",
+        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQDYMOUFinK_QZYbge1V0xF-AZG0-7Ny1mrfgxAEqBWVhsc?e=upvrXo",
+        "mirrorlink": "",
+        "filename": "mfi_recomputer-thor-carrier-j6015-7.2.0-39.2.0-2026-11-20.tar.gz",
+        "foldername": "mfi_recomputer-thor-carrier-j6015",
+        "sha256": "4c8a5832dcaf9e12220c3ffd6767142f6240a6f5427f46b1157470cd4f5d0fc1"
+    },
+    {
+        "product": "j6014robotics",
+        "l4t": "39.2.0",
+        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBcPWA50D5YQIFRs0pqO3TfARqWLTP8vojwRHqRRQ3mRFM?e=6giDHc",
+        "mirrorlink": "",
+        "filename": "mfi_recomputer-thor-carrier-j6014-7.2.0-39.2.0-2026-11-20.tar.gz",
+        "foldername": "mfi_recomputer-thor-carrier-j6014",
+        "sha256": "c26f82d07c5e21f9907c48aebdd217fbbcfdf45f0c9902f4b648721ec39d8c38"
     }
 ]

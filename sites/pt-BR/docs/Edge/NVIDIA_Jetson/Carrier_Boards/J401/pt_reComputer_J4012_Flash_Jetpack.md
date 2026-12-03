@@ -10,7 +10,7 @@ last_update:
   date: 6/12/2024
   author: Lakshantha/Youjiang
 createdAt: '2023-03-02'
-updatedAt: '2026-09-28'
+updatedAt: '2026-11-04'
 url: https://wiki.seeedstudio.com/pt-br/reComputer_J4012_Flash_Jetpack/
 ---
 
@@ -32,7 +32,7 @@ A placa carrier J401 é uma poderosa placa de expansão que suporta módulos NVI
 - **Placa carrier de desempenho excepcional:** Suporta o módulo NVIDIA Jetson Orin NX/Nano, aproveitando o poderoso poder de computação para lidar com tarefas difíceis com facilidade
 - **Conectividade versátil:** Oferece 1 porta Gigabit Ethernet para rede, 4 portas USB 3.2 Type-A (10Gbps), 1 porta USB2.0 Type-C, 1 conector CAN para transferência rápida de dados
 - **Armazenamento flexível e expansão sem fio:** Equipada com 1 slot M.2 Key M 2280 e 1 slot M.2 Key E, oferecendo amplo espaço para armazenamento flexível e expansão de conectividade sem fio
-- **Periféricos avançados suportados:** Monta 2 conectores de câmera CSI de 15 pinos, 1 HDMI 2.1, 1 ventoinha, 1 RTC para múltiplos periféricos
+- **Periféricos avançados suportados:** Integra 2 conectores de câmera CSI de 15 pinos, 1 HDMI 2.1, 1 ventoinha, 1 RTC para múltiplos periféricos
 - **Ampla faixa de tensões de entrada:** De 9-19V DC, proporcionando flexibilidade nas opções de fonte de alimentação
 
 ## Especificações
@@ -76,9 +76,9 @@ A placa carrier J401 é uma poderosa placa de expansão que suporta módulos NVI
     </tr>
     <tr>
       <td>CPU</td>
-      <td colSpan={2}>CPU Arm® Cortex®-A78AE v8.2 de 6 núcleos 64-bit<br />1,5MB L2 + 4MB L3</td>
-      <td>CPU Arm® Cortex®-A78AE v8.2 de 6 núcleos 64-bit 1,5MB L2 + 4MB L3</td>
-      <td>CPU Arm® Cortex®-A78AE v8.2 de 8 núcleos 64-bit 2MB L2 + 4MB L3</td>
+      <td colSpan={2}>CPU Arm® Cortex®-A78AE v8.2 64-bit de 6 núcleos<br />1,5MB L2 + 4MB L3</td>
+      <td>CPU Arm® Cortex®-A78AE v8.2 64-bit de 6 núcleos 1,5MB L2 + 4MB L3</td>
+      <td>CPU Arm® Cortex®-A78AE v8.2 64-bit de 8 núcleos 2MB L2 + 4MB L3</td>
     </tr>
     <tr>
       <td>Frequência máxima da CPU</td>
@@ -187,7 +187,7 @@ A placa carrier J401 é uma poderosa placa de expansão que suporta módulos NVI
 
 ## Gravar JetPack
 
-Aqui, mostraremos como gravar o [Jetpack](https://developer.nvidia.com/embedded/jetpack) em um SSD NVMe conectado ao reComputer J4012/ J4011/ J3010 e J3011. Todos esses dispositivos vêm com a placa carrier J401 dentro e o procedimento de gravação é o mesmo para todos.
+Aqui, mostraremos como gravar o [Jetpack](https://developer.nvidia.com/embedded/jetpack) em um SSD NVMe conectado ao reComputer J4012/ J4011/ J3010 e J3011. Todos esses dispositivos vêm com a placa carrier J401 interna e o procedimento de gravação é o mesmo para todos.
 
 A série reComputer J40/ J30 vem com o JetPack 5.1.3 pré-instalado no SSD NVMe incluído, de modo que você não precisa gravá-lo. No entanto, se quiser gravá-lo novamente com o JetPack, você pode seguir este guia.
 
@@ -244,17 +244,17 @@ Consulte a tabela abaixo para preparar a máquina host.
   </tbody>
 </table>
 
-<p><strong>Nota:</strong> Para o JetPack 7.2, o Ubuntu 24.04 é suportado apenas para gravação e instalação de componentes no lado do alvo. Use o Ubuntu 20.04 ou 22.04 se você precisar de componentes de desenvolvimento no host.</p>
+<p><strong>Nota:</strong> Para o JetPack 7.2, o Ubuntu 24.04 é suportado apenas para gravação e instalação de componentes no dispositivo de destino. Use o Ubuntu 20.04 ou 22.04 se você precisar de componentes de desenvolvimento no host.</p>
 
 :::
 
 :::tip Gravando a partir do Windows? Use o Seeed Jetson DevelopTool
 
-O fluxo de gravação manual requer um PC host com **Ubuntu**. Se você estiver gravando a partir de um computador **Windows**, use o [**Seeed Jetson DevelopTool**](/jetson_developtool_overview/) — nossa GUI tudo-em-um compatível com **hosts Windows** que permite gravar com um clique, sem precisar de comandos.
+O fluxo de gravação manual requer um PC host com **Ubuntu**. Se você estiver gravando a partir de um computador **Windows**, use o [**Seeed Jetson DevelopTool**](/pt-br/jetson_developtool_overview/) — nossa interface gráfica tudo-em-um que oferece suporte a **hosts Windows** e permite uma gravação fácil com um clique (Flash Center) sem necessidade de comandos.
 
-- [Visão geral do Seeed Jetson DevelopTool](/jetson_developtool_overview/)
-- [Instalação (Ubuntu / Windows)](/jetson_developtool_installation/)
-- [Gravar firmware com o Flash Center](/jetson_developtool_flash_firmware/)
+- [Visão geral do Seeed Jetson DevelopTool](/pt-br/jetson_developtool_overview/)
+- [Instalação (Ubuntu / Windows)](/pt-br/jetson_developtool_installation/)
+- [Gravar firmware com o Flash Center](/pt-br/jetson_developtool_flash_firmware/)
 
 :::
 
@@ -326,7 +326,7 @@ O fluxo de gravação manual requer um PC host com **Ubuntu**. Se você estiver 
 </tbody>
 </table>
 
-**Passo 2.** Ligue o reComputer conectando o cabo incluso do adaptador de energia e conecte a placa ao PC host Ubuntu com um cabo USB Type-C de transmissão de dados
+**Passo 2.** Ligue o reComputer conectando o cabo incluso do adaptador de energia e conecte a placa ao PC host Ubuntu com um cabo USB Type‑C para transmissão de dados
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/2.png"/></div>
 
@@ -367,13 +367,13 @@ Disclaimer: The one-click flashing script aims to make jetpack flashing quicker.
 
 </details> -->
 
-### Fazer o flash do dispositivo passo a passo
+### Faça o flash do dispositivo passo a passo
 
 :::note
-Antes de prosseguir para o processo de flash, deve-se observar que o módulo Jetson Orin NX suporta apenas JetPack 5.1 e superior, enquanto o módulo Jetson Orin Nano suporta apenas JetPack 5.1.1 e superior.
+Antes de prosseguir para o processo de flash, deve‑se observar que o módulo Jetson Orin NX só é compatível com JetPack 5.1 e superior, enquanto o módulo Jetson Orin Nano só é compatível com JetPack 5.1.1 e superior.
 :::
 
-Antes de tudo, instale as dependências necessárias abaixo no PC host Ubuntu antes de prosseguir para fazer o flash do JetPack.
+Antes de tudo, instale as dependências necessárias abaixo no PC host Ubuntu antes de prosseguir para o flash do JetPack.
 
 ```sh
 sudo apt install qemu-user-static sshpass abootimg nfs-kernel-server libxml2-utils binutils -y
@@ -384,10 +384,12 @@ sudo apt install qemu-user-static sshpass abootimg nfs-kernel-server libxml2-uti
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+{/* Legacy DRAM PCN notice, retained for reference.
 :::caution
-A NVIDIA atualizou a DRAM usada em seus módulos. Para garantir a compatibilidade com os novos módulos, atualizamos o JetPack de acordo. A versão atualmente estável e suportada é `JetPack 5.1.3`.
-Se a DRAM do seu módulo for da `Hynix` (isso pode ser identificado pelas marcações no encapsulamento do chip), é recomendável fazer o flash do `JetPack 5.1.3`.
+NVIDIA has updated the DRAM used in its modules. To ensure compatibility with the new modules, we have updated JetPack accordingly. The currently stable and supported version is `JetPack 5.1.3`.
+If the DRAM on your module is from `Hynix` (this can be identified from the markings on the chip package), it is recommended to flash `JetPack 5.1.3`.
 :::
+*/}
 
 <Tabs>
 <TabItem value="JP5.1.1" label="JP5.1.1">
@@ -398,7 +400,7 @@ Aqui usaremos o NVIDIA L4T 35.3.1 para instalar o Jetpack 5.1.1 no reComputer
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
 
-**Passo 2:** Extraia **Jetson_Linux_R35.3.1_aarch64** e **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64** navegando até a pasta que contém esses arquivos, aplique as alterações e instale os pré-requisitos necessários
+**Passo 2:** Extraia **Jetson_Linux_R35.3.1_aarch64** e **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64** navegando até a pasta que contém esses arquivos, aplique as alterações e instale os pré‑requisitos necessários
 
 ```sh
 tar xf Jetson_Linux_R35.3.1_aarch64
@@ -428,7 +430,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
   --showlogs --network usb0 p3509-a02+p3767-0000 internal
 ```
 
-Você verá a seguinte saída se o processo de flash for bem-sucedido
+Você verá a seguinte saída se o processo de flash for bem‑sucedido
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
 
@@ -457,7 +459,7 @@ Aqui usaremos o NVIDIA L4T 35.4.1 para instalar o Jetpack 5.1.2 no reComputer
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
 
-**Passo 2:** Extraia **Jetson_Linux_R35.4.1_aarch64** e **Tegra_Linux_Sample-Root-Filesystem_R35.4.1_aarch64** navegando até a pasta que contém esses arquivos, aplique as alterações e instale os pré-requisitos necessários
+**Passo 2:** Extraia **Jetson_Linux_R35.4.1_aarch64** e **Tegra_Linux_Sample-Root-Filesystem_R35.4.1_aarch64** navegando até a pasta que contém esses arquivos, aplique as alterações e instale os pré‑requisitos necessários
 
 ```sh
 tar xf Jetson_Linux_R35.4.1_aarch64.tbz2
@@ -467,7 +469,7 @@ sudo ./apply_binaries.sh
 sudo ./tools/l4t_flash_prerequisites.sh
 ```
 
-Agora precisamos aplicar um patch da NVIDIA que é necessário para o JP5.1.2 e é explicado [aqui](https://docs.nvidia.com/jetson/archives/r35.4.1/ReleaseNotes/Jetson_Linux_Release_Notes_r35.4.1.pdf) na seção 4.2.3 das Notas de Lançamento oficiais do NVIDIA JetPack.
+Agora precisamos aplicar um patch da NVIDIA que é necessário para o JP5.1.2 e é explicado [aqui](https://docs.nvidia.com/jetson/archives/r35.4.1/ReleaseNotes/Jetson_Linux_Release_Notes_r35.4.1.pdf) na seção 4.2.3 das notas de versão oficiais do NVIDIA JetPack.
 
 **Passo 3:** Navegue até o seguinte diretório
 
@@ -507,7 +509,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1   -c t
 
 ```
 
-Você verá a seguinte saída se o processo de flash for bem-sucedido
+Você verá a seguinte saída se o processo de flash for bem‑sucedido
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
 
@@ -605,7 +607,7 @@ Você verá a seguinte saída se o processo de gravação for bem-sucedido
 O comando de gravação pode ser executado por 2 a 10 minutos.
 :::
 
-**Passo 4:** Conecte o J401 a um monitor usando o conector HDMI na placa e conclua a configuração inicial.
+**Passo 4:** Conecte o J401 a um monitor usando o conector HDMI na placa e finalize a configuração inicial.
 
 :::info
 Conclua a **Configuração do Sistema** de acordo com suas necessidades.
@@ -703,7 +705,7 @@ Você verá a seguinte saída se o processo de gravação for bem-sucedido
 O comando de gravação pode ser executado por 2 a 10 minutos.
 :::
 
-**Passo 4:** Conecte o J401 a um monitor usando o conector HDMI na placa e conclua a configuração inicial:
+**Passo 4:** Conecte o J401 a um monitor usando o conector HDMI na placa e finalize a configuração inicial:
 
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
 
@@ -795,7 +797,7 @@ Você verá a seguinte saída se o processo de gravação for bem-sucedido
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
 
 :::note
-O comando de gravação pode ser executado por 2 a 10 minutos.
+O comando de gravação pode levar de 2 a 10 minutos.
 :::
 
 **Passo 4:** Conecte o J401 a um monitor usando o conector HDMI na placa e conclua a configuração inicial:
@@ -810,11 +812,11 @@ Conclua a **Configuração do Sistema** de acordo com suas necessidades.
 
 <TabItem value="JP6.2" label="JP6.2">
 
-Aqui usaremos o NVIDIA L4T 36.4.3 para instalar o JetPack 6.2 no reComputer
+Aqui usaremos o NVIDIA L4T 36.4.3 para instalar o Jetpack 6.2 no reComputer
 
 :::danger
-Se você estiver usando um módulo **Orin NX 16GB/8GB**, **não ative o modo MAXN SUPER**.
-A capacidade de resfriamento da placa carrier reComputer J401 é insuficiente para suportá-lo, e forçar esse modo pode causar danos permanentes ao módulo.
+Se você estiver usando um módulo **Orin NX 16GB/8GB**, **não habilite o modo MAXN SUPER**.
+A capacidade de resfriamento da placa carrier reComputer J401 é insuficiente para suportá-lo, e forçar esse modo pode resultar em danos permanentes ao módulo.
 :::
 
 **Passo 1:** Baixe a imagem do sistema para o seu PC com Ubuntu correspondente ao módulo Jetson que você está usando:
@@ -824,7 +826,7 @@ A capacidade de resfriamento da placa carrier reComputer J401 é insuficiente pa
   <thead>
     <tr>
       <th>Módulo Jetson</th>
-      <th>Link de Download</th>
+      <th>Link para Download</th>
       <th>SHA256</th>
     </tr>
   </thead>
@@ -864,11 +866,11 @@ A capacidade de resfriamento da placa carrier reComputer J401 é insuficiente pa
 :::info
 Para verificar a integridade do firmware baixado, você pode comparar o valor de hash SHA256.
 
-Em uma máquina host com Ubuntu, abra o terminal e execute o comando `sha256sum <File>` para obter o valor de hash SHA256 do arquivo baixado. Se o hash resultante corresponder ao hash SHA256 fornecido no wiki, isso confirma que o firmware que você baixou está completo e intacto.
+Em uma máquina host com Ubuntu, abra o terminal e execute o comando `sha256sum <File>` para obter o valor de hash SHA256 do arquivo baixado. Se o hash resultante corresponder ao hash SHA256 fornecido na wiki, isso confirma que o firmware que você baixou está completo e intacto.
 :::
 
 :::note
-Observe que, devido ao aumento do consumo de energia e da geração de calor após ativar o `super mode`, o [reComputer J4011](https://www.seeedstudio.com/reComputer-J4011-p-5585.html) e o [reComputer J4012](https://www.seeedstudio.com/reComputer-J4012-p-5586.html?qid=eyJjX3NlYXJjaF9xdWVyeSI6Iko0MDEyIiwiY19zZWFyY2hfcmVzdWx0X3BvcyI6MiwiY190b3RhbF9yZXN1bHRzIjo4LCJjX3NlYXJjaF9yZXN1bHRfdHlwZSI6IlByb2R1Y3QiLCJjX3NlYXJjaF9maWx0ZXJzIjoic3RvcmVDb2RlOltyZXRhaWxlcl0ifQ%3D%3D) não podem operar de forma estável no modo mais alto. Portanto, esta atualização não inclui esses dois produtos.
+Observe que, devido ao aumento do consumo de energia e da geração de calor após habilitar o `super mode`, o [reComputer J4011](https://www.seeedstudio.com/reComputer-J4011-p-5585.html) e o [reComputer J4012](https://www.seeedstudio.com/reComputer-J4012-p-5586.html?qid=eyJjX3NlYXJjaF9xdWVyeSI6Iko0MDEyIiwiY19zZWFyY2hfcmVzdWx0X3BvcyI6MiwiY190b3RhbF9yZXN1bHRzIjo4LCJjX3NlYXJjaF9yZXN1bHRfdHlwZSI6IlByb2R1Y3QiLCJjX3NlYXJjaF9maWx0ZXJzIjoic3RvcmVDb2RlOltyZXRhaWxlcl0ifQ%3D%3D) não podem operar de forma estável no modo mais alto. Portanto, esta atualização não inclui esses dois produtos.
 Atualmente estamos projetando uma nova versão do reComputer. Fique ligado!
 :::
 
@@ -879,7 +881,7 @@ sudo tar xpf mfi_xxxx.tar.gz
 # For example: sudo tar xpf mfi_recomputer-orin-nano-8g-j401-6.2-36.4.3-2025-04-07.tar.gz
 ```
 
-**Passo 3:** Navegue até o diretório descompactado e execute o seguinte comando para gravar o sistema JetPack no SSD NVMe:
+**Passo 3:** Navegue até o diretório descompactado e execute o seguinte comando para gravar o sistema Jetpack no SSD NVMe:
 
 ```bash
 cd mfi_xxxx
@@ -892,7 +894,7 @@ Você verá a seguinte saída se o processo de gravação for bem-sucedido
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
 
 :::note
-O comando de gravação pode ser executado por 2 a 10 minutos.
+O comando de gravação pode levar de 2 a 10 minutos.
 :::
 
 **Passo 4:** Conecte o J401 a um monitor usando o conector HDMI na placa e conclua a configuração inicial:
@@ -910,8 +912,8 @@ Conclua a **Configuração do Sistema** de acordo com suas necessidades.
 Aqui usaremos o NVIDIA L4T 39.2.0 para instalar o JetPack 7.2 na série reComputer Classic.
 
 :::danger
-Se você estiver usando um módulo **Orin NX 16GB/8GB**, **não ative o modo MAXN SUPER**.
-A capacidade de resfriamento da placa carrier reComputer J401 é insuficiente para suportá-lo, e forçar esse modo pode causar danos permanentes ao módulo.
+Se você estiver usando um módulo **Orin NX 16GB/8GB**, **não habilite o modo MAXN SUPER**.
+A capacidade de resfriamento da placa carrier reComputer J401 é insuficiente para suportá-lo, e forçar esse modo pode resultar em danos permanentes ao módulo.
 :::
 
 **Passo 1:** Baixe a imagem do sistema para o seu PC com Ubuntu correspondente ao módulo Jetson que você está usando:
@@ -921,7 +923,7 @@ A capacidade de resfriamento da placa carrier reComputer J401 é insuficiente pa
   <thead>
     <tr>
       <th>Módulo Jetson</th>
-      <th>Link de Download</th>
+      <th>Link para Download</th>
       <th>SHA256</th>
     </tr>
   </thead>
@@ -961,7 +963,7 @@ A capacidade de resfriamento da placa carrier reComputer J401 é insuficiente pa
 :::info
 Para verificar a integridade do firmware baixado, você pode comparar o valor de hash SHA256.
 
-Em uma máquina host com Ubuntu, abra o terminal e execute o comando `sha256sum <File>` para obter o valor de hash SHA256 do arquivo baixado. Se o hash resultante corresponder ao hash SHA256 fornecido no wiki, isso confirma que o firmware que você baixou está completo e intacto.
+Em uma máquina host com Ubuntu, abra o terminal e execute o comando `sha256sum <File>` para obter o valor de hash SHA256 do arquivo baixado. Se o hash resultante corresponder ao hash SHA256 fornecido na wiki, isso confirma que o firmware que você baixou está completo e intacto.
 :::
 
 **Passo 2:** Extraia o arquivo de imagem baixado:
@@ -971,7 +973,7 @@ sudo tar xpf mfi_xxxx.tar.gz
 # For example: sudo tar xpf mfi_recomputer-orin-nx-16g-j401-7.2.0-39.2.0-2026-08-28.tar.gz
 ```
 
-**Passo 3:** Navegue até o diretório descompactado e execute o seguinte comando para gravar o sistema JetPack no SSD NVMe:
+**Passo 3:** Navegue até o diretório descompactado e execute o seguinte comando para gravar o sistema Jetpack no SSD NVMe:
 
 ```bash
 cd mfi_xxxx
@@ -984,7 +986,7 @@ Você verá a seguinte saída se o processo de gravação for bem-sucedido
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
 
 :::note
-O comando de gravação pode ser executado por 2 a 10 minutos.
+O comando de gravação pode levar de 2 a 10 minutos.
 :::
 
 **Passo 4:** Conecte o J401 a um monitor usando o conector HDMI na placa e conclua a configuração inicial:
@@ -1005,14 +1007,14 @@ Conclua a **Configuração do Sistema** de acordo com suas necessidades.
 
 - [reComputer J30x Datasheet](https://files.seeedstudio.com/products/NVIDIA/reComputer-J301x-datasheet.pdf)
 - [reComputer J40x Datasheet](https://files.seeedstudio.com/products/NVIDIA/reComputer-J401x-datasheet.pdf)
-- [reComputer J30/J40 Schematic](https://files.seeedstudio.com/wiki/J401/reComputer_J401_SCH_V1.0.pdf)
-- [reComputer J30/J40 3D File](https://files.seeedstudio.com/wiki/reComputer-J4012/reComputer-J4012.stp)
-- [Seeed Jetson Serials Catalog](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-NVIDIA_Jetson_Catalog_V1.4.pdf)
-- [Seeed Studio Edge AI Success Stories](https://www.seeedstudio.com/blog/wp-content/uploads/2023/07/Seeed_NVIDIA_Jetson_Success_Cases_and_Examples.pdf)
-- [Seeed Jetson Serials Comparision](https://www.seeedstudio.com/blog/nvidia-jetson-comparison-nano-tx2-nx-xavier-nx-agx-orin/)
-- [Seeed Jetson Devices One Page](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-Jetson-one-pager.pdf)
-- [Jetson examples](https://github.com/Seeed-Projects/jetson-examples)
-- [reComputer-Jetson-for-Beginners](https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners)
+- [Esquemático do reComputer J30/J40](https://files.seeedstudio.com/wiki/J401/reComputer_J401_SCH_V1.0.pdf)
+- [Arquivo 3D do reComputer J30/J40](https://files.seeedstudio.com/wiki/reComputer-J4012/reComputer-J4012.stp)
+- [Catálogo Seeed Jetson Serials](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-NVIDIA_Jetson_Catalog_V1.4.pdf)
+- [Casos de Sucesso de Edge AI da Seeed Studio](https://www.seeedstudio.com/blog/wp-content/uploads/2023/07/Seeed_NVIDIA_Jetson_Success_Cases_and_Examples.pdf)
+- [Comparação Seeed Jetson Serials](https://www.seeedstudio.com/blog/nvidia-jetson-comparison-nano-tx2-nx-xavier-nx-agx-orin/)
+- [Página Única de Dispositivos Seeed Jetson](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-Jetson-one-pager.pdf)
+- [Exemplos Jetson](https://github.com/Seeed-Projects/jetson-examples)
+- [reComputer-Jetson-para-Iniciantes](https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners)
 
 <JetsonLeadQuote
   buttonText="Request Quote of Customization"
@@ -1021,7 +1023,7 @@ Conclua a **Configuração do Sistema** de acordo com suas necessidades.
   triggerValue={typeof window !== 'undefined' ? window.location.href : ''}
 />
 
-## Suporte Técnico & Discussão de Produto
+## Suporte Técnico e Discussão de Produtos
 
 Obrigado por escolher nossos produtos! Estamos aqui para fornecer diferentes tipos de suporte para garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 

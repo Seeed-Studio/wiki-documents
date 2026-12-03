@@ -7,10 +7,10 @@ keywords:
 slug: /x2_get_started_for_meshtastic
 sidebar_position: 1
 last_update:
-  date: 11/12/2026
-  author: Yves
+  date: 11/26/2026
+  author: Advent Jiang
 createdAt: '2026-08-28'
-updatedAt: '2026-11-12'
+updatedAt: '2026-11-26'
 url: https://wiki.seeedstudio.com/x2_get_started_for_meshtastic/
 ---
 
@@ -31,12 +31,21 @@ If firmware is already installed, continue to [Get Started](/x2_get_started_for_
 
 1. Connect X2 to a computer using a USB data cable.
 2. Open the [Meshtastic Web Flasher](https://flasher.meshtastic.org/) in a browser that supports Web Serial, such as desktop Chrome or Edge.
-3. Open **Select Target Device** and look for **Seeed MeshPager X2**. If it is available, select it and choose a compatible firmware version.
-4. Click **Flash** and follow the prompts to enter download mode and select X2's current USB port. Keep USB connected until programming completes.
+3. Open the device selector and choose **Seeed MeshPager X2** under **Supported Devices**.
 
-:::info If X2 is not listed
-X2 was not present in the public Web Flasher's device list when this guide was checked. If you cannot find **Seeed MeshPager X2**, use the X2 factory image and [Manual Firmware Installation](/x2_get_started_for_meshtastic/#manual-firmware-installation). Do not select another device model for X2.
-:::
+   <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/X2_flasher1.png" alt="Supported Devices list with the Seeed MeshPager X2 card outlined in red" width={2578} height={1552} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
+
+4. Choose the firmware version you want to install, then select **Flash**. The screenshot shows a Nightly build as an example.
+
+   <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/X2_flasher2.png" alt="Web Flasher with Seeed MeshPager X2 selected and the firmware version selector visible" width={3488} height={1614} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
+
+5. For a normal update, leave **Full Erase and Install** off. Follow the flasher prompts. When the browser asks for a serial port, select the port that appeared when you connected X2 and click **Connect**. On the Mac shown below, the port is labeled **USB JTAG/serial debug unit**.
+
+   <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/X2_flasher3.png" alt="Browser serial port chooser with the USB JTAG/serial debug unit outlined in red" width={3520} height={1624} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
+
+6. Keep the USB cable connected until the flasher finishes. The screenshot shows the filesystem write at 100% during a full erase and install.
+
+   <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/X2_flasher4.png" alt="Web Flasher showing the filesystem write at 100% during a full erase and install" width={3614} height={1788} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
 
 To force X2 into firmware flashing mode, **press and hold Power and Return at the same time**, then **plug in the USB cable**. Keep both buttons held for **1 second**, then release them.
 
@@ -1017,7 +1026,7 @@ Use [esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32s3/) to
 The flashing command below erases all internal flash, including settings, channels, and saved data. Back up anything you need before continuing.
 :::
 
-1. Download the [X2 factory firmware 2.8.1.0046b50](https://files.seeedstudio.com/wiki/MeshPagerX2/firmware-seeed_meshpager_x2-2.8.1.0046b50.factory%20copy.bin). Rename the downloaded file from **`firmware-seeed_meshpager_x2-2.8.1.0046b50.factory copy.bin`** to **`x2.factory.bin`** and place it in a folder on your computer.
+1. Download the [X2 factory firmware 2.8.1.05731bd](https://files.seeedstudio.com/wiki/MeshPagerX2/firmware-seeed_meshpager_x2-2.8.1.05731bd.factory.bin). Rename the downloaded file from **`firmware-seeed_meshpager_x2-2.8.1.05731bd.factory.bin`** to **`x2.factory.bin`** and place it in a folder on your computer.
 2. Install [Python 3.10 or later](https://www.python.org/downloads/).
 3. Connect X2 to the computer using a USB data cable. Close the Web Flasher, Web Client, and any serial monitors that may hold the port.
 4. Open a terminal in the folder containing `x2.factory.bin` and follow the commands for your system. Send the **1200 bps reset** first, then use esptool with **`--before usb-reset`**.
@@ -1086,6 +1095,28 @@ If esptool reports **No serial data received**, check for another application ho
 If the software reset is unavailable, use the X2 button procedure described in [Flash Firmware](/x2_get_started_for_meshtastic/#flash-firmware), then recheck the port. The required reset behavior can depend on the installed firmware and hardware revision.
 
 If a connection is established but writing repeatedly fails, retry the write command with `--baud 115200`.
+
+### Why is my position offset on other nodes?
+
+This is expected behavior, not a GPS or hardware fault. Each channel has a **Position precision** setting, defaulting to **13 bits**. That rounds every position you broadcast to a ~±2.9 km grid (a privacy default for shared channels), while your own device shows its full-precision fix over Bluetooth — so your own position looks accurate but other nodes see an offset.
+
+<figure style={{textAlign: 'center', margin: '1.5rem 0'}}>
+  <img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-off.png" alt="Precise location off, slider at ±2.9 km" width={300} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
+</figure>
+
+To send full precision, enable it on **every** device:
+
+1. Open **Channels** in the Meshtastic app and tap your channel.
+2. Turn on **Precise location** (sets precision to 32 = full).
+3. Repeat on each device — the setting takes effect on the sender.
+
+<figure style={{textAlign: 'center', margin: '1.5rem 0'}}>
+  <img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-on.jpg" alt="Precise location on (full precision)" width={300} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
+</figure>
+
+CLI alternative: `meshtastic --ch-set module_settings.position_precision 32 --ch-index 0`
+
+**Note (firmware 2.8+):** public channels (no key, default key, or single-byte key) are limited to 15 bits (~729 m). Use a **private channel with a random key** for full precision.
 
 ## Tech Support & Product Discussion
 

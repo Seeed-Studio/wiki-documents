@@ -13,7 +13,7 @@ keywords:
 slug: /rebot_t701_ht_vr
 aliases: ["/rebot_t701_ht_quest"]
 last_update:
-  date: 11/19/2026
+  date: 11/26/2026
   author: liujunjie
 ---
 
@@ -27,7 +27,13 @@ import TabItem from '@theme/TabItem';
 <div className="rebot-page">
 
 <div align="center">
-  <img width={600} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-cover.webp" alt="reBot Arm T701 HT 双臂机器人" />
+  <img
+    width={800}
+    height={586}
+    style={{ height: 'auto', aspectRatio: '800 / 586', objectFit: 'contain', backgroundColor: '#000' }}
+    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-cover.webp"
+    alt="reBot Arm T701 HT 双臂机器人"
+  />
 </div>
 
 <GitHubStarButton
@@ -41,7 +47,13 @@ import TabItem from '@theme/TabItem';
 
 :::note[设备支持]
 
-本 Demo 已在 Quest 头显上进行测试。Pico 用户可使用支持 WebXR 的头显浏览器，通过相同的 WebXR → WebSocket → UDP 链路接入。下文以 Quest 为例，提供 USB 和 WiFi 两种连接方式。
+本 Demo 已在 Quest 和 Pico 4 头显上测试，均可正常使用。两者均使用支持 WebXR 的头显浏览器，通过 WebXR → WebSocket → UDP 链路接入。下文以 Quest 为例，提供 USB 和 WiFi 两种连接方式。
+
+:::
+
+:::warning[Pico 安全空间与朝向要求]
+
+使用 Pico 时，操作人员必须处于头显设置的 VR 安全空间内，并面向头显开机时的方向。若不在安全空间内，或朝向与开机时不一致，会导致关节映射错误。开始遥操作前，请先确认站位和朝向均符合要求。
 
 :::
 

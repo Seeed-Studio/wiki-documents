@@ -1,23 +1,23 @@
 ---
-description: 通过 WebUI 终端、SSH 或 DEBUG UART 串口控制台访问 reCamera Pro 命令行，并了解各自适用的场景。
-title: 终端、SSH 和 Debug UART
+description: 通过 WebUI 终端、SSH 或 DEBUG UART 串行控制台访问 reCamera Pro 命令行，并了解各自的适用场景。
+title: 终端、SSH 和调试 UART
 keywords:
   - reCamera
   - reCamera Pro
-  - terminal
+  - 终端
   - SSH
   - UART
-  - debugging
+  - 调试
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_terminal
 sku: 10003420
 sidebar_position: 3
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/cn/recamera_pro_terminal/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 终端、SSH 和 Debug UART

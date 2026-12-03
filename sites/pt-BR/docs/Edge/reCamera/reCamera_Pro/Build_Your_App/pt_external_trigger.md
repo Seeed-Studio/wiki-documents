@@ -1,24 +1,24 @@
 ---
-description: Acione a captura de fotos ou vídeos na reCamera Pro a partir de dispositivos externos usando pinos GPIO, comandos seriais ou requisições HTTPS.
-title: Acionar Captura a partir de Dispositivos Externos
+description: Acione a captura de fotos ou vídeos na reCamera Pro a partir de dispositivos externos usando pinos GPIO, comandos seriais ou solicitações HTTPS.
+title: Acionar a captura a partir de dispositivos externos
 keywords:
   - reCamera
   - reCamera Pro
   - GPIO
   - UART
-  - serial trigger
-  - HTTPS trigger
-  - external trigger
+  - acionamento serial
+  - acionamento HTTPS
+  - acionamento externo
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_uart_usage
 sku: 10003420
 sidebar_position: 12
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_uart_usage/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Acionar Captura a partir de Dispositivos Externos
