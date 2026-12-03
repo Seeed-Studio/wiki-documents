@@ -1,21 +1,21 @@
 ---
-description: 最初のエンドツーエンドの reCamera Pro タスク — AI トリガーの録画ルールを設定し、検出されたターゲットが自動的に録画を開始するようにし、その後ビデオファイルを見つけて再生します。
-title: 最初のタスク：検出して録画する
+description: reCamera Pro で初めて取り組む一連のタスクです。AI をトリガーとする録画ルールを設定し、対象の検出時に自動で録画を開始して、動画ファイルを探して再生します。
+title: '最初のタスク：検出と録画'
 keywords:
   - reCamera
   - reCamera Pro
-  - Edge AI
-  - event recording
+  - エッジ AI
+  - イベント録画
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_first_recording
 sku: 10003420
 sidebar_position: 2
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Rick
 url: https://wiki.seeedstudio.com/ja/recamera_pro_first_recording/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 最初のタスク：検出して録画する

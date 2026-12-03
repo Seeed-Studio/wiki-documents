@@ -1,22 +1,22 @@
 ---
-description: Colete amostras de som, treine um modelo personalizado de classificação de som no reCamera Pro ou SenseCraft e faça o deploy para eventos acionados por som.
-title: Treinar um Modelo de Som
+description: Colete amostras de som, treine um modelo personalizado de classificação de sons no reCamera Pro ou no SenseCraft e implante-o para eventos acionados por som.
+title: Treinar um modelo de som
 keywords:
   - reCamera
   - reCamera Pro
   - Acoustic Lab
-  - sound model
-  - training
+  - modelo de som
+  - treinamento
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_acoustic_lab_usage
 sku: 10003420
 sidebar_position: 8
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: sizhaozhou
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_acoustic_lab_usage/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Treinar um Modelo de Som

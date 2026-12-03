@@ -1,5 +1,5 @@
 ---
-description: 在浏览器中观看实时画面、拍照、开始和停止手动录像，并在 reCamera Pro 上在主码流和子码流之间切换。
+description: 在浏览器中观看实时画面、拍照、开始和停止手动录像，以及在 reCamera Pro 上切换主码流和子码流。
 title: 预览、拍照和手动录像
 keywords:
   - reCamera
@@ -15,10 +15,10 @@ sku: 10003420
 sidebar_position: 1
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/cn/recamera_pro_live_preview/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 预览、拍照和手动录像

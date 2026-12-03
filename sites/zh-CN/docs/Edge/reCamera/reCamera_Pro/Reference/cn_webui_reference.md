@@ -1,10 +1,10 @@
 ---
-description: reCamera Pro 内置 Web UI 的现场级索引——每个页面、其关键设置，以及在哪里找到完整指南。
-title: Web UI 参考
+description: reCamera Pro 内置 Web 界面的字段级索引，涵盖各页面、主要设置及完整指南的位置。
+title: Web 界面参考
 keywords:
   - reCamera
   - reCamera Pro
-  - Web UI
+  - Web 界面
   - 实时预览
   - AI 推理
   - 录像设置
@@ -14,10 +14,10 @@ sku: 10003420
 sidebar_position: 3
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/cn/recamera_pro_webui_reference/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Web UI 参考
