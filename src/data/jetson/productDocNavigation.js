@@ -1,6 +1,6 @@
 const RUGGED_J401_GETTING_STARTED = '/jetson/recomputer_rugged_j401/getting_started/';
 const ROBOTICS_J601_GETTING_STARTED = '/jetson/recomputer_robotics_j601/getting_started/';
-const MINI_J40_V2_GETTING_STARTED = '/jetson/recomputer_mini_j40_v2/getting_started/';
+const MINI_J401_V2_GETTING_STARTED = '/jetson/recomputer_j401_mini_v2_getting_started/';
 
 const text = (en, cn, ja, es, ptBr) => ({
   en,
@@ -81,18 +81,18 @@ export const miniJ40V2DocNav = {
   ),
   items: [
     {
-      to: MINI_J40_V2_GETTING_STARTED,
+      to: MINI_J401_V2_GETTING_STARTED,
       label: text('Quick Start', '快速开始', 'クイックスタート', 'Inicio rápido', 'Início rápido'),
       hint: text('Overview & flash', '概览与烧录', '概要と書き込み', 'Resumen y flasheo', 'Visão geral e gravação'),
     },
     {
-      to: '/jetson/recomputer_mini_j40_v2/hardware_and_interface_usage/',
+      to: '/jetson/recomputer_mini_j401_v2_hardware_and_interface_usage/',
       label: text('Hardware & I/O', '硬件与接口', 'ハードウェアと I/O', 'Hardware e I/O', 'Hardware e I/O'),
       hint: text('Interfaces & expansion', '接口与扩展', 'インターフェースと拡張', 'Interfaces y expansión', 'Interfaces e expansão'),
     },
   ],
   application: {
-    to: `${MINI_J40_V2_GETTING_STARTED}#applications`,
+    to: `${MINI_J401_V2_GETTING_STARTED}#applications`,
     label: text('Application', '应用', 'アプリケーション', 'Aplicación', 'Aplicação'),
     hint: text('Use cases & demos', '案例与演示', '事例とデモ', 'Casos y demos', 'Casos e demos'),
   },
