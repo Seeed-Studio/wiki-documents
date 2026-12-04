@@ -1,13 +1,13 @@
 ---
-description: Meshtastic baseado no Kit XIAO nRF52840 & Wio-SX1262
-title: Introdução ao Kit XIAO nRF52840 & Wio-SX1262
+description: Meshtastic baseado no kit XIAO nRF52840 e Wio-SX1262
+title: Primeiros passos com o kit XIAO nRF52840 e Wio-SX1262
 image: https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/52840-kit.webp
 slug: /xiao_nrf52840&_wio_SX1262_kit_for_meshtastic
 sidebar_position: 2
 sku: 102010710
 last_update:
-  date: 12/11/2025
-  author: Michelle Huang
+  date: 12/01/2026
+  author: Advent Jiang
 createdAt: '2025-03-13'
 updatedAt: '2026-09-18'
 url: https://wiki.seeedstudio.com/pt-br/xiao_nrf52840&_wio_SX1262_kit_for_meshtastic/
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/pt-br/xiao_nrf52840&_wio_SX1262_kit_for_meshta
 
 <p style={{textAlign: 'center'}}><img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/3/-/3-102010710-nrf52840_wio-sx1262-kit_1.jpg" alt="pir" width={800} height="auto" /></p>
 
-Este kit combina o XIAO nRF52840 e o Wio-SX1262, oferecendo suporte a BLE5.0, Thread, Zigbee e LoRa (862-930MHz), e opera com baixo consumo de energia. Ele pode ser aplicado em vários campos, como [Meshtastic®](https://meshtastic.org/), redes de sensores, monitoramento ambiental, rastreamento de ativos, educação e inovação.
+Este kit combina o XIAO nRF52840 e o Wio-SX1262, oferece suporte a BLE5.0, Thread, Zigbee e LoRa (862-930MHz) e opera com baixo consumo de energia. Pode ser aplicado em diversas áreas, como [Meshtastic®](https://meshtastic.org/), redes de sensores, monitoramento ambiental, rastreamento de ativos, educação e inovação.
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/XIAO-nRF52840-Wio-SX1262-Kit-for-Meshtastic-p-6400.html" target="_blank">
@@ -30,27 +30,27 @@ Este kit combina o XIAO nRF52840 e o Wio-SX1262, oferecendo suporte a BLE5.0, Th
 
 ### Recursos
 
-- **Microcontrolador versátil**: Incorpora o chip Nordic nRF52840 com FPU, operando até 64 MHz, montado com múltiplas portas de desenvolvimento, compatível com Arduino / CircuitPython / Micropython
-- **Desempenho LoRa poderoso**: LoRa de longo alcance com Semtech SX1262, suporta bandas de 868/915 MHz.
-- **Comunicação de núcleo duplo**: Suporta modos duplos Bluetooth e LoRa, permitindo interconexão entre domínios.
-- Com dimensões de apenas **8mm × 22mm × 23mm**, possui um design de antena integrada.
+- **Microcontrolador versátil**: Incorpora o chip Nordic nRF52840 com FPU, operando a até 64 MHz, com várias portas de desenvolvimento e suporte a Arduino / CircuitPython / Micropython
+- **Alto desempenho LoRa**: LoRa de longo alcance no Semtech SX1262, com suporte às bandas de 868/915 MHz.
+- **Comunicação sem fio de modo duplo (BLE + LoRa)**: Oferece suporte aos modos Bluetooth e LoRa, permitindo a interconexão entre diferentes domínios.
+- Com dimensões de apenas **21 mm × 17 mm × 22 mm** quando montado, combina uma antena BLE integrada com uma antena LoRa IPEX externa (antena FPC incluída no kit).
 
-### Especificação
+### Especificações
 
 | **Produto** | **Especificações** |  
 | :- | :- |  
 | [XIAO nRF52840](https://www.seeedstudio.com/Seeed-XIAO-BLE-nRF52840-p-5201.html) | **MCU:** Nordic nRF52840  <br /> **Núcleo:** ARM® Cortex®-M4 com FPU, até 64 MHz |  
 | [Wio-SX1262](https://www.seeedstudio.com/Wio-SX1262-for-XIAO-p-6379.html) | **Módulo LoRa:** Semtech SX1262  <br /> **Frequência:** 862&#126;930MHz |  
-| **Sem fio** | Bluetooth 5.0 / NFC |  
-| **Interface** | **XIAO nRF52840:**  <br /> - 1x UART, 1x I²C, 1x SPI (conecta ao SX1262)  <br /> - 1x NFC, 1x SWD, 11x GPIO (PWM)  <br /> - 6x ADC  <br /> **Wio-SX1262:**  <br />  - 1x SPI (conecta ao XIAO nRF52840) |  
-| **Alimentação** | **Tensão de entrada:**  <br /> - Type-C: 5V  <br /> - Bateria (BAT): 4.2V  <br /> **Corrente de carregamento da bateria:** 50mA / 100mA  <br /> **Consumo de energia em standby:** &lt;5µA |  
+| **Comunicação sem fio** | Bluetooth 5.0 / NFC |  
+| **Interface** | **XIAO nRF52840:**  <br /> - 1x UART, 1x I²C, 1x SPI (conecta-se ao SX1262)  <br /> - 1x NFC, 1x SWD, 11x GPIO (PWM)  <br /> - 6x ADC  <br /> **Wio-SX1262:**  <br />  - 1x SPI (conecta-se ao XIAO nRF52840) |  
+| **Alimentação** | **Tensão de entrada:**  <br /> - Tipo C: 5V  <br /> - Bateria (BAT): íons de lítio de 3,7V nominais (4,2V com carga completa)  <br /> **Corrente de carregamento da bateria:** 50mA / 100mA  <br /> **Consumo de energia em espera:** &lt;5µA (placa XIAO nRF52840 em sono profundo; o consumo do kit completo com Meshtastic é diferente — consulte a planilha de cálculo de consumo na [página do produto](https://www.seeedstudio.com/XIAO-nRF52840-Wio-SX1262-Kit-for-Meshtastic-p-6400.html)). |  
 | **Temperatura de operação** | -40°C &#126; 65°C |  
-| **Dimensões** | 21 x 17.8mm |  
+| **Dimensões** | 21 x 17,8 mm (área ocupada pela PCB do XIAO); conjunto montado: 21 x 17 x 22 mm |  
 
-### Pinout
+### Pinagem
 
 <div className="interactive_pinout_container">
-  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf52" target="_blank" rel="noopener noreferrer">Explorar o Pinout Interativo</a>
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf52" target="_blank" rel="noopener noreferrer">Explore a pinagem interativa</a>
 </div>
 
 <p style={{textAlign: 'center'}}><img src="https://media-cdn.seeedstudio.com/media/wysiwyg/upload/imageXIAO_nRF52840-2.png" alt="pir" width={800} height="auto" /></p>
@@ -59,12 +59,14 @@ Este kit combina o XIAO nRF52840 e o Wio-SX1262, oferecendo suporte a BLE5.0, Th
 
 ## Primeiros passos
 
-O Kit XIAO nRF52840 & Wio-SX1262 vem pré-gravado com o firmware Meshtastic, permitindo que você comece rapidamente.
+O kit XIAO nRF52840 e Wio-SX1262 vem com o firmware Meshtastic pré-gravado, permitindo que você comece rapidamente.
 
-### Gravar firmware
+Conecte a antena LoRa IPEX FPC incluída ao conector IPEX do Wio-SX1262 antes do primeiro uso. Não transmita sem uma antena conectada.
 
-:::caution note
-Por favor, `don't use NRF-OTA` para atualizar o firmware, isso pode fazer com que o dispositivo pare de funcionar completamente.
+### Gravar o firmware
+
+:::caution nota
+Atualizações OTA (sem fio) não são compatíveis com este kit. Atualize o firmware arrastando e soltando o arquivo UF2 ou usando o Meshtastic Web Flasher.
 :::
 
 **Instruções em vídeo:**
@@ -73,27 +75,37 @@ Por favor, `don't use NRF-OTA` para atualizar o firmware, isso pode fazer com qu
 <iframe width="100%" height="500" src="https://www.youtube.com/embed/li6DTOeXK3M" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
 
+Vídeo de referência: processo de gravação DFU do nRF52 (demonstrado no SenseCAP T1000-E); as mesmas etapas de entrar no modo DFU e arrastar o arquivo UF2 se aplicam a este kit.
+
 Acesse o [Meshtastic Web Flasher](https://flasher.meshtastic.org/).
 
-Conecte o kit ao seu PC, selecione o dispositivo em `Seeed` → `Seeed XIAO nRF52840 Kit` e escolha o firmware mais recente, depois clique em `Flash`.
+Conecte o kit ao seu PC, selecione o dispositivo `Seeed` → `Seeed XIAO nRF52840 Kit`, escolha o firmware mais recente e clique em `Flash`.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/select-device.png" alt="pir" width={800} height="auto" /></p>
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/filw-flash.png" alt="pir" width={800} height="auto" /></p>
 
-Clique em `Enter DFU Mode`, aparecerá uma porta serial chamada `XIAO-xxx`, clique e conecte-a, e deverá ser exibida uma unidade chamada `XIAO-xxx`.
+Clique em `Enter DFU Mode` e selecione a porta serial chamada `XIAO-xxx`; uma unidade USB chamada `XIAO-xxx` (bootloader UF2) aparecerá. Clique em `Download UF2` no gravador para salvar o arquivo de firmware e arraste o arquivo .uf2 para a unidade `XIAO-xxx`; o dispositivo reiniciará após a cópia. Se a unidade não aparecer, pressione duas vezes o botão RST para entrar no modo DFU (necessário em bootloaders mais antigos).
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/52840-connect.png" alt="pir" width={800} height="auto" /></p>
 
-Arraste o arquivo UF2 para a unidade DFU. O firmware deve ser gravado após o download do arquivo e a reinicialização do dispositivo.
+Se o dispositivo não iniciar, pressione RST duas vezes para montar a unidade UF2 `XIAO-xxx` e arraste um novo arquivo .uf2 para recuperá-lo.
 
 ### Verificar o nome do nó
 
-Acesse o [Meshtastic Flasher](https://flasher.meshtastic.org/) e abra o `Serial Monitor`, procure por `nodenum` para encontrar o ID de nó correspondente.
+Acesse o [Meshtastic Flasher](https://flasher.meshtastic.org/) e abra o `Serial Monitor`; procure por `nodenum` para encontrar o ID do nó correspondente.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/device-name3.png" alt="pir" width={800} height="auto" /></p>
 
-### Conectar via aplicativo
+:::tip
+Os últimos quatro dígitos de nodenum são o sufixo do nome do dispositivo no aplicativo (por exemplo, nodenum 0x9e20d02c → Meshtastic_d02c).
+:::
+
+### Conexão à bateria
+
+Use uma bateria de íons de lítio de 3,7 V adequada, com circuito de proteção. Ao soldar, o terminal negativo é o lado mais próximo da porta USB; o positivo fica mais distante da USB. A corrente de carregamento pode ser selecionada entre 50 mA e 100 mA por meio de P0.13 (consulte a [wiki do XIAO nRF52840](https://wiki.seeedstudio.com/pt-br/XIAO_BLE/)).
+
+### Conectar pelo aplicativo
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -102,7 +114,7 @@ import TabItem from '@theme/TabItem';
 
 <TabItem value="ios" label="Aplicativo iOS">
 
-- Selecione o dispositivo de destino no painel Bluetooth.
+- Selecione o dispositivo desejado no painel Bluetooth.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/connect-radio.png" alt="pir" width={300} height="auto" /></p>
 
@@ -114,7 +126,7 @@ import TabItem from '@theme/TabItem';
 
 <TabItem value="android" label="Aplicativo Android">
 
-- Clique em `+` e escolha o dispositivo de destino.
+- Clique em `+` e escolha o dispositivo desejado.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/an-choose.png" alt="pir" width={600} height="auto" /></p>
 
@@ -127,7 +139,7 @@ import TabItem from '@theme/TabItem';
 
 ### Configurar os parâmetros
 
-Para começar a se comunicar pela malha, você deve definir a sua região. Essa configuração controla qual faixa de frequência o seu dispositivo usa e deve ser ajustada de acordo com a sua localização regional.
+Para começar a se comunicar pela rede mesh, você deve definir sua região. Essa configuração controla a faixa de frequência usada pelo dispositivo e deve ser definida de acordo com sua localização.
 
 <Tabs>
 <TabItem value="ios" label="Aplicativo iOS">
@@ -146,53 +158,85 @@ Para começar a se comunicar pela malha, você deve definir a sua região. Essa 
 
 |**Código da região**|**Descrição**|**Faixa de frequência (MHz)**|**Ciclo de trabalho (%)**|**Limite de potência (dBm)**|
 | :-: | :-: | :-: | :-: | :-: |
-|UNSET|Não definido|N/A|N/A|N/A|
+|UNSET|Não definida|Não se aplica|Não se aplica|Não se aplica|
 |US|Estados Unidos|902.0 - 928.0|100|30|
 |EU_868|União Europeia 868MHz|869.4 - 869.65|10|27|
 
-Consulte [LoRa Region by Country](https://meshtastic.org/docs/configuration/region-by-country/) para uma lista mais abrangente.
+Consulte [Região LoRa por país](https://meshtastic.org/docs/configuration/region-by-country/) para obter uma lista mais abrangente.
 
 :::info
-**EU_868** deve obedecer a uma limitação de ciclo de trabalho horário de 10%, calculada a cada minuto com base em uma janela contínua de 1 hora. Seu dispositivo deixará de transmitir se você atingir esse limite, até que seja permitido novamente.
+**EU_868** deve respeitar um limite de ciclo de trabalho de 10% por hora, calculado a cada minuto em uma janela móvel de 1 hora. Seu dispositivo interromperá a transmissão se atingir esse limite, até que ela seja permitida novamente.
 :::
 
-Agora que você definiu a região LoRa no seu dispositivo, pode continuar configurando quaisquer [LoRa Configs](https://meshtastic.org/docs/configuration/radio/lora/) para atender às suas necessidades.
+Agora que você definiu a região LoRa no dispositivo, pode continuar ajustando as [configurações LoRa](https://meshtastic.org/docs/configuration/radio/lora/) conforme suas necessidades.
 
 #### Configuração do sensor GNSS
 
-Conecte um [Módulo GNSS L76K](https://www.seeedstudio.com/L76K-GNSS-Module-for-Seeed-Studio-XIAO-p-5864.html) para fazer um rastreador.
+Conecte um [módulo GNSS L76K](https://www.seeedstudio.com/L76K-GNSS-Module-for-Seeed-Studio-XIAO-p-5864.html) para criar um rastreador.
 
 <p style={{textAlign: 'center'}}><img src="https://media-cdn.seeedstudio.com/media/wysiwyg/upload/image_102010710.gif" alt="pir" width={600} height="auto" /></p>
 
 
 ### O SX-1262 compatível
-[Click here](https://www.seeedstudio.com/Wio-SX1262-Wireless-Module-p-5981.html) para adquirir o SX1262 vendido separadamente.
+[Clique aqui](https://www.seeedstudio.com/Wio-SX1262-for-XIAO-p-6379.html) para adquirir o SX1262 vendido separadamente.
+
+Observação: o Wio-SX1262 fornecido com o kit XIAO ESP32-S3 usa uma configuração de pinos diferente e não é compatível com este kit.
+
+## Perguntas frequentes e solução de problemas
+
+### O dispositivo não é detectado ou não entra no modo de gravação?
+
+ESP32-S3: desconecte o USB, mantenha BOOT pressionado e conecte-o novamente. nRF52840: pressione RST duas vezes para montar a unidade UF2 XIAO-xxx.
+
+### O Bluetooth não emparelha ou solicita um PIN?
+
+O PIN de emparelhamento padrão é 123456; verifique se o BLE está ativado, remova o dispositivo da lista e emparelhe-o novamente.
+
+### Sem sinal de GPS ou posição indisponível?
+
+Confirme se a antena GNSS está conectada e se o módulo não está encaixado ao contrário; defina GPS Mode = ENABLED; vá para um local aberto com visão do céu; aguarde cerca de 30 s para a inicialização a frio.
+
+### A bateria mostra "Plugged in" ou um nível incorreto?
+
+Quando conectado por USB, o aplicativo exibe "Plugged in". O ESP32-S3 não possui ADC para a bateria, portanto o nível durante a alimentação por bateria é desconhecido ou impreciso; o kit nRF52840 pode ler a tensão da bateria.
+
+### O dispositivo não transmite ou não consegue alcançar outros dispositivos?
+
+Primeiro, defina a região LoRa; use o mesmo canal e a mesma predefinição de modem dos outros dispositivos; mantenha a antena LoRa conectada.
+
+### As configurações ou os canais desapareceram após a gravação?
+
+"Full Erase and Install" apaga toda a configuração do nó; exporte-a antes da gravação e importe-a novamente depois.
+
+### Como atualizar o firmware?
+
+ESP32-S3: Web Flasher / serial (sem OTA). nRF52840: arrastar e soltar UF2 / Web Flasher; recupere um dispositivo que não inicializa clicando duas vezes em RST e arrastando um novo arquivo .uf2.
 
 ## Recursos
-### Arquivos de recursos
+### Arquivos
 
-- **[PDF]** [Xiao Reference Design](https://files.seeedstudio.com/wiki/XIAO/XIAO-Reference-Design.pdf)
-- **[PDF]** [Relatório de teste de distância de comunicação BLE do Seeed Studio XlAO nRF52840](https://files.seeedstudio.com/wiki/XIAO-BLE/Seeed_XIAO_BLE_nRF52840_BLE_Communication_Distance_Test_Report.pdf)
-- **[ZIP]** [Seeed Studio XlAO nRF52840 CE |FCC|MIC](https://files.seeedstudio.com/wiki/XIAO-BLE/XIAO-nRF52840-CE-FCC-MIC.zip)
-- **[PDF]** [nRF52840 datasheet](https://files.seeedstudio.com/wiki/XIAO-BLE/nRF52840_PS_v1.5.pdf)
-- **[PDF]** [Esquemático do Seeed Studio XIAO nRF52840](https://files.seeedstudio.com/wiki/XIAO-BLE/Seeed-Studio-XIAO-nRF52840-Sense-v1.1.pdf)
+- **[PDF]** [Projeto de referência do Xiao](https://files.seeedstudio.com/wiki/XIAO/XIAO-Reference-Design.pdf)
+- **[PDF]** [Relatório de teste de distância de comunicação BLE do Seeed Studio XIAO nRF52840](https://files.seeedstudio.com/wiki/XIAO-BLE/Seeed_XIAO_BLE_nRF52840_BLE_Communication_Distance_Test_Report.pdf)
+- **[ZIP]** [Seeed Studio XIAO nRF52840 CE |FCC|MIC](https://files.seeedstudio.com/wiki/XIAO-BLE/XIAO-nRF52840-CE-FCC-MIC.zip)
+- **[PDF]** [Folha de dados do nRF52840](https://files.seeedstudio.com/wiki/XIAO-BLE/nRF52840_PS_v1.5.pdf)
+- **[PDF]** [Esquema do Seeed Studio XIAO nRF52840](https://files.seeedstudio.com/wiki/XIAO-BLE/Seeed-Studio-XIAO-nRF52840-Sense-v1.1.pdf)
 - **[ZIP]** [Arquivo KiCAD do Seeed Studio XIAO nRF52840](https://files.seeedstudio.com/wiki/XIAO-BLE/SeeedStudio_XIAO_nRF52840_v1.1_SCH&PCB.zip)
 - **[ZIP]** [Arquivo Eagle do Seeed Studio XIAO nRF52840](https://files.seeedstudio.com/wiki/XIAO-BLE/SeeedStudio_XIAO_nRF52840_v1.1_KiCAD.zip)
 - **[DXF]** [Dimensões do Seeed Studio XIAO nRF52840 em DXF](https://files.seeedstudio.com/wiki/XIAO-BLE/XIAO-nRF52840-DXF.zip)
-- **[LBR]** [Footprint Eagle do Seeed Studio XIAO nRF52840](https://files.seeedstudio.com/wiki/XIAO-BLE/Seeed-Studio-XIAO-nRF52840-footprint-eagle.lbr)
-- **[XLSX]** [Planilha de pinout do Seeed Studio XIAO nRF52840](https://files.seeedstudio.com/wiki/XIAO-BLE/XIAO-nRF52840-pinout_sheet.xlsx)
-- 🔗 **[Kicad]** [FootPrint do Seeed Studio XIAO nRF52840](https://github.com/Seeed-Studio/OPL_Kicad_Library/tree/master/Seeed%20Studio%20XIAO%20Series%20Library)
-- **[PDF]** [Diagrama esquemático do SX1262 compatível com o Xiao nRF52840](https://files.seeedstudio.com/products/113010003/Wio-SX1262%20for%20XIAO%20V1.0.pdf)
-- **[PDF]** [Wio SX-1262 Module Datasheet](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Wio-SX1262_Module_Datasheet.pdf
+- **[LBR]** [Pegada Eagle do Seeed Studio XIAO nRF52840](https://files.seeedstudio.com/wiki/XIAO-BLE/Seeed-Studio-XIAO-nRF52840-footprint-eagle.lbr)
+- **[XLSX]** [Planilha de pinagem do Seeed Studio XIAO nRF52840](https://files.seeedstudio.com/wiki/XIAO-BLE/XIAO-nRF52840-pinout_sheet.xlsx)
+- 🔗 **[Kicad]** [Pegada do Seeed Studio XIAO nRF52840](https://github.com/Seeed-Studio/OPL_Kicad_Library/tree/master/Seeed%20Studio%20XIAO%20Series%20Library)
+- **[PDF]** [Diagrama esquemático do SX1262 compatível com Xiao nRF52840](https://files.seeedstudio.com/products/113010003/Wio-SX1262%20for%20XIAO%20V1.0.pdf)
+- **[PDF]** [Folha de dados do módulo Wio SX-1262](https://files.seeedstudio.com/products/SenseCAP/Wio_SX1262/Wio-SX1262_Module_Datasheet.pdf
 )
 
-### Recursos de cursos
+### Recursos do curso
 
 <div align="middle"><img width="400" src="https://mjrovai.github.io/XIAO_Big_Power_Small_Board-ebook/cover.jpg" /></div>
 
-- **[Ebook]** [XIAO: Big Power, Small Board Mastering Arduino and TinyML](https://mjrovai.github.io/XIAO_Big_Power_Small_Board-ebook/)
+- **[Livro digital]** [XIAO: Grande potência, placa pequena — Dominando Arduino e TinyML](https://mjrovai.github.io/XIAO_Big_Power_Small_Board-ebook/)
 
-## Suporte técnico e discussão sobre o produto
+## Suporte técnico e discussão sobre produtos
 
 <p style={{textAlign: 'center'}}>
   <a href="https://www.facebook.com/groups/1755190828846458" target="_blank">

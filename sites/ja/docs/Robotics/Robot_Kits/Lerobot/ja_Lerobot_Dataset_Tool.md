@@ -1,11 +1,7 @@
 ---
-description: この Wiki では、エピソードの削除、データセットのマージなどを含む LeRobot データセットユーティリティについて説明します。
-title: SO-ARM データセットツール
-keywords:
-  - LeRobot
-  - Hugging Face
-  - Arm
-  - Robotics
+description: "Seeed SO-101 で記録したデータセットを管理します。エピソードの削除、データセットの分割、結合、変換、可視化に使用する LeRobot のコマンドと例を紹介します。"
+title: "Seeed SO-101 向け LeRobot データセットツール"
+keywords: ["Seeed SO-101","lerobot SO-101 データセットツール","LeRobot","Hugging Face","アーム","ロボティクス"]
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_dataset_tool
 sku: E24122002, 114993609, 114993608, 108090023, 108090003, 101090141, 101090142, 114090081,114090080,100049805,100038899,100028196
@@ -15,7 +11,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-03-02'
-updatedAt: '2026-09-16'
+updatedAt: '2026-11-24'
 url: https://wiki.seeedstudio.com/ja/lerobot_dataset_tool/
 ---
 
@@ -23,7 +19,7 @@ import '/src/css/rebot-wiki-style.css';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# SO-ARM データセットツール
+# Seeed SO-101 向け LeRobot データセットツール
 
 <div align="center">
   <img
@@ -31,7 +27,7 @@ import TabItem from '@theme/TabItem';
     width={800}
     height={600}
     style={{height: 'auto'}}
-    alt="SO-ARM100 と SO-ARM101 ロボットアームキット"
+    alt="SO-ARM100 and SO-ARM101 robotic arm kits"
   />
 </div>
 
@@ -48,31 +44,90 @@ import TabItem from '@theme/TabItem';
 
 ## 概要
 
-`lerobot-edit-dataset` を使用してデータセットを編集し、`lerobot-dataset-viz` を使用してローカルでエピソードを表示します。
+`lerobot-edit-dataset` でデータセットを編集し、`lerobot-dataset-viz` でエピソードをローカルで表示します。
 
-まずデータセットを記録するには、[SO-ARM100 および SO-ARM101 のはじめかた](/ja/lerobot_so100m_new/) を参照してください。
+まずデータセットを記録するには、[SO-ARM100 と SO-ARM101 の入門ガイド](/ja/lerobot_so100m_new/)を参照してください。
 
-これらの例は [Seeed LeRobot データセットツールの実装](https://github.com/Seeed-Projects/lerobot/blob/d490e472a5d1a207cfe0255caaaf74b6d66e4656/src/lerobot/scripts/lerobot_edit_dataset.py) に基づいています。その他のバージョンでは異なるオプションを使用している場合があります。
+これらの例は、[Seeed の LeRobot データセットツールの実装](https://github.com/Seeed-Projects/lerobot/blob/d490e472a5d1a207cfe0255caaaf74b6d66e4656/src/lerobot/scripts/lerobot_edit_dataset.py)に基づいています。他のバージョンでは異なるオプションが使用される場合があります。
+
+<div className="wiki-responsive-table" role="group" aria-label="Task, Purpose" tabIndex={0}>
 
 | タスク | 目的 |
 | --- | --- |
-| [エピソードを削除](#delete-episodes) | インデックスでエピソードを削除します。 |
-| [データセットを分割](#split-a-dataset) | 比率またはエピソードインデックスでデータを分割します。 |
-| [データセットをマージ](#merge-datasets) | 複数のデータセットを新しいデータセットに結合します。 |
-| [特徴量を削除](#remove-features) | カメラ画像など、選択した特徴量を削除します。 |
-| [動画に変換](#convert-to-video) | 画像フレームを動画としてエンコードし、必要に応じて Hugging Face Hub にアップロードします。 |
-| [データセットをオンラインで可視化](#visualize-a-dataset-online) | アップロード済みデータセットをブラウザで表示します。 |
-| [データセットをローカルで可視化](#visualize-a-dataset-locally) | Hub またはローカルのデータセットをコマンドラインビューアで表示します。 |
+| [エピソードを削除](#エピソードを削除) | インデックスを指定してエピソードを削除します。 |
+| [データセットを分割](#データセットを分割) | 割合またはエピソードのインデックスでデータを分割します。 |
+| [データセットを結合](#データセットを結合) | 複数のデータセットを新しいデータセットに結合します。 |
+| [特徴量を削除](#特徴量を削除) | カメラの画像など、選択した特徴量を削除します。 |
+| [動画に変換](#動画に変換) | 画像フレームを動画にエンコードし、必要に応じて結果を Hugging Face Hub にアップロードします。 |
+| [データセットをオンラインで可視化](#データセットをオンラインで可視化) | アップロードしたデータセットをブラウザで表示します。 |
+| [データセットをローカルで可視化](#データセットをローカルで可視化) | Hub またはローカルのデータセットをコマンドラインビューアで表示します。 |
 
-### 関連ロボットアーム
+</div>
 
-| ビオラフォロワーアーム | バイオリンリーダーアーム | チェロフォロワーアーム |
-| --- | --- | --- |
-| <img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/viola.jpg" width={160} alt="ビオラフォロワーアーム" /> | <img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/violin.jpg" width={160} alt="バイオリンリーダーアーム" /> | <img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/cello.png" width={160} alt="チェロフォロワーアーム" /> |
+## Seeed SO-101 データセットツール：v2.1 から v3.0 への移行
+
+LeRobot は、既存の v2.1 データセットを v3.0 形式に移行するための `convert_dataset_v21_to_v30` スクリプトを提供しています。このスクリプトは、エピソードごとの Parquet ファイルと MP4 ファイルをより大きなシャードに集約し、エピソードのオフセットとメタデータを書き込みます。
+
+<div className="rebot-step-flow">
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+  <div className="rebot-step-content">
+    <h4>データセットとリポジトリ ID を確認する</h4>
+    <p className="rebot-step-label">ステップ 1</p>
+
+Hugging Face Hub 上のデータセットのリポジトリ ID を `<HF_USER/DATASET_ID>` の形式で確認し、データセットが v2.1 形式であることを確認します。
+
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+  <div className="rebot-step-content">
+    <h4>移行コマンドを実行する</h4>
+    <p className="rebot-step-label">ステップ 2</p>
+
+LeRobot がインストールされた環境で次のコマンドを実行し、Hub 上の v2.1 データセットを v3.0 に変換します。
+
+```bash
+python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id=<HF_USER/DATASET_ID>
+```
+
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+  <div className="rebot-step-content">
+    <h4>移行後のファイルを確認する</h4>
+    <p className="rebot-step-label">ステップ 3</p>
+
+変換後、`file-000.parquet` や `file-000.mp4` などの集約されたシャードがデータセットディレクトリに存在することを確認します。また、`meta/episodes/*` がエピソードごとの長さ、タスク、バイト／フレームオフセットを含むチャンク化された Parquet に更新されていることを確認します。
+
+</div>
+</section>
+
+</div>
+
+<details className="rebot-demo-details">
+
+<summary>ファイルとメタデータの構成を表示</summary>
+
+<div className="wiki-responsive-table" role="group" aria-label="Before migration (v2.1), After migration (v3.0)" tabIndex={0}>
+
+| 移行前（v2.1） | 移行後（v3.0） |
+| --- | --- |
+| エピソードごとの Parquet ファイル（`episode_000000.parquet`、`episode_000001.parquet`、…） | 集約された Parquet シャード（`file-000.parquet`、…） |
+| エピソードごとの MP4 ファイル（`episode_000000.mp4`、`episode_000001.mp4`、…） | 集約された MP4 シャード（`file-000.mp4`、…） |
+| 既存のエピソードメタデータのパス `meta/episodes/*` | エピソードごとの長さ、タスク、バイト／フレームオフセットを含むチャンク化された Parquet に更新 |
+
+</div>
+
+</details>
 
 ## エピソードを削除
 
-ここでいうエピソードとは、ロボット動作の 1 回分の完全な記録です。
+ここでのエピソードとは、ロボットの動作を最初から最後まで記録したものです。
 
 <span id="command-1-delete-specific-episodes-in-a-dataset" aria-hidden="true" />
 <span id="command-2-delete-episodes-and-save-as-a-new-dataset-preserve-the-original" aria-hidden="true" />
@@ -80,7 +135,7 @@ import TabItem from '@theme/TabItem';
 <Tabs defaultValue="new-dataset">
 <TabItem value="new-dataset" label="新しいデータセットとして保存">
 
-結果を保存しつつ元のデータセットを保持するには、`--new_repo_id` を設定します。この例ではエピソード 0、2、5 を削除します。
+`--new_repo_id` を設定すると、元のデータセットを保持したまま結果を保存できます。この例では、エピソード 0、2、5 を削除します。
 
 ```bash
 # Delete episodes and save to a new dataset (preserves original dataset)
@@ -92,10 +147,10 @@ lerobot-edit-dataset \
 ```
 
 </TabItem>
-<TabItem value="in-place" label="元のデータを変更">
+<TabItem value="in-place" label="元のデータセットを変更">
 
 :::caution
-このコマンドは元のデータセットを変更します。実行前にデータセット ID とエピソードインデックスを確認してください。元のデータを保持するには **新しいデータセットとして保存** を選択してください。
+このコマンドは元のデータセットを変更します。事前にデータセット ID とエピソードのインデックスを確認してください。元のデータを保持するには、**新しいデータセットとして保存**を選択してください。
 :::
 
 ```bash
@@ -109,11 +164,15 @@ lerobot-edit-dataset \
 </TabItem>
 </Tabs>
 
+<div className="wiki-responsive-table" role="group" aria-label="Option, Purpose" tabIndex={0}>
+
 | オプション | 目的 |
 | --- | --- |
-| `--repo_id` | 入力データセットの ID（例：`lerobot/pusht`）。 |
+| `--repo_id` | `lerobot/pusht` などの入力データセットの ID。 |
 | `--new_repo_id` | コピーを保存する際の新しいデータセットの ID。 |
-| `--operation.episode_indices` | 削除するエピソードインデックスのリスト。 |
+| `--operation.episode_indices` | 削除するエピソードのインデックスのリスト。 |
+
+</div>
 
 ## データセットを分割
 
@@ -121,9 +180,9 @@ lerobot-edit-dataset \
 <span id="command-2-split-by-explicit-episode-indices" aria-hidden="true" />
 
 <Tabs defaultValue="fractions">
-<TabItem value="fractions" label="比率で分割">
+<TabItem value="fractions" label="割合で分割">
 
-この例では、エピソードのおよそ 80%、10%、10% をそれぞれ学習、テスト、検証セットに割り当てます。
+この例では、エピソードの約 80%、10%、10% をそれぞれ訓練セット、テストセット、検証セットに割り当てます。
 
 ```bash
 # Split by fractions (e.g. 80% train, 10% test, 10% val)
@@ -134,9 +193,9 @@ lerobot-edit-dataset \
 ```
 
 </TabItem>
-<TabItem value="indices" label="エピソードインデックスで分割">
+<TabItem value="indices" label="エピソードのインデックスで分割">
 
-この例では、エピソード 0〜3 を `task1` に、エピソード 4〜5 を `task2` に割り当てます。
+この例では、エピソード 0～3 を `task1` に、エピソード 4～5 を `task2` に割り当てます。
 
 ```bash
 lerobot-edit-dataset \
@@ -148,9 +207,9 @@ lerobot-edit-dataset \
 </TabItem>
 </Tabs>
 
-各分割は、その名前を入力 ID に付加します（例：`lerobot/pusht_train`）。これらの例では結果をローカルに保存します。アップロードするには `--push_to_hub true` が必要です。
+分割された各データセットの名前は、`lerobot/pusht_train` のように入力 ID に追加されます。これらの例では結果をローカルに保存します。アップロードするには `--push_to_hub true` が必要です。
 
-## データセットをマージ
+## データセットを結合
 
 ```bash
 lerobot-edit-dataset \
@@ -159,14 +218,19 @@ lerobot-edit-dataset \
     --operation.repo_ids "['lerobot/pusht_train', 'lerobot/pusht_val']"
 ```
 
-| オプション | 目的 |
-| --- | --- |
-| `--new_repo_id` | マージ後の新しいデータセットの ID。 |
-| `--operation.repo_ids` | マージする元データセットの ID。 |
+<div className="wiki-responsive-table" role="group" aria-label="Option, Example value, Purpose" tabIndex={0}>
+
+| オプション | 値の例 | 目的 |
+| --- | --- | --- |
+| `--new_repo_id` | `lerobot/pusht_merged` | 結合後の新しいデータセットの ID。 |
+| `--operation.type` | `merge` | データセットを結合します。 |
+| `--operation.repo_ids` | `"['lerobot/pusht_train', 'lerobot/pusht_val']"` | 結合する元のデータセットの ID。 |
+
+</div>
 
 ## 特徴量を削除
 
-手首カメラの映像だけが必要な場合は、オーバーヘッドカメラの特徴量を削除できます。この例では、データセットから `observation.images.top` を削除します。
+手首のカメラの映像だけが必要な場合は、上方カメラの特徴量を削除できます。この例では、データセットから `observation.images.top` を削除します。
 
 ```bash
 lerobot-edit-dataset \
@@ -177,20 +241,20 @@ lerobot-edit-dataset \
 
 ## 動画に変換
 
-新しいデータセット内で画像フレームを動画にエンコードします。これによりストレージ使用量を削減し、読み取り性能を向上させられます。
+画像フレームを動画にエンコードし、新しいデータセットに保存します。これにより、ストレージ使用量を削減し、読み取り性能を向上できます。
 
 <div className="rebot-step-flow">
 
 <section className="rebot-step-item">
 <span className="rebot-step-number">1</span>
 <div className="rebot-step-content">
-<h4>出力先を選択</h4>
-<p className="rebot-step-label">Step 1</p>
+<h4>出力先を選択する</h4>
+<p className="rebot-step-label">ステップ 1</p>
 
 <Tabs defaultValue="local-folder">
 <TabItem value="local-folder" label="ローカルフォルダに保存">
 
-`--new_root` で出力ディレクトリを設定します。結果はローカルに保持されます。
+`--new_root` で出力ディレクトリを設定します。結果はローカルに保存されます。
 
 ```bash
 # Local-only: Save to a custom output directory (no hub push)
@@ -203,7 +267,7 @@ lerobot-edit-dataset \
 </TabItem>
 <TabItem value="new-id" label="新しいデータセット ID を使用">
 
-`--new_repo_id` で生成されるデータセットの ID を設定します。ファイルはローカルに保持されます。
+`--new_repo_id` で出力データセットの ID を設定します。ファイルはローカルに保存されます。
 
 ```bash
 # Save with new repo_id (local storage)
@@ -216,7 +280,7 @@ lerobot-edit-dataset \
 </TabItem>
 <TabItem value="hub" label="変換して Hub にアップロード">
 
-対象リポジトリへの書き込み権限があることを確認してください。`--push_to_hub true` を指定すると、変換後に結果がアップロードされます。
+対象のリポジトリへの書き込み権限があることを確認してください。`--push_to_hub true` を指定すると、変換後に結果がアップロードされます。
 
 ```bash
 # Convert and push to Hugging Face Hub
@@ -236,21 +300,21 @@ lerobot-edit-dataset \
 <section className="rebot-step-item">
 <span className="rebot-step-number">2</span>
 <div className="rebot-step-content">
-<h4>結果を確認</h4>
-<p className="rebot-step-label">Step 2</p>
+<h4>結果を確認する</h4>
+<p className="rebot-step-label">ステップ 2</p>
 
-出力先の `videos/` ディレクトリでカメラの MP4 ファイルを確認し、エピソード、統計情報、タスク定義が引き続き存在することを確認します。`.parquet` ファイルにはメタデータが保存され、画像フレームは動画内に格納されます。
+出力先の `videos/` ディレクトリでカメラの MP4 ファイルを確認し、エピソード、統計情報、タスク定義が引き続き存在することを確認します。`.parquet` ファイルにはメタデータが格納され、画像フレームは動画に保存されます。
 
 </div>
 </section>
 
 </div>
 
-### 組み合わせ可能な変換オプション
+### 組み合わせて使用できる変換オプション
 
 必要に応じて、以下のオプションを出力設定と組み合わせて使用します。
 
-#### エンコードをカスタマイズ
+#### エンコードをカスタマイズする
 
 ```bash
 # Convert with custom video codec and quality settings
@@ -264,7 +328,7 @@ lerobot-edit-dataset \
     --operation.rgb_encoder.crf 30
 ```
 
-#### 並列ワーカー数を設定
+#### 並列ワーカーを設定する
 
 ```bash
 # Convert with multiple workers for parallel processing
@@ -275,7 +339,7 @@ lerobot-edit-dataset \
     --operation.num_workers 8
 ```
 
-#### バッチサイズを制限
+#### バッチサイズを制限する
 
 ```bash
 # For memory-constrained systems, users can now specify limits:
@@ -286,32 +350,36 @@ lerobot-edit-dataset \
     --operation.max_frames_per_batch 10000
 ```
 
-| オプション | 目的 |
+<div className="wiki-responsive-table" role="group" aria-label="Option, Purpose" tabIndex={0}>
+
+| オプション | 用途 |
 | --- | --- |
-| `--new_root` | カスタムローカル出力ディレクトリ。 |
-| `--operation.rgb_encoder.vcodec` | RGB 動画コーデック（例：`h264`、`hevc`、`libsvtav1`）。 |
-| `--operation.rgb_encoder.pix_fmt` | RGB 動画ピクセルフォーマット（例：`yuv420p`）。 |
+| `--new_root` | カスタムのローカル出力ディレクトリ。 |
+| `--operation.rgb_encoder.vcodec` | `h264`、`hevc`、`libsvtav1` などの RGB 動画コーデック。 |
+| `--operation.rgb_encoder.pix_fmt` | `yuv420p` などの RGB 動画のピクセル形式。 |
 | `--operation.rgb_encoder.g` | キーフレーム間隔。 |
-| `--operation.rgb_encoder.crf` | エンコード品質設定。値が小さいほど一般的に品質とファイルサイズが増加します。 |
-| `--operation.rgb_encoder.fast_decode` | 高速デコード向けチューニング。サポートされる値はコーデックに依存します。 |
-| `--operation.episode_indices` | 変換するエピソードインデックス。省略するとすべてのエピソードを変換します。 |
-| `--operation.num_workers` | 並列ワーカー数。デフォルトは 4。 |
-| `--operation.max_episodes_per_batch` | バッチあたりの最大エピソード数。 |
-| `--operation.max_frames_per_batch` | バッチあたりの最大フレーム数。 |
+| `--operation.rgb_encoder.crf` | エンコード品質の設定。通常、値を小さくすると品質が向上し、ファイルサイズが大きくなります。 |
+| `--operation.rgb_encoder.fast_decode` | 高速デコードの調整。対応する値はコーデックによって異なります。 |
+| `--operation.episode_indices` | 変換するエピソードのインデックス。省略するとすべてのエピソードを変換します。 |
+| `--operation.num_workers` | 並列ワーカーの数。デフォルトは 4 です。 |
+| `--operation.max_episodes_per_batch` | バッチあたりのエピソードの最大数。 |
+| `--operation.max_frames_per_batch` | バッチあたりのフレームの最大数。 |
 
-## データセットをオンラインで可視化
+</div>
 
-[Hugging Face データセットビジュアライザ](https://huggingface.co/spaces/lerobot/visualize_dataset) でアップロード済みデータセットを開きます。
+## データセットをオンラインで可視化する
 
-## データセットをローカルで可視化
+アップロードしたデータセットを [Hugging Face データセットビジュアライザー](https://huggingface.co/spaces/lerobot/visualize_dataset)で開きます。
+
+## データセットをローカルで可視化する
 
 <span id="visualize-a-dataset-from-the-hub-locally" aria-hidden="true" />
 <span id="visualize-a-local-dataset" aria-hidden="true" />
 
 <Tabs defaultValue="hub-dataset">
-<TabItem value="hub-dataset" label="Hub データセットを表示">
+<TabItem value="hub-dataset" label="Hub のデータセットを表示">
 
-Hub からデータセット ID を使用します。この例ではエピソード 0 を開きます。
+Hub のデータセット ID を使用します。この例ではエピソード 0 を開きます。
 
 ```bash
 lerobot-dataset-viz \
@@ -322,7 +390,7 @@ lerobot-dataset-viz \
 </TabItem>
 <TabItem value="local-dataset" label="ローカルデータセットを表示">
 
-ローカルデータセットのディレクトリを `--root` で指定し、`--mode local` を選択します。
+`--root` でローカルデータセットのディレクトリを指定し、`--mode local` を選択します。
 
 ```bash
 lerobot-dataset-viz \
@@ -335,16 +403,20 @@ lerobot-dataset-viz \
 </TabItem>
 </Tabs>
 
-| オプション | 目的 |
+<div className="wiki-responsive-table" role="group" aria-label="Option, Purpose" tabIndex={0}>
+
+| オプション | 用途 |
 | --- | --- |
 | `--repo-id` | 表示するデータセットの ID。 |
-| `--episode-index` | エピソードのインデックス（0 から開始）。 |
+| `--episode-index` | 0 から始まるエピソードのインデックス。 |
 | `--root` | ローカルデータセットのディレクトリ。 |
-| `--mode local` | ローカルファイルシステムから読み取ります。 |
+| `--mode local` | ローカルファイルシステムから読み込みます。 |
 
-## FAQ
+</div>
 
-- このガイドで使用しているツールは、[Seeed LeRobot リポジトリ](https://github.com/Seeed-Projects/lerobot.git)から入手してください。別バージョンでは、異なるコマンドやデータセット形式を使用している場合があります。
-- しばらくの間ターミナル出力が更新されていない場合は、Enter キーを押して新しい出力があるか確認してください。圧縮されたデータセットに対する操作には時間がかかることがあります。進行状況バーを確認してください。
+## よくある質問
+
+- このガイドで使用するツールは [Seeed LeRobot リポジトリ](https://github.com/Seeed-Projects/lerobot.git)から入手してください。他のバージョンでは、コマンドやデータセット形式が異なる場合があります。
+- ターミナルの出力がしばらく更新されない場合は、Enter キーを押して新しい出力があるか確認してください。圧縮されたデータセットの操作には時間がかかることがあります。進行状況バーを確認してください。
 
 [LeRobot データセットツールのドキュメント](https://huggingface.co/docs/lerobot/using_dataset_tools)を参照してください。

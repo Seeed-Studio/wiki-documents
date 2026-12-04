@@ -1,5 +1,5 @@
 ---
-description: Este artigo descreve como exportar, configurar e usar pinos GPIO na reCamera Pro via interface sysfs, e fornece a fórmula de cálculo do número do pino e um código de referência em Python.
+description: Este artigo descreve como exportar, configurar e usar os pinos GPIO da reCamera Pro pela interface sysfs e fornece a fórmula de cálculo do número do pino e uma referência de código Python.
 title: Usar pinos GPIO
 keywords:
   - reCamera
@@ -13,10 +13,10 @@ sku: 10003420
 sidebar_position: 9
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_gpio_guide/
 createdAt: '2026-08-26'
-updatedAt: '2026-09-23'
+updatedAt: '2026-09-21'
 ---
 
 # Guia de uso dos pinos GPIO da reCamera Pro

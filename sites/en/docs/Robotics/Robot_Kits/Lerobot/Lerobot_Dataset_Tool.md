@@ -1,11 +1,7 @@
 ---
-description: This wiki covers LeRobot dataset utilities, including deleting episodes, merging datasets, and more.
-title: SO-ARM Dataset Tool
-keywords:
-  - LeRobot
-  - Hugging Face
-  - Arm
-  - Robotics
+description: "Manage datasets recorded with Seeed SO-101. Find LeRobot commands and examples for deleting episodes, splitting, merging, converting, and visualizing datasets."
+title: "LeRobot Dataset Tools for Seeed SO-101"
+keywords: ["Seeed SO-101","lerobot SO-101 dataset tools","LeRobot","Hugging Face","Arm","Robotics"]
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_dataset_tool
 sku: E24122002, 114993609, 114993608, 108090023, 108090003, 101090141, 101090142, 114090081,114090080,100049805,100038899,100028196
@@ -23,7 +19,7 @@ import '/src/css/rebot-wiki-style.css';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# SO-ARM Dataset Tool
+# LeRobot Dataset Tools for Seeed SO-101
 
 <div align="center">
   <img
@@ -54,6 +50,8 @@ To record a dataset first, see [Getting started with SO-ARM100 and SO-ARM101](/l
 
 The examples follow the [Seeed LeRobot dataset tool implementation](https://github.com/Seeed-Projects/lerobot/blob/d490e472a5d1a207cfe0255caaaf74b6d66e4656/src/lerobot/scripts/lerobot_edit_dataset.py). Other versions may use different options.
 
+<div className="wiki-responsive-table" role="group" aria-label="Task, Purpose" tabIndex={0}>
+
 | Task | Purpose |
 | --- | --- |
 | [Delete episodes](#delete-episodes) | Remove episodes by index. |
@@ -64,11 +62,68 @@ The examples follow the [Seeed LeRobot dataset tool implementation](https://gith
 | [Visualize a dataset online](#visualize-a-dataset-online) | View an uploaded dataset in your browser. |
 | [Visualize a dataset locally](#visualize-a-dataset-locally) | Use the command-line viewer with a Hub or local dataset. |
 
-### Related robotic arms
+</div>
 
-| Viola follower arm | Violin leader arm | Cello follower arm |
-| --- | --- | --- |
-| <img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/viola.jpg" width={160} alt="Viola follower arm" /> | <img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/violin.jpg" width={160} alt="Violin leader arm" /> | <img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/cello.png" width={160} alt="Cello follower arm" /> |
+## Seeed SO-101 Dataset Tools: Migrate v2.1 to v3.0
+
+LeRobot provides the `convert_dataset_v21_to_v30` script to migrate an existing v2.1 dataset to the v3.0 format. The script aggregates per-episode Parquet and MP4 files into larger shards and writes episode offsets and metadata.
+
+<div className="rebot-step-flow">
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+  <div className="rebot-step-content">
+    <h4>Identify the dataset and repository ID</h4>
+    <p className="rebot-step-label">Step 1</p>
+
+Confirm the repository ID of the dataset on the Hugging Face Hub in the form `<HF_USER/DATASET_ID>`, and confirm that the dataset uses the v2.1 format.
+
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+  <div className="rebot-step-content">
+    <h4>Run the migration command</h4>
+    <p className="rebot-step-label">Step 2</p>
+
+Run the following command in an environment with LeRobot installed to convert the v2.1 dataset hosted on the Hub to v3.0:
+
+```bash
+python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id=<HF_USER/DATASET_ID>
+```
+
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+  <div className="rebot-step-content">
+    <h4>Check the migrated files</h4>
+    <p className="rebot-step-label">Step 3</p>
+
+After conversion, check that aggregated shards such as `file-000.parquet` and `file-000.mp4` appear in the dataset directory, and confirm that `meta/episodes/*` has been updated to chunked Parquet containing per-episode lengths, tasks, and byte/frame offsets.
+
+</div>
+</section>
+
+</div>
+
+<details className="rebot-demo-details">
+
+<summary>View file and metadata layout</summary>
+
+<div className="wiki-responsive-table" role="group" aria-label="Before migration (v2.1), After migration (v3.0)" tabIndex={0}>
+
+| Before migration (v2.1) | After migration (v3.0) |
+| --- | --- |
+| Per-episode Parquet files (`episode_000000.parquet`, `episode_000001.parquet`, …) | Aggregated Parquet shards (`file-000.parquet`, …) |
+| Per-episode MP4 files (`episode_000000.mp4`, `episode_000001.mp4`, …) | Aggregated MP4 shards (`file-000.mp4`, …) |
+| Existing episode metadata path `meta/episodes/*` | Updated to chunked Parquet containing per-episode lengths, tasks, and byte/frame offsets |
+
+</div>
+
+</details>
 
 ## Delete episodes
 
@@ -109,11 +164,15 @@ lerobot-edit-dataset \
 </TabItem>
 </Tabs>
 
+<div className="wiki-responsive-table" role="group" aria-label="Option, Purpose" tabIndex={0}>
+
 | Option | Purpose |
 | --- | --- |
 | `--repo_id` | ID of the input dataset, such as `lerobot/pusht`. |
 | `--new_repo_id` | ID of the new dataset when saving a copy. |
 | `--operation.episode_indices` | List of episode indices to delete. |
+
+</div>
 
 ## Split a dataset
 
@@ -159,10 +218,15 @@ lerobot-edit-dataset \
     --operation.repo_ids "['lerobot/pusht_train', 'lerobot/pusht_val']"
 ```
 
-| Option | Purpose |
-| --- | --- |
-| `--new_repo_id` | ID of the new merged dataset. |
-| `--operation.repo_ids` | IDs of the source datasets to merge. |
+<div className="wiki-responsive-table" role="group" aria-label="Option, Example value, Purpose" tabIndex={0}>
+
+| Option | Example value | Purpose |
+| --- | --- | --- |
+| `--new_repo_id` | `lerobot/pusht_merged` | ID of the new merged dataset. |
+| `--operation.type` | `merge` | Merge datasets. |
+| `--operation.repo_ids` | `"['lerobot/pusht_train', 'lerobot/pusht_val']"` | IDs of the source datasets to merge. |
+
+</div>
 
 ## Remove features
 
@@ -286,6 +350,8 @@ lerobot-edit-dataset \
     --operation.max_frames_per_batch 10000
 ```
 
+<div className="wiki-responsive-table" role="group" aria-label="Option, Purpose" tabIndex={0}>
+
 | Option | Purpose |
 | --- | --- |
 | `--new_root` | Custom local output directory. |
@@ -298,6 +364,8 @@ lerobot-edit-dataset \
 | `--operation.num_workers` | Number of parallel workers. Defaults to 4. |
 | `--operation.max_episodes_per_batch` | Maximum number of episodes per batch. |
 | `--operation.max_frames_per_batch` | Maximum number of frames per batch. |
+
+</div>
 
 ## Visualize a dataset online
 
@@ -335,12 +403,16 @@ lerobot-dataset-viz \
 </TabItem>
 </Tabs>
 
+<div className="wiki-responsive-table" role="group" aria-label="Option, Purpose" tabIndex={0}>
+
 | Option | Purpose |
 | --- | --- |
 | `--repo-id` | ID of the dataset to view. |
 | `--episode-index` | Episode index, starting at 0. |
 | `--root` | Local dataset directory. |
 | `--mode local` | Read from the local filesystem. |
+
+</div>
 
 ## FAQ
 

@@ -43,7 +43,7 @@ import TabItem from '@theme/TabItem';
 reBot Arm T701 是 Seeed Studio 推出的开源双臂机器人平台，面向物理 AI（Physical AI）、机器人学习和真实世界数据采集。T701 延续了 reBot Arm B601 的开源设计，让开发者能够在同一平台上采集和研究双臂协作任务。
 
 - **双臂结构**。两条 7 自由度机械臂安装在同一躯干上，关节由 CAN 总线电机驱动，每条手臂配有一个夹爪。
-- **视觉与边缘计算**。平台预留 RealSense D405 腕部和 D435 头部相机安装位，以及 NVIDIA Jetson Orin 计算模块安装位。**Basic 版不附带摄像头。**
+- **视觉与边缘计算**。平台预留 RealSense D405 腕部和 D435i 头部相机安装位，以及 NVIDIA Jetson Orin 计算模块安装位。**Basic 版不附带摄像头。**
 - **开源资料**。CAD 文件、物料清单（BOM）、装配指南和软件按项目路线图分阶段发布。
 
 ## 风险告知及免责声明
@@ -166,6 +166,76 @@ reBot Arm T701 是 Seeed Studio 推出的开源双臂机器人平台，面向物
   <span className="rebot-step-number" aria-hidden="true">3</span>
   <div className="rebot-step-content">
 
+### 安装相机支架（Basic）
+
+<section aria-labelledby="install-d405-wrist-camera-bracket">
+
+#### 安装 D405 腕部相机支架 {#install-d405-wrist-camera-bracket}
+
+| 物料 | 数量（双臂合计） | 备注 |
+| --- | ---: | --- |
+| [支架本体（STEP）](https://github.com/Seeed-Projects/reBot-Arm-T701/blob/main/hardware/reBot_T701/3D_Printed_Parts/Part_01_D405_Wrist_Camera_Bracket.step) | 2 件（每侧 1 件） | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/camera-bracket-reference.png" width={240} alt="D405 夹爪相机支架 CAD 示意图" /> |
+| [RealSense D405 深度相机](https://www.seeedstudio.com/RealSense-D405-3D-Camera-p-6758.html) | 2 台（每侧 1 台） | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/1/-/1-100000540-realsense-d405-3d-camera.jpg" width={240} alt="RealSense D405 深度相机" loading="lazy" /> |
+| M3 × 8 杯头螺丝 | 4 颗（每侧 2 颗） | 将打印支架固定到腕部结构件 |
+| M3 × 6 杯头螺丝 | 4 颗（每侧 2 颗） | 将 D405 相机固定到打印支架 |
+
+**支架安装步骤**
+
+下图以单侧为例，另一侧按相同步骤安装。
+
+<div className="rebot-power-gallery">
+  <figure className="rebot-power-gallery-item">
+    <figcaption>1. 松开单侧绿色外壳的螺丝。</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d405-01-loosen-wrist-cover-screws.jpg" alt="绿色腕部外壳两侧的螺丝位置" loading="lazy" />
+  </figure>
+  <figure className="rebot-power-gallery-item">
+    <figcaption>2. 拆下绿色腕部外壳。</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d405-02-remove-wrist-cover.jpg" alt="拆下两片绿色外壳后露出的腕部结构" loading="lazy" />
+  </figure>
+  <figure className="rebot-power-gallery-item">
+    <figcaption>3. 用两颗 M3 × 8 杯头螺丝将 3D 打印支架固定在腕部结构上。</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d405-03-secure-wrist-camera-bracket.jpg" alt="固定在腕部结构上的白色打印支架" loading="lazy" />
+  </figure>
+  <figure className="rebot-power-gallery-item">
+    <figcaption>4. 将绿色腕部外壳装回机械臂。</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d405-04-refit-wrist-cover.jpg" alt="将绿色外壳重新装回腕部结构" loading="lazy" />
+  </figure>
+  <figure className="rebot-power-gallery-item">
+    <figcaption>5. 拧紧绿色腕部外壳的螺丝。</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d405-05-tighten-wrist-cover-screws.jpg" alt="拧紧绿色外壳后，白色支架从外壳伸出" loading="lazy" />
+  </figure>
+</div>
+
+</section>
+
+<section aria-labelledby="install-d435i-head-camera-bracket">
+
+#### 安装 D435i 头部相机支架 {#install-d435i-head-camera-bracket}
+
+| 物料 | 数量 | 备注 |
+| --- | ---: | --- |
+| [支架本体（STEP）](https://github.com/Seeed-Projects/reBot-Arm-T701/blob/main/hardware/reBot_T701/3D_Printed_Parts/Part_01_D435i_Head_Camera_Bracket.step) | 1 件 | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d435-bracket-preview.png" width={240} alt="D435i 头部相机支架 CAD 示意图" /> |
+| [Intel RealSense D435i 深度相机](https://www.seeedstudio.com/Intel-RealSense-Depth-Camera-D435i-p-4423.html) | 1 台 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/i/n/intel_realsense_d435i_34_1_1.jpg" width={240} alt="Intel RealSense D435i 深度相机" loading="lazy" /> |
+| M3 × 10 沉头螺丝 | 4 颗 | 将打印支架固定到躯干立柱 |
+| M3 × 8 沉头螺丝 | 2 颗 | 将 D435i 相机固定到打印支架 |
+
+**支架安装位置**
+
+先将 D435i 相机固定到 3D 打印支架上，再将装有相机的支架固定到躯干立柱正面的图示位置。
+
+<div align="center">
+  <img width={420} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d435i-head-camera-bracket-location.jpg" alt="固定在躯干立柱正面的 D435i 头部相机支架" loading="lazy" />
+</div>
+
+</section>
+
+</div>
+</div>
+
+<div className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">4</span>
+  <div className="rebot-step-content">
+
 ### 安装肩部外壳
 
 1. 取出绿色肩部外壳件，把上下两片合拢装到肩部。
@@ -194,7 +264,7 @@ reBot Arm T701 是 Seeed Studio 推出的开源双臂机器人平台，面向物
 </div>
 
 <div className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">4</span>
+  <span className="rebot-step-number" aria-hidden="true">5</span>
   <div className="rebot-step-content">
 
 ### 安装躯干外壳

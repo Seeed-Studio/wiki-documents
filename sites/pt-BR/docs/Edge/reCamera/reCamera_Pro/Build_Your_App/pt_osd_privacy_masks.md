@@ -1,22 +1,22 @@
 ---
-description: Sobreponha nome do canal, data/hora e número de série no vídeo (OSD) e oculte áreas sensíveis com máscaras de privacidade na reCamera Pro.
-title: Sobreposições OSD e Máscaras de Privacidade
+description: Sobreponha o nome do canal, a data/hora e o número de série ao vídeo (OSD) e oculte áreas sensíveis com máscaras de privacidade na reCamera Pro.
+title: Sobreposições OSD e máscaras de privacidade
 keywords:
   - reCamera
   - reCamera Pro
   - OSD
-  - privacy mask
-  - image masking
+  - máscara de privacidade
+  - mascaramento de imagem
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_osd_masks
 sku: 10003420
 sidebar_position: 4
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_osd_masks/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Sobreposições OSD e Máscaras de Privacidade

@@ -1,11 +1,7 @@
 ---
-description: 本Wiki提供 LeRobot 数据集的工具使用，包括删除剧集，合并数据集等。
-title: SO-ARM 数据集工具
-keywords:
-  - LeRobot
-  - Hugging Face
-  - Arm
-  - Robotics
+description: "使用 LeRobot 工具管理 Seeed SO-101 的数据集，查找删除剧集、拆分、合并、转换和可视化的命令与示例。"
+title: "Seeed SO-101 LeRobot 数据集工具"
+keywords: ["Seeed SO-101","lerobot SO-101 dataset tools","LeRobot","Hugging Face","Arm","Robotics"]
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_dataset_tool
 sku: E24122002, 114993609, 114993608, 108090023, 108090003, 101090141, 101090142, 114090081,114090080,100049805,100038899,100028196
@@ -21,7 +17,7 @@ import '/src/css/rebot-wiki-style.css';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# SO-ARM 数据集工具
+# Seeed SO-101 LeRobot 数据集工具
 
 <div align="center">
   <img
@@ -52,6 +48,8 @@ import TabItem from '@theme/TabItem';
 
 命令示例以 [Seeed LeRobot 的数据集工具实现](https://github.com/Seeed-Projects/lerobot/blob/d490e472a5d1a207cfe0255caaaf74b6d66e4656/src/lerobot/scripts/lerobot_edit_dataset.py)为准；不同版本的参数可能不同。
 
+<div className="wiki-responsive-table" role="group" aria-label="任务、用途" tabIndex={0}>
+
 | 任务 | 用途 |
 | --- | --- |
 | [删除剧集](#删除剧集) | 移除指定编号的剧集。 |
@@ -62,11 +60,68 @@ import TabItem from '@theme/TabItem';
 | [数据集在线可视化](#数据集在线可视化) | 在浏览器中查看已上传的数据集。 |
 | [数据集本地可视化](#数据集本地可视化) | 用命令行工具查看 Hub 或本地数据集。 |
 
-### 相关机械臂
+</div>
 
-| Viola 跟随臂 | Violin 领导臂 | Cello 跟随臂 |
-| --- | --- | --- |
-| <img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/viola.jpg" width={160} alt="Viola 跟随臂" /> | <img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/violin.jpg" width={160} alt="Violin 领导臂" /> | <img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/cello.png" width={160} alt="Cello 跟随臂" /> |
+## Seeed SO-101 数据集工具：v2.1 迁移到 v3.0
+
+LeRobot 提供 `convert_dataset_v21_to_v30` 转换脚本，用于把已有的 v2.1 数据集迁移到 v3.0 格式。该脚本会把逐剧集的 Parquet 与 MP4 文件聚合为更大的分片，并写入剧集偏移与元数据。
+
+<div className="rebot-step-flow">
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+  <div className="rebot-step-content">
+    <h4>确认数据集与仓库 ID</h4>
+    <p className="rebot-step-label">第 1 步</p>
+
+确认待迁移数据集在 Hugging Face Hub 上的仓库 ID，格式为 `<HF_USER/DATASET_ID>`，并确认该数据集为 v2.1 格式。
+
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+  <div className="rebot-step-content">
+    <h4>运行迁移命令</h4>
+    <p className="rebot-step-label">第 2 步</p>
+
+在已安装 LeRobot 的环境中执行以下命令，将 Hub 上的 v2.1 数据集转换为 v3.0：
+
+```bash
+python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id=<HF_USER/DATASET_ID>
+```
+
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+  <div className="rebot-step-content">
+    <h4>检查迁移产物</h4>
+    <p className="rebot-step-label">第 3 步</p>
+
+转换完成后，检查数据集目录中是否出现 `file-000.parquet`、`file-000.mp4` 等聚合分片，并确认 `meta/episodes/*` 已更新为包含每剧集长度、任务以及字节/帧偏移的分块 Parquet。
+
+</div>
+</section>
+
+</div>
+
+<details className="rebot-demo-details">
+
+<summary>查看文件与元数据结构</summary>
+
+<div className="wiki-responsive-table" role="group" aria-label="迁移前（v2.1）、迁移后（v3.0）" tabIndex={0}>
+
+| 迁移前（v2.1） | 迁移后（v3.0） |
+| --- | --- |
+| 逐剧集 Parquet 文件（`episode_000000.parquet`、`episode_000001.parquet` …） | 聚合后的 Parquet 分片（`file-000.parquet` …） |
+| 逐剧集 MP4 文件（`episode_000000.mp4`、`episode_000001.mp4` …） | 聚合后的 MP4 分片（`file-000.mp4` …） |
+| 原有剧集元数据路径 `meta/episodes/*` | 更新为分块 Parquet，包含每剧集长度、任务以及字节/帧偏移 |
+
+</div>
+
+</details>
 
 ## 删除剧集
 
@@ -107,11 +162,15 @@ lerobot-edit-dataset \
 </TabItem>
 </Tabs>
 
+<div className="wiki-responsive-table" role="group" aria-label="参数、用途" tabIndex={0}>
+
 | 参数 | 用途 |
 | --- | --- |
 | `--repo_id` | 输入数据集的 ID，例如 `lerobot/pusht`。 |
 | `--new_repo_id` | 另存时使用的新数据集 ID。 |
 | `--operation.episode_indices` | 要删除的剧集编号列表。 |
+
+</div>
 
 ## 拆分数据集
 
@@ -157,10 +216,15 @@ lerobot-edit-dataset \
     --operation.repo_ids "['lerobot/pusht_train', 'lerobot/pusht_val']"
 ```
 
-| 参数 | 用途 |
-| --- | --- |
-| `--new_repo_id` | 合并后的新数据集 ID。 |
-| `--operation.repo_ids` | 要合并的源数据集 ID 列表。 |
+<div className="wiki-responsive-table" role="group" aria-label="参数、示例值、用途" tabIndex={0}>
+
+| 参数 | 示例值 | 用途 |
+| --- | --- | --- |
+| `--new_repo_id` | `lerobot/pusht_merged` | 合并后的新数据集 ID。 |
+| `--operation.type` | `merge` | 合并数据集。 |
+| `--operation.repo_ids` | `"['lerobot/pusht_train', 'lerobot/pusht_val']"` | 要合并的源数据集 ID 列表。 |
+
+</div>
 
 ## 移除特征
 
@@ -284,6 +348,8 @@ lerobot-edit-dataset \
     --operation.max_frames_per_batch 10000
 ```
 
+<div className="wiki-responsive-table" role="group" aria-label="参数、用途" tabIndex={0}>
+
 | 参数 | 用途 |
 | --- | --- |
 | `--new_root` | 自定义本地输出目录。 |
@@ -296,6 +362,8 @@ lerobot-edit-dataset \
 | `--operation.num_workers` | 并行工作进程数，默认为 4。 |
 | `--operation.max_episodes_per_batch` | 每批最多处理的剧集数。 |
 | `--operation.max_frames_per_batch` | 每批最多处理的帧数。 |
+
+</div>
 
 ## 数据集在线可视化
 
@@ -333,12 +401,16 @@ lerobot-dataset-viz \
 </TabItem>
 </Tabs>
 
+<div className="wiki-responsive-table" role="group" aria-label="参数、用途" tabIndex={0}>
+
 | 参数 | 用途 |
 | --- | --- |
 | `--repo-id` | 要查看的数据集 ID。 |
 | `--episode-index` | 要查看的剧集编号，从 0 开始。 |
 | `--root` | 本地数据集目录。 |
 | `--mode local` | 从本地文件系统读取数据集。 |
+
+</div>
 
 ## FAQ
 

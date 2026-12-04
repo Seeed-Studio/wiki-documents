@@ -1,22 +1,22 @@
 ---
-description: Configura cómo se comporta reCamera Pro en tu red durante el funcionamiento diario - hora del sistema, acceso SSH/HTTP, velocidad en baudios del puerto serie y la contraseña de administrador.
+description: "Configura el comportamiento de reCamera Pro en tu red durante el funcionamiento diario: hora del sistema, acceso SSH/HTTP, velocidad en baudios del puerto serie y contraseña de administrador."
 title: Red, hora y control de acceso
 keywords:
   - reCamera
   - reCamera Pro
-  - network settings
+  - configuración de red
   - SSH
-  - time settings
+  - configuración de hora
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_device_info
 sku: 10003420
 sidebar_position: 2
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/es/recamera_pro_device_info/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Red, hora y control de acceso
