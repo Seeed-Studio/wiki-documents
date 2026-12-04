@@ -151,6 +151,13 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Wiki AI local proxy and gateway secrets
+tools/wiki-ai/proxy.config.local.json
+tools/wiki-ai/gateway.config.local.json
+tools/wiki-ai/state/
+tools/wiki-ai/*.mmdb
+tools/wiki-ai/geoip/
+
 yarn.lock
 
 ## vscode

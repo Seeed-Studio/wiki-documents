@@ -44,7 +44,7 @@ import TabItem from '@theme/TabItem';
 
 ## 概要
 
-`lerobot-edit-dataset` でデータセットを編集し、`lerobot-dataset-viz` でエピソードをローカルで表示します。
+`lerobot-edit-dataset` を使用してデータセットを編集し、`lerobot-dataset-viz` を使用してエピソードをローカルで表示します。
 
 まずデータセットを記録するには、[SO-ARM100 と SO-ARM101 の入門ガイド](/ja/lerobot_so100m_new/)を参照してください。
 
@@ -54,13 +54,13 @@ import TabItem from '@theme/TabItem';
 
 | タスク | 目的 |
 | --- | --- |
-| [エピソードを削除](#エピソードを削除) | インデックスを指定してエピソードを削除します。 |
-| [データセットを分割](#データセットを分割) | 割合またはエピソードのインデックスでデータを分割します。 |
-| [データセットを結合](#データセットを結合) | 複数のデータセットを新しいデータセットに結合します。 |
-| [特徴量を削除](#特徴量を削除) | カメラの画像など、選択した特徴量を削除します。 |
-| [動画に変換](#動画に変換) | 画像フレームを動画にエンコードし、必要に応じて結果を Hugging Face Hub にアップロードします。 |
+| [エピソードの削除](#エピソードの削除) | インデックスを指定してエピソードを削除します。 |
+| [データセットの分割](#データセットの分割) | 割合またはエピソードのインデックスでデータを分割します。 |
+| [データセットの結合](#データセットの結合) | 複数のデータセットを新しいデータセットに結合します。 |
+| [特徴量の削除](#特徴量の削除) | カメラの画像など、選択した特徴量を削除します。 |
+| [動画への変換](#動画への変換) | 画像フレームを動画としてエンコードし、必要に応じて結果を Hugging Face Hub にアップロードします。 |
 | [データセットをオンラインで可視化](#データセットをオンラインで可視化) | アップロードしたデータセットをブラウザで表示します。 |
-| [データセットをローカルで可視化](#データセットをローカルで可視化) | Hub またはローカルのデータセットをコマンドラインビューアで表示します。 |
+| [データセットをローカルで可視化](#データセットをローカルで可視化) | コマンドラインビューアーを使用して、Hub またはローカルのデータセットを表示します。 |
 
 </div>
 
@@ -73,7 +73,7 @@ LeRobot は、既存の v2.1 データセットを v3.0 形式に移行するた
 <section className="rebot-step-item">
   <span className="rebot-step-number" aria-hidden="true">1</span>
   <div className="rebot-step-content">
-    <h4>データセットとリポジトリ ID を確認する</h4>
+    <h4>データセットとリポジトリ ID を特定する</h4>
     <p className="rebot-step-label">ステップ 1</p>
 
 Hugging Face Hub 上のデータセットのリポジトリ ID を `<HF_USER/DATASET_ID>` の形式で確認し、データセットが v2.1 形式であることを確認します。
@@ -90,7 +90,7 @@ Hugging Face Hub 上のデータセットのリポジトリ ID を `<HF_USER/DAT
 LeRobot がインストールされた環境で次のコマンドを実行し、Hub 上の v2.1 データセットを v3.0 に変換します。
 
 ```bash
-python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id=<HF_USER/DATASET_ID>
+python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id="HF_USER/DATASET_ID"
 ```
 
 </div>
@@ -102,7 +102,7 @@ python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id=<HF_USER/DATASET_
     <h4>移行後のファイルを確認する</h4>
     <p className="rebot-step-label">ステップ 3</p>
 
-変換後、`file-000.parquet` や `file-000.mp4` などの集約されたシャードがデータセットディレクトリに存在することを確認します。また、`meta/episodes/*` がエピソードごとの長さ、タスク、バイト／フレームオフセットを含むチャンク化された Parquet に更新されていることを確認します。
+変換後、`file-000.parquet` や `file-000.mp4` などの集約されたシャードがデータセットディレクトリに表示されることを確認します。また、`meta/episodes/*` が、エピソードごとの長さ、タスク、バイト／フレームオフセットを含むチャンク化された Parquet に更新されていることを確認します。
 
 </div>
 </section>
@@ -125,9 +125,9 @@ python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id=<HF_USER/DATASET_
 
 </details>
 
-## エピソードを削除
+## エピソードの削除
 
-ここでのエピソードとは、ロボットの動作を最初から最後まで記録したものです。
+ここでいうエピソードとは、ロボットの動作を一通り記録したものです。
 
 <span id="command-1-delete-specific-episodes-in-a-dataset" aria-hidden="true" />
 <span id="command-2-delete-episodes-and-save-as-a-new-dataset-preserve-the-original" aria-hidden="true" />
@@ -150,7 +150,7 @@ lerobot-edit-dataset \
 <TabItem value="in-place" label="元のデータセットを変更">
 
 :::caution
-このコマンドは元のデータセットを変更します。事前にデータセット ID とエピソードのインデックスを確認してください。元のデータを保持するには、**新しいデータセットとして保存**を選択してください。
+このコマンドは元のデータセットを変更します。まずデータセット ID とエピソードのインデックスを確認してください。元のデータを保持するには、**新しいデータセットとして保存**を選択してください。
 :::
 
 ```bash
@@ -174,7 +174,7 @@ lerobot-edit-dataset \
 
 </div>
 
-## データセットを分割
+## データセットの分割
 
 <span id="command-1-split-by-fractions" aria-hidden="true" />
 <span id="command-2-split-by-explicit-episode-indices" aria-hidden="true" />
@@ -182,7 +182,7 @@ lerobot-edit-dataset \
 <Tabs defaultValue="fractions">
 <TabItem value="fractions" label="割合で分割">
 
-この例では、エピソードの約 80%、10%、10% をそれぞれ訓練セット、テストセット、検証セットに割り当てます。
+この例では、エピソードの約 80%、10%、10% をそれぞれ学習用、テスト用、検証用のセットに割り当てます。
 
 ```bash
 # Split by fractions (e.g. 80% train, 10% test, 10% val)
@@ -207,9 +207,9 @@ lerobot-edit-dataset \
 </TabItem>
 </Tabs>
 
-分割された各データセットの名前は、`lerobot/pusht_train` のように入力 ID に追加されます。これらの例では結果をローカルに保存します。アップロードするには `--push_to_hub true` が必要です。
+分割された各データセットの名前は、入力 ID の末尾に追加されます。例えば `lerobot/pusht_train` となります。これらの例では結果をローカルに保存します。アップロードするには `--push_to_hub true` が必要です。
 
-## データセットを結合
+## データセットの結合
 
 ```bash
 lerobot-edit-dataset \
@@ -228,7 +228,7 @@ lerobot-edit-dataset \
 
 </div>
 
-## 特徴量を削除
+## 特徴量の削除
 
 手首のカメラの映像だけが必要な場合は、上方カメラの特徴量を削除できます。この例では、データセットから `observation.images.top` を削除します。
 
@@ -239,9 +239,9 @@ lerobot-edit-dataset \
     --operation.feature_names "['observation.images.top']"
 ```
 
-## 動画に変換
+## 動画への変換
 
-画像フレームを動画にエンコードし、新しいデータセットに保存します。これにより、ストレージ使用量を削減し、読み取り性能を向上できます。
+画像フレームを動画にエンコードし、新しいデータセットに保存します。これにより、ストレージの使用量を削減し、読み取り性能を向上させることができます。
 
 <div className="rebot-step-flow">
 
@@ -252,7 +252,7 @@ lerobot-edit-dataset \
 <p className="rebot-step-label">ステップ 1</p>
 
 <Tabs defaultValue="local-folder">
-<TabItem value="local-folder" label="ローカルフォルダに保存">
+<TabItem value="local-folder" label="ローカルフォルダーに保存">
 
 `--new_root` で出力ディレクトリを設定します。結果はローカルに保存されます。
 
@@ -303,7 +303,7 @@ lerobot-edit-dataset \
 <h4>結果を確認する</h4>
 <p className="rebot-step-label">ステップ 2</p>
 
-出力先の `videos/` ディレクトリでカメラの MP4 ファイルを確認し、エピソード、統計情報、タスク定義が引き続き存在することを確認します。`.parquet` ファイルにはメタデータが格納され、画像フレームは動画に保存されます。
+出力先の `videos/` ディレクトリでカメラの MP4 ファイルを確認し、エピソード、統計情報、タスク定義が引き続き存在することを確認します。`.parquet` ファイルにはメタデータが格納され、画像フレームは動画に格納されます。
 
 </div>
 </section>
@@ -312,7 +312,7 @@ lerobot-edit-dataset \
 
 ### 組み合わせて使用できる変換オプション
 
-必要に応じて、以下のオプションを出力設定と組み合わせて使用します。
+必要に応じて、出力設定とともに以下のオプションを使用します。
 
 #### エンコードをカスタマイズする
 
@@ -369,7 +369,7 @@ lerobot-edit-dataset \
 
 ## データセットをオンラインで可視化する
 
-アップロードしたデータセットを [Hugging Face データセットビジュアライザー](https://huggingface.co/spaces/lerobot/visualize_dataset)で開きます。
+[Hugging Face データセット可視化ツール](https://huggingface.co/spaces/lerobot/visualize_dataset)でアップロード済みのデータセットを開きます。
 
 ## データセットをローカルで可視化する
 

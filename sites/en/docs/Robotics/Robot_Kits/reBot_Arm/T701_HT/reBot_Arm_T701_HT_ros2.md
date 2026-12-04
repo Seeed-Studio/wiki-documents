@@ -15,7 +15,7 @@ image: https://raw.githubusercontent.com/Welt-liu/T701_ROS2_SDK/main/assets/docs
 translation:
   skip: [zh-CN]
 last_update:
-  date: 11/24/2026
+  date: 12/03/2026
   author: liujunjie
 ---
 
@@ -128,6 +128,8 @@ No robot connection is required. Simulation updates joint states from commands f
 
 Keep this terminal running. Set the RViz2 Fixed Frame to `base_link`; the model should update during the examples. To use one arm, close the current driver and replace `arms:=dual` with `arms:=left` or `arms:=right`.
 
+Dual-arm simulation uses `T701-HT-gripper.urdf` by default to display finger motion. Single-arm simulation defaults to the original model; add `gripper_model:=true` to enable movable fingers, for example `./start.sh sim arms:=left gripper_model:=true`. Use `gripper_model:=false` to select the original model.
+
 ### Terminal B: read state
 
 ```bash
@@ -148,7 +150,7 @@ Read joint position, velocity, torque, and the left tool pose once:
 | Joint motion | J1 of each selected arm moves back and forth from its current position | `0.10 rad` amplitude over `5 s` |
 | Multipoint trajectory | Execute four small trajectory segments from the current position | `8 s` motion time |
 | QP inverse kinematics | Generate a nearby tool target from the current pose, solve it, and check measured arrival | The example uses the left arm; use `--side right` with the right arm or both arms selected by the driver |
-| Gripper control (currently no visible effect) | Only set an internal simulated target. The current model does not show finger motion, so opening width or grasping cannot be verified | Left target `0.4 rad`, observed for `5 s` by default; use `--side right` for the right gripper |
+| Gripper control | Set a gripper motor target; the movable-finger model displays opening and closing in RViz2 | Left target `0.4 rad`, observed for `5 s` by default; use `--side right` for the right gripper |
 
 Each command block below runs one example.
 
@@ -173,11 +175,11 @@ Each command block below runs one example.
 ./start.sh sim demo --mode ik --side left
 ```
 
-**Gripper control (currently no visible effect)**
+**Gripper control**
 
-:::info[Current simulation limitation]
+:::info[Finger visualization and simulation scope]
 
-The gripper is displayed as one rigid end-effector model without separate finger joints. This example only sets an internal simulated target; RViz2 shows no opening or closing motion. The arm joint states printed in the terminal also omit the gripper position, so they cannot verify opening width, target arrival, or grasping. This limitation applies to the current `sim` example.
+Dual-arm simulation displays finger motion in RViz2 by default. Finger joint positions are also available on `/joint_states`. The display linearly maps gripper motor angles of `0–2.2 rad` to `0–50 mm` travel per finger; use `--gripper 2.2` to demonstrate full opening. The four movable fingers are for display only and are excluded from collision checks. Simulation does not model contact or grasping, so it cannot verify real grasping performance.
 
 :::
 
@@ -186,7 +188,7 @@ The gripper is displayed as one rigid end-effector model without separate finger
 ./start.sh sim demo --mode gripper --side left --gripper 0.4
 ```
 
-These motion examples return home and apply damping brake on completion, so enable control before each new example. Joint and trajectory `--duration` values exclude the final homing time. RViz2 does not animate individual gripper fingers opening and closing.
+The gripper example observes state for 5 seconds by default before requesting home; use `--duration` to change the observation time. These motion examples return the seven joints and gripper of each arm selected by the driver to zero, then apply damping brake. Enable control before each new example. Joint and trajectory `--duration` values exclude the final homing time.
 
 ### Terminal B: home and stop
 
@@ -261,6 +263,8 @@ Use the left arm for the first run:
 ```
 
 Use `arms:=right` for the right arm or `arms:=dual` for both. Close the current driver before changing the arm selection. Startup reads feedback with motion disabled by default; keep terminal A running.
+
+Hardware uses `T701-HT-gripper.urdf` by default. RViz2 estimates finger travel from gripper motor feedback using an uncalibrated display mapping; it is not a measurement of the physical opening width. Add `gripper_model:=false` to the launch command to select the original model.
 
 ### Terminal B: check feedback
 
@@ -435,6 +439,8 @@ Pose targets are expressed in `base_link`, with normalized quaternions in x, y, 
 | Parameter | Default | Description |
 | --- | --- | --- |
 | `arms` | `dual` | `left`, `right`, or `dual` |
+| `gripper_model` | `auto` | Use movable fingers by default on hardware and in dual-arm simulation; `true` explicitly enables them, and `false` selects the original model |
+| `gravity_model` | `auto` | Hardware gravity feedforward follows the control model by default; explicitly select `standard` or `gripper` to override |
 | `rviz` | `true` | Start RViz2 |
 | `state_rate` | `50.0` | Control and state publication rate, from 5 to 100 Hz |
 | `enable_on_start` | `false` | Enable motion at hardware startup; simulation enables automatically |
@@ -457,9 +463,11 @@ For multiple robots, set matching environment variable values in the relevant te
 | Explicit stop or disable | Request damping brake immediately | Do not follow the homing path |
 | Trajectory cancellation | End the original trajectory and request homing | Confirm homing completion from actual state |
 
-A service response of `success: true` means the request was accepted; confirm actual homing completion from joint state and diagnostic `mode=braked`.
+A home service response of `success: true` means the request was accepted. Confirm completion from `home_phase=complete` for the corresponding task in `/diagnostics`, or use `demo --mode home` to wait for the result. `mode=braked` alone does not confirm successful homing, since an explicit stop also enters that state.
 
-Default geometry checks cover self-collision of selected arms, collisions with the body, and inter-arm collisions in dual-arm mode. Single-arm mode does not check the other arm. Fingers, cables, and external obstacles are absent from the model, and discrete mesh checks do not represent a measured stopping distance. Invalid feedback or a rejected homing path reports an error and attempts brake rather than reporting successful homing.
+Before sending damping brake, the driver confirms that every arm joint has a position error of at most `0.040 rad` and an absolute velocity of at most `0.080 rad/s`, and that the grippers have arrived. A successful brake command send completes homing and disables motion; a failed send reports homing failure. Per-joint targets, measured angles, errors, and velocities are available in `/diagnostics`. Joints may still move under gravity in damping mode.
+
+Default geometry checks cover self-collision of selected arms, collisions with the body, and inter-arm collisions in dual-arm mode. With the gripper model, checks cover the body, arms, and wrist housings, excluding the four movable fingers. Single-arm mode does not check the other arm. Cables and external obstacles are also outside the checks, and discrete mesh checks do not represent a measured stopping distance. Invalid feedback, a rejected homing path, or failure to reach zero reports an error and attempts brake rather than reporting successful homing.
 
 </section>
 
