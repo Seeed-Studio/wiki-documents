@@ -32,7 +32,7 @@ export default function ChatPanel({
       aria-label="Seeed Wiki AI">
       <header className={styles.header}>
         <div className={styles.heading}>
-          <h2 className={styles.title}>Seeed Wiki AI</h2>
+          <h2 className={styles.title}>Seeed Wiki AI (Beta)</h2>
         </div>
         <div className={styles.headerActions}>
           <TestControls mode={mode} onMode={onMode} />
