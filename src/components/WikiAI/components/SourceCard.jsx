@@ -1,6 +1,7 @@
 import React from 'react';
-import {safeLinkProps} from '../api/linkify.mjs';
-import {sourceCardLabel} from '../api/sourceLabel.mjs';
+import {isEvidenceId, safeLinkProps} from '../api/linkify.mjs';
+import {compactSourceUrl, sourceCardLabel} from '../api/sourceLabel.mjs';
+import {useWikiT} from '../uiContext.jsx';
 import styles from '../styles.module.css';
 
 function DocumentIcon() {
@@ -17,14 +18,36 @@ function DocumentIcon() {
   );
 }
 
-export default function SourceCard({title, url}) {
-  const label = sourceCardLabel(title, url);
+export default function SourceCard({id, title, url, kind}) {
+  const t = useWikiT();
+  const evidence = isEvidenceId(id) ? id : '';
+  if (kind === 'knowledge-base') {
+    if (!evidence) {
+      return null;
+    }
+    const name = t('sources.knowledgeBase');
+    const note = t('sources.noPublicLink');
+    return (
+      <div className={`${styles.sourceCard} ${styles.sourceCardStatic}`}>
+        <DocumentIcon />
+        <span className={styles.sourceBody}>
+          <span className={styles.sourceLine}>
+            <span className={styles.sourceId}>{evidence}</span>
+            <span className={styles.sourceText}>{name}</span>
+          </span>
+          <span className={styles.sourceNote}>{note}</span>
+        </span>
+      </div>
+    );
+  }
+  const label = evidence ? compactSourceUrl(url) : sourceCardLabel(title, url);
   const link = safeLinkProps(url);
   const tip = link ? link.href : typeof url === 'string' ? url : label;
   if (!link) {
     return (
-      <div className={styles.sourceCard} title={tip}>
+      <div className={`${styles.sourceCard} ${styles.sourceCardStatic}`} title={tip}>
         <DocumentIcon />
+        {evidence ? <span className={styles.sourceId}>{evidence}</span> : null}
         <span className={styles.sourceText}>{label}</span>
       </div>
     );
@@ -32,6 +55,7 @@ export default function SourceCard({title, url}) {
   return (
     <a className={styles.sourceCard} href={link.href} target={link.target} rel={link.rel} title={link.href}>
       <DocumentIcon />
+      {evidence ? <span className={styles.sourceId}>{evidence}</span> : null}
       <span className={styles.sourceText}>{label}</span>
     </a>
   );

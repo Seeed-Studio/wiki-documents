@@ -66,6 +66,12 @@ export function trustedImageUrl(value) {
   return url.href;
 }
 
+export const EVIDENCE_ID_PATTERN = /^E\d{1,6}$/;
+
+export function isEvidenceId(value) {
+  return typeof value === 'string' && EVIDENCE_ID_PATTERN.test(value);
+}
+
 export function evidenceMarker(label) {
   if (typeof label !== 'string') {
     return null;

@@ -4,6 +4,7 @@ import {isSafeHttpUrl} from '../api/linkify.mjs';
 import {normalizeQuota} from '../api/quota.mjs';
 import {interruptProgress, sanitizeProgressData} from '../api/progress.mjs';
 import {sanitizeAgentSession, sanitizeTurn} from '../api/sessionState.mjs';
+import {safeSources} from '../api/snapshot.mjs';
 
 export const STORAGE_KEY = 'seeed-wiki-ai:conversation:v1';
 export const SCHEMA_VERSION = 1;
@@ -600,6 +601,18 @@ function sanitizePart(part) {
       ...(typeof part.title === 'string' && part.title.trim() ? {title: part.title.trim().slice(0, 300)} : {}),
     };
   }
+  if (part.type === 'data' && part.name === 'wiki-agent-sources') {
+    const sources = safeSources(part.data && part.data.sources).map(storedAgentSource);
+    if (sources.length === 0) {
+      return null;
+    }
+    return {
+      type: 'data',
+      id: 'wiki-agent-sources',
+      name: 'wiki-agent-sources',
+      data: {sources},
+    };
+  }
   if (part.type === 'data' && part.name === 'wiki-agent-turn') {
     const turn = sanitizeTurn(part.data);
     if (!turn) {
@@ -621,6 +634,20 @@ function sanitizePart(part) {
     };
   }
   return null;
+}
+
+function storedAgentSource(source) {
+  if (source.kind === 'knowledge-base') {
+    return {id: source.id, kind: 'knowledge-base', url: null};
+  }
+  const stored = {url: source.url};
+  if (source.id) {
+    stored.id = source.id;
+  }
+  if (typeof source.title === 'string' && source.title.trim() && source.title.trim() !== source.url) {
+    stored.title = source.title.trim().slice(0, 300);
+  }
+  return stored;
 }
 
 function sanitizeStatus(status) {

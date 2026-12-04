@@ -1,9 +1,9 @@
 import {toPublicErrorText} from './errors.mjs';
-import {isSafeHttpUrl} from './linkify.mjs';
 import {readTurn} from './sessionState.mjs';
+import {safeSources} from './snapshot.mjs';
 import {readConversation} from '../storage/conversation.mjs';
 
-export const WIKI_AI_VERSION = '0.4.5-wiki-ai-chat-poc';
+export const WIKI_AI_VERSION = '0.4.6-wiki-ai-chat-poc';
 
 const INCOMPLETE_REASONS = new Set(['cancelled', 'tool-calls', 'length', 'content-filter', 'other', 'error']);
 const API_MODES = new Set(['mock', 'real', 'agent']);
@@ -296,15 +296,31 @@ function recordedSources(content) {
   if (!Array.isArray(content)) {
     return [];
   }
-  const sources = [];
-  const seen = new Set();
+  const collected = [];
   for (const part of content) {
-    if (!part || part.type !== 'source' || part.sourceType !== 'url' || !isSafeHttpUrl(part.url) || seen.has(part.url)) {
+    if (!part || typeof part !== 'object') {
       continue;
     }
-    seen.add(part.url);
-    const title = typeof part.title === 'string' && part.title.trim() ? part.title.trim().slice(0, 300) : null;
-    sources.push({title, url: part.url});
+    if (part.type === 'source' && part.sourceType === 'url') {
+      collected.push({url: part.url, title: part.title});
+    }
+    if (part.type === 'data' && part.name === 'wiki-agent-sources' && part.data && Array.isArray(part.data.sources)) {
+      collected.push(...part.data.sources);
+    }
   }
-  return sources;
+  return safeSources(collected).map(exportedSource);
+}
+
+function exportedSource(source) {
+  if (source.kind === 'knowledge-base') {
+    return {id: source.id, kind: 'knowledge-base', url: null};
+  }
+  const title = typeof source.title === 'string' && source.title.trim() && source.title.trim() !== source.url
+    ? source.title.trim().slice(0, 300)
+    : null;
+  const next = {title, url: source.url};
+  if (source.id) {
+    next.id = source.id;
+  }
+  return next;
 }

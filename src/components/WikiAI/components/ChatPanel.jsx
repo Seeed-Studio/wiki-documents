@@ -3,6 +3,7 @@ import {storageStatusKey} from '../storage/conversation.mjs';
 import {useWikiT} from '../uiContext.jsx';
 import styles from '../styles.module.css';
 import ErrorBoundary from './ErrorBoundary';
+import NewChatDialog from './NewChatDialog';
 import TestControls from './TestControls';
 
 const AssistantPanel = React.lazy(() => import('../providers/AssistantUI'));
@@ -18,6 +19,10 @@ export default function ChatPanel({
   onClose,
   onToggleMaximize,
   onNewChat,
+  confirmOpen,
+  onConfirmNewChat,
+  onCancelNewChat,
+  returnFocusRef,
   onMode,
   onStorageStatus,
   onMessageCount,
@@ -30,7 +35,7 @@ export default function ChatPanel({
       {...(open ? {} : {inert: ''})}
       role="dialog"
       aria-label="Seeed Wiki AI">
-      <header className={styles.header}>
+      <header className={styles.header} {...(confirmOpen ? {inert: ''} : {})}>
         <div className={styles.heading}>
           <h2 className={styles.title}>Seeed Wiki AI (Beta)</h2>
         </div>
@@ -51,7 +56,7 @@ export default function ChatPanel({
           </button>
         </div>
       </header>
-      <div className={styles.body}>
+      <div className={styles.body} {...(confirmOpen ? {inert: ''} : {})}>
         <ErrorBoundary key={conversationId}>
             <Suspense fallback={<div className={styles.loading}>{t('footer.loading')}</div>}>
             <AssistantPanel
@@ -64,13 +69,20 @@ export default function ChatPanel({
           </Suspense>
         </ErrorBoundary>
       </div>
-      <footer className={styles.footer}>
+      <footer className={styles.footer} {...(confirmOpen ? {inert: ''} : {})}>
         {notice ? <p className={styles.footerWarn}>{notice}</p> : null}
         <p className={storageStatus === 'saved' || storageStatus === 'empty' ? styles.footerNote : styles.footerWarn}>
           {t(storageStatusKey(storageStatus))}
         </p>
         <p className={styles.footerNote}>{t('footer.disclaimer')}</p>
       </footer>
+      <NewChatDialog
+        open={Boolean(confirmOpen && open)}
+        creating={creating}
+        onCancel={onCancelNewChat}
+        onConfirm={onConfirmNewChat}
+        returnFocusRef={returnFocusRef}
+      />
     </section>
   );
 }

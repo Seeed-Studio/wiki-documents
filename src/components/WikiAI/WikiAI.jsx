@@ -58,7 +58,10 @@ export default function WikiAI() {
   const [messageCount, setMessageCount] = useState(boot.record.messages.length);
   const [notice, setNotice] = useState('');
   const [creating, setCreating] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const [integration, setIntegration] = useState(() => integrationFromRecord(boot.record));
+  const busyRef = useRef(false);
+  const openerRef = useRef(null);
 
   const hasMessages = () => Math.max(messageCount, conversationMessageCount()) > 0;
 
@@ -77,9 +80,10 @@ export default function WikiAI() {
   };
 
   const startAgentSession = async () => {
-    if (creating) {
+    if (busyRef.current) {
       return;
     }
+    busyRef.current = true;
     setCreating(true);
     setNotice('');
     try {
@@ -101,32 +105,57 @@ export default function WikiAI() {
     } catch {
       setNotice(t('session.createFailed'));
     } finally {
+      busyRef.current = false;
       setCreating(false);
     }
   };
 
-  const handleNewChat = () => {
-    if (creating) {
+  const replaceLocalChat = () => {
+    if (busyRef.current) {
       return;
     }
-    if (hasMessages() && !window.confirm(t('confirm.newChat'))) {
+    busyRef.current = true;
+    try {
+      applyReplacement(replaceConversation(mode));
+    } finally {
+      busyRef.current = false;
+    }
+  };
+
+  const performNewChat = () => {
+    if (busyRef.current) {
       return;
     }
+    setConfirmOpen(false);
     if (mode === 'agent') {
       startAgentSession();
       return;
     }
-    applyReplacement(replaceConversation(mode));
+    replaceLocalChat();
+  };
+
+  const handleNewChat = (event) => {
+    if (busyRef.current || confirmOpen) {
+      return;
+    }
+    if (hasMessages()) {
+      const target = event && event.currentTarget;
+      openerRef.current = typeof HTMLElement !== 'undefined' && target instanceof HTMLElement ? target : null;
+      setConfirmOpen(true);
+      return;
+    }
+    performNewChat();
   };
 
   const handleMode = (next) => {
-    if (next === mode || creating) {
+    if (next === mode || busyRef.current) {
       return;
     }
     const dirty = hasMessages();
     if (dirty && !window.confirm(t('confirm.switchMode'))) {
       return;
     }
+    setConfirmOpen(false);
     if (next === 'agent') {
       startAgentSession();
       return;
@@ -180,6 +209,10 @@ export default function WikiAI() {
           onClose={() => setOpen(false)}
           onToggleMaximize={() => setMaximized((current) => !current)}
           onNewChat={handleNewChat}
+          confirmOpen={confirmOpen}
+          onConfirmNewChat={performNewChat}
+          onCancelNewChat={() => setConfirmOpen(false)}
+          returnFocusRef={openerRef}
           onMode={handleMode}
           onStorageStatus={setStorageStatus}
           onMessageCount={handleMessageCount}

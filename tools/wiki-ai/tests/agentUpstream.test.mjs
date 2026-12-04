@@ -1641,7 +1641,7 @@ describe('real Wiki Agent upstream', {concurrency: false}, () => {
       });
       assert.equal(JSON.stringify(exported).includes('person@example.com'), false);
       assert.equal(JSON.stringify(exported).includes('Please help'), false);
-      assert.equal(exported.version, '0.4.5-wiki-ai-chat-poc');
+      assert.equal(exported.version, '0.4.6-wiki-ai-chat-poc');
       const restored = await request({
         port: started.port,
         method: 'GET',

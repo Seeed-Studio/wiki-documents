@@ -2,6 +2,7 @@ import {toPublicErrorText, WikiAIRequestError} from './errors.mjs';
 import {confirmedResultModel, isPublicId} from './ids.mjs';
 import {ACTIVITY_LIMIT, normalizeActivityMilestone} from './progress.mjs';
 import {normalizeQuota} from './quota.mjs';
+import {safeReplySources} from './snapshot.mjs';
 
 const DEFAULT_MAX_EVENT_BYTES = 256 * 1024;
 const DEFAULT_MAX_TOTAL_BYTES = 2 * 1024 * 1024;
@@ -77,7 +78,7 @@ function publicResult(payload) {
     reply: {
       text: reply.text,
       unsupported: sanitizeUnsupported(reply.unsupported),
-      sources: Array.isArray(reply.sources) ? reply.sources : [],
+      sources: safeReplySources(reply.sources),
     },
     actions: {
       feedbackAvailable: actions.feedbackAvailable === true,

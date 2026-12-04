@@ -3,6 +3,13 @@
 const crypto = require('crypto');
 
 const PUBLIC_ID = /^[A-Za-z0-9_-]{1,80}$/;
+const EVIDENCE_ID = /^E\d{1,6}$/;
+const KNOWLEDGE_BASE_SOURCES = new Set([
+  'Technical Support FAQ',
+  'Bill of materials',
+  'Jetson workbook',
+  'Bazaar catalog',
+]);
 const BUSY_MESSAGE =
   'The assistant is busy with another reply, or the service is at capacity. This is not a conversation limit.';
 const SESSION_MESSAGE = 'This chat is no longer available on the server. Start a new chat to continue.';
@@ -62,19 +69,72 @@ function isSafeHttpUrl(value) {
   }
 }
 
+function hasOwn(entry, key) {
+  return Object.prototype.hasOwnProperty.call(entry, key);
+}
+
+function checkedEvidenceId(entry) {
+  if (!hasOwn(entry, 'id') || entry.id == null || entry.id === '') {
+    return {ok: true, id: ''};
+  }
+  return typeof entry.id === 'string' && EVIDENCE_ID.test(entry.id) ? {ok: true, id: entry.id} : {ok: false, id: ''};
+}
+
 function publicSource(entry) {
   if (typeof entry === 'string') {
-    return isSafeHttpUrl(entry) ? entry : '';
+    return isSafeHttpUrl(entry) ? {url: entry} : null;
   }
   if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
-    return '';
+    return null;
   }
-  for (const value of Object.values(entry)) {
-    if (typeof value === 'string' && isSafeHttpUrl(value)) {
-      return value;
+  const id = checkedEvidenceId(entry);
+  if (!id.ok) {
+    return null;
+  }
+  if (hasOwn(entry, 'url')) {
+    if (entry.url === null) {
+      if (!id.id || !KNOWLEDGE_BASE_SOURCES.has(entry.source)) {
+        return null;
+      }
+      return {id: id.id, kind: 'knowledge-base', url: null};
     }
+    if (typeof entry.url === 'string' && isSafeHttpUrl(entry.url)) {
+      return id.id ? {id: id.id, url: entry.url} : {url: entry.url};
+    }
+    return null;
   }
-  return '';
+  if (hasOwn(entry, 'href') && typeof entry.href === 'string' && isSafeHttpUrl(entry.href)) {
+    return id.id ? {id: id.id, url: entry.href} : {url: entry.href};
+  }
+  return null;
+}
+
+function publicSources(list) {
+  if (!Array.isArray(list)) {
+    return [];
+  }
+  const found = [];
+  const seenIds = new Set();
+  const seenUrls = new Set();
+  for (const entry of list) {
+    const next = publicSource(entry);
+    if (!next) {
+      continue;
+    }
+    if (next.id) {
+      if (seenIds.has(next.id)) {
+        continue;
+      }
+      seenIds.add(next.id);
+    } else if (typeof next.url === 'string') {
+      if (seenUrls.has(next.url)) {
+        continue;
+      }
+      seenUrls.add(next.url);
+    }
+    found.push(next);
+  }
+  return found;
 }
 
 function publicText(value, max) {
@@ -181,7 +241,6 @@ function publicAgentEvent(event) {
   if (event.type !== 'result' || !event.result || !event.result.reply) {
     return null;
   }
-  const sources = Array.isArray(event.result.reply.sources) ? event.result.reply.sources : [];
   const result = {
     conversationId: event.result.conversationId,
     turnId: event.result.turnId,
@@ -189,12 +248,7 @@ function publicAgentEvent(event) {
     reply: {
       text: event.result.reply.text,
       unsupported: [],
-      sources: sources
-        .map((entry) => {
-          const url = publicSource(entry);
-          return url ? {url} : null;
-        })
-        .filter(Boolean),
+      sources: publicSources(event.result.reply.sources),
     },
     actions: {
       feedbackAvailable: event.result.actions?.feedbackAvailable === true,
@@ -275,7 +329,108 @@ function resultEvent(session, turnId, attemptId, text, activity, model) {
   return {type: 'result', result};
 }
 
+const WIKI_GUIDE_URL = 'https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/';
+const GROVE_KIT_URL = 'https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/';
+const BAZAAR_URL = 'https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html';
+
+function citedResult(session, turnId, attemptId, text, sources, model) {
+  const event = resultEvent(session, turnId, attemptId, text, activitySnapshot(ACTIVITY_MILESTONES), model);
+  event.result.reply.sources = sources;
+  return event;
+}
+
+function sourceScript(session, turnId, attemptId, text, sources, model) {
+  return [
+    ...ACTIVITY_MILESTONES.map(activityEvent),
+    {type: 'answer_delta', delta: text},
+    {type: 'trace', secret: session.token},
+    citedResult(session, turnId, attemptId, text, sources, model),
+  ];
+}
+
 function scriptFor(session, turnId, attemptId, message, model) {
+  if (message === 'simulate-sources-wiki') {
+    const text = `Use the XIAO getting started guide [E1](<${WIKI_GUIDE_URL}>) and the Grove Beginner Kit page [E2](<${GROVE_KIT_URL}>).`;
+    return sourceScript(session, turnId, attemptId, text, [
+      {
+        id: 'E1',
+        title: 'Getting Started with XIAO ESP32S3',
+        url: WIKI_GUIDE_URL,
+        needId: 'n1',
+        provenance: {route: 'legacy-wiki'},
+      },
+      {
+        id: 'E2',
+        title: 'Grove Beginner Kit for Arduino',
+        url: GROVE_KIT_URL,
+        needId: 'n2',
+        provenance: {route: 'legacy-wiki', path: '/internal/grove.md'},
+      },
+      {
+        id: 'E9',
+        title: 'hidden.pdf',
+        url: null,
+        source: 'Private notes',
+        provenance: {url: 'https://secret.internal/hidden.pdf'},
+      },
+    ], model);
+  }
+  if (message === 'simulate-sources-knowledge') {
+    const text = 'The support note is [E1]. The parts list is [E2].';
+    return sourceScript(session, turnId, attemptId, text, [
+      {
+        id: 'E1',
+        title: 'secret-faq.pdf',
+        url: null,
+        needId: 'n1',
+        source: 'Technical Support FAQ',
+        provenance: {path: '/srv/private/secret-faq.pdf', url: 'https://secret.internal/secret-faq.pdf'},
+      },
+      {
+        id: 'E2',
+        title: 'board-bom.xlsx',
+        url: null,
+        needId: 'n2',
+        source: 'Bill of materials',
+        provenance: {path: '/data/bom/board-bom.xlsx'},
+      },
+      {
+        id: 'E3',
+        title: 'https://wiki.seeedstudio.com/Should-Not-Appear/',
+        url: null,
+        source: 'Private notes',
+      },
+    ], model);
+  }
+  if (message === 'simulate-sources-mixed') {
+    const text = `See the XIAO guide [E1](<${WIKI_GUIDE_URL}>). The support note is [E2]. The product page is [E3](<${BAZAAR_URL}>).`;
+    return sourceScript(session, turnId, attemptId, text, [
+      {
+        id: 'E1',
+        title: 'Getting Started with XIAO ESP32S3',
+        url: WIKI_GUIDE_URL,
+        needId: 'n1',
+        provenance: {route: 'legacy-wiki'},
+      },
+      {
+        id: 'E2',
+        title: 'https://secret.internal/faq.pdf',
+        url: null,
+        needId: 'n2',
+        source: 'Technical Support FAQ',
+        provenance: {path: '/srv/private/faq.pdf'},
+      },
+      {
+        id: 'E3',
+        title: 'bazaar-internal.csv',
+        url: BAZAAR_URL,
+        source: 'Bazaar catalog',
+        needId: 'n3',
+      },
+      {id: 'E2', url: 'https://wiki.seeedstudio.com/Duplicate-E2/', source: 'Bill of materials'},
+      {id: 'E8', url: null, source: 'Not a knowledge base', title: 'dropped.pdf'},
+    ], model);
+  }
   if (message === 'simulate-reset' || message === 'simulate-activity-reset') {
     const milestones = [ACTIVITY_MILESTONES[0], ACTIVITY_MILESTONES[1]];
     return [

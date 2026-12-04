@@ -34,7 +34,12 @@ const {captureViewPosition, ImagePreview, MarkdownImage, markdownImageModel, res
   '../../../src/components/WikiAI/providers/AssistantUI/imageView.jsx'
 );
 const {ChatLink} = await import('../../../src/components/WikiAI/providers/AssistantUI/linkView.jsx');
+const {knowledgeBaseIds, knowledgeCitePlugin} = await import(
+  '../../../src/components/WikiAI/providers/AssistantUI/knowledgeCite.mjs'
+);
 const {readDocumentTheme} = await import('../../../src/components/WikiAI/themeMode.jsx');
+const SourceCard = (await import('../../../src/components/WikiAI/components/SourceCard.jsx')).default;
+const NewChatDialog = (await import('../../../src/components/WikiAI/components/NewChatDialog.jsx')).default;
 
 const E2 = 'https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/';
 const PINOUT = 'https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png';
@@ -69,11 +74,15 @@ function MarkdownCode({className, children}) {
   });
 }
 
-function renderAnswer(source) {
+function renderAnswer(source, knowledgeIds) {
+  const remarkPlugins = [remarkGfm];
+  if (knowledgeIds) {
+    remarkPlugins.push(knowledgeCitePlugin(knowledgeIds, 'evidencePlain'));
+  }
   return renderToStaticMarkup(
     React.createElement(ReactMarkdown, {
       children: sanitizeChatMarkdown(source),
-      remarkPlugins: [remarkGfm],
+      remarkPlugins,
       urlTransform: markdownUrl,
       components: {
         a: ChatLink,
@@ -258,6 +267,52 @@ describe('citation marks and source cards', () => {
     assert.match(html, /title="E2 /);
     assert.equal(evidenceMarker('E2').number, '2');
     assert.equal(evidenceMarker('Guide'), null);
+    const plain = renderAnswer('See [E2] and [E1](<https://wiki.seeedstudio.com/Example-Guide/>).');
+    assert.match(plain, /\[E2\]/);
+    assert.equal((plain.match(/<a\b/g) || []).length, 1);
+    assert.match(plain, /href="https:\/\/wiki\.seeedstudio\.com\/Example-Guide\/"/);
+    const cited = renderAnswer(
+      'See [E2] and [E1](<https://wiki.seeedstudio.com/Example-Guide/>). Code: `const mark = "[E2]"`.\n\n```md\n[E2]\n```\n\nOrdinary E2 and [E9] stay.',
+      ['E1', 'E2'],
+    );
+    assert.match(cited, /<span class="evidencePlain">2<\/span>/);
+    assert.equal(cited.includes('href="E2"'), false);
+    assert.match(cited, /<a href="https:\/\/wiki\.seeedstudio\.com\/Example-Guide\/"[^>]*>1<\/a>/);
+    assert.match(cited, /<code>const mark = &quot;\[E2\]&quot;<\/code>/);
+    assert.match(cited, /<span class="token plain">\[E2\]<\/span>/);
+    assert.match(cited, /Ordinary E2/);
+    assert.match(cited, /\[E9\]/);
+    assert.equal((cited.match(/class="evidencePlain"/g) || []).length, 1);
+    const untouched = renderAnswer('Bare [E1] and [E2] stay.', ['E3']);
+    assert.match(untouched, /\[E1\]/);
+    assert.match(untouched, /\[E2\]/);
+    assert.equal(untouched.includes('evidencePlain'), false);
+    const css = readFileSync(new URL('../../../src/components/WikiAI/styles.module.css', import.meta.url), 'utf8');
+    assert.match(css, /\.evidencePlain\s*\{[^}]*cursor:\s*default/);
+    const markdownSource = readFileSync(
+      new URL('../../../src/components/WikiAI/providers/AssistantUI/markdown.jsx', import.meta.url),
+      'utf8',
+    );
+    assert.match(markdownSource, /knowledgeBaseIds/);
+    assert.deepEqual(
+      knowledgeBaseIds([
+        {type: 'text', text: 'The support note is [E1]. The parts list is [E2].'},
+        {
+          type: 'data',
+          name: 'wiki-agent-sources',
+          data: {
+            sources: [
+              {id: 'E1', kind: 'knowledge-base', url: null},
+              {id: 'E2', kind: 'knowledge-base', url: null, title: 'secret.pdf'},
+              {id: 'E3', url: 'https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/'},
+              {id: 'E4', kind: 'knowledge-base', url: 'https://wiki.seeedstudio.com/Example-Guide/'},
+              {id: 'note', kind: 'knowledge-base', url: null},
+            ],
+          },
+        },
+      ]),
+      ['E1', 'E2'],
+    );
     const copied = copyableAnswerText({role: 'assistant', content: [{type: 'text', text: source}]});
     assert.equal(copied, source);
   });
@@ -276,6 +331,63 @@ describe('citation marks and source cards', () => {
     const card = readFileSync(new URL('../../../src/components/WikiAI/components/SourceCard.jsx', import.meta.url), 'utf8');
     assert.match(card, /title=\{link\.href\}/);
     assert.match(card, /sourceCardLabel/);
+    const linked = renderToStaticMarkup(
+      React.createElement(SourceCard, {
+        id: 'E1',
+        title: 'Technical Support FAQ',
+        url: 'https://wiki.seeedstudio.com/Example-Guide/',
+      }),
+    );
+    assert.match(linked, /<a /);
+    assert.match(linked, /href="https:\/\/wiki\.seeedstudio\.com\/Example-Guide\/"/);
+    assert.match(linked, /target="_blank"/);
+    assert.match(linked, /rel="noopener noreferrer"/);
+    assert.match(linked, />E1</);
+    assert.match(linked, /wiki\.seeedstudio\.com\/Example-Guide\//);
+    assert.equal(linked.includes('Technical Support FAQ'), false);
+    const knowledge = renderToStaticMarkup(
+      React.createElement(SourceCard, {
+        id: 'E2',
+        kind: 'knowledge-base',
+        title: 'secret-internal.pdf',
+        url: null,
+      }),
+    );
+    assert.equal(knowledge.includes('<a'), false);
+    assert.equal(knowledge.includes('href='), false);
+    assert.equal(knowledge.includes('secret-internal'), false);
+    assert.match(knowledge, /Seeed Knowledge Base/);
+    assert.match(knowledge, /No public link/);
+    assert.match(knowledge, />E2</);
+    assert.match(knowledge, /sourceCardStatic/);
+    const dialog = renderToStaticMarkup(
+      React.createElement(NewChatDialog, {
+        open: true,
+        creating: false,
+        onCancel() {},
+        onConfirm() {},
+      }),
+    );
+    assert.match(dialog, /role="dialog"/);
+    assert.match(dialog, /aria-modal="true"/);
+    const labelled = dialog.match(/aria-labelledby="([^"]+)"/);
+    const described = dialog.match(/aria-describedby="([^"]+)"/);
+    assert.equal(dialog.includes(`id="${labelled[1]}"`), true);
+    assert.equal(dialog.includes(`id="${described[1]}"`), true);
+    assert.match(dialog, /Start a new chat\?/);
+    assert.match(dialog, /Your current conversation will be cleared\./);
+    assert.match(dialog, />Cancel</);
+    assert.match(dialog, />New Chat</);
+    assert.equal(dialog.indexOf('>Cancel<') < dialog.indexOf('>New Chat<'), true);
+    assert.equal(
+      renderToStaticMarkup(
+        React.createElement(NewChatDialog, {open: false, onCancel() {}, onConfirm() {}}),
+      ),
+      '',
+    );
+    const wikiAi = readFileSync(new URL('../../../src/components/WikiAI/WikiAI.jsx', import.meta.url), 'utf8');
+    assert.equal(wikiAi.includes("window.confirm(t('confirm.newChat'))"), false);
+    assert.match(wikiAi, /window\.confirm\(t\('confirm\.switchMode'\)\)/);
   });
 });
 
@@ -320,6 +432,16 @@ describe('waiting clock and locale keys', () => {
     assert.equal(translate('zh-CN', 'composer.stop'), '停止');
     assert.equal(translate('zh-CN', 'actions.copy'), '复制');
     assert.equal(translate('zh-CN', 'sources.label'), '参考来源');
+    assert.equal(translate('en', 'confirm.newChatTitle'), 'Start a new chat?');
+    assert.equal(translate('en', 'confirm.newChatBody'), 'Your current conversation will be cleared.');
+    assert.equal(translate('en', 'sources.knowledgeBase'), 'Seeed Knowledge Base');
+    assert.equal(translate('en', 'sources.noPublicLink'), 'No public link');
+    assert.equal(translate('zh-CN', 'confirm.newChatTitle'), '开始新对话？');
+    assert.equal(translate('zh-CN', 'sources.knowledgeBase'), 'Seeed 知识库');
+    assert.equal(translate('zh-CN', 'sources.noPublicLink'), '无公开链接');
+    assert.notEqual(translate('ja', 'sources.noPublicLink'), translate('en', 'sources.noPublicLink'));
+    assert.notEqual(translate('es', 'sources.knowledgeBase'), translate('en', 'sources.knowledgeBase'));
+    assert.notEqual(translate('pt-BR', 'sources.noPublicLink'), translate('en', 'sources.noPublicLink'));
     assert.match(translate('zh-CN', 'agent.waitingTimed', {seconds: 12}), /思考中/);
     assert.notEqual(translate('zh-CN', 'agent.waitingTimed'), translate('en', 'agent.waitingTimed'));
     assert.equal(translate('zh-CN', 'support.entry'), '仍需要帮助？联系技术支持');

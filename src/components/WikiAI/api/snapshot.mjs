@@ -1,4 +1,4 @@
-import {isSafeHttpUrl} from './linkify.mjs';
+import {isEvidenceId, isSafeHttpUrl} from './linkify.mjs';
 import {
   applyActivityMilestone,
   applyProgressEvent,
@@ -73,15 +73,15 @@ export function answerContent(state) {
   if (state?.text) {
     content.push({type: 'text', id: 'answer', text: state.text});
   }
-  (state?.sources || []).forEach((source, index) => {
+  const sources = safeSources(state?.sources);
+  if (sources.length > 0) {
     content.push({
-      type: 'source',
-      sourceType: 'url',
-      id: `source-${index + 1}`,
-      url: source.url,
-      title: source.title || source.url,
+      type: 'data',
+      id: 'wiki-agent-sources',
+      name: 'wiki-agent-sources',
+      data: {sources: sources.map(contentSource)},
     });
-  });
+  }
   if (state?.turn) {
     content.push({
       type: 'data',
@@ -93,46 +93,137 @@ export function answerContent(state) {
   return content;
 }
 
-function firstSafeUrl(entry) {
+const KNOWLEDGE_BASE_SOURCES = new Set([
+  'Technical Support FAQ',
+  'Bill of materials',
+  'Jetson workbook',
+  'Bazaar catalog',
+]);
+
+function hasOwn(entry, key) {
+  return Object.prototype.hasOwnProperty.call(entry, key);
+}
+
+function checkedEvidenceId(entry) {
+  if (!entry || !hasOwn(entry, 'id') || entry.id == null || entry.id === '') {
+    return {ok: true, id: ''};
+  }
+  const id = isEvidenceId(entry.id) ? entry.id : '';
+  return id ? {ok: true, id} : {ok: false, id: ''};
+}
+
+function isKnowledgeBaseEntry(entry) {
+  if (typeof entry.source === 'string') {
+    return KNOWLEDGE_BASE_SOURCES.has(entry.source);
+  }
+  return entry.kind === 'knowledge-base';
+}
+
+function knowledgeBaseSource(entry) {
+  const id = checkedEvidenceId(entry);
+  if (!id.ok || !id.id || !isKnowledgeBaseEntry(entry)) {
+    return null;
+  }
+  return {id: id.id, kind: 'knowledge-base', url: null};
+}
+
+function urlSource(entry, url, keepTitle) {
+  const id = checkedEvidenceId(entry);
+  if (!id.ok) {
+    return null;
+  }
+  const next = {url};
+  if (id.id) {
+    next.id = id.id;
+  }
+  const title = keepTitle && typeof entry.title === 'string' ? entry.title.trim() : '';
+  next.title = title || url;
+  return next;
+}
+
+function projectReplySource(entry) {
   if (typeof entry === 'string') {
-    return isSafeHttpUrl(entry) ? entry : '';
+    return isSafeHttpUrl(entry) ? {url: entry, title: entry} : null;
   }
   if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
-    return '';
+    return null;
   }
-  for (const value of Object.values(entry)) {
-    if (typeof value === 'string' && isSafeHttpUrl(value)) {
-      return value;
+  if (hasOwn(entry, 'url')) {
+    if (entry.url === null) {
+      return knowledgeBaseSource(entry);
     }
+    if (typeof entry.url === 'string' && isSafeHttpUrl(entry.url)) {
+      return urlSource(entry, entry.url, false);
+    }
+    return null;
   }
-  return '';
+  if (hasOwn(entry, 'href') && typeof entry.href === 'string' && isSafeHttpUrl(entry.href)) {
+    return urlSource(entry, entry.href, false);
+  }
+  return null;
+}
+
+function keptSource(entry) {
+  if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+    return null;
+  }
+  if (typeof entry.url === 'string' && isSafeHttpUrl(entry.url)) {
+    return urlSource(entry, entry.url, true);
+  }
+  if (entry.url === null) {
+    return knowledgeBaseSource(entry);
+  }
+  return null;
+}
+
+function dedupeSources(entries) {
+  const found = [];
+  const seenIds = new Set();
+  const seenUrls = new Set();
+  for (const entry of entries) {
+    if (!entry) {
+      continue;
+    }
+    if (entry.id) {
+      if (seenIds.has(entry.id)) {
+        continue;
+      }
+      seenIds.add(entry.id);
+    } else if (typeof entry.url === 'string') {
+      if (seenUrls.has(entry.url)) {
+        continue;
+      }
+      seenUrls.add(entry.url);
+    }
+    found.push(entry);
+  }
+  return found;
+}
+
+function contentSource(source) {
+  if (source.kind === 'knowledge-base') {
+    return {id: source.id, kind: 'knowledge-base', url: null};
+  }
+  const next = {url: source.url};
+  if (source.id) {
+    next.id = source.id;
+  }
+  if (typeof source.title === 'string' && source.title.trim() && source.title.trim() !== source.url) {
+    next.title = source.title.trim();
+  }
+  return next;
 }
 
 export function safeReplySources(sources) {
   if (!Array.isArray(sources)) {
     return [];
   }
-  const found = [];
-  const seen = new Set();
-  for (const entry of sources) {
-    const url = firstSafeUrl(entry);
-    if (!url || seen.has(url)) {
-      continue;
-    }
-    seen.add(url);
-    found.push({url, title: url});
-  }
-  return found;
+  return dedupeSources(sources.map(projectReplySource));
 }
 
 export function safeSources(sources) {
   if (!Array.isArray(sources)) {
     return [];
   }
-  return sources
-    .filter((source) => source && isSafeHttpUrl(source.url))
-    .map((source) => ({
-      title: typeof source.title === 'string' && source.title.trim() ? source.title.trim() : source.url,
-      url: source.url,
-    }));
+  return dedupeSources(sources.map(keptSource));
 }

@@ -776,6 +776,21 @@
   outline-offset: 1px;
 }
 
+.evidencePlain {
+  margin: 0 0.12em;
+  border: 1px solid #5c6b73;
+  background: transparent;
+  color: #5c6b73;
+  font-size: 0.7em;
+  font-weight: 600;
+  line-height: 0;
+  vertical-align: super;
+  white-space: nowrap;
+  cursor: default;
+  text-decoration: none;
+  pointer-events: none;
+}
+
 .markdown :global(p) > :global(code),
 .markdown :global(li) > :global(code),
 .markdown :global(td) > :global(code),
@@ -923,6 +938,94 @@
   color: var(--seeed-bright-green, #8fc31f);
 }
 
+.sourceCardStatic {
+  align-items: flex-start;
+  cursor: default;
+}
+
+.sourceBody {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sourceLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sourceId {
+  flex: 0 0 auto;
+  color: var(--seeed-deep-teal, #003a4a);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.sourceNote {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.confirmBackdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(28, 30, 33, 0.45);
+}
+
+.confirmDialog {
+  width: min(360px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid #d7dee4;
+  border-radius: 16px;
+  padding: 16px;
+  background: #ffffff;
+  color: #1c1e21;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+
+.confirmTitle {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.confirmBody {
+  margin: 0;
+  color: #3d4a50;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.confirmActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.confirmActions .supportPrimary,
+.confirmActions .supportSecondary {
+  flex: 1 1 120px;
+  text-align: center;
+}
+
 .progress {
   margin-bottom: 8px;
   border: 1px solid var(--ifm-color-emphasis-200);
@@ -1067,6 +1170,12 @@
 }
 
 :global(html[data-theme='dark']) .markdown :global(a).evidenceCite {
+  color: #c5d0d6;
+}
+
+:global(html[data-theme='dark']) .evidencePlain {
+  border-color: #c5d0d6;
+  background: transparent;
   color: #c5d0d6;
 }
 
@@ -1228,6 +1337,25 @@
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer;
+}
+
+:global(html[data-theme='dark']) .sourceId {
+  color: #d5dde2;
+}
+
+:global(html[data-theme='dark']) .sourceNote,
+:global(html[data-theme='dark']) .confirmBody {
+  color: #b7c3ca;
+}
+
+:global(html[data-theme='dark']) .confirmBackdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+:global(html[data-theme='dark']) .confirmDialog {
+  border-color: var(--ifm-color-emphasis-300);
+  background: var(--ifm-background-surface-color, #242526);
+  color: var(--ifm-font-color-base);
 }
 
 :global(html[data-theme='dark']) .limitBox {

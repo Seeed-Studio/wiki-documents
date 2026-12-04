@@ -18,7 +18,7 @@ import {consumeMockQuota, isQuotaExhausted, limitActions, normalizeQuota, should
 import {sanitizeAgentSession} from '../../api/sessionState.mjs';
 import {setDebugLiveSource} from '../../api/debugExport.mjs';
 import {commitTrackedAnswer} from '../../api/runRecord.mjs';
-import {answerContent, applyAnswerEvent, createAnswerState} from '../../api/snapshot.mjs';
+import {answerContent, applyAnswerEvent, createAnswerState, safeSources} from '../../api/snapshot.mjs';
 import {assertAgentMessage, streamWikiAgent} from '../../api/wikiAgent.mjs';
 import {officialSupportTarget} from '../../api/supportTicket.mjs';
 import wikiAiConfig from '../../config';
@@ -130,6 +130,28 @@ function SourcePart() {
   );
 }
 
+function AgentSources({data}) {
+  const t = useWikiT();
+  const sources = safeSources(data && data.sources);
+  if (sources.length === 0) {
+    return null;
+  }
+  return (
+    <div className={styles.sourceList}>
+      <div className={styles.sourceLabel}>{t('sources.label')}</div>
+      {sources.map((source) => (
+        <SourceCard
+          key={source.id || source.url}
+          id={source.id}
+          title={source.title}
+          url={source.url}
+          kind={source.kind}
+        />
+      ))}
+    </div>
+  );
+}
+
 function AssistantError() {
   const t = useWikiT();
   const message = useAuiState((state) => {
@@ -187,6 +209,7 @@ function AssistantMessage() {
           data: {
             by_name: {
               'agent-progress': AgentProgress,
+              'wiki-agent-sources': AgentSources,
               'wiki-agent-turn': () => null,
             },
           },

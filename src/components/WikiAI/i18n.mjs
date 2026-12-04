@@ -149,6 +149,10 @@ const KEYS = [
   'error.unavailable',
   'support.emailConfirm',
   'support.followUp',
+  'confirm.newChatTitle',
+  'confirm.newChatBody',
+  'sources.knowledgeBase',
+  'sources.noPublicLink',
 ];
 
 function table(values) {
@@ -309,6 +313,10 @@ const EN = table([
   'The chat service is unavailable.',
   'A confirmation email will be sent to the email address you provided.',
   'Our technical support team will get back to you as soon as possible.',
+  'Start a new chat?',
+  'Your current conversation will be cleared.',
+  'Seeed Knowledge Base',
+  'No public link',
 ]);
 
 const ZH = table([
@@ -462,6 +470,10 @@ const ZH = table([
   '聊天服务暂时不可用。',
   '我们将向您填写的邮箱发送工单确认邮件。',
   '我们的技术支持团队将尽快与您联系。',
+  '开始新对话？',
+  '当前对话会被清除。',
+  'Seeed 知识库',
+  '无公开链接',
 ]);
 
 const JA = table([
@@ -615,6 +627,10 @@ const JA = table([
   'チャットサービスは現在利用できません。',
   'ご記入のメールアドレスに、チケット確認メールをお送りします。',
   'テクニカルサポートチームができるだけ早くご連絡します。',
+  '新しいチャットを開始しますか？',
+  '現在の会話は消去されます。',
+  'Seeed ナレッジベース',
+  '公開リンクはありません',
 ]);
 
 const ES = table([
@@ -768,6 +784,10 @@ const ES = table([
   'El servicio de chat no está disponible.',
   'Enviaremos un correo de confirmación a la dirección de correo que indicó.',
   'Nuestro equipo de soporte técnico se pondrá en contacto contigo lo antes posible.',
+  '¿Iniciar un chat nuevo?',
+  'La conversación actual se borrará.',
+  'Base de conocimiento de Seeed',
+  'Sin enlace público',
 ]);
 
 const PT = table([
@@ -921,6 +941,10 @@ const PT = table([
   'O serviço de chat não está disponível.',
   'Enviaremos um e-mail de confirmação para o endereço de e-mail que você informou.',
   'Nossa equipe de suporte técnico entrará em contato com você o mais breve possível.',
+  'Iniciar um novo chat?',
+  'A conversa atual será apagada.',
+  'Base de conhecimento da Seeed',
+  'Sem link público',
 ]);
 
 export const LOCALES = ['en', 'zh-CN', 'ja', 'es', 'pt-BR'];
