@@ -885,10 +885,24 @@
 
 .progressStep {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   margin-top: 4px;
   font-size: 13px;
+}
+
+.progressCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.progressDescription {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .stepMark,
@@ -896,6 +910,7 @@
   width: 8px;
   height: 8px;
   flex: 0 0 8px;
+  margin-top: 4px;
   border-radius: 50%;
   background: var(--seeed-bright-green, #8fc31f);
 }

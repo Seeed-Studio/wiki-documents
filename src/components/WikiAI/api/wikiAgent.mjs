@@ -75,6 +75,10 @@ export async function* streamWikiAgent({conversationId, turnId, message, signal,
       yield {type: 'reset'};
       continue;
     }
+    if (event.type === 'activity') {
+      yield {type: 'activity', step: event.step, elapsedMs: event.elapsedMs};
+      continue;
+    }
     if (event.type === 'quota') {
       yield {type: 'quota', quota: event.quota};
       continue;
@@ -96,6 +100,7 @@ export async function* streamWikiAgent({conversationId, turnId, message, signal,
         text: event.result.reply.text,
         sources: safeReplySources(event.result.reply.sources),
         turn,
+        ...(Array.isArray(event.result.activity) ? {activity: event.result.activity} : {}),
       };
       yield {type: 'done'};
     }

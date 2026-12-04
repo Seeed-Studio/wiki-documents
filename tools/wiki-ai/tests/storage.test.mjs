@@ -529,4 +529,83 @@ describe('conversation storage', {concurrency: false}, () => {
     assert.equal(storage.getItem(STORAGE_KEY).includes('OLD_SESSION'), false);
     assert.equal(storage.getItem(STORAGE_KEY).includes('LATE_OLD'), false);
   });
+
+  it('restores an activity snapshot and still reads an older progress record', async () => {
+    const storage = memoryStorage();
+    const created = ensureConversation('agent', storage);
+    upsertStoredMessage({
+      conversationId: created.record.conversationId,
+      mode: 'agent',
+      storage,
+      item: userItem('u1', 'How do I connect this board?'),
+    });
+    upsertStoredMessage({
+      conversationId: created.record.conversationId,
+      mode: 'agent',
+      storage,
+      item: assistantItem('a-old', 'Older answer', 'u1', {
+        content: [
+          {
+            type: 'data',
+            name: 'agent-progress',
+            data: {
+              steps: [{stepId: 'search_documentation', status: 'completed'}],
+              startedAt: 10,
+              finishedAt: 80,
+              outcome: 'completed',
+            },
+          },
+          {type: 'text', id: 'answer', text: 'Older answer'},
+        ],
+      }),
+    });
+    upsertStoredMessage({
+      conversationId: created.record.conversationId,
+      mode: 'agent',
+      storage,
+      item: assistantItem('a-live', 'Partial answer', 'a-old', {
+        status: {type: 'running'},
+        content: [
+          {
+            type: 'data',
+            name: 'agent-progress',
+            data: {
+              source: 'activity',
+              phase: 'generating',
+              steps: [
+                {stepId: 'understand', status: 'completed', elapsedMs: 29, label: 'SECRET_LABEL', plan: 'hidden'},
+                {stepId: 'write', status: 'completed', elapsedMs: 27221},
+              ],
+              startedAt: 100,
+              finishedAt: null,
+              outcome: 'running',
+            },
+          },
+          {type: 'text', id: 'answer', text: 'Partial answer'},
+        ],
+      }),
+    });
+    const raw = storage.getItem(STORAGE_KEY);
+    assert.equal(raw.includes('SECRET_LABEL'), false);
+    assert.equal(raw.includes('hidden'), false);
+    assert.equal(raw.includes('Older answer'), true);
+    const adapter = createHistoryAdapter({
+      conversationId: created.record.conversationId,
+      getMode: () => 'agent',
+      storage,
+    });
+    const loaded = await adapter.load();
+    const older = loaded.messages[1].message.content.find((part) => part.type === 'data').data;
+    assert.equal(older.outcome, 'completed');
+    assert.equal(older.steps[0].stepId, 'search_documentation');
+    assert.equal(older.source, undefined);
+    const current = loaded.messages[2].message.content.find((part) => part.type === 'data').data;
+    assert.equal(current.outcome, 'interrupted');
+    assert.deepEqual(
+      current.steps.map((step) => step.stepId),
+      ['understand', 'write'],
+    );
+    assert.equal(current.steps.every((step) => step.status === 'completed'), true);
+    assert.equal(loaded.messages[2].message.content.find((part) => part.type === 'text').text, 'Partial answer');
+  });
 });

@@ -1,6 +1,6 @@
-# Seeed Wiki AI 0.4.3
+# Seeed Wiki AI 0.4.4
 
-这是当前版本的维护说明。版本号 `0.4.3-wiki-ai-chat-poc` 写在 `src/components/WikiAI/api/debugExport.mjs` 的 `WIKI_AI_VERSION` 中，没有改 Wiki 的 `package.json` version。
+这是当前版本的维护说明。版本号 `0.4.4-wiki-ai-chat-poc` 写在 `src/components/WikiAI/api/debugExport.mjs` 的 `WIKI_AI_VERSION` 中，没有改 Wiki 的 `package.json` version。
 
 正式网关默认关闭。本仓库的测试不部署、不监听公网，也不连接真实写入接口。浏览器不持有 API Key 或 conversationToken。
 
@@ -13,7 +13,7 @@ Wiki 页面里的悬浮聊天在 `src/components/WikiAI/`。五个语言站的 `
 - `proxy.cjs` 只监听 `127.0.0.1:18765`，供本机 Mock、Search API 和联调。不要把它暴露到公网。
 - `gateway.cjs` 是正式网关。它按配置绑定一个具体 IPv4 地址，不提供 Search API、Mock 或调试路由。公网健康检查是 `GET /healthz`，响应只有 `{"ok":true}`。
 
-两者共用 `agentUpstream.cjs` 做 NDJSON、评价和工单转发。`agentMock.cjs` 里的模拟会话只给本地代理使用，但正式进程启动时也会加载这个文件：网关和上游适配需要其中的 `publicAgentEvent`、`BUSY_MESSAGE` 和 `SESSION_MESSAGE`。复制正式程序时要带上它，正式进程并没有 Mock 路由。
+两者共用 `agentUpstream.cjs` 做 NDJSON、评价和工单转发。`agentMock.cjs` 里的模拟会话只给本地代理使用，但正式进程启动时也会加载这个文件：网关和上游适配需要其中的 `publicAgentEvent`、`createPublicEventStream`、`BUSY_MESSAGE` 和 `SESSION_MESSAGE`。复制正式程序时要带上它，正式进程并没有 Mock 路由。0.4.4 的执行过程改动在 `agentMock.cjs` 和 `agentUpstream.cjs`。增量更新时替换这两个文件并重启网关进程，不要覆盖私有配置。
 
 ```text
 tools/wiki-ai/
@@ -125,6 +125,17 @@ ssh -N -L 127.0.0.1:18787:127.0.0.1:<agent-port> <ssh-user>@<ssh-host>
 先检查本机转发地址上的健康状态。失败时先停止，不要打开真实上游。结束后把 `WIKI_AI_AGENT_ENABLED` 设为 `0`，从当前进程移除 Key 和上游 URL，再重启代理。确认日志里的 `agentUpstream` 为 `mock`，然后关掉隧道。
 
 本地代理重启后，内存里的会话映射会丢失。浏览器里的旧记录仍可查看；再次发送时提示新建对话。
+
+真实 Wiki Agent 的 `POST /api/v1/chat` 会追加 `activity` 里程碑，并在终止 `result.activity` 里给出不含 `type` 的完整快照。`elapsedMs` 是该里程碑距离本次尝试开始的毫秒数。网关只转发 `understand`、`docs`、`verify`、`write`，每个阶段最多一次，并丢掉 trace、plan、过长或无法校验的字段。无效活动不会取消正常回答。流式 `error` 若带 `error` 字段，网关只返回安全的公开错误文案。
+
+界面在收到活动后显示规划中，默认展开。收到 `write` 或第一段回答后显示正在生成，默认折叠。完成后标题是 Seeed Wiki 活动，耗时用本次请求在浏览器里实际测得的时间。没有 activity 的旧回答仍使用原来的等待提示。本地模拟上游的普通问题也会发出这四个阶段。下面这些消息用来核对边界：
+
+- `simulate-activity`：四个阶段、回答正文和终止快照。
+- `simulate-activity-partial`：只有 understand 和 verify，verify 没有 description。
+- `simulate-activity-reset`：活动之后清空回答正文，活动保留。
+- `simulate-activity-replay`：第一次是完整流，同一 turnId 再次发送只返回 result。
+- `simulate-activity-invalid`：重复、未知阶段和非法 `elapsedMs` 被丢掉，回答仍然完成。
+- `simulate-activity-error`：上游 `error` 字段里的路径和堆栈不会传到浏览器。
 
 ## 3. 正式 Wiki 构建
 

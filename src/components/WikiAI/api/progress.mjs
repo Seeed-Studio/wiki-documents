@@ -7,6 +7,11 @@ export const PROGRESS_STEP_LABELS = {
   checking_answer: 'Checking the answer',
 };
 
+export const ACTIVITY_STEP_IDS = ['understand', 'docs', 'verify', 'write'];
+export const ACTIVITY_ELAPSED_MAX = 30 * 60 * 1000;
+export const ACTIVITY_LIMIT = ACTIVITY_STEP_IDS.length;
+
+const ACTIVITY_STEP_SET = new Set(ACTIVITY_STEP_IDS);
 const STEP_STATUSES = new Set(['running', 'completed', 'failed', 'cancelled']);
 const OUTCOMES = new Set(['running', 'completed', 'failed', 'cancelled', 'interrupted']);
 
@@ -44,8 +49,86 @@ export function normalizeProgressEvent(event) {
   };
 }
 
+export function normalizeActivityMilestone(entry) {
+  if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+    return null;
+  }
+  const stepId = typeof entry.step === 'string' ? entry.step : entry.stepId;
+  if (!ACTIVITY_STEP_SET.has(stepId)) {
+    return null;
+  }
+  const elapsedMs = entry.elapsedMs;
+  if (typeof elapsedMs !== 'number' || !Number.isInteger(elapsedMs) || elapsedMs < 0 || elapsedMs > ACTIVITY_ELAPSED_MAX) {
+    return null;
+  }
+  return {stepId, status: 'completed', elapsedMs};
+}
+
+function activityProgress(startedAt) {
+  return {
+    source: 'activity',
+    phase: 'planning',
+    steps: [],
+    startedAt: typeof startedAt === 'number' && Number.isFinite(startedAt) ? startedAt : Date.now(),
+    finishedAt: null,
+    outcome: 'running',
+  };
+}
+
+export function applyActivityMilestone(progress, event, startedAt) {
+  if (progress && progress.source !== 'activity') {
+    return progress;
+  }
+  if (progress && progress.outcome !== 'running') {
+    return progress;
+  }
+  const step = normalizeActivityMilestone(event);
+  if (!step) {
+    return progress || null;
+  }
+  const base = progress && progress.source === 'activity' ? progress : activityProgress(startedAt);
+  if (base.steps.some((item) => item.stepId === step.stepId) || base.steps.length >= ACTIVITY_LIMIT) {
+    return progress && progress.source === 'activity' ? progress : base;
+  }
+  const steps = base.steps.concat(step);
+  const phase = base.phase === 'generating' || step.stepId === 'write' ? 'generating' : 'planning';
+  return {...base, steps, phase};
+}
+
+export function markActivityGenerating(progress) {
+  if (!progress || progress.source !== 'activity' || progress.outcome !== 'running' || progress.phase === 'generating') {
+    return progress;
+  }
+  return {...progress, phase: 'generating'};
+}
+
+export function replaceActivitySnapshot(progress, list, startedAt) {
+  if (!Array.isArray(list) || (progress && progress.source !== 'activity')) {
+    return progress;
+  }
+  const steps = [];
+  const seen = new Set();
+  for (const entry of list) {
+    if (steps.length >= ACTIVITY_LIMIT) {
+      break;
+    }
+    const step = normalizeActivityMilestone(entry);
+    if (!step || seen.has(step.stepId)) {
+      continue;
+    }
+    seen.add(step.stepId);
+    steps.push(step);
+  }
+  const base = progress && progress.source === 'activity' ? progress : activityProgress(startedAt);
+  const phase = base.phase === 'generating' || steps.some((step) => step.stepId === 'write') ? 'generating' : 'planning';
+  return {...base, source: 'activity', phase, steps};
+}
+
 export function applyProgressEvent(state, event, now) {
   if (state && state.outcome !== 'running') {
+    return state;
+  }
+  if (state && state.source === 'activity') {
     return state;
   }
   const step = normalizeProgressEvent(event);
@@ -83,11 +166,41 @@ export function finishProgress(state, outcome, now) {
   };
 }
 
-export function sanitizeProgressData(data) {
-  const source = data && typeof data === 'object' ? data : {};
+function sanitizeActivityProgress(source, incoming) {
   const steps = [];
   const seen = new Set();
+  for (const entry of incoming) {
+    if (steps.length >= ACTIVITY_LIMIT) {
+      break;
+    }
+    const step = normalizeActivityMilestone(entry);
+    if (!step || seen.has(step.stepId)) {
+      continue;
+    }
+    seen.add(step.stepId);
+    steps.push(step);
+  }
+  const outcome = OUTCOMES.has(source.outcome) ? source.outcome : 'running';
+  const phase = source.phase === 'generating' || steps.some((step) => step.stepId === 'write') ? 'generating' : 'planning';
+  return {
+    source: 'activity',
+    phase,
+    steps,
+    startedAt: finiteNumber(source.startedAt),
+    finishedAt: source.finishedAt == null ? null : finiteNumber(source.finishedAt),
+    outcome,
+  };
+}
+
+export function sanitizeProgressData(data) {
+  const source = data && typeof data === 'object' ? data : {};
   const incoming = Array.isArray(source.steps) ? source.steps : [];
+  const activityMode = source.source === 'activity' || incoming.some((step) => step && ACTIVITY_STEP_SET.has(step.stepId));
+  if (activityMode) {
+    return sanitizeActivityProgress(source, incoming);
+  }
+  const steps = [];
+  const seen = new Set();
   for (let index = incoming.length - 1; index >= 0; index -= 1) {
     const step = normalizeProgressEvent({type: 'progress', ...incoming[index]});
     if (!step || seen.has(step.stepId)) {
@@ -153,15 +266,24 @@ export function visibleSteps(steps, outcome) {
   );
 }
 
-export function progressDefaultOpen(outcome) {
+export function progressDefaultOpen(outcome, progress) {
+  if (progress && progress.source === 'activity') {
+    if (outcome === 'completed') {
+      return false;
+    }
+    if (outcome === 'running' && progress.phase === 'generating') {
+      return false;
+    }
+    return true;
+  }
   return outcome !== 'completed';
 }
 
-export function nextProgressOpen(pinned, outcome) {
+export function nextProgressOpen(pinned, outcome, progress) {
   if (pinned) {
     return null;
   }
-  return progressDefaultOpen(outcome);
+  return progressDefaultOpen(outcome, progress);
 }
 
 export function formatProcessedDuration(startedAt, finishedAt) {
@@ -179,7 +301,48 @@ export function formatProcessedDuration(startedAt, finishedAt) {
   return `Processed in ${seconds} seconds`;
 }
 
+export function measuredProgressMs(progress) {
+  if (!progress || typeof progress.startedAt !== 'number' || typeof progress.finishedAt !== 'number') {
+    return null;
+  }
+  if (!Number.isFinite(progress.startedAt) || !Number.isFinite(progress.finishedAt)) {
+    return null;
+  }
+  const elapsed = progress.finishedAt - progress.startedAt;
+  if (elapsed < 0) {
+    return null;
+  }
+  return elapsed;
+}
+
+export function formatActivityDuration(progress) {
+  const elapsed = measuredProgressMs(progress);
+  if (elapsed == null) {
+    return null;
+  }
+  return formatProcessedDuration(0, elapsed);
+}
+
 export function progressTitle(outcome, progress) {
+  if (progress && progress.source === 'activity') {
+    if (outcome === 'completed') {
+      const duration = formatActivityDuration(progress);
+      return duration ? `Seeed Wiki activity · ${duration}` : 'Seeed Wiki activity';
+    }
+    if (outcome === 'failed') {
+      return 'Could not finish';
+    }
+    if (outcome === 'cancelled') {
+      return 'Stopped';
+    }
+    if (outcome === 'interrupted') {
+      return 'Interrupted';
+    }
+    if (progress.phase === 'generating') {
+      return 'Generating';
+    }
+    return 'Planning';
+  }
   if (outcome === 'completed') {
     return formatProcessedDuration(progress?.startedAt, progress?.finishedAt) || 'Processed';
   }

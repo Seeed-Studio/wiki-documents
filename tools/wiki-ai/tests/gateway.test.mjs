@@ -111,6 +111,56 @@ function startFake() {
           res.destroy();
           return;
         }
+        if (body.message === 'activity') {
+          res.writeHead(200, {'Content-Type': 'application/x-ndjson'});
+          const lines = [
+            {type: 'trace', secret: CONV_TOKEN, plan: 'hidden-plan'},
+            {
+              type: 'activity',
+              step: 'understand',
+              label: 'Understanding your question',
+              description: 'I am identifying what you need help with.',
+              elapsedMs: 29,
+              plan: 'hidden-plan',
+            },
+            {type: 'activity', step: 'understand', label: 'Understanding your question', elapsedMs: 30},
+            {type: 'activity', step: 'tool', label: 'Hidden tool', elapsedMs: 31, trace: 'internal'},
+            {type: 'activity', step: 'docs', label: 'Finding relevant information', elapsedMs: -5},
+            {type: 'activity', step: 'docs', label: 'Finding relevant information', elapsedMs: 4897},
+            {type: 'activity', step: 'verify', label: 'Checking the details', elapsedMs: 6325},
+            {type: 'answer_delta', delta: 'Hello'},
+            {
+              type: 'result',
+              result: {
+                conversationId,
+                turnId,
+                attemptId: `attempt_${turnId}`,
+                reply: {text: 'Guide', sources: [{url: 'https://wiki.seeedstudio.com/'}]},
+                actions: {feedbackAvailable: true, supportAvailable: true},
+                plan: 'hidden-plan',
+                activity: [
+                  {
+                    step: 'understand',
+                    label: 'Understanding your question',
+                    description: 'I am identifying what you need help with.',
+                    elapsedMs: 29,
+                    plan: 'hidden-plan',
+                  },
+                  {step: 'understand', label: 'dup', elapsedMs: 1},
+                  {step: 'docs', label: 'Finding relevant information', elapsedMs: 4897},
+                  {step: 'verify', label: 'Checking the details', elapsedMs: 6325},
+                  {step: 'write', label: 'Writing your answer', description: 'I am writing.', elapsedMs: 27221},
+                  {step: 'unknown', label: 'nope', elapsedMs: 1},
+                ],
+              },
+            },
+          ];
+          for (const line of lines) {
+            res.write(`${JSON.stringify(line)}\n`);
+          }
+          res.end();
+          return;
+        }
         res.writeHead(200, {'Content-Type': 'application/x-ndjson'});
         res.write(`${JSON.stringify({type: 'trace', apiKey: AGENT_KEY, conversationToken: CONV_TOKEN})}\n`);
         res.write(`${JSON.stringify({type: 'answer_delta', delta: 'Hello'})}\n`);
@@ -595,6 +645,41 @@ describe('production gateway', {concurrency: false}, () => {
     const renewed = await chat(stack, {token, conversationId: freshId, turnId: 'turn_new', message: 'Hello', ip});
     assert.equal(renewed.status, 200);
     assert.equal(quotaFrom(renewed.body).used, 1);
+  });
+
+  it('counts five activity answers once and does not forward internal activity fields', async () => {
+    const ip = nextIp();
+    const created = await createSession(stack, ip);
+    const token = created.headers['x-wiki-ai-visitor'];
+    const conversationId = JSON.parse(created.body).conversationId;
+    for (let count = 1; count <= 5; count += 1) {
+      const done = await chat(stack, {token, conversationId, turnId: `turn_activity_${count}`, message: 'activity', ip});
+      assert.equal(done.status, 200);
+      assert.equal(done.body.includes(AGENT_KEY), false);
+      assert.equal(done.body.includes(CONV_TOKEN), false);
+      assert.equal(done.body.includes('hidden-plan'), false);
+      assert.equal(done.body.includes('trace'), false);
+      assert.equal(done.body.includes('internal'), false);
+      const parsed = events(done.body);
+      assert.deepEqual(
+        parsed.filter((event) => event.type === 'activity').map((event) => event.step),
+        ['understand', 'docs', 'verify'],
+      );
+      assert.equal(parsed.filter((event) => event.type === 'quota').length, 1);
+      const result = parsed.find((event) => event.type === 'result').result;
+      assert.deepEqual(
+        result.activity.map((item) => item.step),
+        ['understand', 'docs', 'verify', 'write'],
+      );
+      assert.equal(Object.hasOwn(result, 'plan'), false);
+      assert.equal(Object.hasOwn(result.activity[0], 'plan'), false);
+      assert.equal(result.activity[3].elapsedMs, 27221);
+      assert.equal(quotaFrom(done.body).used, count);
+    }
+    const blocked = await chat(stack, {token, conversationId, turnId: 'turn_activity_6', message: 'activity', ip});
+    assert.equal(blocked.status, 429);
+    assert.equal(JSON.parse(blocked.body).error.code, 'quota_exhausted');
+    assert.equal(JSON.parse(blocked.body).quota.used, 5);
   });
 
   it('rejects a sixth distinct turn while another turn is still reserved', async () => {

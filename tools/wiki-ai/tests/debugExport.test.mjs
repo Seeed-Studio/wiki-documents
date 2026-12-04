@@ -135,7 +135,7 @@ describe('debug export', {concurrency: false}, () => {
     });
     assert.deepEqual(Object.keys(payload), TOP_KEYS);
     assert.equal(payload.version, WIKI_AI_VERSION);
-    assert.equal(payload.version, '0.4.3-wiki-ai-chat-poc');
+    assert.equal(payload.version, '0.4.4-wiki-ai-chat-poc');
     assert.equal(payload.exportedAt, '2026-12-01T02:11:00.000Z');
     assert.equal(typeof payload.timeZone === 'string' || payload.timeZone === null, true);
     assert.equal(Number.isFinite(payload.utcOffsetMinutes) || payload.utcOffsetMinutes === null, true);

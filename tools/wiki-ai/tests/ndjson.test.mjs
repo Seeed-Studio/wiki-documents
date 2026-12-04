@@ -105,6 +105,61 @@ describe('NDJSON parser', () => {
     assert.equal(cut.error.code, 'incomplete_ndjson');
   });
 
+  it('keeps valid activity milestones and a terminal snapshot when other activity fields are invalid', async () => {
+    const payload = [
+      JSON.stringify({
+        type: 'activity',
+        step: 'understand',
+        label: '<b>Understanding</b>',
+        description: 'I am identifying what you need help with.',
+        elapsedMs: 29,
+        plan: 'hidden',
+      }),
+      JSON.stringify({type: 'activity', step: 'understand', elapsedMs: 40}),
+      JSON.stringify({type: 'activity', step: 'tool', elapsedMs: 1, trace: 'secret-token'}),
+      JSON.stringify({type: 'activity', step: 'docs', elapsedMs: -1}),
+      JSON.stringify({type: 'answer_delta', delta: 'Draft'}),
+      JSON.stringify({type: 'answer_reset'}),
+      JSON.stringify({type: 'answer_delta', delta: 'Use the guide.'}),
+      JSON.stringify({
+        type: 'result',
+        result: {
+          conversationId: 'conv_example',
+          turnId: 'turn_example',
+          attemptId: 'attempt_example',
+          reply: {text: 'Use the guide.', sources: []},
+          actions: {feedbackAvailable: true, supportAvailable: false},
+          plan: 'hidden',
+          activity: [
+            {step: 'understand', elapsedMs: 29, label: '<script>alert(1)</script>'},
+            {step: 'understand', elapsedMs: 30},
+            {step: 'docs', elapsedMs: 4897},
+            {step: 'not-real', elapsedMs: 1},
+            {step: 'write', elapsedMs: 27221},
+          ],
+        },
+      }),
+    ].join('\n');
+    const parsed = await collect(readNdjsonStream(streamResponse([payload])));
+    assert.equal(parsed.error, null);
+    assert.deepEqual(
+      parsed.events.filter((event) => event.type === 'activity').map((event) => event.step),
+      ['understand'],
+    );
+    assert.equal(JSON.stringify(parsed.events).includes('hidden'), false);
+    assert.equal(JSON.stringify(parsed.events).includes('secret-token'), false);
+    assert.equal(JSON.stringify(parsed.events).includes('<script>'), false);
+    const result = parsed.events.find((event) => event.type === 'result').result;
+    assert.deepEqual(
+      result.activity.map((item) => item.step),
+      ['understand', 'docs', 'write'],
+    );
+    assert.equal(Object.hasOwn(result, 'plan'), false);
+    assert.equal(result.reply.text, 'Use the guide.');
+    const types = parsed.events.map((event) => event.type);
+    assert.equal(types.includes('answer_reset'), true);
+  });
+
   it('stops when aborted', async () => {
     const encoder = new TextEncoder();
     const stream = new ReadableStream({

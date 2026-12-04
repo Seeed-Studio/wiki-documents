@@ -7,7 +7,7 @@ const path = require('path');
 const crypto = require('crypto');
 const {fileURLToPath} = require('url');
 
-const {createAgentMock, publicAgentEvent, SESSION_MESSAGE} = require('./agentMock.cjs');
+const {createAgentMock, createPublicEventStream, SESSION_MESSAGE} = require('./agentMock.cjs');
 const {
   resolveAgentUpstream,
   mockIntegration,
@@ -413,8 +413,9 @@ function handleAgentRequest({config, agentMock, tokenStore, sessionKey, req, res
           closed = true;
         }
       });
+      const publish = createPublicEventStream();
       for (const raw of opened.events) {
-        const event = publicAgentEvent(raw);
+        const event = publish(raw);
         if (event && !closed && !res.writableEnded) {
           res.write(`${JSON.stringify(event)}\n`);
         }

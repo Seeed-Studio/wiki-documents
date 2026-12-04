@@ -34,7 +34,8 @@ import {
   saveSnapshot,
 } from '../../../src/components/WikiAI/storage/conversation.mjs';
 import {createHistoryAdapter} from '../../../src/components/WikiAI/storage/historyAdapter.mjs';
-import {createAgentMock, publicAgentEvent} from '../agentMock.cjs';
+import {createAgentMock, createPublicEventStream, publicAgentEvent} from '../agentMock.cjs';
+import {createNdjsonForwarder} from '../agentUpstream.cjs';
 import {REAL_AGENT_UPSTREAM_ENABLED, loadConfig, startProxy} from '../proxy.cjs';
 
 function memoryStorage(initial = {}) {
@@ -188,6 +189,53 @@ describe('Wiki Agent protocol', {concurrency: false}, () => {
     assert.equal(missing.status, 403);
     assert.equal(missing.body.includes('conversationToken'), false);
     assert.notEqual(missing.status, 201);
+  });
+
+  it('streams activity milestones and replays a saved answer as result only', async () => {
+    const created = await request({port, method: 'POST', path: '/api/wiki-ai/agent/sessions', body: {}});
+    const session = JSON.parse(created.body);
+    const cookie = cookieHeader(created);
+    const token = proxy.wikiAgentMock.dangerTokens().at(-1);
+    const first = await request({
+      port,
+      method: 'POST',
+      path: '/api/wiki-ai/agent/chat',
+      headers: {Cookie: cookie},
+      body: {conversationId: session.conversationId, turnId: 'turn_activity', message: 'simulate-activity-replay'},
+    });
+    assert.equal(first.status, 200);
+    const lines = first.body.trim().split('\n').map((line) => JSON.parse(line));
+    assert.deepEqual(
+      lines.filter((line) => line.type === 'activity').map((line) => line.step),
+      ['understand', 'docs', 'verify', 'write'],
+    );
+    assert.equal(lines.filter((line) => line.type === 'activity').every((line) => line.description), true);
+    assert.equal(lines.some((line) => line.type === 'answer_delta'), true);
+    const snapshot = lines.find((line) => line.type === 'result').result.activity;
+    assert.deepEqual(
+      snapshot.map((item) => item.step),
+      ['understand', 'docs', 'verify', 'write'],
+    );
+    assert.equal(Object.hasOwn(snapshot[0], 'type'), false);
+    assert.equal(first.body.includes(token), false);
+    assert.equal(first.body.includes('trace'), false);
+    const replay = await request({
+      port,
+      method: 'POST',
+      path: '/api/wiki-ai/agent/chat',
+      headers: {Cookie: cookie},
+      body: {conversationId: session.conversationId, turnId: 'turn_activity', message: 'simulate-activity-replay'},
+    });
+    const replayLines = replay.body.trim().split('\n').map((line) => JSON.parse(line));
+    assert.deepEqual(
+      replayLines.map((line) => line.type),
+      ['result'],
+    );
+    assert.equal(replayLines[0].result.attemptId, lines.find((line) => line.type === 'result').result.attemptId);
+    assert.deepEqual(
+      replayLines[0].result.activity.map((item) => item.step),
+      ['understand', 'docs', 'verify', 'write'],
+    );
   });
 
   it('does not contact a real upstream', () => {
@@ -710,5 +758,133 @@ describe('Wiki Agent client and session rules', () => {
       assert.deepEqual(missingLocaleKeys(locale), []);
     }
     assert.equal(keys.includes('Seeed Wiki AI') , false);
+  });
+});
+
+describe('activity field checks', () => {
+  it('drops unknown, duplicate, and illegal activity data without failing the answer', () => {
+    const mock = createAgentMock();
+    const session = mock.createSession('vis_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb');
+    const opened = mock.openChat({
+      visitorId: 'vis_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+      token: session.token,
+      conversationId: session.conversationId,
+      turnId: 'turn_invalid',
+      message: 'simulate-activity-invalid',
+    });
+    const publish = (events) => {
+      const stream = createPublicEventStream();
+      return events.map((event) => stream(event)).filter(Boolean);
+    };
+    const events = publish(opened.events);
+    assert.deepEqual(
+      events.filter((event) => event.type === 'activity').map((event) => event.step),
+      ['understand', 'docs'],
+    );
+    assert.equal(JSON.stringify(events).includes(session.token), false);
+    assert.equal(JSON.stringify(events).includes('plan'), false);
+    assert.equal(JSON.stringify(events).includes('trace'), false);
+    assert.equal(JSON.stringify(events).includes('not-real'), false);
+    const result = events.find((event) => event.type === 'result').result;
+    assert.equal(result.reply.text, 'Use the guide.');
+    assert.deepEqual(
+      result.activity.map((item) => item.step),
+      ['understand', 'docs', 'verify'],
+    );
+    assert.equal(result.activity[2].description, 'Optional detail');
+    assert.equal(Object.hasOwn(result.activity[0], 'plan'), false);
+    opened.finish();
+
+    const partial = mock.openChat({
+      visitorId: 'vis_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+      token: session.token,
+      conversationId: session.conversationId,
+      turnId: 'turn_partial',
+      message: 'simulate-activity-partial',
+    });
+    const partialEvents = publish(partial.events);
+    const partialActivity = partialEvents.filter((event) => event.type === 'activity');
+    assert.deepEqual(
+      partialActivity.map((event) => event.step),
+      ['understand', 'verify'],
+    );
+    assert.equal(Object.hasOwn(partialActivity[1], 'description'), false);
+    assert.equal(partialEvents.some((event) => event.type === 'result'), true);
+    partial.finish();
+
+    const reset = mock.openChat({
+      visitorId: 'vis_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+      token: session.token,
+      conversationId: session.conversationId,
+      turnId: 'turn_reset',
+      message: 'simulate-activity-reset',
+    });
+    const resetTypes = publish(reset.events).map((event) => event.type);
+    assert.equal(resetTypes.indexOf('activity') < resetTypes.indexOf('answer_reset'), true);
+    assert.equal(resetTypes.includes('answer_delta'), true);
+    assert.equal(resetTypes.includes('result'), true);
+    assert.equal(Object.hasOwn(reset.events.find((event) => event.type === 'result').result, 'activity'), false);
+  });
+
+  it('reads the upstream error field and keeps internal details out of the public event', () => {
+    const safe = publicAgentEvent({
+      type: 'error',
+      message: 'The assistant could not finish.',
+      token: 'secret-token',
+      trace: 'hidden',
+    });
+    assert.deepEqual(safe, {type: 'error', message: 'The assistant could not finish.'});
+    const internal = publicAgentEvent({
+      type: 'error',
+      error: 'Error: fail\n    at run (/home/app/agent.js:10:5)',
+      token: 'secret-token',
+    });
+    assert.deepEqual(internal, {type: 'error', message: 'The response did not finish.'});
+    assert.equal(JSON.stringify(internal).includes('secret-token'), false);
+    assert.equal(JSON.stringify(internal).includes('/home/app'), false);
+    const nested = publicAgentEvent({type: 'error', error: {message: 'Authorization: Bearer secret-token', stack: 'hidden'}});
+    assert.equal(nested.message, 'The response did not finish.');
+    assert.equal(JSON.stringify(nested).includes('Bearer'), false);
+
+    const lines = [];
+    const forwarder = createNdjsonForwarder({
+      secrets: ['secret-token'],
+      onLine(line) {
+        lines.push(line);
+      },
+    });
+    forwarder.push(
+      Buffer.from(
+        `${JSON.stringify({type: 'activity', step: 'understand', label: 'Understanding your question', elapsedMs: 29, plan: 'hidden'})}\n`,
+      ),
+    );
+    forwarder.push(
+      Buffer.from(
+        `${JSON.stringify({type: 'activity', step: 'understand', label: 'Understanding your question', elapsedMs: 30})}\n`,
+      ),
+    );
+    forwarder.push(Buffer.from(`${JSON.stringify({type: 'activity', step: 'docs', label: 'secret-token', elapsedMs: 10})}\n`));
+    forwarder.push(Buffer.from(`${JSON.stringify({type: 'answer_delta', delta: 'Use the guide.'})}\n`));
+    forwarder.end();
+    assert.equal(JSON.parse(lines[0]).type, 'activity');
+    assert.equal(JSON.parse(lines[0]).step, 'understand');
+    assert.equal(Object.hasOwn(JSON.parse(lines[0]), 'plan'), false);
+    assert.equal(lines.filter((line) => JSON.parse(line).type === 'activity').length, 1);
+    assert.equal(JSON.parse(lines.at(-1)).type, 'error');
+    assert.equal(lines.some((line) => line.includes('secret-token')), false);
+    assert.equal(lines.some((line) => line.includes('Use the guide')), false);
+  });
+
+  it('rejects activity values outside the allowed elapsed range', () => {
+    assert.equal(publicAgentEvent({type: 'activity', step: 'understand', label: 'Understanding your question', elapsedMs: 0}).elapsedMs, 0);
+    assert.equal(
+      publicAgentEvent({type: 'activity', step: 'write', label: 'Writing your answer', elapsedMs: 30 * 60 * 1000}).elapsedMs,
+      30 * 60 * 1000,
+    );
+    assert.equal(publicAgentEvent({type: 'activity', step: 'write', label: 'Writing your answer', elapsedMs: 30 * 60 * 1000 + 1}), null);
+    assert.equal(publicAgentEvent({type: 'activity', step: 'write', label: 'Writing your answer', elapsedMs: 1.5}), null);
+    assert.equal(publicAgentEvent({type: 'activity', step: 'write', label: 'Writing your answer', elapsedMs: '29'}), null);
+    assert.equal(publicAgentEvent({type: 'activity', step: 'write', label: '', elapsedMs: 29}), null);
+    assert.equal(publicAgentEvent({type: 'plan', step: 'understand', label: 'Understanding your question', elapsedMs: 29}), null);
   });
 });

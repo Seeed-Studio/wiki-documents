@@ -1,5 +1,11 @@
 import {isSafeHttpUrl} from './linkify.mjs';
-import {applyProgressEvent, finishProgress} from './progress.mjs';
+import {
+  applyActivityMilestone,
+  applyProgressEvent,
+  finishProgress,
+  markActivityGenerating,
+  replaceActivitySnapshot,
+} from './progress.mjs';
 import {sanitizeTurn} from './sessionState.mjs';
 
 export function createAnswerState(now) {
@@ -16,19 +22,29 @@ export function applyAnswerEvent(state, event, now) {
     return state;
   }
   if (event.type === 'delta' && typeof event.text === 'string' && event.text) {
-    return {...state, text: state.text + event.text};
+    return {...state, text: state.text + event.text, progress: markActivityGenerating(state.progress)};
   }
   if (event.type === 'reset') {
     return {...state, text: ''};
   }
+  if (event.type === 'activity') {
+    const progress = applyActivityMilestone(state.progress, event, state.startedAt);
+    if (!progress || progress === state.progress) {
+      return state;
+    }
+    return {...state, progress};
+  }
   if (event.type === 'result') {
     const text = typeof event.text === 'string' ? event.text : '';
+    const progress = Array.isArray(event.activity)
+      ? replaceActivitySnapshot(state.progress, event.activity, state.startedAt)
+      : state.progress;
     return {
       ...state,
       text,
       sources: safeSources(event.sources),
       turn: sanitizeTurn(event.turn),
-      progress: finishProgress(state.progress, 'completed', now),
+      progress: finishProgress(progress, 'completed', now),
     };
   }
   if (event.type === 'sources') {

@@ -4,7 +4,7 @@ const http = require('http');
 const https = require('https');
 const {StringDecoder} = require('string_decoder');
 
-const {publicAgentEvent, BUSY_MESSAGE, SESSION_MESSAGE} = require('./agentMock.cjs');
+const {createPublicEventStream, BUSY_MESSAGE, SESSION_MESSAGE} = require('./agentMock.cjs');
 
 const PUBLIC_ID = /^[A-Za-z0-9_-]{1,80}$/;
 const PRIVATE_ROUTE = /(^|\/)(trace|history|preview|operator)(\/|$)/i;
@@ -610,6 +610,7 @@ function createNdjsonForwarder({onLine, secrets}) {
   const decoder = new StringDecoder('utf8');
   let pending = '';
   let terminal = false;
+  const publish = createPublicEventStream();
   const emit = (raw) => {
     if (terminal) {
       return;
@@ -624,7 +625,7 @@ function createNdjsonForwarder({onLine, secrets}) {
     } catch {
       return;
     }
-    const event = publicAgentEvent(payload);
+    const event = publish(payload);
     if (!event) {
       return;
     }

@@ -1,5 +1,6 @@
 import {toPublicErrorText, WikiAIRequestError} from './errors.mjs';
 import {isPublicId} from './ids.mjs';
+import {ACTIVITY_LIMIT, normalizeActivityMilestone} from './progress.mjs';
 import {normalizeQuota} from './quota.mjs';
 
 const DEFAULT_MAX_EVENT_BYTES = 256 * 1024;
@@ -42,6 +43,23 @@ function publicStreamError(payload) {
   return 'The response did not finish.';
 }
 
+function publicActivitySnapshot(list) {
+  const steps = [];
+  const seen = new Set();
+  for (const entry of list) {
+    if (steps.length >= ACTIVITY_LIMIT) {
+      break;
+    }
+    const step = normalizeActivityMilestone(entry);
+    if (!step || seen.has(step.stepId)) {
+      continue;
+    }
+    seen.add(step.stepId);
+    steps.push({step: step.stepId, elapsedMs: step.elapsedMs});
+  }
+  return steps;
+}
+
 function publicResult(payload) {
   const result = payload && payload.result;
   const reply = result && result.reply;
@@ -52,7 +70,7 @@ function publicResult(payload) {
     return null;
   }
   const actions = result.actions && typeof result.actions === 'object' ? result.actions : {};
-  return {
+  const published = {
     conversationId: result.conversationId,
     turnId: result.turnId,
     attemptId: result.attemptId,
@@ -66,6 +84,10 @@ function publicResult(payload) {
       supportAvailable: actions.supportAvailable === true,
     },
   };
+  if (Array.isArray(result.activity)) {
+    published.activity = publicActivitySnapshot(result.activity);
+  }
+  return published;
 }
 
 export class NdjsonStreamParser {
@@ -74,6 +96,7 @@ export class NdjsonStreamParser {
     this.buffer = '';
     this.totalBytes = 0;
     this.terminal = null;
+    this.activitySteps = new Set();
     this.maxEventBytes = options.maxEventBytes || DEFAULT_MAX_EVENT_BYTES;
     this.maxTotalBytes = options.maxTotalBytes || DEFAULT_MAX_TOTAL_BYTES;
   }
@@ -159,6 +182,14 @@ export class NdjsonStreamParser {
     }
     if (payload.type === 'answer_reset') {
       return {type: 'answer_reset'};
+    }
+    if (payload.type === 'activity') {
+      const step = normalizeActivityMilestone(payload);
+      if (!step || this.activitySteps.has(step.stepId)) {
+        return null;
+      }
+      this.activitySteps.add(step.stepId);
+      return {type: 'activity', step: step.stepId, elapsedMs: step.elapsedMs};
     }
     if (payload.type === 'result') {
       const result = publicResult(payload);

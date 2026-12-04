@@ -1,17 +1,30 @@
 import assert from 'node:assert/strict';
+import {register} from 'node:module';
 import {describe, it} from 'node:test';
 import {streamChat} from '../../../src/components/WikiAI/api/client.mjs';
+import {LOCALES, translate} from '../../../src/components/WikiAI/i18n.mjs';
 import {planDefaultMock, streamMock} from '../../../src/components/WikiAI/api/mock.mjs';
 import {
+  applyActivityMilestone,
   applyProgressEvent,
+  finishProgress,
+  formatActivityDuration,
   formatProcessedDuration,
+  interruptProgress,
+  measuredProgressMs,
   nextProgressOpen,
   progressDefaultOpen,
   progressTitle,
+  replaceActivitySnapshot,
   resolveProgressOutcome,
+  sanitizeProgressData,
   visibleSteps,
 } from '../../../src/components/WikiAI/api/progress.mjs';
 import {answerContent, applyAnswerEvent, createAnswerState} from '../../../src/components/WikiAI/api/snapshot.mjs';
+import {streamWikiAgent} from '../../../src/components/WikiAI/api/wikiAgent.mjs';
+
+process.env.WIKI_AI_STUB_AUI = '1';
+await register(new URL('./jsx-loader.mjs', import.meta.url), import.meta.url);
 
 async function collect(generator) {
   const events = [];
@@ -203,5 +216,281 @@ describe('agent progress', () => {
     } finally {
       globalThis.fetch = original;
     }
+  });
+});
+
+const MILESTONES = [
+  {step: 'understand', elapsedMs: 29},
+  {step: 'docs', elapsedMs: 4897},
+  {step: 'verify', elapsedMs: 6325},
+  {step: 'write', elapsedMs: 27221},
+];
+
+function activityRun() {
+  let state = createAnswerState(1_000);
+  for (const milestone of MILESTONES.slice(0, 3)) {
+    state = applyAnswerEvent(state, {type: 'activity', ...milestone, label: '<b>hidden</b>', plan: 'secret'}, 1_100);
+  }
+  return state;
+}
+
+describe('real agent activity', () => {
+  it('shows planning, then generating, and keeps a manual choice', () => {
+    let state = activityRun();
+    assert.equal(state.progress.phase, 'planning');
+    assert.equal(state.progress.steps.length, 3);
+    assert.equal(JSON.stringify(state.progress).includes('hidden'), false);
+    assert.equal(JSON.stringify(state.progress).includes('secret'), false);
+    assert.equal(progressDefaultOpen('running', state.progress), true);
+    assert.equal(progressTitle('running', state.progress), 'Planning');
+    const duplicate = applyAnswerEvent(state, {type: 'activity', step: 'understand', elapsedMs: 40}, 1_200);
+    assert.equal(duplicate.progress, state.progress);
+    state = applyAnswerEvent(state, {type: 'activity', step: 'write', elapsedMs: 27221, description: '<script>'}, 1_300);
+    assert.equal(state.progress.phase, 'generating');
+    assert.equal(state.progress.steps.map((step) => step.stepId).join(','), 'understand,docs,verify,write');
+    assert.equal(progressDefaultOpen('running', state.progress), false);
+    assert.equal(progressTitle('running', state.progress), 'Generating');
+    assert.equal(nextProgressOpen(false, 'running', state.progress), false);
+    assert.equal(nextProgressOpen(true, 'running', state.progress), null);
+    assert.equal(nextProgressOpen(true, 'completed', state.progress), null);
+    state = applyAnswerEvent(state, {type: 'delta', text: 'Draft'}, 2_000);
+    state = applyAnswerEvent(state, {type: 'reset'}, 2_100);
+    assert.equal(state.text, '');
+    assert.equal(state.progress.phase, 'generating');
+    assert.equal(state.progress.steps.length, 4);
+    state = applyAnswerEvent(
+      state,
+      {
+        type: 'result',
+        text: 'Use the guide.',
+        sources: [],
+        activity: MILESTONES,
+        turn: {
+          conversationId: 'conv_example',
+          turnId: 'turn_example',
+          attemptId: 'attempt_example',
+          feedbackAvailable: true,
+          supportAvailable: false,
+        },
+      },
+      31_000,
+    );
+    assert.equal(state.text, 'Use the guide.');
+    assert.equal(state.progress.outcome, 'completed');
+    assert.equal(progressDefaultOpen('completed', state.progress), false);
+    assert.equal(formatActivityDuration(state.progress), 'Processed in 30 seconds');
+    assert.equal(progressTitle('completed', state.progress), 'Seeed Wiki activity · Processed in 30 seconds');
+    assert.notEqual(progressTitle('completed', state.progress), 'Processed in 27 seconds');
+    assert.equal(state.progress.steps.at(-1).elapsedMs, 27221);
+  });
+
+  it('enters generating on the first answer delta and restores a result-only snapshot', () => {
+    let state = applyAnswerEvent(createAnswerState(5_000), {type: 'activity', step: 'understand', elapsedMs: 29}, 5_100);
+    state = applyAnswerEvent(state, {type: 'delta', text: 'Draft'}, 5_200);
+    assert.equal(state.progress.phase, 'generating');
+    state = applyAnswerEvent(state, {type: 'reset'}, 5_300);
+    assert.equal(state.progress.phase, 'generating');
+    assert.equal(state.progress.steps[0].stepId, 'understand');
+    const retry = applyAnswerEvent(
+      createAnswerState(10_000),
+      {
+        type: 'result',
+        text: 'Use the guide.',
+        sources: [],
+        activity: [
+          {step: 'understand', elapsedMs: 29, plan: 'hidden'},
+          {step: 'understand', elapsedMs: 30},
+          {step: 'docs', elapsedMs: 4897},
+          {step: 'nope', elapsedMs: 1},
+          {step: 'write', elapsedMs: 27221},
+        ],
+        turn: {
+          conversationId: 'conv_example',
+          turnId: 'turn_example',
+          attemptId: 'attempt_saved',
+          feedbackAvailable: true,
+          supportAvailable: true,
+        },
+      },
+      10_400,
+    );
+    assert.deepEqual(
+      retry.progress.steps.map((step) => step.stepId),
+      ['understand', 'docs', 'write'],
+    );
+    assert.equal(retry.progress.startedAt, 10_000);
+    assert.equal(retry.progress.finishedAt, 10_400);
+    assert.equal(formatActivityDuration(retry.progress), 'Processed in less than a second');
+    assert.equal(JSON.stringify(retry.progress).includes('hidden'), false);
+    const stored = sanitizeProgressData(retry.progress);
+    assert.equal(stored.source, 'activity');
+    assert.equal(stored.steps.length, 3);
+  });
+
+  it('keeps partial activity on failure, stop, and refresh without inventing stages', () => {
+    const planning = activityRun().progress;
+    const failed = finishProgress(planning, 'failed', 8_000);
+    assert.equal(failed.steps.length, 3);
+    assert.equal(progressTitle('failed', failed), 'Could not finish');
+    assert.equal(visibleSteps(failed.steps, 'failed').every((step) => step.status === 'completed'), true);
+    assert.equal(resolveProgressOutcome(planning, {type: 'incomplete', reason: 'cancelled'}), 'cancelled');
+    assert.equal(progressTitle('cancelled', planning), 'Stopped');
+    const interrupted = interruptProgress(planning, 9_000);
+    assert.equal(interrupted.outcome, 'interrupted');
+    assert.equal(interrupted.steps.map((step) => step.stepId).join(','), 'understand,docs,verify');
+    assert.equal(interrupted.steps.every((step) => step.status === 'completed'), true);
+    const legacy = sanitizeProgressData({
+      steps: [{stepId: 'search_documentation', status: 'completed'}],
+      startedAt: 0,
+      finishedAt: 8_000,
+      outcome: 'completed',
+    });
+    assert.equal(legacy.source, undefined);
+    assert.equal(legacy.steps[0].label, 'Searching Wiki documentation');
+    assert.equal(progressTitle('completed', legacy), 'Processed in 8 seconds');
+    let kept = applyAnswerEvent(createAnswerState(1), {type: 'activity', step: 'docs', elapsedMs: 4897}, 2);
+    kept = applyAnswerEvent(
+      kept,
+      {
+        type: 'result',
+        text: 'Older reply',
+        sources: [],
+        turn: {
+          conversationId: 'conv_example',
+          turnId: 'turn_example',
+          attemptId: 'attempt_example',
+          feedbackAvailable: false,
+          supportAvailable: false,
+        },
+      },
+      3,
+    );
+    assert.equal(kept.progress.steps[0].stepId, 'docs');
+    assert.equal(kept.progress.outcome, 'completed');
+    assert.equal(kept.text, 'Older reply');
+    const empty = applyAnswerEvent(createAnswerState(1), {type: 'delta', text: 'Only text'}, 2);
+    assert.equal(empty.progress, null);
+    assert.equal(answerContent(empty).some((part) => part.name === 'agent-progress'), false);
+    const unknown = applyActivityMilestone(null, {type: 'activity', step: 'tool', elapsedMs: 1}, 1);
+    assert.equal(unknown, null);
+    const replaced = replaceActivitySnapshot(planning, [{step: 'docs', elapsedMs: 10}], 1_000);
+    assert.deepEqual(replaced.steps.map((step) => step.stepId), ['docs']);
+    assert.equal(replaceActivitySnapshot(legacy, [{step: 'understand', elapsedMs: 1}], 1), legacy);
+  });
+
+  it('uses localized activity copy and plain text for every language', async () => {
+    const keys = [
+      'progress.planning',
+      'progress.generating',
+      'progress.activityTitle',
+      'progress.activity.understand',
+      'progress.activity.understandDetail',
+      'progress.activity.docs',
+      'progress.activity.docsDetail',
+      'progress.activity.verify',
+      'progress.activity.verifyDetail',
+      'progress.activity.write',
+      'progress.activity.writeDetail',
+    ];
+    for (const locale of LOCALES) {
+      for (const key of keys) {
+        const text = translate(locale, key);
+        assert.equal(text.length > 0, true);
+        assert.notEqual(text, key);
+        assert.equal(text.includes('<'), false);
+      }
+      assert.equal(translate(locale, 'progress.activityWithDuration', {duration: '8s'}).includes('8s'), true);
+    }
+    assert.notEqual(translate('zh-CN', 'progress.planning'), translate('en', 'progress.planning'));
+    assert.notEqual(translate('ja', 'progress.activity.docsDetail'), translate('es', 'progress.activity.docsDetail'));
+
+    const React = (await import('react')).default;
+    const {renderToStaticMarkup} = await import('react-dom/server');
+    const AgentProgress = (await import('../../../src/components/WikiAI/components/AgentProgress.jsx')).default;
+    const {WikiUiProvider} = await import('../../../src/components/WikiAI/uiContext.jsx');
+    const planning = activityRun().progress;
+    const renderProgress = (data, locale, t) => {
+      globalThis.__WIKI_AI_AUI_MESSAGE = {status: {type: 'running'}};
+      const ui = {t: t || ((key, vars) => translate(locale, key, vars))};
+      return renderToStaticMarkup(
+        React.createElement(WikiUiProvider, {value: ui}, React.createElement(AgentProgress, {data})),
+      );
+    };
+    const open = renderProgress(planning, 'zh-CN');
+    assert.equal(open.includes('aria-expanded="true"'), true);
+    assert.equal(open.includes('规划中'), true);
+    assert.equal(open.includes('我在确认你需要哪方面的帮助。'), true);
+    assert.equal(open.includes('27221'), false);
+    const generating = applyAnswerEvent(activityRun(), {type: 'activity', step: 'write', elapsedMs: 27221}, 2_000).progress;
+    const closed = renderProgress(generating, 'en');
+    assert.equal(closed.includes('aria-expanded="false"'), true);
+    assert.equal(closed.includes('Generating'), true);
+    assert.equal(closed.includes('<ol'), false);
+    const completed = finishProgress(generating, 'completed', 31_000);
+    const done = renderProgress(completed, 'zh-CN');
+    assert.equal(done.includes('Seeed Wiki 活动 · 处理用时 30 秒'), true);
+    assert.equal(done.includes('27221'), false);
+    assert.equal(done.includes('aria-expanded="false"'), true);
+    const escaped = renderProgress(planning, 'en', (key) =>
+      key.endsWith('Detail') ? '<script>alert(1)</script>' : translate('en', key),
+    );
+    assert.equal(escaped.includes('<script>'), false);
+    assert.equal(escaped.includes('&lt;script&gt;alert(1)&lt;/script&gt;'), true);
+    const legacy = renderProgress(
+      {
+        steps: [{stepId: 'search_documentation', status: 'running', label: 'Searching Wiki documentation'}],
+        outcome: 'running',
+        startedAt: 0,
+        finishedAt: null,
+      },
+      'en',
+    );
+    assert.equal(legacy.includes('data-progress-phase="legacy"'), true);
+    assert.equal(legacy.includes('Seeed Wiki activity'), false);
+    assert.equal(legacy.includes('Working'), true);
+    assert.equal(legacy.includes('Searching Wiki documentation'), true);
+  });
+
+  it('applies a streamed activity list and a later snapshot from the agent client', async () => {
+    const payload = [
+      JSON.stringify({type: 'activity', step: 'understand', label: 'Understanding your question', elapsedMs: 29, plan: 'hidden'}),
+      JSON.stringify({type: 'activity', step: 'docs', label: 'Finding relevant information', elapsedMs: 4897}),
+      JSON.stringify({type: 'answer_delta', delta: 'Draft'}),
+      JSON.stringify({type: 'answer_reset'}),
+      JSON.stringify({type: 'answer_delta', delta: 'Use the guide.'}),
+      JSON.stringify({
+        type: 'result',
+        result: {
+          conversationId: 'conv_example',
+          turnId: 'turn_example',
+          attemptId: 'attempt_example',
+          reply: {text: 'Use the guide.', sources: [{url: 'https://wiki.seeedstudio.com/'}]},
+          actions: {feedbackAvailable: true, supportAvailable: false},
+          activity: MILESTONES,
+        },
+      }),
+    ].join('\n');
+    const events = [];
+    for await (const event of streamWikiAgent({
+      conversationId: 'conv_example',
+      turnId: 'turn_example',
+      message: 'How do I connect this board?',
+      url: 'http://127.0.0.1:9/agent',
+      fetchImpl: async () =>
+        new Response(payload, {status: 200, headers: {'Content-Type': 'application/x-ndjson'}}),
+    })) {
+      events.push(event);
+    }
+    let state = createAnswerState(0);
+    for (const event of events) {
+      state = applyAnswerEvent(state, event, event.type === 'result' || event.type === 'done' ? 30_000 : 1_000);
+    }
+    assert.equal(state.text, 'Use the guide.');
+    assert.deepEqual(
+      state.progress.steps.map((step) => step.stepId),
+      ['understand', 'docs', 'verify', 'write'],
+    );
+    assert.equal(state.progress.phase, 'generating');
+    assert.equal(measuredProgressMs(state.progress), 30_000);
   });
 });
