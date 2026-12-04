@@ -1,0 +1,214 @@
+/* This guide owns its surfaces; other reBot pages keep their existing styles. */
+.rebot-ros2-page {
+  --ros-accent: var(--ifm-color-primary);
+  --ros-border: var(--ifm-color-emphasis-300);
+  --ros-muted: var(--ifm-color-emphasis-700);
+  --ros-soft: var(--ifm-color-emphasis-100);
+  --ros-surface: var(--ifm-background-surface-color);
+  min-width: 0;
+}
+
+.rebot-ros2-page .ros-kicker {
+  margin: 1.5rem 0 0.7rem;
+  color: var(--ros-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.rebot-ros2-page h1 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.rebot-ros2-page .ros-title-line { display: block; }
+
+/* One uncropped product image at its natural 5507:4035 ratio. The frame clips. */
+.rebot-ros2-page .ros-product-image {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--ros-border);
+  border-radius: 18px;
+  background: #080b05;
+}
+
+.rebot-ros2-page .ros-product-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+}
+
+.rebot-ros2-page .ros-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 1rem 0 1.5rem;
+  padding: 1.1rem 0;
+  border: 1px solid var(--ros-border);
+  border-radius: 14px;
+  background: var(--ros-soft);
+}
+
+.rebot-ros2-page .ros-metrics > div {
+  min-width: 0;
+  padding: 0 0.65rem;
+  text-align: center;
+}
+
+.rebot-ros2-page .ros-metrics > div + div {
+  border-left: 1px solid var(--ros-border);
+}
+
+.rebot-ros2-page .ros-metrics dt {
+  color: var(--ros-muted);
+  font-size: 0.7rem;
+}
+
+.rebot-ros2-page .ros-metrics dd {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.rebot-ros2-page .ros-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.rebot-ros2-page .ros-actions .rebot-buy-button-group { margin: 0; }
+.rebot-ros2-page .ros-repo-link { font-size: 0.9rem; font-weight: 600; }
+
+.rebot-ros2-page .ros-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 1.5rem 0 0.8rem;
+}
+
+.rebot-ros2-page .ros-badges img { display: block; margin: 0; }
+.rebot-ros2-page .ros-capabilities { text-align: center; color: var(--ros-muted); font-size: 0.8rem; }
+
+.rebot-ros2-page .ros-path {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 1.6rem 0 2rem;
+}
+
+.rebot-ros2-page .ros-path a {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1rem;
+  border: 1px solid var(--ros-border);
+  border-radius: 12px;
+  color: var(--ifm-font-color-base);
+  background: var(--ros-surface);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rebot-ros2-page .ros-path span { color: var(--ros-accent); font-size: 0.72rem; letter-spacing: 0.08em; }
+.rebot-ros2-page .ros-path a:hover { border-color: var(--ros-accent); background: var(--ros-soft); }
+.rebot-ros2-page a:focus-visible { outline: 3px solid var(--ros-accent); outline-offset: 4px; }
+
+/* Software evidence stays uncropped at its natural 848:640 ratio. */
+.rebot-ros2-page .ros-demo {
+  margin: 2rem 0;
+  overflow: hidden;
+  border: 1px solid var(--ros-border);
+  border-radius: 12px;
+}
+
+.rebot-ros2-page .ros-demo img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
+.rebot-ros2-page .ros-demo figcaption { padding: 0.7rem 1rem; background: var(--ros-soft); color: var(--ros-muted); font-size: 0.78rem; }
+
+.rebot-ros2-page h2 {
+  margin: 3.5rem 0 1.4rem;
+  padding: 0.1rem 0 0.8rem 0.9rem;
+  border-left: 3px solid var(--ros-accent);
+  border-bottom: 1px solid var(--ros-border);
+  font-size: 1.7rem;
+  letter-spacing: -0.025em;
+}
+
+.rebot-ros2-page :is(h2, h3, h4) { scroll-margin-top: calc(var(--ifm-navbar-height) + 1.5rem); }
+
+.rebot-ros2-page .ros-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.rebot-ros2-page .ros-feature {
+  min-width: 0;
+  padding: 1.15rem;
+  border: 1px solid var(--ros-border);
+  border-radius: 14px;
+  background: var(--ros-surface);
+}
+
+.rebot-ros2-page .ros-feature > span { color: var(--ros-accent); font: 600 0.8rem var(--ifm-font-family-monospace); }
+.rebot-ros2-page .ros-feature h3 { margin: 1rem 0 0.7rem; font-size: 1.02rem; line-height: 1.4; }
+.rebot-ros2-page .ros-feature p { margin-bottom: 0; color: var(--ros-muted); font-size: 0.85rem; line-height: 1.75; }
+
+.rebot-ros2-page table {
+  display: table;
+  width: 100%;
+  margin: 1.5rem 0 2rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--ros-border);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 0.87rem;
+}
+
+.rebot-ros2-page :is(th, td) { padding: 0.8rem 0.9rem; border: 0; border-bottom: 1px solid var(--ros-border); overflow-wrap: anywhere; }
+.rebot-ros2-page th { background: var(--ros-soft); text-align: left; font-size: 0.76rem; letter-spacing: 0.03em; }
+.rebot-ros2-page tr:last-child td { border-bottom: 0; }
+.rebot-ros2-page td code { white-space: normal; }
+
+.rebot-ros2-page .rebot-step-flow { margin-top: 2rem; }
+.rebot-ros2-page .rebot-step-number { border-color: var(--ros-accent); color: var(--ros-accent); font-size: 0.85rem; }
+.rebot-ros2-page .rebot-step-content > :is(h3, h4) { margin-top: 0; padding-top: 0.25rem; font-size: 1.2rem; }
+.rebot-ros2-page .rebot-step-item:not(:last-child)::after { border-color: var(--ros-border); }
+.rebot-ros2-page .tabs-container { margin: 1.5rem 0 2rem; }
+.rebot-ros2-page .tabs { gap: 0.35rem; border-bottom: 1px solid var(--ros-border); }
+.rebot-ros2-page .tabs__item { padding: 0.8rem 1rem; font-size: 0.87rem; }
+.rebot-ros2-page .tabs__item--active { background: var(--ros-soft); border-radius: 10px 10px 0 0; }
+.rebot-ros2-page .theme-code-block { margin: 1rem 0 1.5rem; border: 1px solid var(--ros-border); border-radius: 12px; }
+
+@media (max-width: 1200px) {
+  .rebot-ros2-page .ros-features { grid-template-columns: 1fr; }
+  .rebot-ros2-page .ros-feature h3 { margin-top: 0.5rem; }
+}
+
+@media (max-width: 600px) {
+  .rebot-ros2-page h1 { font-size: 2rem; }
+  .rebot-ros2-page h2 { margin-top: 2.5rem; font-size: 1.45rem; }
+  .rebot-ros2-page .ros-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.25rem; }
+  .rebot-ros2-page .ros-metrics > div:nth-child(3) { border-left: 0; }
+  .rebot-ros2-page .ros-path { grid-template-columns: 1fr; }
+  .rebot-ros2-page .ros-path a { grid-template-columns: 1.6rem 1fr; align-items: center; }
+  .rebot-ros2-page table { display: block; max-width: 100%; overflow-x: auto; }
+  .rebot-ros2-page .tabs__item { padding: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rebot-ros2-page .rebot-buy-button-group *,
+  .rebot-ros2-page .rebot-buy-button-group *::before,
+  .rebot-ros2-page .rebot-buy-button-group *::after { animation: none !important; transition: none !important; }
+}
