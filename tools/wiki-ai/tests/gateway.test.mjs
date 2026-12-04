@@ -8,7 +8,7 @@ import {after, before, describe, it} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import {NdjsonStreamParser} from '../../../src/components/WikiAI/api/ndjson.mjs';
 import {LOCALES, translate} from '../../../src/components/WikiAI/i18n.mjs';
-import {shouldShowSupportEmailNotice} from '../../../src/components/WikiAI/api/supportTicket.mjs';
+import {shouldShowSupportEmailNotice, shouldShowSupportFollowUp} from '../../../src/components/WikiAI/api/supportTicket.mjs';
 import {
   VISITOR_HEADER as CLIENT_VISITOR_HEADER,
   clearVisitorToken,
@@ -1078,8 +1078,15 @@ describe('production gateway', {concurrency: false}, () => {
       'A confirmation email will be sent to the email address you provided.',
     );
     assert.equal(translate('zh-CN', 'support.emailConfirm'), '我们将向您填写的邮箱发送工单确认邮件。');
+    assert.equal(
+      translate('en', 'support.followUp'),
+      'Our technical support team will get back to you as soon as possible.',
+    );
+    assert.equal(translate('zh-CN', 'support.followUp'), '我们的技术支持团队将尽快与您联系。');
     for (const locale of LOCALES) {
       assert.notEqual(translate(locale, 'support.emailConfirm'), 'support.emailConfirm');
+      assert.notEqual(translate(locale, 'support.followUp'), 'support.followUp');
+      assert.notEqual(translate(locale, 'support.followUp'), translate(locale, 'support.emailConfirm'));
       assert.notEqual(translate(locale, 'error.closed'), 'error.closed');
       assert.notEqual(translate(locale, 'error.rateLimited'), 'error.rateLimited');
       assert.notEqual(translate(locale, 'error.visitor'), 'error.visitor');
@@ -1091,5 +1098,18 @@ describe('production gateway', {concurrency: false}, () => {
     assert.equal(shouldShowSupportEmailNotice({enabled: true, real: true, phase: 'created'}), true);
     assert.equal(shouldShowSupportEmailNotice({enabled: true, real: false, phase: 'created'}), false);
     assert.equal(shouldShowSupportEmailNotice({enabled: true, real: true, phase: 'submitting'}), false);
+    const liveCreated = {status: 'created', mode: 'live', ticketNumber: '88421'};
+    const liveCreatedWithoutNumber = {status: 'created', mode: 'live', ticketNumber: null};
+    const simulatedCreated = {status: 'created', mode: 'simulated', ticketNumber: '102486'};
+    assert.equal(shouldShowSupportFollowUp({phase: 'created', receipt: liveCreated, realWrites: true}), true);
+    assert.equal(shouldShowSupportFollowUp({phase: 'created', receipt: liveCreatedWithoutNumber, realWrites: true}), true);
+    assert.equal(shouldShowSupportFollowUp({phase: 'created', receipt: liveCreated, realWrites: false}), true);
+    assert.equal(shouldShowSupportFollowUp({phase: 'created', receipt: simulatedCreated, realWrites: true}), false);
+    assert.equal(shouldShowSupportFollowUp({phase: 'created', receipt: simulatedCreated, realWrites: false}), false);
+    assert.equal(shouldShowSupportFollowUp({phase: 'submitting', receipt: {status: 'submitting', mode: 'live'}, realWrites: true}), false);
+    assert.equal(shouldShowSupportFollowUp({phase: 'needs_review', receipt: {status: 'needs_review', mode: 'live', reference: 'ref_review'}, realWrites: true}), false);
+    assert.equal(shouldShowSupportFollowUp({phase: 'retryable', receipt: {status: 'retryable', mode: 'live'}, realWrites: true}), false);
+    assert.equal(shouldShowSupportFollowUp({phase: 'failed', receipt: liveCreated, realWrites: true}), false);
+    assert.equal(shouldShowSupportFollowUp({phase: 'created', receipt: null, realWrites: true}), false);
   });
 });

@@ -111,6 +111,10 @@ export function shouldShowSupportEmailNotice({enabled, real, phase} = {}) {
   return enabled === true && real === true && phase === 'created';
 }
 
+export function shouldShowSupportFollowUp({phase, receipt, realWrites} = {}) {
+  return phase === 'created' && receipt?.status === 'created' && supportCopyIsReal(receipt, realWrites);
+}
+
 export function canSubmitOfficialSupport({email, name, note} = {}) {
   if (!isValidSupportEmail(email)) {
     return false;

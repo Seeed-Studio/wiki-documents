@@ -133,6 +133,7 @@ const KEYS = [
   'error.visitor',
   'error.unavailable',
   'support.emailConfirm',
+  'support.followUp',
 ];
 
 function table(values) {
@@ -277,6 +278,7 @@ const EN = table([
   'This browser session is not valid. Start a new chat.',
   'The chat service is unavailable.',
   'A confirmation email will be sent to the email address you provided.',
+  'Our technical support team will get back to you as soon as possible.',
 ]);
 
 const ZH = table([
@@ -414,6 +416,7 @@ const ZH = table([
   '当前浏览器会话已失效，请重新开始对话。',
   '聊天服务暂时不可用。',
   '我们将向您填写的邮箱发送工单确认邮件。',
+  '我们的技术支持团队将尽快与您联系。',
 ]);
 
 const JA = table([
@@ -551,6 +554,7 @@ const JA = table([
   'このブラウザのセッションは無効です。新しいチャットを開始してください。',
   'チャットサービスは現在利用できません。',
   'ご記入のメールアドレスに、チケット確認メールをお送りします。',
+  'テクニカルサポートチームができるだけ早くご連絡します。',
 ]);
 
 const ES = table([
@@ -688,6 +692,7 @@ const ES = table([
   'La sesión de este navegador no es válida. Inicie un chat nuevo.',
   'El servicio de chat no está disponible.',
   'Enviaremos un correo de confirmación a la dirección de correo que indicó.',
+  'Nuestro equipo de soporte técnico se pondrá en contacto contigo lo antes posible.',
 ]);
 
 const PT = table([
@@ -825,6 +830,7 @@ const PT = table([
   'A sessão deste navegador não é válida. Inicie um novo chat.',
   'O serviço de chat não está disponível.',
   'Enviaremos um e-mail de confirmação para o endereço de e-mail que você informou.',
+  'Nossa equipe de suporte técnico entrará em contato com você o mais breve possível.',
 ]);
 
 export const LOCALES = ['en', 'zh-CN', 'ja', 'es', 'pt-BR'];

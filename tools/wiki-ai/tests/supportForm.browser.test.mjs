@@ -171,11 +171,19 @@ describe('support form in the browser', () => {
     assert.equal(screens.ready.includes('localStorage'), false);
     assert.equal(screens.created.includes('88421'), true);
     assert.equal(screens.created.includes(translate('zh-CN', 'support.emailConfirm')), false);
+    assert.equal(screens.created.includes(translate('zh-CN', 'support.followUp')), true);
     assert.equal(screens.emailNotice.includes(translate('zh-CN', 'support.emailConfirm')), true);
+    assert.equal(screens.emailNotice.includes(translate('zh-CN', 'support.followUp')), true);
     assert.equal(screens.noNumber.includes('88421'), false);
+    assert.equal(screens.noNumber.includes(translate('zh-CN', 'support.followUp')), true);
     assert.equal(screens.retryable.includes('should-not-display'), false);
     assert.equal(screens.review.includes('should-not-display'), false);
     assert.equal(screens.review.includes('ref_review'), true);
+    assert.equal(screens.review.includes(translate('zh-CN', 'support.followUp')), false);
+    assert.equal(screens.submitting.includes(translate('zh-CN', 'support.followUp')), false);
+    assert.equal(screens.retryable.includes(translate('zh-CN', 'support.followUp')), false);
+    assert.equal(screens.simulated.includes(translate('zh-CN', 'support.followUp')), false);
+    assert.equal(screens.summary.includes(translate('zh-CN', 'support.followUp')), false);
     assert.equal(screens.blocked.includes(translate('zh-CN', 'support.writeDisabled')), true);
     assert.match(screens.ready, /autoComplete="email"/);
     assert.match(screens.ready, /autoComplete="name"/);
@@ -220,8 +228,10 @@ describe('support form in the browser', () => {
       const createdDom = await dumpDom(`http://127.0.0.1:${port}/created.html`);
       assert.equal(createdDom.includes('88421'), true);
       assert.equal(createdDom.includes(translate('zh-CN', 'support.emailConfirm')), false);
+      assert.equal(createdDom.includes(translate('zh-CN', 'support.followUp')), true);
       const emailDom = await dumpDom(`http://127.0.0.1:${port}/emailNotice.html`);
       assert.equal(emailDom.includes(translate('zh-CN', 'support.emailConfirm')), true);
+      assert.equal(emailDom.includes(translate('zh-CN', 'support.followUp')), true);
       assert.equal(createdDom.includes(translate('zh-CN', 'support.copyNumber')), true);
       assert.match(createdDom, /type="submit"[^>]*disabled/);
       const noNumberDom = await dumpDom(`http://127.0.0.1:${port}/noNumber.html`);
@@ -231,6 +241,7 @@ describe('support form in the browser', () => {
       const submittingDom = await dumpDom(`http://127.0.0.1:${port}/submitting.html`);
       assert.equal(submittingDom.includes(translate('zh-CN', 'support.realSubmitting')), true);
       assert.equal(submittingDom.includes('88421'), false);
+      assert.equal(submittingDom.includes(translate('zh-CN', 'support.followUp')), false);
       const retryDom = await dumpDom(`http://127.0.0.1:${port}/retryable.html`);
       assert.equal(retryDom.includes(translate('zh-CN', 'support.realRetryable')), true);
       assert.equal(retryDom.includes(translate('zh-CN', 'support.retry')), true);
@@ -239,6 +250,7 @@ describe('support form in the browser', () => {
       assert.equal(reviewDom.includes('ref_review'), true);
       assert.equal(reviewDom.includes('should-not-display'), false);
       assert.equal(reviewDom.includes(translate('zh-CN', 'support.retry')), false);
+      assert.equal(reviewDom.includes(translate('zh-CN', 'support.followUp')), false);
       assert.match(reviewDom, /type="submit"[^>]*disabled/);
       const summaryDom = await dumpDom(`http://127.0.0.1:${port}/summary.html`);
       assert.equal(summaryDom.includes(translate('zh-CN', 'support.summaryUnavailable')), true);
@@ -248,6 +260,7 @@ describe('support form in the browser', () => {
       const simulatedDom = await dumpDom(`http://127.0.0.1:${port}/simulated.html`);
       assert.equal(simulatedDom.includes(translate('zh-CN', 'support.simulated')), true);
       assert.equal(simulatedDom.includes('102486'), true);
+      assert.equal(simulatedDom.includes(translate('zh-CN', 'support.followUp')), false);
       assert.equal(blockedDom.includes('Need a cable'), false);
       assert.equal(createdDom.includes('Need a cable'), false);
     } finally {

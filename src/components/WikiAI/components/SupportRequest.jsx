@@ -13,6 +13,7 @@ import {
   officialSupportTarget,
   shouldContinueSupportPoll,
   shouldShowSupportEmailNotice,
+  shouldShowSupportFollowUp,
   showsRealTicketNumber,
   submitOfficialSupport,
   supportBannerKey,
@@ -415,6 +416,9 @@ export default function SupportRequest({
         <p className={styles.supportNotice} role="status">
           {message}
         </p>
+      ) : null}
+      {shouldShowSupportFollowUp({phase, receipt, realWrites}) ? (
+        <p className={styles.supportNotice}>{t('support.followUp')}</p>
       ) : null}
       {shouldShowSupportEmailNotice({enabled: ui?.supportEmailNotice === true, real: realWrites, phase}) ? (
         <p className={styles.supportNotice}>{t('support.emailConfirm')}</p>
