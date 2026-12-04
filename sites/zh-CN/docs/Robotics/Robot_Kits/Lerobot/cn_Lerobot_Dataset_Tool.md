@@ -88,7 +88,7 @@ LeRobot 提供 `convert_dataset_v21_to_v30` 转换脚本，用于把已有的 v2
 在已安装 LeRobot 的环境中执行以下命令，将 Hub 上的 v2.1 数据集转换为 v3.0：
 
 ```bash
-python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id=<HF_USER/DATASET_ID>
+python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id="HF_USER/DATASET_ID"
 ```
 
 </div>
