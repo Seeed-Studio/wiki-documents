@@ -15,7 +15,7 @@ slug: /recamera_pro_aoi_demo
 sku: 10003420
 sidebar_position: 2
 last_update:
-  date: 12/2/2026
+  date: 12/3/2026
   author: Rick
 url: https://wiki.seeedstudio.com/cn/recamera_pro_aoi_demo/
 createdAt: '2026-11-13'
@@ -115,12 +115,12 @@ updatedAt: '2026-12-02'
 | 1 | reCamera Pro | RV1126B、reCamera OS | 1 | 视觉处理和应用运行 |
 | 2 | reCamera Pro 底板 | 带 J7 10 针 MX1.25 排针 | 1 | 提供 UART4 和电源 |
 | 3 | Seeed XIAO ESP32-C5 | 支持 MicroPython 的开发板 | 1 | 转盘控制器 |
-| 4 | DS3218 数字舵机 | 20 kg·cm，50 Hz PWM | 1 | 驱动四槽转盘旋转 |
+| 4 | DS3218 数字舵机 | 20 kg·cm，**270° 版本**，50 Hz PWM | 1 | 驱动转盘旋转 |
 | 5 | WS2812B LED 灯环 | 16 个灯珠，5 V | 1 | 通过/失败判定指示器 |
 | 6 | 电源 | 5 V / 4 A 直流适配器 | 1 | 为舵机和 LED 灯环供电（不是 USB！） |
 | 7 | MX1.25 线缆 | 10 针线缆或单根引线 | 1 | 引出 J7 接口 |
 | 8 | 杜邦线 | 根据需要选择母头/公头 | 约 6 | XIAO ↔ J7 / 舵机 / LED |
-| 9 | 转盘 | 4 个 PCB 槽位，3D 打印 | 1 | 安装在舵机摇臂上 |
+| 9 | 舵机转盘（3D 打印件） | Ø160 × 5 mm，PETG（PLA 可用） | 1 | STL 见开源仓库 [`hardware/servo_disc_160mm_DS3218_v4.stl`](https://github.com/xr686/recamera-pro-aoi-demo/blob/main/hardware/servo_disc_160mm_DS3218_v4.stl)——层高 0.2 mm、壁 3 圈、**100% 填充**、免支撑；用 4× **M3×5** 螺丝锁附在 DS3218 的 25T 舵盘上 |
 | 10 | PCB 测试样板 | 元件数量已知的电路板 | 4 | 1 块完整 + 3 块移除部分元件 |
 | 11 | 2020 铝型材 | 15 cm | 2 | 框架立柱 |
 | 12 | 2020 铝型材 | 30 cm | 1 | 框架底梁 |
@@ -146,7 +146,7 @@ updatedAt: '2026-12-02'
 - 一台配备 **Python 3.8+**、`pip` 和 SSH/SCP 客户端的电脑（Linux/macOS/Windows）。`install.py` 还需要 `paramiko`；XIAO 烧录脚本需要 `esptool` 和 `mpremote`（由 `prep.sh` 安装）。
 - 上方[物料清单](#硬件准备)中列出的部件，包括用于舵机和 LED 灯环的 **5 V / 4 A 电源**。
 - 4 块 PCB 测试样板：一块**完好的参考板**（工位 1）和三块移除了部分元件的板（工位 2–4）。布局相同的板效果最佳——所有工位共用同一个标准模板。
-- 一个通过 3D 打印或其他方式制作的四槽转盘，安装在 DS3218 舵机摇臂上，并使每块 PCB 平放在镜头下方。
+- 一个安装在 DS3218 舵机摇臂上、使每块 PCB 平放在镜头下方的 3D 打印转盘——最终版 STL（v4，Ø160 × 5 mm）已收录在开源仓库 [`hardware/`](https://github.com/xr686/recamera-pro-aoi-demo/tree/main/hardware) 目录（PETG 优先、100% 填充；锁附请用 **M3×5** 螺丝——M3×8 会顶到舵机外壳）。
 ## 接线
 
 reCamera Pro 和 XIAO 之间仅连接**三根信号线**（TX、RX、GND）。舵机和 LED 灯环由外部 5 V 电源供电，切勿由 XIAO 或摄像头供电。
@@ -660,7 +660,7 @@ scp root@<BOARD_IP>:/tmp/aoi-logs.tar.gz .
 ## 资源
 
 - 完整源代码、脚本和文档：**[github.com/xr686/recamera-pro-aoi-demo](https://github.com/xr686/recamera-pro-aoi-demo)**
-- 接线表和照片：[`docs/wiring.md`](https://github.com/xr686/recamera-pro-aoi-demo/blob/main/docs/wiring.md) · 物料清单：[`docs/bom.md`](https://github.com/xr686/recamera-pro-aoi-demo/blob/main/docs/bom.md)
+- 接线表和照片：[`docs/wiring.md`](https://github.com/xr686/recamera-pro-aoi-demo/blob/main/docs/wiring.md) · 物料清单：[`docs/bom.md`](https://github.com/xr686/recamera-pro-aoi-demo/blob/main/docs/bom.md) · 转盘打印件 STL 与打印说明：[`hardware/`](https://github.com/xr686/recamera-pro-aoi-demo/tree/main/hardware)
 - 开发板脚本指南：[`board-scripts/README.md`](https://github.com/xr686/recamera-pro-aoi-demo/blob/main/board-scripts/README.md) · 固件指南：[`xiao-firmware/README.md`](https://github.com/xr686/recamera-pro-aoi-demo/blob/main/xiao-firmware/README.md)
 - 相关 Wiki 页面：[通过 HTTP 或 UART 发送检测结果](/cn/recamera_pro_http_uart/) · [上传和配置 RKNN 模型](/cn/recamera_pro_rknn_upload/) · [终端、SSH 和调试 UART](/cn/recamera_pro_terminal/)
 - 模型来源：[lukemitter7/Component-Detection](https://huggingface.co/datasets/lukemitter7/Component-Detection) 第 5 版 · 流程灵感来源：[MukeshSankhla/Edge-Ai-Vision-Inspection](https://github.com/MukeshSankhla/Edge-Ai-Vision-Inspection)
