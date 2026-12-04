@@ -1,6 +1,6 @@
 ---
 description: "Gerencie conjuntos de dados gravados com o Seeed SO-101. Encontre comandos e exemplos do LeRobot para excluir episódios, dividir, mesclar, converter e visualizar conjuntos de dados."
-title: "Ferramentas de conjuntos de dados LeRobot para Seeed SO-101"
+title: "Ferramentas de conjuntos de dados do LeRobot para Seeed SO-101"
 keywords: ["Seeed SO-101","ferramentas de conjuntos de dados lerobot SO-101","LeRobot","Hugging Face","Braço","Robótica"]
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_dataset_tool
@@ -19,7 +19,7 @@ import '/src/css/rebot-wiki-style.css';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Ferramentas de conjuntos de dados LeRobot para Seeed SO-101
+# Ferramentas de conjuntos de dados do LeRobot para Seeed SO-101
 
 <div align="center">
   <img
@@ -56,7 +56,7 @@ Os exemplos seguem a [implementação da ferramenta de conjuntos de dados Seeed 
 | --- | --- |
 | [Excluir episódios](#excluir-episódios) | Remover episódios por índice. |
 | [Dividir um conjunto de dados](#dividir-um-conjunto-de-dados) | Dividir dados por fração ou índice de episódio. |
-| [Mesclar conjuntos de dados](#mesclar-conjuntos-de-dados) | Combinar vários conjuntos de dados em um novo conjunto. |
+| [Mesclar conjuntos de dados](#mesclar-conjuntos-de-dados) | Combinar vários conjuntos de dados em um novo conjunto de dados. |
 | [Remover recursos](#remover-recursos) | Remover recursos selecionados, como imagens de uma câmera. |
 | [Converter em vídeo](#converter-em-vídeo) | Codificar quadros de imagem como vídeo e, opcionalmente, enviar o resultado ao Hugging Face Hub. |
 | [Visualizar um conjunto de dados online](#visualizar-um-conjunto-de-dados-online) | Visualizar um conjunto de dados enviado no navegador. |
@@ -64,7 +64,7 @@ Os exemplos seguem a [implementação da ferramenta de conjuntos de dados Seeed 
 
 </div>
 
-## Ferramentas de conjuntos de dados Seeed SO-101: migrar da v2.1 para a v3.0
+## Ferramentas de conjuntos de dados do Seeed SO-101: migrar da v2.1 para a v3.0
 
 O LeRobot fornece o script `convert_dataset_v21_to_v30` para migrar um conjunto de dados existente da v2.1 para o formato v3.0. O script agrega arquivos Parquet e MP4 de cada episódio em fragmentos maiores e grava os deslocamentos e metadados dos episódios.
 
@@ -90,7 +90,7 @@ Confirme o ID do repositório do conjunto de dados no Hugging Face Hub no format
 Execute o comando a seguir em um ambiente com o LeRobot instalado para converter o conjunto de dados v2.1 hospedado no Hub para a v3.0:
 
 ```bash
-python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id=<HF_USER/DATASET_ID>
+python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id="HF_USER/DATASET_ID"
 ```
 
 </div>
@@ -102,7 +102,7 @@ python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id=<HF_USER/DATASET_
     <h4>Verifique os arquivos migrados</h4>
     <p className="rebot-step-label">Etapa 3</p>
 
-Após a conversão, verifique se fragmentos agregados como `file-000.parquet` e `file-000.mp4` aparecem no diretório do conjunto de dados e confirme que `meta/episodes/*` foi atualizado para arquivos Parquet divididos em blocos, contendo durações, tarefas e deslocamentos de bytes/quadros de cada episódio.
+Após a conversão, verifique se fragmentos agregados como `file-000.parquet` e `file-000.mp4` aparecem no diretório do conjunto de dados e confirme que `meta/episodes/*` foi atualizado para Parquet dividido em blocos, contendo durações, tarefas e deslocamentos de bytes/quadros de cada episódio.
 
 </div>
 </section>
@@ -111,7 +111,7 @@ Após a conversão, verifique se fragmentos agregados como `file-000.parquet` e 
 
 <details className="rebot-demo-details">
 
-<summary>Visualizar a organização dos arquivos e metadados</summary>
+<summary>Ver a organização dos arquivos e metadados</summary>
 
 <div className="wiki-responsive-table" role="group" aria-label="Before migration (v2.1), After migration (v3.0)" tabIndex={0}>
 
@@ -119,7 +119,7 @@ Após a conversão, verifique se fragmentos agregados como `file-000.parquet` e 
 | --- | --- |
 | Arquivos Parquet por episódio (`episode_000000.parquet`, `episode_000001.parquet`, …) | Fragmentos Parquet agregados (`file-000.parquet`, …) |
 | Arquivos MP4 por episódio (`episode_000000.mp4`, `episode_000001.mp4`, …) | Fragmentos MP4 agregados (`file-000.mp4`, …) |
-| Caminho existente dos metadados dos episódios `meta/episodes/*` | Atualizado para arquivos Parquet divididos em blocos, contendo durações, tarefas e deslocamentos de bytes/quadros de cada episódio |
+| Caminho existente dos metadados dos episódios `meta/episodes/*` | Atualizado para Parquet dividido em blocos, contendo durações, tarefas e deslocamentos de bytes/quadros de cada episódio |
 
 </div>
 
@@ -182,7 +182,7 @@ lerobot-edit-dataset \
 <Tabs defaultValue="fractions">
 <TabItem value="fractions" label="Dividir por fração">
 
-Este exemplo aloca cerca de 80%, 10% e 10% dos episódios aos conjuntos de treinamento, teste e validação.
+Este exemplo aloca aproximadamente 80%, 10% e 10% dos episódios aos conjuntos de treinamento, teste e validação.
 
 ```bash
 # Split by fractions (e.g. 80% train, 10% test, 10% val)
@@ -207,7 +207,7 @@ lerobot-edit-dataset \
 </TabItem>
 </Tabs>
 
-Cada divisão acrescenta seu nome ao ID de entrada, por exemplo, `lerobot/pusht_train`. Esses exemplos salvam os resultados localmente. O envio requer `--push_to_hub true`.
+Cada divisão acrescenta seu nome ao ID de entrada, por exemplo, `lerobot/pusht_train`. Estes exemplos salvam os resultados localmente. O envio requer `--push_to_hub true`.
 
 ## Mesclar conjuntos de dados
 
@@ -220,7 +220,7 @@ lerobot-edit-dataset \
 
 <div className="wiki-responsive-table" role="group" aria-label="Option, Example value, Purpose" tabIndex={0}>
 
-| Opção | Valor de exemplo | Finalidade |
+| Opção | Exemplo de valor | Finalidade |
 | --- | --- | --- |
 | `--new_repo_id` | `lerobot/pusht_merged` | ID do novo conjunto de dados mesclado. |
 | `--operation.type` | `merge` | Mesclar conjuntos de dados. |
@@ -354,7 +354,7 @@ lerobot-edit-dataset \
 
 | Opção | Finalidade |
 | --- | --- |
-| `--new_root` | Diretório de saída local personalizado. |
+| `--new_root` | Diretório local de saída personalizado. |
 | `--operation.rgb_encoder.vcodec` | Codec de vídeo RGB, como `h264`, `hevc` ou `libsvtav1`. |
 | `--operation.rgb_encoder.pix_fmt` | Formato de pixel do vídeo RGB, como `yuv420p`. |
 | `--operation.rgb_encoder.g` | Intervalo entre quadros-chave. |
