@@ -63,6 +63,7 @@ on:
 env:
   NODE_OPTIONS: --max-old-space-size=6144
   DOCUSAURUS_IGNORE_SSG_WARNINGS: "true"
+  WIKI_AI_API_ORIGIN: "https://omega-agent.seeed.cc"
   
 jobs:
   test-deploy:
@@ -102,7 +103,7 @@ jobs:
       
       - uses: actions/setup-node@v3
         with:
-          node-version: 20
+          node-version: 22
           cache: yarn
 
       - name: Add extra swap (4G)
