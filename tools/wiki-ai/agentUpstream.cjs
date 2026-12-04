@@ -11,6 +11,7 @@ const PRIVATE_ROUTE = /(^|\/)(trace|history|preview|operator)(\/|$)/i;
 const WRITE_DISABLED_CODE = 'agent_write_disabled';
 const JSON_TIMEOUT_MS = 30000;
 const CHAT_TIMEOUT_MS = 120000;
+const CHAT_MODELS = new Set(['default', 'flash', 'pro']);
 // The support summary may use three model attempts of up to 8 seconds, and Zoho still creates the ticket after that.
 const SUPPORT_TIMEOUT_MS = 90000;
 const MAX_EVENT_BYTES = 256 * 1024;
@@ -661,13 +662,31 @@ function createNdjsonForwarder({onLine, secrets}) {
   };
 }
 
-function pipeAgentChat({agent, token, payload, res, extraHeaders}) {
-  const endpoint = agentEndpoint(agent.upstreamUrl, '/api/v1/chat');
-  const body = JSON.stringify({
+function readChatModel(payload) {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload) || !Object.prototype.hasOwnProperty.call(payload, 'model')) {
+    return {ok: true, model: undefined};
+  }
+  if (!CHAT_MODELS.has(payload.model)) {
+    return {ok: false};
+  }
+  return {ok: true, model: payload.model};
+}
+
+function chatRequestBody(payload) {
+  const body = {
     conversationId: payload.conversationId,
     turnId: payload.turnId,
     message: payload.message,
-  });
+  };
+  if (CHAT_MODELS.has(payload.model)) {
+    body.model = payload.model;
+  }
+  return body;
+}
+
+function pipeAgentChat({agent, token, payload, res, extraHeaders}) {
+  const endpoint = agentEndpoint(agent.upstreamUrl, '/api/v1/chat');
+  const body = JSON.stringify(chatRequestBody(payload));
   const secrets = [agent.apiKey, token].filter(Boolean);
   const transport = endpoint.protocol === 'https:' ? https : http;
   return new Promise((resolve) => {
@@ -849,5 +868,6 @@ module.exports = {
   normalizeSupportRequest,
   createNdjsonForwarder,
   pipeAgentChat,
+  readChatModel,
   isPublicId,
 };

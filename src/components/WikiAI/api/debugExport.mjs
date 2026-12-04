@@ -3,7 +3,7 @@ import {isSafeHttpUrl} from './linkify.mjs';
 import {readTurn} from './sessionState.mjs';
 import {readConversation} from '../storage/conversation.mjs';
 
-export const WIKI_AI_VERSION = '0.4.4-wiki-ai-chat-poc';
+export const WIKI_AI_VERSION = '0.4.5-wiki-ai-chat-poc';
 
 const INCOMPLETE_REASONS = new Set(['cancelled', 'tool-calls', 'length', 'content-filter', 'other', 'error']);
 const API_MODES = new Set(['mock', 'real', 'agent']);
@@ -181,7 +181,7 @@ function turnFromQuestion(message) {
 function fillAnswer(turn, message) {
   const status = recordedStatus(message.status);
   const turnIds = recordedTurn(message);
-  return {
+  const filled = {
     ...turn,
     answer: recordedText(message.content),
     status: status.status,
@@ -193,6 +193,10 @@ function fillAnswer(turn, message) {
     durationMs: recordedDuration(message.content),
     sources: recordedSources(message.content),
   };
+  if (turnIds.model) {
+    filled.model = turnIds.model;
+  }
+  return filled;
 }
 
 function recordedText(content) {
@@ -266,9 +270,9 @@ function recordedError(status) {
 function recordedTurn(message) {
   const turn = readTurn(message);
   if (!turn) {
-    return {turnId: null, attemptId: null};
+    return {turnId: null, attemptId: null, model: null};
   }
-  return {turnId: turn.turnId, attemptId: turn.attemptId};
+  return {turnId: turn.turnId, attemptId: turn.attemptId, model: turn.model || null};
 }
 
 function recordedDuration(content) {

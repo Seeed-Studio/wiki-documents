@@ -1,4 +1,4 @@
-import {isPublicId} from './ids.mjs';
+import {isModelProfile, isPublicId} from './ids.mjs';
 
 const RECEIPT_STATUS = new Set(['created', 'submitting', 'retryable', 'needs_review']);
 
@@ -21,7 +21,7 @@ export function sanitizeTurn(value) {
     return null;
   }
   const rating = value.rating === 'like' || value.rating === 'dislike' ? value.rating : null;
-  return {
+  const turn = {
     conversationId: value.conversationId,
     turnId: value.turnId,
     attemptId: value.attemptId,
@@ -29,6 +29,10 @@ export function sanitizeTurn(value) {
     supportAvailable: value.supportAvailable === true,
     rating,
   };
+  if (isModelProfile(value.model)) {
+    turn.model = value.model;
+  }
+  return turn;
 }
 
 export function readTurn(message) {
@@ -51,7 +55,14 @@ function sanitizePending(value) {
   if (!message || message.length > 12000) {
     return null;
   }
-  return {turnId: value.turnId, message};
+  const pending = {turnId: value.turnId, message};
+  if (Object.prototype.hasOwnProperty.call(value, 'model')) {
+    if (!isModelProfile(value.model)) {
+      return null;
+    }
+    pending.model = value.model;
+  }
+  return pending;
 }
 
 function sanitizeRatings(value) {

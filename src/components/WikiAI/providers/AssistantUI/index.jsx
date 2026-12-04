@@ -13,7 +13,7 @@ import {isSafeHttpUrl} from '../../api/linkify.mjs';
 import {lastUserQuestion} from '../../api/mock.mjs';
 import {messagesForModel} from '../../api/modelMessages.mjs';
 import {streamChat} from '../../api/client.mjs';
-import {resolveOutgoingTurn} from '../../api/ids.mjs';
+import {canChangeThinking, pendingRetryForOutcome, planAgentRequest} from '../../api/ids.mjs';
 import {consumeMockQuota, isQuotaExhausted, limitActions, normalizeQuota, shouldShowRemaining} from '../../api/quota.mjs';
 import {sanitizeAgentSession} from '../../api/sessionState.mjs';
 import {setDebugLiveSource} from '../../api/debugExport.mjs';
@@ -24,11 +24,12 @@ import {officialSupportTarget} from '../../api/supportTicket.mjs';
 import wikiAiConfig from '../../config';
 import {ERROR_MESSAGE_KEYS} from '../../i18n.mjs';
 import SourceCard from '../../components/SourceCard';
+import ThinkingButton from '../../components/ThinkingButton';
 import AgentProgress from '../../components/AgentProgress';
 import MessageActions from '../../components/MessageActions';
 import SupportRequest, {SupportEntry} from '../../components/SupportRequest';
 import {createWaitClock} from '../../api/waitClock.mjs';
-import {createCoalescedSaver, readConversation, saveSnapshot} from '../../storage/conversation.mjs';
+import {createCoalescedSaver, readConversation, readThinkingEnabled, saveSnapshot, setThinkingEnabled} from '../../storage/conversation.mjs';
 import {createHistoryAdapter} from '../../storage/historyAdapter.mjs';
 import {useWikiT, useWikiUi, WikiUiProvider} from '../../uiContext.jsx';
 import styles from '../../styles.module.css';
@@ -43,6 +44,7 @@ function readMeta(conversationId) {
     return {
       quota: read.record.quota || null,
       session: sanitizeAgentSession(read.record.agentSession),
+      thinkingEnabled: readThinkingEnabled(read.record),
     };
   } catch {
     return {quota: null, session: null};
@@ -210,6 +212,28 @@ function MessageRow() {
   return null;
 }
 
+function ThinkingControl() {
+  const t = useWikiT();
+  const ui = useWikiUi();
+  const running = useAuiState((state) => state.thread.isRunning);
+  const pressed = ui?.thinkingEnabled === true;
+  const locked = !canChangeThinking(running);
+  return (
+    <ThinkingButton
+      pressed={pressed}
+      disabled={locked}
+      label={t('composer.thinking')}
+      title={t(pressed ? 'composer.thinkingOn' : 'composer.thinkingOff')}
+      onClick={() => {
+        if (locked) {
+          return;
+        }
+        ui?.onThinkingChange?.(!pressed);
+      }}
+    />
+  );
+}
+
 function ComposerActions() {
   const t = useWikiT();
   const running = useAuiState((state) => state.thread.isRunning);
@@ -284,7 +308,10 @@ function Thread({onOpenSupport}) {
               maxLength={maxLength}
               rows={2}
             />
-            <ComposerActions />
+            <div className={styles.composerBar}>
+              <ThinkingControl />
+              <ComposerActions />
+            </div>
           </ComposerPrimitive.Root>
         </>
       )}
@@ -305,6 +332,8 @@ export default function AssistantUIPanel({mode, conversationId, onStorageStatus,
   const quotaRef = useRef(meta.quota);
   const agentSessionRef = useRef(meta.session);
   const [quota, setQuota] = useState(meta.quota);
+  const [thinkingEnabled, setThinkingEnabledState] = useState(meta.thinkingEnabled === true);
+  const thinkingRef = useRef(thinkingEnabled);
   const [sessionStatus, setSessionStatus] = useState(meta.session?.status || 'active');
   const [ratings, setRatings] = useState(meta.session?.ratings || {});
   const [supportMap, setSupportMap] = useState(meta.session?.support || {});
@@ -313,6 +342,7 @@ export default function AssistantUIPanel({mode, conversationId, onStorageStatus,
   onStatusRef.current = onStorageStatus;
   onCountRef.current = onMessageCount;
   quotaRef.current = quota;
+  thinkingRef.current = thinkingEnabled;
   agentSessionRef.current = meta.session && agentSessionRef.current ? agentSessionRef.current : meta.session;
 
   const reportStatus = (result) => {
@@ -338,7 +368,23 @@ export default function AssistantUIPanel({mode, conversationId, onStorageStatus,
     repository: runtimeRef.current ? runtimeRef.current.thread.export() : {headId: null, messages: []},
     agentSession: agentSessionRef.current,
     quota: quotaRef.current,
+    thinkingEnabled: thinkingRef.current === true,
   });
+
+  const changeThinking = (next) => {
+    const running = Boolean(runtimeRef.current && runtimeRef.current.thread.getState().isRunning);
+    if (!canChangeThinking(running)) {
+      return;
+    }
+    const enabled = next === true;
+    thinkingRef.current = enabled;
+    setThinkingEnabledState(enabled);
+    if (saverRef.current) {
+      saverRef.current.save(currentSnapshot(), {immediate: true});
+      return;
+    }
+    reportStatus(setThinkingEnabled(enabled));
+  };
 
   const rememberRating = (attemptId, rating) => {
     const nextRatings = {...(agentSessionRef.current?.ratings || {})};
@@ -377,6 +423,7 @@ export default function AssistantUIPanel({mode, conversationId, onStorageStatus,
         let failure = null;
         let question = '';
         let turn = null;
+        let fixedModel = null;
         const stillCurrent = () =>
           !controller.signal.aborted &&
           conversationRef.current === requestConversationId &&
@@ -389,7 +436,11 @@ export default function AssistantUIPanel({mode, conversationId, onStorageStatus,
             agentSessionRef.current = sanitizeAgentSession({
               ...(agentSessionRef.current || {}),
               server: true,
-              pendingRetry: nextOutcome === 'done' ? null : {turnId: turn.turnId, message: question},
+              pendingRetry: pendingRetryForOutcome(nextOutcome, {
+                turnId: turn.turnId,
+                message: question,
+                model: fixedModel,
+              }),
             });
           }
           reportStatus(
@@ -426,11 +477,18 @@ export default function AssistantUIPanel({mode, conversationId, onStorageStatus,
               );
             }
             question = assertAgentMessage(lastUserQuestion(messagesForModel(messages)));
-            turn = resolveOutgoingTurn({pendingRetry: session.pendingRetry, message: question});
+            const planned = planAgentRequest({
+              pendingRetry: session.pendingRetry,
+              message: question,
+              thinkingEnabled: thinkingRef.current === true,
+            });
+            turn = {turnId: planned.turnId, reused: planned.reused};
+            fixedModel = planned.model;
             for await (const event of streamWikiAgent({
               conversationId: requestConversationId,
               turnId: turn.turnId,
               message: question,
+              model: fixedModel,
               signal: controller.signal,
             })) {
               if (!stillCurrent()) {
@@ -546,6 +604,7 @@ export default function AssistantUIPanel({mode, conversationId, onStorageStatus,
             claimedRevision,
             agentSession: record.agentSession,
             quota: record.quota,
+            thinkingEnabled: thinkingRef.current === true,
           }),
         );
       },
@@ -597,10 +656,12 @@ export default function AssistantUIPanel({mode, conversationId, onStorageStatus,
       sessionStatus,
       ratings,
       support: supportMap,
+      thinkingEnabled,
+      onThinkingChange: changeThinking,
       rememberRating,
       rememberSupport,
     }),
-    [mode, quota, sessionStatus, ratings, supportMap],
+    [mode, quota, sessionStatus, ratings, supportMap, thinkingEnabled],
   );
 
   return (

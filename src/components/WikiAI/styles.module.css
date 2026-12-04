@@ -102,6 +102,8 @@
 .choiceActive,
 .send,
 .stop,
+.thinking,
+.thinkingOn,
 .suggestion,
 .actionButton,
 .actionIconButton,
@@ -361,26 +363,48 @@
 
 .composer {
   display: flex;
+  flex-direction: column;
   flex-shrink: 0;
-  align-items: flex-end;
-  gap: 8px;
+  align-items: stretch;
+  gap: 4px;
   min-width: 0;
-  padding-top: 8px;
+  margin: 8px 0;
+  padding: 8px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 14px;
   background-color: #ffffff;
 }
 
+.composer:focus-within {
+  border-color: var(--seeed-deep-teal, #003a4a);
+}
+
+.composerBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 2px 2px 0;
+}
+
 .input {
-  flex: 1;
+  box-sizing: border-box;
+  width: 100%;
   min-width: 0;
   min-height: 44px;
   max-height: 120px;
   resize: vertical;
-  border: 1px solid var(--ifm-color-emphasis-300);
-  border-radius: 10px;
-  padding: 8px 10px;
-  background-color: #ffffff;
+  border: 0;
+  border-radius: 8px;
+  padding: 4px 6px;
+  background-color: transparent;
   color: #1c1e21;
   font: inherit;
+}
+
+.input:focus {
+  outline: none;
 }
 
 .send,
@@ -392,6 +416,51 @@
   background: var(--seeed-deep-teal, #003a4a);
   color: #fff;
   cursor: pointer;
+}
+
+.thinking,
+.thinkingOn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid #d7dee4;
+  border-radius: 999px;
+  background: #f4f7f5;
+  color: #3d4a50;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.thinkingOn {
+  border-color: var(--seeed-bright-green, #8fc31f);
+  background: var(--seeed-bright-green, #8fc31f);
+  color: var(--seeed-deep-teal, #003a4a);
+}
+
+.thinking:disabled,
+.thinkingOn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.thinking:focus-visible,
+.thinkingOn:focus-visible {
+  outline: 2px solid #003a4a;
+  outline-offset: 2px;
+}
+
+.thinkingIcon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
 }
 
 .stop {
@@ -946,6 +1015,7 @@
 :global(html[data-theme='dark']) .thread,
 :global(html[data-theme='dark']) .viewport,
 :global(html[data-theme='dark']) .composer,
+:global(html[data-theme='dark']) .thinking,
 :global(html[data-theme='dark']) .footer,
 :global(html[data-theme='dark']) .input,
 :global(html[data-theme='dark']) .suggestion,
@@ -954,6 +1024,26 @@
 :global(html[data-theme='dark']) .supportPreview {
   background-color: var(--ifm-background-color, #1b1b1d);
   color: var(--ifm-font-color-base);
+}
+
+:global(html[data-theme='dark']) .input {
+  border: 0;
+  background-color: transparent;
+}
+
+:global(html[data-theme='dark']) .composer:focus-within {
+  border-color: #d5dde2;
+}
+
+:global(html[data-theme='dark']) .thinking {
+  border-color: var(--ifm-color-emphasis-300);
+  background: transparent;
+  color: var(--ifm-font-color-base);
+}
+
+:global(html[data-theme='dark']) .thinking:focus-visible,
+:global(html[data-theme='dark']) .thinkingOn:focus-visible {
+  outline-color: #d5dde2;
 }
 
 :global(html[data-theme='dark']) .assistantMessage {
@@ -1092,6 +1182,11 @@
   .controlLabel {
     width: auto;
     flex-basis: auto;
+  }
+
+  .thinking,
+  .thinkingOn {
+    padding: 0 10px;
   }
 }
 

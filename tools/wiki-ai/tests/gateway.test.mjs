@@ -52,7 +52,15 @@ function close(server) {
 
 function startFake() {
   const hits = {chat: 0, support: 0, feedback: 0, sessions: 0};
-  const seen = {authorization: '', token: ''};
+  const seen = {authorization: '', token: '', chats: []};
+  const withModel = (result, body) => {
+    if (body && (body.model === 'default' || body.model === 'flash' || body.model === 'pro')) {
+      result.model = body.model;
+      result.modelId = 'internal-model-should-not-leak';
+      result.provider = 'internal-provider';
+    }
+    return result;
+  };
   let sessions = 0;
   const server = http.createServer((req, res) => {
     const chunks = [];
@@ -86,6 +94,12 @@ function startFake() {
       }
       if (url.startsWith('/api/v1/chat')) {
         hits.chat += 1;
+        seen.chats.push({
+          conversationId: body.conversationId,
+          turnId: body.turnId,
+          message: body.message,
+          model: body.model,
+        });
         const conversationId = body.conversationId;
         const turnId = body.turnId;
         if (body.message === 'fail') {
@@ -131,7 +145,7 @@ function startFake() {
             {type: 'answer_delta', delta: 'Hello'},
             {
               type: 'result',
-              result: {
+              result: withModel({
                 conversationId,
                 turnId,
                 attemptId: `attempt_${turnId}`,
@@ -152,7 +166,7 @@ function startFake() {
                   {step: 'write', label: 'Writing your answer', description: 'I am writing.', elapsedMs: 27221},
                   {step: 'unknown', label: 'nope', elapsedMs: 1},
                 ],
-              },
+              }, body),
             },
           ];
           for (const line of lines) {
@@ -171,13 +185,13 @@ function startFake() {
           res.write(
             `${JSON.stringify({
               type: 'result',
-              result: {
+              result: withModel({
                 conversationId,
                 turnId,
                 attemptId: `attempt_${turnId}`,
                 reply: {text: 'Guide', sources: [{url: 'https://wiki.seeedstudio.com/'}]},
                 actions: {feedbackAvailable: true, supportAvailable: true},
-              },
+              }, body),
             })}\n`,
           );
           res.end();
@@ -334,8 +348,12 @@ async function createSession(stack, ip, headers = {}) {
   });
 }
 
-async function chat(stack, {token, conversationId, turnId, message, ip}) {
+async function chat(stack, {token, conversationId, turnId, message, ip, model}) {
   const started = Date.now();
+  const body = {conversationId, turnId, message};
+  if (model !== undefined) {
+    body.model = model;
+  }
   while (Date.now() - started < 4000) {
     const response = await request({
       port: stack.port,
@@ -343,7 +361,7 @@ async function chat(stack, {token, conversationId, turnId, message, ip}) {
       requestPath: '/api/wiki-ai/agent/chat',
       token,
       ip,
-      body: {conversationId, turnId, message},
+      body,
     });
     let code = '';
     try {
@@ -1196,5 +1214,77 @@ describe('production gateway', {concurrency: false}, () => {
     assert.equal(shouldShowSupportFollowUp({phase: 'retryable', receipt: {status: 'retryable', mode: 'live'}, realWrites: true}), false);
     assert.equal(shouldShowSupportFollowUp({phase: 'failed', receipt: liveCreated, realWrites: true}), false);
     assert.equal(shouldShowSupportFollowUp({phase: 'created', receipt: null, realWrites: true}), false);
+  });
+
+  it('rejects an illegal model before the agent and shares the five-turn quota', async () => {
+    const ip = nextIp();
+    const created = await createSession(stack, ip);
+    const token = created.headers['x-wiki-ai-visitor'];
+    const conversationId = JSON.parse(created.body).conversationId;
+    const chatsBefore = stack.fake.hits.chat;
+    for (const model of ['hidden', 'gemini-2.5-pro', '', 'Flash', 1, null, ['pro']]) {
+      const rejected = await chat(stack, {token, conversationId, turnId: 'turn_bad_model', message: 'Hello', ip, model});
+      assert.equal(rejected.status, 400);
+      assert.equal(JSON.parse(rejected.body).error.code, 'bad_model');
+      assert.equal(rejected.body.includes(AGENT_KEY), false);
+    }
+    assert.equal(stack.fake.hits.chat, chatsBefore);
+    const profiles = ['flash', 'pro', 'flash', 'pro', 'flash'];
+    for (let index = 0; index < profiles.length; index += 1) {
+      const done = await chat(stack, {
+        token,
+        conversationId,
+        turnId: `turn_model_${index + 1}`,
+        message: index === 0 ? 'activity' : 'Hello',
+        ip,
+        model: profiles[index],
+      });
+      assert.equal(done.status, 200);
+      assert.equal(quotaFrom(done.body).used, index + 1);
+      const result = events(done.body).find((event) => event.type === 'result').result;
+      assert.equal(result.model, profiles[index]);
+      assert.equal(Object.hasOwn(result, 'modelId'), false);
+      assert.equal(Object.hasOwn(result, 'provider'), false);
+      assert.equal(result.actions.feedbackAvailable, true);
+      assert.equal(result.actions.supportAvailable, true);
+      assert.equal(done.body.includes('internal-model-should-not-leak'), false);
+      assert.equal(done.body.includes('internal-provider'), false);
+      if (index === 0) {
+        assert.equal(events(done.body).some((event) => event.type === 'activity'), true);
+      }
+    }
+    const forwarded = stack.fake.seen.chats.filter((entry) => entry.conversationId === conversationId);
+    assert.deepEqual(
+      forwarded.map((entry) => entry.model),
+      profiles,
+    );
+    const replay = await chat(stack, {
+      token,
+      conversationId,
+      turnId: 'turn_model_1',
+      message: 'activity',
+      ip,
+      model: 'flash',
+    });
+    assert.equal(replay.status, 200);
+    assert.equal(quotaFrom(replay.body).used, 5);
+    const blocked = await chat(stack, {
+      token,
+      conversationId,
+      turnId: 'turn_model_6',
+      message: 'Hello',
+      ip,
+      model: 'pro',
+    });
+    assert.equal(blocked.status, 429);
+    assert.equal(JSON.parse(blocked.body).error.code, 'quota_exhausted');
+    const omitted = await createSession(stack, ip, {[VISITOR_HEADER]: token});
+    const omittedId = JSON.parse(omitted.body).conversationId;
+    const legacy = await chat(stack, {token, conversationId: omittedId, turnId: 'turn_legacy', message: 'Hello', ip});
+    assert.equal(legacy.status, 200);
+    const legacyForwarded = stack.fake.seen.chats.find((entry) => entry.turnId === 'turn_legacy');
+    assert.equal(Object.hasOwn(legacyForwarded, 'model'), true);
+    assert.equal(legacyForwarded.model, undefined);
+    assert.equal(Object.hasOwn(events(legacy.body).find((event) => event.type === 'result').result, 'model'), false);
   });
 });

@@ -132,7 +132,6 @@ describe('Wiki Agent protocol', {concurrency: false}, () => {
         message: 'How do I connect this board?',
         messages: [{role: 'user', content: 'SECRET_HISTORY'}],
         locale: 'zh-CN',
-        model: 'hidden',
       },
     });
     assert.equal(chat.status, 200);
@@ -189,6 +188,89 @@ describe('Wiki Agent protocol', {concurrency: false}, () => {
     assert.equal(missing.status, 403);
     assert.equal(missing.body.includes('conversationToken'), false);
     assert.notEqual(missing.status, 201);
+  });
+
+  it('switches flash and pro inside one mock conversation', async () => {
+    const created = await request({port, method: 'POST', path: '/api/wiki-ai/agent/sessions', body: {}});
+    const session = JSON.parse(created.body);
+    const cookie = cookieHeader(created);
+    const ask = (turnId, message, model) =>
+      request({
+        port,
+        method: 'POST',
+        path: '/api/wiki-ai/agent/chat',
+        headers: {Cookie: cookie},
+        body: {conversationId: session.conversationId, turnId, message, ...(model ? {model} : {})},
+      });
+    const hidden = await ask('turn_hidden', 'How do I connect this board?', 'hidden');
+    assert.equal(hidden.status, 400);
+    assert.equal(JSON.parse(hidden.body).error.code, 'bad_model');
+    const flash = await ask('turn_flash', 'How do I connect this board?', 'flash');
+    const pro = await ask('turn_pro', 'What is the pinout?', 'pro');
+    const again = await ask('turn_flash_2', 'How do I connect this board?', 'flash');
+    for (const [response, model] of [
+      [flash, 'flash'],
+      [pro, 'pro'],
+      [again, 'flash'],
+    ]) {
+      assert.equal(response.status, 200);
+      const lines = response.body.trim().split('\n').map((line) => JSON.parse(line));
+      assert.deepEqual(
+        lines.filter((line) => line.type === 'activity').map((line) => line.step),
+        ['understand', 'docs', 'verify', 'write'],
+      );
+      const result = lines.find((line) => line.type === 'result').result;
+      assert.equal(result.conversationId, session.conversationId);
+      assert.equal(result.model, model);
+      assert.equal(result.actions.feedbackAvailable, true);
+      assert.equal(result.actions.supportAvailable, true);
+      assert.equal(response.body.includes('gemini'), false);
+    }
+    assert.notEqual(
+      flash.body.trim().split('\n').map((line) => JSON.parse(line)).find((line) => line.type === 'result').result.turnId,
+      pro.body.trim().split('\n').map((line) => JSON.parse(line)).find((line) => line.type === 'result').result.turnId,
+    );
+    const replay = await ask('turn_pro', 'What is the pinout?', 'pro');
+    const replayResult = replay.body.trim().split('\n').map((line) => JSON.parse(line)).find((line) => line.type === 'result').result;
+    const proResult = pro.body.trim().split('\n').map((line) => JSON.parse(line)).find((line) => line.type === 'result').result;
+    assert.equal(replayResult.attemptId, proResult.attemptId);
+    assert.equal(replayResult.model, 'pro');
+    const conflict = await ask('turn_pro', 'What is the pinout?', 'flash');
+    assert.equal(conflict.status, 200);
+    const conflictLine = conflict.body.trim().split('\n').map((line) => JSON.parse(line))[0];
+    assert.equal(conflictLine.type, 'error');
+    assert.equal(conflict.body.includes('attempt_'), false);
+    const rated = await request({
+      port,
+      method: 'POST',
+      path: '/api/wiki-ai/agent/feedback',
+      headers: {Cookie: cookie},
+      body: {
+        conversationId: session.conversationId,
+        turnId: proResult.turnId,
+        attemptId: proResult.attemptId,
+        rating: 'dislike',
+      },
+    });
+    assert.equal(rated.status, 200);
+    assert.equal(JSON.parse(rated.body).rating, 'dislike');
+    const ticket = await request({
+      port,
+      method: 'POST',
+      path: '/api/wiki-ai/agent/support-tickets',
+      headers: {Cookie: cookie},
+      body: {
+        conversationId: session.conversationId,
+        turnId: proResult.turnId,
+        attemptId: proResult.attemptId,
+        email: 'person@example.com',
+        name: 'Ada',
+        note: 'Need the pinout',
+      },
+    });
+    assert.equal(ticket.status, 200);
+    assert.equal(JSON.parse(ticket.body).status, 'created');
+    assert.equal(ticket.body.includes('person@example.com'), false);
   });
 
   it('streams activity milestones and replays a saved answer as result only', async () => {

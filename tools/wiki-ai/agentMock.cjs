@@ -7,6 +7,7 @@ const BUSY_MESSAGE =
   'The assistant is busy with another reply, or the service is at capacity. This is not a conversation limit.';
 const SESSION_MESSAGE = 'This chat is no longer available on the server. Start a new chat to continue.';
 const ACTIVITY_STEPS = new Set(['understand', 'docs', 'verify', 'write']);
+const MODEL_PROFILES = new Set(['default', 'flash', 'pro']);
 const ACTIVITY_LABEL_MAX = 200;
 const ACTIVITY_DESCRIPTION_MAX = 500;
 const ACTIVITY_ELAPSED_MAX = 30 * 60 * 1000;
@@ -200,6 +201,9 @@ function publicAgentEvent(event) {
       supportAvailable: event.result.actions?.supportAvailable === true,
     },
   };
+  if (MODEL_PROFILES.has(event.result.model)) {
+    result.model = event.result.model;
+  }
   if (Object.prototype.hasOwnProperty.call(event.result, 'activity')) {
     const activity = publicActivityList(event.result.activity);
     if (activity) {
@@ -247,7 +251,7 @@ function activitySnapshot(entries) {
   });
 }
 
-function resultEvent(session, turnId, attemptId, text, activity) {
+function resultEvent(session, turnId, attemptId, text, activity, model) {
   const result = {
     conversationId: session.conversationId,
     turnId,
@@ -262,13 +266,16 @@ function resultEvent(session, turnId, attemptId, text, activity) {
       supportAvailable: true,
     },
   };
+  if (MODEL_PROFILES.has(model)) {
+    result.model = model;
+  }
   if (activity) {
     result.activity = activity;
   }
   return {type: 'result', result};
 }
 
-function scriptFor(session, turnId, attemptId, message) {
+function scriptFor(session, turnId, attemptId, message, model) {
   if (message === 'simulate-reset' || message === 'simulate-activity-reset') {
     const milestones = [ACTIVITY_MILESTONES[0], ACTIVITY_MILESTONES[1]];
     return [
@@ -278,7 +285,7 @@ function scriptFor(session, turnId, attemptId, message) {
       {type: 'answer_delta', delta: 'Use the'},
       {type: 'trace', secret: session.token},
       {type: 'answer_delta', delta: ' guide.'},
-      resultEvent(session, turnId, attemptId, 'Use the guide.'),
+      resultEvent(session, turnId, attemptId, 'Use the guide.', undefined, model),
     ];
   }
   if (message === 'simulate-error') {
@@ -310,7 +317,7 @@ function scriptFor(session, turnId, attemptId, message) {
       activityEvent(milestones[0]),
       activityEvent(verify),
       {type: 'answer_delta', delta: 'Use the guide.'},
-      resultEvent(session, turnId, attemptId, 'Use the guide.', activitySnapshot([milestones[0], verify])),
+      resultEvent(session, turnId, attemptId, 'Use the guide.', activitySnapshot([milestones[0], verify]), model),
     ];
   }
   if (message === 'simulate-activity-invalid') {
@@ -327,7 +334,7 @@ function scriptFor(session, turnId, attemptId, message) {
         {step: 'docs', label: 'Finding relevant information', elapsedMs: 4897},
         {step: 'not-real', label: 'nope', elapsedMs: 3, trace: session.token},
         {step: 'verify', label: 'Checking the details', description: 'Optional detail', elapsedMs: 6325},
-      ]),
+      ], model),
     ];
   }
   if (message === 'simulate-activity' || message === 'simulate-activity-replay') {
@@ -335,7 +342,7 @@ function scriptFor(session, turnId, attemptId, message) {
       ...ACTIVITY_MILESTONES.map(activityEvent),
       {type: 'answer_delta', delta: 'Use the guide.'},
       {type: 'trace', secret: session.token},
-      resultEvent(session, turnId, attemptId, 'Use the guide.', activitySnapshot(ACTIVITY_MILESTONES)),
+      resultEvent(session, turnId, attemptId, 'Use the guide.', activitySnapshot(ACTIVITY_MILESTONES), model),
     ];
   }
   return [
@@ -343,7 +350,7 @@ function scriptFor(session, turnId, attemptId, message) {
     {type: 'answer_delta', delta: 'Use the'},
     {type: 'trace', secret: session.token},
     {type: 'answer_delta', delta: ' guide.'},
-    resultEvent(session, turnId, attemptId, 'Use the guide.', activitySnapshot(ACTIVITY_MILESTONES)),
+    resultEvent(session, turnId, attemptId, 'Use the guide.', activitySnapshot(ACTIVITY_MILESTONES), model),
   ];
 }
 
@@ -435,11 +442,15 @@ function createAgentMock() {
     return session;
   }
 
-  function openChat({visitorId, token, conversationId, turnId, message}) {
+  function openChat({visitorId, token, conversationId, turnId, message, model}) {
     state.networkCalls += 0;
     if (!isPublicId(conversationId) || !isPublicId(turnId) || typeof message !== 'string') {
       return {status: 400, body: {error: {message: 'The request is invalid.', code: 'bad_request'}}};
     }
+    if (model !== undefined && !MODEL_PROFILES.has(model)) {
+      return {status: 400, body: {error: {message: 'The request is invalid.', code: 'bad_model'}}};
+    }
+    const profile = MODEL_PROFILES.has(model) ? model : 'default';
     const trimmed = message.trim();
     if (!trimmed || trimmed.length > 12000) {
       return {
@@ -453,8 +464,9 @@ function createAgentMock() {
     }
     const saved = session.answers.get(turnId);
     if (saved) {
-      if (saved.message !== trimmed) {
-        return {status: 400, body: {error: {message: 'This turn is already used.', code: 'turn_reused'}}};
+      const savedModel = MODEL_PROFILES.has(saved.model) ? saved.model : 'default';
+      if (saved.message !== trimmed || savedModel !== profile) {
+        return {status: 200, events: [{type: 'error', message: 'This turn is already used.'}]};
       }
       if (saved.replay === 'result') {
         const result = saved.events.find((event) => event.type === 'result');
@@ -466,7 +478,7 @@ function createAgentMock() {
       return {status: 429, body: {error: {message: BUSY_MESSAGE, code: 'http_429'}}};
     }
     const attemptId = `attempt_${randomHex(8)}`;
-    const events = scriptFor(session, turnId, attemptId, trimmed);
+    const events = scriptFor(session, turnId, attemptId, trimmed, profile);
     const replay = trimmed === 'simulate-activity-replay' ? 'result' : '';
     session.running = true;
     return {
@@ -475,7 +487,7 @@ function createAgentMock() {
       finish() {
         const terminal = events.find((event) => event.type === 'result');
         if (terminal) {
-          session.answers.set(turnId, {message: trimmed, attemptId, events, rating: null, replay});
+          session.answers.set(turnId, {message: trimmed, model: profile, attemptId, events, rating: null, replay});
         }
         session.running = false;
       },

@@ -20,6 +20,7 @@ const {
   requestAgentSupport,
   normalizeSupportRequest,
   pipeAgentChat,
+  readChatModel,
   isPublicId: isAgentPublicId,
 } = require('./agentUpstream.cjs');
 const HOST = '127.0.0.1';
@@ -386,12 +387,18 @@ function handleAgentRequest({config, agentMock, tokenStore, sessionKey, req, res
         reply(result.status, result.body);
         return;
       }
+      const modelChoice = readChatModel(payload);
+      if (!modelChoice.ok) {
+        reply(400, {error: {message: 'The request is invalid.', code: 'bad_model'}});
+        return;
+      }
       const opened = agentMock.openChat({
         visitorId,
         token,
         conversationId,
         turnId: payload.turnId,
         message: payload.message,
+        model: modelChoice.model,
       });
       if (opened.status !== 200) {
         reply(opened.status, opened.body);
@@ -692,10 +699,15 @@ function handleRealAgentRequest({
       if (!token) {
         return;
       }
+      const modelChoice = readChatModel(payload);
+      if (!modelChoice.ok) {
+        reply(400, {error: {message: 'The request is invalid.', code: 'bad_model'}});
+        return;
+      }
       const result = await pipeAgentChat({
         agent,
         token,
-        payload: {conversationId, turnId, message},
+        payload: {conversationId, turnId, message, model: modelChoice.model},
         res,
         extraHeaders: {...(headers || {}), ...(cookieHeader || {})},
       });

@@ -406,6 +406,36 @@ describe('real Wiki Agent upstream', {concurrency: false}, () => {
           res.end();
           return;
         }
+        if (message === 'model-profile' || message === 'model-omit' || message === 'model-illegal') {
+          const conversationId = body && body.conversationId;
+          const turnId = body && body.turnId;
+          const profile = body && (body.model === 'default' || body.model === 'flash' || body.model === 'pro') ? body.model : 'default';
+          const result = {
+            conversationId,
+            turnId,
+            attemptId: 'attempt_model',
+            reply: {text: 'Real guide.', sources: [{url: 'https://wiki.seeedstudio.com/'}]},
+            actions: {feedbackAvailable: true, supportAvailable: true},
+            modelId: 'gemini-secret',
+            provider: 'google',
+          };
+          if (message === 'model-profile') {
+            result.model = profile;
+          } else if (message === 'model-illegal') {
+            result.model = 'gemini-2.5-pro';
+          }
+          res.writeHead(200, {'Content-Type': 'application/x-ndjson'});
+          res.end(
+            [
+              JSON.stringify({type: 'activity', step: 'understand', label: 'Understanding your question', elapsedMs: 29}),
+              JSON.stringify({type: 'activity', step: 'docs', label: 'Finding relevant information', elapsedMs: 40}),
+              JSON.stringify({type: 'activity', step: 'verify', label: 'Checking the details', elapsedMs: 50}),
+              JSON.stringify({type: 'activity', step: 'write', label: 'Writing your answer', elapsedMs: 60}),
+              JSON.stringify({type: 'result', result}),
+            ].join('\n') + '\n',
+          );
+          return;
+        }
         if (message === 'boom') {
           res.writeHead(200, {'Content-Type': 'application/x-ndjson'});
           res.write(`${JSON.stringify({type: 'answer_delta', delta: 'Partial'})}\n`);
@@ -644,6 +674,102 @@ describe('real Wiki Agent upstream', {concurrency: false}, () => {
       assert.equal(missing.status, 403);
       assert.match(missing.body, /no longer available/);
       assert.equal(requests.length, missingCount);
+    } finally {
+      await close(started.proxy);
+      fs.rmSync(started.file, {force: true});
+    }
+  });
+
+  it('forwards flash or pro, keeps a legal result model, and rejects anything else', async () => {
+    const started = await startAgentProxy({
+      enabled: true,
+      upstreamUrl: `http://127.0.0.1:${upstreamPort}`,
+      apiKey: AGENT_KEY,
+    });
+    try {
+      const created = await request({port: started.port, method: 'POST', path: '/api/wiki-ai/agent/sessions', body: {}});
+      const cookie = cookieHeader(created);
+      const session = JSON.parse(created.body);
+      const beforeInvalid = requests.length;
+      for (const model of ['hidden', 'gemini-2.5-pro', '', 1, null, ['pro']]) {
+        const rejected = await request({
+          port: started.port,
+          method: 'POST',
+          path: '/api/wiki-ai/agent/chat',
+          headers: {Cookie: cookie},
+          body: {conversationId: session.conversationId, turnId: 'turn_bad_model', message: 'Hello', model},
+        });
+        assert.equal(rejected.status, 400);
+        assert.equal(JSON.parse(rejected.body).error.code, 'bad_model');
+        assert.equal(rejected.body.includes(AGENT_KEY), false);
+        assert.equal(rejected.body.includes(TOKEN), false);
+      }
+      assert.equal(requests.length, beforeInvalid);
+
+      const flash = await request({
+        port: started.port,
+        method: 'POST',
+        path: '/api/wiki-ai/agent/chat',
+        headers: {Cookie: cookie},
+        body: {conversationId: session.conversationId, turnId: 'turn_flash', message: 'model-profile', model: 'flash'},
+      });
+      assert.equal(flash.status, 200);
+      const flashForwarded = requests.at(-1);
+      assert.deepEqual(flashForwarded.body, {
+        conversationId: session.conversationId,
+        turnId: 'turn_flash',
+        message: 'model-profile',
+        model: 'flash',
+      });
+      const flashLines = flash.body.trim().split('\n').map((line) => JSON.parse(line));
+      assert.deepEqual(
+        flashLines.filter((line) => line.type === 'activity').map((line) => line.step),
+        ['understand', 'docs', 'verify', 'write'],
+      );
+      const flashResult = flashLines.find((line) => line.type === 'result').result;
+      assert.equal(flashResult.model, 'flash');
+      assert.equal(flashResult.actions.feedbackAvailable, true);
+      assert.equal(flashResult.actions.supportAvailable, true);
+      assert.equal(flash.body.includes('gemini-secret'), false);
+      assert.equal(flash.body.includes('google'), false);
+      assert.equal(Object.hasOwn(flashResult, 'modelId'), false);
+      assert.equal(Object.hasOwn(flashResult, 'provider'), false);
+
+      const pro = await request({
+        port: started.port,
+        method: 'POST',
+        path: '/api/wiki-ai/agent/chat',
+        headers: {Cookie: cookie},
+        body: {conversationId: session.conversationId, turnId: 'turn_pro', message: 'model-profile', model: 'pro'},
+      });
+      assert.equal(requests.at(-1).body.model, 'pro');
+      assert.equal(pro.body.trim().split('\n').map((line) => JSON.parse(line)).find((line) => line.type === 'result').result.model, 'pro');
+
+      const omittedCount = requests.length;
+      const omitted = await request({
+        port: started.port,
+        method: 'POST',
+        path: '/api/wiki-ai/agent/chat',
+        headers: {Cookie: cookie},
+        body: {conversationId: session.conversationId, turnId: 'turn_default', message: 'model-omit'},
+      });
+      assert.equal(requests.length, omittedCount + 1);
+      assert.equal(Object.hasOwn(requests.at(-1).body, 'model'), false);
+      assert.equal(Object.hasOwn(omitted.body.trim().split('\n').map((line) => JSON.parse(line)).find((line) => line.type === 'result').result, 'model'), false);
+      assert.equal(omitted.body.includes('gemini-secret'), false);
+
+      const illegal = await request({
+        port: started.port,
+        method: 'POST',
+        path: '/api/wiki-ai/agent/chat',
+        headers: {Cookie: cookie},
+        body: {conversationId: session.conversationId, turnId: 'turn_illegal_result', message: 'model-illegal', model: 'default'},
+      });
+      assert.equal(requests.at(-1).body.model, 'default');
+      const illegalResult = illegal.body.trim().split('\n').map((line) => JSON.parse(line)).find((line) => line.type === 'result').result;
+      assert.equal(Object.hasOwn(illegalResult, 'model'), false);
+      assert.equal(illegalResult.reply.text, 'Real guide.');
+      assert.equal(illegal.body.includes('gemini-2.5-pro'), false);
     } finally {
       await close(started.proxy);
       fs.rmSync(started.file, {force: true});
@@ -1515,7 +1641,7 @@ describe('real Wiki Agent upstream', {concurrency: false}, () => {
       });
       assert.equal(JSON.stringify(exported).includes('person@example.com'), false);
       assert.equal(JSON.stringify(exported).includes('Please help'), false);
-      assert.equal(exported.version, '0.4.4-wiki-ai-chat-poc');
+      assert.equal(exported.version, '0.4.5-wiki-ai-chat-poc');
       const restored = await request({
         port: started.port,
         method: 'GET',

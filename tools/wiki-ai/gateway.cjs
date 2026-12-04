@@ -11,6 +11,7 @@ const {
   normalizeSupportRequest,
   notConfiguredBody,
   pipeAgentChat,
+  readChatModel,
   realIntegration,
   requestAgentFeedback,
   requestAgentSession,
@@ -801,6 +802,11 @@ function handleChat({agent, store, req, res, reply, headers, auth, limits, logEv
         reply(403, {error: {message: SESSION_MESSAGE, code: 'session_unavailable'}});
         return;
       }
+      const modelChoice = readChatModel(payload);
+      if (!modelChoice.ok) {
+        reply(400, {error: {message: 'The request is invalid.', code: 'bad_model'}});
+        return;
+      }
       const begun = store.beginTurn(auth.visitorId, conversationId, turnId);
       if (!begun.ok) {
         reply(429, quotaBody(begun.quota));
@@ -812,7 +818,7 @@ function handleChat({agent, store, req, res, reply, headers, auth, limits, logEv
         result = await pipeAgentChat({
           agent,
           token: session.token,
-          payload: {conversationId, turnId, message},
+          payload: {conversationId, turnId, message, model: modelChoice.model},
           res,
           extraHeaders: {...(headers || {}), ...STREAM_CDN_BYPASS_HEADERS},
         });

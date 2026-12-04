@@ -1,6 +1,6 @@
 import config from '../config.js';
 import {isAbortError, WikiAIRequestError} from './errors.mjs';
-import {isPublicId} from './ids.mjs';
+import {confirmedResultModel, isModelProfile, isPublicId} from './ids.mjs';
 import {readNdjsonStream} from './ndjson.mjs';
 import {sanitizeTurn} from './sessionState.mjs';
 import {safeReplySources} from './snapshot.mjs';
@@ -24,19 +24,27 @@ export function assertAgentMessage(message) {
   return trimmed;
 }
 
-export function buildAgentChatBody({conversationId, turnId, message} = {}) {
+export function buildAgentChatBody({conversationId, turnId, message, model} = {}) {
   if (!isPublicId(conversationId) || !isPublicId(turnId)) {
     throw new WikiAIRequestError('The conversation id is invalid.', {code: 'bad_conversation'});
   }
-  return {
+  const body = {
     conversationId,
     turnId,
     message: assertAgentMessage(message),
   };
+  if (model === undefined) {
+    return body;
+  }
+  if (!isModelProfile(model)) {
+    throw new WikiAIRequestError('The request is invalid.', {code: 'bad_model'});
+  }
+  body.model = model;
+  return body;
 }
 
-export async function* streamWikiAgent({conversationId, turnId, message, signal, fetchImpl, url} = {}) {
-  const body = buildAgentChatBody({conversationId, turnId, message});
+export async function* streamWikiAgent({conversationId, turnId, message, model, signal, fetchImpl, url} = {}) {
+  const body = buildAgentChatBody({conversationId, turnId, message, model});
   const request = fetchImpl || globalThis.fetch;
   const auth = visitorRequestOptions({
     'Content-Type': 'application/json',
@@ -84,6 +92,7 @@ export async function* streamWikiAgent({conversationId, turnId, message, signal,
       continue;
     }
     if (event.type === 'result') {
+      const reportedModel = confirmedResultModel(event.result.model);
       const turn = sanitizeTurn({
         conversationId: event.result.conversationId,
         turnId: event.result.turnId,
@@ -91,6 +100,7 @@ export async function* streamWikiAgent({conversationId, turnId, message, signal,
         feedbackAvailable: event.result.actions.feedbackAvailable,
         supportAvailable: event.result.actions.supportAvailable,
         rating: null,
+        ...(reportedModel ? {model: reportedModel} : {}),
       });
       if (!turn) {
         throw new WikiAIRequestError('The response did not finish.', {code: 'bad_result'});
@@ -100,6 +110,7 @@ export async function* streamWikiAgent({conversationId, turnId, message, signal,
         text: event.result.reply.text,
         sources: safeReplySources(event.result.reply.sources),
         turn,
+        ...(reportedModel ? {model: reportedModel} : {}),
         ...(Array.isArray(event.result.activity) ? {activity: event.result.activity} : {}),
       };
       yield {type: 'done'};

@@ -1,5 +1,5 @@
 import {toPublicErrorText, WikiAIRequestError} from './errors.mjs';
-import {isPublicId} from './ids.mjs';
+import {confirmedResultModel, isPublicId} from './ids.mjs';
 import {ACTIVITY_LIMIT, normalizeActivityMilestone} from './progress.mjs';
 import {normalizeQuota} from './quota.mjs';
 
@@ -84,6 +84,10 @@ function publicResult(payload) {
       supportAvailable: actions.supportAvailable === true,
     },
   };
+  const model = confirmedResultModel(result.model);
+  if (model) {
+    published.model = model;
+  }
   if (Array.isArray(result.activity)) {
     published.activity = publicActivitySnapshot(result.activity);
   }

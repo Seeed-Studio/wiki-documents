@@ -1,6 +1,6 @@
-# Seeed Wiki AI 0.4.4
+# Seeed Wiki AI 0.4.5
 
-这是当前版本的维护说明。版本号 `0.4.4-wiki-ai-chat-poc` 写在 `src/components/WikiAI/api/debugExport.mjs` 的 `WIKI_AI_VERSION` 中，没有改 Wiki 的 `package.json` version。
+这是当前版本的维护说明。版本号 `0.4.5-wiki-ai-chat-poc` 写在 `src/components/WikiAI/api/debugExport.mjs` 的 `WIKI_AI_VERSION` 中，没有改 Wiki 的 `package.json` version。
 
 正式网关默认关闭。本仓库的测试不部署、不监听公网，也不连接真实写入接口。浏览器不持有 API Key 或 conversationToken。
 
@@ -13,7 +13,7 @@ Wiki 页面里的悬浮聊天在 `src/components/WikiAI/`。五个语言站的 `
 - `proxy.cjs` 只监听 `127.0.0.1:18765`，供本机 Mock、Search API 和联调。不要把它暴露到公网。
 - `gateway.cjs` 是正式网关。它按配置绑定一个具体 IPv4 地址，不提供 Search API、Mock 或调试路由。公网健康检查是 `GET /healthz`，响应只有 `{"ok":true}`。
 
-两者共用 `agentUpstream.cjs` 做 NDJSON、评价和工单转发。`agentMock.cjs` 里的模拟会话只给本地代理使用，但正式进程启动时也会加载这个文件：网关和上游适配需要其中的 `publicAgentEvent`、`createPublicEventStream`、`BUSY_MESSAGE` 和 `SESSION_MESSAGE`。复制正式程序时要带上它，正式进程并没有 Mock 路由。0.4.4 的执行过程改动在 `agentMock.cjs` 和 `agentUpstream.cjs`。增量更新时替换这两个文件并重启网关进程，不要覆盖私有配置。
+两者共用 `agentUpstream.cjs` 做 NDJSON、评价和工单转发。`agentMock.cjs` 里的模拟会话只给本地代理使用，但正式进程启动时也会加载这个文件：网关和上游适配需要其中的 `publicAgentEvent`、`createPublicEventStream`、`BUSY_MESSAGE` 和 `SESSION_MESSAGE`。复制正式程序时要带上它，正式进程并没有 Mock 路由。0.4.5 的 Thinking 改动在 `gateway.cjs`、`agentUpstream.cjs` 和 `agentMock.cjs`。增量更新时替换这三个文件并重启网关进程，不要覆盖私有配置。旧客户端省略 `model` 时仍走后端 default，不把它当成 Flash。
 
 ```text
 tools/wiki-ai/
@@ -65,7 +65,7 @@ GET  {Agent 起源}/api/v1/answer-actions
 
 - Mock API：浏览器内模拟。输入上限 512 字符。连续 5 次正常完成的回答后，界面进入对话次数上限。
 - Search API：走本地代理的 `POST /api/wiki-ai/chat` 和 OpenAI SSE。只发送最新一个问题，上限 512 字符。
-- Wiki Agent：走本地代理的 Agent 路径。输入上限 12000 字符。不发送历史 messages、locale、model、Prompt、邮箱或评价。
+- Wiki Agent：走本地代理的 Agent 路径。输入上限 12000 字符。不发送历史 messages、locale、Prompt、邮箱或评价。每次正式问答显式发送 `model` 为 `flash` 或 `pro`。Thinking 关闭是 Flash，开启是 Pro。`default` 只留给省略模型的旧客户端，不等同于 Flash。
 
 已有 Mock 或 Search 记录不会自动变成 Wiki Agent 会话。切换模式且已有记录时，先确认再清空。
 
@@ -136,6 +136,8 @@ ssh -N -L 127.0.0.1:18787:127.0.0.1:<agent-port> <ssh-user>@<ssh-host>
 - `simulate-activity-replay`：第一次是完整流，同一 turnId 再次发送只返回 result。
 - `simulate-activity-invalid`：重复、未知阶段和非法 `elapsedMs` 被丢掉，回答仍然完成。
 - `simulate-activity-error`：上游 `error` 字段里的路径和堆栈不会传到浏览器。
+
+输入框和发送按钮之间有 Thinking 胶囊按钮，默认关闭。生成回答时不能切换。切换只改变下一次请求的 `model`，不新建会话，不清空历史、当前输入或五轮额度。刷新后保留当前会话里的选择，新建会话回到 Flash。同一 `turnId` 的失败重试继续使用原来的 `message` 和 `model`。旧版本地记录里没有 `model` 的未完成请求按 default 处理，不会被当成 Flash 并复用原来的 `turnId`。本地 Mock 不连接真实 Agent 就能验证 Flash 和 Pro：`result.model` 只保留 `default`、`flash`、`pro`，活动、评价和工单仍然可用。
 
 ## 3. 正式 Wiki 构建
 

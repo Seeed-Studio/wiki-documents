@@ -32,6 +32,31 @@ export function createConversationId() {
   return `conv_${hex}`;
 }
 
+export function readThinkingEnabled(record) {
+  return Boolean(record && record.thinkingEnabled === true);
+}
+
+export function setThinkingEnabled(enabled, storage = defaultStorage()) {
+  const read = readConversation(storage);
+  if (read.status !== 'saved') {
+    return {ok: false, status: read.status, record: read.record};
+  }
+  if (read.record.conversationId !== activeConversationId) {
+    return {ok: false, status: 'stale', record: read.record};
+  }
+  const record = {
+    ...read.record,
+    updatedAt: Date.now(),
+  };
+  if (enabled === true) {
+    record.thinkingEnabled = true;
+  } else {
+    delete record.thinkingEnabled;
+  }
+  const written = commitRecord(record, claimRevision(), {storage});
+  return {ok: written.ok, status: written.status, record};
+}
+
 export function createEmptyConversation(mode = 'mock') {
   const now = Date.now();
   return {
@@ -213,6 +238,7 @@ export function saveSnapshot({
   maxChars,
   agentSession,
   quota,
+  thinkingEnabled,
 }) {
   if (!conversationId || conversationId !== activeConversationId) {
     return {ok: false, status: 'stale', skipped: true};
@@ -236,12 +262,22 @@ export function saveSnapshot({
   if (normalizedQuota) {
     record.quota = normalizedQuota;
   }
+  const keepThinking =
+    thinkingEnabled === undefined
+      ? existing.status === 'saved' && existing.record.thinkingEnabled === true
+      : thinkingEnabled === true;
+  if (keepThinking) {
+    record.thinkingEnabled = true;
+  }
   if (
     record.messages.length === 0 &&
     existing.status === 'saved' &&
     existing.record.conversationId === conversationId &&
     existing.record.messages.length > 0
   ) {
+    if (thinkingEnabled !== undefined && (thinkingEnabled === true) !== (existing.record.thinkingEnabled === true)) {
+      return setThinkingEnabled(thinkingEnabled === true, storage);
+    }
     return {ok: true, status: 'saved', skipped: true};
   }
   return commitRecord(record, claimedRevision || claimRevision(), {
@@ -679,6 +715,9 @@ function publicRecord(record) {
   const quota = normalizeQuota(record.quota);
   if (quota) {
     next.quota = quota;
+  }
+  if (record.thinkingEnabled === true) {
+    next.thinkingEnabled = true;
   }
   return next;
 }
