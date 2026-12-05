@@ -168,9 +168,9 @@ function table(values) {
 
 const EN = table([
   'Ask a question about Seeed documentation.',
-  'How do I get started with XIAO ESP32S3?',
-  'How can I use Grove sensors?',
-  'Where can I find product documentation?',
+  'B601-RS compared with DM version',
+  'How much for 20x XIAO ESP32C3 and show me the certificates',
+  'I want some sound solutions regarding meetings',
   'Ask a question...',
   'Send',
   'Stop',
@@ -329,9 +329,9 @@ const EN = table([
 
 const ZH = table([
   '询问 Seeed 文档中的问题。',
-  '如何开始使用 XIAO ESP32S3？',
-  '如何使用 Grove 传感器？',
-  '在哪里可以找到产品文档？',
+  'B601-RS compared with DM version',
+  'How much for 20x XIAO ESP32C3 and show me the certificates',
+  'I want some sound solutions regarding meetings',
   '输入问题...',
   '发送',
   '停止',
@@ -490,9 +490,9 @@ const ZH = table([
 
 const JA = table([
   'Seeed のドキュメントについて質問できます。',
-  'XIAO ESP32S3 を使い始めるには？',
-  'Grove センサーはどう使いますか？',
-  '製品ドキュメントはどこにありますか？',
+  'B601-RS compared with DM version',
+  'How much for 20x XIAO ESP32C3 and show me the certificates',
+  'I want some sound solutions regarding meetings',
   '質問を入力...',
   '送信',
   '停止',
@@ -651,9 +651,9 @@ const JA = table([
 
 const ES = table([
   'Haz una pregunta sobre la documentación de Seeed.',
-  '¿Cómo empiezo a usar XIAO ESP32S3?',
-  '¿Cómo uso los sensores Grove?',
-  '¿Dónde encuentro la documentación del producto?',
+  'B601-RS compared with DM version',
+  'How much for 20x XIAO ESP32C3 and show me the certificates',
+  'I want some sound solutions regarding meetings',
   'Escribe una pregunta...',
   'Enviar',
   'Detener',
@@ -812,9 +812,9 @@ const ES = table([
 
 const PT = table([
   'Faça uma pergunta sobre a documentação da Seeed.',
-  'Como começo a usar o XIAO ESP32S3?',
-  'Como uso os sensores Grove?',
-  'Onde encontro a documentação do produto?',
+  'B601-RS compared with DM version',
+  'How much for 20x XIAO ESP32C3 and show me the certificates',
+  'I want some sound solutions regarding meetings',
   'Digite uma pergunta...',
   'Enviar',
   'Parar',
