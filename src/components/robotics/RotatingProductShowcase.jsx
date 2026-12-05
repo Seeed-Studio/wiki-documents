@@ -280,52 +280,164 @@ function getCoursePanel(section, kitId) {
   }, sectionChildren.map((child) => child === list ? cloneElement(list, {}, courses) : child));
 }
 
-// Render native disclosures on the server so the tutorials stay available even
-// if the carousel JavaScript is delayed or fails to load. Once a visitor has
-// opened one, wait until they close it before replacing it with the carousel.
-export default function RotatingProductShowcase({children}) {
-  const fallbackRef = useRef(null);
-  const [enhanced, setEnhanced] = useState(false);
-  const content = Children.toArray(children).filter(isValidElement);
-  const courseSection = content.find((child) => child.props.id === 'courses');
-  const cards = content.filter((child) => child !== courseSection);
+const useBrowserLayoutEffect = typeof document === 'undefined' ? useEffect : useLayoutEffect;
 
-  const enhanceWhenClosed = useCallback(() => {
-    if (!fallbackRef.current?.querySelector('details[open]')) setEnhanced(true);
-  }, []);
-
-  useEffect(() => {
-    enhanceWhenClosed();
-  }, [enhanceWhenClosed]);
-
-  if (enhanced) return <EnhancedProductShowcase>{children}</EnhancedProductShowcase>;
+function CarouselControls({copy, titles, index, neighbors, move}) {
+  function arrow(step) {
+    const previous = step < 0;
+    const direction = previous ? 'previous' : 'next';
+    const Icon = previous ? FaChevronLeft : FaChevronRight;
+    const icon = <span className="rotating-showcase-arrow" aria-hidden="true"><Icon /></span>;
+    return neighbors ? (
+      <a href={`#${neighbors[direction].props.id}`} data-showcase-control={direction} aria-label={copy[direction]}>{icon}</a>
+    ) : (
+      <button type="button" onClick={() => move(step)} data-showcase-control={direction} aria-label={copy[direction]}>{icon}</button>
+    );
+  }
 
   return (
-    <div ref={fallbackRef} className="product-stack robotics-showcase-fallback">
-      {cards.map((card) => {
-        const panel = getCoursePanel(courseSection, card.props.id);
-        const cardChildren = Children.toArray(card.props.children).map((child) => {
-          if (!hasPanelClass(child, 'product-body') || !panel) return child;
-          return cloneElement(child, {}, panel, child.props.children);
-        });
-        return (
-          <details
-            key={card.key || card.props.id}
-            id={card.props.id}
-            className={card.props.className}
-            style={card.props.style}
-            onToggle={enhanceWhenClosed}
-            suppressHydrationWarning
-          >
-            {cardChildren}
-          </details>
-        );
-      })}
-    </div>
+    <>
+      <div className="rotating-showcase-controls">
+        {arrow(-1)}
+        <div className="rotating-showcase-status" aria-live={neighbors ? undefined : 'polite'} aria-atomic="true">
+          <strong>{titles[index]}</strong>
+          <span>{index + 1} {copy.of} {titles.length}</span>
+        </div>
+        {arrow(1)}
+      </div>
+      <div className="rotating-showcase-dots" aria-hidden="true">
+        {titles.map((_, i) => <span key={i} className={i === index ? 'is-active' : undefined} />)}
+      </div>
+    </>
   );
 }
 
-export function EnhancedProductShowcase({children}) {
+function NativePreview({card, offset, label}) {
+  const summary = Children.toArray(card.props.children).find(child => isValidElement(child) && child.type === 'summary');
+  const image = Children.toArray(summary?.props.children).find(child => isValidElement(child) && child.type === 'img');
+  return (
+    <a href={`#${card.props.id}`} data-preview={card.props.id} tabIndex={-1} aria-label={label}
+      className={`${card.props.className} rotating-product-card`} data-carousel-distance="1"
+      style={{'--rp-carousel-x': `${offset * 72}%`, '--rp-carousel-x-mobile': `${offset * 88}%`}}>
+      <span className="product-head">{image}</span>
+    </a>
+  );
+}
+
+function centeredSlide(stage) {
+  const center = stage.getBoundingClientRect().left + stage.clientWidth / 2;
+  let closest = 0;
+  let shortest = Infinity;
+  for (const slide of stage.children) {
+    const rect = slide.getBoundingClientRect();
+    const distance = Math.abs(rect.left + rect.width / 2 - center);
+    if (distance < shortest) {
+      closest = Number(slide.dataset.index);
+      shortest = distance;
+    }
+  }
+  return closest;
+}
+
+function focusInShowcase(root) {
+  const element = document.activeElement;
+  if (!root.contains(element)) return null;
+  return {
+    card: element.closest('.native-product-slide')?.querySelector('details')?.id,
+    control: element.closest('[data-showcase-control]')?.dataset.showcaseControl,
+    href: element.getAttribute('href'),
+  };
+}
+
+function restoreFocus(root, saved) {
+  if (!saved) return;
+  const card = saved.card && document.getElementById(saved.card);
+  const scope = card || root;
+  let target;
+  if (saved.control) target = (card?.closest('.native-product-slide') || root).querySelector(`[data-showcase-control="${saved.control}"]`);
+  else if (saved.href) target = [...scope.querySelectorAll('a')].find(a => a.getAttribute('href') === saved.href);
+  else if (card) target = card.querySelector('.product-head');
+  (target || root).focus({preventScroll: true});
+}
+
+function readNativeView() {
+  const root = typeof document !== 'undefined' && document.querySelector('#robot-kits .is-native');
+  if (!root) return null;
+  const stage = root.querySelector('.rotating-showcase-stage');
+  return {
+    root, left: stage.scrollLeft,
+    opened: [...root.querySelectorAll('details[open]')].map(detail => detail.id),
+    focus: focusInShowcase(root),
+    scrollY: window.scrollY,
+  };
+}
+
+export default function RotatingProductShowcase({children}) {
+  const rootRef = useRef(null);
+  // React may retry hydration by replacing the entire document subtree. Keep
+  // the original scroll element under the user's finger until momentum stops.
+  if (!rootRef.current && typeof window !== 'undefined' && window.robotKitInteraction?.pending) {
+    throw window.robotKitInteraction.pending;
+  }
+  const [original] = useState(readNativeView);
+  const [selection, setSelection] = useState(null);
+  const focus = useRef(null);
+  const lastRead = useRef(null);
+
+  const enhanceWhenClosed = useCallback(function enhance(event) {
+    const root = rootRef.current;
+    if (!root?.classList.contains('is-native')) return;
+    const detail = event?.currentTarget;
+    if (detail?.matches('details.product-card') && root.querySelector('.rotating-showcase-native-toggle[open]')) lastRead.current = Number(detail.parentElement.dataset.index);
+    if (root.querySelector('details[open]')) return;
+    const pending = window.robotKitInteraction?.pending;
+    if (pending) {
+      pending.then(() => enhance());
+      return;
+    }
+    focus.current = focusInShowcase(root);
+    setSelection(lastRead.current ?? centeredSlide(root.querySelector('.rotating-showcase-stage')));
+  }, []);
+
+  useBrowserLayoutEffect(() => {
+    const root = rootRef.current;
+    const openedCard = original?.opened.map(id => document.getElementById(id))
+      .find(detail => detail?.matches('.product-card'));
+    if (openedCard && original.opened.includes('robot-kits-overview')) lastRead.current = Number(openedCard.parentElement.dataset.index);
+    if (original && original.root !== root) {
+      for (const id of original.opened) {
+        const detail = document.getElementById(id);
+        if (detail) detail.open = true;
+      }
+      root.querySelector('.rotating-showcase-stage').scrollLeft = original.left;
+      restoreFocus(root, original.focus);
+      if (original.focus || original.opened.length || original.left) {
+        window.scrollTo({top: original.scrollY, behavior: 'instant'});
+      }
+    }
+    enhanceWhenClosed();
+  }, [enhanceWhenClosed, original]);
+
+  useBrowserLayoutEffect(() => {
+    if (selection === null) return;
+    window.robotKitInteraction?.dispose();
+    restoreFocus(rootRef.current, focus.current);
+  }, [selection]);
+
+  return (
+    <EnhancedProductShowcase
+      key={selection === null ? 'native' : 'interactive'}
+      native={selection === null}
+      initialIndex={selection ?? 0}
+      showcaseRef={rootRef}
+      onNativeToggle={enhanceWhenClosed}
+    >
+      {children}
+    </EnhancedProductShowcase>
+  );
+}
+
+export function EnhancedProductShowcase({children, native = false, initialIndex = 0, showcaseRef, onNativeToggle}) {
   const location = useLocation();
   const locale = getLocaleFromPath(location.pathname);
   const copy = COPY[locale] || COPY.en;
@@ -337,9 +449,10 @@ export function EnhancedProductShowcase({children}) {
   const courseSection = content.find((child) => child.props.id === 'courses');
   const cards = useMemo(() => content.filter((child) => child !== courseSection), [content, courseSection]);
   const count = cards.length;
-  const rootRef = useRef(null);
+  const localRootRef = useRef(null);
+  const rootRef = showcaseRef || localRootRef;
   const stageRef = useRef(null);
-  const activeIndexRef = useRef(0);
+  const activeIndexRef = useRef(initialIndex);
   const openIndexRef = useRef(null);
   const gridViewRef = useRef(false);
   const gridSelectionRef = useRef(null);
@@ -350,7 +463,7 @@ export function EnhancedProductShowcase({children}) {
   const suppressClickRef = useRef(false);
   const wheelRef = useRef(createWheelGestureState());
   const transitionTimersRef = useRef(new Set());
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(initialIndex);
   const [openIndex, setOpenIndex] = useState(null);
   const [isGridView, setIsGridView] = useState(false);
   const [gridSelectionIndex, setGridSelectionIndex] = useState(null);
@@ -520,7 +633,7 @@ export function EnhancedProductShowcase({children}) {
     setGridSelectionIndex(null);
   }, []);
 
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     if (gridSelectionIndex === null) return undefined;
 
     const selection = gridSelectionRef.current;
@@ -610,7 +723,8 @@ export function EnhancedProductShowcase({children}) {
     updateOpenIndex(null);
   }, [activeIndex, count, updateOpenIndex]);
 
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
+    if (native) return undefined;
     if (isGridView) {
       setStageHeight(null);
       return undefined;
@@ -643,15 +757,16 @@ export function EnhancedProductShowcase({children}) {
       cancelAnimationFrame(frameId);
       observer.disconnect();
     };
-  }, [activeIndex, isGridView, openIndex]);
+  }, [activeIndex, isGridView, native, openIndex]);
 
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     if (!pendingShowcaseScrollRef.current) return undefined;
     scheduleShowcaseScroll();
     return undefined;
   }, [gridSelectionIndex, stageHeight, scheduleShowcaseScroll]);
 
   useEffect(() => {
+    if (native) return;
     rootRef.current?.querySelectorAll('.rotating-product-card').forEach((card, index) => {
       const distance = Math.abs(getCircularOffset(index, activeIndex, count));
       const isUnavailable = !isGridView && distance > 1;
@@ -663,7 +778,7 @@ export function EnhancedProductShowcase({children}) {
       const summary = card.querySelector(':scope > .rotating-product-card-inner > .product-head');
       if (summary) summary.tabIndex = isUnavailable ? -1 : 0;
     });
-  }, [activeIndex, count, isGridView, openIndex]);
+  }, [activeIndex, count, isGridView, native, openIndex, rootRef]);
 
   useEffect(() => {
     const page = rootRef.current?.closest('.robotics-page');
@@ -766,12 +881,12 @@ export function EnhancedProductShowcase({children}) {
 
   useEffect(() => {
     const stage = stageRef.current;
-    if (!stage) return undefined;
+    if (native || !stage) return undefined;
 
     stage.addEventListener('wheel', handleWheel, {passive: false, capture: true});
 
     return () => stage.removeEventListener('wheel', handleWheel, {capture: true});
-  }, [handleWheel]);
+  }, [handleWheel, native]);
 
   const handlePointerDown = (event) => {
     const target = event.target instanceof Element ? event.target : null;
@@ -843,12 +958,12 @@ export function EnhancedProductShowcase({children}) {
   return (
     <div
       ref={rootRef}
-      className={`rotating-showcase${openIndex !== null ? ' is-expanded' : ''}${isGridView ? ' is-grid-view' : ''}${gridSelectionIndex !== null ? ' is-grid-selecting' : ''}${isDragging ? ' is-dragging' : ''}`}
+      className={`rotating-showcase${native ? ' is-native' : ''}${openIndex !== null ? ' is-expanded' : ''}${isGridView ? ' is-grid-view' : ''}${gridSelectionIndex !== null ? ' is-grid-selecting' : ''}${isDragging ? ' is-dragging' : ''}`}
       role="region"
       aria-roledescription={copy.carousel}
       aria-label={copy.label}
       tabIndex={0}
-      onKeyDown={handleKeyDown}
+      onKeyDown={native ? undefined : handleKeyDown}
     >
       <div className="rotating-showcase-toolbar">
         <p className="rotating-showcase-instructions">
@@ -857,25 +972,35 @@ export function EnhancedProductShowcase({children}) {
             : openIndex !== null ? copy.expandedInstructions : copy.instructions}
         </p>
 
-        <button
-          type="button"
-          className="rotating-showcase-view-toggle"
-          aria-pressed={isGridView}
-          onClick={toggleGridView}
-        >
-          <span aria-hidden="true">{isGridView ? '↶' : '▦'}</span>
-          {isGridView ? copy.showCarousel : copy.showGrid}
-        </button>
+        {native ? (
+          <details id="robot-kits-overview" className="rotating-showcase-native-toggle" onToggle={onNativeToggle} suppressHydrationWarning>
+            <summary className="rotating-showcase-view-toggle" data-showcase-control="overview">
+              <span aria-hidden="true">▦</span>
+              <span className="native-show-grid">{copy.showGrid}</span>
+              <span className="native-close-grid">{copy.showCarousel}</span>
+            </summary>
+          </details>
+        ) : (
+          <button
+            type="button"
+            className="rotating-showcase-view-toggle" data-showcase-control="overview"
+            aria-pressed={isGridView}
+            onClick={toggleGridView}
+          >
+            <span aria-hidden="true">{isGridView ? '↶' : '▦'}</span>
+            {isGridView ? copy.showCarousel : copy.showGrid}
+          </button>
+        )}
       </div>
 
       <div
         ref={stageRef}
         className="product-stack rotating-showcase-stage"
         style={stageHeight ? {height: `${stageHeight}px`} : undefined}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={finishPointerGesture}
-        onPointerCancel={finishPointerGesture}
+        onPointerDown={native ? undefined : handlePointerDown}
+        onPointerMove={native ? undefined : handlePointerMove}
+        onPointerUp={native ? undefined : finishPointerGesture}
+        onPointerCancel={native ? undefined : finishPointerGesture}
       >
         {cards.map((card, index) => {
           const offset = getCircularOffset(index, activeIndex, count);
@@ -902,6 +1027,30 @@ export function EnhancedProductShowcase({children}) {
             '--rp-carousel-z-index': 20 - distance,
             '--rp-grid-delay': `${index * 55}ms`,
           };
+
+          if (native) {
+            const neighbors = {previous: cards[(index - 1 + count) % count], next: cards[(index + 1) % count]};
+            const body = Children.toArray(card.props.children).find((child) => hasPanelClass(child, 'product-body'));
+            return (
+              <div key={card.key || card.props.id || index} className="native-product-slide" data-index={index}>
+                <details
+                  id={card.props.id}
+                  className={card.props.className}
+                  style={card.props.style}
+                  onToggle={onNativeToggle}
+                  suppressHydrationWarning
+                >
+                  <summary className={summary?.props.className || 'product-head'}>{summaryChildren}</summary>
+                  {body && cloneElement(body, {}, getCoursePanel(courseSection, card.props.id), body.props.children)}
+                </details>
+                {count > 1 && <>
+                  <NativePreview card={neighbors.previous} offset={-1} label={copy.previous} />
+                  <NativePreview card={neighbors.next} offset={1} label={copy.next} />
+                </>}
+                <CarouselControls copy={copy} titles={titles} index={index} neighbors={neighbors} />
+              </div>
+            );
+          }
 
           return (
             <article
@@ -973,47 +1122,7 @@ export function EnhancedProductShowcase({children}) {
         })}
       </div>
 
-      <div className="rotating-showcase-controls">
-        <button
-          type="button"
-          onClick={() => move(-1)}
-          aria-label={copy.previous}
-        >
-          <span className="rotating-showcase-arrow" aria-hidden="true">
-            <FaChevronLeft />
-          </span>
-        </button>
-
-        <div
-          className="rotating-showcase-status"
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          <strong>{titles[activeIndex]}</strong>
-          <span>
-            {activeIndex + 1} {copy.of} {count}
-          </span>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => move(1)}
-          aria-label={copy.next}
-        >
-          <span className="rotating-showcase-arrow" aria-hidden="true">
-            <FaChevronRight />
-          </span>
-        </button>
-      </div>
-
-      <div className="rotating-showcase-dots" aria-hidden="true">
-        {cards.map((card, index) => (
-          <span
-            key={card.key || card.props.id || index}
-            className={index === activeIndex ? 'is-active' : undefined}
-          />
-        ))}
-      </div>
+      {!native && <CarouselControls copy={copy} titles={titles} index={activeIndex} move={move} />}
     </div>
   );
 }

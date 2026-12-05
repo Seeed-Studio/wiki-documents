@@ -210,14 +210,6 @@ module.exports = (async () => {
     },
     themes: ['docusaurus-theme-search-typesense'],
     scripts: [
-      // String format.
-      // 'https://viewer.altium.com/client/static/js/embed.js',
-
-      // Object format.
-      {
-        src: 'https://viewer.altium.com/client/static/js/embed.js',
-        async: true,
-      },
       {
         src: '/js/custom.js', // 添加你的 JavaScript 文件名、
         async: true,
@@ -373,6 +365,7 @@ module.exports = (async () => {
       ],
       
       path.resolve(__dirname, '../../plugins/image-zoom'),
+      path.resolve(__dirname, '../../plugins/robotics-homepage-preload'),
       [
         path.resolve(__dirname, '../../plugins/respeaker-faq-index'),
         { locale: 'ja' },

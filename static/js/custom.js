@@ -1,4 +1,38 @@
+// Wiki pages declare circuit diagrams with an Altium viewer element. This also
+// detects diagrams mounted later by a tab or a client-side navigation.
+function loadAltiumForDiagrams() {
+  const selector = 'div.altium-ecad-viewer';
+  let loading = false;
+
+  function loadViewer() {
+    if (loading || window.altiumViewerClient) return;
+    loading = true;
+    const script = document.createElement('script');
+    script.src = 'https://viewer.altium.com/client/static/js/embed.js';
+    script.onload = () => observer.disconnect(); // Altium now observes new diagrams.
+    script.onerror = () => {
+      loading = false;
+      script.remove();
+    };
+    document.head.appendChild(script);
+  }
+
+  const observer = new MutationObserver((records) => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (node instanceof Element && (node.matches(selector) || node.querySelector(selector))) {
+          loadViewer();
+          return;
+        }
+      }
+    }
+  });
+  observer.observe(document.body, {childList: true, subtree: true});
+  if (document.querySelector(selector)) loadViewer();
+}
+
 function initCustomScripts() {
+  loadAltiumForDiagrams();
   const announcementTranslations = {
     en: `Collaborate with Seeed - <a target="_blank" href="https://www.seeedstudio.com/blog/affiliate-program/">Creator</a>, <a target="_blank" href="https://www.seeedstudio.com/ranger-program/">Ranger</a>, or <a target="_blank" href="https://wiki.seeedstudio.com/contributors/">Contributor</a>, there is always a role ideal for you!`,
     cn: `与 Seeed 合作 - <a target="_blank" href="https://www.seeedstudio.com/blog/affiliate-program/">创作者</a>、<a target="_blank" href="https://www.seeedstudio.com/ranger-program/">社区大使</a>， <a target="_blank" href="https://wiki.seeedstudio.com/contributors/">贡献者</a>，总有一个角色适合你！`,
