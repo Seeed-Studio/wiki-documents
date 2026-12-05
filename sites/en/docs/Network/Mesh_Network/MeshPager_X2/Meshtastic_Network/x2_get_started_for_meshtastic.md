@@ -29,21 +29,24 @@ Connect a LoRa antenna matched to the operating band. Use the specified X2 batte
 
 If firmware is already installed, continue to [Get Started](/x2_get_started_for_meshtastic/#get-started).
 
-1. Connect X2 to a computer using a USB data cable.
-2. Open the [Meshtastic Web Flasher](https://flasher.meshtastic.org/) in a browser that supports Web Serial, such as desktop Chrome or Edge.
-3. Open the device selector and choose **Seeed MeshPager X2** under **Supported Devices**.
+1. Connect X2 to your computer with a USB data cable. Open the [Meshtastic Web Flasher](https://flasher.meshtastic.org/) in desktop Chrome or Edge.
+2. Click **Select Target Device**, search for `MeshPager`, and choose **Seeed MeshPager X2** under **Supported Devices**.
 
    <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/X2_flasher1.png" alt="Supported Devices list with the Seeed MeshPager X2 card outlined in red" width={2578} height={1552} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
 
-4. Choose the firmware version you want to install, then select **Flash**. The screenshot shows a Nightly build as an example.
+3. Under **Firmware**, select a release that includes the X2. Click **Flash**, review the release notes, and click **Continue** if prompted. The screenshot shows a Nightly build as an example.
 
    <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/X2_flasher2.png" alt="Web Flasher with Seeed MeshPager X2 selected and the firmware version selector visible" width={3488} height={1614} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
 
-5. For a normal update, leave **Full Erase and Install** off. Follow the flasher prompts. When the browser asks for a serial port, select the port that appeared when you connected X2 and click **Connect**. On the Mac shown below, the port is labeled **USB JTAG/serial debug unit**.
+4. For a routine firmware update, leave **Full Erase and Install** unchecked and click **Update**. A full erase removes settings and channels. Back them up first if you need a clean install.
+
+   <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/meshpager-x2-web-flasher-update.png" alt="MeshPager X2 flash dialog with Full Erase and Install unchecked and the Update button below it" width={1036} height={883} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
+
+5. In the browser's port chooser, select the port that appeared when you connected X2 and click **Connect**. In the macOS example below, it is labeled **USB JTAG/serial debug unit**.
 
    <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/X2_flasher3.png" alt="Browser serial port chooser with the USB JTAG/serial debug unit outlined in red" width={3520} height={1624} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
 
-6. Keep the USB cable connected until the flasher finishes. The screenshot shows the filesystem write at 100% during a full erase and install.
+6. Keep the cable connected until the flasher reports completion, then wait for Meshtastic to start. The screenshot shows the filesystem write during a full erase and install.
 
    <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/X2_flasher4.png" alt="Web Flasher showing the filesystem write at 100% during a full erase and install" width={3614} height={1788} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
 
