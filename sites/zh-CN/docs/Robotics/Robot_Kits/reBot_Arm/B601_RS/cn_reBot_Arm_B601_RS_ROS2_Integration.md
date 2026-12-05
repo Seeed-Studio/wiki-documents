@@ -23,28 +23,37 @@ createdAt: '2026-06-10'
 updatedAt: '2026-09-17'
 url: https://wiki.seeedstudio.com/cn/rebot_arm_b601_rs_ros2_integration/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 import '/src/css/rebot-wiki-style.css';
+import '/src/css/rebot-ros2-style.css';
+import TabItem from '@theme/TabItem';
+import Ros2GuideTabs from '@site/src/components/robotics/Ros2GuideTabs';
 
 
-# reBot Arm B601-RS ROS2 集成
+<div className="rebot-ros2-page">
 
-<div align="center">
-    <img width={800}
-    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" />
+<p className="ros-kicker">reBot Arm / 机械臂控制与运动规划</p>
+
+# reBot Arm B601-RS <span className="ros-title-line">ROS 2 集成</span>
+
+<figure className="ros-product-image">
+  <img width={5507} height={4035} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" />
+</figure>
+
+<dl className="ros-metrics">
+  <div><dt>机械臂自由度</dt><dd>6 DoF</dd></div>
+  <div><dt>额定负载</dt><dd>2.5 kg</dd></div>
+  <div><dt>重复定位精度</dt><dd>±0.1 mm</dd></div>
+  <div><dt>工作半径</dt><dd>754 mm</dd></div>
+</dl>
+
+<div className="ros-actions">
+
+<ArmPurchaseButtons product="B601-RS" tmallUrl="https://detail.tmall.com/item.htm?id=1057521963559" />
+<a className="ros-repo-link" href="https://github.com/Seeed-Projects/reBotArmController_ROS2" target="_blank" rel="noopener noreferrer">ROS 2 工作空间 ↗</a>
 </div>
 
-<div className="rebot-buy-button-group">
-  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
-  <a className="rebot-buy-button" href="https://detail.tmall.com/item.htm?id=1057521963559" target="_blank" rel="noopener noreferrer">
-    <span>点击立即获取</span>
-    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
-      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
-      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
-    </svg>
-  </a>
-</div>
-
-<p align="center">
+<p className="ros-badges">
     <a href="./LICENSE">
         <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
     </a>
@@ -54,11 +63,13 @@ import '/src/css/rebot-wiki-style.css';
     <img src="https://img.shields.io/badge/Platform-Ubuntu%2022.04+-orange.svg" alt="Platform" />
 </p>
 
-<p align="center">
-  <strong>ROS2 控制 · SocketCAN · RViz 可视化 · MoveIt 2 支持 · 重力补偿</strong>
+<p className="ros-capabilities">
+  <strong>ROS 2 控制 · SocketCAN · RViz 可视化 · MoveIt 2 支持 · 重力补偿</strong>
 </p>
 
-本教程介绍如何通过在工作空间 `rebotarm_ros2` 中运行 ROS2 实现对 reBot Arm B601-RS 的控制。该工作空间将接入 Pinocchio 逆运动学、轨迹规划和重力补偿功能的 `reBotArm_control_py` 机械臂 Python SDK 封装为 ROS2 topic、service 和 action，方便用户接入上层规划、RViz 可视化、重力补偿、夹爪控制和二次开发流程。
+reBot Arm B601-RS 是一款开源六自由度机械臂，额定负载为 2.5 kg，重复定位精度为 ±0.1 mm，工作半径为 754 mm。Seeed Studio 的官方 ROS 2 软件包提供机械臂控制接口、基于 Pinocchio 的运动学计算、重力补偿和 MoveIt 2 集成，方便你先在仿真中验证抓取或轨迹规划，再把同一套流程用于实机。
+
+本教程将带你通过 SocketCAN 连接机械臂，在 RViz 中查看模型，并使用 MoveIt 2 在仿真和实机上规划运动。
 
 <div className="video-container">
   <iframe width="900" height="600" src="https://player.bilibili.com/player.html?bvid=BV1jkyBzPE67&autoplay=0&muted=1" title="reBot Arm B601-RS ROS 2 教程：基础控制、重力补偿与 MoveIt 2 规划" frameBorder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
@@ -68,24 +79,52 @@ import '/src/css/rebot-wiki-style.css';
 本文默认以 `Ubuntu 24.04 + ROS2 Jazzy` 为主要环境。ROS2 Humble / Ubuntu 22.04 可参考相同流程使用。
 :::
 
-<p align="center">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/ros2/MoveIt2_RS.gif" alt="reBot Arm B601-RS MoveIt 2 demo" />
-</p>
+<nav className="ros-path" aria-label="ROS 2 教程章节">
+  <a href="#安装步骤"><span>01</span>准备工作空间 →</a>
+  <a href="#快速启动"><span>02</span>连接与控制 →</a>
+  <a href="#moveit-2"><span>03</span>使用 MoveIt 2 规划运动 →</a>
+</nav>
+
+<figure className="ros-demo">
+  <img width={848} height={640} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/ros2/MoveIt2_RS.gif" alt="reBot Arm B601-RS 的 MoveIt 2 运动规划演示" />
+  <figcaption>使用 MoveIt 2 在 RViz 中规划运动，再由实机执行轨迹。</figcaption>
+</figure>
 
 ## 项目特点
 
-1. **标准 ROS2 接口**  
-   提供 `/rebotarm/joint_states`、`/rebotarm/arm_status`、`FollowJointTrajectory`、`GripperCommand`、`MoveToPose` 等常用接口。
+<div className="ros-features">
 
-2. **提供正逆运动学、轨迹规划和重力补偿等功能节点**  
-   提供开箱即用的正逆运动学、轨迹规划和重力补偿等控制节点，支持 RViz 可视化。
+<section className="ros-feature">
+  <span aria-hidden="true">01</span>
+  <h3>机械臂与夹爪的 ROS 2 接口</h3>
 
-3. **MoveIt 2 集成**  
-   提供 MoveIt 2 配置和应用 demo，支持 RViz MotionPlanning 插件进行仿真规划，也可配合硬件控制节点进行真实机械臂执行。
+Seeed Studio 的 ROS 2 工作空间封装了 reBot Arm Python SDK。你可以通过话题、服务和动作读取关节状态与机械臂状态，执行轨迹或控制夹爪。接口列表见[常用 API](#常用-api)。
+
+</section>
+
+<section className="ros-feature">
+  <span aria-hidden="true">02</span>
+  <h3>运动学与重力补偿</h3>
+
+编译工作空间后，即可通过 ROS 2 调用 reBot Arm SDK 的正向与逆向运动学、轨迹规划和重力补偿功能。
+
+</section>
+
+<section className="ros-feature">
+  <span aria-hidden="true">03</span>
+  <h3>MoveIt 2 集成</h3>
+
+先启动 [MoveIt 2 仿真](#在仿真环境使用-moveit)，在 RViz 中尝试运动规划。连接实机后，按照[实机配置](#使用-moveit-控制-rebotarm)启动 ROS 2 硬件控制节点，即可让机械臂执行规划好的轨迹。
+
+</section>
+
+</div>
 
 ## 规格参数
 
-本教程硬件由 [矽递科技 Seeed Studio](https://www.seeedstudio.com/) 提供。
+reBot Arm B601-RS 的机械臂有六个自由度，夹爪可独立控制。[官方 ROS 2 工作空间](https://github.com/Seeed-Projects/reBotArmController_ROS2)提供 B601-RS 的 URDF/Xacro 机器人模型、硬件控制节点和 MoveIt 2 配置。控制实机时，请在兼容的 Ubuntu 主机上编译工作空间，再通过 SocketCAN 连接机械臂。
+
+[查看 reBot Arm B601-RS 组装套件规格](https://www.seeedstudio.com/reBot-Arm-B601-RS-Assembled-Kit-with-Gripper-p-6865.html)
 
 | 参数 | 规格 |
 |---|---|
@@ -110,14 +149,51 @@ import '/src/css/rebot-wiki-style.css';
 
 ## 接线说明
 
-1. 将 CAN 适配器连接到机械臂 CAN 总线。
-2. 将夹爪电机接入同一条 CAN 总线。
-3. 接通机械臂电源，并将 CAN 适配器接入主机。
-4. 确认主机识别到 CAN 设备：
+<div className="rebot-step-flow" role="list">
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
+
+将 CAN 适配器连接到机械臂 CAN 总线。
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
+
+将夹爪电机接入同一条 CAN 总线。
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+<div className="rebot-step-content">
+
+接通机械臂电源，并将 CAN 适配器接入主机。
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">4</span>
+<div className="rebot-step-content">
+
+确认主机识别到 CAN 设备：
 
 ```bash
 ip -br link
 ```
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">5</span>
+<div className="rebot-step-content">
 
 启动 CAN 接口：
 
@@ -127,6 +203,11 @@ sudo ip link set can0 type can bitrate 1000000
 sudo ip link set can0 up
 ip -details link show can0
 ```
+
+</div>
+</section>
+
+</div>
 
 ## 环境要求
 
@@ -138,9 +219,22 @@ ip -details link show can0
 
 ## 安装步骤
 
+<div className="rebot-step-flow" role="list">
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">0</span>
+<div className="rebot-step-content">
+
 ### 步骤 0. 完成机械臂基础准备
 
 开始 ROS2 集成前，请先完成 [reBot Arm B601-RS 快速入门](https://wiki.seeedstudio.com/cn/rebot_b601_rs_getting_started/) 中的内容，包括机械臂组装、电机 ID 配置、零点初始化等前置工作。
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
 
 ### 步骤 1. 安装适合 Ubuntu 系统版本的 ROS2
 
@@ -149,6 +243,13 @@ ip -details link show can0
 - [ROS2 Jazzy Ubuntu 安装教程](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html)
 - [ROS2 Humble Ubuntu 安装教程](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
 - [Seeed Studio Wiki ROS2 Humble 安装教程](https://wiki.seeedstudio.com/install_ros2_humble/)
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
 
 ### 步骤 2. 安装构建工具和 ROS 依赖
 
@@ -173,6 +274,13 @@ source /opt/ros/${ROS_DISTRO}/setup.bash
 python3 -c "import pinocchio; print('pinocchio', pinocchio.__version__)"
 ```
 
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+<div className="rebot-step-content">
+
 ### 步骤 3. 克隆代码仓库
 
 本文统一将工作空间放在 `~/rebotarm_ros2`，使用 Seeed-Projects 官方仓库：
@@ -185,7 +293,12 @@ cd ~/rebotarm_ros2
 
 如果已经克隆到其他目录，请将后文所有 `~/rebotarm_ros2` 替换为实际工作空间的绝对路径。`third_party`、`src` 和 `install` 等相对路径均以工作空间根目录为基准。
 
+</div>
+</section>
 
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">4</span>
+<div className="rebot-step-content">
 
 ### 步骤 4. 安装 motorbridge
 
@@ -201,6 +314,13 @@ python3 -m pip install --user --break-system-packages --index-url https://pypi.o
 python3 -m pip install --user --index-url https://pypi.org/simple motorbridge
 ```
 
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">5</span>
+<div className="rebot-step-content">
+
 ### 步骤 5. 获取底层 SDK
 
 ```bash
@@ -208,6 +328,13 @@ cd ~/rebotarm_ros2
 mkdir -p third_party
 git clone https://github.com/Seeed-Projects/reBotArm_control_py.git third_party/reBotArm_control_py
 ```
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">6</span>
+<div className="rebot-step-content">
 
 ### 步骤 6. 构建工作空间
 
@@ -238,15 +365,26 @@ rebotarmcontroller MoveTo
 rebotarmcontroller MoveToPose
 ```
 
+</div>
+</section>
+
+</div>
+
 ## 快速启动
 
 :::caution
 在正式开始使用机械臂前请注意：**机械臂的控制器具有较高自由度，启用控制器或者给机械臂上电前务必注意机械臂工作空间内无人和障碍物。同时，请严格审查每一次对机械臂的运动控制，避免出现意外。严禁危险操作，造成后果自负。**
 :::
 
-### 启动完整系统
-
 每个新终端都需要先进入工作空间并加载 ROS2 和工作空间环境。后文以 `source /opt/ros/jazzy/setup.bash` 为例；使用 ROS2 Humble 时，请替换为 `source /opt/ros/humble/setup.bash`。
+
+请选择一种启动方式。同一台机械臂只启动一个驱动节点。
+
+<Ros2GuideTabs defaultValue="full" anchors={{ full: ['启动完整系统'], rviz: ['启动-rviz-可视化'], driver: ['只启动控制节点'] }}>
+
+<TabItem value="full" label="完整系统">
+
+### 启动完整系统
 
 先确认 CAN 接口已经启动：
 
@@ -273,6 +411,10 @@ ros2 launch rebotarm_bringup bringup.launch.py model:=rs channel:=can0
 ros2 launch rebotarm_bringup bringup.launch.py channel:=can0
 ```
 
+</TabItem>
+
+<TabItem value="rviz" label="启用 RViz">
+
 ### 启动 RViz 可视化
 
 ```bash
@@ -286,6 +428,10 @@ ros2 launch rebotarm_bringup bringup.launch.py model:=rs channel:=can0 use_rviz:
 - 调整 `Distance`，例如改为 `1.0` 或 `1.5`
 - 确认 `Fixed Frame` 为 `base_link`
 
+</TabItem>
+
+<TabItem value="driver" label="仅控制节点">
+
 ### 只启动控制节点
 
 如果不需要 URDF 和 RViz：
@@ -295,6 +441,10 @@ ros2 launch rebotarm_bringup driver.launch.py model:=rs channel:=can0
 ```
 
 请通过 ros launch 的方式启动节点，因为 launch 文件会传入 `rebotarm_bringup/config` 中的硬件配置。
+
+</TabItem>
+
+</Ros2GuideTabs>
 
 ## ROS2 命名空间
 
@@ -365,6 +515,12 @@ ros2 topic echo /rebotarm/arm_status --once
 
 ## 基础控制示例
 
+<div className="rebot-step-flow" role="list">
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
+
 ### 1. 启动控制节点并检查状态
 
 **终端 A：启动控制节点并保持运行。** 该节点持续处理话题、服务和 action 请求。若已在“快速启动”中运行 `bringup.launch.py` 或 `driver.launch.py`，直接保留原终端，不要再启动第二个驱动节点连接同一机械臂。
@@ -397,6 +553,13 @@ ros2 topic echo /rebotarm/arm_status --once
 ros2 service call /rebotarm/enable std_srvs/srv/Trigger "{}"
 ```
 
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
+
 ### 2. 移动到末端 Pose
 
 ```bash
@@ -406,6 +569,13 @@ ros2 action send_goal /rebotarm/move_to_pose rebotarm_msgs/action/MoveToPose \
 
 `move_to_pose` action 通过 SDK 末端控制器执行。B601-RS 的 arm 控制模式在 `rebotarm_hardware.yaml` 中默认为 `mit`。
 
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+<div className="rebot-step-content">
+
 ### 3. 发送关节目标
 
 ```bash
@@ -414,6 +584,13 @@ ros2 action send_goal /rebotarm/follow_joint_trajectory \
   "{trajectory: {joint_names: ['joint1','joint2','joint3','joint4','joint5','joint6'],
     points: [{positions: [0.1,0,0,0,0,0], time_from_start: {sec: 5}}]}}"
 ```
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">4</span>
+<div className="rebot-step-content">
 
 ### 4. 控制夹爪
 
@@ -428,12 +605,24 @@ ros2 service call /rebotarm/gripper/close rebotarm_msgs/srv/GripperCommand "{}"
 ros2 service call /rebotarm/gripper/set rebotarm_msgs/srv/SetGripper "{position: 5.0}"
 ```
 
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">5</span>
+<div className="rebot-step-content">
+
 ### 5. 安全回零并失能
 
 ```bash
 ros2 service call /rebotarm/safe_home std_srvs/srv/Trigger
 ros2 service call /rebotarm/disable std_srvs/srv/Trigger
 ```
+
+</div>
+</section>
+
+</div>
 
 ## 演示示例
 
@@ -624,6 +813,10 @@ rebotarm_moveit_demos pick_place
 
 MoveIt 的规划功能需要基于 RViz GUI 或者通过节点调用，可以适用于仿真或真实场景。
 
+<Ros2GuideTabs defaultValue="simulation" anchors={{ simulation: ['在仿真环境使用-moveit'], hardware: ['使用-moveit-控制-rebotarm'] }}>
+
+<TabItem value="simulation" label="仿真">
+
 #### 在仿真环境使用 MoveIt
 
 MoveIt 通过 ros2_control 虚拟硬件接口实现 RViz 中的仿真，首先启用：
@@ -653,6 +846,10 @@ RViz 界面会自动弹出并加载 B601-RS 模型，可以通过左侧的 GUI �
 ros2 launch rebotarm_moveit_config demo.launch.py model:=rs use_rviz:=false
 ```
 
+</TabItem>
+
+<TabItem value="hardware" label="实机">
+
 #### 使用 MoveIt 控制 reBotArm
 
 在实际场景中使用 MoveIt 控制 reBotArm 需要先启动带有硬件接口的控制器而不再是虚拟控制器，再启动针对实际场景的 MoveIt 环境：
@@ -676,12 +873,51 @@ ros2 launch rebotarm_moveit_config hardware.launch.py model:=rs
 再次重申，在真实硬件上运行任何 demo 前，请确保机械臂工作空间内无人和障碍物，先在 RViz 中确认规划路径，并随时准备停止控制器。
 :::
 
+</TabItem>
+
+</Ros2GuideTabs>
+
 #### 在 RViz 中设置目标并执行
 
-1. 打开 `MotionPlanning` 面板的 `Planning` 页，将 `Start State` 设为 `<current>`，使用当前关节反馈作为规划起点。如果已经显示 `<current>`，可先选择 `home`，再切回 `<current>`，等待状态更新。
-2. 将 `Goal State` 选择为 `home`，再进入 `Joints` 页调整目标。若已经选择 `home`，先切换到其他选项，再选回。**确认关节表上方显示 `Group joints of goal state` 后再修改数值**；如果显示 `Group joints of start state`，修改的是规划起点，需要返回 `Planning` 页重新选择 `Goal State`。
-3. 仿真首次验证时，可只将目标 `joint1` 调整到约 `10°`，其他关节保持零位。`Joints` 页旋转关节的编辑值使用度，ROS 关节状态和轨迹使用 rad。
-4. 点击 `Plan`，检查预览路径后再点击 `Execute`。规划完成后如果机械臂状态发生变化，需要重新使用当前状态规划。
+<div className="rebot-step-flow" role="list">
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
+
+打开 `MotionPlanning` 面板的 `Planning` 页，将 `Start State` 设为 `<current>`，使用当前关节反馈作为规划起点。如果已经显示 `<current>`，可先选择 `home`，再切回 `<current>`，等待状态更新。
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
+
+将 `Goal State` 选择为 `home`，再进入 `Joints` 页调整目标。若已经选择 `home`，先切换到其他选项，再选回。**确认关节表上方显示 `Group joints of goal state` 后再修改数值**；如果显示 `Group joints of start state`，修改的是规划起点，需要返回 `Planning` 页重新选择 `Goal State`。
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+<div className="rebot-step-content">
+
+仿真首次验证时，可只将目标 `joint1` 调整到约 `10°`，其他关节保持零位。`Joints` 页旋转关节的编辑值使用度，ROS 关节状态和轨迹使用 rad。
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">4</span>
+<div className="rebot-step-content">
+
+点击 `Plan`，检查预览路径后再点击 `Execute`。规划完成后如果机械臂状态发生变化，需要重新使用当前状态规划。
+
+</div>
+</section>
+
+</div>
 
 在 ROS 2 Humble 的 RViz 插件中，`Joints` 页会跟随最近更新的起点或目标切换编辑对象。设置 `Start State` 或执行结束后，再次编辑关节前都应确认表格标题为 `Group joints of goal state`。
 
@@ -704,6 +940,12 @@ ros2 topic info /rebotarm/joint_states --verbose
 
 下面以 **mock 仿真**为例。Demo 会连接已启动的 MoveIt，`model:=rs` 只选择机器人型号，不选择仿真或实机。仿真没有真实接触物理，机械臂和轨迹在 RViz 中显示。
 
+<div className="rebot-step-flow" role="list">
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
+
 **1. 在终端 A 启动仿真，并保持运行。** 如果前面已经启动同一套仿真，不要重复启动：
 
 ```bash
@@ -715,6 +957,13 @@ ros2 launch rebotarm_moveit_config demo.launch.py model:=rs
 
 使用 ROS 2 Humble 时，把以上及下方命令中的 `jazzy` 换成 `humble`。只有按前面的实机步骤启动硬件驱动和 `hardware.launch.py` 后，Demo 才会驱动真实机械臂；两套环境不能同时运行。
 
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
+
 **2. 在终端 B 运行矩形 Demo。** 修改 Demo 代码后，应先在工作空间执行 `colcon build --symlink-install --packages-select rebotarm_moveit_demos rebotarm_moveit_config`，再重新加载环境。运行时不需要点击 RViz 的 `Plan` 或 `Execute`：
 
 ```bash
@@ -723,6 +972,11 @@ source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 ros2 launch rebotarm_moveit_demos draw_square.launch.py model:=rs
 ```
+
+</div>
+</section>
+
+</div>
 
 `draw_square` 先闭合夹爪，确认动作成功后再复位并遍历同一平面矩形的四个角点，最后返回第一个角点。夹爪接口不可用或闭合失败时，Demo 会终止。
 
@@ -930,3 +1184,5 @@ python3 -c "import sys; print('\n'.join(sys.path))"
 - [ROS2 Jazzy 文档](https://docs.ros.org/en/jazzy/)
 - [reBotArm_control_py](https://github.com/Seeed-Projects/reBotArm_control_py)
 - [MoveIt 2 文档](https://moveit.picknik.ai/main/index.html)
+
+</div>

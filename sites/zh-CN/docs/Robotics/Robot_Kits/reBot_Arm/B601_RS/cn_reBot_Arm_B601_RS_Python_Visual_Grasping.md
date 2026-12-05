@@ -21,6 +21,7 @@ createdAt: '2026-11-23'
 updatedAt: '2026-11-24'
 url: https://wiki.seeedstudio.com/cn/rebot_arm_b601_rs_python_visual_grasping/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 import GraspingTabs from '@site/src/components/robotics/RebotGraspingTabs';
@@ -33,16 +34,7 @@ import TabItem from '@theme/TabItem';
   <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" width={800} height={586} style={{ height: 'auto' }} />
 </div>
 
-<div className="rebot-buy-button-group">
-  <span className="rebot-buy-button-glow" aria-hidden="true" />
-  <a className="rebot-buy-button" href="https://detail.tmall.com/item.htm?id=1057521963559" target="_blank" rel="noopener noreferrer">
-    <span>点击立即获取</span>
-    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
-      <path className="rebot-buy-button-arrow-line" d="M0 5h7" />
-      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4" />
-    </svg>
-  </a>
-</div>
+<ArmPurchaseButtons product="B601-RS" tmallUrl="https://detail.tmall.com/item.htm?id=1057521963559" />
 
 <p className="text--center">
   <img src="https://img.shields.io/badge/Camera-Gemini%20336-teal.svg" alt="Orbbec Gemini 336 RGB-D 相机" />{' '}
