@@ -13,6 +13,7 @@ export function createAnswerState(now) {
     text: '',
     sources: [],
     progress: null,
+    queue: null,
     startedAt: now,
   };
 }
@@ -26,6 +27,14 @@ export function applyAnswerEvent(state, event, now) {
   }
   if (event.type === 'reset') {
     return {...state, text: ''};
+  }
+  if (event.type === 'queue') {
+    const position = event.position;
+    if (typeof position !== 'number' || !Number.isInteger(position) || position < 0) {
+      return state;
+    }
+    const waitSeconds = Number.isInteger(event.waitSeconds) && event.waitSeconds >= 0 ? event.waitSeconds : 0;
+    return {...state, queue: position > 0 ? {position, waitSeconds} : null};
   }
   if (event.type === 'activity') {
     const progress = applyActivityMilestone(state.progress, event, state.startedAt);
@@ -62,12 +71,20 @@ export function applyAnswerEvent(state, event, now) {
 
 export function answerContent(state) {
   const content = [];
-  if (state?.progress && state.progress.steps.length > 0) {
+  const queue = state?.queue && state.queue.position > 0 ? state.queue : null;
+  const steps = state?.progress && Array.isArray(state.progress.steps) ? state.progress.steps : [];
+  if (steps.length > 0 || queue) {
+    const data = state.progress
+      ? {...state.progress}
+      : {steps: [], source: 'activity', outcome: 'running', phase: 'planning'};
+    if (queue) {
+      data.queue = queue;
+    }
     content.push({
       type: 'data',
       id: 'agent-progress',
       name: 'agent-progress',
-      data: state.progress,
+      data,
     });
   }
   if (state?.text) {

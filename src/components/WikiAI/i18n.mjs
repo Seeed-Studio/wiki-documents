@@ -153,6 +153,10 @@ const KEYS = [
   'confirm.newChatBody',
   'sources.knowledgeBase',
   'sources.noPublicLink',
+  'availability.highDemand',
+  'availability.longer',
+  'queue.place',
+  'queue.cancel',
 ];
 
 function table(values) {
@@ -317,6 +321,10 @@ const EN = table([
   'Your current conversation will be cleared.',
   'Seeed Knowledge Base',
   'No public link',
+  'High demand, please try again in a few minutes',
+  'Replies may take a little longer right now',
+  "You're number {position} in line, about {seconds} seconds",
+  'Cancel',
 ]);
 
 const ZH = table([
@@ -474,6 +482,10 @@ const ZH = table([
   '当前对话会被清除。',
   'Seeed 知识库',
   '无公开链接',
+  '当前访问较多，请几分钟后再试。',
+  '现在的回复可能会稍慢一些',
+  '你前面还有 {position} 位，大约 {seconds} 秒',
+  '取消',
 ]);
 
 const JA = table([
@@ -631,6 +643,10 @@ const JA = table([
   '現在の会話は消去されます。',
   'Seeed ナレッジベース',
   '公開リンクはありません',
+  'ただいま混み合っています。数分後にもう一度お試しください。',
+  '現在は返信まで少し時間がかかる場合があります',
+  '待ち順は {position} 番目、およそ {seconds} 秒です',
+  'キャンセル',
 ]);
 
 const ES = table([
@@ -788,6 +804,10 @@ const ES = table([
   'La conversación actual se borrará.',
   'Base de conocimiento de Seeed',
   'Sin enlace público',
+  'Hay mucha demanda. Inténtelo de nuevo en unos minutos.',
+  'Las respuestas pueden tardar un poco más en este momento',
+  'Es el número {position} en la fila, unos {seconds} segundos',
+  'Cancelar',
 ]);
 
 const PT = table([
@@ -945,6 +965,10 @@ const PT = table([
   'A conversa atual será apagada.',
   'Base de conhecimento da Seeed',
   'Sem link público',
+  'Há muita demanda. Tente novamente em alguns minutos.',
+  'As respostas podem demorar um pouco mais agora',
+  'Você é o número {position} na fila, cerca de {seconds} segundos',
+  'Cancelar',
 ]);
 
 export const LOCALES = ['en', 'zh-CN', 'ja', 'es', 'pt-BR'];

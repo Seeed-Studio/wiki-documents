@@ -8,16 +8,19 @@ const localDev = {
   hostname: 'localhost',
 };
 
+const closed = {enabled: false, state: 'closed', waitSeconds: 0, retryAfterSeconds: 0, supportEmailNotice: false};
+
+function opened(supportEmailNotice = false, waitSeconds = 0) {
+  return {enabled: true, state: 'open', waitSeconds, retryAfterSeconds: 0, supportEmailNotice};
+}
+
 describe('availability gate', () => {
   it('enables only the local English development switch', () => {
-    assert.deepEqual(resolveAvailability(localDev), {enabled: true, supportEmailNotice: false});
-    assert.deepEqual(resolveAvailability({...localDev, hostname: '127.0.0.1'}), {enabled: true, supportEmailNotice: false});
-    assert.deepEqual(resolveAvailability({...localDev, wikiAiPocEnabled: false}), {enabled: false, supportEmailNotice: false});
-    assert.deepEqual(resolveAvailability({...localDev, nodeEnv: 'production'}), {enabled: false, supportEmailNotice: false});
-    assert.deepEqual(resolveAvailability({...localDev, hostname: 'wiki.seeedstudio.com'}), {
-      enabled: false,
-      supportEmailNotice: false,
-    });
+    assert.deepEqual(resolveAvailability(localDev), opened());
+    assert.deepEqual(resolveAvailability({...localDev, hostname: '127.0.0.1'}), opened());
+    assert.deepEqual(resolveAvailability({...localDev, wikiAiPocEnabled: false}), closed);
+    assert.deepEqual(resolveAvailability({...localDev, nodeEnv: 'production'}), closed);
+    assert.deepEqual(resolveAvailability({...localDev, hostname: 'wiki.seeedstudio.com'}), closed);
     assert.equal(normalizeApiOrigin('https://omega-agent.seeed.cc'), 'https://omega-agent.seeed.cc');
     assert.equal(normalizeApiOrigin('https://omega-agent.seeed.cc/chat'), '');
     assert.equal(normalizeApiOrigin('http://evil.example'), '');
@@ -32,31 +35,31 @@ describe('availability gate', () => {
       throw new Error('availability should not be requested');
     };
     try {
-      assert.deepEqual(interpretRemoteAvailability({enabled: true}), {enabled: true, supportEmailNotice: false});
-      assert.deepEqual(interpretRemoteAvailability({enabled: true, supportEmailNotice: true}), {
-        enabled: true,
-        supportEmailNotice: true,
-      });
-      assert.deepEqual(interpretRemoteAvailability({enabled: true, supportEmailNotice: 'yes'}), {
-        enabled: true,
-        supportEmailNotice: false,
-      });
-      assert.deepEqual(interpretRemoteAvailability({enabled: false, supportEmailNotice: true}), {
-        enabled: false,
-        supportEmailNotice: false,
-      });
-      assert.deepEqual(interpretRemoteAvailability({enabled: false}), {enabled: false, supportEmailNotice: false});
-      assert.deepEqual(interpretRemoteAvailability(null), {enabled: false, supportEmailNotice: false});
-      assert.deepEqual(interpretRemoteAvailability(undefined), {enabled: false, supportEmailNotice: false});
-      assert.deepEqual(interpretRemoteAvailability({enabled: 'true'}), {enabled: false, supportEmailNotice: false});
-      assert.deepEqual(resolveAvailability({remoteRequested: true, remote: null}), {
-        enabled: false,
-        supportEmailNotice: false,
-      });
-      assert.deepEqual(resolveAvailability({remote: {enabled: false}}), {enabled: false, supportEmailNotice: false});
+      assert.deepEqual(interpretRemoteAvailability({enabled: true}), opened());
+      assert.deepEqual(interpretRemoteAvailability({enabled: true, supportEmailNotice: true}), opened(true));
+      assert.deepEqual(interpretRemoteAvailability({enabled: true, supportEmailNotice: 'yes'}), opened());
+      assert.deepEqual(interpretRemoteAvailability({enabled: false, supportEmailNotice: true}), closed);
+      assert.deepEqual(interpretRemoteAvailability({enabled: false}), closed);
+      assert.deepEqual(interpretRemoteAvailability(null), closed);
+      assert.deepEqual(interpretRemoteAvailability(undefined), closed);
+      assert.deepEqual(interpretRemoteAvailability({enabled: 'true'}), closed);
+      assert.deepEqual(resolveAvailability({remoteRequested: true, remote: null}), closed);
+      assert.deepEqual(resolveAvailability({remote: {enabled: false}}), closed);
       assert.equal(called, false);
     } finally {
       globalThis.fetch = original;
     }
+  });
+
+  it('keeps busy separate from closed', () => {
+    assert.deepEqual(
+      interpretRemoteAvailability({enabled: false, state: 'busy', waitSeconds: 120, retryAfterSeconds: 90}),
+      {enabled: false, state: 'busy', waitSeconds: 120, retryAfterSeconds: 90, supportEmailNotice: false},
+    );
+    assert.deepEqual(
+      interpretRemoteAvailability({enabled: true, state: 'open', waitSeconds: 8, supportEmailNotice: false}),
+      opened(false, 8),
+    );
+    assert.deepEqual(interpretRemoteAvailability({enabled: false, state: 'closed'}), closed);
   });
 });

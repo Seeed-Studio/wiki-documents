@@ -3,22 +3,53 @@
   right: 24px;
   bottom: 84px;
   z-index: 260;
-  width: 52px;
-  height: 52px;
+  width: 68px;
+  height: 68px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 0;
+  border: 3px solid #fff;
   border-radius: 50%;
   background: var(--seeed-bright-green, #8fc31f);
   color: var(--seeed-deep-teal, #003a4a);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  box-shadow:
+    0 0 0 0 rgba(143, 195, 31, 0.55),
+    0 12px 28px rgba(0, 58, 74, 0.32);
   cursor: pointer;
+  animation: launcherPulse 2.2s ease-out infinite;
+  transition: transform 180ms ease;
+}
+
+.launcher:hover {
+  transform: scale(1.08);
+}
+
+.launcher:focus-visible {
+  outline: 3px solid var(--seeed-deep-teal, #003a4a);
+  outline-offset: 4px;
 }
 
 .launcherIcon {
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
+}
+
+@keyframes launcherPulse {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(143, 195, 31, 0.55),
+      0 12px 28px rgba(0, 58, 74, 0.32);
+  }
+  70% {
+    box-shadow:
+      0 0 0 16px rgba(143, 195, 31, 0),
+      0 12px 28px rgba(0, 58, 74, 0.32);
+  }
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(143, 195, 31, 0),
+      0 12px 28px rgba(0, 58, 74, 0.32);
+  }
 }
 
 .panel {
@@ -43,6 +74,24 @@
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
   font: inherit;
   opacity: 1;
+  transform: translateY(0) scale(1);
+  transform-origin: right bottom;
+  animation: panelEnter 340ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 280ms ease,
+    transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear;
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.78);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .panelMaximized {
@@ -55,8 +104,14 @@
 }
 
 .panelHidden {
+  opacity: 0;
+  transform: translateY(18px) scale(0.78);
   visibility: hidden;
   pointer-events: none;
+  transition:
+    opacity 220ms ease,
+    transform 240ms cubic-bezier(0.4, 0, 1, 1),
+    visibility 0s linear 240ms;
 }
 
 .header {
@@ -1259,8 +1314,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stepRunning {
+  .stepRunning,
+  .launcher {
     animation: none;
+  }
+
+  .launcher,
+  .panel,
+  .panelHidden {
+    animation: none;
+    transition: none;
   }
 }
 

@@ -4,6 +4,8 @@ export class WikiAIRequestError extends Error {
     this.name = 'WikiAIRequestError';
     this.status = details.status;
     this.code = details.code;
+    const retry = details.retryAfterSeconds;
+    this.retryAfterSeconds = typeof retry === 'number' && Number.isFinite(retry) && retry >= 0 ? Math.floor(retry) : 0;
   }
 }
 
