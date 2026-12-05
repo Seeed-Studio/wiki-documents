@@ -1,4 +1,4 @@
-import React, {useCallback, useRef, useState} from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import wikiAiConfig from './config.js';
 import {createAgentSession} from './api/session.mjs';
@@ -31,6 +31,29 @@ function integrationFromRecord(record) {
   return normalizeIntegration(record.agentSession && record.agentSession.integration);
 }
 
+function readAvailability() {
+  const value = typeof window !== 'undefined' ? window.__WIKI_AI_AVAILABILITY__ : null;
+  if (value && (value.state === 'open' || value.state === 'busy' || value.state === 'closed')) {
+    return value;
+  }
+  return {enabled: true, state: 'open', waitSeconds: 0, retryAfterSeconds: 0, supportEmailNotice: false};
+}
+
+function publishBusy(retryAfterSeconds) {
+  const retry = Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 0 ? retryAfterSeconds : 30;
+  const availability = {
+    enabled: false,
+    state: 'busy',
+    waitSeconds: retry,
+    retryAfterSeconds: retry,
+    supportEmailNotice: false,
+  };
+  window.__WIKI_AI_AVAILABILITY__ = availability;
+  window.__WIKI_AI_AVAILABILITY_AT__ = Date.now();
+  window.dispatchEvent(new CustomEvent('wiki-ai-availability', {detail: availability}));
+  return availability;
+}
+
 function bootConversation() {
   const boot = ensureConversation(wikiAiConfig.usesHeaderVisitor() ? 'agent' : 'mock');
   if (!wikiAiConfig.usesHeaderVisitor()) {
@@ -60,8 +83,20 @@ export default function WikiAI() {
   const [creating, setCreating] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [integration, setIntegration] = useState(() => integrationFromRecord(boot.record));
+  const [availability, setAvailability] = useState(readAvailability);
   const busyRef = useRef(false);
   const openerRef = useRef(null);
+
+  useEffect(() => {
+    const onAvailability = (event) => {
+      const next = event && event.detail;
+      if (next && (next.state === 'open' || next.state === 'busy' || next.state === 'closed')) {
+        setAvailability(next);
+      }
+    };
+    window.addEventListener('wiki-ai-availability', onAvailability);
+    return () => window.removeEventListener('wiki-ai-availability', onAvailability);
+  }, []);
 
   const hasMessages = () => Math.max(messageCount, conversationMessageCount()) > 0;
 
@@ -80,7 +115,7 @@ export default function WikiAI() {
   };
 
   const startAgentSession = async () => {
-    if (busyRef.current) {
+    if (busyRef.current || availability.state === 'busy') {
       return;
     }
     busyRef.current = true;
@@ -102,7 +137,12 @@ export default function WikiAI() {
       setIntegration(session.integration);
       setServerBacked(true);
       setMode('agent');
-    } catch {
+    } catch (error) {
+      if (error && error.code === 'busy') {
+        setAvailability(publishBusy(error.retryAfterSeconds));
+        setNotice(t('availability.highDemand'));
+        return;
+      }
       setNotice(t('session.createFailed'));
     } finally {
       busyRef.current = false;
@@ -188,7 +228,12 @@ export default function WikiAI() {
       }}>
       {open ? null : (
         <ChatLauncher
+          availability={availability}
           onOpen={() => {
+            window.dispatchEvent(new Event('wiki-ai-panel-open'));
+            if (readAvailability().state === 'busy') {
+              return;
+            }
             setOpenedOnce(true);
             setOpen(true);
             if (wikiAiConfig.usesHeaderVisitor() && !serverBacked) {

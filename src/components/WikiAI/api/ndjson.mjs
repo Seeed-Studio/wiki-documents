@@ -56,7 +56,14 @@ function publicActivitySnapshot(list) {
       continue;
     }
     seen.add(step.stepId);
-    steps.push({step: step.stepId, elapsedMs: step.elapsedMs});
+    const published = {step: step.stepId, elapsedMs: step.elapsedMs};
+    if (step.label) {
+      published.label = step.label;
+    }
+    if (step.description) {
+      published.description = step.description;
+    }
+    steps.push(published);
   }
   return steps;
 }
@@ -102,6 +109,7 @@ export class NdjsonStreamParser {
     this.totalBytes = 0;
     this.terminal = null;
     this.activitySteps = new Set();
+    this.activitySignatures = new Map();
     this.maxEventBytes = options.maxEventBytes || DEFAULT_MAX_EVENT_BYTES;
     this.maxTotalBytes = options.maxTotalBytes || DEFAULT_MAX_TOTAL_BYTES;
   }
@@ -190,11 +198,38 @@ export class NdjsonStreamParser {
     }
     if (payload.type === 'activity') {
       const step = normalizeActivityMilestone(payload);
-      if (!step || this.activitySteps.has(step.stepId)) {
+      if (!step) {
+        return null;
+      }
+      if (this.activitySteps.has(step.stepId) && !step.label && !step.description) {
+        return null;
+      }
+      const signature = `${step.label || ''}\n${step.description || ''}`;
+      if (this.activitySignatures.get(step.stepId) === signature) {
         return null;
       }
       this.activitySteps.add(step.stepId);
-      return {type: 'activity', step: step.stepId, elapsedMs: step.elapsedMs};
+      this.activitySignatures.set(step.stepId, signature);
+      const event = {type: 'activity', step: step.stepId, elapsedMs: step.elapsedMs};
+      if (step.label) {
+        event.label = step.label;
+      }
+      if (step.description) {
+        event.description = step.description;
+      }
+      return event;
+    }
+    if (payload.type === 'queue') {
+      const position = payload.position;
+      if (typeof position !== 'number' || !Number.isInteger(position) || position < 0 || position > 100000) {
+        return null;
+      }
+      const waitSeconds = payload.waitSeconds;
+      const wait =
+        typeof waitSeconds === 'number' && Number.isFinite(waitSeconds) && waitSeconds >= 0 && waitSeconds <= 86400
+          ? Math.floor(waitSeconds)
+          : 0;
+      return {type: 'queue', position, waitSeconds: wait};
     }
     if (payload.type === 'result') {
       const result = publicResult(payload);
@@ -229,6 +264,11 @@ function chatHttpError(status, payload) {
   } else if (status === 429 && reported === 'rate_limited') {
     fallback = 'Too many requests. Please wait and try again.';
     code = 'rate_limited';
+    preferFallback = true;
+  } else if (status === 429 && reported === 'busy') {
+    fallback =
+      'The assistant is busy with another reply, or the service is at capacity. This is not a conversation limit.';
+    code = 'busy';
     preferFallback = true;
   } else if (status === 429) {
     fallback =
@@ -277,6 +317,10 @@ export async function* readNdjsonStream(response, signal) {
     const quota = normalizeQuota(payload && payload.quota);
     if (quota) {
       error.quota = quota;
+    }
+    const retry = Number(response.headers && response.headers.get ? response.headers.get('Retry-After') : NaN);
+    if ((error.code === 'busy' || error.code === 'http_429') && Number.isFinite(retry) && retry >= 0) {
+      error.retryAfterSeconds = Math.floor(retry);
     }
     throw error;
   }

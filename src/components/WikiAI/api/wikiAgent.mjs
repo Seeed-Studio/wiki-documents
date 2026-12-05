@@ -49,6 +49,7 @@ export async function* streamWikiAgent({conversationId, turnId, message, model, 
   const auth = visitorRequestOptions({
     'Content-Type': 'application/json',
     Accept: 'application/x-ndjson',
+    'X-Wiki-AI-Features': 'queue',
   });
   let response;
   try {
@@ -83,8 +84,18 @@ export async function* streamWikiAgent({conversationId, turnId, message, model, 
       yield {type: 'reset'};
       continue;
     }
+    if (event.type === 'queue') {
+      yield {type: 'queue', position: event.position, waitSeconds: event.waitSeconds};
+      continue;
+    }
     if (event.type === 'activity') {
-      yield {type: 'activity', step: event.step, elapsedMs: event.elapsedMs};
+      yield {
+        type: 'activity',
+        step: event.step,
+        elapsedMs: event.elapsedMs,
+        ...(event.label ? {label: event.label} : {}),
+        ...(event.description ? {description: event.description} : {}),
+      };
       continue;
     }
     if (event.type === 'quota') {

@@ -2,6 +2,7 @@ import React, {useEffect, useState} from 'react';
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {interpretRemoteAvailability, normalizeApiOrigin, resolveAvailability} from '../components/WikiAI/api/availability.mjs';
+import {nextPollWaitMs, pollDelayMs, shouldRequestAvailability} from '../components/WikiAI/api/availabilityPoll.mjs';
 
 class ChatMountBoundary extends React.Component {
   constructor(props) {
@@ -25,6 +26,13 @@ class ChatMountBoundary extends React.Component {
   }
 }
 
+function publishAvailability(availability) {
+  window.__WIKI_AI_AVAILABILITY__ = availability;
+  window.__WIKI_AI_AVAILABILITY_AT__ = Date.now();
+  window.__WIKI_AI_SUPPORT_EMAIL_NOTICE__ = availability.supportEmailNotice === true;
+  window.dispatchEvent(new CustomEvent('wiki-ai-availability', {detail: availability}));
+}
+
 function WikiAIDevGate() {
   const {siteConfig} = useDocusaurusContext();
   const [Chat, setChat] = useState(null);
@@ -32,6 +40,7 @@ function WikiAIDevGate() {
 
   useEffect(() => {
     let cancelled = false;
+    let timer = 0;
     const loadChat = () => {
       import('../components/WikiAI')
         .then((mod) => {
@@ -45,20 +54,66 @@ function WikiAIDevGate() {
           }
         });
     };
-    const decide = async () => {
+    const clearTimer = () => {
+      if (timer) {
+        window.clearTimeout(timer);
+        timer = 0;
+      }
+    };
+    const arm = (delay) => {
+      clearTimer();
+      timer = window.setTimeout(() => {
+        tick(false);
+      }, delay);
+    };
+    const show = (availability) => {
+      if (cancelled) {
+        return;
+      }
+      publishAvailability(availability);
+      if (availability.state === 'closed') {
+        setChat(null);
+      } else {
+        loadChat();
+      }
+      arm(
+        pollDelayMs({
+          retryAfterSeconds: availability.state === 'busy' ? availability.retryAfterSeconds : 0,
+        }),
+      );
+    };
+    const tick = async (force) => {
+      if (cancelled) {
+        return;
+      }
       if (!apiOrigin) {
         delete window.__WIKI_AI_API_ORIGIN__;
-        window.__WIKI_AI_SUPPORT_EMAIL_NOTICE__ = false;
         const availability = resolveAvailability({
           wikiAiPocEnabled: siteConfig.customFields?.wikiAiPocEnabled === true,
           nodeEnv: process.env.NODE_ENV,
           hostname: window.location.hostname,
         });
-        if (!availability.enabled) {
-          setChat(null);
-          return;
+        show(availability);
+        clearTimer();
+        return;
+      }
+      const allowed = shouldRequestAvailability({
+        force,
+        streaming: window.__WIKI_AI_STREAMING__ === true,
+        visible: document.visibilityState === 'visible',
+        lastCheckedAt: window.__WIKI_AI_AVAILABILITY_AT__ || 0,
+        availability: window.__WIKI_AI_AVAILABILITY__ || null,
+      });
+      if (!allowed) {
+        const wait = nextPollWaitMs({
+          streaming: window.__WIKI_AI_STREAMING__ === true,
+          visible: document.visibilityState === 'visible',
+          lastCheckedAt: window.__WIKI_AI_AVAILABILITY_AT__ || 0,
+          availability: window.__WIKI_AI_AVAILABILITY__ || null,
+        });
+        if (wait > 0) {
+          arm(wait);
         }
-        loadChat();
         return;
       }
       window.__WIKI_AI_API_ORIGIN__ = apiOrigin;
@@ -77,21 +132,24 @@ function WikiAIDevGate() {
       if (cancelled) {
         return;
       }
-      const availability = interpretRemoteAvailability(remote);
-      window.__WIKI_AI_SUPPORT_EMAIL_NOTICE__ = availability.supportEmailNotice === true;
-      if (!availability.enabled) {
-        setChat(null);
-        return;
-      }
-      loadChat();
+      show(interpretRemoteAvailability(remote));
     };
-    decide();
-    const timer = apiOrigin ? window.setInterval(decide, 60000) : 0;
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        tick(false);
+      }
+    };
+    const onPanel = () => {
+      tick(true);
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('wiki-ai-panel-open', onPanel);
+    tick(true);
     return () => {
       cancelled = true;
-      if (timer) {
-        window.clearInterval(timer);
-      }
+      clearTimer();
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('wiki-ai-panel-open', onPanel);
     };
   }, [siteConfig, apiOrigin]);
 

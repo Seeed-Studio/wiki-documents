@@ -488,6 +488,9 @@ export default function AssistantUIPanel({mode, conversationId, onStorageStatus,
           }
         };
         try {
+          if (typeof window !== 'undefined') {
+            window.__WIKI_AI_STREAMING__ = true;
+          }
           if (isQuotaExhausted(quotaRef.current)) {
             throw new WikiAIRequestError('Conversation limit reached.', {code: 'quota_exhausted'});
           }
@@ -531,7 +534,7 @@ export default function AssistantUIPanel({mode, conversationId, onStorageStatus,
               answer = applyAnswerEvent(answer, event, Date.now());
               const content = answerContent(answer);
               accept(event);
-              if (content.length > 0) {
+              if (content.length > 0 || event.type === 'queue') {
                 yield {content};
               }
             }
@@ -577,6 +580,19 @@ export default function AssistantUIPanel({mode, conversationId, onStorageStatus,
             quotaRef.current = nextQuota;
             setQuota(nextQuota);
           }
+          if (error?.code === 'busy' && typeof window !== 'undefined') {
+            const retry = Number.isFinite(error.retryAfterSeconds) && error.retryAfterSeconds > 0 ? error.retryAfterSeconds : 30;
+            const availability = {
+              enabled: false,
+              state: 'busy',
+              waitSeconds: retry,
+              retryAfterSeconds: retry,
+              supportEmailNotice: false,
+            };
+            window.__WIKI_AI_AVAILABILITY__ = availability;
+            window.__WIKI_AI_AVAILABILITY_AT__ = Date.now();
+            window.dispatchEvent(new CustomEvent('wiki-ai-availability', {detail: availability}));
+          }
           if (error?.code === 'session_unavailable') {
             agentSessionRef.current = sanitizeAgentSession({
               ...(agentSessionRef.current || {}),
@@ -591,6 +607,9 @@ export default function AssistantUIPanel({mode, conversationId, onStorageStatus,
           }
           throw error;
         } finally {
+          if (typeof window !== 'undefined') {
+            window.__WIKI_AI_STREAMING__ = false;
+          }
           abortSignal.removeEventListener('abort', onAbort);
           if (activeRef.current?.token === requestToken) {
             activeRef.current = null;
@@ -662,11 +681,14 @@ export default function AssistantUIPanel({mode, conversationId, onStorageStatus,
     });
     onCountRef.current?.(runtime.thread.getState().messages.length, conversationRef.current);
     const onHide = () => saveRunning(true);
+    const onCancel = () => activeRef.current?.controller?.abort();
     window.addEventListener('pagehide', onHide);
+    window.addEventListener('wiki-ai-cancel', onCancel);
     return () => {
       unsubscribe();
       detachDebug();
       window.removeEventListener('pagehide', onHide);
+      window.removeEventListener('wiki-ai-cancel', onCancel);
       activeRef.current?.controller?.abort();
       saver.flush();
     };

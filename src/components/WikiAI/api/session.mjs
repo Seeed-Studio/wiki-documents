@@ -45,6 +45,15 @@ export async function createAgentSession({fetchImpl, url} = {}) {
   } catch {
     payload = null;
   }
+  const reported = payload && payload.error && payload.error.code;
+  if (response && response.status === 429 && reported === 'busy') {
+    const retry = Number(response.headers && response.headers.get ? response.headers.get('Retry-After') : NaN);
+    throw new WikiAIRequestError('High demand, please try again in a few minutes.', {
+      status: 429,
+      code: 'busy',
+      retryAfterSeconds: Number.isFinite(retry) && retry >= 0 ? Math.floor(retry) : 30,
+    });
+  }
   if (!response || response.status !== 201 || !payload || typeof payload !== 'object' || !isPublicId(payload.conversationId)) {
     throw new WikiAIRequestError('A new chat could not be started.', {
       status: response ? response.status : 0,

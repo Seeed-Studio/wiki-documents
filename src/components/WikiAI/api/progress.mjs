@@ -61,7 +61,27 @@ export function normalizeActivityMilestone(entry) {
   if (typeof elapsedMs !== 'number' || !Number.isInteger(elapsedMs) || elapsedMs < 0 || elapsedMs > ACTIVITY_ELAPSED_MAX) {
     return null;
   }
-  return {stepId, status: 'completed', elapsedMs};
+  const step = {stepId, status: 'completed', elapsedMs};
+  const label = safeActivityText(entry.label, 160);
+  const description = safeActivityText(entry.description, 300);
+  if (label) {
+    step.label = label;
+  }
+  if (description) {
+    step.description = description;
+  }
+  return step;
+}
+
+function safeActivityText(value, max) {
+  if (typeof value !== 'string') {
+    return '';
+  }
+  const text = value.trim();
+  if (!text || text.length > max || /[<>]/.test(text) || /[\u0000-\u001f]/.test(text)) {
+    return '';
+  }
+  return text;
 }
 
 function activityProgress(startedAt) {
@@ -87,7 +107,32 @@ export function applyActivityMilestone(progress, event, startedAt) {
     return progress || null;
   }
   const base = progress && progress.source === 'activity' ? progress : activityProgress(startedAt);
-  if (base.steps.some((item) => item.stepId === step.stepId) || base.steps.length >= ACTIVITY_LIMIT) {
+  const index = base.steps.findIndex((item) => item.stepId === step.stepId);
+  if (index !== -1) {
+    if (!step.label && !step.description) {
+      return progress && progress.source === 'activity' ? progress : base;
+    }
+    const previous = base.steps[index];
+    if (previous.label === step.label && previous.description === step.description) {
+      return progress && progress.source === 'activity' ? progress : base;
+    }
+    const steps = base.steps.slice();
+    const next = {stepId: step.stepId, status: 'completed', elapsedMs: step.elapsedMs};
+    if (step.label) {
+      next.label = step.label;
+    } else if (previous.label) {
+      next.label = previous.label;
+    }
+    if (step.description) {
+      next.description = step.description;
+    } else if (previous.description) {
+      next.description = previous.description;
+    }
+    steps[index] = next;
+    const phase = base.phase === 'generating' || step.stepId === 'write' ? 'generating' : 'planning';
+    return {...base, steps, phase};
+  }
+  if (base.steps.length >= ACTIVITY_LIMIT) {
     return progress && progress.source === 'activity' ? progress : base;
   }
   const steps = base.steps.concat(step);
@@ -178,7 +223,7 @@ function sanitizeActivityProgress(source, incoming) {
       continue;
     }
     seen.add(step.stepId);
-    steps.push(step);
+    steps.push({stepId: step.stepId, status: step.status, elapsedMs: step.elapsedMs});
   }
   const outcome = OUTCOMES.has(source.outcome) ? source.outcome : 'running';
   const phase = source.phase === 'generating' || steps.some((step) => step.stepId === 'write') ? 'generating' : 'planning';
