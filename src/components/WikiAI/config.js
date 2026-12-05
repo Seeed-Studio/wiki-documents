@@ -35,9 +35,9 @@ const MAX_QUESTION_LENGTH = 512;
 const AGENT_MAX_QUESTION_LENGTH = 12000;
 
 const SUGGESTED_QUESTIONS = [
-  'How do I get started with XIAO ESP32S3?',
-  'How can I use Grove sensors?',
-  'Where can I find product documentation?',
+  'B601-RS compared with DM version',
+  'How much for 20x XIAO ESP32C3 and show me the certificates',
+  'I want some sound solutions regarding meetings',
 ];
 
 const SCENARIOS = [
