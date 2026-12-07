@@ -207,7 +207,7 @@ uv venv --python 3.12 .venv
 source .venv/bin/activate
 
 # Install LeRobot with the dataset and visualization extras
-uv pip install -e "./lerobot[dataset,viz]"
+uv pip install -e "./lerobot[core_scripts,feetech,training]"
 
 # Install the SO-ARM101 servo dependency
 uv pip install feetech-servo-sdk
