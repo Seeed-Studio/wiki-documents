@@ -273,7 +273,7 @@ Both configurations share the same compact carrier board and I/O set. Choose the
 | ACT | Green | Flashing | SSD access activity |
 | USR | - | - | User-defined |
 
-For connector pinouts, interface configuration, and expansion instructions, continue to the [Hardware & I/O guide](/jetson/recomputer_mini_j40_v2/hardware_and_interface_usage/).
+For connector pinouts, interface configuration, and expansion instructions, continue to the [Hardware & I/O guide](/jetson/recomputer_j401_mini_v2_hardware_and_interface_usage/).
 
 ## Quick Start {#flash-jetpack}
 
