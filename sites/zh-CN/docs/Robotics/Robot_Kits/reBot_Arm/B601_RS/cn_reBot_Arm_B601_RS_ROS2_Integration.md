@@ -25,35 +25,34 @@ url: https://wiki.seeedstudio.com/cn/rebot_arm_b601_rs_ros2_integration/
 ---
 import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 import '/src/css/rebot-wiki-style.css';
-import '/src/css/rebot-ros2-style.css';
 import TabItem from '@theme/TabItem';
 import Ros2GuideTabs from '@site/src/components/robotics/Ros2GuideTabs';
 
 
-<div className="rebot-ros2-page">
+<div className="rebot-page">
 
-<p className="ros-kicker">reBot Arm / 机械臂控制与运动规划</p>
+<p className="eyebrow">reBot Arm / 机械臂控制与运动规划</p>
 
-# reBot Arm B601-RS <span className="ros-title-line">ROS 2 集成</span>
+# reBot Arm B601-RS <br />ROS 2 集成
 
-<figure className="ros-product-image">
-  <img width={5507} height={4035} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" />
+<figure className="image-frame">
+  <img width={5507} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" />
 </figure>
 
-<dl className="ros-metrics">
+<dl className="rebot-specs section-card text--center">
   <div><dt>机械臂自由度</dt><dd>6 DoF</dd></div>
   <div><dt>额定负载</dt><dd>2.5 kg</dd></div>
   <div><dt>重复定位精度</dt><dd>±0.1 mm</dd></div>
   <div><dt>工作半径</dt><dd>754 mm</dd></div>
 </dl>
 
-<div className="ros-actions">
+<div className="text--center margin-vert--md">
 
 <ArmPurchaseButtons product="B601-RS" tmallUrl="https://detail.tmall.com/item.htm?id=1057521963559" />
-<a className="ros-repo-link" href="https://github.com/Seeed-Projects/reBotArmController_ROS2" target="_blank" rel="noopener noreferrer">ROS 2 工作空间 ↗</a>
+<a href="https://github.com/Seeed-Projects/reBotArmController_ROS2" target="_blank" rel="noopener noreferrer">ROS 2 工作空间 ↗</a>
 </div>
 
-<p className="ros-badges">
+<p className="text--center">
     <a href="./LICENSE">
         <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
     </a>
@@ -63,7 +62,7 @@ import Ros2GuideTabs from '@site/src/components/robotics/Ros2GuideTabs';
     <img src="https://img.shields.io/badge/Platform-Ubuntu%2022.04+-orange.svg" alt="Platform" />
 </p>
 
-<p className="ros-capabilities">
+<p className="text--center">
   <strong>ROS 2 控制 · SocketCAN · RViz 可视化 · MoveIt 2 支持 · 重力补偿</strong>
 </p>
 
@@ -79,39 +78,39 @@ reBot Arm B601-RS 是一款开源六自由度机械臂，额定负载为 2.5 kg�
 本文默认以 `Ubuntu 24.04 + ROS2 Jazzy` 为主要环境。ROS2 Humble / Ubuntu 22.04 可参考相同流程使用。
 :::
 
-<nav className="ros-path" aria-label="ROS 2 教程章节">
+<nav className="doc-nav" aria-label="ROS 2 教程章节">
   <a href="#安装步骤"><span>01</span>准备工作空间 →</a>
   <a href="#快速启动"><span>02</span>连接与控制 →</a>
   <a href="#moveit-2"><span>03</span>使用 MoveIt 2 规划运动 →</a>
 </nav>
 
-<figure className="ros-demo">
-  <img width={848} height={640} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/ros2/MoveIt2_RS.gif" alt="reBot Arm B601-RS 的 MoveIt 2 运动规划演示" />
+<figure className="image-frame">
+  <img width={848} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/ros2/MoveIt2_RS.gif" alt="reBot Arm B601-RS 的 MoveIt 2 运动规划演示" />
   <figcaption>使用 MoveIt 2 在 RViz 中规划运动，再由实机执行轨迹。</figcaption>
 </figure>
 
 ## 项目特点
 
-<div className="ros-features">
+<div className="feature-grid margin-bottom--lg">
 
-<section className="ros-feature">
-  <span aria-hidden="true">01</span>
+<section className="info-card">
+  <span className="step-mini" aria-hidden="true">01</span>
   <h3>机械臂与夹爪的 ROS 2 接口</h3>
 
 Seeed Studio 的 ROS 2 工作空间封装了 reBot Arm Python SDK。你可以通过话题、服务和动作读取关节状态与机械臂状态，执行轨迹或控制夹爪。接口列表见[常用 API](#常用-api)。
 
 </section>
 
-<section className="ros-feature">
-  <span aria-hidden="true">02</span>
+<section className="info-card">
+  <span className="step-mini" aria-hidden="true">02</span>
   <h3>运动学与重力补偿</h3>
 
 编译工作空间后，即可通过 ROS 2 调用 reBot Arm SDK 的正向与逆向运动学、轨迹规划和重力补偿功能。
 
 </section>
 
-<section className="ros-feature">
-  <span aria-hidden="true">03</span>
+<section className="info-card">
+  <span className="step-mini" aria-hidden="true">03</span>
   <h3>MoveIt 2 集成</h3>
 
 先启动 [MoveIt 2 仿真](#在仿真环境使用-moveit)，在 RViz 中尝试运动规划。连接实机后，按照[实机配置](#使用-moveit-控制-rebotarm)启动 ROS 2 硬件控制节点，即可让机械臂执行规划好的轨迹。

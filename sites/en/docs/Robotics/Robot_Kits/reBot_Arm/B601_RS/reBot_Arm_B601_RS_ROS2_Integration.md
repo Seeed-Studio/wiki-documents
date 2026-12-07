@@ -24,29 +24,28 @@ updatedAt: '2026-11-19'
 url: https://wiki.seeedstudio.com/rebot_arm_b601_rs_ros2_integration/
 ---
 import '/src/css/rebot-wiki-style.css';
-import '/src/css/rebot-ros2-style.css';
 import TabItem from '@theme/TabItem';
 import Ros2GuideTabs from '@site/src/components/robotics/Ros2GuideTabs';
 
 
-<div className="rebot-ros2-page">
+<div className="rebot-page">
 
-<p className="ros-kicker">reBot Arm / Control &amp; motion planning</p>
+<p className="eyebrow">reBot Arm / Control &amp; motion planning</p>
 
-# reBot Arm B601-RS <span className="ros-title-line">ROS 2 Integration</span>
+# reBot Arm B601-RS <br />ROS 2 Integration
 
-<figure className="ros-product-image">
-  <img width={5507} height={4035} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" />
+<figure className="image-frame">
+  <img width={5507} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" />
 </figure>
 
-<dl className="ros-metrics">
+<dl className="rebot-specs section-card text--center">
   <div><dt>Arm degrees of freedom</dt><dd>6 DoF</dd></div>
   <div><dt>Rated payload</dt><dd>2.5 kg</dd></div>
   <div><dt>Repeatability</dt><dd>±0.1 mm</dd></div>
   <div><dt>Reach</dt><dd>754 mm</dd></div>
 </dl>
 
-<div className="ros-actions">
+<div className="text--center margin-vert--md">
 
 <div className="rebot-buy-button-group">
   <span className="rebot-buy-button-glow" aria-hidden="true"></span>
@@ -58,10 +57,10 @@ import Ros2GuideTabs from '@site/src/components/robotics/Ros2GuideTabs';
     </svg>
   </a>
 </div>
-<a className="ros-repo-link" href="https://github.com/Seeed-Projects/reBotArmController_ROS2" target="_blank" rel="noopener noreferrer">ROS 2 workspace ↗</a>
+<a href="https://github.com/Seeed-Projects/reBotArmController_ROS2" target="_blank" rel="noopener noreferrer">ROS 2 workspace ↗</a>
 </div>
 
-<p className="ros-badges">
+<p className="text--center">
     <a href="./LICENSE">
         <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
     </a>
@@ -71,7 +70,7 @@ import Ros2GuideTabs from '@site/src/components/robotics/Ros2GuideTabs';
     <img src="https://img.shields.io/badge/Platform-Ubuntu%2022.04+-orange.svg" alt="Platform" />
 </p>
 
-<p className="ros-capabilities">
+<p className="text--center">
   <strong>ROS 2 Control · SocketCAN · RViz Visualization · MoveIt 2 Support · Gravity Compensation</strong>
 </p>
 
@@ -83,39 +82,39 @@ This guide walks you through connecting the arm via SocketCAN, visualizing it in
 This tutorial uses `Ubuntu 24.04 + ROS2 Jazzy` as the main reference environment. ROS2 Humble / Ubuntu 22.04 can follow the same workflow.
 :::
 
-<nav className="ros-path" aria-label="ROS 2 guide sections">
+<nav className="doc-nav" aria-label="ROS 2 guide sections">
   <a href="#installation-steps"><span>01</span>Prepare the workspace →</a>
   <a href="#quick-start"><span>02</span>Connect &amp; control →</a>
   <a href="#moveit-2"><span>03</span>Plan with MoveIt 2 →</a>
 </nav>
 
-<figure className="ros-demo">
-  <img width={848} height={640} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/ros2/MoveIt2_RS.gif" alt="reBot Arm B601-RS MoveIt 2 demo" />
+<figure className="image-frame">
+  <img width={848} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/ros2/MoveIt2_RS.gif" alt="reBot Arm B601-RS MoveIt 2 demo" />
   <figcaption>MoveIt 2 · Motion planning in RViz and execution on the physical arm</figcaption>
 </figure>
 
 ## Project Features
 
-<div className="ros-features">
+<div className="feature-grid margin-bottom--lg">
 
-<section className="ros-feature">
-  <span aria-hidden="true">01</span>
+<section className="info-card">
+  <span className="step-mini" aria-hidden="true">01</span>
   <h3>ROS 2 interfaces for the arm and gripper</h3>
 
 Seeed Studio’s ROS 2 workspace wraps the reBot Arm Python SDK and exposes joint states, arm status, trajectory execution, and gripper control through ROS 2 topics, services, and actions. See [Common APIs](#common-apis) for the available interfaces.
 
 </section>
 
-<section className="ros-feature">
-  <span aria-hidden="true">02</span>
+<section className="info-card">
+  <span className="step-mini" aria-hidden="true">02</span>
   <h3>Kinematics and gravity compensation</h3>
 
 Once the workspace is built, the ROS 2 integration provides forward and inverse kinematics, trajectory planning, and gravity compensation through the reBot Arm SDK.
 
 </section>
 
-<section className="ros-feature">
-  <span aria-hidden="true">03</span>
+<section className="info-card">
+  <span className="step-mini" aria-hidden="true">03</span>
   <h3>MoveIt 2 Integration</h3>
 
 Start with the [MoveIt 2 simulation](#use-moveit-in-simulation) to try motion planning in RViz. When the physical arm is connected, use the [hardware setup](#use-moveit-with-rebotarm-hardware) to execute trajectories through the ROS 2 hardware control node.
