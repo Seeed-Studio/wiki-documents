@@ -1,6 +1,6 @@
 ---
-description: Seeed の Jetson BSP 向けドライバーモジュールのビルド方法
-title: Seeed の Jetson BSP 向けドライバーモジュールのビルド方法
+description: Seeed の Jetson BSP 用ドライバーモジュールをビルドする方法
+title: Seeed の Jetson BSP 用ドライバーモジュールをビルドする方法
 keywords:
   - jetson
   - jetpack
@@ -18,32 +18,26 @@ url: https://wiki.seeedstudio.com/ja/how_to_build_the_ko_module_for_seeed_jetson
 
 **必要な `.ko` ドライバーモジュールが reComputer/reServer で利用できない場合は、Jetson 上でドライバーモジュールをコンパイルしてロードできます。この Wiki では、JetPack 6.2 を例に、具体的な手順と重要な注意事項を説明します。**
 
-:::note Seeed がまだサポートしていないカメラドライバー
-Seeed の BSP がまだサポートしていないカメラについては、GitHub から [Seeed Linux_for_Tegra BSP リポジトリ](https://github.com/Seeed-Studio/Linux_for_Tegra)をクローンし、その手順に従ってホスト PC 上に BSP のビルド環境を準備することを推奨します。ボードとインストール済みの JetPack/L4T リリースに一致するブランチまたはタグを選択し、カメラドライバーを統合して、その BSP 環境でコンパイルします。その後、生成されたドライバーモジュールと必要なデバイスツリーの変更を Jetson にデプロイします。
+## 1. 作業環境の準備
 
-以下のスタンドアロンモジュールの手順を使用して、稼働中の Jetson システム上でこれらのカメラドライバーを直接コンパイルすることは推奨しません。カメラドライバーは、対象の BSP と一致する必要がある NVIDIA のカメラコンポーネント、カーネル設定、デバイスツリー設定に依存する場合があります。以下の `pl2303` USB-シリアル変換の例は、カメラドライバーを統合するための完全なワークフローではありません。
-:::
-
-## 1. ワークスペースの準備
-
-この記事では、**JetPack 6.2** BSP に対応する **L4T 36.4.3** を例に、**reComputer/reServer** 上で `pl2303`（USB-シリアル変換関連のドライバー）の .ko ドライバーモジュールをコンパイルする方法を説明します。
+この記事では、**JetPack 6.2** BSP に対応する **L4T 36.4.3** を例に、**reComputer/reServer** 上で `pl2303`（USB-シリアル変換に関連するドライバー）の .ko ドライバーモジュールをコンパイルする方法を説明します。
 
 :::tip
 このチュートリアルでは、Jetson 上でソースコードをダウンロードし、`.ko` カーネルモジュールをコンパイルします。
 :::
 
 
-まず、L4T のバージョンに応じて、NVIDIA の公式サイトから BSP のソースコードをダウンロードします。
+まず、使用している L4T のバージョンに応じて、NVIDIA の公式サイトから BSP のソースコードをダウンロードします。
 
-L4T のバージョンと JetPack のバージョンの対応関係が不明な場合は、次のリンクを参照してください：
+L4T と JetPack のバージョンの対応関係が不明な場合は、次のリンクを参照してください：
 https://developer.nvidia.com/embedded/jetpack-archive.
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/L4T-jetpack.png
 "/></div>
 
-コンパイルする **L4T（Linux for Tegra）** のリリースを検索します。例：
+コンパイルする特定の **L4T（Linux for Tegra）** リリースを検索します。例：
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg"/></div>
 
-<!-- ウェブページを開いたら、以下に示すように、サンプルルートファイルシステム、NVIDIA 公式の BSP、およびクロスコンパイルに使用するツールチェーンをダウンロードして準備します。
+<!-- ウェブページを開いたら、以下に示すように、サンプルのルートファイルシステム、NVIDIA 公式の BSP、およびクロスコンパイルに使用するツールチェーンをダウンロードして準備します。
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png"/></div> -->
 
 NVIDIA のウェブサイトから対応する BSP のソースコードをダウンロードします：
@@ -51,7 +45,7 @@ NVIDIA のウェブサイトから対応する BSP のソースコードをダ�
 <img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-src.png"/>
 </div>
 
-ダウンロードした BSP ソースコードのアーカイブを作業ディレクトリに配置し、ターミナルで次のコマンドを実行して完全に展開します：
+ダウンロードした BSP ソースコードのアーカイブを作業ディレクトリに配置し、ターミナルで次のコマンドを実行してすべて展開します：
 ```python
 # First extract the main file
 tar -xjf public_sources.tbz2
@@ -76,7 +70,7 @@ find . -type f \( -name "*.tbz2" -o -name "*.tar.bz2" -o -name "*.tar.gz" -o -na
 ```
 
 
-すべてのアーカイブを展開したら、`Linux_for_Tegra/source` に移動し、キーワードを基にドライバーのソースパスを探します：
+すべてのアーカイブを展開したら、`Linux_for_Tegra/source` に移動し、キーワードを使ってドライバーのソースパスを探します：
 ```python
 sudo find . -type f -name "*<keyword>*"
 
@@ -87,9 +81,9 @@ sudo find . -type f -name "*pl2303*"
 <img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/path-pl2303.png"/>
 </div>
 
-コンパイル用の新しいワークスペースを作成します。ターミナルに表示されたソースパスに従って、ドライバーのソースコードをこのワークスペースにコピーします。
+コンパイル用の新しい作業ディレクトリを作成します。ターミナルに表示されたソースパスに従って、ドライバーのソースコードをこの作業ディレクトリにコピーします。
 
-次に、ワークスペース内に、以下の内容でコンパイル用の `Makefile` を作成します：
+次に、作業ディレクトリ内に、以下の内容でコンパイル用の `Makefile` を作成します：
 ```cpp
 obj-m   += pl2303.o
 all:
@@ -99,7 +93,7 @@ clean:
 ```
 ここで、`pl2303.o` はコンパイルするドライバーに対応する名前に置き換えてください。
 
-ワークスペースにはソースファイルと `Makefile` の両方が含まれ、以下の図のようになります：
+作業ディレクトリにはソースファイルと `Makefile` の両方が含まれ、以下の図のようになります：
 <div align="center">
 <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/wkspace-ko.png"/>
 </div>
@@ -113,7 +107,7 @@ sudo rm -r /lib/modules/$(uname -r)/build
 sudo ln -s /usr/src/linux-headers-$(uname -r)-ubuntu22.04_aarch64/3rdparty/canonical/linux-jammy/kernel-source /lib/modules/$(uname -r)/build
 ```
 
-シンボリックリンクを作成したら、ワークスペースで次のコマンドを実行してコンパイルし、`.ko `ドライバーモジュールを取得します：
+シンボリックリンクを作成したら、作業ディレクトリで次のコマンドを実行してコンパイルし、`.ko `ドライバーモジュールを取得します：
 ```bash
 make
 ```
@@ -124,18 +118,18 @@ make
 </div>
 
 
-次に、`.ko` ファイルを正しい配置先のパスにコピーします：
+次に、`.ko` ファイルを正しいコピー先のパスにコピーします：
 ```bash
 sudo cp pl2303.ko /lib/modules/$(uname -r)/kernel/drivers/usb/serial/
 ```
 
-コンパイル済みの `.ko` ドライバーモジュールの配置先パスのプレフィックスは、常に `/lib/modules/$(uname -r)/kernel/` です。サフィックスはドライバーモジュールの種類によって異なり、ソースコードの相対パスから推測できます。これにより、配置先の完全なパスが得られます： 
+コンパイル済みの `.ko` ドライバーモジュールでは、コピー先のパスの先頭部分は常に `/lib/modules/$(uname -r)/kernel/` です。後続部分はドライバーモジュールの種類によって異なり、ソースコードの相対パスから推測することで、コピー先の完全なパスが得られます： 
 <div align="center">
 <img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/mark_path.png"/>
 </div>
 
 
-配置先のパスにコピーしたら、`.ko` ドライバーモジュールをロードします：
+コピー先のパスにコピーしたら、`.ko` ドライバーモジュールをロードします：
 ```python
 sudo depmod -a
 sudo modprobe pl2303
@@ -151,11 +145,11 @@ sudo modprobe pl2303
 
 ## リソース
 
-- [Seeed の L4T のソースコード](https://github.com/Seeed-Studio/Linux_for_Tegra)
+- [Seeed の L4T ソースコード](https://github.com/Seeed-Studio/Linux_for_Tegra)
 
 ## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに応じて、複数のコミュニケーションチャネルをご用意しています。
+弊社製品をお選びいただきありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

@@ -1,6 +1,6 @@
 ---
 description: この Wiki では、reBot Arm B601-DM を使用して LeRobot フレームワーク内でデータ収集と学習を行うための完全なガイドを提供します。
-title: LeRobot での B601-DM の使用
+title: B601-DM と LeRobot
 keywords:
   - Lerobot
   - Huggingface
@@ -25,15 +25,15 @@ import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# LeRobot での reBot Arm B601-DM の使用
+# LeRobot で reBot Arm B601-DM を使用する
 
 <div className="sensecraft-banner">
   <div className="sensecraft-banner__copy">
     <span className="sensecraft-banner__badge">⚡ ノーコード · 環境構築不要</span>
-    <p className="sensecraft-banner__title">セットアップを省略して、1つのアプリで reBot Arm と LeRobot を実行</p>
-    <p className="sensecraft-banner__lead">SenseCraft Robotics は、SO-ARM101、reBot Arm 102 + B601-RS、B601-DM に対応した Seeed のノーコードプラットフォームです。ガイド付きインターフェースからアームの接続、キャリブレーション、デモンストレーションの収集、学習、推論を実行できます。Python 環境もターミナルも不要です。</p>
+    <p className="sensecraft-banner__title">セットアップを省略して、1 つのアプリで reBot Arm と LeRobot を実行</p>
+    <p className="sensecraft-banner__lead">SenseCraft Robotics は、SO-ARM101、reBot Arm 102 + B601-RS、B601-DM に対応した Seeed のノーコードプラットフォームです。ガイド付きインターフェースからアームの接続、キャリブレーション、デモンストレーションの収集、学習、推論を実行できます。Python 環境やターミナルは不要です。</p>
     <ul className="sensecraft-banner__points">
-      <li>✅ 6ステップのガイド付きワークフロー</li>
+      <li>✅ 6 ステップのガイド付きワークフロー</li>
       <li>✅ クラウド学習 — ローカル GPU 不要</li>
       <li>✅ Windows / macOS クライアント</li>
       <li>✅ SO-ARM101 · B601-RS · B601-DM</li>
@@ -71,7 +71,7 @@ import TabItem from '@theme/TabItem';
 </p>
 
 <p align="center">
-  <strong>6自由度ロボットアーム · 複数モーター対応 · 運動学ソルバー · 軌道計画 · 完全オープンソース</strong>
+  <strong>6 自由度ロボットアーム · 複数モーター対応 · 運動学ソルバー · 軌道計画 · 完全オープンソース</strong>
 </p>
 
 [reBot Arm B601-DM](https://wiki.seeedstudio.com/ja/rebot_b601_dm_getting_started/) は、身体性知能の学習のハードルを下げることを目的として Seeed が立ち上げたオープンソースのロボットアームプロジェクトです。すべての構造設計とコードを惜しみなく公開し、誰もがロボット技術を利用できるようにしています。
@@ -83,7 +83,7 @@ import TabItem from '@theme/TabItem';
 この Wiki では、reBot-DevArm のデバッグチュートリアルを提供し、LeRobot フレームワーク内でデータ収集と学習を行います。
 
 :::caution
-Seeed Studio のチュートリアルは、公式ドキュメントに厳密に従って更新されています。解決できないソフトウェアや環境の問題が発生した場合は、まず記事末尾の FAQ を確認するか、カスタマーサービスに連絡して SeeedStudio LeRobot ディスカッショングループに参加してください。[LeRobot GitHub](https://github.com/huggingface/lerobot) または [Discord チャンネル](https://discord.gg/8TnwDdjFGU)でも質問できます。
+Seeed Studio のチュートリアルは、公式ドキュメントに厳密に従って更新されています。解決できないソフトウェアや環境の問題が発生した場合は、まず記事末尾の FAQ を確認するか、カスタマーサービスに連絡して SeeedStudio LeRobot ディスカッショングループに参加してください。こちらでも質問できます：[LeRobot GitHub](https://github.com/huggingface/lerobot) または [Discord チャンネル](https://discord.gg/8TnwDdjFGU)。
 :::
 
 <div class="video-container">
@@ -96,9 +96,9 @@ Seeed Studio のチュートリアルは、公式ドキュメントに厳密に�
 <TabItem value="ubuntu-x86" label="Ubuntu x86">
 
 - Ubuntu 22.04/Ubuntu 24.04
-- CUDA 12 以降に対応した NVIDIA GPU（オプション、GPU アクセラレーションによる学習と推論用）
+- CUDA 12 以降に対応した NVIDIA GPU（オプション、GPU による学習と推論の高速化用）
 - Python 3.12
-- Torch 2.6（CPU ビルドで基本的なワークフローを実行できます。GPU アクセラレーションには CUDA ビルドが必要です）
+- Torch 2.6（CPU ビルドでは基本的なワークフローを実行できます。GPU による高速化には CUDA ビルドが必要です）
 
 </TabItem>
 <TabItem value="jetson-orin" label="Jetson Orin">
@@ -116,7 +116,7 @@ Seeed Studio のチュートリアルは、公式ドキュメントに厳密に�
 <iframe width="900" height="600" src="https://www.youtube.com/embed/mWrWeqAPDSY" title="youtube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-LeRobot は CPU のみのマシンにもインストールでき、基本的なワークフローを実行できます。GPU アクセラレーションによる学習や推論が必要な場合は、コンピューターに NVIDIA GPU が搭載されていることを確認し、CUDA のバージョンに合った PyTorch と Torchvision をインストールしてください。
+LeRobot は CPU のみのマシンにもインストールでき、基本的なワークフローを実行できます。GPU による学習や推論の高速化が必要な場合は、コンピューターに NVIDIA GPU が搭載されていることを確認し、CUDA のバージョンに合った PyTorch と Torchvision をインストールしてください。
 
 <div className="rebot-step-flow">
 <section className="rebot-step-item">
@@ -156,14 +156,14 @@ git clone https://github.com/Seeed-Projects/lerobot.git
       #### 3. Conda 環境の作成と LeRobot のインストール
 
 :::tip
-機能パッケージの詳細については、以下を参照してください：
+機能パッケージの詳細な機能については、以下を参照してください：
 
 - [lerobot-teleoperator-rebot-arm-102](https://github.com/Seeed-Projects/lerobot-teleoperator-rebot-arm-102)
 - [lerobot-robot-seeed-b601](https://github.com/Seeed-Projects/lerobot-robot-seeed-b601)
 
 :::
 
-lerobot リポジトリにはすでに pyproject.toml が含まれています。conda 環境を作成し、すべての依存関係をインストールします。
+lerobot リポジトリには、すでに pyproject.toml が含まれています。conda 環境を作成し、すべての依存関係をインストールします。
 
 ```bash
 cd ~/rebot_lerobot
@@ -198,10 +198,10 @@ conda install ffmpeg -c conda-forge
 ```
 
 :::tip
-**バージョンに関する注意**：
+**バージョンに関する注意事項**：
 
 - デフォルトでは ffmpeg 7.X がインストールされます（libsvtav1 エンコーダーに対応）
-- バージョンの互換性に問題がある場合は、ffmpeg 7.1.1 を指定できます：
+- バージョンの互換性に問題が発生した場合は、ffmpeg 7.1.1 を指定できます：
 
   ```bash
   conda install ffmpeg=7.1.1 -c conda-forge
@@ -214,14 +214,14 @@ conda install ffmpeg -c conda-forge
 <Tabs groupId="lerobot-platform" className="rebot-linked-platform-content">
 <TabItem value="ubuntu-x86" label="Ubuntu x86">
 
-Ubuntu x86 では、動画関連の依存関係について追加の設定は不要です。ステップ 5 に進んでください。
+Ubuntu x86 では、動画関連の依存関係について他の設定は必要ありません。ステップ 5 に進んでください。
 
 </TabItem>
 <TabItem value="jetson-orin" label="Jetson Orin">
 
 :::note Jetson JetPack 6.0 以降のデバイス
 
-Jetson JetPack 6.0 以降のデバイスでは、以下のコマンドを実行する前に、[このチュートリアル](https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners/tree/main/3-Basic-Tools-and-Getting-Started/3.5-Pytorch)のステップ 5 に従って GPU 対応の PyTorch と Torchvision をインストールしてください。
+Jetson JetPack 6.0 以降のデバイスでは、以下のコマンドを実行する前に、[このチュートリアル](https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners/tree/main/3-Basic-Tools-and-Getting-Started/3.5-Pytorch)のステップ 5 に従って GPU 対応の PyTorch と Torchvision をインストールしたことを確認してください。
 
 ```bash
 conda install -y -c conda-forge "opencv>=4.10.0.84"  # Install OpenCV and other dependencies via conda, for Jetson JetPack 6.0+ only
@@ -256,7 +256,7 @@ print(torch.cuda.is_available())
 exit()
 ```
 
-出力が `False` の場合、現在の環境では CPU 版の PyTorch が使用されています。NVIDIA GPU を搭載していないコンピューターでは正常な結果であり、学習は大幅に遅くなりますが、CPU を使用した基本的なワークフローを続行できます。コンピューターに NVIDIA GPU が搭載されていて GPU アクセラレーションが必要な場合は、[PyTorch 公式ガイド](https://pytorch.org/index.html)から CUDA のバージョンに合った PyTorch と Torchvision をインストールしてください。その場合、最終確認では `True` が返されるはずです。
+出力が `False` の場合、現在の環境では CPU 版の PyTorch が使用されています。NVIDIA GPU を搭載していないコンピューターでは想定どおりの結果であり、学習は大幅に遅くなりますが、CPU を使用した基本的なワークフローを続行できます。コンピューターに NVIDIA GPU が搭載されており、GPU による高速化が必要な場合は、[PyTorch の公式ガイド](https://pytorch.org/index.html)から CUDA のバージョンに合った PyTorch と Torchvision をインストールしてください。その場合、最終確認では `True` が返されるはずです。
 
 :::tip
 Jetson デバイスを使用している場合は、[このチュートリアル](https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners/blob/main/3-Basic-Tools-and-Getting-Started/3.3-Pytorch-and-Tensorflow/README.md#installing-pytorch-on-recomputer-nvidia-jetson)に従って、GPU 対応の PyTorch と Torchvision をインストールしてください。
@@ -277,12 +277,12 @@ pip install --pre torch torchvision torchaudio --index-url https://download.pyto
 
 :::warning
 **安全上の注意：**
-JST、XT30、その他のケーブルを接続または取り外す前に、電源を切ってください。すべてのケーブルが正しく接続されていることを確認してから電源を入れてください。
+JST、XT30、その他のケーブルを接続または取り外す前に、電源を切ってください。すべてのケーブルが正しく接続されていることを確認してから、電源を入れてください。
 B601 RS と B601 DM は外観が似ています。間違えないように注意してください。
 :::
 
 
-### reBot Arm 102（リーダーアーム）の取り付けと接続
+### reBot Arm 102（リーダーアーム）を取り付けて接続する
 
 
 
@@ -293,7 +293,7 @@ B601 RS と B601 DM は外観が似ています。間違えないように注意
       <h4>reBot Arm 102 を取り付ける</h4>
       <p className="rebot-step-label">ステップ 1</p>
 
-木工用クランプを使って、reBot Arm 102 を平らなテーブルに固定します。ベースを軽く押して、動かないことを確認してください。
+木工用クランプを使用して、reBot Arm 102 を平らなテーブルに固定します。ベースを軽く押して、動かないことを確認してください。
 
 </div>
 </section>
@@ -310,7 +310,7 @@ B601 RS と B601 DM は外観が似ています。間違えないように注意
 </div>
 
 
-接続は次の 2 つの経路で構成されます：
+接続は次の 2 系統で構成されます：
 
 * **信号経路（アーム -> USB-C ケーブル -> コンピューター）**
   1. アームをコンピューターに接続するための USB-C ケーブルを用意します（**まだコンピューターには接続せず、シリアルポートの割り当てとデバイスのスキャンの手順で接続してください**）。
@@ -324,7 +324,7 @@ B601 RS と B601 DM は外観が似ています。間違えないように注意
 
 </div>
 
-### B601 DM（フォロワーアーム）の取り付けと接続
+### B601 DM（フォロワーアーム）を取り付けて接続する
 
 <div align="center">
     <img width={800}
@@ -338,7 +338,7 @@ B601 RS と B601 DM は外観が似ています。間違えないように注意
       <h4>B601 DM を取り付ける</h4>
       <p className="rebot-step-label">ステップ 3</p>
 
-G クランプを使って、B601 DM を安定した平らなテーブルに固定します。固定後、アームを左右に軽く回して、ベースが動かないことを確認してください。
+G クランプを使用して、B601 DM を安定した平らなテーブルに固定します。固定後、アームを左右にゆっくり回して、ベースが動かないことを確認してください。
 
 </div>
 </section>
@@ -349,16 +349,16 @@ G クランプを使って、B601 DM を安定した平らなテーブルに固�
       <h4>ケーブルを接続する</h4>
       <p className="rebot-step-label">ステップ 4</p>
 
-作業を始める前に、電源が切れていることを確認してください。接続は次の 2 つの経路で構成されます：
+作業を始める前に、電源が切断されていることを確認してください。接続は次の 2 系統で構成されます：
 
 * **信号経路（アーム -> 信号・電源分離ボード -> USB-CAN ドライバーボード -> コンピューター）**
-  1. XT30 2+2 ケーブルを使って、最下部のモーターを信号・電源分離ボードに接続します。
-  2. 2 ピン JST ケーブルを使って、信号・電源分離ボードを USB-CAN ドライバーボードに接続します。
-  3. 3 ピン JST ケーブルを使って、最下部のモーターを USB-CAN ドライバーボードに接続します（これはデバッグ用ケーブルであり、接続しなくてもかまいません）。
+  1. XT30 2+2 ケーブルを使用して、最下部の第 1 モーターを信号・電源分離ボードに接続します。
+  2. 2 ピン JST ケーブルを使用して、信号・電源分離ボードを USB-CAN ドライバーボードに接続します。
+  3. 3 ピン JST ケーブルを使用して、最下部の第 1 モーターを USB-CAN ドライバーボードに接続します（これはデバッグ用ケーブルであり、接続しなくてもかまいません）。
   4. USB-CAN ドライバーボードをコンピューターに接続するための USB-C データケーブルを用意します（**まだコンピューターには接続せず、シリアルポートの割り当てとデバイスのスキャンの手順で接続してください**）。
 
 * **電源経路（アーム -> 信号・電源分離ボード -> 24 V 電源アダプター -> コンセント -> 電源オン）**
-  1. XT30 2+2 ケーブルを使って、最下部のモーターを信号・電源分離ボードに接続します。
+  1. XT30 2+2 ケーブルを使用して、最下部の第 1 モーターを信号・電源分離ボードに接続します。
   2. 信号・電源分離ボードを **24 V 電源アダプター**に接続します。
   3. 電源アダプターをコンセントに接続します。アームが固定され、ケーブルが正しく接続され、周囲に障害物がないことを確認してから、電源を入れます。
 
@@ -378,7 +378,7 @@ G クランプを使って、B601 DM を安定した平らなテーブルに固�
 <iframe width="900" height="600" src="https://www.youtube.com/embed/v8Ek1Ad1VWo" title="youtube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-次に、reBot B601-DM ロボットに電源とデータケーブルを接続してキャリブレーションを行い、リーダーアームとフォロワーアームが物理的に同じ位置にあるときに、同じ位置値を持つようにする必要があります。このキャリブレーションは、ある reBot B601-DM ロボットで学習したニューラルネットワークを別のロボットでも動作させるために不可欠です。ロボットアームを再キャリブレーションする必要がある場合は、`~/.cache/huggingface/lerobot/calibration/robots` または `~/.cache/huggingface/lerobot/calibration/teleoperators` 内のファイルを完全に削除してから、再キャリブレーションしてください。削除しない場合は、エラーメッセージが表示されます。ロボットアームのキャリブレーション情報は、このディレクトリ内の JSON ファイルに保存されます。
+次に、reBot B601-DM ロボットに電源とデータケーブルを接続してキャリブレーションを行い、リーダーアームとフォロワーアームが物理的に同じ位置にあるときに、同じ位置値を持つようにする必要があります。このキャリブレーションにより、ある reBot B601-DM ロボットで学習したニューラルネットワークを別のロボットでも使用できるため、不可欠です。ロボットアームを再キャリブレーションする必要がある場合は、`~/.cache/huggingface/lerobot/calibration/robots` または `~/.cache/huggingface/lerobot/calibration/teleoperators` 内のファイルを完全に削除してから、再キャリブレーションしてください。削除しない場合は、エラーが表示されます。ロボットアームのキャリブレーション情報は、このディレクトリ内の JSON ファイルに保存されます。
 
 まず、次のコマンドを実行してインターフェースの権限を付与します：
 
@@ -415,12 +415,12 @@ lerobot-calibrate \
 :::tip
 **reBot 102 リーダーのキャリブレーションに関する注意事項**：
 
-- キャリブレーションが開始されると、reBot Arm 102 の各サーボの現在位置が**ゼロにリセットされます**
-- `joint_ranges`（関節の可動範囲）はキャリブレーションデータではなく、設定ファイル `config_rebot_arm_102_leader.py` から取得されます
+- キャリブレーションが始まると、reBot Arm 102 の各サーボの現在位置が**ゼロにリセットされます**
+- `joint_ranges`（関節の可動範囲）は、キャリブレーションデータではなく、設定ファイル `config_rebot_arm_102_leader.py` から取得されます
 - 関節が常に可動範囲の端付近で動かなくなる場合は、まず `joint_ranges` の設定を確認してください
-- 関節の方向は設定ファイルで定義されています。方向が一致しない場合は、再キャリブレーションするのではなく設定を変更してください
+- 関節の方向は設定ファイルで定義されています。方向が一致しない場合は、再キャリブレーションするのではなく、設定を変更してください
 - reBot 102 リーダーは USB-UART モジュールを使用し、通常は `/dev/ttyUSB*` に割り当てられます
-- `ls /dev/ttyUSB*` を使って実際のポート番号を確認してください
+- `ls /dev/ttyUSB*` を使用して、実際のポート番号を確認してください
 
 初めて接続する場合、`/dev/ttyACM0` が見つからないというエラーが発生することがあります。これは brltty がシリアルポートを占有しているためです。次の手順を実行してください：
 
@@ -447,19 +447,19 @@ lerobot-calibrate \
     --teleop.id=rebot_arm_102_leader
 ```
 
-その位置で動かさずに保持し、キャリブレーションが完了するまで Enter キーを押してください。
+アームを動かさずに保ち、キャリブレーションが完了するまで Enter キーを押してください。
 
 </TabItem>
 </Tabs>
 
 :::danger
-遠隔操作中にマスター・スレーブ式ロボットアームの電源が切れたり、電源の接触不良や信号線の脱落が発生したりした場合は、まずプログラムを停止し、ロボットアームを原点のゼロ位置に戻してください。その後、電源を再接続してプログラムを再起動してください。これにより、データの不整合によるロボットアームの暴走や安全上の危険を防ぎます。
+遠隔操作中にマスター・スレーブ式ロボットアームの電源切断、電源の接触不良、または信号線の脱落が発生した場合は、まずプログラムを停止し、ロボットアームを原点のゼロ位置に戻してください。その後、電源を再接続してプログラムを再起動してください。これにより、データの乱れによるロボットアームの暴走や安全上の危険を防ぎます。
 :::
 
 ## 遠隔操作する
 
 :::danger
-遠隔操作中にマスター・スレーブ式ロボットアームの電源が切れたり、電源の接触不良や信号線の脱落が発生したりした場合は、まずプログラムを停止し、ロボットアームを原点のゼロ位置に戻してください。その後、電源を再接続してプログラムを再起動してください。これにより、データの不整合によるロボットアームの暴走や安全上の危険を防ぎます。
+遠隔操作中にマスター・スレーブ式ロボットアームの電源切断、電源の接触不良、または信号線の脱落が発生した場合は、まずプログラムを停止し、ロボットアームを原点のゼロ位置に戻してください。その後、電源を再接続してプログラムを再起動してください。これにより、データの乱れによるロボットアームの暴走や安全上の危険を防ぎます。
 :::
 
 まず、シリアルポートの権限を付与します：
@@ -489,13 +489,13 @@ lerobot-teleoperate \
 ## カメラを追加する
 
 :::danger
-遠隔操作中にマスター・スレーブ式ロボットアームの電源が切れたり、電源の接触不良や信号線の脱落が発生したりした場合は、まずプログラムを停止し、ロボットアームを原点のゼロ位置に戻してください。その後、電源を再接続してプログラムを再起動してください。これにより、データの不整合によるロボットアームの暴走や安全上の危険を防ぎます。
+遠隔操作中にマスター・スレーブ式ロボットアームの電源切断、電源の接触不良、または信号線の脱落が発生した場合は、まずプログラムを停止し、ロボットアームを原点のゼロ位置に戻してください。その後、電源を再接続してプログラムを再起動してください。これにより、データの乱れによるロボットアームの暴走や安全上の危険を防ぎます。
 :::
 
 <Tabs>
 <TabItem value="realsense" label="RealSense D435i / D405">
 
-RealSense 深度カメラは LeRobot に RGB-D 認識機能を提供し、物体認識、点群再構成、卓上での物体操作などのタスクに適しています。ここでは **RealSense D405** と **RealSense D435i** を推奨します。
+RealSense 深度カメラは、LeRobot に RGB-D 認識機能を提供し、物体認識、点群再構成、卓上での物体操作などのタスクに適しています。ここでは **RealSense D405** と **RealSense D435i** を推奨します。
 
 **RealSense D405**
 
@@ -533,7 +533,7 @@ RealSense D405 は、卓上でのロボットによる物体操作など、高�
   </a>
 </div>
 
-RealSense D435i は深度センシング、RGB 撮影、IMU を組み合わせており、3D 再構成、SLAM、ロボットの環境認識など、中距離から近距離の用途に適しています。
+RealSense D435i は、深度センシング、RGB 撮影、IMU を組み合わせており、3D 再構成、SLAM、ロボットの環境認識など、中距離から近距離の用途に適しています。
 
 <div className="rebot-step-flow">
 <div className="rebot-step-flow">
@@ -556,7 +556,7 @@ git pull origin DepthCameraSupport
 git branch --show-current
 ```
 
-期待される出力：
+出力例：
 
 ```bash
 DepthCameraSupport
@@ -600,7 +600,7 @@ sudo chmod a+rw /dev/bus/usb/*/*
 lerobot-find-cameras realsense
 ```
 
-このステップでは次の情報が出力されます：
+このステップでは、次の情報が出力されます：
 
 - カメラのモデル
 - シリアル番号
@@ -612,10 +612,10 @@ lerobot-find-cameras realsense
 <section className="rebot-step-item">
   <span className="rebot-step-number">5</span>
   <div className="rebot-step-content">
-    <h4>RealSense の使用例</h4>
+    <h4>RealSense の例</h4>
     <p className="rebot-step-label">ステップ 5</p>
 
-RealSense 2 台のテスト：
+RealSense 2台のテスト：
 
 ```bash
 lerobot-teleoperate \
@@ -683,8 +683,8 @@ lerobot-teleoperate \
     <p className="rebot-step-label">ステップ 6</p>
 
 - `depth_alpha` は深度画像のスケーリング係数を制御し、表示結果や対象の距離範囲に応じて調整できます。
-- 深度カメラを 3 台以上接続する場合は、全体の安定性を高めるために `fps` を `15` に下げることを推奨します。
-- 安定性とリアルタイム性能のバランスを高めるため、解像度は `640x480` に維持することを推奨します。
+- 3台以上の深度カメラを接続する場合は、全体の安定性を高めるために `fps` を `15` に下げることを推奨します。
+- 安定性とリアルタイム性能のバランスを取るため、解像度は `640x480` に保つことを推奨します。
 
 </div>
 </section>
@@ -711,14 +711,14 @@ lerobot-teleoperate \
   </a>
 </div>
 
-同期された RGB ストリームと深度ストリームを提供し、深度画像とカラー画像を正確に位置合わせします。ステレオ深度センシングと内蔵の 6 軸 IMU を組み合わせることで、物体検出、3D 認識、マッピング、ナビゲーションなどのロボットタスクに適しています。コンパクトな設計と Orbbec SDK の完全なサポートにより、研究と実環境への導入の両方に適しています。
+同期された RGB ストリームと深度ストリームを提供し、深度画像とカラー画像を正確に位置合わせします。ステレオ深度センシングと内蔵の6軸 IMU を組み合わせることで、物体検出、3D 認識、マッピング、ナビゲーションなどのロボットタスクに適しています。コンパクトな設計と Orbbec SDK の完全なサポートにより、研究と実環境への導入の両方に適しています。
 
 <div align="center">
     <img width={400}
     src="https://files.seeedstudio.com/wiki/robotics/Sensor/Camera/Orbbec_Gemini_336/orbbec336.webp" />
 </div>
 
-Gemini 336 は Gemini 330 シリーズの新しい製品です。Gemini 335 の優れた深度性能を継承し、反射のある屋内、高ダイナミックレンジのシーンにおける暗い領域、明るい屋外環境での深度画像の品質をさらに向上させています。ロボット用途では、認識、自己位置推定、物体操作などのタスクに、より安定した高品質の深度データを提供できます。
+Gemini 336 は Gemini 330 シリーズの新製品です。Gemini 335 の優れた深度性能を継承し、反射のある屋内、高ダイナミックレンジのシーンにおける暗い領域、明るい屋外環境での深度画像の品質をさらに向上させています。ロボット用途では、認識、自己位置推定、物体操作などのタスクに、より安定した高品質の深度データを提供できます。
 
 <div className="rebot-step-flow">
 <div className="rebot-step-flow">
@@ -741,7 +741,7 @@ git pull origin DepthCameraSupport
 git branch --show-current
 ```
 
-期待される出力：
+出力例：
 
 ```bash
 DepthCameraSupport
@@ -785,7 +785,7 @@ sudo chmod a+rw /dev/bus/usb/*/*
 lerobot-find-cameras orbbec
 ```
 
-このステップでは次の情報が出力されます：
+このステップでは、次の情報が出力されます：
 
 - カメラのモデル
 - シリアル番号
@@ -797,10 +797,10 @@ lerobot-find-cameras orbbec
 <section className="rebot-step-item">
   <span className="rebot-step-number">5</span>
   <div className="rebot-step-content">
-    <h4>Orbbec の使用例</h4>
+    <h4>Orbbec の例</h4>
     <p className="rebot-step-label">ステップ 5</p>
 
-Orbbec 1 台のテスト：
+Orbbec 1台のテスト：
 
 ```bash
 lerobot-teleoperate \
@@ -884,7 +884,7 @@ lerobot-find-cameras orbbec
 
 <TabItem value="generic-camera" label="汎用カメラ">
 
-カメラのインスタンスを作成するには、カメラ識別子が必要です。この識別子は、コンピューターの再起動やカメラの再接続によって変わる場合があります。この動作は主にオペレーティングシステムに依存します。
+カメラのインスタンスを作成するには、カメラ識別子が必要です。この識別子は、コンピュータの再起動やカメラの再接続によって変わる場合があります。この動作は主にオペレーティングシステムに依存します。
 
 システムに接続されているカメラのインデックスを確認するには、次のスクリプトを実行します：
 
@@ -916,7 +916,7 @@ Camera #0:
 **macOS** で Intel RealSense カメラを使用すると、**「RealSense カメラの検出エラー：電源状態の設定に失敗しました」**というエラーが発生する場合があります。同じコマンドを `sudo` 権限で実行すると解決できます。**macOS** での RealSense カメラの使用は不安定であることに注意してください。
 :::
 
-その後、次のコードを実行すると、遠隔操作中にコンピューター上でカメラ映像を表示できます。これは、最初のデータセットを記録する前に環境を準備する際に役立ちます。
+その後、次のコードを実行すると、遠隔操作中にコンピュータ上でカメラ映像を表示できます。これは、最初のデータセットを記録する前に環境を準備する際に役立ちます。
 
 :::danger
 遠隔操作中にマスター・スレーブ式ロボットアームの電源切断、電源の接触不良、または信号線の脱落が発生した場合は、まずプログラムを停止し、ロボットアームを原点位置に戻してください。その後、電源を再接続してプログラムを再起動してください。これにより、データの乱れによるロボットアームの暴走や安全上の危険を防ぎます。
@@ -936,10 +936,10 @@ lerobot-teleoperate \
 ```
 
 :::tip
-`fourcc: "MJPG"` 形式の画像は圧縮されています。より高い解像度を試すことができ、`YUYV` 形式も使用できます。ただし、後者では画像の解像度とフレームレートが低下し、ロボットアームの動作に遅延が生じます。現在、`MJPG` 形式では、`1920*1080` の解像度で3台のカメラを使用しながら `30FPS` を維持できます。ただし、同じ USB ハブを介して2台のカメラをコンピューターに接続することは、引き続き推奨されません。
+`fourcc: "MJPG"` 形式の画像は圧縮されています。より高い解像度を試すことができ、`YUYV` 形式も使用できます。ただし、後者では画像の解像度と FPS が低下し、ロボットアームの動作に遅延が生じます。現在、`MJPG` 形式では、`1920*1080` の解像度で3台のカメラを使用しながら `30FPS` を維持できます。ただし、2台のカメラを同じ USB ハブ経由でコンピュータに接続することは推奨されません。
 :::
 
-カメラがさらにある場合は、`--robot.cameras` パラメータを変更して追加できます。`index_or_path` の形式に注意してください。これは `lerobot-find-cameras opencv` が出力するカメラ ID の末尾の数字によって決まります。
+カメラがさらにある場合は、`--robot.cameras` パラメータを変更して追加できます。`index_or_path` の形式に注意してください。これは `python -m lerobot.find_cameras opencv` が出力するカメラ ID の末尾の数字によって決まります。
 
 例えば、カメラを追加する場合：
 
@@ -967,7 +967,7 @@ lerobot-teleoperate \
 
 **カメラマウントの取り付け**
 
-カメラの位置を固定して、安定したデータ収集を行います。真上からの視点と手首の視点、または真上からの視点と側面の視点など、複数の角度を自由に調整できます。一般的な USB カメラや、D435i、D405、Gemini 2 などの深度カメラに対応しています。SO-ARM101 および reBot ロボットアームと互換性があります。データ収集用実験ボックスと併用でき、ダウンロードしたデータセットやモデルをそのまま再利用できます。
+カメラの位置を固定して、鮮明なデータを収集します。真上からの視点と手首の視点、または真上からの視点と側面の視点など、複数の角度を自由に調整できます。一般的な USB カメラや、D435i、D405、Gemini 2 などの深度カメラに対応しています。SO-ARM101 および reBot ロボットアームと互換性があります。データ収集用実験ボックスと併用でき、ダウンロードしたデータセットやモデルをそのまま再利用できます。
 
 <div class="video-container">
 <iframe
@@ -1021,22 +1021,22 @@ lerobot-record \
     --dataset.reset_time_s=30 
 ```
 
-このうち、`repo_id` は任意に変更でき、`push_to_hub=false` とします。最終的に、データセットはホームフォルダー内の `~/.cache/huggingface/lerobot` ディレクトリに保存され、前述の `seeed_rebot_b601_dm/test` フォルダーが作成されます。
+このうち、`repo_id` は任意に変更でき、`push_to_hub=false` とします。最終的に、データセットはホームフォルダ内の `~/.cache/huggingface/lerobot` ディレクトリに保存され、そこに前述の `seeed_rebot_b601_dm/test` フォルダが作成されます。
 
 </TabItem>
 
 <TabItem value="hugging-face-hub" label="Hugging Face Hub にアップロード">
 
-- Hugging Face Hub の機能を使ってデータセットをアップロードする場合、まだログインしていなければ、[Hugging Face の設定](https://huggingface.co/settings/tokens)で生成できる書き込み権限付きトークンを使ってログインしてください：
+- データセットのアップロードに Hugging Face Hub の機能を使用する場合、まだログインしていなければ、[Hugging Face の設定](https://huggingface.co/settings/tokens)で生成できる書き込み権限付きトークンを使用してログインしてください：
 
 ```bash
-hf auth login --token ${HUGGINGFACE_TOKEN} --add-to-git-credential
+huggingface-cli login --token ${HUGGINGFACE_TOKEN} --add-to-git-credential
 ```
 
-これらのコマンドを実行するために、Hugging Face のリポジトリ名を変数に格納します：
+これらのコマンドを実行するために、Hugging Face のリポジトリ名を変数に保存します：
 
 ```bash
-HF_USER=$(hf auth whoami --quiet)
+HF_USER=$(huggingface-cli whoami | head -n 1)
 echo $HF_USER
 ```
 
@@ -1086,7 +1086,7 @@ INFO 2024-08-10 15:02:58 ol_robot.py:219 dt:33.34 (30.0hz) dtRlead: 5.06 (197.5h
 - 記録中にチェックポイントが自動的に作成されます。
 - 中断後に再開するには、同じコマンドに `--resume=true` を付けて再実行します。
 
-⚠️ **重要な注意**：再開時は、`--dataset.num_episodes` に追加で記録するエピソード数を設定してください（データセット内の目標総エピソード数ではありません）。
+⚠️ **重要な注意**：再開時は、`--dataset.num_episodes` に追加で記録するエピソード数を設定してください（データセットの目標総エピソード数ではありません）。
 
 - 最初から記録を開始するには、データセットのディレクトリを**手動で削除**してください。
 
@@ -1096,7 +1096,7 @@ INFO 2024-08-10 15:02:58 ol_robot.py:219 dt:33.34 (30.0hz) dtRlead: 5.06 (197.5h
 
 | パラメータ | 説明 | デフォルト |
 | ------ | ------ | -------- |
-| --dataset.episode_time_s | 各データエピソードの長さ（秒） | 60 |
+| --dataset.episode_time_s | データの各エピソードの長さ（秒） | 60 |
 | --dataset.reset_time_s | 各エピソード後の環境リセット時間（秒） | 60 |
 | --dataset.num_episodes | 記録するエピソードの総数 | 50 |
 
@@ -1111,7 +1111,7 @@ INFO 2024-08-10 15:02:58 ol_robot.py:219 dt:33.34 (30.0hz) dtRlead: 5.06 (197.5h
 | ESC | セッションを直ちに停止し、動画をエンコードしてデータセットをアップロードします。 |
 
 :::tip
-キーボードの入力が反応しない場合は、pynput のバージョンをダウングレードする必要があるかもしれません。例えば、バージョン 1.6.8 をインストールしてください。
+キーボードの操作に反応しない場合は、pynput のバージョンを下げる必要があるかもしれません。例えば、バージョン 1.6.8 をインストールしてください。
 
 ```bash
 pip install pynput==1.6.8
@@ -1126,21 +1126,21 @@ pip install pynput==1.6.8
 - **一貫性**：
   - カメラを固定したままにします。
   - つかむ動作を同じに保ちます。
-  - 操作する物体がカメラ映像に映るようにします。
-- **段階的な進め方**：
+  - 操作する物体がカメラ映像に映っていることを確認します。
+- **段階的な進行**：
   - バリエーション（新しい位置、つかみ方、カメラの調整）を追加する前に、確実につかめるようにします。
   - 失敗を防ぐため、急激に複雑さを増やさないようにします。
 
-💡 **目安**：画面上のカメラ映像だけを見て、自分でタスクを実行できる必要があります。
+💡 **目安**：画面上のカメラ映像だけを見て、自分でタスクを実行できるようにしてください。
 
-この重要なトピックについてさらに詳しく知りたい場合は、良いデータセットの条件について執筆した[ブログ記事](https://huggingface.co/blog/lerobot-datasets#what-makes-a-good-dataset)をご覧ください。
+この重要なトピックをさらに詳しく知りたい場合は、良いデータセットの条件について執筆した[ブログ記事](https://huggingface.co/blog/lerobot-datasets#what-makes-a-good-dataset)をご覧ください。
 
 **トラブルシューティング**
 
 Linux 固有の問題：
 記録中に右矢印、左矢印、ESC キーが反応しない場合：
 
-- 環境変数 `$DISPLAY` が設定されていることを確認します（[pynput の制限事項](https://pynput.readthedocs.io/en/latest/limitations.html)を参照）。
+- `$DISPLAY` 環境変数が設定されていることを確認してください（[pynput の制限事項](https://pynput.readthedocs.io/en/latest/limitations.html)を参照）。
 
 ## データセットの可視化
 
@@ -1157,7 +1157,7 @@ lerobot-dataset-viz \
   --display-compressed-images=false
 ```
 
-`--dataset.push_to_hub=false` を使用してデータをアップロードしなかった場合も、次のコマンドでローカルに可視化できます：
+`--dataset.push_to_hub=false` を使用してデータをアップロードしなかった場合も、次のコマンドでローカルで可視化できます：
 
 ```bash
 lerobot-dataset-viz \
@@ -1166,12 +1166,12 @@ lerobot-dataset-viz \
   --display-compressed-images=false
 ```
 
-ここで、`seeed_rebot_b601_dm/test` はデータ収集時に定義した独自の `repo_id` 名です。
+ここで、`seeed_rebot_b601_dm/test` はデータ収集時に定義したカスタムの `repo_id` 名です。
 
 ## エピソードの再生
 
 :::tip
-不安定なため、スキップするか試してみてください。
+動作が不安定なため、スキップするか試してみてください。
 :::
 
 それでは、最初のデータセットをロボットで再生してみましょう：
@@ -1198,7 +1198,7 @@ lerobot-replay \
 
 **学習**
 
-ロボットを制御するポリシーを学習させるには、`lerobot-train` コマンドを使用します。いくつかのパラメータが必要です。以下はコマンドの例です：
+ロボットを制御するポリシーを学習するには、`python -m lerobot.scripts.train` スクリプトを使用します。いくつかのパラメータが必要です。コマンドの例を以下に示します：
 
 ```bash
 lerobot-train \
@@ -1207,8 +1207,8 @@ lerobot-train \
   --output_dir=outputs/train/act_rebot_test \
   --job_name=act_rebot_test \
   --policy.device=cuda \
-  --trackio.enable=false \
-  --steps=300000
+  --wandb.enable=false \
+  --steps=300000 
 ```
 
 **ローカルのデータセットで学習する場合は、`repo_id` がデータ収集時に使用した名前と一致していることを確認し、`--policy.push_to_hub=false` を追加してください。**
@@ -1220,9 +1220,9 @@ lerobot-train \
   --output_dir=outputs/train/act_rebot_test \
   --job_name=act_rebot_test \
   --policy.device=cuda \
-  --trackio.enable=false \
+  --wandb.enable=false \
   --policy.push_to_hub=false \
-  --steps=300000
+  --steps=300000 
 ```
 
 :::tip
@@ -1236,9 +1236,9 @@ lerobot-train \
   --policy.type=act \
   --output_dir=outputs/train/act_rebot_test \
   --policy.device=cuda \
-  --trackio.enable=false \
+  --wandb.enable=false \
   --policy.push_to_hub=false \
-  --steps=300000
+  --steps=300000 
 ```
 
 :::
@@ -1246,33 +1246,33 @@ lerobot-train \
 コマンドの説明
 
 - **データセットの指定**：パラメータ `--dataset.repo_id=${HF_USER}/rebot_test` でデータセットを指定します。
-- **学習ステップ数**：`--steps=300000` で学習ステップ数を変更します。アルゴリズムのデフォルトは 800000 ステップです。タスクの難易度に応じて調整してください。学習中にチェックポイントが生成され、任意のチェックポイントから評価を再開できるため、迷った場合は多めに設定できます。
-- **ポリシーの種類**：`--policy.type=act` でポリシーを指定します。同様に、[`act`, `diffusion`, `pi0`, `pi0fast`, `sac`, `smolvla`] などのポリシーを切り替えることができます。これにより `configuration_act.py` から設定が読み込まれます。重要な点として、この情報はすでにデータセットに保存されているため、ポリシーはロボットのモーター状態、モーター動作、カメラの数に自動的に適応します。
-- **デバイスの選択**：Nvidia GPU で学習するため `--policy.device=cuda` を指定していますが、Apple Silicon で学習する場合は `--policy.device=mps` を使用できます。
-- **可視化ツール**：LeRobot v0.7.0 では Weights & Biases が **Trackio** に置き換えられています（`--wandb.*` フラグは削除されました）。`--trackio.enable=true` でログ記録を有効にし（`trackio show --project lerobot` でローカルに表示）、必要に応じて `--trackio.space_id=${HF_USER}/my_trackio_space` を指定すると、実行結果を Hugging Face Space に同期できます。
+- **学習ステップ数**：`--steps=300000` を使用して学習ステップ数を変更します。アルゴリズムのデフォルトは 800000 ステップです。タスクの難易度に応じて調整してください。学習中にチェックポイントが生成され、任意のチェックポイントから評価を再開できるため、迷った場合は多めに設定できます。
+- **ポリシーの種類**：`policy.type=act` でポリシーを指定します。同様に、[`act`, `diffusion`, `pi0`, `pi0fast`, `sac`, `smolvla`] などのポリシーを切り替えることができます。これにより `configuration_act.py` から設定が読み込まれます。重要な点として、ロボットのモーターの状態、モーターの動作、カメラの数はデータセットに保存されているため、このポリシーはそれらに自動的に適応します。
+- **デバイスの選択**：Nvidia GPU で学習するため `policy.device=cuda` を指定していますが、Apple Silicon で学習する場合は `policy.device=mps` を使用できます。
+- **可視化ツール**：[Weights and Biases](https://docs.wandb.ai/quickstart) を使用して学習グラフを可視化するために `wandb.enable=true` を指定します。これは任意ですが、使用する場合は `wandb login` を実行してログインしていることを確認してください。
 
 **評価**
 
-LeRobot v0.7.0 では、ポリシーのデプロイと評価が `lerobot-rollout` コマンドに統合されています。例えば、次のコマンドを実行すると、学習済みのチェックポイントを読み込み、実機ロボットで自律評価を行えます：
+[`lerobot/record.py`](https://github.com/huggingface/lerobot/blob/main/lerobot/record.py) の `record` 関数に、ポリシーのチェックポイントを入力として渡して使用できます。例えば、次のコマンドを実行すると、評価用のエピソードを 10 件記録できます：
 
+<!-- TODO: reBot ACT evaluation command -->
 ```bash
-lerobot-rollout \
-  --strategy.type=base \
-  --policy.path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
+lerobot-record \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.id=follower1 \
   --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-  --task="Put lego brick into the transparent box" \
+  --robot.id=follower1 \
   --display_data=false \
-  --duration=60
+  --dataset.repo_id=seeed/eval_test123 \
+  --dataset.single_task="Put lego brick into the transparent box" \
+  --policy.path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model
 ```
 
-1. `--policy.path` パラメータは、ポリシーの学習結果の重みファイルへのパスを示します（例：`outputs/train/act_rebot_test/checkpoints/last/pretrained_model`）。モデルの重みを Hub にアップロードした場合は、モデルリポジトリ（例：`${HF_USER}/act_rebot_test`）も使用できます。
-2. `--strategy.type=base` は、データを記録せずにポリシーの自律推論を実行します。評価動画と軌跡をデータセットとして記録する場合は、`--strategy.type=sentry` を使用し、`--dataset.repo_id=seeed/eval_test123` と `--dataset.single_task="..."` を追加してください。
-3. 評価データセットの記録時に `File exists: 'home/xxxx/.cache/huggingface/lerobot/xxxxx/seeed/eval_xxxx'` が表示された場合は、まず該当する `eval_` フォルダを削除してからコマンドを再実行してください。
-4. `mean is infinity. You should either initialize with stats as an argument or use a pretrained model` が表示された場合は、`--robot.cameras` 内の `front` や `side` などのカメラキーが、データセットの収集時に使用したものと完全に一致している必要があることに注意してください。
+1. `--policy.path` パラメータは、ポリシーの学習結果の重みファイルへのパスを示します（例：`outputs/train/act_rebot_test/checkpoints/last/pretrained_model`）。モデルの学習結果の重みファイルを Hub にアップロードした場合は、モデルリポジトリ（例：`${HF_USER}/act_rebot_test`）も使用できます。
+2. データセット名 `dataset.repo_id` は `eval_` で始まります。この操作では評価中の動画とデータが別途記録され、`seeed/eval_test123` のような `eval_` で始まるフォルダに保存されます。
+3. 評価中に `File exists: 'home/xxxx/.cache/huggingface/lerobot/xxxxx/seeed/eval_xxxx'` が表示された場合は、まず `eval_` で始まるフォルダを削除してから、プログラムを再実行してください。
+4. `mean is infinity. You should either initialize with stats as an argument or use a pretrained model` が表示された場合は、`--robot.cameras` パラメータ内の `front` や `side` などのキーワードが、データセットの収集時に使用したものと完全に一致している必要があることに注意してください。
 
 </TabItem>
 
@@ -1280,11 +1280,11 @@ lerobot-rollout \
 
 公式チュートリアルの [SmolVLA](https://huggingface.co/docs/lerobot/smolvla) を参照してください。
 
-SmolVLA は、Hugging Face が提供する**軽量なロボット基盤モデル**です。自分で記録した LeRobot データセットを使って**素早くファインチューニング**し、実機ロボットで成果を得られるように設計されています。
+SmolVLA は、Hugging Face が提供する**軽量なロボット基盤モデル**です。自分で記録した LeRobot データセットを使って**素早くファインチューニング**し、実際のロボットで成果を得られるように設計されています。
 
 簡単に言うと、入力と出力は次のとおりです：
 
-- 入力：複数のカメラ映像 + ロボットの現在の状態（センサー、関節など）+ 自然言語によるタスク指示
+- 入力：複数のカメラ映像 + ロボットの現在の状態（センサーや関節など） + 自然言語によるタスクの指示
 - 出力：ロボットアームを動かしてタスクを実行するための連続した動作のまとまり
 
 ```bash
@@ -1296,13 +1296,13 @@ pip install -e ".[smolvla]"
 SmolVLA は「基盤モデル」です。お使いの卓上環境、カメラ、グリッパー、物体で十分な性能を発揮させるには、通常、独自のデータでファインチューニングする必要があります。
 
 - 約 50 エピソードから始めます（少なすぎると学習や汎化が不十分になる可能性があります）。
-- タスクに「変数」（テーブル上の立方体の位置の違いなど）がある場合は、各バリエーションに十分な実演データを用意してください：
-  - 例：5 か所 × 各 10 エピソード = 50 エピソード
+- タスクに「変数」（例えば、テーブル上の立方体の位置の違い）がある場合は、各バリエーションに十分な実演データがあることを確認してください：
+  - 例：5 つの位置 × 各 10 エピソード = 50 エピソード
 - 経験上、25 エピソードだけの記録では不十分なことが多いです。データの質と量の両方が重要です。
 
 **学習**
 
-`smolvla_base`（事前学習済みの 4 億 5000 万パラメータモデル）を出発点として使用し、独自のデータセットでファインチューニングします。公式の例では 2 万ステップ学習します。A100 1 基では約 4 時間かかります（参考値であり、実際の時間はハードウェアによって異なります）。
+`smolvla_base`（事前学習済みの 4 億 5000 万パラメータモデル）を出発点として、独自のデータセットでファインチューニングします。公式の例では 2 万ステップの学習を行い、A100 1 台で約 4 時間かかります（参考値であり、実際の時間はハードウェアによって異なります）。
 
 GPU を利用できない場合は、Colab ノートブックでの学習を検討してください（公式チュートリアルを参照）。
 
@@ -1315,46 +1315,46 @@ lerobot-train \
   --output_dir=outputs/train/my_smolvla \
   --job_name=my_smolvla_training \
   --policy.device=cuda \
-  --trackio.enable=true
+  --wandb.enable=true
 ```
 
 ヒント：
 
-- メモリが不足した場合は、まず `--batch_size` を小さくしてください。実行できるようになったら、徐々に増やします。
+- メモリが不足した場合は、まず `--batch_size` を小さくしてください。実行できるようになったら、徐々に増やしてください。
 - 利用可能なパラメータ：`lerobot-train --help`
 
 **評価**
 
-評価段階では、`lerobot-rollout` を使用してファインチューニング済みモデルを読み込み、ロボットでタスクを実行します。評価エピソードを記録するには、`--strategy.type=base` を `--strategy.type=sentry` に変更し、`--dataset.repo_id` を指定します。
+評価段階では、ファインチューニング済みモデルを読み込み、ロボットにタスクを実行させ、評価過程を新しいデータセットとして記録します（動画の確認や結果の分析に使用します）。
 
 ```bash
-lerobot-rollout \
-  --strategy.type=base \
-  --policy.path=${HF_USER}/FINETUNE_MODEL_NAME \
+lerobot-record \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
   --robot.id=follower1 \
   --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-  --task="Grasp a lego block and put it in the bin." \
-  --display_data=false \
-  --duration=60
+  --dataset.single_task="Grasp a lego block and put it in the bin." \
+  --dataset.repo_id=${HF_USER}/eval_DATASET_NAME_test \
+  --dataset.episode_time_s=50 \
+  --dataset.num_episodes=10 \
+  --policy.path=${HF_USER}/FINETUNE_MODEL_NAME
 ```
 
 パラメータの設定方法：
 
 - `--robot.port`：お使いのマシンで認識されたシリアルポートに変更します（通常は `/dev/ttyACM0` または `/dev/ttyUSB0`）。
 - `--robot.id`：ロボット ID（キャリブレーションや記録時に使用したものと一致させる必要があります）。
-- `--robot.cameras`：実際のカメラの `index_or_path` に変更し、カメラキー（`front`、`side` など）がデータセットの記録時に使用したものと完全に一致するようにします。
-- `--task`：データセットの記録時に使用したタスクの説明と一致させます。`--interactive=true` を追加すると、CLI からサブタスクを対話的に指示することもできます。
+- `--robot.cameras`：実際のカメラの `index_or_path` に変更し、カメラキー（`front`、`side` など）がデータセットの記録時に使用したものと完全に一致するようにしてください。
+- `--dataset.single_task`：データセットの記録時に使用したタスクの説明と一致させてください。
+- `--dataset.repo_id`：評価結果の出力先データセット名です。Hugging Face にログインしている場合は、アカウント内に作成され、アップロードされます。
 - `--policy.path`：
   - モデルがローカルにある場合：学習出力ディレクトリ内の重みのパスを入力します（例：`outputs/train/my_smolvla/checkpoints/last/pretrained_model`）
-  - モデルが Hub にある場合：`${HF_USER}/FINETUNE_MODEL_NAME` を入力します
+  - モデルが Hub 上にある場合：`${HF_USER}/FINETUNE_MODEL_NAME` を入力します
 
-オプション：評価中に人間が遠隔操作で介入できるようにする場合（DAgger モード）は、`--strategy.type=dagger` を設定し、遠隔操作用のパラメータを追加します（お使いのデバイスに合わせて設定）：
+任意：評価エピソードの間に「手動で遠隔操作して調整」したい場合は、遠隔操作を追加できます（デバイスと設定に応じて入力してください）。
 
 ```bash
---strategy.type=dagger \
 --teleop.type=rebot_arm_102_leader \
 --teleop.port=/dev/ttyUSB0 \
 --teleop.id=rebot_arm_102_leader
@@ -1375,7 +1375,7 @@ pip install -e ".[pi]"
 ```
 
 :::tip
-古いバージョンの LeRobot（0.4.0 など）を使用している場合は、GitHub のソースから依存パッケージ `pi` をインストールする必要がある場合があります（公式ドキュメントでは後続のパッチで修正される予定です）：
+古いバージョンの LeRobot（例：0.4.0）を使用している場合は、GitHub のソースから `pi` の依存パッケージをインストールする必要がある場合があります（公式ドキュメントでは後続のパッチで修正される予定です）。
 
 ```bash
 pip install "lerobot[pi]@git+https://github.com/huggingface/lerobot.git"
@@ -1401,31 +1401,32 @@ lerobot-train \
   --steps=3000 \
   --policy.device=cuda \
   --batch_size=32 \
-  --trackio.enable=false
+  --wandb.enable=false 
 ```
 
-主なパラメータ（Pi0 固有のものと、最も頻繁に調整するもののみ）：
+主なパラメータ（Pi0 固有のもの、または特によく調整するもの）：
 
-- `--policy.pretrained_path=lerobot/pi0_base`：ベースモデル。公式では `lerobot/pi0_libero`（Libero データセット向けのバージョン）も提供されており、タスクに応じて切り替えることができます。
-- `--policy.compile_model=true`：コンパイルによる最適化を有効にします。学習が速くなる場合があります（初回のコンパイルには時間がかかります）。
+- `--policy.pretrained_path=lerobot/pi0_base`：ベースモデルです。公式では `lerobot/pi0_libero`（Libero データセット向けのバージョン）も提供されており、タスクに応じて切り替えることができます。
+- `--policy.compile_model=true`：コンパイルによる最適化を有効にし、学習が速くなる場合があります（初回のコンパイルには時間がかかります）。
 - `--policy.gradient_checkpointing=true`：VRAM を大幅に節約でき、VRAM に余裕がない場合に適しています。
-- `--policy.dtype=bfloat16`：混合精度を使用し、速度と VRAM の面で有利です（ハードウェアが対応している場合に推奨）。
+- `--policy.dtype=bfloat16`：混合精度を使用し、速度と VRAM の使用量を改善します（ハードウェアが対応している場合に推奨）。
 - `--policy.train_expert_only=true`（VRAM 節約のコツ）：大規模モデル（VLM）部分を固定し、「行動エキスパート」と射影層のみを学習します。VRAM をさらに節約できますが、学習可能な容量はより制限されるため、最初の導入や少量のデータを使った簡単な実験に適しています。
 
 **評価**
 
 ```bash
-lerobot-rollout \
-  --strategy.type=base \
-  --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model \
+lerobot-record \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.id=follower1 \
   --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-  --task="Put lego brick into the transparent box" \
+  --robot.id=follower1 \
   --display_data=false \
-  --duration=60
+  --dataset.repo_id=${HF_USER}/eval_my_pi0_test \
+  --dataset.single_task="Put lego brick into the transparent box" \
+  --dataset.episode_time_s=50 \
+  --dataset.num_episodes=10 \
+  --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model
 ```
 
 </TabItem>
@@ -1443,7 +1444,7 @@ pip install -e ".[pi]"
 ```
 
 :::tip
-古いバージョンの LeRobot（0.4.0 など）を使用している場合は、GitHub のソースから依存パッケージ `pi` をインストールする必要がある場合があります（公式ドキュメントでは後続のパッチで修正される予定です）：
+古いバージョンの LeRobot（例：0.4.0）を使用している場合は、GitHub のソースから `pi` の依存パッケージをインストールする必要がある場合があります（公式ドキュメントでは後続のパッチで修正される予定です）。
 
 ```bash
 pip install "lerobot[pi]@git+https://github.com/huggingface/lerobot.git"
@@ -1469,29 +1470,30 @@ lerobot-train \
   --steps=3000 \
   --policy.device=cuda \
   --batch_size=32 \
-  --trackio.enable=false
+  --wandb.enable=false
 ```
 
 主なパラメータ（Pi0.5 関連）：
 
-- `--policy.pretrained_path=lerobot/pi05_base`：ベースモデル。公式では `lerobot/pi05_libero` も提供されています。
+- `--policy.pretrained_path=lerobot/pi05_base`：ベースモデルです。公式では `lerobot/pi05_libero` も提供されています。
 - `--policy.train_expert_only=true`（VRAM 節約のコツ）：大規模モデル（VLM）部分を固定し、「行動エキスパート」と射影層のみを学習します。
-- `--policy.normalization_mapping=...`：データセットの正規化統計が一致しない場合や欠けている場合に、このマッピングを使用して正規化方法を強制的に指定できます。
+- `--policy.normalization_mapping=...`：データセットの正規化統計が一致しない場合や欠けている場合は、このマッピングを使用して正規化方法を強制的に指定できます。
 
 **評価**
 
 ```bash
-lerobot-rollout \
-  --strategy.type=base \
-  --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model \
+lerobot-record \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.id=follower1 \
   --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-  --task="Put lego brick into the transparent box" \
+  --robot.id=follower1 \
   --display_data=false \
-  --duration=60
+  --dataset.repo_id=${HF_USER}/eval_my_pi05_test \
+  --dataset.single_task="Put lego brick into the transparent box" \
+  --dataset.episode_time_s=50 \
+  --dataset.num_episodes=10 \
+  --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model
 ```
 
 </TabItem>
@@ -1500,23 +1502,23 @@ lerobot-rollout \
 
 公式チュートリアル [GR00T N1.5](https://huggingface.co/docs/lerobot/groot) を参照してください。
 
-GR00T N1.5 は NVIDIA が提供するオープンな基盤モデルです。LeRobot で使用する際のポイントは、ポリシーの種類を `--policy.type=groot` に設定することです。注意：GR00T N1.5 は現在、環境要件がより厳しくなっています（FlashAttention に依存し、CUDA GPU が必要です）。GR00T を試す前に、まず ACT / Pi0 を動作させることをお勧めします。
+GR00T N1.5 は NVIDIA が提供するオープンな基盤モデルです。LeRobot で使用する際のポイントは、ポリシーの種類を `--policy.type=groot` に設定することです。注意：GR00T N1.5 は現在、環境要件がより厳しくなっています（FlashAttention に依存し、CUDA 対応 GPU が必要です）。GR00T を試す前に、まず ACT / Pi0 を動作させることをお勧めします。
 
 **インストール（重要）**
 
 公式ドキュメントによると、GR00T N1.5 の動作には **flash-attn** が必要で、**CUDA 対応デバイス**でのみ使用できます。
 
-推奨手順（順番に実行）：
+推奨手順（順番に実行してください）：
 
 1. まずインストールガイドに従って基本環境（Python、CUDA、ドライバーなど）をセットアップします。**この手順では `lerobot` をインストールしないでください**。
-2. PyTorch をインストールします（バージョンの範囲は公式の要件に従ってください）：
+2. PyTorch をインストールします（バージョン範囲は公式の要件に従ってください）。
 
 ```bash
 pip install "torch>=2.2.1,<2.8.0" "torchvision>=0.21.0,<0.23.0"
 ```
 
 :::tip
-RTX 50 シリーズを使用している場合は、Python=3.10、CUDA=12.8、Torch=2.7.1 が必要です
+RTX 50 シリーズを使用している場合は、Python=3.10、CUDA=12.8、Torch=2.7.1 が必要です。
 
 ```bash
 pip install torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cu128
@@ -1524,7 +1526,7 @@ pip install torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 --index-url https
 
 :::
 
-3. flash-attn の依存パッケージと flash-attn 本体をインストールします：
+3. flash-attn の依存パッケージと flash-attn 本体をインストールします。
 
 ```bash
 pip install ninja "packaging>=24.2,<26.0"
@@ -1533,7 +1535,7 @@ python -c "import flash_attn; print(f'Flash Attention {flash_attn.__version__} i
 ```
 
 :::tip
-RTX 50 シリーズを使用している場合は、flash_attn=2.8.0 が必要です
+RTX 50 シリーズを使用している場合は、flash_attn=2.8.0 が必要です。
 
 ```bash
 pip install flash_attn==2.8.0.post2 torch==2.7.1 --no-build-isolation
@@ -1541,19 +1543,19 @@ pip install flash_attn==2.8.0.post2 torch==2.7.1 --no-build-isolation
 
 :::
 
-4. LeRobot の groot 依存パッケージをインストールします：
+4. LeRobot の groot 依存パッケージをインストールします。
 
 ```bash
 pip install "lerobot[groot]"
 ```
 
 :::tip
-flash-attn のインストールに失敗する場合、通常は（1）PyTorch/CUDA のバージョンの不一致、（2）ビルド依存パッケージの不足、または（3）環境が新しすぎるか古すぎることが原因です。この場合は、まず公式の GR00T ドキュメントと PyTorch インストールガイドを参照してください。
+flash-attn のインストールに失敗する場合、通常は（1）PyTorch と CUDA のバージョンの不一致、（2）ビルド依存パッケージの不足、または（3）環境が新しすぎるか古すぎることが原因です。この場合は、まず公式の GR00T ドキュメントと PyTorch インストールガイドを参照してください。
 :::
 
 **学習（ファインチューニング）**
 
-公式ではマルチ GPU 学習の例（`accelerate launch --multi_gpu ...`）が提供されています。GPU が 1 つしかない場合は、まずシングルプロセスモードでの実行も試せます（対応状況やパラメータの詳細は公式ドキュメントを参照してください）。
+公式では複数 GPU を使用した学習例（`accelerate launch --multi_gpu ...`）が提供されています。GPU が 1 つしかない場合は、まずシングルプロセスモードでの実行も試せます（対応状況やパラメータの詳細は公式ドキュメントを参照してください）。
 
 マルチ GPU（変数を置き換える必要があります）：
 
@@ -1573,33 +1575,36 @@ accelerate launch \
   --policy.repo_id=$REPO_ID \
   --policy.tune_diffusion_model=false \
   --dataset.repo_id=$DATASET_ID \
-  --trackio.enable=true \
+  --wandb.enable=true \
+  --wandb.disable_artifact=true \
   --job_name=$JOB_NAME
 ```
 
-パラメータの説明（最もよく変更されるもの）：
+パラメータの説明（特によく変更するもの）：
 
-- `--dataset.repo_id`：学習用データセット（Hub 上の `username/dataset_name`、またはローカルキャッシュに対応する `repo_id`）。
-- `--output_dir`：学習結果の出力ディレクトリ（重みやチェックポイントがここに保存されます）。
-- `--steps`、`--batch_size`：学習ステップ数とバッチサイズ。大規模モデルは VRAM の容量に影響されやすいため、実行できない場合はまず `batch_size` を減らしてください。
+- `--dataset.repo_id`：トレーニングデータセット（Hub 上の `username/dataset_name`、またはローカルキャッシュに対応する `repo_id`）。
+- `--output_dir`：トレーニングの出力ディレクトリ（重みやチェックポイントがここに保存されます）。
+- `--steps`、`--batch_size`：トレーニングのステップ数とバッチサイズ。大規模モデルは VRAM の容量に左右されるため、実行できない場合はまず `batch_size` を減らしてください。
 - `--policy.repo_id`：モデルを Hub にプッシュする場合は、作成するモデルリポジトリの名前を入力します。
 
 **評価（ロボット上での実行）**
 
-学習後は、他のポリシーと同様に `lerobot-rollout` を使用してロボット上で評価できます。reBot B601-DM のシングルアームを使用する場合は、次のコマンドを参照してください：
+トレーニング後は、他のポリシーと同様に `lerobot-record` を使用して評価や記録を行えます。reBot B601-DM のシングルアームを使用する場合は、次のコマンドを参照してください：
 
 ```bash
-lerobot-rollout \
-  --strategy.type=base \
-  --policy.path=${HF_USER}/groot-rebot \
+lerobot-record \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.id=follower1 \
   --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30} }' \
-  --task="Grab the black cube and put it in the box" \
+  --robot.id=follower1 \
   --display_data=true \
-  --duration=60
+  --dataset.repo_id=${HF_USER}/eval_groot_rebot \
+  --dataset.num_episodes=10 \
+  --dataset.single_task="Grab the black cube and put it in the box" \
+  --policy.path=${HF_USER}/groot-rebot \
+  --dataset.episode_time_s=30 \
+  --dataset.reset_time_s=10
 ```
 
 ライセンス：このモデルは Apache 2.0 ライセンスに従います（元の GR00T リポジトリと同じです）。
@@ -1608,11 +1613,11 @@ lerobot-rollout \
 
 <TabItem value="peft" label="PEFT（オプション）">
 
-PEFT（パラメータ効率の高いファインチューニング）は、**モデルのすべてのパラメータを更新せずに**、事前学習済みの大規模モデルを新しいタスクに適応させるための「パラメータ効率の高い適応」手法とツールの集合です。LeRobot の事前学習済みポリシー（SmolVLA、π₀ など）では、通常、少数の「アダプター」パラメータ（LoRA など）だけを学習することで、VRAM の使用量と学習コストを削減しながら、フルファインチューニングに近い結果を得られます。
+PEFT（パラメータ効率の高いファインチューニング）は、**モデルのすべてのパラメータを更新せずに**、事前学習済みの大規模モデルを新しいタスクに適応させるための「パラメータ効率の高い適応」手法とツールの総称です。LeRobot の事前学習済みポリシー（SmolVLA、π₀ など）では、通常、少数の「アダプター」パラメータ（LoRA など）だけをトレーニングすることで、VRAM の使用量とトレーニングコストを削減しながら、全パラメータのファインチューニングに近い結果を得られます。
 
 **インストール**
 
-PEFT 関連のパラメータを使用するには、LeRobot のオプションの依存パッケージ `peft` をインストールします：
+PEFT 関連のパラメータを使用するには、LeRobot のオプション依存パッケージ `peft` をインストールします：
 
 ```bash
 pip install -e ".[peft]"
@@ -1633,7 +1638,6 @@ pip install "lerobot[peft]"
 lerobot-train \
   --policy.path=lerobot/smolvla_base \
   --policy.repo_id=${HF_USER}/my_libero_smolvla_peft \
-  --policy.use_peft=true \
   --dataset.repo_id=HuggingFaceVLA/libero \
   --env.type=libero \
   --env.task=libero_spatial \
@@ -1644,20 +1648,17 @@ lerobot-train \
   --batch_size=32 \
   --optimizer.lr=1e-3 \
   --peft.method_type=LORA \
-  --peft.r=64 \
-  --peft.lora_alpha=64
+  --peft.r=64
 ```
 
 **主な PEFT パラメータ**
 
-- `--policy.use_peft=true`：LeRobot v0.7.0 で LoRA / PEFT 学習を明示的に有効にします（通知なしにフルファインチューニングへ切り替わることを防ぎます）。
 - `--peft.method_type`：PEFT の手法を選択します。LoRA（低ランクアダプター）は、最もよく使用される手法の一つです。
-- `--peft.r`：LoRA のランク。一般に、ランクが高いほど表現力が高くなりますが、パラメータ数と VRAM 使用量も増加します。
-- `--peft.lora_alpha`：LoRA のスケーリング係数（通常は `r` と同じ値に設定します。例：`64`）。
+- `--peft.r`：LoRA のランク。一般に、ランクが高いほど表現能力が高くなりますが、パラメータ数と VRAM 使用量も増加します。
 
-**LoRA を挿入する層の指定（オプション）**
+**LoRA を挿入するレイヤーの指定（オプション）**
 
-デフォルトでは、PEFT は通常、モデルの最も重要な射影層（アテンションの `q_proj`、`v_proj` など）に LoRA を挿入し、状態や行動に関連する射影層も対象にする場合があります。別の層を対象にする必要がある場合は、`--peft.target_modules` を使用して対象の層を指定します。
+デフォルトでは、PEFT は通常、モデルの最も重要な射影レイヤー（アテンションの `q_proj`、`v_proj` など）に LoRA を挿入し、状態やアクションに関連する射影レイヤーも対象に含める場合があります。別のレイヤーを対象にする必要がある場合は、`--peft.target_modules` を使用して対象レイヤーを指定します。
 
 一般的な指定方法は次のとおりです：
 
@@ -1673,9 +1674,9 @@ lerobot-train \
 --peft.target_modules='(model\\.vlm_with_expert\\.lm_expert\\..*\\.(down|gate|up)_proj|.*\\.(state_proj|action_in_proj|action_out_proj|action_time_mlp_in|action_time_mlp_out))'
 ```
 
-**特定の層をフル学習するための指定（オプション）**
+**特定のレイヤーを全パラメータでトレーニングする指定（オプション）**
 
-特定のモジュールを（LoRA を挿入するだけでなく）「フル学習」したい場合は、`--peft.full_training_modules` を使用して指定します。例えば、`state_proj` のみをフル学習するには、次のようにします：
+特定のモジュールを（LoRA を挿入するだけでなく）「全パラメータでトレーニング」する場合は、`--peft.full_training_modules` を使用して指定します。例えば、`state_proj` のみを全パラメータでトレーニングするには：
 
 ```bash
 --peft.full_training_modules="['state_proj']"
@@ -1683,23 +1684,23 @@ lerobot-train \
 
 **推奨学習率（経験値）**
 
-LoRA の学習率は通常、フルファインチューニングよりも一桁大きくできます（一般的な経験則では約10倍）。例えば、フルファインチューニングでは通常 `1e-4` を使用しますが、LoRA では `1e-3` から始められます。学習率の減衰（スケジューラ）を有効にしている場合、最終的な学習率も目安として `1e-4` 前後に設定することが一般的です。
+LoRA の学習率は通常、全パラメータのファインチューニングよりも一桁大きくできます（一般的な経験則では約 10 倍）。例えば、全パラメータのファインチューニングでは一般に `1e-4` を使用しますが、LoRA では `1e-3` から始められます。学習率の減衰（スケジューラ）を有効にしている場合、最終的な学習率も目安として `1e-4` 前後に設定することが一般的です。
 
 </TabItem>
 
 <TabItem value="multi-gpu" label="マルチ GPU（オプション）">
 
-**1. 学習手順**
+**1. トレーニング手順**
 
-**方法1：コマンドライン引数によるマルチ GPU 学習**
+**方法 1：コマンドライン引数によるマルチ GPU トレーニング**
 
-まず、lerobot 環境に学習高速化システムをインストールします：
+まず、lerobot 環境にトレーニング高速化システムをインストールします：
 
 ```bash
 pip install accelerate
 ```
 
-次に、以下のコマンドを実行してマルチ GPU 学習を開始します：
+次に、以下のコマンドを実行してマルチ GPU トレーニングを開始します：
 
 ```bash
 accelerate launch \
@@ -1711,37 +1712,37 @@ accelerate launch \
   --policy.repo_id=${HF_USER}/my_trained_policy \
   --output_dir=outputs/train/act_multi_gpu \
   --job_name=act_multi_gpu \
-  --trackio.enable=true
+  --wandb.enable=true
 ```
 
-主なパラメータの説明：
+主な accelerate パラメータの説明：
 
-- `--multi_gpu`：マルチ GPU 学習を有効にします
+- `--multi_gpu`：マルチ GPU トレーニングを有効にします
 - `--num_processes=2`：使用する GPU の数（通常は GPU の台数と同じ）
-- `--accelerator.mixed_precision=fp16`：`lerobot-train` で混合精度を設定します（`fp16` または `bf16`）。大規模モデルの分散学習では、`--parallelism.dp_shard` と `--parallelism.dp_replicate` による FSDP2/HSDP もサポートされます
+- `--mixed_precision=fp16`：fp16 の混合精度を使用します（ハードウェアが対応している場合は bf16 も使用可能）
 
-**bf16 にはハードウェアのサポートが必要**であり、すべての GPU で使用できるわけではありません。
+**bf16 にはハードウェアの対応が必要**であり、すべての GPU で使用できるわけではありません。
 
-| 精度の種類 | ハードウェアのサポート |
+| 精度の種類 | ハードウェアの対応状況 |
 | -- | -- |
-| fp16 | ほぼすべての NVIDIA GPU でサポート |
-| bf16 | 新しい GPU（Ampere アーキテクチャ以降）でのみサポート |
+| fp16 | ほぼすべての NVIDIA GPU で対応 |
+| bf16 | 新しい GPU のみで対応（Ampere アーキテクチャ以降） |
 
-GPU が bf16 をサポートしていない場合は、accelerate の設定で fp16 を選択するか、コマンドラインで fp16 を明示的に指定してください。
+GPU が bf16 に対応していない場合は、accelerate の設定で fp16 を選択するか、コマンドラインで fp16 を明示的に指定してください。
 
-**方法2：Accelerate 設定ファイルの使用（オプション）**
+**方法 2：Accelerate 設定ファイルの使用（オプション）**
 
-マルチ GPU 学習を頻繁に行う場合は、上記の学習設定を保存することで、コマンドラインへの繰り返し入力を避けられます。
+マルチ GPU トレーニングを頻繁に行う場合は、上記のトレーニング設定を保存して、コマンドラインでの繰り返し入力を省けます。
 
 > **ヒント**：このセクションがわからない場合や、すぐに始めたい場合は、
-> **このセクションを飛ばして方法1（コマンドライン引数）を使用できます。**
+> **このセクションを飛ばして方法 1（コマンドライン引数）を使用できます。**
 
 `accelerate config` の目的は次のとおりです：
 
-**ハードウェア環境（GPU の数、混合精度など）を設定ファイルとして保存し、
+**ハードウェア環境（GPU の台数、混合精度など）を設定ファイルとして保存し、
 今後 `accelerate launch` を実行する際に、これらのパラメータを繰り返し入力する必要をなくします。**
 
-LeRobot の学習ロジックは変更されず、パラメータの繰り返し入力が減るだけです。
+LeRobot のトレーニングロジックは変更されず、パラメータの繰り返し入力が減るだけです。
 
 **マルチ GPU をたまにしか使用しない**場合や、初めて試す場合は、**使用しなくてもまったく問題ありません**。
 
@@ -1760,10 +1761,10 @@ accelerate config
 - プロセス数：使用する GPU の数（通常は GPU の台数と同じ）
 - 使用する GPU の ID：そのまま Enter キーを押します（すべての GPU を使用することを意味します）
 - 混合精度：
-  - fp16 を優先
-  - GPU が bf16 をサポートしていることを確認できた場合は、bf16 も選択できます
+  - fp16 を推奨
+  - GPU が bf16 に対応していることを確認できた場合は、bf16 も選択できます
 
-設定後は、次のコマンドで学習できます：
+設定後は、次のコマンドでトレーニングできます：
 
 ```bash
 accelerate launch $(which lerobot-train) \
@@ -1772,65 +1773,65 @@ accelerate launch $(which lerobot-train) \
   --policy.repo_id=${HF_USER}/my_trained_policy \
   --output_dir=outputs/train/act_multi_gpu \
   --job_name=act_multi_gpu \
-  --trackio.enable=true
+  --wandb.enable=true
 ```
 
-**マルチ GPU 学習が学習パラメータに与える影響と調整方法**
+**マルチ GPU トレーニングがトレーニングパラメータに与える影響と調整方法**
 
-LeRobot は、ユーザーの知らないうちに学習動作が変わることを避けるため、GPU の数に基づいて学習率や学習ステップ数を自動調整しません。これは、他の一般的な分散学習フレームワークとは異なります。
+LeRobot は、ユーザーの知らないうちにトレーニングの動作が変わることを避けるため、GPU の数に基づいて学習率やトレーニングステップ数を自動調整しません。これは、一般的に使用される他の分散トレーニングフレームワークとは異なります。
 
-**マルチ GPU 学習用にハイパーパラメータを調整**する場合は、以下の手順に従って手動で行う必要があります。
+**マルチ GPU トレーニング用にハイパーパラメータを調整**する場合は、次の手順に従って手動で行う必要があります。
 
 **ステップ数への影響と調整方法**
 
 マルチ GPU では実効バッチサイズ（バッチサイズ × GPU 数）が増加するため：
 
-（直感的に理解するために、学習を歩行に例えると、GPU が1台の場合は1歩で1メートル、2台の場合は1歩で2メートル進みます。同じ距離（モデルが学習するデータの総量）に到達するには、GPU 2台での学習ではステップ数を半分にする必要があります。同様に、GPU が n 台の場合は 1/n になります。）
+（直感的に理解するために、トレーニングを歩行に例えると、GPU が 1 台の場合は 1 歩で 1 メートル、2 台の場合は 1 歩で 2 メートル進みます。同じ距離（モデルが学習するデータの総量）に到達するには、GPU 2 台でのトレーニングではステップ数を半分にする必要があります。同様に、GPU が n 台の場合は 1/n になります。）
 
-したがって、複数の GPU で学習する場合は、学習ステップ数を適切に減らす必要があります。
+したがって、複数の GPU でトレーニングする場合は、トレーニングステップ数を適切に減らす必要があります。
 
-GPU 1台での学習：
+単一 GPU でのトレーニング：
 
 - バッチサイズ = 8
 - ステップ数 = 100000
 
-GPU 2台での学習（実効バッチサイズは16になります）：
+GPU 2 台でのトレーニング（実効バッチサイズは 16 になります）：
 
-- バッチサイズを引き続き8に設定する場合
-- ステップ数を50000に減らせます
+- バッチサイズを 8 のままにした場合
+- ステップ数を 50000 に減らせます
 
 ```bash
 accelerate launch --num_processes=2 $(which lerobot-train) \
   --batch_size=8 \
   --steps=50000 \
   --dataset.repo_id=lerobot/pusht \
-  --policy.type=act
+  --policy=act
 ```
 
 **学習率への影響と調整方法**
 
 複数の GPU を使用する場合、各ステップの更新でより多くのサンプルが使用されます。
 
-モデルの「学習速度」を GPU 1台の場合と同程度に保ちたい場合は、
+モデルの「学習速度」を単一 GPU の場合と同程度に保つには、
 通常、GPU の数に比例して学習率を上げる必要があります。
 
-- 新しい学習率 = GPU 1台の場合の学習率 × GPU の数
+- 新しい学習率 = 単一 GPU の学習率 × GPU の数
 
 例えば：
 
-GPU 1台の場合の学習率（オプティマイザの学習率）が 1e-4 であれば、
-GPU を2台使用する場合は 2e-4 に変更できます：
+単一 GPU の学習率（オプティマイザの学習率）が 1e-4 の場合、
+GPU を 2 台使用するときは 2e-4 に変更できます：
 
 ```bash
 accelerate launch --num_processes=2 $(which lerobot-train) \
   --optimizer.lr=2e-4 \
   --dataset.repo_id=lerobot/pusht \
-  --policy.type=act
+  --policy=act
 ```
 
 注意：
 
-これらは必須のルールではなく、一般的な推奨事項です。
+これらは必須のルールではなく、一般的なベストプラクティスです。
 
 調整方法がわからない場合は、次のようにすることもできます：
 
@@ -1839,137 +1840,173 @@ accelerate launch --num_processes=2 $(which lerobot-train) \
 
 学習プロセスが安定していれば、結果は引き続き使用できます。
 
-より高度な設定やトラブルシューティングについては、[Accelerate](https://huggingface.co/docs/accelerate/index) のドキュメントを参照してください。多数の GPU を使用した学習について詳しく知りたい場合は、こちらの優れたガイドをご覧ください：[Ultrascale Playbook](https://github.com/huggingface/ultrascale-playbook)。
+より高度な設定とトラブルシューティングについては、[Accelerate](https://huggingface.co/docs/accelerate/index) のドキュメントを参照してください。多数の GPU を使用した学習について詳しく知りたい場合は、こちらの優れたガイドをご覧ください：[Ultrascale Playbook](https://github.com/huggingface/ultrascale-playbook)。
 </TabItem>
 
-<TabItem value="async-inference" label="リモート推論（オプション）">
+<TabItem value="async-inference" label="非同期推論（オプション）">
 
-リモート推論を使用しない場合、LeRobot はローカルで同期推論を実行します。ポリシーがアクションチャンクを予測して実行し、次の予測を待ちます。VLA やワールドアクションモデルなどの大規模モデルでは、新しいチャンクを待つ間に目立つ停止が発生します。LeRobot v0.7.0 では、従来の `lerobot.async_inference` モジュールと `lerobot[async]` 追加パッケージが削除され、**Zenoh** ベースのリモート推論アーキテクチャ（`lerobot[remote]` + `lerobot-policy-server` + `lerobot-rollout --inference.type=remote`）に置き換えられました。これにより、軽量なロボット用コンピューターがモーターとカメラを制御する一方、高性能な GPU サーバーがアクションチャンクを非同期に計算できます。
+非同期推論を使用しない場合、LeRobot の制御フローは従来の逐次的な同期推論として理解できます。ポリシーがアクションチャンクを予測して実行し、次の予測を待ちます。大規模なモデルでは、ロボットが新しいアクションチャンクを待つ間に目立つ停止が発生することがあります。非同期推論の目的は、ロボットが現在のアクションチャンクを実行している間に次のチャンクを事前に計算し、待機時間を減らして応答性を向上させることです。非同期推論は、ACT、OpenVLA、Pi0、SmolVLA など、アクションチャンクを出力する LeRobot 対応ポリシーに適用できます。推論と実際の制御が分離されているため、非同期推論では、より高性能なマシンをリモートでロボットの推論に使用することもできます。
 
-基本概念：
+非同期推論について詳しくは、Hugging Face の[ブログ記事](https://huggingface.co/blog/async-robot-inference)をご覧ください。
 
-- **クライアント（`lerobot-rollout --inference.type=remote`）**：ロボットアームとカメラに接続し、観測データ（画像、ロボットの状態など）をポリシーサーバーに送信して、返されたアクションチャンクを滑らかに実行します。
-- **サーバー（`lerobot-policy-server`）**：GPU を搭載したマシン（ローカルワークステーション、LAN サーバー、クラウド GPU ホスト）で動作し、ポリシーのチェックポイントを読み込んで、予測したアクションチャンクをクライアントにストリーミングで返します。
-- **アクションチャンク**：ポリシーサーバーが予測した一連のロボット動作コマンドです。
+基本的な概念をいくつか紹介します：
 
-**リモート推論の3つのデプロイシナリオ**
+- **クライアント**：ロボットアームとカメラに接続し、観測データ（画像、ロボットの姿勢など）を収集してサーバーに送信します。また、サーバーからアクションチャンクを受信し、順番に実行します。
+- **サーバー**：計算能力を提供するデバイスです。カメラとロボットのデータを受信し、アクションチャンクを推論（計算）してクライアントに送り返します。ロボットとカメラに接続された同じデバイス、同じ LAN 上の別のコンピューター、またはクラウドサーバーを使用できます。
+- **アクションチャンク**：サーバー側の推論を通じてポリシーが生成する、一連のロボットアームの動作コマンドです。
+- **同期推論**：1 つのチャンクを予測して実行します。ロボットは次のチャンクの推論を待つ間、待機状態になります。モデルが大きく計算能力が不足している場合、推論による待機時間が長くなり、アームは動いてから停止し（推論）、再び動きます。
+- **非同期推論**：同期推論とは異なり、ロボットが現在のチャンクを実行している間に、サーバーは次のチャンクを計算します。重複する部分を統合することで、より応答性の高い制御を実現します。
+
+**非同期推論の 3 つのデプロイシナリオ**
 
 **1. 単一マシンへのデプロイ**
 
-ロボット、カメラ、クライアント、サーバーをすべて同じマシンで動作させ、デフォルトのローカルエンドポイント `tcp/127.0.0.1:7447` を使用します。
+ロボット、カメラ、クライアント、サーバーがすべて同じデバイス上にあります。
+これは最もシンプルなケースです。サーバーは 127.0.0.1 で待ち受け、クライアントも 127.0.0.1:ポートに接続します。公式ドキュメントのコマンド例はこのシナリオに従っています。
 
 **2. LAN へのデプロイ**
 
-ロボットとカメラを軽量なマシンに接続し、同じ LAN 上の GPU ワークステーションで `lerobot-policy-server` を実行します。`server.yaml` でサーバーの待ち受けアドレスを設定し、クライアントの接続先を `--inference.endpoint=tcp/<LAN_IP_address>:7447` に指定します。
+ロボットとカメラを軽量なデバイスに接続し、ポリシーサーバーを同じ LAN 上の別の高性能なデバイスで実行します。
+この場合、サーバーは他のマシンからアクセス可能なアドレスで待ち受ける必要があり、クライアントは 127.0.0.1 ではなくサーバーの LAN IP アドレスに接続する必要があります。
 
-**3. ネットワーク間 / クラウドへのデプロイ**
+**3. ネットワーク間／クラウドへのデプロイ**
 
-ポリシーサーバーをクラウド GPU ホストで実行し、クライアントは `tcp/<server_public_IP>:7447` 経由で接続します（VPN または SSH トンネルの使用を推奨）。
+ポリシーサーバーを外部からアクセス可能なクラウドホストで実行し、クライアントはパブリックネットワーク経由で接続します。
+この方法では、クラウドホストのより高性能な GPU を活用できます。ネットワークの状態が良好であれば、往復時間（ネットワーク遅延）は推論時間に比べて比較的短くなる可能性がありますが、実際のネットワーク環境によって異なります。
 
-> セキュリティに関する注意：推論用ポートをインターネットに直接公開しないでください。VPN や SSH トンネルを使用するか、セキュリティグループのルールをクライアントの IP に制限してください。
+> セキュリティに関する注意：LeRobot の非同期推論パイプラインには、認証されていない gRPC と pickle のデシリアライズに関するリスクがあります。サーバーに重要な情報やサービスがある場合、パブリックネットワークへのデプロイ時にサービスをインターネットへ直接公開することは推奨されません。より安全な方法として、VPN、SSH トンネリング、または少なくともセキュリティグループの送信元 IP をクライアントのパブリック IP に制限してください。
 
-**リモート推論のデプロイを開始する**
+**非同期推論のデプロイを開始する**
 
 **ステップ 1：環境設定**
 
-クライアントとサーバーの両方にオプションの追加パッケージ `remote` をインストールします（サーバーには `pi` や `smolvla` など、モデル固有の追加パッケージもインストールします）。
+まず、pip を使用して非同期推論に必要な追加の依存関係をインストールします。クライアントとサーバーの両方に、追加の依存関係を含めて lerobot をインストールする必要があります：
 
 ```bash
-pip install -e ".[remote]"
+pip install -e ".[async]"
 ```
 
 **ステップ 2：ネットワークの設定と確認**
 
 **1. プロキシの問題**
 
-ターミナルにプロキシの環境変数が設定されていて接続に問題が発生する場合は、一時的に設定を解除します。
+ターミナルにプロキシの環境変数が設定されていて接続の問題が発生する場合は、一時的に解除できます：
 
 ```bash
 unset http_proxy https_proxy ftp_proxy all_proxy HTTP_PROXY HTTPS_PROXY FTP_PROXY ALL_PROXY
 ```
 
-注：このコマンドは現在のターミナルセッションにのみ影響します。
+注意：上記のコマンドは現在のターミナルセッションにのみ影響します。新しいターミナルウィンドウを開いた場合は、再度実行する必要があります。
 
-**2. ファイアウォール / セキュリティグループでポートを許可する**
+**2. ファイアウォール／セキュリティグループでポートを許可する**
 
 - 単一マシンへのデプロイ：通常は省略できます。
-- LAN へのデプロイ：サーバーで Zenoh の待ち受けポート（デフォルトは `7447`）を許可します。
+- LAN へのデプロイ：サーバー側で待ち受けポートを許可する必要があります。
+  LAN 上で待ち受けポートを許可する例（サーバー上で実行）：
 
 ```bash
-sudo ufw allow 7447/tcp
+sudo ufw allow 8080/tcp
 ```
 
-- クラウドへのデプロイ：クラウドのセキュリティグループでポート `7447`（または `server.yaml` で設定したカスタムポート）を許可し、送信元 IP を制限します。
+- クラウドへのデプロイ：クラウドサーバーのセキュリティグループでポートを許可する必要があります。また、送信元 IP を制限することが望まれます。
 
-**3. 接続テスト**
+クラウドサーバーで実行する場合：
+サーバー管理ページのセキュリティグループでポート 8080 を許可するか、すでに許可されている別のポートを使用します。方法はクラウドプロバイダーによって異なります。
+
+**3. IP アドレスの確認**
+
+単一マシンへのデプロイでは、このステップを省略できます（IP は常に 127.0.0.1 です）。
+
+**4. 接続テスト**
 
 - 単一マシンへのデプロイ：このステップを省略します。
-- LAN / クラウドへのデプロイ：クライアントからサーバーのポートへの接続をテストします。
+- LAN／クラウドへのデプロイ：クライアントがサーバーのポートにアクセスできるかテストすることを推奨します：
 
 ```bash
-nc -vz <LAN_IP_address> 7447
+nc -vz <LAN_IP_address> 8080
 ```
 
 ```bash
-nc -vz <server_public_IP> 7447
+nc -vz <server_public_IP> 8080
 ```
 
-**ステップ 3：ポリシーサーバー（`lerobot-policy-server`）を起動する**
+**ステップ 3：サービスの起動**
 
-公式の設定テンプレート `server.yaml` をコピーし、必要に応じてモデルのパス、デバイス、アクション FPS、Zenoh の待ち受けエンドポイントを調整します（LAN / クラウドへのデプロイでは、待ち受けアドレスをアクセス可能な IP または `0.0.0.0` に設定します）。
+**シナリオ A：単一マシンへのデプロイ**
+
+1 つのターミナルでローカルサービスを起動します：
 
 ```bash
-cp examples/remote_inference/server.yaml server.yaml
+python -m lerobot.async_inference.policy_server \
+  --model_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
+  --server_address=127.0.0.1:8080
 ```
 
-ポリシーサーバーを起動します（すべての YAML フィールドは、ネストされた CLI オプションによる上書きに対応しています）。
+正常に起動したら、このターミナルを開いたままにし、新しいターミナルを開いて他のコマンドを実行する必要があります。
+
+**シナリオ B：LAN へのデプロイ**
+
+サーバー上で実行します：
 
 ```bash
-lerobot-policy-server \
-  --config_path=server.yaml \
-  --model.repo_or_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
-  --model.device=cuda \
-  --execution.idle_timeout_s=10
+python -m lerobot.async_inference.policy_server \
+  --model_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
+  --server_address=0.0.0.0:8080
 ```
 
-このターミナルを開いたままにして、ロボットクライアント用に新しいターミナルを開きます。
+クライアントが接続する際、`--server_address` にはサーバーの LAN IP アドレスを使用します：`<LAN_IP_address>:8080`。
 
-**ステップ 4：ロボットクライアント（`lerobot-rollout --inference.type=remote`）を起動する**
+**シナリオ C：クラウドサーバーへのデプロイ**
 
-ロボット用コンピューターで実行します（単一マシンの場合は `tcp/127.0.0.1:7447`、LAN / クラウドの場合は `tcp/<server_IP>:7447` を使用し、リモート推論を使用する場合は `--policy.path` を省略します）。
+サーバー上で実行します：
 
 ```bash
-lerobot-rollout \
-  --inference.type=remote \
-  --inference.endpoint=tcp/127.0.0.1:7447 \
-  --inference.mode=chunk \
-  --inference.chunk_merge=aligned \
+python -m lerobot.async_inference.policy_server \
+  --model_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
+  --server_address=0.0.0.0:8080
+```
+
+クライアントが接続する際、`--server_address` にはサーバーのパブリック IP アドレスを使用します：`<server_public_IP>:8080`。
+
+**ステップ 4：推論パラメーターの選択**
+
+クライアント上で実行します：
+
+```bash
+python -m lerobot.async_inference.robot_client \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.id=follower1 \
   --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-  --fps=30 \
-  --task="Put lego brick into the transparent box" \
-  --display_data=false
+  --robot.id=follower1 \
+  --server_address=127.0.0.1:8080 \
+  --actions_per_chunk=50 \
+  --chunk_size_threshold=0.5 \
+  --fixed_update_fps=30 \
+  --visualize_action_queue=false
 ```
 
 主なパラメーターの説明：
 
-- `--inference.type=remote`：`lerobot-policy-server` を使用したリモート推論を有効にします。
-- `--inference.endpoint`：ポリシーサーバーの Zenoh エンドポイントです（ローカルでは `tcp/127.0.0.1:7447`、LAN / クラウドでは `tcp/<server_IP>:7447`）。
-- `--inference.mode=chunk`：サーバーからアクションチャンクを受信して実行します。
-- `--inference.chunk_merge=aligned`：重複するアクションチャンクを位置合わせし、滑らかに結合します。
-- `--fps`：クライアントの制御ループ周波数です（データセットの FPS および `server.yaml` の `execution.action_fps` と一致させる必要があります）。
+- `--server_address`：サーバーアドレス。単一マシンの場合は `127.0.0.1:port`、LAN／クラウドの場合はサーバーの IP を使用します。
+- `--actions_per_chunk`：各アクションチャンクのサイズ（アクション数）。値を大きくすると推論頻度は低くなりますが、各推論の結果はより安定します。値を小さくすると動作は滑らかになりますが、サーバーの推論負荷が高くなります。
+- `--chunk_size_threshold`：古いアクションチャンクと新しいアクションチャンクをブレンドするしきい値。古いチャンクがこの割合まで実行されると、新しいチャンクとのブレンドが始まります。
+- `--fixed_update_fps`：制御コマンドの送信頻度。ロボットアームの動作の滑らかさに対応します。
+- `--visualize_action_queue`：実行時にアクションキューのサイズを可視化するかどうか。有効にすると、キューが頻繁に空になっていないかを直感的に確認でき、actions_per_chunk と chunk_size_threshold の調整に役立ちます。
 
-**ステップ 5：ロボットの動作に基づいてパラメーターを調整する**
+**ステップ 5：ロボットの動作に基づくパラメーターの調整**
 
-リモート推論では、サーバーがクライアントの消費速度以上の速さでアクションチャンクを生成できるようにすることが重要です。動作が途切れる場合は、ネットワークの遅延を確認し、サーバー側の推論を最適化するか（GPU / `bfloat16` の使用など）、`--inference.chunk_merge` と `--fps` を調整してください。
+非同期推論には、同期推論にはない調整が必要な追加パラメーターが 2 つあります：
+
+- `--actions_per_chunk`：各アクションチャンクのサイズ。ロボットの動作が途切れたりぎこちなかったりする場合は値を大きくし、ロボットの応答に目立つ遅延がある場合は値を小さくします。
+- `--chunk_size_threshold`：古いアクションチャンクと新しいアクションチャンクをブレンドするしきい値。通常は `0.5` から試し始めます。
+
+非同期推論ではバランスが必要です。サーバーのアクションチャンク生成速度は、クライアントの消費速度以上でなければなりません。そうでない場合、アクションキューが空になり、ロボットの動作が途切れ始めます（キューの可視化曲線が底に達することで確認できます）。
 
 </TabItem>
 </Tabs>
 
-チェックポイントから学習を再開するには、次のコマンド例を使用して `act_rebot_test` ポリシーの `last` チェックポイントから再開します。
+チェックポイントから学習を再開するには、次のコマンド例を使用して `act_rebot_test` ポリシーの `last` チェックポイントから再開します：
 
 ```bash
 lerobot-train \
@@ -1979,7 +2016,7 @@ lerobot-train \
 
 ## よくある質問
 
-- このドキュメントのチュートリアルに従う場合は、推奨される GitHub リポジトリ `https://github.com/Seeed-Projects/lerobot.git` を git clone してください。このドキュメントで推奨するリポジトリは検証済みの安定版です。公式の LeRobot リポジトリは継続的に最新版へ更新されるため、データセットのバージョンやコマンドの違いなど、予期しない問題が発生する可能性があります。
+- このドキュメントのチュートリアルに従う場合は、推奨される GitHub リポジトリ `https://github.com/Seeed-Projects/lerobot.git` を git clone してください。このドキュメントで推奨するリポジトリは検証済みの安定版です。公式の LeRobot リポジトリは常に最新版に更新されるため、データセットのバージョンやコマンドの違いなど、予期しない問題が発生する可能性があります。
 
 - 次のエラーが発生した場合：
 
@@ -1987,7 +2024,7 @@ lerobot-train \
   Could not connect on port "/dev/ttyUSB0" or "/dev/ttyACM0"
   ```
 
-  `ls /dev/ttyUSB*` または `ls /dev/ttyACM*` を実行してデバイスの存在を確認できる場合は、シリアルポートの権限を付与し忘れています。ターミナルで `sudo chmod 666 /dev/ttyUSB* /dev/ttyACM*` を入力して修正してください。
+  そして、`ls /dev/ttyUSB*` または `ls /dev/ttyACM*` を実行したときにデバイスの存在を確認できる場合は、シリアルポートの権限を付与し忘れています。ターミナルで `sudo chmod 666 /dev/ttyUSB* /dev/ttyACM*` を入力して修正してください。
 
 - 次のエラーが発生した場合：
 
@@ -1997,16 +2034,16 @@ lerobot-train \
 
   `conda install ffmpeg=7.1.1 -c conda-forge` を使用して ffmpeg 7.1.1 をインストールしてください。
 
-- 50セットのデータで ACT を学習するには、RTX 3060（8GB）搭載のノートパソコンで約6時間、RTX 4090 または A100 GPU 搭載のコンピューターで約2〜3時間かかります。
+- 50セットのデータで ACT を学習させるには、RTX 3060（8GB）搭載のノートパソコンで約6時間、RTX 4090 または A100 GPU 搭載のコンピューターで約2～3時間かかります。
 
-- データ収集中は、カメラの位置、角度、周囲の照明を安定させてください。カメラに映る変化の多い背景や歩行者を減らしてください。使用環境の変化が大きすぎると、ロボットアームが正しく把持できなくなる可能性があります。
+- データ収集時は、カメラの位置、角度、周囲の照明を安定させてください。カメラに映る変化しやすい背景や歩行者を減らしてください。運用環境の変化が大きすぎると、ロボットアームが正常に把持できなくなる可能性があります。
 
 - データ収集コマンドでは、十分なデータを収集できるように `num-episodes` パラメーターを設定してください。学習に必要なデータの平均と分散はデータ収集の完了後にのみ計算されるため、途中で手動停止しないでください。
 
-- プログラムが USB カメラから画像データを読み取れないと表示する場合は、USB カメラがハブ経由で接続されていないことを確認してください。高速な画像転送を確保するため、USB カメラはデバイスに直接接続する必要があります。
+- プログラムが USB カメラから画像データを読み取れないと表示した場合は、USB カメラがハブ経由で接続されていないことを確認してください。高速な画像転送を確保するため、USB カメラはデバイスに直接接続する必要があります。
 
 :::tip
-解決できないソフトウェアの問題や環境の依存関係に関する問題が発生した場合は、このチュートリアルの末尾にあるよくある質問を確認するとともに、[LeRobot プラットフォーム](https://github.com/huggingface/lerobot)または [LeRobot の Discord チャンネル](https://discord.gg/8TnwDdjFGU)に速やかに問題を報告してください。
+解決できないソフトウェアの問題や環境の依存関係に関する問題が発生した場合は、このチュートリアルの末尾にある FAQ セクションを確認するとともに、[LeRobot プラットフォーム](https://github.com/huggingface/lerobot)または [LeRobot Discord チャンネル](https://discord.gg/8TnwDdjFGU)に速やかに問題を報告してください。
 :::
 
 ## 参考資料
@@ -2031,7 +2068,7 @@ Dnsty：[Jetson Containers](https://github.com/dusty-nv/jetson-containers/tree/m
 
 ## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。製品をできるだけ快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のコミュニケーション窓口をご用意しています。
+弊社製品をお選びいただきありがとうございます。製品をできるだけ快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数の連絡窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

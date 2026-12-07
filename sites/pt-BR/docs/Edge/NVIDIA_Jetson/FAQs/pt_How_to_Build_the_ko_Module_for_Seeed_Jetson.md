@@ -16,17 +16,11 @@ url: https://wiki.seeedstudio.com/pt-br/how_to_build_the_ko_module_for_seeed_jet
 ---
 
 
-**Quando o módulo de driver `.ko` necessário não estiver disponível no reComputer/reServer, você poderá compilá-lo no Jetson e carregá-lo. Este wiki demonstra as etapas específicas e observações importantes, usando o JetPack 6.2 como exemplo.**
+**Quando o módulo de driver `.ko` necessário não estiver disponível no reComputer/reServer, você poderá compilá-lo no Jetson e carregá-lo. Este guia demonstra as etapas específicas e observações importantes, usando o JetPack 6.2 como exemplo.**
 
-:::note Drivers de câmera ainda não compatíveis com a Seeed
-Para uma câmera que ainda não seja compatível com o BSP da Seeed, recomendamos clonar o [repositório BSP Linux_for_Tegra da Seeed](https://github.com/Seeed-Studio/Linux_for_Tegra) do GitHub e seguir suas instruções para preparar o ambiente de compilação do BSP em um computador host. Selecione a ramificação ou tag correspondente à sua placa e à versão instalada do JetPack/L4T, integre o driver da câmera e compile-o nesse ambiente BSP. Em seguida, implante os módulos de driver resultantes e quaisquer alterações necessárias na árvore de dispositivos no Jetson.
+## 1. Prepare o espaço de trabalho
 
-Não recomendamos compilar esses drivers de câmera diretamente no sistema Jetson em execução usando o procedimento de módulo independente abaixo. Os drivers de câmera podem depender de componentes de câmera da NVIDIA, configurações do kernel e da árvore de dispositivos que devem corresponder ao BSP de destino; o exemplo de USB para serial `pl2303` a seguir não é um fluxo de trabalho completo de integração de driver de câmera.
-:::
-
-## 1. Preparar o espaço de trabalho
-
-Este artigo usa o **L4T 36.4.3**, que corresponde ao BSP **JetPack 6.2**, como exemplo para mostrar como compilar o módulo de driver .ko para `pl2303` (um driver relacionado à conversão de USB para serial) no **reComputer/reServer**.
+Este artigo usa o **L4T 36.4.3**, que corresponde ao BSP do **JetPack 6.2**, como exemplo para mostrar como compilar o módulo de driver .ko para `pl2303` (um driver relacionado à conversão de USB para serial) no **reComputer/reServer**.
 
 :::tip
 Este tutorial baixa o código-fonte no Jetson e compila os módulos de kernel `.ko`.
@@ -43,7 +37,7 @@ https://developer.nvidia.com/embedded/jetpack-archive.
 Pesquise a versão específica do **L4T (Linux for Tegra)** que deseja compilar, por exemplo:
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg"/></div>
 
-<!-- Após acessar a página, baixe e prepare o sistema de arquivos raiz de exemplo, o BSP oficial da NVIDIA e o conjunto de ferramentas usado para compilação cruzada, conforme mostrado abaixo.
+<!-- Após acessar a página, baixe e prepare o sistema de arquivos raiz de exemplo, o BSP oficial da NVIDIA e a cadeia de ferramentas usada para compilação cruzada, conforme mostrado abaixo.
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png"/></div> -->
 
 Baixe o código-fonte do BSP correspondente no site da NVIDIA:
@@ -87,7 +81,7 @@ sudo find . -type f -name "*pl2303*"
 <img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/path-pl2303.png"/>
 </div>
 
-Crie um novo espaço de trabalho para compilação. De acordo com o caminho do código-fonte exibido no terminal, copie o código-fonte do driver para esse espaço de trabalho.
+Crie um novo espaço de trabalho para a compilação. De acordo com o caminho do código-fonte exibido no terminal, copie o código-fonte do driver para esse espaço de trabalho.
 
 Em seguida, dentro do espaço de trabalho, crie um `Makefile` para compilação com o seguinte conteúdo:
 ```cpp
@@ -129,7 +123,7 @@ Em seguida, copie o arquivo `.ko` para o caminho de destino correto:
 sudo cp pl2303.ko /lib/modules/$(uname -r)/kernel/drivers/usb/serial/
 ```
 
-Para módulos de driver `.ko` compilados, o prefixo do caminho de destino é sempre `/lib/modules/$(uname -r)/kernel/`. O sufixo depende do tipo de módulo de driver e pode ser deduzido do caminho relativo do código-fonte, fornecendo o caminho de destino completo: 
+Para módulos de driver `.ko` compilados, o prefixo do caminho de destino é sempre `/lib/modules/$(uname -r)/kernel/`. O sufixo depende do tipo de módulo de driver e pode ser deduzido a partir do caminho relativo do código-fonte, fornecendo o caminho de destino completo: 
 <div align="center">
 <img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/mark_path.png"/>
 </div>
@@ -155,7 +149,7 @@ Após o carregamento bem-sucedido, você pode executar `modinfo <driver_name>` p
 
 ## Suporte técnico e discussão sobre produtos
 
-Obrigado por escolher nossos produtos! Estamos aqui para oferecer diferentes formas de suporte e garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+Obrigado por escolher nossos produtos! Estamos aqui para oferecer diferentes tipos de suporte e garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

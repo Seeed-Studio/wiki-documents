@@ -18,24 +18,18 @@ url: https://wiki.seeedstudio.com/es/how_to_build_the_ko_module_for_seeed_jetson
 
 **Cuando el módulo de controlador `.ko` necesario no está disponible en reComputer/reServer, puedes compilarlo en Jetson y cargarlo. Esta wiki muestra los pasos específicos y las notas importantes, utilizando JetPack 6.2 como ejemplo.**
 
-:::note Controladores de cámara aún no compatibles con Seeed
-Para una cámara que aún no sea compatible con el BSP de Seeed, recomendamos clonar el [repositorio del BSP Linux_for_Tegra de Seeed](https://github.com/Seeed-Studio/Linux_for_Tegra) desde GitHub y seguir sus instrucciones para preparar el entorno de compilación del BSP en un PC anfitrión. Selecciona la rama o etiqueta que corresponda a tu placa y a la versión instalada de JetPack/L4T, integra el controlador de la cámara y compílalo en ese entorno BSP. Después, implementa los módulos de controlador resultantes y los cambios necesarios en el árbol de dispositivos en Jetson.
-
-No recomendamos compilar estos controladores de cámara directamente en el sistema Jetson en ejecución mediante el procedimiento de módulos independientes que se describe a continuación. Los controladores de cámara pueden depender de componentes de cámara de NVIDIA, de la configuración del kernel y de los ajustes del árbol de dispositivos, que deben coincidir con el BSP de destino; el siguiente ejemplo de `pl2303` para USB a serie no constituye un flujo de trabajo completo de integración de controladores de cámara.
-:::
-
 ## 1. Preparar el espacio de trabajo
 
 Este artículo utiliza **L4T 36.4.3**, que corresponde al BSP de **JetPack 6.2**, como ejemplo para mostrar cómo compilar el módulo de controlador .ko para `pl2303` (un controlador relacionado con USB a serie) en **reComputer/reServer**.
 
 :::tip
-Este tutorial descarga el código fuente en Jetson y compila los módulos `.ko` del kernel.
+En este tutorial se descarga el código fuente en Jetson y se compilan los módulos del kernel `.ko`.
 :::
 
 
 Primero, descarga el código fuente del BSP desde el sitio web oficial de NVIDIA según tu versión de L4T.
 
-Si no estás seguro de la relación entre las versiones de L4T y las de JetPack, puedes consultar este enlace:
+Si no estás seguro de la relación entre las versiones de L4T y JetPack, puedes consultar este enlace:
 https://developer.nvidia.com/embedded/jetpack-archive.
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/L4T-jetpack.png
 "/></div>
@@ -43,7 +37,7 @@ https://developer.nvidia.com/embedded/jetpack-archive.
 Busca la versión específica de **L4T (Linux for Tegra)** que deseas compilar, por ejemplo:
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg"/></div>
 
-<!-- Después de acceder al sitio web, descarga y prepara el sistema de archivos raíz de ejemplo, el BSP oficial de NVIDIA y la cadena de herramientas utilizada para la compilación cruzada, como se muestra a continuación.
+<!-- Después de acceder a la página web, descarga y prepara el sistema de archivos raíz de ejemplo, el BSP oficial de NVIDIA y la cadena de herramientas utilizada para la compilación cruzada, como se muestra a continuación.
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png"/></div> -->
 
 Descarga el código fuente del BSP correspondiente desde el sitio web de NVIDIA:
@@ -51,7 +45,7 @@ Descarga el código fuente del BSP correspondiente desde el sitio web de NVIDIA:
 <img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-src.png"/>
 </div>
 
-Coloca el archivo comprimido del código fuente del BSP descargado en tu directorio de trabajo y, a continuación, ejecuta los siguientes comandos en la terminal para extraerlo por completo:
+Coloca el archivo comprimido del código fuente del BSP descargado en tu directorio de trabajo y ejecuta los siguientes comandos en la terminal para extraerlo por completo:
 ```python
 # First extract the main file
 tar -xjf public_sources.tbz2
@@ -155,7 +149,7 @@ Una vez cargado correctamente, puedes ejecutar `modinfo <driver_name>` para veri
 
 ## Soporte técnico y debate sobre productos
 
-¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diferentes tipos de soporte y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diferentes tipos de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

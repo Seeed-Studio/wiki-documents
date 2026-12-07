@@ -24,28 +24,14 @@ updatedAt: '2026-11-19'
 url: https://wiki.seeedstudio.com/pt-br/rebot_arm_b601_rs_ros2_integration/
 ---
 import '/src/css/rebot-wiki-style.css';
-import TabItem from '@theme/TabItem';
-import Ros2GuideTabs from '@site/src/components/robotics/Ros2GuideTabs';
 
 
-<div className="rebot-page">
+# Integração do reBot Arm B601-RS com ROS2
 
-<p className="eyebrow">reBot Arm / Controle e planejamento de movimento</p>
-
-# reBot Arm B601-RS <br />Integração com ROS 2
-
-<figure className="image-frame">
-  <img width={5507} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" />
-</figure>
-
-<dl className="rebot-specs section-card text--center">
-  <div><dt>Graus de liberdade do braço</dt><dd>6 DoF</dd></div>
-  <div><dt>Carga útil nominal</dt><dd>2.5 kg</dd></div>
-  <div><dt>Repetibilidade</dt><dd>±0.1 mm</dd></div>
-  <div><dt>Alcance</dt><dd>754 mm</dd></div>
-</dl>
-
-<div className="text--center margin-vert--md">
+<div align="center">
+    <img width={800}
+    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" />
+</div>
 
 <div className="rebot-buy-button-group">
   <span className="rebot-buy-button-glow" aria-hidden="true"></span>
@@ -57,10 +43,8 @@ import Ros2GuideTabs from '@site/src/components/robotics/Ros2GuideTabs';
     </svg>
   </a>
 </div>
-<a href="https://github.com/Seeed-Projects/reBotArmController_ROS2" target="_blank" rel="noopener noreferrer">Espaço de trabalho ROS 2 ↗</a>
-</div>
 
-<p className="text--center">
+<p align="center">
     <a href="./LICENSE">
         <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
     </a>
@@ -70,64 +54,34 @@ import Ros2GuideTabs from '@site/src/components/robotics/Ros2GuideTabs';
     <img src="https://img.shields.io/badge/Platform-Ubuntu%2022.04+-orange.svg" alt="Platform" />
 </p>
 
-<p className="text--center">
-  <strong>Controle ROS 2 · SocketCAN · Visualização no RViz · Suporte ao MoveIt 2 · Compensação de gravidade</strong>
+<p align="center">
+  <strong>Controle ROS2 · SocketCAN · Visualização no RViz · Suporte ao MoveIt 2 · Compensação de gravidade</strong>
 </p>
 
-O reBot Arm B601-RS é um braço robótico de código aberto com 6 graus de liberdade, carga útil nominal de 2,5 kg, repetibilidade de ±0,1 mm e alcance de 754 mm. Com os pacotes ROS 2 oficiais da Seeed Studio, os desenvolvedores têm acesso a interfaces ROS 2 prontas para uso, cinemática baseada no Pinocchio, compensação de gravidade e integração com MoveIt 2, reduzindo o tempo de configuração e facilitando a transição da simulação para tarefas reais, como preensão e planejamento de trajetórias.
-
-Este guia orienta você na conexão do braço via SocketCAN, na visualização no RViz e no uso do MoveIt 2 para planejamento de movimento em simulação e no braço físico.
+Este tutorial mostra como controlar o reBot Arm B601-RS por meio do espaço de trabalho ROS2 `rebotarm_ros2`. O espaço de trabalho disponibiliza o SDK Python `reBotArm_control_py`, incluindo cinemática inversa baseada em Pinocchio, planejamento de trajetória e compensação de gravidade, por meio de tópicos, serviços e ações ROS2. Isso facilita o uso de planejamento de alto nível, visualização no RViz, compensação de gravidade, controle da garra e desenvolvimento de aplicações personalizadas.
 
 :::note
-Este tutorial usa `Ubuntu 24.04 + ROS2 Jazzy` como ambiente de referência principal. O mesmo fluxo de trabalho pode ser seguido com ROS2 Humble / Ubuntu 22.04.
+Este tutorial usa `Ubuntu 24.04 + ROS2 Jazzy` como ambiente de referência principal. O ROS2 Humble / Ubuntu 22.04 pode seguir o mesmo fluxo de trabalho.
 :::
 
-<nav className="doc-nav" aria-label="ROS 2 guide sections">
-  <a href="#installation-steps"><span>01</span>Prepare o espaço de trabalho →</a>
-  <a href="#quick-start"><span>02</span>Conecte e controle →</a>
-  <a href="#moveit-2"><span>03</span>Planeje com MoveIt 2 →</a>
-</nav>
-
-<figure className="image-frame">
-  <img width={848} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/ros2/MoveIt2_RS.gif" alt="reBot Arm B601-RS MoveIt 2 demo" />
-  <figcaption>MoveIt 2 · Planejamento de movimento no RViz e execução no braço físico</figcaption>
-</figure>
+<p align="center">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/ros2/MoveIt2_RS.gif" alt="reBot Arm B601-RS MoveIt 2 demo" />
+</p>
 
 ## Recursos do projeto
 
-<div className="feature-grid margin-bottom--lg">
+1. **Interfaces ROS2 padrão**  
+   Fornece interfaces comuns como `/rebotarm/joint_states`, `/rebotarm/arm_status`, `FollowJointTrajectory`, `GripperCommand` e `MoveToPose`.
 
-<section className="info-card">
-  <span className="step-mini" aria-hidden="true">01</span>
-  <h3>Interfaces ROS 2 para o braço e a garra</h3>
+2. **Nós de cinemática, planejamento de trajetória e compensação de gravidade prontos para uso**  
+   Fornece suporte pronto para uso a cinemática direta e inversa, planejamento de trajetória, compensação de gravidade e visualização no RViz.
 
-O espaço de trabalho ROS 2 da Seeed Studio encapsula o SDK Python do reBot Arm e disponibiliza estados das juntas, status do braço, execução de trajetórias e controle da garra por meio de tópicos, serviços e ações ROS 2. Consulte [APIs comuns](#APIs-comuns) para conhecer as interfaces disponíveis.
-
-</section>
-
-<section className="info-card">
-  <span className="step-mini" aria-hidden="true">02</span>
-  <h3>Cinemática e compensação de gravidade</h3>
-
-Após a compilação do espaço de trabalho, a integração ROS 2 fornece cinemática direta e inversa, planejamento de trajetórias e compensação de gravidade por meio do SDK do reBot Arm.
-
-</section>
-
-<section className="info-card">
-  <span className="step-mini" aria-hidden="true">03</span>
-  <h3>Integração com MoveIt 2</h3>
-
-Comece com a [simulação do MoveIt 2](#usar-MoveIt-em-simulação) para experimentar o planejamento de movimento no RViz. Quando o braço físico estiver conectado, use a [configuração de hardware](#usar-MoveIt-com-hardware-reBotArm) para executar trajetórias por meio do nó de controle de hardware ROS 2.
-
-</section>
-
-</div>
+3. **Integração com MoveIt 2**  
+   Inclui configuração do MoveIt 2 e demonstrações de aplicações, com suporte a planejamento simulado por meio do plugin MotionPlanning do RViz e execução em hardware real por meio do nó de controle de hardware.
 
 ## Especificações
 
-O reBot Arm B601-RS possui seis graus de liberdade no braço (6 DoF) e uma garra controlada separadamente. O [espaço de trabalho ROS 2 oficial](https://github.com/Seeed-Projects/reBotArmController_ROS2) fornece o modelo do robô B601-RS (URDF/Xacro), um nó de controle de hardware e configurações do MoveIt 2. Para controlar o braço físico, compile o espaço de trabalho em um computador Ubuntu compatível e conecte-se via SocketCAN.
-
-[Veja o kit montado do reBot Arm B601-RS](https://www.seeedstudio.com/reBot-Arm-B601-RS-Assembled-Kit-with-Gripper-p-6865.html)
+O hardware deste tutorial é fornecido pela [Seeed Studio](https://www.seeedstudio.com/).
 
 | Parâmetro | Especificação |
 |---|---|
@@ -135,7 +89,7 @@ O reBot Arm B601-RS possui seis graus de liberdade no braço (6 DoF) e uma garra
 | Graus de liberdade | 6 graus de liberdade + garra |
 | Comunicação | CAN |
 | Canal CAN padrão | `can0` |
-| Modo padrão de controle do braço | `mit` |
+| Modo de controle padrão do braço | `mit` |
 | Sistema recomendado | Ubuntu 24.04 + ROS2 Jazzy + Python 3.12 |
 | Sistema de referência | Ubuntu 22.04 + ROS2 Humble + Python 3.10 |
 
@@ -148,55 +102,18 @@ O reBot Arm B601-RS possui seis graus de liberdade no braço (6 DoF) e uma garra
 | Adaptador CAN | 1 | ✅ |
 | Adaptador de alimentação | 1 | ✅ |
 | Cabo de comunicação | 1 | ✅ |
-| Computador com Ubuntu | 1 | Providenciado pelo usuário |
+| Computador host com Ubuntu | 1 | Providenciado pelo usuário |
 
 ## Conexões
 
-<div className="rebot-step-flow" role="list">
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">1</span>
-<div className="rebot-step-content">
-
-Conecte o adaptador CAN ao barramento CAN do braço robótico.
-
-</div>
-</section>
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">2</span>
-<div className="rebot-step-content">
-
-Conecte o motor da garra ao mesmo barramento CAN.
-
-</div>
-</section>
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">3</span>
-<div className="rebot-step-content">
-
-Ligue o braço robótico e conecte o adaptador CAN ao computador.
-
-</div>
-</section>
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">4</span>
-<div className="rebot-step-content">
-
-Confirme se o computador reconhece a interface CAN:
+1. Conecte o adaptador CAN ao barramento CAN do braço robótico.
+2. Conecte o motor da garra ao mesmo barramento CAN.
+3. Ligue o braço robótico e conecte o adaptador CAN ao host.
+4. Confirme se o host reconhece a interface CAN:
 
 ```bash
 ip -br link
 ```
-
-</div>
-</section>
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">5</span>
-<div className="rebot-step-content">
 
 Ative a interface CAN:
 
@@ -207,37 +124,19 @@ sudo ip link set can0 up
 ip -details link show can0
 ```
 
-</div>
-</section>
-
-</div>
-
 ## Requisitos do ambiente
 
 | Item | Requisito recomendado |
 |---|---|
-| Sistema operacional | Ubuntu 24.04; Ubuntu 22.04 pode ser usado como referência |
-| ROS2 | Jazzy; Humble pode ser usado como referência |
-| Python | Python do sistema. Jazzy geralmente usa a versão 3.12, enquanto Humble geralmente usa a versão 3.10 |
+| Sistema operacional | Ubuntu 24.04; o Ubuntu 22.04 pode ser usado como referência |
+| ROS2 | Jazzy; o Humble pode ser usado como referência |
+| Python | Python do sistema. O Jazzy geralmente usa a versão 3.12, enquanto o Humble geralmente usa a 3.10 |
 
 ## Etapas de instalação
 
-<div className="rebot-step-flow" role="list">
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">0</span>
-<div className="rebot-step-content">
-
 ### Etapa 0. Conclua a preparação básica do braço robótico
 
-Antes de iniciar a integração com ROS2, conclua o [guia de início rápido do reBot Arm B601-RS](https://wiki.seeedstudio.com/pt-br/rebot_b601_rs_getting_started/), incluindo montagem, configuração dos IDs dos motores, inicialização da posição zero e outras preparações básicas.
-
-</div>
-</section>
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">1</span>
-<div className="rebot-step-content">
+Antes de iniciar a integração com ROS2, conclua o [Guia de início rápido do reBot Arm B601-RS](https://wiki.seeedstudio.com/pt-br/rebot_b601_rs_getting_started/), incluindo montagem, configuração dos IDs dos motores, inicialização da posição zero e outras preparações básicas.
 
 ### Etapa 1. Instale a versão do ROS2 para seu sistema Ubuntu
 
@@ -246,13 +145,6 @@ Consulte o guia de instalação do ROS2 na Wiki da Seeed Studio ou a documentaç
 - [Instalação do ROS2 Jazzy no Ubuntu](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html)
 - [Instalação do ROS2 Humble no Ubuntu](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
 - [Instalação do ROS2 Humble na Wiki da Seeed Studio](https://wiki.seeedstudio.com/pt-br/install_ros2_humble/)
-
-</div>
-</section>
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">2</span>
-<div className="rebot-step-content">
 
 ### Etapa 2. Instale as ferramentas de compilação e as dependências do ROS
 
@@ -277,13 +169,6 @@ source /opt/ros/${ROS_DISTRO}/setup.bash
 python3 -c "import pinocchio; print('pinocchio', pinocchio.__version__)"
 ```
 
-</div>
-</section>
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">3</span>
-<div className="rebot-step-content">
-
 ### Etapa 3. Clone o repositório de código
 
 Este tutorial usa `~/rebotarm_ros2` como diretório do espaço de trabalho e o repositório oficial Seeed-Projects:
@@ -294,18 +179,13 @@ git clone https://github.com/Seeed-Projects/reBotArmController_ROS2.git rebotarm
 cd ~/rebotarm_ros2
 ```
 
-Se você clonou em outro diretório, substitua cada ocorrência de `~/rebotarm_ros2` abaixo pelo caminho absoluto correspondente. Caminhos relativos como `third_party`, `src` e `install` são relativos à raiz do espaço de trabalho.
+Se você clonou em outro diretório, substitua todas as ocorrências de `~/rebotarm_ros2` abaixo pelo caminho absoluto correspondente. Caminhos relativos como `third_party`, `src` e `install` são relativos à raiz do espaço de trabalho.
 
-</div>
-</section>
 
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">4</span>
-<div className="rebot-step-content">
 
 ### Etapa 4. Instale o motorbridge
 
-Instale o `motorbridge` a partir da fonte oficial do PyPI:
+Instale `motorbridge` a partir da fonte oficial no PyPI:
 
 ```bash
 python3 -m pip install --user --break-system-packages --index-url https://pypi.org/simple motorbridge
@@ -317,13 +197,6 @@ Se você usa Ubuntu 22.04 / ROS2 Humble, geralmente pode remover `--break-system
 python3 -m pip install --user --index-url https://pypi.org/simple motorbridge
 ```
 
-</div>
-</section>
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">5</span>
-<div className="rebot-step-content">
-
 ### Etapa 5. Obtenha o SDK de baixo nível
 
 ```bash
@@ -332,17 +205,10 @@ mkdir -p third_party
 git clone https://github.com/Seeed-Projects/reBotArm_control_py.git third_party/reBotArm_control_py
 ```
 
-</div>
-</section>
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">6</span>
-<div className="rebot-step-content">
-
 ### Etapa 6. Compile o espaço de trabalho
 
 :::note Versão do código
-O sinal periódico de status, a detecção de saída da compensação de gravidade e o traçado retangular descritos aqui correspondem ao [PR nº 7 do controlador ROS2](https://github.com/Seeed-Projects/reBotArmController_ROS2/pull/7). Antes de usar esses comportamentos, verifique se sua cópia do repositório inclui essas alterações, depois recompile e reinicie o nó de controle.
+O sinal periódico de status, a detecção de saída da compensação de gravidade e o traçado de retângulo descritos aqui correspondem ao [PR nº 7 do controlador ROS2](https://github.com/Seeed-Projects/reBotArmController_ROS2/pull/7). Antes de usar esses comportamentos, verifique se sua cópia do repositório inclui essas alterações; em seguida, recompile e reinicie o nó de controle.
 :::
 
 ```bash
@@ -368,28 +234,17 @@ rebotarmcontroller MoveTo
 rebotarmcontroller MoveToPose
 ```
 
-</div>
-</section>
-
-</div>
-
 ## Início rápido
 
 :::caution
 Antes de usar o braço robótico, observe o seguinte: **O controlador do braço robótico possui um alto grau de liberdade. Antes de ativar o controlador ou ligar o braço, certifique-se de que não haja pessoas nem obstáculos no espaço de trabalho. Revise cuidadosamente cada comando de movimento para evitar acidentes. Operações perigosas são estritamente proibidas; você é responsável por quaisquer consequências.**
 :::
 
-Em cada novo terminal, acesse o espaço de trabalho e carregue os ambientes do ROS2 e do espaço de trabalho. Os comandos abaixo usam `/opt/ros/jazzy/setup.bash`; para ROS2 Humble, use `/opt/ros/humble/setup.bash`.
-
-Escolha uma das opções de inicialização abaixo. Inicie apenas um driver para o mesmo braço.
-
-<Ros2GuideTabs defaultValue="full" anchors={{ full: ['start-the-full-system'], rviz: ['start-rviz-visualization'], driver: ['start-only-the-control-node'] }}>
-
-<TabItem value="full" label="Sistema completo">
-
 ### Inicie o sistema completo
 
-Primeiro, confirme que a interface CAN está ativa:
+Em cada novo terminal, acesse o espaço de trabalho e carregue os ambientes do ROS2 e do espaço de trabalho. Os comandos abaixo usam `/opt/ros/jazzy/setup.bash`; para ROS2 Humble, use `/opt/ros/humble/setup.bash`.
+
+Primeiro, confirme se a interface CAN está ativa:
 
 ```bash
 ip -details link show can0
@@ -408,15 +263,11 @@ source install/setup.bash
 ros2 launch rebotarm_bringup bringup.launch.py model:=rs channel:=can0
 ```
 
-Se você usar apenas o B601-RS por um longo período, poderá alterar manualmente `default_model` em `src/rebotarm_bringup/config/rebotarm_hardware.yaml` para `rs`. Depois disso, você poderá omitir `model:=rs` e manter apenas o parâmetro do canal CAN utilizado:
+Se você usar apenas o B601-RS por um longo período, poderá alterar manualmente `default_model` em `src/rebotarm_bringup/config/rebotarm_hardware.yaml` para `rs`. Depois disso, você pode omitir `model:=rs` e manter apenas o parâmetro do canal CAN utilizado:
 
 ```bash
 ros2 launch rebotarm_bringup bringup.launch.py channel:=can0
 ```
-
-</TabItem>
-
-<TabItem value="rviz" label="Com RViz">
 
 ### Inicie a visualização no RViz
 
@@ -429,11 +280,7 @@ Se o modelo parecer pequeno demais no RViz, ajuste a visualização no painel `V
 - Defina `Target Frame` como `base_link`
 - Altere o tipo de visualização para `Move Camera`
 - Ajuste `Distance`, por exemplo, para `1.0` ou `1.5`
-- Confirme que `Fixed Frame` está definido como `base_link`
-
-</TabItem>
-
-<TabItem value="driver" label="Apenas nó de controle">
+- Confirme se `Fixed Frame` está definido como `base_link`
 
 ### Inicie apenas o nó de controle
 
@@ -444,10 +291,6 @@ ros2 launch rebotarm_bringup driver.launch.py model:=rs channel:=can0
 ```
 
 Use ros launch para iniciar o nó, pois o arquivo de inicialização fornece a configuração de hardware de `rebotarm_bringup/config`.
-
-</TabItem>
-
-</Ros2GuideTabs>
 
 ## Espaço de nomes ROS2
 
@@ -465,7 +308,7 @@ Portanto, todos os tópicos, serviços e ações recebem o prefixo `/rebotarm`, 
 /rebotarm/move_to_pose
 ```
 
-Se você precisar de vários braços robóticos, poderá alterar o espaço de nomes na inicialização:
+Se precisar de vários braços robóticos, você pode alterar o espaço de nomes no momento da inicialização:
 
 ```bash
 ros2 launch rebotarm_bringup bringup.launch.py model:=rs channel:=can0 arm_namespace:=right_arm
@@ -475,13 +318,13 @@ Nesse caso, `/rebotarm/joint_states` passa a ser `/right_arm/joint_states`.
 
 ## APIs comuns
 
-### Tópicos de status
+### Tópicos de estado
 
 | API | Tipo | Descrição |
 |---|---|---|
-| `/rebotarm/joint_states` | `sensor_msgs/msg/JointState` | Posições, velocidades e esforços das juntas de 6 eixos, incluindo juntas visuais da garra para o RViz |
-| `/rebotarm/arm_status` | `rebotarm_msgs/msg/ArmStatus` | Modo de controle, estado de ativação, máquina de estados e códigos de erro |
-| `/rebotarm/joints/<joint>/state` | `rebotarm_msgs/msg/JointMotorState` | Estado do motor de uma única junta |
+| `/rebotarm/joint_states` | `sensor_msgs/msg/JointState` | Posições, velocidades e esforços das articulações dos 6 eixos, incluindo articulações visuais da garra para o RViz |
+| `/rebotarm/arm_status` | `rebotarm_msgs/msg/ArmStatus` | Modo de controle, estado de habilitação, máquina de estados e códigos de erro |
+| `/rebotarm/joints/<joint>/state` | `rebotarm_msgs/msg/JointMotorState` | Estado do motor de uma única articulação |
 | `/rebotarm/gripper/state` | `rebotarm_msgs/msg/JointMotorState` | Estado do motor da garra |
 
 Exemplos:
@@ -497,11 +340,11 @@ ros2 topic echo /rebotarm/arm_status --once
 
 | API | Tipo | Descrição |
 |---|---|---|
-| `/rebotarm/enable` | `std_srvs/srv/Trigger` | Ativar o braço robótico |
-| `/rebotarm/disable` | `std_srvs/srv/Trigger` | Desativar o braço robótico |
+| `/rebotarm/enable` | `std_srvs/srv/Trigger` | Habilitar o braço robótico |
+| `/rebotarm/disable` | `std_srvs/srv/Trigger` | Desabilitar o braço robótico |
 | `/rebotarm/safe_home` | `std_srvs/srv/Trigger` | Retornar à posição inicial segura |
-| `/rebotarm/set_zero` | `rebotarm_msgs/srv/SetZero` | Definir a posição zero para todas as juntas ou para uma única junta |
-| `/rebotarm/move_to_pose_ik` | `rebotarm_msgs/srv/MoveToPoseIK` | Verificação prévia de cinemática inversa e solução das juntas para o alvo |
+| `/rebotarm/set_zero` | `rebotarm_msgs/srv/SetZero` | Definir a posição zero para todas as articulações ou para uma única articulação |
+| `/rebotarm/move_to_pose_ik` | `rebotarm_msgs/srv/MoveToPoseIK` | Verificação prévia de cinemática inversa e solução para as articulações de destino |
 | `/rebotarm/gripper/set` | `rebotarm_msgs/srv/SetGripper` | Definir a posição do motor da garra em rad |
 | `/rebotarm/gripper/open` | `rebotarm_msgs/srv/GripperCommand` | Abrir a garra de acordo com o valor configurado |
 | `/rebotarm/gripper/close` | `rebotarm_msgs/srv/GripperCommand` | Fechar a garra de acordo com o valor configurado |
@@ -513,16 +356,10 @@ ros2 topic echo /rebotarm/arm_status --once
 | API | Tipo | Descrição |
 |---|---|---|
 | `/rebotarm/move_to_pose` | `rebotarm_msgs/action/MoveToPose` | Movimento para uma pose do efetuador final |
-| `/rebotarm/follow_joint_trajectory` | `control_msgs/action/FollowJointTrajectory` | Ponto de entrada compatível com a trajetória padrão das juntas |
+| `/rebotarm/follow_joint_trajectory` | `control_msgs/action/FollowJointTrajectory` | Ponto de entrada compatível com a trajetória padrão das articulações |
 | `/rebotarm/gripper/command` | `control_msgs/action/GripperCommand` | Ação padrão da garra |
 
-## Exemplos básicos de controle
-
-<div className="rebot-step-flow" role="list">
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">1</span>
-<div className="rebot-step-content">
+## Exemplos de controle básico
 
 ### 1. Inicie o nó de controle e verifique seu estado
 
@@ -547,21 +384,14 @@ ros2 topic echo /rebotarm/joint_states --once
 ros2 topic echo /rebotarm/arm_status --once
 ```
 
-Cada comando `--once` encerra após uma mensagem. Continue com as etapas 2–5 no terminal B. Para monitorar continuamente, carregue o mesmo ambiente em um terminal adicional e execute `ros2 topic echo /rebotarm/joint_states`. Não é necessário manter um monitor contínuo de tópicos para enviar comandos; o driver no terminal A deve permanecer em execução.
+Cada comando `--once` encerra após uma mensagem. Continue com as etapas 2–5 no terminal B. Para monitorar continuamente, carregue o mesmo ambiente em um terminal adicional e execute `ros2 topic echo /rebotarm/joint_states`. Não é necessário monitorar um tópico continuamente para enviar comandos; o driver no terminal A deve permanecer em execução.
 
-O nó de controle ativa automaticamente o braço e inicia seu ciclo de controle após a conexão. Normalmente, `enabled` e `control_loop_active` em `arm_status` são ambos `true`, portanto não é necessária uma chamada manual a `/rebotarm/enable`. Se você desativou o braço anteriormente, primeiro confirme que nenhuma tarefa de trajetória, retorno à posição inicial ou compensação de gravidade está ativa e, em seguida, reative-o:
+O nó de controle habilita automaticamente o braço e inicia seu ciclo de controle após a conexão. Normalmente, `enabled` e `control_loop_active` em `arm_status` são ambos `true`, portanto não é necessária uma chamada manual a `/rebotarm/enable`. Se você desabilitou o braço anteriormente, primeiro confirme que nenhuma tarefa de trajetória, retorno à posição inicial ou compensação de gravidade está ativa e, em seguida, habilite-o novamente:
 
 ```bash
 # Only needed to resume control after the arm was disabled
 ros2 service call /rebotarm/enable std_srvs/srv/Trigger "{}"
 ```
-
-</div>
-</section>
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">2</span>
-<div className="rebot-step-content">
 
 ### 2. Mova para uma pose do efetuador final
 
@@ -572,14 +402,7 @@ ros2 action send_goal /rebotarm/move_to_pose rebotarm_msgs/action/MoveToPose \
 
 A ação `move_to_pose` é executada pelo controlador de pose final do SDK. O modo de controle do braço B601-RS é definido como `mit` por padrão em `rebotarm_hardware.yaml`.
 
-</div>
-</section>
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">3</span>
-<div className="rebot-step-content">
-
-### 3. Envie um alvo para as juntas
+### 3. Envie um alvo para as articulações
 
 ```bash
 ros2 action send_goal /rebotarm/follow_joint_trajectory \
@@ -587,13 +410,6 @@ ros2 action send_goal /rebotarm/follow_joint_trajectory \
   "{trajectory: {joint_names: ['joint1','joint2','joint3','joint4','joint5','joint6'],
     points: [{positions: [0.1,0,0,0,0,0], time_from_start: {sec: 5}}]}}"
 ```
-
-</div>
-</section>
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">4</span>
-<div className="rebot-step-content">
 
 ### 4. Controle a garra
 
@@ -608,28 +424,16 @@ Você também pode enviar uma posição explícita para o motor da garra:
 ros2 service call /rebotarm/gripper/set rebotarm_msgs/srv/SetGripper "{position: 5.0}"
 ```
 
-</div>
-</section>
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">5</span>
-<div className="rebot-step-content">
-
-### 5. Retorne à posição inicial segura e desative
+### 5. Retorne à posição inicial segura e desabilite
 
 ```bash
 ros2 service call /rebotarm/safe_home std_srvs/srv/Trigger
 ros2 service call /rebotarm/disable std_srvs/srv/Trigger
 ```
 
-</div>
-</section>
-
-</div>
-
 ## Exemplos de demonstração
 
-Mantenha o nó de controle em execução no terminal A e use o terminal B para os exemplos abaixo. Não repita o comando de inicialização quando um driver já estiver em execução. Em cada novo terminal, carregue primeiro o ambiente:
+Mantenha o nó de controle no terminal A em execução e use o terminal B para os exemplos abaixo. Não repita o comando de inicialização quando um driver já estiver em execução. Em cada novo terminal, carregue primeiro o ambiente:
 
 ```bash
 cd ~/rebotarm_ros2
@@ -637,11 +441,11 @@ source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 ```
 
-`MoveTo` e `MoveToPose` podem ser executados diretamente após a inicialização do nó de controle. `GravityCompensation` e `GripperControl` chamam `/rebotarm/enable` internamente; não ative o braço manualmente antes de iniciá-los. Execute os exemplos um de cada vez, aguardando a conclusão de cada um antes de iniciar outro.
+`MoveTo` e `MoveToPose` podem ser executados diretamente após a inicialização do nó de controle. `GravityCompensation` e `GripperControl` chamam `/rebotarm/enable` internamente; não habilite o braço manualmente antes de iniciá-los. Execute um exemplo por vez, aguardando a conclusão de cada um antes de iniciar outro.
 
-### Exemplo de movimento das juntas
+### Exemplo de movimento das articulações
 
-Controle as 6 juntas de uma só vez. A unidade é rad:
+Controle as 6 articulações de uma só vez. A unidade é rad:
 
 ```bash
 ros2 run rebotarmcontroller MoveTo -- \
@@ -649,7 +453,7 @@ ros2 run rebotarmcontroller MoveTo -- \
   --duration 8.0
 ```
 
-Controle apenas uma junta:
+Controle apenas uma articulação:
 
 ```bash
 ros2 run rebotarmcontroller MoveTo -- --joint joint3 --position -0.20 --duration 5.0
@@ -669,9 +473,9 @@ ros2 run rebotarmcontroller GravityCompensation
 
 O script primeiro chama `/rebotarm/enable` e depois inicia a compensação de gravidade. Ao pressionar `Ctrl+C`, ele chama `/rebotarm/safe_home` e, em seguida, `/rebotarm/disable`. `safe_home` encerra a compensação de gravidade antes de mover o braço para a posição inicial segura.
 
-Se o nó de controle no terminal A for encerrado, o programa de compensação de gravidade no terminal B também será encerrado automaticamente. Ele também será encerrado se o sinal periódico de status estiver ausente por cerca de 3 segundos, sem enviar solicitações duplicadas de retorno à posição inicial ou de desativação. Quando o RS já está em seu modo MIT padrão, a entrada na compensação de gravidade preserva o estado ativado. O DM mantém seu procedimento existente de troca de modo ao mudar do modo de posição/velocidade para MIT.
+Se o nó de controle no terminal A for encerrado, o programa de compensação de gravidade no terminal B também será encerrado automaticamente. Ele também será encerrado se o sinal periódico de estado estiver ausente por cerca de 3 segundos, sem enviar solicitações duplicadas de retorno à posição inicial ou desabilitação. Quando o RS já está em seu modo MIT padrão, a entrada na compensação de gravidade preserva o estado habilitado. O DM mantém seu procedimento existente de troca de modo ao mudar do modo de posição/velocidade para MIT.
 
-Como alternativa, chame os serviços manualmente; não execute essa sequência junto com o script. Um nó de controle iniciado normalmente não precisa de outra solicitação de ativação. Se ele tiver sido desativado, siga os Exemplos básicos de controle para reativá-lo primeiro.
+Como alternativa, chame os serviços manualmente; não execute essa sequência junto com o script. Um nó de controle iniciado normalmente não precisa de outra solicitação de habilitação. Se ele tiver sido desabilitado, siga os exemplos de controle básico para habilitá-lo novamente primeiro.
 
 ```bash
 ros2 service call /rebotarm/gravity_compensation/start std_srvs/srv/Trigger
@@ -686,7 +490,7 @@ ros2 service call /rebotarm/disable std_srvs/srv/Trigger
 ros2 run rebotarmcontroller GripperControl
 ```
 
-Ao encerrar, o script fecha a garra e chama `/rebotarm/disable`. Reative o braço antes de enviar outros comandos manuais à garra. Executar esse script novamente ativa o braço internamente.
+Ao sair, o script fecha a garra e chama `/rebotarm/disable`. Habilite o braço novamente antes de enviar outros comandos manuais à garra. Executar esse script novamente habilita o braço internamente.
 
 Após a inicialização, digite:
 
@@ -715,22 +519,22 @@ O `default_model` no início de `rebotarm_hardware.yaml` pode ter `dm` como padr
 default_model: rs
 ```
 
-Após essa alteração, B601-RS será usado automaticamente quando `model:=...` não for passado explicitamente.
+Após essa alteração, B601-RS será usado automaticamente quando `model:=...` não for informado explicitamente.
 
 Parâmetros comuns de inicialização:
 
 | Parâmetro | Padrão | Descrição |
 |---|---|---|
-| `hardware_config` | `rebotarm_hardware.yaml` integrado do pacote de inicialização | Caminho da configuração de hardware da camada superior do ROS2 |
-| `model` | `rs` | Este tutorial passa `rs` explicitamente para selecionar a configuração B601-RS |
+| `hardware_config` | `rebotarm_hardware.yaml` integrado da inicialização | Caminho da configuração de hardware da camada superior do ROS2 |
+| `model` | `rs` | Este tutorial informa explicitamente `rs` para selecionar a configuração B601-RS |
 | `channel` | `can0` | Canal SocketCAN |
 | `joint_state_rate` | `100.0` | Taxa de publicação de `/rebotarm/joint_states` |
-| `cmd_arbitration` | `reject` | Arbitragem de comandos de baixo nível das juntas do braço durante a execução de trajetórias, `reject` ou `preempt` |
-| `arm_namespace` | `rebotarm` | Prefixo do espaço de nomes do ROS |
+| `cmd_arbitration` | `reject` | Arbitragem de comandos de baixo nível das articulações do braço durante a execução de trajetórias, `reject` ou `preempt` |
+| `arm_namespace` | `rebotarm` | Prefixo do espaço de nomes ROS |
 | `frame_id` | `base_link` | Referencial da base do braço robótico |
 | `ee_frame_id` | `gripper_end` | Referencial do efetuador final |
-| `use_rviz` | `false` | Define se o RViz de inicialização deve ser iniciado |
-| `disable_after_safe_home` | `true` | Controla se os motores são desativados após a conclusão do retorno à posição inicial segura |
+| `use_rviz` | `false` | Define se o RViz é iniciado durante a inicialização |
+| `disable_after_safe_home` | `true` | Controla se os motores são desabilitados após a conclusão do retorno à posição inicial segura |
 
 Configurações principais padrão para B601-RS em `rebotarm_hardware.yaml`:
 
@@ -740,7 +544,7 @@ Configurações principais padrão para B601-RS em `rebotarm_hardware.yaml`:
 | Modo de controle do braço | `mit` |
 | Posição de abertura da garra | `5.0` |
 | Posição de fechamento da garra | `0.0` |
-| Ganho de saída da compensação de gravidade para as juntas 2/3 | `1.5` |
+| Ganho de saída da compensação de gravidade para as articulações 2/3 | `1.5` |
 
 ## Tópicos de comandos de baixo nível
 
@@ -748,18 +552,18 @@ O espaço de trabalho ROS2 também fornece tópicos de depuração de motores de
 
 | API | Tipo | Descrição |
 |---|---|---|
-| `/rebotarm/joints/<joint>/cmd/mit` | `rebotarm_msgs/msg/JointMitCmd` | Comando MIT bruto para uma única junta |
-| `/rebotarm/joints/<joint>/cmd/pos_vel` | `rebotarm_msgs/msg/JointPosVelCmd` | Comando bruto de posição e velocidade para uma única junta |
+| `/rebotarm/joints/<joint>/cmd/mit` | `rebotarm_msgs/msg/JointMitCmd` | Comando MIT bruto para uma única articulação |
+| `/rebotarm/joints/<joint>/cmd/pos_vel` | `rebotarm_msgs/msg/JointPosVelCmd` | Comando bruto de posição e velocidade para uma única articulação |
 | `/rebotarm/gripper/cmd/mit` | `rebotarm_msgs/msg/JointMitCmd` | Comando MIT bruto da garra |
 | `/rebotarm/gripper/cmd/pos_vel` | `rebotarm_msgs/msg/JointPosVelCmd` | Comando bruto de posição e velocidade da garra |
 
 :::caution
-Os tópicos de comandos de baixo nível destinam-se à depuração e a experimentos. Eles não realizam cinemática inversa, planejamento de trajetórias nem verificações de validade do URDF. Para movimentos no nível da aplicação, prefira serviços e ações como `/move_to_pose`, `/follow_joint_trajectory` e `/gripper/set`.
+Os tópicos de comando de baixo nível destinam-se à depuração e a experimentos. Eles não realizam IK, planejamento de trajetória nem verificações de validade do URDF. Para movimentos no nível da aplicação, prefira serviços e ações como `/move_to_pose`, `/follow_joint_trajectory` e `/gripper/set`.
 :::
 
 ## MoveIt 2
 
-MoveIt 2 é um framework de planejamento de movimento para braços robóticos. Aqui, ele é responsável principalmente pela cinemática inversa, verificação de colisões, planejamento e execução de trajetórias. O pacote de demonstração mantém os fluxos da aplicação separados do driver de baixo nível. Para mais detalhes, consulte a [documentação oficial do MoveIt 2](https://moveit.picknik.ai/main/index.html).
+O MoveIt 2 é um framework de planejamento de movimento para braços robóticos. Aqui, ele é responsável principalmente pela cinemática inversa, verificação de colisões, planejamento e execução de trajetórias. O pacote de demonstração mantém os fluxos da aplicação separados do driver de baixo nível. Para mais detalhes, consulte a [documentação oficial do MoveIt 2](https://moveit.picknik.ai/main/index.html).
 
 O conteúdo relacionado ao MoveIt está dividido em dois pacotes:
 
@@ -768,7 +572,7 @@ O conteúdo relacionado ao MoveIt está dividido em dois pacotes:
 | `rebotarm_moveit_config` | Modelo do robô, SRDF, cinemática, limites das juntas e configuração do controlador e do RViz |
 | `rebotarm_moveit_demos` | Demonstrações de aplicações baseadas no MoveIt 2 |
 
-O ambiente MoveIt usa hardware simulado por meio de `ros2_control` e `move_group` para planejamento e execução. Ele é adequado para validar o modelo, a cinemática inversa, o planejamento de trajetórias e o fluxo de demonstração no RViz.
+O ambiente MoveIt usa hardware simulado por meio do `ros2_control` e do `move_group` para planejamento e execução. Ele é adequado para validar o modelo, a IK, o planejamento de trajetória e o fluxo da demonstração no RViz.
 
 Este repositório também oferece suporte a hardware real. Antes de conectar o hardware real, verifique se a configuração de posição zero do braço, as direções e os limites das juntas, os limites de velocidade e a faixa de abertura e fechamento da garra estão corretos, ou mantenha a configuração padrão do repositório.
 
@@ -812,17 +616,13 @@ rebotarm_moveit_demos draw_square
 rebotarm_moveit_demos pick_place
 ```
 
-### Use o MoveIt
+### Usar o MoveIt
 
 O planejamento do MoveIt pode ser usado pela interface gráfica do RViz ou por meio da chamada de nós, tanto em simulação quanto em cenários reais.
 
-<Ros2GuideTabs defaultValue="simulation" anchors={{ simulation: ['use-moveit-in-simulation'], hardware: ['use-moveit-with-rebotarm-hardware'] }}>
+#### Usar o MoveIt em simulação
 
-<TabItem value="simulation" label="Simulação">
-
-#### Use o MoveIt em simulação
-
-O MoveIt usa a interface de hardware virtual ros2_control para simulação no RViz:
+O MoveIt usa a interface de hardware virtual do ros2_control para simulação no RViz:
 
 ```bash
 cd ~/rebotarm_ros2
@@ -849,13 +649,9 @@ Para executar o ambiente MoveIt sem o RViz:
 ros2 launch rebotarm_moveit_config demo.launch.py model:=rs use_rviz:=false
 ```
 
-</TabItem>
+#### Usar o MoveIt com o hardware reBotArm
 
-<TabItem value="hardware" label="Braço físico">
-
-#### Use o MoveIt com o hardware reBotArm
-
-Para cenários reais, inicie primeiro o nó de controle de hardware e depois o ambiente MoveIt para hardware real:
+Para cenários reais, primeiro inicie o nó de controle de hardware e, em seguida, inicie o ambiente MoveIt para hardware real:
 
 ```bash
 ros2 launch rebotarm_bringup driver.launch.py model:=rs channel:=can0
@@ -871,66 +667,27 @@ ros2 launch rebotarm_moveit_config hardware.launch.py model:=rs
 ```
 
 :::caution
-Antes de executar qualquer demonstração no hardware real, certifique-se de que o espaço de trabalho do braço robótico esteja livre de pessoas e obstáculos, verifique primeiro a trajetória planejada no RViz e esteja pronto para parar o controlador a qualquer momento.
+Antes de executar qualquer demonstração no hardware real, certifique-se de que não haja pessoas nem obstáculos no espaço de trabalho do braço robótico, verifique primeiro o caminho planejado no RViz e esteja pronto para parar o controlador a qualquer momento.
 :::
-
-</TabItem>
-
-</Ros2GuideTabs>
 
 #### Definir um objetivo e executar no RViz
 
-<div className="rebot-step-flow" role="list">
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">1</span>
-<div className="rebot-step-content">
-
-Em `MotionPlanning` → `Planning`, defina `Start State` como `<current>` para planejar a partir do estado atual das juntas. Se já estiver mostrando `<current>`, selecione `home`, volte para `<current>` e aguarde a atualização do estado.
-
-</div>
-</section>
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">2</span>
-<div className="rebot-step-content">
-
-Defina `Goal State` como `home` e abra `Joints` para ajustar o objetivo. Se `home` já estiver selecionado, escolha outra opção e selecione `home` novamente. **Confirme que o cabeçalho da tabela mostra `Group joints of goal state` antes de editar.** Se mostrar `Group joints of start state`, você está editando o estado inicial; volte para `Planning` e selecione `Goal State` novamente.
-
-</div>
-</section>
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">3</span>
-<div className="rebot-step-content">
-
-Para uma verificação inicial na simulação, defina apenas a junta de destino `joint1` como aproximadamente `10°` e deixe as outras juntas em zero. Os valores das juntas rotacionais no editor `Joints` usam graus; os estados e as trajetórias das juntas no ROS usam radianos.
-
-</div>
-</section>
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">4</span>
-<div className="rebot-step-content">
-
-Clique em `Plan`, inspecione a prévia e clique em `Execute`. Se o estado do braço mudar após o planejamento, planeje novamente a partir do estado atual.
-
-</div>
-</section>
-
-</div>
+1. Em `MotionPlanning` → `Planning`, defina `Start State` como `<current>` para planejar a partir do estado atual das juntas recebido por feedback. Se já estiver mostrando `<current>`, selecione `home`, volte para `<current>` e aguarde a atualização do estado.
+2. Defina `Goal State` como `home` e abra `Joints` para ajustar o objetivo. Se `home` já estiver selecionado, escolha outra opção e selecione `home` novamente. **Confirme que o cabeçalho da tabela mostra `Group joints of goal state` antes de editar.** Se mostrar `Group joints of start state`, você está editando o estado inicial; volte para `Planning` e selecione `Goal State` novamente.
+3. Para uma verificação inicial da simulação, defina apenas a junta de destino `joint1` como aproximadamente `10°` e deixe as outras juntas em zero. Os valores das juntas rotacionais no editor `Joints` usam graus; os estados e as trajetórias das juntas no ROS usam radianos.
+4. Clique em `Plan`, inspecione a prévia e clique em `Execute`. Se o estado do braço mudar após o planejamento, planeje novamente a partir do estado atual.
 
 No plugin do RViz para ROS2 Humble, `Joints` edita o estado inicial ou de destino atualizado mais recentemente. Após definir `Start State` ou concluir a execução, confirme `Group joints of goal state` antes de editar novamente.
 
-A esfera ciano e os anéis vermelho, verde e azul são controles de interação do efetuador final para planejamento manual. No painel `Displays` no canto inferior esquerdo, expanda `MotionPlanning` → `Planning Request`:
+A esfera ciano e os anéis vermelho, verde e azul são controles de interação do efetuador final para planejamento manual. No painel `Displays`, no canto inferior esquerdo, expanda `MotionPlanning` → `Planning Request`:
 
 - **Arrastar o efetuador final manualmente:** desative `Query Start State` e ative `Query Goal State` para editar o objetivo.
 - **Executar scripts de retângulo ou de pegar e posicionar:** desative `Query Start State` e `Query Goal State` para ocultar a esfera e os anéis. Ative `Query Goal State` novamente para retomar o arraste manual.
-- **Manter o robô e o traçado visíveis:** mantenha `PlanningScene` e `RectangleTrace` ativados. Defina o tópico de `RectangleTrace` como `/draw_square/markers`. Se uma janela mais antiga do RViz não tiver a exibição do traçado, selecione `Add` → `By display type` → `MarkerArray` e defina seu `Topic` como `/draw_square/markers`, ou reinicie o MoveIt para carregar a configuração atualizada do RViz.
+- **Manter o robô e o traçado visíveis:** mantenha `PlanningScene` e `RectangleTrace` ativados. Defina o tópico de `RectangleTrace` como `/draw_square/markers`. Se uma janela mais antiga do RViz não tiver a exibição do traçado, escolha `Add` → `By display type` → `MarkerArray` e defina seu `Topic` como `/draw_square/markers`, ou reinicie o MoveIt para carregar a configuração atualizada do RViz.
 
-Se a execução informar `Invalid Trajectory: start point deviates from current robot state more than 0.05`, seguido de `failed or timeout reached`, o início da trajetória não corresponde ao estado atual das juntas. Nesse erro, `expected` é o início da trajetória e `current` é o estado informado pelas juntas, e não o objetivo final. Redefina o estado inicial, confirme que está editando o objetivo e planeje novamente. Aumentar os tempos limite de execução ou ampliar a tolerância do estado inicial não corrige essa divergência.
+Se a execução informar `Invalid Trajectory: start point deviates from current robot state more than 0.05`, seguido de `failed or timeout reached`, o início da trajetória não corresponde ao estado atual das juntas recebido por feedback. Nesse erro, `expected` é o início da trajetória e `current` é o feedback, e não o objetivo final. Redefina o início, confirme que está editando o objetivo e planeje novamente. Aumentar os tempos limite de execução ou flexibilizar a tolerância inicial não corrige essa divergência.
 
-Use `demo.launch.py` para simulação ou o driver de hardware junto com `hardware.launch.py` para o braço real. Não execute os dois ambientes MoveIt ao mesmo tempo. Para inspecionar os publicadores de estados das juntas, execute:
+Use `demo.launch.py` para simulação ou o driver de hardware junto com `hardware.launch.py` para o braço real. Não execute os dois ambientes MoveIt ao mesmo tempo. Para inspecionar os publicadores de estado das juntas, execute:
 
 ```bash
 ros2 topic info /joint_states --verbose
@@ -939,13 +696,7 @@ ros2 topic info /rebotarm/joint_states --verbose
 
 ### Executar a demonstração de desenho de quadrado
 
-Este exemplo usa **simulação com hardware simulado**: uma interface de hardware `ros2_control` simulada exibe o robô e seu movimento no RViz sem simular contato físico. A demonstração se conecta ao ambiente MoveIt em execução. `model:=rs` seleciona o modelo do robô; não seleciona simulação nem hardware real.
-
-<div className="rebot-step-flow" role="list">
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">1</span>
-<div className="rebot-step-content">
+Este exemplo usa **simulação fictícia**: uma interface de hardware `ros2_control` simulada exibe o robô e seu movimento no RViz sem simular contato físico. A demonstração se conecta ao ambiente MoveIt em execução. `model:=rs` seleciona o modelo do robô; não seleciona simulação nem hardware real.
 
 **1. Terminal A: inicie a simulação e mantenha-a em execução.** Se essa simulação já estiver em execução, não a inicie novamente:
 
@@ -956,16 +707,9 @@ source install/setup.bash
 ros2 launch rebotarm_moveit_config demo.launch.py model:=rs
 ```
 
-Para ROS2 Humble, substitua `jazzy` por `humble` nestes comandos e nos seguintes. A demonstração só controla o braço real quando você inicia o driver de hardware e `hardware.launch.py` conforme descrito acima. Não execute os dois ambientes ao mesmo tempo.
+Para ROS2 Humble, substitua `jazzy` por `humble` nestes comandos e nos seguintes. A demonstração só movimenta o braço real quando você inicia o driver de hardware e `hardware.launch.py` conforme descrito acima. Não execute os dois ambientes ao mesmo tempo.
 
-</div>
-</section>
-
-<section className="rebot-step-item" role="listitem">
-  <span className="rebot-step-number" aria-hidden="true">2</span>
-<div className="rebot-step-content">
-
-**2. Terminal B: execute a demonstração de retângulo.** Após alterar o código da demonstração, execute `colcon build --symlink-install --packages-select rebotarm_moveit_demos rebotarm_moveit_config` no espaço de trabalho e carregue o ambiente novamente. Não é necessário clicar em `Plan` ou `Execute` no RViz:
+**2. Terminal B: execute a demonstração do retângulo.** Após alterar o código da demonstração, execute `colcon build --symlink-install --packages-select rebotarm_moveit_demos rebotarm_moveit_config` no espaço de trabalho e carregue o ambiente novamente. Você não precisa clicar em `Plan` ou `Execute` no RViz:
 
 ```bash
 cd ~/rebotarm_ros2
@@ -974,12 +718,7 @@ source install/setup.bash
 ros2 launch rebotarm_moveit_demos draw_square.launch.py model:=rs
 ```
 
-</div>
-</section>
-
-</div>
-
-`draw_square` primeiro fecha a garra. Após confirmar o sucesso, ele redefine a posição do braço, passa pelos quatro cantos de um retângulo coplanar e retorna ao primeiro canto. Se a interface da garra estiver indisponível ou o fechamento falhar, a demonstração será interrompida.
+`draw_square` primeiro fecha a garra. Após confirmar o sucesso, ele redefine a posição do braço, passa pelos quatro cantos de um retângulo coplanar e retorna ao primeiro canto. Se a interface da garra estiver indisponível ou o fechamento falhar, a demonstração para.
 
 No RViz, **a linha ciano fina é o retângulo de referência; a linha amarela é o movimento real de `gripper_tcp` amostrado a partir do TF**. O registro começa após o primeiro canto ser alcançado, excluindo os movimentos de redefinição e aproximação. Executar a demonstração novamente apaga o traçado anterior. A demonstração usa planejamento no espaço das juntas entre os cantos, portanto não há garantia de que o movimento real siga as quatro arestas retas de referência.
 
@@ -999,15 +738,15 @@ Parâmetros comuns:
 | `rectangle_center` | Centro do retângulo em `base_link` |
 | `rectangle_width` / `rectangle_height` | Dimensões do retângulo em metros |
 | `tcp_rpy` | Orientação do TCP, com a garra voltada para baixo por padrão |
-| `tcp_yaw_offsets` | Valores alternativos de guinada para IK usados para evitar grandes rotações da junta 6 |
+| `tcp_yaw_offsets` | Valores alternativos de guinada para IK usados para evitar grandes rotações da joint6 |
 
-`draw_square` é útil para verificar se a IK do MoveIt, o planejamento de trajetória e a execução estão funcionando corretamente. Se o planejamento falhar, verifique primeiro se o estado inicial das juntas, o centro do retângulo, a orientação do TCP e os limites das juntas são adequados.
+`draw_square` é útil para verificar se a IK, o planejamento e a execução de trajetórias do MoveIt estão funcionando corretamente. Se o planejamento falhar, verifique primeiro se o estado inicial das juntas, o centro do retângulo, a orientação do TCP e os limites das juntas são adequados.
 
 ### Executar a demonstração de pegar e posicionar
 
-Mantenha a simulação com hardware simulado em execução no terminal A. Após a conclusão da demonstração de retângulo, execute o seguinte no terminal B. Mantenha `Query Goal State` e `Query Start State` desativados no RViz; não clique em `Plan` ou `Execute`.
+Mantenha a simulação fictícia em execução no terminal A. Após a conclusão da demonstração do retângulo, execute o seguinte no terminal B. Mantenha `Query Goal State` e `Query Start State` desativados no RViz; não clique em `Plan` nem em `Execute`.
 
-Se você iniciou o driver de hardware e `hardware.launch.py` em vez disso, o mesmo comando controla o braço real. A demonstração de pegar e posicionar não inicia nem alterna entre os ambientes de simulação e de hardware:
+Se você iniciou o driver de hardware e `hardware.launch.py` em vez disso, o mesmo comando movimenta o braço real. A demonstração de pegar e posicionar não inicia nem alterna entre os ambientes de simulação e de hardware:
 
 ```bash
 cd ~/rebotarm_ros2
@@ -1026,9 +765,9 @@ Parâmetros comuns:
 
 | Parâmetro | Descrição |
 |---|---|
-| `ready_point` | Posição de prontidão das juntas usada antes e depois de pegar e posicionar |
+| `ready_point` | Posição de prontidão das juntas usada antes e depois da coleta e colocação |
 | `pick_position` | Posição do centro da base do objeto em `base_link` |
-| `pick_tcp_rpy` / `place_tcp_rpy` | Orientação do TCP para pegar e posicionar |
+| `pick_tcp_rpy` / `place_tcp_rpy` | Orientação do TCP para coleta e colocação |
 | `object_dimensions` | Dimensões do objeto na cena de planejamento, em metros |
 | `max_gripper_width` | Abertura total máxima da garra, padrão `0.09m` |
 | `open_gripper_position` / `grasp_gripper_position` / `closed_gripper_position` | Posições simuladas da junta de um lado da garra |
@@ -1036,7 +775,7 @@ Parâmetros comuns:
 
 Na simulação com hardware simulado, `pick_place` adiciona um objeto virtual à cena de planejamento. A vinculação e a desvinculação na cena fazem o objeto acompanhar a garra; isso não simula contato físico nem força de preensão.
 
-`pick_place` abre a garra, move-se até a pose de coleta, fecha a garra, move-se até a pose de posicionamento e solta o objeto. As posições simuladas das juntas da garra e as posições do motor da garra no hardware real são parâmetros diferentes. Antes de executar no hardware real, confirme a direção e os limites de abertura e fechamento da garra.
+`pick_place` abre a garra, move-se até a pose de coleta, fecha a garra, move-se até a pose de colocação e solta o objeto. As posições simuladas das juntas da garra e as posições do motor da garra no hardware real são parâmetros diferentes. Antes de executar no hardware real, confirme o sentido e os limites de abertura e fechamento da garra.
 
 ### Arquivos de configuração do MoveIt
 
@@ -1045,15 +784,15 @@ Na simulação com hardware simulado, `pick_place` adiciona um objeto virtual à
 | `rebotarm_moveit_config/config/rebotarm_rs.urdf.xacro` | Modelo do robô B601-RS usado pelo MoveIt, incluindo a garra e `gripper_tcp` |
 | `rebotarm_moveit_config/config/rebotarm_rs.ros2_control.xacro` | Descrição do hardware simulado do ros2_control para simulação |
 | `rebotarm_moveit_config/config/rebotarm_rs.srdf` | Grupos do MoveIt, efetuador final, estados padrão e configuração semântica |
-| `rebotarm_moveit_config/config/kinematics.yaml` | Configuração do solucionador de IK |
+| `rebotarm_moveit_config/config/kinematics.yaml` | Configuração do solucionador de cinemática inversa |
 | `rebotarm_moveit_config/config/joint_limits.yaml` | Limites das juntas usados pelo planejamento do MoveIt |
 | `rebotarm_moveit_config/config/ompl_planning.yaml` | Parâmetros do planejador OMPL |
 | `rebotarm_moveit_config/config/moveit_controllers.yaml` | Configuração do controlador de execução de trajetórias do MoveIt para simulação |
 | `rebotarm_moveit_config/config/moveit_hardware_controllers.yaml` | Configuração do controlador de execução de trajetórias do MoveIt para hardware real |
 | `rebotarm_moveit_config/config/ros2_controllers.yaml` | Configuração do controlador ros2_control para simulação |
 | `rebotarm_moveit_config/config/initial_positions.yaml` | Posições iniciais das juntas para o hardware simulado |
-| `rebotarm_moveit_demos/config/draw_square_rs.yaml` | Parâmetros da demonstração de desenho de quadrado |
-| `rebotarm_moveit_demos/config/pick_place_rs.yaml` | Parâmetros da demonstração de pegar e posicionar |
+| `rebotarm_moveit_demos/config/draw_square_rs.yaml` | Parâmetros da demonstração de desenho de um quadrado |
+| `rebotarm_moveit_demos/config/pick_place_rs.yaml` | Parâmetros da demonstração de coleta e colocação |
 
 ## Perguntas frequentes
 
@@ -1073,7 +812,7 @@ sudo ip link set can0 type can bitrate 1000000
 sudo ip link set can0 up
 ```
 
-### 2. `can0` não pode ser encontrado
+### 2. `can0` não é encontrado
 
 Primeiro, confirme se o adaptador CAN está conectado e verifique o nome da interface:
 
@@ -1111,7 +850,7 @@ Se a demonstração exibir `MoveIt planning failed`, verifique o seguinte:
 
 - Confirme se `demo.launch.py` ou `hardware.launch.py` foi iniciado e se `move_group` está funcionando corretamente.
 - Confirme se o estado atual das juntas não está desatualizado e se `/joint_states` ou `/rebotarm/joint_states` está sendo publicado normalmente.
-- Confirme se o ponto de destino está dentro do espaço de trabalho alcançável e se a orientação de destino não faz com que o punho ou a garra colida com o corpo do braço.
+- Confirme se o ponto de destino está dentro do espaço de trabalho alcançável e se a orientação de destino não faz o punho ou a garra colidir com o corpo do braço.
 - Confirme se os limites das juntas e de velocidade em `joint_limits.yaml` correspondem ao braço robótico atual.
 - Primeiro, faça o planejamento manualmente no plugin MotionPlanning do RViz. Execute a demonstração somente após confirmar que o caminho está livre de colisões.
 
@@ -1123,9 +862,9 @@ Se o terminal mostrar algo como:
 [RTPS_TRANSPORT_SHM Error] Failed init_port fastrtps_port7002: open_and_lock_file failed
 ```
 
-Isso geralmente é causado por arquivos de bloqueio de memória compartilhada do FastDDS que permaneceram após o encerramento anormal de um processo ROS2 anterior. Se os serviços e as ações ainda responderem normalmente, esse aviso geralmente não afeta o controle.
+Isso geralmente é causado por arquivos de bloqueio de memória compartilhada do FastDDS deixados após o encerramento anormal de um processo ROS2 anterior. Se os serviços e as ações ainda responderem normalmente, esse aviso geralmente não afeta o controle.
 
-Para resolver isso, primeiro interrompa os processos ROS2 relacionados e execute:
+Para limpar esses arquivos, primeiro interrompa os processos ROS2 relacionados e execute:
 
 ```bash
 pkill -f ros2
@@ -1141,9 +880,9 @@ export FASTDDS_BUILTIN_TRANSPORTS=UDPv4
 
 ### 6. E se eu usar o Humble?
 
-Usuários do Humble podem seguir o mesmo fluxo de trabalho, substituir `jazzy` por `humble` nos comandos e instalar as dependências correspondentes de acordo com a documentação oficial do Humble. Após trocar de distribuição ROS2, execute `colcon build` novamente.
+Usuários do Humble podem seguir o mesmo fluxo de trabalho, substituir `jazzy` por `humble` nos comandos e instalar as dependências correspondentes de acordo com a documentação oficial do Humble. Após trocar de distribuição do ROS2, execute `colcon build` novamente.
 
-### 7. `pinocchio` não pode ser encontrado
+### 7. `pinocchio` não é encontrado
 
 Se um nó ou comando de verificação informar:
 
@@ -1151,20 +890,20 @@ Se um nó ou comando de verificação informar:
 ModuleNotFoundError: No module named 'pinocchio'
 ```
 
-Primeiro, verifique se o pacote Pinocchio para sua distribuição ROS2 está instalado:
+Primeiro, certifique-se de que o pacote Pinocchio para sua distribuição do ROS2 esteja instalado:
 
 ```bash
 sudo apt install -y ros-${ROS_DISTRO}-pinocchio
 ```
 
-Em seguida, verifique se o ambiente ROS2 foi carregado no terminal atual:
+Em seguida, certifique-se de que o ambiente ROS2 tenha sido carregado no terminal atual:
 
 ```bash
 source /opt/ros/${ROS_DISTRO}/setup.bash
 python3 -c "import pinocchio; print(pinocchio.__version__)"
 ```
 
-Se ainda não for possível encontrá-lo, verifique se o caminho de busca atual do Python contém o caminho dos pacotes Python do ROS2:
+Se ainda não for encontrado, verifique se o caminho de busca atual do Python contém o caminho dos pacotes Python do ROS2:
 
 ```bash
 python3 -c "import sys; print('\n'.join(sys.path))"
@@ -1174,7 +913,7 @@ Após carregar o ambiente do Jazzy, você deverá ver um caminho semelhante a `/
 
 ## Contato
 
-- Suporte técnico: [Abrir uma ocorrência](https://github.com/Seeed-Projects/reBotArmController_ROS2/issues)
+- Suporte técnico: [Abra uma issue](https://github.com/Seeed-Projects/reBotArmController_ROS2/issues)
 - Repositório do projeto: [Github](https://github.com/Seeed-Projects/reBotArmController_ROS2)
 - Fórum: [Fórum Seeed Studio](https://forum.seeedstudio.com/)
 
@@ -1185,5 +924,3 @@ Após carregar o ambiente do Jazzy, você deverá ver um caminho semelhante a `/
 - [Documentação do ROS2 Jazzy](https://docs.ros.org/en/jazzy/)
 - [reBotArm_control_py](https://github.com/Seeed-Projects/reBotArm_control_py)
 - [Documentação do MoveIt 2](https://moveit.picknik.ai/main/index.html)
-
-</div>

@@ -14,11 +14,11 @@ url: https://wiki.seeedstudio.com/es/J401_carrierboard_Hardware_Interfaces_Usage
 ---
 ## Introducción
 
-La **[placa portadora reComputer J401](https://www.seeedstudio.com/reComputer-J401-Carrier-Board-for-Jetson-Orin-NX-Orin-Nano-p-5636.html)** es compatible con **NVIDIA Jetson Orin Nano/NX([Orin Nano 4GB](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-4GB-Module-p-5553.html?___store=retailer)/[Orin Nano 8GB](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-8GB-Module-p-5551.html)**, **[Orin NX 8GB](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-8GB-p-5522.html)/[Orin NX 16GB](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-16GB-p-5523.html))** y ofrece un rendimiento excepcional, diseñada para afrontar con facilidad tareas exigentes de computación en el borde. Es la opción perfecta para desarrollar sistemas de automatización industrial, crear potentes aplicaciones de IA y mucho más.
+La **[placa portadora reComputer J401](https://www.seeedstudio.com/reComputer-J401-Carrier-Board-for-Jetson-Orin-NX-Orin-Nano-p-5636.html)** es compatible con **NVIDIA Jetson Orin Nano/NX([Orin Nano 4GB](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-4GB-Module-p-5553.html?___store=retailer)/[Orin Nano 8GB](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-8GB-Module-p-5551.html)**, **[Orin NX 8GB](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-8GB-p-5522.html)/[Orin NX 16GB](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-16GB-p-5523.html))** y ofrece un rendimiento excepcional, diseñada para abordar con facilidad tareas exigentes de computación en el borde. Es la opción perfecta para desarrollar sistemas de automatización industrial, crear potentes aplicaciones de IA y mucho más.
 
-Cuenta con 1 **puerto Gigabit Ethernet** para una conexión de red rápida. También incluye 4 **puertos USB 3.2 Type-A (10 Gbps)**, 1 **puerto USB 2.0 Type-C** y 1 **conector CAN** para ofrecer opciones de conectividad versátiles. Esta placa de expansión incorpora 1 ranura **M.2 Key M 2280** para una unidad SSD (incluye una SSD NVMe 2280 de 128 GB) y 1 ranura **M.2 Key E** para ampliar la conectividad inalámbrica LTE.
+Cuenta con 1 **puerto Gigabit Ethernet** para una conexión de red rápida. También incluye 4 **puertos USB 3.2 tipo A (10 Gbps)**, 1 **puerto USB 2.0 tipo C** y 1 **conector CAN** para ofrecer diversas opciones de conectividad. Esta placa de expansión incorpora 1 ranura **M.2 Key M 2280** para una unidad SSD (incluye una SSD NVMe 2280 de 128 GB) y 1 ranura **M.2 Key E** para ampliar la conectividad inalámbrica LTE.
 
-Además, la placa admite varios periféricos. Permite capturar y mostrar contenido de vídeo de alta calidad mediante 2 conectores **MIPI-CSI de 15 pines** y 1 conector **HDMI 2.1** para conectar cámaras y pantallas. También incluye un **conector para ventilador PWM de 5 V**, un **zócalo RTC** y un **conector RTC de 2 pines**.
+Además, la placa admite múltiples periféricos. Permite capturar y mostrar contenido de vídeo de alta calidad mediante 2 conectores **MIPI-CSI de 15 pines** y 1 conector **HDMI 2.1** para conectar cámaras y pantallas. También incluye un **conector para ventilador PWM de 5 V**, un **zócalo RTC** y un **conector RTC de 2 pines**.
 
 La placa admite un amplio rango de entrada de **9-19 V CC**, lo que facilita su integración en diversas tareas informáticas. Funciona en un rango de temperatura de -10 °C a 60 °C.
 
@@ -45,7 +45,7 @@ Si la conexión es correcta, al conectar el adaptador de corriente verás que se
 
 ## M.2 Key M
 
-M.2 Key M es una especificación para la disposición física y eléctrica de un conector M.2 que admite la transferencia de datos a alta velocidad mediante la interfaz PCIe (interconexión exprés de componentes periféricos). Los conectores M.2 Key M se utilizan habitualmente para conectar unidades de estado sólido (SSD) y otras tarjetas de expansión de alto rendimiento a una placa base u otro dispositivo anfitrión. La denominación "Key M" hace referencia a la configuración específica de pines y a la muesca del conector M.2, que determinan el tipo de dispositivos que se pueden conectar a él.
+M.2 Key M es una especificación para la disposición física y eléctrica de un conector M.2 que admite la transferencia de datos a alta velocidad mediante la interfaz PCIe (interconexión exprés de componentes periféricos). Los conectores M.2 Key M se utilizan habitualmente para conectar unidades de estado sólido (SSD) y otras tarjetas de expansión de alto rendimiento a una placa base u otro dispositivo anfitrión. La denominación "Key M" hace referencia a la configuración específica de pines y la muesca del conector M.2, que determinan el tipo de dispositivos que se pueden conectar a él.
 
 ### Las SSD compatibles son las siguientes
 
@@ -80,7 +80,7 @@ sudo dd if=/home/nvidia/test of=/dev/null bs=1M count=512
 
 ## M.2 Key E
 
-M.2 Key E es una especificación para la disposición física y eléctrica de un conector M.2 que admite módulos de comunicación inalámbrica, como tarjetas Wi-Fi y Bluetooth. La denominación "Key E" hace referencia a la configuración específica de pines y a la muesca del conector M.2, optimizadas para dispositivos de red inalámbrica. Los conectores M.2 Key E se encuentran habitualmente en placas base y otros dispositivos que requieren opciones de conectividad inalámbrica. Aquí recomendamos el módulo [Intel Wi-Fi/Bluetooth](https://www.seeedstudio.com/RTL8822CE-Wireless-NIC-Kits-for-Nvidia-Jetson-Orin.html?qid=eyJjX3NlYXJjaF9xdWVyeSI6Ijg4MjIiLCJjX3NlYXJjaF9yZXN1bHRfcG9zIjozLCJjX3RvdGFsX3Jlc3VsdHMiOjQsImNfc2VhcmNoX3Jlc3VsdF90eXBlIjoiUHJvZHVjdCIsImNfc2VhcmNoX2ZpbHRlcnMiOiJzdG9yZUNvZGU6W3JldGFpbGVyXSJ9).
+M.2 Key E es una especificación para la disposición física y eléctrica de un conector M.2 que admite módulos de comunicación inalámbrica, como tarjetas Wi-Fi y Bluetooth. La denominación "Key E" hace referencia a la configuración específica de pines y la muesca del conector M.2, optimizadas para dispositivos de red inalámbrica. Los conectores M.2 Key E se encuentran habitualmente en placas base y otros dispositivos que requieren opciones de conectividad inalámbrica. Aquí recomendamos el módulo [Intel Wi-Fi/Bluetooth](https://www.seeedstudio.com/RTL8822CE-Wireless-NIC-Kits-for-Nvidia-Jetson-Orin.html?qid=eyJjX3NlYXJjaF9xdWVyeSI6Ijg4MjIiLCJjX3NlYXJjaF9yZXN1bHRfcG9zIjozLCJjX3RvdGFsX3Jlc3VsdHMiOjQsImNfc2VhcmNoX3Jlc3VsdF90eXBlIjoiUHJvZHVjdCIsImNfc2VhcmNoX2ZpbHRlcnMiOiJzdG9yZUNvZGU6W3JldGFpbGVyXSJ9).
 
 ### Descripción general de la conexión
 
@@ -88,7 +88,7 @@ M.2 Key E es una especificación para la disposición física y eléctrica de un
 
 ### Uso
 
-Después de instalar el módulo Wi-Fi/Bluetooth, puedes ver el icono de Wi-Fi/Bluetooth en la esquina superior derecha.
+Después de instalar el módulo Wi-Fi/Bluetooth, podrás ver el icono de Wi-Fi/Bluetooth en la esquina superior derecha.
 
 <div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif"/></div>
 
@@ -147,7 +147,7 @@ Aquí los 2 conectores de cámara CSI están marcados como **CAM0 y CAM1**. Pued
 
 ### Uso
 
-La imagen predeterminada `recomputer-orin.conf` ya selecciona la superposición dual IMX219. Para seleccionar otra configuración de cámara compatible, abre Jetson-IO y guarda la selección antes de reiniciar. Consulta [Configuración CSI para desarrolladores](#configuración-CSI-para-desarrolladores) para obtener detalles sobre el destino y la superposición.
+Abre la terminal (Ctrl+Alt+T) e introduce el siguiente comando:
 
 ```sh
 sudo /opt/nvidia/jetson-io/jetson-io.py
@@ -161,194 +161,53 @@ import TabItem from '@theme/TabItem';
 <Tabs>
 <TabItem value="Method 1" label="Método 1">
 
-Para CAM0 (normalmente, ID de sensor Argus 0 cuando se detectan ambas cámaras)
+Para el puerto CAM0
 
 ```sh
-nvgstcapture-1.0 --sensor-id=0
+nvgstcapture-1.0 sensor-id=0 
 ```
 
-Para CAM1 (normalmente, ID de sensor Argus 1 cuando se detectan ambas cámaras)
+Para el puerto CAM1
 
 ```sh
-nvgstcapture-1.0 --sensor-id=1
+nvgstcapture-1.0 sensor-id=1  
 ```
 
 :::note
-Si deseas cambiar otros ajustes de la cámara, puedes escribir **"nvgstcapture-1.0 --help"** para acceder a todas las opciones de configuración disponibles.
+Si deseas cambiar más ajustes de la cámara, puedes escribir **"nvgstcapture-1.0 --help"** para acceder a todas las opciones configurables disponibles.
 :::
 </TabItem>
 
 <TabItem value="Method 2" label="Método 2">
 
-Para CAM0 (normalmente, ID de sensor Argus 0 cuando se detectan ambas cámaras)
+Para el puerto CAM0
 
 ```sh
-gst-launch-1.0 nvarguscamerasrc sensor-id=0 ! 'video/x-raw(memory:NVMM),width=1920, height=1080, framerate=20/1, format=NV12' ! nvvidconv ! xvimagesink
+gst-launch-1.0 nvarguscamerasrc sensor-id=0 sensor-mode=0 ! 'video/x-raw(memory:NVMM),width=1920, height=1080, framerate=20/1, format=NV12' ! nvvidconv ! xvimagesink
 ```
 
-Para CAM1 (normalmente, ID de sensor Argus 1 cuando se detectan ambas cámaras)
+Para el puerto CAM1
 
 ```sh
-gst-launch-1.0 nvarguscamerasrc sensor-id=1 ! 'video/x-raw(memory:NVMM),width=1920, height=1080, framerate=20/1, format=NV12' ! nvvidconv ! xvimagesink
+gst-launch-1.0 nvarguscamerasrc sensor-id=1 sensor-mode=0 ! 'video/x-raw(memory:NVMM),width=1920, height=1080, framerate=20/1, format=NV12' ! nvvidconv ! xvimagesink
 ```
 
 :::note
-Si deseas cambiar otros ajustes de la cámara, puedes actualizar argumentos como **anchura, altura, frecuencia de fotogramas, formato**, etc.
+Si deseas cambiar más ajustes de la cámara, puedes actualizar los argumentos como **ancho, alto, frecuencia de fotogramas, formato**, etc.
 :::
 </TabItem>
 </Tabs>
 
-### Configuración de CSI para desarrolladores
-
-Esta sección describe el BSP **Seeed JetPack 6.2 / L4T 36.4.3** y su destino `recomputer-orin.conf`. Utiliza el código fuente y los DTB de la misma versión del BSP que tu sistema instalado. La placa portadora Super de cuatro cámaras utiliza un destino diferente; consulta [Configuración de CSI de Super](/es/recomputer_jetson_super_hardware_interfaces_usage#configuración-de-CSI-para-desarrolladores).
-
-#### Configuración de la placa y archivos fuente
-
-Las siguientes rutas son relativas a `Linux_for_Tegra/` en el BSP de Seeed extraído:
-
-| Elemento | Archivo o ajuste |
-| --- | --- |
-| Destino de flasheo | `recomputer-orin.conf` (nombre del destino: `recomputer-orin`) |
-| Ejemplo de DTB base, Orin NX 16GB | `kernel/dtb/tegra234-j401-p3768-0000+p3767-0000-recomputer.dtb` |
-| Superposición de cámara predeterminada | `tegra234-p3767-camera-p3768-imx219-dual-seeed.dtbo` en `OVERLAY_DTB_FILE` |
-| DTS de la placa | `source/hardware/nvidia/t23x/nv-public/nv-platform/tegra234-j401-p3768-0000+p3767-recomputer-common.dts` |
-| Fuente de la superposición de cámara | `source/hardware/nvidia/t23x/nv-public/overlay/tegra234-p3767-camera-p3768-imx219-dual-seeed.dts` |
-| Modos de sensor y grafo incluidos | `tegra234-camera-rbpcv2-imx219.dtsi` en el mismo directorio de superposiciones |
-
-El archivo `.conf` carga `p3768-0000-p3767-0000-a0.conf`, selecciona `DTB_FILE` para el SKU del módulo detectado y asigna ese DTB a `TBCDTB_FILE`. No utilices el DTB `0000` del ejemplo para todos los módulos. Conserva las superposiciones de HDMI y de otros componentes del sistema al sustituir la entrada de cámara en `OVERLAY_DTB_FILE`.
-
-#### Asignación de conectores, I²C y GPIO
-
-Cada conector de 15 pines transporta **dos carriles de datos CSI**. La superposición dual IMX219 produce esta asignación después de aplicar sus inclusiones y sobrescrituras:
-
-| Conector | Nodo del sensor bajo `/bus@0/` | Interfaz CSI / `port-index` | `lane_polarity` | PWDN en `reset-gpios` | Módulo de cámara |
-| --- | --- | --- | --- | --- | --- |
-| CAM0 | `cam_i2cmux/i2c@0/rbpcv2_imx219_a@10` | `serial_a` / `0` | `"6"` | `&gpio TEGRA234_MAIN_GPIO(H, 6)` | `module0` |
-| CAM1 | `cam_i2cmux/i2c@1/rbpcv2_imx219_c@10` | `serial_c` / `2` | No especificado | `&gpio TEGRA234_MAIN_GPIO(AC, 0)` | `module1` |
-
-Ambos sensores utilizan la dirección I²C `0x10`. `cam_i2cmux` es un `i2c-mux-gpio` cuyo elemento principal es `&cam_i2c` (`/bus@0/i2c@3180000`); su línea de selección es `&gpio_aon TEGRA234_AON_GPIO(CC, 3) GPIO_ACTIVE_HIGH`. El multiplexor aísla los dos sensores que tienen la misma dirección. Sus índices secundarios `i2c@0` e `i2c@1` **no son números de adaptador I²C de Linux**; utiliza las comprobaciones en tiempo de ejecución que se indican a continuación para encontrar esos números.
-
-El `sensor-id` de Argus sigue la enumeración de cámaras: cuando se detectan ambos sensores, el orden de los módulos de referencia es CAM0 y luego CAM1. La ausencia de sensores puede cambiar los índices disponibles. Los números de adaptador I²C de Linux y los números `/dev/videoN` son independientes; ninguno determina el ID de Argus.
-
-Los especificadores de reinicio utilizan `GPIO_ACTIVE_HIGH` en este BSP. `H,6` y `AC,0` codifican los desplazamientos GPIO 62 y 160 del árbol de dispositivos. Estos valores son especificadores del árbol de dispositivos relativos al controlador, **no desplazamientos que deban copiarse en `gpioset`**. Inspecciona `gpioinfo` y deja que el controlador del sensor gestione sus líneas de alimentación y reinicio.
-
-:::note
-El DTSI de NVIDIA IMX219 incluido describe inicialmente el primer sensor en `serial_b`. La superposición dual de Seeed cambia **todos sus modos** a `serial_a` y cambia el `port-index` del sensor, la entrada NVCSI y el punto final VI a `0`. Leer únicamente el DTSI incluido proporciona una asignación incorrecta de CAM0. Mantén `lane_polarity = "6"` en A; no lo copies a C, donde la propiedad está ausente en esta referencia.
-:::
-
-#### Adaptación de un sensor o cambio de la disposición de cámaras
-
-Comienza con la superposición completa de Seeed, incluidos sus modos de sensor y su grafo multimedia. El BSP también proporciona `tegra234-p3767-camera-p3768-imx477-dual-seeed.dts` para la disposición dual IMX477. Un sensor nuevo también necesita un controlador de kernel compatible y una temporización correcta; cambiar únicamente `compatible` no es suficiente.
-
-Mantén la coherencia de estos ajustes:
-
-- **Nodo del sensor:** la rama del multiplexor, `reg` de I²C, `compatible` del controlador, los relojes, las alimentaciones y `reset-gpios` deben coincidir con el hardware y el controlador.
-- **Cada `modeN`:** `num_lanes = "2"`, el `tegra_sinterface` del conector, la polaridad de los carriles, el formato de píxeles, la resolución, `pix_clk_hz`, la longitud de línea y los límites de fotogramas y exposición deben coincidir con el modo del sensor. Conserva las tablas de modos suministradas cuando utilices un sensor compatible existente.
-- **Grafo multimedia:** conecta la salida del sensor ↔ la entrada NVCSI y, después, la salida NVCSI ↔ la entrada VI con referencias `remote-endpoint` recíprocas. Utiliza el `port-index` de la tabla y `bus-width = <2>` en los puntos finales del sensor, la entrada NVCSI y VI. Los números de canal son índices del grafo: CAM1 es el canal 1, pero utiliza el puerto CSI 2.
-- **Enumeración:** la disposición dual tiene `num-channels = <2>` para VI y NVCSI y `tegra-camera-platform/num_csi_lanes = <4>`. Mantén `modules/moduleN/drivernode0/sysfs-device-tree` apuntando al nodo real del sensor; actualiza también `devname` si tu superposición lo proporciona. Deshabilita de forma coherente los nodos de sensores no utilizados y sus entradas de grafo y módulo al crear una disposición reducida.
-
-#### Compilar y habilitar una superposición de cámara
-
-En el equipo anfitrión Ubuntu, instala `device-tree-compiler` y `cpp` si es necesario. Desde la **raíz del BSP `Linux_for_Tegra` correspondiente**, lo siguiente compila la superposición IMX219 suministrada sin recompilar el kernel:
-
-```bash
-L4T_DIR="$PWD"
-NV_SRC="$L4T_DIR/source/hardware/nvidia/t23x/nv-public"
-CAMERA=tegra234-p3767-camera-p3768-imx219-dual-seeed
-BUILD_DIR="$L4T_DIR/camera-overlay-build"
-mkdir -p "$BUILD_DIR"
-
-cpp -nostdinc -undef -D__DTS__ -x assembler-with-cpp \
-  -I"$NV_SRC/include/platforms" \
-  -I"$NV_SRC/include/kernel" \
-  -I"$NV_SRC/include/nvidia-oot" \
-  -I"$L4T_DIR/source/kernel/kernel-jammy-src/include" \
-  "$NV_SRC/overlay/$CAMERA.dts" > "$BUILD_DIR/$CAMERA.pre.dts"
-dtc -@ -I dts -O dtb -o "$BUILD_DIR/$CAMERA.dtbo" \
-  "$BUILD_DIR/$CAMERA.pre.dts"
-
-# Example for Orin NX 16GB; select the DTB for your module's SKU.
-BASE_DTB="$L4T_DIR/kernel/dtb/tegra234-j401-p3768-0000+p3767-0000-recomputer.dtb"
-fdtoverlay -i "$BASE_DTB" -o "$BUILD_DIR/camera-check.dtb" \
-  "$BUILD_DIR/$CAMERA.dtbo"
-```
-
-Inspecciona `camera-check.dtb` con `dtc -I dtb -O dts` o `fdtget` para verificar el grafo resultante. Una combinación correcta comprueba la estructura del árbol de dispositivos y la resolución de símbolos; no valida el cableado eléctrico, la temporización del sensor ni la transmisión. El archivo combinado es una comprobación en el equipo anfitrión, no un sustituto de toda la configuración del BSP durante el arranque.
-
-Elige el método de despliegue que se adapte a tu flujo de trabajo:
-
-- **Flasheo del BSP:** coloca el DTBO compilado en `Linux_for_Tegra/kernel/dtb/`, sustituye el nombre del archivo de cámara en `OVERLAY_DTB_FILE` del archivo `.conf` de la placa portadora y utiliza el procedimiento de flasheo habitual para ese destino. Editar únicamente el archivo `.conf` del equipo anfitrión no modifica un dispositivo ya flasheado.
-- **Un sistema instalado:** copia el DTBO en `/boot/` en el Jetson, haz una copia de seguridad de `/boot/extlinux/extlinux.conf` y selecciona la cámara mediante Jetson-IO:
-
-```bash
-sudo cp /boot/extlinux/extlinux.conf /boot/extlinux/extlinux.conf.before-csi
-sudo /opt/nvidia/jetson-io/config-by-hardware.py -l
-sudo /opt/nvidia/jetson-io/jetson-io.py
-```
-
-Selecciona **Camera IMX219 Dual Seeed** bajo el conector CSI, guarda la configuración y reinicia. Selecciona la entrada IMX477 correspondiente cuando utilices esa disposición. Para una superposición personalizada, asigna a `overlay-name` un valor único y conserva los metadatos `compatible` y `jetson-header-name` adecuados para que Jetson-IO pueda detectarla. La cadena `Jetson 24pin CSI Connector` del archivo fuente es un metadato de Jetson-IO; los conectores físicos de cámara de la placa portadora son de 15 pines.
-
-**Comprueba la entrada de arranque activa.** En el BSP de referencia, Jetson-IO escribe tanto `FDT` (el DTB de la placa correspondiente) como `OVERLAYS` (las rutas de los DTBO seleccionados) en el mismo `LABEL` de `/boot/extlinux/extlinux.conf`. Al configurar esto manualmente, utiliza un `FDT` correspondiente explícito en esa etiqueta; es posible que una línea `OVERLAYS` por sí sola no se aplique. Conserva `LINUX`, `INITRD`, `APPEND` y las superposiciones existentes necesarias que no sean de cámara, y mantén una etiqueta de arranque que sepas que funciona para la recuperación. Copiar un DTBO en `/boot/` no lo habilita por sí solo. Después de reiniciar, verifica el árbol activo como se indica a continuación en lugar de confiar en el nombre del archivo.
-
-#### Verificar la configuración en ejecución
-
-Ejecuta estos comandos **en el Jetson**. Instala `device-tree-compiler`, `i2c-tools` y `v4l-utils` si faltan:
-
-```bash
-head -n 1 /etc/nv_tegra_release
-tr '\0' '\n' < /proc/device-tree/compatible
-sudo dtc -I fs -O dts -o /tmp/running-camera.dts /proc/device-tree
-grep -nE 'rbpcv2_imx219|tegra_sinterface|lane_polarity|num-channels|num_csi_lanes' \
-  /tmp/running-camera.dts
-
-# List adapters without scanning sensor addresses.
-i2cdetect -l
-for sensor in /sys/bus/i2c/devices/*-0010; do
-  [ -e "$sensor" ] || continue
-  echo "$sensor"
-  readlink -f "$sensor/of_node"
-  readlink -f "$sensor/driver"
-done
-
-v4l2-ctl --list-devices
-for media in /dev/media*; do
-  [ -e "$media" ] || continue
-  media-ctl -d "$media" -p
-done
-# Replace video0 with the device identified above.
-v4l2-ctl -d /dev/video0 --list-formats-ext
-sudo dmesg | grep -Ei 'imx219|imx477|nvcsi|tegra-capture|i2c|pca95'
-```
-
-Usa el enlace `of_node` de sysfs para identificar la rama del multiplexor y el conector correspondientes a un dispositivo I²C. Relaciona las entidades multimedia y `/dev/videoN` mediante `media-ctl` en lugar de asumir el orden de detección. Para IMX477, inspecciona `*-001a` en lugar de las rutas `*-0010` de IMX219.
-
-Con el complemento NVIDIA Argus para GStreamer instalado, esta prueba sin interfaz gráfica transmite 120 búferes desde una cámara enumerada y muestra los modos de sensor disponibles:
-
-```bash
-gst-launch-1.0 -v nvarguscamerasrc sensor-id=0 num-buffers=120 ! \
-  'video/x-raw(memory:NVMM),format=NV12' ! fakesink sync=false
-```
-
-Repite la prueba con los demás identificadores de Argus disponibles y confirma qué cámara física proporciona cada flujo. Selecciona la resolución y la frecuencia de fotogramas entre los modos indicados al añadir restricciones de formato o un ajuste `sensor-mode`.
-
-| Síntoma | Qué comprobar |
-| --- | --- |
-| El sensor no aparece en I²C o falla la detección | La orientación del cable con la alimentación desconectada, las líneas de alimentación, PWDN/reset, el multiplexor principal y su selección, y el controlador correcto del sensor. Un sensor mantenido en modo de apagado puede no responder a un escaneo I²C; su ausencia en `i2cdetect` por sí sola no demuestra un fallo de cableado. |
-| Se detecta el sensor, pero no hay dispositivo de vídeo | Los nodos del sensor, NVCSI y VI habilitados, los enlaces recíprocos entre extremos y la coincidencia de los índices de puerto y el número de carriles. |
-| El dispositivo de vídeo existe, pero Argus no puede abrirlo | Las rutas de los módulos de `tegra-camera-platform`, `devname` cuando esté presente, la enumeración de cámaras y `journalctl -u nvargus-daemon -b`. |
-| La captura agota el tiempo de espera o produce fotogramas corruptos | La interfaz de cada modo, la polaridad y el número de carriles, los relojes y la temporización del sensor, y la integridad del cable. |
-| La configuración anterior de cámaras permanece después de reiniciar | El `LABEL` de extlinux seleccionado, sus `FDT`/`OVERLAYS` y el árbol de dispositivos activo. Elimina las configuraciones de cámaras que entren en conflicto de la configuración de arranque. |
-
 ## RTC
 
-RTC significa reloj de tiempo real. Es un reloj que mantiene la fecha y la hora actuales independientemente del reloj principal del sistema. Los RTC se utilizan habitualmente en ordenadores, sistemas embebidos y otros dispositivos electrónicos para mantener la hora precisa incluso cuando el dispositivo está apagado. A menudo se alimentan con una pequeña batería para garantizar su funcionamiento continuo y conservar la fecha y la hora durante los ciclos de encendido y apagado.
+RTC significa reloj en tiempo real. Es un reloj que registra la hora y la fecha actuales independientemente del reloj principal del sistema. Los RTC se utilizan habitualmente en ordenadores, sistemas embebidos y otros dispositivos electrónicos para mantener la hora precisa incluso cuando el dispositivo está apagado. A menudo se alimentan con una pequeña batería para garantizar su funcionamiento continuo y conservar la información de fecha y hora durante los ciclos de encendido y apagado.
 
 ### Descripción general de la conexión
 
 <Tabs>
 <TabItem value="Method 1" label="Método 1">
 
-Conecta una **pila de botón CR1220 de 3 V** al zócalo RTC de la placa como se muestra a continuación. Asegúrate de que el extremo **positivo (+)** de la pila esté orientado hacia arriba.
+Conecta una **pila de botón CR1220 de 3 V** al conector RTC de la placa como se muestra a continuación. Asegúrate de que el extremo **positivo (+)** de la pila esté orientado hacia arriba.
 
 <div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell-back.gif"/></div>
 
@@ -356,7 +215,7 @@ Conecta una **pila de botón CR1220 de 3 V** al zócalo RTC de la placa como se 
 
 <TabItem value="Method 2" label="Método 2">
 
-Conecta una **pila de botón CR2302 de 3 V con conector JST** al zócalo JST de 2 pines y 1,25 mm de la placa como se muestra a continuación:
+Conecta una **pila de botón CR2302 de 3 V con conector JST** al conector JST de 2 pines y 1,25 mm de la placa como se muestra a continuación:
 
 <div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell.gif"/></div>
 
@@ -374,7 +233,7 @@ Conecta una **pila de botón CR2302 de 3 V con conector JST** al zócalo JST de 
 <div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png"/></div>
 
 :::note
-Si no te has conectado a Internet mediante Ethernet, puedes ajustar la fecha y la hora manualmente aquí.
+Si no te has conectado a Internet mediante Ethernet, puedes configurar la fecha y la hora manualmente aquí.
 :::
 
 - **Paso 4:** Abre una ventana de terminal y ejecuta el siguiente comando para comprobar la hora del reloj de hardware.
@@ -387,13 +246,13 @@ Verás una salida similar a la siguiente, que no muestra la fecha y la hora corr
 
 <div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-RTC.png"/></div>
 
-- **Paso 5:** Ajusta el reloj de hardware a la hora actual del reloj del sistema introduciendo el siguiente comando.
+- **Paso 5:** Cambia la hora del reloj de hardware a la hora actual del reloj del sistema introduciendo el siguiente comando.
 
 ```sh
 sudo hwclock --systohc
 ```
 
-- **Paso 6:** Desconecta todos los cables Ethernet para asegurarte de que no se obtenga la hora de Internet y reinicia la placa.
+- **Paso 6:** Desconecta todos los cables Ethernet para asegurarte de que no obtenga la hora de Internet y reinicia la placa.
 
 ```sh
 sudo reboot
@@ -407,7 +266,7 @@ sudo reboot
 sudo vi /usr/bin/hwtosys.sh 
 ```
 
-- **Paso 9:** Entra en el **modo de inserción** pulsando **i**, y copia y pega el siguiente contenido en el archivo.
+- **Paso 9:** Entra en el **modo de inserción** pulsando **i**, copia y pega el siguiente contenido en el archivo.
 
 ```sh
 #!/bin/bash
@@ -453,7 +312,7 @@ sudo systemctl enable hwtosys.service
 sudo systemctl start hwtosys.service
 ```
 
-- **Paso 15:** Verifica que el script esté activo y funcionando como servicio de systemd.
+- **Paso 15:** Verifica que el script esté activo y en ejecución como servicio de systemd.
 
 ```sh
 sudo systemctl status hwtosys.service
@@ -465,10 +324,10 @@ sudo systemctl status hwtosys.service
 
 nvfancontrol es un demonio de control de velocidad del ventilador que se ejecuta en el espacio de usuario. Gestiona la velocidad del ventilador según la tabla de correspondencia entre temperatura y velocidad del ventilador del archivo de configuración de nvfancontrol.
 
-El servicio nvfancontrol incluye algunos elementos básicos, como Tmargin, PWM de arranque, perfil del ventilador, control del ventilador y regulador del ventilador. Todos ellos se pueden programar mediante el archivo de configuración según las preferencias del usuario. Este capítulo explica cada uno de ellos en las siguientes secciones.
+El servicio nvfancontrol incluye algunos elementos básicos, como Tmargin, PWM de arranque, perfil del ventilador, control del ventilador y regulador del ventilador. Todos ellos se pueden configurar mediante el archivo de configuración según las preferencias del usuario. Este capítulo explica cada uno de ellos en las siguientes secciones.
 
 :::note
-Si quieres modificar nvfancontrol.conf, asegúrate de haber leído [esta documentación](https://docs.nvidia.com/jetson/archives/r35.4.1/DeveloperGuide/text/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html?highlight=fan#fan-profile-control)
+Si deseas modificar nvfancontrol.conf, asegúrate de haber leído [esta documentación](https://docs.nvidia.com/jetson/archives/r35.4.1/DeveloperGuide/text/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html?highlight=fan#fan-profile-control)
 :::
 
 ### Uso
@@ -476,7 +335,7 @@ Si quieres modificar nvfancontrol.conf, asegúrate de haber leído [esta documen
 <Tabs>
 <TabItem value="Method 1" label="Método 1">
 
-- **Paso 1:** Detén el servicio nvfancontrol de systemd.
+- **Paso 1:** Detén el servicio systemd de nvfancontrol.
 
 ```
 sudo systemctl stop nvfancontrol
@@ -489,7 +348,7 @@ vi /etc/nvfancontrol.conf
 ```
 
 :::note
-Después de modificar nvfancontrol.conf, escribe `Ese` y `:q` para salir.
+Después de modificar nvfancontrol.conf, escribe `Ese` y `:q` para salir
 :::
 
 - **Paso 3:** Elimina el archivo de estado.
@@ -498,7 +357,7 @@ Después de modificar nvfancontrol.conf, escribe `Ese` y `:q` para salir.
 sudo rm /var/lib/nvfancontrol/status
 ```
 
-- **Paso 4:** Reinicia el servicio nvfancontrol de systemd.
+- **Paso 4:** Reinicia el servicio systemd de nvfancontrol.
 
 ```
 sudo systemctl restart nvfancontrol
@@ -508,13 +367,13 @@ sudo systemctl restart nvfancontrol
 
 <TabItem value="Method 2" label="Método 2">
 
-- **Paso 1:**  Entra en modo root.
+- **Paso 1:**  Entra en modo de superusuario.
 
 ```
 sudo -i
 ```
 
-- **Paso 2:**  Detén el servicio nvfancontrol de systemd.
+- **Paso 2:**  Detén el servicio systemd de nvfancontrol.
 
 ```
 sudo systemctl stop nvfancontrol
@@ -698,7 +557,7 @@ cat /sys/class/hwmon/hwmon0/rpm
       <td>110</td>
       <td>SPI3_CS0</td>
       <td>GPIO</td>
-      <td>Selección de chip #0 de SPI #0</td>
+      <td>Selección de chip n.º 0 de SPI n.º 0</td>
     </tr>
     <tr>
       <td>19</td>
@@ -706,7 +565,7 @@ cat /sys/class/hwmon/hwmon0/rpm
       <td>89</td>
       <td>SPI1_MOSI</td>
       <td>GPIO</td>
-      <td>Salida del maestro/entrada del esclavo de SPI #0</td>
+      <td>Salida del maestro/entrada del esclavo SPI n.º 0</td>
     </tr>
     <tr>
       <td>20</td>
@@ -722,7 +581,7 @@ cat /sys/class/hwmon/hwmon0/rpm
       <td>93</td>
       <td>SPI1_MISO</td>
       <td>GPIO</td>
-      <td>Entrada del maestro/salida del esclavo de SPI #0</td>
+      <td>Entrada del maestro/salida del esclavo SPI n.º 0</td>
     </tr>
     <tr>
       <td>22</td>
@@ -730,7 +589,7 @@ cat /sys/class/hwmon/hwmon0/rpm
       <td>108</td>
       <td>SPI3_MISO</td>
       <td>GPIO</td>
-      <td>Entrada del maestro/salida del esclavo de SPI #1</td>
+      <td>Entrada del maestro/salida del esclavo SPI n.º 1</td>
     </tr>
     <tr>
       <td>23</td>
@@ -738,7 +597,7 @@ cat /sys/class/hwmon/hwmon0/rpm
       <td>91</td>
       <td>SPI1_SCK</td>
       <td>GPIO</td>
-      <td>Reloj de desplazamiento de SPI #0</td>
+      <td>Reloj de desplazamiento SPI n.º 0</td>
     </tr>
     <tr>
       <td>24</td>
@@ -842,7 +701,7 @@ cat /sys/class/hwmon/hwmon0/rpm
       <td>209</td>
       <td>UART1_CTS</td>
       <td>GPIO</td>
-      <td>Autorización de envío de UART #1</td>
+      <td>Listo para enviar de UART #1</td>
     </tr>
     <tr>
       <td>37</td>
@@ -989,7 +848,7 @@ El resultado es el siguiente:
 
 ### I2C
 
-I2C significa circuito interintegrado. Es un protocolo de comunicación serie ampliamente utilizado que permite la comunicación entre varios circuitos integrados de un sistema. I2C utiliza dos líneas bidireccionales: una para datos (SDA) y otra para reloj (SCL). Los dispositivos conectados a un bus I2C pueden actuar como maestro o esclavo, lo que permite que varios dispositivos se comuniquen entre sí. I2C es popular por su sencillez, flexibilidad y capacidad para conectar diversos dispositivos, como sensores, chips de memoria y otros periféricos en sistemas embebidos y dispositivos electrónicos.
+I2C significa circuito interintegrado. Es un protocolo de comunicación serie ampliamente utilizado que permite la comunicación entre varios circuitos integrados de un sistema. I2C utiliza dos líneas bidireccionales: una para datos (SDA) y otra para reloj (SCL). Los dispositivos conectados a un bus I2C pueden actuar como maestro o esclavo, lo que permite que varios dispositivos se comuniquen entre sí. I2C es popular por su sencillez, flexibilidad y capacidad para conectar diversos dispositivos, como sensores, chips de memoria y otros periféricos, en sistemas embebidos y dispositivos electrónicos.
 
 #### Descripción general de la conexión
 
@@ -1095,7 +954,7 @@ i2cdetect -y -r 7
 Tu canal puede ser diferente del mío en el comando: ```i2cdetect -y -r x```.
 :::
 
-Verás el siguiente resultado: antes de conectar el dispositivo I2C, no se detectó ningún dispositivo I2C en el canal 7, pero después se detectó un dispositivo I2C con la dirección 0x19:
+Verás el siguiente resultado: antes de la conexión I2C, no se detectó ningún dispositivo I2C en el canal 7, pero después se detectó un dispositivo I2C con la dirección 0x19.:
 
 <div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-test.png"/></div>
 
@@ -1157,7 +1016,7 @@ cansend can0 123#1122334455667788
 
 ## Soporte técnico y debate sobre productos
 
-¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diferentes tipos de soporte y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diferentes tipos de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

@@ -29,7 +29,7 @@ import TabItem from '@theme/TabItem';
 
 <div className="sensecraft-banner">
   <div className="sensecraft-banner__copy">
-    <span className="sensecraft-banner__badge">⚡ Sin código · Sin configurar el entorno</span>
+    <span className="sensecraft-banner__badge">⚡ Sin código · Sin configuración del entorno</span>
     <p className="sensecraft-banner__title">Omite la configuración: ejecuta reBot Arm y LeRobot desde una sola aplicación</p>
     <p className="sensecraft-banner__lead">SenseCraft Robotics es la plataforma sin código de Seeed para SO-ARM101, reBot Arm 102 + B601-RS y B601-DM. Conecta los brazos, calibra, recopila demostraciones, entrena y ejecuta inferencias desde una interfaz guiada, sin entorno Python ni terminal.</p>
     <ul className="sensecraft-banner__points">
@@ -41,7 +41,7 @@ import TabItem from '@theme/TabItem';
   </div>
   <div className="sensecraft-banner__actions">
     <a className="sensecraft-banner__cta" href="https://sensecraft.seeed.cc/en/download?utm_source=rebot_wiki&utm_medium=wiki&utm_campaign=sensecraft_banner" target="_blank" rel="noopener noreferrer">Ir a SenseCraft Robotics ↗</a>
-    <a className="sensecraft-banner__link" href="/es/sensecraft_robotics/">Guía de software</a>
+    <a className="sensecraft-banner__link" href="/es/sensecraft_robotics/">Guía del software</a>
   </div>
 </div>
 
@@ -74,7 +74,7 @@ import TabItem from '@theme/TabItem';
   <strong>Brazo robótico de 6 grados de libertad · Compatibilidad con múltiples motores · Solucionador cinemático · Planificación de trayectorias · Totalmente de código abierto</strong>
 </p>
 
-[reBot Arm B601-DM](https://wiki.seeedstudio.com/es/rebot_b601_dm_getting_started/) es un proyecto de brazo robótico de código abierto lanzado por Seeed, dedicado a reducir las barreras de entrada al aprendizaje de la inteligencia incorporada. Publicamos todos los diseños estructurales y el código sin reservas, para que la tecnología robótica sea accesible para todos.
+[reBot Arm B601-DM](https://wiki.seeedstudio.com/es/rebot_b601_dm_getting_started/) es un proyecto de brazo robótico de código abierto lanzado por Seeed, dedicado a reducir las barreras para aprender sobre inteligencia incorporada. Publicamos todos los diseños estructurales y el código sin reservas, para que la tecnología robótica sea accesible para todos.
 
 [LeRobot](https://github.com/huggingface/lerobot/tree/main) se dedica a proporcionar modelos, conjuntos de datos y herramientas en PyTorch para la robótica en el mundo real. Su objetivo es reducir las barreras de entrada a la robótica, permitiendo que todos contribuyan y se beneficien del intercambio de conjuntos de datos y modelos preentrenados. LeRobot integra metodologías de vanguardia validadas para aplicaciones reales, centradas en el aprendizaje por imitación y el aprendizaje por refuerzo. Ofrece un conjunto de modelos preentrenados, conjuntos de datos con demostraciones recopiladas por personas y entornos de simulación, lo que permite a los usuarios comenzar sin necesidad de montar un robot.
 
@@ -83,7 +83,7 @@ import TabItem from '@theme/TabItem';
 Esta wiki proporciona tutoriales de depuración para reBot-DevArm e implementa la recopilación de datos y el entrenamiento en el framework LeRobot.
 
 :::caution
-Los tutoriales de Seeed Studio se actualizan siguiendo estrictamente la documentación oficial. Si encuentras problemas de software o del entorno que no puedes resolver, consulta primero las preguntas frecuentes al final del artículo o contacta con atención al cliente para unirte al grupo de discusión de SeeedStudio LeRobot. También puedes hacer preguntas aquí: [GitHub de LeRobot](https://github.com/huggingface/lerobot) o [canal de Discord](https://discord.gg/8TnwDdjFGU).
+Los tutoriales de Seeed Studio se actualizan rigurosamente de acuerdo con la documentación oficial. Si encuentras problemas de software o del entorno que no puedas resolver, consulta primero las preguntas frecuentes al final del artículo o contacta con el servicio de atención al cliente para unirte al grupo de debate de SeeedStudio LeRobot. También puedes hacer preguntas aquí: [GitHub de LeRobot](https://github.com/huggingface/lerobot) o [canal de Discord](https://discord.gg/8TnwDdjFGU).
 :::
 
 <div class="video-container">
@@ -98,7 +98,7 @@ Los tutoriales de Seeed Studio se actualizan siguiendo estrictamente la document
 - Ubuntu 22.04/Ubuntu 24.04
 - GPU NVIDIA con CUDA 12+ (opcional, para entrenamiento e inferencia acelerados por GPU)
 - Python 3.12
-- Torch 2.6 (las versiones para CPU pueden ejecutar flujos de trabajo básicos; las versiones para CUDA son necesarias para la aceleración por GPU)
+- Torch 2.6 (las compilaciones para CPU pueden ejecutar flujos de trabajo básicos; las compilaciones para CUDA son necesarias para la aceleración por GPU)
 
 </TabItem>
 <TabItem value="jetson-orin" label="Jetson Orin">
@@ -116,7 +116,7 @@ Los tutoriales de Seeed Studio se actualizan siguiendo estrictamente la document
 <iframe width="900" height="600" src="https://www.youtube.com/embed/mWrWeqAPDSY" title="youtube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-LeRobot se puede instalar y ejecutar en equipos que solo tienen CPU para realizar flujos de trabajo básicos. Si necesitas entrenamiento o inferencia acelerados por GPU, confirma que tu equipo tenga una GPU NVIDIA e instala las versiones de PyTorch y Torchvision correspondientes a tu versión de CUDA.
+LeRobot se puede instalar y ejecutar en equipos que solo disponen de CPU para realizar flujos de trabajo básicos. Si necesitas entrenamiento o inferencia acelerados por GPU, confirma que tu equipo tenga una GPU NVIDIA y, a continuación, instala las versiones de PyTorch y Torchvision correspondientes a tu versión de CUDA.
 
 <div className="rebot-step-flow">
 <section className="rebot-step-item">
@@ -156,7 +156,7 @@ git clone https://github.com/Seeed-Projects/lerobot.git
       #### 3. Crear un entorno Conda e instalar LeRobot
 
 :::tip
-Para conocer las funciones detalladas de los paquetes, consulta:
+Para conocer en detalle las funciones de los paquetes, consulta:
 
 - [lerobot-teleoperator-rebot-arm-102](https://github.com/Seeed-Projects/lerobot-teleoperator-rebot-arm-102)
 - [lerobot-robot-seeed-b601](https://github.com/Seeed-Projects/lerobot-robot-seeed-b601)
@@ -198,7 +198,7 @@ conda install ffmpeg -c conda-forge
 ```
 
 :::tip
-**Notas sobre las versiones**:
+**Notas sobre la versión**:
 
 - De forma predeterminada, se instalará ffmpeg 7.X (compatible con el codificador libsvtav1)
 - Si encuentras problemas de compatibilidad entre versiones, puedes especificar ffmpeg 7.1.1:
@@ -244,7 +244,7 @@ pip3 install numpy==1.26.0  # This version must be compatible with torchvision
 <div className="rebot-step-content">
       #### 5. Comprobar PyTorch y Torchvision
 
-La instalación del entorno LeRobot con pip puede sustituir las versiones originales de PyTorch y Torchvision por versiones para CPU, así que comprueba el resultado en Python.
+La instalación del entorno LeRobot con pip puede sustituir las versiones originales de PyTorch y Torchvision por compilaciones para CPU, así que comprueba el resultado en Python.
 
 ```bash
 python3
@@ -293,7 +293,7 @@ B601 RS y B601 DM tienen un aspecto similar. Asegúrate de distinguirlos.
       <h4>Montar el reBot Arm 102</h4>
       <p className="rebot-step-label">Paso 1</p>
 
-Utiliza sargentos de carpintería para fijar el reBot Arm 102 a una mesa plana. Empuja suavemente la base para confirmar que no se mueve.
+Utiliza sargentos de carpintería para fijar el reBot Arm 102 a una mesa plana. Empuja suavemente la base para comprobar que no se mueve.
 
 </div>
 </section>
@@ -313,10 +313,10 @@ Utiliza sargentos de carpintería para fijar el reBot Arm 102 a una mesa plana. 
 Las conexiones constan de dos rutas:
 
 * **Ruta de señal (brazo -> cable USB-C -> ordenador)**
-  1. Prepara un cable USB-C para conectar el brazo al ordenador (**no lo conectes todavía al ordenador; conéctalo cuando llegues a la vinculación del puerto serie y busques dispositivos**).
+  1. Prepara un cable USB-C para conectar el brazo al ordenador (**no lo conectes todavía al ordenador; conéctalo cuando llegues a la asignación del puerto serie y busques dispositivos**).
 
-* **Ruta de alimentación (brazo -> adaptador de alimentación de 12 V 2 A -> regleta -> encendido)**
-  1. Conecta el **adaptador de alimentación de 12 V 2 A** al conector de alimentación del brazo.
+* **Ruta de alimentación (brazo -> adaptador de corriente de 12 V 2 A -> regleta -> encendido)**
+  1. Conecta el **adaptador de corriente de 12 V 2 A** al conector de alimentación del brazo.
   2. Conecta el adaptador a la regleta para encender el brazo.
 
 </div>
@@ -338,7 +338,7 @@ Las conexiones constan de dos rutas:
       <h4>Montar el B601 DM</h4>
       <p className="rebot-step-label">Paso 3</p>
 
-Utiliza sargentos en G para fijar el B601 DM a una mesa estable y plana. Después de fijarlo, gira suavemente el brazo hacia la izquierda y la derecha para confirmar que la base no se mueve.
+Utiliza sargentos en G para fijar el B601 DM a una mesa estable y plana. Una vez fijado, gira suavemente el brazo hacia la izquierda y la derecha para comprobar que la base no se mueve.
 
 </div>
 </section>
@@ -355,12 +355,12 @@ Asegúrate de que la alimentación esté desconectada antes de comenzar. Las con
   1. Utiliza un cable XT30 2+2 para conectar el primer motor de la parte inferior a la placa de separación de señal y alimentación.
   2. Utiliza el cable JST de 2 pines para conectar la placa de separación de señal y alimentación a la placa controladora USB-CAN.
   3. Utiliza el cable JST de 3 pines para conectar el primer motor de la parte inferior a la placa controladora USB-CAN (es un cable de depuración y puede dejarse desconectado).
-  4. Prepara un cable de datos USB-C para conectar la placa controladora USB-CAN al ordenador (**no lo conectes todavía al ordenador; conéctalo cuando llegues a la vinculación del puerto serie y busques dispositivos**).
+  4. Prepara un cable de datos USB-C para conectar la placa controladora USB-CAN al ordenador (**no lo conectes todavía al ordenador; conéctalo cuando llegues a la asignación del puerto serie y busques dispositivos**).
 
-* **Ruta de alimentación (brazo -> placa de separación de señal y alimentación -> adaptador de alimentación de 24 V -> toma de corriente -> encendido)**
+* **Ruta de alimentación (brazo -> placa de separación de señal y alimentación -> adaptador de corriente de 24 V -> toma de corriente -> encendido)**
   1. Utiliza un cable XT30 2+2 para conectar el primer motor de la parte inferior a la placa de separación de señal y alimentación.
-  2. Conecta la placa de separación de señal y alimentación al **adaptador de alimentación de 24 V**.
-  3. Conecta el adaptador de alimentación a la toma de corriente. Después de confirmar que el brazo está fijado, que los cables están conectados correctamente y que el área circundante está despejada, enciende la alimentación.
+  2. Conecta la placa de separación de señal y alimentación al **adaptador de corriente de 24 V**.
+  3. Conecta el adaptador de corriente a la toma de corriente. Después de confirmar que el brazo está fijado, que los cables están conectados correctamente y que el área circundante está despejada, enciende la alimentación.
 
 <div align="center">
     <img width={800}
@@ -410,19 +410,19 @@ lerobot-calibrate \
 </TabItem>
 <TabItem value="leader-arm" label="Brazo líder">
 
-Los pasos de calibración son fundamentales y afectan directamente al funcionamiento normal del brazo robótico. Sigue el proceso estrictamente.
+Los pasos de calibración son cruciales y afectan directamente al funcionamiento normal del brazo robótico. Sigue el proceso estrictamente.
 
 :::tip
-**Notas de calibración del reBot 102 líder**:
+**Notas de calibración del brazo líder reBot 102**:
 
-- Cuando comienza la calibración, la posición actual de cada servomotor del reBot Arm 102 se **restablecerá a cero**
-- Los `joint_ranges` (límites de las articulaciones) se toman del archivo de configuración `config_rebot_arm_102_leader.py`, no de los datos de calibración
+- Cuando comienza la calibración, la posición actual de cada servomotor del reBot Arm 102 se **restablece a cero**
+- `joint_ranges` (límites de las articulaciones) se obtiene del archivo de configuración `config_rebot_arm_102_leader.py`, no de los datos de calibración
 - Si una articulación parece estar siempre atascada cerca de un límite, comprueba primero la configuración de `joint_ranges`
-- Las direcciones de las articulaciones se definen en el archivo de configuración. Si las direcciones no coinciden, modifica la configuración en lugar de volver a calibrar
-- El reBot 102 líder utiliza un módulo USB a UART, normalmente asignado a `/dev/ttyUSB*`
+- Las direcciones de las articulaciones se definen en el archivo de configuración. Si las direcciones no coinciden, modifica la configuración en lugar de recalibrar
+- El brazo líder reBot 102 utiliza un módulo USB a UART, normalmente asignado a `/dev/ttyUSB*`
 - Utiliza `ls /dev/ttyUSB*` para comprobar el número de puerto real
 
-Si es la primera conexión, puede aparecer un error que indique que no se encuentra `/dev/ttyACM0`. Esto se debe a que brltty está ocupando el puerto serie. Sigue estos pasos:
+Si es la primera conexión, puede aparecer un error que indique que no se encuentra `/dev/ttyACM0`. Esto se debe a que brltty está ocupando el puerto serie. Ejecuta los siguientes pasos:
 
 ```bash
 sudo dmesg | grep ttyUSB #Check the last line shows "disconnected"
@@ -456,7 +456,7 @@ Mantenlo inmóvil y pulsa Enter hasta que se complete la calibración.
 Durante la teleoperación, si el sistema de brazos robóticos maestro-esclavo sufre una desconexión de alimentación, un mal contacto eléctrico o la desconexión de una línea de señal, primero debes detener el programa y devolver el brazo robótico a su posición inicial cero. Solo entonces vuelve a conectar la alimentación y reinicia el programa. Esto evita que la desorganización de los datos provoque movimientos descontrolados del brazo robótico y posibles riesgos de seguridad.
 :::
 
-## Teleoperar
+## Teleoperación
 
 :::danger
 Durante la teleoperación, si el sistema de brazos robóticos maestro-esclavo sufre una desconexión de alimentación, un mal contacto eléctrico o la desconexión de una línea de señal, primero debes detener el programa y devolver el brazo robótico a su posición inicial cero. Solo entonces vuelve a conectar la alimentación y reinicia el programa. Esto evita que la desorganización de los datos provoque movimientos descontrolados del brazo robótico y posibles riesgos de seguridad.
@@ -533,7 +533,7 @@ La RealSense D405 es una cámara de profundidad estéreo de corto alcance diseñ
   </a>
 </div>
 
-La RealSense D435i combina detección de profundidad, captura de imágenes RGB y una IMU, lo que la hace adecuada para aplicaciones de corto y medio alcance, como la reconstrucción 3D, SLAM y la percepción del entorno robótico.
+La RealSense D435i combina detección de profundidad, captura de imágenes RGB y una IMU, lo que la hace adecuada para aplicaciones de alcance medio y corto, como la reconstrucción 3D, SLAM y la percepción del entorno robótico.
 
 <div className="rebot-step-flow">
 <div className="rebot-step-flow">
@@ -550,7 +550,7 @@ git checkout DepthCameraSupport
 git pull origin DepthCameraSupport
 ```
 
-Comprueba la rama actual:
+Confirma la rama actual:
 
 ```bash
 git branch --show-current
@@ -570,7 +570,7 @@ DepthCameraSupport
     <h4>Instalar LeRobot en modo editable</h4>
     <p className="rebot-step-label">Paso 2</p>
 
-Si solo utilizas RealSense:
+Si solo usas RealSense:
 
 ```bash
 pip install -e ".[realsense]"
@@ -682,7 +682,7 @@ lerobot-teleoperate \
     <h4>Notas sobre los parámetros</h4>
     <p className="rebot-step-label">Paso 6</p>
 
-- `depth_alpha` controla el factor de escala de la imagen de profundidad y puede ajustarse según el resultado visualizado y el rango de distancia objetivo.
+- `depth_alpha` controla el factor de escala de la imagen de profundidad y se puede ajustar según el resultado visualizado y el rango de distancia deseado.
 - Si conectas tres o más cámaras de profundidad, se recomienda reducir `fps` a `15` para mejorar la estabilidad general.
 - Se recomienda mantener la resolución en `640x480` para lograr un mejor equilibrio entre estabilidad y rendimiento en tiempo real.
 
@@ -711,7 +711,7 @@ lerobot-teleoperate \
   </a>
 </div>
 
-proporciona flujos sincronizados de RGB y profundidad con una alineación precisa entre profundidad y color. Combinada con la detección de profundidad estéreo y una IMU integrada de 6 ejes, es adecuada para tareas robóticas como la detección de objetos, la percepción 3D, el mapeo y la navegación. Su diseño compacto y la compatibilidad completa con el SDK de Orbbec la hacen adecuada tanto para la investigación como para su implementación en entornos reales.
+proporciona flujos RGB y de profundidad sincronizados con una alineación precisa entre profundidad y color. Combinada con la detección de profundidad estéreo y una IMU integrada de 6 ejes, es adecuada para tareas robóticas como la detección de objetos, la percepción 3D, el mapeo y la navegación. Su diseño compacto y la compatibilidad completa con el SDK de Orbbec la hacen adecuada tanto para la investigación como para su implementación en entornos reales.
 
 <div align="center">
     <img width={400}
@@ -735,7 +735,7 @@ git checkout DepthCameraSupport
 git pull origin DepthCameraSupport
 ```
 
-Comprueba la rama actual:
+Confirma la rama actual:
 
 ```bash
 git branch --show-current
@@ -755,7 +755,7 @@ DepthCameraSupport
     <h4>Instalar LeRobot en modo editable</h4>
     <p className="rebot-step-label">Paso 2</p>
 
-Si solo utilizas Orbbec:
+Si solo usas Orbbec:
 
 ```bash
 pip install -e ".[orbbec]"
@@ -844,9 +844,9 @@ lerobot-teleoperate \
     <h4>Notas sobre los parámetros</h4>
     <p className="rebot-step-label">Paso 6</p>
 
-- `depth_alpha` controla el factor de escala de la imagen de profundidad. Un buen punto de partida es `0.2`; después puedes ajustarlo según el resultado visualizado.
+- `depth_alpha` controla el factor de escala de la imagen de profundidad. Un buen punto de partida es `0.2`; después puedes ajustarlo según el resultado mostrado.
 - Si conectas tres o más cámaras de profundidad, se recomienda reducir `fps` a `15` para mejorar la estabilidad.
-- Se recomienda mantener la resolución en `640x480` para una visualización y transferencia de datos más estables.
+- Se recomienda mantener la resolución en `640x480` para que la visualización y la transferencia de datos sean más estables.
 
 </div>
 </section>
@@ -868,7 +868,7 @@ normalmente significa que el número de serie de la configuración no coincide c
 lerobot-find-cameras orbbec
 ```
 
-Después, comprueba el `serial` real y actualiza `serial_number_or_name` en tu comando.
+Después, confirma el valor real de `serial` y actualiza `serial_number_or_name` en tu comando.
 
 **💡 Autoría y contribución**
 
@@ -892,7 +892,7 @@ Para encontrar los índices de las cámaras conectadas a tu sistema, ejecuta el 
 lerobot-find-cameras opencv # or realsense for Intel Realsense cameras
 ```
 
-La terminal mostrará información relevante sobre las cámaras.
+La terminal mostrará la información relevante de las cámaras.
 
 ```markdown
 --- Detected Cameras ---
@@ -916,10 +916,10 @@ Puedes encontrar las imágenes tomadas por cada cámara en el directorio `~/lero
 Al usar cámaras Intel RealSense en **macOS**, puede aparecer este error: **"Error al buscar cámaras RealSense: no se pudo establecer el estado de alimentación"**. Puedes solucionarlo ejecutando el mismo comando con permisos de `sudo`. Ten en cuenta que el uso de cámaras RealSense en **macOS** es inestable.
 :::
 
-Después, podrás visualizar las cámaras en tu ordenador mientras realizas la teleoperación ejecutando el siguiente código. Esto resulta útil para preparar tu configuración antes de grabar tu primer conjunto de datos.
+Después, podrás visualizar las cámaras en tu ordenador mientras teleoperas ejecutando el siguiente código. Esto resulta útil para preparar tu configuración antes de grabar tu primer conjunto de datos.
 
 :::danger
-Durante la teleoperación, si el brazo robótico maestro-esclavo sufre una desconexión de alimentación, un mal contacto eléctrico o la desconexión de un cable de señal, primero debes detener el programa y devolver el brazo robótico a su posición inicial de cero. Solo entonces debes volver a conectar la alimentación y reiniciar el programa. Esto evita que la desorganización de los datos provoque movimientos descontrolados del brazo robótico y posibles riesgos de seguridad.
+Durante la teleoperación, si el brazo robótico maestro-esclavo sufre una desconexión de alimentación, un mal contacto eléctrico o la desconexión de una línea de señal, primero debes detener el programa y devolver el brazo robótico a su posición inicial cero. Solo entonces debes volver a conectar la alimentación y reiniciar el programa. Esto evita que el desorden de los datos provoque movimientos descontrolados del brazo robótico y posibles riesgos de seguridad.
 :::
 
 ```bash
@@ -936,18 +936,18 @@ lerobot-teleoperate \
 ```
 
 :::tip
-Las imágenes en formato `fourcc: "MJPG"` están comprimidas. Puedes probar resoluciones más altas y también el formato `YUYV`. Sin embargo, este último reducirá la resolución de la imagen y los FPS, lo que provocará retrasos en el funcionamiento del brazo robótico. Actualmente, el formato `MJPG` admite 3 cámaras con una resolución de `1920*1080` manteniendo `30FPS`. Sin embargo, sigue sin recomendarse conectar 2 cámaras a un ordenador a través del mismo concentrador USB.
+Las imágenes en formato `fourcc: "MJPG"` están comprimidas. Puedes probar resoluciones más altas y también el formato `YUYV`. Sin embargo, este último reducirá la resolución de imagen y los FPS, lo que provocará retrasos en el funcionamiento del brazo robótico. Actualmente, el formato `MJPG` admite 3 cámaras con una resolución de `1920*1080` manteniendo `30FPS`. Sin embargo, sigue sin recomendarse conectar 2 cámaras a un ordenador a través del mismo concentrador USB.
 :::
 
-Si tienes más cámaras, puedes modificar el parámetro `--robot.cameras` para añadirlas. Debes tener en cuenta el formato de `index_or_path`, que viene determinado por el último dígito del ID de cámara que muestra `lerobot-find-cameras opencv`.
+Si tienes más cámaras, puedes modificar el parámetro `--robot.cameras` para añadirlas. Debes prestar atención al formato de `index_or_path`, que viene determinado por el último dígito del identificador de cámara que muestra `python -m lerobot.find_cameras opencv`.
 
 Por ejemplo, si quieres añadir una cámara:
 
 :::danger
-Durante la teleoperación, si el brazo robótico maestro-esclavo sufre una desconexión de alimentación, un mal contacto eléctrico o la desconexión de un cable de señal, primero debes detener el programa y devolver el brazo robótico a su posición inicial de cero. Solo entonces debes volver a conectar la alimentación y reiniciar el programa. Esto evita que la desorganización de los datos provoque movimientos descontrolados del brazo robótico y posibles riesgos de seguridad.
+Durante la teleoperación, si el brazo robótico maestro-esclavo sufre una desconexión de alimentación, un mal contacto eléctrico o la desconexión de una línea de señal, primero debes detener el programa y devolver el brazo robótico a su posición inicial cero. Solo entonces debes volver a conectar la alimentación y reiniciar el programa. Esto evita que el desorden de los datos provoque movimientos descontrolados del brazo robótico y posibles riesgos de seguridad.
 :::
 
-<!-- TODO: reBot multi-camera configuration command -->
+<!-- TODO: comando de configuración multicámara de reBot -->
 ```bash
 lerobot-teleoperate \
     --robot.type=seeed_b601_dm_follower \
@@ -967,7 +967,7 @@ lerobot-teleoperate \
 
 **Instalación del soporte de cámara**
 
-Fija la posición de la cámara para recopilar datos sin interferencias. Permite ajustar libremente varios ángulos, incluidas las vistas superior y de muñeca, y superior y lateral. Funciona con cámaras USB convencionales y cámaras de profundidad como D435i, D405 y Gemini 2. Es compatible con los brazos robóticos SO-ARM101 y reBot. Puede utilizarse con la caja de experimentación para la recopilación de datos, y puedes reutilizar directamente los conjuntos de datos y modelos descargados.
+Fija la posición de la cámara para recopilar datos sin interferencias. Permite ajustar libremente varios ángulos, incluidas las vistas superior y de muñeca, o superior y lateral. Funciona con cámaras USB convencionales y cámaras de profundidad como D435i, D405 y Gemini 2. Es compatible con los brazos robóticos SO-ARM101 y reBot. Puede utilizarse con la caja de experimentación para la recopilación de datos, y permite reutilizar directamente los conjuntos de datos y modelos descargados.
 
 <div class="video-container">
 <iframe
@@ -995,13 +995,13 @@ Fija la posición de la cámara para recopilar datos sin interferencias. Permite
 </div>
 
 :::danger
-Durante la teleoperación, si el brazo robótico maestro-esclavo sufre una desconexión de alimentación, un mal contacto eléctrico o la desconexión de un cable de señal, primero debes detener el programa y devolver el brazo robótico a su posición inicial de cero. Solo entonces debes volver a conectar la alimentación y reiniciar el programa. Esto evita que la desorganización de los datos provoque movimientos descontrolados del brazo robótico y posibles riesgos de seguridad.
+Durante la teleoperación, si el brazo robótico maestro-esclavo sufre una desconexión de alimentación, un mal contacto eléctrico o la desconexión de una línea de señal, primero debes detener el programa y devolver el brazo robótico a su posición inicial cero. Solo entonces debes volver a conectar la alimentación y reiniciar el programa. Esto evita que el desorden de los datos provoque movimientos descontrolados del brazo robótico y posibles riesgos de seguridad.
 :::
 
 <Tabs>
 <TabItem value="local-dataset" label="Guardar localmente">
 
-<!-- TODO: reBot local data collection command -->
+<!-- TODO: comando de recopilación local de datos de reBot -->
 ```bash
 lerobot-record \
     --robot.type=seeed_b601_dm_follower \
@@ -1021,28 +1021,28 @@ lerobot-record \
     --dataset.reset_time_s=30 
 ```
 
-Entre ellos, `repo_id` se puede modificar según tus necesidades, y `push_to_hub=false`. Finalmente, el conjunto de datos se guardará en el directorio `~/.cache/huggingface/lerobot` de la carpeta personal, donde se creará la carpeta `seeed_rebot_b601_dm/test` mencionada anteriormente.
+Entre ellos, `repo_id` se puede personalizar y `push_to_hub=false`. Finalmente, el conjunto de datos se guardará en el directorio `~/.cache/huggingface/lerobot` de la carpeta de inicio, donde se creará la carpeta `seeed_rebot_b601_dm/test` mencionada anteriormente.
 
 </TabItem>
 
 <TabItem value="hugging-face-hub" label="Subir a Hugging Face Hub">
 
-- Si quieres utilizar las funciones de Hugging Face Hub para subir tu conjunto de datos y no lo has hecho antes, asegúrate de haber iniciado sesión con un token de acceso de escritura, que puedes generar desde la [configuración de Hugging Face](https://huggingface.co/settings/tokens):
+- Si quieres utilizar las funciones de Hugging Face Hub para subir tu conjunto de datos y no lo has hecho antes, asegúrate de haber iniciado sesión con un token de acceso de escritura, que puedes generar en la [configuración de Hugging Face](https://huggingface.co/settings/tokens):
 
 ```bash
-hf auth login --token ${HUGGINGFACE_TOKEN} --add-to-git-credential
+huggingface-cli login --token ${HUGGINGFACE_TOKEN} --add-to-git-credential
 ```
 
 Guarda el nombre de tu repositorio de Hugging Face en una variable para ejecutar estos comandos:
 
 ```bash
-HF_USER=$(hf auth whoami --quiet)
+HF_USER=$(huggingface-cli whoami | head -n 1)
 echo $HF_USER
 ```
 
 Graba 5 episodios y sube tu conjunto de datos al Hub:
 
-<!-- TODO: reBot data collection and upload to Hugging Face command -->
+<!-- TODO: comando de recopilación de datos de reBot y subida a Hugging Face -->
 ```bash
 lerobot-record \
     --robot.type=seeed_b601_dm_follower \
@@ -1062,7 +1062,7 @@ lerobot-record \
     --dataset.reset_time_s=30 
 ```
 
-Verás aparecer muchas líneas como esta:
+Verás muchas líneas como esta:
 
 ```bash
 INFO 2024-08-10 15:02:58 ol_robot.py:219 dt:33.34 (30.0hz) dtRlead: 5.06 (197.5hz) dtWfoll: 0.25 (3963.7hz) dtRfoll: 6.22 (160.7hz) dtRlaptop: 32.57 (30.7hz) dtRphone: 33.84 (29.5hz)
@@ -1077,7 +1077,7 @@ La función de **grabación** proporciona un conjunto de herramientas para captu
 
 **1. Almacenamiento de datos**
 
-- Los datos se almacenan en el disco durante la grabación utilizando el formato `LeRobotDataset`.
+- Los datos utilizan el formato `LeRobotDataset` y se almacenan en el disco durante la grabación.
 - De forma predeterminada, el conjunto de datos se sube a tu página de Hugging Face después de la grabación.
 - Para desactivar la subida, utiliza: `--dataset.push_to_hub=False`.
 
@@ -1086,7 +1086,7 @@ La función de **grabación** proporciona un conjunto de herramientas para captu
 - Los puntos de control se crean automáticamente durante la grabación.
 - Para reanudar después de una interrupción, vuelve a ejecutar el mismo comando con: `--resume=true`
 
-⚠️ **Nota importante**: Al reanudar, establece `--dataset.num_episodes` en el número de episodios adicionales que se van a grabar (no en el número total de episodios deseado en el conjunto de datos).
+⚠️ **Nota importante**: Al reanudar, establece `--dataset.num_episodes` en el número de episodios adicionales que se van a grabar (no en el número total de episodios deseado para el conjunto de datos).
 
 - Para empezar a grabar desde cero, **elimina manualmente** el directorio del conjunto de datos.
 
@@ -1121,7 +1121,7 @@ pip install pynput==1.6.8
 
 **Consejos para recopilar datos**
 
-- **Sugerencia de tarea**: Agarra objetos en diferentes ubicaciones y colócalos en un recipiente.
+- **Tarea sugerida**: Agarra objetos en diferentes ubicaciones y colócalos en un recipiente.
 - **Escala**: Graba ≥50 episodios (10 episodios por ubicación).
 - **Consistencia**:
   - Mantén las cámaras fijas.
@@ -1131,9 +1131,9 @@ pip install pynput==1.6.8
   - Comienza con un agarre fiable antes de añadir variaciones (nuevas ubicaciones, técnicas de agarre y ajustes de cámara).
   - Evita aumentar la complejidad rápidamente para prevenir fallos.
 
-💡 **Regla general**: Deberías poder realizar la tarea por ti mismo mirando únicamente las imágenes de las cámaras en la pantalla.
+💡 **Regla general**: Deberías poder realizar la tarea tú mismo mirando únicamente las imágenes de las cámaras en la pantalla.
 
-Si quieres profundizar en este importante tema, puedes consultar la [entrada de blog](https://huggingface.co/blog/lerobot-datasets#what-makes-a-good-dataset) que escribimos sobre las características de un buen conjunto de datos.
+Si quieres profundizar en este importante tema, puedes consultar la [entrada del blog](https://huggingface.co/blog/lerobot-datasets#what-makes-a-good-dataset) que escribimos sobre qué hace que un conjunto de datos sea bueno.
 
 **Solución de problemas**
 
@@ -1148,7 +1148,7 @@ Si las teclas de flecha derecha, flecha izquierda o ESC no responden durante la 
 echo ${HF_USER}/rebot_test  
 ```
 
-Si has subido los datos, también puedes visualizarlos localmente con el siguiente comando:
+Si subiste los datos, también puedes visualizarlos localmente con el siguiente comando:
 
 ```bash
 lerobot-dataset-viz \
@@ -1198,7 +1198,7 @@ Consulta el tutorial oficial de [ACT](https://huggingface.co/docs/lerobot/act)
 
 **Entrenamiento**
 
-Para entrenar una política que controle tu robot, utiliza el comando `lerobot-train`. Se requieren algunos parámetros. Aquí tienes un ejemplo de comando:
+Para entrenar una política que controle tu robot, utiliza el script `python -m lerobot.scripts.train`. Se requieren algunos parámetros. Aquí tienes un comando de ejemplo:
 
 ```bash
 lerobot-train \
@@ -1207,8 +1207,8 @@ lerobot-train \
   --output_dir=outputs/train/act_rebot_test \
   --job_name=act_rebot_test \
   --policy.device=cuda \
-  --trackio.enable=false \
-  --steps=300000
+  --wandb.enable=false \
+  --steps=300000 
 ```
 
 **Si quieres entrenar con un conjunto de datos local, asegúrate de que `repo_id` coincida con el nombre utilizado durante la recopilación de datos y añade `--policy.push_to_hub=false`.**
@@ -1220,9 +1220,9 @@ lerobot-train \
   --output_dir=outputs/train/act_rebot_test \
   --job_name=act_rebot_test \
   --policy.device=cuda \
-  --trackio.enable=false \
+  --wandb.enable=false \
   --policy.push_to_hub=false \
-  --steps=300000
+  --steps=300000 
 ```
 
 :::tip
@@ -1236,9 +1236,9 @@ lerobot-train \
   --policy.type=act \
   --output_dir=outputs/train/act_rebot_test \
   --policy.device=cuda \
-  --trackio.enable=false \
+  --wandb.enable=false \
   --policy.push_to_hub=false \
-  --steps=300000
+  --steps=300000 
 ```
 
 :::
@@ -1247,32 +1247,32 @@ Explicación del comando
 
 - **Especificación del conjunto de datos**: Proporcionamos el conjunto de datos mediante el parámetro `--dataset.repo_id=${HF_USER}/rebot_test`.
 - **Pasos de entrenamiento**: Modificamos el número de pasos de entrenamiento mediante `--steps=300000`. El algoritmo utiliza 800000 pasos de forma predeterminada; ajústalo según la dificultad de tu tarea. Si no estás seguro, puedes establecer un valor mayor, ya que se generan puntos de control durante el entrenamiento y la evaluación puede reanudarse desde cualquiera de ellos.
-- **Tipo de política**: Especificamos la política con `--policy.type=act`. Del mismo modo, puedes elegir entre políticas como [`act`, `diffusion`, `pi0`, `pi0fast`, `sac`, `smolvla`]. Esto cargará la configuración de `configuration_act.py`. Es importante destacar que esta política se adaptará automáticamente a los estados y acciones de los motores de tu robot y al número de cámaras, ya que esta información ya está almacenada en tu conjunto de datos.
-- **Selección del dispositivo**: Especificamos `--policy.device=cuda` porque entrenamos en una GPU Nvidia, pero puedes utilizar `--policy.device=mps` para entrenar en Apple Silicon.
-- **Herramienta de visualización**: LeRobot v0.7.0 sustituye Weights & Biases por **Trackio** (se han eliminado las opciones `--wandb.*`). Activa el registro con `--trackio.enable=true` (visualízalo localmente mediante `trackio show --project lerobot`) y, opcionalmente, añade `--trackio.space_id=${HF_USER}/my_trackio_space` para sincronizar las ejecuciones con un Space de Hugging Face.
+- **Tipo de política**: Proporcionamos la política con `policy.type=act`. Del mismo modo, puedes cambiar entre políticas como [`act`, `diffusion`, `pi0`, `pi0fast`, `sac`, `smolvla`]. Esto cargará la configuración desde `configuration_act.py`. Es importante destacar que esta política se adaptará automáticamente a los estados y acciones de los motores de tu robot y al número de cámaras, ya que esta información ya está almacenada en tu conjunto de datos.
+- **Selección del dispositivo**: Proporcionamos `policy.device=cuda` porque entrenamos en una GPU Nvidia, pero puedes utilizar `policy.device=mps` para entrenar en Apple Silicon.
+- **Herramienta de visualización**: Proporcionamos `wandb.enable=true` para visualizar gráficos de entrenamiento mediante [Weights and Biases](https://docs.wandb.ai/quickstart). Esto es opcional, pero si lo utilizas, asegúrate de haber iniciado sesión ejecutando `wandb login`.
 
 **Evaluación**
 
-En LeRobot v0.7.0, el despliegue y la evaluación de políticas se unifican bajo el comando `lerobot-rollout`. Por ejemplo, ejecuta el siguiente comando para cargar tu punto de control entrenado y realizar una evaluación autónoma en el robot real:
+Puedes utilizar la función `record` de [`lerobot/record.py`](https://github.com/huggingface/lerobot/blob/main/lerobot/record.py), pero con un punto de control de la política como entrada. Por ejemplo, ejecuta este comando para grabar 10 episodios de evaluación:
 
+<!-- TODO: reBot ACT evaluation command -->
 ```bash
-lerobot-rollout \
-  --strategy.type=base \
-  --policy.path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
+lerobot-record \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.id=follower1 \
   --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-  --task="Put lego brick into the transparent box" \
+  --robot.id=follower1 \
   --display_data=false \
-  --duration=60
+  --dataset.repo_id=seeed/eval_test123 \
+  --dataset.single_task="Put lego brick into the transparent box" \
+  --policy.path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model
 ```
 
-1. El parámetro `--policy.path` indica la ruta al archivo de pesos resultante del entrenamiento de tu política (por ejemplo, `outputs/train/act_rebot_test/checkpoints/last/pretrained_model`). Si subes los pesos del modelo al Hub, también puedes utilizar el repositorio del modelo (por ejemplo, `${HF_USER}/act_rebot_test`).
-2. `--strategy.type=base` ejecuta la inferencia autónoma de la política sin grabar datos. Si quieres grabar vídeos y trayectorias de evaluación como un conjunto de datos, utiliza `--strategy.type=sentry` y añade `--dataset.repo_id=seeed/eval_test123` y `--dataset.single_task="..."`.
-3. Si aparece `File exists: 'home/xxxx/.cache/huggingface/lerobot/xxxxx/seeed/eval_xxxx'` al grabar conjuntos de datos de evaluación, elimina primero la carpeta `eval_` correspondiente y vuelve a ejecutar el comando.
-4. Si aparece `mean is infinity. You should either initialize with stats as an argument or use a pretrained model`, ten en cuenta que las claves de cámara como `front` y `side` en `--robot.cameras` deben coincidir exactamente con las utilizadas al recopilar el conjunto de datos.
+1. El parámetro `--policy.path` indica la ruta al archivo de pesos de los resultados del entrenamiento de tu política (por ejemplo, `outputs/train/act_rebot_test/checkpoints/last/pretrained_model`). Si subes el archivo de pesos resultante del entrenamiento del modelo a Hub, también puedes utilizar el repositorio del modelo (por ejemplo, `${HF_USER}/act_rebot_test`).
+2. El nombre del conjunto de datos `dataset.repo_id` comienza con `eval_`. Esta operación grabará por separado vídeos y datos durante la evaluación, que se guardarán en la carpeta cuyo nombre comienza con `eval_`, como `seeed/eval_test123`.
+3. Si aparece `File exists: 'home/xxxx/.cache/huggingface/lerobot/xxxxx/seeed/eval_xxxx'` durante la fase de evaluación, elimina primero la carpeta cuyo nombre comienza con `eval_` y vuelve a ejecutar el programa.
+4. Si aparece `mean is infinity. You should either initialize with stats as an argument or use a pretrained model`, ten en cuenta que las palabras clave como `front` y `side` en el parámetro `--robot.cameras` deben coincidir exactamente con las utilizadas al recopilar el conjunto de datos.
 
 </TabItem>
 
@@ -1293,10 +1293,10 @@ pip install -e ".[smolvla]"
 
 **Recopilación de conjuntos de datos (recomendado)**
 
-SmolVLA es un «modelo fundacional». Para que funcione bien en tu mesa de trabajo, con tus cámaras, pinza y objetos, normalmente necesitas ajustarlo con tus propios datos.
+SmolVLA es un "modelo fundacional". Para que funcione bien en tu mesa de trabajo, con tus cámaras, pinza y objetos, normalmente debes ajustarlo con tus propios datos.
 
 - Comienza con unos 50 episodios (una cantidad demasiado pequeña puede dar lugar a un aprendizaje o una generalización deficientes).
-- Si tu tarea tiene «variables» (por ejemplo, diferentes posiciones de un cubo sobre la mesa), asegúrate de que cada variación tenga suficientes demostraciones:
+- Si tu tarea tiene "variables" (por ejemplo, diferentes posiciones de un cubo sobre la mesa), asegúrate de que cada variación tenga suficientes demostraciones:
   - Ejemplo: 5 posiciones × 10 episodios cada una = 50 episodios
 - Experiencia: Grabar solo 25 episodios suele ser insuficiente. Tanto la calidad como la cantidad de los datos son importantes.
 
@@ -1315,7 +1315,7 @@ lerobot-train \
   --output_dir=outputs/train/my_smolvla \
   --job_name=my_smolvla_training \
   --policy.device=cuda \
-  --trackio.enable=true
+  --wandb.enable=true
 ```
 
 Consejos:
@@ -1325,36 +1325,36 @@ Consejos:
 
 **Evaluación**
 
-La fase de evaluación utiliza `lerobot-rollout` para cargar tu modelo ajustado y ejecutar la tarea en el robot. Para grabar episodios de evaluación, cambia `--strategy.type=base` por `--strategy.type=sentry` y especifica `--dataset.repo_id`.
+La fase de evaluación carga tu modelo ajustado, permite que el robot realice la tarea y registra el proceso de evaluación como un nuevo conjunto de datos (para revisar los vídeos y analizar los resultados).
 
 ```bash
-lerobot-rollout \
-  --strategy.type=base \
-  --policy.path=${HF_USER}/FINETUNE_MODEL_NAME \
+lerobot-record \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
   --robot.id=follower1 \
   --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-  --task="Grasp a lego block and put it in the bin." \
-  --display_data=false \
-  --duration=60
+  --dataset.single_task="Grasp a lego block and put it in the bin." \
+  --dataset.repo_id=${HF_USER}/eval_DATASET_NAME_test \
+  --dataset.episode_time_s=50 \
+  --dataset.num_episodes=10 \
+  --policy.path=${HF_USER}/FINETUNE_MODEL_NAME
 ```
 
 Cómo completar los parámetros:
 
 - `--robot.port`: Cámbialo por el puerto serie reconocido en tu equipo (normalmente `/dev/ttyACM0` o `/dev/ttyUSB0`).
 - `--robot.id`: El ID de tu robot (debe coincidir con el que usaste durante la calibración y la grabación).
-- `--robot.cameras`: Cámbialo por el `index_or_path` real de tu cámara y asegúrate de que las claves de las cámaras (p. ej., `front`, `side`) coincidan exactamente con las que usaste al grabar el conjunto de datos.
-- `--task`: Debe coincidir con la descripción de la tarea utilizada al grabar el conjunto de datos; también puedes añadir `--interactive=true` para dirigir las subtareas de forma interactiva desde la CLI.
+- `--robot.cameras`: Cámbialo por el `index_or_path` real de tu cámara y asegúrate de que las claves de las cámaras (por ejemplo, `front`, `side`) coincidan exactamente con las que usaste al grabar el conjunto de datos.
+- `--dataset.single_task`: Debe coincidir con la descripción de la tarea utilizada al grabar el conjunto de datos.
+- `--dataset.repo_id`: El nombre del conjunto de datos de salida de la evaluación; si has iniciado sesión en Hugging Face, se creará y subirá en tu cuenta.
 - `--policy.path`:
-  - Si el modelo es local: introduce la ruta de los pesos dentro del directorio de salida del entrenamiento (p. ej., `outputs/train/my_smolvla/checkpoints/last/pretrained_model`)
+  - Si el modelo es local: introduce la ruta de los pesos dentro del directorio de salida del entrenamiento (por ejemplo, `outputs/train/my_smolvla/checkpoints/last/pretrained_model`)
   - Si el modelo está en Hub: introduce `${HF_USER}/FINETUNE_MODEL_NAME`
 
-Opcional: Si deseas intervenir mediante teleoperación humana durante la evaluación (modo DAgger), establece `--strategy.type=dagger` y añade los parámetros de teleoperación (configurados para tu dispositivo):
+Opcional: Si quieres «teleoperar manualmente para ajustar» entre episodios de evaluación, puedes añadir la teleoperación (complétala según tu dispositivo y configuración):
 
 ```bash
---strategy.type=dagger \
 --teleop.type=rebot_arm_102_leader \
 --teleop.port=/dev/ttyUSB0 \
 --teleop.id=rebot_arm_102_leader
@@ -1366,16 +1366,16 @@ Opcional: Si deseas intervenir mediante teleoperación humana durante la evaluac
 
 Consulta el tutorial oficial [Pi0](https://huggingface.co/docs/lerobot/pi0).
 
-π₀ (Pi0) es un modelo de **visión-lenguaje-acción** propuesto por Physical Intelligence para un control más «general» de robots. Puedes entenderlo así: puede ver imágenes de cámaras y comprender una instrucción en lenguaje natural para después generar acciones que controlen el brazo robótico.
+π₀ (Pi0) es un modelo de **visión-lenguaje-acción** propuesto por Physical Intelligence para un control más «general» de robots. Puedes entenderlo así: puede ver imágenes de cámaras y comprender una instrucción en lenguaje natural, para después generar acciones que controlen el brazo robótico.
 
-Usarlo en LeRobot es sencillo: solo tienes que establecer el tipo de política en `--policy.type=pi0` durante el entrenamiento (no es necesario repetir los conceptos generales de entrenamiento y evaluación tratados en la sección de ACT).
+Usarlo en LeRobot es sencillo: basta con establecer el tipo de política en `--policy.type=pi0` durante el entrenamiento (no es necesario repetir los conceptos generales de entrenamiento y evaluación tratados en la sección de ACT).
 
 ```bash
 pip install -e ".[pi]"
 ```
 
 :::tip
-Si utilizas una versión anterior de LeRobot (p. ej., 0.4.0), es posible que debas instalar la dependencia `pi` desde el código fuente de GitHub (la documentación oficial corregirá esto en un parche posterior):
+Si utilizas una versión anterior de LeRobot (por ejemplo, 0.4.0), es posible que debas instalar la dependencia `pi` desde el código fuente de GitHub (la documentación oficial corregirá esto en un parche posterior):
 
 ```bash
 pip install "lerobot[pi]@git+https://github.com/huggingface/lerobot.git"
@@ -1401,31 +1401,32 @@ lerobot-train \
   --steps=3000 \
   --policy.device=cuda \
   --batch_size=32 \
-  --trackio.enable=false
+  --wandb.enable=false 
 ```
 
 Parámetros habituales (solo los específicos de Pi0 o los que se ajustan con más frecuencia):
 
-- `--policy.pretrained_path=lerobot/pi0_base`: Modelo base. También se proporciona oficialmente `lerobot/pi0_libero` (versión orientada al conjunto de datos Libero); puedes probar a cambiarlo según tu tarea.
+- `--policy.pretrained_path=lerobot/pi0_base`: Modelo base. También se proporciona oficialmente `lerobot/pi0_libero` (una versión orientada al conjunto de datos Libero); puedes probar a cambiarlo según tu tarea.
 - `--policy.compile_model=true`: Activa la optimización mediante compilación; el entrenamiento puede ser más rápido (la primera compilación es más lenta).
-- `--policy.gradient_checkpointing=true`: Ahorra una cantidad considerable de VRAM; es adecuado cuando la VRAM es limitada.
-- `--policy.dtype=bfloat16`: Precisión mixta, más favorable para la velocidad y la VRAM (recomendado cuando el hardware lo admite).
-- `--policy.train_expert_only=true` (truco para ahorrar VRAM): Congela la parte del modelo grande (VLM) y solo entrena el «experto en acciones» y las capas de proyección; ahorra más VRAM, pero la capacidad de entrenamiento es más limitada, por lo que resulta adecuado para empezar o realizar experimentos rápidos con pocos datos.
+- `--policy.gradient_checkpointing=true`: Ahorra una cantidad considerable de VRAM; es adecuado cuando hay poca VRAM disponible.
+- `--policy.dtype=bfloat16`: Precisión mixta, más favorable para la velocidad y el uso de VRAM (recomendado cuando el hardware lo admite).
+- `--policy.train_expert_only=true` (truco para ahorrar VRAM): Congela la parte del modelo grande (VLM) y solo entrena el «experto en acciones» y las capas de proyección; ahorra más VRAM, pero la capacidad de entrenamiento es más limitada. Es adecuado para empezar o realizar experimentos rápidos con pocos datos.
 
 **Evaluación**
 
 ```bash
-lerobot-rollout \
-  --strategy.type=base \
-  --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model \
+lerobot-record \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.id=follower1 \
   --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-  --task="Put lego brick into the transparent box" \
+  --robot.id=follower1 \
   --display_data=false \
-  --duration=60
+  --dataset.repo_id=${HF_USER}/eval_my_pi0_test \
+  --dataset.single_task="Put lego brick into the transparent box" \
+  --dataset.episode_time_s=50 \
+  --dataset.num_episodes=10 \
+  --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model
 ```
 
 </TabItem>
@@ -1436,14 +1437,14 @@ Consulta el tutorial oficial [Pi0.5](https://huggingface.co/docs/lerobot/pi05).
 
 π₀.₅ (Pi0.5) también es un modelo de **visión-lenguaje-acción** propuesto por Physical Intelligence, que puede entenderse como una «versión mejorada» de π₀, centrada en mejorar la capacidad de **generalización en entornos abiertos**.
 
-Para usarlo en LeRobot, solo tienes que establecer el tipo de política en `--policy.type=pi05`.
+Para usarlo en LeRobot, basta con establecer el tipo de política en `--policy.type=pi05`.
 
 ```bash
 pip install -e ".[pi]"
 ```
 
 :::tip
-Si utilizas una versión anterior de LeRobot (p. ej., 0.4.0), es posible que debas instalar la dependencia `pi` desde el código fuente de GitHub (la documentación oficial corregirá esto en un parche posterior):
+Si utilizas una versión anterior de LeRobot (por ejemplo, 0.4.0), es posible que debas instalar la dependencia `pi` desde el código fuente de GitHub (la documentación oficial corregirá esto en un parche posterior):
 
 ```bash
 pip install "lerobot[pi]@git+https://github.com/huggingface/lerobot.git"
@@ -1469,29 +1470,30 @@ lerobot-train \
   --steps=3000 \
   --policy.device=cuda \
   --batch_size=32 \
-  --trackio.enable=false
+  --wandb.enable=false
 ```
 
 Parámetros habituales (relacionados con Pi0.5):
 
 - `--policy.pretrained_path=lerobot/pi05_base`: Modelo base. También se proporciona oficialmente `lerobot/pi05_libero`.
 - `--policy.train_expert_only=true` (truco para ahorrar VRAM): Congela la parte del modelo grande (VLM) y solo entrena el «experto en acciones» y las capas de proyección.
-- `--policy.normalization_mapping=...`: Si las estadísticas de normalización de tu conjunto de datos no coinciden o faltan, puedes usar esta asignación para imponer un método de normalización.
+- `--policy.normalization_mapping=...`: Si las estadísticas de normalización de tu conjunto de datos no coinciden o faltan, puedes usar esta asignación para forzar un método de normalización.
 
 **Evaluación**
 
 ```bash
-lerobot-rollout \
-  --strategy.type=base \
-  --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model \
+lerobot-record \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.id=follower1 \
   --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-  --task="Put lego brick into the transparent box" \
+  --robot.id=follower1 \
   --display_data=false \
-  --duration=60
+  --dataset.repo_id=${HF_USER}/eval_my_pi05_test \
+  --dataset.single_task="Put lego brick into the transparent box" \
+  --dataset.episode_time_s=50 \
+  --dataset.num_episodes=10 \
+  --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model
 ```
 
 </TabItem>
@@ -1500,7 +1502,7 @@ lerobot-rollout \
 
 Consulta el tutorial oficial [GR00T N1.5](https://huggingface.co/docs/lerobot/groot).
 
-GR00T N1.5 es un modelo fundacional abierto proporcionado por NVIDIA. La clave para usarlo en LeRobot es establecer el tipo de política en `--policy.type=groot`. Nota: GR00T N1.5 tiene actualmente requisitos más exigentes para el entorno (depende de FlashAttention y requiere una GPU compatible con CUDA). Se recomienda hacer funcionar primero ACT / Pi0 antes de probar GR00T.
+GR00T N1.5 es un modelo fundacional abierto proporcionado por NVIDIA. La clave para usarlo en LeRobot es establecer el tipo de política en `--policy.type=groot`. Nota: GR00T N1.5 tiene actualmente requisitos más exigentes para el entorno (depende de FlashAttention y requiere una GPU CUDA). Se recomienda hacer funcionar primero ACT o Pi0 antes de probar GR00T.
 
 **Instalación (importante)**
 
@@ -1509,7 +1511,7 @@ Según la documentación oficial, GR00T N1.5 requiere **flash-attn** para funcio
 Pasos recomendados (ejecútalos en orden):
 
 1. Configura primero el entorno base (Python, CUDA, controladores, etc.) siguiendo la guía de instalación. **No instales `lerobot` en este paso**.
-2. Instala PyTorch (el intervalo de versiones debe cumplir los requisitos oficiales):
+2. Instala PyTorch (el rango de versiones debe cumplir los requisitos oficiales):
 
 ```bash
 pip install "torch>=2.2.1,<2.8.0" "torchvision>=0.21.0,<0.23.0"
@@ -1573,36 +1575,39 @@ accelerate launch \
   --policy.repo_id=$REPO_ID \
   --policy.tune_diffusion_model=false \
   --dataset.repo_id=$DATASET_ID \
-  --trackio.enable=true \
+  --wandb.enable=true \
+  --wandb.disable_artifact=true \
   --job_name=$JOB_NAME
 ```
 
 Explicación de los parámetros (los que se modifican con más frecuencia):
 
-- `--dataset.repo_id`: Tu conjunto de datos de entrenamiento (`username/dataset_name` en Hub o la caché local correspondiente a `repo_id`).
+- `--dataset.repo_id`: Tu conjunto de datos de entrenamiento (`username/dataset_name` en Hub o el `repo_id` correspondiente en la caché local).
 - `--output_dir`: Directorio de salida del entrenamiento (aquí se guardarán los pesos y puntos de control).
-- `--steps`, `--batch_size`: Pasos de entrenamiento y tamaño del lote. Los modelos grandes son sensibles a la VRAM; si no se ejecuta, reduce primero `batch_size`.
+- `--steps`, `--batch_size`: Pasos de entrenamiento y tamaño del lote. Los modelos grandes son sensibles a la VRAM disponible; si no se ejecuta, reduce primero `batch_size`.
 - `--policy.repo_id`: Si quieres subir el modelo a Hub, introduce el nombre del repositorio de modelos que deseas crear.
 
 **Evaluación (ejecución en el robot)**
 
-Después del entrenamiento, puedes usar `lerobot-rollout` para evaluar en el robot, igual que con otras políticas. Si usas reBot B601-DM con un solo brazo, consulta el siguiente comando:
+Después del entrenamiento, puedes usar `lerobot-record` para evaluar y grabar, igual que con otras políticas. Si utilizas un reBot B601-DM de un solo brazo, consulta el siguiente comando:
 
 ```bash
-lerobot-rollout \
-  --strategy.type=base \
-  --policy.path=${HF_USER}/groot-rebot \
+lerobot-record \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.id=follower1 \
   --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30} }' \
-  --task="Grab the black cube and put it in the box" \
+  --robot.id=follower1 \
   --display_data=true \
-  --duration=60
+  --dataset.repo_id=${HF_USER}/eval_groot_rebot \
+  --dataset.num_episodes=10 \
+  --dataset.single_task="Grab the black cube and put it in the box" \
+  --policy.path=${HF_USER}/groot-rebot \
+  --dataset.episode_time_s=30 \
+  --dataset.reset_time_s=10
 ```
 
-Licencia: Este modelo sigue la licencia Apache 2.0 (igual que el repositorio original de GR00T).
+Licencia: Este modelo sigue la licencia Apache 2.0 (al igual que el repositorio original de GR00T).
 
 </TabItem>
 
@@ -1633,7 +1638,6 @@ El siguiente ejemplo muestra cómo realizar el ajuste fino con LoRA de `lerobot/
 lerobot-train \
   --policy.path=lerobot/smolvla_base \
   --policy.repo_id=${HF_USER}/my_libero_smolvla_peft \
-  --policy.use_peft=true \
   --dataset.repo_id=HuggingFaceVLA/libero \
   --env.type=libero \
   --env.task=libero_spatial \
@@ -1644,22 +1648,19 @@ lerobot-train \
   --batch_size=32 \
   --optimizer.lr=1e-3 \
   --peft.method_type=LORA \
-  --peft.r=64 \
-  --peft.lora_alpha=64
+  --peft.r=64
 ```
 
 **Parámetros clave de PEFT**
 
-- `--policy.use_peft=true`: Activa explícitamente el entrenamiento con LoRA / PEFT en LeRobot v0.7.0 (en lugar de recurrir silenciosamente al ajuste fino completo).
 - `--peft.method_type`: Selecciona el método PEFT. LoRA (adaptador de bajo rango) es uno de los métodos más utilizados.
-- `--peft.r`: Rango de LoRA. En general, un rango mayor implica una mayor capacidad expresiva, pero también más parámetros y uso de VRAM.
-- `--peft.lora_alpha`: Factor de escala de LoRA (normalmente se establece igual a `r`, por ejemplo, `64`).
+- `--peft.r`: Rango de LoRA. Por lo general, un rango mayor implica una mayor capacidad expresiva, pero también más parámetros y uso de VRAM.
 
 **Especificación de las capas en las que se inyecta LoRA (opcional)**
 
-De forma predeterminada, PEFT suele inyectar LoRA en las capas de proyección más importantes del modelo (por ejemplo, `q_proj`, `v_proj`, etc., del mecanismo de atención), y también puede abarcar capas de proyección relacionadas con el estado y la acción. Si necesitas seleccionar otras capas, usa `--peft.target_modules` para especificarlas.
+De forma predeterminada, PEFT suele inyectar LoRA en las capas de proyección más importantes del modelo (por ejemplo, `q_proj`, `v_proj`, etc., del mecanismo de atención) y también puede incluir capas de proyección relacionadas con el estado o la acción. Si necesitas seleccionar otras capas, usa `--peft.target_modules` para especificarlas.
 
-Los patrones habituales incluyen:
+Entre los patrones habituales se incluyen:
 
 1) Mediante una lista de sufijos de nombres de módulos (ejemplo):
 
@@ -1681,9 +1682,9 @@ Si quieres que determinados módulos se «entrenen por completo» (en lugar de l
 --peft.full_training_modules="['state_proj']"
 ```
 
-**Recomendaciones sobre la tasa de aprendizaje (valores basados en la experiencia)**
+**Recomendaciones para la tasa de aprendizaje (valores basados en la experiencia)**
 
-La tasa de aprendizaje de LoRA suele ser un orden de magnitud mayor que la del ajuste fino completo (según la experiencia habitual: unas 10 veces mayor). Por ejemplo, el ajuste fino completo suele usar `1e-4`, mientras que LoRA puede comenzar con `1e-3`; si tienes activada la reducción de la tasa de aprendizaje mediante un planificador, también suele establecerse una tasa final cercana a `1e-4` como referencia.
+La tasa de aprendizaje de LoRA suele ser un orden de magnitud mayor que la del ajuste fino completo (según la experiencia habitual: unas 10 veces mayor). Por ejemplo, el ajuste fino completo suele usar `1e-4`, mientras que LoRA puede comenzar con `1e-3`; si tienes activada la reducción programada de la tasa de aprendizaje, también se suele establecer una tasa final cercana a `1e-4` como referencia.
 
 </TabItem>
 
@@ -1711,39 +1712,39 @@ accelerate launch \
   --policy.repo_id=${HF_USER}/my_trained_policy \
   --output_dir=outputs/train/act_multi_gpu \
   --job_name=act_multi_gpu \
-  --trackio.enable=true
+  --wandb.enable=true
 ```
 
-Explicación de los parámetros clave:
+Explicación de los parámetros clave de accelerate:
 
 - `--multi_gpu`: Activa el entrenamiento con varias GPU
 - `--num_processes=2`: Número de GPU que se utilizarán (normalmente coincide con el número de GPU)
-- `--accelerator.mixed_precision=fp16`: Establece la precisión mixta en `lerobot-train` (`fp16` o `bf16`); el entrenamiento distribuido de modelos grandes también admite FSDP2/HSDP mediante `--parallelism.dp_shard` y `--parallelism.dp_replicate`
+- `--mixed_precision=fp16`: Usa precisión mixta fp16 (o bf16 si tu hardware lo admite)
 
-Ten en cuenta que **bf16 requiere compatibilidad de hardware** y no está disponible en todas las GPU.
+Ten en cuenta que **bf16 requiere compatibilidad del hardware** y no está disponible en todas las GPU.
 
-| Tipo de precisión | Compatibilidad de hardware |
+| Tipo de precisión | Compatibilidad del hardware |
 | -- | -- |
 | fp16 | Compatible con casi todas las GPU de NVIDIA |
 | bf16 | Solo compatible con GPU más recientes (arquitectura Ampere y posteriores) |
 
-Si tu GPU no admite bf16, elige fp16 en la configuración de Accelerate o especifica fp16 explícitamente en la línea de comandos.
+Si tu GPU no admite bf16, elige fp16 en la configuración de accelerate o especifica fp16 explícitamente en la línea de comandos.
 
 **Segundo método: uso de un archivo de configuración de Accelerate (opcional)**
 
-Si entrenas con varias GPU con frecuencia, puedes guardar la configuración de entrenamiento anterior para evitar introducirla repetidamente en la línea de comandos.
+Si entrenas con varias GPU con frecuencia, puedes guardar la configuración de entrenamiento anterior para evitar introducir repetidamente los argumentos en la línea de comandos.
 
-> **Consejo**: Si no entiendes esta sección o solo quieres empezar rápidamente,
+> **Consejo**: Si no entiendes esta sección o simplemente quieres empezar rápidamente,
 > **puedes omitirla y usar el primer método (argumentos de línea de comandos).**
 
 El propósito de `accelerate config` es:
 
 **Guardar tu entorno de hardware (número de GPU, precisión mixta, etc.) en un archivo de configuración,
-para que no tengas que volver a introducir estos parámetros cada vez que ejecutes `accelerate launch` en el futuro.**
+para que no tengas que introducir repetidamente estos parámetros al ejecutar `accelerate launch` en el futuro.**
 
-No cambia la lógica de entrenamiento de LeRobot; solo reduce la introducción repetitiva de parámetros.
+No cambia ninguna lógica de entrenamiento de LeRobot; solo reduce la introducción repetitiva de parámetros.
 
-Si solo **usas varias GPU ocasionalmente**, o es tu primer intento, **no hay ningún problema en no usarlo**.
+Si solo **usas varias GPU ocasionalmente**, o es tu primer intento, **puedes prescindir de él sin problema**.
 
 ---
 
@@ -1760,7 +1761,7 @@ Durante el proceso de configuración interactiva, para el caso habitual de varia
 - Número de procesos: Número de GPU que se utilizarán (normalmente coincide con el número de GPU)
 - Identificadores de GPU que se utilizarán: Pulsa Intro directamente (significa que se usarán todas las GPU)
 - Precisión mixta:
-  - Es preferible fp16
+  - Preferiblemente fp16
   - Si confirmas que la GPU admite bf16, también puedes elegir bf16
 
 Después de la configuración, puedes entrenar con:
@@ -1772,12 +1773,12 @@ accelerate launch $(which lerobot-train) \
   --policy.repo_id=${HF_USER}/my_trained_policy \
   --output_dir=outputs/train/act_multi_gpu \
   --job_name=act_multi_gpu \
-  --trackio.enable=true
+  --wandb.enable=true
 ```
 
 **Impacto del entrenamiento con varias GPU en los parámetros de entrenamiento y estrategias de ajuste**
 
-LeRobot no ajusta automáticamente la tasa de aprendizaje ni los pasos de entrenamiento en función del número de GPU, para evitar cambiar el comportamiento del entrenamiento sin que el usuario lo sepa. Esto difiere de otros marcos de entrenamiento distribuido de uso habitual.
+LeRobot no ajusta automáticamente la tasa de aprendizaje ni los pasos de entrenamiento en función del número de GPU, para evitar cambiar el comportamiento del entrenamiento sin que el usuario lo sepa. Esto difiere de otros entornos de entrenamiento distribuido de uso habitual.
 
 Si quieres **ajustar los hiperparámetros para el entrenamiento con varias GPU**, debes hacerlo manualmente siguiendo estos pasos.
 
@@ -1785,7 +1786,7 @@ Si quieres **ajustar los hiperparámetros para el entrenamiento con varias GPU**
 
 Dado que el uso de varias GPU aumenta el tamaño efectivo del lote (tamaño del lote × número de GPU):
 
-(Para entenderlo de forma intuitiva: si entrenar es como caminar, una GPU da un paso de un metro y dos GPU dan un paso de dos metros. Para recorrer la misma distancia (el total de datos aprendidos por el modelo), el entrenamiento con dos GPU debería reducir los pasos a la mitad. Del mismo modo, con n GPU = 1/n.)
+(Para entenderlo de forma intuitiva: si entrenar es como caminar, una GPU da un paso de un metro y dos GPU dan un paso de dos metros. Para recorrer la misma distancia (el total de datos aprendidos por el modelo), el entrenamiento con dos GPU debería reducir los pasos a la mitad. Del mismo modo, con n GPU se necesitan 1/n de los pasos).
 
 Por lo tanto, al entrenar con varias GPU, debes reducir adecuadamente el número de pasos de entrenamiento.
 
@@ -1804,15 +1805,15 @@ accelerate launch --num_processes=2 $(which lerobot-train) \
   --batch_size=8 \
   --steps=50000 \
   --dataset.repo_id=lerobot/pusht \
-  --policy.type=act
+  --policy=act
 ```
 
 **Impacto en la tasa de aprendizaje y estrategia de ajuste**
 
-Al usar varias GPU, cada actualización de paso utiliza más muestras.
+Al usar varias GPU, cada actualización de un paso utiliza más muestras.
 
 Si quieres mantener una «velocidad de aprendizaje» del modelo similar a la de una sola GPU,
-normalmente debes aumentar la tasa de aprendizaje en proporción al número de GPU.
+normalmente debes aumentar la tasa de aprendizaje proporcionalmente al número de GPU.
 
 - Nueva tasa de aprendizaje = tasa de aprendizaje con una GPU × número de GPU
 
@@ -1825,151 +1826,187 @@ al usar 2 GPU, puedes cambiarla a 2e-4:
 accelerate launch --num_processes=2 $(which lerobot-train) \
   --optimizer.lr=2e-4 \
   --dataset.repo_id=lerobot/pusht \
-  --policy.type=act
+  --policy=act
 ```
 
 Nota:
 
 Estas no son reglas obligatorias, sino buenas prácticas habituales.
 
-Si no sabes cómo ajustar los valores, también puedes:
+Si no sabes cómo ajustarlos, también puedes:
 
 - Mantener la tasa de aprendizaje sin cambios
 - Mantener los pasos de entrenamiento sin cambios
 
 Siempre que el proceso de entrenamiento sea estable, los resultados seguirán siendo utilizables.
 
-Para obtener información sobre configuraciones más avanzadas y resolución de problemas, consulta la documentación de [Accelerate](https://huggingface.co/docs/accelerate/index). Si quieres saber más sobre el entrenamiento con un gran número de GPU, consulta esta excelente guía: [Ultrascale Playbook](https://github.com/huggingface/ultrascale-playbook).
+Para obtener información sobre configuraciones avanzadas y resolución de problemas, consulta la documentación de [Accelerate](https://huggingface.co/docs/accelerate/index). Si quieres saber más sobre el entrenamiento con un gran número de GPU, consulta esta excelente guía: [Ultrascale Playbook](https://github.com/huggingface/ultrascale-playbook).
 </TabItem>
 
-<TabItem value="async-inference" label="Inferencia remota (opcional)">
+<TabItem value="async-inference" label="Inferencia asíncrona (opcional)">
 
-Sin inferencia remota, LeRobot ejecuta la inferencia síncrona localmente: la política predice un bloque de acciones, lo ejecuta y espera la siguiente predicción. En modelos más grandes (como los VLA o los modelos de acción del mundo), esto introduce pausas perceptibles mientras se esperan nuevos bloques. LeRobot v0.7.0 elimina el módulo heredado `lerobot.async_inference` y el extra `lerobot[async]`, y los sustituye por una arquitectura de inferencia remota basada en **Zenoh** (`lerobot[remote]` + `lerobot-policy-server` + `lerobot-rollout --inference.type=remote`). Esto permite que un ordenador ligero del robot gestione los motores y las cámaras mientras un servidor con GPU de alta capacidad de cómputo calcula bloques de acciones de forma asíncrona.
+Sin inferencia asíncrona, el flujo de control de LeRobot puede entenderse como una inferencia secuencial o síncrona convencional: la política predice un bloque de acciones, lo ejecuta y luego espera la siguiente predicción. En modelos más grandes, esto puede causar pausas perceptibles mientras el robot espera nuevos bloques de acciones. El objetivo de la inferencia asíncrona es permitir que el robot ejecute el bloque de acciones actual mientras calcula previamente el siguiente, lo que reduce el tiempo de inactividad y mejora la capacidad de respuesta. La inferencia asíncrona se aplica a las políticas compatibles con LeRobot que generan bloques de acciones, como ACT, OpenVLA, Pi0 y SmolVLA. Dado que la inferencia y el control real están desacoplados, la inferencia asíncrona también permite utilizar equipos más potentes para realizar la inferencia del robot de forma remota.
 
-Conceptos básicos:
+Puedes obtener más información sobre la inferencia asíncrona en esta [entrada del blog](https://huggingface.co/blog/async-robot-inference) de Hugging Face.
 
-- **Cliente (`lerobot-rollout --inference.type=remote`)**: Se conecta al brazo robótico y a las cámaras, envía observaciones (imágenes, estado del robot, etc.) al servidor de políticas y ejecuta fluidamente los bloques de acciones recibidos.
-- **Servidor (`lerobot-policy-server`)**: Se ejecuta en una máquina equipada con GPU (estación de trabajo local, servidor LAN o equipo con GPU en la nube), carga el punto de control de la política y transmite al cliente los bloques de acciones predichos.
-- **Bloque de acciones**: Una secuencia de comandos de acción del robot predicha por el servidor de políticas.
+Presentemos algunos conceptos básicos:
 
-**Tres escenarios de despliegue de inferencia remota**
+- **Cliente**: Se conecta al brazo robótico y a las cámaras, recopila observaciones (imágenes, pose del robot, etc.) y las envía al servidor; también recibe bloques de acciones del servidor y los ejecuta en orden.
+- **Servidor**: El dispositivo que proporciona capacidad de cómputo. Recibe datos de las cámaras y del robot, infiere (calcula) bloques de acciones y los envía de vuelta al cliente. Puede ser el mismo dispositivo conectado al robot y a las cámaras, otro ordenador en la misma LAN o un servidor en la nube.
+- **Bloque de acciones**: Una serie de comandos de acción para el brazo robótico, generados por la política mediante inferencia en el servidor.
+- **Inferencia síncrona**: Se predice un bloque y se ejecuta; el robot tendrá intervalos de inactividad mientras espera que se infiera el siguiente bloque. Cuando el modelo es más grande y la capacidad de cómputo es insuficiente, el intervalo de inferencia es considerable: el brazo se mueve, se detiene durante la inferencia y vuelve a moverse.
+- **Inferencia asíncrona**: A diferencia de la inferencia síncrona, mientras el robot ejecuta el bloque actual, el servidor ya está calculando el siguiente; las partes superpuestas se combinan para lograr un control con mayor capacidad de respuesta.
 
-**1. Despliegue en una sola máquina**
+**Tres escenarios de despliegue de inferencia asíncrona**
 
-El robot, las cámaras, el cliente y el servidor funcionan en la misma máquina utilizando el punto de conexión local predeterminado `tcp/127.0.0.1:7447`.
+**1. Despliegue en un solo equipo**
+
+El robot, las cámaras, el cliente y el servidor están todos en el mismo dispositivo.
+Este es el caso más sencillo: el servidor escucha en 127.0.0.1 y el cliente también se conecta a 127.0.0.1:puerto. Los ejemplos de comandos de la documentación oficial siguen este escenario.
 
 **2. Despliegue en LAN**
 
-El robot y las cámaras se conectan a una máquina ligera, mientras que `lerobot-policy-server` se ejecuta en una estación de trabajo con GPU en la misma LAN. Configura la dirección de escucha del servidor en `server.yaml` y apunta el cliente a `--inference.endpoint=tcp/<LAN_IP_address>:7447`.
+El robot y las cámaras se conectan a un dispositivo ligero, y el servidor de la política se ejecuta en otro dispositivo con gran capacidad de cómputo en la misma LAN.
+En este caso, el servidor debe escuchar en una dirección accesible para otros equipos, y el cliente debe conectarse a la IP del servidor en la LAN, no a 127.0.0.1.
 
 **3. Despliegue entre redes / en la nube**
 
-El servidor de políticas se ejecuta en un equipo con GPU en la nube y el cliente se conecta mediante `tcp/<server_public_IP>:7447` (se recomienda usar una VPN o un túnel SSH).
+El servidor de la política se ejecuta en un equipo en la nube accesible públicamente, y el cliente se conecta a través de una red pública.
+Este enfoque permite aprovechar GPU más potentes en equipos en la nube. Con buenas condiciones de red, el tiempo de ida y vuelta (latencia de red) puede ser relativamente pequeño en comparación con el tiempo de inferencia, pero esto depende de tu entorno de red real.
 
-> Nota de seguridad: Evita exponer los puertos de inferencia directamente a Internet; utiliza una VPN, un túnel SSH o restringe las reglas del grupo de seguridad a la IP de tu cliente.
+> Nota de seguridad: El flujo de inferencia asíncrona de LeRobot presenta riesgos relacionados con gRPC sin autenticación y la deserialización de pickle. Si el servidor aloja información o servicios importantes, no se recomienda exponer el servicio directamente a Internet al desplegarlo en una red pública. Una opción más segura es utilizar una VPN, un túnel SSH o, como mínimo, restringir las IP de origen del grupo de seguridad a la IP pública de tu cliente.
 
-**Inicio del despliegue de inferencia remota**
+**Inicio del despliegue de inferencia asíncrona**
 
 **Paso 1: Configuración del entorno**
 
-Instala el extra opcional `remote` tanto en el cliente como en el servidor (e instala en el servidor cualquier extra específico del modelo, como `pi` o `smolvla`):
+Primero, instala con pip las dependencias adicionales necesarias para la inferencia asíncrona. Tanto el cliente como el servidor necesitan tener lerobot instalado con la dependencia adicional:
 
 ```bash
-pip install -e ".[remote]"
+pip install -e ".[async]"
 ```
 
 **Paso 2: Configuración y comprobación de la red**
 
-**1. Problemas de proxy**
+**1. Problemas con el proxy**
 
-Si tu terminal tiene configuradas variables de entorno de proxy y se producen problemas de conexión, desactívalas temporalmente:
+Si tu terminal tiene configuradas variables de entorno de proxy y se producen problemas de conexión, puedes desactivarlas temporalmente:
 
 ```bash
 unset http_proxy https_proxy ftp_proxy all_proxy HTTP_PROXY HTTPS_PROXY FTP_PROXY ALL_PROXY
 ```
 
-Nota: Este comando solo afecta a la sesión actual del terminal.
+Nota: El comando anterior solo afecta a la sesión actual de la terminal. Si abres una nueva ventana de terminal, tendrás que ejecutarlo de nuevo.
 
 **2. Permitir puertos en el cortafuegos / los grupos de seguridad**
 
-- Despliegue en una sola máquina: Normalmente se puede omitir.
-- Despliegue en LAN: Permite el puerto de escucha de Zenoh (por defecto `7447`) en el servidor:
+- Despliegue en un solo equipo: Normalmente se puede omitir.
+- Despliegue en LAN: Debes permitir el puerto de escucha en el servidor.
+  Ejemplo para permitir un puerto de escucha en la LAN (ejecutar en el servidor):
 
 ```bash
-sudo ufw allow 7447/tcp
+sudo ufw allow 8080/tcp
 ```
 
-- Despliegue en la nube: Permite el puerto `7447` (o el puerto personalizado configurado en `server.yaml`) en el grupo de seguridad de la nube y restringe las IP de origen.
+- Despliegue en la nube: Debes permitir el puerto en el grupo de seguridad del servidor en la nube y, preferiblemente, restringir las IP de origen.
 
-**3. Prueba de conexión**
+Si se ejecuta en un servidor en la nube:
+Permite el puerto 8080 en el grupo de seguridad de la página de administración del servidor, o utiliza otro puerto que ya esté permitido. Los métodos varían según el proveedor de la nube.
 
-- Despliegue en una sola máquina: Omite este paso.
-- Despliegue en LAN / en la nube: Comprueba la conectividad desde el cliente hasta el puerto del servidor:
+**3. Confirmar la dirección IP**
+
+En un despliegue en un solo equipo se puede omitir este paso (la IP siempre es 127.0.0.1).
+
+**4. Prueba de conexión**
+
+- Despliegue en un solo equipo: Omite este paso.
+- Despliegue en LAN / en la nube: Se recomienda comprobar si el cliente puede acceder al puerto del servidor:
 
 ```bash
-nc -vz <LAN_IP_address> 7447
+nc -vz <LAN_IP_address> 8080
 ```
 
 ```bash
-nc -vz <server_public_IP> 7447
+nc -vz <server_public_IP> 8080
 ```
 
-**Paso 3: Iniciar el servidor de políticas (`lerobot-policy-server`)**
+**Paso 3: Iniciar el servicio**
 
-Copia la plantilla de configuración oficial `server.yaml` y ajusta la ruta del modelo, el dispositivo, los FPS de las acciones y el punto de conexión de escucha de Zenoh según sea necesario (para el despliegue en LAN o en la nube, establece la dirección de escucha en una IP accesible o en `0.0.0.0`):
+**Escenario A: Despliegue en un solo equipo**
+
+Inicia el servicio local en una terminal:
 
 ```bash
-cp examples/remote_inference/server.yaml server.yaml
+python -m lerobot.async_inference.policy_server \
+  --model_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
+  --server_address=127.0.0.1:8080
 ```
 
-Inicia el servidor de políticas (cada campo YAML admite sobrescrituras anidadas mediante la CLI):
+Una vez iniciado correctamente, debes mantener esta terminal abierta y abrir una nueva para ejecutar otros comandos.
+
+**Escenario B: Despliegue en LAN**
+
+Ejecuta en el servidor:
 
 ```bash
-lerobot-policy-server \
-  --config_path=server.yaml \
-  --model.repo_or_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
-  --model.device=cuda \
-  --execution.idle_timeout_s=10
+python -m lerobot.async_inference.policy_server \
+  --model_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
+  --server_address=0.0.0.0:8080
 ```
 
-Mantén este terminal abierto y abre uno nuevo para el cliente del robot.
+Cuando el cliente se conecte, `--server_address` debe utilizar la dirección IP del servidor en la LAN: `<LAN_IP_address>:8080`.
 
-**Paso 4: Iniciar el cliente del robot (`lerobot-rollout --inference.type=remote`)**
+**Escenario C: Despliegue en un servidor en la nube**
 
-Ejecuta el siguiente comando en el ordenador del robot (usa `tcp/127.0.0.1:7447` para una sola máquina o `tcp/<server_IP>:7447` para LAN o la nube; omite `--policy.path` cuando uses inferencia remota):
+Ejecuta en el servidor:
 
 ```bash
-lerobot-rollout \
-  --inference.type=remote \
-  --inference.endpoint=tcp/127.0.0.1:7447 \
-  --inference.mode=chunk \
-  --inference.chunk_merge=aligned \
+python -m lerobot.async_inference.policy_server \
+  --model_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
+  --server_address=0.0.0.0:8080
+```
+
+Cuando el cliente se conecte, `--server_address` debe utilizar la dirección IP pública del servidor: `<server_public_IP>:8080`.
+
+**Paso 4: Elegir los parámetros de inferencia**
+
+Ejecuta en el cliente:
+
+```bash
+python -m lerobot.async_inference.robot_client \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.id=follower1 \
   --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-  --fps=30 \
-  --task="Put lego brick into the transparent box" \
-  --display_data=false
+  --robot.id=follower1 \
+  --server_address=127.0.0.1:8080 \
+  --actions_per_chunk=50 \
+  --chunk_size_threshold=0.5 \
+  --fixed_update_fps=30 \
+  --visualize_action_queue=false
 ```
 
 Explicación de los parámetros principales:
 
-- `--inference.type=remote`: Activa la inferencia remota mediante `lerobot-policy-server`.
-- `--inference.endpoint`: Punto de conexión Zenoh del servidor de políticas (`tcp/127.0.0.1:7447` localmente o `tcp/<server_IP>:7447` a través de LAN o la nube).
-- `--inference.mode=chunk`: Recibe y ejecuta bloques de acciones del servidor.
-- `--inference.chunk_merge=aligned`: Alinea y combina suavemente los bloques de acciones superpuestos.
-- `--fps`: Frecuencia del bucle de control del cliente (debe coincidir con los FPS del conjunto de datos y con `execution.action_fps` en `server.yaml`).
+- `--server_address`: Dirección del servidor. Utiliza `127.0.0.1:port` para un solo equipo y la IP del servidor para LAN o la nube.
+- `--actions_per_chunk`: Tamaño de cada bloque de acciones (número de acciones). Los valores más altos implican una menor frecuencia de inferencia, pero resultados más estables por inferencia; los valores más bajos implican un movimiento más fluido, pero una mayor carga de inferencia en el servidor.
+- `--chunk_size_threshold`: Umbral de combinación entre los bloques de acciones antiguo y nuevo. Cuando el bloque antiguo se ha ejecutado hasta esta proporción, comienza la combinación con el nuevo bloque.
+- `--fixed_update_fps`: Frecuencia de envío de comandos de control, que determina la fluidez del movimiento del brazo robótico.
+- `--visualize_action_queue`: Indica si se visualiza el tamaño de la cola de acciones durante la ejecución. Al activarlo, puedes ver de forma más intuitiva si la cola se vacía con frecuencia, lo que te ayuda a ajustar actions_per_chunk y chunk_size_threshold.
 
 **Paso 5: Ajustar los parámetros según el comportamiento del robot**
 
-El equilibrio clave en la inferencia remota consiste en garantizar que el servidor genere bloques de acciones al menos tan rápido como el cliente los consume. Si el movimiento presenta interrupciones, comprueba la latencia de la red, optimiza la inferencia en el servidor (por ejemplo, GPU / `bfloat16`) o ajusta `--inference.chunk_merge` y `--fps`.
+En la inferencia asíncrona hay dos parámetros adicionales que no están presentes en la inferencia síncrona y que deben ajustarse:
+
+- `--actions_per_chunk`: Tamaño de cada bloque de acciones. Si el movimiento del robot es entrecortado o brusco, aumenta este valor; si la respuesta del robot presenta un retraso perceptible, disminúyelo.
+- `--chunk_size_threshold`: Umbral de combinación entre los bloques de acciones antiguo y nuevo. Normalmente se empieza probando con `0.5`.
+
+La inferencia asíncrona requiere un equilibrio: la velocidad de generación de bloques de acciones del servidor debe ser mayor o igual que la velocidad de consumo del cliente. De lo contrario, la cola de acciones se vaciará y el robot comenzará a moverse de forma entrecortada (esto se puede observar cuando la curva de visualización de la cola llega al mínimo).
 
 </TabItem>
 </Tabs>
 
-Para reanudar el entrenamiento desde un punto de control, aquí tienes un comando de ejemplo para reanudarlo desde el punto de control `last` de la política `act_rebot_test`:
+Para reanudar el entrenamiento desde un punto de control, aquí tienes un ejemplo de comando para reanudarlo desde el punto de control `last` de la política `act_rebot_test`:
 
 ```bash
 lerobot-train \
@@ -1979,7 +2016,7 @@ lerobot-train \
 
 ## Preguntas frecuentes
 
-- Si sigues este tutorial de la documentación, clona con git el repositorio de GitHub recomendado `https://github.com/Seeed-Projects/lerobot.git`. El repositorio recomendado en esta documentación es una versión estable verificada; el repositorio oficial de LeRobot se actualiza continuamente a la versión más reciente, lo que puede causar problemas imprevistos, como diferentes versiones de conjuntos de datos, comandos distintos, etc.
+- Si sigues el tutorial de esta documentación, clona con git el repositorio de GitHub recomendado `https://github.com/Seeed-Projects/lerobot.git`. El repositorio recomendado en esta documentación es una versión estable verificada; el repositorio oficial de LeRobot se actualiza continuamente a la versión más reciente, lo que puede causar problemas imprevistos, como diferencias en las versiones de los conjuntos de datos, los comandos, etc.
 
 - Si encuentras:
 
@@ -1987,7 +2024,7 @@ lerobot-train \
   Could not connect on port "/dev/ttyUSB0" or "/dev/ttyACM0"
   ```
 
-  Y puedes ver que el dispositivo existe al ejecutar `ls /dev/ttyUSB*` o `ls /dev/ttyACM*`, significa que olvidaste conceder permisos al puerto serie. Introduce `sudo chmod 666 /dev/ttyUSB* /dev/ttyACM*` en el terminal para solucionarlo.
+  Y puedes ver que el dispositivo existe al ejecutar `ls /dev/ttyUSB*` o `ls /dev/ttyACM*`, significa que olvidaste conceder permisos para el puerto serie. Introduce `sudo chmod 666 /dev/ttyUSB* /dev/ttyACM*` en la terminal para solucionarlo.
 
 - Si encuentras:
 
@@ -1997,21 +2034,21 @@ lerobot-train \
 
   Instala ffmpeg 7.1.1 mediante `conda install ffmpeg=7.1.1 -c conda-forge`.
 
-- Entrenar ACT con 50 conjuntos de datos tarda aproximadamente 6 horas en un portátil con una RTX 3060 (8 GB), y unas 2-3 horas en ordenadores con GPU RTX 4090 o A100.
+- Entrenar ACT con 50 conjuntos de datos tarda aproximadamente 6 horas en un portátil con una RTX 3060 (8 GB), y entre 2 y 3 horas en equipos con GPU RTX 4090 o A100.
 
-- Durante la recopilación de datos, asegúrate de que la posición y el ángulo de la cámara, así como la iluminación ambiental, sean estables. Reduce la cantidad de elementos de fondo inestables y peatones captados por la cámara, ya que los cambios excesivos en el entorno de despliegue pueden impedir que el brazo robótico agarre correctamente.
+- Durante la recopilación de datos, asegúrate de que la posición y el ángulo de la cámara, así como la iluminación ambiental, sean estables. Reduce la cantidad de elementos inestables del fondo y de peatones captados por la cámara, ya que los cambios excesivos en el entorno de despliegue pueden impedir que el brazo robótico agarre correctamente.
 
-- En el comando de recopilación de datos, asegúrate de que el parámetro `num-episodes` esté configurado para recopilar suficientes datos. No pauses manualmente el proceso a mitad de camino, ya que la media y la varianza de los datos, necesarias para el entrenamiento, solo se calculan una vez completada la recopilación.
+- En el comando de recopilación de datos, asegúrate de configurar el parámetro `num-episodes` para recopilar suficientes datos. No interrumpas el proceso manualmente, ya que la media y la varianza de los datos, necesarias para el entrenamiento, solo se calculan una vez completada la recopilación.
 
-- Si el programa indica que no puede leer los datos de imagen de la cámara USB, asegúrate de que la cámara USB no esté conectada a través de un concentrador. La cámara USB debe estar conectada directamente al dispositivo para garantizar una transmisión rápida de imágenes.
+- Si el programa indica que no puede leer los datos de imagen de la cámara USB, asegúrate de que la cámara USB no esté conectada a través de un concentrador. La cámara USB debe conectarse directamente al dispositivo para garantizar una transmisión rápida de imágenes.
 
 :::tip
-Si encuentras problemas de software o de dependencias del entorno que no puedes resolver, además de consultar la sección de preguntas frecuentes al final de este tutorial, informa del problema lo antes posible en la [plataforma LeRobot](https://github.com/huggingface/lerobot) o en el [canal de Discord de LeRobot](https://discord.gg/8TnwDdjFGU).
+Si encuentras problemas de software o de dependencias del entorno que no puedas resolver, además de consultar la sección de preguntas frecuentes al final de este tutorial, informa del problema lo antes posible a la [plataforma LeRobot](https://github.com/huggingface/lerobot) o al [canal de Discord de LeRobot](https://discord.gg/8TnwDdjFGU).
 :::
 
 ## Referencias
 
-Wiki en inglés de Seeed Studio: [Cómo usar el brazo robótico SO100Arm en Lerobot](https://wiki.seeedstudio.com/es/lerobot_so100m/)
+Wiki de Seeed Studio en inglés: [Cómo usar el brazo robótico SO100Arm en Lerobot](https://wiki.seeedstudio.com/es/lerobot_so100m/)
 
 Proyecto TheRobotStudio: [SO-ARM10x](https://github.com/TheRobotStudio/SO-ARM100)
 
@@ -2031,7 +2068,7 @@ Dnsty: [Jetson Containers](https://github.com/dusty-nv/jetson-containers/tree/ma
 
 ## Soporte técnico y debate sobre productos
 
-¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte distintas opciones de soporte y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte distintas formas de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
