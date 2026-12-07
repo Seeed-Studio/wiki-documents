@@ -179,6 +179,27 @@ const sidebars = {
           },
           {
             type: 'category',
+            label: 'reComputer J601',
+            items: [
+              {
+                type: 'doc',
+                id: 'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J601/cn_reComputer_J601_Getting_Started',
+                label: '入门指南',
+              },
+              {
+                type: 'doc',
+                id: 'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J601/cn_reComputer_J601_Hardware_and_Interface_Usage',
+                label: '硬件与接口',
+              },
+              {
+                type: 'doc',
+                id: 'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J601/cn_reComputer_J601_Application',
+                label: '应用',
+              },
+            ],
+          },
+          {
+            type: 'category',
             label: 'reComputer Robotics J50',
             items: [
               'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Robotics_J50/cn_reComputer_Robotics_J501_Getting_Started',
