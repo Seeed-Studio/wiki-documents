@@ -8,7 +8,7 @@ keywords:
   - muse.ai
   - AI voice assistant
   - Muse Gadget SDK
-image: https://files.seeedstudio.com/wiki/Watcher_Muse/muse_watcher_scene_ready.jpg
+image: https://files.seeedstudio.com/wiki/Watcher_Muse/muse_watcher_scene_ready.webp
 slug: /sensecap_watcher_for_muse
 sidebar_position: 9
 last_update:
@@ -92,7 +92,7 @@ Now flash the Muse firmware with the [web flasher](https://seeed-projects.github
 
 7. When the flash finishes, the Watcher reboots into Muse and shows **Set up Wi-Fi** with its `MuseGadget-XXXXXX` name.
 
-To return to the stock Seeed firmware later: flash it back with [Flash Download Tool](https://wiki.seeedstudio.com/flash_watcher_agent_firmware/), then restore the backup with `python3 tools/muse/paced_esptool.py --chip esp32s3 -p PORT write-flash 0x9000 nvsfactory.bin`.
+To return to the stock Seeed firmware later: follow the Watcher [getting started guide](https://wiki.seeedstudio.com/getting_started_with_watcher/) to re-flash the stock agent firmware, then restore the backup with `python3 tools/muse/paced_esptool.py --chip esp32s3 -p PORT write-flash 0x9000 nvsfactory.bin`.
 
 ## Step 2: Bind the device in the Muse app
 

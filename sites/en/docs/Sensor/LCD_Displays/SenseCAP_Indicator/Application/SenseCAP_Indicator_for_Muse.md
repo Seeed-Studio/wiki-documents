@@ -7,7 +7,7 @@ keywords:
   - muse.ai
   - AI assistant
   - Muse Gadget SDK
-image: https://files.seeedstudio.com/wiki/SenseCAP/SenseCAP_Indicator/muse/indicator_muse_scene.jpg
+image: https://files.seeedstudio.com/wiki/SenseCAP/SenseCAP_Indicator/muse/indicator_muse_scene.webp
 slug: /sensecap_indicator_for_muse
 sidebar_position: 10
 last_update:
@@ -38,7 +38,7 @@ This page walks you through the whole journey:
 
 ## Prerequisites
 
-- SenseCAP Indicator (D1, D1S, D1Pro) 
+- SenseCAP Indicator (D1, D1S, D1Pro, D1L) — air-sensor features need a D1S or D1Pro
 - USB Type-C data cable
 - The Muse app, logged in with your muse.ai account
 - A 2.4 GHz Wi-Fi network (enterprise networks with secondary authentication are not supported)
@@ -235,7 +235,7 @@ What you should see: Muse confirms the start, the Indicator's display counts dow
 
 ### Stock firmware vs. your firmware: who designs the experience?
 
-The pomodoro app also shows where the line between Muse and your code sits. Ask a Indicator running the **stock web-flasher firmware** to start a pomodoro and you get something completely different: `pomodoro.start` is not in that device's toolbox, so Muse improvises — it picks whatever generic commands the stock firmware advertises, and it designs what appears on the screen by itself. That is the stock experience: **Muse does the designing**, and it is different every time.
+The pomodoro app also shows where the line between Muse and your code sits. Ask an Indicator running the **stock web-flasher firmware** to start a pomodoro and you get something completely different: `pomodoro.start` is not in that device's toolbox, so Muse improvises — it picks whatever generic commands the stock firmware advertises, and it designs what appears on the screen by itself. That is the stock experience: **Muse does the designing**, and it is different every time.
 
 Modify the SDK and the roles shift. Your `pomodoro.start` puts a purpose-built tool in Muse's hands: the countdown UI is fixed, deterministic and repeatable — *you* designed that part — while Muse still owns the part it is good at, deciding **when** to call the command and phrasing the answer for the user. The device advertises what it *can* do; the AI decides *when* to do it. You never program Muse itself — you give it better tools.
 
@@ -262,7 +262,7 @@ Deeper references when you need them: [esp32/AGENTS.md](https://github.com/Seeed
 - **[Muse Gadget Web Flasher](https://seeed-projects.github.io/seeedstudio-muse-gadget-sdk/)** — the browser-based flashing tool used in Step 1
 - **[SDK tokens](https://gadgets.muse.ai/settings/sdk-tokens)** — create and manage your Muse SDK tokens
 - **[Gadget SDK Terms](https://gadgets.muse.ai/sdk-terms)** — the SDK terms of use
-- **[SenseCAP Indicator wiki](https://wiki.seeedstudio.com/SenseCAP_Indicator_Get_Started/)** — the Indicator's main product page
+- **[SenseCAP Indicator wiki](https://wiki.seeedstudio.com/Sensor/SenseCAP/SenseCAP_Indicator/Get_started_with_SenseCAP_Indicator/)** — the Indicator's main product page
 
 ## Tech Support & Product Discussion
 
