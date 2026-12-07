@@ -274,8 +274,8 @@ Some GPIO labels in these system diagrams differ from the v1.2 schematic pin ass
 **Dev Kit Power Block Diagram**
 
 <p style={{textAlign: 'center'}}>
-  <a href="/img/wio-tracker-l1-1w/power-block.svg" target="_blank" rel="noopener noreferrer">
-    <img src="/img/wio-tracker-l1-1w/power-block.svg" alt="Wio Tracker L1 1W v1.2 power diagram: USB-C and solar inputs feed the BQ25616 charger, with 4.2 V battery charging at approximately 1.2 A, a main power switch, 3.3 V supplies, and a switched 5 V Grove boost rated at 200 mA maximum" width={900} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
+  <a href="https://files.seeedstudio.com/wiki/1W/power-block.svg" target="_blank" rel="noopener noreferrer">
+    <img src="https://files.seeedstudio.com/wiki/1W/power-block.svg" alt="Wio Tracker L1 1W v1.2 power diagram: USB-C and solar inputs feed the BQ25616 charger, with 4.2 V battery charging at approximately 1.2 A, a main power switch, 3.3 V supplies, and a switched 5 V Grove boost rated at 200 mA maximum" width={900} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
   </a>
 </p>
 
