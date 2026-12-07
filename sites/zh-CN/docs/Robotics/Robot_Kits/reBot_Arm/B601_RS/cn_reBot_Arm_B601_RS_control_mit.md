@@ -61,6 +61,10 @@ import '/src/css/rebot-wiki-style.css';
 
 本教程帮助你完成：环境准备 → CAN 配置 → 运行示例 → 作为库二次开发。
 
+<div className="video-container">
+  <iframe width="900" height="600" src="https://player.bilibili.com/player.html?bvid=BV1QQsv6DEDP&autoplay=0&muted=1" title="reBot Arm B601-RS 电机 SDK：Python 控制关节与夹爪" frameBorder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
+
 :::caution 重要安全提示
 - **本项目仅提供控制接口，不包含软件关节限位或工作空间限位。** 你设置的目标角度会直接下发给电机。
 - **请将机械臂限制在约 70% 工作空间内运行。** 超出工作空间长时间停留可能导致二号关节电机进入堵转保护，机械臂可能掉落。

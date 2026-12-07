@@ -1,10 +1,10 @@
 ---
-description: reCamera Pro でカスタム AI モデルをデプロイする方法を選択します — 事前学習済み RKNN モデルをアップロードする、SenseCraft で ONNX を変換する、またはローカルで RKNN-Toolkit2 を使用します。
-title: モデルデプロイメントパスを選択する
+description: reCamera Pro にカスタム AI モデルをデプロイする方法を選択します。学習済み RKNN モデルのアップロード、SenseCraft による ONNX の変換、またはローカルでの RKNN-Toolkit2 の使用が可能です。
+title: モデルのデプロイ方法を選択する
 keywords:
   - reCamera
   - reCamera Pro
-  - モデルデプロイ
+  - モデルのデプロイ
   - RKNN
   - SenseCraft
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
@@ -13,10 +13,10 @@ sku: 10003420
 sidebar_position: 1
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Rick
 url: https://wiki.seeedstudio.com/ja/recamera_pro_model_path/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # モデルデプロイメントパスを選択する

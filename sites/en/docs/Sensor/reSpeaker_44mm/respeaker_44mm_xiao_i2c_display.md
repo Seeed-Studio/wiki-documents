@@ -8,7 +8,7 @@ keywords:
   - SSD1306
   - U8g2
   - xvf3800
-image: https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_board_overview.jpg
+image: https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_case.png
 slug: /respeaker_44mm_xiao_i2c_display
 sku: 100066841,100065276
 last_update:
@@ -21,6 +21,17 @@ url: https://wiki.seeedstudio.com/respeaker_44mm_xiao_i2c_display/
 # I2C OLED Display for reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus
 
 This sketch drives a 128×64 SSD1306 OLED from the XIAO ESP32-S3 Plus and prints **HELLO!** on it. The display is connected to the free **D13** and **D3** pads, and U8g2 talks to it with a software (bit-banged) I2C driver, so the I2C bus that the XIAO shares with the XVF3800 on D4/D5 is never touched. Use it to confirm the display wiring and the U8g2 library before adding status output to a larger audio sketch.
+
+<div class="video-container">
+  <iframe width="800" height="400"
+          src="https://www.youtube.com/embed/HLTmz5p59SM"
+          title="reSpeaker XVF3800 44mm XIAO I2C OLED Display"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+  </iframe>
+</div>
 
 {/* TODO: replace the href="#" value with the Seeed Studio product page URL once it is published. */}
 

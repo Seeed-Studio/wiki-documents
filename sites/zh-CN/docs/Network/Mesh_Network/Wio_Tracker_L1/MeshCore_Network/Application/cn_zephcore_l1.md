@@ -7,7 +7,7 @@ keywords:
   - MeshCore
   - LoRa mesh
 image: https://files.seeedstudio.com/wiki/SenseCAP/zephcore/Zephcorephoto.png" 
-slug: /zephcore_getting_started
+slug: /zephcore_getting_started_l1
 sku: 114993648,114993649,114993653,114993654
 sidebar_position: 1
 last_update:
@@ -15,7 +15,7 @@ last_update:
   author: Michelle Huang
 createdAt: 2026-11-24T00:00:00.000Z
 updatedAt: '2026-11-24'
-url: https://wiki.seeedstudio.com/cn/zephcore_getting_started/
+url: https://wiki.seeedstudio.com/cn/zephcore_getting_started_l1/
 ---
 
 ## ZephCore 与 MeshCore 的关系

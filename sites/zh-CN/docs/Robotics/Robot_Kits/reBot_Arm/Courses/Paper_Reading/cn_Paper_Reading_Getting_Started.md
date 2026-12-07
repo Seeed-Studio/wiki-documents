@@ -25,10 +25,10 @@ translation:
   skip: [zh-CN]
 sku: 100019336,100065783,100095532,100063143,100045679,100040187,114993666,114993667,114993668,101090144
 last_update:
-  date: 2026-10-22
+  date: 2026-12-01
   author: LiuJunJie
 createdAt: '2026-10-16'
-updatedAt: '2026-10-22'
+updatedAt: '2026-12-01'
 url: https://wiki.seeedstudio.com/cn/robotics/paper_reading_getting_started/
 ---
 
@@ -101,6 +101,7 @@ import '/src/css/paper-reading-style.css';
       <ul className="paper-reading-directory-list">
         <li><a href="/cn/robotics/paper_reading_smolvla/">SmolVLA 论文精读</a></li>
         <li><a href="/cn/robotics/paper_reading_evo1/">Evo-1 论文精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_nat_vla/">NAT VLA 论文精读</a></li>
       </ul>
       <h3>第三部分：π 系列机器人基础模型</h3>
       <ul className="paper-reading-directory-list">
@@ -131,6 +132,7 @@ import '/src/css/paper-reading-style.css';
         <li><a href="/cn/robotics/paper_reading_long_wam/">Long-WAM 论文精读</a></li>
         <li><a href="/cn/robotics/paper_reading_flux3/">FLUX 3 Action 技术报告精读</a></li>
         <li><a href="/cn/robotics/paper_reading_cosmos3/">Cosmos 3 技术报告精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_praxis_1/">Praxis-1 技术报告精读</a></li>
       </ul>
       <span className="paper-reading-update-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">

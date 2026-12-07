@@ -1,5 +1,5 @@
 ---
-description: 将 reCamera Pro 配置导出为文件并在另一台设备上导入——备份包含哪些内容、如何恢复以及如何验证。
+description: 将 reCamera Pro 配置导出到文件并导入另一台设备——了解备份包含的内容、如何恢复以及如何验证。
 title: 备份和恢复配置
 keywords:
   - reCamera
@@ -13,10 +13,10 @@ sku: 10003420
 sidebar_position: 3
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/cn/recamera_pro_backup_restore/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 备份和恢复配置

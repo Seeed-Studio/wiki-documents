@@ -1,21 +1,21 @@
 ---
-description: reCamera Pro の電源を入れ、Web UI にログインし、ライブプレビューを開始して、最初の AI 検出結果を確認します。開封から動作する AI カメラまで最速で到達するための手順です。
-title: クイックスタート：最初の AI 検出を確認する
+description: reCamera Pro の電源を入れ、Web UI にログインしてライブプレビューを開始し、最初の AI 検出結果を確認します。開封から AI カメラの動作確認までの最短手順です。
+title: 'クイックスタート：最初の AI 検出結果を確認する'
 keywords:
   - reCamera
   - reCamera Pro
-  - Edge AI
-  - quick start
+  - エッジ AI
+  - クイックスタート
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_getting_started
 sku: 10003420
 sidebar_position: 1
 last_update:
   date: 10/15/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/ja/recamera_pro_getting_started/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-10-15'
 ---
 
 # クイックスタート：最初の AI 検出を確認する

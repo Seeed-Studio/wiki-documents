@@ -188,6 +188,7 @@ const sidebars = {
           items: [
             { type: 'doc', id: `${P}/pt_Paper_Reading_SMOLVLA`, label: 'SmolVLA — Modelos de Visão-Linguagem-Ação Acessíveis' },
             { type: 'doc', id: `${P}/pt_Paper_Reading_EVO1`, label: 'Evo-1 — VLA leve' },
+            { type: 'doc', id: `${P}/pt_Paper_Reading_NAT_VLA`, label: 'NAT VLA — Streaming de tokens de ação' },
           ],
         },
         {
@@ -248,6 +249,7 @@ const sidebars = {
             { type: 'doc', id: `${P}/pt_Paper_Reading_LONG_WAM`, label: 'Long-WAM — Histórico, previsão do futuro e controle' },
             { type: 'doc', id: `${P}/pt_Paper_Reading_FLUX3`, label: 'FLUX 3 Action — Previsão conjunta e execução eficiente' },
             { type: 'doc', id: `${P}/pt_Paper_Reading_COSMOS3`, label: 'Cosmos 3 — Políticas omnimodais de mundo e ação' },
+            { type: 'doc', id: `${P}/pt_Paper_Reading_PRAXIS_1`, label: 'Praxis-1 — De pre-treinamento de vídeo a controle de robô' },
           ],
         },
         {

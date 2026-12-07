@@ -15,10 +15,10 @@ keywords:
 image: https://files.seeedstudio.com/wiki/recomputer_mini_j501_wifi_module_installation/reComputer-Mini-J501_WiFi_installation_picture_08.png
 slug: /zed_x_gmsl_cameras_on_recomputer_robotics
 last_update:
-  date: 11/26/2026
+  date: 11/30/2026
   author: Dayu
 createdAt: '2026-09-27'
-updatedAt: '2026-11-26'
+updatedAt: '2026-11-30'
 url: https://wiki.seeedstudio.com/zed_x_gmsl_cameras_on_recomputer_robotics/
 ---
 
@@ -227,7 +227,7 @@ import TabItem from '@theme/TabItem';
   </div>
 </div>
 
-This guide explains how to use **Stereolabs ZED X-series GMSL2 cameras** with Seeed Studio robotics hardware. Setup instructions are available for **reComputer Robotics J50 Mini**, **J50 (J501)**, and **J40 (J401)**. J601-specific driver resources are being prepared.
+This guide explains how to use **Stereolabs ZED X-series GMSL2 cameras** with Seeed Studio robotics hardware. Setup instructions are available for **reComputer Robotics J50 Mini**, **J50 (J501)**, **J40 (J401)**, and **J601**.
 
 ## Select Your Platform
 
@@ -295,11 +295,11 @@ Choose a platform below. The two tab groups on this page are synchronized, so yo
         <img src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_01.jpg" alt="Robotics J601 carrier board"/>
       </div>
       <div className="zed-product-copy">
-        <span className="zed-status zed-status-soon">● Guide coming soon</span>
+        <span className="zed-status">● Guide available</span>
         <h3>Robotics J601 Carrier Board</h3>
         <div className="zed-product-description">A Jetson AGX Thor carrier board designed for next-generation physical AI, with high-bandwidth networking, robotics I/O, and expansion for up to eight GMSL2 cameras.</div>
         <div className="zed-actions">
-          <a className="zed-button" href="#device-specific-setup">View status ↓</a>
+          <a className="zed-button" href="#device-specific-setup">View setup guide ↓</a>
           <a className="zed-button zed-button-secondary" href="https://www.seeedstudio.com/reComputer-J601-Carrier-Board-for-Jetson-AGX-Thor-p-6937.html" target="_blank" rel="noopener noreferrer">View product ↗</a>
         </div>
       </div>
@@ -312,7 +312,7 @@ Choose a platform below. The two tab groups on this page are synchronized, so yo
 
 <div className="zed-flow">
   <div className="zed-flow-step"><strong>01 · Connect</strong>Power off and attach the ZED X GMSL camera.</div>
-  <div className="zed-flow-step"><strong>02 · Enable</strong>Flash the latest BSP or install the matching DEB.</div>
+  <div className="zed-flow-step"><strong>02 · Enable</strong>Flash the latest BSP, or install a matching DEB where available.</div>
   <div className="zed-flow-step"><strong>03 · Install</strong>Install the ZED SDK that matches your L4T release.</div>
   <div className="zed-flow-step"><strong>04 · Validate</strong>Launch ZED Studio and inspect the depth stream.</div>
 </div>
@@ -1023,19 +1023,191 @@ Confirm that the connected camera is detected, open its live view, and enable **
   </TabItem>
   <TabItem value="j601" label="J601">
 
-    <div className="zed-coming-soon">
-      <span className="zed-status zed-status-soon">ZED X GMSL support adapted</span>
-      <h3>Robotics J601 guide is coming soon</h3>
-      <p>The carrier-board integration is available. A device-specific connection, driver installation, and validation walkthrough will be published here.</p>
-      <a className="zed-button zed-button-secondary" href="/jetson/recomputer_robotics_j601/getting_started/">Explore the J601 carrier board</a>
-    </div>
+### reComputer Robotics J601
+
+Use this section for the **J6015 with AGX Thor T5000** or **J6014 with AGX Thor T4000**. Flash the matching **JetPack 7.2 / L4T 39.2.0** BSP, then install the ZED SDK and validate the camera. See the [J601 getting started guide](/jetson/recomputer_robotics_j601/getting_started/) for the complete board setup and software flashing workflow.
+
+#### What You Need
+
+- J601 carrier board with an AGX Thor T5000 or T4000 module and suitable cooling
+- GMSL expansion board, a supported ZED X-series GMSL2 camera, and a compatible Fakra/Mini-Fakra cable or harness
+- NVMe M.2 2280 SSD installed in the Key M slot
+- 19–48 V DC power supply connected through XT30
+- Physical Ubuntu 22.04 or 24.04 host PC with at least 220 GB of free storage
+- USB Type-C data cable
+- Internet access, an HDMI display, keyboard, and mouse for first boot and ZED Studio
+
+#### 1. Connect the Camera
+
+1. Shut down the J601 and disconnect the DC power input.
+2. Connect the GMSL expansion board to the camera expansion header on the carrier board.
+3. Connect the ZED X camera to the expansion board using the compatible GMSL2 cable or harness. Fully seat and lock the connectors.
+
+<div align="center">
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/GMSL_connect.png" alt="J601 GMSL expansion board and camera connections" loading="lazy" />
+</div>
+
+:::warning
+Do not hot-plug the GMSL camera. Always remove power before connecting or disconnecting the camera or GMSL harness.
+:::
+
+See [J601 Hardware & I/O — GMSL](/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#gmsl) for the expansion-board wiring.
+
+#### 2. Flash the JetPack 7.2 BSP
+
+The module-specific BSP packages below are dated **November 20, 2026**. Use the image for the installed Thor module to set up ZED X GMSL support.
+
+:::warning
+Flashing erases data on the target NVMe SSD. Back up important data before starting, and keep power and USB connected until flashing completes.
+:::
+
+##### Download and Verify the BSP
+
+Download the matching archive to the Ubuntu host. Wait for the download to finish before extracting it. Run `sha256sum` and compare the full result with the checksum shown for your module.
+
+<Tabs groupId="j601-zed-flash-module">
+  <TabItem value="t5000" label="AGX Thor T5000 (J6015)" default>
+
+<div className="zed-actions">
+  <a className="zed-button" href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQDYMOUFinK_QZYbge1V0xF-AZG0-7Ny1mrfgxAEqBWVhsc?e=upvrXo" target="_blank" rel="noopener noreferrer">Download J6015 BSP ↗</a>
+</div>
+
+```bash
+cd ~/Downloads
+sha256sum mfi_recomputer-thor-carrier-j6015-7.2.0-39.2.0-2026-11-20.tar.gz
+```
+
+Expected SHA256:
+
+```text
+4c8a5832dcaf9e12220c3ffd6767142f6240a6f5427f46b1157470cd4f5d0fc1
+```
+
+  </TabItem>
+  <TabItem value="t4000" label="AGX Thor T4000 (J6014)">
+
+<div className="zed-actions">
+  <a className="zed-button" href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBcPWA50D5YQIFRs0pqO3TfARqWLTP8vojwRHqRRQ3mRFM?e=6giDHc" target="_blank" rel="noopener noreferrer">Download J6014 BSP ↗</a>
+</div>
+
+```bash
+cd ~/Downloads
+sha256sum mfi_recomputer-thor-carrier-j6014-7.2.0-39.2.0-2026-11-20.tar.gz
+```
+
+Expected SHA256:
+
+```text
+c26f82d07c5e21f9907c48aebdd217fbbcfdf45f0c9902f4b648721ec39d8c38
+```
+
+  </TabItem>
+</Tabs>
+
+##### Enter Force Recovery Mode
+
+1. With the board powered off, connect the host PC to the **USB 3.0 Type-C recovery/flashing port (J4)**. The USB 2.0 Type-C debug port (J3) is a separate connector.
+2. Press and hold **RECOVERY**.
+3. Connect the 19–48 V DC power supply through XT30.
+4. Release **RECOVERY** after two seconds.
+5. On the Ubuntu host, check recovery mode:
+
+```bash
+lsusb
+```
+
+| Configuration | Jetson module | Expected recovery USB ID |
+| --- | --- | --- |
+| J6015 | AGX Thor T5000 | `0955:7026 NVIDIA Corp.` |
+| J6014 | AGX Thor T4000 | `0955:7226 NVIDIA Corp.` |
+
+<div align="center">
+  <img width="600" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_03.jpg" alt="J601 USB-C flashing port and recovery button connections" loading="lazy" />
+</div>
+
+<div align="center">
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_02.jpg" alt="Ubuntu host detecting J601 in force recovery mode" loading="lazy" />
+</div>
+
+If the expected ID is missing, check the data cable and recovery port, then repeat the recovery sequence before continuing.
+
+##### Extract and Flash the BSP
+
+Run the commands for the module selected above. Replace `~/Downloads` if the archive was saved elsewhere. The module tabs below stay synchronized with the download tabs.
+
+<Tabs groupId="j601-zed-flash-module">
+  <TabItem value="t5000" label="AGX Thor T5000 (J6015)" default>
+
+```bash
+cd ~/Downloads
+sudo tar xpf mfi_recomputer-thor-carrier-j6015-7.2.0-39.2.0-2026-11-20.tar.gz
+cd mfi_recomputer-thor-carrier-j6015
+sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --network usb0 recomputer-thor-carrier-j6015 external
+```
+
+  </TabItem>
+  <TabItem value="t4000" label="AGX Thor T4000 (J6014)">
+
+```bash
+cd ~/Downloads
+sudo tar xpf mfi_recomputer-thor-carrier-j6014-7.2.0-39.2.0-2026-11-20.tar.gz
+cd mfi_recomputer-thor-carrier-j6014
+sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --network usb0 recomputer-thor-carrier-j6014 external
+```
+
+  </TabItem>
+</Tabs>
+
+The flash command usually takes **2–10 minutes**. Wait for the terminal to report a successful flash:
+
+<div align="center">
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Example terminal output after successful Jetson flashing" loading="lazy" />
+</div>
+
+After flashing succeeds, disconnect the USB data cable, power-cycle the J601, and complete Ubuntu's initial configuration using an HDMI display, keyboard, and mouse. Continue to the ZED SDK installation.
+
+#### 3. Install the ZED SDK
+
+On the J601, confirm the installed L4T release:
+
+```bash
+cat /etc/nv_tegra_release
+```
+
+Download the **Jetson AGX Thor** installer for **JetPack 7.2 / L4T 39.2** from the [Stereolabs ZED SDK download page](https://www.stereolabs.com/developers/release/). Match both the Thor platform and L4T release when selecting the SDK.
+
+Install `zstd`, make the downloaded installer executable, and run it. Replace the installer placeholder with the actual downloaded filename:
+
+```bash
+sudo apt update
+sudo apt install -y zstd
+cd ~/Downloads
+chmod +x <downloaded-ZED-SDK-installer>.zstd.run
+./<downloaded-ZED-SDK-installer>.zstd.run
+```
+
+Follow the installer prompts and keep the ZED tools selected. Reboot when installation completes:
+
+```bash
+sudo reboot
+```
+
+#### 4. Validate with ZED Studio
+
+On the J601 desktop, launch ZED Studio:
+
+```bash
+/usr/local/zed/tools/ZED_Studio
+```
+
+Confirm that the connected camera is detected, open its live view, and enable **Depth**. Check that the image stream is stable and the depth view updates as the scene changes.
 
   </TabItem>
 </Tabs>
 
 ## Troubleshooting
 
-- **Camera not detected:** Confirm that the DEB, BSP, and ZED SDK all match the installed L4T release. Then power off and reseat the camera cable.
+- **Camera not detected:** Confirm that the BSP, ZED SDK, and any separately installed driver DEB match the installed L4T release. Then power off and reseat the camera cable.
 - **APT reports a package mismatch:** Do not force the installation. Download the package for the L4T version shown by `cat /etc/nv_tegra_release`.
 - **ZED Studio does not open:** Confirm that the graphical desktop is running and start `/usr/local/zed/tools/ZED_Studio` from a terminal to see the error output.
 - **Image appears but depth is unavailable:** Confirm that you installed the complete ZED SDK with tools and that the selected camera model is supported by that SDK release.
@@ -1046,13 +1218,14 @@ Confirm that the connected camera is detected, open its live view, and enable **
 - [Robotics J501 Mini carrier board hardware and getting started](/recomputer_j501_mini_getting_started)
 - [Robotics J501 hardware and flashing guide](/ai_robotics_recomputer_j501_robotics_getting_started)
 - [Robotics J401 carrier board hardware and flashing guide](/recomputer_jetson_robotics_j401_getting_started)
+- [Robotics J601 hardware and flashing guide](/jetson/recomputer_robotics_j601/getting_started/)
 - [Stereolabs ZED SDK downloads](https://www.stereolabs.com/developers/release/)
 - [Stereolabs ZED SDK documentation](https://docs.stereolabs.com/docs/development/zed-sdk)
 - [Stereolabs ZED Studio documentation](https://www.stereolabs.com/docs/development/zed-tools/zed-studio)
 
 ## Tech Support & Product Discussion
 
-Thank you for choosing Seeed Studio products! If you encounter an issue while integrating a ZED X camera, include your reComputer model, the full output of `cat /etc/nv_tegra_release`, the installed DEB filename, and the ZED SDK version when requesting support.
+Thank you for choosing Seeed Studio products! If you encounter an issue while integrating a ZED X camera, include your reComputer model, the full output of `cat /etc/nv_tegra_release`, the BSP archive name or installed driver DEB filename, and the ZED SDK version when requesting support.
 
 <div class="button_tech_support_container">
   <a href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer">

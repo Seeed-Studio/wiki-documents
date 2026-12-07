@@ -31,12 +31,21 @@ If firmware is already installed, continue to [Get Started](/x2_get_started_for_
 
 1. Connect X2 to a computer using a USB data cable.
 2. Open the [Meshtastic Web Flasher](https://flasher.meshtastic.org/) in a browser that supports Web Serial, such as desktop Chrome or Edge.
-3. Open **Select Target Device** and look for **Seeed MeshPager X2**. If it is available, select it and choose a compatible firmware version.
-4. Click **Flash** and follow the prompts to enter download mode and select X2's current USB port. Keep USB connected until programming completes.
+3. Open the device selector and choose **Seeed MeshPager X2** under **Supported Devices**.
 
-:::info If X2 is not listed
-X2 was not present in the public Web Flasher's device list when this guide was checked. If you cannot find **Seeed MeshPager X2**, use the X2 factory image and [Manual Firmware Installation](/x2_get_started_for_meshtastic/#manual-firmware-installation). Do not select another device model for X2.
-:::
+   <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/X2_flasher1.png" alt="Supported Devices list with the Seeed MeshPager X2 card outlined in red" width={2578} height={1552} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
+
+4. Choose the firmware version you want to install, then select **Flash**. The screenshot shows a Nightly build as an example.
+
+   <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/X2_flasher2.png" alt="Web Flasher with Seeed MeshPager X2 selected and the firmware version selector visible" width={3488} height={1614} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
+
+5. For a normal update, leave **Full Erase and Install** off. Follow the flasher prompts. When the browser asks for a serial port, select the port that appeared when you connected X2 and click **Connect**. On the Mac shown below, the port is labeled **USB JTAG/serial debug unit**.
+
+   <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/X2_flasher3.png" alt="Browser serial port chooser with the USB JTAG/serial debug unit outlined in red" width={3520} height={1624} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
+
+6. Keep the USB cable connected until the flasher finishes. The screenshot shows the filesystem write at 100% during a full erase and install.
+
+   <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/X2_flasher4.png" alt="Web Flasher showing the filesystem write at 100% during a full erase and install" width={3614} height={1788} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
 
 To force X2 into firmware flashing mode, **press and hold Power and Return at the same time**, then **plug in the USB cable**. Keep both buttons held for **1 second**, then release them.
 

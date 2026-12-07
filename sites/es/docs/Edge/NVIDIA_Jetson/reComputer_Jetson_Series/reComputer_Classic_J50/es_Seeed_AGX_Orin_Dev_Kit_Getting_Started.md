@@ -12,16 +12,16 @@ image: https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/1000061
 slug: /ai_robotics_seeed_agx_orin_dev_kit_getting_started
 sku: 100003716,100006184
 last_update:
-  date: 08/10/2026
+  date: 12/01/2026
   author: Zuhao
 createdAt: '2026-05-26'
-updatedAt: '2026-08-10'
+updatedAt: '2026-12-01'
 url: https://wiki.seeedstudio.com/es/ai_robotics_seeed_agx_orin_dev_kit_getting_started/
 ---
 
 # Flashear JetPack y uso de interfaces | reComputer Classic J501
 
-El reComputer Classic J501 es un ordenador compacto de IA de borde de alto rendimiento basado en el módulo NVIDIA® Jetson AGX Orin™ (32GB/64GB), que ofrece hasta 275 TOPS de rendimiento de IA como reemplazo directo del NVIDIA Jetson AGX Orin Developer Kit. Incorpora 1x Ethernet 10GbE, 4x puertos USB 3.2 Type-A, ranuras M.2 Key M (NVMe Gen4) y Key E (WiFi/BT), una ranura de expansión PCIe, un cabezal de expansión de 40 pines y expansión de cámara MIPI CSI de 8 carriles, proporcionando capacidades de inferencia en el borde para cargas de trabajo como despliegue de modelos grandes, Vision-Language Navigation (VLN) y Vision-Language Action (VLA).
+El reComputer Classic J501 es un ordenador compacto de IA de borde de alto rendimiento basado en el módulo NVIDIA® Jetson AGX Orin™ (32GB/64GB), que ofrece hasta 241 TOPS en el J5011 (32GB, modo Super de JetPack 7.2) y 275 TOPS en el J5012 (64GB) como reemplazo directo del NVIDIA Jetson AGX Orin Developer Kit. Incorpora 1x Ethernet 10GbE, 4x puertos USB 3.2 Type-A, ranuras M.2 Key M (NVMe Gen4) y Key E (WiFi/BT), una ranura de expansión PCIe, un cabezal de expansión de 40 pines y expansión de cámara MIPI CSI de 8 carriles, proporcionando capacidades de inferencia en el borde para cargas de trabajo como despliegue de modelos grandes, Vision-Language Navigation (VLN) y Vision-Language Action (VLA).
 
 El producto es compatible con JetPack 7.2 (compatible con JetPack 6.2), admite flashear el BSP oficial de NVIDIA y actualizaciones del sistema mediante `sudo apt upgrade`, y es compatible con toolchains y frameworks como CUDA, TensorRT, DeepStream, Isaac ROS, PyTorch y ROS 2/1, acelerando el desarrollo de sistemas de IA de borde como robots autónomos, visión inteligente y fusión multisensor.
 
@@ -40,7 +40,7 @@ El producto es compatible con JetPack 7.2 (compatible con JetPack 6.2), admite f
 
 ## Características clave
 
-- **IA de alto rendimiento**: Equipado con el módulo Jetson AGX Orin de 32/64GB, GPU de arquitectura Ampere + NVDLA v2.0, hasta 275 TOPS (INT8), orientado al despliegue de modelos de lenguaje grandes y aplicaciones de IA encarnada
+- **IA de alto rendimiento**: Equipado con el módulo Jetson AGX Orin de 32/64GB, GPU de arquitectura Ampere + NVDLA v2.0, hasta 241 TOPS en el J5011 con el modo Super de JetPack 7.2 o 275 TOPS en el J5012 (INT8), orientado al despliegue de modelos de lenguaje grandes y aplicaciones de IA encarnada
 - **Totalmente compatible con el ecosistema NVIDIA Jetson**: Admite flashear el BSP oficial de NVIDIA, actualizaciones del sistema con `sudo apt upgrade` y configuración del entorno mediante SDK Manager; CUDA / TensorRT / DeepStream funcionan de inmediato
 - **Conectividad rica**: M.2 Key M (NVMe Gen4) + M.2 Key E (WiFi/BT); 1x 10GbE; 4x USB 3.2 Type-A; 2x USB Type-C (alimentación / recuperación)
 - **Expansión completa**: Ranura PCIe (x8 eléctrica); cabezal de 40 pines (I2C, I2S, SPI, UART, GPIO, CAN, PWM); 8x conectores BTB para cámara CSI
@@ -54,7 +54,7 @@ El producto es compatible con JetPack 7.2 (compatible con JetPack 6.2), admite f
 | Elemento          | reComputer Classic J501 (32G / J5011)                 | reComputer Classic J501 (64G / J5012)                  |
 | ------------- | ----------------------------------------------------- | ------------------------------------------------------ |
 | Módulo        | NVIDIA Jetson AGX Orin 32GB                           | NVIDIA Jetson AGX Orin 64GB                            |
-| Rendimiento de IA | 200 TOPS (INT8)                                      | 275 TOPS (INT8)                                        |
+| Rendimiento de IA | 241 TOPS (INT8, modo Super)                                      | 275 TOPS (INT8)                                        |
 | GPU           | 1792 núcleos NVIDIA Ampere, 56 Tensor Cores            | 2048 núcleos NVIDIA Ampere, 64 Tensor Cores            |
 | CPU           | 8 núcleos Arm Cortex-A78AE, 2MB L2 + 4MB L3            | 12 núcleos Arm Cortex-A78AE, 3MB L2 + 6MB L3           |
 | Memoria       | 32GB LPDDR5 de 256 bits @ 204.8 GB/s                   | 64GB LPDDR5 de 256 bits @ 204.8 GB/s                   |
@@ -62,7 +62,11 @@ El producto es compatible con JetPack 7.2 (compatible con JetPack 6.2), admite f
 | Decodificación de vídeo (H.265) | 1×8K30 \| 2×4K60 \| 4×4K30 \| 9×1080p60 \| 18×1080p30 | 1×8K30 \| 3×4K60 \| 7×4K30 \| 11×1080p60 \| 22×1080p30 |
 | Acelerador DL / Visión | 2× NVDLA v2.0 / PVA v2.0                      | 2× NVDLA v2.0 / PVA v2.0                               |
 | Almacenamiento integrado | 64GB eMMC 5.1                                       | 64GB eMMC 5.1                                          |
-| Potencia      | 15W – 40W                                             | 15W – 60W                                              |
+| Potencia      | 15W – 60W (modo Super)                                             | 15W – 60W                                              |
+
+:::note
+Los valores del J5011 indicados arriba corresponden al **modo Super de JetPack 7.2**, con un BSP compatible y el perfil de potencia correspondiente. Los 241 TOPS representan el rendimiento máximo INT8 con dispersión. El rango de 15–60 W corresponde al **presupuesto de potencia del módulo**; la placa portadora y los periféricos añaden consumo al sistema. Consulta las [especificaciones del J5011](https://www.seeedstudio.com/reComputer-Classic-J5011-p-6880.html) y la [documentación de NVIDIA sobre modos de potencia y TDP del módulo](https://docs.nvidia.com/jetson/archives/r39.2/DeveloperGuide/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html).
+:::
 
 ### Especificaciones de la carrier board
 

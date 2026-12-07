@@ -203,6 +203,11 @@ module.exports = (async () => {
     onBrokenMarkdownLinks: 'ignore',
     onBrokenAnchors: 'ignore',
     favicon: 'img/S.png',
+    customFields: {
+      wikiAiPocEnabled:
+        process.env.WIKI_AI_POC === '1' && process.env.NODE_ENV !== 'production',
+      wikiAiApiOrigin: process.env.WIKI_AI_API_ORIGIN || '',
+    },
     themes: ['docusaurus-theme-search-typesense'],
     scripts: [
       // String format.

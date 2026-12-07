@@ -1,23 +1,23 @@
 ---
-description: 使用 AI 检测、定时计划、GPIO、串口、HTTPS、循环或声音事件触发，在 reCamera Pro 上设置事件触发录像。
+description: 在 reCamera Pro 上使用 AI 检测、定时器、GPIO、串口、HTTPS、循环或声音事件触发器设置事件触发录像。
 title: 配置事件录像
 keywords:
   - reCamera
   - reCamera Pro
-  - recording
-  - event trigger
+  - 录像
+  - 事件触发
   - GPIO
-  - AI trigger
+  - AI 触发
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_record_settings
 sku: 10003420
 sidebar_position: 6
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/cn/recamera_pro_record_settings/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 配置事件录像
