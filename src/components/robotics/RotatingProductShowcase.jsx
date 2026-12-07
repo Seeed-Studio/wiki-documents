@@ -374,11 +374,6 @@ function readNativeView() {
 
 export default function RotatingProductShowcase({children}) {
   const rootRef = useRef(null);
-  // React may retry hydration by replacing the entire document subtree. Keep
-  // the original scroll element under the user's finger until momentum stops.
-  if (!rootRef.current && typeof window !== 'undefined' && window.robotKitInteraction?.pending) {
-    throw window.robotKitInteraction.pending;
-  }
   const [original] = useState(readNativeView);
   const [selection, setSelection] = useState(null);
   const focus = useRef(null);
@@ -390,11 +385,6 @@ export default function RotatingProductShowcase({children}) {
     const detail = event?.currentTarget;
     if (detail?.matches('details.product-card') && root.querySelector('.rotating-showcase-native-toggle[open]')) lastRead.current = Number(detail.parentElement.dataset.index);
     if (root.querySelector('details[open]')) return;
-    const pending = window.robotKitInteraction?.pending;
-    if (pending) {
-      pending.then(() => enhance());
-      return;
-    }
     focus.current = focusInShowcase(root);
     setSelection(lastRead.current ?? centeredSlide(root.querySelector('.rotating-showcase-stage')));
   }, []);
@@ -420,7 +410,6 @@ export default function RotatingProductShowcase({children}) {
 
   useBrowserLayoutEffect(() => {
     if (selection === null) return;
-    window.robotKitInteraction?.dispose();
     restoreFocus(rootRef.current, focus.current);
   }, [selection]);
 
