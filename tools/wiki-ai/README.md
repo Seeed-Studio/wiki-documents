@@ -1,8 +1,10 @@
-# Seeed Wiki AI 0.4.6
+# Seeed Wiki AI 0.4.7
 
-这是当前版本的维护说明。前端版本号 `0.4.6-wiki-ai-chat-poc` 写在 `src/components/WikiAI/api/debugExport.mjs` 的 `WIKI_AI_VERSION` 中，没有改 Wiki 的 `package.json` version。网关源码基线是 V0.5.0，说明在 `docs/V0.5.0-SYNC-NOTES.md`。前端仍是 V0.4.6。
+这是当前版本的维护说明。前端版本号 `0.4.7-wiki-ai-chat-poc` 写在 `src/components/WikiAI/api/debugExport.mjs` 的 `WIKI_AI_VERSION` 中，没有改 Wiki 的 `package.json` version。网关源码基线是 V0.5.0，说明在 `docs/V0.5.0-SYNC-NOTES.md`。
 
-0.4.6 只做两件上线前的事：聊天窗口内部的新建对话确认，以及没有公开链接的知识库来源。网关投影仍在 `agentMock.cjs` 的 `publicAgentEvent`。有公开 URL 时只保留合法证据编号和 URL；`url` 为 null 且 `source` 属于已知知识库时，投影为 `{"id","kind":"knowledge-base","url":null}`，不转发标题、source、needId 或 provenance。V0.5.0 白名单增加精确来源 `Agent knowledge · legacy`。`Agent knowledge` 不在白名单里。增量更新时替换 `agentMock.cjs` 和前端构建，然后重启网关。模型、鉴权、额度、限流和地区策略没有变化。前端仍是 V0.4.6。
+0.4.7 调整参考来源的展示和复制。每条回答的参考来源默认折叠，数量按展示分组计算。同一网页只忽略章节锚点后合并成一张卡片，查询参数、协议、域名和路径不同的地址仍分开。卡片标题打开去掉锚点的页面，每个证据编号仍打开原来的完整 URL。无公开链接的知识库编号集中在 Seeed Knowledge Base 区域，不表示它们来自同一份文档。复制回答时保留 Markdown 正文、普通链接、列表、表格和代码，并去掉已经和 sources 对上的文献引用，不附带底部来源列表。
+
+网关投影仍在 `agentMock.cjs` 的 `publicAgentEvent`。有公开 URL 时保留合法证据编号和 URL。只有 `source` 精确等于 `Bazaar catalog`、URL 是 HTTPS 的 Seeed 公开商品页，并且标题通过长度、单行和内容检查时，才额外给出 `publicTitle`。SKU、HTML、邮箱、路径、内部文件名和其他来源的标题不会发出。`url` 为 null 且 `source` 属于已知知识库时，投影为 `{"id","kind":"knowledge-base","url":null}`，不转发标题、`publicTitle`、source、needId 或 provenance。白名单包含精确来源 `Agent knowledge · legacy`。`Agent knowledge` 不在白名单里。这次要部署到正式网关的程序文件只有 `agentMock.cjs`，同时发布前端构建，然后重启网关。模型、鉴权、额度、限流和地区策略没有变化。
 
 正式网关默认关闭。本仓库的测试不部署、不监听公网，也不连接真实写入接口。浏览器不持有 API Key 或 conversationToken。
 
@@ -148,6 +150,9 @@ ssh -N -L 127.0.0.1:18787:127.0.0.1:<agent-port> <ssh-user>@<ssh-host>
 - `simulate-sources-wiki`：只有公开 Wiki 链接卡片。
 - `simulate-sources-knowledge`：只有无公开链接的知识库卡片。
 - `simulate-sources-mixed`：同一条回答里同时有公开链接和知识库卡片。
+- `simulate-sources-many`：约 20 个引用。同一 Grove 页面的不同章节会合并，带查询参数的地址不合并，可信的 Bazaar 商品名会显示，SKU、邮箱和内部文件名不会显示，无链接知识库集中在一个区域。正文里有普通链接、连续引用和代码块，用来核对复制结果。
+
+验收折叠、标题、分组和复制时，先按上面的方式启动英文站和本地代理，确认代理仍是模拟上游。打开页面后进入 Test，选择 Wiki Agent，发送 `simulate-sources-many`。来源默认是一行，数量小于 20。展开后 Grove 章节在同一张卡片里，商品卡片显示 Seeed Studio XIAO ESP32S3，知识库编号没有链接。点复制后，正文仍有加粗、教程链接、表格和代码块，散文里的 `[E1]`、`[E14]` 这类已确认引用不在剪贴板里。刷新后同一条回答重新折叠。
 
 输入框和发送按钮之间有 Thinking 胶囊按钮，默认关闭。生成回答时不能切换。切换只改变下一次请求的 `model`，不新建会话，不清空历史、当前输入或五轮额度。刷新后保留当前会话里的选择，新建会话回到 Flash。同一 `turnId` 的失败重试继续使用原来的 `message` 和 `model`。旧版本地记录里没有 `model` 的未完成请求按 default 处理，不会被当成 Flash 并复用原来的 `turnId`。本地 Mock 不连接真实 Agent 就能验证 Flash 和 Pro：`result.model` 只保留 `default`、`flash`、`pro`，活动、评价和工单仍然可用。
 

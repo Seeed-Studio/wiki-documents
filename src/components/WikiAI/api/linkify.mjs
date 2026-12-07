@@ -370,3 +370,155 @@ export function sanitizeChatMarkdown(text) {
   }
   return mapOutsideCode(text, sanitizeProse);
 }
+
+function citationIndex(sources) {
+  const byId = new Map();
+  if (!Array.isArray(sources)) {
+    return byId;
+  }
+  for (const source of sources) {
+    if (!source || typeof source !== 'object' || !isEvidenceId(source.id) || byId.has(source.id)) {
+      continue;
+    }
+    byId.set(source.id, source);
+  }
+  return byId;
+}
+
+function sameCitationUrl(left, right) {
+  if (typeof left !== 'string' || typeof right !== 'string' || !isSafeHttpUrl(left) || !isSafeHttpUrl(right)) {
+    return false;
+  }
+  try {
+    return new URL(left).href === new URL(right).href;
+  } catch {
+    return false;
+  }
+}
+
+function confirmedLinkCitation(link, byId) {
+  if (!link || !isEvidenceId(link.label)) {
+    return false;
+  }
+  const source = byId.get(link.label);
+  if (!source || typeof source.url !== 'string') {
+    return false;
+  }
+  return sameCitationUrl(markdownDestination(link.destination), source.url);
+}
+
+function confirmedPlainCitation(label, next, byId) {
+  if (!isEvidenceId(label) || next === '(') {
+    return false;
+  }
+  const source = byId.get(label);
+  return Boolean(source && source.kind === 'knowledge-base' && source.url == null);
+}
+
+const COPY_PUNCTUATION = /^[。．.，,；;：:！!？?、）】」]/;
+
+function joinAroundRemoval(before, after) {
+  let left = before;
+  let right = after;
+  const lineTail = left.split(/\r\n|\n|\r/).pop();
+  if (/^[ \t]*$/.test(lineTail)) {
+    if (/^[ \t]+/.test(right)) {
+      right = right.replace(/^[ \t]+/, '');
+    }
+    return left + right;
+  }
+  if (/[ \t]+$/.test(left)) {
+    if (right === '' || /^[\r\n]/.test(right) || COPY_PUNCTUATION.test(right)) {
+      left = left.replace(/[ \t]+$/, '');
+    } else if (/^[ \t]+/.test(right)) {
+      left = left.replace(/[ \t]+$/, '');
+      right = right.replace(/^[ \t]+/, ' ');
+    }
+  }
+  return left + right;
+}
+
+function mergeCitationRanges(text, ranges) {
+  const merged = [];
+  for (const range of ranges) {
+    const previous = merged[merged.length - 1];
+    if (previous) {
+      const gap = text.slice(previous[1], range[0]);
+      if (/^[ \t]*$/.test(gap)) {
+        previous[1] = range[1];
+        continue;
+      }
+    }
+    merged.push([range[0], range[1]]);
+  }
+  return merged;
+}
+
+function removeCitationRanges(text, ranges) {
+  if (ranges.length === 0) {
+    return text;
+  }
+  const merged = mergeCitationRanges(text, ranges);
+  const parts = [];
+  let cursor = 0;
+  for (const [start, end] of merged) {
+    parts.push(text.slice(cursor, start));
+    cursor = end;
+  }
+  parts.push(text.slice(cursor));
+  let result = parts[0];
+  for (let index = 1; index < parts.length; index += 1) {
+    result = joinAroundRemoval(result, parts[index]);
+  }
+  return result;
+}
+
+function stripProseCitations(text, byId) {
+  const ranges = [];
+  let index = 0;
+  while (index < text.length) {
+    if (text[index] === '!' && text[index + 1] === '[') {
+      const image = parseInlineImage(text, index);
+      if (image) {
+        index = image.end;
+        continue;
+      }
+    }
+    if (text[index] !== '[') {
+      index += 1;
+      continue;
+    }
+    const link = parseMarkdownLink(text, index);
+    if (link) {
+      if (confirmedLinkCitation(link, byId)) {
+        ranges.push([index, link.end]);
+      }
+      index = link.end;
+      continue;
+    }
+    const close = text.indexOf(']', index + 1);
+    if (close === -1 || text.slice(index + 1, close).includes('\n')) {
+      index += 1;
+      continue;
+    }
+    const label = text.slice(index + 1, close);
+    if (confirmedPlainCitation(label, text[close + 1], byId)) {
+      ranges.push([index, close + 1]);
+      index = close + 1;
+      continue;
+    }
+    index += 1;
+  }
+  return removeCitationRanges(text, ranges);
+}
+
+export function stripConfirmedCitations(text, sources) {
+  if (typeof text !== 'string' || text.length === 0) {
+    return '';
+  }
+  const byId = citationIndex(sources);
+  if (byId.size === 0) {
+    return text;
+  }
+  return mapOutsideCode(text, (prose) => stripProseCitations(prose, byId));
+}
