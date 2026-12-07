@@ -90,7 +90,7 @@ Confirm the repository ID of the dataset on the Hugging Face Hub in the form `<H
 Run the following command in an environment with LeRobot installed to convert the v2.1 dataset hosted on the Hub to v3.0:
 
 ```bash
-python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id=<HF_USER/DATASET_ID>
+python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id="HF_USER/DATASET_ID"
 ```
 
 </div>

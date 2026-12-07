@@ -179,6 +179,27 @@ const sidebars = {
           },
           {
             type: 'category',
+            label: 'reComputer J601',
+            items: [
+              {
+                type: 'doc',
+                id: 'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J601/es_reComputer_J601_Getting_Started',
+                label: 'Comenzando',
+              },
+              {
+                type: 'doc',
+                id: 'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J601/es_reComputer_J601_Hardware_and_Interface_Usage',
+                label: 'Hardware e I/O',
+              },
+              {
+                type: 'doc',
+                id: 'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J601/es_reComputer_J601_Application',
+                label: 'Aplicación',
+              },
+            ],
+          },
+          {
+            type: 'category',
             label: 'reComputer Robotics J50',
             items: [
               'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Robotics_J50/es_reComputer_Robotics_J501_Getting_Started',

@@ -1,6 +1,4 @@
 const RUGGED_J401_GETTING_STARTED = '/jetson/recomputer_rugged_j401/getting_started/';
-const ROBOTICS_J601_GETTING_STARTED = '/jetson/recomputer_robotics_j601/getting_started/';
-const MINI_J401_V2_GETTING_STARTED = '/jetson/recomputer_j401_mini_v2_getting_started/';
 
 const text = (en, cn, ja, es, ptBr) => ({
   en,
@@ -38,6 +36,8 @@ export const ruggedJ401DocNav = {
   },
 };
 
+const ROBOTICS_J601_GETTING_STARTED = '/jetson/recomputer_robotics_j601/getting_started/';
+
 export const roboticsJ601DocNav = {
   ariaLabel: text(
     'reComputer Robotics J601 documentation',
@@ -70,6 +70,33 @@ export const roboticsJ601DocNav = {
     ),
   },
 };
+
+const RECOMPUTER_J601_GETTING_STARTED = '/jetson/recomputer_j601/getting_started/';
+const RECOMPUTER_J601_APPLICATION = '/jetson/recomputer_j601/application/';
+
+export const recomputerJ601DocNav = {
+  ariaLabel: 'reComputer J601 complete-system documentation',
+  items: [
+    {
+      to: RECOMPUTER_J601_GETTING_STARTED,
+      label: 'Quick Start',
+      hint: 'Overview & flash',
+    },
+    {
+      to: '/jetson/recomputer_j601/hardware_and_interface_usage/',
+      label: 'Hardware & I/O',
+      hint: 'Interfaces & expansion',
+    },
+  ],
+  application: {
+    to: `${RECOMPUTER_J601_GETTING_STARTED}#applications`,
+    label: 'Application',
+    hint: 'Robotics & Physical AI',
+    activePaths: [RECOMPUTER_J601_APPLICATION],
+  },
+};
+
+const MINI_J401_V2_GETTING_STARTED = '/jetson/recomputer_j401_mini_v2_getting_started/';
 
 export const miniJ40V2DocNav = {
   ariaLabel: text(

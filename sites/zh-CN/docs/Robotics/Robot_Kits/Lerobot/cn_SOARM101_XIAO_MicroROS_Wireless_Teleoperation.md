@@ -257,7 +257,7 @@ cd soarm101-drone-teleop
 首先使用标准 USB 总线舵机驱动器标定从臂。将 `/dev/ttyACM0` 替换为正确的端口：
 
 ```bash
-python -m lerobot.scripts.lerobot_calibrate \
+lerobot-calibrate \
   --robot.type=so101_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.id=follower_recal \
@@ -267,7 +267,7 @@ python -m lerobot.scripts.lerobot_calibrate \
 然后连接并标定主臂：
 
 ```bash
-python -m lerobot.scripts.lerobot_calibrate \
+lerobot-calibrate \
   --teleop.type=so101_leader \
   --teleop.port=/dev/ttyACM0 \
   --teleop.id=leader_recal \
