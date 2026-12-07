@@ -52,7 +52,7 @@ If firmware is already installed, continue to [Get Started](/x2_get_started_for_
 
 To force X2 into firmware flashing mode, **press and hold Power and Return at the same time**, then **plug in the USB cable**. Keep both buttons held for **1 second**, then release them.
 
-To flash a downloaded X2 `.factory.bin`, follow [Manual Firmware Installation with esptool](/x2_get_started_for_meshtastic/#manual-firmware-installation).
+For a downloaded release, you can [flash the X2 images with Espressif’s browser tool](/x2_get_started_for_meshtastic/#flash-a-release-with-esptool-js). For command-line instructions, see [Manual Firmware Installation with esptool](/x2_get_started_for_meshtastic/#manual-firmware-installation).
 
 :::caution Use X2 firmware only
 Use firmware for **Seeed MeshPager X2** (`seeed_meshpager_x2`) and follow the instructions supplied with the image. Enable full erase only when required, and back up your settings first.
@@ -507,6 +507,36 @@ Direct messaging requires the devices to exchange node information and public ke
 ## Advanced Usage
 
 <span id="advanced-tutorial"></span>
+
+### Flash a Release with esptool-js
+
+Espressif’s browser tool lets you select each image from a Meshtastic release and specify its flash address. The example below uses **Seeed MeshPager X2** and **Meshtastic 2.8.3.65961e2 Alpha**.
+
+1. Download and extract the [ESP32-S3 firmware ZIP for this release](https://github.com/meshtastic/firmware/releases/download/v2.8.3.65961e2/firmware-esp32s3-2.8.3.65961e2.zip). Keep all three images from the same ZIP.
+2. Close any flasher or serial monitor using X2. With USB unplugged, hold **Power** and **Return** together and plug in a USB data cable. After one second, release both buttons.
+3. Open [Espressif’s esptool-js](https://espressif.github.io/esptool-js/) in desktop Chrome or Edge. Click **Connect**, select X2’s serial port, and check that the page identifies an **ESP32-S3**.
+4. Select the `.factory.bin` in the first row. Click **Add File** twice, then fill in the three rows as shown.
+
+   | Flash Address | File |
+   | --- | --- |
+   | `0x0000` | `firmware-seeed_meshpager_x2-2.8.3.65961e2.factory.bin` |
+   | `0x650000` | `mt-esp32s3-ota.bin` |
+   | `0xC90000` | `littlefs-seeed_meshpager_x2-2.8.3.65961e2.bin` |
+
+   For a different release, check the X2 `.mt.json` file and the install script in that ZIP. The script gives the factory image address. The manifest lists the OTA and filesystem addresses under `part` and the matching filenames under `files`.
+
+5. Leave **Flash Mode**, **Flash Frequency**, and **Flash Size** set to **keep**. Leave **Erase all** unchecked, as shown below. Writing the LittleFS image replaces the device filesystem, so back up any settings or channels you need. Select **Erase all** only if you intend to erase the entire flash before programming.
+
+   <figure style={{textAlign: 'center', margin: '1rem 0'}}>
+     <a href="https://files.seeedstudio.com/wiki/MeshPagerX2/20261207-153606.jpg" target="_blank" rel="noopener noreferrer">
+       <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/20261207-153606.jpg" alt="ESP Tool connected to an ESP32-S3 with the factory, OTA, and LittleFS images at 0x0000, 0x650000, and 0xC90000. Erase all is unchecked." width={2542} height={1690} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
+     </a>
+     <figcaption>The browser shortens the factory and LittleFS filenames in this view. Use the full names in the table above when selecting those files.</figcaption>
+   </figure>
+
+6. Click **Program** and keep USB connected until all three writes finish successfully. Click **Disconnect**. Once Meshtastic starts, check the firmware version in the device information or startup log. For this example, it should read `2.8.3.65961e2`.
+
+**If the screen stays black after programming**, check the serial log. `waiting for download` means the ESP32-S3 is still in its ROM download mode. To start the installed firmware, disconnect the serial monitor, unplug USB, and leave **Return** released. Press **Power** while plugging USB back in, then release it. If the charging screen appears, hold **Power** again for about five seconds. If the device still does not start, save the programming log and the first lines of the startup log before attempting another write.
 
 ### Connect via Website
 
