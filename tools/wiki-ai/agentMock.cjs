@@ -9,6 +9,7 @@ const KNOWLEDGE_BASE_SOURCES = new Set([
   'Bill of materials',
   'Jetson workbook',
   'Bazaar catalog',
+  'Agent knowledge · legacy',
 ]);
 const BUSY_MESSAGE =
   'The assistant is busy with another reply, or the service is at capacity. This is not a conversation limit.';
@@ -792,4 +793,5 @@ module.exports = {
   createPublicEventStream,
   BUSY_MESSAGE,
   SESSION_MESSAGE,
+  PUBLIC_STREAM_ERROR,
 };

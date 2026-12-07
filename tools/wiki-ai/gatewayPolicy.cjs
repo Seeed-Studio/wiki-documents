@@ -36,6 +36,22 @@ const LIMIT_RANGES = {
   maxBodyBytes: [1024, 262144],
 };
 
+// Optional limits keep their default when absent; a present value outside its range closes the gateway like any
+// other invalid limit. chatConcurrencyMax defaults to globalChatConcurrency, so the adaptive limit never rises
+// above the configured cap until a maximum is set; chatConcurrencyMin defaults to at most 4.
+const OPTIONAL_LIMITS = {
+  turnsPerConversation: {range: [1, 50], fallback: 5},
+  maxVisitors: {range: [1000, 10000000], fallback: 1000000},
+  globalAvailabilityPerMinute: {range: [1, 1000000], fallback: 3000},
+  queueMax: {range: [0, 10000], fallback: 200},
+  queueMaxWaitSeconds: {range: [5, 600], fallback: 90},
+  chatConcurrencyMin: {range: [1, 2000], fallback: null},
+  chatConcurrencyMax: {range: [1, 2000], fallback: null},
+  workerChatConcurrency: {range: [1, 128], fallback: 8},
+  tier1WaitSeconds: {range: [1, 600], fallback: 15},
+  tier2WaitSeconds: {range: [1, 600], fallback: 45},
+};
+
 const BANNED_HEADERS = new Set([
   'accept',
   'accept-language',
@@ -161,11 +177,19 @@ function safeHeaderName(value) {
 
 function normalizeCountries(value) {
   if (!Array.isArray(value)) {
-    return [];
+    return {values: [], all: false};
   }
   const countries = [];
+  let all = false;
   for (const item of value) {
-    if (typeof item !== 'string' || !/^[A-Za-z]{2}$/.test(item)) {
+    if (typeof item !== 'string') {
+      continue;
+    }
+    if (item.trim() === '*') {
+      all = true;
+      continue;
+    }
+    if (!/^[A-Za-z]{2}$/.test(item)) {
       continue;
     }
     const country = item.toUpperCase();
@@ -173,7 +197,18 @@ function normalizeCountries(value) {
       countries.push(country);
     }
   }
-  return countries;
+  return {values: countries, all};
+}
+
+function normalizeOpenUntil(value) {
+  if (value == null || value === '') {
+    return 0;
+  }
+  if (typeof value !== 'string') {
+    return null;
+  }
+  const ms = Date.parse(value.trim());
+  return Number.isFinite(ms) ? ms : null;
 }
 
 function normalizeOrigins(value) {
@@ -269,6 +304,27 @@ function normalizeLimits(value) {
     }
     limits[key] = number;
   }
+  for (const [key, {range, fallback}] of Object.entries(OPTIONAL_LIMITS)) {
+    const number = source[key];
+    if (number === undefined) {
+      limits[key] = fallback;
+      continue;
+    }
+    if (!Number.isInteger(number) || number < range[0] || number > range[1]) {
+      ok = false;
+      continue;
+    }
+    limits[key] = number;
+  }
+  if (limits.chatConcurrencyMax === null) {
+    limits.chatConcurrencyMax = limits.globalChatConcurrency;
+  }
+  if (limits.chatConcurrencyMin === null) {
+    limits.chatConcurrencyMin = Math.min(4, limits.chatConcurrencyMax || 4);
+  }
+  if (ok && (limits.chatConcurrencyMin > limits.chatConcurrencyMax || limits.tier1WaitSeconds > limits.tier2WaitSeconds)) {
+    ok = false;
+  }
   return {ok, values: limits};
 }
 
@@ -361,7 +417,8 @@ function isComplete(policy, runtime) {
       policy.clientIpHeader &&
       countrySourceReady(policy) &&
       policy.clientIpHeader !== policy.countryHeader &&
-      policy.countryAllow.length > 0 &&
+      (policy.countryAllow.length > 0 || policy.countryAllowAll === true) &&
+      policy.openUntil !== null &&
       policy.clientIpAllowOk === true,
   );
 }
@@ -370,8 +427,10 @@ function composePolicy(input, runtime) {
   const source = input && typeof input === 'object' && !Array.isArray(input) ? input : {};
   const limits = normalizeLimits(source.limits);
   const clientIpAllow = normalizeClientIpAllow(source.clientIpAllow);
+  const countries = normalizeCountries(source.countryAllow);
   const policy = {
     open: source.open === true,
+    openUntil: normalizeOpenUntil(source.openUntil),
     emergencyClosed: source.emergencyClosed === true,
     supportEmailNotice: source.supportEmailNotice === true,
     trustedProxies: normalizeIpList(source.trustedProxies),
@@ -379,28 +438,39 @@ function composePolicy(input, runtime) {
     countryMode: normalizeCountryMode(source.countryMode),
     countryHeader: safeHeaderName(source.countryHeader),
     geoipDatabase: normalizeGeoipDatabase(source.geoipDatabase),
-    countryAllow: normalizeCountries(source.countryAllow),
+    countryAllow: countries.values,
+    countryAllowAll: countries.all,
     clientIpAllow: clientIpAllow.values,
     clientIpAllowOk: clientIpAllow.ok,
     allowedOrigins: normalizeOrigins(source.allowedOrigins),
     limits: limits.values,
     limitsOk: limits.ok,
+    loadTiers: source.loadTiers !== false,
   };
   policy.complete = isComplete(policy, runtime);
   policy.effectiveOpen = policy.complete && policy.open === true && policy.emergencyClosed !== true;
   return policy;
 }
 
-function countryAllowed(policy, client) {
+function holdAllows(policy, now = Date.now()) {
+  if (!policy || !policy.effectiveOpen || policy.openUntil == null) {
+    return false;
+  }
+  if (policy.openUntil === 0) {
+    return true;
+  }
+  return now < policy.openUntil;
+}
+
+function countryAllowed(policy, client, now = Date.now()) {
   const countryOpen = Boolean(
-    policy &&
-      policy.effectiveOpen &&
+    holdAllows(policy, now) &&
       policy.clientIpAllowOk === true &&
       client &&
       client.trusted &&
       client.ip &&
       client.country &&
-      policy.countryAllow.includes(client.country),
+      (policy.countryAllowAll === true || policy.countryAllow.includes(client.country)),
   );
   if (!countryOpen) {
     return false;
@@ -426,9 +496,11 @@ function redactText(text, secrets) {
 
 module.exports = {
   SUGGESTED_LIMITS,
+  OPTIONAL_LIMITS,
   normalizeIp,
   composePolicy,
   inspectClient,
+  holdAllows,
   countryAllowed,
   redactText,
 };

@@ -299,3 +299,108 @@ describe('knowledge-base sources', {concurrency: false}, () => {
     assert.equal(JSON.stringify(mixed).includes('dropped.pdf'), false);
   });
 });
+
+describe('legacy knowledge-base citations', {concurrency: false}, () => {
+  const LEGACY = 'Agent knowledge · legacy';
+  const WIKI = 'https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/';
+
+  function published(text, sources) {
+    const event = resultEvent(sources);
+    event.result.reply.text = text;
+    return publicAgentEvent(event);
+  }
+
+  it('keeps a legacy source with no public link and drops its private fields', () => {
+    const event = published('The note is [E1].', [
+      {
+        id: 'E1',
+        title: 'Agent knowledge · legacy',
+        source: LEGACY,
+        url: null,
+        needId: 'n1',
+        provenance: {path: '/srv/private/legacy.pdf', url: 'https://secret.internal/legacy.pdf'},
+      },
+    ]);
+    assert.equal(event.result.reply.text, 'The note is [E1].');
+    assert.deepEqual(event.result.reply.sources, [{id: 'E1', kind: 'knowledge-base', url: null}]);
+    const encoded = JSON.stringify(event);
+    for (const secret of [LEGACY, 'needId', 'n1', '/srv/private', 'secret.internal', 'legacy.pdf']) {
+      assert.equal(encoded.includes(secret), false, secret);
+    }
+  });
+
+  it('keeps E1, E2 and the consecutive E11 citation', () => {
+    const event = published('See [E1], [E2][E11].', [
+      {id: 'E1', source: LEGACY, url: null, title: 'first-title', needId: 'n1'},
+      {id: 'E2', source: LEGACY, url: null, title: 'second-title', needId: 'n2'},
+      {id: 'E11', source: LEGACY, url: null, title: 'eleventh-title', needId: 'n11', provenance: {path: 'D:\\secret\\legacy'}},
+    ]);
+    assert.equal(event.result.reply.text, 'See [E1], [E2][E11].');
+    assert.deepEqual(event.result.reply.sources, [
+      {id: 'E1', kind: 'knowledge-base', url: null},
+      {id: 'E2', kind: 'knowledge-base', url: null},
+      {id: 'E11', kind: 'knowledge-base', url: null},
+    ]);
+    const encoded = JSON.stringify(event);
+    for (const secret of ['first-title', 'second-title', 'eleventh-title', 'n11', 'secret\\\\legacy', LEGACY]) {
+      assert.equal(encoded.includes(secret), false, secret);
+    }
+  });
+
+  it('keeps a wiki link beside a legacy source', () => {
+    const event = published('Read [E1] and [E2].', [
+      {
+        id: 'E1',
+        title: 'XIAO guide',
+        url: WIKI,
+        needId: 'n-wiki',
+        provenance: {path: '/srv/private/wiki.md'},
+      },
+      {id: 'E2', source: LEGACY, url: null, title: 'legacy-title', needId: 'n2'},
+    ]);
+    assert.deepEqual(event.result.reply.sources, [
+      {id: 'E1', url: WIKI},
+      {id: 'E2', kind: 'knowledge-base', url: null},
+    ]);
+    const encoded = JSON.stringify(event);
+    for (const secret of ['XIAO guide', 'legacy-title', 'n-wiki', '/srv/private', LEGACY]) {
+      assert.equal(encoded.includes(secret), false, secret);
+    }
+  });
+
+  it('still accepts the original four knowledge-base sources', () => {
+    const names = ['Technical Support FAQ', 'Bill of materials', 'Jetson workbook', 'Bazaar catalog'];
+    const event = published('Use the notes.', names.map((source, index) => ({
+      id: `E${index + 1}`,
+      title: `secret-${source}`,
+      source,
+      url: null,
+      needId: `n${index}`,
+      provenance: {path: `/srv/private/${index}.pdf`},
+    })));
+    assert.deepEqual(event.result.reply.sources, names.map((_, index) => ({
+      id: `E${index + 1}`,
+      kind: 'knowledge-base',
+      url: null,
+    })));
+    const encoded = JSON.stringify(event);
+    for (const source of names) {
+      assert.equal(encoded.includes(source), false, source);
+      assert.equal(encoded.includes(`secret-${source}`), false, source);
+    }
+    assert.equal(encoded.includes('/srv/private'), false);
+  });
+
+  it('rejects Agent knowledge and any other unknown source', () => {
+    const event = published('Nothing public.', [
+      {id: 'E1', source: 'Agent knowledge', url: null, title: 'plain-agent', needId: 'n1'},
+      {id: 'E2', source: 'Other unknown', url: null, title: '/opt/secret/other', needId: 'n2'},
+    ]);
+    assert.equal(event.result.reply.text, 'Nothing public.');
+    assert.deepEqual(event.result.reply.sources, []);
+    const encoded = JSON.stringify(event.result.reply.sources);
+    assert.equal(encoded.includes('Agent knowledge'), false);
+    assert.equal(encoded.includes('plain-agent'), false);
+    assert.equal(encoded.includes('/opt/secret'), false);
+  });
+});

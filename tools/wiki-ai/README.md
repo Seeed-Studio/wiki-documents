@@ -1,8 +1,8 @@
 # Seeed Wiki AI 0.4.6
 
-这是当前版本的维护说明。版本号 `0.4.6-wiki-ai-chat-poc` 写在 `src/components/WikiAI/api/debugExport.mjs` 的 `WIKI_AI_VERSION` 中，没有改 Wiki 的 `package.json` version。
+这是当前版本的维护说明。前端版本号 `0.4.6-wiki-ai-chat-poc` 写在 `src/components/WikiAI/api/debugExport.mjs` 的 `WIKI_AI_VERSION` 中，没有改 Wiki 的 `package.json` version。网关源码基线是 V0.5.0，说明在 `docs/V0.5.0-SYNC-NOTES.md`。前端仍是 V0.4.6。
 
-0.4.6 只做两件上线前的事：聊天窗口内部的新建对话确认，以及没有公开链接的知识库来源。网关投影仍在 `agentMock.cjs` 的 `publicAgentEvent`。有公开 URL 时只保留合法证据编号和 URL；`url` 为 null 且 `source` 属于已知知识库时，投影为 `{"id","kind":"knowledge-base","url":null}`，不转发标题、source、needId 或 provenance。增量更新时替换 `agentMock.cjs` 和前端构建，然后重启网关。模型、鉴权、额度、限流和地区策略没有变化。
+0.4.6 只做两件上线前的事：聊天窗口内部的新建对话确认，以及没有公开链接的知识库来源。网关投影仍在 `agentMock.cjs` 的 `publicAgentEvent`。有公开 URL 时只保留合法证据编号和 URL；`url` 为 null 且 `source` 属于已知知识库时，投影为 `{"id","kind":"knowledge-base","url":null}`，不转发标题、source、needId 或 provenance。V0.5.0 白名单增加精确来源 `Agent knowledge · legacy`。`Agent knowledge` 不在白名单里。增量更新时替换 `agentMock.cjs` 和前端构建，然后重启网关。模型、鉴权、额度、限流和地区策略没有变化。前端仍是 V0.4.6。
 
 正式网关默认关闭。本仓库的测试不部署、不监听公网，也不连接真实写入接口。浏览器不持有 API Key 或 conversationToken。
 
@@ -13,7 +13,7 @@ Wiki 页面里的悬浮聊天在 `src/components/WikiAI/`。五个语言站的 `
 本地开发和正式服务是两个进程：
 
 - `proxy.cjs` 只监听 `127.0.0.1:18765`，供本机 Mock、Search API 和联调。不要把它暴露到公网。
-- `gateway.cjs` 是正式网关。它按配置绑定一个具体 IPv4 地址，不提供 Search API、Mock 或调试路由。公网健康检查是 `GET /healthz`，响应只有 `{"ok":true}`。
+- `gateway.cjs` 是正式网关。它按配置绑定一个具体 IPv4 地址，不提供 Search API、Mock 或调试路由。公网健康检查是 `GET /healthz`。有可用上游时返回 200，正文包含 `ok`、`ready`、`open`、`accepting`、`pressure`、`inflight`、`queued`、`limit`、`capacity` 和 `waitSeconds`，不包含密钥或上游地址。没有可用上游时返回 503。`GET /metrics` 只接受直连到绑定地址的请求，带公开主机名访问会得到 404。
 
 两者共用 `agentUpstream.cjs` 做 NDJSON、评价和工单转发。`agentMock.cjs` 里的模拟会话只给本地代理使用，但正式进程启动时也会加载这个文件：网关和上游适配需要其中的 `publicAgentEvent`、`createPublicEventStream`、`BUSY_MESSAGE` 和 `SESSION_MESSAGE`。复制正式程序时要带上它，正式进程并没有 Mock 路由。0.4.5 的 Thinking 改动在 `gateway.cjs`、`agentUpstream.cjs` 和 `agentMock.cjs`。增量更新时替换这三个文件并重启网关进程，不要覆盖私有配置。旧客户端省略 `model` 时仍走后端 default，不把它当成 Flash。
 
@@ -21,17 +21,24 @@ Wiki 页面里的悬浮聊天在 `src/components/WikiAI/`。五个语言站的 `
 tools/wiki-ai/
 ├── proxy.cjs                         本地代理，只监听 127.0.0.1
 ├── proxy.config.example.json         本地配置模板，不含密钥
-├── agentMock.cjs                     模拟上游，以及正式进程要用的协议文案
+├── agentMock.cjs                     模拟上游，以及正式进程要用的协议投影
 ├── agentUpstream.cjs                 真实 Wiki Agent 适配
 ├── gateway.cjs                       正式网关
+├── gatewayScheduler.cjs              多上游、动态并发和排队
+├── gatewayMetrics.cjs                分钟计数与延迟样本
 ├── gatewayPolicy.cjs                 开关、国家、IP 白名单和限额
-├── gatewayStore.cjs                  状态文件中的访客、会话和额度
+├── gatewayStore.cjs                  SQLite 中的访客、会话和额度
 ├── visitorToken.cjs                  X-Wiki-Ai-Visitor 签名
 ├── mmdbCountry.cjs                   本地 MaxMind DB 国家查询
+├── rollout.cjs                       国家放量脚本，网关进程不加载它
 ├── gateway.config.example.json       网关配置模板，进程拒绝直接用它启动
 ├── patch-docsearch-keydown.cjs       安装后修补 DocSearch 键盘监听
 ├── deploy/wiki-ai-gateway.service.example
+├── deploy/gateway.env.example        密钥环境文件模板，值留空
+├── WIDGET-INSTRUCTIONS.md            V0.5.0 协议说明，前端会显示排队位置和繁忙状态
+├── docs/V0.5.0-SYNC-NOTES.md
 ├── README.md
+├── test/gateway.test.cjs             V0.5.0 网关测试
 └── tests/
 
 src/components/WikiAI/                前端，位置不变
@@ -162,12 +169,16 @@ WIKI_AI_API_ORIGIN=https://omega-agent.seeed.cc yarn build
 
 仓库里的配置和 systemd 文件都是模板。`deploy/wiki-ai-gateway.service.example` 中的 `/opt/wiki-ai-gateway`、`/etc/wiki-ai-gateway`、`/var/lib/wiki-ai-gateway` 和用户 `wiki-ai`，以及示例配置里的 `listenHost` `192.0.2.10`、状态文件路径，只为了让这一份示例自己能够对上。`192.0.2.10` 属于文档地址段，不能拿去绑定。这些都不是某台正在运行的服务器的路径或地址。
 
+正式网关需要 Node.js 22。状态使用内置 `node:sqlite`，不要安装额外依赖，也不要加 `--experimental-sqlite`。Node.js 18 和 20 没有这个模块。启动时会打印 ExperimentalWarning。SQLite 路径默认是把 `stateFile` 的 `.json` 换成 `.sqlite`，也可以用 `stateDb` 指定。库以 WAL 打开。SQLite 文件还不存在、旁边有兼容的 `state.json` 时，会导入一次，并把 JSON 改名为 `state.json.migrated-<时间戳>`。分钟级请求计数只在内存里，重启后丢失。会话、访客凭证、按小时和按天的限额，以及工单计数写在 SQLite 里。`metrics.jsonl` 是运行数据，不要提交。
+
 实际监听地址、配置文件位置、状态目录、国家库路径、可信代理和客户端 IP 头，只写在那台服务器的私有配置和环境变量里，不要提交回仓库。下面的命令使用示例里的目录名，安装时改成该服务器自己的目录。不要把改好的私有配置或已经安装的 unit 拷回仓库。
 
 正式进程需要这些程序文件：
 
 ```text
 tools/wiki-ai/gateway.cjs
+tools/wiki-ai/gatewayScheduler.cjs
+tools/wiki-ai/gatewayMetrics.cjs
 tools/wiki-ai/gatewayPolicy.cjs
 tools/wiki-ai/mmdbCountry.cjs
 tools/wiki-ai/gatewayStore.cjs
@@ -180,7 +191,8 @@ tools/wiki-ai/agentMock.cjs
 
 ```bash
 sudo mkdir -p /etc/wiki-ai-gateway /var/lib/wiki-ai-gateway /opt/wiki-ai-gateway
-sudo cp tools/wiki-ai/gateway.cjs tools/wiki-ai/gatewayPolicy.cjs \
+sudo cp tools/wiki-ai/gateway.cjs tools/wiki-ai/gatewayScheduler.cjs \
+  tools/wiki-ai/gatewayMetrics.cjs tools/wiki-ai/gatewayPolicy.cjs \
   tools/wiki-ai/mmdbCountry.cjs \
   tools/wiki-ai/gatewayStore.cjs tools/wiki-ai/visitorToken.cjs \
   tools/wiki-ai/agentUpstream.cjs tools/wiki-ai/agentMock.cjs \
@@ -195,7 +207,7 @@ sudo cp tools/wiki-ai/gateway.config.example.json /etc/wiki-ai-gateway/gateway.c
 
 进程拒绝直接拿仓库里的示例文件启动，也拒绝配置文件里出现密钥。`listenHost` 必须是一个具体 IPv4，不能是 `0.0.0.0`。Agent 上游必须是 `http://127.0.0.1` 加上该机器上 Agent 的实际端口；不是回环地址时进程会拒绝启动。示例里的 `http://127.0.0.1:8787` 只说明格式。
 
-密钥只放在环境变量里：
+密钥只放在环境变量里，也可以放进从 `deploy/gateway.env.example` 复制出来的未跟踪环境文件。示例文件里的值是空的。不要把填过的环境文件提交回仓库。
 
 ```bash
 export WIKI_AI_GATEWAY_CONFIG=/etc/wiki-ai-gateway/gateway.config.json
@@ -204,7 +216,7 @@ export WIKI_AI_VISITOR_SECRET='至少 32 位的随机字符串'
 node /opt/wiki-ai-gateway/gateway.cjs
 ```
 
-本机健康检查应返回 `{"ok":true}`。检查地址使用私有配置里的监听地址，不要假设示例里的 `192.0.2.10`。
+本机健康检查在有可用上游时返回 200，并且 `ok` 为 true。没有可用上游时返回 503。检查地址使用私有配置里的监听地址，不要假设示例里的 `192.0.2.10`。
 
 浏览器和网关不同站。正式环境不依赖第三方 Cookie。网关签发 `X-Wiki-Ai-Visitor`，放在响应头里，由 Wiki 源站的 `sessionStorage` 保存，后续请求放回同一个请求头。凭证有有效期，并且必须能在状态文件里对上。不要把凭证放进 URL 或日志。
 
@@ -228,13 +240,13 @@ https://creativecommons.org/licenses/by/4.0/
 
 在可信代理、客户端 IP 头、国家来源、国家白名单、Origin、密钥和限额没有齐之前，策略不完整，可用性接口返回 `{"enabled":false}`，业务接口返回 403。无法识别国家时默认关闭。确认邮件提示由 `supportEmailNotice` 单独控制，默认 false。后端邮件验证通过后改为 true 即可，不必重新构建 Wiki。
 
-可用性、会话、评价、工单、回答状态和这些路径上的错误响应使用 `Cache-Control: private, no-store`，以及 `CDN-Cache-Control: no-store`、`Surrogate-Control: no-store`。聊天的 NDJSON 另外带 `no-cache`、`no-transform` 和 `X-Accel-Buffering: no`。公开源 `omega-agent.seeed.cc` 若由 CDN 转发，需要让它遵循源站或不缓存 `/api/wiki-ai/`。
+可用性接口返回三种状态。`open` 时 `enabled` 为 true，并带 `waitSeconds`。`busy` 时 `enabled` 为 false，并带 `retryAfterSeconds`。国家未开放或服务关闭时是 `closed`，`enabled` 为 false。当前前端按这三种状态显示：`busy` 时按钮提示需求较高且不能开始会话，`closed` 时仍隐藏按钮。聊天请求发送 `X-Wiki-AI-Features: queue`，等待时显示排队位置和取消按钮。可用性在页面加载时检查一次；打开面板时若上次检查超过 60 秒会再查；其余时间在页面可见时最多每 4 到 6 分钟查一次，回答流式传输期间不查。可用性响应使用 `Cache-Control: private, max-age=15`，CDN 仍然是 `CDN-Cache-Control: no-store` 和 `Surrogate-Control: no-store`。会话、评价、工单、回答状态和这些路径上的错误响应继续使用 `Cache-Control: private, no-store`。聊天的 NDJSON 另外带 `no-cache`、`no-transform` 和 `X-Accel-Buffering: no`。公开源 `omega-agent.seeed.cc` 若由 CDN 转发，需要让它遵循源站或不缓存 `/api/wiki-ai/`。
 
 ## 5. 灰度、限流、访客隔离和五轮限制
 
 `open` 不是 `true`，或 `emergencyClosed` 为 `true` 时，所有业务请求关闭。保存配置后下一次请求生效，不需要重启网关，也不需要重新构建 Wiki。
 
-每个正式会话最多 5 次成功完成的回答。失败、取消、中途断开和同一个 `turnId` 的重试不重复计数。新会话重新获得 5 次。额度写在状态文件里，重启后仍有效。达到上限后仍可评价和提交技术支持。上限后的按钮顺序是先新对话，再联系技术支持。新建对话不会被描述成解除访客每日额度或 IP 限流。
+每个正式会话默认最多 5 次成功完成的回答。私有配置可以用 `limits.turnsPerConversation` 改成 1 到 50，客户端要读 `quota.limit`，不要写死 5。失败、取消、中途断开和同一个 `turnId` 的重试不重复计数。新会话重新获得额度。额度写在 SQLite 里，重启后仍有效。达到上限后仍可评价和提交技术支持。上限后的按钮顺序是先新对话，再联系技术支持。新建对话不会被描述成解除访客每日额度或 IP 限流。
 
 访客凭证和会话互相隔离。凭证与 API Key、conversationToken 分开。
 
@@ -285,10 +297,10 @@ https://creativecommons.org/licenses/by/4.0/
 测试使用虚构凭证和临时端口，不访问真实 Agent，也不使用真实 Key。
 
 ```bash
-node --test "tools/wiki-ai/tests/*.test.mjs"
+node --test "tools/wiki-ai/tests/*.test.mjs" "tools/wiki-ai/test/gateway.test.cjs"
 ```
 
-`tests/countryFixture.cjs` 会在临时目录生成合成 MMDB。测试不下载、不安装真实国家库。
+`tests/countryFixture.cjs` 会在临时目录生成合成 MMDB。测试不下载、不安装真实国家库。V0.5.0 的 `test/gateway.test.cjs` 使用临时目录、虚构密钥和模拟上游，覆盖 SQLite 迁移、多上游调度、排队、容量不足和 availability 三态。它不连接真实 Agent。本地 `node tools/wiki-ai/proxy.cjs` 仍然可以在不连接真实上游时使用进程内 Mock。
 
 ## 8. 安全注意事项与常见问题
 
@@ -300,6 +312,8 @@ tools/wiki-ai/gateway.config.local.json
 tools/wiki-ai/state/
 tools/wiki-ai/*.mmdb
 tools/wiki-ai/geoip/
+tools/wiki-ai/*.sqlite
+tools/wiki-ai/metrics.jsonl
 ```
 
 也不要提交 API Key、访客密钥、SSH 目标、真实监听地址、可信代理地址、客户端 IP 头名称或测试出口地址。公开 API 地址是 `https://omega-agent.seeed.cc`。Wiki 源站是 `https://wiki.seeedstudio.com`。
