@@ -1,5 +1,5 @@
 ﻿---
-description: Conecta la pantalla de tinta electrónica reTerminal E1001/E1002 a Muse, el asistente de IA de la aplicación Muse: flashea el firmware, vincula el dispositivo y muestra imágenes, el tiempo y mucho más en tu pantalla.
+description: Conecta la pantalla de tinta electrónica reTerminal E1001/E1002 a Muse, el asistente de IA de la aplicación Muse - flashea el firmware, vincula el dispositivo y muestra imágenes, el tiempo y mucho más en tu pantalla.
 title: Trabajar con Muse
 keywords:
   - pantalla de tinta electrónica
