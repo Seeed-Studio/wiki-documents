@@ -273,6 +273,49 @@ describe('copy without confirmed citations', () => {
     assert.equal(copied('Keep  two spaces.\n\nNext [E17](<https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/>) line.'), 'Keep  two spaces.\n\nNext line.');
   });
 
+  it('keeps citations inside other code forms, escapes, and reference links', () => {
+    const prose = 'Use **Grove** [E17](<https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/>)[E21](<https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/#start-the-arduino-ide>) and [E1][E2][E11].';
+    const text = [
+      prose,
+      '',
+      '~~~md',
+      '[E1][E2]',
+      '[E17](<https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/>)',
+      '~~~',
+      '',
+      '~~~~',
+      '```',
+      '[E11]',
+      '````',
+      '~~~~',
+      '',
+      '    [E1]',
+      '    [E17](<https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/>)',
+      '',
+      'Inline ``[E1]`` and ``` `[E17](<https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/>)` ``` stay.',
+      '',
+      'Escaped \\[E1] and \\[E17](<https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/>).',
+      '',
+      'See [the guide][E17] and [E1][grove].',
+      '',
+      '[E11]: https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/',
+      '',
+      'After the blocks [E1] remains removed.',
+    ].join('\n');
+    const result = copied(text);
+    assert.match(result, /Use \*\*Grove\*\* and\./);
+    assert.match(result, /~~~md\n\[E1\]\[E2\]\n\[E17\]\(<https:\/\/wiki\.seeedstudio\.com\/Grove-Beginner-Kit-For-Arduino\/>\)\n~~~/);
+    assert.match(result, /~~~~\n```\n\[E11\]\n````\n~~~~/);
+    assert.match(result, /    \[E1\]\n    \[E17\]\(<https:\/\/wiki\.seeedstudio\.com\/Grove-Beginner-Kit-For-Arduino\/>\)/);
+    assert.match(result, /Inline ``\[E1\]`` and ``` `\[E17\]\(<https:\/\/wiki\.seeedstudio\.com\/Grove-Beginner-Kit-For-Arduino\/>\)` ``` stay\./);
+    assert.match(result, /Escaped \\\[E1\] and \\\[E17\]\(<https:\/\/wiki\.seeedstudio\.com\/Grove-Beginner-Kit-For-Arduino\/>\)\./);
+    assert.match(result, /See \[the guide\]\[E17\] and \[E1\]\[grove\]\./);
+    assert.match(result, /\[E11\]: https:\/\/wiki\.seeedstudio\.com\/Grove-Beginner-Kit-For-Arduino\//);
+    assert.match(result, /After the blocks remains removed\./);
+    const crlf = copied('~~~\r\n[E1]\r\n~~~\r\nSee [E1].');
+    assert.equal(crlf, '~~~\r\n[E1]\r\n~~~\r\nSee.');
+  });
+
   it('leaves code, images, unknown ids, and unconfirmed links in place', () => {
     const text = [
       'Keep  two [E99](<https://wiki.seeedstudio.com/Not-A-Source/>) spaces.',
