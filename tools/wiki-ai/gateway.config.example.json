@@ -1,0 +1,39 @@
+{
+  "listenHost": "192.0.2.10",
+  "listenPort": 8787,
+  "allowedHosts": ["omega-agent.seeed.cc", "192.0.2.10:8787"],
+  "allowedOrigins": ["https://wiki.seeedstudio.com"],
+  "stateFile": "/var/lib/wiki-ai-gateway/state.json",
+  "visitorTtlSeconds": 2592000,
+  "open": false,
+  "emergencyClosed": false,
+  "supportEmailNotice": false,
+  "trustedProxies": [],
+  "clientIpHeader": "",
+  "clientIpAllow": [],
+  "countryMode": "geoip",
+  "countryHeader": "",
+  "geoipDatabase": "",
+  "countryAllow": [],
+  "agent": {
+    "upstreamUrl": "http://127.0.0.1:8787",
+    "feedbackEnabled": true,
+    "supportEnabled": true
+  },
+  "limits": {
+    "ipRequestsPerMinute": 30,
+    "visitorRequestsPerMinute": 20,
+    "availabilityPerMinute": 120,
+    "ipSessionsPerHour": 6,
+    "visitorSessionsPerHour": 6,
+    "ipSessionsPerDay": 20,
+    "credentialIssuancePerHour": 10,
+    "globalSessionsPerMinute": 60,
+    "visitorChatConcurrency": 1,
+    "globalChatConcurrency": 20,
+    "ipTicketsPerHour": 10,
+    "visitorTicketsPerHour": 5,
+    "maxQuestionChars": 12000,
+    "maxBodyBytes": 65536
+  }
+}

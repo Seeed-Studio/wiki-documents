@@ -347,6 +347,7 @@ lerobot-record \
   --teleop.left_arm_config.port=/dev/ttyACM2 \
   --teleop.right_arm_config.port=/dev/ttyACM3 \
   --teleop.id=my_awesome_bimanual_leader \
+  --dataset.no_stamp=true \
   --dataset.repo_id=seeed/bimanual_so101_task \
   --dataset.push_to_hub=false \
   --dataset.single_task="Pick the cube with left arm and hand it to right arm" \
@@ -394,6 +395,7 @@ lerobot-record \
   --teleop.left_arm_config.port=/dev/ttyACM2 \
   --teleop.right_arm_config.port=/dev/ttyACM3 \
   --teleop.id=my_awesome_bimanual_leader \
+  --dataset.no_stamp=true \
   --dataset.repo_id=${HF_USER}/bimanual_so101_task \
   --dataset.push_to_hub=true \
   --dataset.single_task="Pick the cube with left arm and hand it to right arm" \
@@ -438,6 +440,7 @@ lerobot-record \
   --teleop.left_arm_config.port=/dev/ttyACM2 \
   --teleop.right_arm_config.port=/dev/ttyACM3 \
   --teleop.id=my_awesome_bimanual_leader \
+  --dataset.no_stamp=true \
   --dataset.repo_id=seeed/bimanual_so101_task \
   --dataset.push_to_hub=false \
   --dataset.single_task="Pick the cube with left arm and hand it to right arm" \
@@ -473,7 +476,7 @@ The example below rewrites the dataset in place and backs up the previous data i
 :::
 
 ```bash
-python -m lerobot.scripts.lerobot_edit_dataset \
+lerobot-edit-dataset \
   --repo_id=seeed/bimanual_so101_task \
   --operation.type=delete_episodes \
   --operation.episode_indices="[24]"
@@ -504,7 +507,7 @@ lerobot-train \
   --policy.device=cuda \
   --steps=60000 \
   --output_dir=outputs/train/act_bimanual_so101 \
-  --wandb.enable=false \
+  --trackio.enable=false \
   --policy.push_to_hub=false
 ```
 
@@ -520,7 +523,7 @@ lerobot-train \
   --policy.device=cuda \
   --steps=100000 \
   --output_dir=outputs/train/act_bimanual_so101 \
-  --wandb.enable=false \
+  --trackio.enable=false \
   --policy.push_to_hub=false
 ```
 
@@ -550,7 +553,8 @@ Verify the policy checkpoint, serial ports, and cameras, then clear the arms’ 
 <TabItem value="local" label="Save evaluation data locally">
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=episodic \
   --robot.type=bi_so_follower \
   --robot.left_arm_config.port=/dev/ttyACM0 \
   --robot.right_arm_config.port=/dev/ttyACM1 \
@@ -561,6 +565,7 @@ lerobot-record \
   --robot.right_arm_config.cameras='{
     right_wrist: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30}
   }' \
+  --dataset.no_stamp=true \
   --dataset.repo_id=seeed_eval/eval_bimanual_so101_task8 \
   --dataset.root=seeed_eval/eval_bimanual_so101_task8 \
   --dataset.push_to_hub=false \
@@ -580,7 +585,8 @@ Set `HF_USER` to your Hugging Face username and verify that you have write acces
 ```bash
 export HF_USER=your_hf_username
 
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=episodic \
   --robot.type=bi_so_follower \
   --robot.left_arm_config.port=/dev/ttyACM0 \
   --robot.right_arm_config.port=/dev/ttyACM1 \
@@ -591,6 +597,7 @@ lerobot-record \
   --robot.right_arm_config.cameras='{
     right_wrist: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30}
   }' \
+  --dataset.no_stamp=true \
   --dataset.repo_id=${HF_USER}/eval_bimanual_so101_task \
   --dataset.push_to_hub=true \
   --dataset.num_episodes=10 \
