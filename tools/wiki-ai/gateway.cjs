@@ -7,6 +7,7 @@ const path = require('path');
 const {fileURLToPath} = require('url');
 const {BUSY_MESSAGE, SESSION_MESSAGE} = require('./agentMock.cjs');
 const {
+  endWithError,
   isPublicId,
   normalizeSupportRequest,
   notConfiguredBody,
@@ -19,9 +20,13 @@ const {
   requestAnswerActions,
   writeDisabledBody,
 } = require('./agentUpstream.cjs');
-const {composePolicy, countryAllowed, inspectClient, redactText} = require('./gatewayPolicy.cjs');
+const {createGatewayMetrics} = require('./gatewayMetrics.cjs');
+const {composePolicy, countryAllowed, holdAllows, inspectClient, normalizeIp, redactText} = require('./gatewayPolicy.cjs');
+const {createScheduler} = require('./gatewayScheduler.cjs');
 const {MAX_REMEMBERED_SECRETS, createGatewayStore} = require('./gatewayStore.cjs');
 const {VISITOR_HEADER} = require('./visitorToken.cjs');
+
+const FEATURES_HEADER = 'X-Wiki-AI-Features';
 
 const AGENT_ROUTES = new Set([
   '/api/wiki-ai/agent/sessions',
@@ -33,6 +38,7 @@ const AGENT_ROUTES = new Set([
 const MINUTE_MS = 60 * 1000;
 const HOUR_MS = 60 * MINUTE_MS;
 const DAY_MS = 24 * HOUR_MS;
+const METRICS_LOG_MS = MINUTE_MS;
 const DEFAULT_VISITOR_TTL_MS = 30 * DAY_MS;
 const JSON_NO_STORE_HEADERS = {
   'Cache-Control': 'private, no-store',
@@ -40,6 +46,13 @@ const JSON_NO_STORE_HEADERS = {
   'Surrogate-Control': 'no-store',
   Pragma: 'no-cache',
   Expires: '0',
+};
+// The browser may reuse an availability answer for 15 seconds; the CDN never stores it, because it depends on the
+// visitor's country.
+const AVAILABILITY_CACHE_HEADERS = {
+  'Cache-Control': 'private, max-age=15',
+  'CDN-Cache-Control': 'no-store',
+  'Surrogate-Control': 'no-store',
 };
 const STREAM_CDN_BYPASS_HEADERS = {
   'CDN-Cache-Control': 'no-store',
@@ -96,17 +109,23 @@ function envFlag(value, fallback) {
   return fallback;
 }
 
+/** `agent.upstreamUrls` lists the bot workers; a single `agent.upstreamUrl` is the one-worker form. */
+function upstreamList(section) {
+  const listed = Array.isArray(section.upstreamUrls) ? section.upstreamUrls : [section.upstreamUrl];
+  return listed.filter((value) => typeof value === 'string' && value.trim()).map((value) => value.trim());
+}
+
 function buildAgent(parsed, env) {
   const section = parsed.agent && typeof parsed.agent === 'object' && !Array.isArray(parsed.agent) ? parsed.agent : {};
-  const upstreamUrl = typeof section.upstreamUrl === 'string' ? section.upstreamUrl.trim() : '';
+  const urls = [...new Set(upstreamList(section).filter(isLoopbackUrl).map((value) => value.replace(/\/$/, '')))];
   const apiKey = typeof env.WIKI_AI_AGENT_API_KEY === 'string' ? env.WIKI_AI_AGENT_API_KEY.trim() : '';
-  const loopback = isLoopbackUrl(upstreamUrl);
-  const ready = Boolean(loopback && apiKey);
+  const ready = Boolean(urls.length && apiKey);
   return {
     mode: 'real',
     enabled: true,
     ready,
-    upstreamUrl: loopback ? upstreamUrl.replace(/\/$/, '') : '',
+    upstreamUrl: urls[0] || '',
+    upstreamUrls: urls,
     apiKey: ready ? apiKey : '',
     feedbackWrite: envFlag(env.WIKI_AI_AGENT_FEEDBACK_ENABLED, section.feedbackEnabled === true),
     supportWrite: envFlag(env.WIKI_AI_AGENT_SUPPORT_ENABLED, section.supportEnabled === true),
@@ -126,8 +145,7 @@ function loadGatewayConfig(explicitPath, env = process.env) {
   }
   assertBindableHost(parsed.listenHost);
   const agentSection = parsed.agent && typeof parsed.agent === 'object' ? parsed.agent : {};
-  const rawUpstream = typeof agentSection.upstreamUrl === 'string' ? agentSection.upstreamUrl.trim() : '';
-  if (rawUpstream && !isLoopbackUrl(rawUpstream)) {
+  if (upstreamList(agentSection).some((value) => !isLoopbackUrl(value))) {
     throw new Error('The agent upstream must use http://127.0.0.1.');
   }
   const agent = buildAgent(parsed, env);
@@ -165,6 +183,8 @@ function loadGatewayConfig(explicitPath, env = process.env) {
     listenHost: parsed.listenHost,
     listenPort: Number.isInteger(parsed.listenPort) ? parsed.listenPort : 8787,
     stateFile: typeof parsed.stateFile === 'string' && parsed.stateFile.trim() ? parsed.stateFile.trim() : '',
+    stateDb: typeof parsed.stateDb === 'string' && parsed.stateDb.trim() ? parsed.stateDb.trim() : '',
+    metricsFile: typeof parsed.metricsFile === 'string' && parsed.metricsFile.trim() ? parsed.metricsFile.trim() : '',
     allowedHosts: Array.isArray(parsed.allowedHosts) ? parsed.allowedHosts.filter((host) => typeof host === 'string') : [],
     visitorSecret,
     visitorTtlMs:
@@ -176,7 +196,7 @@ function loadGatewayConfig(explicitPath, env = process.env) {
   };
 }
 
-function sendJson(res, status, payload, extraHeaders) {
+function sendJson(res, status, payload, extraHeaders, cacheHeaders = JSON_NO_STORE_HEADERS) {
   const body = JSON.stringify(payload);
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
@@ -184,9 +204,40 @@ function sendJson(res, status, payload, extraHeaders) {
     'Referrer-Policy': 'no-referrer',
     'Content-Length': Buffer.byteLength(body),
     ...(extraHeaders || {}),
-    ...JSON_NO_STORE_HEADERS,
+    ...cacheHeaders,
   });
   res.end(body);
+}
+
+const METRICS_FILE_BYTES = 20 * 1024 * 1024;
+
+/** One line a minute for rollout.cjs; past 20 MB the older half of the file is dropped. */
+function appendMetrics(file, summary) {
+  fs.promises
+    .appendFile(file, `${JSON.stringify(summary)}\n`, {mode: 0o600})
+    .then(() => fs.promises.stat(file))
+    .then(async (info) => {
+      if (info.size <= METRICS_FILE_BYTES) {
+        return;
+      }
+      const lines = (await fs.promises.readFile(file, 'utf8')).trimEnd().split('\n');
+      await fs.promises.writeFile(`${file}.tmp`, `${lines.slice(Math.floor(lines.length / 2)).join('\n')}\n`, {mode: 0o600});
+      await fs.promises.rename(`${file}.tmp`, file);
+    })
+    .catch(() => {});
+}
+
+/** /metrics answers only on the bound LAN address and never through the public proxy. */
+function directRequest(req, bound, policy) {
+  const host = String(req.headers.host || '').trim().toLowerCase();
+  const boundName = bound && bound.address && bound.port ? `${bound.address}:${bound.port}`.toLowerCase() : '';
+  const peer = normalizeIp(req.socket && req.socket.remoteAddress);
+  return Boolean(boundName) && host === boundName && Boolean(peer) && !policy.trustedProxies.includes(peer);
+}
+
+/** The agent for one request, pointed at a healthy worker. */
+function agentAt(agent, upstreamUrl) {
+  return upstreamUrl ? {...agent, upstreamUrl} : agent;
 }
 
 function corsHeaders(origin) {
@@ -194,7 +245,7 @@ function corsHeaders(origin) {
     'Access-Control-Allow-Origin': origin,
     Vary: 'Origin',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': `Content-Type, Accept, ${VISITOR_HEADER}`,
+    'Access-Control-Allow-Headers': `Content-Type, Accept, ${VISITOR_HEADER}, ${FEATURES_HEADER}`,
     'Access-Control-Expose-Headers': VISITOR_HEADER,
     'Access-Control-Max-Age': '600',
     'Referrer-Policy': 'no-referrer',
@@ -337,8 +388,9 @@ function createGatewayServer(config) {
   };
   rememberSecret(config.agent && config.agent.apiKey);
   rememberSecret(config.visitorSecret);
-  const store = createGatewayStore(config.stateFile, rememberSecret);
+  const store = createGatewayStore(config.stateFile, rememberSecret, {dbPath: config.stateDb});
   const readPolicy = typeof config.readPolicy === 'function' ? config.readPolicy : () => config.policy;
+  const currentPolicy = () => readPolicy() || composePolicy({open: false}, {});
   const logEvent = (event) => {
     const line = redactText(
       JSON.stringify({ts: new Date().toISOString(), service: 'wiki-ai-gateway', ...event}),
@@ -346,12 +398,49 @@ function createGatewayServer(config) {
     );
     console.log(line);
   };
+  if (store.migrated) {
+    logEvent({event: 'state_migrated', ...store.migrated});
+  }
+  const metrics = createGatewayMetrics();
+  const agent = config.agent || {};
+  const scheduler = createScheduler({
+    urls: agent.upstreamUrls && agent.upstreamUrls.length ? agent.upstreamUrls : [agent.upstreamUrl].filter(Boolean),
+    apiKey: agent.apiKey,
+    getLimits: () => currentPolicy().limits,
+    tiersEnabled: () => currentPolicy().loadTiers !== false,
+    logEvent,
+  });
+  const visitorChats = new Map();
+  const context = {config, store, scheduler, metrics, visitorChats, logEvent};
+  if (agent.ready) {
+    scheduler.start();
+  }
+  const metricsFile = config.metricsFile || path.join(path.dirname(config.stateFile), 'metrics.jsonl');
+  const metricsTimer = setInterval(() => {
+    const snap = scheduler.snapshot();
+    const {chatSeconds, queueSeconds, ...minute} = metrics.minute();
+    const summary = {
+      ...minute,
+      limit: snap.limit,
+      active: snap.active,
+      waiting: snap.queued,
+      capacity: snap.capacity,
+      tier: snap.tier,
+      signals: snap.signals,
+      store: store.counters(),
+    };
+    logEvent({event: 'metrics', ...summary});
+    appendMetrics(metricsFile, {ts: new Date().toISOString(), ...summary, chatSeconds, queueSeconds});
+  }, METRICS_LOG_MS);
+  if (typeof metricsTimer.unref === 'function') {
+    metricsTimer.unref();
+  }
 
   const server = http.createServer((req, res) => {
     const started = Date.now();
     const requestUrl = new URL(req.url || '/', 'http://127.0.0.1');
     const pathname = requestUrl.pathname;
-    const policy = readPolicy() || composePolicy({open: false}, {});
+    const policy = currentPolicy();
     const bound = server.address();
     if (!hostAllowed(req.headers.host, bound, config.allowedHosts)) {
       sendJson(res, 403, {error: {message: 'Unexpected host.', code: 'bad_host'}});
@@ -359,8 +448,36 @@ function createGatewayServer(config) {
       return;
     }
     if (req.method === 'GET' && pathname === '/healthz') {
-      sendJson(res, 200, {ok: true});
-      logEvent({event: 'health', status: 200, path: pathname, ms: Date.now() - started});
+      const open = holdAllows(policy);
+      const gate = scheduler.state();
+      const snap = scheduler.snapshot();
+      const ready = Boolean(agent.ready) && snap.workers.some((worker) => worker.usable);
+      const body = {
+        ok: ready,
+        ready,
+        open,
+        accepting: ready && open && gate.state === 'open',
+        pressure: gate.pressure,
+        upstream: ready ? 'ok' : 'down',
+        buckets: {used: store.counters().buckets, limit: null},
+        inflight: snap.active,
+        queued: snap.queued,
+        limit: snap.limit,
+        capacity: snap.capacity,
+        waitSeconds: gate.waitSeconds,
+        openUntil: policy.openUntil ? new Date(policy.openUntil).toISOString() : null,
+      };
+      const status = ready ? 200 : 503;
+      sendJson(res, status, body);
+      logEvent({event: 'health', status, path: pathname, open, pressure: gate.pressure, ms: Date.now() - started});
+      return;
+    }
+    if (req.method === 'GET' && pathname === '/metrics') {
+      if (!directRequest(req, bound, policy)) {
+        sendJson(res, 404, {error: {message: 'Not found.', code: 'not_found'}});
+        return;
+      }
+      sendJson(res, 200, metrics.view({scheduler: scheduler.snapshot(), availability: scheduler.state(), store: store.counters()}));
       return;
     }
 
@@ -368,7 +485,7 @@ function createGatewayServer(config) {
     const originAllowed = Boolean(origin) && policy.allowedOrigins.includes(origin);
     const headers = originAllowed ? corsHeaders(origin) : undefined;
     if (pathname === '/api/wiki-ai/availability') {
-      handleAvailability({req, res, policy, headers, origin, originAllowed, store, logEvent, started, pathname});
+      handleAvailability({req, res, policy, headers, origin, originAllowed, store, scheduler, metrics, logEvent, started, pathname});
       return;
     }
     if (!AGENT_ROUTES.has(pathname)) {
@@ -390,22 +507,26 @@ function createGatewayServer(config) {
       return;
     }
     handleAgent({
-      config,
-      store,
+      ...context,
       policy,
       req,
       res,
       headers,
       pathname,
       requestUrl,
-      logEvent,
       started,
     });
   });
+  server.on('close', () => {
+    clearInterval(metricsTimer);
+    scheduler.stop();
+  });
+  server.scheduler = scheduler;
+  server.store = store;
   return server;
 }
 
-function handleAvailability({req, res, policy, headers, origin, originAllowed, store, logEvent, started, pathname}) {
+function handleAvailability({req, res, policy, headers, origin, originAllowed, store, scheduler, metrics, logEvent, started, pathname}) {
   if (req.method === 'OPTIONS') {
     if (!originAllowed) {
       sendJson(res, 403, {error: {message: 'Origin is not allowed.', code: 'bad_origin'}});
@@ -426,28 +547,49 @@ function handleAvailability({req, res, policy, headers, origin, originAllowed, s
     return;
   }
   const client = inspectClient(req, policy);
-  const limitKey = `avail:${client.ip || 'unknown'}`;
-  const limit = policy.limits && policy.limits.availabilityPerMinute;
-  if (limit && !store.take(limitKey, limit, MINUTE_MS).ok) {
-    sendJson(res, 429, {enabled: false}, headers);
-    logEvent({event: 'rate_limited', status: 429, path: pathname, ms: Date.now() - started});
+  const gate = scheduler.state();
+  // `enabled` is what the current widget reads; `state`, `waitSeconds` and `retryAfterSeconds` are for the updated one.
+  const finish = (state, event, retryAfterSeconds) => {
+    let body = {enabled: false, state};
+    if (state === 'open') {
+      body = {enabled: true, state, waitSeconds: gate.waitSeconds, supportEmailNotice: policy.supportEmailNotice === true};
+    } else if (state === 'busy') {
+      body = {enabled: false, state, waitSeconds: gate.waitSeconds, retryAfterSeconds};
+    }
+    const extra = state === 'busy' ? {'Retry-After': String(retryAfterSeconds)} : undefined;
+    sendJson(res, 200, body, extra ? {...(headers || {}), ...extra} : headers, AVAILABILITY_CACHE_HEADERS);
+    metrics.count(`availability_${state}`);
+    logEvent({
+      event,
+      status: 200,
+      path: pathname,
+      open: state === 'open',
+      state,
+      pressure: gate.pressure,
+      country: client.country || '',
+      ms: Date.now() - started,
+    });
+  };
+  if (!countryAllowed(policy, client)) {
+    finish('closed', 'availability');
     return;
   }
-  const open = countryAllowed(policy, client);
-  sendJson(
-    res,
-    200,
-    open ? {enabled: true, supportEmailNotice: policy.supportEmailNotice === true} : {enabled: false},
-    headers,
-  );
-  logEvent({
-    event: 'availability',
-    status: 200,
-    path: pathname,
-    open,
-    country: client.country || '',
-    ms: Date.now() - started,
-  });
+  const limits = policy.limits || {};
+  // Answering costs the same with or without the global count, so a flood of polls is logged, never closed.
+  if (!store.take('avail:global', limits.globalAvailabilityPerMinute || 3000, MINUTE_MS).ok) {
+    metrics.count('availability_overflow');
+  }
+  const limit = limits.availabilityPerMinute;
+  const ipHit = limit ? store.take(`avail:${client.ip || 'unknown'}`, limit, MINUTE_MS) : {ok: true};
+  if (!ipHit.ok) {
+    finish('busy', 'rate_limited', ipHit.retryAfter || 60);
+    return;
+  }
+  if (gate.state !== 'open') {
+    finish('busy', 'pressure', gate.retryAfterSeconds);
+    return;
+  }
+  finish('open', 'availability');
 }
 
 function limited(store, res, headers, key, limit, windowMs, extra) {
@@ -462,7 +604,25 @@ function limited(store, res, headers, key, limit, windowMs, extra) {
   return true;
 }
 
-function handleAgent({config, store, policy, req, res, headers, pathname, requestUrl, logEvent, started}) {
+function reserve(store, slots) {
+  const held = [];
+  const release = () => {
+    while (held.length) {
+      store.release(held.pop());
+    }
+  };
+  for (const slot of slots) {
+    const result = store.take(slot.key, slot.limit, slot.windowMs);
+    if (!result.ok) {
+      release();
+      return {ok: false, retryAfter: result.retryAfter || 60, release() {}};
+    }
+    held.push(slot.key);
+  }
+  return {ok: true, retryAfter: 0, release};
+}
+
+function handleAgent({config, store, scheduler, metrics, visitorChats, policy, req, res, headers, pathname, requestUrl, logEvent, started}) {
   const limits = policy.limits || {};
   const client = inspectClient(req, policy);
   const reply = (status, payload, extra) => {
@@ -487,7 +647,7 @@ function handleAgent({config, store, policy, req, res, headers, pathname, reques
   }
   const auth = presented ? store.verifyVisitor(presented, config.visitorSecret) : {ok: false};
   if (pathname === '/api/wiki-ai/agent/sessions') {
-    handleSession({config, store, policy, req, res, reply, headers, client, auth, presented, limits, logEvent, started, pathname});
+    handleSession({config, store, scheduler, metrics, policy, req, res, reply, headers, client, auth, presented, limits, logEvent, started, pathname});
     return;
   }
   if (!auth.ok) {
@@ -500,7 +660,7 @@ function handleAgent({config, store, policy, req, res, headers, pathname, reques
     logEvent({event: 'rate_limited', status: 429, path: pathname, ms: Date.now() - started});
     return;
   }
-  const agent = config.agent;
+  const agent = agentAt(config.agent, config.agent && config.agent.ready ? scheduler.anyWorker() : '');
   if (pathname === '/api/wiki-ai/agent/feedback' || pathname === '/api/wiki-ai/agent/support-tickets') {
     if ((pathname.endsWith('/feedback') && agent.feedbackWrite !== true) || (pathname.endsWith('/support-tickets') && agent.supportWrite !== true)) {
       discard(req);
@@ -526,7 +686,7 @@ function handleAgent({config, store, policy, req, res, headers, pathname, reques
     return;
   }
   if (pathname === '/api/wiki-ai/agent/chat') {
-    handleChat({agent, store, req, res, reply, headers, auth, limits, logEvent, started, pathname});
+    handleChat({agent: config.agent, store, scheduler, metrics, visitorChats, req, res, reply, headers, auth, limits, logEvent, started, pathname});
     return;
   }
   discard(req);
@@ -541,51 +701,73 @@ function headerValue(req, name) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-function handleSession({config, store, policy, req, res, reply, headers, client, auth, presented, limits, logEvent, started, pathname}) {
+function handleSession({config, store, scheduler, metrics, policy, req, res, reply, headers, client, auth, presented, limits, logEvent, started, pathname}) {
   if (req.method !== 'POST') {
     discard(req);
     reply(405, {error: {message: 'Method not allowed.', code: 'method_not_allowed'}});
     return;
   }
   discard(req);
+  const gate = scheduler.state();
+  if (gate.state !== 'open') {
+    metrics.count('session_busy');
+    reply(429, {error: {message: BUSY_MESSAGE, code: 'busy'}}, {'Retry-After': String(gate.retryAfterSeconds || 30)});
+    return;
+  }
   let visitorId = '';
   let issuedToken = '';
+  const slots = [
+    {key: `session:ip:hour:${client.ip}`, limit: limits.ipSessionsPerHour, windowMs: HOUR_MS},
+    {key: `session:ip:day:${client.ip}`, limit: limits.ipSessionsPerDay, windowMs: DAY_MS},
+    {key: 'session:global', limit: limits.globalSessionsPerMinute, windowMs: MINUTE_MS},
+  ];
   if (presented) {
     if (!auth.ok) {
       reply(401, visitorBody());
       return;
     }
     visitorId = auth.visitorId;
+    slots.push({key: `session:vis:${visitorId}`, limit: limits.visitorSessionsPerHour, windowMs: HOUR_MS});
   } else {
-    if (limited(store, res, headers, `issue:ip:${client.ip}`, limits.credentialIssuancePerHour, HOUR_MS)) {
-      logEvent({event: 'rate_limited', status: 429, path: pathname, ms: Date.now() - started});
-      return;
-    }
-    const issued = store.issueVisitor(config.visitorSecret, config.visitorTtlMs || DEFAULT_VISITOR_TTL_MS);
+    slots.push({key: `issue:ip:${client.ip}`, limit: limits.credentialIssuancePerHour, windowMs: HOUR_MS});
+  }
+  const held = reserve(store, slots);
+  if (!held.ok) {
+    reply(429, rateBody(), {'Retry-After': String(held.retryAfter)});
+    logEvent({event: 'rate_limited', status: 429, path: pathname, ms: Date.now() - started});
+    return;
+  }
+  if (!presented) {
+    const issued = store.issueVisitor(config.visitorSecret, config.visitorTtlMs || DEFAULT_VISITOR_TTL_MS, Date.now(), limits.maxVisitors);
     if (!issued) {
+      held.release();
       reply(503, {error: {message: 'Wiki AI is not available right now.', code: 'closed'}});
       return;
     }
     visitorId = issued.visitorId;
     issuedToken = issued.token;
+    const visitorHit = store.take(`session:vis:${visitorId}`, limits.visitorSessionsPerHour, HOUR_MS);
+    if (!visitorHit.ok) {
+      held.release();
+      reply(429, rateBody(), {'Retry-After': String(visitorHit.retryAfter || 60)});
+      logEvent({event: 'rate_limited', status: 429, path: pathname, ms: Date.now() - started});
+      return;
+    }
+    slots.push({key: `session:vis:${visitorId}`});
+    const previousRelease = held.release;
+    held.release = () => {
+      store.release(`session:vis:${visitorId}`);
+      previousRelease();
+    };
   }
   const issuedHeaders = visitorHeader(issuedToken);
-  if (
-    limited(store, res, headers, `session:ip:hour:${client.ip}`, limits.ipSessionsPerHour, HOUR_MS, issuedHeaders) ||
-    limited(store, res, headers, `session:ip:day:${client.ip}`, limits.ipSessionsPerDay, DAY_MS, issuedHeaders) ||
-    limited(store, res, headers, `session:vis:${visitorId}`, limits.visitorSessionsPerHour, HOUR_MS, issuedHeaders) ||
-    limited(store, res, headers, 'session:global', limits.globalSessionsPerMinute, MINUTE_MS, issuedHeaders)
-  ) {
-    logEvent({event: 'rate_limited', status: 429, path: pathname, ms: Date.now() - started});
-    return;
-  }
-  requestAgentSession(config.agent)
+  let committed = false;
+  requestAgentSession(agentAt(config.agent, scheduler.anyWorker()))
     .then((result) => {
-      if (res.writableEnded || res.headersSent) {
-        return;
-      }
-      if (!result.ok) {
-        reply(result.status, result.body, issuedHeaders);
+      if (res.writableEnded || res.headersSent || !result.ok) {
+        if (!res.headersSent && !res.writableEnded && result && !result.ok) {
+          reply(result.status, result.body, issuedHeaders);
+        }
         return;
       }
       const quota = store.saveSession({
@@ -593,7 +775,10 @@ function handleSession({config, store, policy, req, res, reply, headers, client,
         conversationId: result.conversationId,
         token: result.token,
         expiresAt: result.expiresAt,
+        turnLimit: limits.turnsPerConversation,
       });
+      metrics.count('session_created');
+      committed = true;
       reply(
         201,
         {
@@ -617,6 +802,11 @@ function handleSession({config, store, policy, req, res, reply, headers, client,
           },
           issuedHeaders,
         );
+      }
+    })
+    .finally(() => {
+      if (!committed) {
+        held.release();
       }
     });
 }
@@ -767,18 +957,62 @@ function handleSupport({agent, store, req, res, reply, auth, client, limits, hea
     });
 }
 
-function handleChat({agent, store, req, res, reply, headers, auth, limits, logEvent, started, pathname}) {
+function openStream(res, headers) {
+  if (res.headersSent) {
+    return;
+  }
+  res.writeHead(200, {
+    'Content-Type': 'application/x-ndjson; charset=utf-8',
+    ...(headers || {}),
+    ...STREAM_CDN_BYPASS_HEADERS,
+    'Cache-Control': 'private, no-store, no-cache, no-transform',
+    'X-Accel-Buffering': 'no',
+  });
+  if (typeof res.flushHeaders === 'function') {
+    res.flushHeaders();
+  }
+}
+
+function writeEvent(res, event) {
+  if (!res.writableEnded) {
+    res.write(`${JSON.stringify(event)}\n`);
+  }
+}
+
+/** The waiting-room notice in the activity shape the current widget already shows. */
+function waitingActivity(position, waitSeconds, elapsedMs) {
+  return {
+    type: 'activity',
+    step: 'understand',
+    label: 'Waiting for a free assistant',
+    description: `You are number ${position} in line. It should take about ${Math.max(1, waitSeconds)} seconds.`,
+    elapsedMs: Math.min(elapsedMs, 30 * MINUTE_MS),
+  };
+}
+
+function handleChat({agent, store, scheduler, metrics, visitorChats, req, res, reply, headers, auth, limits, logEvent, started, pathname}) {
   if (req.method !== 'POST') {
     discard(req);
     reply(405, {error: {message: 'Method not allowed.', code: 'method_not_allowed'}});
     return;
   }
-  const slot = store.acquireChat(auth.visitorId, limits);
-  if (!slot.ok) {
+  const visitorId = auth.visitorId;
+  if ((visitorChats.get(visitorId) || 0) >= (limits.visitorChatConcurrency || 1)) {
     discard(req);
+    metrics.count('chat_refused_visitor_busy');
     reply(429, {error: {message: BUSY_MESSAGE, code: 'busy'}});
     return;
   }
+  visitorChats.set(visitorId, (visitorChats.get(visitorId) || 0) + 1);
+  const leave = () => {
+    const count = (visitorChats.get(visitorId) || 1) - 1;
+    if (count > 0) {
+      visitorChats.set(visitorId, count);
+    } else {
+      visitorChats.delete(visitorId);
+    }
+  };
+  const turnLimit = limits.turnsPerConversation;
   readJsonBody(req, limits.maxBodyBytes)
     .then(async (payload) => {
       const conversationId = payload && payload.conversationId;
@@ -807,37 +1041,116 @@ function handleChat({agent, store, req, res, reply, headers, auth, limits, logEv
         reply(400, {error: {message: 'The request is invalid.', code: 'bad_model'}});
         return;
       }
-      const begun = store.beginTurn(auth.visitorId, conversationId, turnId);
+      const begun = store.beginTurn(visitorId, conversationId, turnId, turnLimit);
       if (!begun.ok) {
         reply(429, quotaBody(begun.quota));
         return;
       }
-      const tracker = attachQuota(res, turnId, () => store.completeTurn(auth.visitorId, conversationId, turnId));
+      // A chat that cannot start yet waits in line on its own response: the stream opens with the waiting notice.
+      const features = headerValue(req, FEATURES_HEADER.toLowerCase()).toLowerCase().split(',').map((item) => item.trim());
+      const queueEvents = features.includes('queue');
+      let queued = false;
+      const ticket = scheduler.acquire({
+        followUp: session.completed.length > 0,
+        onQueued(position, waitSeconds) {
+          queued = true;
+          openStream(res, headers);
+          writeEvent(res, waitingActivity(position, waitSeconds, Date.now() - started));
+          if (queueEvents) {
+            writeEvent(res, {type: 'queue', position, waitSeconds});
+          }
+          metrics.count('chat_queued');
+        },
+        onUpdate(position, waitSeconds) {
+          if (queueEvents) {
+            writeEvent(res, {type: 'queue', position, waitSeconds});
+          }
+        },
+      });
+      const leftQueue = () => {
+        if (!res.writableFinished) {
+          ticket.cancel();
+        }
+      };
+      res.on('close', leftQueue);
+      let grant = await ticket.promise;
+      res.off('close', leftQueue);
+      if (!grant.ok) {
+        store.releaseTurn(visitorId, conversationId, turnId, turnLimit);
+        metrics.count(`chat_refused_${grant.reason}`);
+        if (grant.reason === 'left') {
+          logEvent({event: 'queue_left', status: 499, path: pathname, ms: Date.now() - started});
+          return;
+        }
+        if (res.headersSent) {
+          endWithError(res, BUSY_MESSAGE);
+        } else {
+          reply(429, {error: {message: BUSY_MESSAGE, code: 'busy'}}, {'Retry-After': String(grant.retryAfter || 30)});
+        }
+        logEvent({event: 'busy', status: 429, reason: grant.reason, path: pathname, ms: Date.now() - started});
+        return;
+      }
+      if (queued) {
+        metrics.time('queue', grant.queuedMs);
+        if (queueEvents) {
+          writeEvent(res, {type: 'queue', position: 0, waitSeconds: 0});
+        }
+      }
+      const tracker = attachQuota(res, turnId, () => store.completeTurn(visitorId, conversationId, turnId, turnLimit));
+      const chatStarted = Date.now();
       let result;
       try {
-        result = await pipeAgentChat({
-          agent,
-          token: session.token,
-          payload: {conversationId, turnId, message, model: modelChoice.model},
-          res,
-          extraHeaders: {...(headers || {}), ...STREAM_CDN_BYPASS_HEADERS},
-        });
+        // A worker that never answered gets one replacement before anything reached the visitor.
+        for (let attempt = 0; ; attempt += 1) {
+          result = await pipeAgentChat({
+            agent,
+            token: session.token,
+            payload: {conversationId, turnId, message, model: modelChoice.model},
+            res,
+            extraHeaders: {...(headers || {}), ...STREAM_CDN_BYPASS_HEADERS},
+            upstreamUrl: grant.worker,
+            tier: grant.tier,
+          });
+          if (!result.unreachable || attempt >= 1 || res.writableEnded) {
+            break;
+          }
+          grant.release({workerFailed: true});
+          grant = await scheduler.acquire({followUp: true}).promise;
+          if (!grant.ok) {
+            break;
+          }
+        }
       } finally {
         if (!tracker.settled()) {
-          store.releaseTurn(auth.visitorId, conversationId, turnId);
+          store.releaseTurn(visitorId, conversationId, turnId, turnLimit);
+        }
+        if (grant.ok) {
+          grant.release({completed: Boolean(result && result.streamed && !result.failed), workerFailed: Boolean(result && result.unreachable)});
         }
       }
       if (!result || result.aborted) {
+        metrics.count('chat_aborted');
         return;
       }
-      if (!result.streamed && !res.headersSent && !res.writableEnded) {
-        reply(result.status, result.body);
+      if (!result.streamed) {
+        metrics.count(result.status === 429 ? 'chat_upstream_busy' : 'chat_failed');
+        if (!res.headersSent && !res.writableEnded) {
+          reply(result.status, result.body);
+        } else {
+          endWithError(res, result.body && result.body.error && result.body.error.message);
+        }
         return;
+      }
+      metrics.count(result.failed ? 'chat_failed' : 'chat_completed');
+      if (!result.failed) {
+        metrics.time('chat', Date.now() - chatStarted);
       }
       logEvent({
         event: result.failed ? 'agent_upstream_error' : 'agent_stream',
         status: result.status,
         path: pathname,
+        tier: grant.ok ? grant.tier : 0,
+        queuedMs: grant.ok ? grant.queuedMs : 0,
         ms: Date.now() - started,
       });
     })
@@ -846,7 +1159,7 @@ function handleChat({agent, store, req, res, reply, headers, auth, limits, logEv
         sendBodyError(reply, error);
       }
     })
-    .finally(() => slot.release());
+    .finally(leave);
 }
 
 function startGateway(config, options = {}) {

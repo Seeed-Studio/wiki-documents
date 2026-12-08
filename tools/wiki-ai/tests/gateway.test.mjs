@@ -18,6 +18,7 @@ import {
 } from '../../../src/components/WikiAI/api/visitorCredential.mjs';
 
 const require = createRequire(import.meta.url);
+const {DatabaseSync} = require('node:sqlite');
 const {assertBindableHost, loadGatewayConfig, startGateway, VISITOR_HEADER} = require('../gateway.cjs');
 const {SUGGESTED_LIMITS, composePolicy} = require('../gatewayPolicy.cjs');
 const {signVisitorToken} = require('../visitorToken.cjs');
@@ -76,6 +77,17 @@ function startFake() {
         }
       }
       const url = req.url || '';
+      const pathOnly = url.split('?')[0];
+      if (req.method === 'GET' && pathOnly === '/api/v1/load') {
+        res.writeHead(404, {'Content-Type': 'application/json'});
+        res.end('{}');
+        return;
+      }
+      if (req.method === 'GET' && pathOnly === '/healthz') {
+        res.writeHead(200, {'Content-Type': 'application/json'});
+        res.end(JSON.stringify({status: 'ok'}));
+        return;
+      }
       if (url.startsWith('/api/v1/sessions')) {
         sessions += 1;
         hits.sessions += 1;
@@ -173,6 +185,49 @@ function startFake() {
             res.write(`${JSON.stringify(line)}\n`);
           }
           res.end();
+          return;
+        }
+        if (body.message === 'legacy-knowledge') {
+          const legacySources = [
+            {
+              id: 'E1',
+              title: 'XIAO guide',
+              url: 'https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/',
+              needId: 'n-wiki',
+              provenance: {path: '/srv/private/wiki.md', url: 'https://secret.internal/wiki.md'},
+            },
+            {
+              id: 'E2',
+              title: 'Agent knowledge · legacy',
+              source: 'Agent knowledge · legacy',
+              url: null,
+              needId: 'n1',
+              provenance: {path: '/srv/private/legacy.pdf', url: 'https://secret.internal/legacy.pdf'},
+            },
+            {
+              id: 'E11',
+              title: 'internal-legacy-title',
+              source: 'Agent knowledge · legacy',
+              url: null,
+              needId: 'n11',
+              provenance: {path: 'D:\\secret\\legacy'},
+            },
+            {id: 'E3', title: 'plain-agent', source: 'Agent knowledge', url: null, needId: 'n3'},
+            {id: 'E4', title: '/opt/secret/other', source: 'Other unknown', url: null, needId: 'n4'},
+          ];
+          res.writeHead(200, {'Content-Type': 'application/x-ndjson'});
+          res.end(
+            `${JSON.stringify({
+              type: 'result',
+              result: withModel({
+                conversationId,
+                turnId,
+                attemptId: `attempt_${turnId}`,
+                reply: {text: 'See [E1], [E2][E11].', sources: legacySources},
+                actions: {feedbackAvailable: true, supportAvailable: true},
+              }, body),
+            })}\n`,
+          );
           return;
         }
         res.writeHead(200, {'Content-Type': 'application/x-ndjson'});
@@ -275,15 +330,64 @@ async function boot(extra = {}, limits = SUGGESTED_LIMITS) {
   return {server, fake, stateFile, port: server.address().port};
 }
 
+function stateDbPath(stateFile) {
+  return stateFile.endsWith('.json') ? `${stateFile.slice(0, -'.json'.length)}.sqlite` : `${stateFile}.sqlite`;
+}
+
+function closeStore(server) {
+  if (server && server.store && typeof server.store.close === 'function') {
+    server.store.close();
+    server.store = null;
+  }
+}
+
+async function stopGateway(server) {
+  closeStore(server);
+  await close(server);
+}
+
+function removeGatewayState(stateFile) {
+  if (!stateFile) {
+    return;
+  }
+  const dbPath = stateDbPath(stateFile);
+  for (const file of [stateFile, dbPath, `${dbPath}-wal`, `${dbPath}-shm`]) {
+    fs.rmSync(file, {force: true});
+  }
+  let names = [];
+  try {
+    names = fs.readdirSync(path.dirname(stateFile));
+  } catch {
+    names = [];
+  }
+  const base = path.basename(stateFile);
+  for (const name of names) {
+    if (name.startsWith(`${base}.migrated-`)) {
+      fs.rmSync(path.join(path.dirname(stateFile), name), {force: true});
+    }
+  }
+}
+
+function readGatewayState(stateFile) {
+  const db = new DatabaseSync(stateDbPath(stateFile), {readOnly: true});
+  try {
+    return {
+      sessions: db.prepare('SELECT visitor_id, conversation_id, token, completed FROM sessions').all(),
+      visitors: db.prepare('SELECT id, exp FROM visitors').all(),
+      buckets: db.prepare('SELECT key, count FROM buckets').all(),
+    };
+  } finally {
+    db.close();
+  }
+}
+
 async function closeStack(stack) {
   if (!stack) {
     return;
   }
-  await close(stack.server);
+  await stopGateway(stack.server);
   await close(stack.fake && stack.fake.server);
-  if (stack.stateFile) {
-    fs.rmSync(stack.stateFile, {force: true});
-  }
+  removeGatewayState(stack.stateFile);
 }
 
 let ipSeq = 20;
@@ -394,16 +498,23 @@ describe('production gateway', {concurrency: false}, () => {
     await closeStack(stack);
   });
 
-  it('publishes only a bare health check and hides development routes', async () => {
+  it('publishes a health check without secrets and hides development routes', async () => {
     const health = await request({port: stack.port, requestPath: '/healthz', ip: nextIp()});
     assert.equal(health.status, 200);
-    assert.equal(health.body, '{"ok":true}');
+    const healthBody = JSON.parse(health.body);
+    assert.equal(healthBody.ok, true);
+    assert.equal(healthBody.ready, true);
+    assert.equal(healthBody.open, true);
+    assert.equal(healthBody.upstream, 'ok');
+    assert.equal(typeof healthBody.inflight, 'number');
+    assert.equal(typeof healthBody.queued, 'number');
     assert.equal(health.headers['cache-control'], 'private, no-store');
     assert.equal(health.headers['cdn-cache-control'], 'no-store');
     assert.equal(health.headers['surrogate-control'], 'no-store');
     assert.equal(health.body.includes(AGENT_KEY), false);
     assert.equal(health.body.includes(CONV_TOKEN), false);
     assert.equal(health.body.includes('192.168'), false);
+    assert.equal(health.body.includes('127.0.0.1'), false);
     for (const requestPath of ['/health', '/api/wiki-ai/chat', '/api/wiki-ai/debug', '/api/wiki-ai/agent/trace']) {
       const hidden = await request({port: stack.port, requestPath, ip: nextIp()});
       assert.equal(hidden.status, 404);
@@ -447,24 +558,24 @@ describe('production gateway', {concurrency: false}, () => {
       country: '',
       headers: {'Accept-Language': 'zh-CN', 'CF-IPCountry': 'US'},
     });
-    assert.deepEqual(JSON.parse(missing.body), {enabled: false});
+    assert.deepEqual(JSON.parse(missing.body), {enabled: false, state: 'closed'});
     const blocked = await request({
       port: stack.port,
       requestPath: '/api/wiki-ai/availability',
       ip: nextIp(),
       country: 'JP',
     });
-    assert.deepEqual(JSON.parse(blocked.body), {enabled: false});
+    assert.deepEqual(JSON.parse(blocked.body), {enabled: false, state: 'closed'});
     const open = await request({
       port: stack.port,
       requestPath: '/api/wiki-ai/availability',
       ip: nextIp(),
       country: 'cn',
     });
-    assert.deepEqual(JSON.parse(open.body), {enabled: true, supportEmailNotice: false});
-    assert.equal(open.headers['cache-control'], 'private, no-store');
-    assert.equal(open.headers.pragma, 'no-cache');
-    assert.equal(open.headers.expires, '0');
+    assert.deepEqual(JSON.parse(open.body), {enabled: true, state: 'open', waitSeconds: 0, supportEmailNotice: false});
+    assert.equal(open.headers['cache-control'], 'private, max-age=15');
+    assert.equal(open.headers['cdn-cache-control'], 'no-store');
+    assert.equal(open.headers['surrogate-control'], 'no-store');
     const closedChat = await request({
       port: stack.port,
       method: 'POST',
@@ -486,7 +597,7 @@ describe('production gateway', {concurrency: false}, () => {
         ip: '198.51.100.20',
         country: 'CN',
       });
-      assert.deepEqual(JSON.parse(spoofed.body), {enabled: false});
+      assert.deepEqual(JSON.parse(spoofed.body), {enabled: false, state: 'closed'});
       const chatResponse = await request({
         port: isolated.port,
         method: 'POST',
@@ -777,7 +888,12 @@ describe('production gateway', {concurrency: false}, () => {
   });
 
   it('limits concurrency separately from the five-answer quota', async () => {
-    const isolated = await boot({}, {...SUGGESTED_LIMITS, globalChatConcurrency: 1, visitorChatConcurrency: 1});
+    const isolated = await boot({}, {
+      ...SUGGESTED_LIMITS,
+      globalChatConcurrency: 1,
+      visitorChatConcurrency: 1,
+      queueMax: 0,
+    });
     try {
       const ipA = nextIp();
       const ipB = nextIp();
@@ -807,6 +923,14 @@ describe('production gateway', {concurrency: false}, () => {
           },
           (res) => {
             res.once('data', async () => {
+              const sameVisitor = await request({
+                port: isolated.port,
+                method: 'POST',
+                requestPath: '/api/wiki-ai/agent/chat',
+                token: tokenA,
+                ip: ipA,
+                body: {conversationId: conversationA, turnId: 'turn_same', message: 'Hello'},
+              });
               const other = await request({
                 port: isolated.port,
                 method: 'POST',
@@ -816,7 +940,7 @@ describe('production gateway', {concurrency: false}, () => {
                 body: {conversationId: conversationB, turnId: 'turn_b', message: 'Hello'},
               });
               req.destroy();
-              resolve(other);
+              resolve({sameVisitor, other});
             });
           },
         );
@@ -827,8 +951,12 @@ describe('production gateway', {concurrency: false}, () => {
           reject(new Error('concurrency hold timed out'));
         }, 3000);
       });
-      assert.equal(busy.status, 429);
-      assert.equal(JSON.parse(busy.body).error.code, 'busy');
+      assert.equal(busy.sameVisitor.status, 429);
+      assert.equal(JSON.parse(busy.sameVisitor.body).error.code, 'busy');
+      assert.equal(busy.other.status, 429);
+      assert.equal(JSON.parse(busy.other.body).error.code, 'busy');
+      assert.equal(quotaFrom(busy.sameVisitor.body), null);
+      assert.equal(quotaFrom(busy.other.body), null);
     } finally {
       await closeStack(isolated);
     }
@@ -843,11 +971,15 @@ describe('production gateway', {concurrency: false}, () => {
       const conversationId = JSON.parse(created.body).conversationId;
       const done = await chat(isolated, {token, conversationId, turnId: 'turn_saved', message: 'Hello', ip});
       assert.equal(quotaFrom(done.body).used, 1);
-      const saved = JSON.parse(fs.readFileSync(isolated.stateFile, 'utf8'));
-      const stored = Object.values(saved.sessions)[0];
-      assert.deepEqual(stored.completed, ['turn_saved']);
-      assert.equal(stored.pending, undefined);
+      await stopGateway(isolated.server);
+      const saved = readGatewayState(isolated.stateFile);
+      assert.equal(saved.sessions.length, 1);
+      const stored = saved.sessions[0];
+      assert.deepEqual(JSON.parse(stored.completed), ['turn_saved']);
+      assert.equal(Object.hasOwn(stored, 'pending'), false);
       assert.equal(stored.token, CONV_TOKEN);
+      assert.equal(saved.buckets.some((bucket) => bucket.key === `session:ip:hour:${ip}`), true);
+      assert.equal(saved.buckets.some((bucket) => bucket.key.startsWith('req:')), false);
       const agent = {
         mode: 'real',
         ready: true,
@@ -856,7 +988,6 @@ describe('production gateway', {concurrency: false}, () => {
         feedbackWrite: true,
         supportWrite: true,
       };
-      await close(isolated.server);
       const restarted = await startGateway(
         {
           listenHost: '127.0.0.1',
@@ -874,10 +1005,10 @@ describe('production gateway', {concurrency: false}, () => {
       const continued = await chat(isolated, {token, conversationId, turnId: 'turn_next', message: 'Hello', ip});
       assert.equal(continued.status, 200);
       assert.equal(quotaFrom(continued.body).used, 2);
-      await close(isolated.server);
-      const durable = JSON.parse(fs.readFileSync(isolated.stateFile, 'utf8'));
-      durable.visitors[Object.keys(durable.visitors)[0]].exp = 1;
-      fs.writeFileSync(isolated.stateFile, JSON.stringify(durable));
+      await stopGateway(isolated.server);
+      const db = new DatabaseSync(stateDbPath(isolated.stateFile));
+      db.prepare('UPDATE visitors SET exp = 1').run();
+      db.close();
       const expired = await startGateway(
         {
           listenHost: '127.0.0.1',
@@ -966,13 +1097,17 @@ describe('production gateway', {concurrency: false}, () => {
     }
   });
 
-  it('keeps an IP request limit after the gateway restarts', async () => {
-    const limits = {...SUGGESTED_LIMITS, ipRequestsPerMinute: 1};
+  it('forgets minute request windows after a restart and keeps hourly session limits', async () => {
+    const limits = {...SUGGESTED_LIMITS, ipRequestsPerMinute: 1, ipSessionsPerHour: 1};
     const isolated = await boot({}, limits);
     try {
       const ip = nextIp();
       const created = await createSession(isolated, ip);
       assert.equal(created.status, 201);
+      const token = created.headers['x-wiki-ai-visitor'];
+      const blockedNow = await createSession(isolated, ip, {[VISITOR_HEADER]: token});
+      assert.equal(blockedNow.status, 429);
+      assert.equal(JSON.parse(blockedNow.body).error.code, 'rate_limited');
       const agent = {
         mode: 'real',
         ready: true,
@@ -981,7 +1116,10 @@ describe('production gateway', {concurrency: false}, () => {
         feedbackWrite: true,
         supportWrite: true,
       };
-      await close(isolated.server);
+      await stopGateway(isolated.server);
+      const saved = readGatewayState(isolated.stateFile);
+      assert.equal(saved.buckets.some((bucket) => bucket.key.startsWith('req:')), false);
+      assert.equal(saved.buckets.some((bucket) => bucket.key === `session:ip:hour:${ip}`), true);
       const restarted = await startGateway(
         {
           listenHost: '127.0.0.1',
@@ -996,9 +1134,9 @@ describe('production gateway', {concurrency: false}, () => {
       );
       isolated.server = restarted;
       isolated.port = restarted.address().port;
-      const blocked = await createSession(isolated, ip, {[VISITOR_HEADER]: created.headers['x-wiki-ai-visitor']});
-      assert.equal(blocked.status, 429);
-      assert.equal(JSON.parse(blocked.body).error.code, 'rate_limited');
+      const blockedAfter = await createSession(isolated, ip, {[VISITOR_HEADER]: token});
+      assert.equal(blockedAfter.status, 429);
+      assert.equal(JSON.parse(blockedAfter.body).error.code, 'rate_limited');
     } finally {
       await closeStack(isolated);
     }
@@ -1058,11 +1196,11 @@ describe('production gateway', {concurrency: false}, () => {
       written.supportEmailNotice = true;
       fs.writeFileSync(configPath, JSON.stringify(written));
       const noticed = await request({port: server.address().port, requestPath: '/api/wiki-ai/availability', ip});
-      assert.deepEqual(JSON.parse(noticed.body), {enabled: true, supportEmailNotice: true});
+      assert.deepEqual(JSON.parse(noticed.body), {enabled: true, state: 'open', waitSeconds: 0, supportEmailNotice: true});
       written.emergencyClosed = true;
       fs.writeFileSync(configPath, JSON.stringify(written));
       const closed = await request({port: server.address().port, requestPath: '/api/wiki-ai/availability', ip});
-      assert.deepEqual(JSON.parse(closed.body), {enabled: false});
+      assert.deepEqual(JSON.parse(closed.body), {enabled: false, state: 'closed'});
       const denied = await request({
         port: server.address().port,
         method: 'POST',
@@ -1073,7 +1211,7 @@ describe('production gateway', {concurrency: false}, () => {
       assert.equal(denied.status, 403);
       assert.equal(JSON.parse(denied.body).error.code, 'closed');
     } finally {
-      await close(server);
+      await stopGateway(server);
       await close(fake.server);
       fs.rmSync(dir, {recursive: true, force: true});
     }
@@ -1117,7 +1255,22 @@ describe('production gateway', {concurrency: false}, () => {
     assert.notEqual(example.listenHost, '0.0.0.0');
     assert.equal(example.listenPort, 8787);
     assert.equal(example.agent.upstreamUrl, 'http://127.0.0.1:8787');
-    assert.deepEqual(example.limits, SUGGESTED_LIMITS);
+    assert.deepEqual(example.agent.upstreamUrls, ['http://127.0.0.1:8787', 'http://127.0.0.1:8788']);
+    assert.equal(example.loadTiers, true);
+    assert.equal(JSON.stringify(example).includes('192.168.'), false);
+    for (const [key, value] of Object.entries(SUGGESTED_LIMITS)) {
+      assert.equal(example.limits[key], value, key);
+    }
+    assert.equal(example.limits.turnsPerConversation, 5);
+    assert.equal(example.limits.queueMax, 200);
+    assert.equal(example.limits.queueMaxWaitSeconds, 90);
+    assert.equal(example.limits.chatConcurrencyMin, 4);
+    assert.equal(example.limits.chatConcurrencyMax, 64);
+    assert.equal(example.limits.workerChatConcurrency, 8);
+    assert.equal(example.limits.tier1WaitSeconds, 15);
+    assert.equal(example.limits.tier2WaitSeconds, 45);
+    assert.equal(example.limits.maxVisitors, 1000000);
+    assert.equal(example.limits.globalAvailabilityPerMinute, 30000);
     assert.deepEqual(example.allowedOrigins, ['https://wiki.seeedstudio.com']);
     fs.rmSync(dir, {recursive: true, force: true});
   });
@@ -1286,5 +1439,43 @@ describe('production gateway', {concurrency: false}, () => {
     assert.equal(Object.hasOwn(legacyForwarded, 'model'), true);
     assert.equal(legacyForwarded.model, undefined);
     assert.equal(Object.hasOwn(events(legacy.body).find((event) => event.type === 'result').result, 'model'), false);
+  });
+
+  it('forwards a legacy knowledge-base source through the simulated upstream', async () => {
+    const ip = nextIp();
+    const created = await createSession(stack, ip);
+    const token = created.headers['x-wiki-ai-visitor'];
+    const conversationId = JSON.parse(created.body).conversationId;
+    const done = await chat(stack, {
+      token,
+      conversationId,
+      turnId: 'turn_legacy_sources',
+      message: 'legacy-knowledge',
+      ip,
+    });
+    assert.equal(done.status, 200);
+    const result = events(done.body).find((event) => event.type === 'result');
+    assert.equal(result.result.reply.text, 'See [E1], [E2][E11].');
+    assert.deepEqual(result.result.reply.sources, [
+      {id: 'E1', url: 'https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/'},
+      {id: 'E2', kind: 'knowledge-base', url: null},
+      {id: 'E11', kind: 'knowledge-base', url: null},
+    ]);
+    for (const secret of [
+      'Agent knowledge',
+      'XIAO guide',
+      'internal-legacy-title',
+      'plain-agent',
+      'needId',
+      'n-wiki',
+      'n11',
+      '/srv/private',
+      'secret.internal',
+      '/opt/secret',
+      'D:\\\\secret\\\\legacy',
+      'legacy.pdf',
+    ]) {
+      assert.equal(done.body.includes(secret), false, secret);
+    }
   });
 });

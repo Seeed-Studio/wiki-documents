@@ -157,6 +157,9 @@ const KEYS = [
   'availability.longer',
   'queue.place',
   'queue.cancel',
+  'sources.show',
+  'sources.hide',
+  'cite.knowledgeHint',
 ];
 
 function table(values) {
@@ -325,6 +328,9 @@ const EN = table([
   'Replies may take a little longer right now',
   "You're number {position} in line, about {seconds} seconds",
   'Cancel',
+  'Show {count} sources',
+  'Hide {count} sources',
+  'Seeed Knowledge Base — No public link',
 ]);
 
 const ZH = table([
@@ -486,6 +492,9 @@ const ZH = table([
   '现在的回复可能会稍慢一些',
   '你前面还有 {position} 位，大约 {seconds} 秒',
   '取消',
+  '展开 {count} 条参考来源',
+  '收起 {count} 条参考来源',
+  'Seeed 知识库 — 无公开访问链接',
 ]);
 
 const JA = table([
@@ -647,6 +656,9 @@ const JA = table([
   '現在は返信まで少し時間がかかる場合があります',
   '待ち順は {position} 番目、およそ {seconds} 秒です',
   'キャンセル',
+  '参考資料 {count} 件を表示',
+  '参考資料 {count} 件を隠す',
+  'Seeed ナレッジベース — 公開リンクはありません',
 ]);
 
 const ES = table([
@@ -808,6 +820,9 @@ const ES = table([
   'Las respuestas pueden tardar un poco más en este momento',
   'Es el número {position} en la fila, unos {seconds} segundos',
   'Cancelar',
+  'Mostrar {count} fuentes',
+  'Ocultar {count} fuentes',
+  'Base de conocimiento de Seeed — Sin enlace público',
 ]);
 
 const PT = table([
@@ -969,6 +984,9 @@ const PT = table([
   'As respostas podem demorar um pouco mais agora',
   'Você é o número {position} na fila, cerca de {seconds} segundos',
   'Cancelar',
+  'Mostrar {count} fontes',
+  'Ocultar {count} fontes',
+  'Base de conhecimento da Seeed — Sem link público',
 ]);
 
 export const LOCALES = ['en', 'zh-CN', 'ja', 'es', 'pt-BR'];

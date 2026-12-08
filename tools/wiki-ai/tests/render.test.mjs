@@ -289,6 +289,18 @@ describe('citation marks and source cards', () => {
     assert.equal(untouched.includes('evidencePlain'), false);
     const css = readFileSync(new URL('../../../src/components/WikiAI/styles.module.css', import.meta.url), 'utf8');
     assert.match(css, /\.evidencePlain\s*\{[^}]*cursor:\s*default/);
+    assert.equal(/\.evidencePlain\s*\{[^}]*border/.test(css), false);
+    assert.equal(/\.evidencePlain\s*\{[^}]*pointer-events/.test(css), false);
+    const hinted = renderToStaticMarkup(
+      React.createElement(ReactMarkdown, {
+        children: 'See [E2].',
+        remarkPlugins: [remarkGfm, knowledgeCitePlugin(['E2'], 'evidencePlain', 'Seeed Knowledge Base — No public link')],
+        urlTransform: markdownUrl,
+        components: {a: ChatLink, img: MarkdownImage, code: MarkdownCode},
+      }),
+    );
+    assert.match(hinted, /<span class="evidencePlain" title="Seeed Knowledge Base — No public link">2<\/span>/);
+    assert.equal(hinted.includes('<a'), false);
     const markdownSource = readFileSync(
       new URL('../../../src/components/WikiAI/providers/AssistantUI/markdown.jsx', import.meta.url),
       'utf8',
@@ -436,6 +448,11 @@ describe('waiting clock and locale keys', () => {
     assert.equal(translate('en', 'confirm.newChatBody'), 'Your current conversation will be cleared.');
     assert.equal(translate('en', 'sources.knowledgeBase'), 'Seeed Knowledge Base');
     assert.equal(translate('en', 'sources.noPublicLink'), 'No public link');
+    assert.equal(translate('en', 'cite.knowledgeHint'), 'Seeed Knowledge Base — No public link');
+    assert.equal(translate('zh-CN', 'cite.knowledgeHint'), 'Seeed 知识库 — 无公开访问链接');
+    assert.equal(translate('ja', 'cite.knowledgeHint'), 'Seeed ナレッジベース — 公開リンクはありません');
+    assert.equal(translate('es', 'cite.knowledgeHint'), 'Base de conocimiento de Seeed — Sin enlace público');
+    assert.equal(translate('pt-BR', 'cite.knowledgeHint'), 'Base de conhecimento da Seeed — Sem link público');
     assert.equal(translate('zh-CN', 'confirm.newChatTitle'), '开始新对话？');
     assert.equal(translate('zh-CN', 'sources.knowledgeBase'), 'Seeed 知识库');
     assert.equal(translate('zh-CN', 'sources.noPublicLink'), '无公开链接');
