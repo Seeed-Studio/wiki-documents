@@ -1,6 +1,6 @@
-import React from 'react';
+import React, {useId, useState} from 'react';
 import {isEvidenceId, safeLinkProps} from '../api/linkify.mjs';
-import {compactSourceUrl, sourceCardLabel} from '../api/sourceLabel.mjs';
+import {groupSources, sourceCardLabel, sourceDisplayName} from '../api/sourceLabel.mjs';
 import {useWikiT} from '../uiContext.jsx';
 import styles from '../styles.module.css';
 
@@ -18,7 +18,118 @@ function DocumentIcon() {
   );
 }
 
-export default function SourceCard({id, title, url, kind}) {
+function Chevron({open}) {
+  return (
+    <svg
+      className={open ? `${styles.sourceChevron} ${styles.sourceChevronOpen}` : styles.sourceChevron}
+      viewBox="0 0 24 24"
+      aria-hidden="true">
+      <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function SourceGroup({group}) {
+  const t = useWikiT();
+  if (group.kind === 'knowledge-base') {
+    return (
+      <div className={`${styles.sourceCard} ${styles.sourceCardStatic}`}>
+        <DocumentIcon />
+        <span className={styles.sourceBody}>
+          <span className={styles.sourceLine}>
+            <span className={styles.sourceIds}>
+              {group.sources.map((source) => (
+                <span key={source.id} className={styles.sourceId}>
+                  {source.id}
+                </span>
+              ))}
+            </span>
+            <span className={styles.sourceName}>{t('sources.knowledgeBase')}</span>
+          </span>
+          <span className={styles.sourceNote}>{t('sources.noPublicLink')}</span>
+        </span>
+      </div>
+    );
+  }
+  const page = safeLinkProps(group.pageUrl);
+  return (
+    <div className={`${styles.sourceCard} ${styles.sourceCardRich}`}>
+      <DocumentIcon />
+      <span className={styles.sourceBody}>
+        <span className={styles.sourceLine}>
+          {group.sources.some((source) => isEvidenceId(source.id)) ? (
+            <span className={styles.sourceIds}>
+              {group.sources.map((source) => {
+                if (!isEvidenceId(source.id)) {
+                  return null;
+                }
+                const link = safeLinkProps(source.url);
+                if (!link) {
+                  return (
+                    <span key={source.id} className={styles.sourceId}>
+                      {source.id}
+                    </span>
+                  );
+                }
+                return (
+                  <a
+                    key={source.id}
+                    className={styles.sourceIdLink}
+                    href={link.href}
+                    target={link.target}
+                    rel={link.rel}
+                    title={link.href}>
+                    {source.id}
+                  </a>
+                );
+              })}
+            </span>
+          ) : null}
+          {page ? (
+            <a className={styles.sourceName} href={page.href} target={page.target} rel={page.rel} title={page.href}>
+              {group.label}
+            </a>
+          ) : (
+            <span className={styles.sourceName}>{group.label}</span>
+          )}
+        </span>
+        {group.host ? <span className={styles.sourceHost}>{group.host}</span> : null}
+      </span>
+    </div>
+  );
+}
+
+export function SourceList({sources, defaultOpen = false}) {
+  const t = useWikiT();
+  const groups = groupSources(sources);
+  const [open, setOpen] = useState(defaultOpen === true);
+  const panelId = useId();
+  if (groups.length === 0) {
+    return null;
+  }
+  return (
+    <div className={styles.sourceList}>
+      <button
+        type="button"
+        className={styles.sourceToggle}
+        aria-expanded={open}
+        aria-controls={panelId}
+        aria-label={t(open ? 'sources.hide' : 'sources.show', {count: groups.length})}
+        onClick={() => setOpen((current) => !current)}>
+        <span className={styles.sourceToggleLabel}>{t('sources.label')}</span>
+        <span className={styles.sourceCount}>{groups.length}</span>
+        <Chevron open={open} />
+      </button>
+      <div id={panelId} className={styles.sourcePanel} hidden={!open}>
+        {open
+          ? groups.map((group) => <SourceGroup key={group.key} group={group} />)
+          : null}
+      </div>
+    </div>
+  );
+}
+
+export default function SourceCard({id, title, url, kind, publicTitle}) {
   const t = useWikiT();
   const evidence = isEvidenceId(id) ? id : '';
   if (kind === 'knowledge-base') {
@@ -40,7 +151,7 @@ export default function SourceCard({id, title, url, kind}) {
       </div>
     );
   }
-  const label = evidence ? compactSourceUrl(url) : sourceCardLabel(title, url);
+  const label = evidence ? sourceDisplayName({id, title, url, publicTitle}) : sourceCardLabel(title, url);
   const link = safeLinkProps(url);
   const tip = link ? link.href : typeof url === 'string' ? url : label;
   if (!link) {

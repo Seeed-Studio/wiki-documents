@@ -21,6 +21,7 @@ createdAt: '2026-05-26'
 updatedAt: '2026-09-17'
 url: https://wiki.seeedstudio.com/cn/rebot_b601_rs_getting_started/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 import '/src/css/rebot-wiki-style.css';
 import CodeBlock from '@theme/CodeBlock';
 import Tabs from '@theme/Tabs';
@@ -34,16 +35,7 @@ import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
     src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" />
 </div>
 
-<div className="rebot-buy-button-group">
-  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
-  <a className="rebot-buy-button" href="https://detail.tmall.com/item.htm?id=1057521963559" target="_blank" rel="noopener noreferrer">
-    <span>点击立即获取</span>
-    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
-      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
-      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
-    </svg>
-  </a>
-</div>
+<ArmPurchaseButtons product="B601-RS" tmallUrl="https://detail.tmall.com/item.htm?id=1057521963559" />
 
 <p align="center">
     <a href="./LICENSE">
@@ -941,10 +933,10 @@ reBot Arm B601-RS 的大多数示例使用 MIT 模式运行。
 </details>
 
 <details className="content-details">
-<summary>reBot 在哪里购买？官方淘宝链接是什么？</summary>
+<summary>reBot 在哪里购买？</summary>
 
-- [reBot Arm B601-DM 淘宝套件](https://e.tb.cn/h.RPhIHJUc4p9jhvI?tk=1WACg3iJ5lk)
-- [reBot Arm B601-RS 淘宝套件](https://e.tb.cn/h.RwJvpoc6dx5irCM?tk=cfZGgOx0guz)
+- reBot Arm B601-DM 套件：<ArmPurchaseButtons compact product="B601-DM" tmallUrl="https://e.tb.cn/h.RPhIHJUc4p9jhvI?tk=1WACg3iJ5lk" />
+- reBot Arm B601-RS 套件：<ArmPurchaseButtons compact product="B601-RS" tmallUrl="https://e.tb.cn/h.RwJvpoc6dx5irCM?tk=cfZGgOx0guz" />
 - [海外/美国用户（预售）](https://www.seeedstudio.com/reBot-Arm-B601-DM-Bundle.html)
 - [官方开源仓库（含 BOM、图纸）](https://github.com/Seeed-Projects/reBot-DevArm)
 

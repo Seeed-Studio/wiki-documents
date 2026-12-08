@@ -4,7 +4,7 @@ const http = require('http');
 const https = require('https');
 const {StringDecoder} = require('string_decoder');
 
-const {createPublicEventStream, BUSY_MESSAGE, SESSION_MESSAGE} = require('./agentMock.cjs');
+const {createPublicEventStream, BUSY_MESSAGE, SESSION_MESSAGE, PUBLIC_STREAM_ERROR} = require('./agentMock.cjs');
 
 const PUBLIC_ID = /^[A-Za-z0-9_-]{1,80}$/;
 const PRIVATE_ROUTE = /(^|\/)(trace|history|preview|operator)(\/|$)/i;
@@ -684,8 +684,21 @@ function chatRequestBody(payload) {
   return body;
 }
 
-function pipeAgentChat({agent, token, payload, res, extraHeaders}) {
-  const endpoint = agentEndpoint(agent.upstreamUrl, '/api/v1/chat');
+/** Ends a stream the gateway already opened with one public error event. */
+function endWithError(res, message) {
+  if (!res.writableEnded) {
+    res.write(`${JSON.stringify({type: 'error', message: message || PUBLIC_STREAM_ERROR})}\n`);
+    res.end();
+  }
+}
+
+/**
+ * Streams one chat from `upstreamUrl` (a worker; the agent's URL by default). The response may already be open when
+ * the chat waited in the queue; then upstream failures end it with an error event. `unreachable` means the worker
+ * never answered and nothing reached the visitor, so the caller may try another worker.
+ */
+function pipeAgentChat({agent, token, payload, res, extraHeaders, upstreamUrl, tier = 0}) {
+  const endpoint = agentEndpoint(upstreamUrl || agent.upstreamUrl, '/api/v1/chat');
   const body = JSON.stringify(chatRequestBody(payload));
   const secrets = [agent.apiKey, token].filter(Boolean);
   const transport = endpoint.protocol === 'https:' ? https : http;
@@ -693,6 +706,7 @@ function pipeAgentChat({agent, token, payload, res, extraHeaders}) {
     let done = false;
     let clientClosed = false;
     let timedOut = false;
+    let responded = false;
     const finish = (result) => {
       if (done) {
         return;
@@ -713,10 +727,12 @@ function pipeAgentChat({agent, token, payload, res, extraHeaders}) {
           Authorization: `Bearer ${agent.apiKey}`,
           'X-Wiki-Conversation-Token': token,
           'Content-Length': Buffer.byteLength(body),
+          ...(tier ? {'X-Wiki-Load-Tier': String(tier)} : {}),
         },
         timeout: CHAT_TIMEOUT_MS,
       },
       (upstream) => {
+        responded = true;
         const status = upstream.statusCode || 502;
         const contentType = String(upstream.headers['content-type'] || '');
         if (clientClosed) {
@@ -738,24 +754,38 @@ function pipeAgentChat({agent, token, payload, res, extraHeaders}) {
           upstream.on('end', () => {
             const raw = Buffer.concat(chunks).toString('utf8');
             const mapped = mapUpstreamFailure(status, raw, secrets);
-            finish({streamed: false, status: mapped.status, body: mapped.body});
+            if (res.headersSent) {
+              endWithError(res, mapped.body.error.message);
+              finish({streamed: true, status: mapped.status, failed: true, upstreamStatus: status});
+              return;
+            }
+            finish({streamed: false, status: mapped.status, body: mapped.body, upstreamStatus: status});
           });
-          upstream.on('error', () => finish({streamed: false, status: 502, body: unreachableBody()}));
+          upstream.on('error', () => {
+            if (res.headersSent) {
+              endWithError(res);
+              finish({streamed: true, status: 502, failed: true});
+              return;
+            }
+            finish({streamed: false, status: 502, body: unreachableBody()});
+          });
           return;
         }
-        if (res.headersSent || res.writableEnded) {
+        if (res.writableEnded) {
           upstream.destroy();
-          finish({streamed: true, status: 200});
+          finish({streamed: true, status: 200, aborted: true});
           return;
         }
-        res.writeHead(200, {
-          'Content-Type': 'application/x-ndjson; charset=utf-8',
-          ...(extraHeaders || {}),
-          'Cache-Control': 'private, no-store, no-cache, no-transform',
-          'X-Accel-Buffering': 'no',
-        });
-        if (typeof res.flushHeaders === 'function') {
-          res.flushHeaders();
+        if (!res.headersSent) {
+          res.writeHead(200, {
+            'Content-Type': 'application/x-ndjson; charset=utf-8',
+            ...(extraHeaders || {}),
+            'Cache-Control': 'private, no-store, no-cache, no-transform',
+            'X-Accel-Buffering': 'no',
+          });
+          if (typeof res.flushHeaders === 'function') {
+            res.flushHeaders();
+          }
         }
         if (res.socket && typeof res.socket.setNoDelay === 'function') {
           res.socket.setNoDelay(true);
@@ -824,9 +854,7 @@ function pipeAgentChat({agent, token, payload, res, extraHeaders}) {
         finish({streamed: false, status: 504, body: timeoutBody()});
         return;
       }
-      if (!res.writableEnded) {
-        res.end();
-      }
+      endWithError(res);
       finish({streamed: Boolean(headersSent), status: 504, failed: true, aborted: clientClosed});
     });
     req.on('error', () => {
@@ -837,10 +865,12 @@ function pipeAgentChat({agent, token, payload, res, extraHeaders}) {
         finish({streamed: false, aborted: true, status: 499});
         return;
       }
+      if (!responded) {
+        finish({streamed: false, status: 502, body: unreachableBody(), unreachable: true});
+        return;
+      }
       if (res.headersSent) {
-        if (!res.writableEnded) {
-          res.end();
-        }
+        endWithError(res);
         finish({streamed: true, status: 502, failed: true});
         return;
       }
@@ -867,6 +897,7 @@ module.exports = {
   requestAgentSupport,
   normalizeSupportRequest,
   createNdjsonForwarder,
+  endWithError,
   pipeAgentChat,
   readChatModel,
   isPublicId,

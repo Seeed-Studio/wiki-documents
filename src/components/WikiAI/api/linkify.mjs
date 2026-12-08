@@ -370,3 +370,431 @@ export function sanitizeChatMarkdown(text) {
   }
   return mapOutsideCode(text, sanitizeProse);
 }
+
+function splitCopyLines(text) {
+  const lines = [];
+  let start = 0;
+  for (let index = 0; index < text.length; index += 1) {
+    if (text[index] !== '\n' && text[index] !== '\r') {
+      continue;
+    }
+    const contentEnd = index;
+    let end = index + 1;
+    if (text[index] === '\r' && text[index + 1] === '\n') {
+      end += 1;
+      index += 1;
+    }
+    lines.push({start, end, contentStart: start, contentEnd});
+    start = end;
+  }
+  if (start <= text.length) {
+    lines.push({start, end: text.length, contentStart: start, contentEnd: text.length});
+  }
+  return lines;
+}
+
+function indentColumns(line) {
+  let column = 0;
+  let index = 0;
+  while (index < line.length) {
+    if (line[index] === ' ') {
+      column += 1;
+    } else if (line[index] === '\t') {
+      column += 4 - (column % 4);
+    } else {
+      break;
+    }
+    index += 1;
+  }
+  return {column, index};
+}
+
+function lineContent(text, line) {
+  return text.slice(line.contentStart, line.contentEnd);
+}
+
+function isBlankLine(content) {
+  return /^[ \t]*$/.test(content);
+}
+
+function openingFence(content) {
+  const indent = indentColumns(content);
+  if (indent.column > 3) {
+    return null;
+  }
+  const rest = content.slice(indent.index);
+  const marker = rest[0];
+  if (marker !== '`' && marker !== '~') {
+    return null;
+  }
+  let length = 0;
+  while (rest[length] === marker) {
+    length += 1;
+  }
+  if (length < 3) {
+    return null;
+  }
+  if (marker === '`' && rest.slice(length).includes('`')) {
+    return null;
+  }
+  return {marker, length};
+}
+
+function isClosingFence(content, opener) {
+  const indent = indentColumns(content);
+  if (indent.column > 3) {
+    return false;
+  }
+  const rest = content.slice(indent.index);
+  let length = 0;
+  while (rest[length] === opener.marker) {
+    length += 1;
+  }
+  return length >= opener.length && /^[ \t]*$/.test(rest.slice(length));
+}
+
+function blockCodeRanges(text) {
+  const lines = splitCopyLines(text);
+  const ranges = [];
+  let inParagraph = false;
+  for (let index = 0; index < lines.length; index += 1) {
+    const content = lineContent(text, lines[index]);
+    if (isBlankLine(content)) {
+      inParagraph = false;
+      continue;
+    }
+    const fence = openingFence(content);
+    if (fence) {
+      let end = lines[index].end;
+      let closeIndex = index;
+      for (let next = index + 1; next < lines.length; next += 1) {
+        end = lines[next].end;
+        closeIndex = next;
+        if (isClosingFence(lineContent(text, lines[next]), fence)) {
+          break;
+        }
+      }
+      ranges.push([lines[index].start, end]);
+      index = closeIndex;
+      inParagraph = false;
+      continue;
+    }
+    if (!inParagraph && indentColumns(content).column >= 4) {
+      let end = lines[index].end;
+      let next = index + 1;
+      while (next < lines.length) {
+        const following = lineContent(text, lines[next]);
+        if (!isBlankLine(following) && indentColumns(following).column < 4) {
+          break;
+        }
+        end = lines[next].end;
+        next += 1;
+      }
+      ranges.push([lines[index].start, end]);
+      index = next - 1;
+      inParagraph = false;
+      continue;
+    }
+    inParagraph = true;
+  }
+  return ranges;
+}
+
+function mergeRanges(ranges) {
+  const sorted = ranges.filter((range) => range[1] > range[0]).sort((left, right) => left[0] - right[0] || left[1] - right[1]);
+  const merged = [];
+  for (const range of sorted) {
+    const previous = merged[merged.length - 1];
+    if (previous && range[0] <= previous[1]) {
+      previous[1] = Math.max(previous[1], range[1]);
+      continue;
+    }
+    merged.push([range[0], range[1]]);
+  }
+  return merged;
+}
+
+function rangeContaining(index, ranges) {
+  for (const range of ranges) {
+    if (index < range[0]) {
+      return null;
+    }
+    if (index < range[1]) {
+      return range;
+    }
+  }
+  return null;
+}
+
+function backtickCloser(text, from, length, blocked) {
+  let index = from;
+  while (index < text.length) {
+    if (rangeContaining(index, blocked)) {
+      return -1;
+    }
+    if (text[index] !== '`') {
+      index += 1;
+      continue;
+    }
+    let end = index;
+    while (end < text.length && text[end] === '`' && !rangeContaining(end, blocked)) {
+      end += 1;
+    }
+    if (end - index === length) {
+      return end;
+    }
+    if (rangeContaining(end, blocked)) {
+      return -1;
+    }
+    index = end;
+  }
+  return -1;
+}
+
+function inlineCodeRanges(text, blocked) {
+  const ranges = [];
+  let index = 0;
+  while (index < text.length) {
+    const blockedRange = rangeContaining(index, blocked);
+    if (blockedRange) {
+      index = blockedRange[1];
+      continue;
+    }
+    if (text[index] === '\\' && text[index + 1] && /[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]/.test(text[index + 1])) {
+      index += 2;
+      continue;
+    }
+    if (text[index] !== '`') {
+      index += 1;
+      continue;
+    }
+    let end = index;
+    while (end < text.length && text[end] === '`' && !rangeContaining(end, blocked)) {
+      end += 1;
+    }
+    const length = end - index;
+    const close = backtickCloser(text, end, length, blocked);
+    if (close < 0) {
+      index = end;
+      continue;
+    }
+    ranges.push([index, close]);
+    index = close;
+  }
+  return ranges;
+}
+
+function copyCodeRanges(text) {
+  const blocks = blockCodeRanges(text);
+  return mergeRanges(blocks.concat(inlineCodeRanges(text, blocks)));
+}
+
+function stripOutsideRanges(text, ranges, transform) {
+  let result = '';
+  let cursor = 0;
+  for (const [start, end] of ranges) {
+    result += transform(text.slice(cursor, start));
+    result += text.slice(start, end);
+    cursor = end;
+  }
+  result += transform(text.slice(cursor));
+  return result;
+}
+
+function citationIndex(sources) {
+  const byId = new Map();
+  if (!Array.isArray(sources)) {
+    return byId;
+  }
+  for (const source of sources) {
+    if (!source || typeof source !== 'object' || !isEvidenceId(source.id) || byId.has(source.id)) {
+      continue;
+    }
+    byId.set(source.id, source);
+  }
+  return byId;
+}
+
+function sameCitationUrl(left, right) {
+  if (typeof left !== 'string' || typeof right !== 'string' || !isSafeHttpUrl(left) || !isSafeHttpUrl(right)) {
+    return false;
+  }
+  try {
+    return new URL(left).href === new URL(right).href;
+  } catch {
+    return false;
+  }
+}
+
+function confirmedLinkCitation(link, byId) {
+  if (!link || !isEvidenceId(link.label)) {
+    return false;
+  }
+  const source = byId.get(link.label);
+  if (!source || typeof source.url !== 'string') {
+    return false;
+  }
+  return sameCitationUrl(markdownDestination(link.destination), source.url);
+}
+
+function confirmedPlainCitation(label, next, byId) {
+  if (!isEvidenceId(label) || next === '(') {
+    return false;
+  }
+  const source = byId.get(label);
+  return Boolean(source && source.kind === 'knowledge-base' && source.url == null);
+}
+
+function isEscaped(text, index) {
+  let count = 0;
+  for (let cursor = index - 1; cursor >= 0 && text[cursor] === '\\'; cursor -= 1) {
+    count += 1;
+  }
+  return count % 2 === 1;
+}
+
+function readBracket(text, open) {
+  if (text[open] !== '[' || isEscaped(text, open)) {
+    return null;
+  }
+  const close = text.indexOf(']', open + 1);
+  if (close === -1 || text.slice(open + 1, close).includes('\n')) {
+    return null;
+  }
+  return {label: text.slice(open + 1, close), end: close + 1};
+}
+
+function isLinkDefinition(text, open, bracket) {
+  let lineStart = open;
+  while (lineStart > 0 && text[lineStart - 1] !== '\n' && text[lineStart - 1] !== '\r') {
+    lineStart -= 1;
+  }
+  return /^[ ]{0,3}$/.test(text.slice(lineStart, open)) && text[bracket.end] === ':';
+}
+
+const COPY_PUNCTUATION = /^[。．.，,；;：:！!？?、）】」]/;
+
+function joinAroundRemoval(before, after) {
+  let left = before;
+  let right = after;
+  const lineTail = left.split(/\r\n|\n|\r/).pop();
+  if (/^[ \t]*$/.test(lineTail)) {
+    if (/^[ \t]+/.test(right)) {
+      right = right.replace(/^[ \t]+/, '');
+    }
+    return left + right;
+  }
+  if (/[ \t]+$/.test(left)) {
+    if (right === '' || /^[\r\n]/.test(right) || COPY_PUNCTUATION.test(right)) {
+      left = left.replace(/[ \t]+$/, '');
+    } else if (/^[ \t]+/.test(right)) {
+      left = left.replace(/[ \t]+$/, '');
+      right = right.replace(/^[ \t]+/, ' ');
+    }
+  }
+  return left + right;
+}
+
+function mergeCitationRanges(text, ranges) {
+  const merged = [];
+  for (const range of ranges) {
+    const previous = merged[merged.length - 1];
+    if (previous) {
+      const gap = text.slice(previous[1], range[0]);
+      if (/^[ \t]*$/.test(gap)) {
+        previous[1] = range[1];
+        continue;
+      }
+    }
+    merged.push([range[0], range[1]]);
+  }
+  return merged;
+}
+
+function removeCitationRanges(text, ranges) {
+  if (ranges.length === 0) {
+    return text;
+  }
+  const merged = mergeCitationRanges(text, ranges);
+  const parts = [];
+  let cursor = 0;
+  for (const [start, end] of merged) {
+    parts.push(text.slice(cursor, start));
+    cursor = end;
+  }
+  parts.push(text.slice(cursor));
+  let result = parts[0];
+  for (let index = 1; index < parts.length; index += 1) {
+    result = joinAroundRemoval(result, parts[index]);
+  }
+  return result;
+}
+
+function stripProseCitations(text, byId) {
+  const ranges = [];
+  let index = 0;
+  while (index < text.length) {
+    if (text[index] === '!' && text[index + 1] === '[') {
+      const image = parseInlineImage(text, index);
+      if (image) {
+        index = image.end;
+        continue;
+      }
+    }
+    if (text[index] !== '[') {
+      index += 1;
+      continue;
+    }
+    if (isEscaped(text, index)) {
+      index += 1;
+      continue;
+    }
+    const link = parseMarkdownLink(text, index);
+    if (link) {
+      if (confirmedLinkCitation(link, byId)) {
+        ranges.push([index, link.end]);
+      }
+      index = link.end;
+      continue;
+    }
+    const current = readBracket(text, index);
+    if (!current) {
+      index += 1;
+      continue;
+    }
+    if (isLinkDefinition(text, index, current)) {
+      index = current.end + 1;
+      continue;
+    }
+    if (text[current.end] === '[') {
+      const following = readBracket(text, current.end);
+      const bothPlain =
+        following &&
+        text[following.end] !== '(' &&
+        confirmedPlainCitation(current.label, '', byId) &&
+        confirmedPlainCitation(following.label, '', byId);
+      if (following && !bothPlain) {
+        index = following.end;
+        continue;
+      }
+    }
+    if (confirmedPlainCitation(current.label, text[current.end], byId)) {
+      ranges.push([index, current.end]);
+      index = current.end;
+      continue;
+    }
+    index += 1;
+  }
+  return removeCitationRanges(text, ranges);
+}
+
+export function stripConfirmedCitations(text, sources) {
+  if (typeof text !== 'string' || text.length === 0) {
+    return '';
+  }
+  const byId = citationIndex(sources);
+  if (byId.size === 0) {
+    return text;
+  }
+  return stripOutsideRanges(text, copyCodeRanges(text), (prose) => stripProseCitations(prose, byId));
+}
