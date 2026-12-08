@@ -1,0 +1,447 @@
+{
+  "snapshotDate": "2026-12-08",
+  "commitBaseUrl": "http://192.168.1.77:1080/awesome-se/jetson/jetpack7",
+  "entries": [
+    {
+      "id": "mini-v2-ssd-act-and-fan",
+      "title": "Introduce NVMe SSD ACT indication and SSD fan RPM sensing on Mini-v2",
+      "boards": [
+        "reComputer Mini-v2"
+      ],
+      "summary": "Introduce SSD presence, I/O activity, and fault indication through the system ACT LED, together with RPM sensing for the SSD fan.",
+      "note": "The SSD-based ACT indication was later replaced by a kernel-driven 2 Hz timer, recorded on November 12 and integrated on November 13. SSD fan RPM sensing is retained.",
+      "modules": [
+        "system:act",
+        "seeed-ssd-act",
+        "t23x/nv-public",
+        "t264/nv-public",
+        "pwm-fan"
+      ],
+      "changes": [
+        "Configure PH.00 as an active-low system:act LED and enable its MB1 BCT pull-up so the LED stays off before Linux takes control.",
+        "Add a systemd service monitoring nvme0n1: off with no disk, steady on while idle, 50 ms blinking during I/O, and 250 ms alert blinking after disk removal or a missing namespace. Install it only when ENABLE_SSD_ACT_LED=1; enable it for the four Mini-v2 image jobs.",
+        "Configure PQ.05 as a falling-edge GPIO interrupt input with two pulses per revolution for SSD fan RPM measurement. The SoM fan continues using hardware TACH0 on PQ.02.",
+        "Also update T264 nv-public to 299a3c7, incorporating PCA9535/I2S2 GPIO corrections, J6014 CAN and SPI changes, and per-UART GPCDMA stream IDs. These changes also have separate entries dated November 19."
+      ],
+      "validation": "No measured SSD LED or fan results were supplied. For the included T264 changes, the source reports that the built J6014 DTB matched the board-tested DTB, with coverage of I2S2, codec, USB hub, M.2 Key B reset, external can0/can1, J2 RS232/RS485 (including 1,400 request/response cycles), J24 RS485, and M.2 Key E. J6015 hardware validation was pending.",
+      "date": "2026-11-12",
+      "type": "feature",
+      "importance": "medium",
+      "versions": [
+        "R39.2.0"
+      ],
+      "commits": [
+        {
+          "repository": "linux_for_tegra",
+          "sha": "680f1d586a2552231e2ac1e529626373a0a53bcf"
+        },
+        {
+          "repository": "hardware/t23x",
+          "sha": "7653675f41d6012120a266371f58d0cdcde15f79"
+        },
+        {
+          "repository": "hardware/t23x",
+          "sha": "62a2471d177703d80e8fadcdb1d56601a80b6141"
+        },
+        {
+          "repository": "hardware/t23x",
+          "sha": "e16d0bb515027a4c76ff0be7f88cdff99c1e4ef6"
+        },
+        {
+          "repository": "linux_for_tegra",
+          "sha": "6fffb41a9fc4b495977ce9695d5aad62d096cf0c"
+        },
+        {
+          "repository": "hardware/t264",
+          "sha": "299a3c72dbf82f475dcf88c38cc96c6434c6b7b1"
+        },
+        {
+          "repository": "hardware/t264",
+          "sha": "0b58405c6499919b70fa78d74b6979e1ffe3b18f"
+        },
+        {
+          "repository": "hardware/t264",
+          "sha": "f053b4b91c58227b5c8a012a529514060738a127"
+        },
+        {
+          "repository": "hardware/t264",
+          "sha": "d1ca5c3cc15b76805ae920bd13df65e7eaaa77a0"
+        },
+        {
+          "repository": "hardware/t264",
+          "sha": "f63b1fdb65917c5c7f199334c89b812f91cdc6a1"
+        }
+      ]
+    },
+    {
+      "id": "orbbec-335lg-g300-driver",
+      "title": "Improve Orbbec Gemini 335Lg startup and integrate G300 GMSL driver v1.2.21",
+      "boards": [],
+      "summary": "Address unstable low-temperature power-on on GMSL links B/C/D and update the Orbbec G300 driver and 335Lg device-tree overlays.",
+      "modules": [
+        "nvidia-oot",
+        "Orbbec G300 GMSL v1.2.21",
+        "t23x/nv-public"
+      ],
+      "changes": [
+        "Update nvidia-oot to 1ffb3c95. Gate camera power-on on the SerDes initialization flag, add a five-second stabilization wait and sensor I2C retries, and use EPROBE_DEFER when g300 probes before the deserializer.",
+        "Update t23x/nv-public to aa395d6. Add num_lanes, mipi_rate=0x0A, and is_port_b_connected to the 335Lg overlay deserializer nodes for C/D pipeline routing.",
+        "Remove the BCT-owned hdr40-pin16 pinmux node to address the jetson-io issue. The source does not establish a camera firmware version change."
+      ],
+      "validation": "The source reports camera enumeration and real frames from all four streams on reComputer Robotics J401. The test temperature and validation on other boards were not specified.",
+      "date": "2026-11-06",
+      "type": "fix",
+      "importance": "medium",
+      "versions": [
+        "R39.2.0"
+      ],
+      "commits": [
+        {
+          "repository": "linux_for_tegra",
+          "sha": "4aca21ad11d52a31ccc03691ef292c4033ccf6a9"
+        },
+        {
+          "repository": "hardware/t23x",
+          "sha": "aa395d60749cbda4f5312092bcc296efd1d2ba37"
+        },
+        {
+          "repository": "hardware/t23x",
+          "sha": "2e96ea3cc7c6c67a1dfafeca9345631665124d98"
+        },
+        {
+          "repository": "hardware/t23x",
+          "sha": "4a637da426204078e320e8d99221b191d28d3686"
+        },
+        {
+          "repository": "nvidia-oot",
+          "sha": "1ffb3c953317b873eb9bbc3d39670e9df65c2902"
+        },
+        {
+          "repository": "nvidia-oot",
+          "sha": "13665b20345064a5606b755f3d7b3851a9b61195"
+        }
+      ]
+    },
+    {
+      "id": "t234-dram-pcn",
+      "title": "Import NVIDIA T234 DRAM PCN updates",
+      "boards": [],
+      "summary": "Update the T234 BPMP device trees and SDRAM boot configuration for the affected modules in the monitored R39.2.0 branch.",
+      "modules": [
+        "BPMP DTB",
+        "MB1 BCT SDRAM",
+        "P3701-0008 RC05"
+      ],
+      "changes": [
+        "Import t234-dram-package-39.2.1_2026-08-27.tbz2 and update 23 tegra234 BPMP DTB files.",
+        "Expand SDRAM, EMC, and MC parameters in the 204 MHz and 665 MHz P3701-0008 RC05 ECC MB1 BCT DTSI files. The visible generation parameters in the 204 MHz file specify Micron MT62F2G64D8EK-023, 64 GB LPDDR5, with ECC enabled."
+      ],
+      "validation": "No build, flash, boot, or memory stability results were supplied.",
+      "date": "2026-11-18",
+      "type": "compatibility",
+      "importance": "medium",
+      "versions": [
+        "R39.2.0"
+      ],
+      "commits": [
+        {
+          "repository": "linux_for_tegra",
+          "sha": "17632380598af70b2afb4d12ddfe90d8cc7c9839"
+        }
+      ]
+    },
+    {
+      "id": "mini-v2-act-timer-integration",
+      "title": "Integrate the Mini-v2 system ACT LED 2 Hz timer",
+      "boards": [
+        "reComputer Mini-v2"
+      ],
+      "summary": "Update the T23x device-tree submodule to include the PH.00 gpio-leds timer configuration while retaining SSD fan tachometer support.",
+      "modules": [
+        "t23x/nv-public",
+        "PH.00 gpio-leds"
+      ],
+      "changes": [
+        "Advance source/hardware/nvidia/t23x/nv-public from 0ef58cf0d4bd to merge commit 60ba12c4b426. The main repository diff changes only the submodule reference.",
+        "This integrates the kernel timer behavior described in the November 12 ACT LED change. The exact firmware image scope was not specified."
+      ],
+      "validation": "No test results were supplied for this integration.",
+      "date": "2026-11-13",
+      "type": "feature",
+      "importance": "medium",
+      "versions": [
+        "R39.2.0"
+      ],
+      "commits": [
+        {
+          "repository": "linux_for_tegra",
+          "sha": "fb40c44d61477018928736c4d87236cbdea7a689"
+        },
+        {
+          "repository": "hardware/t23x",
+          "sha": "60ba12c4b42672558ff08b8b0c8f4879585ca6d4"
+        }
+      ]
+    },
+    {
+      "id": "mini-v2-kernel-act-timer",
+      "title": "Switch Mini-v2 ACT indication to a kernel-driven 2 Hz heartbeat",
+      "boards": [
+        "reComputer Mini-v2"
+      ],
+      "summary": "Replace SSD presence, I/O, and fault indication with a fixed 2 Hz kernel timer for the system ACT LED. Keep SSD fan RPM sensing.",
+      "modules": [
+        "t23x/nv-public",
+        "j40mini-v2 device tree",
+        "gpio-leds"
+      ],
+      "changes": [
+        "Remove the seeed-ssd-act script and systemd service, the CI ENABLE_SSD_ACT_LED switch, and the corresponding installation and enablement logic.",
+        "Update t23x/nv-public to 0ef58cf and use the kernel gpio-leds timer trigger in the j40mini-v2 device tree for 2 Hz blinking."
+      ],
+      "validation": "The source includes commit descriptions and code differences, with no build, flash, or physical LED behavior results.",
+      "date": "2026-11-12",
+      "type": "other",
+      "importance": "medium",
+      "versions": [
+        "R39.2.0"
+      ],
+      "commits": [
+        {
+          "repository": "linux_for_tegra",
+          "sha": "53b9f800ed861848558d9d3f31a2f6e2445695ed"
+        },
+        {
+          "repository": "hardware/t23x",
+          "sha": "0ef58cf0d4bd7822162b8b61b5d4a6b344f4741e"
+        }
+      ]
+    },
+    {
+      "id": "max96712-four-camera-pipelines",
+      "title": "Fix MAX96712 pipeline allocation for four cameras sharing an I2C bus",
+      "boards": [
+        "reComputer Robotics J40",
+        "reComputer Robotics J50",
+        "reComputer J60",
+        "reComputer Mini J50"
+      ],
+      "summary": "Address the third and fourth cameras failing to receive video pipelines in the J501 MAX96712 configuration.",
+      "modules": [
+        "nvidia-oot",
+        "drivers/media/i2c/stereolabs/max96712/sl_max96712.c"
+      ],
+      "changes": [
+        "Advance nvidia-oot from 61b0f4f9 to ea50b78a. Alternate serializer pipeline allocation between X/Y and Z/U for cameras sharing one I2C bus.",
+        "The commit description identifies the J501 1.4.4.4 package as the source of the fix. Other firmware scope and versions were not confirmed."
+      ],
+      "validation": "No measured logs or test results were supplied.",
+      "date": "2026-11-05",
+      "type": "fix",
+      "importance": "high",
+      "versions": [
+        "R39.2.0"
+      ],
+      "commits": [
+        {
+          "repository": "linux_for_tegra",
+          "sha": "a7738d983ad8252ada477ca2b698342564a284a4"
+        },
+        {
+          "repository": "nvidia-oot",
+          "sha": "ea50b78ad2ecbc9e6dc7d4c22c75bd4e79cfd429"
+        },
+        {
+          "repository": "nvidia-oot",
+          "sha": "37c6bbd787e9df93b4d4b062c452d8961fcd32eb"
+        }
+      ]
+    },
+    {
+      "id": "zedx-nito-badge-matching",
+      "title": "Unify ZED X NITO loading on T234 and T264",
+      "boards": [
+        "reComputer Robotics J50",
+        "reComputer Robotics J40",
+        "reComputer J60",
+        "reComputer Mini J50"
+      ],
+      "summary": "Use device-tree badge matching to select zedx_ar0234.nito on both platforms without manually setting a NITO path environment variable.",
+      "modules": [
+        "zedx_ar0234.nito",
+        "nvargus-daemon",
+        "t23x/nv-public",
+        "t264/nv-public"
+      ],
+      "changes": [
+        "Delete zedx-nito-t264.conf and remove the platform-specific CI copy logic. Install the same zedx-nito.conf on both platforms, retaining only enableCamInfiniteTimeout=1 and removing NVCAMERA_NITO_PATH.",
+        "Match the zedx_ar0234 badge in the overlay with the badge in the NITO header. The commit description references a NITO from Stereolabs v1.4.4; this diff does not modify the NITO file itself."
+      ],
+      "validation": "No image output, camera mode, or camera runtime results were supplied.",
+      "date": "2026-10-30",
+      "type": "compatibility",
+      "importance": "medium",
+      "versions": [
+        "R39.2.0"
+      ],
+      "commits": [
+        {
+          "repository": "linux_for_tegra",
+          "sha": "0fca2fa0ad1ff8fa8452c2d4ca2d65ae51af28db"
+        },
+        {
+          "repository": "hardware/t23x",
+          "sha": "de982434bd36896c7719afead7e1cf5449f9fb44"
+        },
+        {
+          "repository": "hardware/t264",
+          "sha": "cc7dbd5f4851dbd14129694658bbfb7724357fe8"
+        }
+      ]
+    },
+    {
+      "id": "j601-pca9535-i2s2",
+      "title": "Correct J601 PCA9535 GPIO mapping and I2S2 direction levels",
+      "boards": [
+        "reComputer J60"
+      ],
+      "summary": "Correct the PCA9535 pin numbering and line names, and set the I2S2 direction GPIOs to P13 = 1 and P14 = 0 in the device tree.",
+      "modules": [
+        "t264/nv-public",
+        "PCA9535",
+        "I2S2"
+      ],
+      "changes": [],
+      "validation": "No separate validation details are attached to this source record.",
+      "date": "2026-11-19",
+      "type": "fix",
+      "importance": "high",
+      "versions": [
+        "R39.2.0",
+        "R39.2.1"
+      ],
+      "commits": [
+        {
+          "repository": "hardware/t264",
+          "sha": "d1ca5c3cc15b76805ae920bd13df65e7eaaa77a0"
+        }
+      ]
+    },
+    {
+      "id": "j6014-can-spi-timing",
+      "title": "Disable J6014 MTTCAN2/3 and remove MCP2518FD SPI chip-select delays",
+      "boards": [
+        "reComputer J60"
+      ],
+      "summary": "Disable mttcan2 and mttcan3 in the J6014 device tree and remove the SPI chip-select delay properties from the MCP2518FD nodes.",
+      "modules": [
+        "t264/nv-public",
+        "MTTCAN",
+        "MCP2518FD"
+      ],
+      "changes": [],
+      "validation": "No separate validation details are attached to this source record.",
+      "date": "2026-11-19",
+      "type": "fix",
+      "importance": "high",
+      "versions": [
+        "R39.2.0",
+        "R39.2.1"
+      ],
+      "commits": [
+        {
+          "repository": "hardware/t264",
+          "sha": "f053b4b91c58227b5c8a012a529514060738a127"
+        },
+        {
+          "repository": "hardware/t264",
+          "sha": "0b58405c6499919b70fa78d74b6979e1ffe3b18f"
+        }
+      ]
+    },
+    {
+      "id": "j601-uart-dma-streams",
+      "title": "Align J601 UART DMA stream IDs with the IOMMU configuration",
+      "boards": [
+        "reComputer J60"
+      ],
+      "summary": "Assign each of the three UARTs its own DMA stream ID in the J601 carrier-board device tree so the IDs match the IOMMU configuration.",
+      "modules": [
+        "t264/nv-public",
+        "PL011 UART",
+        "GPCDMA"
+      ],
+      "changes": [],
+      "validation": "No separate validation details are attached to this source record.",
+      "date": "2026-11-19",
+      "type": "fix",
+      "importance": "high",
+      "versions": [
+        "R39.2.0",
+        "R39.2.1"
+      ],
+      "commits": [
+        {
+          "repository": "hardware/t264",
+          "sha": "299a3c72dbf82f475dcf88c38cc96c6434c6b7b1"
+        }
+      ]
+    },
+    {
+      "id": "mini-v2-hdmi-4k",
+      "title": "Correct the Mini-v2 HDMI 4K output configuration",
+      "boards": [
+        "reComputer Mini-v2"
+      ],
+      "summary": "Add the DCE-side HDMI overlay to address HDMI being identified as DP-1 and EDID negotiation limiting a 4K panel to 1080p.",
+      "modules": [
+        "recomputer-orin-j40mini-v2.conf",
+        "DCE HDMI DCB overlay"
+      ],
+      "changes": [
+        "Set DCE_OVERLAY_DTB_FILE=\"tegra234-dcb-p3767-0000-hdmi.dtbo\" in recomputer-orin-j40mini-v2.conf, complementing the existing kernel-side HDMI overlay and following the j401 configuration."
+      ],
+      "validation": "No physical 4K output or EDID negotiation results were supplied.",
+      "date": "2026-10-23",
+      "type": "fix",
+      "importance": "medium",
+      "versions": [
+        "R39.2.0"
+      ],
+      "commits": [
+        {
+          "repository": "linux_for_tegra",
+          "sha": "7f7a48c0e93a84af96bcbb299e507015529d7b9c"
+        }
+      ]
+    },
+    {
+      "id": "t264-dram-pcn",
+      "title": "Synchronize NVIDIA T264 DRAM PCN boot configuration",
+      "boards": [],
+      "summary": "Update P3834 SDRAM and MEM_BCT boot parameters for the PCN214321 and PCN213781 memory changes in the monitored R39.2.0 branch.",
+      "modules": [
+        "Bootloader",
+        "T264/P3834 DRAM",
+        "MEM_BCT"
+      ],
+      "changes": [
+        "Apply the NVIDIA T264 DRAM PCN overlay dated September 15, 2026. Update the generated parameters in bootloader/tegra264-p3834-0000-rc02.dtsi and the tegra264-p3834-0008-rc12-alt-ecc.dtsi configuration.",
+        "Add the overlay MD5 manifest and NVIDIA proprietary license file. The commit description covers JetPack 7.x (L4T R38/R39), while this entry records only the monitored R39.2.0 branch."
+      ],
+      "validation": "No build, flash, boot, or memory stability results were supplied.",
+      "date": "2026-11-26",
+      "type": "compatibility",
+      "importance": "medium",
+      "versions": [
+        "R39.2.0"
+      ],
+      "commits": [
+        {
+          "repository": "linux_for_tegra",
+          "sha": "9eac42b44b5c6af6bda644b2948727b1fad14d80"
+        }
+      ]
+    }
+  ]
+}
