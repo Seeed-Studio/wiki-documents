@@ -25,7 +25,7 @@ import TabItem from '@theme/TabItem';
 
 Wio Tracker L1 1W は、Nordic nRF52840、Wio-SX1262-1W LoRa モジュール、L76KB GNSS 受信機を中心に構成された [Meshtastic](https://meshtastic.org/) ノードです。オフグリッドでのメッセージ送信と位置情報の共有に加え、最大 1 W の送信能力、本体の操作部、対応する周辺機器向けの Grove インターフェースを備えています。
 
-ファームウェアのインストール、Bluetooth ペアリング、LoRa の設定については、[Wio Tracker L1 1W の使用開始](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md)を参照してください。
+ファームウェアのインストール、Bluetooth ペアリング、LoRa の設定については、[Wio Tracker L1 1W の使用開始](/ja/get_started_with_wio_tracker_l1_1w/)を参照してください。
 
 ## L1 1W のモデル
 
@@ -184,7 +184,7 @@ Wio Tracker L1 1W は、Nordic nRF52840、Wio-SX1262-1W LoRa モジュール、L
 
 `CHARGE` スイッチは主電源スイッチとは独立しています。充電が無効の場合、USB 入力とソーラー入力のどちらからもバッテリーは充電されません。ソーラーを使用する場合は、電圧と極性が 1W ハードウェアの入力要件を満たすパネルを選択してください。
 
-スイッチの図については、[Dev Kit のバッテリー充電を有効にする](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md#activate-battery-charging-on-wio-tracker-l1-1w-dev-kit)を参照してください。
+スイッチの図については、[Dev Kit のバッテリー充電を有効にする](/ja/get_started_with_wio_tracker_l1_1w/#wio-tracker-l1-1w-dev-kit-のバッテリー充電を有効にする)を参照してください。
 
 ### ハードウェアの概要
 
@@ -300,7 +300,7 @@ GNSS は、空が開けた屋外で最も良好に受信できます。LoRa の�
 
 このデバイスには I2C OLED インターフェースが搭載されています。正しい FPC ピン配置を持ち、インストール済みのファームウェアが対応するコントローラーを備えたディスプレイを使用してください。コネクタの形状だけでは互換性を判断できません。ディスプレイを接続または取り外す前に電源を切ってください。
 
-Grove コネクタは、スイッチ制御式の昇圧回路を通じて約 5 V を供給します。周辺機器の電圧、電流、信号の要件を確認し、負荷を供給可能な定格内に収めてください。ファームウェアで対応する周辺機器またはテレメトリーのサポートを有効にしてください。設定方法については、[センサーの接続](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md#sensor-connection)を参照してください。
+Grove コネクタは、スイッチ制御式の昇圧回路を通じて約 5 V を供給します。周辺機器の電圧、電流、信号の要件を確認し、負荷を供給可能な定格内に収めてください。ファームウェアで対応する周辺機器またはテレメトリーのサポートを有効にしてください。設定方法については、[センサーの接続](/ja/get_started_with_wio_tracker_l1_1w/#センサーの接続)を参照してください。
 
 ## ピン一覧
 
@@ -350,7 +350,7 @@ Grove コネクタは、スイッチ制御式の昇圧回路を通じて約 5 V 
 
 Wio Tracker L1 1W ハードウェア向けに明示的に提供されたファームウェアを使用してください。1W 設計では専用の無線モジュールとソフトウェア制御の LoRa 電源ラインを使用しているため、L1 製品ファミリーの名前だけでなく、ボードに適合するファームウェアを選択する必要があります。
 
-[入門ガイド](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md)では、ファームウェアのインストールと Bluetooth の設定について説明しています。[ブートローダーの復旧手順](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md#device-bricked--bootloader-installation)は公式の L1 ワークフローに従っており、ツールのインストール、シリアルポートの検出、書き込みについて Windows、macOS、Linux のタブが用意されています。1W デバイスに書き込む前に、パッケージの互換性に関する注意事項をお読みください。
+[入門ガイド](/ja/get_started_with_wio_tracker_l1_1w/)では、ファームウェアのインストールと Bluetooth の設定について説明しています。[ブートローダーの復旧手順](/ja/get_started_with_wio_tracker_l1_1w/#device-bricked--bootloader-installation)は公式の L1 ワークフローに従っており、ツールのインストール、シリアルポートの検出、書き込みについて Windows、macOS、Linux のタブが用意されています。1W デバイスに書き込む前に、パッケージの互換性に関する注意事項をお読みください。
 
 ## ドキュメント
 
@@ -367,7 +367,7 @@ Wio Tracker L1 1W ハードウェア向けに明示的に提供されたファ�
 
 </details>
 
-- [Wio Tracker L1 1W 入門](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md)
+- [Wio Tracker L1 1W 入門](/ja/get_started_with_wio_tracker_l1_1w/)
 - [Meshtastic の LoRa 設定](https://meshtastic.org/docs/configuration/radio/lora/)
 - [国別の LoRa 地域設定](https://meshtastic.org/docs/configuration/region-by-country/)
 - [Seeed Studio 技術フォーラム](https://forum.seeedstudio.com/)

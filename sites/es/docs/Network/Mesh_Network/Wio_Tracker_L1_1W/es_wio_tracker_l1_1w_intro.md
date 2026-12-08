@@ -25,7 +25,7 @@ import TabItem from '@theme/TabItem';
 
 Wio Tracker L1 1W es un nodo [Meshtastic](https://meshtastic.org/) basado en el Nordic nRF52840, un módulo LoRa Wio-SX1262-1W y un receptor GNSS L76KB. Combina mensajería y uso compartido de ubicación sin conexión a la red con una capacidad de transmisión de hasta 1 W, controles locales y una interfaz Grove para periféricos compatibles.
 
-Para instalar el firmware, emparejar mediante Bluetooth y configurar LoRa, consulta [Primeros pasos con Wio Tracker L1 1W](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md).
+Para instalar el firmware, emparejar mediante Bluetooth y configurar LoRa, consulta [Primeros pasos con Wio Tracker L1 1W](/es/get_started_with_wio_tracker_l1_1w/).
 
 ## Modelos L1 1W
 
@@ -184,7 +184,7 @@ La corriente de carga es un ajuste del circuito, no la capacidad de la batería 
 
 El interruptor `CHARGE` es independiente del interruptor principal de alimentación. Cuando la carga está desactivada, ni la entrada USB ni la entrada solar cargan la batería. Para el uso con energía solar, selecciona un panel cuya tensión y polaridad cumplan los requisitos de entrada del hardware de 1 W.
 
-Consulta [Activar la carga de la batería en el Dev Kit](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md#activate-battery-charging-on-wio-tracker-l1-1w-dev-kit) para ver la ilustración del interruptor.
+Consulta [Activar la carga de la batería en el Dev Kit](/es/get_started_with_wio_tracker_l1_1w/#activar-la-carga-de-la-batería-en-wio-tracker-l1-1w-dev-kit) para ver la ilustración del interruptor.
 
 ### Descripción general del hardware
 
@@ -300,7 +300,7 @@ El resultado ilustrado es una referencia de prueba; la distancia de comunicació
 
 El dispositivo proporciona una interfaz OLED I2C. Utiliza una pantalla con la distribución de pines FPC correcta y un controlador compatible con el firmware instalado; la forma del conector por sí sola no garantiza la compatibilidad. Apaga el dispositivo antes de conectar o desconectar la pantalla.
 
-El conector Grove suministra aproximadamente 5 V mediante un circuito elevador conmutado. Comprueba los requisitos de tensión, corriente y señal del periférico y mantén su carga dentro de la capacidad nominal de alimentación disponible. Habilita la compatibilidad correspondiente con el periférico o la telemetría en el firmware. Consulta [Conexión de sensores](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md#sensor-connection) para obtener instrucciones de configuración.
+El conector Grove suministra aproximadamente 5 V mediante un circuito elevador conmutado. Comprueba los requisitos de tensión, corriente y señal del periférico y mantén su carga dentro de la capacidad nominal de alimentación disponible. Habilita la compatibilidad correspondiente con el periférico o la telemetría en el firmware. Consulta [Conexión de sensores](/es/get_started_with_wio_tracker_l1_1w/#conexión-de-sensores) para obtener instrucciones de configuración.
 
 ## Lista de pines
 
@@ -350,7 +350,7 @@ Estas asignaciones se aplican a la PCB Wio Tracker L1 Pro (1W) v1.2. Los nombres
 
 Utiliza firmware suministrado explícitamente para el hardware Wio Tracker L1 1W. El diseño de 1W utiliza un módulo de radio dedicado y una línea de alimentación LoRa controlada por software, por lo que la selección del firmware debe corresponder a la placa y no solo al nombre de la familia de productos L1.
 
-La [guía de introducción](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md) explica la instalación del firmware y la configuración de Bluetooth. Sus [instrucciones de recuperación del bootloader](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md#device-bricked--bootloader-installation) siguen el procedimiento oficial de L1, con pestañas para Windows, macOS y Linux que cubren la instalación de herramientas, la detección del puerto serie y el flasheo. Lee la nota de compatibilidad del paquete antes de flashear un dispositivo de 1W.
+La [guía de introducción](/es/get_started_with_wio_tracker_l1_1w/) explica la instalación del firmware y la configuración de Bluetooth. Sus [instrucciones de recuperación del bootloader](/es/get_started_with_wio_tracker_l1_1w/#device-bricked--bootloader-installation) siguen el procedimiento oficial de L1, con pestañas para Windows, macOS y Linux que cubren la instalación de herramientas, la detección del puerto serie y el flasheo. Lee la nota de compatibilidad del paquete antes de flashear un dispositivo de 1W.
 
 ## Documento
 
@@ -367,7 +367,7 @@ Descarga la hoja de cálculo y edita las celdas azules para calcular la duració
 
 </details>
 
-- [Primeros pasos con Wio Tracker L1 1W](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md)
+- [Primeros pasos con Wio Tracker L1 1W](/es/get_started_with_wio_tracker_l1_1w/)
 - [Configuración de LoRa en Meshtastic](https://meshtastic.org/docs/configuration/radio/lora/)
 - [Región LoRa por país](https://meshtastic.org/docs/configuration/region-by-country/)
 - [Foro técnico de Seeed Studio](https://forum.seeedstudio.com/)

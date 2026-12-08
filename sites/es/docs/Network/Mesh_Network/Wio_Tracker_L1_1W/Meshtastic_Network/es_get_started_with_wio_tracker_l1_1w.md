@@ -17,7 +17,7 @@ url: https://wiki.seeedstudio.com/es/get_started_with_wio_tracker_l1_1w/
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Esta guía abarca **Wio Tracker L1 Pro (1W)** (SKU **100069265**) y **Wio Tracker L1 1W Dev Kit** (SKU **100098816**). Para consultar las diferencias entre modelos, las especificaciones, los requisitos de alimentación y las asignaciones de pines, consulta [Introducción a Wio Tracker L1 1W](../wio_tracker_l1_1w_intro.md).
+Esta guía abarca **Wio Tracker L1 Pro (1W)** (SKU **100069265**) y **Wio Tracker L1 1W Dev Kit** (SKU **100098816**). Para consultar las diferencias entre modelos, las especificaciones, los requisitos de alimentación y las asignaciones de pines, consulta [Introducción a Wio Tracker L1 1W](/es/wio_tracker_l1_1w_intro/).
 
 :::tip
 Los vídeos y algunas capturas de pantalla utilizan el L1 Pro original u otros dispositivos Meshtastic como referencia de la interfaz. Para seleccionar el firmware, cargar el dispositivo y realizar las conexiones de hardware, sigue las instrucciones escritas para 1W en lugar de los vídeos del L1 original. Los nombres de los menús pueden variar según las versiones del firmware y de la aplicación.
@@ -39,7 +39,7 @@ El hardware 1W utiliza un módulo LoRa Wio-SX1262-1W dedicado.
   </a>
 </p>
 
-Para consultar los diagramas de bloques de los sistemas Pro y Dev Kit, consulta [Descripción general del hardware](../wio_tracker_l1_1w_intro.md#hardware-overview).
+Para consultar los diagramas de bloques de los sistemas Pro y Dev Kit, consulta [Descripción general del hardware](/es/wio_tracker_l1_1w_intro/#descripción-general-del-hardware).
 
 | Componente | Especificación |
 | --- | --- |
@@ -269,7 +269,7 @@ En iOS, activa `Accurate Location`. De lo contrario, la posición puede presenta
 
 ### Conexión de sensores
 
-El conector Grove proporciona una alimentación conmutada de 5 V con una salida máxima del elevador de tensión de 200 mA. Utiliza un módulo cuyos niveles de alimentación y señal sean compatibles con esta interfaz; el nombre del chip del sensor por sí solo no garantiza la compatibilidad eléctrica. Consulta las [interfaces de hardware y la lista de pines](../wio_tracker_l1_1w_intro.md#pin-list) para conocer las conexiones de la placa.
+El conector Grove proporciona una alimentación conmutada de 5 V con una salida máxima del elevador de tensión de 200 mA. Utiliza un módulo cuyos niveles de alimentación y señal sean compatibles con esta interfaz; el nombre del chip del sensor por sí solo no garantiza la compatibilidad eléctrica. Consulta las [interfaces de hardware y la lista de pines](/es/wio_tracker_l1_1w_intro/#lista-de-pines) para conocer las conexiones de la placa.
 
 1. Apaga el dispositivo y desconecta la alimentación externa antes de conectar un periférico.
 2. Comprueba la tensión de alimentación, los niveles de señal, el orden de los pines y el consumo de corriente del módulo. Mantén la carga total de Grove dentro de los 200 mA.
@@ -314,7 +314,7 @@ Con lecturas válidas del sensor y `On Screen` habilitado, la pantalla OLED pued
 
 Utiliza la pantalla suministrada con tu dispositivo. Si necesitas una de repuesto, asegúrate de que la distribución de pines del FPC de 30 contactos, la tensión de alimentación y el controlador de pantalla sean compatibles con la placa y el firmware instalado. Confirma las especificaciones del repuesto antes de realizar el pedido; un conector coincidente por sí solo no garantiza la compatibilidad.
 
-Apaga el dispositivo y desconecta la alimentación externa antes de conectar o desconectar la pantalla. Comprueba la orientación de los contactos del cable, inserta el FPC sin forzarlo y asegura el conector antes de encender el dispositivo. Consulta la [interfaz de pantalla y la lista de pines](../wio_tracker_l1_1w_intro.md#pin-list) para conocer las señales I2C de la pantalla OLED.
+Apaga el dispositivo y desconecta la alimentación externa antes de conectar o desconectar la pantalla. Comprueba la orientación de los contactos del cable, inserta el FPC sin forzarlo y asegura el conector antes de encender el dispositivo. Consulta la [interfaz de pantalla y la lista de pines](/es/wio_tracker_l1_1w_intro/#lista-de-pines) para conocer las señales I2C de la pantalla OLED.
 
 ### Configurar el tono de llamada
 
@@ -771,8 +771,8 @@ En la versión 2.8 del firmware y posteriores, los canales públicos (sin clave,
 
 ## Recursos
 
-- [Comparación de modelos y especificaciones de Wio Tracker L1 1W](../wio_tracker_l1_1w_intro.md)
-- [Lista de pines de Wio Tracker L1 1W](../wio_tracker_l1_1w_intro.md#pin-list)
+- [Comparación de modelos y especificaciones de Wio Tracker L1 1W](/es/wio_tracker_l1_1w_intro/)
+- [Lista de pines de Wio Tracker L1 1W](/es/wio_tracker_l1_1w_intro/#lista-de-pines)
 - [Configuración de telemetría ambiental de Meshtastic](https://meshtastic.org/docs/configuration/module/telemetry/)
 - [Configuración de LoRa de Meshtastic](https://meshtastic.org/docs/configuration/radio/lora/)
 - [Soporte técnico de Seeed Studio](https://www.seeedstudio.com/contacts)

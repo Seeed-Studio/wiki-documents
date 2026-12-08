@@ -17,7 +17,7 @@ url: https://wiki.seeedstudio.com/ja/get_started_with_wio_tracker_l1_1w/
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-このガイドでは、**Wio Tracker L1 Pro (1W)**（SKU **100069265**）と **Wio Tracker L1 1W Dev Kit**（SKU **100098816**）について説明します。モデルの違い、仕様、電源要件、ピン割り当てについては、[Wio Tracker L1 1W の紹介](../wio_tracker_l1_1w_intro.md)を参照してください。
+このガイドでは、**Wio Tracker L1 Pro (1W)**（SKU **100069265**）と **Wio Tracker L1 1W Dev Kit**（SKU **100098816**）について説明します。モデルの違い、仕様、電源要件、ピン割り当てについては、[Wio Tracker L1 1W の紹介](/ja/wio_tracker_l1_1w_intro/)を参照してください。
 
 :::tip
 動画と一部のスクリーンショットでは、インターフェースの参考として従来の L1 Pro または他の Meshtastic デバイスを使用しています。ファームウェアの選択、充電、ハードウェアの接続については、従来の L1 の動画ではなく、1W 向けの記載手順に従ってください。メニュー名はファームウェアやアプリのバージョンによって異なる場合があります。
@@ -39,7 +39,7 @@ import TabItem from '@theme/TabItem';
   </a>
 </p>
 
-Pro と Dev Kit のシステムブロック図については、[ハードウェア概要](../wio_tracker_l1_1w_intro.md#hardware-overview)を参照してください。
+Pro と Dev Kit のシステムブロック図については、[ハードウェア概要](/ja/wio_tracker_l1_1w_intro/#ハードウェアの概要)を参照してください。
 
 | コンポーネント | 仕様 |
 | --- | --- |
@@ -269,7 +269,7 @@ iOS では、`Accurate Location` をオンにしてください。そうしな�
 
 ### センサーの接続
 
-Grove コネクタは、最大昇圧出力 200 mA のスイッチ制御式 5 V 電源を供給します。電源電圧と信号レベルがこのインターフェースに対応するモジュールを使用してください。センサーチップの名称だけでは電気的な互換性は判断できません。ボードへの接続については、[ハードウェアインターフェースとピン一覧](../wio_tracker_l1_1w_intro.md#pin-list)を参照してください。
+Grove コネクタは、最大昇圧出力 200 mA のスイッチ制御式 5 V 電源を供給します。電源電圧と信号レベルがこのインターフェースに対応するモジュールを使用してください。センサーチップの名称だけでは電気的な互換性は判断できません。ボードへの接続については、[ハードウェアインターフェースとピン一覧](/ja/wio_tracker_l1_1w_intro/#ピン一覧)を参照してください。
 
 1. 周辺機器を接続する前に、デバイスの電源を切り、外部電源を取り外します。
 2. モジュールの電源電圧、信号レベル、ピン配列、必要電流を確認します。Grove の総負荷を 200 mA 以内に抑えてください。
@@ -314,7 +314,7 @@ Grove コネクタは、最大昇圧出力 200 mA のスイッチ制御式 5 V �
 
 デバイスに付属のディスプレイを使用してください。交換する場合は、30接点 FPC のピン配列、電源電圧、ディスプレイコントローラーがボードとインストール済みのファームウェアに適合するものを選んでください。注文前に交換品の仕様を確認してください。コネクタが一致するだけでは互換性は判断できません。
 
-ディスプレイを接続または取り外す前に、デバイスの電源を切り、外部電源を取り外してください。ケーブルの接点の向きを確認し、FPC を無理に押し込まずに挿入して、コネクタを固定してから電源を入れます。OLED の I2C 信号については、[ディスプレイインターフェースとピン一覧](../wio_tracker_l1_1w_intro.md#pin-list)を参照してください。
+ディスプレイを接続または取り外す前に、デバイスの電源を切り、外部電源を取り外してください。ケーブルの接点の向きを確認し、FPC を無理に押し込まずに挿入して、コネクタを固定してから電源を入れます。OLED の I2C 信号については、[ディスプレイインターフェースとピン一覧](/ja/wio_tracker_l1_1w_intro/#ピン一覧)を参照してください。
 
 ### 着信音の設定
 
@@ -771,8 +771,8 @@ meshtastic --ch-set module_settings.position_precision 32 --ch-index 0
 
 ## リソース
 
-- [Wio Tracker L1 1W のモデル比較と仕様](../wio_tracker_l1_1w_intro.md)
-- [Wio Tracker L1 1W のピン一覧](../wio_tracker_l1_1w_intro.md#pin-list)
+- [Wio Tracker L1 1W のモデル比較と仕様](/ja/wio_tracker_l1_1w_intro/)
+- [Wio Tracker L1 1W のピン一覧](/ja/wio_tracker_l1_1w_intro/#ピン一覧)
 - [Meshtastic の環境テレメトリ設定](https://meshtastic.org/docs/configuration/module/telemetry/)
 - [Meshtastic の LoRa 設定](https://meshtastic.org/docs/configuration/radio/lora/)
 - [Seeed Studio テクニカルサポート](https://www.seeedstudio.com/contacts)

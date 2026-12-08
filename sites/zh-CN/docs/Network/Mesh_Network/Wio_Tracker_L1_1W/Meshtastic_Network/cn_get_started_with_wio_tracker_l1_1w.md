@@ -17,7 +17,7 @@ url: https://wiki.seeedstudio.com/cn/get_started_with_wio_tracker_l1_1w/
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-本指南适用于 **Wio Tracker L1 Pro (1W)**（SKU **100069265**）和 **Wio Tracker L1 1W Dev Kit**（SKU **100098816**）。有关型号差异、规格、供电要求和引脚分配，请参阅 [Wio Tracker L1 1W 简介](../wio_tracker_l1_1w_intro.md)。
+本指南适用于 **Wio Tracker L1 Pro (1W)**（SKU **100069265**）和 **Wio Tracker L1 1W Dev Kit**（SKU **100098816**）。有关型号差异、规格、供电要求和引脚分配，请参阅 [Wio Tracker L1 1W 简介](/cn/wio_tracker_l1_1w_intro/)。
 
 :::tip
 视频和部分截图使用初代 L1 Pro 或其他 Meshtastic 设备作为界面参考。选择固件、充电和连接硬件时，请遵循 1W 版本的文字说明，而非初代 L1 视频中的说明。菜单名称可能因固件和应用版本而异。
@@ -39,7 +39,7 @@ import TabItem from '@theme/TabItem';
   </a>
 </p>
 
-有关 Pro 和 Dev Kit 的系统框图，请参阅[硬件概述](../wio_tracker_l1_1w_intro.md#hardware-overview)。
+有关 Pro 和 Dev Kit 的系统框图，请参阅[硬件概述](/cn/wio_tracker_l1_1w_intro/#硬件概览)。
 
 | 组件 | 规格 |
 | --- | --- |
@@ -269,7 +269,7 @@ Dev Kit 默认不含电池。如果安装了兼容电池，必须手动启用电
 
 ### 传感器连接
 
-Grove 接口提供可开关的 5 V 电源，升压输出最大为 200 mA。请使用供电电压和信号电平与此接口兼容的模块；仅凭传感器芯片名称无法确定电气兼容性。有关开发板连接，请参阅[硬件接口和引脚列表](../wio_tracker_l1_1w_intro.md#pin-list)。
+Grove 接口提供可开关的 5 V 电源，升压输出最大为 200 mA。请使用供电电压和信号电平与此接口兼容的模块；仅凭传感器芯片名称无法确定电气兼容性。有关开发板连接，请参阅[硬件接口和引脚列表](/cn/wio_tracker_l1_1w_intro/#引脚列表)。
 
 1. 连接外设前，请关闭设备并断开外部电源。
 2. 检查模块的供电电压、信号电平、引脚顺序和电流需求。确保 Grove 总负载不超过 200 mA。
@@ -314,7 +314,7 @@ Grove 接口提供可开关的 5 V 电源，升压输出最大为 200 mA。请�
 
 请使用设备随附的显示屏。如需更换，请确保 30 触点 FPC 的引脚定义、供电电压和显示控制器与开发板及已安装的固件匹配。订购前请确认替换屏幕的规格；仅凭接口匹配无法确定兼容性。
 
-连接或断开显示屏前，请关闭设备并断开外部电源。检查排线触点方向，插入 FPC 时不要用力过猛，并在开机前固定好连接器。有关 OLED I2C 信号，请参阅[显示接口和引脚列表](../wio_tracker_l1_1w_intro.md#pin-list)。
+连接或断开显示屏前，请关闭设备并断开外部电源。检查排线触点方向，插入 FPC 时不要用力过猛，并在开机前固定好连接器。有关 OLED I2C 信号，请参阅[显示接口和引脚列表](/cn/wio_tracker_l1_1w_intro/#引脚列表)。
 
 ### 配置铃声
 
@@ -771,8 +771,8 @@ meshtastic --ch-set module_settings.position_precision 32 --ch-index 0
 
 ## 资源
 
-- [Wio Tracker L1 1W 型号对比与规格](../wio_tracker_l1_1w_intro.md)
-- [Wio Tracker L1 1W 引脚列表](../wio_tracker_l1_1w_intro.md#pin-list)
+- [Wio Tracker L1 1W 型号对比与规格](/cn/wio_tracker_l1_1w_intro/)
+- [Wio Tracker L1 1W 引脚列表](/cn/wio_tracker_l1_1w_intro/#引脚列表)
 - [Meshtastic 环境遥测配置](https://meshtastic.org/docs/configuration/module/telemetry/)
 - [Meshtastic LoRa 配置](https://meshtastic.org/docs/configuration/radio/lora/)
 - [Seeed Studio 技术支持](https://www.seeedstudio.com/contacts)

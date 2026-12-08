@@ -25,7 +25,7 @@ import TabItem from '@theme/TabItem';
 
 Wio Tracker L1 1W 是一款基于 Nordic nRF52840、Wio-SX1262-1W LoRa 模块和 L76KB GNSS 接收器构建的 [Meshtastic](https://meshtastic.org/) 节点。它支持离网消息传递和位置共享，具备高达 1 W 的发射能力、本地控制功能以及用于连接兼容外设的 Grove 接口。
 
-有关固件安装、蓝牙配对和 LoRa 配置，请参阅 [Wio Tracker L1 1W 入门指南](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md)。
+有关固件安装、蓝牙配对和 LoRa 配置，请参阅 [Wio Tracker L1 1W 入门指南](/cn/get_started_with_wio_tracker_l1_1w/)。
 
 ## L1 1W 型号
 
@@ -184,7 +184,7 @@ Wio Tracker L1 1W 是一款基于 Nordic nRF52840、Wio-SX1262-1W LoRa 模块和
 
 `CHARGE` 开关独立于主电源开关。禁用充电时，USB 输入和太阳能输入均不会为电池充电。使用太阳能时，请选择电压和极性符合 1W 硬件输入要求的太阳能板。
 
-有关开关示意图，请参阅[在 Dev Kit 上启用电池充电](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md#activate-battery-charging-on-wio-tracker-l1-1w-dev-kit)。
+有关开关示意图，请参阅[在 Dev Kit 上启用电池充电](/cn/get_started_with_wio_tracker_l1_1w/#在-wio-tracker-l1-1w-dev-kit-上启用电池充电)。
 
 ### 硬件概览
 
@@ -300,7 +300,7 @@ GNSS 在户外天空无遮挡时接收效果最佳。LoRa 通信距离取决于�
 
 设备提供 I2C OLED 接口。请使用 FPC 引脚排列正确且控制器受已安装固件支持的显示屏；仅凭连接器形状无法确定兼容性。连接或断开显示屏前请先关闭电源。
 
-Grove 连接器通过可开关的升压电路提供约 5 V 电压。请检查外设的电压、电流和信号要求，并确保其负载不超过可用电源的额定值。在固件中启用相应的外设或遥测支持。设置指南请参阅[传感器连接](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md#sensor-connection)。
+Grove 连接器通过可开关的升压电路提供约 5 V 电压。请检查外设的电压、电流和信号要求，并确保其负载不超过可用电源的额定值。在固件中启用相应的外设或遥测支持。设置指南请参阅[传感器连接](/cn/get_started_with_wio_tracker_l1_1w/#传感器连接)。
 
 ## 引脚列表
 
@@ -350,7 +350,7 @@ Grove 连接器通过可开关的升压电路提供约 5 V 电压。请检查外
 
 请使用明确为 Wio Tracker L1 1W 硬件提供的固件。1W 设计采用专用无线电模块和软件控制的 LoRa 电源轨，因此选择固件时必须与开发板匹配，而不能仅依据 L1 产品系列名称。
 
-[入门指南](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md)介绍了固件安装和蓝牙设置。其中的[引导加载程序恢复说明](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md#device-bricked--bootloader-installation)遵循官方 L1 工作流程，并提供 Windows、macOS 和 Linux 选项卡，介绍工具安装、串口检测和烧录。烧录 1W 设备前，请阅读固件包兼容性说明。
+[入门指南](/cn/get_started_with_wio_tracker_l1_1w/)介绍了固件安装和蓝牙设置。其中的[引导加载程序恢复说明](/cn/get_started_with_wio_tracker_l1_1w/#device-bricked--bootloader-installation)遵循官方 L1 工作流程，并提供 Windows、macOS 和 Linux 选项卡，介绍工具安装、串口检测和烧录。烧录 1W 设备前，请阅读固件包兼容性说明。
 
 ## 文档
 
@@ -367,7 +367,7 @@ Grove 连接器通过可开关的升压电路提供约 5 V 电压。请检查外
 
 </details>
 
-- [Wio Tracker L1 1W 入门指南](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md)
+- [Wio Tracker L1 1W 入门指南](/cn/get_started_with_wio_tracker_l1_1w/)
 - [Meshtastic LoRa 配置](https://meshtastic.org/docs/configuration/radio/lora/)
 - [各国家和地区的 LoRa 区域设置](https://meshtastic.org/docs/configuration/region-by-country/)
 - [Seeed Studio 技术论坛](https://forum.seeedstudio.com/)
