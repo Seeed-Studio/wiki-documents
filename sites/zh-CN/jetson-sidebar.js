@@ -162,6 +162,15 @@ const sidebars = {
           },
           {
             type: 'category',
+            label: 'reComputer Mini J30/40 v2',
+            items: [
+              'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Mini_J40_V2/cn_reComputer_Mini_J401_V2_Getting_Started',
+              'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Mini_J40_V2/cn_reComputer_Mini_J401_V2_Hardware_and_Interface_Usage',
+              'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Mini_J40_V2/cn_reComputer_Mini_J401_V2_Applications',
+            ],
+          },
+          {
+            type: 'category',
             label: 'reComputer Rugged J40',
             items: [
               'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Rugged_J40/cn_reComputer_Rugged_J40_Getting_Started',
@@ -175,6 +184,27 @@ const sidebars = {
             items: [
               'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Robotics_J40/cn_reComputer_Robotics_Getting_Started',
               'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Robotics_J40/cn_reComputer_Robotics_Hardware_Interfaces_Usage',
+            ],
+          },
+          {
+            type: 'category',
+            label: 'reComputer J601',
+            items: [
+              {
+                type: 'doc',
+                id: 'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J601/cn_reComputer_J601_Getting_Started',
+                label: '入门指南',
+              },
+              {
+                type: 'doc',
+                id: 'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J601/cn_reComputer_J601_Hardware_and_Interface_Usage',
+                label: '硬件与接口',
+              },
+              {
+                type: 'doc',
+                id: 'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J601/cn_reComputer_J601_Application',
+                label: '应用',
+              },
             ],
           },
           {

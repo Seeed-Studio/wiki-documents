@@ -74,6 +74,10 @@ function listen(server) {
 }
 
 function close(server) {
+  if (server && server.store && typeof server.store.close === 'function') {
+    server.store.close();
+    server.store = null;
+  }
   return new Promise((resolve) => {
     if (!server || !server.listening) {
       resolve();
@@ -81,6 +85,21 @@ function close(server) {
     }
     server.close(() => resolve());
   });
+}
+
+function answerWorkerProbe(req, res) {
+  const pathOnly = String(req.url || '').split('?')[0];
+  if (req.method === 'GET' && pathOnly === '/api/v1/load') {
+    res.writeHead(404, {'Content-Type': 'application/json'});
+    res.end('{}');
+    return true;
+  }
+  if (req.method === 'GET' && pathOnly === '/healthz') {
+    res.writeHead(200, {'Content-Type': 'application/json'});
+    res.end(JSON.stringify({status: 'ok'}));
+    return true;
+  }
+  return false;
 }
 
 function httpRequest({port, method = 'GET', requestPath = '/', headers = {}, body = null}) {
@@ -114,6 +133,9 @@ function httpRequest({port, method = 'GET', requestPath = '/', headers = {}, bod
 
 async function boot(extra = {}) {
   const fake = http.createServer((req, res) => {
+    if (answerWorkerProbe(req, res)) {
+      return;
+    }
     req.resume();
     res.writeHead(201, {
       'Content-Type': 'application/json',
@@ -367,8 +389,8 @@ describe('local GeoIP country gate', {concurrency: false}, () => {
         'X-Forwarded-For': '192.0.2.87',
       },
     });
-    assert.deepEqual(JSON.parse(allowed.body), {enabled: true, supportEmailNotice: false});
-    assert.equal(allowed.headers['cache-control'], 'private, no-store');
+    assert.deepEqual(JSON.parse(allowed.body), {enabled: true, state: 'open', waitSeconds: 0, supportEmailNotice: false});
+    assert.equal(allowed.headers['cache-control'], 'private, max-age=15');
     assert.equal(allowed.headers['cdn-cache-control'], 'no-store');
     assert.equal(allowed.headers['surrogate-control'], 'no-store');
 
@@ -405,7 +427,7 @@ describe('local GeoIP country gate', {concurrency: false}, () => {
         requestPath: '/api/wiki-ai/availability',
         headers: {'X-Client-Ip': '203.0.113.10', 'X-Client-Country': 'CN'},
       });
-      assert.deepEqual(JSON.parse(spoofed.body), {enabled: false});
+      assert.deepEqual(JSON.parse(spoofed.body), {enabled: false, state: 'closed'});
     } finally {
       await close(outside.server);
       await close(outside.fake);
@@ -418,7 +440,7 @@ describe('local GeoIP country gate', {concurrency: false}, () => {
         requestPath: '/api/wiki-ai/availability',
         headers: {'X-Client-Ip': '203.0.113.10', 'CF-IPCountry': 'CN', 'X-Client-Country': 'US'},
       });
-      assert.deepEqual(JSON.parse(denied.body), {enabled: false});
+      assert.deepEqual(JSON.parse(denied.body), {enabled: false, state: 'closed'});
     } finally {
       await close(closedDb.server);
       await close(closedDb.fake);
@@ -427,6 +449,9 @@ describe('local GeoIP country gate', {concurrency: false}, () => {
 
   it('closes a GeoIP gateway immediately when emergencyClosed is set', async () => {
     const fake = http.createServer((req, res) => {
+      if (answerWorkerProbe(req, res)) {
+        return;
+      }
       req.resume();
       res.writeHead(201, {'Content-Type': 'application/json', 'X-Wiki-Conversation-Token': 'geoip-test-token'});
       res.end(JSON.stringify({conversationId: 'conv_geoip', expiresAt: '2099-01-01T00:00:00.000Z'}));
@@ -473,7 +498,7 @@ describe('local GeoIP country gate', {concurrency: false}, () => {
         requestPath: '/api/wiki-ai/availability',
         headers: {'X-Client-Real-Ip': '203.0.113.10', 'X-Client-Country': 'CN'},
       });
-      assert.deepEqual(JSON.parse(closed.body), {enabled: false});
+      assert.deepEqual(JSON.parse(closed.body), {enabled: false, state: 'closed'});
       const denied = await httpRequest({
         port: server.address().port,
         method: 'POST',
@@ -569,13 +594,13 @@ describe('local GeoIP country gate', {concurrency: false}, () => {
         requestPath: '/api/wiki-ai/availability',
         headers: {'X-Client-Ip': '::ffff:203.0.113.10', 'X-Client-Country': 'JP', 'X-Forwarded-For': '198.51.100.8'},
       });
-      assert.deepEqual(JSON.parse(allowed.body), {enabled: true, supportEmailNotice: false});
+      assert.deepEqual(JSON.parse(allowed.body), {enabled: true, state: 'open', waitSeconds: 0, supportEmailNotice: false});
       const other = await httpRequest({
         port: restricted.port,
         requestPath: '/api/wiki-ai/availability',
         headers: {'X-Client-Ip': '2001:db8:1::10', 'X-Client-Country': 'CN'},
       });
-      assert.deepEqual(JSON.parse(other.body), {enabled: false});
+      assert.deepEqual(JSON.parse(other.body), {enabled: false, state: 'closed'});
       const session = await httpRequest({
         port: restricted.port,
         method: 'POST',
@@ -608,7 +633,7 @@ describe('local GeoIP country gate', {concurrency: false}, () => {
         requestPath: '/api/wiki-ai/availability',
         headers: {'X-Client-Ip': '203.0.113.10', 'X-Client-Country': 'CN'},
       });
-      assert.deepEqual(JSON.parse(spoofed.body), {enabled: false});
+      assert.deepEqual(JSON.parse(spoofed.body), {enabled: false, state: 'closed'});
     } finally {
       await close(outside.server);
       await close(outside.fake);
@@ -646,6 +671,9 @@ describe('local GeoIP country gate', {concurrency: false}, () => {
 
   it('reloads the client IP allow list and keeps an invalid list closed', async () => {
     const fake = http.createServer((req, res) => {
+      if (answerWorkerProbe(req, res)) {
+        return;
+      }
       req.resume();
       res.writeHead(201, {'Content-Type': 'application/json', 'X-Wiki-Conversation-Token': 'geoip-test-token'});
       res.end(JSON.stringify({conversationId: 'conv_geoip', expiresAt: '2099-01-01T00:00:00.000Z'}));
@@ -691,7 +719,7 @@ describe('local GeoIP country gate', {concurrency: false}, () => {
         requestPath: '/api/wiki-ai/availability',
         headers: {'X-Client-Ip': '203.0.113.99', 'X-Client-Country': 'CN'},
       });
-      assert.deepEqual(JSON.parse(other.body), {enabled: false});
+      assert.deepEqual(JSON.parse(other.body), {enabled: false, state: 'closed'});
       written.emergencyClosed = true;
       fs.writeFileSync(configPath, JSON.stringify(written));
       const emergency = await httpRequest({
@@ -710,7 +738,7 @@ describe('local GeoIP country gate', {concurrency: false}, () => {
         requestPath: '/api/wiki-ai/availability',
         headers: {'X-Client-Ip': '203.0.113.10', 'X-Client-Country': 'CN'},
       });
-      assert.deepEqual(JSON.parse(invalid.body), {enabled: false});
+      assert.deepEqual(JSON.parse(invalid.body), {enabled: false, state: 'closed'});
       const invalidChat = await httpRequest({
         port,
         method: 'POST',

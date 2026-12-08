@@ -596,21 +596,21 @@ html[data-theme='dark'] .robotics-quicklinks {
   transform: translateY(-3px);
 }
 
-#rebot-rs {
+#rebot-rs, .robotics-page [data-preview='rebot-rs'] {
   --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/rebot-rs-home.webp');
 }
 #rebot-rs .product-head h3 {
   max-width: none;
   white-space: nowrap;
 }
-#rebot-dm {
+#rebot-dm, .robotics-page [data-preview='rebot-dm'] {
   --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/rebot-dm-home.webp');
 }
 #rebot-dm .product-head h3 {
   max-width: none;
   white-space: nowrap;
 }
-#rebot-t701-ht .product-head {
+#rebot-t701-ht .product-head, .robotics-page [data-preview='rebot-t701-ht'] .product-head {
   background: #000;
 }
 #rebot-t701-ht .product-head::before {
@@ -624,10 +624,10 @@ html[data-theme='dark'] .robotics-quicklinks {
   object-fit: contain;
   pointer-events: none;
 }
-#soarm {
+#soarm, .robotics-page [data-preview='soarm'] {
   --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/soarm-home.webp');
 }
-#soarm.product-card--cover .product-head {
+#soarm.product-card--cover .product-head, .robotics-page [data-preview='soarm'] .product-head {
   background:
     linear-gradient(
       105deg,
@@ -650,10 +650,10 @@ html[data-theme='dark'] .robotics-quicklinks {
   max-width: none;
   white-space: nowrap;
 }
-#amazinghand {
+#amazinghand, .robotics-page [data-preview='amazinghand'] {
   --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/amazinghand-home.webp');
 }
-#amazinghand.product-card--cover .product-head {
+#amazinghand.product-card--cover .product-head, .robotics-page [data-preview='amazinghand'] .product-head {
   background:
     linear-gradient(0deg, rgba(8, 15, 30, 0.72), transparent 58%) center / 100% 100% no-repeat,
     var(--rp-cover) center / contain no-repeat,
@@ -661,23 +661,23 @@ html[data-theme='dark'] .robotics-quicklinks {
   background-size: 100% 100%, contain;
 }
 
-#lekiwi {
+#lekiwi, .robotics-page [data-preview='lekiwi'] {
   --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/lekiwi-home.webp');
 }
-#stackforce {
+#stackforce, .robotics-page [data-preview='stackforce'] {
   --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/stackforce-home.webp');
 }
 #stackforce .product-head h3 {
   max-width: none;
   white-space: nowrap;
 }
-#reachy {
+#reachy, .robotics-page [data-preview='reachy'] {
   --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/Reachymini/funny/Reachy-mini-wake-up-companion.webp');
 }
-#starai {
+#starai, .robotics-page [data-preview='starai'] {
   --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/starai-home.webp');
 }
-#atom {
+#atom, .robotics-page [data-preview='atom'] {
   --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/atom-s-home.webp');
 }
 
@@ -954,7 +954,7 @@ html[data-theme='dark'] .robotics-quicklinks {
     transform 0.3s cubic-bezier(0.22, 1.26, 0.36, 1),
     box-shadow 0.25s ease;
 }
-.rotating-showcase-view-toggle span {
+.robotics-page .rotating-showcase-view-toggle span[aria-hidden] {
   font-size: 1rem;
   line-height: 1;
 }
@@ -1024,7 +1024,67 @@ html[data-theme='dark'] .robotics-quicklinks {
 .rotating-showcase .rotating-product-card[data-carousel-distance='2'] {
   filter: saturate(0.58) brightness(0.72);
 }
-.rotating-showcase.is-grid-view .rotating-showcase-stage.product-stack {
+/* The static document is a scrollable carousel even without JavaScript. */
+.robotics-page .rotating-showcase.is-native {
+  --native-card-width: min(60cqi, 58rem);
+  touch-action: auto;
+}
+.robotics-page .is-native .rotating-showcase-stage.product-stack {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.robotics-page .is-native .rotating-showcase-stage::-webkit-scrollbar { display: none; }
+.robotics-page .native-product-slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  overflow: clip;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.robotics-page .native-product-slide > details {
+  width: var(--native-card-width);
+  margin: 0 auto;
+  transform: none;
+  z-index: 20;
+}
+.robotics-page .native-product-slide > details .product-head {
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+.robotics-page .native-product-slide > [data-preview] {
+  --rp-carousel-scale: 0.84;
+  --rp-carousel-opacity: 0.72;
+  --rp-carousel-z-index: 19;
+}
+.robotics-page .native-product-slide .rotating-showcase-controls {
+  margin-top: calc(36px + 0.55rem);
+}
+.robotics-page .is-native:has(.rotating-showcase-native-toggle[open]) .native-product-slide > details { width: 100%; }
+.robotics-page .is-native:has(.rotating-showcase-native-toggle[open]) .native-product-slide > :not(details) { display: none; }
+.robotics-page .rotating-showcase-native-toggle {
+  position: absolute;
+  right: 0.35rem;
+}
+.robotics-page .rotating-showcase-native-toggle > summary {
+  position: static;
+  list-style: none;
+}
+.robotics-page .rotating-showcase-native-toggle:not([open]) .native-close-grid,
+.robotics-page .rotating-showcase-native-toggle[open] .native-show-grid {
+  display: none;
+}
+.robotics-page .rotating-showcase-native-toggle > summary::-webkit-details-marker {
+  display: none;
+}
+.robotics-page .rotating-showcase.is-native:has(.rotating-showcase-native-toggle[open]) .rotating-showcase-stage.product-stack,
+.robotics-page .rotating-showcase.is-grid-view .rotating-showcase-stage.product-stack {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
@@ -1380,7 +1440,7 @@ html[data-theme='dark'] .rotating-product-side .mini-track > h4 {
   gap: 0.85rem;
   margin-top: 0.55rem;
 }
-.rotating-showcase-controls button {
+.robotics-page .rotating-showcase-controls :is(button, a) {
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -1422,7 +1482,7 @@ html[data-theme='dark'] .rotating-product-side .mini-track > h4 {
   filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.85));
   transition: transform 0.24s cubic-bezier(0.22, 1.26, 0.36, 1);
 }
-.rotating-showcase-controls button:hover {
+.robotics-page .rotating-showcase-controls :is(button, a):hover {
   color: var(--rp-accent);
   border-color: color-mix(in srgb, var(--rp-accent) 38%, rgba(255, 255, 255, 0.54));
   background:
@@ -1434,16 +1494,16 @@ html[data-theme='dark'] .rotating-product-side .mini-track > h4 {
     inset 0 -3px 7px rgba(15, 23, 42, 0.08),
     0 16px 30px rgba(15, 23, 42, 0.16);
 }
-.rotating-showcase-controls button:first-child:hover .rotating-showcase-arrow {
+.robotics-page .rotating-showcase-controls :is(button, a):first-child:hover .rotating-showcase-arrow {
   transform: translateX(-1px);
 }
-.rotating-showcase-controls button:last-child:hover .rotating-showcase-arrow {
+.robotics-page .rotating-showcase-controls :is(button, a):last-child:hover .rotating-showcase-arrow {
   transform: translateX(1px);
 }
-.rotating-showcase-controls button:active {
+.robotics-page .rotating-showcase-controls :is(button, a):active {
   transform: translateY(1px) scale(0.95);
 }
-.rotating-showcase-controls button:focus-visible {
+.robotics-page .rotating-showcase-controls :is(button, a):focus-visible {
   outline: 3px solid var(--rp-accent-border);
   outline-offset: 3px;
 }
@@ -1486,7 +1546,7 @@ html[data-theme='dark'] .rotating-product-side .mini-track > h4 {
   opacity: 1;
 }
 
-html[data-theme='dark'] .rotating-showcase-controls button {
+html[data-theme='dark'] .robotics-page .rotating-showcase-controls :is(button, a) {
   color: #f8fafc;
   background:
     radial-gradient(125% 125% at 32% 18%, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.03) 54%, rgba(0, 0, 0, 0.22)),
@@ -1498,7 +1558,7 @@ html[data-theme='dark'] .rotating-showcase-controls button {
     inset 0 -3px 7px rgba(0, 0, 0, 0.2),
     0 12px 26px rgba(0, 0, 0, 0.3);
 }
-html[data-theme='dark'] .rotating-showcase-controls button:hover {
+html[data-theme='dark'] .robotics-page .rotating-showcase-controls :is(button, a):hover {
   color: var(--rp-accent);
   border-color: color-mix(in srgb, var(--rp-accent) 44%, rgba(255, 255, 255, 0.24));
   background:
@@ -1601,15 +1661,18 @@ html[data-theme='dark'] .rotating-showcase-arrow {
     padding: 0;
   }
   .rotating-showcase-instructions { font-size: 0.76rem; }
-  .rotating-showcase-view-toggle {
+  .robotics-page .rotating-showcase-native-toggle,
+  .robotics-page .rotating-showcase-view-toggle {
     position: static;
     align-self: center;
   }
-  .rotating-showcase.is-grid-view .rotating-showcase-stage.product-stack {
+  .robotics-page .rotating-showcase.is-native:has(.rotating-showcase-native-toggle[open]) .rotating-showcase-stage.product-stack,
+  .robotics-page .rotating-showcase.is-grid-view .rotating-showcase-stage.product-stack {
     grid-template-columns: 1fr;
     gap: 0.75rem;
   }
   .rotating-showcase-stage.product-stack { min-height: 10.25rem; }
+  .robotics-page .rotating-showcase.is-native { --native-card-width: min(82cqi, 32rem); }
   .rotating-showcase .rotating-product-card {
     width: min(82%, 32rem) !important;
     transform: translateX(
@@ -1617,7 +1680,7 @@ html[data-theme='dark'] .rotating-showcase-arrow {
     ) scale(var(--rp-carousel-scale));
   }
   .rotating-showcase-controls { gap: 0.55rem; }
-  .rotating-showcase-controls button {
+  .robotics-page .rotating-showcase-controls :is(button, a) {
     width: 2.6rem;
     height: 2.6rem;
   }

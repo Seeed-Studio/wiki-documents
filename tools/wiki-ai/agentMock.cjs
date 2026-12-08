@@ -9,6 +9,7 @@ const KNOWLEDGE_BASE_SOURCES = new Set([
   'Bill of materials',
   'Jetson workbook',
   'Bazaar catalog',
+  'Agent knowledge · legacy',
 ]);
 const BUSY_MESSAGE =
   'The assistant is busy with another reply, or the service is at capacity. This is not a conversation limit.';
@@ -80,6 +81,67 @@ function checkedEvidenceId(entry) {
   return typeof entry.id === 'string' && EVIDENCE_ID.test(entry.id) ? {ok: true, id: entry.id} : {ok: false, id: ''};
 }
 
+const PUBLIC_TITLE_FILE =
+  /\.(?:pdf|xlsx?|xls|csv|docx?|pptx?|json|xml|html?|zip|png|jpe?g|gif|svg|webp|md|txt|bin|ya?ml|7z)\b/i;
+
+function isBazaarProductUrl(value) {
+  if (!isSafeHttpUrl(value)) {
+    return false;
+  }
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== 'https:' || url.username || url.password) {
+    return false;
+  }
+  if (url.port && url.port !== '443') {
+    return false;
+  }
+  const host = url.hostname.toLowerCase().replace(/\.$/, '');
+  if (host !== 'www.seeedstudio.com' && host !== 'seeedstudio.com') {
+    return false;
+  }
+  return /^\/[^/?#]+-p-\d+\.html$/i.test(url.pathname);
+}
+
+function bazaarPublicTitle(entry, url) {
+  if (!entry || entry.source !== 'Bazaar catalog' || !isBazaarProductUrl(url) || typeof entry.title !== 'string') {
+    return '';
+  }
+  const text = entry.title.trim();
+  if (text.length < 1 || text.length > 160) {
+    return '';
+  }
+  if (/[\u0000-\u001F\u007F\u2028\u2029]/.test(text) || /[<>]/.test(text)) {
+    return '';
+  }
+  if (/https?:\/\//i.test(text) || /:\/\//.test(text) || /\bwww\./i.test(text)) {
+    return '';
+  }
+  if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(text)) {
+    return '';
+  }
+  if (/[\\/]/.test(text) || /^[a-z]:/i.test(text) || /\.\.[\\/]/.test(text)) {
+    return '';
+  }
+  if (PUBLIC_TITLE_FILE.test(text) || /^\d{9}$/.test(text)) {
+    return '';
+  }
+  return text;
+}
+
+function projectedLink(entry, url, evidenceId) {
+  const next = evidenceId ? {id: evidenceId, url} : {url};
+  const publicTitle = bazaarPublicTitle(entry, url);
+  if (publicTitle) {
+    next.publicTitle = publicTitle;
+  }
+  return next;
+}
+
 function publicSource(entry) {
   if (typeof entry === 'string') {
     return isSafeHttpUrl(entry) ? {url: entry} : null;
@@ -99,12 +161,12 @@ function publicSource(entry) {
       return {id: id.id, kind: 'knowledge-base', url: null};
     }
     if (typeof entry.url === 'string' && isSafeHttpUrl(entry.url)) {
-      return id.id ? {id: id.id, url: entry.url} : {url: entry.url};
+      return projectedLink(entry, entry.url, id.id);
     }
     return null;
   }
   if (hasOwn(entry, 'href') && typeof entry.href === 'string' && isSafeHttpUrl(entry.href)) {
-    return id.id ? {id: id.id, url: entry.href} : {url: entry.href};
+    return projectedLink(entry, entry.href, id.id);
   }
   return null;
 }
@@ -332,6 +394,67 @@ function resultEvent(session, turnId, attemptId, text, activity, model) {
 const WIKI_GUIDE_URL = 'https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/';
 const GROVE_KIT_URL = 'https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/';
 const BAZAAR_URL = 'https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html';
+const BAZAAR_C3_URL = 'https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C3-p-5431.html';
+const BAZAAR_KIT_URL = 'https://seeedstudio.com/Grove-Beginner-Kit-for-Arduino-p-110061077.html';
+
+const MANY_SOURCE_TEXT = [
+  '推荐使用 **Grove Beginner Kit** [E1](<https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/>)[E2](<https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/#start-the-arduino-ide>)[E19](<https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/#faq>)。',
+  '',
+  '详细操作请参考 [入门教程](https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/)。',
+  '',
+  '- XIAO ESP32S3 指南 [E6](<https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/>)',
+  '- 商品 [E10](<https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html>)',
+  '- 知识库 [E14][E15][E16]',
+  '',
+  '未知编号 [E99](<https://wiki.seeedstudio.com/Not-A-Source/>) 会保留。',
+  '',
+  '| Board | Note |',
+  '| --- | --- |',
+  '| ESP32-S3 | [E6](<https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/>) |',
+  '',
+  '行内代码：`[E1](<https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/>)`',
+  '',
+  '```text',
+  '[E14]',
+  '[E1](<https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/>)',
+  '```',
+].join('\n');
+
+const MANY_SOURCE_ENTRIES = [
+  {id: 'E1', title: 'Grove section', url: GROVE_KIT_URL, needId: 'n1', provenance: {path: '/srv/private/grove.md'}},
+  {id: 'E2', title: 'Start IDE', url: `${GROVE_KIT_URL}#start-the-arduino-ide`, source: 'Seeed Wiki'},
+  {id: 'E3', title: 'Kit chapter', url: `${GROVE_KIT_URL}#grove-beginner-kit`},
+  {id: 'E4', title: 'Pin chapter', url: `${GROVE_KIT_URL}#pin`},
+  {id: 'E5', title: 'Query page', url: `${GROVE_KIT_URL}?sku=110061077`},
+  {id: 'E6', title: 'XIAO ESP32S3 guide', url: WIKI_GUIDE_URL, needId: 'n6'},
+  {id: 'E7', title: 'XIAO ESP32C3 guide', url: 'https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/'},
+  {id: 'E8', title: 'Sense wiki', url: 'https://wiki.seeedstudio.com/XIAO-ESP32S3-Sense/'},
+  {id: 'E9', title: 'HTTP copy', url: 'http://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/'},
+  {
+    id: 'E10',
+    title: 'Seeed Studio XIAO ESP32S3',
+    url: BAZAAR_URL,
+    source: 'Bazaar catalog',
+    needId: 'n10',
+    filename: 'catalog-internal.csv',
+  },
+  {id: 'E11', title: '102010388', url: BAZAAR_C3_URL, source: 'Bazaar catalog', needId: 'n11'},
+  {id: 'E12', title: 'buyer@example.com', url: BAZAAR_KIT_URL, source: 'Bazaar catalog', provenance: {path: '/data/hidden'}},
+  {
+    id: 'E13',
+    title: 'internal-notes.pdf',
+    url: 'https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/',
+    source: 'Private notes',
+    needId: 'n13',
+  },
+  {id: 'E14', title: 'secret-faq.pdf', url: null, source: 'Technical Support FAQ', needId: 'n14', provenance: {path: '/srv/private/faq.pdf'}},
+  {id: 'E15', title: 'board-bom.xlsx', url: null, source: 'Bill of materials', needId: 'n15'},
+  {id: 'E16', title: 'legacy-note.pdf', url: null, source: 'Agent knowledge · legacy', needId: 'n16', provenance: {url: 'https://secret.internal/legacy.pdf'}},
+  {id: 'E17', title: 'datasheet.pdf', url: 'https://files.seeedstudio.com/wiki/XIAO-ESP32S3-Datasheet.pdf', source: 'Datasheet'},
+  {id: 'E18', title: 'reTerminal', url: 'https://wiki.seeedstudio.com/reTerminal-DM/'},
+  {id: 'E19', title: 'FAQ chapter', url: `${GROVE_KIT_URL}#faq`},
+  {id: 'E20', title: 'reComputer', url: 'https://wiki.seeedstudio.com/reComputer_Industrial_Getting_Started/'},
+];
 
 function citedResult(session, turnId, attemptId, text, sources, model) {
   const event = resultEvent(session, turnId, attemptId, text, activitySnapshot(ACTIVITY_MILESTONES), model);
@@ -401,6 +524,9 @@ function scriptFor(session, turnId, attemptId, message, model) {
         source: 'Private notes',
       },
     ], model);
+  }
+  if (message === 'simulate-sources-many') {
+    return sourceScript(session, turnId, attemptId, MANY_SOURCE_TEXT, MANY_SOURCE_ENTRIES, model);
   }
   if (message === 'simulate-sources-mixed') {
     const text = `See the XIAO guide [E1](<${WIKI_GUIDE_URL}>). The support note is [E2]. The product page is [E3](<${BAZAAR_URL}>).`;
@@ -792,4 +918,5 @@ module.exports = {
   createPublicEventStream,
   BUSY_MESSAGE,
   SESSION_MESSAGE,
+  PUBLIC_STREAM_ERROR,
 };

@@ -18,6 +18,12 @@ url: https://wiki.seeedstudio.com/how_to_build_the_ko_module_for_seeed_jetson/
 
 **When the required `.ko` driver module is not available in reComputer/reServer, you can compile the driver module on Jetson and load it. This wiki demonstrates the specific steps and important notes, using JetPack 6.2 as an example.**
 
+:::note Camera drivers not yet supported by Seeed
+For a camera that is not yet supported by Seeed's BSP, we recommend cloning the [Seeed Linux_for_Tegra BSP repository](https://github.com/Seeed-Studio/Linux_for_Tegra) from GitHub and following its instructions to prepare the BSP build environment on a host PC. Select the branch or tag that matches your board and installed JetPack/L4T release, integrate the camera driver, and compile it in that BSP environment. Then deploy the resulting driver modules and any required device-tree changes to the Jetson.
+
+We do not recommend compiling these camera drivers directly on the running Jetson system using the standalone module procedure below. Camera drivers may depend on NVIDIA camera components, kernel configuration and device-tree settings that must match the target BSP; the following `pl2303` USB-to-serial example is not a complete camera-driver integration workflow.
+:::
+
 ## 1. Prepare workspace
 
 This article uses **L4T 36.4.3**, which corresponds to **JetPack 6.2** BSP, as an example to show how to compile the .ko driver module for `pl2303` (a USB-to-serial related driver) on **reComputer/reServer**.

@@ -13,11 +13,12 @@ last_update:
   date: 2026-04-15
   author: LiuJunjie
 translation:
-  skip: [[zh-CN]]
+  skip: [zh-CN]
 createdAt: '2026-04-09'
 updatedAt: '2026-09-23'
 url: https://wiki.seeedstudio.com/cn/rebot_arm_b601_dm_lerobot/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
@@ -49,16 +50,7 @@ import TabItem from '@theme/TabItem';
     src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png" />
 </div>
 
-<div className="rebot-buy-button-group">
-  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
-  <a className="rebot-buy-button" href="https://detail.tmall.com/item.htm?id=1042412233386&skuId=6065255360559" target="_blank" rel="noopener noreferrer">
-    <span>点击立即获取</span>
-    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
-      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
-      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
-    </svg>
-  </a>
-</div>
+<ArmPurchaseButtons product="B601-DM" tmallUrl="https://detail.tmall.com/item.htm?id=1042412233386&skuId=6065255360559" />
 
 <p align="center">
     <a href="./LICENSE">
@@ -944,7 +936,7 @@ lerobot-teleoperate \
 `fourcc: "MJPG"`格式图像是经过压缩后的图像，你可以尝试更高分辨率，当然你可以尝试`YUYV`格式图像，但是这会导致图像的分辨率和FPS降低导致机械臂运行卡顿。目前`MJPG`格式下可支持`3`个摄像头`1920*1080`分辨率并且保持`30FPS`, 但是依然不推荐2个摄像头通过同一个USB HUB接入电脑
 :::
 
-如果您有更多摄像头，可以通过更改 `--robot.cameras` 参数来添加。您应该注意`index_or_path` 的格式，它由 `python -m lerobot.find_cameras opencv` 命令输出的摄像头 ID 的最后一位数字决定。
+如果您有更多摄像头，可以通过更改 `--robot.cameras` 参数来添加。您应该注意 `index_or_path` 的格式，它由 `lerobot-find-cameras opencv` 命令输出的摄像头 ID 的最后一位数字决定。
 
 例如，如果你想添加摄像头：
 
@@ -1033,13 +1025,13 @@ lerobot-record \
 - 如果您想使用 Hugging Face Hub 的功能来上传您的数据集，并且您之前尚未这样做，请确保您已使用具有写入权限的令牌登录，该令牌可以从 [Hugging Face 设置](https://huggingface.co/settings/tokens) 中生成：
 
 ```bash
-huggingface-cli login --token ${HUGGINGFACE_TOKEN} --add-to-git-credential
+hf auth login --token ${HUGGINGFACE_TOKEN} --add-to-git-credential
 ```
 
 将您的 Hugging Face 仓库名称存储在一个变量中，以运行以下命令：
 
 ```bash
-HF_USER=$(huggingface-cli whoami | head -n 1)
+HF_USER=$(hf auth whoami --quiet)
 echo $HF_USER
 ```
 
@@ -1196,7 +1188,7 @@ lerobot-replay \
 
 **训练**
 
-要训练一个控制您机器人策略，使用 `python -m lerobot.scripts.train` 脚本。需要一些参数。以下是一个示例命令：
+要训练一个控制您机器人的策略，使用 `lerobot-train` 命令。需要一些参数。以下是一个示例命令：
 
 ```bash
 lerobot-train \
@@ -1205,8 +1197,8 @@ lerobot-train \
   --output_dir=outputs/train/act_rebot_test \
   --job_name=act_rebot_test \
   --policy.device=cuda \
-  --wandb.enable=false \
-  --steps=300000 
+  --trackio.enable=false \
+  --steps=300000
 ```
 
 **如果您想在本地数据集上进行训练，请确保 `repo_id` 与数据收集时使用的名称匹配，并添加 `--policy.push_to_hub=false`。**
@@ -1218,9 +1210,9 @@ lerobot-train \
   --output_dir=outputs/train/act_rebot_test \
   --job_name=act_rebot_test \
   --policy.device=cuda \
-  --wandb.enable=false \
+  --trackio.enable=false \
   --policy.push_to_hub=false \
-  --steps=300000 
+  --steps=300000
 ```
 
 :::tip
@@ -1234,9 +1226,9 @@ lerobot-train \
   --policy.type=act \
   --output_dir=outputs/train/act_rebot_test \
   --policy.device=cuda \
-  --wandb.enable=false \
+  --trackio.enable=false \
   --policy.push_to_hub=false \
-  --steps=300000 
+  --steps=300000
 ```
 
 :::
@@ -1245,35 +1237,35 @@ lerobot-train \
 
 - **数据集指定**：我们通过 `--dataset.repo_id=${HF_USER}/rebot_test` 参数提供了数据集。
 - **训练步数**：我们通过 `--steps=300000` 修改训练步数，算法默认为800000，根据自己的任务难易程度，来进行调整，如果不确定，可以调高一些，因为训练过程中会生成检查点，评估可以从检查点开始。
-- **策略类型**：我们使用 `policy.type=act` 提供了策略，同样你可以更换[act,diffusion,pi0,pi0fast,sac,smolvla]等策略，这将从 `configuration_act.py` 加载配置。重要的是，这个策略会自动适应您机器人的电机状态、电机动作和摄像头数量，这些信息已保存在您的数据集中。
-- **设备选择**：我们提供了 `policy.device=cuda`，因为我们正在 Nvidia GPU 上进行训练，但您可以使用 `policy.device=mps` 在 Apple Silicon 上进行训练。
-- **可视化工具**：我们提供了 `wandb.enable=true` 来使用 [Weights and Biases](https://docs.wandb.ai/quickstart) 可视化训练图表。这是可选的，但如果您使用它，请确保您已通过运行 `wandb login` 登录。
+- **策略类型**：我们使用 `--policy.type=act` 提供了策略，同样你可以更换[act,diffusion,pi0,pi0fast,sac,smolvla]等策略，这将从 `configuration_act.py` 加载配置。重要的是，这个策略会自动适应您机器人的电机状态、电机动作和摄像头数量，这些信息已保存在您的数据集中。
+- **设备选择**：我们提供了 `--policy.device=cuda`，因为我们正在 Nvidia GPU 上进行训练，但您可以使用 `--policy.device=mps` 在 Apple Silicon 上进行训练。
+- **可视化工具**：LeRobot v0.7.0 使用 **Trackio** 替代了旧版的 Weights & Biases（`--wandb.*` 参数已移除）。通过 `--trackio.enable=true` 可启用训练日志记录（本地运行 `trackio show --project lerobot` 查看）；如需同步到 Hugging Face Space，可配合 `--trackio.space_id=${HF_USER}/my_trackio_space` 使用。
 
 
 **评估**
 
 
-您可以使用 [`lerobot/record.py`](https://github.com/huggingface/lerobot/blob/main/lerobot/record.py) 中的 `record` 功能，但需要将策略训练结果训练结果权重文件作为输入。例如，运行以下命令记录 10 个评估回合：
+在 LeRobot v0.7.0 中，策略部署与评估统一使用 `lerobot-rollout` 命令。例如，运行以下命令加载训练好的权重并在真机上执行自主评估：
 
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=base \
+  --policy.path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
   --robot.id=follower1 \
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
+  --task="Put lego brick into the transparent box" \
   --display_data=false \
-  --dataset.repo_id=seeed/eval_test123 \
-  --dataset.single_task="Put lego brick into the transparent box" \
-  --policy.path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model
-``` 
- 
-  
-1.  `--policy.path` 参数，指示您的策略训练结果权重文件的路径（例如 `outputs/train/act_rebot_test/checkpoints/last/pretrained_model`）。如果您将模型训练结果权重文件上传到 Hub，也可以使用模型仓库（例如 `${HF_USER}/act_rebot_test`）。
-2. 数据集的名称`dataset.repo_id`以 `eval_` 开头，这个操作会在你评估的时候为你单独录制评估时候的视频和数据，将保存在eval_开头的文件夹下，例如`seeed/eval_test123`。
-3. 如果评估阶段遇到`File exists: 'home/xxxx/.cache/huggingface/lerobot/xxxxx/seeed/eval_xxxx'`请先删除`eval_`开头的这个文件夹再次运行程序。
-4. 当遇到`mean is infinity. You should either initialize with stats as an argument or use a pretrained model`请注意--robot.cameras这个参数中的front和side等关键词必须和采集数据集的时候保持严格一致。
+  --duration=60
+```
+
+1. `--policy.path` 参数指示您的策略训练结果权重文件的路径（例如 `outputs/train/act_rebot_test/checkpoints/last/pretrained_model`）。如果您将模型权重上传到了 Hub，也可以使用模型仓库（例如 `${HF_USER}/act_rebot_test`）。
+2. `--strategy.type=base` 表示直接执行自主策略推理而不录制数据；如果希望在评估时同步录制视频与轨迹数据集，可改用 `--strategy.type=sentry` 并补充 `--dataset.repo_id=seeed/eval_test123` 与 `--dataset.single_task="..."`。
+3. 如果录制评估数据集时遇到 `File exists: 'home/xxxx/.cache/huggingface/lerobot/xxxxx/seeed/eval_xxxx'`，请先删除对应 `eval_` 目录后再次运行程序。
+4. 当遇到 `mean is infinity. You should either initialize with stats as an argument or use a pretrained model`，请注意 `--robot.cameras` 参数中的 `front` 和 `side` 等键名必须和采集数据集时保持严格一致。
 
 
 </TabItem>
@@ -1317,7 +1309,7 @@ lerobot-train \
   --output_dir=outputs/train/my_smolvla \
   --job_name=my_smolvla_training \
   --policy.device=cuda \
-  --wandb.enable=true
+  --trackio.enable=true
 ```
 
 提示：
@@ -1327,20 +1319,20 @@ lerobot-train \
 
 **验证**
 
-评估阶段会加载你微调后的模型，让机器人执行任务，并把评估过程录成一个新数据集（便于回看视频、复盘效果）。
+评估阶段使用 `lerobot-rollout` 加载你微调后的模型，让机器人执行任务；如需录制评估数据，可将 `--strategy.type=base` 替换为 `--strategy.type=sentry` 并指定 `--dataset.repo_id`。
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=base \
+  --policy.path=${HF_USER}/FINETUNE_MODEL_NAME \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
   --robot.id=follower1 \
   --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-  --dataset.single_task="Grasp a lego block and put it in the bin." \
-  --dataset.repo_id=${HF_USER}/eval_DATASET_NAME_test \
-  --dataset.episode_time_s=50 \
-  --dataset.num_episodes=10 \
-  --policy.path=${HF_USER}/FINETUNE_MODEL_NAME
+  --task="Grasp a lego block and put it in the bin." \
+  --display_data=false \
+  --duration=60
 ```
 
 参数怎么填：
@@ -1348,15 +1340,15 @@ lerobot-record \
 - `--robot.port`：改成你自己机器上识别到的串口（常见是 `/dev/ttyACM0` 或 `/dev/ttyUSB0`）。
 - `--robot.id`：你的机器人 ID（要和你校准/录制时使用的保持一致）。
 - `--robot.cameras`：改成你真实相机的 `index_or_path`，并确保相机键名（比如 `front`、`side`）和你录制数据集时完全一致。
-- `--dataset.single_task`：建议与录制数据集时的任务描述一致。
-- `--dataset.repo_id`：评估输出的数据集名；如果你登录了 Hugging Face，它会被创建/上传到你的账号下。
+- `--task`：建议与录制数据集时的任务描述一致；也可添加 `--interactive=true` 在运行中通过终端命令交互调整子任务。
 - `--policy.path`：
   - 如果模型在本地：填训练输出目录下的权重路径（例如 `outputs/train/my_smolvla/checkpoints/last/pretrained_model`）
   - 如果模型在 Hub：填 `${HF_USER}/FINETUNE_MODEL_NAME`
 
-可选：如果你想在评估的 episode 之间"手动遥操调整一下"，可以加入 teleop（按你的设备与配置填写）：
+可选：如果你想在评估过程中通过主臂进行人工介入接管（DAgger 模式），可以将策略改为 `--strategy.type=dagger` 并加入 teleop 参数（按你的设备与配置填写）：
 
 ```bash
+--strategy.type=dagger \
 --teleop.type=rebot_arm_102_leader \
 --teleop.port=/dev/ttyUSB0 \
 --teleop.id=rebot_arm_102_leader
@@ -1403,7 +1395,7 @@ lerobot-train \
   --steps=3000 \
   --policy.device=cuda \
   --batch_size=32 \
-  --wandb.enable=false 
+  --trackio.enable=false
 ```
 
 常用参数（只挑 Pi0 特有/最常调的）：
@@ -1417,18 +1409,17 @@ lerobot-train \
 **验证**
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=base \
+  --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
   --robot.id=follower1 \
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
+  --task="Put lego brick into the transparent box" \
   --display_data=false \
-  --dataset.repo_id=${HF_USER}/eval_my_pi0_test \
-  --dataset.single_task="Put lego brick into the transparent box" \
-  --dataset.episode_time_s=50 \
-  --dataset.num_episodes=10 \
-  --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model
+  --duration=60
 ```
 
 </TabItem>
@@ -1472,7 +1463,7 @@ lerobot-train \
   --steps=3000 \
   --policy.device=cuda \
   --batch_size=32 \
-  --wandb.enable=false
+  --trackio.enable=false
 ```
 
 常用参数（Pi0.5 相关）：
@@ -1484,18 +1475,17 @@ lerobot-train \
 **验证**
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=base \
+  --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
   --robot.id=follower1 \
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
+  --task="Put lego brick into the transparent box" \
   --display_data=false \
-  --dataset.repo_id=${HF_USER}/eval_my_pi05_test \
-  --dataset.single_task="Put lego brick into the transparent box" \
-  --dataset.episode_time_s=50 \
-  --dataset.num_episodes=10 \
-  --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model
+  --duration=60
 ```
 
 </TabItem>
@@ -1575,8 +1565,7 @@ accelerate launch \
   --policy.repo_id=$REPO_ID \
   --policy.tune_diffusion_model=false \
   --dataset.repo_id=$DATASET_ID \
-  --wandb.enable=true \
-  --wandb.disable_artifact=true \
+  --trackio.enable=true \
   --job_name=$JOB_NAME
 ```
 
@@ -1589,22 +1578,20 @@ accelerate launch \
 
 **验证（上机运行/评估）**
 
-训练完成后可以像其它策略一样用 `lerobot-record` 做评估/录制回放。对于 reBot B601-DM 单臂用户，请参考以下命令：
+训练完成后可以像其它策略一样用 `lerobot-rollout` 做上机评估。对于 reBot B601-DM 单臂用户，请参考以下命令：
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=base \
+  --policy.path=${HF_USER}/groot-rebot \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30} }' \
   --robot.id=follower1 \
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30} }' \
+  --task="Grab the black cube and put it in the box" \
   --display_data=true \
-  --dataset.repo_id=${HF_USER}/eval_groot_rebot \
-  --dataset.num_episodes=10 \
-  --dataset.single_task="Grab the black cube and put it in the box" \
-  --policy.path=${HF_USER}/groot-rebot \
-  --dataset.episode_time_s=30 \
-  --dataset.reset_time_s=10
+  --duration=60
 ```
 
 License：该模型遵循 Apache 2.0 许可证（与原始 GR00T 仓库一致）。
@@ -1638,6 +1625,7 @@ pip install "lerobot[peft]"
 lerobot-train \
   --policy.path=lerobot/smolvla_base \
   --policy.repo_id=${HF_USER}/my_libero_smolvla_peft \
+  --policy.use_peft=true \
   --dataset.repo_id=HuggingFaceVLA/libero \
   --env.type=libero \
   --env.task=libero_spatial \
@@ -1648,13 +1636,16 @@ lerobot-train \
   --batch_size=32 \
   --optimizer.lr=1e-3 \
   --peft.method_type=LORA \
-  --peft.r=64
+  --peft.r=64 \
+  --peft.lora_alpha=64
 ```
 
 **PEFT 关键参数说明**
 
+- `--policy.use_peft=true`：在 LeRobot v0.7.0 中显式启用 LoRA / PEFT 训练（不再静默回退到全量微调）。
 - `--peft.method_type`：选择要使用的 PEFT 方法。LoRA（Low-Rank Adapter）是最常用的方法之一。
 - `--peft.r`：LoRA 的 rank。一般来说，rank 越大可表达能力越强，但参数量与显存占用也会增加。
+- `--peft.lora_alpha`：LoRA 缩放系数（通常设为与 `r` 相同，如 `64`）。
 
 **指定要注入 LoRA 的层（可选）**
 
@@ -1705,36 +1696,23 @@ pip install accelerate
 接着运行以下命令来开始多卡训练
 
 ```bash
-
 accelerate launch \
-
---multi_gpu \
-
---num_processes=2 \
-
-$(which lerobot-train) \
-
---dataset.repo_id=${HF_USER}/my_dataset \
-
---policy.type=act \
-
---policy.repo_id=${HF_USER}/my_trained_policy \
-
---output_dir=outputs/train/act_multi_gpu \
-
---job_name=act_multi_gpu \
-
---wandb.enable=true
-
+  --multi_gpu \
+  --num_processes=2 \
+  $(which lerobot-train) \
+  --dataset.repo_id=${HF_USER}/my_dataset \
+  --policy.type=act \
+  --policy.repo_id=${HF_USER}/my_trained_policy \
+  --output_dir=outputs/train/act_multi_gpu \
+  --job_name=act_multi_gpu \
+  --trackio.enable=true
 ```
 
-关键的 accelerate 参数说明：
+关键参数说明：
 
---multi_gpu：启用多 GPU 训练
-
---num_processes=2：使用的 GPU 数量（通常等于 GPU 张数）
-
---mixed_precision=fp16：使用 fp16 混合精度（如果硬件支持，也可以使用 bf16）
+- `--multi_gpu`：启用多 GPU 训练
+- `--num_processes=2`：使用的 GPU 数量（通常等于 GPU 张数）
+- `--accelerator.mixed_precision=fp16`：在 `lerobot-train` 中指定混合精度（支持 `fp16` 或 `bf16`）；大模型分布式训练还支持 FSDP2/HSDP 参数 `--parallelism.dp_shard` 与 `--parallelism.dp_replicate`
 
 请注意，**bf16 需要硬件支持**，并非所有 GPU 都可以使用。
 
@@ -1797,21 +1775,13 @@ Mixed precision：
 完成配置后，可以直接使用一下命令进行训练：
 
 ```bash
-
 accelerate launch $(which lerobot-train) \
-
---dataset.repo_id=${HF_USER}/my_dataset \
-
---policy.type=act \
-
---policy.repo_id=${HF_USER}/my_trained_policy \
-
---output_dir=outputs/train/act_multi_gpu \
-
---job_name=act_multi_gpu \
-
---wandb.enable=true
-
+  --dataset.repo_id=${HF_USER}/my_dataset \
+  --policy.type=act \
+  --policy.repo_id=${HF_USER}/my_trained_policy \
+  --output_dir=outputs/train/act_multi_gpu \
+  --job_name=act_multi_gpu \
+  --trackio.enable=true
 ```
 
 **多 GPU 训练对于训练参数的影响以及调整策略**
@@ -1841,17 +1811,11 @@ LeRobot 不会根据 GPU 数量自动调整学习率或训练步骤。以避免�
 - steps 可以减少为 50000
 
 ```bash
-
 accelerate launch --num_processes=2 $(which lerobot-train) \
-
---batch_size=8 \
-
---steps=50000 \
-
---dataset.repo_id=lerobot/pusht \
-
---policy=act
-
+  --batch_size=8 \
+  --steps=50000 \
+  --dataset.repo_id=lerobot/pusht \
+  --policy.type=act
 ```
 
 **对于学习率的影响以及调整策略**
@@ -1871,15 +1835,10 @@ accelerate launch --num_processes=2 $(which lerobot-train) \
 使用 2 张 GPU 时，可以改为 2e-4：
 
 ```bash
-
 accelerate launch --num_processes=2 $(which lerobot-train) \
-
---optimizer.lr=2e-4 \
-
---dataset.repo_id=lerobot/pusht \
-
---policy=act
-
+  --optimizer.lr=2e-4 \
+  --dataset.repo_id=lerobot/pusht \
+  --policy.type=act
 ```
 
 注意：
@@ -1897,47 +1856,42 @@ accelerate launch --num_processes=2 $(which lerobot-train) \
 如需更高级的配置和故障排除，请参见[Accelerate](https://huggingface.co/docs/accelerate/index) 文档。如果你想了解更多如何在大量GPU上训练，可以看看这份超棒的指南：[Ultrascale Playbook](https://github.com/huggingface/ultrascale-playbook)。
 </TabItem>
 
-<TabItem value="async-inference" label="异步推理（可选）">
+<TabItem value="async-inference" label="远程推理（可选）">
 
-在不启用异步推理时，LeRobot 的控制流程可以理解为常规的顺序式 / 同步式推理：策略先预测一段动作，再执行这段动作，之后再等待下一次预测。对于较大的模型，这会导致机器人在等待新动作块时出现明显停顿。异步推理的目标，就是让机器人一边执行当前动作块，一边提前计算下一块动作，从而减少空等并提升响应性。异步推理适用于 LeRobot 支持的策略；包括 ACT、OpenVLA、Pi0、SmolVLA 这类按 chunk 输出动作的策略。由于推理和实际控制解耦，异步推理也有助于利用具有更强算力的机器来为机器人进行推理。
-
-你可以在 Hugging Face 提供的[博客文章](https://huggingface.co/blog/async-robot-inference)中阅读更多关于异步推理的信息。
+在不启用远程推理时，LeRobot 的控制流程为本地同步推理：策略先在本地预测一段动作，再执行这段动作，之后等待下一次预测。对于较大的模型（如 VLA / 世界动作模型），这会导致机器人在等待新动作块时出现明显停顿。LeRobot v0.7.0 移除了旧版 `lerobot.async_inference` 与 `lerobot[async]`，统一升级为基于 **Zenoh** 的远程推理架构（`lerobot[remote]` + `lerobot-policy-server` + `lerobot-rollout --inference.type=remote`），让轻量级设备专注于电机控制和相机采集，由高算力 GPU 服务器异步计算并返回动作块。
 
 先让我们介绍一些基本概念：
 
-- 客户端：连接机械臂和相机，采集观测数据（如图像、机器人位姿等），把这些观测发送到服务器；同时接收服务器返回的动作块，并按顺序执行。
-- 服务器端：提供算力的设备，接收相机数据和机械臂数据，推理（也就是计算）出动作块发回客户端。它可以是连接机械臂和摄像头的设备本身，也可以是局域网内的另一台电脑，或是网上租赁的云端服务器。
-- 动作块：一系列的机械臂动作指令，由策略经过服务器端推理得到。
-- 同步推理：预测一块动作块、执行一块动作块；机器人在等待下一块动作时会出现等待动作块推理的间隙，这时候机械臂不会移动。在模型参数量更大并且算力不足的时候，推理的时间间隙是显著的，这时候机械臂会运动一段时间，然后停滞一段时间（推理），然后继续运动。
-- 异步推理：不同于同步推理，机器人执行当前动作块的同时，服务器已经在计算下一块动作；重叠部分会做聚合，以得到更及时的控制。
+- 客户端（`lerobot-rollout --inference.type=remote`）：连接机械臂和相机，采集观测数据（如图像、机器人位姿等），发送到策略服务器；同时接收服务器返回的动作块，并按顺序执行。
+- 服务器端（`lerobot-policy-server`）：提供 GPU 算力的设备，加载模型权重并接收观测数据，推理出动作块发回客户端。它可以是本机、局域网内的工作站，或云端 GPU 服务器。
+- 动作块：一系列的机械臂动作指令，由策略在服务器端推理得到。
 
-**异步推理的三种部署场景**
+**远程推理的三种部署场景**
 
 **1. 单机部署**
 
 机器人、相机、客户端、服务器都在同一台设备上。  
-这是最简单的情况，服务器监听 127.0.0.1 即可，客户端也连接 127.0.0.1:端口。官方文档中的命令示例就是这个场景。
+这是最简单的情况，使用默认本地端点 `tcp/127.0.0.1:7447` 即可。
 
 **2. 局域网部署**
 
 机器人和相机接在一台轻量设备上，策略服务器运行在同一局域网中的另一台高算力设备上。  
-此时服务器必须监听一个可被其他机器访问的地址，客户端也必须连接服务器的局域网 IP，而不能再写 127.0.0.1。
+此时需在 `server.yaml` 中配置服务器监听地址，客户端通过 `--inference.endpoint=tcp/<局域网IP地址>:7447` 连接。
 
 **3. 跨网络 / 云端部署**
 
-策略服务器运行在公网可访问的云主机上，客户端通过公网连接它。  
-这种方式可以使用云主机更强的 GPU。在网络状况良好的情况下，网络往返时间（网络延时）有时相对推理耗时较小，但这取决于你的实际网络环境。
+策略服务器运行在公网可访问的云主机上，客户端通过公网（或 VPN / SSH 隧道）连接 `tcp/<服务器公网IP>:7447`。
 
-> 安全提醒：LeRobot async inference 管线存在未认证 gRPC + pickle 反序列化的风险。如果服务器上有重要信息或者重要服务，公网部署时，不建议把服务直接裸露到互联网；更稳妥的做法是 VPN、SSH 隧道，或至少把安全组来源 IP 限制到你自己的客户端公网地址。
+> 安全提醒：公网部署时，不建议将推理端口直接裸露到互联网；更稳妥的做法是使用 VPN、SSH 隧道，或至少在安全组中将来源 IP 限制为客户端公网地址。
 
-**开始异步推理部署**
+**开始远程推理部署**
 
 **Step1: 环境配置**
 
-首先，使用 pip 安装运行异步推理所需的额外依赖。客户端和服务器端均需要安装 lerobot 并安装额外依赖：
+客户端和服务器端均需要安装 `lerobot` 的 `remote` 可选依赖（服务器端还需安装对应策略依赖，如 `pi`、`smolvla` 等）：
 
 ```bash
-pip install -e ".[async]"
+pip install -e ".[remote]"
 ```
 
 **Step2: 网络配置与检查**
@@ -1950,112 +1904,83 @@ pip install -e ".[async]"
 unset http_proxy https_proxy ftp_proxy all_proxy HTTP_PROXY HTTPS_PROXY FTP_PROXY ALL_PROXY
 ```
 
-注意：以上的命令只对一个终端生效，如果你重新开了另一个终端窗口，需要重新运行该命令。
+注意：以上的命令只对当前终端生效，如果你重新开了另一个终端窗口，需要重新运行该命令。
 
 **2. 在防火墙 / 安全组放行端口**
 
 - 单机部署：通常可以跳过。
-- 局域网部署：需要在服务器端放行监听端口。  
-  局域网放行监听端口示例（在服务器端运行）：
+- 局域网部署：需要在服务器端放行 Zenoh 监听端口（默认 `7447`）：
 
 ```bash
-sudo ufw allow 8080/tcp
+sudo ufw allow 7447/tcp
 ```
 
-- 云端部署：需要在云服务器安全组中放行该端口，并尽量限制来源 IP。
+- 云端部署：在云服务器安全组中放行 `7447` 端口（或 `server.yaml` 中自定义的端口），并尽量限制来源 IP。
 
-如果是在云端服务器上运行：  
-在服务器管理页面的安全组放行 8080 端口，或使用其他已经放行的端口。不同云服务平台的方式并不统一，详见云平台服务商。
+**3. 连接测试**
 
-**3. 确认 IP 地址**
-
-单机部署可以跳过这一步（单机的 IP 地址恒为 127.0.0.1）。
-
-**4. 连接测试**
-
-- 单机部署：可跳过这一步
-- 局域网 / 云端部署：建议在客户端测试是否能访问服务器端口，测试例子如下：
+- 单机部署：可跳过这一步。
+- 局域网 / 云端部署：建议在客户端测试是否能访问服务器端口：
 
 ```bash
-nc -vz <局域网IP地址> 8080
+nc -vz <局域网IP地址> 7447
 ```
 
 ```bash
-nc -vz <服务器公网IP> 8080
+nc -vz <服务器公网IP> 7447
 ```
 
-**Step3: 启动服务**
+**Step3: 启动策略服务器（`lerobot-policy-server`）**
 
-**场景 A：单机部署**
-
-在一个终端中启动本地服务：
+首先复制官方配置模板 `server.yaml`，按需修改其中的模型路径、设备、帧率及 Zenoh 监听地址（局域网/云端部署请将监听地址设为可访问 IP 或 `0.0.0.0`）：
 
 ```bash
-python -m lerobot.async_inference.policy_server \
-  --model_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
-  --server_address=127.0.0.1:8080
+cp examples/remote_inference/server.yaml server.yaml
 ```
 
-运行成功后，你需要保持这个终端打开，你需要新建新的终端才可以执行其他命令。
-
-**场景 B：局域网内部署**
-
-在服务器端运行：
+然后启动策略服务器（所有 YAML 字段均支持命令行嵌套覆盖）：
 
 ```bash
-python -m lerobot.async_inference.policy_server \
-  --model_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
-  --server_address=0.0.0.0:8080
+lerobot-policy-server \
+  --config_path=server.yaml \
+  --model.repo_or_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
+  --model.device=cuda \
+  --execution.idle_timeout_s=10
 ```
 
-此时客户端连接时，`--server_address` 中填写的应当是服务器端的局域网 IP 地址，即 `<局域网IP地址>:8080`。
+运行成功后，保持该终端打开，新建终端执行客户端命令。
 
-**场景 C：云端服务器部署**
+**Step4: 启动机械臂客户端（`lerobot-rollout --inference.type=remote`）**
 
-在服务器端运行：
-
-```bash
-python -m lerobot.async_inference.policy_server \
-  --model_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
-  --server_address=0.0.0.0:8080
-```
-
-此时客户端连接时，`--server_address` 中填写的应当是服务器的公网 IP 地址，即`<服务器公网IP>:8080`。
-
-**Step4: 选择推理参数**
-
-在客户端运行：
+在连接机械臂的客户端运行（单机部署使用 `tcp/127.0.0.1:7447`，局域网/云端请替换为 `tcp/<服务器IP>:7447`；远程推理时无需再传 `--policy.path`）：
 
 ```bash
-python -m lerobot.async_inference.robot_client \
+lerobot-rollout \
+  --inference.type=remote \
+  --inference.endpoint=tcp/127.0.0.1:7447 \
+  --inference.mode=chunk \
+  --inference.chunk_merge=aligned \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
   --robot.id=follower1 \
-  --server_address=127.0.0.1:8080 \
-  --actions_per_chunk=50 \
-  --chunk_size_threshold=0.5 \
-  --fixed_update_fps=30 \
-  --visualize_action_queue=false
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
+  --fps=30 \
+  --task="Put lego brick into the transparent box" \
+  --display_data=false
 ```
 
 关键参数说明：
 
-- `--server_address`：服务器地址，单机部署用 `127.0.0.1:端口`，局域网/云端用服务器 IP。
-- `--actions_per_chunk`：每个动作块的大小（动作数量）。值越大推理频率越低但每次推理更稳定；值越小动作更流畅但服务器推理压力更大。
-- `--chunk_size_threshold`：新旧动作块的聚合阈值。当旧动作块执行到此值时，开始与新动作块聚合。
-- `--fixed_update_fps`：控制命令发送频率，对应机械臂的运动流畅度。
-- `--visualize_action_queue`：是否在运行时可视化动作队列大小。打开后可以更直观地看到队列是否频繁触底，从而帮助你调整 actions_per_chunk 和 chunk_size_threshold。
+- `--inference.type=remote`：启用远程推理模式，由远端 `lerobot-policy-server` 执行模型推理。
+- `--inference.endpoint`：服务器 Zenoh 端点地址，单机部署用 `tcp/127.0.0.1:7447`，局域网/云端用 `tcp/<服务器IP>:7447`。
+- `--inference.mode=chunk`：以动作块模式接收和执行服务器返回的轨迹。
+- `--inference.chunk_merge=aligned`：新旧动作块按时间对齐融合，减少切换时的抖动。
+- `--fps`：客户端控制循环频率（需与采集数据集及 `server.yaml` 中 `execution.action_fps` 保持一致）。
 
 **Step5: 根据机器人表现调整参数**
 
-在异步推理中，有两个同步推理没有的额外参数需要调整：
-
-- `--actions_per_chunk`：每个动作块的大小。如果机器人运动卡顿/不流畅，可以增大此值；如果机器人响应延迟明显，可以减小此值。
-- `--chunk_size_threshold`：新旧动作块的聚合阈值。通常从 `0.5` 开始尝试。
-
-异步推理需要平衡的是：服务器生成动作块的速度必须大于或等于客户端消费动作块的速度。否则动作队列会清空，机器人开始出现卡顿（这可以在队列可视化曲线中看到触底）。
+远程推理的核心平衡点是：服务器生成动作块的速度需大于或等于客户端消费动作块的速度。如果机器人运动卡顿，可检查网络延迟、调高 `server.yaml` 中的模型推理效率（例如使用 `bfloat16` / GPU 加速），或调整 `--inference.chunk_merge` 与 `--fps` 参数。
 
 </TabItem>
 </Tabs>

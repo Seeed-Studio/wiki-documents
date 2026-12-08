@@ -18,6 +18,7 @@ createdAt: '2026-07-24'
 updatedAt: '2026-09-23'
 url: https://wiki.seeedstudio.com/cn/soarm101_xiao_microros_wireless_teleoperation/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 import '/src/css/soarm101-pinocchio-style.css';
@@ -32,16 +33,7 @@ import TabItem from '@theme/TabItem';
 
 <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.75rem 1rem', margin: '1.1rem 0 1.35rem'}}>
 
-<div className="rebot-buy-button-group" style={{margin: 0}}>
-  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
-  <a className="rebot-buy-button" href="https://detail.tmall.com/item.htm?id=877820346195&mi_id=0000OU1g76NMAq5LGIUiPORgyMk3E8XbnysI4JwJCeVC1ow&skuId=6312174298846&spm=a1z10.1-b-s.w4004-26191638149.2.4789262ePdEW84" target="_blank" rel="noopener noreferrer">
-    <span>购买 SO-ARM101 套件</span>
-    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
-      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
-      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
-    </svg>
-  </a>
-</div>
+<ArmPurchaseButtons product="SO-ARM101" tmallUrl="https://detail.tmall.com/item.htm?id=877820346195&mi_id=0000OU1g76NMAq5LGIUiPORgyMk3E8XbnysI4JwJCeVC1ow&skuId=6312174298846&spm=a1z10.1-b-s.w4004-26191638149.2.4789262ePdEW84" />
 
 <div className="rebot-buy-button-group" style={{margin: 0}}>
   <span className="rebot-buy-button-glow" aria-hidden="true"></span>

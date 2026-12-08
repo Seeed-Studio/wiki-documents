@@ -21,6 +21,7 @@ createdAt: '2026-10-19'
 updatedAt: '2026-10-19'
 url: https://wiki.seeedstudio.com/cn/robotics/soarm_physical_ai_course_chapter_8/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 
@@ -55,7 +56,7 @@ import '/src/css/rebot-wiki-style.css';
 
 | 硬件 | 购买 | 数量 |
 | :--- | :---: | :---: |
-| [SO-ARM101 套件（主臂 + 从臂 + 2个摄像头及支架）](https://detail.tmall.com/item.htm?id=877820346195&mi_id=0000OU1g76NMAq5LGIUiPORgyMk3E8XbnysI4JwJCeVC1ow&skuId=6312174298846&spm=a1z10.1-b-s.w4004-26191638149.2.4789262ePdEW84) | 🛒 | 1 |
+| SO-ARM101 套件（主臂 + 从臂 + 2个摄像头及支架） | <ArmPurchaseButtons compact product="SO-ARM101" tmallUrl="https://detail.tmall.com/item.htm?id=877820346195&amp;mi_id=0000OU1g76NMAq5LGIUiPORgyMk3E8XbnysI4JwJCeVC1ow&amp;skuId=6312174298846&amp;spm=a1z10.1-b-s.w4004-26191638149.2.4789262ePdEW84" /> | 1 |
 | 鼠标垫 / 桌垫 | - | 1 |
 
 <a id="overview"></a>
