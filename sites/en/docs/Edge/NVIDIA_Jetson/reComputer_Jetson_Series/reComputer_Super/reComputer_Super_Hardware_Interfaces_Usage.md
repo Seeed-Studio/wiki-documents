@@ -80,7 +80,7 @@ Change `--sensor-id` to the appropriate value if you have multiple cameras.
 
 ### CSI configuration for developers
 
-The reference below is the **Seeed JetPack 6.2 / L4T 36.4.3** BSP with `recomputer-orin-super-j401.conf`. The connector mapping also agrees with the Super J401 v1.0 schematic and the JetPack 7.2 / L4T R39.2.0 observations in [Linux_for_Tegra issue #62](https://github.com/Seeed-Studio/Linux_for_Tegra/issues/62). Build overlays from the sources for your installed BSP; this does not imply that a 36.4.3 DTBO can be reused on JetPack 7.2.
+The reference below is the **Seeed JetPack 6.2 / L4T 36.4.3** BSP with `recomputer-orin-super-j401.conf`. Build overlays from the sources matching your installed BSP release; do not reuse a JetPack 6.2 DTBO on JetPack 7.2.
 
 #### Board configuration and source files
 
@@ -133,7 +133,7 @@ reset-gpios = <&seeed_io_exp 4 GPIO_ACTIVE_HIGH>;
 Tegra GPIO macros encode controller-relative DT offsets (`H,6` = 62, `AC,0` = 160, AON `CC,3` = 19). They are not Linux `gpiochip` line offsets. Use `gpioinfo` to inspect names/ownership instead of driving sensor lines with those numbers.
 
 :::note
-The table's Linux I²C numbers are the quad overlay's expected `devname` values and agree with issue #62; verify them on your running BSP. They are not the mux child indices. The `devnode` strings are hints, not a guarantee of `/dev/videoN` enumeration. Argus `sensor-id` follows camera enumeration (the reference module order is A, B, C, D), and missing sensors can change the available indices. Do not infer an Argus ID from an I²C bus or video-device number.
+The table's Linux I²C numbers are the quad overlay's expected `devname` values; verify them on your running BSP. They are not the mux child indices. The `devnode` strings are hints, not a guarantee of `/dev/videoN` enumeration. Argus `sensor-id` follows camera enumeration (the reference module order is A, B, C, D), and missing sensors can change the available indices. Do not infer an Argus ID from an I²C bus or video-device number.
 :::
 
 #### Adapting the quad device tree
