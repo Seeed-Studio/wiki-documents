@@ -29,27 +29,30 @@ Connect a LoRa antenna matched to the operating band. Use the specified X2 batte
 
 If firmware is already installed, continue to [Get Started](/x2_get_started_for_meshtastic/#get-started).
 
-1. Connect X2 to a computer using a USB data cable.
-2. Open the [Meshtastic Web Flasher](https://flasher.meshtastic.org/) in a browser that supports Web Serial, such as desktop Chrome or Edge.
-3. Open the device selector and choose **Seeed MeshPager X2** under **Supported Devices**.
+1. Connect X2 to your computer with a USB data cable. Open the [Meshtastic Web Flasher](https://flasher.meshtastic.org/) in desktop Chrome or Edge.
+2. Click **Select Target Device**, search for `MeshPager`, and choose **Seeed MeshPager X2** under **Supported Devices**.
 
    <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/X2_flasher1.png" alt="Supported Devices list with the Seeed MeshPager X2 card outlined in red" width={2578} height={1552} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
 
-4. Choose the firmware version you want to install, then select **Flash**. The screenshot shows a Nightly build as an example.
+3. Under **Firmware**, select a release that includes the X2. Click **Flash**, review the release notes, and click **Continue** if prompted. The screenshot shows a Nightly build as an example.
 
    <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/X2_flasher2.png" alt="Web Flasher with Seeed MeshPager X2 selected and the firmware version selector visible" width={3488} height={1614} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
 
-5. For a normal update, leave **Full Erase and Install** off. Follow the flasher prompts. When the browser asks for a serial port, select the port that appeared when you connected X2 and click **Connect**. On the Mac shown below, the port is labeled **USB JTAG/serial debug unit**.
+4. For a routine firmware update, leave **Full Erase and Install** unchecked and click **Update**. A full erase removes settings and channels. Back them up first if you need a clean install.
+
+   <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/meshpager-x2-web-flasher-update.png" alt="MeshPager X2 flash dialog with Full Erase and Install unchecked and the Update button below it" width={1036} height={883} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
+
+5. In the browser's port chooser, select the port that appeared when you connected X2 and click **Connect**. In the macOS example below, it is labeled **USB JTAG/serial debug unit**.
 
    <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/X2_flasher3.png" alt="Browser serial port chooser with the USB JTAG/serial debug unit outlined in red" width={3520} height={1624} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
 
-6. Keep the USB cable connected until the flasher finishes. The screenshot shows the filesystem write at 100% during a full erase and install.
+6. Keep the cable connected until the flasher reports completion, then wait for Meshtastic to start. The screenshot shows the filesystem write during a full erase and install.
 
    <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/X2_flasher4.png" alt="Web Flasher showing the filesystem write at 100% during a full erase and install" width={3614} height={1788} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
 
 To force X2 into firmware flashing mode, **press and hold Power and Return at the same time**, then **plug in the USB cable**. Keep both buttons held for **1 second**, then release them.
 
-To flash a downloaded X2 `.factory.bin`, follow [Manual Firmware Installation with esptool](/x2_get_started_for_meshtastic/#manual-firmware-installation).
+For a downloaded release, you can [flash the X2 images with Espressif’s browser tool](/x2_get_started_for_meshtastic/#flash-a-release-with-esptool-js). For command-line instructions, see [Manual Firmware Installation with esptool](/x2_get_started_for_meshtastic/#manual-firmware-installation).
 
 :::caution Use X2 firmware only
 Use firmware for **Seeed MeshPager X2** (`seeed_meshpager_x2`) and follow the instructions supplied with the image. Enable full erase only when required, and back up your settings first.
@@ -504,6 +507,36 @@ Direct messaging requires the devices to exchange node information and public ke
 ## Advanced Usage
 
 <span id="advanced-tutorial"></span>
+
+### Flash a Release with esptool-js
+
+Espressif’s browser tool lets you select each image from a Meshtastic release and specify its flash address. The example below uses **Seeed MeshPager X2** and **Meshtastic 2.8.3.65961e2 Alpha**.
+
+1. Download and extract the [ESP32-S3 firmware ZIP for this release](https://github.com/meshtastic/firmware/releases/download/v2.8.3.65961e2/firmware-esp32s3-2.8.3.65961e2.zip). Keep all three images from the same ZIP.
+2. Close any flasher or serial monitor using X2. With USB unplugged, hold **Power** and **Return** together and plug in a USB data cable. After one second, release both buttons.
+3. Open [Espressif’s esptool-js](https://espressif.github.io/esptool-js/) in desktop Chrome or Edge. Click **Connect**, select X2’s serial port, and check that the page identifies an **ESP32-S3**.
+4. Select the `.factory.bin` in the first row. Click **Add File** twice, then fill in the three rows as shown.
+
+   | Flash Address | File |
+   | --- | --- |
+   | `0x0000` | `firmware-seeed_meshpager_x2-2.8.3.65961e2.factory.bin` |
+   | `0x650000` | `mt-esp32s3-ota.bin` |
+   | `0xC90000` | `littlefs-seeed_meshpager_x2-2.8.3.65961e2.bin` |
+
+   For a different release, check the X2 `.mt.json` file and the install script in that ZIP. The script gives the factory image address. The manifest lists the OTA and filesystem addresses under `part` and the matching filenames under `files`.
+
+5. Leave **Flash Mode**, **Flash Frequency**, and **Flash Size** set to **keep**. Leave **Erase all** unchecked, as shown below. Writing the LittleFS image replaces the device filesystem, so back up any settings or channels you need. Select **Erase all** only if you intend to erase the entire flash before programming.
+
+   <figure style={{textAlign: 'center', margin: '1rem 0'}}>
+     <a href="https://files.seeedstudio.com/wiki/MeshPagerX2/20261207-153606.jpg" target="_blank" rel="noopener noreferrer">
+       <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/20261207-153606.jpg" alt="ESP Tool connected to an ESP32-S3 with the factory, OTA, and LittleFS images at 0x0000, 0x650000, and 0xC90000. Erase all is unchecked." width={2542} height={1690} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
+     </a>
+     <figcaption>The browser shortens the factory and LittleFS filenames in this view. Use the full names in the table above when selecting those files.</figcaption>
+   </figure>
+
+6. Click **Program** and keep USB connected until all three writes finish successfully. Click **Disconnect**. Once Meshtastic starts, check the firmware version in the device information or startup log. For this example, it should read `2.8.3.65961e2`.
+
+**If the screen stays black after programming**, check the serial log. `waiting for download` means the ESP32-S3 is still in its ROM download mode. To start the installed firmware, disconnect the serial monitor, unplug USB, and leave **Return** released. Press **Power** while plugging USB back in, then release it. If the charging screen appears, hold **Power** again for about five seconds. If the device still does not start, save the programming log and the first lines of the startup log before attempting another write.
 
 ### Connect via Website
 

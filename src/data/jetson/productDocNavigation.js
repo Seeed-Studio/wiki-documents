@@ -97,3 +97,28 @@ export const miniJ40V2DocNav = {
     hint: text('Use cases & demos', '\u6848\u4f8b\u4e0e\u6f14\u793a', '\u4e8b\u4f8b\u3068\u30c7\u30e2', 'Casos y demos', 'Casos e demos'),
   },
 };
+
+const RECOMPUTER_J601_GETTING_STARTED = '/jetson/recomputer_j601/getting_started/';
+const RECOMPUTER_J601_APPLICATION = '/jetson/recomputer_j601/application/';
+
+export const recomputerJ601DocNav = {
+  ariaLabel: 'reComputer J601 complete-system documentation',
+  items: [
+    {
+      to: RECOMPUTER_J601_GETTING_STARTED,
+      label: 'Quick Start',
+      hint: 'Overview & flash',
+    },
+    {
+      to: '/jetson/recomputer_j601/hardware_and_interface_usage/',
+      label: 'Hardware & I/O',
+      hint: 'Interfaces & expansion',
+    },
+  ],
+  application: {
+    to: `${RECOMPUTER_J601_GETTING_STARTED}#applications`,
+    label: 'Application',
+    hint: 'Robotics & Physical AI',
+    activePaths: [RECOMPUTER_J601_APPLICATION],
+  },
+};
