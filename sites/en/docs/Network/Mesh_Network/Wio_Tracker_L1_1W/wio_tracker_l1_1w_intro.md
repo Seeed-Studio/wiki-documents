@@ -25,7 +25,7 @@ import TabItem from '@theme/TabItem';
 
 Wio Tracker L1 1W is a [Meshtastic](https://meshtastic.org/) node built around the Nordic nRF52840, a Wio-SX1262-1W LoRa module, and an L76KB GNSS receiver. It combines off-grid messaging and location sharing with up to 1 W transmit capability, local controls, and a Grove interface for compatible peripherals.
 
-For firmware installation, Bluetooth pairing, and LoRa configuration, see [Get Started with Wio Tracker L1 1W](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md).
+For firmware installation, Bluetooth pairing, and LoRa configuration, see [Get Started with Wio Tracker L1 1W](/get_started_with_wio_tracker_l1_1w/).
 
 ## L1 1W Models
 
@@ -184,7 +184,7 @@ The charging current is a circuit setting, not the battery capacity or a constan
 
 The `CHARGE` switch is independent of the main power switch. When charging is disabled, neither the USB input nor the solar input charges the battery. For solar use, select a panel whose voltage and polarity meet the 1W hardware's input requirements.
 
-See [Activate Battery Charging on the Dev Kit](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md#activate-battery-charging-on-wio-tracker-l1-1w-dev-kit) for the switch illustration.
+See [Activate Battery Charging on the Dev Kit](/get_started_with_wio_tracker_l1_1w/#activate-battery-charging-on-wio-tracker-l1-1w-dev-kit) for the switch illustration.
 
 ### Hardware Overview
 
@@ -300,7 +300,7 @@ The illustrated result is a test reference; communication distance varies with t
 
 The device provides an I2C OLED interface. Use a display with the correct FPC pinout and a controller supported by the installed firmware; connector shape alone does not establish compatibility. Power off before connecting or disconnecting the display.
 
-The Grove connector supplies approximately 5 V through a switched boost circuit. Check the peripheral's voltage, current, and signal requirements, and keep its load within the available supply rating. Enable the corresponding peripheral or telemetry support in the firmware. See [Sensor Connection](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md#sensor-connection) for setup guidance.
+The Grove connector supplies approximately 5 V through a switched boost circuit. Check the peripheral's voltage, current, and signal requirements, and keep its load within the available supply rating. Enable the corresponding peripheral or telemetry support in the firmware. See [Sensor Connection](/get_started_with_wio_tracker_l1_1w/#sensor-connection) for setup guidance.
 
 ## Pin List
 
@@ -350,7 +350,7 @@ These assignments apply to the Wio Tracker L1 Pro (1W) v1.2 PCB. Names such as `
 
 Use firmware explicitly supplied for the Wio Tracker L1 1W hardware. The 1W design uses a dedicated radio module and software-controlled LoRa power rail, so firmware selection must match the board rather than just the L1 product-family name.
 
-The [Get Started guide](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md) covers firmware installation and Bluetooth setup. Its [Bootloader recovery instructions](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md#device-bricked--bootloader-installation) follow the official L1 workflow, with Windows, macOS, and Linux tabs for tool installation, serial port detection, and flashing. Read the package compatibility note before flashing a 1W device.
+The [Get Started guide](/get_started_with_wio_tracker_l1_1w/) covers firmware installation and Bluetooth setup. Its [Bootloader recovery instructions](/get_started_with_wio_tracker_l1_1w/#device-bricked--bootloader-installation) follow the official L1 workflow, with Windows, macOS, and Linux tabs for tool installation, serial port detection, and flashing. Read the package compatibility note before flashing a 1W device.
 
 ## Document
 
@@ -367,7 +367,7 @@ Download the spreadsheet and edit the blue cells to calculate estimated battery 
 
 </details>
 
-- [Get Started with Wio Tracker L1 1W](./Meshtastic_Network/get_started_with_wio_tracker_l1_1w.md)
+- [Get Started with Wio Tracker L1 1W](/get_started_with_wio_tracker_l1_1w/)
 - [Meshtastic LoRa configuration](https://meshtastic.org/docs/configuration/radio/lora/)
 - [LoRa region by country](https://meshtastic.org/docs/configuration/region-by-country/)
 - [Seeed Studio technical forum](https://forum.seeedstudio.com/)
