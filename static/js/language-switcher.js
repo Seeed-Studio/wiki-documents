@@ -1,6 +1,6 @@
 // 语言切换器 - 生产环境优化版本
-// 生成时间: 2026-12-03 11:04:11 (北京时间)
-// 多语言页面: 2743 个
+// 生成时间: 2026-12-08 10:45:25 (北京时间)
+// 多语言页面: 2754 个
 
 (function() {
   'use strict';
@@ -2130,6 +2130,27 @@
     "ja",
     "pt"
   ],
+  "/jetson/recomputer_j601/application": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/recomputer_j601/getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/recomputer_j601/hardware_and_interface_usage": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/recomputer_jetson_mini_getting_started": [
     "cn",
     "en",
@@ -2138,6 +2159,27 @@
     "pt"
   ],
   "/recomputer_jetson_mini_hardware_interfaces_usage": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/recomputer_j401_mini_v2_applications": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/recomputer_j401_mini_v2_getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/recomputer_j401_mini_v2_hardware_and_interface_usage": [
     "cn",
     "en",
     "es",
@@ -5798,6 +5840,13 @@
     "ja",
     "pt"
   ],
+  "/meshcore_l2_pro_games": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/meshcore_ai_image_transmission_l2": [
     "cn",
     "en",
@@ -5820,6 +5869,13 @@
     "pt"
   ],
   "/l2_sd_card": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshtastic_l2_pro_games": [
     "cn",
     "en",
     "es",
@@ -10305,6 +10361,13 @@
     "ja",
     "pt"
   ],
+  "/epaper_work_with_muse": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/EN04_opendisplay": [
     "cn",
     "en",
@@ -13063,6 +13126,13 @@
     "pt"
   ],
   "/SenseCAP_Indicator_Application_ChatGPT": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/sensecap_indicator_for_muse": [
     "cn",
     "en",
     "es",
@@ -16395,6 +16465,13 @@
     "pt"
   ],
   "/training_model_for_watcher": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/sensecap_watcher_for_muse": [
     "cn",
     "en",
     "es",
