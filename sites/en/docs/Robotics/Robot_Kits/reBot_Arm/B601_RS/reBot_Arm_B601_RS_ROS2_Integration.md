@@ -1,11 +1,11 @@
 ---
-description: This tutorial shows how to set up the ROS2 control workspace for the reBot Arm B601-RS, including SocketCAN connection, arm control, RViz visualization, and MoveIt 2 integration.
+description: Set up the reBot Arm B601-RS, a 6-DoF robot arm with official ROS 2 support. Configure SocketCAN, visualize the arm in RViz, and plan motion with MoveIt 2.
 image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp
-title: B601-RS with ROS2
+title: reBot Arm B601-RS ROS 2 Integration
 keywords:
   - reBot Arm
   - B601-RS
-  - ROS2
+  - ROS 2
   - Humble
   - Jazzy
   - SocketCAN
@@ -24,6 +24,7 @@ updatedAt: '2026-11-19'
 url: https://wiki.seeedstudio.com/rebot_arm_b601_rs_ros2_integration/
 ---
 import '/src/css/rebot-wiki-style.css';
+import '/src/css/soarm101-pinocchio-style.css';
 import TabItem from '@theme/TabItem';
 import Ros2GuideTabs from '@site/src/components/robotics/Ros2GuideTabs';
 
@@ -32,18 +33,11 @@ import Ros2GuideTabs from '@site/src/components/robotics/Ros2GuideTabs';
 
 <p className="eyebrow">reBot Arm / Control &amp; motion planning</p>
 
-# reBot Arm B601-RS <br />ROS 2 Integration
+# reBot Arm B601-RS ROS 2 Integration
 
 <figure className="image-frame">
   <img width={5507} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" />
 </figure>
-
-<dl className="rebot-specs section-card text--center">
-  <div><dt>Arm degrees of freedom</dt><dd>6 DoF</dd></div>
-  <div><dt>Rated payload</dt><dd>2.5 kg</dd></div>
-  <div><dt>Repeatability</dt><dd>±0.1 mm</dd></div>
-  <div><dt>Reach</dt><dd>754 mm</dd></div>
-</dl>
 
 <div className="text--center margin-vert--md">
 
@@ -57,12 +51,11 @@ import Ros2GuideTabs from '@site/src/components/robotics/Ros2GuideTabs';
     </svg>
   </a>
 </div>
-<a href="https://github.com/Seeed-Projects/reBotArmController_ROS2" target="_blank" rel="noopener noreferrer">ROS 2 workspace ↗</a>
 </div>
 
 <p className="text--center">
-    <a href="./LICENSE">
-        <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
+    <a href="https://github.com/Seeed-Projects/reBotArmController_ROS2/blob/main/src/rebotarmcontroller/package.xml">
+        <img src="https://img.shields.io/badge/rebotarmcontroller-Apache%202.0-blue.svg" alt="rebotarmcontroller package license: Apache-2.0" />
     </a>
     <img src="https://img.shields.io/badge/ROS2-Humble | Jazzy-blue.svg" alt="ROS2 Humble | Jazzy" />
     <img src="https://img.shields.io/badge/Python-3.10%2B-blue.svg" alt="Python Version" />
@@ -82,10 +75,63 @@ This guide walks you through connecting the arm via SocketCAN, visualizing it in
 This tutorial uses `Ubuntu 24.04 + ROS2 Jazzy` as the main reference environment. ROS2 Humble / Ubuntu 22.04 can follow the same workflow.
 :::
 
-<nav className="doc-nav" aria-label="ROS 2 guide sections">
-  <a href="#installation-steps"><span>01</span>Prepare the workspace →</a>
-  <a href="#quick-start"><span>02</span>Connect &amp; control →</a>
-  <a href="#moveit-2"><span>03</span>Plan with MoveIt 2 →</a>
+<nav className="rebot-step-flow soarm-learning-path" aria-label="From hardware setup to motion planning">
+<div className="soarm-pino-step-header">From hardware setup to motion planning</div>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">1</span>
+  <div className="rebot-step-content">
+    <h4><a href="#specifications">Check the arm specifications</a></h4>
+    <p className="rebot-step-label">Preparation</p>
+    <p>Check the payload, reach, and parts list for the B601-RS.</p>
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">2</span>
+  <div className="rebot-step-content">
+    <h4><a href="#wiring">Connect the arm</a></h4>
+    <p className="rebot-step-label">Hardware</p>
+    <p>Follow the wiring diagram for power and CAN communication.</p>
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">3</span>
+  <div className="rebot-step-content">
+    <h4><a href="#installation-steps">Build the ROS 2 workspace</a></h4>
+    <p className="rebot-step-label">Environment</p>
+    <p>Install the dependencies, clone the ROS 2 packages, and build the workspace.</p>
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">4</span>
+  <div className="rebot-step-content">
+    <h4><a href="#quick-start">Start the ROS 2 nodes</a></h4>
+    <p className="rebot-step-label">Bringup</p>
+    <p>Choose the full system, RViz visualization, or the control node alone.</p>
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">5</span>
+  <div className="rebot-step-content">
+    <h4><a href="#basic-control-examples">Control the arm and gripper</a></h4>
+    <p className="rebot-step-label">Control</p>
+    <p>Read the arm state, send a joint target, and open or close the gripper.</p>
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">6</span>
+  <div className="rebot-step-content">
+    <h4><a href="#moveit-2">Plan motion with MoveIt 2</a></h4>
+    <p className="rebot-step-label">Motion planning</p>
+    <p>Plan a trajectory in RViz and try it in simulation before running it on the arm.</p>
+  </div>
+</section>
+
 </nav>
 
 <figure className="image-frame">
@@ -95,33 +141,15 @@ This tutorial uses `Ubuntu 24.04 + ROS2 Jazzy` as the main reference environment
 
 ## Project Features
 
-<div className="feature-grid margin-bottom--lg">
+- **ROS 2 interfaces for the arm and gripper**
 
-<section className="info-card">
-  <span className="step-mini" aria-hidden="true">01</span>
-  <h3>ROS 2 interfaces for the arm and gripper</h3>
+  Seeed Studio’s ROS 2 workspace wraps the reBot Arm Python SDK and exposes joint states, arm status, trajectory execution, and gripper control through ROS 2 topics, services, and actions. See [Common APIs](#common-apis) for the available interfaces.
+- **Kinematics and gravity compensation**
 
-Seeed Studio’s ROS 2 workspace wraps the reBot Arm Python SDK and exposes joint states, arm status, trajectory execution, and gripper control through ROS 2 topics, services, and actions. See [Common APIs](#common-apis) for the available interfaces.
+  Once the workspace is built, the ROS 2 integration provides forward and inverse kinematics, trajectory planning, and gravity compensation through the reBot Arm SDK.
+- **MoveIt 2 Integration**
 
-</section>
-
-<section className="info-card">
-  <span className="step-mini" aria-hidden="true">02</span>
-  <h3>Kinematics and gravity compensation</h3>
-
-Once the workspace is built, the ROS 2 integration provides forward and inverse kinematics, trajectory planning, and gravity compensation through the reBot Arm SDK.
-
-</section>
-
-<section className="info-card">
-  <span className="step-mini" aria-hidden="true">03</span>
-  <h3>MoveIt 2 Integration</h3>
-
-Start with the [MoveIt 2 simulation](#use-moveit-in-simulation) to try motion planning in RViz. When the physical arm is connected, use the [hardware setup](#use-moveit-with-rebotarm-hardware) to execute trajectories through the ROS 2 hardware control node.
-
-</section>
-
-</div>
+  Start with the [MoveIt 2 simulation](#use-moveit-in-simulation) to try motion planning in RViz. When the physical arm is connected, use the [hardware setup](#use-moveit-with-rebotarm-hardware) to execute trajectories through the ROS 2 hardware control node.
 
 ## Specifications
 
@@ -132,7 +160,11 @@ The reBot Arm B601-RS has six arm degrees of freedom (6 DoF) and a separately co
 | Parameter | Specification |
 |---|---|
 | Robot Arm Model | reBot Arm B601-RS |
-| Degrees of Freedom | 6-DOF + Gripper |
+| Degrees of Freedom | 6 DoF + independent gripper |
+| ROS 2 Support | Official ROS 2 packages for hardware control, URDF/Xacro, RViz, and MoveIt 2 |
+| Rated payload | 2.5 kg |
+| Repeatability | ±0.1 mm |
+| Maximum reach | 754 mm |
 | Communication | CAN |
 | Default CAN Channel | `can0` |
 | Default Arm Control Mode | `mit` |
@@ -141,14 +173,16 @@ The reBot Arm B601-RS has six arm degrees of freedom (6 DoF) and a separately co
 
 ## Bill of Materials (BOM)
 
-| Component | Quantity | Included |
+| Equipment | Quantity | Sourcing |
 |---|---|---|
-| reBot Arm B601-RS Robotic Arm | 1 | ✅ |
-| Gripper | 1 | ✅ |
-| CAN Adapter | 1 | ✅ |
-| Power Adapter | 1 | ✅ |
-| Communication Cable | 1 | ✅ |
-| Ubuntu Host PC | 1 | Self-prepared |
+| reBot Arm B601-RS with gripper | 1 | Included in the B601-RS assembled kit. |
+| CAN adapter | 1 | Check the selected kit’s part list for the adapter. |
+| Communication cable | 1 | Check the cable requirements for your CAN adapter. |
+| 48 V, 12.5 A power supply | 1 | Sold separately with the assembled kit. Check the selected bundle for inclusion. |
+| G-clamp | 1 | Sold separately with the assembled kit. Check the selected bundle for inclusion. |
+| Ubuntu host PC | 1 | User-supplied. |
+
+This table lists the equipment used in the tutorial. Items included with the arm vary by kit. Check the [product page](https://www.seeedstudio.com/reBot-Arm-B601-RS-Assembled-Kit-with-Gripper-p-6865.html) for the package contents and required accessories.
 
 ## Wiring
 
@@ -1057,6 +1091,16 @@ In mock simulation, `pick_place` adds a virtual object to the planning scene. Sc
 
 ## FAQ
 
+### What do I need to use ROS 2 with the reBot Arm B601-RS?
+
+Use a compatible Ubuntu host, Seeed Studio’s ROS 2 workspace, and a SocketCAN connection for the physical arm. This guide uses ROS 2 Jazzy on Ubuntu 24.04 as the main setup and ROS 2 Humble on Ubuntu 22.04 as a reference.
+
+### Can I try MoveIt 2 before connecting the reBot Arm B601-RS?
+
+Yes. The official workspace includes a B601-RS robot model and a MoveIt 2 simulation configuration for planning in RViz. Use the separate [hardware setup](#use-moveit-with-rebotarm-hardware) when you are ready to execute trajectories on the physical arm.
+
+[See MoveIt 2 simulation setup](#use-moveit-in-simulation)
+
 ### 1. `socketcan write failed: Network is down` appears at startup
 
 This means the CAN interface has not been brought up yet. First check the interface:
@@ -1175,7 +1219,7 @@ After sourcing Jazzy, you should see a path similar to `/opt/ros/jazzy/lib/pytho
 ## Contact
 
 - Technical Support: [Submit an Issue](https://github.com/Seeed-Projects/reBotArmController_ROS2/issues)
-- Project Repository: [Github](https://github.com/Seeed-Projects/reBotArmController_ROS2)
+- Project Repository: [Official reBot Arm ROS 2 workspace](https://github.com/Seeed-Projects/reBotArmController_ROS2)
 - Forum: [Seeed Studio Forum](https://forum.seeedstudio.com/)
 
 ## References
