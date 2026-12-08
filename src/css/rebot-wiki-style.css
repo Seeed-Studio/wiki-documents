@@ -214,24 +214,6 @@
   scroll-margin-top: calc(var(--ifm-navbar-height) + 0.75rem);
 }
 
-.rebot-specs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.rebot-specs dd {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-@media (max-width: 600px) {
-  .rebot-specs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 /* 卡片网格 */
 .step-card-grid,
 .path-grid,

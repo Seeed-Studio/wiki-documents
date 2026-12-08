@@ -1,11 +1,11 @@
 ---
-description: 本教程介绍如何基于 reBot Arm B601-RS 搭建 ROS2 控制工作空间，完成 SocketCAN 连接、机械臂控制、RViz 可视化和 MoveIt 2 集成。
+description: 配置官方支持 ROS 2 的六自由度机械臂 reBot Arm B601-RS，通过 SocketCAN 连接实机，在 RViz 中查看机械臂模型，并使用 MoveIt 2 规划运动。
 image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp
-title: B601-RS ROS2 集成
+title: reBot Arm B601-RS ROS 2 集成
 keywords:
   - reBot Arm
   - B601-RS
-  - ROS2
+  - ROS 2
   - Humble
   - Jazzy
   - SocketCAN
@@ -25,6 +25,7 @@ url: https://wiki.seeedstudio.com/cn/rebot_arm_b601_rs_ros2_integration/
 ---
 import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 import '/src/css/rebot-wiki-style.css';
+import '/src/css/soarm101-pinocchio-style.css';
 import TabItem from '@theme/TabItem';
 import Ros2GuideTabs from '@site/src/components/robotics/Ros2GuideTabs';
 
@@ -33,28 +34,20 @@ import Ros2GuideTabs from '@site/src/components/robotics/Ros2GuideTabs';
 
 <p className="eyebrow">reBot Arm / 机械臂控制与运动规划</p>
 
-# reBot Arm B601-RS <br />ROS 2 集成
+# reBot Arm B601-RS ROS 2 集成
 
 <figure className="image-frame">
   <img width={5507} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" />
 </figure>
 
-<dl className="rebot-specs section-card text--center">
-  <div><dt>机械臂自由度</dt><dd>6 DoF</dd></div>
-  <div><dt>额定负载</dt><dd>2.5 kg</dd></div>
-  <div><dt>重复定位精度</dt><dd>±0.1 mm</dd></div>
-  <div><dt>工作半径</dt><dd>754 mm</dd></div>
-</dl>
-
 <div className="text--center margin-vert--md">
 
 <ArmPurchaseButtons product="B601-RS" tmallUrl="https://detail.tmall.com/item.htm?id=1057521963559" />
-<a href="https://github.com/Seeed-Projects/reBotArmController_ROS2" target="_blank" rel="noopener noreferrer">ROS 2 工作空间 ↗</a>
 </div>
 
 <p className="text--center">
-    <a href="./LICENSE">
-        <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
+    <a href="https://github.com/Seeed-Projects/reBotArmController_ROS2/blob/main/src/rebotarmcontroller/package.xml">
+        <img src="https://img.shields.io/badge/rebotarmcontroller-Apache%202.0-blue.svg" alt="rebotarmcontroller 软件包许可证：Apache-2.0" />
     </a>
     <img src="https://img.shields.io/badge/ROS2-Humble | Jazzy-blue.svg" alt="ROS2 Humble | Jazzy" />
     <img src="https://img.shields.io/badge/Python-3.10%2B-blue.svg" alt="Python Version" />
@@ -66,22 +59,75 @@ import Ros2GuideTabs from '@site/src/components/robotics/Ros2GuideTabs';
   <strong>ROS 2 控制 · SocketCAN · RViz 可视化 · MoveIt 2 支持 · 重力补偿</strong>
 </p>
 
-reBot Arm B601-RS 是一款开源六自由度机械臂，额定负载为 2.5 kg，重复定位精度为 ±0.1 mm，工作半径为 754 mm。Seeed Studio 的官方 ROS 2 软件包提供机械臂控制接口、基于 Pinocchio 的运动学计算、重力补偿和 MoveIt 2 集成，方便你先在仿真中验证抓取或轨迹规划，再把同一套流程用于实机。
+reBot Arm B601-RS 是一款开源六自由度机械臂，额定负载为 2.5 kg，重复定位精度为 ±0.1 mm，最大臂展为 754 mm。Seeed Studio 的官方 ROS 2 软件包提供可直接使用的控制接口、基于 Pinocchio 的运动学计算、重力补偿和 MoveIt 2 集成，方便开发者缩短配置时间，先在仿真中验证抓取和轨迹规划，再将它们用于实机。
 
-本教程将带你通过 SocketCAN 连接机械臂，在 RViz 中查看模型，并使用 MoveIt 2 在仿真和实机上规划运动。
-
-<div className="video-container">
-  <iframe width="900" height="600" src="https://player.bilibili.com/player.html?bvid=BV1jkyBzPE67&autoplay=0&muted=1" title="reBot Arm B601-RS ROS 2 教程：基础控制、重力补偿与 MoveIt 2 规划" frameBorder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
-</div>
+本教程介绍如何通过 SocketCAN 连接机械臂，在 RViz 中查看模型，并使用 MoveIt 2 在仿真和实机上规划运动。
 
 :::note
 本文默认以 `Ubuntu 24.04 + ROS2 Jazzy` 为主要环境。ROS2 Humble / Ubuntu 22.04 可参考相同流程使用。
 :::
 
-<nav className="doc-nav" aria-label="ROS 2 教程章节">
-  <a href="#安装步骤"><span>01</span>准备工作空间 →</a>
-  <a href="#快速启动"><span>02</span>连接与控制 →</a>
-  <a href="#moveit-2"><span>03</span>使用 MoveIt 2 规划运动 →</a>
+<div className="video-container">
+  <iframe width="900" height="600" src="https://player.bilibili.com/player.html?bvid=BV1jkyBzPE67&autoplay=0&muted=1" title="reBot Arm B601-RS ROS 2 教程：基础控制、重力补偿与 MoveIt 2 规划" frameBorder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
+
+<nav className="rebot-step-flow soarm-learning-path" aria-label="从硬件准备到运动规划">
+<div className="soarm-pino-step-header">从硬件准备到运动规划</div>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">1</span>
+  <div className="rebot-step-content">
+    <h4><a href="#规格参数">核对机械臂规格与配件</a></h4>
+    <p className="rebot-step-label">准备</p>
+    <p>查看 B601-RS 的负载、工作半径和配件清单。</p>
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">2</span>
+  <div className="rebot-step-content">
+    <h4><a href="#接线说明">连接机械臂</a></h4>
+    <p className="rebot-step-label">硬件</p>
+    <p>对照接线图连接电源和 CAN 通信线。</p>
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">3</span>
+  <div className="rebot-step-content">
+    <h4><a href="#安装步骤">编译 ROS 2 工作空间</a></h4>
+    <p className="rebot-step-label">环境</p>
+    <p>安装依赖，克隆 ROS 2 软件包并编译工作空间。</p>
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">4</span>
+  <div className="rebot-step-content">
+    <h4><a href="#快速启动">启动 ROS 2 节点</a></h4>
+    <p className="rebot-step-label">启动</p>
+    <p>按需启动完整系统、RViz 可视化或单独的控制节点。</p>
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">5</span>
+  <div className="rebot-step-content">
+    <h4><a href="#基础控制示例">控制机械臂与夹爪</a></h4>
+    <p className="rebot-step-label">控制</p>
+    <p>读取机械臂状态，发送关节目标，控制夹爪开合。</p>
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">6</span>
+  <div className="rebot-step-content">
+    <h4><a href="#moveit-2">使用 MoveIt 2 规划运动</a></h4>
+    <p className="rebot-step-label">运动规划</p>
+    <p>在 RViz 中规划轨迹，先在仿真中验证，再由实机执行。</p>
+  </div>
+</section>
+
 </nav>
 
 <figure className="image-frame">
@@ -91,33 +137,15 @@ reBot Arm B601-RS 是一款开源六自由度机械臂，额定负载为 2.5 kg�
 
 ## 项目特点
 
-<div className="feature-grid margin-bottom--lg">
+- **机械臂与夹爪的 ROS 2 接口**
 
-<section className="info-card">
-  <span className="step-mini" aria-hidden="true">01</span>
-  <h3>机械臂与夹爪的 ROS 2 接口</h3>
+  Seeed Studio 的 ROS 2 工作空间封装了 reBot Arm Python SDK。你可以通过话题、服务和动作读取关节状态与机械臂状态，执行轨迹或控制夹爪。接口列表见[常用 API](#常用-api)。
+- **运动学与重力补偿**
 
-Seeed Studio 的 ROS 2 工作空间封装了 reBot Arm Python SDK。你可以通过话题、服务和动作读取关节状态与机械臂状态，执行轨迹或控制夹爪。接口列表见[常用 API](#常用-api)。
+  编译工作空间后，即可通过 ROS 2 调用 reBot Arm SDK 的正向与逆向运动学、轨迹规划和重力补偿功能。
+- **MoveIt 2 集成**
 
-</section>
-
-<section className="info-card">
-  <span className="step-mini" aria-hidden="true">02</span>
-  <h3>运动学与重力补偿</h3>
-
-编译工作空间后，即可通过 ROS 2 调用 reBot Arm SDK 的正向与逆向运动学、轨迹规划和重力补偿功能。
-
-</section>
-
-<section className="info-card">
-  <span className="step-mini" aria-hidden="true">03</span>
-  <h3>MoveIt 2 集成</h3>
-
-先启动 [MoveIt 2 仿真](#在仿真环境使用-moveit)，在 RViz 中尝试运动规划。连接实机后，按照[实机配置](#使用-moveit-控制-rebotarm)启动 ROS 2 硬件控制节点，即可让机械臂执行规划好的轨迹。
-
-</section>
-
-</div>
+  先启动 [MoveIt 2 仿真](#在仿真环境使用-moveit)，在 RViz 中尝试运动规划。连接实机后，按照[实机配置](#使用-moveit-控制-rebotarm)启动 ROS 2 硬件控制节点，即可让机械臂执行规划好的轨迹。
 
 ## 规格参数
 
@@ -128,7 +156,11 @@ reBot Arm B601-RS 的机械臂有六个自由度，夹爪可独立控制。[官�
 | 参数 | 规格 |
 |---|---|
 | 机械臂型号 | reBot Arm B601-RS |
-| 自由度 | 6-DOF + 夹爪 |
+| 自由度 | 6 自由度 + 独立控制的夹爪 |
+| ROS 2 支持 | 官方 ROS 2 软件包提供硬件控制、URDF/Xacro 模型、RViz 可视化和 MoveIt 2 配置。 |
+| 额定负载 | 2.5 kg |
+| 重复定位精度 | ±0.1 mm |
+| 最大臂展 | 754 mm |
 | 通信方式 | CAN |
 | 默认 CAN 通道 | `can0` |
 | 默认 arm 控制模式 | `mit` |
@@ -137,14 +169,16 @@ reBot Arm B601-RS 的机械臂有六个自由度，夹爪可独立控制。[官�
 
 ## 材料清单（BOM）
 
-| 部件 | 数量 | 是否包含 |
+| 教程器材 | 数量 | 获取方式 |
 |---|---|---|
-| reBot Arm B601-RS 机械臂 | 1 | ✅ |
-| 夹爪 | 1 | ✅ |
-| CAN 适配器 | 1 | ✅ |
-| 电源适配器 | 1 | ✅ |
-| 通信线缆 | 1 | ✅ |
-| Ubuntu 主机 | 1 | 自备 |
+| reBot Arm B601-RS 机械臂（含夹爪） | 1 | B601-RS 组装套件包含此项。 |
+| CAN 适配器 | 1 | 查看所选套件的装箱清单，确认是否包含适配器。 |
+| 通信线缆 | 1 | 根据所用 CAN 适配器的接口要求选配。 |
+| 48 V、12.5 A 电源适配器 | 1 | 购买组装套件单品时需另购；购买组合套装时请核对装箱清单。 |
+| G 形夹具 | 1 | 购买组装套件单品时需另购；购买组合套装时请核对装箱清单。 |
+| Ubuntu 主机 | 1 | 自备。 |
+
+上表列出本教程用到的器材。随机械臂附带的物品因套件而异，请在[商品页](https://www.seeedstudio.com/reBot-Arm-B601-RS-Assembled-Kit-with-Gripper-p-6865.html)核对装箱清单和所需配件。
 
 ## 接线说明
 
@@ -1055,6 +1089,16 @@ src/rebotarm_moveit_demos/config/pick_place_rs.yaml
 
 ## FAQ
 
+### 用 ROS 2 控制 reBot Arm B601-RS 需要准备什么？
+
+你需要一台兼容的 Ubuntu 主机和 Seeed Studio 的 ROS 2 工作空间。连接实机还需要 SocketCAN。本教程以 Ubuntu 24.04 搭配 ROS 2 Jazzy 为主要环境，同时提供 Ubuntu 22.04 搭配 ROS 2 Humble 的参考说明。
+
+### 连接 reBot Arm B601-RS 实机之前，可以先试用 MoveIt 2 吗？
+
+可以。官方工作空间包含 B601-RS 机器人模型和 MoveIt 2 仿真配置，可在 RViz 中规划运动。准备好在机械臂上执行轨迹时，再按[实机配置](#使用-moveit-控制-rebotarm)连接硬件。
+
+[查看 MoveIt 2 仿真配置](#在仿真环境使用-moveit)
+
 ### 1. 启动时报 `socketcan write failed: Network is down`
 
 表示 CAN 接口还没有启动。先查看接口：
@@ -1173,7 +1217,7 @@ python3 -c "import sys; print('\n'.join(sys.path))"
 ## 联系方式
 
 - 技术支持：[提交 Issue](https://github.com/Seeed-Projects/reBotArmController_ROS2/issues)
-- 项目地址：[Github](https://github.com/Seeed-Projects/reBotArmController_ROS2)
+- 项目地址：[reBot Arm 官方 ROS 2 工作空间](https://github.com/Seeed-Projects/reBotArmController_ROS2)
 - 论坛：[Seeed Studio Forum](https://forum.seeedstudio.com/)
 
 ## 参考文档
