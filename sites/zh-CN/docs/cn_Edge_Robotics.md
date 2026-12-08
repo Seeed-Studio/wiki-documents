@@ -341,6 +341,28 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
     </RotatingProductShowcase>
   </section>
 
+  <section id="rebot-rs-navigation" className="section-block">
+    <div className="section-title-row">
+      <h2>reBot 文档导航图</h2>
+      <a href="https://welt-liu.github.io/rebot-rs-navigation/" target="_blank" rel="noopener noreferrer">
+        在新标签页打开导航图 ↗
+      </a>
+    </div>
+    <iframe
+      src="https://welt-liu.github.io/rebot-rs-navigation/?theme=auto"
+      title="reBot 交互式文档导航图"
+      loading="lazy"
+      allowFullScreen
+      style={{
+        display: 'block',
+        width: '100%',
+        height: 'clamp(620px, 80vh, 820px)',
+        border: '1px solid var(--ifm-color-emphasis-300)',
+        borderRadius: '12px',
+      }}
+    />
+  </section>
+
   <section id="actuators" className="section-block compact-section">
     <div className="section-title-row">
       <div>

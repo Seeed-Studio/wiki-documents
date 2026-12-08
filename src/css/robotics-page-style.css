@@ -438,6 +438,9 @@ html[data-theme='dark'] .robotics-quicklinks {
 .section-title-row h2 { margin: 0.15rem 0 0; font-size: 1.7rem; letter-spacing: -0.02em; }
 .section-title-row p { margin: 0; max-width: 580px; color: var(--rp-text-muted); line-height: 1.68; }
 
+#rebot-rs-navigation > iframe { color-scheme: light; }
+html[data-theme='dark'] #rebot-rs-navigation > iframe { color-scheme: dark; }
+
 .product-stack {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
