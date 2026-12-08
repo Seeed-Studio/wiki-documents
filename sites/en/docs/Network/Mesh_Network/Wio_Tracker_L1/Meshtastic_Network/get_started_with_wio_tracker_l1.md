@@ -97,6 +97,8 @@ When the device is in the states below, please don't manually reboot or turn off
 Please `don't use NRF-OTA` to update the firmware, it may cause the device to be completely dead.
 :::
 
+For the **1W** model, follow [the Wio Tracker L1 1W flashing instructions](/get_started_with_wio_tracker_l1_1w/#flash-firmware) to select its dedicated firmware.
+
 Visit [Meshtastic Web Flasher](https://flasher.meshtastic.org/).
 
 For L1, L1 Lite and L1 Pro, select the target device to `Seeed Wio Tracker L1` and choose the latest firmware, then click `Flash`.
