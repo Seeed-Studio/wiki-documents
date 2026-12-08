@@ -29,14 +29,14 @@ const excludedPaths = [
   path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'SO_ARM101', 'Courses'), // 11.16 排除 SO_ARM101 课程目录
 
   // 排除指定文档
-  path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'reBot_Arm', 'T701_HT', 'reBot_Arm_T701_HT_control_mit.md'), //11.19
-  path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'reBot_Arm', 'T701_HT', 'reBot_Arm_T701_HT_pinocchio.md'), //11.19
-  path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'reBot_Arm', 'T701_HT', 'reBot_Arm_T701_HT_vr.md'), //11.19
-  path.join(docsDirectory, 'Network', 'Mesh_Network', 'MeshTracker_X1', 'MeshCore', 'Application', 'zephcore_x1.md'), //11.24
-  path.join(docsDirectory, 'Network', 'Mesh_Network', 'Solar_Node', 'MeshCore_Network', 'Application', 'zephcore_p1.md'), //11.24
-  path.join(docsDirectory, 'Network', 'Mesh_Network', 'T1000-E', 'MeshCore_Network', 'Application', 'zephcore_t1000e.md'), //11.24
-  path.join(docsDirectory, 'Network', 'Mesh_Network', 'Wio_Tracker_L1', 'MeshCore_Network', 'Application', 'zephcore_l1.md'), //11.24
-  path.join(docsDirectory, 'Sensor', 'SeeedStudio_XIAO', 'SeeedStudio_XIAO_ESP32C6', 'XIAO_ESP32C6_with_Visual_Studio.md'), //11.23
+  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'reComputer_Jetson_Series', 'reComputer_Mini_J40_V2', 'reComputer_Mini_J401_V2_Applications.md'), //12.07
+  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'reComputer_Jetson_Series', 'reComputer_Mini_J40_V2', 'reComputer_Mini_J401_V2_Hardware_and_Interface_Usage.md'), //12.07
+  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'reComputer_Jetson_Series', 'reComputer_Mini_J40_V2', 'reComputer_Mini_J401_V2_Getting_Started.md'), //12.06
+  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'reComputer_Jetson_Series', 'reComputer_J601', 'reComputer_J601_Application.md'), //12.03
+  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'reComputer_Jetson_Series', 'reComputer_J601', 'reComputer_J601_Getting_Started.md'), //12.03
+  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'reComputer_Jetson_Series', 'reComputer_J601', 'reComputer_J601_Hardware_and_Interface_Usage.md'), //12.03
+  path.join(docsDirectory, 'Network', 'LoRa_Wio_Series', 'Wio-LR2021_Dev_Kit', 'Development with Zephyr', 'Wio-LR2021_Dev_Kit_Zephyr_Peripheral_Samples.md'), //11.26
+  path.join(docsDirectory, 'Network', 'LoRa_Wio_Series', 'Wio-LR2021_Dev_Kit', 'Development with Zephyr', 'Wio-LR2021_Dev_Kit_Zephyr_Radio_Samples.md'), //11.26
 ];
 
 // 语言目录/文件名前缀映射（语言 docs 在 sites/<lang>/docs 下）

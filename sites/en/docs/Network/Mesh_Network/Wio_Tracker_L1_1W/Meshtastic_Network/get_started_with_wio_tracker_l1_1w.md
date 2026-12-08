@@ -17,7 +17,7 @@ url: https://wiki.seeedstudio.com/get_started_with_wio_tracker_l1_1w/
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-This guide covers **Wio Tracker L1 Pro (1W)** (SKU **100069265**) and **Wio Tracker L1 1W Dev Kit** (SKU **100098816**). For model differences, specifications, power requirements, and pin assignments, see [Wio Tracker L1 1W Introduction](../wio_tracker_l1_1w_intro.md).
+This guide covers **Wio Tracker L1 Pro (1W)** (SKU **100069265**) and **Wio Tracker L1 1W Dev Kit** (SKU **100098816**). For model differences, specifications, power requirements, and pin assignments, see [Wio Tracker L1 1W Introduction](/wio_tracker_l1_1w_intro/).
 
 :::tip
 The videos and some screenshots use the original L1 Pro or other Meshtastic devices as interface references. For firmware selection, charging, and hardware connections, follow the written 1W instructions rather than the original L1 videos. Menu names may vary with firmware and app versions.
@@ -39,7 +39,7 @@ The 1W hardware uses a dedicated Wio-SX1262-1W LoRa module.
   </a>
 </p>
 
-For the Pro and Dev Kit system block diagrams, see [Hardware Overview](../wio_tracker_l1_1w_intro.md#hardware-overview).
+For the Pro and Dev Kit system block diagrams, see [Hardware Overview](/wio_tracker_l1_1w_intro/#hardware-overview).
 
 | Component | Specification |
 | --- | --- |
@@ -269,7 +269,7 @@ For IOS, please turn on the `Accurate Location`. Otherwise, the positioning may 
 
 ### Sensor Connection
 
-The Grove connector provides a switched 5 V supply with a maximum boost output of 200 mA. Use a module whose supply and signal levels are compatible with this interface; the sensor chip name alone does not establish electrical compatibility. See the [hardware interfaces and pin list](../wio_tracker_l1_1w_intro.md#pin-list) for board connections.
+The Grove connector provides a switched 5 V supply with a maximum boost output of 200 mA. Use a module whose supply and signal levels are compatible with this interface; the sensor chip name alone does not establish electrical compatibility. See the [hardware interfaces and pin list](/wio_tracker_l1_1w_intro/#pin-list) for board connections.
 
 1. Power off the device and disconnect external power before connecting a peripheral.
 2. Check the module's supply voltage, signal levels, pin order, and current requirement. Keep the total Grove load within 200 mA.
@@ -314,7 +314,7 @@ With valid sensor readings and `On Screen` enabled, the OLED can display the env
 
 Use the display supplied with your device. For a replacement, match the 30-contact FPC pinout, supply voltage, and display controller to the board and installed firmware. Confirm the replacement's specifications before ordering; a matching connector alone does not establish compatibility.
 
-Power off the device and disconnect external power before connecting or disconnecting the display. Check the cable contact orientation, insert the FPC without forcing it, and secure the connector before powering on. See the [display interface and pin list](../wio_tracker_l1_1w_intro.md#pin-list) for the OLED I2C signals.
+Power off the device and disconnect external power before connecting or disconnecting the display. Check the cable contact orientation, insert the FPC without forcing it, and secure the connector before powering on. See the [display interface and pin list](/wio_tracker_l1_1w_intro/#pin-list) for the OLED I2C signals.
 
 ### Configure Ringtone
 
@@ -771,8 +771,8 @@ On firmware 2.8 and later, public channels (no key, the default key, or a single
 
 ## Resources
 
-- [Wio Tracker L1 1W model comparison and specifications](../wio_tracker_l1_1w_intro.md)
-- [Wio Tracker L1 1W pin list](../wio_tracker_l1_1w_intro.md#pin-list)
+- [Wio Tracker L1 1W model comparison and specifications](/wio_tracker_l1_1w_intro/)
+- [Wio Tracker L1 1W pin list](/wio_tracker_l1_1w_intro/#pin-list)
 - [Meshtastic Environment Telemetry configuration](https://meshtastic.org/docs/configuration/module/telemetry/)
 - [Meshtastic LoRa configuration](https://meshtastic.org/docs/configuration/radio/lora/)
 - [Seeed Studio technical support](https://www.seeedstudio.com/contacts)
