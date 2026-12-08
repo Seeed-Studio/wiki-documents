@@ -6,6 +6,7 @@
   "stateFile": "/var/lib/wiki-ai-gateway/state.json",
   "visitorTtlSeconds": 2592000,
   "open": false,
+  "openUntil": "",
   "emergencyClosed": false,
   "supportEmailNotice": false,
   "trustedProxies": [],
@@ -15,8 +16,13 @@
   "countryHeader": "",
   "geoipDatabase": "",
   "countryAllow": [],
+  "loadTiers": true,
   "agent": {
     "upstreamUrl": "http://127.0.0.1:8787",
+    "upstreamUrls": [
+      "http://127.0.0.1:8787",
+      "http://127.0.0.1:8788"
+    ],
     "feedbackEnabled": true,
     "supportEnabled": true
   },
@@ -34,6 +40,16 @@
     "ipTicketsPerHour": 10,
     "visitorTicketsPerHour": 5,
     "maxQuestionChars": 12000,
-    "maxBodyBytes": 65536
+    "maxBodyBytes": 65536,
+    "chatConcurrencyMin": 4,
+    "chatConcurrencyMax": 64,
+    "workerChatConcurrency": 8,
+    "queueMax": 200,
+    "queueMaxWaitSeconds": 90,
+    "tier1WaitSeconds": 15,
+    "tier2WaitSeconds": 45,
+    "turnsPerConversation": 5,
+    "maxVisitors": 1000000,
+    "globalAvailabilityPerMinute": 30000
   }
 }

@@ -157,6 +157,16 @@ tools/wiki-ai/gateway.config.local.json
 tools/wiki-ai/state/
 tools/wiki-ai/*.mmdb
 tools/wiki-ai/geoip/
+tools/wiki-ai/**/*.sqlite
+tools/wiki-ai/**/*.sqlite-wal
+tools/wiki-ai/**/*.sqlite-shm
+tools/wiki-ai/**/metrics.jsonl
+tools/wiki-ai/**/*.migrated-*
+tools/wiki-ai/*.sqlite
+tools/wiki-ai/*.sqlite-wal
+tools/wiki-ai/*.sqlite-shm
+tools/wiki-ai/metrics.jsonl
+tools/wiki-ai/*.migrated-*
 
 yarn.lock
 

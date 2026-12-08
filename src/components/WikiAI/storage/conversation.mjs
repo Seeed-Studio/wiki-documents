@@ -4,7 +4,7 @@ import {isSafeHttpUrl} from '../api/linkify.mjs';
 import {normalizeQuota} from '../api/quota.mjs';
 import {interruptProgress, sanitizeProgressData} from '../api/progress.mjs';
 import {sanitizeAgentSession, sanitizeTurn} from '../api/sessionState.mjs';
-import {safeSources} from '../api/snapshot.mjs';
+import {projectedPublicTitle, safeSources} from '../api/snapshot.mjs';
 
 export const STORAGE_KEY = 'seeed-wiki-ai:conversation:v1';
 export const SCHEMA_VERSION = 1;
@@ -646,6 +646,10 @@ function storedAgentSource(source) {
   }
   if (typeof source.title === 'string' && source.title.trim() && source.title.trim() !== source.url) {
     stored.title = source.title.trim().slice(0, 300);
+  }
+  const publicTitle = projectedPublicTitle(source.publicTitle, source.url);
+  if (publicTitle) {
+    stored.publicTitle = publicTitle;
   }
   return stored;
 }

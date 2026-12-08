@@ -1,4 +1,5 @@
 import {isEvidenceId, isSafeHttpUrl} from './linkify.mjs';
+import {projectedPublicTitle} from './sourceLabel.mjs';
 import {
   applyActivityMilestone,
   applyProgressEvent,
@@ -155,6 +156,10 @@ function urlSource(entry, url, keepTitle) {
   }
   const title = keepTitle && typeof entry.title === 'string' ? entry.title.trim() : '';
   next.title = title || url;
+  const publicTitle = projectedPublicTitle(entry.publicTitle, url);
+  if (publicTitle) {
+    next.publicTitle = publicTitle;
+  }
   return next;
 }
 
@@ -228,8 +233,14 @@ function contentSource(source) {
   if (typeof source.title === 'string' && source.title.trim() && source.title.trim() !== source.url) {
     next.title = source.title.trim();
   }
+  const publicTitle = projectedPublicTitle(source.publicTitle, source.url);
+  if (publicTitle) {
+    next.publicTitle = publicTitle;
+  }
   return next;
 }
+
+export {projectedPublicTitle};
 
 export function safeReplySources(sources) {
   if (!Array.isArray(sources)) {
