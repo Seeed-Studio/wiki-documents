@@ -423,6 +423,7 @@ const sidebars = {
           collapsed: true,
           collapsible: true,
           items: [
+            'Edge/NVIDIA_Jetson/FAQs/cn_Seeed_Jetson_BSP_Changelog',
             'Edge/NVIDIA_Jetson/FAQs/cn_Make_DIY_BSP_for_Jetson',
             'Edge/NVIDIA_Jetson/FAQs/cn_Make_DIY_BSP_from_Orin_Nano_DevKit_to_reComputer_Classic_And_Super',
             'Edge/NVIDIA_Jetson/FAQs/cn_How_to_Build_and_Flash_BSP_Source_for_Jetson_Thor',

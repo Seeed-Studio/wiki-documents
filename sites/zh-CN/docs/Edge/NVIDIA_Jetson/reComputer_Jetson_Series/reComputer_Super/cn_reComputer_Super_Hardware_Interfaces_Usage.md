@@ -1,5 +1,5 @@
 ---
-description: 'reComputer Super 接口：CSI、USB、M.2 Key M 和 Key E、Mini PCIe、RTC、以太网、LED、风扇和 CAN。引脚定义、接线和经过测试的命令。'
+description: 'reComputer Super 接口：CSI、USB、M.2 Key M 和 Key E、Mini PCIe、RTC、以太网、LED、风扇和 CAN。包含引脚定义、接线和经过测试的命令。'
 title: reComputer Super 硬件和接口使用指南
 keywords:
   - reComputer Super
@@ -19,7 +19,7 @@ url: https://wiki.seeedstudio.com/cn/recomputer_jetson_super_hardware_interfaces
   <img alt="reComputer Super, bare carrier board beside the assembled unit showing the front ports" width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/super.png"/>  
 </div>
 
-reComputer Super 提供四个 MIPI CSI 摄像头接口、USB 3.2 和 USB 2.0 Type-C、M.2 Key M 和 Key E、Mini PCIe、RTC、CAN、以太网以及一个 40 针扩展排针。以下各节分别介绍各接口的接线方法，以及确认其正常工作的命令或检查方法。
+reComputer Super 引出了四个 MIPI CSI 摄像头接口、USB 3.2 和 USB 2.0 Type-C、M.2 Key M 和 Key E、Mini PCIe、RTC、CAN、以太网以及一个 40 针扩展排针。以下各节分别介绍一个接口的接线方法，并提供用于确认其正常工作的命令或检查方法。
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
 <a class="get_one_now_item" href="https://www.seeedstudio.com/reComputer-Super-Bundle.html" target="_blank">
@@ -28,7 +28,7 @@ reComputer Super 提供四个 MIPI CSI 摄像头接口、USB 3.2 和 USB 2.0 Typ
 
 ## CSI 摄像头
 
-reComputer Super 支持 4 个标准 MIPI CSI 摄像头，用于图像和视频采集。请按照以下步骤连接并测试摄像头。
+reComputer Super 标准支持 4 个 MIPI CSI 摄像头，用于图像和视频采集。请按照以下步骤连接并测试摄像头。
 
 ### 硬件连接
 
@@ -58,7 +58,7 @@ reComputer Super 支持 4 个标准 MIPI CSI 摄像头，用于图像和视频�
 ls /dev/video*
 ```
 
-**步骤 2.** （可选）如果尚未安装视频工具，请进行安装：
+**步骤 2.** （可选）如果尚未安装视频工具，请先安装：
 
 ```bash
 sudo apt install v4l-utils
@@ -80,9 +80,9 @@ nvgstcapture-1.0 --sensor-id=0
 
 ### 面向开发者的 CSI 配置
 
-以下参考配置使用 **Seeed JetPack 6.2 / L4T 36.4.3** BSP 和 `recomputer-orin-super-j401.conf`。连接器映射也与 Super J401 v1.0 原理图以及 [Linux_for_Tegra 问题 #62](https://github.com/Seeed-Studio/Linux_for_Tegra/issues/62) 中对 JetPack 7.2 / L4T R39.2.0 的观察结果一致。请使用已安装 BSP 对应的源文件构建设备树覆盖文件；这并不意味着可以在 JetPack 7.2 上复用 36.4.3 的 DTBO。
+以下参考配置使用 **Seeed JetPack 6.2 / L4T 36.4.3** BSP 和 `recomputer-orin-super-j401.conf`。请使用与已安装 BSP 版本匹配的源代码构建设备树覆盖文件；不要在 JetPack 7.2 上复用 JetPack 6.2 的 DTBO。
 
-#### 板级配置和源文件
+#### 板卡配置和源文件
 
 以下路径均相对于解压后的 Seeed BSP 中的 `Linux_for_Tegra/`：
 
@@ -91,14 +91,14 @@ nvgstcapture-1.0 --sensor-id=0
 | 烧录目标 | `recomputer-orin-super-j401.conf`（目标名称：`recomputer-orin-super-j401`） |
 | 基础 DTB 示例，Orin NX 16GB | `kernel/dtb/tegra234-j401-p3768-0000+p3767-0000-recomputer-super.dtb` |
 | 默认摄像头覆盖文件 | `OVERLAY_DTB_FILE` 中的 `tegra234-p3767-camera-p3768-imx219-quad-seeed.dtbo` |
-| 板级 DTS | `source/hardware/nvidia/t23x/nv-public/nv-platform/tegra234-j401-p3768-0000+p3767-recomputer-super-common.dts` |
-| 摄像头覆盖文件源文件 | `source/hardware/nvidia/t23x/nv-public/overlay/tegra234-p3767-camera-p3768-imx219-quad-seeed.dts` |
+| 板卡 DTS | `source/hardware/nvidia/t23x/nv-public/nv-platform/tegra234-j401-p3768-0000+p3767-recomputer-super-common.dts` |
+| 摄像头覆盖文件源代码 | `source/hardware/nvidia/t23x/nv-public/overlay/tegra234-p3767-camera-p3768-imx219-quad-seeed.dts` |
 
-该 `.conf` 引入 `p3768-0000-p3767-0000-a0.conf`，根据模块 SKU 选择 Super 的 `DTB_FILE`，并相应设置 `TBCDTB_FILE`。它还会选择 Super J401 的引脚复用和焊盘电压文件。请使用此载板的目标，而不是常规的[双摄像头 J401 目标](/cn/J401_carrierboard_Hardware_Interfaces_Usage#面向开发者的-CSI-配置)；仅选择四摄像头覆盖文件并不会选定载板配置。
+该 `.conf` 引入 `p3768-0000-p3767-0000-a0.conf`，根据模块 SKU 选择 Super 的 `DTB_FILE`，并相应设置 `TBCDTB_FILE`。它还会选择 Super J401 的引脚复用和焊盘电压文件。请使用此载板的目标，而不是常规的[双摄像头 J401 目标](/cn/J401_carrierboard_Hardware_Interfaces_Usage#面向开发者的-CSI-配置)；仅选择四摄像头覆盖文件并不会选中该载板配置。
 
 #### 物理连接器和 CSI 映射
 
-四个 15 针连接器**各有两条 CSI 数据通道**：四摄像头指四个独立摄像头，而不是每个连接器有四条通道。连接器编号来自 [Super J401 v1.0 原理图](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Super%20J401_v1.0_SCH_PDF_250401.pdf)的第 17–18 页。
+四个 15 针连接器**各有两条 CSI 数据通道**：四摄像头指四个独立摄像头，而不是每个连接器有四条通道。连接器参考信息来自 [Super J401 v1.0 原理图](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Super%20J401_v1.0_SCH_PDF_250401.pdf)的第 17–18 页。
 
 | 连接器 | CSI / DT 模块 | `tegra_sinterface` | `port-index` | `lane_polarity` | PWDN 控制器 / 线路 |
 | --- | --- | --- | --- | --- | --- |
@@ -107,7 +107,7 @@ nvgstcapture-1.0 --sensor-id=0
 | J24 | CSI2 / `module2` | `serial_c` | `2` | 未指定 | Tegra 主 GPIO `AC,0` |
 | J23 | CSI3 / `module3` | `serial_d` | `3` | 未指定 | `seeed_io_exp`，偏移量 `0`（`CSI3_PWDN`） |
 
-在每个传感器模式中使用 `num_lanes = "2"`，并在传感器、NVCSI 输入和 VI 端点处使用 `bus-width = <2>`。参考配置在 A/B 上设置了 `lane_polarity = "6"`，在 C/D 上则省略了该属性。不要将 A/B 的极性设置复制到所有端口。
+在每个传感器模式中使用 `num_lanes = "2"`，并在传感器、NVCSI 输入和 VI 端点处使用 `bus-width = <2>`。参考配置在 A/B 上设置了 `lane_polarity = "6"`，而在 C/D 上省略了该属性。不要将 A/B 的极性设置复制到所有端口。
 
 #### I²C 多路复用器、电源控制和摄像头编号
 
@@ -122,9 +122,9 @@ nvgstcapture-1.0 --sensor-id=0
 
 - `cam_i2cmux` 使用父节点 `&cam_i2c`（`i2c@3180000`），由 `&gpio_aon TEGRA234_AON_GPIO(CC, 3)` 选择。
 - `cam_i2cmux2` 使用父节点 `&gen2_i2c`（`i2c@c240000`），由 `&seeed_io_exp 1`（`CAM_MUX1_SEL`）选择。
-- `seeed_io_exp` 是 `/bus@0/i2c@3160000/io_exp@38`，兼容标识为 `nxp,pca9554`，地址为 `0x38`。其第 4 和第 0 号线路分别控制 CSI1 和 CSI3 的 PWDN。该扩展器发生故障可能同时影响第二个多路复用器和这些传感器。
+- `seeed_io_exp` 是 `/bus@0/i2c@3160000/io_exp@38`，兼容 `nxp,pca9554`，地址为 `0x38`。其线路 4 和 0 控制 CSI1 和 CSI3 的 PWDN。该扩展器发生故障可能同时影响第二个多路复用器和这些传感器。
 
-参考配置对多路复用器选择和传感器 `reset-gpios` 指定符使用 `GPIO_ACTIVE_HIGH`。例如，以下是**现有 CSI1 传感器节点内的复位属性**，而不是独立的覆盖文件：
+参考配置对多路复用器选择和传感器 `reset-gpios` 说明符使用 `GPIO_ACTIVE_HIGH`。例如，以下是**现有 CSI1 传感器节点内的复位属性**，而不是独立的覆盖文件：
 
 ```dts
 reset-gpios = <&seeed_io_exp 4 GPIO_ACTIVE_HIGH>;
@@ -133,20 +133,20 @@ reset-gpios = <&seeed_io_exp 4 GPIO_ACTIVE_HIGH>;
 Tegra GPIO 宏编码的是相对于控制器的 DT 偏移量（`H,6` = 62、`AC,0` = 160、AON `CC,3` = 19），而不是 Linux `gpiochip` 线路偏移量。请使用 `gpioinfo` 检查名称和占用情况，不要使用这些数字驱动传感器线路。
 
 :::note
-表中的 Linux I²C 编号是四摄像头覆盖文件预期的 `devname` 值，与问题 #62 一致；请在运行中的 BSP 上验证。它们不是多路复用器的子节点索引。`devnode` 字符串仅供参考，不能保证 `/dev/videoN` 的枚举结果。Argus `sensor-id` 遵循摄像头枚举顺序（参考模块顺序为 A、B、C、D），缺失的传感器可能改变可用索引。不要根据 I²C 总线或视频设备编号推断 Argus ID。
+表中的 Linux I²C 编号是四摄像头覆盖文件预期的 `devname` 值；请在运行中的 BSP 上验证。它们不是多路复用器的子节点索引。`devnode` 字符串仅供参考，并不保证 `/dev/videoN` 的枚举结果。Argus `sensor-id` 遵循摄像头枚举顺序（参考配置的模块顺序为 A、B、C、D），缺少传感器可能改变可用索引。不要根据 I²C 总线或视频设备编号推断 Argus ID。
 :::
 
 #### 调整四摄像头设备树
 
-四摄像头覆盖文件包含四个传感器节点、传感器模式、NVCSI/VI 连接图和摄像头模块。对于每个摄像头，请保持传感器输出 ↔ NVCSI 输入以及 NVCSI 输出 ↔ VI 输入的 `remote-endpoint` 链接相互对应。将连接器表中的 `port-index` 应用于传感器、NVCSI 输入和 VI 端点；一致地更新每个 `modeN` 的接口和极性。
+四摄像头覆盖文件包含四个传感器节点、传感器模式、NVCSI/VI 拓扑图和摄像头模块。对于每个摄像头，请确保传感器输出 ↔ NVCSI 输入以及 NVCSI 输出 ↔ VI 输入的 `remote-endpoint` 链接相互对应。将连接器表中的 `port-index` 应用于传感器、NVCSI 输入和 VI 端点；一致地更新每个 `modeN` 的接口和极性。
 
-完整布局使用 VI 和 NVCSI 的 `num-channels = <4>` 以及 `tegra-camera-platform/num_csi_lanes = <8>`。确保 `modules/moduleN/drivernode0/sysfs-device-tree` 与传感器路径一致，`devname` 与实际 I²C 设备一致。从自定义布局中移除摄像头时，请同时禁用其传感器、连接图和模块条目。
+完整布局使用 VI 和 NVCSI 的 `num-channels = <4>` 以及 `tegra-camera-platform/num_csi_lanes = <8>`。确保 `modules/moduleN/drivernode0/sysfs-device-tree` 与传感器路径一致，`devname` 与实际 I²C 设备一致。从自定义布局中移除摄像头时，请同时禁用其传感器、拓扑图和模块条目。
 
-同一源文件目录还提供 `tegra234-p3767-camera-p3768-imx477-quad-seeed.dts` 和 `tegra234-p3767-camera-p3768-imx219-imx477-quad-seeed.dts`。请以完整匹配的布局及其传感器模式表为起点。自定义传感器除了需要连接图，还需要驱动程序、时钟、电源和复位设置以及有效的像素时序。请替换默认的 IMX219 摄像头覆盖文件；不要在同一端口上叠加相互冲突的传感器布局。保留 HDMI 和其他系统覆盖文件。
+同一源代码目录还提供 `tegra234-p3767-camera-p3768-imx477-quad-seeed.dts` 和 `tegra234-p3767-camera-p3768-imx219-imx477-quad-seeed.dts`。请以完整匹配的布局及其传感器模式表为起点。自定义传感器除了需要拓扑图，还需要驱动程序、时钟、电源和复位设置以及有效的像素时序。请替换默认的 IMX219 摄像头覆盖文件；不要在同一端口上叠加相互冲突的传感器布局。保留 HDMI 和其他系统覆盖文件。
 
 #### 构建并启用摄像头覆盖文件
 
-如有需要，请在 Ubuntu 主机上安装 `device-tree-compiler` 和 `cpp`。在**匹配的 `Linux_for_Tegra` BSP 根目录**下，以下命令可编译提供的 IMX219 覆盖文件，无需重新构建内核：
+如有需要，请在 Ubuntu 主机上安装 `device-tree-compiler` 和 `cpp`。在**匹配的 `Linux_for_Tegra` BSP 根目录**下，执行以下命令即可编译提供的 IMX219 覆盖文件，无需重新构建内核：
 
 ```bash
 L4T_DIR="$PWD"
@@ -170,12 +170,12 @@ fdtoverlay -i "$BASE_DTB" -o "$BUILD_DIR/camera-check.dtb" \
   "$BUILD_DIR/$CAMERA.dtbo"
 ```
 
-使用 `dtc -I dtb -O dts` 或 `fdtget` 检查 `camera-check.dtb`，以验证合并后的连接图。成功合并只能检查 DT 结构和符号解析，不能验证电气接线、传感器时序或视频流。合并后的文件用于主机端检查，不能替代启动时的全部 BSP 配置。
+使用 `dtc -I dtb -O dts` 或 `fdtget` 检查 `camera-check.dtb`，以验证合成后的拓扑图。成功合并只能检查 DT 结构和符号解析，不能验证电气接线、传感器时序或视频流。合并后的文件用于主机端检查，不能替代所有启动时 BSP 配置。
 
 选择适合您工作流程的部署方法：
 
 - **BSP 烧录：**将构建好的 DTBO 放入 `Linux_for_Tegra/kernel/dtb/`，替换载板 `.conf` 文件中 `OVERLAY_DTB_FILE` 的摄像头文件名，然后按照该目标设备的常规流程进行烧录。仅编辑主机上的 `.conf` 文件不会更改已烧录的设备。
-- **已安装的系统：**将 DTBO 复制到 Jetson 上的 `/boot/`，备份 `/boot/extlinux/extlinux.conf`，然后使用 Jetson-IO 选择摄像头：
+- **已安装的系统：**将 DTBO 复制到 Jetson 的 `/boot/` 目录，备份 `/boot/extlinux/extlinux.conf`，然后使用 Jetson-IO 选择摄像头：
 
 ```bash
 sudo cp /boot/extlinux/extlinux.conf /boot/extlinux/extlinux.conf.before-csi
@@ -183,13 +183,13 @@ sudo /opt/nvidia/jetson-io/config-by-hardware.py -l
 sudo /opt/nvidia/jetson-io/jetson-io.py
 ```
 
-在 CSI 接口下选择 **Camera IMX219 Quad Seeed**，保存配置并重启。使用 IMX477 布局时，选择对应的 IMX477 条目。对于自定义覆盖层，请为 `overlay-name` 设置唯一值，并保留适当的 `compatible` 和 `jetson-header-name` 元数据，以便 Jetson-IO 发现它。源文件中的 `Jetson 24pin CSI Connector` 字符串是 Jetson-IO 元数据；载板上的物理摄像头接口为 15 针。
+在 CSI 接口下选择 **Camera IMX219 Quad Seeed**，保存配置并重启。使用 IMX477 布局时，选择对应的 IMX477 条目。对于自定义覆盖层，请为 `overlay-name` 设置唯一值，并保留适当的 `compatible` 和 `jetson-header-name` 元数据，以便 Jetson-IO 能够发现它。源文件中的 `Jetson 24pin CSI Connector` 字符串是 Jetson-IO 元数据；载板上的物理摄像头接口为 15 针。
 
-**检查当前启动项。**在参考 BSP 中，Jetson-IO 会将 `FDT`（匹配的板级 DTB）和 `OVERLAYS`（所选 DTBO 路径）写入 `/boot/extlinux/extlinux.conf` 中同一个 `LABEL`。手动配置时，请在该标签中明确指定匹配的 `FDT`；仅有 `OVERLAYS` 行可能不会生效。保留现有的 `LINUX`、`INITRD`、`APPEND` 和必需的非摄像头覆盖层，并保留一个已知可正常工作的启动标签以供恢复。仅将 DTBO 复制到 `/boot/` 并不会启用它。重启后，请按下文所述验证运行中的设备树，而不要仅依赖文件名。
+**检查当前启动项。**在参考 BSP 中，Jetson-IO 会将 `FDT`（匹配的板级 DTB）和 `OVERLAYS`（所选 DTBO 路径）写入 `/boot/extlinux/extlinux.conf` 中同一个 `LABEL`。手动配置时，请在该标签中明确指定匹配的 `FDT`；仅有 `OVERLAYS` 行可能不会生效。保留现有的 `LINUX`、`INITRD`、`APPEND` 和必需的非摄像头覆盖层，并保留一个已知可正常工作的启动标签以供恢复。仅将 DTBO 复制到 `/boot/` 不会启用它。重启后，请按下文验证运行中的设备树，而不要仅依赖文件名。
 
 #### 验证运行中的配置
 
-**在 Jetson 上**运行以下命令。如果尚未安装 `device-tree-compiler`、`i2c-tools` 和 `v4l-utils`，请先安装：
+**在 Jetson 上**运行以下命令。如果尚未安装，请安装 `device-tree-compiler`、`i2c-tools` 和 `v4l-utils`：
 
 ```bash
 head -n 1 /etc/nv_tegra_release
@@ -217,24 +217,24 @@ v4l2-ctl -d /dev/video0 --list-formats-ext
 sudo dmesg | grep -Ei 'imx219|imx477|nvcsi|tegra-capture|i2c|pca95'
 ```
 
-使用 sysfs 的 `of_node` 链接将 I²C 设备映射回多路复用器分支和接口。使用 `media-ctl` 匹配媒体实体与 `/dev/videoN`，不要假定探测顺序。对于 IMX477，请检查 `*-001a` 路径，而不是 IMX219 的 `*-0010` 路径。
+使用 sysfs 的 `of_node` 链接将 I²C 设备映射回多路复用器分支和接口。使用 `media-ctl` 匹配媒体实体与 `/dev/videoN`，而不要假定探测顺序。对于 IMX477，请检查 `*-001a` 路径，而不是 IMX219 的 `*-0010` 路径。
 
-安装 NVIDIA Argus GStreamer 插件后，此无显示器测试会从一个已枚举的摄像头传输 120 个缓冲区，并输出可用的传感器模式：
+安装 NVIDIA Argus GStreamer 插件后，以下无显示器测试会从一个已枚举的摄像头传输 120 个缓冲区，并输出可用的传感器模式：
 
 ```bash
 gst-launch-1.0 -v nvarguscamerasrc sensor-id=0 num-buffers=120 ! \
   'video/x-raw(memory:NVMM),format=NV12' ! fakesink sync=false
 ```
 
-对其他可用的 Argus ID 重复此操作，并确认每个数据流来自哪个物理摄像头。添加媒体能力约束或 `sensor-mode` 设置时，请从报告的模式中选择分辨率和帧率。
+使用其他可用的 Argus ID 重复测试，并确认每路视频流来自哪个物理摄像头。添加媒体能力约束或 `sensor-mode` 设置时，请从报告的模式中选择分辨率和帧率。
 
 | 现象 | 检查内容 |
 | --- | --- |
-| I²C 上未发现传感器或探测失败 | 断电后检查线缆方向、电源轨、PWDN/复位、多路复用器的父节点和选择配置，以及传感器驱动是否正确。处于掉电状态的传感器可能不会响应 I²C 扫描；仅凭 `i2cdetect` 未发现设备不能证明接线故障。 |
-| 传感器探测成功，但没有视频设备 | 检查已启用的传感器、NVCSI 和 VI 节点，双向端点链接，以及端口索引和通道数是否匹配。 |
-| 视频设备存在，但 Argus 无法打开 | 检查 `tegra-camera-platform` 模块路径、`devname`（如有）、摄像头枚举情况以及 `journalctl -u nvargus-daemon -b` 的输出。 |
-| 采集超时或产生损坏的帧 | 检查各模式的接口、通道极性、通道数、传感器时钟和时序，以及线缆是否完好。 |
-| 重启后仍保留旧的摄像头布局 | 检查所选的 extlinux `LABEL`、其 `FDT`/`OVERLAYS` 以及运行中的设备树。从启动配置中移除相互冲突的摄像头布局。 |
+| I²C 上未发现传感器或探测失败 | 断电后检查排线方向、电源轨、PWDN/复位、多路复用器的父级和选择配置，以及是否使用正确的传感器驱动。处于掉电状态的传感器可能不会响应 I²C 扫描；仅凭 `i2cdetect` 未发现设备不能证明接线故障。 |
+| 传感器探测成功，但没有视频设备 | 已启用的传感器/NVCSI/VI 节点、双向端点链接、匹配的端口索引和通道数。 |
+| 视频设备存在，但 Argus 无法打开 | `tegra-camera-platform` 模块路径、`devname`（如有）、摄像头枚举情况以及 `journalctl -u nvargus-daemon -b` 的输出。 |
+| 采集超时或产生损坏的帧 | 各模式的接口、通道极性、通道数、传感器时钟和时序，以及排线完整性。 |
+| 重启后仍保留旧的摄像头布局 | 所选的 extlinux `LABEL`、其 `FDT`/`OVERLAYS` 以及运行中的设备树。从启动配置中移除相互冲突的摄像头布局。 |
 
 ---
 
@@ -244,13 +244,13 @@ reComputer Super 共有 4 个 USB 3.2 端口和 1 个用于调试的 USB 2.0 Typ
 
 ### USB 3.2 端口
 
-可以在 Jetson 终端中输入 `watch -n 1 lsusb -tv` 来探测 USB 端口。连接 USB 设备后，此处将显示该端口的详细信息。
+我们可以在 Jetson 终端中输入 `watch -n 1 lsusb -tv` 来探测 USB 端口。连接 USB 设备后，此处将显示该端口的详细信息。
 
 <div align="center">
   <img alt="watch lsusb output listing the USB devices attached to the reComputer Super" width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/usb_lsusb.png"/>
 </div>
 
-此外，还可以使用 `dd` 命令测试 USB 存储设备的读写速度：
+此外，您可以使用 `dd` 命令测试 USB 存储设备的读写速度：
 
 - **读取：**
 
@@ -274,7 +274,7 @@ reComputer Super 共有 4 个 USB 3.2 端口和 1 个用于调试的 USB 2.0 Typ
 
 ### USB 2.0 Type-C 端口
 
-通过 USB-C 数据线使用此串口，可以在电脑端监控输入和输出的调试信息。
+通过 USB-C 数据线连接此串口，您可以在电脑端监控输入和输出的调试信息。
 
 **步骤 1.** 将开关拨至调试模式。
 
@@ -306,7 +306,7 @@ reComputer Super 共有 4 个 USB 3.2 端口和 1 个用于调试的 USB 2.0 Typ
   <img alt="MobaXterm main window with the recent sessions list, including COM3" width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/1.png"/>
 </div>
 
-**步骤 6.** 选择 Serial 工具。
+**步骤 6.** 选择 "Serial" 工具。
 
 <div align="center">
   <img alt="MobaXterm session type chooser with Serial highlighted" width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/2.png"/>
@@ -430,7 +430,7 @@ sudo minicom -D /dev/ttyUSB2 -b 115200
 
 **步骤 3.** 按 Ctrl+A，然后按 E 以开启本地回显。
 
-**步骤 4.** 输入命令 "AT" 并按回车键。如果收到 "OK" 响应，则表示 4G 模块工作正常。
+**步骤 4.** 输入命令 "AT" 并按回车键。如果看到响应 "OK"，则表示 4G 模块工作正常。
 
 <div align="center">
   <img alt="Serial terminal returning OK after the AT command is sent to the 4G module" width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/22.jpg"/>
@@ -454,7 +454,7 @@ reComputer Super 配备 RTC 接口，即使系统断电也能准确计时。
 
 ### 硬件连接
 
-如下图所示，将一枚 3V CR1225 纽扣电池连接到板上的 RTC 电池座。确保电池的**正极 (+)** 朝上。
+如下图所示，将一枚 3V CR1225 纽扣电池安装到板载 RTC 电池座中。确保电池的**正极（+）**朝上。
 
 <div align="center">
   <img alt="CR1225 coin cell installed in the RTC socket on the reComputer Super" width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/rtc.jpg"/>
@@ -476,7 +476,7 @@ reComputer Super 配备 RTC 接口，即使系统断电也能准确计时。
 如果尚未通过以太网连接互联网，可以在此处手动设置日期和时间。
 :::
 
-**步骤 4.** 打开终端窗口，执行以下命令以检查硬件时钟时间：
+**步骤 4.** 打开终端窗口，执行以下命令以查看硬件时钟时间：
 
 ```bash
 cat /sys/devices/platform/bpmp/bpmp\:i2c/i2c-4/4-003c/nvvrs-pseq-rtc/rtc/rtc0/time
@@ -486,14 +486,14 @@ cat /sys/devices/platform/bpmp/bpmp\:i2c/i2c-4/4-003c/nvvrs-pseq-rtc/rtc/rtc0/ti
   <img alt="Terminal reading the RTC time from the nvvrs-pseq-rtc device" width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/rtc_time1(1).png"/>
 </div>
 
-**步骤 5.** 断开网络连接并重启设备。您会发现，即使断电，系统时间仍能正常保持。
+**步骤 5.** 断开网络连接并重启设备。您会发现系统断电后，系统时间仍然正常运行。
 <div align="center">
   <img alt="Terminal showing the system time kept by the RTC after the network is disconnected" width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/rtc_time2.png"/>
 </div>
 
 ## 以太网
 
-reComputer Super 配备 2 个 RJ45 千兆以太网接口，支持 10/100/1000M。ETH0 是原生以太网接口，另一个 ETH1 由 PCIe 转换而来。
+reComputer Super 配备 2 个 RJ45 千兆以太网接口，支持 10/100/1000M。ETH0 是原生以太网接口，另一个 ETH1 则由 PCIe 转换而来。
 
 <div align="center">
   <img alt="Two RJ45 Gigabit Ethernet ports labelled ETH0 and ETH1 on the reComputer Super" width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/eth.jpg"/>
@@ -567,13 +567,13 @@ reComputer Super 系列提供一个 CAN 接口，CAN 信号由 SOM 直接以 TTL
 
 ### 硬件连接
 
-请注意连接线的顺序（R OUT ↔ RX，D IN ↔ TX），然后通过 CAN 总线收发器将其转换为 CAN_L 和 CAN_H。
+请注意连接线的对应关系（R OUT ↔ RX，D IN ↔ TX），然后通过 CAN 总线收发器将其转换为 CAN_L 和 CAN_H。
 
 <div align="center">
   <img alt="CAN TX and RX pins wired to the CAN bus transceiver on the reComputer Super" width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/can1.png"/>
 </div>
 
-根据 [reComputer Super 数据手册](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_super_user_manual.pdf)，将 CAN 排针以相应方式连接到 CAN 总线收发器，然后将 CAN 总线收发器连接到 [USB 转 CAN 分析仪适配器](https://www.seeedstudio.com/USB-CAN-Analyzer-p-2888.html)，最后将其连接到 Jetson 进行环回通信测试。
+根据 [reComputer Super 数据手册](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_super_user_manual.pdf)，将 CAN 排针按对应方式连接到 CAN 总线收发器，然后将 CAN 总线收发器连接到 [USB 转 CAN 分析仪适配器](https://www.seeedstudio.com/USB-CAN-Analyzer-p-2888.html)，最后将其连接到 Jetson 进行回环通信测试。
 
 <div align="center">
   <img alt="Datasheet table for the CAN Bus Header listing the TX, RX, GND and 3V3 pins" width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/can_port.png"/>
@@ -593,7 +593,7 @@ sudo ip link set can0 down
 sudo ip link set can0 type can bitrate 500000
 sudo ip link set can0 up
 ```
-**步骤 2.** 进行通信测试。
+**步骤 2.** 通信测试。
 打开一个终端以接收信号。
 ```bash
 candump can0
@@ -722,9 +722,9 @@ sudo gpioget 0 43
 
 保存并重启。
 
-**通过覆盖配置来配置未受控的 GPIO：**
+**通过覆盖配置来配置无法控制的 GPIO：**
 
-**步骤 1.** 下载并解压[覆盖配置包](https://files.seeedstudio.com/wiki/overlay.zip)到 Jetson 设备。
+**步骤 1.** 将[覆盖配置包](https://files.seeedstudio.com/wiki/overlay.zip)下载并解压到 Jetson 设备上。
 ```bash
 wget https://files.seeedstudio.com/wiki/overlay.zip
 ```
@@ -741,11 +741,11 @@ sudo bash ./build.sh
 #The following command needs to be executed only once.
 sudo /opt/nvidia/jetson-io/config-by-hardware.py -n "seeed gpio config Overlay"
 ```
-**步骤 4.** 重启设备以使配置生效。
+**步骤 4.** 重启设备，使配置生效。
 ```bash
 sudo reboot
 ```
-**步骤 5.** 现在可以通过 `gpioset` 控制刚刚修改的引脚。
+**步骤 5.** 现在可以使用 `gpioset` 控制刚刚修改的引脚。
 ```bash
 #For example px7
 sudo gpioset --mode=wait 0 121=1
@@ -766,7 +766,7 @@ reComputer Super 的引脚功能与 reComputer Classic 类似。有关更多详�
 
 ## HDMI
 
-reComputer Super 配备一个 HDMI 2.1 Type A 接口，支持 7680x4320 分辨率，可实现超高清视频输出。
+reComputer Super 配备一个 HDMI 2.1 Type A 接口，支持 7680x4320 分辨率，可输出超高清视频。
 
 ## 常见问题
 
@@ -774,16 +774,16 @@ reComputer Super 配备一个 HDMI 2.1 Type A 接口，支持 7680x4320 分辨�
 四个。该板提供四个 MIPI CSI 摄像头接口，本页面的测试使用 `nvgstcapture` 预览其中一个摄像头；连接多个摄像头时，可更改 `--sensor-id`。
 
 **为什么只有 ETH0 显示为原生接口？**
-ETH1 由 PCIe 转换而来，因此两个接口不共用同一个控制器。两者均可协商 10/100/1000 Mbps 速率，但只有 ETH0 直接连接到模块。
+ETH1 由 PCIe 转换而来，因此两个接口不使用同一个控制器。两者均可协商 10/100/1000 Mbps 速率，但只有 ETH0 直接连接到模块。
 
 **RTC 保持计时需要电池吗？**
-需要。在 RTC 电池座中安装一枚 3V CR1225 纽扣电池，正极朝上，否则电路板断电后时钟将无法保持计时。
+需要。将一枚 3V CR1225 纽扣电池正极朝上装入 RTC 插座，否则板卡断电后时钟将无法保持计时。
 
 **4G 模块响应 AT 命令，但无法上网。**
-`OK` 响应只能证明模块在串口上正常工作。请按照本页面的 4G 步骤，在网络设置中启用数据连接，并确认流量通过该连接传输。
+收到 `OK` 响应只能证明模块在串口上正常工作。请按照本页面的 4G 步骤，在网络设置中启用数据连接，并确认流量通过该连接传输。
 
 **40 针排针和 12 针排针有什么区别？**
-40 针排针提供标准的 Jetson GPIO 引脚，并通过 `jetson-io.py` 配置。12 针排针是独立的外设控制和 UART 排针，不属于 40 针引脚映射的一部分。
+40 针排针提供标准 Jetson GPIO 引脚，通过 `jetson-io.py` 配置。12 针排针是独立的外设控制和 UART 排针，不属于 40 针引脚映射的一部分。
 
 ## 相关资源
 
@@ -803,7 +803,7 @@ ETH1 由 PCIe 转换而来，因此两个接口不共用同一个控制器。两
 
 ## 技术支持与产品讨论
 
-感谢您选择我们的产品！我们致力于为您提供多种支持，确保您顺利使用我们的产品。我们提供多个沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们致力于为您提供多种支持，确保您尽可能顺畅地使用我们的产品。我们提供多个沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
