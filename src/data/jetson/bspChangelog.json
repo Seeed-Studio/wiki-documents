@@ -71,7 +71,57 @@
           "repository": "hardware/t264",
           "sha": "f63b1fdb65917c5c7f199334c89b812f91cdc6a1"
         }
-      ]
+      ],
+      "translations": {
+        "cn": {
+          "title": "在 Mini-v2 上引入 NVMe SSD ACT 指示与 SSD 风扇 RPM 检测",
+          "summary": "通过系统 ACT LED 指示 SSD 在位、I/O 活动与故障，并同时检测 SSD 风扇的 RPM。",
+          "note": "基于 SSD 的 ACT 指示后来被内核驱动的 2 Hz 定时器取代，该变更记录于 11 月 12 日，并于 11 月 13 日集成。SSD 风扇 RPM 检测予以保留。",
+          "changes": [
+            "将 PH.00 配置为低电平有效的 system:act LED，并启用其 MB1 BCT 上拉，使 LED 在 Linux 接管控制之前保持熄灭。",
+            "新增监控 nvme0n1 的 systemd 服务：无磁盘时熄灭，空闲时常亮，I/O 期间以 50 ms 闪烁，磁盘移除或 namespace 缺失后以 250 ms 告警闪烁。仅当 ENABLE_SSD_ACT_LED=1 时安装该服务，并为四个 Mini-v2 镜像任务启用它。",
+            "将 PQ.05 配置为下降沿 GPIO 中断输入，每转两个脉冲，用于测量 SSD 风扇 RPM。SoM 风扇继续使用 PQ.02 上的硬件 TACH0。",
+            "同时将 T264 nv-public 更新至 299a3c7，纳入 PCA9535/I2S2 的 GPIO 修正、J6014 的 CAN 与 SPI 变更，以及按 UART 区分的 GPCDMA stream ID。这些变更另有日期为 11 月 19 日的独立记录。"
+          ],
+          "validation": "未提供实测的 SSD LED 或风扇结果。对于一并纳入的 T264 变更，来源报告所构建的 J6014 DTB 与经过板级测试的 DTB 一致，覆盖 I2S2、codec、USB hub、M.2 Key B 复位、外部 can0/can1、J2 RS232/RS485（包括 1,400 次请求/响应循环）、J24 RS485 以及 M.2 Key E。J6015 的硬件验证当时尚未完成。"
+        },
+        "ja": {
+          "title": "Mini-v2 に NVMe SSD の ACT 表示と SSD ファンの RPM 検出を追加",
+          "summary": "システム ACT LED により SSD の装着、I/O 動作、障害を示し、あわせて SSD ファンの RPM を検出する。",
+          "note": "SSD に基づく ACT 表示は、その後カーネル駆動の 2 Hz タイマーに置き換えられた。この変更は 11 月 12 日に記録され、11 月 13 日に統合された。SSD ファンの RPM 検出は維持される。",
+          "changes": [
+            "PH.00 をアクティブローの system:act LED として設定し、MB1 BCT のプルアップを有効にして、Linux が制御を引き継ぐ前は LED を消灯したままにする。",
+            "nvme0n1 を監視する systemd サービスを追加する。ディスクがないときは消灯、アイドル時は点灯、I/O 中は 50 ms 点滅、ディスク取り外しまたは namespace 欠落後は 250 ms の警告点滅とする。ENABLE_SSD_ACT_LED=1 のときだけインストールし、4 つの Mini-v2 イメージジョブで有効にする。",
+            "PQ.05 を立ち下がりエッジの GPIO 割り込み入力として設定し、1 回転あたり 2 パルスで SSD ファンの RPM を測定する。SoM ファンは引き続き PQ.02 のハードウェア TACH0 を使用する。",
+            "T264 nv-public も 299a3c7 に更新し、PCA9535/I2S2 の GPIO 修正、J6014 の CAN と SPI の変更、UART ごとの GPCDMA stream ID を取り込む。これらの変更には 11 月 19 日付の個別記録もある。"
+          ],
+          "validation": "測定された SSD LED またはファンの結果は提供されていない。同梱された T264 の変更について、ソースは、ビルドした J6014 DTB がボードで試験済みの DTB と一致したと報告している。対象は I2S2、codec、USB hub、M.2 Key B のリセット、外部 can0/can1、J2 RS232/RS485（1,400 回の要求/応答サイクルを含む）、J24 RS485、および M.2 Key E である。J6015 のハードウェア検証は未了だった。"
+        },
+        "es": {
+          "title": "Incorporar la indicación ACT del SSD NVMe y la detección de RPM del ventilador del SSD en Mini-v2",
+          "summary": "Indicar la presencia del SSD, la actividad de I/O y los fallos mediante el LED ACT del sistema, junto con la detección de RPM del ventilador del SSD.",
+          "note": "La indicación ACT basada en el SSD fue sustituida posteriormente por un temporizador de 2 Hz controlado por el kernel, registrada el 12 de noviembre e integrada el 13 de noviembre. Se conserva la detección de RPM del ventilador del SSD.",
+          "changes": [
+            "Configurar PH.00 como un LED system:act activo en bajo y habilitar su pull-up de MB1 BCT para que el LED permanezca apagado antes de que Linux tome el control.",
+            "Añadir un servicio systemd que supervisa nvme0n1: apagado si no hay disco, encendido fijo en reposo, parpadeo de 50 ms durante I/O y parpadeo de alerta de 250 ms tras retirar el disco o si falta el namespace. Instalarlo solo cuando ENABLE_SSD_ACT_LED=1; habilitarlo en los cuatro trabajos de imagen de Mini-v2.",
+            "Configurar PQ.05 como entrada de interrupción GPIO por flanco de bajada, con dos pulsos por revolución, para medir el RPM del ventilador del SSD. El ventilador del SoM sigue usando el TACH0 de hardware en PQ.02.",
+            "Actualizar también T264 nv-public a 299a3c7, incorporando correcciones de GPIO de PCA9535/I2S2, cambios de CAN y SPI de J6014, y stream ID de GPCDMA por UART. Estos cambios también tienen registros separados con fecha del 19 de noviembre."
+          ],
+          "validation": "No se proporcionaron resultados medidos del LED del SSD ni del ventilador. Para los cambios de T264 incluidos, la fuente informa de que el DTB de J6014 compilado coincidió con el DTB probado en la placa, con cobertura de I2S2, codec, USB hub, reset de M.2 Key B, can0/can1 externos, J2 RS232/RS485 (incluidos 1,400 ciclos de solicitud/respuesta), J24 RS485 y M.2 Key E. La validación de hardware de J6015 estaba pendiente."
+        },
+        "pt-br": {
+          "title": "Introduzir a indicação ACT do SSD NVMe e a detecção de RPM do ventilador do SSD no Mini-v2",
+          "summary": "Indicar a presença do SSD, a atividade de I/O e falhas pelo LED ACT do sistema, juntamente com a detecção de RPM do ventilador do SSD.",
+          "note": "A indicação ACT baseada no SSD foi posteriormente substituída por um temporizador de 2 Hz acionado pelo kernel, registrada em 12 de novembro e integrada em 13 de novembro. A detecção de RPM do ventilador do SSD é mantida.",
+          "changes": [
+            "Configurar PH.00 como um LED system:act ativo em nível baixo e habilitar o pull-up do MB1 BCT para que o LED permaneça apagado antes de o Linux assumir o controle.",
+            "Adicionar um serviço systemd que monitora nvme0n1: apagado sem disco, aceso fixo em idle, piscando a 50 ms durante I/O e piscando em alerta a 250 ms após a remoção do disco ou namespace ausente. Instalá-lo somente quando ENABLE_SSD_ACT_LED=1; habilitá-lo nos quatro jobs de imagem do Mini-v2.",
+            "Configurar PQ.05 como entrada de interrupção GPIO de borda de descida, com dois pulsos por revolução, para medir o RPM do ventilador do SSD. O ventilador do SoM continua usando o TACH0 de hardware em PQ.02.",
+            "Atualizar também o T264 nv-public para 299a3c7, incorporando correções de GPIO de PCA9535/I2S2, alterações de CAN e SPI do J6014 e stream ID de GPCDMA por UART. Essas alterações também têm registros separados datados de 19 de novembro."
+          ],
+          "validation": "Não foram fornecidos resultados medidos do LED do SSD nem do ventilador. Para as alterações de T264 incluídas, a fonte informa que o DTB do J6014 compilado correspondeu ao DTB testado na placa, com cobertura de I2S2, codec, USB hub, reset do M.2 Key B, can0/can1 externos, J2 RS232/RS485 (incluindo 1,400 ciclos de requisição/resposta), J24 RS485 e M.2 Key E. A validação de hardware do J6015 estava pendente."
+        }
+      }
     },
     {
       "id": "orbbec-335lg-g300-driver",
@@ -120,7 +170,49 @@
           "repository": "nvidia-oot",
           "sha": "13665b20345064a5606b755f3d7b3851a9b61195"
         }
-      ]
+      ],
+      "translations": {
+        "cn": {
+          "title": "改进 Orbbec Gemini 335Lg 的启动，并集成 G300 GMSL 驱动 v1.2.21",
+          "summary": "处理 GMSL 链路 B/C/D 在低温下上电不稳定的问题，并更新 Orbbec G300 驱动与 335Lg device-tree overlays。",
+          "changes": [
+            "将 nvidia-oot 更新至 1ffb3c95。以 SerDes 初始化标志作为摄像头上电的门控，增加 5 秒稳定等待和传感器 I2C 重试，并在 g300 probes 先于解串器发生时使用 EPROBE_DEFER。",
+            "将 t23x/nv-public 更新至 aa395d6。为 C/D 管线路由，向 335Lg overlay 的解串器节点添加 num_lanes、mipi_rate=0x0A 和 is_port_b_connected。",
+            "移除由 BCT 持有的 hdr40-pin16 pinmux 节点，以处理 jetson-io 问题。来源并未证实摄像头固件版本发生了变更。"
+          ],
+          "validation": "来源报告，在 reComputer Robotics J401 上，全部四路数据流均完成摄像头枚举并获得真实帧。测试温度以及其他板卡上的验证情况未予说明。"
+        },
+        "ja": {
+          "title": "Orbbec Gemini 335Lg の起動を改善し、G300 GMSL ドライバー v1.2.21 を統合",
+          "summary": "GMSL リンク B/C/D の低温時パワーオン不安定に対処し、Orbbec G300 ドライバーと 335Lg device-tree overlays を更新する。",
+          "changes": [
+            "nvidia-oot を 1ffb3c95 に更新する。カメラのパワーオンを SerDes 初期化フラグでゲートし、5 秒の安定化待ちとセンサー I2C の再試行を追加し、g300 probes がデシリアライザより先に発生した場合は EPROBE_DEFER を使用する。",
+            "t23x/nv-public を aa395d6 に更新する。C/D パイプラインのルーティングのため、335Lg overlay のデシリアライザノードに num_lanes、mipi_rate=0x0A、is_port_b_connected を追加する。",
+            "jetson-io の問題に対処するため、BCT が所有する hdr40-pin16 pinmux ノードを削除する。ソースはカメラファームウェアのバージョン変更を立証していない。"
+          ],
+          "validation": "ソースは、reComputer Robotics J401 で 4 本すべてのストリームについてカメラの列挙と実フレームを報告している。試験温度と他のボードでの検証は指定されていない。"
+        },
+        "es": {
+          "title": "Mejorar el arranque de Orbbec Gemini 335Lg e integrar el controlador GMSL G300 v1.2.21",
+          "summary": "Abordar el encendido inestable a baja temperatura en los enlaces GMSL B/C/D y actualizar el controlador Orbbec G300 y los 335Lg device-tree overlays.",
+          "changes": [
+            "Actualizar nvidia-oot a 1ffb3c95. Condicionar el encendido de la cámara al indicador de inicialización de SerDes, añadir una espera de estabilización de cinco segundos y reintentos de I2C del sensor, y usar EPROBE_DEFER cuando g300 probes antes que el deserializador.",
+            "Actualizar t23x/nv-public a aa395d6. Añadir num_lanes, mipi_rate=0x0A e is_port_b_connected a los nodos del deserializador del 335Lg overlay para el enrutamiento de las canalizaciones C/D.",
+            "Eliminar el nodo pinmux hdr40-pin16 propiedad de BCT para abordar el problema de jetson-io. La fuente no establece un cambio de versión del firmware de la cámara."
+          ],
+          "validation": "La fuente informa de la enumeración de la cámara y de fotogramas reales de las cuatro transmisiones en reComputer Robotics J401. No se especificaron la temperatura de la prueba ni la validación en otras placas."
+        },
+        "pt-br": {
+          "title": "Melhorar a inicialização do Orbbec Gemini 335Lg e integrar o driver GMSL G300 v1.2.21",
+          "summary": "Tratar a instabilidade de power-on em baixa temperatura nos links GMSL B/C/D e atualizar o driver Orbbec G300 e os 335Lg device-tree overlays.",
+          "changes": [
+            "Atualizar nvidia-oot para 1ffb3c95. Condicionar o power-on da câmera à flag de inicialização do SerDes, adicionar uma espera de estabilização de cinco segundos e novas tentativas de I2C do sensor, e usar EPROBE_DEFER quando g300 probes antes do desserializador.",
+            "Atualizar t23x/nv-public para aa395d6. Adicionar num_lanes, mipi_rate=0x0A e is_port_b_connected aos nós do desserializador do 335Lg overlay para o roteamento dos pipelines C/D.",
+            "Remover o nó pinmux hdr40-pin16 de propriedade do BCT para tratar o problema do jetson-io. A fonte não estabelece uma mudança de versão do firmware da câmera."
+          ],
+          "validation": "A fonte relata a enumeração da câmera e frames reais dos quatro streams no reComputer Robotics J401. A temperatura do teste e a validação em outras placas não foram especificadas."
+        }
+      }
     },
     {
       "id": "t234-dram-pcn",
@@ -148,7 +240,45 @@
           "repository": "linux_for_tegra",
           "sha": "17632380598af70b2afb4d12ddfe90d8cc7c9839"
         }
-      ]
+      ],
+      "translations": {
+        "cn": {
+          "title": "导入 NVIDIA T234 DRAM PCN 更新",
+          "summary": "在受监控的 R39.2.0 分支中，更新受影响模组的 T234 BPMP 设备树与 SDRAM 启动配置。",
+          "changes": [
+            "导入 t234-dram-package-39.2.1_2026-08-27.tbz2，并更新 23 个 tegra234 BPMP DTB 文件。",
+            "在 204 MHz 与 665 MHz 的 P3701-0008 RC05 ECC MB1 BCT DTSI 文件中扩充 SDRAM、EMC 和 MC 参数。204 MHz 文件中可见的生成参数指定为 Micron MT62F2G64D8EK-023、64 GB LPDDR5，且 ECC 已启用。"
+          ],
+          "validation": "未提供构建、烧录、启动或内存稳定性结果。"
+        },
+        "ja": {
+          "title": "NVIDIA T234 DRAM PCN の更新を取り込み",
+          "summary": "監視対象の R39.2.0 ブランチで、影響を受けるモジュールの T234 BPMP デバイスツリーと SDRAM ブート設定を更新する。",
+          "changes": [
+            "t234-dram-package-39.2.1_2026-08-27.tbz2 を取り込み、23 個の tegra234 BPMP DTB ファイルを更新する。",
+            "204 MHz と 665 MHz の P3701-0008 RC05 ECC MB1 BCT DTSI ファイルで SDRAM、EMC、MC のパラメータを拡張する。204 MHz ファイルで確認できる生成パラメータは、Micron MT62F2G64D8EK-023、64 GB LPDDR5、ECC 有効を指定している。"
+          ],
+          "validation": "ビルド、フラッシュ、起動、またはメモリ安定性の結果は提供されていない。"
+        },
+        "es": {
+          "title": "Importar las actualizaciones del PCN de DRAM NVIDIA T234",
+          "summary": "Actualizar los árboles de dispositivos BPMP de T234 y la configuración de arranque de SDRAM de los módulos afectados en la rama supervisada R39.2.0.",
+          "changes": [
+            "Importar t234-dram-package-39.2.1_2026-08-27.tbz2 y actualizar 23 archivos DTB de BPMP tegra234.",
+            "Ampliar los parámetros de SDRAM, EMC y MC en los archivos DTSI de MB1 BCT ECC P3701-0008 RC05 de 204 MHz y 665 MHz. Los parámetros de generación visibles en el archivo de 204 MHz especifican Micron MT62F2G64D8EK-023, 64 GB de LPDDR5, con ECC habilitado."
+          ],
+          "validation": "No se proporcionaron resultados de compilación, flasheo, arranque ni de estabilidad de memoria."
+        },
+        "pt-br": {
+          "title": "Importar as atualizações do PCN de DRAM NVIDIA T234",
+          "summary": "Atualizar as device trees do BPMP T234 e a configuração de boot da SDRAM dos módulos afetados no branch monitorado R39.2.0.",
+          "changes": [
+            "Importar t234-dram-package-39.2.1_2026-08-27.tbz2 e atualizar 23 arquivos DTB do BPMP tegra234.",
+            "Expandir os parâmetros de SDRAM, EMC e MC nos arquivos DTSI de MB1 BCT ECC P3701-0008 RC05 de 204 MHz e 665 MHz. Os parâmetros de geração visíveis no arquivo de 204 MHz especificam Micron MT62F2G64D8EK-023, 64 GB de LPDDR5, com ECC habilitado."
+          ],
+          "validation": "Não foram fornecidos resultados de build, flash, boot ou de estabilidade de memória."
+        }
+      }
     },
     {
       "id": "mini-v2-act-timer-integration",
@@ -181,7 +311,45 @@
           "repository": "hardware/t23x",
           "sha": "60ba12c4b42672558ff08b8b0c8f4879585ca6d4"
         }
-      ]
+      ],
+      "translations": {
+        "cn": {
+          "title": "集成 Mini-v2 系统 ACT LED 的 2 Hz 定时器",
+          "summary": "更新 T23x device-tree 子模块，纳入 PH.00 gpio-leds 定时器配置，同时保留 SSD 风扇转速计支持。",
+          "changes": [
+            "将 source/hardware/nvidia/t23x/nv-public 从 0ef58cf0d4bd 推进到合并提交 60ba12c4b426。主仓库 diff 仅更改子模块引用。",
+            "此变更集成了 11 月 12 日 ACT LED 变更中描述的内核定时器行为。具体固件镜像范围未说明。"
+          ],
+          "validation": "未提供此次集成的测试结果。"
+        },
+        "ja": {
+          "title": "Mini-v2 システム ACT LED の 2 Hz タイマーを統合",
+          "summary": "T23x device-tree サブモジュールを更新し、PH.00 gpio-leds のタイマー設定を含めつつ、SSD ファンのタコメーター対応を維持する。",
+          "changes": [
+            "source/hardware/nvidia/t23x/nv-public を 0ef58cf0d4bd からマージコミット 60ba12c4b426 に進める。メインリポジトリの diff が変更するのはサブモジュール参照のみである。",
+            "これにより、11 月 12 日の ACT LED 変更で説明されたカーネルタイマーの動作が統合される。対象となるファームウェアイメージの正確な範囲は指定されていない。"
+          ],
+          "validation": "この統合に対するテスト結果は提供されていない。"
+        },
+        "es": {
+          "title": "Integrar el temporizador de 2 Hz del LED ACT del sistema en Mini-v2",
+          "summary": "Actualizar el submódulo T23x device-tree para incluir la configuración del temporizador PH.00 gpio-leds, conservando la compatibilidad con el tacómetro del ventilador del SSD.",
+          "changes": [
+            "Avanzar source/hardware/nvidia/t23x/nv-public desde 0ef58cf0d4bd hasta el commit de fusión 60ba12c4b426. El diff del repositorio principal cambia solo la referencia del submódulo.",
+            "Esto integra el comportamiento del temporizador del kernel descrito en el cambio del LED ACT del 12 de noviembre. No se especificó el alcance exacto de la imagen de firmware."
+          ],
+          "validation": "No se proporcionaron resultados de prueba para esta integración."
+        },
+        "pt-br": {
+          "title": "Integrar o temporizador de 2 Hz do LED ACT do sistema no Mini-v2",
+          "summary": "Atualizar o submódulo T23x device-tree para incluir a configuração do temporizador PH.00 gpio-leds, mantendo o suporte ao tacômetro do ventilador do SSD.",
+          "changes": [
+            "Avançar source/hardware/nvidia/t23x/nv-public de 0ef58cf0d4bd para o commit de merge 60ba12c4b426. O diff do repositório principal altera apenas a referência do submódulo.",
+            "Isso integra o comportamento do temporizador do kernel descrito na alteração do LED ACT de 12 de novembro. O escopo exato da imagem de firmware não foi especificado."
+          ],
+          "validation": "Não foram fornecidos resultados de teste para esta integração."
+        }
+      }
     },
     {
       "id": "mini-v2-kernel-act-timer",
@@ -215,7 +383,45 @@
           "repository": "hardware/t23x",
           "sha": "0ef58cf0d4bd7822162b8b61b5d4a6b344f4741e"
         }
-      ]
+      ],
+      "translations": {
+        "cn": {
+          "title": "将 Mini-v2 的 ACT 指示切换为内核驱动的 2 Hz 心跳",
+          "summary": "以固定的 2 Hz 内核定时器取代系统 ACT LED 上的 SSD 在位、I/O 与故障指示。保留 SSD 风扇 RPM 检测。",
+          "changes": [
+            "移除 seeed-ssd-act 脚本和 systemd 服务、CI 的 ENABLE_SSD_ACT_LED 开关，以及相应的安装与启用逻辑。",
+            "将 t23x/nv-public 更新至 0ef58cf，并在 j40mini-v2 设备树中使用内核 gpio-leds timer trigger，实现 2 Hz 闪烁。"
+          ],
+          "validation": "来源包含提交说明和代码差异，但没有构建、烧录或实际 LED 行为结果。"
+        },
+        "ja": {
+          "title": "Mini-v2 の ACT 表示をカーネル駆動の 2 Hz ハートビートに切り替える",
+          "summary": "システム ACT LED の SSD 装着、I/O、障害表示を、固定の 2 Hz カーネルタイマーに置き換える。SSD ファンの RPM 検出は維持する。",
+          "changes": [
+            "seeed-ssd-act スクリプトと systemd サービス、CI の ENABLE_SSD_ACT_LED スイッチ、および対応するインストールと有効化のロジックを削除する。",
+            "t23x/nv-public を 0ef58cf に更新し、j40mini-v2 デバイスツリーでカーネルの gpio-leds timer trigger を使って 2 Hz 点滅にする。"
+          ],
+          "validation": "ソースにはコミットの説明とコード差分が含まれるが、ビルド、フラッシュ、または実機での LED 動作の結果はない。"
+        },
+        "es": {
+          "title": "Cambiar la indicación ACT de Mini-v2 a un latido de 2 Hz controlado por el kernel",
+          "summary": "Sustituir la indicación de presencia del SSD, de I/O y de fallos por un temporizador fijo de 2 Hz del kernel para el LED ACT del sistema. Conservar la detección de RPM del ventilador del SSD.",
+          "changes": [
+            "Eliminar el script seeed-ssd-act y el servicio systemd, el interruptor ENABLE_SSD_ACT_LED de CI y la lógica correspondiente de instalación y habilitación.",
+            "Actualizar t23x/nv-public a 0ef58cf y usar el timer trigger de gpio-leds del kernel en el árbol de dispositivos j40mini-v2 para el parpadeo a 2 Hz."
+          ],
+          "validation": "La fuente incluye descripciones de commits y diferencias de código, sin resultados de compilación, flasheo ni del comportamiento físico del LED."
+        },
+        "pt-br": {
+          "title": "Alternar a indicação ACT do Mini-v2 para um heartbeat de 2 Hz acionado pelo kernel",
+          "summary": "Substituir a indicação de presença do SSD, de I/O e de falha por um temporizador fixo de 2 Hz do kernel para o LED ACT do sistema. Manter a detecção de RPM do ventilador do SSD.",
+          "changes": [
+            "Remover o script seeed-ssd-act e o serviço systemd, a chave ENABLE_SSD_ACT_LED da CI e a lógica correspondente de instalação e habilitação.",
+            "Atualizar t23x/nv-public para 0ef58cf e usar o timer trigger gpio-leds do kernel na device tree j40mini-v2 para a piscada de 2 Hz."
+          ],
+          "validation": "A fonte inclui descrições de commits e diferenças de código, sem resultados de build, flash ou do comportamento físico do LED."
+        }
+      }
     },
     {
       "id": "max96712-four-camera-pipelines",
@@ -255,7 +461,45 @@
           "repository": "nvidia-oot",
           "sha": "37c6bbd787e9df93b4d4b062c452d8961fcd32eb"
         }
-      ]
+      ],
+      "translations": {
+        "cn": {
+          "title": "修复共享同一 I2C 总线的四路摄像头的 MAX96712 管线分配",
+          "summary": "处理 J501 MAX96712 配置中第三路与第四路摄像头无法获得视频管线的问题。",
+          "changes": [
+            "将 nvidia-oot 从 61b0f4f9 推进至 ea50b78a。对共享同一条 I2C 总线的摄像头，在 X/Y 与 Z/U 之间交替分配串行器管线。",
+            "提交说明将 J501 1.4.4.4 软件包标识为此修复的来源。其他固件范围与版本未经确认。"
+          ],
+          "validation": "未提供实测日志或测试结果。"
+        },
+        "ja": {
+          "title": "同一 I2C バスを共有する 4 台のカメラ向け MAX96712 パイプライン割り当てを修正",
+          "summary": "J501 の MAX96712 構成で、3 台目と 4 台目のカメラがビデオパイプラインを受け取れない問題に対処する。",
+          "changes": [
+            "nvidia-oot を 61b0f4f9 から ea50b78a に進める。同一 I2C バスを共有するカメラについて、シリアライザのパイプライン割り当てを X/Y と Z/U で交互にする。",
+            "コミットの説明は、修正の出所を J501 1.4.4.4 パッケージとしている。その他のファームウェアの範囲とバージョンは確認されていない。"
+          ],
+          "validation": "測定ログまたはテスト結果は提供されていない。"
+        },
+        "es": {
+          "title": "Corregir la asignación de canalizaciones MAX96712 para cuatro cámaras que comparten un bus I2C",
+          "summary": "Abordar que la tercera y la cuarta cámara no reciban canalizaciones de vídeo en la configuración MAX96712 de J501.",
+          "changes": [
+            "Avanzar nvidia-oot de 61b0f4f9 a ea50b78a. Alternar la asignación de canalizaciones del serializador entre X/Y y Z/U para las cámaras que comparten un bus I2C.",
+            "La descripción del commit identifica el paquete J501 1.4.4.4 como el origen de la corrección. No se confirmaron otros alcances ni versiones de firmware."
+          ],
+          "validation": "No se proporcionaron registros medidos ni resultados de prueba."
+        },
+        "pt-br": {
+          "title": "Corrigir a alocação de pipelines MAX96712 para quatro câmeras que compartilham um barramento I2C",
+          "summary": "Tratar a falha da terceira e da quarta câmera em receber pipelines de vídeo na configuração MAX96712 do J501.",
+          "changes": [
+            "Avançar nvidia-oot de 61b0f4f9 para ea50b78a. Alternar a alocação de pipelines do serializador entre X/Y e Z/U para câmeras que compartilham um barramento I2C.",
+            "A descrição do commit identifica o pacote J501 1.4.4.4 como a origem da correção. Outros escopos e versões de firmware não foram confirmados."
+          ],
+          "validation": "Não foram fornecidos logs medidos nem resultados de teste."
+        }
+      }
     },
     {
       "id": "zedx-nito-badge-matching",
@@ -297,7 +541,45 @@
           "repository": "hardware/t264",
           "sha": "cc7dbd5f4851dbd14129694658bbfb7724357fe8"
         }
-      ]
+      ],
+      "translations": {
+        "cn": {
+          "title": "统一 T234 与 T264 上的 ZED X NITO 加载",
+          "summary": "通过 device-tree badge 匹配，在两个平台上选择 zedx_ar0234.nito，而无需手动设置 NITO 路径环境变量。",
+          "changes": [
+            "删除 zedx-nito-t264.conf，并移除按平台区分的 CI 复制逻辑。在两个平台上安装同一份 zedx-nito.conf，仅保留 enableCamInfiniteTimeout=1，并移除 NVCAMERA_NITO_PATH。",
+            "使 overlay 中的 zedx_ar0234 badge 与 NITO 文件头中的 badge 匹配。提交说明引用了 Stereolabs v1.4.4 的一份 NITO；本次 diff 并未修改 NITO 文件本身。"
+          ],
+          "validation": "未提供图像输出、摄像头模式或摄像头运行结果。"
+        },
+        "ja": {
+          "title": "T234 と T264 での ZED X NITO 読み込みを統一",
+          "summary": "device-tree badge の照合により、NITO パスの環境変数を手動設定せずに、両プラットフォームで zedx_ar0234.nito を選択する。",
+          "changes": [
+            "zedx-nito-t264.conf を削除し、プラットフォーム固有の CI コピー処理を取り除く。両プラットフォームに同じ zedx-nito.conf をインストールし、enableCamInfiniteTimeout=1 のみを残して NVCAMERA_NITO_PATH を削除する。",
+            "overlay 内の zedx_ar0234 badge を NITO ヘッダーの badge と一致させる。コミットの説明は Stereolabs v1.4.4 の NITO に言及している。この diff 自体は NITO ファイルを変更しない。"
+          ],
+          "validation": "画像出力、カメラモード、またはカメラ実行時の結果は提供されていない。"
+        },
+        "es": {
+          "title": "Unificar la carga de NITO de ZED X en T234 y T264",
+          "summary": "Usar la coincidencia de badge de device-tree para seleccionar zedx_ar0234.nito en ambas plataformas sin configurar manualmente una variable de entorno con la ruta de NITO.",
+          "changes": [
+            "Eliminar zedx-nito-t264.conf y quitar la lógica de copia de CI específica de la plataforma. Instalar el mismo zedx-nito.conf en ambas plataformas, conservando solo enableCamInfiniteTimeout=1 y eliminando NVCAMERA_NITO_PATH.",
+            "Hacer coincidir el badge zedx_ar0234 del overlay con el badge de la cabecera NITO. La descripción del commit hace referencia a un NITO de Stereolabs v1.4.4; este diff no modifica el propio archivo NITO."
+          ],
+          "validation": "No se proporcionaron resultados de salida de imagen, modo de cámara ni de ejecución de la cámara."
+        },
+        "pt-br": {
+          "title": "Unificar o carregamento de NITO do ZED X em T234 e T264",
+          "summary": "Usar a correspondência de badge do device-tree para selecionar zedx_ar0234.nito nas duas plataformas sem definir manualmente uma variável de ambiente com o caminho do NITO.",
+          "changes": [
+            "Excluir zedx-nito-t264.conf e remover a lógica de cópia da CI específica da plataforma. Instalar o mesmo zedx-nito.conf nas duas plataformas, mantendo apenas enableCamInfiniteTimeout=1 e removendo NVCAMERA_NITO_PATH.",
+            "Corresponder o badge zedx_ar0234 do overlay ao badge do cabeçalho NITO. A descrição do commit referencia um NITO da Stereolabs v1.4.4; este diff não modifica o próprio arquivo NITO."
+          ],
+          "validation": "Não foram fornecidos resultados de saída de imagem, modo da câmera ou execução da câmera."
+        }
+      }
     },
     {
       "id": "j601-pca9535-i2s2",
@@ -325,7 +607,33 @@
           "repository": "hardware/t264",
           "sha": "d1ca5c3cc15b76805ae920bd13df65e7eaaa77a0"
         }
-      ]
+      ],
+      "translations": {
+        "cn": {
+          "title": "修正 J601 的 PCA9535 GPIO 映射与 I2S2 方向电平",
+          "summary": "修正 PCA9535 的引脚编号与线路名称，并在设备树中将 I2S2 方向 GPIO 设置为 P13 = 1 和 P14 = 0。",
+          "changes": [],
+          "validation": "此源记录未附带单独的验证详情。"
+        },
+        "ja": {
+          "title": "J601 の PCA9535 GPIO 割り当てと I2S2 方向レベルを修正",
+          "summary": "PCA9535 のピン番号とライン名を修正し、デバイスツリーで I2S2 方向 GPIO を P13 = 1 と P14 = 0 に設定する。",
+          "changes": [],
+          "validation": "このソース記録には、個別の検証詳細は添付されていない。"
+        },
+        "es": {
+          "title": "Corregir la asignación GPIO de PCA9535 y los niveles de dirección de I2S2 en J601",
+          "summary": "Corregir la numeración de pines y los nombres de línea de PCA9535, y establecer los GPIO de dirección de I2S2 en P13 = 1 y P14 = 0 en el árbol de dispositivos.",
+          "changes": [],
+          "validation": "Este registro de origen no incluye detalles de validación por separado."
+        },
+        "pt-br": {
+          "title": "Corrigir o mapeamento GPIO do PCA9535 e os níveis de direção do I2S2 no J601",
+          "summary": "Corrigir a numeração dos pinos e os nomes das linhas do PCA9535, e definir os GPIO de direção do I2S2 como P13 = 1 e P14 = 0 na device tree.",
+          "changes": [],
+          "validation": "Este registro de origem não inclui detalhes de validação separados."
+        }
+      }
     },
     {
       "id": "j6014-can-spi-timing",
@@ -357,7 +665,33 @@
           "repository": "hardware/t264",
           "sha": "0b58405c6499919b70fa78d74b6979e1ffe3b18f"
         }
-      ]
+      ],
+      "translations": {
+        "cn": {
+          "title": "禁用 J6014 的 MTTCAN2/3，并移除 MCP2518FD 的 SPI chip-select 延时",
+          "summary": "在 J6014 设备树中禁用 mttcan2 与 mttcan3，并移除 MCP2518FD 节点上的 SPI chip-select 延时属性。",
+          "changes": [],
+          "validation": "此源记录未附带单独的验证详情。"
+        },
+        "ja": {
+          "title": "J6014 の MTTCAN2/3 を無効化し、MCP2518FD の SPI chip-select 遅延を削除",
+          "summary": "J6014 デバイスツリーで mttcan2 と mttcan3 を無効化し、MCP2518FD ノードから SPI chip-select 遅延のプロパティを削除する。",
+          "changes": [],
+          "validation": "このソース記録には、個別の検証詳細は添付されていない。"
+        },
+        "es": {
+          "title": "Deshabilitar MTTCAN2/3 de J6014 y eliminar los retardos de chip-select SPI de MCP2518FD",
+          "summary": "Deshabilitar mttcan2 y mttcan3 en el árbol de dispositivos de J6014 y eliminar las propiedades de retardo de chip-select SPI de los nodos MCP2518FD.",
+          "changes": [],
+          "validation": "Este registro de origen no incluye detalles de validación por separado."
+        },
+        "pt-br": {
+          "title": "Desabilitar MTTCAN2/3 do J6014 e remover os atrasos de chip-select SPI do MCP2518FD",
+          "summary": "Desabilitar mttcan2 e mttcan3 na device tree do J6014 e remover as propriedades de atraso de chip-select SPI dos nós MCP2518FD.",
+          "changes": [],
+          "validation": "Este registro de origem não inclui detalhes de validação separados."
+        }
+      }
     },
     {
       "id": "j601-uart-dma-streams",
@@ -385,7 +719,33 @@
           "repository": "hardware/t264",
           "sha": "299a3c72dbf82f475dcf88c38cc96c6434c6b7b1"
         }
-      ]
+      ],
+      "translations": {
+        "cn": {
+          "title": "使 J601 的 UART DMA stream ID 与 IOMMU 配置对齐",
+          "summary": "在 J601 载板设备树中为三路 UART 各自分配独立的 DMA stream ID，使其与 IOMMU 配置一致。",
+          "changes": [],
+          "validation": "此源记录未附带单独的验证详情。"
+        },
+        "ja": {
+          "title": "J601 の UART DMA stream ID を IOMMU 構成に合わせる",
+          "summary": "J601 キャリアボードのデバイスツリーで 3 つの UART それぞれに専用の DMA stream ID を割り当て、IOMMU 構成と一致させる。",
+          "changes": [],
+          "validation": "このソース記録には、個別の検証詳細は添付されていない。"
+        },
+        "es": {
+          "title": "Alinear los stream ID de DMA UART de J601 con la configuración de IOMMU",
+          "summary": "Asignar a cada una de las tres UART su propio stream ID de DMA en el árbol de dispositivos de la placa portadora J601, de modo que los ID coincidan con la configuración de IOMMU.",
+          "changes": [],
+          "validation": "Este registro de origen no incluye detalles de validación por separado."
+        },
+        "pt-br": {
+          "title": "Alinhar os stream ID de DMA da UART do J601 com a configuração do IOMMU",
+          "summary": "Atribuir a cada uma das três UART seu próprio stream ID de DMA na device tree da placa portadora J601, para que os IDs correspondam à configuração do IOMMU.",
+          "changes": [],
+          "validation": "Este registro de origem não inclui detalhes de validação separados."
+        }
+      }
     },
     {
       "id": "mini-v2-hdmi-4k",
@@ -413,7 +773,41 @@
           "repository": "linux_for_tegra",
           "sha": "7f7a48c0e93a84af96bcbb299e507015529d7b9c"
         }
-      ]
+      ],
+      "translations": {
+        "cn": {
+          "title": "修正 Mini-v2 的 HDMI 4K 输出配置",
+          "summary": "增加 DCE 侧 HDMI overlay，以处理 HDMI 被识别为 DP-1，以及 EDID 协商将 4K 面板限制为 1080p 的问题。",
+          "changes": [
+            "在 recomputer-orin-j40mini-v2.conf 中设置 DCE_OVERLAY_DTB_FILE=\"tegra234-dcb-p3767-0000-hdmi.dtbo\"，与现有内核侧 HDMI overlay 互补，并沿用 j401 的配置。"
+          ],
+          "validation": "未提供实际 4K 输出或 EDID 协商结果。"
+        },
+        "ja": {
+          "title": "Mini-v2 の HDMI 4K 出力設定を修正",
+          "summary": "DCE 側の HDMI overlay を追加し、HDMI が DP-1 として識別される問題と、EDID ネゴシエーションによって 4K パネルが 1080p に制限される問題に対処する。",
+          "changes": [
+            "recomputer-orin-j40mini-v2.conf で DCE_OVERLAY_DTB_FILE=\"tegra234-dcb-p3767-0000-hdmi.dtbo\" を設定する。既存のカーネル側 HDMI overlay を補い、j401 の構成に合わせる。"
+          ],
+          "validation": "実機での 4K 出力または EDID ネゴシエーションの結果は提供されていない。"
+        },
+        "es": {
+          "title": "Corregir la configuración de salida HDMI 4K de Mini-v2",
+          "summary": "Añadir el overlay HDMI del lado DCE para abordar que HDMI se identifique como DP-1 y que la negociación EDID limite un panel 4K a 1080p.",
+          "changes": [
+            "Establecer DCE_OVERLAY_DTB_FILE=\"tegra234-dcb-p3767-0000-hdmi.dtbo\" en recomputer-orin-j40mini-v2.conf, como complemento del overlay HDMI existente del lado del kernel y siguiendo la configuración de j401."
+          ],
+          "validation": "No se proporcionaron resultados de salida 4K física ni de negociación EDID."
+        },
+        "pt-br": {
+          "title": "Corrigir a configuração de saída HDMI 4K do Mini-v2",
+          "summary": "Adicionar o overlay HDMI do lado DCE para tratar a identificação do HDMI como DP-1 e a negociação EDID que limita um painel 4K a 1080p.",
+          "changes": [
+            "Definir DCE_OVERLAY_DTB_FILE=\"tegra234-dcb-p3767-0000-hdmi.dtbo\" em recomputer-orin-j40mini-v2.conf, complementando o overlay HDMI existente do lado do kernel e seguindo a configuração do j401."
+          ],
+          "validation": "Não foram fornecidos resultados de saída 4K física nem de negociação EDID."
+        }
+      }
     },
     {
       "id": "t264-dram-pcn",
@@ -441,7 +835,45 @@
           "repository": "linux_for_tegra",
           "sha": "9eac42b44b5c6af6bda644b2948727b1fad14d80"
         }
-      ]
+      ],
+      "translations": {
+        "cn": {
+          "title": "同步 NVIDIA T264 DRAM PCN 启动配置",
+          "summary": "在受监控的 R39.2.0 分支中，针对 PCN214321 与 PCN213781 内存变更，更新 P3834 的 SDRAM 与 MEM_BCT 启动参数。",
+          "changes": [
+            "应用日期为 2026 年 9 月 15 日的 NVIDIA T264 DRAM PCN overlay。更新 bootloader/tegra264-p3834-0000-rc02.dtsi 以及 tegra264-p3834-0008-rc12-alt-ecc.dtsi 配置中生成的参数。",
+            "增加 overlay 的 MD5 清单与 NVIDIA 专有许可文件。提交说明涵盖 JetPack 7.x（L4T R38/R39），而本记录仅收录受监控的 R39.2.0 分支。"
+          ],
+          "validation": "未提供构建、烧录、启动或内存稳定性结果。"
+        },
+        "ja": {
+          "title": "NVIDIA T264 DRAM PCN のブート設定を同期",
+          "summary": "監視対象の R39.2.0 ブランチで、PCN214321 と PCN213781 のメモリ変更に対して P3834 の SDRAM と MEM_BCT のブートパラメータを更新する。",
+          "changes": [
+            "2026 年 9 月 15 日付の NVIDIA T264 DRAM PCN overlay を適用する。bootloader/tegra264-p3834-0000-rc02.dtsi と tegra264-p3834-0008-rc12-alt-ecc.dtsi の構成で生成されたパラメータを更新する。",
+            "overlay の MD5 マニフェストと NVIDIA 独自ライセンスファイルを追加する。コミットの説明は JetPack 7.x（L4T R38/R39）を対象とするが、この記録が扱うのは監視対象の R39.2.0 ブランチのみである。"
+          ],
+          "validation": "ビルド、フラッシュ、起動、またはメモリ安定性の結果は提供されていない。"
+        },
+        "es": {
+          "title": "Sincronizar la configuración de arranque del PCN de DRAM NVIDIA T264",
+          "summary": "Actualizar los parámetros de arranque de SDRAM y MEM_BCT de P3834 para los cambios de memoria PCN214321 y PCN213781 en la rama supervisada R39.2.0.",
+          "changes": [
+            "Aplicar el overlay del PCN de DRAM NVIDIA T264 con fecha del 15 de septiembre de 2026. Actualizar los parámetros generados en bootloader/tegra264-p3834-0000-rc02.dtsi y en la configuración tegra264-p3834-0008-rc12-alt-ecc.dtsi.",
+            "Añadir el manifiesto MD5 del overlay y el archivo de licencia propietaria de NVIDIA. La descripción del commit abarca JetPack 7.x (L4T R38/R39), mientras que esta entrada registra solo la rama supervisada R39.2.0."
+          ],
+          "validation": "No se proporcionaron resultados de compilación, flasheo, arranque ni de estabilidad de memoria."
+        },
+        "pt-br": {
+          "title": "Sincronizar a configuração de boot do PCN de DRAM NVIDIA T264",
+          "summary": "Atualizar os parâmetros de boot de SDRAM e MEM_BCT do P3834 para as alterações de memória PCN214321 e PCN213781 no branch monitorado R39.2.0.",
+          "changes": [
+            "Aplicar o overlay do PCN de DRAM NVIDIA T264 datado de 15 de setembro de 2026. Atualizar os parâmetros gerados em bootloader/tegra264-p3834-0000-rc02.dtsi e na configuração tegra264-p3834-0008-rc12-alt-ecc.dtsi.",
+            "Adicionar o manifesto MD5 do overlay e o arquivo de licença proprietária da NVIDIA. A descrição do commit abrange JetPack 7.x (L4T R38/R39), enquanto este registro cobre apenas o branch monitorado R39.2.0."
+          ],
+          "validation": "Não foram fornecidos resultados de build, flash, boot ou de estabilidade de memória."
+        }
+      }
     }
   ]
 }
