@@ -12,6 +12,7 @@ createdAt: '2026-03-02'
 updatedAt: '2026-09-16'
 url: https://wiki.seeedstudio.com/cn/lerobot_dataset_tool/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 import Tabs from '@theme/Tabs';
@@ -29,16 +30,7 @@ import TabItem from '@theme/TabItem';
   />
 </div>
 
-<div className="rebot-buy-button-group">
-  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
-  <a className="rebot-buy-button" href="https://detail.tmall.com/item.htm?id=877820346195&mi_id=0000OU1g76NMAq5LGIUiPORgyMk3E8XbnysI4JwJCeVC1ow&skuId=6312174298846&spm=a1z10.1-b-s.w4004-26191638149.2.4789262ePdEW84" target="_blank" rel="noopener noreferrer">
-    <span>立即购买 SO-ARM101 套件</span>
-    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
-      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
-      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
-    </svg>
-  </a>
-</div>
+<ArmPurchaseButtons product="SO-ARM101" tmallUrl="https://detail.tmall.com/item.htm?id=877820346195&mi_id=0000OU1g76NMAq5LGIUiPORgyMk3E8XbnysI4JwJCeVC1ow&skuId=6312174298846&spm=a1z10.1-b-s.w4004-26191638149.2.4789262ePdEW84" />
 
 ## 简介
 
@@ -88,7 +80,7 @@ LeRobot 提供 `convert_dataset_v21_to_v30` 转换脚本，用于把已有的 v2
 在已安装 LeRobot 的环境中执行以下命令，将 Hub 上的 v2.1 数据集转换为 v3.0：
 
 ```bash
-python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id=<HF_USER/DATASET_ID>
+python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id="HF_USER/DATASET_ID"
 ```
 
 </div>

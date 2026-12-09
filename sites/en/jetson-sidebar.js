@@ -162,6 +162,15 @@ const sidebars = {
           },
           {
             type: 'category',
+            label: 'reComputer Mini J30/40 v2',
+            items: [
+              'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Mini_J40_V2/reComputer_Mini_J401_V2_Getting_Started',
+              'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Mini_J40_V2/reComputer_Mini_J401_V2_Hardware_and_Interface_Usage',
+              'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Mini_J40_V2/reComputer_Mini_J401_V2_Applications',
+            ],
+          },
+          {
+            type: 'category',
             label: 'reComputer Rugged J40',
             items: [
               'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Rugged_J40/reComputer_Rugged_J40_Getting_Started',
@@ -175,6 +184,27 @@ const sidebars = {
             items: [
               'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Robotics_J40/reComputer_Robotics_Getting_Started',
               'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Robotics_J40/reComputer_Robotics_Hardware_Interfaces_Usage',
+            ],
+          },
+          {
+            type: 'category',
+            label: 'reComputer J601',
+            items: [
+              {
+                type: 'doc',
+                id: 'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J601/reComputer_J601_Getting_Started',
+                label: 'Getting Started',
+              },
+              {
+                type: 'doc',
+                id: 'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J601/reComputer_J601_Hardware_and_Interface_Usage',
+                label: 'Hardware & I/O',
+              },
+              {
+                type: 'doc',
+                id: 'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J601/reComputer_J601_Application',
+                label: 'Application',
+              },
             ],
           },
           {
@@ -393,6 +423,7 @@ const sidebars = {
           collapsed: true,
           collapsible: true,
           items: [
+            'Edge/NVIDIA_Jetson/FAQs/Seeed_Jetson_BSP_Changelog',
             'Edge/NVIDIA_Jetson/FAQs/Make_DIY_BSP_for_Jetson',
             'Edge/NVIDIA_Jetson/FAQs/Make_DIY_BSP_from_Orin_Nano_DevKit_to_reComputer_Classic_And_Super',
             'Edge/NVIDIA_Jetson/FAQs/How_to_Build_and_Flash_BSP_Source_for_Jetson_Thor',

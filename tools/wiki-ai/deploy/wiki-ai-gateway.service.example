@@ -1,0 +1,31 @@
+# Example unit only. Do not install it until the gateway config,
+# state directory, visitor secret, and agent API key are in place.
+# /opt/wiki-ai-gateway, /etc/wiki-ai-gateway, /var/lib/wiki-ai-gateway,
+# and the wiki-ai user in this file are sample paths for the example.
+# They are not a record of the live server. Put the installed unit,
+# private config, and secret env file only on that server.
+# The process listens on the address in the config file. Do not change it to 0.0.0.0.
+# Do not put API keys in this unit. Put them in the env file named below.
+
+[Unit]
+Description=Seeed Wiki AI gateway
+After=network-online.target
+
+[Service]
+Type=simple
+User=wiki-ai
+Group=wiki-ai
+WorkingDirectory=/opt/wiki-ai-gateway
+Environment=WIKI_AI_GATEWAY_CONFIG=/etc/wiki-ai-gateway/gateway.config.json
+Environment=WIKI_AI_AGENT_FEEDBACK_ENABLED=true
+Environment=WIKI_AI_AGENT_SUPPORT_ENABLED=true
+EnvironmentFile=/etc/wiki-ai-gateway/gateway.env
+ExecStart=/usr/bin/node /opt/wiki-ai-gateway/gateway.cjs
+UMask=0077
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -76,7 +76,7 @@ LeRobot proporciona el script `convert_dataset_v21_to_v30` para migrar un conjun
     <h4>Identifica el conjunto de datos y el ID del repositorio</h4>
     <p className="rebot-step-label">Paso 1</p>
 
-Confirma el ID del repositorio del conjunto de datos en Hugging Face Hub con el formato `<HF_USER/DATASET_ID>` y confirma que el conjunto de datos usa el formato v2.1.
+Confirma el ID del repositorio del conjunto de datos en Hugging Face Hub con el formato `<HF_USER/DATASET_ID>` y comprueba que el conjunto de datos use el formato v2.1.
 
 </div>
 </section>
@@ -87,10 +87,10 @@ Confirma el ID del repositorio del conjunto de datos en Hugging Face Hub con el 
     <h4>Ejecuta el comando de migración</h4>
     <p className="rebot-step-label">Paso 2</p>
 
-Ejecuta el siguiente comando en un entorno con LeRobot instalado para convertir el conjunto de datos v2.1 alojado en el Hub a v3.0:
+Ejecuta el siguiente comando en un entorno con LeRobot instalado para convertir a v3.0 el conjunto de datos v2.1 alojado en el Hub:
 
 ```bash
-python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id=<HF_USER/DATASET_ID>
+python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id="HF_USER/DATASET_ID"
 ```
 
 </div>
@@ -102,7 +102,7 @@ python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id=<HF_USER/DATASET_
     <h4>Comprueba los archivos migrados</h4>
     <p className="rebot-step-label">Paso 3</p>
 
-Después de la conversión, comprueba que los fragmentos agrupados, como `file-000.parquet` y `file-000.mp4`, aparezcan en el directorio del conjunto de datos y confirma que `meta/episodes/*` se haya actualizado a Parquet dividido en bloques que contienen las duraciones, tareas y desplazamientos de bytes y fotogramas de cada episodio.
+Después de la conversión, comprueba que aparezcan fragmentos agrupados como `file-000.parquet` y `file-000.mp4` en el directorio del conjunto de datos, y confirma que `meta/episodes/*` se haya actualizado a Parquet fragmentado que contiene las duraciones, tareas y desplazamientos de bytes y fotogramas de cada episodio.
 
 </div>
 </section>
@@ -119,7 +119,7 @@ Después de la conversión, comprueba que los fragmentos agrupados, como `file-0
 | --- | --- |
 | Archivos Parquet por episodio (`episode_000000.parquet`, `episode_000001.parquet`, …) | Fragmentos Parquet agrupados (`file-000.parquet`, …) |
 | Archivos MP4 por episodio (`episode_000000.mp4`, `episode_000001.mp4`, …) | Fragmentos MP4 agrupados (`file-000.mp4`, …) |
-| Ruta existente de metadatos de episodios `meta/episodes/*` | Actualizada a Parquet dividido en bloques que contienen las duraciones, tareas y desplazamientos de bytes y fotogramas de cada episodio |
+| Ruta existente de metadatos de episodios `meta/episodes/*` | Actualizada a Parquet fragmentado que contiene las duraciones, tareas y desplazamientos de bytes y fotogramas de cada episodio |
 
 </div>
 
@@ -230,7 +230,7 @@ lerobot-edit-dataset \
 
 ## Eliminar características
 
-Si solo necesitas las imágenes de la cámara de la muñeca, puedes eliminar la característica de la cámara superior. Este ejemplo elimina `observation.images.top` del conjunto de datos.
+Si solo necesitas las imágenes de la cámara de muñeca, puedes eliminar la característica de la cámara superior. Este ejemplo elimina `observation.images.top` del conjunto de datos.
 
 ```bash
 lerobot-edit-dataset \
@@ -241,7 +241,7 @@ lerobot-edit-dataset \
 
 ## Convertir a vídeo
 
-Codifica fotogramas de imágenes en vídeo en un nuevo conjunto de datos. Esto puede reducir el uso de almacenamiento y mejorar el rendimiento de lectura.
+Codifica fotogramas de imágenes como vídeo en un nuevo conjunto de datos. Esto puede reducir el uso de almacenamiento y mejorar el rendimiento de lectura.
 
 <div className="rebot-step-flow">
 
@@ -254,7 +254,7 @@ Codifica fotogramas de imágenes en vídeo en un nuevo conjunto de datos. Esto p
 <Tabs defaultValue="local-folder">
 <TabItem value="local-folder" label="Guardar en una carpeta local">
 
-Configura el directorio de salida con `--new_root`. El resultado permanece en el equipo local.
+Configura el directorio de salida con `--new_root`. El resultado permanece local.
 
 ```bash
 # Local-only: Save to a custom output directory (no hub push)
@@ -267,7 +267,7 @@ lerobot-edit-dataset \
 </TabItem>
 <TabItem value="new-id" label="Usar un nuevo ID de conjunto de datos">
 
-Configura el ID del conjunto de datos resultante con `--new_repo_id`. Los archivos permanecen en el equipo local.
+Configura el ID del conjunto de datos resultante con `--new_repo_id`. Los archivos permanecen locales.
 
 ```bash
 # Save with new repo_id (local storage)
@@ -328,7 +328,7 @@ lerobot-edit-dataset \
     --operation.rgb_encoder.crf 30
 ```
 
-#### Establecer procesos paralelos
+#### Configurar procesos paralelos
 
 ```bash
 # Convert with multiple workers for parallel processing
@@ -354,7 +354,7 @@ lerobot-edit-dataset \
 
 | Opción | Propósito |
 | --- | --- |
-| `--new_root` | Directorio de salida local personalizado. |
+| `--new_root` | Directorio local de salida personalizado. |
 | `--operation.rgb_encoder.vcodec` | Códec de vídeo RGB, como `h264`, `hevc` o `libsvtav1`. |
 | `--operation.rgb_encoder.pix_fmt` | Formato de píxeles de vídeo RGB, como `yuv420p`. |
 | `--operation.rgb_encoder.g` | Intervalo entre fotogramas clave. |
@@ -417,6 +417,6 @@ lerobot-dataset-viz \
 ## Preguntas frecuentes
 
 - Obtén la herramienta utilizada en esta guía del [repositorio de Seeed LeRobot](https://github.com/Seeed-Projects/lerobot.git). Otras versiones pueden utilizar comandos o formatos de conjuntos de datos diferentes.
-- Si la salida del terminal no se ha actualizado durante un tiempo, pulsa Enter para comprobar si hay nueva salida. Las operaciones con conjuntos de datos comprimidos pueden tardar. Observa la barra de progreso.
+- Si la salida del terminal no se ha actualizado durante un tiempo, pulsa Intro para comprobar si hay nueva salida. Las operaciones con conjuntos de datos comprimidos pueden tardar. Observa la barra de progreso.
 
 Consulta la [documentación de las herramientas de conjuntos de datos de LeRobot](https://huggingface.co/docs/lerobot/using_dataset_tools).
