@@ -942,6 +942,48 @@ html[data-theme='dark'] .course-path-item.active {
   inherits: true;
 }
 
+.rebot-purchase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1.1rem 0 1.35rem;
+}
+
+.rebot-purchase .rebot-buy-button-group {
+  margin: 0;
+}
+
+.rebot-purchase button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.rebot-purchase-options:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.rebot-purchase--compact {
+  display: inline-flex;
+  align-items: flex-start;
+  margin: 0;
+  vertical-align: middle;
+}
+
+.rebot-purchase--compact .rebot-buy-button {
+  min-height: 2rem;
+  padding: 0.3rem 0.65rem;
+  gap: 0.3rem;
+  font-size: 0.875rem;
+}
+
+.rebot-purchase--compact .rebot-purchase-options {
+  justify-content: flex-start;
+}
+
 .rebot-buy-button-group {
   --rebot-buy-angle: 0deg;
   position: relative;

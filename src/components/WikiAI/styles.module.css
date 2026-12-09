@@ -556,6 +556,9 @@
 }
 
 .actionIconButton:focus-visible,
+.sourceToggle:focus-visible,
+.sourceIdLink:focus-visible,
+a.sourceName:focus-visible,
 .supportEntryButton:focus-visible,
 .supportBack:focus-visible,
 .supportPrimary:focus-visible,
@@ -833,17 +836,14 @@
 
 .evidencePlain {
   margin: 0 0.12em;
-  border: 1px solid #5c6b73;
-  background: transparent;
   color: #5c6b73;
   font-size: 0.7em;
   font-weight: 600;
   line-height: 0;
   vertical-align: super;
+  text-decoration: none;
   white-space: nowrap;
   cursor: default;
-  text-decoration: none;
-  pointer-events: none;
 }
 
 .markdown :global(p) > :global(code),
@@ -1008,8 +1008,9 @@
 
 .sourceLine {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   min-width: 0;
 }
 
@@ -1026,6 +1027,127 @@
   color: var(--ifm-color-emphasis-700);
   font-size: 12px;
   line-height: 1.4;
+}
+
+.sourceToggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  min-height: 32px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sourceToggleLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sourceCount {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-emphasis-800);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sourceChevron {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin-left: auto;
+  transition: transform 120ms ease;
+}
+
+.sourceChevronOpen {
+  transform: rotate(180deg);
+}
+
+.sourcePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sourcePanel[hidden] {
+  display: none;
+}
+
+.sourceCardRich {
+  align-items: flex-start;
+  overflow: visible;
+}
+
+.sourceIds {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  max-width: 100%;
+}
+
+.sourceIdLink {
+  flex: 0 0 auto;
+  color: var(--seeed-deep-teal, #003a4a);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.sourceIdLink:hover,
+.sourceIdLink:focus-visible {
+  text-decoration: underline;
+}
+
+.sourceName {
+  flex: 1 1 8rem;
+  min-width: 0;
+  color: inherit;
+  font-size: 14px;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+a.sourceName:hover,
+a.sourceName:focus-visible {
+  text-decoration: underline;
+}
+
+.sourceHost {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 12px;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .confirmBackdrop {
@@ -1229,8 +1351,6 @@
 }
 
 :global(html[data-theme='dark']) .evidencePlain {
-  border-color: #c5d0d6;
-  background: transparent;
   color: #c5d0d6;
 }
 
@@ -1321,7 +1441,8 @@
 
   .launcher,
   .panel,
-  .panelHidden {
+  .panelHidden,
+  .sourceChevron {
     animation: none;
     transition: none;
   }
@@ -1354,6 +1475,11 @@
   .controlLabel {
     width: auto;
     flex-basis: auto;
+  }
+
+  .sourceLine,
+  .sourceIds {
+    flex-wrap: wrap;
   }
 
   .thinking,
@@ -1402,13 +1528,25 @@
   cursor: pointer;
 }
 
-:global(html[data-theme='dark']) .sourceId {
+:global(html[data-theme='dark']) .sourceId,
+:global(html[data-theme='dark']) .sourceIdLink {
   color: #d5dde2;
 }
 
 :global(html[data-theme='dark']) .sourceNote,
+:global(html[data-theme='dark']) .sourceHost,
 :global(html[data-theme='dark']) .confirmBody {
   color: #b7c3ca;
+}
+
+:global(html[data-theme='dark']) .sourceCount {
+  color: var(--ifm-font-color-base);
+}
+
+:global(html[data-theme='dark']) .sourceToggle:focus-visible,
+:global(html[data-theme='dark']) .sourceIdLink:focus-visible,
+:global(html[data-theme='dark']) a.sourceName:focus-visible {
+  outline-color: #d5dde2;
 }
 
 :global(html[data-theme='dark']) .confirmBackdrop {

@@ -387,7 +387,7 @@ describe('Thinking model selection', () => {
       },
     });
     assert.equal(payload.version, WIKI_AI_VERSION);
-    assert.equal(payload.version, '0.4.6-wiki-ai-chat-poc');
+    assert.equal(payload.version, '0.4.7-wiki-ai-chat-poc');
     assert.equal(payload.turns[0].model, 'pro');
     assert.equal(JSON.stringify(payload).includes('gemini-secret'), false);
     assert.equal(JSON.stringify(payload).includes('modelId'), false);

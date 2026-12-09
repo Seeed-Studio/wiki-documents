@@ -14,6 +14,7 @@ createdAt: '2026-09-24'
 url: https://wiki.seeedstudio.com/cn/sensecraft_robotics_rebot_arm_102_b601_dm/
 updatedAt: '2026-09-24'
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 本教程使用 reBot Arm 102（主臂）和 B601 DM（从臂）配合 SenseCraft Robotics，介绍从项目创建、设备设置、数据采集到模型训练和运行的完整流程。
 文中使用“将物品从 A 点夹取并放置到 B 点”作为示例任务，仅用于说明操作方法。实际使用时，用户可以根据需求设计应用场景，例如物体分拣、搬运、装箱、按键或插拔等。
@@ -48,7 +49,7 @@ updatedAt: '2026-09-24'
 
 | 分类 | 主臂：reBot Arm 102 | 从臂：B601 DM |
 |---|---|---|
-| 机械臂 | reBot Arm 102 ×1  🔗[立即购买](https://detail.tmall.com/item.htm?abbucket=0&id=1049936833505&mi_id=0000-Yz_bGdBDDSknsQpXk0w18lPzoEp-CuO8B1i-vnH5Ak&ns=1&skuId=6284021463060&spm=a21xtw.29978518.smart_flow.12.45a4262e14Flrn&xxc=taobaoSearch&utm_source=sensecraft_wiki&utm_medium=socil) | reBot Arm B601-DM 组装套件（含夹爪组装版本，带电源）×1  🔗[立即购买](https://detail.tmall.com/item.htm?id=1042412233386&mi_id=0000Tzgf56Ahe5TEREo2RwCfxjt6ShkRlY9Js5w8wxbwScA&skuId=6073790464610&spm=a21xtw.29978518.0.0&xxc=shop&utm_source=sensecraft_wiki&utm_medium=socil) |
+| 机械臂 | reBot Arm 102 ×1  🔗[立即购买](https://detail.tmall.com/item.htm?abbucket=0&id=1049936833505&mi_id=0000-Yz_bGdBDDSknsQpXk0w18lPzoEp-CuO8B1i-vnH5Ak&ns=1&skuId=6284021463060&spm=a21xtw.29978518.smart_flow.12.45a4262e14Flrn&xxc=taobaoSearch&utm_source=sensecraft_wiki&utm_medium=socil) | reBot Arm B601-DM 组装套件（含夹爪组装版本，带电源）×1  🔗<ArmPurchaseButtons compact product="B601-DM" tmallUrl="https://detail.tmall.com/item.htm?id=1042412233386&amp;mi_id=0000Tzgf56Ahe5TEREo2RwCfxjt6ShkRlY9Js5w8wxbwScA&amp;skuId=6073790464610&amp;spm=a21xtw.29978518.0.0&amp;xxc=shop&amp;utm_source=sensecraft_wiki&amp;utm_medium=socil" /> |
 | 电源 | 12V/2A电源适配器 ×1 | 24 V / 15 A 电源及电源线 ×1  |
 | 数据线 | USB-C 数据线 ×1 | USB-C 数据线 ×1 |
 | 通信与供电组件 | — | USB-CAN 驱动板 ×1 <br />信号/电源分离板 ×1 |

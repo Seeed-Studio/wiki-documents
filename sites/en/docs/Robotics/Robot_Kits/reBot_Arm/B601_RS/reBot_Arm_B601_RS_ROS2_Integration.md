@@ -1,11 +1,11 @@
 ---
-description: This tutorial shows how to set up the ROS2 control workspace for the reBot Arm B601-RS, including SocketCAN connection, arm control, RViz visualization, and MoveIt 2 integration.
+description: Set up the reBot Arm B601-RS, a 6-DoF robot arm with official ROS 2 support. Configure SocketCAN, visualize the arm in RViz, and plan motion with MoveIt 2.
 image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp
-title: B601-RS with ROS2
+title: reBot Arm B601-RS ROS 2 Integration
 keywords:
   - reBot Arm
   - B601-RS
-  - ROS2
+  - ROS 2
   - Humble
   - Jazzy
   - SocketCAN
@@ -24,14 +24,22 @@ updatedAt: '2026-11-19'
 url: https://wiki.seeedstudio.com/rebot_arm_b601_rs_ros2_integration/
 ---
 import '/src/css/rebot-wiki-style.css';
+import '/src/css/soarm101-pinocchio-style.css';
+import TabItem from '@theme/TabItem';
+import Ros2GuideTabs from '@site/src/components/robotics/Ros2GuideTabs';
 
 
-# reBot Arm B601-RS ROS2 Integration
+<div className="rebot-page">
 
-<div align="center">
-    <img width={800}
-    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" />
-</div>
+<p className="eyebrow">reBot Arm / Control &amp; motion planning</p>
+
+# reBot Arm B601-RS ROS 2 Integration
+
+<figure className="image-frame">
+  <img width={5507} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" />
+</figure>
+
+<div className="text--center margin-vert--md">
 
 <div className="rebot-buy-button-group">
   <span className="rebot-buy-button-glow" aria-hidden="true"></span>
@@ -43,10 +51,11 @@ import '/src/css/rebot-wiki-style.css';
     </svg>
   </a>
 </div>
+</div>
 
-<p align="center">
-    <a href="./LICENSE">
-        <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
+<p className="text--center">
+    <a href="https://github.com/Seeed-Projects/reBotArmController_ROS2/blob/main/src/rebotarmcontroller/package.xml">
+        <img src="https://img.shields.io/badge/rebotarmcontroller-Apache%202.0-blue.svg" alt="rebotarmcontroller package license: Apache-2.0" />
     </a>
     <img src="https://img.shields.io/badge/ROS2-Humble | Jazzy-blue.svg" alt="ROS2 Humble | Jazzy" />
     <img src="https://img.shields.io/badge/Python-3.10%2B-blue.svg" alt="Python Version" />
@@ -54,39 +63,108 @@ import '/src/css/rebot-wiki-style.css';
     <img src="https://img.shields.io/badge/Platform-Ubuntu%2022.04+-orange.svg" alt="Platform" />
 </p>
 
-<p align="center">
-  <strong>ROS2 Control · SocketCAN · RViz Visualization · MoveIt 2 Support · Gravity Compensation</strong>
+<p className="text--center">
+  <strong>ROS 2 Control · SocketCAN · RViz Visualization · MoveIt 2 Support · Gravity Compensation</strong>
 </p>
 
-This tutorial shows how to control the reBot Arm B601-RS through the ROS2 workspace `rebotarm_ros2`. The workspace wraps the `reBotArm_control_py` Python SDK, including Pinocchio-based inverse kinematics, trajectory planning, and gravity compensation, into ROS2 topics, services, and actions. This makes it easier to use upper-level planning, RViz visualization, gravity compensation, gripper control, and custom application development.
+The reBot Arm B601-RS is an open-source 6-DoF robotic arm with a 2.5 kg rated payload, ±0.1 mm repeatability, and 754 mm reach. With Seeed Studio's official ROS 2 packages, developers get ready-to-use ROS 2 interfaces, Pinocchio-based kinematics, gravity compensation, and MoveIt 2 integration—reducing setup time and making it easier to move from simulation to real-world tasks such as grasping and trajectory planning.
+
+This guide walks you through connecting the arm via SocketCAN, visualizing it in RViz, and using MoveIt 2 for motion planning in simulation and on the physical arm.
 
 :::note
 This tutorial uses `Ubuntu 24.04 + ROS2 Jazzy` as the main reference environment. ROS2 Humble / Ubuntu 22.04 can follow the same workflow.
 :::
 
-<p align="center">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/ros2/MoveIt2_RS.gif" alt="reBot Arm B601-RS MoveIt 2 demo" />
-</p>
+<nav className="rebot-step-flow soarm-learning-path" aria-label="From hardware setup to motion planning">
+<div className="soarm-pino-step-header">From hardware setup to motion planning</div>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">1</span>
+  <div className="rebot-step-content">
+    <h4><a href="#specifications">Check the arm specifications</a></h4>
+    <p className="rebot-step-label">Preparation</p>
+    <p>Check the payload, reach, and parts list for the B601-RS.</p>
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">2</span>
+  <div className="rebot-step-content">
+    <h4><a href="#wiring">Connect the arm</a></h4>
+    <p className="rebot-step-label">Hardware</p>
+    <p>Follow the wiring diagram for power and CAN communication.</p>
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">3</span>
+  <div className="rebot-step-content">
+    <h4><a href="#installation-steps">Build the ROS 2 workspace</a></h4>
+    <p className="rebot-step-label">Environment</p>
+    <p>Install the dependencies, clone the ROS 2 packages, and build the workspace.</p>
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">4</span>
+  <div className="rebot-step-content">
+    <h4><a href="#quick-start">Start the ROS 2 nodes</a></h4>
+    <p className="rebot-step-label">Bringup</p>
+    <p>Choose the full system, RViz visualization, or the control node alone.</p>
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">5</span>
+  <div className="rebot-step-content">
+    <h4><a href="#basic-control-examples">Control the arm and gripper</a></h4>
+    <p className="rebot-step-label">Control</p>
+    <p>Read the arm state, send a joint target, and open or close the gripper.</p>
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">6</span>
+  <div className="rebot-step-content">
+    <h4><a href="#moveit-2">Plan motion with MoveIt 2</a></h4>
+    <p className="rebot-step-label">Motion planning</p>
+    <p>Plan a trajectory in RViz and try it in simulation before running it on the arm.</p>
+  </div>
+</section>
+
+</nav>
+
+<figure className="image-frame">
+  <img width={848} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/ros2/MoveIt2_RS.gif" alt="reBot Arm B601-RS MoveIt 2 demo" />
+  <figcaption>MoveIt 2 · Motion planning in RViz and execution on the physical arm</figcaption>
+</figure>
 
 ## Project Features
 
-1. **Standard ROS2 Interfaces**  
-   Provides common interfaces such as `/rebotarm/joint_states`, `/rebotarm/arm_status`, `FollowJointTrajectory`, `GripperCommand`, and `MoveToPose`.
+- **ROS 2 interfaces for the arm and gripper**
 
-2. **Ready-to-use Kinematics, Trajectory Planning, and Gravity Compensation Nodes**  
-   Provides out-of-the-box forward/inverse kinematics, trajectory planning, gravity compensation, and RViz visualization support.
+  Seeed Studio’s ROS 2 workspace wraps the reBot Arm Python SDK and exposes joint states, arm status, trajectory execution, and gripper control through ROS 2 topics, services, and actions. See [Common APIs](#common-apis) for the available interfaces.
+- **Kinematics and gravity compensation**
 
-3. **MoveIt 2 Integration**  
-   Includes MoveIt 2 configuration and application demos, supporting simulated planning through the RViz MotionPlanning plugin and real hardware execution through the hardware control node.
+  Once the workspace is built, the ROS 2 integration provides forward and inverse kinematics, trajectory planning, and gravity compensation through the reBot Arm SDK.
+- **MoveIt 2 Integration**
+
+  Start with the [MoveIt 2 simulation](#use-moveit-in-simulation) to try motion planning in RViz. When the physical arm is connected, use the [hardware setup](#use-moveit-with-rebotarm-hardware) to execute trajectories through the ROS 2 hardware control node.
 
 ## Specifications
 
-The hardware for this tutorial is provided by [Seeed Studio](https://www.seeedstudio.com/).
+The reBot Arm B601-RS has six arm degrees of freedom (6 DoF) and a separately controlled gripper. The [official ROS 2 workspace](https://github.com/Seeed-Projects/reBotArmController_ROS2) provides the B601-RS robot model (URDF/Xacro), a hardware control node, and MoveIt 2 configurations. For physical arm control, build the workspace on a compatible Ubuntu host and connect via SocketCAN.
+
+[View the reBot Arm B601-RS assembled kit](https://www.seeedstudio.com/reBot-Arm-B601-RS-Assembled-Kit-with-Gripper-p-6865.html)
 
 | Parameter | Specification |
 |---|---|
 | Robot Arm Model | reBot Arm B601-RS |
-| Degrees of Freedom | 6-DOF + Gripper |
+| Degrees of Freedom | 6 DoF + independent gripper |
+| ROS 2 Support | Official ROS 2 packages for hardware control, URDF/Xacro, RViz, and MoveIt 2 |
+| Rated payload | 2.5 kg |
+| Repeatability | ±0.1 mm |
+| Maximum reach | 754 mm |
 | Communication | CAN |
 | Default CAN Channel | `can0` |
 | Default Arm Control Mode | `mit` |
@@ -95,25 +173,64 @@ The hardware for this tutorial is provided by [Seeed Studio](https://www.seeedst
 
 ## Bill of Materials (BOM)
 
-| Component | Quantity | Included |
+| Equipment | Quantity | Sourcing |
 |---|---|---|
-| reBot Arm B601-RS Robotic Arm | 1 | ✅ |
-| Gripper | 1 | ✅ |
-| CAN Adapter | 1 | ✅ |
-| Power Adapter | 1 | ✅ |
-| Communication Cable | 1 | ✅ |
-| Ubuntu Host PC | 1 | Self-prepared |
+| reBot Arm B601-RS with gripper | 1 | Included in the B601-RS assembled kit. |
+| CAN adapter | 1 | Check the selected kit’s part list for the adapter. |
+| Communication cable | 1 | Check the cable requirements for your CAN adapter. |
+| 48 V, 12.5 A power supply | 1 | Sold separately with the assembled kit. Check the selected bundle for inclusion. |
+| G-clamp | 1 | Sold separately with the assembled kit. Check the selected bundle for inclusion. |
+| Ubuntu host PC | 1 | User-supplied. |
+
+This table lists the equipment used in the tutorial. Items included with the arm vary by kit. Check the [product page](https://www.seeedstudio.com/reBot-Arm-B601-RS-Assembled-Kit-with-Gripper-p-6865.html) for the package contents and required accessories.
 
 ## Wiring
 
-1. Connect the CAN adapter to the robot arm CAN bus.
-2. Connect the gripper motor to the same CAN bus.
-3. Power on the robot arm and connect the CAN adapter to the host.
-4. Confirm that the host recognizes the CAN interface:
+<div className="rebot-step-flow" role="list">
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
+
+Connect the CAN adapter to the robot arm CAN bus.
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
+
+Connect the gripper motor to the same CAN bus.
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+<div className="rebot-step-content">
+
+Power on the robot arm and connect the CAN adapter to the host.
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">4</span>
+<div className="rebot-step-content">
+
+Confirm that the host recognizes the CAN interface:
 
 ```bash
 ip -br link
 ```
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">5</span>
+<div className="rebot-step-content">
 
 Bring up the CAN interface:
 
@@ -123,6 +240,11 @@ sudo ip link set can0 type can bitrate 1000000
 sudo ip link set can0 up
 ip -details link show can0
 ```
+
+</div>
+</section>
+
+</div>
 
 ## Environment Requirements
 
@@ -134,9 +256,22 @@ ip -details link show can0
 
 ## Installation Steps
 
+<div className="rebot-step-flow" role="list">
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">0</span>
+<div className="rebot-step-content">
+
 ### Step 0. Complete Basic Robot Arm Preparation
 
 Before starting the ROS2 integration, please complete the [reBot Arm B601-RS Quick Start](https://wiki.seeedstudio.com/rebot_b601_rs_getting_started/), including assembly, motor ID configuration, zero-position initialization, and other basic preparation.
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
 
 ### Step 1. Install the ROS2 Version for Your Ubuntu System
 
@@ -145,6 +280,13 @@ Please refer to the Seeed Studio Wiki ROS2 installation guide or the official RO
 - [ROS2 Jazzy Ubuntu Installation](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html)
 - [ROS2 Humble Ubuntu Installation](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
 - [Seeed Studio Wiki ROS2 Humble Installation](https://wiki.seeedstudio.com/install_ros2_humble/)
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
 
 ### Step 2. Install Build Tools and ROS Dependencies
 
@@ -169,6 +311,13 @@ source /opt/ros/${ROS_DISTRO}/setup.bash
 python3 -c "import pinocchio; print('pinocchio', pinocchio.__version__)"
 ```
 
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+<div className="rebot-step-content">
+
 ### Step 3. Clone the Code Repository
 
 This tutorial uses `~/rebotarm_ros2` as the workspace directory and the official Seeed-Projects repository:
@@ -181,7 +330,12 @@ cd ~/rebotarm_ros2
 
 If you cloned into another directory, replace every `~/rebotarm_ros2` below with its absolute path. Relative paths such as `third_party`, `src`, and `install` are relative to the workspace root.
 
+</div>
+</section>
 
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">4</span>
+<div className="rebot-step-content">
 
 ### Step 4. Install motorbridge
 
@@ -197,6 +351,13 @@ If you use Ubuntu 22.04 / ROS2 Humble, you can usually remove `--break-system-pa
 python3 -m pip install --user --index-url https://pypi.org/simple motorbridge
 ```
 
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">5</span>
+<div className="rebot-step-content">
+
 ### Step 5. Get the Low-level SDK
 
 ```bash
@@ -204,6 +365,13 @@ cd ~/rebotarm_ros2
 mkdir -p third_party
 git clone https://github.com/Seeed-Projects/reBotArm_control_py.git third_party/reBotArm_control_py
 ```
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">6</span>
+<div className="rebot-step-content">
 
 ### Step 6. Build the Workspace
 
@@ -234,15 +402,26 @@ rebotarmcontroller MoveTo
 rebotarmcontroller MoveToPose
 ```
 
+</div>
+</section>
+
+</div>
+
 ## Quick Start
 
 :::caution
 Before using the robot arm, note the following: **The robot arm controller has a high degree of freedom. Before enabling the controller or powering the arm, make sure the workspace is clear of people and obstacles. Review every motion command carefully to avoid accidents. Dangerous operation is strictly prohibited; you are responsible for any consequences.**
 :::
 
-### Start the Full System
-
 In each new terminal, enter the workspace and source both ROS2 and the workspace environment. Commands below use `/opt/ros/jazzy/setup.bash`; for ROS2 Humble, use `/opt/ros/humble/setup.bash` instead.
+
+Choose one launch option below. Start only one driver for the same arm.
+
+<Ros2GuideTabs defaultValue="full" anchors={{ full: ['start-the-full-system'], rviz: ['start-rviz-visualization'], driver: ['start-only-the-control-node'] }}>
+
+<TabItem value="full" label="Full system">
+
+### Start the Full System
 
 First confirm that the CAN interface is up:
 
@@ -269,6 +448,10 @@ If you only use B601-RS for a long time, you can manually change `default_model`
 ros2 launch rebotarm_bringup bringup.launch.py channel:=can0
 ```
 
+</TabItem>
+
+<TabItem value="rviz" label="With RViz">
+
 ### Start RViz Visualization
 
 ```bash
@@ -282,6 +465,10 @@ If the model appears too small in RViz, adjust the view from the `Views` panel o
 - Adjust `Distance`, for example to `1.0` or `1.5`
 - Confirm that `Fixed Frame` is set to `base_link`
 
+</TabItem>
+
+<TabItem value="driver" label="Control node only">
+
 ### Start Only the Control Node
 
 If URDF and RViz are not needed:
@@ -291,6 +478,10 @@ ros2 launch rebotarm_bringup driver.launch.py model:=rs channel:=can0
 ```
 
 Use ros launch to start the node, because the launch file passes the hardware configuration from `rebotarm_bringup/config`.
+
+</TabItem>
+
+</Ros2GuideTabs>
 
 ## ROS2 Namespace
 
@@ -361,6 +552,12 @@ ros2 topic echo /rebotarm/arm_status --once
 
 ## Basic Control Examples
 
+<div className="rebot-step-flow" role="list">
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
+
 ### 1. Start the Control Node and Check Its State
 
 **Terminal A: start the control node and keep it running.** It handles topic, service, and action requests continuously. If `bringup.launch.py` or `driver.launch.py` is already running from Quick Start, keep that terminal open; do not start a second driver for the same arm.
@@ -393,6 +590,13 @@ The control node automatically enables the arm and starts its control loop after
 ros2 service call /rebotarm/enable std_srvs/srv/Trigger "{}"
 ```
 
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
+
 ### 2. Move to an End-effector Pose
 
 ```bash
@@ -402,6 +606,13 @@ ros2 action send_goal /rebotarm/move_to_pose rebotarm_msgs/action/MoveToPose \
 
 The `move_to_pose` action is executed by the SDK end-pose controller. The B601-RS arm control mode defaults to `mit` in `rebotarm_hardware.yaml`.
 
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+<div className="rebot-step-content">
+
 ### 3. Send a Joint Target
 
 ```bash
@@ -410,6 +621,13 @@ ros2 action send_goal /rebotarm/follow_joint_trajectory \
   "{trajectory: {joint_names: ['joint1','joint2','joint3','joint4','joint5','joint6'],
     points: [{positions: [0.1,0,0,0,0,0], time_from_start: {sec: 5}}]}}"
 ```
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">4</span>
+<div className="rebot-step-content">
 
 ### 4. Control the Gripper
 
@@ -424,12 +642,24 @@ You can also send an explicit gripper motor position:
 ros2 service call /rebotarm/gripper/set rebotarm_msgs/srv/SetGripper "{position: 5.0}"
 ```
 
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">5</span>
+<div className="rebot-step-content">
+
 ### 5. Safe Home and Disable
 
 ```bash
 ros2 service call /rebotarm/safe_home std_srvs/srv/Trigger
 ros2 service call /rebotarm/disable std_srvs/srv/Trigger
 ```
+
+</div>
+</section>
+
+</div>
 
 ## Demo Examples
 
@@ -620,6 +850,10 @@ rebotarm_moveit_demos pick_place
 
 MoveIt planning can be used through the RViz GUI or by calling nodes, in both simulation and real scenes.
 
+<Ros2GuideTabs defaultValue="simulation" anchors={{ simulation: ['use-moveit-in-simulation'], hardware: ['use-moveit-with-rebotarm-hardware'] }}>
+
+<TabItem value="simulation" label="Simulation">
+
 #### Use MoveIt in Simulation
 
 MoveIt uses the ros2_control virtual hardware interface for RViz simulation:
@@ -649,6 +883,10 @@ To run the MoveIt environment without RViz:
 ros2 launch rebotarm_moveit_config demo.launch.py model:=rs use_rviz:=false
 ```
 
+</TabItem>
+
+<TabItem value="hardware" label="Physical arm">
+
 #### Use MoveIt with reBotArm Hardware
 
 For real scenes, start the hardware control node first, then start the MoveIt environment for real hardware:
@@ -670,12 +908,51 @@ ros2 launch rebotarm_moveit_config hardware.launch.py model:=rs
 Before running any demo on real hardware, make sure the robot arm workspace is clear of people and obstacles, verify the planned path in RViz first, and be ready to stop the controller at any time.
 :::
 
+</TabItem>
+
+</Ros2GuideTabs>
+
 #### Set a Goal and Execute in RViz
 
-1. In `MotionPlanning` → `Planning`, set `Start State` to `<current>` to plan from current joint feedback. If it already shows `<current>`, select `home`, then switch back to `<current>` and wait for the state to update.
-2. Set `Goal State` to `home`, then open `Joints` to adjust the target. If `home` is already selected, choose another option and select `home` again. **Confirm that the table heading says `Group joints of goal state` before editing.** If it says `Group joints of start state`, you are editing the start; return to `Planning` and select `Goal State` again.
-3. For an initial simulation check, set only goal `joint1` to about `10°` and leave the other joints at zero. Rotational joint values in the `Joints` editor use degrees; ROS joint states and trajectories use radians.
-4. Click `Plan`, inspect the preview, then click `Execute`. If the arm state changes after planning, plan again from the current state.
+<div className="rebot-step-flow" role="list">
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
+
+In `MotionPlanning` → `Planning`, set `Start State` to `<current>` to plan from current joint feedback. If it already shows `<current>`, select `home`, then switch back to `<current>` and wait for the state to update.
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
+
+Set `Goal State` to `home`, then open `Joints` to adjust the target. If `home` is already selected, choose another option and select `home` again. **Confirm that the table heading says `Group joints of goal state` before editing.** If it says `Group joints of start state`, you are editing the start; return to `Planning` and select `Goal State` again.
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+<div className="rebot-step-content">
+
+For an initial simulation check, set only goal `joint1` to about `10°` and leave the other joints at zero. Rotational joint values in the `Joints` editor use degrees; ROS joint states and trajectories use radians.
+
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">4</span>
+<div className="rebot-step-content">
+
+Click `Plan`, inspect the preview, then click `Execute`. If the arm state changes after planning, plan again from the current state.
+
+</div>
+</section>
+
+</div>
 
 In the ROS2 Humble RViz plugin, `Joints` edits whichever start or goal state was most recently updated. After setting `Start State` or finishing execution, confirm `Group joints of goal state` before editing again.
 
@@ -698,6 +975,12 @@ ros2 topic info /rebotarm/joint_states --verbose
 
 This example uses **mock simulation**: a simulated `ros2_control` hardware interface displays the robot and its motion in RViz without simulating physical contact. The demo connects to the running MoveIt environment. `model:=rs` selects the robot model; it does not select simulation or real hardware.
 
+<div className="rebot-step-flow" role="list">
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
+
 **1. Terminal A: start simulation and keep it running.** If this simulation is already running, do not launch it again:
 
 ```bash
@@ -709,6 +992,13 @@ ros2 launch rebotarm_moveit_config demo.launch.py model:=rs
 
 For ROS2 Humble, replace `jazzy` with `humble` in these and subsequent commands. The demo drives the real arm only when you started the hardware driver and `hardware.launch.py` as described above. Do not run both environments together.
 
+</div>
+</section>
+
+<section className="rebot-step-item" role="listitem">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
+
 **2. Terminal B: run the rectangle demo.** After changing demo code, run `colcon build --symlink-install --packages-select rebotarm_moveit_demos rebotarm_moveit_config` from the workspace and source the environment again. You do not need to click `Plan` or `Execute` in RViz:
 
 ```bash
@@ -717,6 +1007,11 @@ source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 ros2 launch rebotarm_moveit_demos draw_square.launch.py model:=rs
 ```
+
+</div>
+</section>
+
+</div>
 
 `draw_square` first closes the gripper. After confirming success, it resets the arm, moves through the four corners of a coplanar rectangle, and returns to the first corner. If the gripper interface is unavailable or closing fails, the demo stops.
 
@@ -795,6 +1090,16 @@ In mock simulation, `pick_place` adds a virtual object to the planning scene. Sc
 | `rebotarm_moveit_demos/config/pick_place_rs.yaml` | Pick-place demo parameters |
 
 ## FAQ
+
+### What do I need to use ROS 2 with the reBot Arm B601-RS?
+
+Use a compatible Ubuntu host, Seeed Studio’s ROS 2 workspace, and a SocketCAN connection for the physical arm. This guide uses ROS 2 Jazzy on Ubuntu 24.04 as the main setup and ROS 2 Humble on Ubuntu 22.04 as a reference.
+
+### Can I try MoveIt 2 before connecting the reBot Arm B601-RS?
+
+Yes. The official workspace includes a B601-RS robot model and a MoveIt 2 simulation configuration for planning in RViz. Use the separate [hardware setup](#use-moveit-with-rebotarm-hardware) when you are ready to execute trajectories on the physical arm.
+
+[See MoveIt 2 simulation setup](#use-moveit-in-simulation)
 
 ### 1. `socketcan write failed: Network is down` appears at startup
 
@@ -914,7 +1219,7 @@ After sourcing Jazzy, you should see a path similar to `/opt/ros/jazzy/lib/pytho
 ## Contact
 
 - Technical Support: [Submit an Issue](https://github.com/Seeed-Projects/reBotArmController_ROS2/issues)
-- Project Repository: [Github](https://github.com/Seeed-Projects/reBotArmController_ROS2)
+- Project Repository: [Official reBot Arm ROS 2 workspace](https://github.com/Seeed-Projects/reBotArmController_ROS2)
 - Forum: [Seeed Studio Forum](https://forum.seeedstudio.com/)
 
 ## References
@@ -924,3 +1229,5 @@ After sourcing Jazzy, you should see a path similar to `/opt/ros/jazzy/lib/pytho
 - [ROS2 Jazzy Documentation](https://docs.ros.org/en/jazzy/)
 - [reBotArm_control_py](https://github.com/Seeed-Projects/reBotArm_control_py)
 - [MoveIt 2 Documentation](https://moveit.picknik.ai/main/index.html)
+
+</div>

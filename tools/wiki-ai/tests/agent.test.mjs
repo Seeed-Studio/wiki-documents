@@ -110,6 +110,38 @@ describe('Wiki Agent protocol', {concurrency: false}, () => {
     }
   });
 
+  it('lets a Wiki Agent chat preflight allow X-Wiki-AI-Features for a known origin', async () => {
+    const preflight = await request({
+      port,
+      method: 'OPTIONS',
+      path: '/api/wiki-ai/agent/chat',
+      headers: {
+        'Access-Control-Request-Method': 'POST',
+        'Access-Control-Request-Headers': 'content-type, accept, x-wiki-ai-features',
+      },
+    });
+    assert.equal(preflight.status, 204);
+    assert.equal(preflight.headers['access-control-allow-origin'], 'http://127.0.0.1:3000');
+    assert.equal(preflight.headers['access-control-allow-credentials'], 'true');
+    assert.match(preflight.headers['access-control-allow-methods'], /POST/);
+    assert.match(preflight.headers['access-control-allow-headers'], /X-Wiki-AI-Features/);
+    assert.equal(preflight.headers['access-control-allow-origin'].includes('*'), false);
+
+    const rejected = await request({
+      port,
+      method: 'OPTIONS',
+      path: '/api/wiki-ai/agent/chat',
+      headers: {
+        Origin: 'https://evil.example',
+        'Access-Control-Request-Method': 'POST',
+        'Access-Control-Request-Headers': 'x-wiki-ai-features',
+      },
+    });
+    assert.equal(rejected.status, 403);
+    assert.equal(rejected.headers['access-control-allow-origin'], undefined);
+    assert.equal(rejected.headers['access-control-allow-headers'], undefined);
+  });
+
   it('keeps the conversation token on the proxy and isolates visitors', async () => {
     const created = await request({port, method: 'POST', path: '/api/wiki-ai/agent/sessions', body: {}});
     assert.equal(created.status, 201);

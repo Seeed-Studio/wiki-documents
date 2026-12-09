@@ -14,6 +14,7 @@ createdAt: '2025-01-08'
 updatedAt: '2026-09-23'
 url: https://wiki.seeedstudio.com/cn/lerobot_so100m_new/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 import '/src/css/soarm101-pinocchio-style.css';
@@ -47,16 +48,7 @@ import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp" alt="SO-ARM100 和 SO-ARM101 机械臂套件" />
 </div>
 
-<div className="rebot-buy-button-group">
-  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
-  <a className="rebot-buy-button" href="https://detail.tmall.com/item.htm?id=877820346195" target="_blank" rel="noopener noreferrer">
-    <span>点击立即获取</span>
-    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
-      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
-      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
-    </svg>
-  </a>
-</div>
+<ArmPurchaseButtons product="SO-ARM101" tmallUrl="https://detail.tmall.com/item.htm?id=877820346195" />
 
 <p align="center">
     <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python Version" />
@@ -2848,7 +2840,7 @@ macOS：
 
 - [淘宝套件（SO-ARM100/101，含飞特舵机）](https://e.tb.cn/h.TIJ1zNXihBEKryj?tk=FZ3geR8dgOc)
 - [套件（SO-ARM100/101 边缘部署版）](https://e.tb.cn/h.hjAMlhf1Ecu3Gxm?tk=ayVT42813jp)
-- [SO-ARM101 套件](https://e.tb.cn/h.8omacUsSQKYTHmt?tk=R45uTT4pIVX)
+- SO-ARM101 套件：<ArmPurchaseButtons compact product="SO-ARM101" tmallUrl="https://e.tb.cn/h.8omacUsSQKYTHmt?tk=R45uTT4pIVX" />
 - [海外购买（搜 SO-ARM）](https://www.seeedstudio.com/)
 - [官方 GitHub（BOM/STL/URDF）](https://github.com/TheRobotStudio/SO-ARM100)
 套件已包含飞特舵机，**不需要单独购买舵机**；控制板/电源等也随套件提供（单独购买控制板可找客服或淘宝链接）。

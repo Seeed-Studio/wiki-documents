@@ -121,7 +121,7 @@ function agentCorsHeaders(origin) {
     Vary: 'Origin',
     'Access-Control-Allow-Credentials': 'true',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Accept',
+    'Access-Control-Allow-Headers': 'Content-Type, Accept, X-Wiki-AI-Features',
     'Access-Control-Max-Age': '600',
   };
 }

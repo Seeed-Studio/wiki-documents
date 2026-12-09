@@ -1,9 +1,9 @@
 import {toPublicErrorText} from './errors.mjs';
 import {readTurn} from './sessionState.mjs';
-import {safeSources} from './snapshot.mjs';
+import {projectedPublicTitle, safeSources} from './snapshot.mjs';
 import {readConversation} from '../storage/conversation.mjs';
 
-export const WIKI_AI_VERSION = '0.4.6-wiki-ai-chat-poc';
+export const WIKI_AI_VERSION = '0.4.7-wiki-ai-chat-poc';
 
 const INCOMPLETE_REASONS = new Set(['cancelled', 'tool-calls', 'length', 'content-filter', 'other', 'error']);
 const API_MODES = new Set(['mock', 'real', 'agent']);
@@ -321,6 +321,10 @@ function exportedSource(source) {
   const next = {title, url: source.url};
   if (source.id) {
     next.id = source.id;
+  }
+  const publicTitle = projectedPublicTitle(source.publicTitle, source.url);
+  if (publicTitle) {
+    next.publicTitle = publicTitle;
   }
   return next;
 }

@@ -64,10 +64,12 @@ const markdownComponents = {
 };
 
 export default function AssistantMarkdown() {
+  const t = useWikiT();
   const idKey = useAuiState((state) => knowledgeBaseIds(state.message && state.message.content).join('\n'));
+  const knowledgeTitle = t('cite.knowledgeHint');
   const citePlugin = useMemo(
-    () => knowledgeCitePlugin(idKey ? idKey.split('\n') : [], styles.evidencePlain),
-    [idKey],
+    () => knowledgeCitePlugin(idKey ? idKey.split('\n') : [], styles.evidencePlain, knowledgeTitle),
+    [idKey, knowledgeTitle],
   );
   const remarkPlugins = useMemo(() => [remarkGfm, citePlugin], [citePlugin]);
   return (
