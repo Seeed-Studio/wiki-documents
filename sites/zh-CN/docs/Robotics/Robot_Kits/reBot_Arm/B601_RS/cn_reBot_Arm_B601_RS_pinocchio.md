@@ -676,6 +676,85 @@ ENABLED_JOINTS = ["joint1"]  # 仅使能 joint1
 
 ---
 
+## 实机手动拖动与弹簧回位
+
+用手推动 B601-RS 的末端手柄，可以体验两种手感：案例 11 中，推得越快，阻尼越明显；案例 12 中，将手柄推离起始位置后，即使停住，也能感到朝起点回拉的力。
+
+**准备示例。** 在连接机械臂的 Linux 电脑上打开终端，进入平时存放项目的目录，单独下载包含这两个案例的 SDK 分支。后续命令都在新目录中运行。
+
+```bash
+git clone --branch codex/cartesian-damping https://github.com/Seeed-Projects/reBotArm_control_py.git reBotArm_control_py_demos
+cd reBotArm_control_py_demos
+uv sync --locked
+```
+
+:::caution 实机启动前
+完成前文的 CAN 配置和零点标定，退出其他电机控制程序。使用空夹爪，清空拖动和回零路径，并在零位备好支撑。预检和启动时都要托稳机械臂；拖动中也要能随时承接重量。
+:::
+
+每个案例都分为**只读预检**和**启动拖动**两步。默认接口为 `can0`；如果实际接在 `can1`，请在预检和启动命令末尾都加上 `--channel can1`。预检会读取约 1 秒的六轴反馈。看到「只读反馈通过」并正常退出后，再运行启动命令。读不到反馈时，先核对电源和 CAN 接口；若提示关节偏移超过 0.5°，托稳后重新预检。
+
+<div className="rebot-step-flow">
+<section className="rebot-step-item rebot-step-item--caution">
+<span className="rebot-step-number">11</span>
+<div className="rebot-step-content">
+<h4>手动拖动，比较快推和慢推的阻力</h4>
+<p className="rebot-step-label">Demo 11 · 11_rs_hand_guided_damping.py</p>
+
+先托稳手柄，运行预检：
+
+```bash
+uv run python example/11_rs_hand_guided_damping.py --preflight
+```
+
+预检通过后，启动案例：
+
+```bash
+uv run python example/11_rs_hand_guided_damping.py
+```
+
+1. 等终端显示「手动拖动已就绪」和 `ON`。握住手柄，沿同一方向慢慢推一小段，停稳后，再稍快地重复同一动作。
+2. 对照手感和终端里的末端线速度（m/s）、最大附加阻尼力矩（N·m）。稍快地推时阻力通常更明显；停稳后，附加阻尼力矩应接近零。
+3. 保持手臂静止，在运行脚本的终端输入 `off` 并回车。再做一次相同的动作，感受只保留重力补偿时的阻力。停稳后输入 `on` 并回车，即可恢复阻尼。
+4. 体验结束后，按下文「回零并退出」操作。等程序退出后再启动案例 12。
+
+</div>
+</section>
+<section className="rebot-step-item rebot-step-item--caution">
+<span className="rebot-step-number">12</span>
+<div className="rebot-step-content">
+<h4>轻推手柄，观察末端回到参考位姿</h4>
+<p className="rebot-step-label">Demo 12 · 12_rs_cartesian_impedance.py</p>
+
+把手柄托在关节活动范围内、四周有空间的位置，运行预检：
+
+```bash
+uv run python example/12_rs_cartesian_impedance.py --preflight
+```
+
+预检通过后，保持这个姿势，启动案例：
+
+```bash
+uv run python example/12_rs_cartesian_impedance.py
+```
+
+1. 看到「已将当前末端位置和姿态设为弹簧参考」和「手动拖动已就绪」后，记住此时手柄的位置和朝向。
+2. 缓慢把手柄平移一小段并停住。此时仍能感到回拉，终端「参考偏差」中的毫米数表示末端离参考位置有多远，角度表示朝向偏差。
+3. 逐渐撤去推力，手保持在能托住机械臂的位置。观察手柄是否向起点移动、毫米数是否减小。若终端持续显示「已达力矩限幅」，下一次把推动距离缩短。
+4. 要换一个起点，停稳后输入 `off` 并回车。托住手柄移到新位置，停稳后输入 `on` 并回车。再轻推一次，此时手柄会朝新起点回拉。
+
+如果使用 Linux 图形桌面，可以在启动命令末尾加 `--ui`，在窗口中实时查看偏差和力矩限幅状态。需要比较多次回位的结果时，可在退出后查看 `logs/rs_cartesian_impedance_*.csv` 中的 `position_error_mm` 和 `orientation_error_deg`。
+
+</div>
+</section>
+</div>
+
+### 回零并退出
+
+两个案例的退出方式相同。先停稳手柄，确认回零路径畅通，再在运行脚本的终端输入 `q` 并回车。机械臂会主动回到已标定的六轴零位。按终端提示托稳手臂或用支架承重，等待程序逐步卸力、失能并退出。在拖动时按一次 `Ctrl+C` 也会请求回零；回零或卸力期间再次按下会中止流程并尝试失能。
+
+---
+
 ## 仿真环境
 
 <div align="center">
