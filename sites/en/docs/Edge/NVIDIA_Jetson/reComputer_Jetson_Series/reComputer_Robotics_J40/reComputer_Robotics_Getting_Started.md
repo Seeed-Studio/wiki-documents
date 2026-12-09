@@ -274,8 +274,7 @@ Here, we need to download the system image to our Ubuntu PC corresponding to the
       <td>Orin Nano 4GB (J3010)</td>
       <td>✅</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQA-2O74DXkSTp_gVyfbPTQsAZMxA6lcFT31M-4_tWNoXAQ">Download</a><br />
-        <code style={{overflowWrap: 'anywhere'}}>mfi_recomputer-robo-orin-nano-4g-j401-gmsl-7.2.0-39.2.0-2026-11-16.tar.gz</code>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQA-2O74DXkSTp_gVyfbPTQsAZMxA6lcFT31M-4_tWNoXAQ">Download</a>
       </td>
       <td style={{overflowWrap: 'anywhere'}}>2cc433a22e2966e0f6eefab22d344adbda2d8bfc984268439ba1fa039a6197b5</td>
     </tr>
@@ -283,8 +282,7 @@ Here, we need to download the system image to our Ubuntu PC corresponding to the
       <td>Orin Nano 8GB (J3011)</td>
       <td>✅</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQChCUynXPIQRanM6qJwgo4EAdibbuHZHvsmxplgMchIhao">Download</a><br />
-        <code style={{overflowWrap: 'anywhere'}}>mfi_recomputer-robo-orin-nano-8g-j401-gmsl-7.2.0-39.2.0-2026-11-16.tar.gz</code>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQChCUynXPIQRanM6qJwgo4EAdibbuHZHvsmxplgMchIhao">Download</a>
       </td>
       <td style={{overflowWrap: 'anywhere'}}>3740695ac249acc97808801304029b10fd4a28061b438362dd7d584c774735b9</td>
     </tr>
@@ -292,8 +290,7 @@ Here, we need to download the system image to our Ubuntu PC corresponding to the
       <td>Orin NX 8GB (J4011)</td>
       <td>✅</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAcbCDN78XVR4tfWz6ci3LaAZSSW9QnYA5gRyV6FEsFWwo">Download</a><br />
-        <code style={{overflowWrap: 'anywhere'}}>mfi_recomputer-robo-orin-nx-8g-j401-gmsl-7.2.0-39.2.0-2026-11-16.tar.gz</code>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAcbCDN78XVR4tfWz6ci3LaAZSSW9QnYA5gRyV6FEsFWwo">Download</a>
       </td>
       <td style={{overflowWrap: 'anywhere'}}>95c33335c473e17c7244851030a5b10a7db94b805bffca2c4cc3b6f91ff05b4d</td>
     </tr>
@@ -301,8 +298,7 @@ Here, we need to download the system image to our Ubuntu PC corresponding to the
       <td>Orin NX 16GB (J4012)</td>
       <td>✅</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBWcZ484WLCQo7dVS9cZ1dkASdApXEdy48PYh74pdYVPzM">Download</a><br />
-        <code style={{overflowWrap: 'anywhere'}}>mfi_recomputer-robo-orin-nx-16g-j401-gmsl-7.2.0-39.2.0-2026-11-16.tar.gz</code>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBWcZ484WLCQo7dVS9cZ1dkASdApXEdy48PYh74pdYVPzM">Download</a>
       </td>
       <td style={{overflowWrap: 'anywhere'}}>7bef9d165a62fc8d0d899b22530598f90f412bd00450bf0b92be10049a3f7735</td>
     </tr>
