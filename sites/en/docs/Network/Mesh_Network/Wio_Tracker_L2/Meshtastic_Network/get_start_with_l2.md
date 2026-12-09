@@ -569,6 +569,13 @@ If the L2 still does not start, use USB download mode to reinstall the firmware.
 
 1. Slide the power switch to **OFF**. Connect the L2 directly to your computer with a USB-C data cable.
 2. Press and hold **U/B** (the button just below the power switch). Keep it held as you slide the switch to **ON**. Wait about two seconds, then release **U/B**.
+
+   <p style={{textAlign: 'center'}}>
+     <a href="https://files.seeedstudio.com/l2-pro-games/L2_USB_Recovery.gif">
+       <img src="https://files.seeedstudio.com/l2-pro-games/L2_USB_Recovery.gif" alt="Holding the U/B button while sliding the Wio Tracker L2 power switch to ON, then releasing U/B." width={270} height={480} loading="lazy" />
+     </a>
+   </p>
+
 3. The screen stays black in download mode. Open the [Meshtastic Web Flasher](https://flasher.meshtastic.org/) in desktop Chrome or Edge, select **Seeed Wio Tracker L2**, choose the firmware version, and click **Flash**. Select the L2's USB serial port when prompted. If no port appears, try another USB data cable or USB port and repeat steps 1 and 2.
 4. Keep the USB cable connected until the flasher reports that installation is complete. With **U/B** released, press **RST** once to start Meshtastic.
 
