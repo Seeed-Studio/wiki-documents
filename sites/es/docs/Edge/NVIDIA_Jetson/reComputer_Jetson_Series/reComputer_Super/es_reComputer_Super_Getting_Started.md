@@ -1,9 +1,9 @@
 ---
-description: Introducción para reComputer Super
-title: Introducción a reComputer Super
+description: Primeros pasos con reComputer Super
+title: Primeros pasos con reComputer Super
 keywords:
   - reComputer Super
-  - Introducción a reComputer Super
+  - Primeros pasos con reComputer Super
   - Super
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/super2.webp
 slug: /recomputer_jetson_super_getting_started
@@ -18,15 +18,15 @@ url: https://wiki.seeedstudio.com/es/recomputer_jetson_super_getting_started/
 
 import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
-# Introducción a reComputer Super
+# Primeros pasos con reComputer Super
 
 <div align="center">
   <img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png"/>  
 </div>
 
-La reComputer Super Serie potencia la reComputer Classic, ofreciendo hasta un aumento de 1,7x hasta 157 TOPS en rendimiento de IA. Incluye modelos con Jetson Orin Nano (11410311, 11410312) y Jetson Orin NX (11410313, 11410314).
-Diseñada tanto para desarrollo como para producción, viene con una amplia gama de interfaces, incluyendo M.2 Key E/M, doble Ethernet RJ45, Mini-PCIe, 4xUSB 3.2, HDMI 2.1, 4xCSI y CAN. Con Jetpack 6.2 y Linux OS BSP preinstalados, permite una entrada inmediata al mercado.
-También es compatible con una amplia gama de frameworks de LLM y Physical AI, como NVIDIA, Hugging Face, ONNX, PyTorch y ROS2/1 en el edge de forma fluida, incluso combinando estas capacidades multimodales con aplicaciones de robótica para enriquecer el desarrollo de Physical AI.
+La reComputer Super Serie potencia la reComputer Classic y ofrece un aumento de hasta 1,7 veces en el rendimiento de IA, con 157 TOPS. Incluye modelos con Jetson Orin Nano (11410311, 11410312) y Jetson Orin NX (11410313, 11410314).
+Diseñada tanto para desarrollo como para producción, cuenta con una amplia variedad de interfaces, entre ellas M.2 Key E/M, dos puertos Ethernet RJ45, Mini-PCIe, 4xUSB 3.2, HDMI 2.1, 4xCSI y CAN. Con Jetpack 6.2 y el BSP del sistema operativo Linux preinstalados, permite una entrada inmediata al mercado.
+También admite sin problemas una amplia gama de marcos de trabajo para LLM e IA física en el borde, como NVIDIA, Hugging Face, ONNX, PyTorch y ROS2/1, e incluso combina estas capacidades multimodales con aplicaciones de robótica para enriquecer el desarrollo de IA física.
 
 :::note
 Opciones de personalización disponibles: branding del logotipo, embalaje y flasheo de firmware.
@@ -34,34 +34,34 @@ Opciones de personalización disponibles: branding del logotipo, embalaje y flas
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
 <a class="get_one_now_item" href="https://www.seeedstudio.com/reComputer-Super-Bundle.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a>
-<a class="get_one_now_item" href="https://www.seeedstudio.com/fusion_branding_firmware.html?utm_source=wiki&utm_medium=button" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}>Personalizar ahora ➜</font></span></strong></a>
+<a class="get_one_now_item" href="https://www.seeedstudio.com/fusion_branding_firmware.html?utm_source=wiki&utm_medium=button" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}>Personaliza ahora ➜</font></span></strong></a>
 </div>
 
-## Características clave  
+## Características principales  
 
-### 🚀 ​**Impulso de rendimiento**  
+### 🚀 ​**Aumento del rendimiento**  
 
-- ​**Aumento de rendimiento de IA de 1,7x** respecto a reComputer Classic, ofreciendo ​**157 TOPS**  
-- Impulsado por ​**Jetson Orin Nano** (Modelos: 11410311, 11410312) y ​**Jetson Orin NX** (Modelos: 11410313, 11410314)  
+- ​**Aumento de 1,7 veces en el rendimiento de IA** respecto a reComputer Classic, con ​**157 TOPS**  
+- Equipado con ​**Jetson Orin Nano** (modelos: 11410311, 11410312) y ​**Jetson Orin NX** (modelos: 11410313, 11410314)  
 
-### 🔌 ​**Conectividad e interfaces ricas**  
+### 🔌 ​**Amplia conectividad e interfaces**  
 
 - ​**M.2 Key E/M** + ​**Mini-PCIe** para ampliación  
-- ​**Doble Ethernet RJ45** para redes de alta velocidad  
-- ​**4x USB 3.2**, ​**HDMI 2.1**, ​**4x CSI** (Camera Serial Interface)  
-- Compatibilidad con ​**bus CAN** para aplicaciones industriales/robóticas  
+- ​**Dos puertos Ethernet RJ45** para redes de alta velocidad  
+- ​**4x USB 3.2**, ​**HDMI 2.1**, ​**4x CSI** (interfaz serie de cámara)  
+- Compatibilidad con ​**bus CAN** para aplicaciones industriales y de robótica  
 
-### 🛠️ ​**Lista para desarrollo y producción**  
+### 🛠️ ​**Listo para desarrollo y producción**  
 
-- ​**Jetpack 6.2** y ​**Linux OS BSP** preinstalados para despliegue inmediato  
-- Integración fluida de IA en el edge con frameworks:  
+- ​**Jetpack 6.2** y ​**BSP del sistema operativo Linux** preinstalados para su implementación inmediata  
+- Integración fluida de IA en el borde con los marcos de trabajo:  
   - ​**NVIDIA**, ​**Hugging Face**, ​**ONNX**, ​**PyTorch**  
   - ​**ROS2/1** para aplicaciones de robótica  
-- Compatible con el desarrollo de ​**IA multimodal** y ​**Physical AI**  
+- Compatible con el desarrollo de ​**IA multimodal** e ​**IA física**  
 
-### 🤖 ​**Optimizada para Edge AI y robótica**  
+### 🤖 ​**Optimizado para IA en el borde y robótica**  
 
-- Combina las capacidades de ​**LLM (Large Language Model)** con ​**Physical AI** en el edge  
+- Combina las capacidades de ​**LLM (modelo de lenguaje de gran tamaño)** con la ​**IA física** en el borde  
 - Ideal para robótica, automatización industrial e inferencia de IA en tiempo real  
 - Acelera la ​**entrada al mercado** con una pila de software preconfigurada  
 
@@ -77,11 +77,11 @@ Opciones de personalización disponibles: branding del logotipo, embalaje y flas
 
 #### 2. ​**Cable de alimentación de CA**  
 
-- Utiliza cables tipo trébol ​**específicos de la región**.  
+- Utiliza cables de trébol ​**específicos para cada región**.  
 
 #### 3. ​**Accesorios**  
 
-- Solo accesorios ​**oficialmente recomendados** (por ejemplo, cámaras, módulos inalámbricos) para un rendimiento y compatibilidad óptimos.
+- Utiliza únicamente accesorios ​**recomendados oficialmente** (por ejemplo, cámaras y módulos inalámbricos) para obtener un rendimiento y una compatibilidad óptimos.
 
 :::
 
@@ -91,7 +91,7 @@ Opciones de personalización disponibles: branding del logotipo, embalaje y flas
 <table style={{textAlign: 'center'}}>
   <tbody>
     <tr>
-      <th colSpan={5} style={{ fontSize: '24px', fontWeight: 'bold' }}>Jetson Orin Super System on Module</th>
+      <th colSpan={5} style={{ fontSize: '24px', fontWeight: 'bold' }}>Sistema en módulo Jetson Orin Super</th>
     </tr>
     <tr>
       <th>Especificaciones</th>
@@ -116,29 +116,29 @@ Opciones de personalización disponibles: branding del logotipo, embalaje y flas
     </tr>
     <tr>
       <td>GPU</td>
-      <td>GPU NVIDIA Ampere de 512 núcleos con 16 Tensor Cores</td>
-      <td colSpan={3}>GPU NVIDIA Ampere de 1024 núcleos con 32 Tensor Cores</td>
+      <td>GPU de arquitectura NVIDIA Ampere de 512 núcleos con 16 núcleos Tensor</td>
+      <td colSpan={3}>GPU de arquitectura NVIDIA Ampere de 1024 núcleos con 32 núcleos Tensor</td>
     </tr>
     <tr>
       <td>CPU</td>
-      <td colSpan={2}>CPU Arm® Cortex®-A78AE v8.2 de 6 núcleos y 64 bits<br />1.5MB L2 + 4MB L3</td>
-      <td>CPU Arm® Cortex®-A78AE v8.2 de 6 núcleos y 64 bits 1.5MB L2 + 4MB L3</td>
-      <td>CPU Arm® Cortex®-A78AE v8.2 de 8 núcleos y 64 bits 2MB L2 + 4MB L3</td>
+      <td colSpan={2}>CPU Arm® Cortex®-A78AE v8.2 de 64 bits y 6 núcleos<br />1.5MB L2 + 4MB L3</td>
+      <td>CPU Arm® Cortex®-A78AE v8.2 de 64 bits y 6 núcleos 1.5MB L2 + 4MB L3</td>
+      <td>CPU Arm® Cortex®-A78AE v8.2 de 64 bits y 8 núcleos 2MB L2 + 4MB L3</td>
     </tr>
     <tr>
-      <td>Frecuencia máxima de CPU</td>
+      <td>Frecuencia máxima de la CPU</td>
       <td colSpan={2}>1.7 GHz (MAXN_SUPER)</td>
       <td colSpan={2}>2 GHz</td>
     </tr>
     <tr>
       <td>Memoria</td>
-      <td>4GB 64-bit LPDDR5<br />34 GB/s</td>
-      <td>8GB 128-bit LPDDR5<br />68 GB/s</td>
-      <td>8GB 128-bit LPDDR5 102.4GB/s</td>
-      <td>16GB 128-bit LPDDR5 102.4GB/s</td>
+      <td>4GB LPDDR5 de 64 bits<br />34 GB/s</td>
+      <td>8GB LPDDR5 de 128 bits<br />68 GB/s</td>
+      <td>8GB LPDDR5 de 128 bits 102.4GB/s</td>
+      <td>16GB LPDDR5 de 128 bits 102.4GB/s</td>
     </tr>
     <tr>
-      <td>Acelerador DL</td>
+      <td>Acelerador de aprendizaje profundo</td>
       <td colSpan={2}>/</td>
       <td>1x NVDLA v2</td>
       <td>2x NVDLA v2</td>
@@ -155,21 +155,21 @@ Opciones de personalización disponibles: branding del logotipo, embalaje y flas
     </tr>
     <tr>
       <td>CSI</td>
-      <td colSpan={5}>Hasta 4 cámaras<br />(8 mediante canales virtuales)<br />8 líneas MIPI CSI-2<br />D-PHY 2.1 (hasta 20Gbps)</td>
+      <td colSpan={5}>Hasta 4 cámaras<br />(8 mediante canales virtuales)<br />8 carriles MIPI CSI-2<br />D-PHY 2.1 (hasta 20Gbps)</td>
     </tr>
     <tr>
-      <td>Mecánico</td>
+      <td>Características mecánicas</td>
       <td colSpan={5}>69.6mm x 45mm<br />Conector SO-DIMM de 260 pines</td>
     </tr>
     <tr>
-      <th colSpan={5} style={{ fontSize: '24px', fontWeight: 'bold' }}>Placa carrier</th>
+      <th colSpan={5} style={{ fontSize: '24px', fontWeight: 'bold' }}>Placa portadora</th>
     </tr>
     <tr>
       <td>Almacenamiento</td>
-      <td colSpan={4}>1x M.2 KEY M PCIe (incluye SSD M.2 NVMe 2280 de 128G)</td>
+      <td colSpan={4}>1x M.2 KEY M PCIe (SSD M.2 NVMe 2280 de 128G incluido)</td>
     </tr>
     <tr>
-      <td rowSpan={3}>Redes</td>
+      <td rowSpan={3}>Conectividad de red</td>
       <td>M.2 KEY E</td>
       <td colSpan={3}>1x M.2 Key E para módulo WiFi/Bluetooth</td>
     </tr>
@@ -184,15 +184,15 @@ Opciones de personalización disponibles: branding del logotipo, embalaje y flas
     <tr>
       <td rowSpan={11}>E/S</td>
       <td >USB</td>
-      <td colSpan={3}>4x USB 3.2 Type-A (5Gbps); <br />1x USB 2.0 Type-C (Modo dispositivo/Depuración);</td>
+      <td colSpan={3}>4x USB 3.2 tipo A (5Gbps); <br />1x USB 2.0 tipo C (modo dispositivo/depuración);</td>
     </tr>
     <tr>
       <td>Cámara</td>
-      <td colSpan={3}>4x mipi CSI(2-lane 15-Pin)</td>
+      <td colSpan={3}>4x MIPI CSI (2 carriles, 15 pines)</td>
     </tr>
     <tr>
       <td>CAN</td>
-      <td colSpan={3}>1 x CAN(Conector de 4 pines)</td>
+      <td colSpan={3}>1 x CAN (conector de 4 pines)</td>
     </tr>
     <tr>
       <td>Pantalla</td>
@@ -204,7 +204,7 @@ Opciones de personalización disponibles: branding del logotipo, embalaje y flas
     </tr>
     <tr>
       <td>Puerto de expansión</td>
-      <td colSpan={3}>1x cabecera de expansión de 40 pines;<br />1x cabecera de control y UART de 12 pines;</td>
+      <td colSpan={3}>1x conector de expansión de 40 pines;<br />1x conector de control y UART de 12 pines;</td>
     </tr>
     <tr>
       <td>RTC</td>
@@ -212,23 +212,23 @@ Opciones de personalización disponibles: branding del logotipo, embalaje y flas
     </tr>
     <tr>
       <td>LED</td>
-      <td colSpan={3}>2x LED(PWR y ACT)</td>
+      <td colSpan={3}>2x LED (alimentación y actividad)</td>
     </tr>
     <tr>
-      <td>Botón de orificio</td>
-      <td colSpan={3}>1x PWR;<br />1x RESET;</td>
+      <td>Botón empotrado</td>
+      <td colSpan={3}>1x alimentación;<br />1x reinicio;</td>
     </tr>
     <tr>
       <td>Interruptor DIP</td>
-      <td colSpan={3}>1x REC</td>
+      <td colSpan={3}>1x recuperación</td>
     </tr>
     <tr>
-      <td>Agujero para antena</td>
-      <td colSpan={3}>4x agujero para antena</td>
+      <td>Orificio para antena</td>
+      <td colSpan={3}>4x orificios para antena</td>
     </tr>
     <tr>
       <td>Alimentación</td>
-      <td colSpan={4}>Conector de corriente DC tipo barril 5525 de 12-19V </td>
+      <td colSpan={4}>Conector cilíndrico de CC 5525 de 12-19V </td>
     </tr>
     <tr>
       <td>Versión de Jetpack</td>
@@ -252,7 +252,7 @@ Opciones de personalización disponibles: branding del logotipo, embalaje y flas
     </tr>
     <tr>
       <td>Certificación</td>
-      <td colSpan={4}>CE,FCC,RoHS,REACH,Telec, KC, Prueba de vibración(GB/T 2423)</td>
+      <td colSpan={4}>CE,FCC,RoHS,REACH,Telec, KC, prueba de vibración (GB/T 2423)</td>
     </tr>
   </tbody>
 </table>
@@ -260,7 +260,7 @@ Opciones de personalización disponibles: branding del logotipo, embalaje y flas
 
 ## Explorador 3D interactivo
 
-Explora la reComputer Super Serie en un visor 3D interactivo. Gira el dispositivo, inspecciona las interfaces de hardware, visualiza el ensamblaje explotado y obtén más información sobre los módulos compatibles.
+Explora la reComputer Super Serie en un visor 3D interactivo. Gira el dispositivo, inspecciona las interfaces de hardware, consulta el despiece y obtén más información sobre los módulos compatibles.
 
 <div
   style={{
@@ -275,7 +275,7 @@ Explora la reComputer Super Serie en un visor 3D interactivo. Gira el dispositiv
 >
   <iframe
     src="https://youjiang.cloud/?embed=1#viewer"
-    title="Explorador 3D interactivo de la reComputer Super Serie"
+    title="reComputer Super Series Interactive 3D Explorer"
     loading="lazy"
     allow="fullscreen"
     allowFullScreen
@@ -295,41 +295,41 @@ Explora la reComputer Super Serie en un visor 3D interactivo. Gira el dispositiv
     target="_blank"
     rel="noopener noreferrer"
   >
-    Abrir el Explorador 3D en una nueva ventana ↗
+    Abrir el explorador 3D en una ventana nueva ↗
   </a>
 </div>
 
 ## Uso de las interfaces de hardware
 
 :::info
-Para especificaciones detalladas e instrucciones de cada interfaz de hardware, consulta [la guía de uso de interfaces de hardware](https://wiki.seeedstudio.com/es/recomputer_jetson_super_hardware_interfaces_usage/).
+Para consultar las especificaciones detalladas y las instrucciones de cada interfaz de hardware, consulta [la guía de uso de las interfaces de hardware](https://wiki.seeedstudio.com/es/recomputer_jetson_super_hardware_interfaces_usage/).
 :::
 
 ## Flashear el sistema operativo JetPack
 
-### Módulo compatible
+### Módulos compatibles
 
-- [Módulo NVIDIA® Jetson Orin™ Nano 4GB](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-4GB-Module-p-5553.html)
-- [Módulo NVIDIA® Jetson Orin™ Nano 8GB](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-8GB-Module-p-5551.html?___store=retailer)
-- [Módulo NVIDIA® Jetson Orin™ NX 8GB](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-8GB-p-5522.html)
-- [Módulo NVIDIA® Jetson Orin™ NX 16GB](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-16GB-p-5523.html)
+- [Módulo NVIDIA® Jetson Orin™ Nano de 4GB](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-4GB-Module-p-5553.html)
+- [Módulo NVIDIA® Jetson Orin™ Nano de 8GB](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-8GB-Module-p-5551.html?___store=retailer)
+- [Módulo NVIDIA® Jetson Orin™ NX de 8GB](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-8GB-p-5522.html)
+- [Módulo NVIDIA® Jetson Orin™ NX de 16GB](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-16GB-p-5523.html)
 
 ### Requisitos previos
 
-- PC host con Ubuntu
+- PC anfitrión con Ubuntu
 - reComputer Super
-- Cable de transmisión de datos USB Type-C
+- Cable USB tipo C para transmisión de datos
 
 :::info
 
-Recomendamos que utilices dispositivos host físicos con Ubuntu en lugar de máquinas virtuales.
-Consulta la siguiente tabla para preparar la máquina host.
+Recomendamos utilizar equipos anfitriones físicos con Ubuntu en lugar de máquinas virtuales.
+Consulta la siguiente tabla para preparar el equipo anfitrión.
 
 <table style={{textAlign: 'center'}}>
   <tbody>
     <tr>
         <td  rowspan="2"> Versión de JetPack </td>
-        <td class="dbon" colspan="4"> Versión de Ubuntu (ordenador host) </td>
+        <td class="dbon" colspan="4"> Versión de Ubuntu (equipo anfitrión) </td>
     </tr>
     <tr>
         <td > 18.04 </td>
@@ -354,13 +354,13 @@ Consulta la siguiente tabla para preparar la máquina host.
   </tbody>
 </table>
 
-<p><strong>Nota:</strong> Para JetPack 7.2, Ubuntu 24.04 solo es compatible para el flasheo y la instalación de componentes en el lado del dispositivo. Utiliza Ubuntu 20.04 o 22.04 si necesitas componentes de desarrollo en el host.</p>
+<p><strong>Nota:</strong> Para JetPack 7.2, Ubuntu 24.04 solo es compatible con el flasheo y la instalación de componentes en el dispositivo de destino. Utiliza Ubuntu 20.04 o 22.04 si necesitas componentes de desarrollo en el equipo anfitrión.</p>
 
 :::
 
 ### Preparar la imagen de JetPack
 
-Aquí necesitamos descargar la imagen del sistema en nuestro PC con Ubuntu correspondiente al módulo Jetson que estamos utilizando:
+Aquí debemos descargar en nuestro PC con Ubuntu la imagen del sistema correspondiente al módulo Jetson que estamos utilizando:
 
 <div class="table-center">
 <table style={{textAlign: 'center'}}>
@@ -368,7 +368,7 @@ Aquí necesitamos descargar la imagen del sistema en nuestro PC con Ubuntu corre
     <tr>
       <th>Versión de JetPack</th>
       <th>Módulo Jetson</th>
-      <th>Enlace de descarga1</th>
+      <th>Enlace de descarga 1</th>
       <th>SHA256</th>
     </tr>
   </thead>
@@ -377,54 +377,50 @@ Aquí necesitamos descargar la imagen del sistema en nuestro PC con Ubuntu corre
       <td rowSpan={4}>7.2</td>
       <td>Orin Nano 4GB (J3010)</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAJ2OWc4JSuQZqSDwD2wpS3AfJ6gxAYvPIZebMV_qwSMRE">Download</a><br />
-        <code style={{overflowWrap: 'anywhere'}}>mfi_recomputer-super-orin-nano-4g-j401-7.2.0-39.2.0-2026-11-19.tar.gz</code>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAJ2OWc4JSuQZqSDwD2wpS3AfJ6gxAYvPIZebMV_qwSMRE">Descargar</a>
       </td>
       <td style={{overflowWrap: 'anywhere'}}>7ca15e6d7a5d56edaf14ba6c89653da8ab5c9609cbc8b0e7122bad32a4906a9d</td>
     </tr>
     <tr>
       <td>Orin Nano 8GB (J3011)</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCgyfuv-RpyRK3mKZFIPHL7AcKf11k-PWbWEbgSXoOpdpw">Download</a><br />
-        <code style={{overflowWrap: 'anywhere'}}>mfi_recomputer-super-orin-nano-8g-j401-7.2.0-39.2.0-2026-11-19.tar.gz</code>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCgyfuv-RpyRK3mKZFIPHL7AcKf11k-PWbWEbgSXoOpdpw">Descargar</a>
       </td>
       <td style={{overflowWrap: 'anywhere'}}>f52939a539a01ca33cd930760d3cec405950df8c70959da3d3623a9a56f1ae77</td>
     </tr>
     <tr>
       <td>Orin NX 8GB (J4011)</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCZU-s3PwuVRa0LXRyQJA16ASqYNUzgf4k7BwvsISfgcUk">Download</a><br />
-        <code style={{overflowWrap: 'anywhere'}}>mfi_recomputer-super-orin-nx-8g-j401-7.2.0-39.2.0-2026-11-19.tar.gz</code>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCZU-s3PwuVRa0LXRyQJA16ASqYNUzgf4k7BwvsISfgcUk">Descargar</a>
       </td>
       <td style={{overflowWrap: 'anywhere'}}>4c89e708fd7432916b3dc305bb164ba3a35b6d685235aa2e75860b2ce0fa081d</td>
     </tr>
     <tr>
       <td>Orin NX 16GB (J4012)</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAsDMK2qkVTSL_4ASUPHHVOAbVsMniSE0fEKJMvMDVT7aw">Download</a><br />
-        <code style={{overflowWrap: 'anywhere'}}>mfi_recomputer-super-orin-nx-16g-j401-7.2.0-39.2.0-2026-11-19.tar.gz</code>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAsDMK2qkVTSL_4ASUPHHVOAbVsMniSE0fEKJMvMDVT7aw">Descargar</a>
       </td>
       <td style={{overflowWrap: 'anywhere'}}>b8f2b2d096bf96c11f31d0db110a854330db58f0959948b302cc3081a0144c55</td>
     </tr>
     <tr>
       <td rowSpan={4}>6.2</td>
       <td> Orin Nano 4GB</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQC_1-Pv5_FDR4n5j9gQV5KQAZ_mvUQAiacz_5QTE0xdeQ8?e=LkQBPH">Download</a></td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQC_1-Pv5_FDR4n5j9gQV5KQAZ_mvUQAiacz_5QTE0xdeQ8?e=LkQBPH">Descargar</a></td>
       <td>7a1f2085f50d77e5d86d3f01ccdc1255<br />c90a7c7d22a6ab7e4c4e3263e3148670</td>
     </tr>
     <tr>
       <td>Orin Nano 8GB</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQCkqeSMa1GUQ57Y0K-pz0GtAYgobLanXDHP_d-rJIAzkcY?e=VqEnca">Download</a></td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQCkqeSMa1GUQ57Y0K-pz0GtAYgobLanXDHP_d-rJIAzkcY?e=VqEnca">Descargar</a></td>
       <td>d26cbf4e16b9d5879e4b737754f65bb0<br />ea485b98760a1aa0657e07054efd8877</td>
     </tr>
     <tr>
       <td>Orin NX 8GB</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAuSOue4x97QKJGLUkBabdzAamlCy6twJd68P69GlaTzws?e=hw82Sw">Download</a></td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAuSOue4x97QKJGLUkBabdzAamlCy6twJd68P69GlaTzws?e=hw82Sw">Descargar</a></td>
       <td>55a559dc6736650d45c2d787265c7e2c<br />36cd2d7f233ae58b00364aec7d82455c</td>
     </tr>
     <tr>
       <td>Orin NX 16GB</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAdI1ka4kNkRb8wipNloxXOAUAyCwTYci47z_eLpjvh1iQ?e=9YQ5nm">Download</a></td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAdI1ka4kNkRb8wipNloxXOAUAyCwTYci47z_eLpjvh1iQ?e=9YQ5nm">Descargar</a></td>
       <td>51f816d57dedd6e2305acd0ae8e0ffdc<br />19aec7319e351b7a70489f7eab8d69c6</td>
     </tr>
   </tbody>
@@ -432,26 +428,26 @@ Aquí necesitamos descargar la imagen del sistema en nuestro PC con Ubuntu corre
 </div>
 
 :::danger
-Los archivos de imagen de JetPack son grandes y la descarga puede tardar alrededor de 60 minutos. Por favor, espera pacientemente a que la descarga se complete.
+Los archivos de imagen de JetPack son grandes y su descarga puede tardar unos 60 minutos. Espera a que se complete la descarga.
 :::
 
 :::info
 Para verificar la integridad del firmware descargado, puedes comparar el valor hash SHA256.
 
-En una máquina host con Ubuntu, abre la terminal y ejecuta el comando `sha256sum <File>` para obtener el valor hash SHA256 del archivo descargado. Si el hash resultante coincide con el hash SHA256 proporcionado en la wiki, se confirma que el firmware que descargaste está completo e intacto.
+En un equipo anfitrión con Ubuntu, abre la terminal y ejecuta el comando `sha256sum <File>` para obtener el valor hash SHA256 del archivo descargado. Si el hash resultante coincide con el hash SHA256 proporcionado en la wiki, se confirma que el firmware descargado está completo e intacto.
 :::
 
-### Entrar en modo Force Recovery
+### Entrar en el modo de recuperación forzada
 
 :::info
-Antes de poder continuar con los pasos de instalación, debemos asegurarnos de que la placa esté en modo force recovery.
+Antes de continuar con los pasos de instalación, debemos asegurarnos de que la placa esté en modo de recuperación forzada.
 :::
 
 <details>
 
 <summary> Paso a paso </summary>
 
-**Paso 1.** Cambia el interruptor al modo RESET.
+**Paso 1.** Coloca el interruptor en la posición RESET.
 
 <div align="center">
   <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/flash.jpg"/>  
@@ -459,16 +455,16 @@ Antes de poder continuar con los pasos de instalación, debemos asegurarnos de q
 
 **Paso 2.** Enciende el reComputer Super conectando el cable de alimentación.
 
-**Paso 3.** Conecta el Super al PC host con Ubuntu con un cable de transmisión de datos USB Type-C.
+**Paso 3.** Conecta el Super al PC anfitrión con Ubuntu mediante un cable USB tipo C para transmisión de datos.
 
-**Paso 4.** En el PC host con Linux, abre una ventana de Terminal e introduce el comando `lsusb`. Si el contenido devuelto incluye una de las siguientes salidas según el Jetson SoM que utilices, entonces la placa está en modo force recovery.
+**Paso 4.** En el PC anfitrión con Linux, abre una ventana de terminal e introduce el comando `lsusb`. Si el resultado contiene una de las siguientes salidas, según el SoM Jetson que utilices, la placa está en modo de recuperación forzada.
 
 - Para Orin NX 16GB: **0955:7323 NVidia Corp**
 - Para Orin NX 8GB: **0955:7423 NVidia Corp**
 - Para Orin Nano 8GB: **0955:7523 NVidia Corp**
 - Para Orin Nano 4GB: **0955:7623 NVidia Corp**
 
-La siguiente imagen es para Orin Nano 8GB
+La siguiente imagen corresponde a Orin Nano 8GB
 
 <div align="center">
   <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/lsusb_f.png"/>
@@ -476,7 +472,7 @@ La siguiente imagen es para Orin Nano 8GB
 
 </details>
 
-### Flashear a Jetson
+### Flashear Jetson
 
 **Paso 1:** Extrae el archivo de imagen descargado:
 
@@ -495,39 +491,39 @@ cd mfi_xxxx
 sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --network usb0  --showlogs
 ```
 
-Verás la siguiente salida si el proceso de flasheo se realiza correctamente
+Verás la siguiente salida si el proceso de flasheo se completa correctamente
 
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
 
 :::note
-El comando de flasheo puede ejecutarse durante 2-10 minutos.
+El comando de flasheo puede tardar entre 2 y 10 minutos.
 :::
 
-**Paso 3:** Conecta el monitor usando un cable HDMI y completa la configuración de inicialización del sistema reComputer Super:
+**Paso 3:** Conecta el monitor mediante un cable HDMI y completa la configuración inicial del sistema reComputer Super:
 
 <div align="center">
   <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
 </div>
 
 :::info
-Completa la **Configuración del sistema** según tus necesidades.
+Completa la **configuración del sistema** según tus necesidades.
 :::
 
 ## Uso de las interfaces de hardware
 
 :::info
-Si quieres obtener más información sobre las especificaciones detalladas y el uso de las interfaces de hardware, consulta [esta wiki](https://wiki.seeedstudio.com/es/recomputer_jetson_super_hardware_interfaces_usage/).
+Si deseas obtener más información sobre las especificaciones detalladas y el uso de las interfaces de hardware, consulta [esta wiki](https://wiki.seeedstudio.com/es/recomputer_jetson_super_hardware_interfaces_usage/).
 :::
 
 ## Recursos
 
-- [Hoja de datos de reComputer Super](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_super_user_manual.pdf)
-- [Esquemático](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Super%20J401_v1.0_SCH_PDF_250401.pdf)
+- [Ficha técnica de reComputer Super](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_super_user_manual.pdf)
+- [Esquema](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Super%20J401_v1.0_SCH_PDF_250401.pdf)
 - [Archivo 3D](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Super%20J401.stp)
-- [Documento mecánico - reComputer Super](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Super.dxf)
-- [Documento mecánico - reComputer Super PCBA](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Super_PCBA.dxf)
+- [Documento mecánico-reComputer Super](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Super.dxf)
+- [Documento mecánico-reComputer Super PCBA](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Super_PCBA.dxf)
 - [Casos de éxito de Seeed Nvidia Jetson](https://www.seeedstudio.com/blog/wp-content/uploads/2023/07/Seeed_NVIDIA_Jetson_Success_Cases_and_Examples.pdf)
-- [Seeed Jetson One Pager](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-Jetson-one-pager.pdf)
+- [Resumen de Seeed Jetson](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-Jetson-one-pager.pdf)
 
 <JetsonLeadQuote
   buttonText="Request Quote of Customization"
@@ -536,9 +532,9 @@ Si quieres obtener más información sobre las especificaciones detalladas y el 
   triggerValue={typeof window !== 'undefined' ? window.location.href : ''}
 />
 
-## Soporte técnico y debate sobre el producto
+## Soporte técnico y debate sobre productos
 
-Gracias por elegir nuestros productos. Estamos aquí para ofrecerte diferentes tipos de soporte y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para adaptarnos a diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte distintas formas de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

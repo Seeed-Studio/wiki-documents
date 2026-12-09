@@ -19,7 +19,7 @@ url: https://wiki.seeedstudio.com/ja/recomputer_jetson_super_hardware_interfaces
   <img alt="reComputer Super, bare carrier board beside the assembled unit showing the front ports" width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/super.png"/>  
 </div>
 
-reComputer Super には、4 つの MIPI CSI カメラポート、USB 3.2 および USB 2.0 Type-C、M.2 Key M および Key E、Mini PCIe、RTC、CAN、Ethernet、40 ピン拡張ヘッダーが搭載されています。以下の各セクションでは、各インターフェースの接続方法と、動作を確認するためのコマンドまたは確認方法を説明します。
+reComputer Super には、4 つの MIPI CSI カメラポート、USB 3.2 および USB 2.0 Type-C、M.2 Key M および Key E、Mini PCIe、RTC、CAN、Ethernet、40 ピン拡張ヘッダーが搭載されています。以下の各セクションでは、各インターフェースの配線方法と、動作を確認するためのコマンドまたは確認方法を説明します。
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
 <a class="get_one_now_item" href="https://www.seeedstudio.com/reComputer-Super-Bundle.html" target="_blank">
@@ -28,7 +28,7 @@ reComputer Super には、4 つの MIPI CSI カメラポート、USB 3.2 およ�
 
 ## CSI カメラ
 
-reComputer Super は、画像や動画の撮影用に標準の MIPI CSI カメラを 4 台サポートしています。以下の手順に従ってカメラを接続し、テストしてください。
+reComputer Super は、画像や動画の撮影用に標準で 4 台の MIPI CSI カメラをサポートしています。以下の手順に従ってカメラを接続し、テストしてください。
 
 ### ハードウェアの接続
 
@@ -36,11 +36,11 @@ reComputer Super は、画像や動画の撮影用に標準の MIPI CSI カメ�
   <img alt="MIPI CSI camera ribbon connected to the CSI slot inside the reComputer Super enclosure" width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/sci.jpg"/>  
 </div>
 
-**ステップ 1.** reComputer Super の電源を切り、背面カバーを開きます。
+**ステップ1.** reComputer Super の電源を切り、背面カバーを開きます。
 
-**ステップ 2.** MIPI CSI カメラを reComputer Super ボードの適切な CSI ポートに接続します。
+**ステップ2.** MIPI CSI カメラを reComputer Super ボードの適切な CSI ポートに接続します。
 
-**ステップ 3.** カメラを固定し、接続が確実であることを確認します。
+**ステップ3.** カメラを固定し、接続が確実であることを確認します。
 
 ### 使用方法
 
@@ -49,22 +49,22 @@ CSI カメラを使用する前に、必要なカメラドライバーを含む�
 :::
 
 :::info
-**対象バージョン：** 以下のコマンドは、JetPack 6.x のカメラおよび GPIO ツールの構成に従っています。NVIDIA は後のリリースでカメラスタックの一部を変更したため、JetPack 7.2 では実行前に `nvgstcapture-1.0` がインストールされていることを確認してください。バイナリがない場合は、代わりに `gst-launch-1.0` と `nvarguscamerasrc` を使用してセンサーを動作させてください。
+**対象バージョン：** 以下のコマンドは、JetPack 6.x のカメラおよび GPIO ツールの構成に従っています。NVIDIA は後のリリースでカメラスタックの一部を変更したため、JetPack 7.2 では実行前に `nvgstcapture-1.0` がインストールされていることを確認してください。バイナリがない場合は、代わりに `gst-launch-1.0` と `nvarguscamerasrc` でセンサーを動作させてください。
 :::
 
-**ステップ 1.** カメラがシステムに認識されているか確認します：
+**ステップ1.** カメラがシステムに認識されているか確認します：
 
 ```bash
 ls /dev/video*
 ```
 
-**ステップ 2.** （任意）動画ユーティリティがまだインストールされていない場合は、インストールします：
+**ステップ2.** （任意）動画ユーティリティがまだインストールされていない場合は、インストールします：
 
 ```bash
 sudo apt install v4l-utils
 ```
 
-**ステップ 3.** 以下のコマンドを使用してカメラを起動し、映像ストリームを表示します：
+**ステップ3.** 以下のコマンドを使用してカメラを起動し、映像ストリームを表示します：
 
 ```bash
 nvgstcapture-1.0 --sensor-id=0
@@ -80,15 +80,15 @@ nvgstcapture-1.0 --sensor-id=0
 
 ### 開発者向け CSI 設定
 
-以下のリファレンスは、`recomputer-orin-super-j401.conf` を使用する **Seeed JetPack 6.2 / L4T 36.4.3** BSP です。コネクターの対応関係は、Super J401 v1.0 の回路図および [Linux_for_Tegra の課題 #62](https://github.com/Seeed-Studio/Linux_for_Tegra/issues/62) に記載された JetPack 7.2 / L4T R39.2.0 での観察結果とも一致しています。インストール済みの BSP に対応するソースからオーバーレイをビルドしてください。これは、36.4.3 の DTBO を JetPack 7.2 で再利用できることを意味するものではありません。
+以下の参照構成は、`recomputer-orin-super-j401.conf` を使用する **Seeed JetPack 6.2 / L4T 36.4.3** BSP です。インストール済みの BSP リリースに対応するソースからオーバーレイをビルドしてください。JetPack 6.2 の DTBO を JetPack 7.2 で再利用しないでください。
 
 #### ボード設定とソースファイル
 
-以下のパスは、展開した Seeed BSP の `Linux_for_Tegra/` からの相対パスです：
+以下のパスは、展開した Seeed BSP 内の `Linux_for_Tegra/` からの相対パスです：
 
 | 項目 | ファイルまたは設定 |
 | --- | --- |
-| 書き込み対象 | `recomputer-orin-super-j401.conf`（ターゲット名：`recomputer-orin-super-j401`） |
+| 書き込みターゲット | `recomputer-orin-super-j401.conf`（ターゲット名：`recomputer-orin-super-j401`） |
 | ベース DTB の例、Orin NX 16GB | `kernel/dtb/tegra234-j401-p3768-0000+p3767-0000-recomputer-super.dtb` |
 | デフォルトのカメラオーバーレイ | `OVERLAY_DTB_FILE` 内の `tegra234-p3767-camera-p3768-imx219-quad-seeed.dtbo` |
 | ボード DTS | `source/hardware/nvidia/t23x/nv-public/nv-platform/tegra234-j401-p3768-0000+p3767-recomputer-super-common.dts` |
@@ -104,14 +104,14 @@ nvgstcapture-1.0 --sensor-id=0
 | --- | --- | --- | --- | --- | --- |
 | J12 | CSI0 / `module0` | `serial_a` | `0` | `"6"` | Tegra メイン GPIO `H,6` |
 | J9 | CSI1 / `module1` | `serial_b` | `1` | `"6"` | `seeed_io_exp`、オフセット `4`（`CSI1_PWDN`） |
-| J24 | CSI2 / `module2` | `serial_c` | `2` | 未指定 | Tegra メイン GPIO `AC,0` |
-| J23 | CSI3 / `module3` | `serial_d` | `3` | 未指定 | `seeed_io_exp`、オフセット `0`（`CSI3_PWDN`） |
+| J24 | CSI2 / `module2` | `serial_c` | `2` | 指定なし | Tegra メイン GPIO `AC,0` |
+| J23 | CSI3 / `module3` | `serial_d` | `3` | 指定なし | `seeed_io_exp`、オフセット `0`（`CSI3_PWDN`） |
 
-各センサーモードで `num_lanes = "2"` を使用し、センサー、NVCSI 入力、VI の各エンドポイントで `bus-width = <2>` を使用します。リファレンスでは A/B に `lane_polarity = "6"` を設定し、C/D ではそのプロパティを省略しています。A/B の極性設定をすべてのポートにコピーしないでください。
+各センサーモードでは `num_lanes = "2"` を使用し、センサー、NVCSI 入力、VI の各エンドポイントでは `bus-width = <2>` を使用してください。参照構成では A/B に `lane_polarity = "6"` を設定し、C/D ではそのプロパティを省略しています。A/B の極性設定をすべてのポートにコピーしないでください。
 
 #### I²C マルチプレクサー、電源制御、カメラ番号
 
-デフォルトの IMX219 センサーはすべてアドレス `0x10` を使用し、GPIO で制御される 2 つの I²C マルチプレクサーによって分離されています：
+デフォルトの IMX219 センサーはすべてアドレス `0x10` を使用し、2 つの GPIO 制御 I²C マルチプレクサーによって分離されています：
 
 | コネクター | `/bus@0/` 以下のセンサーノード | 4 カメラ用オーバーレイの `devname` | `devnode` の目安 |
 | --- | --- | --- | --- |
@@ -122,31 +122,31 @@ nvgstcapture-1.0 --sensor-id=0
 
 - `cam_i2cmux` は親として `&cam_i2c`（`i2c@3180000`）を使用し、`&gpio_aon TEGRA234_AON_GPIO(CC, 3)` によって選択されます。
 - `cam_i2cmux2` は親として `&gen2_i2c`（`i2c@c240000`）を使用し、`&seeed_io_exp 1`（`CAM_MUX1_SEL`）によって選択されます。
-- `seeed_io_exp` は `/bus@0/i2c@3160000/io_exp@38` で、互換文字列は `nxp,pca9554`、アドレスは `0x38` です。そのライン 4 と 0 は CSI1 と CSI3 の PWDN を制御します。このエキスパンダーに障害が発生すると、2 つ目のマルチプレクサーとこれらのセンサーの両方に影響する可能性があります。
+- `seeed_io_exp` は `/bus@0/i2c@3160000/io_exp@38` で、互換文字列は `nxp,pca9554`、アドレスは `0x38` です。そのライン 4 と 0 は CSI1 と CSI3 の PWDN を制御します。このエキスパンダーに障害が発生すると、2 番目のマルチプレクサーとこれらのセンサーの両方に影響する可能性があります。
 
-リファレンスでは、マルチプレクサー選択とセンサーの `reset-gpios` 指定子に `GPIO_ACTIVE_HIGH` を使用しています。例えば、以下は独立したオーバーレイではなく、**既存の CSI1 センサーノード内のリセットプロパティ**です：
+参照構成では、マルチプレクサー選択とセンサーの `reset-gpios` 指定子に `GPIO_ACTIVE_HIGH` を使用しています。例えば、以下は**既存の CSI1 センサーノード内のリセットプロパティ**であり、単独のオーバーレイではありません：
 
 ```dts
 reset-gpios = <&seeed_io_exp 4 GPIO_ACTIVE_HIGH>;
 ```
 
-Tegra GPIO マクロは、コントローラーを基準とする DT オフセット（`H,6` = 62、`AC,0` = 160、AON `CC,3` = 19）を符号化します。これらは Linux の `gpiochip` ラインオフセットではありません。これらの番号でセンサーラインを制御するのではなく、`gpioinfo` を使用して名前と所有状況を確認してください。
+Tegra GPIO マクロは、コントローラーを基準とする DT オフセット（`H,6` = 62、`AC,0` = 160、AON `CC,3` = 19）をエンコードします。これらは Linux の `gpiochip` ラインオフセットではありません。これらの番号でセンサーラインを制御するのではなく、`gpioinfo` を使用して名前と所有状況を確認してください。
 
 :::note
-表の Linux I²C 番号は、4 カメラ用オーバーレイで想定される `devname` の値であり、課題 #62 と一致しています。実行中の BSP で確認してください。これらはマルチプレクサーの子インデックスではありません。`devnode` 文字列は目安であり、`/dev/videoN` の列挙を保証するものではありません。Argus の `sensor-id` はカメラの列挙順に従い（リファレンスのモジュール順は A、B、C、D）、センサーが欠けていると使用可能なインデックスが変わることがあります。I²C バス番号やビデオデバイス番号から Argus ID を推測しないでください。
+表の Linux I²C 番号は、4 カメラ用オーバーレイで想定される `devname` の値です。実行中の BSP で確認してください。これらはマルチプレクサーの子インデックスではありません。`devnode` 文字列は目安であり、`/dev/videoN` の列挙を保証するものではありません。Argus の `sensor-id` はカメラの列挙順に従い（参照構成のモジュール順は A、B、C、D）、センサーが欠けていると使用可能なインデックスが変わることがあります。I²C バス番号やビデオデバイス番号から Argus ID を推測しないでください。
 :::
 
 #### 4 カメラ用デバイスツリーの調整
 
-4 カメラ用オーバーレイには、4 つのセンサーノード、センサーモード、NVCSI/VI グラフ、カメラモジュールが含まれています。各カメラについて、センサー出力 ↔ NVCSI 入力および NVCSI 出力 ↔ VI 入力の `remote-endpoint` リンクが相互に参照するようにしてください。コネクター表の `port-index` をセンサー、NVCSI 入力、VI の各エンドポイントに適用し、すべての `modeN` のインターフェースと極性を一貫して更新します。
+4 カメラ用オーバーレイには、4 つのセンサーノード、センサーモード、NVCSI/VI グラフ、カメラモジュールが含まれています。各カメラについて、センサー出力 ↔ NVCSI 入力、および NVCSI 出力 ↔ VI 入力の `remote-endpoint` リンクを相互に対応させてください。コネクター表の `port-index` をセンサー、NVCSI 入力、VI の各エンドポイントに適用し、すべての `modeN` のインターフェースと極性を一貫して更新してください。
 
 完全な構成では、VI と NVCSI に `num-channels = <4>`、`tegra-camera-platform/num_csi_lanes = <8>` を使用します。`modules/moduleN/drivernode0/sysfs-device-tree` をセンサーパスに、`devname` を実際の I²C デバイスに合わせてください。カスタム構成からカメラを削除する場合は、そのセンサー、グラフ、モジュールの各エントリーを一貫して無効にしてください。
 
-同じソースディレクトリには、`tegra234-p3767-camera-p3768-imx477-quad-seeed.dts` と `tegra234-p3767-camera-p3768-imx219-imx477-quad-seeed.dts` も用意されています。対応する完全な構成とそのセンサーモード表を出発点として使用してください。カスタムセンサーには、グラフに加えて、ドライバー、クロック／電源／リセットの設定、有効なピクセルタイミングが必要です。デフォルトの IMX219 カメラオーバーレイを置き換え、同じポートに競合するセンサー構成を重ねて適用しないでください。HDMI やその他のシステムオーバーレイは維持してください。
+同じソースディレクトリには、`tegra234-p3767-camera-p3768-imx477-quad-seeed.dts` と `tegra234-p3767-camera-p3768-imx219-imx477-quad-seeed.dts` も用意されています。対応する完全な構成とそのセンサーモード表を出発点として使用してください。カスタムセンサーには、グラフに加えて、ドライバー、クロック／電源／リセットの設定、有効なピクセルタイミングが必要です。デフォルトの IMX219 カメラオーバーレイを置き換えてください。同じポートに競合するセンサー構成を重ねて適用しないでください。HDMI やその他のシステムオーバーレイは維持してください。
 
 #### カメラオーバーレイのビルドと有効化
 
-Ubuntu ホストに、必要に応じて `device-tree-compiler` と `cpp` をインストールします。**対応する `Linux_for_Tegra` BSP のルート**から以下を実行すると、カーネルを再ビルドせずに付属の IMX219 オーバーレイをコンパイルできます：
+Ubuntu ホストに、必要に応じて `device-tree-compiler` と `cpp` をインストールしてください。**対応する `Linux_for_Tegra` BSP のルート**から以下を実行すると、カーネルを再ビルドせずに付属の IMX219 オーバーレイをコンパイルできます：
 
 ```bash
 L4T_DIR="$PWD"
@@ -170,7 +170,7 @@ fdtoverlay -i "$BASE_DTB" -o "$BUILD_DIR/camera-check.dtb" \
   "$BUILD_DIR/$CAMERA.dtbo"
 ```
 
-`dtc -I dtb -O dts` または `fdtget` で `camera-check.dtb` を調べ、合成されたグラフを確認します。マージが成功すると DT の構造とシンボルの解決が確認されますが、電気配線、センサーのタイミング、ストリーミングは検証されません。マージされたファイルはホスト側での確認用であり、起動時の BSP 設定全体を置き換えるものではありません。
+`dtc -I dtb -O dts` または `fdtget` を使用して `camera-check.dtb` を調べ、合成されたグラフを確認してください。マージが成功すると DT の構造とシンボル解決が確認されますが、電気配線、センサーのタイミング、ストリーミングは検証されません。マージされたファイルはホスト側での確認用であり、起動時の BSP 設定全体を置き換えるものではありません。
 
 ワークフローに合ったデプロイ方法を選択してください：
 
@@ -183,11 +183,11 @@ sudo /opt/nvidia/jetson-io/config-by-hardware.py -l
 sudo /opt/nvidia/jetson-io/jetson-io.py
 ```
 
-CSI ヘッダーの下にある **Camera IMX219 Quad Seeed** を選択し、設定を保存して再起動します。IMX477 の構成を使用する場合は、対応する IMX477 の項目を選択します。カスタムオーバーレイでは、`overlay-name` に一意の値を指定し、Jetson-IO が検出できるように適切な `compatible` と `jetson-header-name` のメタデータを保持します。ソースの `Jetson 24pin CSI Connector` という文字列は Jetson-IO のメタデータです。キャリアの物理カメラコネクタは 15 ピンです。
+CSI ヘッダーの下にある **Camera IMX219 Quad Seeed** を選択し、設定を保存して再起動します。IMX477 のレイアウトを使用する場合は、対応する IMX477 の項目を選択します。カスタムオーバーレイの場合は、`overlay-name` に一意の値を指定し、Jetson-IO が検出できるように適切な `compatible` と `jetson-header-name` のメタデータを保持します。ソース内の `Jetson 24pin CSI Connector` という文字列は Jetson-IO のメタデータです。キャリアの物理的なカメラコネクタは 15 ピンです。
 
-**有効な起動エントリを確認します。** リファレンス BSP では、Jetson-IO は `/boot/extlinux/extlinux.conf` の同じ `LABEL` に `FDT`（対応するボードの DTB）と `OVERLAYS`（選択した DTBO のパス）の両方を書き込みます。手動で設定する場合は、そのラベルに対応する `FDT` を明示的に指定してください。`OVERLAYS` 行だけでは適用されない場合があります。既存の `LINUX`、`INITRD`、`APPEND` と必要なカメラ以外のオーバーレイを保持し、復旧用に動作確認済みの起動ラベルを残してください。DTBO を `/boot/` にコピーするだけでは有効になりません。再起動後は、ファイル名に頼らず、以下の手順で稼働中のデバイスツリーを確認してください。
+**有効な起動エントリを確認します。** リファレンス BSP では、Jetson-IO は `/boot/extlinux/extlinux.conf` の同じ `LABEL` に `FDT`（対応するボードの DTB）と `OVERLAYS`（選択した DTBO のパス）の両方を書き込みます。手動で設定する場合は、そのラベルに対応する `FDT` を明示的に指定してください。`OVERLAYS` 行だけでは適用されない場合があります。既存の `LINUX`、`INITRD`、`APPEND` と必要なカメラ以外のオーバーレイを保持し、復旧用に動作確認済みの起動ラベルを残してください。DTBO を `/boot/` にコピーするだけでは有効になりません。再起動後は、ファイル名に頼らず、以下の手順で実行中のデバイスツリーを確認してください。
 
-#### 稼働中の設定を確認する
+#### 実行中の設定を確認する
 
 これらのコマンドを **Jetson 上で**実行します。`device-tree-compiler`、`i2c-tools`、`v4l-utils` がない場合はインストールしてください：
 
@@ -217,24 +217,24 @@ v4l2-ctl -d /dev/video0 --list-formats-ext
 sudo dmesg | grep -Ei 'imx219|imx477|nvcsi|tegra-capture|i2c|pca95'
 ```
 
-sysfs の `of_node` リンクを使用して、I²C デバイスに対応するマルチプレクサの分岐とコネクタを特定します。プローブ順序を前提にせず、`media-ctl` でメディアエンティティと `/dev/videoN` の対応を確認してください。IMX477 の場合は、IMX219 の `*-0010` パスではなく `*-001a` を確認します。
+sysfs の `of_node` リンクを使用して、I²C デバイスに対応するマルチプレクサの分岐とコネクタを特定します。プローブ順序を前提にせず、`media-ctl` を使用してメディアエンティティと `/dev/videoN` を対応付けます。IMX477 の場合は、IMX219 の `*-0010` パスではなく `*-001a` を確認します。
 
-NVIDIA Argus GStreamer プラグインがインストールされている場合、このヘッドレステストは列挙されたカメラの 1 つから 120 個のバッファをストリーミングし、利用可能なセンサーモードを表示します：
+NVIDIA Argus GStreamer プラグインがインストールされている場合、このヘッドレステストは列挙されたカメラの 1 台から 120 個のバッファをストリーミングし、利用可能なセンサーモードを表示します：
 
 ```bash
 gst-launch-1.0 -v nvarguscamerasrc sensor-id=0 num-buffers=120 ! \
   'video/x-raw(memory:NVMM),format=NV12' ! fakesink sync=false
 ```
 
-利用可能な他の Argus ID でも繰り返し、各ストリームがどの物理カメラから供給されているか確認します。caps または `sensor-mode` 設定を追加する際は、表示されたモードから解像度とフレームレートを選択してください。
+他の利用可能な Argus ID でも繰り返し、各ストリームがどの物理カメラから供給されているかを確認します。caps または `sensor-mode` 設定を追加する場合は、表示されたモードから解像度とフレームレートを選択します。
 
 | 症状 | 確認事項 |
 | --- | --- |
-| I²C 上にセンサーが表示されない／プローブに失敗する | 電源を切った状態でのケーブルの向き、電源レール、PWDN／リセット、マルチプレクサの親と選択、および正しいセンサードライバーを確認します。パワーダウン状態のセンサーは I²C スキャンに応答しない場合があります。`i2cdetect` に表示されないだけでは、配線不良の証拠にはなりません。 |
-| センサーのプローブは成功するが、ビデオデバイスがない | 有効なセンサー／NVCSI／VI ノード、相互のエンドポイントリンク、一致するポートインデックスとレーン数を確認します。 |
+| I²C 上にセンサーが存在しない、またはプローブに失敗する | 電源を切った状態でのケーブルの向き、電源レール、PWDN/リセット、マルチプレクサの親と選択、および正しいセンサードライバーを確認します。パワーダウン状態のセンサーは I²C スキャンに応答しない場合があります。`i2cdetect` に表示されないだけでは、配線不良の証拠にはなりません。 |
+| センサーのプローブは成功するが、ビデオデバイスがない | 有効なセンサー/NVCSI/VI ノード、相互のエンドポイントリンク、一致するポートインデックスとレーン数を確認します。 |
 | ビデオデバイスは存在するが、Argus で開けない | `tegra-camera-platform` のモジュールパス、存在する場合は `devname`、カメラの列挙、および `journalctl -u nvargus-daemon -b` を確認します。 |
-| キャプチャがタイムアウトする、または破損したフレームが生成される | モードごとのインターフェース、レーンの極性、レーン数、センサーのクロック／タイミング、およびケーブルの状態を確認します。 |
-| 再起動後も古いカメラ構成が残る | 選択された extlinux の `LABEL`、その `FDT`／`OVERLAYS`、および稼働中のデバイスツリーを確認します。起動設定から競合するカメラ構成を削除してください。 |
+| キャプチャがタイムアウトする、または破損したフレームが生成される | モードごとのインターフェース、レーンの極性、レーン数、センサーのクロックとタイミング、およびケーブルの状態を確認します。 |
+| 再起動後も古いカメラレイアウトが残る | 選択された extlinux の `LABEL`、その `FDT`/`OVERLAYS`、および実行中のデバイスツリーを確認します。起動設定から競合するカメラレイアウトを削除します。 |
 
 ---
 
@@ -326,7 +326,7 @@ Jetson のターミナルで `watch -n 1 lsusb -tv` を入力すると、USB ポ
 
 ## M.2 Key M
 
-M.2 Key M は高速ソリッドステートドライブ（SSD）向けに設計されたインターフェースで、超高速のデータ転送を実現し、高性能なアプリケーションに最適です。
+M.2 Key M は、高速ソリッドステートドライブ（SSD）向けに設計されたインターフェースで、超高速のデータ転送を実現し、高性能なアプリケーションに最適です。
 
 ### 対応 SSD は以下のとおりです
 
@@ -450,11 +450,11 @@ sudo minicom -D /dev/ttyUSB2 -b 115200
 
 ## RTC
 
-reComputer Super は RTC インターフェースを備えており、システムの電源が切れている間も正確に時刻を保持します。
+reComputer Super は RTC インターフェースを備えており、システムの電源が切れている間も正確な時刻を保持します。
 
 ### ハードウェア接続
 
-以下に示すように、3V CR1225 コイン電池をボード上の RTC ソケットに取り付けます。電池の**プラス（+）**側が上を向いていることを確認してください。
+以下に示すように、3V CR1225 コイン電池をボード上の RTC ソケットに接続します。電池の**プラス（+）**側が上を向いていることを確認してください。
 
 <div align="center">
   <img alt="CR1225 coin cell installed in the RTC socket on the reComputer Super" width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/rtc.jpg"/>
@@ -462,7 +462,7 @@ reComputer Super は RTC インターフェースを備えており、システ�
 
 ### 使用方法
 
-**ステップ1.** 上記のように RTC 電池を取り付けます。
+**ステップ1.** 上記のように RTC 電池を接続します。
 
 **ステップ2.** reComputer Super の電源を入れます。
 
@@ -501,8 +501,8 @@ reComputer Super には、10/100/1000M に対応した RJ45 ギガビット Ethe
 
 各 Ethernet ポートには 2 つの LED（緑と黄）があります：
 
-- 緑色 LED：1000M/10G ネットワークに接続されている場合のみ点灯します。
-- 黄色 LED：ネットワークの動作状態を示します。
+- 緑色 LED：1000M/10G ネットワークに接続されている場合にのみ点灯します。
+- 黄色 LED：ネットワークの通信状態を示します。
 
 Ethernet の速度をテストします：
 
@@ -538,9 +538,9 @@ reComputer Super には、電源状態とシステムの動作状況を示す 2 
 
 reComputer Super には、さまざまな電圧と冷却のニーズに対応するため、2 種類のファンコネクターが搭載されています：
 
-- 4 ピンファンコネクター（5V PWM）× 1：低電圧・低消費電力の静音ファン向けに設計されており、PWM 速度制御に対応しています。システム温度に応じてファン速度を自動調整し、エネルギー効率の向上と騒音の低減を実現します。
+- 4 ピンファンコネクター（5V PWM）× 1：低電圧・低消費電力の静音ファン向けに設計されています。PWM 速度制御に対応し、システム温度に応じてファン速度を自動調整することで、エネルギー効率の向上と騒音の低減を実現します。
 
-- 4 ピンファンコネクター（12V PWM）× 1：標準的な 12V PWM ファンに対応し、精密な速度制御も可能なため、高性能な冷却が必要な用途に最適です。
+- 4 ピンファンコネクター（12V PWM）× 1：標準的な 12V PWM ファンに対応し、精密な速度制御もサポートするため、高性能な冷却が必要な用途に最適です。
 
 ### ハードウェア接続
 
@@ -563,7 +563,7 @@ reComputer Super には、さまざまな電圧と冷却のニーズに対応す
 
 ## CAN
 
-reComputer Super シリーズは CAN インターフェースを備えており、CAN 信号は SOM から TTL/CMOS レベルで直接出力されます。これは標準的な差動信号ではないため、標準 CAN バスに接続するには外部 CAN トランシーバーが必要です。CAN FD フレーム形式に対応し、データ長の拡張と高速なデータ転送が可能なため、産業オートメーション、ロボット工学、自動車の試作など、信頼性の高いリアルタイム通信を必要とする用途に適しています。
+reComputer Super シリーズは CAN インターフェースを備えており、CAN 信号は SOM から TTL/CMOS レベルで直接出力されます。これは標準的な差動信号ではないため、標準 CAN バスへの接続には外部 CAN トランシーバーが必要です。CAN FD フレーム形式に対応し、データ長の拡張と高速なデータ転送が可能なため、産業オートメーション、ロボット工学、自動車の試作など、信頼性の高いリアルタイム通信を必要とする用途に適しています。
 
 ### ハードウェア接続
 
@@ -573,7 +573,7 @@ reComputer Super シリーズは CAN インターフェースを備えており�
   <img alt="CAN TX and RX pins wired to the CAN bus transceiver on the reComputer Super" width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/can1.png"/>
 </div>
 
-[reComputer Super のデータシート](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_super_user_manual.pdf)に従って、CAN ヘッダーを CAN バストランシーバーに対応するように接続し、次に CAN バストランシーバーを [USB-CAN アナライザーアダプター](https://www.seeedstudio.com/USB-CAN-Analyzer-p-2888.html)に接続します。最後に、それを Jetson に接続してループバック通信テストを行います。
+[reComputer Super のデータシート](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_super_user_manual.pdf)に従って、CAN ヘッダーを CAN バストランシーバーに対応するように接続し、次に CAN バストランシーバーを [USB-CAN アナライザーアダプター](https://www.seeedstudio.com/USB-CAN-Analyzer-p-2888.html)に接続します。最後に Jetson に接続して、ループバック通信テストを行います。
 
 <div align="center">
   <img alt="Datasheet table for the CAN Bus Header listing the TX, RX, GND and 3V3 pins" width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/can_port.png"/>
@@ -617,7 +617,7 @@ cansend can0 123#abcdabcd
   <img alt="40-pin extension header on the reComputer Super carrier board" width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/40pin3.jpg"/>
 </div>
 
-40ピン拡張ヘッダーは、GPIO、I2C、SPI、UARTなどのさまざまな機能を備えた汎用拡張インターフェースで、センサーや周辺機器、その他のモジュールを接続する際に便利です。
+40ピン拡張ヘッダーは、GPIO、I2C、SPI、UARTなどのさまざまな機能を備えた汎用拡張インターフェースで、センサーや周辺機器、その他のモジュールを簡単に接続できます。
 
 40ピンヘッダーの詳細を以下に示します：
 
@@ -679,7 +679,7 @@ cansend can0 123#abcdabcd
 
 ### 使用方法
 
-簡単なGPIO制御の例
+シンプルなGPIO制御の例
 ```bash
 #install
 sudo apt-get install gpiod
@@ -722,7 +722,7 @@ sudo gpioget 0 43
 
 保存して再起動します。
 
-**オーバーレイ設定を使用して、制御できないGPIOを設定します：**
+**制御できないGPIOをオーバーレイ設定で構成します：**
 
 **ステップ1.** [オーバーレイパッケージ](https://files.seeedstudio.com/wiki/overlay.zip)をJetsonデバイスにダウンロードして展開します。
 ```bash
@@ -730,7 +730,7 @@ wget https://files.seeedstudio.com/wiki/overlay.zip
 ```
 **ステップ2.** build.shとgpio-overlay.dtsをJetsonにコピーします。
 
-**ステップ3.** `pio-overlay.dts`ファイルを編集し、必要なピンのピンマルチプレクサ定義を追加します。
+**ステップ3.** `pio-overlay.dts`ファイルを編集し、必要なピンのピンマルチプレクサ定義を含めるように変更します。
 :::info
 詳細は[Jetson Orin NXおよびOrin Nanoシリーズのピンマルチプレクサ設定](https://developer.nvidia.com/downloads/jetson-orin-nx-and-orin-nano-series-pinmux-config-template)を参照してください。
 :::
@@ -741,7 +741,7 @@ sudo bash ./build.sh
 #The following command needs to be executed only once.
 sudo /opt/nvidia/jetson-io/config-by-hardware.py -n "seeed gpio config Overlay"
 ```
-**ステップ4.** デバイスを再起動して設定を反映します。
+**ステップ4.** デバイスを再起動すると、設定が有効になります。
 ```bash
 sudo reboot
 ```
@@ -771,12 +771,12 @@ reComputer SuperにはHDMI 2.1 Type Aポートが搭載されており、7680x43
 ## よくある質問
 
 **CSIポートは同時に何台のカメラを駆動できますか？**
-4台です。このボードには4つのMIPI CSIカメラポートがあり、このページのテストでは`nvgstcapture`を使用してそのうちの1台の映像をプレビューします。複数のカメラを接続している場合は、`--sensor-id`を変更します。
+4台です。ボードには4つのMIPI CSIカメラポートがあり、このページのテストでは`nvgstcapture`でそのうちの1台をプレビューします。複数のカメラを接続している場合は`--sensor-id`を変更します。
 
-**ETH0だけがネイティブインターフェースとして表示されるのはなぜですか？**
-ETH1はPCIeから変換されているため、2つのポートは同じコントローラーを共有していません。どちらも10/100/1000 Mbpsでネゴシエーションしますが、モジュールから直接接続されているのはETH0だけです。
+**ETH0だけがネイティブインターフェースとして認識されるのはなぜですか？**
+ETH1はPCIeから変換されているため、2つのポートは同じコントローラーを共有していません。どちらも10/100/1000 Mbpsでネゴシエーションしますが、モジュールに直接接続されているのはETH0だけです。
 
-**RTCで時刻を保持するには電池が必要ですか？**
+**RTCが時刻を保持するには電池が必要ですか？**
 はい。3VのCR1225コイン電池をプラス側を上にしてRTCソケットに取り付けてください。取り付けない場合、ボードの電源を切ると時刻が保持されません。
 
 **4GモジュールはATコマンドに応答しますが、インターネットに接続できません。**
@@ -785,7 +785,7 @@ ETH1はPCIeから変換されているため、2つのポートは同じコン�
 **40ピンヘッダーと12ピンヘッダーの違いは何ですか？**
 40ピンヘッダーは標準のJetson GPIOを備え、`jetson-io.py`で設定します。12ピンヘッダーは周辺機器用の独立した制御・UARTヘッダーで、40ピンのピン配置には含まれません。
 
-## 関連リソース
+## 関連資料
 
 - [reComputer Super入門](/ja/recomputer_jetson_super_getting_started/)
 - [reComputer SuperとClassicの比較：エッジ推論におけるAI性能](/ja/recomputer_jetson_super_performance/)
@@ -793,17 +793,17 @@ ETH1はPCIeから変換されているため、2つのポートは同じコン�
 - [reComputer Super J4012製品ページ](https://www.seeedstudio.com/reComputer-Super-J4012-p-6443.html)
 - [wiki-documentsリポジトリとディスカッション](https://github.com/Seeed-Studio/wiki-documents/discussions/69)
 
-## リソース
+## 資料
 - [ユーザーマニュアルとデータシート](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_super_user_manual.pdf)
 - [温度試験レポート](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_Super_Temperature_Test_Report.pdf)
 - [回路図](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Super%20J401_v1.0_SCH_PDF_250401.pdf)
 - [3Dファイル](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Super%20J401.stp)
-- [機械図面 - reComputer Super](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Super.dxf)
-- [機械図面 - reComputer Super PCBA](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Super_PCBA.dxf)
+- [機械図面-reComputer Super](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Super.dxf)
+- [機械図面-reComputer Super PCBA](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Super_PCBA.dxf)
 
 ## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。ご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
+弊社製品をお選びいただきありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数の連絡窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

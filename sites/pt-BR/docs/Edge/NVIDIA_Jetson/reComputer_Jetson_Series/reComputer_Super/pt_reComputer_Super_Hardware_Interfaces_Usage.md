@@ -28,7 +28,7 @@ O reComputer Super disponibiliza quatro portas de câmera MIPI CSI, USB 3.2 e US
 
 ## Câmera CSI
 
-O reComputer Super oferece suporte a quatro câmeras MIPI CSI padrão para captura de imagens e vídeos. Siga as etapas abaixo para conectar e testar sua câmera.
+O reComputer Super oferece suporte a 4 câmeras MIPI CSI padrão para captura de imagens e vídeos. Siga as etapas abaixo para conectar e testar sua câmera.
 
 ### Conexão do hardware
 
@@ -49,7 +49,7 @@ Antes de usar a câmera CSI, verifique se você instalou uma versão do JetPack 
 :::
 
 :::info
-**Escopo da versão:** os comandos abaixo seguem a organização das ferramentas de câmera e GPIO do JetPack 6.x. A NVIDIA alterou partes da pilha de câmera em versões posteriores, portanto, no JetPack 7.2, confirme se `nvgstcapture-1.0` está instalado antes de executá-lo — se o binário estiver ausente, utilize `gst-launch-1.0` e `nvarguscamerasrc` para operar o sensor.
+**Escopo de versões:** os comandos abaixo seguem a organização das ferramentas de câmera e GPIO do JetPack 6.x. A NVIDIA alterou partes da pilha de câmera em versões posteriores, portanto, no JetPack 7.2, confirme se `nvgstcapture-1.0` está instalado antes de executá-lo — se o binário estiver ausente, utilize `gst-launch-1.0` e `nvarguscamerasrc` para operar o sensor.
 :::
 
 **Etapa 1.** Verifique se a câmera é reconhecida pelo sistema:
@@ -58,7 +58,7 @@ Antes de usar a câmera CSI, verifique se você instalou uma versão do JetPack 
 ls /dev/video*
 ```
 
-**Etapa 2.** (Opcional) Instale os utilitários de vídeo, caso ainda não estejam instalados:
+**Etapa 2.** (Opcional) Instale os utilitários de vídeo, caso ainda não estejam presentes:
 
 ```bash
 sudo apt install v4l-utils
@@ -80,7 +80,7 @@ Altere `--sensor-id` para o valor apropriado se você tiver várias câmeras.
 
 ### Configuração CSI para desenvolvedores
 
-A referência abaixo é o BSP **Seeed JetPack 6.2 / L4T 36.4.3** com `recomputer-orin-super-j401.conf`. O mapeamento dos conectores também corresponde ao esquema do Super J401 v1.0 e às observações sobre JetPack 7.2 / L4T R39.2.0 na [issue #62 do Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra/issues/62). Compile as sobreposições a partir dos arquivos-fonte do BSP instalado; isso não significa que um DTBO da versão 36.4.3 possa ser reutilizado no JetPack 7.2.
+A referência abaixo é o BSP **Seeed JetPack 6.2 / L4T 36.4.3** com `recomputer-orin-super-j401.conf`. Compile as sobreposições a partir dos arquivos-fonte correspondentes à versão do BSP instalado; não reutilize um DTBO do JetPack 6.2 no JetPack 7.2.
 
 #### Configuração da placa e arquivos-fonte
 
@@ -96,9 +96,9 @@ Os caminhos abaixo são relativos a `Linux_for_Tegra/` no BSP Seeed extraído:
 
 O arquivo `.conf` carrega `p3768-0000-p3767-0000-a0.conf`, seleciona o `DTB_FILE` do Super para o SKU do módulo e define `TBCDTB_FILE` de acordo. Ele também seleciona os arquivos de multiplexação de pinos e tensão dos pads do Super J401. Use o destino desta placa de expansão em vez do [destino J401 comum de duas câmeras](/pt-br/J401_carrierboard_Hardware_Interfaces_Usage#configuração-CSI-para-desenvolvedores); escolher apenas uma sobreposição de quatro câmeras não seleciona a configuração da placa de expansão.
 
-#### Mapeamento dos conectores físicos e CSI
+#### Conector físico e mapeamento CSI
 
-Os quatro conectores de 15 pinos transportam **duas vias de dados CSI cada**: quádruplo significa quatro câmeras independentes, não quatro vias por conector. As referências dos conectores vêm das páginas 17–18 do [esquema do Super J401 v1.0](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Super%20J401_v1.0_SCH_PDF_250401.pdf).
+Os quatro conectores de 15 pinos transportam **duas pistas de dados CSI cada**: quádruplo significa quatro câmeras independentes, não quatro pistas por conector. As referências dos conectores vêm das páginas 17–18 do [esquema do Super J401 v1.0](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Super%20J401_v1.0_SCH_PDF_250401.pdf).
 
 | Conector | Módulo CSI / DT | `tegra_sinterface` | `port-index` | `lane_polarity` | Controlador / linha PWDN |
 | --- | --- | --- | --- | --- | --- |
@@ -107,7 +107,7 @@ Os quatro conectores de 15 pinos transportam **duas vias de dados CSI cada**: qu
 | J24 | CSI2 / `module2` | `serial_c` | `2` | Não especificado | GPIO principal do Tegra `AC,0` |
 | J23 | CSI3 / `module3` | `serial_d` | `3` | Não especificado | `seeed_io_exp`, deslocamento `0` (`CSI3_PWDN`) |
 
-Use `num_lanes = "2"` em cada modo de sensor e `bus-width = <2>` nos pontos de extremidade do sensor, da entrada NVCSI e do VI. A referência define `lane_polarity = "6"` em A/B e omite essa propriedade em C/D. Não copie as configurações de polaridade de A/B para todas as portas.
+Use `num_lanes = "2"` em cada modo do sensor e `bus-width = <2>` nos pontos de extremidade do sensor, da entrada NVCSI e do VI. A referência define `lane_polarity = "6"` em A/B; ela omite essa propriedade em C/D. Não copie as configurações de polaridade de A/B para todas as portas.
 
 #### Multiplexadores I²C, controle de alimentação e numeração das câmeras
 
@@ -120,8 +120,8 @@ Os sensores IMX219 padrão usam todos o endereço `0x10`, isolados por dois mult
 | J24 / CSI2 | `cam_i2cmux/i2c@1/rbpcv2_imx219_c@10` | `imx219 11-0010` | `video2` |
 | J23 / CSI3 | `cam_i2cmux2/i2c@1/rbpcv2_imx219_d@10` | `imx219 9-0010` | `video0` |
 
-- `cam_i2cmux` usa o nó pai `&cam_i2c` (`i2c@3180000`), selecionado por `&gpio_aon TEGRA234_AON_GPIO(CC, 3)`.
-- `cam_i2cmux2` usa o nó pai `&gen2_i2c` (`i2c@c240000`), selecionado por `&seeed_io_exp 1` (`CAM_MUX1_SEL`).
+- `cam_i2cmux` usa o elemento pai `&cam_i2c` (`i2c@3180000`), selecionado por `&gpio_aon TEGRA234_AON_GPIO(CC, 3)`.
+- `cam_i2cmux2` usa o elemento pai `&gen2_i2c` (`i2c@c240000`), selecionado por `&seeed_io_exp 1` (`CAM_MUX1_SEL`).
 - `seeed_io_exp` é `/bus@0/i2c@3160000/io_exp@38`, compatível com `nxp,pca9554`, no endereço `0x38`. Suas linhas 4 e 0 controlam o PWDN de CSI1 e CSI3. Uma falha desse expansor pode afetar tanto o segundo multiplexador quanto esses sensores.
 
 A referência usa `GPIO_ACTIVE_HIGH` para os especificadores de seleção do multiplexador e `reset-gpios` do sensor. Por exemplo, esta é a **propriedade de reinicialização dentro do nó existente do sensor CSI1**, não uma sobreposição independente:
@@ -130,23 +130,23 @@ A referência usa `GPIO_ACTIVE_HIGH` para os especificadores de seleção do mul
 reset-gpios = <&seeed_io_exp 4 GPIO_ACTIVE_HIGH>;
 ```
 
-As macros GPIO do Tegra codificam deslocamentos DT relativos ao controlador (`H,6` = 62, `AC,0` = 160, AON `CC,3` = 19). Eles não são deslocamentos de linha do `gpiochip` do Linux. Use `gpioinfo` para inspecionar nomes e responsáveis, em vez de controlar as linhas dos sensores com esses números.
+As macros GPIO do Tegra codificam deslocamentos DT relativos ao controlador (`H,6` = 62, `AC,0` = 160, AON `CC,3` = 19). Eles não são deslocamentos de linha do `gpiochip` do Linux. Use `gpioinfo` para inspecionar nomes e propriedade em vez de controlar as linhas dos sensores com esses números.
 
 :::note
-Os números I²C do Linux na tabela são os valores `devname` esperados da sobreposição quádrupla e correspondem à issue #62; verifique-os no BSP em execução. Eles não são os índices dos nós filhos do multiplexador. As strings `devnode` são indicações, não uma garantia da enumeração de `/dev/videoN`. O `sensor-id` do Argus segue a enumeração das câmeras (a ordem dos módulos de referência é A, B, C, D), e sensores ausentes podem alterar os índices disponíveis. Não deduza um ID do Argus a partir de um barramento I²C ou número de dispositivo de vídeo.
+Os números I²C do Linux na tabela são os valores de `devname` esperados para a sobreposição quádrupla; verifique-os no BSP em execução. Eles não são os índices dos elementos filhos do multiplexador. As strings `devnode` são indicações, não uma garantia da enumeração de `/dev/videoN`. O `sensor-id` do Argus segue a enumeração das câmeras (a ordem dos módulos de referência é A, B, C, D), e sensores ausentes podem alterar os índices disponíveis. Não deduza um ID do Argus a partir de um número de barramento I²C ou de dispositivo de vídeo.
 :::
 
 #### Adaptação da árvore de dispositivos quádrupla
 
-A sobreposição quádrupla contém os quatro nós de sensor, modos de sensor, grafo NVCSI/VI e módulos de câmera. Para cada câmera, mantenha recíprocos os vínculos `remote-endpoint` entre saída do sensor ↔ entrada NVCSI e saída NVCSI ↔ entrada VI. Aplique o `port-index` da tabela de conectores aos pontos de extremidade do sensor, da entrada NVCSI e do VI; atualize a interface e a polaridade de cada `modeN` de forma consistente.
+A sobreposição quádrupla contém os quatro nós de sensor, modos de sensor, grafo NVCSI/VI e módulos de câmera. Para cada câmera, mantenha recíprocos os vínculos `remote-endpoint` entre a saída do sensor ↔ entrada NVCSI e a saída NVCSI ↔ entrada VI. Aplique o `port-index` da tabela de conectores aos pontos de extremidade do sensor, da entrada NVCSI e do VI; atualize a interface e a polaridade de cada `modeN` de forma consistente.
 
 A configuração completa usa `num-channels = <4>` para VI e NVCSI e `tegra-camera-platform/num_csi_lanes = <8>`. Mantenha `modules/moduleN/drivernode0/sysfs-device-tree` alinhado ao caminho do sensor e `devname` alinhado ao dispositivo I²C real. Ao remover uma câmera de uma configuração personalizada, desative suas entradas de sensor, grafo e módulo de forma consistente.
 
-O mesmo diretório de arquivos-fonte fornece `tegra234-p3767-camera-p3768-imx477-quad-seeed.dts` e `tegra234-p3767-camera-p3768-imx219-imx477-quad-seeed.dts`. Use a configuração completa correspondente e suas tabelas de modos de sensor como ponto de partida. Um sensor personalizado exige um driver, configurações de clocks, alimentação e reinicialização, temporização de pixels válida e o grafo. Substitua a sobreposição de câmera IMX219 padrão; não sobreponha configurações de sensores concorrentes nas mesmas portas. Preserve as sobreposições HDMI e outras sobreposições do sistema.
+O mesmo diretório de arquivos-fonte fornece `tegra234-p3767-camera-p3768-imx477-quad-seeed.dts` e `tegra234-p3767-camera-p3768-imx219-imx477-quad-seeed.dts`. Use a configuração completa correspondente e suas tabelas de modos de sensor como ponto de partida. Um sensor personalizado requer um driver, configurações de relógio, alimentação e reinicialização, além de temporização de pixels válida e do grafo. Substitua a sobreposição de câmera IMX219 padrão; não sobreponha configurações de sensores concorrentes nas mesmas portas. Preserve as sobreposições de HDMI e de outros componentes do sistema.
 
 #### Compilar e habilitar uma sobreposição de câmera
 
-No computador host Ubuntu, instale `device-tree-compiler` e `cpp`, se necessário. A partir da **raiz do BSP `Linux_for_Tegra` correspondente**, o procedimento a seguir compila a sobreposição IMX219 fornecida sem recompilar o kernel:
+No computador host Ubuntu, instale `device-tree-compiler` e `cpp`, se necessário. A partir da **raiz do BSP `Linux_for_Tegra` correspondente**, os comandos a seguir compilam a sobreposição IMX219 fornecida sem recompilar o kernel:
 
 ```bash
 L4T_DIR="$PWD"
@@ -170,7 +170,7 @@ fdtoverlay -i "$BASE_DTB" -o "$BUILD_DIR/camera-check.dtb" \
   "$BUILD_DIR/$CAMERA.dtbo"
 ```
 
-Inspecione `camera-check.dtb` com `dtc -I dtb -O dts` ou `fdtget` para verificar o grafo composto. Uma mesclagem bem-sucedida verifica a estrutura DT e a resolução de símbolos; ela não valida as conexões elétricas, a temporização do sensor nem a transmissão. O arquivo mesclado é uma verificação no host, não um substituto para toda a configuração do BSP na inicialização.
+Inspecione `camera-check.dtb` com `dtc -I dtb -O dts` ou `fdtget` para verificar o grafo composto. Uma mesclagem bem-sucedida verifica a estrutura DT e a resolução de símbolos; ela não valida as conexões elétricas, a temporização do sensor ou a transmissão. O arquivo mesclado é uma verificação no host, não um substituto para toda a configuração do BSP durante a inicialização.
 
 Escolha o método de implantação adequado ao seu fluxo de trabalho:
 
@@ -183,9 +183,9 @@ sudo /opt/nvidia/jetson-io/config-by-hardware.py -l
 sudo /opt/nvidia/jetson-io/jetson-io.py
 ```
 
-Selecione **Camera IMX219 Quad Seeed** no conector CSI, salve a configuração e reinicie. Selecione a entrada IMX477 correspondente ao usar essa configuração. Para uma sobreposição personalizada, atribua um valor exclusivo a `overlay-name` e mantenha os metadados `compatible` e `jetson-header-name` apropriados para que o Jetson-IO possa detectá-la. A string `Jetson 24pin CSI Connector` no código-fonte é um metadado do Jetson-IO; os conectores físicos de câmera da placa portadora têm 15 pinos.
+Selecione **Camera IMX219 Quad Seeed** no conector CSI, salve a configuração e reinicie. Selecione a entrada IMX477 correspondente ao usar essa configuração. Para uma sobreposição personalizada, atribua um valor exclusivo a `overlay-name` e mantenha os metadados `compatible` e `jetson-header-name` apropriados para que o Jetson-IO possa detectá-la. A string `Jetson 24pin CSI Connector` do código-fonte é um metadado do Jetson-IO; os conectores físicos de câmera da placa portadora têm 15 pinos.
 
-**Verifique a entrada de inicialização ativa.** No BSP de referência, o Jetson-IO grava tanto `FDT` (o DTB correspondente à placa) quanto `OVERLAYS` (os caminhos dos DTBOs selecionados) no mesmo `LABEL` em `/boot/extlinux/extlinux.conf`. Ao configurar isso manualmente, use um `FDT` correspondente explícito nesse rótulo; uma linha `OVERLAYS` isolada pode não ser aplicada. Preserve os valores existentes de `LINUX`, `INITRD`, `APPEND` e as sobreposições necessárias que não sejam de câmera, e mantenha um rótulo de inicialização comprovadamente funcional para recuperação. Apenas copiar um DTBO para `/boot/` não o habilita. Após reiniciar, verifique a árvore ativa conforme descrito abaixo, em vez de confiar no nome do arquivo.
+**Verifique a entrada de inicialização ativa.** No BSP de referência, o Jetson-IO grava tanto `FDT` (o DTB correspondente à placa) quanto `OVERLAYS` (os caminhos dos DTBOs selecionados) no mesmo `LABEL` em `/boot/extlinux/extlinux.conf`. Ao configurar isso manualmente, use um `FDT` correspondente explícito nesse rótulo; uma linha `OVERLAYS` isolada pode não ser aplicada. Preserve os valores existentes de `LINUX`, `INITRD`, `APPEND` e as sobreposições necessárias que não sejam de câmera, e mantenha um rótulo de inicialização comprovadamente funcional para recuperação. Apenas copiar um DTBO para `/boot/` não o habilita. Após reiniciar, verifique a árvore ativa conforme indicado abaixo, em vez de confiar no nome do arquivo.
 
 #### Verifique a configuração em execução
 
@@ -217,7 +217,7 @@ v4l2-ctl -d /dev/video0 --list-formats-ext
 sudo dmesg | grep -Ei 'imx219|imx477|nvcsi|tegra-capture|i2c|pca95'
 ```
 
-Use o link `of_node` do sysfs para associar um dispositivo I²C ao ramo do multiplexador e ao conector. Identifique as entidades de mídia e os dispositivos `/dev/videoN` com `media-ctl`, em vez de presumir a ordem de detecção. Para o IMX477, inspecione `*-001a` em vez dos caminhos `*-0010` do IMX219.
+Use o link `of_node` do sysfs para identificar o ramo do multiplexador e o conector correspondentes a um dispositivo I²C. Associe as entidades de mídia e `/dev/videoN` usando `media-ctl`, em vez de presumir a ordem de detecção. Para IMX477, inspecione `*-001a` em vez dos caminhos `*-0010` do IMX219.
 
 Com o plugin NVIDIA Argus GStreamer instalado, este teste sem interface gráfica transmite 120 buffers de uma câmera enumerada e exibe os modos de sensor disponíveis:
 
@@ -226,21 +226,21 @@ gst-launch-1.0 -v nvarguscamerasrc sensor-id=0 num-buffers=120 ! \
   'video/x-raw(memory:NVMM),format=NV12' ! fakesink sync=false
 ```
 
-Repita com os outros IDs Argus disponíveis e confirme qual câmera física fornece cada fluxo. Selecione a resolução e a taxa de quadros entre os modos informados ao adicionar restrições de formato ou uma configuração `sensor-mode`.
+Repita com os outros IDs Argus disponíveis e confirme qual câmera física fornece cada fluxo. Selecione a resolução e a taxa de quadros entre os modos informados ao adicionar caps ou uma configuração `sensor-mode`.
 
 | Sintoma | O que verificar |
 | --- | --- |
-| Sensor ausente no I²C / falha na detecção | Orientação do cabo com a alimentação desligada, linhas de alimentação, PWDN/reset, barramento pai e seleção do multiplexador e o driver correto do sensor. Um sensor mantido em modo de desligamento pode não responder a uma varredura I²C; a ausência no `i2cdetect` por si só não comprova uma falha de conexão. |
-| Sensor detectado, mas sem dispositivo de vídeo | Nós do sensor/NVCSI/VI habilitados, links recíprocos entre pontos de extremidade, índices de porta e quantidades de pistas correspondentes. |
+| Sensor ausente no I²C / falha na detecção | Orientação do cabo com a alimentação desligada, linhas de alimentação, PWDN/reset, seleção e dispositivo pai do multiplexador e o driver correto do sensor. Um sensor mantido em modo de desligamento pode não responder a uma varredura I²C; a ausência no `i2cdetect` por si só não comprova uma falha na fiação. |
+| Sensor detectado, mas sem dispositivo de vídeo | Nós do sensor/NVCSI/VI habilitados, links recíprocos entre endpoints, índices de porta e quantidades de pistas correspondentes. |
 | Dispositivo de vídeo existe, mas o Argus não consegue abri-lo | Caminhos dos módulos `tegra-camera-platform`, `devname` quando presente, enumeração das câmeras e `journalctl -u nvargus-daemon -b`. |
 | Captura expira ou produz quadros corrompidos | Interface de cada modo, polaridade e quantidade de pistas, clocks e temporização do sensor e integridade do cabo. |
-| Configuração antiga de câmera permanece após reiniciar | `LABEL` selecionado no extlinux, seus valores `FDT`/`OVERLAYS` e a árvore de dispositivos ativa. Remova configurações de câmera conflitantes da configuração de inicialização. |
+| Configuração antiga de câmera permanece após reiniciar | `LABEL` selecionado no extlinux, seus `FDT`/`OVERLAYS` e a árvore de dispositivos ativa. Remova configurações de câmera conflitantes da configuração de inicialização. |
 
 ---
 
 ## USB
 
-O reComputer Super tem um total de 4 portas USB 3.2 e 1 porta USB 2.0 Tipo C para depuração.
+O reComputer Super tem um total de 4 portas USB 3.2 e 1 porta USB 2.0 Type-C para depuração.
 
 ### Porta USB 3.2
 
@@ -272,9 +272,9 @@ Além disso, você pode testar a velocidade de leitura e gravação de dispositi
   <img alt="dd write test output measuring write speed to a USB drive" width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/usb_w.png"/>
 </div>
 
-### Porta USB 2.0 Tipo C
+### Porta USB 2.0 Type-C
 
-Usando essa porta serial por meio do cabo de dados USB C, você pode monitorar as informações de depuração de entrada e saída no PC.
+Usando esta porta serial por meio do cabo de dados USB-C, você pode monitorar as informações de depuração de entrada e saída no PC.
 
 **Passo 1.** Coloque a chave no modo de depuração.
 
@@ -318,7 +318,7 @@ Usando essa porta serial por meio do cabo de dados USB C, você pode monitorar a
   <img alt="MobaXterm serial settings with the COM port and 115200 baud rate chosen" width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/3.png"/>
 </div>
 
-**Passo 8.** Entre no reComputer Super com o nome de usuário e a senha.
+**Passo 8.** Acesse o reComputer Super com o nome de usuário e a senha.
 
 <div align="center">
   <img alt="Serial console logged into the reComputer Super through the debug port" width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/4.png"/>
@@ -330,11 +330,11 @@ M.2 Key M é uma interface projetada para unidades de estado sólido (SSDs) de a
 
 ### Os SSDs compatíveis são os seguintes
 
-- [SSD interno NVMe M.2 PCle Gen3x4 2280 de 128 GB](https://www.seeedstudio.com/M-2-2280-SSD-128GB-p-5332.html)
-- [SSD interno NVMe M.2 PCle Gen3x4 2280 de 256 GB](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-256GB-p-5333.html)
-- [SSD interno NVMe M.2 PCle Gen3x4 2280 de 512 GB](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-512GB-p-5334.html)
-- [SSD interno NVMe M.2 PCle Gen3x4 2280 de 1 TB](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-1TB-p-5767.html)
-- [SSD interno NVMe M.2 PCle Gen3x4 2280 de 2 TB](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-2TB-p-6265.html)
+- [SSD interno de 128 GB NVMe M.2 PCle Gen3x4 2280](https://www.seeedstudio.com/M-2-2280-SSD-128GB-p-5332.html)
+- [SSD interno de 256 GB NVMe M.2 PCle Gen3x4 2280](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-256GB-p-5333.html)
+- [SSD interno de 512 GB NVMe M.2 PCle Gen3x4 2280](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-512GB-p-5334.html)
+- [SSD interno de 1 TB NVMe M.2 PCle Gen3x4 2280](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-1TB-p-5767.html)
+- [SSD interno de 2 TB NVMe M.2 PCle Gen3x4 2280](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-2TB-p-6265.html)
 
 ### Conexão de hardware
 
@@ -378,7 +378,7 @@ Após instalar o módulo Wi-Fi e ligar o dispositivo, podemos configurar as opç
   <img alt="Ubuntu desktop showing the Wi-Fi and Bluetooth indicators after installing the wireless module" width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif"/>
 </div>
 
-Também podemos verificar o status de funcionamento do dispositivo usando os seguintes comandos.
+Também podemos verificar o estado de funcionamento do dispositivo usando os seguintes comandos.
 
 ```bash
 ifconfig
@@ -410,33 +410,33 @@ O reComputer Super vem com uma interface mini-PCIe para módulo LTE 4G.
 </div>
 
 :::note
-Para remover o cartão SIM, pressione-o para acionar a mola interna e fazê-lo sair do slot.
+Se quiser remover o cartão SIM, empurre-o para acionar a mola interna e fazê-lo sair do slot.
 :::
 
 ### Instruções de uso
 
-**Passo 1.** Instale o minicom:
+**Etapa 1.** Instale o minicom:
 
 ```bash
 sudo apt update
 sudo apt install minicom -y
 ```
 
-**Passo 2.** Acesse o console serial do módulo 4G conectado para inserir comandos AT e interagir com o módulo:
+**Etapa 2.** Acesse o console serial do módulo 4G conectado para inserir comandos AT e interagir com o módulo 4G:
 
 ```bash
 sudo minicom -D /dev/ttyUSB2 -b 115200
 ```
 
-**Passo 3.** Pressione Ctrl+A e depois E para ativar o eco local.
+**Etapa 3.** Pressione Ctrl+A e depois E para ativar o eco local.
 
-**Passo 4.** Digite o comando "AT" e pressione Enter. Se a resposta for "OK", o módulo 4G está funcionando corretamente.
+**Etapa 4.** Digite o comando "AT" e pressione Enter. Se a resposta for "OK", o módulo 4G está funcionando corretamente.
 
 <div align="center">
   <img alt="Serial terminal returning OK after the AT command is sent to the 4G module" width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/22.jpg"/>
 </div>
 
-**Passo 5.** Digite o comando "ATI" para verificar as informações do módulo.
+**Etapa 5.** Digite o comando "ATI" para verificar as informações do módulo.
 
 <div align="center">
   <img alt="Serial terminal returning the module information after the ATI command" width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/23.png"/>
@@ -462,11 +462,11 @@ Conecte uma bateria tipo moeda CR1225 de 3 V ao soquete RTC na placa, conforme m
 
 ### Instruções de uso
 
-**Passo 1.** Conecte uma bateria RTC conforme descrito acima.
+**Etapa 1.** Conecte uma bateria RTC conforme descrito acima.
 
-**Passo 2.** Ligue o reComputer Super.
+**Etapa 2.** Ligue o reComputer Super.
 
-**Passo 3.** Na área de trabalho do Ubuntu, clique no menu suspenso no canto superior direito, acesse `Settings > Date & Time`, conecte-se a uma rede por meio de um cabo Ethernet e selecione **Automatic Date & Time** para obter a data e a hora automaticamente.
+**Etapa 3.** Na área de trabalho do Ubuntu, clique no menu suspenso no canto superior direito, acesse `Settings > Date & Time`, conecte-se a uma rede por meio de um cabo Ethernet e selecione **Automatic Date & Time** para obter a data e a hora automaticamente.
 
 <div align="center">
   <img alt="Ubuntu Date and Time settings page used to enable automatic time setting" width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png"/>
@@ -476,7 +476,7 @@ Conecte uma bateria tipo moeda CR1225 de 3 V ao soquete RTC na placa, conforme m
 Se você não estiver conectado à internet via Ethernet, poderá definir a data e a hora manualmente aqui.
 :::
 
-**Passo 4.** Abra uma janela de terminal e execute o comando abaixo para verificar a hora do relógio de hardware:
+**Etapa 4.** Abra uma janela de terminal e execute o comando abaixo para verificar a hora do relógio de hardware:
 
 ```bash
 cat /sys/devices/platform/bpmp/bpmp\:i2c/i2c-4/4-003c/nvvrs-pseq-rtc/rtc/rtc0/time
@@ -486,14 +486,14 @@ cat /sys/devices/platform/bpmp/bpmp\:i2c/i2c-4/4-003c/nvvrs-pseq-rtc/rtc/rtc0/ti
   <img alt="Terminal reading the RTC time from the nvvrs-pseq-rtc device" width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/rtc_time1(1).png"/>
 </div>
 
-**Passo 5.** Desconecte a rede e reinicie o dispositivo. Você verá que o relógio do sistema continua funcionando normalmente mesmo após a perda de energia.
+**Etapa 5.** Desconecte a rede e reinicie o dispositivo. Você verá que o relógio do sistema continua funcionando normalmente mesmo após a interrupção da alimentação.
 <div align="center">
   <img alt="Terminal showing the system time kept by the RTC after the network is disconnected" width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/rtc_time2.png"/>
 </div>
 
 ## Ethernet
 
-O reComputer Super possui 2 portas RJ45 Gigabit Ethernet com suporte a 10/100/1000M. A ETH0 é a porta Ethernet nativa, e a outra, ETH1, é convertida de PCIe.
+O reComputer Super possui 2 portas RJ45 Gigabit Ethernet com suporte a 10/100/1000M. ETH0 é a porta Ethernet nativa, e a outra, ETH1, é convertida de PCIe.
 
 <div align="center">
   <img alt="Two RJ45 Gigabit Ethernet ports labelled ETH0 and ETH1 on the reComputer Super" width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/eth.jpg"/>
@@ -501,8 +501,8 @@ O reComputer Super possui 2 portas RJ45 Gigabit Ethernet com suporte a 10/100/10
 
 Há 2 LEDs (verde e amarelo) em cada porta Ethernet:
 
-- LED verde: aceso somente quando conectado a uma rede 1000M/10G.
-- LED amarelo: mostra o status da atividade de rede.
+- LED verde: aceso somente quando conectado a uma rede de 1000M/10G.
+- LED amarelo: mostra o estado da atividade de rede.
 
 Teste a velocidade da Ethernet:
 
@@ -528,7 +528,7 @@ iperf3 -c 192.168.254.100
 
 ## Indicadores LED
 
-O reComputer Super é equipado com 2 indicadores LED (PWR e ACT) para mostrar o status de alimentação e a atividade do sistema, permitindo monitorar o funcionamento do dispositivo em tempo real.
+O reComputer Super está equipado com 2 indicadores LED (PWR e ACT) para mostrar o estado da alimentação e a atividade do sistema, permitindo que os usuários monitorem o funcionamento do dispositivo em tempo real.
 
 <div align="center">
   <img alt="PWR and ACT LED indicators on the reComputer Super" width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/led.jpg"/>
@@ -536,11 +536,11 @@ O reComputer Super é equipado com 2 indicadores LED (PWR e ACT) para mostrar o 
 
 ## Ventoinha
 
-O reComputer Super é equipado com dois tipos de conectores de ventoinha para atender a diferentes necessidades de tensão e refrigeração:
+O reComputer Super está equipado com dois tipos de conectores de ventoinha para atender a diferentes necessidades de tensão e resfriamento:
 
 - 1x conector de ventoinha de 4 pinos (5 V PWM): projetado para ventoinhas silenciosas de baixa tensão e baixo consumo, este conector oferece controle de velocidade por PWM, permitindo o ajuste inteligente da velocidade com base na temperatura do sistema para melhorar a eficiência energética e reduzir o ruído.
 
-- 1x conector de ventoinha de 4 pinos (12 V PWM): compatível com ventoinhas PWM padrão de 12 V, também oferece controle preciso de velocidade, sendo ideal para necessidades de refrigeração de alto desempenho.
+- 1x conector de ventoinha de 4 pinos (12 V PWM): compatível com ventoinhas PWM padrão de 12 V, também oferece controle preciso de velocidade, sendo ideal para necessidades de resfriamento de alto desempenho.
 
 ### Conexão de hardware
 
@@ -567,13 +567,13 @@ A série reComputer Super oferece uma interface CAN na qual o sinal CAN é emiti
 
 ### Conexão de hardware
 
-Observe a sequência dos fios conectados (R OUT ↔ RX, D IN ↔ TX) e, em seguida, converta-os em CAN_L e CAN_H por meio do transceptor de barramento CAN.
+Observe a sequência das linhas conectadas (R OUT ↔ RX, D IN ↔ TX) e, em seguida, converta-as em CAN_L e CAN_H por meio do transceptor de barramento CAN.
 
 <div align="center">
   <img alt="CAN TX and RX pins wired to the CAN bus transceiver on the reComputer Super" width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/can1.png"/>
 </div>
 
-De acordo com a [folha de dados do reComputer Super](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_super_user_manual.pdf), conecte o conector CAN ao transceptor de barramento CAN da maneira correspondente, depois conecte o transceptor ao [adaptador analisador USB para CAN](https://www.seeedstudio.com/USB-CAN-Analyzer-p-2888.html) e, por fim, conecte-o ao Jetson para testar a comunicação em loopback.
+De acordo com a [folha de dados do reComputer Super](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_super_user_manual.pdf), conecte o conector CAN ao transceptor de barramento CAN da maneira correspondente, depois conecte o transceptor de barramento CAN ao [adaptador analisador USB para CAN](https://www.seeedstudio.com/USB-CAN-Analyzer-p-2888.html) e, por fim, conecte-o ao Jetson para testar a comunicação em loopback.
 
 <div align="center">
   <img alt="Datasheet table for the CAN Bus Header listing the TX, RX, GND and 3V3 pins" width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/can_port.png"/>
@@ -586,20 +586,20 @@ De acordo com a [folha de dados do reComputer Super](https://files.seeedstudio.c
 
 ### Instruções de uso
 
-**Passo 1.** Configure e abra can0:
+**Etapa 1.** Configure e abra can0:
 
 ```bash
 sudo ip link set can0 down
 sudo ip link set can0 type can bitrate 500000
 sudo ip link set can0 up
 ```
-**Passo 2.** Teste de comunicação.
+**Etapa 2.** Teste de comunicação.
 Abra um terminal para receber sinais.
 ```bash
 candump can0
 ```
 
-**Passo 3.** Abra outro terminal para enviar o sinal.
+**Etapa 3.** Abra outro terminal para enviar o sinal.
 ```bash
 cansend can0 123#abcdabcd
 ```
@@ -617,7 +617,7 @@ A porta de expansão inclui um conector de expansão de 40 pinos e um conector d
   <img alt="40-pin extension header on the reComputer Super carrier board" width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/40pin3.jpg"/>
 </div>
 
-O conector de expansão de 40 pinos é uma interface versátil que oferece várias funções, como GPIO, I2C, SPI e UART, facilitando a conexão de sensores, periféricos ou outros módulos.
+O conector de expansão de 40 pinos é uma interface versátil que oferece diversas funções, como GPIO, I2C, SPI e UART, facilitando a conexão de sensores, periféricos ou outros módulos.
 
 Os detalhes do conector de 40 pinos são apresentados abaixo:
 
@@ -647,28 +647,28 @@ Os detalhes do conector de 40 pinos são apresentados abaixo:
 <tr><td>13</td><td>SPI1_SCK</td><td>PY.00</td><td>Clock SPI #1</td></tr>
 <tr><td>14</td><td>GND</td><td>-</td><td>Terra</td></tr>
 <tr><td>15</td><td>GPIO12</td><td>PN.01</td><td>Entrada/saída de uso geral</td></tr>
-<tr><td>16</td><td>SPI1_CS1</td><td>PY.04</td><td>Seleção de chip #1 SPI #1</td></tr>
+<tr><td>16</td><td>SPI1_CS1</td><td>PY.04</td><td>Seleção de chip SPI #1, #1</td></tr>
 <tr><td>17</td><td>3.3V</td><td>-</td><td>Alimentação principal de 3,3 V</td></tr>
-<tr><td>18</td><td>SPI1_CS0</td><td>PY.03</td><td>Seleção de chip #0 SPI #1</td></tr>
-<tr><td>19</td><td>SPI0_MOSI</td><td>PZ.05</td><td>Saída do mestre / entrada do escravo SPI #0</td></tr>
+<tr><td>18</td><td>SPI1_CS0</td><td>PY.03</td><td>Seleção de chip SPI #1, #0</td></tr>
+<tr><td>19</td><td>SPI0_MOSI</td><td>PZ.05</td><td>SPI #0 saída do mestre / entrada do escravo</td></tr>
 <tr><td>20</td><td>GND</td><td>-</td><td>Terra</td></tr>
-<tr><td>21</td><td>SPI0_MISO</td><td>PZ.04</td><td>Entrada do mestre / saída do escravo SPI #0</td></tr>
-<tr><td>22</td><td>SPI1_MISO</td><td>PY.01</td><td>Entrada do mestre / saída do escravo SPI #1</td></tr>
+<tr><td>21</td><td>SPI0_MISO</td><td>PZ.04</td><td>SPI #0 entrada do mestre / saída do escravo</td></tr>
+<tr><td>22</td><td>SPI1_MISO</td><td>PY.01</td><td>SPI #1 entrada do mestre / saída do escravo</td></tr>
 <tr><td>23</td><td>SPI0_SCK</td><td>PZ.03</td><td>Clock SPI #0</td></tr>
-<tr><td>24</td><td>SPI0_CS0</td><td>PZ.06</td><td>Seleção de chip #0 SPI #0</td></tr>
+<tr><td>24</td><td>SPI0_CS0</td><td>PZ.06</td><td>Seleção de chip SPI #0, #0</td></tr>
 <tr><td>25</td><td>GND</td><td>-</td><td>Terra</td></tr>
-<tr><td>26</td><td>SPI0_CS1</td><td>PZ.07</td><td>Seleção de chip #1 SPI #0</td></tr>
+<tr><td>26</td><td>SPI0_CS1</td><td>PZ.07</td><td>Seleção de chip SPI #0, #1</td></tr>
 <tr><td>27</td><td>ID_I2C_SDA (I2C0_SDA)</td><td>PDD.00</td><td>Dados I2C #0</td></tr>
 <tr><td>28</td><td>ID_I2C_SCL (I2C0_SCL)</td><td>PCC.07</td><td>Clock I2C #0</td></tr>
 <tr><td>29</td><td>GPIO01</td><td>PQ.05</td><td>Entrada/saída de uso geral</td></tr>
 <tr><td>30</td><td>GND</td><td>-</td><td>Terra</td></tr>
 <tr><td>31</td><td>GPIO11</td><td>PQ.06</td><td>Entrada/saída de uso geral</td></tr>
 <tr><td>32</td><td>GPIO07</td><td>PG.06</td><td>Entrada/saída de uso geral</td></tr>
-<tr><td>33</td><td>GPIO13</td><td>PG.00</td><td>Reservado pelo sistema</td></tr>
+<tr><td>33</td><td>GPIO13</td><td>PG.00</td><td>Reservado ao sistema</td></tr>
 <tr><td>34</td><td>GND</td><td>-</td><td>Terra</td></tr>
 <tr><td>35</td><td>I2S0_LRCK (I2S0_FS)</td><td>PI.02</td><td>Sincronização de quadro de áudio I2S #0</td></tr>
-<tr><td>36</td><td>UART1_CTS</td><td>PR.05</td><td>Liberação para envio UART #1</td></tr>
-<tr><td>37</td><td>SPI1_MOSI</td><td>PY.02</td><td>Saída do mestre / entrada do escravo SPI #1</td></tr>
+<tr><td>36</td><td>UART1_CTS</td><td>PR.05</td><td>Autorização de envio UART #1</td></tr>
+<tr><td>37</td><td>SPI1_MOSI</td><td>PY.02</td><td>SPI #1 saída do mestre / entrada do escravo</td></tr>
 <tr><td>38</td><td>I2S0_SDIN (I2S0_DIN)</td><td>PI.01</td><td>Entrada de dados de áudio I2S #0</td></tr>
 <tr><td>39</td><td>GND</td><td>-</td><td>Terra</td></tr>
 <tr><td>40</td><td>I2S0_SDOUT (I2S0_DOUT)</td><td>PI.00</td><td>Saída de dados de áudio I2S #0</td></tr>
@@ -700,7 +700,7 @@ sudo gpioset --mode=time -s 2 0 119=0
 #input
 sudo gpioget 0 43
 ```
-**Se quiser configurar um GPIO que não está habilitado por padrão, siga as etapas abaixo:**
+**Se você quiser configurar um GPIO que não esteja habilitado por padrão, siga as etapas abaixo:**
 
 Habilite o conector de 40 pinos:
 ```bash
@@ -773,22 +773,22 @@ O reComputer Super está equipado com uma porta HDMI 2.1 tipo A, que suporta res
 **Quantas câmeras as portas CSI podem operar simultaneamente?**
 Quatro. A placa disponibiliza quatro portas de câmera MIPI CSI, e o teste nesta página exibe a imagem de uma delas com `nvgstcapture`, alterando `--sensor-id` quando mais de uma câmera está conectada.
 
-**Por que apenas ETH0 apresenta uma interface nativa?**
-ETH1 é convertida a partir de PCIe, portanto as duas portas não compartilham o mesmo controlador. Ambas negociam 10/100/1000 Mbps, mas apenas ETH0 vem diretamente do módulo.
+**Por que apenas a ETH0 é identificada como uma interface nativa?**
+A ETH1 é convertida a partir de PCIe, portanto as duas portas não compartilham o mesmo controlador. Ambas negociam velocidades de 10/100/1000 Mbps, mas apenas a ETH0 vem diretamente do módulo.
 
-**Preciso de uma bateria para o RTC manter a hora?**
+**Preciso de uma bateria para que o RTC mantenha a hora?**
 Sim. Instale uma bateria tipo moeda CR1225 de 3 V no soquete do RTC com o lado positivo voltado para cima; caso contrário, o relógio perde a hora quando a placa é desligada.
 
 **O módulo 4G responde a comandos AT, mas não há internet.**
-Uma resposta `OK` apenas confirma que o módulo está ativo na porta serial. Ative a conexão de dados nas configurações de rede e confirme que o tráfego passa por ela, conforme mostrado na etapa de 4G desta página.
+Uma resposta `OK` apenas confirma que o módulo está ativo na porta serial. Ative a conexão de dados nas configurações de rede e confirme que o tráfego sai por ela, conforme mostrado na etapa de 4G desta página.
 
 **Qual é a diferença entre os conectores de 40 e 12 pinos?**
-O conector de 40 pinos disponibiliza o conjunto padrão de GPIO do Jetson e é configurado por meio de `jetson-io.py`. O conector de 12 pinos é um conector separado de controle e UART para periféricos, que não faz parte do mapa de 40 pinos.
+O conector de 40 pinos disponibiliza o conjunto padrão de GPIO do Jetson e é configurado por meio de `jetson-io.py`. O conector de 12 pinos é um conector separado de controle e UART para periféricos e não faz parte do mapa de 40 pinos.
 
 ## Recursos relacionados
 
 - [Primeiros passos com o reComputer Super](/pt-br/recomputer_jetson_super_getting_started/)
-- [reComputer Super vs. Classic: desempenho de IA em inferência na borda](/pt-br/recomputer_jetson_super_performance/)
+- [reComputer Super vs Classic: desempenho de IA em inferência na borda](/pt-br/recomputer_jetson_super_performance/)
 - [Instalação da antena do reComputer](/pt-br/recomputer_antenna_installation/)
 - [Página do produto reComputer Super J4012](https://www.seeedstudio.com/reComputer-Super-J4012-p-6443.html)
 - [Repositório e discussões do wiki-documents](https://github.com/Seeed-Studio/wiki-documents/discussions/69)
@@ -796,7 +796,7 @@ O conector de 40 pinos disponibiliza o conjunto padrão de GPIO do Jetson e é c
 ## Recursos
 - [Manual do usuário e ficha técnica](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_super_user_manual.pdf)
 - [Relatório de teste de temperatura](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_Super_Temperature_Test_Report.pdf)
-- [Esquema elétrico](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Super%20J401_v1.0_SCH_PDF_250401.pdf)
+- [Esquema](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Super%20J401_v1.0_SCH_PDF_250401.pdf)
 - [Arquivo 3D](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Super%20J401.stp)
 - [Documento mecânico-reComputer Super](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Super.dxf)
 - [Documento mecânico-reComputer Super PCBA](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Super_PCBA.dxf)
