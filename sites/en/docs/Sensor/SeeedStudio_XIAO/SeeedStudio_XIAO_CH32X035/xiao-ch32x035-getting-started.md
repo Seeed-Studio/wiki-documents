@@ -46,9 +46,9 @@ Seeed Studio XIAO CH32X035 is a compact RISC-V development board that brings the
 | **RAM** | 20 KB SRAM |
 | **Flash** | 62 KB |
 | **LEDs** | Green user LED x 1<br/>Addressable RGB LED x 1 |
-| **Interfaces** | GPIO x 14<br/>ADC x 9<br/>PWM x 13<br/>UART x 1 (default)<br/>I²C x 1<br/>SPI x 1<br/>USB Type-C x 1 |
+| **Interfaces** | GPIO x 18<br/>ADC inputs x 10<br/>PWM x 17<br/>UART x 1 (default)<br/>I²C x 1<br/>SPI x 1<br/>USB Type-C x 1 |
 | **Buttons** | RESET button x 1<br/>BOOT button x 1 |
-| **Software Compatibility** | Arduino IDE |
+| **Software Compatibility** | Arduino IDE, PlatformIO (Arduino framework) |
 
 </div>
 
@@ -86,6 +86,10 @@ Seeed Studio XIAO CH32X035 is a compact RISC-V development board that brings the
     <tr><td align="center">D11</td><td align="center">A4</td><td align="center">PC3</td><td align="center">TIM1_CH4</td><td align="center">GPIO, ADC AIN13, PWM</td><td align="center">11</td></tr>
     <tr><td align="center">D12</td><td align="center">A5</td><td align="center">PB0</td><td align="center">TIM1_CH2N, USART4_TX</td><td align="center">GPIO, ADC AIN8, PWM, UART TX</td><td align="center">12</td></tr>
     <tr><td align="center">D13</td><td align="center">SS</td><td align="center">PB3</td><td align="center">TIM2_CH3/CH3N, USART3_TX</td><td align="center">GPIO, SPI software chip select, PWM, UART TX</td><td align="center">13</td></tr>
+    <tr><td align="center">D14</td><td align="center">TP4</td><td align="center">PB4</td><td align="center">TIM2_CH4, TIM3_CH1, USART3_RX</td><td align="center">GPIO, PWM, UART RX</td><td align="center">14</td></tr>
+    <tr><td align="center">D15</td><td align="center">TP11</td><td align="center">PB1</td><td align="center">TIM1_CH3N, USART4_RX</td><td align="center">GPIO, ADC AIN9, PWM, UART RX</td><td align="center">15</td></tr>
+    <tr><td align="center">D16</td><td align="center">TP10</td><td align="center">PB6</td><td align="center">TIM1_CH1N</td><td align="center">GPIO, PWM</td><td align="center">16</td></tr>
+    <tr><td align="center">D17</td><td align="center">TP9</td><td align="center">PB7</td><td align="center">TIM1_CH2N</td><td align="center">GPIO, PWM</td><td align="center">17</td></tr>
     <tr><td align="center">User LED</td><td align="center">LED_BUILTIN</td><td align="center">PA4</td><td align="center"></td><td align="center">GPIO, active-low green user LED</td><td align="center">LED_BUILTIN</td></tr>
     <tr><td align="center">RGB LED</td><td align="center">PIN_NEOPIXEL</td><td align="center">PB8</td><td align="center"></td><td align="center">GPIO, onboard RGB LED data</td><td align="center">PIN_NEOPIXEL</td></tr>
     <tr><td align="center">RESET</td><td align="center">K1</td><td align="center">PB12</td><td align="center"></td><td align="center">GPIO, active-low button input</td><td align="center">USER_BTN</td></tr>
@@ -219,13 +223,13 @@ The RGB LED fades through red, green, blue, and white. The separate green user L
 
 ## Battery & Power Management
 
-This Arduino example measures battery voltage with the onboard ADC and reports a reading over USART1 once per second.
+This Arduino example measures battery voltage with the onboard ADC and displays a reading in the Arduino IDE Serial Monitor once per second.
 
-- **Step 1.** Prepare a XIAO CH32X035, a USB-C data cable, a battery, and a USB-to-UART adapter with 3.3 V logic.
+- **Step 1.** Prepare a XIAO CH32X035, a USB-C data cable, and a battery.
 
 - **Step 2.** Download and extract the <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XiaoCh32x035_BatteryVoltage.zip" download="XiaoCh32x035_BatteryVoltage.zip">Arduino battery voltage example ZIP</a>, then open `XiaoCh32x035_BatteryVoltage.ino` in Arduino IDE. Keep the extracted folder structure so the `.ino` and `.h` files stay in the same sketch folder.
 
-  In Arduino IDE, select **Tools > USB support > Hardware UART**, then follow the steps in [Enter upload mode with R](#upload-with-r-button).
+  In Arduino IDE, select **Tools > USB support (if available) > USB CDC Serial (default)**, then follow the steps in [Enter upload mode with R](#upload-with-r-button).
 
 <details>
 <summary>XiaoCh32x035_BatteryVoltage.ino</summary>
@@ -237,8 +241,8 @@ This Arduino example measures battery voltage with the onboard ADC and reports a
  * Chain: VBAT -> U6 GLF72101 load switch (EN = PB9, active high)
  *        -> R9/R10 10K+10K divider (1/2) -> PC0 = ADC1_IN10
  *        Battery voltage = PC0 voltage * 2.0  (schematic note, BSP BAT_DIV_FACTOR)
- * Board has NO battery connector: inject/measure the battery source at TP7
- * (VBAT) against GND (TP8/TP12); see sample README for the wiring table.
+ * Board has NO battery connector: inject/measure the battery source at VBAT
+ * against GND; see sample README for the wiring table.
  *
  * v2 adopts the verified 09-adc-scan ADC pattern:
  *  - direct SPL single-shot conversions instead of core analogRead()
@@ -272,10 +276,7 @@ This Arduino example measures battery voltage with the onboard ADC and reports a
  * the switch for ~2ms only (enable -> 1ms settle -> dummy + 16 averaged
  * conversions -> disable).
  *
- * Console: USART1, TX = PB10 = XIAO_D6, 115200 8N1 (board_build.usb_cdc =
- * false, so Serial is the UART, not USB CDC). On VBUS power the board does
- * not run from VBAT; the real measurement is on battery, with no USB - the
- * log has to live on a wire that is still there.
+ * Console: USB CDC Serial at 115200 baud.
  */
 #include <Arduino.h>
 #include "xiao_ch32x035.h"
@@ -425,13 +426,13 @@ void setup()
 
     adc_single_init();
 
-    Serial.begin(115200);                 /* USART1: PB10 TX = XIAO_D6 */
+    Serial.begin(115200);                 /* USB CDC Serial in Arduino IDE */
     Serial.println();
-    Serial.println("14-bat-voltage v2.1: battery voltage via divider (F&P 13) - console USART1 D6");
+    Serial.println("14-bat-voltage v2.1: battery voltage via divider (F&P 13)");
     Serial.println("BAT: chain = VBAT -> GLF72101(EN=PB9) -> R9/R10 10K+10K div2 -> PC0 (ADC1_IN10)");
-    Serial.println("BAT: no battery connector on board - inject/measure at TP7 (VBAT) vs GND (TP8/TP12)");
+    Serial.println("BAT: no battery connector on board - inject/measure at VBAT vs GND");
     Serial.println("BAT: VREFINT self-cal, K = 1200*4095/raw re-derived each round; mV = raw*K*2/4095");
-    Serial.println("BAT: VDD printed per line (DMM cross-check); pass <= +/-50mV vs DMM at TP7");
+    Serial.println("BAT: VDD printed per line (DMM cross-check); pass <= +/-50mV vs DMM at VBAT");
 
     g_cycle_deadline = millis();          /* anchor at end of setup (dev-guide #18) */
     g_hb_t0 = millis();
@@ -463,21 +464,9 @@ void loop()
 
 </details>
 
-- **Step 3.** Disconnect USB-C from the board, then wire the battery and the 3.3 V USB-to-UART adapter as shown below.
+- **Step 3.** Disconnect the USB-C data cable. Connect the battery positive lead to VBAT and the negative lead to GND.
 
-<div class="table-center">
-<table align="center">
-  <thead><tr><th>XIAO CH32X035</th><th>Battery</th><th>USB-to-UART adapter</th></tr></thead>
-  <tbody>
-    <tr><td>VBAT (TP7)</td><td>Positive</td><td>—</td></tr>
-    <tr><td>GND (TP8 or TP12)</td><td>Negative</td><td>GND</td></tr>
-    <tr><td>D6/TX</td><td>—</td><td>RX</td></tr>
-    <tr><td>D7/RX</td><td>—</td><td>TX</td></tr>
-  </tbody>
-</table>
-</div>
-
-- **Step 4.** Open the USB-to-UART adapter's port at **115200 baud, 8N1**. The sketch should print one line per second in this format.
+- **Step 4.** Reconnect the USB-C data cable. In Arduino IDE, select the board's serial port under **Tools > Port**, then open **Tools > Serial Monitor** and select **115200 baud**. The sketch prints one line per second in this format.
 
 ```text
 BAT: <mV>mV(raw=<count>,div=2,VDD=<mV>mV)
@@ -488,7 +477,7 @@ BAT: <mV>mV(raw=<count>,div=2,VDD=<mV>mV)
 - `div` is the voltage conversion multiplier. The divider halves the battery voltage, so the sketch multiplies the reading by 2.
 - `VDD` is the ADC reference voltage in millivolts, estimated from the internal voltage reference.
 
-{/* Image: Arduino battery voltage test wiring and serial output. */}
+{/* Image: Battery wiring and voltage readings in the Arduino IDE Serial Monitor over USB-C. */}
 
 {/*
 ## R button software reset {#arduino-software-reset}
