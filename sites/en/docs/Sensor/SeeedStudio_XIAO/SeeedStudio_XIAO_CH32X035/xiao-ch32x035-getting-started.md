@@ -17,7 +17,7 @@ last_update:
 # Getting Started with Seeed Studio XIAO CH32X035
 
 <div style={{textAlign: 'center'}}>
-  <img src={require('./assets/xiao-ch32x035-product.png').default} alt="Seeed Studio XIAO CH32X035" style={{width:280, maxWidth:'100%', height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:280, maxWidth:'100%', height:'auto'}}/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -134,13 +134,13 @@ If this is your first time using Arduino, we highly recommend you to refer to [G
     https://raw.githubusercontent.com/openwch/arduino_core_ch32/dev-index/package_ch32v_dev_index.json
     ```
 
-    <div style={{textAlign:'center'}}><img src={require('./assets/gs-01-arduino-board-index.png').default} alt="WCH development index in Additional Boards Manager URLs" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
+    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-01-arduino-board-index.png" alt="WCH development index in Additional Boards Manager URLs" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
 
 - **Step 4.** Install the WCH core and add XIAO board support.
 
     Open **Tools > Board > Boards Manager...**, search for **CH32**, and install the **1.0.8-dev.1** version of WCH's **CH32 MCU EVT Boards**.
 
-    <div style={{textAlign:'center'}}><img src={require('./assets/gs-02-arduino-wch-board-package.png').default} alt="CH32 MCU EVT Boards version 1.0.8-dev.1 installed in Arduino IDE" style={{width:560, maxWidth:'100%', height:'auto'}}/></div>
+    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-02-arduino-wch-board-package.png" alt="CH32 MCU EVT Boards version 1.0.8-dev.1 installed in Arduino IDE" style={{width:560, maxWidth:'100%', height:'auto'}}/></div>
 
 :::note
 
@@ -158,14 +158,14 @@ This example blinks the onboard green LED.
 
 After adding XIAO CH32X035 board support, open Arduino IDE and choose **File > Examples > 01.Basics > Blink** to open the built-in Blink example.
 
-<div style={{textAlign:'center'}}><img src={require('./assets/gs-04-arduino-open-blink-example.png').default} alt="Opening Blink from File > Examples > 01.Basics in Arduino IDE" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-04-arduino-open-blink-example.png" alt="Opening Blink from File > Examples > 01.Basics in Arduino IDE" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
 
 Select **Seeed Studio XIAO CH32X035**, then check these settings in the **Tools** menu:
 
 - **Flash layout:** `16K Bootloader (app at 0x4000)`
 - **Upload method:** `UF2`
 
-<div style={{textAlign:'center'}}><img src={require('./assets/gs-03-arduino-xiao-tools-settings.png').default} alt="Seeed Studio XIAO CH32X035 selected with the 16K Bootloader flash layout and UF2 upload method" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-03-arduino-xiao-tools-settings.png" alt="Seeed Studio XIAO CH32X035 selected with the 16K Bootloader flash layout and UF2 upload method" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
 
 ### Step 2. Enter upload mode with R {#upload-with-r-button}
 
@@ -207,7 +207,7 @@ If you already have an application `.uf2` file built for XIAO CH32X035 with the 
 
 - Download the ZIP file below
 
-📄 **[ZIP]** <a href={require('./assets/xiao-ch32x035-onboard-rgb.zip').default} download>Onboard RGB Example</a>
+📄 **[ZIP]** <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-onboard-rgb.zip" download>Onboard RGB Example</a>
 
 **Step 1.** Extract the ZIP file and open `OnboardRGB.ino` in Arduino IDE. The example includes its WS2812 driver and uses the board support installed above.
 
@@ -223,7 +223,7 @@ This Arduino example measures battery voltage with the onboard ADC and reports a
 
 - **Step 1.** Prepare a XIAO CH32X035, a USB-C data cable, a battery, and a USB-to-UART adapter with 3.3 V logic.
 
-- **Step 2.** Download and extract the <a href={require('./assets/XiaoCh32x035_BatteryVoltage.zip').default} download="XiaoCh32x035_BatteryVoltage.zip">Arduino battery voltage example ZIP</a>, then open `XiaoCh32x035_BatteryVoltage.ino` in Arduino IDE. Keep the extracted folder structure so the `.ino` and `.h` files stay in the same sketch folder.
+- **Step 2.** Download and extract the <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XiaoCh32x035_BatteryVoltage.zip" download="XiaoCh32x035_BatteryVoltage.zip">Arduino battery voltage example ZIP</a>, then open `XiaoCh32x035_BatteryVoltage.ino` in Arduino IDE. Keep the extracted folder structure so the `.ino` and `.h` files stay in the same sketch folder.
 
   In Arduino IDE, select **Tools > USB support > Hardware UART**, then follow the steps in [Enter upload mode with R](#upload-with-r-button).
 
@@ -628,7 +628,7 @@ Follow the steps in [Enter upload mode with R](#upload-with-r-button). Once the 
 
 Use this recovery procedure when TinyUF2 is missing or needs to be restored. The recovery kit can overwrite the existing application.
 
-**Step 1.** Download and extract the <a href={require('./assets/xiao-ch32x035-bootloader-recovery.zip').default} download="xiao-ch32x035-bootloader-recovery.zip">XIAO CH32X035 bootloader recovery kit</a>, then run `flash.bat` on Windows. Follow the tool's USB connection prompt.
+**Step 1.** Download and extract the <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip" download="xiao-ch32x035-bootloader-recovery.zip">XIAO CH32X035 bootloader recovery kit</a>, then run `flash.bat` on Windows. Follow the tool's USB connection prompt.
 
 **Step 2.** Disconnect USB, hold **B (BOOT)**, and reconnect USB. Release **B (BOOT)** after one to two seconds. The board enters WCH USB ISP and the recovery tool writes `tinyuf2.bin`.
 

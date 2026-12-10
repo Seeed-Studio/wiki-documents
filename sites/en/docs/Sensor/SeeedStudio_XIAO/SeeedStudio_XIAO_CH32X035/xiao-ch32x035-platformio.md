@@ -42,9 +42,9 @@ Use the XIAO CH32X035 for Blink. Add the Round Display and a FAT32 microSD card 
       <th>32 GB microSD Card</th>
     </tr>
     <tr>
-      <td><div style={{textAlign:'center'}}><img src={require('./assets/xiao-ch32x035-product.png').default} alt="Seeed Studio XIAO CH32X035" style={{width:180, maxWidth:'100%', height:'auto'}}/></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:180, maxWidth:'100%', height:'auto'}}/></div></td>
       <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/round_display_for_xiao/rounddisplay.jpg" alt="Round Display for XIAO" style={{width:250, height:'auto'}}/></div></td>
-      <td><div style={{textAlign:'center'}}><img src={require('./assets/pio-01-microsd-tool-kit.png').default} alt="Seeed Studio 32 GB Micro SD Card Tool Kit" style={{width:250, height:'auto'}}/></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-01-microsd-tool-kit.png" alt="Seeed Studio 32 GB Micro SD Card Tool Kit" style={{width:250, height:'auto'}}/></div></td>
     </tr>
     <tr>
       <td><div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -70,13 +70,13 @@ Use the XIAO CH32X035 for Blink. Add the Round Display and a FAT32 microSD card 
 
 Download and install the version of VS Code for your operating system. [Download VS Code](https://code.visualstudio.com/download)
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/EEZStudio/pio_VSCode_1.png" alt="VS Code download options" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-02-vscode-download.png" alt="VS Code download options" style={{width:800, height:'auto'}}/></div>
 
 ### Install the PlatformIO extension
 
 Open **Extensions** in VS Code, search for **PlatformIO IDE**, and click **Install**. Restart VS Code after installation.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/EEZStudio/pio_VScode_2.png" alt="PlatformIO IDE in the VS Code Extensions view" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-03-platformio-extension.png" alt="PlatformIO IDE in the VS Code Extensions view" style={{width:800, height:'auto'}}/></div>
 
 ### Install the platform-seeedboards platform package
 
@@ -88,7 +88,7 @@ The Seeed Studio XIAO series uses a custom PlatformIO platform. Install Git, the
 pio pkg install -g -p "https://github.com/Seeed-Studio/platform-seeedboards.git"
 ```
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/gst_new_1.png" alt="Install the Seeed platform package in the PlatformIO terminal" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-04-install-seeed-platform.png" alt="Install the Seeed platform package in the PlatformIO terminal" style={{width:800, height:'auto'}}/></div>
 
 - If the Seeed platform is already installed, use the command for your operating system to update it.
 
@@ -100,7 +100,7 @@ cmd /c "pio pkg uninstall -g -p SeeedStudio && pio pkg install -g -p https://git
 pio pkg uninstall -g -p "SeeedStudio" && pio pkg install -g -p "SeeedStudio=https://github.com/Seeed-Studio/platform-seeedboards.git" --force
 ```
 
-<div style={{textAlign:'center'}}><img src={require('./assets/pio-05-reinstall-seeed-platform-windows.png').default} alt="Reinstalling the Seeed platform package in the Windows PlatformIO Core CLI" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-05-reinstall-seeed-platform-windows.png" alt="Reinstalling the Seeed platform package in the Windows PlatformIO Core CLI" style={{width:800, height:'auto'}}/></div>
 
 :::tip
 
@@ -119,15 +119,15 @@ board = seeed-xiao-ch32x035
 
 1. Open the PlatformIO extension and select **Create New Project**.
 
-   <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/gst_new_2.png" alt="Create New Project in PlatformIO" style={{width:800, height:'auto'}}/></div>
+   <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-06-new-project-entry.png" alt="Create New Project in PlatformIO" style={{width:800, height:'auto'}}/></div>
 
 2. Set the project name and location. Select **Seeed Studio XIAO CH32X035** as the board and **Arduino** as the framework.
 
-   <div style={{textAlign:'center'}}><img src={require('./assets/pio-07-xiao-ch32x035-project-wizard.png').default} alt="PlatformIO Project Wizard with the XIAO CH32X035 board and Arduino framework selected" style={{width:800, height:'auto'}}/></div>
+   <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-07-xiao-ch32x035-project-wizard.png" alt="PlatformIO Project Wizard with the XIAO CH32X035 board and Arduino framework selected" style={{width:800, height:'auto'}}/></div>
 
 3. When VS Code prompts you to open the workspace, click **OK**.
 
-   <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/gst_new_4.png" alt="PlatformIO confirmation dialog after creating a project" style={{width:800, height:'auto'}}/></div>
+   <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-08-project-creation-confirmation.png" alt="PlatformIO confirmation dialog after creating a project" style={{width:800, height:'auto'}}/></div>
 
 4. Open the project folder. If you kept the default location, look in the following directories.
 
@@ -233,7 +233,7 @@ When you click **Upload**, PlatformIO can use the USB serial port to put the boa
 
 After the board restarts, the green LED should light for half a second and turn off for half a second repeatedly. The terminal screenshot below shows a completed upload through USB CDC and TinyUF2.
 
-<div style={{textAlign:'center'}}><img src={require('./assets/pio-09-blink-uf2-upload-success.png').default} alt="The PlatformIO Upload task detects USB CDC, writes the UF2 firmware and reports success" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-09-blink-uf2-upload-success.png" alt="The PlatformIO Upload task detects USB CDC, writes the UF2 firmware and reports success" style={{width:800, height:'auto'}}/></div>
 
 {/* Insert the GIF of the blinking XIAO CH32X035 onboard LED here. */}
 
@@ -250,7 +250,7 @@ This example uses the XIAO CH32X035 and Round Display for XIAO to make an analog
 
 1. Download and extract the project. In VS Code, open the folder containing `platformio.ini`.
 
-   <a href={require('./assets/xiao-ch32x035-round-display-watch.zip').default} download>Download the analog watch project ZIP</a>
+   <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/platformio/xiao-ch32x035-round-display-watch.zip" download>Download the analog watch project ZIP</a>
 
 2. Click **Build**, then **Upload**. If the board cannot enter UF2 mode automatically, follow the manual steps in the Blink section.
 3. Open **PlatformIO > Project Tasks > General > Monitor**. If prompted, select the USB serial port for the XIAO CH32X035. The monitor runs at 115200 baud. The logs show the startup file and the time read from the RTC.
@@ -262,7 +262,7 @@ This example uses the XIAO CH32X035 and Round Display for XIAO to make an analog
 
 4. Observe the result. The hour hand, minute hand, and outer seconds dot show the RTC time. **TF SAVED** means the startup file was written successfully, and `BOOT001.TXT` is the file name. On the next startup, the program uses the next available number.
 
-   <div style={{textAlign:'center'}}><img src={require('./assets/pio-10-round-display-watch.gif').default} alt="XIAO CH32X035 driving an analog watch on the Round Display" style={{width:640, height:'auto'}}/></div>
+   <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-10-round-display-watch.gif" alt="XIAO CH32X035 driving an analog watch on the Round Display" style={{width:640, height:'auto'}}/></div>
 
 ### How the Watch Project Works
 
