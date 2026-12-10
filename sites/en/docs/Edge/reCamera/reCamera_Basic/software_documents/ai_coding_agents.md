@@ -13,12 +13,14 @@ image: https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp
 slug: /recamera_2002_development_cpp_skill
 sidebar_position: 6
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-04'
   author: Go
 createdAt: '2026-11-20'
-updatedAt: '2026-11-25'
+updatedAt: '2026-12-04'
 url: https://wiki.seeedstudio.com/recamera_2002_development_cpp_skill/
 ---
+
+import AgentSkillsInstaller from '@site/src/components/recamera/agentSkills';
 
 # Use the Skill to Develop reCamera 2002 Applications
 
@@ -59,20 +61,7 @@ This skill targets **reCamera 2002 with the SG200X SoC** (OS >= 0.2.4). It is **
 
 ## Install the Skill
 
-Clone the toolkit repository, then copy the skill directory into your agent's skills directory:
-
-```bash
-git clone https://github.com/Seeed-Projects/recamera-2002-cpp-dev.git ~/src/recamera-2002-cpp-dev
-
-# Claude Code
-cp -r ~/src/recamera-2002-cpp-dev/skills/recamera-2002-cpp-dev ~/.claude/skills/
-
-# OpenAI Codex
-cp -r ~/src/recamera-2002-cpp-dev/skills/recamera-2002-cpp-dev ~/.codex/skills/
-
-# Gemini CLI
-cp -r ~/src/recamera-2002-cpp-dev/skills/recamera-2002-cpp-dev ~/.gemini/skills/
-```
+<AgentSkillsInstaller skill="recamera-2002" />
 
 After installation, keep the skill directory name `recamera-2002-cpp-dev`. The same directory can serve multiple agents. If the skill does not appear in your current session, restart the agent.
 

@@ -423,6 +423,7 @@ const sidebars = {
           collapsed: true,
           collapsible: true,
           items: [
+            'Edge/NVIDIA_Jetson/FAQs/pt_Seeed_Jetson_BSP_Changelog',
             'Edge/NVIDIA_Jetson/FAQs/pt_Make_DIY_BSP_for_Jetson',
             'Edge/NVIDIA_Jetson/FAQs/pt_Make_DIY_BSP_from_Orin_Nano_DevKit_to_reComputer_Classic_And_Super',
             'Edge/NVIDIA_Jetson/FAQs/pt_How_to_Build_and_Flash_BSP_Source_for_Jetson_Thor',
@@ -452,6 +453,7 @@ const sidebars = {
       label: 'Visão computacional',
           customProps: { communityCategory: 'cv' },
           items: [
+            'Edge/NVIDIA_Jetson/Application/Computer_Vision/pt_Missing_Screw_Detection_on_Jetson_Orin_for_Robotic_Arm_Assembly',
             'Edge/NVIDIA_Jetson/Application/Computer_Vision/pt_Industrial_Vision_Benchmark_on_Jetson_Orin_Nano_and_Orin_NX',
             'Edge/NVIDIA_Jetson/Application/Computer_Vision/pt_Build_a_Four_Camera_Fisheye_Surround_View_Demo_on_Jetson_AGX_Thor',
             'Edge/NVIDIA_Jetson/Application/Computer_Vision/pt_Streaming_Vision_Agent_on_Jetson',
