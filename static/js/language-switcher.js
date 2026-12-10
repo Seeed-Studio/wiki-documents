@@ -1,6 +1,6 @@
 // 语言切换器 - 生产环境优化版本
-// 生成时间: 2026-12-08 10:45:25 (北京时间)
-// 多语言页面: 2754 个
+// 生成时间: 2026-12-10 09:58:08 (北京时间)
+// 多语言页面: 2758 个
 
 (function() {
   'use strict';
@@ -718,6 +718,13 @@
     "pt"
   ],
   "/Jetson-Nano-MaskCam": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/industrial-screw-inspection": [
     "cn",
     "en",
     "es",
@@ -1620,6 +1627,13 @@
     "pt"
   ],
   "/overview_of_the_relationship_between_jetpack_and_jetson": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/seeed_jetson_bsp_changelog": [
     "cn",
     "en",
     "es",
@@ -5820,6 +5834,20 @@
     "pt"
   ],
   "/wio_tracker_l1_node": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/get_started_with_wio_tracker_l1_1w": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/wio_tracker_l1_1w_intro": [
     "cn",
     "en",
     "es",
