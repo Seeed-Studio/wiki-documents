@@ -1144,6 +1144,18 @@
         "sha256": "55e2acfbec97313dbacb04c80c6684422e169c1e5299228d424f8807bd7be4bd"
     },
     {
+        "product": "j5012classic",
+        "l4t": "36.5.0",
+        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBGLAbtol-5Tabv8UHZ115dAdM4GiHvKgHWH0_8wzV3DfY",
+        "sha256": "Not provided"
+    },
+    {
+        "product": "j5011classic",
+        "l4t": "36.5.0",
+        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQB38PmJccA9QIwcmEPXLMm-AZNBKqdpwBOXBTW44fJv9Ls",
+        "sha256": "Not provided"
+    },
+    {
         "product": "j6015robotics",
         "l4t": "39.2.0",
         "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQDYMOUFinK_QZYbge1V0xF-AZG0-7Ny1mrfgxAEqBWVhsc?e=upvrXo",
