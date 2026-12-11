@@ -1,28 +1,28 @@
 ---
-description: La reComputer Robotics J401 es una placa portadora de IA de borde de alto rendimiento diseñada para aplicaciones avanzadas de robótica. Es compatible con los módulos NVIDIA Jetson Orin Nano y Orin NX en modo Super/MAXN, ofreciendo hasta 157 TOPS de potencia de cómputo de IA. La placa ofrece amplias opciones de conectividad, incluyendo Ethernet Gigabit dual, múltiples puertos USB 3.2, CAN, ranuras M.2 para módulos 5G/Wi‑Fi/BT y compatibilidad opcional con cámaras GMSL2. Con JetPack 6 preinstalado, garantiza un despliegue fluido para el desarrollo de robótica. El diseño robusto admite un amplio rango de temperaturas de funcionamiento e incluye un disipador de calor con ventilador preinstalado. La configuración implica flashear el sistema operativo JetPack en un SSD NVMe usando un PC host Ubuntu compatible, seguido de la configuración del hardware y el uso de las interfaces. Se proporcionan especificaciones detalladas de hardware, dibujos mecánicos y recursos técnicos para desarrolladores, junto con canales de soporte técnico y de comunidad para resolución de problemas y discusión.
-title: Introducción a reComputer Robotics
+description: 'Primeros pasos con reComputer Robotics J401: especificaciones, módulos Orin Nano y NX, flasheo de JetPack 7.2, descripción del hardware y comprobaciones del primer arranque.'
+title: Primeros pasos con reComputer Robotics
 tags:
-  - Placa portadora robótica J401
+  - J401-Robotics carrier board
   - Jetson
-  - Robótica
+  - Robotics
   - reComputer
   - reComputer Robotics
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/recomputer-robotics_2.webp
 slug: /recomputer_robotics_j401_getting_started
 sku: 100071398, 114110310, 100026552
 last_update:
-  date: 08/06/2025
+  date: 11/27/2026
   author: Zibo
 createdAt: '2025-08-06'
-updatedAt: '2026-06-24'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/es/recomputer_robotics_j401_getting_started/
 ---
 <div style={{ textAlign: "justify" }}>
-La reComputer Robotics J401 es una placa portadora de IA de borde compacta y de alto rendimiento diseñada para robótica avanzada. Compatible con los módulos NVIDIA Jetson Orin Nano/Orin NX en modo Super/MAXN, ofrece hasta 157 TOPS de rendimiento de IA. Equipada con amplias opciones de conectividad —incluidos puertos Ethernet Gigabit duales RJ45, ranuras M.2 para módulos 5G y Wi‑Fi/BT, 6 puertos USB 3.2, CAN, GMSL2 (mediante expansión opcional), I2C y UART— funciona como un potente cerebro robótico capaz de procesar datos complejos de varios sensores. Con JetPack 6 y Linux BSP preinstalados, garantiza un despliegue fluido.​
+La reComputer Robotics J401 es una placa portadora compacta y de alto rendimiento para IA en el borde, diseñada para robótica avanzada. Compatible con los módulos NVIDIA Jetson Orin Nano/Orin NX en modo Super/MAXN, ofrece hasta 157 TOPS de rendimiento de IA. Equipada con amplias opciones de conectividad, incluidos dos puertos Gigabit Ethernet, ranuras M.2 para módulos 5G y Wi-Fi/BT, 6 puertos USB 3.2, CAN, GMSL2 (mediante expansión opcional), I2C y UART, funciona como un potente cerebro robótico capaz de procesar datos complejos de diversos sensores. Con JetPack 6 y Linux BSP preinstalados, garantiza una implementación sin complicaciones.​
 </div>
 
 <div align="center">
-  <img width ="600" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110310-recomputer-robotics_2.jpg"/>  
+  <img alt="reComputer Robotics J401 enclosure with the NVIDIA Jetson Orin Nano / Orin NX badge, front ports visible" width ="600" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110310-recomputer-robotics_2.jpg"/>  
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -30,17 +30,17 @@ La reComputer Robotics J401 es una placa portadora de IA de borde compacta y de 
 <strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong>
 </a></div>
 
-<!-- Buy links -->
+<!-- Enlaces de compra -->
 
 ## Características
 
-- **Diseño de hardware robusto**: Un ordenador de IA de borde compacto y de alto rendimiento con módulo NVIDIA® Jetson™ Orin™ NX 16GB en modo Super/MAXN, que proporciona hasta 157 TOPS de rendimiento de IA.
-- **Múltiples interfaces para robótica**: Incluye RJ45 dual, ranuras M.2 para módulos 5G/Wi‑Fi/BT, 6x USB 3.2, 2x CAN, GMSL2 (compra adicional), I2C y UART, funcionando como un potente cerebro robótico.
-- **Configuración de software**: JetPack 6.2 y Linux BSP preinstalados para un despliegue fluido.
-- **Aplicación y beneficios**: Ideal para el desarrollo rápido de robots autónomos, acelerando el tiempo de salida al mercado con interfaces listas para usar y marcos de IA optimizados.
-- **Amplio rango de funcionamiento**: Funciona de forma fiable en un rango de temperatura de -20°C a 60°C en modo de 25W y de -20°C a 50°C en modo de 40W
+- **Diseño de hardware robusto**: Un ordenador compacto y de alto rendimiento para IA en el borde con el módulo NVIDIA® Jetson™ Orin™ NX de 16 GB en modo Super/MAXN, que ofrece hasta 157 TOPS de rendimiento de IA.
+- **Múltiples interfaces para robótica**: Incluye dos puertos RJ45, ranuras M.2 para módulos 5G/Wi-Fi/BT, 6 puertos USB 3.2, 2 interfaces CAN, GMSL2 (compra adicional), I2C y UART, y funciona como un potente cerebro robótico.
+- **Configuración de software**: JetPack 6.2 y Linux BSP preinstalados para una implementación sin complicaciones.
+- **Aplicación y ventajas**: Ideal para el desarrollo rápido de robots autónomos, acelera la comercialización gracias a interfaces listas para usar y marcos de IA optimizados.
+- **Amplio rango de funcionamiento**: Funciona de forma fiable en un rango de temperatura de -20 °C a 60 °C en modo de 25 W y de -20 °C a 50 °C en modo de 40 W
 
-## Especificación
+## Especificaciones
 
 ### Especificaciones de la placa portadora
 
@@ -56,10 +56,10 @@ La reComputer Robotics J401 es una placa portadora de IA de borde compacta y de 
     <tr>
       <th rowSpan="1">Almacenamiento</th>
       <td>M.2 KEY M PCIe</td>
-      <td>1x M.2 KEY M PCIe (incluye SSD M.2 NVMe 2280 de 128G)</td>
+      <td>1x M.2 KEY M PCIe (SSD M.2 NVMe 2280 de 128 GB incluido)</td>
     </tr>
     <tr>
-      <th rowSpan="3">Red</th>
+      <th rowSpan="3">Conectividad de red</th>
       <td>M.2 KEY E</td>
       <td>1x M.2 Key E para módulo WiFi/Bluetooth</td>
     </tr>
@@ -69,16 +69,16 @@ La reComputer Robotics J401 es una placa portadora de IA de borde compacta y de 
     </tr>
     <tr>
       <td>Ethernet</td>
-      <td>2x RJ45 Ethernet Gigabit</td>
+      <td>2x RJ45 Gigabit Ethernet</td>
     </tr>
     <tr>
       <th rowSpan="13">E/S</th>
       <td>USB</td>
-      <td>6x USB 3.2 Tipo A (5Gbps);<br />1x USB 3.0 Tipo C (Host/DP 1.4);<br />1x USB 2.0 Tipo C (Modo dispositivo/Depuración)</td>
+      <td>6x USB 3.2 tipo A (5 Gbps);<br />1x USB 3.0 tipo C (anfitrión/DP 1.4);<br />1x USB 2.0 tipo C (modo dispositivo/depuración)</td>
     </tr>
     <tr>
       <td>Cámara</td>
-      <td>1x 4 en 1 GMSL2 (mini fakra) (placa opcional)</td>
+      <td>1x GMSL2 4 en 1 (mini fakra) (placa opcional)</td>
     </tr>
     <tr>
       <td>CAN</td>
@@ -86,23 +86,23 @@ La reComputer Robotics J401 es una placa portadora de IA de borde compacta y de 
     </tr>
     <tr>
       <td>Pantalla</td>
-      <td>1x DP1.4 (Tipo C Host)</td>
+      <td>1x DP1.4 (anfitrión tipo C)</td>
     </tr>
     <tr>
       <td>UART</td>
-      <td>1x UART con conector GH 1.25 de 4 pines</td>
+      <td>1x conector UART GH 1.25 de 4 pines</td>
     </tr>
     <tr>
       <td>I2C</td>
-      <td>2x I2C con conector GH 1.25 de 4 pines</td>
+      <td>2x conector I2C GH 1.25 de 4 pines</td>
     </tr>
     <tr>
       <td>Ventilador</td>
-      <td>1x conector de ventilador de 4 pines (5V PWM);<br />1x conector de ventilador de 4 pines (12V PWM)</td>
+      <td>1x conector de ventilador de 4 pines (5 V PWM);<br />1x conector de ventilador de 4 pines (12 V PWM)</td>
     </tr>
     <tr>
       <td>Puerto de expansión</td>
-      <td>1x cabecera de expansión de cámara (para placa GMSL2)</td>
+      <td>1x conector de expansión de cámara (para placa GMSL2)</td>
     </tr>
     <tr>
       <td>RTC</td>
@@ -113,7 +113,7 @@ La reComputer Robotics J401 es una placa portadora de IA de borde compacta y de 
       <td>3x LED (PWR, ACT y LED de usuario)</td>
     </tr>
     <tr>
-      <td>Botón de orificio</td>
+      <td>Botón empotrado</td>
       <td>1x PWR;<br />1x RESET</td>
     </tr>
     <tr>
@@ -121,25 +121,25 @@ La reComputer Robotics J401 es una placa portadora de IA de borde compacta y de 
       <td>1x REC</td>
     </tr>
     <tr>
-      <td>Agujero de antena</td>
-      <td>5x agujero de antena</td>
+      <td>Orificio para antena</td>
+      <td>5x orificio para antena</td>
     </tr>
     <tr>
       <th rowSpan="1">Alimentación</th>
-      <td colSpan="2">19-54V XT30(2+2) (incluye cable XT30 a conector DC 5525)</td>
+      <td colSpan="2">19-54 V XT30(2+2) (cable XT30 a conector de CC 5525 incluido)</td>
     </tr>
     <tr>
-      <th rowSpan="1">Versión de Jetpack</th>
-      <td colSpan="2">JetPack 6 preinstalado; JetPack 7.2 compatible</td>
+      <th rowSpan="1">Versión de JetPack</th>
+      <td colSpan="2">JetPack 6 preinstalado; compatible con JetPack 7.2</td>
     </tr>
     <tr>
-      <th rowSpan="3">Mecánico</th>
-      <td>Dimensiones (An x Pr x Al)</td>
-      <td>115mm x 115mm x 38mm</td>
+      <th rowSpan="3">Características mecánicas</th>
+      <td>Dimensiones (ancho x profundidad x alto)</td>
+      <td>115 mm x 115 mm x 38 mm</td>
     </tr>
     <tr>
       <td>Peso</td>
-      <td>1100g</td>
+      <td>1100 g</td>
     </tr>
     <tr>
       <td>Instalación</td>
@@ -147,7 +147,7 @@ La reComputer Robotics J401 es una placa portadora de IA de borde compacta y de 
     </tr>
     <tr>
       <th rowSpan="1">Temperatura de funcionamiento</th>
-      <td colSpan="2">-20℃~55℃ (Modo 25W);<br />-20℃~50℃ (Modo MAXN);<br />(con disipador de calor reComputer Robotics con ventilador)</td>
+      <td colSpan="2">-20 ℃~60 ℃ (modo de 25 W);<br />-20 ℃~55 ℃ (modo de 40 W);<br />-20 ℃~50 ℃ (modo MAXN);<br />(con disipador de calor de reComputer Robotics con ventilador)</td>
     </tr>
     <tr>
       <th rowSpan="1">Garantía</th>
@@ -163,43 +163,43 @@ La reComputer Robotics J401 es una placa portadora de IA de borde compacta y de 
 ## Descripción general del hardware
 
 <div align="center">
-  <img width ="1000" src="https://media-cdn.seeedstudio.com/media/wysiwyg/upload/image-114110308_1.jpeg"/>  
+  <img alt="Front panel of the reComputer Robotics J401 with CAN0 and CAN1 called out" width ="1000" src="https://media-cdn.seeedstudio.com/media/wysiwyg/upload/image-114110308_1.jpeg"/>  
 </div>
 
 <div align="center">
-  <img width ="1000" src="https://media-cdn.seeedstudio.com/media/wysiwyg/upload/image-robotic-1.jpeg"/>  
+  <img alt="Rear view of the J401 carrier board labelled with the Orin module, 2x XT30, CAN, UART, IIC headers and the 5V/12V PWM fan connectors" width ="1000" src="https://media-cdn.seeedstudio.com/media/wysiwyg/upload/image-robotic-1.jpeg"/>  
 </div>
 
 <div align="center">
-  <img width ="1000" src="https://media-cdn.seeedstudio.com/media/wysiwyg/upload/image-robotic-2.jpeg"/>  
+  <img alt="Top view of the J401 carrier board labelled with the USB, RTC, M.2 Key B/E/M slots, RJ45, camera expansion header and DIP switch" width ="1000" src="https://media-cdn.seeedstudio.com/media/wysiwyg/upload/image-robotic-2.jpeg"/>  
 </div>
 
 ## Flashear el sistema operativo JetPack
 
-### Módulo compatible
+### Módulos compatibles
 
-- [Módulo NVIDIA® Jetson Orin™ Nano 4GB](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-4GB-Module-p-5553.html)
-- [Módulo NVIDIA® Jetson Orin™ Nano 8GB](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-8GB-Module-p-5551.html?___store=retailer)
-- [Módulo NVIDIA® Jetson Orin™ NX 8GB](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-8GB-p-5522.html)
-- [Módulo NVIDIA® Jetson Orin™ NX 16GB](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-16GB-p-5523.html)
+- [Módulo NVIDIA® Jetson Orin™ Nano de 4 GB](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-4GB-Module-p-5553.html)
+- [Módulo NVIDIA® Jetson Orin™ Nano de 8 GB](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-8GB-Module-p-5551.html?___store=retailer)
+- [Módulo NVIDIA® Jetson Orin™ NX de 8 GB](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-8GB-p-5522.html)
+- [Módulo NVIDIA® Jetson Orin™ NX de 16 GB](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-16GB-p-5523.html)
 
 ### Requisitos previos
 
-- PC host con Ubuntu
+- PC anfitrión con Ubuntu
 - reComputer Robotics
 - Módulo NVIDIA® Jetson Orin™ Nano/NX
-- Cable de transmisión de datos USB Tipo C
+- Cable USB tipo C para transmisión de datos
 
 :::info
 
-Recomendamos que utilices dispositivos host físicos con Ubuntu en lugar de máquinas virtuales.
-Consulta la siguiente tabla para preparar la máquina host.
+Recomendamos utilizar equipos anfitriones físicos con Ubuntu en lugar de máquinas virtuales.
+Consulta la siguiente tabla para preparar el equipo anfitrión.
 
 <table style={{textAlign: 'center'}}>
   <tbody>
     <tr>
         <td  rowspan="2"> Versión de JetPack </td>
-        <td class="dbon" colspan="4"> Versión de Ubuntu (ordenador host) </td>
+        <td class="dbon" colspan="4"> Versión de Ubuntu (equipo anfitrión) </td>
     </tr>
     <tr>
         <td > 18.04 </td>
@@ -224,13 +224,13 @@ Consulta la siguiente tabla para preparar la máquina host.
   </tbody>
 </table>
 
-<p><strong>Nota:</strong> Para JetPack 7.2, Ubuntu 24.04 solo es compatible para el flasheo y la instalación de componentes en el dispositivo de destino. Utiliza Ubuntu 20.04 o 22.04 si necesitas componentes de desarrollo en el host.</p>
+<p><strong>Nota:</strong> Para JetPack 7.2, Ubuntu 24.04 solo es compatible con el flasheo y la instalación de componentes en el dispositivo de destino. Utiliza Ubuntu 20.04 o 22.04 si necesitas componentes de desarrollo en el equipo anfitrión.</p>
 
 :::
 
 ### Preparar la imagen de JetPack
 
-Aquí necesitamos descargar la imagen del sistema en nuestro PC con Ubuntu correspondiente al módulo Jetson que estamos utilizando:
+Debemos descargar en nuestro PC con Ubuntu la imagen del sistema correspondiente al módulo Jetson que estamos utilizando:
 
 <div class="table-center">
 <table style={{textAlign: 'center'}}>
@@ -239,7 +239,7 @@ Aquí necesitamos descargar la imagen del sistema en nuestro PC con Ubuntu corre
       <th>Versión de JetPack</th>
       <th>Módulo Jetson</th>
       <th> GMSL </th>
-      <th>Enlace de descarga1</th>
+      <th>Enlace de descarga 1</th>
       <th>SHA256</th>
     </tr>
   </thead>
@@ -248,102 +248,110 @@ Aquí necesitamos descargar la imagen del sistema en nuestro PC con Ubuntu corre
       <td rowSpan={4}>6.2</td>
       <td> Orin Nano 4GB</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBwi3AQXJiaTZiPQaKocDSkAciLsok9znKGnAPczuZ_IfY?e=S2v5QV">Download</a></td>
-      <td>3dc9d5b27e01f223e6d75b50a8cd5fa3<br />3b0fb259018011418f0692ff0eb91a54</td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBwi3AQXJiaTZiPQaKocDSkAciLsok9znKGnAPczuZ_IfY?e=S2v5QV">Descargar</a></td>
+      <td style={{overflowWrap: 'anywhere'}}>c63d1219531245abecc7bbdcafc73d34<br />f75547454c7af85de40f08396a87e5ee</td>
     </tr>
     <tr>
       <td>Orin Nano 8GB</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQB8NF028_DESZJ9WwSg2Q34AVCNXeZFkwJi8pbvCOcX4cI?e=Zahpfm">Download</a></td>
-      <td>9b8a11bfb335fd159bbc2f29ef47f3d0<br />0d94a88c190a58ea94762954c476c176</td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQB8NF028_DESZJ9WwSg2Q34AVCNXeZFkwJi8pbvCOcX4cI?e=Zahpfm">Descargar</a></td>
+      <td style={{overflowWrap: 'anywhere'}}>5d1f3cd28eb44ca60132c87ccce5acaf<br />806ee945b486df9061a34de73fbb582b</td>
     </tr>
     <tr>
       <td>Orin NX 8GB</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAakIBc6l2wS7qKAy-1ZeHPAbTtT8XLYaIgITvBGy8vezo?e=mPygXS">Download</a></td>
-      <td>dade14539ef525506dba4f59a2e99254<br />48621d89db52b8a94417f438c0cf8024</td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAakIBc6l2wS7qKAy-1ZeHPAbTtT8XLYaIgITvBGy8vezo?e=mPygXS">Descargar</a></td>
+      <td style={{overflowWrap: 'anywhere'}}>e7f0c8e6b578d411f81122879f92c766<br />6adfada5ed493a4cc458dc169ca8c1b7</td>
     </tr>
     <tr>
       <td>Orin NX 16GB</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBnWlTaU6nIQLDOcM2KRQM6AQ6A-ODC8DnWFKRSfW8vRmc?e=1AAVH8">Download</a></td>
-      <td>2ed5792564202430c1550183158d2f4a<br />6c47d65af248a634cf1d4d13ee465bf4</td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBnWlTaU6nIQLDOcM2KRQM6AQ6A-ODC8DnWFKRSfW8vRmc?e=1AAVH8">Descargar</a></td>
+      <td style={{overflowWrap: 'anywhere'}}>b08cbdad8ab6e50222146d3175a9d262<br />7d499bf1d67cfaf69cc737b5bfa9e33a</td>
     </tr>
     <tr>
       <td rowSpan={4}>7.2</td>
-      <td> Orin Nano 4GB</td>
+      <td>Orin Nano 4GB (J3010)</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQCXU7mPG_OyR7z-VhF3E5j8AcmgsCPAZAuXSdKduZUKtHQ">Download</a></td>
-      <td>6c499899d6c00a1661a48974d4dfc734<br />e9cbfefc06fc9c5c02ac7040dd1f2eb8</td>
+      <td>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQA-2O74DXkSTp_gVyfbPTQsAZMxA6lcFT31M-4_tWNoXAQ">Descargar</a>
+      </td>
+      <td style={{overflowWrap: 'anywhere'}}>2cc433a22e2966e0f6eefab22d344adbda2d8bfc984268439ba1fa039a6197b5</td>
     </tr>
     <tr>
-      <td>Orin Nano 8GB</td>
+      <td>Orin Nano 8GB (J3011)</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBxz11HG6naSak2wIytiRbXAaqxhsgIWFaVR9H9GfGWqus">Download</a></td>
-      <td>23b68b43e630d166e5079f72509c71ea<br />0e13f76e372ddd06fe22df5494ad3f41</td>
+      <td>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQChCUynXPIQRanM6qJwgo4EAdibbuHZHvsmxplgMchIhao">Descargar</a>
+      </td>
+      <td style={{overflowWrap: 'anywhere'}}>3740695ac249acc97808801304029b10fd4a28061b438362dd7d584c774735b9</td>
     </tr>
     <tr>
-      <td>Orin NX 8GB</td>
+      <td>Orin NX 8GB (J4011)</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBw84cKdsnuRYQLA1pkfg3mAY1x0HW0UMppZbnaDBaV6XI">Download</a></td>
-      <td>2712fe373afb3dff8202cdd9288b266f<br />080b76837eb13161918efd80111d9035</td>
+      <td>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAcbCDN78XVR4tfWz6ci3LaAZSSW9QnYA5gRyV6FEsFWwo">Descargar</a>
+      </td>
+      <td style={{overflowWrap: 'anywhere'}}>95c33335c473e17c7244851030a5b10a7db94b805bffca2c4cc3b6f91ff05b4d</td>
     </tr>
     <tr>
-      <td>Orin NX 16GB</td>
+      <td>Orin NX 16GB (J4012)</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQDqVVHOlgc7T6b5LbNYFImdAaUr2OlKT1IkQKk2P89lCW8">Descargar</a></td>
-      <td>6d9086d692a0f40fad02c75df1ff56ae<br />d9b368320bb2bfe3a777692513529697</td>
+      <td>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBWcZ484WLCQo7dVS9cZ1dkASdApXEdy48PYh74pdYVPzM">Descargar</a>
+      </td>
+      <td style={{overflowWrap: 'anywhere'}}>7bef9d165a62fc8d0d899b22530598f90f412bd00450bf0b92be10049a3f7735</td>
     </tr>
   </tbody>
 </table>
 </div>
 
 :::danger
-El archivo de imagen de JetPack es grande y puede tardar alrededor de 60 minutos en descargarse. Por favor, espera amablemente a que la descarga se complete.
+El archivo de imagen de JetPack es grande y su descarga puede tardar unos 60 minutos. Espera a que se complete la descarga.
 :::
 
 :::info
 Para verificar la integridad del firmware descargado, puedes comparar el valor hash SHA256.
 
-En una máquina host Ubuntu, abre la terminal y ejecuta el comando `sha256sum <File>` para obtener el valor hash SHA256 del archivo descargado. Si el hash resultante coincide con el hash SHA256 proporcionado en la wiki, se confirma que el firmware que descargaste está completo e intacto.
+En un equipo anfitrión con Ubuntu, abre la terminal y ejecuta el comando `sha256sum <File>` para obtener el valor hash SHA256 del archivo descargado. Si el hash resultante coincide con el hash SHA256 proporcionado en la wiki, se confirma que el firmware descargado está completo e intacto.
 :::
 
-### Entrar en modo Force Recovery
+### Acceder al modo de recuperación forzada
 
 :::info
-Antes de poder continuar con los pasos de instalación, debemos asegurarnos de que la placa esté en modo force recovery.
+Antes de continuar con los pasos de instalación, debemos asegurarnos de que la placa esté en modo de recuperación forzada.
 :::
 
 <details>
 
 <summary> Paso a paso </summary>
 
-**Paso 1.** Cambia el interruptor al modo RESET.
+**Paso 1.** Coloca el interruptor en el modo RESET.
 
 <div align="center">
-  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/flash1.jpg" />
+  <img alt="J401 carrier board with the switch set to RESET mode and the USB Type-C flash port marked" width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/flash1.jpg" />
 </div>
 
-**Paso 2.** Enciende la placa carrier conectando el cable de alimentación.
+**Paso 2.** Enciende la placa portadora conectando el cable de alimentación.
 
-**Paso 3.** Conecta la placa al PC host Ubuntu con un cable de transmisión de datos USB Type-C.
+**Paso 3.** Conecta la placa al PC anfitrión con Ubuntu mediante un cable USB tipo C de transmisión de datos.
 
-**Paso 4.** En el PC host Linux, abre una ventana de Terminal e introduce el comando `lsusb`. Si el contenido devuelto tiene una de las siguientes salidas según el Jetson SoM que uses, entonces la placa está en modo force recovery.
+**Paso 4.** En el PC anfitrión con Linux, abre una ventana de terminal e introduce el comando `lsusb`. Si el resultado incluye una de las siguientes salidas, según el SoM Jetson que utilices, la placa está en modo de recuperación forzada.
 
 - Para Orin NX 16GB: **0955:7323 NVidia Corp**
 - Para Orin NX 8GB: **0955:7423 NVidia Corp**
 - Para Orin Nano 8GB: **0955:7523 NVidia Corp**
 - Para Orin Nano 4GB: **0955:7623 NVidia Corp**
 
-La siguiente imagen es para Orin Nano 8GB
+La siguiente imagen corresponde a Orin Nano 8GB
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/lsusb_f.png"/>
+  <img alt="lsusb output with the NVIDIA Corp. APX device highlighted, confirming the board is in recovery mode" width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/lsusb_f.png"/>
 </div>
 
 </details>
 
-### Flashear a Jetson
+### Flashear Jetson
 
 **Paso 1:** Extrae el archivo de imagen descargado:
 
@@ -351,54 +359,80 @@ La siguiente imagen es para Orin Nano 8GB
 cd <path-to-image>
 sudo tar xpf mfi_xxxx.tar.gz
 # For example: sudo tar xpf mfi_recomputer-robo-orin-nano-8g-j401-gmsl-6.2-36.4.3-2026-02-06.tar.gz
+# For JetPack 7.2 example: sudo tar xpf mfi_recomputer-robo-orin-nano-8g-j401-gmsl-7.2.0-39.2.0-2026-11-16.tar.gz
 ```
 
-**Paso 2:** Ejecuta el siguiente comando para flashear el sistema JetPack al SSD NVMe:
+**Paso 2:** Ejecuta el siguiente comando para flashear el sistema JetPack en el SSD NVMe:
 
 ```bash
 cd mfi_xxxx
-# For example: cd mfi_recomputer-orin-robotics-j401 
+# For example: cd mfi_recomputer-orin-robotics-j401-gmsl
 sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --network usb0  --showlogs
 ```
 
-Verás la siguiente salida si el proceso de flasheo se realiza correctamente
+Si el proceso de flasheo se realiza correctamente, verás la siguiente salida
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img alt="Terminal log of the flash script ending with the message that flashing completed" width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
 
 :::note
-El comando de flasheo puede ejecutarse durante 2-10 minutos.
+El comando de flasheo puede tardar entre 2 y 10 minutos.
 :::
 
-**Paso 3:** Conecta la Robotics J401 a una pantalla usando el adaptador de PD a HDMI para conectar a una pantalla que admita entrada HDMI, o conéctala directamente a una pantalla que admita entrada PD usando el cable PD, y completa la configuración inicial:
+**Paso 3:** Conecta el Robotics J401 a una pantalla mediante el adaptador de PD a HDMI si la pantalla admite entrada HDMI, o conéctalo directamente a una pantalla que admita entrada PD mediante el cable PD, y completa la configuración inicial:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img alt="JetPack 6 first-boot configuration wizard on a display connected over HDMI" width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
 </div>
 
 :::info
-Por favor, completa la **Configuración del sistema** según tus necesidades.
+Completa la **configuración del sistema** según tus necesidades.
 :::
 
-## Uso de interfaces de hardware
+## Uso de las interfaces de hardware
 
 :::info
-Si quieres obtener más información sobre las especificaciones detalladas y el uso de la interfaz de hardware, consulta [esta wiki](https://wiki.seeedstudio.com/es/recomputer_jetson_robotics_j401_getting_started/#uso-de-interfaces).
+Si deseas obtener más información sobre las especificaciones detalladas y el uso de las interfaces de hardware, consulta [esta wiki](https://wiki.seeedstudio.com/es/recomputer_jetson_robotics_j401_getting_started/#uso-de-interfaces).
 :::
+
+## Preguntas frecuentes
+
+**¿Qué incluye el dispositivo de fábrica?**
+JetPack 6.2 con el BSP de Linux de Seeed viene preinstalado, por lo que la unidad arranca en el escritorio de Ubuntu sin necesidad de flashearla. JetPack 7.2 es compatible, pero debe flashearse desde un PC anfitrión.
+
+**¿Qué variantes de módulo puedo pedir?**
+Orin Nano 4GB, Orin Nano 8GB, Orin NX 8GB y Orin NX 16GB. Las unidades equipadas con una placa de expansión para cámaras GMSL utilizan una imagen independiente de JetPack 6.2 que incluye el controlador GMSL.
+
+**¿Qué versión de Ubuntu debo usar en el equipo anfitrión para flashear JetPack 7.2?**
+Ubuntu 20.04, 22.04 y 24.04 funcionan para el flasheo y los componentes del dispositivo de destino. Ubuntu 24.04 está limitado a esos dos pasos; usa 20.04 o 22.04 si el equipo anfitrión también necesita componentes de desarrollo.
+
+**¿Necesito un paso de recuperación independiente antes de flashear?**
+Sí. Coloca el interruptor en modo RESET, conecta el cable de datos USB tipo C al equipo anfitrión y confirma que el módulo aparece en `lsusb` antes de ejecutar el script de flasheo.
+
+**¿Dónde están las asignaciones de pines de las interfaces y los comandos de prueba?**
+Se encuentran en la página de interfaces de hardware, enlazada en Recursos relacionados. Incluye M.2 Key M/B/E, CAN y CAN FD, UART, I2C, USB, Ethernet y el conector de 40 pines.
+
+## Recursos relacionados
+
+- [Uso de las interfaces de hardware de reComputer Robotics J401](/es/recomputer_robotics_j401_getting_started/)
+- [Usar varias cámaras GMSL en Jetson con la placa de expansión GMSL](/es/multiple_cameras_with_jetson/)
+- [Implementar la comunicación EtherCAT en reComputer](/es/recomputer_ethercat_communication/)
+- [Página del producto reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html)
+- [Repositorio y debates de wiki-documents](https://github.com/Seeed-Studio/wiki-documents/discussions/69)
 
 ## Recursos
 
-- [Esquemático de la placa carrier reComputer Robotics J401](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Robotics%20J401_V1.0_SCH_250421.pdf)
-- [Hoja de datos de la placa carrier reComputer Robotics J401](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_robotics_J401_datasheet.pdf)
+- [Esquema de la placa portadora reComputer Robotics J401](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Robotics%20J401_V1.0_SCH_250421.pdf)
+- [Hoja de datos de la placa portadora reComputer Robotics J401](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_robotics_J401_datasheet.pdf)
 - [Archivo 3D de reComputer Robotics](https://files.seeedstudio.com/products/NVIDIA-Jetson/recomputer_robotics_j401.stp)
-- [Documento mecánico - reComputer Robotics PCBA](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Robotics_PCBA.dxf)
+- [Documento mecánico de la PCBA de reComputer Robotics](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Robotics_PCBA.dxf)
 - [Catálogo de productos Seeed NVIDIA Jetson](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed_NVIDIA_Jetson_Catalog_in_Robotics_and_Edge_AI.pdf)
 - [Comparación de Nvidia Jetson](https://www.seeedstudio.com/blog/nvidia-jetson-comparison-nano-tx2-nx-xavier-nx-agx-orin/)
 - [Casos de éxito de Seeed Nvidia Jetson](https://www.seeedstudio.com/blog/wp-content/uploads/2023/07/Seeed_NVIDIA_Jetson_Success_Cases_and_Examples.pdf)
-- [Ficha resumen de Seeed Jetson](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-Jetson-one-pager.pdf)
+- [Resumen de Seeed Jetson en una página](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-Jetson-one-pager.pdf)
 
-## Soporte técnico y debate sobre el producto
+## Soporte técnico y debate sobre productos
 
-Gracias por elegir nuestros productos. Estamos aquí para ofrecerte diferentes tipos de soporte para garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para adaptarnos a diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

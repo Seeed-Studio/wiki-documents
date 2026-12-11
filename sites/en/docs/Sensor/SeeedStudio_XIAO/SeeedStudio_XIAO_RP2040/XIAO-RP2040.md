@@ -7,10 +7,10 @@ image: https://files.seeedstudio.com/wiki/XIAO-RP2040/img/xiao-rp2040-45font_1.w
 slug: /XIAO-RP2040
 sku: 102010428, 100045204
 last_update:
-  date: 1/11/2023
+  date: 10/12/2026
   author: shuxu hu
 createdAt: '2023-01-16'
-updatedAt: '2026-08-25'
+updatedAt: '2026-10-12'
 url: https://wiki.seeedstudio.com/XIAO-RP2040/
 ---
 
@@ -160,7 +160,7 @@ Seeed Studio XIAO RP2040 is compatible to the Seeed Studio XIAO expansion board.
       <td><strong>Power</strong></td>
       <td colspan="2">
         Input Voltage (Type-C): 5V<br/>
-        Input Voltage (BAT): 5V
+        Input Voltage (BAT): 3.7V ~ 4.2 V
       </td>
     </tr>
     <tr>
@@ -203,6 +203,10 @@ Seeed Studio XIAO RP2040 is compatible to the Seeed Studio XIAO expansion board.
 <Tabs>
 <TabItem value="XIAO RP2040" label="XIAO RP2040" default>
 
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=rp2040" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
+
 ### XIAO RP2040 Front
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-RP2040/img/XIAO_RP2040_front_pinout.png" style={{width:1000, height:'auto'}}/></div>
@@ -214,6 +218,10 @@ Seeed Studio XIAO RP2040 is compatible to the Seeed Studio XIAO expansion board.
 </TabItem>
 
 <TabItem value="XIAO RP2040 Plus" label="XIAO RP2040 Plus">
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=rp2040plus" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 ### XIAO RP2040 Plus Front
 

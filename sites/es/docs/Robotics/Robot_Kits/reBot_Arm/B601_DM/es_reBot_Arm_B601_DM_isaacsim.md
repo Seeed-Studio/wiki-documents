@@ -1,13 +1,14 @@
 ---
 description: Este tutorial muestra cómo descargar Isaac Sim y desplegar el robot reBot-B601-DM en un entorno de simulación para desarrollo y depuración.
-title: Simulación de reBot-B601-DM con Isaac Sim
+title: B601-DM con Isaac Sim
 keywords:
-  - Isaacsim
+  - Isaac Sim
   - brazo robótico
   - robot
   - operación remota
   - cinemática
   - Damiao
+image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png
 slug: /rebot_arm_b601_dm_isaacsim
 last_update:
   date: 2026-08-17
@@ -15,24 +16,42 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-08-77'
-updatedAt: '2026-08-18'
+updatedAt: '2026-09-29'
 url: https://wiki.seeedstudio.com/es/rebot_arm_b601_dm_isaacsim/
 ---
+import '/src/css/rebot-wiki-style.css';
+
+
+<div align="center">
+    <img width={800}
+    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png" alt="reBot Arm B601-DM" />
+</div>
+
+<div className="rebot-buy-button-group">
+  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
+  <a className="rebot-buy-button" href="https://www.seeedstudio.com/reBot-Arm-B601-DM-Bundle.html" target="_blank" rel="noopener noreferrer">
+    <span>Consigue uno ahora</span>
+    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
+      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
+      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
+    </svg>
+  </a>
+</div>
 
 ## Introducción
 
-Este es un proyecto de simulación para el robot reBot-B601-DM construido con NVIDIA Isaac Sim. Utiliza el motor de física de alta fidelidad de Isaac Sim para reproducir con precisión el comportamiento cinemático del robot y la coordinación de la pinza en un entorno virtual, proporcionando una plataforma limpia solo de simulación para el desarrollo de algoritmos de control, la validación de planificación de trayectorias y las pruebas de protocolos de comunicación.
+Este es un proyecto de simulación para el robot reBot-B601-DM construido con NVIDIA Isaac Sim. Utiliza el motor de física de alta fidelidad de Isaac Sim para reproducir con precisión el comportamiento cinemático del robot y la coordinación del efector final en un entorno virtual, proporcionando una plataforma limpia solo de simulación para el desarrollo de algoritmos de control, la validación de planificación de trayectorias y las pruebas de protocolos de comunicación.
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm_isaacsim.png"/>
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm_isaacsim.png" alt="reBot Arm B601-DM Isaac Sim" />
 </div>
 
 ## Requisitos del sistema
 - Sistema operativo: Ubuntu 22.04 LTS / 24.04 LTS (recomendado) o Windows 11 (requiere WSL2)
 - GPU: tarjeta gráfica NVIDIA RTX series (se recomienda RTX 3070 o más reciente), VRAM ≥ 8GB
-- Controlador: controlador oficial de NVIDIA ≥ 535.x, compatible con CUDA 12.x
+- Controlador: driver oficial de NVIDIA ≥ 535.x, compatible con CUDA 12.x
 - Memoria: ≥ 32GB de RAM (la carga de escenas de Isaac Sim y la simulación física consumen mucha memoria)
-- Almacenamiento: ≥ 100GB de espacio libre en SSD (para la instalación de Isaac Sim, caché y recursos USD)
+- Almacenamiento: ≥ 100GB de espacio libre en SSD (para la instalación de Isaac Sim, caché y assets USD)
 
 :::info
 En este wiki, el PC está conectado al robot, mientras que el servidor ejecuta la simulación de Isaac Sim. El servidor está equipado con una GPU NVIDIA RTX 4090 y ejecuta Ubuntu 22.04 LTS.
@@ -48,7 +67,7 @@ https://docs.isaacsim.omniverse.nvidia.com/6.0.0/installation/download.html#isaa
 
 ### Descargar el paquete Standalone de Isaac Sim
 
-> 💡 Adecuado para la mayoría de los usuarios; no requiere compilación y funciona nada más instalarlo.
+> 💡 Adecuado para la mayoría de los usuarios; no requiere compilación y funciona listo para usar.
 
 #### Descargar y extraer
 
@@ -62,7 +81,7 @@ cd ~/isaacsim
 ./post_install.sh
 ```
 
-#### Establecer variables de entorno
+#### Configurar variables de entorno
 
 Añade lo siguiente a `~/.bashrc` o `~/.zshrc`:
 
@@ -92,13 +111,13 @@ cd third_party/reBotArm_control_py
 uv sync
 ```
 
-### Descripción general de los componentes funcionales
+### Visión general de los componentes funcionales
 
-Este proyecto proporciona múltiples módulos de envío para admitir diferentes escenarios de uso:
+Este proyecto proporciona múltiples módulos emisores para admitir diferentes escenarios de uso:
 
 | Componente | Descripción |
 |------|------|
-| `gravity_joint_sender` | **Modo de compensación de gravedad con asa**: para un robot modificado (pinza retirada, asa instalada), la compensación de gravedad permite el movimiento manual de las articulaciones y la sincronización en tiempo real de los ángulos articulares con Isaac Sim |
+| `gravity_joint_sender` | **Modo de compensación de gravedad con asa**: para un robot modificado (efector final retirado, asa instalada), la compensación de gravedad permite el movimiento manual de las articulaciones y la sincronización en tiempo real de los ángulos articulares con Isaac Sim |
 | `isaacsim_ik_sender` | **Modo de cinemática inversa (IK)**: introduce la pose del efector final, resuelve los ángulos articulares mediante el solucionador IK y los envía a Isaac Sim |
 | `isaacsim_traj_sender` | **Modo de planificación de trayectoria (Traj)**: amplía IK con planificación de trayectorias en el espacio articular (perfil de temporización MIN_JERK) para lograr un control de movimiento suave |
 | `isaacsim_joint_test_sender` | **Modo de prueba de articulaciones**: no se requiere un robot real; envía una trayectoria de ángulos articulares preestablecida para verificar el receptor de Isaac Sim y el enlace de comunicación |
@@ -135,10 +154,10 @@ reBot-Isaacsim/
 
 ## Inicio (modo de doble terminal)
 
-Se requieren dos terminales independientes. **La Terminal 1 es el receptor de Isaac Sim**, y **la Terminal 2 ejecuta el emisor según el modo seleccionado**.
+Se requieren dos terminales separados. **La Terminal 1 es el receptor de Isaac Sim**, y **la Terminal 2 ejecuta el emisor según el modo seleccionado**.
 
 ### Terminal 1 — Iniciar el receptor de Isaac Sim (usado por todos los modos)
-Ejecuta el script del receptor con el Python de Isaac Sim.
+Ejecuta el script receptor con el Python de Isaac Sim.
 
 :::tip
 Modifica los valores de `DEFAULT_SIM_HOST` y `DEFAULT_REBOT_ARM_HOST` de acuerdo con tu configuración.
@@ -156,8 +175,8 @@ ${ISAACSIM_PYTHON_EXE}  gravity_joint_sender.py
 ```
 
 **Salida esperada:**
-- Iniciar la interfaz gráfica de Isaac Sim
-- Cargar el suelo y los recursos USD del robot
+- Iniciar la interfaz gráfica (GUI) de Isaac Sim
+- Cargar el suelo y los assets USD del robot
 - Escuchar en UDP `DEFAULT_SIM_HOST:5005`
 - Esperar a que el emisor se conecte
 
@@ -232,7 +251,7 @@ resync                       # re-read the current joint angles from the simulat
 
 #### ④ Modo de compensación de gravedad con asa (`gravity_joint_sender`)
 
-Adecuado para un robot modificado (pinza retirada, asa acoplada), lo que permite el movimiento manual para controlar el robot en Isaac Sim:
+Adecuado para un robot modificado (efector final retirado, asa acoplada), permitiendo el movimiento manual para controlar el robot en Isaac Sim:
 
 ```bash
 cd reBotArm_Isaacsim
@@ -241,12 +260,12 @@ cd reBotArm_Isaacsim
 
 **Comportamiento esperado:**
 - Conectarse al robot real y habilitar MIT + compensación de alimentación directa de gravedad
-- El robot se puede mover libremente a mano
+- El robot puede moverse libremente a mano
 - Los ángulos articulares se envían continuamente por UDP a 60 Hz
 
 #### ⑤ Modo de mapeo Real-a-Sim (`joint_reader_sender`)
 
-Lee únicamente los ángulos articulares y los mapea a Isaac Sim. Esto es adecuado cuando el robot real está ejecutando otras tareas y quieres visualizar el mismo movimiento en Isaac Sim. Ejecútalo directamente con `uv run` en el directorio `reBotArm_Isaacsim/`:
+Lee solo los ángulos articulares y los mapea a Isaac Sim. Esto es adecuado cuando el robot real está ejecutando otras tareas y quieres visualizar el mismo movimiento en Isaac Sim. Ejecútalo directamente con `uv run` en el directorio `reBotArm_Isaacsim/`:
 
 ```bash
 cd reBotArm_Isaacsim
@@ -255,7 +274,7 @@ uv run python joint_reader_sender.py
 
 **Comportamiento esperado:**
 - Solo lee los ángulos articulares (modo de retroalimentación pasiva), sin enviar ningún comando de control
-- Los ángulos articulares se envían continuamente por UDP a 60 Hz
+- Los ángulos de las articulaciones se envían continuamente por UDP a 60 Hz
 - Cuando el robot real es controlado por otro proyecto, el movimiento puede visualizarse en Isaac Sim al mismo tiempo
 
 ## Protocolo de comunicación
@@ -277,7 +296,7 @@ UDP JSON sobre el puerto `DEFAULT_SIM_HOST:5005`.
 |------|------|------|
 | `sequence` | int | Número de secuencia incremental |
 | `timestamp` | float | Marca de tiempo Unix (segundos) |
-| `joint_positions` | float[6] | Primeros 6 ángulos articulares (rad) |
+| `joint_positions` | float[6] | Primeros 6 ángulos de articulación (rad) |
 | `gripper_position` | float | Posición de la pinza (m), convertida por el emisor usando `GRIPPER_POSITION_SCALE` |
 
 ## Parámetros de configuración
@@ -289,7 +308,7 @@ UDP JSON sobre el puerto `DEFAULT_SIM_HOST:5005`.
 | `ARM_JOINT_COUNT`| 6 | Número de articulaciones |
 | `DEFAULT_PORT` | 5005 | Puerto UDP |
 | `DEFAULT_SEND_HZ` | 60.0 | Frecuencia de envío (Hz) |
-| `GRIPPER_POSITION_SCALE` | 0.007 | Factor de escala de ángulo de la pinza a posición |
+| `GRIPPER_POSITION_SCALE` | 0.007 | Factor de escala del ángulo de la pinza a la posición |
 
 ### Receptor (`isaacsim_joint_receiver.py`)
 
@@ -299,14 +318,14 @@ UDP JSON sobre el puerto `DEFAULT_SIM_HOST:5005`.
 | `DEFAULT_PORT` | 5005 | Puerto UDP |
 | `DEFAULT_RENDER_HZ` | 120.0 | Frecuencia de renderizado de la simulación (Hz) |
 | `GRIPPER_POSITION_SCALE` | 0.0073 | Factor de escala de la posición de la pinza |
-| `ROBOT_PRIM_PATH` | `/World/reBotArm` | Ruta Prim del robot en Isaac Sim |
+| `ROBOT_PRIM_PATH` | `/World/reBotArm` | Ruta del Prim del robot en Isaac Sim |
 | `ASSET_RELATIVE_PATH` | usd/reBot_B601_DM/reBot_B601_DM.usda | Ruta relativa al recurso USD |
 
 ## Problemas comunes
 
 ### `OSError: [Errno 98] Address already in use`
 
-El puerto 5005 ya está en uso. Primero confirma y termina el proceso que está ocupando el puerto:
+El puerto 5005 ya está en uso. Primero confirma y termina el proceso que mantiene el puerto:
 
 ```bash
 # Check which process is using the port
@@ -331,9 +350,9 @@ kill <PID>
 | Emisor (modo de prueba) | entorno uv `reBotArm_control_py` | `isaacsim_joint_test_sender.py` |
 | Receptor | Python oficial de Isaac Sim (`python.sh`) | `isaacsim_joint_receiver.py` |
 
-## Soporte técnico y discusión de productos
+## Soporte técnico y debate sobre el producto
 
-Gracias por elegir nuestros productos. Proporcionamos múltiples canales de soporte para ayudarte a garantizar una experiencia fluida con nuestros productos. Ofrecemos varios métodos de comunicación para satisfacer diferentes preferencias y necesidades.
+Gracias por elegir nuestros productos. Proporcionamos múltiples canales de soporte para ayudar a garantizar una experiencia fluida con nuestros productos. Ofrecemos varios métodos de comunicación para satisfacer diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a> 
@@ -344,4 +363,3 @@ Gracias por elegir nuestros productos. Proporcionamos múltiples canales de sopo
 <a href="https://discord.gg/eWkprNDMU7" class="button_discord"></a> 
 <a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" class="button_discussion"></a>
 </div>
-

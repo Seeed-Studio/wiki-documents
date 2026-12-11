@@ -13,7 +13,7 @@ last_update:
   date: 09/28/2025
   author: Nolan Chen
 createdAt: '2025-09-28'
-updatedAt: '2026-05-21'
+updatedAt: '2026-11-13'
 url: https://wiki.seeedstudio.com/recomputer_industrial_r20xx_getting_start/
 ---
 
@@ -365,9 +365,9 @@ The Hailo AI Software Suite provides powerful tools to run AI models efficiently
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Industrial/2.1.1-1.png" style={{width:800, height:'auto'}}/></div>
 
-#### Mainboard Overview
+<!-- #### Mainboard Overview
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2.1.2_mainboard_overview_1.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2.1.2_mainboard_overview_1.png" style={{width:800, height:'auto'}}/></div> -->
 
 #### Power Diagram
 

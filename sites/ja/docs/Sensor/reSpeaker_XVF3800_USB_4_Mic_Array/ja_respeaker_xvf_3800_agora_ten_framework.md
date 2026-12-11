@@ -16,10 +16,10 @@ image: https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker-xvf380
 slug: /respeaker_xvf3800_agora_ten_framework_client
 sku: 114993702,114993700
 last_update:
-  date: 2/09/2026
+  date: 09/02/2026
   author: Jiayu Zhan(Jack)
 createdAt: '2026-02-10'
-updatedAt: '2026-02-27'
+updatedAt: '2026-09-02'
 url: https://wiki.seeedstudio.com/ja/respeaker_xvf3800_agora_ten_framework_client/
 ---
 
@@ -124,7 +124,7 @@ Workflow:
 | ハードウェア | 説明 |
 |------|------|
 | **Seeed Studio XIAO ESP32-S3** | メインコントローラボード |
-| **ReSpeaker XVF3800** | オーディオ拡張ボード（マイクアレイ + スピーカーインターフェース） |
+| **reSpeaker XVF3800** | オーディオ拡張ボード（マイクアレイ + スピーカーインターフェース） |
 | **スピーカー** | AI 応答を再生するためのスピーカーを少なくとも 1 つ |
 | **USB-C データケーブル** | ファームウェアの書き込みとデバイスへの給電用 |
 
@@ -155,12 +155,21 @@ Workflow:
 3. API Keys ページに移動します
 4. 新しいシークレットキーを作成します
 
-#### 🔹 Cartesia（TTS）– 必須
+#### 🔹 Cartesia（TTS）– デフォルト
 
 1. https://cartesia.ai/sonic にアクセスします
 2. 無料アカウントにサインアップします（無料枠あり）
 3. API Key → New API Key に移動します
 4. API キーをコピーします
+
+#### 🔹 FlowSpeech（TTS）– 任意
+
+コンテキスト認識、感情、ポーズ制御が必要な場合は、デフォルトの TTS 拡張を [AI テキスト読み上げ](https://flowspeech.io) サービスに切り替えることができます：
+
+1. FlowSpeech アカウントを登録します
+2. Settings → API Keys に移動します
+3. API キーを作成してコピーします
+4. 下記の「任意：FlowSpeech TTS に切り替える」に従って拡張を設定します
 
 ### ソフトウェア要件
 
@@ -181,7 +190,7 @@ Workflow:
 
 ### 更新手順
 
-PC に **ReSpeaker XMOS XVF3800 with XIAO ESP32S3** を接続し、ファームウェアアップデートツールを実行して、ファームウェアを選択します。
+PC に **reSpeaker XMOS XVF3800 with XIAO ESP32S3** を接続し、ファームウェアアップデートツールを実行して、ファームウェアを選択します。
 
 詳しい手順については、[このページ](https://wiki.seeedstudio.com/cn/respeaker_xvf3800_introduction/#update-firmware)を参照してください。
 
@@ -261,6 +270,9 @@ PC に **ReSpeaker XMOS XVF3800 with XIAO ESP32S3** を接続し、ファーム�
    # ==============================
    Cartesia_TTS_KEY=your_cartesia_api_key
 
+   # Optional: FlowSpeech TTS
+   FLOWSPEECH_API_KEY=your_flowspeech_api_key
+
    # ==============================
    # Server config (usually no changes needed)
    # ==============================
@@ -270,6 +282,30 @@ PC に **ReSpeaker XMOS XVF3800 with XIAO ESP32S3** を接続し、ファーム�
    SERVER_PORT=8080
    WORKERS_MAX=100
    ```
+
+#### 任意：FlowSpeech TTS に切り替える
+
+FlowSpeech 拡張は 24 kHz、モノラル、16 ビット PCM 音声を出力し、本サンプルの `tts` ノードに直接接続できます。`agents/examples/voice-assistant/tenapp/property.json` を開き、`tts` という名前のノードを次の内容に置き換えます：
+
+```json
+{
+  "type": "extension",
+  "name": "tts",
+  "addon": "flowspeech_tts_python",
+  "extension_group": "tts",
+  "property": {
+    "dump": false,
+    "dump_path": "./",
+    "params": {
+      "api_key": "${env:FLOWSPEECH_API_KEY}",
+      "base_url": "https://flowspeech.io",
+      "voice_name": "Kore"
+    }
+  }
+}
+```
+
+保存後、`task install` と `task run` を続行してください。API キーはローカルの `.env` ファイルにのみ保存し、Git リポジトリにはコミットしないでください。
 
 #### ステップ C: Docker サービスを起動する
 
@@ -478,7 +514,7 @@ git apply $ADF_PATH/idf_patches/idf_v5.2_freertos.patch
 
 #### ESP-ADF ボードのピン設定を変更する（重要！）
 
-ReSpeaker XVF3800 のピン配置はデフォルトの Korvo-2 V3 と異なるため、フレームワークのボード設定を変更する必要があります:
+reSpeaker XVF3800 のピン配置はデフォルトの Korvo-2 V3 と異なるため、フレームワークのボード設定を変更する必要があります:
 
 **ファイルの場所:**
 - Windows: `C:\Espressif\frameworks\esp-adf\components\audio_board\esp32_s3_korvo2_v3\board_pins_config.c`
@@ -495,9 +531,9 @@ ReSpeaker XVF3800 のピン配置はデフォルトの Korvo-2 V3 と異なる�
 ```c
 esp_err_t get_i2c_pins(i2c_port_t port, i2c_config_t *i2c_config)
 {
-    // ReSpeaker XVF3800 I2C configuration
-    i2c_config->sda_io_num = GPIO_NUM_5;   // ReSpeaker I2C SDA
-    i2c_config->scl_io_num = GPIO_NUM_6;   // ReSpeaker I2C SCL
+    // reSpeaker XVF3800 I2C configuration
+    i2c_config->sda_io_num = GPIO_NUM_5;   // reSpeaker I2C SDA
+    i2c_config->scl_io_num = GPIO_NUM_6;   // reSpeaker I2C SCL
     return ESP_OK;
 }
 ```
@@ -507,7 +543,7 @@ esp_err_t get_i2c_pins(i2c_port_t port, i2c_config_t *i2c_config)
 ```c
 esp_err_t get_i2s_pins(int port, board_i2s_pin_t *i2s_config)
 {
-    // ReSpeaker XVF3800 I2S configuration
+    // reSpeaker XVF3800 I2S configuration
     i2s_config->bck_io_num   = GPIO_NUM_8;   // BCLK
     i2s_config->ws_io_num    = GPIO_NUM_7;   // WS/LRCK
     i2s_config->data_out_num = GPIO_NUM_44;  // DOUT
@@ -782,7 +818,7 @@ W (xxxx) AIC3104_NG: Found device at address 0x??
 | ESP-ADF プログラミングガイド | https://docs.espressif.com/projects/esp-adf/zh_CN/latest/ |
 | Agora RTC ドキュメント | https://docs.agora.io/en/rtc/overview/product-overview |
 | TEN Framework ドキュメント | https://doc.theten.ai |
-| ReSpeaker XVF3800 ファームウェアガイド | https://wiki.seeedstudio.com/cn/respeaker_xvf3800_introduction/ |
+| reSpeaker XVF3800 ファームウェアガイド | https://wiki.seeedstudio.com/cn/respeaker_xvf3800_introduction/ |
 
 ### API サービス
 

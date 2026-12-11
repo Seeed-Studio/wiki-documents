@@ -1,5 +1,5 @@
 ---
-description: Get started with the ReSpeaker XVF3800 USB 4-Mic Array—a high-performance voice interface module featuring voice capture and cross-platform support via USB or I2C.
+description: Get started with the reSpeaker XVF3800 USB 4-Mic Array—a high-performance voice interface module featuring voice capture and cross-platform support via USB or I2C.
 title: Getting Started with reSpeaker XVF3800 USB Mic Array
 keywords:
   - reSpeaker
@@ -7,20 +7,20 @@ image: https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker-xvf380
 slug: /respeaker_xvf3800_introduction
 sku: 101991441,114993701
 last_update:
-  date: 11/10/2025
+  date: 11/16/2026
   author: Kasun Thushara
 createdAt: '2025-08-20'
-updatedAt: '2026-08-24'
+updatedAt: '2026-11-16'
 url: https://wiki.seeedstudio.com/respeaker_xvf3800_introduction/
 ---
 
-# Getting Started with ReSpeaker XVF3800
+# Getting Started with reSpeaker XVF3800
 
 ## Overview
 
-The ReSpeaker XVF3800 USB 4-Mic Array is a professional 4-mic circular array with XMOS XVF3800, featuring AEC, AGC, DoA, beamforming, VAD, noise suppression, de-reverberation, 360° voice capture (up to 5m), and dual operation modes for advanced voice applications.
+The reSpeaker XVF3800 USB 4-Mic Array is a professional 4-mic circular array with XMOS XVF3800, featuring AEC, AGC, DoA, beamforming, VAD, noise suppression, de-reverberation, 360° voice capture (up to 5m), and dual operation modes for advanced voice applications.
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker-banner.jpg" alt="pir" width={800} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/banner-new.jpg" alt="pir" width={800} height="auto" /></p>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/ReSpeaker-XVF3800-USB-Mic-Array-p-6488.html" target="_blank">
@@ -57,6 +57,7 @@ The ReSpeaker XVF3800 USB 4-Mic Array is a professional 4-mic circular array wit
 | **Main Audio Processor**      | **XMOS XVF3800**, handles audio processing including AEC, beamforming, noise suppression, etc.       |
 | **Microphone Array**          | **Quad PDM MEMS microphones** in circular pattern, supporting **360° far-field voice capture (5m)**. |
 | **Audio Codec**               | **TLV320AIC3104**, handles audio conversion and output.                                              |
+| **Amplifier**               | **LM48511**, Class D amplifier                                              |
 | **RGB LEDs**                  | **12x WS2812** individually-addressable RGB LEDs for visual feedback (e.g., status, voice activity). |
 | **Mute Button**               | Press to **mute/unmute** the microphone input.                                                       |
 | **Mute Indicator LED**        | Lights up (typically red) to show that audio is muted.                                               |
@@ -76,7 +77,7 @@ The ReSpeaker XVF3800 USB 4-Mic Array is a professional 4-mic circular array wit
 | **Audio Quality**             | Equal or better than the **previous XVF3000-based designs**.                                         |
 
 :::note
-The ReSpeaker XVF3800 is offered in two variants—one without XIAO and another with the XIAO ESP32S3 onboard. The version without XIAO operates with default USB firmware. To use the XIAO-integrated version, you must flash firmware built for **INT-Device (I2S) mode**. For detailed setup instructions, refer to the [official wiki guide](/respeaker_xvf3800_xiao_getting_started).
+The reSpeaker XVF3800 is offered in two variants—one without XIAO and another with the XIAO ESP32S3 onboard. The version without XIAO operates with default USB firmware. To use the XIAO-integrated version, you must flash firmware built for **INT-Device (I2S) mode**. For detailed setup instructions, refer to the [official wiki guide](/respeaker_xvf3800_xiao_getting_started).
 :::
 
 ### XIAO ESP32S3 support
@@ -131,7 +132,7 @@ You can experience the LED array following the direction of the incoming voice.
 <div class="video-container">
   <iframe width="800" height="400"
           src="https://www.youtube.com/embed/nYxsTq_2bw4"
-          title="ReSpeaker XVF3800 Plug & Play: Boot Light Show and DOA Demo"
+          title="reSpeaker XVF3800 Plug & Play: Boot Light Show and DOA Demo"
           frameborder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerpolicy="strict-origin-when-cross-origin"
@@ -143,12 +144,12 @@ You can experience the LED array following the direction of the incoming voice.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/mute.jpg" alt="pir" width={600} height="auto"/></p>
 
-The **Mute button** on your ReSpeaker is used to temporarily **disable voice capture** from the microphone array.
+The **Mute button** on your reSpeaker is used to temporarily **disable voice capture** from the microphone array.
 What happens when you press the Mute button?
 
 - The **microphones are muted** — external voices will no longer be captured or processed.
 - A **red LED lights up** to indicate that **mute mode is active**.
-- This means the ReSpeaker will **not send any audio input** to your computer or host device.
+- This means the reSpeaker will **not send any audio input** to your computer or host device.
 
 **Try It Yourself with Audacity**
 
@@ -170,10 +171,10 @@ Here you can see how to connect speakers using either the 3.5mm AUX headphone ja
 
 #### Safe Mode
 
-Safe Mode is a special recovery mode on the ReSpeaker XVF3800 that allows you to flash firmware via USB DFU or I2C—for devices like the Raspberry Pi and ESP32. If you've previously flashed the I2S firmware and want to switch back to the USB firmware, you can enter Safe Mode and reflash the USB firmware using USB DFU.
+Safe Mode is a special recovery mode on the reSpeaker XVF3800 that allows you to flash firmware via USB DFU or I2C—for devices like the Raspberry Pi and ESP32. If you've previously flashed the I2S firmware and want to switch back to the USB firmware, you can enter Safe Mode and reflash the USB firmware using USB DFU.
 
 :::note
-Each type of firmware on the ReSpeaker XVF3800 supports different update methods:
+Each type of firmware on the reSpeaker XVF3800 supports different update methods:
 
 - The **USB firmware** only supports **USB DFU**, which means you can update the device using a USB connection. However, it **does not support I2C DFU**.
   
@@ -199,7 +200,7 @@ Each type of firmware on the ReSpeaker XVF3800 supports different update methods
 
 ### Update Firmware
 
-Three firmware versions are available in the official GitHub repository. You can choose and flash the appropriate firmware depending on your application requirements. For more details and downloads, please refer to the [Github Link](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY)
+USB and I2S firmware images are available in the official GitHub repository. You can choose and flash the appropriate firmware depending on your application requirements. For more details and downloads, please refer to the [Github Link](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY)
 
 :::note
 Do **NOT** use "save as" to download the firmware files from GitHub as they will get corrupt. Clone the repository or use "Download as ZIP" to download the whole repository (and all included files) as ZIP file.
@@ -211,39 +212,39 @@ import TabItem from '@theme/TabItem';
 <Tabs>
 <TabItem value="USB" label="USB">
 
-The USB firmware is designed for use with host operating systems such as **Windows, Linux, and macOS** when communicating through the USB hardware interface.
+### USB firmware
 
-Two firmware variants are available: **respeaker_xvf3800_usb_dfu_firmware_v2.0.x.bin**, which provides **2-channel** audio, and **respeaker_xvf3800_usb_dfu_firmware_6chl_v2.0.x.bin**, which provides **6-channel** audio. Both firmware versions operate at a **16 kHz** sampling rate with **32-bit** depth.
+The USB firmware is intended for host systems such as Windows, Linux, and macOS. The official USB firmware changelog marks v2.1.0 as the current release, and the current firmware directory contains these v2.1.0 images:
 
-You can explore these firmware files in [this link](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/tree/master/xmos_firmwares/usb)
+| Firmware image | Repository-labeled USB profile |
+| --- | --- |
+| `respeaker_xvf3800_usb_dfu_firmware_v2.1.0.bin` | Standard v2.1.0 USB image. Its filename does not state a sample rate or channel count. |
+| `respeaker_xvf3800_usb_dfu_firmware_v2.1.0_16k6ch.bin` | 16 kHz, 6-channel USB image. |
+| `respeaker_xvf3800_usb_dfu_firmware_v2.1.0_48k2ch.bin` | 48 kHz, 2-channel USB image. |
 
-| Firmware | Channels | Notes |
-| --------- | ---------- | ------- |
-| respeaker_xvf3800_usb_dfu_firmware_v2.0.x.bin | 2 | Processed 2-channel output <br /> Channel 0: Conference <br /> Channel 1: ASR |
-| respeaker_xvf3800_usb_dfu_firmware_6chl_v2.0.x.bin | 6 | Channel 0: Processed audio (Conference) <br /> Channel 1: Processed audio (ASR) <br /> Channel 2: Mic 0 raw data <br /> Channel 3: Mic 1 raw data <br /> Channel 4: Mic 2 raw data <br /> Channel 5: Mic 3 raw data |
+Choose the image whose labeled profile matches your application. For 48 kHz, two-channel USB capture, use the exact `_48k2ch` image; do not infer 48 kHz support from the generic v2.1.0 filename.
 
+The firmware directory and changelog do not publish a USB Audio Class descriptor dump for these binaries. After flashing, verify the formats reported by the host before configuring the recording application. Do not state a USB sample width or any additional sample-rate/channel combinations without device-descriptor evidence.
 </TabItem>
 
- <TabItem value="I2S" label="I2S">
+ <TabItem value="I2S" label="I2S / HA">
 
-The I2S firmware is intended for use when the device is connected to a microcontroller host such as the **XIAO ESP32S3**. In this configuration, voice data is transmitted using the I2S protocol.
+### I2S firmware and Home Assistant integration
 
-The firmware file **respeaker_xvf3800_i2s_dfu_firmware_v1.0.x.bin** is available in [here](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/tree/master/xmos_firmwares/i2s). This firmware supports **2-channel** audio with a **32-bit** depth.
+The I2S firmware is intended for use when the device is connected to a microcontroller host such as the **XIAO ESP32S3**. Choose the XMOS firmware whose sample rate and I2S clock role match your ESP32 or other connected device.
 
-| Firmware | Channels | Notes |
-|---------|----------|-------|
-| respeaker_xvf3800_i2s_dfu_firmware_v1.0.x.bin | 2 | Processed 2-channel output <br /> Channel 0: Conference <br /> Channel 1: ASR |
+| Firmware | Sample rate | XVF3800 role | Required connected-device role |
+| --- | --- | --- | --- |
+| [`respeaker_xvf3800_i2s_master_v1.0.9_48k.bin`](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/blob/master/xmos_firmwares/i2s/respeaker_xvf3800_i2s_master_v1.0.9_48k.bin) | 48 kHz | Master | Slave |
+| [`respeaker_xvf3800_i2s_slave_v1.0.9_16k.bin`](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/blob/master/xmos_firmwares/i2s/respeaker_xvf3800_i2s_slave_v1.0.9_16k.bin) | 16 kHz | Slave | Master |
 
-</TabItem>
+For Home Assistant / ESPHome configurations that require the XVF3800 to provide 48 kHz I2S clocks, use **respeaker_xvf3800_i2s_master_v1.0.9_48k.bin** and configure the ESP32 as an I2S slave.
 
-<TabItem value="HA" label="HA">
+"Master" and "slave" describe who provides BCLK and WS/LRCLK, independently of audio transmit or receive direction.
 
-The Home Assistant firmware is another I2S-based firmware specifically designed for integration with Home Assistant. This optimized firmware uses 2-channel audio with a 48 kHz sampling rate, providing better compatibility and performance within the Home Assistant environment.
-You can view the firmware from [here](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/tree/master/xmos_firmwares/i2s)
+These images run on the XMOS XVF3800. The ESP32 requires its own matching application firmware.
 
-| Firmware | Channels | Notes |
-|---------|----------|-------|
-| respeaker_xvf3800_i2s_master_dfu_firmware_v1.0.x_48k.bin | 2 | Processed 2-channel output <br /> Channel 0: ASR <br /> Channel 1: Wake word |
+See the [I2S firmware directory and changelog](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/tree/master/xmos_firmwares/i2s) for current files and version-specific changes. Historical images are stored in `old_firmwares`.
 
 </TabItem>
 </Tabs>
@@ -271,7 +272,7 @@ dfu-util -V
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/image.png" alt="pir" width={600} height="auto"/></p>
 
-- Connect the ReSpeaker XVF3800 and check device detection:
+- Connect the reSpeaker XVF3800 and check device detection:
 
 ```bash
 dfu-util -l
@@ -469,7 +470,7 @@ arecord -D plughw:4,0 -c 2 -r 16000 -f S16_LE -d 5 output.wav
 
 ---
 
-3. **Adjusting Volume for ReSpeaker XVF3800 on ALSA**
+3. **Adjusting Volume for reSpeaker XVF3800 on ALSA**
 
 ```bash
 alsamixer
@@ -1167,7 +1168,7 @@ Each parameter includes a description to help you understand its purpose and the
 
 ### Does playback sound from speaker output not enough ?
 
-If the speaker output volume of the **ReSpeaker XVF3800** is too low on Linux, you may need to adjust the **ALSA mixer levels** for the XVF3800 sound card. Follow the steps below to increase the output volume.
+If the speaker output volume of the **reSpeaker XVF3800** is too low on Linux, you may need to adjust the **ALSA mixer levels** for the XVF3800 sound card. Follow the steps below to increase the output volume.
 
 **Step 1: Open ALSA Mixer**
 
@@ -1210,9 +1211,9 @@ sudo apt install pavucontrol -y
 
 You can then open **pavucontrol** and increase the output volume beyond 100% if needed.
 
-### After reinstalling the USB drivers, my ReSpeaker doesn’t record and playback
+### After reinstalling the USB drivers, my reSpeaker doesn’t record and playback
 
-Uninstall all drivers associated with the ReSpeaker in Device Manager. This resolved the issue.
+Uninstall all drivers associated with the reSpeaker in Device Manager. This resolved the issue.
 
 ### Cannot use as sound devices in Windows after flashing firmware ?
 
@@ -1269,10 +1270,10 @@ We provide a detailed I2C command list and code examples. Please refer to the [U
 
 ## Resources
 
-- [ReSpeaker XVF3800 2D File](https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker_xvf3800_2d_mechanical_drawing.pdf)
-- [ReSpeaker XVF3800 3D File](https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/3d/respeaker_mic_array_xvf3800_1_with-xiao-0820.stp)
-- [ReSpeaker XVF3800 3D-Enclosure-Up File](https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/3d/1-up.stp)
-- [ReSpeaker XVF3800 3D-Enclosure-Down File](https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/3d/1-down.stp)
+- [reSpeaker XVF3800 2D File](https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker_xvf3800_2d_mechanical_drawing.pdf)
+- [reSpeaker XVF3800 3D File](https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/3d/respeaker_mic_array_xvf3800_1_with-xiao-0820.stp)
+- [reSpeaker XVF3800 3D-Enclosure-Up File](https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/3d/1-up.stp)
+- [reSpeaker XVF3800 3D-Enclosure-Down File](https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/3d/1-down.stp)
 
 ## Reference
 

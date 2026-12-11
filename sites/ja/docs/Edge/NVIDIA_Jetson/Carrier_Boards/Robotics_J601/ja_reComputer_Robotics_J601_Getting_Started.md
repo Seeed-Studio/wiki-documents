@@ -1,54 +1,95 @@
 ---
-description: NVIDIA Jetson AGX Thor モジュール向け reComputer Robotics J601 キャリアボードの入門ガイド。
+description: NVIDIA Jetson AGX Thor モジュール向け reComputer Robotics J601 キャリアボードの入門ガイドです。
 title: reComputer Robotics J601 入門ガイド
-sidebar_label: JetPack のフラッシュ
 keywords:
   - reComputer Robotics J601
   - AGX Thor
   - Jetson
-  - キャリアボード
-  - ロボティクス
-image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
-slug: /ai_robotics_recomputer_robotics_j601_carrier_board_getting_started
+  - Carrier Board
+  - Robotics
+image: https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_01.jpg
+slug: /jetson/recomputer_robotics_j601/getting_started
+aliases:
+  - /ai_robotics_recomputer_robotics_j601_carrier_board_getting_started
 sku: 100060965
 last_update:
-  date: 08/13/2026
+  date: 11/30/2026
   author: haochen
 createdAt: '2026-04-24'
-updatedAt: '2026-08-14'
-url: https://wiki.seeedstudio.com/ja/ai_robotics_recomputer_robotics_j601_carrier_board_getting_started/
+updatedAt: '2026-11-30'
+url: https://wiki.seeedstudio.com/ja/jetson/recomputer_robotics_j601/getting_started/
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import JetsonProductDocNav from '@site/src/components/jetson/JetsonProductDocNav';
+import {roboticsJ601DocNav} from '@site/src/data/jetson/productDocNavigation';
 
 # reComputer Robotics J601 入門ガイド
 
-<div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_01.jpg"/>
+<JetsonProductDocNav {...roboticsJ601DocNav} />
+
+<div className="jetson-product-page">
+
+<section className="jetson-product-hero">
+  <div>
+    <span className="jetson-product-eyebrow">ロボティクス &amp; Physical AI · NVIDIA Jetson AGX Thor</span>
+    <h2>1 枚のロボティクスキャリアボードで認識と制御をつなぐ</h2>
+    <p>reComputer Robotics J601 キャリアボードは、マルチカメラ認識、センサーフュージョン、エンボディド AI 開発のために、NVIDIA Jetson AGX Thor T5000 および T4000 モジュールをサポートします。高速 Ethernet、GMSL2 カメラ拡張、絶縁ロボティクス I/O を Jetson ソフトウェアプラットフォームと組み合わせて利用できます。</p>
+    <div className="jetson-product-actions">
+      <a className="jetson-product-button" href="https://www.seeedstudio.com/reComputer-J601-Carrier-Board-for-Jetson-AGX-Thortm-T5000-T4000.html" target="_blank" rel="noopener noreferrer">購入 · J601 キャリアボード ↗</a>
+      <a className="jetson-product-button jetson-product-button--secondary" href="#flash-jetpack">JetPack から始める ↓</a>
+    </div>
+  </div>
+  <div className="jetson-product-hero-media">
+    <img src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_01.jpg" alt="NVIDIA Jetson AGX Thor モジュール向け reComputer Robotics J601 キャリアボード" />
+  </div>
+</section>
+
+<div className="jetson-product-fact-grid">
+  <div className="jetson-product-fact"><strong>最大 2070 TFLOPS</strong><span>Jetson AGX Thor T5000 モジュールによる AI 性能</span></div>
+  <div className="jetson-product-fact"><strong>最大 4× 10GbE</strong><span>T5000 では RJ45 ポート 4 基、T4000 では 3 基</span></div>
+  <div className="jetson-product-fact"><strong>最大 8× GMSL2</strong><span>2 枚の GMSL 拡張ボードを介したマルチカメラインプット</span></div>
+  <div className="jetson-product-fact"><strong>19–48 V DC</strong><span>XT30 電源コネクタによる広範囲入力</span></div>
 </div>
 
-reComputer J601 は Jetson AGX Thor 向けのコンパクトかつ高性能なエッジ AI キャリアボードで、最大 2070 TFLOPS の性能を発揮します。開発および量産用途のために設計されており、M.2 Key E/M/B、4x 10Gb RJ45、4×USB 3.2、HDMI 2.1、8×GMSL、各種 I/O を備え、シームレスな統合を実現します。ヒューマノイドロボットのブレインとしても利用できます。NVIDIA Isaac、Hugging Face、PyTorch、ROS2/1 などの LLM & Physical AI フレームワークをサポートし、AI とロボティクスをつなぎます。最適化されたリアルタイム処理により、ビジョン AI、トランスフォーマー、マルチモーダルモデルを実行し、エッジデバイス向けの高度な AI を実現します。
+## Jetson 構成を選ぶ
 
-## 特長
+J601 は**キャリアボード**です。ビルド用に、互換性のある Jetson AGX Thor モジュール、NVMe SSD、および冷却ソリューションを選択してください。以下の J6015 と J6014 という名称は、本ガイドで使用するモジュール別構成および BSP パッケージを表します。
 
-- **NVIDIA Jetson AGX Thor T5000 および T4000** モジュールをサポート
-- 最大 **2070 TFLOPS** の AI 性能
-- 最大 **4x 10GbE RJ45** ポート
-- 最大 10Gbps の **4x USB 3.2 Type-A** ポート
-- **HDMI 2.1** 映像出力
-- PCIe Gen 4 NVMe 2280 SSD 用 **M.2 Key M**
-- M.2 2230 Wi-Fi モジュール用 **M.2 Key E**
-- 4G/5G モジュール用 **M.2 Key B**
-- 2 つの Mini-Fakra コネクタと GMSL 拡張ボードを介した最大 **8x GMSL2 カメラ**
-- 絶縁 CAN、RS-232/422/485、I2C、I2S、GPI、GPO を含むロボティクス I/O
-- XT30 経由の広範囲 **19V ～ 48V DC** 入力
-- ソフトウェアプラットフォーム：**JetPack 7.1**
+<div className="jetson-product-variant-grid">
+  <article className="jetson-product-variant-card">
+    <span className="jetson-product-variant-badge">T5000 構成</span>
+    <h3>reComputer Robotics J6015</h3>
+    <p>4 つの有効な 10GbE ポートと 4 つの絶縁 CAN インターフェースを備えた構成には、T5000 BSP を使用します。</p>
+    <div className="jetson-product-variant-metrics"><span>AGX Thor T5000</span><span>4× 10GbE</span><span>4× CAN FD</span></div>
+  </article>
+  <article className="jetson-product-variant-card">
+    <span className="jetson-product-variant-badge">T4000 構成</span>
+    <h3>reComputer Robotics J6014</h3>
+    <p>3 つの有効な 10GbE ポートと 2 つの絶縁 CAN インターフェースを備えた構成には、T4000 BSP を使用します。</p>
+    <div className="jetson-product-variant-metrics"><span>AGX Thor T4000</span><span>3× 10GbE</span><span>2× CAN FD</span></div>
+  </article>
+</div>
+
+互換モジュール：[NVIDIA Jetson AGX Thor T5000](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Thor-T5000-Module-p-6938.html) および [NVIDIA Jetson AGX Thor T4000](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Thor-T4000-Module-p-6939.html)。
+
+## reComputer Robotics J601 を選ぶ理由
+
+<div className="jetson-product-feature-grid">
+  <div className="jetson-product-feature"><strong>マルチカメラ認識</strong><span>GMSL 拡張ボードは最大 8 台の GMSL2 カメラをサポートし、周囲認識とセンサーフュージョンを実現します。</span></div>
+  <div className="jetson-product-feature"><strong>高速ネットワーキング</strong><span>最大 4 系統の 10GbE RJ45 接続により、センサー、コンピュートノード、開発システム間でデータを伝送します。</span></div>
+  <div className="jetson-product-feature"><strong>ロボティクス I/O</strong><span>絶縁 CAN FD、RS-232/422/485、I2C、I2S、デジタル I/O により、コントローラ、センサー、アクチュエータを接続します。</span></div>
+  <div className="jetson-product-feature"><strong>モジュラー拡張</strong><span>M.2 Key M は NVMe 2280 SSD をサポートし、Key E と Key B は対応する Wi-Fi/Bluetooth および 4G/5G モジュールをサポートします。</span></div>
+  <div className="jetson-product-feature"><strong>開発用接続性</strong><span>4 つの USB 3.2 Type-A ポートと HDMI 2.1 により周辺機器とディスプレイを接続し、別系統のデバッグ用およびリカバリ用 USB-C ポートも備えています。</span></div>
+  <div className="jetson-product-feature"><strong>Physical AI ワークフロー</strong><span>NVIDIA Isaac、ROS、PyTorch、Hugging Face などのフレームワークを、それぞれのフレームワークのプラットフォーム要件に従って Jetson 上で活用できます。</span></div>
+</div>
 
 ## 仕様
 
-<div class="table-center">
+<div className="jetson-product-table-wrap">
 <table>
+  <thead><tr><th scope="col">インターフェース / プロパティ</th><th scope="col">J601 キャリアボード</th></tr></thead>
   <tbody>
     <tr>
       <td>モジュール互換性</td>
@@ -64,11 +105,11 @@ reComputer J601 は Jetson AGX Thor 向けのコンパクトかつ高性能な�
     </tr>
     <tr>
       <td>USB</td>
-      <td>4x USB 3.2 Type-A（10Gbps, Host）、1x USB 2.0 Type-C（Debug）、1x USB 3.0 Type-C（Recovery）</td>
+      <td>4x USB 3.2 Type-A（10Gbps、ホスト）、1x USB 2.0 Type-C（デバッグ）、1x USB 3.0 Type-C（リカバリ）</td>
     </tr>
     <tr>
       <td>Ethernet</td>
-      <td>T5000 使用時 4x RJ45 10GbE、T4000 使用時 3x RJ45 10GbE</td>
+      <td>T5000 では 4x RJ45 10GbE、T4000 では 3x RJ45 10GbE</td>
     </tr>
     <tr>
       <td>M.2 Key M</td>
@@ -88,7 +129,7 @@ reComputer J601 は Jetson AGX Thor 向けのコンパクトかつ高性能な�
     </tr>
     <tr>
       <td>JST ポート</td>
-      <td>T5000 使用時 4x CAN または T4000 使用時 2x CAN、1x RS-485、1x I2S、1x I2C、4x GPI、4x GPO</td>
+      <td>T5000 では 4x CAN または T4000 では 2x CAN、1x RS-485、1x I2S、1x I2C、4x GPI、4x GPO</td>
     </tr>
     <tr>
       <td>オーディオ</td>
@@ -124,7 +165,7 @@ reComputer J601 は Jetson AGX Thor 向けのコンパクトかつ高性能な�
     </tr>
     <tr>
       <td>JetPack</td>
-      <td>JetPack 7.1</td>
+      <td>JetPack 7.2（L4T 39.2.0）</td>
     </tr>
   </tbody>
 </table>
@@ -132,119 +173,136 @@ reComputer J601 は Jetson AGX Thor 向けのコンパクトかつ高性能な�
 
 ## ハードウェア概要
 
-| **側面図 1** |
-|:---------:|
-| ![fig1](https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_04.jpg) |
-| **側面図 2** |
-| ![fig2](https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_05.jpg) |
-| **底面図** |
-| ![fig3](https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_06.jpg) |
+<div className="jetson-product-hardware-gallery">
+  <figure>
+    <img src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_04.jpg" alt="reComputer Robotics J601 側面図 1 · キャリアボードコネクタ" loading="lazy" />
+    <figcaption>側面図 1 · キャリアボードコネクタ</figcaption>
+  </figure>
+  <figure>
+    <img src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_05.jpg" alt="reComputer Robotics J601 側面図 2 · 追加インターフェース" loading="lazy" />
+    <figcaption>側面図 2 · 追加インターフェース</figcaption>
+  </figure>
+  <figure>
+    <img src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_06.jpg" alt="reComputer Robotics J601 底面図 · 拡張スロットとボードレイアウト" loading="lazy" />
+    <figcaption>底面図 · 拡張スロットとボードレイアウト</figcaption>
+  </figure>
+</div>
+
+| インジケータ | 色 | 役割 |
+| --- | --- | --- |
+| PWR | 緑 | 電源インジケータ |
+| SSD | 緑 | ストレージ動作インジケータ |
+| USR | RGB | ユーザー制御可能なステータス LED |
+
+コネクタのピン配置、配線、インターフェーステスト、RGB LED 制御については、[ハードウェア &amp; I/O](/ja/jetson/recomputer_robotics_j601/hardware_and_interface_usage/) を参照してください。
 
 ## JetPack をフラッシュする
 
-ここでは、reComputer Robotics J6014 / J6015 に接続された NVMe SSD に JetPack をフラッシュする方法を説明します。どちらのデバイスも J601 キャリアボードを使用しており、フラッシュ手順は同じです。
-
-### 対応モジュール
-
-- [NVIDIA Jetson T4000 module](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Thor-T4000-Module-p-6939.html)
-- [NVIDIA Jetson T5000 module](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Thor-T5000-Module-p-6938.html)
-
-### 事前準備
-
-- Ubuntu ホスト PC
-- reComputer Robotics J6014 または J6015
-- NVMe M.2 2280 内蔵 SSD
-- USB Type-C データ転送ケーブル
-- ホスト PC 上に少なくとも 220 GB の空きストレージ
-
-:::info
-仮想マシンではなく、物理的な Ubuntu ホストの使用を推奨します。Seeed Jetson DevelopTool は WSL2 を介した Windows もサポートしていますが、ネイティブな Ubuntu ホストの方が最も安定したフラッシュ体験を提供します。
-
-<table style={{textAlign: 'center'}}>
-  <tbody>
-    <tr>
-        <td  rowspan="2"> JetPack Version </td>
-        <td class="dbon" colspan="3"> Ubuntu Version (Host Computer) </td>
-    </tr>
-    <tr>
-        <td > 20.04 </td>
-        <td > 22.04 </td>
-        <td > 24.04 </td>
-    </tr>
-    <tr>
-        <td >JetPack 7.1</td>
-        <td > </td>
-        <td > ✅ </td>
-        <td > ✅ </td>
-    </tr>
-  </tbody>
-</table>
-
-:::
-
-### フラッシュ方法を選択する
-
-以下のいずれかを選択します：グラフィカルな Seeed Jetson DevelopTool ワークフロー、またはコマンドラインワークフロー。
-
-<Tabs groupId="j601-flashing-method">
-
-<TabItem value="software" label="ソフトウェアでフラッシュ" default>
-
-Seeed Jetson DevelopTool は、BSP コマンドを必要とせずに、ファームウェアのダウンロード、検証、展開、フラッシュをガイド付きのグラフィカルワークフローで提供します。[Seeed Jetson DevelopTool インストールガイド](/ja/jetson_developtool_installation)に従ってツールをインストールしてください。
-
-#### ビデオチュートリアル
-
-<div class="video-container">
-<iframe width="1071" height="803" src="https://www.youtube.com/embed/O2rlSOdYujE" title="Flash Jetpack for reCompurer J601 by Jetson Develop Tool!" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
-
-#### ソフトウェアフラッシュのワークフロー
-
-<details>
-
-<summary> 手順 </summary>
-
-**Step 1.** Seeed Jetson DevelopTool を起動し、**Flash Center** を開きます。**reComputer J601** と **JetPack 7.1 (L4T 38.4.0)** を選択します。
-
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_07.jpg"/></div>
-
-**Step 2.** ホスト PC を **USB 3.0 Type-C フラッシュポート** に接続します。**RECOVERY** ボタンを押し続けたまま、XT30 を介して 19V ～ 48V DC 電源を接続し、2 秒後にボタンを離します。
-
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_08.jpg"/></div>
-
-**Step 3.** **Detect Device** をクリックします。接続されている Jetson モジュール（例：**AGX Thor T5000**）が検出されていることを確認し、**Next** をクリックします。
-
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_09.jpg"/></div>
-
-**Step 4.** **Download / Prepare BSP** をクリックします。ツールがファームウェアをダウンロードし、SHA256 チェックサムを検証し、自動的に BSP を展開します。
-
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_10.jpg"/></div>
-
-**Step 5.** **Start Flash** をクリックし、インターフェースにフラッシュ完了と表示されるまで待ちます。この処理中は電源や USB ケーブルを抜かないでください。
+このワークフローでは、J601 キャリアボード上の NVMe SSD に **JetPack 7.2 (L4T 39.2.0)** をインストールします。搭載モジュールに応じて BSP を選択してください：**T5000 用には J6015**、**T4000 用には J6014**。両方の構成は [JetPack フラッシュガイド](/ja/flash/jetpack_to_selected_product/) にも用意されています。
 
 :::caution
-フラッシュを行うと、対象 NVMe SSD 上のデータは消去されます。開始前に重要なデータをバックアップしてください。
+フラッシュを行うと、対象 NVMe SSD 上のデータは消去されます。開始前に重要なデータをバックアップし、フラッシュが完了するまで電源と USB 接続を維持してください。
 :::
 
-**Step 6.** reComputer Robotics J601 を HDMI ディスプレイに接続し、初期システム設定を完了します。
+<div className="jetson-product-step-flow">
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<section className="jetson-product-step-item">
+  <span className="jetson-product-step-number">1</span>
+  <div className="jetson-product-step-content">
+    <h3>機材を準備する</h3>
+    <p className="jetson-product-step-label">ステップ 1 · Ubuntu ホストとターゲットハードウェアをセットアップする</p>
+
+次の機材を準備します：
+
+- Jetson AGX Thor T5000 または T4000 モジュールと適切な冷却機構を備えた J601 キャリアボード
+- Key M スロットに装着した NVMe M.2 2280 SSD
+- XT30 を介して接続された 19–48 V DC 電源
+- **少なくとも 220 GB** の空きストレージを持つ物理 Ubuntu **22.04 または 24.04** ホスト PC
+- USB Type-C **データ** ケーブル
+- 初回起動用の HDMI ディスプレイ、キーボード、マウス
+
+:::tip
+ネイティブな Ubuntu ホストが最も安定したフラッシュ体験を提供します。Seeed Jetson DevelopTool は WSL2 を介した Windows もサポートしています。ホストのセットアップについては、その[インストールガイド](/ja/jetson_developtool_installation/)に従ってください。
+:::
+
+  </div>
+</section>
+
+<section className="jetson-product-step-item">
+  <span className="jetson-product-step-number">2</span>
+  <div className="jetson-product-step-content">
+    <h3>Force Recovery モードに入る</h3>
+    <p className="jetson-product-step-label">Step 2 · J4 を接続し、搭載モジュールを確認する</p>
+
+1. ボードの電源を切った状態で、ホスト PC を **USB 3.0 Type-C リカバリ/フラッシュ用ポート (J4)** に接続します。USB 2.0 Type-C デバッグポート (J3) は別のコネクタです。
+2. **RECOVERY** を押し続けます。
+3. XT30 を介して 19–48 V DC 電源を接続します。
+4. 2 秒後に **RECOVERY** を離します。
+5. Ubuntu ホスト上で次のコマンドを実行します：
+
+```bash
+lsusb
+```
+
+| 構成 | モジュール | 期待されるリカバリ USB ID |
+| --- | --- | --- |
+| J6015 | AGX Thor T5000 | `0955:7026 NVIDIA Corp.` |
+| J6014 | AGX Thor T4000 | `0955:7226 NVIDIA Corp.` |
+
+<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_03.jpg" alt="J601 USB-C フラッシュポートとリカバリボタンの接続" loading="lazy" />
+
+<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_02.jpg" alt="J601 が Force Recovery モードのときの Ubuntu ホストでの lsusb 出力例" loading="lazy" />
+
+期待される ID が表示されない場合は、データケーブルとリカバリポートを確認し、続行する前にリカバリ手順をやり直してください。
+
+  </div>
+</section>
+
+<section className="jetson-product-step-item">
+  <span className="jetson-product-step-number">3</span>
+  <div className="jetson-product-step-content">
+    <h3>対応する BSP を準備する</h3>
+    <p className="jetson-product-step-label">Step 3 · ソフトウェアまたはコマンドラインでのフラッシュ方法を選択する</p>
+
+<Tabs groupId="j601-flashing-method">
+<TabItem value="software" label="ソフトウェアでフラッシュ" default>
+
+[Seeed Jetson DevelopTool](/ja/jetson_developtool_installation/) をインストールして起動し、ファームウェアを準備します：
+
+1. **Flash Center** を開き、**reComputer J601** と **JetPack 7.2 (L4T 39.2.0)** を選択します。
+
+<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_07.jpg" alt="reComputer J601 が選択された Jetson DevelopTool の Flash Center" loading="lazy" />
+
+2. Step 2 のリカバリ配線を確認します。
+
+<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_08.jpg" alt="Jetson DevelopTool 用の J601 の電源および USB 接続" loading="lazy" />
+
+3. **Detect Device** をクリックし、搭載モジュールを確認してから **Next** をクリックします。
+
+<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_09.jpg" alt="AGX Thor モジュールを検出している Jetson DevelopTool" loading="lazy" />
+
+4. **Download / Prepare BSP** をクリックします。ツールがファームウェアをダウンロードし、SHA-256 チェックサムを検証してからパッケージを展開します。
+
+<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_10.jpg" alt="J601 用 BSP をダウンロードおよび準備している Jetson DevelopTool" loading="lazy" />
+
+<details>
+<summary>Jetson DevelopTool のフラッシュチュートリアルを見る</summary>
+
+<div className="video-container" style={{paddingBottom: '56.25%'}}>
+  <iframe src="https://www.youtube.com/embed/O2rlSOdYujE" title="Seeed Jetson DevelopTool を使って reComputer J601 に JetPack をフラッシュする方法" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+</div>
 
 </details>
 
 </TabItem>
-
 <TabItem value="command-line" label="コマンドラインでフラッシュ">
 
-ボード上の Jetson モジュールに対応する JetPack イメージをダウンロードしてフラッシュします。両製品は同じ J601 キャリアボードを使用しているため、自分のモジュールに対応するタブを選択してください。
+以下から **モジュール専用** の BSP パッケージをダウンロードします。アーカイブは大きいため、ダウンロードには約 60 分かかる場合があります。展開する前にダウンロードが完了するまで待ってください。
 
 <Tabs groupId="j601-thor-module">
-
 <TabItem value="t5000" label="AGX Thor T5000 (J6015)" default>
 
-#### JetPack イメージの準備
-
-<div class="table-center">
+<div className="jetson-product-table-wrap">
 <table style={{textAlign: 'center', tableLayout: 'fixed', width: '100%'}}>
   <colgroup>
     <col style={{width: '18%'}} />
@@ -255,86 +313,31 @@ Seeed Jetson DevelopTool は、BSP コマンドを必要とせずに、ファー
   </colgroup>
   <thead>
     <tr>
-      <th>JetPack Version</th>
-      <th>Jetson Module</th>
-      <th>Product</th>
-      <th>Download Link</th>
+      <th>JetPack バージョン</th>
+      <th>Jetson モジュール</th>
+      <th>製品</th>
+      <th>ダウンロードリンク</th>
       <th>SHA256</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>7.1 (L4T 38.4.0)</td>
+      <td>7.2 (L4T 39.2.0)</td>
       <td>AGX Thor T5000</td>
       <td>reComputer Robotics J6015</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAq5ofKK9Y1RaCzAfJ8-3J4ARhePBbGBc-mcjQ1bNAP0bY?e=CbmAN9" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQDYMOUFinK_QZYbge1V0xF-AZG0-7Ny1mrfgxAEqBWVhsc?e=upvrXo" target="_blank" rel="noopener noreferrer">Download</a>
       </td>
-      <td style={{overflowWrap: 'anywhere'}}>3f75780b43f6559bc950b6a97aa38fd6f61d4d001cce870bdfb498f64e6d18e5</td>
+      <td style={{overflowWrap: 'anywhere'}}>4c8a5832dcaf9e12220c3ffd6767142f6240a6f5427f46b1157470cd4f5d0fc1</td>
     </tr>
   </tbody>
 </table>
 </div>
 
-:::danger
-JetPack イメージファイルは大容量のため、ダウンロードに約 60 分かかる場合があります。アーカイブを展開する前に、ダウンロードが完了するまでお待ちください。
-:::
-
-ダウンロードしたファームウェアを検証するには、Ubuntu ホスト上で `sha256sum <file>` を実行し、結果を表の SHA256 値と比較します。
-
-#### Force Recovery モードに入る
-
-:::info
-フラッシュを行う前に、ボードが Force Recovery モードになっていることを確認してください。
-:::
-
-**Step 1.** Ubuntu ホスト PC を USB Type-C データケーブルで **USB 3.0 Type-C フラッシュポート** に接続します。
-
-<div align="center"><img width="700" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_03.jpg"/></div>
-
-**ステップ 2.** **RECOVERY** ボタンを押し続けます。
-
-**ステップ 3.** 電源（XT30 経由の 19V～48V DC）を接続します。
-
-**ステップ 4.** 2 秒後に **RECOVERY** ボタンを離します。
-
-**ステップ 5.** ホスト PC 上で `lsusb` を実行します。次のエントリが表示されれば、ボードが Force Recovery モードになっていることを示します：
-
-- **0955:7026 NVIDIA Corp.**
-
-<div align="center"><img width="700" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_02.jpg"/></div>
-
-#### Jetson へのフラッシュ
-
-**ステップ 1.** ダウンロードしたイメージを展開します：
-
-```bash
-cd <path-to-image>
-sudo tar xpf mfi_recomputer-thor-carrier-j6015-7.1-38.4.0-YYYY-MM-DD.tar.gz
-```
-
-**ステップ 2.** JetPack を NVMe SSD にフラッシュします：
-
-```bash
-cd mfi_recomputer-thor-carrier-j6015
-sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --showlogs --external-device nvme0n1p1 -c tools/kernel_flash/flash_l4t_t264_nvme.xml -S 80GiB --network usb0 recomputer-thor-carrier-j6015 external
-```
-
-フラッシュコマンドには通常 2～10 分かかります。次の出力が表示されれば、フラッシュが成功したことを示します：
-
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
-
-**ステップ 3.** reComputer Robotics J6015 を HDMI ディスプレイに接続し、初期システム設定を完了します。
-
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
-
 </TabItem>
-
 <TabItem value="t4000" label="AGX Thor T4000 (J6014)">
 
-#### JetPack イメージの準備
-
-<div class="table-center">
+<div className="jetson-product-table-wrap">
 <table style={{textAlign: 'center', tableLayout: 'fixed', width: '100%'}}>
   <colgroup>
     <col style={{width: '18%'}} />
@@ -345,114 +348,209 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --showlogs --external
   </colgroup>
   <thead>
     <tr>
-      <th>JetPack Version</th>
-      <th>Jetson Module</th>
-      <th>Product</th>
-      <th>Download Link</th>
+      <th>JetPack バージョン</th>
+      <th>Jetson モジュール</th>
+      <th>製品</th>
+      <th>ダウンロードリンク</th>
       <th>SHA256</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>7.1 (L4T 38.4.0)</td>
+      <td>7.2 (L4T 39.2.0)</td>
       <td>AGX Thor T4000</td>
       <td>reComputer Robotics J6014</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBofCO4bWF9SLdbLQE1V8DgAS1tW6-UmQGEH3ULOZ7W16o?e=zdnK3s" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBcPWA50D5YQIFRs0pqO3TfARqWLTP8vojwRHqRRQ3mRFM?e=6giDHc" target="_blank" rel="noopener noreferrer">Download</a>
       </td>
-      <td style={{overflowWrap: 'anywhere'}}>c63eddfe7005a088ab439c64fb5d3bf9a52b85d62d377c6a4bf829295f7222ef</td>
+      <td style={{overflowWrap: 'anywhere'}}>c26f82d07c5e21f9907c48aebdd217fbbcfdf45f0c9902f4b648721ec39d8c38</td>
     </tr>
   </tbody>
 </table>
 </div>
 
-:::danger
-JetPack イメージファイルは大容量のため、ダウンロードに約 60 分かかる場合があります。アーカイブを展開する前に、ダウンロードが完了するまでお待ちください。
-:::
+</TabItem>
+</Tabs>
 
-ダウンロードしたファームウェアを検証するには、Ubuntu ホスト上で `sha256sum <file>` を実行し、その結果を表の SHA256 値と比較します。
+Ubuntu ホスト上でダウンロードしたアーカイブを検証し、結果全体をお使いのモジュールのチェックサムと比較します：
 
-#### Force Recovery モードに入る
+```bash
+sha256sum <downloaded-archive.tar.gz>
+```
 
-:::info
-フラッシュを行う前に、ボードが Force Recovery モードになっていることを確認してください。
-:::
+</TabItem>
+</Tabs>
 
-**ステップ 1.** Ubuntu ホスト PC と **USB 3.0 Type-C フラッシュポート** を USB Type-C データケーブルで接続します。
+  </div>
+</section>
 
-<div align="center"><img width="700" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_03.jpg"/></div>
+<section className="jetson-product-step-item">
+  <span className="jetson-product-step-number">4</span>
+  <div className="jetson-product-step-content">
+    <h3>NVMe SSD にフラッシュする</h3>
+    <p className="jetson-product-step-label">Step 4 · 同じフラッシュ方法とモジュール選択を使用する</p>
 
-**ステップ 2.** **RECOVERY** ボタンを押し続けます。
+<Tabs groupId="j601-flashing-method">
+<TabItem value="software" label="ソフトウェアでフラッシュ" default>
 
-**ステップ 3.** 電源（XT30 経由の 19V～48V DC）を接続します。
+Jetson DevelopTool で **Start Flash** をクリックし、インターフェースに成功と表示されるまで待ちます。処理中は電源と USB データケーブルを常に接続したままにしてください。
 
-**ステップ 4.** 2 秒後に **RECOVERY** ボタンを離します。
+</TabItem>
+<TabItem value="command-line" label="コマンドラインでフラッシュ">
 
-**ステップ 5.** ホスト PC 上で `lsusb` を実行します。次のエントリが表示されれば、ボードが Force Recovery モードになっていることを示します：
+Ubuntu ホスト上でアーカイブを展開し、搭載モジュール用のコマンドを実行します。
 
-- **0955:7226 NVIDIA Corp.**
-
-<div align="center"><img width="700" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_02.jpg"/></div>
-
-#### Jetson へのフラッシュ
-
-**ステップ 1.** ダウンロードしたイメージを展開します：
+<Tabs groupId="j601-thor-module">
+<TabItem value="t5000" label="AGX Thor T5000 (J6015)" default>
 
 ```bash
 cd <path-to-image>
-sudo tar xpf mfi_recomputer-thor-carrier-j6014-7.1-38.4.0-YYYY-MM-DD.tar.gz
+sudo tar xpf mfi_recomputer-thor-carrier-j6015-7.2.0-39.2.0-2026-11-20.tar.gz
+cd mfi_recomputer-thor-carrier-j6015
+sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --network usb0 recomputer-thor-carrier-j6015 external
 ```
 
-**ステップ 2.** JetPack を NVMe SSD にフラッシュします：
+</TabItem>
+<TabItem value="t4000" label="AGX Thor T4000 (J6014)">
 
 ```bash
+cd <path-to-image>
+sudo tar xpf mfi_recomputer-thor-carrier-j6014-7.2.0-39.2.0-2026-11-20.tar.gz
 cd mfi_recomputer-thor-carrier-j6014
-sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --showlogs --external-device nvme0n1p1 -c tools/kernel_flash/flash_l4t_t264_nvme.xml -S 80GiB --network usb0 recomputer-thor-carrier-j6014 external
+sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --network usb0 recomputer-thor-carrier-j6014 external
 ```
 
-フラッシュコマンドには通常 2～10 分かかります。次の出力が表示されれば、フラッシュが成功したことを示します：
-
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
-
-**ステップ 3.** reComputer Robotics J6014 を HDMI ディスプレイに接続し、初期システム設定を完了します。
-
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
-
 </TabItem>
-
 </Tabs>
 
-⚙️ **Seeed の Jetson キャリアボード向けのすべての `.dts` ファイルおよびその他のソースコードは** [Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra) からダウンロードできます。
+フラッシュコマンドには通常 2〜10 分かかります。ターミナルにフラッシュ成功と表示されるまで待ちます。
+
+<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Jetson フラッシュ成功後のターミナル出力例" loading="lazy" />
 
 </TabItem>
-
 </Tabs>
 
-:::info
-初回起動後、ニーズに応じて **System Configuration** を完了してください。
+  </div>
+</section>
+
+<section className="jetson-product-step-item">
+  <span className="jetson-product-step-number">5</span>
+  <div className="jetson-product-step-content">
+    <h3>初回起動を完了する</h3>
+    <p className="jetson-product-step-label">Step 5 · Ubuntu を設定し、インターフェースを確認する</p>
+
+HDMI ディスプレイ、キーボード、マウスを接続し、Ubuntu の初期システム設定を完了します。フラッシュ後にセットアップ画面が表示されない場合は、フラッシュツールで成功と表示されたあとにボードの電源を入れ直してください。
+
+<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Jetson Ubuntu 初回起動時の設定画面例" loading="lazy" />
+
+[Hardware & I/O](/ja/jetson/recomputer_robotics_j601/hardware_and_interface_usage/) に進んで周辺機器を確認するか、[perception demo](#applications) を試してみてください。Seeed のキャリアボード用デバイスツリーおよび BSP ソースは [Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra) で公開されています。
+
+  </div>
+</section>
+
+</div>
+
+:::tip オプション：他の Jetson キャリアボードを試す
+セットアップ完了後、他の Seeed Jetson キャリアボード向けのファームウェアダウンロードとフラッシュ手順を確認できます。
+
+<div className="jetson-product-actions">
+  <a className="jetson-product-button jetson-product-button--secondary" href="/ja/flash/jetpack_to_selected_product/" target="_blank" rel="noopener noreferrer">他の Jetson フラッシュガイドを閲覧 ↗</a>
+</div>
+
 :::
+
+## アプリケーション
+
+reComputer Robotics J601 向けのカメラと LiDAR を用いた認識サンプルから始めましょう。
+
+<div className="jetson-product-application-grid">
+  <article className="jetson-product-application-card">
+    <a className="jetson-product-application-cover" href="https://github.com/jjjadand/recomputer-j601-bev-demo" target="_blank" rel="noopener noreferrer" aria-label="J601 マルチカメラおよび LiDAR 認識デモのリポジトリを開く">
+      <img src="https://img.youtube.com/vi/gFFaiGvRdtg/hqdefault.jpg" alt="J601 カメラおよび LiDAR 認識デモの動画プレビュー" loading="lazy" />
+    </a>
+    <div className="jetson-product-application-body">
+      <div className="jetson-product-application-labels" aria-label="アプリケーションの機能"><span>検出</span><span>センサーフュージョン</span><span>BEV</span></div>
+      <h3><a href="https://github.com/jjjadand/recomputer-j601-bev-demo" target="_blank" rel="noopener noreferrer">マルチカメラ &amp; LiDAR 認識</a></h3>
+      <p>Jetson 上で TensorRT 検出、道路セグメンテーション、幾何学的バードアイビュー融合、姿勢整合ローカルマッピングを実行しながら、6 つのカメラストリームと LiDAR データを再生し、ブラウザビューを同期させます。</p>
+    </div>
+  </article>
+</div>
+
+### 認識デモを見る
+
+<div className="video-container" style={{paddingBottom: '56.25%'}}>
+  <iframe src="https://www.youtube.com/embed/gFFaiGvRdtg" title="reComputer J601 multi-camera and LiDAR perception demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+</div>
+
+<div className="jetson-product-actions">
+  <a className="jetson-product-button" href="https://github.com/jjjadand/recomputer-j601-bev-demo" target="_blank" rel="noopener noreferrer">デモとデプロイメントガイドを入手 ↗</a>
+  <a className="jetson-product-button jetson-product-button--secondary" href="https://youtu.be/gFFaiGvRdtg" target="_blank" rel="noopener noreferrer">YouTube で見る ↗</a>
+</div>
+
+このリポジトリでは、**JetPack 7.2 / L4T R39.2、CUDA 13.2、TensorRT 10.16.2** での検証について記載しています。そこに記載された環境構築およびデプロイ手順に従い、インストールされているソフトウェアバージョンに合わせて、ターゲットデバイス上で TensorRT エンジンをビルドしてください。
+
+このデモは、記録済みの nuScenes データと幾何学的なカメラ / LiDAR 融合を使用します。ローカルマップにはデータセット提供の姿勢情報を使用しており、nuScenes 上でのセグメンテーション精度は評価されていません。検証条件およびデータセット / モデルのライセンスについては、リポジトリを参照してください。
 
 ## リソース
 
-- [reComputer J601 キャリアボード データシート](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_J601_datasheet.pdf)
-- [reComputer J601 キャリアボード 回路図](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20J601%20Carrier%20Board_V1.0_SCH_260612.pdf)
-- [reComputer J601 3D ファイル](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_J601.stp)
-- [Seeed NVIDIA Jetson 製品カタログ](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-NVIDIA_Jetson_Catalog_V1.4.pdf)
-- [Seeed NVIDIA Jetson 導入事例](https://www.seeedstudio.com/blog/wp-content/uploads/2023/07/Seeed_NVIDIA_Jetson_Success_Cases_and_Examples.pdf)
-- [Seeed Jetson AGX ワンペーパー](https://files.seeedstudio.com/wiki/reComputer-Jetson/seeed_jetson_agx_new_series.pdf)
-- [Linux_for_Tegra BSP ソース](https://github.com/Seeed-Studio/Linux_for_Tegra)
-- [reComputer J601 キャリアボード 製品ページ](https://www.seeedstudio.com/reComputer-J601-Carrier-Board-for-Jetson-AGX-Thor-p-6937.html)
+ボード統合、機構設計、BSP 開発には、以下のリソースを活用してください。
 
-## 技術サポート
+<div className="jetson-product-resource-grid">
+  <a className="jetson-product-resource-card" href="https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_J601_datasheet.pdf" target="_blank" rel="noopener noreferrer">
+    <span className="jetson-product-resource-icon" aria-hidden="true">PDF</span>
+    <span className="jetson-product-resource-copy"><strong>キャリアボード データシート</strong><small>コネクタのピン配置、電気的制限、ボード仕様</small></span>
+    <span className="jetson-product-resource-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a className="jetson-product-resource-card" href="https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20J601%20Carrier%20Board_V1.0_SCH_260612.pdf" target="_blank" rel="noopener noreferrer">
+    <span className="jetson-product-resource-icon" aria-hidden="true">SCH</span>
+    <span className="jetson-product-resource-copy"><strong>キャリアボード回路図</strong><small>J601 V1.0 の回路および信号配線</small></span>
+    <span className="jetson-product-resource-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a className="jetson-product-resource-card" href="https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_J601.stp" target="_blank" rel="noopener noreferrer">
+    <span className="jetson-product-resource-icon" aria-hidden="true">3D</span>
+    <span className="jetson-product-resource-copy"><strong>3D メカニカルモデル</strong><small>取り付けおよび筐体設計用の STEP モデル</small></span>
+    <span className="jetson-product-resource-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a className="jetson-product-resource-card" href="https://github.com/Seeed-Studio/Linux_for_Tegra" target="_blank" rel="noopener noreferrer">
+    <span className="jetson-product-resource-icon" aria-hidden="true">GIT</span>
+    <span className="jetson-product-resource-copy"><strong>Linux_for_Tegra ソース</strong><small>Seeed Jetson BSP およびデバイスツリーのソース</small></span>
+    <span className="jetson-product-resource-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a className="jetson-product-resource-card" href="https://www.seeedstudio.com/reComputer-J601-Carrier-Board-for-Jetson-AGX-Thortm-T5000-T4000.html" target="_blank" rel="noopener noreferrer">
+    <span className="jetson-product-resource-icon" aria-hidden="true">SHOP</span>
+    <span className="jetson-product-resource-copy"><strong>J601 キャリアボード</strong><small>Jetson AGX Thor キャリアボードの購入オプション</small></span>
+    <span className="jetson-product-resource-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a className="jetson-product-resource-card" href="https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-NVIDIA_Jetson_Catalog_V1.4.pdf" target="_blank" rel="noopener noreferrer">
+    <span className="jetson-product-resource-icon" aria-hidden="true">PDF</span>
+    <span className="jetson-product-resource-copy"><strong>Jetson 製品カタログ</strong><small>Seeed NVIDIA Jetson 製品を閲覧</small></span>
+    <span className="jetson-product-resource-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a className="jetson-product-resource-card" href="https://www.seeedstudio.com/blog/wp-content/uploads/2023/07/Seeed_NVIDIA_Jetson_Success_Cases_and_Examples.pdf" target="_blank" rel="noopener noreferrer">
+    <span className="jetson-product-resource-icon" aria-hidden="true">CASE</span>
+    <span className="jetson-product-resource-copy"><strong>Jetson 導入事例</strong><small>エッジ AI アプリケーションにおける導入例</small></span>
+    <span className="jetson-product-resource-arrow" aria-hidden="true">↗</span>
+  </a>
+  <a className="jetson-product-resource-card" href="https://files.seeedstudio.com/wiki/reComputer-Jetson/seeed_jetson_agx_new_series.pdf" target="_blank" rel="noopener noreferrer">
+    <span className="jetson-product-resource-icon" aria-hidden="true">PDF</span>
+    <span className="jetson-product-resource-copy"><strong>Jetson AGX ワンページ資料</strong><small>Seeed Jetson AGX プラットフォーム概要</small></span>
+    <span className="jetson-product-resource-arrow" aria-hidden="true">↗</span>
+  </a>
+</div>
+
+## 技術サポート & 製品ディスカッション
+
 
 弊社製品をお選びいただきありがとうございます。製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートをご用意しています。
 
-<div class="button_tech_support_container">
-<a href="https://forum.seeedstudio.com/" class="button_forum"></a>
-<a href="https://www.seeedstudio.com/contacts" class="button_email"></a>
+<div className="button_tech_support_container">
+<a href="https://forum.seeedstudio.com/" className="button_forum" aria-label="Seeed community forum"></a>
+<a href="https://www.seeedstudio.com/contacts" className="button_email" aria-label="Contact Seeed support"></a>
 </div>
 
-<div class="button_tech_support_container">
-<a href="https://discord.gg/eWkprNDMU7" class="button_discord"></a>
-<a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" class="button_discussion"></a>
+<div className="button_tech_support_container">
+<a href="https://discord.gg/eWkprNDMU7" className="button_discord" aria-label="Seeed Discord community"></a>
+<a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" className="button_discussion" aria-label="Wiki product discussion"></a>
+</div>
+
 </div>

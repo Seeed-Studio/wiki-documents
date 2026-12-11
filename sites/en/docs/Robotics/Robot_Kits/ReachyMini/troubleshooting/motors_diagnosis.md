@@ -1,5 +1,6 @@
 ---
 description: Comprehensive motors diagnosis and troubleshooting guide for Reachy Mini using the Testbench app to detect and fix motor issues.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Motors Diagnosis and Troubleshooting
 slug: /reachymini_troubleshooting_motors_diagnosis
 keywords:
@@ -17,7 +18,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_troubleshooting_motors_diagnosis/
 ---
 

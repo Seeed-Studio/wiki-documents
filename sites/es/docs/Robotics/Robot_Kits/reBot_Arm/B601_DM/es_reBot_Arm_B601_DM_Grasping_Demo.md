@@ -1,13 +1,14 @@
 ---
-description: Este tutorial muestra cómo construir una demo completa de agarre visual para el reBot Arm B601 utilizando la canalización de agarre YOLO/OBB.
-title: Demo de agarre visual con reBot Arm B601
+description: Este tutorial muestra cómo construir una demo completa de agarre visual para el reBot Arm B601 utilizando el flujo de trabajo de agarre YOLO/OBB.
+image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png
+title: B601-DM Agarre Visual
 keywords:
   - reBot Arm
   - B601
-  - Grasping
+  - Agarre
   - Gemini 2
   - YOLO
-  - Hand-Eye Calibration
+  - Calibración Mano-Ojo
   - Robot
 slug: /rebot_arm_b601_dm_grasping_demo
 sku: 100065783, 100095532, 100063143, 100045679, 100040187
@@ -17,30 +18,37 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-04-22'
-updatedAt: '2026-08-11'
+updatedAt: '2026-09-24'
 url: https://wiki.seeedstudio.com/es/rebot_arm_b601_dm_grasping_demo/
 ---
+import '/src/css/rebot-wiki-style.css';
 
-# Demo de agarre visual con reBot Arm B601
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Seeed-Projects/reBot-DevArm/main/media/v1.0.png" alt="reBot Arm B601-DM" />
-</p>
+# Demo de agarre visual reBot Arm B601-DM
 
-<div class="get_one_now_container" style={{textAlign: 'center'}}>
-<a class="get_one_now_item" href="https://www.seeedstudio.com/reBot-Arm-B601-DM-Bundle.html" target="_blank">
-            <strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong>
-</a></div>
+<div align="center">
+    <img width={800}
+    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png" alt="reBot Arm B601-DM" />
+</div>
 
-<br />
+<div className="rebot-buy-button-group">
+  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
+  <a className="rebot-buy-button" href="https://www.seeedstudio.com/reBot-Arm-B601-DM-Bundle.html" target="_blank" rel="noopener noreferrer">
+    <span>Consigue uno ahora</span>
+    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
+      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
+      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
+    </svg>
+  </a>
+</div>
 
 <p align="center">
     <a href="./LICENSE">
-        <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
+        <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="Licencia: MIT" />
     </a>
-    <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python Version" />
-    <img src="https://img.shields.io/badge/Platform-Ubuntu%2022.04+-orange.svg" alt="Platform" />
-    <img src="https://img.shields.io/badge/Camera-RGB--D-green.svg" alt="Camera" />
+    <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Versión de Python" />
+    <img src="https://img.shields.io/badge/Platform-Ubuntu%2022.04+-orange.svg" alt="Plataforma" />
+    <img src="https://img.shields.io/badge/Camera-RGB--D-green.svg" alt="Cámara" />
     <img src="https://img.shields.io/badge/Detection-YOLO-yellow.svg" alt="YOLO" />
 </p>
 
@@ -51,22 +59,22 @@ url: https://wiki.seeedstudio.com/es/rebot_arm_b601_dm_grasping_demo/
 YOLO es una familia ampliamente utilizada de modelos de detección de objetos en tiempo real que puede localizar y clasificar objetivos en una sola pasada hacia adelante. Este tutorial utiliza YOLO, una cámara de profundidad RGB-D y el reBot Arm B601-DM para construir una demo funcional de agarre visual de escritorio, que cubre la configuración del entorno, la integración de la cámara, la calibración mano-ojo y la validación del agarre.
 
 <p align="center">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/visual_grasp/demo.gif" alt="reBot Arm B601-DM visual grasping demo" />
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/visual_grasp/demo.gif" alt="Demo de agarre visual reBot Arm B601-DM" />
 </p>
 
 <div class="video-container">
-<iframe width="900" height="600" src="https://www.youtube.com/embed/6dqKZNh_D7k?autoplay=0" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="900" height="600" src="https://www.youtube.com/embed/6dqKZNh_D7k?autoplay=0" title="Reproductor de video de YouTube" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 ---
 
 ## Introducción al proyecto
 
-**Demo de agarre visual con reBot Arm B601** es un proyecto de demostración de algoritmos de agarre visual basado en la biblioteca de control del brazo robótico [reBot Arm B601](https://github.com/Seeed-Projects/reBotArm_control_py) y una cámara de profundidad RGB-D. El sistema admite configuraciones DM y RS para el brazo B601. Utiliza el modelo YOLO para la detección de objetos de escritorio en tiempo real, estima las poses de agarre mediante rectángulos de área mínima OBB, realiza la calibración mano-ojo para transformar los puntos de agarre del marco de la cámara al marco base del robot y acciona el brazo robótico para completar el agarre autónomo.
+**Demo de agarre visual reBot Arm B601-DM** es un proyecto de demostración de algoritmos de agarre visual basado en la biblioteca de control del brazo robótico [reBot Arm B601](https://github.com/Seeed-Projects/reBotArm_control_py) y una cámara de profundidad RGB-D. El sistema admite configuraciones DM y RS para el brazo B601. Utiliza el modelo YOLO para la detección de objetos de escritorio en tiempo real, estima las poses de agarre mediante rectángulos de área mínima OBB, realiza calibración mano-ojo para transformar los puntos de agarre del marco de la cámara al marco base del robot y acciona el brazo robótico para completar el agarre autónomo.
 
 ### Funciones principales
 
 - 📷 **Percepción de profundidad** — Admite cámaras de profundidad RGB-D como Orbbec Gemini 2 e Intel RealSense D435i / D405
-- 🔍 **Detección de objetos** — Reconocimiento basado en YOLO con compatibilidad para clases personalizadas de vocabulario abierto
+- 🔍 **Detección de objetos** — Reconocimiento basado en YOLO con soporte de clases personalizadas de vocabulario abierto
 - 📐 **Estimación de pose** — Eje corto del rectángulo de área mínima OBB para la orientación del efector final, cuantil de profundidad para la estimación de la altura de agarre
 - 🔄 **Transformación de coordenadas** — Calibración mano-ojo TSAI (Eye-in-Hand), transformando los puntos de agarre del marco de la cámara al marco base del robot
 - 🦾 **Ejecución de movimiento** — Controlador de trayectoria + cinemática inversa reBotArm_control_py con máquina de estados integrada para el control de fuerza del efector final
@@ -100,12 +108,13 @@ sudo chmod 666 /dev/ttyUSB0        # USB2CAN (adjust port number as needed)
 
 ### Paso 1. Clonar el repositorio
 
-Da preferencia al repositorio oficial de Seeed-Projects:
+Da preferencia al repositorio oficial Seeed-Projects:
 
 ```bash
 git clone https://github.com/Seeed-Projects/reBot-DevArm-Grasp.git rebot_grasp
 cd rebot_grasp
 ```
+
 ### Paso 2. Crear y configurar el entorno conda
 
 ```bash
@@ -115,6 +124,26 @@ conda activate rebotarm
 :::tip
 Si quieres usar un nombre de entorno diferente, reemplaza `rebotarm` en el comando por tu nombre personalizado.
 
+:::
+
+:::warning Verifica PyTorch de inmediato
+`environment.yml` instala PyTorch automáticamente a través de las dependencias de `ultralytics` / `torchaudio`. Si la instalación se interrumpe por un problema de red, PyTorch puede **faltar de forma silenciosa**, y el error solo aparece al ejecutar `main.py`. Verifícalo justo después de crear el entorno:
+
+```bash
+python -c "import torch; print(torch.__version__, torch.__file__)"
+```
+
+- La ruta debe mostrar `.../miniforge3/envs/rebotarm/...` (dentro del entorno conda). Si aparece `ModuleNotFoundError`, o la ruta apunta a `~/.local/...` (directorio del usuario), la instalación está incompleta o en el lugar equivocado. Ejecuta:
+
+```bash
+pip install --force-reinstall torch torchvision
+```
+
+- Con una GPU NVIDIA, confirma también que CUDA está disponible:
+
+```bash
+python -c "import torch; print(torch.cuda.is_available())"
+```
 :::
 
 
@@ -148,7 +177,7 @@ Este proyecto admite cámaras de profundidad RGB-D como Orbbec Gemini 2 y RealSe
 
 Orbbec Gemini 2 depende de **pyorbbecsdk** (versión en Python de Orbbec SDK v2). Se recomienda instalar directamente el paquete de Python precompilado:
 
-**Opción 1: Instalar mediante pip (recomendado)**
+**Opción 1: Instalar vía pip (recomendado)**
 
 ```bash
 pip install pyorbbecsdk2
@@ -207,6 +236,14 @@ pip install pyrealsense2
 python -c "import pyrealsense2; print('pyrealsense2 OK')"
 ```
 
+:::warning Usa un puerto USB 3.x
+La D405 / D435i debe conectarse a un puerto USB 3.0/3.2 (normalmente azul). Si se conecta a un puerto USB 2.0, el síntoma típico es: **el sistema reconoce el dispositivo y `pipeline.start()` tiene éxito, pero los fotogramas nunca llegan** (`Frame didn't arrive within ...`). Comprueba la velocidad negociada con:
+
+```bash
+lsusb -t   # la línea de la cámara debe mostrar 5000M; 480M significa que cayó a un puerto USB 2.0 — cambia de puerto
+```
+:::
+
 Si el sistema necesita el conjunto completo de herramientas RealSense o reglas de udev, consulta la documentación oficial del SDK de RealSense para instalar `librealsense2`.
 
 
@@ -214,10 +251,10 @@ Si el sistema necesita el conjunto completo de herramientas RealSense o reglas d
 
 | Recurso | Enlace |
 |------|------|
-| Página de producto de Gemini 2 | https://www.orbbec.com.cn/index/Product/info.html?cate=38&id=51 |
+| Página de producto Gemini 2 | https://www.orbbec.com.cn/index/Product/info.html?cate=38&id=51 |
 | Recursos de desarrollo | https://www.orbbec.com.cn/index/Download2025/info.html?cate=121&id=1 |
 | Orbbec SDK v2 | https://github.com/orbbec/OrbbecSDK_v2 |
-| Documentación del SDK v2 API | https://orbbec.github.io/docs/OrbbecSDKv2_API_User_Guide/ |
+| Documentación de la API del SDK v2 | https://orbbec.github.io/docs/OrbbecSDKv2_API_User_Guide/ |
 | pyorbbecsdk | https://github.com/orbbec/pyorbbecsdk |
 | Documentación de pyorbbecsdk | https://orbbec.github.io/pyorbbecsdk/index.html |
 | Wrapper ROS2 | https://github.com/orbbec/OrbbecSDK_ROS2/tree/v2-main |
@@ -227,20 +264,71 @@ Si el sistema necesita el conjunto completo de herramientas RealSense o reglas d
 
 Para lograr una estimación más precisa de la pose de agarre de los objetos, este proyecto adapta [graspnet-baseline](https://github.com/graspnet/graspnet-baseline) para mejorar el rendimiento de agarre del brazo robótico.
 
-Las extensiones `pointnet2` / `knn` de GraspNet requieren un compilador CUDA. Antes de comenzar, confirma que `nvcc` esté disponible en el entorno actual y comprueba que la versión de CUDA reportada por `nvcc` coincida con la versión de CUDA utilizada para compilar PyTorch:
+Al configurar este entorno por primera vez, la entrada `torchaudio` de `environment.yml` normalmente instala PyTorch junto con ella. Si falta (o solo se instaló la compilación para CPU), sigue los pasos siguientes para instalar y verificar de forma explícita un PyTorch con CUDA. Las extensiones `pointnet2` / `knn` de GraspNet dependen de PyTorch y de un compilador CUDA con una versión coincidente: termina todos los pasos antes de compilar.
+
+**Paso 1: Confirma tu GPU**
+
+```bash
+nvidia-smi
+```
+
+Continúa solo si aparece una GPU NVIDIA. Sin una GPU NVIDIA solo puedes usar la compilación de PyTorch para CPU, y los operadores CUDA de GraspNet no se pueden compilar ni ejecutar.
+
+**Paso 2: Comprueba / instala PyTorch**
+
+Primero comprueba si PyTorch ya existe en el entorno actual:
+
+```bash
+python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())"
+```
+
+- Si está instalado y `torch.cuda.is_available()` imprime `True`, omite la instalación y pasa al Paso 3.
+- Si aparece `ModuleNotFoundError` (no está instalado), o `torch.version.cuda` es `None` (se instaló la compilación para CPU), instala la compilación CUDA como se muestra a continuación. Toma CUDA 13.0 como ejemplo:
+
+```bash
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
+```
+
+Elige la versión de CUDA de `--index-url` según tu GPU:
+
+| GPU | Compilación CUDA de PyTorch recomendada |
+| --- | --- |
+| Serie RTX 50 (Blackwell, p. ej. RTX 5070 / 5090) | `cu128` o más reciente (p. ej. `cu130`) |
+| Series RTX 40 / 30 (Ada / Ampere) | `cu121` o `cu118` |
+| Sin GPU NVIDIA | `cpu` (solo CPU; GraspNet no se ejecutará) |
+
+**Paso 3: Instala el compilador CUDA que coincida con tu PyTorch**
+
+`pointnet2` / `knn` son extensiones CUDA locales: la versión de CUDA que informa `nvcc --version` debe coincidir con `torch.version.cuda` al compilar; de lo contrario, la compilación falla con `The detected CUDA version (...) mismatches the version that was used to compile PyTorch (...)`. Comprueba primero ambas versiones:
 
 ```bash
 nvcc --version
-python -c "import torch; print(torch.__version__, torch.version.cuda)"
+python -c "import torch; print(torch.version.cuda)"
 ```
 
-Si falta `nvcc`, o si la versión de CUDA reportada por `nvcc` no coincide con `torch.version.cuda`, instala un compilador CUDA que coincida con la versión de CUDA de tu PyTorch actual. Por ejemplo, cuando PyTorch muestra `13.0`:
+Toma como ejemplo que `torch.version.cuda` muestre `13.0`, e instala el compilador coincidente dentro del entorno conda:
 
 ```bash
-conda install -c nvidia cuda-nvcc=13.0
+conda install -c nvidia cuda-nvcc=13.0 cuda-cudart-dev=13.0
+
+which nvcc       # debe apuntar a $CONDA_PREFIX/bin/nvcc, no a /usr/bin/nvcc
+nvcc --version   # debe coincidir con torch.version.cuda
 ```
 
-También puedes instalar una compilación de PyTorch que coincida con tu versión actual de `nvcc`. Las dos versiones deben coincidir, de lo contrario la compilación de `pointnet2` / `knn` fallará con `The detected CUDA version (...) mismatches the version that was used to compile PyTorch (...)`.
+`cuda-nvcc` proporciona el compilador y `cuda-cudart-dev` proporciona las cabeceras CUDA en `targets/x86_64-linux/include`; ambos son necesarios. Una vez activado el entorno conda, `$CONDA_PREFIX/bin` precede a las rutas del sistema, de modo que el `nvcc` de conda oculta automáticamente el `nvcc` antiguo del sistema (por ejemplo, CUDA 11.5 de los repositorios de Ubuntu). No es necesario desinstalar el CUDA del sistema.
+
+:::warning
+No degradues PyTorch para que coincida con un `nvcc` antiguo del sistema: las versiones antiguas de CUDA pueden no admitir la arquitectura de tu GPU (CUDA 11.5 admite como máximo sm_86; la serie RTX 40 requiere CUDA 11.8 o posterior y la serie RTX 50 requiere CUDA 12.8 o posterior), y las compilaciones antiguas de PyTorch pueden ser incompatibles con otras dependencias del proyecto, como las versiones recientes de ultralytics.
+:::
+
+**Paso 4: Verifica**
+
+```bash
+python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())"
+nvcc --version
+```
+
+Cuando ambas versiones de CUDA coincidan y `torch.cuda.is_available()` imprima `True`, la configuración de PyTorch está completa y puedes continuar compilando los operadores CUDA.
 
 ```bash
 cd sdk
@@ -251,11 +339,14 @@ cd graspnet-baseline
 pip install open3d tensorboard Pillow tqdm
 
 # Configure CUDA build paths before building the local operators.
+# Nota: usa el directorio targets del cuda-toolkit de conda para las cabeceras y las bibliotecas.
+# No mezcles el directorio nvidia/cu13 de pip (una diferencia de versión con el nvcc de conda provoca errores de compilación).
 export CUDA_HOME=$CONDA_PREFIX
 export TORCH_CUDA_ARCH_LIST="12.0"
-export CPATH=$CONDA_PREFIX/lib/python3.10/site-packages/nvidia/cu13/include:$CPATH
-export CPLUS_INCLUDE_PATH=$CONDA_PREFIX/lib/python3.10/site-packages/nvidia/cu13/include:$CPLUS_INCLUDE_PATH
-export LD_LIBRARY_PATH=$CONDA_PREFIX/lib/python3.10/site-packages/nvidia/cu13/lib:$CONDA_PREFIX/lib:$LD_LIBRARY_PATH
+export CPATH=$CONDA_PREFIX/targets/x86_64-linux/include:$CPATH
+export CPLUS_INCLUDE_PATH=$CONDA_PREFIX/targets/x86_64-linux/include:$CPLUS_INCLUDE_PATH
+export LIBRARY_PATH=$CONDA_PREFIX/targets/x86_64-linux/lib:$CONDA_PREFIX/lib:$LIBRARY_PATH
+export LD_LIBRARY_PATH=$CONDA_PREFIX/targets/x86_64-linux/lib:$CONDA_PREFIX/lib:$LD_LIBRARY_PATH
 
 # Build CUDA operators
 cd pointnet2
@@ -277,18 +368,20 @@ Nota: si sigues directamente la documentación del repositorio oficial graspnet-
 :::
 
 :::tip
-Si la compilación falla con `fatal error: cusparse.h: No such file or directory`, ejecuta `find $CONDA_PREFIX -name cusparse.h` y añade el directorio que contiene `cusparse.h` a `CPATH` / `CPLUS_INCLUDE_PATH`. Si las cabeceras de CUDA provienen de `cuda-toolkit` de conda, la ruta suele ser `$CONDA_PREFIX/targets/x86_64-linux/include`, no la ruta de pip `nvidia/cu13/include` mostrada arriba.
+Si la compilación falla con `fatal error: cusparse.h: No such file or directory`, ejecuta `find $CONDA_PREFIX -name cusparse.h` y añade el directorio que contiene `cusparse.h` a `CPATH` / `CPLUS_INCLUDE_PATH` (con `cuda-toolkit` de conda suele ser `$CONDA_PREFIX/targets/x86_64-linux/include`). Si aparecen errores de cabeceras como `'__NV_IS_DEVICE' was not declared in this scope`, normalmente se deben a mezclar las cabeceras `nvidia/cu13` de pip con la versión de `nvcc` de conda: cambia a las rutas `targets` de conda indicadas arriba y vuelve a compilar.
 :::
 
 :::tip
-Además, las dependencias antiguas de la API de GraspNet pueden seguir usando el nombre de paquete obsoleto `sklearn`. El comando `sed` anterior lo reemplaza por `scikit-learn` para evitar problemas de nombre de paquete durante la instalación. A menos que también actualices el conjunto de dependencias de la API de GraspNet, mantén su restricción `numpy==1.23.4` porque `transforms3d==0.3.1` sigue usando alias de NumPy como `np.float`.
+Además, dependencias antiguas de la API de GraspNet pueden seguir usando el nombre de paquete obsoleto `sklearn`. El comando `sed` anterior lo reemplaza por `scikit-learn` para evitar problemas de nombre de paquete durante la instalación. A menos que también actualices el conjunto de dependencias de la API de GraspNet, mantén su restricción `numpy==1.23.4` porque `transforms3d==0.3.1` sigue usando alias de NumPy como `np.float`.
 :::
 
-**Configurar el modelo preentrenado**
+**Configurar modelo preentrenado**
 
-Descarga los pesos preentrenados oficiales de GraspNet desde el repositorio oficial graspnet-baseline [Google](https://drive.google.com/file/d/1hd0G8LN6tRpi4742XOTEisbTXNZ-1jmk/view), [Baidu](https://pan.baidu.com/s/1Eme60l39tTZrilF0I86R5A), y coloca el archivo `checkpoint-rs.tar` descargado en:
+Descarga los pesos oficiales preentrenados de GraspNet desde el repositorio oficial graspnet-baseline [Google](https://drive.google.com/file/d/1hd0G8LN6tRpi4742XOTEisbTXNZ-1jmk/view), [Baidu](https://pan.baidu.com/s/1Eme60l39tTZrilF0I86R5A), y coloca el archivo `checkpoint-rs.tar` descargado en:
 
 ```bash
+mkdir -p ~/rebot_grasp/sdk/graspnet-baseline/checkpoints
+
 sdk/graspnet-baseline/checkpoints/checkpoint-rs.tar
 ```
 
@@ -341,7 +434,7 @@ rebot_grasp/
 
 ## Ejecución y depuración
 
-### 0. Confirmar la versión del brazo y la configuración del SDK
+### 0. Confirmar versión del brazo y configuración del SDK
 
 Antes de ejecutar scripts que se conectan al brazo robótico, confirma que la versión del brazo, la fuente de alimentación y la configuración del SDK sean coherentes:
 
@@ -369,13 +462,13 @@ sudo ip link set can0 up
 ip -details link show can0
 ```
 
-### 1. Calibración mano-ojo (requerida antes del agarre)
+### 1. Calibración mano-ojo (requerida antes de agarrar)
 
 ```bash
 python scripts/collect_handeye_eih.py
 ```
 
-En el modo automático, el brazo recorre automáticamente 50 poses preestablecidas y toma muestras automáticamente cuando se detecta ArUco de forma estable. Al finalizar con normalidad o interrumpirse a mitad de camino, el script intenta calcular y guardar el resultado de la calibración; se requieren al menos 5 muestras, y se recomiendan 15 o más para obtener resultados más estables.
+En el modo automático, el brazo recorre automáticamente 50 poses preestablecidas y toma muestras automáticamente cuando se detecta ArUco de forma estable. Al finalizar con normalidad o interrumpirse a mitad, el script intenta calcular y guardar el resultado de la calibración; se requieren al menos 5 muestras, y se recomiendan 15 o más para obtener resultados más estables.
 
 Si quieres mover manualmente el brazo para la recolección, usa:
 
@@ -383,7 +476,7 @@ Si quieres mover manualmente el brazo para la recolección, usa:
 python scripts/collect_handeye_eih.py --manual
 ```
 
-En el modo manual, el brazo entra en modo de compensación de gravedad. Empuja el efector final hasta un ángulo de visión adecuado y pulsa `Enter` para capturar; pulsa `c` o `q` para finalizar y calcular.
+En el modo manual, el brazo entra en modo de compensación de gravedad. Empuja el efector final a un ángulo de visión adecuado y presiona `Enter` para capturar; presiona `c` o `q` para finalizar y calcular.
 
 :::tip
 Si después de la calibración descubres que la precisión de agarre del brazo robótico no puede satisfacer tus requisitos, puedes configurar los parámetros `X` (adelante-atrás), `Y` (izquierda-derecha), `Z` (arriba-abajo) en `config/default.yaml` bajo `calibration.hand_eye_compensation_m` para proporcionar compensación de posición.
@@ -395,10 +488,10 @@ Flujo completo de agarre visual:
 
 1. Inicializar la cámara RGB-D, confirmar que el flujo de imagen está disponible
 2. Habilitar brazo y pinza, mover a la posición de preparado
-3. Vista previa de cámara en tiempo real + detección de objetos YOLO y segmentación de instancias
+3. Vista previa en tiempo real de la cámara + detección de objetos YOLO y segmentación de instancias
 4. El eje corto del OBB estima la orientación de la pinza, el cuantil de profundidad estima la altura de agarre
-5. Pulsa `G` para congelar el fotograma, calcular la pose objetivo del brazo mediante la transformación mano-ojo
-6. El brazo se mueve al punto de preagarre → desciende → la pinza se cierra → eleva → vuelve a la posición de preparado
+5. Presiona `G` para congelar el fotograma, calcular la pose objetivo del brazo mediante la transformación mano-ojo
+6. El brazo se mueve al punto de pre-agarre → desciende → la pinza se cierra → eleva → vuelve a la posición de preparado
 
 ### 3. `scripts/set.py` — Programa de agarre y colocación
 
@@ -406,20 +499,20 @@ Función: agarrar el plátano y colocarlo en la caja
 
 Flujo completado:
 1. Inicialización de cámara y brazo, mover a la posición de preparado
-2. Vista previa de cámara en tiempo real + detección de objetos YOLO y segmentación de instancias
-3. Pulsa `G` para congelar el fotograma, calcular la pose objetivo del brazo mediante la transformación mano-ojo
+2. Vista previa en tiempo real de la cámara + detección de objetos YOLO y segmentación de instancias
+3. Presiona `G` para congelar el fotograma, calcular la pose objetivo del brazo mediante la transformación mano-ojo
 4. El brazo se mueve para agarrar el plátano y elevarlo
 5. El brazo coloca el plátano en la caja y vuelve a la pose inicial
-6. Pulsa `Q` para salir del sistema, el brazo vuelve a la posición cero
+6. Presiona `Q` para salir del sistema, el brazo vuelve a la posición cero
 
 
-### 4. `scripts/ordinary_grasp_pipeline.py` — Pruebas de agarre simplificadas
+### 4. `scripts/ordinary_grasp_pipeline.py` — Prueba simplificada de agarre
 
 No depende del brazo robótico; solo verifica la estimación de la pose de agarre OBB y los efectos de visualización, adecuado para depurar el módulo de percepción.
 
 ### 5. `scripts/graspnet_camera_demo.py` — Demo de estimación con cámara GraspNet
 
-No se conecta al brazo robótico; solo ejecuta la estimación de pose de agarre 6D de GraspNet usando la cámara RGB-D. El script mantiene una vista previa en vivo de la cámara, usa las cajas de detección de YOLO para seleccionar el área objetivo y luego filtra candidatos de agarre factibles de los candidatos de escena completa de GraspNet dentro del bbox objetivo. Pulsa `G` o `Space` para ejecutar la inferencia en el fotograma actual, pulsa `R` para reanudar la vista previa en vivo, pulsa `Q` o `Esc` para salir; después de la inferencia, puedes ver la nube de puntos y los candidatos de agarre mediante Open3D.
+No se conecta al brazo robótico; solo ejecuta la estimación de pose de agarre 6D de GraspNet usando la cámara RGB-D. El script mantiene una vista previa en vivo de la cámara, usa las cajas de detección de YOLO para seleccionar el área objetivo y luego filtra candidatos de agarre factibles de los candidatos de escena completa de GraspNet dentro del bbox objetivo. Presiona `G` o `Space` para ejecutar la inferencia en el fotograma actual, presiona `R` para reanudar la vista previa en vivo, presiona `Q` o `Esc` para salir; después de la inferencia, puedes ver la nube de puntos y los candidatos de agarre mediante Open3D.
 
 ```bash
 python scripts/graspnet_camera_demo.py
@@ -427,14 +520,14 @@ python scripts/graspnet_camera_demo.py
 
 ### 6. `scripts/grasp.py` — Programa de agarre con brazo robótico GraspNet
 
-Conecta los resultados de estimación de GraspNet con el flujo de ejecución del brazo robótico basado en `graspnet_camera_demo.py`: YOLO selecciona el objetivo, GraspNet produce la pose de agarre 6D, la calibración mano-ojo la transforma al marco base del robot, luego se comprueba la alcanzabilidad de la cinemática inversa (IK) y se ejecutan los movimientos de preagarre, agarre y retirada. Para depuración, se recomienda usar primero `--dry-run` para solo imprimir la pose objetivo y los resultados de filtrado de candidatos.
+Conecta los resultados de estimación de GraspNet con el flujo de ejecución del brazo robótico basado en `graspnet_camera_demo.py`: YOLO selecciona el objetivo, GraspNet produce la pose de agarre 6D, la calibración mano-ojo la transforma al marco base del robot, luego se comprueba la alcanzabilidad de la IK y se ejecutan los movimientos de pre-agarre, agarre y retirada. Para depuración, se recomienda usar primero `--dry-run` para solo imprimir la pose objetivo y los resultados de filtrado de candidatos.
 
 ```bash
 python scripts/grasp.py --dry-run
 python scripts/grasp.py --target-class "light blue coffee cup"
 ```
 
-### 7. `scripts/object_detection.py` — Demo básico de detección
+### 7. `scripts/object_detection.py` — Demo básica de detección
 
 Demostración de detección YOLO pura con visualización en tiempo real de cajas de detección y puntuaciones de confianza, sin lógica de agarre.
 
@@ -447,9 +540,9 @@ Demostración de detección YOLO pura con visualización en tiempo real de cajas
 | Parámetro | Tipo / Opciones | Significado y descripción |
 | :--- | :--- | :--- |
 | `camera.type` | `realsense_d435i`<br/>`realsense_d405`<br/>`orbbec_gemini2` | **Tipo de cámara**: especifica el hardware de cámara conectado al sistema actual. |
-| `camera.serial` | `string` / `null` | **Número de serie del dispositivo**: especifica el número SN del dispositivo. Establécelo en `null` para usar el primer dispositivo disponible detectado por el sistema. |
+| `camera.serial` | `string` / `null` | **Número de serie del dispositivo**: especifica el número de serie (SN) del dispositivo. Establécelo en `null` para usar el primer dispositivo disponible detectado por el sistema. |
 | `calibration.aruco.marker_length_m` | `float` | **Tamaño del marcador ArUco**: la longitud lateral física real del marcador de calibración ArUco usado para la calibración mano-ojo, en **metros (m)**. |
-| `calibration.hand_eye_compensation_m` | `array` | **Compensación de traslación de calibración mano-ojo**: compensación de traslación manual XYZ (formato `[X, Y, Z]`) ejecutada en el **marco base del robot** después de completar la calibración mano-ojo, en **metros (m)**. Si los tres valores son `0.0`, la matriz de compensación es la matriz identidad. |
+| `calibration.hand_eye_compensation_m` | `array` | **Compensación de traslación de calibración mano-ojo**: compensación de traslación manual XYZ (formato `[X, Y, Z]`) ejecutada en el **marco base del robot** después de que la calibración mano-ojo se complete, en **metros (m)**. Si los tres valores son `0.0`, la matriz de compensación es la matriz identidad. |
 
 ---
 
@@ -457,8 +550,8 @@ Demostración de detección YOLO pura con visualización en tiempo real de cajas
 
 | Parámetro | Tipo | Significado y descripción |
 | :--- | :--- | :--- |
-| `detection.conf_threshold` | `float` | **Umbral de confianza de detección YOLO**: las cajas de detección con puntuaciones por debajo de este valor se filtrarán. |
-| `detection.iou_threshold` | `float` | **Umbral IoU de NMS de YOLO**: el umbral de Intersección sobre Unión (IoU) usado en la Supresión No Máxima (NMS) para filtrar cajas solapadas. |
+| `detection.conf_threshold` | `float` | **Umbral de confianza de detección YOLO**: las cajas de detección con puntuaciones por debajo de este valor serán filtradas. |
+| `detection.iou_threshold` | `float` | **Umbral de IoU para NMS de YOLO**: el umbral de Intersección sobre Unión (IoU) usado en la Supresión No Máxima (NMS) para filtrar cajas superpuestas. |
 
 ---
 
@@ -474,8 +567,8 @@ Demostración de detección YOLO pura con visualización en tiempo real de cajas
 
 Para los subparámetros dentro de `robot.gripper.dm` o `robot.gripper.rs`:
 
-* **`angle_open`**, **`close_torque`**, **`default_force`**: Corresponden respectivamente al ángulo de apertura, par de cierre y fuerza de control predeterminada; todos deben rellenarse con **números positivos**.
-* **`counterclockwise`**: Valor booleano. Indica la dirección de giro del motor utilizada al cerrar (si es en sentido antihorario). El código deduce automáticamente los signos del ángulo de apertura y del par de cierre basándose en esta lógica.
+* **`angle_open`**, **`close_torque`**, **`default_force`**: Corresponden respectivamente al ángulo de apertura, el par de cierre y la fuerza de control predeterminada; todos deben rellenarse con **números positivos**.
+* **`counterclockwise`**: Valor booleano. Indica la dirección de rotación del motor utilizada al cerrar (si es en sentido antihorario). El código deriva automáticamente los signos del ángulo de apertura y del par de cierre basándose en esta lógica.
 * **`tau_max`**: Límite superior del par.
 
 :::tip
@@ -484,16 +577,16 @@ Nota: Para otros parámetros avanzados de comportamiento de control del gripper,
 
 ---
 
-#### 4. Pipeline de agarre y configuración de GraspNet (`grasp_pipeline` & `graspnet`)
+#### 4. Configuración del pipeline de agarre y de GraspNet (`grasp_pipeline` & `graspnet`)
 
 | Parámetro | Tipo | Significado y descripción |
 | :--- | :--- | :--- |
-| `grasp_pipeline.infer_every_live` | `int` | **Intervalo de frames de inferencia**: Durante la previsualización de vídeo en tiempo real, ejecuta la detección de objetos cada N frames para reducir eficazmente la carga de cómputo en tiempo real de la CPU/GPU. |
-| `grasp_pipeline.grasp.depth_quantile` | `float` | **Cuantil de profundidad**: El cuantil de cálculo de profundidad utilizado por el pipeline de agarre de eje corto. Un valor mayor normalmente da como resultado un punto de agarre más profundo. |
+| `grasp_pipeline.infer_every_live` | `int` | **Intervalo de fotogramas de inferencia**: Durante la vista previa de vídeo en tiempo real, ejecuta la detección de objetos cada N fotogramas para reducir eficazmente la carga de cómputo en tiempo real de la CPU/GPU. |
+| `grasp_pipeline.grasp.depth_quantile` | `float` | **Cuantil de profundidad**: El cuantil de cálculo de profundidad utilizado por el pipeline de agarre de eje corto. Un valor mayor suele dar lugar a un punto de agarre más profundo. |
 | `grasp_pipeline.grasp.pregrasp_offset_m` | `float` | **Desplazamiento de la posición de pre-agarre**: La distancia de retroceso a lo largo de la dirección de avance del efector final con respecto a la posición objetivo final de agarre, en **metros (m)**. |
-| `grasp_pipeline.grasp.insertion_depth_m` | `float` | **Profundidad de inserción**: La profundidad adicional de empuje hacia adelante o inserción a lo largo de la dirección de avance cuando GraspNet ejecuta el agarre, en **metros (m)**. |
-| `grasp_pipeline.grasp.min_base_z_m` | `float` | **Límite mínimo de altura de agarre**: La altura mínima permitida del eje Z de agarre en el **sistema de referencia base del robot**, en **metros (m)** (utilizada como un límite de seguridad de prevención de colisiones de bajo nivel). |
-| `graspnet` | struct config | **Parámetros de ejecución de GraspNet**: Todos los subparámetros bajo este ítem de configuración se cargan al ejecutar `scripts/graspnet_camera_demo.py` y `scripts/grasp.py`. |
+| `grasp_pipeline.grasp.insertion_depth_m` | `float` | **Profundidad de inserción**: La profundidad adicional de empuje hacia delante o inserción a lo largo de la dirección de avance cuando GraspNet ejecuta el agarre, en **metros (m)**. |
+| `grasp_pipeline.grasp.min_base_z_m` | `float` | **Límite mínimo de altura de agarre**: La altura mínima permitida del eje Z de agarre en el **sistema de referencia de la base del robot**, en **metros (m)** (utilizada como un límite de seguridad de protección contra colisiones de bajo nivel). |
+| `graspnet` | struct config | **Parámetros de ejecución de GraspNet**: Todos los subparámetros bajo este elemento de configuración se cargan al ejecutar `scripts/graspnet_camera_demo.py` y `scripts/grasp.py`. |
 
 ### Biblioteca de selección de modelos
 
@@ -524,7 +617,7 @@ conda env update -n rebotarm -f environment.yml
 cd sdk/reBotArm_control_py && pip install -e .
 ```
 
-### 2. Al presionar `G` no se ejecuta el agarre
+### 2. Al pulsar `G` no se ejecuta el agarre
 
 Causas comunes:
 
@@ -548,7 +641,7 @@ Se puede dar prioridad a comprobar y ajustar:
 
 ### 4. GraspNet informa que `pointnet2_utils` no se puede importar desde `pointnet2`
 
-Esto suele deberse a que la extensión CUDA local bajo `sdk/graspnet-baseline/pointnet2` no se compiló e instaló correctamente en el entorno conda actual, o a que Python está resolviendo a un paquete `pointnet2` incorrecto. Se recomienda confirmar que el entorno del proyecto está activado y recompilar e instalar tanto `pointnet2` como `knn` en el mismo entorno:
+Esto suele deberse a que la extensión CUDA local bajo `sdk/graspnet-baseline/pointnet2` no se compiló e instaló correctamente en el entorno conda actual, o a que Python está resolviendo un paquete `pointnet2` incorrecto. Se recomienda confirmar que el entorno del proyecto está activado y recompilar e instalar tanto `pointnet2` como `knn` en el mismo entorno:
 
 ```bash
 conda activate rebotarm
@@ -559,10 +652,11 @@ cd ../knn
 pip install . --no-build-isolation
 ```
 
-Verificar:
+Verificar (`pointnet2_utils` / `knn_modules` se importan como módulos de nivel superior desde los directorios de código fuente, que es también la forma en que `models/` los importa; los scripts de agarre añaden automáticamente los directorios de código fuente a `sys.path`):
 
 ```bash
-python -c "from pointnet2 import pointnet2_utils; print('Submodule import works')"
+cd sdk/graspnet-baseline
+python -c "import sys; sys.path[:0]=['pointnet2','knn']; import pointnet2_utils, knn_modules; print('import works')"
 ```
 
 ### 5. Incompatibilidad de arquitectura CUDA al ejecutar GraspNet en la tarjeta gráfica actual
@@ -579,7 +673,7 @@ cd ../knn
 pip install . --no-build-isolation
 ```
 
-Si necesitas especificar manualmente la arquitectura de compilación, establece `TORCH_CUDA_ARCH_LIST` antes de recompilar, confirmando el valor específico de acuerdo con la arquitectura de tu tarjeta gráfica actual y la versión de PyTorch/CUDA.
+Si necesitas especificar manualmente la arquitectura de compilación, establece `TORCH_CUDA_ARCH_LIST` antes de recompilar, confirmando el valor específico según la arquitectura de tu tarjeta gráfica actual y la versión de PyTorch/CUDA.
 
 ### 6. La inferencia de GraspNet informa `RuntimeError: CPU not supported`
 
@@ -595,7 +689,7 @@ Si la salida es `False`, primero debes corregir la instalación de CUDA / PyTorc
 
 ## 📄 Referencias
 
-- [reBotArm_control_py](https://github.com/Seeed-Projects/reBotArm_control_py) — Biblioteca de control de brazo robótico
+- [reBotArm_control_py](https://github.com/Seeed-Projects/reBotArm_control_py) — Biblioteca de control del brazo robótico
 - [reBot-DevArm](https://github.com/Seeed-Projects/reBot-DevArm) — Proyecto de código abierto del brazo robótico reBot
 - [Página de producto Orbbec Gemini 2](https://www.orbbec.com.cn/index/Product/info.html?cate=38&id=51)
 - [Orbbec SDK v2](https://github.com/orbbec/OrbbecSDK_v2)
@@ -613,5 +707,5 @@ Si la salida es `False`, primero debes corregir la instalación de CUDA / PyTorc
 ---
 
 <p align="center">
-  <strong>🌟 Si este proyecto te resulta útil, ¡por favor dale una estrella!</strong>
+  <strong>🌟 ¡Si este proyecto te resulta útil, por favor dale una estrella!</strong>
 </p>

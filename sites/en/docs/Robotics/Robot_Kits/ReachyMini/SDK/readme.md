@@ -1,5 +1,6 @@
 ---
 description: Reachy Mini SDK overview with quick start guide, code examples, and links to installation, Python SDK documentation, and community resources.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Reachy Mini SDK
 slug: /reachymini_sdk_readme
 keywords:
@@ -16,7 +17,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_sdk_readme/
 ---
 

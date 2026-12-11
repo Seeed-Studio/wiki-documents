@@ -1,5 +1,6 @@
 ---
 description: Example demonstrating how to access IMU sensor data including accelerometer, gyroscope, quaternion orientation, and temperature from wireless Reachy Mini.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: IMU Example
 slug: /reachymini_examples_imu
 keywords:
@@ -16,7 +17,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_examples_imu/
 ---
 

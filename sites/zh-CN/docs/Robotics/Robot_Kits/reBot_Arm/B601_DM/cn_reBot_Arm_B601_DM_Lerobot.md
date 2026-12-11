@@ -1,6 +1,6 @@
 ---
 description: 本wiki提供 reBot Arm B601-DM 在 Lerobot 框架内实现数据收集和训练的完整流程。
-title: reBot Arm B601-DM入门Lerobot
+title: B601-DM Lerobot 入门
 keywords:
   - Lerobot
   - Huggingface
@@ -13,33 +13,50 @@ last_update:
   date: 2026-04-15
   author: LiuJunjie
 translation:
-  skip: [[zh-CN]]
+  skip: [zh-CN]
 createdAt: '2026-04-09'
-updatedAt: '2026-07-20'
+updatedAt: '2026-09-23'
 url: https://wiki.seeedstudio.com/cn/rebot_arm_b601_dm_lerobot/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
-import RebotDmDocNav from '@site/src/components/robotics/RebotDmDocNav';
+import '/src/css/rebot-wiki-style.css';
+import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
-# reBot Arm B601-DM入门Lerobot
+# reBot Arm B601-DM LeRobot 入门
 
-<RebotDmDocNav />
+<div className="sensecraft-banner">
+  <div className="sensecraft-banner__copy">
+    <span className="sensecraft-banner__badge">⚡ 免代码 · 免配环境</span>
+    <p className="sensecraft-banner__title">不想装环境、不想写代码？一个软件就能跑 reBot Arm 与 LeRobot</p>
+    <p className="sensecraft-banner__lead">SenseCraft Robotics 是 Seeed 面向 SO-ARM101、reBot Arm 102 + B601-RS / B601-DM 的免代码平台。在引导式界面里完成设备连接、标定、数据采集、模型训练与推理验证 —— 不需要配 Python 环境，也不需要敲命令行。</p>
+    <ul className="sensecraft-banner__points">
+      <li>✅ 6 步引导式流程</li>
+      <li>✅ 云端训练 · 本地无需 GPU</li>
+      <li>✅ Windows / macOS 客户端</li>
+      <li>✅ SO-ARM101 · B601-RS · B601-DM</li>
+    </ul>
+  </div>
+  <div className="sensecraft-banner__actions">
+    <a className="sensecraft-banner__cta" href="https://sensecraft.seeed.cc/zh/download?utm_source=rebot_wiki&utm_medium=wiki&utm_campaign=sensecraft_banner" target="_blank" rel="noopener noreferrer">前往 SenseCraft Robotics ↗</a>
+    <a className="sensecraft-banner__link" href="/cn/sensecraft_robotics/">软件使用教程</a>
+  </div>
+</div>
 
 <div align="center">
     <img width={800}
-    src="https://raw.githubusercontent.com/Seeed-Projects/reBot-DevArm/main/media/v1.0.png" />
+    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png" />
 </div>
 
-<div class="get_one_now_container" style={{textAlign: 'center'}}>
-<a class="get_one_now_item" href="https://detail.tmall.com/item.htm?id=1042412233386&skuId=6065255360559" target="_blank">
-            <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
-</a></div>
+<ArmPurchaseButtons product="B601-DM" tmallUrl="https://detail.tmall.com/item.htm?id=1042412233386&skuId=6065255360559" />
 
 <p align="center">
     <a href="./LICENSE">
         <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
     </a>
-    <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python Version" />
+    <img src="https://img.shields.io/badge/Python-3.12+-blue.svg" alt="Python Version" />
     <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Ubuntu-orange.svg" alt="Platform" />
     <img src="https://img.shields.io/badge/Framework-Pinocchio-yellow.svg" alt="Pinocchio" />
 </p>
@@ -55,25 +72,12 @@ import RebotDmDocNav from '@site/src/components/robotics/RebotDmDocNav';
 [LeRobot](https://github.com/huggingface/lerobot/tree/main) 致力于为真实世界的机器人提供 PyTorch 中的模型、数据集和工具。其目标是降低机器人学的入门门槛，使每个人都能通过共享数据集和预训练模型进行贡献和受益。LeRobot 集成了经过验证的前沿方法，专注于模仿学习和强化学习。它提供了一套预训练模型、包含人类收集的示范数据集和仿真环境，使用户无需进行机器人组装即可开始使用。
 
 
-### 📖 项目简介 (Introduction)
+<GitHubStarButton
+  owner="Seeed-Projects"
+  repo="lerobot"
+  ariaLabel="在 GitHub 上为 LeRobot 点亮 Star"
+/>
 
-**reBot-DevArm (reBot Arm B601 DM 和reBot Arm B601 RS)** 是一个致力于降低具身智能学习门槛的机械臂项目。我们主打 **"真·开源"** —— 不仅仅是代码，我们无保留地开源了所有的：
-- 🦾 **两个版本电机的开源机械臂**：我们会提供Robostride和Damiao两个版本的同样外观的机械臂所有开源文件。
-- 🛠️ **硬件图纸**：钣金件、3D打印件源文件。
-- 🔩 **BOM 清单**：详细到每一个螺丝的规格和购买链接。
-- 💻 **软件及算法**：Python SDK、ROS1/2、Isaac Sim、Lerobot等
-
-## 搭建属于你的 reBot 机械臂
-
-- 我们提供五种套件方案：
-  - **机械臂本体电机套件**：仅包含机械臂所需的电机与线束。
-  - **机械臂本体结构件套件**：仅包含机械结构零部件。
-  - **夹持器完整套件**：包含夹持器的电机、线束及结构件。
-  - **整机完整套件**：包含机械臂本体与夹持器全套组件。
-  - **成品组装机械臂**：已完成组装的成品机械臂。
-
-
-reBot-DevArm 和 reComputer Jetson AI 智能机器人套件无缝结合了高精度的机器人手臂控制与强大的 AI 计算平台，提供了全面的机器人开发解决方案。该套件基于 Jetson Orin 或 AGX Orin 平台，结合 reBot-DevArm 和 LeRobot AI 框架，为用户提供适用于教育、科研和工业自动化等多种场景的智能机器人系统。
 
 本维基提供了 reBot-DevArm 调试教程，并在 Lerobot 框架内实现数据收集和训练。
 
@@ -81,36 +85,29 @@ reBot-DevArm 和 reComputer Jetson AI 智能机器人套件无缝结合了高精
 Seeed Studio 教程严格按官方文档更新，如遇无法解决的软件或环境问题，请先查阅文末FAQ，或者联系客服加入SeeedStudio Lerobot交流群询问，也可以在这里询问：[LeRobot GitHub](https://github.com/huggingface/lerobot) 或 [Discord频道](https://discord.gg/8TnwDdjFGU)。  
 :::
 
-## 🔧 reBot B601-DM 系列特点：
-
-1. **开源 & 低成本**  
-   reBot Arm 是由 Seeed Studio 提供的开源机器人臂解决方案，致力于降低具身智能学习门槛。
-
-2. **支持 LeRobot 平台集成**  
-   专为与 [LeRobot 平台](https://github.com/huggingface/lerobot) 集成而设计。该平台提供 PyTorch 模型、数据集与工具，面向现实机器人任务的模仿学习（包括数据采集、仿真、训练与部署）。
-
-3. **丰富的学习资源**  
-   提供全面的开源学习资源，包括组装与校准指南、测试与数据采集教程、训练与部署文档，帮助用户快速上手并开发机器人应用。
-
-4. **兼容 Nvidia 平台**  
-   支持通过 reComputer Mini J4012 Orin NX 16GB 平台进行部署。
-
 <div class="video-container">
 <iframe width="900" height="600" src="//player.bilibili.com/player.html?bvid=BV1mFo7BiEwX&autoplay=0&muted=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 ## 初始系统环境
-**For Ubuntu X86:**
-  - Ubuntu 22.04
-  - CUDA 12+
-  - Python 3.10
-  - Torch 2.6
 
+<Tabs groupId="lerobot-platform">
+<TabItem value="ubuntu-x86" label="Ubuntu x86">
 
-**For Jetson Orin:**
-  - Jetson Jetpack 6.0 和 6.1，暂不支持6.2
-  - Python 3.10
-  - Torch 2.3+
+- Ubuntu 22.04/Ubuntu 24.04
+- NVIDIA GPU 与 CUDA 12+（用于 GPU 加速训练/推理，可选）
+- Python 3.12
+- Torch 2.6（CPU 版可运行基础流程，GPU 加速需 CUDA 版）
+
+</TabItem>
+<TabItem value="jetson-orin" label="Jetson Orin">
+
+- Jetson JetPack 6.0 和 6.1，暂不支持 6.2
+- Python 3.12
+- Torch 2.3+
+
+</TabItem>
+</Tabs>
 
 ## 安装LeRobot
 
@@ -118,10 +115,14 @@ Seeed Studio 教程严格按官方文档更新，如遇无法解决的软件或�
 <iframe width="900" height="600" src="//player.bilibili.com/player.html?bvid=BV12Fo7BvE7G&autoplay=0&muted=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-需要根据你的 CUDA 版本安装 pytorch 和 torchvision 等环境。
+LeRobot 的基础环境可以在 CPU 上安装和运行。若需要 GPU 加速训练或推理，请确认电脑配有 NVIDIA GPU，并根据 CUDA 版本安装匹配的 PyTorch 与 Torchvision。
 
 
-### 1. 安装 Miniforge
+<div className="rebot-step-flow">
+<section className="rebot-step-item">
+    <span className="rebot-step-number">1</span>
+<div className="rebot-step-content">
+      #### 1. 安装 Miniforge
 
 ```bash
 cd ~
@@ -132,7 +133,13 @@ bash Miniforge3-$(uname)-$(uname -m).sh
 source ~/.bashrc
 ```
 
-### 2. 克隆 Lerobot 仓库
+</div>
+</section>
+
+<section className="rebot-step-item">
+    <span className="rebot-step-number">2</span>
+<div className="rebot-step-content">
+      #### 2. 克隆 LeRobot 仓库
 
 ```bash
 mkdir ~/rebot_lerobot
@@ -140,7 +147,13 @@ cd ~/rebot_lerobot
 git clone https://github.com/Seeed-Projects/lerobot.git
 ```
 
-### 3. 创建 Conda 环境并安装 LeRobot
+</div>
+</section>
+
+<section className="rebot-step-item">
+    <span className="rebot-step-number">3</span>
+<div className="rebot-step-content">
+      #### 3. 创建 Conda 环境并安装 LeRobot
 
 :::tip
 关于功能包的详细功能，请参考：
@@ -170,7 +183,13 @@ pip install motorbridge
 ```
 
 
-### 4. 安装 ffmpeg
+</div>
+</section>
+
+<section className="rebot-step-item">
+    <span className="rebot-step-number">4</span>
+<div className="rebot-step-content">
+      #### 4. 安装视频依赖
 
 ffmpeg 是视频解码依赖，通过 conda 安装：
 
@@ -188,40 +207,166 @@ conda install ffmpeg -c conda-forge
 - 可通过 `ffmpeg -encoders | grep svtav1` 检查是否支持 libsvtav1 编码器
 :::
 
-### 5. Jetson Jetpack 6.0+ 设备特殊配置
+<Tabs groupId="lerobot-platform" className="rebot-linked-platform-content">
+<TabItem value="ubuntu-x86" label="Ubuntu x86">
 
-(电脑端可跳过这一步) 对于 Jetson Jetpack 6.0+ 设备（请确保在执行此步骤前按照 [此链接教程](https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners/tree/main/3-Basic-Tools-and-Getting-Started/3.5-Pytorch) 的第 5 步安装了 Pytorch-gpu 和 Torchvision）：
+Ubuntu x86 无需执行其他视频依赖配置，请继续完成步骤 5。
+
+</TabItem>
+<TabItem value="jetson-orin" label="Jetson Orin">
+
+:::note Jetson JetPack 6.0+ 设备
+
+对于 Jetson JetPack 6.0+ 设备，请确保在执行以下命令前，已按照 [此链接教程](https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners/tree/main/3-Basic-Tools-and-Getting-Started/3.5-Pytorch) 的第 5 步安装 PyTorch GPU 版和 Torchvision。
 
 ```bash
-conda install -y -c conda-forge "opencv>=4.10.0.84"  # 通过 conda 安装 OpenCV 和其他依赖，仅适用于 Jetson Jetpack 6.0+
+conda install -y -c conda-forge "opencv>=4.10.0.84"  # 通过 conda 安装 OpenCV 和其他依赖，仅适用于 Jetson JetPack 6.0+
 conda remove opencv   # 卸载 OpenCV
 pip3 install opencv-python==4.10.0.84  # 使用 pip3 安装指定版本 OpenCV
-conda install -y -c conda-forge ffmpeg
 conda uninstall numpy
 pip3 install numpy==1.26.0  # 该版本需与 torchvision 兼容
 ```
 
-### 6. 检查 Pytorch 和 Torchvision
+:::
+
+</TabItem>
+</Tabs>
+
+</div>
+</section>
+
+<section className="rebot-step-item">
+    <span className="rebot-step-number">5</span>
+<div className="rebot-step-content">
+      #### 5. 检查 PyTorch 和 Torchvision
+
+由于通过 pip 安装 LeRobot 环境时可能会将原有的 PyTorch 和 Torchvision 替换为 CPU 版本，因此需要在 Python 中进行检查。
+
+```bash
+python3
+```
+
+```python
+import torch
+print(torch.cuda.is_available())
+exit()
+```
+
+如果输出为 `False`，表示当前环境中的 PyTorch 是 CPU 版本。没有 NVIDIA GPU 的电脑输出 `False` 是正常现象，可以继续用 CPU 运行基础流程，但训练会明显变慢。若电脑配有 NVIDIA GPU 且需要 GPU 加速，请根据 [PyTorch 官方安装指南](https://pytorch.org/index.html) 安装与 CUDA 版本匹配的 PyTorch 和 Torchvision，此时最终检查结果应为 `True`。
 
 :::tip
-如果你使用的是 Jetson 设备，请根据 [此教程](https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners/blob/main/3-Basic-Tools-and-Getting-Started/3.3-Pytorch-and-Tensorflow/README.md#installing-pytorch-on-recomputer-nvidia-jetson) 安装 Pytorch 和 Torchvision。
+如果你使用的是 Jetson 设备，请根据 [此教程](https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners/blob/main/3-Basic-Tools-and-Getting-Started/3.3-Pytorch-and-Tensorflow/README.md#installing-pytorch-on-recomputer-nvidia-jetson) 安装 GPU 版 PyTorch 和 Torchvision。
+
+NVIDIA RTX 50 系列显卡需要 CUDA 12.8 及以上版本的 PyTorch 预览版：
+
+```bash
+pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu128
+```
+:::
+
+</div>
+</section>
+</div>
+
+
+## 连接机械臂
+
+:::warning
+**安全提示：**
+连接或拆卸 JST、XT30 等线束前，必须先断开电源。确认所有线束连接正确后，再接通电源。
+B601RS 与 B601DM 外观相近，请注意区分。
 :::
 
 
-
-由于通过 pip 安装 lerobot 环境时会卸载原有的 Pytorch 和 Torchvision 并安装 CPU 版本，因此需要在 Python 中进行检查。
-
-```python
-python3
-
-import torch
-print(torch.cuda.is_available())#输出结果应该为True
-```
-
-如果输出为 True ，您可以输入 exit()来退出python，继续进行下列步骤  
-如果输出结果为 False，需要根据 [官网教程](https://pytorch.org/index.html) 重新安装 Pytorch 和 Torchvision。  
+### 固定和连接 reBot Arm 102（主臂）
 
 
+
+<div className="rebot-step-flow">
+<section className="rebot-step-item">
+    <span className="rebot-step-number">1</span>
+<div className="rebot-step-content">
+      <h4>固定 reBot Arm 102</h4>
+      <p className="rebot-step-label">第 1 步</p>
+
+使用木工夹将 reBot Arm 102 固定在平整桌面上，轻轻推动确认底座不移动。
+
+</div>
+</section>
+
+<section className="rebot-step-item">
+    <span className="rebot-step-number">2</span>
+<div className="rebot-step-content">
+      <h4>连接线束</h4>
+      <p className="rebot-step-label">第 2 步</p>
+
+接线分为两条链路：
+
+* **信号链路（机械臂 -> USB-C 线 -> 电脑）**
+  1. 准备 USB-C 线连接机械臂与电脑（**先暂不插电脑端，等进入串口绑定环节后再连接扫描**）。
+
+* **供电链路（机械臂 -> 12V 2A 电源 -> 插板 -> 上电）**
+  1. 将 **12V 2A 电源适配器**连接到机械臂的电源接口。
+  2. 将适配器接入插板，完成上电。
+
+<div align="center">
+    <img width={800}
+    src="https://files.seeedstudio.com/wiki/sensecraft-robotics/guide-assets/rebot-arm-102-b601-dm/02-1-connect-leader-dm-en.webp" />
+</div>
+
+---
+
+</div>
+</section>
+
+</div>
+
+### 固定和连接 B601 DM（从臂）
+<div align="center">
+    <img width={800}
+    src="https://files.seeedstudio.com/wiki/sensecraft-robotics/guide-assets/rebot-arm-102-b601-dm/02-2-follower-wiring-overview-dm-en.webp" />
+</div>
+
+<div className="rebot-step-flow">
+<section className="rebot-step-item">
+    <span className="rebot-step-number">3</span>
+<div className="rebot-step-content">
+      <h4>固定 B601 DM</h4>
+      <p className="rebot-step-label">第 3 步</p>
+
+使用 G 型夹将 B601 DM 固定在稳定、平整的桌面上。固定后，轻轻左右转动机械臂，确认底座不会移动。
+
+</div>
+</section>
+
+<section className="rebot-step-item">
+    <span className="rebot-step-number">4</span>
+<div className="rebot-step-content">
+      <h4>连接线束</h4>
+      <p className="rebot-step-label">第 4 步</p>
+
+开始前确保电源断电。接线分为两条链路：
+
+* **信号链路（机械臂 -> 信号/电源分离板 -> USB-CAN 驱动板 -> 电脑）**
+  1. 用 XT30 2+2 线连接底部第一颗电机与信号/电源分离板。
+  2. 用 2-pin JST 线连接信号/电源分离板与 USB-CAN 驱动板。
+  3. 用 3-pin JST 线连接底部第一颗电机与 USB-CAN 驱动板（此为调试线，可以不接）。
+  4. 准备 USB-C 数据线连接 USB-CAN 驱动板与电脑（**先暂不插电脑端，等进入串口绑定环节后再连接并扫描串口**）。
+
+* **供电链路（机械臂 -> 信号/电源分离板 -> 24V 电源适配器 -> 插座 -> 上电）**
+  1. 用 XT30 2+2 线连接底部第一颗电机与信号/电源分离板。
+  2. 将信号/电源分离板连接至 **24V 电源适配器**。
+  3. 将电源适配器接入插座。确认机械臂固定、线束正确且周围无障碍后，再打开电源。
+
+<div align="center">
+    <img width={800}
+    src="https://files.seeedstudio.com/wiki/sensecraft-robotics/guide-assets/rebot-arm-102-b601-dm/02-2-connect-follower-dm-en.webp" />
+</div>
+
+</div>
+</section>
+
+</div>
 
 ## 校准机械臂
 
@@ -239,7 +384,8 @@ sudo chmod 666 /dev/ttyUSB*  # leader 臂
 sudo chmod 666 /dev/ttyACM*  # follower 臂（串口桥）
 ```
 
-### 校准follower臂
+<Tabs>
+<TabItem value="follower-arm" label="Follower 臂">
 B601-DM只需要在组装完成后校准一次，以下是校准指令，参考零位如图（夹爪要完全闭合）。
 
 ```bash
@@ -258,12 +404,10 @@ lerobot-calibrate \
   </div>
 
 
-### 校准leader臂
+</TabItem>
+<TabItem value="leader-arm" label="Leader 臂">
+
 校准的步骤至关重要，会直接影响机械臂是否正常运行，请严格按照流程执行。
-
-<details>
-
-<summary> rebot 102 leader </summary>
 
 :::tip
 **reBot 102 leader 校准说明**：
@@ -283,7 +427,6 @@ sudo apt remove brltty #移除brltty
 :::
 
 
-
 <div align="center">
     <img width={800} 
     src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/102_zeroposition.jpg" />
@@ -301,7 +444,8 @@ lerobot-calibrate \
 ```
 保持静止，然后按下enter，直到提示校准完成。  
 
-</details>
+</TabItem>
+</Tabs>
 
 :::danger
 遥操作过程中如果主从臂电源脱落，电源接触不良，信号线脱落，必须先停止代码，机械臂恢复到初始0点位置，在通上电源重新运行程序，避免数据错乱导致机械臂失控造成危险。
@@ -341,8 +485,8 @@ lerobot-teleoperate \
 
 ## 添加摄像头
 
-<details>
-<summary> 如果使用 RealSense D435i/D405 </summary>
+<Tabs>
+<TabItem value="realsense" label="RealSense D435i / D405">
 
 RealSense 深度相机可以为 LeRobot 提供 RGB-D 感知能力，适用于目标识别、点云重建以及桌面操作等任务。这里推荐使用的型号是 **RealSense D405** 和 **RealSense D435i**。
 
@@ -351,6 +495,16 @@ RealSense 深度相机可以为 LeRobot 提供 RGB-D 感知能力，适用于目
 <div align="center">
     <img width={420}
     src="https://files.seeedstudio.com/wiki/robotics/Sensor/Camera/RealsenseD405/D405.jpg" />
+</div>
+<div className="rebot-buy-button-group">
+  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
+  <a className="rebot-buy-button" href="https://www.seeedstudio.com/RealSense-D405-3D-Camera-p-6758.html" target="_blank" rel="noopener noreferrer" aria-label="购买 RealSense D405">
+    <span>点击立即获取</span>
+    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
+      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
+      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
+    </svg>
+  </a>
 </div>
 
 RealSense D405 是一款短距离双目深度相机，专为高精度近距离任务（如桌面机器人操作）设计，典型工作范围为 **7 cm 到 50 cm**。
@@ -361,10 +515,26 @@ RealSense D405 是一款短距离双目深度相机，专为高精度近距离�
     <img width={420}
     src="https://files.seeedstudio.com/wiki/robotics/Sensor/Camera/RealsenseD435i/D435i_1.jpg" />
 </div>
+<div className="rebot-buy-button-group">
+  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
+  <a className="rebot-buy-button" href="https://www.seeedstudio.com/Intel-RealSense-Depth-Camera-D435i-p-4423.html" target="_blank" rel="noopener noreferrer" aria-label="购买 RealSense D435i">
+    <span>点击立即获取</span>
+    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
+      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
+      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
+    </svg>
+  </a>
+</div>
 
 RealSense D435i 集成了深度感知、RGB 成像以及 IMU，适用于中近距离应用，例如 3D 重建、SLAM 以及机器人环境感知。
 
-**1. 切换到 Camera 分支**
+<div className="rebot-step-flow">
+<div className="rebot-step-flow">
+<section className="rebot-step-item">
+  <span className="rebot-step-number">1</span>
+  <div className="rebot-step-content">
+    <h4>切换到 Camera 分支</h4>
+    <p className="rebot-step-label">步骤 1</p>
 
 当前相机支持位于 `DepthCameraSupport` 分支：
 
@@ -385,7 +555,13 @@ git branch --show-current
 DepthCameraSupport
 ```
 
-**2. 安装 RealSense：**
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number">2</span>
+  <div className="rebot-step-content">
+    <h4>安装 RealSense：</h4>
+    <p className="rebot-step-label">步骤 2</p>
 
 如果只使用 RealSense：
 
@@ -393,14 +569,26 @@ DepthCameraSupport
 pip install -e ".[realsense]"
 ```
 
-**3. 给予权限**
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number">3</span>
+  <div className="rebot-step-content">
+    <h4>给予权限</h4>
+    <p className="rebot-step-label">步骤 3</p>
 
 
 ```bash
 sudo chmod a+rw /dev/bus/usb/*/*
 ```
 
-**4. 检测相机**
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number">4</span>
+  <div className="rebot-step-content">
+    <h4>检测相机</h4>
+    <p className="rebot-step-label">步骤 4</p>
 
 ```bash
 lerobot-find-cameras realsense
@@ -413,7 +601,13 @@ lerobot-find-cameras realsense
 * USB 信息
 * 默认流配置
 
-**5. RealSense 示例**
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number">5</span>
+  <div className="rebot-step-content">
+    <h4>RealSense 示例</h4>
+    <p className="rebot-step-label">步骤 5</p>
 
 双 RealSense 测试：
 
@@ -474,26 +668,42 @@ lerobot-teleoperate \
     --display_data=true
 ```
 
-**6. 参数说明**
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number">6</span>
+  <div className="rebot-step-content">
+    <h4>参数说明</h4>
+    <p className="rebot-step-label">步骤 6</p>
 
 * `depth_alpha` 用于控制深度图的缩放比例，可根据显示效果和目标距离范围进行调整。
 * 如果连接三台及以上深度相机，建议将 `fps` 降低至 `15` 以提高整体稳定性。
 * 建议分辨率保持在 `640x480`，以在稳定性和实时性能之间取得平衡。
 
-</details>
+</div>
+</section>
+</div>
 
-<details>
+</div>
 
-<summary> 如果使用 Orbbec Gemini2 深度相机 </summary>
+</TabItem>
+
+<TabItem value="orbbec-gemini2" label="Orbbec Gemini2">
 
 <div align="center">
     <img width={800}
     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-101090144--orbbec-gemini-2-3d-camera.jpg" />
 </div>
-<div class="get_one_now_container" style={{textAlign: 'center'}}>
-<a class="get_one_now_item" href="https://www.seeedstudio.com/Orbbec-Gemini-2-3D-Camera-p-6464.html" target="_blank" rel="noopener noreferrer" >
-            <strong><span><font color={'FFFFFF'} size={"4"}> 立即购买 🖱️</font></span></strong>
-</a></div>
+<div className="rebot-buy-button-group">
+  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
+  <a className="rebot-buy-button" href="https://www.seeedstudio.com/Orbbec-Gemini-2-3D-Camera-p-6464.html" target="_blank" rel="noopener noreferrer">
+    <span>点击立即获取</span>
+    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
+      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
+      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
+    </svg>
+  </a>
+</div>
 
 该设备提供同步的 RGB 和深度数据流，并具有精确的深度与彩色对齐能力。结合双目深度感知和内置 6 轴 IMU，非常适用于目标检测、3D 感知、建图以及导航等机器人任务。其紧凑设计以及完整的 Orbbec SDK 支持，使其既适合科研也适用于实际部署。
 
@@ -504,9 +714,13 @@ lerobot-teleoperate \
 
 Gemini 336 是 Gemini 330 系列的新成员。它继承了 Gemini 335 强大的深度性能，并在室内反光区域、高动态场景中的暗区以及户外强光环境下进一步提升了深度成像质量。在机器人应用中，可为感知、定位和操作等任务提供更稳定、更高质量的深度数据。
 
-* 🚀 步骤 1：安装 Orbbec SDK 依赖
-
-**1. 切换到 Camera 分支**
+<div className="rebot-step-flow">
+<div className="rebot-step-flow">
+<section className="rebot-step-item">
+  <span className="rebot-step-number">1</span>
+  <div className="rebot-step-content">
+    <h4>切换到 Camera 分支</h4>
+    <p className="rebot-step-label">步骤 1</p>
 
 当前相机支持位于 `DepthCameraSupport` 分支：
 
@@ -527,21 +741,39 @@ git branch --show-current
 DepthCameraSupport
 ```
 
-**2. 安装Orbbec**
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number">2</span>
+  <div className="rebot-step-content">
+    <h4>安装Orbbec</h4>
+    <p className="rebot-step-label">步骤 2</p>
 
 
 ```bash
 pip install -e ".[orbbec]"
 ```
 
-**3. 给予权限**
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number">3</span>
+  <div className="rebot-step-content">
+    <h4>给予权限</h4>
+    <p className="rebot-step-label">步骤 3</p>
 
 
 ```bash
 sudo chmod a+rw /dev/bus/usb/*/*
 ```
 
-**4. 检测相机**
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number">4</span>
+  <div className="rebot-step-content">
+    <h4>检测相机</h4>
+    <p className="rebot-step-label">步骤 4</p>
 
 ```bash
 lerobot-find-cameras orbbec
@@ -554,7 +786,13 @@ lerobot-find-cameras orbbec
 * USB 信息
 * 默认流配置
 
-**5. Orbbec 示例**
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number">5</span>
+  <div className="rebot-step-content">
+    <h4>Orbbec 示例</h4>
+    <p className="rebot-step-label">步骤 5</p>
 
 单 Orbbec 测试：
 
@@ -592,13 +830,25 @@ lerobot-teleoperate \
     --display_data=true
 ```
 
-**6. 参数说明**
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number">6</span>
+  <div className="rebot-step-content">
+    <h4>参数说明</h4>
+    <p className="rebot-step-label">步骤 6</p>
 
 * `depth_alpha` 控制深度图缩放比例，建议从 `0.2` 开始，根据显示效果微调。
 * 如果连接三台及以上深度相机，建议将 `fps` 降低至 `15` 以获得更好的稳定性。
 * 建议分辨率保持在 `640x480`，以获得更稳定的显示和数据传输。
 
-**6. 常见问题**
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number">7</span>
+  <div className="rebot-step-content">
+    <h4>常见问题</h4>
+    <p className="rebot-step-label">步骤 7</p>
 
 如果出现如下错误：
 
@@ -619,12 +869,16 @@ lerobot-find-cameras orbbec
 
 - 作者: 张家铨，王文钊 - 华南师范大学   
 
+</div>
+</section>
+</div>
 
-</details>
+</div>
 
-<details>
 
-<summary> 如果使用普通相机 </summary>
+</TabItem>
+
+<TabItem value="generic-camera" label="普通相机">
 
 
 为了实例化摄像头，您需要一个摄像头标识符。这个标识符可能会在您重启电脑或重新插拔摄像头时发生变化，这主要取决于您的操作系统。
@@ -682,7 +936,7 @@ lerobot-teleoperate \
 `fourcc: "MJPG"`格式图像是经过压缩后的图像，你可以尝试更高分辨率，当然你可以尝试`YUYV`格式图像，但是这会导致图像的分辨率和FPS降低导致机械臂运行卡顿。目前`MJPG`格式下可支持`3`个摄像头`1920*1080`分辨率并且保持`30FPS`, 但是依然不推荐2个摄像头通过同一个USB HUB接入电脑
 :::
 
-如果您有更多摄像头，可以通过更改 `--robot.cameras` 参数来添加。您应该注意`index_or_path` 的格式，它由 `python -m lerobot.find_cameras opencv` 命令输出的摄像头 ID 的最后一位数字决定。
+如果您有更多摄像头，可以通过更改 `--robot.cameras` 参数来添加。您应该注意 `index_or_path` 的格式，它由 `lerobot-find-cameras opencv` 命令输出的摄像头 ID 的最后一位数字决定。
 
 例如，如果你想添加摄像头：
 
@@ -703,8 +957,31 @@ lerobot-teleoperate \
 :::danger
 遥操作过程中如果主从臂电源脱落，电源接触不良，信号线脱落，必须先停止代码，机械臂恢复到初始0点位置，在通上电源重新运行程序，避免数据错乱导致机械臂失控造成危险。
 :::
+</TabItem>
 
-</details>
+<TabItem value="camera-mount" label="摄像头支架">
+
+【摄像头支架安装】
+
+固定摄像头位置，让数据干净采集，支持多角度自由调节，支持俯视 + 腕部、俯视 + 侧视等视角，支持普通 USB 相机，深度相机 D435i、D405、Gemini 2 等深度相机的使用，支持 SO-ARM101 和 reBot 等机械臂，可搭配数采实验盒进行使用，并复用下载数据集和模型，开箱使用。
+
+<div class="video-container">
+<iframe width="900" height="500" src="//player.bilibili.com/player.html?isOutside=true&bvid=BV1HzYs6bEdH&p=1&autoplay=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
+<div className="rebot-buy-button-group">
+  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
+  <a className="rebot-buy-button" href="https://e.tb.cn/h.jbKAUs3BmOBVLXr?tk=KXmMTHMHwek" target="_blank" rel="noopener noreferrer">
+    <span>立即购买</span>
+    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
+      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
+      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
+    </svg>
+  </a>
+</div>
+
+</TabItem>
+</Tabs>
 
 ## 数据集制作采集
 
@@ -716,9 +993,8 @@ lerobot-teleoperate \
 遥操作过程中如果主从臂电源脱落，电源接触不良，信号线脱落，必须先停止代码，机械臂恢复到初始0点位置，在通上电源重新运行程序，避免数据错乱导致机械臂失控造成危险。
 :::
 
-<details>
-
-<summary> 如果你想数据集保存在本地 </summary>
+<Tabs>
+<TabItem value="local-dataset" label="保存在本地">
 
 <!-- TODO: reBot 本地数据采集命令 -->
 ```bash
@@ -742,21 +1018,20 @@ lerobot-record \
 
 其中`repo_id`可以自定义修改，`push_to_hub=false`，最后数据集会保存在主目录的`~/.cache/huggingface/lerobot`下会创建上述`seeed_rebot_b601_dm/test`文件夹
 
-</details>
+</TabItem>
 
-<details>
-<summary> 如果您想使用 Hugging Face Hub 的功能来上传您的数据集 </summary>
+<TabItem value="hugging-face-hub" label="上传到 Hugging Face Hub">
 
 - 如果您想使用 Hugging Face Hub 的功能来上传您的数据集，并且您之前尚未这样做，请确保您已使用具有写入权限的令牌登录，该令牌可以从 [Hugging Face 设置](https://huggingface.co/settings/tokens) 中生成：
 
 ```bash
-huggingface-cli login --token ${HUGGINGFACE_TOKEN} --add-to-git-credential
+hf auth login --token ${HUGGINGFACE_TOKEN} --add-to-git-credential
 ```
 
 将您的 Hugging Face 仓库名称存储在一个变量中，以运行以下命令：
 
 ```bash
-HF_USER=$(huggingface-cli whoami | head -n 1)
+HF_USER=$(hf auth whoami --quiet)
 echo $HF_USER
 ```
 
@@ -787,7 +1062,8 @@ lerobot-record \
 INFO 2024-08-10 15:02:58 ol_robot.py:219 dt:33.34 (30.0hz) dtRlead: 5.06 (197.5hz) dtWfoll: 0.25 (3963.7hz) dtRfoll: 6.22 (160.7hz) dtRlaptop: 32.57 (30.7hz) dtRphone: 33.84 (29.5hz)
 ```
 
-</details>
+</TabItem>
+</Tabs>
 
 **记录功能**
 
@@ -905,14 +1181,14 @@ lerobot-replay \
 
 ## 训练及评估
 
-<details>
-<summary>[ACT](https://huggingface.co/docs/lerobot/act) </summary>
+<Tabs>
+<TabItem value="act" label="ACT">
 
 参考官方教程[ACT](https://huggingface.co/docs/lerobot/act)
 
 **训练**
 
-要训练一个控制您机器人策略，使用 `python -m lerobot.scripts.train` 脚本。需要一些参数。以下是一个示例命令：
+要训练一个控制您机器人的策略，使用 `lerobot-train` 命令。需要一些参数。以下是一个示例命令：
 
 ```bash
 lerobot-train \
@@ -921,8 +1197,8 @@ lerobot-train \
   --output_dir=outputs/train/act_rebot_test \
   --job_name=act_rebot_test \
   --policy.device=cuda \
-  --wandb.enable=false \
-  --steps=300000 
+  --trackio.enable=false \
+  --steps=300000
 ```
 
 **如果您想在本地数据集上进行训练，请确保 `repo_id` 与数据收集时使用的名称匹配，并添加 `--policy.push_to_hub=false`。**
@@ -934,9 +1210,9 @@ lerobot-train \
   --output_dir=outputs/train/act_rebot_test \
   --job_name=act_rebot_test \
   --policy.device=cuda \
-  --wandb.enable=false \
+  --trackio.enable=false \
   --policy.push_to_hub=false \
-  --steps=300000 
+  --steps=300000
 ```
 
 :::tip
@@ -950,9 +1226,9 @@ lerobot-train \
   --policy.type=act \
   --output_dir=outputs/train/act_rebot_test \
   --policy.device=cuda \
-  --wandb.enable=false \
+  --trackio.enable=false \
   --policy.push_to_hub=false \
-  --steps=300000 
+  --steps=300000
 ```
 
 :::
@@ -961,42 +1237,40 @@ lerobot-train \
 
 - **数据集指定**：我们通过 `--dataset.repo_id=${HF_USER}/rebot_test` 参数提供了数据集。
 - **训练步数**：我们通过 `--steps=300000` 修改训练步数，算法默认为800000，根据自己的任务难易程度，来进行调整，如果不确定，可以调高一些，因为训练过程中会生成检查点，评估可以从检查点开始。
-- **策略类型**：我们使用 `policy.type=act` 提供了策略，同样你可以更换[act,diffusion,pi0,pi0fast,sac,smolvla]等策略，这将从 `configuration_act.py` 加载配置。重要的是，这个策略会自动适应您机器人的电机状态、电机动作和摄像头数量，这些信息已保存在您的数据集中。
-- **设备选择**：我们提供了 `policy.device=cuda`，因为我们正在 Nvidia GPU 上进行训练，但您可以使用 `policy.device=mps` 在 Apple Silicon 上进行训练。
-- **可视化工具**：我们提供了 `wandb.enable=true` 来使用 [Weights and Biases](https://docs.wandb.ai/quickstart) 可视化训练图表。这是可选的，但如果您使用它，请确保您已通过运行 `wandb login` 登录。
+- **策略类型**：我们使用 `--policy.type=act` 提供了策略，同样你可以更换[act,diffusion,pi0,pi0fast,sac,smolvla]等策略，这将从 `configuration_act.py` 加载配置。重要的是，这个策略会自动适应您机器人的电机状态、电机动作和摄像头数量，这些信息已保存在您的数据集中。
+- **设备选择**：我们提供了 `--policy.device=cuda`，因为我们正在 Nvidia GPU 上进行训练，但您可以使用 `--policy.device=mps` 在 Apple Silicon 上进行训练。
+- **可视化工具**：LeRobot v0.7.0 使用 **Trackio** 替代了旧版的 Weights & Biases（`--wandb.*` 参数已移除）。通过 `--trackio.enable=true` 可启用训练日志记录（本地运行 `trackio show --project lerobot` 查看）；如需同步到 Hugging Face Space，可配合 `--trackio.space_id=${HF_USER}/my_trackio_space` 使用。
 
 
 **评估**
 
 
-您可以使用 [`lerobot/record.py`](https://github.com/huggingface/lerobot/blob/main/lerobot/record.py) 中的 `record` 功能，但需要将策略训练结果训练结果权重文件作为输入。例如，运行以下命令记录 10 个评估回合：
+在 LeRobot v0.7.0 中，策略部署与评估统一使用 `lerobot-rollout` 命令。例如，运行以下命令加载训练好的权重并在真机上执行自主评估：
 
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=base \
+  --policy.path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
   --robot.id=follower1 \
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
+  --task="Put lego brick into the transparent box" \
   --display_data=false \
-  --dataset.repo_id=seeed/eval_test123 \
-  --dataset.single_task="Put lego brick into the transparent box" \
-  --policy.path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model
-``` 
- 
-  
-1.  `--policy.path` 参数，指示您的策略训练结果权重文件的路径（例如 `outputs/train/act_rebot_test/checkpoints/last/pretrained_model`）。如果您将模型训练结果权重文件上传到 Hub，也可以使用模型仓库（例如 `${HF_USER}/act_rebot_test`）。
-2. 数据集的名称`dataset.repo_id`以 `eval_` 开头，这个操作会在你评估的时候为你单独录制评估时候的视频和数据，将保存在eval_开头的文件夹下，例如`seeed/eval_test123`。
-3. 如果评估阶段遇到`File exists: 'home/xxxx/.cache/huggingface/lerobot/xxxxx/seeed/eval_xxxx'`请先删除`eval_`开头的这个文件夹再次运行程序。
-4. 当遇到`mean is infinity. You should either initialize with stats as an argument or use a pretrained model`请注意--robot.cameras这个参数中的front和side等关键词必须和采集数据集的时候保持严格一致。
+  --duration=60
+```
+
+1. `--policy.path` 参数指示您的策略训练结果权重文件的路径（例如 `outputs/train/act_rebot_test/checkpoints/last/pretrained_model`）。如果您将模型权重上传到了 Hub，也可以使用模型仓库（例如 `${HF_USER}/act_rebot_test`）。
+2. `--strategy.type=base` 表示直接执行自主策略推理而不录制数据；如果希望在评估时同步录制视频与轨迹数据集，可改用 `--strategy.type=sentry` 并补充 `--dataset.repo_id=seeed/eval_test123` 与 `--dataset.single_task="..."`。
+3. 如果录制评估数据集时遇到 `File exists: 'home/xxxx/.cache/huggingface/lerobot/xxxxx/seeed/eval_xxxx'`，请先删除对应 `eval_` 目录后再次运行程序。
+4. 当遇到 `mean is infinity. You should either initialize with stats as an argument or use a pretrained model`，请注意 `--robot.cameras` 参数中的 `front` 和 `side` 等键名必须和采集数据集时保持严格一致。
 
 
-</details>
+</TabItem>
 
-
-<details>
-<summary>[SmolVLA](https://huggingface.co/docs/lerobot/smolvla) </summary>
+<TabItem value="smolvla" label="SmolVLA">
 
 参考官方教程 [SmolVLA](https://huggingface.co/docs/lerobot/smolvla)。
 
@@ -1035,7 +1309,7 @@ lerobot-train \
   --output_dir=outputs/train/my_smolvla \
   --job_name=my_smolvla_training \
   --policy.device=cuda \
-  --wandb.enable=true
+  --trackio.enable=true
 ```
 
 提示：
@@ -1045,20 +1319,20 @@ lerobot-train \
 
 **验证**
 
-评估阶段会加载你微调后的模型，让机器人执行任务，并把评估过程录成一个新数据集（便于回看视频、复盘效果）。
+评估阶段使用 `lerobot-rollout` 加载你微调后的模型，让机器人执行任务；如需录制评估数据，可将 `--strategy.type=base` 替换为 `--strategy.type=sentry` 并指定 `--dataset.repo_id`。
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=base \
+  --policy.path=${HF_USER}/FINETUNE_MODEL_NAME \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
   --robot.id=follower1 \
   --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
-  --dataset.single_task="Grasp a lego block and put it in the bin." \
-  --dataset.repo_id=${HF_USER}/eval_DATASET_NAME_test \
-  --dataset.episode_time_s=50 \
-  --dataset.num_episodes=10 \
-  --policy.path=${HF_USER}/FINETUNE_MODEL_NAME
+  --task="Grasp a lego block and put it in the bin." \
+  --display_data=false \
+  --duration=60
 ```
 
 参数怎么填：
@@ -1066,25 +1340,23 @@ lerobot-record \
 - `--robot.port`：改成你自己机器上识别到的串口（常见是 `/dev/ttyACM0` 或 `/dev/ttyUSB0`）。
 - `--robot.id`：你的机器人 ID（要和你校准/录制时使用的保持一致）。
 - `--robot.cameras`：改成你真实相机的 `index_or_path`，并确保相机键名（比如 `front`、`side`）和你录制数据集时完全一致。
-- `--dataset.single_task`：建议与录制数据集时的任务描述一致。
-- `--dataset.repo_id`：评估输出的数据集名；如果你登录了 Hugging Face，它会被创建/上传到你的账号下。
+- `--task`：建议与录制数据集时的任务描述一致；也可添加 `--interactive=true` 在运行中通过终端命令交互调整子任务。
 - `--policy.path`：
   - 如果模型在本地：填训练输出目录下的权重路径（例如 `outputs/train/my_smolvla/checkpoints/last/pretrained_model`）
   - 如果模型在 Hub：填 `${HF_USER}/FINETUNE_MODEL_NAME`
 
-可选：如果你想在评估的 episode 之间"手动遥操调整一下"，可以加入 teleop（按你的设备与配置填写）：
+可选：如果你想在评估过程中通过主臂进行人工介入接管（DAgger 模式），可以将策略改为 `--strategy.type=dagger` 并加入 teleop 参数（按你的设备与配置填写）：
 
 ```bash
+--strategy.type=dagger \
 --teleop.type=rebot_arm_102_leader \
 --teleop.port=/dev/ttyUSB0 \
 --teleop.id=rebot_arm_102_leader
 ```
 
-</details>
+</TabItem>
 
-
-<details>
-<summary>[Pi0](https://huggingface.co/docs/lerobot/pi0) </summary>
+<TabItem value="pi0" label="Pi0">
 
 参考官方教程 [Pi0](https://huggingface.co/docs/lerobot/pi0)。
 
@@ -1123,7 +1395,7 @@ lerobot-train \
   --steps=3000 \
   --policy.device=cuda \
   --batch_size=32 \
-  --wandb.enable=false 
+  --trackio.enable=false
 ```
 
 常用参数（只挑 Pi0 特有/最常调的）：
@@ -1137,25 +1409,22 @@ lerobot-train \
 **验证**
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=base \
+  --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
   --robot.id=follower1 \
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
+  --task="Put lego brick into the transparent box" \
   --display_data=false \
-  --dataset.repo_id=${HF_USER}/eval_my_pi0_test \
-  --dataset.single_task="Put lego brick into the transparent box" \
-  --dataset.episode_time_s=50 \
-  --dataset.num_episodes=10 \
-  --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model
+  --duration=60
 ```
 
-</details>
+</TabItem>
 
-
-<details>
-<summary>[Pi0.5](https://huggingface.co/docs/lerobot/pi05) </summary>
+<TabItem value="pi05" label="Pi0.5">
 
 参考官方教程 [Pi0.5](https://huggingface.co/docs/lerobot/pi05)。
 
@@ -1194,7 +1463,7 @@ lerobot-train \
   --steps=3000 \
   --policy.device=cuda \
   --batch_size=32 \
-  --wandb.enable=false
+  --trackio.enable=false
 ```
 
 常用参数（Pi0.5 相关）：
@@ -1206,24 +1475,22 @@ lerobot-train \
 **验证**
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=base \
+  --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
   --robot.id=follower1 \
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
+  --task="Put lego brick into the transparent box" \
   --display_data=false \
-  --dataset.repo_id=${HF_USER}/eval_my_pi05_test \
-  --dataset.single_task="Put lego brick into the transparent box" \
-  --dataset.episode_time_s=50 \
-  --dataset.num_episodes=10 \
-  --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model
+  --duration=60
 ```
 
-</details>
+</TabItem>
 
-<details>
-<summary>[GR00T N1.5](https://huggingface.co/docs/lerobot/groot) </summary>
+<TabItem value="groot-n15" label="GR00T N1.5">
 
 请参考官方教程 [GR00T N1.5](https://huggingface.co/docs/lerobot/groot)。
 
@@ -1298,8 +1565,7 @@ accelerate launch \
   --policy.repo_id=$REPO_ID \
   --policy.tune_diffusion_model=false \
   --dataset.repo_id=$DATASET_ID \
-  --wandb.enable=true \
-  --wandb.disable_artifact=true \
+  --trackio.enable=true \
   --job_name=$JOB_NAME
 ```
 
@@ -1312,30 +1578,27 @@ accelerate launch \
 
 **验证（上机运行/评估）**
 
-训练完成后可以像其它策略一样用 `lerobot-record` 做评估/录制回放。对于 reBot B601-DM 单臂用户，请参考以下命令：
+训练完成后可以像其它策略一样用 `lerobot-rollout` 做上机评估。对于 reBot B601-DM 单臂用户，请参考以下命令：
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=base \
+  --policy.path=${HF_USER}/groot-rebot \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30} }' \
   --robot.id=follower1 \
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30} }' \
+  --task="Grab the black cube and put it in the box" \
   --display_data=true \
-  --dataset.repo_id=${HF_USER}/eval_groot_rebot \
-  --dataset.num_episodes=10 \
-  --dataset.single_task="Grab the black cube and put it in the box" \
-  --policy.path=${HF_USER}/groot-rebot \
-  --dataset.episode_time_s=30 \
-  --dataset.reset_time_s=10
+  --duration=60
 ```
 
 License：该模型遵循 Apache 2.0 许可证（与原始 GR00T 仓库一致）。
 
-</details>
+</TabItem>
 
-<details>
-<summary>（可选）使用 PEFT 进行高效微调</summary>
+<TabItem value="peft" label="PEFT（可选）">
 
 PEFT（Parameter-Efficient Fine-Tuning，参数高效微调）是一套"参数高效适配"方法与工具，用于在**不更新全部模型参数**的前提下，让大型预训练模型更快适配新任务。对于 LeRobot 的预训练策略（例如 SmolVLA、π₀ 等），通常可以只训练少量"适配器"参数（例如 LoRA），在降低显存占用与训练成本的同时获得接近全量微调的效果。
 
@@ -1362,6 +1625,7 @@ pip install "lerobot[peft]"
 lerobot-train \
   --policy.path=lerobot/smolvla_base \
   --policy.repo_id=${HF_USER}/my_libero_smolvla_peft \
+  --policy.use_peft=true \
   --dataset.repo_id=HuggingFaceVLA/libero \
   --env.type=libero \
   --env.task=libero_spatial \
@@ -1372,13 +1636,16 @@ lerobot-train \
   --batch_size=32 \
   --optimizer.lr=1e-3 \
   --peft.method_type=LORA \
-  --peft.r=64
+  --peft.r=64 \
+  --peft.lora_alpha=64
 ```
 
 **PEFT 关键参数说明**
 
+- `--policy.use_peft=true`：在 LeRobot v0.7.0 中显式启用 LoRA / PEFT 训练（不再静默回退到全量微调）。
 - `--peft.method_type`：选择要使用的 PEFT 方法。LoRA（Low-Rank Adapter）是最常用的方法之一。
 - `--peft.r`：LoRA 的 rank。一般来说，rank 越大可表达能力越强，但参数量与显存占用也会增加。
+- `--peft.lora_alpha`：LoRA 缩放系数（通常设为与 `r` 相同，如 `64`）。
 
 **指定要注入 LoRA 的层（可选）**
 
@@ -1410,10 +1677,9 @@ lerobot-train \
 
 LoRA 的学习率通常可以比全量微调更大一个量级（常见经验：约 10×）。例如全量微调常用 `1e-4`，LoRA 可以从 `1e-3` 起步；若你启用了学习率衰减（scheduler），最终学习率也常设置在 `1e-4` 附近作为参考。
 
-</details>
+</TabItem>
 
-<details>
-<summary>（可选）在训练时使用多GPU训练</summary>
+<TabItem value="multi-gpu" label="多 GPU（可选）">
 
 **1.训练步骤**
 
@@ -1430,36 +1696,23 @@ pip install accelerate
 接着运行以下命令来开始多卡训练
 
 ```bash
-
 accelerate launch \
-
---multi_gpu \
-
---num_processes=2 \
-
-$(which lerobot-train) \
-
---dataset.repo_id=${HF_USER}/my_dataset \
-
---policy.type=act \
-
---policy.repo_id=${HF_USER}/my_trained_policy \
-
---output_dir=outputs/train/act_multi_gpu \
-
---job_name=act_multi_gpu \
-
---wandb.enable=true
-
+  --multi_gpu \
+  --num_processes=2 \
+  $(which lerobot-train) \
+  --dataset.repo_id=${HF_USER}/my_dataset \
+  --policy.type=act \
+  --policy.repo_id=${HF_USER}/my_trained_policy \
+  --output_dir=outputs/train/act_multi_gpu \
+  --job_name=act_multi_gpu \
+  --trackio.enable=true
 ```
 
-关键的 accelerate 参数说明：
+关键参数说明：
 
---multi_gpu：启用多 GPU 训练
-
---num_processes=2：使用的 GPU 数量（通常等于 GPU 张数）
-
---mixed_precision=fp16：使用 fp16 混合精度（如果硬件支持，也可以使用 bf16）
+- `--multi_gpu`：启用多 GPU 训练
+- `--num_processes=2`：使用的 GPU 数量（通常等于 GPU 张数）
+- `--accelerator.mixed_precision=fp16`：在 `lerobot-train` 中指定混合精度（支持 `fp16` 或 `bf16`）；大模型分布式训练还支持 FSDP2/HSDP 参数 `--parallelism.dp_shard` 与 `--parallelism.dp_replicate`
 
 请注意，**bf16 需要硬件支持**，并非所有 GPU 都可以使用。
 
@@ -1522,21 +1775,13 @@ Mixed precision：
 完成配置后，可以直接使用一下命令进行训练：
 
 ```bash
-
 accelerate launch $(which lerobot-train) \
-
---dataset.repo_id=${HF_USER}/my_dataset \
-
---policy.type=act \
-
---policy.repo_id=${HF_USER}/my_trained_policy \
-
---output_dir=outputs/train/act_multi_gpu \
-
---job_name=act_multi_gpu \
-
---wandb.enable=true
-
+  --dataset.repo_id=${HF_USER}/my_dataset \
+  --policy.type=act \
+  --policy.repo_id=${HF_USER}/my_trained_policy \
+  --output_dir=outputs/train/act_multi_gpu \
+  --job_name=act_multi_gpu \
+  --trackio.enable=true
 ```
 
 **多 GPU 训练对于训练参数的影响以及调整策略**
@@ -1566,17 +1811,11 @@ LeRobot 不会根据 GPU 数量自动调整学习率或训练步骤。以避免�
 - steps 可以减少为 50000
 
 ```bash
-
 accelerate launch --num_processes=2 $(which lerobot-train) \
-
---batch_size=8 \
-
---steps=50000 \
-
---dataset.repo_id=lerobot/pusht \
-
---policy=act
-
+  --batch_size=8 \
+  --steps=50000 \
+  --dataset.repo_id=lerobot/pusht \
+  --policy.type=act
 ```
 
 **对于学习率的影响以及调整策略**
@@ -1596,15 +1835,10 @@ accelerate launch --num_processes=2 $(which lerobot-train) \
 使用 2 张 GPU 时，可以改为 2e-4：
 
 ```bash
-
 accelerate launch --num_processes=2 $(which lerobot-train) \
-
---optimizer.lr=2e-4 \
-
---dataset.repo_id=lerobot/pusht \
-
---policy=act
-
+  --optimizer.lr=2e-4 \
+  --dataset.repo_id=lerobot/pusht \
+  --policy.type=act
 ```
 
 注意：
@@ -1620,50 +1854,44 @@ accelerate launch --num_processes=2 $(which lerobot-train) \
 只要训练过程稳定，结果依然是可用的。
 
 如需更高级的配置和故障排除，请参见[Accelerate](https://huggingface.co/docs/accelerate/index) 文档。如果你想了解更多如何在大量GPU上训练，可以看看这份超棒的指南：[Ultrascale Playbook](https://github.com/huggingface/ultrascale-playbook)。
-</details>
+</TabItem>
 
-<details>
-<summary> （可选）在部署时使用异步推理 </summary>
+<TabItem value="async-inference" label="远程推理（可选）">
 
-在不启用异步推理时，LeRobot 的控制流程可以理解为常规的顺序式 / 同步式推理：策略先预测一段动作，再执行这段动作，之后再等待下一次预测。对于较大的模型，这会导致机器人在等待新动作块时出现明显停顿。异步推理的目标，就是让机器人一边执行当前动作块，一边提前计算下一块动作，从而减少空等并提升响应性。异步推理适用于 LeRobot 支持的策略；包括 ACT、OpenVLA、Pi0、SmolVLA 这类按 chunk 输出动作的策略。由于推理和实际控制解耦，异步推理也有助于利用具有更强算力的机器来为机器人进行推理。
-
-你可以在 Hugging Face 提供的[博客文章](https://huggingface.co/blog/async-robot-inference)中阅读更多关于异步推理的信息。
+在不启用远程推理时，LeRobot 的控制流程为本地同步推理：策略先在本地预测一段动作，再执行这段动作，之后等待下一次预测。对于较大的模型（如 VLA / 世界动作模型），这会导致机器人在等待新动作块时出现明显停顿。LeRobot v0.7.0 移除了旧版 `lerobot.async_inference` 与 `lerobot[async]`，统一升级为基于 **Zenoh** 的远程推理架构（`lerobot[remote]` + `lerobot-policy-server` + `lerobot-rollout --inference.type=remote`），让轻量级设备专注于电机控制和相机采集，由高算力 GPU 服务器异步计算并返回动作块。
 
 先让我们介绍一些基本概念：
 
-- 客户端：连接机械臂和相机，采集观测数据（如图像、机器人位姿等），把这些观测发送到服务器；同时接收服务器返回的动作块，并按顺序执行。
-- 服务器端：提供算力的设备，接收相机数据和机械臂数据，推理（也就是计算）出动作块发回客户端。它可以是连接机械臂和摄像头的设备本身，也可以是局域网内的另一台电脑，或是网上租赁的云端服务器。
-- 动作块：一系列的机械臂动作指令，由策略经过服务器端推理得到。
-- 同步推理：预测一块动作块、执行一块动作块；机器人在等待下一块动作时会出现等待动作块推理的间隙，这时候机械臂不会移动。在模型参数量更大并且算力不足的时候，推理的时间间隙是显著的，这时候机械臂会运动一段时间，然后停滞一段时间（推理），然后继续运动。
-- 异步推理：不同于同步推理，机器人执行当前动作块的同时，服务器已经在计算下一块动作；重叠部分会做聚合，以得到更及时的控制。
+- 客户端（`lerobot-rollout --inference.type=remote`）：连接机械臂和相机，采集观测数据（如图像、机器人位姿等），发送到策略服务器；同时接收服务器返回的动作块，并按顺序执行。
+- 服务器端（`lerobot-policy-server`）：提供 GPU 算力的设备，加载模型权重并接收观测数据，推理出动作块发回客户端。它可以是本机、局域网内的工作站，或云端 GPU 服务器。
+- 动作块：一系列的机械臂动作指令，由策略在服务器端推理得到。
 
-**异步推理的三种部署场景**
+**远程推理的三种部署场景**
 
 **1. 单机部署**
 
 机器人、相机、客户端、服务器都在同一台设备上。  
-这是最简单的情况，服务器监听 127.0.0.1 即可，客户端也连接 127.0.0.1:端口。官方文档中的命令示例就是这个场景。
+这是最简单的情况，使用默认本地端点 `tcp/127.0.0.1:7447` 即可。
 
 **2. 局域网部署**
 
 机器人和相机接在一台轻量设备上，策略服务器运行在同一局域网中的另一台高算力设备上。  
-此时服务器必须监听一个可被其他机器访问的地址，客户端也必须连接服务器的局域网 IP，而不能再写 127.0.0.1。
+此时需在 `server.yaml` 中配置服务器监听地址，客户端通过 `--inference.endpoint=tcp/<局域网IP地址>:7447` 连接。
 
 **3. 跨网络 / 云端部署**
 
-策略服务器运行在公网可访问的云主机上，客户端通过公网连接它。  
-这种方式可以使用云主机更强的 GPU。在网络状况良好的情况下，网络往返时间（网络延时）有时相对推理耗时较小，但这取决于你的实际网络环境。
+策略服务器运行在公网可访问的云主机上，客户端通过公网（或 VPN / SSH 隧道）连接 `tcp/<服务器公网IP>:7447`。
 
-> 安全提醒：LeRobot async inference 管线存在未认证 gRPC + pickle 反序列化的风险。如果服务器上有重要信息或者重要服务，公网部署时，不建议把服务直接裸露到互联网；更稳妥的做法是 VPN、SSH 隧道，或至少把安全组来源 IP 限制到你自己的客户端公网地址。
+> 安全提醒：公网部署时，不建议将推理端口直接裸露到互联网；更稳妥的做法是使用 VPN、SSH 隧道，或至少在安全组中将来源 IP 限制为客户端公网地址。
 
-**开始异步推理部署**
+**开始远程推理部署**
 
 **Step1: 环境配置**
 
-首先，使用 pip 安装运行异步推理所需的额外依赖。客户端和服务器端均需要安装 lerobot 并安装额外依赖：
+客户端和服务器端均需要安装 `lerobot` 的 `remote` 可选依赖（服务器端还需安装对应策略依赖，如 `pi`、`smolvla` 等）：
 
 ```bash
-pip install -e ".[async]"
+pip install -e ".[remote]"
 ```
 
 **Step2: 网络配置与检查**
@@ -1676,114 +1904,86 @@ pip install -e ".[async]"
 unset http_proxy https_proxy ftp_proxy all_proxy HTTP_PROXY HTTPS_PROXY FTP_PROXY ALL_PROXY
 ```
 
-注意：以上的命令只对一个终端生效，如果你重新开了另一个终端窗口，需要重新运行该命令。
+注意：以上的命令只对当前终端生效，如果你重新开了另一个终端窗口，需要重新运行该命令。
 
 **2. 在防火墙 / 安全组放行端口**
 
 - 单机部署：通常可以跳过。
-- 局域网部署：需要在服务器端放行监听端口。  
-  局域网放行监听端口示例（在服务器端运行）：
+- 局域网部署：需要在服务器端放行 Zenoh 监听端口（默认 `7447`）：
 
 ```bash
-sudo ufw allow 8080/tcp
+sudo ufw allow 7447/tcp
 ```
 
-- 云端部署：需要在云服务器安全组中放行该端口，并尽量限制来源 IP。
+- 云端部署：在云服务器安全组中放行 `7447` 端口（或 `server.yaml` 中自定义的端口），并尽量限制来源 IP。
 
-如果是在云端服务器上运行：  
-在服务器管理页面的安全组放行 8080 端口，或使用其他已经放行的端口。不同云服务平台的方式并不统一，详见云平台服务商。
+**3. 连接测试**
 
-**3. 确认 IP 地址**
-
-单机部署可以跳过这一步（单机的 IP 地址恒为 127.0.0.1）。
-
-**4. 连接测试**
-
-- 单机部署：可跳过这一步
-- 局域网 / 云端部署：建议在客户端测试是否能访问服务器端口，测试例子如下：
+- 单机部署：可跳过这一步。
+- 局域网 / 云端部署：建议在客户端测试是否能访问服务器端口：
 
 ```bash
-nc -vz <局域网IP地址> 8080
+nc -vz <局域网IP地址> 7447
 ```
 
 ```bash
-nc -vz <服务器公网IP> 8080
+nc -vz <服务器公网IP> 7447
 ```
 
-**Step3: 启动服务**
+**Step3: 启动策略服务器（`lerobot-policy-server`）**
 
-**场景 A：单机部署**
-
-在一个终端中启动本地服务：
+首先复制官方配置模板 `server.yaml`，按需修改其中的模型路径、设备、帧率及 Zenoh 监听地址（局域网/云端部署请将监听地址设为可访问 IP 或 `0.0.0.0`）：
 
 ```bash
-python -m lerobot.async_inference.policy_server \
-  --model_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
-  --server_address=127.0.0.1:8080
+cp examples/remote_inference/server.yaml server.yaml
 ```
 
-运行成功后，你需要保持这个终端打开，你需要新建新的终端才可以执行其他命令。
-
-**场景 B：局域网内部署**
-
-在服务器端运行：
+然后启动策略服务器（所有 YAML 字段均支持命令行嵌套覆盖）：
 
 ```bash
-python -m lerobot.async_inference.policy_server \
-  --model_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
-  --server_address=0.0.0.0:8080
+lerobot-policy-server \
+  --config_path=server.yaml \
+  --model.repo_or_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
+  --model.device=cuda \
+  --execution.idle_timeout_s=10
 ```
 
-此时客户端连接时，`--server_address` 中填写的应当是服务器端的局域网 IP 地址，即 `<局域网IP地址>:8080`。
+运行成功后，保持该终端打开，新建终端执行客户端命令。
 
-**场景 C：云端服务器部署**
+**Step4: 启动机械臂客户端（`lerobot-rollout --inference.type=remote`）**
 
-在服务器端运行：
-
-```bash
-python -m lerobot.async_inference.policy_server \
-  --model_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
-  --server_address=0.0.0.0:8080
-```
-
-此时客户端连接时，`--server_address` 中填写的应当是服务器的公网 IP 地址，即`<服务器公网IP>:8080`。
-
-**Step4: 选择推理参数**
-
-在客户端运行：
+在连接机械臂的客户端运行（单机部署使用 `tcp/127.0.0.1:7447`，局域网/云端请替换为 `tcp/<服务器IP>:7447`；远程推理时无需再传 `--policy.path`）：
 
 ```bash
-python -m lerobot.async_inference.robot_client \
+lerobot-rollout \
+  --inference.type=remote \
+  --inference.endpoint=tcp/127.0.0.1:7447 \
+  --inference.mode=chunk \
+  --inference.chunk_merge=aligned \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.can_adapter=damiao \
-  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
   --robot.id=follower1 \
-  --server_address=127.0.0.1:8080 \
-  --actions_per_chunk=50 \
-  --chunk_size_threshold=0.5 \
-  --fixed_update_fps=30 \
-  --visualize_action_queue=false
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \
+  --fps=30 \
+  --task="Put lego brick into the transparent box" \
+  --display_data=false
 ```
 
 关键参数说明：
 
-- `--server_address`：服务器地址，单机部署用 `127.0.0.1:端口`，局域网/云端用服务器 IP。
-- `--actions_per_chunk`：每个动作块的大小（动作数量）。值越大推理频率越低但每次推理更稳定；值越小动作更流畅但服务器推理压力更大。
-- `--chunk_size_threshold`：新旧动作块的聚合阈值。当旧动作块执行到此值时，开始与新动作块聚合。
-- `--fixed_update_fps`：控制命令发送频率，对应机械臂的运动流畅度。
-- `--visualize_action_queue`：是否在运行时可视化动作队列大小。打开后可以更直观地看到队列是否频繁触底，从而帮助你调整 actions_per_chunk 和 chunk_size_threshold。
+- `--inference.type=remote`：启用远程推理模式，由远端 `lerobot-policy-server` 执行模型推理。
+- `--inference.endpoint`：服务器 Zenoh 端点地址，单机部署用 `tcp/127.0.0.1:7447`，局域网/云端用 `tcp/<服务器IP>:7447`。
+- `--inference.mode=chunk`：以动作块模式接收和执行服务器返回的轨迹。
+- `--inference.chunk_merge=aligned`：新旧动作块按时间对齐融合，减少切换时的抖动。
+- `--fps`：客户端控制循环频率（需与采集数据集及 `server.yaml` 中 `execution.action_fps` 保持一致）。
 
 **Step5: 根据机器人表现调整参数**
 
-在异步推理中，有两个同步推理没有的额外参数需要调整：
+远程推理的核心平衡点是：服务器生成动作块的速度需大于或等于客户端消费动作块的速度。如果机器人运动卡顿，可检查网络延迟、调高 `server.yaml` 中的模型推理效率（例如使用 `bfloat16` / GPU 加速），或调整 `--inference.chunk_merge` 与 `--fps` 参数。
 
-- `--actions_per_chunk`：每个动作块的大小。如果机器人运动卡顿/不流畅，可以增大此值；如果机器人响应延迟明显，可以减小此值。
-- `--chunk_size_threshold`：新旧动作块的聚合阈值。通常从 `0.5` 开始尝试。
-
-异步推理需要平衡的是：服务器生成动作块的速度必须大于或等于客户端消费动作块的速度。否则动作队列会清空，机器人开始出现卡顿（这可以在队列可视化曲线中看到触底）。
-
-</details>
+</TabItem>
+</Tabs>
 
 要从某个训练结果权重文件恢复训练，下面是一个从 `act_rebot_test` 策略的最后一个训练结果权重文件恢复训练的示例命令：
 ```bash

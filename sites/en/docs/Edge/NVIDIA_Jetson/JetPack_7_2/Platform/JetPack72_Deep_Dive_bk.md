@@ -14,9 +14,16 @@ last_update:
   date: 06/11/2026
   author: Dayu
 createdAt: '2026-06-11'
-updatedAt: '2026-07-31'
+updatedAt: '2026-11-09'
 url: https://wiki.seeedstudio.com/jetpack72_deep_dive_bk/
 ---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+  <meta name="robots" content="noindex, follow" />
+</Head>
+
 
 # JetPack 7.2 Deep Dive: What Changes for Jetson AGX Orin Inference?
 

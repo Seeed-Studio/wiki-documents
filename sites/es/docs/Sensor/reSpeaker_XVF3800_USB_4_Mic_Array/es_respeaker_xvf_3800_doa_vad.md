@@ -1,5 +1,5 @@
 ---
-description: El ReSpeaker XVF3800 USB 4-Mic Array es una matriz de micrófonos circular profesional con AEC, formación de haz, supresión de ruido y captura de voz de 360°. Combinado con el XIAO ESP32S3, permite un control de voz avanzado para dispositivos inteligentes, robótica y aplicaciones IoT. Descubre una integración perfecta y flexibilidad de doble modo.
+description: El reSpeaker XVF3800 USB 4-Mic Array es una matriz de micrófonos circular profesional con AEC, formación de haz, supresión de ruido y captura de voz de 360°. Combinado con el XIAO ESP32S3, permite un control de voz avanzado para dispositivos inteligentes, robótica y aplicaciones IoT. Descubre una integración perfecta y flexibilidad de doble modo.
 title: reSpeaker XVF3800 USB Mic Array con XIAO ESP32S3 DoA y VAD
 keywords:
   - reSpeaker
@@ -12,13 +12,13 @@ last_update:
   date: 1/23/2025
   author: Kasun Thushara
 createdAt: '2026-01-23'
-updatedAt: '2026-08-07'
+updatedAt: '2026-09-15'
 url: https://wiki.seeedstudio.com/es/respeaker_xvf3800_xiao_doa_vad/
 ---
 
 ## Introducción 
 
-El ReSpeaker XVF3800 es una solución de procesamiento de voz con múltiples micrófonos basada en el XMOS XVF3800, diseñada para aplicaciones embebidas que requieren inteligencia de audio en tiempo real. El XVF3800 calcula internamente la Detección de Actividad de Voz (VAD) y la Dirección de Llegada (DoA) para indicar cuándo hay voz presente y desde qué dirección se origina. Estos resultados de inferencia pueden ser accedidos directamente por un MCU host a través de I2C usando comandos basados en recursos, lo que habilita funciones como activación por voz, localización de fuentes de sonido y retroalimentación consciente de la dirección sin procesar audio en bruto en el host.
+El reSpeaker XVF3800 es una solución de procesamiento de voz con múltiples micrófonos basada en el XMOS XVF3800, diseñada para aplicaciones embebidas que requieren inteligencia de audio en tiempo real. El XVF3800 calcula internamente la Detección de Actividad de Voz (VAD) y la Dirección de Llegada (DoA) para indicar cuándo hay voz presente y desde qué dirección se origina. Estos resultados de inferencia pueden ser accedidos directamente por un MCU host a través de I2C usando comandos basados en recursos, lo que habilita funciones como activación por voz, localización de fuentes de sonido y retroalimentación consciente de la dirección sin procesar audio en bruto en el host.
 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/front-xiao.jpg" alt="pir" width={600} height="auto" /></p>
@@ -31,7 +31,9 @@ El ReSpeaker XVF3800 es una solución de procesamiento de voz con múltiples mic
 
 
 :::note
-El firmware que admite este código es `respeaker_xvf3800_i2s_master_dfu_firmware_v1.0.x_48k_test5.bin` y `respeaker_xvf3800_i2s_dfu_firmware_v1.0.7.bin`. Así que asegúrate de flashearlo primero
+El firmware que admite este código es `respeaker_xvf3800_i2s_master_dfu_firmware_v1.0.x_48k_test5.bin` y `application_xvf3800_i2s_master_v1.0.8_48k.bin`. Así que asegúrate de flashearlo primero.
+
+Si estás usando el firmware v1.0.7, cambia `GPO_SERVICER_RESID_DOA` a 19.
 :::
 
 ## Código de Arduino 
@@ -43,7 +45,7 @@ El firmware que admite este código es `respeaker_xvf3800_i2s_master_dfu_firmwar
 
 #define GPO_SERVICER_RESID            20
 #define GPO_SERVICER_RESID_LED_EFFECT 12
-#define GPO_SERVICER_RESID_DOA        19
+#define GPO_SERVICER_RESID_DOA        18
 #define GPO_DOA_READ_NUM_BYTES        4
 
 void setup() {

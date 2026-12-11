@@ -1,5 +1,6 @@
 ---
 description: Guide for using AI coding agents to build Reachy Mini apps, pointing to the AGENTS.md documentation for AI agents to understand SDK patterns and best practices.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini_vibe/reachymini_1.webp
 title: Vibe Code with Your Agent
 slug: /reachymini_vibe-code-with-your-agent
 keywords:
@@ -15,7 +16,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-07-27'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_vibe-code-with-your-agent/
 ---
 # Vibe code a Reachy Mini App with your favorite agent 🤖

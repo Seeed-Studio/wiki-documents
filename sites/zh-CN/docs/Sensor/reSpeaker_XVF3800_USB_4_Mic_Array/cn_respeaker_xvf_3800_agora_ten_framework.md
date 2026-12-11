@@ -16,10 +16,10 @@ image: https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker-xvf380
 slug: /respeaker_xvf3800_agora_ten_framework_client
 sku: 114993702,114993700
 last_update:
-  date: 2/09/2026
+  date: 09/02/2026
   author: Jiayu Zhan(Jack)
 createdAt: '2026-02-10'
-updatedAt: '2026-02-27'
+updatedAt: '2026-09-02'
 url: https://wiki.seeedstudio.com/cn/respeaker_xvf3800_agora_ten_framework_client/
 ---
 
@@ -124,7 +124,7 @@ Workflow:
 | 硬件 | 说明 |
 |------|------|
 | **Seeed Studio XIAO ESP32-S3** | 主控板 |
-| **ReSpeaker XVF3800** | 音频扩展板（麦克风阵列 + 扬声器接口） |
+| **reSpeaker XVF3800** | 音频扩展板（麦克风阵列 + 扬声器接口） |
 | **扬声器** | 至少一个扬声器，用于播放 AI 回复 |
 | **USB-C 数据线** | 用于烧录固件和为设备供电 |
 
@@ -155,12 +155,21 @@ Workflow:
 3. 前往 API Keys 页面
 4. 创建一个新的 secret key
 
-#### 🔹 Cartesia（TTS）– 必需
+#### 🔹 Cartesia（TTS）– 默认
 
 1. 访问 https://cartesia.ai/sonic
 2. 注册一个免费账号（提供免费额度）
 3. 前往 API Key → New API Key
 4. 复制该 API Key
+
+#### 🔹 FlowSpeech（TTS）– 可选
+
+如果需要上下文感知、情感和停顿控制，可以将默认 TTS 扩展切换为 [AI 文本转语音](https://flowspeech.io/zh) 服务：
+
+1. 注册 FlowSpeech 账号
+2. 前往 Settings → API Keys
+3. 创建并复制 API Key
+4. 按下方的“可选：切换到 FlowSpeech TTS”配置扩展
 
 ### 软件需求
 
@@ -181,7 +190,7 @@ Workflow:
 
 ### 更新步骤
 
-在电脑上插入 **ReSpeaker XMOS XVF3800 with XIAO ESP32S3**，运行固件升级工具，然后选择固件文件。
+在电脑上插入 **reSpeaker XMOS XVF3800 with XIAO ESP32S3**，运行固件升级工具，然后选择固件文件。
 
 详细步骤请参考[此页面](https://wiki.seeedstudio.com/cn/respeaker_xvf3800_introduction/#update-firmware)。
 
@@ -261,6 +270,9 @@ Workflow:
    # ==============================
    Cartesia_TTS_KEY=your_cartesia_api_key
 
+   # Optional: FlowSpeech TTS
+   FLOWSPEECH_API_KEY=your_flowspeech_api_key
+
    # ==============================
    # Server config (usually no changes needed)
    # ==============================
@@ -270,6 +282,30 @@ Workflow:
    SERVER_PORT=8080
    WORKERS_MAX=100
    ```
+
+#### 可选：切换到 FlowSpeech TTS
+
+FlowSpeech 扩展输出 24 kHz、单声道、16 位 PCM 音频，可以直接接入本示例的 `tts` 节点。打开 `agents/examples/voice-assistant/tenapp/property.json`，将名为 `tts` 的节点替换为：
+
+```json
+{
+  "type": "extension",
+  "name": "tts",
+  "addon": "flowspeech_tts_python",
+  "extension_group": "tts",
+  "property": {
+    "dump": false,
+    "dump_path": "./",
+    "params": {
+      "api_key": "${env:FLOWSPEECH_API_KEY}",
+      "base_url": "https://flowspeech.io",
+      "voice_name": "Kore"
+    }
+  }
+}
+```
+
+保存后继续执行 `task install` 和 `task run`。API Key 只应保存在本地 `.env` 文件中，不要提交到 Git 仓库。
 
 #### 步骤 C：启动 Docker 服务
 
@@ -478,7 +514,7 @@ git apply $ADF_PATH/idf_patches/idf_v5.2_freertos.patch
 
 #### 修改 ESP-ADF 板级引脚配置（关键！）
 
-由于 ReSpeaker XVF3800 的引脚分配与默认的 Korvo-2 V3 不同，你必须修改框架中的板级配置：
+由于 reSpeaker XVF3800 的引脚分配与默认的 Korvo-2 V3 不同，你必须修改框架中的板级配置：
 
 **文件位置：**
 - Windows: `C:\Espressif\frameworks\esp-adf\components\audio_board\esp32_s3_korvo2_v3\board_pins_config.c`
@@ -495,9 +531,9 @@ git apply $ADF_PATH/idf_patches/idf_v5.2_freertos.patch
 ```c
 esp_err_t get_i2c_pins(i2c_port_t port, i2c_config_t *i2c_config)
 {
-    // ReSpeaker XVF3800 I2C configuration
-    i2c_config->sda_io_num = GPIO_NUM_5;   // ReSpeaker I2C SDA
-    i2c_config->scl_io_num = GPIO_NUM_6;   // ReSpeaker I2C SCL
+    // reSpeaker XVF3800 I2C configuration
+    i2c_config->sda_io_num = GPIO_NUM_5;   // reSpeaker I2C SDA
+    i2c_config->scl_io_num = GPIO_NUM_6;   // reSpeaker I2C SCL
     return ESP_OK;
 }
 ```
@@ -507,7 +543,7 @@ esp_err_t get_i2c_pins(i2c_port_t port, i2c_config_t *i2c_config)
 ```c
 esp_err_t get_i2s_pins(int port, board_i2s_pin_t *i2s_config)
 {
-    // ReSpeaker XVF3800 I2S configuration
+    // reSpeaker XVF3800 I2S configuration
     i2s_config->bck_io_num   = GPIO_NUM_8;   // BCLK
     i2s_config->ws_io_num    = GPIO_NUM_7;   // WS/LRCK
     i2s_config->data_out_num = GPIO_NUM_44;  // DOUT
@@ -782,7 +818,7 @@ W (xxxx) AIC3104_NG: Found device at address 0x??
 | ESP-ADF 编程指南 | https://docs.espressif.com/projects/esp-adf/zh_CN/latest/ |
 | Agora RTC 文档 | https://docs.agora.io/en/rtc/overview/product-overview |
 | TEN Framework 文档 | https://doc.theten.ai |
-| ReSpeaker XVF3800 固件指南 | https://wiki.seeedstudio.com/cn/respeaker_xvf3800_introduction/ |
+| reSpeaker XVF3800 固件指南 | https://wiki.seeedstudio.com/cn/respeaker_xvf3800_introduction/ |
 
 ### API 服务
 

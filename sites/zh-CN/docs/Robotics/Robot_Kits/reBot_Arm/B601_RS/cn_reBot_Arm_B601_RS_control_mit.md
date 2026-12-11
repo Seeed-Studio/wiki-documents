@@ -1,6 +1,6 @@
 ---
 description: 本教程介绍如何使用 rebot_control 通过 MotorBridge 与 CAN 总线，对 reBot Arm B601-RS 进行 MIT 位置控制，含夹爪、温度保护与安全回零。
-title: reBot Arm B601-RS 入门 MIT 位置控制
+title: B601-RS 电机SDK
 keywords:
   - reBot
   - B601-RS
@@ -11,7 +11,7 @@ keywords:
   - 机械臂
   - 夹爪
   - 温度保护
-image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.png
+image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp
 slug: /rebot_arm_b601_rs_mit_control
 sku: 100019336
 last_update:
@@ -20,25 +20,21 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-08-04'
-updatedAt: '2026-08-11'
+updatedAt: '2026-09-17'
 url: https://wiki.seeedstudio.com/cn/rebot_arm_b601_rs_mit_control/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
+import '/src/css/rebot-wiki-style.css';
 
-import RebotRsDocNav from '@site/src/components/robotics/RebotRsDocNav';
 
-# reBot Arm B601-RS MIT 位置控制入门指南
-
-<RebotRsDocNav />
+# reBot Arm B601-RS MIT 位置控制
 
 <div align="center">
     <img width={800}
-    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.png" alt="reBot Arm B601-RS" />
+    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" />
 </div>
 
-<div class="get_one_now_container" style={{textAlign: 'center'}}>
-<a class="get_one_now_item" href="https://detail.tmall.com/item.htm?id=1057521963559" target="_blank">
-            <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
-</a></div>
+<ArmPurchaseButtons product="B601-RS" tmallUrl="https://detail.tmall.com/item.htm?id=1057521963559" />
 
 <p align="center">
     <a href="https://github.com/LAN-GER/rebot_control/blob/main/LICENSE">
@@ -56,6 +52,10 @@ import RebotRsDocNav from '@site/src/components/robotics/RebotRsDocNav';
 [MotorBridge](https://github.com/motorbridge/motorbridge) 是面向 RobStride / Damiao 等电机的 Python CAN 控制 SDK。[rebot_control](https://github.com/LAN-GER/rebot_control) 在此之上封装了面向 **reBot Arm B601-RS** 的 MIT 位置控制接口：YAML 配置、独立关节限速、MOS 温度三级保护，以及 Esc / Ctrl+C / `stop()` 触发的平滑回零。
 
 本教程帮助你完成：环境准备 → CAN 配置 → 运行示例 → 作为库二次开发。
+
+<div className="video-container">
+  <iframe width="900" height="600" src="https://player.bilibili.com/player.html?bvid=BV1QQsv6DEDP&autoplay=0&muted=1" title="reBot Arm B601-RS 电机 SDK：Python 控制关节与夹爪" frameBorder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
 
 :::caution 重要安全提示
 - **本项目仅提供控制接口，不包含软件关节限位或工作空间限位。** 你设置的目标角度会直接下发给电机。

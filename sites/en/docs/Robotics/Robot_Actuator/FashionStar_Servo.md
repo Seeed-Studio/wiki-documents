@@ -1,6 +1,6 @@
 ---
-description: This wiki provides tutorial for FashionStar Servo motors.
-title: FashionStar Servo Motor
+description: 'Complete guide to FashionStar serial bus servos: models and specifications, wiring, ID configuration, position/velocity/torque control and Python examples for robotic arms.'
+title: FashionStar
 keywords:
   - actuator
   - motor
@@ -12,7 +12,7 @@ last_update:
   date: 11/24/2025
   author: Li Shanghang
 createdAt: '2025-06-23'
-updatedAt: '2026-01-19'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/fashionstar_servo/
 ---
 

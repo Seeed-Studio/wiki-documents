@@ -9,10 +9,10 @@ image: https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/sup
 slug: /recomputer_jetson_super_getting_started
 sku: E2025032601,114110314,114110312,114110313,114110311
 last_update:
-  date: 06/19/2025
+  date: 11/27/2026
   author: Yaohui
 createdAt: '2025-03-26'
-updatedAt: '2026-07-23'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/recomputer_jetson_super_getting_started/
 ---
 
@@ -24,9 +24,9 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
   <img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png"/>  
 </div>
 
-reComputer Super 系列为 reComputer Classic 提供了强劲升级，在 AI 性能上带来高达 1.7 倍的提升，达到 157 TOPS。该系列包含搭载 Jetson Orin Nano（11410311, 11410312）和 Jetson Orin NX（11410313, 11410314）的型号。
-它面向开发与量产双重场景设计，集成了丰富的接口，包括 M.2 Key E/M、双 RJ45 以太网、Mini-PCIe、4xUSB 3.2、HDMI 2.1、4xCSI 和 CAN。预装 Jetpack 6.2 和 Linux OS BSP，可实现开箱即用、快速推向市场。
-它还支持广泛的 LLM 与 Physical AI 框架，例如 NVIDIA、Hugging Face、ONNX、PyTorch 和 ROS2/1，可在边缘侧无缝运行，并将这些多模态能力与机器人应用相结合，助力丰富的 Physical AI 开发。
+reComputer Super 系列在 reComputer Classic 的基础上大幅提升性能，AI 算力最高提升至 1.7 倍，达到 157 TOPS。该系列提供搭载 Jetson Orin Nano（11410311、11410312）和 Jetson Orin NX（11410313、11410314）的型号。
+该系列专为开发和生产设计，配备丰富的接口，包括 M.2 Key E/M、双 RJ45 以太网、Mini-PCIe、4 个 USB 3.2、HDMI 2.1、4 个 CSI 和 CAN。预装 Jetpack 6.2 和 Linux 操作系统 BSP，可助力产品快速上市。
+它还支持在边缘端无缝运行多种大语言模型和具身智能框架，例如 NVIDIA、Hugging Face、ONNX、PyTorch 和 ROS2/1，甚至可以将这些多模态能力与机器人应用相结合，丰富具身智能开发。
 
 :::note
 可定制选项：Logo 品牌定制、包装和固件烧录。
@@ -37,51 +37,51 @@ reComputer Super 系列为 reComputer Classic 提供了强劲升级，在 AI 性
 <a class="get_one_now_item" href="https://www.seeedstudio.com/fusion_branding_firmware.html?utm_source=wiki&utm_medium=button" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}>立即定制 ➜</font></span></strong></a>
 </div>
 
-## 关键特性  
+## 主要特性  
 
 ### 🚀 ​**性能提升**  
 
-- 相比 reComputer Classic，​**AI 性能提升 1.7 倍**，可提供 ​**157 TOPS**  
-- 由 ​**Jetson Orin Nano**（型号：11410311, 11410312）和 ​**Jetson Orin NX**（型号：11410313, 11410314）驱动  
+- 相比 reComputer Classic，​**AI 性能提升至 1.7 倍**，达到 ​**157 TOPS**  
+- 搭载 ​**Jetson Orin Nano**（型号：11410311、11410312）和 ​**Jetson Orin NX**（型号：11410313、11410314）  
 
-### 🔌 ​**丰富的连接与接口**  
+### 🔌 ​**丰富的连接方式和接口**  
 
-- ​**M.2 Key E/M** + ​**Mini-PCIe**，便于扩展  
-- ​**双 RJ45 以太网** 接口，支持高速网络  
-- ​**4x USB 3.2**、​**HDMI 2.1**、​**4x CSI**（摄像头串行接口）  
-- 支持 ​**CAN 总线**，适用于工业/机器人应用  
+- ​**M.2 Key E/M** 和 ​**Mini-PCIe** 提供扩展能力  
+- ​**双 RJ45 以太网**端口，支持高速联网  
+- ​**4 个 USB 3.2**、​**HDMI 2.1**、​**4 个 CSI**（摄像头串行接口）  
+- 支持 ​**CAN 总线**，适用于工业和机器人应用  
 
-### 🛠️ ​**面向开发与量产**  
+### 🛠️ ​**适用于开发和生产**  
 
-- 预装 ​**Jetpack 6.2** 和 ​**Linux OS BSP**，开箱即可部署  
-- 与以下框架实现无缝边缘 AI 集成：  
+- 预装 ​**Jetpack 6.2** 和 ​**Linux 操作系统 BSP**，开箱即可部署  
+- 与以下框架无缝集成，实现边缘 AI 应用：  
   - ​**NVIDIA**、​**Hugging Face**、​**ONNX**、​**PyTorch**  
-  - 面向机器人应用的 ​**ROS2/1**  
-- 支持 ​**多模态 AI** 和 ​**Physical AI** 开发  
+  - 用于机器人应用的 ​**ROS2/1**  
+- 支持 ​**多模态 AI** 和 ​**具身智能**开发  
 
-### 🤖 ​**针对边缘 AI 与机器人优化**  
+### 🤖 ​**针对边缘 AI 和机器人优化**  
 
-- 在边缘侧融合 ​**LLM（大语言模型）** 能力与 ​**Physical AI**  
-- 非常适合机器人、工业自动化和实时 AI 推理  
-- 通过预配置的软件栈加速 ​**产品上市**  
+- 在边缘端将 ​**LLM（大语言模型）**能力与 ​**具身智能**相结合  
+- 适用于机器人、工业自动化和实时 AI 推理  
+- 通过预配置的软件栈加快​**产品上市**  
 
 :::tip
 
-### ⚠️ 电源与配件指南  
+### ⚠️ 电源和配件使用指南  
 
 #### 1. ​**电源适配器**  
 
-- ​**Jetson Orin Nano**：12V 5A（5525 圆孔电源接口）  
-- ​**Jetson Orin NX**：19V 4.74A（5525 圆孔电源接口）  
-- 始终使用 ​**官方适配器**，并满足电源需求。  
+- ​**Jetson Orin Nano**：12V 5A（5525 圆形电源插头）  
+- ​**Jetson Orin NX**：19V 4.74A（5525 圆形电源插头）  
+- 请始终使用​**官方适配器**并满足电源要求。  
 
 #### 2. ​**交流电源线**  
 
-- 使用 ​**符合所在地区标准** 的三叶草电源线。  
+- 使用​**符合所在地区标准**的梅花形电源线。  
 
 #### 3. ​**配件**  
 
-- 仅使用 ​**官方推荐** 的配件（如摄像头、无线模块），以获得最佳性能和兼容性。
+- 仅使用​**官方推荐**的配件（如摄像头、无线模块），以获得最佳性能和兼容性。
 
 :::
 
@@ -91,7 +91,7 @@ reComputer Super 系列为 reComputer Classic 提供了强劲升级，在 AI 性
 <table style={{textAlign: 'center'}}>
   <tbody>
     <tr>
-      <th colSpan={5} style={{ fontSize: '24px', fontWeight: 'bold' }}>Jetson Orin Super 系统模块</th>
+      <th colSpan={5} style={{ fontSize: '24px', fontWeight: 'bold' }}>Jetson Orin Super 系统级模块</th>
     </tr>
     <tr>
       <th>规格</th>
@@ -108,7 +108,7 @@ reComputer Super 系列为 reComputer Classic 提供了强劲升级，在 AI 性
       <td>NVIDIA Jetson Orin™ NX 16GB</td>
     </tr>
     <tr>
-      <td>AI 性能</td>
+      <td>AI 算力</td>
       <td>34 TOPS</td>
       <td>67 TOPS</td>
       <td>117 TOPS</td>
@@ -116,18 +116,18 @@ reComputer Super 系列为 reComputer Classic 提供了强劲升级，在 AI 性
     </tr>
     <tr>
       <td>GPU</td>
-      <td>512 核 NVIDIA Ampere 架构 GPU，带 16 个 Tensor Core</td>
-      <td colSpan={3}>1024 核 NVIDIA Ampere 架构 GPU，带 32 个 Tensor Core</td>
+      <td>512 核 NVIDIA Ampere 架构 GPU，配备 16 个 Tensor 核心</td>
+      <td colSpan={3}>1024 核 NVIDIA Ampere 架构 GPU，配备 32 个 Tensor 核心</td>
     </tr>
     <tr>
       <td>CPU</td>
       <td colSpan={2}>6 核 Arm® Cortex®-A78AE v8.2 64 位 CPU<br />1.5MB L2 + 4MB L3</td>
-      <td>6 核 Arm® Cortex®-A78AE v8.2 64 位 CPU 1.5MB L2 + 4MB L3</td>
-      <td>8 核 Arm® Cortex®-A78AE v8.2 64 位 CPU 2MB L2 + 4MB L3</td>
+      <td>6 核 Arm® Cortex®-A78AE v8.2 64 位 CPU，1.5MB L2 + 4MB L3</td>
+      <td>8 核 Arm® Cortex®-A78AE v8.2 64 位 CPU，2MB L2 + 4MB L3</td>
     </tr>
     <tr>
-      <td>CPU 最大频率</td>
-      <td colSpan={2}>1.7 GHz（MAXN_SUPER）</td>
+      <td>CPU 最高频率</td>
+      <td colSpan={2}>1.7 GHz (MAXN_SUPER)</td>
       <td colSpan={2}>2 GHz</td>
     </tr>
     <tr>
@@ -138,27 +138,27 @@ reComputer Super 系列为 reComputer Classic 提供了强劲升级，在 AI 性
       <td>16GB 128 位 LPDDR5 102.4GB/s</td>
     </tr>
     <tr>
-      <td>DL 加速器</td>
+      <td>深度学习加速器</td>
       <td colSpan={2}>/</td>
-      <td>1x NVDLA v2</td>
-      <td>2x NVDLA v2</td>
+      <td>1 个 NVDLA v2</td>
+      <td>2 个 NVDLA v2</td>
     </tr>
     <tr>
       <td>视频编码器</td>
-      <td colSpan={2}>由 1-2 个 CPU 核心支持 1080p30</td>
-      <td colSpan={2}>1x 4K60（H.265）| 3x 4K30（H.265）<br />6x 1080p60（H.265）| 12x 1080p30（H.265）</td>
+      <td colSpan={2}>由 1–2 个 CPU 核心支持 1080p30</td>
+      <td colSpan={2}>1 路 4K60 (H.265) | 3 路 4K30 (H.265)<br />6 路 1080p60 (H.265) | 12 路 1080p30 (H.265)</td>
     </tr>
     <tr>
       <td>视频解码器</td>
-      <td colSpan={2}>1x 4K60（H.265）<br />2x 4K30（H.265）<br />5x 1080p60（H.265）<br />11x 1080p30（H.265）</td>
-      <td colSpan={2}>1x 8K30（H.265）<br />2x 4K60（H.265）<br />4x 4K30（H.265）<br />9x 1080p60（H.265）<br />18x 1080p30（H.265）</td>
+      <td colSpan={2}>1 路 4K60 (H.265)<br />2 路 4K30 (H.265)<br />5 路 1080p60 (H.265)<br />11 路 1080p30 (H.265)</td>
+      <td colSpan={2}>1 路 8K30 (H.265)<br />2 路 4K60 (H.265)<br />4 路 4K30 (H.265)<br />9 路 1080p60 (H.265)<br />18 路 1080p30 (H.265)</td>
     </tr>
     <tr>
       <td>CSI</td>
-      <td colSpan={5}>最多支持 4 路摄像头<br />(通过虚拟通道可达 8 路)<br />8 通道 MIPI CSI-2<br />D-PHY 2.1（最高 20Gbps）</td>
+      <td colSpan={5}>最多 4 个摄像头<br />（通过虚拟通道可连接 8 个）<br />8 通道 MIPI CSI-2<br />D-PHY 2.1（最高 20Gbps）</td>
     </tr>
     <tr>
-      <td>机械尺寸</td>
+      <td>机械规格</td>
       <td colSpan={5}>69.6mm x 45mm<br />260 针 SO-DIMM 连接器</td>
     </tr>
     <tr>
@@ -166,69 +166,69 @@ reComputer Super 系列为 reComputer Classic 提供了强劲升级，在 AI 性
     </tr>
     <tr>
       <td>存储</td>
-      <td colSpan={4}>1x M.2 KEY M PCIe（包含 128G M.2 NVMe 2280 SSD）</td>
+      <td colSpan={4}>1 个 M.2 KEY M PCIe（包含 128G M.2 NVMe 2280 SSD）</td>
     </tr>
     <tr>
       <td rowSpan={3}>网络</td>
       <td>M.2 KEY E</td>
-      <td colSpan={3}>1x M.2 Key E，用于 WiFi/Bluetooth 模块</td>
+      <td colSpan={3}>1 个 M.2 Key E，用于 WiFi/蓝牙模块</td>
     </tr>
     <tr>
       <td>Mini PCIe</td>
-      <td colSpan={3}>1x mini-PCIe，用于 LTE 4G 模块</td>
+      <td colSpan={3}>1 个 mini-PCIe，用于 LTE 4G 模块</td>
     </tr>
     <tr>
       <td>以太网</td>
-      <td colSpan={3}>2x RJ45 千兆以太网</td>
+      <td colSpan={3}>2 个 RJ45 千兆以太网接口</td>
     </tr>
     <tr>
-      <td rowSpan={11}>I/O</td>
+      <td rowSpan={11}>输入/输出</td>
       <td >USB</td>
-      <td colSpan={3}>4x USB 3.2 Type-A（5Gbps）；<br />1x USB 2.0 Type-C（设备模式/调试）；</td>
+      <td colSpan={3}>4 个 USB 3.2 Type-A（5Gbps）；<br />1 个 USB 2.0 Type-C（设备模式/调试）；</td>
     </tr>
     <tr>
       <td>摄像头</td>
-      <td colSpan={3}>4x mipi CSI（2 通道 15-Pin）</td>
+      <td colSpan={3}>4 个 MIPI CSI（2 通道 15 针）</td>
     </tr>
     <tr>
       <td>CAN</td>
-      <td colSpan={3}>1x CAN（4 针排针）</td>
+      <td colSpan={3}>1 个 CAN（4 针排针）</td>
     </tr>
     <tr>
       <td>显示</td>
-      <td colSpan={3}>1x HDMI 2.1</td>
+      <td colSpan={3}>1 个 HDMI 2.1</td>
     </tr>
     <tr>
       <td>风扇</td>
-      <td colSpan={3}>1x 4 针风扇接口（5V PWM）；<br />1x 4 针风扇接口（12V PWM）；</td>
+      <td colSpan={3}>1 个 4 针风扇连接器（5V PWM）；<br />1 个 4 针风扇连接器（12V PWM）；</td>
     </tr>
     <tr>
-      <td>扩展接口</td>
-      <td colSpan={3}>1x 40 针扩展排针；<br />1x 12 针控制与 UART 排针；</td>
+      <td>扩展端口</td>
+      <td colSpan={3}>1 个 40 针扩展排针；<br />1 个 12 针控制和 UART 排针；</td>
     </tr>
     <tr>
       <td>RTC</td>
-      <td colSpan={3}>1x RTC 2 针；<br />1x RTC 座</td>
+      <td colSpan={3}>1 个 2 针 RTC 接口；<br />1 个 RTC 插座</td>
     </tr>
     <tr>
       <td>LED</td>
-      <td colSpan={3}>2x LED（PWR 和 ACT）</td>
+      <td colSpan={3}>2 个 LED（电源和活动指示灯）</td>
     </tr>
     <tr>
-      <td>针孔按键</td>
-      <td colSpan={3}>1x PWR；<br />1x RESET；</td>
+      <td>针孔按钮</td>
+      <td colSpan={3}>1 个电源按钮；<br />1 个复位按钮；</td>
     </tr>
     <tr>
       <td>拨码开关</td>
-      <td colSpan={3}>1x REC</td>
+      <td colSpan={3}>1 个恢复模式开关</td>
     </tr>
     <tr>
       <td>天线孔</td>
-      <td colSpan={3}>4x 天线孔</td>
+      <td colSpan={3}>4 个天线孔</td>
     </tr>
     <tr>
       <td>电源</td>
-      <td colSpan={4}>12-19V 5525 圆孔直流电源接口 </td>
+      <td colSpan={4}>12-19V 5525 圆形直流电源插孔 </td>
     </tr>
     <tr>
       <td>Jetpack 版本</td>
@@ -240,49 +240,96 @@ reComputer Super 系列为 reComputer Classic 提供了强劲升级，在 AI 性
     </tr>
     <tr>
       <td>安装方式</td>
-      <td colSpan={4}>桌面、壁挂</td>
+      <td colSpan={4}>桌面放置、壁挂安装</td>
     </tr>
     <tr>
       <td>工作温度</td>
       <td colSpan={4}>-10℃~60℃</td>
     </tr>
     <tr>
-      <td>质保</td>
+      <td>保修期</td>
       <td colSpan={4}>2 年</td>
     </tr>
     <tr>
       <td>认证</td>
-      <td colSpan={4}>CE,FCC,RoHS,REACH,Telec, KC, 振动测试（GB/T 2423）</td>
+      <td colSpan={4}>CE、FCC、RoHS、REACH、Telec、KC、振动测试（GB/T 2423）</td>
     </tr>
   </tbody>
 </table>
 </div>
 
-## 刷写 JetPack 操作系统
+## 交互式 3D 浏览器
+
+在交互式 3D 浏览器中探索 reComputer Super 系列。您可以旋转设备、查看硬件接口、查看装配爆炸图，并进一步了解支持的模块。
+
+<div
+  style={{
+    width: '100%',
+    height: 'clamp(620px, 70vw, 760px)',
+    overflow: 'hidden',
+    border: '1px solid #4a525b',
+    borderRadius: '12px',
+    margin: '24px 0',
+    background: '#0b1015'
+  }}
+>
+  <iframe
+    src="https://youjiang.cloud/?embed=1#viewer"
+    title="reComputer Super Series Interactive 3D Explorer"
+    loading="lazy"
+    allow="fullscreen"
+    allowFullScreen
+    scrolling="no"
+    style={{
+      width: '100%',
+      height: '100%',
+      border: 0,
+      display: 'block'
+    }}
+  />
+</div>
+
+<div align="center">
+  <a
+    href="https://youjiang.cloud/#viewer"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    在新窗口中打开 3D 浏览器 ↗
+  </a>
+</div>
+
+## 硬件接口使用
+
+:::info
+有关各硬件接口的详细规格和使用说明，请参阅[硬件接口使用指南](https://wiki.seeedstudio.com/cn/recomputer_jetson_super_hardware_interfaces_usage/)。
+:::
+
+## 烧录 JetPack 操作系统
 
 ### 支持的模块
 
-- [NVIDIA® Jetson Orin™ Nano Module 4GB](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-4GB-Module-p-5553.html)
-- [NVIDIA® Jetson Orin™ Nano Module 8GB](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-8GB-Module-p-5551.html?___store=retailer)
-- [NVIDIA® Jetson Orin™ NX Module 8GB](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-8GB-p-5522.html)
-- [NVIDIA® Jetson Orin™ NX Module 16GB](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-16GB-p-5523.html)
+- [NVIDIA® Jetson Orin™ Nano 4GB 模块](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-4GB-Module-p-5553.html)
+- [NVIDIA® Jetson Orin™ Nano 8GB 模块](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-8GB-Module-p-5551.html?___store=retailer)
+- [NVIDIA® Jetson Orin™ NX 8GB 模块](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-8GB-p-5522.html)
+- [NVIDIA® Jetson Orin™ NX 16GB 模块](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-16GB-p-5523.html)
 
-### 前置准备
+### 前提条件
 
-- Ubuntu 主机电脑
+- Ubuntu 主机
 - reComputer Super
 - USB Type-C 数据传输线
 
 :::info
 
-我们建议使用物理 Ubuntu 主机设备，而不是虚拟机。
-请参考下表准备主机环境。
+我们建议使用实体 Ubuntu 主机，而不是虚拟机。
+请参考下表准备主机。
 
 <table style={{textAlign: 'center'}}>
   <tbody>
     <tr>
         <td  rowspan="2"> JetPack 版本 </td>
-        <td class="dbon" colspan="4"> Ubuntu 版本（主机电脑） </td>
+        <td class="dbon" colspan="4"> Ubuntu 版本（主机） </td>
     </tr>
     <tr>
         <td > 18.04 </td>
@@ -307,20 +354,20 @@ reComputer Super 系列为 reComputer Classic 提供了强劲升级，在 AI 性
   </tbody>
 </table>
 
-<p><strong>Note:</strong> 对于 JetPack 7.2，Ubuntu 24.04 仅支持刷机和目标端组件安装。如果需要主机端开发组件，请使用 Ubuntu 20.04 或 22.04。</p>
+<p><strong>注意：</strong> 对于 JetPack 7.2，Ubuntu 24.04 仅支持烧录和目标设备端组件安装。如果需要主机开发组件，请使用 Ubuntu 20.04 或 22.04。</p>
 
 :::
 
-### 准备 Jetpack 镜像
+### 准备 JetPack 镜像
 
-在这里，我们需要在 Ubuntu 主机上下载与所使用 Jetson 模块对应的系统镜像：
+在此，我们需要将与所用 Jetson 模块对应的系统镜像下载到 Ubuntu 主机：
 
 <div class="table-center">
 <table style={{textAlign: 'center'}}>
   <thead>
     <tr>
-      <th>Jetpack 版本</th>
-      <th>Jetson 模组</th>
+      <th>JetPack 版本</th>
+      <th>Jetson 模块</th>
       <th>下载链接 1</th>
       <th>SHA256</th>
     </tr>
@@ -328,24 +375,32 @@ reComputer Super 系列为 reComputer Classic 提供了强劲升级，在 AI 性
   <tbody>
     <tr>
       <td rowSpan={4}>7.2</td>
-      <td> Orin Nano 4GB</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQCV69WYpn_UQJdspFy9nF_RAasSxjXtRsD-9tSaG0JmlOM?e=9F5lLm">下载</a></td>
-      <td>0978be490c5ff7c1648317240e8f00d7<br />6b2d025ed30a945249eaa69112a047c8</td>
+      <td>Orin Nano 4GB (J3010)</td>
+      <td>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAJ2OWc4JSuQZqSDwD2wpS3AfJ6gxAYvPIZebMV_qwSMRE">下载</a>
+      </td>
+      <td style={{overflowWrap: 'anywhere'}}>7ca15e6d7a5d56edaf14ba6c89653da8ab5c9609cbc8b0e7122bad32a4906a9d</td>
     </tr>
     <tr>
-      <td>Orin Nano 8GB</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQDFEKDfgr0CS7jHtF-JwR0KAZC0l4XMAUKFW4Tsq2960iU?e=PI5PkJ">下载</a></td>
-      <td>22a21d0ee9abdceb812e06ac399d8ca<br />5f14a3880fdf989c876223e72b21f4de6</td>
+      <td>Orin Nano 8GB (J3011)</td>
+      <td>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCgyfuv-RpyRK3mKZFIPHL7AcKf11k-PWbWEbgSXoOpdpw">下载</a>
+      </td>
+      <td style={{overflowWrap: 'anywhere'}}>f52939a539a01ca33cd930760d3cec405950df8c70959da3d3623a9a56f1ae77</td>
     </tr>
     <tr>
-      <td>Orin NX 8GB</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQCGFV45fF3ZQY8l084qj5JHAaRDJdUOkgfpCodzXowNI5c?e=KkELx1">下载</a></td>
-      <td>7613332f8eeb315a0d9d51744a8f0a9<br />e8e11e92e091d2a06ad609235a54f7c72</td>
+      <td>Orin NX 8GB (J4011)</td>
+      <td>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCZU-s3PwuVRa0LXRyQJA16ASqYNUzgf4k7BwvsISfgcUk">下载</a>
+      </td>
+      <td style={{overflowWrap: 'anywhere'}}>4c89e708fd7432916b3dc305bb164ba3a35b6d685235aa2e75860b2ce0fa081d</td>
     </tr>
     <tr>
-      <td>Orin NX 16GB</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQDt08wmY21ATJaU8NZ0vAzUAYi1CjW17NXVMd0NdC5qRAk?e=CSOkBf">下载</a></td>
-      <td>5c66fcbf8f4bcb21477ada08c78796f<br />69524ccc6eccf929fdd9f026e948482f1</td>
+      <td>Orin NX 16GB (J4012)</td>
+      <td>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAsDMK2qkVTSL_4ASUPHHVOAbVsMniSE0fEKJMvMDVT7aw">下载</a>
+      </td>
+      <td style={{overflowWrap: 'anywhere'}}>b8f2b2d096bf96c11f31d0db110a854330db58f0959948b302cc3081a0144c55</td>
     </tr>
     <tr>
       <td rowSpan={4}>6.2</td>
@@ -373,13 +428,13 @@ reComputer Super 系列为 reComputer Classic 提供了强劲升级，在 AI 性
 </div>
 
 :::danger
-JetPack 镜像文件较大，下载可能需要大约 60 分钟。请耐心等待下载完成。
+JetPack 镜像文件较大，下载可能需要约 60 分钟。请耐心等待下载完成。
 :::
 
 :::info
-为了验证已下载固件的完整性，您可以对比 SHA256 哈希值。
+要验证下载的固件是否完整，可以比较 SHA256 哈希值。
 
-在 Ubuntu 主机上，打开终端并运行命令 `sha256sum <File>` 以获取已下载文件的 SHA256 哈希值。如果得到的哈希值与 wiki 中提供的 SHA256 哈希值一致，则说明您下载的固件是完整且未损坏的。
+在 Ubuntu 主机上打开终端，运行命令 `sha256sum <File>`，获取下载文件的 SHA256 哈希值。如果所得哈希值与 Wiki 中提供的 SHA256 哈希值一致，则表明下载的固件完整无损。
 :::
 
 ### 进入强制恢复模式
@@ -390,26 +445,26 @@ JetPack 镜像文件较大，下载可能需要大约 60 分钟。请耐心等�
 
 <details>
 
-<summary> 分步说明 </summary>
+<summary> 分步操作 </summary>
 
-**步骤 1.** 将拨码开关切换到 RESET 模式。
+**步骤 1.** 将开关拨至复位模式。
 
 <div align="center">
   <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/flash.jpg"/>  
 </div>
 
-**步骤 2.** 连接电源线，为 reComputer Super 上电。
+**步骤 2.** 连接电源线，为 reComputer Super 供电。
 
-**步骤 3.** 使用 USB Type-C 数据传输线将 Super 连接到 Ubuntu 主机电脑。
+**步骤 3.** 使用 USB Type-C 数据传输线将 Super 连接到 Ubuntu 主机。
 
-**步骤 4.** 在 Linux 主机电脑上，打开终端窗口并输入命令 `lsusb`。如果返回的内容中根据您使用的 Jetson SoM 出现以下任一输出，则说明开发板已进入强制恢复模式。
+**步骤 4.** 在 Linux 主机上打开终端窗口并输入命令 `lsusb`。如果返回内容中包含与所用 Jetson SoM 对应的以下输出之一，则表示开发板已进入强制恢复模式。
 
 - 对于 Orin NX 16GB：**0955:7323 NVidia Corp**
 - 对于 Orin NX 8GB：**0955:7423 NVidia Corp**
 - 对于 Orin Nano 8GB：**0955:7523 NVidia Corp**
 - 对于 Orin Nano 4GB：**0955:7623 NVidia Corp**
 
-下图为 Orin Nano 8GB 的示例
+下图以 Orin Nano 8GB 为例
 
 <div align="center">
   <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/lsusb_f.png"/>
@@ -417,18 +472,18 @@ JetPack 镜像文件较大，下载可能需要大约 60 分钟。请耐心等�
 
 </details>
 
-### 刷写到 Jetson
+### 烧录到 Jetson
 
-**步骤 1：** 解压已下载的镜像文件：
+**步骤 1：** 解压下载的镜像文件：
 
 ```bash
 cd <path-to-image>
 sudo tar xpf mfi_xxxx.tar.gz
 # For JetPack 6.2 example: sudo tar xpf mfi_recomputer-super-orin-nx-16g-j401-6.2-36.4.3-2026-02-05.tar.gz
-# For JetPack 7.2 example: sudo tar xpf mfi_recomputer-super-orin-nx-16g-7.2.0-39.2.0-2026-06-19.tar.gz
+# For JetPack 7.2 example: sudo tar xpf mfi_recomputer-super-orin-nx-16g-j401-7.2.0-39.2.0-2026-11-19.tar.gz
 ```
 
-**步骤 2：** 执行以下命令，将 JetPack 系统刷写到 NVMe SSD：
+**步骤 2：** 执行以下命令，将 JetPack 系统烧录到 NVMe SSD：
 
 ```bash
 cd mfi_xxxx
@@ -436,12 +491,12 @@ cd mfi_xxxx
 sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --network usb0  --showlogs
 ```
 
-如果刷写过程成功，您将看到如下输出
+如果烧录成功，您将看到以下输出
 
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
 
 :::note
-刷写命令可能需要运行 2-10 分钟。
+烧录命令可能需要运行 2–10 分钟。
 :::
 
 **步骤 3：** 使用 HDMI 线连接显示器，并完成 reComputer Super 系统的初始化配置：
@@ -451,13 +506,13 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 </div>
 
 :::info
-请根据您的需求完成 **系统配置（System Configuration）**。
+请根据需要完成**系统配置**。
 :::
 
 ## 硬件接口使用
 
 :::info
-如果您想进一步了解硬件接口的详细规格和使用方法，请参考[本 wiki](https://wiki.seeedstudio.com/cn/recomputer_jetson_super_hardware_interfaces_usage/)。
+如果您想了解硬件接口的详细规格和使用方法，请参阅[此文档](https://wiki.seeedstudio.com/cn/recomputer_jetson_super_hardware_interfaces_usage/)。
 :::
 
 ## 资源
@@ -465,10 +520,10 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 - [reComputer Super 数据手册](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_super_user_manual.pdf)
 - [原理图](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Super%20J401_v1.0_SCH_PDF_250401.pdf)
 - [3D 文件](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Super%20J401.stp)
-- [机械文档 - reComputer Super](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Super.dxf)
-- [机械文档 - reComputer Super PCBA](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Super_PCBA.dxf)
-- [Seeed Nvidia Jetson 成功案例](https://www.seeedstudio.com/blog/wp-content/uploads/2023/07/Seeed_NVIDIA_Jetson_Success_Cases_and_Examples.pdf)
-- [Seeed Jetson 一页纸简介](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-Jetson-one-pager.pdf)
+- [机械图纸-reComputer Super](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Super.dxf)
+- [机械图纸-reComputer Super PCBA](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Super_PCBA.dxf)
+- [Seeed NVIDIA Jetson 成功案例](https://www.seeedstudio.com/blog/wp-content/uploads/2023/07/Seeed_NVIDIA_Jetson_Success_Cases_and_Examples.pdf)
+- [Seeed Jetson 单页简介](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-Jetson-one-pager.pdf)
 
 <JetsonLeadQuote
   buttonText="Request Quote of Customization"
@@ -479,7 +534,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 ## 技术支持与产品讨论
 
-感谢您选择我们的产品！我们将为您提供多种支持，以确保您在使用我们产品时拥有尽可能顺畅的体验。我们提供多种沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们致力于为您提供多种支持，确保您顺利使用我们的产品。我们提供多个沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

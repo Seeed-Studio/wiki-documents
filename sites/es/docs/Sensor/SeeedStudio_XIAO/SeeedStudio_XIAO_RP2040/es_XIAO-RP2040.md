@@ -1,16 +1,16 @@
 ---
 description: Descripción general
-title: Introducción a la Serie Seeed Studio XIAO RP2040
+title: Introducción a Seeed Studio XIAO RP2040 Serie
 keywords:
   - xiao
 image: https://files.seeedstudio.com/wiki/XIAO-RP2040/img/xiao-rp2040-45font_1.webp
 slug: /XIAO-RP2040
 sku: 102010428, 100045204
 last_update:
-  date: 1/11/2023
+  date: 10/12/2026
   author: shuxu hu
 createdAt: '2023-01-16'
-updatedAt: '2026-08-07'
+updatedAt: '2026-10-12'
 url: https://wiki.seeedstudio.com/es/XIAO-RP2040/
 ---
 
@@ -18,7 +18,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
-# Introducción a la Serie Seeed Studio XIAO RP2040
+# Introducción a Seeed Studio XIAO RP2040 Serie
 
 <div class="table-center">
  <table align="center">
@@ -47,11 +47,11 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 ## Descripción general
 
-La serie Seeed Studio XIAO RP2040 incluye la **XIAO RP2040** y la **XIAO RP2040 Plus**. Ambas placas están impulsadas por el mismo microcontrolador Raspberry Pi RP2040, que incorpora un procesador Arm Cortex-M0+ de doble núcleo funcionando hasta 133 MHz y 264 KB de SRAM. Cada placa también incluye 2 MB de memoria Flash integrada. Como resultado, ofrecen el mismo rendimiento de procesamiento básico y comparten el mismo ecosistema de software del RP2040.
+La serie Seeed Studio XIAO RP2040 incluye la **XIAO RP2040** y la **XIAO RP2040 Plus**. Ambas placas están impulsadas por el mismo microcontrolador Raspberry Pi RP2040, que incorpora un procesador Arm Cortex-M0+ de doble núcleo funcionando hasta 133 MHz y 264 KB de SRAM. Cada placa también incluye 2 MB de memoria Flash integrada. Como resultado, ofrecen el mismo rendimiento de procesamiento básico y comparten el mismo ecosistema de software RP2040.
 
 Las principales diferencias entre las dos placas son el número de GPIO expuestos, las conexiones periféricas disponibles y las funciones integradas de gestión de energía.
 
-La XIAO RP2040 estándar utiliza la huella XIAO común de 14 pines, que consta de 11 pines GPIO y tres pines de alimentación. Sus 11 pines de E/S digitales son compatibles con PWM, y cuatro de ellos también admiten entrada analógica. La placa proporciona interfaces I2C, UART, SPI y SWD en un factor de forma compacto de 21 × 17,8 mm.
+La XIAO RP2040 estándar utiliza el habitual encapsulado XIAO de 14 pines, que consta de 11 pines GPIO y tres pines de alimentación. Sus 11 pines de E/S digitales son compatibles con PWM, y cuatro de ellos también admiten entrada analógica. La placa proporciona interfaces I2C, UART, SPI y SWD en un factor de forma compacto de 21 × 17,8 mm.
 
 La XIAO RP2040 Plus mantiene el mismo diseño XIAO común de 14 pines y añade 15 pads GPIO soldados en la parte posterior y los laterales de la placa. Esto aumenta el número total de pines de E/S digitales expuestos de 11 a 26. También añade una segunda interfaz I2C, pads dedicados para USB D+/D− y conexiones relacionadas con la batería, incluidas BAT+, BAT− y BAT_EN.
 
@@ -70,8 +70,8 @@ Seeed Studio XIAO RP2040 es compatible con la placa de expansión Seeed Studio X
 - **Potente MCU RP2040:** Procesador Arm Cortex-M0+ de doble núcleo funcionando hasta 133 MHz
 - **Amplios recursos de memoria:** 264 KB de SRAM y 2 MB de memoria Flash integrada
 - **Amplia compatibilidad de software:** Compatible con Arduino, PlatformIO, MicroPython, CircuitPython, TinyGo, Rust, Zephyr y más
-- **Huella XIAO común:** Ambas versiones mantienen el diseño estándar XIAO de 14 pines, incluidos 11 pines GPIO y tres pines de alimentación
-- **Factor de forma compacto:** Diseño del tamaño de un pulgar de 21 × 17,8 mm para dispositivos vestibles y aplicaciones con espacio limitado
+- **Encapsulado XIAO común:** Ambas versiones mantienen el diseño estándar XIAO de 14 pines, incluidos 11 pines GPIO y tres pines de alimentación
+- **Factor de forma compacto:** Diseño del tamaño de un pulgar de 21 × 17,8 mm para dispositivos vestibles y aplicaciones con limitaciones de espacio
 - **Interfaces estándar de XIAO RP2040:** 11 pines de E/S digitales, cuatro pines de entrada analógica, 11 pines compatibles con PWM, I2C, UART, SPI y SWD
 - **E/S ampliadas en XIAO RP2040 Plus:** Añade 15 pads GPIO para un total de 26 pines de E/S digitales, junto con una segunda interfaz I2C y pads dedicados para USB D+/D−
 - **Gestión de batería integrada:** La XIAO RP2040 Plus incluye un PMIC integrado, indicación de carga de batería, conexiones dedicadas para batería y protección contra retroceso de BAT a 3V3
@@ -89,7 +89,7 @@ Seeed Studio XIAO RP2040 es compatible con la placa de expansión Seeed Studio X
   </thead>
   <tbody>
     <tr>
-      <td><strong>Conjunto de chips</strong></td>
+      <td><strong>Chipset</strong></td>
       <td colspan="2">
         <a href="https://www.raspberrypi.com/documentation/microcontrollers/silicon.html#rp2040">
           Raspberry Pi RP2040
@@ -106,7 +106,7 @@ Seeed Studio XIAO RP2040 es compatible con la placa de expansión Seeed Studio X
     </tr>
     <tr>
       <td><strong>Flash</strong></td>
-      <td colspan="2">2 MB de Flash integrada</td>
+      <td colspan="2">2 MB Flash integrada</td>
     </tr>
     <tr>
       <td><strong>Interfaz</strong></td>
@@ -160,7 +160,7 @@ Seeed Studio XIAO RP2040 es compatible con la placa de expansión Seeed Studio X
       <td><strong>Alimentación</strong></td>
       <td colspan="2">
         Tensión de entrada (Type-C): 5 V<br/>
-        Tensión de entrada (BAT): 5 V
+        Tensión de entrada (BAT): 3,7 V ~ 4,2 V
       </td>
     </tr>
     <tr>
@@ -187,10 +187,10 @@ Seeed Studio XIAO RP2040 es compatible con la placa de expansión Seeed Studio X
       <td><strong>Variantes</strong></td>
       <td>
         <a href="https://www.seeedstudio.com/Seeed-Studio-XIAO-RP2040-3PCS-p-5942.html">
-          Paquete de 3 unidades Seeed Studio XIAO RP2040
+          Seeed Studio XIAO RP2040 Pack de 3 unidades
         </a>
         <a href="https://www.seeedstudio.com/Seeed-Studio-XIAO-RP2040-Pre-Soldered-p-6333.html">
-          Seeed Studio XIAO RP2040 pre-soldado
+          Seeed Studio XIAO RP2040 con pines pre-soldados
         </a>
       </td>
       <td>Seeed Studio XIAO RP2040 Plus</td>
@@ -198,16 +198,20 @@ Seeed Studio XIAO RP2040 es compatible con la placa de expansión Seeed Studio X
   </tbody>
 </table>
 
-## Descripción general del hardware
+## Descripción del hardware
 
 <Tabs>
 <TabItem value="XIAO RP2040" label="XIAO RP2040" default>
 
-### Parte frontal de XIAO RP2040
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=rp2040" target="_blank" rel="noopener noreferrer">Explora el pinout interactivo</a>
+</div>
+
+### XIAO RP2040 - Parte frontal
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-RP2040/img/XIAO_RP2040_front_pinout.png" style={{width:1000, height:'auto'}}/></div>
 
-### Parte trasera de XIAO RP2040
+### XIAO RP2040 - Parte trasera
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-RP2040/img/XIAO_RP2040_back_pinout.png" style={{width:1000, height:'auto'}}/></div>
 
@@ -215,11 +219,15 @@ Seeed Studio XIAO RP2040 es compatible con la placa de expansión Seeed Studio X
 
 <TabItem value="XIAO RP2040 Plus" label="XIAO RP2040 Plus">
 
-### Parte frontal de XIAO RP2040 Plus
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=rp2040plus" target="_blank" rel="noopener noreferrer">Explora el pinout interactivo</a>
+</div>
+
+### XIAO RP2040 Plus - Parte frontal
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-RP2040/img/XIAO-RP2040-Plus-Front.png" style={{width:1000, height:'auto'}}/></div>
 
-### Parte trasera de XIAO RP2040 Plus
+### XIAO RP2040 Plus - Parte trasera
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-RP2040/img/XIAO-RP2040-Plus-Back.png" style={{width:1000, height:'auto'}}/></div>
 
@@ -228,19 +236,19 @@ Seeed Studio XIAO RP2040 es compatible con la placa de expansión Seeed Studio X
 
 :::caution
 Para los pines de E/S generales:
-El voltaje de trabajo del MCU es de 3,3 V. Un voltaje de entrada conectado a los pines de E/S generales puede causar daños al chip si es superior a 3,3 V.
+La tensión de trabajo del MCU es de 3,3 V. Una tensión de entrada conectada a los pines de E/S generales puede causar daños al chip si es superior a 3,3 V.
 
 Para los pines de alimentación:
 El circuito convertidor DC-DC integrado capaz de convertir 5 V en 3,3 V permite alimentar el dispositivo con una fuente de 5 V a través de VIN-PIN y 5V-PIN.
 
-Actualmente, XIAO RP2040 solo admite alimentación por batería y no puede conectarse a Type-C mientras hay una batería conectada, ya que puede suponer un riesgo de seguridad.
+XIAO RP2040 actualmente solo admite alimentación por batería y no puede conectarse a Type-C mientras haya una batería conectada, ya que puede suponer un riesgo de seguridad.
 
 Por favor, presta atención al usarlo, no levantes la cubierta de blindaje.
 :::
 
 ## **Mapa de pines**
 
-| Pin XIAO   | Función               | XIAO RP2040  | XIAO RP2040 Plus | Descripción                                                  |
+| Pin XIAO   | Función                | XIAO RP2040  | XIAO RP2040 Plus | Descripción                                                   |
 | :--------- | :--------------------- | :----------- | :---------------- | :----------------------------------------------------------- |
 | 5V         | VBUS                   | VBUS         | VBUS              | Entrada/salida de alimentación USB de 5 V                    |
 | GND        | GND                    | GND          | GND               | Tierra                                                       |
@@ -278,15 +286,15 @@ Por favor, presta atención al usarlo, no levantes la cubierta de blindaje.
 | USER_LED_R | Canal rojo             | GPIO17       | —                 | Control directo del canal rojo del LED RGB en XIAO RP2040    |
 | USER_LED_G | Canal verde            | GPIO16       | —                 | Control directo del canal verde del LED RGB en XIAO RP2040   |
 | USER_LED_G | Canal azul             | GPIO25       | —                 | Control directo del canal azul del LED RGB en XIAO RP2040    |
-| RGB_LED    | Datos WS2812B          | —            | GPIO12/NEOPIX     | Control de datos de color WS2812B de un solo cable           |
+| RGB_LED    | Datos WS2812B          | —            | GPIO12/NEOPIX     | Control de datos de color WS2812B de un solo hilo            |
 | RGB_EN     | Habilitación WS2812B   | —            | GPIO11            | Habilita la alimentación del WS2812B; no es un pin de datos de color |
 | User LED   | LED controlado por el usuario | —            | GPIO25            | LED de usuario independiente en XIAO RP2040 Plus             |
 | BAT_EN     | Habilitación de batería | —            | GPIO24            | Control de alimentación de batería en Plus                   |
 | CHARGE_LED | Indicador de carga     | —            | —                 | LED de estado de carga controlado por hardware; no es un GPIO de usuario |
 | SWDIO      | Depuración SWD         | SWDIO        | RP2040_SWDIO      | Datos de Serial Wire Debug                                   |
 | SWCLK      | Depuración SWD         | SWCLK        | RP2040_SWCLK      | Reloj de Serial Wire Debug                                   |
-| USB_D+     | USB                    | -            | USB_DP      | Datos positivos USB 1.1 de velocidad completa                |
-| USB_D-     | USB                    | -            | USB_DM      | Datos negativos USB 1.1 de velocidad completa                |
+| USB_D+     | USB                    | -            | USB_DP      | Datos positivos USB 1.1 Full-Speed                           |
+| USB_D-     | USB                    | -            | USB_DM      | Datos negativos USB 1.1 Full-Speed                           |
 
 ### Entrar en modo Bootloader
 
@@ -300,7 +308,7 @@ En este punto, el chip entra en modo Bootloader y el puerto de grabación vuelve
 
 ### Reinicio
 
-Si quieres reiniciar el Seeed Studio XIAO RP2040, realiza los siguientes pasos:
+Si deseas reiniciar el Seeed Studio XIAO RP2040, realiza los siguientes pasos:
 
 - Conecta el Seeed Studio XIAO RP2040 a tu ordenador.
 - Pulsa los pines **R** **una vez**.
@@ -423,7 +431,7 @@ Para aplicaciones de bajo consumo, desactiva **BAT_EN** después de completar la
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-RP2040/res/rp2040_plus_battery_detection.png" style={{width:800, height:'auto'}}/></div>
 <br/>
 
-## Visor de esquemáticos en línea
+## Visor online del esquema
 
 <div className="altium-ecad-viewer" data-project-src="https://files.seeedstudio.com/wiki/XIAO-RP2040/res/XIAO_RP2040_v1.22_SCH&PCB.zip" style={{borderRadius: '0px 0px 4px 4px', height: 500, borderStyle: 'solid', borderWidth: 1, borderColor: 'rgb(241, 241, 241)', overflow: 'hidden', maxWidth: 1280, maxHeight: 700, boxSizing: 'border-box'}}>
 </div>
@@ -434,14 +442,14 @@ Para aplicaciones de bajo consumo, desactiva **BAT_EN** después de completar la
 
 **Diseño de hardware**
 - **📄[Datasheet]** [Raspberry Pi RP2040 Datasheet](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/rp2040_datasheet.pdf )
-- **📄[Esquemático]** [XIAO RP2040 Schematic](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/Seeed-Studio-XIAO-RP2040-v1.3.pdf )
-- **🗃️[Archivos de diseño de PCB]** 
+- **📄[Esquema]** [XIAO RP2040 Schematic](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/Seeed-Studio-XIAO-RP2040-v1.3.pdf )
+- **🗃️[Archivos de diseño PCB]** 
   - [ XIAO RP2040 KiCad Project](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/XIAO_RP2040_v1.3_SCH&PCB_20260304.zip )
   - [XIAO RP2040 Eagle Project](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/XIAO_RP2040_v1.22_SCH&PCB.zip )
-- **🗃️[Librerías de diseño de PCB]** 
+- **🗃️[Librerías de diseño PCB]** 
   - [XIAO Series KiCad Footprints](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
   - [XIAO Series KiCad SCH Symbols](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
-- **📄[Diagrama de pines]** [XIAO RP2040 Pinout Sheet](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/XIAO-RP2040-pinout_sheet.xlsx )
+- **📄[Diagrama de pinout]** [XIAO RP2040 Pinout Sheet](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/XIAO-RP2040-pinout_sheet.xlsx )
 
 **Diseño mecánico**
 - **📄[Dimensiones 2D]** [XIAO RP2040 Dimension in DXF](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/XIAO-RP2040-DXF.zip )
@@ -451,14 +459,14 @@ Para aplicaciones de bajo consumo, desactiva **BAT_EN** después de completar la
 
 **Diseño de hardware**
 - **📄[Datasheet]** [Raspberry Pi RP2040 Datasheet](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/rp2040_datasheet.pdf )
-- **📄[Esquemático]** [XIAO RP2040 Plus Schematic](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/XIAO_RP2040-Plus_SCH.pdf )
-- **🗃️[Archivos de diseño de PCB]** 
+- **📄[Esquema]** [XIAO RP2040 Plus Schematic](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/XIAO_RP2040-Plus_SCH.pdf )
+- **🗃️[Archivos de diseño PCB]** 
   - [ XIAO RP2040 Plus KiCad Project](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/XIAO_RP2040-Plus_V1.0_SCH&PCB.zip)
   - [XIAO RP2040 Plus Eagle Project](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/XIAO_RP2040-Plus_V1.0_SCH&PCB.zip)
-- **🗃️[Librerías de diseño de PCB]** 
+- **🗃️[Librerías de diseño PCB]** 
   - [XIAO Series KiCad Footprints](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
   - [XIAO Series KiCad SCH Symbols](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
-- **📄[Diagrama de pines]** [XIAO RP2040 Plus Pinout Sheet](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/XIAO-RP2040-Plus-pinout.xlsx)
+- **📄[Diagrama de pinout]** [XIAO RP2040 Plus Pinout Sheet](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/XIAO-RP2040-Plus-pinout.xlsx)
 
 <JetsonLeadQuote
   buttonText="Request Quote of Customization"

@@ -1,5 +1,6 @@
 ---
 description: Demo showing Reachy Mini in compliant mode with gravity compensation, allowing the robot to follow gentle pushes and stay in place when released.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Compliant Mode Demo
 slug: /reachymini_examples_reachy_compliant_demo
 keywords:
@@ -15,7 +16,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_examples_reachy_compliant_demo/
 ---
 

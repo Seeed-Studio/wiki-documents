@@ -7,10 +7,10 @@ image: https://files.seeedstudio.com/wiki/Seeeduino-XIAO/img/get_sarted.webp
 slug: /Seeeduino-XIAO
 sku: 110010004, 102010388, 102010328
 last_update:
-  date: 6/30/2026
+  date: 10/12/2026
   author: shuxu hu
 createdAt: '2023-01-16'
-updatedAt: '2026-08-25'
+updatedAt: '2026-10-12'
 url: https://wiki.seeedstudio.com/Seeeduino-XIAO/
 ---
 
@@ -199,6 +199,10 @@ There are two documents on the usage of **Seeed Studio XIAO SAMD21** which focus
 <Tabs>
 <TabItem value="XIAO SAMD21" label="XIAO SAMD21" default>
 
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=samd21" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
+
 ### XIAO SAMD21 Front
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO/img/XIAO_SAMD21_front_pinout.png" style={{width:1000, height:'auto'}}/></div>
@@ -210,6 +214,10 @@ There are two documents on the usage of **Seeed Studio XIAO SAMD21** which focus
 </TabItem>
 
 <TabItem value="XIAO SAMD21 Plus" label="XIAO SAMD21 Plus">
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=samd21plus" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 ### XIAO SAMD21 Plus Front
 
@@ -461,7 +469,7 @@ On the XIAO SAMD21 Plus, the L (LED) pin has been removed. It is replaced by the
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO/img/gst_2.png" alt="pir" width={800} height="auto" /></p>
 
-‑ Replace the code with the snippet below. The pin for RGB_LED is PA27, which has been redefined as PIN_LED_RGB.
+‑ Replace the code with the snippet below. RGB_LED's data pin is PA27 (PIN_NEOPIXEL). The power-control pin is D11 — please add '#define NEOPIXEL_POWER 11' to your sketch.
 
 :::caution
 
@@ -471,6 +479,7 @@ The RGB LEDs may cause eye strain or injury if operated at excessive brightness;
 
 ```cpp
 #include <Adafruit_NeoPixel.h>
+#define NEOPIXEL_POWER 11
 
 #define NUMPIXELS 1
 
@@ -535,6 +544,11 @@ The maximum flash size is 8 KB. For more information, refer to the ATSAMD21G18A-
 :::
 
 ## Pin Multiplexing
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=samd21" target="_blank" rel="noopener noreferrer">Explore XIAO SAMD21 Interactive Pinout</a>
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=samd21plus" target="_blank" rel="noopener noreferrer">Explore XIAO SAMD21 Plus Interactive Pinout</a>
+</div>
 
 We don't need to configure the pins ourselves, after using the pins, you can call a function directly.
 
@@ -899,7 +913,6 @@ For low-power applications, disable **BAT_EN** after the battery voltage measure
 
 **Mechanical Design**
 - **📄[2D Dimensions]** [XIAO Dimension in DXF](https://files.seeedstudio.com/wiki/Seeeduino-XIAO/res/102010328_Seeeduino_XIAO_Dimension.rar )
-- **📄[3D Model]** [XIAO SAMD21 Plus 3D Model](https://files.seeedstudio.com/wiki/Seeeduino-XIAO/res/seeeduino-xiao-samd21-3d-model.zip )
 
 <JetsonLeadQuote
   buttonText="Request Quote of Customization"

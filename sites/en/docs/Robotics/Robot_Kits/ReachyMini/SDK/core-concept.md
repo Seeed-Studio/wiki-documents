@@ -1,5 +1,6 @@
 ---
 description: Core concepts and architecture documentation for Reachy Mini covering coordinate systems, safety limits, motor modes, and software architecture.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Core Concepts & Architecture
 slug: /reachymini_sdk_core-concept
 keywords:
@@ -16,7 +17,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_sdk_core-concept/
 ---
 

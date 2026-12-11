@@ -1,5 +1,5 @@
 ---
-description: This wiki introduces the product features, specifications and hardware overview of the Seeed AGX Orin Dev Kit (reComputer Classic J501), how to flash the JetPack 7.2 system image, and how to use interfaces such as M.2 Key M/E, 10GbE Ethernet, USB, the 40-pin expansion header (GPIO/I2C/SPI/UART/CAN/PWM), camera, audio, PCIe and RTC, helping you quickly get started with edge AI and embodied AI development based on Jetson AGX Orin.
+description: This wiki introduces the product features, specifications and hardware overview of the Seeed AGX Orin Dev Kit (reComputer Classic J501), how to flash JetPack 7.2 or 6.2.2 system images, and how to use interfaces such as M.2 Key M/E, 10GbE Ethernet, USB, the 40-pin expansion header (GPIO/I2C/SPI/UART/CAN/PWM), camera, audio, PCIe and RTC, helping you quickly get started with edge AI and embodied AI development based on Jetson AGX Orin.
 title: reComputer Classic J501 Getting Started
 tags:
   - reComputer Classic J501
@@ -12,16 +12,16 @@ image: https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/1000061
 slug: /ai_robotics_seeed_agx_orin_dev_kit_getting_started
 sku: 100003716,100006184
 last_update:
-  date: 08/10/2026
+  date: 12/01/2026
   author: Zuhao
 createdAt: '2026-05-26'
-updatedAt: '2026-08-10'
+updatedAt: '2026-12-01'
 url: https://wiki.seeedstudio.com/ai_robotics_seeed_agx_orin_dev_kit_getting_started/
 ---
 
 # Flash JetPack and Interfaces Usage | reComputer Classic J501
 
-The reComputer Classic J501 is a high-performance, compact edge AI computer built around the NVIDIA® Jetson AGX Orin™ module (32GB/64GB), delivering up to 275 TOPS of AI performance as a drop-in replacement for the NVIDIA Jetson AGX Orin Developer Kit. It features 1x 10GbE Ethernet, 4x USB 3.2 Type-A ports, M.2 Key M (NVMe Gen4) and Key E (WiFi/BT) slots, a PCIe expansion slot, a 40-pin expansion header, and 8-lane MIPI CSI camera expansion, providing edge-side inference capabilities for workloads such as large model deployment, Vision-Language Navigation (VLN), and Vision-Language Action (VLA).
+The reComputer Classic J501 is a high-performance, compact edge AI computer built around the NVIDIA® Jetson AGX Orin™ module (32GB/64GB), delivering up to 241 TOPS on J5011 (32GB, JetPack 7.2 Super mode) and 275 TOPS on J5012 (64GB) as a drop-in replacement for the NVIDIA Jetson AGX Orin Developer Kit. It features 1x 10GbE Ethernet, 4x USB 3.2 Type-A ports, M.2 Key M (NVMe Gen4) and Key E (WiFi/BT) slots, a PCIe expansion slot, a 40-pin expansion header, and 8-lane MIPI CSI camera expansion, providing edge-side inference capabilities for workloads such as large model deployment, Vision-Language Navigation (VLN), and Vision-Language Action (VLA).
 
 The product supports JetPack 7.2 (compatible with JetPack 6.2), supports flashing the official NVIDIA BSP and system updates via `sudo apt upgrade`, and is compatible with toolchains and frameworks including CUDA, TensorRT, DeepStream, Isaac ROS, PyTorch, and ROS 2/1, accelerating the development of edge AI systems such as autonomous robots, intelligent vision, and multi-sensor fusion.
 
@@ -40,7 +40,7 @@ The product supports JetPack 7.2 (compatible with JetPack 6.2), supports flashin
 
 ## Key Features
 
-- **High-Performance AI**: Equipped with the Jetson AGX Orin 32/64GB module, Ampere architecture GPU + NVDLA v2.0, up to 275 TOPS (INT8), targeting large language model deployment and Embodied AI applications
+- **High-Performance AI**: Equipped with the Jetson AGX Orin 32/64GB module, Ampere architecture GPU + NVDLA v2.0, up to 241 TOPS on J5011 with JetPack 7.2 Super mode or 275 TOPS on J5012 (INT8), targeting large language model deployment and Embodied AI applications
 - **Fully Compatible with the NVIDIA Jetson Ecosystem**: Supports flashing the official NVIDIA BSP, `sudo apt upgrade` system updates, and environment setup via SDK Manager; CUDA / TensorRT / DeepStream work out of the box
 - **Rich Connectivity**: M.2 Key M (NVMe Gen4) + M.2 Key E (WiFi/BT); 1x 10GbE; 4x USB 3.2 Type-A; 2x USB Type-C (Power / Recovery)
 - **Full-Featured Expansion**: PCIe slot (x8 electrical); 40-pin header (I2C, I2S, SPI, UART, GPIO, CAN, PWM); 8x CSI camera BTB connectors
@@ -54,7 +54,7 @@ The product supports JetPack 7.2 (compatible with JetPack 6.2), supports flashin
 | Item          | reComputer Classic J501 (32G / J5011)                 | reComputer Classic J501 (64G / J5012)                  |
 | ------------- | ----------------------------------------------------- | ------------------------------------------------------ |
 | Module        | NVIDIA Jetson AGX Orin 32GB                           | NVIDIA Jetson AGX Orin 64GB                            |
-| AI Performance | 200 TOPS (INT8)                                      | 275 TOPS (INT8)                                        |
+| AI Performance | 241 TOPS (INT8, Super mode)                                      | 275 TOPS (INT8)                                        |
 | GPU           | 1792-core NVIDIA Ampere, 56 Tensor Cores              | 2048-core NVIDIA Ampere, 64 Tensor Cores               |
 | CPU           | 8-core Arm Cortex-A78AE, 2MB L2 + 4MB L3              | 12-core Arm Cortex-A78AE, 3MB L2 + 6MB L3              |
 | Memory        | 32GB 256-bit LPDDR5 @ 204.8 GB/s                      | 64GB 256-bit LPDDR5 @ 204.8 GB/s                       |
@@ -62,7 +62,11 @@ The product supports JetPack 7.2 (compatible with JetPack 6.2), supports flashin
 | Video Decode (H.265) | 1×8K30 \| 2×4K60 \| 4×4K30 \| 9×1080p60 \| 18×1080p30 | 1×8K30 \| 3×4K60 \| 7×4K30 \| 11×1080p60 \| 22×1080p30 |
 | DL / Vision Accelerator | 2× NVDLA v2.0 / PVA v2.0                      | 2× NVDLA v2.0 / PVA v2.0                               |
 | Onboard Storage | 64GB eMMC 5.1                                       | 64GB eMMC 5.1                                          |
-| Power         | 15W – 40W                                             | 15W – 60W                                              |
+| Power         | 15W – 60W (Super mode)                                             | 15W – 60W                                              |
+
+:::note
+The J5011 figures above apply to **JetPack 7.2 Super mode**, using a Super-enabled BSP and the corresponding power profile. The 241 TOPS figure is peak sparse INT8 performance. The 15–60 W range describes the **module power budget**; the carrier board and peripherals add to total system power. See the [J5011 product specifications](https://www.seeedstudio.com/reComputer-Classic-J5011-p-6880.html) and [NVIDIA power-mode and module TDP documentation](https://docs.nvidia.com/jetson/archives/r39.2/DeveloperGuide/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html).
+:::
 
 ### Carrier Board Specifications
 
@@ -146,6 +150,12 @@ Please refer to the table below to prepare the host machine.
         <td> ✅ </td>
         <td> ✅ </td>
     </tr>
+    <tr>
+        <td> JetPack 6.2.2 </td>
+        <td> ✅ </td>
+        <td> ✅ </td>
+        <td> — </td>
+    </tr>
   </tbody>
 </table>
 
@@ -179,6 +189,17 @@ Here, we need to download the system image to our Ubuntu PC corresponding to the
       <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQCQ4t5XnL9sS7StIWTe2d08AQy2N6Su32eg5pZ3IrvfFBs">Download</a></td>
       <td>55e2acfbec97313dbacb04c80c668442<br />2e169c1e5299228d424f8807bd7be4bd</td>
     </tr>
+    <tr>
+      <td rowSpan={2}>6.2.2</td>
+      <td>AGX Orin 64GB (J5012)</td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBGLAbtol-5Tabv8UHZ115dAdM4GiHvKgHWH0_8wzV3DfY">Download</a></td>
+      <td>Not provided</td>
+    </tr>
+    <tr>
+      <td>AGX Orin 32GB (J5011)</td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQB38PmJccA9QIwcmEPXLMm-AZNBKqdpwBOXBTW44fJv9Ls">Download</a></td>
+      <td>Not provided</td>
+    </tr>
   </tbody>
 </table>
 </div>
@@ -193,6 +214,8 @@ The JetPack image files are large and may take around 60 minutes to download. Pl
 
 :::info
 To verify the integrity of the downloaded firmware, you can compare the SHA256 hash value.
+
+SHA256 values for the JetPack 6.2.2 images have not been provided.
 
 On an Ubuntu host machine, open the terminal and run the command `sha256sum <File>` to obtain the SHA256 hash value of the downloaded file. If the resulting hash matches the SHA256 hash provided in the wiki, it confirms that the firmware you downloaded is complete and intact.
 

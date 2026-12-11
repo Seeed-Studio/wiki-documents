@@ -1,6 +1,6 @@
 ---
-description: Este tutorial muestra cómo usar rebot_control con MotorBridge y bus CAN para control de posición MIT en el reBot Arm B601-RS, incluyendo control del gripper, protección de temperatura y retorno seguro a cero.
-title: Introducción al control de posición MIT en reBot Arm B601-RS
+description: Este tutorial muestra cómo usar rebot_control con MotorBridge y bus CAN para el control de posición MIT en el reBot Arm B601-RS, incluyendo control del efector final, protección de temperatura y retorno seguro a cero.
+title: SDK de motor B601-RS
 keywords:
   - reBot
   - B601-RS
@@ -8,21 +8,39 @@ keywords:
   - MotorBridge
   - RobStride
   - CAN
-  - robot arm
-  - gripper
-  - temperature protection
-image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.png
+  - brazo robótico
+  - efector final
+  - protección de temperatura
+image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp
 slug: /rebot_arm_b601_rs_mit_control
 sku: 100019336
 last_update:
   date: 2026-08-10
   author: LiJie
 createdAt: '2026-08-04'
-updatedAt: '2026-08-11'
+updatedAt: '2026-09-22'
 url: https://wiki.seeedstudio.com/es/rebot_arm_b601_rs_mit_control/
 ---
+import '/src/css/rebot-wiki-style.css';
 
-# Introducción al control de posición MIT en reBot Arm B601-RS
+
+# Control de Posición MIT del reBot Arm B601-RS
+
+<div align="center">
+    <img width={800}
+    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" />
+</div>
+
+<div className="rebot-buy-button-group">
+  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
+  <a className="rebot-buy-button" href="https://www.seeedstudio.com/reBot-Arm-B601-RS-Disassembly-Kit-Version-with-Power-Supply-Bundle.html" target="_blank" rel="noopener noreferrer">
+    <span>Consigue uno ahora</span>
+    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
+      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
+      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
+    </svg>
+  </a>
+</div>
 
 <p align="center">
     <a href="https://github.com/LAN-GER/rebot_control/blob/main/LICENSE">
@@ -34,16 +52,14 @@ url: https://wiki.seeedstudio.com/es/rebot_arm_b601_rs_mit_control/
 </p>
 
 <p align="center">
-  <strong>6+1 GDL · RobStride · CAN @ 1 Mbps · Control de posición MIT · Protección de temperatura · Retorno seguro a cero · API de Python de código abierto</strong>
+  <strong>6+1 DOF · RobStride · CAN @ 1 Mbps · Control de Posición MIT · Protección de Temperatura · Retorno Seguro a Cero · API de Python de código abierto</strong>
 </p>
-
-![traj_sim_geodesic](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.png)
 
 [MotorBridge](https://github.com/motorbridge/motorbridge) es un SDK CAN en Python para motores RobStride / Damiao. [rebot_control](https://github.com/LAN-GER/rebot_control) lo envuelve con una API de control de posición MIT para el **reBot Arm B601-RS**: configuración YAML, límites de velocidad por articulación, protección de temperatura MOS de tres niveles y retorno suave a cero mediante Esc / Ctrl+C / `stop()`.
 
 Este tutorial te guía a través de: configuración del entorno → configuración de CAN → ejecución de ejemplos → uso del paquete como biblioteca.
 
-:::caution Aviso de seguridad importante
+:::caution Aviso Importante de Seguridad
 - **Este proyecto solo proporciona APIs de control — sin límites de articulación por software ni límites de espacio de trabajo.** Los ángulos objetivo que configures se envían directamente a los motores.
 - **Mantén el brazo dentro de aproximadamente el 70% de su espacio de trabajo.** Permanecer más allá del espacio de trabajo durante períodos prolongados puede activar la protección contra bloqueo en la articulación 2 y el brazo puede caer.
 - En el primer uso, haz pruebas con **ángulos pequeños y bajas velocidades**, y mantén el espacio de trabajo libre de personas y obstáculos.
@@ -63,7 +79,7 @@ Este tutorial te guía a través de: configuración del entorno → configuraci�
    Monitorización en tiempo real de la temperatura MOS: alarma y continuar → sobretemperatura con retorno lento a cero y luego deshabilitar → deshabilitado de emergencia (sin retorno a cero).
 
 4. **Salida segura y retorno a cero**  
-   Esc / Ctrl+C / `arm.stop()` activan un retorno a cero tipo smoothstep; un segundo Ctrl+C durante el retorno a cero aborta inmediatamente y deshabilita los motores.
+   Esc / Ctrl+C / `arm.stop()` activan un retorno a cero suave tipo smoothstep; un segundo Ctrl+C durante el retorno a cero aborta inmediatamente y deshabilita los motores.
 
 5. **Configuración basada en YAML**  
    Canal CAN, umbrales de temperatura, parámetros de retorno a cero y `kp`/`kd` del motor se encuentran en `config/rebotarm_rs.yaml` — ajusta sin cambiar código.
@@ -79,17 +95,17 @@ El hardware para este tutorial es proporcionado por [Seeed Studio](https://www.s
 
 | Parámetro | Especificación |
 |-----------|---------------|
-| Modelo de brazo | Kit ensamblado reBot Arm B601-RS con gripper |
-| GDL | 6+1 (incluyendo gripper) |
+| Modelo de brazo | reBot Arm B601-RS Kit ensamblado con gripper |
+| DOF | 6+1 (incluyendo gripper) |
 | Radio de trabajo | 754.7 mm (con gripper) / 587.5 mm (sin gripper) |
 | Carga útil | Nominal 2.5 kg / Máx 5 kg |
-| Rango de articulación | J1: ±150° / J2: 220° ~ 0° / J3: 220° ~ 0° / J4: ±90° / J5: ±90° / J6: ±180° / Gripper: 345° ~ 0° |
+| Rango de articulaciones | J1: ±150° / J2: 220° ~ 0° / J3: 220° ~ 0° / J4: ±90° / J5: ±90° / J6: ±180° / Gripper: 345° ~ 0° |
 | Repetibilidad | 0.1 mm |
 | Peso | 6.7 kg |
 | Servomotores | RobStride 06 × 3 / RobStride 00 × 4 (incluyendo gripper) |
 | Comunicación | Bus CAN @ 1 Mbps |
-| Tensión de alimentación | CC 48V |
-| Fuente de alimentación | CC 48V 15A |
+| Tensión de alimentación | DC 48V |
+| Fuente de alimentación | DC 48V 15A |
 | Temperatura de funcionamiento | -20°C ~ 50°C |
 | Control | PC |
 
@@ -107,7 +123,7 @@ El hardware para este tutorial es proporcionado por [Seeed Studio](https://www.s
 
 ### Capacidades de software (este repositorio)
 
-| Función | Estado |
+| Capacidad | Estado |
 |------------|--------|
 | Control de posición MIT | ✅ |
 | Límites de velocidad por articulación | ✅ |
@@ -115,7 +131,7 @@ El hardware para este tutorial es proporcionado por [Seeed Studio](https://www.s
 | Monitorización de temperatura MOS y protección de tres niveles | ✅ |
 | Retorno seguro a cero / deshabilitado de emergencia | ✅ |
 | Configuración YAML | ✅ |
-| API de biblioteca Python | ✅ |
+| API de biblioteca en Python | ✅ |
 | Cinemática directa / inversa (Pinocchio) | ❌ (ver [reBotArm_control_py](https://github.com/Seeed-Projects/reBotArm_control_py)) |
 | Simulación MeshCat | ❌ (ver repositorio anterior) |
 
@@ -140,7 +156,7 @@ El hardware para este tutorial es proporcionado por [Seeed Studio](https://www.s
 |------|-----|----------|
 | reBot Arm B601-RS | 1 | ✅ |
 | Adaptador CAN (CANABLE / PCAN-USB, etc.) | 1 | ✅ |
-| Fuente de alimentación (CC 48V 15A) | 1 | ✅ |
+| Fuente de alimentación (DC 48V 15A) | 1 | ✅ |
 | Cable USB-C | 1 | ✅ |
 | Gripper | 1 | ✅ |
 
@@ -151,7 +167,7 @@ El hardware para este tutorial es proporcionado por [Seeed Studio](https://www.s
 | **Python** | 3.10+ |
 | **SO** | Ubuntu 22.04+ (recomendado) |
 | **Interfaz CAN** | `can0` por defecto |
-| **Alimentación** | CC 48V 15A |
+| **Alimentación** | DC 48V 15A |
 | **Dependencias** | `motorbridge`, `pyyaml`; opcional `pynput` (tecla Esc) |
 
 ---
@@ -250,7 +266,7 @@ Capas:
 ### Control MIT y suavizado de velocidad
 
 - `control_hz` (200 Hz por defecto) establece **solo la frecuencia de envío de comandos**.
-- La velocidad real de movimiento proviene de `set_max_speeds([...])` (grados/s).
+- La velocidad real de movimiento proviene de `set_max_speeds([...])` (deg/s).
 - `set_joint_angles()` solo actualiza los **objetivos**; el bucle de control incrementa los **ángulos de comando** hacia los objetivos bajo el límite de velocidad.
 
 :::tip
@@ -259,32 +275,32 @@ Si llamas a `stop()` inmediatamente después de establecer los objetivos, puede 
 
 ### Secuencia de conexión y habilitación
 
-Dentro de `connect()`, el orden es: **registrar motores → cambiar a modo MIT → habilitar → leer posiciones mecánicas actuales** (para inicializar los objetivos y evitar un salto repentino después de habilitar). El `mechPos (0x7019)` de RobStride se puede leer de forma fiable después de habilitar.
+Dentro de `connect()`, el orden es: **registrar motores → cambiar al modo MIT → habilitar → leer posiciones mecánicas actuales** (para inicializar los objetivos y evitar un salto repentino después de habilitar). RobStride `mechPos (0x7019)` se puede leer de forma fiable después de habilitar.
 
 Para lectura pasiva de posición (Tutorial 5), llama a `disable_motors()` después de `connect()` para que puedas mover el brazo a mano y seguir leyendo ángulos.
 
 ### Protección de temperatura de tres niveles
 
-| Umbral (por defecto) | Comportamiento |
+| Umbral (predeterminado) | Comportamiento |
 |---------------------|----------|
-| ≥ 80°C | Alarma de temperatura (una vez por motor por cruce de sobretemperatura), continuar en funcionamiento |
-| ≥ 125°C | Detener el movimiento, retorno lento a cero a velocidad pico térmica y luego deshabilitar |
+| ≥ 80°C | Alarma de temperatura (una vez por motor por cada cruce de sobretemperatura), continúa funcionando |
+| ≥ 125°C | Detener el movimiento, retorno lento a cero a velocidad térmica máxima, luego deshabilitar |
 | ≥ 140°C | Deshabilitado de emergencia inmediato, **sin retorno a cero** |
 
-### Retorno seguro a cero
+### Retorno a cero seguro
 
-El retorno a cero utiliza una trayectoria **smoothstep**. Duración:
+El retorno a cero usa una trayectoria **smoothstep**. Duración:
 
 ```
 duration = max(min_time_s, per-joint time estimated from peak speed)
 ```
 
-La velocidad máxima es `max_speed_deg_s` (normal) o `thermal_max_speed_deg_s` (térmica). Ambas tienen como valor predeterminado **30°/s**; `min_time_s` tiene como valor predeterminado **3.0 s**.
+La velocidad máxima es `max_speed_deg_s` (normal) o `thermal_max_speed_deg_s` (térmica). Ambas son por defecto **30°/s**; `min_time_s` tiene como valor predeterminado **3.0 s**.
 
 | Método de salida | Comportamiento |
 |-------------|----------|
 | Esc / primer Ctrl+C / `arm.stop()` | Retorno lento a cero → deshabilitar → cerrar CAN |
-| Segundo Ctrl+C durante el retorno a cero | Aborta el retorno a cero y deshabilita inmediatamente |
+| Segundo Ctrl+C durante el retorno a cero | Abortar el retorno a cero y deshabilitar inmediatamente |
 | Error de comunicación | Deshabilitado de emergencia, sin retorno a cero |
 
 ### Unidades
@@ -292,7 +308,7 @@ La velocidad máxima es `max_speed_deg_s` (normal) o `thermal_max_speed_deg_s` (
 | Contexto | Unidades |
 |---------|-------|
 | API externa (ángulos, velocidades) | grados, deg/s |
-| Internos de MotorBridge MIT | radianes, rad/s |
+| Internos MIT de MotorBridge | radianes, rad/s |
 
 ---
 
@@ -309,11 +325,11 @@ Ejecuta todos los ejemplos desde la **raíz del proyecto**. Cada script document
 | 5. Leer posiciones | `examples/read_joint_angles.py` | `python3 examples/read_joint_angles.py` |
 | 6. Opciones de parada | `examples/stop_options.py` | `python3 examples/stop_options.py default` |
 | 7. Estructura del programa | `examples/recommended_structure.py` | `python3 examples/recommended_structure.py` |
-| Demostración completa | `examples/mit_position_control.py` | `python3 examples/mit_position_control.py` |
+| Demo completa | `examples/mit_position_control.py` | `python3 examples/mit_position_control.py` |
 
 ### 1. Inicio rápido (`quick_start.py`)
 
-**Movimiento esperado**: J1 se mueve a +20° a ~15°/s; las demás articulaciones y la pinza permanecen en 0°; luego retorno lento a cero y deshabilitar.
+**Movimiento esperado**: J1 se mueve a +20° a ~15°/s; las otras articulaciones y la pinza permanecen en 0°; luego retorno lento a cero y deshabilitar.
 
 ```bash
 python3 examples/quick_start.py
@@ -322,7 +338,7 @@ python3 examples/quick_start.py
 Flujo: `start()` → `set_max_speeds()` → `set_joint_angles()` → **esperar al movimiento** → `stop()`.
 
 <div class="video-container">
-<iframe width="900" height="600" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/cn_reBot_Arm_B601_RS_control_mit/V2.0/quick_start/quick_start.mp4" title="Demostración en video - Inicio rápido" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="900" height="600" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/cn_reBot_Arm_B601_RS_control_mit/V2.0/quick_start/quick_start.mp4" title="Video demo - Quick start" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 ---
@@ -352,12 +368,12 @@ Notas:
 - **Temperatura**: lee `arm.last_temperatures`; no necesitas sondear el bus CAN tú mismo.
 
 <div class="video-container">
-<iframe width="900" height="600" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/cn_reBot_Arm_B601_RS_control_mit/V2.0/monitor_status/monitor_status.mp4" title="Demostración en video - Monitorizar estado" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="900" height="600" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/cn_reBot_Arm_B601_RS_control_mit/V2.0/monitor_status/monitor_status.mp4" title="Video demo - Monitor status" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 ---
 
-### 4. Ajuste de una sola articulación y pinza (`single_joint_adjust.py`)
+### 4. Ajuste de articulación única y pinza (`single_joint_adjust.py`)
 
 ```bash
 python3 examples/single_joint_adjust.py
@@ -372,7 +388,7 @@ python3 examples/single_joint_adjust.py
 `joint_id`: 1–6 son articulaciones del brazo; **7 es la pinza (ID CAN 7)**.
 
 <div class="video-container">
-<iframe width="900" height="600" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/cn_reBot_Arm_B601_RS_control_mit/V2.0/single_joint_adjust/single_joint_adjust.mp4" title="Demostración en video - Articulación única y pinza" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="900" height="600" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/cn_reBot_Arm_B601_RS_control_mit/V2.0/single_joint_adjust/single_joint_adjust.mp4" title="Video demo - Single joint and gripper" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 ---
@@ -385,10 +401,10 @@ python3 examples/read_joint_angles.py
 
 **Movimiento esperado**:
 
-1. `connect()`: cambia al modo MIT y habilita (establece la comunicación), lee los ángulos actuales como semillas de objetivo.
-2. `disable_motors()`: deshabilita inmediatamente para que puedas mover el brazo a mano.
+1. `connect()`: cambiar al modo MIT y habilitar (establecer comunicación), leer los ángulos actuales como valores iniciales de objetivo.
+2. `disable_motors()`: deshabilitar inmediatamente para que puedas mover el brazo a mano.
 3. La terminal imprime los ángulos reales de las articulaciones a ~**30 Hz**; los valores deberían cambiar cuando muevas el brazo.
-4. Pulsa **Ctrl+C** para salir; `stop(return_to_zero=False)` cierra el bus CAN **sin retorno a cero**.
+4. Pulsa **Ctrl+C** para salir; `stop(return_to_zero=False)` cierra CAN **sin retorno a cero**.
 
 Este ejemplo **no** llama a `start()`, por lo que no se ejecuta ningún hilo de control MIT y no se envían objetivos de movimiento.
 
@@ -411,7 +427,7 @@ arm.stop(return_to_zero=False, wait=True)
 :::
 
 <div class="video-container">
-<iframe width="900" height="600" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/cn_reBot_Arm_B601_RS_control_mit/V2.0/read_joint/read_joint_angles.mp4" title="Demostración en video - Leer posiciones reales" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="900" height="600" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/cn_reBot_Arm_B601_RS_control_mit/V2.0/read_joint/read_joint_angles.mp4" title="Video demo - Read actual positions" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 ---
@@ -432,7 +448,7 @@ python3 examples/stop_options.py emergency    # emergency disable, no return-to-
 :::
 
 <div class="video-container">
-<iframe width="900" height="600" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/cn_reBot_Arm_B601_RS_control_mit/V2.0/stop_options/stop_options.mp4" title="Demostración en video - Opciones de parada" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="900" height="600" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/cn_reBot_Arm_B601_RS_control_mit/V2.0/stop_options/stop_options.mp4" title="Video demo - Stop options" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 ---
@@ -447,7 +463,7 @@ python3 examples/recommended_structure.py
 
 ---
 
-### Demostración completa de parámetros (`mit_position_control.py`)
+### Demo completa de parámetros (`mit_position_control.py`)
 
 Edita `TARGET_ANGLES` (longitud 7) y `JOINT_SPEEDS_DEG_S` al principio del archivo, luego ejecuta:
 
@@ -458,11 +474,11 @@ python3 examples/mit_position_control.py
 Predeterminado: J1 → +50° (20°/s), las demás y la pinza en 0°; la terminal muestra objetivo / enviado / temperatura; Esc / Ctrl+C sale con retorno a cero.
 
 :::danger
-El brazo puede moverse rápidamente en modo MIT. Mantén a las personas y el equipo alejados, y permanece dentro de aproximadamente el 70% del espacio de trabajo.
+El brazo puede moverse rápidamente en modo MIT. Mantén a las personas y al equipo alejados, y permanece dentro de aproximadamente el 70% del espacio de trabajo.
 :::
 
 <div class="video-container">
-<iframe width="900" height="600" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/cn_reBot_Arm_B601_RS_control_mit/V2.0/mit_position_control/mit_position_control.mp4" title="Demostración en video - Demostración completa de parámetros" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="900" height="600" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/cn_reBot_Arm_B601_RS_control_mit/V2.0/mit_position_control/mit_position_control.mp4" title="Video demo - Full parameter demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 ---
@@ -523,7 +539,7 @@ arm.stop(return_to_zero=False, wait=True)  # close CAN, no return-to-zero
 create → start() → set_max_speeds() → set_joint_angles() / set_joint_angle() → … → stop()
 ```
 
-**Lectura pasiva de posición** (sin movimiento comandado):
+**Lectura pasiva de posición** (sin movimiento ordenado):
 
 ```
 create → connect() → disable_motors() → read_joint_angles() → … → stop(return_to_zero=False)
@@ -533,41 +549,41 @@ create → connect() → disable_motors() → read_joint_angles() → … → st
 
 | Método / atributo | Descripción |
 |--------------------|-------------|
-| `connect()` | Conecta CAN, modo MIT, habilita, lee los ángulos actuales; llamado automáticamente por `start()` |
-| `disable_motors()` | Deshabilita todos los motores sin cerrar el bus CAN (para lectura pasiva) |
-| `start(enable_esc=True, install_signal_handlers=True)` | Inicia los hilos de control y de temperatura |
+| `connect()` | Conecta CAN, modo MIT, habilita, lee ángulos actuales; se llama automáticamente mediante `start()` |
+| `disable_motors()` | Deshabilita todos los motores sin cerrar CAN (para lectura pasiva) |
+| `start(enable_esc=True, install_signal_handlers=True)` | Inicia los hilos de control y temperatura |
 | `set_joint_angles(angles_deg)` | Establece 7 ángulos objetivo (grados) |
 | `set_joint_angle(joint_id, angle_deg)` | Establece una articulación / pinza (1–7) |
-| `set_max_speeds(speeds_deg_s)` | Establece 7 velocidades máximas (deg/s) |
+| `set_max_speeds(speeds_deg_s)` | Establece 7 velocidades máximas (grados/s) |
 | `get_target_angles()` / `get_command_angles()` | Ángulos objetivo / de comando suavizados |
 | `read_joint_angles()` | Lectura síncrona de posiciones mecánicas reales (grados); usa CAN |
-| `last_temperatures` | Temperatura del MOS por motor |
-| `is_stopped` | Indica si la parada segura ha finalizado |
-| `stop(return_to_zero=True, wait=True)` | Detiene (retorno a cero por defecto) |
+| `last_temperatures` | Temperatura MOS por motor |
+| `is_stopped` | Indica si el apagado seguro ha finalizado |
+| `stop(return_to_zero=True, wait=True)` | Detiene (vuelve a cero por defecto) |
 | `request_stop(..., emergency=True)` | Parada avanzada / deshabilitado de emergencia |
 
 Constantes exportadas: `GRIPPER_MOTOR_ID = 7`, `GRIPPER_JOINT_ID = 7`.
 
 ---
 
-## Preguntas frecuentes
+## Preguntas frecuentes (FAQ)
 
 - **`Permission denied` / no se puede abrir can0**  
-  Asegúrate de que la interfaz CAN esté `up` y de que tu usuario pueda acceder a los dispositivos de red. Usa `sudo` para `ip link` si es necesario, o revisa las reglas de udev.
+  Asegúrate de que la interfaz CAN esté `up` y de que tu usuario pueda acceder a dispositivos de red. Usa `sudo` para `ip link` si es necesario, o revisa las reglas de udev.
 
 - **Sin respuesta del motor / fallo al habilitar**  
-  1. Confirma que la velocidad de transmisión es 1 Mbps;  
-  2. Confirma que `channel`, `host_id` y los IDs de los motores en `config/rebotarm_rs.yaml` coinciden con el hardware;  
+  1. Confirma que la tasa de bits es 1 Mbps;  
+  2. Confirma que `channel`, `host_id` y los IDs de motor en `config/rebotarm_rs.yaml` coinciden con el hardware;  
   3. Vuelve a ejecutar `ip link` después de reconectar el USB CAN.
 
 - **Se establecen ángulos pero el brazo apenas se mueve**  
   `set_joint_angles()` solo actualiza los objetivos. Establece `set_max_speeds()` razonables y espera hasta que los ángulos de comando se acerquen a los objetivos antes de `stop()`. Consulta `examples/quick_start.py`.
 
 - **La pinza no se mueve**  
-  La pinza es **J7 / CAN ID 7**. Pasa **7 valores** a `set_joint_angles` (el último es la pinza), o usa `set_joint_angle(7, angle)`.
+  La pinza es **J7 / ID CAN 7**. Pasa **7 valores** a `set_joint_angles` (el último es la pinza), o usa `set_joint_angle(7, angle)`.
 
 - **Tiempo de espera al leer posición / no se pueden leer ángulos**  
-  `mechPos` se puede leer de forma fiable en modo MIT después de habilitar. El tutorial 5 usa `connect()` y luego `disable_motors()` para que puedas mover el brazo a mano y seguir leyendo. Si `ensure_mode` o las lecturas de parámetros agotan el tiempo de espera, revisa el cableado CAN, la terminación y la alimentación de los motores.
+  `mechPos` se puede leer de forma fiable en modo MIT después de habilitar. El Tutorial 5 usa `connect()` y luego `disable_motors()` para que puedas mover el brazo a mano y seguir leyendo. Si `ensure_mode` o las lecturas de parámetros agotan el tiempo de espera, revisa el cableado CAN, la terminación y la alimentación de los motores.
 
 - **Spam de alarma de temperatura**  
   Las alarmas se disparan por flancos con histéresis: una alarma por motor por evento de sobretemperatura; se vuelve a alarmar solo después de que la temperatura baje por debajo de `alarm_c - 2°C`.

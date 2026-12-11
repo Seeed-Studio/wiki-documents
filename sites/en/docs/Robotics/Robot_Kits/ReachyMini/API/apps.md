@@ -1,5 +1,6 @@
 ---
 description: Complete API reference for Reachy Mini apps including core app classes, app management, app information, app assistant, and app sources.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Apps API Reference
 slug: /reachymini_api_apps
 keywords:
@@ -16,7 +17,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-02-27'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_api_apps/
 ---
 

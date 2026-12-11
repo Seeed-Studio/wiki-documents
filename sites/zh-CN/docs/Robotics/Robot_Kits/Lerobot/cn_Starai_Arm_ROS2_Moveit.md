@@ -1,6 +1,6 @@
 ---
 description: 本维基提供的是 Starai Arm 机械臂ROS2 Moveit 使用教程。
-title: StarAi 机械臂ROS2 Moveit
+title: StarAi 和 ROS2 Moveit
 keywords:
   - Moveit
   - ROS2
@@ -12,7 +12,7 @@ last_update:
   date: 8/1/2025
   author: LiShanghang
 createdAt: '2025-07-31'
-updatedAt: '2026-07-20'
+updatedAt: '2026-09-16'
 url: https://wiki.seeedstudio.com/cn/starai_arm_ros_moveit/
 ---
 

@@ -1,5 +1,6 @@
 ---
 description: Hardware datasheet for Reachy Mini Lite including dimensions, degrees of freedom, motor specifications, camera, microphone array, and electronic components.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Reachy Mini Lite Hardware Datasheet
 slug: /reachymini_platforms_reachy_mini_lite_hardware
 keywords:
@@ -19,7 +20,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_platforms_reachy_mini_lite_hardware/
 ---
 

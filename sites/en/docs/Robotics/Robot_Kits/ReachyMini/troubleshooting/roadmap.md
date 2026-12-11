@@ -1,5 +1,6 @@
 ---
 description: Reachy Mini roadmap showing recent updates, upcoming features, and future development focus areas including mobile app and vibe coding space.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Reachy Mini Roadmap
 slug: /reachymini_troubleshooting_roadmap
 keywords:
@@ -15,7 +16,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_troubleshooting_roadmap/
 ---
 

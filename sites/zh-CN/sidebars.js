@@ -1,5 +1,10 @@
 // @ts-check
 
+const roboticsSidebars = require('./robotics-sidebar');
+const rebotRsDmSidebars = require('./rebot-course-sidebar');
+const soArmCourseSidebars = require('./soarm-course-sidebar');
+const jetsonSidebars = require('./jetson-sidebar');
+
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
   CNSidebar: [
@@ -814,6 +819,7 @@ const sidebars = {
                     'Sensor/SenseCAP/SenseCAP_ONE_Weather_Station/SenseCAP_ONE_Compact_Weather_Station/cn_Tutorials-Getting_Started_with_SenseCAP_ONE_Compact_Weather_Sensor',
                     'Sensor/SenseCAP/SenseCAP_ONE_Weather_Station/SenseCAP_ONE_Compact_Weather_Station/cn_Benchmark_Labs_Forecast_Integration_for_Seeed_Weather_Stations',
                     'Sensor/SenseCAP/SenseCAP_ONE_Weather_Station/SenseCAP_ONE_Compact_Weather_Station/cn_Firmware_Update',
+                    'Sensor/SenseCAP/SenseCAP_ONE_Weather_Station/cn_SenseCAP_S1000_V2_CO2_Calibration',
                   ],
                 },
               ],
@@ -1183,6 +1189,7 @@ const sidebars = {
               label: '无线连接',
               items: [
                 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_nRF54L15-Sense/cn_XIAO_nRF54L15-Sense_Bluetooth_Usage',
+                'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_nRF54L15-Sense/cn_XIAO_nRF54L15-Sense_NFC_Usage',
                 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_nRF54L15-Sense/cn_XIAO_nRF54L15-Sense_Matter_Use',
                 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_nRF54L15-Sense/cn_XIAO_nRF54L15-Sense_Zigbee',
               ],
@@ -1367,6 +1374,7 @@ const sidebars = {
               label: '平台',
               items: [
                 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_ESP32C6/cn_XIAO_ESP32C6_with_PlatformIO',
+                'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_ESP32C6/cn_XIAO_ESP32C6_with_Visual_Studio',
               ],
             },
             {
@@ -1464,6 +1472,30 @@ const sidebars = {
                 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_ESP32S3/Application/cn_XIAO_ESP32S3_SSCMA',
                 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_ESP32S3/Application/cn_XIAO_ESP32S3_Voice_Pomodoro',
                 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_ESP32S3/Application/cn_XIAO_ESP32S3_GPIO_Viewer',
+              ],
+            },
+          ],
+        },
+        {
+          type: 'category',
+          label: 'XIAO STM32C5',
+          items: [
+            'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_STM32C5/cn_XIAO_STM32C5_Getting_Started',
+            'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_STM32C5/cn_XIAO_STM32C5_Pin_Multiplexing',
+            'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_STM32C5/cn_XIAO_STM32C5_CANFD_Usage',
+            'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_STM32C5/cn_XIAO_STM32C5_Application',
+            {
+              type: 'category',
+              label: '平台',
+              items: [ 
+                'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_STM32C5/cn_XIAO_STM32C5_With_STM32CubeIDE',
+              ],
+            },
+             {
+              type: 'category',
+              label: '编程语言',
+              items: [ 
+                'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_STM32C5/cn_XIAO_STM32C5_With_MicroPython',
               ],
             },
           ],
@@ -1988,6 +2020,7 @@ const sidebars = {
                 },
               ],
             },
+            'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/cn_reSpeaker_xvf_3800_i2s_usb_bridge',
             'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/cn_respeaker_xvf_3800_python_sdk',
           ],
         },
@@ -2042,6 +2075,61 @@ const sidebars = {
             // add sub-docs here later
             // 'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/setup',
             // 'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/configuration',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'reSpeaker 44mm',
+          collapsed: true,
+          collapsible: true,
+          link: {
+            type: 'doc',
+            id: 'Sensor/reSpeaker_44mm/cn_respeaker_44mm_intro',
+          },
+          items: [
+            {
+              type: 'category',
+              label: 'reSpeaker 44mm 搭配 XIAO',
+              collapsed: true,
+              collapsible: true,
+              link: {
+                type: 'doc',
+                id: 'Sensor/reSpeaker_44mm/cn_respeaker_44mm_xiao',
+              },
+              items: [
+                {
+                  type: 'category',
+                  label: '音频播放与录制',
+                  items: [
+                    'Sensor/reSpeaker_44mm/cn_respeaker_44mm_xiao_i2s_test',
+                    'Sensor/reSpeaker_44mm/cn_respeaker_44mm_xiao_record_playback',
+                    'Sensor/reSpeaker_44mm/cn_respeaker_44mm_xiao_volume',
+                  ],
+                },
+                {
+                  type: 'category',
+                  label: '音频流传输',
+                  items: [
+                    'Sensor/reSpeaker_44mm/cn_respeaker_44mm_xiao_udp_stream',
+                  ],
+                },
+                {
+                  type: 'category',
+                  label: '设备控制',
+                  items: [
+                    'Sensor/reSpeaker_44mm/cn_respeaker_44mm_xiao_doa_vad',
+                    'Sensor/reSpeaker_44mm/cn_respeaker_44mm_xiao_led_effects',
+                  ],
+                },
+                {
+                  type: 'category',
+                  label: 'XIAO GPIO',
+                  items: [
+                    'Sensor/reSpeaker_44mm/cn_respeaker_44mm_xiao_i2c_display',
+                  ],
+                },
+              ],
+            },
           ],
         },
         {
@@ -2109,7 +2197,7 @@ const sidebars = {
         },
         {
           type: 'category',
-          label: 'reSpeaker XVF 3000',
+          label: 'reSpeaker XVF 3000 v3.0/v3.2',
           collapsed: true,
           collapsible: true,
           items: [
@@ -2205,6 +2293,24 @@ const sidebars = {
         },
         {
           type: 'category',
+          label: '常见问题',
+          collapsed: true,
+          collapsible: true,
+          link: {
+            type: 'doc',
+            id: 'FAQ/respeaker/cn_respeaker_faq',
+          },
+          items: [
+            'FAQ/respeaker/cn_xvf3800_usb_4_mic_faq',
+            'FAQ/respeaker/cn_flex_xvf3800_faq',
+            'FAQ/respeaker/cn_respeaker_lite_faq',
+            'FAQ/respeaker/cn_xvf3000_faq',
+            'FAQ/respeaker/cn_respeaker_2_mics_pi_hat_faq',
+            'FAQ/respeaker/cn_respeaker_clip_faq',
+          ],
+        },
+        {
+          type: 'category',
           label: '应用',
           collapsed: true,
           collapsible: true,
@@ -2227,6 +2333,7 @@ const sidebars = {
                 'Sensor/reSpeaker_flex/cn_reSpeaker_flex_rebot_arm',
                 'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/cn_respeaker_xvf_3800_arm',
                 'Sensor/reSpeaker_flex/cn_reSpeaker_flex_ros',
+                'Sensor/reSpeaker_clip/cn_respeaker_clip_rebot_arm',
               ],
             },
             {
@@ -2245,6 +2352,7 @@ const sidebars = {
               'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/cn_respeaker_xvf_3800_edgeimpulse',                
               'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/cn_respeaker_xvf_3800_picovoice',
               'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/cn_respeaker_xvf_3800_sensecraft',
+              'Sensor/reSpeaker_44mm/cn_respeaker_44mm_wakeword',
               ],
             },
             {
@@ -2256,8 +2364,11 @@ const sidebars = {
                 'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/cn_respeaker_xvf_3800_agora',
                 'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/cn_respeaker_xvf_3800_agora_ten_framework',
                 'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/cn_respeaker_xvf_3800_openclaw',
+                'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/cn_respeaker_xvf_3800_muse_gadget',
                 'Sensor/reSpeaker_clip/cn_respeaker_clip_python_usage_stt_llm_transcribe',
                 'Sensor/reSpeaker_clip/cn_respeaker_clip_python_usage_stt_llm_transcribe_memory',
+                'Sensor/reSpeaker_clip/cn_respeaker_clip_chat_architecture',
+                'Sensor/reSpeaker_clip/cn_respeaker_clip_for_agent',
               ],
             },
           ],
@@ -2776,38 +2887,38 @@ const sidebars = {
     },
     {
       type: 'category',
-      label: 'Meshtastic 网络',
+      label: 'Mesh 网络',
       collapsed: true,
       collapsible: true,
       link: {
         type: "doc",
-        id: 'Network/Meshtastic_Network/cn_meshtastic_intro',
+        id: 'Network/Mesh_Network/cn_mesh_intro',
       },
       items: [
         {
           type: 'autogenerated',
-          dirName: 'Network/Meshtastic_Network',
+          dirName: 'Network/Mesh_Network',
         },
       ]
     },
     // {
     //   type: 'category',
-    //   label: 'Meshtastic Network',
+    //   label: 'Mesh Network',
     //   collapsed: true,
     //   collapsible: true,
     //   link: {
     //     type: "doc",
-    //     id: 'Network/Meshtastic_Network/meshtastic_intro',
+    //     id: 'Network/Mesh_Network/mesh_intro',
     //   },
     //   items: [
     //     {
     //       type: 'category',
     //       label: 'T1000-E Tracker',
     //       items: [
-    //         'Network/Meshtastic_Network/T1000-E/t1000_e_intro',
+    //         'Network/Mesh_Network/T1000-E/t1000_e_intro',
     //         {
     //           type: 'doc',
-    //           id: 'Network/Meshtastic_Network/T1000-E/sensecap_t1000_e',
+    //           id: 'Network/Mesh_Network/T1000-E/sensecap_t1000_e',
     //           label: 'Get Started with T1000-E',
     //         },
     //       ],
@@ -2816,17 +2927,17 @@ const sidebars = {
     //           type: 'category',
     //           label: 'SenseCAP Indicator for Meshtastic',
     //           items: [
-    //             'Network/Meshtastic_Network/SenseCAP_Indicator/sensecap_indicator_meshtastic',
+    //             'Network/Mesh_Network/SenseCAP_Indicator/sensecap_indicator_meshtastic',
     //           ],
     //         },
     //         {
     //           type: 'category',
     //           label: 'Wio Tracker 1110 Meshtastic Kit',
     //           items: [
-    //             'Network/Meshtastic_Network/wio_tracker_kit/meshtastic_kit_wio_tracker_1110',
+    //             'Network/Mesh_Network/wio_tracker_kit/meshtastic_kit_wio_tracker_1110',
     //             {
     //               type: 'doc', 
-    //               id:'Network/Meshtastic_Network/wio_tracker_kit/flash_meshtastic_kit',
+    //               id:'Network/Mesh_Network/wio_tracker_kit/flash_meshtastic_kit',
     //               label: 'Flash Firmware', 
     //             },
     //           ],
@@ -2835,7 +2946,7 @@ const sidebars = {
     //           type: 'category',
     //           label: 'XIAO ESP32S3 & Wio-SX1262 Kit for Meshtastic',
     //           items: [
-    //             'Network/Meshtastic_Network/XIAO_ESP32S3_&_SX1262_Kit/Get_Started_meshtastic',
+    //             'Network/Mesh_Network/XIAO_ESP32S3_&_SX1262_Kit/Get_Started_meshtastic',
     //           ],
     //         },
     //       ],
@@ -2907,51 +3018,51 @@ const sidebars = {
             'Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/cn_flash_opensource_firmware_to_m2_gateway'
           ],
         },
-        {
-          type: 'category',
-          label: 'Helium 网关',
-          items: [
-            {
-              type: 'category',
-              label: 'SenseCAP M1 网关',
-              items: [
-                'Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/cn_SenseCAP_M1_Overview',
-                'Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/cn_SenseCAP_M1_Quick_Start',
-                'Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/cn_SenseCAP_M1_Local_Console',
-                'Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/cn_SenseCAP_M1_FAQ',
-                'Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/cn_SenseCAP_M1_Troubleshooting',
-              ],
-            },
-            {
-              type: 'category',
-              label: 'SenseCAP M2 仅数据网关',
-              items: [
-                'Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/cn_SenseCAP_M2_Data_Only_Overview',
-                'Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/cn_SenseCAP_M2_Data_Only_Quick_Start',
-                'Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/cn_M2_Local_Console',
-              ],
-            },
-            {
-              type: 'category',
-              label: 'SenseCAP M2 轻量网关',
-              items: [
-                'Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/cn_SenseCAP_M2_Light_Gateway_Overview',
-                'Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/cn_SenseCAP_M2_Light_Gateway_Quick_Start',
-                'Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/cn_SenseCAP_M2_Light_Gateway_FAQ',
-              ],
-            },
-          ],
-        },
-        {
-          type: 'category',
-          label: 'Flux 网关',
-          items: [
-            'Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/cn_SenseCAP_M4_Overview',
-            'Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/cn_SenseCAP_M4_Quick_Start',
-            'Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/cn_SenseCAP_M4_FAQ',
-            'Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/cn_Install_Ubuntu_on_SenseCAP_M4',
-          ],
-        },
+        // {
+        //   type: 'category',
+        //   label: 'Helium 网关',
+        //   items: [
+        //     {
+        //       type: 'category',
+        //       label: 'SenseCAP M1 网关',
+        //       items: [
+        //         'Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/cn_SenseCAP_M1_Overview',
+        //         'Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/cn_SenseCAP_M1_Quick_Start',
+        //         'Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/cn_SenseCAP_M1_Local_Console',
+        //         'Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/cn_SenseCAP_M1_FAQ',
+        //         'Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/cn_SenseCAP_M1_Troubleshooting',
+        //       ],
+        //     },
+        //     {
+        //       type: 'category',
+        //       label: 'SenseCAP M2 仅数据网关',
+        //       items: [
+        //         'Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/cn_SenseCAP_M2_Data_Only_Overview',
+        //         'Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/cn_SenseCAP_M2_Data_Only_Quick_Start',
+        //         'Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/cn_M2_Local_Console',
+        //       ],
+        //     },
+        //     {
+        //       type: 'category',
+        //       label: 'SenseCAP M2 轻量网关',
+        //       items: [
+        //         'Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/cn_SenseCAP_M2_Light_Gateway_Overview',
+        //         'Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/cn_SenseCAP_M2_Light_Gateway_Quick_Start',
+        //         'Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/cn_SenseCAP_M2_Light_Gateway_FAQ',
+        //       ],
+        //     },
+        //   ],
+        // },
+        // {
+        //   type: 'category',
+        //   label: 'Flux 网关',
+        //   items: [
+        //     'Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/cn_SenseCAP_M4_Overview',
+        //     'Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/cn_SenseCAP_M4_Quick_Start',
+        //     'Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/cn_SenseCAP_M4_FAQ',
+        //     'Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/cn_Install_Ubuntu_on_SenseCAP_M4',
+        //   ],
+        // },
         {
           type: 'category',
           label: '户外网关',
@@ -2989,24 +3100,24 @@ const sidebars = {
                 'Network/SenseCAP_K1100/LoRaWAN-Network_Application/Sensors_Basic_Usage_with_Arduino/cn_K1100-Vision-AI-Module-Grove-LoRa-E5',
               ],
             },
-            {
-              type: 'category',
-              label: 'Helium 云服务',
-              items: [
-                'Network/SenseCAP_K1100/LoRaWAN-Network_Application/Helium_Cloud_Services/cn_Helium-Introduction',
-                {
-                  type: 'category',
-                  label: 'Helium 连接与 Azure 集成',
-                  items: [
-                    'Network/SenseCAP_K1100/LoRaWAN-Network_Application/Helium_Cloud_Services/Helium_Connected&Azure_Integrated/cn_Connecting-to-Helium',
-                    'Network/SenseCAP_K1100/LoRaWAN-Network_Application/Helium_Cloud_Services/Helium_Connected&Azure_Integrated/cn_Integrate-into-Azure-IoT-Hub',
-                    'Network/SenseCAP_K1100/LoRaWAN-Network_Application/Helium_Cloud_Services/Helium_Connected&Azure_Integrated/cn_Configuring-Web-APP-Visualization',
-                  ],
-                },
-                'Network/SenseCAP_K1100/LoRaWAN-Network_Application/Helium_Cloud_Services/cn_Integrate_into_Google_Sheets_via_Helium',
-                'Network/SenseCAP_K1100/LoRaWAN-Network_Application/Helium_Cloud_Services/cn_Connect_AWS_via_helium',
-              ],
-            },
+            // {
+            //   type: 'category',
+            //   label: 'Helium 云服务',
+            //   items: [
+            //     'Network/SenseCAP_K1100/LoRaWAN-Network_Application/Helium_Cloud_Services/cn_Helium-Introduction',
+            //     {
+            //       type: 'category',
+            //       label: 'Helium 连接与 Azure 集成',
+            //       items: [
+            //         'Network/SenseCAP_K1100/LoRaWAN-Network_Application/Helium_Cloud_Services/Helium_Connected&Azure_Integrated/cn_Connecting-to-Helium',
+            //         'Network/SenseCAP_K1100/LoRaWAN-Network_Application/Helium_Cloud_Services/Helium_Connected&Azure_Integrated/cn_Integrate-into-Azure-IoT-Hub',
+            //         'Network/SenseCAP_K1100/LoRaWAN-Network_Application/Helium_Cloud_Services/Helium_Connected&Azure_Integrated/cn_Configuring-Web-APP-Visualization',
+            //       ],
+            //     },
+            //     'Network/SenseCAP_K1100/LoRaWAN-Network_Application/Helium_Cloud_Services/cn_Integrate_into_Google_Sheets_via_Helium',
+            //     'Network/SenseCAP_K1100/LoRaWAN-Network_Application/Helium_Cloud_Services/cn_Connect_AWS_via_helium',
+            //   ],
+            // },
             {
               type: 'category',
               label: 'TTN 云服务',
@@ -3241,10 +3352,39 @@ const sidebars = {
         'Network/cn_LoRa_Antenna_Selection_Guide',
         {
           type: 'category',
-          label: 'Wio-WM6108 WiFi-Halow 设备',
+          label: 'Wio-WM6108 Wi-Fi HaLow 设备',
           items: [
             'Network/WiFi-Halow/cn_wifi-halow-module-for-xiao',
             'Network/WiFi-Halow/cn_wifi-halow-mini-pcie-module',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Wio-WM8108 Wi-Fi HaLow 设备',
+          items: [
+            {
+              type: 'category',
+              label: 'HaLowLink 2 Wi-Fi HaLow 网关',
+              items: [
+                {
+                  type: 'doc',
+                  id: 'Network/WiFi-Halow/HaLowLink2/cn_HaLowLink2_Introduction',
+                  label: '介绍',
+                },
+                {
+                  type: 'doc',
+                  id: 'Network/WiFi-Halow/HaLowLink2/cn_HaLowLink2_Getting_Started',
+                  label: '入门',
+                },
+                {
+                  type: 'category',
+                  label: '应用',
+                  items: [
+                    'Network/WiFi-Halow/HaLowLink2/Applications/cn_Media_Gateway',
+                  ],
+                },
+              ],
+            },
           ],
         },
       ],
@@ -3285,8 +3425,23 @@ const sidebars = {
           collapsible: true,
           items: [
             'Edge/RockChip_Devices/Application/cn_object_detection_with_yolov11_on_recomputer_rk'
-            ]
-        }
+          ]
+        },
+        {
+          type: 'category',
+          label: '常见问题',
+          collapsed: true,
+          collapsible: true,
+          link: {
+            type: 'doc',
+            id: 'FAQ/reComputer/cn_recomputer_faq',
+          },
+          items: [
+            'FAQ/reComputer/cn_recomputer_rk_faq',
+            'FAQ/reComputer/cn_recomputer_industrial_rk_faq',
+            'FAQ/reComputer/cn_recomputer_rk_module_faq',
+          ],
+        },
       ]
     },
     {
@@ -3495,6 +3650,22 @@ const sidebars = {
                 'Edge/Raspberry_Pi_Devices/Edge_Controller/reComputer_R1100/cn_recomputer_r1100_assembly_guide',
               ],
             },
+          ],
+        },
+        {
+          type: 'category',
+          label: '常见问题',
+          collapsed: true,
+          collapsible: true,
+          link: {
+            type: 'doc',
+            id: 'FAQ/reComputer/cn_recomputer_pi_faq',
+          },
+          items: [
+            'FAQ/reComputer/cn_recomputer_r1000_faq',
+            'FAQ/reComputer/cn_recomputer_ai_r2000_faq',
+            'FAQ/reComputer/cn_recomputer_industrial_r2x_faq',
+            'FAQ/reComputer/cn_reterminal_faq',
           ],
         },
         {
@@ -3818,541 +3989,9 @@ const sidebars = {
       ],
     },
     {
-      type: 'category',
+      type: 'link',
       label: 'NVIDIA® Jetson™',
-      collapsed: true,
-      collapsible: true,
-      link: {
-        type: "doc",
-        id: 'Edge/NVIDIA_Jetson/cn_RecomputerPage',
-      },
-      items: [
-        // Getting Started
-        {
-          type: 'category',
-          label: '入门指南',
-          items: [
-            // Carrier Boards
-            {
-              type: 'category',
-              label: '载板',
-              items: [
-                'Edge/NVIDIA_Jetson/Carrier_Boards/J101/cn_reComputer_J1010_J101_Flash_Jetpack',
-                'Edge/NVIDIA_Jetson/Carrier_Boards/J202/cn_reComputer_J2021_J202_Flash_Jetpack',
-                {
-                  type: 'category',
-                  label: 'J401 载板',
-                  items: [
-                    'Edge/NVIDIA_Jetson/Carrier_Boards/J401/cn_reComputer_J4012_Flash_Jetpack',
-                    'Edge/NVIDIA_Jetson/Carrier_Boards/J401/cn_J401_carrierboard_Hardware_Interfaces_Usage',
-                  ],
-                },
-                {
-                  type: 'category',
-                  label: 'J401-Mini 载板',
-                  items: [
-                    'Edge/NVIDIA_Jetson/Carrier_Boards/Mini_J401/cn_reComputer_Mini_J4012_Flash_Jetpack',
-                    'Edge/NVIDIA_Jetson/Carrier_Boards/Mini_J401/cn_J401_Mini_carrierboard_Hardware_Interfaces_Usage',
-                  ],
-                },
-                {
-                  type: 'category',
-                  label: 'J501 载板',
-                  items: [
-                    'Edge/NVIDIA_Jetson/Carrier_Boards/J501/cn_reServer_Industrial_J501_Getting_Started',
-                    'Edge/NVIDIA_Jetson/Carrier_Boards/J501/cn_Hardware_Interfaces_Usage',
-                  ],
-                },
-                {
-                  type: 'category',
-                  label: 'J501-Mini 载板',
-                  items: [
-                    'Edge/NVIDIA_Jetson/Carrier_Boards/J501_Mini/cn_Robotics_J501_Mini_Hardware_Interfaces_Usage',
-                  ],
-                },
-                {
-                  type: 'category',
-                  label: 'J401-Robotics 载板',
-                  items: [
-                    'Edge/NVIDIA_Jetson/Carrier_Boards/Robotics_J401/cn_Robotics_J401_carrierboard_Hardware_Interfaces_Usage',
-                  ],
-                },
-                {
-                  type: 'category',
-                  label: 'J601-Robotics 载板',
-                  items: [
-                    {
-                      type: 'doc',
-                      id: 'Edge/NVIDIA_Jetson/Carrier_Boards/Robotics_J601/cn_reComputer_Robotics_J601_Getting_Started',
-                      label: 'Flash Jetpack',
-                    },
-                    'Edge/NVIDIA_Jetson/Carrier_Boards/Robotics_J601/cn_Robotics_J601_carrierboard_Hardware_Interfaces_Usage',
-                  ],
-                },
-                'Edge/NVIDIA_Jetson/Carrier_Boards/A203v2/cn_reComputer_A203_Flash_System',
-                'Edge/NVIDIA_Jetson/Carrier_Boards/A205/cn_reComputer_A205_Flash_System',
-                'Edge/NVIDIA_Jetson/Carrier_Boards/A603/cn_A603_Flash_JetPack',
-                'Edge/NVIDIA_Jetson/Carrier_Boards/A607/cn_A607_Flash_JetPack',
-                'Edge/NVIDIA_Jetson/Carrier_Boards/A608/cn_A608_Flash_JetPack',
-              ],
-            },
-            // reComputer Jetson Series
-            {
-              type: 'category',
-              label: 'reComputer Jetson',
-              link: {
-                type: "doc",
-                id: 'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/cn_reComputer_Intro',
-              },
-              items: [
-                {
-                  type: 'category',
-                  label: 'reComputer J10',
-                  link: {
-                    type: "doc",
-                    id: 'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J10/cn_reComputer_Jetson_Series_Introduction',
-                  },
-                  items: [
-                    {
-                      type: 'category',
-                      label: 'reComputer J1010',
-                      items: [
-                        'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J10/reComputer_J1010/cn_reComputer_J1010_with_Jetson_getting_start',
-                        'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J10/reComputer_J1010/cn_J101_Enable_SD_Card',
-                        'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J10/reComputer_J1010/cn_J1010_Boot_From_SD_Card',
-                        'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J10/reComputer_J1010/cn_reComputer_Jetson_GPIO',
-                        'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J10/reComputer_J1010/cn_reComputer_Jetson_Memory_Expansion',
-                        'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J10/reComputer_J1010/cn_reComputer_Jetson_Series_Hardware_Layout',
-                        'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J10/reComputer_J1010/cn_reComputer_Jetson_Series_Initiation',
-                      ],
-                    },
-                    {
-                      type: 'category',
-                      label: 'reComputer J1020',
-                      items: [
-                        'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J10/reComputer_J1020v2/cn_reComputer_J1020v2_with_Jetson_getting_start',
-                        'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J10/reComputer_J1020v2/cn_reComputer_J1020_A206_Flash_JetPack',
-                      ],
-                    },
-                  ],
-                },
-                {
-                  type: 'category',
-                  label: 'reComputer J20',
-                  items: [
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J20/cn_reComputer_J20_with_Jetson_getting_start',
-                  ]
-                },
-                {
-                  type: 'category',
-                  label: 'reComputer J30/40',
-                  // link: {
-                  //   type: "doc",
-                  //   id: 'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J30_40',
-                  // },
-                  items: [
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J30_40/cn_reComputer_J30_40_with_Jetson_getting_start',
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J30_40/cn_reComputer_Jetson_with_Infineon_Wi-Fi_Module',
-                  ]
-                },
-                {
-                  type: 'category',
-                  label: 'reComputer Industrial',
-                  items: [
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Industrial/cn_reComputer_Industrial_Getting_Started',
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Industrial/cn_reComputer_Industrial_J20_Hardware_Interfaces_Usage',
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Industrial/cn_reComputer_Industrial_J40_J30_Hardware_Interfaces_Usage',
-                  ],
-                },
-                {
-                  type: 'category',
-                  label: 'reComputer Mini',
-                  items: [
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Mini/cn_reComputer_Mini_Getting_Started',
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Mini/cn_reComputer_Mini_Hardware_Interfaces_Usage',
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Mini/cn_reComputer_Mini_J501_WiFi_Module_Installation',
-                  ],
-                },
-                {
-                  type: 'category',
-                  label: 'reComputer Rugged J40',
-                  items: [
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Rugged_J40/cn_reComputer_Rugged_J40_Getting_Started',
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Rugged_J40/cn_reComputer_Rugged_J401_hardware_and_interface_usage',
-                  ],
-                },
-                {
-                  type: 'category',
-                  label: 'reComputer Robotics J40',
-                  items: [
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Robotics_J40/cn_reComputer_Robotics_Getting_Started',
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Robotics_J40/cn_reComputer_Robotics_Hardware_Interfaces_Usage',
-                  ],
-                },
-                {
-                  type: 'category',
-                  label: 'reComputer Robotics J50',
-                  items: [
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Robotics_J50/cn_reComputer_Robotics_J501_Getting_Started',
-                  ],
-                },
-                {
-                  type: 'category',
-                  label: 'reComputer Classic J50',
-                  items: [
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Classic_J50/cn_Seeed_AGX_Orin_Dev_Kit_Getting_Started',
-                  ],
-                },
-                {
-                  type: 'category',
-                  label: 'reComputer J401B',
-                  items: [
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J401B/cn_recomputer_j401b_getting_start',
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_J401B/cn_recomputer_j401b_interfaces_usage',
-                  ]
-                },
-                {
-                  type: 'category',
-                  label: 'reComputer Super',
-                  items: [
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Super/cn_reComputer_Super_Getting_Started',
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Super/cn_reComputer_Super_Hardware_Interfaces_Usage',
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Super/cn_reComputer_Super_vs_Classic_Next-Gen_AI_Performance_in_Edge_Inferencing',
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Super/cn_Replace_the_Thermal_Conductive_Paste_for_reComputer',
-                    'Edge/NVIDIA_Jetson/reComputer_Jetson_Series/reComputer_Super/cn_reComputer_Antenna_Installation'
-                  ],
-                },
-              ]
-            },
-            // reServer Jetson Series
-            {
-              type: 'category',
-              label: 'reServer Jetson',
-              // link: {
-              //   type: "doc",
-              //   id: 'Edge/NVIDIA_Jetson/reServer_Jetson_Series/reServer_Industrial_Getting_Started',
-              // },
-              items: [
-                //'Edge/NVIDIA_Jetson/reServer_Jetson_Series/reServer_Industrial_J30_J40/reServer_Industrial_Getting_Started',
-                {
-                  type: 'category',
-                  label: 'reServer Industrial J30/40',
-                  items: [
-                    'Edge/NVIDIA_Jetson/reServer_Jetson_Series/reServer_Industrial_J30_J40/cn_reServer_Industrial_Getting_Started',
-                    'Edge/NVIDIA_Jetson/reServer_Jetson_Series/reServer_Industrial_J30_J40/cn_reServer_Industrial_Hardware_Interface_Usage',
-                    'Edge/NVIDIA_Jetson/reServer_Jetson_Series/reServer_Industrial_J30_J40/cn_reServer_Industrial_POE_Camera_Usage',
-                  ],
-                },
-                {
-                  type: 'category',
-                  label: 'reServer J2032',
-                  items: [
-                    'Edge/NVIDIA_Jetson/reServer_Jetson_Series/reServer_J2032/cn_reServer_J2032_Flash_Jetpack',
-                    'Edge/NVIDIA_Jetson/reServer_Jetson_Series/reServer_J2032/cn_reServer_J2032_Getting_Started',
-                  ],
-                },
-              ]
-            },
-            // Other Devices
-            {
-              type: 'category',
-              label: '其他设备',
-              // link: {
-              //   type: "doc",
-              //   id: 'Edge/NVIDIA_Jetson/Other_Devices',
-              // },
-              items: [
-                'Edge/NVIDIA_Jetson/Other_Devices/cn_reBot_Arm_Jetson_Bundle',
-                'Edge/NVIDIA_Jetson/Other_Devices/cn_How_to_Update_Orin_Nano_Developer_Kit_to_Super_Kit',
-                'Edge/NVIDIA_Jetson/Other_Devices/cn_RTL8822CE_Wireless_Module_for_Jetson',
-                'Edge/NVIDIA_Jetson/Other_Devices/cn_RTL8852BE_Wireless_Module_for_Jetson',
-                'Edge/NVIDIA_Jetson/Other_Devices/cn_RM520N_Module_for_Jetson',
-                'Edge/NVIDIA_Jetson/Other_Devices/cn_EM12-G_GNSS_Module_for_reComputer_Robotics_J3011',
-                'Edge/NVIDIA_Jetson/Other_Devices/cn_Jetson_AGX_Orin_32GB_H01_Flash_Jetpack',
-                'Edge/NVIDIA_Jetson/Other_Devices/cn_Jetson_Xavier_AGX_H01_Driver_Installation',
-                'Edge/NVIDIA_Jetson/Other_Devices/cn_Jetson-Mate',
-                'Edge/NVIDIA_Jetson/Other_Devices/cn_Mini_AI_Computer_T906',
-                'Edge/NVIDIA_Jetson/Other_Devices/cn_reComputer_A203E_Flash_System',
-                'Edge/NVIDIA_Jetson/Other_Devices/cn_reComputer_A205E_Flash_System',
-                'Edge/NVIDIA_Jetson/Other_Devices/cn_reComputer_Jetson_Series_GPIO_Grove',
-              ]
-            },
-            //flashing jetpack page
-            'Edge/NVIDIA_Jetson/cn_Flash_Jetpack',
-            'Edge/NVIDIA_Jetson/cn_Jetson_Debug_Guide',
-          ]
-        },
-        // Applications
-        {
-          type: 'category',
-          label: '应用',
-          // link: {
-          //   type: "doc",
-          //   id: 'Edge/NVIDIA_Jetson/Application',
-          // },
-          items: [
-            // Computer Vision
-            {
-              type: 'category',
-              label: '计算机视觉',
-              // link: {
-              //   type: "doc",
-              //   id: 'Edge/NVIDIA_Jetson/Application/Computer_Vision',
-              // },
-              items: [
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_DashCamNet-with-Jetson-Xavier-NX-Multicamera',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_How_to_Train_and_Deploy_YOLOv8_on_reComputer',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_Jetson-Nano-MaskCam',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_Security_Scan',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_reComputer_Jetson_Series_Projects',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_Traffic-Management-DeepStream-SDK',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_YOLOv5-Object-Detection-Jetson',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_YOLOv8-DeepStream-TRT-Jetson',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_YOLOv8-TRT-Jetson',
-                // 'Edge/NVIDIA_Jetson/Application/Computer_Vision/reComputer_Jetson_Series_Tutorials_Exercise',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_YOLOv8_custom_classification_model',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_Multi-GMSL_Cameras_for_Real-Time_Object_Detection_and_3D_Reconstruction_on_Jetson_AGX_Orin',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_YOLOv11_With_Depth_Camera_For_Distance_Measurement',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_Efficient_Multi-Task_Vision_Inference_Engine_Deployment_on_Jetson',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_deploy_frigate_on_jetson',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_AI-NVR_with_Jetson',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_Deploy_Depth_Anything_V3_ON_Jetson_AGX_Orin',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_Deploy_NVBLOX_ON_Jetson_AGX_Orin',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_YOLOv26_Dual_USB_Camera_Image_Processing_System_on_Jetson',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_Build_a_Four_Camera_Fisheye_Surround_View_Demo_on_Jetson_AGX_Thor',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_industrial_vision_monitoring_on_industrial',
-                'Edge/NVIDIA_Jetson/Application/Computer_Vision/cn_Streaming_Vision_Agent_on_Jetson',
-              ]
-            },
-            // Generative AI
-            {
-              type: 'category',
-              label: '生成式 AI',
-              link: {
-                type: "doc",
-                id: 'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_Generative_AI_Intro',
-              },
-              items: [
-                // Models
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_Finetune_LLM_by_Llama_Factory_on_Jetson',
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_Quantized_Llama2_7B_with_MLC_LLM_on_Jetson',
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_How_to_run_local_llm_text_to_image_on_reComputer',
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_Whisper_on_Jetson_for_Real_Time_Speech_to_Text',
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_Local_RAG_based_on_Jetson_with_LlamaIndex',
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_How_to_run_zero_shot_detection_on_reComputer',
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_How_to_run_VLM_on_reComputer',
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_How_to_Format_the_Output_of_LLM_Using_Langchain_on_Jetson',
-                // Projects
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_Deploy_JoyAI_VL_Interaction_on_Jetson_Thor',
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_Local_OpenClaw(Clawdbot)_on_reComputer_Jetson',
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_Deploy_Live_VLM_WebUI_on_reComputer_Jetson',
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_Deploy_Riva_and_Llama2_on_reComputer',
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_Real_Time_Subtitle_Recoder_on_Jetson',
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_Deploy_Ollama_and_AnythingLLM_on_Jetson',
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_Quickly_Deploy_DeepSeek_on_reComputer_Jetson',
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_Deploy_DeepSeek_on_reComputer_Jetson_with_MLC',
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_GPT_OSS_Running_Live_on_reComputer_Jetson',
-                'Edge/NVIDIA_Jetson/Application/Generative_AI/cn_Control_Motor_by_Voice_LLM_on_Jetson',
-              ]
-            },
-            {
-              type: 'category',
-              label: '多模态 AI',
-              items: [
-                // Models
-                'Edge/NVIDIA_Jetson/Application/Multimodal_AI/cn_Local_Voice_LLM_for_Reachy_Mini',
-                'Edge/NVIDIA_Jetson/Application/Multimodal_AI/cn_Speech_vlm',
-                'Edge/NVIDIA_Jetson/Application/Multimodal_AI/cn_use_vlm_guard_warehouse',
-                'Edge/NVIDIA_Jetson/Application/Multimodal_AI/cn_Local_Chatbot_reComputer',
-                'Edge/NVIDIA_Jetson/Application/Multimodal_AI/cn_llm_interface_control_jetson',
-              ]
-            },
-            {
-              type: 'category',
-              label: '具身智能',
-              items: [
-                'Edge/NVIDIA_Jetson/Application/Physical_AI/cn_Multiple_Reachy_Mini_Robots_with_a_Fleet_Dance_Console_on_Jetson',
-                'Edge/NVIDIA_Jetson/Application/Physical_AI/cn_Local_Chatbot_reComputer',
-                'Edge/NVIDIA_Jetson/Application/Physical_AI/cn_Local_Voice_LLM_for_Reachy_Mini',
-                'Edge/NVIDIA_Jetson/Application/Physical_AI/cn_Getting_Started_with_Jetson_Claw_on_Orin_Nano_NX_8GB',
-                'Edge/NVIDIA_Jetson/Application/Physical_AI/cn_Fine_tune_GR00T_N1.5_for_LeRobot_SO_Arm_and_Deploy_on_Jetson_Thor',
-                'Edge/NVIDIA_Jetson/Application/Physical_AI/cn_Fine_tune_GR00T_N1.6_for_LeRobot_SO_Arm_and_Deploy_on_AGX_Orin',
-                'Edge/NVIDIA_Jetson/Application/Physical_AI/cn_Fine_tune_GR00T_N1.7_for_reBot_Arm_and_Deploy_on_Robotics_J601',
-                'Edge/NVIDIA_Jetson/Application/Physical_AI/cn_J501_Mini_StarAI_Viola_Fruit_Sorting',
-                'Edge/NVIDIA_Jetson/Application/Physical_AI/cn_Control_SoArm_by_OpenClaw_on_Jetson_Thor',
-                'Edge/NVIDIA_Jetson/Application/Physical_AI/cn_Control_reBot_Arm_by_NemoClaw_on_Jetson_Thor',
-                'Edge/NVIDIA_Jetson/Application/Physical_AI/cn_Voice_Control_reBot_Arm_B601_by_Nvidia_Jetson_Thor',
-                'Edge/NVIDIA_Jetson/Application/Physical_AI/cn_reBot_Arm_B601_DM_GraspNet_Visual_Grasping',
-              ]
-            },
-            // Managed Services
-            {
-              type: 'category',
-              label: '托管服务',
-              // link: {
-              //   type: "doc",
-              //   id: 'Edge/NVIDIA_Jetson/Application/Managed_Services',
-              // },
-              items: [
-                'Edge/NVIDIA_Jetson/Application/Managed_Services/cn_Allxon-Jetson-Getting-Started',
-                'Edge/NVIDIA_Jetson/Application/Managed_Services/cn_neqto_engine_for_linux_recomputer',
-                'Edge/NVIDIA_Jetson/Application/Managed_Services/cn_Scailable-Jetson-Getting-Started',
-                'Edge/NVIDIA_Jetson/Application/Managed_Services/cn_Update-Jetson-Linux-OTA-Using-Allxon',
-              ]
-            },
-            // Developer Tools
-            {
-              type: 'category',
-              label: '开发者工具',
-              // link: {
-              //   type: "doc",
-              //   id: 'Edge/NVIDIA_Jetson/Application/Developer_Tools',
-              // },
-              items: [
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_Build_and_Flash_Yocto_for_reComputer_Super',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_Develop_reComputer_Jetson_using_Clawdbot',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_Gapi-Jetson-Getting-Started',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_alwaysAI-Jetson-Getting-Started',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_Cochl.Sense-Jetson-Getting-Started',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_CVEDIA-Jetson-Getting-Started',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_DeciAI-Getting-Started',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_HardHat',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_Jetson-AI-developer-tools',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_jetson-docker-getting-started',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_Lumeo-Jetson-Getting-Started',
-                // 'Edge/NVIDIA_Jetson/Application/Developer_Tools/No-code-Edge-AI-Tool',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_reComputer_Jetson_Series_Resource',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_NVStreamer_Getting_Started',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_Roboflow-Jetson-Getting-Started',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_Install_torch_on_reComputer',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_vnc_for_reComputer',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_Implement_Ethercat_communication_on_reComputer',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_Distributed_llama_cpp_RPC_on_Jetson',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_Deploy_TensorRT_Edge-LLM_on_Jetpack6.2',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_Jetson_SPI_Getting_Start','Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_Flash_PREEMPT_RT_Kernel_on_reComputer_Jetson_JetPack_6_2_1',
-                'Edge/NVIDIA_Jetson/Application/Developer_Tools/cn_Rapid_Prototyping_on_Jetson_with_NVIDIA_Skills',
-              ]
-            },
-          ]
-        },
-        // JetPack 7.2
-        {
-          type: 'category',
-          label: 'JetPack 7.2',
-          collapsed: true,
-          collapsible: true,
-          link: {
-            type: 'doc',
-            id: 'Edge/NVIDIA_Jetson/JetPack_7_2/cn_JetPack_7_2_Overview',
-          },
-          items: [
-            {
-              type: 'category',
-              label: '刷写与 OTA',
-              items: [
-                'Edge/NVIDIA_Jetson/JetPack_7_2/Platform/cn_JetPack72_Deep_Dive_bk',
-                'Edge/NVIDIA_Jetson/JetPack_7_2/Flashing_OTA/cn_Flash_and_OTA_JetPack_7_2',
-                'Edge/NVIDIA_Jetson/JetPack_7_2/Migration/cn_JetPack_6_to_7_Migration_Playbook',
-                'Edge/NVIDIA_Jetson/JetPack_7_2/Platform/cn_JetPack_7_2_Unified_Platform_ISO_SBSA',
-                'Edge/NVIDIA_Jetson/JetPack_7_2/Platform/cn_JetPack_7_2_MAXN_SUPER_and_MIG',
-              ],
-            },
-            {
-              type: 'category',
-              label: '内核与多媒体',
-              items: [
-                'Edge/NVIDIA_Jetson/JetPack_7_2/Drivers/cn_JetPack72_AX210_AX200_WiFi_Setup_Guide_bk',
-                'Edge/NVIDIA_Jetson/JetPack_7_2/Drivers/cn_JetPack_7_2_Camera_and_Multimedia_Compatibility',
-              ],
-            },
-            {
-              type: 'category',
-              label: '智能体 AI 与技能',
-              items: [
-                'Edge/NVIDIA_Jetson/JetPack_7_2/Agentic_AI/cn_Rapid_Prototyping_on_Jetson_with_NVIDIA_Skills_bk',
-                'Edge/NVIDIA_Jetson/JetPack_7_2/Agentic_AI/cn_Control_reBot_Arm_by_NemoClaw_on_Jetson_Thor_bk',
-              ],
-            },
-            {
-              type: 'category',
-              label: '内存优化',
-              items: [
-                'Edge/NVIDIA_Jetson/JetPack_7_2/Optimization/cn_JetPack_7_2_Memory_Optimization',
-                'Edge/NVIDIA_Jetson/JetPack_7_2/Optimization/cn_JetPack_7_2_Memory_Optimization_Deep_Dive',
-              ],
-            },
-            {
-              type: 'category',
-              label: 'Yocto',
-              items: [
-                'Edge/NVIDIA_Jetson/JetPack_7_2/Platform/cn_Build_and_Flash_Yocto_for_reComputer_Super_bk',
-              ],
-            },
-            {
-              type: 'category',
-              label: 'AI 部署与应用',
-              items: [
-                'Edge/NVIDIA_Jetson/JetPack_7_2/cn_Deploy_TensorRT_Edge-LLM_on_Jetpack7.2',
-                'Edge/NVIDIA_Jetson/JetPack_7_2/AI_Inference/cn_industrial_vision_monitoring_on_industrial_bk',
-                'Edge/NVIDIA_Jetson/JetPack_7_2/AI_Inference/cn_JetPack_7_2_DeepStream',
-                'Edge/NVIDIA_Jetson/JetPack_7_2/Application/cn_Deploy_Full_Weight_GR00T_N1_7_TensorRT_on_AGX_Orin',
-              ],
-            },
-          ],
-        },
-        // Seeed Jetson DevelopTool
-        {
-          type: 'category',
-          label: 'Seeed Jetson DevelopTool',
-          collapsed: true,
-          collapsible: true,
-          link: {
-            type: "doc",
-            id: 'Edge/NVIDIA_Jetson/Jetson_DevelopTool/cn_Jetson_DevelopTool_Overview',
-          },
-          items: [
-            'Edge/NVIDIA_Jetson/Jetson_DevelopTool/cn_Jetson_DevelopTool_Supported_Devices',
-            'Edge/NVIDIA_Jetson/Jetson_DevelopTool/cn_Jetson_DevelopTool_Installation',
-            'Edge/NVIDIA_Jetson/Jetson_DevelopTool/cn_Jetson_DevelopTool_Connect_Device',
-            'Edge/NVIDIA_Jetson/Jetson_DevelopTool/cn_Jetson_DevelopTool_Flash_Firmware',
-            'Edge/NVIDIA_Jetson/Jetson_DevelopTool/cn_Jetson_DevelopTool_Device_Management',
-            'Edge/NVIDIA_Jetson/Jetson_DevelopTool/cn_Jetson_DevelopTool_App_Market',
-            'Edge/NVIDIA_Jetson/Jetson_DevelopTool/cn_Jetson_DevelopTool_Skills',
-            'Edge/NVIDIA_Jetson/Jetson_DevelopTool/cn_Jetson_DevelopTool_Remote_Development',
-            'Edge/NVIDIA_Jetson/Jetson_DevelopTool/cn_Jetson_DevelopTool_FAQ',
-          ],
-        },
-        // FAQs
-        {
-          type: 'category',
-          label: '常见问题',
-          // link: {
-          //   type: "doc",
-          //   id: 'Edge/NVIDIA_Jetson/FAQs',
-          // },
-          items: [
-            'Edge/NVIDIA_Jetson/FAQs/cn_jetson_FAQ',
-            'Edge/NVIDIA_Jetson/FAQs/cn_Create_Backup_and_Restore_on_reComputer',
-            'Edge/NVIDIA_Jetson/FAQs/cn_Migrate_Home_Data_from_Jetson_Orin_Nano_Developer_Kit_to_reComputer',
-            'Edge/NVIDIA_Jetson/FAQs/cn_Deploy_OTA_ON_reComputer',
-            'Edge/NVIDIA_Jetson/FAQs/cn_Headless_Setup_and_Recovery_for_A603',
-            // 'Edge/NVIDIA_Jetson/FAQs/Updating_Jetpack_with_OTA',
-            'Edge/NVIDIA_Jetson/FAQs/cn_Solution_for_the_Compatibility_Issue_between_reComputer_and_VEYE_Camera',
-            'Edge/NVIDIA_Jetson/FAQs/cn_How_to_use_Camera_IMX219',
-            'Edge/NVIDIA_Jetson/FAQs/cn_Use_IMX477_Camera_with_A603',
-            'Edge/NVIDIA_Jetson/FAQs/cn_Use_Arducam_OV9281_Camera_with_A603',
-            'Edge/NVIDIA_Jetson/FAQs/cn_Differences_of_L4T_Between_Seeed_and_NVIDIA',
-            'Edge/NVIDIA_Jetson/FAQs/cn_Overview_of_the_Relationship_Between_JetPack_and_Jetson',
-            'Edge/NVIDIA_Jetson/FAQs/cn_How_to_Establish_the_Ethercat_on_Jetson',
-            'Edge/NVIDIA_Jetson/FAQs/cn_Make_DIY_BSP_for_Jetson',
-            'Edge/NVIDIA_Jetson/FAQs/cn_Make_DIY_BSP_from_Orin_Nano_DevKit_to_reComputer_Classic_And_Super',
-            'Edge/NVIDIA_Jetson/FAQs/cn_How_to_Build_and_Flash_BSP_Source_for_Jetson_Thor',
-            'Edge/NVIDIA_Jetson/FAQs/cn_Weston_EGL_NOT_INITIALIZED_on_Jetson_Cold_Boot',
-            'Edge/NVIDIA_Jetson/FAQs/cn_Flash_JetPack_with_WSL2',
-            'Edge/NVIDIA_Jetson/FAQs/cn_Jetson_Initrd_Flash_Fails_with_ZFS_Host',
-          ]
-        }
-      ],
+      href: '/cn/NVIDIA_Jetson/',
     },
     {
       type: 'category',
@@ -4545,469 +4184,14 @@ const sidebars = {
         'Edge/Quantum_Development_Board/cn_Quantum-Mini-Linux-Development-Kit',
       ],
     },
+    
     {
-      type: 'doc',
+      type: 'ref',
       id: 'cn_Edge_Robotics',
-      label: '机器人页面',
+      label: '机器人教程中心',
       className: 'sideboard_calss',
     },
-    {
-      type: 'category',
-      label: '机器人套件',
-      collapsed: true,
-      collapsible: true,
-      items: [
-        {
-          type: 'category',
-          label: 'Lerobot',
-          // link: {
-          //   type: "doc",
-          //   id: 'Edge/NVIDIA_Jetson/Application/Robotics',
-          // },
-          items: [
-            //'Robotics/Robot_Kits/Lerobot/En_Hackathon_Thor',
-            'Robotics/Robot_Kits/Lerobot/cn_Fine_tune_GR00T_N1.5_for_LeRobot_SO_Arm_and_Deploy_on_Jetson_Thor',
-            'Robotics/Robot_Kits/Lerobot/cn_Lerobot_Starai_Arm',
-            'Robotics/Robot_Kits/Lerobot/cn_Starai_Arm_ROS2_Moveit',
-            'Robotics/Robot_Kits/Lerobot/cn_Lerobot_SO100Arm_New',
-            'Robotics/Robot_Kits/Lerobot/cn_SOARM101_XIAO_MicroROS_Wireless_Teleoperation',
-            'Robotics/Robot_Kits/Lerobot/cn_Lerobot_SO_ARM101_DAMO',
-            'Robotics/Robot_Kits/Lerobot/cn_SOARM_AMAZINGHAND_TELEOP',
-            'Robotics/Robot_Kits/Lerobot/cn_Lerobot_Dataset_Tool',
-            'Robotics/Robot_Kits/Lerobot/cn_Steering_Gear_Debugging_Tool',
-            'Robotics/Robot_Kits/Lerobot/cn_Complete_Guide_to_Double-Arm_SO-ARM_Training',
-            //'Robotics/Robot_Kits/Lerobot/Lerobot_SO100Arm',
-            'Robotics/Robot_Kits/Lerobot/cn_Lerobot_Lekiwi',
-            'Robotics/Robot_Kits/Lerobot/cn_Sound_Follow_Robot_Powered_by_reSpeaker_and_Lekiwi',
-          ]
-        },
-        {
-          type: 'category',
-          label: '末端夹爪',
-          items: [
-            'Robotics/Robot_Kits/End_Effectors/cn_DM_Gripper',
-          ]
-        },
-        {
-          type: 'category',
-          label: 'reBot 机械臂',
-          items: [
-            {
-              type: 'category',
-              label: 'B601-DM',
-              items: [
-                  'Robotics/Robot_Kits/reBot_Arm/B601_DM/cn_reBot_Arm_B601_DM_Getting_Started',
-                  'Robotics/Robot_Kits/reBot_Arm/B601_DM/cn_reBot_Arm_B601_DM_Web_Simulator_Developer_Guide',
-                  'Robotics/Robot_Kits/reBot_Arm/B601_DM/cn_reBot_Arm_B601_DM_pinocchio',
-                  'Robotics/Robot_Kits/reBot_Arm/B601_DM/cn_reBot_Arm_B601_DM_Lerobot',
-                 'Robotics/Robot_Kits/reBot_Arm/B601_DM/cn_reBot_Arm_B601_DM_Grasping_Demo',
-                 'Robotics/Robot_Kits/reBot_Arm/B601_DM/cn_reBot_Arm_B601_DM_ROS2_Integration',
-                 'Robotics/Robot_Kits/reBot_Arm/B601_DM/cn_reBot_Arm_B601_DM_isaacsim'
-             ]
-           },
-           {
-             type: 'category',
-             label: 'B601-RS',
-              items: [
-                  'Robotics/Robot_Kits/reBot_Arm/B601_RS/cn_reBot_Arm_B601_RS_Getting_Started',
-                  'Robotics/Robot_Kits/reBot_Arm/B601_RS/cn_reBot_Arm_B601_RS_Web_Simulator_Developer_Guide',
-                  'Robotics/Robot_Kits/reBot_Arm/B601_RS/cn_reBot_Arm_B601_RS_Lerobot',
-                  'Robotics/Robot_Kits/reBot_Arm/B601_RS/cn_reBot_Arm_B601_RS_Grasping_Demo',
-                  'Robotics/Robot_Kits/reBot_Arm/B601_RS/cn_reBot_Arm_B601_RS_ROS2_Integration',
-                  'Robotics/Robot_Kits/reBot_Arm/B601_RS/cn_reBot_Arm_B601_RS_pinocchio',
-                  'Robotics/Robot_Kits/reBot_Arm/B601_RS/cn_reBot_Arm_B601_RS_isaacsim',
-                  'Robotics/Robot_Kits/reBot_Arm/B601_RS/cn_reBot_Arm_B601_RS_control_mit',
-              ]
-            }
-          ]
-        },
-        {
-          type: 'category',
-          label: '灵巧手',
-          items: [
-            'Robotics/Robot_Kits/Hand/cn_AmazingHand',
-          ]
-        },
-        {
-          type: 'category',
-          label: 'StackForce',
-          items: [
-            'Robotics/Robot_Kits/StackForce/cn_StackForce_Mini_Wheeled_Legged_Robot',
-          ]
-        },
-        {
-          type: 'category',
-          label: '人形机器人',
-          items: [
-            {
-              type: 'category',
-              label: 'Atom-S',
-              items: [
-                'Robotics/Robot_Kits/Humanoid/Atom-S/cn_Atom-S',
-              ]
-            },
-            {
-              type: 'category',
-              label: 'Atom-X',
-              items: [
-                'Robotics/Robot_Kits/Humanoid/Atom-X/cn_Atom-X',
-              ]
-            },
 
-          ]
-        },
-        {
-          type: 'category',
-          label: 'ReachyMini',
-          collapsible: true,
-          collapsed: false,
-          items: [
-            {
-              type: 'doc',
-              id: 'Robotics/Robot_Kits/ReachyMini/cn_intro',
-              label: '简介',
-            },
-            {
-              type: 'doc',
-              id: 'Robotics/Robot_Kits/ReachyMini/cn_ReachyMini_Getting_Started',
-              label: '快速入门',
-            },
-            {
-              type: 'doc',
-              id: 'Robotics/Robot_Kits/ReachyMini/cn_AGENTS',
-              label: 'AI代理指南',
-            },
-            {
-              type: 'doc',
-              id: 'Robotics/Robot_Kits/ReachyMini/cn_vibe-code-with-your-agent',
-              label: '使用代理进行Vibe Code编程',
-            },
-            {
-              type: 'doc',
-              id: 'Robotics/Robot_Kits/ReachyMini/cn_ReachyMini_conversation',
-              label: 'Reachy Mini接入豆包大模型API',
-            },
-            {
-              type: 'category',
-              label: '开发案例集成',
-              collapsible: true,
-              collapsed: false,
-              items: [
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/development_cases/cn_home_assistant',
-                  label: 'Home Assistant 集成',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/development_cases/cn_reachymini_voice_control_soarm',
-                  label: 'Reachy Mini 语音控制 SO-ARM',
-                },
-              ],
-            },
-            {
-              type: 'category',
-              label: 'Reachy Mini (无线版)',
-              collapsible: true,
-              collapsed: false,
-              items: [
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/platforms/reachy_mini/cn_get_started',
-                  label: '快速入门',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/platforms/reachy_mini/cn_usage',
-                  label: '使用方法',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/platforms/reachy_mini/cn_hardware',
-                  label: '硬件',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/platforms/reachy_mini/cn_media_advanced_controls',
-                  label: '媒体高级控制',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/platforms/reachy_mini/cn_reset',
-                  label: '重置',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/platforms/reachy_mini/cn_install_daemon_from_branch',
-                  label: '从分支安装守护进程',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/platforms/reachy_mini/cn_development_workflow',
-                  label: '开发工作流程',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/platforms/reachy_mini/cn_reflash_the_rpi_ISO',
-                  label: '重新刷写ISO',
-                },
-              ],
-            },
-            {
-              type: 'category',
-              label: 'Reachy Mini Lite',
-              collapsible: true,
-              collapsed: false,
-              items: [
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/platforms/reachy_mini_lite/cn_get_started',
-                  label: '快速入门',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/platforms/reachy_mini_lite/cn_usage',
-                  label: '使用方法',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/platforms/reachy_mini_lite/cn_hardware',
-                  label: '硬件',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/platforms/reachy_mini_lite/cn_media_advanced_controls',
-                  label: '媒体高级控制',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/platforms/reachy_mini_lite/cn_wizard',
-                  label: '向导',
-                },
-              ],
-            },
-            {
-              type: 'category',
-              label: '仿真',
-              collapsible: true,
-              collapsed: false,
-              items: [
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/platforms/simulation/cn_get_started',
-                  label: '快速入门',
-                },
-              ],
-            },
-            {
-              type: 'category',
-              label: 'SDK指南',
-              collapsible: true,
-              collapsed: false,
-              items: [
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/SDK/cn_installation',
-                  label: '安装',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/SDK/cn_quickstart',
-                  label: '快速入门',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/SDK/cn_python-sdk',
-                  label: 'Python SDK',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/SDK/cn_integration',
-                  label: 'AI集成',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/SDK/cn_core-concept',
-                  label: '核心概念',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/SDK/cn_gstreamer-installation',
-                  label: 'GStreamer安装',
-                },
-              ],
-            },
-            {
-              type: 'category',
-              label: '帮助与故障排除',
-              collapsible: true,
-              collapsed: false,
-              items: [
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/cn_troubleshooting',
-                  label: '故障排除',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/troubleshooting/cn_motors_diagnosis',
-                  label: '电机诊断',
-                },
-                {
-                  type: 'doc',
-                  id: 'Robotics/Robot_Kits/ReachyMini/troubleshooting/cn_change_mic_fpc_cable',
-                  label: '更换麦克风FPC线缆',
-                },
-              ],
-            },
-            {
-              type: 'category',
-              label: '示例',
-              collapsible: true,
-              collapsed: true,
-              items: [
-                { type: 'autogenerated', dirName: 'Robotics/Robot_Kits/ReachyMini/examples' },
-              ],
-            },
-            {
-              type: 'category',
-              label: 'API参考',
-              collapsible: true,
-              collapsed: true,
-              items: [
-                { type: 'autogenerated', dirName: 'Robotics/Robot_Kits/ReachyMini/API' },
-              ],
-            },
-          ],
-        },
-      ]
-    },
-    {
-      type: 'category',
-      label: '关节电机',
-      items: [
-        {
-          type: 'category',
-          label: '高扭矩',
-          items: [
-            'Robotics/Robot_Actuator/HighTorque/cn_HighTorque',
-            'Robotics/Robot_Actuator/HighTorque/cn_HighTorque_Getting_Started',
-            'Robotics/Robot_Actuator/HighTorque/cn_HighTorque_Control',
-          ]
-        },
-        'Robotics/Robot_Actuator/cn_Feetech_Servo',
-        'Robotics/Robot_Actuator/cn_FashionStar_Servo',
-        'Robotics/Robot_Actuator/cn_Stackforce_Series',
-        'Robotics/Robot_Actuator/cn_Myactuator_Series',
-        'Robotics/Robot_Actuator/cn_Damiao_Series',
-        'Robotics/Robot_Actuator/cn_RobStride_Control',
-      ]
-    },
-    {
-      type: 'category',
-      label: '传感器',
-      // link: {
-      //   type: "doc",
-      //   id: 'Edge/NVIDIA_Jetson/Application',
-      // },
-      items: [
-        {
-          type: 'category',
-          label: '激光雷达',
-          // link: {
-          //   type: "doc",
-          //   id: 'Edge/NVIDIA_Jetson/Application/Robotics',
-          // },
-          items: [
-            'Robotics/Robot_Sensor/Lidar/cn_Robosense_Lidar',
-            'Robotics/Robot_Sensor/Lidar/cn_MID360',
-            'Robotics/Robot_Sensor/Lidar/cn_A_Loam',
-            'Robotics/Robot_Sensor/Lidar/cn_SLAMTEC',
-          ]
-        },
-        {
-          type: 'category',
-          label: '摄像头',
-          // link: {
-          //   type: "doc",
-          //   id: 'Edge/NVIDIA_Jetson/Application/Robotics',
-          // },
-          items: [
-            'Robotics/Robot_Sensor/Camera/cn_Getting_Start_with_AC1',
-            'Robotics/Robot_Sensor/Camera/cn_Getting_Start_with_Orbbec_Gemini_336',
-            'Robotics/Robot_Sensor/Camera/cn_Getting_Start_with_Orbbec_Gemini2_3D_Camera',
-            'Robotics/Robot_Sensor/Camera/cn_Orbbec_Depth_Camera',
-            'Robotics/Robot_Sensor/Camera/cn_realsense_3D_seg',
-            'Robotics/Robot_Sensor/Camera/cn_ORB_SLAM3_with_Orbbec_Gemini2',
-            'Robotics/Robot_Sensor/Camera/cn_Pycuvslam_On_reComputer',
-            'Robotics/Robot_Sensor/Camera/cn_Orbbec_Gemini_335Lg',
-            'Robotics/Robot_Sensor/Camera/cn_Sensing_GMSL_Camera',
-            'Robotics/Robot_Sensor/Camera/cn_CSI_Camera',
-          ]
-        },
-        {
-          type: 'category',
-          label: 'IMU',
-          // link: {
-          //   type: "doc",
-          //   id: 'Edge/NVIDIA_Jetson/Application/Robotics',
-          // },
-          items: [
-            'Robotics/Robot_Sensor/IMU/cn_Hexfellow_Y200',
-            'Robotics/Robot_Sensor/IMU/cn_WHEELTEC_IMU',
-          ]
-        },
-      ]
-    },
-    {
-      type: 'category',
-      label: '软件',
-      items: [
-        {
-          type: 'category',
-          label: 'ROS',
-          // link: {
-          //   type: "doc",
-          //   id: 'Edge/NVIDIA_Jetson/Application/Robotics',
-          // },
-          items: [
-            "Robotics/Robot_Software/ROS/cn_Installing_ROS1",
-            "Robotics/Robot_Software/ROS/cn_Install_IsaacROS",
-            "Robotics/Robot_Software/ROS/cn_Install_ROS2_Humble",
-            "Robotics/Robot_Software/ROS/cn_Isaac_ROS_AprilTag",
-            "Robotics/Robot_Software/ROS/cn_Isaac_ROS_Visual_SLAM",
-          ]
-        },
-        {
-          type: 'category',
-          label: 'Isaac Lab',
-          // link: {
-          //   type: "doc",
-          //   id: 'Edge/NVIDIA_Jetson/Application/Robotics',
-          // },
-          items: [
-            'Robotics/Robot_Software/Isaac_Lab/cn_Install_Isaac_lab',
-            'Robotics/Robot_Software/Isaac_Lab/cn_Simulate_SoArm101_by_LeIsaac',
-            'Robotics/Robot_Software/Isaac_Lab/cn_XiaoPi',
-            'Robotics/Robot_Software/Isaac_Lab/cn_Training_SoARM101_Policy_with_IsaacLab',
-          ]
-        },
-        {
-          type: 'category',
-          label: 'PX4',
-          // link: {
-          //   type: "doc",
-          //   id: 'Edge/NVIDIA_Jetson/Application/Robotics',
-          // },
-          items: [
-            "Robotics/Robot_Software/PX4/cn_Control_PX4_with_reComputer_Jetson",
-            "Robotics/Robot_Software/PX4/cn_Object_Tracking_with_reComputer_Jetson_and_PX4",
-          ]
-        },
-        'Robotics/Robot_Software/VLA/cn_control_robotic_arm_via_gr00t',
-        'Robotics/Robot_Software/cn_control_robotic_arm_via_phospho',
-      ]
-    },
     {
       type: 'doc',
       id: 'cn_Cloud',
@@ -5068,7 +4252,7 @@ const sidebars = {
     },
     {
       type: 'category',
-      label: 'SenseCraft HMI',
+      label: 'SenseCraft Seeedash',
       collapsed: true,
       collapsible: true,
       link: {
@@ -5084,16 +4268,85 @@ const sidebars = {
     },
     {
       type: 'category',
-      label: 'SenseCraft 区块链',
+      label: 'SenseCraft Robotics',
       collapsed: true,
       collapsible: true,
+      link: {
+        type: 'doc',
+        id: 'Cloud_Chain/SenseCraft_Robotics/cn_sensecraft_robotics_overview',
+      },
       items: [
         {
-          type: 'autogenerated',
-          dirName: 'Cloud_Chain/SenseCraft_Blockchain',
+          type: 'doc',
+          id: 'Cloud_Chain/SenseCraft_Robotics/cn_sensecraft_robotics_overview',
+          label: '概述',
+        },
+        {
+          type: 'category',
+          label: '指南',
+          collapsed: false,
+          items: [
+            {
+              type: 'doc',
+              id: 'Cloud_Chain/SenseCraft_Robotics/guides/cn_sensecraft_robotics_so_arm101',
+              label: 'SO-ARM101',
+            },
+            {
+              type: 'doc',
+              id: 'Cloud_Chain/SenseCraft_Robotics/guides/cn_sensecraft_robotics_rebot_arm_102_b601_dm',
+              label: 'reBot Arm 102 + B601 DM',
+            },
+            {
+              type: 'doc',
+              id: 'Cloud_Chain/SenseCraft_Robotics/guides/cn_sensecraft_robotics_rebot_arm_102_b601_rs',
+              label: 'reBot Arm 102 + B601 RS',
+            },
+          ],
+        },
+        {
+          type: 'category',
+          label: '应用案例',
+          collapsed: false,
+          items: [
+            {
+              type: 'doc',
+              id: 'Cloud_Chain/SenseCraft_Robotics/applications/cn_sensecraft_robotics_so_arm_pi05',
+              label: 'SO-ARM + π0.5',
+            },
+          ],
+        },
+        {
+          type: 'category',
+          label: '常见问题',
+          collapsed: false,
+          items: [
+            {
+              type: 'doc',
+              id: 'Cloud_Chain/SenseCraft_Robotics/faq/cn_sensecraft_robotics_common_issues',
+              label: '常见问题',
+            },
+            {
+              type: 'doc',
+              id: 'Cloud_Chain/SenseCraft_Robotics/faq/cn_sensecraft_robotics_data_collection_configuration_recommendation',
+              label: '数据采集配置推荐',
+            },
+          ],
         },
       ],
     },
+    // {
+    //   type: 'category',
+    //   label: 'SenseCraft 区块链',
+    //   collapsed: true,
+    //   collapsible: true,
+    //   items: [
+    //     {
+    //       type: 'autogenerated',
+    //       dirName: 'Cloud_Chain/SenseCraft_Blockchain',
+    //     },
+    //   ],
+    // },
+
     // START OF Seeed SOLUTION
     {
       type: 'link',
@@ -5106,6 +4359,61 @@ const sidebars = {
       dirName: 'Solutions',
     },
     // END OF Solution
+    // START OF Fusion
+    {
+      type: 'link',
+      label: 'Fusion',
+      href: 'https://www.seeedstudio.com/fusion.html',
+      className: 'sideboard_calss',
+    },
+    {
+      type: 'category',
+      label: 'PCB & PCBA',
+      collapsed: true,
+      collapsible: true,
+      items: [
+        'Contribution/Fusion/cn_Service_for_Fusion_PCB',
+      ],
+    },
+    {
+      type: 'category',
+      label: '轻定制',
+      collapsed: true,
+      collapsible: true,
+      items: [
+        'Contribution/Fusion/cn_service_for_fusion_light_customization',
+      ],
+    },
+    {
+      type: 'category',
+      label: '一站式服务',
+      collapsed: true,
+      collapsible: true,
+      items: [
+        'Contribution/Fusion/cn_service_for_fusion_one_stop',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'PCBA 测试解决方案',
+      collapsed: true,
+      collapsible: true,
+      items: [
+        'Contribution/Fusion/cn_service_for_fusion_pcba_testing_solutions',
+        'Contribution/Fusion/cn_service_for_fusion_pcba_functional_test',
+      ],
+    },
+    {
+      type: 'category',
+      label: '制造准备',
+      collapsed: true,
+      collapsible: true,
+      items: [
+        'Contribution/Fusion/cn_service_for_fusion_manufacturing_documents',
+        'Contribution/Fusion/cn_service_for_fusion_sample_validation',
+      ],
+    },
+    // END OF Fusion
     {
       type: 'doc',
       id: 'Topics/cn_Topic_introduction',
@@ -5858,6 +5166,12 @@ const sidebars = {
     'cn_About',
     'cn_License',
   ],
+
+  ...roboticsSidebars,
+  ...rebotRsDmSidebars,
+  ...soArmCourseSidebars,
+  ...jetsonSidebars,
+
 };
 
 module.exports = sidebars;

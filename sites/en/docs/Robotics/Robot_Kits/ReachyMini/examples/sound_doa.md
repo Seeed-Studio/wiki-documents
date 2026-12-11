@@ -1,5 +1,6 @@
 ---
 description: Example demonstrating Direction of Arrival (DoA) detection using Reachy Mini's microphone array to automatically look toward the speaker.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Sound Direction of Arrival
 slug: /reachymini_examples_sound_doa
 keywords:
@@ -15,7 +16,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_examples_sound_doa/
 ---
 

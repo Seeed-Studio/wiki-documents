@@ -11,86 +11,34 @@ last_update:
   date: 7/2/2025
   author: Jason
 createdAt: '2025-07-28'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-25'
 url: https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_pin_multiplexing/
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-为了便于使用，以下所有引脚复用示例都基于 **PlatformIO**。请点击此链接查看 [XIAO nRF54L5](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_with_platform_io/) 的配置和使用指南。
+为了方便使用，下面所有引脚复用的示例都基于 **PlatformIO**。请点击此链接查看 [XIAO nRF54L5](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_with_platform_io/) 的配置和使用指南。
 
 :::tip
-基于 VS Code，如果你想在 nRF Connect SDK 上使用以下示例，请参考所提供的连接，添加 app.overlay 文件并在 prj.conf 中修改内容。
+基于 VS Code，如果你想在 nRF Connect SDK 上使用以下示例，请参考所提供的连接方式，添加 app.overlay 文件并在 prj.conf 中修改相关内容。
 
-[XIAO nRF54L15 添加 overlay 文件并修改 conf 文件](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_getting_started/#/添加-overlay-并修改-conf-文件/)。
+[XIAO nRF54L15 添加 overlay 文件并修改 conf 文件](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_getting_started/#/add-overlay-and-modify-the-conf-file/)。
 
 :::
 
-## 板载按键
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf54l15sense" target="_blank" rel="noopener noreferrer">探索交互式引脚图</a>
+</div>
 
-XIAO nRF54L15(Sense) 配备了两个在设备运行和固件编程中起关键作用的重要物理按键：**复位按键（Reset Button）** 和 **用户按键（User Button）**。理解它们的功能对于日常使用和固件更新至关重要。
-
----
-
-## 硬件概览
-
-<Tabs>
-<TabItem  value="XIAO nRF54L15" label="XIAO nRF54L15" default>
-
-### XIAO nRF54L15 正面
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_front_pinout.png" style={{width:1000, height:'auto'}}/></div>
-
-### XIAO nRF54L15 背面
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_back_pinout.png" style={{width:1000, height:'auto'}}/></div>
-
-
-</TabItem>
-<TabItem value="XIAO nRF54L15 Sense" label="XIAO nRF54L15 Sense" default>
-
-### XIAO nRF54L15 Sense 正面
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_Sense_front_pinout.png" style={{width:1000, height:'auto'}}/></div>
-
-### XIAO nRF54L15 Sense 背面
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_Sense_back_pinout.png" style={{width:1000, height:'auto'}}/></div>
-
-</TabItem>
-</Tabs>
-
-
-### 复位按键（Reset Button）
-
-Reset 按键用于对设备执行硬复位操作。
-
-- **功能：**
-  - **强制重启：** 按下该按键会立即中断设备当前的所有操作并使其重启，类似于断电重上电。
-  - **解决程序卡死：** 当设备运行的程序崩溃、进入死循环或无响应时，按下 Reset 按键是将其强制恢复到正常工作状态的最快方式。
-  - **不影响固件：** 复位操作不会擦除或更改已烧录到设备中的固件，它只是重新启动当前正在运行的应用程序。
-
----
-
-### 用户按键（User Button）
-
-User 按键是一个多功能、可编程的输入，在你的应用中提供灵活的控制方式。
-
-**功能：**
-
-- 可自定义输入：与功能固定的 Reset 按键不同，User 按键的行为完全由你编写的固件来定义。
-
-- 事件触发：它可以被编程为触发特定事件、控制不同功能，或在你的应用中作为通用输入使用。
-
-## 数字 IO
+## 数字
 
 ### 硬件准备
 
 <table align="center">
   <tr>
       <th>Seeed Studio XIAO nRF54L15 Sense</th>
-        <th>Seeed Studio Expansion Base for XIAO with Grove OLED</th>
+        <th>Seeed Studio XIAO 扩展底板（带 Grove OLED）</th>
         <th>Grove - Relay</th>
   </tr>
   <tr>
@@ -215,7 +163,7 @@ int main(void)
 
 `gpio_pin_configure_dt(&relay, GPIO_OUTPUT_ACTIVE);`
 
-- 这行代码将继电器的 GPIO 引脚配置为输出模式。`GPIO_OUTPUT_ACTIVE` 标志通常表示该引脚在配置完成后会处于激活状态，以便控制继电器。
+- 这行代码将继电器的 GPIO 引脚配置为输出模式。`GPIO_OUTPUT_ACTIVE` 标志通常表示引脚在配置完成后会处于激活状态，为控制继电器做好准备。
 
 **主循环逻辑**
 
@@ -223,19 +171,19 @@ int main(void)
 
 `int button_state = gpio_pin_get_dt(&button);:` 在每次循环中，程序都会读取按键引脚当前的电平状态。
 
-`if (button_state == 0):` 此逻辑用于检查按钮是否被按下。在许多电路设计中，按下按钮会将引脚连接到地（GND），从而得到电平 0（即低电平）。
+`if (button_state == 0):` 该逻辑用于判断按键是否被按下。在许多电路设计中，按键按下会将引脚连接到地（GND），从而得到电平 0（即低电平）。
 
-`gpio_pin_set_dt(&relay, 1);:` 如果按钮状态为 0（被按下），则将继电器引脚设置为 1（高电平），这会闭合继电器并打开与其连接的设备（例如灯）。
+`gpio_pin_set_dt(&relay, 1);:` 如果按键状态为 0（被按下），则将继电器引脚设置为 1（高电平），从而吸合继电器并打开其连接的设备（例如灯）。
 
-`else:` 如果按钮未被按下（状态为 1），则 `perform gpio_pin_set_dt(&relay, 0);` 将继电器引脚设置为 0（低电平），这会闭合继电器并关闭与其连接的设备。
+`else:` 如果按键未被按下（状态为 1），则执行 `perform gpio_pin_set_dt(&relay, 0);` 将继电器引脚设置为 0（低电平），从而断开继电器并关闭其连接的设备。
 
-`k_msleep(10);:` 代码在每次循环结束时增加了 10 毫秒的短暂延时，以避免 CPU 一直处于忙碌状态等。这是一个简单的防抖处理。这个简单的防抖处理可以防止由于按钮的物理抖动导致的多次触发，同时也降低功耗。
+`k_msleep(10);:` 在每次循环结束时，代码会加入一个 10 毫秒的短暂延时，以避免 CPU 忙等等问题。这是一个简单的防抖处理，可以防止由于按键物理抖动导致的多次触发，同时也能降低功耗。
 
-### 结果图
+### 结果示意图
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/light2.gif" style={{width:700, height:'auto'}}/></div>
 
-## 模拟量
+## 模拟
 
 ### 硬件准备
 
@@ -406,64 +354,64 @@ int main(void)
 
 - ADC 配置：
 
-  - #if !DT_NODE_EXISTS(DT_PATH(zephyr_user)) ... #endif：该预处理指令是一个设备树检查，用于确保存在包含 ADC 通道定义的有效 overlay 文件。这要求用户必须为特定硬件提供正确的配置。
+  - #if !DT_NODE_EXISTS(DT_PATH(zephyr_user)) ... #endif：这个预处理指令是一个设备树检查，用于确保存在包含 ADC 通道定义的有效 overlay 文件。这要求用户必须为特定硬件提供正确的配置。
 
-  - static const struct adc_dt_spec adc_channels[];: 这部分代码利用 Zephyr 的设备树自动获取所有已配置 ADC 通道的信息。这种方式使代码在不同硬件之间具有良好的灵活性和可移植性，而无需手动修改配置。
+  - static const struct adc_dt_spec adc_channels[];：这部分代码利用 Zephyr 的设备树自动获取所有已配置 ADC 通道的信息。这种方式使代码在不同硬件之间具有良好的灵活性和可移植性，而无需手动修改配置。
 
-  - #define POTENTIOMETER_ADC_CHANNEL_IDX 1：定义了一个宏，用于指定电位器连接在 adc_channels 数组中的哪个通道上。
+  - #define POTENTIOMETER_ADC_CHANNEL_IDX 1：定义了一个宏，用于指定电位器连接在 adc_channels 数组中的哪个通道索引。
 
 - PWM 配置：
 
-  - static const struct pwm_dt_spec led = PWM_DT_SPEC_GET(DT_ALIAS(pwm_led));: 这一行从设备树中获取别名为 pwm_led 的 PWM 设备信息。这是 Zephyr 中查找和引用硬件设备的标准做法。
+  - static const struct pwm_dt_spec led = PWM_DT_SPEC_GET(DT_ALIAS(pwm_led));：这一行从设备树中获取别名为 pwm_led 的 PWM 设备信息。这是 Zephyr 中查找和引用硬件设备的标准做法。
 
-  - #define PWM_PERIOD_NS 1000000UL: 这将 PWM 信号周期定义为 1 毫秒（1,000,000 纳秒），对应的频率为 1 kHz。这个频率非常适合用于 LED 调光，因为它足够高，可以避免可见的闪烁。
+  - #define PWM_PERIOD_NS 1000000UL：这将 PWM 信号周期定义为 1 毫秒（1,000,000 纳秒），对应 1 kHz 的频率。该频率非常适合用于 LED 调光，因为它足够高，可以避免可见闪烁。
 
 **初始化与设置**
 
 - 日志信息：
 
-  - LOG_INF("Starting Zephyr Potentiometer to PWM example...");: 在程序开始时打印一条信息日志，用于通知用户示例已经启动。
+  - LOG_INF("Starting Zephyr Potentiometer to PWM example...");：程序启动时打印一条信息日志，提示用户该示例已经开始运行。
 
 - ADC 初始化：
 
-  - !adc_is_ready_dt(): 在尝试使用 ADC 设备之前，会先检查其是否已就绪。如果设备未就绪，则记录错误日志并退出程序。
+  - !adc_is_ready_dt()：在尝试使用 ADC 设备之前，先检查其是否已就绪。如果设备未就绪，则记录错误日志并退出程序。
 
-  - adc_channel_setup_dt(): 此函数配置连接到电位器的特定 ADC 通道，包括其分辨率和增益。
+  - adc_channel_setup_dt()：该函数用于配置连接到电位器的特定 ADC 通道，包括其分辨率和增益。
 
 - PWM 初始化：
 
-  - !device_is_ready(led.dev): 与 ADC 类似，此行检查 PWM 设备是否已就绪。如果未就绪，则记录错误日志并退出程序。
+  - !device_is_ready(led.dev)：与 ADC 类似，这一行检查 PWM 设备是否已就绪。如果未就绪，则记录错误日志并退出程序。
 
-  - LOG_INF(...): 打印 PWM 周期和频率信息，以帮助用户确认配置是否正确。
+  - LOG_INF(...)：打印 PWM 周期和频率信息，帮助用户确认配置是否正确。
 
 - ADC 序列配置：
 
-  - struct adc_sequence sequence: 定义一个 adc_sequence 结构体，用于描述一次 ADC 转换操作。它指定用于存储结果的缓冲区（adc_raw_value）、其大小（sizeof(adc_raw_value)），以及要使用的 ADC 分辨率。
+  - struct adc_sequence sequence：定义一个 adc_sequence 结构体，用于描述一次 ADC 转换操作。它指定了用于存储结果的缓冲区（adc_raw_value）、其大小（sizeof(adc_raw_value)），以及要使用的 ADC 分辨率。
 
 **主循环**
 代码的核心逻辑在一个无限的 while (1) 循环中运行：
 
 - ADC 读取：
 
-  - adc_sequence_init_dt(): 初始化 ADC 序列，以确保每次读取都使用正确的配置。
+  - adc_sequence_init_dt()：初始化 ADC 序列，以确保每次读取都使用正确的配置。
 
-  - adc_read(): 触发一次 ADC 转换，从电位器读取模拟值。如果读取失败，则记录错误日志，并在继续之前让程序暂停 100 毫秒。
+  - adc_read()：触发一次 ADC 转换，从电位器读取模拟值。如果读取失败，则记录错误日志，并在继续之前暂停 100 毫秒。
 
-  - int sensor_value = adc_raw_value;: 将原始 ADC 值赋给变量 sensor_value。
+  - int sensor_value = adc_raw_value;：将原始 ADC 读数赋值给变量 sensor_value。
 
 - 将 ADC 值映射到 PWM 占空比：
 
-  - uint32_t max_adc_raw: 计算可能的最大原始 ADC 值。
+  - uint32_t max_adc_raw：用于计算可能的最大原始 ADC 值。
 
-  - uint32_t output_duty_ns = (PWM_PERIOD_NS * sensor_value) / max_adc_raw;: 这是核心映射逻辑。它将原始 ADC 值（sensor_value）按比例缩放到 PWM 周期范围（PWM_PERIOD_NS）内，从而得到一个占空比值，用于调节 LED 的亮度。
+  - uint32_t output_duty_ns = (PWM_PERIOD_NS * sensor_value) / max_adc_raw;: 这是核心映射逻辑。它将原始 ADC 值（sensor_value）按比例缩放到 PWM 周期（PWM_PERIOD_NS）的范围内，从而得到一个用于调节 LED 亮度的占空比值。
 
 - 设置 PWM 占空比：
 
-  - pwm_set_dt(): 此函数将新计算出的占空比（output_duty_ns）应用到 PWM 设备上，立即改变 LED 的亮度。
+  - pwm_set_dt(): 该函数将新计算出的占空比（output_duty_ns）应用到 PWM 设备上，从而立即改变 LED 的亮度。
 
 - 延时：
 
-  - k_msleep(100): 每次循环后程序暂停 100 毫秒。这控制了 ADC 读取和 PWM 更新的频率，防止 CPU 负载过高，并提供稳定的用户体验。
+  - k_msleep(100): 程序在每次循环后暂停 100 毫秒。这控制了 ADC 读取和 PWM 更新的频率，防止过高的 CPU 负载，并提供稳定的用户体验。
 
 ### 结果图
 
@@ -508,7 +456,7 @@ int main(void)
 
 <details>
 
-<summary>Software</summary>
+<summary>软件</summary>
 
 ```c
 #include <zephyr/kernel.h>
@@ -1006,7 +954,7 @@ static Coordinates transform(Coordinates gps)
 
 - 结构体定义：
 
-  - `GNRMC:` 该结构体用于存储从 GNRMC（GPS 推荐最小特定数据）NMEA 语句中解析出的关键信息，包括经度、纬度、时间、状态和方位。
+  - `GNRMC:` 该结构体用于存储从 GNRMC（GPS Recommended Minimum Specific data）NMEA 语句中解析出的关键信息，包括经度、纬度、时间、状态以及方位。
 
   - `Coordinates:` 一个用于存储地理坐标经度和纬度的简单结构体。
 
@@ -1034,17 +982,17 @@ static Coordinates transform(Coordinates gps)
 
   - `uart_dev = DEVICE_DT_GET:` 获取 UART 设备句柄，并使用 device_is_ready() 检查设备是否就绪。
 
-  - `uart_irq_callback_user_data_set()`和 `uart_irq_rx_enable():` 这些函数配置并启用 UART 接收中断，将 uart_callback 函数注册为中断处理程序，以确保 GPS 数据的异步接收。
+  - `uart_irq_callback_user_data_set()`和 `uart_irq_rx_enable():`这些函数配置并启用 UART 接收中断，将 uart_callback 函数注册为中断处理程序，以确保 GPS 数据的异步接收。
 
 - GPS 模块初始化：
 
-  - `L76X_Send_Command(SET_NMEA_OUTPUT):` 发送一条命令，将 GPS 模块配置为仅输出指定的 NMEA 语句（如 GNRMC），以减少不必要的数据流量。
+  - `L76X_Send_Command(SET_NMEA_OUTPUT):`发送命令以配置 GPS 模块仅输出指定的 NMEA 语句（如 GNRMC），从而减少不必要的数据流量。
 
  -` L76X_Send_Command(SET_POS_FIX_1S): `将 GPS 模块的位置更新频率设置为 1 秒。
 
 - 主循环：
 
-  - 循环无限运行，不断检查 new_gnrmc_available 标志。
+  - 循环无限运行，持续检查 new_gnrmc_available 标志。
 
   - 如果该标志为 true，则将最新的 GPS 语句从 latest_gnrmc 复制到 buff_t，然后调用 L76X_Gat_GNRMC() 来解析数据。
 
@@ -1259,21 +1207,21 @@ int main(void) {
 
 - `main_app` 日志模块：
 
-  - 使用 #define LOG_LEVEL CONFIG_LOG_DEFAULT_LEVEL 和 LOG_MODULE_REGISTER(main_app, LOG_LEVEL) 注册一个名为 main_app 的日志模块，并将其日志级别设置为系统的默认配置。这使开发者可以通过 Zephyr 的日志系统轻松进行调试和输出信息。
+  - 使用 #define LOG_LEVEL CONFIG_LOG_DEFAULT_LEVEL 和 LOG_MODULE_REGISTER(main_app, LOG_LEVEL) 注册一个名为 main_app 的日志模块，并将其日志级别设置为系统的默认配置。这使开发者可以通过 Zephyr 的日志系统方便地进行调试和输出信息。
 
 - `display_init()` 函数：
 
-  - `*dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));:` 这一行从 Zephyr 设备树中获取选定的显示设备。这种方式确保代码与具体硬件无关。
+  - `*dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));:` 这一行从 Zephyr Device Tree 中获取被选中的显示设备。这种方式确保代码与具体硬件无关。
 
-  - `display_set_pixel_format(*dev, PIXEL_FORMAT_MONO10):`代码尝试将显示屏的像素格式设置为 PIXEL_FORMAT_MONO10。如果失败，则尝试 PIXEL_FORMAT_MONO01。这样可以确保显示屏以单色模式工作，这对某些显示技术（例如 OLED 或电子纸）是必要的。
+  - `display_set_pixel_format(*dev, PIXEL_FORMAT_MONO10):`代码尝试将显示屏的像素格式设置为 PIXEL_FORMAT_MONO10。如果失败，则尝试 PIXEL_FORMAT_MONO01。这样可以确保显示屏工作在单色模式下，这对某些显示技术（例如 OLED 或电子纸）是必要的。
 
 - `framebuffer_setup()` 函数：
 
-  - `cfb_framebuffer_init(dev):`这会初始化 Compact Framebuffer（CFB）。CFB 是 Zephyr 中用于在显示屏上绘制文本和简单图形的轻量级图形库。
+  - `cfb_framebuffer_init(dev):`这会初始化 Compact Framebuffer（CFB）。CFB 是 Zephyr 中的一个轻量级图形库，用于在显示屏上绘制文本和简单图形。
 
   - `cfb_framebuffer_clear(dev, true):`这会清空帧缓冲区并立即将其内容写入显示屏，确保屏幕处于干净状态。
 
-  - `display_blanking_off(dev):`这会关闭显示屏的 blanking 功能，通常表示显示屏已准备好接收数据并显示图像。
+  - `display_blanking_off(dev):`这会关闭显示屏的 blanking 功能，通常表示显示屏已经准备好接收数据并显示图像。
 
 - `select_font()` 函数：
 
@@ -1281,7 +1229,7 @@ int main(void) {
 
   - 代码优先选择 ` 8x8 ` 像素字体，因为它是一种常见且易于阅读的小号字体。
 
-  - 如果未找到 `8x8` 字体，则选择第一个可用的非零大小字体作为回退选项。
+  - 如果未找到 `8x8` 字体，则选择第一个非零尺寸的可用字体作为回退选项。
 
   - `cfb_framebuffer_set_font(dev, chosen_font_idx):` 一旦找到合适的字体，就将其设置为帧缓冲区当前使用的字体。
 
@@ -1292,19 +1240,19 @@ int main(void) {
 - `cfb_print():` 这是 CFB 库的核心函数，用于在指定像素位置打印文本。
 
 **主循环**
-代码的核心逻辑在一个无限的 `while (1)` 循环中运行：
+代码的核心逻辑运行在一个无限的 `while (1)` 循环中：
 
-- 清屏：`cfb_framebuffer_clear(dev, false):` 在每次循环开始时，清空帧缓冲区但不立即刷新显示屏。这样可以一次性绘制多个元素，避免屏幕闪烁。
+- 清屏：`cfb_framebuffer_clear(dev, false):` 在每次循环开始时，这会清空帧缓冲区但不会立即刷新显示屏。这样可以一次性绘制多个元素，避免屏幕闪烁。
 
 - 打印文本：
 
-  - 定义了两个字符串 `line1_text` 和 `line2_text`。
+  - 定义了两个字符串，`line1_text` 和 `line2_text`。
 
-  - print_text_by_row_col()：使用自定义函数在屏幕上指定的行列位置打印这两行文本。第一行打印在 `(1, 2)`，第二行打印在 `(2, 1)`。
+  - print_text_by_row_col(): 使用自定义函数在屏幕上指定的行列位置打印这两行文本。第一行打印在 `(1, 2)`，第二行打印在 `(2, 1)`。
 
-  - 刷新显示屏：`cfb_framebuffer_finalize(dev)`：该函数一次性将帧缓冲区中所有待处理的绘图命令发送到显示屏，使所有内容同时显示出来。
+  - 刷新显示屏：`cfb_framebuffer_finalize(dev)`: 该函数会一次性将帧缓冲区中所有待处理的绘图命令发送到显示屏，使所有内容同时显示出来。
 
-  - 延时：`k_sleep(K_MSEC(1000)):` 每次循环后，程序暂停 1000 毫秒（1 秒）。这控制了屏幕的更新频率，适用于以稳定方式显示静态信息（如时钟或传感器数据）的应用。
+  - 延时：`k_sleep(K_MSEC(1000)):` 每次循环结束后，程序暂停 1000 毫秒（1 秒）。这控制了屏幕的更新频率，适用于以稳定方式显示静态信息（如时钟或传感器数据）的应用。
 
 ### 结果图
 
@@ -1473,13 +1421,13 @@ int main(void)
 
 **屏幕清空：**
 
-- 调用了 `display_blanking_off()` 函数。对于电子纸显示器，这通常会触发一次全屏刷新，以清除屏幕上的旧内容。
+- 调用了 `display_blanking_off()` 函数。对于电子纸显示屏，这通常会触发一次全屏刷新，以清除屏幕上的旧内容。
 
 - 为了进一步确保画布干净，代码使用 `lv_scr_act()` 获取当前活动屏幕，并使用 `lv_obj_set_style_bg_color()` 将其背景颜色设置为白色，从而覆盖整个显示区域。
 
 **屏幕布局准备：**
 
-- 使用 `lv_disp_get_hor_res()` 和 `lv_disp_get_ver_res()` 函数获取显示器的实际宽度和高度，这有助于后续精确放置 UI 元素。
+- 使用 `lv_disp_get_hor_res()` 和 `lv_disp_get_ver_res()` 函数获取显示屏的实际宽度和高度，这有助于后续精确放置 UI 元素。
 
 - 代码还移除了屏幕的内边距 `(lv_obj_set_style_pad_all())` 和滚动条 ` (lv_obj_set_scrollbar_mode()) `，以最大化可用绘图区域。
 

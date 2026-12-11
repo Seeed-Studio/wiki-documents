@@ -153,7 +153,7 @@ Grove - NFC (ST25DV64)にはNFCアンテナが付属していません。その�
 
 #### ソフトウェア
 
-- **ステップ1.** [ST25DV Arduinoライブラリ](https://github.com/limengdu/ST25DV)をGithubからダウンロードします。
+- **ステップ1.** [ST25DV Arduinoライブラリ](https://github.com/stm32duino/ST25DV)をGithubからダウンロードします。
 
 - **ステップ2.** [ライブラリのインストール方法](https://wiki.seeedstudio.com/ja/How_to_install_Arduino_Library)を参照して、Arduino用のライブラリをインストールします。
 

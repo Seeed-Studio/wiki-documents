@@ -1,5 +1,6 @@
 ---
 description: Example demonstrating how to play recorded moves from datasets including dances, emotions, or custom datasets for Reachy Mini.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Recorded Moves
 slug: /reachymini_examples_recorded_moves
 keywords:
@@ -15,7 +16,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_examples_recorded_moves/
 ---
 

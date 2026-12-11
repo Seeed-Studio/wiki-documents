@@ -1,5 +1,6 @@
 ---
 description: Expert guide for reflashing the ReachyMiniOS image to Reachy Mini's CM4 using rpiboot and bmaptool on Linux, macOS, and Windows.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Reflash the Raspberry Pi OS Image
 slug: /reachymini_platforms_reachy_mini_reflash_the_rpi_iso
 keywords:
@@ -17,7 +18,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_platforms_reachy_mini_reflash_the_rpi_iso/
 ---
 

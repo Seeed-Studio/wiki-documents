@@ -1,5 +1,6 @@
 ---
 description: Complete guide to building and publishing Reachy Mini apps, covering app creation, testing, debugging, and publishing to Hugging Face Spaces.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Building & Publishing Apps
 slug: /reachymini_sdk_apps
 keywords:
@@ -16,7 +17,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-19'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_sdk_apps/
 ---
 

@@ -1,5 +1,6 @@
 ---
 description: Interactive GUI example using Tkinter to control Reachy Mini's head position and orientation with sliders for roll, pitch, yaw, X, Y, Z, and body yaw.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Head Position GUI
 slug: /reachymini_examples_mini_head_position_gui
 keywords:
@@ -16,7 +17,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_examples_mini_head_position_gui/
 ---
 

@@ -1,5 +1,6 @@
 ---
 description: Development workflow guide for wireless Reachy Mini covering SSH access, cross-platform options, remote editing, and efficient code testing methods.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Development Workflow for Wireless Reachy Mini
 slug: /reachymini_platforms_reachy_mini_development_workflow
 keywords:
@@ -18,7 +19,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-02-28'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_platforms_reachy_mini_development_workflow/
 ---
 

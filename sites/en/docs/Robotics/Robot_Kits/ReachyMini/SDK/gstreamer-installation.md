@@ -1,5 +1,6 @@
 ---
 description: Comprehensive GStreamer installation guide for Reachy Mini on Linux, macOS, and Windows, including WebRTC plugin setup for video and audio streaming.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: GStreamer Installation
 slug: /reachymini_sdk_gstreamer-installation
 keywords:
@@ -18,7 +19,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_sdk_gstreamer-installation/
 ---
 

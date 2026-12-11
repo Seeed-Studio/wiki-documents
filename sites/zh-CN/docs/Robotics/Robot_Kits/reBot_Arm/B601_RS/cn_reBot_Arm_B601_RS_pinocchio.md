@@ -1,6 +1,6 @@
 ---
 description: 本教程介绍如何在 reBot Arm B601-RS 机械臂上使用 Pinocchio 和 MeshCat 进行运动学分析和可视化。
-title: reBot Arm B601-RS入门Pinocchio与MeshCat
+title: B601-RS 与匹诺曹
 keywords:
   - Pinocchio
   - MeshCat
@@ -17,25 +17,22 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-06-11'
-updatedAt: '2026-08-11'
+updatedAt: '2026-09-20'
 url: https://wiki.seeedstudio.com/cn/rebot_arm_b601_rs_pinocchio_meshcat/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
-import RebotRsDocNav from '@site/src/components/robotics/RebotRsDocNav';
+import '/src/css/rebot-wiki-style.css';
+import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
 
-# reBot Arm B601-RS 的 Pinocchio 与 MeshCat 入门指南
-
-<RebotRsDocNav />
+# reBot Arm B601-RS Pinocchio 与 MeshCat 入门
 
 <div align="center">
     <img width={800}
-    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.png" alt="reBot Arm B601-RS" />
+    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" />
 </div>
 
-<div class="get_one_now_container" style={{textAlign: 'center'}}>
-<a class="get_one_now_item" href="https://detail.tmall.com/item.htm?id=1057521963559" target="_blank">
-            <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
-</a></div>
+<ArmPurchaseButtons product="B601-RS" tmallUrl="https://detail.tmall.com/item.htm?id=1057521963559" />
 
 <p align="center">
     <a href="./LICENSE">
@@ -50,9 +47,25 @@ import RebotRsDocNav from '@site/src/components/robotics/RebotRsDocNav';
   <strong>6-DOF Robotic Arm · Multi-Motor Support · Kinematics Solver · Trajectory Planning · Fully Open Source</strong>
 </p>
 
-[Pinocchio](https://github.com/stack-of-tasks/pinocchio) 是一个用于机器人动力学分析和优化的开源库。它提供了高效的正向/逆向运动学、动力学计算和轨迹规划功能。[MeshCat](https://github.com/rdeits/meshcat) 是一个基于 Web 的 3D 可视化工具，可以实时显示机器人状态和运动轨迹。
+<p align="center">
+  <a href="https://github.com/stack-of-tasks/pinocchio">Pinocchio</a> 是一个用于机器人动力学分析和优化的开源库。它提供了高效的正向/逆向运动学、动力学计算和轨迹规划功能。
+</p>
+
+<p align="center">
+  <a href="https://github.com/rdeits/meshcat">MeshCat</a> 是一个基于 Web 的 3D 可视化工具，可以实时显示机器人状态和运动轨迹。
+</p>
 
 本项目结合了 Pinocchio 的强大计算能力和 MeshCat 的直观可视化，为 reBot Arm B601-RS 提供了一套完整的运动学分析和调试工具。
+
+<GitHubStarButton
+  owner="Seeed-Projects"
+  repo="reBotArm_control_py"
+  ariaLabel="在 GitHub 上为 reBotArm_control_py 点亮 Star"
+/>
+
+<div className="video-container">
+  <iframe width="900" height="600" src="https://player.bilibili.com/player.html?bvid=BV1nQxQ6SEzo&autoplay=0&muted=1" title="reBot Arm B601-RS Pinocchio 与 MeshCat 运动学教程" frameBorder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
 
 
 ---
@@ -98,7 +111,7 @@ import RebotRsDocNav from '@site/src/components/robotics/RebotRsDocNav';
 | 项目 | 要求 |
 |------|------|
 | **Python** | 3.10+ |
-| **操作系统** | Ubuntu 22.04+ |
+| **操作系统** | Ubuntu（推荐 Ubuntu 24.04 LTS） |
 | **通信接口** | CAN 接口 (can0) |
 | **电源要求** | DC 48V 15A |
 
@@ -106,13 +119,37 @@ import RebotRsDocNav from '@site/src/components/robotics/RebotRsDocNav';
 
 ## 安装步骤
 
-### 步骤 1. 安装 uv（如未安装）
+<div className="rebot-step-flow">
+<section className="rebot-step-item">
+<span className="rebot-step-number">1</span>
+<div className="rebot-step-content">
+<h4>安装 uv（如未安装）</h4>
+<p className="rebot-step-label">第 1 步</p>
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-### 步骤 2. 同步环境（安装所有依赖）
+安装完成后，运行以下命令确认 `uv` 可用：
+
+```bash
+uv --version
+```
+
+成功时会看到类似输出（版本号和平台可能不同）：
+
+```text
+uv 0.11.31 (x86_64-unknown-linux-gnu)
+```
+
+</div>
+</section>
+
+<section className="rebot-step-item">
+<span className="rebot-step-number">2</span>
+<div className="rebot-step-content">
+<h4>同步环境（安装所有依赖）</h4>
+<p className="rebot-step-label">第 2 步</p>
 
 ```bash
 git clone https://github.com/Seeed-Projects/reBotArm_control_py.git 
@@ -124,7 +161,14 @@ uv sync
 `uv sync` 会自动创建虚拟环境（如不存在）并根据 `pyproject.toml` 和 `uv.lock` 安装所有依赖。
 :::
 
-### 步骤 3. 修改配置文件为 RS 版本
+</div>
+</section>
+
+<section className="rebot-step-item">
+<span className="rebot-step-number">3</span>
+<div className="rebot-step-content">
+<h4>切换为 RS 硬件配置</h4>
+<p className="rebot-step-label">第 3 步</p>
 
 本 Wiki 面向 **reBot Arm B601-RS**，在运行任何示例前，请将 `config/rebotarm.yaml` 中的硬件配置从 DM 版本切换为 RS 版本：
 
@@ -140,8 +184,14 @@ hardware_yaml: "rebotarm_rs.yaml"
 若不修改此配置，程序会按 Damiao 电机协议通信，导致 RS 电机无法正常识别或运行。
 :::
 
+</div>
+</section>
 
-### can 设置 & 调试工具
+<section className="rebot-step-item">
+<span className="rebot-step-number">4</span>
+<div className="rebot-step-content">
+<h4>设置 CAN 通道</h4>
+<p className="rebot-step-label">第 4 步</p>
 
 :::tip can通道设置
 运行实机控制示例和调试电机前，需要设置can通道（PCAN-USB有重新插拔需要再次配置此项）：
@@ -159,7 +209,7 @@ sudo ip link set can0 up    #拉起can0
 
 :::
 
-<details>
+<details className="rebot-demo-details">
 <summary>调试用工具（仅异常情况使用）</summary>
 
 **单电机控制台 — Robostride RS06 (`0x01rs06_test.py`)**
@@ -206,6 +256,10 @@ uv run python example/2_zero_and_read.py
 
 ---
 </details>
+
+</div>
+</section>
+</div>
 
 ## 调节 MIT / POS_VEL 控制器参数 {#tune-controller-params}
 
@@ -274,6 +328,10 @@ joints:
 Damiao（DM）与 Robostride（RS）电机的协议层单位不同，**同一字段名下的「大小」没有跨厂商可比性**。修改 RS 的 `vel_kp` 与修改 DM 的 `vel_kp` 含义不同，请按各自 yaml 内的字段顺序理解，不要跨配置文件做数值类比。
 :::
 
+:::caution 调参前先限制测试范围
+多关节同时大幅改动 `kp` / `kd` 后，若某关节方向或极性填错，整臂可能瞬间出现抖动、过流甚至撞限位。开始调参前，请先清空机械臂工作范围，并计划好**逐关节、逐模式、小步迭代**的测试顺序。
+:::
+
 ### 修改流程
 
 1. **关闭所有运行中的脚本**。电机处于使能状态时改 YAML 不会立即生效，且容易出现不一致行为。
@@ -297,17 +355,29 @@ Damiao（DM）与 Robostride（RS）电机的协议层单位不同，**同一字
   ```
 - **快速回滚**：直接 `git checkout config/rebotarm_rs.yaml` 即可恢复仓库默认参数。
 
-:::caution 不要一次跨多关节大幅调整
-多关节同时大幅改动 `kp` / `kd` 后，若某关节方向或极性填错，整臂可能瞬间出现抖动、过流甚至撞限位。请**逐关节、逐模式、小步迭代**。
-:::
-
 ## 基础控制测试
 
-### MIT 模式全关节控制 (`3_mit_control.py`)
+<div className="rebot-step-flow">
+<section className="rebot-step-item rebot-step-item--optional">
+<span className="rebot-step-number">3</span>
+<div className="rebot-step-content">
+<h4>MIT 模式全关节控制</h4>
+<p className="rebot-step-label">Demo 3 · 3_mit_control.py</p>
 
 所有关节统一 MIT 模式，每周期同步发送控制指令。
 
 **输入**：全部关节角度（度），空格分隔。若配置了夹爪，需额外输入夹爪角度。
+
+:::danger 可跳过：本示例没有平滑轨迹规划
+本示例会将目标关节角直接下发给电机，**没有路径规划或速度规划**。较大的目标变化可能使机械臂突然高速运动，并触发过流保护。
+
+- 本示例不是完成教程的必做步骤；如果你的目标是让机械臂安全、平滑地移动，建议**不要运行本示例**，直接前往 [平滑轨迹的逆运动学控制 (`8_arm_traj_control.py`)](#demo8-traj-control)；
+- 仅当需要验证底层 MIT 关节控制时再运行，并先让单个关节小幅移动 5～10 度，确认响应和方向后再逐步调整；
+- 运行前清空机械臂工作范围，并确保随时可以断电。
+:::
+
+<details className="rebot-demo-details">
+<summary>展开运行方式（可选）</summary>
 
 **运行方式**：
 ```bash
@@ -317,26 +387,28 @@ uv run python example/3_mit_control.py
   pos (deg): ['+29.99', '+0.00', '-45.00', '+0.00', '+0.00', '+0.00']
 > q # 退出系统
 ```
-:::danger
-本示例**没有路径规划与速度规划**，输入的目标关节角度过大会让电机以很快的速度运动，甚至**直接触发电机过流保护**。建议：
 
-- 先输入**小角度**验证效果（例如单个关节只动 5~10 度），确认电机响应与方向无误后再逐步放大；
-- 本节**没有内置的平滑轨迹版本**，若需要在多次目标之间平稳过渡，请谨慎控制目标与到位节奏，或参考后续的 [平滑轨迹的逆运动学控制 (8_arm_traj_control.py)](#demo8-traj-control) 把最小 jerk / 加减速规划的思路移植进自己的脚本；
-- 运行时人或其他设备务必远离机械臂工作半径。
+</details>
+
+</div>
+</section>
+
+<section className="rebot-step-item rebot-step-item--optional">
+<span className="rebot-step-number">4</span>
+<div className="rebot-step-content">
+<h4>POS_VEL 模式全关节控制（可选）</h4>
+<p className="rebot-step-label">Demo 4 · 4_pos_vel_control.py</p>
+
+:::warning 可跳过：默认参数下不保证平滑
+本示例直接更新各关节的目标位置，不包含完整的轨迹规划。对于 **reBot Arm B601-RS**，POS_VEL（位置‑速度）模式还需要**单独调参**才能获得较好的效果，默认参数下通常不如已整定的 MIT 模式平滑。
+
+本示例不是完成教程的必做步骤；没有明确的 POS_VEL 调试需求时，建议**不要运行本示例**，直接前往 [平滑轨迹的逆运动学控制 (`8_arm_traj_control.py`)](#demo8-traj-control)。如需调试，请仅使用小幅目标变化，并确保人员和设备远离机械臂工作范围。
 :::
 
----
+输入所有关节的目标角度，以 POS_VEL（位置-速度）混合控制模式控制各电机。经过正确调参后，该模式可以限制到达目标角度时的速度；本示例本身不提供完整的平滑轨迹规划。
 
-<details>
-<summary>POS_VEL 模式全关节控制（reBot RS 通常不推荐，按需查看）</summary>
-
-:::warning 适用性提示
-对于 **reBot Arm B601-RS** 而言，POS_VEL（位置‑速度）模式需要**单独调参**才能获得较好的使用效果（默认参数下表现通常不如 MIT 模式平滑）。因此在常规流程中**不推荐使用**该模式，但出于部分用户确有此需求，**保留该 demo 供按需参考与调参**。如果无特殊场景，建议直接使用上面的 MIT 模式示例。
-:::
-
-**POS_VEL 模式全关节控制 (`4_pos_vel_control.py`)**
-
-输入所有关节的目标角度，将在POS_VEL（位置-速度）混合控制模式下完成各电机的控制，在到达指定角度时运动得更加平稳、可控，减少震动。
+<details className="rebot-demo-details">
+<summary>展开运行方式（可选）</summary>
 
 **运行方式**：
 ```bash
@@ -347,12 +419,20 @@ uv run python example/4_pos_vel_control.py
 > q # 退出系统
 ```
 
----
 </details>
+
+</div>
+</section>
+</div>
 
 ## 运动学测试
 
-### 正运动学测试 (`5_fk_test.py`)
+<div className="rebot-step-flow">
+<section className="rebot-step-item">
+<span className="rebot-step-number">5</span>
+<div className="rebot-step-content">
+<h4>正运动学测试</h4>
+<p className="rebot-step-label">Demo 5 · 5_fk_test.py</p>
 
 根据关节角度计算末端位姿。
 
@@ -370,9 +450,14 @@ uv run python example/5_fk_test.py
 > 45 -30 15 -60 90 180
 ```
 
----
+</div>
+</section>
 
-### 逆运动学测试 (`6_ik_test.py`)
+<section className="rebot-step-item">
+<span className="rebot-step-number">6</span>
+<div className="rebot-step-content">
+<h4>逆运动学测试</h4>
+<p className="rebot-step-label">Demo 6 · 6_ik_test.py</p>
 
 根据期望末端位姿求解关节角度。
 
@@ -387,7 +472,14 @@ uv run python example/6_ik_test.py
 > 0.25 0.0 0.15 0 0 0        # 位置 + 姿态
 ```
 
-### MIT 模式下的逆运动学控制 (`7_arm_ik_control.py`)
+</div>
+</section>
+
+<section className="rebot-step-item rebot-step-item--optional">
+<span className="rebot-step-number">7</span>
+<div className="rebot-step-content">
+<h4>MIT 模式下的逆运动学控制（可选）</h4>
+<p className="rebot-step-label">Demo 7 · 7_arm_ik_control.py</p>
 
 在 MIT 模式下使用逆运动学（IK）指定机械臂末端想去的三维坐标（X, Y, Z）和姿态（欧拉角）
 
@@ -396,6 +488,17 @@ uv run python example/6_ik_test.py
 - 位置 + 姿态：`<x> <y> <z> <roll> <pitch> <yaw>`（度）
 - 输入 `state` ：查看当前各个关节的实际弧度值。
 - 输入 `end_state` ：查看当前 末端在空间中的实际坐标 (m) 和欧拉角 (rad)。
+
+:::danger 可跳过：本示例没有平滑轨迹规划
+本示例会将 IK 解算结果直接作为关节目标，**没有路径规划或速度规划**。目标位姿变化较大时，机械臂可能突然高速运动，并触发过流保护。
+
+- 本示例不是完成教程的必做步骤；通常建议**不要运行本示例**，直接使用下一节带最小 jerk / 加减速规划的 [平滑轨迹逆运动学控制 (`8_arm_traj_control.py`)](#demo8-traj-control)；
+- 仅当需要对比或调试无轨迹规划的 IK 控制时再运行，第一次目标应限制在当前位置附近 5～10 cm；
+- 运行前确认目标位姿可达、工作范围内无人或障碍物，并确保随时可以断电。
+:::
+
+<details className="rebot-demo-details">
+<summary>展开运行方式（可选）</summary>
 
 **运行方式**：
 ```bash
@@ -409,15 +512,17 @@ uv run python example/7_arm_ik_control.py
 
 > ctrl + c # 退出系统
 ```
-:::danger
-本示例**没有路径规划与速度规划**，输入的目标角度过大会直接让电机以很快的速度运动，甚至**直接触发电机过流保护**。建议：
 
-- 先输入**小角度**验证效果（例如让末端在当前位置附近只动 5~10 cm），确认姿态与方向无误后再逐步放大；
-- 如需在两次目标之间平滑过渡，请直接跳到下一节的 [平滑轨迹的逆运动学控制 (8_arm_traj_control.py)](#demo8-traj-control) 使用带最小 jerk / 加减速规划的版本；
-- 运行时人或其他设备务必远离机械臂工作半径。
-:::
+</details>
 
-### 平滑轨迹的逆运动学控制 (`8_arm_traj_control.py`) {#demo8-traj-control}
+</div>
+</section>
+
+<section className="rebot-step-item rebot-step-item--recommended">
+<span className="rebot-step-number">8</span>
+<div className="rebot-step-content">
+<h4 id="demo8-traj-control">平滑轨迹的逆运动学控制（推荐）</h4>
+<p className="rebot-step-label">Demo 8 · 8_arm_traj_control.py</p>
 
 在 MIT 模式下使用逆运动学（IK），在目标时间内自动规划出一条匀速或带平滑加减速的运动轨迹，避免了关节剧烈抖动。
 
@@ -448,7 +553,18 @@ uv run python example/8_arm_traj_control.py
 如果运行本示例时发现**读取到的末端位姿**与**下发的目标位姿**存在偏差，且**该位姿本身是可达的**（不在工作空间外、不是奇异位姿），那么问题很可能出在 MIT / POS_VEL 控制器的参数上。此时请参考前面的 [调节 MIT / POS_VEL 控制器参数](#tune-controller-params) 章节，按"单关节、逐模式、小步迭代"的方式手动整定 `kp` / `kd` 等参数；整定完成后再回到本示例验证。
 :::
 
-### 重力补偿控制 — 基础版 (`9_gravity_compensation.py`)
+</div>
+</section>
+</div>
+
+## 重力补偿测试
+
+<div className="rebot-step-flow">
+<section className="rebot-step-item rebot-step-item--caution">
+<span className="rebot-step-number">9</span>
+<div className="rebot-step-content">
+<h4>重力补偿控制 — 基础版</h4>
+<p className="rebot-step-label">Demo 9 · 9_gravity_compensation.py</p>
 
 使用 Pinocchio 动力学模型补偿关节重力。
 
@@ -464,6 +580,12 @@ kp = 2,  kd = 1     — 所有关节统一刚度/阻尼
 - 松开后不会因自重坠落
 - 可以手动掰动到任意位置
 
+:::caution 正常退出会自动安全归零
+正常按 `Ctrl+C` 停止时，程序会先停止重力补偿控制，以刚性增益和重力前馈保持当前位置，然后通过最小 jerk 轨迹自动回到零位；归零完成后，程序才会断开连接并失能电机。
+
+自动归零依赖程序、通信和供电正常。归零过程中请确保机械臂工作范围内无人或障碍物，并随时准备扶稳机械臂；若发生通信异常、意外断电或强制终止，保护流程可能无法完成，出现异常运动时请立即断电。
+:::
+
 **运行方式**：
 ```bash
 uv run python example/9_gravity_compensation.py
@@ -472,10 +594,6 @@ uv run python example/9_gravity_compensation.py
 **输出**：
 - 实时显示各关节期望力矩（N·m）
 - 按 `Ctrl+C` 停止并断开连接
-
-:::caution 退出重力补偿前务必归位
-停止脚本（`Ctrl+C`）时，程序会**直接失能所有电机**，机械臂**不会自动回到零点**。请在退出前用手扶住机械臂或先将其移动到安全/归零姿态，避免关节突然下落造成碰撞或损伤。
-:::
 
 :::tip 单独调节各关节补偿力度
 如果某些关节因结构摩擦或装配差异导致补偿不足/过补偿，可以在代码中对 `tau_g` 数组的对应元素进行额外缩放：
@@ -488,9 +606,14 @@ tau_g[x] *= y  # x 为关节电机 id，y 为补偿力度系数，一般从 1 �
 例如 `tau_g[2] *= 1.2` 表示将第 2 个关节的重力补偿力矩增大 20%。建议根据实际漂浮效果逐项微调，避免一次性改动过大。
 :::
 
----
+</div>
+</section>
 
-### 重力补偿控制 — 末端速度锁止版 (`10_gravity_compensation_lock.py`)
+<section className="rebot-step-item rebot-step-item--caution">
+<span className="rebot-step-number">10</span>
+<div className="rebot-step-content">
+<h4>重力补偿控制 — 末端速度锁止版</h4>
+<p className="rebot-step-label">Demo 10 · 10_gravity_compensation_lock.py</p>
 
 在基础重力补偿的基础上，加入末端执行器速度检测与关节角度锁定机制。
 
@@ -513,6 +636,12 @@ kp = 8.0,  kd = 1.0           — 增强刚度/阻尼
 - 机械臂锁止在当前位置，用力推才能改变目标角度
 - 比基础版更稳定，适合需要保持姿态的场景
 
+:::caution 正常退出会自动安全归零
+正常按 `Ctrl+C` 停止时，程序会先停止重力补偿控制，以刚性增益和重力前馈保持当前位置，然后通过最小 jerk 轨迹自动回到零位；归零完成后，程序才会断开连接并失能电机。
+
+自动归零依赖程序、通信和供电正常。归零过程中请确保机械臂工作范围内无人或障碍物，并随时准备扶稳机械臂；若发生通信异常、意外断电或强制终止，保护流程可能无法完成，出现异常运动时请立即断电。
+:::
+
 **运行方式**：
 ```bash
 uv run python example/10_gravity_compensation_lock.py
@@ -523,10 +652,6 @@ uv run python example/10_gravity_compensation_lock.py
 - 末端线速度、角速度
 - 各关节重力补偿力矩（N·m）
 - 按 `Ctrl+C` 停止并断开连接
-
-:::caution 退出重力补偿前务必归位
-停止脚本（`Ctrl+C`）时，程序会**直接失能所有电机**，机械臂**不会自动回到零点**。请在退出前用手扶住机械臂或先将其移动到安全/归零姿态，避免关节突然下落造成碰撞或损伤。
-:::
 
 :::tip 单独调节各关节补偿力度
 如果某些关节因结构摩擦或装配差异导致补偿不足/过补偿，可以在代码中对 `tau_g` 数组的对应元素进行额外缩放：
@@ -545,17 +670,108 @@ tau_g[x] *= y  # x 为关节电机 id，y 为补偿力度系数，一般从 1 �
 ENABLED_JOINTS = ["joint1"]  # 仅使能 joint1
 ```
 
+</div>
+</section>
+</div>
+
 ---
 
-### 仿真环境
+## 实机手动拖动与弹簧回位
+
+用手推动 B601-RS 的末端手柄，可以体验两种手感：案例 11 中，推得越快，阻尼越明显；案例 12 中，将手柄推离起始位置后，即使停住，也能感到朝起点回拉的力。
+
+**准备示例。** 在连接机械臂的 Linux 电脑上打开终端，进入平时存放项目的目录，单独下载包含这两个案例的 SDK 分支。后续命令都在新目录中运行。
+
+```bash
+git clone --branch codex/cartesian-damping https://github.com/Seeed-Projects/reBotArm_control_py.git reBotArm_control_py_demos
+cd reBotArm_control_py_demos
+uv sync --locked
+```
+
+:::caution 实机启动前
+完成前文的 CAN 配置和零点标定，退出其他电机控制程序。使用空夹爪，清空拖动和回零路径，并在零位备好支撑。预检和启动时都要托稳机械臂；拖动中也要能随时承接重量。
+:::
+
+每个案例都分为**只读预检**和**启动拖动**两步。默认接口为 `can0`；如果实际接在 `can1`，请在预检和启动命令末尾都加上 `--channel can1`。预检会读取约 1 秒的六轴反馈。看到「只读反馈通过」并正常退出后，再运行启动命令。读不到反馈时，先核对电源和 CAN 接口；若提示关节偏移超过 0.5°，托稳后重新预检。
+
+<div className="rebot-step-flow">
+<section className="rebot-step-item rebot-step-item--caution">
+<span className="rebot-step-number">11</span>
+<div className="rebot-step-content">
+<h4>手动拖动，比较快推和慢推的阻力</h4>
+<p className="rebot-step-label">Demo 11 · 11_rs_hand_guided_damping.py</p>
+
+先托稳手柄，运行预检：
+
+```bash
+uv run python example/11_rs_hand_guided_damping.py --preflight
+```
+
+预检通过后，启动案例：
+
+```bash
+uv run python example/11_rs_hand_guided_damping.py
+```
+
+1. 等终端显示「手动拖动已就绪」和 `ON`。握住手柄，沿同一方向慢慢推一小段，停稳后，再稍快地重复同一动作。
+2. 对照手感和终端里的末端线速度（m/s）、最大附加阻尼力矩（N·m）。稍快地推时阻力通常更明显；停稳后，附加阻尼力矩应接近零。
+3. 保持手臂静止，在运行脚本的终端输入 `off` 并回车。再做一次相同的动作，感受只保留重力补偿时的阻力。停稳后输入 `on` 并回车，即可恢复阻尼。
+4. 体验结束后，按下文「回零并退出」操作。等程序退出后再启动案例 12。
+
+</div>
+</section>
+<section className="rebot-step-item rebot-step-item--caution">
+<span className="rebot-step-number">12</span>
+<div className="rebot-step-content">
+<h4>轻推手柄，观察末端回到参考位姿</h4>
+<p className="rebot-step-label">Demo 12 · 12_rs_cartesian_impedance.py</p>
+
+把手柄托在关节活动范围内、四周有空间的位置，运行预检：
+
+```bash
+uv run python example/12_rs_cartesian_impedance.py --preflight
+```
+
+预检通过后，保持这个姿势，启动案例：
+
+```bash
+uv run python example/12_rs_cartesian_impedance.py
+```
+
+1. 看到「已将当前末端位置和姿态设为弹簧参考」和「手动拖动已就绪」后，记住此时手柄的位置和朝向。
+2. 缓慢把手柄平移一小段并停住。此时仍能感到回拉，终端「参考偏差」中的毫米数表示末端离参考位置有多远，角度表示朝向偏差。
+3. 逐渐撤去推力，手保持在能托住机械臂的位置。观察手柄是否向起点移动、毫米数是否减小。若终端持续显示「已达力矩限幅」，下一次把推动距离缩短。
+4. 要换一个起点，停稳后输入 `off` 并回车。托住手柄移到新位置，停稳后输入 `on` 并回车。再轻推一次，此时手柄会朝新起点回拉。
+
+如果使用 Linux 图形桌面，可以在启动命令末尾加 `--ui`，在窗口中实时查看偏差和力矩限幅状态。需要比较多次回位的结果时，可在退出后查看 `logs/rs_cartesian_impedance_*.csv` 中的 `position_error_mm` 和 `orientation_error_deg`。
+
+</div>
+</section>
+</div>
+
+### 回零并退出
+
+两个案例的退出方式相同。先停稳手柄，确认回零路径畅通，再在运行脚本的终端输入 `q` 并回车。机械臂会主动回到已标定的六轴零位。按终端提示托稳手臂或用支架承重，等待程序逐步卸力、失能并退出。在拖动时按一次 `Ctrl+C` 也会请求回零；回零或卸力期间再次按下会中止流程并尝试失能。
+
+---
+
+## 仿真环境
 
 <div align="center">
     <img width={800} 
-    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/traj_sim_geodesic_rs.png" />
+    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/meshcat_RS.png" alt="reBot Arm B601-RS 的 MeshCat 仿真界面" />
 </div>
 
+:::tip MeshCat 网页地址
+运行仿真后，终端会打印实际访问地址。默认地址为 `http://127.0.0.1:7000/static/`；如果端口被占用，MeshCat 会自动尝试下一个端口，请以终端打印的地址为准。
+:::
 
-#### 正运动学仿真 (`sim/fk_sim.py`)
+<div className="rebot-step-flow">
+<section className="rebot-step-item rebot-step-item--simulation">
+<span className="rebot-step-number">S1</span>
+<div className="rebot-step-content">
+<h4>正运动学仿真</h4>
+<p className="rebot-step-label">仿真 Demo 1 · sim/fk_sim.py</p>
 
 交互式正运动学仿真，通过输入关节角度在 MeshCat 中可视化机械臂位姿。
 
@@ -575,9 +791,14 @@ uv run python example/sim/fk_sim.py
 - 支持连续输入测试不同位姿
 - 输出格式化的位姿信息
 
----
+</div>
+</section>
 
-#### 逆运动学仿真 (`sim/ik_sim.py`)
+<section className="rebot-step-item rebot-step-item--simulation">
+<span className="rebot-step-number">S2</span>
+<div className="rebot-step-content">
+<h4>逆运动学仿真</h4>
+<p className="rebot-step-label">仿真 Demo 2 · sim/ik_sim.py</p>
 
 交互式逆运动学仿真，输入目标位姿自动求解关节角度并可视化。
 
@@ -593,7 +814,7 @@ uv run python example/sim/ik_sim.py
 **示例**：
 ```bash
 > 0.25 0.0 0.25              # 仅位置
-> 0.25 0.0 0.25 0 0 0        # 位置+姿态
+> 0.29545 0.0 0.28664 0 0.17453 0  # 位置+姿态
 ```
 
 **功能特点**：
@@ -601,9 +822,14 @@ uv run python example/sim/ik_sim.py
 - 显示迭代次数和误差
 - 实时更新机器人位姿
 
----
+</div>
+</section>
 
-#### 轨迹规划仿真 (`sim/traj_sim.py`)
+<section className="rebot-step-item rebot-step-item--simulation">
+<span className="rebot-step-number">S3</span>
+<div className="rebot-step-content">
+<h4>轨迹规划仿真</h4>
+<p className="rebot-step-label">仿真 Demo 3 · sim/traj_sim.py</p>
 
 基于 SE(3) 测地线的轨迹规划仿真，包含 CLIK 跟踪和 MeshCat 动画回放。
 
@@ -624,26 +850,48 @@ uv run python example/sim/traj_sim.py
 - MeshCat 中回放完整轨迹动画
 - 显示参考路径（灰色）和实际路径（绿色）
 
----
+</div>
+</section>
 
-#### 可视化工具 (`sim/visualizer.py`)
+<section className="rebot-step-item rebot-step-item--simulation">
+<span className="rebot-step-number">S4</span>
+<div className="rebot-step-content">
+<h4>可视化工具</h4>
+<p className="rebot-step-label">仿真 Demo 4 · viz_test.py</p>
 
-MeshCat 可视化器封装，提供统一的机器人显示接口。
+基于 MeshCat 可视化与逆运动学，让仿真机械臂逐步绘制爱心，并在上方书写 LOVE。
+
+<div align="center">
+    <img width={800}
+    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS_MeshCat_LOVE.png" alt="viz_test.py 绘制爱心与 LOVE 的效果" />
+</div>
 
 **主要功能**：
-- 加载 URDF 模型并显示机器人
-- 绘制 3D 折线路径（参考/实际）
-- 显示 IK 目标位姿（三色轴+球体）
-- 支持关节轨迹动画播放
+- 加载 URDF 模型，显示机械臂运动
+- 逐点求解逆运动学，沿爱心和字母路径移动
+- 灰线显示理想路径，红线逐步显示仿真末端轨迹
+- 字母笔画之间抬笔移动，不绘制连接线
+- 绘制完成后输出最大位置误差
 
-**使用示例**：
-```python
-from example.sim.visualizer import Visualizer
-viz = Visualizer()
-viz.update(q)  # 更新机器人位姿
-viz.draw_path(points, "path_name", color)  # 绘制路径
+**运行方式**：
+
+在项目根目录执行：
+
+```bash
+uv run python viz_test.py
 ```
 
+**操作步骤**：
+1. 在浏览器打开终端打印的 MeshCat 地址。
+2. 回到终端，按回车开始绘制爱心和 LOVE。
+3. 绘制结束后，可拖动浏览器视角查看结果。
+4. 再次按回车退出程序。
+
+红色轨迹由仿真模型的正运动学计算得到，不代表实机测量结果。
+
+</div>
+</section>
+</div>
 
 ---
 

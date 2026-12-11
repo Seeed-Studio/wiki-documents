@@ -11,6 +11,9 @@ function getFrontmatterAliases() {
     const fs = require('fs');
     const path = require('path');
     const glob = require('glob');
+    const matter = require('gray-matter');
+    const { validateDocFrontMatter } = require('@docusaurus/plugin-content-docs/lib/frontMatter.js');
+    const { isDraft: isProductionDraft } = require('@docusaurus/utils');
 
     // ====== 1) 只在本地 dev server 跳过（更可靠的判断） ======
     // Docusaurus 在 start/build/deploy 的环境变量有时会被工具链改写，
@@ -57,6 +60,39 @@ function getFrontmatterAliases() {
     /** @param {string} p */
     const withSlash = (p) => (p.endsWith('/') ? p : `${p}/`);
 
+    /** @type {Map<string, boolean>} */
+    const draftCache = new Map();
+
+    /**
+     * 与 Docusaurus 3.8.1 生产路由使用同一条草稿判断：
+     * gray-matter 解析，Joi 校验并转换 draft，再调用 isDraft({ env: 'production' })。
+     * 解析或校验失败时不视为草稿，并显式告警，避免正常文档丢失 aliases。
+     * @param {string} content
+     * @param {string} filePath
+     * @returns {boolean}
+     */
+    const isDraftDocument = (content, filePath) => {
+      const cached = draftCache.get(filePath);
+      if (cached !== undefined) return cached;
+
+      let excluded = false;
+      try {
+        const { data } = matter(content);
+        const frontMatter = validateDocFrontMatter(structuredClone(data));
+        excluded = Boolean(isProductionDraft({ frontMatter, env: 'production' }));
+      } catch (/** @type {any} */ error) {
+        console.warn(
+          `警告: 解析或校验 ${filePath} 的 frontmatter 失败，不将其视为草稿并继续处理 aliases: ${error.message}`,
+        );
+        excluded = false;
+      }
+
+      draftCache.set(filePath, excluded);
+      return excluded;
+    };
+
+    let skippedDraftCount = 0;
+
     // ====== 4) 先收集所有真实页面路径（slug 或文件路径）用于 to 校验 ======
     const existingPaths = new Set();
 
@@ -67,6 +103,11 @@ function getFrontmatterAliases() {
         if (!fm) continue;
 
         const frontmatterText = fm[1];
+        if (isDraftDocument(content, filePath)) {
+          skippedDraftCount++;
+          continue;
+        }
+
         const slugMatch = frontmatterText.match(/slug:\s*['"]?([^'"\n\r]+)['"]?/);
 
         /** @type {string} */
@@ -103,6 +144,7 @@ function getFrontmatterAliases() {
         if (!fm) continue;
 
         const frontmatterText = fm[1];
+        if (isDraftDocument(content, filePath)) continue;
         if (!frontmatterText.includes('aliases:')) continue;
 
         aliasFrontmatterFiles++;
@@ -177,6 +219,9 @@ function getFrontmatterAliases() {
     if (skippedCount > 0) {
       console.log(`⚠️  跳过了 ${skippedCount} 个无效的目标路径`);
     }
+    if (skippedDraftCount > 0) {
+      console.log(`ℹ️  已跳过 ${skippedDraftCount} 个生产构建会排除的草稿文档，不为它们生成 aliases`);
+    }
 
     return redirects;
   } catch (/** @type {any} */ error) {
@@ -203,6 +248,11 @@ module.exports = (async () => {
     onBrokenMarkdownLinks: 'ignore',
     onBrokenAnchors: 'ignore',
     favicon: 'img/S.png',
+    customFields: {
+      wikiAiPocEnabled:
+        process.env.WIKI_AI_POC === '1' && process.env.NODE_ENV !== 'production',
+      wikiAiApiOrigin: process.env.WIKI_AI_API_ORIGIN || '',
+    },
     themes: ['docusaurus-theme-search-typesense'],
     scripts: [
       // String format.
@@ -368,6 +418,18 @@ module.exports = (async () => {
       ],
       
       path.resolve(__dirname, '../../plugins/image-zoom'),
+      [
+        path.resolve(__dirname, '../../plugins/respeaker-faq-index'),
+        { locale: 'pt-BR' },
+      ],
+      [
+        path.resolve(__dirname, '../../plugins/recomputer-faq-index'),
+        { locale: 'pt-BR' },
+      ],
+      [
+        path.resolve(__dirname, '../../plugins/recomputer-pi-faq-index'),
+        { locale: 'pt-BR' },
+      ],
       'docusaurus-plugin-sass',
       [
         'docusaurus-plugin-copy-page-button',

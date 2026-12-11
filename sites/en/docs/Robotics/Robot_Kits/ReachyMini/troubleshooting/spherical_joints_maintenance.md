@@ -1,5 +1,6 @@
 ---
 description: Spherical joints maintenance guide for Reachy Mini covering cleaning and re-greasing the ball joints on the Stewart platform to restore smooth, quiet operation.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Spherical Joints Maintenance
 slug: /reachymini_troubleshooting_spherical_joints_maintenance
 keywords:
@@ -17,7 +18,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_troubleshooting_spherical_joints_maintenance/
 ---
 

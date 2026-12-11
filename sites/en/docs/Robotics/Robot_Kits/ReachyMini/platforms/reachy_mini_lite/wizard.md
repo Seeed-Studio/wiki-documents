@@ -1,5 +1,6 @@
 ---
 description: Guide for reading motor parameters using Dynamixel Wizard 2.0 software to diagnose and configure Reachy Mini Lite motors.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Reading Motor Parameters with Dynamixel Wizard
 slug: /reachymini_platforms_reachy_mini_lite_wizard
 keywords:
@@ -16,7 +17,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_platforms_reachy_mini_lite_wizard/
 ---
 

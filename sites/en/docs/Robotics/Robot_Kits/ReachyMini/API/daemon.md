@@ -1,5 +1,6 @@
 ---
 description: Daemon API reference for Reachy Mini covering core daemon classes, robot app lock, backend classes, and all router endpoints.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Daemon API
 slug: /reachymini_api_daemon
 keywords:
@@ -15,7 +16,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-20'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_api_daemon/
 ---
 

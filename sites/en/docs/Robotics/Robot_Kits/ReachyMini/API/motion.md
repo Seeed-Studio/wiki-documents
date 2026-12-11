@@ -1,5 +1,6 @@
 ---
 description: Motion API reference for Reachy Mini covering move base classes, goto moves, and recorded moves.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Motion API
 slug: /reachymini_api_motion
 keywords:
@@ -14,7 +15,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-20'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_api_motion/
 ---
 

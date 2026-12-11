@@ -1,5 +1,6 @@
 ---
 description: Setup guide for Reachy Mini Wireless including assembly instructions, first boot, Wi-Fi configuration, system update, and SSH access.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Reachy Mini Wireless Setup Guide
 slug: /reachymini_platforms_reachy_mini_get_started
 keywords:
@@ -17,7 +18,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-19'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_platforms_reachy_mini_get_started/
 ---
 

@@ -1,5 +1,5 @@
 ---
-description: エッジAI、ハードウェアコーディング、ロボティクス、IoTデータ、HMIダッシュボード、デバイス運用、SenseCAP MX または Hotspot ワークフローに最適な SenseCraft 製品を選択します。
+description: エッジAI、ハードウェアコーディング、ロボティクス、IoTデータ、HMIダッシュボード、デバイス運用、SenseCAP MX または Hotspot ワークフローに最適な SenseCraft 製品を選択できます。
 title: SenseCraft 製品とユーザーガイド
 hide_title: true
 keywords:
@@ -10,17 +10,17 @@ keywords:
   - SenseCraft Robotics
   - SenseCraft Data Platform
   - SenseCraft App
-  - SenseCraft HMI
+  - SenseCraft Seeedash
   - Device Management Platform
   - SenseCAP MX
   - SenseCAP Hotspot
 image: https://sensecraft-statics.seeed.cc/sensecraft-ai/Banner1.650c5596.png
 slug: /Cloud
 last_update:
-  date: 08/06/2026
-  author: Jancee
+  date: 09/11/2026
+  author: Luki
 createdAt: '2023-01-05'
-updatedAt: '2026-08-06'
+updatedAt: '2026-09-24'
 url: https://wiki.seeedstudio.com/ja/Cloud/
 ---
 
@@ -28,7 +28,7 @@ url: https://wiki.seeedstudio.com/ja/Cloud/
   <div className="container">
     <h1 className="hero__title">最適な SenseCraft 製品を見つける</h1>
     <div className="hero__subtitle">
-      作成、接続、可視化、運用したい内容から始めましょう。本ガイドでは、それぞれの目的に対応する適切な SenseCraft 製品、プラットフォーム、ダウンロード、ユーザーガイドを対応付けています。
+      作成、接続、可視化、運用したい内容から始めましょう。本ガイドでは、それぞれの目的に対応する適切な SenseCraft 製品、プラットフォーム、ダウンロード、ユーザーガイドをマッピングします。
     </div>
     <div className="margin-top--md">
       <a className="button button--secondary button--lg margin-right--sm margin-bottom--sm" href="#choose-by-goal">
@@ -46,16 +46,16 @@ SenseCraft は、AI およびハードウェアアプリケーションの構築
 ## 目的から選ぶ
 
 
-| やりたいこと | 最初に使うもの |
+| あなたの目的 | 最初のステップ |
 | --- | --- |
-| エッジAIアプリケーションを作成・学習・デプロイする | [SenseCraft AI](#sensecraft-ai) |
+| エッジAIアプリケーションを作成、トレーニング、デプロイする | [SenseCraft AI](#sensecraft-ai) |
 | アイデアを実行可能なハードウェアコードに変換する | [CodeCraft](#codecraft) |
 | reComputer ハードウェア上で最適化された AI モデルとツールを実行する | [reComputer AI Lab](#recomputer-ai-lab) |
-| デモを収集し、ロボットアームの挙動を学習・検証する | [SenseCraft Robotics](#sensecraft-robotics) |
-| IoT デバイスを接続し、センサーデータを収集または閲覧する | [SenseCraft Data Platform](#sensecraft-data-platform) |
+| デモを収集し、ロボットアームの挙動をトレーニングおよび検証する | [SenseCraft Robotics](#sensecraft-robotics) |
+| IoT デバイスを接続し、センサーデータを収集または表示する | [SenseCraft Data Platform](#sensecraft-data-platform) |
 | 対応デバイスを設定し、スマートフォンから監視する | [SenseCraft App](#sensecraft-app) |
-| reTerminal 向けのダッシュボードや表示体験を作成する | [SenseCraft HMI](#sensecraft-hmi) |
-| 分散したエッジデバイスを運用し、アプリケーションを展開する | [SenseCraft Device Management Platform](#sensecraft-device-management-platform) |
+| reTerminal 向けのダッシュボードや表示体験を作成する | [SenseCraft Seeedash](#sensecraft-hmi) |
+| 分散エッジデバイスを運用し、アプリケーションをロールアウトする | [SenseCraft Device Management Platform](#sensecraft-device-management-platform) |
 | 分散型ネットワーク向けに SenseCAP ゲートウェイをデプロイまたは管理する | [SenseCAP MX / Hotspot](#sensecap-mx-hotspot) |
 
 ## AI とハードウェアアプリケーションを作成する
@@ -76,14 +76,14 @@ SenseCraft は、AI およびハードウェアアプリケーションの構築
         <h3 id="sensecraft-ai">SenseCraft AI</h3>
         <div className="margin-bottom--sm"><strong>AI アプリケーションを作成、共有、探索、デプロイします。</strong></div>
         <div className="margin-bottom--sm">
-          モデルライブラリ、ノーコード学習、アプリケーションコミュニティを活用して、AI のアイデアから対応エッジデバイス上での推論まで進めることができます。SenseCraft AI には SBC デバイス向けに 400 を超えるモデルが含まれており、コミュニティアプリケーションからワンクリックでデプロイをサポートします。
+          モデルライブラリ、ノーコードトレーニング、アプリケーションコミュニティを活用して、AI のアイデアから対応エッジデバイス上での推論まで進めることができます。SenseCraft AI には SBC デバイス向けの 400 を超えるモデルが含まれており、コミュニティアプリケーションからワンクリックでデプロイをサポートします。
         </div>
         <div className="margin-bottom--sm">
           <a href="https://sensecraft.seeed.cc/ai/model?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_ai_model_library" target="_blank" rel="noopener noreferrer">モデルライブラリ</a>
           {' · '}
-          <a href="https://sensecraft.seeed.cc/ai/training?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_ai_training" target="_blank" rel="noopener noreferrer">モデルを学習する</a>
+          <a href="https://sensecraft.seeed.cc/ai/training?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_ai_training" target="_blank" rel="noopener noreferrer">モデルをトレーニング</a>
           {' · '}
-          <a href="https://sensecraft.seeed.cc/ai/application?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_ai_app_square" target="_blank" rel="noopener noreferrer">アプリケーションを探索する</a>
+          <a href="https://sensecraft.seeed.cc/ai/application?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_ai_app_square" target="_blank" rel="noopener noreferrer">アプリケーションを探索</a>
         </div>
       </div>
       <div className="card__footer">
@@ -108,7 +108,7 @@ SenseCraft は、AI およびハードウェアアプリケーションの構築
         <h3 id="codecraft">CodeCraft</h3>
         <div className="margin-bottom--sm"><strong>アイデアを数分で形にする、ハードウェアに特化した AI コーディングアシスタント。</strong></div>
         <div className="margin-bottom--sm">
-          作りたいハードウェアプロジェクトを説明し、そのコードを生成してクラウドでコンパイルし、ブラウザから書き込みます。CodeCraft は、Wio Terminal、XIAO、Grove、Arduino プロジェクト、ブラウザベースの WebSerial を用いた実践的なプロトタイピングと学習ワークフローをサポートします。
+          作りたいハードウェアプロジェクトを説明し、そのコードを生成してクラウドでコンパイルし、ブラウザから書き込みます。CodeCraft は、Wio Terminal、XIAO、Grove、Arduino プロジェクト、およびブラウザベースの WebSerial を用いた実践的なプロトタイピングと学習ワークフローをサポートします。
         </div>
         <div className="margin-bottom--sm">
           <a href="https://codecraft.seeed.cc/workspace?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=codecraft_workspace" target="_blank" rel="noopener noreferrer">ワークスペースを開く</a>
@@ -138,7 +138,7 @@ SenseCraft は、AI およびハードウェアアプリケーションの構築
         <h3 id="recomputer-ai-lab">reComputer AI Lab</h3>
         <div className="margin-bottom--sm"><strong>reComputer ハードウェア向けに最適化されたエッジ AI モデル、ツール、チュートリアル。</strong></div>
         <div className="margin-bottom--sm">
-          100 を超える最適化済みコンピュータビジョン、LLM、VLM モデルを閲覧し、NVIDIA Jetson、Rockchip、Raspberry Pi ベースの reComputer デバイス上で実行できます。モデルにはベンチマークとすぐに実行できるデプロイコマンドが含まれており、同じ開発者リソースセンター内に変換ツール、チュートリアル、コミュニティプロジェクトも用意されています。
+          100 を超える最適化済みコンピュータビジョン、LLM、VLM モデルを閲覧し、NVIDIA Jetson、Rockchip、Raspberry Pi ベースの reComputer デバイス上で実行できます。モデルにはベンチマークとすぐに実行可能なデプロイコマンドが含まれており、同じ開発者リソースセンター内に変換ツール、チュートリアル、コミュニティプロジェクトも用意されています。
         </div>
         <div className="margin-bottom--sm">
           <a href="https://sensecraft.seeed.cc/ai-lab/models?lang=en&utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=ai_lab_models" target="_blank" rel="noopener noreferrer">モデルを閲覧</a>
@@ -166,14 +166,15 @@ SenseCraft は、AI およびハードウェアアプリケーションの構築
       <div className="card__body">
         <div className="badge badge--info margin-bottom--sm">Develop</div>
         <h3 id="sensecraft-robotics">SenseCraft Robotics</h3>
-        <div className="margin-bottom--sm"><strong>すぐに使えるロボットアーム学習プラットフォーム。</strong></div>
+        <div className="margin-bottom--sm"><strong>すぐに使えるロボットアームトレーニングプラットフォーム。</strong></div>
         <div className="margin-bottom--sm">
-          キャリブレーション、デモ用データ収集、クラウドでのトレーニング、検証までを一つにつながったワークフローで実行できます。教育機関や研究室、ロボティクス R&amp;D における概念実証、そしてハイエンドなローカル学習マシンを必要としない初期統合検証向けに設計されています。
+          キャリブレーション、デモ用データ収集、クラウドトレーニング、検証までを一つにつながったワークフローで実行できます。教育機関や研究室、ロボティクス R&amp;D における概念実証、そしてハイエンドなローカルトレーニングマシンを必要としない初期統合検証向けに設計されています。
         </div>
       </div>
       <div className="card__footer">
         <a className="button button--primary margin-right--sm margin-bottom--sm" href="https://sensecraft.seeed.cc/en/robotics?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_robotics_home" target="_blank" rel="noopener noreferrer">ロボティクスを探索</a>
-        <a className="button button--outline button--secondary margin-bottom--sm" href="https://sensecraft.seeed.cc/en/download?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_robotics_download" target="_blank" rel="noopener noreferrer">アプリをダウンロード</a>
+        <a className="button button--outline button--secondary margin-right--sm margin-bottom--sm" href="https://sensecraft.seeed.cc/en/download?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_robotics_download" target="_blank" rel="noopener noreferrer">アプリをダウンロード</a>
+        <a className="button button--outline button--secondary margin-bottom--sm" href="/ja/sensecraft_robotics/">ユーザーガイドを読む</a>
       </div>
     </div>
   </div>
@@ -192,14 +193,14 @@ SenseCraft は、AI およびハードウェアアプリケーションの構築
       </div>
       <div className="card__body">
         <div className="badge badge--primary margin-bottom--sm">Connect</div>
-        <h3 id="sensecraft-data-platform">SenseCraft データプラットフォーム</h3>
+        <h3 id="sensecraft-data-platform">SenseCraft Data Platform</h3>
         <div className="margin-bottom--sm"><strong>IoT デバイスとデータの管理プラットフォーム。</strong></div>
         <div className="margin-bottom--sm">
-          対応するゲートウェイとセンサーをペアリングし、データを収集し、1 つのクラウドプラットフォームからデバイスの状態とテレメトリを確認できます。SenseCAP デバイスおよび LoRaWAN、MQTT、Wi-Fi、気象・環境センシングを用いた一般的な IoT ワークフローのデータハブとして機能します。
+          対応ゲートウェイとセンサーをペアリングし、データを収集し、1 つのクラウドプラットフォームからデバイスの状態とテレメトリを確認できます。SenseCAP デバイスおよび LoRaWAN、MQTT、Wi-Fi、気象・環境センシングを用いた一般的な IoT ワークフローのデータハブとして機能します。
         </div>
       </div>
       <div className="card__footer">
-        <a className="button button--primary margin-right--sm margin-bottom--sm" href="https://sensecap.seeed.cc/portal/?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_data_portal" target="_blank" rel="noopener noreferrer">データプラットフォームを開く</a>
+        <a className="button button--primary margin-right--sm margin-bottom--sm" href="https://sensecap.seeed.cc/portal/?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_data_portal" target="_blank" rel="noopener noreferrer">Data Platform を開く</a>
         <a className="button button--outline button--secondary margin-bottom--sm" href="/ja/cloud/sensecraft-data/sensecraft-data-platform/overview/">クイックスタートを読む</a>
       </div>
     </div>
@@ -217,10 +218,10 @@ SenseCraft は、AI およびハードウェアアプリケーションの構築
       </div>
       <div className="card__body">
         <div className="badge badge--primary margin-bottom--sm">Connect</div>
-        <h3 id="sensecraft-app">SenseCraft アプリ</h3>
+        <h3 id="sensecraft-app">SenseCraft App</h3>
         <div className="margin-bottom--sm"><strong>iOS と Android 上で IoT デバイス管理と AI 設定を行うためのモバイルハブ。</strong></div>
         <div className="margin-bottom--sm">
-          このアプリを使用して対応デバイスを追加し、そのデータとステータスを監視し、利用可能な設定を変更し、イベントを確認し、対応する Bluetooth 設定やアップグレードを実行できます。このアプリは一般的な SenseCAP デバイスとデータのワークフロー向けであり、SenseCAP Hotspot App とは別のものです。
+          このアプリを使用して対応デバイスを追加し、そのデータとステータスを監視し、利用可能な設定を変更し、イベントを確認し、対応する Bluetooth 設定やアップグレードを実行できます。このアプリは一般的な SenseCAP デバイスとデータのワークフロー向けであり、SenseCAP Hotspot App とは別物です。
         </div>
       </div>
       <div className="card__footer">
@@ -235,25 +236,25 @@ SenseCraft は、AI およびハードウェアアプリケーションの構築
       <div className="card__image">
         <img
           src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/23.png"
-          alt="SenseCraft HMI website showing dashboard and display scenarios"
+          alt="SenseCraft Seeedash website showing dashboard and display scenarios"
           loading="lazy"
           style={{ width: '100%', height: '220px', objectFit: 'cover', objectPosition: 'top center', display: 'block' }}
         />
       </div>
       <div className="card__body">
         <div className="badge badge--primary margin-bottom--sm">Visualize</div>
-        <h3 id="sensecraft-hmi">SenseCraft HMI</h3>
+        <h3 id="sensecraft-hmi">SenseCraft Seeedash</h3>
         <div className="margin-bottom--sm"><strong>reTerminal 向けのダッシュボードデザインを作成または探索。</strong></div>
         <div className="margin-bottom--sm">
-          ダッシュボードテンプレートから開始するか、キャンバス上で独自の表示画面をデザインし、その結果を対応する reTerminal デバイスに管理・プッシュします。SenseCraft HMI は、情報表示、制御インターフェース、データリッチなデバイス体験を目的としています。
+          ダッシュボードテンプレートから開始するか、キャンバス上で独自の表示をデザインし、その結果を対応する reTerminal デバイスに管理・プッシュします。SenseCraft Seeedash は情報表示、制御インターフェース、データリッチなデバイス体験を目的としています。
         </div>
         <div className="margin-bottom--sm">
           <a href="https://sensecraft.seeed.cc/hmi/workspace/page?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_hmi_canvas" target="_blank" rel="noopener noreferrer">キャンバス上でデザイン</a>
         </div>
       </div>
       <div className="card__footer">
-        <a className="button button--primary margin-right--sm margin-bottom--sm" href="https://sensecraft.seeed.cc/hmi/?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_hmi_home" target="_blank" rel="noopener noreferrer">SenseCraft HMI を開く</a>
-        <a className="button button--outline button--secondary margin-bottom--sm" href="/ja/sensecraft_hmi_overview/">HMI の概要を読む</a>
+        <a className="button button--primary margin-right--sm margin-bottom--sm" href="https://sensecraft.seeed.cc/hmi/?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_hmi_home" target="_blank" rel="noopener noreferrer">SenseCraft Seeedash を開く</a>
+        <a className="button button--outline button--secondary margin-bottom--sm" href="/ja/sensecraft_hmi_overview/">Seeedash の概要を読む</a>
       </div>
     </div>
   </div>
@@ -270,24 +271,24 @@ SenseCraft は、AI およびハードウェアアプリケーションの構築
       </div>
       <div className="card__body">
         <div className="badge badge--warning margin-bottom--sm">Operate</div>
-        <h3 id="sensecraft-device-management-platform">SenseCraft デバイス管理プラットフォーム</h3>
+        <h3 id="sensecraft-device-management-platform">SenseCraft Device Management Platform</h3>
         <div className="margin-bottom--sm"><strong>分散したエッジデバイスを管理し、アプリケーション、モデル、アップデートを 1 つのコントロールプレーンから展開。</strong></div>
         <div className="margin-bottom--sm">
-          デプロイ後にこのプラットフォームを使用して、対応するエッジノードを監視し、一貫したランタイムポリシーを適用し、複数デバイスにわたるアプリケーションライフサイクルを管理します。NVIDIA Jetson、Rockchip、Raspberry Pi、x86 エッジ PC など主流のエッジハードウェアをサポートします。
+          デプロイ後にこのプラットフォームを使用して、対応エッジノードを監視し、一貫したランタイムポリシーを適用し、複数デバイスにわたるアプリケーションライフサイクルを管理します。NVIDIA Jetson、Rockchip、Raspberry Pi、x86 エッジ PC など主流のエッジハードウェアをサポートします。
         </div>
         <div className="margin-bottom--sm">
           <a href="https://seeed-fleet.com/apps?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_fleet_apps" target="_blank" rel="noopener noreferrer">利用可能なアプリを閲覧</a>
         </div>
       </div>
       <div className="card__footer">
-        <a className="button button--primary margin-right--sm margin-bottom--sm" href="https://seeed-fleet.com?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_fleet_home" target="_blank" rel="noopener noreferrer">デバイス管理を開く</a>
+        <a className="button button--primary margin-right--sm margin-bottom--sm" href="https://seeed-fleet.com?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_fleet_home" target="_blank" rel="noopener noreferrer">Device Management を開く</a>
         <a className="button button--outline button--secondary margin-bottom--sm" href="https://seeed-fleet.com/docs?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_fleet_quick_start" target="_blank" rel="noopener noreferrer">クイックスタートを読む</a>
       </div>
     </div>
   </div>
 </div>
 
-## SenseCAP MX および Hotspot 製品
+## SenseCAP MX と Hotspot 製品
 
 <div className="row">
   <div className="col col--12 margin-bottom--lg">
@@ -306,16 +307,16 @@ SenseCraft は、AI およびハードウェアアプリケーションの構築
         <div className="col col--8">
           <div className="card__body">
             <div className="badge badge--secondary margin-bottom--sm">DePIN</div>
-            <h3 id="sensecap-mx-hotspot">SenseCAP MX / Hotspot</h3>
+            <h3 id="sensecap-mx-hotspot">SenseCAP MX / ホットスポット</h3>
             <div className="margin-bottom--sm"><strong>Helium、Flux、Mysterium、Weather XM ネットワーク向けのゲートウェイおよび管理ツール。</strong></div>
             <div className="margin-bottom--sm">
-              対応する分散型ネットワークワークフロー向けに、SenseCAP MX ゲートウェイ製品、ドキュメント、サービスステータスを確認してください。対応する SenseCAP ゲートウェイおよびホットスポットデバイスの展開と管理には、専用の SenseCAP Hotspot App を使用します。一般的な SenseCraft App と混同しないでください。
+              SenseCAP MX ゲートウェイ製品、ドキュメント、およびサポートされている分散型ネットワークワークフロー向けのサービスステータスを確認できます。専用の SenseCAP Hotspot App を使用して、対応する SenseCAP ゲートウェイおよびホットスポットデバイスを展開・管理します。一般的な SenseCraft App と混同しないでください。
             </div>
           </div>
           <div className="card__footer">
             <a className="button button--primary margin-right--sm margin-bottom--sm" href="https://www.sensecapmx.com/?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecap_mx_home" target="_blank" rel="noopener noreferrer">SenseCAP MX を見る</a>
             <a className="button button--outline button--secondary margin-right--sm margin-bottom--sm" href="https://www.sensecapmx.com/docs/?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecap_mx_docs" target="_blank" rel="noopener noreferrer">MX ドキュメントを読む</a>
-            <a className="button button--outline button--secondary margin-bottom--sm" href="/ja/sensecraft-blockchain/sensecraft-hotspot-app/sensecap_hotspot_app/">Hotspot ガイドを読む</a>
+            <a className="button button--outline button--secondary margin-bottom--sm" href="/ja/sensecraft-blockchain/sensecraft-hotspot-app/sensecap_hotspot_app/">ホットスポットガイドを読む</a>
           </div>
         </div>
       </div>
@@ -326,8 +327,8 @@ SenseCraft は、AI およびハードウェアアプリケーションの構築
 :::info 製品の境界
 
 - **reComputer AI Lab** は、reComputer に特化したモデル、ツール、チュートリアル、およびプロジェクトリソースセンターの現在の正式名称です。
-- **SenseCraft Device Management Platform** は、展開済みエッジデバイスとアプリケーションを管理するためのオペレーションレイヤーです。まず具体的なアプリケーションまたはソリューションから始め、その後デバイス管理を使用して大規模に運用します。
-- **SenseCraft App** と **SenseCAP Hotspot App** は異なるモバイル製品です。対応する IoT デバイスとデータワークフローには SenseCraft App を使用し、対応するゲートウェイおよびホットスポットのワークフローには SenseCAP Hotspot App を使用します。
+- **SenseCraft Device Management Platform** は、展開済みエッジデバイスとアプリケーションを管理するためのオペレーションレイヤーです。具体的なアプリケーションまたはソリューションから始め、その後デバイス管理を使用して大規模に運用します。
+- **SenseCraft App** と **SenseCAP Hotspot App** は異なるモバイル製品です。SenseCraft App は対応する IoT デバイスとデータワークフローに、SenseCAP Hotspot App は対応するゲートウェイおよびホットスポットのワークフローに使用します。
 
 :::
 

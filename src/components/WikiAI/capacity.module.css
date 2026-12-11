@@ -1,0 +1,42 @@
+.note {
+  position: fixed;
+  right: 24px;
+  bottom: 148px;
+  z-index: 260;
+  max-width: 260px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fff7e8;
+  color: #6b4a00;
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.launcherBusy {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.queueLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--ifm-color-emphasis-100, #f4f7fb);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.queueCancel {
+  border: 0;
+  background: transparent;
+  color: #1f4b99;
+  cursor: pointer;
+  font: inherit;
+  white-space: nowrap;
+}

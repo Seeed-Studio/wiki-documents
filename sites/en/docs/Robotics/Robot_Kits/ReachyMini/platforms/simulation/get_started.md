@@ -1,5 +1,6 @@
 ---
 description: Setup guide for Reachy Mini simulation using MuJoCo, providing a realistic physics environment to prototype and test applications without physical hardware.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Reachy Mini Simulation Setup
 slug: /reachymini_platforms_simulation_get_started
 keywords:
@@ -16,7 +17,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_platforms_simulation_get_started/
 ---
 

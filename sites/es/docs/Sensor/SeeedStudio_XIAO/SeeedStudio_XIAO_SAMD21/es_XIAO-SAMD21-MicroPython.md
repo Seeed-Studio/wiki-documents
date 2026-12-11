@@ -9,7 +9,7 @@ last_update:
   date: 1/11/2023
   author: shuxu hu
 createdAt: '2023-01-16'
-updatedAt: '2026-08-06'
+updatedAt: '2026-09-21'
 url: https://wiki.seeedstudio.com/es/XIAO-SAMD21-MicroPython/
 ---
 
@@ -17,7 +17,7 @@ url: https://wiki.seeedstudio.com/es/XIAO-SAMD21-MicroPython/
 
 ## **Introducción a MicroPython**
 
-[MicroPython](https://github.com/micropython/micropython/wiki) es un intérprete de Python con una función parcial de compilación de código nativo. Proporciona un subconjunto de las funciones de Python 3.5, implementado para procesadores embebidos y sistemas con recursos limitados. Es diferente de CPython y puedes leer más sobre las diferencias [aquí](https://github.com/micropython/micropython/wiki/Differences).
+[MicroPython](https://github.com/micropython/micropython/wiki) es un intérprete de Python con una función parcial de compilación a código nativo. Proporciona un subconjunto de las funciones de Python 3.5, implementado para procesadores embebidos y sistemas con recursos limitados. Es diferente de CPython y puedes leer más sobre las diferencias [aquí](https://github.com/micropython/micropython/wiki/Differences).
 
 <div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/XIAO-RP2040/img/micropython/MicroPython-Logo.png" /></div>
 
@@ -27,24 +27,34 @@ Primero, vamos a conectar el Seeed Studio XIAO SAMD21 al ordenador y subir un c�
 
 ### Configuración de hardware
 
-- [Seeed Studio XIAO SAMD21](https://www.seeedstudio.com/Seeeduino-XIAO-Arduino-Microcontroller-SAMD21-Cortex-M0+-p-4426.html) x1
-- Cable Type‑C x1
+- [Seeed Studio XIAO SAMD21](https://www.seeedstudio.com/Seeeduino-XIAO-Arduino-Microcontroller-SAMD21-Cortex-M0+-p-4426.html) o [Seeed Studio XIAO SAMD21 Plus](https://www.seeedstudio.com/Seeed-Studio-XIAO-SAMD21-Plus-p-6933.html) x1
+- Cable Type-C x1
 - PC x1
 
 ### Flashear el firmware
 
 #### Para XIAO SAMD21
 
-- **Paso 1**. Mantén pulsado el botón **BOOT** y luego conecta el Seeed Studio XIAO SAMD21 al PC mediante el cable Type‑C. Si todo funciona bien, aparecerá un disco **Arduino** en el PC.
+:::tip
+
+- [**Modo Bootloader para la Serie XIAO SAMD21**](https://wiki.seeedstudio.com/es/Seeeduino-XIAO/#enter-bootloader-mode)
+
+:::
+
+- **Paso 1**. Conecta el Seeed Studio XIAO SAMD21 a tu ordenador mediante un cable Type‑C y luego pulsa dos veces el botón Reset para entrar en modo BOOT. Si todo funciona bien, aparecerá un disco **Arduino** en el PC.
 
 <div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/XIAO_SAMD/img/2.jpg" /></div>
 
-- **Paso 2**. Flashear el firmware
+- **Paso 2**. Flashea el firmware
 
-Simplemente ve al [firmware MicroPython de XIAO SAMD21](https://micropython.org/download/SEEED_XIAO_SAMD21/) oficial y descarga el firmware más reciente
+Simplemente ve a la página oficial de MicroPython y descarga el firmware más reciente
 
-También es posible [compilar tu propio firmware](https://wiki.seeedstudio.com/es/Compiling_MicroPython_for_embedded_devices/) para garantizar la seguridad y la compatibilidad con las funciones más recientes, pero no es necesario.
+    - [Firmware MicroPython para la Serie XIAO SAMD21](https://micropython.org/download/SEEED_XIAO_SAMD21/)
+
+
+También es posible [compilar tu propio firmware](https://wiki.seeedstudio.com/es/Compiling_MicroPython_for_embedded_devices/) para garantizar la seguridad y el soporte de las funciones más recientes, pero no es necesario.
 <br/>
+
 #### Para XIAO SAMD21 Plus
 
 - **Paso 1**. Conecta el XIAO SAMD21 Plus a tu PC con un cable Type‑C y luego pulsa el botón Reset dos veces consecutivas. Si todo funciona correctamente, aparecerá un disco **Arduino** en tu PC.
@@ -52,7 +62,9 @@ También es posible [compilar tu propio firmware](https://wiki.seeedstudio.com/e
 <div align="center"><img width="300" src="https://files.seeedstudio.com/wiki/XIAO_SAMD/img/2.jpg" /></div>
 
 - **Paso 2**. Haz clic en el siguiente enlace para descargar el firmware y luego arrastra y suelta el archivo `.uf2` en el disco **Arduino** para finalizar el flasheo del firmware.
-[XIAO SAMD21 Plus MicroPython Firmware](https://files.seeedstudio.com/wiki/XIAO_SAMD/img/xiao-samd21-plus-micropython.zip)
+
+    - [Firmware MicroPython para la Serie XIAO SAMD21](https://micropython.org/download/SEEED_XIAO_SAMD21/)
+
 
 ### Configuración de software
 
@@ -72,30 +84,35 @@ También es posible [compilar tu propio firmware](https://wiki.seeedstudio.com/e
 
 ## Desarrollo de software
 
-### Tabla de asignación de pines de la serie SEEED XIAO SAMD21
+### Tabla de asignación de pines de la Serie SEEED XIAO SAMD21
 
-| Nombre de pin MicroPython | GPIO XIAO SAMD21 (ID) | GPIO XIAO SAMD21 Plus (ID) | IRQ<br />SAMD21 / Plus | ADC | Función |
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=samd21" target="_blank" rel="noopener noreferrer">Explorar pinout interactivo de XIAO SAMD21</a>
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=samd21plus" target="_blank" rel="noopener noreferrer">Explorar pinout interactivo de XIAO SAMD21 Plus</a>
+</div>
+
+| Nombre de pin MicroPython | XIAO SAMD21 GPIO (ID) | XIAO SAMD21 Plus GPIO (ID) | IRQ SAMD21 / Plus | ADC | Función |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| D0 / A0 / A0_D0 | PA02 (2) | PA02 (2) | 2 / 2 | 0 | GPIO, ADC, DAC |
-| D1 / A1 / A1_D1 | PA04 (4) | PA04 (4) | 4 / 4 | 4 | GPIO, ADC |
-| D2 / A2 / A2_D2 | PA10 (10) | PA10 (10) | 10 / 10 | 18 | GPIO, ADC |
-| D3 / A3 / A3_D3 | PA11 (11) | PA11 (11) | 11 / 11 | 19 | GPIO, ADC |
-| D4 / A4 / A4_D4 / SDA | PA08 (8) | PA08 (8) | NMI / NMI | 16 | GPIO, ADC, I2C SDA |
-| D5 / A5 / A5_D5 / SCL | PA09 (9) | PA09 (9) | 9 / 9 | 17 | GPIO, ADC, I2C SCL |
-| D6 / A6 / A6_D6 / TX | PB08 (40) | PB08 (40) | 8 / 8 | 2 | GPIO, ADC, UART TX |
-| D7 / A7 / A7_D7 / RX | PB09 (41) | PB09 (41) | 9 / 9 | 3 | GPIO, ADC, UART RX |
-| D8 / A8 / A8_D8 / SCK | PA07 (7) | PA07 (7) | 7 / 7 | 7 | GPIO, ADC, SPI SCK |
-| D9 / A9 / A9_D9 / MISO | PA05 (5) | PA05 (5) | 5 / 5 | 5 | GPIO, ADC, SPI MISO |
-| D10 / A10 / A10_D10 / MOSI | PA06 (6) | PA06 (6) | 6 / 6 | 6 | GPIO, ADC, SPI MOSI |
-| D11 / TX_LED | PA19 (19) | — | 3 / — | — | LED TX de la placa original |
-| D12 / RX_LED | PA18 (18) | PA28 (28) | 2 / 8 | — | LED RX original; GPIO de expansión Plus |
-| D13 / USER_LED / SCL1 | PA17 (17) | PA17 (17) | 1 / 1 | — | LED de usuario original; Plus I2C1 SCL |
+| D0 / A0 | PA02 (2) | PA02 (2) | 2 / 2 | 0 | GPIO, ADC, DAC |
+| D1 / A1 | PA04 (4) | PA04 (4) | 4 / 4 | 4 | GPIO, ADC |
+| D2 / A2 | PA10 (10) | PA10 (10) | 10 / 10 | 18 | GPIO, ADC |
+| D3 / A3 | PA11 (11) | PA11 (11) | 11 / 11 | 19 | GPIO, ADC |
+| D4 / A4 / SDA | PA08 (8) | PA08 (8) | NMI / NMI | 16 | GPIO, ADC, I2C SDA |
+| D5 / A5 / SCL | PA09 (9) | PA09 (9) | 9 / 9 | 17 | GPIO, ADC, I2C SCL |
+| D6 / A6 / TX | PB08 (40) | PB08 (40) | 8 / 8 | 2 | GPIO, ADC, UART TX |
+| D7 / A7 / RX | PB09 (41) | PB09 (41) | 9 / 9 | 3 | GPIO, ADC, UART RX |
+| D8 / A8 / SCK | PA07 (7) | PA07 (7) | 7 / 7 | 7 | GPIO, ADC, SPI SCK |
+| D9 / A9 / MISO | PA05 (5) | PA05 (5) | 5 / 5 | 5 | GPIO, ADC, SPI MISO |
+| D10 / A10 / MOSI | PA06 (6) | PA06 (6) | 6 / 6 | GPIO, ADC, SPI MOSI |
+| USER_LED / D13 / SCL1 | PA17 (17) | PA17 (17) | 1 / 1 | — | LED de usuario original; Plus D13 e I2C1 SCL |
+| RX_LED / D27 | PA18 (18) | PA18 (18) | 2 / 2 | — | RX LED original; Plus D27 |
+| TX_LED / D19 / I2S_SD | PA19 (19) | PA19 (19) | 3 / 3 | — | TX LED original; Plus D19 y datos I2S |
+| D12 | — | PA28 (28) | — / 8 | — | GPIO de expansión Plus |
 | D14 / SDA1 | — | PA16 (16) | — / 0 | — | Plus I2C1 SDA |
 | D15 | — | PA15 (15) | — / 15 | — | GPIO de expansión Plus |
 | D16 | — | PA14 (14) | — / 14 | — | GPIO de expansión Plus |
 | D17 | — | PA13 (13) | — / 13 | — | GPIO de expansión Plus |
 | D18 | — | PA12 (12) | — / 12 | — | GPIO de expansión Plus |
-| D19 / I2S_SD | — | PA19 (19) | — / 3 | — | GPIO Plus y datos I2S |
 | D20 / I2S_SCK | — | PA20 (20) | — / 4 | — | GPIO Plus y reloj I2S |
 | D21 / I2S_WS | — | PA21 (21) | — / 5 | — | GPIO Plus y selección de palabra I2S |
 | D22 | — | PB10 (42) | — / 10 | — | GPIO de expansión Plus |
@@ -103,9 +120,10 @@ También es posible [compilar tu propio firmware](https://wiki.seeedstudio.com/e
 | D24 | — | PB23 (55) | — / 7 | — | GPIO de expansión Plus |
 | D25 | — | PA23 (23) | — / 7 | — | GPIO de expansión Plus |
 | D26 | — | PA22 (22) | — / 6 | — | GPIO de expansión Plus |
-| D27 | — | PA18 (18) | — / 2 | — | GPIO de expansión Plus |
-| RGB_LED | — | PA27 (27) | — / 15 | — | Datos del LED RGB direccionable |
-| BUTTON | — | PB22 (54) | — / 6 | — | Botón de usuario Plus |
+| RGB_LED | — | PA27 (27) | — / 15 | — | LED RGB direccionable Plus (WS2812) |
+| BUTTON | — | PB22 (54) | — / 6 | — | Botón de usuario Plus (activo en bajo) |
+| USB_DM | PA24 (24) | PA24 (24) | 12 / 12 | — | USB D− (USB nativo, no GPIO) |
+| USB_DP | PA25 (25) | PA25 (25) | 13 / 13 | — | USB D+ (USB nativo, no GPIO) |
 | SWCLK | PA30 (30) | PA30 (30) | 10 / 10 | — | Reloj SWD |
 | SWDIO | PA31 (31) | PA31 (31) | 11 / 11 | — | Datos SWD |
 
@@ -115,7 +133,7 @@ El número entre paréntesis en GPIO (ID) se refiere al ID de pin SAMD de MicroP
 
 ### Sube tu código
 
-Sube los códigos haciendo clic en el botón "Run current script". La primera vez, Thonny preguntará dónde quieres guardar tu archivo de código. Tanto **This Computer** como **MicroPython device** son opciones válidas.
+Sube los códigos haciendo clic en el botón "Run current script". La primera vez, Thonny preguntará dónde quieres guardar tu archivo de código. Tanto **This Computer** como **MicroPython device** son válidos.
 
 Si quieres usar el programa sin conexión, debes guardar el programa en XIAO SAMD21
 
@@ -129,9 +147,11 @@ Necesitamos preparar:
 
 - [Seeed Studio XIAO SAMD21](https://www.seeedstudio.com/Seeeduino-XIAO-Arduino-Microcontroller-SAMD21-Cortex-M0+-p-4426.html)
 
-Copia los siguientes códigos en Thonny.
+    Copia los siguientes códigos en Thonny.
 
-Podemos ver que el RX_LED azul se enciende y parpadea una vez por segundo
+1. Para XIAO SAMD21, el RX_LED es PA18
+
+    Podemos ver que el RX_LED azul se enciende y parpadea una vez por segundo
 
 ```python
 from machine import Pin, Timer
@@ -151,6 +171,57 @@ tim.init(period=500, mode=Timer.PERIODIC, callback=fun)
 ```
 
 <div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/XIAO_SAMD/img/3.gif" /></div>
+
+2. Para XIAO SAMD21 Plus, se han eliminado los RX_LED y TX_LED. En su lugar se utiliza un LED WS2812, con su pin de datos asignado a PA27.
+<br/>
+```py
+from machine import Pin, Timer
+import machine
+import time
+
+led = Pin(27, Pin.OUT)
+
+Counter = 0
+
+
+def ws2812_write(r, g, b):
+    data = bytearray([g, r, b])
+
+    machine.bitstream(
+        led,
+        0,
+        (400, 850, 800, 450),
+        data
+    )
+
+    time.sleep_us(80)
+
+
+def fun(tim):
+    global Counter
+
+    Counter += 1
+    print(Counter)
+
+    if Counter % 2 == 1:
+        ws2812_write(0, 0, 255)
+    else:
+        ws2812_write(0, 0, 0)
+
+
+# Initial state: OFF
+ws2812_write(0, 0, 0)
+
+# 500 ms periodic timer
+tim = Timer(-1)
+tim.init(
+    period=500,
+    mode=Timer.PERIODIC,
+    callback=fun
+)
+```
+
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/XIAO_SAMD/img/3_1.gif" /></div>
 
 ### Relés de control GPIO
 
@@ -224,7 +295,7 @@ tim.init(period=50, mode=Timer.PERIODIC, callback=fun)
 
 <div align="center"><video width={600} height={240} controls>
     <source src="https://files.seeedstudio.com/wiki/XIAO_SAMD/img/5.mp4" type="video/mp4" />
-    Your browser does not support the video tag.
+    Tu navegador no admite la etiqueta de video.
   </video></div>
 
 ### Compatibilidad con I2C
@@ -248,11 +319,11 @@ print(i2c.readfrom(0x51, 4))
 
 <div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/XIAO_SAMD/img/8.png" /></div>
 
-La familiaridad con MicroPython te permite hacer más; esperamos poder crear más valor para ti. ¡No dudes en compartir también tus proyectos con nosotros!
+La familiaridad con micropython te permite hacer más, esperamos poder crear más valor para ti. ¡No dudes en compartir también tus proyectos con nosotros!
 
 ### Compatibilidad con DAC
 
-Gracias a Aleksei Tertychnyi por enviar el código; todas las funcionalidades relacionadas fueron desarrolladas y aportadas por él.
+Gracias a Aleksei Tertychnyi por enviar el código, todas las funcionalidades relacionadas fueron desarrolladas y aportadas por él.
 
 ```python
 from machine import Pin, Timer, DAC
@@ -274,10 +345,10 @@ tim = Timer(-1)
 tim.init(period=1000, mode=Timer.PERIODIC, callback=loop)
 ```
 
-El voltaje en el **pin A0** comenzará a aumentar gradualmente; después de alcanzar el máximo en aproximadamente *3.3V*, caerá a *0V* y el ciclo se repetirá.
+El voltaje en **pin A0** comenzará a aumentar gradualmente, después de alcanzar el máximo en aproximadamente *3.3V*, caerá a *0V* y el ciclo se repetirá.
 
 ### Compatibilidad con ADC
-Ejemplo de código MicroPython para ADC:
+Código de ejemplo de ADC en MicroPython:
 
 ```python
 from machine import Pin, Timer, ADC

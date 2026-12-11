@@ -1,6 +1,6 @@
 // 语言切换器 - 生产环境优化版本
-// 生成时间: 2026-08-27 10:02:05 (北京时间)
-// 多语言页面: 2457 个
+// 生成时间: 2026-12-10 09:58:08 (北京时间)
+// 多语言页面: 2758 个
 
 (function() {
   'use strict';
@@ -227,104 +227,6 @@
     "ja",
     "pt"
   ],
-  "/sensecraft-blockchain/blockchain-dashboard/dashboard-basics": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/sensecraft-blockchain/blockchain-dashboard/dashboard-registration": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/sensecraft-blockchain/blockchain-dashboard/hotspot-registration": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/sensecraft-blockchain/sensecraft-hotspot-app/app-settings": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/sensecraft-blockchain/sensecraft-hotspot-app/deeplink_helium_wallet": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/sensecraft-blockchain/sensecraft-hotspot-app/download-app": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/sensecraft-blockchain/sensecraft-hotspot-app/faq": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/sensecraft-blockchain/sensecraft-hotspot-app/forget-wifi-profile": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/sensecraft-blockchain/sensecraft-hotspot-app/hotspot-management": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/sensecraft-blockchain/sensecraft-hotspot-app/hotspot-onboarding": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/sensecraft-blockchain/sensecraft-hotspot-app/remote-reboot": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/sensecraft-blockchain/sensecraft-hotspot-app/sensecap_hotspot_app": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/sensecraft-blockchain/sensecraft-hotspot-app/update_antenna": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/sensecraft-blockchain/sensecraft-hotspot-app/update_hotspot_location": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
   "/sensecraft-data-platform-api/appendix/list_of_device_status_ids": [
     "cn",
     "en",
@@ -451,6 +353,55 @@
     "ja",
     "pt"
   ],
+  "/sensecraft_robotics/applications/so-arm-pi05": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/sensecraft_robotics_common_issues": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/sensecraft_robotics_data_collection_configuration": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/sensecraft_robotics_rebot_arm_102_b601_dm": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/sensecraft_robotics_rebot_arm_102_b601_rs": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/sensecraft_robotics_so_arm101": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/sensecraft_robotics": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/Contribution-Guide": [
     "cn",
     "en",
@@ -493,7 +444,49 @@
     "ja",
     "pt"
   ],
+  "/service_for_fusion_light_customization": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/service_for_fusion_manufacturing_documents": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/service_for_fusion_one_stop": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/Service_for_Fusion_PCB": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/service_for_fusion_pcba_functional_test": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/service_for_fusion_pcba_testing_solutions": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/service_for_fusion_sample_validation": [
     "cn",
     "en",
     "es",
@@ -710,6 +703,13 @@
     "ja",
     "pt"
   ],
+  "/jetson-orin-industrial-vision-benchmark": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/industrial_vision_monitoring_on_industrial": [
     "cn",
     "en",
@@ -718,6 +718,13 @@
     "pt"
   ],
   "/Jetson-Nano-MaskCam": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/industrial-screw-inspection": [
     "cn",
     "en",
     "es",
@@ -807,6 +814,13 @@
     "ja",
     "pt"
   ],
+  "/zed_x_gmsl_cameras_on_recomputer_robotics": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/alwaysAI-Jetson-Getting-Started": [
     "cn",
     "en",
@@ -842,7 +856,21 @@
     "ja",
     "pt"
   ],
+  "/deploy_preempt_rt_kernel_with_prebuilt_deb_package_on_recomputer_jetson": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/deploy_tensorrt_edge_llm_on_jetpack6.2": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/ai_robotics_deploy_tensorrt_model_connect_on_jetson": [
     "cn",
     "en",
     "es",
@@ -968,6 +996,20 @@
     "ja",
     "pt"
   ],
+  "/jetson/accelerate_llm_inference_mtp": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/local_decision_model_laya": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/control_motor_by_voice_llm_on_jetson": [
     "cn",
     "en",
@@ -1060,6 +1102,13 @@
     "pt"
   ],
   "/run_zero_shot_detection_on_recomputer": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/ai_robotics_deploy_ai_models_on_jetson": [
     "cn",
     "en",
     "es",
@@ -1185,6 +1234,13 @@
     "ja",
     "pt"
   ],
+  "/deploy_full_weight_gr00t_n1.7_tensorrt_jetpack7.2_agx_orin": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and_deploy_on_jetson_thor_bk": [
     "cn",
     "en",
@@ -1228,6 +1284,34 @@
     "pt"
   ],
   "/local_voice_llm_on_recomputer_jetson_for_reachy_mini_bk": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/ai_robotics_microduck_rl_custom_motion_training": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/ai_robotics_microduck_rl_jetson_environment": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/ai_robotics_microduck_rl_official_policies": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/ai_robotics_microduck_rl_on_jetson": [
     "cn",
     "en",
     "es",
@@ -1360,14 +1444,14 @@
     "ja",
     "pt"
   ],
-  "/ai_robotics_recomputer_robotics_j601_carrier_board_getting_started": [
+  "/jetson/recomputer_robotics_j601/getting_started": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/recomputer_jetson_robotics_j601_interfaces_usage": [
+  "/jetson/recomputer_robotics_j601/hardware_and_interface_usage": [
     "cn",
     "en",
     "es",
@@ -1486,6 +1570,13 @@
     "ja",
     "pt"
   ],
+  "/jetpack5_uefi_boot_failure_fix": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/jetpack72_ax210_ax200_wifi_setup_guide": [
     "cn",
     "en",
@@ -1536,6 +1627,13 @@
     "pt"
   ],
   "/overview_of_the_relationship_between_jetpack_and_jetson": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/seeed_jetson_bsp_changelog": [
     "cn",
     "en",
     "es",
@@ -1619,13 +1717,6 @@
     "ja",
     "pt"
   ],
-  "/deploy_full_weight_gr00t_n1.7_tensorrt_jetpack7.2_agx_orin": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
   "/deploy_tensorrt_edge_llm_on_jetpack7.2": [
     "cn",
     "en",
@@ -1675,7 +1766,14 @@
     "ja",
     "pt"
   ],
-  "/build_and_flash_yocto_for_recomputer_super_bk": [
+  "/jetpack_7_2_memory_optimization_deep_dive": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/build_and_flash_yocto_for_seeed_jetson_carrier_boards": [
     "cn",
     "en",
     "es",
@@ -1697,6 +1795,20 @@
     "pt"
   ],
   "/jetpack_7_2_unified_platform_iso_sbsa": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/accessories-selection-guide": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/camera-selection-guide": [
     "cn",
     "en",
     "es",
@@ -1774,6 +1886,13 @@
     "pt"
   ],
   "/jetson_developtool_supported_devices": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson-product-selection-guide": [
     "cn",
     "en",
     "es",
@@ -1865,6 +1984,13 @@
     "pt"
   ],
   "/rtl8852be_wireless_module_for_jetson": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/usb_kvm_capture_kit_getting_start": [
     "cn",
     "en",
     "es",
@@ -2018,6 +2144,27 @@
     "ja",
     "pt"
   ],
+  "/jetson/recomputer_j601/application": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/recomputer_j601/getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/recomputer_j601/hardware_and_interface_usage": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/recomputer_jetson_mini_getting_started": [
     "cn",
     "en",
@@ -2032,7 +2179,35 @@
     "ja",
     "pt"
   ],
+  "/jetson/recomputer_j401_mini_v2_applications": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/recomputer_j401_mini_v2_getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/recomputer_j401_mini_v2_hardware_and_interface_usage": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/recomputer_mini_j501_wifi_module_installation": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/ai_robotics_recomputer_robotics_j50_mini_getting_started": [
     "cn",
     "en",
     "es",
@@ -2060,21 +2235,21 @@
     "ja",
     "pt"
   ],
-  "/recomputer_robotics_j50_mini_getting_started": [
+  "/jetson/recomputer_rugged_j401/industrial_vision": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/ai_robotics_recomputer_rugged_j401_hardware_and_interface_usage": [
+  "/jetson/recomputer_rugged_j401/hardware_and_interface_usage": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/ai_robotics_recomputer_rugged_j40_getting_started": [
+  "/jetson/recomputer_rugged_j401/getting_started": [
     "cn",
     "en",
     "es",
@@ -2145,6 +2320,41 @@
     "pt"
   ],
   "/reServer_J2032_Getting_Started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson_jetpack_l4t_ubuntu_kernel_uefi": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson_boot_log_analysis": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson_camera_data_chain": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson_device_tree": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson_usb": [
     "cn",
     "en",
     "es",
@@ -3852,6 +4062,20 @@
     "ja",
     "pt"
   ],
+  "/recamera_onvif": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_firgate": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/recamera_2002_series_hardware_and_specs": [
     "cn",
     "en",
@@ -3867,6 +4091,13 @@
     "pt"
   ],
   "/reCamera_hq_poe_hardware_and_specs": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_2002_development_cpp_skill": [
     "cn",
     "en",
     "es",
@@ -3943,6 +4174,41 @@
     "ja",
     "pt"
   ],
+  "/recamera_pro_ai_inference": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_record_settings": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_uart_usage": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_storage": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_api_quick_start": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/recamera_pro_ha_sound_alert": [
     "cn",
     "en",
@@ -3950,35 +4216,224 @@
     "ja",
     "pt"
   ],
-  "/recamera_pro_imu_tilt_shake_detection": [
+  "/recamera_pro_http_uart": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/recamera_pro_visual_wake_stt": [
+  "/recamera_pro_image_quality": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/recamera_pro_faqs": [
+  "/recamera_pro_mqtt": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/recamera_pro_hardware_specifications": [
+  "/recamera_pro_osd_masks": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/recamera_pro_getting_started": [
+  "/recamera_pro_live_preview": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_rtsp": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_sound_trigger": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_acoustic_lab_usage": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_backup_restore": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_firmware_update": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_device_info": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_deploy_checklist": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_development_cpp_skill": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_media_dev": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_dev_path": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_debian": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_ai_npu_development": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_bsp_app_integration": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_audio_development": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_bsp_build_environment": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_bsp_device_debug": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_bsp_download": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_bsp_flash_boot": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_bsp_full_build": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_sdk_reference": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_bsp_ota_release": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_bsp_services": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_sdk_source_notes": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_bsp_source_overview": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_bsp_system_customization": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_bsp_troubleshooting": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_video_isp_development": [
     "cn",
     "en",
     "es",
@@ -4013,21 +4468,84 @@
     "ja",
     "pt"
   ],
-  "/recamera_pro_uart_usage": [
+  "/recamera_pro_python_sdk_skill": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/recamera_pro_api_device-and-system": [
+  "/recamera_pro_qr_code_barcode": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/recamera_pro_api_network": [
+  "/recamera_pro_sdk_setup": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_terminal": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_imu_tilt_shake_detection": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_visual_wake_stt": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_first_recording": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_wifi_access": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_aoi_demo": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_frigate": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro": [
     "cn",
     "en",
     "es",
@@ -4048,14 +4566,14 @@
     "ja",
     "pt"
   ],
-  "/recamera_pro_api_error_codes": [
+  "/recamera_pro_api_device-and-system": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/recamera_pro_api_faq": [
+  "/recamera_pro_api_error_codes": [
     "cn",
     "en",
     "es",
@@ -4069,61 +4587,91 @@
     "ja",
     "pt"
   ],
-  "/recamera_pro_api_quick_start": [
+  "/recamera_pro_api_network": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/recamera_pro_development_cpp_skill": [
+  "/recamera_pro_downloads": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/recamera_pro_ai_inference": [
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/recamera_pro_device_info": [
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/recamera_pro_live_preview": [
+  "/recamera_pro_hardware_specifications": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/recamera_pro_live_view": [
+  "/recamera_pro_model_compatibility": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/recamera_pro_record_settings": [
+  "/recamera_pro_webui_reference": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/recamera_pro_terminal": [
+  "/recamera_pro_api_faq": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/recamera_pro_acoustic_lab_usage": [
+  "/recamera_pro_collect_logs": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_faqs": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_model_path": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_rknn_model_conversion": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_sensecraft": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_rknn_upload": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_model_validate": [
     "cn",
     "en",
     "es",
@@ -4270,7 +4818,119 @@
     "ja",
     "pt"
   ],
+  "/recomputer_ai_r2000_faq": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recomputer_faq": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recomputer_industrial_r2x_faq": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recomputer_industrial_rk_faq": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recomputer_pi_faq": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recomputer_r1000_r1100_faq": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recomputer_rk_faq": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recomputer_rk_module_faq": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/reterminal_faq": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/R1000_default_username_password": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_flex_faq": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_2_mics_pi_hat_faq": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_clip_faq": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_faq": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_lite_faq": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_xvf3000_faq": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_xvf3800_faq": [
     "cn",
     "en",
     "es",
@@ -4585,6 +5245,55 @@
     "ja",
     "pt"
   ],
+  "/wio_lr2021_dev_kit_flrc_image_transmission_demo": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/wio_lr2021_dev_kit_zephyr_getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/wio_lr2021_dev_kit_zephyr_peripheral_samples": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/wio_lr2021_dev_kit_zephyr_radio_samples": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/wio_lr2021_dev_kit_command_reference": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/wio_lr2021_dev_kit_factory_firmware_user_guide": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/wio_lr2021_dev_kit_getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/wio-s3_wireless_module_command_list": [
     "cn",
     "en",
@@ -4788,7 +5497,21 @@
     "ja",
     "pt"
   ],
-  "/meshtastic_introduction": [
+  "/x2_get_started_for_meshtastic": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshpager_x2_intro": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/easyskymesh_x1": [
     "cn",
     "en",
     "es",
@@ -4796,6 +5519,34 @@
     "pt"
   ],
   "/meshcore_node_map_meshtracker_x1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshcore_ai_image_transmission_x1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/zephcore_getting_started_x1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshcore_source_code_pratical_tutorial_meshtracker_x1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/sensecap_meshtracker_x1_meshcore": [
     "cn",
     "en",
     "es",
@@ -4816,13 +5567,6 @@
     "ja",
     "pt"
   ],
-  "/meshcore_source_code_pratical_tutorial_meshtracker_x1": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
   "/x1_get_started_for_meshtastic": [
     "cn",
     "en",
@@ -4830,14 +5574,14 @@
     "ja",
     "pt"
   ],
-  "/sensecap_meshtracker_x1_meshcore": [
+  "/meshtracker_x1_intro": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/meshtracker_x1_intro": [
+  "/meshtastic_introduction": [
     "cn",
     "en",
     "es",
@@ -4858,7 +5602,14 @@
     "ja",
     "pt"
   ],
-  "/meshtastic_node_map_solar_node": [
+  "/meshcore_ai_image_transmission_p1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/zephcore_getting_started_p1": [
     "cn",
     "en",
     "es",
@@ -4866,6 +5617,20 @@
     "pt"
   ],
   "/meshcore_source_code_pratical_tutorial_solar_node": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/get_started_with_meshcore_solar_node": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshtastic_node_map_solar_node": [
     "cn",
     "en",
     "es",
@@ -4886,14 +5651,14 @@
     "ja",
     "pt"
   ],
-  "/get_started_with_meshcore_solar_node": [
+  "/meshtastic_solar_node": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/meshtastic_solar_node": [
+  "/easyskymesh_t1000e": [
     "cn",
     "en",
     "es",
@@ -4907,14 +5672,21 @@
     "ja",
     "pt"
   ],
-  "/meshtastic_node_map_t1000_e": [
+  "/meshcore_ai_image_transmission_t1000e": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/meshtastic_source_code_practical_tutorial_t1000_e": [
+  "/t1000e_meshcore_contact_sharing_companion_repeat": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/zephcore_getting_started_t1000e": [
     "cn",
     "en",
     "es",
@@ -4929,6 +5701,27 @@
     "pt"
   ],
   "/sensecap_t1000_e_meshcore": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshtastic_node_map_t1000_e": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshtastic_long_text_transmission": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshtastic_source_code_practical_tutorial_t1000_e": [
     "cn",
     "en",
     "es",
@@ -4963,7 +5756,14 @@
     "ja",
     "pt"
   ],
-  "/wio_tracker_l1_3d_enclosure": [
+  "/wio_tracker_l1_3d_enclosure_meshcore": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/easyskymesh_wio_tracker_l1": [
     "cn",
     "en",
     "es",
@@ -4971,6 +5771,41 @@
     "pt"
   ],
   "/meshcore_node_map_l1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshcore_ai_image_transmission_l1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/zephcore_getting_started_l1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshcore_source_code_pratical_tutorial_l1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/get_started_with_other_mesh_firmware": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/wio_tracker_l1_3d_enclosure": [
     "cn",
     "en",
     "es",
@@ -4991,13 +5826,6 @@
     "ja",
     "pt"
   ],
-  "/meshcore_source_code_pratical_tutorial_l1": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
   "/get_started_with_meshtastic_wio_tracker_l1": [
     "cn",
     "en",
@@ -5005,14 +5833,112 @@
     "ja",
     "pt"
   ],
-  "/get_started_with_other_mesh_firmware": [
+  "/wio_tracker_l1_node": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/wio_tracker_l1_node": [
+  "/get_started_with_wio_tracker_l1_1w": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/wio_tracker_l1_1w_intro": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshtastic_wio_tracker_l2_intro": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshcore_audio_development_l2": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshcore_l2_pro_games": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshcore_ai_image_transmission_l2": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/get_started_with_ripple_l2_pro": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/l2_mui": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/l2_sd_card": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshtastic_l2_pro_games": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshtastic_node_map_l2": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshtastic_node_monitor_l2": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/set_up_mqtt_gateway_l2": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/get_started_with_meshtastic_wio_tracker_l2": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/reticulum_l2_pro_reticulous": [
     "cn",
     "en",
     "es",
@@ -5327,48 +6253,6 @@
     "ja",
     "pt"
   ],
-  "/Connect_AWS_via_helium": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Helium-Introduction": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Configuring-Web-APP-Visualization": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Connecting-to-Helium": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Integrate-into-Azure-IoT-Hub": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Integrate_into_Google_Sheets_via_Helium": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
   "/K1100_sensecap_node-red": [
     "cn",
     "en",
@@ -5600,111 +6484,6 @@
     "ja",
     "pt"
   ],
-  "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_FAQ": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Overview": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Quick_Start": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_FAQ": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Local_Console": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Overview": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Quick_Start": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/Troubleshooting": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/FAQ": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/M2_Local_Console": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Overview": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Quick_Start": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/FAQ": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Overview": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Quick_Start": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
   "/Network/SenseCAP_Network/SenseCAP_Gateway_Intro": [
     "cn",
     "en",
@@ -5713,90 +6492,6 @@
     "pt"
   ],
   "/Network/SenseCAP_Network/SenseCAP_LoRaWAN_Outdoor_Gateway/SenseCAP_LoRaWAN_Outdoor_Gateway_Overview": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_FAQ": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Local_Console": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Overview": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Quick_Start": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Troubleshooting": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/M2_Local_Console": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_FAQ": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Overview": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Quick_Start": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_FAQ": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Overview": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Quick_Start": [
     "cn",
     "en",
     "es",
@@ -5880,35 +6575,28 @@
     "ja",
     "pt"
   ],
-  "/install_ubuntu_on_sensecap_m4": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_FAQ": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Overview": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Quick_Start": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
   "/The-Things-Indoor-Gateway": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/halowlink2_media_gateway": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/halowlink2_getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/halowlink2_introduction": [
     "cn",
     "en",
     "es",
@@ -6034,6 +6722,13 @@
     "ja",
     "pt"
   ],
+  "/so_arm101_google_deepmind_plugin_control": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and_deploy_on_jetson_thor": [
     "cn",
     "en",
@@ -6055,13 +6750,6 @@
     "ja",
     "pt"
   ],
-  "/lerobot_so100m": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
   "/lerobot_so100m_isaacsim": [
     "cn",
     "en",
@@ -6076,14 +6764,14 @@
     "ja",
     "pt"
   ],
-  "/lerobot_soarm101_Rynnbot_Developer_Kit": [
+  "/lerobot_starai_arm": [
     "cn",
     "en",
     "es",
     "ja",
     "pt"
   ],
-  "/lerobot_starai_arm": [
+  "/soarm101_isaac_sim_dli": [
     "cn",
     "en",
     "es",
@@ -6189,6 +6877,13 @@
     "pt"
   ],
   "/reachymini_development_cases_home_assistant": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/reachymini_development_cases_sway_screen": [
     "cn",
     "en",
     "es",
@@ -6301,6 +6996,13 @@
     "pt"
   ],
   "/reachymini_examples_take_picture": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/reachymini_self_check": [
     "cn",
     "en",
     "es",
@@ -6531,6 +7233,13 @@
     "ja",
     "pt"
   ],
+  "/rebot_arm_b601_dm_bimanual": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/rebot_b601_dm_getting_started": [
     "cn",
     "en",
@@ -6539,6 +7248,13 @@
     "pt"
   ],
   "/rebot_arm_b601_dm_grasping_demo": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/rebot_b601_dm_holoscan_gravity_compensation": [
     "cn",
     "en",
     "es",
@@ -6574,6 +7290,27 @@
     "pt"
   ],
   "/rebot_arm_b601_dm_web_simulator_developer_guide": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/wrc_demo_tutorial": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/rebot_arm_b601_rs_bimanual": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/rebot_arm_b601_rs_camera_follow": [
     "cn",
     "en",
     "es",
@@ -6622,6 +7359,13 @@
     "ja",
     "pt"
   ],
+  "/rebot_arm_b601_rs_python_visual_grasping": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/rebot_arm_b601_rs_ros2_integration": [
     "cn",
     "en",
@@ -6630,6 +7374,874 @@
     "pt"
   ],
   "/rebot_arm_b601_rs_web_simulator_developer_guide": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_hardware_and_teleoperation": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/hands_on_task_design": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/hands_on_camera_recording": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/hands_on_dataset_quality": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/hands_on_act_training": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/hands_on_act_deployment": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/hands_on_algorithm_switching": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_act": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_cosmos3": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_dm05": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_eo1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_evo1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_fastwam": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_fineart_vla": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_flux3": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_g05": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_gr00t_2": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_gr00t_n1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_lawam": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_lingbot_va": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_lingbot_vla2": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_long_wam": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_molmoact2": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_multi_task_dit": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_nat_vla": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_pi0": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_pi05": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_pi0_fast": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_praxis_1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_smolvla": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/hands_on_so101_algorithm_switching": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_vla_jepa": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_wall_oss": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_wall_oss_05": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_x_vla": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_2": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_3": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_4": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_5": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_6": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_7": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_8": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_9": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_10": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_11": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_12": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_13": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_14": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_15": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_16": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_17": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_18": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_19": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_20": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_21": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_22": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_23": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_24": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_25": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_26": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_27": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_28": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_29": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_30": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_31": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_32": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_33": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_34": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_35": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_36": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_37": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_38": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_chapter_39": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/rebot_physical_ai_course_introduction": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/rebot_t701_ht_control_mit": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/rebot_t701_ht_getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/rebot_t701_ht_pinocchio": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/rebot_t701_ht_ros2": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/rebot_t701_ht_vr": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_2": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_3": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_4": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_5": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_6": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_7": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_8": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_9": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_10": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_11": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_12": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_13": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_14": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_15": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_16": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_17": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_18": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_chapter_19": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_sim2real_vla_course": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_2": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_3": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_4": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_5": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_6": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_7": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_8": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_9": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_10": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_11": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_12": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_13": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_14": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_15": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_16": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_17": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_18": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_19": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_20": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_21": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_chapter_22": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/soarm_physical_ai_course_introduction": [
     "cn",
     "en",
     "es",
@@ -6664,6 +8276,13 @@
     "pt"
   ],
   "/orbbec_gemini2": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/orbbec_gemini305": [
     "cn",
     "en",
     "es",
@@ -8770,6 +10389,13 @@
     "ja",
     "pt"
   ],
+  "/epaper_work_with_muse": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/EN04_opendisplay": [
     "cn",
     "en",
@@ -8792,6 +10418,13 @@
     "pt"
   ],
   "/reterminal_e10xx_with_squareline_vision": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/reterminal_e10xx_tesserae": [
     "cn",
     "en",
     "es",
@@ -8883,6 +10516,20 @@
     "pt"
   ],
   "/epaper_en05": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/opendisplay_426_mono_kit": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/opendisplay_73_color_kit": [
     "cn",
     "en",
     "es",
@@ -11170,6 +12817,97 @@
     "ja",
     "pt"
   ],
+  "/display_gadgets": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/function_0.96_inch_display_esp32s3": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/getting_started_0.96_inch_display_esp32s3": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/function_1.14_inch_display_esp32s3": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/getting_started_1.14_inch_display_esp32s3": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/function_1.47_inch_touch_display_esp32s3": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/getting_started_1.47_inch_touch_display_esp32s3": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/function_0.96_inch_display_nrf52840": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/getting_started_0.96_inch_display_nrf52840": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/function_1.14_inch_display_nrf52840": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/getting_started_1.14_inch_display_nrf52840": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/function_1.47_inch_touch_display_nrf52840": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/getting_started_1.47_inch_touch_display_nrf52840": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/1-47inch_lcd_spi_display": [
     "cn",
     "en",
@@ -11416,6 +13154,13 @@
     "pt"
   ],
   "/SenseCAP_Indicator_Application_ChatGPT": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/sensecap_indicator_for_muse": [
     "cn",
     "en",
     "es",
@@ -11744,7 +13489,84 @@
     "ja",
     "pt"
   ],
+  "/respeaker_44mm_introduction": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_44mm_wakeword": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_44mm_xiao_getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_44mm_xiao_doa_vad": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_44mm_xiao_i2c_display": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_44mm_xiao_i2s_test": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_44mm_xiao_led_effects": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_44mm_xiao_record_playback": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_44mm_xiao_udp_streaming": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_44mm_xiao_volume_control": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/respeaker_clip_basic_sdk_guide": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_clip_ai_chat_system_architecture": [
     "cn",
     "en",
     "es",
@@ -11772,6 +13594,13 @@
     "ja",
     "pt"
   ],
+  "/respeaker_clip_for_agent": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/respeaker_clip": [
     "cn",
     "en",
@@ -11787,6 +13616,20 @@
     "pt"
   ],
   "/respeaker_clip_python_build_app_with_memory": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/control_rebot_arm_using_voice_with_respeaker_clip": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_clip_rtc_streaming": [
     "cn",
     "en",
     "es",
@@ -12129,7 +13972,21 @@
     "ja",
     "pt"
   ],
+  "/respeaker_xvf3800_i2s_usb_bridge": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/respeaker_xvf3800_xiao_mqtt_audio_stream": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_xvf3800_muse_gadget": [
     "cn",
     "en",
     "es",
@@ -12592,6 +14449,13 @@
     "pt"
   ],
   "/xiao_esp32c6_with_platform_io": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/xiao_esp32c6_with_visual_studio": [
     "cn",
     "en",
     "es",
@@ -13130,6 +14994,13 @@
     "ja",
     "pt"
   ],
+  "/xiao_nrf54l15_nfc": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/xiao_nrf54l15_sense_pin_multiplexing": [
     "cn",
     "en",
@@ -13494,6 +15365,48 @@
     "ja",
     "pt"
   ],
+  "/xiao_stm32c5_application": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/xiao_stm32c5_canfd_usage": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/xiao_stm32c5_getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/xiao_stm32c5_pin_multiplexing": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/xiao_stm32c5_with_micropython": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/xiao_stm32c5_with_stm32cubeide": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/getting_started_with_xiao_debug_mate": [
     "cn",
     "en",
@@ -13586,6 +15499,34 @@
     "pt"
   ],
   "/xiao_midi_synthesizer": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/xiao_robot_kit_ai_assisted_development": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/xiao_robot_kit_application": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/xiao_robot_kit_getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/xiao_robot_kit_hardware_experiments": [
     "cn",
     "en",
     "es",
@@ -14215,6 +16156,13 @@
     "ja",
     "pt"
   ],
+  "/sensecap_s1000_v2_co2_calibration": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/Sensor/SenseCAP/SenseCAP_Probe/Industrial-ph-Sensor": [
     "cn",
     "en",
@@ -14545,6 +16493,13 @@
     "pt"
   ],
   "/training_model_for_watcher": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/sensecap_watcher_for_muse": [
     "cn",
     "en",
     "es",
@@ -15705,42 +17660,21 @@
     "ja",
     "pt"
   ],
+  "/solutions/clip-private-transcription": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/conversational-voice-ai": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/solutions/hello_watcher_llms": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/solutions/smart-retail-voice-ai-solution-1": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/crowd-flow-monitoring": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/solutions/frigate-on-jetson-nodered-gun-alerts": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/solutions/jetson-crowd-tracking": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/ha_dify_watcher_llms": [
     "cn",
     "en",
     "es",
@@ -15761,7 +17695,189 @@
     "ja",
     "pt"
   ],
+  "/solutions/retail-voice": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/smart-retail-voice-ai-solution-1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/voice-warehouse-management": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/agri-env-monitoring": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/ha_dify_watcher_llms": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/home-assistant-local-voice": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/hvac-setpoint-control": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/industrial-protocol-gateway": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/non_invasive_ct_energy_consumption": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/indoor-outdoor-positioning-ble-lorawan": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/indoor-positioning-bluetooth-lorawan-tracker": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/crayfish-behavior-recognition": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/crowd-flow-monitoring": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/edge-assembly-inspection": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/edge-fall-detection": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/edge-license-plate-recognition": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/edge-parking-counting": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/edge-parking-occupancy": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/edge-product-recognition": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/edge-security": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/edge-surface-defect-inspection": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/edge-waste-sorting": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/frigate-on-jetson-nodered-gun-alerts": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/jetson-crowd-tracking": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/rehab-posture-analysis": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/retail-heatmap-grafana": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/unmanned-store-face-access": [
     "cn",
     "en",
     "es",
@@ -15776,13 +17892,6 @@
     "pt"
   ],
   "/mission_pack_intro_v3": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/solutions/indoor-positioning-bluetooth-lorawan-tracker": [
     "cn",
     "en",
     "es",

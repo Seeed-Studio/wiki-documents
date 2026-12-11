@@ -1,5 +1,6 @@
 ---
 description: Media API reference for Reachy Mini covering media manager, audio, camera, and WebRTC components.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Media API
 slug: /reachymini_api_media
 keywords:
@@ -15,7 +16,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-20'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_api_media/
 ---
 

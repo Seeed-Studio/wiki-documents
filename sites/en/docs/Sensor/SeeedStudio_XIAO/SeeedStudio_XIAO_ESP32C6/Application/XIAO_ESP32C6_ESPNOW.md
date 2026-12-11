@@ -9,7 +9,7 @@ last_update:
   date: 07/24/2024
   author: Jason
 createdAt: '2024-08-12'
-updatedAt: '2025-09-11'
+updatedAt: '2026-10-21'
 url: https://wiki.seeedstudio.com/xiao_esp32c6_espnow/
 ---
 
@@ -278,7 +278,7 @@ void espnow_deinit(){
 
 #### Resolution Part1 Code
 
-The include librarise
+The include libraries
 
 - `#include "WiFi.h"`
 - `#include "esp_now.h"`
@@ -478,7 +478,7 @@ void Association_SenderXIAOS3_peer(){
 
 #### Resolution Part2 Code
 
-The include librarise
+The include libraries
 
 - `#include "WiFi.h"`
 - `#include "esp_now.h"`
@@ -675,7 +675,7 @@ void Association_SenderXIAOS3_peer(){
 
 #### Resolution Part3 Code
 
-The include librarise
+The include libraries
 
 - `#include "WiFi.h"`
 - `#include "esp_now.h"`

@@ -1,5 +1,6 @@
 ---
 description: Comprehensive development guide for AI agents to assist users in building Reachy Mini applications, covering SDK essentials, REST API, platform compatibility, and best practices.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Reachy Mini Development Guide for AI Agents
 slug: /reachymini_agents
 keywords:
@@ -16,7 +17,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-02-27'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_agents/
 ---
 

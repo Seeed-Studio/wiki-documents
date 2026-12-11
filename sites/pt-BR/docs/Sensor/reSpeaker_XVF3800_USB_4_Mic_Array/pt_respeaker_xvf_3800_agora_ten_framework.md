@@ -16,10 +16,10 @@ image: https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker-xvf380
 slug: /respeaker_xvf3800_agora_ten_framework_client
 sku: 114993702,114993700
 last_update:
-  date: 2/09/2026
+  date: 09/02/2026
   author: Jiayu Zhan(Jack)
 createdAt: '2026-02-09'
-updatedAt: '2026-03-20'
+updatedAt: '2026-09-02'
 url: https://wiki.seeedstudio.com/pt-br/respeaker_xvf3800_agora_ten_framework_client/
 ---
 
@@ -124,7 +124,7 @@ Workflow:
 | Hardware | Observações |
 |------|------|
 | **Seeed Studio XIAO ESP32-S3** | Placa controladora principal |
-| **ReSpeaker XVF3800** | Placa de expansão de áudio (matriz de microfones + interface para alto-falante) |
+| **reSpeaker XVF3800** | Placa de expansão de áudio (matriz de microfones + interface para alto-falante) |
 | **Alto-falante** | Pelo menos um alto-falante para reproduzir as respostas de IA |
 | **Cabo de dados USB-C** | Para gravar o firmware e alimentar o dispositivo |
 
@@ -155,12 +155,21 @@ Antes da implantação, você precisa se registrar e obter chaves de API para os
 3. Vá para a página de API Keys
 4. Crie uma nova secret key
 
-#### 🔹 Cartesia (TTS) – Obrigatório
+#### 🔹 Cartesia (TTS) – Padrão
 
 1. Visite https://cartesia.ai/sonic
 2. Crie uma conta gratuita (há cota gratuita disponível)
 3. Vá para API Key → New API Key
 4. Copie a API key
+
+#### 🔹 FlowSpeech (TTS) – Opcional
+
+Se você precisar de controle consciente de contexto, emoção e pausas, pode trocar a extensão TTS padrão pelo serviço de [texto para fala com IA](https://flowspeech.io):
+
+1. Crie uma conta no FlowSpeech
+2. Vá para Settings → API Keys
+3. Crie e copie a API Key
+4. Configure a extensão seguindo “Opcional: Alternar para FlowSpeech TTS” abaixo
 
 ### Requisitos de Software
 
@@ -181,7 +190,7 @@ Você pode baixar o firmware a partir [daqui](https://github.com/respeaker/reSpe
 
 ### Etapas de Atualização
 
-No seu computador, conecte o **ReSpeaker XMOS XVF3800 com XIAO ESP32S3** e execute a ferramenta de atualização de firmware, depois selecione o firmware.
+No seu computador, conecte o **reSpeaker XMOS XVF3800 com XIAO ESP32S3** e execute a ferramenta de atualização de firmware, depois selecione o firmware.
 
 Para um guia detalhado, consulte [esta página](https://wiki.seeedstudio.com/cn/respeaker_xvf3800_introduction/#update-firmware)。
 
@@ -261,6 +270,9 @@ A atualização de firmware é uma etapa obrigatória e é fortemente recomendad
    # ==============================
    Cartesia_TTS_KEY=your_cartesia_api_key
 
+   # Optional: FlowSpeech TTS
+   FLOWSPEECH_API_KEY=your_flowspeech_api_key
+
    # ==============================
    # Server config (usually no changes needed)
    # ==============================
@@ -270,6 +282,30 @@ A atualização de firmware é uma etapa obrigatória e é fortemente recomendad
    SERVER_PORT=8080
    WORKERS_MAX=100
    ```
+
+#### Opcional: Alternar para FlowSpeech TTS
+
+A extensão FlowSpeech gera áudio PCM de 24 kHz, mono e 16 bits, e pode ser conectada diretamente ao nó `tts` deste exemplo. Abra `agents/examples/voice-assistant/tenapp/property.json` e substitua o nó chamado `tts` por:
+
+```json
+{
+  "type": "extension",
+  "name": "tts",
+  "addon": "flowspeech_tts_python",
+  "extension_group": "tts",
+  "property": {
+    "dump": false,
+    "dump_path": "./",
+    "params": {
+      "api_key": "${env:FLOWSPEECH_API_KEY}",
+      "base_url": "https://flowspeech.io",
+      "voice_name": "Kore"
+    }
+  }
+}
+```
+
+Após salvar, continue com `task install` e `task run`. A API Key deve ser guardada apenas no arquivo `.env` local e não deve ser enviada para o repositório Git.
 
 #### Etapa C: Iniciar os serviços Docker
 
@@ -478,7 +514,7 @@ git apply $ADF_PATH/idf_patches/idf_v5.2_freertos.patch
 
 #### Modificar a Configuração de Pinos de Placa do ESP-ADF (Crítico!)
 
-Como o pinout do ReSpeaker XVF3800 é diferente do Korvo-2 V3 padrão, você deve modificar a configuração de placa do framework:
+Como o pinout do reSpeaker XVF3800 é diferente do Korvo-2 V3 padrão, você deve modificar a configuração de placa do framework:
 
 **Localização do arquivo:**
 - Windows: `C:\Espressif\frameworks\esp-adf\components\audio_board\esp32_s3_korvo2_v3\board_pins_config.c`
@@ -495,9 +531,9 @@ Como o pinout do ReSpeaker XVF3800 é diferente do Korvo-2 V3 padrão, você dev
 ```c
 esp_err_t get_i2c_pins(i2c_port_t port, i2c_config_t *i2c_config)
 {
-    // ReSpeaker XVF3800 I2C configuration
-    i2c_config->sda_io_num = GPIO_NUM_5;   // ReSpeaker I2C SDA
-    i2c_config->scl_io_num = GPIO_NUM_6;   // ReSpeaker I2C SCL
+    // reSpeaker XVF3800 I2C configuration
+    i2c_config->sda_io_num = GPIO_NUM_5;   // reSpeaker I2C SDA
+    i2c_config->scl_io_num = GPIO_NUM_6;   // reSpeaker I2C SCL
     return ESP_OK;
 }
 ```
@@ -507,7 +543,7 @@ esp_err_t get_i2c_pins(i2c_port_t port, i2c_config_t *i2c_config)
 ```c
 esp_err_t get_i2s_pins(int port, board_i2s_pin_t *i2s_config)
 {
-    // ReSpeaker XVF3800 I2S configuration
+    // reSpeaker XVF3800 I2S configuration
     i2s_config->bck_io_num   = GPIO_NUM_8;   // BCLK
     i2s_config->ws_io_num    = GPIO_NUM_7;   // WS/LRCK
     i2s_config->data_out_num = GPIO_NUM_44;  // DOUT
@@ -782,7 +818,7 @@ Se o endereço não for `0x18`, você precisa alterar `AIC3104_ADDR` em `aic3104
 | Guia de Programação ESP-ADF | https://docs.espressif.com/projects/esp-adf/zh_CN/latest/ |
 | Documentação do Agora RTC | https://docs.agora.io/en/rtc/overview/product-overview |
 | Documentação do TEN Framework | https://doc.theten.ai |
-| Guia de Firmware do ReSpeaker XVF3800 | https://wiki.seeedstudio.com/cn/respeaker_xvf3800_introduction/ |
+| Guia de Firmware do reSpeaker XVF3800 | https://wiki.seeedstudio.com/cn/respeaker_xvf3800_introduction/ |
 
 ### Serviços de API
 

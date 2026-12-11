@@ -1,13 +1,14 @@
 ---
 description: Este tutorial mostra como baixar o Isaac Sim e implantar o robô reBot-B601-DM em um ambiente de simulação para desenvolvimento e depuração.
-title: Simulando o reBot-B601-DM com Isaac Sim
+title: B601-DM com Isaac Sim
 keywords:
-  - Isaacsim
+  - Isaac Sim
   - braço robótico
   - robô
   - operação remota
   - cinemática
   - Damiao
+image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png
 slug: /rebot_arm_b601_dm_isaacsim
 last_update:
   date: 2026-08-17
@@ -15,21 +16,39 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-08-77'
-updatedAt: '2026-08-18'
+updatedAt: '2026-09-29'
 url: https://wiki.seeedstudio.com/pt-br/rebot_arm_b601_dm_isaacsim/
 ---
+import '/src/css/rebot-wiki-style.css';
+
+
+<div align="center">
+    <img width={800}
+    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png" alt="reBot Arm B601-DM" />
+</div>
+
+<div className="rebot-buy-button-group">
+  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
+  <a className="rebot-buy-button" href="https://www.seeedstudio.com/reBot-Arm-B601-DM-Bundle.html" target="_blank" rel="noopener noreferrer">
+    <span>Adquira agora</span>
+    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
+      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
+      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
+    </svg>
+  </a>
+</div>
 
 ## Introdução
 
-Este é um projeto de simulação para o robô reBot-B601-DM construído com o NVIDIA Isaac Sim. Ele utiliza o mecanismo de física de alta fidelidade do Isaac Sim para reproduzir com precisão o comportamento cinemático do robô e a coordenação da garra em um ambiente virtual, fornecendo uma plataforma limpa, apenas de simulação, para desenvolvimento de algoritmos de controle, validação de planejamento de trajetória e teste de protocolos de comunicação.
+Este é um projeto de simulação para o robô reBot-B601-DM construído com o NVIDIA Isaac Sim. Ele usa o mecanismo de física de alta fidelidade do Isaac Sim para reproduzir com precisão o comportamento cinemático do robô e a coordenação da garra em um ambiente virtual, fornecendo uma plataforma limpa apenas de simulação para desenvolvimento de algoritmos de controle, validação de planejamento de trajetória e teste de protocolos de comunicação.
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm_isaacsim.png"/>
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm_isaacsim.png" alt="reBot Arm B601-DM Isaac Sim" />
 </div>
 
-## Requisitos de Sistema
+## Requisitos de sistema
 - Sistema operacional: Ubuntu 22.04 LTS / 24.04 LTS (recomendado) ou Windows 11 (requer WSL2)
-- GPU: placa de vídeo NVIDIA série RTX (recomendado RTX 3070 ou mais recente), VRAM ≥ 8GB
+- GPU: placa de vídeo da série NVIDIA RTX (recomendado RTX 3070 ou mais recente), VRAM ≥ 8GB
 - Driver: driver oficial NVIDIA ≥ 535.x, com suporte a CUDA 12.x
 - Memória: ≥ 32GB de RAM (o carregamento de cenas do Isaac Sim e a simulação física consomem muita memória)
 - Armazenamento: ≥ 100GB de espaço livre em SSD (para instalação do Isaac Sim, cache e assets USD)
@@ -135,7 +154,7 @@ reBot-Isaacsim/
 
 ## Inicialização (modo de dois terminais)
 
-São necessários dois terminais separados. **O Terminal 1 é o receptor do Isaac Sim**, e **o Terminal 2 executa o módulo de envio com base no modo selecionado**.
+São necessários dois terminais separados. **O Terminal 1 é o receptor do Isaac Sim**, e **o Terminal 2 executa o remetente com base no modo selecionado**.
 
 ### Terminal 1 — Iniciar o receptor do Isaac Sim (usado por todos os modos)
 Execute o script do receptor com o Python do Isaac Sim.
@@ -156,14 +175,14 @@ ${ISAACSIM_PYTHON_EXE}  gravity_joint_sender.py
 ```
 
 **Saída esperada:**
-- Iniciar a interface gráfica (GUI) do Isaac Sim
+- Iniciar a interface gráfica do Isaac Sim
 - Carregar o chão e os assets USD do robô
 - Escutar em UDP `DEFAULT_SIM_HOST:5005`
-- Aguardar a conexão do módulo de envio
+- Aguardar a conexão do remetente
 
-### Terminal 2 — Iniciar o módulo de envio apropriado para o modo selecionado
+### Terminal 2 — Iniciar o remetente apropriado para o modo selecionado
 
-**Ordem de inicialização: primeiro o receptor, depois o módulo de envio.**
+**Ordem de inicialização: primeiro o receptor, depois o remetente.**
 
 :::tip
 
@@ -192,11 +211,11 @@ cd reBotArm_Isaacsim
 uv run python isaacsim_joint_test_sender.py
 ```
 
-O módulo de envio interpola lentamente entre várias poses de junta predefinidas e as envia em loop sem exigir uma conexão CAN.
+O remetente interpola lentamente entre várias poses de junta predefinidas e as envia em loop sem exigir uma conexão CAN.
 
-#### ② Modo de Cinemática Inversa (`isaacsim_ik_sender`)
+#### ② Modo de cinemática inversa (`isaacsim_ik_sender`)
 
-Insira a pose do efetuador final (posição/orientação), resolva a IK e acione o robô simulado no Isaac Sim. Execute diretamente com `uv run` no diretório `reBotArm_Isaacsim/`:
+Insira a pose do efetuador final (posição/orientação), resolva o IK e acione o robô simulado no Isaac Sim. Execute diretamente com `uv run` no diretório `reBotArm_Isaacsim/`:
 
 ```bash
 cd reBotArm_Isaacsim
@@ -213,7 +232,7 @@ gripper <0~1>                # update the gripper independently
 
 #### ③ Modo de planejamento de trajetória (`isaacsim_traj_sender`)
 
-Este modo é baseado em IK e adiciona planejamento de trajetória no espaço de juntas (MIN_JERK) para um movimento suave. Execute diretamente com `uv run` no diretório `reBotArm_Isaacsim/`:
+Este modo se baseia no IK e adiciona planejamento de trajetória no espaço de juntas (MIN_JERK) para um movimento suave. Execute diretamente com `uv run` no diretório `reBotArm_Isaacsim/`:
 
 ```bash
 cd reBotArm_Isaacsim
@@ -246,7 +265,7 @@ cd reBotArm_Isaacsim
 
 #### ⑤ Modo de mapeamento Real-para-Sim (`joint_reader_sender`)
 
-Lê apenas os ângulos das juntas e os mapeia para o Isaac Sim. Isso é adequado quando o robô real está executando outras tarefas e você deseja visualizar o mesmo movimento no Isaac Sim. Execute diretamente com `uv run` no diretório `reBotArm_Isaacsim/`:
+Lê apenas os ângulos das juntas e os mapeia para o Isaac Sim. Este modo é adequado quando o robô real está executando outras tarefas e você deseja visualizar o mesmo movimento no Isaac Sim. Execute diretamente com `uv run` no diretório `reBotArm_Isaacsim/`:
 
 ```bash
 cd reBotArm_Isaacsim
@@ -256,13 +275,13 @@ uv run python joint_reader_sender.py
 **Comportamento esperado:**
 - Apenas lê os ângulos das juntas (modo de feedback passivo), sem enviar nenhum comando de controle
 - Os ângulos das juntas são enviados continuamente via UDP a 60 Hz
-- Quando o robô real é controlado por outro projeto, o movimento pode ser visualizado simultaneamente no Isaac Sim
+- Quando o robô real é controlado por outro projeto, o movimento pode ser visualizado no Isaac Sim ao mesmo tempo
 
-## Protocolo de comunicação
+## Protocolo de Comunicação
 
-UDP JSON na porta `DEFAULT_SIM_HOST:5005`.
+UDP JSON pela porta `DEFAULT_SIM_HOST:5005`.
 
-**Payload enviado pelo módulo de envio por frame:**
+**Payload enviado pelo remetente por frame:**
 
 ```json
 {
@@ -277,23 +296,23 @@ UDP JSON na porta `DEFAULT_SIM_HOST:5005`.
 |------|------|------|
 | `sequence` | int | Número de sequência incremental |
 | `timestamp` | float | Timestamp Unix (segundos) |
-| `joint_positions` | float[6] | Primeiros 6 ângulos de junta (rad) |
-| `gripper_position` | float | Posição da garra (m), convertida pelo módulo de envio usando `GRIPPER_POSITION_SCALE` |
+| `joint_positions` | float[6] | Primeiros 6 ângulos das juntas (rad) |
+| `gripper_position` | float | Posição do gripper (m), convertida pelo remetente usando `GRIPPER_POSITION_SCALE` |
 
-## Parâmetros de configuração
+## Parâmetros de Configuração
 
-### Módulo de envio (`gravity_joint_sender.py`)
+### Remetente (`gravity_joint_sender.py`)
 
-| Parâmetro | Valor padrão | Descrição |
+| Parâmetro | Valor Padrão | Descrição |
 |------|--------|------|
 | `ARM_JOINT_COUNT`| 6 | Número de juntas |
 | `DEFAULT_PORT` | 5005 | Porta UDP |
 | `DEFAULT_SEND_HZ` | 60.0 | Frequência de envio (Hz) |
-| `GRIPPER_POSITION_SCALE` | 0.007 | Fator de escala do ângulo da garra para posição |
+| `GRIPPER_POSITION_SCALE` | 0.007 | Fator de escala do ângulo do gripper para posição |
 
 ### Receptor (`isaacsim_joint_receiver.py`)
 
-| Parâmetro | Valor padrão | Descrição |
+| Parâmetro | Valor Padrão | Descrição |
 |------|--------|------|
 | `ARM_JOINT_COUNT` | 6 | Número de juntas |
 | `DEFAULT_PORT` | 5005 | Porta UDP |
@@ -316,24 +335,24 @@ sudo lsof -i :5005
 kill <PID>
 ```
 
-### Ângulos das juntas estão fora de sincronia
+### Ângulos das Juntas Estão Fora de Sincronização
 
-- Confirme que o emissor e o receptor usam a mesma porta (ambos 5005)
-- Verifique se `[send]` aparece continuamente nos logs do emissor
+- Confirme que o remetente e o receptor usam a mesma porta (ambos 5005)
+- Verifique se `[send]` aparece continuamente nos logs do remetente
 - Verifique se `[recv]` aparece continuamente nos logs do receptor
 - Tente usar `isaacsim_joint_test_sender.py` para descartar problemas de hardware
 
-### Componentes e ambiente Python
+### Componentes e Ambiente Python
 
-| Componente | Ambiente Python | Script de inicialização |
+| Componente | Ambiente Python | Script de Inicialização |
 |------|------------|---------|
-| Emissor (robô real) | ambiente uv `reBotArm_control_py` | `gravity_joint_sender.py` |
-| Emissor (modo de teste) | ambiente uv `reBotArm_control_py` | `isaacsim_joint_test_sender.py` |
+| Remetente (robô real) | Ambiente uv `reBotArm_control_py` | `gravity_joint_sender.py` |
+| Remetente (modo de teste) | Ambiente uv `reBotArm_control_py` | `isaacsim_joint_test_sender.py` |
 | Receptor | Python oficial do Isaac Sim (`python.sh`) | `isaacsim_joint_receiver.py` |
 
-## Suporte técnico e discussão sobre o produto
+## Suporte Técnico e Discussão de Produto
 
-Obrigado por escolher nossos produtos! Fornecemos vários canais de suporte para ajudar a garantir uma experiência tranquila com nossos produtos. Oferecemos diversos métodos de comunicação para atender a diferentes preferências e necessidades.
+Obrigado por escolher nossos produtos! Fornecemos múltiplos canais de suporte para ajudar a garantir uma experiência tranquila com nossos produtos. Oferecemos vários métodos de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a> 
@@ -344,4 +363,3 @@ Obrigado por escolher nossos produtos! Fornecemos vários canais de suporte para
 <a href="https://discord.gg/eWkprNDMU7" class="button_discord"></a> 
 <a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" class="button_discussion"></a>
 </div>
-

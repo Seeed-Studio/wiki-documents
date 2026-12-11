@@ -1,21 +1,21 @@
 ---
 description: Este artículo te guiará para comenzar rápidamente con reTerminal E1001.
-title: Primeros pasos con reTerminal E1001
+title: Introducción a reTerminal E1001
 image: https://files.seeedstudio.com/wiki/reterminal_e10xx/img/132.webp
 slug: /getting_started_with_reterminal_e1001
 sidebar_position: 2
 sku: 100073581
 last_update:
-  date: 07/21/2025
-  author: Citric
+  date: 09/10/2026
+  author: Luki
 createdAt: '2025-07-25'
-updatedAt: '2026-07-31'
+updatedAt: '2026-09-10'
 url: https://wiki.seeedstudio.com/es/getting_started_with_reterminal_e1001/
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Primeros pasos con reTerminal E1001
+# Introducción a reTerminal E1001
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/132.jpg" style={{width:800, height:'auto'}}/></div>
 
@@ -26,7 +26,7 @@ import TabItem from '@theme/TabItem';
 </div><br />
 
 :::tip Prueba demos sin configurar un entorno de desarrollo
-Si quieres previsualizar rápidamente los resultados de proyectos o probar el firmware demo básico antes de configurar un entorno de desarrollo, abre el **[reTerminal E-Series Firmware Hub](https://seeed-projects.github.io/OSHW-reTerminal-Series-E-D/)**. Puedes elegir un dispositivo reTerminal E Serie compatible y flashear firmware de demostración directamente desde un navegador.
+Si quieres previsualizar rápidamente los resultados de proyectos o probar el firmware demo básico antes de configurar un entorno de desarrollo, abre el **[reTerminal E-Series Firmware Hub](https://seeed-projects.github.io/OSHW-reTerminal-Series-E-D/)**. Puedes elegir un dispositivo compatible de la reTerminal E Serie y flashear firmware de demostración directamente desde un navegador.
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://seeed-projects.github.io/OSHW-reTerminal-Series-E-D/" target="_blank">
@@ -36,18 +36,18 @@ Si quieres previsualizar rápidamente los resultados de proyectos o probar el fi
 :::
 
 :::caution Consejos para actualizar el firmware
-Recomendamos que **[completes la actualización de firmware de tu producto](#preliminary)** tan pronto como lo recibas para obtener la mejor experiencia.
+Recomendamos que **[completes la actualización de firmware de tu producto](#preliminar)** tan pronto como lo recibas para obtener la mejor experiencia.
 :::
 
 ## Introducción
 
-reTerminal E1001 es una pantalla ePaper monocroma de 7,5 pulgadas y código abierto con una excepcional duración de batería de 3 meses. Impulsada por ESP32-S3, es compatible de forma nativa con nuestra plataforma de interfaz de usuario sin código SenseCraft HMI para una creación de paneles sencilla, y al mismo tiempo es compatible con Home Assistant, TRMNL E-ink dashboard, Arduino y ESP-IDF para un desarrollo adicional. Ya sea para visualización de paneles de hogar inteligente, pantallas de oficina o proyectos educativos, este dispositivo HMI listo para usar ofrece imágenes atractivas y una personalización flexible en un único y elegante paquete.
+reTerminal E1001 es una pantalla ePaper monocroma de código abierto de 7,5 pulgadas con una excepcional autonomía de batería de 3 meses. Impulsada por ESP32-S3, es compatible de forma nativa con nuestra plataforma de UI sin código SenseCraft Seeedash para una creación de paneles de control sin esfuerzo, y al mismo tiempo es compatible con Home Assistant, TRMNL E-ink dashboard, Arduino y ESP-IDF para un desarrollo adicional. Ya sea para visualización de paneles de hogar inteligente, pantallas de oficina o proyectos educativos, este dispositivo Seeedash listo para usar ofrece imágenes atractivas y una personalización flexible en un único y elegante paquete.
 
 ### Características
 
 - **Hermosa pantalla ePaper lista para usar**
-- **Ultrabajo consumo con 3 meses de duración de batería**
-- **Diseño e implementación de UI sin código con SenseCraft HMI**
+- **Ultrabajo consumo con batería de 3 meses de duración**
+- **Diseño e implementación de UI sin código con SenseCraft Seeedash**
 - **Funciona con plataformas de software populares**
 - **Personalización flexible de hardware y software**
 
@@ -73,7 +73,7 @@ reTerminal E1001 es una pantalla ePaper monocroma de 7,5 pulgadas y código abie
 		</tr>
 		<tr>
 			<td align="center"><strong>Pantalla</strong></td>
-			<td align="center">7,5" monocroma</td>
+			<td align="center">7,5" Monocroma</td>
 		</tr>
 		<tr>
 			<td align="center"><strong>Resolución</strong></td>
@@ -133,11 +133,11 @@ El hardware de reTerminal E1001 incluye:
 7. **LED de alimentación**: Indicador de carga (rojo)
 8. **Puerto USB-C**: Para carga y actualizaciones de firmware
 9. **Puerto de expansión**: Cabecera de expansión de 8 pines que proporciona conexiones VDD, GND, UART, I2C y GPIO
-10. **Inserciones de montaje para el soporte**: Tuercas incrustadas (orificios para tornillos) en la parte trasera inferior del dispositivo para fijar el soporte impreso en 3D
+10. **Inserciones para montaje del soporte**: Tuercas incrustadas (orificios para tornillos) en la parte trasera inferior del dispositivo para fijar el soporte impreso en 3D
 
 ## Primeros pasos
 
-### Preparativos
+### Preliminar
 
 **Paso 1.** Desempaqueta tu reTerminal E1001 y asegúrate de que todos los componentes estén incluidos:
 
@@ -169,7 +169,7 @@ La tarjeta SD de 32GB viene formateada como exFAT por defecto. Después de forma
 
 **Paso 4.** (Opcional) Instala los controladores USB si es necesario:
 
-Según tu sistema operativo, puede que necesites instalar controladores USB para garantizar una comunicación adecuada con tu reTerminal E1001:
+Según tu sistema operativo, es posible que necesites instalar controladores USB para garantizar una comunicación adecuada con tu reTerminal E1001:
 
 <Tabs>
 <TabItem value="Windows" label="Windows" default>
@@ -224,7 +224,7 @@ Por lo tanto, necesitamos completar los siguientes pasos de configuración de re
 **Paso 3.** Selecciona tu red Wi-Fi local e introduce la contraseña, luego haz clic en "Connect".
 
 :::note
-La pantalla ePaper reTerminal E Serie solo admite redes WiFi de 2,4GHz, no de 5GHz ni otras bandas.
+La pantalla ePaper reTerminal E Serie solo admite redes WiFi de 2,4GHz, no 5GHz ni otras bandas.
 :::
 
 **Paso 4.** Tras una conexión correcta, el dispositivo emitirá un pitido de confirmación y mostrará una pantalla con el código de emparejamiento.
@@ -233,11 +233,11 @@ La pantalla ePaper reTerminal E Serie solo admite redes WiFi de 2,4GHz, no de 5G
 
 ### Conexión a la plataforma SenseCraft
 
-**Paso 1.** Visita [SenseCraft HMI](https://sensecraft.seeed.cc/hmi) en tu navegador web y crea una cuenta o inicia sesión.
+**Paso 1.** Visita [SenseCraft Seeedash](https://sensecraft.seeed.cc/hmi) en tu navegador web y crea una cuenta o inicia sesión.
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://sensecraft.seeed.cc/hmi" target="_blank" rel="noopener noreferrer">
-            <strong><span><font color={'FFFFFF'} size={"4"}> SenseCraft HMI 🖱️</font></span></strong>
+            <strong><span><font color={'FFFFFF'} size={"4"}> SenseCraft Seeedash 🖱️</font></span></strong>
     </a>
 </div><br />
 
@@ -245,16 +245,16 @@ La pantalla ePaper reTerminal E Serie solo admite redes WiFi de 2,4GHz, no de 5G
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/200.png" style={{width:600, height:'auto'}}/></div>
 
-**Paso 3.** Nombra tu dispositivo e introduce el código de emparejamiento que se muestra en la pantalla de tu dispositivo y haz clic en **Create**.
+**Paso 3.** Nombra tu dispositivo, introduce el código de emparejamiento que se muestra en la pantalla de tu dispositivo y haz clic en **Create**.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/8.png" style={{width:600, height:'auto'}}/></div>
 
-**Paso 4.** Una vez emparejado, el dispositivo mostrará un mensaje que te pedirá crear tu primer panel.
+**Paso 4.** Una vez emparejado, el dispositivo mostrará un mensaje que te pedirá crear tu primer panel de control.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/3.png" style={{width:600, height:'auto'}}/></div>
 
 </TabItem>
-<TabItem value="Network Setup via SenseCraft APP" label="Configuración de red mediante SenseCraft APP">
+<TabItem value="Network Setup via SenseCraft APP" label="Network Setup via SenseCraft APP">
 
 Este método utiliza la aplicación móvil SenseCraft para configurar la red del dispositivo y añadirlo a tu cuenta de SenseCraft mediante Bluetooth.
 
@@ -294,7 +294,7 @@ El dispositivo solo se puede configurar mediante una red Wi‑Fi de 2,4G.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/156.png" style={{width:250, height:'auto'}}/></div><br />
 
-**Paso 7.** Puedes tocar el dispositivo en la lista para ver su página de **Device Detail**. Desde aquí puedes gestionar el dispositivo y subir fotos. Para un diseño de panel y lienzo más complejo, se te pedirá que uses la versión web de SenseCraft en el navegador.
+**Paso 7.** Puedes tocar el dispositivo en la lista para ver su página de **Device Detail**. Desde aquí puedes gestionar el dispositivo y subir fotos. Para un diseño de panel de control y lienzo más complejo, se te pedirá que uses la versión web de SenseCraft en el navegador.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/157.png" style={{width:250, height:'auto'}}/></div><br />
 
@@ -319,9 +319,9 @@ También puedes comprobar manualmente la versión del firmware en cualquier mome
 
 1. **Select your device** — conecta el reTerminal E1001 a tu ordenador mediante el cable USB‑C, asegúrate de que el interruptor de encendido esté en **ON**, luego haz clic en **Select** y elige tu dispositivo de la lista.
 
-2. **Select firmware** — elige el firmware más reciente en el menú desplegable de versiones publicadas.
+2. **Select firmware** — elige el firmware más reciente en el desplegable de opciones de versiones.
 
-3. **Flash** — haz clic en **Flash** y espera a que la actualización se complete. Activa **Full Flash** solo si quieres restablecer el dispositivo al estado de fábrica (todos los datos, ajustes y diseños se borrarán).
+3. **Flash** — haz clic en **Flash** y espera a que la actualización se complete. Activa **Full Flash** solo si quieres restablecer el dispositivo al estado de fábrica (se borrarán todos los datos, ajustes y diseños).
 
 :::note
 
@@ -329,23 +329,23 @@ También puedes comprobar manualmente la versión del firmware en cualquier mome
 
 2. No es posible flashear el firmware correctamente cuando el dispositivo está apagado o en estado de suspensión. Si seleccionas el puerto correcto para tu dispositivo pero nunca ves el progreso de flasheo del firmware, puede que necesites activar el dispositivo pulsando el botón verde en la parte superior de la unidad e intentarlo de nuevo.
 
-3. **Haz un Flash estándar** para mantener tu configuración: se conservan el Wi‑Fi, los diseños desplegados y las imágenes. **Haz un Full Flash para empezar desde cero**: todos los datos, ajustes y diseños se borran (estado de fábrica).
+3. **Haz un Flash estándar** para mantener tu configuración: se conservan el Wi‑Fi, los diseños desplegados y las imágenes. **Haz un Full Flash para empezar desde cero**: se borran todos los datos, ajustes y diseños (estado de fábrica).
 
 :::
 
-## Mostrar contenido en tu reTerminal E1001
+## Muestra contenido en tu reTerminal E1001
 
-Una vez que tu dispositivo esté emparejado, puedes empezar a usarlo para mostrar lo que quieras. Recomendamos **SenseCraft HMI**, una plataforma en la nube sin código que te permite diseñar y desplegar contenido en tu reTerminal E1001 con solo unos pocos clics.
+Una vez que tu dispositivo esté emparejado, puedes empezar a usarlo para mostrar lo que quieras. Recomendamos **SenseCraft Seeedash**, una plataforma en la nube sin código que te permite diseñar y desplegar contenido en tu reTerminal E1001 con solo unos pocos clics.
 
-SenseCraft HMI tiene su propio Wiki dedicado con tutoriales completos y documentación de funciones. Para guías detalladas (configuración de cuenta, flasheo de firmware, uso avanzado del editor, despliegue, etc.), consulta:
+SenseCraft Seeedash tiene su propio Wiki dedicado con tutoriales completos y documentación de funciones. Para guías detalladas (configuración de cuenta, flasheo de firmware, uso avanzado del editor, despliegue, etc.), consulta:
 
-- **[SenseCraft HMI Wiki](https://sensecraft-hmi-docs.seeed.cc/en/)**
+- **[SenseCraft Seeedash Wiki](https://sensecraft-hmi-docs.seeed.cc/en/)**
 
 Dado que este artículo es una **Guía de inicio rápido** del producto, no repetiremos el mismo contenido aquí; a continuación solo se muestra cómo visualizar rápidamente algo en tu reTerminal E1001.
 
-### Home — Comienza desde una plantilla de la comunidad
+### Home — Empieza desde una plantilla de la comunidad
 
-La forma más rápida de mostrar algo en tu pantalla es comenzar desde una plantilla ya preparada. En la página **Home** de SenseCraft HMI encontrarás una colección grande y en continuo crecimiento de plantillas aportadas por la comunidad: paneles, relojes, paneles meteorológicos, muros de citas, calendarios, marcos de fotos y más. Explora la galería, elige el diseño que más te guste y desplíegalo en tu reTerminal E1001 con un solo clic.
+La forma más rápida de mostrar algo en tu pantalla es partir de una plantilla ya preparada. En la página **Home** de SenseCraft Seeedash encontrarás una colección amplia y en continuo crecimiento de plantillas aportadas por la comunidad: paneles de control, relojes, paneles meteorológicos, muros de citas, calendarios, marcos de fotos y más. Explora la galería, elige el diseño que más te guste y desplíegalo en tu reTerminal E1001 con un solo clic.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/206.png" style={{width:1000, height:'auto'}}/></div>
 
@@ -360,9 +360,9 @@ La página **Workspace** es donde gestionas todas las páginas y el contenido qu
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/205.png" style={{width:1000, height:'auto'}}/></div>
 
-Una vez que tu diseño esté guardado, haz clic en **Deploy to Device**, selecciona tu reTerminal E1001 emparejado y el contenido se transmitirá de forma inalámbrica al dispositivo. La pantalla de papel electrónico se actualizará para mostrar tu diseño y podrás usar los botones de navegación izquierda/derecha del dispositivo para cambiar entre varias páginas si las has creado.
+Una vez que tu diseño esté guardado, haz clic en **Deploy to Device**, selecciona tu reTerminal E1001 emparejado y el contenido se transmitirá de forma inalámbrica al dispositivo. La pantalla de tinta electrónica se actualizará para mostrar tu diseño y podrás usar los botones de navegación izquierda/derecha del dispositivo para cambiar entre varias páginas si las has creado.
 
-Para todo lo demás — operaciones detalladas del editor, consejos y notas de versión — consulta el [SenseCraft HMI Wiki](https://sensecraft-hmi-docs.seeed.cc/en/).
+Para todo lo demás —operaciones detalladas del editor, consejos y notas de versión— consulta el [SenseCraft Seeedash Wiki](https://sensecraft-hmi-docs.seeed.cc/en/).
 
 ## Manejo del dispositivo
 
@@ -372,13 +372,13 @@ Para todo lo demás — operaciones detalladas del editor, consejos y notas de v
 
 El botón de actualización en la parte superior del dispositivo cumple varias funciones:
 
-- **Pulsación única**: Actualiza manualmente la pantalla y comprueba si hay contenido nuevo desde la plataforma SenseCraft. El zumbador emitirá un pitido para confirmar la acción. Este botón también se usa habitualmente para activar el dispositivo. Puedes usar este botón para activar un dispositivo cuando se ha puesto en reposo y normalmente un comando de actualización del panel no está disponible de inmediato para el dispositivo.
+- **Pulsación corta**: Actualiza manualmente la pantalla y comprueba si hay contenido nuevo desde la plataforma SenseCraft. El zumbador emitirá un pitido para confirmar la acción. Este botón también se usa habitualmente para activar el dispositivo. Puedes usar este botón para despertar un dispositivo cuando ha entrado en suspensión y normalmente no hay disponible de inmediato un comando de actualización del panel de control para el dispositivo.
 
-- **Pulsación prolongada** (funcionalidad futura): Activará el modo de entrada de voz.
+- **Pulsación larga** (funcionalidad futura): Activará el modo de entrada de voz.
 
 ### Botones de navegación
 
-Los botones izquierdo y derecho te permiten navegar entre varias páginas si tu panel contiene más de una página:
+Los botones izquierdo y derecho te permiten navegar entre varias páginas si tu panel de control contiene más de una página:
 
 - **Botón izquierdo**: Navega a la página anterior
 
@@ -390,18 +390,18 @@ Los botones izquierdo y derecho te permiten navegar entre varias páginas si tu 
 
 Si necesitas conectarte a una red Wi‑Fi diferente:
 
-**Paso 1.** Mantén presionados ambos botones de navegación (izquierdo y derecho) simultáneamente durante 2 segundos.
+**Paso 1.** Mantén pulsados ambos botones de navegación (izquierdo y derecho) simultáneamente durante 2 segundos.
 
-**Paso 2.** El dispositivo entrará en modo de configuración Wi‑Fi y podrás seguir de nuevo los pasos de [Network Setup](#configuración-de-red) para conectarte a una nueva red.
+**Paso 2.** El dispositivo entrará en modo de configuración Wi‑Fi y podrás seguir de nuevo los pasos de [Network Setup](#network-setup) para conectarte a una nueva red.
 
 ### Indicadores LED
 
 - **LED rojo**:
-  - Apagado: completamente cargado o sin cargar
+  - Apagado: Completamente cargado o sin cargar
   - Siempre encendido: cargando
 
 - **LED verde**:
-  - Encendido durante 30 segundos al arrancar: el dispositivo se está encendiendo
+  - Encendido durante 30 segundos al arrancar: El dispositivo se está encendiendo
 
 ### Funcionamiento con batería
 
@@ -425,10 +425,14 @@ El reTerminal E1001 incorpora un conector de expansión de 8 pines (J2) que prop
 
 El conector de expansión de 8 pines (J2) tiene la siguiente distribución de pines:
 
+:::note
+Al ver el dispositivo desde la parte trasera con el botón superior orientado hacia arriba, los pines del conector de expansión se numeran de abajo hacia arriba, empezando por el Pin 1 en la parte inferior y el Pin 8 en la parte superior.
+:::
+
 <div class="table-center">
  <table align="center">
   <tr>
-   <th>Pin (de arriba a abajo)</th>
+   <th>Pin (de abajo hacia arriba)</th>
    <th>Etiqueta</th>
    <th>Pin ESP32-S3</th>
    <th>Función</th>
@@ -452,7 +456,7 @@ El conector de expansión de 8 pines (J2) tiene la siguiente distribución de pi
    <td>3</td>
    <td>ESP_IO46</td>
    <td>GPIO46</td>
-   <td>GPIO/ADC</td>
+   <td>GPIO</td>
    <td>Entrada/salida de propósito general con capacidad de entrada analógica</td>
   </tr>
   <tr>
@@ -525,26 +529,26 @@ The stand allows the device to be placed on desks, countertops, or shelves, maki
 - Comprueba si el LED rojo está siempre encendido (indicando que está cargando)
 - Si utilizas alimentación por batería, asegúrate de que la batería esté correctamente conectada y cargada
 
-### P2: No se puede conectar a la red Wi‑Fi
+### P2: No se puede conectar al Wi‑Fi
 
 - Verifica que estés introduciendo la contraseña Wi‑Fi correcta
 - Asegúrate de que tu red Wi‑Fi esté operativa
-- Comprueba si tu router Wi‑Fi es compatible con redes de 2,4 GHz (no se admite 5 GHz)
+- Comprueba si tu router Wi‑Fi es compatible con redes de 2,4 GHz (5 GHz no es compatible)
 - Intenta colocar el dispositivo más cerca de tu router Wi‑Fi
 
 ### P3: La pantalla no se actualiza
 
 - Pulsa el botón de actualización para activar manualmente una actualización
-- Verifica que el dispositivo esté conectado a Wi‑Fi (sin icono de desconexión en la esquina)
-- Comprueba tu cuenta de SenseCraft para asegurarte de que el panel de control esté correctamente desplegado
+- Verifica que el dispositivo esté conectado al Wi‑Fi (sin icono de desconexión en la esquina)
+- Comprueba tu cuenta de SenseCraft para asegurarte de que el panel de control esté desplegado correctamente
 - Si el problema persiste, intenta reiniciar el dispositivo
-- Si el dispositivo sigue sin responder después de reiniciarlo, vuelve a flashear el firmware correspondiente en la plataforma SenseCraft HMI y comprueba si el dispositivo puede actualizarse con normalidad
+- Si el dispositivo sigue sin responder después de reiniciarlo, vuelve a flashear el firmware correspondiente en la plataforma SenseCraft Seeedash y comprueba si el dispositivo puede actualizarse con normalidad
 
 ### P4: Conexión de red perdida
 
 - El dispositivo intentará reconectarse automáticamente a las redes conocidas
 - Cuando se vuelva a conectar, el icono de desconexión de Wi‑Fi desaparecerá
-- Si no puede reconectarse, sigue el procedimiento de restablecimiento de red anterior
+- Si no puede reconectarse, sigue el procedimiento de Restablecimiento de red anterior
 
 ### P5: No se puede encontrar el puerto serie (COM) en macOS
 
@@ -579,14 +583,14 @@ Si ves la ruta del dispositivo en la salida, el controlador está instalado corr
 
 ### P6: El dispositivo no carga
 
-Si ves que el dispositivo no se está cargando, intenta sustituir el cabezal de carga por un adaptador de corriente de una marca que no sea Apple.
+Si ves que el dispositivo no está cargando, intenta sustituir el cabezal de carga por un adaptador de alimentación de una marca que no sea Apple.
 
 ## Recursos
 
 - [Esquemático del reTerminal E1001 (PDF)](https://files.seeedstudio.com/wiki/reterminal_e10xx/res/202004307_reTerminal_E1001_V1_2_SCH_251120.pdf)
 - [Hoja de datos del ESP32-S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf)
-- [Documentación de la plataforma SenseCraft HMI](https://wiki.seeedstudio.com/es/sensecraft_hmi_overview)
-- [Archivo STP del modelo 3D exterior completo](https://files.seeedstudio.com/wiki/reterminal_e10xx/res/reTerminal_E1001_E1002_3D.stp)
+- [Documentación de la plataforma SenseCraft Seeedash](https://wiki.seeedstudio.com/es/sensecraft_hmi_overview)
+- [Modelo 3D de la carcasa del reTerminal E1001 (STP)](https://files.seeedstudio.com/wiki/reterminal_e10xx/res/reTerminal_E1001_E1002_3D.stp)
 <!-- - [GitHub Repository](/es/getting_started_with_reterminal_e1001) -->
 
 ## Soporte técnico y debate sobre el producto

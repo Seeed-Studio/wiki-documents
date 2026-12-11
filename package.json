@@ -15,11 +15,11 @@
     "start:en+cn": "concurrently -n en,cn -c blue,green \"yarn start:en\" \"yarn start:cn\"",
     "start:all": "yarn setup:links && concurrently -n en,cn,ja,es,pt -c blue,green,yellow,magenta,cyan \"yarn --cwd sites/en start --port 3000\" \"yarn --cwd sites/zh-CN start --port 3001\" \"yarn --cwd sites/ja start --port 3002\" \"yarn --cwd sites/es start --port 3003\" \"yarn --cwd sites/pt-BR start --port 3004\"",
     "build": "yarn setup:links && yarn build:all",
-    "build:en": "yarn --cwd sites/en build -- --out-dir ../../build",
-    "build:cn": "yarn --cwd sites/zh-CN build -- --out-dir ../../build/cn",
-    "build:ja": "yarn --cwd sites/ja build -- --out-dir ../../build/ja",
-    "build:es": "yarn --cwd sites/es build -- --out-dir ../../build/es",
-    "build:pt": "yarn --cwd sites/pt-BR build -- --out-dir ../../build/pt-br",
+    "build:en": "yarn --cwd sites/en build --out-dir ../../build",
+    "build:cn": "yarn --cwd sites/zh-CN build --out-dir ../../build/cn",
+    "build:ja": "yarn --cwd sites/ja build --out-dir ../../build/ja",
+    "build:es": "yarn --cwd sites/es build --out-dir ../../build/es",
+    "build:pt": "yarn --cwd sites/pt-BR build --out-dir ../../build/pt-br",
     "build:all": "yarn build:en && yarn build:cn && yarn build:ja && yarn build:es && yarn build:pt",
     "serve": "docusaurus serve",
     "swizzle": "docusaurus swizzle",
@@ -32,10 +32,13 @@
     "generatewiki": "yarn generate-jetson-config && node scripts/generateWiki.js",
     "generate-lang-map": "node scripts/generate-language-map.js",
     "generate-jetson-config": "node scripts/generate-jetson-config.js",
-    "normalize-frontmatter": "node scripts/normalize-frontmatter.js"
+    "normalize-frontmatter": "node scripts/normalize-frontmatter.js",
+    "postinstall": "node tools/wiki-ai/patch-docsearch-keydown.cjs"
   },
   "dependencies": {
     "@ant-design/icons": "^5.4.0",
+    "@assistant-ui/react": "0.15.38",
+    "@assistant-ui/react-markdown": "0.14.26",
     "@babel/helper-split-export-declaration": "^7.24.7",
     "@docusaurus/core": "3.8.1",
     "@docusaurus/faster": "3.8.1",
@@ -66,8 +69,9 @@
     "react-popper": "^2.3.0",
     "react-toastify": "^10.0.6",
     "react-tweet": "^3.2.2",
-    "rehype-katex": "^6.0.0",
-    "remark-math": "5.0.0",
+    "rehype-katex": "^7.0.0",
+    "remark-gfm": "4.0.1",
+    "remark-math": "6.0.0",
     "sass": "^1.89.1",
     "swiper": "12.1.2",
     "zustand": "^5.0.6"
@@ -100,7 +104,7 @@
     ]
   },
   "engines": {
-    "node": ">=18"
+    "node": "^22 || ^24 || >=26"
   },
   "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }

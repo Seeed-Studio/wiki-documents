@@ -1,5 +1,6 @@
 ---
 description: Usage guide for Reachy Mini Lite covering the desktop application dashboard, quick actions demos, app installation, and Python SDK quickstart.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Using Reachy Mini Lite
 slug: /reachymini_platforms_reachy_mini_lite_usage
 keywords:
@@ -17,7 +18,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_platforms_reachy_mini_lite_usage/
 ---
 

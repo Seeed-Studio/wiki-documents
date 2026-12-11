@@ -1,5 +1,6 @@
 ---
 description: Example demonstrating how to control Reachy Mini's head yaw angle using a joystick (PS4 or Xbox controller) for intuitive real-time control.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Joystick Controller
 slug: /reachymini_examples_joy_controller
 keywords:
@@ -16,7 +17,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_examples_joy_controller/
 ---
 

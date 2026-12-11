@@ -1,5 +1,6 @@
 ---
 description: Reachy Mini is an open-source, expressive robot made for hackers and AI builders. Features app store, Python SDK, and multiple platform options.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Reachy Mini
 slug: /reachymini_intro
 keywords:
@@ -16,7 +17,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-19'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_intro/
 ---
 

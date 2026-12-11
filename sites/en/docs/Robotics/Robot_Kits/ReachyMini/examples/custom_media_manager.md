@@ -1,5 +1,6 @@
 ---
 description: Example demonstrating how to deactivate the built-in media manager and access the camera and microphone directly using OpenCV and sounddevice for custom pipelines.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Custom Media Manager
 slug: /reachymini_examples_custom_media_manager
 keywords:
@@ -16,7 +17,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_examples_custom_media_manager/
 ---
 

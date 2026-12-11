@@ -8,11 +8,11 @@ keywords:
   - XIAO
   - nRF54L15
 last_update:
-  date: 7/2/2025
+  date: 11/13/2026
   author: Jason
 sidebar_position: 0
 createdAt: '2025-07-28'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-25'
 url: https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_getting_started/
 ---
 import Tabs from '@theme/Tabs';
@@ -37,12 +37,12 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
   <tr>
    <td><div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/XIAO-nRF54L15-p-6493.html" target="_blank">
-    <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
+    <strong><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></strong>
     </a>
    </div></td>
    <td><div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/XIAO-nRF54L15-Sense-p-6494.html" target="_blank">
-    <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
+    <strong><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></strong>
     </a>
    </div></td>
   </tr>
@@ -51,19 +51,8 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 ## 介绍
 
-**Seeed Studio XIAO nRF54L15** 是一款紧凑型高性能开发板，搭载先进的 Nordic nRF54L15 芯片。这款新一代 SoC 将超低功耗多协议 2.4 GHz 射频与 MCU 集成在一起，MCU 内含 **128 MHz Arm® Cortex®-M33 处理器** 和 **128 MHz RISC-V 协处理器**。它提供最高可扩展至 **1.5 MB NVM 和 256 KB RAM** 的存储空间，并采用内部超低功耗设计，可显著延长电池寿命。其强大的射频支持 **Bluetooth® 6.0（包括 Channel Sounding）、Matter、Thread、Zigbee** 以及最高 **4 Mbps** 吞吐率的 2.4 GHz 私有协议模式。该开发板集成了完整的外设资源、内置 **128 MHz RISC-V 协处理器**，并具备 **TrustZone®** 隔离和加密引擎防护等高级安全特性。凭借 **内置锂电池管理**，XIAO nRF54L15 非常适合用于智能可穿戴设备、工业传感器和高级人机界面（HMI）等紧凑、安全且高能效的物联网解决方案。
+**Seeed Studio XIAO nRF54L15** 是一款紧凑型高性能开发板，搭载先进的 Nordic nRF54L15 芯片。这款新一代 SoC 将超低功耗多协议 2.4 GHz 射频与 MCU 集成在一起，MCU 内含 **128 MHz Arm® Cortex®-M33 处理器** 和 **128 MHz RISC-V 协处理器**。它提供最高 **1.5 MB NVM 和 256 KB RAM** 的可扩展存储，并采用内部超低功耗设计，可显著延长电池寿命。其强大的射频支持 **Bluetooth® 6.0（包括 Channel Sounding）、Matter、Thread、Zigbee** 以及最高 **4 Mbps** 的 2.4 GHz 自有高速模式。该开发板集成了完整的外设资源、内置 **128 MHz RISC-V 协处理器**，并具备 **TrustZone®** 隔离和加密引擎保护等高级安全特性。凭借 **内置锂电池管理**，XIAO nRF54L15 非常适合用于智能可穿戴设备、工业传感器和高级人机界面等紧凑、安全且高能效的物联网应用。
 
-export const Highlight = ({children, color}) => (
-  <span
-    style={{
-      backgroundColor: color,
-      borderRadius: '2px',
-      color: '#fff',
-      padding: '0.2rem',
-    }}>
-    {children}
-  </span>
-);
 
 ### 规格参数
 
@@ -75,8 +64,8 @@ export const Highlight = ({children, color}) => (
   </tr>
   <tr>
       <th>MCU</th>
-      <td align="center">Arm Cortex-M33 128 MHz<br/>RISC-V coprocessor 128 MHz FLPR</td>
-      <td align="center">Arm Cortex-M33 128 MHz<br/>RISC-V coprocessor 128 MHz FLPR</td>
+      <td align="center">Arm Cortex-M33 128 MHz<br/>RISC-V 协处理器 128 MHz FLPR</td>
+      <td align="center">Arm Cortex-M33 128 MHz<br/>RISC-V 协处理器 128 MHz FLPR</td>
   </tr>
   <tr>
       <th>无线连接</th>
@@ -87,7 +76,7 @@ export const Highlight = ({children, color}) => (
         Zigbee<br/>
         Matter<br/>
         Amazon Sidewalk<br/>
-        私有 2.4 GHz 协议<br/>
+        自有 2.4 GHz 协议<br/>
       </td>
       <td align="center">
         Bluetooth LE 6.0（包括 Channel Sounding）<br/>
@@ -96,7 +85,7 @@ export const Highlight = ({children, color}) => (
         Zigbee<br/>
         Matter<br/>
         Amazon Sidewalk<br/>
-        私有 2.4 GHz 协议<br/>
+        自有 2.4 GHz 协议<br/>
       </td>
   </tr>
   <tr>
@@ -107,7 +96,7 @@ export const Highlight = ({children, color}) => (
   <tr>
       <th>板载传感器</th>
       <td align="center">N/A</td>
-      <td align="center">6 DOF IMU(LSM6DS3TR-C)<br/>麦克风 (MSM261DGT006)</td>
+      <td align="center">6 自由度 IMU(LSM6DS3TR-C)<br/>麦克风 (MSM261DGT006)</td>
   </tr>
   <tr>
       <th>发射功率（TX power）</th>
@@ -121,19 +110,19 @@ export const Highlight = ({children, color}) => (
   </tr>
   <tr>
       <th>重点外设</th>
-      <td align="center">14-bit ADC，Global RTC</td>
-      <td align="center">14-bit ADC，Global RTC</td>
+      <td align="center">14 位 ADC，Global RTC</td>
+      <td align="center">14 位 ADC，Global RTC</td>
   </tr>
   <tr>
       <th>电源</th>
       <td align="center">
         USB Type-C 接口供电<br/>
-        内部 PMIC 支持锂电池供电<br/>
+        内置 PMIC 支持锂电池供电<br/>
         支持锂电池电量采集
       </td>
       <td align="center">
         USB Type-C 接口供电<br/>
-        内部 PMIC 支持锂电池供电<br/>
+        内置 PMIC 支持锂电池供电<br/>
         支持锂电池电量采集
       </td>
   </tr>
@@ -148,12 +137,12 @@ export const Highlight = ({children, color}) => (
       <td align="center">3.7 至 5 V</td>
   </tr>
   <tr>
-      <th>ESB 和 2.4 GHz 私有协议</th>
+      <th>ESB 和 2.4 GHz 自有协议</th>
       <td align="center">最高 4 Mbps</td>
       <td align="center">最高 4 Mbps</td>
   </tr>
   <tr>
-      <th>防篡改检测器</th>
+      <th>防篡改检测</th>
       <td align="center">YES</td>
       <td align="center">YES</td>
   </tr>
@@ -168,35 +157,50 @@ export const Highlight = ({children, color}) => (
 
 - **强大的 CPU**：128 MHz Arm® Cortex®-M33 处理器，支持 DSP 指令和 FPU 浮点运算，32 位 RISC 架构，并集成 128 MHz RISC-V 协处理器。
 - **超低功耗**：专为超低功耗设计，可显著延长电池寿命，并集成先进的电源管理。
-- **多模无线传输**：集成 2.4 GHz 多协议无线收发器，支持 Bluetooth Low Energy（包括 Channel Sounding）、802.15.4-2020、Matter、Thread、Zigbee 以及 2.4 GHz 私有模式（最高 4 Mbps）。
-- **强健的安全性**：包括 TrustZone® 隔离、防篡改检测以及加密引擎侧的信道泄漏防护等高级安全特性。
-- **丰富的片上资源**：可扩展的存储配置最高可达 1.5 MB NVM 和 256 KB RAM，提供充足的存储空间。
-- **丰富的接口**：完整的外设集，包括可在 System OFF 模式下使用的新型 Global RTC、14 位 ADC 和高速串行接口。内置锂电池管理。
+- **多模式无线传输**：集成 2.4 GHz 多协议无线收发器，支持 Bluetooth Low Energy（包括 Channel Sounding）、802.15.4-2020、Matter、Thread、Zigbee 以及 2.4 GHz 自有模式（最高 4 Mbps）。
+- **强健的安全性**：具备 TrustZone® 隔离、防篡改检测以及加密引擎侧信道泄露防护等高级安全特性。
+- **丰富的片上资源**：最高 1.5 MB NVM 和 256 KB RAM 的可扩展存储配置，提供充足的存储空间。
+- **丰富的接口**：完整的外设集，包括可在 System OFF 模式下使用的新 Global RTC、14 位 ADC 和高速串行接口。内置锂电池管理。
 
 ## 硬件概览
 
 <Tabs>
 <TabItem  value="XIAO nRF54L15" label="XIAO nRF54L15" default>
 
-### XIAO nRF54L15 正面
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf54l15" target="_blank" rel="noopener noreferrer">体验交互式引脚图</a>
+</div>
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_front_pinout.png" style={{width:1000, height:'auto'}}/></div>
+### XIAO nRF54L15 V1.2（当前版本）
 
-### XIAO nRF54L15 背面
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_Pinout_Back_20261112.png" alt="XIAO nRF54L15 V1.2 back pinout" style={{width:1000, height:'auto'}}/></div>
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_back_pinout.png" style={{width:1000, height:'auto'}}/></div>
+通过 PCB 背面印刷的 <code>v1.2</code> 丝印来识别 V1.2 版本——不要依赖购买日期。两版之间侧边排针保持不变。在背面，<strong>3V3</strong>、<strong>RST2</strong>、<strong>SWCLK2</strong> 和 <strong>SWDIO2</strong> 焊盘位置已变更，因此夹具、弹簧针以及背面焊盘供电设计必须根据对应版本的图片进行核对。专门的 V1.2 正面引脚图正在审批中；下方侧边排针标注适用于两个版本。
 
+### XIAO nRF54L15 早期硬件版本
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_front_pinout.png" alt="XIAO nRF54L15 earlier hardware revision front pinout" style={{width:1000, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_back_pinout.png" alt="XIAO nRF54L15 earlier hardware revision back pinout" style={{width:1000, height:'auto'}}/></div>
 
 </TabItem>
-<TabItem value="XIAO nRF54L15 Sense" label="XIAO nRF54L15 Sense" default>
+<TabItem value="XIAO nRF54L15 Sense" label="XIAO nRF54L15 Sense">
 
-### XIAO nRF54L15 Sense 正面
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf54l15sense" target="_blank" rel="noopener noreferrer">体验交互式引脚图</a>
+</div>
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_Sense_front_pinout.png" style={{width:1000, height:'auto'}}/></div>
+### XIAO nRF54L15 Sense V1.2（当前版本）
 
-### XIAO nRF54L15 Sense 背面
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_Pinout_Back_20261112.png" alt="XIAO nRF54L15 Sense V1.2 back pinout" style={{width:1000, height:'auto'}}/></div>
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_Sense_back_pinout.png" style={{width:1000, height:'auto'}}/></div>
+通过 PCB 背面印刷的 <code>v1.2</code> 丝印来识别 V1.2 版本——不要依赖购买日期。两版之间侧边排针保持不变。在背面，<strong>3V3</strong>、<strong>RST2</strong>、<strong>SWCLK2</strong> 和 <strong>SWDIO2</strong> 焊盘位置已变更，因此夹具、弹簧针以及背面焊盘供电设计必须根据对应版本的图片进行核对。专门的 V1.2 正面引脚图正在审批中；下方侧边排针标注适用于两个版本。
+
+### XIAO nRF54L15 Sense 早期硬件版本
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_Sense_front_pinout.png" alt="XIAO nRF54L15 Sense earlier hardware revision front pinout" style={{width:1000, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_Sense_back_pinout.png" alt="XIAO nRF54L15 Sense earlier hardware revision back pinout" style={{width:1000, height:'auto'}}/></div>
 
 </TabItem>
 </Tabs>
@@ -237,21 +241,21 @@ export const Highlight = ({children, color}) => (
 | RF Switch Port Select  |            | P2.05                         | 切换板载天线                 |
 | RF Switch Power        |            | P2.03                         | 电源                         |
 | AIN7_VBAT              |            | P1.14                         | 读取电池电压值               |
-| CHARGE_LED             |            | charge_LED                    | 充电指示灯（红色）           |
+| CHARGE_LED             |            | charge_LED                    | CHG-LED_Red                  |
 | USER_LED               |            | P2.00                         | 用户指示灯                   |
 
 
-## nRFConnect SDK 使用
+## nRFConnect SDK 使用方法
 
 nRF Connect SDK（NCS）是 Nordic Semiconductor 推出的可扩展、统一的软件开发套件，专门用于为基于 Nordic nRF52、nRF53、nRF54、nRF70 和 nRF91 系列的无线设备构建低功耗无线应用。
 
-NCS 提供了丰富的现成示例应用、协议栈、库和硬件驱动，旨在简化开发流程并加速产品上市。其模块化和可配置的特性，使开发者既可以为内存受限的设备构建尺寸优化的软件，也可以为更高级和复杂的应用实现强大的功能。NCS 是一个托管在 GitHub 上的开源项目，并为 Visual Studio Code 等集成开发环境提供了出色的支持。
+NCS 提供了丰富的现成示例应用、协议栈、库和硬件驱动，旨在简化开发流程并加快产品上市时间。其模块化和可配置的特性，使开发者既可以为内存受限的设备构建尺寸优化的软件，也可以为更高级和复杂的应用实现强大的功能。NCS 是一个托管在 GitHub 上的开源项目，并为 Visual Studio Code 等集成开发环境提供了出色的支持。
 
 ### 在 VSCode 上使用 nRF Connect SDK
 
 <details>
 
-<summary>提前安装 nRF Connect SDK 相关知识</summary>
+<summary>预先安装 nRF Connect SDK 相关知识</summary>
 
 本文档详细说明了如何在 Windows 11 电脑上安装 nRF Connect SDK 开发环境。以下是需要安装的工具概览
 
@@ -284,7 +288,7 @@ west --version
 - nRF Connect SDK
 - VSCode nRF Connect 插件
 
-***如果你已经在电脑上预先安装了这些工具，可以通过下面的命令检查你的工具版本号***
+***如果你已经在电脑上预先安装了这些工具，可以通过以下命令检查工具的版本号***
 
 </details>
 
@@ -322,7 +326,7 @@ You should see the following output:
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/Learn8.png" style={{width:600, height:'auto'}}/></div>
 <br />
-nRF Connect for VS Code 扩展使开发者能够利用流行的 Visual Studio Code 集成开发环境（VS Code IDE）来开发、构建、调试和部署基于 Nordic nRF Connect SDK（软件开发套件）的嵌入式应用。该扩展包含诸多实用开发工具，例如编译器接口、链接器、完整构建系统、支持 RTOS 的调试器、与 nRF Connect SDK 的无缝对接、设备树可视化编辑器以及集成串口终端。
+nRF Connect for VS Code 扩展使开发者能够利用流行的 Visual Studio Code 集成开发环境（VS Code IDE）来开发、构建、调试和部署基于 Nordic nRF Connect SDK（软件开发套件）的嵌入式应用。该扩展包含实用的开发工具，例如编译器接口、链接器、完整的构建系统、支持 RTOS 的调试器、与 nRF Connect SDK 的无缝对接、设备树可视化编辑器以及集成串口终端。
 
 nRF Connect for VS Code 扩展包包括以下组件：
 
@@ -338,10 +342,10 @@ nRF Connect for VS Code 扩展包包括以下组件：
 #### 安装工具链
 
 工具链是一组协同工作的工具集合，用于构建 nRF Connect SDK 应用程序，包括汇编器、编译器、链接器和 CMake 组件。
-第一次打开 nRF Connect for VS Code 时，系统会提示你安装工具链。如果扩展未检测到电脑上已安装任何工具链，通常就会出现此提示。
-点击 Install Toolchain，将列出可在电脑上下载并安装的工具链版本列表。选择与你计划使用的 nRF Connect SDK 版本相匹配的工具链版本。我们始终建议使用最新的 nRF Connect SDK 标记版本。
+第一次打开 nRF Connect for VS Code 时，系统会提示你安装工具链。如果扩展未检测到电脑上已安装的任何工具链，通常就会出现此提示。
+点击 Install Toolchain，将列出可在电脑上下载和安装的工具链版本列表。选择与你计划使用的 nRF Connect SDK 版本匹配的工具链版本。我们始终建议使用最新的 nRF Connect SDK 标记版本。
 
-默认情况下，nRF Connect for VS Code 只显示工具链的 Released 选项卡（即稳定版本）。如果你正在评估新特性，并希望使用 Preview 选项卡或其他类型的选项卡（例如 Customer Sampling -cs），请点击如下所示的 "Show all toolchain versions"：
+默认情况下，nRF Connect for VS Code 只显示工具链的 Released 选项卡（即稳定版本）。如果你正在评估新功能，并希望使用 Preview 选项卡或其他类型的选项卡（例如 Customer Sampling -cs），请点击如下所示的 "Show all toolchain versions"：
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/toolchain2.png" style={{width:800, height:'auto'}}/></div>
 
@@ -351,7 +355,7 @@ nRF Connect for VS Code 扩展包包括以下组件：
 
 #### 安装 nRF Connect SDK
 
-在 VS Code 的 nRF Connect 扩展中，点击 Manage SDK。通过 Manage SDK 菜单，我们可以安装或卸载 nRF Connect SDK 版本。由于这是我们第一次使用该扩展，界面将只显示两个选项。
+在 VS Code 的 nRF Connect 扩展中，点击 Manage SDK。在 Manage SDK 菜单中，我们可以安装或卸载 nRF Connect SDK 版本。由于这是我们第一次使用该扩展，界面只会显示两个选项。
 
 点击 Install SDK 将列出所有可下载并在本地安装的 nRF Connect SDK 版本。选择项目开发所需的 nRF Connect SDK 版本。
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/install_sdk.png" style={{width:800, height:'auto'}}/></div>
@@ -364,7 +368,7 @@ nRF Connect for VS Code 扩展包包括以下组件：
 
 :::tip
 如果你没有看到上述任一选项，请确保已安装最新版本的 nRF Connect for VS Code 扩展包。
-需要特别注意的是，nRF Connect SDK 与 IDE 无关，这意味着你可以选择使用任意 IDE，或者完全不使用 IDE。可以通过 https://www.nordicsemi.com/Products/Development-tools/nRF-Util（nrfutil）命令行接口（CLI）获取 nRF Connect SDK，CLI 将下载并安装 nRF Connect。然而，我们强烈建议在 VS Code 中使用我们的 nRF Connect for VS Code 扩展，因为它不仅集成了方便的图形用户界面（GUI）和高效的命令行界面（CLI），还包含大量功能，可极大简化固件开发。将其他 IDE 配置为与 nRF Connect SDK 协同工作需要额外的手动步骤，超出了本课程的范围。
+需要特别注意的是，nRF Connect SDK 与 IDE 无关，这意味着你可以选择使用任意 IDE，甚至不使用 IDE。可以通过 https://www.nordicsemi.com/Products/Development-tools/nRF-Util 提供的 (nrfutil) 命令行接口（CLI）来下载并安装 nRF Connect。然而，我们强烈建议在 VS Code 中使用我们的 nRF Connect for VS Code 扩展，因为它不仅集成了方便的图形用户界面（GUI）和高效的命令行接口（CLI），还包含大量功能，可极大简化固件开发。将其他 IDE 配置为与 nRF Connect SDK 协同工作需要额外的手动步骤，超出了本课程的范围。
 :::
 
 #### 创建用户程序
@@ -386,11 +390,11 @@ Blinky 示例会让开发板上的 LED1 持续闪烁。
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/boards" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> 下载库文件</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><font color={'FFFFFF'} size={"4"}> 下载库文件</font></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
 
-首先，**从 GitHub 链接克隆仓库**`git clone https://github.com/Seeed-Studio/platform-seeedboards.git` 到你偏好的本地文件夹。克隆完成后，进入 `platform-seeedboards/zephyr/` 目录。**记住这个 `zephyr` 文件夹路径**；
+要开始，请**从 GitHub 链接克隆仓库**`git clone https://github.com/Seeed-Studio/platform-seeedboards.git`到你偏好的本地文件夹。克隆完成后，进入 `platform-seeedboards/zephyr/` 目录。**记住这个 `zephyr` 文件夹路径**；
 
 要在 VS Code 中为 nRF Connect 配置你的开发板，可以按照以下步骤进行：
 
@@ -473,7 +477,7 @@ choco install openocd
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-- 按照屏幕提示操作；你可能需要输入 macOS 用户密码。安装完成后，根据终端提示运行命令，将 Homebrew 添加到你的 PATH 环境变量中`(e.g., eval "$(/opt/homebrew/bin/brew shellenv)")`。然后关闭并重新打开终端。
+- 按照屏幕提示操作；你可能需要输入 macOS 用户密码。安装完成后，按照终端提示运行命令，将 Homebrew 添加到你的 PATH 环境变量中`(例如，eval "$(/opt/homebrew/bin/brew shellenv)")`。然后关闭并重新打开终端。
 
 **2. 安装 Ccache：**
 
@@ -574,13 +578,13 @@ return 0;
 **LED 设备定义**：
 
 - `#define LED0_NODE DT_ALIAS(led0)`: 获取 "led0" 别名对应的设备树节点标识符，从而以与硬件无关的方式引用该 LED。
-- `static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED0_NODE, gpios)`: 使用设备树节点创建一个 GPIO 规格结构体（`led`），其中包含该 LED 的硬件细节（引脚、端口）。如果在这里出现构建错误，说明当前硬件不受支持。
+- `static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED0_NODE, gpios)`: 使用设备树节点创建一个 GPIO 规范结构体（`led`），其中包含该 LED 的硬件细节（引脚、端口）。如果这里出现构建错误，说明硬件不受支持。
 
 **main() 函数初始化**：
 
 - **变量设置**：
   - `int ret`: 存储函数返回值，用于检查操作是否成功。
-  - `bool led_state = true`: 跟踪 LED 状态（初始化为“ON”）。
+  - `bool led_state = true`: 跟踪 LED 状态（初始化为“开启”）。
 
 - **GPIO 就绪检查**：
   - `if (!gpio_is_ready_dt(&led)) { return 0; }`: 验证 LED 的 GPIO 硬件是否就绪（例如驱动是否已加载）。如果未就绪则退出。
@@ -590,17 +594,17 @@ return 0;
   - 如果失败（`ret < 0`）则退出，以防止无效操作。
 
 **主循环**：
-在无限 `while (1)` 循环中运行，以周期性地切换 LED：
+在无限的 `while (1)` 循环中运行，周期性地切换 LED：
 
 - **切换 LED 状态**：
-  - `ret = gpio_pin_toggle_dt(&led)`: 翻转 LED 的 GPIO 输出（ON ↔ OFF）。失败则退出。
+  - `ret = gpio_pin_toggle_dt(&led)`: 翻转 LED 的 GPIO 输出（开 ↔ 关）。失败则退出。
 
 - **更新状态跟踪**：
   - `led_state = !led_state`: 使软件状态标志与硬件状态保持同步。
 
 - **日志与延时**：
   - `printf("LED state: %s\n", led_state ? "ON" : "OFF")`: 通过串口输出当前 LED 状态。
-  - `k_msleep(SLEEP_TIME_MS)`: 使用 Zephyr 的 RTOS 延时函数暂停 1000ms（1 秒），以控制闪烁频率。
+  - `k_msleep(SLEEP_TIME_MS)`: 使用 Zephyr 的 RTOS 延时函数暂停 1000ms（1 秒），从而控制闪烁频率。
 
 #### 深入了解 nRF Connect SDK 内部机制
 
@@ -616,10 +620,10 @@ return 0;
 
 ## 恢复出厂设置
 
-对于 XIAO nRF54L15 开发板，我们提供了一个出厂重置脚本，用于在开发板处于异常状态时进行恢复（例如由于内部 NVM 写保护导致无法上传程序）。该脚本会对 flash 执行整体擦除，并烧录出厂固件。
+对于 XIAO nRF54L15 开发板，我们提供了一个出厂重置脚本，用于在开发板处于异常状态时进行恢复（例如由于内部 NVM 写保护导致无法上传程序）。该脚本会对 Flash 执行整体擦除，并烧录出厂固件。
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/scripts/factory_reset" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Factory Reset</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><font color={'FFFFFF'} size={"4"}> Factory Reset</font></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div><br />
 
@@ -645,10 +649,10 @@ bash factory_reset.sh
 
 ## 无线切换模式
 
-本示例演示如何控制 Seeed Studio XIAO nRF54L15 上的 RF 开关，在板载之间进行切换 
+本示例演示如何控制 Seeed Studio XIAO nRF54L15 上的射频开关，在板载之间进行切换 
 
 :::
-以下示例同时适用于 PlatformIO 和 nRF Connect SDK。它可以在 PlatformIO 中直接使用，而在 SDK 中则需要手动添加文件。请参考此[链接](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_getting_started/#电池供电板)
+以下示例适用于 PlatformIO 和 nRF Connect SDK。它可以直接在 PlatformIO 中使用，而在 SDK 中则需要手动添加文件。请参考此[链接](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_getting_started/#电池供电板)
 :::
 
 <div style={{textAlign:'center'}}>
@@ -658,7 +662,7 @@ bash factory_reset.sh
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-rfsw" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> 下载库文件</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><font color={'FFFFFF'} size={"4"}> 下载库文件</font></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
 
@@ -843,7 +847,7 @@ int main(void)
 ```
 
 :::tip
-如果你希望在外置天线或内置天线之间切换，你需要修改 zephyr/prj.conf 文件。
+如果你希望在外置天线或内置天线之间切换，需要修改 zephyr/prj.conf 文件。
 取消注释 # CONFIG_DEFAULT_ANTENNA_EXTERNAL=y 以启用外置天线。如果使用内置天线，则将该行注释掉。
 :::
 
@@ -871,7 +875,7 @@ CONFIG_BT_DEVICE_NAME="zephyr-ble"
 
 ## 访问 J-Link 引脚以烧录程序
 
-如果你想使用 JLink 进行烧录，可以按照以下步骤操作。不过，我们建议你使用 Seeed Stduio XIAO nRF54L15 板载的串口进行烧录，这会方便得多。
+如果你想使用 JLink 进行编程，可以按照以下步骤操作。不过，我们建议你使用 Seeed Stduio XIAO nRF54L15 板载的串口进行编程，这会方便得多。
 
 **所需硬件**
 
@@ -884,7 +888,7 @@ CONFIG_BT_DEVICE_NAME="zephyr-ble"
 
 **所需软件**
 
-需要从官网上下载 [Segger](https://www.segger.com/downloads/jlink/) 软件。
+需要从官网下载安装 [Segger](https://www.segger.com/downloads/jlink/) 软件。
 
 - **步骤 1.** 使用 Jlink 连接以下引脚：
 
@@ -904,9 +908,9 @@ CONFIG_BT_DEVICE_NAME="zephyr-ble"
 
 ## 电池供电板
 
-XIAO nRF54L15 内置电源管理芯片，使 XIAO nRF54L15 可以通过电池独立供电，或通过 XIAO nRF54L15 的 USB 口为电池充电。
+XIAO nRF54L15 内置电源管理芯片，使 XIAO nRF54L15 可以通过电池独立供电，或者通过 XIAO nRF54L15 的 USB 端口为电池充电。
 
-如果你想为 XIAO 连接电池，我们建议你购买合格的可充电 3.7V 锂电池。焊接电池时，请务必注意区分正负极。
+如果你想为 XIAO 连接电池，我们建议你购买合格的可充电 3.7V 锂电池。焊接电池时，请注意区分正负极。
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/battery_connect.jpg" alt="XIAO nRF54L15 BLE Advertising Power Consumption" style={{width:500, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
@@ -916,8 +920,8 @@ XIAO nRF54L15 内置电源管理芯片，使 XIAO nRF54L15 可以通过电池独
 **电池使用说明：**
 
 1. 请使用符合规格要求的合格电池。
-2. 使用电池时，XIAO 可以通过数据线连接到你的计算机设备，请放心，XIAO 内置电路保护芯片，使用安全。
-3. 当使用电池供电时，XIAO nRF54L15 不会有任何 LED 亮起（除非你编写了特定程序），请不要通过 LED 的状态来判断 XIAO nRF54L15 是否在工作，而应根据你的程序合理判断。
+2. 使用电池时，XIAO 也可以通过数据线连接到你的计算机设备，请放心，XIAO 内置电路保护芯片，使用安全。
+3. 当使用电池供电时，XIAO nRF54L15 不会有任何 LED 亮起（除非你编写了特定程序），请不要通过 LED 的状态来判断 XIAO nRF54L15 是否在工作，而应根据你的程序逻辑进行合理判断。
 
 同时，我们为电池充电设计了一个红色指示灯，通过指示灯的显示来告知用户当前电池的充电状态。
 
@@ -926,82 +930,80 @@ XIAO nRF54L15 内置电源管理芯片，使 XIAO nRF54L15 可以通过电池独
 3. When connecting Type-C to charge the battery fully, the red light turns off. -->
 
 :::caution
-焊接时请注意不要将正负极短路，以免烧毁电池和设备。
+焊接时请务必注意不要让正负极短路，以免烧毁电池和设备。
 :::
+
+### 供电指南
+
+下表总结了在早期硬件版本和 V1.2 上，哪些电源输入会让板载 SAMD11 调试/UART 协处理器保持工作。
+
+| 电源来源 | 早期版本 SAMD11 | V1.2 SAMD11 | 指导说明 |
+| --- | --- | --- | --- |
+| USB-C 5 V | 供电 | 供电 | 用于编程、USB 串口以及给已连接的电池充电。 |
+| 侧边 <code>5V</code> / <code>VBUS</code> 引脚 | 不主动供电 | 供电 | 接受稳压 5 V 输入。在 V1.2 上，这一路径也会给充电芯片供电，因此可为已连接的电池充电。 |
+| 背面 <code>BAT</code> 焊盘 | 不主动供电 | 不主动供电 | 连接极性正确的、可充电的单节 3.7 V 锂离子/锂聚合物电池。使用该输入进行独立电池供电和低功耗测量。 |
+
+- 在 V1.2 上，当仅通过 BAT 焊盘为板子供电时，侧边 <code>5V</code> / <code>VBUS</code> 引脚不会提供可用的 5 V 输出。
+- 在早期硬件版本上，当仅由电池为板子供电时，侧边 5 V 引脚的电压可能接近电池电压，但它不是稳定的 5 V 输出。
+- 对于 V1.2 的低功耗测量，请通过背面 BAT 焊盘使用标称 3.7 V 电源为板子供电，并断开 USB-C、侧边 5V/VBUS 引脚以及电池充电路径上的任何其他外部连接。
+
+V1.2 原理图中的充电电流设置为 200 mA；实际充电电流取决于当前的充电状态。
 
 ### 电池电压检测
 :::tip
 
-如果你遇到在刷写程序后，仅由 3.7V 锂电池供电时 XIAO nRF54L15 无法启动的情况，请参考以下解决方案。
+在 V1.2 上，板载 UM3204H 隔离了 nRF54L15 与 SAMD11 之间的信号，消除了下面所述通过 UART 产生的反向供电路径。部署在电池上的 V1.2 固件，无需仅为了解决这一历史冷启动问题而关闭 UART。当板子仅通过 BAT 供电时，板载 SAMD11 不会被主动供电；如果需要日志，请使用带 RTT 支持的外部 SWD 调试器。
 
-对于当前硬件版本（v1.0），我们建议管理两个构建配置，以便在 **台式调试**（连接 USB，启用 UART）和 **电池部署**（独立运行，禁用 UART）之间轻松切换。
+:::
 
-**场景 A：USB 台式调试**
+<strong>早期硬件版本 — 历史 UART 解决方案</strong>
 
-**适用场景：** 你正在编写代码、烧录固件，并需要通过 **USB 串口** 查看日志。
+如果早期版本的板子从 USB-C 启动正常，但在完全断电后仅重新接上电池却无法启动，请检查固件是否启用了板载 USB 转串口 UART。在早期硬件上，nRF54L15 与 SAMD11 的 UART 信号是直接相连的。当仅由 BAT 供电时，未上电的 SAMD11 可能通过这些信号被反向供电，从而干扰冷启动。这只会影响板载 USB 转串口/调试 UART，不会影响侧边的 <code>D6/TX</code> 和 <code>D7/RX</code> 用户 UART 引脚。
 
-**配置（`prj_uart.conf`）：**
-在你的项目目录中新建一个名为 `prj_uart.conf` 的文件。该 overlay 文件将临时重新启用 UART 以用于调试。
+为了在 USB 台式调试时保留日志，同时仍然为早期硬件生成电池部署版本，请管理两个构建配置：
 
-```properties
-# Enable UART for USB debugging
+<strong>场景 A：USB 台式调试（早期硬件版本）</strong>
+
+在你的工程目录下创建一个名为 <code>prj_uart.conf</code> 的文件，用于临时启用 UART 以进行调试。
+
+```ini
+# Enable UART for USB debugging (earlier hardware revision)
 CONFIG_SERIAL=y
 CONFIG_UART_CONSOLE=y
 ```
 
-```cpp
-# Optional: Keep RTT enabled as a secondary logging backend
-CONFIG_USE_SEGGER_RTT=y
-CONFIG_RTT_CONSOLE=y
-CONFIG_LOG_BACKEND_RTT=y
-CONFIG_LOG_BACKEND_UART=y
-```
-
-**如何构建：**
-在构建项目时添加 overlay 配置参数。
+使用该 overlay 进行构建：
 
 ```bash
-# Build with UART enabled for USB debugging
 west build -p always -d build_uart -b xiao_nrf54l15/nrf54l15/cpuapp . -DOVERLAY_CONFIG="prj_uart.conf"
 ```
 
-**场景 B：电池部署（默认）**
+<strong>场景 B：电池部署（早期硬件版本）</strong>
 
-**适用场景：** 你已经完成调试，并打算仅通过 **电池焊盘** 为开发板供电。
+修改主 <code>prj.conf</code>，在电池部署版本中关闭 UART。
 
-**配置（`prj.conf`）：**
-修改主 `prj.conf` 文件以默认禁用 UART。这样可以确保在电池供电时开发板能够正常启动。
-
-```cpp
-# Disable UART to ensure successful boot on battery
+```ini
 CONFIG_SERIAL=n
 CONFIG_UART_CONSOLE=n
-```
 
-```cpp
-# Use RTT for low-power logging (requires J-Link)
+# Optional: view logs through an SWD debugger with RTT support
 CONFIG_USE_SEGGER_RTT=y
 CONFIG_RTT_CONSOLE=y
 CONFIG_LOG=y
 CONFIG_LOG_BACKEND_RTT=y
 ```
 
-**如何构建：**
-正常构建即可，无需添加 overlay 参数。
+在不使用 overlay 的情况下正常构建：
 
 ```bash
-# Build default firmware (Battery Safe)
 west build -p always -d build_batt -b xiao_nrf54l15/nrf54l15/cpuapp .
 ```
 
-**总结**
-
-- **通过 USB 连接**  使用 **`prj_uart.conf`** overlay 来启用串口监视器。
-- **使用电池运行**  使用默认的 **`prj.conf`** 以确保设备能够正常启动。
-
+:::caution
+<code>CONFIG_SERIAL=n</code> 也会禁用应用中使用的其他 UART 外设。仅将此配置应用于早期硬件版本的电池部署构建。对于 V1.2，仅为了解决历史上的 SAMD11 反向供电问题，并不需要这样配置。
 :::
 
-XIAO nRF54L15 集成了电池电压检测功能，核心是利用 TPS22916CYFPR 负载开关高效管理电池电源测量。本指南将重点分析电池检测的软件实现（尤其是 `main.c` 代码），并指导你如何在 PlatformIO 环境中轻松部署和使用该功能，从而避免直接使用 Zephyr NCS SDK 带来的复杂性。
+XIAO nRF54L15 集成了电池电压检测功能，核心是利用 TPS22916CYFPR 负载开关高效管理电池电源测量。本指南将重点分析电池检测的软件实现（尤其是 **main.c 代码**），并指导你如何在 PlatformIO 环境中轻松部署和使用这一功能，从而避免直接使用 Zephyr NCS SDK 带来的复杂性。
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/battery_A.png" alt="XIAO nRF54L15 BLE Advertising Power Consumption" style={{width:600, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
@@ -1010,13 +1012,13 @@ XIAO nRF54L15 集成了电池电压检测功能，核心是利用 TPS22916CYFPR 
 
 TPS22916CYFPR 芯片的作用：
 
-- 它是一款智能电源开关，可按需控制电池电压的通断。当需要测量电池电压时，它会导通，将电池连接到分压电路；当不需要测量时，它会关断，切断连接。
+- 它是一个智能电源开关，可按需控制电池电压的通断。当需要测量电池电压时，它会导通，将电池连接到分压电路；当不需要测量时，它会关断，切断连接。
 
-- 这个功能能帮助我们做什么？
-通过这种按需切换机制，该芯片大幅降低了不必要的电流消耗，有效延长电池寿命。结合后级的分压电路以及 nRF54L15 的 ADC（模数转换器），XIAO nRF54L15 能够精确监测电池剩余电量，为物联网设备等电池供电、低功耗应用提供重要的续航优化支持。
+- 这个特性能帮助我们做什么？
+通过这种按需切换机制，芯片大幅降低了不必要的电流消耗，有效延长电池寿命。结合后续的分压电路以及 nRF54L15 的 ADC（模数转换器），XIAO nRF54L15 能够精确监测电池剩余电量，为物联网设备等电池供电、低功耗应用提供重要的续航优化支持。
 
 :::note
-以下示例代码是为 PlatformIO 设计的，但同样兼容 nRF Connect SDK。
+下面的示例代码是为 PlatformIO 设计的，但同样兼容 nRF Connect SDK。
 
 在 PlatformIO 中使用 XIAO nRF54L15
 如果你想在 PlatformIO 中使用 XIAO nRF54L15，请参考本教程进行配置：[XIAO nRF54L15 PlatformIO Configuration](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_with_platform_io/)。
@@ -1024,17 +1026,17 @@ TPS22916CYFPR 芯片的作用：
 :::
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-battery" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> 下载库文件</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><font color={'FFFFFF'} size={"4"}> 下载库文件</font></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div><br />
 
-### 添加 overlay 并修改 conf 文件
+### 添加 overlay 并修改配置文件
 
-如果你想在 nRF Connect SDK 中使用这个电池示例程序，你需要添加 app.overlay 并修改 prj.conf 文件。
+如果你想在 nRF Connect SDK 中使用这个电池示例程序，需要添加 app.overlay 并修改 prj.conf 文件。
 
-- 在项目目录下新建一个名为 `app.overlay` 的文件。然后将以下代码粘贴进去，最后按 Ctrl + S 保存。
+- 在工程目录下新建一个名为 `app.overlay` 的文件。然后将以下代码粘贴进去，最后按 Ctrl + S 保存。
 
-  - overlay 文件扩展了硬件描述层，并通过设备树自定义物理硬件连接。它不会修改代码逻辑，而是声明实际的硬件细节，以确保驱动程序能够正确初始化物理设备。
+  - overlay 文件用于扩展硬件描述层，并通过设备树自定义物理硬件连接。它不会修改代码逻辑，而是声明实际的硬件细节，以确保驱动能够正确初始化物理设备。
 <br />
   <details>
 
@@ -1222,7 +1224,7 @@ TPS22916CYFPR 芯片的作用：
 
 - 在 prj.conf 文件下添加以下内容
 
-  - prj.conf 是 Zephyr 项目的核心配置文件。它由 Kconfig 系统管理，用于在编译期间选择软件功能。它决定固件中包含哪些驱动程序（例如 ADC、显示、蓝牙）、中间件（例如 LVGL）和系统服务（例如日志、内存管理），并设置它们的行为参数（例如日志级别、堆大小），最后按 Ctrl + S 保存。
+  - prj.conf 是 Zephyr 项目的核心配置文件。它由 Kconfig 系统管理，用于在编译期间选择软件功能。它决定固件中包含哪些驱动程序（例如 ADC、显示、Bluetooth）、中间件（例如 LVGL）和系统服务（例如日志、内存管理），并设置它们的行为参数（例如日志级别、堆大小），最后按 Ctrl + S 保存。
 <br />
   <details>
 
@@ -1420,18 +1422,49 @@ int main(void)
 }
 ```
 
+## 硬件版本常见问题
+
+<p><strong>Q1：我如何识别 V1.2？</strong></p>
+<p>查看 PCB 背面印刷的 <code>v1.2</code> 丝印。不要通过购买日期来判断版本。</p>
+
+
+
+<p><strong>Q2：V1.2 有哪些变化？</strong></p>
+<p>V1.2 在 nRF54L15 ↔ SAMD11 UART 信号上增加了隔离，重新设计了 USB/VBUS/BAT 供电切换，增加了 NFC 匹配电容 C21/C26，调整了充电指示和电池采样电路，并移动了背面的 <code>3V3</code>、<code>RST2</code>、<code>SWCLK2</code> 和 <code>SWDIO2</code> 焊盘。</p>
+
+
+
+<p><strong>Q3：为什么在启用 UART 时，早期版本的板子可能无法仅靠电池冷启动？</strong></p>
+<p>在早期硬件上，板载 USB 转串口 UART 信号是直接连接的，在仅 BAT 冷启动时，未上电的 SAMD11 可能会通过这些信号被反向供电。请参见上文针对早期硬件版本的解决方法。这只影响板载 USB 转串口/调试 UART，不影响侧边的 <code>D6/TX</code> 和 <code>D7/RX</code> 用户 UART 引脚。</p>
+
+
+
+<p><strong>Q4：为了进行低功耗测量，我应该如何给 V1.2 供电？</strong></p>
+<p>通过背面的 BAT 焊盘使用标称 3.7 V 的电源给板子供电，并断开 USB-C 和侧边的 5V/VBUS 引脚。在 Sense 版本上，记录 IMU 和麦克风是否启用。</p>
+
+
+
+<p><strong>Q5：我可以复用早期的引脚定义或应用吗？</strong></p>
+<p>侧边排针的信号定义没有变化，因此早期的侧边排针应用通常可以沿用。背面的探针、夹具、调试焊盘以及电源路径必须根据对应版本的示意图进行核对。</p>
+
+
+
+<p><strong>Q6：侧边的 5V/VBUS 引脚能给 V1.2 板供电并充电吗？</strong></p>
+<p>可以，该引脚接受稳压 5 V 输入。在 V1.2 上，充电器同样由 VBUS 供电，因此连接的电池可以被充电。在仅电池模式下，它不是 5 V 输出。</p>
+
 ## 资源
 
 ### Seeed Studio XIAO nRF54L15
 
 **硬件设计**
-- **📄[数据手册]** [Nordic nRF54L15 Datasheet](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/Nordic_nRF54L15_Datasheet_v1.0.pdf )
-- **📄[原理图]** [XIAO nRF54L15 Schematic](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15_Schematic.pdf )
-- **🗃️[PCB 设计文件]** [XIAO nRF54L15 KiCad Project](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15_KICAD.zip )
-- **🗃️[PCB 设计库]** 
+- **📄[Datasheet]** [Nordic nRF54L15 数据手册](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/Nordic_nRF54L15_Datasheet_v1.0.pdf )
+- **📄[Schematic]** [XIAO nRF54L15 原理图（V1.2）](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004629_XIAO_nRF54L15_V1.2_SCH_260605.pdf.pdf )
+- 📄 [Schematic] [XIAO nRF54L15 原理图（V0.9，旧版）](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15_Schematic.pdf)
+- **🗃️[PCB Design Files]** [XIAO nRF54L15 KiCad 工程](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004629_XIAO_nRF54L15_V1.2_SCH_&PCB_260605.zip )
+- **🗃️[PCB Design Libraries]** 
   - [XIAO 系列 KiCad 封装库](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
   - [XIAO 系列 KiCad 原理图符号库](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
-- **📄[引脚图]** [XIAO nRF54L15 引脚说明表](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15datasheet.xlsx )
+- **📄[Pinout Diagram]** [XIAO nRF54L15 引脚分布表](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15datasheet.xlsx )
 
 **机械结构**
 - **🗃️[2D 尺寸]** [DXF 格式的 XIAO nRF54L15 尺寸图](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15(Sense)_DXF.zip )
@@ -1439,19 +1472,20 @@ int main(void)
 ### Seeed Studio XIAO nRF54L15 Sense
 
 **硬件设计**
-- **📄[数据手册]** [Nordic nRF54L15 Datasheet](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/Nordic_nRF54L15_Datasheet_v1.0.pdf )
-- **📄[原理图]** [XIAO nRF54L15 Sense Schematic](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15_Sense_Schematic.pdf )
-- **🗃️[PCB 设计文件]** 
-  - [XIAO nRF54L15 Sense KiCad Project](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15_Sense_KICAD.zip )
-  - [XIAO nRF54L15 Sense Flux.ai Project](https://www.flux.ai/seeedstudio/seeed-studio-xiao-nrf54l15-sense )
-- **🗃️[PCB 设计库]** 
+- **📄[Datasheet]** [Nordic nRF54L15 数据手册](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/Nordic_nRF54L15_Datasheet_v1.0.pdf )
+- **📄[Schematic]** [XIAO nRF54L15 Sense 原理图（V1.2）](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004618_XIAO_nRF54L15_Sense_V1.2_SCH_260605.pdf.pdf )
+- 📄 [Schematic] [XIAO nRF54L15 Sense 原理图（V0.9，旧版）](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15_Sense_Schematic.pdf)
+- **🗃️[PCB Design Files]** 
+  - [XIAO nRF54L15 Sense KiCad 工程](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004618_XIAO%20nRF54L15_Sense_V1.2_SCH_&_PCB_260605.zip )
+  - [XIAO nRF54L15 Sense Flux.ai 工程](https://www.flux.ai/seeedstudio/seeed-studio-xiao-nrf54l15-sense )
+- **🗃️[PCB Design Libraries]** 
   - [XIAO 系列 KiCad 封装库](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
-  - [XIAO 系列 KiCad 原理图符号库](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
-- **🗃️[引脚图]** [XIAO nRF54L15 Sense 引脚说明表](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15datasheet.xlsx )
+  - [XIAO 系列 KiCad SCH 符号](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
+- **🗃️[引脚图]** [XIAO nRF54L15 Sense 引脚表](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15datasheet.xlsx )
 
 **机械结构**
-- **📄[2D 尺寸]** [DXF 格式的 XIAO nRF54L15 Sense 尺寸图](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15(Sense)_DXF.zip )
-- **🗃️[3D 尺寸]** [XIAO nRF54L15 Sense 3D 尺寸模型](https://grabcad.com/library/seeed-studio-xiao-nrf54l15-sense-1 )
+- **📄[2D 尺寸]** [XIAO nRF54L15 Sense DXF 格式尺寸图](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15(Sense)_DXF.zip )
+- **🗃️[3D 尺寸]** [XIAO nRF54L15 Sense 3D 尺寸](https://grabcad.com/library/seeed-studio-xiao-nrf54l15-sense-1 )
 
 <JetsonLeadQuote
   buttonText="Request Quote of Customization"
@@ -1462,7 +1496,7 @@ int main(void)
 
 ## 技术支持与产品讨论
 
-感谢您选择我们的产品！我们将为您提供多种支持，确保您在使用我们产品的过程中尽可能顺利。我们提供多种沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们将为您提供多种支持，确保您在使用我们产品的过程中尽可能顺畅。我们提供多种沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

@@ -99,6 +99,7 @@ export const ProductSelect = ({ children, options, lang }) => {
   // L4T version and corresponding JetPack SDK version
   const L4T2JPVers = {
     '39.2.0': 'R39.2.0 (JetPack 7.2🚀)',
+    '36.5.0': 'R36.5.0 (JetPack 6.2.2)',
     '36.4.3 (GMSL❌)': 'R36.4.3 (GMSL❌) (JetPack 6.2🚀)',
     '36.4.3 (GMSL✅)': 'R36.4.3 (GMSL✅) (JetPack 6.2🚀)',
     '36.4.3': 'R36.4.3 (JetPack 6.2🚀)',
@@ -164,7 +165,9 @@ export const ProductSelect = ({ children, options, lang }) => {
       }}>
         <Image 
           width={600}
+          wrapperStyle={{maxWidth: '100%'}}
           src={imgUrl}
+          alt={selectedProduct?.label || ''}
         />
         <Select
           options={options}

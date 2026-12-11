@@ -1,6 +1,6 @@
 ---
-description: Introdução ao Seeed Studio XIAO ESP32-S3 Series.
-title: Introdução ao Seeed Studio XIAO ESP32-S3 Series
+description: Introdução ao uso da Série Seeed Studio XIAO ESP32-S3.
+title: Introdução ao uso da Série Seeed Studio XIAO ESP32-S3
 keywords:
   - esp32s3
   - xiao
@@ -9,17 +9,17 @@ slug: /xiao_esp32s3_getting_started
 sku: 113991114, 113991115, 114010001, 102010634, 102010635, 102010671
 type: gettingstarted
 last_update:
-  date: 05/14/2026
+  date: 11/24/2026
   author: Luki
 createdAt: '2023-03-22'
-updatedAt: '2026-07-08'
+updatedAt: '2026-11-24'
 url: https://wiki.seeedstudio.com/pt-br/xiao_esp32s3_getting_started/
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
-# Introdução ao Seeed Studio XIAO ESP32-S3 Series
+# Introdução ao uso da Série Seeed Studio XIAO ESP32-S3
 
 <table align="center">
  <tr>
@@ -53,12 +53,12 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 ## Introdução
 
-A Seeed Studio XIAO Series é composta por placas de desenvolvimento diminutas, que compartilham uma estrutura de hardware semelhante, com tamanho literalmente do tamanho de um polegar. O codinome "XIAO" aqui representa metade de sua característica "Tiny" (minúsculo), e a outra metade será "Puissant" (poderoso).
+A Série Seeed Studio XIAO é composta por placas de desenvolvimento diminutas, que compartilham uma estrutura de hardware semelhante, com tamanho literalmente do tamanho de um polegar. O codinome "XIAO" aqui representa metade de sua característica, "Tiny" (minúsculo), e a outra metade será "Puissant" (poderoso).
 
-A Seeed Studio XIAO ESP32-S3 Sense integra sensor de câmera, microfone digital e suporte a cartão SD. Combinando poder de computação de ML embarcado e capacidade de fotografia, esta placa de desenvolvimento pode ser uma ótima ferramenta para você começar com IA inteligente de voz e visão.
+Seeed Studio XIAO ESP32-S3 Sense integra sensor de câmera, microfone digital e suporte a cartão SD. Combinando poder de computação de ML embarcado e capacidade de fotografia, esta placa de desenvolvimento pode ser uma ótima ferramenta para você começar com IA inteligente de voz e visão.
 
 :::tip
-A **câmera OV2640** foi descontinuada, e as versões subsequentes da XIAO ESP32-S3 Sense usam o modelo de câmera **OV3660**. No entanto, o código de exemplo da câmera na Wiki ainda se aplica.
+A **câmera OV2640** foi descontinuada, e a XIAO ESP32-S3 Sense subsequente passou a usar o modelo de câmera **OV3660**. Devido à falta de estoque da OV3660, a câmera da XIAO ESP32-S3 Sense agora foi atualizada para a **câmera OV5640** — um módulo de resolução mais alta. A OV5640 enviada com a placa de expansão Sense é uma versão de **foco fixo**; apenas o **módulo OV5640 longo avulso (vendido separadamente, com dissipador de calor)** oferece suporte a foco automático (AF). Durante essa transição de módulo de câmera, as placas podem ser enviadas com OV5640 ou OV3660 — o código de exemplo do Wiki foi adaptado para suportar ambas, portanto qualquer módulo funciona sem afetar o uso.
 :::
 
 ### Especificações
@@ -80,13 +80,13 @@ A **câmera OV2640** foi descontinuada, e as versões subsequentes da XIAO ESP32
   <tr>
     <th>Sensores integrados</th>
     <td>/</td>
-    <td>1x sensor de câmera OV3660<br/>1x microfone digital</td>
+    <td>1x sensor de câmera OV5640 (foco fixo)<br/>1x microfone digital</td>
     <td>/</td>
   </tr>
   <tr>
     <th>Memória</th>
     <td>8MB PSRAM &amp; 8MB Flash integrados</td>
-    <td>8MB PSRAM &amp; 8MB Flash integrados<br/>Slot de cartão SD onboard, suportando 32GB FAT</td>
+    <td>8MB PSRAM &amp; 8MB Flash integrados<br/>Slot de cartão SD onboard, com suporte a 32GB FAT</td>
     <td>8MB PSRAM &amp; 16MB Flash integrados</td>
   </tr>
   <tr>
@@ -113,7 +113,7 @@ A **câmera OV2640** foi descontinuada, e as versões subsequentes da XIAO ESP32
   </tr>
   <tr>
     <td>/</td>
-    <td>Aplicativo Web de webcam:<br/>- Type-C:<br/>-- Consumo médio de energia: 5V/~140mA<br/>-- Pico de consumo de energia (captura de imagem): 5V/~347mA<br/>- Bateria:<br/>-- Consumo médio de energia: 3,8V/~155mA<br/>-- Pico de consumo de energia (captura de imagem): 3,8V/~366mA</td>
+    <td>Aplicação Web de webcam:<br/>- Type-C:<br/>-- Consumo médio de energia: 5V/~140mA<br/>-- Pico de consumo de energia (captura de imagem): 5V/~347mA<br/>- Bateria:<br/>-- Consumo médio de energia: 3,8V/~155mA<br/>-- Pico de consumo de energia (captura de imagem): 3,8V/~366mA</td>
     <td>/</td>
   </tr>
   <tr>
@@ -153,30 +153,34 @@ A **câmera OV2640** foi descontinuada, e as versões subsequentes da XIAO ESP32
 ### Recursos
 
 - **Placa MCU poderosa**: Incorpora o chip processador ESP32S3 de 32 bits, dual-core, Xtensa operando até 240 MHz, com múltiplas portas de desenvolvimento, compatível com Arduino / MicroPython
-- **Funcionalidade avançada** (para Sense): Sensor de câmera **OV2640 destacável para resolução de 1600x1200** e **sensor de câmera OV3660 para 2048x1536** compatível com o sensor de câmera OV5640, integrando microfone digital adicional
+- **Funcionalidade avançada** (para Sense): Sensor de câmera **OV5640 destacável (foco fixo) com resolução de 2592x1944** (também compatível com o sensor de câmera OV3660 para 2048x1536 e o sensor de câmera OV2640 para 1600x1200), integrando microfone digital adicional
 - **Projeto de alimentação elaborado**: Capacidade de gerenciamento de carga de bateria de lítio, oferecendo 4 modos de consumo de energia que permitem modo deep sleep com consumo tão baixo quanto 14μA
 - **Ótima memória para mais possibilidades**: Oferece 8MB de PSRAM e 8MB de FLASH (16MB na versão **Plus**), com suporte a slot de cartão SD para memória externa FAT de 32GB (apenas para XIAO ESP32-S3)
-- **Desempenho RF excepcional**: Suporta comunicação sem fio dupla 2,4GHz Wi-Fi e BLE, suportando comunicação remota de mais de 100m quando conectado com antena U.FL
+- **Desempenho RF excepcional**: Suporta comunicação sem fio dupla 2,4GHz Wi-Fi e BLE, suportando comunicação remota de 100m+ quando conectado com antena U.FL
 - **Design compacto do tamanho de um polegar**: 21 x 17,8mm, adotando o formato clássico do XIAO, adequado para projetos com espaço limitado, como dispositivos vestíveis
 
 <table align="center">
  <tr>
      <th>Item</th>
-     <th style={{width:300, height:'auto'}}>Câmera OV3660</th>
+     <th style={{width:300, height:'auto'}}>Câmera OV5640</th>
+        <th style={{width:300, height:'auto'}}>Câmera OV3660</th>
         <th style={{width:300, height:'auto'}}>Câmera OV2640</th>
  </tr>
     <tr>
-        <th>Consumo máximo de energia em (640*480)</th>
+        <th>Consumo MÁX de energia em (640*480)</th>
+        <td align="center">Modo ativo: <strong>~ TBD</strong></td>
         <td align="center">Modo ativo: <strong>~ 0,6A</strong></td>
         <td align="center">Modo ativo: <strong>~ 0,65A</strong></td>
     </tr>
     <tr>
-        <th>Consumo médio de energia em (640*480)</th>
+        <th>Consumo MÉDIO de energia em (640*480)</th>
+        <td align="center">Modo ativo: <strong>~ TBD</strong></td>
         <td align="center">Modo ativo: <strong>~ 0,12A</strong></td>
         <td align="center">Modo ativo: <strong>~ 0,24A</strong></td>
     </tr>
     <tr>
-        <th>Consumo mínimo de energia em (640*480)</th>
+        <th>Consumo MÍN de energia em (640*480)</th>
+        <td align="center">Modo ativo: <strong>~ TBD</strong></td>
         <td align="center">Modo ativo: <strong>~ 0,12A</strong></td>
         <td align="center">Modo ativo: <strong>~ 0,15A</strong></td>
     </tr>
@@ -189,6 +193,10 @@ Antes de começar qualquer coisa, é essencial conhecer alguns parâmetros bási
 <Tabs>
 <TabItem value="ESP32S3" label="XIAO ESP32-S3" default>
 
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=s3" target="_blank" rel="noopener noreferrer">Explore o pinout interativo</a>
+</div>
+
 ### XIAO ESP32-S3 - Frente
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/XIAO_ESP32-S3_front_pinout.png" style={{width:1000, height:'auto'}}/></div>
@@ -199,48 +207,7 @@ Antes de começar qualquer coisa, é essencial conhecer alguns parâmetros bási
 
 **Mapa de pinos**
 
-| Pino XIAO               | Função           | Pino do chip | Funções alternativas | Descrição                            |
-| :---------------------: | :-------------: | :-------: | :----------------: | :---------------------------------- |
-| 5V                      | VBUS             |           |                    | Entrada/Saída de alimentação         |
-| GND                     |                  |           |                    |                                      |
-| 3V3                     | 3V3_OUT          |           |                    | Saída de alimentação                 |
-| D0                      | Analógico        | GPIO1     | TOUCH1             | GPIO, ADC                            |
-| D1                      | Analógico        | GPIO2     | TOUCH2             | GPIO, ADC                            |
-| D2                      | Analógico        | GPIO3     | TOUCH3             | GPIO, ADC                            |
-| D3                      | Analógico        | GPIO4     | TOUCH4             | GPIO, ADC                            |
-| D4                      | Analógico, SDA   | GPIO5     | TOUCH5             | GPIO, dados I2C, ADC                 |
-| D5                      | Analógico, SCL   | GPIO6     | TOUCH6             | GPIO, clock I2C, ADC                 |
-| D6                      | TX               | GPIO43    |                    | GPIO, transmissão UART               |
-| D7                      | RX               | GPIO44    |                    | GPIO, recepção UART                  |
-| D8                      | Analógico, SCK   | GPIO7     | TOUCH7             | GPIO, clock SPI, ADC                 |
-| D9                      | Analógico, MISO  | GPIO8     | TOUCH8             | GPIO, dados SPI, ADC                 |
-| D10                     | Analógico, MOSI  | GPIO9     | TOUCH9             | GPIO, dados SPI, ADC                 |
-| D11                     | Analógico        | GPIO42    | TOUCH12            | GPIO, ADC                            |
-| D12                     | Analógico        | GPIO41    | TOUCH13            | GPIO, ADC                            |
-| MTDO                    |                  | GPIO40    |                    | JTAG                                 |
-| MTDI                    |                  | GPIO41    |                    | JTAG, ADC                            |
-| MTCK                    |                  | GPIO39    |                    | JTAG, ADC                            |
-| MTMS                    |                  | GPIO42    |                    | JTAG, ADC                            |
-| Reset                   |                  | CHIP_PU   |                    |                                      |
-| Boot                    |                  | GPIO0     |                    | Entrar no modo de boot               |
-| U.FL-R-SMT1             |                  | LNA_IN    |                    | Antena UFL                           |
-| CHARGE_LED              |                  |           |                    | CHG-LED                              |
-| USER_LED                |                  | GPIO21    |                    | Luz de usuário                       |
-
-</TabItem>
-<TabItem value="ESP32S3Sense" label="XIAO ESP32-S3 Sense">
-
-### Frente do XIAO ESP32-S3 Sense
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/XIAO_ESP32-S3_Sense_front_pinout.png" style={{width:1000, height:'auto'}}/></div>
-
-### Verso do XIAO ESP32-S3 Sense
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/XIAO_ESP32-S3_Sense_back_pinout.png" style={{width:1000, height:'auto'}}/></div>
-
-**Mapa de pinos**
-
-| Pino XIAO               | Função           | Pino do chip | Funções alternativas | Descrição                            |
+| Pino XIAO                | Função           | Pino do chip | Funções alternativas | Descrição                            |
 | :---------------------: | :-------------: | :-------: | :----------------: | :---------------------------------- |
 | 5V                      | VBUS             |           |                    | Entrada/Saída de energia            |
 | GND                     |                  |           |                    |                                      |
@@ -267,9 +234,54 @@ Antes de começar qualquer coisa, é essencial conhecer alguns parâmetros bási
 | U.FL-R-SMT1             |                  | LNA_IN    |                    | Antena UFL                           |
 | CHARGE_LED              |                  |           |                    | CHG-LED                              |
 | USER_LED                |                  | GPIO21    |                    | Luz do usuário                       |
-| Digital microphone_CLK  |                  | GPIO42    |                    | Pino de clock PDM para o MIC         |
-| Digital microphone_DATA |                  | GPIO41    |                    | Pino de dados PDM para o MIC         |
-| Onboard SD Card__CS     |                  | GPIO3     |                    | Pino de seleção de chip do cartão SD |
+
+</TabItem>
+<TabItem value="ESP32S3Sense" label="XIAO ESP32-S3 Sense">
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=s3sense" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
+
+### Frente do XIAO ESP32-S3 Sense
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/XIAO_ESP32-S3_Sense_front_pinout.png" style={{width:1000, height:'auto'}}/></div>
+
+### Verso do XIAO ESP32-S3 Sense
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/XIAO_ESP32-S3_Sense_back_pinout.png" style={{width:1000, height:'auto'}}/></div>
+
+**Mapa de pinos**
+
+| Pino XIAO                | Função           | Pino do chip | Funções alternativas | Descrição                            |
+| :---------------------: | :-------------: | :-------: | :----------------: | :---------------------------------- |
+| 5V                      | VBUS             |           |                    | Entrada/Saída de energia            |
+| GND                     |                  |           |                    |                                      |
+| 3V3                     | 3V3_OUT          |           |                    | Saída de energia                     |
+| D0                      | Analógico        | GPIO1     | TOUCH1             | GPIO, ADC                            |
+| D1                      | Analógico        | GPIO2     | TOUCH2             | GPIO, ADC                            |
+| D2                      | Analógico        | GPIO3     | TOUCH3             | GPIO, ADC                            |
+| D3                      | Analógico        | GPIO4     | TOUCH4             | GPIO, ADC                            |
+| D4                      | Analógico, SDA   | GPIO5     | TOUCH5             | GPIO, dados I2C, ADC                 |
+| D5                      | Analógico, SCL   | GPIO6     | TOUCH6             | GPIO, clock I2C, ADC                 |
+| D6                      | TX               | GPIO43    |                    | GPIO, transmissão UART               |
+| D7                      | RX               | GPIO44    |                    | GPIO, recepção UART                  |
+| D8                      | Analógico, SCK   | GPIO7     | TOUCH7             | GPIO, clock SPI, ADC                 |
+| D9                      | Analógico, MISO  | GPIO8     | TOUCH8             | GPIO, dados SPI, ADC                 |
+| D10                     | Analógico, MOSI  | GPIO9     | TOUCH9             | GPIO, dados SPI, ADC                 |
+| D11                     | Analógico        | GPIO42    | TOUCH12            | GPIO, ADC                            |
+| D12                     | Analógico        | GPIO41    | TOUCH13            | GPIO, ADC                            |
+| MTDO                    |                  | GPIO40    |                    | JTAG                                 |
+| MTDI                    |                  | GPIO41    |                    | JTAG, ADC                            |
+| MTCK                    |                  | GPIO39    |                    | JTAG, ADC                            |
+| MTMS                    |                  | GPIO42    |                    | JTAG, ADC                            |
+| Reset                   |                  | CHIP_PU   |                    |                                      |
+| Boot                    |                  | GPIO0     |                    | Entrar no modo de boot               |
+| U.FL-R-SMT1             |                  | LNA_IN    |                    | Antena UFL                           |
+| CHARGE_LED              |                  |           |                    | CHG-LED                              |
+| USER_LED                |                  | GPIO21    |                    | Luz do usuário                       |
+| Digital microphone_CLK  |                  | GPIO42    |                    | Pino de clock PDM para MIC           |
+| Digital microphone_DATA |                  | GPIO41    |                    | Pino de dados PDM para MIC           |
+| Onboard SD Card__CS     |                  | GPIO21     |                    | Pino de seleção de chip do cartão SD |
 | Onboard SD Card_SCK     |                  | GPIO7     |                    | Pino de clock do cartão SD           |
 | Onboard SD Card_MISO    |                  | GPIO8     |                    | Pino de entrada de dados do cartão SD|
 | Onboard SD Card Slot_MOSI|                 | GPIO9     |                    | Pino de saída de dados do cartão SD  |
@@ -281,20 +293,24 @@ Antes de começar qualquer coisa, é essencial conhecer alguns parâmetros bási
 | GPIO10    | Pino de clock relacionado à câmera  |
 | GPIO11    | Pino de dados de vídeo da câmera (Y8)|
 | GPIO12    | Pino de dados de vídeo da câmera (Y7)|
-| GPIO13    | Pino de clock de pixel da câmera     |
+| GPIO13    | Pino de clock de pixel da câmera    |
 | GPIO14    | Pino de dados de vídeo da câmera (Y6)|
 | GPIO15    | Pino de dados de vídeo da câmera (Y2)|
 | GPIO16    | Pino de dados de vídeo da câmera (Y5)|
 | GPIO17    | Pino de dados de vídeo da câmera (Y3)|
 | GPIO18    | Pino de dados de vídeo da câmera (Y4)|
-| GPIO40    | Pino de dados I2C para a câmera      |
-| GPIO39    | Pino de clock I2C para a câmera      |
+| GPIO40    | Pino de dados I2C para a câmera     |
+| GPIO39    | Pino de clock I2C para a câmera     |
 | GPIO38    | Pino de sincronização vertical da câmera |
 | GPIO47    | Pino de sincronização horizontal da câmera |
 | GPIO48    | Pino de dados de vídeo da câmera (Y9)|
 
 </TabItem>
 <TabItem value="ESP32S3Plus" label="XIAO ESP32-S3 Plus">
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=s3plus" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 ### Frente do XIAO ESP32-S3 Plus
 
@@ -306,7 +322,7 @@ Antes de começar qualquer coisa, é essencial conhecer alguns parâmetros bási
 
 **Mapa de pinos**
 
-| Pino XIAO               | Função           | Pino do chip | Funções alternativas | Descrição                            |
+| Pino XIAO                | Função           | Pino do chip | Funções alternativas | Descrição                            |
 | :---------------------: | :-------------: | :-------: | :----------------: | :---------------------------------- |
 | 5V                      | VBUS             |           |                    | Entrada/Saída de energia            |
 | GND                     |                  |           |                    |                                      |
@@ -353,29 +369,29 @@ Antes de começar qualquer coisa, é essencial conhecer alguns parâmetros bási
 
 ### Pinos de alimentação
 
-- 5V - Esta é a saída de 5 V da porta USB. Você também pode usar isto como entrada de tensão, mas deve haver algum tipo de diodo (Schottky, de sinal, de potência) entre sua fonte de alimentação externa e este pino, com o ânodo para a bateria e o cátodo para o pino de 5 V.
-- 3V3 - Esta é a saída regulada do regulador integrado. Você pode consumir 700 mA
+- 5V - Esta é a saída de 5 V da porta USB. Você também pode usar este pino como entrada de tensão, mas deve haver algum tipo de diodo (Schottky, de sinal, de potência) entre sua fonte de alimentação externa e este pino, com o ânodo para a bateria e o cátodo para o pino de 5 V.
+- 3V3 - Esta é a saída regulada do regulador onboard. Você pode consumir 700 mA
 - GND - Terra de alimentação/dados/sinal
 
 ### Pinos de configuração (Strapping Pins)
 
-A cada inicialização ou reset, um chip requer alguns parâmetros iniciais de configuração, como em qual modo de boot carregar o chip, tensão da memória flash, etc. Esses parâmetros são passados pelos pinos de configuração (strapping pins). Após o reset, os pinos de configuração passam a operar como pinos de IO regulares.
+A cada inicialização ou reset, o chip requer alguns parâmetros iniciais de configuração, como em qual modo de boot carregar o chip, tensão da memória flash, etc. Esses parâmetros são passados pelos pinos de configuração (strapping pins). Após o reset, os pinos de configuração passam a operar como pinos de IO regulares.
 
-Os parâmetros controlados pelos respectivos pinos de configuração no reset do chip são os seguintes:
+Os parâmetros controlados pelos pinos de configuração durante o reset do chip são os seguintes:
 
 - **Modo de boot do chip** – GPIO0 e GPIO46
 - **Tensão VDD_SPI** – GPIO45
 - **Impressão de mensagens da ROM** – GPIO46
 - **Fonte de sinal JTAG** – GPIO3
 
-GPIO0, GPIO45 e GPIO46 estão conectados aos resistores internos fracos de pull-up/pull-down do chip no reset.
+GPIO0, GPIO45 e GPIO46 estão conectados aos resistores internos fracos de pull-up/pull-down do chip durante o reset.
 Esses resistores determinam os valores de bit padrão dos pinos de configuração. Além disso, esses resistores determinam os valores de bit se os pinos de configuração estiverem conectados a um circuito externo de alta impedância.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/110.png" style={{width:400, height:'auto'}}/></div>
 
 Para alterar os valores de bit, os pinos de configuração devem ser conectados a resistores externos de pull-down/pull-up. Se o ESP32-S3 for usado como dispositivo por um MCU host, os níveis de tensão dos pinos de configuração também podem ser controlados pelo MCU host.
 
-Todos os pinos de configuração possuem travas (latches). No reset do sistema, as travas amostram os valores de bit de seus respectivos pinos de configuração e os armazenam até que o chip seja desligado ou tenha a alimentação cortada. Os estados das travas não podem ser alterados de nenhuma outra forma. Isso torna os valores dos pinos de configuração disponíveis durante toda a operação do chip, e os pinos ficam liberados para serem usados como pinos de IO regulares após o reset.
+Todos os pinos de configuração possuem travas (latches). No reset do sistema, as travas amostram os valores de bit de seus respectivos pinos de configuração e os armazenam até que o chip seja desligado ou tenha sua alimentação cortada. Os estados das travas não podem ser alterados de nenhuma outra forma. Isso torna os valores dos pinos de configuração disponíveis durante toda a operação do chip, e os pinos ficam liberados para serem usados como pinos de IO regulares após o reset.
 
 Em relação aos requisitos de temporização para os pinos de configuração, existem parâmetros como tempo de setup e tempo de hold.
 
@@ -389,7 +405,7 @@ Para permitir que você comece a usar o XIAO ESP32-S3 mais rapidamente, leia a p
 
 1. **XIAO ESP32-S3**
 
-O programa de fábrica pré-ajustado na versão comum é o programa de acendimento por pino de toque. Quando você liga o XIAO, toque em alguns de seus pinos e o indicador laranja de usuário acenderá.
+O programa de fábrica pré-definido na versão regular é o programa de acendimento por pino de toque. Quando você liga o XIAO, toque em alguns de seus pinos e o indicador laranja de usuário acenderá.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/105.jpg" style={{width:600, height:'auto'}}/></div>
 
@@ -400,7 +416,7 @@ O XIAO ESP32-S3 Sense é enviado com o programa de exemplo WebCam pré-instalado
 - [Transmissão de vídeo](https://wiki.seeedstudio.com/pt-br/xiao_esp32s3_camera_usage#project-ii-video-streaming)
 
 :::note
-A partir de **junho de 2025**, o firmware de fábrica do XIAO ESP32-S3 Sense habilita um AP Wi‑Fi padrão com as seguintes credenciais:
+A partir de **junho de 2025**, o firmware de fábrica do XIAO ESP32-S3 Sense habilita um Wi‑Fi AP padrão com as seguintes credenciais:
 
 - **SSID:** `XIAO_ESP32S3_Sense`
 - **Password:** `seeedstudio`
@@ -412,33 +428,33 @@ A partir de **junho de 2025**, o firmware de fábrica do XIAO ESP32-S3 Sense hab
 
 #### Soldar o header
 
-O XIAO ESP32-S3 é enviado sem headers de pinos por padrão, você precisa preparar seus próprios headers de pinos e soldá-los nos pinos correspondentes do XIAO para que possa conectá-lo à placa de expansão ou ao sensor.
+O XIAO ESP32-S3 é enviado sem headers de pinos por padrão; você precisa preparar seus próprios headers de pinos e soldá-los nos pinos correspondentes do XIAO para que possa conectá-lo à placa de expansão ou ao sensor.
 
-Devido ao tamanho miniatura do XIAO ESP32-S3, tenha cuidado ao soldar os headers, não deixe pinos diferentes grudarem entre si e não deixe a solda encostar no shield ou em outros componentes. Caso contrário, isso pode fazer com que o XIAO entre em curto-circuito ou não funcione corretamente, e as consequências disso serão de responsabilidade do usuário.
+Devido ao tamanho reduzido do XIAO ESP32-S3, tenha cuidado ao soldar os headers: não junte pinos diferentes e não deixe solda encostar no shield ou em outros componentes. Caso contrário, isso pode causar curto-circuito no XIAO ou fazê-lo não funcionar corretamente, e as consequências disso serão de responsabilidade do usuário.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/4.jpg" style={{width:400, height:'auto'}}/></div>
 
 #### Instalação da antena
 
-No canto inferior esquerdo da frente do XIAO ESP32-S3, há um "Conector de Antena WiFi/BT" separado. Para obter um melhor sinal de WiFi/Bluetooth, você precisa pegar a antena dentro da embalagem e instalá-la no conector.
+No canto inferior esquerdo da frente do XIAO ESP32-S3, há um "WiFi/BT Antenna Connector" separado. Para obter um sinal melhor de WiFi/Bluetooth, você precisa pegar a antena dentro da embalagem e instalá-la no conector.
 
-Há um pequeno truque para a instalação da antena: se você simplesmente pressioná-la com força para baixo, verá que é muito difícil pressionar e seus dedos vão doer! A maneira correta de instalar a antena é colocar primeiro um lado do conector da antena no bloco do conector, depois pressionar um pouco o outro lado, e a antena será instalada.
+Há um pequeno truque para a instalação da antena: se você simplesmente pressioná-la com força para baixo, verá que é muito difícil de encaixar e seus dedos vão doer! A maneira correta de instalar a antena é colocar primeiro um lado do conector da antena no bloco do conector, depois pressionar um pouco o outro lado, e a antena será instalada.
 
-Remover a antena é o mesmo caso, não use força bruta para puxar a antena diretamente; faça força levantando de um lado, assim a antena sai facilmente.
+Para remover a antena é o mesmo caso: não use força bruta para puxar a antena diretamente; faça força levantando de um lado, assim a antena sai com facilidade.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/5.gif" style={{width:500, height:'auto'}}/></div>
 
 #### Instalação das placas de expansão (para Sense)
 
-Se você estiver comprando o XIAO ESP32-S3 Sense, então você também deve incluir uma placa de expansão. Esta placa de expansão possui um sensor de câmera 1600x1200 OV2640/2048x1536 OV3660, slot para cartão SD onboard e microfone digital.
+Se você estiver comprando o XIAO ESP32-S3 Sense, então você também deve incluir uma placa de expansão. Esta placa de expansão possui um sensor de câmera OV5640 de 2592x1944 (foco fixo; também disponível com sensor de câmera OV3660 de 2048x1536 / OV2640 de 1600x1200), slot para cartão SD onboard e microfone digital.
 
-Ao instalar a placa de expansão com o XIAO ESP32-S3 Sense, você pode usar as funções da placa de expansão.
+Ao instalar a placa de expansão com o XIAO ESP32-S3 Sense, você pode usar as funções presentes na placa de expansão.
 
-Instalar a placa de expansão é muito simples, você só precisa alinhar o conector na placa de expansão com o conector B2B no XIAO ESP32-S3, pressionar com firmeza e ouvir um "clique", a instalação estará concluída.
+Instalar a placa de expansão é muito simples: você só precisa alinhar o conector na placa de expansão com o conector B2B no XIAO ESP32-S3, pressionar com firmeza e ouvir um "clique"; a instalação estará concluída.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/61.gif" style={{width:500, height:'auto'}}/></div>
 
-Agora temos em estoque uma nova câmera poderosa totalmente compatível com o XIAO ESP32-S3 Sense, a OV5640, e se você a adquirir, poderá substituir a câmera para usá-la.
+Agora temos em estoque uma câmera poderosa totalmente compatível com o XIAO ESP32-S3 Sense, a OV5640 — a **versão com auto-foco (AF) e dissipador de calor**. Se você a adquirir, poderá substituir a câmera para usá-la.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/ov5640.gif" style={{width:500, height:'auto'}}/></div>
 
@@ -488,30 +504,30 @@ Nossos testes demonstraram os benefícios do dissipador de calor atualizado em r
 | Amostra de teste        | Temperatura máxima na parte traseira |
 | --------------------- | ------------------------------------ |
 | **Sem dissipador de calor** | 63,6°C                          |
-| **Com dissipadores de calor duplos** | 53,5°C (🔻10°C)          |
+| **Com dissipadores de calor duplos** | 53,5°C (🔻10°C)           |
 
 ***Detalhes do teste:***
 
 - **Ambiente**: Sala com ar-condicionado (aproximadamente 27°C)
-- **Ferramenta de medição de temperatura**: termopar OMEGA CL3515R
-- **Local de medição**: almofada térmica traseira do XIAO ESP32-S3
+- **Ferramenta de medição de temperatura**: Termopar OMEGA CL3515R
+- **Local de medição**: Almofada térmica traseira do XIAO ESP32-S3
 - **Firmware de teste**: WebCamera
 - **Fonte de alimentação**: Type-C 5V
 - **Duração de operação**: 1 hora
 
 ***Resultado principal:***
 
-- O dispositivo equipado com o dissipador de calor manteve operação estável por mais de uma hora, atingindo sua temperatura máxima sem degradação de desempenho.
+- O dispositivo equipado com dissipador de calor manteve operação estável por mais de uma hora, atingindo sua temperatura máxima sem degradação de desempenho.
 - Durante o teste com o WebCamera no modo SVGA (800x600):
   - O XIAO ESP32-S3 operou sem problemas.
   - A saída de vídeo foi fluida.
-  - Houve uma redução significativa de temperatura, garantindo desempenho confiável sem qualquer queda de quadros ou desconexões.
+  - Houve uma redução significativa de temperatura, garantindo desempenho confiável sem quedas de quadros ou desconexões.
 
 </details>
 
 ***Reúna os seguintes itens antes de iniciar a instalação:***
 
-- Dissipador de calor selecionado (simples ou duplo)
+- Dissipador de calor escolhido (simples ou duplo)
 - Um ESP32S3 limpo
 
 Certifique-se de que seu dispositivo esteja desligado e desconectado de qualquer fonte de alimentação antes de começar.
@@ -520,13 +536,13 @@ Certifique-se de que seu dispositivo esteja desligado e desconectado de qualquer
 
 ***Observação de compra:*** Ao adquirir o seu XIAO ESP32-S3 Sense, é importante observar que apenas **os modelos equipados com câmera** vêm com um dissipador de calor incluído. Se você tiver uma versão do ESP32S3 que não inclui câmera, será necessário adquirir um dissipador de calor separadamente.
 
-***Dica de instalação:*** Priorize cobrir o Thermal PAD com o dissipador de calor, pois ele fica diretamente acima do chip ESP32S3, a principal fonte de calor. Um alinhamento adequado garante dissipação térmica ideal e, observe, mantenha os pinos BAT o mais desobstruídos possível.
+***Dica de instalação:*** Priorize cobrir o Thermal PAD com o dissipador de calor, pois ele fica diretamente acima do chip ESP32S3, a principal fonte de calor. Um alinhamento adequado garante dissipação térmica ideal e, além disso, mantenha os pinos BAT o mais desobstruídos possível.
 :::
 
 Agora, vamos iniciar o processo de instalação:
 
 ***Passo 1. Prepare o dissipador de calor:***
-Comece removendo a capa protetora do dissipador de calor para expor o adesivo térmico. Isso irá preparar o dissipador de calor para uma fixação segura ao chip ESP32S3.
+Comece removendo a capa protetora do dissipador de calor para expor o adesivo térmico. Isso irá preparar o dissipador para uma fixação segura ao chip ESP32S3.
 
 <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/heat-sink.jpg" style={{width:400, height:'auto'}}/></div></td>
 <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/remove-heat-sink-cover.jpg" style={{width:400, height:'auto'}}/></div></td>
@@ -536,14 +552,14 @@ Comece removendo a capa protetora do dissipador de calor para expor o adesivo t�
 <Tabs>
   <TabItem value="single" label="Dissipador de calor simples" default>
 
-Esta opção menor e compacta é suficiente para uso regular e permite acesso total a todos os pinos GPIO.
+Esta opção menor e compacta é suficiente para uso comum e permite acesso total a todos os pinos GPIO.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/pin-single-heat-sink-install.jpg" style={{width:400, height:'auto'}}/></div>
 
   </TabItem>
   <TabItem value="dual" label="Dissipadores de calor duplos">
 
-A opção maior oferece refrigeração superior, o que é ideal para tarefas de alto desempenho, mas pode limitar o acesso a alguns pinos GPIO.
+A opção maior oferece refrigeração superior, ideal para tarefas de alto desempenho, mas pode limitar o acesso a alguns pinos GPIO.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/pin-dual-heat-sink-install.png" style={{width:400, height:'auto'}}/></div>
 
@@ -556,14 +572,14 @@ Se você quiser usar o pino BAT do XIAO ESP32-S3 Plus, neste caso o dissipador d
 
 ***Passo 3: Inspeção final e teste***
 
-Após a instalação, certifique-se de que tudo esteja devidamente fixado, sem risco de curto-circuito. Verifique se o dissipador de calor está corretamente alinhado e firmemente preso.
+Após a instalação, certifique-se de que tudo esteja bem fixado, sem risco de curto-circuito. Verifique se o dissipador de calor está devidamente alinhado e firmemente preso.
 
 ### Preparação de software
 
 A ferramenta de programação recomendada para o XIAO ESP32-S3 é o Arduino IDE, portanto, como parte da preparação de software, você precisará concluir a instalação do Arduino.
 
 :::tip
-Se esta é a sua primeira vez usando o Arduino, recomendamos fortemente que você consulte [Getting Started with Arduino](https://wiki.seeedstudio.com/pt-br/Getting_Started_with_Arduino/).
+Se esta for a sua primeira vez usando o Arduino, recomendamos fortemente que consulte [Getting Started with Arduino](https://wiki.seeedstudio.com/pt-br/Getting_Started_with_Arduino/).
 :::
 
 - **Passo 1.** Baixe e instale a versão estável do Arduino IDE de acordo com o seu sistema operacional.
@@ -591,11 +607,7 @@ Navegue até **Tools > Board > Boards Manager...**, digite a palavra-chave **esp
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/9.png" style={{width:1000, height:'auto'}}/></div>
 
-:::caution
-O pacote onboard para o XIAO ESP32-S3 requer a versão **2.0.8** ou superior para estar disponível.
-:::
-
-- **Passo 4.** Selecione sua placa e porta.
+- **Passo 4.** Selecione sua placa como mostrado abaixo e, em seguida, selecione sua porta.
 
 Na parte superior do Arduino IDE, você pode selecionar a porta diretamente. Provavelmente será COM3 ou superior (**COM1** e **COM2** geralmente são reservadas para portas seriais de hardware).
 
@@ -621,11 +633,7 @@ Navegue até **Tools > Board > Boards Manager...**, digite a palavra-chave **esp
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/9.png" style={{width:1000, height:'auto'}}/></div>
 
-:::caution
-O pacote onboard para o XIAO ESP32-S3 requer a versão **2.0.8** ou superior para estar disponível.
-:::
-
-- **Passo 4.** Selecione sua placa e porta.
+- **Passo 4.** Selecione sua placa como mostrado abaixo e, em seguida, selecione sua porta.
 
 Na parte superior do Arduino IDE você pode selecionar diretamente a porta. Provavelmente será aquela com "usbmodem" ou "usbserial" no nome. Se você não tiver certeza, desconecte e conecte novamente para ver qual porta desaparece.
 
@@ -673,14 +681,14 @@ After you have downloaded the above zip, please unzip it and you will see two fi
 <Tabs>
 <TabItem value="(Sense)" label="para XIAO ESP32-S3 (Sense)" default>
 
-Além disso, pesquise por **xiao** na placa de desenvolvimento à esquerda. Selecione **XIAO_ESP32S3**.
+Em **Tools > Board > esp32**, selecione `XIAO_ESP32S3` para o XIAO ESP32-S3 ou Sense. Esta entrada está disponível em **esp32 by Espressif Systems** versão **2.0.8** ou posterior.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/10.png" style={{width:600, height:'auto'}}/></div>
 
 </TabItem>
 <TabItem value="Plus" label="para XIAO ESP32-S3 Plus" default>
 
-Ele será lançado em breve; fique atento para futuras atualizações.
+Em **Tools > Board > esp32**, selecione `XIAO_ESP32S3_PLUS`. Esta entrada está disponível em **esp32 by Espressif Systems** versão **3.1.2** ou posterior.
 
 </TabItem>
 </Tabs>
@@ -704,20 +712,20 @@ Quando você encontrar as duas situações acima, pode tentar colocar o XIAO no 
 
 ### Reset
 
-Quando o programa estiver em execução de forma anormal, você pode pressionar `Reset` uma vez durante a energização para fazer o XIAO executar novamente o programa carregado.
+Quando o programa estiver em execução anormal, você pode pressionar `Reset` uma vez durante a energização para que o XIAO execute novamente o programa carregado.
 
-Quando você mantém pressionada a tecla `BOOT` enquanto liga a placa e, em seguida, pressiona a tecla `Reset` uma vez, também pode entrar no modo BootLoader.
+Quando você mantiver pressionada a tecla `BOOT` enquanto liga a alimentação e, em seguida, pressionar a tecla `Reset` uma vez, você também poderá entrar no modo BootLoader.
 
 ### Execute seu primeiro programa Blink
 
-Até agora, acredito que você já tenha um bom entendimento dos recursos e do hardware do XIAO ESP32-S3. Em seguida, vamos usar o programa Blink mais simples como exemplo e realizar o primeiro piscar do seu XIAO ESP32-S3!
+Até agora, acredito que você já tenha um bom entendimento dos recursos e do hardware do XIAO ESP32-S3. Em seguida, vamos usar o programa Blink mais simples como exemplo e realizar o primeiro piscar para o seu XIAO ESP32-S3!
 
 - **Passo 1.** Inicie o aplicativo Arduino.
 - **Passo 2.** Navegue até **File > Examples > 01.Basics > Blink** e abra o programa.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/11.png" style={{width:700, height:'auto'}}/></div>
 
-- **Passo 3.** Selecione o modelo de placa como **XIAO ESP32-S3** e selecione a porta correta para carregar o programa.
+- **Passo 3.** Siga a seção [Software Preparation](#software-preparation) para selecionar sua placa e porta e, em seguida, faça o upload do sketch.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/12.png" style={{width:1000, height:'auto'}}/></div>
 
@@ -740,7 +748,7 @@ O LED só apagará quando o pino do LED de usuário no XIAO ESP32-S3 estiver con
 
 A série XIAO ESP32-S3 possui um chip de gerenciamento de energia integrado que permite que o XIAO ESP32-S3 seja alimentado de forma independente usando uma bateria ou que a bateria seja carregada pela porta USB do XIAO ESP32-S3.
 
-Se você quiser conectar a bateria ao XIAO, recomendamos que compre uma bateria de lítio recarregável de 3,7 V qualificada. Ao soldar a bateria, tenha cuidado para distinguir entre os terminais positivo e negativo. O terminal negativo da fonte de alimentação deve ser o lado mais próximo da porta USB, e o terminal positivo da fonte de alimentação é o lado mais distante da porta USB.
+Se você quiser conectar a bateria ao XIAO, recomendamos que compre uma bateria de lítio recarregável qualificada de 3,7 V. Ao soldar a bateria, tenha cuidado para distinguir entre os terminais positivo e negativo. O terminal negativo da fonte de alimentação deve ser o lado mais próximo da porta USB, e o terminal positivo da fonte de alimentação é o lado mais distante da porta USB.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/16.jpg" style={{width:400, height:'auto'}}/></div>
 
@@ -758,7 +766,7 @@ Ao mesmo tempo, projetamos uma luz indicadora vermelha para o carregamento da ba
 
 1. Quando o XIAO ESP32-S3 não está conectado à bateria, a luz vermelha acende quando o cabo Type-C é conectado e apaga após 30 segundos.
 2. A luz vermelha pisca quando a bateria está conectada e o cabo Type-C é conectado para carregamento.
-3. Ao conectar o Type-C para carregar a bateria completamente, a luz vermelha apaga.
+3. Ao conectar o Type-C para carregar totalmente a bateria, a luz vermelha apaga.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/104.jpg" style={{width:600, height:'auto'}}/></div>
 
@@ -800,16 +808,16 @@ Acesse a unidade USB do XIAO ESP32-S3 e copie para ela o arquivo UF2 convertido.
 :::tip
 
 1. Certifique-se de que seu programa esteja compilado e em execução corretamente; caso contrário, o arquivo UF2 pode não ser executado como esperado.
-2. Um arquivo UF2 de exemplo para Blink é fornecido na pasta **xiaos3-bin2uf2**. Quando carregado, o LED laranja no XIAO ESP32-S3 piscará. Você pode usar esse arquivo UF2 como teste.
+2. Um arquivo UF2 de exemplo para o Blink é fornecido na pasta **xiaos3-bin2uf2**. Quando carregado, o LED laranja no XIAO ESP32-S3 piscará. Você pode usar esse arquivo UF2 como teste.
 
 :::
 
-**Passo 5**: Entrar novamente no modo UF2 BootLoader
+**Passo 5**: Reentrar no modo UF2 BootLoader
 
-Se você precisar entrar novamente no modo UF2 BootLoader para carregar outro arquivo UF2, pressione rapidamente o botão **Reset** seguido do botão **Boot**. Não há necessidade de executar o script boot_uf2.bat novamente.
+Se você precisar reentrar no modo UF2 BootLoader para carregar outro arquivo UF2, pressione rapidamente o botão **Reset** seguido do botão **Boot**. Não há necessidade de executar novamente o script boot_uf2.bat.
 
 :::note
-Pressione Reset e depois Boot, rapidamente!
+Pressione Reset e, em seguida, Boot, rapidamente!
 :::
 
 </TabItem>
@@ -818,7 +826,7 @@ Pressione Reset e depois Boot, rapidamente!
 
 O projeto é composto pela personalização do bootloader de 2º estágio a partir do IDF e do aplicativo de fábrica UF2 como bootloader de 3º estágio.
 
-**Nota:** como o IDF está em desenvolvimento ativo e muda com muita frequência, ele é incluído como submódulo em lib/esp-idf; execute o script de exportação lá para configurar corretamente o seu ambiente.
+**Nota:** como o IDF está em desenvolvimento ativo e muda com muita frequência, ele é incluído como submódulo em lib/esp-idf; execute o script de exportação lá para configurar corretamente seu ambiente.
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}><a class="get_one_now_item" href="https://github.com/adafruit/tinyuf2/tree/master/ports/espressif" target="_blank" rel="noopener noreferrer"><strong><span><font color={'FFFFFF'} size={"4"}>📚 Saiba mais</font></span></strong></a></div>
 
@@ -827,9 +835,9 @@ O projeto é composto pela personalização do bootloader de 2º estágio a part
 
 ## Solução de problemas
 
-### P1: O que devo fazer se o carregamento do programa falhar/o programa rodar de forma anormal/a porta do dispositivo não for encontrada?
+### P1: O que devo fazer se o upload do programa falhar/o programa rodar de forma anormal/a porta do dispositivo não for encontrada?
 
-Se você encontrar o problema acima, recomenda-se primeiro tentar pressionar o botão de reset no XIAO ESP32-S3 para tentar fazer o programa voltar a rodar. Se o problema persistir, verifique novamente o seu programa e leia os métodos fornecidos em **[BootLoader Mode](#bootloader-mode)** para restaurar o dispositivo.
+Se você encontrar o problema acima, é recomendável que primeiro tente pressionar o botão de reset no XIAO ESP32-S3 para tentar fazer o programa voltar a rodar. Se o problema persistir, verifique novamente seu programa e leia os métodos fornecidos em **[BootLoader Mode](#BootLoader-Mode)** para restaurar o dispositivo.
 
 ### P2: Por que meu XIAO apresenta o problema de não ficar nivelado nos cantos arredondados? Isso é um problema de qualidade?
 
@@ -837,7 +845,7 @@ Se você encontrar o problema acima, recomenda-se primeiro tentar pressionar o b
 
 Antes de tudo, deve-se observar que isso não é um problema de qualidade e não afetará o funcionamento normal do XIAO.
 
-O XIAO ESP32-S3 é o mais complexo de todos os XIAO devido à sua alta integração, e a PCB precisa ser montada em conjunto na produção de fábrica. Devido ao alto nível de integração, a conexão da placa de emenda só pode ser colocada nos quatro cantos arredondados, o que levará ao problema de cantos arredondados irregulares mostrado na imagem. Tentaremos melhorar o processo para garantir que esse problema seja resolvido na produção subsequente.
+O XIAO ESP32-S3 é o mais complexo de todos os XIAO devido à sua alta integração, e a PCB precisa ser montada em conjunto na produção de fábrica. Devido ao alto nível de integração, a conexão da placa de emenda só pode ser colocada nos quatro cantos arredondados, o que levará ao problema de cantos arredondados irregulares mostrados na imagem. Tentaremos melhorar o processo para garantir que esse problema seja resolvido na produção subsequente.
 
 ### P3: Como gravar o firmware de fábrica no XIAO ESP32-S3 fornecido na seção de recursos?
 
@@ -876,83 +884,87 @@ O script fornecido na seção de recursos oferece suporte ao Windows. Após baix
 </TabItem>
 </Tabs>
 
-Para gravar o firmware, simplesmente execute o arquivo `.bat` apropriado. Se o processo de gravação falhar, copie a linha de comando exibida no prompt e execute-a manualmente no terminal onde os arquivos estão localizados.
+Para gravar o firmware, simplesmente execute o arquivo `.bat` apropriado. Se o processo de gravação falhar, copie a linha de comando do prompt e execute-a manualmente no terminal onde os arquivos estão localizados.
 
 ## Recursos
 
 ### Para Seeed Studio XIAO ESP32-S3
 
 **Projeto de hardware**
+- **📄[Datasheet]** [Seeed Studio XIAO ESP32-S3 Series Datasheet](https://files.seeedstudio.com/wiki/XIAO/Seeed_Studio_XIAO_ESP32-S3_Series_Datasheet-26.11.3.pdf)
 - **📄[Datasheet]** [Espressif ESP32-S3 Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf )
-- **📄[Schematic]** [Esquemático do XIAO ESP32-S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH_260226.pdf.pdf)
-- **🗃️[Arquivos de projeto da PCB]** 
+- **📄[Schematic]** [XIAO ESP32-S3 Schematic](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH_260226.pdf.pdf)
+- **🗃️[Arquivos de projeto de PCB]** 
   - [Projeto KiCad do XIAO ESP32-S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH&PCB_260226.zip)
-- **🗃️[Bibliotecas de projeto da PCB]** 
-  - [Footprints KiCad da Série XIAO](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
-  - [Símbolos SCH KiCad da Série XIAO](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
-- **📄[Diagrama de pinagem]** [Folha de pinagem do XIAO ESP32-S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Sense_Pinout.xlsx )
+- **🗃️[Bibliotecas de projeto de PCB]** 
+  - [Footprints KiCad da série XIAO](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
+  - [Símbolos SCH KiCad da série XIAO](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
+- **📄[Diagrama de pinos]** [XIAO ESP32-S3 Pinout Sheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Sense_Pinout.xlsx )
 
 **Projeto mecânico**
-- **📄[Dimensões 2D]** [Dimensões do XIAO ESP32-S3 em DXF](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_v1.1_Dimensioning.dxf )
-- **🗃️[Modelo 3D]** [Modelo 3D do XIAO ESP32-S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-3d_model.zip )
+- **📄[Dimensões 2D]** [XIAO ESP32-S3 Dimension in DXF](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_v1.1_Dimensioning.dxf )
+- **🗃️[Modelo 3D]** [XIAO ESP32-S3 3D Model](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-3d_model.zip )
 
 **Software e ferramentas**
-- **🗃️[Firmware de fábrica]** [Firmware de fábrica do XIAO ESP32-S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-firmware-20240814.zip )
+- **🗃️[Firmware de fábrica]** [XIAO ESP32-S3 Factory Firmware](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-firmware-20240814.zip )
 
 ### Para Seeed Studio XIAO ESP32-S3 Sense
 
 <!-- - **[PDF]** [Seeed Studio XIAO Step By Step Course](https://files.seeedstudio.com/wiki/Seeeduino-XIAO/res/Seeeduino-XIAO-in-Action-Minitype&Wearable-Projects-Step-by-Step.pdf) -->
 **Projeto de hardware**
-- **📄[Folha de dados]** [Folha de dados do Espressif ESP32-S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf )
-- **📄[Esquemático]** [Esquemático do XIAO ESP32-S3 Sense](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003753_XIAO%20ESP32S3%20Sense_v1.5_SCH_260226.pdf.pdf)
-- **📄[Esquemático]** [Esquemático da placa de expansão XIAO ESP32-S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_SCH.pdf)
+- **📄[Folha de dados]** [Seeed Studio XIAO ESP32-S3 Series Datasheet](https://files.seeedstudio.com/wiki/XIAO/Seeed_Studio_XIAO_ESP32-S3_Series_Datasheet-26.11.3.pdf)
+- **📄[Folha de dados]** [Espressif ESP32-S3 Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf )
+- **📄[Esquemático]** [XIAO ESP32-S3 Sense Schematic](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003753_XIAO%20ESP32S3%20Sense_V1.51_SCH_260611.pdf)
+- **📄[Esquemático]** [XIAO ESP32-S3 ExpBoard Schematic](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Exp_Board_v1.2_SCH_PDF_260810.pdf)
 - **🗃️[Arquivos de projeto de PCB]** 
-  - [Projeto KiCad do XIAO ESP32-S3 Sense](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003753_XIAO%20ESP32S3%20Sense_v1.5_SCH&PCB_260226.zip)
+  - [XIAO ESP32-S3 Sense KiCad Project](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3-Sense_V1.51_SCH&PCB_260611.zip)
 - **🗃️[Bibliotecas de projeto de PCB]** 
-  - [Footprints KiCad da série XIAO](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
-  - [Símbolos SCH KiCad da série XIAO](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
-- **📄[Diagrama de pinagem]** [Planilha de pinagem do XIAO ESP32-S3 Sense](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Sense_Pinout.xlsx )
+  - [XIAO Series KiCad Footprints](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
+  - [XIAO Series KiCad SCH Symbols](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
+- **📄[Diagrama de pinos]** [XIAO ESP32-S3 Sense Pinout Sheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Sense_Pinout.xlsx )
 
 **Projeto mecânico**
-- **📄[Dimensões 2D]** [Dimensões do XIAO ESP32-S3 Sense em DXF (superior)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_top.dxf )
-- **📄[Dimensões 2D]** [Dimensões do XIAO ESP32-S3 Sense em DXF (inferior)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_bot.dxf )
-- **🗃️[Modelo 3D]** [Modelo 3D do XIAO ESP32-S3 Sense](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-sense-3d_model.zip )
-- **📄[Modelo 3D]** [Carcaça roxa para impressão 3D do XIAO ESP32-S3 Sense (superior)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(top).stp )
-- **📄[Modelo 3D]** [Carcaça roxa para impressão 3D do XIAO ESP32-S3 Sense (inferior)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(bottom).stp )
+- **📄[Dimensões 2D]** [XIAO ESP32-S3 Sense Dimension in DXF (Top)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_top.dxf )
+- **📄[Dimensões 2D]** [XIAO ESP32-S3 Sense Dimension in DXF (Bottom)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_bot.dxf )
+- **🗃️[Modelo 3D]** [XIAO ESP32-S3 Sense 3D Model](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-sense-3d_model.zip )
+- **📄[Modelo 3D]** [XIAO ESP32-S3 Sense 3D Printing Purple Enclosure (Top)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(top).stp )
+- **📄[Modelo 3D]** [XIAO ESP32-S3 Sense 3D Printing Purple Enclosure (Bottom)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(bottom).stp )
 
 **Software e ferramentas**
-- **🗃️[Firmware de fábrica]** [Firmware de fábrica do XIAO ESP32-S3 Sense](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-firmware-20240814.zip )
+- **🗃️[Firmware de fábrica]** [XIAO ESP32-S3 Sense Factory Firmware](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-firmware-20240814.zip )
 
 ### Para Seeed Studio XIAO ESP32-S3 Plus
 
 **Projeto de hardware**
-- **📄[Folha de dados]** [Folha de dados do Espressif ESP32-S3](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf )
-- **📄[Esquemático]** [Esquemático do XIAO ESP32-S3 Plus](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Plus_V1.1_SCH_260115.pdf )
+- **📄[Folha de dados]** [Seeed Studio XIAO ESP32-S3 Series Datasheet](https://files.seeedstudio.com/wiki/XIAO/Seeed_Studio_XIAO_ESP32-S3_Series_Datasheet-26.11.3.pdf)
+- **📄[Folha de dados]** [Espressif ESP32-S3 Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf )
+- **📄[Esquemático]** [XIAO ESP32-S3 Plus Schematic](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Plus_V1.1_SCH_260115.pdf )
 - **🗃️[Arquivos de projeto de PCB]** 
-  - [Projeto KiCad do XIAO ESP32-S3 Plus](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Plus_V1.1_KiCad_260115.zip )
-  - [Projeto KiCad da base XIAO Plus (com derivação do pad inferior)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_Plus_Base_with_botton_pad_lead_out_V1.0.zip )
-  - [Projeto KiCad da base XIAO Plus (sem derivação do pad inferior)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_Plus_Base_without_botton_pad_lead_out_V1.0.zip )
+  - [XIAO ESP32-S3 Plus KiCad Project](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Plus_V1.1_KiCad_260115.zip )
+  - [XIAO Plus Base （with bottom pad lead out） KiCad Project](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_Plus_Base_with_botton_pad_lead_out_V1.0.zip )
+  - [XIAO Plus Base （without bottom pad lead out） KiCad Project](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_Plus_Base_without_botton_pad_lead_out_V1.0.zip )
 - **🗃️[Bibliotecas de projeto de PCB]** 
-  - [Footprints KiCad da série XIAO](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
-  - [Símbolos SCH KiCad da série XIAO](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
-- **📄[Diagrama de pinagem]** [Planilha de pinagem do XIAO ESP32-S3 Plus](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/Seeed_Studio_XIAO_ESP32S3_Plus_Pinout.xlsx )
+  - [XIAO Series KiCad Footprints](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
+  - [XIAO Series KiCad SCH Symbols](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
+- **📄[Diagrama de pinos]** [XIAO ESP32-S3 Plus Pinout Sheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/Seeed_Studio_XIAO_ESP32S3_Plus_Pinout.xlsx )
 
 **Projeto mecânico**
-- **📄[Dimensões 2D]** [Dimensões do XIAO ESP32-S3 Plus em DXF (superior)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/TOP.dxf )
-- **📄[Dimensões 2D]** [Dimensões do XIAO ESP32-S3 Plus em DXF (inferior)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/BOTTOM.dxf )
-- **🔗[Modelo 3D]** [Modelo 3D do XIAO ESP32-S3 Plus](https://grabcad.com/library/seeed-studio-xiao-esp32s3-plus-1/files )
+- **📄[Dimensões 2D]** [XIAO ESP32-S3 Plus Dimension in DXF (Top)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/TOP.dxf )
+- **📄[Dimensões 2D]** [XIAO ESP32-S3 Plus Dimension in DXF (Bottom)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/BOTTOM.dxf )
+- **🔗[Modelo 3D]** [XIAO ESP32-S3 Plus 3D Model](https://grabcad.com/library/seeed-studio-xiao-esp32s3-plus-1/files )
 
 ### Para Seeed Studio XIAO ESP32-S3 Sense Camera
 
 **Projeto de hardware**
 - **[OV3660]** 
-  - **📄[Folha de dados]** [Especificação do módulo de câmera OV3660](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV3660_Camera_Module_Specification.pdf)
-  - **📄[Folha de dados]** [Folha de dados do sensor CMOS OV3660](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV3660_datasheet.pdf )
+  - **📄[Folha de dados]** [OV3660 Camera Module Specification](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV3660_Camera_Module_Specification.pdf)
+  - **📄[Folha de dados]** [OV3660 CMOS Sensor Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV3660_datasheet.pdf )
 - **[OV5640]** 
-  - **📄[Folha de dados]** [Especificação do módulo de câmera OV5640](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV5640_Camera_Module_Specification.pdf )
-  - **📄[Folha de dados]** [Folha de dados do sensor CMOS OV5640](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV5640_datasheet.pdf )
+  - **📄[Folha de dados]** [OV5640 Camera Module Specification](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/OV5640_Camera_Module_Specification.pdf )
+  - **📄[Folha de dados]** [New OV5640 Camera Module Specification](https://files.seeedstudio.com/wiki/xiaos3-sscma/OV5640-8225N-120.pdf)
+  - **📄[Folha de dados]** [OV5640 CMOS Sensor Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV5640_datasheet.pdf )
 - **[OV2640]** 
-  - **📄[Folha de dados]** [Folha de dados do sensor CMOS OV2640](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV2640_datasheet.pdf )
+  - **📄[Folha de dados]** [OV2640 CMOS Sensor Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/OV2640_datasheet.pdf )
 
 <JetsonLeadQuote
   buttonText="Request Quote of Customization"
@@ -969,14 +981,14 @@ Para gravar o firmware, simplesmente execute o arquivo `.bat` apropriado. Se o p
 
 ### Outros
 
-- **[STP]** [Projeto da carcaça do XIAO ESP32-S3 Sense (superior)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(top).stp)
-- **[STP]** [Projeto da carcaça do XIAO ESP32-S3 Sense (inferior)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(bottom).stp)
+- **[STP]** [XIAO ESP32-S3 Sense housing design (top)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(top).stp)
+- **[STP]** [XIAO ESP32-S3 Sense housing design (bottom)](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(bottom).stp)
 
-*O restante do material de código aberto está sendo compilado, portanto fique atento!*
+*O restante do material de código aberto está sendo compilado, então fique ligado!*
 
 ## Suporte técnico e discussão sobre o produto
 
-Obrigado por escolher nossos produtos! Estamos aqui para oferecer diferentes tipos de suporte para garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+Obrigado por escolher nossos produtos! Estamos aqui para fornecer diferentes tipos de suporte para garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

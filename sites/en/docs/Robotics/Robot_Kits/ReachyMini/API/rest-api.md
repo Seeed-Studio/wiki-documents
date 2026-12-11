@@ -1,5 +1,6 @@
 ---
 description: Complete REST API reference for Reachy Mini daemon covering HTTP and WebSocket endpoints for apps, daemon, state, movement, motors, kinematics, volume, and Hugging Face auth.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: REST API Reference
 slug: /reachymini_api_rest-api
 keywords:
@@ -17,7 +18,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-19'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_api_rest-api/
 ---
 

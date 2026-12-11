@@ -1,6 +1,6 @@
 ---
-description: Elige el producto SenseCraft adecuado para IA en el borde, programación de hardware, robótica, datos de IoT, paneles HMI, operaciones de dispositivos y flujos de trabajo con SenseCAP MX o Hotspot.
-title: Productos y guías de usuario de SenseCraft
+description: Elige el producto SenseCraft adecuado para IA en el borde, programación de hardware, robótica, datos de IoT, paneles HMI, operaciones de dispositivos y flujos de trabajo SenseCAP MX o Hotspot.
+title: Productos SenseCraft y Guías de Usuario
 hide_title: true
 keywords:
   - SenseCraft
@@ -10,17 +10,17 @@ keywords:
   - SenseCraft Robotics
   - SenseCraft Data Platform
   - SenseCraft App
-  - SenseCraft HMI
+  - SenseCraft Seeedash
   - Device Management Platform
   - SenseCAP MX
   - SenseCAP Hotspot
 image: https://sensecraft-statics.seeed.cc/sensecraft-ai/Banner1.650c5596.png
 slug: /Cloud
 last_update:
-  date: 08/06/2026
-  author: Jancee
+  date: 09/11/2026
+  author: Luki
 createdAt: '2023-01-05'
-updatedAt: '2026-08-06'
+updatedAt: '2026-09-24'
 url: https://wiki.seeedstudio.com/es/Cloud/
 ---
 
@@ -54,7 +54,7 @@ SenseCraft reúne software para crear aplicaciones de IA y hardware, entrenar ro
 | Recopilar demostraciones, entrenar y validar el comportamiento de un brazo robótico | [SenseCraft Robotics](#sensecraft-robotics) |
 | Conectar dispositivos IoT y recopilar o ver datos de sensores | [SenseCraft Data Platform](#sensecraft-data-platform) |
 | Configurar dispositivos compatibles y supervisarlos desde un teléfono | [SenseCraft App](#sensecraft-app) |
-| Crear paneles y experiencias de visualización para reTerminal | [SenseCraft HMI](#sensecraft-hmi) |
+| Crear paneles y experiencias de visualización para reTerminal | [SenseCraft Seeedash](#sensecraft-hmi) |
 | Operar dispositivos perimetrales distribuidos y desplegar aplicaciones | [SenseCraft Device Management Platform](#sensecraft-device-management-platform) |
 | Desplegar o gestionar gateways SenseCAP para redes descentralizadas | [SenseCAP MX / Hotspot](#sensecap-mx-hotspot) |
 
@@ -66,7 +66,7 @@ SenseCraft reúne software para crear aplicaciones de IA y hardware, entrenar ro
       <div className="card__image">
         <img
           src="https://sensecraft.seeed.cc/assets/new_home/illustrations/sensecraft-ai-preview.png"
-          alt="SenseCraft AI vision application preview"
+          alt="Vista previa de la aplicación de visión de SenseCraft AI"
           loading="lazy"
           style={{ width: '100%', height: '220px', objectFit: 'cover', display: 'block' }}
         />
@@ -98,7 +98,7 @@ SenseCraft reúne software para crear aplicaciones de IA y hardware, entrenar ro
       <div className="card__image" style={{ background: 'var(--ifm-color-emphasis-100)' }}>
         <img
           src="https://sensecraft.seeed.cc/assets/codecraft.png"
-          alt="CodeCraft hardware projects built with Wio Terminal, XIAO, and Grove"
+          alt="Proyectos de hardware CodeCraft creados con Wio Terminal, XIAO y Grove"
           loading="lazy"
           style={{ width: '100%', height: '220px', objectFit: 'contain', display: 'block', padding: '1rem' }}
         />
@@ -108,7 +108,7 @@ SenseCraft reúne software para crear aplicaciones de IA y hardware, entrenar ro
         <h3 id="codecraft">CodeCraft</h3>
         <div className="margin-bottom--sm"><strong>Un asistente de programación de IA centrado en hardware que da vida a una idea en minutos.</strong></div>
         <div className="margin-bottom--sm">
-          Describe el proyecto de hardware que quieres construir, genera su código, compílalo en la nube y flashea desde el navegador. CodeCraft admite flujos de trabajo prácticos de creación de prototipos y aprendizaje con Wio Terminal, XIAO, Grove, proyectos Arduino y WebSerial basado en navegador.
+          Describe el proyecto de hardware que quieres construir, genera su código, compílalo en la nube y flashea desde el navegador. CodeCraft admite flujos de trabajo prácticos de prototipado y aprendizaje con Wio Terminal, XIAO, Grove, proyectos Arduino y WebSerial basado en navegador.
         </div>
         <div className="margin-bottom--sm">
           <a href="https://codecraft.seeed.cc/workspace?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=codecraft_workspace" target="_blank" rel="noopener noreferrer">Abrir el espacio de trabajo</a>
@@ -128,7 +128,7 @@ SenseCraft reúne software para crear aplicaciones de IA y hardware, entrenar ro
       <div className="card__image" style={{ background: 'var(--ifm-color-emphasis-100)' }}>
         <img
           src="https://files.seeedstudio.com/Edge_box/reComputer_Lab.webp"
-          alt="reComputer AI Lab edge AI model and developer resource graphic"
+          alt="Gráfico de modelo de IA perimetral y recursos para desarrolladores de reComputer AI Lab"
           loading="lazy"
           style={{ width: '100%', height: '220px', objectFit: 'contain', display: 'block', padding: '1rem' }}
         />
@@ -136,9 +136,9 @@ SenseCraft reúne software para crear aplicaciones de IA y hardware, entrenar ro
       <div className="card__body">
         <div className="badge badge--info margin-bottom--sm">Desarrollar</div>
         <h3 id="recomputer-ai-lab">reComputer AI Lab</h3>
-        <div className="margin-bottom--sm"><strong>Modelos, herramientas y tutoriales de IA en el borde optimizados para hardware reComputer.</strong></div>
+        <div className="margin-bottom--sm"><strong>Modelos, herramientas y tutoriales de IA perimetral optimizados para hardware reComputer.</strong></div>
         <div className="margin-bottom--sm">
-          Explora más de 100 modelos optimizados de visión por computador, LLM y VLM, y ejecútalos en dispositivos reComputer basados en NVIDIA Jetson, Rockchip o Raspberry Pi. Los modelos incluyen benchmarks y comandos de despliegue listos para ejecutar, con herramientas de conversión, tutoriales y proyectos de la comunidad en el mismo centro de recursos para desarrolladores.
+          Explora más de 100 modelos optimizados de visión por computadora, LLM y VLM, y ejecútalos en dispositivos reComputer basados en NVIDIA Jetson, Rockchip o Raspberry Pi. Los modelos incluyen benchmarks y comandos de despliegue listos para ejecutar, con herramientas de conversión, tutoriales y proyectos de la comunidad en el mismo centro de recursos para desarrolladores.
         </div>
         <div className="margin-bottom--sm">
           <a href="https://sensecraft.seeed.cc/ai-lab/models?lang=en&utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=ai_lab_models" target="_blank" rel="noopener noreferrer">Explorar modelos</a>
@@ -158,7 +158,7 @@ SenseCraft reúne software para crear aplicaciones de IA y hardware, entrenar ro
       <div className="card__image" style={{ background: 'var(--ifm-color-emphasis-100)' }}>
         <img
           src="https://sensecraft.seeed.cc/assets/rearm-landing/media/adv-overview.svg"
-          alt="SenseCraft Robotics illustration of a robotic arm, conveyor, and operator"
+          alt="Ilustración de SenseCraft Robotics de un brazo robótico, una cinta transportadora y un operador"
           loading="lazy"
           style={{ width: '100%', height: '220px', objectFit: 'contain', display: 'block', padding: '0.75rem' }}
         />
@@ -168,18 +168,19 @@ SenseCraft reúne software para crear aplicaciones de IA y hardware, entrenar ro
         <h3 id="sensecraft-robotics">SenseCraft Robotics</h3>
         <div className="margin-bottom--sm"><strong>Una plataforma de entrenamiento de brazo robótico lista para usar.</strong></div>
         <div className="margin-bottom--sm">
-          Sigue un flujo de trabajo conectado para la calibración, la recopilación de datos de demostración, el entrenamiento en la nube y la validación. Está diseñado para educación y laboratorios, pruebas de concepto de I+D en robótica y validación temprana de integración sin requerir una máquina local de entrenamiento de alta gama.
+          Sigue un flujo de trabajo conectado para la calibración, la recopilación de datos de demostración, el entrenamiento en la nube y la validación. Está diseñado para educación y laboratorios, pruebas de concepto de robótica I+D y validación temprana de integración sin requerir una máquina local de entrenamiento de alta gama.
         </div>
       </div>
       <div className="card__footer">
         <a className="button button--primary margin-right--sm margin-bottom--sm" href="https://sensecraft.seeed.cc/en/robotics?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_robotics_home" target="_blank" rel="noopener noreferrer">Explorar robótica</a>
-        <a className="button button--outline button--secondary margin-bottom--sm" href="https://sensecraft.seeed.cc/en/download?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_robotics_download" target="_blank" rel="noopener noreferrer">Descargar la app</a>
+        <a className="button button--outline button--secondary margin-right--sm margin-bottom--sm" href="https://sensecraft.seeed.cc/en/download?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_robotics_download" target="_blank" rel="noopener noreferrer">Descargar la app</a>
+        <a className="button button--outline button--secondary margin-bottom--sm" href="/es/sensecraft_robotics/">Leer la guía de usuario</a>
       </div>
     </div>
   </div>
 </div>
 
-## Conectar, visualizar y operar
+## Conecta, visualiza y opera
 
 <div className="row">
   <div className="col col--6 margin-bottom--lg">
@@ -193,9 +194,9 @@ SenseCraft reúne software para crear aplicaciones de IA y hardware, entrenar ro
       <div className="card__body">
         <div className="badge badge--primary margin-bottom--sm">Conectar</div>
         <h3 id="sensecraft-data-platform">SenseCraft Data Platform</h3>
-        <div className="margin-bottom--sm"><strong>Una plataforma de gestión de dispositivos y datos de IoT.</strong></div>
+        <div className="margin-bottom--sm"><strong>Una plataforma de gestión de dispositivos y datos IoT.</strong></div>
         <div className="margin-bottom--sm">
-          Empareja gateways y sensores compatibles, recopila datos e inspecciona el estado y la telemetría de los dispositivos desde una única plataforma en la nube. Sirve como el centro de datos para los dispositivos SenseCAP y flujos de trabajo comunes de IoT que usan LoRaWAN, MQTT, Wi‑Fi, meteorología y sensores ambientales.
+          Empareja gateways y sensores compatibles, recopila datos e inspecciona el estado y la telemetría de los dispositivos desde una única plataforma en la nube. Sirve como el hub de datos para dispositivos SenseCAP y flujos de trabajo IoT comunes que usan LoRaWAN, MQTT, Wi‑Fi, meteorología y sensores ambientales.
         </div>
       </div>
       <div className="card__footer">
@@ -218,9 +219,9 @@ SenseCraft reúne software para crear aplicaciones de IA y hardware, entrenar ro
       <div className="card__body">
         <div className="badge badge--primary margin-bottom--sm">Conectar</div>
         <h3 id="sensecraft-app">SenseCraft App</h3>
-        <div className="margin-bottom--sm"><strong>Un centro móvil para la gestión de dispositivos IoT y la configuración de IA en iOS y Android.</strong></div>
+        <div className="margin-bottom--sm"><strong>Un hub móvil para la gestión de dispositivos IoT y la configuración de IA en iOS y Android.</strong></div>
         <div className="margin-bottom--sm">
-          Usa la app para añadir dispositivos compatibles, supervisar sus datos y estado, cambiar los ajustes disponibles, revisar eventos y realizar la configuración o actualizaciones Bluetooth compatibles. Usa esta app para flujos de trabajo generales de dispositivos y datos SenseCAP; es independiente de la SenseCAP Hotspot App.
+          Usa la app para añadir dispositivos compatibles, supervisar sus datos y estado, cambiar los ajustes disponibles, revisar eventos y realizar configuraciones o actualizaciones Bluetooth compatibles. Usa esta app para flujos de trabajo generales de dispositivos y datos SenseCAP; es independiente de la SenseCAP Hotspot App.
         </div>
       </div>
       <div className="card__footer">
@@ -235,25 +236,25 @@ SenseCraft reúne software para crear aplicaciones de IA y hardware, entrenar ro
       <div className="card__image">
         <img
           src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/23.png"
-          alt="SenseCraft HMI website showing dashboard and display scenarios"
+          alt="SenseCraft Seeedash website showing dashboard and display scenarios"
           loading="lazy"
           style={{ width: '100%', height: '220px', objectFit: 'cover', objectPosition: 'top center', display: 'block' }}
         />
       </div>
       <div className="card__body">
         <div className="badge badge--primary margin-bottom--sm">Visualizar</div>
-        <h3 id="sensecraft-hmi">SenseCraft HMI</h3>
+        <h3 id="sensecraft-hmi">SenseCraft Seeedash</h3>
         <div className="margin-bottom--sm"><strong>Crea o explora diseños de paneles para reTerminal.</strong></div>
         <div className="margin-bottom--sm">
-          Comienza desde una plantilla de panel o diseña tu propia pantalla en el lienzo, luego gestiona y envía el resultado a los dispositivos reTerminal compatibles. SenseCraft HMI está pensado para pantallas de información, interfaces de control y experiencias de dispositivos ricas en datos.
+          Comienza desde una plantilla de panel o diseña tu propia pantalla en el lienzo, luego gestiona y envía el resultado a los dispositivos reTerminal compatibles. SenseCraft Seeedash está pensado para pantallas de información, interfaces de control y experiencias de dispositivos ricas en datos.
         </div>
         <div className="margin-bottom--sm">
           <a href="https://sensecraft.seeed.cc/hmi/workspace/page?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_hmi_canvas" target="_blank" rel="noopener noreferrer">Diseñar en el lienzo</a>
         </div>
       </div>
       <div className="card__footer">
-        <a className="button button--primary margin-right--sm margin-bottom--sm" href="https://sensecraft.seeed.cc/hmi/?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_hmi_home" target="_blank" rel="noopener noreferrer">Abrir SenseCraft HMI</a>
-        <a className="button button--outline button--secondary margin-bottom--sm" href="/es/sensecraft_hmi_overview/">Leer la descripción general de HMI</a>
+        <a className="button button--primary margin-right--sm margin-bottom--sm" href="https://sensecraft.seeed.cc/hmi/?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_hmi_home" target="_blank" rel="noopener noreferrer">Abrir SenseCraft Seeedash</a>
+        <a className="button button--outline button--secondary margin-bottom--sm" href="/es/sensecraft_hmi_overview/">Leer la descripción general de Seeedash</a>
       </div>
     </div>
   </div>
@@ -273,10 +274,10 @@ SenseCraft reúne software para crear aplicaciones de IA y hardware, entrenar ro
         <h3 id="sensecraft-device-management-platform">SenseCraft Device Management Platform</h3>
         <div className="margin-bottom--sm"><strong>Gestiona dispositivos perimetrales distribuidos y despliega aplicaciones, modelos y actualizaciones desde un único plano de control.</strong></div>
         <div className="margin-bottom--sm">
-          Usa la plataforma después del despliegue para supervisar los nodos perimetrales compatibles, aplicar políticas de tiempo de ejecución coherentes y gestionar el ciclo de vida de las aplicaciones en múltiples dispositivos. Es compatible con hardware perimetral de uso generalizado, incluidos NVIDIA Jetson, Rockchip, Raspberry Pi y PCs perimetrales x86.
+          Usa la plataforma después del despliegue para supervisar los nodos perimetrales compatibles, aplicar políticas de ejecución coherentes y gestionar el ciclo de vida de las aplicaciones en múltiples dispositivos. Es compatible con hardware perimetral de uso generalizado, incluidos NVIDIA Jetson, Rockchip, Raspberry Pi y PCs perimetrales x86.
         </div>
         <div className="margin-bottom--sm">
-          <a href="https://seeed-fleet.com/apps?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_fleet_apps" target="_blank" rel="noopener noreferrer">Explorar las apps disponibles</a>
+          <a href="https://seeed-fleet.com/apps?utm_source=seeedstudio_wiki&utm_medium=referral&utm_campaign=wiki_to_sensecraft&utm_content=sensecraft_fleet_apps" target="_blank" rel="noopener noreferrer">Explorar apps disponibles</a>
         </div>
       </div>
       <div className="card__footer">
@@ -307,9 +308,9 @@ SenseCraft reúne software para crear aplicaciones de IA y hardware, entrenar ro
           <div className="card__body">
             <div className="badge badge--secondary margin-bottom--sm">DePIN</div>
             <h3 id="sensecap-mx-hotspot">SenseCAP MX / Hotspot</h3>
-            <div className="margin-bottom--sm"><strong>Puertas de enlace y herramientas de gestión para las redes Helium, Flux, Mysterium y Weather XM.</strong></div>
+            <div className="margin-bottom--sm"><strong>Gateways and management tools for Helium, Flux, Mysterium, and Weather XM networks.</strong></div>
             <div className="margin-bottom--sm">
-              Explora los productos de gateway SenseCAP MX, la documentación y el estado del servicio para los flujos de trabajo de redes descentralizadas compatibles. Utiliza la aplicación SenseCAP Hotspot App por separado para desplegar y gestionar las puertas de enlace SenseCAP compatibles y los dispositivos hotspot; no la confundas con la aplicación general SenseCraft App.
+              Explora los productos gateway SenseCAP MX, la documentación y el estado del servicio para flujos de trabajo de redes descentralizadas compatibles. Usa la aplicación SenseCAP Hotspot App por separado para implementar y gestionar los gateways SenseCAP compatibles y los dispositivos hotspot; no la confundas con la aplicación general SenseCraft App.
             </div>
           </div>
           <div className="card__footer">
@@ -326,8 +327,8 @@ SenseCraft reúne software para crear aplicaciones de IA y hardware, entrenar ro
 :::info Límites del producto
 
 - **reComputer AI Lab** es el nombre oficial actual de los modelos, herramientas, tutoriales y centro de recursos de proyectos enfocados en reComputer.
-- **SenseCraft Device Management Platform** es la capa de operaciones para gestionar dispositivos de borde y aplicaciones desplegadas; comienza con una aplicación o solución concreta y luego utiliza la gestión de dispositivos para operarla a escala.
-- **SenseCraft App** y **SenseCAP Hotspot App** son productos móviles diferentes. Utiliza SenseCraft App para los dispositivos IoT compatibles y flujos de trabajo de datos, y SenseCAP Hotspot App para los flujos de trabajo de gateway y hotspot compatibles.
+- **SenseCraft Device Management Platform** es la capa de operaciones para gestionar dispositivos edge y aplicaciones desplegadas; comienza con una aplicación o solución concreta y luego usa la gestión de dispositivos para operarla a escala.
+- **SenseCraft App** y **SenseCAP Hotspot App** son productos móviles diferentes. Usa SenseCraft App para los dispositivos IoT compatibles y flujos de trabajo de datos, y SenseCAP Hotspot App para los flujos de trabajo de gateways y hotspots compatibles.
 
 :::
 

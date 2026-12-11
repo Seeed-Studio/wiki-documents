@@ -1,15 +1,15 @@
 ---
-description: reTerminal E1003 is a 10.3 inch open-source monochrome ePaper display featuring 16 levels of grayscale and a high-resolution of 1404×1872 pixels, with touch interaction support on HMI firmware v1.1.2.
+description: reTerminal E1003 is a 10.3 inch open-source monochrome ePaper display featuring 16 levels of grayscale and a high-resolution of 1404×1872 pixels, with touch interaction support on Seeedash firmware v1.1.2.
 title: Getting Started with reTerminal E1003
 image: https://files.seeedstudio.com/wiki/reterminal_e10xx/img/e1003/1.webp
 slug: /getting_started_with_reterminal_e1003
 sidebar_position: 4
 sku: 100090602
 last_update:
-  date: 05/09/2026
-  author: dimo
+  date: 09/10/2026
+  author: Luki
 createdAt: '2026-03-18'
-updatedAt: '2026-08-05'
+updatedAt: '2026-09-10'
 url: https://wiki.seeedstudio.com/getting_started_with_reterminal_e1003/
 ---
 import Tabs from '@theme/Tabs';
@@ -37,10 +37,10 @@ If you want to quickly preview project results or try the basic demo firmware be
 
 ## Introduction
 
-reTerminal E1003 is a 10.3 inch touch-supported, open-source monochrome ePaper display featuring 16 levels of grayscale and a high-resolution of 1404×1872 pixels, with up to 6-month battery life (based on one refresh per day). Powered by ESP32-S3, it natively supports our [SenseCraft HMI](https://sensecraft.seeed.cc/hmi) no-code UI platform for effortless dashboard creation. Whether for smart home dashboard visualization and control, office information displays, or educational projects, this ready-to-use touch-enabled device delivers stunning visuals and flexible customization to meet all your needs.
+reTerminal E1003 is a 10.3 inch touch-supported, open-source monochrome ePaper display featuring 16 levels of grayscale and a high-resolution of 1404×1872 pixels, with up to 6-month battery life (based on one refresh per day). Powered by ESP32-S3, it natively supports our [SenseCraft Seeedash](https://sensecraft.seeed.cc/hmi) no-code UI platform for effortless dashboard creation. Whether for smart home dashboard visualization and control, office information displays, or educational projects, this ready-to-use touch-enabled device delivers stunning visuals and flexible customization to meet all your needs.
 
 :::tip
-Touch interaction for reTerminal E1003 is supported starting from [SenseCraft HMI](https://sensecraft.seeed.cc/hmi) firmware v1.1.2. The current latest version is v1.1.4.3 — we recommend updating to it for the best experience.
+Touch interaction for reTerminal E1003 is supported starting from [SenseCraft Seeedash](https://sensecraft.seeed.cc/hmi) firmware v1.1.2. The SenseCraft Seeedash app requires firmware v2.0.0 or later — we recommend updating to the latest firmware for the best experience.
 Touch-related library support is planned for future open-source release, providing greater flexibility to customize panels. More updates will be shared soon.
 
 reTerminal E1003 supports [ESPHome](/reterminal_e10xx_with_esphome) with Home Assistant. Start with the [display cookbook](/reterminal_e10xx_with_esphome), then continue to [I/O, battery, touch, and low power](/reterminal_e10xx_with_esphome_advanced) and [RTC, SD card, and microphone](/reterminal_e10xx_with_esphome_rtc_sd_microphone). ESPHome **2026.7.0 or later** is required for the E1003 display driver.
@@ -49,7 +49,7 @@ reTerminal E1003 supports [ESPHome](/reterminal_e10xx_with_esphome) with Home As
 ### Features
 
 - 3-Second Full Refresh for Faster ePaper Responsive Dashboards
-- Build Interactive Interfaces Easily with [SenseCraft HMI](https://sensecraft.seeed.cc/hmi) and Touch Support
+- Build Interactive Interfaces Easily with [SenseCraft Seeedash](https://sensecraft.seeed.cc/hmi) and Touch Support
 - Crisp Visuals with 16-Level Grayscale and High-Resolution ePaper Display
 - Up to 6-Month Battery Life (Based on One Refresh per Day)
 - Flexible Hardware & Software Customization
@@ -126,7 +126,7 @@ reTerminal E1003 supports [ESPHome](/reterminal_e10xx_with_esphome) with Home As
 ## Applications
 
 - **Home Automation Dashboards:** Display real-time smart home data like temperature, humidity, and air quality via Home Assistant.
-- **Low-power monochrome electronic photo frame:** With [SenseCraft HMI](https://sensecraft.seeed.cc/hmi) or the app, you can easily upload a series of photos from your album remotely. Combined with a large, high-resolution monochrome e-ink screen, it delivers ultra-low-power image display, so you no longer need to worry about battery life.
+- **Low-power monochrome electronic photo frame:** With [SenseCraft Seeedash](https://sensecraft.seeed.cc/hmi) or the app, you can easily upload a series of photos from your album remotely. Combined with a large, high-resolution monochrome e-ink screen, it delivers ultra-low-power image display, so you no longer need to worry about battery life.
 - **Smart Office Displays:** Show meeting room availability, office schedules, or directional guidance in low-power, always-on ePaper displays.
 - **Retail & Public Information Displays:** Low-power ePaper signs for menus, schedules, or occupancy indicators with long battery life.
 
@@ -148,7 +148,7 @@ reTerminal E1003 supports [ESPHome](/reterminal_e10xx_with_esphome) with Home As
 
 ## Getting Started
 
-The reTerminal E1003 comes pre-loaded with firmware that supports **[SenseCraft HMI](https://sensecraft.seeed.cc/hmi)**, a no-code platform that allows you to design and deploy personalized dashboards effortlessly.
+The reTerminal E1003 comes pre-loaded with firmware that supports **[SenseCraft Seeedash](https://sensecraft.seeed.cc/hmi)**, a no-code platform that allows you to design and deploy personalized dashboards effortlessly.
 
 ### Preliminary
 
@@ -273,7 +273,7 @@ The reTerminal E Series ePaper Display only supports 2.4 GHz Wi-Fi networks, not
 
 ### Connecting to SenseCraft Platform
 
-**Step 1.** Visit [SenseCraft HMI](https://sensecraft.seeed.cc/hmi) in your web browser and create an account or sign in.
+**Step 1.** Visit [SenseCraft Seeedash](https://sensecraft.seeed.cc/hmi) in your web browser and create an account or sign in.
 
 
 
@@ -290,49 +290,17 @@ The reTerminal E Series ePaper Display only supports 2.4 GHz Wi-Fi networks, not
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/231.png" style={{width:600, height:'auto'}}/></div>
 
 </TabItem>
-<TabItem value="Network Setup via SenseCraft APP" label="Network Setup via SenseCraft APP">
+<TabItem value="Network Setup via SenseCraft Seeedash App" label="Network Setup via Seeedash App">
 
-This method uses the SenseCraft mobile app to configure the device's network and add it to your SenseCraft account via Bluetooth.
+The SenseCraft Seeedash app can add your reTerminal E1003 over Bluetooth and configure its Wi-Fi during the same flow.
 
-First, download the SenseCraft App. You can find it by searching "SenseCraft" on the Google Play Store or Apple App Store. Alternatively, you can download it from this website.
+**Step 1.** Download the app from the [SenseCraft App page](https://sensecraft.seeed.cc/hmi/tools/app), or search for **Seeedash** in the App Store or Google Play, then sign in with your SenseCraft account.
 
-<div class="get_one_now_container" style={{textAlign: 'center'}}>
-    <a class="get_one_now_item" href="https://sensecraft-app-download.seeed.cc" target="_blank" rel="noopener noreferrer">
-            <strong><span><font color={'FFFFFF'} size={"4"}> Download APP 🖱️</font></span></strong>
-    </a>
-</div><br />
+**Step 2.** On the **Devices** page, tap **Connect Device** → **Scan device**, and select your reTerminal E1003 from the list.
 
-**Step 1.** Open the SenseCraft App, sign in to your account, and navigate to the **User** tab. Tap on **Device Bluetooth Configuration** to begin the process.
+**Step 3.** When **Connected Successfully** appears, tap **Connect Wi-Fi Network**, select your 2.4 GHz Wi-Fi network, and enter the password.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/151.png" style={{width:250, height:'auto'}}/></div><br />
-
-**Step 2.** On the "Please select the device type" screen, choose **reTerminal E1003**.
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/225.png" style={{width:250, height:'auto'}}/></div><br />
-
-**Step 3.** Follow the on-screen instructions to put your device into Bluetooth broadcast mode. Ensure your phone's Bluetooth is enabled. Tap **Scan**, and the app will discover nearby devices. Select your device from the list to connect.
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/153.png" style={{width:250, height:'auto'}}/></div><br />
-
-**Step 4.** Once connected via Bluetooth, the app will prompt you to set up the Wi-Fi connection. Select your local 2.4GHz Wi-Fi network from the dropdown list, enter the password, and tap **Next**.
-
-:::note
-The device can only be configured via a 2.4 GHz Wi-Fi network.
-:::
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/154.png" style={{width:250, height:'auto'}}/></div><br />
-
-**Step 5.** The app will send the Wi-Fi credentials to the device and add it to your SenseCraft account. A "Device added successfully" message will appear upon completion. You can now tap **Start exploring!** to proceed.
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/155.png" style={{width:250, height:'auto'}}/></div><br />
-
-**Step 6.** Your reTerminal will now appear in your device list on the main **Device** tab of the app, successfully connected to your SenseCraft account.
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/156.png" style={{width:250, height:'auto'}}/></div><br />
-
-**Step 7.** You can tap on the device in the list to view its **Device Detail** page. From here, you can manage the device and upload photos. For more complex dashboard and canvas design, you will be prompted to use the web browser version of SenseCraft.
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/157.png" style={{width:250, height:'auto'}}/></div><br />
+For the complete binding, Wi-Fi, and daily-use walkthrough, see [App Binding and Usage](#app-binding-and-usage).
 
 </TabItem>
 </Tabs>
@@ -361,7 +329,7 @@ You can also check the firmware version manually at any time:
 
 :::note
 
-1. Updating the firmware ensures optimal performance and access to the latest features. Touch interaction for reTerminal E1003 requires firmware **v1.1.2 or later**. The current latest version is v1.1.4.3 — we recommend updating to it for the best experience.
+1. Updating the firmware ensures optimal performance and access to the latest features. Touch interaction for reTerminal E1003 requires firmware **v1.1.2 or later**. The SenseCraft Seeedash app requires firmware **v2.0.0 or later** — we recommend updating to the latest firmware for the best experience.
 
 2. It is not possible to flash the firmware properly when the device is in the shutdown or sleep state. If you select the correct port for your device but never see the flash firmware progress, you may need to wake up the device by pressing the **Refresh** button on the top of the unit and try again.
 
@@ -369,19 +337,94 @@ You can also check the firmware version manually at any time:
 
 :::
 
+### App Binding and Usage
+
+The **SenseCraft Seeedash app** (v1.4.0) lets you add your reTerminal E1003 over Bluetooth, connect it to Wi-Fi, and manage its content from your phone. The app supports reTerminal E1001–E1004 and reTerminal Sticky. The device must run firmware **v2.0.0 or later**.
+
+:::note
+The app and the SenseCraft Seeedash web platform use the same SenseCraft account. Designs created in the web workspace also appear in the app.
+:::
+
+:::note
+The app screenshots use reTerminal Sticky and reTerminal E1001 as examples. The binding flow and settings layout are the same across reTerminal E1001–E1004.
+:::
+
+#### Before You Start
+
+- Download and install the app from the [SenseCraft App page](https://sensecraft.seeed.cc/hmi/tools/app), or search for **Seeedash** in the App Store (iOS) or Google Play (Android).
+- Sign in with Google, Apple, GitHub, or an email account. Accept the User Agreement and Privacy Policy.
+- Enable Bluetooth on your phone and grant the app Bluetooth permission.
+- Power on the reTerminal E1003 and keep it nearby. The device must run firmware v2.0.0 or later.
+- Have your 2.4 GHz Wi-Fi name and password ready if you want to connect Wi-Fi during binding.
+
+#### Bind Your reTerminal E1003
+
+**Step 1.** On the **Devices** page, tap **Connect Device**, then choose **Scan device**. If no device has been added yet, the page shows **No Devices Connected**.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/app/seeedash_app_bind_01_connect_device.png" style={{width:300, height:'auto'}}/></div><br />
+
+**Step 2.** Wait for **Searching for devices...** and select your reTerminal E1003 from the list. Each entry shows the device name and SN.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/app/seeedash_app_bind_02_search_devices.png" style={{width:300, height:'auto'}}/></div><br />
+
+**Step 3.** The app shows **Connecting to device...** and asks you to check the device screen.
+
+**Step 4.** When **Connected Successfully** appears, choose **Connect Wi-Fi Network** to configure Wi-Fi now, or **Skip Wi-Fi setup** to do it later.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/app/seeedash_app_bind_03_connected_successfully.png" style={{width:300, height:'auto'}}/></div><br />
+
+**Step 5.** Select your 2.4 GHz Wi-Fi network from the list, enter the password, and tap **Connect**.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/app/seeedash_app_bind_04_wifi_password.png" style={{width:300, height:'auto'}}/></div><br />
+
+**Step 6.** After the device connects, it appears on the **Devices** page and opens its dashboard.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/app/seeedash_app_bind_05_device_home_e1001.png" style={{width:300, height:'auto'}}/></div><br />
+
+:::tip
+If you choose **Skip Wi-Fi setup**, the device stays connected over Bluetooth. Some cloud features, such as remote content and firmware updates, work only after the device is connected to Wi-Fi.
+:::
+
+:::note
+To reopen the Bluetooth provisioning window, wake the device and press and hold **both the up and down page keys at the same time**. Then open **Device Settings > Wi-Fi Settings** in the app.
+:::
+
+#### What You Can Do in the App
+
+- **Device Home & Playlist** — see what the device is showing, add photos or designs, and tap **Apply** to send the playlist to the device. Adding content does not change the device until you apply it.
+- **Device Settings** — rename the device, switch Wi-Fi, set the refresh interval, mute the buzzer, enable Battery Saver, update firmware, share the device, or remove it from your account.
+- **Device Sharing** — invite another SenseCraft account with a 6-digit sharing code.
+- **Firmware Update** — when a new firmware version is available, follow the in-app prompt. Keep the device close and connected over Bluetooth during the update.
+- **Web and App** — designs created in the web workspace also appear in the app. Designs that use web-only components are marked **Web Only**.
+
+The **Device Settings** page brings device information, sharing, power saving, Wi-Fi, and firmware updates together:
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/app/seeedash_app_bind_06_device_settings_e1001.png" style={{width:300, height:'auto'}}/></div><br />
+
+#### Learn More
+
+For the full step-by-step guides, see the official SenseCraft Seeedash App documentation:
+
+- [App Quick Start](https://sensecraft-hmi-docs.seeed.cc/en/guides/app/getting_started/)
+- [Device List & Compatibility](https://sensecraft-hmi-docs.seeed.cc/en/guides/app/device_list/)
+- [Device Home & Playlist](https://sensecraft-hmi-docs.seeed.cc/en/guides/app/device_home/)
+- [Photos & Designs](https://sensecraft-hmi-docs.seeed.cc/en/guides/app/photos_designs/)
+- [Device Settings & Wi-Fi](https://sensecraft-hmi-docs.seeed.cc/en/guides/app/device_settings/)
+- [Device Sharing](https://sensecraft-hmi-docs.seeed.cc/en/guides/app/device_share/)
+
 ## Display Content on Your reTerminal E1003
 
-Once your device is paired, you can start using it to display whatever you like. We recommend **[SenseCraft HMI](https://sensecraft.seeed.cc/hmi)** — a no-code cloud platform that lets you design and deploy content to your reTerminal E1003 in just a few clicks.
+Once your device is paired, you can start using it to display whatever you like. We recommend **[SenseCraft Seeedash](https://sensecraft.seeed.cc/hmi)** — a no-code cloud platform that lets you design and deploy content to your reTerminal E1003 in just a few clicks.
 
-[SenseCraft HMI](https://sensecraft.seeed.cc/hmi) has its own dedicated Wiki with full tutorials and feature documentation. For in-depth guides (account setup, firmware flashing, advanced editor usage, deployment, etc.), please refer to:
+[SenseCraft Seeedash](https://sensecraft.seeed.cc/hmi) has its own dedicated Wiki with full tutorials and feature documentation. For in-depth guides (account setup, firmware flashing, advanced editor usage, deployment, etc.), please refer to:
 
-- **[SenseCraft HMI Wiki](https://sensecraft-hmi-docs.seeed.cc/en/)**
+- **[SenseCraft Seeedash Wiki](https://sensecraft-hmi-docs.seeed.cc/en/)**
 
 Since this article is a product **Getting Started**, we will not repeat the same content here — the following only shows how to quickly display something on your reTerminal E1003.
 
 ### Home — Start From a Community Template
 
-The fastest way to get something on your screen is to start from a ready-made template. On the **Home** page of [SenseCraft HMI](https://sensecraft.seeed.cc/hmi), you will find a large and continuously growing collection of templates contributed by the community — dashboards, clocks, weather panels, quote walls, calendars, photo frames, and more. Browse the gallery, pick whichever design you like, and deploy it to your reTerminal E1003 with one click.
+The fastest way to get something on your screen is to start from a ready-made template. On the **Home** page of [SenseCraft Seeedash](https://sensecraft.seeed.cc/hmi), you will find a large and continuously growing collection of templates contributed by the community — dashboards, clocks, weather panels, quote walls, calendars, photo frames, and more. Browse the gallery, pick whichever design you like, and deploy it to your reTerminal E1003 with one click.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/206.png" style={{width:1000, height:'auto'}}/></div>
 
@@ -396,9 +439,9 @@ The **Workspace** page is where you manage all pages and content shown on the cu
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/226.png" style={{width:1000, height:'auto'}}/></div>
 
-Once your design is saved, click **Deploy to Device**, select your paired reTerminal E1003, and the content will be transmitted wirelessly to the device. The ePaper display will update to show your design. Touch interaction requires firmware **v1.1.2 or later** — the current latest version is **v1.1.4.3**, and we recommend updating to it for the best experience.
+Once your design is saved, click **Deploy to Device**, select your paired reTerminal E1003, and the content will be transmitted wirelessly to the device. The ePaper display will update to show your design. Touch interaction requires firmware **v1.1.2 or later**. The SenseCraft Seeedash app requires firmware **v2.0.0 or later** — update to the latest firmware for the best experience.
 
-For everything else — detailed editor operations, tips, and release notes — refer to the [SenseCraft HMI Wiki](https://sensecraft-hmi-docs.seeed.cc/en/).
+For everything else — detailed editor operations, tips, and release notes — refer to the [SenseCraft Seeedash Wiki](https://sensecraft-hmi-docs.seeed.cc/en/).
 
 ## Manual Device Controls
 
@@ -544,7 +587,7 @@ The 6-pin expansion header (J2) has the following pinout:
 - Verify the device is connected to Wi-Fi (no disconnection icon in the corner)
 - Check your SenseCraft account to ensure the dashboard is properly deployed
 - If the problem persists, try restarting the device
-- If the device still does not respond after restarting, re-flash the corresponding firmware on the [SenseCraft HMI](https://sensecraft.seeed.cc/hmi) platform and check whether normal refresh is restored
+- If the device still does not respond after restarting, re-flash the corresponding firmware on the [SenseCraft Seeedash](https://sensecraft.seeed.cc/hmi) platform and check whether normal refresh is restored
 
 ### Q4: Network Connection Lost
 
@@ -586,7 +629,7 @@ If you see the device path in the output, the driver is correctly installed and 
 ## Resources
 
 - [reTerminal E1003 Schematic (PDF)](https://files.seeedstudio.com/wiki/reterminal_e10xx/img/e1003/202004522_reTerminal_E1003_V1.0_SCH_251231.pdf)
-- [Exterior overall 3D model STP file](https://files.seeedstudio.com/wiki/reterminal_e10xx/res/reTerminal_E1003_3D.stp)
+- [reTerminal E1003 Enclosure 3D Model (STP)](https://files.seeedstudio.com/wiki/reterminal_e10xx/res/reTerminal_E1003_3D.stp)
 
 ## Tech Support & Product Discussion
 

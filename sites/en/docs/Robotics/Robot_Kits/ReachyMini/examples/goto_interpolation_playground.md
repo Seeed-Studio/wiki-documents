@@ -1,5 +1,6 @@
 ---
 description: Example demonstrating different interpolation methods (linear, minjerk, ease_in_out, cartoon) for moving Reachy Mini's head and antennas to a target pose.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Goto Interpolation Playground
 slug: /reachymini_examples_goto_interpolation_playground
 keywords:
@@ -16,7 +17,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_examples_goto_interpolation_playground/
 ---
 

@@ -1,11 +1,11 @@
 ---
 description: Este wiki fornece uma introdução abrangente aos recursos de hardware e ao uso das interfaces da placa carrier Jetson Mini J501. Projetada para cenários de IA de borda e robótica, ela abrange especificações detalhadas, módulos compatíveis, instruções de configuração e guias práticos para uso de interfaces como M.2, Ethernet, USB, CAN, UART, DI/DO, I2S e expansão de câmera GMSL2.
-title: Mini J501 Gravar JetPack e Uso das Interfaces
+title: Mini J501 – Gravar JetPack e Uso das Interfaces
 tags:
-  - Placa carrier Mini J501
-  - Gravar JetPack
-  - Robótica
-  - Uso das Interfaces
+  - Mini J501 carrier board
+  - Flash JetPack
+  - Robotics
+  - Interfaces Usage
   - Interfaces
   - Hardware
 image: https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg
@@ -15,14 +15,14 @@ last_update:
   date: 07/09/2026
   author: Dayu
 createdAt: '2025-11-25'
-updatedAt: '2026-08-18'
+updatedAt: '2026-09-28'
 url: https://wiki.seeedstudio.com/pt-br/recomputer_j501_mini_getting_started/
 ---
-# Hardware da Placa Carrier Mini J501 e Introdução
+# Hardware da Mini J501 Carrier Board e Guia de Introdução
 
-A Mini J501 é uma placa carrier de IA de borda compacta e de alto desempenho para módulos NVIDIA Jetson AGX Orin (32GB/64GB). Ela oferece até 275 TOPS de desempenho de IA no modo MAXN e fornece amplas opções de conectividade, incluindo duas portas Ethernet Gigabit, slots M.2 para módulos 5G e Wi-Fi/Bluetooth, 2 portas USB 3.2, CAN, GMSL2 via expansão opcional, I2C e UART. Pré-instalada com JetPack 6.2.1 e Linux BSP, ela oferece suporte a implantação rápida para aplicações de IA de borda.
+A Mini J501 é uma placa carrier compacta e de alto desempenho para IA de borda, destinada aos módulos NVIDIA Jetson AGX Orin (32GB/64GB). Ela oferece até 275 TOPS de desempenho de IA no modo MAXN e fornece amplas opções de conectividade, incluindo duas portas Ethernet Gigabit, slots M.2 para módulos 5G e Wi‑Fi/Bluetooth, 2 portas USB 3.2, CAN, GMSL2 via expansão opcional, I2C e UART. Pré-instalada com JetPack 6.2.1 e Linux BSP, ela oferece suporte à implantação rápida de aplicações de IA de borda.
 
-A Mini J501 também pode ser usada em cenários de robótica. Com suporte para frameworks como NVIDIA Isaac ROS, Hugging Face, PyTorch e ROS 2/1, ela pode fazer a ponte entre a tomada de decisão orientada a modelos e o controle físico de robôs, incluindo planejamento de movimento, fusão de sensores e percepção com múltiplas câmeras.
+A Mini J501 também pode ser usada em cenários de robótica. Com suporte a frameworks como NVIDIA Isaac ROS, Hugging Face, PyTorch e ROS 2/1, ela pode fazer a ponte entre a tomada de decisão orientada a modelos e o controle físico de robôs, incluindo planejamento de movimento, fusão de sensores e percepção com múltiplas câmeras.
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg"/>
@@ -34,7 +34,7 @@ A Mini J501 também pode ser usada em cenários de robótica. Com suporte para f
     </a>
 </div>
 
-## Visão geral da Placa Carrier reComputer Jetson Mini J501
+## Visão geral da reComputer Jetson Mini J501 Carrier Board
 
 | **Vista superior** |
 |:---------:|
@@ -44,9 +44,9 @@ A Mini J501 também pode ser usada em cenários de robótica. Com suporte para f
 | **Vista inferior** |
 | ![fig3](https://files.seeedstudio.com/wiki/recomputer-j501-mini/bottom.png) |
 
-## 📝 Lista de Peças
+## 📝 Lista de Itens
 
-- Placa Carrier Mini J501 x 1
+- Mini J501 Carrier Board x 1
 - Fonte de alimentação e placa de expansão JST x 1
 - Cabo XT30 para DC x 1
 - Cabo USB, Tipo A para Tipo C x 1
@@ -60,23 +60,23 @@ A Mini J501 também pode ser usada em cenários de robótica. Com suporte para f
 - Manual do Usuário x 1
 
 :::note
-1.Por favor, projete uma solução robusta de dissipação de calor de acordo com o Guia de Projeto Térmico, quando em alimentação de alta tensão e temperatura de operação.
-2.Por favor, fixe o dissipador de calor no módulo para melhor desempenho.
-3.Durante a operação com entrada de alta tensão e alta carga, não toque no dissipador de calor para evitar queimaduras.
-4.Recomendação de Adaptador de Energia para Validação: use o adaptador de energia recomendado no site oficial da Seeed.
+1. Projete uma solução robusta de dissipação de calor de acordo com o Thermal Design Guide, quando estiver usando alimentação em alta tensão e em temperatura de operação elevada.
+2. Fixe o dissipador de calor no módulo para obter melhor desempenho.
+3. Durante a operação com entrada de alta tensão e alta carga, não toque no dissipador de calor para evitar queimaduras.
+4. Recomendação de adaptador de energia para validação: use o adaptador de energia recomendado no site oficial da Seeed.
 
-- Adaptador de Energia 19V/4.74A com conector 5525 Barrel Jack
+- Adaptador de energia 19V/4.74A com conector 5525 Barrel Jack
 - Certifique-se de que os requisitos máximos de consumo de energia sejam atendidos.
-2.Compatibilidade do Cabo de Alimentação AC
+2. Compatibilidade do cabo de alimentação AC
 - Compre cabos de alimentação AC tipo trevo específicos para a região, de acordo com sua localização.
-3.Compatibilidade de Acessórios
+3. Compatibilidade de acessórios
 - Use apenas acessórios oficialmente recomendados (por exemplo, módulos sem fio, câmeras, periféricos) para desempenho e compatibilidade ideais.
 
 :::
 
-## 🔍 Especificação
+## 🔍 Especificações
 
-### Especificações da Placa Carrier
+### Especificações da Carrier Board
 
 <table border="1" cellPadding="8" cellSpacing="0">
   <thead>
@@ -104,11 +104,11 @@ A Mini J501 também pode ser usada em cenários de robótica. Com suporte para f
     <tr>
       <th rowSpan="13">I/O</th>
       <td>USB</td>
-      <td>2x USB 3.2 Tipo-A (10Gbps);<br />1x USB 2.0 Tipo C (Depuração);<br />1x USB 3.0 Tipo C (Recuperação/Depuração)</td>
+      <td>2x USB 3.2 Tipo-A (10Gbps);<br />1x USB 2.0 Tipo C (Debug);<br />1x USB 3.0 Tipo C (Recovery/Debug)</td>
     </tr>
     <tr>
       <td>Câmera</td>
-      <td>2x Conector GMSL2 Mini-Fakra 4 em 1 (Opcional);</td>
+      <td>2x Conector Mini-Fakra GMSL2 4 em 1 (Opcional);</td>
     </tr>
     <tr>
       <td>CAN</td>
@@ -128,7 +128,7 @@ A Mini J501 também pode ser usada em cenários de robótica. Com suporte para f
     </tr>
     <tr>
       <td>UART</td>
-      <td>1x Conector UART JST 6 pinos (Multiplexado com DO)</td>
+      <td>1x Conector UART JST 6 pinos (multiplexado com DO)</td>
     </tr>
     <tr>
       <td>Display</td>
@@ -136,11 +136,11 @@ A Mini J501 também pode ser usada em cenários de robótica. Com suporte para f
     </tr>
     <tr>
       <td>Ventoinha</td>
-      <td>1x Conector de Ventoinha 4 pinos (12V PWM)</td>
+      <td>1x Conector de ventoinha 4 pinos (12V PWM)</td>
     </tr>
     <tr>
-      <td>Porta de Extensão</td>
-      <td>2x Header de Expansão de Câmera (para placa GMSL2)</td>
+      <td>Porta de expansão</td>
+      <td>2x Header de expansão de câmera (para placa GMSL2)</td>
     </tr>
     <tr>
       <td>RTC</td>
@@ -148,15 +148,15 @@ A Mini J501 também pode ser usada em cenários de robótica. Com suporte para f
     </tr>
     <tr>
       <td>LED</td>
-      <td>1x LED PWR, Verde;<br />1x LED SSD, Verde;<br />1x LED USR, RGB</td>
+      <td>1x LED PWR, verde;<br />1x LED SSD, verde;<br />1x LED USR, RGB</td>
     </tr>
     <tr>
       <td>Botão</td>
-      <td>1x Botão de Recuperação;<br />1x Botão RESET</td>
+      <td>1x Botão Recovery;<br />1x Botão RESET</td>
     </tr>
     <tr>
       <th rowSpan="1">Alimentação</th>
-      <td colSpan="2">19-48V XT30 (Cabo XT30 para conector DC 5525 incluído)</td>
+      <td colSpan="2">19-48V XT30 (cabo XT30 para conector DC 5525 incluído)</td>
     </tr>
     <tr>
       <th rowSpan="1">Versão do Jetpack</th>
@@ -173,15 +173,15 @@ A Mini J501 também pode ser usada em cenários de robótica. Com suporte para f
     </tr>
     <tr>
       <td>Instalação</td>
-      <td>Mesa, Montagem na parede</td>
+      <td>Mesa, montagem em parede</td>
     </tr>
     <tr>
-      <th rowSpan="1">Temperatura de Operação</th>
+      <th rowSpan="1">Temperatura de operação</th>
       <td colSpan="2">-20℃~60℃ (Modo 25W);<br />-20℃~55℃ (Modo MAXN);<br />(com um dissipador de calor compatível com ventoinha)</td>
     </tr>
     <tr>
       <th rowSpan="1">Garantia</th>
-      <td colSpan="2">2 Anos</td>
+      <td colSpan="2">2 anos</td>
     </tr>
     <tr>
       <th rowSpan="1">Certificação</th>
@@ -190,21 +190,21 @@ A Mini J501 também pode ser usada em cenários de robótica. Com suporte para f
   </tbody>
 </table>
 
-## 📦 Gravar o SO JetPack
+## 📦 Gravar o sistema JetPack OS
 
-### Módulo Suportado
+### Módulo compatível
 
-- [Módulo NVIDIA® Jetson AGX Orin™ 64GB](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Orin-Module-64GB-p-5957.html)
-- [Módulo NVIDIA® Jetson AGX Orin™ 32GB](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Orin-Module-32GB-p-5956.html)
+- [NVIDIA® Jetson AGX Orin™ Module 64GB](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Orin-Module-64GB-p-5957.html)
+- [NVIDIA® Jetson AGX Orin™ Module 32GB](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Orin-Module-32GB-p-5956.html)
 
 ### Pré-requisitos
 
 - PC host com Ubuntu
-- Placa Carrier Mini J501
+- Mini J501 Carrier Board
 - Módulo NVIDIA® Jetson AGX Orin
 - Ventoinha ativa para módulo Nano/NX
 - SSD interno NVMe M.2 2280
-- Cabo de transmissão de dados USB Tipo-C
+- Cabo de transmissão de dados USB Tipo‑C
 
 :::info
 
@@ -214,8 +214,8 @@ Consulte a tabela abaixo para preparar a máquina host.
 <table style={{textAlign: 'center'}}>
   <tbody>
     <tr>
-        <td  rowspan="2"> Versão do JetPack </td>
-        <td class="dbon" colspan="4"> Versão do Ubuntu (Computador Host) </td>
+        <td  rowspan="2"> JetPack Version </td>
+        <td class="dbon" colspan="4"> Ubuntu Version (Host Computer) </td>
     </tr>
     <tr>
         <td > 18.04 </td>
@@ -240,11 +240,11 @@ Consulte a tabela abaixo para preparar a máquina host.
   </tbody>
 </table>
 
-<p><strong>Nota:</strong> Para o JetPack 7.2, o Ubuntu 24.04 é suportado apenas para gravação e instalação de componentes no lado do alvo. Use Ubuntu 20.04 ou 22.04 se você precisar de componentes de desenvolvimento no host.</p>
+<p><strong>Note:</strong> For JetPack 7.2, Ubuntu 24.04 is supported for flashing and target-side component installation only. Use Ubuntu 20.04 or 22.04 if you need host development components.</p>
 
 :::
 
-### Preparar a Imagem do Jetpack
+### Preparar a imagem do Jetpack
 
 Aqui, precisamos baixar a imagem do sistema para o nosso PC com Ubuntu correspondente ao módulo Jetson que estamos usando:
 
@@ -255,7 +255,7 @@ Aqui, precisamos baixar a imagem do sistema para o nosso PC com Ubuntu correspon
       <th>Versão do Jetpack</th>
       <th>Módulo Jetson</th>
       <th> GMSL </th>
-      <th>Link de Download1</th>
+      <th>Download Link1</th>
       <th>SHA256</th>
     </tr>
   </thead>
@@ -264,13 +264,13 @@ Aqui, precisamos baixar a imagem do sistema para o nosso PC com Ubuntu correspon
       <td rowSpan={2}>7.2</td>
       <td> AGX Orin 64GB</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBraqxVv-rUQKkcwG2EXybtAUKJgIvgi77ze4eig_Hj3Ns">Download</a></td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQDvZETxkTZ9S7gWHBtq-xIHAW3KLxF5kc0g6JQVpx1LBCg">Download</a></td>
       <td>F95E91C3BFB00D50EB999383F85949B4</td>
     </tr>
     <tr>
       <td>AGX Orin 32GB</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBj3DRU7fhETozDjV3BAOG2Ac69rCRZhqNqr_RXuCliXXM">Download</a></td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQB8Kv094I4nSL8OdUsLOfWgARw-8XUcLzCbdv_QhQ_NUaA">Download</a></td>
       <td>8FA6E750C2C21678168DAE377E95CE6C</td>
     </tr>
     <tr>
@@ -278,13 +278,13 @@ Aqui, precisamos baixar a imagem do sistema para o nosso PC com Ubuntu correspon
       <td> AGX Orin 64GB</td>
       <td>✅</td>
       <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAUQ4ithrVMQLSE274ftNcLAdScXb2OFE8LXfabvKzaGS8">Download</a></td>
-      <td>F95E91C3BFB00D50EB999383F85949B4</td>
+      <td>53859b314aba332c417c7295d9f6b6711bc7d8c4352dad55aa917af80757330c</td>
     </tr>
     <tr>
       <td>AGX Orin 32GB</td>
       <td>✅</td>
       <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBvVrfoK43HRL2Y3PDLtz8wAUzka-auuvvWTx0J4QCrtwc">Download</a></td>
-      <td>8FA6E750C2C21678168DAE377E95CE6C</td>
+      <td>16408ec8d3b8b0e01eb7edd81b0367357f7dddfdee09388da4c74591d31f917a</td>
     </tr>
   </tbody>
 </table>
@@ -297,37 +297,37 @@ Os arquivos de imagem do JetPack são grandes e podem levar cerca de 60 minutos 
 :::info
 Para verificar a integridade do firmware baixado, você pode comparar o valor de hash SHA256.
 
-Em uma máquina host Ubuntu, abra o terminal e execute o comando `sha256sum <File>` para obter o valor de hash SHA256 do arquivo baixado. Se o hash resultante corresponder ao hash SHA256 fornecido no wiki, isso confirma que o firmware que você baixou está completo e intacto.
+Em uma máquina host com Ubuntu, abra o terminal e execute o comando `sha256sum <File>` para obter o valor de hash SHA256 do arquivo baixado. Se o hash resultante corresponder ao hash SHA256 fornecido no wiki, isso confirma que o firmware que você baixou está completo e intacto.
 :::
 
-⚙️ **Todos os arquivos `.dts` e outros códigos-fonte das placas carrier Jetson da SEEED podem ser baixados em** [Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra)
+⚙️ **Todos os arquivos `.dts` e outros códigos-fonte das carrier boards Jetson da SEEED podem ser baixados em** [Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra)
 
 
-### Entrar no Modo de Recuperação Forçada
+### Entrar no modo Force Recovery
 
 :::info
-Antes de podermos prosseguir para as etapas de instalação, precisamos garantir que a placa esteja no modo de recuperação forçada.
+Antes de prosseguirmos para as etapas de instalação, precisamos garantir que a placa esteja em modo force recovery.
 :::
 
 <details>
 
 <summary> Passo a passo </summary>
 
-**Passo 1.** Pressione e segure o botão REC.
+**Passo 1.** Pressione e segure o botão **REC**.
 
 <div align="center">
   <img width="{600}" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/reset.png" />
 </div>
 
-**Passo 2.** Ligue a placa carrier conectando o cabo de alimentação e, em seguida, solte o botão **REC**.
+**Passo 2.** Ligue a carrier board conectando o cabo de alimentação e, em seguida, solte o botão **REC**.
 
-**Passo 3.** Conecte a placa ao PC host Ubuntu com um cabo USB Type-C de transmissão de dados.
+**Passo 3.** Conecte a placa ao PC host com Ubuntu usando um cabo USB Type-C de transmissão de dados.
 
 <div align="center">
   <img width="{600}" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/flash-port.png" />
 </div>
 
-**Passo 4.** No PC host Linux, abra uma janela do Terminal e insira o comando `lsusb`. Se o conteúdo retornado tiver uma das seguintes saídas de acordo com o Jetson SoM que você usa, então a placa está no modo de recuperação forçada.
+**Passo 4.** No PC host com Linux, abra uma janela do Terminal e insira o comando `lsusb`. Se o conteúdo retornado tiver uma das seguintes saídas de acordo com o Jetson SoM que você usa, então a placa está em modo de recuperação forçada.
 
 - Para AGX Orin 32GB: **0955:7223 NVidia Corp**
 - Para AGX Orin 64GB: **0955:7023 NVidia Corp**
@@ -473,7 +473,7 @@ A funcionalidade Bluetooth está disponível por meio do slot M.2 Key E.
 
 ## Ethernet
 
-A placa carrier Mini J501 possui uma porta Ethernet RJ45 de 1Gbps e outra de 10Gbps para conectividade de rede cabeada de alta velocidade.
+A carrier board Mini J501 possui uma porta Ethernet RJ45 de 1Gbps e outra de 10Gbps para conectividade de rede cabeada de alta velocidade.
 
 <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethernet-real.png"/>
@@ -530,7 +530,7 @@ O efeito de controle do LED é mostrado na figura abaixo:
 
 ## USB
 
-A placa carrier Mini J501 está equipada com uma variedade de portas USB, incluindo 2 portas USB 3.2 Type-A (10Gbps), uma porta USB 3.0 Type-C e uma porta USB 2.0 Type-C para modo dispositivo/depuração, oferecendo opções de conectividade versáteis.
+A carrier board Mini J501 está equipada com uma variedade de portas USB, incluindo 2 portas USB 3.2 Type-A (10Gbps), uma porta USB 3.0 Type-C e uma porta USB 2.0 Type-C para modo dispositivo/depuração, oferecendo opções de conectividade versáteis.
 
 ### Teste de velocidade USB-A
 
@@ -567,14 +567,14 @@ sudo chmod +x test_usb
 
 ### Porta USB 2.0 Type-C
 
-Usando esta porta serial, por meio do cabo de dados USB-C, você pode monitorar as informações de depuração de entrada e saída no PC.
+Usando esta porta serial, por meio do cabo de dados USB-C, você pode monitorar no PC as informações de depuração de entrada e saída.
 
 <div align="center">
   <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/debug-port-real.png"/>
 </div>
 
 
-No seu PC (não o Jetson), instale uma ferramenta de login de porta serial e faça login em `/dev/ttyUSB0` (também pode ser `ttyUSB1`, 2):
+No seu PC (não no Jetson), instale uma ferramenta de login de porta serial e faça login em `/dev/ttyUSB0` (também pode ser `ttyUSB1`, 2):
 
 ```bash
 sudo apt update
@@ -593,7 +593,7 @@ Você pode então controlar o terminal do Jetson via porta serial em outro host 
 
 O reComputer Jetson Mini J501 está equipado com:
 
-- 1x conector de ventoinha de 4 pinos (12V PWM): Compatível com ventoinhas PWM de 12V padrão, também suporta controle preciso de velocidade, sendo ideal para requisitos de refrigeração de alto desempenho.
+- 1x conector de ventoinha de 4 pinos (12V PWM): Compatível com ventoinhas PWM padrão de 12V, também suporta controle preciso de velocidade, sendo ideal para requisitos de refrigeração de alto desempenho.
 
 ### Conexão de hardware
 
@@ -711,7 +711,7 @@ sudo gpioset --mode=wait gpiochip1 7=1
 
 
 
-#### Modo Classic CAN
+#### Classic CAN mode
 
 Crie `test_can.sh` para testar a transmissão e recepção de dados entre **CAN0** e **CAN1** no modo padrão:
 
@@ -766,7 +766,7 @@ A transmissão e recepção de dados entre **CAN0** e **CAN1** será concluída:
 </div>
 
 
-#### Modo CAN-FD
+#### CAN-FD mode
 
 No [datasheet](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_robotics_J401_datasheet.pdf), você pode encontrar o diagrama de fiação para a interface **CAN0/CAN1**, conforme mostrado abaixo:
 
@@ -848,7 +848,7 @@ O Mini J501 fornece um conector JST padrão de 6 pinos para GPI.
   <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPI-real.png"/>
 </div>
 
-O esquema do datasheet do **GPI** é mostrado abaixo:
+O esquema do datasheet de **GPI** é mostrado abaixo:
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPI-jst.png"/>
@@ -886,7 +886,7 @@ O Mini J501 fornece um conector JST padrão de 6 pinos para GPO.
 </div>
 
 
-O esquema do datasheet do **GPO** é mostrado abaixo:
+O esquema do datasheet de **GPO** é mostrado abaixo:
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPO-jst.png"/>
@@ -923,7 +923,7 @@ sudo gpioset --mode=wait 0 113=1  #set output of GPO 4 to low voltag
 ## UART
 
 O Mini J501 fornece um conector JST padrão de 6 pinos para comunicação serial UART.
-UART e GPO usam a mesma interface JST. Esta interface é, por padrão, configurada para a funcionalidade de GPO. **Se você precisar alternar para a funcionalidade UART, deverá apontar para uma nova árvore de dispositivo e reiniciar o dispositivo para que a alteração tenha efeito.**
+UART e GPO usam a mesma interface JST. Esta interface é, por padrão, configurada para a funcionalidade de GPO. **Se você precisar alternar para a funcionalidade UART, deverá apontar para um novo device tree e reiniciar o dispositivo para que a alteração tenha efeito.**
 
 
 Para comunicação **UART**, siga a fiação a seguir. Aqui, usamos a ferramenta USB para TTL como exemplo.
@@ -932,7 +932,7 @@ Para comunicação **UART**, siga a fiação a seguir. Aqui, usamos a ferramenta
   <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/uart-real.png"/>
 </div>
 
-O esquema do datasheet do **UART** é mostrado abaixo:
+O esquema do datasheet de **UART** é mostrado abaixo:
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPO-jst.png"/>
@@ -950,15 +950,15 @@ As definições de pinos para **J14** são as seguintes:
 UART e GPO compartilham a mesma interface física. Por padrão, esta interface funciona como GPO. Se você precisar alternar para UART, consulte o conteúdo desta seção.
 :::
 
-Para módulos diferentes, você precisa baixar o arquivo de árvore de dispositivo correspondente.
+Para módulos diferentes, você precisa baixar o arquivo de device tree correspondente.
 
-Link de download do `.dtb` para AGX Orin 32G:  
+Link para download do `.dtb` para AGX Orin 32G:  
 [https://files.seeedstudio.com/wiki/recomputer-j501-mini/tegra234-j501x-0000%2Bp3701-0004-recomputer-mini.dtb](https://files.seeedstudio.com/wiki/recomputer-j501-mini/tegra234-j501x-0000%2Bp3701-0004-recomputer-mini.dtb)  
 
-Link de download do `.dtb` para AGX Orin 64G:  
+Link para download do `.dtb` para AGX Orin 64G:  
 [https://files.seeedstudio.com/wiki/recomputer-j501-mini/tegra234-j501x-0000%2Bp3701-0005-recomputer-mini.dtb](https://files.seeedstudio.com/wiki/recomputer-j501-mini/tegra234-j501x-0000%2Bp3701-0005-recomputer-mini.dtb)  
 
-Copie a árvore de dispositivo para o caminho especificado:
+Copie o device tree para o caminho especificado:
 ```bash
 # AGX Orin 32G
 sudo cp tegra234-j501x-0000%2Bp3701-0004-recomputer-mini.dtb /boot/
@@ -974,7 +974,7 @@ sudo cp /boot/extlinux/extlinux.conf /boot/extlinux/extlinux.conf.bak
 sudo vim /boot/extlinux/extlinux.conf
 ```
 
-Com base no nome do arquivo da árvore de dispositivo que você está usando, adicione uma linha `FDT=/your_path` em `extlinux.conf`. Tomando o AGX Orin 32G como exemplo:
+Com base no nome do arquivo da device tree que você está usando, adicione uma linha `FDT=/your_path` em `extlinux.conf`. Tomando o AGX Orin 32G como exemplo:
 
 ```python
 LABEL primary
@@ -1008,7 +1008,7 @@ O Mini J501 fornece um conector JST de 4 pinos (GH 1.25) para RS485.
   <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/485-real.png"/>
 </div>
 
-O esquema do datasheet de **RS485** é mostrado abaixo:
+O diagrama esquemático do datasheet de **RS485** é mostrado abaixo:
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/485-jst.png"/>
@@ -1040,7 +1040,7 @@ sudo cutecom
 ```
 
 Selecione `/dev/ttyTHS4`, defina tanto o Jetson quanto o PC para uma taxa de baud de 9600 e conecte o Jetson e o PC por meio de um módulo RS485 para USB.
-O efeito da transmissão e recepção de dados seriais é mostrado na figura abaixo:
+O efeito de transmissão e recepção de dados seriais é mostrado na figura abaixo:
 
 <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '5px' }}>
   <img src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/485_jetson.png" alt="Jetson side" height={200} />
@@ -1059,7 +1059,7 @@ O Mini J501 fornece 1 conector JST de 5 pinos (GH 1.25) para **I2S**.
 </div>
 
 
-O esquema do datasheet de **I2S** é mostrado abaixo:
+O diagrama esquemático do datasheet de **I2S** é mostrado abaixo:
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/i2s-jst.png"/>
@@ -1207,7 +1207,7 @@ O Mini J501 fornece um conector padrão de 2 pinos para **RTC** (3V).
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/rtc0.png"/>
 </div>
 
-O esquema do datasheet de **RTC** é mostrado abaixo:
+O diagrama esquemático do datasheet de **RTC** é mostrado abaixo:
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/rtc1.png"/>
@@ -1269,7 +1269,7 @@ sudo /opt/nvidia/jetson-io/jetson-io.py
 </div>
 
 :::note
-Existem três arquivos de overlay no total, a saber Seeed GMSL 1X4 3G, Seeed GMSL 1X4 6G, Seeed GMSL 1X4 e Orbbec Gemini 335Lg. Estes correspondem, respectivamente, à câmera 3G do SG3S, à câmera 6G do SG2 e SG8S e à câmera da Orbbec. Como mostrado na Figura 3, configure o arquivo io de acordo com o modelo da sua câmera.
+Existem três arquivos de overlay no total, a saber, Seeed GMSL 1X4 3G, Seeed GMSL 1X4 6G, Seeed GMSL 1X4 e Orbbec Gemini 335Lg. Estes correspondem, respectivamente, à câmera 3G do SG3S, à câmera 6G do SG2 e SG8S e à câmera da Orbbec. Como mostrado na Figura 3, configure o arquivo io de acordo com o modelo da sua câmera.
 :::
 
 **passo 2.** Instale as ferramentas de configuração da interface de vídeo.
@@ -1302,7 +1302,7 @@ Ao abrir o fluxo de dados, você pode visualizar o vídeo da câmera.
 
 ### Usar as câmeras da Série SGxxx
 
-**passo 1.** Defina o formato do canal para o serializador e o desserializador. O número da interface na figura corresponde ao número do serializador/desserializador.
+**etapa 1.** Defina o formato do canal para o serializador e desserializador. O número da interface na figura corresponde ao número do serializador/desserializador.
 
 <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/gmsl-Interface.png"/>
@@ -1329,11 +1329,11 @@ Ao abrir o fluxo de dados, você pode visualizar o vídeo da câmera.
 ```
 
 :::note
-`ser_0_ch_0` é o primeiro canal do decodificador, `des_ch_0` é o serializador na primeira câmera, e o mesmo se aplica aos outros. Se a câmera conectada tiver uma resolução diferente, então a configuração aqui será baseada no formato real da câmera.
+`ser_0_ch_0` é o primeiro canal do decodificador, `des_ch_0` é o serializador na primeira câmera, e o mesmo se aplica aos demais. Se a câmera conectada tiver uma resolução diferente, então a configuração aqui será baseada no formato real da câmera.
 Precisamos definir o formato do canal para o serializador e o desserializador toda vez que o dispositivo for reiniciado.
 :::
 
-**passo 2.** Defina a resolução da câmera.
+**etapa 2.** Defina a resolução da câmera.
 
 :::info
 Aqui demonstramos como configurar câmeras de diferentes modelos e resoluções.
@@ -1355,7 +1355,7 @@ v4l2-ctl -V --set-fmt-video=width=3840,height=2160 -c sensor_mode=2  -d /dev/vid
 
 :::
 
-**passo 3.** Inicie a câmera.
+**etapa 3.** Inicie a câmera.
 
 ```bash
 gst-launch-1.0 v4l2src device=/dev/video0 ! \
@@ -1379,7 +1379,7 @@ videoconvert ! autovideosink -ev
   <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/camera1.png"/>
 </div>
 
-## Exibição
+## Tela
 
 O Mini J501 está equipado com uma porta HDMI para saída de exibição em alta resolução.
 
@@ -1391,7 +1391,7 @@ O Mini J501 está equipado com uma porta HDMI para saída de exibição em alta 
 
 - [Código-fonte do L4T da Seeed](https://github.com/Seeed-Studio/Linux_for_Tegra)
 
-## Suporte Técnico & Discussão de Produto
+## Suporte Técnico e Discussão de Produtos
 
 Obrigado por escolher nossos produtos! Estamos aqui para fornecer diferentes tipos de suporte para garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 

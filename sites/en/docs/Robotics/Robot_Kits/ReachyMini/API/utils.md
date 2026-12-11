@@ -1,5 +1,6 @@
 ---
 description: Complete API reference for Reachy Mini utils including interpolation functions, hardware configuration, rerun visualization, and core utilities.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Utils API Reference
 slug: /reachymini_api_utils
 keywords:
@@ -15,7 +16,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-02-27'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_api_utils/
 ---
 # Utils

@@ -1,5 +1,6 @@
 ---
 description: Detailed guide to Reachy Mini's media architecture, explaining audio and video streaming capabilities across different robot models using GStreamer and WebRTC.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Media Architecture
 slug: /reachymini_sdk_media-architecture
 keywords:
@@ -17,7 +18,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_sdk_media-architecture/
 ---
 

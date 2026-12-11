@@ -1,134 +1,130 @@
 const docList = [
   [
     {
-      "path": "/recamera_pro_visual_wake_stt",
-      "image": "https://files.seeedstudio.com/wiki/reCamera-Pro/Application/recamera_pro_visual_wake_stt/gpt_images.png",
-      "title": "Build a Visual Wake and Offline Speech Recognition System with reCamera Pro",
-      "date": "2026-08-24",
-      "title_cn": "使用 reCamera Pro 构建视觉唤醒与离线语音识别系统",
-      "title_ja": "reCamera Pro でビジュアルウェイク & オフライン音声認識システムを構築する",
-      "title_es": "Crea un sistema de activación visual y reconocimiento de voz sin conexión con reCamera Pro",
-      "title_pt": "Crie um sistema de despertar visual e reconhecimento de fala offline com reCamera Pro"
+      "path": "/147_inch_touch_display_for_muse",
+      "image": "https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/147esp32_for_muse/muse_147_scene.webp",
+      "title": "1.47'' IPS Touch Display for Muse",
+      "date": "2026-12-07"
     },
     {
-      "path": "/sensecap_combo_introduction",
-      "image": "https://files.seeedstudio.com/wiki/SenseCAP/Combo/SenseCAP_Combo_5in1_4G.webp",
-      "title": "SenseCAP Combo 5-in-1 Sensor with 4G Introduction",
-      "date": "2026-08-23",
-      "title_cn": "SenseCAP Combo 5 合 1 传感器（带 4G）简介",
-      "title_ja": "SenseCAP Combo 5-in-1 Sensor with 4G 概要",
-      "title_es": "Introducción al sensor SenseCAP Combo 5 en 1 con 4G",
-      "title_pt": "Introdução ao Sensor SenseCAP Combo 5-em-1 com 4G"
+      "path": "/sensecap_indicator_for_muse",
+      "image": "https://files.seeedstudio.com/wiki/SenseCAP/SenseCAP_Indicator/muse/indicator_muse_scene.webp",
+      "title": "SenseCAP Indicator for Muse",
+      "date": "2026-12-04",
+      "title_cn": "适用于 Muse 的 SenseCAP Indicator",
+      "title_ja": "Muse 向け SenseCAP Indicator",
+      "title_es": "SenseCAP Indicator para Muse",
+      "title_pt": "SenseCAP Indicator para Muse"
     }
   ],
   [
     {
-      "path": "/respeaker_xvf_3800_i2c_list",
-      "image": "https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/front-xiao.webp",
-      "title": "Using I2C Commands to Control reSpeaker XVF3800 USB Mic Array with XIAO ESP32S3",
-      "date": "2026-08-21",
-      "title_cn": "使用 I2C 命令通过 XIAO ESP32S3 控制 reSpeaker XVF3800 USB Mic Array",
-      "title_ja": "I2C コマンドを使用して XIAO ESP32S3 で reSpeaker XVF3800 USB Mic Array を制御する",
-      "title_es": "Uso de comandos I2C para controlar la reSpeaker XVF3800 USB Mic Array con XIAO ESP32S3",
-      "title_pt": "Usando comandos I2C para controlar o reSpeaker XVF3800 USB Mic Array com XIAO ESP32S3"
+      "path": "/sensecap_watcher_for_muse",
+      "image": "https://files.seeedstudio.com/wiki/Watcher_Muse/muse_watcher_scene_ready.webp",
+      "title": "SenseCAP Watcher for Muse",
+      "date": "2026-12-03",
+      "title_cn": "适用于 Muse 的 SenseCAP Watcher",
+      "title_ja": "Muse 向け SenseCAP Watcher",
+      "title_es": "SenseCAP Watcher para Muse",
+      "title_pt": "SenseCAP Watcher para Muse"
     },
     {
-      "path": "/recamera_jetson_vlm_gateway",
-      "image": "https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp",
-      "title": "Build a reCamera and NVIDIA Jetson VLM Event Gateway",
-      "date": "2026-08-20",
-      "title_cn": "构建 reCamera 与 NVIDIA Jetson VLM 事件网关",
-      "title_ja": "reCamera と NVIDIA Jetson で VLM イベントゲートウェイを構築する",
-      "title_es": "Crea una pasarela de eventos VLM con reCamera y NVIDIA Jetson",
-      "title_pt": "Criar um Gateway de Eventos VLM com reCamera e NVIDIA Jetson"
+      "path": "/rebot_t701_ht_ros2",
+      "image": "https://raw.githubusercontent.com/Welt-liu/T701_ROS2_SDK/main/assets/docs/rviz_overview.png",
+      "title": "reBot Arm T701 HT ROS 2 SDK",
+      "date": "12/03/2026",
+      "title_cn": "reBot Arm T701 HT ROS 2 SDK",
+      "title_ja": "reBot Arm T701 HT ROS 2 SDK",
+      "title_es": "SDK de ROS 2 para reBot Arm T701 HT",
+      "title_pt": "SDK ROS 2 do reBot Arm T701 HT"
     }
   ],
   [
     {
-      "path": "/jetson_fisheye_surround_view_demo",
-      "image": "https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_01.gif",
-      "title": "Build a Four-Camera Fisheye Surround View Demo on Jetson AGX Thor",
-      "date": "2026-08-18",
-      "title_cn": "在 Jetson AGX Thor 上构建四摄像头鱼眼环视演示",
-      "title_ja": "Jetson AGX Thor 上で 4 台の魚眼カメラによるサラウンドビュー デモを構築する",
-      "title_es": "Crea una demo de vista envolvente con ojo de pez y cuatro cámaras en Jetson AGX Thor",
-      "title_pt": "Crie uma Demonstração de Visão Surround com Quatro Câmeras Olho de Peixe no Jetson AGX Thor"
+      "path": "/so_arm101_google_deepmind_plugin_control",
+      "image": "https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp",
+      "title": "SO-101 with Google Antigravity and DeepMind AI Agent",
+      "date": "2026-12-02",
+      "title_cn": "SO-101 与 Google Antigravity：DeepMind AI Agent 自动标定与抓取",
+      "title_ja": "Google Antigravity と DeepMind AI エージェントによる SO-101 の制御",
+      "title_es": "SO-101 con Google Antigravity y un agente de IA de DeepMind",
+      "title_pt": "SO-101 com Google Antigravity e agente de IA DeepMind"
     },
     {
-      "path": "/recamera_deploy_monocular_depth",
-      "image": "https://files.seeedstudio.com/wiki/solution/recamera/recamera-fastdepth-indoor-office-result.png",
-      "title": "Deploy Monocular Depth Estimation on reCamera (FastDepth, INT8)",
-      "date": "2026-08-18",
-      "title_cn": "在 reCamera 上部署单目深度估计（FastDepth，INT8）",
-      "title_ja": "reCamera で単眼深度推定をデプロイする (FastDepth, INT8)",
-      "title_es": "Desplegar Estimación de Profundidad Monocular en reCamera (FastDepth, INT8)",
-      "title_pt": "Implantar Estimação de Profundidade Monocular na reCamera (FastDepth, INT8)"
+      "path": "/epaper_work_with_muse",
+      "image": "https://files.seeedstudio.com/wiki/reterminal_e10xx/img/44.webp",
+      "title": "Work with Muse",
+      "date": "2026-12-01",
+      "title_cn": "与 Muse 配合使用",
+      "title_ja": "Muse と連携する",
+      "title_es": "Trabajar con Muse",
+      "title_pt": "Trabalhe com o Muse"
     }
   ],
   [
     {
-      "path": "/install_ubuntu_on_sensecap_m4",
-      "image": "https://www.sensecapmx.com/wp-content/uploads/2022/12/Pasted-into-Overview.png",
-      "title": "Install Ubuntu on SenseCAP M4 via USB",
-      "date": "2026-08-18",
-      "title_cn": "通过 USB 在 SenseCAP M4 上安装 Ubuntu",
-      "title_ja": "USB 経由で SenseCAP M4 に Ubuntu をインストールする",
-      "title_es": "Instalar Ubuntu en SenseCAP M4 vía USB",
-      "title_pt": "Instalar o Ubuntu no SenseCAP M4 via USB"
+      "path": "/reticulum_l2_pro_reticulous",
+      "image": "https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/L2First.png",
+      "title": "Reticulum on the L2 Pro with Reticulous",
+      "date": "2026-11-27",
+      "title_cn": "在 L2 Pro 上使用 Reticulum 与 Reticulous",
+      "title_ja": "Reticulous を使った L2 Pro 上の Reticulum",
+      "title_es": "Reticulum en el L2 Pro con Reticulous",
+      "title_pt": "Reticulum no L2 Pro com Reticulous"
     },
     {
-      "path": "/rebot_arm_b601_dm_isaacsim",
-      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm_isaacsim.png",
-      "title": "Simulating reBot-B601-DM with Isaac Sim",
-      "date": "2026-08-17T00:00:00.000Z",
-      "title_cn": "通过 Isaacsim 仿真 reBot-B601-DM",
-      "title_ja": "Isaac Sim を使用した reBot-B601-DM のシミュレーション",
-      "title_es": "Simulación de reBot-B601-DM con Isaac Sim",
-      "title_pt": "Simulando o reBot-B601-DM com Isaac Sim"
+      "path": "/wio_lr2021_dev_kit_zephyr_getting_started",
+      "image": "https://files.seeedstudio.com/wiki/Wio-LR2021_Dev_Kit/img/1-100038329-Wio-LR2021-Dev-Kit.webp",
+      "title": "Develop with Zephyr on the Wio-LR2021 Dev Kit",
+      "date": "2026-11-26",
+      "title_cn": "在 Wio-LR2021 Dev Kit 上使用 Zephyr 进行开发",
+      "title_ja": "Wio-LR2021 Dev Kit で Zephyr を使って開発する",
+      "title_es": "Desarrolla con Zephyr en el Wio-LR2021 Dev Kit",
+      "title_pt": "Desenvolva com Zephyr no Wio-LR2021 Dev Kit"
     }
   ],
   [
     {
-      "path": "/ai_robotics_recomputer_rugged_j401_hardware_and_interface_usage",
-      "image": "https://files.seeedstudio.com/wiki/rugged_J401/interface/1.png",
-      "title": "reComputer Rugged J401 Hardware and Interface Usage",
-      "date": "2026-08-14",
-      "title_cn": "reComputer Rugged J401 硬件与接口使用",
-      "title_ja": "reComputer Rugged J401 ハードウェアおよびインターフェースの使用方法",
-      "title_es": "Uso de hardware e interfaces de reComputer Rugged J401",
-      "title_pt": "Uso de Hardware e Interfaces do reComputer Rugged J401"
+      "path": "/meshtastic_long_text_transmission",
+      "image": "https://files.seeedstudio.com/wiki/SenseCAP/oshimesh/Oshifirst.png",
+      "title": "Long Text Transmission with OSHI Mesh on SenseCAP T1000-E",
+      "date": "2026-11-25",
+      "title_cn": "使用 SenseCAP T1000-E 和 OSHI Mesh 实现长文本传输",
+      "title_ja": "SenseCAP T1000-E と OSHI Mesh を使用した長文メッセージの送信",
+      "title_es": "Transmisión de textos largos con OSHI Mesh en SenseCAP T1000-E",
+      "title_pt": "Transmissão de textos longos com OSHI Mesh no SenseCAP T1000-E"
     },
     {
-      "path": "/recamera_pro_development_cpp_skill",
-      "image": "https://files.seeedstudio.com/wiki/reCamera-Pro/Secondary_Development/cpp_skill/recamera_skill.png",
-      "title": "Develop reCamera Pro Applications with AI Coding Agents",
-      "date": "2026-08-14",
-      "title_cn": "使用 AI 编码代理开发 reCamera Pro 应用",
-      "title_ja": "AI コーディングエージェントで reCamera Pro アプリケーションを開発する",
-      "title_es": "Desarrolla aplicaciones reCamera Pro con agentes de programación con IA",
-      "title_pt": "Desenvolva aplicações reCamera Pro com agentes de codificação em IA"
+      "path": "/rebot_b601_dm_holoscan_gravity_compensation",
+      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png",
+      "title": "reBot-DM Holoscan5 Gravity Compensation",
+      "date": "2026-11-25",
+      "title_cn": "reBot-DM Holoscan5 重力补偿",
+      "title_ja": "reBot-DM Holoscan5 重力補償",
+      "title_es": "reBot-DM Holoscan5 Compensación de Gravedad",
+      "title_pt": "reBot-DM Holoscan5 Gravity Compensation"
     }
   ],
   [
     {
-      "path": "/rebot_arm_b601_rs_web_simulator_developer_guide",
-      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_web_rs/rebot_rs_web_simulator_en.png",
-      "title": "reBot Arm B601-RS Web Simulator and ROS 2/MuJoCo Developer Guide",
-      "date": "2026-08-13",
-      "title_cn": "reBot Arm B601-RS Web 仿真器与 ROS 2/MuJoCo 开发者教程",
-      "title_ja": "reBot Arm B601-RS Web シミュレータおよび ROS 2/MuJoCo 開発者ガイド",
-      "title_es": "Guía para Desarrolladores del Simulador Web de reBot Arm B601-RS y ROS 2/MuJoCo",
-      "title_pt": "Guia de Desenvolvimento do Simulador Web e ROS 2/MuJoCo do reBot Arm B601-RS"
+      "path": "/respeaker_44mm_xiao_i2c_display",
+      "image": "https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_case.png",
+      "title": "I2C OLED Display for reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus",
+      "date": "2026-11-25",
+      "title_cn": "适用于搭载 XIAO ESP32-S3 Plus 的 reSpeaker XVF3800 44mm 的 I2C OLED 显示屏",
+      "title_ja": "XIAO ESP32-S3 Plus 搭載 reSpeaker XVF3800 44mm 用 I2C OLED ディスプレイ",
+      "title_es": "Pantalla OLED I2C para reSpeaker XVF3800 de 44 mm con XIAO ESP32-S3 Plus",
+      "title_pt": "Display OLED I2C para reSpeaker XVF3800 44mm com XIAO ESP32-S3 Plus"
     },
     {
-      "path": "/respeaker_clip_service_integration",
-      "image": "https://files.seeedstudio.com/wiki/reSpeaker_Clip/clip-banner.jpg",
-      "title": "Integrate reSpeaker Clip into Your Service",
-      "date": "2026-08-07",
-      "title_cn": "将 reSpeaker Clip 集成到你的服务中",
-      "title_ja": "reSpeaker Clip をサービスに統合する",
-      "title_es": "Integra reSpeaker Clip en tu servicio",
-      "title_pt": "Integre o reSpeaker Clip ao Seu Serviço"
+      "path": "/xiao_nrf54l15_nfc",
+      "image": "https://files.seeedstudio.com/wiki/XIAO_nRF54L15/NFC/10.gif",
+      "title": "NFC for Seeed Studio XIAO nRF54L15 Series",
+      "date": "2026-11-25",
+      "title_cn": "Seeed Studio XIAO nRF54L15 系列的 NFC",
+      "title_ja": "Seeed Studio XIAO nRF54L15 シリーズ向け NFC",
+      "title_es": "NFC para Seeed Studio XIAO nRF54L15 Serie",
+      "title_pt": "NFC para Seeed Studio XIAO nRF54L15 Series"
     }
   ]
 ];

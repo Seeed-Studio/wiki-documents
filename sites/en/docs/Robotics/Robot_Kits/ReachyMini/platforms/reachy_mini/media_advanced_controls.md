@@ -1,5 +1,6 @@
 ---
 description: Advanced settings for fine-tuning Reachy Mini's camera and microphone array including libcamerasrc controls, GStreamer configuration, and XMOS XVF3800 audio parameters.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Advanced Media Controls
 slug: /reachymini_platforms_reachy_mini_media_advanced_controls
 keywords:
@@ -19,7 +20,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-02-28'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_platforms_reachy_mini_media_advanced_controls/
 ---
 

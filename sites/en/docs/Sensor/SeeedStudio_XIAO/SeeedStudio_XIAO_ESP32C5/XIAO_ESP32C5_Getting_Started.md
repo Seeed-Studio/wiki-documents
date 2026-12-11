@@ -7,11 +7,11 @@ keywords:
 image: https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/Seeed-Studio-XIAO-ESP32C5_1.webp
 slug: /xiao_esp32c5_getting_started
 last_update:
-  date: 7/9/2026
+  date: 12/01/2026
   author: Zeller
   sidebar_position: 0
 createdAt: '2025-12-15'
-updatedAt: '2026-07-09'
+updatedAt: '2026-09-11'
 url: https://wiki.seeedstudio.com/xiao_esp32c5_getting_started/
 ---
 ## Introduction
@@ -122,6 +122,10 @@ url: https://wiki.seeedstudio.com/xiao_esp32c5_getting_started/
 
 ## Hardware overview
 
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=c5" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
+
 ### Front
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/XIAO_ESP32-C5_front_pinout.png" style={{width:1000, height:'auto'}}/></div>
@@ -145,9 +149,9 @@ url: https://wiki.seeedstudio.com/xiao_esp32c5_getting_started/
 | D5                     | SCL        | GPIO24    |                          | GPIO, I2C Clock              |
 | D6                     | TX         | GPIO11    |                          | GPIO, UART Transmit          |
 | D7                     | RX         | GPIO12    |                          | GPIO, UART Receive           |
-| D8                     | SCK        | GPIO8     | TOUCH7                   | GPIO, SPI Clock              |
-| D9                     | MISO       | GPIO9     | TOUCH8                   | GPIO, SPI Data               |
-| D10                    | MOSI       | GPIO10    | TOUCH9                   | GPIO, SPI Data               |
+| D8                     | SCK        | GPIO8     |                          | GPIO, SPI Clock              |
+| D9                     | MISO       | GPIO9     |                          | GPIO, SPI Data               |
+| D10                    | MOSI       | GPIO10    |                          | GPIO, SPI Data               |
 | MTDO                   |            | GPIO5     | LP_UART_TXD, LP_GPIO5    | JTAG                         |
 | MTDI                   |            | GPIO3     | LP_I2C_SCL, LP_GPIO3     | JTAG, ADC                    |
 | MTCK                   |            | GPIO4     | LP_UART_RXD, LP_GPIO4    | JTAG, ADC                    |
@@ -333,6 +337,15 @@ Please be careful not to short-circuit the positive and negative terminals and b
 1. Please use qualified batteries that meet the specifications.
 2. XIAO can be connected to your computer device via data cable while using the battery, rest assured that XIAO has a built-in circuit protection chip, which is safe.
 3. When XIAO ESP32-C5 is powered by a battery, the **C LED** will light up. You can use this as a basis for determining whether charging management has been carried out.
+
+:::note
+
+**Expansion Board Battery Power Limitation**
+
+When the XIAO ESP32-C5 is plugged into the [XIAO Expansion Board](https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html), powering only the expansion board’s JST connector with a 3.7 V LiPo battery **cannot supply stable power to the C5**.
+
+This happens because the 3.3 V regulated output from the expansion board connects to the C5’s `3V3_OUT` pin, which is a power output pin with reverse-current protection.
+:::
 
 ### Check the battery voltage
 

@@ -1,5 +1,6 @@
 ---
 description: Guide for developers to install Reachy Mini daemon from a specific GitHub branch for testing new features and bug fixes.
+image: https://files.seeedstudio.com/wiki/robotics/Reachymini/reachymini-demo/reachymini-soarm.webp
 title: Install Daemon from Specific Branch
 slug: /reachymini_platforms_reachy_mini_install_daemon_from_branch
 keywords:
@@ -16,7 +17,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-02-27'
-updatedAt: '2026-05-18'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/reachymini_platforms_reachy_mini_install_daemon_from_branch/
 ---
 
