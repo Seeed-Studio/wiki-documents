@@ -32,21 +32,14 @@ The installed module determines the available connections: **J6015 / T5000 suppo
 
 ## Hardware Overview
 
-<div className="jetson-product-hardware-gallery">
+<div className="jetson-product-hardware-gallery jetson-product-hardware-gallery--two">
   <figure>
-    {/* TODO: Add the J601 complete-system front-view image when uploaded. */}
-    <div style={{aspectRatio: '16 / 9'}} aria-hidden="true" />
-    <figcaption>Front View</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/other/J601-side1.png" alt="reComputer J601 side 1" loading="lazy" />
+    <figcaption>Side 1</figcaption>
   </figure>
   <figure>
-    {/* TODO: Add the J601 complete-system rear-view image when uploaded. */}
-    <div style={{aspectRatio: '16 / 9'}} aria-hidden="true" />
-    <figcaption>Rear View</figcaption>
-  </figure>
-  <figure>
-    {/* TODO: Add the J601 complete-system side-view image when uploaded. */}
-    <div style={{aspectRatio: '16 / 9'}} aria-hidden="true" />
-    <figcaption>Side View</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/other/J601-side2.png" alt="reComputer J601 side 2" loading="lazy" />
+    <figcaption>Side 2</figcaption>
   </figure>
 </div>
 
