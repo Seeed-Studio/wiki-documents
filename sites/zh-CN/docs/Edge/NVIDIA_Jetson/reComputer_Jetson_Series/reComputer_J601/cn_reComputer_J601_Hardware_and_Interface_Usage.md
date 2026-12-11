@@ -1,12 +1,12 @@
 ---
 description: 在 reComputer J601 整机上连接并检查 USB、以太网、GMSL 摄像头、CAN、串行设备和扩展模块。
-title: reComputer J601 硬件与输入输出
+title: reComputer J601 硬件与 I/O
 keywords:
   - reComputer J601
   - Jetson AGX Thor
   - 硬件
   - 接口
-  - 机器人技术
+  - 机器人
 image: https://files.seeedstudio.com/wiki/other/recomputer-j6015-cover.png
 slug: /jetson/recomputer_j601/hardware_and_interface_usage
 last_update:
@@ -20,33 +20,26 @@ url: https://wiki.seeedstudio.com/cn/jetson/recomputer_j601/hardware_and_interfa
 import JetsonProductDocNav from '@site/src/components/jetson/JetsonProductDocNav';
 import {recomputerJ601DocNav} from '@site/src/data/jetson/productDocNavigation';
 
-# reComputer J601 硬件与输入输出
+# reComputer J601 硬件与 I/O
 
 <JetsonProductDocNav {...recomputerJ601DocNav} />
 
 <div className="jetson-product-page">
 
-reComputer J601 整机使用 J601 载板。本页面介绍如何在组装好的计算机上连接外设和检查接口。有关配置选项、规格、电源要求和完整烧录流程，请参阅[快速入门](/cn/jetson/recomputer_j601/getting_started/)。
+reComputer J601 整机采用 J601 载板。本页面介绍如何在组装好的计算机上连接外设和检查接口。有关配置选项、规格、电源要求和完整烧录流程，请参阅[快速入门](/cn/jetson/recomputer_j601/getting_started/)。
 
 可用连接取决于安装的模块：**J6015 / T5000 支持四个 10GbE 端口和四个隔离 CAN 接口；J6014 / T4000 支持三个 10GbE 端口和两个隔离 CAN 接口**。
 
 ## 硬件概览
 
-<div className="jetson-product-hardware-gallery">
+<div className="jetson-product-hardware-gallery jetson-product-hardware-gallery--two">
   <figure>
-    {/* TODO: Add the J601 complete-system front-view image when uploaded. */}
-    <div style={{aspectRatio: '16 / 9'}} aria-hidden="true" />
-    <figcaption>正视图</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/other/J601-side1.png" alt="reComputer J601 side 1" loading="lazy" />
+    <figcaption>侧面 1</figcaption>
   </figure>
   <figure>
-    {/* TODO: Add the J601 complete-system rear-view image when uploaded. */}
-    <div style={{aspectRatio: '16 / 9'}} aria-hidden="true" />
-    <figcaption>后视图</figcaption>
-  </figure>
-  <figure>
-    {/* TODO: Add the J601 complete-system side-view image when uploaded. */}
-    <div style={{aspectRatio: '16 / 9'}} aria-hidden="true" />
-    <figcaption>侧视图</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/other/J601-side2.png" alt="reComputer J601 side 2" loading="lazy" />
+    <figcaption>侧面 2</figcaption>
   </figure>
 </div>
 
@@ -59,17 +52,17 @@ reComputer J601 整机使用 J601 载板。本页面介绍如何在组装好的�
 | 连接有线网络 | [以太网](#以太网) |
 | 连接 GMSL 摄像头 | [GMSL 摄像头](#GMSL-摄像头) |
 | 连接机器人控制器 | [CAN](#CAN) 和[串行接口](#串行接口) |
-| 连接传感器和音频设备 | [传感器输入输出和音频](#传感器-IO-和音频) |
+| 连接传感器和音频设备 | [传感器 I/O 和音频](#传感器-IO-和音频) |
 | 检查存储或添加无线连接 | [存储和扩展](#存储和扩展) |
 | 检查状态指示灯或重新烧录 | [指示灯和恢复](#指示灯和恢复) |
 
-连接排针或安装扩展模块之前，请关闭系统并断开电源。下文中的 **J4** 和 **J31** 等连接器名称指载板内部连接器。外部连接请参照机箱标签，内部接线请参照链接中的载板引脚定义。
+连接排针或安装扩展模块之前，请关闭系统并断开电源。下文中的 **J4** 和 **J31** 等连接器名称用于标识载板内部连接器。外部连接请参照机箱标签，内部接线请参照链接中的载板引脚定义。
 
 ## 电源和显示
 
 将兼容的 **19–48 V 直流**电源连接到 **XT30** 电源输入端。将显示器连接到 **HDMI 2.1** 输出端，并将键盘和鼠标连接到 USB Type-A 端口，以便进行本地设置。
 
-运行期间，请保持机箱风扇进风口和通风口畅通。
+运行期间，请保持机箱的风扇进风口和通风口畅通。
 
 ## USB
 
@@ -91,7 +84,7 @@ lsusb -t
 lsblk -f
 ```
 
-`lsblk -f` 有助于识别 USB 存储设备。要使用临时文件进行吞吐量测试，请参阅 [J601 USB 速度测试](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#USB-32-速度测试)。
+`lsblk -f` 有助于识别 USB 存储设备。有关临时文件吞吐量测试，请参阅 [J601 USB 速度测试](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#USB-32-速度测试)。
 
 ### 调试控制台
 
@@ -108,7 +101,7 @@ sudo minicom -D /dev/ttyUSB0 -b 115200
 
 ## 以太网
 
-J6015 / T5000 提供**四个 10GbE RJ45 连接**；J6014 / T4000 提供**三个**。将待测端口连接到合适的对端系统，并确定其 Linux 接口：
+J6015 / T5000 提供**四个 10GbE RJ45 连接端口**；J6014 / T4000 提供**三个**。将待测端口连接到合适的对端系统，并识别其 Linux 接口：
 
 ```bash
 ip -br link
@@ -134,7 +127,7 @@ iperf3 -c <server_ip> -B <bind_ip> -R
 
 ## GMSL 摄像头
 
-J601 平台通过两块 GMSL 扩展板和 Mini-Fakra 连接支持最多 **8 个 GMSL2 摄像头**。请使用与已安装的扩展硬件和 BSP 兼容的摄像头、分线电缆和驱动程序。
+J601 平台通过两块 GMSL 扩展板和 Mini-Fakra 连接支持最多**八个 GMSL2 摄像头**。请使用与已安装的扩展硬件和 BSP 兼容的摄像头、分线电缆和驱动程序。
 
 断开电源后，将摄像头连接到 GMSL 扩展连接器。启动后，检查视频设备：
 
@@ -146,7 +139,7 @@ ls /dev/video*
 
 ## CAN
 
-J6015 / T5000 支持**四个隔离 CAN FD 接口**。J6014 / T4000 支持**两个**。选择一对接口之前，请先确定 BSP 提供的接口：
+J6015 / T5000 支持**四个隔离 CAN FD 接口**。J6014 / T4000 支持**两个**。选择一对接口之前，请先识别 BSP 提供的接口：
 
 ```bash
 ip -details link show type can
@@ -161,11 +154,11 @@ ip -details link show type can
 | CAN2 | J28 | GND | CAN_L | CAN_H | 5V |
 | CAN3 | J25 | GND | CAN_L | CAN_H | 5V |
 
-连接测试接口对时，请对应连接 CAN_H、CAN_L 和地线，并在总线两端各接入 120Ω 终端电阻。每个连接器的引脚 4 均为 **5V 电源输出**。有关终端电阻控制 GPIO、CAN FD 配置和综合测试脚本，请参阅 [J601 CAN 指南](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#CAN)。
+连接测试接口对时，请将 CAN_H、CAN_L 和地线分别对应连接，并在总线两端各接入一个 120Ω 终端电阻。每个连接器的引脚 4 均为 **5V 电源输出**。有关终端电阻控制 GPIO、CAN FD 配置和完整测试脚本，请参阅 [J601 CAN 指南](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#CAN)。
 
 ### 经典 CAN 测试
 
-按照上述说明连接 CAN0 和 CAN1，然后安装工具并将两个接口均配置为 500 kbit/s：
+按照上述说明连接 CAN0 和 CAN1，然后安装工具并将两个接口配置为 500 kbit/s：
 
 ```bash
 sudo apt update
@@ -198,11 +191,11 @@ cansend can0 123#DEADBEEF
 | --- | --- | --- |
 | DB9 RS-232/422/485 | J2 | `/dev/ttyAMA9`；通信前选择匹配的硬件模式 |
 | 专用隔离 RS-485 | J24 | 按照专用 RS-485 指南进行端口设置和测试 |
-| UART | JST 排针 | 参考示例中使用 `/dev/ttyTHS1`，波特率为 115200 |
+| UART | JST 排针 | `/dev/ttyTHS1`，参考示例中使用 115200 波特率 |
 
 ### DB9 RS-232 / RS-422 / RS-485
 
-DB9 引脚分配随所选通信模式而变化。断开电源后，根据 [DB9 引脚定义和模式说明](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#DB9)设置载板模式开关并连接外部设备。该指南还提供各模式的收发器使能命令和终端测试方法。
+DB9 引脚分配随所选通信模式而变化。断开电源后，设置载板模式开关，并按照 [DB9 引脚定义和模式说明](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#DB9)连接外部设备。该指南还提供了各模式的收发器使能命令和终端测试方法。
 
 ### 专用 RS-485
 
@@ -210,19 +203,19 @@ DB9 引脚分配随所选通信模式而变化。断开电源后，根据 [DB9 �
 
 ### UART
 
-使用兼容的 USB 转 TTL 适配器时，请交叉连接 **TX 到 RX**、**RX 到 TX**，并连接 **GND 到 GND**。接线前请检查信号电压和引脚定义。[J601 UART 指南](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#UART)包含使用 `/dev/ttyTHS1` 的 Python 串行测试。
+使用兼容的 USB 转 TTL 适配器时，将 **TX 连接到 RX**、**RX 连接到 TX**，并将 **GND 连接到 GND**。接线前请检查信号电压和引脚定义。[J601 UART 指南](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#UART)包含一个使用 `/dev/ttyTHS1` 的 Python 串行测试示例。
 
-## 传感器输入输出和音频
+## 传感器 I/O 和音频
 
 | 接口 | 载板连接器 | 用途和详细说明 |
 | --- | --- | --- |
 | I2C | J12 | 3.3V 传感器连接；[引脚定义和 I2C 总线检查](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#I2C) |
 | I2S | J14 | 3.3V 音频信号；[引脚定义和音频配置](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#I2S) |
-| 4× GPI | J20 | 3.3V 数字输入；[GPIO 接线和命令](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#GPIO-GPI/GPO) |
-| 4× GPO | J17 | 3.3V 数字输出；[GPIO 接线和命令](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#GPIO-GPI/GPO) |
+| 4× GPI | J20 | 3.3V 数字输入；[GPIO 接线和命令](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#GPIO-GPIGPO) |
+| 4× GPO | J17 | 3.3V 数字输出；[GPIO 接线和命令](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#GPIO-GPIGPO) |
 | 模拟音频 | 音频输入 / 输出 | 机箱上的麦克风输入和音频输出 |
 
-J601 V1.0 原理图将 **GPO 标识为 J17**，将 **I2S 标识为 J14**。接线前请根据板卡版本确认连接器标签。
+J601 V1.0 原理图将 **GPO 标识为 J17**，将 **I2S 标识为 J14**。接线前请根据您的电路板版本确认连接器标签。
 
 在目标设备上枚举 I2C 总线并检查 GPIO 映射：
 
@@ -251,11 +244,11 @@ findmnt /
 
 内部 **M.2 Key E** 插槽支持兼容的 **M.2 2230 Wi-Fi/蓝牙模块**。请在断开电源的情况下安装模块并连接天线。驱动程序和固件取决于所用模块。
 
-[J601 Wi-Fi/蓝牙指南](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#M2-Key-E)包含一个 RTL8822CE 示例。仅在安装了该模块时才执行这些固件命令。
+[J601 Wi-Fi/蓝牙指南](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#M2-Key-E)包含一个 RTL8822CE 示例。仅在安装该模块时才使用其中的固件命令。
 
 ### 蜂窝网络连接
 
-内部 **M.2 Key B** 插槽支持兼容的 **4G/5G 模块**。使用蜂窝网络还需要合适的天线、适用时需要 SIM 卡和服务套餐，以及模块专用的驱动程序和配置。有关参考安装步骤和 AT 命令操作流程，请参阅 [J601 蜂窝模块指南](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#5G-模块-M2-Key-B)。
+内部 **M.2 Key B** 插槽支持兼容的 **4G/5G 模块**。使用蜂窝网络还需要合适的天线、适用时所需的 SIM 卡和服务套餐，以及模块专用的驱动程序和配置。有关参考安装方法和 AT 命令操作流程，请参阅 [J601 蜂窝模块指南](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#5G-模块-M2-Key-B)。
 
 ## 指示灯与恢复
 
@@ -267,11 +260,11 @@ findmnt /
 
 有关 RGB LED 控制示例，请参阅 [J601 RGB LED](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#RGB)。
 
-使用细针穿过标有 **REC** 的针孔，按住凹陷的 **RECOVERY** 按钮，同时连接 **Device** USB Type-C 接口，即可进入强制恢复模式。有关上电顺序和模块专用 USB ID，请按照图示的[恢复和烧录流程](/cn/jetson/recomputer_j601/getting_started/#烧录-JetPack)操作。
+通过标有 **REC** 的针孔，使用细针按住凹陷的 **RECOVERY** 按钮，同时连接 **Device** USB Type-C 接口，即可进入强制恢复模式。有关上电顺序和各模块对应的 USB ID，请参照图示的[恢复和烧录流程](/cn/jetson/recomputer_j601/getting_started/#烧录-JetPack)。
 
 ## 资源
 
-请通过[快速入门资源合集](/cn/jetson/recomputer_j601/getting_started/#资源)获取载板数据手册、原理图、机械模型和 BSP 源代码。
+请通过[快速入门资源合集](/cn/jetson/recomputer_j601/getting_started/#资源)获取载板数据手册、原理图、机械模型和 BSP 源码。
 
 ## 技术支持与产品讨论
 

@@ -15,6 +15,7 @@ last_update:
 ---
 
 import '/src/css/rebot-wiki-style.css';
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -31,16 +32,7 @@ import TabItem from '@theme/TabItem';
   />
 </div>
 
-<div className="rebot-buy-button-group">
-  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
-  <a className="rebot-buy-button" href="https://detail.tmall.com/item.htm?id=1097802431280" target="_blank" rel="noopener noreferrer">
-    <span>点击立即获取</span>
-    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
-      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
-      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
-    </svg>
-  </a>
-</div>
+<ArmPurchaseButtons product="T701-HT" tmallUrl="https://detail.tmall.com/item.htm?id=1097802431280" />
 
 <GitHubStarButton
   owner="Seeed-Projects"
