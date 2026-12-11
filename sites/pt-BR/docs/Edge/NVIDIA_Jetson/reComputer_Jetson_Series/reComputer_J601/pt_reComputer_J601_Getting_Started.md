@@ -32,11 +32,11 @@ import {recomputerJ601DocNav} from '@site/src/data/jetson/productDocNavigation';
   <div>
     <span className="jetson-product-eyebrow">Robótica e IA física · NVIDIA Jetson AGX Thor</span>
     <h2>Leve o Jetson AGX Thor ao seu sistema de robótica</h2>
-    <p>O reComputer J601 é um computador de IA de borda com gabinete, baseado na placa de suporte J601 e no NVIDIA Jetson AGX Thor. Suas configurações T5000 e T4000 combinam conectividade para várias câmeras, Ethernet de alta velocidade e E/S isolada para robótica, permitindo o desenvolvimento de percepção, fusão de sensores e IA incorporada.</p>
+    <p>O reComputer J601 é um computador de IA de borda com gabinete, baseado na placa portadora J601 e no NVIDIA Jetson AGX Thor. Suas configurações T5000 e T4000 combinam conectividade para várias câmeras, Ethernet de alta velocidade e E/S isolada para robótica, permitindo o desenvolvimento de percepção, fusão de sensores e IA incorporada.</p>
     <div className="jetson-product-actions">
       {/* TODO: Replace the store search with the complete-system product URL when available. */}
       <a className="jetson-product-button" href="https://www.seeedstudio.com/catalogsearch/result/?q=reComputer%20J6015" target="_blank" rel="noopener noreferrer">Compre agora · reComputer J6015 ↗</a>
-      <a className="jetson-product-button jetson-product-button--secondary" href="#gravar-jetpack">Comece com o JetPack ↓</a>
+      <a className="jetson-product-button jetson-product-button--secondary" href="#flash-jetpack">Comece com o JetPack ↓</a>
     </div>
   </div>
   <div className="jetson-product-hero-media">
@@ -47,13 +47,13 @@ import {recomputerJ601DocNav} from '@site/src/data/jetson/productDocNavigation';
 <div className="jetson-product-fact-grid">
   <div className="jetson-product-fact"><strong>Até 2070 TFLOPS</strong><span>Desempenho de IA com um módulo Jetson AGX Thor T5000</span></div>
   <div className="jetson-product-fact"><strong>Até 4× 10GbE</strong><span>Quatro portas RJ45 com T5000; três com T4000</span></div>
-  <div className="jetson-product-fact"><strong>Até 8× GMSL2</strong><span>Entrada para várias câmeras por meio de duas placas de expansão GMSL</span></div>
+  <div className="jetson-product-fact"><strong>Até 8× GMSL2</strong><span>Entrada para várias câmeras por meio de duas placas de extensão GMSL</span></div>
   <div className="jetson-product-fact"><strong>19–48 V CC</strong><span>Entrada de ampla faixa por meio de um conector de alimentação XT30</span></div>
 </div>
 
 ## Escolha sua configuração Jetson
 
-Escolha a configuração que atende aos seus requisitos de processamento e conectividade. **O J6015 usa o Jetson AGX Thor T5000**, enquanto **o J6014 usa o Jetson AGX Thor T4000**. Ao regravar, escolha o pacote BSP correspondente ao módulo instalado no sistema.
+Escolha a configuração que atende aos seus requisitos de computação e conectividade. **O J6015 usa o Jetson AGX Thor T5000**, enquanto **o J6014 usa o Jetson AGX Thor T4000**. Ao regravar, escolha o pacote BSP correspondente ao módulo instalado no sistema.
 
 <div className="jetson-product-variant-grid">
   <article className="jetson-product-variant-card">
@@ -75,11 +75,11 @@ Referências dos módulos: [NVIDIA Jetson AGX Thor T5000](https://www.seeedstudi
 ## Por que escolher o reComputer J601
 
 <div className="jetson-product-feature-grid">
-  <div className="jetson-product-feature"><strong>Percepção com várias câmeras</strong><span>As placas de expansão GMSL suportam até oito câmeras GMSL2 para percepção do entorno e fusão de sensores.</span></div>
-  <div className="jetson-product-feature"><strong>Rede de alta velocidade</strong><span>Até quatro conexões RJ45 10GbE transportam dados entre sensores, nós de processamento e sistemas de desenvolvimento.</span></div>
+  <div className="jetson-product-feature"><strong>Percepção com várias câmeras</strong><span>As placas de extensão GMSL suportam até oito câmeras GMSL2 para percepção do entorno e fusão de sensores.</span></div>
+  <div className="jetson-product-feature"><strong>Rede de alta velocidade</strong><span>Até quatro conexões RJ45 10GbE transportam dados entre sensores, nós de computação e sistemas de desenvolvimento.</span></div>
   <div className="jetson-product-feature"><strong>E/S para robótica</strong><span>CAN FD isolado, RS-232/422/485, I2C, I2S e E/S digital conectam controladores, sensores e atuadores.</span></div>
-  <div className="jetson-product-feature"><strong>Expansão modular</strong><span>M.2 Key M suporta um SSD NVMe 2280; Key E e Key B suportam módulos Wi-Fi/Bluetooth e 4G/5G compatíveis.</span></div>
-  <div className="jetson-product-feature"><strong>Conectividade para desenvolvimento</strong><span>Quatro portas USB 3.2 tipo A e HDMI 2.1 conectam periféricos e uma tela, com portas USB-C separadas para depuração e recuperação.</span></div>
+  <div className="jetson-product-feature"><strong>Expansão modular</strong><span>O M.2 Key M suporta um SSD NVMe 2280; o Key E e o Key B suportam módulos Wi-Fi/Bluetooth e 4G/5G compatíveis.</span></div>
+  <div className="jetson-product-feature"><strong>Conectividade para desenvolvimento</strong><span>Quatro portas USB 3.2 tipo A e uma porta HDMI 2.1 conectam periféricos e uma tela, com portas USB-C separadas para depuração e recuperação.</span></div>
   <div className="jetson-product-feature"><strong>Fluxos de trabalho de IA física</strong><span>Desenvolva no Jetson com frameworks como NVIDIA Isaac, ROS, PyTorch e Hugging Face, seguindo os requisitos de plataforma de cada framework.</span></div>
 </div>
 
@@ -133,7 +133,7 @@ As interfaces a seguir são fornecidas pela plataforma J601. A conectividade Wi-
     </tr>
     <tr>
       <td>Conexão interna do ventilador</td>
-      <td>1x conector de ventilador de 4 pinos (12 V PWM)</td>
+      <td>1x conector de 4 pinos para ventilador (12 V PWM)</td>
     </tr>
     <tr>
       <td>Conexão interna do RTC</td>
@@ -152,12 +152,12 @@ As interfaces a seguir são fornecidas pela plataforma J601. A conectividade Wi-
       <td>2x conectores Mini-Fakra para até 8x câmeras GMSL2</td>
     </tr>
     <tr>
-      <td>Fonte de alimentação</td>
+      <td>Alimentação</td>
       <td>XT30, 19 V a 48 V CC</td>
     </tr>
     <tr>
       <td>JetPack</td>
-      <td>BSP JetPack 7.2 (L4T 39.2.0) disponível neste guia</td>
+      <td>BSP do JetPack 7.2 (L4T 39.2.0) disponível neste guia</td>
     </tr>
   </tbody>
 </table>
@@ -165,21 +165,14 @@ As interfaces a seguir são fornecidas pela plataforma J601. A conectividade Wi-
 
 ## Visão geral do hardware
 
-<div className="jetson-product-hardware-gallery">
+<div className="jetson-product-hardware-gallery jetson-product-hardware-gallery--two">
   <figure>
-    {/* TODO: Add the J601 complete-system front-view image when uploaded. */}
-    <div style={{aspectRatio: '16 / 9'}} aria-hidden="true" />
-    <figcaption>Vista frontal</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/other/J601-side1.png" alt="reComputer J601 side 1" loading="lazy" />
+    <figcaption>Lado 1</figcaption>
   </figure>
   <figure>
-    {/* TODO: Add the J601 complete-system rear-view image when uploaded. */}
-    <div style={{aspectRatio: '16 / 9'}} aria-hidden="true" />
-    <figcaption>Vista traseira</figcaption>
-  </figure>
-  <figure>
-    {/* TODO: Add the J601 complete-system side-view image when uploaded. */}
-    <div style={{aspectRatio: '16 / 9'}} aria-hidden="true" />
-    <figcaption>Vista lateral</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/other/J601-side2.png" alt="reComputer J601 side 2" loading="lazy" />
+    <figcaption>Lado 2</figcaption>
   </figure>
 </div>
 
@@ -189,11 +182,11 @@ As interfaces a seguir são fornecidas pela plataforma J601. A conectividade Wi-
 | ACT / SSD | Verde | Indicador de atividade de armazenamento |
 | USR | RGB | LED de status controlável pelo usuário |
 
-Para pinagens dos conectores, cabeamento, testes de interface e controle do LED RGB, acesse [Hardware e E/S](/pt-br/jetson/recomputer_j601/hardware_and_interface_usage/).
+Para consultar a pinagem dos conectores, as conexões, os testes de interface e o controle do LED RGB, acesse [Hardware e E/S](/pt-br/jetson/recomputer_j601/hardware_and_interface_usage/).
 
 ## Gravar o JetPack
 
-Este procedimento instala o **JetPack 7.2 (L4T 39.2.0)** no SSD NVMe do sistema reComputer J601. O sistema usa o mesmo BSP específico do módulo que a placa de suporte J601. Escolha o BSP para o módulo instalado: **J6015 para T5000** ou **J6014 para T4000**. Ambas as configurações também estão disponíveis no [guia de gravação do JetPack](/pt-br/flash/jetpack_to_selected_product/).
+Este procedimento instala o **JetPack 7.2 (L4T 39.2.0)** no SSD NVMe do sistema reComputer J601. O sistema usa o mesmo BSP específico do módulo que a placa portadora J601. Escolha o BSP correspondente ao módulo instalado: **J6015 para T5000** ou **J6014 para T4000**. Ambas as configurações também estão disponíveis no [guia de gravação do JetPack](/pt-br/flash/jetpack_to_selected_product/).
 
 :::caution
 A gravação apaga os dados no SSD NVMe de destino. Faça backup dos dados importantes antes de começar e mantenha a alimentação e o USB conectados até a conclusão da gravação.
@@ -211,13 +204,13 @@ Prepare os seguintes equipamentos:
 
 - Sistema reComputer J601 com o módulo Jetson AGX Thor T5000 ou T4000 instalado
 - SSD NVMe M.2 2280 instalado no sistema
-- Fonte de alimentação de 19–48 V CC conectada por XT30
+- Fonte de alimentação de 19–48 V CC conectada por meio de XT30
 - PC host físico com Ubuntu **22.04 ou 24.04** e **pelo menos 220 GB** de armazenamento livre
 - Cabo USB tipo C para **dados**
-- Tela HDMI, teclado e mouse para a primeira inicialização
+- Monitor HDMI, teclado e mouse para a primeira inicialização
 
 :::tip
-Um host Ubuntu nativo oferece a experiência de gravação mais confiável. O Seeed Jetson DevelopTool também oferece suporte ao Windows por meio do WSL2; siga o [guia de instalação](/pt-br/jetson_developtool_installation/) para configurar o host.
+Um host com Ubuntu nativo oferece a experiência de gravação mais confiável. O Seeed Jetson DevelopTool também oferece suporte ao Windows por meio do WSL2; siga o [guia de instalação](/pt-br/jetson_developtool_installation/) para configurar o host.
 :::
 
   </div>
@@ -229,16 +222,16 @@ Um host Ubuntu nativo oferece a experiência de gravação mais confiável. O Se
     <h3>Entre no modo de recuperação forçada</h3>
     <p className="jetson-product-step-label">Etapa 2 · Conecte a porta USB-C de recuperação e verifique o módulo</p>
 
-1. Com o sistema desligado, conecte o PC host à **porta USB Type-C Device (recuperação/gravação)** no gabinete. A porta USB Type-C **Debug** é um conector separado. Elas correspondem, respectivamente, a J4 e J3 na placa de expansão interna.
+1. Com o sistema desligado, conecte o PC host à **porta USB Type-C Device (recuperação/gravação)** no gabinete. A porta USB Type-C **Debug** é um conector separado. Elas correspondem a J4 e J3 na placa de suporte interna, respectivamente.
 
    <img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/other/J601-flash-port.png" alt="reComputer J601 front panel with the Device USB-C port highlighted for flashing" loading="lazy" />
 
-2. Insira um pino fino, como uma ferramenta de ejeção de SIM, no orifício identificado como **REC** e mantenha pressionado o botão embutido **RECOVERY** em seu interior.
+2. Insira um pino fino, como uma ferramenta de ejeção de SIM, no orifício identificado como **REC** e mantenha pressionado o botão **RECOVERY** embutido.
 
    <img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/other/J601-recovery-button.png" alt="reComputer J601 rear panel with the REC pinhole highlighted; use a thin pin to press and hold the recovery button inside" loading="lazy" />
 
 3. Enquanto mantém **RECOVERY** pressionado, conecte a fonte de alimentação de 19–48 V CC pelo conector XT30.
-4. Aguarde dois segundos após conectar a alimentação, solte **RECOVERY** e remova o pino.
+4. Aguarde dois segundos após conectar a alimentação, solte **RECOVERY** e retire o pino.
 5. Execute o seguinte comando no host Ubuntu:
 
 ```bash
@@ -261,18 +254,18 @@ Se o ID esperado não aparecer, verifique o cabo de dados e a porta de recupera�
   <span className="jetson-product-step-number">3</span>
   <div className="jetson-product-step-content">
     <h3>Prepare o BSP correspondente</h3>
-    <p className="jetson-product-step-label">Etapa 3 · Escolha a gravação por software ou por linha de comando</p>
+    <p className="jetson-product-step-label">Etapa 3 · Escolha a gravação por software ou linha de comando</p>
 
 <Tabs groupId="j601-flashing-method">
 <TabItem value="software" label="Gravação por software" default>
 
-Instale e abra o [Seeed Jetson DevelopTool](/pt-br/jetson_developtool_installation/) e prepare o firmware:
+Instale e inicie o [Seeed Jetson DevelopTool](/pt-br/jetson_developtool_installation/) e prepare o firmware:
 
 1. Abra **Flash Center** e selecione **reComputer J601** e **JetPack 7.2 (L4T 39.2.0)**.
 
 <img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_07.jpg" alt="Jetson DevelopTool Flash Center with reComputer J601 selected" loading="lazy" />
 
-2. Confirme as conexões de recuperação e alimentação do **sistema completo** da etapa 2. A ilustração de cabeamento da placa de expansão na ferramenta serve como referência para as conexões elétricas; use a porta Device e o botão RECOVERY no sistema.
+2. Confirme as conexões de recuperação e alimentação do **sistema completo** da Etapa 2. A ilustração de conexões da placa de suporte na ferramenta serve como referência para as conexões elétricas; use a porta Device e o botão RECOVERY no sistema.
 
 3. Clique em **Detect Device**, confirme o módulo instalado e clique em **Next**.
 
@@ -390,7 +383,7 @@ sha256sum <downloaded-archive.tar.gz>
 <Tabs groupId="j601-flashing-method">
 <TabItem value="software" label="Gravação por software" default>
 
-Clique em **Start Flash** no Jetson DevelopTool e aguarde até que a interface informe que a gravação foi concluída com sucesso. Mantenha a fonte de alimentação e o cabo de dados USB conectados durante todo o processo.
+Clique em **Start Flash** no Jetson DevelopTool e aguarde até que a interface informe que a gravação foi concluída. Mantenha a fonte de alimentação e o cabo de dados USB conectados durante todo o processo.
 
 </TabItem>
 <TabItem value="command-line" label="Gravação por linha de comando">
@@ -420,7 +413,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --network usb0 recomp
 </TabItem>
 </Tabs>
 
-O comando de gravação geralmente leva de 2 a 10 minutos. Aguarde até que o terminal informe que a gravação foi concluída com sucesso.
+O comando de gravação geralmente leva de 2 a 10 minutos. Aguarde até que o terminal informe que a gravação foi concluída.
 
 <img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Example terminal output after successful Jetson flashing" loading="lazy" />
 
@@ -436,11 +429,11 @@ O comando de gravação geralmente leva de 2 a 10 minutos. Aguarde até que o te
     <h3>Conclua a primeira inicialização</h3>
     <p className="jetson-product-step-label">Etapa 5 · Configure o Ubuntu e verifique suas interfaces</p>
 
-Conecte o monitor HDMI, o teclado e o mouse e conclua a configuração inicial do sistema Ubuntu. Se a tela de configuração não aparecer após a gravação, desligue e ligue o sistema depois que a ferramenta de gravação informar que o processo foi concluído com sucesso.
+Conecte o monitor HDMI, o teclado e o mouse e conclua a configuração inicial do sistema Ubuntu. Se a tela de configuração não aparecer após a gravação, desligue e ligue o sistema depois que a ferramenta de gravação informar que o processo foi concluído.
 
 <img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Example Jetson Ubuntu first-boot configuration screen" loading="lazy" />
 
-Continue em [Hardware e E/S](/pt-br/jetson/recomputer_j601/hardware_and_interface_usage/) para verificar seus periféricos ou abra a [prévia da aplicação](#aplicações). As fontes da árvore de dispositivos e do BSP da placa de expansão da Seeed estão disponíveis em [Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra).
+Prossiga para [Hardware e E/S](/pt-br/jetson/recomputer_j601/hardware_and_interface_usage/) para verificar seus periféricos ou abra a [prévia da aplicação](#aplicações). As fontes da árvore de dispositivos e do BSP da placa de suporte da Seeed estão disponíveis em [Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra).
 
   </div>
 </section>
@@ -497,7 +490,7 @@ Use estes recursos para o desenvolvimento da placa portadora interna J601 e do B
     <span className="jetson-product-resource-copy"><strong>Casos de sucesso Jetson</strong><small>Exemplos de implantação em aplicações de IA na borda</small></span>
     <span className="jetson-product-resource-arrow" aria-hidden="true">↗</span>
   </a>
-  <a className="jetson-product-resource-card" href="https://files.seeedstudio.com/wiki/reComputer-Jetson/seeed_jetson_agx_new_series.pdf" target="_blank" rel="noopener noreferrer">
+  <a className="jetson-product-resource-card" href="https://files.seeedstudio.com/wiki/Seeed_Jetson/seeed_jetson_agx_new_series.pdf" target="_blank" rel="noopener noreferrer">
     <span className="jetson-product-resource-icon" aria-hidden="true">PDF</span>
     <span className="jetson-product-resource-copy"><strong>Resumo do Jetson AGX</strong><small>Visão geral da plataforma Seeed Jetson AGX</small></span>
     <span className="jetson-product-resource-arrow" aria-hidden="true">↗</span>
@@ -507,7 +500,7 @@ Use estes recursos para o desenvolvimento da placa portadora interna J601 e do B
 ## Suporte técnico e discussão sobre produtos
 
 
-Obrigado por escolher nossos produtos! Estamos aqui para oferecer diferentes formas de suporte e garantir que sua experiência com nossos produtos seja a mais tranquila possível.
+Agradecemos por escolher nossos produtos! Estamos aqui para oferecer diferentes formas de suporte e garantir que sua experiência com nossos produtos seja a mais tranquila possível.
 
 <div className="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" className="button_forum" aria-label="Seeed community forum"></a>
