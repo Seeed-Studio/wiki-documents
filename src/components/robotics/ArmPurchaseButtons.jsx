@@ -5,6 +5,7 @@ const jdUrls = {
   'SO-ARM101': 'https://item.jd.com/10135697111100.html',
   'B601-RS': 'https://item.jd.com/10228630984403.htm',
   'B601-DM': 'https://item.jd.com/10222891049933.html',
+  'T701-HT': 'https://item.jd.com/10239223747089.html',
 };
 
 function PurchaseAction({href, children, ...props}) {

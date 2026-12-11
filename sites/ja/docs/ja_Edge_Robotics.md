@@ -152,11 +152,11 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
     <div className="learning-group">
       <h4>クイックスタート &amp; SDK</h4>
       <div className="learning-steps">
-        <a className="step-card" href="/ja/rebot_t701_ht_getting_started/"><span className="step-index" aria-hidden="true">→</span><b>クイックスタート</b></a>
-        <a className="step-card" href="/ja/rebot_t701_ht_control_mit/"><span className="step-index" aria-hidden="true">→</span><b>MIT 制御 SDK</b></a>
-        <a className="step-card" href="/ja/rebot_t701_ht_pinocchio/"><span className="step-index" aria-hidden="true">→</span><b>Pinocchio</b></a>
-        <a className="step-card" href="/ja/rebot_t701_ht_ros2/"><span className="step-index" aria-hidden="true">→</span><b>ROS 2 SDK</b></a>
-        <a className="step-card" href="/ja/rebot_t701_ht_vr/"><span className="step-index" aria-hidden="true">→</span><b>VR 遠隔操作</b></a>
+        <a className="step-card" href="/ja/rebot_t701_ht_getting_started/"><span className="step-index">1</span><b>クイックスタート</b></a>
+        <a className="step-card" href="/ja/rebot_t701_ht_control_mit/"><span className="step-index">2</span><b>MIT 制御 SDK</b></a>
+        <a className="step-card" href="/ja/rebot_t701_ht_pinocchio/"><span className="step-index">3</span><b>Pinocchio</b></a>
+        <a className="step-card" href="/ja/rebot_t701_ht_ros2/"><span className="step-index">4</span><b>ROS 2 SDK</b></a>
+        <a className="step-card" href="/ja/rebot_t701_ht_vr/"><span className="step-index">5</span><b>VR 遠隔操作</b></a>
       </div>
     </div>
     <div className="learning-group">
