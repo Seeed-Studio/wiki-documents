@@ -310,7 +310,7 @@ The app and the SenseCraft Seeedash web platform use the same SenseCraft account
 :::
 
 :::note
-The binding screenshots use reTerminal Sticky as an example. The binding flow is the same for reTerminal E1001.
+The app screenshots use reTerminal Sticky and reTerminal E1001 as examples. The binding flow and settings layout are the same across reTerminal E1001–E1004.
 :::
 
 #### Before You Start
