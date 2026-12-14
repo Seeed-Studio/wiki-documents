@@ -17,6 +17,7 @@ url: https://wiki.seeedstudio.com/cn/lerobot_double_arm_so_arm_training/
 createdAt: '2026-07-01'
 updatedAt: '2026-09-16'
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 import '/src/css/soarm101-pinocchio-style.css';
@@ -29,16 +30,7 @@ import TabItem from '@theme/TabItem';
   <img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/double_soarm/Arm_kit.webp" width={800} height={456} style={{height: 'auto'}} alt="双臂 SO-ARM 机械臂套件" />
 </div>
 
-<div className="rebot-buy-button-group">
-  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
-  <a className="rebot-buy-button" href="https://detail.tmall.com/item.htm?ali_refid=a3_430582_1006%3A1275650054%3AH%3AYucC228IGpqMtf32QaDj%2BGR0sEFBfk9z%3Ae391f80d3270e0fba3f97fd66100a726&amp;ali_trackid=318_e391f80d3270e0fba3f97fd66100a726&amp;id=877820346195&amp;mi_id=0000QdaT5iMFgRPNvhyKJJ0Pvv83CID3s-w3LQcF_zT-XZ0&amp;mm_sceneid=0_0_894990015_0_0&amp;priceTId=215042e217949669376555482e0e61&amp;spm=a21n57.1.hoverItem.1&amp;utparam=%7B%22aplus_abtest%22%3A%2217b960a684dfd2c5a93d48bbf5436016%22%7D&amp;xxc=ad_ztc&amp;skuId=6321729994785" target="_blank" rel="noopener noreferrer">
-    <span>立即获取 SO-ARM101</span>
-    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
-      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
-      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
-    </svg>
-  </a>
-</div>
+<ArmPurchaseButtons product="SO-ARM101" tmallUrl="https://detail.tmall.com/item.htm?ali_refid=a3_430582_1006%3A1275650054%3AH%3AYucC228IGpqMtf32QaDj%2BGR0sEFBfk9z%3Ae391f80d3270e0fba3f97fd66100a726&amp;ali_trackid=318_e391f80d3270e0fba3f97fd66100a726&amp;id=877820346195&amp;mi_id=0000QdaT5iMFgRPNvhyKJJ0Pvv83CID3s-w3LQcF_zT-XZ0&amp;mm_sceneid=0_0_894990015_0_0&amp;priceTId=215042e217949669376555482e0e61&amp;spm=a21n57.1.hoverItem.1&amp;utparam=%7B%22aplus_abtest%22%3A%2217b960a684dfd2c5a93d48bbf5436016%22%7D&amp;xxc=ad_ztc&amp;skuId=6321729994785" />
 
 ## 简介
 
@@ -345,6 +337,7 @@ lerobot-record \
   --teleop.left_arm_config.port=/dev/ttyACM2 \
   --teleop.right_arm_config.port=/dev/ttyACM3 \
   --teleop.id=my_awesome_bimanual_leader \
+  --dataset.no_stamp=true \
   --dataset.repo_id=seeed/bimanual_so101_task \
   --dataset.push_to_hub=false \
   --dataset.single_task="Pick the cube with left arm and hand it to right arm" \
@@ -392,6 +385,7 @@ lerobot-record \
   --teleop.left_arm_config.port=/dev/ttyACM2 \
   --teleop.right_arm_config.port=/dev/ttyACM3 \
   --teleop.id=my_awesome_bimanual_leader \
+  --dataset.no_stamp=true \
   --dataset.repo_id=${HF_USER}/bimanual_so101_task \
   --dataset.push_to_hub=true \
   --dataset.single_task="Pick the cube with left arm and hand it to right arm" \
@@ -436,6 +430,7 @@ lerobot-record \
   --teleop.left_arm_config.port=/dev/ttyACM2 \
   --teleop.right_arm_config.port=/dev/ttyACM3 \
   --teleop.id=my_awesome_bimanual_leader \
+  --dataset.no_stamp=true \
   --dataset.repo_id=seeed/bimanual_so101_task \
   --dataset.push_to_hub=false \
   --dataset.single_task="Pick the cube with left arm and hand it to right arm" \
@@ -471,7 +466,7 @@ lerobot-replay \
 :::
 
 ```bash
-python -m lerobot.scripts.lerobot_edit_dataset \
+lerobot-edit-dataset \
   --repo_id=seeed/bimanual_so101_task \
   --operation.type=delete_episodes \
   --operation.episode_indices="[24]"
@@ -502,7 +497,7 @@ lerobot-train \
   --policy.device=cuda \
   --steps=60000 \
   --output_dir=outputs/train/act_bimanual_so101 \
-  --wandb.enable=false \
+  --trackio.enable=false \
   --policy.push_to_hub=false
 ```
 
@@ -518,7 +513,7 @@ lerobot-train \
   --policy.device=cuda \
   --steps=100000 \
   --output_dir=outputs/train/act_bimanual_so101 \
-  --wandb.enable=false \
+  --trackio.enable=false \
   --policy.push_to_hub=false
 ```
 
@@ -548,7 +543,8 @@ lerobot-train \
 <TabItem value="local" label="本地保存评估数据">
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=episodic \
   --robot.type=bi_so_follower \
   --robot.left_arm_config.port=/dev/ttyACM0 \
   --robot.right_arm_config.port=/dev/ttyACM1 \
@@ -559,6 +555,7 @@ lerobot-record \
   --robot.right_arm_config.cameras='{
     right_wrist: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30}
   }' \
+  --dataset.no_stamp=true \
   --dataset.repo_id=seeed_eval/eval_bimanual_so101_task8 \
   --dataset.root=seeed_eval/eval_bimanual_so101_task8 \
   --dataset.push_to_hub=false \
@@ -578,7 +575,8 @@ lerobot-record \
 ```bash
 export HF_USER=your_hf_username
 
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=episodic \
   --robot.type=bi_so_follower \
   --robot.left_arm_config.port=/dev/ttyACM0 \
   --robot.right_arm_config.port=/dev/ttyACM1 \
@@ -589,6 +587,7 @@ lerobot-record \
   --robot.right_arm_config.cameras='{
     right_wrist: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30}
   }' \
+  --dataset.no_stamp=true \
   --dataset.repo_id=${HF_USER}/eval_bimanual_so101_task \
   --dataset.push_to_hub=true \
   --dataset.num_episodes=10 \

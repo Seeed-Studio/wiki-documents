@@ -1,5 +1,5 @@
 ﻿---
-description: Inicio rápido en tres pasos para realizar tu primera llamada a la API de reCamera Pro - iniciar sesión, obtener un token y hacer una llamada a la API.
+description: Guía rápida de tres pasos para realizar tu primera llamada a la API de reCamera Pro - inicia sesión, obtén un token y realiza una llamada a la API.
 title: Tu primera llamada a la API
 keywords:
   - reCamera
@@ -12,20 +12,20 @@ sku: 10003420
 sidebar_position: 14
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/es/recamera_pro_api_quick_start/
-createdAt: '2026-07-16'
-updatedAt: '2026-09-23'
+createdAt: '2026-07-15'
+updatedAt: '2026-09-21'
 ---
 
 # Inicio rápido
 
-Esta página te guía desde cero hasta completar un inicio de sesión y realizar tu primera llamada a la API.
+Esta página te guía desde cero para iniciar sesión y realizar tu primera llamada a la API.
 
 ## Requisitos previos
 
 * El dispositivo está encendido y conectado a tu red
-* Conoces la dirección IP del dispositivo (en esta guía se usa `192.168.7.200` como ejemplo)
+* Conoces la dirección IP del dispositivo (esta guía utiliza `192.168.7.200` como ejemplo)
 * Conoces el nombre de usuario y la contraseña de inicio de sesión (el nombre de usuario predeterminado es `admin`)
 
 ## Paso 1: Verificar la accesibilidad del dispositivo
@@ -36,11 +36,11 @@ Abre esta URL en un navegador web:
 https://192.168.7.200
 ```
 
-Si el dispositivo tiene HTTPS habilitado con un certificado autofirmado, el navegador advertirá que el certificado no es de confianza. Para pruebas locales, puedes continuar ignorando la advertencia.
+Si el dispositivo tiene HTTPS habilitado con un certificado autofirmado, el navegador advertirá que el certificado no es de confianza. Para realizar pruebas locales, puedes continuar a pesar de la advertencia.
 
 ## Paso 2: Iniciar sesión para obtener un token
 
-El endpoint de inicio de sesión no requiere autenticación. Envía una solicitud de inicio de sesión al dispositivo:
+El punto de conexión de inicio de sesión no requiere autenticación. Envía una solicitud de inicio de sesión al dispositivo:
 
 ```text
 POST https://192.168.7.200/cgi-bin/entry.cgi/system/login
@@ -57,10 +57,10 @@ Cuerpo de la solicitud:
 ```
 
 :::note
-La contraseña de inicio de sesión se transmite en texto plano. Si HTTPS está habilitado, la contraseña está protegida por TLS durante la transmisión.
+La contraseña de inicio de sesión se transmite en texto plano. Si HTTPS está habilitado, TLS protege la contraseña durante la transmisión.
 :::
 
-Si tiene éxito, la respuesta es:
+Si la operación se realiza correctamente, la respuesta es:
 
 ```json
 {
@@ -72,8 +72,8 @@ Si tiene éxito, la respuesta es:
 
 | Campo | Descripción |
 |---|---|
-| `iStatus` | `0` = contraseña correcta, `-1` = contraseña incorrecta, `-3` = bloqueo temporal tras fallos repetidos |
-| `iAuth` | `1` = inicio de sesión correcto, `0` = inicio de sesión fallido, `2` = se requiere cambio de contraseña |
+| `iStatus` | `0` = contraseña correcta, `-1` = contraseña incorrecta, `-3` = bloqueado temporalmente tras varios intentos fallidos |
+| `iAuth` | `1` = inicio de sesión correcto, `0` = inicio de sesión fallido, `2` = se requiere cambiar la contraseña |
 | `sWaittime` | Tiempo de espera en segundos cuando está bloqueado |
 
 Las cabeceras de la respuesta también contendrán:
@@ -82,11 +82,11 @@ Las cabeceras de la respuesta también contendrán:
 Set-Cookie: token=<JWT_TOKEN>; Max-Age=86400; Path=/
 ```
 
-Este `token` es la credencial de autenticación para todas las solicitudes de API posteriores.
+Este `token` es la credencial de autenticación para todas las solicitudes posteriores a la API.
 
 ## Paso 3: Llamar a una API con el token
 
-Obtener información del dispositivo:
+Obtén información del dispositivo:
 
 ```text
 GET https://192.168.7.200/cgi-bin/entry.cgi/system/device-info
@@ -104,7 +104,7 @@ Respuesta:
 }
 ```
 
-Si la solicitud no lleva un token o el token ha caducado, el dispositivo devuelve:
+Si la solicitud no incluye un token o el token ha caducado, el dispositivo devuelve:
 
 ```json
 {
@@ -113,19 +113,19 @@ Si la solicitud no lleva un token o el token ha caducado, el dispositivo devuelv
 }
 ```
 
-## Duración de vida del token
+## Duración del token
 
-El token es válido durante 24 horas de forma predeterminada (`Max-Age=86400`). Después de que caduque, inicia sesión de nuevo para obtener un token nuevo.
+El token es válido durante 24 horas de forma predeterminada (`Max-Age=86400`). Una vez que caduque, inicia sesión de nuevo para obtener un token nuevo.
 
 ## Próximos pasos
 
-* Consulta [Authentication](https://wiki.seeedstudio.com/es/recamera_pro_api_authentication) para la referencia completa de inicio de sesión y cambio de contraseña
-* Consulta [Common Conventions](https://wiki.seeedstudio.com/es/recamera_pro_api_common_conventions) para los formatos de respuesta y las reglas de nomenclatura de campos
-* Consulta [API Reference](https://wiki.seeedstudio.com/es/recamera_pro_api_reference) para las descripciones de endpoints organizadas por función
+* Consulta [Autenticación](https://wiki.seeedstudio.com/es/recamera_pro_api_authentication) para obtener la referencia completa sobre el inicio de sesión y el cambio de contraseña
+* Consulta [Convenciones comunes](https://wiki.seeedstudio.com/es/recamera_pro_api_common_conventions) para conocer los formatos de respuesta y las reglas de nomenclatura de campos
+* Consulta la [Referencia de la API](https://wiki.seeedstudio.com/es/recamera_pro_api_reference) para ver las descripciones de los puntos de conexión organizadas por función
 
-## Soporte técnico y debate sobre el producto
+## Soporte técnico y debate sobre productos
 
-Gracias por elegir nuestros productos. Estamos aquí para ofrecerte diversos tipos de soporte y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos múltiples canales de comunicación para adaptarnos a diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diversos tipos de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos múltiples canales de comunicación para satisfacer diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

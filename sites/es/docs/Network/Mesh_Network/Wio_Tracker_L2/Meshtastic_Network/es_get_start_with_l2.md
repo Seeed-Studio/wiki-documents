@@ -1,6 +1,6 @@
 ---
-description: Comienza con la Serie Wio Tracker L2. Guía para la instalación del dispositivo, el flasheo de firmware y la conexión del dispositivo.
-title: Comienza con Meshtastic
+description: Primeros pasos con Wio Tracker L2 Serie. Guía para la instalación del dispositivo, el flasheo del firmware y la conexión del dispositivo.
+title: Primeros pasos con Meshtastic
 keywords:
   - Meshtastic
 image: https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/L2First.png
@@ -21,47 +21,49 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 
-:::danger note
-Cuando el dispositivo se encuentre en los estados siguientes, no lo reinicies ni lo apagues manualmente. De lo contrario, el dispositivo puede quedar inutilizable.
+:::danger nota
+Cuando el dispositivo se encuentre en los estados indicados a continuación, no lo reinicies ni lo apagues manualmente. De lo contrario, podría quedar inutilizable.
 
-1. No ha finalizado el proceso de transmisión de mensajes
-2. Está siendo configurado
+1. Cuando no haya finalizado el proceso de transmisión de mensajes
+2. Cuando se esté configurando
 :::
 
-## Flashear firmware
+## Flashear el firmware
 
 
 Visita [Meshtastic Web Flasher](https://flasher.meshtastic.org/).
 
-Para el flasheo de firmware de Wio tracker `Wio Tracker L2 Pro` y `Wio Tracker L2`, selecciona el dispositivo de destino como `Seeed Wio Tracker L2` y elige el firmware más reciente, luego haz clic en `Flash`.
+Para flashear el firmware de los dispositivos Wio tracker `Wio Tracker L2 Pro` y `Wio Tracker L2`, selecciona `Seeed Wio Tracker L2` como dispositivo de destino y elige el firmware más reciente; después, haz clic en `Flash`.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/Flash.png" alt="pir" width={800} height="auto" /></p>
 
-Enciende el dispositivo, haz clic en `Enter DFU Mode`, aparecerá un puerto serie llamado `Tracker L2`, haz clic y conéctalo.
+Enciende el dispositivo y haz clic en `Enter DFU Mode`. Aparecerá un puerto serie llamado `Tracker L2`; haz clic en él y conéctalo.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/StartFlash.png" alt="pir" width={800} height="auto" /></p>
 
-Luego haz clic en "Flash". No olvides marcar "Full Erase and Install" si quieres sobrescribir el firmware anterior.
+Haz clic en **Flash** para comenzar. Al seleccionar **Full Erase and Install**, también se borran los ajustes y canales guardados en el dispositivo.
+
+Si una actualización falla y el L2 deja de responder, sigue los [pasos de recuperación por USB](#la-pantalla-permanece-negra-después-de-flashear-el-firmware).
 
 ## Primeros pasos
 
 
-### Cambio de interfaz de usuario
+### Cambio de interfaz
 
 
 <Tabs>
 
-<TabItem value="1" label="MUI a BaseUI">
-Ve a la página Setting **->** Elige `Reboot/Shutdown` **->** Mantén pulsado el icono de Bluetooth **->** Haz clic en `OK`
+<TabItem value="1" label="De MUI a BaseUI">
+Ve a la página Setting **->** Selecciona `Reboot/Shutdown` **->** Mantén pulsado el icono de Bluetooth **->** Haz clic en `OK`
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/MUIToBaseUI.png" alt="pir" width={900} height="auto" /></p>
 
 :::tip
-La ventana emergente de cambio a BaseUI aparece cuando `mantienes pulsado` el icono de Bluetooth.
+La ventana emergente para cambiar a BaseUI aparece cuando haces una `long-press` en el icono de Bluetooth.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/LongPress.gif" alt="pir" width={250} height="auto" /></p>
 
-Si solo haces clic en el icono de Bluetooth, entrarás en el modo Bluetooth. Si esto ocurre, mantén pulsado el icono de Bluetooth que se muestra en la pantalla y el dispositivo se reiniciará automáticamente a MUI.
+Si solo pulsas el icono de Bluetooth, entrarás en el modo Bluetooth. En ese caso, mantén pulsado el icono de Bluetooth que aparece en la pantalla y el dispositivo se reiniciará automáticamente en MUI.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/GoBackMUI.gif" alt="pir" width={250} height="auto" /></p>
 
@@ -69,7 +71,7 @@ Si solo haces clic en el icono de Bluetooth, entrarás en el modo Bluetooth. Si 
 
 </TabItem>
 
-<TabItem value="2" label="BaseUI a MUI">
+<TabItem value="2" label="De BaseUI a MUI">
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/BasetoMui.png" alt="pir" width={900} height="auto" /></p>
 
@@ -78,9 +80,9 @@ Si solo haces clic en el icono de Bluetooth, entrarás en el modo Bluetooth. Si 
 
 ### Conexión con el teléfono
 
-**Paso 1. Encontrar el ID de nodo**
+**Paso 1. Buscar el ID del nodo**
 
-Busca la dirección MAC en la etiqueta del dispositivo. El ID de nodo se basa en los últimos cuatro dígitos de la dirección MAC. El último dígito debe ser `-2`. Por ejemplo, si el dispositivo es 29CA, entonces el ID de nodo real debería ser 29c8.
+Busca la dirección MAC en la etiqueta del dispositivo. El ID del nodo se basa en los últimos cuatro dígitos de la dirección MAC. Al último dígito se le debe restar `-2`. Por ejemplo, si el dispositivo es 29CA, el ID real del nodo debería ser 29c8.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/MACAddress.png" alt="pir" width={300} height="auto" /></p>
 
@@ -90,16 +92,16 @@ Busca la dirección MAC en la etiqueta del dispositivo. El ID de nodo se basa en
 
 <TabItem value="3" label="MUI">
 
-Ve a la página `Setting`, haz clic en `Reboot/Shutdown` y luego haz clic en el `icono de Bluetooth`.
+Ve a la página `Setting`, pulsa `Reboot/Shutdown` y luego pulsa el `Bluetooth icon`.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/BluetoothModeMUI.png" alt="pir" width={800} height="auto" /></p>
 
 :::tip
 
-Al usar MUI, primero cambia al modo de emparejamiento Bluetooth antes de emparejar con tu teléfono. De lo contrario, tu teléfono no podrá reconocer tu dispositivo.
+Al usar MUI, cambia primero al modo de emparejamiento Bluetooth antes de emparejarlo con tu teléfono. De lo contrario, el teléfono no podrá reconocer el dispositivo.
 :::
 
-El dispositivo se reiniciará entonces en modo Bluetooth. El código de emparejamiento Bluetooth se mostrará en la pantalla.
+El dispositivo se reiniciará en modo Bluetooth. El código de emparejamiento Bluetooth aparecerá en la pantalla.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/BluetoothParingMode1.png" alt="pir" width={500} height="auto" /></p>
 
@@ -107,14 +109,14 @@ El dispositivo se reiniciará entonces en modo Bluetooth. El código de empareja
 
 <TabItem value="4" label="BaseUI">
 
-El dispositivo está siempre en modo de emparejamiento Bluetooth, sin necesidad de ninguna operación especial.
+El dispositivo siempre está en modo de emparejamiento Bluetooth, por lo que no requiere ninguna operación especial.
 
 </TabItem>
 </Tabs>
 
-**Paso 2. Descargar la APP Meshtastic**
+**Paso 2. Descargar la aplicación Meshtastic**
 
-[Haz clic aquí](https://meshtastic.org/downloads/) para descargar la APP Meshtastic.
+[Haz clic aquí](https://meshtastic.org/downloads/) para descargar la aplicación Meshtastic.
 
 **Paso 3. Emparejar con el dispositivo**
 
@@ -126,7 +128,7 @@ El dispositivo está siempre en modo de emparejamiento Bluetooth, sin necesidad 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/connect-radio.png" alt="pir" width={300} height="auto" /></p>
 
-- Introduce el código que se muestra en la pantalla y luego haz clic en `Pair` para conectar el dispositivo.
+- Introduce el código que aparece en la pantalla y pulsa `Pair` para conectar el dispositivo.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/pair1.png" alt="pir" width={600} height="auto" /></p>
 
@@ -138,7 +140,7 @@ El dispositivo está siempre en modo de emparejamiento Bluetooth, sin necesidad 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/AndroidX1Connection.png" alt="pir" width={300} height="auto" /></p>
 
-- Introduce el código que se muestra en la pantalla y luego haz clic en `OK` para conectar el dispositivo.
+- Introduce el código que aparece en la pantalla y pulsa `OK` para conectar el dispositivo.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/CodePairingPhone.png" alt="pir" width={300} height="auto" /></p>
 
@@ -148,27 +150,27 @@ El dispositivo está siempre en modo de emparejamiento Bluetooth, sin necesidad 
 
 ### Configurar LoRa
 
-Para empezar a comunicarte a través de la malla, debes establecer tu región. Este ajuste controla qué rango de frecuencias utiliza tu dispositivo y debe configurarse según tu ubicación regional.
+Para comenzar a comunicarte a través de la red de malla, debes establecer tu región. Este ajuste controla el rango de frecuencias que utiliza el dispositivo y debe configurarse según tu ubicación regional.
 
 **Lista de regiones**
 
-|**Código de región**|**Descripción**|**Rango de frecuencia (MHz)**|**Ciclo de trabajo (%)**|**Límite de potencia (dBm)**|
+|**Código de región**|**Descripción**|**Rango de frecuencias (MHz)**|**Ciclo de trabajo (%)**|**Límite de potencia (dBm)**|
 | :-: | :-: | :-: | :-: | :-: |
-|UNSET|Sin establecer|N/A|N/A|N/A|
+|UNSET|Sin establecer|No disponible|No disponible|No disponible|
 |US|Estados Unidos|902.0 - 928.0|100|30|
-|EU_868|Unión Europea 868MHz|869.4 - 869.65|10|27|
+|EU_868|Unión Europea 868 MHz|869.4 - 869.65|10|27|
 
-Consulta [LoRa Region by Country](https://meshtastic.org/docs/configuration/region-by-country/) para ver una lista más completa.
+Consulta [Región LoRa por país](https://meshtastic.org/docs/configuration/region-by-country/) para obtener una lista más completa.
 
 :::info
-**EU_868** debe cumplir una limitación de ciclo de trabajo por hora del 10%, calculada cada minuto sobre una base móvil de 1 hora. Tu dispositivo dejará de transmitir si alcanzas este límite, hasta que se le permita de nuevo.
+**EU_868** debe respetar un límite de ciclo de trabajo horario del 10 %, calculado cada minuto sobre una ventana móvil de una hora. Si alcanzas ese límite, el dispositivo dejará de transmitir hasta que se permita de nuevo.
 :::
 
 <Tabs>
 
 <TabItem value="7" label="Configurar en MUI">
 
-Ve a la página `Setting`, haz clic en `LeoR Region`, el dispositivo se reiniciará automáticamente.
+Ve a la página `Setting` y pulsa `LeoR Region`; el dispositivo se reiniciará automáticamente.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/LoRaSetting.png" alt="pir" width={900} height="auto" /></p>
 
@@ -176,7 +178,7 @@ Ve a la página `Setting`, haz clic en `LeoR Region`, el dispositivo se reinicia
 
 <TabItem value="8" label="Configurar en BaseUI">
 
-Ve a la página `LoRa Info`, haz clic en `Region`, elige la región y luego haz clic en `OK`.
+Ve a la página `LoRa Info`, pulsa `Region`, elige la región y luego pulsa `OK`.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/BaseUILoRa.png" alt="pir" width={900} height="auto" /></p>
 
@@ -185,13 +187,13 @@ Ve a la página `LoRa Info`, haz clic en `Region`, elige la región y luego haz 
 <TabItem value="9" label="Configurar en el teléfono">
 
 <Tabs>
-<TabItem value="ios" label="App IOS">
+<TabItem value="ios" label="Aplicación para IOS">
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/set-region.png" alt="pir" width={600} height="auto" /></p>
 
 </TabItem>
 
-<TabItem value="android" label="App Android">
+<TabItem value="android" label="Aplicación para Android">
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/AndridLorasetting.jpg" alt="pir" width={300} height="auto" /></p>
 
@@ -202,7 +204,7 @@ Ve a la página `LoRa Info`, haz clic en `Region`, elige la región y luego haz 
 
 </Tabs>
 
-Ahora que has configurado la región LoRa en tu dispositivo, puedes continuar configurando cualquier [LoRa Configs](https://meshtastic.org/docs/configuration/radio/lora/) para adaptarlas a tus necesidades.
+Ahora que has establecido la región LoRa en tu dispositivo, puedes continuar ajustando las [configuraciones de LoRa](https://meshtastic.org/docs/configuration/radio/lora/) según tus necesidades.
 
 ### Uso del mapa
 
@@ -210,17 +212,17 @@ Ahora que has configurado la región LoRa en tu dispositivo, puedes continuar co
 
 <TabItem value="10" label="Mapa sin conexión">
 
-**Paso 1. Habilitar GPS**
+**Paso 1. Activar el GPS**
 
-Necesitas habilitar el GPS para obtener la posición. Esto se puede configurar directamente en el dispositivo `manteniendo pulsado el icono de posición`. 
+Debes activar el GPS para obtener la ubicación. Puedes configurarlo directamente en el dispositivo mediante `long pressing the position icon`. 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/GPSEnableMUI.png" alt="pir" width={900} height="auto" /></p>
 
-También puedes configurarlo en la APP de tu teléfono.
+También puedes configurarlo en la aplicación de tu teléfono.
 
-**Paso 2. Preparación de la tarjeta SD**
+**Paso 2. Preparar la tarjeta SD**
 
-Necesitas formatear e instalar el mapa en tu tarjeta SD. Para un tutorial detallado sobre el uso de la tarjeta SD, por favor [haz clic aquí](/es/l2_sd_card) para verlo.
+Debes formatear la tarjeta SD e instalar el mapa en ella. Para consultar un tutorial detallado sobre el uso de la tarjeta SD, [haz clic aquí](/es/l2_sd_card).
 
 **Paso 3. Instalar la tarjeta SD**
 
@@ -228,7 +230,7 @@ Necesitas formatear e instalar el mapa en tu tarjeta SD. Para un tutorial detall
 
 **Paso 4. Ver el mapa**
 
-Espera a que el mapa se cargue. Después de conectarse correctamente a la red Wi‑Fi y obtener la ubicación, el dispositivo mostrará un mapa sin conexión.
+Espera a que se cargue el mapa. Después de conectarse correctamente a Wi-Fi y obtener la ubicación, el dispositivo mostrará un mapa sin conexión.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/OfflineMapL2.png" alt="pir" width={450} height="auto" /></p>
 
@@ -236,31 +238,31 @@ Espera a que el mapa se cargue. Después de conectarse correctamente a la red Wi
 
 <TabItem value="11" label="Mapa en línea">
 
-**Paso 1. Habilitar GPS**
+**Paso 1. Activar el GPS**
 
-Necesitas habilitar el GPS para obtener la posición. Esto se puede configurar directamente en el dispositivo `manteniendo pulsado el icono de posición`. 
+Debes activar el GPS para obtener la ubicación. Puedes configurarlo directamente en el dispositivo mediante `long pressing the position icon`. 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/GPSEnableMUI.png" alt="pir" width={900} height="auto" /></p>
 
-También puedes configurarlo en la APP de tu teléfono.
+También puedes configurarlo en la aplicación de tu teléfono.
 
-**Paso 2. Configurar y habilitar Wifi**
+**Paso 2. Configurar y activar Wi-Fi**
 
-Configura el nombre y la contraseña de la red Wifi. Esto se puede hacer directamente en el dispositivo. 
+Configura el nombre y la contraseña de Wi-Fi. Puedes hacerlo directamente en el dispositivo. 
 
 :::tip
 
-La red Wifi conectada debe ser de 2.4G. El Wifi de 5G no puede ser utilizado por el dispositivo.
+La red Wi-Fi conectada debe ser de 2,4 GHz. El dispositivo no puede utilizar redes Wi-Fi de 5 GHz.
 
 :::
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/WifiSetting.png" alt="pir" width={450} height="auto" /></p>
 
-El Wifi está deshabilitado cuando la IP de wifi está vacía y el icono de wifi es gris. El Wifi está habilitado cuando se muestra la IP de wifi y el icono de wifi es blanco. 
+Wi-Fi está desactivado cuando la dirección IP de Wi-Fi está vacía y el icono de Wi-Fi está gris. Wi-Fi está activado cuando se muestra la dirección IP de Wi-Fi y el icono de Wi-Fi está blanco. 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/WifiStatus.png" alt="pir" width={900} height="auto" /></p>
 
-Mantén pulsado el icono `Wifi` para cambiar el estado.
+Mantén pulsado el icono `Wifi` para cambiar su estado.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/WifiSwitchMUI.png" alt="pir" width={450} height="auto" /></p>
 
@@ -268,7 +270,7 @@ Mantén pulsado el icono `Wifi` para cambiar el estado.
 
 **Paso 3. Ver el mapa**
 
-Espera a que el mapa se cargue. Después de conectarse correctamente a la red Wi‑Fi y obtener la ubicación, el dispositivo mostrará un mapa en línea.
+Espera a que se cargue el mapa. Después de conectarse correctamente a Wi-Fi y obtener la ubicación, el dispositivo mostrará un mapa en línea.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/OfflineMapL2.png" alt="pir" width={300} height="auto" /></p>
 
@@ -280,25 +282,25 @@ Espera a que el mapa se cargue. Después de conectarse correctamente a la red Wi
 
 ### Conectar a través del sitio web
 
-Si quieres enviar mensajes de texto y comunicarte con otros nodos en el sitio web, ahora puedes conectar el dispositivo al [sitio web de Meshtastic](https://client.meshtastic.org/messages/broadcast/0).
+Si quieres enviar mensajes de texto y comunicarte con otros nodos desde el sitio web, puedes conectar el dispositivo al [sitio web de Meshtastic](https://client.meshtastic.org/messages/broadcast/0) ahora.
 
-  **Paso 1**: Cambiar a BaseUI
+  **Paso 1**: Cambia a BaseUI
 
-  **Paso 2**: Abrir el sitio web
+  **Paso 2**: Abre el sitio web
 
-[Haz clic aquí](https://client.meshtastic.org/messages/broadcast/0) para ir al sitio web.
+[Haz clic aquí](https://client.meshtastic.org/messages/broadcast/0) para acceder al sitio web.
  <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/MeshtasticWeb.png" alt="pir" width={1000} height="auto" /></p>
 
-  **Paso 3**: Añadir el nuevo dispositivo
+  **Paso 3**: Añade el nuevo dispositivo
 
     Haz clic en "+ New Connection". 
 
   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/WebsiteAddNewConnection.png" alt="pir" width={600} height="auto" /></p>
 
-    Elige el método serie. Abre el administrador de dispositivos para ver a qué puerto está conectado el dispositivo. Elige ese puerto en la ventana emergente.
+    Elige el método de conexión serie. Abre el administrador de dispositivos para ver a qué puerto está conectado el dispositivo. Selecciona ese puerto en la ventana emergente.
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/WebsiteSerialConnection.png" alt="pir" width={1000} height="auto" /></p>
 
-    Tu dispositivo se mostrará en la lista. Haz clic para conectar. Si la conexión tiene éxito, podrás ver el estado del dispositivo directamente en la página web.
+    Tu dispositivo aparecerá en la lista. Haz clic para conectarlo. Si la conexión se realiza correctamente, podrás ver el estado del dispositivo directamente en el sitio web.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/WebsiteConnectionSuccess.png" alt="pir" width={300} height="auto" /></p>
 
@@ -308,7 +310,7 @@ Puedes ajustar el intervalo de actualización y el intervalo de difusión para o
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS.png" alt="pir" width={500} height="auto" /></p>
 
-Para IOS, por favor activa `Accurate Location`. De lo contrario, el posicionamiento puede desviarse.
+En iOS, activa `Accurate Location`. De lo contrario, la ubicación puede presentar desviaciones.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/IOSAccurateLocation.jpg" alt="pir" width={200} height="auto" /></p>
 
@@ -317,7 +319,7 @@ Para IOS, por favor activa `Accurate Location`. De lo contrario, el posicionamie
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/SensorConnection.png" alt="pir" width={500} height="auto" /></p>
 
-Puedes añadir sensores al dispositivo mediante la interfaz Grove. Los siguientes sensores han sido verificados como compatibles con la interfaz Grove del dispositivo.
+Puedes añadir sensores al dispositivo mediante la interfaz Grove. Se ha verificado que los siguientes sensores son compatibles con la interfaz Grove del dispositivo.
 
 <table>
   <tr>
@@ -354,24 +356,24 @@ Puedes añadir sensores al dispositivo mediante la interfaz Grove. Los siguiente
 
 <Tabs>
 
-<TabItem value="ios" label="IOS">
+<TabItem value="ios" label="iOS">
 
-- Habilita Telemetry para obtener datos del sensor. Si quieres mostrar los datos del sensor en la pantalla OLED, habilita `on screen`
+- Activa la telemetría para obtener datos de los sensores. Si quieres mostrar los datos de los sensores en la pantalla OLED, activa `on screen`
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/TelemetryIOS.png" alt="pir" width={900} height="auto" /></p>
 
 </TabItem>
 
-<TabItem value="android" label="Android App">
+<TabItem value="android" label="Aplicación Android">
 
-- Habilita Telemetry para obtener datos del sensor. Si quieres mostrar los datos del sensor en la pantalla OLED, habilita `on screen`
+- Activa la telemetría para obtener datos de los sensores. Si quieres mostrar los datos de los sensores en la pantalla OLED, activa `on screen`
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/TelemetryL2.png" alt="pir" width={900} height="auto" /></p>
 
 </TabItem>
 </Tabs>
 
-Por ejemplo, cuando un sensor ambiental Grove BME280 (temperatura, humedad y barómetro) se conecta a la interfaz Grove, las lecturas pueden mostrarse directamente en la pantalla táctil del dispositivo:
+Por ejemplo, cuando se conecta un sensor ambiental Grove BME280 (temperatura, humedad y barómetro) a la interfaz Grove, las lecturas pueden mostrarse directamente en la pantalla táctil del dispositivo:
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/BME280.png" alt="BME280 display effect" width={600} height="auto" /></p>
 
@@ -383,12 +385,12 @@ Por ejemplo, cuando un sensor ambiental Grove BME280 (temperatura, humedad y bar
 
 <Tabs>
 
-<TabItem value="13" label="Barra de menús">
+<TabItem value="13" label="Barra de menú">
 | Método de interacción | Efecto |
 |---|---|
-| Pulsación larga en el icono de inicio | Resincronizado |
-| Pulsación larga en el icono de lista de nodos | Entra en la página de filtro de nodos |
-| Pulsación larga en el icono de ajustes | La pantalla se apaga |
+| Mantener pulsado el icono de inicio | Se vuelve a sincronizar |
+| Mantener pulsado el icono de la lista de nodos | Abre la página de filtro de nodos |
+| Mantener pulsado el icono de configuración | La pantalla se apaga |
 
 </TabItem>
 
@@ -397,70 +399,70 @@ Por ejemplo, cuando un sensor ambiental Grove BME280 (temperatura, humedad y bar
 
 | Método de interacción | Efecto |
 |---|---|
-| Clic en el icono de Mensaje| Navega a la página de mensajes |
-| Clic en el icono de Nodo | Navega a la página de nodos |
-| Clic en el icono de Reloj| Conmutación Tiempo real/Tiempo de actividad |
-| Pulsación larga en el icono LoRa| LoRa TX apagado/encendido|
-| Pulsación larga en el icono de Notificación| Notificación habilitada/deshabilitada|
-| Clic en el icono de Notificación| Conmutación Sonido/Banner/Sonido y banner|
-| Pulsación larga en el icono de GPS| GPS encendido/apagado|
-| Pulsación larga en el icono de WiFi| WiFi encendido/apagado|
-| Pulsación larga en el icono MQTT| MQTT encendido/apagado|
-| Clic en el icono de código QR| Muestra el código QR del dispositivo |
+| Pulsar el icono de mensajes| Abre la página de mensajes |
+| Pulsar el icono de nodos | Abre la página de nodos |
+| Pulsar el icono del reloj| Alterna entre la hora real y el tiempo de actividad |
+| Mantener pulsado el icono de LoRa| Activa o desactiva la transmisión LoRa|
+| Mantener pulsado el icono de notificaciones| Activa o desactiva las notificaciones|
+| Pulsar el icono de notificaciones| Alterna entre sonido, aviso y sonido con aviso|
+| Mantener pulsado el icono de GPS| Activa o desactiva el GPS|
+| Mantener pulsado el icono de WiFi| Activa o desactiva WiFi|
+| Mantener pulsado el icono de MQTT| Activa o desactiva MQTT|
+| Pulsar el icono del código QR| Muestra el código QR del dispositivo |
 
 </TabItem>
 
 <TabItem value="16" label="Página de nodos">
 | Método de interacción | Efecto |
 |---|---|
-| Clic en un nodo| Muestra información detallada|
-| Pulsación larga en un nodo| Entra en el chat privado|
+| Pulsar un nodo| Muestra información detallada|
+| Mantener pulsado un nodo| Abre el chat privado|
 | Ver la posición de un nodo| Muestra la ubicación del nodo en el mapa|
 
 </TabItem>
 
 <TabItem value="17" label="Página de canales">
-Mantén pulsado un canal para deshabilitar/habilitar las notificaciones. Elige y haz clic en un canal para entrar en la ventana de chat.
+Mantén pulsado un canal para desactivar o activar las notificaciones. Selecciona y pulsa un canal para abrir la ventana de chat.
 
 </TabItem>
 
 <TabItem value="18" label="Página de mensajes">
-Mantén pulsado un chat para eliminarlo. Elige y haz clic en un chat para entrar en la ventana de chat.
+Mantén pulsado un chat para eliminarlo. Selecciona y pulsa un chat para abrir la ventana de chat.
 
 </TabItem>
 
-<TabItem value="19" label="Página de ajustes">
+<TabItem value="19" label="Página de configuración">
 
 | Método de interacción | Efecto |
 |---|---|
-| Nombre corto de usuario | Cambiar el nombre corto del dispositivo|
-| Nombre largo de usuario | Cambiar el nombre largo del dispositivo|
-| PIN de pantalla | Establecer contraseña para el arranque del dispositivo |
-| PIN de configuración | Establecer contraseña para cambios de configuración |
-| Región | Configurar región LoRa|
-| Modem Preset| Configurar preajuste LoRa |
-| Canal | Editar canal|
-| Rol del dispositivo | Configurar rol |
-| WiFi | Establecer SSID y contraseña de WiFi |
-| Tiempo de espera de pantalla| Establecer tiempo de espera de pantalla|
-| Brillo de pantalla| Establecer brillo de pantalla|
-| Tema| Cambia el tema entre fondos oscuros y claros |
-| Calibración de pantalla | Calibrar pantalla|
-| Idioma| Cambiar el idioma mostrado|
-| Restablecimiento de fábrica | Configuración restaurada a los valores predeterminados |
-| Restablecer NodeDB | Datos de nodos borrados |
-| Borrar historial de chat | Historial de chat borrado |
-| Reiniciar (icono verde) | El dispositivo se reinicia |
-| Apagar (icono rojo) | El dispositivo se apaga |
+| User Short Name | Cambia el nombre corto del dispositivo|
+| User Long Name | Cambia el nombre largo del dispositivo|
+| Screen Pin | Establece una contraseña para iniciar el dispositivo |
+| Configuration Pin | Establece una contraseña para los cambios de configuración |
+| Region | Configura la región LoRa|
+| Modem Preset| Configura el ajuste predefinido de LoRa |
+| Channel | Edita el canal|
+| Device Role | Configura el rol |
+| WiFi | Establece el SSID y la contraseña de WiFi |
+| Screen Timeout| Establece el tiempo de espera de la pantalla|
+| Screen Brightness| Ajusta el brillo de la pantalla|
+| Theme| Alterna el tema entre fondos oscuros y claros |
+| Screen Calibration | Calibra la pantalla|
+| Language| Cambia el idioma mostrado|
+| Factory Reset | Restablece la configuración predeterminada |
+| NodeDB Reset | Borra los datos de los nodos |
+| Clear Chat History | Borra el historial de chat |
+| Reboot (icono verde) | Reinicia el dispositivo |
+| Turn Off (icono rojo) | Apaga el dispositivo |
 
 </TabItem>
 
-<TabItem value="20" label="Herramienta">
+<TabItem value="20" label="Herramientas">
 | Método de interacción | Efecto |
 |---|---|
 | Mesh Detector| Muestra los nodos activos detectados |
-| Signal Scanner| Muestra el RSSI y SNR del nodo seleccionado |
-| Trace Route| Muestra la ruta de enrutamiento del nodo seleccionado |
+| Signal Scanner| Muestra el RSSI y el SNR del nodo seleccionado |
+| Trace Route| Muestra la ruta del nodo seleccionado |
 | Statistic | Muestra información de decodificación de paquetes |
 | Packet Log | Muestra el registro del dispositivo|
 
@@ -476,46 +478,46 @@ Mantén pulsado un chat para eliminarlo. Elige y haz clic en un chat para entrar
 <TabItem value="21" label="Inicio">
 | Método de interacción | Efecto |
 |---|---|
-| Seleccionar "Sleep Screen" | Apaga la pantalla temporalmente; se activa con la pulsación del botón de usuario |
-| Seleccionar "Send Position" | Anuncia manualmente la posición del dispositivo a los nodos de la malla (acelera el descubrimiento) |
+| Seleccionar "Sleep Screen" | Apaga la pantalla temporalmente; se reactiva al pulsar el botón de usuario |
+| Seleccionar "Send Position" | Anuncia manualmente la posición del dispositivo a los nodos de la red de malla (acelera el descubrimiento) |
 
 </TabItem>
 
 <TabItem value="23" label="Nodo">
 
-Navega a "Node Action"
+Ve a "Node Action"
 
 | Método de interacción | Efecto |
 |---|---|
 | Seleccionar "Favorite" | Marca el nodo seleccionado como favorito|
-| Seleccionar "Trace Route" | Realiza un trace route al nodo seleccionado |
+| Seleccionar "Trace Route" | Realiza un trazado de ruta hasta el nodo seleccionado |
 
 </TabItem>
 
 <TabItem value="24" label="Posición">
 | Método de interacción | Efecto |
 |---|---|
-| Seleccionar "GPS Toggle" | GPS encendido/apagado|
-| Seleccionar "GPS Format" | Cambia el formato de GPS|
-| Seleccionar "Compass Headings" | Alterna entre encabezado Dinámico, Fijo y Congelado para "N" |
-| Seleccionar "Compass Calibrate" | Inicia una rutina de calibración de brújula de 30 segundos |
+| Seleccionar "GPS Toggle" | Activa o desactiva el GPS|
+| Seleccionar "GPS Format" | Cambia el formato de PS|
+| Seleccionar "Compass Headings" | Alterna entre Dynamic, Fixed y Freeze Heading para "N" |
+| Seleccionar "Compass Calibrate" | Inicia una rutina de calibración de la brújula de 30 segundos |
 </TabItem>
 
 <TabItem value="25" label="LoRa">
 | Método de interacción | Efecto |
 |---|---|
-| Seleccionar "LoRa Region" | Seleccionar región LoRa |
-| Seleccionar "Device Role" | Cambia entre roles de dispositivo |
-| Seleccionar "Radio Preset" | Elige entre los preajustes disponibles|
+| Seleccionar "LoRa Region" | Selecciona la región LoRa |
+| Seleccionar "Device Role" | Cambia el rol del dispositivo |
+| Seleccionar "Radio Preset" | Permite elegir entre los ajustes predefinidos disponibles|
 
 </TabItem>
 
 <TabItem value="26" label="Sistema">
 | Método de interacción | Efecto |
 |---|---|
-| Seleccionar "Notifications" | Habilita / deshabilita pitidos|
-| Seleccionar "Bluetooth Toggle" | Habilita / deshabilita Bluetooth|
-| Seleccionar "Reboot/Shutdown" | Reinicia manualmente o apaga el dispositivo|
+| Seleccionar "Notifications" | Activa o desactiva los pitidos|
+| Seleccionar "Bluetooth Toggle" | Activa o desactiva Bluetooth|
+| Seleccionar "Reboot/Shutdown" | Reinicia o apaga manualmente el dispositivo|
 
 </TabItem>
 
@@ -526,23 +528,23 @@ Navega a "Node Action"
 
 ## Preguntas frecuentes
 
-### El dispositivo no puede emparejarse con el teléfono vía BLE
+### El dispositivo no puede emparejarse con el teléfono mediante BLE
 
-- Cuando uses MUI, primero cambia al modo de emparejamiento Bluetooth antes de emparejar con tu teléfono. De lo contrario, tu teléfono no podrá reconocer tu dispositivo. Ve a la página `Setting`, haz clic en `Reboot/Shutdown`, luego haz clic en el `Bluetooth icon`.
+- Al usar MUI, cambia primero al modo de emparejamiento Bluetooth antes de emparejarlo con el teléfono. De lo contrario, el teléfono no podrá reconocer el dispositivo. Ve a la página `Setting`, pulsa `Reboot/Shutdown` y luego pulsa el `Bluetooth icon`.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/BluetoothModeMUI.png" alt="pir" width={800} height="auto" /></p>
 
-- Cuando uses BaseUI, después de configurar y habilitar Wifi, solo podrás conectar tu dispositivo con la APP del teléfono a través de la red. 
+- Al usar BaseUI, después de configurar y activar WiFi, solo puedes conectar el dispositivo con la aplicación del teléfono a través de la red. 
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Network%20Connection.png" style={{width:350, height:'auto'}}/></div> 
 
-### El dispositivo no puede conectarse a mi Wifi
+### El dispositivo no puede conectarse a mi WiFi
 
-- Asegúrate de que te estás conectando a una `2.4g Wifi`. El dispositivo no puede emparejarse con Wifi de 5G. Normalmente el punto de acceso del teléfono puede ajustarse a 2.4g en la configuración del teléfono. Así que puedes probar primero con el punto de acceso de tu teléfono.
+- Asegúrate de conectarte a una red `2.4g Wifi`. El dispositivo no puede conectarse a una red WiFi de 5 GHz. Normalmente, el punto de acceso del teléfono se puede configurar a 2,4 GHz en los ajustes del teléfono. Por tanto, puedes probar primero con el punto de acceso del teléfono.
 
-- Habilita Wifi después de configurar el nombre y la contraseña de Wifi.
+- Activa WiFi después de configurar el nombre y la contraseña de la red WiFi.
 
-Wifi está deshabilitado cuando la IP de wifi está vacía y el icono de wifi es gris. Wifi está habilitado cuando se muestra la IP de wifi y el icono de wifi es blanco. 
+WiFi está desactivado cuando la dirección IP de WiFi está vacía y el icono de WiFi está gris. WiFi está activado cuando se muestra la dirección IP de WiFi y el icono de WiFi está blanco. 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/WifiStatus.png" alt="pir" width={900} height="auto" /></p>
 
@@ -550,36 +552,44 @@ Wifi está deshabilitado cuando la IP de wifi está vacía y el icono de wifi es
 
 **Descripción**
 
-- Después de encender el dispositivo, se apagará o reiniciará automáticamente después de un rato.
-- El registro del puerto serie se ejecuta durante un rato y luego se detiene.
+- Después de encender el dispositivo, este se apaga o reinicia automáticamente al cabo de un tiempo.
+- El registro del puerto serie funcionó durante un tiempo y luego se detuvo.
 
- Esto posiblemente se deba a reiniciar o apagar el dispositivo manualmente y a la fuerza cuando el dispositivo se encuentra en los siguientes estados: sin haber terminado el proceso de transmisión de mensajes, estando en configuración......
-
-**Solución de problemas**
-
-Necesitas realizar un borrado de la memoria flash y luego volver a grabar el firmware más reciente.
-
-### La pantalla permanece en negro después de flashear el firmware
-
-**Descripción**
-
-- Después de flashear el firmware, el dispositivo no puede arrancar normalmente y la pantalla permanece en negro.
+ Esto puede deberse a que se reinició o apagó el dispositivo manualmente y de forma forzada mientras se encontraba en alguno de los siguientes estados: sin haber terminado el proceso de transmisión de mensajes, durante la configuración......
 
 **Solución de problemas**
 
-- Paso 1. Pulsa el botón `RST` una vez para reiniciar el dispositivo. En la mayoría de los casos, la pantalla se encenderá después del reinicio.
+Debes borrar la memoria flash y volver a flashear el firmware más reciente.
 
-- Paso 2. Si la pantalla sigue sin encenderse, intenta flashear primero el firmware de fábrica o Meshtastic `2.8.2 beta`, y luego vuelve a flashear el firmware que necesites.
+### La pantalla permanece negra después de flashear el firmware
+
+Si el flasheador ha terminado o ha informado de un error y la pantalla permanece negra, pulsa **RST** una vez (en el lado derecho, debajo de la ranura microSD). Si Meshtastic se inicia, la recuperación se ha completado.
+
+Si el L2 sigue sin iniciarse, utiliza el modo de descarga USB para reinstalar el firmware.
+
+1. Desliza el interruptor de alimentación a **OFF**. Conecta el L2 directamente a tu ordenador con un cable USB-C de datos.
+2. Mantén pulsado **U/B** (el botón situado justo debajo del interruptor de alimentación). Mantenlo pulsado mientras deslizas el interruptor a **ON**. Espera unos dos segundos y suelta **U/B**.
+
+   <p style={{textAlign: 'center'}}>
+     <a href="https://files.seeedstudio.com/l2-pro-games/L2_USB_Recovery.gif">
+       <img src="https://files.seeedstudio.com/l2-pro-games/L2_USB_Recovery.gif" alt="Holding the U/B button while sliding the Wio Tracker L2 power switch to ON, then releasing U/B." width={270} height={480} loading="lazy" />
+     </a>
+   </p>
+
+3. La pantalla permanece negra en el modo de descarga. Abre [Meshtastic Web Flasher](https://flasher.meshtastic.org/) en Chrome o Edge para escritorio, selecciona **Seeed Wio Tracker L2**, elige la versión del firmware y haz clic en **Flash**. Selecciona el puerto serie USB del L2 cuando se te solicite. Si no aparece ningún puerto, prueba con otro cable USB de datos u otro puerto USB y repite los pasos 1 y 2.
+4. Mantén conectado el cable USB hasta que el flasheador indique que la instalación ha finalizado. Con **U/B** suelto, pulsa **RST** una vez para iniciar Meshtastic.
+
+Si el L2 sigue mostrando una pantalla negra después de un flasheo correcto, prueba primero el firmware de fábrica del L2 o Meshtastic `2.8.2 beta` y, a continuación, flashea la versión que necesites.
 
 ### Restablecimiento de fábrica
 
-Si quieres restaurar la configuración predeterminada, puedes hacer el restablecimiento de fábrica. Hay dos métodos para realizar el restablecimiento de fábrica.
+Si deseas restaurar la configuración predeterminada, puedes realizar un restablecimiento de fábrica. Hay dos métodos para hacerlo.
 
 <Tabs>
 
 <TabItem value="7" label="Configurar en MUI">
 
-Ve a la página `Setting`, haz clic en `Configure Reset`, elige `Factory Reset` y luego haz clic en `OK`.
+Ve a la página `Setting`, haz clic en `Configure Reset`, selecciona `Factory Reset` y luego haz clic en `OK`.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/FactoryResetMUI.png" alt="pir" width={900} height="auto" /></p>
 
@@ -589,24 +599,24 @@ El dispositivo se reiniciará con la configuración predeterminada.
 
 <TabItem value="9" label="Configurar en el teléfono">
 
-Haz clic en el botón `Factory Reset` en la App. El dispositivo se reiniciará automáticamente con la configuración de fábrica. 
+Haz clic en el botón `Factory Reset` de la aplicación. El dispositivo se reiniciará automáticamente con la configuración de fábrica. 
   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Factory.png" alt="pir" width={400} height="auto" /></p>
 
 </TabItem>
 
 </Tabs>
 
-### Fallo en mensaje directo
+### Fallo de mensajes directos
 
-#### Restablecer NodeDB
+#### Restablecimiento de NodeDB
 
-NodeDB es la base de datos local que almacena información sobre los nodos descubiertos en la red Mesh actual. Si te encuentras en una situación en la que no puedes comunicarte con un determinado nodo, puede deberse a que tu nodedB haya almacenado información obsoleta de ese nodo. Necesitarás actualizarla.
+NodeDB es la base de datos local que almacena información sobre los nodos descubiertos en la red de malla actual. Si no puedes comunicarte con un nodo determinado, puede deberse a que tu NodeDB ha almacenado información desactualizada sobre ese nodo. Deberás actualizarla.
 
 <Tabs>
 
 <TabItem value="7" label="Configurar en MUI">
 
-Ve a la página `Setting`, haz clic en `Configure Reset`, elige `NodedB Reset` y luego haz clic en `OK`.
+Ve a la página `Setting`, haz clic en `Configure Reset`, selecciona `NodedB Reset` y luego haz clic en `OK`.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/NodedbL2.png" alt="pir" width={900} height="auto" /></p>
 
@@ -616,7 +626,7 @@ El dispositivo se reiniciará.
 
 <TabItem value="9" label="Configurar en el teléfono">
 
-Abre la app y conéctate al dispositivo de destino. Ve a **Settings**->**Device**->**Device Config**->**Reset NodeDB**.
+Abre la aplicación y conéctate al dispositivo deseado. Ve a **Settings**->**Device**->**Device Config**->**Reset NodeDB**.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/L1nodeDB3.png" alt="Device entry in Settings" width={300} height="auto" /></p>
 
@@ -626,61 +636,61 @@ Abre la app y conéctate al dispositivo de destino. Ve a **Settings**->**Device*
 </Tabs>
 
 
-#### Intercambiar información de usuario
+#### Intercambio de información de usuario
 
-Cada nodo enviará periódicamente su propia información de nodo, lo que permite que otros nodos en la malla lo "vean" y lo "reconozcan". Dos nodos necesitan intercambiar su información de nodo entre sí para poder comunicarse entre ellos. Si no puedes enviar o recibir mensajes privados con otro nodo de la lista, puedes pedirles manualmente que intercambien información en la app.
+Cada nodo envía periódicamente su propia información para que los demás nodos de la red de malla puedan «verlo» y «reconocerlo». Dos nodos deben intercambiar su información para poder comunicarse entre sí. Si no puedes enviar o recibir mensajes privados con otro nodo de la lista, puedes solicitar manualmente que intercambien información en la aplicación.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/USERINFO.png" alt="Device entry in Settings" width={300} height="auto" /></p>
 
-#### Regenerar clave privada
+#### Regenerar la clave privada
 
-Cada nodo posee un par de claves pública/privada. Para intercambiar un mensaje privado cifrado, el remitente lo cifra con la clave pública del destinatario, y solo la clave privada de ese destinatario puede descifrarlo. Por lo tanto, dos nodos pueden comunicarse de forma privada una vez que conocen la clave pública del otro. Si un nodo sigue fallando en la transmisión de mensajes privados, intenta regenerar su clave privada. Después de la regeneración, elimina ese nodo de las listas de nodos de los otros dispositivos para que puedan reconectarse y obtener su nueva clave pública.
+Cada nodo posee un par de claves pública y privada. Para intercambiar un mensaje privado cifrado, el remitente lo cifra con la clave pública del destinatario y solo la clave privada de ese destinatario puede descifrarlo. Por tanto, dos nodos pueden comunicarse de forma privada una vez que conocen sus respectivas claves públicas. Si un nodo sigue fallando al transmitir mensajes privados, prueba a regenerar su clave privada. Después de regenerarla, elimina ese nodo de las listas de nodos de los demás dispositivos para que puedan volver a conectarse y obtener su nueva clave pública.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/RenerateKey.png" alt="Device entry in Settings" width={600} height="auto" /></p>
 
-Reinicia el dispositivo defectuoso para que la configuración surta efecto.
+Reinicia el dispositivo que presenta el fallo para que la configuración surta efecto.
 
 :::note
-Después de la regeneración de la clave, otro dispositivo necesita volver a conectarse con el nodo. Por lo tanto, es mejor eliminar el nodo de la lista de nodos de otros dispositivos.
+Después de regenerar la clave, el otro dispositivo debe volver a conectarse al nodo. Por ello, es mejor eliminar el nodo de la lista de nodos del otro dispositivo.
 :::
 
 ### Calidad de la señal
 
-- **SNR** refleja la calidad del enlace de comunicación. Un dispositivo normal suele funcionar por encima de -7 dB. Un dispositivo con un SNR inferior a -10 dB indica un rendimiento deficiente.
+- **SNR** refleja la calidad del enlace de comunicación. Un dispositivo normal suele funcionar por encima de -7 dB. Un dispositivo con una SNR inferior a -10 dB presenta un rendimiento deficiente.
 
-- **RSSI** está determinado conjuntamente por el dispositivo y su entorno. Un dispositivo normal suele funcionar por encima de -110 dBm. Se considera que un dispositivo con un RSSI inferior a -115 dBm tiene un rendimiento deficiente.
+- **RSSI** está determinada conjuntamente por el dispositivo y su entorno. Un dispositivo normal suele funcionar por encima de -110 dBm. Se considera que un dispositivo con una RSSI inferior a -115 dBm tiene un rendimiento deficiente.
 
-      Para lograr el mejor efecto de señal, utiliza el dispositivo en un área abierta y sin obstrucciones, con una interferencia mínima.
+      Para obtener la mejor señal, utiliza el dispositivo en una zona abierta, sin obstáculos y con interferencias mínimas.
 
-### Mapeo de batería
+### Correspondencia de la batería
 
 ```bash
 #define OCV_ARRAY 4180, 4040, 3864, 3800, 3745, 3710, 3687, 3663, 3623, 3482, 3300 
 ```
 
-### ¿Por qué mi posición aparece desplazada en otros nodos?
+### ¿Por qué aparece desplazada mi posición en otros nodos?
 
-Este es un comportamiento esperado, no un fallo de GPS ni de hardware. Cada canal tiene un ajuste de **Position precision**, cuyo valor predeterminado es **13 bits**. Eso redondea cada posición que transmites a una cuadrícula de ~±2,9 km (una configuración de privacidad para canales compartidos), mientras que tu propio dispositivo muestra su posición de máxima precisión por Bluetooth, por lo que tu propia posición parece precisa pero otros nodos ven un desplazamiento.
+Este es el comportamiento esperado, no un fallo del GPS ni del hardware. Cada canal tiene un ajuste **Position precision**, cuyo valor predeterminado es **13 bits**. Esto redondea cada posición que transmites a una cuadrícula de aproximadamente ±2,9 km (un ajuste de privacidad predeterminado para canales compartidos), mientras que tu propio dispositivo muestra su posición con precisión completa a través de Bluetooth; por eso tu posición parece exacta para ti, pero otros nodos la ven desplazada.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-off.png" alt="Precise location off, slider at ±2.9 km" width={300} height="auto" /></p>
 
-Para enviar con máxima precisión, actívala en **cada** dispositivo:
+Para enviar la posición con precisión completa, actívala en **cada** dispositivo:
 
-1. Abre **Channels** en la app Meshtastic y toca tu canal.
-2. Activa **Precise location** (establece la precisión en 32 = máxima).
-3. Repite en cada dispositivo: el ajuste surte efecto en el emisor.
+1. Abre **Channels** en la aplicación Meshtastic y pulsa tu canal.
+2. Activa **Precise location** (establece la precisión en 32 = completa).
+3. Repite el proceso en cada dispositivo: el ajuste surte efecto en el emisor.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-on.jpg" alt="Precise location on (full precision)" width={300} height="auto" /></p>
 
-Alternativa por CLI: `meshtastic --ch-set module_settings.position_precision 32 --ch-index 0`
+Alternativa mediante CLI: `meshtastic --ch-set module_settings.position_precision 32 --ch-index 0`
 
-**Nota (firmware 2.8+):** los canales públicos (sin clave, con clave predeterminada o con clave de un solo byte) están limitados a 15 bits (~729 m). Usa un **canal privado con una clave aleatoria** para máxima precisión.
+**Nota (firmware 2.8+):** los canales públicos (sin clave, con la clave predeterminada o con una clave de un solo byte) están limitados a 15 bits (~729 m). Utiliza un **canal privado con una clave aleatoria** para obtener precisión completa.
 
 ## Recursos
 
-- [Cálculo de consumo de energía](https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/wio-tracker-l2%20power%20consumption%20.xlsx)
+- [Cálculo del consumo de energía](https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/wio-tracker-l2%20power%20consumption%20.xlsx)
 
-## Soporte técnico y debate sobre el producto
+## Soporte técnico y debate sobre productos
 
 <p style={{textAlign: 'center'}}>
   <a href="https://www.facebook.com/groups/1755190828846458" target="_blank">

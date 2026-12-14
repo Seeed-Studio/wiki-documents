@@ -1,23 +1,23 @@
 ---
-description: WebUI ターミナル、SSH、または DEBUG UART シリアルコンソールを通じて reCamera Pro のコマンドラインにアクセスし、それぞれをいつ使うべきかを学びます。
-title: ターミナル、SSH、Debug UART
+description: WebUI ターミナル、SSH、または DEBUG UART シリアルコンソールを使用して reCamera Pro のコマンドラインにアクセスし、それぞれの使い分けを学びます。
+title: ターミナル、SSH、デバッグ UART
 keywords:
   - reCamera
   - reCamera Pro
-  - terminal
+  - ターミナル
   - SSH
   - UART
-  - debugging
+  - デバッグ
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_terminal
 sku: 10003420
 sidebar_position: 3
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/ja/recamera_pro_terminal/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # ターミナル、SSH、Debug UART

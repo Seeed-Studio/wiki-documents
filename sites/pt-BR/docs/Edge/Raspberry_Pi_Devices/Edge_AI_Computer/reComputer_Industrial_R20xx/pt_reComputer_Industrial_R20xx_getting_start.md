@@ -1,10 +1,10 @@
 ---
-description: O reComputer Industrial R20xx é um gateway e controlador IoT com tecnologia Raspberry Pi CM5 e recursos de IA. Com 2GB de RAM, 8GB eMMC, Ethernet dupla, USB, RS485, RS232, DI/DO e conectividade sem fio (4G, 5G,LoRa®, Wi-Fi/BLE), é perfeito para automação industrial e computação de borda.
-title: Introdução ao reComputer Industrial R20xx
+description: O reComputer Industrial R20xx é um gateway e controlador IoT com recursos de IA, equipado com Raspberry Pi CM5. Com 2 GB de RAM, 8 GB de eMMC, duas portas Ethernet, USB, RS485, RS232, DI/DO e conectividade sem fio (4G, 5G, LoRa®, Wi-Fi/BLE), é ideal para automação industrial e computação de borda.
+title: Primeiros passos com o reComputer Industrial R20xx
 keywords:
-  - Controlador de Borda
+  - Controlador de borda
   - Raspberry pi
-  - Controlador de Borda
+  - Controlador de borda
   - reComputer Industrial R20xx
 image: https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/recomputer-industrail-r2000.webp
 slug: /recomputer_industrial_r20xx_getting_start
@@ -13,14 +13,14 @@ last_update:
   date: 09/28/2025
   author: Nolan Chen
 createdAt: '2025-09-28'
-updatedAt: '2026-09-02'
+updatedAt: '2026-11-13'
 url: https://wiki.seeedstudio.com/pt-br/recomputer_industrial_r20xx_getting_start/
 ---
 
 <div style={{textAlign:'center'}}><img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-recomputer-industrail-r2000_1.jpg" style={{width:800, height:'auto'}}/></div>
 
-O reComputer Industrial R20xx, com tecnologia Raspberry Pi CM5, é um controlador de borda AI/IOT adaptável com recursos de IA. Ele possui interfaces industriais abrangentes **(2x Ethernet, 4xUSB, 3x RS485, 1x RS232, 8x DI e 8x DO)** e opções flexíveis de conectividade sem fio **(4G/5G, LoRa®, Wi-Fi/BLE),** tornando-o ideal para diversas aplicações industriais.
-A série reComputer Industrial R20xx é ideal para uso em aplicações de IA industrial. Ela pode ser utilizada em aspectos como aquisição de dados e monitoramento de processos, automação e controle de robôs, manufatura inteligente e comunicação e redes industriais. Com seu tamanho reduzido, flexibilidade, baixo custo e programabilidade, oferece forte suporte para sistemas de automação e IoT e muito mais.
+O reComputer Industrial R20xx, equipado com Raspberry Pi CM5, é um controlador de borda adaptável para IA/IoT com recursos de IA. Ele oferece interfaces industriais abrangentes **(2x Ethernet, 4x USB, 3x RS485, 1x RS232, 8x DI e 8x DO)** e opções flexíveis de conectividade sem fio **(4G/5G, LoRa®, Wi-Fi/BLE),** tornando-o ideal para diversas aplicações industriais.
+A série reComputer Industrial R20xx é ideal para aplicações industriais de IA. Ela pode ser usada em áreas como aquisição de dados e monitoramento de processos, automação e controle de robôs, manufatura inteligente e comunicação e redes industriais. Com seu tamanho compacto, flexibilidade, baixo custo e capacidade de programação, oferece suporte robusto para sistemas de automação e IoT e muito mais.
 
 :::note
 Opções de personalização disponíveis: identidade visual com logotipo, embalagem e gravação de firmware.
@@ -28,42 +28,42 @@ Opções de personalização disponíveis: identidade visual com logotipo, embal
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
   <a class="get_one_now_item" href="https://www.seeedstudio.com/reComputer-Industrial-R2045-12-p-6544.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Adquira agora 🖱️</font></span></strong></a>
-  <a class="get_one_now_item" href="https://www.seeedstudio.com/fusion_branding_firmware.html?utm_source=wiki&utm_medium=button" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}>Personalizar agora ➜</font></span></strong></a>
+  <a class="get_one_now_item" href="https://www.seeedstudio.com/fusion_branding_firmware.html?utm_source=wiki&utm_medium=button" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}>Personalize agora ➜</font></span></strong></a>
 </div>
 
 ## Recursos
 
-**Confiabilidade de Grau Industrial**
+**Confiabilidade de nível industrial**
 
-- PC compacto sem ventoinha com ampla faixa de temperatura de -20°C a 60°C
-- Watchdog de hardware
-- Supercapacitor de UPS (opcional)
-- Gabinete metálico de alta qualidade, compatível com instalação em trilho DIN e parede
+- PC compacto sem ventoinha com ampla faixa de temperatura de -20 °C a 60 °C
+- Temporizador de vigilância por hardware
+- UPS com supercapacitor (opcional)
+- Gabinete metálico de alta qualidade, compatível com instalação em trilho DIN e na parede
 - Vida útil de produção: o reComputer Industrial R2000 permanecerá em produção até pelo menos dezembro de 2030
 
-**Computação de IA de Alta Eficiência**
+**Computação de IA de alta eficiência**
 
-- Com tecnologia Raspberry Pi CM5
-- Broadcom BCM2711 SoC quad-core Cortex-A72 (ARM v8) 64 bits @ 1,5GHz
-- Até 16GB de RAM e 64GB eMMC
-- Com acelerador de IA Hailo-8 de até 26 TOPS (opcional)
+- Equipado com Raspberry Pi CM5
+- SoC Broadcom BCM2711 de 64 bits com quatro núcleos Cortex-A72 (ARM v8) a 1,5 GHz
+- Até 16 GB de RAM e 64 GB de eMMC
+- Equipado com acelerador de IA Hailo-8 de até 26 TOPS (opcional)
 
-**Ricas Capacidades Sem Fio**
+**Amplas opções de conectividade sem fio**
 
-- Wi-Fi integrado
-- BLE integrado
+- Wi-Fi integrado ao chip
+- BLE integrado ao chip
 - Mini-PCIe: LTE, USB LoRa®
 - M.2 KEY-B: 4G/5G
 
-**Interfaces Ricas**
+**Ampla variedade de interfaces**
 
-- 3x RS485 (isolado), 1x RS232 (isolado), 8x portas DI isoladas, 8x portas DO isoladas
-- 1x Ethernet 10M/100M/1000M (suporta PoE PD)
+- 3x RS485 (isoladas), 1x RS232 (isolada), 8x portas DI isoladas, 8x portas DO isoladas
+- 1x Ethernet 10M/100M/1000M (suporte a PoE PD)
 - 1x Ethernet 10M/100M
 - 2x HDMI 2.0
-- 3x USB3.0 Tipo A
-- 1x USB2.0 Tipo A
-- 1x USB2.0 Tipo C (console USB para atualização do SO)
+- 3x USB 3.0 tipo A
+- 1x USB 2.0 tipo A
+- 1x USB 2.0 tipo C (console USB para atualização do sistema operacional)
 - 1x slot para cartão Nano SIM
 
 ## Especificações
@@ -77,24 +77,24 @@ Opções de personalização disponíveis: identidade visual com logotipo, embal
     </thead>
     <tbody>
       <tr>
-        <td colspan="3">Especificação de Hardware</td>
+        <td colspan="3">Especificações de hardware</td>
       </tr>
       <tr>
-        <td>**Série de Produtos**</td>
+        <td>**Série de produtos**</td>
         <td>R20xx-12</td>
         <td>R20xx-10</td>
       </tr>
       <tr>
         <td> **CPU** </td>
-        <td colspan="2">Raspberry Pi Compute Module 5, Arm Cortex-A76 64 bits quad-core a 2,4GHz</td>
+        <td colspan="2">Raspberry Pi Compute Module 5, Arm Cortex-A76 de 64 bits com quatro núcleos a 2,4 GHz</td>
       </tr>
       <tr>
         <td> **Processador de IA** </td>
-        <td>1x Hailo-8 M.2 pré-instalado, Aceleração de IA 26TOPS</td>
+        <td>1x acelerador de IA Hailo-8 M.2 de 26 TOPS pré-instalado</td>
         <td>*</td>
       </tr>
       <tr>
-        <td> **Sistema Operacional** </td>
+        <td> **Sistema operacional** </td>
         <td colspan="2">Raspbian, Debian </td>
       </tr>
       <tr>
@@ -106,22 +106,22 @@ Opções de personalização disponíveis: identidade visual com logotipo, embal
         <td colspan="2">16GB/32GB/64GB</td>
       </tr>
       <tr>
-        <td colspan="3"> **Especificação do Sistema** </td>
+        <td colspan="3"> **Especificações do sistema** </td>
       </tr>
       <tr>
-        <td> Entrada de Alimentação </td>
-        <td colspan="2">DC 9V~36V, bloco de terminais de 2 pinos</td>
+        <td> Entrada de alimentação </td>
+        <td colspan="2">9 V~36 V CC, bloco de terminais de 2 pinos</td>
       </tr>
       <tr>
         <td>PoE (como dispositivo alimentado)</td>
-        <td colspan="2">Padrão IEEE 802.3at PoE 25,5W</td>
+        <td colspan="2">PoE de 25,5 W padrão IEEE 802.3at</td>
       </tr>
       <tr>
-        <td>Interruptor de Alimentação</td>
+        <td>Interruptor de alimentação</td>
         <td colspan="2">Não</td>
       </tr>
       <tr>
-        <td>Interruptor de Reinicialização</td>
+        <td>Botão de reinicialização</td>
         <td colspan="2">Sim</td>
       </tr>
       <tr>
@@ -132,36 +132,36 @@ Opções de personalização disponíveis: identidade visual com logotipo, embal
         <td colspan="3"> 1 x 10/100/1000 Mbps (suporta PoE PD) </td>
       </tr>
       <tr>
-        <td colspan="3"> 1 x 10/100 Mbps IEEE 802.3/802.3u </td>
+        <td colspan="3"> 1 x 10/100 Mbps IEEE 802.3/802.3u </td>
       </tr>
       <tr>
         <td rowspan="2"> USB </td>
-        <td colspan="3"> 3 x USB-A 3.0 Host; 1 x USB-A 2.0 Host </td>
+        <td colspan="3"> 3 x USB-A 3.0 host; 1 x USB-A 2.0 host </td>
       </tr>
       <tr>
-        <td colspan="3"> 1 x USB-C 2.0 (para gravação de SO e depuração) </td>
+        <td colspan="3"> 1 x USB-C 2.0 (para gravação do sistema operacional e depuração) </td>
       </tr>
       <tr>
         <td> RS485 </td>
-        <td colspan="3"> 3x RS485 (Isolado) </td>
+        <td colspan="3"> 3x RS485 (isoladas) </td>
       </tr>
       <tr>
         <td> RS232 </td>
-        <td colspan="3"> 1x RS232 (Isolado) </td>
+        <td colspan="3"> 1x RS232 (isolada) </td>
       </tr>
       <tr>
         <td rowspan="2"> DI </td>
         <td colspan="3"> 8 x portas DI isoladas </td>
       </tr>
       <tr>
-        <td colspan="3"> Tensão de entrada: 5~24V DC </td>
+        <td colspan="3"> Tensão de entrada: 5~24 V CC </td>
       </tr>
       <tr>
         <td rowspan="2"> DO </td>
         <td colspan="3"> 8 x portas DO isoladas </td>
       </tr>
       <tr>
-        <td colspan="3"> Tensão de saída: abaixo de 60V DC </td>
+        <td colspan="3"> Tensão de saída: abaixo de 60 V CC </td>
       </tr>
       <tr>
         <td>Cartão SIM</td>
@@ -169,15 +169,15 @@ Opções de personalização disponíveis: identidade visual com logotipo, embal
       </tr>
       <tr>
         <td>Slot M.2</td>
-        <td>1x slot M.2 M-KEY 2280 para ;NVMe SSD；
-1x slot M.2 M-KEY 2280 para Acelerador de IA
+        <td>1x slot M.2 M-KEY 2280 para ;SSD NVMe；
+1x slot M.2 M-KEY 2280 para acelerador de IA
 1x slot M.2 NVMe, t, M.2 M-KEY 2280
-(1x Hailo-8 M.2 pré-instalado, Aceleração de IA 26TOPS);
+(1x acelerador de IA Hailo-8 M.2 de 26 TOPS pré-instalado);
 1x slot M.2 B-KEY 3042/3052 para 5G/4G LTE;</td>
-        <td>1x slot M.2 M-KEY 2280 para NVMe SSD；
-1x slot M.2 M-KEY 2280 para Acelerador de IA;
+        <td>1x slot M.2 M-KEY 2280 para SSD NVMe；
+1x slot M.2 M-KEY 2280 para acelerador de IA;
 1x slot M.2 B-KEY 3042/3052 para 5G/4G LTE
-2x slot M.2 NVMe, t, M.2 M-KEY 2280;
+2x slots M.2 NVMe, t, M.2 M-KEY 2280;
 1x slot M.2 NVMe, t, M.2 B-KEY </td>
       </tr>
       <tr>
@@ -189,48 +189,48 @@ Opções de personalização disponíveis: identidade visual com logotipo, embal
         <td colspan="2">4 x indicadores LED</td>
       </tr>
       <tr>
-        <td>Buzzer</td>
+        <td>Alarme sonoro</td>
         <td colspan="2">1</td>
       </tr>
       <tr>
-        <td>Botão de Reset</td>
+        <td>Botão de redefinição</td>
         <td colspan="2">1</td>
       </tr>
       <tr>
         <td>HDMI</td>
-        <td colspan="2">2 x HDMI 2.0</td>
+        <td colspan="2">2 x HDMI 2.0</td>
       </tr>
       <tr>
-        <td colspan="3">Comunicação Sem Fio</td>
+        <td colspan="3">Comunicação sem fio</td>
       </tr>
       <tr>
-        <td>Wi-Fi 2.4/5.0 GHz</td>
-        <td colspan="2">Wi-Fi integrado</td>
+        <td>Wi-Fi 2.4/5.0 GHz</td>
+        <td colspan="2">Wi-Fi integrado ao chip</td>
       </tr>
       <tr>
-        <td>BLE 5.0</td>
-        <td colspan="2">BLE integrado</td>
+        <td>BLE 5.0</td>
+        <td colspan="2">BLE integrado ao chip</td>
       </tr>
       <tr>
         <td>LoRa®</td>
-        <td colspan="2">USB LoRa®*/SPI LoRa®*</td>
+        <td colspan="2">USB LoRa®*/SPI LoRa®*</td>
       </tr>
       <tr>
-        <td>Celular 4G/5G</td>
-        <td colspan="2">4G LTE/5G*</td>
+        <td>Rede celular 4G/5G</td>
+        <td colspan="2">4G LTE/5G*</td>
       </tr>
       <tr>
         <td colspan="3">**Normas**</td>
       </tr>
       <tr>
         <td rowspan="3">EMC</td>
-        <td colspan="2">ESD: EN61000-4-2, Nível 3</td>
+        <td colspan="2">ESD: EN61000-4-2, nível 3</td>
       </tr>
       <tr>
-        <td colspan="2">EFT: EN61000-4-4, Nível 2</td>
+        <td colspan="2">EFT: EN61000-4-4, nível 2</td>
       </tr>
       <tr>
-        <td colspan="2">Surto: EN61000-4-5, Nível 2</td>
+        <td colspan="2">Surto: EN61000-4-5, nível 2</td>
       </tr>
       <tr>
         <td rowspan="3">Certificação</td>
@@ -246,33 +246,33 @@ Opções de personalização disponíveis: identidade visual com logotipo, embal
         <td colspan="3">REACH</td>
       </tr>
       <tr>
-        <td colspan="3">**Condições Ambientais**</td>
+        <td colspan="3">**Condições ambientais**</td>
       </tr>
       <tr>
-        <td>Grau de Proteção</td>
+        <td>Grau de proteção</td>
         <td colspan="2">IP40</td>
       </tr>
       <tr>
-        <td>Temperatura de Operação</td>
-        <td colspan="2">-20~65 °C</td>
+        <td>Temperatura de operação</td>
+        <td colspan="2">-20~65 °C</td>
       </tr>
       <tr>
-        <td>Umidade de Operação</td>
-        <td colspan="2">10~95% RH</td>
+        <td>Umidade de operação</td>
+        <td colspan="2">10~95% UR</td>
       </tr>
       <tr>
-        <td>Temperatura de Armazenamento</td>
-        <td colspan="2">-40~85 °C</td>
+        <td>Temperatura de armazenamento</td>
+        <td colspan="2">-40~85 °C</td>
       </tr>
       <tr>
         <td colspan="3">Outros</td>
       </tr>
       <tr>
-        <td>UPS de Supercapacitor</td>
+        <td>UPS com supercapacitor</td>
         <td colspan="2">Módulo SuperCAP UPS LTC3350*</td>
       </tr>
       <tr>
-        <td>Watchdog de Hardware</td>
+        <td>Temporizador de vigilância por hardware</td>
         <td colspan="2">1~255s</td>
       </tr>
       <tr>
@@ -287,7 +287,7 @@ Opções de personalização disponíveis: identidade visual com logotipo, embal
         <td colspan="2">ATECC608A</td>
       </tr>
       <tr>
-        <td>Dissipação de Calor</td>
+        <td>Dissipação de calor</td>
         <td colspan="2">Sem ventoinha</td>
       </tr>
       <tr>
@@ -295,12 +295,12 @@ Opções de personalização disponíveis: identidade visual com logotipo, embal
         <td colspan="2">2 anos</td>
       </tr>
       <tr>
-        <td>Vida Útil de Produção</td>
+        <td>Vida útil de produção</td>
         <td colspan="2">Até dezembro de 2036</td>
       </tr>
       <tr>
-        <td>**Declaração**</td>
-        <td colspan="2">As opções marcadas com * exigem compra adicional de acordo com a lista de acessórios.</td>
+        <td>**Observação**</td>
+        <td colspan="2">As opções marcadas com * exigem compra adicional conforme a lista de acessórios.</td>
       </tr>
     </tbody>
   </table>
@@ -311,29 +311,29 @@ Opções de personalização disponíveis: identidade visual com logotipo, embal
   <table border="1" cellspacing="0" cellpadding="6">
     <thead>
       <tr>
-        <th colspan="2">Declaração de Status de Componentes e Interfaces</th>
+        <th colspan="2">Descrição do status dos componentes e interfaces</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td>Reservado</td>
-        <td>Designado para uso ou expansão futura.</td>
+        <td>Destinado a uso ou expansão futura.</td>
       </tr>
       <tr>
         <td> Opcional </td>
-        <td colspan="2">Designado para uso ou expansão futura.</td>
+        <td colspan="2">Destinado a uso ou expansão futura.</td>
       </tr>
       <tr>
         <td> **Processador de IA** </td>
-        <td>Componentes não essenciais; os usuários podem optar por incluir ou não.</td>
+        <td>Componentes não essenciais que os usuários podem optar por incluir ou excluir.</td>
       </tr>
       <tr>
         <td> Ocupado </td>
-        <td>Atualmente em uso e parte integrante da funcionalidade do produto.</td>
+        <td>Atualmente em uso e essencial para o funcionamento do produto.</td>
       </tr>
       <tr>
         <td>Incluído</td>
-        <td colspan="2">Componentes essenciais fornecidos com o pacote padrão.</td>
+        <td colspan="2">Componentes essenciais fornecidos na embalagem padrão.</td>
       </tr>
     </tbody>
   </table>
@@ -342,20 +342,20 @@ Opções de personalização disponíveis: identidade visual com logotipo, embal
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/1.4_dimension_1.png" style={{width:800, height:'auto'}}/></div>
 
-## Introdução ao Hailo
+## Introdução à Hailo
 
 ### Introdução ao hardware
 
-[Hailo](https://hailo.ai/) oferece processadores de IA de ponta, exclusivamente desenvolvidos para aplicações de deep learning de alto desempenho em dispositivos de borda. As soluções da empresa se concentram em viabilizar a próxima era de IA generativa na borda, juntamente com percepção e aprimoramento de vídeo, impulsionados por aceleradores de IA avançados e processadores de visão. E o reComputer_R2000, equipado com o acelerador NPU Hailo-8 que fornece 26 TOPs de desempenho de IA, é capaz de atingir mais de 200 FPS com YOLOv8s.
+A [Hailo](https://hailo.ai/) oferece processadores de IA de última geração desenvolvidos especificamente para aplicações de aprendizado profundo de alto desempenho em dispositivos de borda. As soluções da empresa se concentram em viabilizar a próxima era da IA generativa na borda, além de percepção e aprimoramento de vídeo, com o uso de aceleradores de IA e processadores de visão avançados. O reComputer_R2000, equipado com o acelerador NPU Hailo-8 que oferece 26 TOPS de desempenho de IA, é capaz de atingir mais de 200 FPS com YOLOv8s.
 
 ### Introdução ao software
 
 ![](https://seeed-projects.github.io/Tutorial-of-AI-Kit-with-Raspberry-Pi-From-Zero-to-Hero/assets/images/architecture-2bfc6ed440e1add56388738e87558050.png)
 
-O Hailo AI Software Suite fornece ferramentas poderosas para executar modelos de IA de forma eficiente em aceleradores de hardware. Ele foi projetado para se integrar perfeitamente com estruturas de deep learning existentes, oferecendo fluxos de trabalho contínuos para desenvolvedores. O processo envolve a geração de um HEF (Hailo Executable Binary File) a partir de um arquivo ONNX no Ambiente de Construção de Modelo. Depois de criado, o arquivo HEF é transferido para a máquina de inferência (Ambiente de Execução), onde é usado para executar a inferência com a HailoRT API. O script fornecido facilita a conversão de um arquivo ONNX em um arquivo HEF dentro do Ambiente de Construção de Modelo.
+O Hailo AI Software Suite fornece ferramentas poderosas para executar modelos de IA com eficiência em aceleradores de hardware. Ele foi projetado para se integrar perfeitamente aos frameworks de aprendizado profundo existentes, oferecendo fluxos de trabalho fluidos para desenvolvedores. O processo envolve a geração de um HEF (arquivo binário executável Hailo) a partir de um arquivo ONNX no ambiente de compilação de modelos. Depois de criado, o arquivo HEF é transferido para a máquina de inferência (ambiente de execução), onde é usado para executar inferências com a API HailoRT. O script fornecido facilita a conversão de um arquivo ONNX em um arquivo HEF no ambiente de compilação de modelos.
 
-> **Nota:**
-> **Se você quiser saber mais sobre exemplos de uso do Hailo NPU, clique neste [link](https://github.com/Seeed-Projects/Tutorial-of-AI-Kit-with-Raspberry-Pi-From-Zero-to-Hero).**
+> **Observação:**
+> **Se quiser saber mais sobre exemplos de uso da NPU Hailo, clique neste [link](https://github.com/Seeed-Projects/Tutorial-of-AI-Kit-with-Raspberry-Pi-From-Zero-to-Hero).**
 
 ## Visão geral do hardware
 
@@ -365,7 +365,7 @@ O Hailo AI Software Suite fornece ferramentas poderosas para executar modelos de
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Industrial/2.1.1-1.png" style={{width:800, height:'auto'}}/></div>
 
-<!-- #### Mainboard Overview
+<!-- #### Visão geral da placa principal
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2.1.2_mainboard_overview_1.png" style={{width:800, height:'auto'}}/></div> -->
 
@@ -373,31 +373,31 @@ O Hailo AI Software Suite fornece ferramentas poderosas para executar modelos de
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2.1.3_power_diagram_1.png" style={{width:800, height:'auto'}}/></div>
 
-O reComputer Industrial R20xx suporta duas opções de alimentação: terminal DC e porta PoE. Isso oferece flexibilidade na seleção da fonte de alimentação e permite fácil integração com várias fontes de energia.
+O reComputer Industrial R20xx oferece duas opções de alimentação: terminal CC e porta PoE. Isso proporciona flexibilidade na escolha da alimentação e permite a integração fácil com diversas fontes de energia.
 
 **Terminal de alimentação de 2 pinos**
 
 <div style={{textAlign:'left'}}><img src="https://files.seeedstudio.com/wiki/R1100/power_terminal.PNG" style={{width:100, height:'auto'}}/></div>
 
-O reComputer Industrial R2000 é alimentado com uma tensão DC de 9~36V no terminal. A fonte de alimentação é conectada por meio do conector de bloco de terminais de alimentação de 2 pinos.
+O reComputer Industrial R2000 é alimentado com uma tensão CC de 9 a 36 V no terminal. A fonte de alimentação é conectada por meio do conector do bloco de terminais de alimentação de 2 pinos.
 <div style={{textAlign:'left'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2-pin_power_terminal_2.png" style={{width:100, height:'auto'}}/></div>
 
 Para aterrar o reComputer Industrial R2000, o fio terra pode ser fixado ao parafuso localizado à direita do terminal de alimentação.
 
 **PoE**
 
-A porta ETH0(PoE PD) do reComputer Industrial R2000 pode suportar alimentação PoE, fornecendo uma maneira conveniente e eficiente de alimentar o dispositivo pela Ethernet. Essa opção simplifica o processo de instalação e reduz a quantidade de cabeamento necessária, tornando-a uma solução ideal para aplicações com fontes de energia limitadas ou onde tomadas de energia não estão prontamente disponíveis.
+A porta ETH0(PoE PD) do reComputer Industrial R2000 oferece suporte à alimentação PoE, proporcionando uma maneira prática e eficiente de alimentar o dispositivo pela Ethernet. Essa opção simplifica o processo de instalação e reduz a quantidade de cabos necessários, tornando-a uma solução ideal para aplicações com fontes de energia limitadas ou onde não há tomadas facilmente disponíveis.
 
-- PoE PD: IEEE 802.3at, 25.5W Máx
+- PoE PD: IEEE 802.3at, máximo de 25,5 W
 
-> Nota:
-> Vale ressaltar que o módulo PoE fornecido com o reComputer Industrial R2000 é compatível com o padrão IEEE 802.3at e pode fornecer uma potência máxima de 25W. Portanto, se houver necessidade de conectar periféricos de alta potência, como módulos 5G ou 4G, a alimentação PoE pode não ser suficiente. Nesse caso, é recomendável usar o terminal DC para alimentação, a fim de garantir o funcionamento estável e confiável do dispositivo.
+> Observação:
+> Vale ressaltar que o módulo PoE fornecido com o reComputer Industrial R2000 está em conformidade com o padrão IEEE 802.3at e pode fornecer uma potência máxima de 25 W. Portanto, se for necessário conectar periféricos de alta potência, como módulos 5G ou 4G, a alimentação PoE pode não ser suficiente. Nesse caso, recomenda-se usar o terminal CC para alimentação, a fim de garantir uma operação estável e confiável do dispositivo.
 
 **Ligar e desligar**
 
-O reComputer Industrial R2000 não vem com um botão de energia por padrão, e o sistema iniciará automaticamente assim que a alimentação for conectada. Ao desligar, selecione a opção de desligamento no sistema operacional e aguarde o desligamento completo do sistema antes de cortar a alimentação. Para reiniciar o sistema, basta reconectar a alimentação.
+O reComputer Industrial R2000 não vem com um botão liga/desliga por padrão, e o sistema será iniciado automaticamente assim que a alimentação for conectada. Ao desligar, selecione a opção de desligamento no sistema operacional e aguarde até que o sistema seja completamente desligado antes de cortar a alimentação. Para reiniciar o sistema, basta reconectar a alimentação.
 
-#### Diagrama em blocos
+#### Diagrama de blocos
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2.1.4_block_diagram_1.png" style={{width:800, height:'auto'}}/></div>
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2.1.4_block_diagram_2.png" style={{width:800, height:'auto'}}/></div>
@@ -410,30 +410,30 @@ O reComputer Industrial R2000 não vem com um botão de energia por padrão, e o
 
 | Tipo            | Descrição                                                                           |
 |-----------------|---------------------------------------------------------------------------------------|
-| **Ethernet**    | 1 x 10/100/1000 Mbps (suporta POE PD) ; 1 x 10/100 Mbps IEEE802.3/802.3u             |
-| **USB**         | 3 x USB-A 3.0 Host ; 1 x USB-C 2.0 (para gravação de OS e depuração)                 |
-| **RS485**       | 3x RS485 (isolado)                                                                   |
-| **RS232**       | 1x RS232 (isolado)                                                                   |
-| **DI**          | 8 x portas DI isoladas (tensão de entrada: 5-24V DC)                                 |
-| **DO**          | 8 x portas DO isoladas (tensão de saída: 60V DC)                                     |
+| **Ethernet**    | 1 x 10/100/1000 Mbps (compatível com POE PD) ; 1 x 10/100 Mbps IEEE802.3/802.3u             |
+| **USB**         | 3 x USB-A 3.0 host ; 1 x USB-C 2.0 (para gravação do sistema operacional e depuração)                        |
+| **RS485**       | 3x RS485 (isoladas)                                                                   |
+| **RS232**       | 1x RS232 (isolada)                                                                   |
+| **DI**          | 8 x portas DI isoladas  (tensão de entrada: 5-24 V CC)                                      |
+| **DO**          | 8 x portas DO isoladas  (tensão de saída: 60 V CC)                                       |
 | **HDMI**        | 2 x HDMI 2.0                                                                          |
-| **LED**        | 4 x indicadores LED                                                                   |
-| **Slot para cartão SIM** | suporta cartão Nano SIM                                                     |
-| **Slot M.2 M-KEY**  | 1x 2280 para SSD M.2 NVMe ; 1x 2280 para acelerador de IA                        |
-| **Slot M.2 B-KEY**  | 1x para 5G/4G LTE                                                                 |
+| **LED**        | 4 x indicadores LED                                                                     |
+| **Slot para cartão SIM** | compatível com cartão Nano SIM                                                              |
+| **Slot M.2 M-KEY**  | 1x 2280 para SSD M.2 NVMe ; 1x 2280 para acelerador de IA                             |
+| **Slot M.2 B-KEY**  | 1x para 5G/4G LTE                                                                  |
 | **Buzzer**          | 1                                                                                 |
-| **Botão de reset**    | 1                                                                              |
+| **Botão de reinicialização**    | 1                                                                                 |
 
-### Status dos indicadores LED
+### Estado dos indicadores LED
 
-O reComputer Industrial R2000 possui 4 indicadores LED que servem para sinalizar o status operacional da máquina. Consulte a tabela abaixo para as funções e o status específicos de cada LED:
+O reComputer Industrial R2000 possui 4 indicadores LED que sinalizam o estado operacional da máquina. Consulte a tabela abaixo para conhecer as funções e os estados específicos de cada LED:
 <div class="table-center">
   <table border="1" cellspacing="0" cellpadding="6">
     <thead>
       <tr>
         <th>Nome </th>
         <th>Cor</th>
-        <th>Status</th>
+        <th>Estado</th>
         <th>Descrição</th>
       </tr>
     </thead>
@@ -441,86 +441,86 @@ O reComputer Industrial R2000 possui 4 indicadores LED que servem para sinalizar
       <tr>
         <td rowspan="2"> **PWR** </td>
         <td rowspan="2">Verde </td>
-        <td>On</td>
-        <td>O dispositivo foi conectado à alimentação.</td>
+        <td>Aceso</td>
+        <td>O dispositivo está conectado à alimentação.</td>
       </tr>
       <tr>
-        <td>Off</td>
+        <td>Apagado</td>
         <td>O dispositivo não está conectado à alimentação.</td>
       </tr>
       <tr>
         <td> **ACT** </td>
         <td>Verde</td>
-        <td>On</td>
-        <td>No Linux, este pino piscará para indicar acesso à eMMC. Se ocorrer algum erro durante a inicialização, este LED piscará um padrão de erro que pode ser decodificado usando a tabela de consulta ([Raspberry Pi Documentation - Configuration](https://www.raspberrypi.com/documentation/computers/configuration.html)) no site do Raspberry Pi.</td>
+        <td>Aceso</td>
+        <td>No Linux, este pino piscará para indicar acesso à eMMC. Se ocorrer algum erro durante a inicialização, este LED piscará em um padrão de erro que pode ser decodificado usando a tabela de consulta ([Documentação do Raspberry Pi - Configuração](https://www.raspberrypi.com/documentation/computers/configuration.html)) no site do Raspberry Pi.</td>
       </tr>
       <tr>
         <td> **USER** </td>
         <td>Verde/Vermelho/Azul</td>
         <td></td>
-        <td>Precisa ser definido pelo usuário.</td>
+        <td>Deve ser definido pelo usuário.</td>
       </tr>
       <tr>
         <td rowspan="2"> **4G/5G** </td>
         <td rowspan="2">Verde </td>
-        <td>On</td>
+        <td>Aceso</td>
         <td>A discagem foi bem-sucedida e a conexão está normal.</td>
       </tr>
       <tr>
-        <td>Off</td>
+        <td>Apagado</td>
         <td>O sinal 4G/5G não está conectado ou o dispositivo não está ligado.</td>
       </tr>
     </tbody>
   </table>
 </div>
 
-#### Tabela de status do ACT
+#### Tabela de estados do ACT
 
-| Piscadas longas | Piscadas curtas | Status                               |
+| Piscadas longas | Piscadas curtas | Estado                               |
 |--------------|---------------|-------------------------------------|
-| 0            | 3             | Falha genérica ao inicializar        |
-| 0            | 4             | start*.elf não encontrado            |
-| 0            | 7             | Imagem do kernel não encontrada      |
-| 0            | 8             | Falha de SDRAM                       |
+| 0            | 3             | Falha genérica de inicialização              |
+| 0            | 4             | start*.elf não encontrado                 |
+| 0            | 7             | Imagem do kernel não encontrada               |
+| 0            | 8             | Falha na SDRAM                        |
 | 0            | 9             | SDRAM insuficiente                   |
-| 0            | 10            | Em estado HALT                       |
-| 2            | 1             | Partição não é FAT                   |
-| 2            | 2             | Falha ao ler da partição             |
-| 2            | 3             | Partição estendida não é FAT         |
-| 2            | 4             | Assinatura/hash de arquivo não confere - Pi 4 |
-| 4            | 4             | Tipo de placa não suportado          |
-| 4            | 5             | Erro fatal de firmware                |
-| 4            | 6             | Falha de alimentação tipo A          |
-| 4            | 7             | Falha de alimentação tipo B          |
+| 0            | 10            | Em estado de parada                        |
+| 2            | 1             | Partição não é FAT                    |
+| 2            | 2             | Falha ao ler a partição        |
+| 2            | 3             | Partição estendida não é FAT           |
+| 2            | 4             | Incompatibilidade de assinatura/hash do arquivo - Pi 4  |
+| 4            | 4             | Tipo de placa não compatível               |
+| 4            | 5             | Erro fatal de firmware                 |
+| 4            | 6             | Falha de alimentação tipo A                 |
+| 4            | 7             | Falha de alimentação tipo B                 |
 
-Se o LED ACT piscar em um padrão regular de quatro piscadas, ele não consegue encontrar o bootcode(start.elf).
-Se o LED ACT piscar em um padrão irregular, então a inicialização foi iniciada.
-Se o LED ACT não piscar, o código da EEPROM pode estar corrompido; tente novamente sem nada conectado para ter certeza. Para mais detalhes, consulte o fórum Raspberry Pi:
-STICKY: Is your Pi not booting? (The Boot Problems Sticky) - Raspberry Pi Forums.
-Para mais detalhes, consulte o [fórum Raspberry Pi](https://forums.raspberrypi.com//viewtopic.php?f=28&t=58151)
+Se o LED ACT piscar em um padrão regular de quatro piscadas, ele não consegue encontrar o código de inicialização (start.elf).
+Se o LED ACT piscar em um padrão irregular, a inicialização foi iniciada.
+Se o LED ACT não piscar, o código da EEPROM pode estar corrompido. Tente novamente sem nada conectado para ter certeza. Para mais detalhes, consulte o fórum do Raspberry Pi:
+FIXADO: Seu Pi não está inicializando? (Tópico fixado sobre problemas de inicialização) - Fóruns do Raspberry Pi.
+Para mais detalhes, consulte o [fórum do Raspberry Pi](https://forums.raspberrypi.com//viewtopic.php?f=28&t=58151)
 
 #### Indicador USER
 
-O reComputer Industrial R2000 contém um indicador USER, e os usuários podem personalizar o status de acordo com as necessidades reais.
+O reComputer Industrial R2000 possui um indicador USER, e os usuários podem personalizar seu estado de acordo com as necessidades reais.
 
 ### Buzzer
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2.2.2_buzzer_1.png" style={{width:800, height:'auto'}}/></div>
 
-O reComputer Industrial R2000 contém um buzzer ativo, que pode ser usado para vários propósitos, como alarmes e notificações de eventos. Digite no terminal do reComputer Industrial R2000:
+O reComputer Industrial R2000 possui um buzzer ativo, que pode ser usado para diversas finalidades, como alarmes e notificações de eventos. Digite no terminal do reComputer Industrial R2000:
 
 ```bash
 cat /sys/kernel/debug/gpio
 ```
 
-Este comando exibirá que o GPIO correspondente ao Buzzer_EN é o gpio627.
+Este comando exibirá que o GPIO correspondente ao Buzzer_EN é gpio627.
 
 ### RS485
 
-Os equipamentos da série reComputer Industrial R20xx incluem 3x portas RS485, terminais phoenix de 6 pinos com espaçamento de 3,5 mm.
-A serigrafia de uma única RS485 é "A/B/GND".
+Os equipamentos da série reComputer Industrial R20xx incluem 3 portas RS485, com terminais Phoenix de 6 pinos e espaçamento de 3,5 mm.
+A identificação serigrafada de cada RS485 é "A/B/GND".
 
-**Definições de pinos**  
+**Definições dos pinos**  
 As atribuições dos pinos do terminal são as seguintes:  
 
 <div class="table-center">
@@ -574,19 +574,19 @@ As atribuições dos pinos do terminal são as seguintes:
   </table>
 </div>
 
-**Cabos de conexão**
+**Conexão dos cabos**
 O diagrama esquemático dos fios RS485 é o seguinte:
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2.2.3_rs485_1.png" style={{width:800, height:'auto'}}/></div>
 
-Observação: A embalagem do produto contém alguns resistores terminais de 120 Ohms. Você pode usá-los conforme necessário ao se comunicar via RS485.
+Observação: A embalagem do produto contém alguns resistores de terminação de 120 ohms. Você pode usá-los conforme necessário ao se comunicar via RS485.
 
 ### RS232
 
-O equipamento reComputer Industrial R2000 inclui 1 porta RS232, terminais Phoenix de 6 pinos com espaçamento de 3,5 mm.
-A serigrafia de uma única RS232 é "TX/RX/GND".
+Os equipamentos da série reComputer Industrial R2000 incluem 1 porta RS232 e terminais Phoenix de 6 pinos com espaçamento de 3,5 mm.
+A identificação serigrafada de cada RS232 é "TX/RX/GND".
 
-**Definição de pinos**
+**Definição dos pinos**
 
 Os pinos do terminal são definidos da seguinte forma:
 
@@ -617,17 +617,17 @@ Os pinos do terminal são definidos da seguinte forma:
   </table>
 </div>
 
-**Cabos de conexão**
+**Conexão dos cabos**
 O diagrama esquemático dos fios RS232 é o seguinte:
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2.2.4_rs232_1.png" style={{width:800, height:'auto'}}/></div>
 
-### DI (Entrada Digital)
+### DI (entrada digital)
 
-O equipamento reComputer Industrial R2000 inclui 8 portas DI, terminais Phoenix de 3 pinos com espaçamento de 3,5 mm.
- The silkscreen of single DI is "DI/G_DI".
+Os equipamentos da série reComputer Industrial R2000 incluem 8 portas DI e terminais Phoenix de 3 pinos com espaçamento de 3,5 mm.
+ A identificação serigrafada de cada DI é "DI/G_DI".
 
-**Definição de pinos**
+**Definição dos pinos**
 
 Os pinos do terminal são definidos da seguinte forma:
 
@@ -682,14 +682,14 @@ Os pinos do terminal são definidos da seguinte forma:
   </table>
 </div>
 
-**Cabos de conexão**
+**Conexão dos cabos**
 O diagrama esquemático dos fios de uma única DI é o seguinte:
 
 <div class="table-center">
   <table border="1" cellspacing="0" cellpadding="6">
     <thead>
       <tr>
-        <th>**Esquemático**</th>
+        <th>**Esquema**</th>
         <th>**Parâmetro**</th>
         <th>**Descrição**</th>
       </tr>
@@ -701,25 +701,25 @@ O diagrama esquemático dos fios de uma única DI é o seguinte:
         <td>PNP</td>
       </tr>
       <tr>
-        <td>Proteção de isolamento</td>
+        <td>Proteção por isolamento</td>
         <td>5kV</td>
       </tr>
       <tr>
         <td>DI para G_DI</td>
-        <td>Estado ON: 5~30 VCC</td>
+        <td>Estado ligado: 5~30 VCC</td>
       </tr>
     </tbody>
   </table>
 </div>
 
-> Nota
-> Para detalhes do teste de DI, consulte a seção [link](https://wiki.seeedstudio.com/pt-br/recomputer_industrial_r20xx_configure_system/di-(digital-input)-testing).
+> Observação
+> Para obter detalhes sobre o teste de DI, consulte a seção [link](https://wiki.seeedstudio.com/pt-br/recomputer_industrial_r20xx_configure_system/di-(digital-input)-testing).
 
-### DO (Saída Digital)
+### DO (saída digital)
 
-O equipamento reComputer Industrial R2000 inclui 8 portas DO, terminais Phoenix de 3 pinos com espaçamento de 3,5 mm.
-A serigrafia de uma única DO é "DO/G_DO".
-**Definição de pinos**
+Os equipamentos da série reComputer Industrial R2000 incluem 8 portas DO e terminais Phoenix de 3 pinos com espaçamento de 3,5 mm.
+A identificação serigrafada de cada DO é "DO/G_DO".
+**Definição dos pinos**
 Os pinos do terminal são definidos da seguinte forma:
 <div class="table-center">
   <table border="1" cellspacing="0" cellpadding="6">
@@ -772,7 +772,7 @@ Os pinos do terminal são definidos da seguinte forma:
   </table>
 </div>
 
-**Cabos de conexão**
+**Conexão dos cabos**
 
 O diagrama esquemático dos fios de uma única DO é o seguinte:
 
@@ -780,7 +780,7 @@ O diagrama esquemático dos fios de uma única DO é o seguinte:
   <table border="1" cellspacing="0" cellpadding="6">
     <thead>
       <tr>
-        <th>**Esquemático**</th>
+        <th>**Esquema**</th>
         <th>**Parâmetro**</th>
         <th>**Descrição**</th>
       </tr>
@@ -792,7 +792,7 @@ O diagrama esquemático dos fios de uma única DO é o seguinte:
         <td>Transistor</td>
       </tr>
       <tr>
-        <td>Proteção de isolamento</td>
+        <td>Proteção por isolamento</td>
         <td>5kV</td>
       </tr>
       <tr>
@@ -803,16 +803,16 @@ O diagrama esquemático dos fios de uma única DO é o seguinte:
   </table>
 </div>
 
-### Chave de Boot
+### Chave de inicialização
 
 <div style={{textAlign:'left'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2.2.7_boot_switch_1.png" style={{width:100, height:'auto'}}/></div>
 
-A chave de Boot do reComputer Industrial R20xx está conectada ao pino nRPI_BOOT do CM5. Esta chave oferece aos usuários a opção de selecionar a fonte de boot entre eMMC e USB. No modo normal, a chave deve ser posicionada afastada do lado com o rótulo "BOOT", permitindo que o sistema inicialize a partir do eMMC. Por outro lado, quando os usuários precisarem gravar a imagem do sistema, eles devem posicionar a chave em direção ao rótulo "BOOT", permitindo que o sistema inicialize a partir da interface USB Type-C.
+A chave de inicialização do reComputer Industrial R20xx está conectada ao pino nRPI_BOOT do CM5. Essa chave permite selecionar a origem da inicialização entre eMMC e USB. No modo normal, a chave deve ser posicionada no lado oposto à identificação "BOOT", permitindo que o sistema inicialize a partir do eMMC. Por outro lado, quando for necessário gravar a imagem do sistema, a chave deve ser posicionada em direção à identificação "BOOT", permitindo que o sistema inicialize pela interface USB tipo C.
 
 | Posição da chave | Modo         | Descrição      | nRPI-BOOT |
 |----------------|--------------|-----------------|-----------|
-|      <img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/HIGH.png" alt="image" width="80"/>            | Modo normal  | Inicializar a partir do eMMC   | Low       |
-|     <img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/LOW.png" alt="image" width="80"/>             | Modo de gravação   | Inicializar a partir do USB    | High      |
+|      <img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/HIGH.png" alt="image" width="80"/>            | Modo normal  | Inicialização pelo eMMC   | Baixo       |
+|     <img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/LOW.png" alt="image" width="80"/>             | Modo de gravação   | Inicialização por USB    | Alto      |
 
 ### USB
 
@@ -821,26 +821,26 @@ A chave de Boot do reComputer Industrial R20xx está conectada ao pino nRPI_BOOT
   <img width={250} src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2.2.8_usb_2.png" />
   </div>
 
-O reComputer Industrial R20xx está equipado com 1 porta USB Type-C e 4 portas USB Type-A. Consulte a tabela abaixo para suas funções e descrições.
+O reComputer Industrial R20xx está equipado com 1 porta USB tipo C e 4 portas USB tipo A. Consulte a tabela abaixo para conhecer suas funções e descrições.
 
-| **Distinção de tipo**   | **Quantidade** | **Protocolo** | **Função**   | **Descrição** |
+| **Tipo**   | **Quantidade** | **Protocolo** | **Função**   | **Descrição** |
 |-----------|------------|------------|--------------|---------------|
-| Type-C   | *1       | USB 2.0    | USB-Device   | Usada para depuração de porta serial, gravação de imagem, etc. |
-| Type-A   | *1       | USB 2.0    | USB-Host     | Conectar diferentes dispositivos USB, como pen drives, teclados ou mouses USB. |
-| Type-A   | *3       | USB 3.0    | USB-Host     | Conectar diferentes dispositivos USB, como pen drives, teclados ou mouses USB. |
+| Tipo C   | *1       | USB 2.0    | Dispositivo USB   | Usada para depuração da porta serial, gravação de imagem etc. |
+| Tipo A   | *1       | USB 2.0    | Host USB     | Conecta diferentes dispositivos USB, como pen drives, teclados ou mouses USB. |
+| Tipo A   | *3       | USB 3.0    | Host USB     | Conecta diferentes dispositivos USB, como pen drives, teclados ou mouses USB. |
 
-### Slot SIM (Interno)
+### Slot SIM (interno)
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2.2.9_sim_slot(internal)_1.png" style={{width:900, height:'auto'}}/></div>
 
-O equipamento reComputer Industrial R2000 inclui um slot interno para cartão Nano SIM, que é usado para instalar um cartão Nano SIM para obter sinais 5G/4G.
+Os equipamentos da série reComputer Industrial R2000 incluem um slot interno para cartão Nano SIM, usado para instalar um cartão Nano SIM e receber sinais 5G/4G.
 As diferenças de tamanho entre os cartões SIM padrão, Micro SIM e Nano SIM são as seguintes:
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2.2.9_sim_slot(internal)_2.png" style={{width:900, height:'auto'}}/></div>
 
-> **Nota**  
-> Observe que a versão padrão do reComputer Industrial R2000 não vem com um módulo 5G/4G.
-> Se você precisar de funcionalidade 5G/4G, um módulo 5G/4G adicional deve ser adquirido separadamente.
+> **Observação**  
+> Observe que a versão padrão do reComputer Industrial R2000 não acompanha um módulo 5G/4G.
+> Se você precisar da funcionalidade 5G/4G, será necessário adquirir um módulo 5G/4G adicional separadamente.
 
 ### Slot M.2 M-KEY
 
@@ -849,21 +849,21 @@ As diferenças de tamanho entre os cartões SIM padrão, Micro SIM e Nano SIM s�
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/M.2_2.png" style={{width:400, height:'auto'}}/></div>
 
 | **Slot**       | **Protocolos compatíveis**   |  
-|---------------|------------------------------|  
+|---------------|--------------------------|  
 | **M.2 M-KEY 2280** | SSD M.2 NVMe        |  
-| **M.2 M-KEY 2280** | Acelerador M.2 AI |  
+| **M.2 M-KEY 2280** | Acelerador de IA M.2 |  
 
-O slot M.2 M-KEY 2280 do reComputer Industrial R2000 foi projetado para acomodar SSDs NVMe M.2 2280 com capacidades de 128GB, 256GB, 512GB, 1TB e 2TB. Este slot permite expansão de armazenamento em alta velocidade, possibilitando aos usuários aumentar o desempenho e a capacidade do sistema.
+O slot M.2 M-KEY 2280 do reComputer Industrial R2000 foi projetado para acomodar SSDs NVMe M.2 2280 com capacidade de 128 GB, 256 GB, 512 GB, 1 TB e 2 TB. Esse slot permite a expansão do armazenamento em alta velocidade, possibilitando que os usuários melhorem o desempenho e a capacidade do sistema.
 
-> **Nota**  
-> Existem dois usos principais para os cartões SSD:
+> **Observação**  
+> Há dois usos principais para cartões SSD:
 >
-> 1. **Armazenamento de alta capacidade:** Cartões SSD podem ser utilizados para necessidades de armazenamento de alta capacidade.
-> 2. **Unidade de boot com imagem:** Outro uso envolve utilizar o SSD tanto como armazenamento de alta capacidade quanto para armazenar imagens de sistema, permitindo inicializar diretamente a partir do cartão SSD.
+> 1. **Armazenamento de alta capacidade:** os cartões SSD podem ser usados para atender a necessidades de armazenamento de alta capacidade.
+> 2. **Unidade de inicialização com imagem:** outro uso consiste em utilizar o SSD tanto para armazenamento de alta capacidade quanto para armazenar imagens do sistema, permitindo a inicialização diretamente pelo cartão SSD.
 >  
-> É importante observar que nem todos os cartões SSD disponíveis no mercado suportam o segundo uso. Portanto, se você pretende utilizá-lo como unidade de boot e não tem certeza de qual modelo comprar, recomendamos optar pelo nosso SSD de 2TB recomendado (SKU 114993467). Este modelo foi testado e verificado quanto à funcionalidade de boot, reduzindo o risco de problemas de compatibilidade e minimizando os custos de tentativa e erro.
+> É importante observar que nem todos os cartões SSD disponíveis no mercado são compatíveis com o segundo uso. Portanto, se você pretende usá-lo como unidade de inicialização e não sabe qual modelo comprar, recomendamos optar pelo nosso SSD de 2 TB recomendado (SKU 114993467). Esse modelo foi testado e verificado quanto à funcionalidade de inicialização, reduzindo o risco de problemas de compatibilidade e minimizando os custos de tentativa e erro.
 
-O slot M.2 M-KEY 2280 do reComputer Industrial R2000 foi projetado para acomodar um Acelerador M.2 AI PCIE. E a série R20xx-12 vem pré-instalada com um módulo de Aceleração M.2 AI Hailo-8 de até 26TOPS.
+O slot M.2 M-KEY 2280 do reComputer Industrial R2000 foi projetado para acomodar um acelerador de IA PCIE M.2. E a série R20xx-12 vem com um acelerador de IA Hailo-8 M.2 pré-instalado, com até 26 TOPS.
 
 ### Slot Mini-PCIe
 
@@ -873,14 +873,14 @@ O slot MiniPCIe do reComputer Industrial R2000 foi projetado para acomodar dispo
 
 ### Slot M.2 B-KEY
 
-O slot M.2 B-KEY do reComputer Industrial R2000 foi projetado para acomodar 5G/4G LTE.
+O slot M.2 B-KEY do reComputer Industrial R2000 foi projetado para acomodar dispositivos 5G/4G LTE.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2.2.12_m.2_b-key__slot_1.png" style={{width:800, height:'auto'}}/></div>
 
-### Orifício de Reset
+### Orifício de reinicialização
 
 <div style={{textAlign:'left'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2.2.13_reset_hole_1.png" style={{width:200, height:'auto'}}/></div>
-Há um Mini Push Button Switch localizado no orifício de reset do reComputer Industrial R2000. Ao pressionar este botão com um objeto fino, o CM5 pode ser reiniciado. Este pino, quando em nível alto, sinaliza que o CM5 foi iniciado. Colocar este pino em nível baixo reinicia o módulo.
+Há um mininterruptor de botão localizado no orifício de reinicialização do reComputer Industrial R2000. Ao pressionar esse botão com um objeto fino, o CM5 pode ser reinicializado. Quando está em nível alto, esse pino sinaliza que o CM5 foi iniciado. Colocar esse pino em nível baixo reinicializa o módulo.
 
 ### Ethernet RJ45  
 
@@ -889,31 +889,31 @@ Há um Mini Push Button Switch localizado no orifício de reset do reComputer In
 O **reComputer R1100** está equipado com duas portas Ethernet:  
 
 | **Nome**  | **Tipo**                     | **Velocidades**          | **PoE PD**
-|-------|------------------------------|--------------------------|----------------------------|
-| ETH0  | Ethernet Gigabit nativo CM5  | 10/100/1000 Mbit/s       | Suportado       |
-| ETH1  | Convertido de USB            | 10/100 Mbit/s            | Não suportado   |
+|-------|------------------------------|---------------------|----------------------------|
+| ETH0  | Gigabit Ethernet nativa do CM5  | 10/100/1000 Mbit/s  | Compatível       |
+| ETH1  | Convertida de USB           | 10/100 Mbit/s       | Não compatível   |
 
-O reComputer Industrial R2000 vem com duas portas Ethernet RJ45. ETH0 é uma interface Ethernet Gigabit nativa do CM5 que suporta três velocidades diferentes: 10/100/1000 Mbit/s. Ela pode fornecer alimentação via Ethernet (PoE) por meio desta interface, fornecendo energia ao reComputer Industrial R2000. A outra porta, ETH1, suporta 10/100 Mbit/s e é convertida a partir de USB.
+O reComputer Industrial R2000 vem com duas portas Ethernet RJ45. A ETH0 é uma interface Gigabit Ethernet nativa do CM5 que oferece suporte a três velocidades diferentes: 10/100/1000 Mbit/s. Ela permite o fornecimento de energia por Ethernet (PoE) por meio dessa interface, alimentando o reComputer Industrial R2000. A outra, ETH1, oferece suporte a 10/100 Mbit/s e é convertida de USB.
 
 ### HDMI
 
 <div style={{textAlign:'left'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2.2.15_hdmi_1.png" style={{width:200, height:'auto'}}/></div>
 
-O reComputer Industrial R2000 possui 2 interfaces HDMI nativas do CM5, suportando saída de vídeo de até 4K @ 60 fps. É ideal para aplicações que exigem múltiplas telas, permitindo aos usuários enviar seu conteúdo para telas externas de grande porte.
+O reComputer Industrial R2000 possui 2 interfaces HDMI nativas do CM5, com suporte a saída de vídeo de até 4K a 60 fps. É ideal para aplicações que exigem várias telas, permitindo que os usuários exibam seu conteúdo em telas externas grandes.
 
 ### RTC
 
 <div style={{textAlign:'left'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2000/2.2.16_rtc_1.png" style={{width:200, height:'auto'}}/></div>
-O reComputer Industrial R2000 possui um circuito RTC alimentado por capacitor, permitindo que ele mantenha a funcionalidade de contagem de tempo mesmo em caso de perda de energia.
+O reComputer Industrial R2000 possui um circuito RTC alimentado por capacitor, permitindo que mantenha a contagem do tempo mesmo em caso de falta de energia.
 
 ### Watchdog
 
-O reComputer Industrial R2000 vem equipado com um circuito watchdog de hardware independente que garante a reinicialização automática do sistema em caso de travamentos anormais. O circuito watchdog é implementado por meio do RTC e permite tempos de alimentação flexíveis de 1 a 255 segundos.
+O reComputer Industrial R2000 vem equipado com um circuito watchdog de hardware independente que garante a reinicialização automática do sistema em caso de falhas anormais. O circuito watchdog é implementado por meio do RTC e permite intervalos flexíveis de alimentação de 1 a 255 segundos.
 
 ## Interfaces e módulos opcionais  
 
-O reComputer Industrial R2000 suporta uma ampla seleção de módulos de expansão e acessórios, tornando-o adequado para uma grande variedade de cenários e requisitos. Se você estiver interessado em personalizar o reComputer Industrial R2000, entre em contato com odm@seeed.cc para mais informações.
-Aqui está a lista de acessórios e módulos opcionais:
+O reComputer Industrial R2000 oferece suporte a uma ampla seleção de módulos de expansão e acessórios, tornando-o adequado para diversos cenários e requisitos. Se você tiver interesse em personalizar o reComputer Industrial R2000, entre em contato pelo e-mail contactodm@seeed.cc para obter mais informações.
+Veja a lista de acessórios e módulos opcionais:
 
 <div class="table-center">
   <table border="1" cellspacing="0" cellpadding="6">
@@ -927,40 +927,40 @@ Aqui está a lista de acessórios e módulos opcionais:
     </thead>
     <tbody>
       <tr>
-        <td rowspan="7">Devem ser usados juntos para a função LoRa®WAN</td>
+        <td rowspan="7">Devem ser usados em conjunto para a função LoRa®WAN</td>
         <td rowspan="6">Módulo LoRa®</td>
-        <td>Módulo Gateway LoRaWAN opcional por região (USB) - US915</td>
+        <td>Módulo de gateway LoRaWAN com região opcional (USB) - US915</td>
         <td>114992969</td>
       </tr>
       <tr>
-        <td>Módulo Gateway LoRaWAN opcional por região (USB) - US915</td>
+        <td>Módulo de gateway LoRaWAN com região opcional (USB)-US915</td>
         <td>114992629</td>
       </tr>
       <tr>
-        <td>Módulo Gateway LoRaWAN opcional por região (USB) - US915</td>
+        <td>Módulo de gateway LoRaWAN com região opcional (USB)-US915</td>
         <td>114992991</td>
       </tr>
       <tr>
-        <td>Módulo Gateway LoRaWAN opcional por região (SPI) - EU868</td>
+        <td>Módulo de gateway LoRaWAN com região opcional (SPI)-EU868</td>
         <td>114993268</td>
       </tr>
       <tr>
-        <td>Módulo Gateway LoRaWAN opcional por região (SPI) - EU868</td>
+        <td>Módulo de gateway LoRaWAN com região opcional (SPI)-EU868</td>
         <td>114992549</td>
       </tr>
       <tr>
-        <td>Módulo Gateway LoRaWAN opcional por região (USB) - EU868</td>
+        <td>Módulo de gateway LoRaWAN com região opcional (USB)-EU868</td>
         <td>114992628</td>
       </tr>
       <tr>
         <td>Antena LoRa®</td>
-        <td>Kit de Antena LoRa - 868-915 MHz</td>
+        <td>Kit de antena LoRa - 868-915 MHz</td>
         <td>110061501</td>
       </tr>
       <tr>
-        <td rowspan="8">Antena 4G com módulo 4G para função 4G, antena GPS com módulo 4G para função GPS</td>
+        <td rowspan="8">Antena 4G com módulo 4G para a função 4G, antena GPS com módulo 4G para a função GPS</td>
         <td rowspan="6">Módulo 4G</td>
-        <td>Módulo LTE Cat 4 EC25-AFXGA-Mini-PCIe - para América do Norte</td>
+        <td>Módulo LTE Cat 4 EC25-AFXGA-Mini-PCIe - para a América do Norte</td>
         <td>113991134</td>
       </tr>
       <tr>
@@ -968,15 +968,15 @@ Aqui está a lista de acessórios e módulos opcionais:
         <td>113991135</td>
       </tr>
       <tr>
-        <td>Módulo LTE Cat 4 EC25-AUXGR-Mini-PCIe - para Austrália</td>
+        <td>Módulo LTE Cat 4 EC25-AUXGR-Mini-PCIe - para a Austrália</td>
         <td>113991174</td>
       </tr>
       <tr>
-        <td>Módulo LTE Cat 4 EC25-EFA-Mini-PCIe - para Tailândia</td>
+        <td>Módulo LTE Cat 4 EC25-EFA-Mini-PCIe - para a Tailândia</td>
         <td>113991214</td>
       </tr>
       <tr>
-        <td>Módulo LTE Cat 4 EC25-EMGA-Mini-PCIe - para Malásia</td>
+        <td>Módulo LTE Cat 4 EC25-EMGA-Mini-PCIe - para a Malásia</td>
         <td>113991234</td>
       </tr>
       <tr>
@@ -985,127 +985,133 @@ Aqui está a lista de acessórios e módulos opcionais:
       </tr>
       <tr>
         <td>Antena 4G</td>
-        <td>Kit de Antena 4G para módulo 4G</td>
+        <td>Kit de antena 4G para módulo 4G</td>
         <td>110061502</td>
       </tr>
       <tr>
         <td>Antena GPS</td>
-        <td>Kit de Antena GPS para módulo 4G EC25</td>
+        <td>Kit de antena GPS para módulo 4G EC25</td>
         <td>110061521</td>
       </tr>
       <tr>
         <td></td>
-        <td>Chip de Criptografia TPM 2.0</td>
-        <td>Módulo TPM 2.0 com Infineon SLB9670</td>
+        <td>Chip de criptografia TPM 2.0</td>
+        <td>Módulo TPM 2.0 com infineon SLB9670</td>
         <td>114993114</td>
       </tr>
       <tr>
         <td rowspan="5"></td>
         <td rowspan="5">Cartão SSD</td>
-        <td>SSD NVMe M.2 2280 2TB</td>
+        <td>SSD NVMe M.2 2280 de 2 TB</td>
         <td>114993467</td>
       </tr>
       <tr>
-        <td>SSD NVMe M.2 2280 1TB</td>
+        <td>SSD NVMe M.2 2280 de 1 TB</td>
         <td>114993467</td>
       </tr>
       <tr>
-        <td>SSD Interno 512GB NVMe M.2 PCle Gen3x4 2280</td>
+        <td>SSD interno NVMe M.2 PCle Gen3x4 2280 de 512 GB</td>
         <td>112990247</td>
       </tr>
       <tr>
-        <td>SSD Interno 256GB NVMe M.2 PCle Gen3x4 2280</td>
+        <td>SSD interno NVMe M.2 PCle Gen3x4 2280 de 256 GB</td>
         <td>112990246</td>
       </tr>
       <tr>
-        <td>SSD Interno 128GB NVMe M.2 PCle Gen3x4 2280</td>
+        <td>SSD interno NVMe M.2 PCle Gen3x4 2280 de 128 GB</td>
         <td>112990226</td>
       </tr>
       <tr>
-        <td>Este módulo precisa ser soldado na placa-carrier do reComputer Industrial R20xx</td>
+        <td>Este módulo precisa ser soldado à placa de suporte do reComputer Industrial R20xx</td>
         <td>PoE</td>
-        <td>Kit de Módulo PoE MQ7813T120 para reTerminal DM</td>
+        <td>Kit de módulo PoE MQ7813T120 para reTerminal DM</td>
         <td>110991925</td>
       </tr>
       <tr>
         <td></td>
         <td>UPS</td>
-        <td>Módulo SuperCAP UPS LTC3350</td>
+        <td>Módulo UPS SuperCAP LTC3350</td>
         <td>110992004</td>
       </tr>
     </tbody>
   </table>
 </div>
 
-A placa principal do reComputer Industrial R20xx possui dois slots Mini-PCIe. O slot Mini-PCIe 1 suporta módulo 4G e módulo LoRa® usando o protocolo USB; enquanto o slot Mini-PCIe 2 suporta módulo LoRa® usando os protocolos USB e SPI. Além disso, o módulo 4G e o módulo LoRa® não devem ser usados ao mesmo tempo, e não é possível conectar dois módulos LoRa® na placa.
+A placa principal do reComputer Industrial R20xx possui dois slots Mini-PCIe. O slot Mini-PCIe 1 oferece suporte a módulo 4G e módulo LoRa® usando o protocolo USB; enquanto o slot Mini-PCIe 2 oferece suporte a módulo LoRa® usando os protocolos USB e SPI. Além disso, os módulos 4G e LoRa® não devem ser usados ao mesmo tempo, e não é possível conectar dois módulos LoRa® à placa.
 
-> Nota
-> Não é possível conectar 2 módulos LoRa® na placa.
+> Observação
+> Não é possível conectar 2 módulos LoRa® à placa.
 
 ### Wi-Fi/BLE  
 
-O reComputer Industrial R20xx é alimentado pelo CM5 com uma versão onboard de Wi-Fi/BLE, fornecendo os mesmos parâmetros de Wi-Fi/BLE do CM5. Para informações detalhadas de parâmetros, consulte o site oficial da Raspberry Pi.  
+O reComputer Industrial R20xx é equipado com a versão do CM5 com Wi-Fi/BLE integrado, oferecendo os mesmos parâmetros de Wi-Fi/BLE do CM5. Para informações detalhadas sobre os parâmetros, consulte o site oficial da Raspberry Pi.  
 
 ### Módulo 4G
 
-A placa principal do reComputer Industrial R20xx possui um Slot M.2 B-KEY e um Slot Mini-PCIe, ambos suportando um módulo 4G. O módulo 4G EC25 da Quectel foi totalmente testado e é compatível com o reComputer Industrial R20xx.
+A placa principal do reComputer Industrial R20xx possui um slot M.2 B-KEY e um slot Mini-PCIe, ambos compatíveis com um módulo 4G. O módulo 4G EC25 da Quectel foi totalmente testado e sua compatibilidade com o reComputer Industrial R20xx foi confirmada.
 
 ### Módulo 5G
 
-A placa principal do reComputer Industrial R20xx possui um Slot M.2 B-KEY, suportando um módulo 4G/5G usando o protocolo USB. O módulo 4G EC25 da Quectel foi totalmente testado e é compatível com o reComputer Industrial R20xx.
+A placa principal do reComputer Industrial R20xx possui um slot M.2 B-KEY, compatível com um módulo 4G/5G que usa o protocolo USB. O módulo 4G EC25 da Quectel foi totalmente testado e sua compatibilidade com o reComputer Industrial R20xx foi confirmada.
 
-> Nota
-> Observe que, se você precisar de funcionalidade 4G/5G, é necessário adquirir o módulo 4G correspondente e a antena externa, e seguir as instruções na seção 4.5 "Assemble 4G/LoRa® Module and Antenna".
+> Observação
+> Observe que, se você precisar da funcionalidade 4G/5G, será necessário adquirir o módulo 4G e a antena externa correspondentes e seguir as instruções da seção 4.5 "Montar o módulo 4G/LoRa® e a antena".
 
 ### Módulo LoRa®  
 
-O slot Mini-PCIe suporta módulo LoRa® usando os protocolos USB e SPI. O módulo WM1302 da Seeed Studio foi totalmente testado e é compatível com o reComputer Industrial R2000.
+O slot Mini-PCIe oferece suporte a módulo LoRa® usando os protocolos USB e SPI. O módulo WM1302 da Seeed Studio foi totalmente testado e sua compatibilidade com o reComputer Industrial R2000 foi confirmada.
 
-> Nota
-> Observe que, se você precisar de funcionalidade LoRa®, é necessário adquirir o módulo LoRa® correspondente e a antena externa, e seguir as instruções na seção 4.5 "Assemble 4G/LoRa® Module and Antenna".
+> Observação
+> Observe que, se você precisar da funcionalidade LoRa®, será necessário adquirir o módulo LoRa® e a antena externa correspondentes e seguir as instruções da seção 4.5 "Montar o módulo 4G/LoRa® e a antena".
 
 ### SSD
 
-O reComputer Industrial R2000 suporta SSD NVMe 2280 por meio do uso de um slot PCIe (J7). É importante observar que o PCIe do CM5 é gen2.0 com uma velocidade teórica máxima de 5Gbps. Se você estiver usando um SSD Gen3.0 ou superior, ele pode não conseguir atingir a velocidade máxima do SSD. Após testes, o reTerminal DM com SSD instalado pode atingir uma velocidade máxima de gravação de 230MB/s e uma velocidade máxima de leitura de 370MB/s. Se você não tiver certeza de quais SSDs são compatíveis, você pode comprar seguindo a lista de acessórios abaixo.
+O reComputer Industrial R2000 é compatível com SSDs NVMe 2280 por meio de um slot PCIe (J7). É importante observar que o PCIe do CM5 é da geração 2.0, com velocidade teórica máxima de 5 Gbps. Se você estiver usando um SSD de geração 3.0 ou superior, talvez não seja possível atingir a velocidade máxima do SSD. Após testes, o reTerminal DM com SSD instalado pode atingir uma velocidade máxima de gravação de 230 MB/s e uma velocidade máxima de leitura de 370 MB/s. Se você não souber quais SSDs são compatíveis, consulte a lista de acessórios abaixo para fazer sua compra.
 
-> Nota
+> Observação
 > Observe que:
-> Os resultados do teste de velocidade podem variar dependendo do modelo de SSD, do método de teste e do ambiente de teste. Os valores fornecidos aqui são apenas para referência e foram obtidos no laboratório da Seeed.
+> Os resultados dos testes de velocidade podem variar dependendo do modelo do SSD, do método e do ambiente de teste. Os valores apresentados aqui são apenas para referência e foram obtidos no laboratório da Seeed.
 
-> Nota
-> Existem dois usos principais para cartões SSD:
+> Observação
+> Há dois usos principais para cartões SSD:
 >
-> 1. **Armazenamento de alta capacidade:** Cartões SSD podem ser utilizados para necessidades de armazenamento de alta capacidade.
-> 2. **Unidade de boot com imagem:** Outro uso envolve utilizar o SSD tanto como armazenamento de alta capacidade quanto para armazenar imagens de sistema, permitindo inicializar diretamente a partir do cartão SSD.
-> É importante observar que nem todos os cartões SSD disponíveis no mercado suportam o segundo uso. Portanto, se você pretende usá-lo como unidade de boot e não tem certeza de qual modelo comprar, recomendamos optar pelo nosso SSD de 1TB recomendado (SKU 112990267). Este modelo foi testado e verificado quanto à funcionalidade de boot, reduzindo o risco de problemas de compatibilidade e minimizando os custos de tentativa e erro.
+> 1. **Armazenamento de alta capacidade:** Os cartões SSD podem ser utilizados para necessidades de armazenamento de alta capacidade.
+> 2. **Unidade de inicialização com imagem:** Outro uso consiste em utilizar o SSD tanto para armazenamento de alta capacidade quanto para armazenar imagens do sistema, permitindo a inicialização diretamente pelo cartão SSD.
+> É importante observar que nem todos os cartões SSD disponíveis no mercado são compatíveis com o segundo uso. Portanto, se você pretende usá-lo como unidade de inicialização e não sabe qual modelo comprar, recomendamos optar pelo nosso SSD de 1 TB recomendado (SKU 112990267). Esse modelo foi testado e verificado quanto à funcionalidade de inicialização, reduzindo o risco de problemas de compatibilidade e minimizando os custos de tentativa e erro.
 
-### Chip de Criptografia TPM 2.0
+### Chip de criptografia TPM 2.0
 
-O TPM com OPTIGA™ TPM SLB9670 da Infineon, que é compatível com a especificação Trusted Computing Group (TCG) TPM 2.0, é recomendado como chip de criptografia para o reComputer Industrial R2000. O chip possui uma interface SPI aplicada à porta J26 na placa, para habilitar uma raiz de confiança para integridade da plataforma, atestação remota e serviços criptográficos.
+O OPTIGA™ TPM SLB9670 da Infineon, compatível com a especificação TPM 2.0 do Trusted Computing Group (TCG), é recomendado como chip de criptografia para o reComputer Industrial R2000. O chip possui uma interface SPI conectada à porta J26 da placa, para fornecer uma raiz de confiança para integridade da plataforma, atestação remota e serviços criptográficos.
 
-### Módulo UPS (Uninterruptible Power Supply)
+### Módulo UPS (fonte de alimentação ininterrupta)
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-AI-Industrial/R2100/UPS_2.png" style={{width:900, height:'auto'}}/></div>
 
-O UPS é 7F, que opera em série. O módulo UPS é posicionado entre os componentes DC5V e CM5, com um sinal GPIO utilizado para alertar a CPU em caso de perda de energia da fonte de 5V. Ao receber esse sinal, a CPU executa um script de emergência antes que a energia do supercapacitor seja esgotada, iniciando um comando "$ shutdown".
-A duração de backup fornecida pelo UPS depende fortemente da carga do sistema. Abaixo estão alguns cenários típicos testados com um módulo CM5 com 4GB de RAM, 32GB de armazenamento eMMC e um módulo Wi-Fi.
+O UPS é de 7 F e opera em série. O módulo UPS fica posicionado entre os componentes DC5V e CM5, com um sinal GPIO utilizado para alertar a CPU em caso de perda de energia da fonte de 5 V. Ao receber esse sinal, a CPU executa um script de emergência antes que a energia do supercapacitor se esgote, iniciando um comando "$ shutdown".
+A duração da alimentação de reserva fornecida pelo UPS depende muito da carga do sistema. Abaixo estão alguns cenários típicos testados com um módulo CM5 com 4 GB de RAM, 32 GB de armazenamento eMMC e um módulo Wi-Fi.
 
-| **Modo de Operação** | **Tempo(s)**  | **Observação**          |
+Para obter mais informações sobre a função UPS, entre em contato conosco. O sinal de alarme é ativo em nível baixo.
+
+| **Modo de operação** | **Tempo(s)**  | **Observação**          |
 |-----------------------|------------------------------|---------------------|
-| Ocioso                | 15           | Teste em condições ociosas com programa de driver oficial carregado  |
-| Carga total da CPU    | 6            | stress -c 4 -t 10m -v &       |
+| Ocioso                  | 15           | Teste em condições de ociosidade com o programa de driver oficial carregado  |
+| Carga total da CPU      | 6            | stress -c 4 -t 10m -v &       |
 
 :::note
-Para a função de UPS, entre em contato conosco para mais informações, e o sinal de alarme é ativo em nível BAIXO.
+Ao usar um UPS, se o dispositivo perder energia repentinamente, você precisará aguardar até que o UPS esteja totalmente descarregado ou reconectar a energia antes que o UPS envie o comando de desligamento. Caso contrário, há uma chance de o dispositivo não reiniciar. O motivo aproximado é: 
+
+quando o UPS envia o sinal de desligamento e o dispositivo está em processo de desligamento, se a energia for reconectada antes que o UPS esteja totalmente descarregado, o dispositivo poderá não redefinir o comando de inicialização porque não foi desligado completamente (a tensão não caiu a um nível suficiente), impedindo que ele ligue. Nesse caso, você deve cortar a energia novamente, aguardar o desligamento completo do dispositivo e reiniciá-lo.
+
+Essa é uma configuração lógica de segurança do próprio dispositivo e não um problema causado por danos ou defeitos. Se você instalou um módulo UPS, utilize o dispositivo de acordo com as instruções de operação adequadas.
 :::
 
-## Recursos Adicionais
+## Recursos adicionais
 
-- [reComputer Industrial R20xx Flyer](https://files.seeedstudio.com/wiki/raspberry-pi/Seeed_Raspberry_Pi_Flyer.pdf)
+- [Folheto do reComputer Industrial R20xx](https://files.seeedstudio.com/wiki/raspberry-pi/Seeed_Raspberry_Pi_Flyer.pdf)
 
-## Suporte Técnico e Discussão de Produto
+## Suporte técnico e discussão sobre produtos
 
-Obrigado por escolher nossos produtos! Estamos aqui para fornecer diferentes tipos de suporte para garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+Agradecemos por escolher nossos produtos! Estamos aqui para oferecer diferentes tipos de suporte e garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

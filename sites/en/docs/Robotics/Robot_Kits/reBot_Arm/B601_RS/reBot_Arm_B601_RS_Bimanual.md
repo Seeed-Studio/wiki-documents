@@ -14,7 +14,7 @@ last_update:
   date: 2026-11-19
   author: zhuyuan
 translation:
-  skip: [[zh-CN]]
+  skip: [zh-CN]
 createdAt: '2026-11-19'
 updatedAt: '2026-11-23'
 url: https://wiki.seeedstudio.com/rebot_arm_b601_rs_bimanual/
@@ -313,7 +313,7 @@ lerobot-record \
 
 :::note
 
-This section retains the reBot-RS LeRobot training methods and adapts evaluation, optional teleoperation, and the asynchronous inference client to the RS bimanual configuration above. Use a model trained on your bimanual dataset and keep calibration IDs, camera names, resolution, and frame rate consistent with recording. Replace dataset names, task descriptions, and model paths with your actual values. This bimanual environment uses `trackio.enable`; adapt the source tutorial’s `wandb.enable` setting to your installed version.
+This section retains the reBot-RS LeRobot training methods and adapts evaluation, optional teleoperation, and the remote inference client to the RS bimanual configuration above, updated for LeRobot v0.7.0 CLI (`--trackio.enable`, `lerobot-rollout`, and `lerobot[remote]`). Use a model trained on your bimanual dataset and keep calibration IDs, camera names, resolution, and frame rate consistent with recording. Replace dataset names, task descriptions, and model paths with your actual values.
 
 :::
 
@@ -324,7 +324,7 @@ Refer to the official tutorial [ACT](https://huggingface.co/docs/lerobot/act)
 
 **Training**
 
-To train a policy to control your robot, use the `python -m lerobot.scripts.train` script. Some parameters are required. Here is an example command:
+To train a policy to control your robot, use the `lerobot-train` command. Some parameters are required. Here is an example command:
 
 ```bash
 lerobot-train \
@@ -333,7 +333,7 @@ lerobot-train \
   --output_dir=outputs/train/act_rebot_test \
   --job_name=act_rebot_test \
   --policy.device=cuda \
-  --wandb.enable=false \
+  --trackio.enable=false \
   --steps=300000
 ```
 
@@ -346,7 +346,7 @@ lerobot-train \
   --output_dir=outputs/train/act_rebot_test \
   --job_name=act_rebot_test \
   --policy.device=cuda \
-  --wandb.enable=false \
+  --trackio.enable=false \
   --policy.push_to_hub=false \
   --steps=300000
 ```
@@ -362,7 +362,7 @@ lerobot-train \
   --policy.type=act \
   --output_dir=outputs/train/act_rebot_test \
   --policy.device=cuda \
-  --wandb.enable=false \
+  --trackio.enable=false \
   --policy.push_to_hub=false \
   --steps=300000
 ```
@@ -373,21 +373,24 @@ Command Explanation
 
 - **Dataset specification**: We provide the dataset via the parameter `--dataset.repo_id=${HF_USER}/rebot_test`.
 - **Training steps**: We modify the number of training steps using `--steps=300000`. The algorithm defaults to 800000 steps; adjust based on your task difficulty. You can set it higher if unsure, since checkpoints are generated during training and evaluation can resume from any checkpoint.
-- **Policy type**: We provide the policy with `policy.type=act`. Similarly, you can switch between policies such as [`act`, `diffusion`, `pi0`, `pi0fast`, `sac`, `smolvla`]. This will load the configuration from `configuration_act.py`. Importantly, this policy will automatically adapt to your robot's motor states, motor actions, and the number of cameras, as this information is already stored in your dataset.
-- **Device selection**: We provide `policy.device=cuda` because we are training on an Nvidia GPU, but you can use `policy.device=mps` for training on Apple Silicon.
-- **Visualization tool**: We provide `wandb.enable=true` to visualize training charts using [Weights and Biases](https://docs.wandb.ai/quickstart). This is optional, but if you use it, ensure you have logged in by running `wandb login`.
+- **Policy type**: We provide the policy with `--policy.type=act`. Similarly, you can switch between policies such as [`act`, `diffusion`, `pi0`, `pi0fast`, `sac`, `smolvla`]. This will load the configuration from `configuration_act.py`. Importantly, this policy will automatically adapt to your robot's motor states, motor actions, and the number of cameras, as this information is already stored in your dataset.
+- **Device selection**: We provide `--policy.device=cuda` because we are training on an Nvidia GPU, but you can use `--policy.device=mps` for training on Apple Silicon.
+- **Visualization tool**: LeRobot v0.7.0 replaces Weights & Biases with **Trackio** (`--wandb.*` flags have been removed). Enable logging with `--trackio.enable=true` (view locally via `trackio show --project lerobot`), and optionally pass `--trackio.space_id=${HF_USER}/my_trackio_space` to sync runs to a Hugging Face Space.
 
 **Evaluation**
 
-You can use the `record` function from [`lerobot/record.py`](https://github.com/huggingface/lerobot/blob/main/lerobot/record.py) but with a policy checkpoint as input. For instance, run this command to record 10 evaluation episodes:
+In LeRobot v0.7.0, policy deployment and evaluation are unified under the `lerobot-rollout` command. For example, run the following command to load your trained bimanual checkpoint and perform autonomous evaluation on the real robot:
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=base \
+  --policy.path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
   --robot.type=bi_seeed_b601_follower \
   --robot.left_arm_config.motor_family=rs \
   --robot.left_arm_config.port=can0 \
   --robot.right_arm_config.motor_family=rs \
   --robot.right_arm_config.port=can1 \
+  --robot.id=bi_follower \
   --robot.cameras='{
       top: {
         type: opencv,
@@ -414,17 +417,15 @@ lerobot-record \
         fourcc: "MJPG"
       }
     }' \
-  --robot.id=bi_follower \
+  --task="Put lego brick into the transparent box" \
   --display_data=false \
-  --dataset.repo_id=seeed/eval_test123 \
-  --dataset.single_task="Put lego brick into the transparent box" \
-  --policy.path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model
+  --duration=60
 ```
 
-1. The `--policy.path` parameter indicates the path to the weight file of your policy training results (e.g., `outputs/train/act_rebot_test/checkpoints/last/pretrained_model`). If you upload the model training result weight file to Hub, you can also use the model repository (e.g., `${HF_USER}/act_rebot_test`).
-2. The dataset name `dataset.repo_id` starts with `eval_`. This operation will separately record videos and data during evaluation, which will be saved in the folder starting with `eval_`, such as `seeed/eval_test123`.
-3. If you encounter `File exists: 'home/xxxx/.cache/huggingface/lerobot/xxxxx/seeed/eval_xxxx'` during the evaluation phase, please delete the folder starting with `eval_` first and then run the program again.
-4. When encountering `mean is infinity. You should either initialize with stats as an argument or use a pretrained model`, please note that keywords like `top`, `left_wrist`, and `right_wrist` in the `--robot.cameras` parameter must be strictly consistent with those used when collecting the dataset.
+1. The `--policy.path` parameter indicates the path to the weight file of your policy training results (e.g., `outputs/train/act_rebot_test/checkpoints/last/pretrained_model`). If you upload the model weights to the Hub, you can also use the model repository (e.g., `${HF_USER}/act_rebot_test`).
+2. `--strategy.type=base` runs autonomous policy inference without recording data. If you want to record evaluation videos and trajectories as a dataset, use `--strategy.type=sentry` and add `--dataset.repo_id=seeed/eval_test123` and `--dataset.single_task="..."`.
+3. If you encounter `File exists: 'home/xxxx/.cache/huggingface/lerobot/xxxxx/seeed/eval_xxxx'` when recording evaluation datasets, delete the corresponding `eval_` folder first and re-run the command.
+4. When encountering `mean is infinity. You should either initialize with stats as an argument or use a pretrained model`, note that camera keys like `top`, `left_wrist`, and `right_wrist` in `--robot.cameras` must strictly match those used when collecting the dataset.
 
 </TabItem>
 
@@ -467,7 +468,7 @@ lerobot-train \
   --output_dir=outputs/train/my_smolvla \
   --job_name=my_smolvla_training \
   --policy.device=cuda \
-  --wandb.enable=true
+  --trackio.enable=true
 ```
 
 Tips:
@@ -477,10 +478,12 @@ Tips:
 
 **Evaluation**
 
-The evaluation phase loads your fine-tuned model, lets the robot perform the task, and records the evaluation process as a new dataset (for reviewing videos and analyzing results).
+The evaluation phase uses `lerobot-rollout` to load your fine-tuned model and execute the task on the bimanual robot. To record evaluation episodes, switch `--strategy.type=base` to `--strategy.type=sentry` and specify `--dataset.repo_id`.
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=base \
+  --policy.path=${HF_USER}/FINETUNE_MODEL_NAME \
   --robot.type=bi_seeed_b601_follower \
   --robot.left_arm_config.motor_family=rs \
   --robot.left_arm_config.port=can0 \
@@ -513,11 +516,9 @@ lerobot-record \
         fourcc: "MJPG"
       }
     }' \
-  --dataset.single_task="Grasp a lego block and put it in the bin." \
-  --dataset.repo_id=${HF_USER}/eval_DATASET_NAME_test \
-  --dataset.episode_time_s=50 \
-  --dataset.num_episodes=10 \
-  --policy.path=${HF_USER}/FINETUNE_MODEL_NAME
+  --task="Grasp a lego block and put it in the bin." \
+  --display_data=false \
+  --duration=60
 ```
 
 How to fill in parameters:
@@ -525,15 +526,15 @@ How to fill in parameters:
 - `--robot.left_arm_config.port` and `--robot.right_arm_config.port`: use the CAN interfaces of the left and right RS followers, `can0` and `can1` in this guide.
 - `--robot.id`: Your robot ID (must match what you used during calibration/recording).
 - `--robot.cameras`: Change to your real camera `index_or_path`, and ensure camera keys (e.g., `top`, `left_wrist`, `right_wrist`) match exactly what you used when recording the dataset.
-- `--dataset.single_task`: Should match the task description used when recording the dataset.
-- `--dataset.repo_id`: The evaluation output dataset name; if you are logged into Hugging Face, it will be created/uploaded under your account.
+- `--task`: Should match the task description used when recording the dataset; you can also add `--interactive=true` to steer subtasks interactively from the CLI.
 - `--policy.path`:
   - If the model is local: fill in the weight path under the training output directory (e.g., `outputs/train/my_smolvla/checkpoints/last/pretrained_model`)
   - If the model is on Hub: fill in `${HF_USER}/FINETUNE_MODEL_NAME`
 
-Optional: If you want to "manually teleoperate to adjust" between evaluation episodes, you can add teleop (fill in according to your device and configuration):
+Optional: If you want human-in-the-loop teleoperation intervention during evaluation (DAgger mode), set `--strategy.type=dagger` and add teleop parameters (configured for your device):
 
 ```bash
+--strategy.type=dagger \
 --teleop.type=bi_seeed_102_leader \
 --teleop.left_arm_config.port=/dev/ttyUSB0 \
 --teleop.right_arm_config.port=/dev/ttyUSB1 \
@@ -581,7 +582,7 @@ lerobot-train \
   --steps=3000 \
   --policy.device=cuda \
   --batch_size=32 \
-  --wandb.enable=false
+  --trackio.enable=false
 ```
 
 Common parameters (only Pi0-specific / most frequently adjusted):
@@ -595,12 +596,15 @@ Common parameters (only Pi0-specific / most frequently adjusted):
 **Evaluation**
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=base \
+  --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model \
   --robot.type=bi_seeed_b601_follower \
   --robot.left_arm_config.motor_family=rs \
   --robot.left_arm_config.port=can0 \
   --robot.right_arm_config.motor_family=rs \
   --robot.right_arm_config.port=can1 \
+  --robot.id=bi_follower \
   --robot.cameras='{
       top: {
         type: opencv,
@@ -627,13 +631,9 @@ lerobot-record \
         fourcc: "MJPG"
       }
     }' \
-  --robot.id=bi_follower \
+  --task="Put lego brick into the transparent box" \
   --display_data=false \
-  --dataset.repo_id=${HF_USER}/eval_my_pi0_test \
-  --dataset.single_task="Put lego brick into the transparent box" \
-  --dataset.episode_time_s=50 \
-  --dataset.num_episodes=10 \
-  --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model
+  --duration=60
 ```
 
 </TabItem>
@@ -683,7 +683,7 @@ lerobot-train \
   --steps=3000 \
   --policy.device=cuda \
   --batch_size=32 \
-  --wandb.enable=false
+  --trackio.enable=false
 ```
 
 Common parameters (Pi0.5 related):
@@ -697,12 +697,15 @@ If your dataset doesn't have quantile statistics (required by some versions/form
 **Evaluation**
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=base \
+  --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model \
   --robot.type=bi_seeed_b601_follower \
   --robot.left_arm_config.motor_family=rs \
   --robot.left_arm_config.port=can0 \
   --robot.right_arm_config.motor_family=rs \
   --robot.right_arm_config.port=can1 \
+  --robot.id=bi_follower \
   --robot.cameras='{
       top: {
         type: opencv,
@@ -729,13 +732,9 @@ lerobot-record \
         fourcc: "MJPG"
       }
     }' \
-  --robot.id=bi_follower \
+  --task="Put lego brick into the transparent box" \
   --display_data=false \
-  --dataset.repo_id=${HF_USER}/eval_my_pi05_test \
-  --dataset.single_task="Put lego brick into the transparent box" \
-  --dataset.episode_time_s=50 \
-  --dataset.num_episodes=10 \
-  --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model
+  --duration=60
 ```
 
 </TabItem>
@@ -819,8 +818,7 @@ accelerate launch \
   --policy.repo_id=$REPO_ID \
   --policy.tune_diffusion_model=false \
   --dataset.repo_id=$DATASET_ID \
-  --wandb.enable=true \
-  --wandb.disable_artifact=true \
+  --trackio.enable=true \
   --job_name=$JOB_NAME
 ```
 
@@ -833,15 +831,18 @@ Parameter explanation (most commonly modified):
 
 **Evaluation (Running on the Robot)**
 
-After training, you can use `lerobot-record` for evaluation/recording just like other policies. For reBot B601-RS bimanual users, refer to the following command:
+After training, you can use `lerobot-rollout` for on-robot evaluation just like other policies. For reBot B601-RS bimanual users, refer to the following command:
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=base \
+  --policy.path=${HF_USER}/groot-rebot \
   --robot.type=bi_seeed_b601_follower \
   --robot.left_arm_config.motor_family=rs \
   --robot.left_arm_config.port=can0 \
   --robot.right_arm_config.motor_family=rs \
   --robot.right_arm_config.port=can1 \
+  --robot.id=bi_follower \
   --robot.cameras='{
       top: {
         type: opencv,
@@ -868,14 +869,9 @@ lerobot-record \
         fourcc: "MJPG"
       }
     }' \
-  --robot.id=bi_follower \
+  --task="Grab the black cube and put it in the box" \
   --display_data=true \
-  --dataset.repo_id=${HF_USER}/eval_groot_rebot \
-  --dataset.num_episodes=10 \
-  --dataset.single_task="Grab the black cube and put it in the box" \
-  --policy.path=${HF_USER}/groot-rebot \
-  --dataset.episode_time_s=30 \
-  --dataset.reset_time_s=10
+  --duration=60
 ```
 
 License: This model follows the Apache 2.0 license (consistent with the original GR00T repository).
@@ -911,6 +907,7 @@ The following example shows how to perform LoRA fine-tuning of `lerobot/smolvla_
 lerobot-train \
   --policy.path=lerobot/smolvla_base \
   --policy.repo_id=${HF_USER}/my_libero_smolvla_peft \
+  --policy.use_peft=true \
   --dataset.repo_id=HuggingFaceVLA/libero \
   --env.type=libero \
   --env.task=libero_spatial \
@@ -921,13 +918,16 @@ lerobot-train \
   --batch_size=32 \
   --optimizer.lr=1e-3 \
   --peft.method_type=LORA \
-  --peft.r=64
+  --peft.r=64 \
+  --peft.lora_alpha=64
 ```
 
 **Key PEFT Parameters**
 
+- `--policy.use_peft=true`: Explicitly enables LoRA / PEFT training in LeRobot v0.7.0 (instead of silently falling back to full fine-tuning).
 - `--peft.method_type`: Select the PEFT method. LoRA (Low-Rank Adapter) is one of the most commonly used methods.
 - `--peft.r`: LoRA rank. Generally, higher rank means stronger expressive capacity, but also more parameters and VRAM usage.
+- `--peft.lora_alpha`: LoRA scaling factor (commonly set equal to `r`, e.g., `64`).
 
 **Specifying Layers to Inject LoRA (Optional)**
 
@@ -985,14 +985,14 @@ accelerate launch \
   --policy.repo_id=${HF_USER}/my_trained_policy \
   --output_dir=outputs/train/act_multi_gpu \
   --job_name=act_multi_gpu \
-  --wandb.enable=true
+  --trackio.enable=true
 ```
 
-Key accelerate parameter explanation:
+Key parameter explanation:
 
 - `--multi_gpu`: Enable multi-GPU training
 - `--num_processes=2`: Number of GPUs to use (usually equals the number of GPUs)
-- `--mixed_precision=fp16`: Use fp16 mixed precision (or bf16 if your hardware supports it)
+- `--accelerator.mixed_precision=fp16`: Set mixed precision in `lerobot-train` (`fp16` or `bf16`); large-model distributed training also supports FSDP2/HSDP via `--parallelism.dp_shard` and `--parallelism.dp_replicate`
 
 Note that **bf16 requires hardware support** and is not available on all GPUs.
 
@@ -1046,7 +1046,7 @@ accelerate launch $(which lerobot-train) \
   --policy.repo_id=${HF_USER}/my_trained_policy \
   --output_dir=outputs/train/act_multi_gpu \
   --job_name=act_multi_gpu \
-  --wandb.enable=true
+  --trackio.enable=true
 ```
 
 **Impact of Multi-GPU Training on Training Parameters and Adjustment Strategies**
@@ -1078,7 +1078,7 @@ accelerate launch --num_processes=2 $(which lerobot-train) \
   --batch_size=8 \
   --steps=50000 \
   --dataset.repo_id=lerobot/pusht \
-  --policy=act
+  --policy.type=act
 ```
 
 **Impact on Learning Rate and Adjustment Strategy**
@@ -1099,7 +1099,7 @@ when using 2 GPUs, you can change it to 2e-4:
 accelerate launch --num_processes=2 $(which lerobot-train) \
   --optimizer.lr=2e-4 \
   --dataset.repo_id=lerobot/pusht \
-  --policy=act
+  --policy.type=act
 ```
 
 Note:
@@ -1116,142 +1116,114 @@ As long as the training process is stable, the results are still usable.
 For more advanced configuration and troubleshooting, please refer to the [Accelerate](https://huggingface.co/docs/accelerate/index) documentation. If you want to learn more about training on large numbers of GPUs, check out this excellent guide: [Ultrascale Playbook](https://github.com/huggingface/ultrascale-playbook).
 </TabItem>
 
-<TabItem value="async-inference" label="Async Inference (Optional)">
+<TabItem value="async-inference" label="Remote Inference (Optional)">
 
-Without async inference, LeRobot's control flow can be understood as conventional sequential/synchronous inference: the policy predicts an action chunk, then executes it, then waits for the next prediction. For larger models, this can cause noticeable pauses while the robot waits for new action chunks. The goal of async inference is to let the robot execute the current action chunk while pre-computing the next one, reducing idle time and improving responsiveness. Async inference applies to LeRobot-supported policies that output action chunks, such as ACT, OpenVLA, Pi0, SmolVLA. Since inference and actual control are decoupled, async inference also enables using more powerful machines for robot inference remotely.
+Without remote inference, LeRobot runs synchronous inference locally: the policy predicts an action chunk, executes it, and waits for the next prediction. For larger models (such as VLAs or world action models), this introduces noticeable pauses while waiting for new chunks. LeRobot v0.7.0 removes the legacy `lerobot.async_inference` module and `lerobot[async]` extra, replacing them with a **Zenoh**-based remote inference architecture (`lerobot[remote]` + `lerobot-policy-server` + `lerobot-rollout --inference.type=remote`). This lets a lightweight robot computer handle bimanual motors and cameras while a high-compute GPU server computes action chunks asynchronously.
 
-You can read more about async inference in this [blog post](https://huggingface.co/blog/async-robot-inference) from Hugging Face.
+Basic concepts:
 
-Let's introduce some basic concepts:
+- **Client (`lerobot-rollout --inference.type=remote`)**: Connects to the bimanual arms and cameras, sends observations (images, robot state, etc.) to the policy server, and executes the returned action chunks smoothly.
+- **Server (`lerobot-policy-server`)**: Runs on a GPU-equipped machine (local workstation, LAN server, or cloud GPU host), loads the policy checkpoint, and streams predicted action chunks back to the client.
+- **Action chunk**: A sequence of robot action commands predicted by the policy server.
 
-- **Client**: Connects to the robotic arm and cameras, collects observations (images, robot pose, etc.), sends them to the server; also receives action chunks from the server and executes them in order.
-- **Server**: The device providing compute power. Receives camera and robot data, infers (computes) action chunks, and sends them back to the client. It can be the same device connected to the robot and cameras, another computer on the same LAN, or a cloud server.
-- **Action chunk**: A series of robotic arm action commands, produced by the policy through server-side inference.
-- **Synchronous inference**: Predict one chunk, execute one chunk; the robot will have idle gaps waiting for the next chunk to be inferred. When the model is larger and compute is insufficient, the inference gap is significant — the arm moves, then pauses (inference), then moves again.
-- **Asynchronous inference**: Unlike synchronous inference, while the robot executes the current chunk, the server is already computing the next chunk; overlapping parts are aggregated for more responsive control.
-
-**Three Async Inference Deployment Scenarios**
+**Three Remote Inference Deployment Scenarios**
 
 **1. Single-Machine Deployment**
 
-Robot, cameras, client, and server are all on the same device.
-This is the simplest case — the server listens on 127.0.0.1, and the client also connects to 127.0.0.1:port. The command examples in the official documentation follow this scenario.
+Robot, cameras, client, and server all run on the same machine using the default local endpoint `tcp/127.0.0.1:7447`.
 
 **2. LAN Deployment**
 
-Robot and cameras connect to a lightweight device, and the policy server runs on another high-compute device on the same LAN.
-In this case, the server must listen on an address accessible to other machines, and the client must connect to the server's LAN IP, not 127.0.0.1.
+The robot and cameras connect to a lightweight machine while `lerobot-policy-server` runs on a GPU workstation on the same LAN. Configure the server listen address in `server.yaml` and point the client to `--inference.endpoint=tcp/<LAN_IP_address>:7447`.
 
 **3. Cross-Network / Cloud Deployment**
 
-The policy server runs on a publicly accessible cloud host, and the client connects via a public network.
-This approach can leverage stronger GPUs on cloud hosts. With good network conditions, the round-trip time (network latency) may be relatively small compared to inference time, but this depends on your actual network environment.
+The policy server runs on a cloud GPU host and the client connects via `tcp/<server_public_IP>:7447` (recommended over VPN or SSH tunnel).
 
-> Security note: The LeRobot async inference pipeline has unauthenticated gRPC + pickle deserialization risks. If the server hosts important information or services, it is not recommended to expose the service directly to the public internet when deploying on a public network. A safer approach is VPN, SSH tunneling, or at least restricting security group source IPs to your client's public IP.
+> Security note: Avoid exposing inference ports directly to the public internet; use a VPN, SSH tunnel, or restrict security group rules to your client's IP.
 
-**Starting Async Inference Deployment**
+**Starting Remote Inference Deployment**
 
 **Step 1: Environment Configuration**
 
-First, install the additional dependencies required for async inference using pip. Both client and server need lerobot installed with the extra dependency:
+Install the `remote` optional extra on both client and server (and install any model-specific extras such as `pi` or `smolvla` on the server):
 
 ```bash
-pip install -e ".[async]"
+pip install -e ".[remote]"
 ```
 
 **Step 2: Network Configuration and Check**
 
 **1. Proxy Issues**
 
-If your terminal has proxy environment variables configured and connection issues occur, you can temporarily unset them:
+If your terminal has proxy environment variables configured and connection issues occur, temporarily unset them:
 
 ```bash
 unset http_proxy https_proxy ftp_proxy all_proxy HTTP_PROXY HTTPS_PROXY FTP_PROXY ALL_PROXY
 ```
 
-Note: The above command only affects the current terminal session. If you open a new terminal window, you need to run it again.
+Note: This command only affects the current terminal session.
 
 **2. Allow Ports in Firewall / Security Groups**
 
 - Single-machine deployment: Usually can be skipped.
-- LAN deployment: You need to allow the listening port on the server side.
-  Example of allowing a listening port on LAN (run on the server):
+- LAN deployment: Allow the Zenoh listening port (default `7447`) on the server:
 
 ```bash
-sudo ufw allow 8080/tcp
+sudo ufw allow 7447/tcp
 ```
 
-- Cloud deployment: You need to allow the port in the cloud server's security group, and ideally restrict source IPs.
+- Cloud deployment: Allow port `7447` (or your custom port configured in `server.yaml`) in the cloud security group and restrict source IPs.
 
-If running on a cloud server:
-Allow port 8080 in the security group on the server management page, or use another already-allowed port. Methods vary by cloud provider.
-
-**3. Confirm IP Address**
-
-Single-machine deployment can skip this step (IP is always 127.0.0.1).
-
-**4. Connection Test**
+**3. Connection Test**
 
 - Single-machine deployment: Skip this step.
-- LAN / Cloud deployment: It's recommended to test whether the client can access the server port:
+- LAN / Cloud deployment: Test connectivity from the client to the server port:
 
 ```bash
-nc -vz <LAN_IP_address> 8080
+nc -vz <LAN_IP_address> 7447
 ```
 
 ```bash
-nc -vz <server_public_IP> 8080
+nc -vz <server_public_IP> 7447
 ```
 
-**Step 3: Start the Service**
+**Step 3: Start the Policy Server (`lerobot-policy-server`)**
 
-**Scenario A: Single-Machine Deployment**
-
-Start the local service in one terminal:
+Copy the official configuration template `server.yaml` and adjust model path, device, action FPS, and Zenoh listen endpoint as needed (for LAN/cloud deployment, set the listen address to an accessible IP or `0.0.0.0`):
 
 ```bash
-python -m lerobot.async_inference.policy_server \
-  --model_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
-  --server_address=127.0.0.1:8080
+cp examples/remote_inference/server.yaml server.yaml
 ```
 
-After it starts successfully, you need to keep this terminal open and create a new terminal to run other commands.
-
-**Scenario B: LAN Deployment**
-
-Run on the server:
+Start the policy server (every YAML field accepts nested CLI overrides):
 
 ```bash
-python -m lerobot.async_inference.policy_server \
-  --model_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
-  --server_address=0.0.0.0:8080
+lerobot-policy-server \
+  --config_path=server.yaml \
+  --model.repo_or_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
+  --model.device=cuda \
+  --execution.idle_timeout_s=10
 ```
 
-When the client connects, `--server_address` should use the server's LAN IP address: `<LAN_IP_address>:8080`.
+Keep this terminal open and open a new terminal for the robot client.
 
-**Scenario C: Cloud Server Deployment**
+**Step 4: Start the Robot Client (`lerobot-rollout --inference.type=remote`)**
 
-Run on the server:
-
-```bash
-python -m lerobot.async_inference.policy_server \
-  --model_path=outputs/train/act_rebot_test/checkpoints/last/pretrained_model \
-  --server_address=0.0.0.0:8080
-```
-
-When the client connects, `--server_address` should use the server's public IP address: `<server_public_IP>:8080`.
-
-**Step 4: Choose Inference Parameters**
-
-Run on the client:
+Run on the robot computer (use `tcp/127.0.0.1:7447` for single-machine, or `tcp/<server_IP>:7447` for LAN/cloud; omit `--policy.path` when using remote inference):
 
 ```bash
-python -m lerobot.async_inference.robot_client \
+lerobot-rollout \
+  --inference.type=remote \
+  --inference.endpoint=tcp/127.0.0.1:7447 \
+  --inference.mode=chunk \
+  --inference.chunk_merge=aligned \
   --robot.type=bi_seeed_b601_follower \
   --robot.left_arm_config.motor_family=rs \
   --robot.left_arm_config.port=can0 \
   --robot.right_arm_config.motor_family=rs \
   --robot.right_arm_config.port=can1 \
+  --robot.id=bi_follower \
   --robot.cameras='{
       top: {
         type: opencv,
@@ -1278,30 +1250,22 @@ python -m lerobot.async_inference.robot_client \
         fourcc: "MJPG"
       }
     }' \
-  --robot.id=bi_follower \
-  --server_address=127.0.0.1:8080 \
-  --actions_per_chunk=50 \
-  --chunk_size_threshold=0.5 \
-  --fixed_update_fps=30 \
-  --visualize_action_queue=false
+  --fps=30 \
+  --task="Put lego brick into the transparent box" \
+  --display_data=false
 ```
 
 Key parameter explanation:
 
-- `--server_address`: Server address. Use `127.0.0.1:port` for single-machine, and the server IP for LAN/cloud.
-- `--actions_per_chunk`: Size of each action chunk (number of actions). Larger values mean lower inference frequency but more stable per-inference results; smaller values mean smoother motion but more server inference pressure.
-- `--chunk_size_threshold`: Blending threshold between old and new action chunks. When the old chunk is executed to this ratio, blending with the new chunk begins.
-- `--fixed_update_fps`: Control command sending frequency, corresponding to the smoothness of the robotic arm's motion.
-- `--visualize_action_queue`: Whether to visualize the action queue size at runtime. When enabled, you can more intuitively see if the queue frequently hits bottom, helping you adjust actions_per_chunk and chunk_size_threshold.
+- `--inference.type=remote`: Enables remote inference using `lerobot-policy-server`.
+- `--inference.endpoint`: Zenoh endpoint of the policy server (`tcp/127.0.0.1:7447` locally, or `tcp/<server_IP>:7447` over LAN/cloud).
+- `--inference.mode=chunk`: Receives and executes action chunks from the server.
+- `--inference.chunk_merge=aligned`: Aligns and blends overlapping action chunks smoothly.
+- `--fps`: Client control loop frequency (should match your dataset FPS and `execution.action_fps` in `server.yaml`).
 
-**Step 5: Adjust Parameters Based on Robot Behavior**
+**Step 5: Tune Parameters Based on Robot Behavior**
 
-In async inference, there are two additional parameters not present in synchronous inference that need adjustment:
-
-- `--actions_per_chunk`: Size of each action chunk. If the robot motion is choppy/jerky, increase this value; if the robot response has noticeable delay, decrease this value.
-- `--chunk_size_threshold`: Blending threshold between old and new action chunks. Usually start trying from `0.5`.
-
-Async inference needs to balance: the server's action chunk generation speed must be greater than or equal to the client's consumption speed. Otherwise, the action queue will empty and the robot will start stuttering (this can be seen in the queue visualization curve hitting bottom).
+The key balance in remote inference is ensuring the server generates action chunks at least as fast as the client consumes them. If motion stutters, check network latency, optimize server-side inference (e.g., GPU / `bfloat16`), or adjust `--inference.chunk_merge` and `--fps`.
 
 </TabItem>
 </Tabs>

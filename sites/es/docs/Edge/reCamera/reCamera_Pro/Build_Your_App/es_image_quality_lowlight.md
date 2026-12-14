@@ -1,23 +1,23 @@
 ---
-description: Configura la codificación del flujo principal y del subflujo, ajusta el brillo, la exposición y el cambio día/noche para obtener una imagen utilizable con poca luz en reCamera Pro.
-title: Calidad de imagen y baja iluminación
+description: Configura la codificación del flujo principal y del flujo secundario, ajusta el brillo, la exposición y el cambio entre día y noche para obtener una imagen utilizable con poca luz en reCamera Pro.
+title: Calidad de imagen y poca luz
 keywords:
   - reCamera
   - reCamera Pro
   - calidad de imagen
-  - baja iluminación
+  - poca luz
   - exposición
-  - día noche
+  - día y noche
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_image_quality
 sku: 10003420
 sidebar_position: 2
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/es/recamera_pro_image_quality/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Calidad de imagen y baja iluminación

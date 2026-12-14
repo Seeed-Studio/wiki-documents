@@ -1,12 +1,7 @@
 ---
-description: 'How to debug SO-ARM servos with the Seeed_RoboController tool: detect servos, fix IDs, write neutral values and read status on Windows, Ubuntu and Mac.'
-title: SO-Arm Debugging Tool
-keywords:
-  - Lerobot
-  - SO-ARM
-  - Robotics
-  - Servo
-  - Calibration
+description: "Use the Seeed SO-101 servo debugging tool to detect servos, change their IDs, set neutral positions, and read status."
+title: "Seeed SO-101 Servo Debugging Tool"
+keywords: ["Seeed SO-101","lerobot SO-101 servo debugging","Lerobot","SO-ARM","Robotics","Servo","Calibration"]
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_steering_gear_debugging_tool
 last_update:
@@ -21,7 +16,7 @@ import '/src/css/rebot-wiki-style.css';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Steering Gear Debugging Tool for SO-ARM in LeRobot
+# Seeed SO-101 Servo Debugging Tool
 
 <div align="center">
   <img
@@ -304,6 +299,8 @@ You can also calibrate an individual servo's neutral position or clear its store
 
 #### Servo status fields
 
+<div className="wiki-responsive-table" role="group" aria-label="Field, Meaning" tabIndex={0}>
+
 | Field | Meaning |
 | --- | --- |
 | `Pos` | Position |
@@ -316,13 +313,19 @@ You can also calibrate an individual servo's neutral position or clear its store
 | `Model` | Model and permissions |
 | `Status` | Normal, Overcurrent, or Overload |
 
+</div>
+
 ### Advanced Tools {#6-advanced-tools}
+
+<div className="wiki-responsive-table" role="group" aria-label="Tool, Purpose" tabIndex={0}>
 
 | Tool | Purpose |
 | --- | --- |
 | Register read/write | Read or write data at a specified register address. |
 | Change baud rate | Adjust the servo's serial communication rate. |
 | Restore factory settings | Reset the servo to its factory settings. |
+
+</div>
 
 <div align="center">
     <img width={800}

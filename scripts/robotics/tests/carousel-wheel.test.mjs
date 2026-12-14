@@ -14,7 +14,7 @@ const require = createRequire(import.meta.url);
 // Render the actual component with minimal hook/element doubles, then exercise
 // its native listener. This verifies the wiring without pretending to reproduce
 // browser hit-testing or physical trackpad input.
-function componentHarness(pathname = '/cn/robotics_page/') {
+function componentHarness(pathname = '/cn/robotics_page/', initialIndex = 0) {
   class Element {
     constructor(onCard = true) { this.onCard = onCard; }
     closest(selector) { return selector === '.rotating-product-card' && this.onCard ? this : null; }
@@ -59,7 +59,10 @@ function componentHarness(pathname = '/cn/robotics_page/') {
     Element,
     window: {matchMedia: () => ({matches: true})},
   });
-  const tree = exports.EnhancedProductShowcase({children: Array.from({length: 4}, () => ({props: {children: []}}))});
+  const tree = exports.EnhancedProductShowcase({
+    children: Array.from({length: 4}, () => ({props: {children: []}})),
+    initialIndex,
+  });
   return {
     effects, refs, tree,
     cardTarget: new Element(),
@@ -101,6 +104,14 @@ function harness(options = {}) {
   };
   return {dispatch, moves, gesture};
 }
+
+test('hydrated carousel renders and navigates from the card selected in the native track', () => {
+  const {tree, refs} = componentHarness('/robotics_page/', 2);
+  const cards = tree.props.children[1].props.children[0];
+  assert.equal(cards[2].props['data-active'], 'true');
+  tree.props.onKeyDown({key: 'ArrowRight', preventDefault() {}});
+  assert.equal(refs[2].current, 3);
+});
 
 test('repeated swipes rotate without changing the event target or moving the pointer', () => {
   const {dispatch, moves} = harness();

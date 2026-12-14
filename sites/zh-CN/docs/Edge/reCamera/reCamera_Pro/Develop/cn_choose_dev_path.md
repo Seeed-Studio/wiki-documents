@@ -1,5 +1,5 @@
 ---
-description: 比较 reCamera Pro 的四种开发路径——Web API、原生 SDK 开发、AI 编码代理，以及实验性的 Debian 13 镜像——并为你的项目选择合适的方案。
+description: 比较 reCamera Pro 的四种开发路径——Web API、原生 SDK 开发、AI 编程智能体和实验性 Debian 13 镜像——为您的项目选择合适的路径。
 title: 选择开发路径
 keywords:
   - reCamera
@@ -8,17 +8,17 @@ keywords:
   - SDK
   - Web API
   - RKNN
-  - Edge AI
+  - 边缘 AI
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_dev_path
 sku: 10003420
 sidebar_position: 1
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Seeed Studio
 url: https://wiki.seeedstudio.com/cn/recamera_pro_dev_path/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 选择开发路径

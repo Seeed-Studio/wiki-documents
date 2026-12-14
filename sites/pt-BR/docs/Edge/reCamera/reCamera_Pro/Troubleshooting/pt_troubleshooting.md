@@ -1,11 +1,11 @@
 ---
-description: Problemas comuns do reCamera Pro e suas soluções — organizados por sintoma. Cobre erros de Wi‑Fi, falhas na pré-visualização de vídeo, travamentos com modelos FP16, rede via USB e restauração de fábrica.
+description: Problemas comuns da reCamera Pro e suas soluções — organizados por sintoma. Abrange erros de Wi-Fi, falhas na pré-visualização de vídeo, travamentos de modelos FP16, rede USB e restauração de fábrica.
 title: Solução de problemas por sintoma
 keywords:
   - reCamera
   - reCamera Pro
   - FAQ
-  - troubleshooting
+  - solução de problemas
   - FP16
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_faqs
@@ -13,10 +13,10 @@ sku: 10003420
 sidebar_position: 1
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhaozhou
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_faqs/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Solução de problemas por sintoma

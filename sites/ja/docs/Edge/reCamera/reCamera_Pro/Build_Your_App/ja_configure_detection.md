@@ -1,12 +1,12 @@
 ---
-description: 実行するAIモデルの選択、検出クラスの設定、ConfidenceおよびIOUしきい値の構成、推論頻度の制御、そしてreCamera Pro上でのリアルタイム出力の監視を行います。
-title: 検出の設定：クラス、しきい値、頻度
+description: reCamera Pro で実行する AI モデルを選択し、検出クラス、信頼度と IOU のしきい値、推論頻度を設定して、リアルタイム出力を監視します。
+title: '検出の設定：クラス、しきい値、頻度'
 keywords:
   - reCamera
   - reCamera Pro
-  - AI inference
-  - detection
-  - confidence
+  - AI 推論
+  - 検出
+  - 信頼度
   - IOU
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_ai_inference
@@ -14,10 +14,10 @@ sku: 10003420
 sidebar_position: 5
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/ja/recamera_pro_ai_inference/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 検出の設定：クラス、しきい値、頻度

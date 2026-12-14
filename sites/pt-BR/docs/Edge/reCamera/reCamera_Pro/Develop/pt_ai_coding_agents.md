@@ -1,24 +1,24 @@
 ---
-description: Instale e use a reCamera Pro Development Skill para converter modelos ONNX, criar aplicativos RKNN nativos e desenvolver fluxos de trabalho de câmera, áudio, GStreamer e RTSP por meio de conversas em linguagem natural.
-title: Desenvolver com agentes de codificação de IA
+description: Instale e use a Skill de Desenvolvimento do reCamera Pro para converter modelos ONNX, criar aplicativos RKNN nativos e desenvolver fluxos de trabalho de câmera, áudio, GStreamer e RTSP por meio de conversas em linguagem natural.
+title: Desenvolva com agentes de programação com IA
 keywords:
   - reCamera
   - reCamera Pro
-  - AI coding agent
-  - Agent Skills
+  - Agente de programação com IA
+  - Skills de agentes
   - RKNN
   - RV1126B
-  - Edge AI
+  - IA na borda
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/Secondary_Development/cpp_skill/recamera_skill.png
 slug: /recamera_pro_development_cpp_skill
 sku: 10003420
 sidebar_position: 4
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Seeed Studio
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_development_cpp_skill/
-createdAt: '2026-08-18'
-updatedAt: '2026-09-23'
+createdAt: '2026-08-17'
+updatedAt: '2026-09-21'
 ---
 
 # Desenvolver aplicativos reCamera Pro com agentes de codificação de IA

@@ -1,14 +1,14 @@
 ---
-title: Teleoperación VR del reBot Arm T701 HT
-sidebar_label: Teleoperación VR
-description: Controla el reBot Arm T701 HT con controladores de VR por USB o WiFi, comprueba los datos de los controladores y utiliza el seguimiento de la pose del efector final y el control de la garra.
+title: Teleoperación por VR de reBot Arm T701 HT
+sidebar_label: Teleoperación por VR
+description: Controla reBot Arm T701 HT con mandos de VR mediante USB o WiFi, comprueba los datos de los mandos y utiliza el seguimiento de la pose del efector final y el control de la pinza.
 keywords:
   - reBot
   - T701 HT
   - VR
   - Quest
   - Pico
-  - Dual-Arm Teleoperation
+  - Teleoperación de dos brazos
   - WebXR
 slug: /rebot_t701_ht_vr
 image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-cover.webp
@@ -17,7 +17,7 @@ aliases:
 translation:
   skip: [zh-CN]
 last_update:
-  date: 11/19/2026
+  date: 11/26/2026
   author: liujunjie
 createdAt: '2026-11-19'
 url: https://wiki.seeedstudio.com/es/rebot_t701_ht_vr/
@@ -29,7 +29,7 @@ import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Teleoperación VR del reBot Arm T701 HT
+# Teleoperación por VR de reBot Arm T701 HT
 
 <div className="rebot-page">
 
@@ -50,11 +50,17 @@ import TabItem from '@theme/TabItem';
   ariaLabel="Star T701-HT SDK on GitHub"
 />
 
-Usa los controladores de VR izquierdo y derecho para controlar los brazos T701 HT correspondientes, incluido el seguimiento de la pose del efector final y el control de la garra. El navegador del visor lee los datos de los controladores mediante WebXR y los envía al ordenador a través de WebSocket. El servidor de streaming los reenvía después al controlador bimanual por UDP.
+Usa los mandos de VR izquierdo y derecho para controlar los brazos correspondientes del T701 HT, incluido el seguimiento de la pose del efector final y el control de la pinza. El navegador del visor lee los datos de los mandos mediante WebXR y los envía al ordenador a través de WebSocket. El servidor de transmisión los reenvía al controlador de dos brazos mediante UDP.
 
 :::note[Compatibilidad de dispositivos]
 
-Esta demo se ha probado en Quest. Los usuarios de Pico pueden conectarse mediante la misma canalización WebXR → WebSocket → UDP usando un navegador del visor compatible con WebXR. Las instrucciones siguientes usan Quest como ejemplo y cubren tanto conexiones por USB como por WiFi.
+Esta demostración se ha probado y se ha confirmado que funciona tanto en visores Quest como Pico 4. Ambos utilizan un navegador del visor compatible con WebXR para conectarse mediante la cadena WebXR → WebSocket → UDP. Las instrucciones siguientes usan Quest como ejemplo y cubren las conexiones USB y WiFi.
+
+:::
+
+:::warning[Requisitos de área de juego y orientación de Pico]
+
+Al usar Pico, debes permanecer dentro del área de juego de VR configurada en el visor y mirar en la misma dirección que cuando se encendió. Estar fuera de esta área o mirar en otra dirección provocará una asignación incorrecta de las articulaciones. Comprueba tanto tu posición como la dirección hacia la que miras antes de iniciar la teleoperación.
 
 :::
 
@@ -62,11 +68,11 @@ Esta demo se ha probado en Quest. Los usuarios de Pico pueden conectarse mediant
 
 ## Entorno y conexiones
 
-Obtén el SDK e instala sus dependencias usando las [instrucciones de instalación de inicio rápido del T701 HT](https://wiki.seeedstudio.com/es/rebot_t701_ht_getting_started/#instalar-el-sdk). Completa el mapeo serie, comprueba la retroalimentación de las articulaciones y de la garra y establece las posiciones cero. El brazo izquierdo usa CAN1 y el derecho CAN2.
+Obtén el SDK e instala sus dependencias siguiendo las [instrucciones de instalación de la guía de inicio rápido de T701 HT](https://wiki.seeedstudio.com/es/rebot_t701_ht_getting_started/#instalar-el-SDK). Completa la asignación de puertos serie, comprueba la información de las articulaciones y las pinzas, y establece las posiciones cero. El brazo izquierdo usa CAN1 y el derecho CAN2.
 
-Prepara un visor de VR y ambos controladores. El modo USB también necesita un cable de datos USB; el modo WiFi necesita que el visor y el ordenador estén en la misma LAN.
+Prepara un visor de VR y ambos mandos. El modo USB también requiere un cable de datos USB; el modo WiFi requiere que el visor y el ordenador estén en la misma LAN.
 
-Ejecuta los comandos siguientes desde la raíz del SDK. En cada nueva terminal, vuelve a ese directorio y activa el entorno `t701-ht`.
+Ejecuta los siguientes comandos desde el directorio raíz del SDK. En cada terminal nueva, vuelve a ese directorio y activa el entorno `t701-ht`.
 
 ```bash
 conda activate t701-ht
@@ -76,35 +82,35 @@ conda activate t701-ht
 
 <section className="section-card">
 
-## Iniciar el streaming
+## Iniciar la transmisión
 
-En la primera terminal, inicia la interfaz de streaming:
+En la primera terminal, inicia la interfaz de transmisión:
 
 ```bash
 python Quest_controller_stream/quest_stream_tui.py
 ```
 
-Usa Arriba/Abajo para seleccionar un campo, Izquierda/Derecha para ajustarlo, `E` para editar direcciones o puertos y Enter para activar un botón. Los valores predeterminados iniciales son WiFi / 8080, y la interfaz guarda tu configuración. Al cambiar de modo, selecciona primero **Stop Server**, luego establece el modo y los puertos que se muestran en la pestaña correspondiente.
+Usa las flechas arriba/abajo para seleccionar un campo, izquierda/derecha para ajustarlo, `E` para editar direcciones o puertos y Enter para activar un botón. Los valores iniciales son WiFi / 8080 y la interfaz guarda tu configuración. Al cambiar de modo, selecciona primero **Stop Server** y después configura el modo y los puertos indicados en la pestaña correspondiente.
 
 <Tabs defaultValue="usb" groupId="t701-vr-connection">
-<TabItem value="usb" label="USB (Con cable)">
+<TabItem value="usb" label="USB (con cable)">
 
-#### Conexión y ajustes
+#### Conexión y configuración
 
-Activa el modo desarrollador en el visor, conéctalo al ordenador que ejecuta el SDK con un cable de datos USB y autoriza la depuración USB en el visor. Comprueba la conexión en otra terminal:
+Activa el modo de desarrollador en el visor, conéctalo al ordenador que ejecuta el SDK mediante un cable de datos USB y autoriza la depuración USB en el visor. Comprueba la conexión en otra terminal:
 
 ```bash
 adb devices
 ```
 
-El dispositivo debe mostrar el estado `device`. Si muestra `unauthorized`, confirma la autorización en el visor. En Ubuntu, instala un `adb` que falte con `sudo apt install adb`.
+El dispositivo debe mostrar el estado `device`. Si muestra `unauthorized`, confirma la autorización en el visor. En Ubuntu, si falta `adb`, instálalo con `sudo apt install adb`.
 
-Configura la interfaz de streaming como sigue:
+Configura la interfaz de transmisión de la siguiente manera:
 
 | Ajuste | Valor |
 | --- | --- |
 | Mode | USB |
-| Force HTTPS | False |
+| Force HTTPS | Falso |
 | HTTP Host / Port | 0.0.0.0 / 8080 |
 | WS Host / Port | 0.0.0.0 / 8765 |
 | UDP IP / Port | 127.0.0.1 / 5005 |
@@ -112,44 +118,44 @@ Configura la interfaz de streaming como sigue:
 
 #### Iniciar y abrir la página
 
-Selecciona **Start Server**. El programa usa `adb reverse` para reenviar los puertos 8080 y 8765 del visor al ordenador. Abre esta URL en el navegador del visor:
+Selecciona **Start Server**. El programa usa `adb reverse` para redirigir los puertos 8080 y 8765 del visor al ordenador. Abre esta URL en el navegador del visor:
 
 ```text
 http://localhost:8080/index.html?ws=ws://localhost:8765
 ```
 
-Configura la entrada de WebSocket de la página como `ws://localhost:8765`. El modo USB usa **HTTP / WS** y no necesita un certificado HTTPS. Aquí, `localhost` llega al ordenador a través del reenvío USB.
+Configura el campo WebSocket de la página como `ws://localhost:8765`. El modo USB usa **HTTP / WS** y no necesita un certificado HTTPS. Aquí, `localhost` accede al ordenador mediante la redirección USB.
 
-#### Inicio por línea de comandos (opcional)
+#### Inicio desde la línea de comandos (opcional)
 
-Sin la interfaz de streaming, ejecuta este comando desde la raíz del SDK. No lo ejecutes junto con un servidor iniciado por la interfaz:
+Sin la interfaz de transmisión, ejecuta este comando desde el directorio raíz del SDK. No lo ejecutes junto con un servidor iniciado desde la interfaz:
 
 ```bash
 python Quest_controller_stream/start_stream_server.py --http-host 0.0.0.0 --http-port 8080 --ws-host 0.0.0.0 --ws-port 8765 --udp-ip 127.0.0.1 --udp-port 5005 --adb auto
 ```
 
 </TabItem>
-<TabItem value="wifi" label="WiFi (Inalámbrico)">
+<TabItem value="wifi" label="WiFi (inalámbrico)">
 
-#### Conexión y ajustes
+#### Conexión y configuración
 
-Conecta el visor y el ordenador que ejecuta el SDK a la misma LAN. Este modo no requiere cable USB, ADB ni autorización de depuración USB.
+Conecta el visor y el ordenador que ejecuta el SDK a la misma LAN. Este modo no requiere un cable USB, ADB ni autorización de depuración USB.
 
-En el ordenador, encuentra su IP de la LAN y comprueba OpenSSL:
+En el ordenador, busca su IP de la LAN y comprueba OpenSSL:
 
 ```bash
 hostname -I
 openssl version
 ```
 
-Usa la IP real del ordenador en esa LAN, no una dirección de adaptador de Docker o VPN. En Ubuntu, instala un OpenSSL que falte con `sudo apt install openssl`.
+Usa la IP real del ordenador en esa LAN, no la dirección de un adaptador Docker o VPN. En Ubuntu, si falta OpenSSL, instálalo con `sudo apt install openssl`.
 
-Configura la interfaz de streaming como sigue:
+Configura la interfaz de transmisión de la siguiente manera:
 
 | Ajuste | Valor |
 | --- | --- |
 | Mode | WiFi |
-| Force HTTPS | True |
+| Force HTTPS | Verdadero |
 | HTTP Host / Port | 0.0.0.0 / 8080 |
 | WS Host / Port | 0.0.0.0 / 8765 |
 | UDP IP / Port | 127.0.0.1 / 5005 |
@@ -161,19 +167,19 @@ Configura la interfaz de streaming como sigue:
 
 Selecciona **Start Server**. El modo WiFi usa **HTTPS / WSS**. Si faltan el certificado y la clave privada, el programa genera un certificado autofirmado con OpenSSL.
 
-Abre en el navegador del visor la URL WiFi que se muestra en la interfaz, comprobando que use la IP real de la LAN del ordenador. Por ejemplo, si la IP del ordenador es `192.168.1.100`:
+Abre la URL de WiFi que aparece en la interfaz en el navegador del visor y comprueba que use la IP real del ordenador en la LAN. Por ejemplo, si la IP del ordenador es `192.168.1.100`:
 
 ```text
 https://192.168.1.100:8080/index.html?ws=wss://192.168.1.100:8765
 ```
 
-Sustituye la IP de ejemplo por la IP real del ordenador. En el primer acceso, gestiona el aviso del certificado autofirmado en el navegador y recarga la página. Configura la entrada de WebSocket como `wss://ACTUAL_COMPUTER_IP:8765`, no `localhost` ni `ws://`.
+Sustituye la IP del ejemplo por la IP real del ordenador. En el primer acceso, responde al aviso del certificado autofirmado en el navegador y vuelve a cargar la página. Configura el campo WebSocket como `wss://ACTUAL_COMPUTER_IP:8765`, no como `localhost` ni `ws://`.
 
-Los valores `0.0.0.0` de HTTP Host y WS Host son direcciones de escucha, no direcciones que se deban abrir en el visor. Cuando el servidor de streaming y el controlador bimanual se ejecutan en el mismo ordenador, el destino UDP sigue siendo `127.0.0.1:5005`.
+Los valores `0.0.0.0` de HTTP Host y WS Host son direcciones de escucha, no direcciones que deban abrirse en el visor. Cuando el servidor de transmisión y el controlador de dos brazos se ejecutan en el mismo ordenador, el destino UDP sigue siendo `127.0.0.1:5005`.
 
-#### Inicio por línea de comandos (opcional)
+#### Inicio desde la línea de comandos (opcional)
 
-Sin la interfaz de streaming, ejecuta este comando desde la raíz del SDK. No lo ejecutes junto con un servidor iniciado por la interfaz. `--adb never` desactiva el reenvío ADB y habilita automáticamente HTTPS / WSS.
+Sin la interfaz de transmisión, ejecuta este comando desde el directorio raíz del SDK. No lo ejecutes junto con un servidor iniciado desde la interfaz. `--adb never` desactiva la redirección ADB y activa automáticamente HTTPS / WSS.
 
 ```bash
 python Quest_controller_stream/start_stream_server.py --http-host 0.0.0.0 --http-port 8080 --ws-host 0.0.0.0 --ws-port 8765 --udp-ip 127.0.0.1 --udp-port 5005 --adb never
@@ -182,45 +188,45 @@ python Quest_controller_stream/start_stream_server.py --http-host 0.0.0.0 --http
 </TabItem>
 </Tabs>
 
-Después de conectar con el modo seleccionado, elige **Start XR Stream** en la página del visor. Comprueba los siguientes valores de estado:
+Después de conectarte con el modo seleccionado, selecciona **Start XR Stream** en la página del visor. Comprueba los siguientes valores de estado:
 
 | Estado de la página | Valor esperado |
 | --- | --- |
-| WebSocket | Connected |
-| XR | Running |
-| Both controllers | Tracking |
+| WebSocket | Conectado |
+| XR | En ejecución |
+| Ambos mandos | En seguimiento |
 
-La página restaura la configuración de WebSocket guardada. Después de cambiar de modo, comprueba que el protocolo, la IP y el puerto de la entrada coincidan con la pestaña seleccionada y luego guarda la configuración.
+La página restaura la configuración guardada de WebSocket. Después de cambiar de modo, comprueba que el protocolo, la IP y el puerto del campo coincidan con la pestaña seleccionada y guarda la configuración.
 
 </section>
 
 <section className="section-card">
 
-## Comprobar los datos de los controladores
+## Comprobar los datos de los mandos
 
-Selecciona **Start Verify** en la interfaz de streaming del ordenador. Mueve ambos controladores y comprueba que el recuento de paquetes aumenta y que los datos de pose y botones cambian con tu entrada.
+Selecciona **Start Verify** en la interfaz de transmisión del ordenador. Mueve ambos mandos y comprueba que el número de paquetes aumente y que los datos de pose y botones cambien según tus acciones.
 
-Luego selecciona **Stop Verify**. Mantén en ejecución el servidor, el modo USB o WiFi seleccionado y el streaming XR del visor. Verify y el controlador bimanual usan el mismo puerto UDP 5005 y no pueden recibir simultáneamente.
+Después, selecciona **Stop Verify**. Mantén en funcionamiento el servidor, la conexión USB o WiFi seleccionada y la transmisión XR del visor. La verificación y el controlador de dos brazos usan el mismo puerto UDP 5005 y no pueden recibir datos simultáneamente.
 
-| Tecla en la terminal | Función |
+| Tecla de terminal | Función |
 | --- | --- |
-| `1` / `2` / `3` / `4` | Abrir Controles, Mano izquierda, Mano derecha y Registros. |
+| `1` / `2` / `3` / `4` | Abrir Controls, Left Hand, Right Hand y Logs. |
 | `Tab` | Cambiar de página. |
-| `Q` | Detener el servidor de streaming y salir de la interfaz. |
+| `Q` | Detener el servidor de transmisión y salir de la interfaz. |
 
 </section>
 
 <section className="section-card">
 
-## Iniciar el control bimanual
+## Iniciar el control de dos brazos
 
-:::warning[Despeja el rango de movimiento antes de empezar]
+:::warning[Despeja el área de movimiento antes de comenzar]
 
-Detén Verify, `udp_receiver_test.py` y cualquier otro receptor UDP 5005. Después de recibir datos de los controladores, el programa mueve primero el brazo izquierdo y luego el derecho a sus poses iniciales de VR. Asegura el robot, retira las cargas y despeja el rango de movimiento y la trayectoria de retorno. Permanece junto al robot y mantente alejado de los puntos de pellizco de articulaciones y garras.
+Detén la verificación, `udp_receiver_test.py` y cualquier otro receptor del puerto UDP 5005. Después de recibir los datos de los mandos, el programa mueve el brazo izquierdo y luego el derecho a sus poses iniciales de VR. Asegura el robot, retira las cargas y despeja el área de movimiento y la trayectoria de retorno. Permanece junto al robot y mantente alejado de los puntos de atrapamiento de las articulaciones y las pinzas.
 
 :::
 
-En una segunda terminal, desde la raíz del SDK:
+En una segunda terminal, desde el directorio raíz del SDK:
 
 ```bash
 conda activate t701-ht
@@ -228,19 +234,19 @@ cd scripts
 python t701_ht_vr_dual_cartesian_qp_control.py
 ```
 
-Esta entrada controla directamente ambos brazos, sin un menú de selección de brazo. Los brazos izquierdo y derecho usan `T701-HT_robot_param/T701-HT_left.yaml` y `T701-HT_right.yaml`, respectivamente.
+Este punto de entrada controla ambos brazos directamente, sin un menú de selección de brazo. Los brazos izquierdo y derecho usan `T701-HT_robot_param/T701-HT_left.yaml` y `T701-HT_right.yaml`, respectivamente.
 
-Espera a que terminen los movimientos iniciales y a que el programa muestre su mensaje de inicio de control, luego usa los siguientes controles:
+Espera a que terminen los movimientos iniciales y a que el programa muestre el mensaje de inicio del control; después, usa los siguientes controles:
 
 | Entrada | Comportamiento del robot |
 | --- | --- |
-| Mantener pulsado **Squeeze** en el controlador izquierdo o derecho | El brazo correspondiente sigue la pose del controlador. |
-| Soltar **Squeeze** | Mantener la posición actual. |
-| Usar **Trigger** mientras mantienes Squeeze | Abrir o cerrar la garra correspondiente. |
-| Pulsar el botón principal, etiquetado como A en el programa | Restablecer suavemente ese brazo a sus ángulos articulares iniciales para esta ejecución. |
-| Pulsar `Ctrl+C` en la terminal de control | Devolver los brazos a cero en modo MIT y detener los motores. Espera a que finalice el apagado. |
+| Mantén pulsado **Squeeze** en el mando izquierdo o derecho | El brazo correspondiente sigue la pose del mando. |
+| Suelta **Squeeze** | Mantiene la posición actual. |
+| Usa **Trigger** mientras mantienes pulsado Squeeze | Abre o cierra la pinza correspondiente. |
+| Pulsa el botón principal, identificado como A en el programa | Restablece suavemente ese brazo a sus ángulos articulares iniciales para esta ejecución. |
+| Pulsa `Ctrl+C` en la terminal de control | Devuelve los brazos a cero en modo MIT y detiene los motores. Espera a que termine el apagado. |
 
-Después de que el controlador salga, pulsa `Q` en la interfaz de streaming para detener el servidor y salir.
+Después de que finalice el controlador, pulsa `Q` en la interfaz de transmisión para detener el servidor y salir.
 
 </section>
 
@@ -250,12 +256,12 @@ Después de que el controlador salga, pulsa `Q` en la interfaz de streaming para
 
 | Síntoma | Comprobación y acción |
 | --- | --- |
-| La página USB no se abre | Confirma la autorización de depuración USB, el estado `device` en `adb devices` y que el servidor de streaming esté en ejecución. Usa `http://localhost:8080`. |
-| La página WiFi no se abre | Confirma que el visor y el ordenador estén en la misma LAN. Usa `https://ACTUAL_COMPUTER_IP:8080`, gestiona el aviso del certificado y comprueba que el ordenador permita conexiones en los puertos 8080 y 8765. |
-| WebSocket alterna entre Connecting y Reconnecting | USB usa `ws://localhost:8765` con Force HTTPS desactivado; WiFi usa `wss://ACTUAL_COMPUTER_IP:8765`. Comprueba si la página restauró la configuración del otro modo. |
-| No se puede enlazar el UDP 5005 | Detén Verify, `udp_receiver_test.py` u otro receptor que esté usando el puerto. |
-| No hay paquetes de controladores en los 10 segundos posteriores al inicio | Selecciona Start XR Stream en el visor, comprueba que WebSocket esté conectado y establece el destino UDP en `127.0.0.1:5005`. El programa sale antes de inicializar los brazos. |
-| El modo de conexión cambia después de restablecer la configuración | Reset Defaults o eliminar la configuración guardada restaura WiFi / 8080. Vuelve a establecer el modo y los puertos en la pestaña seleccionada; cambiar de modo no restablece los puertos automáticamente. |
+| La página USB no se abre | Confirma la autorización de depuración USB, el estado `device` del dispositivo en `adb devices` y que el servidor de transmisión esté en ejecución. Usa `http://localhost:8080`. |
+| La página WiFi no se abre | Confirma que el visor y el ordenador estén en la misma LAN. Usa `https://ACTUAL_COMPUTER_IP:8080`, responde al aviso del certificado y comprueba que el ordenador permita conexiones en los puertos 8080 y 8765. |
+| WebSocket alterna entre los estados de conexión y reconexión | USB usa `ws://localhost:8765` con Force HTTPS desactivado; WiFi usa `wss://ACTUAL_COMPUTER_IP:8765`. Comprueba si la página restauró la configuración del otro modo. |
+| No se puede vincular el puerto UDP 5005 | Detén la verificación, `udp_receiver_test.py` u otro receptor que use el puerto. |
+| No se reciben paquetes de los mandos en los 10 segundos posteriores al inicio | Selecciona Start XR Stream en el visor, comprueba que WebSocket esté conectado y configura el destino UDP como `127.0.0.1:5005`. El programa finaliza antes de inicializar los brazos. |
+| El modo de conexión cambia después de restablecer la configuración | Reset Defaults o la eliminación de la configuración guardada restablece WiFi / 8080. Vuelve a configurar el modo y los puertos en la pestaña seleccionada; cambiar de modo no restablece los puertos automáticamente. |
 
 </section>
 
@@ -263,7 +269,7 @@ Después de que el controlador salga, pulsa `Q` en la interfaz de streaming para
 
 ## Interfaz de escritorio (opcional)
 
-La interfaz de escritorio es `Quest_controller_stream/quest_stream_ui.py`. Requiere la dependencia opcional `PyQt5` y utiliza una configuración `.quest_stream_ui.json` independiente. Se aplican los mismos requisitos de protocolo y dirección USB y WiFi; configúralos por separado en la interfaz de escritorio.
+La interfaz de escritorio es `Quest_controller_stream/quest_stream_ui.py`. Requiere la dependencia opcional `PyQt5` y utiliza una configuración independiente en `.quest_stream_ui.json`. Se aplican los mismos requisitos de protocolo y dirección para USB y WiFi; configúralos por separado en la interfaz de escritorio.
 
 </section>
 

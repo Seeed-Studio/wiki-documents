@@ -1,22 +1,22 @@
 ---
-description: reCamera Pro の構成をファイルにエクスポートし、別のデバイスにインポートする方法 — バックアップに含まれる内容、復元方法、および検証方法について説明します。
-title: 構成のバックアップと復元
+description: reCamera Pro の設定をファイルにエクスポートし、別のデバイスにインポートする方法を説明します。バックアップの内容、復元方法、確認方法を紹介します。
+title: 設定のバックアップと復元
 keywords:
   - reCamera
   - reCamera Pro
-  - backup
-  - restore
-  - configuration
+  - バックアップ
+  - 復元
+  - 設定
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_backup_restore
 sku: 10003420
 sidebar_position: 3
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/ja/recamera_pro_backup_restore/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 構成のバックアップと復元

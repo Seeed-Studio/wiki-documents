@@ -1,11 +1,11 @@
 ---
-description: Habilita la salida RTSP en reCamera Pro y mira la transmisión de video en reproductores externos como VLC, o intégrala con NVR y sistemas de gestión de video.
+description: Habilita la salida RTSP en reCamera Pro y visualiza la transmisión de vídeo en reproductores externos como VLC, o intégrala con NVR y sistemas de gestión de vídeo.
 title: Ver la transmisión en un reproductor externo (RTSP)
 keywords:
   - reCamera
   - reCamera Pro
   - RTSP
-  - streaming
+  - transmisión
   - VLC
   - NVR
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
@@ -14,10 +14,10 @@ sku: 10003420
 sidebar_position: 3
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/es/recamera_pro_rtsp/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Ver la transmisión en un reproductor externo (RTSP)

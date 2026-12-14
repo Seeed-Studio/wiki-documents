@@ -1,23 +1,23 @@
 ---
-description: 将 reCamera Pro 的所有官方下载集中在一处——固件镜像、烧录工具、驱动、转换工具包和开发资源。
+description: 集中获取 reCamera Pro 的所有官方下载资源，包括固件镜像、烧录工具、驱动程序、转换工具包和开发资源。
 title: 下载与发行说明
 keywords:
   - reCamera
   - reCamera Pro
-  - download
-  - firmware
+  - 下载
+  - 固件
   - Debian 13
-  - release notes
+  - 发行说明
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_downloads
 sku: 10003420
 sidebar_position: 5
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Rick
 url: https://wiki.seeedstudio.com/cn/recamera_pro_downloads/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 下载与发行说明

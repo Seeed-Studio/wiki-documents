@@ -1,21 +1,21 @@
 ---
-description: Tu primera tarea de extremo a extremo con reCamera Pro - configura una regla de grabación activada por IA, deja que un objetivo detectado inicie una grabación automáticamente y luego encuentra y reproduce el archivo de video.
+description: "Tu primera tarea completa con reCamera Pro: configura una regla de grabación activada por IA, deja que un objetivo detectado inicie una grabación automáticamente y, después, busca y reproduce el archivo de vídeo."
 title: 'Primera tarea: detectar y grabar'
 keywords:
   - reCamera
   - reCamera Pro
-  - Edge AI
-  - event recording
+  - IA en el borde
+  - grabación de eventos
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_first_recording
 sku: 10003420
 sidebar_position: 2
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Rick
 url: https://wiki.seeedstudio.com/es/recamera_pro_first_recording/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Primera tarea: detectar y grabar

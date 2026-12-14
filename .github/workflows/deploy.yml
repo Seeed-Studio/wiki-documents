@@ -9,6 +9,7 @@ on:
 env:
   NODE_OPTIONS: --max-old-space-size=6144
   DOCUSAURUS_IGNORE_SSG_WARNINGS: "true"
+  WIKI_AI_API_ORIGIN: "https://omega-agent.seeed.cc"
 
 permissions:
   contents: write
@@ -22,7 +23,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-node@v3
         with:
-          node-version: 20
+          node-version: 22
           cache: yarn
 
       - name: Show runner memory
@@ -97,7 +98,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-node@v3
         with:
-          node-version: 20
+          node-version: 22
           cache: yarn
 
       - name: Show runner memory

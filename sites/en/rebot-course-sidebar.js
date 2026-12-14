@@ -239,6 +239,11 @@ const sidebars = {
               "type": "doc",
               "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_EVO1",
               "label": "Evo-1 — Lightweight VLA"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_NAT_VLA",
+              "label": "NAT VLA — Streaming Action Tokens"
             }
           ]
         },
@@ -371,6 +376,11 @@ const sidebars = {
               "type": "doc",
               "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_COSMOS3",
               "label": "Cosmos 3 — Omnimodal World-Action Policies"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_PRAXIS_1",
+              "label": "Praxis-1 — From Video Pretraining to Robot Control"
             }
           ]
         },
@@ -420,6 +430,7 @@ const sidebars = {
         { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Getting_Started`, label: 'reBot-RS Quick Start' },
         { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Lerobot`, label: 'reBot-RS with LeRobot' },
         { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_pinocchio`, label: 'reBot-RS with Pinocchio' },
+        { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Parameter_Identification`, label: 'reBot-RS Parameter Identification & Dynamics Control' },
         { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_control_mit`, label: 'reBot-RS Motor SDK' },
         { type: 'link', label: 'No-Code VLA: SenseCraft Robotics Platform', href: 'https://wiki.seeedstudio.com/sensecraft_robotics_rebot_arm_102_b601_rs/' },
       ],
@@ -475,6 +486,7 @@ const sidebars = {
         { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_Getting_Started`, label: 'reBot-DM Quick Start' },
         { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_Lerobot`, label: 'reBot-DM with LeRobot' },
         { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_pinocchio`, label: 'reBot-DM with Pinocchio' },
+        { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_Parameter_Identification`, label: 'reBot-DM Parameter Identification & Dynamics Control' },
         { type: 'link', label: 'No-Code VLA: SenseCraft Robotics Platform', href: 'https://wiki.seeedstudio.com/sensecraft_robotics_rebot_arm_102_b601_dm/' },
       ],
     },

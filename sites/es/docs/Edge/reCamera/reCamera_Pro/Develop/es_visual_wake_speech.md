@@ -1,24 +1,24 @@
 ---
-description: Aprende a implementar un sistema bilingüe de reconocimiento de voz en streaming activado por la mirada y totalmente en el dispositivo en reCamera Pro, con vistas de estado en terminal, web y RTSP.
-title: Despertar visual y reconocimiento de voz sin conexión
+description: Aprende a implementar en reCamera Pro un sistema bilingüe de reconocimiento de voz en streaming, activado por la mirada y ejecutado en el dispositivo, con vistas de estado en terminal, web y RTSP.
+title: Activación visual y reconocimiento de voz sin conexión
 keywords:
   - reCamera Pro
   - RV1126B
   - RKNN
-  - visual wake
-  - speech recognition
+  - activación visual
+  - reconocimiento de voz
   - Zipformer
-  - edge AI
+  - IA en el borde
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/Application/recamera_pro_visual_wake_stt/gpt_images.png
 slug: /recamera_pro_visual_wake_stt
 sku: 10003420
 sidebar_position: 11
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/es/recamera_pro_visual_wake_stt/
-createdAt: '2026-08-26'
-updatedAt: '2026-09-23'
+createdAt: '2026-08-24'
+updatedAt: '2026-09-21'
 ---
 
 # Crea un sistema de despertar visual y reconocimiento de voz sin conexión con reCamera Pro

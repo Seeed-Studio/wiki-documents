@@ -1,10 +1,10 @@
 ---
-description: Escolha como implantar um modelo de IA personalizado no reCamera Pro — envie um modelo RKNN pré-treinado, converta ONNX via SenseCraft ou use o RKNN-Toolkit2 localmente.
-title: Escolha um Caminho de Implantação de Modelo
+description: Escolha como implantar um modelo de IA personalizado na reCamera Pro — envie um modelo RKNN pré-treinado, converta ONNX pelo SenseCraft ou use o RKNN-Toolkit2 localmente.
+title: Escolha um caminho para implantação de modelos
 keywords:
   - reCamera
   - reCamera Pro
-  - implantação de modelo
+  - implantação de modelos
   - RKNN
   - SenseCraft
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
@@ -13,10 +13,10 @@ sku: 10003420
 sidebar_position: 1
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Rick
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_model_path/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Escolha um Caminho de Implantação de Modelo

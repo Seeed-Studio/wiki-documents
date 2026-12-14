@@ -1,24 +1,24 @@
 ---
-description: 了解如何在 reCamera Pro 上部署一个由凝视触发的、设备端双语流式语音识别系统，并通过终端、网页和 RTSP 查看状态。
+description: 了解如何在 reCamera Pro 上部署由注视触发的设备端中英双语流式语音识别系统，并通过终端、网页和 RTSP 查看状态。
 title: 视觉唤醒与离线语音识别
 keywords:
   - reCamera Pro
   - RV1126B
   - RKNN
-  - visual wake
-  - speech recognition
+  - 视觉唤醒
+  - 语音识别
   - Zipformer
-  - edge AI
+  - 边缘 AI
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/Application/recamera_pro_visual_wake_stt/gpt_images.png
 slug: /recamera_pro_visual_wake_stt
 sku: 10003420
 sidebar_position: 11
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/cn/recamera_pro_visual_wake_stt/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-08-24'
+updatedAt: '2026-09-21'
 ---
 
 # 使用 reCamera Pro 构建视觉唤醒与离线语音识别系统

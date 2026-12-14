@@ -257,7 +257,7 @@ The repository includes separate PlatformIO firmware projects for the wireless f
 Calibrate the follower first with a standard USB bus-servo driver. Replace `/dev/ttyACM0` with the correct port:
 
 ```bash
-python -m lerobot.scripts.lerobot_calibrate \
+lerobot-calibrate \
   --robot.type=so101_follower \
   --robot.port=/dev/ttyACM0 \
   --robot.id=follower_recal \
@@ -267,7 +267,7 @@ python -m lerobot.scripts.lerobot_calibrate \
 Then connect and calibrate the leader:
 
 ```bash
-python -m lerobot.scripts.lerobot_calibrate \
+lerobot-calibrate \
   --teleop.type=so101_leader \
   --teleop.port=/dev/ttyACM0 \
   --teleop.id=leader_recal \

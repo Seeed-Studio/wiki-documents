@@ -1,22 +1,22 @@
 ---
-description: Cómo recopilar registros del sistema, versión de firmware e información del dispositivo de reCamera Pro para la resolución de problemas o solicitudes de soporte técnico.
-title: Recopilar registros para soporte
+description: Cómo recopilar registros del sistema, la versión del firmware y la información del dispositivo de reCamera Pro para solucionar problemas o solicitar asistencia técnica.
+title: Recopilar registros para asistencia técnica
 keywords:
   - reCamera
   - reCamera Pro
-  - logs
-  - troubleshooting
-  - support
+  - registros
+  - solución de problemas
+  - asistencia técnica
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_collect_logs
 sku: 10003420
 sidebar_position: 2
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Rick
 url: https://wiki.seeedstudio.com/es/recamera_pro_collect_logs/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Recopilar registros para soporte

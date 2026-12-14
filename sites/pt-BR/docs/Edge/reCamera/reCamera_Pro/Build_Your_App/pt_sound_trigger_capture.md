@@ -1,22 +1,22 @@
 ---
-description: Implante um modelo de som treinado e configure gatilhos de eventos sonoros no reCamera Pro para capturar fotos ou gravações automaticamente.
-title: Disparar Captura por Som
+description: Implante um modelo de som treinado e configure gatilhos de eventos sonoros na reCamera Pro para capturar fotos ou gravações automaticamente.
+title: Acionar captura por som
 keywords:
   - reCamera
   - reCamera Pro
-  - sound trigger
-  - acoustic lab
-  - recording
+  - gatilho sonoro
+  - laboratório acústico
+  - gravação
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_sound_trigger
 sku: 10003420
 sidebar_position: 9
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: sizhaozhou
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_sound_trigger/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Disparar Captura por Som

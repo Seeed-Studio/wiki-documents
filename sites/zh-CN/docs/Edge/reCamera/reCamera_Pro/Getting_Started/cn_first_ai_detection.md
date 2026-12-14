@@ -1,21 +1,21 @@
 ---
-description: 启动 reCamera Pro，登录 Web UI，开始实时预览，并确认你的首次 AI 检测结果——从开箱到获得一台可用 AI 相机的最快路径。
-title: 快速上手：完成你的首次 AI 检测
+description: 为 reCamera Pro 通电，登录 Web 界面，启动实时预览，并确认首次 AI 检测结果——从开箱到拥有一台可用 AI 摄像头的最快途径。
+title: '快速入门：查看首次 AI 检测结果'
 keywords:
   - reCamera
   - reCamera Pro
-  - Edge AI
-  - quick start
+  - 边缘 AI
+  - 快速入门
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_getting_started
 sku: 10003420
 sidebar_position: 1
 last_update:
   date: 10/15/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/cn/recamera_pro_getting_started/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-10-15'
 ---
 
 # 快速上手：完成你的首次 AI 检测

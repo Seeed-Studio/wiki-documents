@@ -210,7 +210,7 @@ uv venv --python 3.12 .venv
 source .venv/bin/activate
 
 # 安装 lerobot（注意 [dataset,viz] 扩展：数据集写入与可视化依赖）
-uv pip install -e "./lerobot[dataset,viz]"
+uv pip install -e "./lerobot[core_scripts,feetech,training]"
 
 # 安装 SO-ARM101 舵机依赖
 uv pip install feetech-servo-sdk

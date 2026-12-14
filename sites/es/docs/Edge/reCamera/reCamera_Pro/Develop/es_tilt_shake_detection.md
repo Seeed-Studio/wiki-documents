@@ -1,14 +1,14 @@
 ---
-description: Este artículo explica cómo utilizar el giroscopio integrado ICM-42670-P de la reCamera Pro para recopilar datos de velocidad angular, implementar la detección de inclinación y sacudidas del dispositivo, y reproducir avisos de voz a través del altavoz cuando se activen.
+description: Este artículo explica cómo utilizar el giroscopio integrado ICM-42670-P de reCamera Pro para recopilar datos de velocidad angular, implementar la detección de inclinación y sacudidas del dispositivo y reproducir advertencias de voz a través del altavoz cuando se active la detección.
 title: Detección de inclinación y sacudidas
 keywords:
   - reCamera
   - reCamera Pro
   - IMU
-  - Gyroscope
+  - Giroscopio
   - ICM-42670-P
-  - Tilt Detection
-  - Shake Detection
+  - Detección de inclinación
+  - Detección de sacudidas
   - ALSA
   - aplay
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/Application/reCamera_PRO_IMU_Detect/reCamera_PRO-IMU-Detect.gif
@@ -17,10 +17,10 @@ sku: 10003420
 sidebar_position: 10
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/es/recamera_pro_imu_tilt_shake_detection/
 createdAt: '2026-07-16'
-updatedAt: '2026-09-23'
+updatedAt: '2026-09-21'
 ---
 
 # Uso de la IMU integrada de reCamera Pro para la detección de inclinación y sacudidas

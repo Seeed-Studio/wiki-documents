@@ -1,23 +1,23 @@
 ---
-description: Qué formatos de modelo, frameworks, algoritmos y campos de salida admite reCamera Pro - un resumen de compatibilidad para desplegar tus propios modelos.
+description: "Qué formatos de modelo, frameworks, algoritmos y campos de salida admite reCamera Pro: un resumen de compatibilidad para desplegar tus propios modelos."
 title: Compatibilidad de modelos y formatos de salida
 keywords:
   - reCamera
   - reCamera Pro
   - RKNN
   - RV1126B
-  - model compatibility
-  - inference output
+  - compatibilidad de modelos
+  - salida de inferencia
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_model_compatibility
 sku: 10003420
 sidebar_position: 4
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/es/recamera_pro_model_compatibility/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Compatibilidad de modelos y formatos de salida

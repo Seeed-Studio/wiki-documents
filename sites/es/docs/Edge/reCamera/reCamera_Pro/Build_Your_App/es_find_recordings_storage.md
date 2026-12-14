@@ -1,22 +1,22 @@
 ---
-description: Encuentra, previsualiza y descarga archivos grabados en reCamera Pro, y gestiona el espacio de almacenamiento del dispositivo y las políticas de sobrescritura.
+description: Busca, previsualiza y descarga archivos grabados en reCamera Pro, y administra el espacio de almacenamiento y las políticas de sobrescritura del dispositivo.
 title: Buscar grabaciones y almacenamiento
 keywords:
   - reCamera
   - reCamera Pro
-  - storage
-  - recording
-  - file preview
+  - almacenamiento
+  - grabación
+  - vista previa de archivos
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_storage
 sku: 10003420
 sidebar_position: 7
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/es/recamera_pro_storage/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Buscar grabaciones y almacenamiento

@@ -188,6 +188,7 @@ const sidebars = {
           items: [
             { type: 'doc', id: `${P}/ja_Paper_Reading_SMOLVLA`, label: 'SmolVLA — 手頃な Vision-Language-Action モデル' },
             { type: 'doc', id: `${P}/ja_Paper_Reading_EVO1`, label: 'Evo-1 — 軽量 VLA' },
+            { type: 'doc', id: `${P}/ja_Paper_Reading_NAT_VLA`, label: 'NAT VLA — Streaming de tokens de acción' },
           ],
         },
         {
@@ -248,6 +249,7 @@ const sidebars = {
             { type: 'doc', id: `${P}/ja_Paper_Reading_LONG_WAM`, label: 'Long-WAM — 履歴・未来予測・制御' },
             { type: 'doc', id: `${P}/ja_Paper_Reading_FLUX3`, label: 'FLUX 3 Action — 同時予測と効率的な実行' },
             { type: 'doc', id: `${P}/ja_Paper_Reading_COSMOS3`, label: 'Cosmos 3 — オムニモーダルな世界・アクション方策' },
+            { type: 'doc', id: `${P}/ja_Paper_Reading_PRAXIS_1`, label: 'Praxis-1 — 動画事前学習からロボット制御へ' },
           ],
         },
         {
@@ -296,6 +298,7 @@ const sidebars = {
         { type: 'doc', id: `${RS}/ja_reBot_Arm_B601_RS_Getting_Started`, label: 'reBot-RS クイックスタート' },
         { type: 'doc', id: `${RS}/ja_reBot_Arm_B601_RS_Lerobot`, label: 'reBot-RS と LeRobot' },
         { type: 'doc', id: `${RS}/ja_reBot_Arm_B601_RS_pinocchio`, label: 'reBot-RS と Pinocchio' },
+        { type: 'doc', id: `${RS}/ja_reBot_Arm_B601_RS_Parameter_Identification`, label: 'reBot-RS パラメータ同定と動力学制御' },
         { type: 'doc', id: `${RS}/ja_reBot_Arm_B601_RS_control_mit`, label: 'reBot-RS モーター SDK' },
         { type: 'link', label: 'ノーコードでVLA入門：SenseCraft Robotics プラットフォーム', href: 'https://wiki.seeedstudio.com/ja/sensecraft_robotics_rebot_arm_102_b601_rs/' },
       ],
@@ -351,6 +354,7 @@ const sidebars = {
         { type: 'doc', id: `${DM}/ja_reBot_Arm_B601_DM_Getting_Started`, label: 'reBot-DM クイックスタート' },
         { type: 'doc', id: `${DM}/ja_reBot_Arm_B601_DM_Lerobot`, label: 'reBot-DM と LeRobot' },
         { type: 'doc', id: `${DM}/ja_reBot_Arm_B601_DM_pinocchio`, label: 'reBot-DM と Pinocchio' },
+        { type: 'doc', id: `${DM}/ja_reBot_Arm_B601_DM_Parameter_Identification`, label: 'reBot-DM パラメータ同定と動力学制御' },
         { type: 'link', label: 'ノーコードでVLA入門：SenseCraft Robotics プラットフォーム', href: 'https://wiki.seeedstudio.com/ja/sensecraft_robotics_rebot_arm_102_b601_dm/' },
       ],
     },

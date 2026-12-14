@@ -1,88 +1,77 @@
 ---
-description: 公式の reCamera 2002 C++ 開発スキルを AI コーディングエージェントにインストールして使用し、SG200X アプリケーションのスキャフォールド、モデル変換、クロスコンパイル、デプロイ、検証を行います。
-title: スキルを使う
+description: 公式の reCamera 2002 C++ 開発スキルを AI コーディングエージェントにインストールして使用し、SG200X アプリケーションのひな形作成、モデル変換、クロスコンパイル、デプロイ、検証を行います。
+title: スキルを使用する
 keywords:
   - reCamera
   - reCamera 2002
-  - AI coding agent
-  - Agent Skills
+  - AI コーディングエージェント
+  - エージェントスキル
   - SG200X
   - RISC-V
-  - Edge AI
+  - エッジ AI
 image: https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp
 slug: /recamera_2002_development_cpp_skill
 sidebar_position: 6
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-04'
   author: Go
 createdAt: '2026-11-20'
-updatedAt: '2026-11-20'
+updatedAt: '2026-12-04'
 url: https://wiki.seeedstudio.com/ja/recamera_2002_development_cpp_skill/
 ---
 
-# スキルを使って reCamera 2002 アプリケーションを開発する
+import AgentSkillsInstaller from '@site/src/components/recamera/agentSkills';
+
+# スキルを使用して reCamera 2002 アプリケーションを開発する
 
 <div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp" alt="reCamera 2002 AI coding agent skill" /></div>
 
 ## はじめに
 
-[reCamera 2002 C++ Dev Toolkit](https://github.com/Seeed-Projects/recamera-2002-cpp-dev) は、reCamera 2002（SG200X）向けの再現可能な C++ ワークフローを Agent Skill としてパッケージ化したものです。インストール後は、コーディングエージェントがデモ用ワークスペースの生成、モデルの準備、RISC-V バイナリのクロスコンパイル、ホストでのスモークテストの実行、成果物のパッケージング、SSH 経由でのデプロイ、エビデンス収集までを実行できます。
+[reCamera 2002 C++ Dev Toolkit](https://github.com/Seeed-Projects/recamera-2002-cpp-dev) は、reCamera 2002（SG200X）向けの再現可能な C++ ワークフローをエージェントスキルとしてまとめたものです。インストール後、コーディングエージェントはデモワークスペースの生成、モデルの準備、RISC-V バイナリのクロスコンパイル、ホストでのスモークテスト、成果物のパッケージ化、SSH 経由のデプロイ、証跡の収集を行えます。
 
-このスキルは設定駆動型です：`demo.json` がデモの内容を記述し、各ステージは 1 つのコマンドで構成され、デバイスを使う前にオフラインステージがすべて成功している必要があります。
+このスキルは設定に基づいて動作します。`demo.json` にデモの動作を記述し、各段階をコマンドとして実行します。デバイスを使用する前に、オフラインの各段階をすべて通過する必要があります。
 
 :::note
-このスキルの対象は **SG200X SoC を搭載した reCamera 2002**（OS >= 0.2.4）です。reCamera Pro / RV1126B / RKNN 向けでは**ありません**。reCamera Pro には [reCamera Pro skill](/ja/recamera_pro_development_cpp_skill/) を使用してください。
+このスキルは **SG200X SoC を搭載した reCamera 2002**（OS >= 0.2.4）を対象としています。reCamera Pro / RV1126B / RKNN には**対応していません**。reCamera Pro には [reCamera Pro スキル](/ja/recamera_pro_development_cpp_skill/)を使用してください。
 :::
 
 ## スキルでできること
 
-- `demo.json` からの**デモ用ワークスペース生成**：ディレクトリ構成、ビルドスクリプト、スターターコード
-- **モデルの取得または変換**：Seeed ホストのモデル、または ONNX → TPU-MLIR を用いた `.cvimodel`
-- Xuantie ツールチェーンと SG200X SDK を用いた RISC-V C/C++ デモの**クロスコンパイル**
-- デバイスなしでの**ホスト側スモークテスト**により、デプロイ前にロジックエラーを検出
-- 再現可能な配布のためにハッシュ付きで**決定論的な成果物をパッケージング**
-- **SSH 経由でデプロイ**し、デバイスをプローブして障害を診断
-- UDP H.264 ビデオ、検出オーバーレイ、パラメータ調整機能を備えた**ライブビューアの起動**
-- **エビデンスの取得**と、出力のベースラインに対するスコアリング
+- `demo.json` から**デモワークスペースを生成**：ディレクトリ構成、ビルドスクリプト、スターターコード
+- **モデルの取得または変換**：Seeed がホストするモデルの取得、または TPU-MLIR による ONNX → `.cvimodel` の変換
+- Xuantie ツールチェーンと SG200X SDK を使用して RISC-V C/C++ デモを**クロスコンパイル**
+- デバイスなしで**ホストのスモークテストを実行**し、デプロイ前にロジックエラーを検出
+- 再現可能な配布のために、ハッシュ付きの決定的な成果物を**パッケージ化**
+- **SSH 経由でデプロイ**し、デバイスを調査して障害を診断
+- UDP H.264 動画、検出結果のオーバーレイ、パラメータ調整を備えた**ライブビューアを起動**
+- **証跡を収集**し、出力をベースラインと比較して評価
 
 ## 対応環境
 
 | 項目 | 対応構成 |
 | --- | --- |
-| デバイス | Seeed reCamera 2002 (SG200X), OS >= 0.2.4 |
+| デバイス | Seeed reCamera 2002（SG200X）、OS >= 0.2.4 |
 | SoC | SG200X |
 | ターゲットアーキテクチャ | riscv64 Linux |
-| モデル形式 | `.cvimodel` (TPU-MLIR / CVI) |
-| ホスト | Linux x86_64（ホスト側検証には macOS、Windows は WSL2 経由） |
-| 対応エージェント | Claude Code, Codex, Gemini CLI |
+| モデル形式 | `.cvimodel`（TPU-MLIR / CVI） |
+| ホスト | Linux x86_64（ホスト側の検証には macOS、Windows は WSL2 経由） |
+| 対応エージェント | Claude Code、Codex、Gemini CLI |
 | 非対応 | reCamera Pro / RV1126B / RKNN |
 
 ## スキルをインストールする
 
-ツールキットのリポジトリをクローンし、スキルディレクトリをエージェントの skills ディレクトリにコピーします：
+<AgentSkillsInstaller skill="recamera-2002" />
 
-```bash
-git clone https://github.com/Seeed-Projects/recamera-2002-cpp-dev.git ~/src/recamera-2002-cpp-dev
+インストール後も、スキルのディレクトリ名は `recamera-2002-cpp-dev` のままにしてください。同じディレクトリを複数のエージェントで使用できます。現在のセッションにスキルが表示されない場合は、エージェントを再起動してください。
 
-# Claude Code
-cp -r ~/src/recamera-2002-cpp-dev/skills/recamera-2002-cpp-dev ~/.claude/skills/
+## スキルを使用する：人数カウントの手順
 
-# OpenAI Codex
-cp -r ~/src/recamera-2002-cpp-dev/skills/recamera-2002-cpp-dev ~/.codex/skills/
-
-# Gemini CLI
-cp -r ~/src/recamera-2002-cpp-dev/skills/recamera-2002-cpp-dev ~/.gemini/skills/
-```
-
-インストール後は、スキルディレクトリ名を `recamera-2002-cpp-dev` のままにしておいてください。同じディレクトリを複数のエージェントで共有できます。スキルが現在のセッションに表示されない場合は、エージェントを再起動してください。
-
-## スキルを使う：人数カウントのウォークスルー
-
-スキルをインストールした後は、各スクリプトを手動で実行する必要はありません。目的をコーディングエージェントに説明すると、スキルのワークフローに従って処理が進みます。以下は、実際の人数カウント二次開発セッションの例です。
+スキルをインストールすると、各スクリプトを手動で実行する必要はありません。コーディングエージェントに目標を伝えると、スキルのワークフローに従って処理します。以下は、人数カウント機能の二次開発を実際に行ったセッションです。
 
 ### 1. タスクを説明する
 
-Claude Code / Codex に次の内容を入力します：
+Claude Code / Codex に次のように入力します：
 
 ```text
 Use the recamera-2002-cpp-dev skill to implement people counting in the camera view.
@@ -90,24 +79,24 @@ Use the recamera-2002-cpp-dev skill to implement people counting in the camera v
 
 <div align="center">
   <img width={1000} src="https://files.seeedstudio.com/wiki/reCamera/recamera-people-counter-status-en.png" alt="Starting a people counting task with the recamera-2002-cpp-dev skill" />
-  <p><em>エージェントが検証、クロスコンパイル、パッケージング、デプロイ、ライブビューアの起動まで自動で処理します</em></p>
+  <p><em>エージェントが検証、クロスコンパイル、パッケージ化、デプロイ、ライブビューアの起動を自動的に処理します</em></p>
 </div>
 
-ここから先は、スクリプトを手動で実行する必要はありません。エージェントがワークスペース生成からデバイス上でのライブビューまでスキルに従って処理し、最後に `LIVE_URL` を出力します。
+ここからは、スクリプトを手動で実行する必要はありません。エージェントはワークスペースの生成からデバイスのライブ表示までスキルに従って処理し、`LIVE_URL` を出力します。
 
 ### 2. デプロイしてライブページを開く
 
-エージェントは probe → install → start を自動で実行し、ホスト側ビューアを開いて `LIVE_URL` を出力します。
+エージェントは調査 → インストール → 起動を自動的に実行し、ホスト側のビューアを開いて `LIVE_URL` を出力します。
 
 <div align="center">
   <img width={1000} src="https://files.seeedstudio.com/wiki/reCamera/2002_skill_count.png" alt="People counting count" />
   <img width={1000} src="https://files.seeedstudio.com/wiki/reCamera/2002_skill_result.png" alt="People counting result in the reCamera Live page" />
-  <p><em>reCamera Live：ライブビュー、人物ボックス、カウントライン、パラメータパネル、デバイスログ</em></p>
+  <p><em>reCamera Live：ライブ表示、人物の検出枠、カウントライン、パラメータパネル、デバイスログ</em></p>
 </div>
 
-ページにはライブビュー、人物ボックス、入退場カウントが表示されます。カウントラインや ROI の変更は即座に反映されます。
+ページにはライブ映像、人物の検出枠、入退場人数が表示されます。カウントラインと ROI の変更はすぐに反映されます。
 
-### 3. 繰り返し改善する
+### 3. 改善を繰り返す
 
 会話を続けます：
 
@@ -123,11 +112,11 @@ Increase the track confirmation frames from 2 to 3 to reduce false counts.
 Publish the current count and in/out totals to Home Assistant over MQTT.
 ```
 
-エージェントはプロジェクトを修正し、再ビルド・再デプロイを行い、同じ検証フローを再利用します。
+エージェントはプロジェクトを変更し、再ビルド、再デプロイを行い、同じ検証フローを再利用します。
 
 ## コマンドリファレンス
 
-ここでは、最も一般的な 2 つのエントリポイントのみを掲載しています。完全なコマンドセット、パラメータ、注意事項については公式リポジトリを参照してください：
+ここでは最も一般的な 2 つの実行方法のみを紹介します。すべてのコマンド、パラメータ、注意事項については、公式リポジトリを参照してください：
 
 - [README.md](https://github.com/Seeed-Projects/recamera-2002-cpp-dev/blob/main/README.md)
 - [SKILL.md](https://github.com/Seeed-Projects/recamera-2002-cpp-dev/blob/main/SKILL.md)
@@ -143,42 +132,42 @@ python3 scripts/launch_demo.py --demo-dir ~/reCamera_demo/my_live --host <device
 ## 開発ワークフロー
 
 1. `demo.json` からワークスペースを**生成**します。
-2. プロジェクト設定をオフラインで**検証**します。
-3. RISC-V バイナリを**ビルド**し、ツールチェーンロックを記録します。
-4. デバイスなしでホストロジックの**スモークテスト**を行います。
-5. 成果物のハッシュを含む決定論的アーカイブを**パッケージング**します。
-6. SSH 経由で**デプロイ**し、デバイスをプローブします。
-7. **エビデンスを取得**し、結果をベースラインと比較してスコアリングします。
+2. プロジェクトの設定をオフラインで**検証**します。
+3. RISC-V バイナリを**ビルド**し、ツールチェーンのロック情報を記録します。
+4. デバイスなしでホストのロジックを**スモークテスト**します。
+5. 成果物のハッシュを含む決定的なアーカイブを**パッケージ化**します。
+6. SSH 経由で**デプロイ**し、デバイスを調査します。
+7. **証跡を収集**し、結果をベースラインと比較して評価します。
 
-デフォルトでは、スキルはローカルで成果物をビルドおよび検査します。ファイル転送、サービス変更、デバイス上での実行は、あなたが明示的に要求し、許可した場合にのみ行われます。
+デフォルトでは、スキルはローカルで成果物をビルドして検査します。ファイル転送、サービスの変更、デバイス上での実行は、明示的に要求して許可した場合にのみ行われます。
 
 ## トラブルシューティング
 
-| 問題 | 想定される原因 | 解決策 |
+| 問題 | 考えられる原因 | 解決策 |
 | --- | --- | --- |
-| スキルが一覧に表示されない | エージェントが skills ディレクトリを再読み込みしていない | エージェントを再起動し、上記のインストールパスを確認してください |
-| クロスコンパイルに失敗する | Xuantie GCC 10.2.0、SG200X SDK、または `SG200X_SDK_PATH` が不足している | Linux/WSL2 ホストを使用し、環境チェックを再実行してください |
-| モデル変換に失敗する | TPU-MLIR や `onnx` パッケージが不足している、またはモデル契約が非互換 | オプション依存関係をインストールし、まずモデルの入出力を確認してください |
-| SSH デプロイに失敗する | デバイスに到達できない、またはパスワードが設定されていない | USB/RNDIS 接続を確認し、`RECAMERA_PASSWORD` を設定してください |
-| バイナリがホストでは動くがデバイスでは動かない | アーキテクチャの誤り、または互換性のない C ライブラリ | ELF が riscv64 であり、SG200X の sysroot と一致していることを確認してください |
-| ライブビューに検出結果が表示されない | `live` セクションが不完全、または検出が未実装 | 成功と主張する前にデモを修正し、`placeholder` や `degraded` を正直に報告してください |
+| スキルが一覧に表示されない | エージェントがスキルディレクトリを再読み込みしていない | エージェントを再起動し、上記のインストールパスを確認する |
+| クロスコンパイルに失敗する | Xuantie GCC 10.2.0、SG200X SDK、または `SG200X_SDK_PATH` がない | Linux/WSL2 ホストを使用し、環境チェックを再実行する |
+| モデル変換に失敗する | TPU-MLIR または `onnx` パッケージがない、あるいはモデルの仕様に互換性がない | オプションの依存関係をインストールし、まずモデルの入出力を確認する |
+| SSH デプロイに失敗する | デバイスに接続できない、またはパスワードが設定されていない | USB/RNDIS 接続を確認し、`RECAMERA_PASSWORD` を設定する |
+| バイナリがホストでは動作するがデバイスでは動作しない | アーキテクチャが間違っている、または C ライブラリに互換性がない | ELF が riscv64 であり、SG200X の sysroot と一致することを確認する |
+| ライブ表示に検出結果が表示されない | `live` セクションが不完全、または検出が実装されていない | 成功と報告する前にデモを修正し、`placeholder` または `degraded` と正直に報告する |
 
 ## リソース
 
 - [reCamera 2002 C++ Dev Toolkit リポジトリ](https://github.com/Seeed-Projects/recamera-2002-cpp-dev)
-- [reCamera で C/C++ 開発を行う](https://wiki.seeedstudio.com/ja/recamera_develop_with_c_cpp/)
+- [C/C++ を使用した reCamera での開発](https://wiki.seeedstudio.com/ja/recamera_develop_with_c_cpp/)
 - [reCamera 2002 ハードウェア仕様](https://wiki.seeedstudio.com/ja/recamera_2002_series_hardware_and_specs/)
-- [reCamera Pro Development Skill](https://wiki.seeedstudio.com/ja/recamera_pro_development_cpp_skill/)
+- [reCamera Pro 開発スキル](https://wiki.seeedstudio.com/ja/recamera_pro_development_cpp_skill/)
 
-## Q&A
+## 質問と回答
 
-### このスキルは reCamera Pro でも使えますか？
+### このスキルを reCamera Pro で使用できますか？
 
-いいえ。このスキルの対象は **reCamera 2002 (SG200X)** のみです。reCamera Pro（RV1126B / RKNN）の場合は、[reCamera Pro Development Skill](/ja/recamera_pro_development_cpp_skill/) を使用してください。
+いいえ。このスキルは **reCamera 2002（SG200X）** のみを対象としています。reCamera Pro（RV1126B / RKNN）には、[reCamera Pro 開発スキル](/ja/recamera_pro_development_cpp_skill/)を使用してください。
 
-### トラブルシューティング用のログはどのようにエクスポートしますか？
+### トラブルシューティング用のログをエクスポートするにはどうすればよいですか？
 
-デプロイまたはライブビューが失敗した場合は、ホスト側デモのログとデバイスログを 1 つのアーカイブにまとめて収集します：
+デプロイまたはライブ表示に失敗した場合は、ホスト側のデモログとデバイスログを 1 つのアーカイブにまとめてください：
 
 ```bash
 # On the host: pack the demo workspace logs and evidence
@@ -190,11 +179,11 @@ ssh recamera@<device-ip> "dmesg > /tmp/dmesg.log; tar -czf /tmp/recamera-2002-de
 scp recamera@<device-ip>:/tmp/recamera-2002-device-logs.tar.gz .
 ```
 
-アーカイブを、問題の説明、ハードウェアモデル、reCamera OS バージョンと一緒に **techsupport@seeed.io** まで送付してください。
+アーカイブを、問題の説明、ハードウェアモデル、reCamera OS のバージョンとともに **techsupport@seeed.io** に送信してください。
 
-## 技術サポートと製品ディスカッション
+## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。私たちは、製品をできるだけスムーズにご利用いただけるよう、さまざまなレベルのサポートを提供しています。お好みやニーズに合わせて選べる複数のコミュニケーションチャネルをご用意しています。
+弊社製品をお選びいただきありがとうございます。製品をできるだけ快適にご利用いただけるよう、さまざまなレベルのサポートを提供しています。ご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

@@ -1,6 +1,6 @@
 ---
-description: Accede a la línea de comandos de reCamera Pro a través del terminal de la WebUI, SSH o la consola serie DEBUG UART, y aprende cuándo usar cada una.
-title: Terminal, SSH y Debug UART
+description: Accede a la línea de comandos de reCamera Pro mediante el terminal de la WebUI, SSH o la consola serie UART de depuración, y aprende cuándo usar cada uno.
+title: Terminal, SSH y UART de depuración
 keywords:
   - reCamera
   - reCamera Pro
@@ -14,10 +14,10 @@ sku: 10003420
 sidebar_position: 3
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/es/recamera_pro_terminal/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Terminal, SSH y Debug UART

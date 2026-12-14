@@ -15,6 +15,7 @@ last_update:
 ---
 
 import '/src/css/rebot-wiki-style.css';
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -30,6 +31,8 @@ import TabItem from '@theme/TabItem';
     alt="reBot Arm T701 HT 双臂机器人"
   />
 </div>
+
+<ArmPurchaseButtons product="T701-HT" tmallUrl="https://detail.tmall.com/item.htm?id=1097802431280" />
 
 <GitHubStarButton
   owner="Seeed-Projects"

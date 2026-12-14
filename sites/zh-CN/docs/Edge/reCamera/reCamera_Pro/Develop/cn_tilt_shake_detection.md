@@ -1,14 +1,14 @@
 ---
-description: 本文介绍如何使用 reCamera Pro 板载陀螺仪 ICM-42670-P 采集角速度数据，实现设备倾斜与晃动检测，并在触发时通过扬声器播放语音警告。
-title: 倾斜与晃动检测
+description: 本文介绍如何使用 reCamera Pro 板载陀螺仪 ICM-42670-P 采集角速度数据，实现设备倾斜和摇晃检测，并在触发时通过扬声器播放语音警告。
+title: 倾斜和摇晃检测
 keywords:
   - reCamera
   - reCamera Pro
   - IMU
-  - Gyroscope
+  - 陀螺仪
   - ICM-42670-P
-  - Tilt Detection
-  - Shake Detection
+  - 倾斜检测
+  - 摇晃检测
   - ALSA
   - aplay
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/Application/reCamera_PRO_IMU_Detect/reCamera_PRO-IMU-Detect.gif
@@ -17,10 +17,10 @@ sku: 10003420
 sidebar_position: 10
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/cn/recamera_pro_imu_tilt_shake_detection/
 createdAt: '2026-07-16'
-updatedAt: '2026-09-23'
+updatedAt: '2026-09-21'
 ---
 
 # 使用 reCamera Pro 板载 IMU 实现倾斜与晃动检测

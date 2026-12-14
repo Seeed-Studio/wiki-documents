@@ -1,11 +1,11 @@
 ---
-description: 常见 reCamera Pro 问题及其解决方案——按症状组织。涵盖 Wi-Fi 错误、视频预览失败、FP16 模型卡死、USB 网络和恢复出厂设置。
-title: 按症状排查
+description: 按症状分类的 reCamera Pro 常见问题及解决方案，涵盖 Wi-Fi 错误、视频预览失败、FP16 模型卡死、USB 网络连接和恢复出厂设置。
+title: 按症状排查问题
 keywords:
   - reCamera
   - reCamera Pro
-  - FAQ
-  - troubleshooting
+  - 常见问题
+  - 故障排查
   - FP16
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_faqs
@@ -13,10 +13,10 @@ sku: 10003420
 sidebar_position: 1
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhaozhou
 url: https://wiki.seeedstudio.com/cn/recamera_pro_faqs/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 按症状排查

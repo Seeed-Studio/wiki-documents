@@ -1,6 +1,6 @@
 // 语言切换器 - 生产环境优化版本
-// 生成时间: 2026-12-01 09:50:18 (北京时间)
-// 多语言页面: 2736 个
+// 生成时间: 2026-12-10 09:58:08 (北京时间)
+// 多语言页面: 2758 个
 
 (function() {
   'use strict';
@@ -718,6 +718,13 @@
     "pt"
   ],
   "/Jetson-Nano-MaskCam": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/industrial-screw-inspection": [
     "cn",
     "en",
     "es",
@@ -1626,6 +1633,13 @@
     "ja",
     "pt"
   ],
+  "/seeed_jetson_bsp_changelog": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/Solution_for_the_Compatibility_Issue_between_reComputer_and_VEYE_Camera": [
     "cn",
     "en",
@@ -2130,6 +2144,27 @@
     "ja",
     "pt"
   ],
+  "/jetson/recomputer_j601/application": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/recomputer_j601/getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/recomputer_j601/hardware_and_interface_usage": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/recomputer_jetson_mini_getting_started": [
     "cn",
     "en",
@@ -2138,6 +2173,27 @@
     "pt"
   ],
   "/recomputer_jetson_mini_hardware_interfaces_usage": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/recomputer_j401_mini_v2_applications": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/recomputer_j401_mini_v2_getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson/recomputer_j401_mini_v2_hardware_and_interface_usage": [
     "cn",
     "en",
     "es",
@@ -4475,6 +4531,13 @@
     "ja",
     "pt"
   ],
+  "/recamera_pro_aoi_demo": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/recamera_pro_frigate": [
     "cn",
     "en",
@@ -5189,6 +5252,27 @@
     "ja",
     "pt"
   ],
+  "/wio_lr2021_dev_kit_zephyr_getting_started": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/wio_lr2021_dev_kit_zephyr_peripheral_samples": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/wio_lr2021_dev_kit_zephyr_radio_samples": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/wio_lr2021_dev_kit_command_reference": [
     "cn",
     "en",
@@ -5756,6 +5840,20 @@
     "ja",
     "pt"
   ],
+  "/get_started_with_wio_tracker_l1_1w": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/wio_tracker_l1_1w_intro": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/meshtastic_wio_tracker_l2_intro": [
     "cn",
     "en",
@@ -5764,6 +5862,13 @@
     "pt"
   ],
   "/meshcore_audio_development_l2": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshcore_l2_pro_games": [
     "cn",
     "en",
     "es",
@@ -5792,6 +5897,13 @@
     "pt"
   ],
   "/l2_sd_card": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshtastic_l2_pro_games": [
     "cn",
     "en",
     "es",
@@ -6604,6 +6716,13 @@
     "pt"
   ],
   "/lerobot_double_arm_so_arm_training": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/so_arm101_google_deepmind_plugin_control": [
     "cn",
     "en",
     "es",
@@ -7436,6 +7555,13 @@
     "ja",
     "pt"
   ],
+  "/robotics/paper_reading_nat_vla": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/robotics/paper_reading_pi0": [
     "cn",
     "en",
@@ -7451,6 +7577,13 @@
     "pt"
   ],
   "/robotics/paper_reading_pi0_fast": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/robotics/paper_reading_praxis_1": [
     "cn",
     "en",
     "es",
@@ -10256,6 +10389,13 @@
     "ja",
     "pt"
   ],
+  "/epaper_work_with_muse": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/EN04_opendisplay": [
     "cn",
     "en",
@@ -13014,6 +13154,13 @@
     "pt"
   ],
   "/SenseCAP_Indicator_Application_ChatGPT": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/sensecap_indicator_for_muse": [
     "cn",
     "en",
     "es",
@@ -16346,6 +16493,13 @@
     "pt"
   ],
   "/training_model_for_watcher": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/sensecap_watcher_for_muse": [
     "cn",
     "en",
     "es",

@@ -140,6 +140,10 @@ For details, please click [here](/ai_robotics_deploy_ai_models_on_jetson)
 
 For details, please click [here](/jetpack5_uefi_boot_failure_fix)
 
+#### Q26: Where can I find recent source changes to Seeed's Jetson BSP?
+
+See the [Seeed Jetson BSP Changelog](/seeed_jetson_bsp_changelog) for recent changes, affected boards, L4T versions, and commit references. Filter by time period and browse 10 entries per page.
+
 ## Tech support
 
 Thank you for choosing our products! We are **here** to provide you with different support to ensure that your experience with our products is as smooth as possible. We offer several communication channels to cater to different preferences and needs.

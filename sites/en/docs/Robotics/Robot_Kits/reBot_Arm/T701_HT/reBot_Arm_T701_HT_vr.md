@@ -17,7 +17,7 @@ aliases:
 translation:
   skip: [zh-CN]
 last_update:
-  date: 11/19/2026
+  date: 11/26/2026
   author: liujunjie
 createdAt: '2026-11-19'
 url: https://wiki.seeedstudio.com/rebot_t701_ht_vr/
@@ -54,7 +54,13 @@ Use the left and right VR controllers to control the corresponding T701 HT arms,
 
 :::note[Device support]
 
-This demo has been tested on Quest. Pico users can connect through the same WebXR → WebSocket → UDP pipeline using a WebXR-capable headset browser. The instructions below use Quest as the example and cover both USB and WiFi connections.
+This demo has been tested and confirmed to work on both Quest and Pico 4 headsets. Both use a WebXR-capable headset browser to connect through the WebXR → WebSocket → UDP pipeline. The instructions below use Quest as the example and cover both USB and WiFi connections.
+
+:::
+
+:::warning[Pico play area and orientation requirements]
+
+When using Pico, you must stay within the VR play area configured on the headset and face the same direction as when the headset was powered on. Standing outside this area or facing a different direction will cause incorrect joint mapping. Check both your position and facing direction before starting teleoperation.
 
 :::
 

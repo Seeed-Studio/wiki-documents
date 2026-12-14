@@ -147,7 +147,7 @@ Here the 2 CSI camera connectors are marked as **CAM0 and CAM1**. You can either
 
 ### Usage
 
-Open your terminal(Ctrl+Alt+T) and input command like below:
+The default `recomputer-orin.conf` image already selects the dual IMX219 overlay. To select a different supported camera layout, open Jetson-IO and save the selection before rebooting. See [CSI configuration for developers](#csi-configuration-for-developers) for the target and overlay details.
 
 ```sh
 sudo /opt/nvidia/jetson-io/jetson-io.py
@@ -161,16 +161,16 @@ import TabItem from '@theme/TabItem';
 <Tabs>
 <TabItem value="Method 1" label="Method 1">
 
-For CAM0 port
+For CAM0 (normally Argus sensor ID 0 when both cameras are detected)
 
 ```sh
-nvgstcapture-1.0 sensor-id=0 
+nvgstcapture-1.0 --sensor-id=0
 ```
 
-For CAM1 port
+For CAM1 (normally Argus sensor ID 1 when both cameras are detected)
 
 ```sh
-nvgstcapture-1.0 sensor-id=1  
+nvgstcapture-1.0 --sensor-id=1
 ```
 
 :::note
@@ -180,16 +180,16 @@ If you want to change further settings of the camera, you can type **"nvgstcaptu
 
 <TabItem value="Method 2" label="Method 2">
 
-For CAM0 port
+For CAM0 (normally Argus sensor ID 0 when both cameras are detected)
 
 ```sh
-gst-launch-1.0 nvarguscamerasrc sensor-id=0 sensor-mode=0 ! 'video/x-raw(memory:NVMM),width=1920, height=1080, framerate=20/1, format=NV12' ! nvvidconv ! xvimagesink
+gst-launch-1.0 nvarguscamerasrc sensor-id=0 ! 'video/x-raw(memory:NVMM),width=1920, height=1080, framerate=20/1, format=NV12' ! nvvidconv ! xvimagesink
 ```
 
-For CAM1 port
+For CAM1 (normally Argus sensor ID 1 when both cameras are detected)
 
 ```sh
-gst-launch-1.0 nvarguscamerasrc sensor-id=1 sensor-mode=0 ! 'video/x-raw(memory:NVMM),width=1920, height=1080, framerate=20/1, format=NV12' ! nvvidconv ! xvimagesink
+gst-launch-1.0 nvarguscamerasrc sensor-id=1 ! 'video/x-raw(memory:NVMM),width=1920, height=1080, framerate=20/1, format=NV12' ! nvvidconv ! xvimagesink
 ```
 
 :::note
@@ -197,6 +197,147 @@ If you want to change further settings of the camera, you can update the argumen
 :::
 </TabItem>
 </Tabs>
+
+### CSI configuration for developers
+
+This section describes the **Seeed JetPack 6.2 / L4T 36.4.3** BSP and its `recomputer-orin.conf` target. Use the source and DTBs from the same BSP release as your installed system. The four-camera Super carrier uses a different target; see [Super CSI configuration](/recomputer_jetson_super_hardware_interfaces_usage#csi-configuration-for-developers).
+
+#### Board configuration and source files
+
+Paths below are relative to `Linux_for_Tegra/` in the extracted Seeed BSP:
+
+| Item | File or setting |
+| --- | --- |
+| Flash target | `recomputer-orin.conf` (target name: `recomputer-orin`) |
+| Base DTB example, Orin NX 16GB | `kernel/dtb/tegra234-j401-p3768-0000+p3767-0000-recomputer.dtb` |
+| Default camera overlay | `tegra234-p3767-camera-p3768-imx219-dual-seeed.dtbo` in `OVERLAY_DTB_FILE` |
+| Board DTS | `source/hardware/nvidia/t23x/nv-public/nv-platform/tegra234-j401-p3768-0000+p3767-recomputer-common.dts` |
+| Camera overlay source | `source/hardware/nvidia/t23x/nv-public/overlay/tegra234-p3767-camera-p3768-imx219-dual-seeed.dts` |
+| Included sensor modes and graph | `tegra234-camera-rbpcv2-imx219.dtsi` in the same overlay directory |
+
+The `.conf` sources `p3768-0000-p3767-0000-a0.conf`, selects `DTB_FILE` for the detected module SKU, and sets `TBCDTB_FILE` to that DTB. Do not use the example `0000` DTB for every module. Preserve the HDMI and other system overlays when replacing the camera entry in `OVERLAY_DTB_FILE`.
+
+#### Connector, I²C and GPIO mapping
+
+Each 15-pin connector carries **two CSI data lanes**. The dual IMX219 overlay produces this mapping after its includes and overrides are applied:
+
+| Connector | Sensor node below `/bus@0/` | CSI interface / `port-index` | `lane_polarity` | PWDN in `reset-gpios` | Camera module |
+| --- | --- | --- | --- | --- | --- |
+| CAM0 | `cam_i2cmux/i2c@0/rbpcv2_imx219_a@10` | `serial_a` / `0` | `"6"` | `&gpio TEGRA234_MAIN_GPIO(H, 6)` | `module0` |
+| CAM1 | `cam_i2cmux/i2c@1/rbpcv2_imx219_c@10` | `serial_c` / `2` | Not specified | `&gpio TEGRA234_MAIN_GPIO(AC, 0)` | `module1` |
+
+Both sensors use I²C address `0x10`. `cam_i2cmux` is an `i2c-mux-gpio` whose parent is `&cam_i2c` (`/bus@0/i2c@3180000`); its select line is `&gpio_aon TEGRA234_AON_GPIO(CC, 3) GPIO_ACTIVE_HIGH`. The mux isolates the two sensors with the same address. Its `i2c@0` and `i2c@1` child indices are **not Linux I²C adapter numbers**; use the runtime checks below to find those numbers.
+
+Argus `sensor-id` follows camera enumeration: with both sensors detected, the reference module order is CAM0 then CAM1. Missing sensors can change the available indices. Linux I²C adapter numbers and `/dev/videoN` numbers are separate; neither determines the Argus ID.
+
+The reset specifiers use `GPIO_ACTIVE_HIGH` in this BSP. `H,6` and `AC,0` encode DT GPIO offsets 62 and 160. These values are controller-relative device-tree specifiers, **not offsets to copy into `gpioset`**. Inspect `gpioinfo` and let the sensor driver manage its power/reset lines.
+
+:::note
+The included NVIDIA IMX219 DTSI initially describes the first sensor on `serial_b`. The Seeed dual overlay changes **all its modes** to `serial_a` and changes the sensor, NVCSI input and VI endpoint `port-index` to `0`. Reading only the included DTSI gives the wrong CAM0 mapping. Keep `lane_polarity = "6"` on A; do not copy it to C, where the property is absent in this reference.
+:::
+
+#### Adapting a sensor or changing the camera layout
+
+Start with the complete Seeed overlay, including its sensor modes and media graph. The BSP also provides `tegra234-p3767-camera-p3768-imx477-dual-seeed.dts` for the dual IMX477 layout. A new sensor additionally needs a matching kernel driver and correct sensor timing; changing only `compatible` is insufficient.
+
+Keep these settings consistent:
+
+- **Sensor node:** mux branch, I²C `reg`, driver `compatible`, clocks, supplies and `reset-gpios` must match the hardware and driver.
+- **Every `modeN`:** `num_lanes = "2"`, the connector's `tegra_sinterface`, lane polarity, pixel format, resolution, `pix_clk_hz`, line length and frame/exposure limits must match the sensor mode. Preserve the supplied mode tables when using an existing supported sensor.
+- **Media graph:** connect sensor output ↔ NVCSI input, then NVCSI output ↔ VI input with reciprocal `remote-endpoint` references. Use the table's `port-index` and `bus-width = <2>` at the sensor, NVCSI input and VI endpoints. Channel numbers are graph indices: CAM1 is channel 1 but uses CSI port 2.
+- **Enumeration:** the dual layout has VI and NVCSI `num-channels = <2>` and `tegra-camera-platform/num_csi_lanes = <4>`. Keep `modules/moduleN/drivernode0/sysfs-device-tree` pointing to the actual sensor node; update `devname` too if your overlay supplies it. Disable unused sensor nodes and their graph/module entries consistently when creating a reduced layout.
+
+#### Build and enable a camera overlay
+
+On the Ubuntu host, install `device-tree-compiler` and `cpp` if needed. From the **root of your matching `Linux_for_Tegra` BSP**, the following compiles the supplied IMX219 overlay without rebuilding the kernel:
+
+```bash
+L4T_DIR="$PWD"
+NV_SRC="$L4T_DIR/source/hardware/nvidia/t23x/nv-public"
+CAMERA=tegra234-p3767-camera-p3768-imx219-dual-seeed
+BUILD_DIR="$L4T_DIR/camera-overlay-build"
+mkdir -p "$BUILD_DIR"
+
+cpp -nostdinc -undef -D__DTS__ -x assembler-with-cpp \
+  -I"$NV_SRC/include/platforms" \
+  -I"$NV_SRC/include/kernel" \
+  -I"$NV_SRC/include/nvidia-oot" \
+  -I"$L4T_DIR/source/kernel/kernel-jammy-src/include" \
+  "$NV_SRC/overlay/$CAMERA.dts" > "$BUILD_DIR/$CAMERA.pre.dts"
+dtc -@ -I dts -O dtb -o "$BUILD_DIR/$CAMERA.dtbo" \
+  "$BUILD_DIR/$CAMERA.pre.dts"
+
+# Example for Orin NX 16GB; select the DTB for your module's SKU.
+BASE_DTB="$L4T_DIR/kernel/dtb/tegra234-j401-p3768-0000+p3767-0000-recomputer.dtb"
+fdtoverlay -i "$BASE_DTB" -o "$BUILD_DIR/camera-check.dtb" \
+  "$BUILD_DIR/$CAMERA.dtbo"
+```
+
+Inspect `camera-check.dtb` with `dtc -I dtb -O dts` or `fdtget` to verify the composed graph. A successful merge checks DT structure and symbol resolution; it does not validate electrical wiring, sensor timing or streaming. The merged file is a host-side check, not a replacement for all boot-time BSP configuration.
+
+Choose the deployment method that fits your workflow:
+
+- **BSP flashing:** place the built DTBO in `Linux_for_Tegra/kernel/dtb/`, replace the camera filename in the carrier `.conf`'s `OVERLAY_DTB_FILE`, and use the normal flashing procedure for that target. Editing the host `.conf` alone does not change an already flashed device.
+- **An installed system:** copy the DTBO to `/boot/` on the Jetson, back up `/boot/extlinux/extlinux.conf`, then select the camera using Jetson-IO:
+
+```bash
+sudo cp /boot/extlinux/extlinux.conf /boot/extlinux/extlinux.conf.before-csi
+sudo /opt/nvidia/jetson-io/config-by-hardware.py -l
+sudo /opt/nvidia/jetson-io/jetson-io.py
+```
+
+Select **Camera IMX219 Dual Seeed** under the CSI header, save the configuration and reboot. Select the corresponding IMX477 entry when using that layout. For a custom overlay, give `overlay-name` a unique value and retain the appropriate `compatible` and `jetson-header-name` metadata so Jetson-IO can discover it. The source's `Jetson 24pin CSI Connector` string is Jetson-IO metadata; the carrier's physical camera connectors are 15-pin.
+
+**Check the active boot entry.** In the reference BSP, Jetson-IO writes both `FDT` (the matching board DTB) and `OVERLAYS` (the selected DTBO paths) in the same `LABEL` in `/boot/extlinux/extlinux.conf`. When configuring this manually, use an explicit matching `FDT` in that label; an `OVERLAYS` line alone may not be applied. Preserve the existing `LINUX`, `INITRD`, `APPEND` and required non-camera overlays, and keep a known-working boot label for recovery. Merely copying a DTBO into `/boot/` does not enable it. After reboot, verify the live tree below instead of relying on the filename.
+
+#### Verify the running configuration
+
+Run these commands **on the Jetson**. Install `device-tree-compiler`, `i2c-tools` and `v4l-utils` if missing:
+
+```bash
+head -n 1 /etc/nv_tegra_release
+tr '\0' '\n' < /proc/device-tree/compatible
+sudo dtc -I fs -O dts -o /tmp/running-camera.dts /proc/device-tree
+grep -nE 'rbpcv2_imx219|tegra_sinterface|lane_polarity|num-channels|num_csi_lanes' \
+  /tmp/running-camera.dts
+
+# List adapters without scanning sensor addresses.
+i2cdetect -l
+for sensor in /sys/bus/i2c/devices/*-0010; do
+  [ -e "$sensor" ] || continue
+  echo "$sensor"
+  readlink -f "$sensor/of_node"
+  readlink -f "$sensor/driver"
+done
+
+v4l2-ctl --list-devices
+for media in /dev/media*; do
+  [ -e "$media" ] || continue
+  media-ctl -d "$media" -p
+done
+# Replace video0 with the device identified above.
+v4l2-ctl -d /dev/video0 --list-formats-ext
+sudo dmesg | grep -Ei 'imx219|imx477|nvcsi|tegra-capture|i2c|pca95'
+```
+
+Use the sysfs `of_node` link to map an I²C device back to the mux branch and connector. Match media entities and `/dev/videoN` with `media-ctl` rather than assuming probe order. For IMX477, inspect `*-001a` instead of the IMX219 `*-0010` paths.
+
+With the NVIDIA Argus GStreamer plugin installed, this headless test streams 120 buffers from one enumerated camera and prints the available sensor modes:
+
+```bash
+gst-launch-1.0 -v nvarguscamerasrc sensor-id=0 num-buffers=120 ! \
+  'video/x-raw(memory:NVMM),format=NV12' ! fakesink sync=false
+```
+
+Repeat with the other available Argus IDs and confirm which physical camera supplies each stream. Select resolution/frame rate from the reported modes when adding caps or a `sensor-mode` setting.
+
+| Symptom | What to check |
+| --- | --- |
+| Sensor absent on I²C / probe fails | Cable orientation with power off, power rails, PWDN/reset, mux parent/select and the correct sensor driver. A sensor held in power-down may not acknowledge an I²C scan; absence from `i2cdetect` alone does not prove a wiring failure. |
+| Sensor probes, but no video device | Enabled sensor/NVCSI/VI nodes, reciprocal endpoint links, matching port indices and lane counts. |
+| Video device exists, but Argus cannot open it | `tegra-camera-platform` module paths, `devname` where present, camera enumeration and `journalctl -u nvargus-daemon -b`. |
+| Capture times out or produces corrupted frames | Per-mode interface, lane polarity, lane count, sensor clocks/timing and cable integrity. |
+| Old camera layout remains after reboot | Selected extlinux `LABEL`, its `FDT`/`OVERLAYS`, and the live device tree. Remove competing camera layouts from the boot configuration. |
 
 ## RTC
 
