@@ -63,7 +63,7 @@ Isaac ROS FoundationPose route and the native NVlabs route is 4.5.*
 
 ## Prerequisites
 
-- [M2 Vision System Foundations](../M02-Fundamentals-of-Vision-Systems/index.md): camera capture, calibration and BEV stitching.
+- M2 Vision System Foundations: camera capture, calibration and BEV stitching.
 - A flashed J501 running JetPack 6.2.1 and ROS 2 Humble.
 - Basic ROS 2 command-line use: `ros2 topic list`, `ros2 topic echo`, `ros2 topic info -v`. No chapter asks you to write a ROS 2 node from scratch.
 - For the pose chapters, basic linear algebra: reading a matrix product and a "state plus covariance" description is enough.
