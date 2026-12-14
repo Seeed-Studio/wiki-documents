@@ -540,6 +540,7 @@ const sidebars = {
             'Edge/NVIDIA_Jetson/Application/Physical_AI/Fine_tune_GR00T_N1.6_for_LeRobot_SO_Arm_and_Deploy_on_AGX_Orin',
             'Edge/NVIDIA_Jetson/Application/Physical_AI/Fine_tune_GR00T_N1.7_for_reBot_Arm_and_Deploy_on_Robotics_J601',
             'Edge/NVIDIA_Jetson/Application/Physical_AI/Deploy_Full_Weight_GR00T_N1_7_TensorRT_on_AGX_Orin',
+            'Edge/NVIDIA_Jetson/Application/Physical_AI/Accelerate_Pi05_with_FlashRT_on_reComputer_J501',
             'Edge/NVIDIA_Jetson/Application/Physical_AI/J501_Mini_StarAI_Viola_Fruit_Sorting',
             'Edge/NVIDIA_Jetson/Application/Physical_AI/Control_SoArm_by_OpenClaw_on_Jetson_Thor',
             'Edge/NVIDIA_Jetson/Application/Physical_AI/Control_reBot_Arm_by_NemoClaw_on_Jetson_Thor',

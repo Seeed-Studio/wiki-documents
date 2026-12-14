@@ -2575,6 +2575,23 @@ export const multimodalList = [
 export const physicalAIList = [
   {
     "name": {
+      "en": "Accelerate pi0.5 with FlashRT on reComputer J501"
+    },
+    "img": "https://files.seeedstudio.com/wiki/other/faster-pi-0.5-cover.png",
+    "URL": {
+      "en": "https://wiki.seeedstudio.com/accelerate_pi05_flashrt_recomputer_j501"
+    },
+    "category": {
+      "en": []
+    },
+    "description": {
+      "en": "Deploy pi0.5 with FlashRT on reComputer J501 and JetPack 7.2. Compare measured BF16 inference, historical INT8 latency, and the upstream INT8 frame-cache configuration reporting about 12 Hz."
+    },
+    "lastUpdated": "12/14/2026",
+    "author": "Dayu"
+  },
+  {
+    "name": {
       "en": "Control Rebot Arm with NemoClaw on Nvidia Jetson Thor",
       "zh": "在 Nvidia Jetson Thor 上使用 NemoClaw 控制 reBot Arm",
       "ja": "Nvidia Jetson Thor 上の NemoClaw で reBot Arm を制御する",
