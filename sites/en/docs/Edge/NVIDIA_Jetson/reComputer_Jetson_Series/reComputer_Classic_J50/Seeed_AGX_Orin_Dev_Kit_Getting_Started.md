@@ -1,5 +1,5 @@
 ---
-description: This wiki introduces the product features, specifications and hardware overview of the Seeed AGX Orin Dev Kit (reComputer Classic J501), how to flash the JetPack 7.2 system image, and how to use interfaces such as M.2 Key M/E, 10GbE Ethernet, USB, the 40-pin expansion header (GPIO/I2C/SPI/UART/CAN/PWM), camera, audio, PCIe and RTC, helping you quickly get started with edge AI and embodied AI development based on Jetson AGX Orin.
+description: This wiki introduces the product features, specifications and hardware overview of the Seeed AGX Orin Dev Kit (reComputer Classic J501), how to flash JetPack 7.2 or 6.2.2 system images, and how to use interfaces such as M.2 Key M/E, 10GbE Ethernet, USB, the 40-pin expansion header (GPIO/I2C/SPI/UART/CAN/PWM), camera, audio, PCIe and RTC, helping you quickly get started with edge AI and embodied AI development based on Jetson AGX Orin.
 title: reComputer Classic J501 Getting Started
 tags:
   - reComputer Classic J501
@@ -150,6 +150,12 @@ Please refer to the table below to prepare the host machine.
         <td> ✅ </td>
         <td> ✅ </td>
     </tr>
+    <tr>
+        <td> JetPack 6.2.2 </td>
+        <td> ✅ </td>
+        <td> ✅ </td>
+        <td> — </td>
+    </tr>
   </tbody>
 </table>
 
@@ -183,6 +189,17 @@ Here, we need to download the system image to our Ubuntu PC corresponding to the
       <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQCQ4t5XnL9sS7StIWTe2d08AQy2N6Su32eg5pZ3IrvfFBs">Download</a></td>
       <td>55e2acfbec97313dbacb04c80c668442<br />2e169c1e5299228d424f8807bd7be4bd</td>
     </tr>
+    <tr>
+      <td rowSpan={2}>6.2.2</td>
+      <td>AGX Orin 64GB (J5012)</td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBGLAbtol-5Tabv8UHZ115dAdM4GiHvKgHWH0_8wzV3DfY">Download</a></td>
+      <td>Not provided</td>
+    </tr>
+    <tr>
+      <td>AGX Orin 32GB (J5011)</td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQB38PmJccA9QIwcmEPXLMm-AZNBKqdpwBOXBTW44fJv9Ls">Download</a></td>
+      <td>Not provided</td>
+    </tr>
   </tbody>
 </table>
 </div>
@@ -197,6 +214,8 @@ The JetPack image files are large and may take around 60 minutes to download. Pl
 
 :::info
 To verify the integrity of the downloaded firmware, you can compare the SHA256 hash value.
+
+SHA256 values for the JetPack 6.2.2 images have not been provided.
 
 On an Ubuntu host machine, open the terminal and run the command `sha256sum <File>` to obtain the SHA256 hash value of the downloaded file. If the resulting hash matches the SHA256 hash provided in the wiki, it confirms that the firmware you downloaded is complete and intact.
 

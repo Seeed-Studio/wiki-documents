@@ -11,7 +11,7 @@ slug: /recamera_pro_deploy_checklist
 sku: 10003420
 sidebar_position: 1
 last_update:
-  date: 09/21/2026
+  date: 12/10/2026
   author: Rick
 url: https://wiki.seeedstudio.com/recamera_pro_deploy_checklist/
 createdAt: '2026-09-21'
@@ -36,7 +36,6 @@ Run this checklist **on the bench, before mounting reCamera Pro in its final loc
 ## 1. Power
 
 - Use the factory 12 V DC power supply (12 V, 1 A minimum; factory supply is 12 V, 3 A) or an equally stable source on the **final** wiring — not the bench USB cable.
-- If powering over Type-C, the adapter must support the PD protocol; unstable power shows up as repeated Wi-Fi errors and preview failures.
 - **Pass**: green LED solid after boot, and the device stays up through a full preview + inference session. See the [quick start](/recamera_pro_getting_started/) hardware section.
 
 ## 2. Network
