@@ -643,6 +643,9 @@ If Windows detects the WCH USB ISP device but `flash.bat` cannot open it, use [Z
 **Hardware Design**
 
 - **📄[Datasheet]** [CH32X035DS0](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/CH32X035DS0.PDF)
+- **📄[Schematic]** [XIAO CH32X035 Schematic](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XIAO_CH32X035_V1.00_SCH_261202.pdf)
+- **🗃️[PCB Design Files]**
+  - [XIAO CH32X035 KiCad Project](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XIAO_CH32X035_V1.00_SCH%26PCB_261202.zip)
 
 <!-- - **[GitHub]** [WCH CH32X035 SDK and reference examples](https://github.com/openwch/ch32x035)
 - **[GitHub]** [WCH Arduino core](https://github.com/openwch/arduino_core_ch32) -->
