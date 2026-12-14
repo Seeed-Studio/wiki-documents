@@ -148,9 +148,16 @@ If this is your first time using Arduino, we highly recommend you to refer to [G
 
 :::note
 
-Because official board support is currently under review, after installing the WCH core, you must extract the XIAO Arduino support package on Windows and run its `install.ps1` before selecting the board. The script adds the XIAO CH32X035 board configuration and UF2 upload support to the WCH core.
+While XIAO CH32X035 support is under review for inclusion in the WCH Arduino core, you can use this package to add board support on Windows. After installing WCH core `1.0.8-dev.1`, follow the steps below.
 
-{/* XIAO Arduino support package download */}
+1. Close Arduino IDE. Download the [XIAO CH32X035 Arduino Support Package](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-arduino-support-v1.1.zip) and extract it.
+2. Open PowerShell in the folder containing `install.ps1` and run:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\install.ps1
+   ```
+
+3. When the script finishes, reopen Arduino IDE and select **Seeed Studio XIAO CH32X035** from **Tools > Board**.
 
 :::
 
