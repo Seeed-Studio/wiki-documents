@@ -1,5 +1,5 @@
 ---
-description: Deploy pi0.5 with FlashRT on reComputer J501 and JetPack 7.2. Compare measured BF16 inference, historical INT8 latency, and the upstream INT8 frame-cache configuration reporting about 12 Hz.
+description: "Explore pi0.5 inference on reComputer J501: about 12 Hz with FlashRT INT8 frame caching in the upstream Orin reference, alongside 5.80 Hz BF16 measured locally on JetPack 7.2 and comparisons with PKU optimized pipelines."
 title: Accelerate pi0.5 with FlashRT on reComputer J501
 keywords:
   - reComputer J501
@@ -24,9 +24,9 @@ updatedAt: '2026-12-12'
 
 Running a vision-language-action model on the robot makes inference latency a practical constraint: every new action chunk has to arrive while the scene is still relevant. This guide deploys **π0.5 on reComputer J501 with JetPack 7.2**, drawing on Peking University's **Jetson-Pi project** and using **FlashRT** as the inference engine.
 
-On the tested **Jetson AGX Orin 64GB**, the BF16 pipeline achieves **172.39 ms median inference latency**, or approximately **5.80 policy decisions per second**, while retaining two camera views, all 27 visual encoder layers and 10 denoising steps. This is **8.24× lower latency than the 1420.8 ms naive π0.5 Orin reference published by the PKU project**. The performance section distinguishes those external reference results from our local measurements.
+The highest-throughput configuration covered here is **FlashRT INT8 with cross-frame prefix caching, at approximately 12 model calls per second** in the upstream AGX Orin reference. Against PKU's published Orin results, that is about **4.49× the throughput of its 374.5 ms optimized pipeline**, or **3.25× its newer 271.1 ms time-cache/GEMM-tuned result**. These ratios compare separately reported results; the cached configuration reuses visual information on alternate calls.
 
-For higher throughput, the **fastest configuration in the cited full-vision, 10-step Orin results is INT8 with `cache_frames=2`**, which FlashRT reports at **approximately 12 Hz** by alternating full inference with a cached-prefix call. Our device also has a historical **126.8 ms INT8 result without cross-frame reuse**. These faster modes and their precision/cache tradeoffs are included below; **172.39 ms is the measured BF16 operating point, not the maximum performance of the platform**.
+The guide covers two complementary routes: **approximately 12 Hz INT8 with `cache_frames=2` from the upstream reference**, and **5.80 Hz BF16 with `cache_frames=1` measured locally on AGX Orin 64GB / JetPack 7.2**. The latter achieves **172.39 ms P50** with repaired task weights and a fresh visual prefix every call. A historical local INT8 run without cross-frame reuse achieved **126.8 ms P50**, or **7.89 Hz**. The 12 Hz mode has not yet been reproduced on this JetPack 7.2 setup; 172.39 ms describes the validated BF16 operating point rather than the fastest cited configuration.
 
 The deployment targets the **reComputer J501 Classic, Robotics and Mini families**, available with **Jetson AGX Orin 32GB or 64GB** modules. Choose the enclosure and interfaces that fit your robot; the measured results below cover the 64GB device, and do not establish the same performance or memory fit on the 32GB models.
 
@@ -72,9 +72,9 @@ Our measured implementation uses **FlashRT's native PyTorch/CUDA frontend for SM
 
 Two RGB views and a language instruction form the model input. SigLIP encodes the front and wrist images, PaliGemma builds the visual-language prefix, and the action expert performs ten flow-matching steps to predict an action chunk. In the demonstrated Orange Rack task, each chunk contains ten actions for six arm joints and one gripper.
 
-FlashRT reduces overhead with specialized CUDA kernels, fused operations, persistent GPU buffers and **CUDA Graph replay**. The visual-language prefix is reused during the ten denoising steps. With **`cache_frames=1`**, it is recomputed from the current images on every inference call; the reported speed does not depend on skipping alternate camera observations. We also retain **27 visual layers** and **`vision_pool_factor=1`**, without reducing the visual workload.
+FlashRT reduces overhead with specialized CUDA kernels, fused operations, persistent GPU buffers and **CUDA Graph replay**. The visual-language prefix is reused during the ten denoising steps. The two routes differ in what happens between model calls: **BF16 with `cache_frames=1`** recomputes that prefix from current images every time, while **INT8 with `cache_frames=2`** alternates a full inference call with a decoder call using the preceding prefix. Both retain **27 visual layers**, **`vision_pool_factor=1`** and **10 denoising steps**; the cached route reduces how often visual encoding runs, rather than reducing its depth.
 
-AGX Orin uses the Ampere **SM87** architecture and has no native FP8 Tensor Cores. This deployment uses **BF16**. Although FlashRT also provides an INT8 path, earlier tests with this task checkpoint showed substantial action deviations. The results in this guide therefore use the BF16 path that was checked against the original model.
+AGX Orin uses the Ampere **SM87** architecture and has no native FP8 Tensor Cores. FlashRT provides **BF16 and INT8** routes on this architecture. BF16 is the default for the supplied task adapter because the repaired checkpoint was checked against the original model. INT8 supplies the higher-throughput operating points in this guide, including the approximately 12 Hz cached mode. Earlier INT8 tests used the then-current task weights and showed substantial action deviations; equivalent INT8 validation with the repaired weights remains outstanding.
 
 Checkpoint conversion is equally important. The supplied converter fixes the attention output projection's LoRA merge: the original two-stage operation sums across attention heads, requiring `W[n] + A[n] @ sum_m(B[m])`. A head-by-head `A[n] @ B[n]` merge drops cross-head contributions. Repairing the 36 affected projections reduced the maximum action difference between converted HF FP32 and original JAX FP32 to **0.001602°** on the recorded input and seed. FlashRT BF16 versus original JAX BF16 differed by at most **0.299° / 0.406° / 0.615°** across three recorded noise seeds. These checks establish conversion consistency on those inputs, rather than a task success rate.
 
@@ -123,7 +123,7 @@ The PyTorch requirement points to the exact public aarch64 wheel whose SHA-256 m
 
 Prepare a FlashRT-compatible π0.5 checkpoint directory containing `model.safetensors`, `config.json` and the matching `norm_stats.json`. The repository includes the corrected OpenPI LoRA conversion scripts and the Orange Rack metadata. **The approximately 13GB task-specific weight file and original training dataset are not included in GitHub**, so exact reproduction of this task's result requires those task weights. The [model preparation guide](https://github.com/jjjadand/Jetson-pi0.5_faster/blob/main/docs/models.md) records their hashes and explains how to convert your own compatible checkpoint. An EagleVLA GGUF file cannot be passed directly to this native safetensors frontend.
 
-Once the checkpoint is ready, run the saved-image benchmark:
+Once the checkpoint is ready, select the operating point: the command below reproduces the **5.80 Hz BF16 route** using saved images. The **approximately 12 Hz INT8/cache route** uses the separate command in the performance section, with explicit precision overrides and `--cache-frames 2`. Start the saved-image benchmark with:
 
 ```bash
 source .venv/bin/activate
@@ -175,38 +175,50 @@ For alternating full/cached calls, measure aggregate throughput as **number of t
 
 **Precision and task validation.** Historical INT8 tests on the then-current Orange Rack weights produced maximum action differences of approximately **26.9°–39.6°** against the reference model. The repaired checkpoint has not undergone an equivalent INT8 parity check. The upstream cached-path cosine score of 0.991 applies to its own test sequence and does not establish correctness for this task. BF16 remains the task's numerically checked deployment path; INT8 and cross-frame reuse are performance configurations to evaluate against matching reference actions and representative scenes before physical execution.
 
-**Local BF16 measurement.** The latest test was performed on **December 14, 2026**, with the repaired Orange Rack checkpoint and the saved input pair above. It measured model inference wall time, including materializing the returned actions, after initialization and warmup.
+**Throughput across all three FlashRT operating points.** The comparison below includes the cached INT8 reference, historical uncached INT8 and the latest BF16 repeat alongside PKU's naive and optimized pipelines. For single-mode measurements, Hz is the reciprocal of P50 latency; for the alternating cached mode, it is the reported aggregate model-call rate.
 
-| Metric | Local BF16 result |
-| --- | ---: |
-| Median latency, P50 | **172.39 ms** |
-| P95 latency | **172.85 ms** |
-| Minimum latency | **172.20 ms** |
-| Reciprocal of median latency | **5.80 policy decisions/s** |
-| Output per call | **10 × 7 actions** |
-| Warmup / measured calls | 8 / 15 |
+![Orin policy throughput comparison including approximately 12 Hz cached INT8, 7.89 Hz historical INT8, 5.80 Hz measured BF16, and PKU optimized baselines](https://files.seeedstudio.com/wiki/other/latency-comparison.png)
 
-![Published Orin reference latencies and the local FlashRT BF16 result](https://files.seeedstudio.com/wiki/other/latency-comparison.png)
+| Orin implementation | Timing basis | Model calls/s | Data source |
+| --- | --- | ---: | --- |
+| Naive π0.5 | 1420.8 ms P50 | 0.70 | PKU EagleVLA-Edge published reference |
+| Graph reuse, GPU buffers/KV and unrolling | 374.5 ms P50 | 2.67 | Earlier optimized stage in the PKU table |
+| Additional time cache and GEMM tuning | 271.1 ms P50 | 3.69 | Updated PKU result, checked December 14, 2026 |
+| FlashRT BF16, fresh prefix, repaired task weights | 172.39 ms P50 | **5.80** | Local repeat, December 14, 2026 |
+| FlashRT INT8, fresh prefix, then-current weights | 126.8 ms P50 | **7.89** | Local historical run, November 9, 2026 |
+| **FlashRT INT8, alternate full/cached calls** | **About 127 / 39 ms; about 83 ms amortized per call** | **About 12** | **FlashRT upstream Orin reference; not a local JetPack 7.2 repeat** |
 
-| Orin implementation | P50 latency | Data source |
-| --- | ---: | --- |
-| Naive π0.5 | 1420.8 ms | PKU EagleVLA-Edge published reference |
-| Graph reuse, GPU buffers/KV and unrolling | 374.5 ms | Earlier optimized stage in the PKU table |
-| Additional time cache and GEMM tuning | 271.1 ms | Updated PKU result, checked December 14, 2026 |
-| FlashRT BF16, repaired task weights | 192.42 ms | Local historical run, November 14, 2026 |
-| **FlashRT BF16, repaired task weights** | **172.39 ms** | **Local repeat, December 14, 2026** |
+**Comparison with PKU's optimized pipeline.** At approximately 12 Hz, cached INT8 has **4.49×** the reciprocal-P50 rate of PKU's **374.5 ms** graph/buffer/KV/unrolling implementation and **3.25×** that of its newer **271.1 ms** time-cache/GEMM-tuned implementation. The **17.05×** ratio applies only to PKU's **1420.8 ms naive implementation**. It is not a measured speedup over an official Physical Intelligence OpenPI Orin benchmark.
 
-Relative to the published naive reference, the local median is **8.24× lower**, corresponding to **87.9% less model inference latency**. It is **2.17× lower** than the 374.5 ms reference and **1.57× lower** than the current 271.1 ms reference. These are comparisons between separately reported measurements: the checkpoints, runtime versions, system configuration and power conditions were not held constant across projects. They should not be read as a controlled speedup measurement against official Physical Intelligence OpenPI on this device.
+| PKU Orin baseline | Baseline rate, reciprocal of P50 | Local BF16 5.80 Hz / baseline | Upstream cached INT8 ~12 Hz / baseline |
+| --- | ---: | ---: | ---: |
+| Naive, 1420.8 ms | 0.70 Hz | 8.24× | **17.05×** |
+| Optimized pipeline, 374.5 ms | 2.67 Hz | 2.17× | **4.49×** |
+| Further time-cache/GEMM tuning, 271.1 ms | 3.69 Hz | 1.57× | **3.25×** |
 
-The external values come from the [PKU runtime's performance table](https://github.com/PKU-SEC-Lab/EagleVLA-Edge#performance-on-rtx-4090-jetson-orin-and-thor). The [raw local samples](https://github.com/jjjadand/Jetson-pi0.5_faster/blob/main/results/bf16_20261214.json) and [historical result](https://github.com/jjjadand/Jetson-pi0.5_faster/blob/main/results/fixed_benchmark_20261114.json) are retained in the resource repository. The difference between the two local runs is not attributed to a single optimization.
+Ratios use the unrounded baseline rates and 12 Hz for the cached mode. Checkpoints, action horizons, runtime versions, system configuration and power conditions were not held constant across sources. In particular, **83 ms is an amortized time across two different call types, not a fresh-frame P50 latency**. The external baseline values come from the [PKU runtime's performance table](https://github.com/PKU-SEC-Lab/EagleVLA-Edge#performance-on-rtx-4090-jetson-orin-and-thor).
 
-![Individual latency samples from the fifteen-call local benchmark](https://files.seeedstudio.com/wiki/other/latency-samples.png)
+**How to read the timing profiles.** The left panel below contains the fifteen actual local BF16 samples. The right panel illustrates a full/cached cycle using FlashRT's published rounded timings: **127 ms + 39 ms = 166 ms for two predictions**, equivalent to **about 12 Hz** over repeated cycles. It is a timing schematic, not a locally measured INT8 trace. There is no local cached-mode sample series or P95 to plot yet.
 
-Camera capture, CAN communication, action execution and model startup are outside this timing boundary. **Policy inference frequency is different from motor command frequency**: a model call produces a chunk of actions that the controller executes over time. A historical robot run sent 292 actions in 20.04 seconds, approximately 14.57 Hz, even though its chunk execution setting was 20 Hz. The 5.80 Hz model figure should not be relabeled as robot control frequency or camera FPS. No energy-per-action or task-success measurement is claimed, and fifteen timing samples do not characterize rare tail latency.
+![Timing profiles: fifteen real local BF16 samples at 5.80 Hz alongside the upstream INT8 full/cached cycle illustrating approximately 12 Hz](https://files.seeedstudio.com/wiki/other/latency-samples.png)
+
+The local BF16 test used the repaired Orange Rack checkpoint and the saved input pair above on **December 14, 2026**. It measured model inference wall time, including materializing the returned actions, after initialization and warmup.
+
+| Timing detail | Local BF16, fresh prefix | Upstream INT8, alternating prefix reuse |
+| --- | --- | --- |
+| Per-call latency | **172.39 ms P50 / 172.85 ms P95** | **About 127 ms full / 39 ms cached**; no local P50/P95 |
+| Rate | **5.80 Hz**, reciprocal of local P50 | **About 12 Hz**, aggregate model calls |
+| Visual-prefix refresh | Every call | Every other call; about 6 refreshes/s at 12 calls/s |
+| Measurement record | 8 warmups / 15 measured calls; minimum 172.20 ms | Upstream summary; no local cached timing series |
+| Output horizon | Explicit **10 × 7 actions** | Upstream frontend default; check shape before comparison |
+
+The [raw BF16 samples](https://github.com/jjjadand/Jetson-pi0.5_faster/blob/main/results/bf16_20261214.json) and [earlier BF16 result](https://github.com/jjjadand/Jetson-pi0.5_faster/blob/main/results/fixed_benchmark_20261114.json) are retained in the resource repository. The earlier repaired-weight run recorded 192.42 ms P50; the difference from the latest 172.39 ms run is not attributed to a single optimization.
+
+Camera capture, CAN communication, action execution and model startup are outside these model timing figures. **Neither 5.80 Hz nor approximately 12 Hz is a motor command rate or camera FPS.** Each model call produces an action chunk that the controller executes over time; the cached route additionally reuses the previous visual prefix on alternate calls. A historical robot run sent 292 actions in 20.04 seconds, approximately 14.57 Hz, even though its chunk execution setting was 20 Hz. These records do not measure energy per action or task success, and fifteen local samples do not characterize rare tail latency.
 
 ## Connect the policy to a robot
 
-The included Orange Rack adapter demonstrates a reBot B601-RS integration. Live front and wrist RGB frames are preprocessed to the model's input size; the controller reads the physical joint angles, predicts a chunk, decodes it using the training-time conventions and sends targets through the MIT motor SDK over CAN.
+The included Orange Rack adapter demonstrates a reBot B601-RS integration using the **BF16, fresh-prefix route**. The approximately 12 Hz INT8 cached benchmark is a separate operating point: the recorded robot loop resets the cache with `set_prompt()` on every iteration, so that benchmark rate is not an established physical-loop result. Live front and wrist RGB frames are preprocessed to the model's input size; the controller reads the physical joint angles, predicts a chunk, decodes it using the training-time conventions and sends targets through the MIT motor SDK over CAN.
 
 For this checkpoint, the first six model outputs are command-space deltas relative to the **physical encoder pose captured at inference time**, while the gripper output is absolute. Every action in the chunk uses that same frozen pose as its origin. Adding each delta to the already updated joint pose would accumulate an unintended motion. The policy was trained with a task-only text prompt, so the deployment does not inject state tokens that were absent during training.
 
