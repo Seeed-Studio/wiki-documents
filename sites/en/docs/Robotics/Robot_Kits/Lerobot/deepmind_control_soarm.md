@@ -1,6 +1,6 @@
 ---
 description: Use Google Antigravity and the Google DeepMind Robotics plugin to control SO-101 with an AI Agent, combining natural-language conversation, automatic calibration, and autonomous grasping.
-title: SO-101 with Google Antigravity and DeepMind AI Agent
+title: Control SO-ARM with DeepMind
 slug: /so_arm101_google_deepmind_plugin_control
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 keywords:
@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/so_arm101_google_deepmind_plugin_control/
 
 import '/src/css/rebot-wiki-style.css';
 
-# SO-101 with Google Antigravity and DeepMind AI Agent
+# Control SO-ARM with DeepMind
 
 <div align="center">
   <img
@@ -49,7 +49,9 @@ import '/src/css/rebot-wiki-style.css';
   </a>
 </div>
 
-Connect **SO-101** to **Google Antigravity** and install the **Google DeepMind Robotics plugin** to describe robotic arm tasks to an **AI Agent** through natural-language conversation. The agent guides you through environment checks, automatic calibration, and autonomous grasping.
+Connect **SO-101** to **Google Antigravity** and install the **Google DeepMind Robotics plugin** to describe robotic arm tasks to an **AI Agent** through natural-language conversation. The agent guides you through environment checks, automatic calibration, and autonomous grasping. With Gemini 4 Hydrogen controlling SO-101, the entire workflow from initial setup to completing a pick-and-place task takes just 20 minutes without any data collection, far less time than previous development workflows.
+
+[Read the Google Developers Blog post on Gemini 4 Hydrogen for robotics](https://developers.googleblog.com/gemini-hydrogen-for-robotics/)
 
 This tutorial starts with making the arm wave, then uses picking up a banana from the table as an example of turning conversational instructions into physical actions with SO-101.
 

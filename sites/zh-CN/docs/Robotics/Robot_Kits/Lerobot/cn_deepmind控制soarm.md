@@ -49,7 +49,9 @@ import '/src/css/rebot-wiki-style.css';
   </a>
 </div>
 
-将 **SO-101** 接入 **Google Antigravity**，并安装 **Google DeepMind Robotics 插件**后，你可以通过自然语言对话向 **AI Agent** 描述机械臂任务，让它引导你完成环境检查、自动标定与自动抓取。
+将 SO-101 连接至 Google Antigravity，并安装 Google DeepMind Robotics 插件，即可通过自然语言对话向 AI 智能体描述机械臂任务。该智能体将引导你完成环境检查、自动校准与自主抓取流程。借助 Gemini 4 Hydrogen 控制 SO-101，从零开始完成取放任务，整个工作流仅耗时 20 分钟（无需任何数据采集步骤），远快于此前的开发流程。
+
+[阅读 Google Developers Blog：Gemini 4 Hydrogen for Robotics](https://developers.googleblog.com/gemini-hydrogen-for-robotics/)
 
 本教程从“让机械臂挥动”开始，以“抓取桌面上的香蕉”为例，介绍如何通过对话配置 SO-101，将自然语言指令转化为机械臂的实际动作。
 
