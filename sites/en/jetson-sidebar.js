@@ -358,7 +358,7 @@ const sidebars = {
           label: 'Mobile Robot Full-Stack Development',
           collapsed: true,
           items: [
-            { type: 'doc', id: 'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/index', label: 'Course Overview' },
+            { type: 'doc', id: 'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/Mobile_Robot_Full_Stack_Course_index', label: 'Course Overview' },
             {
               type: 'category', label: 'M01 Platform and Development Environment', items: [
                 { type: 'doc', id: 'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M01-Platform-and-Dev-Environment/1.1_Hardware_Platform_Overview', label: '1.1 reComputer Hardware Platform and Interfaces' },

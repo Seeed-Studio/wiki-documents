@@ -16,7 +16,7 @@ last_update:
 
 # M8 Execution Layer: Gimbal and Active Vision
 
-[English](index.md)
+[English](M08-PTZ-and-Active-Vision_index.md)
 
 > Stop only receiving images; decide where to look.
 
@@ -73,7 +73,7 @@ Comparable devices can be substituted, but the device nodes and the gimbal contr
 ## See Also
 
 - [8.1 Gimbal Motor Control and Active Target Tracking](8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md)
-- [Course overview](../index.md)
+- [Course overview](../Mobile_Robot_Full_Stack_Course_index.md)
 
 ---
 
