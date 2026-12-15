@@ -202,22 +202,14 @@ cd ~/rebot_lerobot
 sudo apt update
 sudo apt install -y ffmpeg
 
-# 下载仓库
-git clone https://github.com/Seeed-Projects/lerobot.git
-
 # 创建虚拟环境（Python 3.12）
 uv venv --python 3.12 .venv
 source .venv/bin/activate
 
-# 安装 lerobot（注意 [dataset,viz] 扩展：数据集写入与可视化依赖）
-uv pip install -e "./lerobot[core_scripts,feetech,training]"
-
-# 安装 SO-ARM101 舵机依赖
-uv pip install feetech-servo-sdk
+uv pip install "lerobot[feetech]==0.4.4"
 ```
 
-> `[dataset,viz]` 会安装 `datasets`、`Pillow`、`av`、`rerun` 等依赖。
-> 缺少它们时，录制的 episode 会转换失败（终端出现 `[dataset-error]`）。
+> 本仿真项目的录制脚本使用 LeRobot 0.4.4 的数据集写入接口。请在此独立环境中保留该版本，以创建数据集及追加 episode。
 
 ## 5. 连接与校准 SO-ARM101
 
@@ -516,7 +508,7 @@ cd ~/rebot-arm-dli-isaacsim
 <details className="rebot-demo-details">
 <summary>录制出现 <code>[dataset-error]</code></summary>
 
-确认第 4 节的 LeRobot 虚拟环境和 `[dataset,viz]` 扩展已正确安装。
+确认仿真脚本使用第 4 节的虚拟环境，并且其中安装了 LeRobot 0.4.4。
 
 </details>
 
