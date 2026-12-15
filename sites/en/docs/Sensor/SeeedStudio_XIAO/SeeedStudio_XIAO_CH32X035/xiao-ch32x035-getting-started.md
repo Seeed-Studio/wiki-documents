@@ -42,9 +42,9 @@ Seeed Studio XIAO CH32X035 is a compact RISC-V development board that brings the
 
 | Product | XIAO CH32X035 |
 |---------|-----------|
-| **Processor** | WCH CH32X035G8U6<br/>48 MHz QingKe V4C RISC-V core |
+| **Processor** | WCH CH32X035G8U6<br/>QingKe V4C RISC-V core, up to 48 MHz |
 | **RAM** | 20 KB SRAM |
-| **Flash** | 62 KB |
+| **Flash** | 62 KB on-chip Flash (46 KB available for applications with the default TinyUF2 layout) |
 | **LEDs** | Green user LED x 1<br/>Addressable RGB LED x 1 |
 | **Interfaces** | GPIO x 18<br/>ADC inputs x 10<br/>PWM x 17<br/>UART x 1 (default)<br/>I²C x 1<br/>SPI x 1<br/>USB Type-C x 1 |
 | **Buttons** | RESET button x 1<br/>BOOT button x 1 |
