@@ -1,6 +1,6 @@
 ---
 description: Use o Google Antigravity e o plugin Google DeepMind Robotics para controlar o SO-101 com um agente de IA, combinando conversas em linguagem natural, calibração automática e preensão autônoma.
-title: SO-101 com Google Antigravity e agente de IA DeepMind
+title: Controle o SO-ARM com o DeepMind
 slug: /so_arm101_google_deepmind_plugin_control
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 keywords:
@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/pt-br/so_arm101_google_deepmind_plugin_control
 
 import '/src/css/rebot-wiki-style.css';
 
-# SO-101 com Google Antigravity e agente de IA DeepMind
+# Controle o SO-ARM com o DeepMind
 
 <div align="center">
   <img
@@ -49,9 +49,11 @@ import '/src/css/rebot-wiki-style.css';
   </a>
 </div>
 
-Conecte o **SO-101** ao **Google Antigravity** e instale o **plugin Google DeepMind Robotics** para descrever tarefas do braço robótico a um **agente de IA** por meio de conversas em linguagem natural. O agente orienta você nas verificações do ambiente, na calibração automática e na preensão autônoma.
+Conecte o **SO-101** ao **Google Antigravity** e instale o **plugin Google DeepMind Robotics** para descrever tarefas do braço robótico a um **agente de IA** por meio de conversas em linguagem natural. O agente orienta você nas verificações do ambiente, na calibração automática e na preensão autônoma. Com o Gemini 4 Hydrogen controlando o SO-101, todo o processo, da configuração inicial à conclusão de uma tarefa de pegar e posicionar, leva apenas 20 minutos, sem coleta de dados, muito menos tempo do que nos fluxos de desenvolvimento anteriores.
 
-Este tutorial começa fazendo o braço acenar e, em seguida, usa o exemplo de pegar uma banana da mesa para demonstrar como transformar instruções dadas em uma conversa em ações físicas com o SO-101.
+[Leia a publicação do Google Developers Blog sobre o Gemini 4 Hydrogen para robótica](https://developers.googleblog.com/gemini-hydrogen-for-robotics/)
+
+Este tutorial começa fazendo o braço acenar e, em seguida, usa o exemplo de pegar uma banana da mesa para demonstrar como transformar instruções em uma conversa em ações físicas com o SO-101.
 
 ## Demonstração em vídeo
 
@@ -83,7 +85,7 @@ No Google Antigravity, abra a página de plugins, pesquise por **Robotics** e in
 
 ## 3. Selecione um modelo para o agente de IA
 
-Selecione o Gemini 4 Hydrogen ou um modelo posterior. Novos usuários podem experimentar o Gemini 4 Hydrogen com a cota de teste fornecida.
+Selecione o Gemini 4 Hydrogen ou um modelo posterior. Novos usuários podem experimentar o Gemini 4 Hydrogen com a cota de avaliação fornecida.
 
 ![Selecione o modelo do agente de IA no Google Antigravity](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/DeepMInd/2.webp)
 
@@ -91,7 +93,7 @@ Selecione o Gemini 4 Hydrogen ou um modelo posterior. Novos usuários podem expe
 
 Antes de começar, verifique se o LeRobot está instalado no ambiente do SO-101 e consegue ler os arquivos de calibração do braço.
 
-Quando tudo estiver pronto, insira o seguinte comando no Google Antigravity para que o agente de IA faça o SO-101 acenar:
+Quando tudo estiver pronto, insira o seguinte prompt no Google Antigravity para que o agente de IA faça o SO-101 acenar:
 
 ```text
 Connect to my SO-101 robotic arm and make it wave.
@@ -99,7 +101,7 @@ Connect to my SO-101 robotic arm and make it wave.
 
 ## 5. Configure a calibração automática e a preensão com o agente de IA
 
-Informe ao agente de IA qual objeto você deseja que o SO-101 pegue, qual repositório de plugin usar e como você preparou os marcadores de calibração. O exemplo abaixo usa uma banana. Você também pode solicitar primeiro a calibração automática e, em seguida, configurar a preensão autônoma em uma conversa posterior.
+Informe ao agente de IA qual objeto você deseja que o SO-101 pegue, qual repositório de plugin usar e como você preparou os marcadores de calibração. O exemplo abaixo usa uma banana. Você também pode solicitar primeiro a calibração automática e depois configurar a preensão autônoma em uma conversa posterior.
 
 <style>{`
   .deepmind-prompt pre,
@@ -135,9 +137,9 @@ Fixe os marcadores triangulares vermelhos de calibração conforme mostrado abai
 
 ## 6. Conclua a calibração automática e inicie a preensão autônoma
 
-Desocupe a mesa antes de iniciar a calibração automática. Aguarde o agente de IA concluir a calibração do SO-101 e, em seguida, posicione os objetos-alvo e os suportes para colocação. Continue a conversa em linguagem natural, informando ao agente o que pegar e onde colocar, e prossiga com a tarefa de preensão autônoma.
+Desocupe a mesa antes de iniciar a calibração automática. Aguarde o agente de IA concluir a calibração do SO-101 e, em seguida, posicione os objetos-alvo e os acessórios para posicionamento. Continue a conversa em linguagem natural, informando ao agente o que pegar e onde colocar, e prossiga com a tarefa de preensão autônoma.
 
 ## Referências
 
 - [Repositório do plugin Google DeepMind Robotics](https://github.com/google-deepmind/robotics-antigravity-plugin)
-- [Guia de configuração inicial do SO-101](https://github.com/google-deepmind/robotics-antigravity-plugin/blob/main/plugins/robotics/skills/so101-bringup/SKILL.md)
+- [Guia de inicialização do SO-101](https://github.com/google-deepmind/robotics-antigravity-plugin/blob/main/plugins/robotics/skills/so101-bringup/SKILL.md)
