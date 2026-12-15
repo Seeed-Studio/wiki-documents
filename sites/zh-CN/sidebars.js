@@ -1502,6 +1502,15 @@ const sidebars = {
         },
         {
           type: 'category',
+          label: 'XIAO CH32X035',
+          items: [
+            { type: 'doc', id: 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_CH32X035/cn_xiao-ch32x035-getting-started', label: 'Seeed Studio XIAO CH32X035 入门指南' },
+            { type: 'doc', id: 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_CH32X035/cn_xiao-ch32x035-pin-multiplexing', label: 'Seeed Studio XIAO CH32X035 引脚复用' },
+            { type: 'doc', id: 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_CH32X035/cn_xiao-ch32x035-platformio', label: '在 PlatformIO 中使用 XIAO CH32X035' },
+          ],
+        },
+        {
+          type: 'category',
           label: 'XIAO 调试助手',
           collapsed: true,
           collapsible: true,
