@@ -1,6 +1,6 @@
 ---
 description: 将 SO-101 接入 Google Antigravity，使用 Google DeepMind Robotics 插件，通过自然语言对话让 AI Agent 引导机械臂完成自动标定与自动抓取。
-title: SO-101 与 Google Antigravity：DeepMind AI Agent 自动标定与抓取
+title: 使用 DeepMind 控制 SO-ARM
 slug: /so_arm101_google_deepmind_plugin_control
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 keywords:
@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/cn/so_arm101_google_deepmind_plugin_control/
 
 import '/src/css/rebot-wiki-style.css';
 
-# SO-101 与 Google Antigravity：DeepMind AI Agent 自动标定与抓取
+# 使用 DeepMind 控制 SO-ARM
 
 <div align="center">
   <img
