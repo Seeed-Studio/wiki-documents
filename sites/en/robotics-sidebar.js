@@ -243,6 +243,7 @@ const sidebars = {
         `${K}/Lerobot/Fine_tune_GR00T_N1.5_for_LeRobot_SO_Arm_and_Deploy_on_Jetson_Thor`,
         `${K}/Lerobot/SOARM101_Isaac_Sim_DLI`,
         `${K}/Lerobot/deepmind_control_soarm`,
+        `${K}/Lerobot/SO101_More_Projects`,
       ],
     },
   ],
