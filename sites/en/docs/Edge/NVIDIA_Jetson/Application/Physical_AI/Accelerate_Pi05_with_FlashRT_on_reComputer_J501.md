@@ -80,7 +80,7 @@ Checkpoint conversion is equally important. The supplied converter fixes the att
 
 ## Prepare the J501 and run inference
 
-Start with the correct [JetPack image for your reComputer](/flash_jetpack). The tested device had the following environment:
+Start with the correct [JetPack image for your reComputer](/flash/jetpack_to_selected_product/). The tested device had the following environment:
 
 | Component | Verified configuration |
 | --- | --- |
