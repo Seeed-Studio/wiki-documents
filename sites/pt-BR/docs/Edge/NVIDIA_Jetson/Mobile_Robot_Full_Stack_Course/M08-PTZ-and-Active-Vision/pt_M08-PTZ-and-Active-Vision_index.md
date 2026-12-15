@@ -16,7 +16,7 @@ last_update:
 
 # Camada de execução M8: Gimbal e visão ativa
 
-[Inglês](M08-PTZ-and-Active-Vision_index.md)
+[Inglês](/pt-br/jetson_mobile_robot_m_ptz_and_active_vision_overview)
 
 > Deixe de apenas receber imagens; decida para onde olhar.
 
@@ -30,7 +30,7 @@ Os capítulos de percepção e decisão respondem como é o ambiente e para onde
 
 | Capítulo | Pergunta central | Resultado |
 | --- | --- | --- |
-| [8.1 Controle dos motores do gimbal e rastreamento ativo de alvos](8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md) | Como o deslocamento de uma caixa de detecção se transforma em um comando de ângulo para o gimbal? | Um registro de uma execução de rastreamento de banana |
+| [8.1 Controle dos motores do gimbal e rastreamento ativo de alvos](/pt-br/jetson_mobile_robot_gimbal_motor_control_active_target) | Como o deslocamento de uma caixa de detecção se transforma em um comando de ângulo para o gimbal? | Um registro de uma execução de rastreamento de banana |
 | 8.2 Coordenação entre gimbal e chassi e servocontrole visual (em andamento) | Como o chassi segue um alvo em vez de apenas girar em sua direção? | Um experimento de acompanhamento de alvo |
 
 O capítulo 8.1 é independente: ele requer um Jetson com câmera USB, um gimbal com servomotores e realimentação de posição e um alvo que possa ser detectado. O capítulo 8.2 acrescenta um chassi móvel, ampliando a capacidade de rastreamento para acompanhamento de alvos.
@@ -72,8 +72,8 @@ Dispositivos equivalentes podem ser usados, mas os nós de dispositivo e o progr
 
 ## Veja também
 
-- [8.1 Controle dos motores do gimbal e rastreamento ativo de alvos](8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md)
-- [Visão geral do curso](../Mobile_Robot_Full_Stack_Course_index.md)
+- [8.1 Controle dos motores do gimbal e rastreamento ativo de alvos](/pt-br/jetson_mobile_robot_gimbal_motor_control_active_target)
+- [Visão geral do curso](/pt-br/jetson_mobile_robot_course_overview)
 
 ---
 

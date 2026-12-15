@@ -55,11 +55,11 @@ Isaac ROS FoundationPose 方案，原生 NVlabs 方案则为 4.5。*
 
 ## 章节
 
-1. [4.1 YOLO 目标检测：从预训练模型到 TensorRT](4.1_YOLO_Object_Detection_and_TensorRT_Deployment.md)
-2. [4.2 多目标跟踪](4.2_Multi-Object_Tracking.md)
-3. [4.3 语义分割：从像素类别到候选地面区域](4.3_Semantic_Segmentation_and_Drivable_Area_Analysis.md)
-4. [4.4 Isaac ROS FoundationPose：从 RGB-D 到 6D 位姿](4.4_Isaac_ROS_FoundationPose_and_Acceleration.md)
-5. [4.5 原生 NVlabs FoundationPose：从 RGB-D 到 6D 位姿](4.5_Native_FoundationPose_6D_Pose.md)
+1. [4.1 YOLO 目标检测：从预训练模型到 TensorRT](/cn/jetson_mobile_robot_yolo_object_detection_tensorrt_deployment)
+2. [4.2 多目标跟踪](/cn/jetson_mobile_robot_multi_object_tracking)
+3. [4.3 语义分割：从像素类别到候选地面区域](/cn/jetson_mobile_robot_semantic_segmentation_drivable_area_analysis)
+4. [4.4 Isaac ROS FoundationPose：从 RGB-D 到 6D 位姿](/cn/jetson_mobile_robot_isaac_ros_foundationpose_acceleration)
+5. [4.5 原生 NVlabs FoundationPose：从 RGB-D 到 6D 位姿](/cn/jetson_mobile_robot_native_foundationpose_d_pose)
 
 ## 前置条件
 

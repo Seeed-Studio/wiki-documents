@@ -16,7 +16,7 @@ last_update:
 
 # 7.1 Introdução à Navegação por Visão e Linguagem
 
-[Inglês](7.1_VLN_Fundamentals.md)
+[Inglês](/pt-br/jetson_mobile_robot_vln_fundamentals)
 
 “Localize a geladeira no cômodo e pare ao lado dela.” Essa instrução não fornece ao robô coordenadas no mapa nem uma rota passo a passo. O robô precisa procurar o alvo nas imagens da câmera, escolher como se aproximar e decidir quando parar. Este capítulo usa essa tarefa para apresentar a navegação por visão e linguagem.
 
@@ -224,7 +224,7 @@ A tarefa da geladeira conecta objetivos expressos em linguagem, imagens atuais, 
 - [Implementação oficial do VLN-CE](https://github.com/jacobkrantz/VLN-CE): navegação em ambientes contínuos.
 - [Artigo sobre LightNav-0](https://arxiv.org/html/2608.30935v2): o algoritmo usado neste módulo.
 
-[Voltar para M7](M07-Vision-Language-Navigation_index.md) · [7.2 Entendendo o LightNav-0](7.2_Semantic_Grounding_and_Learned_VLN.md)
+[Voltar para M7](/pt-br/jetson_mobile_robot_vision_language_navigation_overview) · [7.2 Entendendo o LightNav-0](/pt-br/jetson_mobile_robot_semantic_grounding_learned_vln)
 
 ---
 

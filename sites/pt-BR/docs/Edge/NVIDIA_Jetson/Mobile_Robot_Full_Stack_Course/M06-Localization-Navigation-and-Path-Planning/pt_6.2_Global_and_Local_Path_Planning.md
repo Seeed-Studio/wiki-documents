@@ -16,7 +16,7 @@ last_update:
 
 # 6.2 Algoritmos de Planejamento Global e Local de Caminhos
 
-[Anterior: configuração do Nav2](6.1_Nav2_Setup_and_Configuration.md) | [Próximo: obstáculos detectados por LiDAR](6.3_Dynamic_Obstacle_Avoidance_and_Pedestrian_Prediction.md)
+[Anterior: configuração do Nav2](/pt-br/jetson_mobile_robot_nav_setup_configuration) | [Próximo: obstáculos detectados por LiDAR](/pt-br/jetson_mobile_robot_dynamic_obstacle_avoidance_pedestrian_prediction)
 
 O planejamento global escolhe corredores em um mapa conhecido. O controle local seleciona repetidamente velocidades executáveis usando o estado atual, o caminho de referência e as observações próximas. Esta lição isola ambos usando um mapa com várias salas e obstáculos não mapeados.
 

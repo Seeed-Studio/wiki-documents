@@ -749,17 +749,17 @@ colcon build --packages-select j501_robot --symlink-install
 # [J501 local terminal] Start the robot status publisher
 source ~/ros2_ws/install/setup.bash
 ros2 run j501_robot robot_status
+```
 
 **Salida real (J501):**
 
-__CODE_LINE_PLH__
 ```
 [INFO] [robot_status]: 🤖 J501 机器人状态节点已启动
 [INFO] [robot_status]:    发布话题: /robot/status
 [INFO] [robot_status]:    订阅话题: /robot/cmd
 [INFO] [robot_status]: 📤 上报: [#1] CPU=42.0°C | MEM=7898/32676MB(24%) | DISK=45G/116G(41%)
 [INFO] [robot_status]: 📤 上报: [#2] CPU=42.1°C | MEM=7900/32676MB(24%) | DISK=45G/116G(41%)
-
+```
 
 **Paso 2: Ejecutar la consola de comandos en el PC anfitrión**
 

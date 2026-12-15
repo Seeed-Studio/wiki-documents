@@ -22,11 +22,11 @@ last_update:
 
 センサー統合、AI による認識、SLAM、自律ナビゲーションから、意味理解、アクティブビジョン、ロボットによる把持まで、移動ロボット開発の一連の流れを構築します。
 
-[![ステータス](https://img.shields.io/badge/Status-Work%20in%20Progress-orange)](#プロジェクトのステータス)
-[![プラットフォーム](https://img.shields.io/badge/Platform-reComputer%20J501-76B900)](#ハードウェアとソフトウェア)
-[![JetPack](https://img.shields.io/badge/JetPack-6.2-76B900)](#ハードウェアとソフトウェア)
-[![ROS](https://img.shields.io/badge/ROS%202-Humble-22314E)](#ハードウェアとソフトウェア)
-[![ライセンス](https://img.shields.io/badge/License-TBD-lightgrey)](#オープンソースライセンス)
+[![ステータス](https://img.shields.io/badge/Status-Work%20in%20Progress-orange)](#project-status)
+[![プラットフォーム](https://img.shields.io/badge/Platform-reComputer%20J501-76B900)](#hardware-and-software)
+[![JetPack](https://img.shields.io/badge/JetPack-6.2-76B900)](#hardware-and-software)
+[![ROS](https://img.shields.io/badge/ROS%202-Humble-22314E)](#hardware-and-software)
+[![ライセンス](https://img.shields.io/badge/License-TBD-lightgrey)](#open-source-license)
 
 </div>
 
@@ -65,9 +65,9 @@ Perception -> Cognition -> Decision -> Actuation -> Deployment
 | M3     | LiDAR とマルチセンサー融合                                                       | LiDAR、IMU、GNSS、CAN-FD、PTP、EKF                                                             | ✅ 完了                                                          |
 | M4     | AI ビジョンとエッジアクセラレーション                                                                                                          | YOLO、追跡、セグメンテーション、6D 姿勢、Isaac ROS                                               | ✅ 完了                                                          |
 | M5     | 3D 再構成と SLAM                                                                                                               | ORB-SLAM3、Fast-LIO、R3LIVE、3DGS、セマンティックマップ                                               | ✅ 完了                                                      |
-| M6     | [意思決定層：自己位置推定、ナビゲーション、経路計画](M06-Localization-Navigation-and-Path-Planning/M06-Localization-Navigation-and-Path-Planning_index.md) | LiDAR マッピング、地図の保存、AMCL による再位置推定、グローバル・ローカル経路計画、点群による障害物検出 | ✅ 完了 |
-| M7     | [視覚言語ナビゲーション](M07-Vision-Language-Navigation/M07-Vision-Language-Navigation_index.md) · [コード](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/README.md) | VLN の基礎、LightNav の原理、Jetson シャーシのシミュレーション、冷蔵庫へのナビゲーションデモ | ✅ 完了 |
-| M8     | [実行層：ジンバルとアクティブビジョン](M08-PTZ-and-Active-Vision/8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md) | PTZ 制御、ターゲット追跡、シャーシとの連携 | ✅ 完了 |
+| M6     | [意思決定層：自己位置推定、ナビゲーション、経路計画](/ja/jetson_mobile_robot_m_localization_navigation_and_path_planning_overview) | LiDAR マッピング、地図の保存、AMCL による再位置推定、グローバル・ローカル経路計画、点群による障害物検出 | ✅ 完了 |
+| M7     | [視覚言語ナビゲーション](/ja/jetson_mobile_robot_vision_language_navigation_overview) · [コード](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/README.md) | VLN の基礎、LightNav の原理、Jetson シャーシのシミュレーション、冷蔵庫へのナビゲーションデモ | ✅ 完了 |
+| M8     | [実行層：ジンバルとアクティブビジョン](/ja/jetson_mobile_robot_gimbal_motor_control_active_target) | PTZ 制御、ターゲット追跡、シャーシとの連携 | ✅ 完了 |
 | M9     | ロボットアームとマニピュレーション                                                                                                             | MoveIt 2、Pinocchio、ハンドアイキャリブレーション、GraspNet                                            | ⏳ 予定                                                            |
 | M10    | 統合プロジェクト                                                                                                                      | 点検、BEV+3DGS、VLN、意味情報に基づく把持                                                   | ⏳ 予定                                                            |
 

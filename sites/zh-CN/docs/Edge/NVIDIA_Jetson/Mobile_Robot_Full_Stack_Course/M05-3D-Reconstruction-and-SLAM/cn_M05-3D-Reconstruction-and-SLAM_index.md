@@ -16,11 +16,11 @@ last_update:
 
 # M05 三维重建与 SLAM
 
-1. [5.1 机器人运动估计：视觉里程计与激光雷达惯性里程计](5.1_Motion_Estimation_VO_VIO_LIO.md)
-2. [5.2 完整 SLAM：回环检测与全局地图优化](5.2_Complete_SLAM_Loop_Closure_and_Optimization.md)
-3. [5.3 三维几何建图：从点云到稠密重建](5.3_3D_Geometric_Mapping_Point_Cloud_to_Dense_Reconstruction.md)
-4. [5.4 语义建图：从几何空间到场景理解](5.4_Semantic_Mapping_From_Geometry_to_Scene_Understanding.md)
-5. [5.5 地图管理、重定位与导航地图接口](5.5_Map_Management_Relocalization_and_Navigation_Interface.md)
+1. [5.1 机器人运动估计：视觉里程计与激光雷达惯性里程计](/cn/jetson_mobile_robot_motion_estimation_vo_vio_lio)
+2. [5.2 完整 SLAM：回环检测与全局地图优化](/cn/jetson_mobile_robot_complete_slam_loop_closure_optimization)
+3. [5.3 三维几何建图：从点云到稠密重建](/cn/jetson_mobile_robot_d_geometric_mapping_point_cloud)
+4. [5.4 语义建图：从几何空间到场景理解](/cn/jetson_mobile_robot_semantic_mapping_geometry_scene_understanding)
+5. [5.5 地图管理、重定位与导航地图接口](/cn/jetson_mobile_robot_map_management_relocalization_navigation_interface)
 
 ---
 

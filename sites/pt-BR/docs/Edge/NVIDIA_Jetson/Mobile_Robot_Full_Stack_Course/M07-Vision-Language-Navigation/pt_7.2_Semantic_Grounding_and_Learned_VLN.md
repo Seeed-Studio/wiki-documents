@@ -16,7 +16,7 @@ last_update:
 
 # 7.2 Entendendo o LightNav-0
 
-[Inglês](7.2_Semantic_Grounding_and_Learned_VLN.md)
+[Inglês](/pt-br/jetson_mobile_robot_semantic_grounding_learned_vln)
 
 O capítulo 7.1 apresentou a VLN por meio da instrução “Localize a geladeira no cômodo e pare ao lado dela.” Este capítulo explica como o LightNav-0 transforma imagens da câmera e linguagem em um caminho local que um robô pode seguir.
 
@@ -271,7 +271,7 @@ Não é necessário memorizar os campos de configuração. Consulte [Leitura ava
 
 O artigo, a versão fixa do código-fonte, a revisão do modelo e as verificações dos materiais didáticos estão listados em [Versões e código-fonte](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/7.2_Semantic_Grounding_and_Learned_VLN/ADVANCED_READING.md#versions-and-source). A duração das animações ilustra os mecanismos, em vez de medir a latência de inferência ou o desempenho na tarefa.
 
-[7.1 Introdução à VLN](7.1_VLN_Fundamentals.md) · [Voltar ao M7](M07-Vision-Language-Navigation_index.md) · [7.3 Execute a demonstração](7.3_From_Navigation_Prediction_to_Closed_Loop_Control.md)
+[7.1 Introdução à VLN](/pt-br/jetson_mobile_robot_vln_fundamentals) · [Voltar ao M7](/pt-br/jetson_mobile_robot_vision_language_navigation_overview) · [7.3 Execute a demonstração](/pt-br/jetson_mobile_robot_navigation_prediction_closed_loop_control)
 
 ---
 

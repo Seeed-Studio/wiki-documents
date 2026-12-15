@@ -16,7 +16,7 @@ last_update:
 
 # 7.1 Introducción a la navegación basada en visión y lenguaje
 
-[Inglés](7.1_VLN_Fundamentals.md)
+[Inglés](/es/jetson_mobile_robot_vln_fundamentals)
 
 «Localiza el refrigerador en la habitación y detente a su lado». Esta instrucción no proporciona al robot coordenadas en un mapa ni una ruta paso a paso. El robot debe buscar el objetivo en las imágenes de su cámara, elegir cómo acercarse y decidir cuándo detenerse. Este capítulo utiliza esa tarea para introducir la navegación basada en visión y lenguaje.
 
@@ -224,7 +224,7 @@ La tarea del refrigerador conecta los objetivos expresados en lenguaje, las imá
 - [Implementación oficial de VLN-CE](https://github.com/jacobkrantz/VLN-CE): navegación en entornos continuos.
 - [Artículo de LightNav-0](https://arxiv.org/html/2608.30935v2): el algoritmo utilizado en este módulo.
 
-[Volver a M7](M07-Vision-Language-Navigation_index.md) · [7.2 Comprender LightNav-0](7.2_Semantic_Grounding_and_Learned_VLN.md)
+[Volver a M7](/es/jetson_mobile_robot_vision_language_navigation_overview) · [7.2 Comprender LightNav-0](/es/jetson_mobile_robot_semantic_grounding_learned_vln)
 
 ---
 

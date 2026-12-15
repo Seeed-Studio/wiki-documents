@@ -28,16 +28,16 @@ last_update:
 
 | 章 | 主な問い | 成果物 |
 | --- | --- | --- |
-| [7.1 視覚言語ナビゲーション入門](7.1_VLN_Fundamentals.md) | 言語、観測、行動、フィードバックはどのようにナビゲーションタスクを構成するか？ | 指示の分析と評価基準 |
-| [7.2 LightNav-0 を理解する](7.2_Semantic_Grounding_and_Learned_VLN.md) | SlowFast、APOS/OPOS、RVQ はどのように 10 個のウェイポイントを生成するか？ | 1 回の予測の説明 |
-| [7.3 Jetson で LightNav ナビゲーションデモを実行する](7.3_From_Navigation_Prediction_to_Closed_Loop_Control.md) | サービスを起動し、ページを開いて指示を実行するにはどうすればよいか？ | デモ実行の記録 |
+| [7.1 視覚言語ナビゲーション入門](/ja/jetson_mobile_robot_vln_fundamentals) | 言語、観測、行動、フィードバックはどのようにナビゲーションタスクを構成するか？ | 指示の分析と評価基準 |
+| [7.2 LightNav-0 を理解する](/ja/jetson_mobile_robot_semantic_grounding_learned_vln) | SlowFast、APOS/OPOS、RVQ はどのように 10 個のウェイポイントを生成するか？ | 1 回の予測の説明 |
+| [7.3 Jetson で LightNav ナビゲーションデモを実行する](/ja/jetson_mobile_robot_navigation_prediction_closed_loop_control) | サービスを起動し、ページを開いて指示を実行するにはどうすればよいか？ | デモ実行の記録 |
 
 概念から始め、アルゴリズムを学び、準備済みのデモを実行します。この MuJoCo 演習では、ROS 2、SLAM、Nav2 のインストールは前提条件ではありません。3 つの章、実習ガイド、発展的な参考資料、コードの案内は英語と中国語で提供されています。過去の記録は元の言語のまま保持されています。
 
 ## コードと実習
 
 - **コード：** [code/README.md](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/README.md) から始め、パッケージ構成、固定バージョン、確認項目、準備ツールを確認してください。
-- **準備済みのデバイス：** [7.3](7.3_From_Navigation_Prediction_to_Closed_Loop_Control.md) と[実習ガイドのルート A](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/7.3_From_Navigation_Prediction_to_Closed_Loop_Control/LAB_GUIDE.md#route-a-use-an-already-deployed-device) に従い、サービスを再利用する前に現在の状態を確認してください。
+- **準備済みのデバイス：** [7.3](/ja/jetson_mobile_robot_navigation_prediction_closed_loop_control) と[実習ガイドのルート A](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/7.3_From_Navigation_Prediction_to_Closed_Loop_Control/LAB_GUIDE.md#route-a-use-an-already-deployed-device) に従い、サービスを再利用する前に現在の状態を確認してください。
 - **新しいデバイス：** [ルート B](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/7.3_From_Navigation_Prediction_to_Closed_Loop_Control/LAB_GUIDE.md#route-b-prepare-a-new-device) に従い、バージョンを固定したソース、2 つの環境、モデル、シーン、外部 CAD バンドルを準備してください。
 - **独自のシャーシ：** [カスタムシャーシの資料](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/examples/custom-chassis/README.md)を使用してコンポーネントを確認し、バックエンドへの適合前に独立したプレビューを構築してください。
 - **ハードウェアがない場合：** デモを視聴し、[保存された実際の記録](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/evidence/README.md)を分析してください。

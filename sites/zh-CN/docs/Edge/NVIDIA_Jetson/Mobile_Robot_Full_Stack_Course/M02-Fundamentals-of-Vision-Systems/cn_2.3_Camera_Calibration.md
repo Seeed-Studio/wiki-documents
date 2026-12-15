@@ -288,7 +288,7 @@ $\{K, D, R, t\}$
 | 标定板尺寸准确    | 错误的方格尺寸会导致整个距离尺度出错                                   | 测量一个方格的边长并换算为米                         |
 | 双目同步 | 两台相机必须在同一时刻看到同一块标定板                                 | 优先使用硬件同步；否则记录并控制时间容差 |
 
-> **注意：**本节使用 ROS2 进行相机标定。如果尚未安装 ROS2，请先参考 [1.4 机器人软件中间件：ROS2 Humble 快速入门](../M01-Platform-and-Dev-Environment/1.4_Getting_Started_with_ROS2_Humble.md)。
+> **注意：**本节使用 ROS2 进行相机标定。如果尚未安装 ROS2，请先参考 [1.4 机器人软件中间件：ROS2 Humble 快速入门](/cn/jetson_mobile_robot_getting_started_ros_humble)。
 
 ### 环境配置与数据采集
 

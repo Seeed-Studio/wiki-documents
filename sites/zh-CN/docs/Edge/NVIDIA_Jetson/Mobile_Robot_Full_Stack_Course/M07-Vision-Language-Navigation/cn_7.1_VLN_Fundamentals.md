@@ -16,7 +16,7 @@ last_update:
 
 # 7.1 视觉语言导航简介
 
-[英文](7.1_VLN_Fundamentals.md)
+[英文](/cn/jetson_mobile_robot_vln_fundamentals)
 
 “找到房间里的冰箱，并停在它旁边。”这条指令既没有给机器人地图坐标，也没有提供逐步行进路线。机器人必须在摄像头图像中寻找目标，选择接近目标的方式，并决定何时停止。本章将通过这一任务介绍视觉语言导航。
 
@@ -224,7 +224,7 @@ $L_i$ 是从起点到有效目标区域的最短可行路径长度，$P_i$ 是�
 - [VLN-CE 官方实现](https://github.com/jacobkrantz/VLN-CE)：连续环境中的导航。
 - [LightNav-0 论文](https://arxiv.org/html/2608.30935v2)：本模块使用的算法。
 
-[返回 M7](M07-Vision-Language-Navigation_index.md) · [7.2 理解 LightNav-0](7.2_Semantic_Grounding_and_Learned_VLN.md)
+[返回 M7](/cn/jetson_mobile_robot_vision_language_navigation_overview) · [7.2 理解 LightNav-0](/cn/jetson_mobile_robot_semantic_grounding_learned_vln)
 
 ---
 

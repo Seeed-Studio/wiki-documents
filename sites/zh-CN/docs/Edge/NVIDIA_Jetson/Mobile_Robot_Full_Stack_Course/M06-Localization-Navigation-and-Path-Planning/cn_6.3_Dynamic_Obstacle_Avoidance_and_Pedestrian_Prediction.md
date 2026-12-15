@@ -16,7 +16,7 @@ last_update:
 
 # 6.3 动态避障与行人预测
 
-[上一节：路径规划](6.2_Global_and_Local_Path_Planning.md) | [下一节：多机器人系统](6.4_Multi-Robot_Collaboration_and_Formation_Navigation.md)
+[上一节：路径规划](/cn/jetson_mobile_robot_global_local_path_planning) | [下一节：多机器人系统](/cn/jetson_mobile_robot_multi_robot_collaboration_formation_navigation)
 
 地图描述的是采集时的环境。新出现的锥桶、推车和行人需要实时感知。本节实现基于激光雷达的几何检测，并介绍跟踪和预测所需的额外关联、运动补偿和不确定性处理。
 
@@ -24,7 +24,7 @@ last_update:
 
 ## 目标与准备
 
-理解点云变换、ROI/体素滤波、RANSAC、欧氏聚类、代价地图集成和可视化。推导基本的卡尔曼/恒速预测以及 VO/ORCA 概念。前置知识包括 M3 感知与时间同步、M6.1 定位和 M6.2 控制；视觉融合还需参考 [M4.2](../M04-AI-Vision-And-Edge-Acceleration/4.2_Multi-Object_Tracking.md)。
+理解点云变换、ROI/体素滤波、RANSAC、欧氏聚类、代价地图集成和可视化。推导基本的卡尔曼/恒速预测以及 VO/ORCA 概念。前置知识包括 M3 感知与时间同步、M6.1 定位和 M6.2 控制；视觉融合还需参考 [M4.2](/cn/jetson_mobile_robot_multi_object_tracking)。
 
 一个备课课时重点讲解检测和一次闭环绕行。跟踪与预测属于推导和后续工作。
 
@@ -122,7 +122,7 @@ N\ge\frac{\log(1-p)}{\log(1-w^3)}.
 
 ### 6.3.7 启动与重定位
 
-首先完成 [6.1](6.1_Nav2_Setup_and_Configuration.md)。在已有 EKF 地图的机器上，使用终端 A：
+首先完成 [6.1](/cn/jetson_mobile_robot_nav_setup_configuration)。在已有 EKF 地图的机器上，使用终端 A：
 
 ```bash
 # Run from your course repository root / 在课程仓库根目录执行

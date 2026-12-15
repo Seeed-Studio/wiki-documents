@@ -233,7 +233,7 @@ RViz 还会显示 `/avm/bev/image_annotated`（叠加健康状态；不能用于
 
 > **注意**：将 `<Jetson IP>` 替换为 Jetson 的实际 IP。在 Jetson 上运行 `hostname -I` 即可查找；不要重复使用固定地址。
 
-本章代码位于本仓库的 `code/2.4_bev_avm/` 中，核心是 `ros2_ws/src/avm_ros2`。`ros2_ws/src/` 下其余的 `bev_*` 和 `bevdet_vendor` 软件包属于神经网络 BEV 主线；其推理依赖 CUDA/TensorRT 和未提交到仓库的模型文件，因此仅供源码参考。标定工具与 2.3 共用，此处不再重复提供：有关 `j501_avm_calib` 和 `calib_web.py`，请参见 [2.3](2.3_Camera_Calibration.md) 和 `code/2.3_camera_calibration/`。
+本章代码位于本仓库的 `code/2.4_bev_avm/` 中，核心是 `ros2_ws/src/avm_ros2`。`ros2_ws/src/` 下其余的 `bev_*` 和 `bevdet_vendor` 软件包属于神经网络 BEV 主线；其推理依赖 CUDA/TensorRT 和未提交到仓库的模型文件，因此仅供源码参考。标定工具与 2.3 共用，此处不再重复提供：有关 `j501_avm_calib` 和 `calib_web.py`，请参见 [2.3](/cn/jetson_mobile_robot_camera_calibration) 和 `code/2.3_camera_calibration/`。
 
 **克隆或获取代码**（从本仓库的检出副本推送到 Jetson）
 

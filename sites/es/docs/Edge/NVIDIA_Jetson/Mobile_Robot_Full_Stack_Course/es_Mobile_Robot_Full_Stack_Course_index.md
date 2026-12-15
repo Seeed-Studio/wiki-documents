@@ -22,11 +22,11 @@ last_update:
 
 Construye un ciclo completo de desarrollo de robótica móvil, desde la integración de sensores, la percepción mediante IA, SLAM y la navegación autónoma hasta la comprensión semántica, la visión activa y el agarre robótico.
 
-[![Estado](https://img.shields.io/badge/Status-Work%20in%20Progress-orange)](#estado-del-proyecto)
-[![Plataforma](https://img.shields.io/badge/Platform-reComputer%20J501-76B900)](#hardware-y-software)
-[![JetPack](https://img.shields.io/badge/JetPack-6.2-76B900)](#hardware-y-software)
-[![ROS](https://img.shields.io/badge/ROS%202-Humble-22314E)](#hardware-y-software)
-[![Licencia](https://img.shields.io/badge/License-TBD-lightgrey)](#licencia-de-código-abierto)
+[![Estado](https://img.shields.io/badge/Status-Work%20in%20Progress-orange)](#project-status)
+[![Plataforma](https://img.shields.io/badge/Platform-reComputer%20J501-76B900)](#hardware-and-software)
+[![JetPack](https://img.shields.io/badge/JetPack-6.2-76B900)](#hardware-and-software)
+[![ROS](https://img.shields.io/badge/ROS%202-Humble-22314E)](#hardware-and-software)
+[![Licencia](https://img.shields.io/badge/License-TBD-lightgrey)](#open-source-license)
 
 </div>
 
@@ -65,9 +65,9 @@ El curso está planificado en **11 módulos, con unas 43 horas de clase** en tot
 | M3     | LiDAR y fusión multisensor                                                       | LiDAR, IMU, GNSS, CAN-FD, PTP, EKF                                                             | ✅ Completado                                                          |
 | M4     | Visión con IA y aceleración en el borde                                                                                                          | YOLO, seguimiento, segmentación, pose 6D, Isaac ROS                                               | ✅ Completado                                                          |
 | M5     | Reconstrucción 3D y SLAM                                                                                                               | ORB-SLAM3, Fast-LIO, R3LIVE, 3DGS, mapas semánticos                                               | ✅ Completado                                                      |
-| M6     | [Capa de decisión: localización, navegación y planificación de rutas](M06-Localization-Navigation-and-Path-Planning/M06-Localization-Navigation-and-Path-Planning_index.md) | Mapeo con LiDAR, guardado de mapas, relocalización con AMCL, planificación global/local, detección de obstáculos mediante nubes de puntos | ✅ Completado |
-| M7     | [Navegación mediante visión y lenguaje](M07-Vision-Language-Navigation/M07-Vision-Language-Navigation_index.md) · [Código](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/README.md) | Fundamentos de VLN, principios de LightNav, simulación del chasis con Jetson, demostración de navegación hacia un refrigerador | ✅ Completado |
-| M8     | [Capa de ejecución: estabilizador y visión activa](M08-PTZ-and-Active-Vision/8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md) | Control PTZ, seguimiento de objetivos, coordinación del chasis | ✅ Completado |
+| M6     | [Capa de decisión: localización, navegación y planificación de rutas](/es/jetson_mobile_robot_m_localization_navigation_and_path_planning_overview) | Mapeo con LiDAR, guardado de mapas, relocalización con AMCL, planificación global/local, detección de obstáculos mediante nubes de puntos | ✅ Completado |
+| M7     | [Navegación mediante visión y lenguaje](/es/jetson_mobile_robot_vision_language_navigation_overview) · [Código](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/README.md) | Fundamentos de VLN, principios de LightNav, simulación del chasis con Jetson, demostración de navegación hacia un refrigerador | ✅ Completado |
+| M8     | [Capa de ejecución: estabilizador y visión activa](/es/jetson_mobile_robot_gimbal_motor_control_active_target) | Control PTZ, seguimiento de objetivos, coordinación del chasis | ✅ Completado |
 | M9     | Brazo robótico y manipulación                                                                                                             | MoveIt 2, Pinocchio, calibración mano-ojo, GraspNet                                            | ⏳ Planificado                                                            |
 | M10    | Proyectos integrados                                                                                                                      | inspección, BEV+3DGS, VLN, agarre semántico                                                   | ⏳ Planificado                                                            |
 

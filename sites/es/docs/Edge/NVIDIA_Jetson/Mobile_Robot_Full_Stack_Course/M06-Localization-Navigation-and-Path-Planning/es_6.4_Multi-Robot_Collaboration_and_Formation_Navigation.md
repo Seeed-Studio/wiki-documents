@@ -16,7 +16,7 @@ last_update:
 
 # 6.4 Colaboración multirrobot y navegación en formación
 
-[Anterior: evasión de obstáculos](6.3_Dynamic_Obstacle_Avoidance_and_Pedestrian_Prediction.md) | [Descripción general de M6](M06-Localization-Navigation-and-Path-Planning_index.md)
+[Anterior: evasión de obstáculos](/es/jetson_mobile_robot_dynamic_obstacle_avoidance_pedestrian_prediction) | [Descripción general de M6](/es/jetson_mobile_robot_m_localization_navigation_and_path_planning_overview)
 
 Los sistemas multirrobot añaden comunicación, coordenadas compartidas, asignación de tareas y gestión local de fallos a la navegación de un solo robot. Esta lección utiliza la geometría líder-seguidor para establecer esos fundamentos.
 

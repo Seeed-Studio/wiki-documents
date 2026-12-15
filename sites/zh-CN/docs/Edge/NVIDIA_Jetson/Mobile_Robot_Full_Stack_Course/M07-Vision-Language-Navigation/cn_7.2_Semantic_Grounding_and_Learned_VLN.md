@@ -16,7 +16,7 @@ last_update:
 
 # 7.2 理解 LightNav-0
 
-[英文](7.2_Semantic_Grounding_and_Learned_VLN.md)
+[英文](/cn/jetson_mobile_robot_semantic_grounding_learned_vln)
 
 第 7.1 章通过“找到房间里的冰箱并停在它旁边”这一指令介绍了 VLN。本章将解释 LightNav-0 如何将摄像头图像和语言转换为机器人可以跟随的局部路径。
 
@@ -271,7 +271,7 @@ APOS STOP 是指向通道的一种特殊状态。动作停止由动作解码结�
 
 论文、固定源码版本、模型修订版本和教学资源检查均列于[版本与源码](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/7.2_Semantic_Grounding_and_Learned_VLN/ADVANCED_READING.md#versions-and-source)。动画时序用于说明机制，而非衡量推理延迟或任务性能。
 
-[7.1 VLN 简介](7.1_VLN_Fundamentals.md) · [返回 M7](M07-Vision-Language-Navigation_index.md) · [7.3 运行演示](7.3_From_Navigation_Prediction_to_Closed_Loop_Control.md)
+[7.1 VLN 简介](/cn/jetson_mobile_robot_vln_fundamentals) · [返回 M7](/cn/jetson_mobile_robot_vision_language_navigation_overview) · [7.3 运行演示](/cn/jetson_mobile_robot_navigation_prediction_closed_loop_control)
 
 ---
 

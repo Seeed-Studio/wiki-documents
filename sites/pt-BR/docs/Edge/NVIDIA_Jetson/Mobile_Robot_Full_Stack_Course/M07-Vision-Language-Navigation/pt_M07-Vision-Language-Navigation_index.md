@@ -28,16 +28,16 @@ Aprenda como a linguagem e as observações da câmera se transformam em um traj
 
 | Capítulo | Pergunta principal | Resultado |
 | --- | --- | --- |
-| [7.1 Introdução à Navegação por Visão e Linguagem](7.1_VLN_Fundamentals.md) | Como linguagem, observações, ações e feedback formam uma tarefa de navegação? | Análise da instrução e critérios de avaliação |
-| [7.2 Entendendo o LightNav-0](7.2_Semantic_Grounding_and_Learned_VLN.md) | Como SlowFast, APOS/OPOS e RVQ produzem dez pontos de passagem? | Uma explicação de uma previsão |
-| [7.3 Executando a demonstração de navegação do LightNav no Jetson](7.3_From_Navigation_Prediction_to_Closed_Loop_Control.md) | Como iniciar os serviços, abrir a página e executar uma instrução? | Uma sessão de demonstração gravada |
+| [7.1 Introdução à Navegação por Visão e Linguagem](/pt-br/jetson_mobile_robot_vln_fundamentals) | Como linguagem, observações, ações e feedback formam uma tarefa de navegação? | Análise da instrução e critérios de avaliação |
+| [7.2 Entendendo o LightNav-0](/pt-br/jetson_mobile_robot_semantic_grounding_learned_vln) | Como SlowFast, APOS/OPOS e RVQ produzem dez pontos de passagem? | Uma explicação de uma previsão |
+| [7.3 Executando a demonstração de navegação do LightNav no Jetson](/pt-br/jetson_mobile_robot_navigation_prediction_closed_loop_control) | Como iniciar os serviços, abrir a página e executar uma instrução? | Uma sessão de demonstração gravada |
 
 Comece pelos conceitos, prossiga com o algoritmo e depois execute a demonstração preparada. ROS 2, SLAM e Nav2 não são pré-requisitos de instalação para este exercício no MuJoCo. Os três capítulos, o guia de laboratório, a leitura avançada e o ponto de entrada do código estão disponíveis em inglês e chinês. Os registros históricos mantêm seu idioma original.
 
 ## Código e prática
 
 - **Código:** Comece por [code/README.md](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/README.md) para conhecer a estrutura do pacote, as versões fixadas, as verificações e as ferramentas de preparação.
-- **Dispositivo preparado:** Siga [7.3](7.3_From_Navigation_Prediction_to_Closed_Loop_Control.md) e o [Guia de laboratório, Rota A](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/7.3_From_Navigation_Prediction_to_Closed_Loop_Control/LAB_GUIDE.md#route-a-use-an-already-deployed-device), verificando o estado atual antes de reutilizar os serviços.
+- **Dispositivo preparado:** Siga [7.3](/pt-br/jetson_mobile_robot_navigation_prediction_closed_loop_control) e o [Guia de laboratório, Rota A](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/7.3_From_Navigation_Prediction_to_Closed_Loop_Control/LAB_GUIDE.md#route-a-use-an-already-deployed-device), verificando o estado atual antes de reutilizar os serviços.
 - **Novo dispositivo:** Siga a [Rota B](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/7.3_From_Navigation_Prediction_to_Closed_Loop_Control/LAB_GUIDE.md#route-b-prepare-a-new-device) para preparar o código-fonte em versões fixadas, dois ambientes, o modelo, a cena e o pacote CAD externo.
 - **Seu próprio chassi:** Use os [materiais para chassi personalizado](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/examples/custom-chassis/README.md) para inspecionar os componentes e criar uma visualização independente antes da adaptação do backend.
 - **Sem hardware:** Assista à demonstração e analise os [registros reais arquivados](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/evidence/README.md).

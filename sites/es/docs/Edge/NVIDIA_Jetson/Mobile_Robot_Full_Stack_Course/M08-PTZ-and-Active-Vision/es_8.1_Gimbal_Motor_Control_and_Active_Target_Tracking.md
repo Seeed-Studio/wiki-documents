@@ -16,7 +16,7 @@ last_update:
 
 # 8.1 Control de motores de un gimbal y seguimiento activo de objetivos
 
-[Inglés](8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md)
+[Inglés](/es/jetson_mobile_robot_gimbal_motor_control_active_target)
 
 En los robots móviles, las cámaras suelen utilizarse para la percepción del entorno, la detección de objetos y la navegación autónoma. Sin embargo, una cámara fija solo puede observar el entorno en una dirección determinada. Una vez que el objetivo sale del campo de visión de la cámara, el robot puede perder la capacidad de percibirlo.
 

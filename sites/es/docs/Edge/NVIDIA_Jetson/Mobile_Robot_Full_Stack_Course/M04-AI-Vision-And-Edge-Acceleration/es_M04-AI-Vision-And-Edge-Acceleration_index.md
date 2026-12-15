@@ -55,11 +55,11 @@ ruta de Isaac ROS FoundationPose y la ruta nativa de NVlabs es 4.5.*
 
 ## Capítulos
 
-1. [4.1 Detección de objetos con YOLO: de un modelo preentrenado a TensorRT](4.1_YOLO_Object_Detection_and_TensorRT_Deployment.md)
-2. [4.2 Seguimiento de múltiples objetos](4.2_Multi-Object_Tracking.md)
-3. [4.3 Segmentación semántica: de clases de píxeles a candidatos de suelo](4.3_Semantic_Segmentation_and_Drivable_Area_Analysis.md)
-4. [4.4 Isaac ROS FoundationPose: de RGB-D a pose 6D](4.4_Isaac_ROS_FoundationPose_and_Acceleration.md)
-5. [4.5 FoundationPose nativo de NVlabs: de RGB-D a pose 6D](4.5_Native_FoundationPose_6D_Pose.md)
+1. [4.1 Detección de objetos con YOLO: de un modelo preentrenado a TensorRT](/es/jetson_mobile_robot_yolo_object_detection_tensorrt_deployment)
+2. [4.2 Seguimiento de múltiples objetos](/es/jetson_mobile_robot_multi_object_tracking)
+3. [4.3 Segmentación semántica: de clases de píxeles a candidatos de suelo](/es/jetson_mobile_robot_semantic_segmentation_drivable_area_analysis)
+4. [4.4 Isaac ROS FoundationPose: de RGB-D a pose 6D](/es/jetson_mobile_robot_isaac_ros_foundationpose_acceleration)
+5. [4.5 FoundationPose nativo de NVlabs: de RGB-D a pose 6D](/es/jetson_mobile_robot_native_foundationpose_d_pose)
 
 ## Requisitos previos
 

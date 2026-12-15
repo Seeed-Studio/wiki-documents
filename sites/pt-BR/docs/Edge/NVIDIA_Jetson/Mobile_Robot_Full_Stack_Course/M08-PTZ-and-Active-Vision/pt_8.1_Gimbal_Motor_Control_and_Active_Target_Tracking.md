@@ -16,7 +16,7 @@ last_update:
 
 # 8.1 Controle dos Motores do Gimbal e Rastreamento Ativo de Alvos
 
-[Inglês](8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md)
+[Inglês](/pt-br/jetson_mobile_robot_gimbal_motor_control_active_target)
 
 Em robôs móveis, as câmeras geralmente são usadas para percepção do ambiente, detecção de objetos e navegação autônoma. Uma câmera fixa, porém, só consegue observar o ambiente em uma direção específica. Quando o alvo sai do campo de visão da câmera, o robô pode perder a capacidade de percebê-lo.
 

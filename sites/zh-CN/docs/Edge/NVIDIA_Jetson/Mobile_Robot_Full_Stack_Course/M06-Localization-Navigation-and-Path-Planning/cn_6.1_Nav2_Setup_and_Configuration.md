@@ -16,7 +16,7 @@ last_update:
 
 # 6.1 ROS 2 Nav2 安装与配置
 
-[M6 概览](M06-Localization-Navigation-and-Path-Planning_index.md) | [下一节：路径规划](6.2_Global_and_Local_Path_Planning.md)
+[M6 概览](/cn/jetson_mobile_robot_m_localization_navigation_and_path_planning_overview) | [下一节：路径规划](/cn/jetson_mobile_robot_global_local_path_planning)
 
 M3 建立了传感器、坐标变换和连续里程计的基础；M5 建立了 SLAM 的基础。本课将这些成果与导航相结合：获取激光观测数据，构建并保存地图，重启后使用 AMCL 重新定位，然后让 Nav2 规划路径并控制底盘。
 
@@ -32,11 +32,11 @@ M3 建立了传感器、坐标变换和连续里程计的基础；M5 建立了 S
 
 | 先修内容 | 复用能力 |
 | --- | --- |
-| [M3.1 激光雷达集成](../M03-LiDAR-and-Multi-Sensor-Fusion/3.1_LiDAR_Integration_and_Point_Cloud_Preprocessing.md) | 点格式、量程、外参 |
-| [M3.4 EKF](../M03-LiDAR-and-Multi-Sensor-Fusion/3.4_EKF_and_State_Estimation.md) | 轮速计与 IMU 融合及连续里程计 |
-| [M5.1 运动估计](../M05-3D-Reconstruction-and-SLAM/5.1_Motion_Estimation_VO_VIO_LIO.md) | VO/VIO/LIO、Fast-LIO2 输入要求、连续里程计 |
-| [M5.2 完整 SLAM](../M05-3D-Reconstruction-and-SLAM/5.2_Complete_SLAM_Loop_Closure_and_Optimization.md) | 回环检测、位姿图、全局地图优化 |
-| [M5.5 地图管理与导航接口](../M05-3D-Reconstruction-and-SLAM/5.5_Map_Management_Relocalization_and_Navigation_Interface.md) | 预留的衔接章节，课程正文待完成；本课提供可运行的二维工作流程 |
+| [M3.1 激光雷达集成](/cn/jetson_mobile_robot_lidar_integration_point_cloud_preprocessing) | 点格式、量程、外参 |
+| [M3.4 EKF](/cn/jetson_mobile_robot_ekf_state_estimation) | 轮速计与 IMU 融合及连续里程计 |
+| [M5.1 运动估计](/cn/jetson_mobile_robot_motion_estimation_vo_vio_lio) | VO/VIO/LIO、Fast-LIO2 输入要求、连续里程计 |
+| [M5.2 完整 SLAM](/cn/jetson_mobile_robot_complete_slam_loop_closure_optimization) | 回环检测、位姿图、全局地图优化 |
+| [M5.5 地图管理与导航接口](/cn/jetson_mobile_robot_map_management_relocalization_navigation_interface) | 预留的衔接章节，课程正文待完成；本课提供可运行的二维工作流程 |
 
 在准备充分的情况下，一个课时可涵盖架构、一次建图与导航运行以及复习。依赖下载和反复调参应在课前或后续工作中完成。
 

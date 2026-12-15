@@ -50,7 +50,7 @@ GMSL と CSI（MIPI CSI-2）は、競合する排他的な技術ではありま�
 
 以下の手順に従ってデバイスツリーを選択します。
 
-> 注：この章で使用するリファレンスハードウェアは、Seeed reComputer J501 mini と Sensing [SG3S-ISX031C-GMSL2F](https://www.seeedstudio.com/SG3S-ISX031C-GMSL2F-p-6245.html) カメラです。実際には、お使いのハードウェアの組み合わせに合ったデバイスツリーを選択してください。設定の詳細については、[GMSL 設定の選択](https://wiki.seeedstudio.com/cn/recomputer_j501_mini_getting_started/#拡張ポート---GMSL)を参照してください。
+> 注：この章で使用するリファレンスハードウェアは、Seeed reComputer J501 mini と Sensing [SG3S-ISX031C-GMSL2F](https://www.seeedstudio.com/SG3S-ISX031C-GMSL2F-p-6245.html) カメラです。実際には、お使いのハードウェアの組み合わせに合ったデバイスツリーを選択してください。設定の詳細については、[GMSL 設定の選択](https://wiki.seeedstudio.com/cn/recomputer_j501_mini_getting_started/#%E6%89%A9%E5%B1%95%E7%AB%AF%E5%8F%A3---gmsl)を参照してください。
 
 <div align="center"><img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/docs/M02-Fundamentals-of-Vision-Systems/2.1_GMSL2_Automotive-Grade_Multi-Camera_Integration/images/NK0DbLglwo77zjxFjCbcyr3vn3b.png" alt="Device tree configuration" /></div>
 

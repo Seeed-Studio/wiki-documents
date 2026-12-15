@@ -55,11 +55,11 @@ abordagem Isaac ROS FoundationPose e a abordagem nativa NVlabs é 4.5.*
 
 ## Capítulos
 
-1. [4.1 Detecção de Objetos com YOLO: de um Modelo Pré-treinado ao TensorRT](4.1_YOLO_Object_Detection_and_TensorRT_Deployment.md)
-2. [4.2 Rastreamento de Múltiplos Objetos](4.2_Multi-Object_Tracking.md)
-3. [4.3 Segmentação Semântica: de Classes de Pixels a Candidatos a Solo](4.3_Semantic_Segmentation_and_Drivable_Area_Analysis.md)
-4. [4.4 Isaac ROS FoundationPose: de RGB-D à Pose 6D](4.4_Isaac_ROS_FoundationPose_and_Acceleration.md)
-5. [4.5 NVlabs FoundationPose Nativo: de RGB-D à Pose 6D](4.5_Native_FoundationPose_6D_Pose.md)
+1. [4.1 Detecção de Objetos com YOLO: de um Modelo Pré-treinado ao TensorRT](/pt-br/jetson_mobile_robot_yolo_object_detection_tensorrt_deployment)
+2. [4.2 Rastreamento de Múltiplos Objetos](/pt-br/jetson_mobile_robot_multi_object_tracking)
+3. [4.3 Segmentação Semântica: de Classes de Pixels a Candidatos a Solo](/pt-br/jetson_mobile_robot_semantic_segmentation_drivable_area_analysis)
+4. [4.4 Isaac ROS FoundationPose: de RGB-D à Pose 6D](/pt-br/jetson_mobile_robot_isaac_ros_foundationpose_acceleration)
+5. [4.5 NVlabs FoundationPose Nativo: de RGB-D à Pose 6D](/pt-br/jetson_mobile_robot_native_foundationpose_d_pose)
 
 ## Pré-requisitos
 

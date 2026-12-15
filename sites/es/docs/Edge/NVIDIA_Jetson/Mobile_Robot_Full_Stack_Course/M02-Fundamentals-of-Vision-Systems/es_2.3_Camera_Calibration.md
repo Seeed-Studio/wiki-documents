@@ -288,7 +288,7 @@ Tras la rectificación, las proyecciones de un mismo punto espacial en las imág
 | Tamaño preciso del tablero    | Un tamaño de casilla incorrecto altera toda la escala de distancias                                   | Mide el lado de una casilla y conviértelo a metros                         |
 | Sincronización estéreo | Ambas cámaras deben ver el mismo tablero en el mismo instante                                 | Prefiere la sincronización por hardware; de lo contrario, registra y controla la tolerancia temporal |
 
-> **Nota:** En esta sección se realiza la calibración de la cámara con ROS2. Si ROS2 aún no está instalado, consulta primero [1.4 Middleware de software para robots: guía rápida de ROS2 Humble](../M01-Platform-and-Dev-Environment/1.4_Getting_Started_with_ROS2_Humble.md).
+> **Nota:** En esta sección se realiza la calibración de la cámara con ROS2. Si ROS2 aún no está instalado, consulta primero [1.4 Middleware de software para robots: guía rápida de ROS2 Humble](/es/jetson_mobile_robot_getting_started_ros_humble).
 
 ### Configuración del entorno y captura de datos
 

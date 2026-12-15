@@ -16,7 +16,7 @@ last_update:
 
 # 6.3 Evasión de obstáculos dinámicos y predicción de peatones
 
-[Anterior: planificación](6.2_Global_and_Local_Path_Planning.md) | [Siguiente: sistemas multirrobot](6.4_Multi-Robot_Collaboration_and_Formation_Navigation.md)
+[Anterior: planificación](/es/jetson_mobile_robot_global_local_path_planning) | [Siguiente: sistemas multirrobot](/es/jetson_mobile_robot_multi_robot_collaboration_formation_navigation)
 
 Un mapa describe el entorno durante su adquisición. Los nuevos conos, carros y peatones requieren detección en tiempo real. Esta lección implementa la detección geométrica mediante LiDAR y luego explica la asociación, la compensación de movimiento y la incertidumbre adicionales necesarias para el seguimiento y la predicción.
 
@@ -24,7 +24,7 @@ La separación del suelo, la agrupación, las cajas, la integración en el mapa 
 
 ## Objetivos y preparación
 
-Comprender las transformaciones de nubes, el filtrado ROI/vóxel, RANSAC, la agrupación euclidiana, la integración en mapas de costes y la visualización. Derivar los conceptos básicos de predicción de Kalman/velocidad constante y VO/ORCA. Los requisitos previos son detección/sincronización temporal de M3, localización de M6.1 y control de M6.2; la fusión visual también utiliza [M4.2](../M04-AI-Vision-And-Edge-Acceleration/4.2_Multi-Object_Tracking.md).
+Comprender las transformaciones de nubes, el filtrado ROI/vóxel, RANSAC, la agrupación euclidiana, la integración en mapas de costes y la visualización. Derivar los conceptos básicos de predicción de Kalman/velocidad constante y VO/ORCA. Los requisitos previos son detección/sincronización temporal de M3, localización de M6.1 y control de M6.2; la fusión visual también utiliza [M4.2](/es/jetson_mobile_robot_multi_object_tracking).
 
 Una hora de clase preparada se centra en la detección y en un desvío en bucle cerrado. El seguimiento y la predicción son materia de derivación y trabajo posterior.
 
@@ -122,7 +122,7 @@ Para recalcular la detección a partir de un bag de nubes existente, sigue las [
 
 ### 6.3.7 Iniciar y relocalizar
 
-Primero completa [6.1](6.1_Nav2_Setup_and_Configuration.md). En una máquina con un mapa EKF existente, terminal A:
+Primero completa [6.1](/es/jetson_mobile_robot_nav_setup_configuration). En una máquina con un mapa EKF existente, terminal A:
 
 ```bash
 # Run from your course repository root / 在课程仓库根目录执行

@@ -16,7 +16,7 @@ last_update:
 
 # 6.1 ROS 2 Nav2 のセットアップと設定
 
-[M6 の概要](M06-Localization-Navigation-and-Path-Planning_index.md) | [次へ：経路計画](6.2_Global_and_Local_Path_Planning.md)
+[M6 の概要](/ja/jetson_mobile_robot_m_localization_navigation_and_path_planning_overview) | [次へ：経路計画](/ja/jetson_mobile_robot_global_local_path_planning)
 
 M3 ではセンサー、座標変換、連続的なオドメトリを確立し、M5 では SLAM を確立しました。このレッスンでは、それらの成果をナビゲーションにつなげます。レーザー観測データを取得し、地図を作成して保存し、再起動後に AMCL で自己位置を再推定してから、Nav2 で経路を計画し、シャーシを制御します。
 
@@ -32,11 +32,11 @@ M3 ではセンサー、座標変換、連続的なオドメトリを確立し�
 
 | 前提条件 | 再利用する機能 |
 | --- | --- |
-| [M3.1 LiDAR の統合](../M03-LiDAR-and-Multi-Sensor-Fusion/3.1_LiDAR_Integration_and_Point_Cloud_Preprocessing.md) | 点の形式、測定範囲、外部パラメーター |
-| [M3.4 EKF](../M03-LiDAR-and-Multi-Sensor-Fusion/3.4_EKF_and_State_Estimation.md) | 車輪と IMU の融合、連続的なオドメトリ |
-| [M5.1 運動推定](../M05-3D-Reconstruction-and-SLAM/5.1_Motion_Estimation_VO_VIO_LIO.md) | VO/VIO/LIO、Fast-LIO2 の入力要件、連続的なオドメトリ |
-| [M5.2 完全な SLAM](../M05-3D-Reconstruction-and-SLAM/5.2_Complete_SLAM_Loop_Closure_and_Optimization.md) | ループ閉じ込み、ポーズグラフ、グローバル地図の最適化 |
-| [M5.5 地図管理とナビゲーションインターフェース](../M05-3D-Reconstruction-and-SLAM/5.5_Map_Management_Relocalization_and_Navigation_Interface.md) | 引き継ぎ用に確保された章で、レッスン本文は未作成。このレッスンでは実行可能な 2D ワークフローを提供 |
+| [M3.1 LiDAR の統合](/ja/jetson_mobile_robot_lidar_integration_point_cloud_preprocessing) | 点の形式、測定範囲、外部パラメーター |
+| [M3.4 EKF](/ja/jetson_mobile_robot_ekf_state_estimation) | 車輪と IMU の融合、連続的なオドメトリ |
+| [M5.1 運動推定](/ja/jetson_mobile_robot_motion_estimation_vo_vio_lio) | VO/VIO/LIO、Fast-LIO2 の入力要件、連続的なオドメトリ |
+| [M5.2 完全な SLAM](/ja/jetson_mobile_robot_complete_slam_loop_closure_optimization) | ループ閉じ込み、ポーズグラフ、グローバル地図の最適化 |
+| [M5.5 地図管理とナビゲーションインターフェース](/ja/jetson_mobile_robot_map_management_relocalization_navigation_interface) | 引き継ぎ用に確保された章で、レッスン本文は未作成。このレッスンでは実行可能な 2D ワークフローを提供 |
 
 準備済みの授業 1 時間で、アーキテクチャ、地図作成とナビゲーションの実行、振り返りを扱います。依存関係のダウンロードや繰り返しの調整は、授業前または事後学習で行います。
 

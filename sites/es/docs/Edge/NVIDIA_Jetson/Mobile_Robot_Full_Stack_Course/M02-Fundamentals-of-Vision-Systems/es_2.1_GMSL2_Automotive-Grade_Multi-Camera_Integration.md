@@ -50,7 +50,7 @@ Sigue el método de conexión que se muestra en el siguiente diagrama para conec
 
 Sigue los pasos siguientes para seleccionar el árbol de dispositivos.
 
-> Nota: El hardware de referencia utilizado en este capítulo es el Seeed reComputer J501 mini con una cámara Sensing [SG3S-ISX031C-GMSL2F](https://www.seeedstudio.com/SG3S-ISX031C-GMSL2F-p-6245.html). En la práctica, elige el árbol de dispositivos que corresponda a tu combinación de hardware; para obtener detalles de configuración, consulta [selección de la configuración GMSL](https://wiki.seeedstudio.com/cn/recomputer_j501_mini_getting_started/#puerto-de-expansión---GMSL).
+> Nota: El hardware de referencia utilizado en este capítulo es el Seeed reComputer J501 mini con una cámara Sensing [SG3S-ISX031C-GMSL2F](https://www.seeedstudio.com/SG3S-ISX031C-GMSL2F-p-6245.html). En la práctica, elige el árbol de dispositivos que corresponda a tu combinación de hardware; para obtener detalles de configuración, consulta [selección de la configuración GMSL](https://wiki.seeedstudio.com/cn/recomputer_j501_mini_getting_started/#%E6%89%A9%E5%B1%95%E7%AB%AF%E5%8F%A3---gmsl).
 
 <div align="center"><img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/docs/M02-Fundamentals-of-Vision-Systems/2.1_GMSL2_Automotive-Grade_Multi-Camera_Integration/images/NK0DbLglwo77zjxFjCbcyr3vn3b.png" alt="Device tree configuration" /></div>
 

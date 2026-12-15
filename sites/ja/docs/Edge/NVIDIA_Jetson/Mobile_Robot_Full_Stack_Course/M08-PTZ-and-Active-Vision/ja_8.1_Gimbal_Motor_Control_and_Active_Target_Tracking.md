@@ -16,7 +16,7 @@ last_update:
 
 # 8.1 ジンバルモーター制御とアクティブターゲット追跡
 
-[英語](8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md)
+[英語](/ja/jetson_mobile_robot_gimbal_motor_control_active_target)
 
 移動ロボットでは通常、環境認識、物体検出、自律ナビゲーションにカメラを使用します。しかし、固定カメラでは特定の一方向の環境しか観察できません。ターゲットがカメラの視野から外れると、ロボットはそれを認識できなくなる可能性があります。
 

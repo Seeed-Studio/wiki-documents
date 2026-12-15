@@ -16,11 +16,11 @@ last_update:
 
 # M05 Reconstrucción 3D y SLAM
 
-1. [5.1 Estimación del movimiento del robot: odometría visual y LiDAR-inercial](5.1_Motion_Estimation_VO_VIO_LIO.md)
-2. [5.2 SLAM completo: cierre de bucle y optimización del mapa global](5.2_Complete_SLAM_Loop_Closure_and_Optimization.md)
-3. [5.3 Mapeo geométrico 3D: de la nube de puntos a la reconstrucción densa](5.3_3D_Geometric_Mapping_Point_Cloud_to_Dense_Reconstruction.md)
-4. [5.4 Mapeo semántico: del espacio geométrico a la comprensión de la escena](5.4_Semantic_Mapping_From_Geometry_to_Scene_Understanding.md)
-5. [5.5 Gestión de mapas, relocalización e interfaces de mapas de navegación](5.5_Map_Management_Relocalization_and_Navigation_Interface.md)
+1. [5.1 Estimación del movimiento del robot: odometría visual y LiDAR-inercial](/es/jetson_mobile_robot_motion_estimation_vo_vio_lio)
+2. [5.2 SLAM completo: cierre de bucle y optimización del mapa global](/es/jetson_mobile_robot_complete_slam_loop_closure_optimization)
+3. [5.3 Mapeo geométrico 3D: de la nube de puntos a la reconstrucción densa](/es/jetson_mobile_robot_d_geometric_mapping_point_cloud)
+4. [5.4 Mapeo semántico: del espacio geométrico a la comprensión de la escena](/es/jetson_mobile_robot_semantic_mapping_geometry_scene_understanding)
+5. [5.5 Gestión de mapas, relocalización e interfaces de mapas de navegación](/es/jetson_mobile_robot_map_management_relocalization_navigation_interface)
 
 ---
 

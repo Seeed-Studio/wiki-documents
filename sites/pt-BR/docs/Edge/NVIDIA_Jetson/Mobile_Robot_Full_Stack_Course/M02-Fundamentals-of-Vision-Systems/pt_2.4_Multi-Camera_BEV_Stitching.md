@@ -233,7 +233,7 @@ O RViz também exibe `/avm/bev/image_annotated` (com sobreposição de integrida
 
 > **Observação**: substitua `<Jetson IP>` pelo IP real do seu Jetson. Para encontrá-lo, execute `hostname -I` no Jetson; não reutilize um endereço fixo.
 
-O código deste capítulo está em `code/2.4_bev_avm/` neste repositório; o núcleo é `ros2_ws/src/avm_ros2`. Os demais pacotes `bev_*` / `bevdet_vendor` em `ros2_ws/src/` compõem a linha principal de BEV neural; sua inferência depende de CUDA/TensorRT e de arquivos de modelo que não estão no repositório, portanto servem apenas como referência de código-fonte. As ferramentas de calibração são compartilhadas com a seção 2.3 e não são duplicadas aqui: consulte [2.3](2.3_Camera_Calibration.md) e `code/2.3_camera_calibration/` para `j501_avm_calib` e `calib_web.py`.
+O código deste capítulo está em `code/2.4_bev_avm/` neste repositório; o núcleo é `ros2_ws/src/avm_ros2`. Os demais pacotes `bev_*` / `bevdet_vendor` em `ros2_ws/src/` compõem a linha principal de BEV neural; sua inferência depende de CUDA/TensorRT e de arquivos de modelo que não estão no repositório, portanto servem apenas como referência de código-fonte. As ferramentas de calibração são compartilhadas com a seção 2.3 e não são duplicadas aqui: consulte [2.3](/pt-br/jetson_mobile_robot_camera_calibration) e `code/2.3_camera_calibration/` para `j501_avm_calib` e `calib_web.py`.
 
 **clonar / obter o código** (envie a cópia local deste repositório para o Jetson)
 

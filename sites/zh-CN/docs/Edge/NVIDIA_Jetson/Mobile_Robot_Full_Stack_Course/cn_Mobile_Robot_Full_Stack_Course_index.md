@@ -22,11 +22,11 @@ last_update:
 
 构建完整的移动机器人开发闭环，涵盖传感器集成、AI 感知、SLAM、自主导航、语义理解、主动视觉和机器人抓取。
 
-[![状态](https://img.shields.io/badge/Status-Work%20in%20Progress-orange)](#项目状态)
-[![平台](https://img.shields.io/badge/Platform-reComputer%20J501-76B900)](#硬件和软件)
-[![JetPack](https://img.shields.io/badge/JetPack-6.2-76B900)](#硬件和软件)
-[![ROS](https://img.shields.io/badge/ROS%202-Humble-22314E)](#硬件和软件)
-[![许可证](https://img.shields.io/badge/License-TBD-lightgrey)](#开源许可证)
+[![状态](https://img.shields.io/badge/Status-Work%20in%20Progress-orange)](#project-status)
+[![平台](https://img.shields.io/badge/Platform-reComputer%20J501-76B900)](#hardware-and-software)
+[![JetPack](https://img.shields.io/badge/JetPack-6.2-76B900)](#hardware-and-software)
+[![ROS](https://img.shields.io/badge/ROS%202-Humble-22314E)](#hardware-and-software)
+[![许可证](https://img.shields.io/badge/License-TBD-lightgrey)](#open-source-license)
 
 </div>
 
@@ -65,9 +65,9 @@ Perception -> Cognition -> Decision -> Actuation -> Deployment
 | M3     | 激光雷达与多传感器融合                                                       | 激光雷达、IMU、GNSS、CAN-FD、PTP、EKF                                                             | ✅ 已完成                                                          |
 | M4     | AI 视觉与边缘加速                                                                                                          | YOLO、跟踪、分割、6D 位姿、Isaac ROS                                               | ✅ 已完成                                                          |
 | M5     | 三维重建与 SLAM                                                                                                               | ORB-SLAM3、Fast-LIO、R3LIVE、3DGS、语义地图                                               | ✅ 已完成                                                      |
-| M6     | [决策层：定位、导航与路径规划](M06-Localization-Navigation-and-Path-Planning/M06-Localization-Navigation-and-Path-Planning_index.md) | 激光雷达建图、地图保存、AMCL 重定位、全局/局部规划、点云障碍物检测 | ✅ 已完成 |
-| M7     | [视觉语言导航](M07-Vision-Language-Navigation/M07-Vision-Language-Navigation_index.md) · [代码](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/README.md) | VLN 基础、LightNav 原理、Jetson 底盘仿真、冰箱导航演示 | ✅ 已完成 |
-| M8     | [执行层：云台与主动视觉](M08-PTZ-and-Active-Vision/8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md) | 云台控制、目标跟踪、底盘协同 | ✅ 已完成 |
+| M6     | [决策层：定位、导航与路径规划](/cn/jetson_mobile_robot_m_localization_navigation_and_path_planning_overview) | 激光雷达建图、地图保存、AMCL 重定位、全局/局部规划、点云障碍物检测 | ✅ 已完成 |
+| M7     | [视觉语言导航](/cn/jetson_mobile_robot_vision_language_navigation_overview) · [代码](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/README.md) | VLN 基础、LightNav 原理、Jetson 底盘仿真、冰箱导航演示 | ✅ 已完成 |
+| M8     | [执行层：云台与主动视觉](/cn/jetson_mobile_robot_gimbal_motor_control_active_target) | 云台控制、目标跟踪、底盘协同 | ✅ 已完成 |
 | M9     | 机械臂与操作                                                                                                             | MoveIt 2、Pinocchio、手眼标定、GraspNet                                            | ⏳ 计划中                                                            |
 | M10    | 综合项目                                                                                                                      | 巡检、BEV+3DGS、VLN、语义抓取                                                   | ⏳ 计划中                                                            |
 

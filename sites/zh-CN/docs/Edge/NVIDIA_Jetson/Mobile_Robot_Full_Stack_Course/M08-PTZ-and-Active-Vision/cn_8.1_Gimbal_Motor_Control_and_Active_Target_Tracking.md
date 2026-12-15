@@ -16,7 +16,7 @@ last_update:
 
 # 8.1 云台电机控制与主动目标跟踪
 
-[英文](8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md)
+[英文](/cn/jetson_mobile_robot_gimbal_motor_control_active_target)
 
 在移动机器人中，摄像头通常用于环境感知、目标检测和自主导航。然而，固定摄像头只能观察某个特定方向的环境。一旦目标离开摄像头的视野，机器人就可能无法继续感知该目标。
 

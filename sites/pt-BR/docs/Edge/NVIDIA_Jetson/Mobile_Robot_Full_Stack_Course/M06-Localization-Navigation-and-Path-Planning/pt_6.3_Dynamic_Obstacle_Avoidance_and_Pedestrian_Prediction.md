@@ -16,7 +16,7 @@ last_update:
 
 # 6.3 Desvio de Obstáculos Dinâmicos e Predição de Pedestres
 
-[Anterior: planejamento](6.2_Global_and_Local_Path_Planning.md) | [Próximo: sistemas multirrobôs](6.4_Multi-Robot_Collaboration_and_Formation_Navigation.md)
+[Anterior: planejamento](/pt-br/jetson_mobile_robot_global_local_path_planning) | [Próximo: sistemas multirrobôs](/pt-br/jetson_mobile_robot_multi_robot_collaboration_formation_navigation)
 
 Um mapa descreve o ambiente no momento da aquisição. Novos cones, carrinhos e pedestres exigem sensoriamento em tempo real. Esta lição implementa a detecção geométrica por LiDAR e explica a associação, a compensação de movimento e a incerteza adicionais necessárias para rastreamento e predição.
 
@@ -24,7 +24,7 @@ A separação do solo, o agrupamento, as caixas, a integração ao mapa de custo
 
 ## Objetivos e Preparação
 
-Entenda as transformações de nuvens de pontos, a filtragem por ROI/voxel, o RANSAC, o agrupamento euclidiano, a integração ao mapa de custos e a visualização. Derive os conceitos básicos de predição por Kalman/velocidade constante e de VO/ORCA. Os pré-requisitos são sensoriamento/sincronização de tempo em M3, localização em M6.1 e controle em M6.2; a fusão visual também utiliza [M4.2](../M04-AI-Vision-And-Edge-Acceleration/4.2_Multi-Object_Tracking.md).
+Entenda as transformações de nuvens de pontos, a filtragem por ROI/voxel, o RANSAC, o agrupamento euclidiano, a integração ao mapa de custos e a visualização. Derive os conceitos básicos de predição por Kalman/velocidade constante e de VO/ORCA. Os pré-requisitos são sensoriamento/sincronização de tempo em M3, localização em M6.1 e controle em M6.2; a fusão visual também utiliza [M4.2](/pt-br/jetson_mobile_robot_multi_object_tracking).
 
 Uma hora de aula preparada enfatiza a detecção e um desvio em malha fechada. Rastreamento e predição são temas de derivação e trabalho posterior.
 
@@ -122,7 +122,7 @@ Para recalcular a detecção a partir de um bag de nuvem de pontos existente, si
 
 ### 6.3.7 Iniciar e Relocalizar
 
-Primeiro conclua [6.1](6.1_Nav2_Setup_and_Configuration.md). Em uma máquina com um mapa EKF existente, no terminal A:
+Primeiro conclua [6.1](/pt-br/jetson_mobile_robot_nav_setup_configuration). Em uma máquina com um mapa EKF existente, no terminal A:
 
 ```bash
 # Run from your course repository root / 在课程仓库根目录执行

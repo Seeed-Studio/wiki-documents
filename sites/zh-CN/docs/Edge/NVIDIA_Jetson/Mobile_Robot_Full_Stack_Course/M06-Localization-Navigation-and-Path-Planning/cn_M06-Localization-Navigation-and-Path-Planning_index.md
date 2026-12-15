@@ -26,22 +26,22 @@ M3 提供传感器和连续里程计数据；M5 建立地图；M6 利用它们�
 
 | 课程 | 原理 | 实践/交付成果 |
 | --- | --- | --- |
-| [6.1 Nav2 设置](6.1_Nav2_Setup_and_Configuration.md) | TF、EKF、AMCL、生命周期、行为树 | 实时建图、保存/重新加载、以重定位为前提的导航 |
-| [6.2 规划算法](6.2_Global_and_Local_Path_Planning.md) | Dijkstra/A*/Theta*、DWB/MPPI/RPP、代价地图 | 固定场景对比、独立局部控制、失败情况 |
-| [6.3 障碍物与预测](6.3_Dynamic_Obstacle_Avoidance_and_Pedestrian_Prediction.md) | 地面 RANSAC、聚类、跟踪/预测理论 | 检测点/边界框和轨迹可视化；预测扩展 |
-| [6.4 多机器人基础](6.4_Multi-Robot_Collaboration_and_Formation_Navigation.md) | DDS、命名空间/TF、领航者-跟随者、故障处理 | 通信和离线目标几何计算；双机器人集成待完成 |
+| [6.1 Nav2 设置](/cn/jetson_mobile_robot_nav_setup_configuration) | TF、EKF、AMCL、生命周期、行为树 | 实时建图、保存/重新加载、以重定位为前提的导航 |
+| [6.2 规划算法](/cn/jetson_mobile_robot_global_local_path_planning) | Dijkstra/A*/Theta*、DWB/MPPI/RPP、代价地图 | 固定场景对比、独立局部控制、失败情况 |
+| [6.3 障碍物与预测](/cn/jetson_mobile_robot_dynamic_obstacle_avoidance_pedestrian_prediction) | 地面 RANSAC、聚类、跟踪/预测理论 | 检测点/边界框和轨迹可视化；预测扩展 |
+| [6.4 多机器人基础](/cn/jetson_mobile_robot_multi_robot_collaboration_formation_navigation) | DDS、命名空间/TF、领航者-跟随者、故障处理 | 通信和离线目标几何计算；双机器人集成待完成 |
 
 每节课安排一课时，需提前做好准备。下载、反复调参、完整预测评估和硬件实践应在课前或课后完成。四节课的内容均包含原理、公式、插图、操作说明和评估标准，不会将计划中的集成工作当作实测结果。
 
 ## 前置知识与环境
 
-- [M1.4 ROS 2](../M01-Platform-and-Dev-Environment/1.4_Getting_Started_with_ROS2_Humble.md)：节点/话题/动作/启动。
-- [M3.1 LiDAR](../M03-LiDAR-and-Multi-Sensor-Fusion/3.1_LiDAR_Integration_and_Point_Cloud_Preprocessing.md)：点格式/外参。
-- [M3.4 EKF](../M03-LiDAR-and-Multi-Sensor-Fusion/3.4_EKF_and_State_Estimation.md)：轮速/IMU 融合。
-- [M5.1 运动估计](../M05-3D-Reconstruction-and-SLAM/5.1_Motion_Estimation_VO_VIO_LIO.md)：VO/VIO/LIO、Fast-LIO2 和里程计；此处不运行 Fast-LIO2。
-- [M5.2 完整 SLAM](../M05-3D-Reconstruction-and-SLAM/5.2_Complete_SLAM_Loop_Closure_and_Optimization.md)：回环闭合、位姿图和全局优化。
-- [M5.5 地图管理与导航接口](../M05-3D-Reconstruction-and-SLAM/5.5_Map_Management_Relocalization_and_Navigation_Interface.md)：预留的课程衔接章节，课程内容待补充；本模块提供可运行的二维工作流程。
-- [M4.2 跟踪](../M04-AI-Vision-And-Edge-Acceleration/4.2_Multi-Object_Tracking.md)：可选的视觉/多目标扩展。
+- [M1.4 ROS 2](/cn/jetson_mobile_robot_getting_started_ros_humble)：节点/话题/动作/启动。
+- [M3.1 LiDAR](/cn/jetson_mobile_robot_lidar_integration_point_cloud_preprocessing)：点格式/外参。
+- [M3.4 EKF](/cn/jetson_mobile_robot_ekf_state_estimation)：轮速/IMU 融合。
+- [M5.1 运动估计](/cn/jetson_mobile_robot_motion_estimation_vo_vio_lio)：VO/VIO/LIO、Fast-LIO2 和里程计；此处不运行 Fast-LIO2。
+- [M5.2 完整 SLAM](/cn/jetson_mobile_robot_complete_slam_loop_closure_optimization)：回环闭合、位姿图和全局优化。
+- [M5.5 地图管理与导航接口](/cn/jetson_mobile_robot_map_management_relocalization_navigation_interface)：预留的课程衔接章节，课程内容待补充；本模块提供可运行的二维工作流程。
+- [M4.2 跟踪](/cn/jetson_mobile_robot_multi_object_tracking)：可选的视觉/多目标扩展。
 
 | 项目 | 课程基准环境 |
 | --- | --- |

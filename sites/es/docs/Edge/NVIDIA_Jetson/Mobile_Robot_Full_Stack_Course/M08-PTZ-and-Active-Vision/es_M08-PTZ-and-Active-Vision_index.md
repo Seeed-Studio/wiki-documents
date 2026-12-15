@@ -16,7 +16,7 @@ last_update:
 
 # M8 Capa de ejecución: gimbal y visión activa
 
-[Inglés](M08-PTZ-and-Active-Vision_index.md)
+[Inglés](/es/jetson_mobile_robot_m_ptz_and_active_vision_overview)
 
 > Deja de limitarte a recibir imágenes; decide hacia dónde mirar.
 
@@ -30,7 +30,7 @@ Los capítulos de percepción y decisión responden a qué hay en el entorno y a
 
 | Capítulo | Pregunta central | Resultado |
 | --- | --- | --- |
-| [8.1 Control de motores del gimbal y seguimiento activo de objetivos](8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md) | ¿Cómo se convierte el desplazamiento de un cuadro de detección en un comando de ángulo para el gimbal? | Un registro de una ejecución de seguimiento de un plátano |
+| [8.1 Control de motores del gimbal y seguimiento activo de objetivos](/es/jetson_mobile_robot_gimbal_motor_control_active_target) | ¿Cómo se convierte el desplazamiento de un cuadro de detección en un comando de ángulo para el gimbal? | Un registro de una ejecución de seguimiento de un plátano |
 | 8.2 Coordinación entre el gimbal y el chasis y servocontrol visual (en curso) | ¿Cómo sigue el chasis a un objetivo en lugar de limitarse a girar hacia él? | Un experimento de seguimiento de objetivos |
 
 El capítulo 8.1 es independiente: requiere un Jetson con una cámara USB, un gimbal con servomotores y realimentación de posición, y un objetivo detectable. El capítulo 8.2 añade un chasis móvil, ampliando la capacidad de seguimiento visual a seguimiento mediante desplazamiento.
@@ -72,8 +72,8 @@ Se pueden utilizar dispositivos equivalentes, pero será necesario ajustar los n
 
 ## Véase también
 
-- [8.1 Control de motores del gimbal y seguimiento activo de objetivos](8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md)
-- [Descripción general del curso](../Mobile_Robot_Full_Stack_Course_index.md)
+- [8.1 Control de motores del gimbal y seguimiento activo de objetivos](/es/jetson_mobile_robot_gimbal_motor_control_active_target)
+- [Descripción general del curso](/es/jetson_mobile_robot_course_overview)
 
 ---
 

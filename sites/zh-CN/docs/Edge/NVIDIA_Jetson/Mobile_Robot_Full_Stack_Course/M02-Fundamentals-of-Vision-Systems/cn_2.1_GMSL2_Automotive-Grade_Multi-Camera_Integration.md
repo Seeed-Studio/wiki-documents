@@ -50,7 +50,7 @@ GMSL 和 CSI（MIPI CSI-2）并非相互竞争、互斥的技术，而是处于�
 
 按照以下步骤选择设备树。
 
-> 注意：本章使用的参考硬件为 Seeed reComputer J501 mini 和 Sensing [SG3S-ISX031C-GMSL2F](https://www.seeedstudio.com/SG3S-ISX031C-GMSL2F-p-6245.html) 摄像头。实际使用时，请选择与您的硬件组合相匹配的设备树；配置详情请参阅 [GMSL 配置选择](https://wiki.seeedstudio.com/cn/recomputer_j501_mini_getting_started/#扩展端口-GMSL)。
+> 注意：本章使用的参考硬件为 Seeed reComputer J501 mini 和 Sensing [SG3S-ISX031C-GMSL2F](https://www.seeedstudio.com/SG3S-ISX031C-GMSL2F-p-6245.html) 摄像头。实际使用时，请选择与您的硬件组合相匹配的设备树；配置详情请参阅 [GMSL 配置选择](https://wiki.seeedstudio.com/cn/recomputer_j501_mini_getting_started/#%E6%89%A9%E5%B1%95%E7%AB%AF%E5%8F%A3---gmsl)。
 
 <div align="center"><img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/docs/M02-Fundamentals-of-Vision-Systems/2.1_GMSL2_Automotive-Grade_Multi-Camera_Integration/images/NK0DbLglwo77zjxFjCbcyr3vn3b.png" alt="Device tree configuration" /></div>
 

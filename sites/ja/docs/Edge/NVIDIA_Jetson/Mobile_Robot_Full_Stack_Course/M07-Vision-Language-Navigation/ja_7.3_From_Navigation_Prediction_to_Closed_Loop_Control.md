@@ -16,7 +16,7 @@ last_update:
 
 # 7.3 Jetson で LightNav ナビゲーションデモを実行する
 
-[英語](7.3_From_Navigation_Prediction_to_Closed_Loop_Control.md)
+[英語](/ja/jetson_mobile_robot_navigation_prediction_closed_loop_control)
 
 前の章では、LightNav が画像と指示から経路を生成する仕組みを説明しました。ここでは、準備済みの AGX Orin でシャーシのシミュレーションを実行し、冷蔵庫を探すよう指示して、予測、移動、新しいカメラ映像がループで更新される様子を観察します。
 
@@ -124,7 +124,7 @@ python3 scripts/jetson_sim_demo.py stop
 
 サービスの準備状態、ブラウザーの接続、モデルの応答、実際の移動をこの順に確認してください。初回デプロイ、アセットの準備、さらなる診断については、[完全版の実習ガイド](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/7.3_From_Navigation_Prediction_to_Closed_Loop_Control/LAB_GUIDE.md)を参照してください。
 
-[7.2 LightNav-0 を理解する](7.2_Semantic_Grounding_and_Learned_VLN.md) · [M7 に戻る](M07-Vision-Language-Navigation_index.md)
+[7.2 LightNav-0 を理解する](/ja/jetson_mobile_robot_semantic_grounding_learned_vln) · [M7 に戻る](/ja/jetson_mobile_robot_vision_language_navigation_overview)
 
 ---
 

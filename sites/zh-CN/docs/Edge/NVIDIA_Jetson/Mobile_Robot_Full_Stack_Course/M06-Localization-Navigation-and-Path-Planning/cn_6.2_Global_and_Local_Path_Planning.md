@@ -16,7 +16,7 @@ last_update:
 
 # 6.2 全局与局部路径规划算法
 
-[上一节：Nav2 设置](6.1_Nav2_Setup_and_Configuration.md) | [下一节：激光雷达障碍物](6.3_Dynamic_Obstacle_Avoidance_and_Pedestrian_Prediction.md)
+[上一节：Nav2 设置](/cn/jetson_mobile_robot_nav_setup_configuration) | [下一节：激光雷达障碍物](/cn/jetson_mobile_robot_dynamic_obstacle_avoidance_pedestrian_prediction)
 
 全局规划在已知地图中选择通行路线。局部控制根据当前状态、参考路径和附近观测结果反复选择可执行的速度。本课使用多房间地图和未标注的障碍物，分别研究这两个过程。
 

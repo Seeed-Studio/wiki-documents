@@ -16,7 +16,7 @@ last_update:
 
 # 6.3 動的障害物回避と歩行者予測
 
-[前へ：経路計画](6.2_Global_and_Local_Path_Planning.md) | [次へ：マルチロボットシステム](6.4_Multi-Robot_Collaboration_and_Formation_Navigation.md)
+[前へ：経路計画](/ja/jetson_mobile_robot_global_local_path_planning) | [次へ：マルチロボットシステム](/ja/jetson_mobile_robot_multi_robot_collaboration_formation_navigation)
 
 地図は取得時の環境を表します。新たに現れるコーン、カート、歩行者にはリアルタイムのセンシングが必要です。このレッスンでは LiDAR による幾何学的検出を実装し、追跡と予測に必要な追加の対応付け、動き補償、不確実性について説明します。
 
@@ -24,7 +24,7 @@ last_update:
 
 ## 目標と準備
 
-点群の座標変換、ROI／ボクセルフィルタリング、RANSAC、ユークリッドクラスタリング、コストマップへの統合、可視化を理解します。基本的なカルマンフィルタ／等速予測と VO／ORCA の概念を導出します。前提条件は M3 のセンシング／時刻同期、M6.1 の自己位置推定、M6.2 の制御です。視覚情報の融合には [M4.2](../M04-AI-Vision-And-Edge-Acceleration/4.2_Multi-Object_Tracking.md) も使用します。
+点群の座標変換、ROI／ボクセルフィルタリング、RANSAC、ユークリッドクラスタリング、コストマップへの統合、可視化を理解します。基本的なカルマンフィルタ／等速予測と VO／ORCA の概念を導出します。前提条件は M3 のセンシング／時刻同期、M6.1 の自己位置推定、M6.2 の制御です。視覚情報の融合には [M4.2](/ja/jetson_mobile_robot_multi_object_tracking) も使用します。
 
 準備済みの授業1コマでは、検出と1回の閉ループ迂回に重点を置きます。追跡／予測は導出と今後の課題です。
 
@@ -122,7 +122,7 @@ KD 木による半径検索と連結領域の拡張によってクラスタを�
 
 ### 6.3.7 起動と自己位置の再推定
 
-まず [6.1](6.1_Nav2_Setup_and_Configuration.md) を完了してください。既存の EKF 地図があるマシンのターミナル A で実行します：
+まず [6.1](/ja/jetson_mobile_robot_nav_setup_configuration) を完了してください。既存の EKF 地図があるマシンのターミナル A で実行します：
 
 ```bash
 # Run from your course repository root / 在课程仓库根目录执行

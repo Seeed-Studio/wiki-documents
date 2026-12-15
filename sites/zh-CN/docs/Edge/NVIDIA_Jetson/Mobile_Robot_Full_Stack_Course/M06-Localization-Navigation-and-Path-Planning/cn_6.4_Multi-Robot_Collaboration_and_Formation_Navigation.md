@@ -16,7 +16,7 @@ last_update:
 
 # 6.4 多机器人协作与编队导航
 
-[上一节：避障](6.3_Dynamic_Obstacle_Avoidance_and_Pedestrian_Prediction.md) | [M6 概览](M06-Localization-Navigation-and-Path-Planning_index.md)
+[上一节：避障](/cn/jetson_mobile_robot_dynamic_obstacle_avoidance_pedestrian_prediction) | [M6 概览](/cn/jetson_mobile_robot_m_localization_navigation_and_path_planning_overview)
 
 多机器人系统在单机器人导航的基础上增加了通信、共享坐标、任务分配和局部故障处理。本课使用领航者-跟随者几何关系来建立这些基础。
 

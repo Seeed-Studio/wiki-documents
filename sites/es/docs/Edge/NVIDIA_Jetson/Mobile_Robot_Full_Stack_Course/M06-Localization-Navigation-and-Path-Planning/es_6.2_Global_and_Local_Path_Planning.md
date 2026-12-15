@@ -16,7 +16,7 @@ last_update:
 
 # 6.2 Algoritmos de planificación de rutas globales y locales
 
-[Anterior: configuración de Nav2](6.1_Nav2_Setup_and_Configuration.md) | [Siguiente: obstáculos detectados por LiDAR](6.3_Dynamic_Obstacle_Avoidance_and_Pedestrian_Prediction.md)
+[Anterior: configuración de Nav2](/es/jetson_mobile_robot_nav_setup_configuration) | [Siguiente: obstáculos detectados por LiDAR](/es/jetson_mobile_robot_dynamic_obstacle_avoidance_pedestrian_prediction)
 
 La planificación global elige corredores a través de un mapa conocido. El control local selecciona repetidamente velocidades ejecutables utilizando el estado actual, la ruta de referencia y las observaciones cercanas. Esta lección estudia ambos por separado con un mapa de varias habitaciones y obstáculos no cartografiados.
 

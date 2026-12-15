@@ -16,7 +16,7 @@ last_update:
 
 # M8 执行层：云台与主动视觉
 
-[英文](M08-PTZ-and-Active-Vision_index.md)
+[英文](/cn/jetson_mobile_robot_m_ptz_and_active_vision_overview)
 
 > 不再只是接收图像，而是决定看向哪里。
 
@@ -30,7 +30,7 @@ last_update:
 
 | 章节 | 核心问题 | 成果 |
 | --- | --- | --- |
-| [8.1 云台电机控制与主动目标跟踪](8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md) | 检测框偏移如何转化为云台角度指令？ | 一次香蕉跟踪实验的记录 |
+| [8.1 云台电机控制与主动目标跟踪](/cn/jetson_mobile_robot_gimbal_motor_control_active_target) | 检测框偏移如何转化为云台角度指令？ | 一次香蕉跟踪实验的记录 |
 | 8.2 云台与底盘协同及视觉伺服（编写中） | 底盘如何跟随目标，而不只是转向目标？ | 一次目标跟随实验 |
 
 8.1 可独立学习：需要一台配备 USB 摄像头的 Jetson、一个带位置反馈的舵机云台，以及一个可被检测的目标。8.2 在此基础上增加移动底盘，将能力从目标跟踪升级为目标跟随。
@@ -72,8 +72,8 @@ M08-PTZ-and-Active-Vision/
 
 ## 另请参阅
 
-- [8.1 云台电机控制与主动目标跟踪](8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md)
-- [课程概览](../Mobile_Robot_Full_Stack_Course_index.md)
+- [8.1 云台电机控制与主动目标跟踪](/cn/jetson_mobile_robot_gimbal_motor_control_active_target)
+- [课程概览](/cn/jetson_mobile_robot_course_overview)
 
 ---
 

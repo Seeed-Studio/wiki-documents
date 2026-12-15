@@ -16,7 +16,7 @@ last_update:
 
 # 6.4 マルチロボットの協調と隊形ナビゲーション
 
-[前へ：障害物回避](6.3_Dynamic_Obstacle_Avoidance_and_Pedestrian_Prediction.md) | [M6 の概要](M06-Localization-Navigation-and-Path-Planning_index.md)
+[前へ：障害物回避](/ja/jetson_mobile_robot_dynamic_obstacle_avoidance_pedestrian_prediction) | [M6 の概要](/ja/jetson_mobile_robot_m_localization_navigation_and_path_planning_overview)
 
 マルチロボットシステムでは、単一ロボットのナビゲーションに通信、共有座標、タスク割り当て、ローカルでの障害処理が加わります。このレッスンでは、リーダー・フォロワーの幾何学を用いてその基礎を築きます。
 

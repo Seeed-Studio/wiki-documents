@@ -28,16 +28,16 @@ last_update:
 
 | 章节 | 核心问题 | 交付成果 |
 | --- | --- | --- |
-| [7.1 视觉语言导航简介](7.1_VLN_Fundamentals.md) | 语言、观测、动作和反馈如何构成导航任务？ | 指令分析和评估标准 |
-| [7.2 理解 LightNav-0](7.2_Semantic_Grounding_and_Learned_VLN.md) | SlowFast、APOS/OPOS 和 RVQ 如何生成十个航点？ | 对一次预测的解释 |
-| [7.3 在 Jetson 上运行 LightNav 导航演示](7.3_From_Navigation_Prediction_to_Closed_Loop_Control.md) | 如何启动服务、打开页面并执行指令？ | 一段演示过程录像 |
+| [7.1 视觉语言导航简介](/cn/jetson_mobile_robot_vln_fundamentals) | 语言、观测、动作和反馈如何构成导航任务？ | 指令分析和评估标准 |
+| [7.2 理解 LightNav-0](/cn/jetson_mobile_robot_semantic_grounding_learned_vln) | SlowFast、APOS/OPOS 和 RVQ 如何生成十个航点？ | 对一次预测的解释 |
+| [7.3 在 Jetson 上运行 LightNav 导航演示](/cn/jetson_mobile_robot_navigation_prediction_closed_loop_control) | 如何启动服务、打开页面并执行指令？ | 一段演示过程录像 |
 
 先学习概念，再了解算法，最后运行准备好的演示。ROS 2、SLAM 和 Nav2 不是本 MuJoCo 练习的安装前提。三个章节、实验指南、进阶阅读和代码入口均提供中英文版本。历史记录保留其原始语言。
 
 ## 代码与实践
 
 - **代码：** 从 [code/README.md](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/README.md) 开始，了解软件包布局、固定版本、检查项和准备工具。
-- **已准备好的设备：** 按照 [7.3](7.3_From_Navigation_Prediction_to_Closed_Loop_Control.md) 和[实验指南，路线 A](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/7.3_From_Navigation_Prediction_to_Closed_Loop_Control/LAB_GUIDE.md#route-a-use-an-already-deployed-device) 操作，复用服务前先检查当前状态。
+- **已准备好的设备：** 按照 [7.3](/cn/jetson_mobile_robot_navigation_prediction_closed_loop_control) 和[实验指南，路线 A](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/7.3_From_Navigation_Prediction_to_Closed_Loop_Control/LAB_GUIDE.md#route-a-use-an-already-deployed-device) 操作，复用服务前先检查当前状态。
 - **新设备：** 按照[路线 B](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/7.3_From_Navigation_Prediction_to_Closed_Loop_Control/LAB_GUIDE.md#route-b-prepare-a-new-device) 准备固定版本的源码、两个环境、模型、场景和外部 CAD 资源包。
 - **自有底盘：** 使用[自定义底盘资料](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/examples/custom-chassis/README.md)检查组件，并在后端适配前构建独立预览。
 - **没有硬件：** 观看演示并分析[归档的真实记录](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/evidence/README.md)。

@@ -288,7 +288,7 @@ Após a retificação, as projeções do mesmo ponto espacial nas imagens esquer
 | Tamanho preciso do tabuleiro    | Um tamanho de quadrado incorreto compromete toda a escala de distância                                   | Meça a borda de um quadrado e converta para metros                         |
 | Sincronização estéreo | Ambas as câmeras devem ver o mesmo tabuleiro no mesmo instante                                 | Prefira a sincronização por hardware; caso contrário, registre e controle a tolerância de tempo |
 
-> **Observação:** Esta seção realiza a calibração da câmera com ROS2. Se o ROS2 ainda não estiver instalado, consulte primeiro [1.4 Middleware de software para robôs: guia rápido do ROS2 Humble](../M01-Platform-and-Dev-Environment/1.4_Getting_Started_with_ROS2_Humble.md).
+> **Observação:** Esta seção realiza a calibração da câmera com ROS2. Se o ROS2 ainda não estiver instalado, consulte primeiro [1.4 Middleware de software para robôs: guia rápido do ROS2 Humble](/pt-br/jetson_mobile_robot_getting_started_ros_humble).
 
 ### Configuração do ambiente e captura de dados
 

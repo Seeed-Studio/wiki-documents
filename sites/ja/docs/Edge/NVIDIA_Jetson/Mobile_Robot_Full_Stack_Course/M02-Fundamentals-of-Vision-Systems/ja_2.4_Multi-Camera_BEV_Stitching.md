@@ -233,7 +233,7 @@ RViz には `/avm/bev/image_annotated` も表示されます（稼働状態の�
 
 > **注**：`<Jetson IP>` を Jetson の実際の IP アドレスに置き換えてください。Jetson で `hostname -I` を実行して確認し、固定アドレスを使い回さないでください。
 
-この章のコードは、このリポジトリの `code/2.4_bev_avm/` にあり、中心となるのは `ros2_ws/src/avm_ros2` です。`ros2_ws/src/` 内の残りの `bev_*` / `bevdet_vendor` パッケージはニューラル BEV のメインラインです。推論には CUDA/TensorRT とリポジトリに登録されていないモデルファイルが必要なため、ソースコードの参照用に限られます。キャリブレーションツールは 2.3 と共通で、ここには重複して配置されていません。`j501_avm_calib` と `calib_web.py` については、[2.3](2.3_Camera_Calibration.md) と `code/2.3_camera_calibration/` を参照してください。
+この章のコードは、このリポジトリの `code/2.4_bev_avm/` にあり、中心となるのは `ros2_ws/src/avm_ros2` です。`ros2_ws/src/` 内の残りの `bev_*` / `bevdet_vendor` パッケージはニューラル BEV のメインラインです。推論には CUDA/TensorRT とリポジトリに登録されていないモデルファイルが必要なため、ソースコードの参照用に限られます。キャリブレーションツールは 2.3 と共通で、ここには重複して配置されていません。`j501_avm_calib` と `calib_web.py` については、[2.3](/ja/jetson_mobile_robot_camera_calibration) と `code/2.3_camera_calibration/` を参照してください。
 
 **コードのクローン／取得**（このリポジトリのチェックアウトから Jetson に転送）
 

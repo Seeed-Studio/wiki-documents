@@ -26,22 +26,22 @@ M3 はセンサーと連続的なオドメトリを提供し、M5 は地図を�
 
 | レッスン | 原理 | 実習・成果物 |
 | --- | --- | --- |
-| [6.1 Nav2 のセットアップ](6.1_Nav2_Setup_and_Configuration.md) | TF、EKF、AMCL、ライフサイクル、ビヘイビアツリー | リアルタイムマッピング、保存・再読み込み、再位置推定を前提としたナビゲーション |
-| [6.2 経路計画アルゴリズム](6.2_Global_and_Local_Path_Planning.md) | Dijkstra/A*/Theta*、DWB/MPPI/RPP、コストマップ | 固定シーンでの比較、局所制御の単独検証、失敗事例 |
-| [6.3 障害物と予測](6.3_Dynamic_Obstacle_Avoidance_and_Pedestrian_Prediction.md) | 地面の RANSAC、クラスタリング、追跡・予測の理論 | 検出点・ボックスと軌跡の可視化、予測機能の拡張 |
-| [6.4 マルチロボットの基礎](6.4_Multi-Robot_Collaboration_and_Formation_Navigation.md) | DDS、名前空間・TF、リーダー・フォロワー、障害処理 | 通信とオフラインでの目標位置の幾何計算、2台のロボットの統合は未完了 |
+| [6.1 Nav2 のセットアップ](/ja/jetson_mobile_robot_nav_setup_configuration) | TF、EKF、AMCL、ライフサイクル、ビヘイビアツリー | リアルタイムマッピング、保存・再読み込み、再位置推定を前提としたナビゲーション |
+| [6.2 経路計画アルゴリズム](/ja/jetson_mobile_robot_global_local_path_planning) | Dijkstra/A*/Theta*、DWB/MPPI/RPP、コストマップ | 固定シーンでの比較、局所制御の単独検証、失敗事例 |
+| [6.3 障害物と予測](/ja/jetson_mobile_robot_dynamic_obstacle_avoidance_pedestrian_prediction) | 地面の RANSAC、クラスタリング、追跡・予測の理論 | 検出点・ボックスと軌跡の可視化、予測機能の拡張 |
+| [6.4 マルチロボットの基礎](/ja/jetson_mobile_robot_multi_robot_collaboration_formation_navigation) | DDS、名前空間・TF、リーダー・フォロワー、障害処理 | 通信とオフラインでの目標位置の幾何計算、2台のロボットの統合は未完了 |
 
 各レッスンは事前準備を済ませたうえで1時間です。ダウンロード、繰り返しの調整、予測の完全な評価、実機作業は授業の前後に行います。4つのレッスン本文には、原理、数式、図、手順、評価基準が含まれており、計画中の統合を測定済みの結果として扱っていません。
 
 ## 前提知識と環境
 
-- [M1.4 ROS 2](../M01-Platform-and-Dev-Environment/1.4_Getting_Started_with_ROS2_Humble.md)：ノード・トピック・アクション・起動。
-- [M3.1 LiDAR](../M03-LiDAR-and-Multi-Sensor-Fusion/3.1_LiDAR_Integration_and_Point_Cloud_Preprocessing.md)：点群形式・外部パラメータ。
-- [M3.4 EKF](../M03-LiDAR-and-Multi-Sensor-Fusion/3.4_EKF_and_State_Estimation.md)：車輪・IMU の融合。
-- [M5.1 運動推定](../M05-3D-Reconstruction-and-SLAM/5.1_Motion_Estimation_VO_VIO_LIO.md)：VO/VIO/LIO、Fast-LIO2、オドメトリ。ここでは Fast-LIO2 は動作しません。
-- [M5.2 完全な SLAM](../M05-3D-Reconstruction-and-SLAM/5.2_Complete_SLAM_Loop_Closure_and_Optimization.md)：ループ閉じ込み、姿勢グラフ、グローバル最適化。
-- [M5.5 地図管理とナビゲーションインターフェース](../M05-3D-Reconstruction-and-SLAM/5.5_Map_Management_Relocalization_and_Navigation_Interface.md)：コースの引き継ぎ用に予定された章で、レッスン本文は未完成です。このモジュールでは実行可能な2Dワークフローを提供します。
-- [M4.2 追跡](../M04-AI-Vision-And-Edge-Acceleration/4.2_Multi-Object_Tracking.md)：任意の視覚・複数物体への拡張。
+- [M1.4 ROS 2](/ja/jetson_mobile_robot_getting_started_ros_humble)：ノード・トピック・アクション・起動。
+- [M3.1 LiDAR](/ja/jetson_mobile_robot_lidar_integration_point_cloud_preprocessing)：点群形式・外部パラメータ。
+- [M3.4 EKF](/ja/jetson_mobile_robot_ekf_state_estimation)：車輪・IMU の融合。
+- [M5.1 運動推定](/ja/jetson_mobile_robot_motion_estimation_vo_vio_lio)：VO/VIO/LIO、Fast-LIO2、オドメトリ。ここでは Fast-LIO2 は動作しません。
+- [M5.2 完全な SLAM](/ja/jetson_mobile_robot_complete_slam_loop_closure_optimization)：ループ閉じ込み、姿勢グラフ、グローバル最適化。
+- [M5.5 地図管理とナビゲーションインターフェース](/ja/jetson_mobile_robot_map_management_relocalization_navigation_interface)：コースの引き継ぎ用に予定された章で、レッスン本文は未完成です。このモジュールでは実行可能な2Dワークフローを提供します。
+- [M4.2 追跡](/ja/jetson_mobile_robot_multi_object_tracking)：任意の視覚・複数物体への拡張。
 
 | 項目 | コースの基準環境 |
 | --- | --- |

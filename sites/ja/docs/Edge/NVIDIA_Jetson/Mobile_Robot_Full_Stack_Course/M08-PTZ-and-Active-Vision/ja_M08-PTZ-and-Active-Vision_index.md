@@ -16,7 +16,7 @@ last_update:
 
 # M8 実行レイヤー：ジンバルとアクティブビジョン
 
-[英語](M08-PTZ-and-Active-Vision_index.md)
+[英語](/ja/jetson_mobile_robot_m_ptz_and_active_vision_overview)
 
 > 画像を受け取るだけでなく、どこを見るかを決めましょう。
 
@@ -30,7 +30,7 @@ last_update:
 
 | 章 | 中心となる問い | 成果 |
 | --- | --- | --- |
-| [8.1 ジンバルモーター制御とアクティブターゲット追跡](8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md) | 検出ボックスのずれはどのようにジンバルの角度指令に変換されるか？ | バナナ追跡の実行記録 |
+| [8.1 ジンバルモーター制御とアクティブターゲット追跡](/ja/jetson_mobile_robot_gimbal_motor_control_active_target) | 検出ボックスのずれはどのようにジンバルの角度指令に変換されるか？ | バナナ追跡の実行記録 |
 | 8.2 ジンバルとシャーシの協調およびビジュアルサーボ（作成中） | シャーシはターゲットの方向を向くだけでなく、どのように追従するか？ | ターゲット追従実験 |
 
 8.1 は単独で学習できます。USB カメラを備えた Jetson、位置フィードバック付きのサーボジンバル、検出可能なターゲットが必要です。8.2 では移動シャーシを追加し、ターゲットの追跡から追従へと機能を拡張します。
@@ -72,8 +72,8 @@ M08-PTZ-and-Active-Vision/
 
 ## 関連情報
 
-- [8.1 ジンバルモーター制御とアクティブターゲット追跡](8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md)
-- [コース概要](../Mobile_Robot_Full_Stack_Course_index.md)
+- [8.1 ジンバルモーター制御とアクティブターゲット追跡](/ja/jetson_mobile_robot_gimbal_motor_control_active_target)
+- [コース概要](/ja/jetson_mobile_robot_course_overview)
 
 ---
 

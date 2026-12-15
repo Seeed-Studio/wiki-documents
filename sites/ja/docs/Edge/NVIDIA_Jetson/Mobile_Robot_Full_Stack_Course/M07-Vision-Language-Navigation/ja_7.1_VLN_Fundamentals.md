@@ -16,7 +16,7 @@ last_update:
 
 # 7.1 視覚言語ナビゲーション入門
 
-[英語](7.1_VLN_Fundamentals.md)
+[英語](/ja/jetson_mobile_robot_vln_fundamentals)
 
 「部屋の中の冷蔵庫を見つけ、そのそばで停止してください」。この指示は、ロボットに地図上の座標も、曲がる場所を順に示した経路も与えません。ロボットはカメラ画像から目標を探し、どのように近づくかを選び、いつ停止するかを判断する必要があります。この章では、このタスクを通じて視覚言語ナビゲーションを紹介します。
 
@@ -224,7 +224,7 @@ $L_i$は開始地点から有効な目標領域までの通行可能な最短経
 - [VLN-CEの公式実装](https://github.com/jacobkrantz/VLN-CE)：連続環境におけるナビゲーション。
 - [LightNav-0の論文](https://arxiv.org/html/2608.30935v2)：このモジュールで使用するアルゴリズム。
 
-[M7に戻る](M07-Vision-Language-Navigation_index.md) · [7.2 LightNav-0を理解する](7.2_Semantic_Grounding_and_Learned_VLN.md)
+[M7に戻る](/ja/jetson_mobile_robot_vision_language_navigation_overview) · [7.2 LightNav-0を理解する](/ja/jetson_mobile_robot_semantic_grounding_learned_vln)
 
 ---
 

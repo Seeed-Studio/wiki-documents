@@ -26,22 +26,22 @@ M3 proporciona sensores y odometría continua; M5 establece mapas; M6 los utiliz
 
 | Lección | Principios | Práctica/entregables |
 | --- | --- | --- |
-| [6.1 Configuración de Nav2](6.1_Nav2_Setup_and_Configuration.md) | TF, EKF, AMCL, ciclo de vida, árboles de comportamiento | Mapeo en vivo, guardado/recarga, navegación condicionada a la relocalización |
-| [6.2 Algoritmos de planificación](6.2_Global_and_Local_Path_Planning.md) | Dijkstra/A*/Theta*, DWB/MPPI/RPP, mapas de costes | Comparación en una escena fija, control local aislado, fallos |
-| [6.3 Obstáculos y predicción](6.3_Dynamic_Obstacle_Avoidance_and_Pedestrian_Prediction.md) | RANSAC para el suelo, agrupamiento, teoría de seguimiento/predicción | Visualización de puntos/cajas detectados y trayectorias; extensiones de predicción |
-| [6.4 Fundamentos multirrobot](6.4_Multi-Robot_Collaboration_and_Formation_Navigation.md) | DDS, espacios de nombres/TF, líder-seguidor, gestión de fallos | Comunicación y geometría de objetivos sin conexión; integración de dos robots pendiente |
+| [6.1 Configuración de Nav2](/es/jetson_mobile_robot_nav_setup_configuration) | TF, EKF, AMCL, ciclo de vida, árboles de comportamiento | Mapeo en vivo, guardado/recarga, navegación condicionada a la relocalización |
+| [6.2 Algoritmos de planificación](/es/jetson_mobile_robot_global_local_path_planning) | Dijkstra/A*/Theta*, DWB/MPPI/RPP, mapas de costes | Comparación en una escena fija, control local aislado, fallos |
+| [6.3 Obstáculos y predicción](/es/jetson_mobile_robot_dynamic_obstacle_avoidance_pedestrian_prediction) | RANSAC para el suelo, agrupamiento, teoría de seguimiento/predicción | Visualización de puntos/cajas detectados y trayectorias; extensiones de predicción |
+| [6.4 Fundamentos multirrobot](/es/jetson_mobile_robot_multi_robot_collaboration_formation_navigation) | DDS, espacios de nombres/TF, líder-seguidor, gestión de fallos | Comunicación y geometría de objetivos sin conexión; integración de dos robots pendiente |
 
 Una hora de clase por lección, con preparación previa. Las descargas, los ajustes repetidos, la evaluación completa de la predicción y el trabajo con hardware se realizan antes o después de clase. Los textos de las cuatro lecciones contienen principios, fórmulas, ilustraciones, instrucciones y criterios de evaluación, sin presentar la integración planificada como un resultado medido.
 
 ## Requisitos previos y entorno
 
-- [M1.4 ROS 2](../M01-Platform-and-Dev-Environment/1.4_Getting_Started_with_ROS2_Humble.md): nodos/temas/acciones/lanzamiento.
-- [M3.1 LiDAR](../M03-LiDAR-and-Multi-Sensor-Fusion/3.1_LiDAR_Integration_and_Point_Cloud_Preprocessing.md): formatos de puntos/parámetros extrínsecos.
-- [M3.4 EKF](../M03-LiDAR-and-Multi-Sensor-Fusion/3.4_EKF_and_State_Estimation.md): fusión de ruedas/IMU.
-- [M5.1 estimación del movimiento](../M05-3D-Reconstruction-and-SLAM/5.1_Motion_Estimation_VO_VIO_LIO.md): VO/VIO/LIO, Fast-LIO2 y odometría; Fast-LIO2 no se ejecuta aquí.
-- [M5.2 SLAM completo](../M05-3D-Reconstruction-and-SLAM/5.2_Complete_SLAM_Loop_Closure_and_Optimization.md): cierre de bucle, grafos de poses y optimización global.
-- [M5.5 gestión de mapas e interfaces de navegación](../M05-3D-Reconstruction-and-SLAM/5.5_Map_Management_Relocalization_and_Navigation_Interface.md): capítulo reservado para la transición del curso, con el texto de la lección pendiente; este módulo proporciona el flujo de trabajo 2D ejecutable.
-- [M4.2 seguimiento](../M04-AI-Vision-And-Edge-Acceleration/4.2_Multi-Object_Tracking.md): extensiones opcionales de visión/múltiples objetos.
+- [M1.4 ROS 2](/es/jetson_mobile_robot_getting_started_ros_humble): nodos/temas/acciones/lanzamiento.
+- [M3.1 LiDAR](/es/jetson_mobile_robot_lidar_integration_point_cloud_preprocessing): formatos de puntos/parámetros extrínsecos.
+- [M3.4 EKF](/es/jetson_mobile_robot_ekf_state_estimation): fusión de ruedas/IMU.
+- [M5.1 estimación del movimiento](/es/jetson_mobile_robot_motion_estimation_vo_vio_lio): VO/VIO/LIO, Fast-LIO2 y odometría; Fast-LIO2 no se ejecuta aquí.
+- [M5.2 SLAM completo](/es/jetson_mobile_robot_complete_slam_loop_closure_optimization): cierre de bucle, grafos de poses y optimización global.
+- [M5.5 gestión de mapas e interfaces de navegación](/es/jetson_mobile_robot_map_management_relocalization_navigation_interface): capítulo reservado para la transición del curso, con el texto de la lección pendiente; este módulo proporciona el flujo de trabajo 2D ejecutable.
+- [M4.2 seguimiento](/es/jetson_mobile_robot_multi_object_tracking): extensiones opcionales de visión/múltiples objetos.
 
 | Elemento | Configuración de referencia del curso |
 | --- | --- |

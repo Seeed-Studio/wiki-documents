@@ -16,7 +16,7 @@ last_update:
 
 # 6.2 グローバルおよびローカル経路計画アルゴリズム
 
-[前へ：Nav2 のセットアップ](6.1_Nav2_Setup_and_Configuration.md) | [次へ：LiDAR 障害物](6.3_Dynamic_Obstacle_Avoidance_and_Pedestrian_Prediction.md)
+[前へ：Nav2 のセットアップ](/ja/jetson_mobile_robot_nav_setup_configuration) | [次へ：LiDAR 障害物](/ja/jetson_mobile_robot_dynamic_obstacle_avoidance_pedestrian_prediction)
 
 グローバル計画は、既知の地図上で通過する経路を選択します。ローカル制御は、現在の状態、参照経路、周辺の観測情報を使って、実行可能な速度を繰り返し選択します。このレッスンでは、複数の部屋がある地図と地図にない障害物を使い、両者を個別に検証します。
 

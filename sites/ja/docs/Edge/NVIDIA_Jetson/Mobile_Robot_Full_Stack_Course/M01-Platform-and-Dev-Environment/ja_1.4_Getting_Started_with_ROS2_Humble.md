@@ -709,7 +709,7 @@ ros2 topic pub --once /robot/cmd std_msgs/String "data: 'LED:ON'"
 ```bash
 # [J501 local terminal - terminal 2] Send a greeting (same as command 3 in the console's CMD_MAP)
 ros2 topic pub --once /robot/cmd std_msgs/String "data: 'SAY:你好J501，我是Host PC'"
-
+```
 
 **実際の出力（ターミナル 1 がコマンドを受信）：**
 

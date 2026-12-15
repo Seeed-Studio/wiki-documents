@@ -16,7 +16,7 @@ last_update:
 
 # 6.1 Instalação e configuração do ROS 2 Nav2
 
-[Visão geral do M6](M06-Localization-Navigation-and-Path-Planning_index.md) | [Próximo: planejamento de trajetória](6.2_Global_and_Local_Path_Planning.md)
+[Visão geral do M6](/pt-br/jetson_mobile_robot_m_localization_navigation_and_path_planning_overview) | [Próximo: planejamento de trajetória](/pt-br/jetson_mobile_robot_global_local_path_planning)
 
 O M3 estabeleceu sensores, transformações e odometria contínua; o M5 estabeleceu o SLAM. Esta aula conecta esses resultados à navegação: adquirir observações do laser, construir e salvar um mapa, reiniciar, relocalizar com AMCL e, em seguida, deixar o Nav2 planejar e controlar o chassi.
 
@@ -32,11 +32,11 @@ São fornecidos programas de simulação e resultados registrados. Os experiment
 
 | Pré-requisito | Capacidade reutilizada |
 | --- | --- |
-| [M3.1 Integração do LiDAR](../M03-LiDAR-and-Multi-Sensor-Fusion/3.1_LiDAR_Integration_and_Point_Cloud_Preprocessing.md) | Formato dos pontos, alcance, parâmetros extrínsecos |
-| [M3.4 EKF](../M03-LiDAR-and-Multi-Sensor-Fusion/3.4_EKF_and_State_Estimation.md) | Fusão de rodas e IMU e odometria contínua |
-| [M5.1 Estimativa de movimento](../M05-3D-Reconstruction-and-SLAM/5.1_Motion_Estimation_VO_VIO_LIO.md) | VO/VIO/LIO, requisitos de entrada do Fast-LIO2, odometria contínua |
-| [M5.2 SLAM completo](../M05-3D-Reconstruction-and-SLAM/5.2_Complete_SLAM_Loop_Closure_and_Optimization.md) | Fechamento de loop, grafos de poses, otimização do mapa global |
-| [M5.5 Gerenciamento de mapas e interfaces de navegação](../M05-3D-Reconstruction-and-SLAM/5.5_Map_Management_Relocalization_and_Navigation_Interface.md) | Capítulo reservado para a transição, com o texto da aula pendente; esta aula fornece um fluxo de trabalho 2D executável |
+| [M3.1 Integração do LiDAR](/pt-br/jetson_mobile_robot_lidar_integration_point_cloud_preprocessing) | Formato dos pontos, alcance, parâmetros extrínsecos |
+| [M3.4 EKF](/pt-br/jetson_mobile_robot_ekf_state_estimation) | Fusão de rodas e IMU e odometria contínua |
+| [M5.1 Estimativa de movimento](/pt-br/jetson_mobile_robot_motion_estimation_vo_vio_lio) | VO/VIO/LIO, requisitos de entrada do Fast-LIO2, odometria contínua |
+| [M5.2 SLAM completo](/pt-br/jetson_mobile_robot_complete_slam_loop_closure_optimization) | Fechamento de loop, grafos de poses, otimização do mapa global |
+| [M5.5 Gerenciamento de mapas e interfaces de navegação](/pt-br/jetson_mobile_robot_map_management_relocalization_navigation_interface) | Capítulo reservado para a transição, com o texto da aula pendente; esta aula fornece um fluxo de trabalho 2D executável |
 
 Uma hora de aula preparada abrange a arquitetura, uma execução de mapeamento e navegação e uma revisão. O download de dependências e os ajustes repetidos devem ser feitos antes da aula ou em atividades posteriores.
 

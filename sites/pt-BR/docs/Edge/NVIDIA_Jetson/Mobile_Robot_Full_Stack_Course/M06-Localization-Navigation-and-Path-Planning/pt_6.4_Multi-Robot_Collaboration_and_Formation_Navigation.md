@@ -16,7 +16,7 @@ last_update:
 
 # 6.4 Colaboração multirrobô e navegação em formação
 
-[Anterior: desvio de obstáculos](6.3_Dynamic_Obstacle_Avoidance_and_Pedestrian_Prediction.md) | [Visão geral do M6](M06-Localization-Navigation-and-Path-Planning_index.md)
+[Anterior: desvio de obstáculos](/pt-br/jetson_mobile_robot_dynamic_obstacle_avoidance_pedestrian_prediction) | [Visão geral do M6](/pt-br/jetson_mobile_robot_m_localization_navigation_and_path_planning_overview)
 
 Sistemas multirrobô acrescentam comunicação, coordenadas compartilhadas, atribuição de tarefas e tratamento local de falhas à navegação de um único robô. Esta lição usa a geometria líder-seguidor para estabelecer esses fundamentos.
 

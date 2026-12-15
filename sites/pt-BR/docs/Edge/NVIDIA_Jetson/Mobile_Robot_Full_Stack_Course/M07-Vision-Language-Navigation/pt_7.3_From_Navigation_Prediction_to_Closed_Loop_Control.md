@@ -16,7 +16,7 @@ last_update:
 
 # 7.3 Executando a demonstração de navegação LightNav no Jetson
 
-[Inglês](7.3_From_Navigation_Prediction_to_Closed_Loop_Control.md)
+[Inglês](/pt-br/jetson_mobile_robot_navigation_prediction_closed_loop_control)
 
 Os capítulos anteriores explicaram como o LightNav gera trajetórias a partir de imagens e de uma instrução. Aqui você executará a simulação do chassi em um AGX Orin já preparado, solicitará que ele encontre uma geladeira e observará as previsões, o movimento e as novas imagens da câmera sendo atualizados em um ciclo.
 
@@ -124,7 +124,7 @@ A saída de inicialização ou o campo de saída de `status` identifica o diret�
 
 Verifique, nessa ordem, se os serviços estão prontos, a conectividade do navegador, as respostas do modelo e o movimento real. A implantação inicial, a preparação dos recursos e outros diagnósticos estão no [Guia de laboratório completo](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/7.3_From_Navigation_Prediction_to_Closed_Loop_Control/LAB_GUIDE.md).
 
-[7.2 Entendendo o LightNav-0](7.2_Semantic_Grounding_and_Learned_VLN.md) · [Voltar para M7](M07-Vision-Language-Navigation_index.md)
+[7.2 Entendendo o LightNav-0](/pt-br/jetson_mobile_robot_semantic_grounding_learned_vln) · [Voltar para M7](/pt-br/jetson_mobile_robot_vision_language_navigation_overview)
 
 ---
 
