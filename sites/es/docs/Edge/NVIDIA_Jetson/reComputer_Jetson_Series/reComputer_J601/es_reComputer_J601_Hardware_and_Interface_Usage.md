@@ -1,5 +1,5 @@
 ---
-description: Conecta y comprueba cámaras USB, Ethernet y GMSL, dispositivos CAN y serie, y módulos de expansión en el sistema completo reComputer J601.
+description: Conecta y comprueba dispositivos USB, Ethernet, cámaras GMSL, CAN, dispositivos serie y módulos de expansión en el sistema completo reComputer J601.
 title: Hardware y E/S de reComputer J601
 keywords:
   - reComputer J601
@@ -26,27 +26,20 @@ import {recomputerJ601DocNav} from '@site/src/data/jetson/productDocNavigation';
 
 <div className="jetson-product-page">
 
-El sistema completo reComputer J601 utiliza la placa portadora J601. Esta página explica cómo conectar periféricos y comprobar las interfaces del equipo ensamblado. Para conocer las opciones de configuración, las especificaciones, los requisitos de alimentación y el proceso completo de flasheo, consulta [Inicio rápido](/es/jetson/recomputer_j601/getting_started/).
+El sistema completo reComputer J601 utiliza la placa portadora J601. Esta página explica cómo conectar periféricos y comprobar las interfaces del equipo ensamblado. Para conocer las opciones de configuración, las especificaciones, los requisitos de alimentación y el proceso completo de flasheo, consulta la [Guía de inicio rápido](/es/jetson/recomputer_j601/getting_started/).
 
 El módulo instalado determina las conexiones disponibles: **J6015 / T5000 admite cuatro puertos 10GbE y cuatro interfaces CAN aisladas; J6014 / T4000 admite tres puertos 10GbE y dos interfaces CAN aisladas**.
 
 ## Descripción general del hardware
 
-<div className="jetson-product-hardware-gallery">
+<div className="jetson-product-hardware-gallery jetson-product-hardware-gallery--two">
   <figure>
-    {/* TODO: Add the J601 complete-system front-view image when uploaded. */}
-    <div style={{aspectRatio: '16 / 9'}} aria-hidden="true" />
-    <figcaption>Vista frontal</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/other/J601-side1.png" alt="reComputer J601 side 1" loading="lazy" />
+    <figcaption>Lado 1</figcaption>
   </figure>
   <figure>
-    {/* TODO: Add the J601 complete-system rear-view image when uploaded. */}
-    <div style={{aspectRatio: '16 / 9'}} aria-hidden="true" />
-    <figcaption>Vista posterior</figcaption>
-  </figure>
-  <figure>
-    {/* TODO: Add the J601 complete-system side-view image when uploaded. */}
-    <div style={{aspectRatio: '16 / 9'}} aria-hidden="true" />
-    <figcaption>Vista lateral</figcaption>
+    <img src="https://files.seeedstudio.com/wiki/other/J601-side2.png" alt="reComputer J601 side 2" loading="lazy" />
+    <figcaption>Lado 2</figcaption>
   </figure>
 </div>
 
@@ -59,11 +52,11 @@ El módulo instalado determina las conexiones disponibles: **J6015 / T5000 admit
 | Conectar una red cableada | [Ethernet](#Ethernet) |
 | Conectar cámaras GMSL | [Cámaras GMSL](#GMSL-cámaras) |
 | Conectar controladores de robots | [CAN](#CAN) e [Interfaces serie](#interfaces-serie) |
-| Conectar sensores y audio | [E/S de sensores y audio](#sensor-E/S-y-audio) |
+| Conectar sensores y audio | [E/S de sensores y audio](#sensor-io-y-audio) |
 | Comprobar el almacenamiento o añadir conectividad inalámbrica | [Almacenamiento y expansión](#almacenamiento-y-expansión) |
 | Comprobar los indicadores de estado o volver a flashear | [Indicadores y recuperación](#indicadores-y-recuperación) |
 
-Apaga el sistema y desconecta la fuente de alimentación antes de cablear los conectores o instalar módulos de expansión. Los nombres de conectores como **J4** y **J31** que aparecen a continuación identifican los conectores internos de la placa portadora. Utiliza las etiquetas de la carcasa para las conexiones externas y los diagramas de pines de la placa portadora enlazados para el cableado interno.
+Apaga el sistema y desconecta su fuente de alimentación antes de cablear los conectores o instalar módulos de expansión. Los nombres de conectores como **J4** y **J31** que aparecen a continuación identifican los conectores internos de la placa portadora. Utiliza las etiquetas de la carcasa para las conexiones externas y las asignaciones de pines de la placa portadora enlazadas para el cableado interno.
 
 ## Alimentación y pantalla
 
@@ -83,7 +76,7 @@ Utiliza un cable USB de **datos** para depurar o flashear. Los puertos Debug y D
 
 ### Comprobar periféricos USB
 
-Conecta el periférico a un puerto tipo A y, a continuación, comprueba la enumeración y la velocidad negociada en el J601:
+Conecta el periférico a un puerto tipo A y comprueba la enumeración y la velocidad negociada en el J601:
 
 ```bash
 lsusb
@@ -91,7 +84,7 @@ lsusb -t
 lsblk -f
 ```
 
-`lsblk -f` ayuda a identificar los dispositivos de almacenamiento USB. Para realizar una prueba de rendimiento con un archivo temporal, sigue la [prueba de velocidad USB del J601](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#USB-32-prueba-de-velocidad).
+`lsblk -f` ayuda a identificar los dispositivos de almacenamiento USB. Para realizar una prueba de rendimiento con archivos temporales, sigue la [prueba de velocidad USB del J601](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#USB-32-prueba-de-velocidad).
 
 ### Consola de depuración
 
@@ -130,7 +123,7 @@ iperf3 -c <server_ip> -B <bind_ip>
 iperf3 -c <server_ip> -B <bind_ip> -R
 ```
 
-El rendimiento depende de la velocidad de enlace negociada, el cable, el sistema remoto y la carga de trabajo de la prueba. Consulta la [guía Ethernet de la placa portadora](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#Ethernet) para ver resultados de referencia.
+El rendimiento depende de la velocidad de enlace negociada, el cable, el sistema remoto y la carga de trabajo de la prueba. Consulta la [guía de Ethernet de la placa portadora](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#Ethernet) para ver resultados de referencia.
 
 ## Cámaras GMSL
 
@@ -142,7 +135,7 @@ Con la alimentación desconectada, conecta las cámaras a los conectores de expa
 ls /dev/video*
 ```
 
-La inicialización de la cámara y la configuración del flujo dependen del modelo del sensor. Consulta la [guía GMSL del J601](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#GMSL) para conocer las cámaras compatibles, la configuración de los controladores y los comandos de captura, incluido el ejemplo de Orbbec Gemini 335Lg.
+La inicialización de la cámara y la configuración de la transmisión dependen del modelo del sensor. Consulta la [guía GMSL del J601](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#GMSL) para conocer las cámaras compatibles, la configuración de los controladores y los comandos de captura, incluido el ejemplo de Orbbec Gemini 335Lg.
 
 ## CAN
 
@@ -161,11 +154,11 @@ ip -details link show type can
 | CAN2 | J28 | GND | CAN_L | CAN_H | 5V |
 | CAN3 | J25 | GND | CAN_L | CAN_H | 5V |
 
-Conecta CAN_H, CAN_L y tierra con sus correspondientes señales al cablear un par de prueba, y coloca una resistencia de terminación de 120 Ω en ambos extremos del bus. El pin 4 de cada conector es una **salida de alimentación de 5 V**. Consulta la [guía CAN del J601](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#CAN) para conocer los GPIO de control de terminación, la configuración de CAN FD y el script de prueba completo.
+Conecta entre sí CAN_H, CAN_L y tierra al cablear un par de prueba, y coloca una resistencia de terminación de 120 Ω en cada extremo del bus. El pin 4 de cada conector es una **salida de alimentación de 5 V**. Consulta la [guía CAN del J601](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#CAN) para conocer los GPIO de control de terminación, la configuración de CAN FD y el script de prueba completo.
 
 ### Prueba de CAN clásico
 
-Conecta CAN0 y CAN1 como se describe arriba; después, instala las utilidades y configura ambas interfaces a 500 kbit/s:
+Conecta CAN0 y CAN1 como se describe arriba, instala las utilidades y configura ambas interfaces a 500 kbit/s:
 
 ```bash
 sudo apt update
@@ -190,27 +183,27 @@ Envía una trama desde CAN0 en otro terminal:
 cansend can0 123#DEADBEEF
 ```
 
-El terminal receptor debería mostrar el ID de trama `123` con la carga útil `DE AD BE EF`.
+El terminal receptor debería mostrar el identificador de trama `123` con la carga útil `DE AD BE EF`.
 
 ## Interfaces serie
 
 | Interfaz | Referencia de la placa portadora | Dispositivo Linux / configuración |
 | --- | --- | --- |
-| DB9 RS-232/422/485 | J2 | `/dev/ttyAMA9`; selecciona el modo de hardware correspondiente antes de comunicarte |
+| DB9 RS-232/422/485 | J2 | `/dev/ttyAMA9`; selecciona el modo de hardware correspondiente antes de iniciar la comunicación |
 | RS-485 aislado dedicado | J24 | Sigue la configuración y la prueba del puerto en la guía de RS-485 dedicado |
 | UART | Conector JST | `/dev/ttyTHS1`, 115200 baudios en el ejemplo de referencia |
 
 ### DB9 RS-232 / RS-422 / RS-485
 
-Las asignaciones de pines del DB9 cambian según el modo de comunicación seleccionado. Con la alimentación desconectada, ajusta el interruptor de modo de la placa portadora y cablea el dispositivo externo según las [instrucciones de pines y modos del DB9](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#DB9). Esa guía también proporciona el comando para habilitar el transceptor y las pruebas de terminal para cada modo.
+Las asignaciones de pines del DB9 cambian según el modo de comunicación seleccionado. Con la alimentación desconectada, ajusta el interruptor de modo de la placa portadora y cablea el dispositivo externo según las [instrucciones de asignación de pines y modos del DB9](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#DB9). Esa guía también proporciona el comando para habilitar el transceptor y las pruebas de terminal para cada modo.
 
 ### RS-485 dedicado
 
-La conexión RS-485 dedicada es independiente del puerto DB9. Consulta la [guía de cableado y configuración de RS-485 J24](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#RS485) para conocer la asignación de pines, la configuración del transceptor y la prueba de envío y recepción.
+La conexión RS-485 dedicada es independiente del puerto DB9. Consulta la [guía de cableado y configuración del RS-485 J24](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#RS485) para conocer la asignación de pines, la configuración del transceptor y la prueba de envío y recepción.
 
 ### UART
 
-Para un adaptador USB a TTL compatible, cruza **TX con RX**, **RX con TX** y conecta **GND con GND**. Comprueba la tensión de señal y la asignación de pines antes de realizar el cableado. La [guía UART del J601](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#UART) incluye una prueba serie en Python que utiliza `/dev/ttyTHS1`.
+Para un adaptador USB a TTL compatible, cruza **TX con RX**, **RX con TX** y conecta **GND con GND**. Comprueba la tensión de la señal y la asignación de pines antes de realizar el cableado. La [guía UART del J601](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#UART) incluye una prueba serie en Python que utiliza `/dev/ttyTHS1`.
 
 ## E/S de sensores y audio
 
@@ -222,7 +215,7 @@ Para un adaptador USB a TTL compatible, cruza **TX con RX**, **RX con TX** y con
 | 4× GPO | J17 | Salidas digitales de 3,3 V; [cableado y comandos GPIO](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#GPIO-GPIGPO) |
 | Audio analógico | Entrada / salida de audio | Entrada de micrófono y salida de audio en la carcasa |
 
-El esquema del J601 V1.0 identifica **GPO como J17** e **I2S como J14**. Comprueba las etiquetas de los conectores según la revisión de tu placa antes de realizar el cableado.
+El esquema del J601 V1.0 identifica **GPO como J17** e **I2S como J14**. Confirma las etiquetas de los conectores según la revisión de tu placa antes de realizar el cableado.
 
 Para enumerar los buses I2C y comprobar las asignaciones GPIO en el dispositivo de destino:
 
@@ -232,7 +225,7 @@ i2cdetect -l
 gpioinfo
 ```
 
-Utiliza los diagramas de pines enlazados para identificar el bus, el chip GPIO y la línea correctos antes de acceder a un dispositivo conectado.
+Utiliza las asignaciones de pines enlazadas para identificar el bus, el chip GPIO y la línea correctos antes de acceder a un dispositivo conectado.
 
 ## Almacenamiento y expansión
 
@@ -245,17 +238,17 @@ lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
 findmnt /
 ```
 
-Para instalar el sistema operativo, sigue [Flashear JetPack](/es/jetson/recomputer_j601/getting_started/#flashear-JetPack).
+Para instalar el sistema operativo, sigue las instrucciones de [Flashear JetPack](/es/jetson/recomputer_j601/getting_started/#flashear-JetPack).
 
 ### Wi-Fi y Bluetooth
 
-La ranura interna **M.2 Key E** admite un **módulo M.2 2230 Wi-Fi/Bluetooth** compatible. Instala el módulo y conecta sus antenas con la alimentación desconectada. Los controladores y el firmware dependen del módulo.
+La ranura interna **M.2 Key E** admite un **módulo Wi-Fi/Bluetooth M.2 2230** compatible. Instala el módulo y conecta sus antenas con la alimentación desconectada. Los controladores y el firmware dependen del módulo.
 
-La [guía de Wi-Fi/Bluetooth del J601](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#m2-key-e) incluye un ejemplo con RTL8822CE. Aplica esos comandos de firmware solo cuando ese módulo esté instalado.
+La [guía Wi-Fi/Bluetooth del J601](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#M2-Key-E) incluye un ejemplo con RTL8822CE. Ejecuta esos comandos de firmware únicamente cuando ese módulo esté instalado.
 
 ### Conectividad celular
 
-La ranura interna **M.2 Key B** admite **módulos 4G/5G** compatibles. El funcionamiento celular también requiere antenas adecuadas, una SIM y un plan de servicio cuando corresponda, así como controladores y configuración específicos del módulo. Consulta la [guía de módulos celulares del J601](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#módulo-5g-m2-key-b) para conocer la instalación de referencia y el procedimiento con comandos AT.
+La ranura interna **M.2 Key B** admite **módulos 4G/5G** compatibles. El funcionamiento celular también requiere antenas adecuadas, una SIM o un plan de servicio cuando corresponda, y controladores y configuración específicos del módulo. Consulta la [guía del módulo celular J601](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#módulo-5g-m2-key-b) para conocer la instalación de referencia y el procedimiento con comandos AT.
 
 ## Indicadores y recuperación
 
