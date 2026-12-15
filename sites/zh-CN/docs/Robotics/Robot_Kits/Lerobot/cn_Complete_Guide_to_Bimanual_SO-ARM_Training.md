@@ -556,8 +556,8 @@ lerobot-rollout \
     right_wrist: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30}
   }' \
   --dataset.no_stamp=true \
-  --dataset.repo_id=seeed_eval/eval_bimanual_so101_task8 \
-  --dataset.root=seeed_eval/eval_bimanual_so101_task8 \
+  --dataset.repo_id=seeed_eval/rollout_bimanual_so101_task8 \
+  --dataset.root=seeed_eval/rollout_bimanual_so101_task8 \
   --dataset.push_to_hub=false \
   --dataset.num_episodes=10 \
   --dataset.single_task="Pick the cube with left arm and hand it to right arm" \
@@ -588,7 +588,7 @@ lerobot-rollout \
     right_wrist: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30}
   }' \
   --dataset.no_stamp=true \
-  --dataset.repo_id=${HF_USER}/eval_bimanual_so101_task \
+  --dataset.repo_id=${HF_USER}/rollout_bimanual_so101_task \
   --dataset.push_to_hub=true \
   --dataset.num_episodes=10 \
   --dataset.single_task="Pick the cube with left arm and hand it to right arm" \

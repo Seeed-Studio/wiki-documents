@@ -680,19 +680,11 @@ ENABLED_JOINTS = ["joint1"]  # 仅使能 joint1
 
 用手推动 B601-RS 的末端手柄，可以体验两种手感：案例 11 中，推得越快，阻尼越明显；案例 12 中，将手柄推离起始位置后，即使停住，也能感到朝起点回拉的力。
 
-**准备示例。** 在连接机械臂的 Linux 电脑上打开终端，进入平时存放项目的目录，单独下载包含这两个案例的 SDK 分支。后续命令都在新目录中运行。
-
-```bash
-git clone --branch codex/cartesian-damping https://github.com/Seeed-Projects/reBotArm_control_py.git reBotArm_control_py_demos
-cd reBotArm_control_py_demos
-uv sync --locked
-```
-
 :::caution 实机启动前
-完成前文的 CAN 配置和零点标定，退出其他电机控制程序。使用空夹爪，清空拖动和回零路径，并在零位备好支撑。预检和启动时都要托稳机械臂；拖动中也要能随时承接重量。
+完成前文的 CAN 配置和零点标定，退出其他电机控制程序。使用空夹爪，清空拖动和回零路径，并在零位备好支撑。启动前托稳机械臂，拖动中随时准备承接重量。
 :::
 
-每个案例都分为**只读预检**和**启动拖动**两步。默认接口为 `can0`；如果实际接在 `can1`，请在预检和启动命令末尾都加上 `--channel can1`。预检会读取约 1 秒的六轴反馈。看到「只读反馈通过」并正常退出后，再运行启动命令。读不到反馈时，先核对电源和 CAN 接口；若提示关节偏移超过 0.5°，托稳后重新预检。
+两个案例默认使用 `can0`。如果机械臂接在 `can1`，请在启动命令末尾加上 `--channel can1`。
 
 <div className="rebot-step-flow">
 <section className="rebot-step-item rebot-step-item--caution">
@@ -701,16 +693,10 @@ uv sync --locked
 <h4>手动拖动，比较快推和慢推的阻力</h4>
 <p className="rebot-step-label">Demo 11 · 11_rs_hand_guided_damping.py</p>
 
-先托稳手柄，运行预检：
+托稳手柄，在终端运行以下命令启动拖动：
 
 ```bash
-uv run python example/11_rs_hand_guided_damping.py --preflight
-```
-
-预检通过后，启动案例：
-
-```bash
-uv run python example/11_rs_hand_guided_damping.py
+.venv/bin/python example/11_rs_hand_guided_damping.py
 ```
 
 1. 等终端显示「手动拖动已就绪」和 `ON`。握住手柄，沿同一方向慢慢推一小段，停稳后，再稍快地重复同一动作。
@@ -726,16 +712,10 @@ uv run python example/11_rs_hand_guided_damping.py
 <h4>轻推手柄，观察末端回到参考位姿</h4>
 <p className="rebot-step-label">Demo 12 · 12_rs_cartesian_impedance.py</p>
 
-把手柄托在关节活动范围内、四周有空间的位置，运行预检：
+在关节活动范围内选一个四周有空间的位置，托稳手柄。在 Linux 图形桌面的终端中运行以下命令，打开阻抗调参窗口：
 
 ```bash
-uv run python example/12_rs_cartesian_impedance.py --preflight
-```
-
-预检通过后，保持这个姿势，启动案例：
-
-```bash
-uv run python example/12_rs_cartesian_impedance.py
+.venv/bin/python example/12_rs_cartesian_impedance.py --ui
 ```
 
 1. 看到「已将当前末端位置和姿态设为弹簧参考」和「手动拖动已就绪」后，记住此时手柄的位置和朝向。
@@ -743,7 +723,7 @@ uv run python example/12_rs_cartesian_impedance.py
 3. 逐渐撤去推力，手保持在能托住机械臂的位置。观察手柄是否向起点移动、毫米数是否减小。若终端持续显示「已达力矩限幅」，下一次把推动距离缩短。
 4. 要换一个起点，停稳后输入 `off` 并回车。托住手柄移到新位置，停稳后输入 `on` 并回车。再轻推一次，此时手柄会朝新起点回拉。
 
-如果使用 Linux 图形桌面，可以在启动命令末尾加 `--ui`，在窗口中实时查看偏差和力矩限幅状态。需要比较多次回位的结果时，可在退出后查看 `logs/rs_cartesian_impedance_*.csv` 中的 `position_error_mm` 和 `orientation_error_deg`。
+在调参窗口中可以实时查看偏差和力矩限幅状态。需要比较多次回位的结果时，可在退出后查看 `logs/rs_cartesian_impedance_*.csv` 中的 `position_error_mm` 和 `orientation_error_deg`。
 
 </div>
 </section>
