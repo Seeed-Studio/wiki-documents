@@ -193,7 +193,7 @@ Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，采用经典的
 
 **重启当前程序。** 如果正在运行的程序支持软件复位，短按并松开 **R** 即可重启。
 
-没有看到驱动器？请参阅[找不到 XIAO035BOOT 怎么办？](#找不到-xiao035boot)。
+没有看到驱动器？请参阅[找不到 XIAO035BOOT 怎么办？](#xiao035boot-not-found)。
 
 :::
 
@@ -215,7 +215,7 @@ Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，采用经典的
 
 **步骤 1.** 解压 ZIP 文件，并在 Arduino IDE 中打开 `OnboardRGB.ino`。该示例包含其 WS2812 驱动程序，并使用上面安装的开发板支持包。
 
-**步骤 2.** 按照<a href="#使用-r-按钮上传">使用 R 按钮进入上传模式</a>中的步骤上传程序。
+**步骤 2.** 按照<a href="#upload-with-r-button">使用 R 按钮进入上传模式</a>中的步骤上传程序。
 
 RGB LED 在红色、绿色、蓝色和白色之间渐变。独立的绿色用户 LED 继续闪烁。
 
@@ -229,7 +229,7 @@ RGB LED 在红色、绿色、蓝色和白色之间渐变。独立的绿色用户
 
 - **步骤 2.** 下载并解压 <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XiaoCh32x035_BatteryVoltage.zip" download="XiaoCh32x035_BatteryVoltage.zip">Arduino 电池电压示例 ZIP 文件</a>，然后在 Arduino IDE 中打开 `XiaoCh32x035_BatteryVoltage.ino`。保留解压后的文件夹结构，使 `.ino` 和 `.h` 文件位于同一个程序文件夹中。
 
-  在 Arduino IDE 中，选择 **Tools > USB support (if available) > USB CDC Serial (default)**，然后按照[使用 R 按钮进入上传模式](#使用-r-按钮上传)中的步骤操作。
+  在 Arduino IDE 中，选择 **Tools > USB support (if available) > USB CDC Serial (default)**，然后按照[使用 R 按钮进入上传模式](#upload-with-r-button)中的步骤操作。
 
 <details>
 <summary>XiaoCh32x035_BatteryVoltage.ino</summary>
@@ -606,7 +606,7 @@ void loop() {
 
 </details>
 
-按照[使用 R 按钮进入上传模式](#使用-R-按钮上传)中的步骤操作。绿色 LED 开始缓慢闪烁后，保持 USB 连接并短按 **R**。如果 LED 快速闪烁三次后恢复缓慢闪烁，则表示程序已重新启动。
+按照[使用 R 按钮进入上传模式](#upload-with-r-button)中的步骤操作。绿色 LED 开始缓慢闪烁后，保持 USB 连接并短按 **R**。如果 LED 快速闪烁三次后恢复缓慢闪烁，则表示程序已重新启动。
 */}
 
 {/* 图片或动图：绿色 LED 缓慢闪烁 → 短按 R → 快速闪烁三次 → 恢复缓慢闪烁。 */}
@@ -621,22 +621,22 @@ void loop() {
 
 **步骤 2.** 断开 USB，按住 **B (BOOT)**，然后重新连接 USB。一到两秒后松开 **B (BOOT)**。开发板进入 WCH USB ISP 模式，恢复工具将写入 `tinyuf2.bin`。
 
-**步骤 3.** 工具报告写入和验证成功后，断开 USB，并按照<a href="#使用-R-按钮上传">使用 R 按钮进入上传模式</a>中的步骤检查是否出现 `XIAO035BOOT`。
+**步骤 3.** 工具报告写入和验证成功后，断开 USB，并按照<a href="#upload-with-r-button">使用 R 按钮进入上传模式</a>中的步骤检查是否出现 `XIAO035BOOT`。
 
 ## 故障排除
 
 ### 问题 1：找不到 XIAO035BOOT 怎么办？ {#xiao035boot-not-found}
 
-如果文件管理器中未出现 `XIAO035BOOT`，请检查 USB 线是否支持数据传输，然后按住 R 并将 USB 重新连接到计算机的另一个端口（参见[使用 R 按钮进入上传模式](#使用-R-按钮上传)）。如果驱动器仍未出现，请参见[恢复板载 TinyUF2 引导程序](#恢复-TinyUF2)。
+如果文件管理器中未出现 `XIAO035BOOT`，请检查 USB 线是否支持数据传输，然后按住 R 并将 USB 重新连接到计算机的另一个端口（参见[使用 R 按钮进入上传模式](#upload-with-r-button)）。如果驱动器仍未出现，请参见[恢复板载 TinyUF2 引导程序](#restore-tinyuf2)。
 
 ### 问题 2：TinyUF2 恢复工具无法在 Windows 上打开设备怎么办？
 
 如果 Windows 检测到 WCH USB ISP 设备，但 `flash.bat` 无法打开该设备，请使用 [Zadig](https://zadig.akeo.ie/) 为该设备安装 WinUSB 驱动程序。
 
-1. 按照[恢复板载 TinyUF2 引导程序](#恢复-TinyUF2)中的说明，在连接 USB 时按住 **B (BOOT)**，进入 WCH USB ISP 模式。
+1. 按照[恢复板载 TinyUF2 引导程序](#restore-tinyuf2)中的说明，在连接 USB 时按住 **B (BOOT)**，进入 WCH USB ISP 模式。
 2. 在 Zadig 中，选择 **Options > List All Devices**。选择 USB ID 为 `1A86:55E0` 的 WCH USB ISP 设备。如果没有该 ID，请检查开发板是否已进入 ISP 模式。
 3. 选择 **WinUSB** 作为目标驱动程序，然后点击 **Install Driver** 或 **Replace Driver**。
-4. 再次运行 `flash.bat`。写入和验证成功后，按照[使用 R 按钮进入上传模式](#使用-R-按钮上传)中的步骤操作，并检查文件管理器中是否出现 `XIAO035BOOT`。
+4. 再次运行 `flash.bat`。写入和验证成功后，按照[使用 R 按钮进入上传模式](#upload-with-r-button)中的步骤操作，并检查文件管理器中是否出现 `XIAO035BOOT`。
 
 ## 资源
 

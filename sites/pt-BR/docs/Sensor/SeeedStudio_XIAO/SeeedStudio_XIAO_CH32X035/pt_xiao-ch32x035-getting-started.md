@@ -193,7 +193,7 @@ Quando a unidade aparecer, clique em **Upload** no Arduino IDE.
 
 **Reinicie o sketch atual.** Se o sketch em execução oferecer suporte à reinicialização por software, pressione e solte **R** rapidamente para reiniciá-lo.
 
-Não está vendo a unidade? Consulte [E se eu não encontrar XIAO035BOOT?](#xiao035boot-não-encontrado).
+Não está vendo a unidade? Consulte [E se eu não encontrar XIAO035BOOT?](#xiao035boot-not-found).
 
 :::
 
@@ -215,7 +215,7 @@ Se você já tiver um arquivo de aplicativo `.uf2` compilado para XIAO CH32X035 
 
 **Etapa 1.** Extraia o arquivo ZIP e abra `OnboardRGB.ino` no Arduino IDE. O exemplo inclui seu driver WS2812 e usa o suporte à placa instalado acima.
 
-**Etapa 2.** Siga as etapas em <a href="#envio-com-botão-R">Entre no modo de envio com R</a> para enviar o sketch.
+**Etapa 2.** Siga as etapas em <a href="#upload-with-r-button">Entre no modo de envio com R</a> para enviar o sketch.
 
 O LED RGB alterna gradualmente entre vermelho, verde, azul e branco. O LED verde do usuário, separado, continua piscando.
 
@@ -229,7 +229,7 @@ Este exemplo Arduino mede a tensão da bateria com o ADC integrado e exibe uma l
 
 - **Etapa 2.** Baixe e extraia o <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XiaoCh32x035_BatteryVoltage.zip" download="XiaoCh32x035_BatteryVoltage.zip">ZIP do exemplo Arduino de tensão da bateria</a> e abra `XiaoCh32x035_BatteryVoltage.ino` no Arduino IDE. Mantenha a estrutura de pastas extraída para que os arquivos `.ino` e `.h` permaneçam na mesma pasta do sketch.
 
-  No Arduino IDE, selecione **Tools > USB support (if available) > USB CDC Serial (default)** e siga as etapas em [Entre no modo de envio com R](#envio-com-botão-R).
+  No Arduino IDE, selecione **Tools > USB support (if available) > USB CDC Serial (default)** e siga as etapas em [Entre no modo de envio com R](#upload-with-r-button).
 
 <details>
 <summary>XiaoCh32x035_BatteryVoltage.ino</summary>
@@ -606,7 +606,7 @@ void loop() {
 
 </details>
 
-Siga os passos em [Entrar no modo de gravação com R](#gravação-com-botão-r). Quando o LED verde estiver piscando lentamente, mantenha o USB conectado e pressione brevemente **R**. Se o LED piscar três vezes rapidamente e depois voltar a piscar lentamente, o sketch foi reiniciado.
+Siga os passos em [Entrar no modo de gravação com R](#upload-with-r-button). Quando o LED verde estiver piscando lentamente, mantenha o USB conectado e pressione brevemente **R**. Se o LED piscar três vezes rapidamente e depois voltar a piscar lentamente, o sketch foi reiniciado.
 */}
 
 {/* Imagem ou GIF: LED verde piscando lentamente → pressionamento breve de R → três flashes rápidos → retomada das piscadas lentas. */}
@@ -627,16 +627,16 @@ Use este procedimento de recuperação quando o TinyUF2 estiver ausente ou preci
 
 ### P1: E se eu não encontrar XIAO035BOOT? {#xiao035boot-not-found}
 
-Se `XIAO035BOOT` não aparecer no gerenciador de arquivos, verifique se o cabo USB permite a transferência de dados e mantenha R pressionado enquanto reconecta o USB a outra porta do computador (consulte [Entrar no modo de gravação com R](#gravação-com-botão-r)). Se a unidade ainda não aparecer, consulte [Restaurar o bootloader TinyUF2 integrado](#restaurar-tinyuf2).
+Se `XIAO035BOOT` não aparecer no gerenciador de arquivos, verifique se o cabo USB permite a transferência de dados e mantenha R pressionado enquanto reconecta o USB a outra porta do computador (consulte [Entrar no modo de gravação com R](#upload-with-r-button)). Se a unidade ainda não aparecer, consulte [Restaurar o bootloader TinyUF2 integrado](#restore-tinyuf2).
 
 ### P2: E se a ferramenta de recuperação do TinyUF2 não conseguir abrir o dispositivo no Windows?
 
 Se o Windows detectar o dispositivo WCH USB ISP, mas `flash.bat` não conseguir abri-lo, use o [Zadig](https://zadig.akeo.ie/) para instalar o driver WinUSB para esse dispositivo.
 
-1. Siga [Restaurar o bootloader TinyUF2 integrado](#restaurar-tinyuf2) para entrar no modo WCH USB ISP mantendo **B (BOOT)** pressionado enquanto conecta o USB.
+1. Siga [Restaurar o bootloader TinyUF2 integrado](#restore-tinyuf2) para entrar no modo WCH USB ISP mantendo **B (BOOT)** pressionado enquanto conecta o USB.
 2. No Zadig, selecione **Options > List All Devices**. Selecione o dispositivo WCH USB ISP com o ID USB `1A86:55E0`. Se esse ID não aparecer, verifique se a placa entrou no modo ISP.
 3. Selecione **WinUSB** como driver de destino e clique em **Install Driver** ou **Replace Driver**.
-4. Execute `flash.bat` novamente. Após a gravação e a verificação serem concluídas com sucesso, siga os passos em [Entrar no modo de gravação com R](#gravação-com-botão-r) e verifique se `XIAO035BOOT` aparece no gerenciador de arquivos.
+4. Execute `flash.bat` novamente. Após a gravação e a verificação serem concluídas com sucesso, siga os passos em [Entrar no modo de gravação com R](#upload-with-r-button) e verifique se `XIAO035BOOT` aparece no gerenciador de arquivos.
 
 ## Recursos
 

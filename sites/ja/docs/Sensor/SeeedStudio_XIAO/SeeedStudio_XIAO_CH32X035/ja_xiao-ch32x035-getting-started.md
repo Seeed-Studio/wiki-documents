@@ -193,7 +193,7 @@ XIAO CH32X035 のボードサポートを追加したら、Arduino IDE を開き
 
 **現在のスケッチを再起動する。** 実行中のスケッチがソフトウェアリセットに対応している場合は、**R** を短く押して離すと再起動します。
 
-ドライブが表示されない場合は、[XIAO035BOOT が見つからない場合は？](#xiao035bootが見つからない)を参照してください。
+ドライブが表示されない場合は、[XIAO035BOOT が見つからない場合は？](#xiao035boot-not-found)を参照してください。
 
 :::
 
@@ -229,7 +229,7 @@ RGB LED は赤、緑、青、白へと徐々に色を変えます。別の緑色
 
 - **ステップ 2.** <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XiaoCh32x035_BatteryVoltage.zip" download="XiaoCh32x035_BatteryVoltage.zip">Arduino バッテリー電圧サンプルの ZIP ファイル</a>をダウンロードして展開し、Arduino IDE で `XiaoCh32x035_BatteryVoltage.ino` を開きます。`.ino` ファイルと `.h` ファイルが同じスケッチフォルダー内に残るように、展開したフォルダー構造を維持してください。
 
-  Arduino IDE で **Tools > USB support (if available) > USB CDC Serial (default)** を選択し、[R でアップロードモードに入る](#rボタンでアップロード)の手順に従います。
+  Arduino IDE で **Tools > USB support (if available) > USB CDC Serial (default)** を選択し、[R でアップロードモードに入る](#upload-with-r-button)の手順に従います。
 
 <details>
 <summary>XiaoCh32x035_BatteryVoltage.ino</summary>
@@ -606,7 +606,7 @@ void loop() {
 
 </details>
 
-[R でアップロードモードに入る](#R-ボタンでアップロード)の手順に従います。緑色の LED がゆっくり点滅したら、USB を接続したまま **R** を短く押します。LED が素早く 3 回点滅した後、再びゆっくり点滅すれば、スケッチは再起動しています。
+[R でアップロードモードに入る](#upload-with-r-button)の手順に従います。緑色の LED がゆっくり点滅したら、USB を接続したまま **R** を短く押します。LED が素早く 3 回点滅した後、再びゆっくり点滅すれば、スケッチは再起動しています。
 */}
 
 {/* 画像または GIF：緑色の LED がゆっくり点滅 → R を短く押す → 素早く 3 回点滅 → ゆっくりした点滅に戻る。 */}
@@ -627,16 +627,16 @@ TinyUF2 が存在しない場合や復元が必要な場合は、この復旧手
 
 ### Q1：XIAO035BOOT が見つからない場合はどうすればよいですか？ {#xiao035boot-not-found}
 
-ファイルマネージャーに `XIAO035BOOT` が表示されない場合は、USB ケーブルがデータ転送に対応していることを確認し、R を押したまま USB をコンピューターの別のポートに再接続します（[R でアップロードモードに入る](#R-ボタンでアップロード)を参照）。それでもドライブが表示されない場合は、[オンボードの TinyUF2 ブートローダーを復元する](#TinyUF2を復元)を参照してください。
+ファイルマネージャーに `XIAO035BOOT` が表示されない場合は、USB ケーブルがデータ転送に対応していることを確認し、R を押したまま USB をコンピューターの別のポートに再接続します（[R でアップロードモードに入る](#upload-with-r-button)を参照）。それでもドライブが表示されない場合は、[オンボードの TinyUF2 ブートローダーを復元する](#restore-tinyuf2)を参照してください。
 
 ### Q2：Windows で TinyUF2 復旧ツールがデバイスを開けない場合はどうすればよいですか？
 
 Windows が WCH USB ISP デバイスを検出しているにもかかわらず、`flash.bat` がデバイスを開けない場合は、[Zadig](https://zadig.akeo.ie/) を使用してそのデバイスに WinUSB ドライバーをインストールします。
 
-1. [オンボードの TinyUF2 ブートローダーを復元する](#TinyUF2を復元)に従い、**B (BOOT)** を押したまま USB を接続して WCH USB ISP モードに入ります。
+1. [オンボードの TinyUF2 ブートローダーを復元する](#restore-tinyuf2)に従い、**B (BOOT)** を押したまま USB を接続して WCH USB ISP モードに入ります。
 2. Zadig で **Options > List All Devices** を選択します。USB ID が `1A86:55E0` の WCH USB ISP デバイスを選択します。その ID が表示されない場合は、ボードが ISP モードに入っていることを確認します。
 3. 対象のドライバーとして **WinUSB** を選択し、**Install Driver** または **Replace Driver** をクリックします。
-4. `flash.bat` を再度実行します。書き込みと検証が成功したら、[R でアップロードモードに入る](#R-ボタンでアップロード)の手順に従い、ファイルマネージャーに `XIAO035BOOT` が表示されることを確認します。
+4. `flash.bat` を再度実行します。書き込みと検証が成功したら、[R でアップロードモードに入る](#upload-with-r-button)の手順に従い、ファイルマネージャーに `XIAO035BOOT` が表示されることを確認します。
 
 ## リソース
 

@@ -193,7 +193,7 @@ Cuando aparezca la unidad, haz clic en **Upload** en Arduino IDE.
 
 **Reinicia el sketch actual.** Si el sketch en ejecución admite el reinicio por software, pulsa y suelta brevemente **R** para reiniciarlo.
 
-¿No ves la unidad? Consulta [¿Qué hago si no encuentro XIAO035BOOT?](#xiao035boot-no-encontrado).
+¿No ves la unidad? Consulta [¿Qué hago si no encuentro XIAO035BOOT?](#xiao035boot-not-found).
 
 :::
 
@@ -229,7 +229,7 @@ Este ejemplo de Arduino mide el voltaje de la batería con el ADC integrado y mu
 
 - **Paso 2.** Descarga y extrae el <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XiaoCh32x035_BatteryVoltage.zip" download="XiaoCh32x035_BatteryVoltage.zip">archivo ZIP del ejemplo de voltaje de batería para Arduino</a> y abre `XiaoCh32x035_BatteryVoltage.ino` en Arduino IDE. Conserva la estructura de carpetas extraída para que los archivos `.ino` y `.h` permanezcan en la misma carpeta del sketch.
 
-  En Arduino IDE, selecciona **Tools > USB support (if available) > USB CDC Serial (default)** y sigue los pasos de [Entrar en el modo de carga con R](#cargar-con-botón-r).
+  En Arduino IDE, selecciona **Tools > USB support (if available) > USB CDC Serial (default)** y sigue los pasos de [Entrar en el modo de carga con R](#upload-with-r-button).
 
 <details>
 <summary>XiaoCh32x035_BatteryVoltage.ino</summary>
@@ -606,7 +606,7 @@ void loop() {
 
 </details>
 
-Sigue los pasos de [Entrar en modo de carga con R](#carga-con-botón-R). Una vez que el LED verde parpadee lentamente, mantén el USB conectado y pulsa brevemente **R**. Si el LED destella tres veces rápidamente y luego vuelve a parpadear lentamente, el programa se ha reiniciado.
+Sigue los pasos de [Entrar en modo de carga con R](#upload-with-r-button). Una vez que el LED verde parpadee lentamente, mantén el USB conectado y pulsa brevemente **R**. Si el LED destella tres veces rápidamente y luego vuelve a parpadear lentamente, el programa se ha reiniciado.
 */}
 
 {/* Imagen o GIF: parpadeo lento del LED verde → pulsación breve de R → tres destellos rápidos → se reanuda el parpadeo lento. */}
@@ -627,16 +627,16 @@ Utiliza este procedimiento de recuperación cuando TinyUF2 no esté presente o s
 
 ### P1: ¿Qué hago si no encuentro XIAO035BOOT? {#xiao035boot-not-found}
 
-Si `XIAO035BOOT` no aparece en tu gestor de archivos, comprueba que el cable USB admita la transferencia de datos y, a continuación, mantén pulsado R mientras vuelves a conectar el USB a otro puerto de tu ordenador (consulta [Entrar en modo de carga con R](#carga-con-botón-R)). Si la unidad sigue sin aparecer, consulta [Restaurar el gestor de arranque TinyUF2 integrado](#restaurar-tinyuf2).
+Si `XIAO035BOOT` no aparece en tu gestor de archivos, comprueba que el cable USB admita la transferencia de datos y, a continuación, mantén pulsado R mientras vuelves a conectar el USB a otro puerto de tu ordenador (consulta [Entrar en modo de carga con R](#upload-with-r-button)). Si la unidad sigue sin aparecer, consulta [Restaurar el gestor de arranque TinyUF2 integrado](#restore-tinyuf2).
 
 ### P2: ¿Qué hago si la herramienta de recuperación de TinyUF2 no puede abrir el dispositivo en Windows?
 
 Si Windows detecta el dispositivo WCH USB ISP pero `flash.bat` no puede abrirlo, utiliza [Zadig](https://zadig.akeo.ie/) para instalar el controlador WinUSB para ese dispositivo.
 
-1. Sigue las instrucciones de [Restaurar el gestor de arranque TinyUF2 integrado](#restaurar-tinyuf2) para entrar en modo WCH USB ISP manteniendo pulsado **B (BOOT)** mientras conectas el USB.
+1. Sigue las instrucciones de [Restaurar el gestor de arranque TinyUF2 integrado](#restore-tinyuf2) para entrar en modo WCH USB ISP manteniendo pulsado **B (BOOT)** mientras conectas el USB.
 2. En Zadig, selecciona **Options > List All Devices**. Selecciona el dispositivo WCH USB ISP con el ID USB `1A86:55E0`. Si ese ID no aparece, comprueba que la placa haya entrado en modo ISP.
 3. Selecciona **WinUSB** como controlador de destino y haz clic en **Install Driver** o **Replace Driver**.
-4. Ejecuta `flash.bat` de nuevo. Cuando la escritura y la verificación se completen correctamente, sigue los pasos de [Entrar en modo de carga con R](#carga-con-botón-R) y comprueba que `XIAO035BOOT` aparezca en tu gestor de archivos.
+4. Ejecuta `flash.bat` de nuevo. Cuando la escritura y la verificación se completen correctamente, sigue los pasos de [Entrar en modo de carga con R](#upload-with-r-button) y comprueba que `XIAO035BOOT` aparezca en tu gestor de archivos.
 
 ## Recursos
 
