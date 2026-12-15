@@ -13,7 +13,6 @@ keywords:
   - PPO
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
@@ -133,8 +132,8 @@ git clone https://github.com/Yakamoz-27/rebot-b601-pingpong.git
 
 | 模型预览 | 打印文件 | 用途 |
 | --- | --- | --- |
-| <img src={useBaseUrl('/img/rebot-b601-rs-ping-pong/print-models/paddle_tcp.png')} width={168} loading="lazy" alt="白色一体球拍的底部加强筋和安装端" /> | [一体球拍 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/paddle_tcp.stl) · [Bambu Lab A1 预切片 3MF](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/paddle_tcp_A1_PLA.3mf) | **必打。** 保留白色拍面，供相机识别。<br /><mark><strong>标准装配需要 4 颗 M2.5 × 12 内六角螺丝及配套螺母和平垫。</strong></mark><br />如改用自攻螺丝，底孔需与螺丝规格匹配，并先用试装小样验证固定强度。 |
-| <img src={useBaseUrl('/img/rebot-b601-rs-ping-pong/print-models/soft_gripper_base_DM.png')} width={168} loading="lazy" alt="带三角加强筋的 TCP 底座" /> | [TCP 底座 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/soft_gripper_base_DM.stl) | **必打。** 每台机械臂打印 2 个，推荐用 PETG。 |
+| <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/paddle_tcp.png" width={168} loading="lazy" alt="白色一体球拍的底部加强筋和安装端" /> | [一体球拍 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/paddle_tcp.stl) · [Bambu Lab A1 预切片 3MF](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/paddle_tcp_A1_PLA.3mf) | **必打。** 保留白色拍面，供相机识别。<br /><mark><strong>标准装配需要 4 颗 M2.5 × 12 内六角螺丝及配套螺母和平垫。</strong></mark><br />如改用自攻螺丝，底孔需与螺丝规格匹配，并先用试装小样验证固定强度。 |
+| <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/soft_gripper_base_DM.png" width={168} loading="lazy" alt="带三角加强筋的 TCP 底座" /> | [TCP 底座 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/soft_gripper_base_DM.stl) | **必打。** 每台机械臂打印 2 个，推荐用 PETG。 |
 
 </TabItem>
 
@@ -142,10 +141,10 @@ git clone https://github.com/Yakamoz-27/rebot-b601-pingpong.git
 
 | 模型预览 | 打印文件 | 用途 |
 | --- | --- | --- |
-| <img src={useBaseUrl('/img/rebot-b601-rs-ping-pong/print-models/paddle_tcp.png')} width={168} loading="lazy" alt="白色一体球拍的底部加强筋和安装端" /> | [一体球拍 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/paddle_tcp.stl) · [Bambu Lab A1 预切片 3MF](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/paddle_tcp_A1_PLA.3mf) | **必打。**<br /><mark><strong>标准装配需要 4 颗 M2.5 × 12 内六角螺丝及配套螺母和平垫。</strong></mark><br />如改用自攻螺丝，底孔需与螺丝规格匹配，并先用试装小样验证固定强度。 |
-| <img src={useBaseUrl('/img/rebot-b601-rs-ping-pong/print-models/soft_gripper_base_DM.png')} width={168} loading="lazy" alt="带三角加强筋的 TCP 底座" /> | [TCP 底座 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/soft_gripper_base_DM.stl) | **必打。** 每台机械臂打印 2 个，推荐用 PETG。 |
-| <img src={useBaseUrl('/img/rebot-b601-rs-ping-pong/print-models/face_sheet_D149_T0.8.png')} width={168} loading="lazy" alt="直径 149 mm 的黑色圆形拍面贴片" /> | [拍面贴片 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/face_sheet_D149_T0.8.stl) | **推荐。** 0.8 mm 厚的哑光黑 PLA 贴片，用于提高球与拍面的对比度。 |
-| <img src={useBaseUrl('/img/rebot-b601-rs-ping-pong/print-models/ball_probe_tcp.png')} width={168} loading="lazy" alt="末端带球托的标定探针" /> | [标定探针 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/ball_probe_tcp.stl) | **可选。** 固定标定球，也可把球贴在拍面中心。 |
+| <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/paddle_tcp.png" width={168} loading="lazy" alt="白色一体球拍的底部加强筋和安装端" /> | [一体球拍 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/paddle_tcp.stl) · [Bambu Lab A1 预切片 3MF](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/paddle_tcp_A1_PLA.3mf) | **必打。**<br /><mark><strong>标准装配需要 4 颗 M2.5 × 12 内六角螺丝及配套螺母和平垫。</strong></mark><br />如改用自攻螺丝，底孔需与螺丝规格匹配，并先用试装小样验证固定强度。 |
+| <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/soft_gripper_base_DM.png" width={168} loading="lazy" alt="带三角加强筋的 TCP 底座" /> | [TCP 底座 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/soft_gripper_base_DM.stl) | **必打。** 每台机械臂打印 2 个，推荐用 PETG。 |
+| <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/face_sheet_D149_T0.8.png" width={168} loading="lazy" alt="直径 149 mm 的黑色圆形拍面贴片" /> | [拍面贴片 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/face_sheet_D149_T0.8.stl) | **推荐。** 0.8 mm 厚的哑光黑 PLA 贴片，用于提高球与拍面的对比度。 |
+| <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/ball_probe_tcp.png" width={168} loading="lazy" alt="末端带球托的标定探针" /> | [标定探针 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/ball_probe_tcp.stl) | **可选。** 固定标定球，也可把球贴在拍面中心。 |
 
 </TabItem>
 
@@ -153,10 +152,10 @@ git clone https://github.com/Yakamoz-27/rebot-b601-pingpong.git
 
 | 模型预览 | 打印文件 | 用途 |
 | --- | --- | --- |
-| <img src={useBaseUrl('/img/rebot-b601-rs-ping-pong/print-models/paddle_tcp.png')} width={168} loading="lazy" alt="白色一体球拍的底部加强筋和安装端" /> | [一体球拍 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/paddle_tcp.stl) · [Bambu Lab A1 预切片 3MF](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/paddle_tcp_A1_PLA.3mf) | **必打。**<br /><mark><strong>标准装配需要 4 颗 M2.5 × 12 内六角螺丝及配套螺母和平垫。</strong></mark><br />如改用自攻螺丝，底孔需与螺丝规格匹配，并先用试装小样验证固定强度。 |
-| <img src={useBaseUrl('/img/rebot-b601-rs-ping-pong/print-models/soft_gripper_base_DM.png')} width={168} loading="lazy" alt="带三角加强筋的 TCP 底座" /> | [TCP 底座 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/soft_gripper_base_DM.stl) | **必打。** 每台机械臂打印 2 个，推荐用 PETG。 |
-| <img src={useBaseUrl('/img/rebot-b601-rs-ping-pong/print-models/face_sheet_D149_T0.8.png')} width={168} loading="lazy" alt="直径 149 mm 的黑色圆形拍面贴片" /> | [拍面贴片 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/face_sheet_D149_T0.8.stl) | **推荐。** 0.8 mm 厚的哑光黑 PLA 贴片，用于提高球与拍面的对比度。 |
-| <img src={useBaseUrl('/img/rebot-b601-rs-ping-pong/print-models/ball_probe_tcp.png')} width={168} loading="lazy" alt="末端带球托的标定探针" /> | [标定探针 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/ball_probe_tcp.stl) | **可选。** 固定标定球，也可把球贴在拍面中心。 |
+| <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/paddle_tcp.png" width={168} loading="lazy" alt="白色一体球拍的底部加强筋和安装端" /> | [一体球拍 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/paddle_tcp.stl) · [Bambu Lab A1 预切片 3MF](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/paddle_tcp_A1_PLA.3mf) | **必打。**<br /><mark><strong>标准装配需要 4 颗 M2.5 × 12 内六角螺丝及配套螺母和平垫。</strong></mark><br />如改用自攻螺丝，底孔需与螺丝规格匹配，并先用试装小样验证固定强度。 |
+| <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/soft_gripper_base_DM.png" width={168} loading="lazy" alt="带三角加强筋的 TCP 底座" /> | [TCP 底座 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/soft_gripper_base_DM.stl) | **必打。** 每台机械臂打印 2 个，推荐用 PETG。 |
+| <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/face_sheet_D149_T0.8.png" width={168} loading="lazy" alt="直径 149 mm 的黑色圆形拍面贴片" /> | [拍面贴片 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/face_sheet_D149_T0.8.stl) | **推荐。** 0.8 mm 厚的哑光黑 PLA 贴片，用于提高球与拍面的对比度。 |
+| <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/ball_probe_tcp.png" width={168} loading="lazy" alt="末端带球托的标定探针" /> | [标定探针 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/ball_probe_tcp.stl) | **可选。** 固定标定球，也可把球贴在拍面中心。 |
 
 </TabItem>
 
@@ -167,8 +166,8 @@ git clone https://github.com/Yakamoz-27/rebot-b601-pingpong.git
 
 | 模型预览 | 打印文件 | 用途 |
 | --- | --- | --- |
-| <img src={useBaseUrl('/img/rebot-b601-rs-ping-pong/print-models/fit_sample.png')} width={168} loading="lazy" alt="用于检查 TCP 底座配合的球拍安装端小样" /> | [试装小样 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/fit_sample.stl) | 推荐先用小样检查球拍与两个 TCP 底座的配合，再打印完整球拍。 |
-| <img src={useBaseUrl('/img/rebot-b601-rs-ping-pong/print-models/paddle_fwd.png')} width={168} loading="lazy" alt="拍面转向前方的备选球拍" /> | [前向球拍 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/paddle_fwd.stl) | 平飞球对打的备选设计。 |
+| <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/fit_sample.png" width={168} loading="lazy" alt="用于检查 TCP 底座配合的球拍安装端小样" /> | [试装小样 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/fit_sample.stl) | 推荐先用小样检查球拍与两个 TCP 底座的配合，再打印完整球拍。 |
+| <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/paddle_fwd.png" width={168} loading="lazy" alt="拍面转向前方的备选球拍" /> | [前向球拍 STL](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/hardware/out/paddle_fwd.stl) | 平飞球对打的备选设计。 |
 
 </details>
 
@@ -266,6 +265,23 @@ python real/deploy_return.py --backend mujoco --policy deploy/policies/return_lo
 
 ### 布置场景
 
+以底座中心为原点，朝对打者为前，所有高度从桌面量起。
+
+<a href="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/scene-layout-cn.png" target="_blank" rel="noopener noreferrer">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/scene-layout-cn.png" width="100%" loading="lazy" alt="点击放大布置尺寸图。D435i 左红外镜头在底座前 530、右 770、高 510 毫米，顶部镜头在前 540、右 40、高 1280 毫米。" />
+</a>
+
+**顶摄备选**　原方案镜头高 1280 mm。720p RGB USB 摄像头装在第三视角支架的 [592 mm 上层安装位](https://files.seeedstudio.com/Bazaar/product_pdf/100006505.pdf#page=3)，实际镜头高度以标定为准。
+
+<a href="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/top-camera-height-cn.png" target="_blank" rel="noopener noreferrer">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/top-camera-height-cn.png" width="100%" loading="lazy" alt="同一桌面基准下，原方案镜头高 1280 毫米，备选第三视角支架上层安装位高 592 毫米，相差 688 毫米。" />
+</a>
+
+**592 mm 安装位处于颠球高度范围内。** 将相机和支架放在机械臂、球拍和球的活动范围外，斜向下拍摄，确保拍面和标定点可见。更换顶摄后重新标定内外参。
+
+<details>
+<summary>参考坐标、对打轨迹与双目测距原理</summary>
+
 <p className="text--center">
   <img src="https://raw.githubusercontent.com/Yakamoz-27/rebot-b601-pingpong/d52aa43e73bc6508ad958b45ccb4dba98395eecc/docs/images/scene_layout.png" width={800} loading="lazy" alt="乒乓球场景布置，展示机械臂、RealSense D435i、顶部相机和操作者的相对位置" />
 </p>
@@ -275,12 +291,15 @@ python real/deploy_return.py --backend mujoco --policy deploy/policies/return_lo
 | 拍面中心（平衡、颠球） | (0.44, 0.00, 0.36) | 水平朝上 |
 | 拍面中心（对打准备姿态） | (0.45, 0.10, 0.35) | 朝操作者后仰约 30° |
 | D435i 左红外相机 | (0.53, −0.77, 0.51) | 机械臂右前方，横放，基本水平朝 +y，离拍面约 0.79 m |
-| 顶部相机 | (0.54, −0.04, 1.28) | 俯视拍面 |
+| 原方案顶部镜头 | (0.54, −0.04, 1.28) | 俯视拍面 |
+| 备选支架上层安装位 | 高 0.592，水平位置按视野调整 | 720p RGB USB 摄像头，镜头位置以标定为准 |
 | 操作者（对打） | x：1.0–1.4，y：−0.3–0.4 | 机械臂正前方 |
 
 <p className="text--center">
   <img src="https://raw.githubusercontent.com/Yakamoz-27/rebot-b601-pingpong/d52aa43e73bc6508ad958b45ccb4dba98395eecc/docs/images/stereo_principle.png" width={800} loading="lazy" alt="双目定位原理图，展示视线方向上的深度误差大于图像平面内的误差" />
 </p>
+
+</details>
 
 颠球时，D435i 宜平视拍面，距离 0.6–1.0 m。保持拍面下方 5 cm 至上方 70 cm 无遮挡，红外流设为 90 fps，并通过标定检查。对打策略对相机位置更敏感。[相机摆放、灯光与背景](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/docs/02_scene_and_cameras.md)
 
@@ -327,15 +346,11 @@ ip -details link show can0
 
 ### 检查视野、标定并调平
 
-:::info 前置条件
+完成[场景布置](#布置场景)后，板球平衡只做第 1 步。颠球和对打需装顶摄，依次完成四步。
 
-开始前，请确认已完成[场景布置](#布置场景)，机械臂和球拍已固定，D435i 已就位，照明已调整好。颠球和对打还需安装顶部 USB 相机，使其俯视拍面。
+**每次确认运动前**，清空活动范围，手放在急停上。请亲自在终端输入 `yes` 并按 `Enter` 确认。
 
-:::
-
-板球平衡只做第 1 步，颠球和对打依次完成四步。
-
-第 2、3 步默认识别名为 `5MP USB Camera` 的顶部相机。其他型号可从 `/sys/class/video4linux/*/name` 找到对应的 `/dev/videoN`，在运行脚本的终端设置下方变量，将 `N` 换成设备编号。
+第 2、3 步默认识别 `5MP USB Camera`。其他型号请从 `/sys/class/video4linux/*/name` 查找设备号，将下方 `N` 换成对应的 `/dev/videoN` 编号。
 
 ```bash
 export REBOT_TOP_CAMERA=N
@@ -349,19 +364,23 @@ export REBOT_TOP_CAMERA=N
 
 <h4>检查视野</h4>
 
-在机械臂终端运行下方命令。确认活动范围已清空、手放在急停上，再按提示输入 `yes` 并按 <kbd title="回车键" aria-label="回车键">↵</kbd>。机械臂会慢速移至颠球姿态。
+从折叠零位启动，保持空拍。
 
 ```bash
 python real/goto_pose.py --backend real
 ```
 
-到位后先**不要按** <kbd title="回车键" aria-label="回车键">↵</kbd>，在第二个终端检查视野。
+输入 `yes`，机械臂慢速展开。到位后**先别按 `Enter`**，在第二个终端运行以下命令。
 
 ```bash
 python tools/view_check.py
 ```
 
-打开 `logs/camera/view_check.png`，确认拍面上方 0–50 cm 的参考柱完整可见、柱后无亮斑。清空活动范围后，在**机械臂终端**按 <kbd title="回车键" aria-label="回车键">↵</kbd> 让机械臂回到折叠姿态。
+<a href="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/check-view-cn.png" target="_blank" rel="noopener noreferrer">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/check-view-cn.png" width="100%" loading="lazy" alt="从折叠零位展开，空拍保持不动。用第二个终端检查 D435i 能否看到拍面上方完整的 0–50 cm 参考柱。" />
+</a>
+
+检查 `logs/camera/view_check.png`，确认 0–50 cm 参考柱完整可见、背景无亮斑。清场后回到**机械臂终端**按 `Enter`，机械臂将折叠回零。
 
   </div>
 </section>
@@ -372,7 +391,7 @@ python tools/view_check.py
 
 <h4>标定相机外参</h4>
 
-把橙色球固定在拍面中心，按贴片配置选一条命令。
+机械臂回零停机后，用胶带把橙球固定在拍心。关闭卤素灯，打开白光，按贴片厚度选择命令。
 
 <Tabs defaultValue="no-face-sheet">
 
@@ -394,8 +413,12 @@ python real/calibrate_cams.py --face-layer-mm 0.8
 
 </Tabs>
 
-1. 确认球已固定、活动范围已清空，手放在急停上，在终端输入 `yes` 并按 <kbd title="回车键" aria-label="回车键">↵</kbd>。机械臂会移至颠球姿态。
-2. 在两个相机画面中各点击一次球。两边都显示 `ONE ball - ok` 后，在**图像窗口**按 <kbd title="回车键" aria-label="回车键">↵</kbd>，机械臂随即开始采样，经过约 20 个点。按 `q` 可在确认前退出。
+1. 确认球已固定，输入 `yes`，等机械臂到达颠球姿态。
+2. 在标定窗口**上排**的左右两幅图中各点一次球心。两边都显示 `ONE ball - ok` 后，在**图像窗口**按 `Enter`，机械臂随即移动到约 20 个采样点。确认前可按 `q` 退出。
+
+<a href="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/calibrate-ball-cn.png" target="_blank" rel="noopener noreferrer">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/calibrate-ball-cn.png" width="100%" loading="lazy" alt="标定示意。橙球固定在拍心，左侧为 D435i 视角，右侧为顶摄视角。两幅图都要点击橙球。" />
+</a>
 
 双相机联合定位误差须满足中位数小于 5 mm、最大值小于 10 mm。通过后再继续。[相机标定步骤](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/docs/03_calibration.md)
 
@@ -414,13 +437,17 @@ python real/calibrate_cams.py --face-layer-mm 0.8
 python real/goto_pose.py --backend real --record 25
 ```
 
-确认安全后输入 `yes`，等机械臂到位并自动调平。按终端提示依次完成以下三步。
+输入 `yes`，等机械臂到位并自动调平。手和身体离开两个相机的画面，按终端提示操作。
 
-1. **保持空拍**，手和身体离开两个相机的画面，按 <kbd title="回车键" aria-label="回车键">↵</kbd>。
-2. **把球放在拍面中心**，等球静止、手离开画面后按 <kbd title="回车键" aria-label="回车键">↵</kbd>。
-3. **球留在拍面上**，按 <kbd title="回车键" aria-label="回车键">↵</kbd> 开始录制 25 秒。看到 `【开始】` 后等 **2 秒**再拿球，从拍面正上方约 30 cm 松手，弹几下后接住。尽量完成 5 次以上落球。
+<a href="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/record-ball-cn.png" target="_blank" rel="noopener noreferrer">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/record-ball-cn.png" width="100%" loading="lazy" alt="第一次按 Enter 时保持空拍。第二次和第三次按 Enter 时，球静止在拍心。看到开始后等两秒，再从拍心上方约 30 cm 落球。" />
+</a>
 
-处理结束后，看到“再录一次”时，输入 `y` 并按 <kbd title="回车键" aria-label="回车键">↵</kbd> 可重录。若要结束，先清空活动范围，再直接按 <kbd title="回车键" aria-label="回车键">↵</kbd> 让机械臂回到折叠姿态。
+1. **第 1 次**按 `Enter` 采集空拍画面。
+2. 放球到拍心，手离开画面。球静止后**第 2 次**按 `Enter`，保持原状，等提示后**第 3 次**按 `Enter`。
+3. 看到 `【开始】` 后等 **2 秒**再拿球。从拍心上方约 30 cm 松手，弹几下后接住，25 秒内尽量完成 5 次以上落球。
+
+看到“再录一次”时，输入 `y` 并按 `Enter` 可重录。要结束，先取球并清场，再直接按 `Enter` 让机械臂折叠回零。
 
   </div>
 </section>
@@ -431,21 +458,26 @@ python real/goto_pose.py --backend real --record 25
 
 <h4>拍面精细调平</h4>
 
-这一步用球的滚动方向检查实际拍面是否水平。
+站在底座后方，面向球拍。
 
 ```bash
 python real/goto_pose.py --backend real --target bounce --level-check
 ```
 
-1. 确认安全后输入 `yes`。等机械臂到位并自动调平，点击**机械臂终端**，把球轻放在拍面中心。
-2. 球往哪边滚，就按对应的方向键（每次 1°）。用 `w`、`s`、`a`、`d` 分别微调前、后、左、右（每次 0.2°），无需按 <kbd title="回车键" aria-label="回车键">↵</kbd>。
-3. 球基本不滚后，取下球并清空活动范围，按 `q` 保存。等机械臂回到折叠姿态，再运行下方命令。
+1. 输入 `yes`，等机械臂自动调平。点选**机械臂终端**，将球轻放在拍心。
+2. 球往哪边滚，就按对应方向键（1°）或小写 `w/s/a/d`（前、后、左、右各 0.2°）。**调节时不要按 `Enter`。**
+
+<a href="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/level-paddle-cn.png" target="_blank" rel="noopener noreferrer">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/level-paddle-cn.png" width="100%" loading="lazy" alt="从底座后方看，球向前、后、左、右滚时，分别按小写 w、s、a、d 微调。" />
+</a>
+
+球稳住后，取球并清场。按 `q` 或 `Enter` 保存，机械臂随即折叠回零。停稳后运行下方命令。
 
 ```bash
 python tools/apply_level_check.py
 ```
 
-核对 J4、J6 的新旧偏移值。确认无误后，在 `write it?` 提示下输入 `yes` 并按 <kbd title="回车键" aria-label="回车键">↵</kbd> 写入。
+核对 J4、J6 的新旧偏移值，确认无误后在 `write it?` 提示下输入 `yes` 写入。
 
   </div>
 </section>
@@ -484,6 +516,10 @@ python tools/d435_ball_tracker.py --udp 127.0.0.1:9870
 ```bash
 python real/balance_ball.py --backend real
 ```
+
+<a href="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/balance-start-cn.png" target="_blank" rel="noopener noreferrer">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/balance-start-cn.png" width="100%" loading="lazy" alt="保持白色拍面空置。确认 start balancing 后再放球，或从拍心上方 10–30 cm 松手。" />
+</a>
 
 1. 保持白色拍面空置，按提示输入 `yes` 移至接球姿态。即使用腕部相机（`--ball-source wrist`），也要等 D435i 识别拍面。
 2. 看到 `calibration` 时保持空拍，输入 `yes`。J4、J6 会各转动 3° 再转回，随后自动调平。
@@ -525,7 +561,11 @@ python tools/ball_stream.py --show
 python real/deploy_bounce.py --backend real --policy deploy/policies/bounce_v10_it7996.npz --no-wrist --mode shadow
 ```
 
-1. 确认安全后输入 `yes` 移至颠球姿态。看到 `EMPTY` 时保持空拍 3 秒，手离开画面。
+<a href="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/bounce-start-cn.png" target="_blank" rel="noopener noreferrer">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/bounce-start-cn.png" width="100%" loading="lazy" alt="颠球影子模式。空拍保持 3 秒，等 ball 1 出现后从拍心上方 15–30 cm 落球。" />
+</a>
+
+1. 输入 `yes`，等机械臂到达颠球姿态。看到 `EMPTY` 时保持空拍 3 秒，手离开画面。
 2. 看到 `SHADOW mode` 并确认机械臂将保持不动后，输入 `yes`。等终端显示 `ball 1`，从拍面中心上方 15–30 cm 松手，核对击球次数和峰值高度。
 
 通过后可移除 `--mode shadow`，首次运行可加 `--max-s 60 --episodes 3`。[真机部署与日志说明](https://github.com/Yakamoz-27/rebot-b601-pingpong/blob/main/docs/demo2_ball_bounce.md#复现路线)
@@ -578,6 +618,10 @@ python tools/ball_stream.py --show --volume return
 ```bash
 python real/deploy_return.py --backend real --policy deploy/policies/return_lob_v4_explore_it4500.npz --mode shadow
 ```
+
+<a href="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/rally-shadow-cn.png" target="_blank" rel="noopener noreferrer">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot-b601-rs-ping-pong/rally-shadow-cn.png" width="100%" loading="lazy" alt="对打影子模式。拍面倾斜约 30°，空拍保持 3 秒，等 ball 1 出现后从底座正前方 1.0–1.4 m 轻抛。" />
+</a>
 
 1. 确认安全后输入 `yes` 移至准备姿态。看到 `EMPTY` 时保持空拍 3 秒，手离开画面。
 2. 看到 `SHADOW` 时输入 `yes`。等终端显示 `ball 1`，从机械臂正前方 1.0–1.4 m 处向拍面轻抛吊球。机械臂保持不动。
