@@ -67,7 +67,7 @@ void loop() {
 }
 ```
 
-**步骤 2.** 按住 **R** 的同时连接 USB-C 电源，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。请参阅[使用 R 进入上传模式](./xiao-ch32x035-getting-started.md#upload-with-r-button)。
+**步骤 2.** 按住 **R** 的同时连接 USB-C 电源，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。请参阅[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#upload-with-r-button)。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -126,7 +126,7 @@ void loop() {
 }
 ```
 
-**步骤 2.** 按住 **R** 的同时连接 USB-C 电源，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。请参阅[使用 R 进入上传模式](./xiao-ch32x035-getting-started.md#upload-with-r-button)。
+**步骤 2.** 按住 **R** 的同时连接 USB-C 电源，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。请参阅[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#upload-with-r-button)。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -202,7 +202,7 @@ void loop() {
 
 </details>
 
-**步骤 2.** 按住 **R** 的同时连接 USB-C 电源，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。请参阅[使用 R 进入上传模式](./xiao-ch32x035-getting-started.md#upload-with-r-button)。
+**步骤 2.** 按住 **R** 的同时连接 USB-C 电源，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。请参阅[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#upload-with-r-button)。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -246,7 +246,7 @@ void loop() {
 }
 ```
 
-**步骤 2.** 按住 **R** 的同时连接 USB-C 上电，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。参见[使用 R 按钮进入上传模式](./xiao-ch32x035-getting-started.md#upload-with-r-button)。
+**步骤 2.** 按住 **R** 的同时连接 USB-C 上电，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。参见[使用 R 按钮进入上传模式](/cn/xiao-ch32x035-getting-started#upload-with-r-button)。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -314,7 +314,7 @@ void loop() {
 }
 ```
 
-**步骤 2.** 按住 **R** 的同时连接 USB-C 上电，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。参见[使用 R 按钮进入上传模式](./xiao-ch32x035-getting-started.md#upload-with-r-button)。
+**步骤 2.** 按住 **R** 的同时连接 USB-C 上电，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。参见[使用 R 按钮进入上传模式](/cn/xiao-ch32x035-getting-started#upload-with-r-button)。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -328,7 +328,7 @@ Arduino 串口监视器会显示从 USB 转 UART 适配器发送的消息。
 
 启用 USB CDC 后，当程序运行并调用 `Serial.begin(...)` 时，XIAO 会显示为 USB 串口（在 Windows 上为 COM 端口）。在 Arduino IDE 中选择该端口，即可在 **Serial Monitor** 中查看输出。
 
-**请注意：USB 串口不能用作上传端口。**要上传程序，请按照 [R 按钮上传步骤](./xiao-ch32x035-getting-started.md#upload-with-r-button)操作。
+**请注意：USB 串口不能用作上传端口。**要上传程序，请按照 [R 按钮上传步骤](/cn/xiao-ch32x035-getting-started#upload-with-r-button)操作。
 
 :::
 
@@ -388,7 +388,7 @@ void setup() {
 void loop() {}
 ```
 
-**步骤 3.** 按住 **R** 的同时连接 USB-C 以通电，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。参见[使用 R 进入上传模式](./xiao-ch32x035-getting-started.md#upload-with-r-button)。
+**步骤 3.** 按住 **R** 的同时连接 USB-C 以通电，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。参见[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#upload-with-r-button)。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -450,7 +450,7 @@ void loop() {
 }
 ```
 
-**步骤 3.** 按住 **R** 的同时连接 USB-C 以通电，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。参见[使用 R 进入上传模式](./xiao-ch32x035-getting-started.md#upload-with-r-button)。
+**步骤 3.** 按住 **R** 的同时连接 USB-C 以通电，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。参见[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#upload-with-r-button)。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -574,7 +574,7 @@ void loop() {
 
 </details>
 
-**步骤 3.** 按住 **R** 的同时连接 USB-C 以通电，或者在运行支持此功能的程序时按住 **R** 约 2 秒。当 **XIAO035BOOT** 出现后，在 Arduino IDE 中点击 **Upload**。参见[使用 R 进入上传模式](./xiao-ch32x035-getting-started.md#upload-with-r-button)。
+**步骤 3.** 按住 **R** 的同时连接 USB-C 以通电，或者在运行支持此功能的程序时按住 **R** 约 2 秒。当 **XIAO035BOOT** 出现后，在 Arduino IDE 中点击 **Upload**。参见[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#upload-with-r-button)。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 

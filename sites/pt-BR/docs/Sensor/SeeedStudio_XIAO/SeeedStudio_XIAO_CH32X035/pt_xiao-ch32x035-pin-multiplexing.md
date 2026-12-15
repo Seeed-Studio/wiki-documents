@@ -67,7 +67,7 @@ void loop() {
 }
 ```
 
-**Passo 2.** Mantenha **R** pressionado enquanto conecta o USB-C para ligar o dispositivo ou mantenha **R** pressionado por cerca de 2 segundos enquanto um sketch compatível com esse recurso estiver em execução. Quando **XIAO035BOOT** aparecer, clique em **Upload** no Arduino IDE. Consulte [Entrar no modo de envio com R](./xiao-ch32x035-getting-started.md#upload-with-r-button).
+**Passo 2.** Mantenha **R** pressionado enquanto conecta o USB-C para ligar o dispositivo ou mantenha **R** pressionado por cerca de 2 segundos enquanto um sketch compatível com esse recurso estiver em execução. Quando **XIAO035BOOT** aparecer, clique em **Upload** no Arduino IDE. Consulte [Entrar no modo de envio com R](/pt-br/xiao-ch32x035-getting-started#upload-with-r-button).
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -126,7 +126,7 @@ void loop() {
 }
 ```
 
-**Passo 2.** Mantenha **R** pressionado enquanto conecta o USB-C para ligar o dispositivo ou mantenha **R** pressionado por cerca de 2 segundos enquanto um sketch compatível com esse recurso estiver em execução. Quando **XIAO035BOOT** aparecer, clique em **Upload** no Arduino IDE. Consulte [Entrar no modo de envio com R](./xiao-ch32x035-getting-started.md#upload-with-r-button).
+**Passo 2.** Mantenha **R** pressionado enquanto conecta o USB-C para ligar o dispositivo ou mantenha **R** pressionado por cerca de 2 segundos enquanto um sketch compatível com esse recurso estiver em execução. Quando **XIAO035BOOT** aparecer, clique em **Upload** no Arduino IDE. Consulte [Entrar no modo de envio com R](/pt-br/xiao-ch32x035-getting-started#upload-with-r-button).
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -202,7 +202,7 @@ void loop() {
 
 </details>
 
-**Passo 2.** Mantenha **R** pressionado enquanto conecta o USB-C para ligar o dispositivo ou mantenha **R** pressionado por cerca de 2 segundos enquanto um sketch compatível com esse recurso estiver em execução. Quando **XIAO035BOOT** aparecer, clique em **Upload** no Arduino IDE. Consulte [Entrar no modo de envio com R](./xiao-ch32x035-getting-started.md#upload-with-r-button).
+**Passo 2.** Mantenha **R** pressionado enquanto conecta o USB-C para ligar o dispositivo ou mantenha **R** pressionado por cerca de 2 segundos enquanto um sketch compatível com esse recurso estiver em execução. Quando **XIAO035BOOT** aparecer, clique em **Upload** no Arduino IDE. Consulte [Entrar no modo de envio com R](/pt-br/xiao-ch32x035-getting-started#upload-with-r-button).
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -246,7 +246,7 @@ void loop() {
 }
 ```
 
-**Passo 2.** Mantenha **R** pressionado enquanto conecta o USB-C para ligar o dispositivo ou mantenha **R** pressionado por cerca de 2 segundos enquanto um sketch compatível com esse recurso estiver em execução. Quando **XIAO035BOOT** aparecer, clique em **Upload** no Arduino IDE. Consulte [Entrar no modo de envio com R](./xiao-ch32x035-getting-started.md#upload-with-r-button).
+**Passo 2.** Mantenha **R** pressionado enquanto conecta o USB-C para ligar o dispositivo ou mantenha **R** pressionado por cerca de 2 segundos enquanto um sketch compatível com esse recurso estiver em execução. Quando **XIAO035BOOT** aparecer, clique em **Upload** no Arduino IDE. Consulte [Entrar no modo de envio com R](/pt-br/xiao-ch32x035-getting-started#upload-with-r-button).
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -314,7 +314,7 @@ void loop() {
 }
 ```
 
-**Passo 2.** Mantenha **R** pressionado enquanto conecta o USB-C para ligar o dispositivo ou mantenha **R** pressionado por cerca de 2 segundos enquanto um sketch compatível com esse recurso estiver em execução. Quando **XIAO035BOOT** aparecer, clique em **Upload** no Arduino IDE. Consulte [Entrar no modo de envio com R](./xiao-ch32x035-getting-started.md#upload-with-r-button).
+**Passo 2.** Mantenha **R** pressionado enquanto conecta o USB-C para ligar o dispositivo ou mantenha **R** pressionado por cerca de 2 segundos enquanto um sketch compatível com esse recurso estiver em execução. Quando **XIAO035BOOT** aparecer, clique em **Upload** no Arduino IDE. Consulte [Entrar no modo de envio com R](/pt-br/xiao-ch32x035-getting-started#upload-with-r-button).
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -328,7 +328,7 @@ O Monitor Serial do Arduino exibe a mensagem enviada pelo adaptador USB para UAR
 
 Com o USB CDC ativado, o XIAO aparece como uma porta serial USB (uma porta COM no Windows) quando o sketch é executado e chama `Serial.begin(...)`. Selecione essa porta no Arduino IDE para visualizar a saída no **Serial Monitor**.
 
-**Observe: a porta serial USB não pode ser usada como porta de envio.** Para enviar um sketch, siga as [etapas de envio com o botão R](./xiao-ch32x035-getting-started.md#upload-with-r-button).
+**Observe: a porta serial USB não pode ser usada como porta de envio.** Para enviar um sketch, siga as [etapas de envio com o botão R](/pt-br/xiao-ch32x035-getting-started#upload-with-r-button).
 
 :::
 
@@ -388,7 +388,7 @@ void setup() {
 void loop() {}
 ```
 
-**Passo 3.** Mantenha **R** pressionado enquanto conecta o USB-C para ligar o dispositivo ou mantenha **R** pressionado por cerca de 2 segundos enquanto um sketch compatível com esse recurso estiver em execução. Quando **XIAO035BOOT** aparecer, clique em **Upload** no Arduino IDE. Consulte [Entrar no modo de envio com R](./xiao-ch32x035-getting-started.md#upload-with-r-button).
+**Passo 3.** Mantenha **R** pressionado enquanto conecta o USB-C para ligar o dispositivo ou mantenha **R** pressionado por cerca de 2 segundos enquanto um sketch compatível com esse recurso estiver em execução. Quando **XIAO035BOOT** aparecer, clique em **Upload** no Arduino IDE. Consulte [Entrar no modo de envio com R](/pt-br/xiao-ch32x035-getting-started#upload-with-r-button).
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -450,7 +450,7 @@ void loop() {
 }
 ```
 
-**Passo 3.** Mantenha **R** pressionado enquanto conecta o USB-C para ligar o dispositivo ou mantenha **R** pressionado por cerca de 2 segundos enquanto um sketch compatível com esse recurso estiver em execução. Quando **XIAO035BOOT** aparecer, clique em **Upload** no Arduino IDE. Consulte [Entrar no modo de envio com R](./xiao-ch32x035-getting-started.md#upload-with-r-button).
+**Passo 3.** Mantenha **R** pressionado enquanto conecta o USB-C para ligar o dispositivo ou mantenha **R** pressionado por cerca de 2 segundos enquanto um sketch compatível com esse recurso estiver em execução. Quando **XIAO035BOOT** aparecer, clique em **Upload** no Arduino IDE. Consulte [Entrar no modo de envio com R](/pt-br/xiao-ch32x035-getting-started#upload-with-r-button).
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -574,7 +574,7 @@ void loop() {
 
 </details>
 
-**Passo 3.** Mantenha **R** pressionado enquanto conecta o USB-C para ligar o dispositivo ou mantenha **R** pressionado por cerca de 2 segundos enquanto um sketch compatível com esse recurso estiver em execução. Quando **XIAO035BOOT** aparecer, clique em **Upload** no Arduino IDE. Consulte [Entrar no modo de upload com R](./xiao-ch32x035-getting-started.md#upload-with-r-button).
+**Passo 3.** Mantenha **R** pressionado enquanto conecta o USB-C para ligar o dispositivo ou mantenha **R** pressionado por cerca de 2 segundos enquanto um sketch compatível com esse recurso estiver em execução. Quando **XIAO035BOOT** aparecer, clique em **Upload** no Arduino IDE. Consulte [Entrar no modo de upload com R](/pt-br/xiao-ch32x035-getting-started#upload-with-r-button).
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 

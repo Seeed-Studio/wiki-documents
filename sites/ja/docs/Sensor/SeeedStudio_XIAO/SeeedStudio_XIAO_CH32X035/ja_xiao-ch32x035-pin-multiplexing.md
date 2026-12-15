@@ -67,7 +67,7 @@ void loop() {
 }
 ```
 
-**ステップ2.** **R**を押しながらUSB-Cを接続して電源を入れるか、この機能に対応したスケッチの実行中に**R**を約2秒間押し続けます。**XIAO035BOOT**が表示されたら、Arduino IDEで**Upload**をクリックします。[Rを使ってアップロードモードに入る](./xiao-ch32x035-getting-started.md#upload-with-r-button)を参照してください。
+**ステップ2.** **R**を押しながらUSB-Cを接続して電源を入れるか、この機能に対応したスケッチの実行中に**R**を約2秒間押し続けます。**XIAO035BOOT**が表示されたら、Arduino IDEで**Upload**をクリックします。[Rを使ってアップロードモードに入る](/ja/xiao-ch32x035-getting-started#upload-with-r-button)を参照してください。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -126,7 +126,7 @@ void loop() {
 }
 ```
 
-**ステップ2.** **R**を押しながらUSB-Cを接続して電源を入れるか、この機能に対応したスケッチの実行中に**R**を約2秒間押し続けます。**XIAO035BOOT**が表示されたら、Arduino IDEで**Upload**をクリックします。[Rを使ってアップロードモードに入る](./xiao-ch32x035-getting-started.md#upload-with-r-button)を参照してください。
+**ステップ2.** **R**を押しながらUSB-Cを接続して電源を入れるか、この機能に対応したスケッチの実行中に**R**を約2秒間押し続けます。**XIAO035BOOT**が表示されたら、Arduino IDEで**Upload**をクリックします。[Rを使ってアップロードモードに入る](/ja/xiao-ch32x035-getting-started#upload-with-r-button)を参照してください。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -202,7 +202,7 @@ void loop() {
 
 </details>
 
-**ステップ2.** **R**を押しながらUSB-Cを接続して電源を入れるか、この機能に対応したスケッチの実行中に**R**を約2秒間押し続けます。**XIAO035BOOT**が表示されたら、Arduino IDEで**Upload**をクリックします。[Rを使ってアップロードモードに入る](./xiao-ch32x035-getting-started.md#upload-with-r-button)を参照してください。
+**ステップ2.** **R**を押しながらUSB-Cを接続して電源を入れるか、この機能に対応したスケッチの実行中に**R**を約2秒間押し続けます。**XIAO035BOOT**が表示されたら、Arduino IDEで**Upload**をクリックします。[Rを使ってアップロードモードに入る](/ja/xiao-ch32x035-getting-started#upload-with-r-button)を参照してください。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -246,7 +246,7 @@ void loop() {
 }
 ```
 
-**ステップ 2.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R を使ってアップロードモードに入る](./xiao-ch32x035-getting-started.md#upload-with-r-button)を参照してください。
+**ステップ 2.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R を使ってアップロードモードに入る](/ja/xiao-ch32x035-getting-started#upload-with-r-button)を参照してください。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -314,7 +314,7 @@ void loop() {
 }
 ```
 
-**ステップ 2.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R を使ってアップロードモードに入る](./xiao-ch32x035-getting-started.md#upload-with-r-button)を参照してください。
+**ステップ 2.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R を使ってアップロードモードに入る](/ja/xiao-ch32x035-getting-started#upload-with-r-button)を参照してください。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -328,7 +328,7 @@ Arduino のシリアルモニターに、USB-UART アダプターから送信さ
 
 USB CDC が有効な場合、スケッチが実行されて `Serial.begin(...)` が呼び出されると、XIAO は USB シリアルポート（Windows では COM ポート）として表示されます。**Serial Monitor** で出力を確認するには、Arduino IDE でそのポートを選択します。
 
-**注意：USB シリアルポートはアップロードポートとして使用できません。** スケッチをアップロードするには、[R ボタンを使ったアップロード手順](./xiao-ch32x035-getting-started.md#upload-with-r-button)に従ってください。
+**注意：USB シリアルポートはアップロードポートとして使用できません。** スケッチをアップロードするには、[R ボタンを使ったアップロード手順](/ja/xiao-ch32x035-getting-started#upload-with-r-button)に従ってください。
 
 :::
 
@@ -388,7 +388,7 @@ void setup() {
 void loop() {}
 ```
 
-**ステップ 3.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R でアップロードモードに入る](./xiao-ch32x035-getting-started.md#upload-with-r-button)を参照してください。
+**ステップ 3.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R でアップロードモードに入る](/ja/xiao-ch32x035-getting-started#upload-with-r-button)を参照してください。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -450,7 +450,7 @@ void loop() {
 }
 ```
 
-**ステップ 3.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R でアップロードモードに入る](./xiao-ch32x035-getting-started.md#upload-with-r-button)を参照してください。
+**ステップ 3.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R でアップロードモードに入る](/ja/xiao-ch32x035-getting-started#upload-with-r-button)を参照してください。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -574,7 +574,7 @@ void loop() {
 
 </details>
 
-**ステップ 3.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R でアップロードモードに入る](./xiao-ch32x035-getting-started.md#upload-with-r-button)を参照してください。
+**ステップ 3.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R でアップロードモードに入る](/ja/xiao-ch32x035-getting-started#upload-with-r-button)を参照してください。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
