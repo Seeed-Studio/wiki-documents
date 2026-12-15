@@ -1,6 +1,6 @@
 ---
 description: Google Antigravity と Google DeepMind Robotics プラグインを使用して AI エージェントで SO-101 を制御し、自然言語による対話、自動キャリブレーション、自律把持を組み合わせます。
-title: Google Antigravity と DeepMind AI エージェントによる SO-101 の制御
+title: DeepMind で SO-ARM を制御する
 slug: /so_arm101_google_deepmind_plugin_control
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 keywords:
@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/ja/so_arm101_google_deepmind_plugin_control/
 
 import '/src/css/rebot-wiki-style.css';
 
-# Google Antigravity と DeepMind AI エージェントによる SO-101 の制御
+# DeepMind で SO-ARM を制御する
 
 <div align="center">
   <img
@@ -49,11 +49,13 @@ import '/src/css/rebot-wiki-style.css';
   </a>
 </div>
 
-**SO-101** を **Google Antigravity** に接続し、**Google DeepMind Robotics プラグイン**をインストールすると、自然言語による対話を通じて**AI エージェント**にロボットアームのタスクを指示できます。エージェントが環境の確認、自動キャリブレーション、自律把持を案内します。
+**SO-101** を **Google Antigravity** に接続し、**Google DeepMind Robotics プラグイン**をインストールすると、自然言語による対話を通じて**AI エージェント**にロボットアームのタスクを指示できます。エージェントが環境の確認、自動キャリブレーション、自律把持を案内します。Gemini 4 Hydrogen で SO-101 を制御することで、初期設定からピックアンドプレース作業の完了まで、データ収集なしでわずか 20 分で済み、従来の開発ワークフローよりも大幅に時間を短縮できます。
 
-このチュートリアルでは、まずアームを振る動作から始め、次にテーブルからバナナを拾い上げる例を通じて、対話による指示を SO-101 の物理的な動作に変換します。
+[ロボティクス向け Gemini 4 Hydrogen に関する Google Developers Blog の記事を読む](https://developers.googleblog.com/gemini-hydrogen-for-robotics/)
 
-## 動画デモ
+このチュートリアルでは、まずアームに手を振らせ、次にテーブルからバナナを拾い上げる例を通じて、対話による指示を SO-101 の物理的な動作に変換します。
+
+## デモ動画
 
 <div style={{width: '100%', maxWidth: '800px', aspectRatio: '16 / 9', margin: '0 auto'}}>
   <iframe
@@ -73,13 +75,13 @@ import '/src/css/rebot-wiki-style.css';
 
 ## 1. Google Antigravity をダウンロードする
 
-[Google Antigravity のダウンロードページ](https://antigravity.google/download#antigravity-2)から、お使いのオペレーティングシステムに対応する Google Antigravity をダウンロードしてインストールします。AI エージェントとの対話や SO-101 のセットアップを行うワークスペースとして使用します。
+[Google Antigravity のダウンロードページ](https://antigravity.google/download#antigravity-2)から、お使いのオペレーティングシステムに対応する Google Antigravity をダウンロードしてインストールします。AI エージェントとの対話や SO-101 の設定を行うワークスペースとして使用します。
 
 ## 2. DeepMind Robotics プラグインをインストールする
 
 Google Antigravity でプラグインページを開き、**Robotics** を検索してプラグインをインストールします。これにより、AI エージェントが SO-101 の設定と制御に必要なロボティクスツールを使用できるようになります。
 
-![SO-101 用の DeepMind Robotics プラグインを Google Antigravity にインストールする](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/DeepMInd/1.webp)
+![Google Antigravity に SO-101 用の DeepMind Robotics プラグインをインストールする](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/DeepMInd/1.webp)
 
 ## 3. AI エージェントのモデルを選択する
 
@@ -89,9 +91,9 @@ Gemini 4 Hydrogen 以降のモデルを選択します。新規ユーザーは�
 
 ## 4. 自然言語による対話で SO-101 を制御する
 
-始める前に、SO-101 の環境に LeRobot がインストールされており、アームのキャリブレーションファイルを読み取れることを確認してください。
+始める前に、SO-101 の環境に LeRobot がインストールされ、アームのキャリブレーションファイルを読み取れることを確認してください。
 
-準備が整ったら、Google Antigravity に次のプロンプトを入力し、AI エージェントに SO-101 のアームを振らせます。
+準備が整ったら、Google Antigravity に次のプロンプトを入力し、AI エージェントに SO-101 で手を振らせます。
 
 ```text
 Connect to my SO-101 robotic arm and make it wave.
@@ -99,7 +101,7 @@ Connect to my SO-101 robotic arm and make it wave.
 
 ## 5. AI エージェントで自動キャリブレーションと把持を設定する
 
-SO-101 に把持させたい物体、使用するプラグインのリポジトリ、キャリブレーションマーカーの準備方法を AI エージェントに伝えます。以下の例ではバナナを使用します。まず自動キャリブレーションを依頼し、その後の対話で自律把持を設定することもできます。
+SO-101 に把持させたい物体、使用するプラグインリポジトリ、キャリブレーションマーカーの準備方法を AI エージェントに伝えます。以下の例ではバナナを使用します。まず自動キャリブレーションを依頼し、その後の対話で自律把持を設定することもできます。
 
 <style>{`
   .deepmind-prompt pre,
@@ -124,20 +126,20 @@ I want to use the Google DeepMind Robotics plugin in Google Antigravity so that 
 
 ### SO-101 にキャリブレーションマーカーを取り付ける
 
-以下のように赤い三角形のキャリブレーションマーカーを取り付けます。
+以下に示すように、赤い三角形のキャリブレーションマーカーを取り付けます。
 
 ![SO-101 の自動キャリブレーション用の赤い三角形マーカーの配置](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/DeepMInd/3.webp)
 
 ### 上方カメラと手首カメラを設置する
 
-- 上方に設置する RGB カメラを 1 台。
-- 手首に取り付ける RGB カメラを 1 台。
+- 上方に設置する RGB カメラ 1 台。
+- 手首に取り付ける RGB カメラ 1 台。
 
 ## 6. 自動キャリブレーションを完了し、自律把持を開始する
 
-自動キャリブレーションを開始する前に、テーブルの上を片付けます。AI エージェントによる SO-101 のキャリブレーションが完了するのを待ってから、対象物と配置先の小道具を置きます。何を拾い上げ、どこに置くかをエージェントに伝えて自然言語による対話を続け、自律把持タスクを進めます。
+自動キャリブレーションを開始する前に、テーブルの上を片付けます。AI エージェントによる SO-101 のキャリブレーションが完了するまで待ち、対象物と配置先の小道具を置きます。何を拾い上げ、どこに置くかをエージェントに伝えて自然言語による対話を続け、自律把持タスクを進めます。
 
 ## 参考資料
 
-- [Google DeepMind Robotics プラグインのリポジトリ](https://github.com/google-deepmind/robotics-antigravity-plugin)
-- [SO-101 初期設定ガイド](https://github.com/google-deepmind/robotics-antigravity-plugin/blob/main/plugins/robotics/skills/so101-bringup/SKILL.md)
+- [Google DeepMind Robotics プラグインリポジトリ](https://github.com/google-deepmind/robotics-antigravity-plugin)
+- [SO-101 起動ガイド](https://github.com/google-deepmind/robotics-antigravity-plugin/blob/main/plugins/robotics/skills/so101-bringup/SKILL.md)

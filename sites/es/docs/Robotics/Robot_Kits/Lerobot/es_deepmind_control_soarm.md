@@ -1,6 +1,6 @@
 ---
 description: Usa Google Antigravity y el complemento Google DeepMind Robotics para controlar SO-101 con un agente de IA, combinando conversación en lenguaje natural, calibración automática y agarre autónomo.
-title: SO-101 con Google Antigravity y un agente de IA de DeepMind
+title: Controla SO-ARM con DeepMind
 slug: /so_arm101_google_deepmind_plugin_control
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 keywords:
@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/es/so_arm101_google_deepmind_plugin_control/
 
 import '/src/css/rebot-wiki-style.css';
 
-# SO-101 con Google Antigravity y un agente de IA de DeepMind
+# Controla SO-ARM con DeepMind
 
 <div align="center">
   <img
@@ -49,9 +49,11 @@ import '/src/css/rebot-wiki-style.css';
   </a>
 </div>
 
-Conecta **SO-101** a **Google Antigravity** e instala el **complemento Google DeepMind Robotics** para describir tareas del brazo robótico a un **agente de IA** mediante una conversación en lenguaje natural. El agente te guía a través de las comprobaciones del entorno, la calibración automática y el agarre autónomo.
+Conecta **SO-101** a **Google Antigravity** e instala el **complemento Google DeepMind Robotics** para describir tareas del brazo robótico a un **agente de IA** mediante una conversación en lenguaje natural. El agente te guía durante las comprobaciones del entorno, la calibración automática y el agarre autónomo. Con Gemini 4 Hydrogen controlando SO-101, todo el proceso, desde la configuración inicial hasta completar una tarea de recogida y colocación, tarda solo 20 minutos sin necesidad de recopilar datos, mucho menos que los procesos de desarrollo anteriores.
 
-Este tutorial comienza haciendo que el brazo salude y luego utiliza la recogida de una banana de la mesa como ejemplo de cómo convertir instrucciones conversacionales en acciones físicas con SO-101.
+[Lee la publicación del blog de Google Developers sobre Gemini 4 Hydrogen para robótica](https://developers.googleblog.com/gemini-hydrogen-for-robotics/)
+
+Este tutorial comienza haciendo que el brazo salude y después utiliza la recogida de un plátano de la mesa como ejemplo de cómo convertir instrucciones conversacionales en acciones físicas con SO-101.
 
 ## Demostración en vídeo
 
@@ -83,7 +85,7 @@ En Google Antigravity, abre la página de complementos, busca **Robotics** e ins
 
 ## 3. Selecciona un modelo para el agente de IA
 
-Selecciona Gemini 4 Hydrogen o un modelo posterior. Los nuevos usuarios pueden probar Gemini 4 Hydrogen con la cuota de prueba proporcionada.
+Selecciona Gemini 4 Hydrogen o un modelo posterior. Los usuarios nuevos pueden probar Gemini 4 Hydrogen con la cuota de prueba proporcionada.
 
 ![Selección del modelo del agente de IA en Google Antigravity](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/DeepMInd/2.webp)
 
@@ -99,7 +101,7 @@ Connect to my SO-101 robotic arm and make it wave.
 
 ## 5. Configura la calibración automática y el agarre con el agente de IA
 
-Indica al agente de IA qué objeto quieres que agarre SO-101, qué repositorio del complemento debe usar y cómo has preparado los marcadores de calibración. El siguiente ejemplo utiliza una banana. También puedes solicitar primero la calibración automática y luego configurar el agarre autónomo mediante una conversación posterior.
+Indica al agente de IA qué objeto quieres que agarre SO-101, qué repositorio del complemento debe usar y cómo has preparado los marcadores de calibración. El siguiente ejemplo utiliza un plátano. También puedes solicitar primero la calibración automática y después configurar el agarre autónomo en una conversación posterior.
 
 <style>{`
   .deepmind-prompt pre,
