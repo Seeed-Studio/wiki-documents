@@ -150,7 +150,9 @@ If this is your first time using Arduino, we highly recommend you to refer to [G
 
 :::note
 
-While XIAO CH32X035 support is under review for inclusion in the WCH Arduino core, you can use this package to add board support. Before running the script, install version `1.0.8-dev.4` of WCH’s **CH32 MCU EVT Boards** package from **Boards Manager** in Arduino IDE. Once the core is installed, follow the steps below for your operating system.
+While XIAO CH32X035 support is under review for inclusion in the WCH Arduino core, you can use this package to add board support.
+
+Before running the script, install version `1.0.8-dev.4` of WCH’s **CH32 MCU EVT Boards** package from **Boards Manager** in Arduino IDE. Once the core is installed, follow the steps below for your operating system.
 
 <Tabs>
 <TabItem value="windows" label="Windows" default>
@@ -164,6 +166,8 @@ While XIAO CH32X035 support is under review for inclusion in the WCH Arduino cor
 
 </TabItem>
 <TabItem value="macos" label="macOS">
+
+These steps require a Mac with Apple silicon. Intel-based Macs are not supported by this version of the WCH toolchain.
 
 1. Close Arduino IDE.
 2. Open Terminal and run the entire block below. It downloads the support package to `~/Downloads/XIAO-CH32X035`, extracts it, and runs the installer.
