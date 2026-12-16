@@ -718,6 +718,50 @@
   border: 0;
 }
 
+.rebot-simulation-launch {
+  --launch-ink: #181a1b;
+  --launch-accent: #ff6b2b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.625rem 1.25rem;
+  border: 2px solid var(--launch-ink);
+  border-radius: 10px;
+  background: var(--launch-accent);
+  color: var(--launch-ink);
+  font-weight: 800;
+  box-shadow: 4px 4px 0 var(--launch-ink);
+}
+
+.rebot-simulation-launch:hover {
+  background: #ff7c43;
+  color: var(--launch-ink);
+  text-decoration: none;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--launch-ink);
+}
+
+.rebot-simulation-launch:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--launch-ink);
+}
+
+.rebot-simulation-launch:focus-visible {
+  outline: 2px solid var(--ifm-font-color-base);
+  outline-offset: 3px;
+}
+
+.rebot-simulation-launch span {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1.5px solid var(--launch-ink);
+  border-radius: 5px;
+  background: #fffdf7;
+}
+
 /* 图片 */
 .image-frame,
 .image-wrap {

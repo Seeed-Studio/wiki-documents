@@ -1,7 +1,7 @@
 ---
 description: "Set up Seeed SO-101 with LeRobot, from assembly and calibration to teleoperation, data collection, and training. The guide also covers applicable steps for the SO-100."
 title: "Getting Started with Seeed SO-101 in LeRobot"
-keywords: ["Seeed SO-101","lerobot SO-101","Lerobot","Huggingface","Arm","Robotics"]
+keywords: ["Seeed SO-101","LeRobot SO-101","Lerobot","Huggingface","Arm","Robotics"]
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_so100m_new
 aliases:
@@ -18,6 +18,7 @@ url: https://wiki.seeedstudio.com/lerobot_so100m_new/
 ---
 
 import '/src/css/rebot-wiki-style.css';
+import So101CommunityShowcase from '@site/src/components/robotics/So101CommunityShowcase';
 import '/src/css/soarm101-pinocchio-style.css';
 import CodeBlock from '@theme/CodeBlock';
 import Tabs from '@theme/Tabs';
@@ -336,8 +337,7 @@ For Jetson JetPack 6.0 and 6.1 devices (please make sure to install [Pytorch-gpu
 conda remove opencv   # Uninstall OpenCV
 pip3 install opencv-python==4.10.0.84  # Then install opencv-python via pip3
 conda install -y -c conda-forge ffmpeg
-conda uninstall numpy
-pip3 install numpy==1.26.0  # This should match torchvision`}
+python -m pip check`}
 </CodeBlock>
 
 </div>
@@ -1605,27 +1605,27 @@ For keyboard shortcut issues during recording, see the FAQ section at the end of
 The SO100 and SO101 codes are compatible. Users of SO100 can directly utilize SO101's parameters and code for operation.
 :::
 
-If you uploaded your dataset to the hub with `--control.push_to_hub=true`, you can [visualize your dataset online](https://huggingface.co/spaces/lerobot/visualize_dataset) by copy pasting your repo id given by:
+If you uploaded your dataset to the hub with `--dataset.push_to_hub=true`, you can [visualize your dataset online](https://huggingface.co/spaces/lerobot/visualize_dataset) by copy pasting your repo id given by:
 
 <CodeBlock language="bash">
-{`echo \${HF_USER}/so101_test`}
+{`echo \${HF_USER}/record-test`}
 </CodeBlock>
 
-If you didn't upload with `--dataset.push_to_hub=false`, you can also visualize it locally with:
-
-<CodeBlock language="bash">
-{`lerobot-dataset-viz \\
-  --repo-id \${HF_USER}/so101_test`}
-</CodeBlock>
-
-If you upload with `--dataset.push_to_hub=false`, you can also visualize it locally with:
+If you uploaded the dataset, you can also visualize it locally with:
 
 <CodeBlock language="bash">
 {`lerobot-dataset-viz \\
-  --repo-id seeed_123/so101_test`}
+  --repo-id \${HF_USER}/record-test`}
 </CodeBlock>
 
-**Here, `seeed_123` is the custom `repo_id` name defined when collecting data.**
+If you recorded with `--dataset.push_to_hub=false`, you can also visualize it locally with:
+
+<CodeBlock language="bash">
+{`lerobot-dataset-viz \\
+  --repo-id seeedstudio123/test`}
+</CodeBlock>
+
+**Here, `seeedstudio123/test` is the custom `repo_id` name defined when collecting data.**
 
 <div className="image-frame">
     <img width={800}
@@ -1656,9 +1656,9 @@ You can replay the first episode on your robot with either the command below or 
     --robot.type=so101_follower \\
     --robot.port=/dev/ttyACM0 \\
     --robot.id=my_awesome_follower_arm \\
-    --dataset.repo_id=seeedstudio123 \\
-    --dataset.root=~/.cache/huggingface/lerobot/seeedstudio123 \\
-    --dataset.episode=0 \\`}
+    --dataset.repo_id=seeedstudio123/test \\
+    --dataset.root=~/.cache/huggingface/lerobot/seeedstudio123/test \\
+    --dataset.episode=0`}
 </CodeBlock>
 
 Your robot should replicate movements similar to those you recorded.
@@ -1688,8 +1688,9 @@ To train a policy to control your robot, use the [lerobot-train](https://github.
 
 <CodeBlock language="bash">
 {`lerobot-train \\
-  --dataset.repo_id=\${HF_USER}/so101_test \\
+  --dataset.repo_id=\${HF_USER}/record-test \\
   --policy.type=act \\
+  --policy.repo_id=\${HF_USER}/act_so101_test \\
   --output_dir=outputs/train/act_so101_test \\
   --job_name=act_so101_test \\
   --policy.device=cuda \\
@@ -1708,7 +1709,7 @@ To train a policy to control your robot, use the [lerobot-train](https://github.
   --job_name=act_so101_test \\
   --policy.device=cuda \\
   --trackio.enable=false \\
-  --policy.push_to_hub=false\\
+  --policy.push_to_hub=false \\
   --steps=300000`}
 </CodeBlock>
 
@@ -1725,7 +1726,7 @@ If you are using an RTX 50-series GPU, you must append --dataset.video_backend=p
   --policy.device=cuda \\
   --trackio.enable=false \\
   --policy.push_to_hub=false \\
-  --steps=300000 \\`}
+  --steps=300000`}
 </CodeBlock>
 
 :::
@@ -1736,11 +1737,11 @@ Let's explain it:
 
 | Item | Description |
 | --- | --- |
-| Dataset specification | We provide the dataset via the parameter `--dataset.repo_id=\${HF_USER}/so101_test`. |
+| Dataset specification | We provide the dataset via the parameter `--dataset.repo_id=\${HF_USER}/record-test`. |
 | Training steps | We modify the number of training steps using `--steps=300000`. The algorithm defaults to 800000 steps, and you can adjust it based on the difficulty of your task and by observing the loss during training. |
 | Policy type | We provide the policy with `policy.type=act`. Similarly, you can switch between policies such as [`act`, `diffusion`, `pi0`, `pi0fast`, `pi0fast`, `sac`, `smolvla`]., which will load the configuration from `configuration_act.py`. Importantly, this policy will automatically adapt to your robot's (e.g., `laptop` and `phone`) motor states, motor actions, and the number of cameras, as this information is already stored in your dataset. |
 | Device selection | We provide `policy.device=cuda` because we are training on an Nvidia GPU, but you can use `policy.device=mps` for training on Apple Silicon. |
-| Visualization tool | We provide `wandb.enable=true` to visualize training charts using [Weights and Biases](https://docs.wandb.ai/quickstart). This is optional, but if you use it, ensure you have logged in by running `wandb login`. |
+| Visualization tool | Use `--trackio.enable=true` to log training metrics. |
 
 </div>
 
@@ -1750,7 +1751,7 @@ Let's explain it:
 The SO100 and SO101 codes are compatible. Users of SO100 can directly utilize SO101's parameters and code for operation.
 :::
 
-You can use the `record` function from [`lerobot/record.py`](https://github.com/huggingface/lerobot/blob/main/lerobot/record.py) but with a policy checkpoint as input. For instance, run this command to record 10 evaluation episodes:
+Use `lerobot-rollout --strategy.type=episodic` with a trained policy checkpoint. Keep the robot ID, camera configuration, and task description from data collection.
 
 <CodeBlock language="bash">
 {`lerobot-rollout \\
@@ -1761,7 +1762,7 @@ You can use the `record` function from [`lerobot/record.py`](https://github.com/
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
   --dataset.no_stamp=true \\
-  --dataset.repo_id=\${HF_USER}/eval_so100 \\
+  --dataset.repo_id=\${HF_USER}/rollout_so100 \\
   --dataset.single_task="Put lego brick into the transparent box" \\
   --policy.path=\${HF_USER}/my_policy`}
 </CodeBlock>
@@ -1777,16 +1778,18 @@ such as:
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
   --dataset.no_stamp=true \\
-  --dataset.repo_id=seeed/eval_test123 \\
-  --dataset.single_task="Put lego brick into the transparent box" \\
+  --dataset.repo_id=seeed/rollout_so101_act \\
+  --dataset.num_episodes=10 \\
+  --dataset.push_to_hub=false \\
+  --dataset.single_task="Grab the black cube" \\
   --policy.path=outputs/train/act_so101_test/checkpoints/last/pretrained_model`}
 </CodeBlock>
 
 1. The `--policy.path` parameter indicates the path to the weight file of your policy training results (e.g., `outputs/train/act_so101_test/checkpoints/last/pretrained_model`). If you upload the model training result weight file to Hub, you can also use the model repository (e.g., `\${HF_USER}/act_so100_test`).
 
-2. The dataset name `dataset.repo_id` starts with `eval_`. This operation will separately record videos and data during evaluation, which will be saved in the folder starting with `eval_`, such as `seeed/eval_test123`.
+2. Use a dataset name starting with `rollout_` in `--dataset.repo_id`, for example `seeed/rollout_so101_act`.
 
-3. If you encounter `File exists: 'home/xxxx/.cache/huggingface/lerobot/xxxxx/seeed/eval_xxxx'` during the evaluation phase, please delete the folder starting with `eval_` first and then run the program again.
+3. If you get `File exists`, choose a new `rollout_` dataset name or omit `--dataset.no_stamp=true` to append a timestamp.
 
 4. When encountering `mean is infinity. You should either initialize with stats as an argument or use a pretrained model`, please note that keywords like front and side in the `--robot.cameras` parameter must be strictly consistent with those used when collecting the dataset.
 
@@ -1817,12 +1820,14 @@ Use [smolvla_base](https://hf.co/lerobot/smolvla_base), our pretrained 450M mode
 
 If you don’t have a gpu device, you can train using our notebook on [Google Colab](https://colab.research.google.com/github/huggingface/notebooks/blob/main/lerobot/training-smolvla.ipynb).
 
-Pass your dataset to the training script using `--dataset.repo_id`. If you want to test your installation, run the following command where we use one of the datasets we collected for the [SmolVLA Paper](https://huggingface.co/papers/2506.01844).
+Use the dataset you recorded earlier. Map its `front` and `side` cameras to the inputs expected by `smolvla_base` and use the same mapping at inference.
 
 <CodeBlock language="bash">
 {`lerobot-train \\
   --policy.path=lerobot/smolvla_base \\
-  --dataset.repo_id=\${HF_USER}/mydataset \\
+  --dataset.repo_id=\${HF_USER}/record-test \\
+  --policy.repo_id=\${HF_USER}/so101_smolvla \\
+  --rename_map='{"observation.images.front": "observation.images.camera1", "observation.images.side": "observation.images.camera2"}' \\
   --batch_size=64 \\
   --steps=20000 \\
   --output_dir=outputs/train/my_smolvla \\
@@ -1848,13 +1853,15 @@ Similarly for when recording an episode, it is recommended that you are logged i
 <CodeBlock language="bash">
 {`lerobot-rollout \\
   --strategy.type=episodic \\
-  --policy.path=\${HF_USER}/act_policy \\
+  --policy.path=\${HF_USER}/so101_smolvla \\
   --robot.type=so101_follower \\
   --robot.port=/dev/ttyACM0 \\
-  --robot.cameras="{ front: {type: opencv, index_or_path: 8, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}" \\
+  --robot.id=my_awesome_follower_arm \\
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \\
+  --rename_map='{"observation.images.front": "observation.images.camera1", "observation.images.side": "observation.images.camera2"}' \\
   --display_data=true \\
-  --dataset.single_task="Your task description" \\
-  --dataset.repo_id=\${HF_USER}/eval_so101 \\
+  --dataset.single_task="Grab the black cube" \\
+  --dataset.repo_id=\${HF_USER}/rollout_so101_smolvla \\
   --dataset.num_episodes=10 \\
   --dataset.episode_time_s=60`}
 </CodeBlock>
@@ -1986,7 +1993,7 @@ python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,pi]"`}
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
   --dataset.no_stamp=true \\
-  --dataset.repo_id=seeed/eval_test123 \\
+  --dataset.repo_id=seeed/rollout_so101_pi0 \\
   --dataset.single_task="Put lego brick into the transparent box" \\
   --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model`}
 </CodeBlock>
@@ -2007,7 +2014,7 @@ python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,pi]"`}
 
 <CodeBlock language="bash">
 {`lerobot-train \\
-    --dataset.repo_id=seeed/eval_test123 \\
+    --dataset.repo_id=your_dataset \\
     --policy.type=pi05 \\
     --output_dir=./outputs/pi05_training \\
     --job_name=pi05_training \\
@@ -2035,7 +2042,7 @@ python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,pi]"`}
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
   --dataset.no_stamp=true \\
-  --dataset.repo_id=seeed/eval_test123 \\
+  --dataset.repo_id=seeed/rollout_so101_pi05 \\
   --dataset.single_task="Put lego brick into the transparent box" \\
   --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model`}
 </CodeBlock>
@@ -2728,6 +2735,14 @@ You can also upload intermediate checkpoints with:
 hf upload \${HF_USER}/act_so101_test\${CKPT} \\
   outputs/train/act_so101_test/checkpoints/\${CKPT}/pretrained_model`}
 </CodeBlock>
+
+</section>
+
+<section className="section-card" aria-labelledby="community-showcase">
+
+## Seeed SO-101 community showcase {#community-showcase}
+
+<So101CommunityShowcase />
 
 </section>
 

@@ -778,19 +778,11 @@ ENABLED_JOINTS = ["joint1"]  # Enable only joint1
 
 In Demo 11, push the B601-RS handle at two different speeds to feel how damping resists motion. In Demo 12, move the handle a short distance from its starting pose and hold it there. You can feel it pull back toward that pose even after you stop moving.
 
-**Get the examples.** On the Linux computer connected to the arm, open a terminal in the directory where you keep your projects. Clone the SDK branch containing the examples into its own directory and run the remaining commands there.
-
-```bash
-git clone --branch codex/cartesian-damping https://github.com/Seeed-Projects/reBotArm_control_py.git reBotArm_control_py_demos
-cd reBotArm_control_py_demos
-uv sync --locked
-```
-
 :::caution Before enabling the arm
-Complete the CAN setup and zero calibration described earlier. Close any other motor control programs and empty the gripper. Clear space for both the hand-guided motion and the return to zero. Have a support ready at the zero position. Support the arm during preflight and startup, and stay ready to take its weight throughout each exercise.
+Complete the CAN setup and zero calibration described earlier. Close any other motor control programs and empty the gripper. Clear space for both the hand-guided motion and the return to zero. Have a support ready at the zero position. Support the arm before starting either demo and stay ready to take its weight throughout the exercise.
 :::
 
-Each demo has a **read-only preflight** followed by a separate **motion command**. The default CAN interface is `can0`. If the arm is connected to `can1`, append `--channel can1` to both commands. Preflight reads feedback from all six joints for about one second. Wait for `只读反馈通过` (read-only feedback check passed) and a successful exit before starting motion. If you get no feedback, check power and the CAN interface. If preflight reports more than 0.5° of joint drift, hold the arm steady and repeat the check.
+Both demos use `can0` by default. If the arm is connected to `can1`, append `--channel can1` to the launch command.
 
 <div className="rebot-step-flow">
 <section className="rebot-step-item rebot-step-item--caution">
@@ -799,16 +791,10 @@ Each demo has a **read-only preflight** followed by a separate **motion command*
 <h4>Compare resistance at two speeds</h4>
 <p className="rebot-step-label">Demo 11 · 11_rs_hand_guided_damping.py</p>
 
-Hold the handle steady and run preflight.
+Hold the handle steady and run this command to start hand guidance.
 
 ```bash
-uv run python example/11_rs_hand_guided_damping.py --preflight
-```
-
-Once preflight passes, start the demo.
-
-```bash
-uv run python example/11_rs_hand_guided_damping.py
+.venv/bin/python example/11_rs_hand_guided_damping.py
 ```
 
 1. Wait for `手动拖动已就绪` (ready for hand guidance) and `ON`. Slowly push the handle a short distance. Stop, then repeat the motion a little faster in the same direction.
@@ -824,16 +810,10 @@ uv run python example/11_rs_hand_guided_damping.py
 <h4>Feel the handle pull back toward a reference pose</h4>
 <p className="rebot-step-label">Demo 12 · 12_rs_cartesian_impedance.py</p>
 
-Support the handle in a pose within the joint limits, with room to move in all directions. Run preflight.
+Hold the handle steady within the joint limits, with room to move in all directions. Run this command in a terminal on your Linux desktop to open the impedance control panel.
 
 ```bash
-uv run python example/12_rs_cartesian_impedance.py --preflight
-```
-
-Once preflight passes, keep the handle steady in that pose and start the demo.
-
-```bash
-uv run python example/12_rs_cartesian_impedance.py
+.venv/bin/python example/12_rs_cartesian_impedance.py --ui
 ```
 
 1. Wait for `已将当前末端位置和姿态设为弹簧参考` (spring reference set) and `手动拖动已就绪` (ready for hand guidance). Note the position and orientation of the handle. Together they form the reference pose.
@@ -841,7 +821,7 @@ uv run python example/12_rs_cartesian_impedance.py
 3. Gradually ease off your push while staying ready to support the arm. Watch whether the handle moves toward the reference and the distance reading decreases. If `已达力矩限幅` (torque limit reached) stays on, try a shorter movement next time.
 4. To choose a new reference, stop moving, type `off` and press Enter. Support the handle as you move it to the new pose. Hold it still, type `on` and press Enter. Push gently again to feel the pull toward the new reference.
 
-On a Linux desktop, append `--ui` to the motion command to view pose error and torque-limit status in a window. To compare several returns after exiting, open the CSV file matching `logs/rs_cartesian_impedance_*.csv` and check `position_error_mm` and `orientation_error_deg`.
+The control panel shows pose error and torque-limit status in real time. To compare several returns after exiting, open the CSV file matching `logs/rs_cartesian_impedance_*.csv` and check `position_error_mm` and `orientation_error_deg`.
 
 </div>
 </section>

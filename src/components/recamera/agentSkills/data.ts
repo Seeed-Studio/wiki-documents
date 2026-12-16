@@ -18,17 +18,18 @@ export interface SkillConfig {
   agents: SkillAgent[];
 }
 
-const PRO_REPO = 'https://github.com/Seeed-Projects/recamera-pro-development-skill';
+const PRO_REPO = 'https://github.com/Seeed-Studio/recamera-pro-ext-api';
 const LEGACY_REPO = 'https://github.com/Seeed-Projects/recamera-2002-cpp-dev';
 
-const PRO_DIR = 'recamera-pro-development-skill';
+const PRO_REPO_DIR = 'recamera-pro-ext-api';
+const PRO_SKILL_DIR = 'recamera-pysdk';
 const LEGACY_DIR = 'recamera-2002-cpp-dev';
 
-function proSteps(branch: string): string[] {
+function proSteps(skillsDir: string): string[] {
   return [
-    `git clone --branch ${branch} --single-branch ${PRO_REPO}.git`,
-    `cd ${PRO_DIR}`,
-    './scripts/install_skill.sh',
+    `git clone --depth 1 ${PRO_REPO}.git`,
+    `mkdir -p ${skillsDir}`,
+    `cp -r ${PRO_REPO_DIR}/skill/${PRO_SKILL_DIR} ${skillsDir}/${PRO_SKILL_DIR}`,
   ];
 }
 
@@ -44,40 +45,40 @@ export const SKILLS: Record<SkillId, SkillConfig> = {
   'recamera-pro': {
     id: 'recamera-pro',
     name: 'reCamera Pro',
-    repoPage: PRO_REPO,
+    repoPage: `${PRO_REPO}/tree/main/skill/${PRO_SKILL_DIR}`,
     repoClone: `${PRO_REPO}.git`,
-    detailPath: '/recamera_pro_development_cpp_skill/',
+    detailPath: '/recamera_pro_python_sdk_skill/',
     tag: 'RV1126B · aarch64',
     agents: [
       {
         id: 'claude',
         label: 'Claude Code',
-        target: '~/.claude/skills/recamera-rknn-dev',
-        steps: proSteps('claude-code'),
+        target: '~/.claude/skills/recamera-pysdk',
+        steps: proSteps('~/.claude/skills'),
       },
       {
         id: 'codex',
         label: 'Codex',
-        target: '~/.agents/skills/recamera-rknn-dev',
-        steps: proSteps('main'),
+        target: '~/.agents/skills/recamera-pysdk',
+        steps: proSteps('~/.agents/skills'),
       },
       {
         id: 'cursor',
         label: 'Cursor',
-        target: '~/.cursor/skills/recamera-rknn-dev',
-        steps: proSteps('cursor'),
+        target: '~/.cursor/skills/recamera-pysdk',
+        steps: proSteps('~/.cursor/skills'),
       },
       {
         id: 'copilot',
         label: 'GitHub Copilot',
-        target: '~/.copilot/skills/recamera-rknn-dev',
-        steps: proSteps('github-copilot'),
+        target: '~/.copilot/skills/recamera-pysdk',
+        steps: proSteps('~/.copilot/skills'),
       },
       {
         id: 'gemini',
         label: 'Gemini CLI',
-        target: '~/.gemini/skills/recamera-rknn-dev',
-        steps: proSteps('gemini-cli'),
+        target: '~/.gemini/skills/recamera-pysdk',
+        steps: proSteps('~/.gemini/skills'),
       },
     ],
   },

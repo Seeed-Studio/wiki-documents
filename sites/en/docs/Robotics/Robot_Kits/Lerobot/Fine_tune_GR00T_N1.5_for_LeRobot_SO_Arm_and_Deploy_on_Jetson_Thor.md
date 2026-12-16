@@ -1,7 +1,9 @@
 ---
 description: This wiki introduces how to get started with NVIDIA Jetson Thor and provides example workflows for deploying AI and robotics projects on Thor. Detailed step-by-step instructions and reference documentation are also provided.
-title: SO-ARM with Isaac GR00T N1.5
+title: SO-101 with Isaac GR00T N1.5
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - Thor
   - Robotics
   - Seeed

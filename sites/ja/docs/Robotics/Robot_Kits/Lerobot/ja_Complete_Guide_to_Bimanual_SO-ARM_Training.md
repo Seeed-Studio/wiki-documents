@@ -1,12 +1,14 @@
 ---
-description: 'LeRobot を使用して両腕の SO-ARM ポリシーを訓練する方法：4 本のアームのキャリブレーション、遠隔操作、データセットの記録、ACT の訓練、実機へのデプロイを行います。'
-title: SO-Arm の両腕遠隔操作
+description: 'LeRobot を使用して両腕の SO-ARM ポリシーを学習する方法：4 本のアームのキャリブレーション、遠隔操作、データセットの記録、ACT の学習、実機へのデプロイを行います。'
+title: SO-101 の両腕遠隔操作
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - LeRobot
   - SO-ARM
   - 両腕
   - ロボティクス
-  - 訓練
+  - 学習
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/double_soarm/Arm_kit.webp
 slug: /lerobot_double_arm_so_arm_training
 sku: 114993666,114993667
@@ -25,7 +27,7 @@ import '/src/css/soarm101-pinocchio-style.css';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# 両腕 SO-ARM 訓練の完全ガイド
+# 両腕 SO-ARM 学習の完全ガイド
 
 <div align="center">
   <img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/double_soarm/Arm_kit.webp" width={800} height={456} style={{height: 'auto'}} alt="Bimanual SO-ARM robotic arm kit" />
@@ -44,7 +46,7 @@ import TabItem from '@theme/TabItem';
 
 ## はじめに
 
-このガイドでは、LeRobot を使用して両腕の SO-ARM ロボットシステムを訓練するための一連の手順を説明します。ハードウェアのセットアップ、アームのキャリブレーション、両腕の遠隔操作、データセットの記録と管理、ACT ポリシーの訓練、実機へのデプロイを扱います。これらの手順に従うことで、2 本のリーダーアームと 2 本のフォロワーアームを使ってデモンストレーションデータを収集し、模倣学習ポリシーを訓練して、実機にデプロイできます。
+このガイドでは、LeRobot を使用して両腕の SO-ARM ロボットシステムを学習させる一連の手順を説明します。ハードウェアのセットアップ、アームのキャリブレーション、両腕の遠隔操作、データセットの記録と管理、ACT ポリシーの学習、実機へのデプロイを扱います。これらの手順に従うことで、2 本のリーダーアームと 2 本のフォロワーアームを使用してデモンストレーションデータを収集し、模倣学習ポリシーを学習させ、実機にデプロイできます。
 
 ### 推奨学習手順
 
@@ -53,15 +55,15 @@ import TabItem from '@theme/TabItem';
 <section className="rebot-step-item">
 <span className="rebot-step-number">1</span>
 <div className="rebot-step-content">
-<h4><a href="#0-前提条件">環境を準備する</a></h4>
-<p>LeRobot をインストールし、4 つのシリアルポートを確認します。</p>
+<h4><a href="#0-prerequisites">環境を準備する</a></h4>
+<p>LeRobot をインストールし、4 つのシリアルポートを特定します。</p>
 </div>
 </section>
 
 <section className="rebot-step-item">
 <span className="rebot-step-number">2</span>
 <div className="rebot-step-content">
-<h4><a href="#1-キャリブレーション-重要な手順">アームをキャリブレーションする</a></h4>
+<h4><a href="#1-calibration-key-step">アームをキャリブレーションする</a></h4>
 <p>左右のリーダーアームとフォロワーアームをキャリブレーションします。</p>
 </div>
 </section>
@@ -69,15 +71,15 @@ import TabItem from '@theme/TabItem';
 <section className="rebot-step-item">
 <span className="rebot-step-number">3</span>
 <div className="rebot-step-content">
-<h4><a href="#2-両腕の遠隔操作">両腕を遠隔操作する</a></h4>
-<p>操作を確認し、必要に応じてカメラを追加します。</p>
+<h4><a href="#2-bimanual-teleoperation">両腕を遠隔操作する</a></h4>
+<p>制御を確認し、必要に応じてカメラを追加します。</p>
 </div>
 </section>
 
 <section className="rebot-step-item">
 <span className="rebot-step-number">4</span>
 <div className="rebot-step-content">
-<h4><a href="#3-データセットを記録">データセットを記録する</a></h4>
+<h4><a href="#3-record-dataset">データセットを記録する</a></h4>
 <p>デモンストレーションを記録し、必要に応じて記録を再開または再生します。</p>
 </div>
 </section>
@@ -85,7 +87,7 @@ import TabItem from '@theme/TabItem';
 <section className="rebot-step-item">
 <span className="rebot-step-number">5</span>
 <div className="rebot-step-content">
-<h4><a href="#4-ACT-訓練">ACT ポリシーを訓練する</a></h4>
+<h4><a href="#4-act-training">ACT ポリシーを学習させる</a></h4>
 <p>入力としてローカルまたは Hub のデータセットを選択します。</p>
 </div>
 </section>
@@ -93,7 +95,7 @@ import TabItem from '@theme/TabItem';
 <section className="rebot-step-item">
 <span className="rebot-step-number">6</span>
 <div className="rebot-step-content">
-<h4><a href="#5-実機へのデプロイ">ロボットで評価する</a></h4>
+<h4><a href="#5-real-robot-deployment">ロボットで評価する</a></h4>
 <p>チェックポイントを読み込み、評価データを保存します。</p>
 </div>
 </section>
@@ -118,7 +120,7 @@ import TabItem from '@theme/TabItem';
 
 <p className="rebot-step-label">ステップ 1</p>
 
-[SO-ARM クイックスタート](/ja/lerobot_so100m_new/#LeRobotをインストール)を参照して LeRobot をセットアップします。
+[SO-ARM クイックスタート](/ja/lerobot_so100m_new/#LeRobot-をインストール)に従って LeRobot をセットアップします。
 
 </div>
 </section>
@@ -131,7 +133,7 @@ import TabItem from '@theme/TabItem';
 
 <p className="rebot-step-label">ステップ 2</p>
 
-4 本のアームに割り当てられたポートを確認します。以降のコマンドでは、以下のポート例を使用します。実際のポートに置き換え、左右の割り当てを一貫させてください。
+4 本のアームに割り当てられたポートを確認します。以降のコマンドでは、以下のポートを例として使用します。実際のポートに置き換え、左右の割り当てに一貫性を持たせてください。
 
 | 役割 | シリアルポートの例 | LeRobot の種類 |
 | --- | --- | --- |
@@ -151,7 +153,7 @@ sudo chmod 666 /dev/ttyACM0 /dev/ttyACM1 /dev/ttyACM2 /dev/ttyACM3
 
 </div>
 
-## 1. キャリブレーション（重要な手順）
+## 1. キャリブレーション（重要なステップ）
 
 <div className="rebot-step-flow">
 
@@ -229,7 +231,7 @@ lerobot-calibrate \
 
 </div>
 
-LeRobot が出力する保存先パスを確認してください。以下は現在の Seeed LeRobot のデフォルトフォルダーです。各ファイル名は対応する `<id>.json` です。
+LeRobot が出力する保存先のパスを確認してください。以下は現在の Seeed LeRobot のデフォルトフォルダーです。各ファイル名は対応する `<id>.json` です。
 
 | アーム | キャリブレーションフォルダー |
 | --- | --- |
@@ -241,7 +243,7 @@ LeRobot が出力する保存先パスを確認してください。以下は現
 <details className="rebot-demo-details" id="optional-if-you-have-previously-calibrated-with-other-ids">
 <summary>任意：同じアームのキャリブレーションファイルを再利用する</summary>
 
-ファイルは同じ実機のアームに対してのみ再利用してください。この例では古い ID を使用しています。LeRobot のログでフォルダーとファイル名を確認してください。
+ファイルは同じ物理アームに対してのみ再利用してください。この例では古い ID を使用しています。LeRobot のログでフォルダーとファイル名を確認してください。
 
 ```bash
 CAL_DIR=~/.cache/huggingface/lerobot/calibration
@@ -268,7 +270,7 @@ cp $CAL_DIR/teleoperators/so_leader/my_awesome_leader_arm4.json \
 <span id="safety-tips" aria-hidden="true" />
 
 :::caution 安全上の注意
-遠隔操作の前に、アームを固定し、作業範囲を片付け、各リーダーが対応するフォロワーを制御することを確認してください。
+遠隔操作の前に、アームを固定し、作業範囲内の障害物を取り除き、各リーダーが対応するフォロワーを制御することを確認してください。
 :::
 
 <span id="21-without-camera" aria-hidden="true" />
@@ -317,9 +319,9 @@ lerobot-teleoperate \
 </TabItem>
 </Tabs>
 
-## 3. データセットを記録する
+## 3. データセットの記録
 
-ここでいうエピソードとは、ロボットの動作を最初から最後まで記録したものです。
+ここでのエピソードとは、ロボットの動作を最初から最後まで記録したものを指します。
 
 `lerobot-find-cameras opencv` を実行してカメラのインデックスを確認し、使用環境に合わせて値を置き換えます。
 
@@ -411,7 +413,7 @@ lerobot-record \
 </TabItem>
 </Tabs>
 
-| オプション | 意味 |
+| オプション | 説明 |
 | --- | --- |
 | `--dataset.num_episodes` | 今回記録するエピソード数。 |
 | `--dataset.episode_time_s` | 各記録の長さ（秒）。 |
@@ -419,7 +421,7 @@ lerobot-record \
 | `--dataset.fps` | 記録のフレームレート。 |
 | `--dataset.single_task` | 実演するタスクのテキストによる説明。 |
 
-### 3.3 記録を続行する（再開）
+### 3.3 記録の続行（再開）
 
 同じデータセットに追加するには `--resume=true` を使用します。データセット ID、保存パス、デバイス設定は同じものを使用してください。すでに 15 エピソードを記録し、合計 50 エピソードが必要な場合は、`--dataset.num_episodes` を 35 に設定します。リセット中にフレームのない記録が作成されるのを避けるため、可能な限りエピソードの完了後に停止してください。
 
@@ -472,7 +474,7 @@ lerobot-replay \
 #### 特定のエピソードを削除する
 
 :::caution
-以下の例ではデータセットをその場で書き換え、以前のデータを `_old` で終わるディレクトリにバックアップします。元のデータセットを保持するには、[新しいデータセットとして保存](/ja/lerobot_dataset_tool/#エピソードを削除)を使用してください。
+以下の例ではデータセットをその場で書き換え、以前のデータを末尾が `_old` のディレクトリにバックアップします。元のデータセットを保持するには、[新しいデータセットとして保存](/ja/lerobot_dataset_tool/#エピソードを削除)を使用してください。
 :::
 
 ```bash
@@ -484,7 +486,7 @@ lerobot-edit-dataset \
 
 #### 古いバックアップを削除する {#delete-the-entire-dataset}
 
-新しいデータセットを確認し、バックアップが不要になったら、削除する前にパスが `_old` で終わっていることを確認してください。
+新しいデータセットを検証し、バックアップが不要になったら、削除する前にパスの末尾が `_old` であることを確認してください。
 
 ```bash
 rm -rf ~/.cache/huggingface/lerobot/seeed/bimanual_so101_task_old
@@ -530,9 +532,9 @@ lerobot-train \
 </TabItem>
 </Tabs>
 
-| オプション | 意味 |
+| オプション | 説明 |
 | --- | --- |
-| `--dataset.repo_id` | 学習データセットの ID。 |
+| `--dataset.repo_id` | 学習用データセットの ID。 |
 | `--policy.type=act` | ACT ポリシーを選択します。 |
 | `--policy.device=cuda` | CUDA GPU で学習します。 |
 | `--steps` | 学習ステップ数。コマンドには値の例を示しています。 |
@@ -543,7 +545,7 @@ lerobot-train \
 ## 5. 実機ロボットへのデプロイ
 
 :::caution
-ポリシーのチェックポイント、シリアルポート、カメラを確認し、アームの作業範囲内に障害物がない状態にしてから評価を開始してください。
+評価を開始する前に、ポリシーのチェックポイント、シリアルポート、カメラを確認し、アームの作業領域から障害物を取り除いてください。
 :::
 
 <span id="51-save-evaluation-data-locally" aria-hidden="true" />
@@ -566,8 +568,8 @@ lerobot-rollout \
     right_wrist: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30}
   }' \
   --dataset.no_stamp=true \
-  --dataset.repo_id=seeed_eval/eval_bimanual_so101_task8 \
-  --dataset.root=seeed_eval/eval_bimanual_so101_task8 \
+  --dataset.repo_id=seeed_eval/rollout_bimanual_so101_task8 \
+  --dataset.root=seeed_eval/rollout_bimanual_so101_task8 \
   --dataset.push_to_hub=false \
   --dataset.num_episodes=10 \
   --dataset.single_task="Pick the cube with left arm and hand it to right arm" \
@@ -598,7 +600,7 @@ lerobot-rollout \
     right_wrist: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30}
   }' \
   --dataset.no_stamp=true \
-  --dataset.repo_id=${HF_USER}/eval_bimanual_so101_task \
+  --dataset.repo_id=${HF_USER}/rollout_bimanual_so101_task \
   --dataset.push_to_hub=true \
   --dataset.num_episodes=10 \
   --dataset.single_task="Pick the cube with left arm and hand it to right arm" \
@@ -621,4 +623,4 @@ lerobot-rollout \
 | 左右のアームが入れ替わっている | ポート設定の誤り | `left_arm_config.port` と `right_arm_config.port` を入れ替える |
 | 学習時にデータセットが見つからない | ローカルデータセットの `root` が指定されていない | 学習時に `--dataset.root=./datasets/xxx` を追加する |
 | データセットが自動的にアップロードされる | `push_to_hub=false` が設定されていない | 記録時に `--dataset.push_to_hub=false` を追加する |
-| `You must add one or several frames before calling add_episode` と表示されて終了する | リセット中に終了したため、現在のエピソードにフレームがない | 記録済みのデータには影響しないため、`--resume=true` で記録を続行する。現在のコードではこの問題が修正されており、空のエピソードは自動的にスキップされる |
+| `You must add one or several frames before calling add_episode` と表示されて終了する | リセット中に終了したため、現在のエピソードにフレームがない | 記録済みのデータには影響しません。`--resume=true` で記録を続行してください。現在のコードではこの問題が修正され、空のエピソードは自動的にスキップされます |

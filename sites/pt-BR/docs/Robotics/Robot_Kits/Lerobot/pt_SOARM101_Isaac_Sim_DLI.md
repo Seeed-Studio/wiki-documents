@@ -1,7 +1,9 @@
 ---
-title: Simulação e coleta de dados do SO-ARM101 com Isaac Sim DLI
+title: Simulação e coleta de dados do SO-101 com Isaac Sim DLI
 description: Use o Isaac Sim 6.1 para executar a cena de classificação de frascos do SO-ARM101, teleoperar o robô, vincular um braço seguidor físico e coletar dados no formato LeRobot.
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - SO-ARM101
   - Isaac Sim
   - NVIDIA DLI
@@ -29,7 +31,7 @@ import TabItem from '@theme/TabItem';
   <img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/isaac%20sim/isaac_sim_dli.gif" width={800} height={500} style={{height: 'auto'}} alt="SO-ARM101 data collection demo in Isaac Sim" />
 </div>
 
-Use o Isaac Sim 6.1 para classificar frascos com o SO-ARM101, registrar dados no formato LeRobot e validar o treinamento ACT. Você pode usar o teclado, conectar um braço líder físico ou vincular um braço seguidor físico à simulação.
+Use o Isaac Sim 6.1 para classificar frascos com o SO-ARM101, registrar dados no formato LeRobot e validar o treinamento de ACT. Você pode usar o teclado, conectar um braço líder físico ou vincular um braço seguidor físico à simulação.
 
 ## Percurso de aprendizado recomendado
 
@@ -82,14 +84,14 @@ Use o Isaac Sim 6.1 para classificar frascos com o SO-ARM101, registrar dados no
 :::warning
 **Requisito de GPU.** Use uma GPU NVIDIA RTX com pelo menos 12 GB de VRAM, como a RTX 3080 de 12 GB ou a RTX 4070 Ti SUPER de 16 GB, e um driver recente.
 
-O robô, as três visualizações de câmera e a simulação física são executados simultaneamente. Com 8 GB de VRAM, o renderizador padrão pode sobrecarregar o compositor da área de trabalho em poucos minutos. A tela pode congelar e deixar de responder ao mouse e ao teclado, exigindo uma reinicialização forçada. O Isaac Sim pode continuar em execução e gravando logs. Durante o desenvolvimento, um notebook com 8 GB travou duas vezes, mesmo com as medidas de mitigação integradas e `--single-viewport` ativadas. Use uma GPU com pelo menos 12 GB de VRAM para uma operação confiável.
+O robô, as três visualizações de câmera e a simulação física são executados simultaneamente. Com 8 GB de VRAM, o renderizador padrão pode sobrecarregar o compositor da área de trabalho em poucos minutos. A tela pode congelar e parar de responder ao mouse e ao teclado, exigindo uma reinicialização forçada. O próprio Isaac Sim ainda pode estar em execução e gravando logs. Durante o desenvolvimento, um notebook com 8 GB travou duas vezes, mesmo com as medidas de mitigação integradas e `--single-viewport` ativadas. Use uma GPU com pelo menos 12 GB de VRAM para uma operação confiável.
 
 Se sua GPU tiver 8 GB de VRAM, consulte a seção 10 para conhecer maneiras de reduzir a carga de renderização. O sistema ainda pode travar.
 :::
 
 | Item | Requisito |
 | --- | --- |
-| Sistema operacional | Ubuntu 22.04. O Isaac Sim 6.1 também é compatível com Ubuntu 24.04. |
+| Sistema operacional | Ubuntu 22.04. O Isaac Sim 6.1 também é compatível com o Ubuntu 24.04. |
 | GPU e driver | NVIDIA RTX com pelo menos 12 GB de VRAM e um driver NVIDIA recente. |
 | Software de simulação | Pacote independente do Isaac Sim 6.1. |
 | Ambiente Python | Instale o [uv](https://docs.astral.sh/uv/getting-started/installation/) para criar o ambiente virtual Python 3.12. |
@@ -199,21 +201,14 @@ cd ~/rebot_lerobot
 sudo apt update
 sudo apt install -y ffmpeg
 
-# Clone the repository
-git clone https://github.com/Seeed-Projects/lerobot.git
-
 # Create a virtual environment with Python 3.12
 uv venv --python 3.12 .venv
 source .venv/bin/activate
 
-# Install LeRobot with the dataset and visualization extras
-uv pip install -e "./lerobot[core_scripts,feetech,training]"
-
-# Install the SO-ARM101 servo dependency
-uv pip install feetech-servo-sdk
+uv pip install "lerobot[feetech]==0.4.4"
 ```
 
-> Os extras `[dataset,viz]` instalam dependências como `datasets`, `Pillow`, `av` e `rerun`. Se essas dependências estiverem ausentes, a conversão de episódios falhará e o terminal exibirá `[dataset-error]`.
+> O script de gravação deste projeto de simulação usa a API de gravação de conjuntos de dados do LeRobot 0.4.4. Mantenha essa versão no ambiente dedicado para criar conjuntos de dados e adicionar episódios.
 
 ## 5. Conecte e calibre o SO-ARM101
 
@@ -307,21 +302,21 @@ Para controlar o braço simulado sem um líder físico, inicie a simulação, cl
 | `Q` / `E` | Gira o punho |
 | `Z` / `C` | Ajusta a inclinação do efetuador final |
 | `G` | Abre ou fecha a garra |
-| `B` | Alterna entre passos de 5 mm e 15 mm |
+| `B` | Alterna entre incrementos de 5 mm e 15 mm |
 
 </TabItem>
 </Tabs>
 
-### Grave a tarefa de organização dos frascos
+### Registre a tarefa de classificação de frascos
 
 <div className="rebot-step-flow">
 
 <section className="rebot-step-item">
   <span className="rebot-step-number" aria-hidden="true">1</span>
   <div className="rebot-step-content">
-    <h4>Reinicie a cena</h4>
+    <h4>Redefina a cena</h4>
 
-Clique na janela de visualização da simulação e pressione `R` para reiniciar os três frascos e randomizar a cena novamente.
+Clique na janela de visualização da simulação e pressione `R` para redefinir os três frascos e randomizar a cena novamente.
 
   </div>
 </section>
@@ -341,7 +336,7 @@ Pressione `S` no modo líder ou `T` no modo de teclado para iniciar a gravação
   <div className="rebot-step-content">
     <h4>Organize os frascos</h4>
 
-Coloque os três frascos na posição vertical no suporte, um de cada vez. À medida que a garra se aproxima de um frasco, a linha guia ajuda a avaliar a distância para a preensão. O terminal exibe `[GRASP]` e `[RELEASE]`.
+Coloque os três frascos na posição vertical no suporte, um de cada vez. À medida que a garra se aproxima de um frasco, a linha guia ajuda a avaliar a distância para agarrá-lo. O terminal exibe `[GRASP]` e `[RELEASE]`.
 
   </div>
 </section>
@@ -360,7 +355,7 @@ Pressione a tecla de gravação novamente para salvar o episódio. No modo líde
 
 O conjunto de dados é gravado em `~/rebot-arm-dli-isaacsim/datasets/so101_vials_front_side` com o ID `local/so101_vials_front_side` e o texto da tarefa `Put the three vials into the vial rack`. Cada gravação contém dados das articulações e da garra do SO-ARM101, além de imagens a 30 FPS das câmeras do punho e superior.
 
-### Vistas das câmeras
+### Visualizações das câmeras
 
 | ![frontal](https://media.githubusercontent.com/media/Seeed-Projects/rebot-arm-dli-isaacsim/6235773b9475f56b434d30be47105e8d34f9c4ac/media/so101_camera_previews/so101_front.png) | ![lateral](https://media.githubusercontent.com/media/Seeed-Projects/rebot-arm-dli-isaacsim/6235773b9475f56b434d30be47105e8d34f9c4ac/media/so101_camera_previews/so101_side.png) | ![externa](https://media.githubusercontent.com/media/Seeed-Projects/rebot-arm-dli-isaacsim/6235773b9475f56b434d30be47105e8d34f9c4ac/media/so101_camera_previews/so101_external.png) |
 | --- | --- | --- |
@@ -386,7 +381,7 @@ lerobot-dataset-viz \
   --episode-index 0
 ```
 
-Verifique se os dois vídeos permanecem sincronizados com as ações e os estados. Procure quadros pretos, quadros congelados e objetos que obstruam a visão.
+Verifique se ambos os vídeos permanecem sincronizados com as ações e os estados. Procure quadros pretos, quadros congelados e objetos que obstruam a visão.
 
   </div>
 </section>
@@ -426,7 +421,7 @@ PYTHONPATH=scripts python scripts/replay_episode_so101.py --episode 0
   <div className="rebot-step-content">
     <h4>Verifique o acompanhamento das articulações e a gravação</h4>
 
-Os comandos a seguir usam um líder simulado para verificar o acompanhamento das articulações. O segundo comando também verifica as duas câmeras, a codificação H.264 e a saída do conjunto de dados LeRobot.
+Os comandos a seguir usam um líder simulado para verificar o acompanhamento das articulações. O segundo comando também verifica ambas as câmeras, a codificação H.264 e a saída do conjunto de dados LeRobot.
 
 ```bash
 cd ~/rebot-arm-dli-isaacsim
@@ -472,7 +467,7 @@ lerobot-train \
 
 ## 10. Problemas conhecidos
 
-A cena do SO-ARM101 usa rastreamento de caminhos por padrão. Se a carga de renderização for muito alta, use `--single-viewport` para exibir apenas a janela de visualização principal, mantendo a gravação das duas câmeras. Use `--realtime-renderer` para mudar para a renderização em tempo real. As imagens em tempo real podem apresentar mais ruído.
+A cena do SO-ARM101 usa rastreamento de caminhos por padrão. Se a carga de renderização for muito alta, use `--single-viewport` para mostrar apenas a janela de visualização principal e continuar gravando ambas as câmeras. Use `--realtime-renderer` para mudar para a renderização em tempo real. As imagens em tempo real podem apresentar mais ruído.
 
 ```bash
 cd ~/rebot-arm-dli-isaacsim
@@ -491,19 +486,19 @@ Verifique a porta do dispositivo e o cabo de dados. Se sua conta não tiver perm
 <details className="rebot-demo-details">
 <summary>Os braços simulado e físico estão em posições diferentes</summary>
 
-Verifique as portas seriais e os IDs de calibração dos dois braços. Confira novamente o ponto médio de calibração e a amplitude de movimento de cada articulação.
+Verifique as portas seriais e os IDs de calibração de ambos os braços. Confira novamente o ponto médio de calibração e a amplitude de movimento de cada articulação.
 
 </details>
 
 <details className="rebot-demo-details">
-<summary>Não é possível encontrar o Python do Isaac Sim</summary>
+<summary>Não foi possível encontrar o Python do Isaac Sim</summary>
 
 Verifique se o diretório de instalação contém `python.sh` e defina `ISAACSIM_ROOT` como esse diretório.
 
 </details>
 
 <details className="rebot-demo-details">
-<summary>Os recursos da cena estão ausentes</summary>
+<summary>Faltam recursos da cena</summary>
 
 Execute `git lfs pull` no diretório do projeto e verifique os recursos conforme descrito na seção 3.
 
@@ -512,14 +507,14 @@ Execute `git lfs pull` no diretório do projeto e verifique os recursos conforme
 <details className="rebot-demo-details">
 <summary>A gravação informa <code>[dataset-error]</code></summary>
 
-Verifique o ambiente virtual do LeRobot e os extras `[dataset,viz]` da seção 4.
+Certifique-se de que o script de simulação use o ambiente virtual da seção 4 com o LeRobot 0.4.4 instalado.
 
 </details>
 
 <details className="rebot-demo-details">
 <summary>O terminal informa <code>[watchdog] Tempo limite dos dados do líder esgotado</code></summary>
 
-Verifique a conexão USB do líder e o processo de ponte serial. A simulação mantém seu último alvo enquanto a comunicação está interrompida.
+Verifique a conexão USB do líder e o processo da ponte serial. A simulação mantém seu último alvo enquanto a comunicação estiver interrompida.
 
 </details>
 
@@ -530,7 +525,7 @@ Licença MIT
 
 Direitos autorais (c) 2026 colaboradores do reBot Arm DLI Isaac Sim
 
-Por meio deste, é concedida permissão, gratuitamente, a qualquer pessoa que obtenha uma cópia deste software e dos arquivos de documentação associados (o "Software"), para utilizar o Software sem restrições, incluindo, sem limitação, os direitos de usar, copiar, modificar, mesclar, publicar, distribuir, sublicenciar e/ou vender cópias do Software, e permitir que as pessoas às quais o Software seja fornecido façam o mesmo, sujeitas às seguintes condições:
+É concedida, por meio deste instrumento, gratuitamente, a qualquer pessoa que obtenha uma cópia deste software e dos arquivos de documentação associados (o "Software"), permissão para utilizar o Software sem restrições, incluindo, sem limitação, os direitos de usar, copiar, modificar, mesclar, publicar, distribuir, sublicenciar e/ou vender cópias do Software, e de permitir que as pessoas às quais o Software seja fornecido façam o mesmo, sujeitas às seguintes condições:
 
 O aviso de direitos autorais acima e este aviso de permissão deverão ser incluídos em todas as cópias ou partes substanciais do Software.
 
