@@ -1,5 +1,5 @@
 ---
-description: Comece a usar o SenseCAP MeshTracker X1 para Meshcore. Guia para instalação do dispositivo, gravação de firmware e conexão do dispositivo.
+description: Comece a usar o SenseCAP MeshTracker X1 com o Meshcore. Guia para instalação do dispositivo, gravação de firmware e conexão do dispositivo.
 title: Comece a usar o MeshCore
 keywords:
   - Rastreador
@@ -13,55 +13,60 @@ last_update:
   date: 10/30/2026
   author: Advent Jiang
 createdAt: '2026-02-28'
-updatedAt: '2026-10-30'
+updatedAt: '2026-11-20'
 url: https://wiki.seeedstudio.com/pt-br/sensecap_meshtracker_x1_meshcore/
 ---
 
-# Comece a usar o MeshCore no SenseCAP MeshTracker X1
+<p style={{textAlign: 'center'}}><img src="https://media-cdn.seeedstudio.com/cdn-cgi/image/format=auto%2Cwidth=640%2Cquality=75/media/catalog/product/1/-/1-1100019795-sensecap-meshtracker-x1-for-meshcore.jpeg" alt="pir" width={900} height="auto" /></p>
+
+<div class="get_one_now_container" style={{textAlign: 'center'}}>
+    <a class="get_one_now_item" href="https://www.seeedstudio.com/SenseCAP-MeshTracker-X1-for-Meshcore-p-7047.html?qid=fxlglhxr_1797387019462&c_event_medium=search%3A%3Aquick_search" target="_blank">
+            <strong><span><font color={'FFFFFF'} size={"4"}> Adquira agora </font></span></strong>
+    </a>
+</div>
 
 ## Gravação de firmware
 
-
 <Tabs>
-<TabItem value="111" label="Via Web Flasher">
+<TabItem value="111" label="Pelo gravador web">
 
 Conecte seu dispositivo ao computador com um cabo USB. 
 
 :::warning
-Mantenha o cabo USB conectado durante a transmissão de dados, caso contrário o dispositivo pode ser danificado.
+Mantenha o cabo USB conectado durante a transmissão de dados, caso contrário, o dispositivo poderá ser danificado.
 :::
 
-Acesse o [Meshcore Web Flasher](https://meshcore.io/flasher). 
+Acesse o [gravador web do Meshcore](https://meshcore.io/flasher). 
 
 Escolha `Seeed Studio SenseCAP MeshTracker X1` no grupo `Community Firmware`.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/ScreenShot_2026-08-17_144406_980.png" alt="pir" width={800} height="auto" /></p>
 
-Escolha `Companion Bluetooth`. Dispositivos gravados com o firmware Companion Bluetooth podem ser conectados ao APP. Se você quiser gravar outro firmware, por favor [clique aqui](https://docs.meshcore.io/) para ver o tutorial.
+Escolha `Companion Bluetooth`. Dispositivos com o firmware complementar Bluetooth gravado podem ser conectados ao aplicativo. Se quiser gravar outro firmware, [clique aqui](https://docs.meshcore.io/) para ver o tutorial.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/X1Selection.png" alt="pir" width={800} height="auto" /></p>
 
-**Etapa 1 Apagar Flash**
+**Etapa 1: Apagar a memória flash**
 
-Clique em `Enter DFU Mode`, escolha a porta serial chamada "nRF xxx" ou "TinyUSB". Em seguida, clique em `Erase Flash` e escolha a porta serial.
+Clique em `Enter DFU Mode` e escolha a porta serial chamada "nRF xxx" ou "TinyUSB". Em seguida, clique em `Erase Flash` e escolha a porta serial.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/X1Selection.png" alt="pir" width={800} height="auto" /></p>
 
-Se você clicou em `Erase Flash` mas não houve resposta, clique em `Enter DFU` novamente e depois clique em `Erase Flash` para garantir que entrou no modo DFU com sucesso.
+Se você clicou em `Erase Flash`, mas não houve resposta, clique novamente em `Enter DFU` e depois em `Erase Flash` para garantir que entrou no modo DFU.
 
 Se você vir "Flashing erase firmware:100%", o dispositivo foi apagado com sucesso.
 
 <p style={{textAlign: 'center'}}><img src=" https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/FlashEraseSuccess.png" alt="pir" width={800} height="auto" /></p>
 
-**Etapa 2 Gravar Firmware**
+**Etapa 2: Gravar o firmware**
 
-Clique em `Enter DFU Mode`, escolha a porta serial chamada "nRF xxx" ou "TinyUSB". Em seguida, clique em `Flash` e escolha a porta serial.
+Clique em `Enter DFU Mode` e escolha a porta serial chamada "nRF xxx" ou "TinyUSB". Em seguida, clique em `Flash` e escolha a porta serial.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/X1Selection.png" alt="pir" width={800} height="auto" /></p>
 
-Se você clicou em `Flash` mas não houve resposta, clique em `Enter DFU` novamente e depois clique em `Flash` para garantir que entrou no modo DFU com sucesso.
+Se você clicou em `Flash`, mas não houve resposta, clique novamente em `Enter DFU` e depois em `Flash` para garantir que entrou no modo DFU.
 
-Quando a barra de progresso estiver completamente preenchida, isso indica que a gravação foi concluída. Em seguida, o dispositivo será reiniciado automaticamente.
+Quando a barra de progresso estiver completamente preenchida, a gravação estará concluída. Em seguida, o dispositivo será reiniciado automaticamente.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/FlashProgress.png" alt="pir" width={800} height="auto" /></p>
 
@@ -71,34 +76,34 @@ Quando a barra de progresso estiver completamente preenchida, isso indica que a 
 Conecte seu dispositivo ao computador com um cabo USB.
 
 :::warning
-Mantenha o cabo USB conectado durante a transmissão de dados, caso contrário o dispositivo pode ser danificado.
+Mantenha o cabo USB conectado durante a transmissão de dados, caso contrário, o dispositivo poderá ser danificado.
 :::
 
-Acesse o [Meshcore Web Flasher](https://meshcore.io/flasher). 
+Acesse o [gravador web do Meshcore](https://meshcore.io/flasher). 
 
 Escolha `Seeed Studio SenseCAP MeshTracker X1` no grupo `Community Firmware`.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/ScreenShot_2026-08-17_144406_980.png" alt="pir" width={800} height="auto" /></p>
 
-Escolha `Companion Bluetooth`. Dispositivos gravados com o firmware Companion Bluetooth podem ser conectados ao APP. Se você quiser gravar outro firmware, por favor [clique aqui](https://docs.meshcore.io/) para ver o tutorial.
+Escolha `Companion Bluetooth`. Dispositivos com o firmware complementar Bluetooth gravado podem ser conectados ao aplicativo. Se quiser gravar outro firmware, [clique aqui](https://docs.meshcore.io/) para ver o tutorial.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/BluetoothCompanion.png" alt="pir" width={800} height="auto" /></p>
 
-**Etapa 1 Apagar Flash**
+**Etapa 1: Apagar a memória flash**
 
 Baixe o arquivo UF2.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/EraseFirmware.png" alt="pir" width={800} height="auto" /></p>
 
-Tente entrar no modo DFU manualmente: mantenha o botão do dispositivo pressionado e então conecte **rapidamente** o dispositivo ao computador via cabo USB, mantendo o botão pressionado até que um LED branco ⚪️ acenda.
+Tente entrar no modo DFU manualmente: mantenha o botão do dispositivo pressionado e, em seguida, conecte o dispositivo **rapidamente** ao computador com um cabo USB. Continue pressionando o botão até que um LED branco ⚪️ acenda.
 
 :::warning
-Para entrar no modo DFU com sucesso, você precisa realizar esta operação rapidamente. Talvez seja necessário tentar várias vezes.
+Para entrar no modo DFU, você precisa realizar essa operação rapidamente. Talvez seja necessário tentar várias vezes.
 :::
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/lv_0_20260817162729.gif" alt="pir" width={300} height="auto" /></p>
 
-Você verá que um disco chamado `X1` aparecerá após 10~15 s. 
+Um disco chamado `X1` aparecerá após 10 a 15 s. 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/X1Driver.png" alt="pir" width={800} height="auto" /></p>
 
@@ -106,9 +111,9 @@ Arraste o arquivo UF2 baixado para o disco que apareceu.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/EraseDragDisk.png" alt="pir" width={800} height="auto" /></p>
 
-O disco desaparecerá após o firmware ser gravado com sucesso. Neste momento não há firmware no dispositivo, portanto o dispositivo `NÃO` será reiniciado automaticamente.
+O disco desaparecerá após a gravação do firmware. Nesse momento, não há firmware no dispositivo, portanto ele `NOT` será reiniciado automaticamente.
 
-**Etapa 2 Gravar Firmware**
+**Etapa 2: Gravar o firmware**
 
 Escolha a versão mais recente do firmware.
 
@@ -118,15 +123,15 @@ Baixe o arquivo UF2.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/Firmwareuf2.png" alt="pir" width={500} height="auto" /></p>
 
-Tente entrar no modo DFU manualmente: mantenha o botão do dispositivo pressionado e então conecte **rapidamente** o dispositivo ao computador via cabo USB, mantendo o botão pressionado até que um LED branco ⚪️ acenda.
+Tente entrar no modo DFU manualmente: mantenha o botão do dispositivo pressionado e, em seguida, conecte o dispositivo **rapidamente** ao computador com um cabo USB. Continue pressionando o botão até que um LED branco ⚪️ acenda.
 
 :::warning
-Para entrar no modo DFU com sucesso, você precisa realizar esta operação rapidamente. Talvez seja necessário tentar várias vezes.
+Para entrar no modo DFU, você precisa realizar essa operação rapidamente. Talvez seja necessário tentar várias vezes.
 :::
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/lv_0_20260817162729.gif" alt="pir" width={300} height="auto" /></p>
 
-Você verá que um disco chamado `X1` aparecerá após 10~15 s. 
+Um disco chamado `X1` aparecerá após 10 a 15 s. 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/X1Driver.png" alt="pir" width={800} height="auto" /></p>
 
@@ -134,7 +139,7 @@ Arraste o arquivo UF2 baixado para o disco que apareceu.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/UF2FirmwareDrag.png" alt="pir" width={800} height="auto" /></p>
 
-O disco desaparecerá após o firmware ser gravado com sucesso. Neste momento já há firmware no dispositivo, portanto ele será reiniciado automaticamente.
+O disco desaparecerá após a gravação do firmware. Nesse momento, não há firmware no dispositivo, portanto ele será reiniciado automaticamente.
 
 </TabItem>
 
@@ -144,70 +149,70 @@ O disco desaparecerá após o firmware ser gravado com sucesso. Neste momento j�
 
 ### Ligar o dispositivo
 
-Pressione o botão para ligá-lo. O LED acenderá e haverá uma melodia ascendente.
+Pressione o botão para ligá-lo. O LED acenderá e uma melodia ascendente será reproduzida.
 
 ### Desligar o dispositivo
 
-Pressione o botão por 3 s para desligá-lo. O LED apagará e haverá uma melodia descendente.
+Pressione o botão por 3 s para desligá-lo. O LED apagará e uma melodia descendente será reproduzida.
 
 :::tip
-Se o dispositivo não responder quando você pressionar o botão, carregue-o primeiro. Não use carregador de carga rápida.
+Se o dispositivo não responder ao pressionar o botão, carregue-o primeiro. Não use um carregador rápido.
 :::
 
-### Conexão com o APP
+### Conexão com o aplicativo
 
-Baixe pela Google Store ou Apple Store. Ou [clique aqui](https://meshcore.io/#download) para obter o Meshcore APP.
+Baixe o aplicativo Meshcore na Google Store ou na Apple Store. Ou [clique aqui](https://meshcore.io/#download) para obtê-lo.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/MeshcoreAPP.png" alt="pir" width={300} height="auto" /></p>
 
 #
-Clique em `Connect` e escolha o dispositivo de destino. O ID de dispositivo padrão é `Meshcore-MAC Address`. O endereço MAC pode ser visto na parte de trás do dispositivo.
+Clique em `Connect` e escolha o dispositivo desejado. O ID padrão do dispositivo é `Meshcore-MAC Address`. O endereço MAC pode ser encontrado na parte traseira do dispositivo.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/DeviceConnectAn.png" alt="pir" width={600} height="auto" /></p>
 
-Digite o código PIN padrão `123456` e então clique em `Pair` para conectar o dispositivo.
+Digite o código PIN padrão `123456` e clique em `Pair` para conectar o dispositivo.
 
 :::tip
-Se a conexão falhar, abra a lista de Bluetooth do seu telefone e `forget` ou `Unpair` o dispositivo. Em seguida, tente conectar novamente.
+Se a conexão falhar, abra a lista de dispositivos Bluetooth do celular e selecione `forget` ou `Unpair` para o dispositivo. Em seguida, tente conectá-lo novamente.
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/Unpair.jpg" alt="pir" width={300} height="auto" /></p>
 :::
 
 ### Configurar o LoRa
 
-Para começar a se comunicar pela malha, você deve definir sua região. Essa configuração controla qual faixa de frequência seu dispositivo usa e deve ser definida de acordo com sua localização regional.
+Para começar a se comunicar pela rede mesh, você deve definir sua região. Essa configuração controla a faixa de frequência usada pelo dispositivo e deve ser definida de acordo com sua localização.
 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/SetRegion.png" alt="pir" width={600} height="auto" /></p>
 
-Em seguida, reinicie o dispositivo, caso contrário a configuração não terá efeito.
+Em seguida, reinicie o dispositivo, caso contrário, a configuração não entrará em vigor.
 
 **Lista de regiões**
 
 |**Código da região**|**Descrição**|**Faixa de frequência (MHz)**|**Ciclo de trabalho (%)**|**Limite de potência (dBm)**|
 | :-: | :-: | :-: | :-: | :-: |
-|UNSET|Não definido|N/A|N/A|N/A|
+|UNSET|Não definida|N/A|N/A|N/A|
 |US|Estados Unidos|902.0 - 928.0|100|30|
 |EU_868|União Europeia 868 MHz|869.4 - 869.65|10|27|
 
-Agora que você definiu a região LoRa no seu dispositivo, pode continuar configurando qualquer [parâmetro LoRa](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md#5-general) para atender às suas necessidades.
+Agora que você definiu a região LoRa no dispositivo, pode continuar configurando qualquer [parâmetro LoRa](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md#5-general) de acordo com suas necessidades.
 
 
 ## Configuração avançada
 
-### Conectar via interface web (BLE)
+### Conectar pela interface web（BLE）
 
-1. Abra o [MeshCore Web App](https://app.meshcore.nz/) e clique no ícone **Settings**.
+1. Abra o [aplicativo web MeshCore](https://app.meshcore.nz/) e clique no ícone **Settings**.
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/meshcorewebblue1.png" alt="pir" width={800} height="auto" /></p>
 
 2. Selecione a aba **BLE** e clique em **Scan Now**.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/meshcorewebblue2.png" alt="pir" width={800} height="auto" /></p>
 
-3. Na janela pop-up de Bluetooth do sistema, selecione seu dispositivo (por exemplo, Meshcore-xxxxxx) e clique em **Pair**.
+3. Na janela Bluetooth do sistema, selecione seu dispositivo (por exemplo, Meshcore-xxxxxx) e clique em **Pair**.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/meshcorewebblue3.png" alt="pir" width={800} height="auto" /></p>
 
-4. Quando solicitado, digite a chave de acesso Bluetooth padrão `123456` e clique em **OK**.
+4. Quando solicitado, insira a senha Bluetooth padrão `123456` e clique em **OK**.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/meshcorewebblue4.png" alt="pir" width={800} height="auto" /></p>
 
@@ -217,95 +222,95 @@ Agora que você definiu a região LoRa no seu dispositivo, pode continuar config
 
 ### Configurar GPS
 
-Se você quiser usar o GPS, ative-o.
+Se quiser usar o GPS, ative-o. 
 
-Você pode ir no APP `Position Settings` para ativar o GPS. 
+Você pode acessar `Position Settings` no aplicativo para ativar o GPS. 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/GPSConfig.png" alt="pir" width={300} height="auto" /></p>
 
 
 ## Transmissão de mensagens
 
-Se você tiver dois dispositivos compatíveis e não houver muitos usuários MeshCore perto de você, grave o firmware BLE Companion em ambos para que você possa usar seus dispositivos para se comunicar com amigos e familiares próximos.
+Se você tiver dois dispositivos compatíveis e não houver muitos usuários do MeshCore perto de você, grave o firmware BLE Companion em ambos para usá-los na comunicação com amigos e familiares próximos.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/MeshCoreFramework.png" alt="pir" width={800} height="auto" /></p>
 
 ### Anúncio
 
-O MeshCore permite que você transmita manualmente seu nome, posição e chave pública de criptografia, que também é assinada para evitar falsificação. Quando você clica no botão de anúncio, ele transmite esses dados via LoRa. O MeshCore chama isso de Advert. Há duas maneiras de anunciar, "zero hop" e "flood".
+O MeshCore permite transmitir manualmente seu nome, posição e chave pública de criptografia, que também é assinada para evitar falsificações. Ao clicar no botão de anúncio, esses dados são transmitidos via LoRa. O MeshCore chama isso de anúncio. Há duas maneiras de anunciar: "zero saltos" e "inundação".
 
-- **Zero hop** significa que seu anúncio é transmitido para qualquer pessoa que possa ouvi-lo, e é só isso.
-- **Flooded** significa que ele é transmitido e depois repetido por todos os repetidores que o ouvirem.
+- **Zero saltos** significa que seu anúncio é transmitido a todos que puderem recebê-lo, e nada mais.
+- **Inundação** significa que ele é transmitido e depois retransmitido por todos os repetidores que o receberem.
 
-Você pode enviar anúncios no APP. Também é possível enviar anúncios diretamente na página de anúncio do dispositivo.
+Você pode enviar um anúncio pelo aplicativo. Também pode enviá-lo diretamente na página de anúncios do dispositivo.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/Advert.png" alt="pir" width={300} height="auto" /></p>
 
 ### Mensagem pública
 
-Depois de configurar o LoRa, você pode enviar mensagens no canal primário. Todas as pessoas próximas na mesma faixa de frequência irão recebê-las.
+Depois de configurar o LoRa, você pode enviar mensagens no canal principal. Todas as pessoas próximas na mesma faixa de frequência as receberão.
 
 
 ### Mensagem privada
 
-Os dois dispositivos só estabelecem uma conexão quando ambos tiverem recebido o anúncio um do outro.
+Os dois dispositivos só estabelecem uma conexão quando ambos recebem o anúncio um do outro.
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## FAQ
+## Perguntas frequentes
 
-### Atalhos de botão
+### Atalhos do botão
 
-O firmware X1 Companion (v1.18.0+) suporta atalhos de múltiplos cliques no botão. Cada clique deve ocorrer dentro de 0,5 segundos do anterior.
+O firmware X1 Companion (v1.18.0+) oferece atalhos por múltiplos pressionamentos do botão. Cada pressionamento deve ocorrer em até 0,5 segundo após o anterior.
 
-| Ação do botão | Função |
+| Ação no botão | Função |
 | --- | --- |
-| Duplo clique | Enviar um Advert |
-| Triplo clique | Alternar modo de alerta: Buzz+Vibe → Apenas Buzz → Apenas Vibe → Silencioso |
-| Quádruplo clique | Alternar GPS ligado / desligado |
-| Pressionar por 3 s (com cabo de carregamento) | Forçar reset / entrar no modo DFU |
+| Pressionar duas vezes | Enviar um anúncio |
+| Pressionar três vezes | Alternar o modo de alerta: Som+Vibração → Som apenas → Vibração apenas → Silencioso |
+| Pressionar quatro vezes | Ativar / desativar o GPS |
+| Pressionar por 3 s (com o cabo de carregamento) | Forçar reinicialização / entrar no modo DFU |
 
 :::note
-- Em um triplo clique, o novo modo de alerta é confirmado com um bipe e/ou vibração, para que você possa alternar os modos sem abrir o app.
-- Pressionar o botão 4 ou mais vezes é sempre tratado como um quádruplo clique.
-- Para detalhes sobre o comportamento de pressionar e segurar (reinicialização e modo DFU), consulte [How to reboot the device](#how-to-reboot-the-device).
+- Ao pressionar três vezes, o novo modo de alerta é confirmado com um bipe e/ou uma vibração, permitindo alternar os modos sem abrir o aplicativo.
+- Pressionar o botão 4 vezes ou mais é sempre tratado como quatro pressionamentos.
+- Para obter detalhes sobre o comportamento ao manter o botão pressionado (reinicialização e modo DFU), consulte [Como reiniciar o dispositivo](#como-reiniciar-o-dispositivo).
 :::
 
-### Comportamento de alerta e notificação
+### Comportamento de alertas e notificações
 
-Quando uma mensagem chega, o dispositivo vibra **esteja o app conectado ou não**. A melodia do buzzer para mensagens recebidas só toca quando o **app NÃO está conectado**, para que você não receba notificações duplicadas no app e no dispositivo.
+Quando uma mensagem chega, o dispositivo vibra **independentemente de o aplicativo estar conectado ou não**. A melodia do buzzer para mensagens recebidas só toca quando o **aplicativo NÃO está conectado**, para que você não receba notificações duplicadas no aplicativo e no dispositivo.
 
-- As alterações no modo de alerta são salvas automaticamente e persistem após reinicializações.
-- Depois de mudar para `Alerts: Silent` (triplo clique), não há confirmação com bipe ou vibração. Pressione três vezes novamente para voltar para `Alerts: Buzz+Vibe` e você ouvirá o bipe e sentirá a vibração novamente.
+- As alterações no modo de alerta são salvas automaticamente e mantidas após reinicializações.
+- Após mudar para `Alerts: Silent` (três pressionamentos), não há confirmação por bipe ou vibração. Pressione três vezes novamente para voltar a `Alerts: Buzz+Vibe` e você ouvirá o bipe e sentirá a vibração novamente.
 
-### Indicadores do LED de status
+### Indicadores LED de status
 
 O LED RGB de status usa cores diferentes para indicar o estado do dispositivo:
 
 | Efeito do LED | Significado |
 | --- | --- |
-| Varredura em arco-íris (~1,2 s) | Ligando |
-| Varredura em arco-íris (~0,8 s) | Nova mensagem recebida |
-| Piscar curto em verde (a cada 4 s) | Pulso normal — tudo OK, nenhuma mensagem não lida |
-| Piscar curto em azul | App conectado |
-| Piscar em âmbar (a cada 4 s) | Mensagens não lidas |
-| Piscar curto em vermelho | Bateria fraca (abaixo de 3,5 V) |
-| Respiração em âmbar | Carregando (quando não há mensagens não lidas) |
+| Transição de cores do arco-íris (~1,2 s) | Ligando |
+| Transição de cores do arco-íris (~0,8 s) | Nova mensagem recebida |
+| Piscada curta verde (a cada 4 s) | Sinal de funcionamento normal — tudo certo, sem mensagens não lidas |
+| Piscada curta azul | Aplicativo conectado |
+| Piscada âmbar (a cada 4 s) | Mensagens não lidas |
+| Piscada curta vermelha | Bateria fraca (abaixo de 3,5 V) |
+| Pulsação âmbar | Carregando (quando não há mensagens não lidas) |
 | Verde fraco contínuo | Carga completa |
 
-Prioridade quando várias condições se aplicam: **Vermelho (bateria fraca) > Âmbar (não lidas) > Azul (conectado) > Verde (pulso)**. Os indicadores de carregamento (respiração / verde contínuo) só são exibidos quando não há mensagens não lidas, portanto nunca ocultam um lembrete de mensagem não lida.
+Prioridade quando várias condições se aplicam: **Vermelho (bateria fraca) > Âmbar (não lidas) > Azul (conectado) > Verde (sinal de funcionamento)**. Os indicadores de carregamento (pulsação / verde contínuo) só são exibidos quando não há mensagens não lidas, portanto nunca ocultam um aviso de mensagem não lida.
 
 ### Bateria e carregamento
 
-- A porcentagem de bateria exibida no app é mapeada linearmente de 3,0 V (0%) a 4,2 V (100%).
-  - Isso se aplica ao firmware MeshCore Companion. O firmware Meshtastic, por sua vez, usa a tabela de consulta OCV mostrada em [Battery Mapping](#battery-mapping).
-- Quando a tensão da bateria cai abaixo de **3,5 V**, o LED de status começa a piscar em vermelho. Carregue o dispositivo quando vir o piscar vermelho.
-- Durante o carregamento, o LED “respira” em âmbar; quando totalmente carregado, ele permanece verde fraco (desde que não haja mensagens não lidas).
+- A porcentagem da bateria exibida no aplicativo é mapeada linearmente de 3,0 V (0%) a 4,2 V (100%).
+  - Isso se aplica ao firmware MeshCore Companion. O firmware Meshtastic usa a tabela de consulta OCV mostrada em [Mapeamento da bateria](#mapeamento-da-bateria).
+- Quando a tensão da bateria cai abaixo de **3,5 V**, o LED de status começa a piscar em vermelho. Carregue o dispositivo quando vir a piscada vermelha.
+- Durante o carregamento, o LED pulsa em âmbar; quando a carga está completa, ele permanece em verde fraco (desde que não haja mensagens não lidas).
 
 ### Como verificar o ID do dispositivo
 
-Os `últimos quatro dígitos` do endereço MAC são o ID do dispositivo
+Os `last four digits` do endereço MAC são o ID do dispositivo
 
 Por exemplo, o ID do dispositivo abaixo seria `A0D4`
 
@@ -314,91 +319,91 @@ Por exemplo, o ID do dispositivo abaixo seria `A0D4`
 
 ### Como reiniciar o dispositivo
 
- Pressione e segure o botão, depois conecte o cabo de carregamento e solte o botão imediatamente.
+ Pressione e segure o botão, conecte o cabo de carregamento e solte o botão imediatamente.
 
  <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/lv_0_20260818150011.gif" alt="pir" width={300} height="auto" /></p>
 
  :::note
-  Pressione e segure o botão, depois conecte o cabo de carregamento, mantendo pressionado por mais de 3 s para forçar o dispositivo a entrar no modo DFU.
+  Pressione e segure o botão e conecte o cabo de carregamento. Manter o botão pressionado por mais de 3 s forçará o dispositivo a entrar no modo DFU.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/lv_0_20260817162729.gif" alt="pir" width={300} height="auto" /></p>
 
-   Se você quiser sair do modo DFU, apenas pressione e segure o botão, depois conecte o cabo de carregamento e solte o botão imediatamente.
+   Se quiser sair do modo DFU, basta pressionar e segurar o botão, conectar o cabo de carregamento e soltar o botão imediatamente.
 
  :::
 
 ### Por que não estou recebendo mensagens?
 
-Se o seu dispositivo parece estar conectado, mas você não está recebendo mensagens, verifique o seguinte na ordem:
+Se o dispositivo parecer conectado, mas você não estiver recebendo mensagens, verifique o seguinte nesta ordem:
 
-1. **Mesmo canal**: Certifique-se de que ambos os dispositivos selecionaram o mesmo canal (para canais de grupo, o nome do canal e a chave pré-compartilhada devem corresponder exatamente).
-2. **Mesma região / frequência LoRa**: Ambos os dispositivos devem estar configurados para a mesma região e, portanto, a mesma frequência. Consulte [Configure the LoRa](#configure-the-lora).
-3. **Dentro do alcance**: O MeshCore usa transmissão LoRa favorável à linha de visada. Áreas abertas externas alcançam distâncias muito maiores do que ambientes internos; paredes, prédios e terreno reduzem significativamente o alcance. Leve ambos os dispositivos para um local aberto e tente novamente.
-4. **Condições de rádio**: Verifique os relatórios de qualidade de sinal em ambos os dispositivos, consulte [Signal Quality](#signal-quality). Se o sinal estiver fraco, reduza a distância até o nó mais próximo ou adicione um repetidor entre as duas pontas.
+1. **Mesmo canal**: Certifique-se de que ambos os dispositivos tenham selecionado o mesmo canal (para canais de grupo, o nome do canal e a chave pré-compartilhada devem ser exatamente iguais).
+2. **Mesma região / frequência LoRa**: Ambos os dispositivos devem estar configurados para a mesma região e, portanto, para a mesma frequência. Consulte [Configurar o LoRa](#configurar-o-lora).
+3. **Dentro do alcance**: O MeshCore usa transmissão LoRa, que funciona melhor com linha de visada. Áreas abertas ao ar livre alcançam distâncias muito maiores do que ambientes internos; paredes, edifícios e o terreno reduzem significativamente o alcance. Leve ambos os dispositivos para um local aberto e tente novamente.
+4. **Condições de rádio**: Verifique os relatórios de qualidade do sinal em ambos os dispositivos; consulte [Qualidade do sinal](#qualidade-do-sinal). Se o sinal estiver ruim, aumente a distância até o nó mais próximo ou adicione um repetidor entre as duas extremidades.
 
 ## Solução de problemas
 
-### Falha na atualização de firmware / Recuperação OTA
+### Falha na atualização de firmware / recuperação OTA
 
-Se o seu SenseCAP MeshTracker X1 não iniciar, ficar sem resposta ou o LED branco ⚪️ permanecer aceso continuamente após uma atualização de firmware, o dispositivo pode estar preso no modo DFU. Tente o seguinte:
+Se o SenseCAP MeshTracker X1 não iniciar, parar de responder ou o LED branco ⚪️ permanecer aceso continuamente após uma atualização de firmware, o dispositivo pode estar preso no modo DFU. Tente o seguinte:
 
-1. Force uma reinicialização para sair do modo DFU: desconecte o cabo de carregamento USB, pressione e segure o botão do dispositivo, conecte o cabo de carregamento USB e solte o botão imediatamente. Não continue segurando o botão — mantê-lo pressionado por mais de 3 segundos após conectar o cabo forçará o dispositivo a voltar para o modo DFU.
-2. Verifique se o dispositivo inicia normalmente. Caso contrário, conecte o dispositivo ao computador com um cabo de dados USB e siga o guia [Firmware Flashing](#firmware-flashing) para entrar no modo DFU, apagar a flash e reinstalar o firmware MeshCore.
-3. Se o dispositivo ainda não puder ser recuperado, siga [Bootloader Installation](#bootloader-installation) para regravar o bootloader e, em seguida, reinstale o firmware de aplicação.
+1. Force uma reinicialização para sair do modo DFU: desconecte o cabo de carregamento USB, pressione e segure o botão do dispositivo, conecte o cabo de carregamento USB e solte o botão imediatamente. Não continue segurando o botão — mantê-lo pressionado por mais de 3 segundos após conectar o cabo forçará o dispositivo a voltar ao modo DFU.
+2. Verifique se o dispositivo inicia normalmente. Caso contrário, conecte-o ao computador com um cabo USB de dados e siga o guia de [Gravação de firmware](#gravação-de-firmware) para entrar no modo DFU, apagar a memória flash e reinstalar o firmware MeshCore.
+3. Se ainda não for possível recuperar o dispositivo, siga [Instalação do bootloader](#instalação-do-bootloader) para gravar novamente o bootloader e, em seguida, reinstale o firmware do aplicativo.
 
-Não force uma reinicialização nem desconecte o cabo USB enquanto o firmware estiver sendo apagado ou gravado. Se o dispositivo não conseguir entrar no modo DFU ou ser detectado pelo computador, entre em contato com o suporte técnico.
+Não force uma reinicialização nem desconecte o cabo USB enquanto o firmware estiver sendo apagado ou gravado. Se o dispositivo não conseguir entrar no modo DFU ou não for detectado pelo computador, entre em contato com o suporte técnico.
 
-### Dispositivo nunca liga
+### O dispositivo não liga
 
-- Use um cabo USB comprovadamente funcional para `charge the device` continuamente por 1–2 horas para garantir que a bateria tenha energia suficiente para ativar o sistema.
+- Use um cabo USB que esteja funcionando para `charge the device` continuamente por 1 a 2 horas, garantindo que a bateria tenha carga suficiente para iniciar o sistema.
 
-- Se o dispositivo ainda não responder após o carregamento, `perform a hard reset` da seguinte forma: Desconecte o cabo USB. Pressione e segure o botão, depois conecte o cabo USB e solte o botão imediatamente. Isso força uma reinicialização do sistema.
+- Se o dispositivo ainda não responder após o carregamento, `perform a hard reset` da seguinte forma: desconecte o cabo USB. Pressione e segure o botão, conecte o cabo USB e solte o botão imediatamente. Isso força uma reinicialização do sistema.
 
- - Se ainda assim não funcionar, conecte um cabo USB a um computador. Segure o botão do dispositivo e, em seguida, conecte o dispositivo ao computador; veja se um disco aparece no seu PC. Se aparecer, reinstale o bootloader
+ - Se ainda não funcionar, conecte um cabo USB a um computador. Segure o botão do dispositivo, conecte-o ao computador e verifique se uma unidade aparece no PC. Se aparecer, reinstale o bootloader
 
-### Dispositivo preso em loop de inicialização
+### Dispositivo preso em um ciclo de inicialização
 
 **Descrição:**
 
-O dispositivo irá reiniciar repetidamente, e a porta serial irá conectar e desconectar repetidamente.
+O dispositivo reinicia repetidamente, e a porta serial conecta e desconecta repetidamente.
 
 **Solução:**
 
-- Passo 1: Tente entrar no modo DFU manualmente: pressione e segure o botão do dispositivo e, em seguida, conecte **rapidamente** o dispositivo ao computador via cabo USB, mantendo o botão pressionado até que um LED branco ⚪️ acenda.
+- Etapa 1: Tente entrar no modo DFU manualmente: pressione e segure o botão do dispositivo e, em seguida, conecte-o **rapidamente** ao computador por meio de um cabo USB. Continue segurando o botão até que um LED branco ⚪️ acenda.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/lv_0_20260817162729.gif" alt="pir" width={300} height="auto" /></p>
 
-O dispositivo está em modo DFU se o LED branco estiver continuamente aceso.
+O dispositivo está no modo DFU se o LED branco estiver aceso continuamente.
 
 :::note
-Para entrar com sucesso no modo DFU, você precisa realizar essa operação rapidamente. Talvez seja necessário tentar várias vezes.
+Para entrar no modo DFU, é necessário realizar essa operação rapidamente. Talvez seja necessário tentar várias vezes.
 :::
 
-- Passo 2: Apagar a Flash
+- Etapa 2: Apagar a memória flash
 
-- Passo 3: Gravar o firmware
+- Etapa 3: Gravar o firmware
 
-### Bootloader Installation
+### Instalação do bootloader
 
 
-- [Bootloader download](https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/Bootloader.zip)
+- [Download do bootloader](https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/Bootloader.zip)
 
 :::danger note
-Quando estiver gravando o bootloader, certifique-se de que a conexão do cabo esteja estável e **NÃO** a desconecte durante o processo de gravação.
+Ao gravar o bootloader, certifique-se de que a conexão do cabo esteja estável e **NÃO** o desconecte durante o processo de gravação.
 :::
 
-**Passo 1: Instalação do Adafruit-nrfutil**
+**Etapa 1: Instalação do Adafruit-nrfutil**
 
-Para usuários Windows, pressione a tecla "Win" e a tecla "r", depois digite "cmd" na janela que aparecer e clique em "Enter". Isso abrirá a linha de comando. 
+Para usuários do Windows, pressione as teclas "Win" e "r", digite "cmd" na janela que aparecer e pressione "Enter". Isso abrirá a linha de comando. 
 
-Para usuários MAC, pressione a tecla "Command" e a tecla "Space" para abrir o Spotlight. Em seguida, digite "termial" e clique em "Return". Isso abrirá a linha de comando. 
+Para usuários do Mac, pressione as teclas "Command" e "Space" para abrir o Spotlight. Em seguida, digite "termial" e pressione "Return". Isso abrirá a linha de comando. 
 
 **Pré-requisitos**
 
 - [Python3](https://www.python.org/downloads/)
 - [pip3](https://pip.pypa.io/en/stable/installation/)
 
-Verifique na sua linha de comando se o Python e o pip foram instalados com sucesso.
+Verifique na linha de comando se o Python e o pip foram instalados corretamente.
 
 ```
 python --version
@@ -408,7 +413,7 @@ python --version
 python -m pip --version
 ```
 
-Então "Python xxx" e "pip xxx" devem aparecer. Se isso não acontecer, tente instalar o Python novamente.
+Em seguida, "Python xxx" e "pip xxx" devem aparecer. Caso contrário, tente instalar o Python novamente.
 
 Este é o método recomendado para instalar a versão mais recente:
 
@@ -426,25 +431,25 @@ Este é o local de instalação:
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/location.png" alt="pir" width={600} height="auto" /></p>
 
-Para usuários de Windows, talvez seja necessário adicionar o caminho manualmente. Copie o local de instalação mostrado na última etapa. Em seguida, adicione-o da seguinte forma:
+Para usuários do Windows, talvez seja necessário adicionar o caminho manualmente. Copie o local de instalação mostrado na etapa anterior. Em seguida, adicione-o conforme mostrado abaixo:
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/AddPath.png" alt="pir" width={1000} height="auto" /></p>
 
-**Passo 2: Verifique o número da sua porta**
+**Etapa 2: Verifique o número da porta**
 
-Conecte seu dispositivo ao PC e verifique o número da porta.
+Conecte o dispositivo ao PC e verifique o número da porta.
 
-Para usuários de Windows, abra o gerenciador de dispositivos e vá para `port`. O número da porta que aparecer após a conexão do dispositivo é o número da porta do dispositivo.
+Para usuários do Windows, abra o Gerenciador de Dispositivos e acesse `port`. O número da porta que aparecer após a conexão do dispositivo é o número da porta do dispositivo.
 
-Para usuários de Mac, por exemplo:
+Para usuários do Mac, por exemplo:
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/usb-port.png" alt="pir" width={600} height="auto" /></p>
 
-Para usuários de Windows, por exemplo:
+Para usuários do Windows, por exemplo:
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Port.png" alt="pir" width={400} height="auto" /></p>
 
-**Passo 3: Grave o bootloader**
+**Etapa 3: Grave o bootloader**
 
-No terminal ou prompt de comando, navegue até o diretório onde você baixou o pacote zip do bootloader e execute o seguinte comando, substituindo a porta correta do seu dispositivo:
+No terminal ou prompt de comando, navegue até o diretório onde você baixou o pacote ZIP do bootloader e execute o comando a seguir, substituindo pela porta correta do seu dispositivo:
 
 - **Para Windows**:
 
@@ -452,13 +457,13 @@ No terminal ou prompt de comando, navegue até o diretório onde você baixou o 
 adafruit-nrfutil --verbose dfu serial --package Bootloader.zip -p COMxx -b 115200 --singlebank --touch 1200
 ```
 
-Altere COMXX para o número da sua porta COM. Por exemplo, se o seu dispositivo estiver em com6, altere o comando para:
+Altere COMXX para o número da sua porta COM. Por exemplo, se o dispositivo estiver na porta com6, altere o comando para:
 
 `adafruit-nrfutil --verbose dfu serial --package Bootloader.zip -p **COM6** -b 115200 --singlebank --touch 1200`
 
- Alguns dispositivos mudarão o número da porta depois que você inserir este comando. Portanto, se a instalação falhar, verifique o número da porta novamente.
+ Alguns dispositivos alteram o número da porta após a execução desse comando. Portanto, se a instalação falhar, verifique o número da porta novamente.
 
-- **Para outros**:
+- **Para outros sistemas**:
 
 ```
 adafruit-nrfutil --verbose dfu serial --package Bootloader.zip -p /dev/tty.SLAB_USBtoUART -b 115200 --singlebank --touch 1200
@@ -466,47 +471,47 @@ adafruit-nrfutil --verbose dfu serial --package Bootloader.zip -p /dev/tty.SLAB_
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/flash-success.png" alt="pir" width={800} height="auto" /></p>
 
-Quando você tiver concluído as etapas acima, poderá seguir este [passo](https://wiki.seeedstudio.com/pt-br/sensecap_meshtracker_x1_meshcore/#gravação-do-firmware) para gravar o firmware da aplicação.
+Após concluir as etapas acima, siga esta [etapa](https://wiki.seeedstudio.com/pt-br/sensecap_meshtracker_x1_meshcore/#gravação-do-firmware) para gravar o firmware do aplicativo.
 
 
 **2) O dispositivo não consegue entrar no modo DFU, mas a porta serial pode ser detectada**.
 
 - Abra uma ferramenta de porta serial
 
-- Defina a taxa de baud para `1200`.
+- Defina a taxa de transmissão como `1200`.
 
 - Conecte o dispositivo.
-   A luz piscará brevemente quando você conectá-lo. Continue tentando até que a luz permaneça acesa, o que significa que o dispositivo pode voltar ao modo DFU, então [grave o bootloader](https://wiki.seeedstudio.com/pt-br/sensecap_meshtracker_x1_meshcore/#instalação-do-bootloader) -> [apague a flash](https://wiki.seeedstudio.com/pt-br/sensecap_meshtracker_x1_meshcore/#gravação-do-firmware) -> [grave o firmware](https://wiki.seeedstudio.com/pt-br/sensecap_meshtracker_x1_meshcore/#gravação-do-firmware).
+   A luz piscará brevemente quando você conectá-lo. Continue tentando até que a luz permaneça acesa, o que significa que o dispositivo pode voltar ao modo DFU. Em seguida, [grave o bootloader](https://wiki.seeedstudio.com/pt-br/sensecap_meshtracker_x1_meshcore/#instalação-do-bootloader) -> [apague a memória flash](https://wiki.seeedstudio.com/pt-br/sensecap_meshtracker_x1_meshcore/#gravação-do-firmware) -> [grave o firmware](https://wiki.seeedstudio.com/pt-br/sensecap_meshtracker_x1_meshcore/#gravação-do-firmware).
 
 **3) O dispositivo não consegue entrar no modo DFU e nenhuma porta serial é exibida**
 
-- mantenha pressionado o botão do dispositivo, conecte o cabo de carregamento e solte o botão imediatamente. Depois que um disco aparecer no seu PC, você poderá ver a porta serial.
+- Mantenha o botão do dispositivo pressionado, conecte o cabo de carregamento e solte o botão imediatamente. Após uma unidade aparecer no PC, a porta serial poderá ser exibida.
 
-- Se ainda não funcionar, desconecte o cabo de carregamento e deixe o dispositivo por alguns dias até que a bateria esteja completamente descarregada, depois conecte o cabo de carregamento e tente pareá-lo novamente.
+- Se ainda não funcionar, desconecte o cabo de carregamento e deixe o dispositivo por alguns dias até que a bateria esteja completamente descarregada. Em seguida, conecte o cabo de carregamento e tente emparelhá-lo novamente.
 
 **4) Se nenhuma das etapas acima funcionar, entre em contato com o suporte técnico: support@sensecapmx.com**
 
- ### Dispositivo desliga automaticamente
+ ### O dispositivo desliga automaticamente
 
-- **Descrição do fenômeno**
+- **Descrição dos sintomas**
 
- - Após o dispositivo ligar, ele desligará ou reiniciará automaticamente depois de um tempo. 
- - O log da porta serial roda por um tempo e depois para.
+ - Após ligar, o dispositivo desliga ou reinicia automaticamente depois de algum tempo. 
+ - O registro da porta serial funcionou por algum tempo e depois parou.
 
- Isso pode ser causado por reiniciar ou desligar manualmente e à força o dispositivo quando ele está nos seguintes estados: sem terminar o processo de transmissão de mensagens, sendo configurado......
+ Isso pode ser causado pela reinicialização ou pelo desligamento manual e forçado do dispositivo enquanto ele está nos seguintes estados: sem ter concluído o processo de transmissão de mensagens, sendo configurado......
 
 - **Solução de problemas**
 
- [Clique aqui](https://wiki.seeedstudio.com/pt-br/sensecap_meshtracker_x1_meshcore/#gravação-do-firmware) para executar um flash-erase. 
+ [Clique aqui](https://wiki.seeedstudio.com/pt-br/sensecap_meshtracker_x1_meshcore/#gravação-do-firmware) para apagar a memória flash. 
 
 
 ### Qualidade do sinal
 
-  - **SNR** reflete a qualidade do link de comunicação. Um dispositivo normal geralmente opera acima de -7 dB. Um dispositivo com SNR abaixo de -10 dB indica baixo desempenho.
+  - **SNR** reflete a qualidade do enlace de comunicação. Um dispositivo em condições normais geralmente opera acima de -7 dB. Um dispositivo com SNR inferior a -10 dB apresenta desempenho ruim.
 
-  - **RSSI** é determinado em conjunto pelo dispositivo e pelo ambiente ao seu redor. Um dispositivo normal geralmente opera acima de -110 dBm. Um dispositivo com RSSI abaixo de -115 dBm é considerado com baixo desempenho. 
+  - **RSSI** é determinado conjuntamente pelo dispositivo e pelo ambiente ao seu redor. Um dispositivo em condições normais geralmente opera acima de -110 dBm. Um dispositivo com RSSI inferior a -115 dBm é considerado de baixo desempenho. 
 
-      Para obter o melhor efeito de sinal, use o dispositivo em uma área aberta, desobstruída e com interferência mínima.
+      Para obter a melhor qualidade de sinal, use o dispositivo em uma área aberta, sem obstruções e com o mínimo de interferência.
 
 ### Mapeamento da bateria
 
