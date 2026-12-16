@@ -91,11 +91,8 @@ In Seeed, we greatly value our community of Seeeders. The [Seeed Studio Contribu
 
 ### More about Collaborative Programs
 
-- [The Ranger Program](https://www.seeedstudio.com/ranger-program/)
 - [The Contributor Program](https://wiki.seeedstudio.com/contributors/)
-- [Apply for Rangers](https://docs.google.com/forms/d/e/1FAIpQLSdiAWHmRJqgVNTJyJDkzhufc1dygFyhWFyEtUTm-mrgSKaEgg/viewform)
 - [Direct to Assignment](https://github.com/orgs/Seeed-Studio/projects/6)
-- [More information to Rangers](https://www.seeedstudio.com/blog/2023/09/15/join-the-seeed-ranger-program-empowering-developers-and-building-communities/)
 - [More information to Contributors](https://wiki.seeedstudio.com/Contributor/)
 
 [![button](http://files.seeedstudio.com/wiki/wiki-platform/contributor/github_assignment_2.png)](https://github.com/orgs/Seeed-Studio/projects/6)

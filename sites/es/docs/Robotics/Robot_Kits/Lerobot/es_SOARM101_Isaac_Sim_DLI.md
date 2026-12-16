@@ -1,7 +1,9 @@
 ---
-title: Simulación y recopilación de datos de SO-ARM101 con Isaac Sim DLI
+title: Simulación y recopilación de datos de SO-101 con Isaac Sim DLI
 description: Usa Isaac Sim 6.1 para ejecutar la escena de clasificación de viales con SO-ARM101, teleoperar el robot, vincular un brazo seguidor físico y recopilar datos de LeRobot.
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - SO-ARM101
   - Isaac Sim
   - NVIDIA DLI

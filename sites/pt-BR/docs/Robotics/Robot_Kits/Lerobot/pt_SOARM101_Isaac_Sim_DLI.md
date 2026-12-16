@@ -1,7 +1,9 @@
 ---
-title: Simulação e coleta de dados do SO-ARM101 com Isaac Sim DLI
+title: Simulação e coleta de dados do SO-101 com Isaac Sim DLI
 description: Use o Isaac Sim 6.1 para executar a cena de classificação de frascos do SO-ARM101, teleoperar o robô, vincular um braço seguidor físico e coletar dados no formato LeRobot.
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - SO-ARM101
   - Isaac Sim
   - NVIDIA DLI

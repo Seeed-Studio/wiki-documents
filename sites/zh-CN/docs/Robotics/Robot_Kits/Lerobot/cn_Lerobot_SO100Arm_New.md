@@ -1,7 +1,7 @@
 ---
 description: "用 LeRobot 配置 Seeed SO-101，完成组装、校准、遥操作、数据采集和训练。教程也标明适用 SO-100 的步骤。"
 title: "Seeed SO-101 LeRobot 入门教程"
-keywords: ["Seeed SO-101","lerobot SO-101","LeRobot","Hugging Face","Arm","Robotics"]
+keywords: ["Seeed SO-101","LeRobot SO-101","LeRobot","Hugging Face","Arm","Robotics"]
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_so100m_new
 aliases:
@@ -22,6 +22,7 @@ import CodeBlock from '@theme/CodeBlock';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
+import So101CommunityShowcase from '@site/src/components/robotics/So101CommunityShowcase';
 
 # Seeed SO-101 LeRobot 入门教程（含 SO-100）
 
@@ -2609,6 +2610,14 @@ macOS：
   --config_path=outputs/train/act_so101_test/checkpoints/last/pretrained_model/train_config.json \\
   --resume=true`}
 </CodeBlock>
+</section>
+
+<section className="section-card" aria-labelledby="community-showcase">
+
+## Seeed SO-101 社区案例 {#community-showcase}
+
+<So101CommunityShowcase language="cn" />
+
 </section>
 
 ## FAQ
