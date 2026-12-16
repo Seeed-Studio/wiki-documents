@@ -9,14 +9,14 @@ keywords:
   - LoRa
   - Zephyr PWM
 image: https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/HardwareDiagram729.png
-sku: 100093876,100019795
+sku: 100087698
 slug: /meshtracker_x1_lr2021_esphome_meshtastic
-sidebar_position: 1
+sidebar_position: 2
 last_update:
-  date: 12/16/2026
+  date: 12/15/2026
   author: Michelle
-createdAt: '2026-12-16'
-updatedAt: '2026-12-16'
+createdAt: '2026-12-15'
+updatedAt: '2026-12-15'
 url: https://wiki.seeedstudio.com/meshtracker_x1_lr2021_esphome_meshtastic/
 ---
 
@@ -42,14 +42,15 @@ ESPHome is often used with Home Assistant. Here, the X1 runs the automation itse
 
 You need two charged [SenseCAP MeshTracker X1 devices](https://www.seeedstudio.com/sensecap-meshtracker-x1-meshtastic-gps-tracker-p-6935.html), USB-C data cables and a computer. The steps below use Windows 11 and desktop Edge or Chrome. A serial terminal at 115200 baud lets you inspect the USB logs.
 
-**Try the firmware first.** Download either application below, extract it and flash the included UF2. You can change the runtime settings described in each demo without installing a compiler.
+**Try the firmware first.** Choose a project below, extract the archive and flash the image for each device. You can change the runtime settings described in each demo without installing a compiler.
 
 **Build your own application.** Start with the [two-byte LR2021 starter project](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/First-packet.zip). Edit the YAML, compile it and inspect the receiver log. The starter isolates the radio link so you can debug it before adding sound, pairing or multiple players.
 
 | Application | Equipment | Development question |
 | --- | --- | --- |
-| [Demo 1 · Find Cat](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/X1-Finder.zip) | Two X1s | How does a receiver recognize a new call addressed to it? |
-| [Demo 2 · LoRa Orchestra](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/X1-Orchestra-V2.zip) | Two or five X1s | How do several nodes agree on a turn and a start time? |
+| [Demo 1 · Find Xixi](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/X1-Finder.zip) | Two X1s and a plush cat | How does a receiver recognize a new call addressed to it? |
+| [Demo 2 · LoRa Orchestra V2](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/X1-Orchestra-V2.zip) | Two or five X1s | How do several nodes agree on a turn and a start time? |
+| [Demo 3 · Smart Farm](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/X1-Smart-Farm.zip) | Two X1s and a XIAO ESP32S3 with Wio-SX1262 and a soil probe | How can the LR2021 prioritize a call while receiving sensor data? |
 
 ### Decide what belongs in YAML
 
@@ -94,6 +95,7 @@ The script verifies the ESPHome source archive, runs configuration validation an
 | First packet | `demo/x1-ping.yaml` | `demo/packages/demo.yaml` |
 | Finder | `demo/x1-cat.yaml` | `demo/finder.h` |
 | Orchestra | `demo/x1-bells.yaml` | `demo/bells.h` and `demo/score.h` |
+| Smart Farm | `sensor/soil.yaml`, `x1/monitor.yaml`, `x1/worker.yaml` | `sensor/moisture.h` and `x1/farm.h` |
 
 Each entry point also loads the corresponding board and radio packages. Keep each project in its own directory.
 
@@ -107,6 +109,23 @@ esphome config demo/x1-ping.yaml
 ```
 
 Validation catches configuration errors. Run `bash build.sh` again to compile C++ changes and refresh the checked UF2. Each project produces a file named `zephyr.uf2`. Keep their directories separate.
+
+## Understand the current limits
+
+These limits apply to the X1 projects and ESPHome revision used here. Other ESPHome platforms and firmware versions may offer different features.
+
+> **Before flashing** — Save your existing settings. These applications replace Meshtastic and exchange raw LoRa packets directly. They do not join a Meshtastic mesh. To return to Meshtastic, reinstall the official X1 firmware and restore your configuration.
+
+| Area | What to plan for |
+| --- | --- |
+| Board support | The project adapts an nRF52840 build target. Keep the X1 pin mapping, local board component and bootloader settings together. |
+| Updates and logs | These builds use USB for flashing and logs. They do not provide Wi-Fi OTA updates or a Home Assistant dashboard. |
+| Radio mode | The examples use sub-GHz LoRa on one fixed channel at a time. They do not cover FSK, 2.4 GHz or multi-hop routing. |
+| Delivery and privacy | A local send result cannot prove reception. The example frames are unencrypted and unauthenticated. Use receiver logs or application replies to check delivery. |
+| Timing | The X1 cannot receive a packet while transmitting. Leave time for replies. Local clocks drift, so a shared start cannot guarantee sample-accurate audio. |
+| Power and settings | Continuous reception and LEDs consume battery power. The demo roles and runtime settings reset on power loss. |
+
+> **Before transmitting** — First packet uses a fixed 915.000 MHz center. The other projects also offer 868.000 MHz. Both use 250 kHz bandwidth and a configured PA power of −9 dBm. Confirm local rules and lab authorization for the frequency, antenna, bandwidth, power and duty cycle. Leave the device unarmed and avoid pressing the transmit button if approval is uncertain.
 
 ## Bring up the LR2021 link
 
@@ -241,7 +260,7 @@ Use the raw send action and receive callback when you control the bytes and need
 
 </details>
 
-## Demo 1 · Find Cat
+## Demo 1 · Find Xixi
 
 **Goal** — Hide a receiver beside a plush cat and use a second X1 to make it ring. The engineering challenge is to accept a call once, even if a duplicate arrives.
 
@@ -405,7 +424,7 @@ The ensemble uses the Zephyr PWM driver’s `update_frequency()` with a local ti
 
 **Try a missing player.** With only two trackers available, select the red five-player conductor and lock B in green. A should flash red after the readiness check. Return A to selection with a two-second hold while idle, then choose white for a duet.
 
-### Troubleshooting both demos
+### Troubleshooting Find Xixi and LoRa Orchestra
 
 | Symptom | First check |
 | --- | --- |
@@ -415,7 +434,114 @@ The ensemble uses the Zephyr PWM driver’s `update_frequency()` with a local ti
 | Orchestra flashes red | Check the readiness mask, roles and channel. A lost relay can time out after about 21 seconds |
 | Previously assigned roles disappear | Orchestra returns to selection after 30 minutes from locking when idle. Power cycling also resets roles |
 
+## Demo 3 · A soil monitor with a priority call button
+
+Can the LR2021 on the X1 receive data from an SX1262? In this project, a XIAO measures soil moisture once every few hundred milliseconds and sends a reading every minute. A monitor X1 turns that reading into a color. A second X1 lets a worker call for attention. The monitor keeps receiving soil readings during a call, so it can show the latest reading as soon as you acknowledge the call.
+
+[Download the Smart Farm project · firmware, ESPHome source and USB dashboard](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/X1-Smart-Farm.zip)
+
+:::caution
+These images use **915 MHz** for authorized lab testing. Check your authorization for this frequency, bandwidth, power and transmission interval before use. This is a direct LoRa prototype with one worker. It has no authentication, guaranteed delivery or persistent alarm storage. Never rely on it for emergency response. Flashing replaces the existing application, including Meshtastic.
+:::
+
+### Assemble the three nodes
+
+![Soil node, monitor and worker radio roles](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/Farm-Nodes.png)
+
+| Role | Hardware | File in `firmware/` |
+| --- | --- | --- |
+| Soil sensor | [XIAO ESP32S3 with Wio-SX1262](https://wiki.seeedstudio.com/wio_sx1262_with_xiao_esp32s3_kit/), <br/>[XIAO Expansion Board](https://wiki.seeedstudio.com/Seeeduino-XIAO-Expansion-Board/) <br/>[Grove Moisture Sensor](https://www.seeedstudio.com/Grove-Moisture-Sensor.html) | `XIAO-Farm.factory.bin` |
+| Monitor | SenseCAP MeshTracker X1 at the desk | `X1-monitor.uf2` |
+| Worker | SenseCAP MeshTracker X1 carried in the field | `X1-worker.uf2` |
+
+![Hardware Installation](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/20261216-141052.jpg)
+
+1. Connect the grove moisture sensor probe to the analog **A0/D0** Grove port. 
+2. Hold BOOT on the XIAO while connecting USB, then release it. In [Espressif's web flasher](https://espressif.github.io/esptool-js/), connect the XIAO, select the single factory image at **0x0**, program it and reset the board.
+3. Connect one X1 at a time. Open the extracted `Farm.html` in desktop Chrome or Edge, click **X1 • Enter DFU** and select its serial port. Copy the corresponding UF2 to the **X1** drive. Label each unit after it restarts. For a missing drive, repeat the 1200 baud procedure in Section 4.
+
+<details>
+<summary>Why the OLED and the radio can run together</summary>
+
+The OLED uses I²C at 0x3C on D4/D5 (GPIO5/6). The expansion board button uses D1 (GPIO2). The radio uses SPI on GPIO7/8/9 and the underside connector for CS, reset, busy, DIO1 and RX enable (GPIO41/42/40/39/38). The sensor node only transmits. GPIO3 keeps the SD card deselected. A different Wio-SX1262 pin layout requires a wiring and configuration review.
+
+</details>
+
+### Calibrate with two soil samples
+
+![Hold USER for two seconds for dry soil, five for wet soil and tap to transmit](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/Farm-Calibration.png)
+
+Use the **USER button on the expansion board**. Actions take effect on release. Start with transmission paused.
+
+| Step | Action | OLED |
+| --- | --- | --- |
+| Dry reference | Insert the probe in dry soil, wait for a stable voltage for about 5 seconds and hold USER for 2 seconds | DRY SAVED |
+| Wet reference | Use watered, drained soil at the same depth. Wait for the reading to settle and hold for 5 seconds | WET SAVED |
+| Start | Wait 3 seconds for storage, then tap USER | TX 60s and an attempt counter |
+| Pause | Tap again | PAUSED / TAP |
+
+If you see **CHECK DRY/WET**, the wet reading must exceed the dry reading by at least 0.10 V. Saving a new dry reference clears the wet reference. The index scales the two voltages to 0–100%. It is relative to your soil and insertion depth. Power down the probe after the demo to reduce electrode corrosion. Calibration survives a restart. Transmission always starts paused.
+
+### Follow the packet into ESPHome
+
+Compare `sensor/soil.yaml` with `x1/packages/demo.yaml`. Both radios use SF7, 250 kHz bandwidth, CRC and a 16-symbol preamble. The SX1262 writes the expanded sync registers `[0x14, 0x24]`. The LR2021 accepts the corresponding byte `[0x12]`. The sensor uses −3 dBm and the X1 uses −9 dBm. These are bench settings.
+
+The LR2021 callback below passes each frame to the state machine in `x1/farm.h`. The full callback also logs RSSI and SNR and triggers the worker's acknowledgment melody.
+
+```yaml
+# Excerpt from the monitor configuration
+lr2021:
+  irq_pin: P1.01
+  irq_dio: 8
+  tcxo_delay: 100ms
+  sync_value: [0x12]
+  on_packet:
+    then:
+      - lambda: |-
+          farm::state.rx(x.data(), x.size(), millis());
+```
+
+<details>
+<summary>Decode a sample frame by hand</summary>
+
+`46 4D 01 25 01 00 00 00 01 3D` represents sample 1 at 61%. The first four bytes identify the protocol, version and group. Byte 5 selects the operation. Bytes 6–9 hold a big-endian sequence or event ID. Byte 10 holds the index for soil packets and zero for calls.
+
+| Operation | Direction | Meaning |
+| --- | --- | --- |
+| 01 | Sensor → monitor | New reading |
+| 02 | Worker → monitor | Request attention |
+| 03 | Monitor → worker | Radio received the request |
+| 04 | Monitor → worker | A person pressed the monitor button |
+| 05 | Worker → monitor | Worker device received the acknowledgment |
+
+</details>
+
+### Run the demo
+
+![Farm Monitor dashboard with simulated moisture data](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/Farm-Dashboard.png)
+
+Open `Farm.html`, click **Connect monitor** and select the monitor X1. Wait for the next packet. The page displays the last 60 samples and can save USB logs. All three devices also operate without the page.
+
+1. **Water the soil.** Watch the OLED change first. At the next transmission the monitor shows orange at 20–29%, yellow at 30–49%, green at 50–79% and blue at 80–100%. Purple pulses mean no reading yet or no update for 180 seconds.
+2. **Move the probe to dry soil.** Below 20%, the monitor flashes orange, plays a descending tune and vibrates twice. The dry state clears at 25% to prevent repeated alerts near the threshold.
+3. **Call from the field.** Hold the worker button for 2 seconds and release. Orange pulses indicate retries. Blue pulses mean the monitor received the call. The monitor flashes red, vibrates repeatedly and alternates 1 kHz and 2 kHz tones using `output.zephyr_pwm.set_frequency`.
+4. **Change the soil sample during the call.** Wait for a fresh packet, then tap the monitor button. The monitor returns to the latest soil state. When the acknowledgment arrives, the worker X1 turns green briefly, vibrates and plays three rising notes.
+
+![Expected worker LED sequence for a call and acknowledgment](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/Farm-SOS.png)
+
+:::tip
+For filming in a lab that permits the faster interval, pause the sensor and hold USER for 8 seconds to send every 5 seconds. Tap to stop, then tap again for normal reporting. The OLED counter records attempts. Verify reception on the monitor.
+:::
+
+<details>
+<summary>What if the monitor does not react to a call?</summary>
+
+Test the two X1s independently of the soil node. Hold the worker button for 2–3 seconds and release it. If the LED stays idle, check the firmware labels. If it flashes orange, connect the monitor to `Farm.html` and look for an RX frame starting with `464D012502`. Save the log after 15 seconds. Blue indicates a radio receipt. Wait for green to verify that the worker received the manual acknowledgment.
+
+</details>
+
 ## Tech Support & Product Discussion
+
 <p style={{textAlign: 'center'}}>
   <a href="https://www.facebook.com/groups/1755190828846458" target="_blank">
     <img 
@@ -426,6 +552,7 @@ The ensemble uses the Zephyr PWM driver’s `update_frequency()` with a local ti
   </a>
 </p>
 
+
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
 <a href="https://www.seeedstudio.com/contacts" class="button_email"></a>
@@ -435,3 +562,4 @@ The ensemble uses the Zephyr PWM driver’s `update_frequency()` with a local ti
 <a href="https://discord.gg/eWkprNDMU7" class="button_discord"></a>
 <a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" class="button_discussion"></a>
 </div>
+
