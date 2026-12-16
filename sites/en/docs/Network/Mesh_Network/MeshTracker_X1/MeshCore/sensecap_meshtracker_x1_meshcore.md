@@ -17,10 +17,15 @@ updatedAt: '2026-11-20'
 url: https://wiki.seeedstudio.com/sensecap_meshtracker_x1_meshcore/
 ---
 
-# Get Started with MeshCore on SenseCAP MeshTracker X1
+<p style={{textAlign: 'center'}}><img src="https://media-cdn.seeedstudio.com/cdn-cgi/image/format=auto%2Cwidth=640%2Cquality=75/media/catalog/product/1/-/1-1100019795-sensecap-meshtracker-x1-for-meshcore.jpeg" alt="pir" width={900} height="auto" /></p>
+
+<div class="get_one_now_container" style={{textAlign: 'center'}}>
+    <a class="get_one_now_item" href="https://www.seeedstudio.com/SenseCAP-MeshTracker-X1-for-Meshcore-p-7047.html?qid=fxlglhxr_1797387019462&c_event_medium=search%3A%3Aquick_search" target="_blank">
+            <strong><span><font color={'FFFFFF'} size={"4"}> Get One Now </font></span></strong>
+    </a>
+</div>
 
 ## Firmware Flashing
-
 
 <Tabs>
 <TabItem value="111" label="Via Web Flasher">
