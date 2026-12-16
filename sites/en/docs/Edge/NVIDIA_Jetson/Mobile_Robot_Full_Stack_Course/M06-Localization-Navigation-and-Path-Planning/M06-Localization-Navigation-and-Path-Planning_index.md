@@ -26,22 +26,22 @@ M3 supplies sensors and continuous odometry; M5 establishes maps; M6 uses them f
 
 | Lesson | Principles | Practice/deliverables |
 | --- | --- | --- |
-| [6.1 Nav2 setup](6.1_Nav2_Setup_and_Configuration.md) | TF, EKF, AMCL, lifecycle, behavior trees | Live mapping, saving/reload, relocalization-gated navigation |
-| [6.2 Planning algorithms](6.2_Global_and_Local_Path_Planning.md) | Dijkstra/A*/Theta*, DWB/MPPI/RPP, costmaps | Fixed-scene comparison, isolated local control, failures |
-| [6.3 Obstacles and prediction](6.3_Dynamic_Obstacle_Avoidance_and_Pedestrian_Prediction.md) | Ground RANSAC, clustering, tracking/prediction theory | Detected points/boxes and trajectory visualization; prediction extensions |
-| [6.4 Multi-robot foundations](6.4_Multi-Robot_Collaboration_and_Formation_Navigation.md) | DDS, namespaces/TF, Leader-Follower, failure handling | Communication and offline goal geometry; dual-robot integration pending |
+| [6.1 Nav2 setup](/jetson_mobile_robot_nav_setup_configuration) | TF, EKF, AMCL, lifecycle, behavior trees | Live mapping, saving/reload, relocalization-gated navigation |
+| [6.2 Planning algorithms](/jetson_mobile_robot_global_local_path_planning) | Dijkstra/A*/Theta*, DWB/MPPI/RPP, costmaps | Fixed-scene comparison, isolated local control, failures |
+| [6.3 Obstacles and prediction](/jetson_mobile_robot_dynamic_obstacle_avoidance_pedestrian_prediction) | Ground RANSAC, clustering, tracking/prediction theory | Detected points/boxes and trajectory visualization; prediction extensions |
+| [6.4 Multi-robot foundations](/jetson_mobile_robot_multi_robot_collaboration_formation_navigation) | DDS, namespaces/TF, Leader-Follower, failure handling | Communication and offline goal geometry; dual-robot integration pending |
 
 One prepared hour per lesson. Downloads, repeated tuning, full prediction evaluation, and hardware work belong before/after class. All four lesson texts contain principles, formulas, illustrations, instructions, and evaluation criteria without presenting planned integration as a measured result.
 
 ## Prerequisites and Environment
 
-- [M1.4 ROS 2](../M01-Platform-and-Dev-Environment/1.4_Getting_Started_with_ROS2_Humble.md): nodes/topics/actions/launch.
-- [M3.1 LiDAR](../M03-LiDAR-and-Multi-Sensor-Fusion/3.1_LiDAR_Integration_and_Point_Cloud_Preprocessing.md): point formats/extrinsics.
-- [M3.4 EKF](../M03-LiDAR-and-Multi-Sensor-Fusion/3.4_EKF_and_State_Estimation.md): wheel/IMU fusion.
-- [M5.1 motion estimation](../M05-3D-Reconstruction-and-SLAM/5.1_Motion_Estimation_VO_VIO_LIO.md): VO/VIO/LIO, Fast-LIO2, and odometry; Fast-LIO2 is not running here.
-- [M5.2 complete SLAM](../M05-3D-Reconstruction-and-SLAM/5.2_Complete_SLAM_Loop_Closure_and_Optimization.md): loop closure, pose graphs, and global optimization.
-- [M5.5 map management and navigation interfaces](../M05-3D-Reconstruction-and-SLAM/5.5_Map_Management_Relocalization_and_Navigation_Interface.md): reserved course handoff chapter, with lesson text pending; this module supplies the runnable 2D workflow.
-- [M4.2 tracking](../M04-AI-Vision-And-Edge-Acceleration/4.2_Multi-Object_Tracking.md): optional visual/multi-object extensions.
+- [M1.4 ROS 2](/jetson_mobile_robot_getting_started_ros_humble): nodes/topics/actions/launch.
+- [M3.1 LiDAR](/jetson_mobile_robot_lidar_integration_point_cloud_preprocessing): point formats/extrinsics.
+- [M3.4 EKF](/jetson_mobile_robot_ekf_state_estimation): wheel/IMU fusion.
+- [M5.1 motion estimation](/jetson_mobile_robot_motion_estimation_vo_vio_lio): VO/VIO/LIO, Fast-LIO2, and odometry; Fast-LIO2 is not running here.
+- [M5.2 complete SLAM](/jetson_mobile_robot_complete_slam_loop_closure_optimization): loop closure, pose graphs, and global optimization.
+- [M5.5 map management and navigation interfaces](/jetson_mobile_robot_map_management_relocalization_navigation_interface): reserved course handoff chapter, with lesson text pending; this module supplies the runnable 2D workflow.
+- [M4.2 tracking](/jetson_mobile_robot_multi_object_tracking): optional visual/multi-object extensions.
 
 | Item | Course baseline |
 | --- | --- |

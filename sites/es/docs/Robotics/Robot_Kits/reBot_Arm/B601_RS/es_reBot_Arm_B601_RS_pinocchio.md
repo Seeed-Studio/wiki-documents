@@ -1,5 +1,5 @@
 ---
-description: Este tutorial explica cómo utilizar Pinocchio y MeshCat para el análisis y la visualización cinemáticos del brazo robótico reBot Arm B601-RS.
+description: Este tutorial explica cómo utilizar Pinocchio y MeshCat para el análisis y la visualización cinemática del brazo robótico reBot Arm B601-RS.
 title: B601-RS con Pinocchio
 keywords:
   - Pinocchio
@@ -64,7 +64,7 @@ import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
   <a href="https://github.com/rdeits/meshcat">MeshCat</a> es una herramienta de visualización 3D basada en la web que puede mostrar los estados y las trayectorias de movimiento del robot en tiempo real.
 </p>
 
-Este proyecto combina las potentes capacidades de cálculo de Pinocchio con la visualización intuitiva de MeshCat, proporcionando un conjunto completo de herramientas de análisis cinemático y depuración para reBot Arm B601-RS.
+Este proyecto combina las potentes capacidades de cálculo de Pinocchio con la visualización intuitiva de MeshCat y proporciona un conjunto completo de herramientas de análisis cinemático y depuración para reBot Arm B601-RS.
 
 <GitHubStarButton owner="Seeed-Projects" repo="reBotArm_control_py" />
 
@@ -73,16 +73,16 @@ Este proyecto combina las potentes capacidades de cálculo de Pinocchio con la v
 ## Características del proyecto
 
 1. **Análisis cinemático completo**
-   Admite cálculos de cinemática directa (FK) e inversa (IK), lo que permite determinar en tiempo real la pose del efector final del brazo robótico.
+   Admite cálculos de cinemática directa (FK) e inversa (IK), lo que permite determinar en tiempo real la posición y orientación del efector final del brazo robótico.
 
 2. **Visualización 3D en tiempo real**
    Muestra en tiempo real el estado y las trayectorias de movimiento del brazo robótico en el navegador mediante MeshCat, sin software adicional.
 
 3. **Planificación y seguimiento de trayectorias**
-   Implementa la planificación de trayectorias geodésicas SE(3) y admite el control de seguimiento CLIK (cinemática inversa de lazo cerrado).
+   Implementa la planificación de trayectorias geodésicas SE(3) y admite el control de seguimiento mediante cinemática inversa en lazo cerrado (CLIK).
 
 4. **Control de compensación de gravedad**
-   Calcula los pares gravitacionales de las articulaciones a partir del modelo dinámico de Pinocchio, logrando un efecto de «flotación» para el brazo robótico. Admite tanto la versión básica como la versión con bloqueo de velocidad del efector final.
+   Calcula los pares gravitatorios de las articulaciones a partir del modelo dinámico de Pinocchio, lo que produce un efecto de «flotación» en el brazo robótico. Admite tanto la versión básica como la versión con bloqueo de velocidad del efector final.
 
 5. **Control de motores multimodo**
    Admite los modos de control MIT, POS_VEL y VEL, y es compatible con los protocolos de motores Damiao y Robostride.
@@ -92,7 +92,7 @@ Este proyecto combina las potentes capacidades de cálculo de Pinocchio con la v
 
 ## Especificaciones
 
-El hardware para este tutorial es proporcionado por [Seeed Studio](https://www.seeedstudio.com/)
+El hardware de este tutorial es proporcionado por [Seeed Studio](https://www.seeedstudio.com/)
 
 | Parámetro | Especificación |
 | ----------- | -------------- |
@@ -105,14 +105,14 @@ El hardware para este tutorial es proporcionado por [Seeed Studio](https://www.s
 | Peso propio | 6.7 kg |
 | Servomotores | RobStride 06 × 3 / RobStride 00 × 4 |
 | Comunicación | Bus CAN a 1 Mbps |
-| Tensión de funcionamiento | CC 48V |
-| Fuente de alimentación | CC 48V 15A |
+| Tensión de funcionamiento | 48 V CC |
+| Alimentación | 48 V CC 15 A |
 | Temperatura de funcionamiento | -20°C ~ 50°C |
 | Método de control | PC |
 
 ### Plataformas de software compatibles
 
-| Plataforma | Estado de compatibilidad |
+| Plataforma | Compatibilidad |
 | ---------- | --------------- |
 | ROS1 | ✅ |
 | MoveIt1 | ✅ |
@@ -155,18 +155,18 @@ El hardware para este tutorial es proporcionado por [Seeed Studio](https://www.s
 | ----------- | ---------- | ---------- |
 | Brazo robótico reBot Arm B601-RS | 1 | ✅ |
 | CANABLE | 1 | ✅ |
-| Adaptador de corriente (CC 48V 15A) | 1 | ✅ |
+| Adaptador de corriente (48 V CC 15 A) | 1 | ✅ |
 | Cable USB-C | 1 | ✅ |
 | Pinza | 1 | ✅ |
 
 ## Requisitos del entorno
 
 :::caution Requisito previo: completa primero la guía de inicio rápido del brazo
-Antes de continuar con este tutorial, **debes** completar de principio a fin el documento **[Guía de inicio rápido de reBot Arm B601-RS](/es/rebot_b601_rs_getting_started)**, que incluye:
+Antes de continuar con este tutorial, **debes** completar íntegramente el documento **[Guía de inicio rápido de reBot Arm B601-RS](/es/rebot_b601_rs_getting_started)**, incluidos:
 
 - Desembalaje del hardware, cableado y lista de comprobación de encendido
 - Puesta en marcha del canal CAN (`can0` a 1 Mbps) y permisos del dispositivo (`sudo chmod 666 /dev/can0`)
-- Calibración a cero de todas las articulaciones (`2_zero_and_read.py`) y verificación de que el brazo puede recibir órdenes en modo MIT / POS_VEL
+- Calibración del cero de todas las articulaciones (`2_zero_and_read.py`) y verificación de que el brazo puede controlarse en modo MIT / POS_VEL
 
 Este tutorial presupone que el brazo ya responde en el bus CAN, que las articulaciones están calibradas a cero y que el operador conoce los límites de seguridad (mantenerse dentro del **70% del espacio de trabajo alcanzable del brazo**). Omitir la guía de inicio rápido puede provocar una configuración incorrecta de los motores, el bloqueo de las articulaciones o la caída del brazo.
 :::
@@ -176,7 +176,7 @@ Este tutorial presupone que el brazo ya responde en el bus CAN, que las articula
 | **Python** | 3.10+ |
 | **Sistema operativo** | Ubuntu (se recomienda Ubuntu 24.04 LTS) |
 | **Interfaz de comunicación** | Interfaz CAN (can0) |
-| **Fuente de alimentación** | CC 48V 15A |
+| **Alimentación** | 48 V CC 15 A |
 
 :::caution
 Mientras el brazo robótico ejecuta los ejemplos, debe funcionar dentro del 70% de su espacio de trabajo alcanzable. Permanecer fuera de ese espacio durante un período prolongado hará que el motor de la segunda articulación active la protección contra bloqueo, lo que provocará la caída del brazo.
@@ -237,7 +237,7 @@ uv sync
 <h4>Cambiar a la configuración de hardware RS</h4>
 <p className="rebot-step-label">Paso 3</p>
 
-Esta wiki es para **reBot Arm B601-RS**. Antes de ejecutar cualquier ejemplo, cambia la configuración de hardware en `config/rebotarm.yaml` de la versión DM a la versión RS:
+Esta wiki corresponde a **reBot Arm B601-RS**. Antes de ejecutar cualquier ejemplo, cambia la configuración de hardware en `config/rebotarm.yaml` de la versión DM a la versión RS:
 
 ```yaml
 # Before modification
@@ -261,7 +261,7 @@ Si no se modifica esta configuración, el programa se comunicará mediante el pr
 <p className="rebot-step-label">Paso 4</p>
 
 :::tip Configuración del canal CAN
-Antes de ejecutar ejemplos de control en el equipo real y depurar los motores, debes configurar el canal CAN (para PCAN-USB, debes volver a configurarlo después de reconectarlo):
+Antes de ejecutar ejemplos de control en el equipo real y depurar los motores, debes configurar el canal CAN (en el caso de PCAN-USB, debes configurarlo de nuevo después de volver a conectarlo):
 
 ```bash
 # PCAN-USB should usually appear directly as can0 or can1
@@ -307,7 +307,7 @@ uv run python example/0x01rs06_test.py
 | `loop` | Entrar en el modo de control en bucle |
 | `q` / `quit` | Salir |
 
-**Nota**: Los motores Robostride utilizan la interfaz CAN (`can0` por defecto), con el ID de host/retroalimentación establecido en `0xFD` por defecto. Durante las pruebas, es necesario deshabilitar primero el motor y volver a habilitarlo para permitir la lectura y el control normales.
+**Nota**: Los motores Robostride utilizan la interfaz CAN (`can0` por defecto), con el ID del host/retroalimentación establecido en `0xFD` por defecto. Durante las pruebas, es necesario deshabilitar primero el motor y volver a habilitarlo para permitir la lectura y el control normales.
 
 ---
 
@@ -335,7 +335,7 @@ uv run python example/2_zero_and_read.py
 
 ## Ajuste de los parámetros del controlador MIT / POS_VEL {#tune-controller-params}
 
-Esta sección explica **cómo modificar** los parámetros del controlador de cada articulación del brazo en los **modos MIT y POS_VEL**, y cómo aplicar los cambios.
+Esta sección explica **cómo modificar** los parámetros del controlador de cada articulación del brazo en los **modos MIT** y **POS_VEL**, y cómo aplicar los cambios.
 
 :::tip Esta sección solo explica «dónde y cómo cambiar», no «qué valor usar»
 Los parámetros adecuados solo pueden obtenerse mediante el **ajuste en el hardware**. Esta sección solo explica dónde se encuentran los parámetros, qué controla cada campo y cómo aplicar y verificar los cambios. Para conocer estrategias de ajuste específicas (por ejemplo, prueba y error o Ziegler‑Nichols), consulta referencias generales sobre control de motores.
@@ -349,7 +349,7 @@ Los parámetros adecuados solo pueden obtenerse mediante el **ajuste en el hardw
 | **reBot Arm B601-DM** | `config/rebotarm_dm.yaml` | Establece `hardware_yaml: "rebotarm_dm.yaml"` en `config/rebotarm.yaml` |
 
 :::caution No edites `rebotarm.yaml` directamente
-Ese archivo solo contiene una línea, `hardware_yaml: ...`; todos los parámetros del motor se encuentran en `rebotarm_rs.yaml` / `rebotarm_dm.yaml`.
+Ese archivo solo contiene una línea, `hardware_yaml: ...`; todos los parámetros de los motores se encuentran en `rebotarm_rs.yaml` / `rebotarm_dm.yaml`.
 :::
 
 ### Estructura del archivo de configuración
@@ -394,19 +394,19 @@ Cómo localizarlos:
 | `vel_kp` | Ganancia proporcional del bucle de velocidad. |
 | `vel_ki` | Ganancia integral del bucle de velocidad. |
 | `pos_kp` | Ganancia proporcional del bucle de posición (funciona con `vlim` para el control híbrido de posición y velocidad). |
-| `vlim` | Límite de velocidad: restringe la velocidad máxima de movimiento. |
+| `vlim` | Límite de velocidad, restringe la velocidad máxima de movimiento. |
 
 :::warning Las definiciones de los campos varían según el fabricante
-Los motores Damiao (DM) y Robostride (RS) utilizan unidades diferentes en la capa de protocolo, por lo que **un mismo nombre de campo no es comparable entre fabricantes**. Modificar `vel_kp` de RS y modificar `vel_kp` de DM son cosas distintas. Interpreta cada YAML según su propio orden de campos y no compares valores entre archivos de configuración.
+Los motores Damiao (DM) y Robostride (RS) utilizan unidades diferentes en la capa de protocolo, por lo que **un mismo nombre de campo no es comparable entre fabricantes**. Modificar `vel_kp` en RS y modificar `vel_kp` en DM son acciones distintas. Interpreta cada YAML según su propio orden de campos y no compares valores entre archivos de configuración.
 :::
 
 :::caution Limita el alcance de las pruebas antes del ajuste
-Los cambios grandes de `kp` / `kd` en varias articulaciones pueden causar oscilaciones inmediatas, sobrecorriente o colisiones contra los topes mecánicos si la dirección o el signo de alguna articulación son incorrectos. Antes del ajuste, despeja el espacio de trabajo del brazo y planifica las pruebas **de una articulación y un modo a la vez, en pequeños pasos**.
+Los cambios grandes de `kp` / `kd` en varias articulaciones pueden causar oscilaciones inmediatas, sobrecorriente o colisiones contra los topes mecánicos si la dirección o el signo de alguna articulación es incorrecto. Antes del ajuste, despeja el espacio de trabajo del brazo y planifica las pruebas **de una articulación y un modo a la vez, en pequeños incrementos**.
 :::
 
 ### Procedimiento de edición
 
-1. **Detén cualquier script en ejecución**. Si el motor está habilitado mientras editas el YAML, los cambios no se aplican inmediatamente y pueden producirse comportamientos incoherentes.
+1. **Detén cualquier script en ejecución**. Si el motor está habilitado al editar el YAML, los cambios no se aplican inmediatamente y es fácil provocar un comportamiento incoherente.
 2. **Edita el archivo YAML correspondiente**:
 
    ```bash
@@ -416,11 +416,11 @@ Los cambios grandes de `kp` / `kd` en varias articulaciones pueden causar oscila
 
    - Cambia solo la articulación que necesites ajustar (por ejemplo, `joint1`); no modifiques las demás;
    - Dentro de una articulación, cambia solo el modo que necesites ajustar (MIT o POS_VEL); no modifiques los campos del otro modo sin motivo.
-3. **Conserva la sangría de YAML**: 2 espacios por nivel y claves separadas de los valores por `:`. Una sangría incorrecta provoca un error de análisis en `yaml.safe_load` y todos los parámetros vuelven a sus valores predeterminados.
+3. **Conserva la sangría de YAML**: 2 espacios por nivel, con las claves separadas de los valores por `:`. Una sangría incorrecta provoca un error de análisis en `yaml.safe_load` y todos los parámetros vuelven a sus valores predeterminados.
 4. **Reinicia el script después de guardar**. El YAML se lee una sola vez al iniciar el script; **las ediciones durante la ejecución no se aplican inmediatamente**.
 5. **Verificación de una sola articulación**: utiliza un script como demo3 (MIT) / demo4 (POS_VEL) para verificar el cambio con un **pequeño movimiento de una sola articulación** antes de probar todo el brazo.
 
-### Verificación de la aplicación del cambio
+### Verificación de que el cambio se aplicó
 
 - **Observación durante la ejecución**: habilita el motor en demo3 / demo4 y comprueba `state`; si los parámetros parecen no haber cambiado o el motor se comporta exactamente igual que antes, el YAML se editó incorrectamente o sus valores fueron sustituidos por los predeterminados.
 - **Comprobación del YAML**: analízalo directamente con Python e imprime los campos de una articulación para confirmar que los valores coinciden con los que acabas de escribir:
@@ -444,10 +444,10 @@ Los cambios grandes de `kp` / `kd` en varias articulaciones pueden causar oscila
 
 Todas las articulaciones utilizan el modo MIT de manera uniforme y envían comandos de control de forma sincronizada en cada ciclo.
 
-**Entrada**: Todos los ángulos de las articulaciones (en grados), separados por espacios. Si hay una pinza configurada, se requiere un ángulo adicional para ella.
+**Entrada**: Ángulos de todas las articulaciones (grados), separados por espacios. Si hay una pinza configurada, se requiere un ángulo adicional para ella.
 
 :::danger Opcional: este ejemplo no incluye planificación de trayectorias suaves
-Este ejemplo envía los ángulos objetivo de las articulaciones directamente a los motores, **sin planificación de trayectoria ni de velocidad**. Un cambio grande del objetivo puede provocar un movimiento repentino a alta velocidad y activar la protección contra sobrecorriente.
+Este ejemplo envía los ángulos objetivo de las articulaciones directamente a los motores, **sin planificación de ruta ni de velocidad**. Un cambio grande del objetivo puede causar un movimiento repentino a alta velocidad y activar la protección contra sobrecorriente.
 
 - Este ejemplo no es necesario para completar el tutorial. Si buscas un movimiento seguro y suave del brazo, **omite este ejemplo** y ve directamente a [Control de cinemática inversa con trayectoria suave (`8_arm_traj_control.py`)](#demo8-control-de-trayectoria);
 - Ejecútalo solo cuando necesites verificar el control de bajo nivel de las articulaciones en modo MIT. Comienza moviendo una articulación solo entre 5 y 10 grados y aumenta el cambio gradualmente después de confirmar la respuesta y la dirección;
@@ -481,7 +481,7 @@ uv run python example/3_mit_control.py
 :::warning Opcional: los parámetros predeterminados no garantizan un movimiento suave
 Este ejemplo actualiza directamente la posición objetivo de cada articulación y no incluye una planificación completa de la trayectoria. En el **reBot Arm B601-RS**, el modo POS_VEL (posición-velocidad) también requiere un **ajuste independiente de los parámetros** para obtener buenos resultados; sus parámetros predeterminados suelen producir movimientos menos suaves que un modo MIT correctamente ajustado.
 
-Este ejemplo no es necesario para completar el tutorial. A menos que necesites depurar específicamente el modo POS_VEL, **omite este ejemplo** y ve directamente a [Control de cinemática inversa con trayectoria suave (`8_arm_traj_control.py`)](#demo8-control-de-trayectoria). Si lo ejecutas, utiliza solo cambios pequeños del objetivo y mantén a las personas y los equipos fuera del espacio de trabajo del brazo.
+Este ejemplo no es necesario para completar el tutorial. A menos que necesites depurar específicamente el modo POS_VEL, **omite este ejemplo** y ve directamente a [Control de cinemática inversa con trayectoria suave (`8_arm_traj_control.py`)](#demo8-control-de-trayectoria). Si lo ejecutas, utiliza solo pequeños cambios de objetivo y mantén a las personas y los equipos fuera del espacio de trabajo del brazo.
 :::
 
 Introduce los ángulos objetivo de todas las articulaciones para controlar los motores en el modo híbrido POS_VEL (posición-velocidad). Cuando está correctamente ajustado, este modo puede limitar la velocidad utilizada para alcanzar un ángulo objetivo; el ejemplo en sí no proporciona una planificación completa de trayectorias suaves.
@@ -516,13 +516,13 @@ uv run python example/4_pos_vel_control.py
 
 Calcula la pose del efector final a partir de los ángulos de las articulaciones.
 
-**Entrada**: 6 ángulos de articulación (en grados)
+**Entrada**: 6 ángulos de articulación (grados)
 
 **Salida**:
 
-- Posición del efector final (X, Y, Z): unidad en metros
+- Posición del efector final (X, Y, Z) — unidad: metros
 - Matriz de rotación (3×3)
-- Ángulos de Euler (alabeo/cabeceo/guiñada): unidad en grados
+- Ángulos de Euler (alabeo/cabeceo/guiñada) — unidad: grados
 
 **Ejemplo**:
 
@@ -565,7 +565,7 @@ uv run python example/6_ik_test.py
 <h4>Control de cinemática inversa en modo MIT (opcional)</h4>
 <p className="rebot-step-label">Demostración 7 · 7_arm_ik_control.py</p>
 
-Utiliza la cinemática inversa (IK) en modo MIT para especificar las coordenadas 3D (X, Y, Z) y la orientación (ángulos de Euler) a las que debe desplazarse el efector final del brazo robótico.
+Usa la cinemática inversa (IK) en modo MIT para especificar las coordenadas 3D (X, Y, Z) y la orientación (ángulos de Euler) a las que debe desplazarse el efector final del brazo robótico.
 
 **Formato de entrada**:
 
@@ -574,10 +574,10 @@ Utiliza la cinemática inversa (IK) en modo MIT para especificar las coordenadas
 - Introduce `state`: muestra los valores actuales reales en radianes de cada articulación.
 - Introduce `end_state`: muestra las coordenadas actuales reales (m) y los ángulos de Euler (rad) del efector final en el espacio.
 
-:::danger Opcional — Este ejemplo no incluye planificación de trayectoria suave
-Este ejemplo envía la solución de IK directamente como objetivo de las articulaciones, **sin planificación de trayectoria ni de velocidad**. Un cambio grande en la pose objetivo puede provocar un movimiento repentino a alta velocidad y activar la protección contra sobrecorriente.
+:::danger Opcional: este ejemplo no incluye planificación de trayectoria suave
+Este ejemplo envía la solución de IK directamente como objetivo de las articulaciones, **sin planificación de trayectoria ni de velocidad**. Un cambio grande en la pose objetivo puede provocar un movimiento brusco a alta velocidad y activar la protección contra sobrecorriente.
 
-- No es necesario ejecutar este ejemplo para completar el tutorial. En la mayoría de los casos, **omite este ejemplo** y utiliza la siguiente sección, [Control de IK con trayectoria suave (`8_arm_traj_control.py`)](#demostración8-control-de-trayectoria), que incluye planificación de aceleración y desaceleración con tirón mínimo;
+- Este ejemplo no es necesario para completar el tutorial. En la mayoría de los casos, **omite este ejemplo** y utiliza la siguiente sección, [Control de IK con trayectoria suave (`8_arm_traj_control.py`)](#demo8-control-de-trayectoria), que incluye planificación de aceleración y desaceleración con sacudida mínima;
 - Ejecútalo solo cuando necesites comparar o depurar el control de IK sin planificación de trayectoria. Mantén el primer objetivo a una distancia de entre 5 y 10 cm de la posición actual del efector final;
 - Antes de ejecutarlo, confirma que la pose objetivo sea alcanzable, despeja el espacio de trabajo de personas y obstáculos y asegúrate de poder cortar la alimentación inmediatamente.
 :::
@@ -610,13 +610,13 @@ uv run python example/7_arm_ik_control.py
 <h4 id="demo8-traj-control">Control de cinemática inversa con trayectoria suave (recomendado)</h4>
 <p className="rebot-step-label">Demostración 8 · 8_arm_traj_control.py</p>
 
-Utiliza la cinemática inversa (IK) en modo MIT para planificar automáticamente una trayectoria de movimiento uniforme o con aceleración y desaceleración suaves dentro del tiempo objetivo, evitando vibraciones intensas en las articulaciones.
+Usa la cinemática inversa (IK) en modo MIT para planificar automáticamente una trayectoria de movimiento uniforme o con aceleración y desaceleración suaves dentro del tiempo objetivo, evitando vibraciones intensas en las articulaciones.
 
 **Formato de entrada**:
 
 - Solo posición: `<x> <y> <z>` (metros)
 - Posición + orientación: `<x> <y> <z> <roll> <pitch> <yaw>` (grados)
-- Posición + orientación + tiempo (2.0 por defecto): `<x> <y> <z> <roll> <pitch> <yaw> <time>` (grados)
+- Posición + orientación + tiempo (valor predeterminado 2.0): `<x> <y> <z> <roll> <pitch> <yaw> <time>` (grados)
 - Introduce `state`: muestra los valores actuales reales en radianes de cada articulación.
 - Introduce `end_state`: muestra las coordenadas actuales reales (m) y los ángulos de Euler (rad) del efector final en el espacio.
 
@@ -637,8 +637,8 @@ uv run python example/8_arm_traj_control.py
 > ctrl + c # Exit system
 ```
 
-:::tip ¿Qué ocurre si observo una desviación de la pose?
-Si observas que la **pose leída del efector final** difiere de la **pose objetivo ordenada**, y la **pose en sí es alcanzable** (no está fuera del espacio de trabajo ni en una singularidad), es probable que el problema esté en los parámetros del controlador MIT / POS_VEL. En ese caso, consulta la sección anterior [Ajuste de los parámetros del controlador MIT / POS_VEL](#ajustar-parámetros-del-controlador) y ajusta manualmente `kp` / `kd`, etc., siguiendo el enfoque de «una articulación, modo por modo, en pasos pequeños»; una vez ajustados, vuelve a este ejemplo para verificarlo.
+:::tip ¿Qué hago si observo una desviación de la pose?
+Si observas que la **pose leída del efector final** difiere de la **pose objetivo ordenada**, y la **pose en sí es alcanzable** (no está fuera del espacio de trabajo ni en una singularidad), es probable que el problema esté en los parámetros del controlador MIT / POS_VEL. En ese caso, consulta la sección anterior [Ajuste de los parámetros del controlador MIT / POS_VEL](#ajustar-parámetros-del-controlador) y ajusta manualmente `kp` / `kd`, etc., siguiendo el enfoque «una articulación, modo por modo, en pasos pequeños»; una vez ajustados, vuelve a este ejemplo para verificarlo.
 :::
 
 </div>
@@ -651,10 +651,10 @@ Si observas que la **pose leída del efector final** difiere de la **pose objeti
 <section className="rebot-step-item rebot-step-item--caution">
 <span className="rebot-step-number">9</span>
 <div className="rebot-step-content">
-<h4>Control de compensación de gravedad — Versión básica</h4>
+<h4>Control de compensación de gravedad: versión básica</h4>
 <p className="rebot-step-label">Demostración 9 · 9_gravity_compensation.py</p>
 
-Utiliza el modelo dinámico de Pinocchio para compensar la gravedad en las articulaciones.
+Usa el modelo dinámico de Pinocchio para compensar la gravedad en las articulaciones.
 
 **Ley de control**:
 
@@ -668,12 +668,12 @@ kp = 2,  kd = 1     — Unified stiffness/damping for all joints
 
 - El brazo robótico puede «flotar» en cualquier pose
 - No caerá por su propio peso después de soltarlo
-- Puede moverse manualmente a cualquier posición
+- Se puede mover manualmente a cualquier posición
 
 :::caution La salida normal realiza un retorno seguro a la posición inicial
-Cuando detienes el script normalmente con `Ctrl+C`, primero detiene el control de compensación de gravedad y mantiene la pose actual con ganancias rígidas y prealimentación de gravedad. Después devuelve el brazo a cero mediante una trayectoria de tirón mínimo; solo cuando se completa el retorno a la posición inicial, desconecta y desactiva los motores.
+Cuando detienes el script normalmente con `Ctrl+C`, primero detiene el control de compensación de gravedad y mantiene la pose actual con ganancias de rigidez y prealimentación de gravedad. Después, devuelve el brazo a cero mediante una trayectoria de sacudida mínima; solo cuando se completa el retorno a la posición inicial, desconecta y desactiva los motores.
 
-El retorno automático a la posición inicial depende de la ejecución normal del programa, la comunicación y la alimentación. Mantén a las personas y los obstáculos fuera del espacio de trabajo del brazo y prepárate para sostenerlo durante el retorno. Un fallo de comunicación, una pérdida inesperada de alimentación o una terminación forzada pueden impedir que se complete la secuencia de protección; corta la alimentación inmediatamente si se produce un movimiento anormal.
+El retorno automático a la posición inicial depende de la ejecución normal del programa, la comunicación y la alimentación. Mantén a las personas y los obstáculos fuera del espacio de trabajo del brazo y prepárate para sujetarlo durante el retorno. Un fallo de comunicación, una pérdida inesperada de alimentación o una terminación forzada pueden impedir que se complete la secuencia de protección; corta la alimentación inmediatamente si se produce un movimiento anormal.
 :::
 
 **Comando de ejecución**:
@@ -687,7 +687,7 @@ uv run python example/9_gravity_compensation.py
 - Muestra el par deseado para cada articulación en tiempo real (N·m)
 - Pulsa `Ctrl+C` para detener y desconectar
 
-:::tip Ajuste de la compensación de cada articulación
+:::tip Ajuste de la compensación de articulaciones individuales
 Si algunas articulaciones presentan una compensación insuficiente o excesiva debido a la fricción estructural o a diferencias de montaje, puedes aplicar un factor de escala adicional al elemento correspondiente del arreglo `tau_g` en el código:
 
 ```python
@@ -704,10 +704,10 @@ Por ejemplo, `tau_g[2] *= 1.2` significa aumentar el par de compensación de gra
 <section className="rebot-step-item rebot-step-item--caution">
 <span className="rebot-step-number">10</span>
 <div className="rebot-step-content">
-<h4>Control de compensación de gravedad — Versión con bloqueo de velocidad del efector final</h4>
+<h4>Control de compensación de gravedad: versión con bloqueo de velocidad del efector final</h4>
 <p className="rebot-step-label">Demostración 10 · 10_gravity_compensation_lock.py</p>
 
-Basado en la compensación de gravedad básica, añade detección de velocidad del efector final y un mecanismo de bloqueo del ángulo de las articulaciones.
+A partir de la compensación de gravedad básica, añade la detección de velocidad del efector final y un mecanismo de bloqueo del ángulo de las articulaciones.
 
 **Ley de control**:
 
@@ -724,7 +724,7 @@ kp = 8.0,  kd = 1.0           — Enhanced stiffness/damping
   - El brazo robótico se bloquea en la posición actual
 - Cuando la velocidad del efector final supera el umbral:
   - `q_target` se actualiza al ángulo actual de la articulación
-  - Permite empujar manualmente para cambiar de posición
+  - Permite empujar manualmente para cambiar la posición
 
 **Comportamiento esperado**:
 
@@ -732,9 +732,9 @@ kp = 8.0,  kd = 1.0           — Enhanced stiffness/damping
 - Más estable que la versión básica, adecuado para situaciones que requieren mantener la pose
 
 :::caution La salida normal realiza un retorno seguro a la posición inicial
-Cuando detienes el script normalmente con `Ctrl+C`, primero detiene el control de compensación de gravedad y mantiene la pose actual con ganancias rígidas y prealimentación de gravedad. Después devuelve el brazo a cero mediante una trayectoria de tirón mínimo; solo cuando se completa el retorno a la posición inicial, desconecta y desactiva los motores.
+Cuando detienes el script normalmente con `Ctrl+C`, primero detiene el control de compensación de gravedad y mantiene la pose actual con ganancias de rigidez y prealimentación de gravedad. Después, devuelve el brazo a cero mediante una trayectoria de sacudida mínima; solo cuando se completa el retorno a la posición inicial, desconecta y desactiva los motores.
 
-El retorno automático a la posición inicial depende de la ejecución normal del programa, la comunicación y la alimentación. Mantén a las personas y los obstáculos fuera del espacio de trabajo del brazo y prepárate para sostenerlo durante el retorno. Un fallo de comunicación, una pérdida inesperada de alimentación o una terminación forzada pueden impedir que se complete la secuencia de protección; corta la alimentación inmediatamente si se produce un movimiento anormal.
+El retorno automático a la posición inicial depende de la ejecución normal del programa, la comunicación y la alimentación. Mantén a las personas y los obstáculos fuera del espacio de trabajo del brazo y prepárate para sujetarlo durante el retorno. Un fallo de comunicación, una pérdida inesperada de alimentación o una terminación forzada pueden impedir que se complete la secuencia de protección; corta la alimentación inmediatamente si se produce un movimiento anormal.
 :::
 
 **Comando de ejecución**:
@@ -750,7 +750,7 @@ uv run python example/10_gravity_compensation_lock.py
 - Par de compensación de gravedad para cada articulación (N·m)
 - Pulsa `Ctrl+C` para detener y desconectar
 
-:::tip Ajuste de la compensación de cada articulación
+:::tip Ajuste de la compensación de articulaciones individuales
 Si algunas articulaciones presentan una compensación insuficiente o excesiva debido a la fricción estructural o a diferencias de montaje, puedes aplicar un factor de escala adicional al elemento correspondiente del arreglo `tau_g` en el código:
 
 ```python
@@ -762,7 +762,7 @@ Por ejemplo, `tau_g[2] *= 1.2` significa aumentar el par de compensación de gra
 :::
 
 **Configuración de la prueba de seguridad**:
-Puedes modificar la lista `ENABLED_JOINTS` al principio del script para habilitar solo las articulaciones especificadas para las pruebas de seguridad:
+Puedes modificar la lista `ENABLED_JOINTS` al principio del script para habilitar únicamente las articulaciones especificadas durante las pruebas de seguridad:
 
 ```python
 ENABLED_JOINTS = ["joint1"]  # Enable only joint1
@@ -778,19 +778,11 @@ ENABLED_JOINTS = ["joint1"]  # Enable only joint1
 
 En la demostración 11, empuja el mango del B601-RS a dos velocidades diferentes para sentir cómo la amortiguación se opone al movimiento. En la demostración 12, mueve el mango una distancia corta desde su pose inicial y mantenlo ahí. Podrás sentir cómo tira hacia esa pose incluso después de dejar de moverlo.
 
-**Obtén los ejemplos.** En el ordenador Linux conectado al brazo, abre una terminal en el directorio donde guardas tus proyectos. Clona la rama del SDK que contiene los ejemplos en su propio directorio y ejecuta allí los comandos restantes.
-
-```bash
-git clone --branch codex/cartesian-damping https://github.com/Seeed-Projects/reBotArm_control_py.git reBotArm_control_py_demos
-cd reBotArm_control_py_demos
-uv sync --locked
-```
-
 :::caution Antes de habilitar el brazo
-Completa la configuración de CAN y la calibración del cero descritas anteriormente. Cierra cualquier otro programa de control de motores y vacía la pinza. Despeja el espacio tanto para el movimiento guiado a mano como para el retorno a cero. Ten preparado un soporte en la posición cero. Sujeta el brazo durante la comprobación previa y el arranque, y mantente preparado para sostener su peso durante cada ejercicio.
+Completa la configuración de CAN y la calibración del cero descritas anteriormente. Cierra cualquier otro programa de control de motores y vacía la pinza. Despeja el espacio necesario tanto para el movimiento guiado a mano como para el retorno a cero. Ten preparado un soporte en la posición cero. Sujeta el brazo antes de iniciar cualquiera de las demostraciones y mantente preparado para sostener su peso durante todo el ejercicio.
 :::
 
-Cada demostración tiene una **comprobación previa de solo lectura** seguida de un **comando de movimiento** independiente. La interfaz CAN predeterminada es `can0`. Si el brazo está conectado a `can1`, añade `--channel can1` a ambos comandos. La comprobación previa lee la información de las seis articulaciones durante aproximadamente un segundo. Espera a que aparezca `只读反馈通过` (comprobación de lectura superada) y a que el proceso finalice correctamente antes de iniciar el movimiento. Si no recibes información, comprueba la alimentación y la interfaz CAN. Si la comprobación previa indica una deriva de las articulaciones superior a 0,5°, mantén el brazo inmóvil y repite la comprobación.
+Ambas demostraciones usan `can0` de forma predeterminada. Si el brazo está conectado a `can1`, añade `--channel can1` al comando de inicio.
 
 <div className="rebot-step-flow">
 <section className="rebot-step-item rebot-step-item--caution">
@@ -799,16 +791,10 @@ Cada demostración tiene una **comprobación previa de solo lectura** seguida de
 <h4>Compara la resistencia a dos velocidades</h4>
 <p className="rebot-step-label">Demostración 11 · 11_rs_hand_guided_damping.py</p>
 
-Mantén el mango inmóvil y ejecuta la comprobación previa.
+Mantén el mango inmóvil y ejecuta este comando para iniciar el guiado a mano.
 
 ```bash
-uv run python example/11_rs_hand_guided_damping.py --preflight
-```
-
-Una vez superada la comprobación previa, inicia la demostración.
-
-```bash
-uv run python example/11_rs_hand_guided_damping.py
+.venv/bin/python example/11_rs_hand_guided_damping.py
 ```
 
 1. Espera a que aparezcan `手动拖动已就绪` (listo para el guiado a mano) y `ON`. Empuja lentamente el mango una distancia corta. Detente y repite el movimiento un poco más rápido en la misma dirección.
@@ -824,24 +810,18 @@ uv run python example/11_rs_hand_guided_damping.py
 <h4>Siente cómo el mango tira hacia una pose de referencia</h4>
 <p className="rebot-step-label">Demostración 12 · 12_rs_cartesian_impedance.py</p>
 
-Sujeta el mango en una pose dentro de los límites de las articulaciones, con espacio para moverse en todas las direcciones. Ejecuta la comprobación previa.
+Mantén el mango inmóvil dentro de los límites de las articulaciones, con espacio para moverse en todas las direcciones. Ejecuta este comando en una terminal de tu escritorio Linux para abrir el panel de control de impedancia.
 
 ```bash
-uv run python example/12_rs_cartesian_impedance.py --preflight
-```
-
-Una vez superada la comprobación previa, mantén el mango inmóvil en esa pose e inicia la demostración.
-
-```bash
-uv run python example/12_rs_cartesian_impedance.py
+.venv/bin/python example/12_rs_cartesian_impedance.py --ui
 ```
 
 1. Espera a que aparezcan `已将当前末端位置和姿态设为弹簧参考` (referencia del resorte establecida) y `手动拖动已就绪` (listo para el guiado a mano). Observa la posición y la orientación del mango. Juntas forman la pose de referencia.
 2. Mueve lentamente el mango una distancia corta sin girarlo y mantenlo inmóvil. Deberías seguir sintiendo una fuerza hacia la posición inicial. En la terminal, `参考偏差` muestra la distancia respecto a la referencia en milímetros y el error de orientación en grados.
-3. Reduce gradualmente la fuerza con la que empujas mientras te mantienes preparado para sostener el brazo. Observa si el mango se mueve hacia la referencia y si disminuye la distancia indicada. Si `已达力矩限幅` (límite de par alcanzado) permanece activo, prueba un movimiento más corto la próxima vez.
-4. Para elegir una nueva referencia, deja de mover el brazo, escribe `off` y pulsa Enter. Sujeta el mango mientras lo mueves a la nueva pose. Mantenlo inmóvil, escribe `on` y pulsa Enter. Vuelve a empujar suavemente para sentir la fuerza hacia la nueva referencia.
+3. Reduce gradualmente la fuerza con la que empujas mientras te mantienes preparado para sostener el brazo. Observa si el mango se mueve hacia la referencia y si disminuye la distancia indicada. Si `已达力矩限幅` (límite de par alcanzado) permanece activo, intenta un movimiento más corto la próxima vez.
+4. Para elegir una nueva referencia, deja de mover el mango, escribe `off` y pulsa Enter. Sujeta el mango mientras lo mueves a la nueva pose. Mantenlo inmóvil, escribe `on` y pulsa Enter. Empuja suavemente de nuevo para sentir la fuerza hacia la nueva referencia.
 
-En un escritorio Linux, añade `--ui` al comando de movimiento para ver el error de pose y el estado del límite de par en una ventana. Para comparar varios retornos después de salir, abre el archivo CSV que coincida con `logs/rs_cartesian_impedance_*.csv` y comprueba `position_error_mm` y `orientation_error_deg`.
+El panel de control muestra el error de pose y el estado del límite de par en tiempo real. Para comparar varios retornos después de salir, abre el archivo CSV que coincida con `logs/rs_cartesian_impedance_*.csv` y comprueba `position_error_mm` y `orientation_error_deg`.
 
 </div>
 </section>
@@ -849,7 +829,7 @@ En un escritorio Linux, añade `--ui` al comando de movimiento para ver el error
 
 ### Retorno a cero y salida
 
-En cualquiera de las dos demostraciones, detén el mango y comprueba que la trayectoria de retorno esté despejada. Escribe `q` en la terminal donde se ejecuta el programa y pulsa Enter. Las seis articulaciones volverán a sus posiciones cero calibradas. Cuando se te indique, sostén el peso del brazo o apóyalo en su soporte. Espera mientras el programa reduce gradualmente el par, deshabilita los motores y termina. Pulsar `Ctrl+C` una vez durante el guiado a mano también solicita un retorno a cero. Pulsarlo de nuevo durante el retorno o la reducción gradual del par interrumpe la secuencia e intenta deshabilitar los motores.
+En cualquiera de las demostraciones, detén el mango y comprueba que la trayectoria de retorno esté despejada. Escribe `q` en la terminal donde se ejecuta el programa y pulsa Enter. Las seis articulaciones volverán a sus posiciones cero calibradas. Cuando se te indique, sostén el peso del brazo o apóyalo en su soporte. Espera mientras el programa reduce gradualmente el par, deshabilita los motores y termina. Pulsar `Ctrl+C` una vez durante el guiado a mano también solicita un retorno a cero. Pulsarlo de nuevo durante el retorno o la reducción gradual del par interrumpe la secuencia e intenta deshabilitar los motores.
 
 ---
 
@@ -861,7 +841,7 @@ En cualquiera de las dos demostraciones, detén el mango y comprueba que la tray
 </div>
 
 :::tip Dirección del visor web de MeshCat
-Después de iniciar una simulación, la terminal muestra la URL de acceso real. La predeterminada es `http://127.0.0.1:7000/static/`; si el puerto está ocupado, MeshCat prueba automáticamente el siguiente puerto, así que utiliza la URL mostrada en la terminal.
+Después de iniciar una simulación, la terminal muestra la URL de acceso real. La predeterminada es `http://127.0.0.1:7000/static/`; si el puerto está ocupado, MeshCat prueba automáticamente el siguiente, así que utiliza la URL que aparece en la terminal.
 :::
 
 <div className="rebot-step-flow">
@@ -889,7 +869,7 @@ uv run python example/sim/fk_sim.py
 **Características**:
 
 - Muestra la posición y orientación del efector final en tiempo real
-- Permite la entrada continua para probar diferentes poses
+- Permite introducir datos de forma continua para probar diferentes poses
 - Muestra información de la pose con formato
 
 </div>
@@ -901,7 +881,7 @@ uv run python example/sim/fk_sim.py
 <h4>Simulación de cinemática inversa</h4>
 <p className="rebot-step-label">Demostración de simulación 2 · sim/ik_sim.py</p>
 
-Simulación interactiva de cinemática inversa que calcula automáticamente los ángulos de las articulaciones y visualiza una pose objetivo.
+Simulación interactiva de cinemática inversa que calcula automáticamente los ángulos de las articulaciones y los visualiza para una pose objetivo.
 
 **Comando de ejecución**:
 
@@ -953,9 +933,9 @@ uv run python example/sim/traj_sim.py
 **Características**:
 
 - Planifica desde la posición actual hasta la pose objetivo
-- Utiliza un perfil de trayectoria de mínima sacudida
+- Utiliza un perfil de trayectoria de tirón mínimo
 - Muestra estadísticas de la trayectoria en tiempo real
-- Reproduce la animación completa de la trayectoria en MeshCat
+- Reproduce la animación de la trayectoria completa en MeshCat
 - Muestra la trayectoria de referencia (gris) y la trayectoria real (verde)
 
 </div>
@@ -967,7 +947,7 @@ uv run python example/sim/traj_sim.py
 <h4>Herramienta de visualización</h4>
 <p className="rebot-step-label">Demostración de simulación 4 · viz_test.py</p>
 
-Mediante la visualización de MeshCat y la cinemática inversa, el brazo robótico simulado dibuja gradualmente un corazón y escribe "LOVE" encima.
+Mediante la visualización de MeshCat y la cinemática inversa, el brazo robótico simulado dibuja gradualmente un corazón y escribe «AMOR» encima.
 
 <div align="center">
     <img width={800}
@@ -977,7 +957,7 @@ Mediante la visualización de MeshCat y la cinemática inversa, el brazo robóti
 **Funciones principales**:
 
 - Carga el modelo URDF y muestra el movimiento del brazo robótico
-- Resuelve la cinemática inversa punto por punto, siguiendo las trayectorias del corazón y las letras
+- Resuelve la cinemática inversa punto por punto, siguiendo los trazos del corazón y las letras
 - La línea gris muestra la trayectoria ideal, mientras que la línea roja muestra progresivamente la trayectoria simulada del efector final
 - Levanta el lápiz entre los trazos de las letras para que no se dibujen líneas de conexión
 - Muestra el error máximo de posición una vez completado el dibujo
@@ -992,8 +972,8 @@ uv run python viz_test.py
 
 **Pasos**:
 
-1. Abre en un navegador la URL de MeshCat mostrada en la terminal.
-2. Vuelve a la terminal y pulsa Enter para empezar a dibujar el corazón y LOVE.
+1. Abre en un navegador la URL de MeshCat que aparece en la terminal.
+2. Vuelve a la terminal y pulsa Enter para empezar a dibujar el corazón y la palabra AMOR.
 3. Una vez completado el dibujo, arrastra en el navegador para ver el resultado desde diferentes ángulos.
 4. Pulsa Enter de nuevo para salir del programa.
 
@@ -1010,16 +990,16 @@ La trayectoria roja se calcula mediante la cinemática directa del modelo de sim
 - **Aparece el error `Permission denied`**
   Asegúrate de ejecutar `sudo chmod 666 /dev/ttyACM0` (Damiao) o `sudo chmod 666 /dev/can0` (Robostride) para establecer los permisos del dispositivo.
 
-- **La resolución de IK falla o los resultados son anómalos**
+- **El cálculo de cinemática inversa falla o los resultados son anómalos**
   Comprueba si la pose objetivo está dentro del espacio de trabajo del brazo robótico y asegúrate de que los límites de las articulaciones estén configurados correctamente.
 
 - **La compensación de gravedad es deficiente**
   Esto puede deberse a errores estructurales y a la precisión del mecanizado. La compensación de gravedad de este proyecto se basa en URDF y Pinocchio. Puedes intentar corregir el URDF con los parámetros que hayas medido realmente (puedes pedir ayuda a una IA para este paso).
 
 - **No se puede leer el estado de los motores Robostride**
-  Los problemas de configuración del protocolo interno de motorbridge pueden impedir que los motores RS consulten su estado como los motores DM. Evalúa el funcionamiento según el movimiento real o intenta usar el comando `ping` para confirmar que la comunicación con los motores es normal.
+  Los problemas de configuración del protocolo interno en motorbridge pueden impedir que los motores RS consulten su estado como los motores DM. Evalúa el funcionamiento según el movimiento real o intenta usar el comando `ping` para confirmar que la comunicación con los motores es normal.
 
-- **Cómo cambiar entre las configuraciones de motores Damiao y Robostride**
+- **Cómo cambiar entre las configuraciones de motor Damiao y Robostride**
   Modifica el archivo de configuración `config/rebotarm_dm.yaml` (Damiao) o `config/rebotarm_rs.yaml` (Robostride) y carga la configuración correspondiente en el código.
 
 - **Si el brazo robótico permanece inmóvil durante un período prolongado más allá del 70 % de su alcance, el motor de la segunda articulación activará la protección contra bloqueo**  
@@ -1029,7 +1009,7 @@ La trayectoria roja se calcula mediante la cinemática directa del modelo de sim
 
 ## Contacto
 
-- **Soporte técnico**: [Enviar una incidencia](https://github.com/Seeed-Projects/reBotArm_control_py/issues)
+- **Soporte técnico**: [Enviar incidencia](https://github.com/Seeed-Projects/reBotArm_control_py/issues)
 - **Repositorio del proyecto**: [GitHub](https://github.com/Seeed-Projects/reBotArm_control_py)
 - **Foro**: [Foro de Seeed Studio](https://forum.seeedstudio.com/)
 
