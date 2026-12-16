@@ -1,6 +1,6 @@
 ---
-description: Introdução ao SenseCAP Solar Node para Meshtastic & LoRa
-title: Introdução ao Meshtastic
+description: Primeiros passos com o SenseCAP Solar Node para Meshtastic e LoRa
+title: Primeiros passos com Meshtastic
 keywords:
   - Meshtastic
   - Solar
@@ -16,27 +16,27 @@ updatedAt: '2026-11-26'
 url: https://wiki.seeedstudio.com/pt-br/get_started_with_meshtastic_solar_node/
 ---
 
-:::danger note
-Quando o dispositivo estiver em qualquer um dos estados abaixo, não reinicie nem desligue manualmente. Caso contrário, o dispositivo pode ficar inutilizável.
-1. Não tiver concluído o processo de transmissão de mensagem
-2. Estiver sendo configurado
+:::danger nota
+Quando o dispositivo estiver em um dos estados abaixo, não o reinicie nem o desligue manualmente. Caso contrário, ele poderá ficar inutilizável.
+1. Transmissão de mensagem ainda não concluída
+2. Configuração em andamento
 :::
-## Introdução
+## Primeiros passos
 
-Antes da implantação formal, teste e configure primeiro o nó.
+Antes da implantação definitiva, teste e configure o nó.
 
-### Gravar firmware
+### Gravar o firmware
 
-:::caution note
-Não use `NRF-OTA` para atualizar o firmware, pois isso pode fazer com que o dispositivo fique completamente sem resposta.
-Antes de gravar o firmware, execute primeiro a etapa de apagar a memória flash!
+:::caution nota
+Não use `NRF-OTA` para atualizar o firmware, pois isso pode fazer com que o dispositivo pare de responder completamente.
+Antes de gravar o firmware, execute a etapa de apagamento da memória flash!
 :::
 
-Visite o [Meshtastic Web Flasher](https://flasher.meshtastic.org/). Selecione `Seeed SenseCAP Solar Node` como o dispositivo de destino.
+Acesse o [Meshtastic Web Flasher](https://flasher.meshtastic.org/). Selecione `Seeed SenseCAP Solar Node` como dispositivo de destino.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/select-solar.png" alt="pir" width={800} height="auto" /></p>
 
-#### Apagar memória flash
+#### Apagar a memória flash
 
 Clique no símbolo `trash`.
 
@@ -46,25 +46,25 @@ Baixe e copie o firmware de apagamento.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/EraseUF2.png" alt="pir" width={800} height="auto" /></p>
 
-Clique em `Enter DFU Mode`, selecione e conecte-se à porta serial chamada `XIAO-xxx`, e uma unidade chamada `XIAO-xxx` deverá aparecer. Copie o firmware de apagamento para essa unidade.
+Clique em `Enter DFU Mode`, selecione e conecte-se à porta serial chamada `XIAO-xxx`. Uma unidade chamada `XIAO-xxx` deverá aparecer. Copie o firmware de apagamento para a unidade.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/52840-connect.png" alt="pir" width={800} height="auto" /></p>
 
 Esse processo pode levar algum tempo. Aguarde até que a unidade "XIAO-XXX" desapareça.
 
-#### Gravar o firmware da aplicação
+#### Gravar o firmware do aplicativo
 
-Escolha a versão de firmware desejada. Clique em `flash`.
+Escolha a versão desejada do firmware. Clique em `flash`.
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/3-steps.png" alt="pir" width={800} height="auto" /></p>
 
 Baixe o arquivo UF2 e entre no modo DFU. Arraste o arquivo UF2 para a unidade DFU. O firmware deverá ser gravado após a cópia do arquivo e a reinicialização do dispositivo.
 
-### Instalar bateria e módulo GPS (Opcional)
+### Instalar a bateria e o módulo GPS (opcional)
 
 :::tip
-Quando precisar instalar ou substituir a bateria, use uma bateria 18650 (3,6 V) com `button-top`.
+Quando precisar instalar ou substituir a bateria, use uma bateria 18650 (3,6 V) do tipo `button-top`.
 <p style={{textAlign: 'center'}}><img src="https://media-cdn.seeedstudio.com/media/wysiwyg/upload/image-battery.png" alt="pir" width={500} height="auto" /></p>
-A versão P1-Pro possui bateria e módulo GPS integrados. Para a versão P1, os usuários precisam instalar manualmente a bateria e o módulo GPS, se necessário.
+A versão P1-Pro possui bateria e módulo GPS integrados. Na versão P1, os usuários precisam instalar a bateria e o módulo GPS manualmente, se necessário.
 :::
 
 
@@ -83,32 +83,32 @@ A versão P1-Pro possui bateria e módulo GPS integrados. Para a versão P1, os 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/screws.png" alt="pir" width={800} height="auto" /></p>
 
-:::caution note
-Certifique-se de que a carcaça esteja corretamente montada e os parafusos bem apertados para manter a integridade à prova d’água do dispositivo.
+:::caution nota
+Certifique-se de que a carcaça esteja montada corretamente e os parafusos estejam bem apertados para manter a vedação do dispositivo contra água.
 :::
 
 ### Ligar o dispositivo
 
-O dispositivo precisa ser ativado conectando o cabo USB antes do primeiro uso. Se a luz azul Mesh piscar, o dispositivo foi ligado com sucesso, conforme mostrado no vídeo abaixo:
+O dispositivo precisa ser ativado conectando o cabo USB antes do primeiro uso. Se a luz azul da rede mesh piscar, o dispositivo foi ligado com sucesso, conforme mostrado no vídeo abaixo:
 
 <div class="table-center">
 <iframe width="700" height="250" src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/solarnodeturnon.mp4" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
 </div>
 
 :::tip
-Se o dispositivo não responder quando você pressionar o botão, carregue-o primeiro. Não use um carregador rápido.
+Se o dispositivo não responder ao pressionar o botão, carregue-o primeiro. Não use um carregador rápido.
 :::
 
-### Conectar via aplicativo
+### Conectar pelo aplicativo
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 <Tabs>
 
-<TabItem value="ios" label="App iOS">
+<TabItem value="ios" label="Aplicativo iOS">
 
-- Selecione o dispositivo de destino no painel Bluetooth.
+- Selecione o dispositivo desejado no painel Bluetooth.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/t1000e/device_select123.jpeg" alt="pir" width={300} height="auto" /></p>
 
@@ -118,9 +118,9 @@ import TabItem from '@theme/TabItem';
 
 </TabItem>
 
-<TabItem value="android" label="App Android">
+<TabItem value="android" label="Aplicativo Android">
 
-- Clique em `+` e escolha o dispositivo de destino.
+- Clique em `+` e escolha o dispositivo desejado.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/an-choose.png" alt="pir" width={600} height="auto" /></p>
 
@@ -132,31 +132,31 @@ import TabItem from '@theme/TabItem';
 </Tabs>
 
 
-### Conectar via site
+### Conectar pelo site
 
-Se você quiser enviar mensagens de texto e se comunicar com outros nós no cliente web, pode conectar o dispositivo ao [Meshtastic Web Client](https://client.meshtastic.org/messages/broadcast/0) agora.
+Se quiser enviar mensagens de texto e se comunicar com outros nós pelo cliente web, você pode conectar o dispositivo ao [cliente web Meshtastic](https://client.meshtastic.org/messages/broadcast/0) agora.
 
   Etapa 1: Abra o site
 
 [Clique aqui](https://client.meshtastic.org/messages/broadcast/0) para acessar o site.
  <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/MeshtasticWeb.png" alt="pir" width={1000} height="auto" /></p>
 
-  Etapa 2: Adicionar o novo dispositivo 
+  Etapa 2: Adicione o novo dispositivo 
 
     Clique em "+ New Connection". 
 
   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/WebsiteAddNewConnection.png" alt="pir" width={600} height="auto" /></p>
 
-    Há duas maneiras de conectar. Você pode escolher o método de sua preferência.
+    Há duas maneiras de se conectar. Escolha o método de sua preferência.
 
- Method 1: Via Bluetooth
+ Método 1: Por Bluetooth
 
     Escolha o método Bluetooth. Selecione o ID do dispositivo na janela pop-up.
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/MeshWebBluetooth.png" alt="pir" width={1000} height="auto" /></p>
 
- Method 2: Via Serial
+ Método 2: Por conexão serial
 
-    Escolha o método serial. Abra o gerenciador de dispositivos para ver em qual porta o dispositivo está conectado. Selecione essa porta na janela pop-up.
+    Escolha o método serial. Abra o gerenciador de dispositivos para verificar a qual porta o dispositivo está conectado. Selecione essa porta na janela pop-up.
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/WebsiteSerialConnection.png" alt="pir" width={1000} height="auto" /></p>
 
     Seu dispositivo será exibido na lista. Clique para conectar. Se a conexão for bem-sucedida, você poderá ver o status do dispositivo diretamente no site.
@@ -165,16 +165,16 @@ Se você quiser enviar mensagens de texto e se comunicar com outros nós no clie
 
 ### Configurar o LoRa
 
-Para começar a se comunicar pela malha, você deve definir sua região. Essa configuração controla qual faixa de frequência seu dispositivo usa e deve ser ajustada de acordo com sua localização regional.
+Para começar a se comunicar pela rede mesh, você deve definir sua região. Essa configuração controla a faixa de frequência usada pelo dispositivo e deve ser definida de acordo com sua localização.
 
 <Tabs>
-<TabItem value="ios" label="App iOS">
+<TabItem value="ios" label="Aplicativo iOS">
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/t1000e/configure_LoRa123.png" alt="pir" width={600} height="auto" /></p>
 
 </TabItem>
 
-<TabItem value="android" label="App Android">
+<TabItem value="android" label="Aplicativo Android">
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/an-region.png" alt="pir" width={300} height="auto" /></p>
 
 </TabItem>
@@ -182,27 +182,27 @@ Para começar a se comunicar pela malha, você deve definir sua região. Essa co
 
 **Lista de regiões**
 
-|**Region Code**|**Description**|**Frequency Range (MHz)**|**Duty Cycle (%)**|**Power Limit (dBm)**|
+|**Código da região**|**Descrição**|**Faixa de frequência (MHz)**|**Ciclo de trabalho (%)**|**Limite de potência (dBm)**|
 | :-: | :-: | :-: | :-: | :-: |
-|UNSET|Não definido|N/A|N/A|N/A|
+|UNSET|Não definido|Não aplicável|Não aplicável|Não aplicável|
 |US|Estados Unidos|902.0 - 928.0|100|30|
-|EU_868|União Europeia 868MHz|869.4 - 869.65|10|27|
+|EU_868|União Europeia 868 MHz|869.4 - 869.65|10|27|
 
-Consulte [LoRa Region by Country](https://meshtastic.org/docs/configuration/region-by-country/) para uma lista mais abrangente.
+Consulte [Região LoRa por país](https://meshtastic.org/docs/configuration/region-by-country/) para obter uma lista mais abrangente.
 
 :::info
-**EU_868** deve obedecer a uma limitação de duty cycle horário de 10%, calculada a cada minuto em uma janela móvel de 1 hora. Seu dispositivo deixará de transmitir ao atingir esse limite, até que seja permitido novamente.
+**EU_868** deve respeitar um limite de ciclo de trabalho de 10% por hora, calculado a cada minuto em uma janela móvel de 1 hora. Seu dispositivo interromperá a transmissão se esse limite for atingido, até que ela seja permitida novamente.
 :::
 
-Agora que você definiu a região LoRa no seu dispositivo, pode continuar configurando quaisquer [LoRa Configs](https://meshtastic.org/docs/configuration/radio/lora/) para atender às suas necessidades.
+Agora que você definiu a região LoRa no dispositivo, pode continuar ajustando as [configurações LoRa](https://meshtastic.org/docs/configuration/radio/lora/) conforme suas necessidades.
 
-### Configurar GPS
+### Configurar o GPS
 
-Ative o GPS. Você pode ajustar o intervalo de atualização e o intervalo de transmissão para obter informações de localização mais atualizadas.
+Ative o GPS. Você pode ajustar o intervalo de atualização e o intervalo de transmissão para obter informações de localização mais recentes.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS.png" alt="pir" width={500} height="auto" /></p>
 
-No iOS, ative `Accurate Location`. Caso contrário, o posicionamento pode ser impreciso.
+No iOS, ative `Accurate Location`. Caso contrário, o posicionamento poderá ser impreciso.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/IOSAccurateLocation.jpg" alt="pir" width={200} height="auto" /></p>
 
@@ -210,16 +210,16 @@ No iOS, ative `Accurate Location`. Caso contrário, o posicionamento pode ser im
 
 |Ação do botão|Descrição|
 |--|--|
-|Pressione PWR por 3s|Ligar|
+|Pressione PWR por 3 s|Ligar|
 |Pressione PWR duas vezes|Atualizar informações do nó/localização|
-|Pressione PWR três vezes|Ligar/desligar o GPS|
-|Pressione PWR por 5s|Desligar|
-|Pressione RST duas vezes|Entrar manualmente em DFU|
+|Pressione PWR três vezes|Ativar/desativar o GPS|
+|Pressione PWR por 5 s|Desligar|
+|Pressione RST duas vezes|Entrar manualmente no modo DFU|
 
 ## Instalação
 
-:::danger note
-Como o dispositivo será usado ao ar livre por longos períodos, evite instalar o painel na posição horizontal. Recomenda-se uma instalação inclinada ou diagonal para evitar acúmulo de água. Além disso, certifique-se de que todos os parafusos estejam bem apertados e a tampa corretamente instalada. Para maior proteção contra água, você também pode considerar aplicar medidas extras de vedação.
+:::danger nota
+Como o dispositivo será usado ao ar livre por longos períodos, evite instalar o painel na posição horizontal. Recomenda-se uma instalação inclinada ou diagonal para evitar o acúmulo de água. Além disso, certifique-se de que todos os parafusos estejam bem apertados e a tampa esteja instalada corretamente. Para aumentar a proteção contra água, considere também aplicar medidas adicionais de vedação.
 :::
 
 - **Lista de peças**
@@ -230,25 +230,25 @@ Como o dispositivo será usado ao ar livre por longos períodos, evite instalar 
 
 ### Guia de instalação passo a passo
 
-- Etapa 1: Conecte a peça 1 à parte inferior do dispositivo usando arruelas e parafusos.
+- Etapa 1: Fixe a peça 1 à parte inferior do dispositivo usando arruelas e parafusos.
 
 <div class="table-center">
 <iframe width="730" height="500" src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Universal-Joint.mp4" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
 </div>
 
-- Etapa 2: Conecte a junta universal (parte 2) e o suporte (parte 3) com parafusos.
+- Etapa 2: Conecte a junta universal (peça 2) e o suporte (peça 3) com parafusos.
 
 <div class="table-center">
 <iframe width="730" height="500" src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/joint.mp4" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
 </div>
 
-- Etapa 3: Conecte o cabo RF (parte 4) e a antena (parte 5).
+- Etapa 3: Conecte o cabo de RF (peça 4) e a antena (peça 5).
 
 <div class="table-center">
 <iframe width="730" height="500" src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/connect-antenna.mp4" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
 </div>
 
-- Etapa 4: Instale o anel de fixação na posição apropriada.
+- Etapa 4: Instale a abraçadeira na posição adequada.
 
 <div class="table-center">
 <iframe width="730" height="500" src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/hoop-ring.mp4" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
@@ -260,7 +260,7 @@ Como o dispositivo será usado ao ar livre por longos períodos, evite instalar 
 <iframe width="730" height="500" src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/connector.mp4" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
 </div>
 
-- Etapa 6: Afrouxe os parafusos, ajuste a junta universal para a posição apropriada e, em seguida, aperte os parafusos.
+- Etapa 6: Afrouxe os parafusos, ajuste a junta universal na posição adequada e aperte os parafusos novamente.
 
 <div class="table-center">
 <iframe width="730" height="500" src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/screws.mp4" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
@@ -272,15 +272,15 @@ Como o dispositivo será usado ao ar livre por longos períodos, evite instalar 
 <iframe width="730" height="500" src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/connect-antenna2.mp4" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
 </div>
 
-### Orientação completa de instalação
+### Guia completo de instalação
 
-- Você pode concluir todo o processo de instalação e inicialização por meio de um vídeo.
+- Você pode concluir todo o processo de instalação e inicialização seguindo um vídeo.
 
 <div class="video-container">
 <iframe width="730" height="500" src="https://www.youtube.com/embed/smQe7G0Bbsk?si=kcB8BdoxiwpZqB4g" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-### Adicionar sensores ao Solar Node (Opcional)
+### Adicionar sensores ao Solar Node (opcional)
 
 - Você pode instalar seu sensor seguindo este vídeo.
 
@@ -288,7 +288,7 @@ Como o dispositivo será usado ao ar livre por longos períodos, evite instalar 
 <iframe width="730" height="500" src="https://www.youtube.com/embed/AUFAdRgOCK8?si=9P-X1B7g8unZvVqb" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-- Os seguintes sensores foram verificados como compatíveis com a interface Grove no dispositivo.
+- Os sensores a seguir foram verificados e são compatíveis com a interface Grove do dispositivo.
 
 <table>
   <tr>
@@ -323,51 +323,51 @@ Como o dispositivo será usado ao ar livre por longos períodos, evite instalar 
   </tr>
 </table>
 
-### Atualizar antena (Opcional)
+### Substituir a antena (opcional)
 
-- Você pode substituir a antena por uma de fibra de vidro assistindo a este vídeo.
+- Você pode substituir a antena por uma de fibra de vidro seguindo este vídeo.
 
-Se você precisar de uma antena com ganho mais alto, recomendamos a antena [860-930MHz 3dBi fiberglass](https://www.seeedstudio.com/LoRa-Fiberglass-Antenna-Kit-with-base-860-930MHz-3dBi-360mm-p-5315.html) e a antena [902-928MHz 5.8dBi fiberglass](https://www.seeedstudio.com/RF-Explorer-LoRa-Fiberglass-Antenna-Kit-902-930MHz-5-8dBi-800mm-p-5275.html).
+Se precisar de uma antena com maior ganho, recomendamos a antena [de fibra de vidro de 860-930 MHz e 3 dBi](https://www.seeedstudio.com/LoRa-Fiberglass-Antenna-Kit-with-base-860-930MHz-3dBi-360mm-p-5315.html) e a antena [de fibra de vidro de 902-928 MHz e 5,8 dBi](https://www.seeedstudio.com/RF-Explorer-LoRa-Fiberglass-Antenna-Kit-902-930MHz-5-8dBi-800mm-p-5275.html).
 
 <div class="video-container">
 <iframe width="730" height="500" src="https://www.youtube.com/embed/uCUq7VrNkzc?si=9uiAAZY45B-Sg-wD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-## FAQ
+## Perguntas frequentes
 
-### Loop de inicialização
+### Reinicialização contínua
 
-- Motivo 
+- Causa 
 
 Isso geralmente é causado por uma falha na gravação do firmware. Ao gravar o firmware, mantenha uma conexão estável.
 
 - Solução de problemas
 
-[Clique aqui](https://wiki.seeedstudio.com/pt-br/get_started_with_meshtastic_solar_node/#flash-firmware) para regravar o firmware.
+[Clique aqui](https://wiki.seeedstudio.com/pt-br/get_started_with_meshtastic_solar_node/#gravar-firmware) para gravar o firmware novamente.
 
-### Dispositivo brickado
+### Dispositivo inutilizado
 
 #### Descrição
 
-O dispositivo não responde, o LED não acende e ele não consegue parear com o seu aplicativo.
+O dispositivo não responde, o LED não acende e não é possível pareá-lo com seu aplicativo.
 
-**1) O dispositivo ainda consegue entrar no modo DFU, então tente gravar o bootloader**.
+**1) Se o dispositivo ainda conseguir entrar no modo DFU, tente gravar o bootloader**.
 
 #### Gravar o bootloader
 
 - [Download do bootloader](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/xiao_nrf52840_ble_bootloader.zip)
 
-:::danger note
-Ao gravar o bootloader, certifique-se de que a conexão do cabo esteja estável e **NÃO** a desconecte durante o processo de gravação.
+:::danger nota
+Ao gravar o bootloader, certifique-se de que a conexão do cabo esteja estável e **NÃO** o desconecte durante o processo de gravação.
 :::
 
 **Etapa 1: Instalação do Adafruit-nrfutil**
 
-Para usuários do Windows, pressione a tecla "Win" e a tecla "R", depois digite "cmd" na janela pop-up e pressione "Enter". Isso abre a linha de comando.
+Para usuários do Windows, pressione as teclas "Win" e "R", digite "cmd" na janela exibida e pressione "Enter". Isso abre a linha de comando.
 
-Para usuários de Mac, pressione a tecla "Command" e a tecla "Espaço" para abrir o Spotlight. Em seguida, digite "terminal" e pressione "Return". Isso abre a linha de comando.
+Para usuários do Mac, pressione as teclas "Command" e "Space" para abrir o Spotlight. Em seguida, digite "terminal" e pressione "Return". Isso abre a linha de comando.
 
-Para usuários de Linux, abra um terminal e use a guia **Linux** abaixo para instalar a ferramenta com pipx.
+Para usuários do Linux, abra um terminal e use a aba **Linux** abaixo para instalar a ferramenta com pipx.
 
 **Pré-requisitos**
 
@@ -375,7 +375,7 @@ Para usuários de Linux, abra um terminal e use a guia **Linux** abaixo para ins
 - [pip3](https://pip.pypa.io/en/stable/installation/)
 
 
-Verifique na sua linha de comando se o Python e o pip foram instalados com sucesso. No Linux, use `python3` em vez de `python` para essas verificações.
+Verifique na linha de comando se o Python e o pip foram instalados corretamente. No Linux, use `python3` em vez de `python` para essas verificações.
 
 ```
 python --version
@@ -385,12 +385,12 @@ python --version
 python -m pip --version
 ```
 
-Então "Python xxx" e "pip xxx" devem aparecer. Se não aparecerem, tente instalar o Python novamente.
+Em seguida, "Python xxx" e "pip xxx" devem aparecer. Caso contrário, tente instalar o Python novamente.
 
 <Tabs>
-<TabItem value="pypi" label="Instalando a partir do PyPI">
+<TabItem value="pypi" label="Instalação pelo PyPI">
 
-Para Windows e macOS, instale a versão mais recente com o seguinte comando. Usuários de Linux devem usar a guia **Linux**.
+No Windows e no macOS, instale a versão mais recente com o comando a seguir. Usuários do Linux devem usar a aba **Linux**.
 
 ```
 pip3 install --user adafruit-nrfutil
@@ -407,46 +407,46 @@ Este é o local de instalação:
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/location.png" alt="pir" width={600} height="auto" /></p>
 
-Para usuários do Windows, talvez seja necessário adicionar o caminho manualmente. Copie o local de instalação mostrado na última etapa. Em seguida, adicione-o da seguinte forma:
+No Windows, talvez seja necessário adicionar o caminho manualmente. Copie o local de instalação mostrado na última etapa. Em seguida, adicione-o da seguinte forma:
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/AddPath.png" alt="pir" width={1000} height="auto" /></p>
 
 
 </TabItem>
 
-<TabItem value="sou" label="Instalando a partir do código-fonte">
+<TabItem value="sou" label="Instalação pelo código-fonte">
 
-Use este método se você tiver problemas para instalar com o PyPI ou quiser modificar a ferramenta. Primeiro, clone este repositório e entre na pasta dele.
+Use este método se tiver problemas para instalar pelo PyPI ou quiser modificar a ferramenta. Primeiro, clone este repositório e acesse sua pasta.
 
 ```
 git clone https://github.com/adafruit/Adafruit_nRF52_nrfutil.git
 cd Adafruit_nRF52_nrfutil
 ```
 
-Observação: Os comandos a seguir usam `python3`; no entanto, se você estiver no Windows, talvez seja necessário alterá-lo para `python`, já que instalações do Python 3.x no Windows ainda usam o nome `python.exe`.
+Observação: os comandos a seguir usam `python3`; porém, no Windows, talvez seja necessário alterá-lo para `python`, pois as instalações do Python 3.x no Windows ainda usam o nome `python.exe`.
 
-Para instalar no espaço do usuário no seu diretório pessoal:
+Para instalar no espaço do usuário, em seu diretório pessoal:
 
 ```
 pip3 install -r requirements.txt
 python3 setup.py install
 ```
 
-Se você receber erros de permissão ao executar `pip3 install`, seu `pip3` é mais antigo ou está configurado para tentar instalar nos diretórios do sistema. Nesse caso, use a flag `--user`:
+Se ocorrerem erros de permissão ao executar `pip3 install`, seu `pip3` é antigo ou está configurado para tentar instalar nos diretórios do sistema. Nesse caso, use a opção `--user`:
 
 ```
 pip3 install -r --user requirements.txt
 python3 setup.py install
 ```
 
-Se você quiser instalar nos diretórios do sistema (geralmente não recomendado):
+Se quiser instalar nos diretórios do sistema (geralmente não recomendado):
 
 ```
 sudo pip3 install -r requirements.txt
 sudo python3 setup.py install
 ```
 
-Para gerar um binário executável autônomo da ferramenta (Windows e macOS), execute estes comandos:
+Para gerar um executável binário independente do utilitário (Windows e macOS), execute estes comandos:
 
 ```
 pip3 install pyinstaller
@@ -456,8 +456,8 @@ cd Adafruit_nRF52_nrfutil\nordicsemi
 pyinstaller __main__.py --onefile --clean --name adafruit-nrfutil
 ```
 
-Você encontrará o executável em `Adafruit_nRF52_nrfutil\nordicsemi\dist\adafruit-nrfutil` (com `.exe` se você estiver no Windows).
-Copie ou mova-o para outro lugar para sua conveniência, como um diretório no seu `%PATH%`.
+Você encontrará o executável em `Adafruit_nRF52_nrfutil\nordicsemi\dist\adafruit-nrfutil` (com `.exe` se estiver no Windows).
+Copie-o ou mova-o para outro local de sua preferência, como um diretório em seu `%PATH%`.
 
 </TabItem>
 
@@ -472,7 +472,7 @@ pipx install adafruit-nrfutil
 pipx ensurepath
 ```
 
-No Fedora, use `sudo dnf install pipx` em vez de apt. Reabra o terminal e, em seguida, verifique:
+No Fedora, use `sudo dnf install pipx` em vez de apt. Reabra o terminal e verifique:
 
 ```bash
 adafruit-nrfutil version
@@ -483,27 +483,27 @@ Use `adafruit-nrfutil version`, não `adafruit-nrfutil --version`. Se o comando 
 </TabItem>
 </Tabs>
 
-**Etapa 2: Verifique o número da sua porta**
+**Etapa 2: Verifique o número da porta**
 
-Conecte seu dispositivo ao PC e verifique o número da porta.
+Conecte o dispositivo ao computador e verifique o número da porta.
 
 Para usuários do Windows, por exemplo:
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Port.png" alt="pir" width={400} height="auto" /></p>
 
-Para usuários de Mac, por exemplo:
+Para usuários do Mac, por exemplo:
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/usb-port.png" alt="pir" width={600} height="auto" /></p>
 
-**Para usuários de Linux:**
+**Para usuários do Linux:**
 
-Conecte o Solar Node P1 / P1-Pro com um cabo de dados USB. Compare a saída a seguir antes e depois de conectá-lo para identificar sua porta serial:
+Conecte o Solar Node P1 / P1-Pro com um cabo USB de dados. Compare a saída a seguir antes e depois de conectá-lo para identificar sua porta serial:
 
 ```bash
 ls /dev/ttyACM*
 ```
 
-O dispositivo geralmente aparece como `/dev/ttyACM0`; se nada for listado, tente também `ls /dev/ttyUSB*`. Para entrar no modo DFU manualmente, pressione duas vezes o botão `RST` do dispositivo e, em seguida, verifique a porta novamente. Use a porta DFU atual para a gravação.
+O dispositivo geralmente aparece como `/dev/ttyACM0`; se nada for listado, tente também `ls /dev/ttyUSB*`. Para entrar no modo DFU manualmente, pressione duas vezes o botão `RST` do dispositivo e verifique a porta novamente. Use a porta DFU atual para a gravação.
 
-Verifique as permissões da porta, substituindo `/dev/ttyACM0` pela sua porta real:
+Verifique as permissões da porta, substituindo `/dev/ttyACM0` pela porta real:
 
 ```bash
 ls -l /dev/ttyACM0
@@ -515,24 +515,24 @@ No Ubuntu/Debian, as portas seriais geralmente pertencem ao grupo `dialout`. Se 
 sudo usermod -aG dialout "$USER"
 ```
 
-Saia da sessão e entre novamente para que a alteração tenha efeito. Em outras distribuições, use o grupo de acesso serial mostrado por `ls -l` e siga as instruções da sua distribuição.
+Encerre a sessão e entre novamente para que a alteração entre em vigor. Em outras distribuições, use o grupo de acesso serial exibido por `ls -l` e siga as instruções da sua distribuição.
 
-**Step3: Flash the bootloader**
+**Etapa 3: Grave o bootloader**
 
-No terminal ou prompt de comando, navegue até o diretório onde você baixou o pacote zip do bootloader e execute o seguinte comando, substituindo a porta pela correta para o seu dispositivo:
+No terminal ou prompt de comando, navegue até o diretório onde você baixou o pacote ZIP do bootloader e execute o comando a seguir, substituindo a porta pela correta para o seu dispositivo:
 
-Mantenha `xiao_nrf52840_ble_bootloader.zip` como um arquivo ZIP; não o extraia. Feche qualquer monitor serial ou gravador via navegador conectado ao dispositivo. Se o dispositivo já estiver em modo DFU após pressionar duas vezes `RST`, omita `--touch 1200` e use sua porta DFU atual.
+Mantenha `xiao_nrf52840_ble_bootloader.zip` como um arquivo ZIP; não o extraia. Feche qualquer monitor serial ou ferramenta de gravação no navegador conectada ao dispositivo. Se o dispositivo já estiver no modo DFU após pressionar `RST` duas vezes, omita `--touch 1200` e use a porta DFU atual.
 
 - **Para Windows**:
 
 ```
 adafruit-nrfutil --verbose dfu serial --package xiao_nrf52840_ble_bootloader.zip -p COMXX -b 115200 --singlebank --touch 1200
 ```
-Altere COMXX para o número da sua porta COM. Por exemplo, se o seu dispositivo estiver em COM6, altere o comando para:
+Altere COMXX para o número da sua porta COM. Por exemplo, se o dispositivo estiver na COM6, altere o comando para:
 
 `adafruit-nrfutil --verbose dfu serial --package xiao_nrf52840_ble_bootloader.zip -p COM6 -b 115200 --singlebank --touch 1200`
 
-Se a porta serial mudar após este comando, siga o Passo 4 abaixo.
+Se a porta serial mudar após esse comando, siga a Etapa 4 abaixo.
 
 
 - **Para macOS**:
@@ -543,43 +543,43 @@ adafruit-nrfutil --verbose dfu serial --package xiao_nrf52840_ble_bootloader.zip
 
 - **Para Linux**:
 
-Se você entrou no modo DFU manualmente no Passo 2, execute este comando sem `--touch 1200`. Substitua `/dev/ttyACM0` pela sua porta DFU atual:
+Se você entrou no modo DFU manualmente na Etapa 2, execute este comando sem `--touch 1200`. Substitua `/dev/ttyACM0` pela porta DFU atual:
 
 ```bash
 adafruit-nrfutil --verbose dfu serial --package xiao_nrf52840_ble_bootloader.zip -p /dev/ttyACM0 -b 115200 --singlebank
 ```
 
-Se o dispositivo ainda estiver executando o firmware de aplicação e tiver uma porta serial, você pode adicionar `--touch 1200` para solicitar o modo DFU. Se ele não responder, pressione duas vezes `RST`, identifique novamente a porta DFU e use o comando sem `--touch 1200`.
+Se o dispositivo ainda estiver executando o firmware do aplicativo e tiver uma porta serial, você poderá acrescentar `--touch 1200` para solicitar o modo DFU. Se ele não responder, pressione `RST` duas vezes, identifique novamente a porta DFU e use o comando sem `--touch 1200`.
 
-**Step4: Handle a serial port change**
+**Etapa 4: Lide com uma mudança de porta serial**
 
-`--touch 1200` solicita o modo DFU abrindo e fechando a porta serial a 1200 baud. O sistema operacional pode então atribuir uma porta diferente. Se a saída mostrar `Touched serial port` seguida de um erro de porta não encontrada, verifique se apareceu uma nova porta DFU. Esse erro por si só não confirma uma gravação bem-sucedida nem significa que o dispositivo foi danificado.
+`--touch 1200` solicita o modo DFU abrindo e fechando a porta serial a 1200 baud. O sistema operacional pode então atribuir uma porta diferente. Se a saída mostrar `Touched serial port` seguido de um erro de porta não encontrada, verifique se uma nova porta DFU apareceu. Esse erro, por si só, não confirma uma gravação bem-sucedida nem significa que o dispositivo esteja danificado.
 
-Mantenha o cabo USB conectado. No Linux, execute `ls /dev/ttyACM*` novamente (ou `ls /dev/ttyUSB*` se aplicável). No Windows, atualize o Gerenciador de Dispositivos; no macOS, verifique `ls /dev/cu.*`. Tente novamente usando a nova porta DFU e **omita `--touch 1200`**. Por exemplo, se a nova porta Linux for `/dev/ttyACM1`:
+Mantenha o cabo USB conectado. No Linux, execute `ls /dev/ttyACM*` novamente (ou `ls /dev/ttyUSB*`, se aplicável). No Windows, atualize o Gerenciador de Dispositivos; no macOS, verifique com `ls /dev/cu.*`. Tente novamente usando a nova porta DFU e **omita `--touch 1200`**. Por exemplo, se a nova porta no Linux for `/dev/ttyACM1`:
 
 ```bash
 adafruit-nrfutil --verbose dfu serial --package xiao_nrf52840_ble_bootloader.zip -p /dev/ttyACM1 -b 115200 --singlebank
 ```
 
-Use o nome real da sua porta. Se a porta não puder ser aberta, verifique suas permissões conforme descrito no Passo 2 e certifique-se de que nenhum outro aplicativo a esteja usando. Se nenhuma porta DFU aparecer, pressione duas vezes `RST` e verifique novamente antes de tentar de novo.
+Use o nome real da sua porta. Se não for possível abrir a porta, verifique suas permissões conforme descrito na Etapa 2 e certifique-se de que nenhum outro aplicativo esteja usando-a. Se nenhuma porta DFU aparecer, pressione `RST` duas vezes e verifique novamente antes de tentar outra vez.
 
-**Step5: Confirm the result and reinstall the application firmware**
+**Etapa 5: Confirme o resultado e reinstale o firmware do aplicativo**
 
-Aguarde a conclusão da transferência e a ferramenta exibir:
+Aguarde a transferência terminar e a ferramenta exibir:
 
 ```text
 Device programmed.
 ```
 
-Esta mensagem confirma que a transferência do bootloader foi concluída com sucesso. Mantenha o cabo conectado durante a transferência. Uma mudança de porta ou o aparecimento de uma unidade USB por si só não é confirmação de uma gravação bem-sucedida.
+Essa mensagem confirma que a transferência do bootloader foi concluída com sucesso. Mantenha o cabo conectado durante a transferência. Uma mudança de porta ou o aparecimento de uma unidade USB, por si só, não confirma uma gravação bem-sucedida.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/BootloaderSolar.png" alt="pir" width={800} height="auto" /></p>
 
-Gravar o bootloader não reinstala o firmware de aplicação Meshtastic. Após a transferência bem-sucedida, siga [Flash Firmware](https://wiki.seeedstudio.com/pt-br/get_started_with_meshtastic_solar_node/#flash-firmware) para instalá-lo antes de usar o dispositivo.
+A gravação do bootloader não reinstala o firmware do aplicativo Meshtastic. Após a transferência bem-sucedida, siga [Gravar firmware](https://wiki.seeedstudio.com/pt-br/get_started_with_meshtastic_solar_node/#gravar-firmware) para instalá-lo antes de usar o dispositivo.
 
 ### Dispositivo não responde ou não é detectado via USB
 
-Se o seu Solar Node P1-Pro de repente ficar sem resposta, com apenas o LED verde aceso e o dispositivo não sendo reconhecido via USB, tente o seguinte:
+Se o seu Solar Node P1-Pro parar de responder repentinamente, com apenas o LED verde aceso e sem ser reconhecido via USB, tente o seguinte:
 
 1. Desconecte o cabo USB e mantenha o painel solar longe da luz solar.
 2. Remova cuidadosamente a tampa traseira e as baterias, evitando curtos-circuitos.
@@ -590,100 +590,100 @@ Se o problema persistir, entre em contato com o suporte técnico.
 
 ### Não é possível se comunicar no canal primário
 
-Se o dispositivo não conseguir se comunicar com nós próximos ou enviar mensagens, primeiro verifique se a região LoRa e o modem preset correspondem aos nós ao redor. Você também deve verificar se o **PSK** padrão foi alterado. Um PSK diferente no canal primário impedirá o dispositivo de se comunicar com outros nós nesse canal.
+Se o dispositivo não conseguir se comunicar com nós próximos ou enviar mensagens, verifique primeiro se a região LoRa e a predefinição do modem correspondem às dos nós próximos. Verifique também se a **PSK** padrão foi alterada. Uma PSK diferente no canal primário impedirá que o dispositivo se comunique com outros nós nesse canal.
 
-A maneira mais fácil de encontrar esse problema é por meio do aplicativo móvel. Abra o app, conecte-se ao dispositivo de destino e navegue até `Settings` -> `Channels`. Selecione o canal primário e verifique o valor de **PSK**. Se for diferente dos nós ao redor, atualize-o para o mesmo PSK e salve as configurações do canal.
+A maneira mais fácil de identificar esse problema é pelo aplicativo móvel. Abra o aplicativo, conecte-se ao dispositivo desejado e navegue até `Settings` -> `Channels`. Selecione o canal primário e verifique o valor da **PSK**. Se for diferente do valor dos nós próximos, altere-o para a mesma PSK e salve as configurações do canal.
 
 <Tabs>
-<TabItem value="ios" label="App iOS">
+<TabItem value="ios" label="Aplicativo para iOS">
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/communicate_problems_ios.png" alt="Verificar o PSK do canal primário no app iOS" width={500} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/communicate_problems_ios.png" alt="Check primary channel PSK in the iOS app" width={500} height="auto" /></p>
 
 </TabItem>
 
-<TabItem value="android" label="App Android">
+<TabItem value="android" label="Aplicativo para Android">
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/communicate_problem_and.png" alt="Verificar o PSK do canal primário no app Android" width={900} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/communicate_problem_and.png" alt="Check primary channel PSK in the Android app" width={900} height="auto" /></p>
 
 </TabItem>
 </Tabs>
 
 **Solução**
 
-Se você não tiver certeza de quais configurações foram alteradas, restaure o dispositivo para as configurações padrão seguindo o guia [Factory Reset](https://wiki.seeedstudio.com/pt-br/get_started_with_meshtastic_solar_node/#factory-reset). Se apenas o PSK foi alterado, defina-o novamente para `AQ==`.
+Se você não souber quais configurações foram alteradas, restaure as configurações padrão do dispositivo seguindo o guia de [Restauração de fábrica](https://wiki.seeedstudio.com/pt-br/get_started_with_meshtastic_solar_node/#restauração-de-fábrica). Se apenas a PSK tiver sido alterada, redefina-a para `AQ==`.
 
- ### Dispositivo desliga automaticamente
+ ### O dispositivo desliga automaticamente
 
  #### Descrição
 
- - Após o dispositivo ligar, ele desliga ou reinicia automaticamente depois de um tempo.
- - O log da porta serial executou por um tempo e depois parou.
+ - Após ligar, o dispositivo desliga ou reinicia automaticamente depois de algum tempo.
+ - O registro da porta serial funcionou por algum tempo e depois parou.
 
- Isso pode ser causado por reiniciar ou desligar manualmente e à força o dispositivo enquanto ele está em um dos seguintes estados: sem concluir o processo de transmissão de mensagem ou estando em configuração.
+ Isso pode ser causado pela reinicialização ou pelo desligamento manual e forçado do dispositivo enquanto ele está em um dos seguintes estados: sem ter concluído o processo de transmissão de mensagens ou durante a configuração.
 
  #### Solução de problemas
 
-[Clique aqui](https://wiki.seeedstudio.com/pt-br/get_started_with_meshtastic_solar_node/#flash-erase) para executar um flash erase e, em seguida, gravar novamente o firmware mais recente.
+[Clique aqui](https://wiki.seeedstudio.com/pt-br/get_started_with_meshtastic_solar_node/#apagar-flash) para apagar a memória flash e, em seguida, gravar novamente o firmware mais recente.
 
 
-### Factory Reset
+### Restauração de fábrica
 
-Se você quiser restaurar as configurações padrão, pode realizar um factory reset. Existem dois métodos para fazer o factory reset.
+Se quiser restaurar as configurações padrão, você pode realizar uma restauração de fábrica. Há dois métodos para fazer isso.
 
-- [Clique aqui](https://wiki.seeedstudio.com/pt-br/get_started_with_meshtastic_solar_node/#flash-erase) para executar um flash erase e, em seguida, gravar novamente o firmware mais recente.
+- [Clique aqui](https://wiki.seeedstudio.com/pt-br/get_started_with_meshtastic_solar_node/#apagar-flash) para apagar a memória flash e, em seguida, gravar novamente o firmware mais recente.
 
-- Clique no botão `Factory Reset` no app. O dispositivo será reiniciado automaticamente com a configuração de fábrica.
+- Clique no botão `Factory Reset` no aplicativo. O dispositivo será reiniciado automaticamente com a configuração de fábrica.
   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Factory.png" alt="pir" width={400} height="auto" /></p>
 
-### Falha em mensagem direta
+### Falha no envio de mensagem direta
 
-#### Reset do NodeDB
+#### Redefinição do NodeDB
 
-NodeDB é o banco de dados local que armazena informações sobre os nós descobertos na rede Mesh atual. Se você encontrar uma situação em que não consegue se comunicar com um determinado nó, isso pode ocorrer porque seu NodeDB armazenou informações desatualizadas para esse nó. Você precisará atualizá-lo.
+O NodeDB é o banco de dados local que armazena informações sobre os nós descobertos na rede Mesh atual. Se você não conseguir se comunicar com um determinado nó, talvez o nodedB tenha armazenado informações desatualizadas sobre ele. Será necessário atualizá-las.
 
-NodeDB armazena detalhes como:
+O NodeDB armazena detalhes como:
 
 - **ID do nó**
 - **Nome de usuário**
 - **Informações de localização**
 - **Informações de sinal (SNR)**
-- **Horário da última visualização**
+- **Horário em que foi visto pela última vez**
 
-Abra o app e conecte-se ao dispositivo de destino. Vá para **Settings**->**Device**->**Device Config**->**Reset NodeDB**.
+Abra o aplicativo e conecte-se ao dispositivo desejado. Acesse **Settings**->**Device**->**Device Config**->**Reset NodeDB**.
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/t1000e/sending_failed123.png" alt="Configurações do dispositivo e botão Reset NodeDB no app" width={600} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/t1000e/sending_failed123.png" alt="Device settings and Reset NodeDB button in the app" width={600} height="auto" /></p>
 
 #### Trocar informações de usuário
 
-Cada nó enviará periodicamente suas próprias informações de nó, permitindo que outros nós na malha o "vejam" e "reconheçam". Dois nós precisam trocar suas informações de nó entre si para poder se comunicar um com o outro. Se você não conseguir enviar ou receber mensagens privadas com outro nó na lista, pode solicitá-los manualmente a trocar informações no app.
+Cada nó envia periodicamente suas próprias informações, permitindo que outros nós da rede mesh o "vejam" e "reconheçam". Dois nós precisam trocar suas informações entre si para poderem se comunicar. Se você não conseguir enviar ou receber mensagens privadas com outro nó da lista, poderá solicitar manualmente que eles troquem informações no aplicativo.
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/USERINFO.png" alt="Entrada do dispositivo em Settings" width={300} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/USERINFO.png" alt="Device entry in Settings" width={300} height="auto" /></p>
 
-#### Regenerar chave privada
+#### Gerar novamente a chave privada
 
-Cada nó possui um par de chaves pública/privada. Para trocar uma mensagem privada criptografada, o remetente a criptografa com a chave pública do destinatário, e somente a chave privada desse destinatário pode descriptografá-la. Dois nós podem, portanto, se comunicar de forma privada assim que conhecerem a chave pública um do outro. Se um nó continuar falhando na transmissão de mensagens privadas, tente regenerar sua chave privada. Após a regeneração, exclua esse nó das listas de nós dos outros dispositivos para que eles possam se reconectar e obter sua nova chave pública.
+Cada nó possui um par de chaves pública e privada. Para trocar uma mensagem privada criptografada, o remetente a criptografa com a chave pública do destinatário, e somente a chave privada desse destinatário pode descriptografá-la. Assim, dois nós podem se comunicar de forma privada quando conhecem a chave pública um do outro. Se um nó continuar falhando na transmissão de mensagens privadas, tente gerar novamente sua chave privada. Depois disso, exclua esse nó das listas de nós dos outros dispositivos para que eles possam se reconectar e obter sua nova chave pública.
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/RenerateKey.png" alt="Entrada do dispositivo em Settings" width={600} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/RenerateKey.png" alt="Device entry in Settings" width={600} height="auto" /></p>
 
-Reinicie o dispositivo com falha para que a configuração tenha efeito.
+Reinicie o dispositivo com problema para que a configuração entre em vigor.
 
 :::note
-Após a regeneração da chave, outro dispositivo precisa se reconectar ao nó. Portanto, é melhor excluir o nó da lista de nós de outro dispositivo.
+Após gerar novamente a chave, os outros dispositivos precisam se reconectar ao nó. Portanto, é melhor excluir o nó da lista de nós dos outros dispositivos.
 :::
 
 :::tip
 Observe a diferença entre as seguintes opções:
 
 - **Reset NodeDB**: Apenas limpa o banco de dados de nós.
-- **Redefinição de fábrica**: Restaura o dispositivo para as configurações de fábrica e remove os dados de configuração adicionais.
+- **Redefinição de fábrica**: Restaura as configurações de fábrica do dispositivo e remove dados de configuração adicionais.
 :::
 
 ### Consumo de energia
 
 O consumo de energia depende principalmente de fatores como a frequência de transmissão de dados e a taxa de atualização do GPS.
-Os valores abaixo são apenas para referência; o consumo real pode variar com base nas condições de uso no mundo real.
+Os valores abaixo são apenas para referência; o consumo real pode variar de acordo com as condições de uso.
 
-- **Consumo de energia no modo de suspensão desligado**
+- **Consumo de energia no modo de suspensão com desligamento**
 
 |Descrição|Consumo|
 |---|---|
@@ -693,12 +693,12 @@ Os valores abaixo são apenas para referência; o consumo real pode variar com b
 
 **Exemplo:**
 
-|Capacidade da bateria |Vida útil da bateria|
+|Capacidade da bateria |Duração da bateria|
 |---|---|
 |3350|136.8|
 |12000|490.2|
 
-- **Consumo de energia em modo ativo**
+- **Consumo de energia no modo ativo**
 
 |Modo|Corrente|
 |---|---|
@@ -710,11 +710,11 @@ Os valores abaixo são apenas para referência; o consumo real pode variar com b
 
 ### Qualidade do sinal
 
-- **SNR** reflete a qualidade do link de comunicação. Um dispositivo normal geralmente opera acima de -7 dB. Um dispositivo com SNR inferior a -10 dB indica desempenho ruim.
+- **SNR** reflete a qualidade do enlace de comunicação. Um dispositivo em condições normais geralmente opera acima de -7 dB. Um SNR inferior a -10 dB indica desempenho ruim.
 
-- **RSSI** é determinado em conjunto pelo dispositivo e pelo ambiente ao seu redor. Um dispositivo normal geralmente opera acima de -110 dBm. Um dispositivo com RSSI inferior a -115 dBm é considerado como tendo desempenho ruim.
+- **RSSI** é determinado conjuntamente pelo dispositivo e pelo ambiente ao seu redor. Um dispositivo em condições normais geralmente opera acima de -110 dBm. Um dispositivo com RSSI inferior a -115 dBm é considerado de desempenho ruim.
 
-      Para obter o melhor desempenho de sinal, use o dispositivo em uma área aberta, desobstruída e com interferência mínima.
+      Para obter o melhor desempenho do sinal, use o dispositivo em uma área aberta, sem obstruções e com o mínimo de interferência.
 
 ### Por que meu P1 não está recebendo mensagens?
 
@@ -722,42 +722,111 @@ Os valores abaixo são apenas para referência; o consumo real pode variar com b
 
 Sem uma antena, o P1 recebe pouco sinal. Quando ele transmite, a porta de antena aberta reflete a maior parte da potência de saída de volta para o rádio. Transmissões repetidas nesse estado podem danificar o circuito de transmissão.
 
-**Desligue o P1 antes de reconectar a antena.** Use uma antena compatível com a sua banda LoRa, depois ligue o P1 e envie uma mensagem para ele a partir de um nó próximo.
+**Desligue o P1 antes de reconectar a antena.** Use uma antena compatível com sua banda LoRa, ligue o P1 e envie uma mensagem para ele a partir de um nó próximo.
 
-#### 2. Um transmissor de alta potência está próximo
+#### 2. Há um transmissor de alta potência nas proximidades
 
-Um sinal forte pode sobrecarregar o receptor do P1, fazendo com que ele perca mensagens LoRa enquanto o outro rádio está transmitindo. Em casos extremos, a energia de RF acoplada pode danificar o receptor.
+Um sinal forte pode sobrecarregar o receptor do P1, fazendo com que ele perca mensagens LoRa enquanto o outro rádio estiver transmitindo. Em casos extremos, a energia de RF acoplada pode danificar o receptor.
 
-**Teste com o transmissor próximo em modo ocioso.** Se a recepção voltar, aumente a distância entre as antenas e passe seus cabos separadamente.
+**Faça o teste com o transmissor próximo inativo.** Se a recepção voltar, aumente a distância entre as antenas e passe os cabos separadamente.
+
+### Quantos pacotes meu Solar Node transmitiu e retransmitiu?
+
+Verifique **Local Stats** no Solar Node. O contador `numPacketsTx` mostra quantos pacotes o nó transmitiu desde a última reinicialização. O contador `numTxRelay` mostra quantos desses pacotes ele encaminhou para outros nós. **O total já inclui as retransmissões.**
+
+**Leia os contadores via USB**
+
+Instale a [CLI Python do Meshtastic](https://meshtastic.org/docs/software/python/cli/installation/), conecte o Solar Node com um cabo USB de dados e feche qualquer aplicativo que esteja usando sua porta serial. Se apenas um rádio estiver conectado, execute este comando.
+
+```shell
+meshtastic --dest '^local' --request-telemetry local_stats
+```
+
+Mantenha as aspas em torno de `^local`. Ele seleciona o rádio conectado. Para identificar as portas de vários rádios, conecte-os um de cada vez e verifique qual porta aparece. Use `ls -1 /dev/cu.usbmodem*` no macOS, `ls /dev/ttyACM*` no Linux ou **Device Manager → Ports (COM & LPT)** no Windows.
+
+<figure style={{textAlign: 'center', margin: '1.5rem 0'}}>
+  <a href="https://files.seeedstudio.com/1W/01-usb-ports.png" target="_blank" rel="noopener noreferrer">
+    <img src="https://files.seeedstudio.com/1W/01-usb-ports.png" alt="macOS terminal showing Meshtastic CLI 2.7.7, the P1-Pro on usbmodem1201 and the X2 on usbmodem1301" width={2140} height={594} style={{width: '100%', maxWidth: '1000px', height: 'auto'}} loading="lazy" />
+  </a>
+  <figcaption>Neste exemplo no macOS, o P1-Pro usa <code>usbmodem1201</code> e o X2 usa <code>usbmodem1301</code>. Clique em qualquer captura de tela para ampliá-la.</figcaption>
+</figure>
+
+Com vários rádios conectados, use `--port` para selecionar o Solar Node. Substitua `/dev/cu.usbmodem1201` pela porta correspondente, como `COM6` no Windows.
+
+```shell
+meshtastic --port /dev/cu.usbmodem1201 --dest '^local' --request-telemetry local_stats
+```
+
+**Leia os resultados**
+
+Procure `Telemetry received` seguido de `localStats`. Em nosso teste, a CLI do Meshtastic `2.7.7` omitiu os contadores com valor zero. Se a consulta expirar, tente novamente antes de registrar um valor.
+
+| Rádio consultado via USB | Total enviado (`numPacketsTx`) | Retransmitidos (`numTxRelay`) |
+| --- | ---: | ---: |
+| Solar Node P1-Pro | 5 | 0 (campo omitido) |
+| MeshPager X2 | 18 | 1 |
+
+<figure style={{textAlign: 'center', margin: '1.5rem 0'}}>
+  <a href="https://files.seeedstudio.com/1W/02-p1-pro-and-x2-local-stats.png" target="_blank" rel="noopener noreferrer">
+    <img src="https://files.seeedstudio.com/1W/02-p1-pro-and-x2-local-stats.png" alt="The P1-Pro transmitted 5 packets and relayed none. The X2 transmitted 18 packets, including 1 relay." width={2140} height={1962} style={{width: '100%', maxWidth: '1000px', height: 'auto'}} loading="lazy" />
+  </a>
+  <figcaption>Local Stats no P1-Pro (acima) e no X2 (abaixo). Apenas o X2 mostra <code>numTxRelay</code>.</figcaption>
+</figure>
+
+O X2 retransmitiu 1 dos 18 pacotes que enviou, portanto originou `18 − 1 = 17` pacotes. Retransmissões canceladas (`numTxRelayCanceled`) não são contabilizadas em nenhum dos totais.
+
+Para testar o Solar Node, leia seus contadores antes e depois de enviar uma mensagem do X2 em um canal compartilhado. Se `numTxRelay` aumentar, o Solar Node encaminhou tráfego durante esse intervalo.
+
+Para contar as retransmissões ao longo de uma hora, faça duas leituras de `numTxRelay` com uma hora de intervalo e subtraia a primeira da segunda. Verifique se `uptimeSeconds` aumentou cerca de 3.600 segundos. Se o nó tiver reiniciado, faça uma nova leitura inicial.
+
+<details>
+<summary>Verifique um Solar Node remotamente usando um segundo rádio</summary>
+
+Conecte um segundo rádio Meshtastic que consiga alcançar o Solar Node. Substitua `!abcd1234` pelo ID completo do nó do Solar Node. Se ambos os rádios estiverem conectados, use `--port` para selecionar o segundo rádio.
+
+```shell
+meshtastic --dest '!abcd1234' --request-telemetry local_stats
+```
+
+O P1-Pro registrou 5 transmissões antes de responder ao X2 via LoRa. A leitura seguinte via USB mostrou 6 transmissões e ainda nenhuma retransmissão. O próprio P1-Pro gerou a resposta, portanto apenas `numPacketsTx` aumentou.
+
+<figure style={{textAlign: 'center', margin: '1.5rem 0'}}>
+  <a href="https://files.seeedstudio.com/1W/03-p1-pro-remote-and-usb.png" target="_blank" rel="noopener noreferrer">
+    <img src="https://files.seeedstudio.com/1W/03-p1-pro-remote-and-usb.png" alt="The remote query showed 5 transmissions on the P1-Pro. The subsequent USB query showed 6. Both recorded zero relays." width={2140} height={2138} style={{width: '100%', maxWidth: '1000px', height: 'auto'}} loading="lazy" />
+  </a>
+  <figcaption>O painel superior mostra a resposta recebida pelo X2. O painel inferior mostra os contadores do P1-Pro após o envio da resposta.</figcaption>
+</figure>
+
+</details>
 
 ### Corrente de carregamento
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/solar_node_diagram.png" alt="pir" width={800} height="auto" /></p>
 
-A corrente máxima de carregamento do Xiao nRF-52840 Plus é 200 mA. O chip de gerenciamento de carregamento CN3165 suporta 0.99 A. Portanto, a corrente máxima de carregamento é 1 A.
+A corrente máxima de carregamento do Xiao nRF-52840 Plus é de 200 mA. O chip de gerenciamento de carregamento CN3165 suporta 0,99 A. Portanto, a corrente máxima de carregamento é de 1 A.
 
-### Por que minha posição está deslocada em outros nós?
+### Por que minha posição aparece deslocada em outros nós?
 
-Este é um comportamento esperado, não uma falha de GPS ou de hardware. Cada canal tem uma configuração de **Precisão de posição**, que por padrão é **13 bits**. Isso arredonda cada posição que você transmite para uma grade de ~±2.9 km (um padrão de privacidade para canais compartilhados), enquanto o seu próprio dispositivo mostra sua correção em precisão total via Bluetooth — então a sua própria posição parece precisa, mas outros nós veem um deslocamento.
+Esse é o comportamento esperado, não uma falha de GPS ou de hardware. Cada canal tem uma configuração **Position precision**, cujo padrão é **13 bits**. Isso arredonda cada posição transmitida para uma grade de aproximadamente ±2,9 km (um padrão de privacidade para canais compartilhados), enquanto seu próprio dispositivo mostra a posição com precisão total via Bluetooth — por isso, sua posição parece precisa para você, mas outros nós veem um deslocamento.
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-off.png" alt="Localização precisa desativada, controle deslizante em ±2.9 km" width={300} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-off.png" alt="Precise location off, slider at ±2.9 km" width={300} height="auto" /></p>
 
-Para enviar em precisão total, ative isso em **todos** os dispositivos:
+Para enviar a posição com precisão total, ative a opção em **todos** os dispositivos:
 
 1. Abra **Channels** no aplicativo Meshtastic e toque no seu canal.
-2. Ative **Precise location** (define a precisão para 32 = total).
-3. Repita em cada dispositivo — a configuração entra em vigor no remetente.
+2. Ative **Precise location** (define a precisão como 32 = total).
+3. Repita em cada dispositivo — a configuração entra em vigor no dispositivo que envia a posição.
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-on.jpg" alt="Localização precisa ativada (precisão total)" width={300} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-on.jpg" alt="Precise location on (full precision)" width={300} height="auto" /></p>
 
-Alternativa via CLI: `meshtastic --ch-set module_settings.position_precision 32 --ch-index 0`
+Alternativa pela CLI: `meshtastic --ch-set module_settings.position_precision 32 --ch-index 0`
 
-**Observação (firmware 2.8+):** canais públicos (sem chave, chave padrão ou chave de um byte) são limitados a 15 bits (~729 m). Use um **canal privado com uma chave aleatória** para precisão total.
+**Observação (firmware 2.8+):** canais públicos (sem chave, com chave padrão ou com chave de um byte) são limitados a 15 bits (~729 m). Use um **canal privado com uma chave aleatória** para obter precisão total.
 
-## Recurso
-- [Tabela de cálculo da vida útil da bateria do nó solar](https://files.seeedstudio.com/products/SenseCAP/Wio-Tracker/Solar%20Node%20Consumption%20Test%20and%20Battery%20Life%20Calculation.xlsx)
+## Recursos
+- [Tabela de cálculo da duração da bateria do Solar Node](https://files.seeedstudio.com/products/SenseCAP/Wio-Tracker/Solar%20Node%20Consumption%20Test%20and%20Battery%20Life%20Calculation.xlsx)
 
-## Suporte técnico e discussão sobre o produto
+## Suporte técnico e discussão sobre produtos
 
 <p style={{textAlign: 'center'}}>
   <a href="https://www.facebook.com/groups/1755190828846458" target="_blank">
