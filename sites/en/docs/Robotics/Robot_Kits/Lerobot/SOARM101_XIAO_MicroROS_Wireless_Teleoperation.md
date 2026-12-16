@@ -1,7 +1,9 @@
 ---
 description: Build a low-latency wireless ROS 2 teleoperation link for an SO-ARM101 follower using the XIAO ESP32-C3 Bus Servo Adapter and micro-ROS over Wi-Fi UDP.
-title: SO-Arm with XIAO Wireless Teleoperation
+title: SO-101 Wireless Teleoperation with XIAO
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - SO-ARM101
   - XIAO ESP32-C3
   - micro-ROS

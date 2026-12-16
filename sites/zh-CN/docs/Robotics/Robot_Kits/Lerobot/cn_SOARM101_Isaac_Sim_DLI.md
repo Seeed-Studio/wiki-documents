@@ -1,7 +1,9 @@
 ---
-title: SO-ARM101 Isaac Sim DLI 仿真与数据采集
+title: SO-101 Isaac Sim DLI 仿真与数据采集
 description: 使用 Isaac Sim 6.1 运行 SO-ARM101 小瓶分拣场景，进行遥操作、真机联动与 LeRobot 数据采集。
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - SO-ARM101
   - Isaac Sim
   - NVIDIA DLI

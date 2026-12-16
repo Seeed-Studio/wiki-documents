@@ -1,10 +1,12 @@
 ---
-description: 'Como treinar uma política bimanual (de dois braços) SO-ARM com o LeRobot: calibre quatro braços, teleopere, grave conjuntos de dados, treine ACT e implante nos robôs reais.'
-title: Teleoperação bimanual SO-Arm
+description: 'Como treinar uma política bimanual (de dois braços) SO-ARM com LeRobot: calibre quatro braços, faça a teleoperação, grave conjuntos de dados, treine ACT e implante nos robôs reais.'
+title: Teleoperação bimanual SO-101
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - LeRobot
   - SO-ARM
-  - Dois braços
+  - Braço duplo
   - Robótica
   - Treinamento
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/double_soarm/Arm_kit.webp
@@ -25,7 +27,7 @@ import '/src/css/soarm101-pinocchio-style.css';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Guia completo de treinamento bimanual do SO-ARM
+# Guia completo para treinamento bimanual do SO-ARM
 
 <div align="center">
   <img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/double_soarm/Arm_kit.webp" width={800} height={456} style={{height: 'auto'}} alt="Bimanual SO-ARM robotic arm kit" />
@@ -44,7 +46,7 @@ import TabItem from '@theme/TabItem';
 
 ## Introdução
 
-Este guia apresenta todo o processo de treinamento de um sistema robótico bimanual SO-ARM com o LeRobot. Ele aborda a configuração do hardware, a calibração dos braços, a teleoperação bimanual, a gravação e o gerenciamento de conjuntos de dados, o treinamento de uma política ACT e sua implantação no robô real. Seguindo estas etapas, você poderá coletar dados de demonstração com dois braços líderes e dois braços seguidores, treinar uma política de aprendizado por imitação e implantá-la no robô real.
+Este guia apresenta todo o processo de treinamento de um sistema robótico bimanual SO-ARM com LeRobot. Ele aborda a configuração do hardware, a calibração dos braços, a teleoperação bimanual, a gravação e o gerenciamento de conjuntos de dados, o treinamento de uma política ACT e a implantação no robô real. Seguindo estas etapas, você poderá coletar dados de demonstração com dois braços líderes e dois braços seguidores, treinar uma política de aprendizado por imitação e implantá-la no robô real.
 
 ### Percurso de aprendizado recomendado
 
@@ -78,7 +80,7 @@ Este guia apresenta todo o processo de treinamento de um sistema robótico biman
 <span className="rebot-step-number">4</span>
 <div className="rebot-step-content">
 <h4><a href="#3-record-dataset">Grave um conjunto de dados</a></h4>
-<p>Grave demonstrações e depois retome ou reproduza-as conforme necessário.</p>
+<p>Grave demonstrações e, conforme necessário, retome a gravação ou reproduza-as.</p>
 </div>
 </section>
 
@@ -118,7 +120,7 @@ Este guia apresenta todo o processo de treinamento de um sistema robótico biman
 
 <p className="rebot-step-label">Etapa 1</p>
 
-Configure o LeRobot usando o [Guia de início rápido do SO-ARM](/pt-br/lerobot_so100m_new/#instalar-lerobot).
+Configure o LeRobot usando o [Guia de início rápido do SO-ARM](/pt-br/lerobot_so100m_new/#instalar-LeRobot).
 
 </div>
 </section>
@@ -268,7 +270,7 @@ cp $CAL_DIR/teleoperators/so_leader/my_awesome_leader_arm4.json \
 <span id="safety-tips" aria-hidden="true" />
 
 :::caution Dicas de segurança
-Antes da teleoperação, fixe os braços, desobstrua a área de trabalho e verifique se cada líder controla o seguidor correspondente.
+Antes da teleoperação, fixe os braços, desobstrua o espaço de trabalho e verifique se cada líder controla o seguidor correspondente.
 :::
 
 <span id="21-without-camera" aria-hidden="true" />
@@ -413,7 +415,7 @@ lerobot-record \
 
 | Opção | Significado |
 | --- | --- |
-| `--dataset.num_episodes` | Número de episódios a gravar nesta execução. |
+| `--dataset.num_episodes` | Número de episódios a serem gravados nesta execução. |
 | `--dataset.episode_time_s` | Duração de cada gravação, em segundos. |
 | `--dataset.reset_time_s` | Tempo de reinicialização entre gravações, em segundos. |
 | `--dataset.fps` | Taxa de quadros da gravação. |
@@ -472,7 +474,7 @@ Os índices dos episódios começam em 0, portanto `24` se refere à 25ª grava�
 #### Excluir um episódio específico
 
 :::caution
-O exemplo abaixo sobrescreve o conjunto de dados no mesmo local e salva uma cópia dos dados anteriores em um diretório cujo nome termina em `_old`. Para manter o conjunto de dados original, use [Salvar como um novo conjunto de dados](/pt-br/lerobot_dataset_tool/#excluir-episódios).
+O exemplo abaixo reescreve o conjunto de dados no mesmo local e salva uma cópia dos dados anteriores em um diretório terminado em `_old`. Para manter o conjunto de dados original, use [Salvar como um novo conjunto de dados](/pt-br/lerobot_dataset_tool/#excluir-episódios).
 :::
 
 ```bash
@@ -538,7 +540,7 @@ lerobot-train \
 | `--steps` | Número de etapas de treinamento. Os comandos mostram valores de exemplo. |
 | `--output_dir` | Diretório para os resultados do treinamento. |
 
-Os exemplos usam os padrões do ACT, incluindo `chunk_size=100` e `dim_model=512`.
+Os exemplos usam os valores padrão do ACT, incluindo `chunk_size=100` e `dim_model=512`.
 
 ## 5. Implantação em robô real
 
@@ -566,8 +568,8 @@ lerobot-rollout \
     right_wrist: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30}
   }' \
   --dataset.no_stamp=true \
-  --dataset.repo_id=seeed_eval/eval_bimanual_so101_task8 \
-  --dataset.root=seeed_eval/eval_bimanual_so101_task8 \
+  --dataset.repo_id=seeed_eval/rollout_bimanual_so101_task8 \
+  --dataset.root=seeed_eval/rollout_bimanual_so101_task8 \
   --dataset.push_to_hub=false \
   --dataset.num_episodes=10 \
   --dataset.single_task="Pick the cube with left arm and hand it to right arm" \
@@ -598,7 +600,7 @@ lerobot-rollout \
     right_wrist: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30}
   }' \
   --dataset.no_stamp=true \
-  --dataset.repo_id=${HF_USER}/eval_bimanual_so101_task \
+  --dataset.repo_id=${HF_USER}/rollout_bimanual_so101_task \
   --dataset.push_to_hub=true \
   --dataset.num_episodes=10 \
   --dataset.single_task="Pick the cube with left arm and hand it to right arm" \
@@ -613,12 +615,12 @@ lerobot-rollout \
 
 ## 6. Perguntas frequentes
 
-| Problema                                                                   | Causa                                                                         | Solução                                                                                                                                                                 |
+| Problema | Causa | Solução |
 | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| A teleoperação solicita uma nova calibração                                      | `bi_so_follower` não encontra arquivos de calibração com os sufixos `_left` / `_right` | Recalibre com IDs que contenham `_left` / `_right` ou copie os arquivos de calibração existentes                                                                                    |
-| O braço líder não pode ser movido manualmente                                        | O torque do braço líder não está desativado                                                 | Recalibre ou verifique os motores                                                                                                                                          |
-| "O diretório já existe" ao continuar a gravação                      | `--resume=true` não foi adicionado                                                 | Adicione `--resume=true` ao comando `lerobot-record`                                                                                                                       |
-| Os braços esquerdo e direito estão trocados                                           | Erro na configuração das portas                                                      | Troque `left_arm_config.port` e `right_arm_config.port`                                                                                                                   |
-| Conjunto de dados não encontrado durante o treinamento                                         | `root` não foi especificado para o conjunto de dados local                                | Adicione `--dataset.root=./datasets/xxx` durante o treinamento                                                                                                                       |
-| O conjunto de dados é enviado automaticamente                                         | `push_to_hub=false` não foi definido                                               | Adicione `--dataset.push_to_hub=false` durante a gravação                                                                                                                        |
-| Encerra com `You must add one or several frames before calling add_episode` | Encerrou durante a fase de reinicialização; o episódio atual não tem quadros              | Não afeta os dados já gravados; continue a gravação com `--resume=true`; o código atual corrigiu esse cenário e episódios vazios serão ignorados automaticamente |
+| A teleoperação solicita uma nova calibração | `bi_so_follower` não encontra arquivos de calibração com os sufixos `_left` / `_right` | Calibre novamente com IDs que contenham `_left` / `_right` ou copie os arquivos de calibração existentes |
+| O braço líder não pode ser movido manualmente | O torque do líder não está desativado | Calibre novamente ou verifique os motores |
+| "O diretório já existe" ao continuar a gravação | `--resume=true` não foi adicionado | Adicione `--resume=true` ao comando `lerobot-record` |
+| Os braços esquerdo e direito estão trocados | Erro na configuração das portas | Troque `left_arm_config.port` e `right_arm_config.port` |
+| Conjunto de dados não encontrado durante o treinamento | `root` não foi especificado para o conjunto de dados local | Adicione `--dataset.root=./datasets/xxx` durante o treinamento |
+| O conjunto de dados é enviado automaticamente | `push_to_hub=false` não foi definido | Adicione `--dataset.push_to_hub=false` durante a gravação |
+| Encerra com `You must add one or several frames before calling add_episode` | Encerrou durante a fase de reinicialização, o episódio atual não tem quadros | Não afeta os dados já gravados; continue a gravação com `--resume=true`; o código atual corrigiu esse cenário e episódios vazios serão ignorados automaticamente |
