@@ -2575,17 +2575,33 @@ export const multimodalList = [
 export const physicalAIList = [
   {
     "name": {
-      "en": "Accelerate pi0.5 with FlashRT on reComputer J501"
+      "en": "Accelerate pi0.5 with FlashRT on reComputer J501",
+      "zh": "在 reComputer J501 上使用 FlashRT 加速 pi0.5",
+      "ja": "reComputer J501 で FlashRT を使用して pi0.5 を高速化",
+      "es": "Acelera pi0.5 con FlashRT en reComputer J501",
+      "pt": "Acelere o pi0.5 com FlashRT no reComputer J501"
     },
     "img": "https://files.seeedstudio.com/wiki/other/faster-pi-0.5-cover.png",
     "URL": {
-      "en": "https://wiki.seeedstudio.com/accelerate_pi05_flashrt_recomputer_j501"
+      "en": "https://wiki.seeedstudio.com/accelerate_pi05_flashrt_recomputer_j501",
+      "zh": "https://wiki.seeedstudio.com/cn/accelerate_pi05_flashrt_recomputer_j501",
+      "ja": "https://wiki.seeedstudio.com/ja/accelerate_pi05_flashrt_recomputer_j501",
+      "es": "https://wiki.seeedstudio.com/es/accelerate_pi05_flashrt_recomputer_j501",
+      "pt": "https://wiki.seeedstudio.com/pt-br/accelerate_pi05_flashrt_recomputer_j501"
     },
     "category": {
-      "en": []
+      "en": [],
+      "zh": [],
+      "ja": [],
+      "es": [],
+      "pt": []
     },
     "description": {
-      "en": "Explore pi0.5 inference on reComputer J501: about 12 Hz with FlashRT INT8 frame caching in the upstream Orin reference, alongside 5.80 Hz BF16 measured locally on JetPack 7.2 and comparisons with PKU optimized pipelines."
+      "en": "Explore pi0.5 inference on reComputer J501: about 12 Hz with FlashRT INT8 frame caching in the upstream Orin reference, alongside 5.80 Hz BF16 measured locally on JetPack 7.2 and comparisons with PKU optimized pipelines.",
+      "zh": "探索 reComputer J501 上的 pi0.5 推理：上游 Orin 参考配置使用 FlashRT INT8 帧缓存达到约 12 Hz，本地 JetPack 7.2 上测得 BF16 达到 5.80 Hz，并与北京大学优化流水线进行比较。",
+      "ja": "reComputer J501 での pi0.5 推論を紹介します。上流の Orin リファレンスでは FlashRT INT8 のフレームキャッシュにより約 12 Hz、JetPack 7.2 でのローカル測定では BF16 で 5.80 Hz を達成し、PKU の最適化パイプラインとも比較します。",
+      "es": "Explora la inferencia de pi0.5 en reComputer J501: unos 12 Hz con caché de fotogramas FlashRT INT8 en la referencia original de Orin, junto con 5.80 Hz BF16 medidos localmente en JetPack 7.2 y comparaciones con los flujos optimizados de PKU.",
+      "pt": "Explore a inferência do pi0.5 no reComputer J501: cerca de 12 Hz com cache de quadros INT8 do FlashRT na referência original do Orin, além de 5,80 Hz em BF16 medidos localmente no JetPack 7.2 e comparações com pipelines otimizados da PKU."
     },
     "lastUpdated": "12/14/2026",
     "author": "Dayu"
