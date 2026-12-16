@@ -10,7 +10,7 @@ import {cameras, interfaceOptions, platformOptions} from './cameraData';
 import {wikiResourceGroups, specificationResources} from './cameraResources';
 import {getLangFromPathname} from '../jetson/selection/locale';
 import {
-  bestForText, cameraT, fieldText, localizeChoices, localizeWikiHref, presentInsights, showCompareReason,
+  bestForText, cameraT, fieldText, localizeChoices, localizeWikiHref, nameText, presentInsights, showCompareReason,
   showDistance, showDistanceExplanation, showFov, showFrameRate, showIdealRange, showImage, showKeyFact, showWorkingRange, wikiField,
 } from './i18n';
 import {
@@ -28,18 +28,20 @@ function FilterSelect({label, filterKey, filters, onChange, options, hint, note}
     onChange={(value) => onChange(filterKey, value)} hint={hint} note={note} />;
 }
 
-function ProductImage({camera, thumbnail = false, t}) {
+function ProductImage({camera, thumbnail = false, lang, t}) {
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [camera.imageUrl]);
-  return failed ? <span className={styles.imageError} role="img" aria-label={t('imageUnavailableFor', {name: camera.name})}>{t('imageUnavailable')}</span>
-    : <img src={camera.imageUrl} alt={t('cameraAlt', {name: camera.name})} loading="lazy" style={thumbnail ? {objectFit: camera.cardImageFit} : undefined} onClick={(event) => event.stopPropagation()} onError={() => setFailed(true)} />;
+  const name = nameText(camera, lang);
+  return failed ? <span className={styles.imageError} role="img" aria-label={t('imageUnavailableFor', {name})}>{t('imageUnavailable')}</span>
+    : <img src={camera.imageUrl} alt={t('cameraAlt', {name})} loading="lazy" style={thumbnail ? {objectFit: camera.cardImageFit} : undefined} onClick={(event) => event.stopPropagation()} onError={() => setFailed(true)} />;
 }
 
 function CompareChoice({camera, selected, onToggle, lang, t}) {
   const checked = selected.some(({id}) => id === camera.id);
   const reason = showCompareReason(camera, selected, lang);
-  return <label className={`${styles.compareChoice} ${reason ? styles.choiceDisabled : ''}`} title={reason || t('compareNamed', {name: camera.name})}>
-    <input type="checkbox" checked={checked} disabled={Boolean(reason)} onChange={() => onToggle(camera)} aria-label={t('compareNamed', {name: camera.name})} aria-describedby="camera-comparison-help" />
+  const name = nameText(camera, lang);
+  return <label className={`${styles.compareChoice} ${reason ? styles.choiceDisabled : ''}`} title={reason || t('compareNamed', {name})}>
+    <input type="checkbox" checked={checked} disabled={Boolean(reason)} onChange={() => onToggle(camera)} aria-label={t('compareNamed', {name})} aria-describedby="camera-comparison-help" />
     <span>{checked ? t('selected') : t('compare')}</span>
   </label>;
 }
@@ -48,11 +50,12 @@ function ProductCard({camera, selected, onToggle, onOpen, distance, lang, t}) {
   const depth = camera.output === 'depth';
   const reason = depth && showDistanceExplanation(camera, distance, true, lang);
   const fov = depth ? camera.specs.depthFov : camera.specs.imageFov;
+  const name = nameText(camera, lang);
   return <article className={styles.card} data-camera-id={camera.id}>
-    <div className={styles.media}><ProductImage camera={camera} thumbnail t={t} /></div>
+    <div className={styles.media}><ProductImage camera={camera} thumbnail lang={lang} t={t} /></div>
     <div className={styles.cardBody}>
       <div className={styles.cardMeta}><span>{t(`connection.${camera.connection}`)}</span><span>{t(`output.${camera.output}`)}</span></div>
-      <h3 title={camera.name}>{camera.name}</h3>
+      <h3 title={name}>{name}</h3>
       <dl className={styles.cardSpecs}>
         <div><dt>{depth ? t('idealRange') : camera.specs.image.perEye ? t('rgbPerEye') : t('rgbResolution')}</dt><dd>{depth ? showIdealRange(camera.specs.range, lang) : showImage({...camera.specs.image, perEye: false}, lang)}</dd></div>
         <div><dt>{depth ? t('depthFov') : t('imageFov')}</dt><dd>{showFov(fov, lang)}</dd></div>
@@ -60,7 +63,7 @@ function ProductCard({camera, selected, onToggle, onOpen, distance, lang, t}) {
       {depth ? <p className={styles.streamSummary}><strong>{t('depthStream', {image: showImage(camera.specs.depth, lang)})}</strong><span>{t('rgbStream', {image: showImage(camera.specs.image, lang)})}</span></p> : <p className={styles.keyFact}>{showKeyFact(camera, lang)}</p>}
       {reason && <p className={styles.distanceReason}>{reason}</p>}
       <div className={styles.cardActions}>
-        <button type="button" className={styles.detailButton} onClick={onOpen} aria-label={t('detailsFor', {name: camera.name})}>{t('details')}</button>
+        <button type="button" className={styles.detailButton} onClick={onOpen} aria-label={t('detailsFor', {name})}>{t('details')}</button>
         <CompareChoice camera={camera} selected={selected} onToggle={onToggle} lang={lang} t={t} />
       </div>
     </div>
@@ -101,7 +104,7 @@ function ResourceLinks({camera, lang, t}) {
 function WikiGuides({camera, compact = false, headingRef, lang, t}) {
   const groups = wikiResourceGroups(camera);
   if (!groups.length) return null;
-  return <section className={`${styles.wikiGuides} ${compact ? styles.wikiGuidesCompact : ''}`} aria-label={t('wikiFor', {name: camera.name})}>
+  return <section className={`${styles.wikiGuides} ${compact ? styles.wikiGuidesCompact : ''}`} aria-label={t('wikiFor', {name: nameText(camera, lang)})}>
     {!compact && <><h3 id="camera-wiki-title" ref={headingRef} tabIndex={-1}>{t('wikiJump')}</h3><p className={styles.specNote}>{t('wikiIntro')}</p></>}
     {groups.map(({id, links}) => <div key={id}>
       <h4>{t(`wiki.${id}`)}</h4>
@@ -120,7 +123,7 @@ function ComparisonPicker({camera, platform, application, selected, onToggle, di
     </div>
     <div className={styles.pickerSelection} aria-live="polite">
       <span>{t('selectedCount', {n: selected.length, limit: COMPARISON_LIMIT})}</span>
-      {selected.map((item) => <button type="button" key={item.id} onClick={() => onToggle(item)} aria-label={t('removeNamed', {name: item.name})}>{item.name}<span aria-hidden="true">×</span></button>)}
+      {selected.map((item) => <button type="button" key={item.id} onClick={() => onToggle(item)} aria-label={t('removeNamed', {name: nameText(item, lang)})}>{nameText(item, lang)}<span aria-hidden="true">×</span></button>)}
     </div>
     {selected.length === COMPARISON_LIMIT && <p className={styles.compareHelp}>{t('twoSelected')}</p>}
     <div className={styles.pickerGrid}>
@@ -128,9 +131,9 @@ function ComparisonPicker({camera, platform, application, selected, onToggle, di
         const checked = selected.some(({id}) => id === item.id);
         const reason = showCompareReason(item, selected, lang);
         return <label key={item.id} className={`${styles.pickerCamera} ${reason ? styles.choiceDisabled : ''}`} title={reason || undefined}>
-          <span className={styles.pickerImage}><ProductImage camera={item} t={t} /></span>
-          <span className={styles.pickerCameraText}><strong>{item.name}</strong><small>{t(`connection.${item.connection}`)} · {showImage(item.specs.image, lang)}</small><small>{showKeyFact(item, lang)}</small>{distance && item.output === 'depth' && <small>{showDistanceExplanation(item, distance, false, lang)}</small>}</span>
-          <input type="checkbox" checked={checked} disabled={Boolean(reason)} aria-label={t('compareNamed', {name: item.name})} aria-describedby="camera-picker-help" onChange={() => onToggle(item)} />
+          <span className={styles.pickerImage}><ProductImage camera={item} lang={lang} t={t} /></span>
+          <span className={styles.pickerCameraText}><strong>{nameText(item, lang)}</strong><small>{t(`connection.${item.connection}`)} · {showImage(item.specs.image, lang)}</small><small>{showKeyFact(item, lang)}</small>{distance && item.output === 'depth' && <small>{showDistanceExplanation(item, distance, false, lang)}</small>}</span>
+          <input type="checkbox" checked={checked} disabled={Boolean(reason)} aria-label={t('compareNamed', {name: nameText(item, lang)})} aria-describedby="camera-picker-help" onChange={() => onToggle(item)} />
         </label>;
       })}
     </div>
@@ -164,7 +167,7 @@ function CameraDialog({dialogRef, bodyRef, headingRef, view, platform, applicati
   return <dialog ref={dialogRef} className={styles.dialog} aria-labelledby="camera-dialog-title" onClose={onClose} onKeyDown={keepFocusInside} onClick={(event) => {if (event.target === event.currentTarget) event.currentTarget.close();}}>
     {view && <div className={styles.dialogShell}>
       <header className={styles.dialogHeader}>
-        <div><span className={styles.eyebrow}>{isComparison || isPicker ? t('sideBySide') : `${t(`connection.${camera.connection}`)} · ${t(`output.${camera.output}`)}`}</span><h2 id="camera-dialog-title" ref={headingRef} tabIndex={-1}>{isComparison ? t('compareCameras', {n: selected.length}) : isPicker ? t('chooseCameras') : camera.name}</h2></div>
+        <div><span className={styles.eyebrow}>{isComparison || isPicker ? t('sideBySide') : `${t(`connection.${camera.connection}`)} · ${t(`output.${camera.output}`)}`}</span><h2 id="camera-dialog-title" ref={headingRef} tabIndex={-1}>{isComparison ? t('compareCameras', {n: selected.length}) : isPicker ? t('chooseCameras') : nameText(camera, lang)}</h2></div>
         <button type="button" className={styles.closeButton} onClick={() => dialogRef.current?.close()} aria-label={t('closeDialog')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
       </header>
       <div className={styles.dialogBody} ref={bodyRef}>
@@ -172,7 +175,7 @@ function CameraDialog({dialogRef, bodyRef, headingRef, view, platform, applicati
           <p className={styles.compareHelp}>{t('compareLegend')}</p>
           {selected[0]?.output === 'depth' && <p className={styles.compareHelp}>{t('compareDepthNote')}</p>}
           <div className={styles.compareScroll} role="region" aria-label={t('comparisonRegion')} tabIndex={0}>
-            <table><thead><tr><th scope="col">{t('specification')}</th>{selected.map((item) => <th scope="col" key={item.id}><span>{item.name}</span><small>{t(`connection.${item.connection}`)}</small><button type="button" className={styles.textButton} onClick={() => onDetails(item)}>{t('details')}</button></th>)}</tr></thead>
+            <table><thead><tr><th scope="col">{t('specification')}</th>{selected.map((item) => <th scope="col" key={item.id}><span>{nameText(item, lang)}</span><small>{t(`connection.${item.connection}`)}</small><button type="button" className={styles.textButton} onClick={() => onDetails(item)}>{t('details')}</button></th>)}</tr></thead>
               <tbody>{rows.map(({key, label, value}) => <tr key={key}><th scope="row">{label}{insights.notes[key] && <small>{insights.notes[key]}</small>}</th>{selected.map((item) => {
                 const badges = insights.badges[item.id]?.[key] || [];
                 return <td key={item.id} className={badges.length ? styles.compareWinner : undefined}><span className={badges.length ? styles.compareValue : undefined}>{value(item)}</span>{badges.map((badge) => <span className={styles.compareBadge} key={badge}>{badge}</span>)}</td>;
@@ -184,7 +187,7 @@ function CameraDialog({dialogRef, bodyRef, headingRef, view, platform, applicati
           </div>
         </> : camera && <div className={styles.detailLayout}>
           <aside className={styles.detailOverview}>
-            <div className={styles.detailMedia}><ProductImage camera={camera} t={t} /></div>
+            <div className={styles.detailMedia}><ProductImage camera={camera} lang={lang} t={t} /></div>
             <div className={styles.detailActions}>
               {camera.bazaarUrl && <a className={styles.buyButton} href={camera.bazaarUrl} target="_blank" rel="noopener noreferrer">{t('getOneNow')} <span aria-hidden="true">↗</span></a>}
               <button type="button" className={styles.detailButton} disabled={Boolean(compareReason)} onClick={() => onPick(camera)}>{t('compareWith')}</button>
@@ -363,7 +366,7 @@ export default function CameraSelector() {
     </section>
 
     {selected.length > 0 && <aside ref={trayRef} className={styles.compareTray} aria-label={t('trayLabel')}>
-      <div className={styles.traySelection}><strong>{t('selectedCount', {n: selected.length, limit: COMPARISON_LIMIT})}</strong><div className={styles.trayItems}>{selected.map((camera) => <button type="button" key={camera.id} onClick={() => toggleCompare(camera)} aria-label={t('removeNamed', {name: camera.name})}><span>{camera.name}{!matchesApplication(camera, filters.application) && <small>{t('outsideApplication')}</small>}{filters.distance && camera.output === 'depth' && distanceMatch(camera, filters.distance) !== 'match' && <small>{t('outsideDistance')}</small>}</span><span aria-hidden="true">×</span></button>)}</div></div>
+      <div className={styles.traySelection}><strong>{t('selectedCount', {n: selected.length, limit: COMPARISON_LIMIT})}</strong><div className={styles.trayItems}>{selected.map((camera) => <button type="button" key={camera.id} onClick={() => toggleCompare(camera)} aria-label={t('removeNamed', {name: nameText(camera, lang)})}><span>{nameText(camera, lang)}{!matchesApplication(camera, filters.application) && <small>{t('outsideApplication')}</small>}{filters.distance && camera.output === 'depth' && distanceMatch(camera, filters.distance) !== 'match' && <small>{t('outsideDistance')}</small>}</span><span aria-hidden="true">×</span></button>)}</div></div>
       <div className={styles.trayActions}><button type="button" className={styles.textButton} onClick={() => setSelectedIds([])}>{t('clearSelection')}</button><button type="button" className={styles.primaryButton} disabled={selected.length < 2} onClick={openCompare}>{selected.length < 2 ? t('chooseOneMore') : t('compareCount', {n: selected.length})}</button></div>
     </aside>}
     <CameraDialog dialogRef={dialogRef} bodyRef={bodyRef} headingRef={headingRef} view={view} platform={filters.platform} application={filters.application} distance={filters.distance} selected={selected} onToggle={toggleCompare} onPick={openPicker} onClear={() => setSelectedIds([])} onCompare={openCompare} onDetails={openDetails} onClose={handleClose} lang={lang} t={t} />
