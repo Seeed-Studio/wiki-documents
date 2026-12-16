@@ -27,6 +27,7 @@ const excludedPaths = [
   path.join(docsDirectory, 'Contribution', 'Fusion'), // 10.21 排除 Fusion 目录
   path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'SO_ARM101', 'Courses', 'SO_ARM_Tutorial'), // 10.19 排除 SO_ARM_Tutorial 目录
   path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'SO_ARM101', 'Courses'), // 11.16 排除 SO_ARM101 课程目录
+  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'Mobile_Robot_Full_Stack_Course'), //12.15 排除 Mobile_Robot_Full_Stack_Course 目录
 
   // 排除指定文档
   path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'reComputer_Jetson_Series', 'reComputer_Mini_J40_V2', 'reComputer_Mini_J401_V2_Applications.md'), //12.07
@@ -37,6 +38,10 @@ const excludedPaths = [
   path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'reComputer_Jetson_Series', 'reComputer_J601', 'reComputer_J601_Hardware_and_Interface_Usage.md'), //12.03
   path.join(docsDirectory, 'Network', 'LoRa_Wio_Series', 'Wio-LR2021_Dev_Kit', 'Development with Zephyr', 'Wio-LR2021_Dev_Kit_Zephyr_Peripheral_Samples.md'), //11.26
   path.join(docsDirectory, 'Network', 'LoRa_Wio_Series', 'Wio-LR2021_Dev_Kit', 'Development with Zephyr', 'Wio-LR2021_Dev_Kit_Zephyr_Radio_Samples.md'), //11.26
+  path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'Lerobot', 'SO101_More_Projects.md'), //12.15
+  path.join(docsDirectory, 'Sensor', 'SeeedStudio_XIAO', 'SeeedStudio_XIAO_CH32X035', 'xiao-ch32x035-getting-started.md'), //12.15
+  path.join(docsDirectory, 'Sensor', 'SeeedStudio_XIAO', 'SeeedStudio_XIAO_CH32X035', 'xiao-ch32x035-pin-multiplexing.md'), //12.15
+  path.join(docsDirectory, 'Sensor', 'SeeedStudio_XIAO', 'SeeedStudio_XIAO_CH32X035', 'xiao-ch32x035-platformio.md'), //12.15
 ];
 
 // 语言目录/文件名前缀映射（语言 docs 在 sites/<lang>/docs 下）

@@ -1,15 +1,15 @@
 ---
-description: Explore o ZephCore, um firmware MeshCore baseado em Zephyr, em dispositivos LoRa mesh da Seeed Studio.
+description: Explore o ZephCore, um firmware MeshCore baseado em Zephyr, em dispositivos de rede mesh LoRa da Seeed Studio.
 title: Desenvolvimento com Zephyr
 keywords:
   - ZephCore
   - Zephyr RTOS
   - MeshCore
-  - LoRa mesh
-image: https://files.seeedstudio.com/wiki/SenseCAP/zephcore/Zephcorephoto.png" 
+  - rede mesh LoRa
+image: https://files.seeedstudio.com/wiki/SenseCAP/zephcore/Zephcorephoto.png"
 slug: /zephcore_getting_started_x1
 sku: 100087698
-sidebar_position: 3
+sidebar_position: 2
 last_update:
   date: 11/24/2026
   author: Michelle Huang

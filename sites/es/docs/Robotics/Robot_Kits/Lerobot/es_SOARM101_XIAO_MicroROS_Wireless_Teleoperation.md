@@ -1,7 +1,9 @@
 ---
 description: Crea un enlace inalámbrico de teleoperación ROS 2 de baja latencia para un SO-ARM101 seguidor mediante el adaptador de servos de bus XIAO ESP32-C3 y micro-ROS sobre Wi-Fi UDP.
-title: Teleoperación inalámbrica de SO-Arm con XIAO
+title: Teleoperación inalámbrica de SO-101 con XIAO
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - SO-ARM101
   - XIAO ESP32-C3
   - micro-ROS

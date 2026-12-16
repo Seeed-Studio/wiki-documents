@@ -1,7 +1,9 @@
 ---
 description: この Wiki では、NVIDIA Jetson Thor の使い方を紹介し、Thor 上で AI およびロボティクスプロジェクトをデプロイするためのワークフロー例を提供します。詳細なステップバイステップの手順とリファレンスドキュメントも併せて提供します。
-title: SO-ARM と Isaac GR00T N1.5
+title: SO-101 と Isaac GR00T N1.5
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - Thor
   - ロボティクス
   - Seeed

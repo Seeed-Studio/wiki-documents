@@ -1,23 +1,23 @@
 ---
-description: Este guia explica como enviar imagens reconstruídas por IA via MeshCore usando compressão de imagem com taxa de bits ultrabaixa.
-title: Transmissão de Imagens
+description: Este guia explica como enviar imagens reconstruídas por IA pela rede MeshCore usando compressão de imagens com taxa de bits ultrabaixa.
+title: Transmissão de imagens
 keywords:
   - MeshCore
   - MeshCore Open
   - MeshTracker X1
-  - Image Transmission
-  - AI Image Compression
-  - LoRa Mesh
+  - Transmissão de imagens
+  - Compressão de imagens por IA
+  - Rede mesh LoRa
   - AEIC-SE
 image: https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshCoreOpen/MeshCoreOpen_X1.png
 slug: /meshcore_ai_image_transmission_x1
 sku: 100087698
-sidebar_position: 2
+sidebar_position: 4
 last_update:
   date: 9/19/2026
   author: Michelle Huang
 createdAt: 2026-09-19T00:00:00.000Z
-updatedAt: '2026-09-24'
+updatedAt: '2026-11-24'
 url: https://wiki.seeedstudio.com/pt-br/meshcore_ai_image_transmission_x1/
 ---
 

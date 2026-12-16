@@ -1,7 +1,9 @@
 ---
 description: 'Como treinar uma política bimanual (de dois braços) SO-ARM com LeRobot: calibre quatro braços, faça a teleoperação, grave conjuntos de dados, treine ACT e implante nos robôs reais.'
-title: Teleoperação bimanual SO-Arm
+title: Teleoperação bimanual SO-101
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - LeRobot
   - SO-ARM
   - Braço duplo
