@@ -1,7 +1,7 @@
 ---
 description: "Seeed SO-101 を LeRobot でセットアップします。組み立てとキャリブレーションから、遠隔操作、データ収集、学習までを解説します。このガイドでは、SO-100 にも適用できる手順を紹介します。"
 title: "LeRobot で Seeed SO-101 を使い始める"
-keywords: ["Seeed SO-101","lerobot SO-101","Lerobot","Huggingface","アーム","ロボティクス"]
+keywords: ["Seeed SO-101","LeRobot SO-101","Lerobot","Huggingface","アーム","ロボティクス"]
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_so100m_new
 aliases:
@@ -18,6 +18,7 @@ url: https://wiki.seeedstudio.com/ja/lerobot_so100m_new/
 ---
 
 import '/src/css/rebot-wiki-style.css';
+import So101CommunityShowcase from '@site/src/components/robotics/So101CommunityShowcase';
 import '/src/css/soarm101-pinocchio-style.css';
 import CodeBlock from '@theme/CodeBlock';
 import Tabs from '@theme/Tabs';
@@ -2734,6 +2735,14 @@ chunk_size_threshold の経験的な範囲は 0.5～0.7 です。調整時は 0.
 hf upload \${HF_USER}/act_so101_test\${CKPT} \\
   outputs/train/act_so101_test/checkpoints/\${CKPT}/pretrained_model`}
 </CodeBlock>
+
+</section>
+
+<section className="section-card" aria-labelledby="community-showcase">
+
+## Seeed SO-101 コミュニティ事例 {#community-showcase}
+
+<So101CommunityShowcase language="ja" />
 
 </section>
 

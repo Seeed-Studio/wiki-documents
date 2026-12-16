@@ -648,7 +648,6 @@ module.exports = (async () => {
             {
               type: 'dropdown',
               label: 'Participe',
-              to: 'https://www.seeedstudio.com/ranger-program',
               position: 'left',
               className: 'navbar_dorp_items',
               items: [
@@ -657,26 +656,12 @@ module.exports = (async () => {
                   to: 'https://www.seeedstudio.com/blog/affiliate-program/',
                 },
                 {
-                  label: 'Rangers',
-                  to: 'https://www.seeedstudio.com/ranger-program/',
-                },
-                {
                   label: 'Contribuidores',
                   to: '/contributors',
                 },
                 {
-                  label: 'Inscreva-se para Rangers',
-                  href:
-                    'https://docs.google.com/forms/d/e/1FAIpQLSdiAWHmRJqgVNTJyJDkzhufc1dygFyhWFyEtUTm-mrgSKaEgg/viewform',
-                },
-                {
                   label: 'Ir para as tarefas',
                   href: 'https://github.com/orgs/Seeed-Studio/projects/6',
-                },
-                {
-                  label: 'Saiba mais sobre os Rangers',
-                  href:
-                    'https://www.seeedstudio.com/blog/2023/09/15/join-the-seeed-ranger-program-empowering-developers-and-building-communities/',
                 },
                 {
                   label: 'Saiba mais sobre os contribuidores',
@@ -861,7 +846,7 @@ module.exports = (async () => {
         },
         announcementBar: {
           id: 'support_us',
-          content: '<span id="announcement-text">Colabore com a Seeed - <a target="_blank" href="https://www.seeedstudio.com/blog/affiliate-program/">Criadores</a>, <a target="_blank" href="https://www.seeedstudio.com/ranger-program/">Rangers</a> ou <a target="_blank" href="https://wiki.seeedstudio.com/contributors/">Contribuidores</a>, sempre existe um papel ideal para você!</span>',
+          content: '<span id="announcement-text">Colabore com a Seeed - <a target="_blank" href="https://www.seeedstudio.com/blog/affiliate-program/">Criadores</a> ou <a target="_blank" href="https://wiki.seeedstudio.com/contributors/">Contribuidores</a>, sempre existe um papel ideal para você!</span>',
           backgroundColor: '#013949',
           textColor: '#FFFFFF',
           isCloseable: false,
