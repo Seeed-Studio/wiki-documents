@@ -1,7 +1,7 @@
 ---
 description: "Configura Seeed SO-101 con LeRobot, desde el montaje y la calibración hasta la teleoperación, la recopilación de datos y el entrenamiento. La guía también cubre los pasos aplicables al SO-100."
 title: "Primeros pasos con Seeed SO-101 en LeRobot"
-keywords: ["Seeed SO-101","lerobot SO-101","Lerobot","Huggingface","Brazo","Robótica"]
+keywords: ["Seeed SO-101","LeRobot SO-101","Lerobot","Huggingface","Brazo","Robótica"]
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_so100m_new
 aliases:
@@ -18,6 +18,7 @@ url: https://wiki.seeedstudio.com/es/lerobot_so100m_new/
 ---
 
 import '/src/css/rebot-wiki-style.css';
+import So101CommunityShowcase from '@site/src/components/robotics/So101CommunityShowcase';
 import '/src/css/soarm101-pinocchio-style.css';
 import CodeBlock from '@theme/CodeBlock';
 import Tabs from '@theme/Tabs';
@@ -2734,6 +2735,14 @@ También puedes subir puntos de control intermedios con:
 hf upload \${HF_USER}/act_so101_test\${CKPT} \\
   outputs/train/act_so101_test/checkpoints/\${CKPT}/pretrained_model`}
 </CodeBlock>
+
+</section>
+
+<section className="section-card" aria-labelledby="community-showcase">
+
+## Muestra comunitaria de Seeed SO-101 {#community-showcase}
+
+<So101CommunityShowcase language="es" />
 
 </section>
 
