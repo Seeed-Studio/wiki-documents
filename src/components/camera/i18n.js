@@ -1172,6 +1172,23 @@ export function bestForText(camera, lang) {
   return bestForCopy[camera.id]?.[lang] ?? camera.bestFor;
 }
 
+// Camera names are brand names and stay untranslated. The English guide uses
+// the standalone RealSense name; other language pages keep the previous label
+// until their pages are updated.
+export const nameCopy = {
+  d435i: text(
+    "Intel RealSense D435i",
+    "Intel RealSense D435i",
+    "Intel RealSense D435i",
+    "Intel RealSense D435i",
+  ),
+};
+
+export function nameText(camera, lang) {
+  if (!camera || !lang || lang === "en") return camera?.name;
+  return nameCopy[camera.id]?.[lang] ?? camera.name;
+}
+
 export const wikiCopy = {};
 const wiki = (url, title, note) => {
   wikiCopy[url] = { title, note };
