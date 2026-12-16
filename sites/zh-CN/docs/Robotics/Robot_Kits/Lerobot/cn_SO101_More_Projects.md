@@ -21,7 +21,7 @@ import {So101Demos, So101Resources} from '@site/src/components/robotics/So101Mor
 
 <div className="rebot-page soarm-guide">
 
-看看社区如何用 SO-101 跟随目标点、下井字棋和还原魔方，也可以跟着教程上手 MuJoCo 或组装真机。履带小车、停乒乓球和滑杆扩展见[入门教程的社区案例](./cn_Lerobot_SO100Arm_New.md#community-showcase)。
+看看社区如何用 SO-101 跟随目标点、下井字棋和还原魔方，也可以跟着教程上手 MuJoCo 或组装真机。履带小车、停乒乓球和滑杆扩展见[入门教程的社区案例](/cn/lerobot_so100m_new#community-showcase)。
 
 <section className="section-card" aria-labelledby="community-demos">
 

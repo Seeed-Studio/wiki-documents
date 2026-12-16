@@ -23,7 +23,7 @@ import {So101Demos, So101Resources} from '@site/src/components/robotics/So101Mor
 
 <div className="rebot-page soarm-guide">
 
-See how the community uses the SO-101 to track moving targets, play tic-tac-toe, and solve a Rubik’s Cube. You can also try MuJoCo or follow a guide to build a physical arm. For the tracked rover, ping-pong ball balancing, and slider extension, see the [community showcase in the getting-started guide](./Lerobot_SO100Arm_New.md#community-showcase).
+See how the community uses the SO-101 to track moving targets, play tic-tac-toe, and solve a Rubik’s Cube. You can also try MuJoCo or follow a guide to build a physical arm. For the tracked rover, ping-pong ball balancing, and slider extension, see the [community showcase in the getting-started guide](/lerobot_so100m_new#community-showcase).
 
 <section className="section-card" aria-labelledby="community-demos">
 

@@ -1,7 +1,9 @@
 ---
 description: 'LeRobot を使用して両腕の SO-ARM ポリシーを学習する方法：4 本のアームのキャリブレーション、遠隔操作、データセットの記録、ACT の学習、実機へのデプロイを行います。'
-title: SO-Arm の両腕遠隔操作
+title: SO-101 の両腕遠隔操作
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - LeRobot
   - SO-ARM
   - 両腕
