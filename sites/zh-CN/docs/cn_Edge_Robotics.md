@@ -74,6 +74,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/cn/rebot_arm_b601_rs_isaacsim/"><span className="step-index">6</span><div><b>reBot-RS 与 Isaac Sim</b></div></a>
         <a className="step-card" href="/cn/rebot_arm_b601_rs_web_simulator_developer_guide/"><span className="step-index">7</span><div><b>reBot-RS Web控制系统：真机与 MuJoCo</b></div></a>
         <a className="step-card" href="/cn/wrc_demo_tutorial/"><span className="step-index">8</span><div><b>reBot-RS 与 Agent Claw</b></div></a>
+        <a className="step-card" href="/cn/rebot_arm_b601_rs_ping_pong/"><span className="step-index">9</span><div><b>reBot-RS 乒乓球</b></div></a>
       </div>
     </div>
     <div className="learning-group">
