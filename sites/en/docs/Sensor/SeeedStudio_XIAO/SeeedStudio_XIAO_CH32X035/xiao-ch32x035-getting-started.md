@@ -14,6 +14,9 @@ last_update:
   author: Seraphina
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Getting Started with Seeed Studio XIAO CH32X035
 
 <div style={{textAlign: 'center'}}>
@@ -142,22 +145,42 @@ If this is your first time using Arduino, we highly recommend you to refer to [G
 
 - **Step 4.** Install the WCH core and add XIAO board support.
 
-    Open **Tools > Board > Boards Manager...**, search for **CH32**, and install the **1.0.8-dev.1** version of WCH's **CH32 MCU EVT Boards**.
+    Open **Tools > Board > Boards Manager...**, search for **CH32**, and install WCH's **CH32 MCU EVT Boards**.
 
-    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-02-arduino-wch-board-package.png" alt="CH32 MCU EVT Boards version 1.0.8-dev.1 installed in Arduino IDE" style={{width:560, maxWidth:'100%', height:'auto'}}/></div>
 
 :::note
 
-While XIAO CH32X035 support is under review for inclusion in the WCH Arduino core, you can use this package to add board support on Windows. After installing WCH core `1.0.8-dev.1`, follow the steps below.
+While XIAO CH32X035 support is under review for inclusion in the WCH Arduino core, you can use this package to add board support. Before running the script, install version `1.0.8-dev.4` of WCH’s **CH32 MCU EVT Boards** package from **Boards Manager** in Arduino IDE. Once the core is installed, follow the steps below for your operating system.
 
-1. Close Arduino IDE. Download the [XIAO CH32X035 Arduino Support Package](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-arduino-support-v1.1.zip) and extract it.
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+1. Close Arduino IDE. Download and extract the [XIAO CH32X035 Arduino Support Package](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-arduino-support-v1.1.zip).
 2. Open PowerShell in the folder containing `install.ps1` and run:
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\install.ps1
    ```
 
-3. When the script finishes, reopen Arduino IDE and select **Seeed Studio XIAO CH32X035** from **Tools > Board**.
+</TabItem>
+<TabItem value="macos" label="macOS">
+
+1. Close Arduino IDE.
+2. Open Terminal and run the entire block below. It downloads the support package to `~/Downloads/XIAO-CH32X035`, extracts it, and runs the installer.
+
+   ```bash
+   dir="$HOME/Downloads/XIAO-CH32X035"
+   zip="$dir/xiao-ch32x035-arduino-support-v1.1.zip"
+   mkdir -p "$dir" &&
+     curl -fLsS 'https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-arduino-support-v1.1.zip' -o "$zip" &&
+     unzip -oq "$zip" -d "$dir" &&
+     bash "$dir/xiao-ch32x035-arduino-kit/install.sh"
+   ```
+
+</TabItem>
+</Tabs>
+
+When the script finishes, reopen Arduino IDE and select **Seeed Studio XIAO CH32X035** from **Tools > Board**.
 
 :::
 
@@ -175,7 +198,7 @@ Select **Seeed Studio XIAO CH32X035**, then check these settings in the **Tools*
 
 - **Flash layout:** `16K Bootloader (app at 0x4000)`
 - **Upload method:** `UF2`
-- **USB support:** Select `USB CDC Serial (default)`
+- **USB support (if available):** Select `USB CDC Serial (default)`
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-03-arduino-xiao-tools-settings.png" alt="XIAO CH32X035 selected in Arduino IDE with the 16K bootloader layout, UF2 upload method, and USB CDC Serial" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
 
@@ -183,7 +206,7 @@ Select **Seeed Studio XIAO CH32X035**, then check these settings in the **Tools*
 
 1. Disconnect the USB-C cable from the board.
 2. Hold **R (RESET)** while reconnecting the USB-C data cable. Release **R** when the computer shows the `XIAO035BOOT` drive.
-3. Once `XIAO035BOOT` appears in your file manager, click **Upload** in Arduino IDE.
+3. Once `XIAO035BOOT` appears in your file manager, click **Upload** in Arduino IDE. **Before uploading, make sure Python 3 is installed on your computer.**
 
    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-05-arduino-click-upload.png" alt="Upload button in the Arduino IDE toolbar" style={{width:850, maxWidth:'100%', height:'auto'}}/></div>
 
@@ -194,16 +217,16 @@ The **R** button has two functions: entering upload mode and restarting the curr
 1. **Enter upload mode**
    - **When USB-C is disconnected:** Hold **R** and plug in the USB-C cable. Release **R** when `XIAO035BOOT` appears.
 
-     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-06-hold-r-connect-usb-uf2-drive.gif" alt="Hold R while connecting USB-C to open the XIAO035BOOT drive" style={{width:760, maxWidth:'100%', height:'auto'}}/></div>
+     <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-06-hold-r-connect-usb-uf2-drive.gif" alt="Hold R while connecting USB-C to open the XIAO035BOOT drive" style={{width:560, maxWidth:'100%', height:'auto'}}/></div>
 
-   - **While a sketch is running:** Hold **R** for about 2 seconds, then release it when `XIAO035BOOT` appears. This method applies when the currently running sketch was flashed using the XIAO CH32 Arduino support package.
+   - **While a sketch is running:** Hold **R** for about 2 seconds, then release it when `XIAO035BOOT` appears. The running sketch must support entering upload mode with a long press of R.
 
-     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-06-hold-r-2s-uf2-drive.gif" alt="Hold R for about 2 seconds to open the XIAO035BOOT drive" style={{width:760, maxWidth:'100%', height:'auto'}}/></div>
+     <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-06-hold-r-2s-uf2-drive.gif" alt="Hold R for about 2 seconds to open the XIAO035BOOT drive" style={{width:560, maxWidth:'100%', height:'auto'}}/></div>
 
    Don't see the drive? See [What if I can't find XIAO035BOOT?](#xiao035boot-not-found).
 
 2. **Restart the current sketch**
-   - If the running sketch supports software reset, briefly press and release **R** to restart it.
+   - Briefly press and release **R** to restart the sketch.
 
 :::
 
