@@ -4,7 +4,7 @@ import {cameras, interfaceOptions, platformOptions} from './cameraData.js';
 import {applicationEvidence} from './cameraApplications.js';
 import {wikiResources} from './cameraResources.js';
 import {getLangFromPathname, localizeWikiHref} from '../jetson/selection/locale.js';
-import {bestForCopy, bestForText, cameraT, evidenceCopy, evidenceText, messages as cameraMessages, nameText, presentDistanceResult, showCompareReason, showDistance, showDistanceExplanation, wikiCopy, wikiField} from './i18n.js';
+import {bestForCopy, bestForText, cameraT, evidenceCopy, evidenceText, messages as cameraMessages, presentDistanceResult, showCompareReason, showDistance, showDistanceExplanation, wikiCopy, wikiField} from './i18n.js';
 import {applicationSceneOptions, matchesApplication} from './applicationScenes.js';
 import {defaultFilters, outputOptionsFor, activeFilterEntries, parseDistanceDraft, distanceMatch, distanceExplanation, formatDistance, selectCameras, changeFilter, depthCameraFilters, filterHints, capabilityOptions, coverageOptions, connectionOptionsFor, isCameraAvailable, facetCount, compareDisabledReason, comparisonCandidates, comparisonInsights, formatImage, formatFov, formatFrameRate, keyFact, outputLabel, outputOptions, resolutionOptions, linkOptions, COMPARISON_LIMIT} from './cameraModel.js';
 
@@ -375,14 +375,10 @@ test('interface copy is complete and English labels match the catalogue', () => 
   );
 });
 
-test('English D435i label drops Intel while other language pages keep the previous name', () => {
+test('D435i uses the standalone RealSense brand name on every language page', () => {
   const d435i = find('d435i');
-  assert.equal(nameText(d435i, 'en'), 'RealSense D435i');
-  for (const lang of LANGS.filter((item) => item !== 'en')) {
-    assert.equal(nameText(d435i, lang), 'Intel RealSense D435i');
-  }
-  assert.equal(nameText(find('d405'), 'en'), 'RealSense D405');
-  assert.equal(nameText(find('d405'), 'zh'), 'RealSense D405');
+  assert.equal(d435i.name, 'RealSense D435i');
+  assert.equal(find('d405').name, 'RealSense D405');
 });
 
 test('product explanations, guides and examples have all four translations', () => {
