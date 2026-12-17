@@ -263,7 +263,7 @@ $$
 
 El preentrenamiento usa $\lambda=1`. Ambos términos son errores cuadrados del campo de velocidades, en lugar de una suma directa de errores de píxeles y articulaciones. LeRobot además pondera por el tiempo de ruido y reduce el error de acción usando una máscara de canales válidos, por lo que los valores numéricos de la pérdida no pueden inferirse solo a partir de este coeficiente.
 
-**Cálculo didáctico:** Simplifica un latente a un número, con valor de datos 0.2 y ruido 1.0. En $s=0.5$, la entrada es 0.6 y la velocidad objetivo es `0.2−1.0=−0.8`. Con un modelo preciso, una actualización de Euler de $\Delta s=0.1` da `0.6+0.1×(−0.8)=0.52`; integrando hasta 1 se llega a 0.2. El flujo de acciones aprende su propia dirección bajo su condicionamiento y ruido. Aquí, $s$ es el progreso de generación, no el tiempo de ejecución transcurrido del robot.
+**Cálculo didáctico:** Simplifica un latente a un número, con valor de datos 0.2 y ruido 1.0. En $s=0.5$, la entrada es 0.6 y la velocidad objetivo es `0.2−1.0=−0.8`. Con un modelo preciso, una actualización de Euler de $\Delta s=0.1$ da `0.6+0.1×(−0.8)=0.52`; integrando hasta 1 se llega a 0.2. El flujo de acciones aprende su propia dirección bajo su condicionamiento y ruido. Aquí, $s$ es el progreso de generación, no el tiempo de ejecución transcurrido del robot.
 
 ### Teacher forcing: ¿qué historial es visible durante el entrenamiento?
 
