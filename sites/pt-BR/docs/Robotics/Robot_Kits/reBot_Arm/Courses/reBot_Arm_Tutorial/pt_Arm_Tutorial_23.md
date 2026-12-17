@@ -301,25 +301,25 @@ x \\ y \\ z
 t_x \\ t_y \\ t_z
 \end{pmatrix}
 =
-\begin{pmatrix]
+\begin{pmatrix}
 x + t_x \\ y + t_y \\ z + t_z
 \end{pmatrix}
 \qquad\Longleftrightarrow\qquad
-\begin{pmatrix]
+\begin{pmatrix}
 x' \\ y' \\ z' \\ 1
 \end{pmatrix}
 =
-\begin{pmatrix]
+\begin{pmatrix}
 1 & 0 & 0 & t_x \\
 0 & 1 & 0 & t_y \\
 0 & 0 & 1 & t_z \\
 0 & 0 & 0 & 1
 \end{pmatrix}
-\begin{pmatrix]
+\begin{pmatrix}
 x \\ y \\ z \\ 1
 \end{pmatrix}
 =
-\begin{pmatrix]
+\begin{pmatrix}
 x + t_x \\ y + t_y \\ z + t_z \\ 1
 \end{pmatrix}
 $$
@@ -360,7 +360,7 @@ R & \mathbf{0} \\
 \end{pmatrix}
 \qquad\text{por exemplo}\qquad
 R_z(\theta) =
-\begin{pmatrix]
+\begin{pmatrix}
 c & -s & 0 & 0 \\
 s &  c & 0 & 0 \\
 0 &  0 & 1 & 0 \\
