@@ -101,6 +101,8 @@ jobs:
       - name: Commit mapping branch
         id: commit
         if: success() && steps.guard.outputs.changed == 'true' && github.event.inputs.dry_run != 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if git diff --quiet -- src/utils/giscus-dup.json; then
