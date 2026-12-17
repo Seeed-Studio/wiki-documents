@@ -14,7 +14,7 @@ sku: 100058302
 sidebar_position: 1
 type: gettingstarted
 last_update:
-  date: 11/17/2026
+  date: 12/02/2026
   author: Atul
 createdAt: '2026-11-11'
 updatedAt: '2026-11-17'
@@ -30,7 +30,7 @@ url: https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/
     <th>XIAO Robot Board</th>
   </tr>
   <tr>
-    <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/xiao_robot_kit.jpg" style={{width:320, height:'auto'}}/></div></td>
+    <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/xiao_robot_kit.png" style={{width:320, height:'auto'}}/></div></td>
     <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/bazaar_xiao_robot_board1.jpg" style={{width:320, height:'auto'}}/></div></td>
   </tr>
   <tr>
