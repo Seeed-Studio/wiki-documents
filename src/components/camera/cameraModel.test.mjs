@@ -375,6 +375,12 @@ test('interface copy is complete and English labels match the catalogue', () => 
   );
 });
 
+test('D435i uses the standalone RealSense brand name on every language page', () => {
+  const d435i = find('d435i');
+  assert.equal(d435i.name, 'RealSense D435i');
+  assert.equal(find('d405').name, 'RealSense D405');
+});
+
 test('product explanations, guides and examples have all four translations', () => {
   for (const camera of cameras) {
     assert.ok(bestForCopy[camera.id], camera.id);
