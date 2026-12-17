@@ -14,6 +14,9 @@ last_update:
   author: Seraphina
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Seeed Studio XIAO CH32X035 入门指南
 
 <div style={{textAlign: 'center'}}>
@@ -28,11 +31,11 @@ last_update:
 
 ## 简介
 
-Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，采用经典的 XIAO 外形设计，搭载 WCH CH32X035G8U6 微控制器。该微控制器配备最高运行频率为 48 MHz 的 32 位 QingKe V4C 内核、原生全速 USB、12 位 ADC 以及支持 PWM 输出的硬件定时器。开发板还配备可寻址 RGB LED 和电池电压检测电路，适用于空间受限的传感器、USB 外设和电池供电应用。
+Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，将 WCH CH32X035G8U6 微控制器融入经典的 XIAO 外形设计。该微控制器配备最高运行频率为 48 MHz 的 32 位 QingKe V4C 内核、原生全速 USB、12 位 ADC 以及支持 PWM 输出的硬件定时器。开发板还配备可寻址 RGB LED 和电池电压检测电路，适用于空间受限的传感器、USB 外设和电池供电应用。
 
 ### 特性
 
-- **紧凑的 XIAO 外形设计。** 经典的 XIAO 布局将常用接口引出至开发板边缘，方便连接传感器和扩展板。
+- **紧凑的 XIAO 外形。** 经典的 XIAO 布局将常用接口引出至开发板边缘，方便连接传感器和扩展板。
 - **支持原生 USB 的 RISC-V。** CH32X035G8U6 集成 QingKe V4C RISC-V 内核，并支持原生全速 USB 设备功能。
 - **板载外设。** 可寻址 RGB LED 和电池电压检测电路支持状态指示和电池监测。
 
@@ -42,17 +45,17 @@ Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，采用经典的
 
 | 产品 | XIAO CH32X035 |
 |---------|-----------|
-| **处理器** | WCH CH32X035G8U6<br/>48 MHz QingKe V4C RISC-V 内核 |
+| **处理器** | WCH CH32X035G8U6<br/>QingKe V4C RISC-V 内核，最高 48 MHz |
 | **RAM** | 20 KB SRAM |
-| **闪存** | 62 KB |
+| **闪存** | 62 KB 片上闪存（使用默认 TinyUF2 布局时，应用程序可用 46 KB） |
 | **LED** | 绿色用户 LED x 1<br/>可寻址 RGB LED x 1 |
 | **接口** | GPIO x 18<br/>ADC 输入 x 10<br/>PWM x 17<br/>UART x 1（默认）<br/>I²C x 1<br/>SPI x 1<br/>USB Type-C x 1 |
-| **按键** | RESET 按键 x 1<br/>BOOT 按键 x 1 |
+| **按键** | 复位按键 x 1<br/>启动按键 x 1 |
 | **软件兼容性** | Arduino IDE、PlatformIO（Arduino 框架） |
 
 </div>
 
-## 硬件概览
+## 硬件概述
 
 ### 正面
 
@@ -62,7 +65,7 @@ Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，采用经典的
 
 <div style={{textAlign:'center'}}>{/* Back board overview */}</div>
 
-## 引脚映射
+## 引脚图
 
 <div style={{textAlign:'center'}}>{/* Pinout diagram */}</div>
 
@@ -92,7 +95,7 @@ Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，采用经典的
     <tr><td align="center">D17</td><td align="center">TP9</td><td align="center">PB7</td><td align="center">TIM1_CH2N</td><td align="center">GPIO、PWM</td><td align="center">17</td></tr>
     <tr><td align="center">用户 LED</td><td align="center">LED_BUILTIN</td><td align="center">PA4</td><td align="center"></td><td align="center">GPIO，低电平有效的绿色用户 LED</td><td align="center">LED_BUILTIN</td></tr>
     <tr><td align="center">RGB LED</td><td align="center">PIN_NEOPIXEL</td><td align="center">PB8</td><td align="center"></td><td align="center">GPIO，板载 RGB LED 数据</td><td align="center">PIN_NEOPIXEL</td></tr>
-    <tr><td align="center">RESET</td><td align="center">K1</td><td align="center">PB12</td><td align="center"></td><td align="center">GPIO，低电平有效的按键输入</td><td align="center">USER_BTN</td></tr>
+    <tr><td align="center">复位</td><td align="center">K1</td><td align="center">PB12</td><td align="center"></td><td align="center">GPIO，低电平有效的按键输入</td><td align="center">USER_BTN</td></tr>
     <tr><td align="center">电池检测</td><td align="center">A6</td><td align="center">PC0</td><td align="center"></td><td align="center">ADC AIN10，电池电压检测</td><td align="center">A6</td></tr>
     <tr><td align="center">电池检测使能</td><td align="center">BAT_EN</td><td align="center">PB9</td><td align="center"></td><td align="center">GPIO，高电平有效的电池检测使能</td><td align="center">PB9</td></tr>
   </table>
@@ -119,7 +122,7 @@ Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，采用经典的
 推荐使用 Arduino IDE 为 XIAO CH32X035 编程，因此在软件准备阶段，您需要完成 Arduino 的安装。
 
 :::tip
-如果这是您第一次使用 Arduino，强烈建议您参考 [Arduino 入门指南](https://wiki.seeedstudio.com/cn/Getting_Started_with_Arduino/)。
+如果您是第一次使用 Arduino，强烈建议您参考 [Arduino 入门指南](https://wiki.seeedstudio.com/cn/Getting_Started_with_Arduino/)。
 :::
 
 - **步骤 1.** 根据您的操作系统下载并安装稳定版 Arduino IDE。
@@ -132,7 +135,7 @@ Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，采用经典的
 
 - **步骤 3.** 添加 WCH 开发板包索引。
 
-    在 **File > Preferences > Additional boards manager URLs** 中添加以下 URL，然后点击 **OK**：
+    在 **File > Preferences > Additional boards manager URLs** 中添加以下网址，然后点击 **OK**：
 
     ```text
     https://raw.githubusercontent.com/openwch/arduino_core_ch32/dev-index/package_ch32v_dev_index.json
@@ -142,15 +145,46 @@ Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，采用经典的
 
 - **步骤 4.** 安装 WCH 核心并添加 XIAO 开发板支持。
 
-    打开 **Tools > Board > Boards Manager...**，搜索 **CH32**，然后安装 WCH 的 **CH32 MCU EVT Boards** 的 **1.0.8-dev.1** 版本。
+    打开 **Tools > Board > Boards Manager...**，搜索 **CH32**，然后安装 WCH 的 **CH32 MCU EVT Boards**。
 
-    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-02-arduino-wch-board-package.png" alt="CH32 MCU EVT Boards version 1.0.8-dev.1 installed in Arduino IDE" style={{width:560, maxWidth:'100%', height:'auto'}}/></div>
 
 :::note
 
-由于官方开发板支持目前仍在审核中，安装 WCH 核心后，必须在 Windows 上解压 XIAO Arduino 支持包并运行其中的 `install.ps1`，然后才能选择开发板。该脚本会向 WCH 核心添加 XIAO CH32X035 开发板配置和 UF2 上传支持。
+XIAO CH32X035 支持正在接受审核，以纳入 WCH Arduino 核心；在此期间，您可以使用此软件包添加开发板支持。
 
-{/* XIAO Arduino 支持包下载 */}
+运行脚本前，请在 Arduino IDE 的 **Boards Manager** 中安装 WCH 的 **CH32 MCU EVT Boards** 软件包 `1.0.8-dev.4` 版本。安装开发板核心后，请按照适用于您操作系统的以下步骤操作。
+
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+1. 关闭 Arduino IDE。下载并解压 [XIAO CH32X035 Arduino 支持包](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-arduino-support-v1.1.zip)。
+2. 在包含 `install.ps1` 的文件夹中打开 PowerShell 并运行：
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\install.ps1
+   ```
+
+</TabItem>
+<TabItem value="macos" label="macOS">
+
+这些步骤需要使用搭载 Apple 芯片的 Mac。此版本的 WCH 工具链不支持基于 Intel 处理器的 Mac。
+
+1. 关闭 Arduino IDE。
+2. 打开终端并运行下面的整个代码块。它会将支持包下载到 `~/Downloads/XIAO-CH32X035`，解压并运行安装程序。
+
+   ```bash
+   dir="$HOME/Downloads/XIAO-CH32X035"
+   zip="$dir/xiao-ch32x035-arduino-support-v1.1.zip"
+   mkdir -p "$dir" &&
+     curl -fLsS 'https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-arduino-support-v1.1.zip' -o "$zip" &&
+     unzip -oq "$zip" -d "$dir" &&
+     bash "$dir/xiao-ch32x035-arduino-kit/install.sh"
+   ```
+
+</TabItem>
+</Tabs>
+
+脚本运行完成后，重新打开 Arduino IDE，然后从 **Tools > Board** 中选择 **Seeed Studio XIAO CH32X035**。
 
 :::
 
@@ -166,34 +200,37 @@ Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，采用经典的
 
 选择 **Seeed Studio XIAO CH32X035**，然后在 **Tools** 菜单中检查以下设置：
 
-- **闪存布局：** `16K Bootloader (app at 0x4000)`
-- **上传方式：** `UF2`
+- **Flash layout：** `16K Bootloader (app at 0x4000)`
+- **Upload method：** `UF2`
+- **USB support（如果可用）：** 选择 `USB CDC Serial (default)`
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-03-arduino-xiao-tools-settings.png" alt="Seeed Studio XIAO CH32X035 selected with the 16K Bootloader flash layout and UF2 upload method" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-03-arduino-xiao-tools-settings.png" alt="XIAO CH32X035 selected in Arduino IDE with the 16K bootloader layout, UF2 upload method, and USB CDC Serial" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
 
 ### 步骤 2. 使用 R 按钮进入上传模式 {#upload-with-r-button}
 
 1. 从开发板上拔下 USB-C 线缆。
 2. 按住 **R（RESET）**，同时重新连接 USB-C 数据线。当计算机显示 `XIAO035BOOT` 驱动器时，松开 **R**。
-3. 文件管理器中出现 `XIAO035BOOT` 后，在 Arduino IDE 中点击 **Upload**。
+3. 文件管理器中出现 `XIAO035BOOT` 后，点击 Arduino IDE 中的 **Upload**。**上传前，请确保计算机已安装 Python 3。**
 
-:::tip[使用 R 按钮]
+   <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-05-arduino-click-upload.png" alt="Upload button in the Arduino IDE toolbar" style={{width:850, maxWidth:'100%', height:'auto'}}/></div>
 
-**上传程序**
+:::tip
 
-1. **上电时进入上传模式。** 拔下 USB-C 线缆，然后按住 **R** 并重新连接 USB-C 线缆。出现 `XIAO035BOOT` 时松开 **R**。
+**R** 按钮有两个功能：进入上传模式和重启当前程序。
 
-   {/* 图片：连接 USB-C 时按住 R，并在文件管理器中显示 XIAO035BOOT。 */}
+1. **进入上传模式**
+   - **USB-C 未连接时：** 按住 **R** 并插入 USB-C 线缆。出现 `XIAO035BOOT` 时松开 **R**。
 
-2. **在 Blink 运行时进入上传模式。** 使用 XIAO Arduino 支持包上传并运行本节的 Blink 示例后，按住 **R** 约 2 秒。出现 `XIAO035BOOT` 时松开 **R**。
+     <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-06-hold-r-connect-usb-uf2-drive.gif" alt="Hold R while connecting USB-C to open the XIAO035BOOT drive" style={{width:560, maxWidth:'100%', height:'auto'}}/></div>
 
-   {/* 图片：在 Blink 运行时按住 R 约 2 秒，并在文件管理器中显示 XIAO035BOOT。 */}
+   - **程序运行时：** 按住 **R** 约 2 秒，出现 `XIAO035BOOT` 时松开。正在运行的程序必须支持通过长按 R 进入上传模式。
 
-驱动器出现后，在 Arduino IDE 中点击 **Upload**。
+     <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-06-hold-r-2s-uf2-drive.gif" alt="Hold R for about 2 seconds to open the XIAO035BOOT drive" style={{width:560, maxWidth:'100%', height:'auto'}}/></div>
 
-**重启当前程序。** 如果正在运行的程序支持软件复位，短按并松开 **R** 即可重启。
+   看不到驱动器？请参阅[找不到 XIAO035BOOT 怎么办？](#未找到-XIAO035BOOT)。
 
-没有看到驱动器？请参阅[找不到 XIAO035BOOT 怎么办？](#xiao035boot-not-found)。
+2. **重启当前程序**
+   - 短按并松开 **R** 即可重启程序。
 
 :::
 
@@ -201,83 +238,165 @@ Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，采用经典的
 
 上传后，绿色用户 LED 应反复亮起一秒、熄灭一秒。该 LED 连接到 `PA4`，低电平有效。
 
-{/* 图片或 GIF：上传后板载绿色用户 LED 闪烁。 */}
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-07-blink-green-led.gif" alt="The onboard green user LED blinking while the Blink sketch runs" style={{width:480, maxWidth:'100%', height:'auto'}}/></div>
 
 ## 手动上传 UF2 文件 {#upload-uf2-manually}
 
-如果已有使用 **16K Bootloader (app at 0x4000)** 布局为 XIAO CH32X035 构建的应用程序 `.uf2` 文件，请按住 **R** 并重新连接 USB，以打开 `XIAO035BOOT` 驱动器。将文件复制到该驱动器并等待复制完成。如果开发板没有自动重启，请**不要按住 R**，拔下并重新连接 USB。检查应用程序是否运行。
+您也可以使用 TinyUF2 手动上传程序，而无需点击 Arduino IDE 中的 Upload。请使用针对 XIAO CH32X035 构建、采用 **16K Bootloader (app at 0x4000)** 闪存布局的 `.uf2` 文件。
 
-## 体验 RGB LED
+1. 按照[使用 R 按钮进入上传模式](#使用-R-按钮上传)中的步骤打开 `XIAO035BOOT` 驱动器。
+2. 将 `.uf2` 文件拖到 `XIAO035BOOT` 驱动器中。
 
-- 下载下方的 ZIP 文件
+上传成功后，开发板会退出上传模式并运行新程序。例如，上传 Blink 后，绿色用户 LED 会反复亮起一秒、熄灭一秒。
+
+## 使用 RGB LED
+
+XIAO CH32X035 板载一个 **WS2812B** 可寻址 RGB LED。以下示例展示如何使用 Arduino IDE 控制它。
+
+下载下面的 ZIP 文件。
 
 📄 **[ZIP]** <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-onboard-rgb.zip" download>板载 RGB 示例</a>
 
-**步骤 1.** 解压 ZIP 文件，并在 Arduino IDE 中打开 `OnboardRGB.ino`。该示例包含其 WS2812 驱动程序，并使用上面安装的开发板支持包。
+<details>
+<summary>查看 OnboardRGB.ino</summary>
 
-**步骤 2.** 按照<a href="#upload-with-r-button">使用 R 按钮进入上传模式</a>中的步骤上传程序。
+```cpp
+/*
+ * rgb-blink - user LED / WS2812 RGB alternating blink
+ *
+ *  - User LED (green, PA4, active LOW) and the WS2812B-2020 on PB8 take
+ *    turns, one second each: green LED on + RGB off  ->  green LED off +
+ *    RGB on, the RGB stepping dim red -> green -> blue. Forever, visible
+ *    by just plugging USB.
+ *
+ *  Console is the core USB CDC (115200): the WS2812 timing line at boot,
+ *  then one line per step.
+ *
+ *  The RGB goes through WS2812_CH32 (src/, timer-triggered DMA into GPIO
+ *  BSHR): pulse widths are hardware-exact, nothing is masked while the
+ *  frame goes out, so the USB CDC and SysTick keep running. No bit-banging
+ *  and no calibration here.
+ */
+#include <Arduino.h>
+#include "WS2812_CH32.h"
 
-RGB LED 在红色、绿色、蓝色和白色之间渐变。独立的绿色用户 LED 继续闪烁。
+#define PHASE_MS       1000     /* each half of the alternation     */
+#define RGB_MAX          40     /* dim: 255 on a 2020 is blinding   */
 
-<div style={{textAlign:'center'}}>{/* RGB 示例运行结果 */}</div>
+/* RGB on-steps: dim red -> green -> blue, one per RGB half-phase */
+static const uint8_t rgb_wheel[3][3] = {
+    { RGB_MAX, 0, 0 }, { 0, RGB_MAX, 0 }, { 0, 0, RGB_MAX },
+};
+static const char *const rgb_names[3] = { "RED", "GREEN", "BLUE" };
+
+static WS2812_CH32 g_strip(PIN_NEOPIXEL, 1);   /* PB8, one WS2812B-2020 */
+
+static uint8_t g_rgb_on;       /* which of the two LEDs is lit now  */
+static uint8_t g_rgb_idx;
+static uint32_t g_phase_tick;  /* anchored in setup(), after millis() is live */
+
+/* One step: swap which LED is lit, the RGB side advances through the wheel. */
+static void led_phase_tick(void)
+{
+    g_rgb_on ^= 1;
+    if (g_rgb_on) {
+        digitalWrite(LED_BUILTIN, HIGH);
+        g_strip.setPixel(0, rgb_wheel[g_rgb_idx][0], rgb_wheel[g_rgb_idx][1],
+                         rgb_wheel[g_rgb_idx][2]);
+        Serial.print("RGB: ");
+        Serial.println(rgb_names[g_rgb_idx]);
+        g_rgb_idx = (uint8_t)((g_rgb_idx + 1) % 3);
+    } else {
+        digitalWrite(LED_BUILTIN, LOW);
+        g_strip.clear();
+        Serial.println("RGB: off (user LED)");
+    }
+    if (!g_strip.show()) {
+        Serial.println("WS2812: frame did not complete");
+    }
+}
+
+void setup()
+{
+    digitalWrite(LED_BUILTIN, HIGH);  // The green LED is active low.
+    pinMode(LED_BUILTIN, OUTPUT);
+    bool rgb_ok = g_strip.begin();
+
+    Serial.begin(115200);
+    /* The core CDC writer drops output until the host opens the port
+     * (DTR). Wait bounded so the banner is not lost. */
+    uint32_t t_serial = millis();
+    while (!Serial && millis() - t_serial < 2500) {
+        delay(10);
+    }
+    Serial.println();
+    Serial.println("rgb-blink: user LED / RGB alternating blink");
+    /* What the driver measured and what the LED sees (WS2812B-2020-V6 wants
+     * T0H 220-380, T1H 580-1000, bit 650-1850 ns): timer-triggered DMA, the
+     * tick picked from the measured timer clock and DMA cost. */
+    Serial.print("WS2812: TIM1 clk ");
+    Serial.print(g_strip.timClkHz());
+    Serial.print(" Hz, DMA ");
+    Serial.print(g_strip.dmaCyclesPerWord());
+    Serial.print(" cyc/word, ");
+    Serial.print(g_strip.ticksPerBit());
+    Serial.print(" ticks/bit");
+    if (rgb_ok) {
+        Serial.print(", tick ");
+        Serial.print(g_strip.tickHz());
+        Serial.print(" Hz, T0H ");
+        Serial.print(g_strip.t0hNs());
+        Serial.print(" ns, T1H ");
+        Serial.print(g_strip.t1hNs());
+        Serial.print(" ns, bit ");
+        Serial.print(g_strip.bitNs());
+        Serial.println(" ns");
+    } else {
+        Serial.println(" - begin() failed, no RGB");
+    }
+
+    g_rgb_on = 0;
+    g_rgb_idx = 0;
+    digitalWrite(LED_BUILTIN, LOW);
+    g_phase_tick = millis();
+}
+
+void loop()
+{
+    uint32_t now = millis();
+
+    if (now - g_phase_tick < PHASE_MS) {
+        return;
+    }
+    g_phase_tick = now;          /* not +=: never catch up with a frame burst */
+    led_phase_tick();
+}
+```
+
+</details>
+
+**步骤 1.** 解压 ZIP 文件，并在 Arduino IDE 中打开 `OnboardRGB/OnboardRGB.ino`。将随附的 `WS2812_CH32.cpp` 和 `WS2812_CH32.h` 文件与程序保存在同一文件夹中。
+
+**步骤 2.** 按照<a href="#使用-R-按钮上传">使用 R 按钮进入上传模式</a>中的步骤上传程序。
+
+板载绿色用户 LED 和 RGB LED 交替亮起，每次持续一秒。RGB LED 每次亮起时都会切换到下一种颜色：红色、绿色，然后是蓝色。
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-08-onboard-rgb-demo.gif" alt="The onboard green user LED and RGB LED taking turns lighting up" style={{width:480, maxWidth:'100%', height:'auto'}}/></div>
 
 ## 电池与电源管理
 
-此 Arduino 示例使用板载 ADC 测量电池电压，并每秒在 Arduino IDE 的串口监视器中显示一次读数。
+此 Arduino 示例使用板载 ADC 测量电池电压，并每秒在 Arduino IDE 串口监视器中显示一次读数。
 
 - **步骤 1.** 准备一块 XIAO CH32X035、一根 USB-C 数据线和一块电池。
 
-- **步骤 2.** 下载并解压 <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XiaoCh32x035_BatteryVoltage.zip" download="XiaoCh32x035_BatteryVoltage.zip">Arduino 电池电压示例 ZIP 文件</a>，然后在 Arduino IDE 中打开 `XiaoCh32x035_BatteryVoltage.ino`。保留解压后的文件夹结构，使 `.ino` 和 `.h` 文件位于同一个程序文件夹中。
+- **步骤 2.** 下载并解压 <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XiaoCh32x035_BatteryVoltage.zip" download="XiaoCh32x035_BatteryVoltage.zip">Arduino 电池电压示例 ZIP 文件</a>，然后在 Arduino IDE 中打开 `XiaoCh32x035_BatteryVoltage.ino`。保持解压后的文件夹结构，使 `.ino` 和 `.h` 文件位于同一个程序文件夹中。
 
-  在 Arduino IDE 中，选择 **Tools > USB support (if available) > USB CDC Serial (default)**，然后按照[使用 R 按钮进入上传模式](#upload-with-r-button)中的步骤操作。
+  在 Arduino IDE 中，选择 **Tools > USB support (if available) > USB CDC Serial (default)**，然后按照[使用 R 按钮进入上传模式](#使用-R-按钮上传)中的步骤操作。
 
 <details>
 <summary>XiaoCh32x035_BatteryVoltage.ino</summary>
 
 ```cpp
-/*
- * 14-bat-voltage v2.1.0: battery voltage readout (F&P item 13)
- *
- * Chain: VBAT -> U6 GLF72101 load switch (EN = PB9, active high)
- *        -> R9/R10 10K+10K divider (1/2) -> PC0 = ADC1_IN10
- *        Battery voltage = PC0 voltage * 2.0  (schematic note, BSP BAT_DIV_FACTOR)
- * Board has NO battery connector: inject/measure the battery source at VBAT
- * against GND; see sample README for the wiring table.
- *
- * v2 adopts the verified 09-adc-scan ADC pattern:
- *  - direct SPL single-shot conversions instead of core analogRead()
- *    (on X035 the core never writes ADC_CTLR3, so the clock divider stays
- *    at its illegal reset encoding and the calibration block is compiled
- *    out - see 09-adc-scan spec appendix)
- *  - fADC = 48MHz/16 = 3MHz, matching the DS Table 3-25 error-spec
- *    conditions (offset/DNL/INL quoted at fADC=3MHz); also raises the RAIN
- *    limit for the divider's 5K source impedance (DS Table 3-24)
- *  - dummy conversion after each channel switch (Cs precharge) + a
- *    discarded VREFINT conversion to park Cs at ~1.2V between windows
- *    (WCH-official crosstalk mitigations)
- *  - v2.0: VREF_MV was the DMM-measured board LDO output (per-board
- *    constant). v2.1 replaces it with VREFINT self-calibration (same
- *    engine as 09-adc-scan v3): each round measures the internal
- *    reference (channel 15, DS Table 3-5: 1.16/1.2/1.24V, +-3.3%;
- *    directly selectable, no enable bit; slow sampling 11 cycles,
- *    dummy first + 16x averaged) and derives the actual ADC reference
- *
- *        K = 1200 * 4095 / raw_vrefint   (REF+ = VDDA, no VREF pin)
- *
- *    The 3V3 rail comes from VBUS via DCDC and drifts with port / load /
- *    temperature - a frozen DMM constant goes stale, K re-derives every
- *    round and tracks the rail. VDD is printed each line for DMM
- *    cross-check. Residual error: VREFINT tolerance (+-3.3% spec, the
- *    two chips measured so far were +0.5% / +3.2%) propagates 1:1 as a
- *    percentage + ADC INL/offset ~0.3% (gain error cancels ratiometric).
- *
- * Gating: the divider is switched by BAT_EN to keep its ~VBAT/20K (~210uA
- * @4.2V) leakage off the battery between measurements. Each 1s cycle opens
- * the switch for ~2ms only (enable -> 1ms settle -> dummy + 16 averaged
- * conversions -> disable).
- *
- * Console: USB CDC Serial at 115200 baud.
- */
 #include <Arduino.h>
 #include "xiao_ch32x035.h"
 
@@ -466,18 +585,24 @@ void loop()
 
 - **步骤 3.** 断开 USB-C 数据线。将电池正极连接到 VBAT，负极连接到 GND。
 
-- **步骤 4.** 重新连接 USB-C 数据线。在 Arduino IDE 中，通过 **Tools > Port** 选择开发板的串口，然后打开 **Tools > Serial Monitor** 并选择 **115200 波特率**。程序每秒按以下格式输出一行。
+- **步骤 4.** 重新连接 USB-C 数据线。在 Arduino IDE 中，通过 **Tools > Port** 选择开发板的串口，然后打开 **Tools > Serial Monitor** 并选择 **115200 baud**。程序每秒按以下格式输出一行。
 
 ```text
 BAT: <mV>mV(raw=<count>,div=2,VDD=<mV>mV)
 ```
 
-- `BAT` 是以毫伏为单位的电池电压。
+- `BAT` 是电池电压，单位为毫伏。
 - `raw` 是原始 ADC 计数值。
 - `div` 是电压转换倍数。分压器将电池电压减半，因此程序将读数乘以 2。
-- `VDD` 是以毫伏为单位的 ADC 参考电压，根据内部电压基准估算得出。
+- `VDD` 是 ADC 参考电压，单位为毫伏，根据内部基准电压估算得出。
 
-{/* 图片：电池接线以及通过 USB-C 在 Arduino IDE 串口监视器中显示的电压读数。 */}
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-09-battery-voltage-serial-monitor.png" alt="Battery voltage readings in the Arduino IDE Serial Monitor" style={{width:740, maxWidth:'100%', height:'auto'}}/></div>
+
+:::warning
+
+此处选择的 USB CDC 串口仅用于查看串口输出，不能用于上传 UF2 文件。要上传程序，请按照[使用 R 按钮进入上传模式](#使用-R-按钮上传)中的步骤操作。
+
+:::
 
 {/*
 ## R 按钮软件复位 {#arduino-software-reset}
@@ -515,19 +640,19 @@ void checkResetButton() {
 }
 ```
 
-**步骤 2.** 在 `setup()` 内添加以下代码：
+**步骤 2.** 在 `setup()` 内添加以下代码行：
 
 ```cpp
 pinMode(resetButton, INPUT_PULLUP);
 ```
 
-**步骤 3.** 在 `loop()` 内添加以下代码：
+**步骤 3.** 在 `loop()` 内添加以下代码行：
 
 ```cpp
 checkResetButton();
 ```
 
-**如果程序中有较长的延时：**在 `setup()` 之前添加以下辅助函数，然后将 `delay(500);` 等调用替换为 `waitWithReset(500);`，以免漏掉短按操作。
+**如果程序中有较长的延时：**在 `setup()` 之前添加以下辅助函数，然后将 `delay(500);` 等调用替换为 `waitWithReset(500);`，以免漏检短按操作。
 
 ```cpp
 void waitWithReset(unsigned long durationMs) {
@@ -539,12 +664,12 @@ void waitWithReset(unsigned long durationMs) {
 }
 ```
 
-### 使用 Blink 测试
+### 使用闪烁示例进行测试
 
-此示例将上述步骤添加到 Blink 中。三次快速闪烁可帮助你观察程序何时重新启动。
+此示例将上述步骤添加到闪烁示例中。三次快速闪烁可让你观察到程序何时重启。
 
 <details>
-<summary>显示完整的 Blink 程序</summary>
+<summary>显示完整的闪烁示例程序</summary>
 
 ```cpp
 constexpr int userLed = PA4;
@@ -606,37 +731,37 @@ void loop() {
 
 </details>
 
-按照[使用 R 按钮进入上传模式](#upload-with-r-button)中的步骤操作。绿色 LED 开始缓慢闪烁后，保持 USB 连接并短按 **R**。如果 LED 快速闪烁三次后恢复缓慢闪烁，则表示程序已重新启动。
+按照[使用 R 按钮进入上传模式](#使用-R-按钮上传)中的步骤操作。绿色 LED 缓慢闪烁后，保持 USB 连接并短按 **R**。如果 LED 快速闪烁三次，然后恢复缓慢闪烁，则表示程序已重启。
 */}
 
 {/* 图片或动图：绿色 LED 缓慢闪烁 → 短按 R → 快速闪烁三次 → 恢复缓慢闪烁。 */}
 
-## 恢复板载 TinyUF2 引导程序 {#restore-tinyuf2}
+## 恢复板载 TinyUF2 引导加载程序 {#restore-tinyuf2}
 
 <div style={{textAlign:'center'}}>{/* BOOT 按钮和 ISP 恢复工具 */}</div>
 
 当 TinyUF2 缺失或需要恢复时，请使用此恢复流程。恢复工具包可能会覆盖现有应用程序。
 
-**步骤 1.** 下载并解压 <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip" download="xiao-ch32x035-bootloader-recovery.zip">XIAO CH32X035 引导程序恢复工具包</a>，然后在 Windows 上运行 `flash.bat`。按照工具提示连接 USB。
+**步骤 1.** 下载并解压 <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip" download="xiao-ch32x035-bootloader-recovery.zip">XIAO CH32X035 引导加载程序恢复工具包</a>，然后在 Windows 上运行 `flash.bat`。按照工具提示连接 USB。
 
-**步骤 2.** 断开 USB，按住 **B (BOOT)**，然后重新连接 USB。一到两秒后松开 **B (BOOT)**。开发板进入 WCH USB ISP 模式，恢复工具将写入 `tinyuf2.bin`。
+**步骤 2.** 断开 USB 连接，按住 **B (BOOT)**，然后重新连接 USB。一到两秒后松开 **B (BOOT)**。开发板进入 WCH USB ISP 模式，恢复工具将写入 `tinyuf2.bin`。
 
-**步骤 3.** 工具报告写入和验证成功后，断开 USB，并按照<a href="#upload-with-r-button">使用 R 按钮进入上传模式</a>中的步骤检查是否出现 `XIAO035BOOT`。
+**步骤 3.** 工具报告写入和验证成功后，断开 USB 连接，然后按照<a href="#使用-R-按钮上传">使用 R 按钮进入上传模式</a>中的步骤检查是否出现 `XIAO035BOOT`。
 
 ## 故障排除
 
 ### 问题 1：找不到 XIAO035BOOT 怎么办？ {#xiao035boot-not-found}
 
-如果文件管理器中未出现 `XIAO035BOOT`，请检查 USB 线是否支持数据传输，然后按住 R 并将 USB 重新连接到计算机的另一个端口（参见[使用 R 按钮进入上传模式](#upload-with-r-button)）。如果驱动器仍未出现，请参见[恢复板载 TinyUF2 引导程序](#restore-tinyuf2)。
+如果文件管理器中未出现 `XIAO035BOOT`，请检查 USB 线缆是否支持数据传输，然后按住 R 并将 USB 重新连接到计算机的另一个端口（参见[使用 R 按钮进入上传模式](#使用-R-按钮上传)）。如果驱动器仍未出现，请参见[恢复板载 TinyUF2 引导加载程序](#恢复-TinyUF2)。
 
 ### 问题 2：TinyUF2 恢复工具无法在 Windows 上打开设备怎么办？
 
 如果 Windows 检测到 WCH USB ISP 设备，但 `flash.bat` 无法打开该设备，请使用 [Zadig](https://zadig.akeo.ie/) 为该设备安装 WinUSB 驱动程序。
 
-1. 按照[恢复板载 TinyUF2 引导程序](#restore-tinyuf2)中的说明，在连接 USB 时按住 **B (BOOT)**，进入 WCH USB ISP 模式。
+1. 按照[恢复板载 TinyUF2 引导加载程序](#恢复-TinyUF2)中的步骤，在连接 USB 时按住 **B (BOOT)**，进入 WCH USB ISP 模式。
 2. 在 Zadig 中，选择 **Options > List All Devices**。选择 USB ID 为 `1A86:55E0` 的 WCH USB ISP 设备。如果没有该 ID，请检查开发板是否已进入 ISP 模式。
 3. 选择 **WinUSB** 作为目标驱动程序，然后点击 **Install Driver** 或 **Replace Driver**。
-4. 再次运行 `flash.bat`。写入和验证成功后，按照[使用 R 按钮进入上传模式](#upload-with-r-button)中的步骤操作，并检查文件管理器中是否出现 `XIAO035BOOT`。
+4. 再次运行 `flash.bat`。写入和验证成功后，按照[使用 R 按钮进入上传模式](#使用-R-按钮上传)中的步骤操作，并检查文件管理器中是否出现 `XIAO035BOOT`。
 
 ## 资源
 
@@ -648,11 +773,11 @@ void loop() {
   - [XIAO CH32X035 KiCad 项目](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XIAO_CH32X035_V1.00_SCH%26PCB_261202.zip)
 
 <!-- - **[GitHub]** [WCH CH32X035 SDK 和参考示例](https://github.com/openwch/ch32x035)
-- **[GitHub]** [WCH Arduino 核心库](https://github.com/openwch/arduino_core_ch32) -->
+- **[GitHub]** [WCH Arduino 核心](https://github.com/openwch/arduino_core_ch32) -->
 
 ## 技术支持与产品讨论
 
-感谢你选择我们的产品！我们致力于为你提供多种支持，确保你使用我们的产品时获得尽可能顺畅的体验。我们提供多个沟通渠道，以满足不同的偏好和需求。
+感谢你选择我们的产品！我们致力于为你提供多种支持，确保你尽可能顺畅地使用我们的产品。我们提供多个沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
