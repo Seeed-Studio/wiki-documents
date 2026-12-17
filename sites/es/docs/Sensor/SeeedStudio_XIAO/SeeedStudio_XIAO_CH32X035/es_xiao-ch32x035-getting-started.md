@@ -14,6 +14,9 @@ last_update:
   author: Seraphina
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Primeros pasos con Seeed Studio XIAO CH32X035
 
 <div style={{textAlign: 'center'}}>
@@ -28,11 +31,11 @@ last_update:
 
 ## Introducción
 
-Seeed Studio XIAO CH32X035 es una placa de desarrollo RISC-V compacta que incorpora el microcontrolador WCH CH32X035G8U6 al clásico formato XIAO. El microcontrolador cuenta con un núcleo QingKe V4C de 32 bits que funciona hasta a 48 MHz, USB nativo de velocidad completa, un ADC de 12 bits y temporizadores de hardware con salida PWM. La placa también incluye un LED RGB direccionable y un circuito de medición de voltaje de batería para aplicaciones con espacio limitado, como sensores, periféricos USB y dispositivos alimentados por batería.
+Seeed Studio XIAO CH32X035 es una placa de desarrollo compacta RISC-V que incorpora el microcontrolador WCH CH32X035G8U6 al clásico formato XIAO. El microcontrolador cuenta con un núcleo QingKe V4C de 32 bits que funciona hasta a 48 MHz, USB nativo de velocidad completa, un ADC de 12 bits y temporizadores de hardware con salida PWM. La placa también incluye un LED RGB direccionable y un circuito de medición de voltaje de batería para aplicaciones con espacio limitado, como sensores, periféricos USB y dispositivos alimentados por batería.
 
 ### Características
 
-- **Formato XIAO compacto.** La disposición clásica de XIAO sitúa las interfaces habituales en los bordes de la placa para conectar sensores y placas de expansión.
+- **Formato compacto XIAO.** La disposición clásica de XIAO lleva las interfaces habituales a los bordes de la placa para conectar sensores y placas de expansión.
 - **RISC-V con USB nativo.** El CH32X035G8U6 combina un núcleo RISC-V QingKe V4C con compatibilidad nativa para dispositivos USB de velocidad completa.
 - **Periféricos integrados.** Un LED RGB direccionable y un circuito de medición de voltaje de batería permiten indicar el estado y supervisar la batería.
 
@@ -42,13 +45,13 @@ Seeed Studio XIAO CH32X035 es una placa de desarrollo RISC-V compacta que incorp
 
 | Producto | XIAO CH32X035 |
 |---------|-----------|
-| **Procesador** | WCH CH32X035G8U6<br/>Núcleo RISC-V QingKe V4C de 48 MHz |
+| **Procesador** | WCH CH32X035G8U6<br/>Núcleo RISC-V QingKe V4C, hasta 48 MHz |
 | **RAM** | 20 KB de SRAM |
-| **Flash** | 62 KB |
-| **LED** | LED verde de usuario x 1<br/>LED RGB direccionable x 1 |
+| **Flash** | 62 KB de memoria Flash integrada (46 KB disponibles para aplicaciones con la distribución predeterminada de TinyUF2) |
+| **LED** | 1 LED verde de usuario<br/>1 LED RGB direccionable |
 | **Interfaces** | GPIO x 18<br/>Entradas ADC x 10<br/>PWM x 17<br/>UART x 1 (predeterminado)<br/>I²C x 1<br/>SPI x 1<br/>USB tipo C x 1 |
-| **Botones** | Botón RESET x 1<br/>Botón BOOT x 1 |
-| **Compatibilidad de software** | Arduino IDE, PlatformIO (framework de Arduino) |
+| **Botones** | 1 botón RESET<br/>1 botón BOOT |
+| **Compatibilidad de software** | Arduino IDE, PlatformIO (framework Arduino) |
 
 </div>
 
@@ -69,7 +72,7 @@ Seeed Studio XIAO CH32X035 es una placa de desarrollo RISC-V compacta que incorp
 <div class="xiao-pin-map">
   <table>
     <tr><th align="center">Pin XIAO</th><th align="center">Función</th><th align="center">Pin del chip</th><th align="center">Funciones alternativas</th><th align="center">Descripción</th><th align="center">Nombre en Arduino</th></tr>
-    <tr><td align="center">5V</td><td align="center">VBUS</td><td align="center"></td><td align="center"></td><td align="center">Alimentación USB VBUS</td><td align="center"></td></tr>
+    <tr><td align="center">5V</td><td align="center">VBUS</td><td align="center"></td><td align="center"></td><td align="center">Alimentación VBUS USB</td><td align="center"></td></tr>
     <tr><td align="center">GND</td><td align="center">GND</td><td align="center"></td><td align="center"></td><td align="center">Tierra de alimentación</td><td align="center"></td></tr>
     <tr><td align="center">3V3</td><td align="center">3V3_OUT</td><td align="center"></td><td align="center"></td><td align="center">Salida de 3,3 V del regulador integrado</td><td align="center"></td></tr>
     <tr><td align="center">D0</td><td align="center">A0</td><td align="center">PA0</td><td align="center">TIM2_CH1</td><td align="center">GPIO, ADC AIN0, PWM</td><td align="center">0</td></tr>
@@ -111,7 +114,7 @@ Necesitarás:
 <br></br>
 
 :::tip
-Utiliza un cable USB tipo C que admita transferencia de datos.
+Utiliza un cable USB tipo C compatible con la transferencia de datos.
 :::
 
 ### Preparación del software
@@ -130,7 +133,7 @@ Si es la primera vez que utilizas Arduino, te recomendamos consultar [Primeros p
 
 - **Paso 2.** Inicia la aplicación Arduino.
 
-- **Paso 3.** Añade el índice de paquetes de placas de desarrollo WCH.
+- **Paso 3.** Añade el índice del paquete de placas de desarrollo WCH.
 
     En **File > Preferences > Additional boards manager URLs**, añade esta URL y haz clic en **OK**:
 
@@ -142,142 +145,258 @@ Si es la primera vez que utilizas Arduino, te recomendamos consultar [Primeros p
 
 - **Paso 4.** Instala el núcleo WCH y añade compatibilidad con la placa XIAO.
 
-    Abre **Tools > Board > Boards Manager...**, busca **CH32** e instala la versión **1.0.8-dev.1** de **CH32 MCU EVT Boards** de WCH.
+    Abre **Tools > Board > Boards Manager...**, busca **CH32** e instala **CH32 MCU EVT Boards** de WCH.
 
-    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-02-arduino-wch-board-package.png" alt="CH32 MCU EVT Boards version 1.0.8-dev.1 installed in Arduino IDE" style={{width:560, maxWidth:'100%', height:'auto'}}/></div>
 
 :::note
 
-Como la compatibilidad oficial con la placa está actualmente en revisión, después de instalar el núcleo WCH debes extraer el paquete de compatibilidad de XIAO para Arduino en Windows y ejecutar su archivo `install.ps1` antes de seleccionar la placa. El script añade al núcleo WCH la configuración de la placa XIAO CH32X035 y la compatibilidad con la carga mediante UF2.
+Mientras se revisa la inclusión de la compatibilidad con XIAO CH32X035 en el núcleo Arduino de WCH, puedes utilizar este paquete para añadir compatibilidad con la placa.
 
-{/* XIAO Arduino support package download */}
+Antes de ejecutar el script, instala la versión `1.0.8-dev.4` del paquete **CH32 MCU EVT Boards** de WCH desde **Boards Manager** en Arduino IDE. Una vez instalado el núcleo, sigue los pasos correspondientes a tu sistema operativo.
+
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+1. Cierra Arduino IDE. Descarga y extrae el [paquete de compatibilidad con Arduino para XIAO CH32X035](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-arduino-support-v1.1.zip).
+2. Abre PowerShell en la carpeta que contiene `install.ps1` y ejecuta:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\install.ps1
+   ```
+
+</TabItem>
+<TabItem value="macos" label="macOS">
+
+Estos pasos requieren un Mac con Apple silicon. Esta versión de la cadena de herramientas de WCH no es compatible con los Mac basados en Intel.
+
+1. Cierra Arduino IDE.
+2. Abre Terminal y ejecuta todo el bloque siguiente. Este descarga el paquete de compatibilidad en `~/Downloads/XIAO-CH32X035`, lo extrae y ejecuta el instalador.
+
+   ```bash
+   dir="$HOME/Downloads/XIAO-CH32X035"
+   zip="$dir/xiao-ch32x035-arduino-support-v1.1.zip"
+   mkdir -p "$dir" &&
+     curl -fLsS 'https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-arduino-support-v1.1.zip' -o "$zip" &&
+     unzip -oq "$zip" -d "$dir" &&
+     bash "$dir/xiao-ch32x035-arduino-kit/install.sh"
+   ```
+
+</TabItem>
+</Tabs>
+
+Cuando termine el script, vuelve a abrir Arduino IDE y selecciona **Seeed Studio XIAO CH32X035** en **Tools > Board**.
 
 :::
 
-## Carga tu primer programa con Arduino IDE {#run-your-first-blink-program}
+## Sube tu primer programa con Arduino IDE {#run-your-first-blink-program}
 
 Este ejemplo hace parpadear el LED verde integrado.
 
-### Paso 1. Abre el ejemplo Blink
+### Paso 1. Abre la demostración Blink
 
-Después de añadir la compatibilidad con la placa XIAO CH32X035, abre Arduino IDE y selecciona **File > Examples > 01.Basics > Blink** para abrir el ejemplo Blink integrado.
+Después de añadir la compatibilidad con la placa XIAO CH32X035, abre Arduino IDE y selecciona **File > Examples > 01.Basics > Blink** para abrir el ejemplo integrado Blink.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-04-arduino-open-blink-example.png" alt="Opening Blink from File > Examples > 01.Basics in Arduino IDE" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
 
 Selecciona **Seeed Studio XIAO CH32X035** y comprueba estos ajustes en el menú **Tools**:
 
-- **Flash layout:** `16K Bootloader (app at 0x4000)`
-- **Upload method:** `UF2`
+- **Distribución de la memoria flash:** `16K Bootloader (app at 0x4000)`
+- **Método de carga:** `UF2`
+- **Compatibilidad con USB (si está disponible):** Selecciona `USB CDC Serial (default)`
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-03-arduino-xiao-tools-settings.png" alt="Seeed Studio XIAO CH32X035 selected with the 16K Bootloader flash layout and UF2 upload method" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-03-arduino-xiao-tools-settings.png" alt="XIAO CH32X035 selected in Arduino IDE with the 16K bootloader layout, UF2 upload method, and USB CDC Serial" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
 
 ### Paso 2. Entra en el modo de carga con R {#upload-with-r-button}
 
 1. Desconecta el cable USB-C de la placa.
 2. Mantén pulsado **R (RESET)** mientras vuelves a conectar el cable de datos USB-C. Suelta **R** cuando el ordenador muestre la unidad `XIAO035BOOT`.
-3. Cuando `XIAO035BOOT` aparezca en el gestor de archivos, haz clic en **Upload** en Arduino IDE.
+3. Cuando `XIAO035BOOT` aparezca en tu gestor de archivos, haz clic en **Upload** en Arduino IDE. **Antes de cargar el programa, asegúrate de que Python 3 esté instalado en tu ordenador.**
 
-:::tip[Uso del botón R]
+   <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-05-arduino-click-upload.png" alt="Upload button in the Arduino IDE toolbar" style={{width:850, maxWidth:'100%', height:'auto'}}/></div>
 
-**Cargar un sketch**
+:::tip
 
-1. **Entra en el modo de carga al encender.** Desconecta el cable USB-C y mantén pulsado **R** mientras lo vuelves a conectar. Suelta **R** cuando aparezca `XIAO035BOOT`.
+El botón **R** tiene dos funciones: entrar en el modo de carga y reiniciar el sketch actual.
 
-   {/* Image: Hold R while connecting USB-C and show XIAO035BOOT in the file manager. */}
+1. **Entrar en el modo de carga**
+   - **Cuando el USB-C está desconectado:** Mantén pulsado **R** y conecta el cable USB-C. Suelta **R** cuando aparezca `XIAO035BOOT`.
 
-2. **Entra en el modo de carga mientras se ejecuta Blink.** Después de cargar y ejecutar el ejemplo Blink de esta sección con el paquete de compatibilidad de XIAO para Arduino, mantén pulsado **R** durante unos 2 segundos. Suelta **R** cuando aparezca `XIAO035BOOT`.
+     <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-06-hold-r-connect-usb-uf2-drive.gif" alt="Hold R while connecting USB-C to open the XIAO035BOOT drive" style={{width:560, maxWidth:'100%', height:'auto'}}/></div>
 
-   {/* Image: Hold R for about 2 seconds while Blink is running and show XIAO035BOOT in the file manager. */}
+   - **Mientras se ejecuta un sketch:** Mantén pulsado **R** durante unos 2 segundos y suéltalo cuando aparezca `XIAO035BOOT`. El sketch en ejecución debe permitir entrar en el modo de carga mediante una pulsación prolongada de R.
 
-Cuando aparezca la unidad, haz clic en **Upload** en Arduino IDE.
+     <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-06-hold-r-2s-uf2-drive.gif" alt="Hold R for about 2 seconds to open the XIAO035BOOT drive" style={{width:560, maxWidth:'100%', height:'auto'}}/></div>
 
-**Reinicia el sketch actual.** Si el sketch en ejecución admite el reinicio por software, pulsa y suelta brevemente **R** para reiniciarlo.
+   ¿No ves la unidad? Consulta [¿Qué hago si no encuentro XIAO035BOOT?](#XIAO035BOOT-no-encontrado).
 
-¿No ves la unidad? Consulta [¿Qué hago si no encuentro XIAO035BOOT?](#xiao035boot-not-found).
+2. **Reiniciar el sketch actual**
+   - Pulsa y suelta brevemente **R** para reiniciar el sketch.
 
 :::
 
 ### Paso 3. Comprueba que Blink se está ejecutando
 
-Después de la carga, el LED verde de usuario debería encenderse durante un segundo y apagarse durante otro, de forma repetida. El LED está conectado a `PA4` y se activa con nivel bajo.
+Después de la carga, el LED verde de usuario debería encenderse durante un segundo y apagarse durante otro, repetidamente. El LED está conectado a `PA4` y se activa con nivel bajo.
 
-{/* Image or GIF: the onboard green user LED blinking after upload. */}
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-07-blink-green-led.gif" alt="The onboard green user LED blinking while the Blink sketch runs" style={{width:480, maxWidth:'100%', height:'auto'}}/></div>
 
 ## Carga manualmente un archivo UF2 {#upload-uf2-manually}
 
-Si ya tienes un archivo de aplicación `.uf2` compilado para XIAO CH32X035 con la distribución **16K Bootloader (app at 0x4000)**, mantén pulsado **R** mientras vuelves a conectar el cable USB para abrir la unidad `XIAO035BOOT`. Copia el archivo en la unidad y espera a que termine la copia. Si la placa no se reinicia automáticamente, desconecta y vuelve a conectar el cable USB **sin mantener pulsado R**. Comprueba que la aplicación se ejecuta.
+También puedes cargar un sketch manualmente con TinyUF2 en lugar de hacer clic en Upload en Arduino IDE. Usa un archivo `.uf2` compilado para XIAO CH32X035 con la distribución de memoria flash **16K Bootloader (app at 0x4000)**.
+
+1. Sigue las instrucciones de [Entrar en el modo de carga con R](#carga-con-botón-R) para abrir la unidad `XIAO035BOOT`.
+2. Arrastra el archivo `.uf2` a la unidad `XIAO035BOOT`.
+
+Tras una carga correcta, la placa sale del modo de carga y ejecuta el nuevo sketch. Por ejemplo, después de cargar Blink, el LED verde de usuario se enciende durante un segundo y se apaga durante otro, repetidamente.
 
 ## Experimenta con los LED RGB
 
-- Descarga el archivo ZIP siguiente
+La XIAO CH32X035 tiene un LED RGB direccionable **WS2812B** integrado. El siguiente ejemplo muestra cómo controlarlo con Arduino IDE.
 
-📄 **[ZIP]** <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-onboard-rgb.zip" download>Ejemplo del LED RGB integrado</a>
+Descarga el siguiente archivo ZIP.
 
-**Paso 1.** Extrae el archivo ZIP y abre `OnboardRGB.ino` en Arduino IDE. El ejemplo incluye su controlador WS2812 y utiliza la compatibilidad con la placa instalada anteriormente.
+📄 **[ZIP]** <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-onboard-rgb.zip" download>Ejemplo de RGB integrado</a>
 
-**Paso 2.** Sigue los pasos de <a href="#upload-with-r-button">Entrar en el modo de carga con R</a> para cargar el sketch.
+<details>
+<summary>Ver OnboardRGB.ino</summary>
 
-El LED RGB cambia gradualmente entre rojo, verde, azul y blanco. El LED verde de usuario independiente sigue parpadeando.
+```cpp
+/*
+ * rgb-blink - user LED / WS2812 RGB alternating blink
+ *
+ *  - User LED (green, PA4, active LOW) and the WS2812B-2020 on PB8 take
+ *    turns, one second each: green LED on + RGB off  ->  green LED off +
+ *    RGB on, the RGB stepping dim red -> green -> blue. Forever, visible
+ *    by just plugging USB.
+ *
+ *  Console is the core USB CDC (115200): the WS2812 timing line at boot,
+ *  then one line per step.
+ *
+ *  The RGB goes through WS2812_CH32 (src/, timer-triggered DMA into GPIO
+ *  BSHR): pulse widths are hardware-exact, nothing is masked while the
+ *  frame goes out, so the USB CDC and SysTick keep running. No bit-banging
+ *  and no calibration here.
+ */
+#include <Arduino.h>
+#include "WS2812_CH32.h"
 
-<div style={{textAlign:'center'}}>{/* RGB demo result */}</div>
+#define PHASE_MS       1000     /* each half of the alternation     */
+#define RGB_MAX          40     /* dim: 255 on a 2020 is blinding   */
+
+/* RGB on-steps: dim red -> green -> blue, one per RGB half-phase */
+static const uint8_t rgb_wheel[3][3] = {
+    { RGB_MAX, 0, 0 }, { 0, RGB_MAX, 0 }, { 0, 0, RGB_MAX },
+};
+static const char *const rgb_names[3] = { "RED", "GREEN", "BLUE" };
+
+static WS2812_CH32 g_strip(PIN_NEOPIXEL, 1);   /* PB8, one WS2812B-2020 */
+
+static uint8_t g_rgb_on;       /* which of the two LEDs is lit now  */
+static uint8_t g_rgb_idx;
+static uint32_t g_phase_tick;  /* anchored in setup(), after millis() is live */
+
+/* One step: swap which LED is lit, the RGB side advances through the wheel. */
+static void led_phase_tick(void)
+{
+    g_rgb_on ^= 1;
+    if (g_rgb_on) {
+        digitalWrite(LED_BUILTIN, HIGH);
+        g_strip.setPixel(0, rgb_wheel[g_rgb_idx][0], rgb_wheel[g_rgb_idx][1],
+                         rgb_wheel[g_rgb_idx][2]);
+        Serial.print("RGB: ");
+        Serial.println(rgb_names[g_rgb_idx]);
+        g_rgb_idx = (uint8_t)((g_rgb_idx + 1) % 3);
+    } else {
+        digitalWrite(LED_BUILTIN, LOW);
+        g_strip.clear();
+        Serial.println("RGB: off (user LED)");
+    }
+    if (!g_strip.show()) {
+        Serial.println("WS2812: frame did not complete");
+    }
+}
+
+void setup()
+{
+    digitalWrite(LED_BUILTIN, HIGH);  // The green LED is active low.
+    pinMode(LED_BUILTIN, OUTPUT);
+    bool rgb_ok = g_strip.begin();
+
+    Serial.begin(115200);
+    /* The core CDC writer drops output until the host opens the port
+     * (DTR). Wait bounded so the banner is not lost. */
+    uint32_t t_serial = millis();
+    while (!Serial && millis() - t_serial < 2500) {
+        delay(10);
+    }
+    Serial.println();
+    Serial.println("rgb-blink: user LED / RGB alternating blink");
+    /* What the driver measured and what the LED sees (WS2812B-2020-V6 wants
+     * T0H 220-380, T1H 580-1000, bit 650-1850 ns): timer-triggered DMA, the
+     * tick picked from the measured timer clock and DMA cost. */
+    Serial.print("WS2812: TIM1 clk ");
+    Serial.print(g_strip.timClkHz());
+    Serial.print(" Hz, DMA ");
+    Serial.print(g_strip.dmaCyclesPerWord());
+    Serial.print(" cyc/word, ");
+    Serial.print(g_strip.ticksPerBit());
+    Serial.print(" ticks/bit");
+    if (rgb_ok) {
+        Serial.print(", tick ");
+        Serial.print(g_strip.tickHz());
+        Serial.print(" Hz, T0H ");
+        Serial.print(g_strip.t0hNs());
+        Serial.print(" ns, T1H ");
+        Serial.print(g_strip.t1hNs());
+        Serial.print(" ns, bit ");
+        Serial.print(g_strip.bitNs());
+        Serial.println(" ns");
+    } else {
+        Serial.println(" - begin() failed, no RGB");
+    }
+
+    g_rgb_on = 0;
+    g_rgb_idx = 0;
+    digitalWrite(LED_BUILTIN, LOW);
+    g_phase_tick = millis();
+}
+
+void loop()
+{
+    uint32_t now = millis();
+
+    if (now - g_phase_tick < PHASE_MS) {
+        return;
+    }
+    g_phase_tick = now;          /* not +=: never catch up with a frame burst */
+    led_phase_tick();
+}
+```
+
+</details>
+
+**Paso 1.** Extrae el archivo ZIP y abre `OnboardRGB/OnboardRGB.ino` en Arduino IDE. Mantén los archivos incluidos `WS2812_CH32.cpp` y `WS2812_CH32.h` en la misma carpeta que el sketch.
+
+**Paso 2.** Sigue los pasos de <a href="#upload-with-r-button">Entrar en modo de carga con R</a> para cargar el sketch.
+
+El LED verde de usuario integrado y el LED RGB se encienden por turnos, durante un segundo cada uno. Cada vez que se enciende el LED RGB, pasa al siguiente color: rojo, verde y luego azul.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-08-onboard-rgb-demo.gif" alt="The onboard green user LED and RGB LED taking turns lighting up" style={{width:480, maxWidth:'100%', height:'auto'}}/></div>
 
 ## Gestión de batería y alimentación
 
 Este ejemplo de Arduino mide el voltaje de la batería con el ADC integrado y muestra una lectura por segundo en el monitor serie de Arduino IDE.
 
-- **Paso 1.** Prepara una XIAO CH32X035, un cable de datos USB-C y una batería.
+- **Paso 1.** Prepara un XIAO CH32X035, un cable de datos USB-C y una batería.
 
-- **Paso 2.** Descarga y extrae el <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XiaoCh32x035_BatteryVoltage.zip" download="XiaoCh32x035_BatteryVoltage.zip">archivo ZIP del ejemplo de voltaje de batería para Arduino</a> y abre `XiaoCh32x035_BatteryVoltage.ino` en Arduino IDE. Conserva la estructura de carpetas extraída para que los archivos `.ino` y `.h` permanezcan en la misma carpeta del sketch.
+- **Paso 2.** Descarga y extrae el <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XiaoCh32x035_BatteryVoltage.zip" download="XiaoCh32x035_BatteryVoltage.zip">archivo ZIP del ejemplo de voltaje de batería para Arduino</a> y, a continuación, abre `XiaoCh32x035_BatteryVoltage.ino` en Arduino IDE. Conserva la estructura de carpetas extraída para que los archivos `.ino` y `.h` permanezcan en la misma carpeta del sketch.
 
-  En Arduino IDE, selecciona **Tools > USB support (if available) > USB CDC Serial (default)** y sigue los pasos de [Entrar en el modo de carga con R](#upload-with-r-button).
+  En Arduino IDE, selecciona **Tools > USB support (if available) > USB CDC Serial (default)** y sigue los pasos de [Entrar en modo de carga con R](#carga-con-botón-r).
 
 <details>
 <summary>XiaoCh32x035_BatteryVoltage.ino</summary>
 
 ```cpp
-/*
- * 14-bat-voltage v2.1.0: battery voltage readout (F&P item 13)
- *
- * Chain: VBAT -> U6 GLF72101 load switch (EN = PB9, active high)
- *        -> R9/R10 10K+10K divider (1/2) -> PC0 = ADC1_IN10
- *        Battery voltage = PC0 voltage * 2.0  (schematic note, BSP BAT_DIV_FACTOR)
- * Board has NO battery connector: inject/measure the battery source at VBAT
- * against GND; see sample README for the wiring table.
- *
- * v2 adopts the verified 09-adc-scan ADC pattern:
- *  - direct SPL single-shot conversions instead of core analogRead()
- *    (on X035 the core never writes ADC_CTLR3, so the clock divider stays
- *    at its illegal reset encoding and the calibration block is compiled
- *    out - see 09-adc-scan spec appendix)
- *  - fADC = 48MHz/16 = 3MHz, matching the DS Table 3-25 error-spec
- *    conditions (offset/DNL/INL quoted at fADC=3MHz); also raises the RAIN
- *    limit for the divider's 5K source impedance (DS Table 3-24)
- *  - dummy conversion after each channel switch (Cs precharge) + a
- *    discarded VREFINT conversion to park Cs at ~1.2V between windows
- *    (WCH-official crosstalk mitigations)
- *  - v2.0: VREF_MV was the DMM-measured board LDO output (per-board
- *    constant). v2.1 replaces it with VREFINT self-calibration (same
- *    engine as 09-adc-scan v3): each round measures the internal
- *    reference (channel 15, DS Table 3-5: 1.16/1.2/1.24V, +-3.3%;
- *    directly selectable, no enable bit; slow sampling 11 cycles,
- *    dummy first + 16x averaged) and derives the actual ADC reference
- *
- *        K = 1200 * 4095 / raw_vrefint   (REF+ = VDDA, no VREF pin)
- *
- *    The 3V3 rail comes from VBUS via DCDC and drifts with port / load /
- *    temperature - a frozen DMM constant goes stale, K re-derives every
- *    round and tracks the rail. VDD is printed each line for DMM
- *    cross-check. Residual error: VREFINT tolerance (+-3.3% spec, the
- *    two chips measured so far were +0.5% / +3.2%) propagates 1:1 as a
- *    percentage + ADC INL/offset ~0.3% (gain error cancels ratiometric).
- *
- * Gating: the divider is switched by BAT_EN to keep its ~VBAT/20K (~210uA
- * @4.2V) leakage off the battery between measurements. Each 1s cycle opens
- * the switch for ~2ms only (enable -> 1ms settle -> dummy + 16 averaged
- * conversions -> disable).
- *
- * Console: USB CDC Serial at 115200 baud.
- */
 #include <Arduino.h>
 #include "xiao_ch32x035.h"
 
@@ -466,25 +585,31 @@ void loop()
 
 - **Paso 3.** Desconecta el cable de datos USB-C. Conecta el cable positivo de la batería a VBAT y el negativo a GND.
 
-- **Paso 4.** Vuelve a conectar el cable de datos USB-C. En Arduino IDE, selecciona el puerto serie de la placa en **Tools > Port**, abre **Tools > Serial Monitor** y selecciona **115200 baudios**. El programa imprime una línea por segundo con este formato.
+- **Paso 4.** Vuelve a conectar el cable de datos USB-C. En Arduino IDE, selecciona el puerto serie de la placa en **Tools > Port**, abre **Tools > Serial Monitor** y selecciona **115200 baud**. El sketch imprime una línea por segundo con este formato.
 
 ```text
 BAT: <mV>mV(raw=<count>,div=2,VDD=<mV>mV)
 ```
 
-- `BAT` es la tensión de la batería en milivoltios.
+- `BAT` es el voltaje de la batería en milivoltios.
 - `raw` es el valor bruto del ADC.
-- `div` es el multiplicador de conversión de tensión. El divisor reduce a la mitad la tensión de la batería, por lo que el programa multiplica la lectura por 2.
-- `VDD` es la tensión de referencia del ADC en milivoltios, estimada a partir de la referencia de tensión interna.
+- `div` es el multiplicador de conversión de voltaje. El divisor reduce a la mitad el voltaje de la batería, por lo que el sketch multiplica la lectura por 2.
+- `VDD` es el voltaje de referencia del ADC en milivoltios, estimado a partir de la referencia de voltaje interna.
 
-{/* Imagen: Cableado de la batería y lecturas de tensión en el monitor serie de Arduino IDE a través de USB-C. */}
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-09-battery-voltage-serial-monitor.png" alt="Battery voltage readings in the Arduino IDE Serial Monitor" style={{width:740, maxWidth:'100%', height:'auto'}}/></div>
+
+:::warning
+
+El puerto serie USB CDC seleccionado aquí solo sirve para ver la salida serie y no se puede utilizar para cargar archivos UF2. Para cargar un sketch, sigue [Entrar en modo de carga con R](#carga-con-botón-r).
+
+:::
 
 {/*
 ## Reinicio por software con el botón R {#arduino-software-reset}
 
-Después de añadir el código siguiente, pulsa brevemente **R** mientras la placa está encendida para reiniciar el programa en ejecución.
+Después de añadir el código siguiente, pulsa brevemente **R** mientras la placa está encendida para reiniciar el sketch en ejecución.
 
-### Añadir el reinicio por software a tu programa
+### Añadir el reinicio por software a tu sketch
 
 **Paso 1.** Añade este código antes de `setup()`:
 
@@ -527,7 +652,7 @@ pinMode(resetButton, INPUT_PULLUP);
 checkResetButton();
 ```
 
-**Si tu programa tiene esperas largas:** Añade la función auxiliar siguiente antes de `setup()` y sustituye las llamadas como `delay(500);` por `waitWithReset(500);` para que se detecten las pulsaciones breves.
+**Si tu sketch tiene retardos largos:** Añade la función auxiliar siguiente antes de `setup()` y sustituye las llamadas como `delay(500);` por `waitWithReset(500);` para que se detecten las pulsaciones breves.
 
 ```cpp
 void waitWithReset(unsigned long durationMs) {
@@ -539,12 +664,12 @@ void waitWithReset(unsigned long durationMs) {
 }
 ```
 
-### Probar con Blink
+### Prueba con Blink
 
-Este ejemplo añade los pasos anteriores a Blink. Los tres destellos rápidos permiten ver cuándo se reinicia el programa.
+Este ejemplo añade los pasos anteriores a Blink. Los tres destellos rápidos permiten ver cuándo se reinicia el sketch.
 
 <details>
-<summary>Mostrar el programa Blink completo</summary>
+<summary>Mostrar el sketch completo de Blink</summary>
 
 ```cpp
 constexpr int userLed = PA4;
@@ -606,7 +731,7 @@ void loop() {
 
 </details>
 
-Sigue los pasos de [Entrar en modo de carga con R](#upload-with-r-button). Una vez que el LED verde parpadee lentamente, mantén el USB conectado y pulsa brevemente **R**. Si el LED destella tres veces rápidamente y luego vuelve a parpadear lentamente, el programa se ha reiniciado.
+Sigue los pasos de [Entrar en modo de carga con R](#carga-con-botón-R). Una vez que el LED verde parpadee lentamente, mantén el USB conectado y pulsa brevemente **R**. Si el LED parpadea tres veces rápidamente y luego vuelve a parpadear lentamente, el sketch se ha reiniciado.
 */}
 
 {/* Imagen o GIF: parpadeo lento del LED verde → pulsación breve de R → tres destellos rápidos → se reanuda el parpadeo lento. */}
@@ -617,26 +742,26 @@ Sigue los pasos de [Entrar en modo de carga con R](#upload-with-r-button). Una v
 
 Utiliza este procedimiento de recuperación cuando TinyUF2 no esté presente o sea necesario restaurarlo. El kit de recuperación puede sobrescribir la aplicación existente.
 
-**Paso 1.** Descarga y extrae el <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip" download="xiao-ch32x035-bootloader-recovery.zip">kit de recuperación del gestor de arranque XIAO CH32X035</a> y ejecuta `flash.bat` en Windows. Sigue las indicaciones de la herramienta para conectar el USB.
+**Paso 1.** Descarga y extrae el <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip" download="xiao-ch32x035-bootloader-recovery.zip">kit de recuperación del gestor de arranque de XIAO CH32X035</a> y, a continuación, ejecuta `flash.bat` en Windows. Sigue las indicaciones de la herramienta para conectar el USB.
 
 **Paso 2.** Desconecta el USB, mantén pulsado **B (BOOT)** y vuelve a conectar el USB. Suelta **B (BOOT)** después de uno o dos segundos. La placa entra en WCH USB ISP y la herramienta de recuperación escribe `tinyuf2.bin`.
 
-**Paso 3.** Cuando la herramienta indique que la escritura y la verificación se han completado correctamente, desconecta el USB y sigue los pasos de <a href="#upload-with-r-button">Entrar en modo de carga con R</a> para comprobar si aparece `XIAO035BOOT`.
+**Paso 3.** Cuando la herramienta indique que la escritura y la verificación se han realizado correctamente, desconecta el USB y sigue los pasos de <a href="#upload-with-r-button">Entrar en modo de carga con R</a> para comprobar si aparece `XIAO035BOOT`.
 
 ## Solución de problemas
 
 ### P1: ¿Qué hago si no encuentro XIAO035BOOT? {#xiao035boot-not-found}
 
-Si `XIAO035BOOT` no aparece en tu gestor de archivos, comprueba que el cable USB admita la transferencia de datos y, a continuación, mantén pulsado R mientras vuelves a conectar el USB a otro puerto de tu ordenador (consulta [Entrar en modo de carga con R](#upload-with-r-button)). Si la unidad sigue sin aparecer, consulta [Restaurar el gestor de arranque TinyUF2 integrado](#restore-tinyuf2).
+Si `XIAO035BOOT` no aparece en el administrador de archivos, comprueba que el cable USB admita la transferencia de datos y, a continuación, mantén pulsado R mientras vuelves a conectar el USB a otro puerto del ordenador (consulta [Entrar en modo de carga con R](#carga-con-botón-R)). Si la unidad sigue sin aparecer, consulta [Restaurar el gestor de arranque TinyUF2 integrado](#restaurar-tinyuf2).
 
 ### P2: ¿Qué hago si la herramienta de recuperación de TinyUF2 no puede abrir el dispositivo en Windows?
 
 Si Windows detecta el dispositivo WCH USB ISP pero `flash.bat` no puede abrirlo, utiliza [Zadig](https://zadig.akeo.ie/) para instalar el controlador WinUSB para ese dispositivo.
 
-1. Sigue las instrucciones de [Restaurar el gestor de arranque TinyUF2 integrado](#restore-tinyuf2) para entrar en modo WCH USB ISP manteniendo pulsado **B (BOOT)** mientras conectas el USB.
+1. Sigue las instrucciones de [Restaurar el gestor de arranque TinyUF2 integrado](#restaurar-tinyuf2) para entrar en modo WCH USB ISP manteniendo pulsado **B (BOOT)** mientras conectas el USB.
 2. En Zadig, selecciona **Options > List All Devices**. Selecciona el dispositivo WCH USB ISP con el ID USB `1A86:55E0`. Si ese ID no aparece, comprueba que la placa haya entrado en modo ISP.
-3. Selecciona **WinUSB** como controlador de destino y haz clic en **Install Driver** o **Replace Driver**.
-4. Ejecuta `flash.bat` de nuevo. Cuando la escritura y la verificación se completen correctamente, sigue los pasos de [Entrar en modo de carga con R](#upload-with-r-button) y comprueba que `XIAO035BOOT` aparezca en tu gestor de archivos.
+3. Selecciona **WinUSB** como controlador de destino y, a continuación, haz clic en **Install Driver** o **Replace Driver**.
+4. Vuelve a ejecutar `flash.bat`. Una vez que la escritura y la verificación se hayan completado correctamente, sigue los pasos de [Entrar en modo de carga con R](#carga-con-botón-R) y comprueba que `XIAO035BOOT` aparezca en el administrador de archivos.
 
 ## Recursos
 
@@ -648,11 +773,11 @@ Si Windows detecta el dispositivo WCH USB ISP pero `flash.bat` no puede abrirlo,
   - [Proyecto KiCad de XIAO CH32X035](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XIAO_CH32X035_V1.00_SCH%26PCB_261202.zip)
 
 <!-- - **[GitHub]** [SDK de WCH CH32X035 y ejemplos de referencia](https://github.com/openwch/ch32x035)
-- **[GitHub]** [Núcleo de WCH para Arduino](https://github.com/openwch/arduino_core_ch32) -->
+- **[GitHub]** [Núcleo de Arduino de WCH](https://github.com/openwch/arduino_core_ch32) -->
 
 ## Soporte técnico y debate sobre productos
 
-¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte distintas formas de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte distintos tipos de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

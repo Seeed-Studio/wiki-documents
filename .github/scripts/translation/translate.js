@@ -10,6 +10,14 @@ const {
 } = require('./frontmatter-incremental');
 const { protectCurrencyPrices } = require('./markdown-currency');
 const { protectTranslatedFrontMatter } = require('./frontmatter-yaml-guard');
+const {
+  maskMath,
+  restoreMath,
+  verifyTokens,
+  verifyRestored,
+  resolveMathAttempt,
+  glueAfterLines,
+} = require('./math-protect');
 
 // 使用 js-yaml 解析 Front Matter（若不可用，则回退正则）
 let yaml;
@@ -296,6 +304,7 @@ function intelligentSplit(lines, maxSize) {
   let inCodeBlock = false;
   let inTable = false;
   let lastHeaderIndex = -1;
+  const glue = glueAfterLines(lines.join('\n'));
   
   // 将换行字节也计入阈值，避免边界误差
   const NL_BYTES = Buffer.byteLength('\n', 'utf8');
@@ -325,7 +334,7 @@ function intelligentSplit(lines, maxSize) {
     // 决定是否分割
     let shouldSplit = false;
     // 仅在不处于代码块/表格时考虑切割（原逻辑保留）
-    if (currentSize + lineSize > maxSize && !inCodeBlock && !inTable) {
+    if (currentSize + lineSize > maxSize && !inCodeBlock && !inTable && !glue.has(i - 1)) {
       // 空行是理想分割点
       if (line.trim() === '') {
         shouldSplit = true;
@@ -395,6 +404,7 @@ function generateEnhancedPrompt(targetLang, pathPrefix, isChunk = false, chunkIn
    - HTML / JSX 标签的结构与属性（不要新增、删除或重排标签；不要修改属性名或属性值）
    - 标题末尾显式自定义锚点（例如 \`{#mechanical-cad-files}\`）是机器标识：必须逐字符保留，不得翻译、改写或重新生成
    - FAQ 界面文案中的占位符（例如 \`%count%\`、\`%total%\`、\`%date%\`、\`%skus%\`）必须逐字符保留
+   - 所有以 \`__WIKI_MATH_\` 开头的数学公式占位符必须逐字符保留，不得翻译、修改、删除、复制或移动到其他行
 
    **代码相关规则：**
    - 代码块内容（\`\`\`之间的内容）必须完全保持原样
@@ -796,6 +806,119 @@ function validateTranslation(original, translated) {
   return issues;
 }
 
+// 公式保护、后处理和校验。complete 由正式 API 或离线测试提供。
+async function runMarkdownAttempts({
+  text,
+  targetLang,
+  maxRetries,
+  isChunk = false,
+  chunkInfo = null,
+  startsInsideCodeBlock = false,
+  complete,
+}) {
+  const langConfig = LANGUAGE_CONFIG[targetLang];
+  const masked = maskMath(text, { startsInsideCodeBlock });
+  if (masked.entries.length > 0) {
+    console.log(`🔒 已保护 ${masked.entries.length} 个数学公式`);
+  }
+  const { processed, lineMetadata, totalLines, endsInsideCodeBlock: preEnd } = preprocessDocument(masked.text, startsInsideCodeBlock);
+  const systemPrompt = generateEnhancedPrompt(targetLang, langConfig.pathPrefix, isChunk, chunkInfo);
+
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    try {
+      console.log(`📡 调用ChatGPT API (尝试 ${attempt}/${maxRetries})...`);
+      const response = await complete({ processed, systemPrompt, attempt });
+      let translatedContent = response.choices[0].message.content;
+
+      // 先做链接/排版修复（此时代码块仍是占位符，不会被改动）
+      translatedContent = fixAnchorLinks(translatedContent);
+      translatedContent = processInternalLinks(translatedContent, targetLang);
+      if (targetLang === 'zh-CN') {
+        translatedContent = addChineseEnglishSpacing(translatedContent);
+      }
+      // 应用术语表
+      translatedContent = applyGlossary(translatedContent, targetLang);
+
+      // 最后一步再恢复行号/缩进，并把代码块整行原样回写
+      translatedContent = postprocessDocument(translatedContent, lineMetadata, totalLines);
+
+      // 自动修复并验证 Front Matter YAML，避免 description/title 中的冒号导致构建失败。
+      const frontMatterResult = protectTranslatedFrontMatter(translatedContent);
+      translatedContent = frontMatterResult.text;
+      if (frontMatterResult.fixes > 0) {
+        console.log(`🔒 自动修复了${frontMatterResult.fixes}处 Front Matter YAML 格式问题`);
+      }
+
+      // 只对明确的 Markdown 表格美元价格进行转义，不改变模型输出及其他公式。
+      const currencyResult = protectCurrencyPrices(translatedContent);
+      translatedContent = currencyResult.text;
+      if (currencyResult.fixes > 0) {
+        console.log(`💵 自动保护了${currencyResult.fixes}个美元价格标记`);
+      }
+
+      // 价格等后处理结束后再恢复公式，并确认占位符与公式原文。
+      let mathIssues = verifyTokens(translatedContent, masked.entries);
+      translatedContent = restoreMath(translatedContent, masked.entries);
+      mathIssues = mathIssues.concat(verifyRestored(translatedContent, masked.entries, { startsInsideCodeBlock }));
+      const decision = resolveMathAttempt(mathIssues, attempt, maxRetries);
+      if (decision === 'retry') {
+        console.log(`🔄 公式校验未通过，重新翻译...`);
+        mathIssues.forEach(issue => console.log(`  - ${issue.message}`));
+        continue;
+      }
+      if (decision === 'abort') {
+        throw new Error(`数学公式保护校验失败: ${mathIssues.map(issue => issue.message).join('; ')}`);
+      }
+
+      // 验证翻译结果（针对最终文本）
+      const issues = validateTranslation(text, translatedContent);
+
+      // 过滤掉已自动修复的问题
+      const unresolved = issues.filter(issue => !issue.autofix);
+
+      if (unresolved.length > 0) {
+        console.log(`⚠️ 发现${unresolved.length}个格式问题:`);
+        unresolved.forEach(issue => {
+          console.log(`  - ${issue.message}`);
+        });
+
+        // 如果问题太多且还有重试机会，重新翻译
+        if (unresolved.length > 3 && attempt < maxRetries) {
+          console.log(`🔄 问题较多，重新翻译...`);
+          continue;
+        }
+      }
+
+      // 如果有自动修复的问题，记录日志
+      const autofixed = issues.filter(issue => issue.autofix);
+      if (autofixed.length > 0) {
+        console.log(`✅ 自动修复了${autofixed.length}个问题:`);
+        autofixed.forEach(issue => {
+          console.log(`  - ${issue.message}`);
+        });
+      }
+
+      console.log(`✅ 翻译成功 (尝试 ${attempt})`);
+      return { text: translatedContent, endsInsideCodeBlock: preEnd };
+    } catch (error) {
+      console.error(`❌ 翻译失败 (尝试 ${attempt}/${maxRetries}): ${error.message}`);
+
+      if (attempt === maxRetries) {
+        throw error;
+      }
+
+      await new Promise(resolve => setTimeout(resolve, 2000));
+    }
+  }
+}
+
+async function persistResolvedTranslation(targetPath, producer) {
+  const content = await producer();
+  await fs.mkdir(path.dirname(targetPath), { recursive: true });
+  await fs.writeFile(targetPath, content, 'utf8');
+  return content;
+}
+
 // Claude翻译函数
 async function translateWithClaude(text, targetLang, maxRetries = 2, isChunk = false, chunkInfo = null, isCategory = false, startsInsideCodeBlock = false) {
   const langConfig = LANGUAGE_CONFIG[targetLang];
@@ -830,94 +953,24 @@ async function translateWithClaude(text, targetLang, maxRetries = 2, isChunk = f
     }
   }
 
-  // 对于markdown文件，使用改进的流程
-  const { processed, lineMetadata, totalLines, endsInsideCodeBlock: preEnd } = preprocessDocument(text, startsInsideCodeBlock);
-  const systemPrompt = generateEnhancedPrompt(targetLang, langConfig.pathPrefix, isChunk, chunkInfo);
-
-  for (let attempt = 1; attempt <= maxRetries; attempt++) {
-    try {
-      console.log(`📡 调用ChatGPT API (尝试 ${attempt}/${maxRetries})...`);
-
-      const response = await openai.chat.completions.create({
-        model: 'gpt-6.1-terra',
-        reasoning_effort: 'none',
-        max_completion_tokens: 20000,
-        temperature: 0,
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: processed }
-        ]
-      });
-
-      let translatedContent = response.choices[0].message.content;
-
-      // 先做链接/排版修复（此时代码块仍是占位符，不会被改动）
-      translatedContent = fixAnchorLinks(translatedContent);
-      translatedContent = processInternalLinks(translatedContent, targetLang);
-      if (targetLang === 'zh-CN') {
-        translatedContent = addChineseEnglishSpacing(translatedContent);
-      }
-      // 应用术语表
-      translatedContent = applyGlossary(translatedContent, targetLang);
-
-      // 最后一步再恢复行号/缩进，并把代码块整行原样回写
-      translatedContent = postprocessDocument(translatedContent, lineMetadata, totalLines);
-
-      // 自动修复并验证 Front Matter YAML，避免 description/title 中的冒号导致构建失败。
-      const frontMatterResult = protectTranslatedFrontMatter(translatedContent);
-      translatedContent = frontMatterResult.text;
-      if (frontMatterResult.fixes > 0) {
-        console.log(`🔒 自动修复了${frontMatterResult.fixes}处 Front Matter YAML 格式问题`);
-      }
-
-      // 只对明确的 Markdown 表格美元价格进行转义，不改变模型输出及其他公式。
-      const currencyResult = protectCurrencyPrices(translatedContent);
-      translatedContent = currencyResult.text;
-      if (currencyResult.fixes > 0) {
-        console.log(`💵 自动保护了${currencyResult.fixes}个美元价格标记`);
-      }
-
-      // 验证翻译结果（针对最终文本）
-      const issues = validateTranslation(text, translatedContent);
-
-      // 过滤掉已自动修复的问题
-      const unresolved = issues.filter(issue => !issue.autofix);
-
-      if (unresolved.length > 0) {
-        console.log(`⚠️ 发现${unresolved.length}个格式问题:`);
-        unresolved.forEach(issue => {
-          console.log(`  - ${issue.message}`);
-        });
-
-        // 如果问题太多且还有重试机会，重新翻译
-        if (unresolved.length > 3 && attempt < maxRetries) {
-          console.log(`🔄 问题较多，重新翻译...`);
-          continue;
-        }
-      }
-
-      // 如果有自动修复的问题，记录日志
-      const autofixed = issues.filter(issue => issue.autofix);
-      if (autofixed.length > 0) {
-        console.log(`✅ 自动修复了${autofixed.length}个问题:`);
-        autofixed.forEach(issue => {
-          console.log(`  - ${issue.message}`);
-        });
-      }
-
-      console.log(`✅ 翻译成功 (尝试 ${attempt})`);
-      return { text: translatedContent, endsInsideCodeBlock: preEnd };
-
-    } catch (error) {
-      console.error(`❌ 翻译失败 (尝试 ${attempt}/${maxRetries}): ${error.message}`);
-
-      if (attempt === maxRetries) {
-        throw error;
-      }
-
-      await new Promise(resolve => setTimeout(resolve, 2000));
-    }
-  }
+  return runMarkdownAttempts({
+    text,
+    targetLang,
+    maxRetries,
+    isChunk,
+    chunkInfo,
+    startsInsideCodeBlock,
+    complete: ({ processed, systemPrompt }) => openai.chat.completions.create({
+      model: 'gpt-6.1-terra',
+      reasoning_effort: 'none',
+      max_completion_tokens: 20000,
+      temperature: 0,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: processed }
+      ]
+    }),
+  });
 }
 
 // Category翻译prompt
@@ -1402,13 +1455,9 @@ async function translateFile(filePath, targetLang) {
     // 使用智能分块
     const chunks = smartChunkDocument(content, 10000);
     console.log(`📦 文档分为 ${chunks.length} 块`);
-    
-    const translatedContent = await translateDocumentChunks(chunks, targetLang, filePath);
-    
+
     const targetPath = generateTargetPath(filePath, targetLang);
-    
-    await fs.mkdir(path.dirname(targetPath), { recursive: true });
-    await fs.writeFile(targetPath, translatedContent, 'utf8');
+    await persistResolvedTranslation(targetPath, () => translateDocumentChunks(chunks, targetLang, filePath));
     
     console.log(`✅ 文件翻译完成: ${targetPath}`);
     translationStatus.completed++;
@@ -1838,18 +1887,27 @@ async function main() {
   console.log('\n🎉 翻译任务完成！');
 }
 
-// 异常处理
-process.on('unhandledRejection', (reason, promise) => {
-  console.error('未处理的Promise拒绝:', reason);
-  process.exit(1);
-});
+if (require.main === module) {
+  process.on('unhandledRejection', (reason) => {
+    console.error('未处理的Promise拒绝:', reason);
+    process.exit(1);
+  });
 
-process.on('uncaughtException', (error) => {
-  console.error('未捕获的异常:', error);
-  process.exit(1);
-});
+  process.on('uncaughtException', (error) => {
+    console.error('未捕获的异常:', error);
+    process.exit(1);
+  });
 
-main().catch(error => {
-  console.error('❌ 翻译任务失败:', error);
-  process.exit(1);
-});
+  main().catch(error => {
+    console.error('❌ 翻译任务失败:', error);
+    process.exit(1);
+  });
+}
+
+module.exports = {
+  intelligentSplit,
+  preprocessDocument,
+  postprocessDocument,
+  runMarkdownAttempts,
+  persistResolvedTranslation,
+};
