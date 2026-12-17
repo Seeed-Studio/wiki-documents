@@ -1,6 +1,7 @@
 ---
 description: This guide explains how TapTap turns incoming MeshCore text into Morse audio on MeshTracker X1, when to use it and how to reply with button presets.
-title: MorseCode Transmission
+title: MorseCode Messaging with SenseCAP MeshTracker X1
+sidebar_label: MorseCode Messaging
 keywords:
   - Morse Code
   - CW

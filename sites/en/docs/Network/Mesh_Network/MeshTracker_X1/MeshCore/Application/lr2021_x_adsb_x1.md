@@ -1,6 +1,7 @@
 ---
 description: This guide explains how to receive 1090 MHz ADS-B broadcasts on MeshTracker X1 and view aircraft reports in MTools BLE.
-title: ADS-B
+title: ADS-B Aircraft Tracking with SenseCAP MeshTracker X1
+sidebar_label: ADS-B
 keywords:
   - ADS-B
   - LR2021
