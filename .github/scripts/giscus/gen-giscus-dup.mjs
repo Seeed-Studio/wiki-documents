@@ -6,12 +6,17 @@ import path from "path";
  * gen-giscus-dup.mjs
  *
  * 目标：
+ * - 从仓库根目录运行。build 目录和输出文件都按 process.cwd() 解析。
  * - 从 Docusaurus build 产物中读出每个页面的 <title>（即 document.title）
  * - 找出 title 重复的页面组
  * - 对每个重复组：根据 GitHub Discussion 正文中出现的 wiki 链接自动选出“保留页 keep”
  * - 输出 JSON：usePathnameTerm（重复组中除 keep 以外的页面，用 pathname term）
  *
  * 输出文件：src/utils/giscus-dup.json（可用 --out 改）
+ *
+ * 可选参数：
+ * --build-dir <目录>  已构建的站点根目录，默认 ./build
+ * --scan-out <文件>   额外写出扫描完整性数据，不写入正式映射
  */
 
 const DEFAULT_OWNER = "Seeed-Studio";
@@ -69,8 +74,10 @@ function listSitemapXmlFiles(buildDir) {
   function walk(dir) {
     for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, ent.name);
-      if (ent.isDirectory()) walk(full);
-      else if (ent.isFile() && /^sitemap.*\.xml$/i.test(ent.name)) out.push(full);
+      if (ent.isDirectory()) {
+        if (ent.name === ".git" || ent.name === "node_modules") continue;
+        walk(full);
+      } else if (ent.isFile() && /^sitemap.*\.xml$/i.test(ent.name)) out.push(full);
     }
   }
   walk(buildDir);
@@ -189,8 +196,33 @@ function resolveHtmlPathFromPathname(buildDir, pathname) {
   return null;
 }
 
+const REQUIRED_SITEMAPS = {
+  en: "sitemap.xml",
+  cn: "cn/sitemap.xml",
+  ja: "ja/sitemap.xml",
+  es: "es/sitemap.xml",
+  "pt-br": "pt-br/sitemap.xml",
+};
+
+function countPageLocs(xml) {
+  if (!xml || xml.includes("<sitemapindex")) return 0;
+  return extractLocs(xml).length;
+}
+
+function summarizeRequiredSitemaps(buildDir) {
+  const present = {};
+  const locales = {};
+  for (const [locale, rel] of Object.entries(REQUIRED_SITEMAPS)) {
+    const xml = readFileIfExists(path.join(buildDir, ...rel.split("/")));
+    present[locale] = Boolean(xml);
+    locales[locale] = countPageLocs(xml);
+  }
+  return { present, locales };
+}
+
 function readTitlesFromBuild(buildDir, pageUrls) {
   const pages = [];
+  const unreadablePathnames = [];
   let missing = 0;
 
   for (const loc of pageUrls) {
@@ -206,12 +238,14 @@ function readTitlesFromBuild(buildDir, pageUrls) {
     const htmlPath = resolveHtmlPathFromPathname(buildDir, pathname);
     if (!htmlPath) {
       missing++;
+      unreadablePathnames.push(pathname);
       continue;
     }
     const html = fs.readFileSync(htmlPath, "utf8");
     const title = extractTitleFromHtml(html);
     if (!title) {
       missing++;
+      unreadablePathnames.push(pathname);
       continue;
     }
     pages.push({ pathname, title });
@@ -219,7 +253,7 @@ function readTitlesFromBuild(buildDir, pageUrls) {
 
   console.log(`Pages with title: ${pages.length} (missing/unreadable: ${missing})`);
   console.log(`Page sample:`, pages.slice(0, 3));
-  return pages;
+  return { pages, missing, unreadablePathnames };
 }
 
 /** -------- GitHub GraphQL -------- */
@@ -282,10 +316,13 @@ async function fetchAllDiscussionsInCategory(token, owner, repo, categoryId) {
       }
     }`;
 
+  let pageNo = 0;
   while (true) {
+    pageNo++;
     const data = await ghGraphQL(token, q, { owner, repo, categoryId, cursor });
     const conn = data.repository.discussions;
     discussions.push(...conn.nodes);
+    console.log(`Discussions fetched: ${discussions.length} (page ${pageNo})`);
     if (!conn.pageInfo.hasNextPage) break;
     cursor = conn.pageInfo.endCursor;
   }
@@ -340,9 +377,11 @@ async function main() {
     process.exit(1);
   }
 
-  const buildDir = path.join(process.cwd(), "build");
+  const buildDir = args["build-dir"]
+    ? path.resolve(String(args["build-dir"]))
+    : path.join(process.cwd(), "build");
   if (!fs.existsSync(buildDir)) {
-    console.error("Missing build/ directory. Run `yarn build` first.");
+    console.error(`Missing build directory: ${buildDir}. Run \`yarn build\` or pass --build-dir.`);
     process.exit(1);
   }
 
@@ -350,10 +389,29 @@ async function main() {
   const pageUrls = loadAllPageUrlsFromSitemap(buildDir);
 
   // 2) urls -> (pathname, title)
-  const pages = readTitlesFromBuild(buildDir, pageUrls);
+  const { pages, missing, unreadablePathnames } = readTitlesFromBuild(buildDir, pageUrls);
   if (!pages.length) {
     console.error("No pages with title found. Check build output structure or sitemap path.");
     process.exit(1);
+  }
+
+  const sitemapSummary = summarizeRequiredSitemaps(buildDir);
+  console.log("Sitemap locale counts:", sitemapSummary.locales);
+  if (args["scan-out"]) {
+    const scanPath = path.resolve(String(args["scan-out"]));
+    const scan = {
+      buildDir,
+      present: sitemapSummary.present,
+      locales: sitemapSummary.locales,
+      pagesWithTitle: pages.length,
+      missing,
+      pageUrls: pageUrls.length,
+      pathnames: pages.map((p) => p.pathname).sort(),
+      unreadablePathnames: [...unreadablePathnames].sort(),
+    };
+    ensureDir(path.dirname(scanPath));
+    fs.writeFileSync(scanPath, JSON.stringify(scan), "utf8");
+    console.log(`Wrote scan ${scanPath}`);
   }
 
   // 3) build title -> pages map
@@ -398,6 +456,7 @@ async function main() {
       keepPathname,
       keepDiscussionUrl: keepDiscussion ? keepDiscussion.url : null,
       keepDiscussionNumber: keepDiscussion ? keepDiscussion.number : null,
+      discussionCount: dlist.length,
       pages: groupPages.map((x) => x.pathname),
       others
     });
