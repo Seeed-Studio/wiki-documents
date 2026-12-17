@@ -1,7 +1,7 @@
 ---
 description: 在 SenseCAP MeshTracker X1 上使用 ESPHome 配置 Semtech LR2021，发送和检查 LoRa 数据包，并协调两个或五个追踪器。
-title: 使用 ESPHome 开发 MeshTracker X1 上的 LR2021
-sidebar_label: 在 ESPHome 中使用 LR2021
+title: 使用 ESPHome 在 MeshTracker X1 上开发 LR2021
+sidebar_label: ESPHome
 keywords:
   - ESPHome
   - LR2021
@@ -11,7 +11,7 @@ keywords:
 image: https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/HardwareDiagram729.png
 sku: 100093876,100019795
 slug: /meshtracker_x1_lr2021_esphome_meshcore
-sidebar_position: 3
+sidebar_position: 1
 last_update:
   date: 12/16/2026
   author: Michelle

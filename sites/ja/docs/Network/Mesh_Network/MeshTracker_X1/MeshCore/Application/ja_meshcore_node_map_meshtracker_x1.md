@@ -4,12 +4,12 @@ title: MeshCore ノードマップ
 keywords:
   - MeshCore
   - MeshMap
-  - MeshCore Node Map
+  - MeshCore ノードマップ
   - SenseCAP MeshTracker X1
 image: https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MAPPP.jpg
 slug: /meshcore_node_map_meshtracker_x1
 sku: 100087698
-sidebar_position: 5
+sidebar_position: 6
 last_update:
   date: 3/19/2026
   author: Michelle Huang

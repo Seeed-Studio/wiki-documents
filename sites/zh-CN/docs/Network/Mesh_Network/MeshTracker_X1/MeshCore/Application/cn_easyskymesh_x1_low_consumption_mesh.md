@@ -1,17 +1,17 @@
 ---
-description: 本指南介绍如何将 EasySkyMesh 与 MeshTracker X1 结合使用，在 MeshCore 的基础上构建低功耗 IoT 传感器网络。
+description: 本指南介绍如何将 EasySkyMesh 与 MeshTracker X1 配合使用，构建基于 MeshCore 的低功耗物联网传感器网络。
 title: 省电
 keywords:
   - EasySkyMesh
   - MeshCore
   - MeshTracker X1
-  - LoRa Mesh
-  - MeshCore Sensor
-  - PowerSaving
+  - LoRa 网状网络
+  - MeshCore 传感器
+  - 省电
 image: https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/easyskymeshx1.png
 slug: /easyskymesh_x1
 sku: 114993369
-sidebar_position: 1
+sidebar_position: 4
 last_update:
   date: 11/13/2026
   author: Michelle Huang
