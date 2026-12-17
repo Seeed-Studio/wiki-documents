@@ -1,6 +1,6 @@
 ---
-description: Seeed Studio と OpenDisplay が共同開発した、すぐに使える BLE 電子ペーパー表示機 OpenDisplay 4.26" Mono Kit の入門ガイド
-title: OpenDisplay 4.26" Mono Kit 入門ガイド
+description: Seeed Studio と OpenDisplay が共同開発した、すぐに使える BLE 電子ペーパー表示機 XIAO EN05 4.26" Mono E-Paper Kit 入門ガイド
+title: XIAO EN05 4.26" Mono E-Paper Kit 入門ガイド
 sidebar_position: 1
 image: https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/4.26/4.26.webp
 slug: /opendisplay_426_mono_kit
@@ -13,7 +13,7 @@ url: https://wiki.seeedstudio.com/ja/opendisplay_426_mono_kit/
 updatedAt: '2026-10-22'
 ---
 
-# OpenDisplay 4.26" Mono Kit 入門ガイド
+# XIAO EN05 4.26" Mono E-Paper Kit 入門ガイド
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/4.26/4.26.webp" style={{width:800, height:'auto'}}/></div>
 
@@ -25,7 +25,7 @@ updatedAt: '2026-10-22'
 
 ## はじめに
 
-OpenDisplay 4.26" Mono Kit は、Seeed Studio と OpenDisplay が共同開発した、すぐに使える電子ペーパー表示機です。4.26 インチ 800×480 の白黒パネル、Seeed [XIAO ePaper Display Board EN05](https://wiki.seeedstudio.com/ja/epaper_en05/)（XIAO nRF52840 Plus）、2000 mAh バッテリー、3D プリントケースが**すべて組み立て済み**で出荷され、ファームウェアもあらかじめインストールされています。
+XIAO EN05 4.26" Mono E-Paper Kit は、Seeed Studio と OpenDisplay が共同開発した、すぐに使える電子ペーパー表示機です。4.26 インチ 800×480 の白黒パネル、Seeed [XIAO ePaper Display Board EN05](https://wiki.seeedstudio.com/ja/epaper_en05/)（XIAO nRF52840 Plus）、2000 mAh バッテリー、3D プリントケースが**すべて組み立て済み**で出荷され、ファームウェアもあらかじめインストールされています。
 
 ブラウザまたは Home Assistant から **Bluetooth Low Energy** 経由で使用できます。Wi-Fi は不要です。無線は低消費電力のリッスンモードで待機しており、ディスプレイの電源が入っていて通信範囲内にあるときは、いつでも新しい画像を送信できます。白黒モードでは部分更新が利用可能です。おおよそ 15 分に 1 回の更新頻度であれば、充電間隔は最大で約 **2 年** を見込めます。
 
@@ -153,7 +153,7 @@ OpenDisplay 4.26" Mono Kit は、Seeed Studio と OpenDisplay が共同開発し
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/4.26/BLE_Tester_connected.png" style={{width:600, height:'auto'}}/></div>
 
 :::note
-BLE Tester ではパネルが 4.3" と表示される場合がありますが、キット製品名は 4.26" Mono Kit です。
+BLE Tester ではパネルが 4.3" と表示される場合がありますが、キット製品名は XIAO EN05 4.26" Mono E-Paper Kit です。
 :::
 
 **完了条件：電子ペーパーディスプレイに画像が表示されていること。**

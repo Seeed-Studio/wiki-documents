@@ -1,6 +1,6 @@
 ---
-description: Introdução ao OpenDisplay 7.3" Color Kit — um display e-paper colorido Spectra 6 pronto para uso, co-desenvolvido pela Seeed Studio e OpenDisplay
-title: Introdução ao OpenDisplay 7.3" Color Kit
+description: Introdução ao XIAO EN04 7.3" Color E-Paper Kit — um display e-paper colorido Spectra 6 pronto para uso, co-desenvolvido pela Seeed Studio e OpenDisplay
+title: Introdução ao XIAO EN04 7.3" Color E-Paper Kit
 sidebar_position: 2
 image: https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/7.3/7.3.webp
 slug: /opendisplay_73_color_kit
@@ -13,7 +13,7 @@ url: https://wiki.seeedstudio.com/pt-br/opendisplay_73_color_kit/
 updatedAt: '2026-10-22'
 ---
 
-# Introdução ao OpenDisplay 7.3" Color Kit
+# Introdução ao XIAO EN04 7.3" Color E-Paper Kit
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/7.3/7.3.webp" style={{width:800, height:'auto'}}/></div>
 
@@ -25,7 +25,7 @@ updatedAt: '2026-10-22'
 
 ## Introdução
 
-O OpenDisplay 7.3" Color Kit é um display e-paper pronto para uso, co-desenvolvido pela Seeed Studio e OpenDisplay. Ele vem **totalmente montado** com um painel colorido Spectra 6 de 7,3 polegadas e 800×480, uma placa Seeed [XIAO ePaper Display Board EN04](https://wiki.seeedstudio.com/pt-br/epaper_EN04/) (XIAO nRF52840 Plus), uma bateria de 2000 mAh e um case impresso em 3D — firmware já instalado.
+O XIAO EN04 7.3" Color E-Paper Kit é um display e-paper pronto para uso, co-desenvolvido pela Seeed Studio e OpenDisplay. Ele vem **totalmente montado** com um painel colorido Spectra 6 de 7,3 polegadas e 800×480, uma placa Seeed [XIAO ePaper Display Board EN04](https://wiki.seeedstudio.com/pt-br/epaper_EN04/) (XIAO nRF52840 Plus), uma bateria de 2000 mAh e um case impresso em 3D — firmware já instalado.
 
 Use-o via **Bluetooth Low Energy** a partir do seu navegador ou do Home Assistant. Não é necessário Wi-Fi. O rádio permanece em modo de escuta de baixo consumo, para que você possa enviar uma nova imagem sempre que o display estiver ligado e ao alcance (sem janela de despertar de deep-sleep). Com aproximadamente uma atualização a cada duas horas, estime cerca de **um ano** entre recargas.
 

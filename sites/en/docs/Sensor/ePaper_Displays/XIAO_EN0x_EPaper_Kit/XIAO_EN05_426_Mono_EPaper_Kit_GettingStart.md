@@ -1,6 +1,6 @@
 ---
-description: Getting Started with the OpenDisplay 4.26" Mono Kit — a ready-to-use BLE e-paper display co-developed by Seeed Studio and OpenDisplay
-title: Getting Started with OpenDisplay 4.26" Mono Kit
+description: Getting Started with the XIAO EN05 4.26" Mono E-Paper Kit — a ready-to-use BLE e-paper display co-developed by Seeed Studio and OpenDisplay
+title: Getting Started with XIAO EN05 4.26" Mono E-Paper Kit
 sidebar_position: 1
 image: https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/4.26/4.26.webp
 slug: /opendisplay_426_mono_kit
@@ -13,7 +13,7 @@ url: https://wiki.seeedstudio.com/opendisplay_426_mono_kit/
 updatedAt: '2026-11-23'
 ---
 
-# Getting Started with OpenDisplay 4.26" Mono Kit
+# Getting Started with XIAO EN05 4.26" Mono E-Paper Kit
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/4.26/4.26.webp" style={{width:800, height:'auto'}}/></div>
 
@@ -25,7 +25,7 @@ updatedAt: '2026-11-23'
 
 ## Introduction
 
-The OpenDisplay 4.26" Mono Kit is a ready-to-use e-paper display co-developed by Seeed Studio and OpenDisplay. It ships **fully assembled** with a 4.26-inch 800×480 black-and-white panel, a Seeed [XIAO ePaper Display Board EN05](https://wiki.seeedstudio.com/epaper_en05/) (XIAO nRF52840 Plus), a 2000 mAh battery, and a 3D-printed case — firmware already installed.
+The XIAO EN05 4.26" Mono E-Paper Kit is a ready-to-use e-paper display co-developed by Seeed Studio and OpenDisplay. It ships **fully assembled** with a 4.26-inch 800×480 black-and-white panel, a Seeed [XIAO ePaper Display Board EN05](https://wiki.seeedstudio.com/epaper_en05/) (XIAO nRF52840 Plus), a 2000 mAh battery, and a 3D-printed case — firmware already installed.
 
 Use it over **Bluetooth Low Energy** from your browser or Home Assistant. No Wi-Fi is required. The radio stays in a low-power listen mode, so you can send a new image whenever the display is on and in range. Partial refresh is available in black-and-white mode. With roughly one update every 15 minutes, estimate up to about **two years** between charges.
 
@@ -153,7 +153,7 @@ From the landing page choose **Send an image** (or open [opendisplay.org](https:
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/4.26/BLE_Tester_connected.png" style={{width:600, height:'auto'}}/></div>
 
 :::note
-The BLE Tester may label the panel as 4.3"; the kit product name is 4.26" Mono Kit.
+The BLE Tester may label the panel as 4.3"; the kit product name is XIAO EN05 4.26" Mono E-Paper Kit.
 :::
 
 **Done when: the image appears on the e-paper display.**

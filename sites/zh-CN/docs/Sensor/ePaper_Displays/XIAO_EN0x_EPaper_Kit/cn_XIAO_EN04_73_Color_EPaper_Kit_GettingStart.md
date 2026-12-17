@@ -1,6 +1,6 @@
 ---
-description: OpenDisplay 7.3" Color Kit 入门指南——由 Seeed Studio 与 OpenDisplay 共同开发、开箱即用的 Spectra 6 彩色电子纸显示屏
-title: OpenDisplay 7.3" Color Kit 入门指南
+description: XIAO EN04 7.3" Color E-Paper Kit 入门指南——由 Seeed Studio 与 OpenDisplay 共同开发、开箱即用的 Spectra 6 彩色电子纸显示屏
+title: XIAO EN04 7.3" Color E-Paper Kit 入门指南
 sidebar_position: 2
 image: https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/7.3/7.3.webp
 slug: /opendisplay_73_color_kit
@@ -13,7 +13,7 @@ url: https://wiki.seeedstudio.com/cn/opendisplay_73_color_kit/
 updatedAt: '2026-10-22'
 ---
 
-# OpenDisplay 7.3" Color Kit 入门指南
+# XIAO EN04 7.3" Color E-Paper Kit 入门指南
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/7.3/7.3.webp" style={{width:800, height:'auto'}}/></div>
 
@@ -25,7 +25,7 @@ updatedAt: '2026-10-22'
 
 ## 介绍
 
-OpenDisplay 7.3" Color Kit 是由 Seeed Studio 与 OpenDisplay 共同开发的开箱即用电子纸显示套件。它出厂时已**完全组装**，包含一块 7.3 英寸 800×480 Spectra 6 彩色面板、一块 Seeed [XIAO ePaper Display Board EN04](https://wiki.seeedstudio.com/cn/epaper_EN04/)（XIAO nRF52840 Plus）、一块 2000 mAh 电池以及一个 3D 打印外壳——固件已预装。
+XIAO EN04 7.3" Color E-Paper Kit 是由 Seeed Studio 与 OpenDisplay 共同开发的开箱即用电子纸显示套件。它出厂时已**完全组装**，包含一块 7.3 英寸 800×480 Spectra 6 彩色面板、一块 Seeed [XIAO ePaper Display Board EN04](https://wiki.seeedstudio.com/cn/epaper_EN04/)（XIAO nRF52840 Plus）、一块 2000 mAh 电池以及一个 3D 打印外壳——固件已预装。
 
 你可以通过浏览器或 Home Assistant 使用 **低功耗蓝牙（Bluetooth Low Energy）** 控制它，无需 Wi-Fi。射频模块始终保持低功耗监听模式，因此只要显示屏处于开启且在范围内，你就可以随时发送新图像（无需深度睡眠唤醒窗口）。在大约每两小时更新一次的情况下，预计两次充电间隔约为 **一年**。
 
