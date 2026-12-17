@@ -1,6 +1,6 @@
 ---
-description: Introdução ao OpenDisplay 4.26" Mono Kit — um display e-paper BLE pronto para uso, co-desenvolvido pela Seeed Studio e OpenDisplay
-title: Introdução ao OpenDisplay 4.26" Mono Kit
+description: Introdução ao XIAO EN05 4.26" Mono E-Paper Kit — um display e-paper BLE pronto para uso, co-desenvolvido pela Seeed Studio e OpenDisplay
+title: Introdução ao XIAO EN05 4.26" Mono E-Paper Kit
 sidebar_position: 1
 image: https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/4.26/4.26.webp
 slug: /opendisplay_426_mono_kit
@@ -13,7 +13,7 @@ url: https://wiki.seeedstudio.com/pt-br/opendisplay_426_mono_kit/
 updatedAt: '2026-10-22'
 ---
 
-# Introdução ao OpenDisplay 4.26" Mono Kit
+# Introdução ao XIAO EN05 4.26" Mono E-Paper Kit
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/4.26/4.26.webp" style={{width:800, height:'auto'}}/></div>
 
@@ -25,7 +25,7 @@ updatedAt: '2026-10-22'
 
 ## Introdução
 
-O OpenDisplay 4.26" Mono Kit é um display e-paper pronto para uso, co-desenvolvido pela Seeed Studio e OpenDisplay. Ele vem **totalmente montado** com um painel preto e branco de 4,26 polegadas e 800×480, uma placa Seeed [XIAO ePaper Display Board EN05](https://wiki.seeedstudio.com/pt-br/epaper_en05/) (XIAO nRF52840 Plus), uma bateria de 2000 mAh e um case impresso em 3D — firmware já instalado.
+O XIAO EN05 4.26" Mono E-Paper Kit é um display e-paper pronto para uso, co-desenvolvido pela Seeed Studio e OpenDisplay. Ele vem **totalmente montado** com um painel preto e branco de 4,26 polegadas e 800×480, uma placa Seeed [XIAO ePaper Display Board EN05](https://wiki.seeedstudio.com/pt-br/epaper_en05/) (XIAO nRF52840 Plus), uma bateria de 2000 mAh e um case impresso em 3D — firmware já instalado.
 
 Use-o via **Bluetooth Low Energy** a partir do seu navegador ou do Home Assistant. Não é necessário Wi-Fi. O rádio permanece em modo de escuta de baixo consumo, para que você possa enviar uma nova imagem sempre que o display estiver ligado e ao alcance. A atualização parcial está disponível no modo preto e branco. Com aproximadamente uma atualização a cada 15 minutos, é possível estimar até cerca de **dois anos** entre recargas.
 
@@ -153,7 +153,7 @@ Na página inicial, escolha **Send an image** (ou abra [opendisplay.org](https:/
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/4.26/BLE_Tester_connected.png" style={{width:600, height:'auto'}}/></div>
 
 :::note
-O BLE Tester pode rotular o painel como 4.3"; o nome do produto do kit é 4.26" Mono Kit.
+O BLE Tester pode rotular o painel como 4.3"; o nome do produto do kit é XIAO EN05 4.26" Mono E-Paper Kit.
 :::
 
 **Concluído quando: a imagem aparecer no display e-paper.**

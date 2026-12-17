@@ -1,6 +1,6 @@
 ---
-description: "Introducción al OpenDisplay 7.3\" Color Kit: una pantalla de papel electrónico en color Spectra 6 lista para usar, desarrollada conjuntamente por Seeed Studio y OpenDisplay"
-title: Introducción al OpenDisplay 7.3" Color Kit
+description: "Introducción al XIAO EN04 7.3\" Color E-Paper Kit: una pantalla de papel electrónico en color Spectra 6 lista para usar, desarrollada conjuntamente por Seeed Studio y OpenDisplay"
+title: Introducción al XIAO EN04 7.3" Color E-Paper Kit
 sidebar_position: 2
 image: https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/7.3/7.3.webp
 slug: /opendisplay_73_color_kit
@@ -13,7 +13,7 @@ url: https://wiki.seeedstudio.com/es/opendisplay_73_color_kit/
 updatedAt: '2026-10-22'
 ---
 
-# Introducción al OpenDisplay 7.3" Color Kit
+# Introducción al XIAO EN04 7.3" Color E-Paper Kit
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/7.3/7.3.webp" style={{width:800, height:'auto'}}/></div>
 
@@ -25,7 +25,7 @@ updatedAt: '2026-10-22'
 
 ## Introducción
 
-El OpenDisplay 7.3" Color Kit es una pantalla de papel electrónico lista para usar, desarrollada conjuntamente por Seeed Studio y OpenDisplay. Se envía **totalmente ensamblado** con un panel en color Spectra 6 de 7,3 pulgadas y 800×480, una placa Seeed [XIAO ePaper Display Board EN04](https://wiki.seeedstudio.com/es/epaper_EN04/) (XIAO nRF52840 Plus), una batería de 2000 mAh y una carcasa impresa en 3D, con el firmware ya instalado.
+El XIAO EN04 7.3" Color E-Paper Kit es una pantalla de papel electrónico lista para usar, desarrollada conjuntamente por Seeed Studio y OpenDisplay. Se envía **totalmente ensamblado** con un panel en color Spectra 6 de 7,3 pulgadas y 800×480, una placa Seeed [XIAO ePaper Display Board EN04](https://wiki.seeedstudio.com/es/epaper_EN04/) (XIAO nRF52840 Plus), una batería de 2000 mAh y una carcasa impresa en 3D, con el firmware ya instalado.
 
 Úsalo mediante **Bluetooth Low Energy** desde tu navegador o Home Assistant. No se requiere Wi‑Fi. La radio permanece en un modo de escucha de bajo consumo, por lo que puedes enviar una nueva imagen siempre que la pantalla esté encendida y dentro del alcance (sin ventana de activación desde deep‑sleep). Con aproximadamente una actualización cada dos horas, se estima alrededor de **un año** entre cargas.
 

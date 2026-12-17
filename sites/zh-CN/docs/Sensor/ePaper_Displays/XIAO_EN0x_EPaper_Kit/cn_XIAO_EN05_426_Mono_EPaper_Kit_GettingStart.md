@@ -1,6 +1,6 @@
 ---
-description: OpenDisplay 4.26" Mono Kit 入门指南——由 Seeed Studio 与 OpenDisplay 共同开发、开箱即用的 BLE 电子纸显示屏
-title: OpenDisplay 4.26" Mono Kit 入门指南
+description: XIAO EN05 4.26" Mono E-Paper Kit 入门指南——由 Seeed Studio 与 OpenDisplay 共同开发、开箱即用的 BLE 电子纸显示屏
+title: XIAO EN05 4.26" Mono E-Paper Kit 入门指南
 sidebar_position: 1
 image: https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/4.26/4.26.webp
 slug: /opendisplay_426_mono_kit
@@ -13,7 +13,7 @@ url: https://wiki.seeedstudio.com/cn/opendisplay_426_mono_kit/
 updatedAt: '2026-10-22'
 ---
 
-# OpenDisplay 4.26" Mono Kit 入门指南
+# XIAO EN05 4.26" Mono E-Paper Kit 入门指南
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/4.26/4.26.webp" style={{width:800, height:'auto'}}/></div>
 
@@ -25,7 +25,7 @@ updatedAt: '2026-10-22'
 
 ## 介绍
 
-OpenDisplay 4.26" Mono Kit 是由 Seeed Studio 与 OpenDisplay 共同开发的开箱即用电子纸显示屏。它以**完全组装好**的形式出厂，内含一块 4.26 英寸 800×480 黑白面板、一块 Seeed [XIAO ePaper Display Board EN05](https://wiki.seeedstudio.com/cn/epaper_en05/)（XIAO nRF52840 Plus）、一块 2000 mAh 电池以及一个 3D 打印外壳——固件已预装。
+XIAO EN05 4.26" Mono E-Paper Kit 是由 Seeed Studio 与 OpenDisplay 共同开发的开箱即用电子纸显示屏。它以**完全组装好**的形式出厂，内含一块 4.26 英寸 800×480 黑白面板、一块 Seeed [XIAO ePaper Display Board EN05](https://wiki.seeedstudio.com/cn/epaper_en05/)（XIAO nRF52840 Plus）、一块 2000 mAh 电池以及一个 3D 打印外壳——固件已预装。
 
 你可以通过浏览器或 Home Assistant 使用 **Bluetooth Low Energy** 控制它，无需 Wi-Fi。射频模块会保持在低功耗监听模式，因此只要显示屏处于开启且在范围内，你就可以随时发送新图像。黑白模式下支持局部刷新。在典型情况下，大约每 15 分钟更新一次图像时，充电间隔预估可达 **两年左右**。
 
@@ -153,7 +153,7 @@ OpenDisplay 4.26" Mono Kit 是由 Seeed Studio 与 OpenDisplay 共同开发的�
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/4.26/BLE_Tester_connected.png" style={{width:600, height:'auto'}}/></div>
 
 :::note
-BLE Tester 里可能会将面板标记为 4.3"，而套件产品名称是 4.26" Mono Kit。
+BLE Tester 里可能会将面板标记为 4.3"，而套件产品名称是 XIAO EN05 4.26" Mono E-Paper Kit。
 :::
 
 **完成标志：图像出现在电子纸显示屏上。**

@@ -1,6 +1,6 @@
 ---
-description: Getting Started with the OpenDisplay 7.3" Color Kit — a ready-to-use Spectra 6 color e-paper display co-developed by Seeed Studio and OpenDisplay
-title: Getting Started with OpenDisplay 7.3" Color Kit
+description: Getting Started with the XIAO EN04 7.3" Color E-Paper Kit — a ready-to-use Spectra 6 color e-paper display co-developed by Seeed Studio and OpenDisplay
+title: Getting Started with XIAO EN04 7.3" Color E-Paper Kit
 sidebar_position: 2
 image: https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/7.3/7.3.webp
 slug: /opendisplay_73_color_kit
@@ -13,7 +13,7 @@ url: https://wiki.seeedstudio.com/opendisplay_73_color_kit/
 updatedAt: '2026-11-11'
 ---
 
-# Getting Started with OpenDisplay 7.3" Color Kit
+# Getting Started with XIAO EN04 7.3" Color E-Paper Kit
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/OpenDisplay_diy_kit/7.3/7.3.webp" style={{width:800, height:'auto'}}/></div>
 
@@ -25,7 +25,7 @@ updatedAt: '2026-11-11'
 
 ## Introduction
 
-The OpenDisplay 7.3" Color Kit is a ready-to-use e-paper display co-developed by Seeed Studio and OpenDisplay. It ships **fully assembled** with a 7.3-inch 800×480 Spectra 6 color panel, a Seeed [XIAO ePaper Display Board EN04](https://wiki.seeedstudio.com/epaper_EN04/) (XIAO nRF52840 Plus), a 2000 mAh battery, and a 3D-printed case — firmware already installed.
+The XIAO EN04 7.3" Color E-Paper Kit is a ready-to-use e-paper display co-developed by Seeed Studio and OpenDisplay. It ships **fully assembled** with a 7.3-inch 800×480 Spectra 6 color panel, a Seeed [XIAO ePaper Display Board EN04](https://wiki.seeedstudio.com/epaper_EN04/) (XIAO nRF52840 Plus), a 2000 mAh battery, and a 3D-printed case — firmware already installed.
 
 Use it over **Bluetooth Low Energy** from your browser or Home Assistant. No Wi-Fi is required. The radio stays in a low-power listen mode, so you can send a new image whenever the display is on and in range (no deep-sleep wake window). With roughly one update every two hours, estimate about **one year** between charges.
 
