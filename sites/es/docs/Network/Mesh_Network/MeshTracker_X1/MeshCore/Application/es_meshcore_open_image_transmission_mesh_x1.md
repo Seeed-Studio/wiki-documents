@@ -1,5 +1,5 @@
 ---
-description: Esta guía explica cómo enviar imágenes reconstruidas mediante IA a través de MeshCore utilizando compresión de imágenes de tasa de bits ultrabaja.
+description: Esta guía explica cómo enviar imágenes reconstruidas mediante IA a través de MeshCore utilizando compresión de imágenes con una tasa de bits ultrabaja.
 title: Transmisión de imágenes
 keywords:
   - MeshCore
@@ -12,7 +12,7 @@ keywords:
 image: https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshCoreOpen/MeshCoreOpen_X1.png
 slug: /meshcore_ai_image_transmission_x1
 sku: 100087698
-sidebar_position: 4
+sidebar_position: 7
 last_update:
   date: 9/19/2026
   author: Michelle Huang

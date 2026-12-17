@@ -1,17 +1,17 @@
 ---
-description: Este guia explica como usar o EasySkyMesh com o MeshTracker X1 para construir redes de sensores IoT de baixo consumo de energia baseadas em MeshCore.
-title: Economia de Energia
+description: Este guia explica como usar o EasySkyMesh com o MeshTracker X1 para criar redes de sensores IoT de baixo consumo de energia baseadas no MeshCore.
+title: Economia de energia
 keywords:
   - EasySkyMesh
   - MeshCore
   - MeshTracker X1
-  - LoRa Mesh
-  - MeshCore Sensor
-  - PowerSaving
+  - Rede mesh LoRa
+  - Sensor MeshCore
+  - Economia de energia
 image: https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/easyskymeshx1.png
 slug: /easyskymesh_x1
 sku: 114993369
-sidebar_position: 1
+sidebar_position: 4
 last_update:
   date: 11/13/2026
   author: Michelle Huang
