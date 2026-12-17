@@ -9,7 +9,7 @@ keywords:
 image: https://files.seeedstudio.com/wiki/SenseCAP/zephcore/Zephcorephoto.png"
 slug: /zephcore_getting_started_x1
 sku: 100087698
-sidebar_position: 2
+sidebar_position: 5
 last_update:
   date: 11/24/2026
   author: Michelle Huang
