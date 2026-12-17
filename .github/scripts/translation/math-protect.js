@@ -50,12 +50,12 @@ function isMathInterior(raw) {
   return false;
 }
 
-function splitFences(content) {
+function splitFences(content, startsInsideCodeBlock = false) {
   const lines = content.split('\n');
   const parts = [];
   let current = [];
-  let inFence = false;
-  let fenceChar = '';
+  let inFence = Boolean(startsInsideCodeBlock);
+  let fenceChar = startsInsideCodeBlock ? '`' : '';
 
   function flush() {
     if (!current.length) return;
@@ -189,14 +189,15 @@ function chooseNonce(content) {
   throw new Error('无法生成与原文不冲突的公式占位符');
 }
 
-function maskMath(content) {
+function maskMath(content, options = {}) {
   const source = String(content);
+  const startsInsideCodeBlock = Boolean(options.startsInsideCodeBlock);
   const nonce = chooseNonce(source);
   const entries = [];
   let serial = 0;
   const pieces = [];
 
-  for (const part of splitFences(source)) {
+  for (const part of splitFences(source, startsInsideCodeBlock)) {
     if (part.code) {
       pieces.push(part.text);
       continue;
@@ -278,23 +279,23 @@ function restoreMath(text, entries) {
   return out;
 }
 
-function findMathRaws(content) {
+function findMathRaws(content, options = {}) {
   const raws = [];
-  for (const part of splitFences(String(content))) {
+  for (const part of splitFences(String(content), Boolean(options.startsInsideCodeBlock))) {
     if (part.code) continue;
     for (const span of findSpans(part.text)) raws.push(part.text.slice(span.start, span.end));
   }
   return raws;
 }
 
-function verifyRestored(restored, entries) {
+function verifyRestored(restored, entries, options = {}) {
   const issues = [];
   const text = String(restored);
   const nonce = nonceFrom(entries || []);
   if (nonce && tokenPattern(nonce).test(text)) {
     issues.push({ code: 'leftover', message: '存在未恢复的公式占位符' });
   }
-  const found = findMathRaws(text);
+  const found = findMathRaws(text, options);
   const expected = (entries || []).map((entry) => entry.raw);
   if (found.length !== expected.length || found.some((raw, index) => raw !== expected[index])) {
     issues.push({

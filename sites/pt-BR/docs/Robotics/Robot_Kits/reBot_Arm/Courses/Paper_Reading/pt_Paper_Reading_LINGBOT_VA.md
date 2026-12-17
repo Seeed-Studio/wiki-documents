@@ -238,7 +238,7 @@ Em cada camada, vídeo e ações formam queries, keys e values por meio de suas 
 
 O MoT aborda como modalidades mantêm seu próprio processamento enquanto compartilham informações. O MoE do LingBot-VLA 2.0, por sua vez, permite que tokens selecionem alguns especialistas feed-forward para distribuir capacidade e computação ativa. Os nomes são semelhantes, mas os mecanismos diferem.
 
-Os autores também interpolam pesos de vídeo para a largura de ação e escalam a inicialização por $\alpha=\sqrt{d_v/d_a}$. Substituindo `3072/768=4` obtemos $\alpha=2`. Isso estabiliza distribuições de saída iniciais entre ramos de larguras diferentes. A Figura 7 compara perda de treinamento, normas de gradiente e perda de validação, apoiando maior estabilidade do que a inicialização aleatória; essas curvas não são taxas de sucesso do robô.
+Os autores também interpolam pesos de vídeo para a largura de ação e escalam a inicialização por $\alpha=\sqrt{d_v/d_a}$. Substituindo `3072/768=4` obtemos $\alpha=2$. Isso estabiliza distribuições de saída iniciais entre ramos de larguras diferentes. A Figura 7 compara perda de treinamento, normas de gradiente e perda de validação, apoiando maior estabilidade do que a inicialização aleatória; essas curvas não são taxas de sucesso do robô.
 
 ### A Arquitetura Liberada e a Arquitetura do Artigo
 
@@ -261,7 +261,7 @@ $$
 \mathcal L=\mathcal L_{\rm dyn}+\lambda\mathcal L_{\rm inv}.
 $$
 
-O pré-treinamento usa $\lambda=1`. Ambos os termos são erros quadráticos de campo de velocidade, em vez de uma soma direta de erros de pixels e juntas. O LeRobot adicionalmente pondera pelo tempo de ruído e reduz o erro de ação usando uma máscara de canais válidos, então valores numéricos de perda não podem ser inferidos apenas a partir desse coeficiente.
+O pré-treinamento usa $\lambda=1$. Ambos os termos são erros quadráticos de campo de velocidade, em vez de uma soma direta de erros de pixels e juntas. O LeRobot adicionalmente pondera pelo tempo de ruído e reduz o erro de ação usando uma máscara de canais válidos, então valores numéricos de perda não podem ser inferidos apenas a partir desse coeficiente.
 
 **Cálculo didático:** Simplifique um latente para um número, com valor de dado 0,2 e ruído 1,0. Em $s=0{,}5$, a entrada é 0,6 e a velocidade alvo é `0.2−1.0=−0.8`. Com um modelo preciso, uma atualização de Euler de $\Delta s=0{,}1$ dá `0.6+0.1×(−0.8)=0.52`; integrando até 1 chega a 0,2. O fluxo de ações aprende sua própria direção sob seu condicionamento e ruído. Aqui, $s$ é o progresso da geração, não o tempo de execução do robô decorrido.
 

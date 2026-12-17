@@ -230,6 +230,58 @@ function modelMessage(content) {
 }
 
 {
+  const codeLines = Array.from({ length: 40 }, (_, index) => `echo $KEEP${index}`);
+  const lines = ['```bash', ...codeLines, '```', 'Then $x+y$.'];
+  const chunks = intelligentSplit(lines, 100);
+  assert.ok(chunks.length >= 2, 'long code block was not split');
+  let carry = false;
+  let splitBeforeClose = false;
+  const outputs = [];
+  for (let index = 0; index < chunks.length; index += 1) {
+    const chunk = chunks[index];
+    const firstLine = chunk.split('\n')[0].trim();
+    if (carry && firstLine.startsWith('```')) {
+      splitBeforeClose = true;
+      const missed = maskMath(chunk);
+      assert.equal(missed.entries.length, 0);
+      assert.equal(missed.text.includes('$x+y$'), true);
+    }
+    const result = await runMarkdownAttempts({
+      text: chunk,
+      targetLang: 'es',
+      maxRetries: 3,
+      isChunk: true,
+      chunkInfo: { index, total: chunks.length },
+      startsInsideCodeBlock: carry,
+      complete: async ({ processed, systemPrompt }) => {
+        if (chunk.includes('echo $KEEP0')) {
+          assert.equal(processed.includes('__WIKI_MATH_'), false);
+          assert.equal(processed.includes('$KEEP0'), false);
+          assert.equal(processed.includes('__CODE_LINE_PLH__'), true);
+        }
+        if (chunk.includes('$x+y$')) {
+          assert.equal(processed.includes('$x+y$'), false);
+          assert.match(processed, /__WIKI_MATH_[0-9a-f]+_\d+__/);
+          assert.match(systemPrompt, /所有以 `__WIKI_MATH_` 开头的数学公式占位符必须逐字符保留，不得翻译、修改、删除、复制或移动到其他行/);
+          return modelMessage(processed.replace('Then', 'Luego'));
+        }
+        return modelMessage(processed);
+      },
+    });
+    outputs.push(result.text);
+    carry = result.endsInsideCodeBlock;
+  }
+  const merged = outputs.join('\n');
+  assert.equal(splitBeforeClose, true);
+  assert.equal(carry, false);
+  assert.equal(merged.includes('echo $KEEP0'), true);
+  assert.equal(merged.includes('echo $KEEP39'), true);
+  assert.equal(merged.includes('Luego $x+y$.'), true);
+  assert.equal(merged.includes('__WIKI_MATH_'), false);
+  assert.equal(merged.split('\n').filter((line) => line.trim().startsWith('```')).length, 2);
+}
+
+{
   let calls = 0;
   let sawMaskedPrompt = false;
   const result = await runMarkdownAttempts({
@@ -328,6 +380,8 @@ function modelMessage(content) {
 integrationTests().then(() => {
   const translateSource = fs.readFileSync(path.join(__dirname, 'translate.js'), 'utf8');
   assert.match(translateSource, /if \(decision === 'abort'\)/);
+  assert.match(translateSource, /maskMath\(text, \{ startsInsideCodeBlock \}\)/);
+  assert.match(translateSource, /所有以 \\`__WIKI_MATH_\\` 开头的数学公式占位符必须逐字符保留，不得翻译、修改、删除、复制或移动到其他行/);
   assert.match(translateSource, /glueAfterLines/);
   assert.match(translateSource, /await persistResolvedTranslation\(targetPath, \(\) => translateDocumentChunks/);
   const persistAt = translateSource.indexOf('async function persistResolvedTranslation');

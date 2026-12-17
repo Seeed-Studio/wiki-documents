@@ -238,7 +238,7 @@ En cada capa, video y acciones forman queries, keys y values mediante sus propia
 
 MoT aborda cómo las modalidades conservan su propio procesamiento mientras comparten información. El MoE de LingBot-VLA 2.0, en cambio, permite que los tokens seleccionen unos pocos expertos feed-forward para distribuir capacidad y cómputo activo. Los nombres son similares, pero los mecanismos difieren.
 
-Los autores también interpolan pesos de video a la anchura de acción y escalan la inicialización por $\alpha=\sqrt{d_v/d_a}$. Sustituyendo `3072/768=4` se obtiene $\alpha=2`. Esto estabiliza las distribuciones de salida tempranas entre ramas de diferentes anchuras. La Figura 7 compara la pérdida de entrenamiento, las normas de gradiente y la pérdida de validación, respaldando una mayor estabilidad que la inicialización aleatoria; estas curvas no son tasas de éxito del robot.
+Los autores también interpolan pesos de video a la anchura de acción y escalan la inicialización por $\alpha=\sqrt{d_v/d_a}$. Sustituyendo `3072/768=4` se obtiene $\alpha=2$. Esto estabiliza las distribuciones de salida tempranas entre ramas de diferentes anchuras. La Figura 7 compara la pérdida de entrenamiento, las normas de gradiente y la pérdida de validación, respaldando una mayor estabilidad que la inicialización aleatoria; estas curvas no son tasas de éxito del robot.
 
 ### La arquitectura publicada y la arquitectura del artículo
 
@@ -261,7 +261,7 @@ $$
 \mathcal L=\mathcal L_{\rm dyn}+\lambda\mathcal L_{\rm inv}.
 $$
 
-El preentrenamiento usa $\lambda=1`. Ambos términos son errores cuadrados del campo de velocidades, en lugar de una suma directa de errores de píxeles y articulaciones. LeRobot además pondera por el tiempo de ruido y reduce el error de acción usando una máscara de canales válidos, por lo que los valores numéricos de la pérdida no pueden inferirse solo a partir de este coeficiente.
+El preentrenamiento usa $\lambda=1$. Ambos términos son errores cuadrados del campo de velocidades, en lugar de una suma directa de errores de píxeles y articulaciones. LeRobot además pondera por el tiempo de ruido y reduce el error de acción usando una máscara de canales válidos, por lo que los valores numéricos de la pérdida no pueden inferirse solo a partir de este coeficiente.
 
 **Cálculo didáctico:** Simplifica un latente a un número, con valor de datos 0.2 y ruido 1.0. En $s=0.5$, la entrada es 0.6 y la velocidad objetivo es `0.2−1.0=−0.8`. Con un modelo preciso, una actualización de Euler de $\Delta s=0.1$ da `0.6+0.1×(−0.8)=0.52`; integrando hasta 1 se llega a 0.2. El flujo de acciones aprende su propia dirección bajo su condicionamiento y ruido. Aquí, $s$ es el progreso de generación, no el tiempo de ejecución transcurrido del robot.
 

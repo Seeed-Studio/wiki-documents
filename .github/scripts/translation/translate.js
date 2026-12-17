@@ -404,6 +404,7 @@ function generateEnhancedPrompt(targetLang, pathPrefix, isChunk = false, chunkIn
    - HTML / JSX 标签的结构与属性（不要新增、删除或重排标签；不要修改属性名或属性值）
    - 标题末尾显式自定义锚点（例如 \`{#mechanical-cad-files}\`）是机器标识：必须逐字符保留，不得翻译、改写或重新生成
    - FAQ 界面文案中的占位符（例如 \`%count%\`、\`%total%\`、\`%date%\`、\`%skus%\`）必须逐字符保留
+   - 所有以 \`__WIKI_MATH_\` 开头的数学公式占位符必须逐字符保留，不得翻译、修改、删除、复制或移动到其他行
 
    **代码相关规则：**
    - 代码块内容（\`\`\`之间的内容）必须完全保持原样
@@ -816,7 +817,7 @@ async function runMarkdownAttempts({
   complete,
 }) {
   const langConfig = LANGUAGE_CONFIG[targetLang];
-  const masked = maskMath(text);
+  const masked = maskMath(text, { startsInsideCodeBlock });
   if (masked.entries.length > 0) {
     console.log(`🔒 已保护 ${masked.entries.length} 个数学公式`);
   }
@@ -858,7 +859,7 @@ async function runMarkdownAttempts({
       // 价格等后处理结束后再恢复公式，并确认占位符与公式原文。
       let mathIssues = verifyTokens(translatedContent, masked.entries);
       translatedContent = restoreMath(translatedContent, masked.entries);
-      mathIssues = mathIssues.concat(verifyRestored(translatedContent, masked.entries));
+      mathIssues = mathIssues.concat(verifyRestored(translatedContent, masked.entries, { startsInsideCodeBlock }));
       const decision = resolveMathAttempt(mathIssues, attempt, maxRetries);
       if (decision === 'retry') {
         console.log(`🔄 公式校验未通过，重新翻译...`);
