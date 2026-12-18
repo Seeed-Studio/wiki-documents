@@ -270,7 +270,7 @@ Mini J501 也可用于机器人场景。通过支持 NVIDIA Isaac ROS、Hugging 
     <tr>
       <td>AGX Orin 32GB</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQB8Kv094I4nSL8OdUsLOfWgARw-8XUcLzCbdv_QhQ_NUaA">Download</a></td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBEAer-QKz0RL-69rOS52hEAXG8A8WVmcr-1AQI8zcVu3o">Download</a></td>
       <td>8FA6E750C2C21678168DAE377E95CE6C</td>
     </tr>
     <tr>
