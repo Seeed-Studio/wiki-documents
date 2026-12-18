@@ -265,13 +265,13 @@ Here, we need to download the system image to our Ubuntu PC corresponding to the
       <td> AGX Orin 64GB</td>
       <td>✅</td>
       <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBTfK_OM_cXTprx9CJvpzjLATc_KYF8KOz3UWaS6NDewaM">Download</a></td>
-      <td>F95E91C3BFB00D50EB999383F85949B4</td>
+      <td><code style={{overflowWrap: 'anywhere'}}>6ff6f6150382c0989bb5b3d0d0eb04e991baf01a840588f537795a13ad5bb99b</code></td>
     </tr>
     <tr>
       <td>AGX Orin 32GB</td>
       <td>✅</td>
       <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBEAer-QKz0RL-69rOS52hEAXG8A8WVmcr-1AQI8zcVu3o">Download</a></td>
-      <td>8FA6E750C2C21678168DAE377E95CE6C</td>
+      <td><code style={{overflowWrap: 'anywhere'}}>519766313e0d4bd17c885427063b74ea8ff0858720eedad4ceb972ecdf6a8e0b</code></td>
     </tr>
     <tr>
       <td rowSpan={2}>6.2.1</td>

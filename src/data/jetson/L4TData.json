@@ -1060,7 +1060,7 @@
         "mirrorlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBraqxVv-rUQKkcwG2EXybtAUKJgIvgi77ze4eig_Hj3Ns",
         "filename": "mfi_recomputer-mini-agx-orin-64g-j501-7.2.0-39.2.0-2026-11-09.tar.gz",
         "foldername": "mfi_recomputer-orin-robotics-j501",
-        "sha256": "F95E91C3BFB00D50EB999383F85949B4"
+        "sha256": "6ff6f6150382c0989bb5b3d0d0eb04e991baf01a840588f537795a13ad5bb99b"
     },
     {
         "product": "j501mini-agx-orin-64g",
@@ -1078,7 +1078,7 @@
         "mirrorlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBj3DRU7fhETozDjV3BAOG2Ac69rCRZhqNqr_RXuCliXXM",
         "filename": "mfi_recomputer-mini-agx-orin-32g-j501-7.2.0-39.2.0-2026-11-09.tar.gz",
         "foldername": "mfi_recomputer-orin-robotics-j501",
-        "sha256": "8FA6E750C2C21678168DAE377E95CE6C"
+        "sha256": "519766313e0d4bd17c885427063b74ea8ff0858720eedad4ceb972ecdf6a8e0b"
     },
     {
         "product": "j501mini-agx-orin-32g",
@@ -1092,11 +1092,11 @@
     {
         "product": "j501-agx-orin-64g",
         "l4t": "39.2.0",
-        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBHOaCA_77pT4TRnRM80ZRwAYWI6uFAkaoXvMawW_SrD5Q",
-        "mirrorlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBHOaCA_77pT4TRnRM80ZRwAYWI6uFAkaoXvMawW_SrD5Q",
+        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQA9N1xTmC0GQa150Xb3g_sHAf_jKB4BNG8zIqqLkaQzO9g",
+        "mirrorlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQA9N1xTmC0GQa150Xb3g_sHAf_jKB4BNG8zIqqLkaQzO9g",
         "filename": "mfi_recomputer-robo-agx-orin-64g-j501-7.2.0-39.2.0-2026-06-26.tar.gz",
         "foldername": "mfi_recomputer-robo-agx-orin-j501x",
-        "sha256": "dddee915df6dcd939dc05743c6e5e9df6c2b2b6836a969ce4ae4bc02d3078d50"
+        "sha256": "70d986c9d8a553c03a9179c75d3c1e7a4123f63dd2c4170088afc4036b8cae94"
     },
     {
         "product": "j501-agx-orin-64g",
@@ -1110,11 +1110,11 @@
     {
         "product": "j501-agx-orin-32g",
         "l4t": "39.2.0",
-        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQC3k6dHKR8cSZjMUL7j7u9yAbnjbBg84bmV2Cg5YRQnFA8",
-        "mirrorlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQC3k6dHKR8cSZjMUL7j7u9yAbnjbBg84bmV2Cg5YRQnFA8",
+        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCmyse95YrNRY2xFlcE8oNvAeuU6bg7_zZrmk8IRrHw-6M",
+        "mirrorlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCmyse95YrNRY2xFlcE8oNvAeuU6bg7_zZrmk8IRrHw-6M",
         "filename": "mfi_recomputer-robo-agx-orin-32g-j501-7.2.0-39.2.0-2026-06-26.tar.gz",
         "foldername": "mfi_recomputer-robo-agx-orin-j501x",
-        "sha256": "6da5c7cd6c143460958a460a5f9d66391cb49bb4da8f0e158ecbd34c0a6336f1"
+        "sha256": "70d986c9d8a553c03a9179c75d3c1e7a4123f63dd2c4170088afc4036b8cae94"
     },
     {
         "product": "j501-agx-orin-32g",
