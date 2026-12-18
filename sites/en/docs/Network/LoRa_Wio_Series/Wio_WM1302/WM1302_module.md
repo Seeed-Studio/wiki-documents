@@ -890,6 +890,16 @@ We have observed that certain modules(WM1302-US915 USB version) may fail to tran
 
 </details>
 
+<details>
+<summary>What is the I2C address of the temperature sensor on the WM1302 module?</summary>
+
+<br />
+
+The temperature sensor on the WM1302 module is the `STTS751-0DP3F`. Since the sensor’s **Addr/Therm** pin is grounded, the sensor is set to use the specific slave address (there are two models of the STTS751, each with a different default slave address). The 7-bit slave address for the STTS751-0DP3F is `0x39`, and the corresponding full read and write addresses are `0x73` and `0x72`, respectively.
+
+
+</details>
+
 ## Sources
 
 - [Semtech SX1302 datasheet](https://semtech.my.salesforce.com/sfc/p/#E0000000JelG/a/2R000000Hkyg/U8CIV3e9yI9T_aILFMxuzLNs_6_0Io1WIaksrNYyCMQ)

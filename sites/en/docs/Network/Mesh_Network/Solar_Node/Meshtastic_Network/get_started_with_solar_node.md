@@ -730,6 +730,75 @@ A strong signal can overload the P1 receiver, causing it to miss LoRa messages w
 
 **Test with the nearby transmitter idle.** If reception returns, increase the distance between the antennas and run their cables separately.
 
+### How many packets has my Solar Node transmitted and relayed?
+
+Check **Local Stats** on the Solar Node. The `numPacketsTx` counter shows how many packets the node has transmitted since its last reboot. The `numTxRelay` counter shows how many of those packets it forwarded for other nodes. **The total already includes relays.**
+
+**Read the counters over USB**
+
+Install the [Meshtastic Python CLI](https://meshtastic.org/docs/software/python/cli/installation/), connect the Solar Node with a USB data cable, and close any app using its serial port. If only one radio is connected, run this command.
+
+```shell
+meshtastic --dest '^local' --request-telemetry local_stats
+```
+
+Keep the quotes around `^local`. It selects the connected radio. To identify the ports of multiple radios, connect them one at a time and check which port appears. Use `ls -1 /dev/cu.usbmodem*` on macOS, `ls /dev/ttyACM*` on Linux, or **Device Manager → Ports (COM & LPT)** on Windows.
+
+<figure style={{textAlign: 'center', margin: '1.5rem 0'}}>
+  <a href="https://files.seeedstudio.com/1W/01-usb-ports.png" target="_blank" rel="noopener noreferrer">
+    <img src="https://files.seeedstudio.com/1W/01-usb-ports.png" alt="macOS terminal showing Meshtastic CLI 2.7.7, the P1-Pro on usbmodem1201 and the X2 on usbmodem1301" width={2140} height={594} style={{width: '100%', maxWidth: '1000px', height: 'auto'}} loading="lazy" />
+  </a>
+  <figcaption>In this macOS example, the P1-Pro uses <code>usbmodem1201</code> and the X2 uses <code>usbmodem1301</code>. Click any screenshot to enlarge it.</figcaption>
+</figure>
+
+With multiple radios connected, use `--port` to select the Solar Node. Replace `/dev/cu.usbmodem1201` with its port, such as `COM6` on Windows.
+
+```shell
+meshtastic --port /dev/cu.usbmodem1201 --dest '^local' --request-telemetry local_stats
+```
+
+**Read the results**
+
+Look for `Telemetry received` followed by `localStats`. In our test, Meshtastic CLI `2.7.7` omitted zero-valued counters. If the query times out, retry it before recording a value.
+
+| Radio queried over USB | Total sent (`numPacketsTx`) | Relayed (`numTxRelay`) |
+| --- | ---: | ---: |
+| Solar Node P1-Pro | 5 | 0 (field omitted) |
+| MeshPager X2 | 18 | 1 |
+
+<figure style={{textAlign: 'center', margin: '1.5rem 0'}}>
+  <a href="https://files.seeedstudio.com/1W/02-p1-pro-and-x2-local-stats.png" target="_blank" rel="noopener noreferrer">
+    <img src="https://files.seeedstudio.com/1W/02-p1-pro-and-x2-local-stats.png" alt="The P1-Pro transmitted 5 packets and relayed none. The X2 transmitted 18 packets, including 1 relay." width={2140} height={1962} style={{width: '100%', maxWidth: '1000px', height: 'auto'}} loading="lazy" />
+  </a>
+  <figcaption>Local Stats on the P1-Pro (top) and X2 (bottom). Only the X2 shows <code>numTxRelay</code>.</figcaption>
+</figure>
+
+The X2 relayed 1 of the 18 packets it sent, so it originated `18 − 1 = 17` packets. Canceled relays (`numTxRelayCanceled`) do not count toward either total.
+
+To test the Solar Node, read its counters before and after sending a message from the X2 on a shared channel. If `numTxRelay` increases, the Solar Node forwarded traffic during that interval.
+
+To count relays over an hour, take two `numTxRelay` readings an hour apart and subtract the first from the second. Check that `uptimeSeconds` increased by about 3,600 seconds. If the node restarted, take a new starting reading.
+
+<details>
+<summary>Check a Solar Node remotely using a second radio</summary>
+
+Connect a second Meshtastic radio that can reach the Solar Node. Replace `!abcd1234` with the Solar Node's full node ID. If both radios are connected, use `--port` to select the second radio.
+
+```shell
+meshtastic --dest '!abcd1234' --request-telemetry local_stats
+```
+
+The P1-Pro recorded 5 transmissions before replying to the X2 over LoRa. The next USB reading showed 6 transmissions and still zero relays. The P1-Pro generated the reply itself, so only `numPacketsTx` increased.
+
+<figure style={{textAlign: 'center', margin: '1.5rem 0'}}>
+  <a href="https://files.seeedstudio.com/1W/03-p1-pro-remote-and-usb.png" target="_blank" rel="noopener noreferrer">
+    <img src="https://files.seeedstudio.com/1W/03-p1-pro-remote-and-usb.png" alt="The remote query showed 5 transmissions on the P1-Pro. The subsequent USB query showed 6. Both recorded zero relays." width={2140} height={2138} style={{width: '100%', maxWidth: '1000px', height: 'auto'}} loading="lazy" />
+  </a>
+  <figcaption>The top panel shows the reply received by the X2. The bottom panel shows the P1-Pro’s counters after it sent the reply.</figcaption>
+</figure>
+
+</details>
+
 ### Charging Current
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/solar_node_diagram.png" alt="pir" width={800} height="auto" /></p>

@@ -13,7 +13,7 @@ keywords:
 slug: /rebot_t701_ht_vr
 aliases: ["/rebot_t701_ht_quest"]
 last_update:
-  date: 11/26/2026
+  date: 12/17/2026
   author: liujunjie
 ---
 
@@ -61,7 +61,7 @@ import TabItem from '@theme/TabItem';
 
 ## 环境与连接
 
-按 [T701 HT 快速开始的 SDK 安装步骤](https://wiki.seeedstudio.com/cn/rebot_t701_ht_getting_started/#安装-sdk) 获取 SDK 并安装依赖，完成机械臂串口映射、关节与夹爪反馈检查和零点设置。左臂接 CAN1，右臂接 CAN2。
+按[快速开始](https://wiki.seeedstudio.com/cn/rebot_t701_ht_getting_started/#安装-sdk)安装 SDK，检查关节和夹爪反馈，确认零点。左臂接 CAN1，右臂接 CAN2。
 
 准备 VR 头显和左右手柄。USB 模式另需 USB 数据线，WiFi 模式需头显与电脑连接同一局域网。
 
@@ -215,7 +215,7 @@ python Quest_controller_stream/start_stream_server.py --http-host 0.0.0.0 --http
 
 :::warning[启动前清空运动范围]
 
-停止 Verify 和 `udp_receiver_test.py` 等 UDP 5005 接收程序。双臂控制程序收到手柄数据后，会先左臂、再右臂移动到 VR 初始姿态。确认机械臂固定牢靠、取下负载，清空活动范围和回零路径，避开关节与夹爪夹点，并全程现场看护。
+停止 Verify 和其他占用 UDP 5005 的接收程序。收到左右手柄的有效数据后，程序无需选臂就会依次移动左臂和右臂。请提前固定机械臂、取下负载、清空运动范围和回零路径。全程看护，避开关节和夹爪夹点。
 
 :::
 
@@ -227,9 +227,7 @@ cd scripts
 python t701_ht_vr_dual_cartesian_qp_control.py
 ```
 
-该入口直接控制双臂，不提供选臂菜单。左右臂分别使用 `T701-HT_robot_param/T701-HT_left.yaml` 和 `T701-HT_right.yaml` 配置。
-
-等待机械臂完成初始定位并显示「开始控制」后，使用以下操作：
+等待双臂完成初始定位，终端显示“开始控制”后再操作手柄。
 
 | 操作 | 机械臂行为 |
 | --- | --- |
@@ -253,7 +251,8 @@ python t701_ht_vr_dual_cartesian_qp_control.py
 | WiFi 网页打不开 | 确认头显与电脑处于同一局域网，使用 `https://电脑实际IP:8080`，按提示处理证书，并检查电脑允许 8080、8765 端口的连接。 |
 | WebSocket 在 Connecting / Reconnecting 间切换 | USB 使用 `ws://localhost:8765`，Force HTTPS 为 False；WiFi 使用 `wss://电脑实际IP:8765`。检查网页是否恢复了另一种连接方式的旧设置。 |
 | 无法监听 UDP 5005 | 停止 Verify、`udp_receiver_test.py` 或其他占用该端口的接收程序。 |
-| 启动后 10 秒内未收到手柄数据 | 检查头显已点击 Start XR Stream、WebSocket 已连接，UDP 目标为 `127.0.0.1:5005`。程序会在初始化机械臂前退出。 |
+| 启动后 10 秒内未收到双手柄有效数据 | 程序会在初始化机械臂前退出。确认两个手柄均可追踪，已点击 Start XR Stream，WebSocket 已连接，UDP 目标为 `127.0.0.1:5005`。 |
+| 某一侧停止跟随 | 该侧手柄数据超过 250 ms 未更新时，程序会停止跟随并请求保持当前位置。松开 Squeeze，确认追踪恢复后再按住。 |
 | 重置设置后连接方式变化 | Reset Defaults 或删除保存配置会恢复 WiFi / 8080。按所选标签重新设置模式和端口；切换模式不会自动恢复另一种方式的端口。 |
 
 </section>

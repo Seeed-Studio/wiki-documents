@@ -1,9 +1,11 @@
 ---
 description: Use Google Antigravity and the Google DeepMind Robotics plugin to control SO-101 with an AI Agent, combining natural-language conversation, automatic calibration, and autonomous grasping.
-title: Control SO-ARM with DeepMind
+title: Control SO-101 with Google Antigravity and DeepMind
 slug: /so_arm101_google_deepmind_plugin_control
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - SO-101
   - Google Antigravity
   - Google DeepMind

@@ -193,7 +193,7 @@ A consolidated **[ePaper Driver Board Overview](https://wiki.seeedstudio.com/xia
 
 ## DIY Kits & Bare Panels
 
-For makers who prefer assembling everything themselves, two flexible options:
+For makers who prefer assembling everything themselves, three flexible options:
 
 <div class="table-center">
   <table align="center">
@@ -208,6 +208,12 @@ For makers who prefer assembling everything themselves, two flexible options:
       <td>7.5" monochrome ePaper + ESP32 driver board + acrylic stand. Pre-tuned for the TRMNL cloud platform; also runs ESPHome and Arduino.</td>
       <td>The fastest path to a TRMNL-style dashboard at the lowest BOM cost.</td>
       <td align="center"><a href="https://wiki.seeedstudio.com/trmnl_7inch5_diy_kit_main_page" target="_blank" rel="noopener noreferrer">TRMNL Kit →</a></td>
+    </tr>
+    <tr>
+      <td><strong>7.09" High-Resolution Color ePaper DIY Kit</strong><br/><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/1.webp" style={{width:200, height:'auto'}}/></div></td>
+      <td>7.09" Spectra™ 6 six-color ePaper (1200×1600 @ 282 PPI) + XIAO ePaper Display Board EE02 (ESP32-S3). Pre-assembled with enclosure, 3000mAh battery, and antenna; ships with SenseCraft Seeedash firmware pre-flashed.</td>
+      <td>High-resolution color dashboards and photo frames with zero coding out of the box.</td>
+      <td align="center"><a href="https://wiki.seeedstudio.com/getting_started_with_7inch09_high_resolution_color_epaper_diy_kit" target="_blank" rel="noopener noreferrer">7.09" Kit →</a></td>
     </tr>
     <tr>
       <td><strong>XIAO 7.5" ePaper Panel</strong><br/><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_075inch_epaper_panel/100.webp" style={{width:200, height:'auto'}}/></div></td>

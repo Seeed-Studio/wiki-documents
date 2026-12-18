@@ -318,6 +318,7 @@ const sidebars = {
         { type: 'doc', id: `${RS}/es_reBot_Arm_B601_RS_isaacsim`, label: 'reBot-RS con Isaac Sim' },
         { type: 'doc', id: `${RS}/es_reBot_Arm_B601_RS_Web_Simulator_Developer_Guide`, label: 'Sistema de control web de reBot-RS: robot real y MuJoCo' },
         { type: 'doc', id: `${RS}/es_reBot_Arm_B601_RS_Agent`, label: 'reBot-RS con Agent Claw' },
+        { type: 'doc', id: `${RS}/es_reBot_Arm_B601_RS_Ping_Pong` },
       ],
     },
   ],

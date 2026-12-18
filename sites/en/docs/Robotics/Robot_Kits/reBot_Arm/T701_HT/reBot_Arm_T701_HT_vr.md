@@ -17,11 +17,11 @@ aliases:
 translation:
   skip: [zh-CN]
 last_update:
-  date: 11/26/2026
+  date: 12/17/2026
   author: liujunjie
 createdAt: '2026-11-19'
 url: https://wiki.seeedstudio.com/rebot_t701_ht_vr/
-updatedAt: '2026-11-23'
+updatedAt: '2026-12-17'
 ---
 
 import '/src/css/rebot-wiki-style.css';
@@ -68,7 +68,7 @@ When using Pico, you must stay within the VR play area configured on the headset
 
 ## Environment and Connections
 
-Get the SDK and install its dependencies using the [T701 HT Quick Start installation instructions](https://wiki.seeedstudio.com/rebot_t701_ht_getting_started/#install-the-sdk). Complete serial mapping, check joint and gripper feedback, and set the zero positions. The left arm uses CAN1 and the right arm CAN2.
+Follow the [Quick Start](https://wiki.seeedstudio.com/rebot_t701_ht_getting_started/#install-the-sdk) to install the SDK, check joint and gripper feedback, and verify the zero positions. Connect the left arm to CAN1 and the right arm to CAN2.
 
 Prepare a VR headset and both controllers. USB mode also needs a USB data cable; WiFi mode needs the headset and computer on the same LAN.
 
@@ -222,7 +222,7 @@ Then select **Stop Verify**. Keep the server, the selected USB or WiFi connectio
 
 :::warning[Clear the motion range before starting]
 
-Stop Verify, `udp_receiver_test.py`, and any other UDP 5005 receiver. After receiving controller data, the program moves the left arm and then the right arm to their VR initial poses. Secure the robot, remove payloads, and clear the motion range and return path. Stay with the robot and keep clear of joint and gripper pinch points.
+Stop Verify and any other receiver on UDP 5005. Once both controllers send valid data, the left arm moves first, then the right, without an arm selection prompt. Secure the robot, remove payloads, and clear the motion and return paths before starting. Stay with the robot and keep clear of pinch points.
 
 :::
 
@@ -234,9 +234,7 @@ cd scripts
 python t701_ht_vr_dual_cartesian_qp_control.py
 ```
 
-This entry controls both arms directly, without an arm selection menu. The left and right arms use `T701-HT_robot_param/T701-HT_left.yaml` and `T701-HT_right.yaml`, respectively.
-
-Wait for the initial moves to finish and the program to display its control-start message, then use the following controls:
+Wait for both arms to reach their starting poses and for the terminal to display `开始控制` (control started).
 
 | Input | Robot behavior |
 | --- | --- |
@@ -260,7 +258,8 @@ After the controller exits, press `Q` in the stream UI to stop the server and qu
 | WiFi page does not open | Confirm that the headset and computer are on the same LAN. Use `https://ACTUAL_COMPUTER_IP:8080`, handle the certificate prompt, and check that the computer allows connections on ports 8080 and 8765. |
 | WebSocket alternates between Connecting and Reconnecting | USB uses `ws://localhost:8765` with Force HTTPS disabled; WiFi uses `wss://ACTUAL_COMPUTER_IP:8765`. Check whether the page restored settings from the other mode. |
 | Cannot bind UDP 5005 | Stop Verify, `udp_receiver_test.py`, or another receiver using the port. |
-| No controller packets within 10 seconds of startup | Select Start XR Stream on the headset, check that WebSocket is connected, and set the UDP destination to `127.0.0.1:5005`. The program exits before initializing the arms. |
+| No valid data from both controllers within 10 seconds | The program exits before initializing the arms. Check tracking on both controllers, select Start XR Stream, verify the WebSocket connection, and confirm the UDP destination is `127.0.0.1:5005`. |
+| One arm stops following | If a controller sends no updates for more than 250 ms, the program stops tracking that side and commands the arm to hold position. Release Squeeze and wait for tracking to recover before holding it again. |
 | Connection mode changes after resetting settings | Reset Defaults or deleting the saved configuration restores WiFi / 8080. Set the mode and ports in the selected tab again; switching modes does not reset ports automatically. |
 
 </section>

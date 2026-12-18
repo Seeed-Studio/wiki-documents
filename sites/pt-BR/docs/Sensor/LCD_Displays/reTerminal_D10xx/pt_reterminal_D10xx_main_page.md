@@ -1,6 +1,6 @@
 ---
-description: Este artigo é uma página de coleção para a reTerminal D Série.
-title: reTerminal D Série
+description: Este artigo é uma página de coleção da série reTerminal D.
+title: Série reTerminal D
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/6-reTeriminal-D1001.webp
 slug: /reterminal_d10xx_main_page
 sidebar_position: 1
@@ -8,15 +8,15 @@ last_update:
   date: 03/06/2026
   author: Jackson.Li
 createdAt: '2026-03-06'
-updatedAt: '2026-03-16'
+updatedAt: '2026-03-11'
 url: https://wiki.seeedstudio.com/pt-br/reterminal_d10xx_main_page/
 ---
 
-# Visão Geral da reTerminal D Série
+# Visão geral da série reTerminal D
 
 ## Introdução
 
-A reTerminal D Série representa a mais recente família de terminais inteligentes da Seeed Studio. Com base no sucesso da Série E, a Série D oferece desempenho aprimorado e novas tecnologias de display para aplicações profissionais e industriais. Alimentados pelo chip de alto desempenho ESP32-P4, esses dispositivos são projetados para cenários de AIoT que exigem gráficos ricos, processamento de vídeo e interação multidimensional.
+A série reTerminal D representa a mais recente família de terminais inteligentes da Seeed Studio. Com base no sucesso da série E, a série D oferece desempenho aprimorado e novas tecnologias de exibição para aplicações profissionais e industriais. Equipados com o chip de alto desempenho ESP32-P4, esses dispositivos foram projetados para cenários de AIoT que exigem gráficos avançados, processamento de vídeo e interação multidimensional.
 
 ## reTerminal D1001
 
@@ -24,40 +24,45 @@ A reTerminal D Série representa a mais recente família de terminais inteligent
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
   <a class="get_one_now_item" href="https://wiki.seeedstudio.com/pt-br/getting_started_with_reterminal_d1001" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"3"}>reTerminal D1001 Wiki</font></span></strong>
+    <strong><span><font color={'FFFFFF'} size={"3"}>Wiki do reTerminal D1001</font></span></strong>
   </a>
   <a class="get_one_now_item" href="https://www.seeedstudio.com/catalogsearch/result/?q=D1001" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}>Adquira Agora</font></span></strong>
+    <strong><span><font color={'FFFFFF'} size={"4"}>Adquira agora</font></span></strong>
   </a>
 </div><br />
 
-A reTerminal D1001 apresenta um display touch capacitivo de 8 polegadas com alta resolução, acionado pelo processador ESP32-P4 dual-core RISC-V. Ela integra uma câmera de 2MP, microfones duplos e conectividade Wi-Fi 6, tornando-se um terminal potente e ao mesmo tempo eficiente em energia para controle de casa inteligente, IHM industrial e aplicações de IA de borda.
+O reTerminal D1001 possui uma tela sensível ao toque capacitiva de 8 polegadas e alta resolução, controlada pelo processador ESP32-P4 RISC-V de dois núcleos. Ele integra uma câmera de 2 MP, dois microfones e conectividade Wi-Fi 6, tornando-o um terminal potente e eficiente em termos de energia para controle de casas inteligentes, IHM industrial e aplicações de IA na borda.
 
-### Principais Características
+:::note Revisão de hardware V2.0
+A **revisão de hardware V2.0** atualiza o processador principal para o **ESP32-P4NRW32X (revisão do chip v3.2)** e adiciona um **medidor de carga da bateria BQ27220** com um resistor shunt de 10 mΩ e um NTC da bateria. A plataforma sem fio ESP32-C6, a tela sensível ao toque de 8 polegadas, a câmera e a arquitetura de áudio permanecem inalteradas. Consulte [Revisão de hardware V2.0](https://wiki.seeedstudio.com/pt-br/getting_started_with_reterminal_d1001/#revisão-de-hardware-v20) no guia de introdução para obter detalhes.
+:::
 
-- **Processamento Potente**: Processador ESP32-P4 dual-core RISC-V (400MHz) com 32MB de PSRAM.
-- **Display Touch de 8 Polegadas**: Resolução de 800×1280 com interface MIPI-DSI e suporte a orientação retrato/paisagem.
-- **Visão e Áudio Integrados**: Câmera MIPI-CSI de 2MP, microfones duplos e alto-falante integrado.
-- **Conectividade Sem Fio**: Wi-Fi 6 (2,4GHz) integrado e Bluetooth 5 (LE) via ESP32-C6.
-- **Design Industrial**: Gabinete robusto com interfaces de expansão flexíveis (GPIO, I2C, UART).
+### Principais recursos
+
+- **Processamento potente**: processador ESP32-P4 RISC-V de dois núcleos (400 MHz) com 32 MB de PSRAM.
+- **Tela sensível ao toque de 8 polegadas**: resolução de 800×1280 com interface MIPI-DSI e suporte às orientações retrato e paisagem.
+- **Visão e áudio integrados**: câmera MIPI-CSI de 2 MP, dois microfones e alto-falante integrado.
+- **Conectividade sem fio**: Wi-Fi 6 (2,4 GHz) e Bluetooth 5 (LE) integrados por meio do ESP32-C6.
+- **Design industrial**: gabinete robusto com interfaces de expansão flexíveis (GPIO, I2C, UART).
+- **Revisão de hardware V2.0**: ESP32-P4NRW32X (revisão do chip v3.2) com medidor de carga da bateria BQ27220.
 
 ## Aplicações
 
-A reTerminal D Série suporta múltiplas plataformas e frameworks de desenvolvimento, proporcionando um ambiente versátil para seus projetos.
+A série reTerminal D oferece suporte a várias plataformas e frameworks de desenvolvimento, proporcionando um ambiente versátil para seus projetos.
 
-- [Primeiros Passos com a reTerminal D1001](https://wiki.seeedstudio.com/pt-br/getting_started_with_reterminal_d1001)
+- [Primeiros passos com o reTerminal D1001](https://wiki.seeedstudio.com/pt-br/getting_started_with_reterminal_d1001)
 
-  Um guia abrangente para configurar o ambiente de desenvolvimento ESP-IDF e executar o firmware de demonstração de fábrica.
+  Um guia completo para configurar o ambiente de desenvolvimento ESP-IDF e executar o firmware de demonstração de fábrica.
 
 ## Recursos
 
-- [Placa Principal da reTerminal D1001 V1.0 SCH & PCB](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/reTerminal_D1001_main_board_V1.0_SCH_&_PCB_251128.zip)
-- [Datasheet do ESP32-P4](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/ESP32P4-Datasheet-V0.4.pdf)
-- [Datasheet da reTerminal D1001 V2.0](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/ZD2481-D1001-V2.0_Datasheet.pdf)
+- [Esquema e PCB da placa principal do reTerminal D1001 V1.0](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/reTerminal_D1001_main_board_V1.0_SCH_&_PCB_251128.zip)
+- [Folha de dados do ESP32-P4](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/ESP32P4-Datasheet-V0.4.pdf)
+- [Folha de dados do módulo de câmera (SC2356)](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/ZD2481-D1001-V2.0_Datasheet.pdf)
 
-## Suporte Técnico & Discussão de Produto
+## Suporte técnico e discussão sobre produtos
 
-Obrigado por escolher nossos produtos! Estamos aqui para fornecer diferentes tipos de suporte para garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+Agradecemos por escolher nossos produtos! Estamos aqui para oferecer diferentes formas de suporte e garantir que sua experiência com nossos produtos seja a melhor possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

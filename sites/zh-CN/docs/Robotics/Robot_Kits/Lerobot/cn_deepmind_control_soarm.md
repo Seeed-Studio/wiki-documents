@@ -1,9 +1,11 @@
 ---
 description: 将 SO-101 接入 Google Antigravity，使用 Google DeepMind Robotics 插件，通过自然语言对话让 AI Agent 引导机械臂完成自动标定与自动抓取。
-title: 使用 DeepMind 控制 SO-ARM
+title: 使用 Google Antigravity 和 DeepMind 控制 SO-101
 slug: /so_arm101_google_deepmind_plugin_control
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - SO-101
   - Google Antigravity
   - Google DeepMind

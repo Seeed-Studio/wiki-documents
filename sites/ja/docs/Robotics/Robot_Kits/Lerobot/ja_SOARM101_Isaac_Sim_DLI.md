@@ -1,7 +1,9 @@
 ---
-title: SO-ARM101 Isaac Sim DLI シミュレーションとデータ収集
+title: SO-101 Isaac Sim DLI シミュレーションとデータ収集
 description: Isaac Sim 6.1 を使用して SO-ARM101 のバイアル仕分けシーンを実行し、ロボットを遠隔操作し、実機のフォロワーを連携させて LeRobot データを収集します。
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - SO-ARM101
   - Isaac Sim
   - NVIDIA DLI

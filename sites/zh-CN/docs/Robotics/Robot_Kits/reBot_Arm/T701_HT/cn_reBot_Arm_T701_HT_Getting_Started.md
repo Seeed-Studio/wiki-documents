@@ -10,7 +10,7 @@ keywords:
   - Python SDK
 slug: /rebot_t701_ht_getting_started
 last_update:
-  date: 11/19/2026
+  date: 12/17/2026
   author: liujunjie
 ---
 
@@ -329,18 +329,7 @@ reBot Arm T701 是 Seeed Studio 推出的开源双臂机器人平台，面向物
 
 ### 安装 SDK
 
-:::info[底层库支持范围]
-
-SDK 的 `motor_whl/` 目录提供以下 `hightorque_robot` 预编译安装包。
-
-| 平台 | 底层库版本 | CPython 版本 |
-| --- | --- | --- |
-| Linux x86_64 | 1.2.0 | 3.9、3.10、3.11、3.12 |
-| Linux aarch64（ARM64） | 1.0.0 | 3.9、3.10、3.11、3.12 |
-
-下文安装示例使用 **Ubuntu 22.04（x86_64）和 Python 3.10**。如使用表中的其他组合，请选择与架构和 Python 版本匹配的 `.whl` 文件，并执行下文的环境检查。
-
-:::
+推荐使用 **Ubuntu 22.04（x86_64）和 Python 3.10**。`motor_whl/` 提供适用于 Linux x86_64 和 ARM64 的 `hightorque_robot` 安装包，覆盖 CPython 3.8～3.14。
 
 克隆 [T701-HT SDK 仓库](https://github.com/Seeed-Projects/reBot-Arm-T701-SDK)，然后进入 SDK 根目录。
 
@@ -363,14 +352,14 @@ bash Miniforge3-$(uname)-$(uname -m).sh
 ```bash
 conda create -n t701-ht python=3.10 pip
 conda activate t701-ht
-python -I -m pip install ./motor_whl/hightorque_robot-1.2.0-cp310-cp310-linux_x86_64.whl
+python -I -m pip install --no-index --find-links=motor_whl hightorque_robot==6.1.1
 python -I -m pip install -r requirements.txt
 ```
 
-执行以下命令，检查依赖能否导入、URDF 模型能否加载。此步骤可离线验证。
+运行离线检查，验证驱动版本、依赖和机械臂模型。看到 `OK` 即可继续，无需连接机械臂。
 
 ```bash
-python -I -c "import hightorque_robot, numpy, osqp, pinocchio, scipy, yaml; pinocchio.buildModelFromUrdf('T701-HT_URDF/urdf/T701-HT.urdf'); print('T701-HT 环境检查通过')"
+python -I tests/test_v2_offline.py
 ```
 
   </div>
@@ -380,15 +369,14 @@ python -I -c "import hightorque_robot, numpy, osqp, pinocchio, scipy, yaml; pino
   <span className="rebot-step-number" aria-hidden="true">2</span>
   <div className="rebot-step-content">
 
-### 检查串口连接
+### 检查通信板连接
 
-左臂接 CAN1，右臂接 CAN2。将 SDK 中 `T701-HT_robot_param/serial_binding.yaml` 里的 `board_serial` 填为通信板的 USB 序列号。SDK 启动时按 USB 标识查找对应的串口。
+通信板固件需为 **6.0.0 或更高版本**。安装 Python 驱动不会更新固件。
 
-执行以下命令检查双臂映射。这一步不打开串口。只检查单臂时，仅传入对应的 YAML 文件。
+左臂接 **CAN1**，右臂接 **CAN2**。SDK 按 USB 枚举顺序选择端口。首次检查时只连接一块通信板，运行以下命令，确认输出中包含 `caf1:ffff`。
 
 ```bash
-ls -l /dev/serial/by-id/
-python scripts/t701_ht_can_serial_adapter.py T701-HT_robot_param/T701-HT_left.yaml T701-HT_robot_param/T701-HT_right.yaml
+lsusb -d caf1:ffff
 ```
 
   </div>
@@ -400,7 +388,7 @@ python scripts/t701_ht_can_serial_adapter.py T701-HT_robot_param/T701-HT_left.ya
 
 ### 读取关节和夹爪状态
 
-运行脚本，输入 `1`、`2` 或 `3` 选择左臂、右臂或双臂。确认所选机械臂的 7 个关节和夹爪都有反馈，按 `Ctrl+C` 退出。
+输入 `1` 选择左臂、`2` 选择右臂或 `3` 选择双臂。确认每侧 7 个关节和夹爪的读数持续刷新。按 `Ctrl+C` 退出。若显示“无反馈”，请先断电检查接线。
 
 ```bash
 python scripts/t701_ht_read_state.py
@@ -419,7 +407,10 @@ python scripts/t701_ht_read_state.py
   <img width={520} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-zero-pose.png" alt="T701-HT 零点姿态" loading="lazy" />
 </div>
 
-启动脚本并选择机械臂。将关节和夹爪摆到预定零位，在操作菜单选 `3` 将当前姿态保存为零位，此操作会覆盖所选机械臂原有的零位。选 `4` 回到已保存的零位，选 `0` 退出。
+运行脚本并选臂。在操作菜单中，`1` 读取一次状态，`2` 连续读取，`0` 退出。
+
+- **设置零点（`3`）**。按图摆好关节和夹爪后再选择。当前姿态会覆盖原有零点。
+- **回零（`4`）**。机械臂会移动到已保存的零位。请先清空运动路径。
 
 ```bash
 python scripts/t701_ht_set_zero.py
@@ -446,17 +437,15 @@ cd scripts
 
 #### 重力补偿
 
-示例通过 MIT 力矩前馈施加 `0.8 × G(q)`，减轻手动移动机械臂时的负担。关节 `Kp`、`Kd` 和夹爪力矩均为零。
+示例按关节力矩上限施加重力补偿 `G(q)`，方便手动移动机械臂。
 
 ```bash
 python t701_ht_gravity_compensation.py
 ```
 
-示例按配置限制关节力矩。按 `Ctrl+C` 退出时停止电机。
+托住机械臂，按 `Ctrl+C` 停止电机。
 
-单电机五参数控制、状态反馈和回零退出说明见 [MIT 控制 SDK](https://wiki.seeedstudio.com/cn/rebot_t701_ht_control_mit/)。
-
-正逆运动学验证、笛卡尔轨迹和键盘控制示例见 [T701 HT 与 Pinocchio](https://wiki.seeedstudio.com/cn/rebot_t701_ht_pinocchio/)。
+更多示例见 [Pinocchio 运动学与键盘控制](https://wiki.seeedstudio.com/cn/rebot_t701_ht_pinocchio/) 和 [VR 遥操作](https://wiki.seeedstudio.com/cn/rebot_t701_ht_vr/)。
 
 通过 ROS 2 话题、服务和轨迹 action 控制机械臂，以及使用 RViz2 和运动学仿真，见 [ROS 2 SDK](https://wiki.seeedstudio.com/cn/rebot_t701_ht_ros2/)。该 SDK 按对应页面单独安装。
 
@@ -467,6 +456,6 @@ python t701_ht_gravity_compensation.py
 
 ## 常见问题
 
-- **找不到串口**。确认设备已开机，USB 数据线已接入主板的 Type-C 接口，再执行 `ls -l /dev/serial/by-id/`。
-- **找不到对应的 USB 接口**。核对 `board_serial` 是否与连接的通信板一致，并检查左臂是否接 CAN1、右臂是否接 CAN2。
-- **串口读写权限不足**。在 Ubuntu 上，检查当前用户是否通过 `dialout` 组获得该串口的读写权限。
+- **`lsusb` 没有输出**。检查通信板供电和主板 USB-C 数据线，确认固件满足要求。
+- **关节无反馈**。先断电，再检查左右臂的 CAN1、CAN2 接线。重新上电后，逐臂读取状态。
+- **串口权限不足**。运行 `groups` 检查是否属于 `dialout` 组。加入该组后需注销并重新登录。

@@ -93,8 +93,8 @@ A highly integrated, card-sized form factor optimized around a high-capacity 110
 |**Buzzer**|1\* buzzer to indicate status|
 |**Button**|1\* button to operate|
 |**Motor**|1\* DRV2605L|
-| **Air Pressure**|Range: 300–1100 hPa<br/>Accuracy: ±0.03 hPa<br/>Resolution: 0.06 Pa|
-| **Temperature**<br/>(Temperature is read from barometer)| Range:-40-85°C<br/>Accuracy: ± 1°C<br/>Resolution: 0.0006 °C |
+| **Air Pressure**|Range: 300–1100 hPa|
+| **Temperature**<br/>(Temperature is read from barometer)| Range:-40-85°C|
 |**Antenna**|Internal (GNSS/LoRa/Bluetooth)|
 |**Communication Distance**|up to 8 km|
 |**IP Rating**|IP66|
@@ -115,7 +115,7 @@ A highly integrated, card-sized form factor optimized around a high-capacity 110
 |**Fully-charged cut-off voltage**|4.37V|
 |**Charging Temperature Limit**|5 to +45℃|
 
-X1 might be developed into a product series, in which new product models to be launched in the future will be equipped with additional sensors (3-axis sensors, six-axis magnetometers etc.).
+X1 might be developed into a product series, in which new product models to be launched in the future will be equipped with additional sensors (IMU etc.).
 
 ### Pin List
 
@@ -359,7 +359,7 @@ X1 might be developed into a product series, in which new product models to be l
 
 [Battery Test Report](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/Battry_Certification.zip)
 
-[X1_for_Meshtastic_Consumption_Test_and_Battery_Life_Calculation.xlsx](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/X1_for_Meshtastic_Consumption_Test_and_Battery_Life_Calculation.xlsx)
+[Battery Life Calculation.xlsx](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/X1_for_Meshtastic_Consumption_Test_and_Battery_Life_Calculation.xlsx)
 
 ## Tech Support & Product Discussion
 
