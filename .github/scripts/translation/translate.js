@@ -18,6 +18,7 @@ const {
   resolveMathAttempt,
   glueAfterLines,
 } = require('./math-protect');
+const { readTranslationOperationsFile } = require('./pr-doc-changes');
 
 // 使用 js-yaml 解析 Front Matter（若不可用，则回退正则）
 let yaml;
@@ -1585,6 +1586,21 @@ async function translateModifiedFile(filePath, targetLang, baseSha) {
 // 检测文件操作
 async function detectFileOperations(baseSha) {
   try {
+    if (process.env.PR_DOC_CHANGES_FILE) {
+      const headSha = execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim();
+      console.log(`🔍 使用 GitHub API 文档变更清单: ${process.env.PR_DOC_CHANGES_FILE}`);
+      console.log(`🔍 当前 HEAD: ${headSha}`);
+      const operations = await readTranslationOperationsFile(process.env.PR_DOC_CHANGES_FILE, { headSha });
+      console.log('📊 文件操作统计:');
+      console.log(`  新增: ${operations.added.length} 个`);
+      console.log(`  修改: ${operations.modified.length} 个`);
+      console.log(`  删除: ${operations.deleted.length} 个`);
+      console.log(`  移动: ${operations.renamed.length} 个`);
+      console.log(`  移动+修改: ${operations.renamedAndModified.length} 个`);
+      return operations;
+    }
+
+    // 本地回退：两点 diff 会把基线分支前进算进变更，CI 不使用这条路径。
     console.log(`🔍 检测文件操作 (基于 ${baseSha})...`);
     
     const statusOutput = execSync(
