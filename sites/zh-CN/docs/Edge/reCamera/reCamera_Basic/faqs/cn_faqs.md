@@ -1,6 +1,6 @@
 ---
-description: reCamera 的 USB NCM 驱动安装与网络连接故障排查
-title: 网络与 USB NCM 驱动问题
+description: 连接网络和一些潜在的故障排除
+title: 常见问题
 keywords:
   - Edge
   - reCamera
@@ -10,14 +10,14 @@ image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /recamera_network_connection
 sidebar_position: 6
 last_update:
-  date: 12/18/2026
+  date: 04/08/2025
   author: Parker Hu
 createdAt: '2025-08-07'
 updatedAt: '2025-10-28'
 url: https://wiki.seeedstudio.com/cn/recamera_network_connection/
 ---
 
-# 网络与 USB NCM 驱动问题
+# 常见问题
 
 如果您在为 reCamera 配置网络时遇到 USB 连接设备无法识别 reCamera 的情况，以及配置网络后网络连接失败的问题，请参考本文。
 

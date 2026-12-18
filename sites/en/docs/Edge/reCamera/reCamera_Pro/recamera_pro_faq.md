@@ -1,6 +1,7 @@
 ---
 description: Frequently asked questions about reCamera Pro — system restart, firmware update, USB NCM driver, Wi-Fi, SDK download, lens replacement, static IP configuration, model conversion, 3D/CAD files and RTSP streaming.
-title: Q&A
+title: reCamera Pro FAQ
+sidebar_label: FAQ
 keywords:
   - reCamera
   - reCamera Pro
@@ -18,7 +19,7 @@ updatedAt: '2026-12-18'
 url: https://wiki.seeedstudio.com/recamera_pro_qa/
 ---
 
-# Q&A
+# reCamera Pro FAQ
 
 Frequently asked questions about reCamera Pro. If your question is not covered here, see [Collect Logs & Contact Support](#collect-logs--contact-support) at the bottom of this page.
 

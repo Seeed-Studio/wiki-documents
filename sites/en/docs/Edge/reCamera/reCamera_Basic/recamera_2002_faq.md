@@ -1,6 +1,7 @@
 ---
 description: Frequently asked questions about the reCamera 2002 series — factory reset, firmware upgrade, USB NCM driver, Wi-Fi, static IP, Node-RED, model conversion, SDK, lens replacement, PoE power, accessories, RTSP and camera detection issues.
-title: Q&A
+title: reCamera 2002 Series FAQ
+sidebar_label: FAQ
 keywords:
   - Edge
   - reCamera
@@ -19,7 +20,7 @@ updatedAt: '2026-12-18'
 url: https://wiki.seeedstudio.com/recamera_basic_qa/
 ---
 
-# Q&A
+# reCamera 2002 Series FAQ
 
 Frequently asked questions about the reCamera 2002 series. If your question is not covered here, see [Collect Logs & Contact Support](#collect-logs--contact-support) at the bottom of this page.
 
