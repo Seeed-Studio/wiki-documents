@@ -10,7 +10,7 @@ keywords:
   - ESP32-S3
   - DIY Kit
   - SenseCraft Seeedash
-image: https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/1.png
+image: https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/1.webp
 sidebar_position: 1
 slug: /getting_started_with_7inch09_high_resolution_color_epaper_diy_kit
 last_update:
@@ -23,7 +23,7 @@ url: https://wiki.seeedstudio.com/getting_started_with_7inch09_high_resolution_c
 
 # Getting Started with 7.09" High-Resolution Color ePaper DIY Kit
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/1.png" style={{width:600, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/1.webp" style={{width:600, height:'auto'}}/></div>
 
 <!-- TODO: replace with the 7.09" DIY Kit product link once it is on the Seeed Bazaar
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
