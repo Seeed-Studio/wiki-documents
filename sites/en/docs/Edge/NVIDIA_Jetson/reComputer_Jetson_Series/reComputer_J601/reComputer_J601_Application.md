@@ -12,7 +12,7 @@ last_update:
   date: 12/02/2026
   author: Dayu
 createdAt: '2026-12-02'
-updatedAt: '2026-12-02'
+updatedAt: '2026-12-03'
 url: https://wiki.seeedstudio.com/jetson/recomputer_j601/application/
 ---
 

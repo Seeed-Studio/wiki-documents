@@ -19,7 +19,7 @@ last_update:
   author: Rick
 url: https://wiki.seeedstudio.com/recamera_pro_aoi_demo/
 createdAt: '2026-11-13'
-updatedAt: '2026-12-02'
+updatedAt: '2026-12-03'
 ---
 
 # AOI Demo: 4-Station PCB Component Inspection

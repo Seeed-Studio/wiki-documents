@@ -15,7 +15,7 @@ last_update:
   date: 3/19/2026
   author: Michelle Huang
 createdAt: '2026-11-25'
-updatedAt: '2026-11-25'
+updatedAt: '2026-11-30'
 url: https://wiki.seeedstudio.com/meshtastic_long_text_transmission/
 ---
 

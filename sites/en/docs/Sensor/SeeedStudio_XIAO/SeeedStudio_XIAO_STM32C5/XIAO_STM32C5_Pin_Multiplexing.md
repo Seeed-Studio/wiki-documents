@@ -13,7 +13,7 @@ last_update:
   date: 08/26/2026
   author: Zeller
 createdAt: '2026-08-26'
-updatedAt: '2026-10-12'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/xiao_stm32c5_pin_multiplexing/
 ---
 import Tabs from '@theme/Tabs';

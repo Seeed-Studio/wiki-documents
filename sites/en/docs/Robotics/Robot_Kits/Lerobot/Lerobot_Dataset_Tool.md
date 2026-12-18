@@ -1,7 +1,13 @@
 ---
-description: "Manage datasets recorded with Seeed SO-101. Find LeRobot commands and examples for deleting episodes, splitting, merging, converting, and visualizing datasets."
-title: "LeRobot Dataset Tools for Seeed SO-101"
-keywords: ["Seeed SO-101","lerobot SO-101 dataset tools","LeRobot","Hugging Face","Arm","Robotics"]
+description: Manage datasets recorded with Seeed SO-101. Find LeRobot commands and examples for deleting episodes, splitting, merging, converting, and visualizing datasets.
+title: LeRobot Dataset Tools for Seeed SO-101
+keywords:
+  - Seeed SO-101
+  - lerobot SO-101 dataset tools
+  - LeRobot
+  - Hugging Face
+  - Arm
+  - Robotics
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_dataset_tool
 sku: E24122002, 114993609, 114993608, 108090023, 108090003, 101090141, 101090142, 114090081,114090080,100049805,100038899,100028196
@@ -11,7 +17,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-03-02'
-updatedAt: '2026-11-24'
+updatedAt: '2026-12-03'
 url: https://wiki.seeedstudio.com/lerobot_dataset_tool/
 ---
 

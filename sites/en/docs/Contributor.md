@@ -9,7 +9,7 @@ last_update:
   date: 09/01/2024
   author: Matthew
 createdAt: '2023-02-15'
-updatedAt: '2026-06-17'
+updatedAt: '2026-12-15'
 url: https://wiki.seeedstudio.com/Contributor/
 ---
 

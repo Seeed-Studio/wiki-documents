@@ -1,8 +1,14 @@
 ---
-description: "A deep dive into NAT VLA, causal action tokenization, streaming decoding, real-time chunking, and LeRobot integration."
-title: "NAT VLA: Moving Before the Full Action Chunk Is Ready"
+description: A deep dive into NAT VLA, causal action tokenization, streaming decoding, real-time chunking, and LeRobot integration.
+title: 'NAT VLA: Moving Before the Full Action Chunk Is Ready'
 hide_title: true
-keywords: ["Paper Deep-Dive", "NAT VLA", "Action Tokenization", "Streaming Inference", "Real-Time Chunking", "LeRobot"]
+keywords:
+  - Paper Deep-Dive
+  - NAT VLA
+  - Action Tokenization
+  - Streaming Inference
+  - Real-Time Chunking
+  - LeRobot
 image: https://raw.githubusercontent.com/Seeed-Projects/reBot-DevArm/main/media/v1.0.png
 slug: /robotics/paper_reading_nat_vla
 displayed_sidebar: PaperReadingSidebar

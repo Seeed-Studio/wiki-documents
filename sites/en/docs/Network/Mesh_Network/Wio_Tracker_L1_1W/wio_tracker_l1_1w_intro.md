@@ -14,7 +14,7 @@ last_update:
   date: 11/04/2026
   author: Seeed Studio
 createdAt: '2026-10-09'
-updatedAt: '2026-11-04'
+updatedAt: '2026-12-08'
 url: https://wiki.seeedstudio.com/wio_tracker_l1_1w_intro/
 ---
 

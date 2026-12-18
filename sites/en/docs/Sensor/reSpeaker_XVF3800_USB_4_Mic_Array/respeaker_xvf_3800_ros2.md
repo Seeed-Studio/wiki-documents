@@ -11,7 +11,7 @@ last_update:
   date: 9/26/2025
   author: Kasun Thushara
 createdAt: '2025-09-28'
-updatedAt: '2026-02-12'
+updatedAt: '2026-11-26'
 url: https://wiki.seeedstudio.com/respeaker_xvf3800_ros2/
 ---
 

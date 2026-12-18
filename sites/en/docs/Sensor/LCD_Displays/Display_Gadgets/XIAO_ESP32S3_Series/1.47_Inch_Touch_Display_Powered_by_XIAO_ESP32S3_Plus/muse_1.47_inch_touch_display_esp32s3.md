@@ -17,6 +17,7 @@ last_update:
   author: Clair
 createdAt: '2026-12-07'
 url: https://wiki.seeedstudio.com/147_inch_touch_display_for_muse/
+updatedAt: '2026-12-07'
 ---
 
 # 1.47'' IPS Touch Display for Muse

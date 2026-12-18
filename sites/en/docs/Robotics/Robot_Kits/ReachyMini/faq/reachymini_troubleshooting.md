@@ -15,7 +15,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-11-23'
-updatedAt: '2026-11-23'
+updatedAt: '2026-11-30'
 url: https://wiki.seeedstudio.com/reachymini_self_check/
 ---
 import SelfCheckTabs from '@site/src/components/robotics/RebotGraspingTabs';

@@ -17,7 +17,7 @@ last_update:
   author: Sizhao zhou
 url: https://wiki.seeedstudio.com/recamera_pro_ha_sound_alert/
 createdAt: '2026-07-28'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # reCamera Pro and Home Assistant Integration: Sound-Triggered Photo Alert

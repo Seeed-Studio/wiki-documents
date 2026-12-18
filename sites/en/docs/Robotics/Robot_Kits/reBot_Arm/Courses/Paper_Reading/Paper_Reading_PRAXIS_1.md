@@ -1,8 +1,14 @@
 ---
-description: "A deep dive into Praxis-1, joint video-action denoising, training across robots, closed-loop execution, and LeRobot integration."
-title: "Praxis-1: How a Video Model Generates Robot Actions"
+description: A deep dive into Praxis-1, joint video-action denoising, training across robots, closed-loop execution, and LeRobot integration.
+title: 'Praxis-1: How a Video Model Generates Robot Actions'
 hide_title: true
-keywords: ["Technical Report Deep-Dive", "Praxis-1", "World Action Model", "Video Pretraining", "Flow Matching", "LeRobot"]
+keywords:
+  - Technical Report Deep-Dive
+  - Praxis-1
+  - World Action Model
+  - Video Pretraining
+  - Flow Matching
+  - LeRobot
 image: https://raw.githubusercontent.com/Seeed-Projects/reBot-DevArm/main/media/v1.0.png
 slug: /robotics/paper_reading_praxis_1
 displayed_sidebar: PaperReadingSidebar

@@ -12,7 +12,7 @@ last_update:
   date: 04/10/2024
   author: Spencer
 createdAt: '2024-04-11'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/xiao_pin_multiplexing_esp32c6/
 ---
 

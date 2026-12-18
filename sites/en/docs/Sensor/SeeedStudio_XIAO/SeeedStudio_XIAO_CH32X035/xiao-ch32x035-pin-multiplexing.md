@@ -13,6 +13,9 @@ slug: /xiao_ch32x035_pin_multiplexing
 last_update:
   date: 12/01/2026
   author: Seraphina
+createdAt: '2026-12-10'
+url: https://wiki.seeedstudio.com/xiao_ch32x035_pin_multiplexing/
+updatedAt: '2026-12-15'
 ---
 
 # Pin Multiplexing with Seeed Studio XIAO CH32X035

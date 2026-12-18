@@ -17,7 +17,7 @@ last_update:
   date: 12/06/2026
   author: TBD
 createdAt: '2026-12-03'
-updatedAt: '2026-12-06'
+updatedAt: '2026-12-07'
 url: https://wiki.seeedstudio.com/jetson/recomputer_j401_mini_v2_getting_started/
 ---
 

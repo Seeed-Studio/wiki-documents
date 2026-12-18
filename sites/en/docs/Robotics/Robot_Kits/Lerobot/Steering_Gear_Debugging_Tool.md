@@ -1,7 +1,14 @@
 ---
-description: "Use the Seeed SO-101 servo debugging tool to detect servos, change their IDs, set neutral positions, and read status."
-title: "Seeed SO-101 Servo Debugging Tool"
-keywords: ["Seeed SO-101","lerobot SO-101 servo debugging","Lerobot","SO-ARM","Robotics","Servo","Calibration"]
+description: Use the Seeed SO-101 servo debugging tool to detect servos, change their IDs, set neutral positions, and read status.
+title: Seeed SO-101 Servo Debugging Tool
+keywords:
+  - Seeed SO-101
+  - lerobot SO-101 servo debugging
+  - Lerobot
+  - SO-ARM
+  - Robotics
+  - Servo
+  - Calibration
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_steering_gear_debugging_tool
 last_update:
@@ -9,7 +16,7 @@ last_update:
   author: ZhangJiaQuan
 url: https://wiki.seeedstudio.com/lerobot_steering_gear_debugging_tool/
 createdAt: '2026-06-29'
-updatedAt: '2026-11-24'
+updatedAt: '2026-12-01'
 ---
 
 import '/src/css/rebot-wiki-style.css';
