@@ -1,6 +1,6 @@
 ---
-title: "M8 Execution Layer: Gimbal and Active Vision"
-description: "Mobile robot full-stack course: M8 Execution Layer: Gimbal and Active Vision"
+title: 'M8 Execution Layer: Gimbal and Active Vision'
+description: 'Mobile robot full-stack course: M8 Execution Layer: Gimbal and Active Vision'
 keywords:
   - reComputer
   - Jetson
@@ -10,13 +10,16 @@ slug: /jetson_mobile_robot_m_ptz_and_active_vision_overview
 last_update:
   date: 12/10/2026
   author: Youjiang
+createdAt: '2026-12-11'
+url: https://wiki.seeedstudio.com/jetson_mobile_robot_m_ptz_and_active_vision_overview/
+updatedAt: '2026-12-15'
 ---
 
 > Experiment code and configurations: [GitHub repository](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main).
 
 # M8 Execution Layer: Gimbal and Active Vision
 
-[English](M08-PTZ-and-Active-Vision_index.md)
+[English](/jetson_mobile_robot_m_ptz_and_active_vision_overview)
 
 > Stop only receiving images; decide where to look.
 
@@ -30,7 +33,7 @@ The perception and decision chapters answer what the environment is and where to
 
 | Chapter | Central question | Outcome |
 | --- | --- | --- |
-| [8.1 Gimbal Motor Control and Active Target Tracking](8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md) | How does a detection-box offset become a gimbal angle command? | A record of one banana-tracking run |
+| [8.1 Gimbal Motor Control and Active Target Tracking](/jetson_mobile_robot_gimbal_motor_control_active_target) | How does a detection-box offset become a gimbal angle command? | A record of one banana-tracking run |
 | 8.2 Gimbal-Chassis Coordination and Visual Servoing (in progress) | How does the chassis follow a target instead of only turning toward it? | A target-following experiment |
 
 8.1 stands on its own: it needs a Jetson with a USB camera, a servo gimbal with position feedback, and a target that can be detected. 8.2 then adds a mobile chassis, upgrading the capability from target tracking to target following.
@@ -72,8 +75,8 @@ Comparable devices can be substituted, but the device nodes and the gimbal contr
 
 ## See Also
 
-- [8.1 Gimbal Motor Control and Active Target Tracking](8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md)
-- [Course overview](../Mobile_Robot_Full_Stack_Course_index.md)
+- [8.1 Gimbal Motor Control and Active Target Tracking](/jetson_mobile_robot_gimbal_motor_control_active_target)
+- [Course overview](/jetson_mobile_robot_course_overview)
 
 ---
 

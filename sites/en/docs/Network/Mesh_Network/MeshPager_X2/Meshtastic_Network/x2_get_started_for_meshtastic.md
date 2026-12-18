@@ -10,7 +10,7 @@ last_update:
   date: 11/26/2026
   author: Advent Jiang
 createdAt: '2026-08-28'
-updatedAt: '2026-11-26'
+updatedAt: '2026-12-07'
 url: https://wiki.seeedstudio.com/x2_get_started_for_meshtastic/
 ---
 

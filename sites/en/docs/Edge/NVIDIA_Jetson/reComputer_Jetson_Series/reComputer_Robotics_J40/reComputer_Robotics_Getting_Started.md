@@ -14,7 +14,7 @@ last_update:
   date: 11/27/2026
   author: Zibo
 createdAt: '2025-08-06'
-updatedAt: '2026-11-27'
+updatedAt: '2026-12-09'
 url: https://wiki.seeedstudio.com/recomputer_robotics_j401_getting_started/
 ---
 <div style={{ textAlign: "justify" }}>

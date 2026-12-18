@@ -1,6 +1,6 @@
 ---
-title: "Mobile Robot Full-Stack Development in Practice"
-description: "Mobile robot full-stack course: Mobile Robot Full-Stack Development in Practice"
+title: Mobile Robot Full-Stack Development in Practice
+description: 'Mobile robot full-stack course: Mobile Robot Full-Stack Development in Practice'
 keywords:
   - reComputer
   - Jetson
@@ -10,6 +10,9 @@ slug: /jetson_mobile_robot_course_overview
 last_update:
   date: 12/10/2026
   author: Youjiang
+createdAt: '2026-12-11'
+url: https://wiki.seeedstudio.com/jetson_mobile_robot_course_overview/
+updatedAt: '2026-12-15'
 ---
 
 > Experiment code and configurations: [GitHub repository](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main).
@@ -65,9 +68,9 @@ The course is planned as **11 modules, about 43 class hours** in total. Starting
 | M3     | LiDAR and Multi-Sensor Fusion                                                       | LiDAR, IMU, GNSS, CAN-FD, PTP, EKF                                                             | ✅ Completed                                                          |
 | M4     | AI Vision and Edge Acceleration                                                                                                          | YOLO, tracking, segmentation, 6D pose, Isaac ROS                                               | ✅ Completed                                                          |
 | M5     | 3D Reconstruction and SLAM                                                                                                               | ORB-SLAM3, Fast-LIO, R3LIVE, 3DGS, semantic maps                                               | ✅ Completed                                                      |
-| M6     | [Decision Layer: Localization, Navigation, and Path Planning](M06-Localization-Navigation-and-Path-Planning/M06-Localization-Navigation-and-Path-Planning_index.md) | LiDAR mapping, map saving, AMCL relocalization, global/local planning, point-cloud obstacle detection | ✅ Completed |
-| M7     | [Vision-Language Navigation](M07-Vision-Language-Navigation/M07-Vision-Language-Navigation_index.md) · [Code](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/README.md) | VLN fundamentals, LightNav principles, Jetson chassis simulation, refrigerator navigation demo | ✅ Completed |
-| M8     | [Execution Layer: Gimbal and Active Vision](M08-PTZ-and-Active-Vision/8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md) | PTZ control, target tracking, chassis coordination | ✅ Completed |
+| M6     | [Decision Layer: Localization, Navigation, and Path Planning](/jetson_mobile_robot_m_localization_navigation_and_path_planning_overview) | LiDAR mapping, map saving, AMCL relocalization, global/local planning, point-cloud obstacle detection | ✅ Completed |
+| M7     | [Vision-Language Navigation](/jetson_mobile_robot_vision_language_navigation_overview) · [Code](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/README.md) | VLN fundamentals, LightNav principles, Jetson chassis simulation, refrigerator navigation demo | ✅ Completed |
+| M8     | [Execution Layer: Gimbal and Active Vision](/jetson_mobile_robot_gimbal_motor_control_active_target) | PTZ control, target tracking, chassis coordination | ✅ Completed |
 | M9     | Robotic Arm and Manipulation                                                                                                             | MoveIt 2, Pinocchio, hand-eye calibration, GraspNet                                            | ⏳ Planned                                                            |
 | M10    | Integrated Projects                                                                                                                      | inspection, BEV+3DGS, VLN, semantic grasping                                                   | ⏳ Planned                                                            |
 

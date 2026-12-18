@@ -9,7 +9,7 @@ last_update:
   date: 04/29/2024
   author: Jiahao
 createdAt: '2024-05-13'
-updatedAt: '2026-04-28'
+updatedAt: '2026-12-07'
 url: https://wiki.seeedstudio.com/J401_carrierboard_Hardware_Interfaces_Usage/
 ---
 ## Introduction

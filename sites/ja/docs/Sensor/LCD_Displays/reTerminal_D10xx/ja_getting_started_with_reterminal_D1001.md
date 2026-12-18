@@ -1,5 +1,5 @@
 ---
-description: この記事では、reTerminal D1001 をすばやく使い始めるための手順を説明します。
+description: この記事では、reTerminal D1001 をすぐに使い始めるための手順を説明します。
 title: reTerminal D1001 入門ガイド
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp
 slug: /getting_started_with_reterminal_d1001
@@ -26,151 +26,186 @@ import TabItem from '@theme/TabItem';
     </a>
 </div><br />
 
+:::note ハードウェアリビジョン V2.0
+reTerminal D1001 はハードウェアリビジョン V2.0 への移行を進めており、ESP32-P4 の実装を **ESP32-P4NRW32X（チップリビジョン v3.2）**に更新し、**BQ27220 バッテリー残量計**を追加しています。ESP32-C6 ワイヤレスプラットフォーム、8 インチタッチディスプレイ、カメラ、オーディオ構成に変更はありません。詳細は[ハードウェアリビジョン V2.0](#ハードウェアリビジョン-v20)および[バッテリー残量計（V2.0）](#バッテリー残量計-v20)を参照してください。
+:::
+
 ## 製品紹介
 
 ### 概要
-reTerminal D1001 は、Espressif の最新高性能チップ **ESP32-P4** を搭載したインテリジェント大画面インタラクション端末です。高性能なグラフィック表示、ビデオ処理、音声インタラクションを必要とする AIoT アプリケーションシナリオ向けに設計されており、ESP32-P4 の強力な 400MHz デュアルコア RISC-V プロセッサと豊富なマルチメディア周辺インターフェースを活用して、複雑なエッジコンピューティングやマルチメディアタスクを容易に処理できます。
+reTerminal D1001 は、Espressif の最新高性能チップ **ESP32-P4** を搭載したインテリジェントな大画面インタラクション端末です。高性能なグラフィック表示、動画処理、音声対話を必要とする AIoT アプリケーション向けに設計されており、ESP32-P4 の強力な 400MHz デュアルコア RISC-V プロセッサと豊富なマルチメディア周辺機器インターフェースを活用して、複雑なエッジコンピューティングやマルチメディアのタスクを容易に処理します。
 
 ### 主な特長
-*   **豊富なインターフェースを支える強力な処理能力**：32 MB PSRAM を備えた 32 ビット RISC-V デュアルコアプロセッサ ESP32-P4 を搭載し、グラフィックリッチなインターフェース、スムーズなリアルタイムインタラクション、さらなるエッジアプリケーションに必要な性能を提供します。
-*   **無線通信機能の統合**：オンボードの ESP32-C6 により、Wi-Fi 6、Bluetooth 5 (LE)、および 802.15.4 (Zigbee/Thread/Matter) をサポートする無線通信が可能です。メインプロセッサは SDIO インターフェースを介して接続サブシステムと通信し、接続デバイスや IoT アプリケーション向けに信頼性の高い無線ネットワーキングを実現します。
-*   **現場向けセルラー拡張**：USB 2.0 信号をサポートする内蔵 mPCIe スロットを備え、シームレスな 4G LTE 接続により、遠隔環境でも信頼性の高いネットワーク接続を実現します。フィールド展開、リモート監視、安定した無線通信が不可欠な常時接続エッジアプリケーションに最適です。
-*   **豊富な HMI をサポートする 8 インチタッチディスプレイ**：MIPI-DSI で駆動され、縦向き・横向きの両方をサポートする 8 インチ 800 × 1280 静電容量式 LCD ディスプレイにより、洗練されたダッシュボード、スマートコントロールパネル、その他 UI 重視の組み込み機器を構築するための十分なスペースを提供します。
-*   **ビジョン開発向けカメラインターフェース**：SC2356 センサーベースの MIPI-CSI カメラを搭載し、最大 1600 × 1200@30 fps をサポートすることで、箱から出してすぐに画像キャプチャ、ライブプレビュー、組み込みビジョン開発に対応できます。
-*   **音声・オーディオ機能**：デュアルマイクと内蔵スピーカーにより、音声入力、サウンドキャプチャ、再生が可能です。ES7210 オーディオ ADC によるエコーキャンセレーションに対応しており、AI アシスタントや音声対応アプリケーション向けに、よりクリアな音声キャプチャを実現します。
+*   **豊かなインターフェースを実現する強力な処理性能**：32 MB の PSRAM を備えた 32 ビット RISC-V デュアルコアプロセッサ ESP32-P4 を搭載し、グラフィックを多用したインターフェース、滑らかなリアルタイム操作、さまざまなエッジアプリケーションに必要な性能を提供します。
+*   **統合ワイヤレス接続**：オンボードの ESP32-C6 により、Wi-Fi 6、Bluetooth 5（LE）、802.15.4（Zigbee/Thread/Matter）に対応したワイヤレス通信を実現します。メインプロセッサは SDIO インターフェースを介して接続サブシステムと通信し、接続デバイスや IoT アプリケーションに信頼性の高いワイヤレスネットワークを提供します。
+*   **現場で使えるセルラー拡張**：USB 2.0 信号に対応した mPCIe スロットを内蔵し、4G LTE にシームレスに接続できるため、遠隔地でも信頼性の高いネットワークを利用できます。安定したワイヤレス通信が不可欠な現場への導入、遠隔監視、常時接続のエッジアプリケーションに最適です。
+*   **多彩な HMI に対応する 8 インチタッチディスプレイ**：MIPI-DSI で駆動し、縦向きと横向きの両方に対応する 8 インチ 800 × 1280 静電容量式 LCD ディスプレイにより、洗練されたダッシュボード、スマートコントロールパネル、その他の UI を重視した組み込みデバイスを構築できます。
+*   **画像処理開発向けカメラインターフェース**：SC2356 センサーを搭載した MIPI-CSI カメラを備え、最大 1600 × 1200、30 fps に対応しているため、開封後すぐに画像の撮影、ライブプレビュー、組み込み画像処理の開発を始められます。
+*   **音声・オーディオ機能**：デュアルマイクと内蔵スピーカーにより、音声入力、録音、再生が可能です。ES7210 オーディオ ADC がエコーキャンセルに対応し、AI アシスタントや音声対応アプリケーションでよりクリアな音声収録を実現します。
 
 ### ハードウェア仕様
 
-| カテゴリ | パラメータ | 説明 |
+| カテゴリ | 項目 | 説明 |
 | :--- | :--- | :--- |
-| **基本** | プロセッサ | ESP32-P4NRW32（32MB PSRAM 搭載） |
-| | 無線 SoC | ESP32-C6 |
+| **基本** | プロセッサ | ESP32-P4NRW32（V1.0）/ ESP32-P4NRW32X、チップリビジョン v3.2（V2.0）、32MB PSRAM 搭載 |
+| | ワイヤレス SoC | ESP32-C6 |
 | | ストレージ | 32MB QSPI フラッシュ、Micro SD カード対応 |
-| **ディスプレイ** | サイズ | 8” |
+| **ディスプレイ** | サイズ | 8 インチ |
 | | 解像度 | 800×1280 |
-| | 輝度 (cd/㎡) | 250 |
-| | 最適視野角 (O’Clock) | ALL |
+| | 輝度（cd/㎡） | 250 |
+| | 最適視野角（時計方向） | 全方向 |
 | | インターフェース | MIPI-DSI |
-| | ドライバ IC | 9365DA-H3 |
+| | ドライバー IC | 9365DA-H3 |
 | | タッチ方式 | 静電容量式タッチ |
 | | タッチ IC | GSL3670 |
-| | 画面方向 | 縦向き/横向き回転対応 |
+| | 画面の向き | 縦向き・横向きの回転に対応 |
 | **カメラ** | センサー | SC2356 |
 | | 有効画素数 | 1608×1208 |
 | | 最大フレームレート | (1600*1200)30fps 10bit |
 | | インターフェース | MIPI-CSI |
 | **オーディオ** | マイク | デュアルマイク |
 | | スピーカー | 2W@8Ω NS4150B |
-| | オーディオ IC | コーデック: ES8311 <br /> オーディオ ADC: ES7210 |
-| **無線通信** | Wi-Fi | Wi-Fi 6 (2.4GHz) |
+| | オーディオ IC | コーデック：ES8311 <br /> オーディオ ADC：ES7210 |
+| **ワイヤレス通信** | Wi-Fi | Wi-Fi 6 (2.4GHz) |
 | | BLE | Bluetooth 5 (LE) |
 | | セルラー | 4G 用 Mini-PCIe（オプション） |
 | | アンテナ | オンボードアンテナおよび外部アンテナ |
 | **電源** | バッテリー | 2500mAh |
+| | バッテリー監視 | スイッチ付き ADC の VBAT 分圧回路（V1.0）/ 10 mΩ シャント抵抗と NTC を備えた BQ27220 残量計（V2.0） |
 | | 電源入力 | USB Type-C 5V |
-| **その他** | RTC | PCF8563T（タイマー割り込みによるウェイクアップ対応） |
+| **その他** | RTC | PCF8563T（タイマー割り込みによるウェイクアップに対応） |
 | | モーションセンサー | LSM6DS3TR 6 軸 |
+
+### ハードウェアリビジョン V2.0
+
+ハードウェアリビジョン V2.0 では、ESP32-P4 の実装を **ESP32-P4NRW32X（チップリビジョン v3.2）**に更新し、バッテリー残量計への対応を追加しています。ESP32-C6FH4 ワイヤレスプラットフォーム、ディスプレイ、カメラ、オーディオ構成は維持されています。
+
+| 項目 | V2.0 の変更点 |
+| :--- | :--- |
+| メインプロセッサ | ESP32-P4NRW32X、チップリビジョン v3.2 に更新。 |
+| プロセッサ電源 | ローカルデカップリングを含め、Pin54（VDD_HP_1）と Pin77（VDD_DCDCC）を変更。 |
+| DC-DC フィードバック | フィードバック回路に部品を実装：R11/R12 = 499 kΩ、1%、C15 = 22 pF。 |
+| バッテリー監視 | スイッチ付き ADC の VBAT 分圧回路を BQ27220 残量計に置き換え。 |
+| 電流検出 | 10 mΩ シャント抵抗（R142）を追加。 |
+| バッテリー温度 | 残量計の BIN 入力に接続された NCP15XH103F03RC NTC を追加。 |
+| 残量計インターフェース | BQ27220 の SDA/SCL を共有 I²C バスの GPIO20/GPIO21 に接続。 |
+| カメラクロック | X5 のフットプリントを更新。機能上の変更なし。 |
+| 設計資料 | ブロック図、I²C ツリー、電源ツリーを更新。 |
+
+**組み込みに関する注意：**残量計は、オーディオコーデック、RTC、IMU、I/O エキスパンダーとメイン I²C バスを共有します。GPOUT 信号はテストポイント TP28 に配線されており、V2.0 では ESP32-P4 の GPIO に直接接続されていません。
+
+### バッテリー残量計（V2.0）
+
+- **残量計**：BQ27220（U4、BQ27220YZFR）。
+- **電流検出**：10 mΩ シャント抵抗 R142。
+- **バッテリー温度**：残量計の BIN 入力に接続された NCP15XH103F03RC NTC（R143）。
+- **バスとピン**：残量計は **GPIO20（SDA）** と **GPIO21（SCL）** のメイン I²C バスに接続されます。同じバスには ES8311、ES7210、PCF8563、LSM6DS3TR-C、I/O エキスパンダーも接続されているため、残量計専用のバスではありません。
+- **割り込み**：GPOUT はテストポイント TP28 にのみ配線されており、V2.0 では ESP32-P4 の GPIO に接続されていません。
+
+:::note
+残量計ドライバーの初期化、バッテリーパラメーターの設定、バッテリー残量低下時の警告やシャットダウン動作など、ファームウェア側の詳細はソフトウェアのリリースによって異なります。対応する動作については、ファームウェアリポジトリを参照してください。
+:::
 
 ### ハードウェア概要
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/hardware.webp" style={{width:800, height:'auto'}}/></div>
 
-### アプリケーション
-*   **スマートホーム集中ハブ**：照明、防犯、ホームオートメーションシステムを管理するオールインワン HMI デバイス。
-*   **ビデオインターホンシステム**：スマートエントリー、ドアベル、セキュリティアクセス向けのリアルタイム映像コミュニケーション。
-*   **インタラクティブ AI アシスタント**：直感的なビジュアルフィードバックと応答性の高い制御を提供する音声対応スマートディスプレイ。
-*   **産業用データダッシュボード**：設備のリアルタイム監視や商用データの可視化を行うプロフェッショナルな監視端末。
-*   **エッジビジョンターミナル**：画像キャプチャ、スキャン、インタラクティブなリテールキオスク向けのコンパクトソリューション。
+### 用途
+*   **スマートホームの中央ハブ**：照明、セキュリティ、ホームオートメーションシステムを管理するオールインワン HMI デバイス。
+*   **ビデオインターホンシステム**：スマートエントリー、ドアベル、セキュリティアクセス向けのリアルタイム映像通信。
+*   **対話型 AI アシスタント**：直感的な視覚フィードバックと応答性の高い操作を提供する音声対応スマートディスプレイ。
+*   **産業用データダッシュボード**：設備のリアルタイム追跡や業務データの可視化に対応する業務用監視端末。
+*   **エッジ画像処理端末**：画像撮影、スキャン、対話型小売キオスク向けのコンパクトなソリューション。
 
 
-## ESP-IDF で始める
+## ESP-IDF 入門
 
-このセクションでは、開発環境の構築方法と、工場出荷時デモファームウェアを実行して reTerminal D1001 の強力な機能を体験する手順を説明します。
+このセクションでは、開発環境をセットアップし、工場出荷時のデモファームウェアを実行して、reTerminal D1001 の強力な機能を体験する手順を説明します。
 
-### ESP-IDF 開発環境の構成
+### ESP-IDF 開発環境の設定
 
-**ステップ 1. ESP-IDF をインストールする**
+**ステップ 1. ESP-IDF のインストール**
 
-Espressif の最新クロスプラットフォームインストールツール **ESP-IDF Installation Manager** を使用します。
+Espressif の最新のクロスプラットフォームインストールツール、**ESP-IDF Installation Manager** を使用します。
 
-1.  **ESP-IDF をダウンロード**： [ESP-IDF Installation Manager Download Page](https://dl.espressif.cn/dl/eim/) にアクセスし、**Offline Installer** タブを選択して、**Windows** 版（v5.4.2 以上を推奨）を選び、**Download** をクリックして `.zst` ファイルと `.exe` ファイルの両方を取得します。
+1.  **ESP-IDF のダウンロード**：[ESP-IDF Installation Manager のダウンロードページ](https://dl.espressif.cn/dl/eim/)にアクセスし、**Offline Installer** タブを選択して、**Windows** 版（v5.4.2 以降を推奨）を選び、**Download** をクリックして `.zst` ファイルと `.exe` ファイルの両方を取得します。
 
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/1.png" style={{width:600, height:'auto'}}/></div>
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/2.png" style={{width:600, height:'auto'}}/></div>
 
-2.  **アーカイブからインストール**：インストーラー (`eim-gui-windows-x64.exe`) を実行し、**Install from archive** を選択します（オフラインパッケージは自動検出されます）。インストールパスを選択し（デフォルト推奨。日本語などのマルチバイト文字やスペースは避けてください）、**Start Installation** をクリックします。
+2.  **アーカイブからのインストール**：インストーラー（`eim-gui-windows-x64.exe`）を実行し、**Install from archive** を選択します（オフラインパッケージは自動的に検出されます）。インストール先のパスを選択し（デフォルトを推奨。中国語の文字やスペースは避けてください）、**Start Installation** をクリックします。
 
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/3.png" style={{width:800, height:'auto'}}/></div>
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/4.png" style={{width:800, height:'auto'}}/></div>
-3.  **インストール完了**：完了したら **Install Driver** をクリックしてセットアップを完了します。
+3.  **インストールの完了**：終了したら、**Install Driver** をクリックしてセットアップを完了します。
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/0_5.png" style={{width:800, height:'auto'}}/></div>
 
-**ステップ 2. Visual Studio Code と ESP-IDF 拡張機能をインストールする**
+**ステップ 2. Visual Studio Code と ESP-IDF 拡張機能のインストール**
 
 1.  [Visual Studio Code](https://code.visualstudio.com/) をダウンロードしてインストールします。
-    *   インストール中に、プロジェクトフォルダを素早く開けるように **"Add 'Open with Code' action to Windows Explorer file context menu"** にチェックを入れることを推奨します。
-2.  VS Code を開き、サイドバーの **Extensions** アイコンをクリックするか（または `Ctrl + Shift + X` を使用）、Extensions ビューを開きます。
+    *   インストール中に **"Add 'Open with Code' action to Windows Explorer file context menu"** にチェックを入れると、プロジェクトフォルダーをすばやく開けるため、おすすめです。
+2.  VS Code を開き、サイドバーの **Extensions** アイコンをクリックするか、`Ctrl + Shift + X` を使用して拡張機能ビューを開きます。
 3.  検索ボックスに `ESP-IDF` と入力し、**ESP-IDF** 拡張機能を見つけて **Install** をクリックします。
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/5.png" style={{width:600, height:'auto'}}/></div>
 
-### ファームウェアリポジトリを取得する
+### ファームウェアリポジトリの取得
 GitHub から公式の reTerminal D1001 リポジトリをダウンロードします。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/6.png" style={{width:800, height:'auto'}}/></div>
 
 <div align="center">
 <a href="https://github.com/Seeed-Studio/reTerminal-D1001" target="_blank">
-<p style={{textAlign: 'center'}}><button type="button" className="download" style={{backgroundColor: '#00A418', borderRadius: '8px', border: 'none', color: '#fff', padding: '12px 24px', textAlign: 'center', textDecoration: 'none', display: 'inline-block', fontSize: '16px', margin: '4px 2px', cursor: 'pointer'}}>ここをクリックしてダウンロード</button></p>
+<p style={{textAlign: 'center'}}><button type="button" className="download" style={{backgroundColor: '#00A418', borderRadius: '8px', border: 'none', color: '#fff', padding: '12px 24px', textAlign: 'center', textDecoration: 'none', display: 'inline-block', fontSize: '16px', margin: '4px 2px', cursor: 'pointer'}}>こちらをクリックしてダウンロード</button></p>
 </a>
 </div>
 
 ### デモファームウェアのビルドと書き込み
-1.  **プロジェクトを開く**：VS Code を使用して、クローンした `reTerminal-D1001` フォルダを開きます。
+1.  **プロジェクトを開く**：VS Code でクローンした `reTerminal-D1001` フォルダーを開きます。
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/7.png" style={{width:600, height:'auto'}}/></div>
 
     :::tip
-    プロジェクト内の `examples/factory_firmware` ディレクトリを開いていることを必ず確認してください。ルートディレクトリを開くとコンパイルエラーの原因になる場合があります。
+    プロジェクト内の `examples/factory_firmware` ディレクトリを開いてください。ルートディレクトリを開くと、コンパイルに失敗する場合があります。
     :::
 
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/8.png" style={{width:800, height:'auto'}}/></div>
-2.  **ターゲットチップを設定**：
-    *   VS Code 下部のステータスバーで、ターゲットチップとして `esp32p4` を選択します。
-    *   またはターミナルで `idf.py set-target esp32p4` を実行します。
-3.  **書き込みモードを選択**：
+2.  **ターゲットチップを設定する**：
+    *   画面下部の VS Code ステータスバーで、ターゲットチップとして `esp32p4` を選択します。
+    *   または、ターミナルで `idf.py set-target esp32p4` を実行します。
+3.  **書き込みモードを選択する**：
     *   書き込み前に正しい書き込みモードを選択します。
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/uart.jpg" style={{width:800, height:'auto'}}/></div>
-4.  **ビルド、書き込み、モニタ**：
-    *   USB Type-C 経由でデバイスをコンピュータに接続します。
-    *   VS Code のステータスバーにある **"Flash"（炎のアイコン）** ボタンをクリックして、ビルド、書き込み、モニタの起動を 1 ステップで実行します。
+4.  **ビルド、書き込み、モニター**：
+    *   USB Type-C でデバイスをコンピューターに接続します。
+    *   VS Code のステータスバーにある **"Flash"（炎のアイコン）** ボタンをクリックすると、ビルド、書き込み、モニターの起動を一度に実行できます。
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/9.jpg" style={{width:800, height:'auto'}}/></div>
 
 ### デモ機能を体験する
-ファームウェアの書き込みが正常に完了すると、デバイスは自動的に再起動します。次のようにデバイスとインタラクションできます。
+ファームウェアの書き込みが完了すると、デバイスは自動的に再起動します。デバイスは次のように操作できます：
 
-*   **電源と画面の制御**：緑色のボタンを 3 秒以上長押しして電源をオンにします。ボタンを短く押すと画面がオフになり、再度短く押すと復帰します。
-*   **スムーズな UI インタラクション**：スムーズなスライド遷移やアプリ起動アニメーションを体験できます。
+*   **電源と画面の操作**：緑色のボタンを3秒以上長押しすると電源が入ります。ボタンを短く押すと画面が消灯し、もう一度短く押すと画面が復帰します。
+*   **滑らかな UI 操作**：滑らかなスライド切り替えやアプリケーションの起動アニメーションを体験できます。
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/UI.gif" style={{width:300, height:'auto'}}/></div>
-*   **カメラプレビュー**：Camera App を開いてリアルタイム映像を確認します。
+*   **カメラプレビュー**：カメラアプリを開くと、リアルタイムの映像を確認できます。
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/10.jpg" style={{width:300, height:'auto'}}/></div>
-*   **センサーデモ**：デバイスを回転させて画面の自動回転効果を確認したり、その他のセンサーデータを確認したりできます。
+*   **センサーデモ**：デバイスを回転させて画面の自動回転を確認したり、その他のセンサーデータを確認したりできます。
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/sensor.gif" style={{width:300, height:'auto'}}/></div>
 
 
 ## リソース
 
-*   **ハードウェアドキュメント**:
-    *   [reTerminal D1001 メインボード V1.0 回路図 & PCB](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/reTerminal_D1001_main_board_V1.0_SCH&PCB_260715.zip)
-    *   [ reTerminal D1001 回路図 (PDF) ](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/reTerminal_D1001_260715.pdf)
-    *   [外装全体 3D モデル STP ファイル](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/D1001_asm.stp)
-*   **データシート**:
+*   **ハードウェア資料**：
+    *   [reTerminal D1001 メインボード V1.0 回路図・PCB ](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/reTerminal_D1001_main_board_V1.0_SCH&PCB_260715.zip)
+    *   [ reTerminal D1001 回路図（PDF） ](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/reTerminal_D1001_260715.pdf)
+    *   [外観全体の3Dモデル STP ファイル](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/D1001_asm.stp)
+*   **データシート**：
     *   [ESP32-P4NRW32 データシート](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/Espressif_ESP32-P4NRW32_Datasheet.pdf)
     *   [ESP32-C6 データシート](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/esp32-c6_datasheet_en.pdf)
-    *   [ディスプレイ データシート (GJX080C13-31BY)](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/GangJingXin_GJX080C13-31BY_Datasheet.pdf.pdf)
-    *   [IMU センサ データシート (LSM6DS3TR)](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/ST_LSM6DS3TR_Datasheet.pdf)
-    *   [カメラモジュール データシート (SC2356)](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/ZD2481-D1001-V2.0_Datasheet.pdf)
+    *   [ディスプレイのデータシート（GJX080C13-31BY）](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/GangJingXin_GJX080C13-31BY_Datasheet.pdf.pdf)
+    *   [IMU センサーのデータシート（LSM6DS3TR）](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/ST_LSM6DS3TR_Datasheet.pdf)
+    *   [カメラモジュールのデータシート（SC2356）](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/ZD2481-D1001-V2.0_Datasheet.pdf)
 
-## 技術サポート & 製品ディスカッション
+## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。私たちは、製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートを提供しています。お好みやニーズに応じてお選びいただける、複数のコミュニケーションチャネルをご用意しています。
+弊社製品をお選びいただき、ありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

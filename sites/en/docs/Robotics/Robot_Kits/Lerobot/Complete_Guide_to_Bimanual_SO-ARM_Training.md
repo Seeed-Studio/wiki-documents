@@ -1,7 +1,9 @@
 ---
 description: 'How to train a bimanual (dual-arm) SO-ARM policy with LeRobot: calibrate four arms, teleoperate, record datasets, train ACT and deploy on the real robots.'
-title: SO-Arm Bimanual-Teleoperation
+title: SO-101 Bimanual Teleoperation
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - LeRobot
   - SO-ARM
   - Double Arm
@@ -17,7 +19,7 @@ translation:
   skip: [zh-CN]
 url: https://wiki.seeedstudio.com/lerobot_double_arm_so_arm_training/
 createdAt: '2026-07-01'
-updatedAt: '2026-11-24'
+updatedAt: '2026-12-15'
 ---
 
 import '/src/css/rebot-wiki-style.css';

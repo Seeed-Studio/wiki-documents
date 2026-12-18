@@ -19,7 +19,7 @@ last_update:
   date: 11/13/2026
   author: Atul
 createdAt: '2026-11-13'
-updatedAt: '2026-11-13'
+updatedAt: '2026-11-30'
 url: https://wiki.seeedstudio.com/xiao_robot_kit_application/
 ---
 

@@ -1,7 +1,9 @@
 ---
-title: SO-ARM101 Isaac Sim DLI Simulation and Data Collection
+title: SO-101 Isaac Sim DLI Simulation and Data Collection
 description: Use Isaac Sim 6.1 to run the SO-ARM101 vial-sorting scene, teleoperate the robot, link a physical follower, and collect LeRobot data.
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - SO-ARM101
   - Isaac Sim
   - NVIDIA DLI
@@ -13,7 +15,7 @@ last_update:
   author: ZhuYuan
 url: https://wiki.seeedstudio.com/soarm101_isaac_sim_dli/
 createdAt: '2026-11-16'
-updatedAt: '2026-11-24'
+updatedAt: '2026-12-15'
 ---
 
 import '/src/css/rebot-wiki-style.css';

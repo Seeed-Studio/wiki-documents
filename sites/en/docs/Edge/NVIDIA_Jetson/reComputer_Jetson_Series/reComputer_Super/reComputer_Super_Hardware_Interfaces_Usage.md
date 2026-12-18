@@ -11,7 +11,7 @@ last_update:
   date: 11/06/2026
   author: Zibo
 createdAt: '2025-05-29'
-updatedAt: '2026-11-09'
+updatedAt: '2026-12-08'
 url: https://wiki.seeedstudio.com/recomputer_jetson_super_hardware_interfaces_usage/
 ---
 

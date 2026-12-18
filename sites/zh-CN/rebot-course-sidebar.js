@@ -307,6 +307,7 @@ const sidebars = {
         { type: 'doc', id: `${RS}/cn_reBot_Arm_B601_RS_isaacsim`, label: 'reBot-RS 与 Isaac Sim' },
         { type: 'doc', id: `${RS}/cn_reBot_Arm_B601_RS_Web_Simulator_Developer_Guide`, label: 'reBot-RS Web控制系统：真机与 MuJoCo' },
         { type: 'doc', id: `${RS}/cn_reBot_Arm_B601_RS_Agent`, label: 'reBot-RS 与 Agent Claw' },
+        { type: 'doc', id: `${RS}/cn_reBot_Arm_B601_RS_Ping_Pong` },
       ],
     },
   ],

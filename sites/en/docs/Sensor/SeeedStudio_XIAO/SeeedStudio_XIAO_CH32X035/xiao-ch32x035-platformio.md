@@ -15,6 +15,9 @@ slug: /xiao_ch32x035_platformio
 last_update:
   date: 12/02/2026
   author: Seraphina
+createdAt: '2026-12-10'
+url: https://wiki.seeedstudio.com/xiao_ch32x035_platformio/
+updatedAt: '2026-12-10'
 ---
 
 import Tabs from '@theme/Tabs';

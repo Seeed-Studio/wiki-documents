@@ -1,7 +1,13 @@
 ---
-description: "Set up Seeed SO-101 with LeRobot, from assembly and calibration to teleoperation, data collection, and training. The guide also covers applicable steps for the SO-100."
-title: "Getting Started with Seeed SO-101 in LeRobot"
-keywords: ["Seeed SO-101","lerobot SO-101","Lerobot","Huggingface","Arm","Robotics"]
+description: Set up Seeed SO-101 with LeRobot, from assembly and calibration to teleoperation, data collection, and training. The guide also covers applicable steps for the SO-100.
+title: Getting Started with Seeed SO-101 in LeRobot
+keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
+  - Lerobot
+  - Huggingface
+  - Arm
+  - Robotics
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_so100m_new
 aliases:
@@ -11,13 +17,14 @@ last_update:
   date: 3/11/2026
   author: ZhangJiaQuan
 createdAt: '2025-06-05'
-updatedAt: '2026-11-23'
+updatedAt: '2026-12-15'
 translation:
   skip: [zh-CN]
 url: https://wiki.seeedstudio.com/lerobot_so100m_new/
 ---
 
 import '/src/css/rebot-wiki-style.css';
+import So101CommunityShowcase from '@site/src/components/robotics/So101CommunityShowcase';
 import '/src/css/soarm101-pinocchio-style.css';
 import CodeBlock from '@theme/CodeBlock';
 import Tabs from '@theme/Tabs';
@@ -2734,6 +2741,14 @@ You can also upload intermediate checkpoints with:
 hf upload \${HF_USER}/act_so101_test\${CKPT} \\
   outputs/train/act_so101_test/checkpoints/\${CKPT}/pretrained_model`}
 </CodeBlock>
+
+</section>
+
+<section className="section-card" aria-labelledby="community-showcase">
+
+## Seeed SO-101 community showcase {#community-showcase}
+
+<So101CommunityShowcase />
 
 </section>
 

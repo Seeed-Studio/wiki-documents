@@ -16,7 +16,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-11-25'
-updatedAt: '2026-11-25'
+updatedAt: '2026-11-30'
 url: https://wiki.seeedstudio.com/rebot_b601_dm_holoscan_gravity_compensation/
 ---
 

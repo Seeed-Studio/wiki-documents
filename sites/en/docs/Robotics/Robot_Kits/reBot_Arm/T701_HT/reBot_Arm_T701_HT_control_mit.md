@@ -17,7 +17,7 @@ last_update:
   author: liujunjie
 createdAt: '2026-11-18'
 url: https://wiki.seeedstudio.com/rebot_t701_ht_control_mit/
-updatedAt: '2026-11-23'
+updatedAt: '2026-11-27'
 ---
 
 import '/src/css/rebot-wiki-style.css';

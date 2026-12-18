@@ -1,23 +1,23 @@
 ---
 title: Guía de inicio rápido de reBot Arm T701 HT
-sidebar_label: Quick Start
+sidebar_label: Inicio rápido
 description: Desembala y monta el reBot Arm T701 HT, instala el SDK en Ubuntu, comprueba la retroalimentación de las articulaciones, establece las posiciones cero y ejecuta las demostraciones.
 keywords:
   - reBot
   - T701 HT
   - OpenArm-HT-A1
-  - Bimanual Robot
-  - Python SDK
+  - Robot bimanual
+  - SDK de Python
 slug: /rebot_t701_ht_getting_started
 image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-cover.webp
 translation:
   skip: [zh-CN]
 last_update:
-  date: 11/19/2026
+  date: 12/17/2026
   author: liujunjie
 createdAt: '2026-11-14'
 url: https://wiki.seeedstudio.com/es/rebot_t701_ht_getting_started/
-updatedAt: '2026-11-23'
+updatedAt: '2026-12-17'
 ---
 
 import '/src/css/rebot-wiki-style.css';
@@ -59,7 +59,7 @@ import TabItem from '@theme/TabItem';
 
 El reBot Arm T701 es una plataforma robótica bimanual de código abierto de Seeed Studio para IA física, aprendizaje robótico y recopilación de datos del mundo real. Se basa en el diseño de código abierto del reBot Arm B601 y ofrece a los desarrolladores una única plataforma para recopilar datos y estudiar tareas coordinadas con dos brazos.
 
-- **Configuración bimanual.** Dos brazos de 7 grados de libertad se montan en un único torso. Los motores de bus CAN accionan las articulaciones y cada brazo tiene su propia pinza.
+- **Configuración bimanual.** Dos brazos de 7 grados de libertad se montan en un solo torso. Los motores de bus CAN accionan las articulaciones y cada brazo tiene su propia pinza.
 - **Visión y computación en el borde.** La plataforma cuenta con puntos de montaje para cámaras de muñeca RealSense D405, una cámara de cabeza D435i y un módulo de computación NVIDIA Jetson Orin. **La versión Basic no incluye cámaras.**
 - **Recursos de código abierto.** Los archivos CAD, la lista de materiales (BOM), las guías de montaje y el software se publican por etapas según la hoja de ruta del proyecto.
 
@@ -85,7 +85,7 @@ El reBot Arm T701 es una plataforma robótica bimanual de código abierto de See
 Selecciona tu modelo T701 para ver el vídeo de desembalaje y montaje.
 
 <Tabs>
-<TabItem value="basic" label="Básico">
+<TabItem value="basic" label="Basic">
 
 <div className="video-container">
   <iframe
@@ -196,7 +196,7 @@ Con la alimentación desconectada, enchufa el **mazo de cables XT30 2+2** que sa
 | Tornillo M3 × 8 de cabeza cilíndrica con hexágono interior | 4 unidades (2 por brazo) | Fija el soporte impreso al conjunto de la muñeca |
 | Tornillo M3 × 6 de cabeza cilíndrica con hexágono interior | 4 unidades (2 por brazo) | Fija la cámara D405 al soporte impreso |
 
-**Pasos de instalación del soporte**
+**Pasos para instalar el soporte**
 
 Las fotos muestran un brazo. Repite estos pasos para el otro brazo.
 
@@ -227,18 +227,18 @@ Las fotos muestran un brazo. Repite estos pasos para el otro brazo.
 
 <section aria-labelledby="install-d435i-head-camera-bracket">
 
-#### Instala el soporte de la cámara de cabeza D435i {#install-d435i-head-camera-bracket}
+#### Instalar el soporte de la cámara D435i de la cabeza {#install-d435i-head-camera-bracket}
 
 | Elemento | Cantidad | Notas |
 | --- | ---: | --- |
-| [Soporte de la cámara de cabeza D435i (STEP)](https://github.com/Seeed-Projects/reBot-Arm-T701/blob/main/hardware/reBot_T701/3D_Printed_Parts/Part_01_D435i_Head_Camera_Bracket.step) | 1 | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d435-bracket-preview.png" width={240} alt="CAD rendering of the D435i head camera bracket" /> |
+| [Soporte de la cámara D435i de la cabeza (STEP)](https://github.com/Seeed-Projects/reBot-Arm-T701/blob/main/hardware/reBot_T701/3D_Printed_Parts/Part_01_D435i_Head_Camera_Bracket.step) | 1 | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d435-bracket-preview.png" width={240} alt="CAD rendering of the D435i head camera bracket" /> |
 | [Cámara de profundidad Intel RealSense D435i](https://www.seeedstudio.com/Intel-RealSense-Depth-Camera-D435i-p-4423.html) | 1 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/i/n/intel_realsense_d435i_34_1_1.jpg" width={240} alt="Intel RealSense D435i depth camera" loading="lazy" /> |
 | Tornillo avellanado M3 × 10 | 4 | Fija el soporte impreso a la columna del torso |
 | Tornillo avellanado M3 × 8 | 2 | Fija la cámara D435i al soporte impreso |
 
 **Ubicación de montaje del soporte**
 
-Primero fija la cámara D435i al soporte impreso en 3D. Después, fija el conjunto del soporte y la cámara a la parte frontal de la columna del torso en la posición que se muestra a continuación.
+Primero fija la cámara D435i al soporte impreso en 3D. Después fija el conjunto del soporte y la cámara a la parte frontal de la columna del torso en la posición que se muestra a continuación.
 
 <div align="center">
   <img width={420} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d435i-head-camera-bracket-location.jpg" alt="D435i head camera bracket on the front of the torso column" loading="lazy" />
@@ -253,10 +253,10 @@ Primero fija la cámara D435i al soporte impreso en 3D. Después, fija el conjun
   <span className="rebot-step-number" aria-hidden="true">4</span>
   <div className="rebot-step-content">
 
-### Instala las cubiertas de los hombros
+### Instalar las cubiertas de los hombros
 
 1. Encaja las mitades superior e inferior de cada cubierta verde alrededor del hombro.
-2. Inserta los **tornillos M3 medianos-cortos** suministrados en las posiciones marcadas con círculos rojos. Usa cuatro tornillos por lado, ocho en total.
+2. Inserta los **tornillos M3 medianos-cortos** suministrados en las posiciones marcadas con círculos rojos. Utiliza cuatro tornillos por lado, ocho en total.
 
 <div className="rebot-power-gallery">
   <figure className="rebot-power-gallery-item">
@@ -284,7 +284,7 @@ Primero fija la cámara D435i al soporte impreso en 3D. Después, fija el conjun
   <span className="rebot-step-number" aria-hidden="true">5</span>
   <div className="rebot-step-content">
 
-### Instala la cubierta del torso
+### Instalar la cubierta del torso
 
 1. Una vez fijadas ambas cubiertas de los hombros, coloca la cubierta del torso y pasa los cables laterales por las aberturas correspondientes. Si tu robot tiene la cámara **RealSense D435i** que se muestra a continuación, alinéala con la abertura de la cubierta frontal. **La versión Basic no incluye cámaras.**
 
@@ -310,16 +310,16 @@ Primero fija la cámara D435i al soporte impreso en 3D. Después, fija el conjun
 
 </div>
 
-{/* - **TODO** Add instructions for securing the base and installing the grippers separately. */}
+{/* - **PENDIENTE** Añadir instrucciones para fijar la base e instalar las pinzas por separado. */}
 
-## Conecta el robot
+## Conectar el robot
 
 :::warning
 Desconecta la alimentación antes de realizar el cableado. Antes de encender el robot, asegúrate de que esté bien fijado y mantén despejado todo el rango de movimiento de ambos brazos.
 :::
 
 1. Conecta la fuente de alimentación como se muestra a continuación.
-2. Pulsa el botón de encendido redondo para encender el robot.
+2. Pulsa el botón redondo de encendido para encender el robot.
 3. Conecta el ordenador al puerto USB-C de la placa principal con un cable de datos USB.
 
 <div className="rebot-power-gallery">
@@ -328,12 +328,12 @@ Desconecta la alimentación antes de realizar el cableado. Antes de encender el 
     <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-power-connection.jpg" alt="Power connector and cable at the base of the T701 HT" loading="lazy" />
   </figure>
   <figure className="rebot-power-gallery-item">
-    <figcaption>Botón de encendido redondo y puerto USB-C de la placa principal</figcaption>
+    <figcaption>Botón redondo de encendido y puerto USB-C de la placa principal</figcaption>
     <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-type-c-mainboard.jpg" alt="Round power button next to the mainboard and a USB data cable plugged into the USB-C port" loading="lazy" />
   </figure>
 </div>
 
-## Calibra y ejecuta el robot con el SDK T701-HT
+## Calibrar y poner en marcha el robot con el SDK T701-HT
 
 <div className="rebot-step-flow" role="list">
 
@@ -341,20 +341,9 @@ Desconecta la alimentación antes de realizar el cableado. Antes de encender el 
   <span className="rebot-step-number" aria-hidden="true">1</span>
   <div className="rebot-step-content">
 
-### Instala el SDK
+### Instalar el SDK
 
-:::info[Plataformas compatibles con la biblioteca de motores]
-
-El SDK incluye los siguientes paquetes wheel precompilados de `hightorque_robot` en `motor_whl/`.
-
-| Plataforma | Versión de la biblioteca de motores | Versiones de CPython |
-| --- | --- | --- |
-| Linux x86_64 | 1.2.0 | 3.9, 3.10, 3.11, 3.12 |
-| Linux aarch64 (ARM64) | 1.0.0 | 3.9, 3.10, 3.11, 3.12 |
-
-El siguiente ejemplo de instalación utiliza **Ubuntu 22.04 (x86_64) y Python 3.10**. Para otra combinación de la tabla, elige el archivo `.whl` que corresponda a tu arquitectura y versión de Python y, a continuación, ejecuta la comprobación del entorno que se indica más abajo.
-
-:::
+Recomendamos **Ubuntu 22.04 (x86_64) y Python 3.10**. El directorio `motor_whl/` contiene paquetes wheel de `hightorque_robot` para CPython 3.8–3.14 en Linux x86_64 y ARM64.
 
 Clona el [repositorio del SDK T701-HT](https://github.com/Seeed-Projects/reBot-Arm-T701-SDK) y entra en el directorio raíz del SDK.
 
@@ -377,14 +366,14 @@ Sigue las indicaciones para inicializar Conda. Abre una nueva terminal y vuelve 
 ```bash
 conda create -n t701-ht python=3.10 pip
 conda activate t701-ht
-python -I -m pip install ./motor_whl/hightorque_robot-1.2.0-cp310-cp310-linux_x86_64.whl
+python -I -m pip install --no-index --find-links=motor_whl hightorque_robot==6.1.1
 python -I -m pip install -r requirements.txt
 ```
 
-Ejecuta el siguiente comando para comprobar que Python puede importar las dependencias y cargar el modelo URDF. Puedes realizar esta comprobación con el robot desconectado.
+Ejecuta las pruebas sin conexión para comprobar la versión del controlador, las dependencias y el modelo del robot. Puedes dejar el robot desconectado. Continúa cuando las pruebas indiquen `OK`.
 
 ```bash
-python -I -c "import hightorque_robot, numpy, osqp, pinocchio, scipy, yaml; pinocchio.buildModelFromUrdf('T701-HT_URDF/urdf/T701-HT.urdf'); print('T701-HT environment check passed')"
+python -I tests/test_v2_offline.py
 ```
 
   </div>
@@ -394,15 +383,14 @@ python -I -c "import hightorque_robot, numpy, osqp, pinocchio, scipy, yaml; pino
   <span className="rebot-step-number" aria-hidden="true">2</span>
   <div className="rebot-step-content">
 
-### Comprueba la conexión serie
+### Comprobar la placa de comunicación
 
-El brazo izquierdo se conecta a CAN1 y el derecho a CAN2. Configura `board_serial` en `T701-HT_robot_param/serial_binding.yaml` del SDK con el número de serie USB de tu placa de comunicación. El SDK utiliza la identidad USB de la placa para encontrar los dispositivos serie actuales al iniciarse.
+La placa requiere **firmware 6.0.0 o posterior**. La instalación del controlador de Python no actualiza el firmware.
 
-Ejecuta los siguientes comandos para comprobar la asignación de ambos brazos sin abrir los puertos serie. Para comprobar un solo brazo, proporciona únicamente su archivo YAML.
+Conecta el brazo izquierdo a **CAN1** y el brazo derecho a **CAN2**. El SDK selecciona los puertos según el orden de enumeración USB. Conecta solo una placa para la primera comprobación y busca `caf1:ffff` en la salida.
 
 ```bash
-ls -l /dev/serial/by-id/
-python scripts/t701_ht_can_serial_adapter.py T701-HT_robot_param/T701-HT_left.yaml T701-HT_robot_param/T701-HT_right.yaml
+lsusb -d caf1:ffff
 ```
 
   </div>
@@ -412,9 +400,9 @@ python scripts/t701_ht_can_serial_adapter.py T701-HT_robot_param/T701-HT_left.ya
   <span className="rebot-step-number" aria-hidden="true">3</span>
   <div className="rebot-step-content">
 
-### Lee el estado de las articulaciones y la pinza
+### Leer el estado de las articulaciones y la pinza
 
-Ejecuta el script e introduce `1` para el brazo izquierdo, `2` para el derecho o `3` para ambos. Confirma que las siete articulaciones y la pinza de cada brazo seleccionado proporcionan datos de estado. Pulsa `Ctrl+C` para salir.
+Introduce `1` para el brazo izquierdo, `2` para el brazo derecho o `3` para ambos. Comprueba que las lecturas se actualicen para las siete articulaciones y la pinza de cada brazo seleccionado. Pulsa `Ctrl+C` para salir. Si aparece `无反馈` (sin respuesta), apaga el robot y comprueba el cableado antes de calibrarlo.
 
 ```bash
 python scripts/t701_ht_read_state.py
@@ -427,13 +415,16 @@ python scripts/t701_ht_read_state.py
   <span className="rebot-step-number" aria-hidden="true">4</span>
   <div className="rebot-step-content">
 
-### Establece las posiciones cero
+### Establecer las posiciones cero
 
 <div align="center">
   <img width={520} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-zero-pose.png" alt="T701-HT zero pose" loading="lazy" />
 </div>
 
-Inicia el script y selecciona el brazo. Mueve las articulaciones y la pinza a las posiciones cero deseadas y, a continuación, selecciona `3` en el menú de operaciones para sustituir las posiciones cero guardadas del brazo seleccionado por la postura actual. Selecciona `4` para moverlo a la posición cero guardada o `0` para salir.
+Ejecuta el script y selecciona el brazo. En el menú, `1` lee el estado una vez, `2` lo supervisa continuamente y `0` sale.
+
+- **Establecer cero (`3`)**. Primero coloca las articulaciones y la pinza como se muestra. Esto sobrescribe las posiciones cero guardadas con la postura actual.
+- **Volver a cero (`4`)**. Primero despeja la trayectoria. El brazo se moverá a las posiciones cero guardadas.
 
 ```bash
 python scripts/t701_ht_set_zero.py
@@ -446,13 +437,13 @@ python scripts/t701_ht_set_zero.py
   <span className="rebot-step-number" aria-hidden="true">5</span>
   <div className="rebot-step-content">
 
-### Ejecuta las demostraciones
+### Ejecutar las demostraciones
 
 :::warning[Antes de ejecutar las demostraciones]
-Verifica las posiciones cero de las articulaciones, retira cualquier carga y despeja el rango de movimiento de los brazos. En la primera ejecución, comienza con un solo brazo. Sujeta el brazo al iniciar y detener la demostración de compensación de gravedad.
+Verifica las posiciones cero de las articulaciones, retira cualquier carga y despeja el rango de movimiento de los brazos. Comienza con un solo brazo en la primera ejecución. Sujeta el brazo al iniciar y detener la demostración de compensación de gravedad.
 :::
 
-Entra en el directorio `scripts`. Después de iniciar una demostración, introduce `1` para el brazo izquierdo, `2` para el derecho o `3` para ambos.
+Entra en el directorio `scripts`. Después de iniciar una demostración, introduce `1` para el brazo izquierdo, `2` para el brazo derecho o `3` para ambos.
 
 ```bash
 cd scripts
@@ -460,19 +451,17 @@ cd scripts
 
 #### Compensación de gravedad
 
-La demostración aplica `0.8 × G(q)` como par de prealimentación MIT para facilitar el movimiento manual del brazo. Las ganancias `Kp` y `Kd` de las articulaciones y el par de la pinza son cero.
+La demostración aplica la compensación de gravedad `G(q)` dentro de los límites de par de las articulaciones para que puedas mover el brazo más fácilmente con la mano.
 
 ```bash
 python t701_ht_gravity_compensation.py
 ```
 
-La demostración aplica los límites de par configurados para las articulaciones. Pulsa `Ctrl+C` para detener los motores.
+Sujeta el brazo y pulsa `Ctrl+C` para detener los motores.
 
-Para el control de cinco parámetros de un solo motor, la retroalimentación de estado y la parada con retorno a cero, consulta [SDK de control MIT](https://wiki.seeedstudio.com/es/rebot_t701_ht_control_mit/).
+Para ver más ejemplos, consulta [Cinemática y control por teclado con Pinocchio](https://wiki.seeedstudio.com/es/rebot_t701_ht_pinocchio/) y [Teleoperación con realidad virtual](https://wiki.seeedstudio.com/es/rebot_t701_ht_vr/).
 
-Consulta [T701 HT con Pinocchio](https://wiki.seeedstudio.com/es/rebot_t701_ht_pinocchio/) para ver comprobaciones de cinemática directa e inversa, trayectorias cartesianas y ejemplos de control mediante teclado.
-
-Para temas, servicios, acciones de trayectoria, RViz2 y simulación cinemática de ROS 2, consulta [SDK de ROS 2](https://wiki.seeedstudio.com/es/rebot_t701_ht_ros2/). Instala ese SDK por separado siguiendo sus propias instrucciones.
+Para obtener información sobre temas, servicios, acciones de trayectoria, RViz2 y simulación cinemática de ROS 2, consulta [SDK de ROS 2](https://wiki.seeedstudio.com/es/rebot_t701_ht_ros2/). Instala ese SDK por separado siguiendo sus propias instrucciones.
 
   </div>
 </div>
@@ -481,6 +470,6 @@ Para temas, servicios, acciones de trayectoria, RViz2 y simulación cinemática 
 
 ## Solución de problemas
 
-- **No se encontró ningún puerto serie.** Confirma que el robot esté encendido y que el cable de datos USB esté conectado al puerto USB-C de la placa principal; después, ejecuta `ls -l /dev/serial/by-id/` de nuevo.
-- **Falta la interfaz USB correspondiente.** Comprueba que `board_serial` coincida con la placa conectada y que el brazo izquierdo use CAN1 y el derecho use CAN2.
-- **Permiso denegado.** En Ubuntu, comprueba que tu usuario tenga acceso de lectura y escritura al dispositivo serie a través del grupo `dialout`.
+- **`lsusb` no muestra ningún resultado**. Comprueba la alimentación de la placa y el cable de datos USB-C. Verifica que el firmware sea la versión 6.0.0 o posterior.
+- **No se reciben datos de las articulaciones**. Apaga el equipo antes de comprobar las conexiones de los brazos izquierdo y derecho a CAN1 y CAN2. Enciéndelo y lee los datos de cada brazo por separado.
+- **Permiso denegado para el puerto serie**. Ejecuta `groups` para comprobar si perteneces al grupo `dialout`. Cierra sesión y vuelve a iniciarla después de unirte al grupo.

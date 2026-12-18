@@ -1,5 +1,5 @@
 ---
-description: 本文将引导你快速上手 reTerminal D1001。
+description: 本文将指导您快速上手 reTerminal D1001。
 title: reTerminal D1001 入门指南
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp
 slug: /getting_started_with_reterminal_d1001
@@ -26,65 +26,100 @@ import TabItem from '@theme/TabItem';
     </a>
 </div><br />
 
+:::note 硬件版本 V2.0
+reTerminal D1001 正在过渡到 V2.0 硬件版本，该版本将 ESP32-P4 更新为 **ESP32-P4NRW32X（芯片版本 v3.2）**，并新增 **BQ27220 电池电量计**。ESP32-C6 无线平台、8 英寸触摸显示屏、摄像头和音频架构保持不变。详情请参阅[硬件版本 V2.0](#硬件版本-v20)和[电池电量计（V2.0）](#电池电量计-v20)。
+:::
+
 ## 产品介绍
 
 ### 概述
-reTerminal D1001 是一款由乐鑫最新高性能 **ESP32-P4** 芯片驱动的智能大屏交互终端。面向需要高性能图形显示、视频处理和语音交互的 AIoT 应用场景，它依托 ESP32-P4 强大的 400MHz 双核 RISC-V 处理器和丰富的多媒体外设接口，能够轻松应对复杂的边缘计算和多媒体任务。
+reTerminal D1001 是一款搭载乐鑫最新高性能 **ESP32-P4** 芯片的智能大屏交互终端。它专为需要高性能图形显示、视频处理和语音交互的 AIoT 应用场景而设计，借助 ESP32-P4 强大的 400MHz 双核 RISC-V 处理器和丰富的多媒体外设接口，轻松应对复杂的边缘计算和多媒体任务。
 
 ### 核心特性
-*   **强劲算力驱动丰富界面**：基于 ESP32-P4，这是一颗带有 32 MB PSRAM 的 32 位 RISC-V 双核处理器，为图形丰富的界面、流畅的实时交互以及更多边缘应用提供所需性能。
-*   **集成无线连接**：板载 ESP32-C6 提供无线通信，支持 Wi-Fi 6、Bluetooth 5 (LE) 和 802.15.4（Zigbee/Thread/Matter）。主处理器通过 SDIO 接口与连接子系统通信，为互联设备和物联网应用提供可靠的无线网络能力。
-*   **面向现场的蜂窝扩展能力**：内置支持 USB 2.0 信号的 mPCIe 插槽，可实现无缝 4G LTE 连接，在远程环境中提供可靠网络。非常适合现场部署、远程监控以及需要稳定无线通信的常在线边缘应用。
-*   **8 英寸触控显示与丰富 HMI 支持**：8 英寸 800 × 1280 电容式 LCD 显示屏，通过 MIPI-DSI 驱动，支持横竖屏模式，为构建精美仪表盘、智能控制面板以及其他以 UI 为中心的嵌入式设备提供充足空间。
-*   **用于视觉开发的摄像头接口**：配备基于 SC2356 传感器的 MIPI-CSI 摄像头，支持最高 1600 × 1200@30 fps，开箱即可用于图像采集、实时预览和嵌入式视觉开发。
-*   **语音与音频能力**：双麦克风与内置扬声器支持语音输入、声音采集与播放。借助 ES7210 音频 ADC 提供的回声消除功能，为 AI 助手和语音应用带来更清晰的语音采集效果。
+*   **强大处理能力，支持丰富界面**：设备搭载 ESP32-P4 32 位双核 RISC-V 处理器和 32 MB PSRAM，可为图形丰富的界面、流畅的实时交互及更多边缘应用提供所需性能。
+*   **集成无线连接**：板载 ESP32-C6 提供无线通信功能，支持 Wi-Fi 6、蓝牙 5（LE）和 802.15.4（Zigbee/Thread/Matter）。主处理器通过 SDIO 接口与连接子系统通信，为联网设备和物联网应用提供可靠的无线网络连接。
+*   **适用于现场部署的蜂窝网络扩展**：设备内置支持 USB 2.0 信号的 mPCIe 插槽，可无缝接入 4G LTE，为偏远环境提供可靠的网络连接。它非常适合现场部署、远程监控以及需要稳定无线通信的持续联网边缘应用。
+*   **支持丰富人机交互的 8 英寸触摸显示屏**：8 英寸 800 × 1280 电容式 LCD 显示屏通过 MIPI-DSI 驱动，支持纵向和横向模式，为构建精美的仪表盘、智能控制面板及其他注重用户界面的嵌入式设备提供充足空间。
+*   **用于视觉开发的摄像头接口**：平台配备基于 SC2356 传感器的 MIPI-CSI 摄像头，最高支持 1600 × 1200 分辨率、30 fps 帧率，开箱即可用于图像采集、实时预览和嵌入式视觉开发。
+*   **语音和音频功能**：双麦克风和内置扬声器支持语音输入、声音采集和播放。借助 ES7210 音频 ADC 支持的回声消除功能，系统可为 AI 助手和语音应用提供更清晰的语音采集效果。
 
 ### 硬件规格
 
 | 类别 | 参数 | 描述 |
 | :--- | :--- | :--- |
-| **基础** | 处理器 | ESP32-P4NRW32，带 32MB PSRAM |
+| **基本信息** | 处理器 | ESP32-P4NRW32（V1.0）/ ESP32-P4NRW32X，芯片版本 v3.2（V2.0），配备 32MB PSRAM |
 | | 无线 SoC | ESP32-C6 |
-| | 存储 | 32MB QSPI Flash，支持 Micro SD 卡 |
-| **显示** | 尺寸 | 8” |
+| | 存储 | 32MB QSPI 闪存，支持 Micro SD 卡 |
+| **显示屏** | 尺寸 | 8 英寸 |
 | | 分辨率 | 800×1280 |
-| | 亮度 (cd/㎡) | 250 |
-| | 最佳可视角 (O’Clock) | 全视角 |
+| | 亮度（cd/㎡） | 250 |
+| | 最佳视角（时钟方向） | 全视角 |
 | | 接口 | MIPI-DSI |
 | | 驱动 IC | 9365DA-H3 |
-| | 触控类型 | 电容触控 |
-| | 触控 IC | GSL3670 |
-| | 方向 | 支持竖屏/横屏旋转 |
+| | 触摸类型 | 电容式触摸 |
+| | 触摸 IC | GSL3670 |
+| | 方向 | 支持纵向/横向旋转 |
 | **摄像头** | 传感器 | SC2356 |
-| | 有效像素阵列 | 1608×1208 |
+| | 有效阵列尺寸 | 1608×1208 |
 | | 最大帧率 | (1600*1200)30fps 10bit |
 | | 接口 | MIPI-CSI |
 | **音频** | 麦克风 | 双麦克风 |
 | | 扬声器 | 2W@8Ω NS4150B |
-| | 音频 IC | Codec: ES8311 <br /> Audio ADC: ES7210 |
-| **无线通信** | Wi-Fi | Wi-Fi 6 (2.4GHz) |
-| | BLE | Bluetooth 5 (LE) |
-| | 蜂窝网络 | Mini-PCIe 4G（可选） |
+| | 音频 IC | 编解码器：ES8311 <br /> 音频 ADC：ES7210 |
+| **无线通信** | Wi-Fi | Wi-Fi 6（2.4GHz） |
+| | BLE | 蓝牙 5（LE） |
+| | 蜂窝网络 | 用于 4G 的 Mini-PCIe（可选） |
 | | 天线 | 板载天线和外置天线 |
 | **电源** | 电池 | 2500mAh |
+| | 电池监测 | 开关式 ADC VBAT 分压器（V1.0）/ 配备 10 mΩ 分流电阻和 NTC 的 BQ27220 电量计（V2.0） |
 | | 电源输入 | USB Type-C 5V |
 | **其他** | RTC | PCF8563T（支持定时中断唤醒） |
-| | 运动传感器 | LSM6DS3TR 六轴 |
+| | 运动传感器 | LSM6DS3TR 六轴传感器 |
 
-### 硬件总览
+### 硬件版本 V2.0
+
+V2.0 硬件版本将 ESP32-P4 更新为 **ESP32-P4NRW32X（芯片版本 v3.2）**，并新增电池电量计支持。ESP32-C6FH4 无线平台、显示屏、摄像头和音频架构保持不变。
+
+| 部分 | V2.0 变更 |
+| :--- | :--- |
+| 主处理器 | 更新为 ESP32-P4NRW32X，芯片版本 v3.2。 |
+| 处理器电源 | 调整 Pin54（VDD_HP_1）和 Pin77（VDD_DCDCC），包括局部去耦。 |
+| DC-DC 反馈 | 安装反馈网络元件：R11/R12 = 499 kΩ，1%；C15 = 22 pF。 |
+| 电池监测 | 将开关式 ADC VBAT 分压器替换为 BQ27220 电量计。 |
+| 电流检测 | 新增 10 mΩ 分流电阻（R142）。 |
+| 电池温度 | 新增 NCP15XH103F03RC NTC，连接至电量计的 BIN 输入端。 |
+| 电量计接口 | BQ27220 的 SDA/SCL 连接至共享 I²C 总线上的 GPIO20/GPIO21。 |
+| 摄像头时钟 | 更新 X5 封装；功能无变化。 |
+| 设计文档 | 更新框图、I²C 树和电源树。 |
+
+**集成说明：**电量计与音频编解码器、RTC、IMU 和 I/O 扩展器共享主 I²C 总线。在 V2.0 中，其 GPOUT 信号引出至测试点 TP28，未直接连接至 ESP32-P4 的 GPIO。
+
+### 电池电量计（V2.0）
+
+- **电量计**：BQ27220（U4，BQ27220YZFR）。
+- **电流检测**：10 mΩ 分流电阻 R142。
+- **电池温度**：NCP15XH103F03RC NTC（R143），连接至电量计的 BIN 输入端。
+- **总线和引脚**：电量计通过 **GPIO20（SDA）** 和 **GPIO21（SCL）** 连接至主 I²C 总线。同一总线还连接 ES8311、ES7210、PCF8563、LSM6DS3TR-C 和 I/O 扩展器，因此它并非电量计专用总线。
+- **中断**：GPOUT 仅引出至测试点 TP28，在 V2.0 中未连接至 ESP32-P4 的 GPIO。
+
+:::note
+电量计驱动初始化、电池参数配置以及低电量警告和关机行为等固件端细节取决于软件版本。有关支持的行为，请参阅固件仓库。
+:::
+
+### 硬件概览
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/hardware.webp" style={{width:800, height:'auto'}}/></div>
 
 ### 应用场景
-*   **智能家居中控**：一体化 HMI 设备，用于管理照明、安全与家庭自动化系统。
-*   **可视对讲系统**：用于智能门禁、门铃和安防出入口的实时可视通信。
-*   **交互式 AI 助手**：支持语音的智能屏幕，提供直观的视觉反馈和灵敏的控制体验。
-*   **工业数据看板**：用于实时设备监控和商业数据可视化的专业监控终端。
-*   **边缘视觉终端**：适用于图像采集、扫码以及交互式零售自助终端的紧凑型解决方案。
+*   **智能家居中央枢纽**：用于管理照明、安防和家庭自动化系统的一体化人机交互设备。
+*   **视频对讲系统**：为智能门禁、门铃和安全访问提供实时可视通信。
+*   **交互式 AI 助手**：支持语音的智能显示设备，提供直观的视觉反馈和灵敏的控制。
+*   **工业数据仪表盘**：用于实时设备跟踪和商业数据可视化的专业监控终端。
+*   **边缘视觉终端**：适用于图像采集、扫描和交互式零售自助终端的紧凑型解决方案。
 
 
-## ESP-IDF 入门
+## ESP-IDF 入门指南
 
-本节将引导你完成开发环境的搭建，并运行出厂演示固件，体验 reTerminal D1001 的强大功能。
+本节将指导您搭建开发环境并运行出厂演示固件，体验 reTerminal D1001 的强大功能。
 
 ### 配置 ESP-IDF 开发环境
 
@@ -92,28 +127,28 @@ reTerminal D1001 是一款由乐鑫最新高性能 **ESP32-P4** 芯片驱动的�
 
 使用乐鑫最新的跨平台安装工具 **ESP-IDF Installation Manager**。
 
-1.  **下载 ESP-IDF**：访问 [ESP-IDF Installation Manager 下载页面](https://dl.espressif.cn/dl/eim/)，选择 **Offline Installer** 选项卡，选择 **Windows** 版本（推荐 v5.4.2+），点击 **Download** 获取 `.zst` 和 `.exe` 两个文件。
+1.  **下载 ESP-IDF**：访问 [ESP-IDF Installation Manager 下载页面](https://dl.espressif.cn/dl/eim/)，选择 **Offline Installer** 选项卡，选择 **Windows** 版本（推荐 v5.4.2 或更高版本），然后点击 **Download**，下载 `.zst` 和 `.exe` 文件。
 
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/1.png" style={{width:600, height:'auto'}}/></div>
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/2.png" style={{width:600, height:'auto'}}/></div>
 
-2.  **从离线包安装**：运行安装程序（`eim-gui-windows-x64.exe`），选择 **Install from archive**（会自动检测离线安装包），选择安装路径（推荐使用默认路径，避免中文字符或空格），然后点击 **Start Installation**。
+2.  **从归档文件安装**：运行安装程序（`eim-gui-windows-x64.exe`），选择 **Install from archive**（离线安装包将被自动检测），选择安装路径（推荐使用默认路径；避免使用中文字符或空格），然后点击 **Start Installation**。
 
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/3.png" style={{width:800, height:'auto'}}/></div>
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/4.png" style={{width:800, height:'auto'}}/></div>
-3.  **完成安装**：安装完成后，点击 **Install Driver** 以完成配置。
+3.  **完成安装**：安装结束后，点击 **Install Driver** 完成设置。
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/0_5.png" style={{width:800, height:'auto'}}/></div>
 
-**步骤 2. 安装 Visual Studio Code 与 ESP-IDF 扩展**
+**步骤 2. 安装 Visual Studio Code 和 ESP-IDF 扩展**
 
 1.  下载并安装 [Visual Studio Code](https://code.visualstudio.com/)。
-    *   安装过程中，建议勾选 **"Add 'Open with Code' action to Windows Explorer file context menu"**，以便快速从资源管理器中打开项目文件夹。
+    *   安装过程中，建议勾选 **"Add 'Open with Code' action to Windows Explorer file context menu"**，以便快速打开项目文件夹。
 2.  打开 VS Code，点击侧边栏中的 **Extensions** 图标（或使用 `Ctrl + Shift + X`）打开扩展视图。
-3.  在搜索框中输入 `ESP-IDF`，找到 **ESP-IDF** 扩展并点击 **Install** 安装。
+3.  在搜索框中输入 `ESP-IDF`，找到 **ESP-IDF** 扩展，然后点击 **Install**。
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/5.png" style={{width:600, height:'auto'}}/></div>
 
 ### 获取固件仓库
-从 GitHub 下载官方 reTerminal D1001 仓库。
+从 GitHub 下载 reTerminal D1001 官方仓库。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/6.png" style={{width:800, height:'auto'}}/></div>
 
@@ -123,12 +158,12 @@ reTerminal D1001 是一款由乐鑫最新高性能 **ESP32-P4** 芯片驱动的�
 </a>
 </div>
 
-### 编译并烧录演示固件
-1.  **打开项目**：使用 VS Code 打开克隆得到的 `reTerminal-D1001` 文件夹。
+### 构建并烧录演示固件
+1.  **打开项目**：使用 VS Code 打开克隆的 `reTerminal-D1001` 文件夹。
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/7.png" style={{width:600, height:'auto'}}/></div>
 
     :::tip
-    请务必打开项目中的 `examples/factory_firmware` 目录。直接打开根目录可能会导致编译失败。
+    请务必打开项目中的 `examples/factory_firmware` 目录。打开根目录可能导致编译失败。
     :::
 
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/8.png" style={{width:800, height:'auto'}}/></div>
@@ -136,20 +171,20 @@ reTerminal D1001 是一款由乐鑫最新高性能 **ESP32-P4** 芯片驱动的�
     *   在 VS Code 底部状态栏中，将目标芯片选择为 `esp32p4`。
     *   或在终端中运行：`idf.py set-target esp32p4`。
 3.  **选择烧录模式**：
-    *   在烧录前选择正确的烧录模式。
+    *   烧录前请选择正确的烧录模式。
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/uart.jpg" style={{width:800, height:'auto'}}/></div>
-4.  **编译、烧录并监视串口**：
-    *   通过 USB Type-C 将设备连接到电脑。
-    *   点击 VS Code 状态栏中的 **"Flash"（火焰图标）** 按钮，一键完成编译、烧录并启动串口监视。
+4.  **构建、烧录并监视**：
+    *   通过 USB Type-C 将设备连接到计算机。
+    *   点击 VS Code 状态栏中的 **"Flash"（火焰图标）**按钮，一步完成构建、烧录并启动监视器。
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/9.jpg" style={{width:800, height:'auto'}}/></div>
 
 ### 体验演示功能
-固件烧录成功后，设备会自动重启。你可以按如下方式与设备交互：
+固件烧录成功后，设备将自动重启。您可以通过以下方式与设备交互：
 
-*   **电源与屏幕控制**：长按绿色按键超过 3 秒开机。短按按键可关闭屏幕，再次短按可点亮屏幕。
-*   **流畅的 UI 交互**：体验顺滑的滑动切换和应用启动动画。
+*   **电源和屏幕控制**：长按绿色按钮超过 3 秒即可开机。短按按钮关闭屏幕，再次短按即可唤醒屏幕。
+*   **流畅的界面交互**：体验流畅的滑动过渡和应用启动动画。
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/UI.gif" style={{width:300, height:'auto'}}/></div>
-*   **摄像头预览**：打开 Camera App 查看实时画面。
+*   **摄像头预览**：打开摄像头应用，查看实时画面。
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/10.jpg" style={{width:300, height:'auto'}}/></div>
 *   **传感器演示**：旋转设备以观察屏幕自动旋转效果，或查看其他传感器数据。
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/sensor.gif" style={{width:300, height:'auto'}}/></div>
@@ -158,19 +193,19 @@ reTerminal D1001 是一款由乐鑫最新高性能 **ESP32-P4** 芯片驱动的�
 ## 资源
 
 *   **硬件文档**：
-    *   [reTerminal D1001 主板 V1.0 原理图和 PCB](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/reTerminal_D1001_main_board_V1.0_SCH&PCB_260715.zip)
-    *   [ reTerminal D1001 原理图（PDF）](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/reTerminal_D1001_260715.pdf)
-    *   [外观整体 3D 模型 STP 文件](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/D1001_asm.stp)
+    *   [reTerminal D1001 主板 V1.0 原理图和 PCB ](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/reTerminal_D1001_main_board_V1.0_SCH&PCB_260715.zip)
+    *   [ reTerminal D1001 原理图（PDF） ](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/reTerminal_D1001_260715.pdf)
+    *   [外观整体三维模型 STP 文件](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/D1001_asm.stp)
 *   **数据手册**：
     *   [ESP32-P4NRW32 数据手册](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/Espressif_ESP32-P4NRW32_Datasheet.pdf)
     *   [ESP32-C6 数据手册](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/esp32-c6_datasheet_en.pdf)
     *   [显示屏数据手册（GJX080C13-31BY）](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/GangJingXin_GJX080C13-31BY_Datasheet.pdf.pdf)
     *   [IMU 传感器数据手册（LSM6DS3TR）](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/ST_LSM6DS3TR_Datasheet.pdf)
-    *   [摄像头模组数据手册（SC2356）](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/ZD2481-D1001-V2.0_Datasheet.pdf)
+    *   [摄像头模块数据手册（SC2356）](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/ZD2481-D1001-V2.0_Datasheet.pdf)
 
 ## 技术支持与产品讨论
 
-感谢您选择我们的产品！我们将为您提供多种支持，确保您在使用我们产品的过程中尽可能顺畅。我们提供多种沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们致力于为您提供多种支持，确保您尽可能顺畅地使用我们的产品。我们提供多个沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

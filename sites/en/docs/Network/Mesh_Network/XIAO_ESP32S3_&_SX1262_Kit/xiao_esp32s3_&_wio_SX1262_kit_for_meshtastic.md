@@ -8,7 +8,7 @@ last_update:
   date: 12/01/2026
   author: Advent Jiang
 createdAt: '2024-10-09'
-updatedAt: '2026-09-18'
+updatedAt: '2026-12-01'
 url: https://wiki.seeedstudio.com/xiao_esp32s3_&_wio_SX1262_kit_for_meshtastic/
 ---
 

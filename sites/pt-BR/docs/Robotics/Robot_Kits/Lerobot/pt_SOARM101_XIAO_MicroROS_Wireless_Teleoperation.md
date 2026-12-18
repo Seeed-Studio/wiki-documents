@@ -1,7 +1,9 @@
 ---
 description: Crie uma conexão sem fio de baixa latência para teleoperação ROS 2 de um seguidor SO-ARM101 usando o adaptador de servos de barramento XIAO ESP32-C3 e micro-ROS via UDP por Wi-Fi.
-title: Teleoperação sem fio do SO-Arm com XIAO
+title: Teleoperação sem fio do SO-101 com XIAO
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - SO-ARM101
   - XIAO ESP32-C3
   - micro-ROS

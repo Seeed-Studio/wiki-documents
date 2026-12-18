@@ -1,15 +1,15 @@
 ---
-description: 在 Seeed Studio LoRa Mesh 设备上探索基于 Zephyr 的 MeshCore 固件 ZephCore。
+description: 在 Seeed Studio LoRa 网状网络设备上探索基于 Zephyr 的 MeshCore 固件 ZephCore。
 title: Zephyr 开发
 keywords:
   - ZephCore
   - Zephyr RTOS
   - MeshCore
-  - LoRa mesh
-image: https://files.seeedstudio.com/wiki/SenseCAP/zephcore/Zephcorephoto.png" 
+  - LoRa 网状网络
+image: https://files.seeedstudio.com/wiki/SenseCAP/zephcore/Zephcorephoto.png"
 slug: /zephcore_getting_started_x1
 sku: 100087698
-sidebar_position: 3
+sidebar_position: 5
 last_update:
   date: 11/24/2026
   author: Michelle Huang

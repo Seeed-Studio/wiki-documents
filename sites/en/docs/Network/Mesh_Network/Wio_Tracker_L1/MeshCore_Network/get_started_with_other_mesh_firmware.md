@@ -8,10 +8,10 @@ slug: /get_started_with_other_mesh_firmware
 sku: 114993648,114993649,114993653,114993654
 sidebar_position: 3
 last_update:
-  date: 10/26/2026
+  date: 12/15/2026
   author: Advent Jiang
 createdAt: '2026-02-28'
-updatedAt: '2026-10-26'
+updatedAt: '2026-12-15'
 url: https://wiki.seeedstudio.com/get_started_with_other_mesh_firmware/
 ---
 
@@ -514,6 +514,14 @@ If you want to restore to the default settings, you can do the factory reset. Th
 - **RSSI** is determined jointly by the device and its surrounding environment. A normal device usually operates above -110 dBm. A device with an RSSI lower than -115 dBm is considered to have poor performance.
 
     To achieve the best signal effect, please use the device in an open, unobstructed area with minimal interference for use.
+
+### Why can't a node receive my messages?
+
+A one-way result alone does not prove a hardware fault. Check the following:
+
+- **Same settings**: both devices use the same LoRa region and radio settings.
+- **Both directions**: private messages require each device to receive the other's Advert. Send an Advert from each device.
+- **Ping**: if **Ping** is available, a successful Ping confirms a round trip.
 
 ### Compatible Antenna
 

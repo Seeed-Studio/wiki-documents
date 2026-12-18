@@ -17,6 +17,9 @@ translation:
 last_update:
   date: 12/03/2026
   author: liujunjie
+createdAt: '2026-11-27'
+url: https://wiki.seeedstudio.com/rebot_t701_ht_ros2/
+updatedAt: '2026-12-03'
 ---
 
 import '/src/css/rebot-wiki-style.css';

@@ -355,6 +355,76 @@ const sidebars = {
         },
         {
           type: 'category',
+          label: 'Desenvolvimento full-stack de robôs móveis',
+          collapsed: true,
+          items: [
+            { type: 'doc', id: 'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/pt_Mobile_Robot_Full_Stack_Course_index', label: 'Visão geral do curso' },
+            {
+              type: 'category', label: 'M01 Plataforma e ambiente de desenvolvimento', items: [
+                { type: 'doc', id: 'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M01-Platform-and-Dev-Environment/pt_1.1_Hardware_Platform_Overview', label: '1.1 Plataforma de hardware e interfaces do reComputer' },
+                { type: 'doc', id: 'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M01-Platform-and-Dev-Environment/pt_1.2_System_Flashing_and_Basic_Configuration', label: '1.2 Gravação do JetPack e configuração básica' },
+                { type: 'doc', id: 'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M01-Platform-and-Dev-Environment/pt_1.3_Installation_of_Common_Tools', label: '1.3 Instalação e configuração de softwares básicos' },
+                { type: 'doc', id: 'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M01-Platform-and-Dev-Environment/pt_1.4_Getting_Started_with_ROS2_Humble', label: '1.4 Primeiros passos com ROS 2 Humble' },
+              ],
+            },
+            {
+              type: 'category', label: 'M02 Fundamentos de sistemas de visão', items: [
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M02-Fundamentals-of-Vision-Systems/pt_2.1_GMSL2_Automotive-Grade_Multi-Camera_Integration',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M02-Fundamentals-of-Vision-Systems/pt_2.2_Depth_Cameras_and_3D_Visual_Perception',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M02-Fundamentals-of-Vision-Systems/pt_2.3_Camera_Calibration',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M02-Fundamentals-of-Vision-Systems/pt_2.4_Multi-Camera_BEV_Stitching',
+              ],
+            },
+            {
+              type: 'category', label: 'M03 LiDAR e fusão de múltiplos sensores', items: [
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M03-LiDAR-and-Multi-Sensor-Fusion/pt_3.1_LiDAR_Integration_and_Point_Cloud_Preprocessing',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M03-LiDAR-and-Multi-Sensor-Fusion/pt_3.2_IMU_GNSS_and_CAN-FD_Integration',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M03-LiDAR-and-Multi-Sensor-Fusion/pt_3.3_Multi-Sensor_Time_Synchronization_and_Spatial_Alignment',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M03-LiDAR-and-Multi-Sensor-Fusion/pt_3.4_EKF_and_State_Estimation',
+              ],
+            },
+            {
+              type: 'category', label: 'M04 Visão por IA e aceleração na borda', items: [
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M04-AI-Vision-And-Edge-Acceleration/pt_4.1_YOLO_Object_Detection_and_TensorRT_Deployment',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M04-AI-Vision-And-Edge-Acceleration/pt_4.2_Multi-Object_Tracking',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M04-AI-Vision-And-Edge-Acceleration/pt_4.3_Semantic_Segmentation_and_Drivable_Area_Analysis',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M04-AI-Vision-And-Edge-Acceleration/pt_4.4_Isaac_ROS_FoundationPose_and_Acceleration',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M04-AI-Vision-And-Edge-Acceleration/pt_4.5_Native_FoundationPose_6D_Pose',
+              ],
+            },
+            {
+              type: 'category', label: 'M05 Reconstrução 3D e SLAM', items: [
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M05-3D-Reconstruction-and-SLAM/pt_5.1_Motion_Estimation_VO_VIO_LIO',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M05-3D-Reconstruction-and-SLAM/pt_5.2_Complete_SLAM_Loop_Closure_and_Optimization',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M05-3D-Reconstruction-and-SLAM/pt_5.3_3D_Geometric_Mapping_Point_Cloud_to_Dense_Reconstruction',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M05-3D-Reconstruction-and-SLAM/pt_5.4_Semantic_Mapping_From_Geometry_to_Scene_Understanding',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M05-3D-Reconstruction-and-SLAM/pt_5.5_Map_Management_Relocalization_and_Navigation_Interface',
+              ],
+            },
+            {
+              type: 'category', label: 'M06 Localização, navegação e planejamento de trajetória', items: [
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M06-Localization-Navigation-and-Path-Planning/pt_6.1_Nav2_Setup_and_Configuration',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M06-Localization-Navigation-and-Path-Planning/pt_6.2_Global_and_Local_Path_Planning',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M06-Localization-Navigation-and-Path-Planning/pt_6.3_Dynamic_Obstacle_Avoidance_and_Pedestrian_Prediction',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M06-Localization-Navigation-and-Path-Planning/pt_6.4_Multi-Robot_Collaboration_and_Formation_Navigation',
+              ],
+            },
+            {
+              type: 'category', label: 'M07 Navegação por visão e linguagem', items: [
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M07-Vision-Language-Navigation/pt_7.1_VLN_Fundamentals',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M07-Vision-Language-Navigation/pt_7.2_Semantic_Grounding_and_Learned_VLN',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M07-Vision-Language-Navigation/pt_7.3_From_Navigation_Prediction_to_Closed_Loop_Control',
+              ],
+            },
+            {
+              type: 'category', label: 'M08 Gimbal e visão ativa', items: [
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M08-PTZ-and-Active-Vision/pt_8.1_Gimbal_Motor_Control_and_Active_Target_Tracking',
+              ],
+            },
+          ],
+        },
+        {
+          type: 'category',
           label: 'Análises técnicas aprofundadas',
           collapsed: true,
           collapsible: true,
@@ -540,6 +610,7 @@ const sidebars = {
             'Edge/NVIDIA_Jetson/Application/Physical_AI/pt_Fine_tune_GR00T_N1.6_for_LeRobot_SO_Arm_and_Deploy_on_AGX_Orin',
             'Edge/NVIDIA_Jetson/Application/Physical_AI/pt_Fine_tune_GR00T_N1.7_for_reBot_Arm_and_Deploy_on_Robotics_J601',
             'Edge/NVIDIA_Jetson/Application/Physical_AI/pt_Deploy_Full_Weight_GR00T_N1_7_TensorRT_on_AGX_Orin',
+            'Edge/NVIDIA_Jetson/Application/Physical_AI/pt_Accelerate_Pi05_with_FlashRT_on_reComputer_J501',
             'Edge/NVIDIA_Jetson/Application/Physical_AI/pt_J501_Mini_StarAI_Viola_Fruit_Sorting',
             'Edge/NVIDIA_Jetson/Application/Physical_AI/pt_Control_SoArm_by_OpenClaw_on_Jetson_Thor',
             'Edge/NVIDIA_Jetson/Application/Physical_AI/pt_Control_reBot_Arm_by_NemoClaw_on_Jetson_Thor',

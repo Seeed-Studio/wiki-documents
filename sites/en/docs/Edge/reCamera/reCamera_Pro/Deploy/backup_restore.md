@@ -16,7 +16,7 @@ last_update:
   author: yylin
 url: https://wiki.seeedstudio.com/recamera_pro_backup_restore/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # Back Up and Restore Configuration
