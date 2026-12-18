@@ -11,7 +11,7 @@ keywords:
 image: https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/HardwareDiagram729.png
 sku: 100087698
 slug: /meshtracker_x1_lr2021_esphome_meshtastic
-sidebar_position: 2
+sidebar_position: 1
 last_update:
   date: 12/15/2026
   author: Michelle
