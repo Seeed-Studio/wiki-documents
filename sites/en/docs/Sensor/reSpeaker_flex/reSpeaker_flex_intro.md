@@ -228,11 +228,24 @@ To ensure optimal voice pickup performance and proper operation of the audio alg
 
 The reset (RST) button provides a hardware reset for the reSpeaker Flex when pressed, it restarts the chip and reinitializes the system from the very beginning, just like a full power cycle.
 
-#### Speaker connection
+#### Speaker Connection
+
+The reSpeaker Flex provides two audio output interfaces:
+
+- **JST Speaker Connector:** For connecting a passive speaker.
+- **3.5mm Audio Output:** For connecting headphones or active speakers.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/speaker-connection .jpg" alt="pir" width={600} height="auto" /></p>
 
-Here you can see how to connect speakers using either the 3.5mm AUX headphone jack or the onboard JST speaker interface, depending on your audio output preference.
+:::note
+
+**How to Use Acoustic Echo Cancellation (AEC)**
+
+To use AEC, we recommend connecting your speaker to either the onboard JST speaker connector or the 3.5mm audio output. Send the playback audio to the reSpeaker Flex via USB or I2S.
+
+With this setup, the reSpeaker Flex uses the playback audio as the AEC reference signal to reduce acoustic echoes picked up by the microphones. **No additional reference signal connection is required.**
+
+:::
 
 #### FPC Connection
 
