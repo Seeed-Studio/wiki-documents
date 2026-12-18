@@ -1,11 +1,11 @@
 ---
-description: Este wiki proporciona una introducción completa a las características de hardware y al uso de las interfaces de la placa portadora reComputer Jetson Robotics J501. Cubre especificaciones detalladas, módulos compatibles, instrucciones de configuración y guías prácticas para usar varias interfaces como ranuras duales M.2 Key M, Ethernet 10GbE + 4x 1GbE, USB 3.0, cuatro interfaces CAN (2 nativas + 2 SPI-a-CAN), UART, DI/DO, I2S y expansión de cámara GMSL2, ayudando a los usuarios a comenzar rápidamente con el desarrollo de robótica en la plataforma J501.
-title: Flashear Jetpack && Uso de interfaces
+description: Esta wiki ofrece una introducción completa a las características de hardware y al uso de las interfaces de la placa portadora reComputer Jetson Robotics J501. Incluye especificaciones detalladas, módulos compatibles, instrucciones de configuración y guías prácticas para utilizar diversas interfaces, como dos ranuras M.2 Key M, Ethernet 10GbE + 4x 1GbE, USB 3.0, cuatro interfaces CAN (2 nativas + 2 SPI a CAN), UART, DI/DO, I2S y expansión para cámaras GMSL2, lo que ayuda a los usuarios a iniciarse rápidamente en el desarrollo de robótica en la plataforma J501.
+title: Flasheo de Jetpack y uso de interfaces
 tags:
   - reComputer Robotics J501
   - Flash Jetpack
-  - Robótica
-  - Uso de interfaces
+  - Robotics
+  - Interfaces Usage
   - Interfaces
   - Hardware
 image: https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg
@@ -19,13 +19,13 @@ updatedAt: '2026-09-22'
 url: https://wiki.seeedstudio.com/es/ai_robotics_recomputer_j501_robotics_getting_started/
 ---
 
-# Hardware de Robotics J501 e introducción
+# Hardware de Robotics J501 y primeros pasos
 
-La reComputer Robotics J501 es una placa portadora de IA de borde de alto rendimiento diseñada para aplicaciones avanzadas de robótica e industriales. Compatible con módulos NVIDIA Jetson AGX Orin (32GB/64GB) en modo MAXN, ofrece hasta 275 TOPS de rendimiento de IA.
+La reComputer Robotics J501 es una placa portadora de IA en el borde de alto rendimiento diseñada para aplicaciones avanzadas de robótica e industriales. Compatible con los módulos NVIDIA Jetson AGX Orin (32 GB/64 GB) en modo MAXN, ofrece hasta 275 TOPS de rendimiento de IA.
 
-Equipada con amplias opciones de conectividad —incluyendo 1x 10GbE y 4x 1GbE Ethernet, ranuras duales M.2 Key M para SSD NVMe, ranuras M.2 para módulos 5G y Wi-Fi/BT, múltiples puertos USB 3.0, cuatro interfaces CAN (2 nativas + 2 SPI-a-CAN), expansión de cámara GMSL2 y E/S completas que incluyen DI/DO, I2S, UART y RS485— sirve como un potente cerebro robótico para fusión de múltiples sensores complejos y procesamiento de IA en tiempo real.
+Equipada con amplias opciones de conectividad, incluidos 1 puerto Ethernet 10GbE y 4 puertos Ethernet 1GbE, dos ranuras M.2 Key M para SSD NVMe, ranuras M.2 para módulos 5G y Wi-Fi/BT, varios puertos USB 3.0, cuatro interfaces CAN (2 nativas + 2 SPI a CAN), expansión para cámaras GMSL2 y completas opciones de E/S que incluyen DI/DO, I2S, UART y RS485, funciona como un potente cerebro robótico para la fusión compleja de múltiples sensores y el procesamiento de IA en tiempo real.
 
-Con JetPack 6.2.1 y Linux BSP preinstalados, garantiza un despliegue sin problemas. Al ser compatible con frameworks como NVIDIA Isaac ROS, Hugging Face, PyTorch y ROS 2/1, la J501 conecta la toma de decisiones impulsada por modelos de lenguaje grandes con el control físico de la robótica, acelerando el desarrollo de robots autónomos con interfaces listas para usar y frameworks de IA optimizados.
+Con JetPack 6.2.1 y Linux BSP preinstalados, garantiza una implementación sin complicaciones. Compatible con frameworks como NVIDIA Isaac ROS, Hugging Face, PyTorch y ROS 2/1, la J501 conecta la toma de decisiones basada en modelos de lenguaje de gran tamaño con el control físico de robots, acelerando el desarrollo de robots autónomos mediante interfaces listas para usar y frameworks de IA optimizados.
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg"/>
@@ -37,14 +37,14 @@ Con JetPack 6.2.1 y Linux BSP preinstalados, garantiza un despliegue sin problem
     </a>
 </div>
 
-## Características clave  
+## Características principales  
 
-- **IA de alto rendimiento**: Hasta 275 TOPS con módulos Jetson AGX Orin de 32/64GB, GPU Ampere y motores DLA
-- **Conectividad rica**: Doble M.2 Key M (NVMe); Key E (WiFi/BT) + Key B (5G); 1x 10GbE + 4x 1GbE; 3x USB 3.0; 2x USB-C
-- **Cuatro CAN-FD**: 2x interfaces nativas + 2x SPI-a-CAN con aislamiento eléctrico
-- **Visión GMSL2**: Interfaz GMSL2 única (1x) para conexión de cámara de alta velocidad
-- **Diseño industrial**: Entrada de CC de 19-48V; funcionamiento de -10~60°C; interfaces aisladas; JetPack 6.2.1 preinstalado
-- **Lista para robótica**: Compatibilidad con ROS 2/1, Isaac ROS; DI/DO, I2S, UART, RS485; optimizada para AMR y automatización
+- **IA de alto rendimiento**: Hasta 275 TOPS con módulos Jetson AGX Orin de 32/64 GB, GPU Ampere y motores DLA
+- **Amplia conectividad**: Dos M.2 Key M (NVMe); Key E (WiFi/BT) + Key B (5G); 1x 10GbE + 4x 1GbE; 3x USB 3.0; 2x USB-C
+- **Cuatro interfaces CAN-FD**: 2 interfaces nativas + 2 SPI a CAN con aislamiento eléctrico
+- **Visión GMSL2**: Una interfaz GMSL2 (1x) para conexión de cámaras de alta velocidad
+- **Diseño industrial**: Entrada de 19-48 V CC; funcionamiento de -10 a 60 °C; interfaces aisladas; JetPack 6.2.1 preinstalado
+- **Preparado para robótica**: Compatible con ROS 2/1 e Isaac ROS; DI/DO, I2S, UART, RS485; optimizado para AMR y automatización
 
 ## Especificaciones
 
@@ -52,7 +52,7 @@ Con JetPack 6.2.1 y Linux BSP preinstalados, garantiza un despliegue sin problem
 <table style={{textAlign: 'center'}}>
   <tbody>
     <tr>
-      <th colSpan={3} style={{ fontSize: '24px', fontWeight: 'bold' }}>Módulo de sistema Jetson AGX Orin</th>
+      <th colSpan={3} style={{ fontSize: '24px', fontWeight: 'bold' }}>Sistema en módulo Jetson AGX Orin</th>
     </tr>
     <tr>
       <th style={{width: '25%'}}>Especificaciones</th>
@@ -61,8 +61,8 @@ Con JetPack 6.2.1 y Linux BSP preinstalados, garantiza un despliegue sin problem
     </tr>
     <tr>
       <td>Módulo</td>
-      <td>NVIDIA Jetson AGX Orin 32GB</td>
-      <td>NVIDIA Jetson AGX Orin 64GB</td>
+      <td>NVIDIA Jetson AGX Orin 32 GB</td>
+      <td>NVIDIA Jetson AGX Orin 64 GB</td>
     </tr>
     <tr>
       <td>Rendimiento de IA</td>
@@ -71,18 +71,18 @@ Con JetPack 6.2.1 y Linux BSP preinstalados, garantiza un despliegue sin problem
     </tr>
     <tr>
       <td>GPU</td>
-      <td>1792 núcleos NVIDIA Ampere @ 930 MHz</td>
-      <td>2048 núcleos NVIDIA Ampere @ 1.3 GHz</td>
+      <td>NVIDIA Ampere de 1792 núcleos a 930 MHz</td>
+      <td>NVIDIA Ampere de 2048 núcleos a 1,3 GHz</td>
     </tr>
     <tr>
       <td>CPU</td>
-      <td>8 núcleos Arm Cortex-A78AE @ 2.0 GHz</td>
-      <td>12 núcleos Arm Cortex-A78AE @ 2.2 GHz</td>
+      <td>Arm Cortex-A78AE de 8 núcleos a 2,0 GHz</td>
+      <td>Arm Cortex-A78AE de 12 núcleos a 2,2 GHz</td>
     </tr>
     <tr>
       <td>Memoria</td>
-      <td>32GB 256-bit LPDDR5 @ 204.8 GB/s</td>
-      <td>64GB 256-bit LPDDR5 @ 204.8 GB/s</td>
+      <td>32 GB LPDDR5 de 256 bits a 204,8 GB/s</td>
+      <td>64 GB LPDDR5 de 256 bits a 204,8 GB/s</td>
     </tr>
     <tr>
       <td>Codificador de vídeo</td>
@@ -96,11 +96,11 @@ Con JetPack 6.2.1 y Linux BSP preinstalados, garantiza un despliegue sin problem
     </tr>
     <tr>
       <td>Cámara CSI</td>
-      <td colSpan={2}>Hasta 6 cámaras (16 mediante canales virtuales)<br/>16 carriles MIPI CSI-2<br/>D-PHY 2.1 (hasta 40Gbps) / C-PHY 2.0 (hasta 164Gbps)</td>
+      <td colSpan={2}>Hasta 6 cámaras (16 mediante canales virtuales)<br/>16 carriles MIPI CSI-2<br/>D-PHY 2.1 (hasta 40 Gbps) / C-PHY 2.0 (hasta 164 Gbps)</td>
     </tr>
     <tr>
-      <td>Mecánico</td>
-      <td colSpan={2}>100mm x 87mm<br/>Conector Molex Mirror Mezz de 699 pines<br/>Placa de transferencia térmica integrada</td>
+      <td>Características mecánicas</td>
+      <td colSpan={2}>100 mm x 87 mm<br/>Conector Molex Mirror Mezz de 699 pines<br/>Placa de transferencia térmica integrada</td>
     </tr>
     <tr>
       <th colSpan={3} style={{ fontSize: '24px', fontWeight: 'bold' }}>Placa portadora</th>
@@ -110,20 +110,20 @@ Con JetPack 6.2.1 y Linux BSP preinstalados, garantiza un despliegue sin problem
       <td colSpan={2}>2x M.2 Key-M (SSD NVMe 2280)<br/>1x M.2 Key-B (para módulos 4G/5G)</td>
     </tr>
     <tr>
-      <th>Red</th>
+      <th>Conectividad de red</th>
       <td colSpan={2}>1x M.2 Key-E (WiFi/BT)<br/>1x RJ45 10GbE + 4x RJ45 1GbE</td>
     </tr>
     <tr>
       <th>USB</th>
-      <td colSpan={2}>3x USB 3.0 Tipo A<br/>1x USB 3.0 Tipo C (Recovery)<br/>1x USB 2.0 Tipo C (UART de depuración)</td>
+      <td colSpan={2}>3x USB 3.0 tipo A<br/>1x USB 3.0 tipo C (recuperación)<br/>1x USB 2.0 tipo C (depuración UART)</td>
     </tr>
     <tr>
       <th>DI/DO/CAN</th>
-      <td colSpan={2}>1x bloque de terminales 2x10P 3.81mm - 4x DI @12V + 4x DO @40V + 4x CAN (compatible con CAN-FD, eléctricamente aislado)</td>
+      <td colSpan={2}>1x bloque de terminales 2x10P de 3,81 mm - 4x DI a 12 V + 4x DO a 40 V + 4x CAN (compatible con CAN-FD, aislado eléctricamente)</td>
     </tr>
     <tr>
       <th>GMSL</th>
-      <td colSpan={2}>2x conector Mini-Fakra (para 8x cámaras GMSL2) (opcional)</td>
+      <td colSpan={2}>2x conectores Mini-Fakra (para 8 cámaras GMSL2) (opcional)</td>
     </tr>
     <tr>
       <th>Serie</th>
@@ -135,39 +135,39 @@ Con JetPack 6.2.1 y Linux BSP preinstalados, garantiza un despliegue sin problem
     </tr>
     <tr>
       <th>Ventilador</th>
-      <td colSpan={2}>1×12 V (2.54 mm), 1×5 V (1.25 mm JST)</td>
+      <td colSpan={2}>1×12 V (2,54 mm), 1×5 V (JST de 1,25 mm)</td>
     </tr>
     <tr>
       <th>Botón</th>
-      <td colSpan={2}>1x Recovery + 1x Reset</td>
+      <td colSpan={2}>1x recuperación + 1x reinicio</td>
     </tr>
     <tr>
       <th>LED</th>
-      <td colSpan={2}>3x LED (PWR, SSD y LED de usuario)</td>
+      <td colSpan={2}>3x LED (alimentación, SSD y LED de usuario)</td>
     </tr>
     <tr>
       <th>RTC</th>
-      <td colSpan={2}>1x soporte para batería CR1220, 1x cabecera RTC de 2 pines</td>
+      <td colSpan={2}>1x portapilas CR1220, 1x conector RTC de 2 pines</td>
     </tr>
     <tr>
       <th>Entrada de alimentación</th>
-      <td colSpan={2}>19-48V CC mediante bloque de terminales de 5.08mm (adaptador de alimentación no incluido)</td>
+      <td colSpan={2}>19-48 V CC mediante bloque de terminales de 5,08 mm (adaptador de corriente no incluido)</td>
     </tr>
     <tr>
       <th>Consumo de energía</th>
-      <td colSpan={2}>Módulo Jetson AGX Orin: hasta 60W (modo MAXN)<br/>Pico total del sistema: 75W (incluidos periféricos)</td>
+      <td colSpan={2}>Módulo Jetson AGX Orin: hasta 60 W (modo MAXN)<br/>Pico total del sistema: 75 W (incluidos los periféricos)</td>
     </tr>
     <tr>
       <th>Software</th>
       <td colSpan={2}>Jetpack 6.2.1</td>
     </tr>
     <tr>
-      <th>Mecánico</th>
+      <th>Características mecánicas</th>
       <td colSpan={2}>
-        Dimensiones: 210mm x 180mm x 87mm (con soportes)<br/>
-        Peso: 200g<br/>
-        Montaje: Escritorio / Pared / Carril DIN (soporte DIN incluido en los accesorios)<br/>
-        Temperatura de funcionamiento: -10℃~60℃ (25W) / -10℃~55℃ (MAXN)
+        Dimensiones: 210 mm x 180 mm x 87 mm (con soportes)<br/>
+        Peso: 200 g<br/>
+        Montaje: escritorio / pared / carril DIN (soporte DIN incluido en los accesorios)<br/>
+        Temperatura de funcionamiento: -10 ℃~60 ℃ (25 W) / -10 ℃~55 ℃ (MAXN)
       </td>
     </tr>
     <tr>
@@ -182,7 +182,7 @@ Con JetPack 6.2.1 y Linux BSP preinstalados, garantiza un despliegue sin problem
 </table>
 </div>
 
-**Especificaciones de la placa de extensión GMSL (opcional)**
+**Especificaciones de la placa de expansión GMSL (opcional)**
 
 <div class="table-center">
 <table style={{textAlign: 'center'}}>
@@ -193,19 +193,19 @@ Con JetPack 6.2.1 y Linux BSP preinstalados, garantiza un despliegue sin problem
     </tr>
     <tr>
       <th>Interfaz GMSL</th>
-      <td>2x conector Robotics-Fakra macho</td>
+      <td>2x conectores macho Robotics-Fakra</td>
     </tr>
     <tr>
       <th>Entrada GMSL</th>
-      <td>Hasta 8x cámaras GMSL2</td>
+      <td>Hasta 8 cámaras GMSL2</td>
     </tr>
     <tr>
       <th>Método de conexión</th>
-      <td>Cable GMSL2 Fakra 1-a-4 M-M</td>
+      <td>Cable GMSL2 Fakra de 1 a 4, macho a macho</td>
     </tr>
     <tr>
-      <th>Función de la interfaz POC</th>
-      <td>Admite transmisión simultánea de energía y datos</td>
+      <th>Característica de la interfaz POC</th>
+      <td>Admite la transmisión simultánea de alimentación y datos</td>
     </tr>
   </tbody>
 </table>
@@ -227,27 +227,27 @@ Con JetPack 6.2.1 y Linux BSP preinstalados, garantiza un despliegue sin problem
 
 ## 📦 Flashear el sistema operativo JetPack
 
-### Módulo compatible
+### Módulos compatibles
 
-- [Módulo NVIDIA® Jetson AGX Orin™ 64GB](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Orin-Module-64GB-p-5957.html)
-- [Módulo NVIDIA® Jetson AGX Orin™ 32GB](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Orin-Module-32GB-p-5956.html)
+- [Módulo NVIDIA® Jetson AGX Orin™ de 64 GB](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Orin-Module-64GB-p-5957.html)
+- [Módulo NVIDIA® Jetson AGX Orin™ de 32 GB](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Orin-Module-32GB-p-5956.html)
 
 ### Requisitos previos
 
-- PC host con Ubuntu
+- PC anfitrión con Ubuntu
 - reComputer Robotics J501
-- Cable de transmisión de datos USB Tipo C
+- Cable USB tipo C para transmisión de datos
 
 :::info
 
-Recomendamos que utilices dispositivos host físicos con Ubuntu en lugar de máquinas virtuales.
-Consulta la siguiente tabla para preparar la máquina host.
+Recomendamos utilizar equipos anfitriones físicos con Ubuntu en lugar de máquinas virtuales.
+Consulta la siguiente tabla para preparar el equipo anfitrión.
 
 <table style={{textAlign: 'center'}}>
   <tbody>
     <tr>
         <td  rowspan="2"> Versión de JetPack </td>
-        <td class="dbon" colspan="4"> Versión de Ubuntu (ordenador host) </td>
+        <td class="dbon" colspan="4"> Versión de Ubuntu (equipo anfitrión) </td>
     </tr>
     <tr>
         <td > 18.04 </td>
@@ -272,13 +272,13 @@ Consulta la siguiente tabla para preparar la máquina host.
   </tbody>
 </table>
 
-<p><strong>Nota:</strong> Para JetPack 7.2, Ubuntu 24.04 es compatible solo para el flasheo y la instalación de componentes en el dispositivo de destino. Utiliza Ubuntu 20.04 o 22.04 si necesitas componentes de desarrollo en el host.</p>
+<p><strong>Nota:</strong> Para JetPack 7.2, Ubuntu 24.04 solo es compatible con el flasheo y la instalación de componentes en el dispositivo de destino. Utiliza Ubuntu 20.04 o 22.04 si necesitas componentes de desarrollo en el equipo anfitrión.</p>
 
 :::
 
 ### Preparar la imagen de Jetpack
 
-Aquí necesitamos descargar la imagen del sistema en nuestro PC con Ubuntu correspondiente al módulo Jetson que estamos utilizando:
+Aquí debemos descargar en nuestro PC con Ubuntu la imagen del sistema correspondiente al módulo Jetson que estamos utilizando:
 
 <div class="table-center">
 <table style={{textAlign: 'center'}}>
@@ -287,27 +287,27 @@ Aquí necesitamos descargar la imagen del sistema en nuestro PC con Ubuntu corre
       <th>Versión de Jetpack</th>
       <th>Módulo Jetson</th>
       <th> GMSL </th>
-      <th>Enlace de descarga1</th>
+      <th>Enlace de descarga 1</th>
       <th>SHA256</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td rowSpan={2}>7.2</td>
-      <td> AGX Orin 64GB</td>
+      <td> AGX Orin 64 GB</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBHOaCA_77pT4TRnRM80ZRwAYWI6uFAkaoXvMawW_SrD5Q">Download</a></td>
-      <td>dddee915df6dcd939dc05743c6e5e9df<br />6c2b2b6836a969ce4ae4bc02d3078d50</td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQA9N1xTmC0GQa150Xb3g_sHAf_jKB4BNG8zIqqLkaQzO9g">Descargar</a></td>
+      <td><code style={{overflowWrap: 'anywhere'}}>70d986c9d8a553c03a9179c75d3c1e7a4123f63dd2c4170088afc4036b8cae94</code></td>
     </tr>
     <tr>
-      <td>AGX Orin 32GB</td>
+      <td>AGX Orin 32 GB</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQC3k6dHKR8cSZjMUL7j7u9yAbnjbBg84bmV2Cg5YRQnFA8">Download</a></td>
-      <td>6da5c7cd6c143460958a460a5f9d663<br />91cb49bb4da8f0e158ecbd34c0a6336f1</td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCmyse95YrNRY2xFlcE8oNvAeuU6bg7_zZrmk8IRrHw-6M">Descargar</a></td>
+      <td><code style={{overflowWrap: 'anywhere'}}>70d986c9d8a553c03a9179c75d3c1e7a4123f63dd2c4170088afc4036b8cae94</code></td>
     </tr>
     <tr>
       <td rowSpan={2}>6.2.1</td>
-      <td> AGX Orin 64GB</td>
+      <td> AGX Orin 64 GB</td>
       <td>✅</td>
       <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQCiNRM83_Q1Qq2lodZbxxz7AQb046lJeZh4aTUo20T6ks4">Descargar</a></td>
       <td>46167c63566fa07d9882be338becd44<br />7021c8fc0a73da18d0291c414cf5c6f4a</td>
@@ -323,45 +323,45 @@ Aquí necesitamos descargar la imagen del sistema en nuestro PC con Ubuntu corre
 </div>
 
 :::danger
-Los archivos de imagen de JetPack son grandes y la descarga puede tardar alrededor de 60 minutos. Espera a que la descarga se complete.
+Los archivos de imagen de JetPack son grandes y su descarga puede tardar unos 60 minutos. Espera a que se complete la descarga.
 :::
 
 :::info
 Para verificar la integridad del firmware descargado, puedes comparar el valor hash SHA256.
 
-En una máquina host Ubuntu, abre la terminal y ejecuta el comando `sha256sum <File>` para obtener el valor hash SHA256 del archivo descargado. Si el hash resultante coincide con el hash SHA256 proporcionado en la wiki, confirma que el firmware que descargaste está completo e intacto.
+En un equipo anfitrión con Ubuntu, abre la terminal y ejecuta el comando `sha256sum <File>` para obtener el valor hash SHA256 del archivo descargado. Si el hash resultante coincide con el hash SHA256 proporcionado en la wiki, se confirma que el firmware descargado está completo e intacto.
 :::
 
-⚙️ **Todos los archivos `.dts` y otros códigos fuente para las placas carrier Jetson de SEEED se pueden descargar desde** [Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra)
+⚙️ **Todos los archivos `.dts` y demás código fuente de las placas portadoras Jetson de SEEED se pueden descargar desde** [Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra)
 
-### Entrar en modo Force Recovery
+### Entrar en el modo de recuperación forzada
 
 :::info
-Antes de continuar con los pasos de instalación, debemos asegurarnos de que la placa esté en modo force recovery.
+Antes de continuar con los pasos de instalación, debemos asegurarnos de que la placa esté en modo de recuperación forzada.
 :::
 
 <details>
 
 <summary> Paso a paso </summary>
 
-**Paso 1.** Conecta un cable de transmisión de datos USB Type-C entre el puerto USB2.0 DEVICE y el PC host con Ubuntu.
+**Paso 1.** Conecta un cable USB tipo C de transmisión de datos entre el puerto USB2.0 DEVICE y el PC anfitrión con Ubuntu.
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/flash_1.png" />
 </div>
 
-**Paso 2.** Usa un pin e insértalo en el orificio RECOVERY para presionar el botón de recuperación y mantenlo presionado.
+**Paso 2.** Introduce una punta en el orificio RECOVERY para pulsar el botón de recuperación y mantenlo pulsado.
 
 **Paso 3.** Conecta la fuente de alimentación.
 
 **Paso 4.** Suelta el botón de recuperación.
 
-**Paso 5.** En el PC host con Linux, abre una ventana de Terminal e introduce el comando `lsusb`. Si el contenido devuelto tiene una de las siguientes salidas según el Jetson SoM que utilices, entonces la placa está en modo force recovery.
+**Paso 5.** En el PC anfitrión con Linux, abre una ventana de terminal e introduce el comando `lsusb`. Si el resultado contiene una de las siguientes salidas, según el SoM Jetson que utilices, la placa está en modo de recuperación forzada.
 
 - Para AGX Orin 32GB: **0955:7223 NVidia Corp**
 - Para AGX Orin 64GB: **0955:7023 NVidia Corp**
 
-La siguiente imagen es para AGX Orin 32GB:
+La siguiente imagen corresponde a AGX Orin 32GB:
 
 <div align="center">
   <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png"/>
@@ -369,7 +369,7 @@ La siguiente imagen es para AGX Orin 32GB:
 
 </details>
 
-### Flashear a Jetson
+### Flashear Jetson
 
 **Paso 1:** Extrae el archivo de imagen descargado:
 
@@ -388,39 +388,39 @@ cd mfi_xxxx
 sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --network usb0  --showlogs
 ```
 
-Verás la siguiente salida si el proceso de flasheo se realiza correctamente
+Si el proceso de flasheo se realiza correctamente, verás la siguiente salida
 
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
 
 :::note
-El comando de flasheo puede ejecutarse durante 2-10 minutos.
+El comando de flasheo puede tardar entre 2 y 10 minutos.
 :::
 
-**Paso 3:** Conecta la Robotics J501 a una pantalla usando el adaptador PD a HDMI para conectarla a una pantalla que admita entrada HDMI, o conéctala directamente a una pantalla que admita entrada PD usando el cable PD, y completa la configuración inicial:
+**Paso 3:** Conecta el Robotics J501 a una pantalla compatible con entrada HDMI mediante el adaptador de PD a HDMI, o directamente a una pantalla compatible con entrada PD mediante el cable PD, y completa la configuración inicial:
 
 <div align="center">
   <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
 </div>
 
 :::info
-Completa la **Configuración del sistema** según tus necesidades.
+Completa la **configuración del sistema** según tus necesidades.
 :::
 
-## 🔌 Uso de interfaces
+## 🔌 Uso de las interfaces
 
-A continuación se presentarán las diversas interfaces de la placa Robotics J501 y cómo utilizarlas.
+A continuación se presentan las distintas interfaces de la placa Robotics J501 y cómo utilizarlas.
 
 ## M.2 Key M
 
-La J501 incluye ranuras duales M.2 Key M que admiten SSD NVMe PCIe Gen4x4 para expansión de almacenamiento de alta velocidad.
+El J501 incluye dos ranuras M.2 Key M compatibles con SSD NVMe PCIe Gen4x4 para ampliar el almacenamiento de alta velocidad.
 
 ### Los SSD compatibles son los siguientes
 
-- [SSD interno NVMe M.2 PCle Gen3x4 2280 de 128GB](https://www.seeedstudio.com/M-2-2280-SSD-128GB-p-5332.html)
-- [SSD interno NVMe M.2 PCle Gen3x4 2280 de 256GB](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-256GB-p-5333.html)
-- [SSD interno NVMe M.2 PCle Gen3x4 2280 de 512GB](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-512GB-p-5334.html)
-- [SSD interno NVMe M.2 PCle Gen3x4 2280 de 1TB](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-1TB-p-5767.html)
-- [SSD interno NVMe M.2 PCle Gen3x4 2280 de 2TB](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-2TB-p-5768.html)
+- [SSD interno de 128GB NVMe M.2 PCle Gen3x4 2280](https://www.seeedstudio.com/M-2-2280-SSD-128GB-p-5332.html)
+- [SSD interno de 256GB NVMe M.2 PCle Gen3x4 2280](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-256GB-p-5333.html)
+- [SSD interno de 512GB NVMe M.2 PCle Gen3x4 2280](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-512GB-p-5334.html)
+- [SSD interno de 1TB NVMe M.2 PCle Gen3x4 2280](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-1TB-p-5767.html)
+- [SSD interno de 2TB NVMe M.2 PCle Gen3x4 2280](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-2TB-p-5768.html)
 
 ### Conexión de hardware
 
@@ -432,7 +432,7 @@ La J501 incluye ranuras duales M.2 Key M que admiten SSD NVMe PCIe Gen4x4 para e
 
 Abre la terminal en el dispositivo Jetson e introduce el siguiente comando para probar la velocidad de lectura y escritura del SSD.
 
-**Paso 1.** Crea el directorio y archivo de prueba:
+**Paso 1.** Crea un directorio y un archivo de prueba:
 
 ```bash
 mkdir ssd
@@ -460,7 +460,7 @@ nvme list
 </div>
 
 :::danger
-Ejecuta el comando sudo rm /home/$USER/ssd/test para eliminar los archivos de caché después de que la prueba haya finalizado.
+Ejecuta el comando sudo rm /home/$USER/ssd/test para eliminar los archivos de caché una vez finalizada la prueba.
 :::
 
 ## M.2 Key E (WiFi/BT)
@@ -476,7 +476,7 @@ La ranura M.2 Key E admite módulos Wi-Fi 6 y Bluetooth 5.x para conectividad in
 
 :::tip
 
-**Nota: Antes de usar la interfaz, debes quitar los tornillos de la carcasa e instalar el módulo correspondiente como se muestra en la figura siguiente.**
+**Nota: Antes de utilizar la interfaz, debes retirar los tornillos de la carcasa e instalar el módulo correspondiente como se muestra en la siguiente figura.**
 <div align="center">
   <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/open-board.png"/>
 </div>
@@ -485,7 +485,7 @@ La ranura M.2 Key E admite módulos Wi-Fi 6 y Bluetooth 5.x para conectividad in
 ### Instrucciones de uso
 
 **Prueba de rendimiento:**
-Para probar el rendimiento de Wi-Fi, utiliza el siguiente comando (reemplaza la dirección IP con tu servidor de prueba):
+Para probar el rendimiento de Wi-Fi, utiliza el siguiente comando (sustituye la dirección IP por la de tu servidor de pruebas):
 
 ```bash
 # On server: iperf3 -s
@@ -503,9 +503,9 @@ La funcionalidad Bluetooth está disponible a través de la ranura M.2 Key E.
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_e_3.png"/>
 </div>
 
-## M.2 Key B (Módulo 4G/5G)
+## M.2 Key B (módulo 4G/5G)
 
-La ranura M.2 Key B admite módulos celulares 4G/5G con soporte para tarjeta Nano SIM.
+La ranura M.2 Key B admite módulos de telefonía móvil 4G/5G con soporte para tarjeta Nano SIM.
 
 ### Conexión de hardware
 
@@ -515,7 +515,7 @@ La ranura M.2 Key B admite módulos celulares 4G/5G con soporte para tarjeta Nan
 
 :::tip
 
-**Nota: Antes de usar la interfaz, debes quitar los tornillos de la carcasa e instalar el módulo correspondiente como se muestra en la figura siguiente.**
+**Nota: Antes de utilizar la interfaz, debes retirar los tornillos de la carcasa e instalar el módulo correspondiente como se muestra en la siguiente figura.**
 <div align="center">
   <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/open-board.png"/>
 </div>
@@ -523,33 +523,33 @@ La ranura M.2 Key B admite módulos celulares 4G/5G con soporte para tarjeta Nan
 
 ### Instrucciones de uso
 
-**Paso 1.** Comprobar el reconocimiento de hardware
+**Paso 1.** Comprueba el reconocimiento del hardware
 
 ```bash
 lsusb 
 ```
 
-Este comando muestra una lista de todos los dispositivos USB conectados al sistema, junto con su fabricante (ID), tipo y otra información. Por ejemplo, la salida podría mostrar un dispositivo de Quectel Wireless Solutions Co., Ltd. EM12-G, lo que indica que el módulo 5G está presente.
+Este comando muestra una lista de todos los dispositivos USB conectados al sistema, junto con su fabricante (ID), tipo y otra información. Por ejemplo, la salida podría mostrar un dispositivo Quectel Wireless Solutions Co., Ltd. EM12-G, lo que indica que el módulo 5G está presente.
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_1.png"/>
 </div>
 
-**Paso 2.** Confirmar la carga del controlador
-Es esencial asegurarse de que el controlador option, que se requiere para el módulo 5G, esté cargado. Podemos usar el comando lsmod para comprobarlo.
+**Paso 2.** Confirma la carga del controlador
+Es fundamental asegurarse de que el controlador option, necesario para el módulo 5G, esté cargado. Podemos utilizar el comando lsmod para comprobarlo.
 
 ```bash
 lsmod | grep option 
 ```
 
-Si el controlador option se carga correctamente, se mostrará en la salida información relevante sobre el controlador.
+Si el controlador option se ha cargado correctamente, la salida mostrará información relevante sobre él.
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_2.png"/>
 </div>
 
-**Paso 3.** Configurar ModemManager
-ModemManager es una herramienta para gestionar dispositivos módem, y necesita ser instalada y reiniciada.
+**Paso 3.** Configura ModemManager
+ModemManager es una herramienta para gestionar dispositivos módem y debe instalarse y reiniciarse.
 
 ```bash
 sudo apt install modemmanager 
@@ -558,40 +558,40 @@ sudo systemctl restart ModemManager
 
 El comando apt install se utiliza para instalar el paquete ModemManager, mientras que systemctl restart reinicia el servicio ModemManager para garantizar que la nueva configuración surta efecto.
 
-**Paso 4.** Verificar la identificación del módulo
-Podemos usar el comando mmcli -L para comprobar si ModemManager puede identificar correctamente el módulo 5G.
+**Paso 4.** Verifica la identificación del módulo
+Podemos utilizar el comando mmcli -L para comprobar si ModemManager identifica correctamente el módulo 5G.
 
 ```bash
 mmcli -L 
 ```
 
-Si el módulo 5G es reconocido, se mostrará una salida similar a /org/freedesktop/ModemManager1/Modem/0, lo que indica la ruta al dispositivo módem detectado.
+Si se reconoce el módulo 5G, se mostrará una salida similar a /org/freedesktop/ModemManager1/Modem/0, que indica la ruta al dispositivo módem detectado.
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_3.png"/>
 </div>
 
-**Paso 5.** Configurar el APN
-El APN (Access Point Name) es crucial para conectar un dispositivo móvil a la red. Usaremos el comando nmcli para crear un perfil de portador. Tomando como ejemplo China Mobile, podemos crear un archivo de configuración con los siguientes comandos:
+**Paso 5.** Configura el APN
+El APN (nombre del punto de acceso) es fundamental para conectar un dispositivo móvil a la red. Utilizaremos el comando nmcli para crear un perfil de conexión. Tomando China Mobile como ejemplo, podemos crear un archivo de configuración con los siguientes comandos:
 
 ```bash
 sudo nmcli con add type gsm ifname "*" apn "CMNET" ipv4.method  auto 
 ```
 
-Este comando añade una nueva conexión de tipo GSM (Global System for Mobile Communications), especificando el APN como "CMNET" y utilizando configuración IPv4 automática.
+Este comando añade una nueva conexión de tipo GSM (sistema global para las comunicaciones móviles), especifica "CMNET" como APN y utiliza la configuración automática de IPv4.
 
-**Paso 6.** Activar la conexión
-Después de crear el perfil de portador, necesitamos activar la conexión.
+**Paso 6.** Activa la conexión
+Después de crear el perfil de conexión, debemos activar la conexión.
 
 ```bash
 sudo nmcli con up "gsm" 
 ```
 
-Este comando activa la conexión GSM y, si tiene éxito, se mostrará un mensaje de confirmación.
+Este comando activa la conexión GSM y, si se ejecuta correctamente, se mostrará un mensaje de confirmación.
 <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_4.png"/>
 </div>
 
-**Paso 7.** Volver a verificar la identificación del módulo
+**Paso 7.** Vuelve a verificar la identificación del módulo
 Ejecuta de nuevo el comando mmcli -L para asegurarte de que el módulo sigue siendo reconocido después de configurar el APN.
 
 ```bash
@@ -599,20 +599,20 @@ mmcli -L
 ```
 
 **Paso 8.** Comprobar el estado del módulo
-Finalmente, podemos usar el comando mmcli -m 0 para ver información detallada sobre el módulo, como la asignación de IP, el operador y el estado de la conexión de red.
+Por último, podemos usar el comando mmcli -m 0 para ver información detallada sobre el módulo, como la asignación de IP, el operador y el estado de la conexión de red.
 
 ```bash
 mmcli -m 0 
 ```
 
-Este comando proporciona detalles completos sobre el módulo 5G, incluido su fabricante, modelo, tecnologías de red compatibles y actuales, estado del dispositivo y operadores de red conectados.
+Este comando proporciona información completa sobre el módulo 5G, incluidos su fabricante, modelo, tecnologías de red compatibles y actuales, estado del dispositivo y operadores de red conectados.
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_5.png"/>
 </div>
 
 ## Ethernet
 
-El Robotics J501 proporciona 1x 10GbE (nativo) y 4x 1GbE (mediante conmutador PCIe) puertos RJ45. El puerto 10GbE incorpora el PHY TI TQSPH-10G, que admite cinco velocidades: 10/5/2.5/1/0.1 GbE. Los puertos 1GbE admiten velocidades de 10/100/1000M.
+El Robotics J501 proporciona 1 puerto RJ45 de 10GbE (nativo) y 4 puertos RJ45 de 1GbE (mediante un conmutador PCIe). El puerto de 10GbE incorpora un PHY TI TQSPH-10G y admite cinco velocidades: 10/5/2.5/1/0.1 GbE. Los puertos de 1GbE admiten velocidades de 10/100/1000M.
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/eth_1.png"/>
@@ -620,8 +620,8 @@ El Robotics J501 proporciona 1x 10GbE (nativo) y 4x 1GbE (mediante conmutador PC
 
 **Indicadores LED por puerto:**
 
-- **LED verde:** ENCENDIDO para enlace 10G/5G/2.5G/1000M
-- **LED amarillo:** Parpadea para actividad de red
+- **LED verde:** Encendido para enlaces de 10G/5G/2.5G/1000M
+- **LED amarillo:** Parpadea cuando hay actividad de red
 
 Para probar la velocidad del puerto Ethernet, usa `iperf3` de la siguiente manera:
 
@@ -640,11 +640,11 @@ iperf3 -c <server_ip> -B <bind_ip>
 
 ## LED
 
-El J501 incorpora varios LED de estado:
+El J501 cuenta con varios LED de estado:
 
 - **LED PWR:** Estado de alimentación (verde)
 - **LED ACT:** Actividad del sistema (amarillo)
-- **LED USR:** Controlado mediante GPIO
+- **LED USR:** Mediante control GPIO
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/led_1.png"/>
@@ -652,7 +652,7 @@ El J501 incorpora varios LED de estado:
 
 ### Instrucciones de uso
 
-A continuación se muestra cómo controlar los LED USER para que sean verdes, rojos o azules.
+A continuación se muestra cómo controlar los LED USER para que se iluminen en verde, rojo o azul.
 
 ```bash
 #change to red
@@ -668,7 +668,7 @@ echo 0 | sudo tee /sys/class/leds/on-board:blue/brightness
 
 ```
 
-El efecto del control de los LED se muestra en la siguiente figura:
+El resultado del control de los LED se muestra en la siguiente figura:
 
 <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/led_test.png"/>
@@ -676,7 +676,7 @@ El efecto del control de los LED se muestra en la siguiente figura:
 
 ## USB
 
-El Robotics J501 proporciona 4 puertos USB 3.2 Tipo A (a través de un hub interno USB 3.1 Gen1, que admite tasas de datos de hasta 5Gbps para conectar periféricos de alta velocidad, dispositivos de almacenamiento o cámaras) y 1 puerto USB 2.0 Tipo C de depuración (que funciona como consola serie para acceder a registros del sistema, depurar problemas de arranque y realizar actualizaciones de firmware).
+El Robotics J501 proporciona 4 puertos USB 3.2 tipo A (mediante un concentrador USB 3.1 Gen1 interno, que admite velocidades de datos de hasta 5 Gbps para conectar periféricos de alta velocidad, dispositivos de almacenamiento o cámaras) y 1 puerto de depuración USB 2.0 tipo C (que funciona como consola serie para acceder a los registros del sistema, depurar problemas de arranque y realizar actualizaciones de firmware).
 
 ### Prueba de velocidad USB-A
 
@@ -728,7 +728,7 @@ EOF
 
 </details>
 
-Haz que el script sea ejecutable y pruébalo:
+Haz que el script sea ejecutable y realiza la prueba:
 
 ```bash
 sudo chmod +x test_usb.sh
@@ -744,18 +744,18 @@ sudo chmod +x test_usb.sh
 </div>
 
 :::note
-Primero confirma el punto de montaje real de tu dispositivo USB usando el comando `df -h` o `lsblk`.
+¡Primero confirma el punto de montaje real de tu dispositivo USB mediante el comando `df -h` o `lsblk`!
 :::
 
-### Puerto USB 2.0 Tipo C
+### Puerto USB 2.0 tipo C
 
-Usando este puerto serie, a través del cable de datos USB-C, puedes monitorizar en el PC la información de depuración de entrada y salida.
+Mediante este puerto serie y el cable de datos USB-C, puedes supervisar la información de depuración de entrada y salida en el PC.
 
 <div align="center">
   <img width="300" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/usb_debug.png"/>
 </div>
 
-**Paso 1.** Abre la herramienta de puerto serie (aquí usamos la herramienta MobaXterm como ejemplo) y crea una nueva sesión.
+**Paso 1.** Abre la herramienta de puerto serie (aquí usamos MobaXterm como ejemplo) y crea una nueva sesión.
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/1.png"/>
@@ -767,7 +767,7 @@ Usando este puerto serie, a través del cable de datos USB-C, puedes monitorizar
   <img width="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/2.png"/>
 </div>
 
-**Paso 3.** Selecciona el puerto serie correspondiente, establece la velocidad en baudios a 115200 y haz clic en "OK".
+**Paso 3.** Selecciona el puerto serie correspondiente, establece la velocidad en baudios en 115200 y haz clic en "OK".
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/usb_debug_1.png"/>
@@ -781,16 +781,16 @@ Usando este puerto serie, a través del cable de datos USB-C, puedes monitorizar
 
 ## Ventilador
 
-El Robotics J501 proporciona dos conectores de ventilador PWM de 4 pines diseñados para refrigerar tanto el módulo Jetson como los componentes de la placa carrier:
+El Robotics J501 proporciona dos conectores de ventilador PWM de 4 pines diseñados para refrigerar tanto el módulo Jetson como los componentes de la placa portadora:
 
-- **Ventilador de 12V**: conector de 2.54 mm, máx. 1.5A, adecuado para refrigeración de alto rendimiento
-- **Ventilador de 5V**: conector JST de 1.25 mm, máx. 1.5A, ideal para refrigeración silenciosa de bajo consumo
+- **Ventilador de 12 V**: conector de 2.54 mm, máximo 1.5 A, adecuado para refrigeración de alto rendimiento
+- **Ventilador de 5 V**: conector JST de 1.25 mm, máximo 1.5 A, ideal para refrigeración silenciosa de bajo consumo
 
-El control PWM permite un ajuste dinámico y preciso de la velocidad en función de la temperatura del sistema, lo que posibilita una refrigeración eficiente minimizando el ruido y el consumo de energía.
+El control PWM permite ajustar la velocidad de forma dinámica y precisa según la temperatura del sistema, lo que proporciona una refrigeración eficiente y minimiza el ruido y el consumo de energía.
 
-**Distribución de pines del ventilador de 12V:**
+**Distribución de pines del ventilador de 12 V:**
 
-El conector del ventilador de 12V (2.54 mm) tiene la siguiente distribución de pines:
+El conector del ventilador de 12 V (2.54 mm) tiene la siguiente distribución de pines:
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/fan_12v_pinout.png"/>
@@ -814,7 +814,7 @@ echo 200 > /sys/bus/platform/devices/pwm-fan/hwmon/hwmon1/pwm1
 La política térmica predeterminada está preconfigurada en `/etc/nvpmodel.conf`. Para perfiles personalizados, consulta la [Guía para desarrolladores de NVIDIA Jetson Linux](https://docs.nvidia.com/jetson/archives/r35.4.1/DeveloperGuide/text/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html?highlight=fan#fan-profile-control).
 :::
 
-Además, podemos configurar manualmente la velocidad del ventilador usando la herramienta `jtop`.
+Además, podemos ajustar manualmente la velocidad del ventilador mediante la herramienta `jtop`.
 
 Puedes introducir el siguiente comando en la terminal para instalar **jtop**.
 
@@ -824,13 +824,13 @@ sudo apt install python3-pip -y
 sudo pip3 install jetson-stats
 ```
 
-Luego reinicia tu reComputer Mini:
+Después, reinicia tu reComputer Mini:
 
 ```bash
 sudo reboot
 ```
 
-Después de instalar **jtop**, puedes lanzarlo en la terminal:
+Después de instalar **jtop**, puedes iniciarlo en la terminal:
 
 ```bash
 jtop
@@ -842,7 +842,7 @@ jtop
 
 ## CAN
 
-El reComputer Robotics J501 está equipado con 4 interfaces CAN independientes (CAN 0, CAN 1, CAN 2, CAN 3), que comparten el conector J25 2x10P con las interfaces DI/DO. Estas interfaces admiten tanto los protocolos de comunicación Classic CAN como CAN FD, y cuentan con un alto rendimiento antiinterferencias y transmisión de datos en tiempo real, lo que las hace adecuadas para escenarios de control industrial como electrónica automotriz, automatización industrial y robótica.
+El reComputer Robotics J501 está equipado con 4 interfaces CAN independientes (CAN 0, CAN 1, CAN 2, CAN 3), que comparten el conector J25 2x10P con las interfaces DI/DO. Estas interfaces admiten los protocolos de comunicación CAN clásico y CAN FD, y ofrecen una alta resistencia a las interferencias y transmisión de datos en tiempo real, lo que las hace adecuadas para aplicaciones de control industrial como la electrónica automotriz, la automatización industrial y la robótica.
 
 ### Instrucciones de uso
 
@@ -853,16 +853,16 @@ Este es el diagrama esquemático de la interfaz CAN.
 
 ### Comunicación CAN
 
-Esta sección muestra la conexión CAN0↔CAN1 y CAN2↔CAN3 en el Jetson y cómo enviar y recibir datos entre esos pares tanto en modo Classic CAN como en modo CAN‑FD.
+Esta sección muestra cómo conectar CAN0↔CAN1 y CAN2↔CAN3 en el Jetson y cómo enviar y recibir datos entre esos pares tanto en modo CAN clásico como en modo CAN‑FD.
 
 | Nombre del canal | Tipo de interfaz | Nombre del pin | Chip GPIO | Número GPIO | Control de resistencia de terminación |
 |--------------|----------------|----------|-----------|-------------|------------------------------|
-| CAN0         | Nativo         | CAN0_120R_EN | gpiochip2 | 9        | gpiochip2 line9              |
-| CAN1         | Nativo         | CAN1_120R_EN | gpiochip2 | 8        | gpiochip2 line8              |
-| CAN2         | SPI-a-CAN      | CAN2_120R_EN | gpiochip2 | 10       | gpiochip2 line10             |
-| CAN3         | SPI-a-CAN      | CAN3_120R_EN | gpiochip2 | 12       | gpiochip2 line12             |
+| CAN0         | Nativa         | CAN0_120R_EN | gpiochip2 | 9        | gpiochip2 línea 9              |
+| CAN1         | Nativa         | CAN1_120R_EN | gpiochip2 | 8        | gpiochip2 línea 8              |
+| CAN2         | SPI a CAN     | CAN2_120R_EN | gpiochip2 | 10       | gpiochip2 línea 10             |
+| CAN3         | SPI a CAN     | CAN3_120R_EN | gpiochip2 | 12       | gpiochip2 línea 12             |
 
-Las resistencias de terminación de 120 Ω para los cuatro canales CAN se controlan mediante las líneas GPIO correspondientes en `gpiochip2`. Las señales de control son activas en bajo: establecer una línea en `0` conecta la resistencia de terminación, mientras que establecerla en `1` desconecta la resistencia de terminación.
+Las resistencias de terminación de 120 Ω de los cuatro canales CAN se controlan mediante las líneas GPIO correspondientes de `gpiochip2`. Las señales de control son activas en nivel bajo: establecer una línea en `0` conecta la resistencia de terminación, mientras que establecerla en `1` la desconecta.
 
 Introduce el siguiente comando para ver las líneas GPIO:
 
@@ -888,9 +888,9 @@ sudo gpioset --mode=wait gpiochip2 10=1 # CAN2
 sudo gpioset --mode=wait gpiochip2 12=1 # CAN3
 ```
 
-#### Modo Classic CAN
+#### Modo CAN clásico
 
-El siguiente script implementa una prueba de comunicación en bucle entre CAN0/CAN1 y CAN2/CAN3, incluyendo la activación de la resistencia terminal, la configuración de la velocidad de bits y la transmisión bidireccional de datos.
+El siguiente script implementa una prueba de comunicación en bucle entre CAN0/CAN1 y CAN2/CAN3, que incluye la activación de la resistencia de terminación, la configuración de la velocidad de bits y la transmisión bidireccional de datos.
 
 <div align="center">
   <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_hw_2.png"/>
@@ -898,7 +898,7 @@ El siguiente script implementa una prueba de comunicación en bucle entre CAN0/C
 
 El diagrama de cableado se muestra a continuación:
 
-| Desde | Hacia |
+| Desde | Hasta |
 | --- | --- |
 | CAN0_H | CAN1_H |
 | CAN0_L | CAN1_L |
@@ -919,7 +919,7 @@ sudo chmod +x test_can.sh
 sudo ./test_can.sh
 ```
 
-El código del script para `test_can.sh` es el siguiente:
+El código del script `test_can.sh` es el siguiente:
 
 <details>
 <summary> test_can.sh </summary>
@@ -1010,7 +1010,7 @@ wait
 </details>
 
 :::note
-En el script de prueba CAN, reemplaza PW con tu propia contraseña de Jetson.
+En el script de prueba de CAN, sustituye PW por tu propia contraseña de Jetson.
 :::
 
 Se completará la transmisión y recepción de datos entre **CAN0** y **CAN1**:
@@ -1021,7 +1021,7 @@ Se completará la transmisión y recepción de datos entre **CAN0** y **CAN1**:
 
 #### Modo CAN-FD
 
-CAN FD admite mayores tasas de transmisión de datos y longitudes de trama de datos más grandes. El siguiente script implementa una prueba de bucle de retorno CAN FD.
+CAN FD admite velocidades de transmisión de datos más altas y tramas de datos de mayor longitud. El siguiente script realiza una prueba de bucle de retorno CAN FD.
 
 Crea `test_canfd.sh` para probar la transmisión y recepción de datos entre **CAN0↔CAN1** y **CAN2↔CAN3** en modo CAN-FD:
 
@@ -1031,7 +1031,7 @@ sudo chmod +x test_canfd.sh
 sudo ./test_canfd.sh
 ```
 
-El código del script para `test_canfd.sh` es el siguiente:
+El código del script `test_canfd.sh` es el siguiente:
 
 <details>
 <summary> test_canfd.sh </summary>
@@ -1125,7 +1125,7 @@ wait
 </details>
 
 :::note
-En el script de prueba CAN, reemplaza PW con tu propia contraseña de Jetson.
+En el script de prueba de CAN, sustituye PW por tu propia contraseña de Jetson.
 :::
 
 Se completará la transmisión y recepción de datos entre **CAN0↔CAN1** y **CAN2↔CAN3**:
@@ -1136,58 +1136,58 @@ Se completará la transmisión y recepción de datos entre **CAN0↔CAN1** y **C
 
 ## DI/DO
 
-Las interfaces DI/DO de reComputer Robotics J501 están integradas en el conector J25 2x10P, compartiendo la interfaz con las interfaces CAN. Admiten 4 canales de entrada digital y 4 canales de salida digital, con transmisión de señal estable y adaptación de voltaje de grado industrial, adecuados para conectar sensores digitales, relés y otros dispositivos periféricos.
+Las interfaces DI/DO de reComputer Robotics J501 están integradas en el conector J25 de 2x10P y comparten el conector con las interfaces CAN. Admiten 4 canales de entrada digital y 4 canales de salida digital, con transmisión de señales estable y adaptación de tensión de grado industrial, adecuados para conectar sensores digitales, relés y otros dispositivos periféricos.
 
 <div align="center">
   <img width="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/di_do_test.png"/>
 </div>
 
-### Conexión de hardware
+### Conexión del hardware
 
 #### Canales de entrada digital (DI)
 
-| Nombre del canal | Características de voltaje | Etiqueta GPIO | Nombre de pin | Chip GPIO | Número GPIO |
+| Nombre del canal | Características de tensión | Etiqueta GPIO | Nombre del pin | Chip GPIO | Número GPIO |
 |--------------|-------------------------|------------|----------|-----------|-------------|
-| DI_12V_1     | Entrada de 12V adaptativa      | DI_1_GPIO17 | PP.04    | gpiochip0 | 96          |
-| DI_12V_2     | Entrada de 12V adaptativa      | DI_1_GPIO18 | PQ.04    | gpiochip0 | 104         |
-| DI_12V_3     | Entrada de 12V adaptativa      | DI_1_GPIO19 | PN.02    | gpiochip0 | 86          |
-| DI_12V_4     | Entrada de 12V adaptativa      | DI_1_GPIO33 | PM.07    | gpiochip0 | 83          |
+| DI_12V_1     | Adaptable a entrada de 12V      | DI_1_GPIO17 | PP.04    | gpiochip0 | 96          |
+| DI_12V_2     | Adaptable a entrada de 12V      | DI_1_GPIO18 | PQ.04    | gpiochip0 | 104         |
+| DI_12V_3     | Adaptable a entrada de 12V      | DI_1_GPIO19 | PN.02    | gpiochip0 | 86          |
+| DI_12V_4     | Adaptable a entrada de 12V      | DI_1_GPIO33 | PM.07    | gpiochip0 | 83          |
 
 #### Canales de salida digital (DO)
 
-| Nombre del canal | Características de voltaje | Etiqueta GPIO | Nombre de pin | Chip GPIO | Número GPIO | Información adicional |
+| Nombre del canal | Características de tensión | Etiqueta GPIO | Nombre del pin | Chip GPIO | Número GPIO | Información adicional |
 |--------------|-------------------------|------------|----------|-----------|-------------|-----------------|
-| DO_40V_1     | Salida de drenador abierto; ~0V (bajo) cuando no está tirado a alto, 12V (alto) cuando está tirado a alto | DO_1_GPIO | PAA.04 | gpiochip1 | 4 | Número correspondiente: 320 |
-| DO_40V_2     | Salida de drenador abierto; ~0V (bajo) cuando no está tirado a alto, 12V (alto) cuando está tirado a alto | DO_2_GPIO | PAA.07 | gpiochip1 | 7 | Número correspondiente: 323 |
-| DO_40V_3     | Salida de drenador abierto; ~0V (bajo) cuando no está tirado a alto, 12V (alto) cuando está tirado a alto | DO_3_GPIO | PBB.01 | gpiochip1 | 9 | Número correspondiente: 325 |
-| DO_40V_4     | Salida de drenador abierto; ~0V (bajo) cuando no está tirado a alto, 12V (alto) cuando está tirado a alto | DO_4_GPIO | PBB.00 | gpiochip1 | 8 | Número correspondiente: 324 |
+| DO_40V_1     | Salida de drenador abierto; ~0V (bajo) sin resistencia de elevación, 12V (alto) con resistencia de elevación | DO_1_GPIO | PAA.04 | gpiochip1 | 4 | Número correspondiente: 320 |
+| DO_40V_2     | Salida de drenador abierto; ~0V (bajo) sin resistencia de elevación, 12V (alto) con resistencia de elevación | DO_2_GPIO | PAA.07 | gpiochip1 | 7 | Número correspondiente: 323 |
+| DO_40V_3     | Salida de drenador abierto; ~0V (bajo) sin resistencia de elevación, 12V (alto) con resistencia de elevación | DO_3_GPIO | PBB.01 | gpiochip1 | 9 | Número correspondiente: 325 |
+| DO_40V_4     | Salida de drenador abierto; ~0V (bajo) sin resistencia de elevación, 12V (alto) con resistencia de elevación | DO_4_GPIO | PBB.00 | gpiochip1 | 8 | Número correspondiente: 324 |
 
-Las definiciones de pines clave para las interfaces DI/DO en el conector J25 son las siguientes (la numeración de pines corresponde al conector físico):
+Las definiciones principales de los pines de las interfaces DI/DO del conector J25 son las siguientes (la numeración corresponde al conector físico):
 
 | Número de pin | Etiqueta de función | Descripción |
 |------------|----------------|-------------|
-| 1          | DI_12V_1       | Canal de entrada digital de 12V 1 |
-| 3          | DI_12V_2       | Canal de entrada digital de 12V 2 |
-| 5          | DI_12V_3       | Canal de entrada digital de 12V 3 |
-| 7          | DI_12V_4       | Canal de entrada digital de 12V 4 |
-| 9          | GND_DI         | Tierra para canales de entrada digital |
-| 2          | DO_40V_1       | Canal de salida digital de 40V 1 |
-| 4          | DO_40V_2       | Canal de salida digital de 40V 2 |
-| 6          | DO_40V_3       | Canal de salida digital de 40V 3 |
-| 8          | DO_40V_4       | Canal de salida digital de 40V 4 |
-| 10         | GND_DO         | Tierra para canales de salida digital |
+| 1          | DI_12V_1       | Canal 1 de entrada digital de 12V |
+| 3          | DI_12V_2       | Canal 2 de entrada digital de 12V |
+| 5          | DI_12V_3       | Canal 3 de entrada digital de 12V |
+| 7          | DI_12V_4       | Canal 4 de entrada digital de 12V |
+| 9          | GND_DI         | Tierra para los canales de entrada digital |
+| 2          | DO_40V_1       | Canal 1 de salida digital de 40V |
+| 4          | DO_40V_2       | Canal 2 de salida digital de 40V |
+| 6          | DO_40V_3       | Canal 3 de salida digital de 40V |
+| 8          | DO_40V_4       | Canal 4 de salida digital de 40V |
+| 10         | GND_DO         | Tierra para los canales de salida digital |
 
 :::note
-Para el pinout completo (incluidas las interfaces CAN), consulta la documentación de hardware de reComputer Robotics J501 para evitar conexiones incorrectas.
+Para consultar la distribución completa de pines (incluidas las interfaces CAN), consulta la documentación de hardware de reComputer Robotics J501 para evitar conexiones incorrectas.
 :::
 
 ### Instrucciones de uso
 
-**Operación de salida digital (DO)**
+**Funcionamiento de la salida digital (DO)**
 
-Las interfaces DO adoptan salida de drenador abierto. Puedes configurar el nivel de salida (alto/bajo) mediante comandos para controlar periféricos como relés y LED.
+Las interfaces DO utilizan salidas de drenador abierto. Puedes establecer el nivel de salida (alto/bajo) mediante comandos para controlar periféricos como relés y LED.
 
-Ejecute el siguiente comando para habilitar el canal DO (salida de 12 V, alimentado por la resistencia de pull-up externa y la fuente de alimentación de 12 V):
+Ejecuta el siguiente comando para habilitar el canal DO (salida de 12 V, alimentada por la resistencia pull-up externa y la fuente de alimentación de 12 V):
 
 ```
 # Enable DO_40V_1 (gpiochip1 4)
@@ -1203,19 +1203,19 @@ sudo gpioset --mode=wait 1 9=1
 sudo gpioset --mode=wait 1 8=1
 ```
 
-DO antes de tirar a nivel alto:
+DO antes de establecer el nivel alto:
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/di_do_before.png"/>
 </div>
 
-DO después de tirar a nivel alto:
+DO después de establecer el nivel alto:
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/do_after.png"/>
 </div>
 
-Ejecute el siguiente comando para deshabilitar el canal DO (salida ~0 V):
+Ejecuta el siguiente comando para deshabilitar el canal DO (salida de ~0 V):
 
 ```
 # Disable DO_40V_1 (gpiochip1 4)
@@ -1231,9 +1231,9 @@ sudo gpioset --mode=wait 1 9=0
 sudo gpioset --mode=wait 1 8=0
 ```
 
-**Operación de Entrada Digital (DI)**
+**Funcionamiento de la entrada digital (DI)**
 
-Utilice el comando `gpioget` para leer el nivel de entrada del canal DI (valor devuelto `1` = nivel alto, `0` = nivel bajo) y obtener el estado de los dispositivos periféricos.
+Usa el comando `gpioget` para leer el nivel de entrada del canal DI (valor devuelto `1` = nivel alto, `0` = nivel bajo) y obtener el estado de los dispositivos periféricos.
 
 El comando para leer el nivel del canal DI es el siguiente:
 
@@ -1265,8 +1265,8 @@ gpioget gpiochip0 83
 
 ### Instrucciones de uso
 
-Utilice cables Dupont para conectar los pines principales del canal SPI de destino (tomando /dev/spidev2.0 como ejemplo):
-Conecte el pin MOSI de SPI2.0 a su pin MISO (realizar transmisión/recepción de datos en bucle).
+Usa cables Dupont para conectar los pines principales del canal SPI deseado (tomando /dev/spidev2.0 como ejemplo):
+Conecta el pin MOSI de SPI2.0 a su pin MISO (para realizar una transmisión y recepción de datos en bucle).
 
 El diagrama de cableado es el siguiente:
 <div align="center">
@@ -1274,31 +1274,31 @@ El diagrama de cableado es el siguiente:
 </div>
 
 :::note
-Para usar SPI, retire la tapa lateral del dispositivo con un destornillador como se muestra arriba.
+Para usar SPI, retira la cubierta lateral del dispositivo con un destornillador, como se muestra arriba.
 :::
 
-**Paso 1: Cargar el módulo del kernel SPI (prerrequisito)**
-Antes de operar la interfaz SPI, asegúrese de que el módulo del kernel `spidev` esté cargado (el sistema predeterminado puede precargarlo, pero se recomienda verificarlo manualmente):
+**Paso 1: Cargar el módulo SPI del kernel (requisito previo)**
+Antes de utilizar la interfaz SPI, asegúrate de que el módulo `spidev` del kernel esté cargado (el sistema puede precargarlo de forma predeterminada, pero se recomienda verificarlo manualmente):
 
 ```bash
 sudo modprobe spidev
 ```
 
 :::note
-Si el comando se ejecuta sin mensajes de error, significa que el módulo se cargó correctamente; si el módulo ya está cargado, el comando no devolverá ninguna información, lo cual es un fenómeno normal.
+Si el comando se ejecuta sin mensajes de error, significa que el módulo se ha cargado correctamente; si el módulo ya está cargado, el comando no devolverá ninguna información, lo cual es normal.
 :::
 
 **Paso 2: Ver los nodos de dispositivo SPI**
-Introduzca el siguiente comando en la terminal para ver el nombre del dispositivo mapeado por la interfaz SPI de reComputer Robotics J501:
+Introduce el siguiente comando en la terminal para ver el nombre del dispositivo asignado a la interfaz SPI de reComputer Robotics J501:
 
 ```bash
 ls /dev/spidev*
 ```
 
-Si no se muestra ningún nodo de dispositivo, significa que el módulo `spidev` no se cargó correctamente. Ejecute de nuevo `sudo modprobe spidev` y revise el registro del sistema para la resolución de problemas.
+Si no se muestra ningún nodo de dispositivo, significa que el módulo `spidev` no se ha cargado correctamente. Vuelve a ejecutar `sudo modprobe spidev` y consulta el registro del sistema para solucionar el problema.
 
 **Paso 3: Obtener y compilar el código de prueba SPI**
-Obtenga el código de prueba `spidev-test` desde GitHub y compílelo:
+Descarga el código de prueba `spidev-test` de GitHub y compílalo:
 
 ```bash
 git clone https://github.com/rm-hull/spidev-test
@@ -1307,23 +1307,23 @@ gcc spidev_test.c -o spidev_test
 ```
 
 **Paso 4: Ejecutar el programa de prueba SPI**
-Introduzca el siguiente comando en la terminal para ejecutar el programa de prueba SPI (tomando `/dev/spidev2.0` como ejemplo):
+Introduce el siguiente comando en la terminal para ejecutar el programa de prueba SPI (tomando `/dev/spidev2.0` como ejemplo):
 
 ```bash
 sudo ./spidev_test -v -D /dev/spidev2.0 -s 100000
 ```
 
 **Paso 5: Verificar el resultado de la prueba**
-Después de ejecutar el comando de prueba, puede observar en la terminal el estado de transmisión y recepción de datos de la interfaz SPI2.0. La salida principal es la siguiente:
+Después de ejecutar el comando de prueba, puedes observar el estado de transmisión y recepción de datos de la interfaz SPI2.0 en la terminal. La salida principal es la siguiente:
 <div align="center">
   <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/spi_out.png"/>
 </div>
 
-> Criterio clave de juicio: los datos TX (transmitidos) son consistentes con los datos RX (recibidos), lo que indica que la prueba de bucle SPI se ha realizado correctamente y que la función de la interfaz SPI es normal.
+> Criterio principal: Los datos TX (transmitidos) coinciden con los datos RX (recibidos), lo que indica que la prueba de bucle SPI se ha realizado correctamente y que la interfaz SPI funciona con normalidad.
 
 ## UART
 
-El reComputer Robotics J501 está equipado con 2 interfaces UART independientes (UART1 y UART2) que admiten modos de comunicación RS232, RS422 y RS485, con transmisión de señal estable y amplia compatibilidad con dispositivos periféricos.
+El reComputer Robotics J501 está equipado con 2 interfaces UART independientes (UART1 y UART2) que admiten los modos de comunicación RS232, RS422 y RS485, con transmisión de señales estable y amplia compatibilidad con dispositivos periféricos.
 
 ### Conexión de hardware
 
@@ -1332,50 +1332,50 @@ El reComputer Robotics J501 está equipado con 2 interfaces UART independientes 
 | Nombre del canal | Nodo de dispositivo | Modos compatibles | Velocidad en baudios predeterminada | Comando de habilitación GPIO | Método de cambio de modo |
 |--------------|-------------|-----------------|-------------------|--------------------|-------------------|
 | UART1 (DB9-1) | /dev/ttyTHS1 | RS232, RS422, RS485 | RS232: 115200 bps; RS422/RS485: 9600 bps | `gpioset --mode=wait gpiochip0 2=0` | Interruptor DIP SW3 (DIP de 8 pines) |
-| UART2 (DB9-2) | /dev/ttyTHS4 | RS232 (predeterminado) | 115200 bps | `gpioset --mode=wait gpiochip2 15=0` | RS232 fijo (sin conmutación) |
+| UART2 (DB9-2) | /dev/ttyTHS4 | RS232 (predeterminado) | 115200 bps | `gpioset --mode=wait gpiochip2 15=0` | RS232 fijo (sin interruptor) |
 
 **Definición de pines (conector DB9)**
 
-La función de cada pin DB9 varía según el modo de comunicación. Consulte la siguiente tabla para un cableado preciso (la numeración de pines sigue las especificaciones estándar del conector DB9 macho):
+La función de cada pin DB9 varía según el modo de comunicación. Consulta la siguiente tabla para realizar el cableado correctamente (la numeración de pines sigue las especificaciones estándar del conector macho DB9):
 
 | Número de pin DB9 | Función en modo RS232 | Función en modo RS422 | Función en modo RS485 |
 |----------------|---------------------|---------------------|---------------------|
-| 1              | -                   | TXD- (Transmit Data-) | Data- (Differential Data-) |
-| 2              | RXD (Receive Data)  | TXD+ (Transmit Data+) | Data+ (Differential Data+) |
-| 3              | TXD (Transmit Data) | RXD+ (Receive Data+) | -                   |
-| 4              | -                   | RXD- (Receive Data-) | -                   |
-| 5              | GND (Ground)        | GND (Ground)        | GND (Ground)        |
+| 1              | -                   | TXD- (Datos de transmisión-) | Data- (Datos diferenciales-) |
+| 2              | RXD (Datos de recepción)  | TXD+ (Datos de transmisión+) | Data+ (Datos diferenciales+) |
+| 3              | TXD (Datos de transmisión) | RXD+ (Datos de recepción+) | -                   |
+| 4              | -                   | RXD- (Datos de recepción-) | -                   |
+| 5              | GND (Tierra)        | GND (Tierra)        | GND (Tierra)        |
 | 6              | -                   | -                   | -                   |
-| 7              | RTS (Request to Send) | -                   | -                   |
-| 8              | CTS (Clear to Send) | -                   | -                   |
+| 7              | RTS (Solicitud de envío) | -                   | -                   |
+| 8              | CTS (Listo para enviar) | -                   | -                   |
 | 9              | -                   | -                   | -                   |
 
-**Configuración de modo (interruptor DIP SW3)**
+**Configuración del modo (interruptor DIP SW3)**
 
-Solo UART1 (DB9-1) admite el cambio de modo mediante el interruptor DIP SW3 (UART2 está fijado en RS232). El interruptor es de tipo DIP de 8 pines, con pines de configuración principales etiquetados como MODE_0, MODE_1 y MODE_2 en el esquema.
+Solo UART1 (DB9-1) admite el cambio de modo mediante el interruptor DIP SW3 (UART2 está fijado en RS232). El interruptor es de tipo DIP de 8 pines, con los pines principales de configuración identificados como MODE_0, MODE_1 y MODE_2 en el esquema.
 
-La interfaz se muestra en la figura siguiente:
+La interfaz se muestra en la siguiente figura:
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/Switch.png"/>
 </div>
 
 **Reglas de configuración**
 
-| Modo de trabajo | Combinación del interruptor DIP (MODE_2, MODE_1, MODE_0) | Operación del estado del interruptor |
+| Modo de funcionamiento | Combinación del interruptor DIP (MODE_2, MODE_1, MODE_0) | Operación del interruptor |
 |--------------|------------------------------------------------|------------------------|
-| RS232        | 0 (OFF), 0 (OFF), 1 (ON)                       | MODE_0: cambiar a ON; MODE_1/MODE_2: mantener en OFF |
-| RS422        | 0 (OFF), 0 (OFF), 0 (OFF) o 1 (ON), 0 (OFF), 0 (OFF) | MODE_0/MODE_1: mantener en OFF; MODE_2: opcional (ON/OFF) |
-| RS485        | 0 (OFF), 1 (ON), 0 (OFF) o 1 (ON), 1 (ON), 0 (OFF) | MODE_1: cambiar a ON; MODE_0/MODE_2: opcional (ON/OFF) |
+| RS232        | 0 (APAGADO), 0 (APAGADO), 1 (ENCENDIDO)                       | MODE_0: Cambiar a ENCENDIDO; MODE_1/MODE_2: Mantener APAGADO |
+| RS422        | 0 (APAGADO), 0 (APAGADO), 0 (APAGADO) o 1 (ENCENDIDO), 0 (APAGADO), 0 (APAGADO) | MODE_0/MODE_1: Mantener APAGADO; MODE_2: Opcional (ENCENDIDO/APAGADO) |
+| RS485        | 0 (APAGADO), 1 (ENCENDIDO), 0 (APAGADO) o 1 (ENCENDIDO), 1 (ENCENDIDO), 0 (APAGADO) | MODE_1: Cambiar a ENCENDIDO; MODE_0/MODE_2: Opcional (ENCENDIDO/APAGADO) |
 
 :::note
-Después de completar la conexión de hardware, utilice un software de terminal (por ejemplo, CuteCom) para probar la función de comunicación UART. Si CuteCom no está instalado, ejecute `sudo apt-get install cutecom` para instalarlo. Asegúrese de que el canal UART se haya habilitado mediante el comando GPIO.
+Después de completar la conexión de hardware, usa un programa de terminal (por ejemplo, CuteCom) para probar la comunicación UART. Si CuteCom no está instalado, ejecuta `sudo apt-get install cutecom` para instalarlo. Asegúrate de que el canal UART se haya habilitado mediante el comando GPIO.
 :::
 
 ### Instrucciones de uso
 
 **Comandos de habilitación GPIO**
 
-Antes de conectar, ejecute el comando de habilitación GPIO en la terminal para activar el canal UART correspondiente:
+Antes de conectar, ejecuta el comando de habilitación GPIO en la terminal para activar el canal UART correspondiente:
 
 ```bash
 # Enable UART1 (ttyTHS1)
@@ -1385,9 +1385,9 @@ sudo gpioset --mode=wait gpiochip0 2=0
 sudo gpioset --mode=wait gpiochip2 15=0
 ```
 
-#### Prueba en modo RS232
+#### Prueba del modo RS232
 
-Aquí puede utilizar un adaptador USB a RS232 para probar la interfaz. Hemos utilizado el [Adaptador UGREEN USB a RS232](https://www.amazon.com/UGREEN-Converter-Adapter-Chipset-Windows/dp/B00QUZY4UG?th=1) para nuestras pruebas.
+Puedes usar un adaptador de USB a RS232 para probar la interfaz. Para nuestras pruebas hemos utilizado el [adaptador UGREEN de USB a RS232](https://www.amazon.com/UGREEN-Converter-Adapter-Chipset-Windows/dp/B00QUZY4UG?th=1).
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_1.png"/>
@@ -1400,20 +1400,20 @@ El diagrama de cableado se muestra a continuación:
 </div>
 
 **Paso 1: Iniciar CuteCom**
-Ejecute `sudo cutecom` para iniciar el software de terminal CuteCom.
+Ejecuta `sudo cutecom` para iniciar el programa de terminal CuteCom.
 
 **Paso 2: Configurar los parámetros del puerto serie**
-Configure el puerto serie con los siguientes parámetros:
+Configura el puerto serie con los siguientes parámetros:
 
 - Dispositivo: `/dev/ttyTHS1` (UART1) o `/dev/ttyTHS4` (UART2)
 - Velocidad en baudios: 115200 bps
-- Bits de datos: 8, Paridad: Ninguna, Bits de parada: 1, Control de flujo: Ninguno
+- Bits de datos: 8, paridad: ninguna, bits de parada: 1, control de flujo: ninguno
 
 **Paso 3: Abrir el puerto serie**
-Haga clic en "Open Device" para abrir el puerto serie.
+Haz clic en "Open Device" para abrir el puerto serie.
 
 **Paso 4: Enviar datos de prueba**
-Envíe datos de prueba (por ejemplo, "232 test from jetson") y verifique la recepción de datos desde el dispositivo periférico.
+Envía datos de prueba (por ejemplo, "prueba 232 desde jetson") y verifica la recepción de datos desde el dispositivo periférico.
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_2.png"/>
@@ -1422,9 +1422,9 @@ Envíe datos de prueba (por ejemplo, "232 test from jetson") y verifique la rece
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_3.png"/>
 </div>
 
-#### Prueba en modo RS485
+#### Prueba del modo RS485
 
-Aquí puede utilizar un adaptador USB a RS485 para probar la interfaz. Hemos utilizado el [Adaptador DTech USB a RS485](https://www.amazon.com/Adapter-Serial-Terminal-Ferrite-Windows/dp/B08SM5MX8K) para nuestras pruebas.
+Puedes usar un adaptador de USB a RS485 para probar la interfaz. Para nuestras pruebas hemos utilizado el [adaptador DTech de USB a RS485](https://www.amazon.com/Adapter-Serial-Terminal-Ferrite-Windows/dp/B08SM5MX8K).
 
 El diagrama de cableado se muestra a continuación:
 
@@ -1433,28 +1433,28 @@ El diagrama de cableado se muestra a continuación:
 </div>
 
 **Paso 1: Iniciar CuteCom**
-Ejecute `sudo cutecom` para iniciar el software de terminal CuteCom.
+Ejecuta `sudo cutecom` para iniciar el programa de terminal CuteCom.
 
 **Paso 2: Configurar los parámetros del puerto serie**
-Configure el puerto serie con los siguientes parámetros:
+Configura el puerto serie con los siguientes parámetros:
 
 - Dispositivo: `/dev/ttyTHS1`
 - Velocidad en baudios: 9600 bps
-- Bits de datos: 8, Paridad: Ninguna, Bits de parada: 1, Control de flujo: Ninguno
+- Bits de datos: 8, paridad: ninguna, bits de parada: 1, control de flujo: ninguno
 
 **Paso 3: Abrir el puerto serie**
-Haga clic en "Open Device" para abrir el puerto serie.
+Haz clic en "Open Device" para abrir el puerto serie.
 
 **Paso 4: Enviar datos de prueba**
-Envíe datos de prueba (por ejemplo, "485 test from jetson") y verifique la recepción de datos desde el dispositivo periférico.
+Envía datos de prueba (por ejemplo, "prueba 485 desde jetson") y verifica la recepción de datos desde el dispositivo periférico.
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs485_1.png"/>
 </div>
 
-#### Prueba en modo RS422
+#### Prueba del modo RS422
 
-Aquí puede utilizar un adaptador USB a RS422 para probar la interfaz. Hemos utilizado el [Adaptador DTech USB a RS485](https://www.amazon.com/Adapter-Serial-Terminal-Ferrite-Windows/dp/B08SM5MX8K) para nuestras pruebas.
+Puedes usar un adaptador de USB a RS422 para probar la interfaz. Para nuestras pruebas hemos utilizado el [adaptador DTech de USB a RS485](https://www.amazon.com/Adapter-Serial-Terminal-Ferrite-Windows/dp/B08SM5MX8K).
 
 El diagrama de cableado se muestra a continuación:
 
@@ -1469,14 +1469,14 @@ Ejecuta `sudo cutecom` para iniciar el software de terminal CuteCom.
 Configura el puerto serie con los siguientes parámetros:
 
 - Dispositivo: `/dev/ttyTHS1`
-- Velocidad en baudios: 9600 bps
-- Bits de datos: 8, Paridad: Ninguna, Bits de parada: 1, Control de flujo: Ninguno
+- Velocidad de transmisión: 9600 bps
+- Bits de datos: 8, Paridad: ninguna, Bits de parada: 1, Control de flujo: ninguno
 
 **Paso 3: Abrir el puerto serie**
 Haz clic en "Open Device" para abrir el puerto serie.
 
 **Paso 4: Enviar datos de prueba**
-Envía datos de prueba (por ejemplo, "422 test from jetson") y verifica la recepción de datos desde el dispositivo periférico.
+Envía datos de prueba (por ejemplo, "prueba 422 desde Jetson") y verifica la recepción de datos del dispositivo periférico.
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs422.png"/>
@@ -1484,16 +1484,16 @@ Envía datos de prueba (por ejemplo, "422 test from jetson") y verifica la recep
 
 ## RTC
 
-La reComputer Robotics J501 incluye un RTC de hardware con batería de respaldo para un cronometraje preciso. Hay dos formas de proporcionar energía de respaldo al RTC:
+El reComputer Robotics J501 incluye un RTC de hardware con batería de respaldo para mantener la hora con precisión. Hay dos formas de proporcionar alimentación de respaldo al RTC:
 
-1. Usar el portapilas de moneda CR1220 (J14)
-2. Usar el conector RTC de 2 pines - J4 para conexión de alimentación externa
+1. Mediante el portapilas de botón CR1220 (J14)
+2. Mediante el conector RTC de 2 pines J4 para una conexión de alimentación externa
 
 ### Conexión de hardware
 
-**Método 1: Usar el portapilas de moneda CR1220**
+**Método 1: Usar el portapilas de botón CR1220**
 
-Conecta una batería de moneda CR1220 de 3 V al zócalo RTC de la placa como se muestra a continuación. Asegúrate de que el extremo positivo (+) de la batería esté orientado hacia arriba.
+Conecta una pila de botón CR1220 de 3 V al portapilas RTC de la placa como se muestra a continuación. Asegúrate de que el polo positivo (+) de la pila esté orientado hacia arriba.
 
 <div align="center">
   <img width="300" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_0.png"/>
@@ -1501,7 +1501,7 @@ Conecta una batería de moneda CR1220 de 3 V al zócalo RTC de la placa como se 
 
 **Método 2: Usar el conector RTC de 2 pines**
 
-El conector RTC de 2 pines proporciona una forma alternativa de conectar alimentación externa al RTC.
+El conector RTC de 2 pines ofrece una forma alternativa de conectar una fuente de alimentación externa al RTC.
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_2pin_pinout.png"/>
@@ -1509,18 +1509,18 @@ El conector RTC de 2 pines proporciona una forma alternativa de conectar aliment
 
 ### Instrucciones de uso
 
-**Paso 1.** Conecta una batería RTC como se mencionó anteriormente.
+**Paso 1.** Conecta una batería RTC como se indicó anteriormente.
 
-**Paso 2.** Enciende la reComputer Robotics J501.
+**Paso 2.** Enciende el reComputer Robotics J501.
 
-**Paso 3.** En el escritorio de Ubuntu, haz clic en el menú desplegable en la esquina superior derecha, navega a `Settings > Date & Time`, conéctate a una red mediante un cable Ethernet y selecciona **Automatic Date & Time** para obtener la fecha y hora automáticamente.
+**Paso 3.** En el escritorio de Ubuntu, haz clic en el menú desplegable de la esquina superior derecha, ve a `Settings > Date & Time`, conéctate a una red mediante un cable Ethernet y selecciona **Automatic Date & Time** para obtener la fecha y la hora automáticamente.
 
 <div align="center">
   <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_1.png"/>
 </div>
 
 :::note
-Si no te has conectado a internet mediante Ethernet, puedes configurar la fecha y hora manualmente aquí.
+Si no te has conectado a Internet mediante Ethernet, puedes configurar la fecha y la hora manualmente aquí.
 :::
 
 **Paso 4.** Abre una ventana de terminal y ejecuta el siguiente comando para comprobar la hora del reloj de hardware:
@@ -1529,22 +1529,22 @@ Si no te has conectado a internet mediante Ethernet, puedes configurar la fecha 
 cat /sys/devices/platform/bpmp/bpmp\:i2c/i2c-4/4-003c/nvvrs-pseq-rtc/rtc/rtc0/time
 ```
 
-**Paso 5.** Desconecta la conexión de red y reinicia el dispositivo. Verás que el sistema ha perdido la alimentación pero la hora sigue funcionando con normalidad.
+**Paso 5.** Desconecta la conexión de red y reinicia el dispositivo. Verás que la hora del sistema se mantiene y funciona con normalidad pese a la pérdida de alimentación.
 <div align="center">
   <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_2.png"/>
 </div>
 
 ## Pantalla
 
-La Robotics J501 está equipada con un HDMI para salida de pantalla de alta resolución.
+El Robotics J501 está equipado con un puerto HDMI para salida de vídeo de alta resolución.
 
 ## Puerto de expansión
 
-La placa portadora Robotics J501 incluye un conector de expansión de cámara para la placa de extensión GMSL. Puede conectar y operar simultáneamente cuatro cámaras GMSL al mismo tiempo.
+La placa portadora Robotics J501 cuenta con un conector de expansión de cámara para una placa de expansión GMSL. Puede conectar y utilizar cuatro cámaras GMSL simultáneamente.
 
 ### Conexión de hardware
 
-A continuación se muestra la ranura de conexión de la placa de expansión de cámara GMSL de la placa portadora Robotics J501 (es necesario preparar una placa de extensión con antelación):
+Aquí se muestra la ranura de conexión de la placa de expansión de cámaras GMSL de la placa portadora Robotics J501 (es necesario preparar una placa de expansión de antemano):
 
 <div style={{display: 'flex', justifyContent: 'center', gap: '20px'}}>
   <div>
@@ -1555,7 +1555,7 @@ A continuación se muestra la ranura de conexión de la placa de expansión de c
   </div>
 </div>
 
-Los siguientes son los modelos de cámaras GMSL que ya hemos soportado:
+Los siguientes son los modelos de cámaras GMSL que ya son compatibles:
 
 - [SG3S-ISX031C-GMSL2F](https://www.seeedstudio.com/SG3S-ISX031C-GMSL2F-p-6245.html)
 - SG2-AR0233C-5200-G2A
@@ -1566,10 +1566,10 @@ Los siguientes son los modelos de cámaras GMSL que ya hemos soportado:
 ### Instrucciones de uso
 
 :::note
-Antes de habilitar la funcionalidad GMSL, asegúrate de haber instalado una versión de JetPack con el controlador para la placa de expansión GMSL.
+Antes de habilitar la funcionalidad GMSL, asegúrate de haber instalado una versión de JetPack con el controlador de la placa de expansión GMSL.
 :::
 
-### Configurar el archivo Jetson IO
+### Configurar el archivo IO de Jetson
 
 ```bash
 sudo /opt/nvidia/jetson-io/jetson-io.py
@@ -1592,7 +1592,7 @@ sudo /opt/nvidia/jetson-io/jetson-io.py
 </div>
 
 :::note
-Hay tres archivos de superposición en total, a saber, Seeed GMSL 1X4 3G, Seeed GMSL 1X4 6G, Seeed GMSL 1X4 y Orbbec Gemini 335Lg. Estos corresponden respectivamente a la cámara 3G de SG3S, la cámara 6G de SG2 y SG8S, y la cámara de Orbbec. Como se muestra en la Figura 3, configura el archivo io de acuerdo con el modelo de tu cámara.
+Hay tres archivos de superposición en total, a saber, Seeed GMSL 1X4 3G, Seeed GMSL 1X4 6G, Seeed GMSL 1X4 y Orbbec Gemini 335Lg. Estos corresponden respectivamente a la cámara 3G de SG3S, la cámara 6G de SG2 y SG8S, y la cámara de Orbbec. Como se muestra en la figura 3, configura el archivo IO según el modelo de tu cámara.
 :::
 
 **Paso 2.** Instala las herramientas de configuración de la interfaz de vídeo.
@@ -1602,24 +1602,24 @@ sudo apt update
 sudo apt install v4l-utils wmctrl
 ```
 <!-- 
-### Use the camera of Gemini 335Lg
+### Usar la cámara Gemini 335Lg
 
-The first time you turn it on, you might need to update the firmware.
+La primera vez que la enciendas, es posible que debas actualizar el firmware.
 <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/update.png"/>
 </div>
 
-Opening the data stream, you can view the video from the camera.
+Al abrir el flujo de datos, puedes ver el vídeo de la cámara.
 <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/g_camera.png"/>
 </div> -->
 
 ### Usar las cámaras de la Serie SGxxx
 
-**Paso 1.** Configura el modo de sincronización de fotogramas (¡no está habilitado por defecto!).
+**Paso 1.** Configura el modo de sincronización de fotogramas (¡no está habilitado de forma predeterminada!).
 
 :::info
-Aquí demostramos cómo configurar cámaras de diferentes modelos y resoluciones.
+Aquí mostramos cómo configurar cámaras de diferentes modelos y resoluciones.
 :::
 
 ```bash
@@ -1632,9 +1632,9 @@ v4l2-ctl -V --set-fmt-video=width=1920,height=1536 -c sensor_mode=0 -d /dev/vide
 ```
 
 :::note
-`trig_mode = 1` habilita la sincronización de fotogramas, mientras que `trig_mode = 0` deshabilita la sincronización de fotogramas. La configuración predeterminada es deshabilitar la sincronización de fotogramas.
+`trig_mode = 1` habilita la sincronización de fotogramas, mientras que `trig_mode = 0` la deshabilita. La configuración predeterminada deshabilita la sincronización de fotogramas.
 
-`--set-fmt-video` sigue la resolución que se selecciona en función de la cámara conectada. Actualmente, hay tres opciones de sensor_mode, cada una correspondiente a una resolución diferente.
+`--set-fmt-video` utiliza la resolución seleccionada según la cámara conectada. Actualmente, hay tres opciones de sensor_mode, cada una correspondiente a una resolución diferente.
 
 - sensor_mode=0 -------> YUYV8_1X16/1920x1536
 - sensor_mode=1 -------> YUYV8_1X16/1920x1080
@@ -1680,19 +1680,19 @@ gst-launch-1.0 \
 
 ## Recursos
 
-- [Esquemático de la placa portadora reComputer Robotics J501](https://files.seeedstudio.com/wiki/recomputer_robotic_j501/reComputer%20Robotics%20J501%20Main%20Board%20for%20Jetson%20AGX%20Orin_V1.0_SCH_2512161.pdf)
-- [Hoja de datos de la placa portadora reComputer Robotics J501](https://files.seeedstudio.com/wiki/recomputer_robotic_j501/reComputer_robotics_J501_datasheet.pdf)
+- [Esquema de la placa portadora reComputer Robotics J501](https://files.seeedstudio.com/wiki/recomputer_robotic_j501/reComputer%20Robotics%20J501%20Main%20Board%20for%20Jetson%20AGX%20Orin_V1.0_SCH_2512161.pdf)
+- [Ficha técnica de la placa portadora reComputer Robotics J501](https://files.seeedstudio.com/wiki/recomputer_robotic_j501/reComputer_robotics_J501_datasheet.pdf)
 - [Catálogo de productos Seeed NVIDIA Jetson](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed_NVIDIA_Jetson_Catalog_in_Robotics_and_Edge_AI.pdf)
-- [Comparación de Nvidia Jetson](https://www.seeedstudio.com/blog/nvidia-jetson-comparison-nano-tx2-nx-xavier-nx-agx-orin/)
+- [Comparativa de Nvidia Jetson](https://www.seeedstudio.com/blog/nvidia-jetson-comparison-nano-tx2-nx-xavier-nx-agx-orin/)
 - [Casos de éxito de Seeed Nvidia Jetson](https://www.seeedstudio.com/blog/wp-content/uploads/2023/07/Seeed_NVIDIA_Jetson_Success_Cases_and_Examples.pdf)
-- [Hoja informativa de Seeed Jetson](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-Jetson-one-pager.pdf)
+- [Resumen de una página de Seeed Jetson](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-Jetson-one-pager.pdf)
 - [Código fuente de L4T de Seeed](https://github.com/Seeed-Studio/Linux_for_Tegra)
 
-<!-- - [reComputer Robotics 3D file](https://files.seeedstudio.com/products/NVIDIA-Jetson/recomputer_robotics_j401.stp) -->
-<!-- - [Mechanical Document-reComputer Robotics PCBA](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Robotics_PCBA.dxf) -->
-## Soporte técnico y debate sobre el producto
+<!-- - [Archivo 3D de reComputer Robotics](https://files.seeedstudio.com/products/NVIDIA-Jetson/recomputer_robotics_j401.stp) -->
+<!-- - [Documento mecánico de la PCBA de reComputer Robotics](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Robotics_PCBA.dxf) -->
+## Soporte técnico y debate sobre productos
 
-Gracias por elegir nuestros productos. Estamos aquí para ofrecerte diferentes tipos de soporte y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para adaptarnos a diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diferentes tipos de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
