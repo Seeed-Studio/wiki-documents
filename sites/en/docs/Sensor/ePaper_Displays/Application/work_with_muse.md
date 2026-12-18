@@ -17,7 +17,7 @@ last_update:
   author: Clair
 createdAt: '2026-12-01'
 url: https://wiki.seeedstudio.com/epaper_work_with_muse/
-updatedAt: '2026-12-01'
+updatedAt: '2026-12-07'
 ---
 
 # Work with Muse

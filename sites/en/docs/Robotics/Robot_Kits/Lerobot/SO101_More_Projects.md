@@ -13,9 +13,10 @@ last_update:
   date: '2026-12-15'
   author: Genie
 createdAt: '2026-12-15'
-updatedAt: '2026-12-15'
+updatedAt: '2026-12-16'
 translation:
   skip: [zh-CN]
+url: https://wiki.seeedstudio.com/seeed_so101_more_projects/
 ---
 
 import '/src/css/rebot-wiki-style.css';

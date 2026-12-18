@@ -15,7 +15,7 @@ last_update:
   author: Sizhao zhou
 url: https://wiki.seeedstudio.com/recamera_pro_wifi_access/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # Access the Device over Wi-Fi

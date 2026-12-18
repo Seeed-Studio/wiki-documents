@@ -18,6 +18,9 @@ last_update:
   date: 2026-12-12
 translation:
   skip: [zh-CN]
+createdAt: '2026-12-12'
+url: https://wiki.seeedstudio.com/rebot_arm_b601_dm_parameter_identification/
+updatedAt: '2026-12-12'
 ---
 
 import Tabs from '@theme/Tabs';

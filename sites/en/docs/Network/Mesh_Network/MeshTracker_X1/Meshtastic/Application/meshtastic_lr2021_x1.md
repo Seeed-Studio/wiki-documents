@@ -16,7 +16,7 @@ last_update:
   date: 12/15/2026
   author: Michelle
 createdAt: '2026-12-15'
-updatedAt: '2026-12-15'
+updatedAt: '2026-12-16'
 url: https://wiki.seeedstudio.com/meshtracker_x1_lr2021_esphome_meshtastic/
 ---
 

@@ -16,7 +16,7 @@ last_update:
   author: yylin
 url: https://wiki.seeedstudio.com/recamera_pro_osd_masks/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # OSD Overlays and Privacy Masks

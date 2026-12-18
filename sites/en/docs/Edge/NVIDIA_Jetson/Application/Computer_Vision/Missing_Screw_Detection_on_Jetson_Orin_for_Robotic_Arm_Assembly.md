@@ -1,6 +1,6 @@
 ---
 title: Missing Screw Detection on Jetson Orin for Robotic Arm Assembly
-description: "See how one PoE camera and NVIDIA Jetson Orin NX check 52 screw positions on a robotic arm using pose estimation, full-resolution crops and multi-frame voting."
+description: See how one PoE camera and NVIDIA Jetson Orin NX check 52 screw positions on a robotic arm using pose estimation, full-resolution crops and multi-frame voting.
 keywords:
   - NVIDIA Jetson Orin NX
   - missing screw detection
@@ -21,7 +21,7 @@ last_update:
   date: 12/09/2026
   author: zibo
 createdAt: '2026-12-08'
-updatedAt: '2026-12-08'
+updatedAt: '2026-12-09'
 url: https://wiki.seeedstudio.com/jetson/industrial-screw-inspection/
 ---
 

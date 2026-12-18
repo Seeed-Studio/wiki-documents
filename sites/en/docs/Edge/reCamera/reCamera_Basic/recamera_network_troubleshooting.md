@@ -14,7 +14,7 @@ last_update:
   date: 12/18/2026
   author: Parker Hu
 createdAt: '2024-09-30'
-updatedAt: '2025-09-25'
+updatedAt: '2026-12-18'
 url: https://wiki.seeedstudio.com/recamera_network_connection/
 ---
 

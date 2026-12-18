@@ -2,13 +2,13 @@
 description: This guide explains the installation of Reticulous, in order to connect to the Reticulum mesh network using the Seeed Studio L2 Pro.
 title: Get Started with Reticulous
 keywords:
-    - reticulum
-    - L2 Pro
-    - reticulous
-    - mesh network
-    - network stack
-    - LoRa mesh
-    - transport-agnostic
+  - reticulum
+  - L2 Pro
+  - reticulous
+  - mesh network
+  - network stack
+  - LoRa mesh
+  - transport-agnostic
 image: https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/L2First.png
 slug: /reticulum_l2_pro_reticulous
 sku: 100029766

@@ -17,7 +17,7 @@ last_update:
   author: Sizhao zhou
 url: https://wiki.seeedstudio.com/recamera_pro_http_uart/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # Send Detection Results over HTTP or UART

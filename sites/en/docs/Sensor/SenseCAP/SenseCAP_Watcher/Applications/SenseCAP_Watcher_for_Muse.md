@@ -16,7 +16,7 @@ last_update:
   author: Clair
 createdAt: '2026-12-03'
 url: https://wiki.seeedstudio.com/sensecap_watcher_for_muse/
-updatedAt: '2026-12-03'
+updatedAt: '2026-12-07'
 ---
 
 # SenseCAP Watcher for Muse

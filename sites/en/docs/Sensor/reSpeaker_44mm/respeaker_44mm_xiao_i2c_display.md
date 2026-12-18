@@ -15,7 +15,7 @@ last_update:
   date: 11/25/2026
   author: Kasun Thushara
 createdAt: '2026-11-25'
-updatedAt: '2026-11-25'
+updatedAt: '2026-12-01'
 url: https://wiki.seeedstudio.com/respeaker_44mm_xiao_i2c_display/
 ---
 # I2C OLED Display for reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus

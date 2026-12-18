@@ -17,7 +17,7 @@ last_update:
   date: 11/17/2026
   author: Atul
 createdAt: '2026-11-11'
-updatedAt: '2026-11-17'
+updatedAt: '2026-11-30'
 url: https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/
 ---
 

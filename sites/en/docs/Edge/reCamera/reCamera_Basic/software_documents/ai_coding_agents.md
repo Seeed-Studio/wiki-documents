@@ -16,7 +16,7 @@ last_update:
   date: '2026-12-04'
   author: Go
 createdAt: '2026-11-20'
-updatedAt: '2026-12-04'
+updatedAt: '2026-12-09'
 url: https://wiki.seeedstudio.com/recamera_2002_development_cpp_skill/
 ---
 

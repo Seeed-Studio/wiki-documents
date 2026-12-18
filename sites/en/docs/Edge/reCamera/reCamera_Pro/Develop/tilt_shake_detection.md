@@ -20,7 +20,7 @@ last_update:
   author: Sizhao zhou
 url: https://wiki.seeedstudio.com/recamera_pro_imu_tilt_shake_detection/
 createdAt: '2026-07-16'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # Using reCamera Pro's Onboard IMU for Tilt and Shake Detection

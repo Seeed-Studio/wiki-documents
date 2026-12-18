@@ -13,6 +13,7 @@ last_update:
   author: Dayu
 createdAt: '2026-12-08'
 updatedAt: '2026-12-08'
+url: https://wiki.seeedstudio.com/seeed_jetson_bsp_changelog/
 ---
 
 import BspChangelog from '@site/src/components/jetson/BspChangelog';

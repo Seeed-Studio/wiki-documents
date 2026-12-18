@@ -11,6 +11,9 @@ keywords:
   - MuJoCo
   - Isaac Lab
   - PPO
+createdAt: '2026-12-15'
+url: https://wiki.seeedstudio.com/rebot_arm_b601_rs_ping_pong/
+updatedAt: '2026-12-15'
 ---
 
 import Tabs from '@theme/Tabs';

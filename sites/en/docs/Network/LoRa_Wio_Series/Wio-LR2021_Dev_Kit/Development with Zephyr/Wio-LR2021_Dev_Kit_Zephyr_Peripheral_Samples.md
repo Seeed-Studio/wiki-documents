@@ -21,7 +21,7 @@ last_update:
   date: 11/26/2026
   author: David Du
 createdAt: '2026-11-26'
-updatedAt: '2026-11-26'
+updatedAt: '2026-12-02'
 url: https://wiki.seeedstudio.com/wio_lr2021_dev_kit_zephyr_peripheral_samples/
 ---
 

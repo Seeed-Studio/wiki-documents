@@ -16,7 +16,7 @@ last_update:
   author: Rick
 url: https://wiki.seeedstudio.com/recamera_pro_model_path/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # Choose a Model Deployment Path

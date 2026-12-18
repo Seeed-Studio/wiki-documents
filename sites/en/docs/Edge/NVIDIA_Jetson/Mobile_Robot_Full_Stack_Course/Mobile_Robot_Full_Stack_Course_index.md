@@ -1,6 +1,6 @@
 ---
-title: "Mobile Robot Full-Stack Development in Practice"
-description: "Mobile robot full-stack course: Mobile Robot Full-Stack Development in Practice"
+title: Mobile Robot Full-Stack Development in Practice
+description: 'Mobile robot full-stack course: Mobile Robot Full-Stack Development in Practice'
 keywords:
   - reComputer
   - Jetson
@@ -10,6 +10,9 @@ slug: /jetson_mobile_robot_course_overview
 last_update:
   date: 12/10/2026
   author: Youjiang
+createdAt: '2026-12-11'
+url: https://wiki.seeedstudio.com/jetson_mobile_robot_course_overview/
+updatedAt: '2026-12-15'
 ---
 
 > Experiment code and configurations: [GitHub repository](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main).

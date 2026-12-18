@@ -12,6 +12,9 @@ slug: /xiao-ch32x035-getting-started
 last_update:
   date: 12/02/2026
   author: Seraphina
+createdAt: '2026-12-10'
+url: https://wiki.seeedstudio.com/xiao-ch32x035-getting-started/
+updatedAt: '2026-12-16'
 ---
 
 import Tabs from '@theme/Tabs';

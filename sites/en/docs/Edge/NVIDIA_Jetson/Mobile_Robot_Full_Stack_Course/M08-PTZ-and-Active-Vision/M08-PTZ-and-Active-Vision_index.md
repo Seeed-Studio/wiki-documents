@@ -1,6 +1,6 @@
 ---
-title: "M8 Execution Layer: Gimbal and Active Vision"
-description: "Mobile robot full-stack course: M8 Execution Layer: Gimbal and Active Vision"
+title: 'M8 Execution Layer: Gimbal and Active Vision'
+description: 'Mobile robot full-stack course: M8 Execution Layer: Gimbal and Active Vision'
 keywords:
   - reComputer
   - Jetson
@@ -10,6 +10,9 @@ slug: /jetson_mobile_robot_m_ptz_and_active_vision_overview
 last_update:
   date: 12/10/2026
   author: Youjiang
+createdAt: '2026-12-11'
+url: https://wiki.seeedstudio.com/jetson_mobile_robot_m_ptz_and_active_vision_overview/
+updatedAt: '2026-12-15'
 ---
 
 > Experiment code and configurations: [GitHub repository](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main).
