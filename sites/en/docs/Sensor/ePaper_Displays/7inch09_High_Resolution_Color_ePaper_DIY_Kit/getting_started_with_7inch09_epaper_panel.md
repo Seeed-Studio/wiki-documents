@@ -14,10 +14,10 @@ image: https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/1.png
 sidebar_position: 1
 slug: /getting_started_with_7inch09_high_resolution_color_epaper_diy_kit
 last_update:
-  date: 11/14/2026
+  date: 12/18/2026
   author: Clair
 createdAt: '2026-11-10'
-updatedAt: '2026-11-14'
+updatedAt: '2026-12-18'
 url: https://wiki.seeedstudio.com/getting_started_with_7inch09_high_resolution_color_epaper_diy_kit/
 ---
 
@@ -25,9 +25,11 @@ url: https://wiki.seeedstudio.com/getting_started_with_7inch09_high_resolution_c
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/1.png" style={{width:600, height:'auto'}}/></div>
 
+<!-- TODO: replace with the 7.09" DIY Kit product link once it is on the Seeed Bazaar
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/XIAO-7-5-ePaper-Panel-p-6416.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong></a>
 </div>
+-->
 
 ## Introduction
 
@@ -51,11 +53,13 @@ Whether you're building a smart home dashboard, a digital photo frame, a weather
     </div>
     </td>
     <td><div align="center"><img width ={300} src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/02_panel.png"/></div>
+    <!-- TODO: replace with the 7.09" Spectra 6 panel product link once it is on the Seeed Bazaar
     <div class="get_one_now_container" style={{textAlign: 'center'}}>
         <a class="get_one_now_item" href="https://www.seeedstudio.com/13-3inch-Six-Color-eInk-ePaper-Display-with-1200x1600-Pixels-p-6569.html" target="_blank">
                 <strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong>
         </a>
     </div>
+    -->
     </td>
     </tr>
  </table>
@@ -84,14 +88,15 @@ Whether you're building a smart home dashboard, a digital photo frame, a weather
 | **Power Supply** | 5V via USB Type-C / 3.7V Li-Po battery |
 | **Interface** | USB Type-C, FPC connector for ePaper |
 | **Dimensions** | 172mm x 122mm x 15mm |
-| **Operating Temperature** | -20°C to 50°C |
+| **Operating Temperature** | 0°C to 50°C |
 | **Enclosure** | 3D Printing (PLA), included in the kit |
 
 ## Hardware Overview
 
-<div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/03_front.png" style={{width:400, height:'auto', margin:'0 12px'}}/><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/04_back.png" style={{width:400, height:'auto', margin:'0 12px'}}/>
-  <p><strong>Front view (left) &amp; Back view (right)</strong></p>
+<div style={{display:'flex', justifyContent:'center', alignItems:'flex-start', flexWrap:'wrap', gap:'16px'}}>
+  <img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/03_front.png" style={{width:'46%', height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/04_back.png" style={{width:'46%', height:'auto'}}/>
+  <p style={{width:'100%', textAlign:'center', margin:0}}><strong>Front view (left) &amp; Back view (right)</strong></p>
 </div>
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/04_back_pins_labeled.png" style={{width:800, height:'auto'}}/><p><strong>Back view (with GPIO mapping)</strong></p></div>
@@ -99,7 +104,7 @@ Whether you're building a smart home dashboard, a digital photo frame, a weather
 - **7.09" Spectra™ 6 Six-Color Display**: A 1200 × 1600 resolution ePaper display with 282 PPI, supporting black, white, red, yellow, blue, and green for vibrant, high-resolution color output.
 - **USB Type-C Port**: Used for power supply, battery charging, and firmware flashing.
 - **Reset Button**: Press to reset the device.
-- **KEY1 / KEY2 / KEY3 Buttons**: With the pre-flashed SenseCraft Seeedash firmware, they refresh the page, switch to the previous page, and switch to the next page respectively. When you flash your own firmware, these three buttons become user-programmable.
+- **KEY1 / KEY2 / KEY3 Buttons**: With the pre-flashed SenseCraft Seeedash firmware, KEY1 refreshes the current page, KEY2 switches to the next page, and KEY3 switches to the previous page. When you flash your own firmware, these three buttons become user-programmable.
 - **Battery ON/OFF Switch**: Controls the battery power connection.
 - **LED Indicator**: Shows the battery status. A steady green light means the battery is charging over USB Type-C; if the LED blinks, the battery is not detected.
 - **Mounting Structures**: Includes a rear hanging structure and horizontal and vertical mounting interfaces for flexible installation and mounting options.
@@ -180,7 +185,7 @@ Once finished, click "Apply" button at the top right corner, and then select the
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/14_apply.png" style={{width:800, height:'auto'}}/></div>
 
 **Step 9. Verify on the device**
-After the refresh finishes, press **KEY1** to force a refresh of the current page. If your interface contains multiple pages, use **KEY2** and **KEY3** to switch between them.
+After the refresh finishes, press **KEY1** to force a refresh of the current page. If your interface contains multiple pages, use **KEY2** to switch to the next page and **KEY3** to switch to the previous page.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/15_result.png" style={{width:300, height:'auto'}}/></div>
 
@@ -213,7 +218,7 @@ On the GitHub page, click **Code → Download ZIP**. Then, in Arduino IDE, go to
 ### Configure and burn the program
 
 As shown in the image, navigate to the example through this menu:
-File → Examples → Seeed_GFX2 → ePaper Displays → Expansion Board Series → ESP32 Series → EE02 → 7.09-inch ePaper Displays → 7_09_inch_Spectra6_HelloWorld
+File → Examples → Seeed_GFX2 → ePaper Displays → Expansion Board Series → ESP32 Series → XIAO ePaper Display Board - EE02 → 7.09-inch ePaper Displays → 7_09_inch_Spectra6_HelloWorld
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/18_example_menu.png" style={{width:1000, height:'auto'}}/></div>
 
@@ -251,7 +256,7 @@ Now you will see the feedback in your epaper screen! Following is the result of 
 ## Resources
 - **[PDF]** [Seeed Studio XIAO ePaper Display EE02 Schematic](https://files.seeedstudio.com/wiki/Epaper/EE02/XIAO_ePaper_Display_Board_EE02_V1.11_261116.pdf.pdf)
 - **[ZIP]** [Seeed Studio XIAO ePaper Display EE02 PCBA&SCH](https://files.seeedstudio.com/wiki/Epaper/EE02/XIAO_ePaper_Display_Board_EE02_V1.11_SCH&PCB_261116.zip)
-- **[ZIP]** [3D Model enclosure](https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/res/XIAO_ePaper_Diy_Kit_EE02_for_7.09%27%27_Spectra_6_E-Ink_asm.stp)
+- **[STP]** [3D Model enclosure](https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/res/XIAO_ePaper_Diy_Kit_EE02_for_7.09%27%27_Spectra_6_E-Ink_asm.stp)
 
 
 ## Tech Support & Product Discussion
