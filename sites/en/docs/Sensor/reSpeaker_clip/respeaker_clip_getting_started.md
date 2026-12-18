@@ -470,8 +470,9 @@ The application SDK can be used for mobile app or host-side application integrat
 
 | Platform | Language | Status |
 | --- | --- | --- |
-| iOS | Swift | Coming soon |
-| Android | Kotlin | Coming soon |
+| iOS | Swift | [Available](https://github.com/Seeed-Studio/reSpeaker_Clip/tree/main/mobile/sdk/ios) |
+| Android | Kotlin | [Available](https://github.com/Seeed-Studio/reSpeaker_Clip/tree/main/mobile/sdk/android) |
+| Flutter (iOS / Android) | Dart | [Available](/respeaker_clip_sensecraft_voice_sdk) |
 | Desktop / Server | Python | [Available](/respeaker_clip_basic_sdk_guide) |
 
 ## Applications

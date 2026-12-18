@@ -1,6 +1,6 @@
 // 语言切换器 - 生产环境优化版本
-// 生成时间: 2026-12-16 13:36:50 (北京时间)
-// 多语言页面: 2802 个
+// 生成时间: 2026-12-18 15:22:10 (北京时间)
+// 多语言页面: 2810 个
 
 (function() {
   'use strict';
@@ -4258,13 +4258,6 @@
     "ja",
     "pt"
   ],
-  "/recamera_network_connection": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
   "/recamera_getting_started": [
     "cn",
     "en",
@@ -4350,6 +4343,20 @@
     "pt"
   ],
   "/reCamera_hq_poe_hardware_and_specs": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_basic_qa": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_network_connection": [
     "cn",
     "en",
     "es",
@@ -4734,6 +4741,13 @@
     "ja",
     "pt"
   ],
+  "/recamera_pro_frigate_link": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/recamera_pro_qr_code_barcode": [
     "cn",
     "en",
@@ -4798,6 +4812,13 @@
     "pt"
   ],
   "/recamera_pro_frigate": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/recamera_pro_qa": [
     "cn",
     "en",
     "es",
@@ -5777,6 +5798,20 @@
     "ja",
     "pt"
   ],
+  "/lr2021_x_adsb_x1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshtracker_x1_lr2021_esphome_meshcore": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/meshcore_node_map_meshtracker_x1": [
     "cn",
     "en",
@@ -5785,6 +5820,13 @@
     "pt"
   ],
   "/meshcore_ai_image_transmission_x1": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/morsecode_transmission_x1": [
     "cn",
     "en",
     "es",
@@ -5806,6 +5848,13 @@
     "pt"
   ],
   "/sensecap_meshtracker_x1_meshcore": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshtracker_x1_lr2021_esphome_meshtastic": [
     "cn",
     "en",
     "es",
@@ -10641,6 +10690,13 @@
     "ja",
     "pt"
   ],
+  "/getting_started_with_7inch09_high_resolution_color_epaper_diy_kit": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/epaper_work_with_arduino": [
     "cn",
     "en",
@@ -10809,20 +10865,6 @@
     "ja",
     "pt"
   ],
-  "/opendisplay_426_mono_kit": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/opendisplay_73_color_kit": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
   "/reterminal_e10xx_with_arduino": [
     "cn",
     "en",
@@ -10943,6 +10985,20 @@
     "pt"
   ],
   "/xiao_075inch_epaper_panel": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/opendisplay_73_color_kit": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/opendisplay_426_mono_kit": [
     "cn",
     "en",
     "es",
