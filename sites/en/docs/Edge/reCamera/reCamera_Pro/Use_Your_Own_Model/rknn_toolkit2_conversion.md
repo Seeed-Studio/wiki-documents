@@ -17,7 +17,7 @@ last_update:
   author: yylin
 url: https://wiki.seeedstudio.com/recamera_pro_rknn_model_conversion/
 createdAt: '2026-08-28'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # Convert and Quantize Models for reCamera Pro with RKNN-Toolkit2

@@ -18,7 +18,7 @@ last_update:
   author: Seeed Studio
 url: https://wiki.seeedstudio.com/recamera_pro_dev_path/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # Choose a Development Path

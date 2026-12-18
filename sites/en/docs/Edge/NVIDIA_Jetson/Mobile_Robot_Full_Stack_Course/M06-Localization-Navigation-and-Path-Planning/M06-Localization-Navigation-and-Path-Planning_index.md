@@ -1,6 +1,6 @@
 ---
-title: "M6 Decision Layer: Localization, Navigation, and Path Planning"
-description: "Mobile robot full-stack course: M6 Decision Layer: Localization, Navigation, and Path Planning (4 Class Hours)"
+title: 'M6 Decision Layer: Localization, Navigation, and Path Planning'
+description: 'Mobile robot full-stack course: M6 Decision Layer: Localization, Navigation, and Path Planning (4 Class Hours)'
 keywords:
   - reComputer
   - Jetson
@@ -10,6 +10,9 @@ slug: /jetson_mobile_robot_m_localization_navigation_and_path_planning_overview
 last_update:
   date: 12/10/2026
   author: Youjiang
+createdAt: '2026-12-11'
+url: https://wiki.seeedstudio.com/jetson_mobile_robot_m_localization_navigation_and_path_planning_overview/
+updatedAt: '2026-12-15'
 ---
 
 > Experiment code and configurations: [GitHub repository](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main).

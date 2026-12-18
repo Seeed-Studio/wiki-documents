@@ -22,7 +22,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-12-02'
-updatedAt: '2026-12-02'
+updatedAt: '2026-12-15'
 url: https://wiki.seeedstudio.com/so_arm101_google_deepmind_plugin_control/
 ---
 

@@ -15,6 +15,7 @@ last_update:
   author: Rick
 createdAt: 2026-12-15T00:00:00.000Z
 updatedAt: '2026-12-15'
+url: https://wiki.seeedstudio.com/recamera_pro_frigate_link/
 ---
 
 # Multi-Camera Security with reCamera Pro and Frigate Link

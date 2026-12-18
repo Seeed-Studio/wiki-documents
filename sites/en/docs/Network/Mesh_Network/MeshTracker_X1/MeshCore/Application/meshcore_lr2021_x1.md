@@ -16,7 +16,7 @@ last_update:
   date: 12/16/2026
   author: Michelle
 createdAt: '2026-12-16'
-updatedAt: '2026-12-16'
+updatedAt: '2026-12-17'
 url: https://wiki.seeedstudio.com/meshtracker_x1_lr2021_esphome_meshcore/
 ---
 

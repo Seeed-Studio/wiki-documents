@@ -1,5 +1,5 @@
 ---
-description: "Explore pi0.5 inference on reComputer J501: about 12 Hz with FlashRT INT8 frame caching in the upstream Orin reference, alongside 5.80 Hz BF16 measured locally on JetPack 7.2 and comparisons with PKU optimized pipelines."
+description: 'Explore pi0.5 inference on reComputer J501: about 12 Hz with FlashRT INT8 frame caching in the upstream Orin reference, alongside 5.80 Hz BF16 measured locally on JetPack 7.2 and comparisons with PKU optimized pipelines.'
 title: Accelerate pi0.5 with FlashRT on reComputer J501
 keywords:
   - reComputer J501
@@ -15,7 +15,8 @@ last_update:
   date: 12/14/2026
   author: Dayu
 createdAt: '2026-12-12'
-updatedAt: '2026-12-12'
+updatedAt: '2026-12-15'
+url: https://wiki.seeedstudio.com/accelerate_pi05_flashrt_recomputer_j501/
 ---
 
 # Accelerate π0.5 with FlashRT on reComputer J501

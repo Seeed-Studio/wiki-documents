@@ -1,6 +1,6 @@
 ---
-title: "M04 AI Vision and Edge Acceleration"
-description: "Mobile robot full-stack course: M04 AI Vision and Edge Acceleration"
+title: M04 AI Vision and Edge Acceleration
+description: 'Mobile robot full-stack course: M04 AI Vision and Edge Acceleration'
 keywords:
   - reComputer
   - Jetson
@@ -10,6 +10,9 @@ slug: /jetson_mobile_robot_m_ai_vision_and_edge_acceleration_overview
 last_update:
   date: 12/10/2026
   author: Youjiang
+createdAt: '2026-12-11'
+url: https://wiki.seeedstudio.com/jetson_mobile_robot_m_ai_vision_and_edge_acceleration_overview/
+updatedAt: '2026-12-15'
 ---
 
 > Experiment code and configurations: [GitHub repository](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main).

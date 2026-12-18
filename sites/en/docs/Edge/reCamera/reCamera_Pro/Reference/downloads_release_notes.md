@@ -17,7 +17,7 @@ last_update:
   author: Rick
 url: https://wiki.seeedstudio.com/recamera_pro_downloads/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # Downloads and Release Notes

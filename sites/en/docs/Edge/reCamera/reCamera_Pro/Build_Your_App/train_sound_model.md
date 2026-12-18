@@ -16,7 +16,7 @@ last_update:
   author: sizhaozhou
 url: https://wiki.seeedstudio.com/recamera_pro_acoustic_lab_usage/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # Train a Sound Model

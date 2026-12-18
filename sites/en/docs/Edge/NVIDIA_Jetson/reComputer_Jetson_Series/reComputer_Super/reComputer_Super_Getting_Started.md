@@ -12,7 +12,7 @@ last_update:
   date: 11/27/2026
   author: Yaohui
 createdAt: '2025-03-26'
-updatedAt: '2026-11-27'
+updatedAt: '2026-12-09'
 url: https://wiki.seeedstudio.com/recomputer_jetson_super_getting_started/
 ---
 
