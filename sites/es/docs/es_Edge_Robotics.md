@@ -152,11 +152,11 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
     <div className="learning-group">
       <h4>Inicio rápido y SDK</h4>
       <div className="learning-steps">
-        <a className="step-card" href="/es/rebot_t701_ht_getting_started/"><span className="step-index" aria-hidden="true">→</span><b>Inicio rápido</b></a>
-        <a className="step-card" href="/es/rebot_t701_ht_control_mit/"><span className="step-index" aria-hidden="true">→</span><b>SDK de control MIT</b></a>
-        <a className="step-card" href="/es/rebot_t701_ht_pinocchio/"><span className="step-index" aria-hidden="true">→</span><b>Pinocchio</b></a>
-        <a className="step-card" href="/es/rebot_t701_ht_ros2/"><span className="step-index" aria-hidden="true">→</span><b>SDK de ROS 2</b></a>
-        <a className="step-card" href="/es/rebot_t701_ht_vr/"><span className="step-index" aria-hidden="true">→</span><b>Teleoperación con realidad virtual</b></a>
+        <a className="step-card" href="/es/rebot_t701_ht_getting_started/"><span className="step-index">1</span><b>Inicio rápido</b></a>
+        <a className="step-card" href="/es/rebot_t701_ht_control_mit/"><span className="step-index">2</span><b>SDK de control MIT</b></a>
+        <a className="step-card" href="/es/rebot_t701_ht_pinocchio/"><span className="step-index">3</span><b>Pinocchio</b></a>
+        <a className="step-card" href="/es/rebot_t701_ht_ros2/"><span className="step-index">4</span><b>SDK de ROS 2</b></a>
+        <a className="step-card" href="/es/rebot_t701_ht_vr/"><span className="step-index">5</span><b>Teleoperación con realidad virtual</b></a>
       </div>
     </div>
     <div className="learning-group">

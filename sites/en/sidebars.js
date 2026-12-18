@@ -1507,6 +1507,15 @@ const sidebars = {
         },
         {
           type: 'category',
+          label: 'XIAO CH32X035',
+          items: [
+            { type: 'doc', id: 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_CH32X035/xiao-ch32x035-getting-started', label: 'Getting Started with Seeed Studio XIAO CH32X035' },
+            { type: 'doc', id: 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_CH32X035/xiao-ch32x035-pin-multiplexing', label: 'Pin Multiplexing with Seeed Studio XIAO CH32X035' },
+            { type: 'doc', id: 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_CH32X035/xiao-ch32x035-platformio', label: 'XIAO CH32X035 with PlatformIO' },
+          ],
+        },
+        {
+          type: 'category',
           label: 'XIAO Debug Mate',
           collapsed: true,
           collapsible: true,
