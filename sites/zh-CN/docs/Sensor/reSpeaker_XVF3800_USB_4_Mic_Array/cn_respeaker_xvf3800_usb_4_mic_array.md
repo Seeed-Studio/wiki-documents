@@ -1065,7 +1065,7 @@ sudo apt install dfu-util
 添加以下行：
 
 ```text
-SUBSYSTEM=="usb", ATTRS\{idVendor\}=="2886", MODE="0666", GROUP="plugdev"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="2886", MODE="0666", GROUP="plugdev"
 ```
 
 重新加载 udev 规则：

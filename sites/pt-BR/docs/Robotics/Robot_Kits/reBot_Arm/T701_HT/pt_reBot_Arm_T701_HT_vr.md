@@ -1,7 +1,7 @@
 ---
 title: Teleoperação por VR do reBot Arm T701 HT
 sidebar_label: Teleoperação por VR
-description: Controle o reBot Arm T701 HT com controles de VR por USB ou WiFi, verifique os dados dos controles e use o rastreamento da pose do efetuador final e o controle da garra.
+description: Controle o reBot Arm T701 HT com controles de VR por USB ou WiFi, verifique os dados dos controles e use o rastreamento de pose do efetuador final e o controle da garra.
 keywords:
   - reBot
   - T701 HT
@@ -17,11 +17,11 @@ aliases:
 translation:
   skip: [zh-CN]
 last_update:
-  date: 11/26/2026
+  date: 12/17/2026
   author: liujunjie
 createdAt: '2026-11-19'
 url: https://wiki.seeedstudio.com/pt-br/rebot_t701_ht_vr/
-updatedAt: '2026-11-23'
+updatedAt: '2026-12-17'
 ---
 
 import '/src/css/rebot-wiki-style.css';
@@ -50,11 +50,11 @@ import TabItem from '@theme/TabItem';
   ariaLabel="Star T701-HT SDK on GitHub"
 />
 
-Use os controles de VR esquerdo e direito para controlar os braços correspondentes do T701 HT, incluindo o rastreamento da pose do efetuador final e o controle da garra. O navegador do headset lê os dados dos controles por meio do WebXR e os envia ao computador via WebSocket. O servidor de transmissão os encaminha ao controlador dos dois braços via UDP.
+Use os controles de VR esquerdo e direito para controlar os braços correspondentes do T701 HT, incluindo o rastreamento de pose do efetuador final e o controle da garra. O navegador do headset lê os dados dos controles por meio do WebXR e os envia ao computador via WebSocket. O servidor de transmissão então os encaminha ao controlador dos dois braços via UDP.
 
 :::note[Compatibilidade de dispositivos]
 
-Esta demonstração foi testada e seu funcionamento confirmado nos headsets Quest e Pico 4. Ambos usam um navegador de headset compatível com WebXR para se conectar pelo fluxo WebXR → WebSocket → UDP. As instruções abaixo usam o Quest como exemplo e abrangem conexões USB e WiFi.
+Esta demonstração foi testada e teve seu funcionamento confirmado nos headsets Quest e Pico 4. Ambos usam um navegador de headset compatível com WebXR para se conectar pelo fluxo WebXR → WebSocket → UDP. As instruções abaixo usam o Quest como exemplo e abrangem conexões USB e WiFi.
 
 :::
 
@@ -68,9 +68,9 @@ Ao usar o Pico, você deve permanecer dentro da área de jogo de VR configurada 
 
 ## Ambiente e conexões
 
-Obtenha o SDK e instale suas dependências seguindo as [instruções de instalação do guia de início rápido do T701 HT](https://wiki.seeedstudio.com/pt-br/rebot_t701_ht_getting_started/#instalar-o-SDK). Conclua o mapeamento serial, verifique o retorno das articulações e das garras e defina as posições zero. O braço esquerdo usa CAN1 e o direito usa CAN2.
+Siga o [Guia de início rápido](https://wiki.seeedstudio.com/pt-br/rebot_t701_ht_getting_started/#instalar-o-SDK) para instalar o SDK, verificar o retorno das articulações e das garras e confirmar as posições zero. Conecte o braço esquerdo à CAN1 e o braço direito à CAN2.
 
-Prepare um headset de VR e ambos os controles. O modo USB também requer um cabo de dados USB; o modo WiFi requer que o headset e o computador estejam na mesma rede local.
+Prepare um headset de VR e ambos os controles. O modo USB também requer um cabo USB de dados; o modo WiFi requer que o headset e o computador estejam na mesma LAN.
 
 Execute os comandos abaixo a partir da raiz do SDK. Em cada novo terminal, retorne a esse diretório e ative o ambiente `t701-ht`.
 
@@ -90,27 +90,27 @@ No primeiro terminal, inicie a interface de transmissão:
 python Quest_controller_stream/quest_stream_tui.py
 ```
 
-Use as setas para cima/baixo para selecionar um campo, as setas para a esquerda/direita para ajustá-lo, `E` para editar endereços ou portas e Enter para ativar um botão. Os padrões iniciais são WiFi / 8080, e a interface salva suas configurações. Ao alternar entre modos, selecione **Stop Server** primeiro e, em seguida, defina o modo e as portas mostrados na aba correspondente.
+Use as setas para cima/baixo para selecionar um campo, as setas para a esquerda/direita para ajustá-lo, `E` para editar endereços ou portas e Enter para ativar um botão. Os padrões iniciais são WiFi / 8080, e a interface salva suas configurações. Ao alternar entre modos, selecione primeiro **Stop Server** e depois configure o modo e as portas mostrados na aba correspondente.
 
 <Tabs defaultValue="usb" groupId="t701-vr-connection">
 <TabItem value="usb" label="USB (com fio)">
 
 #### Conexão e configurações
 
-Ative o modo de desenvolvedor no headset, conecte-o ao computador que executa o SDK com um cabo de dados USB e autorize a depuração USB no headset. Verifique a conexão em outro terminal:
+Ative o modo de desenvolvedor no headset, conecte-o ao computador que executa o SDK com um cabo USB de dados e autorize a depuração USB no headset. Verifique a conexão em outro terminal:
 
 ```bash
 adb devices
 ```
 
-O dispositivo deve apresentar o status `device`. Se apresentar `unauthorized`, confirme a autorização no headset. No Ubuntu, se o `adb` não estiver instalado, instale-o com `sudo apt install adb`.
+O dispositivo deve apresentar o status `device`. Se apresentar `unauthorized`, confirme a autorização no headset. No Ubuntu, caso o `adb` não esteja instalado, instale-o com `sudo apt install adb`.
 
 Configure a interface de transmissão da seguinte forma:
 
 | Configuração | Valor |
 | --- | --- |
 | Mode | USB |
-| Force HTTPS | False |
+| Force HTTPS | Falso |
 | HTTP Host / Port | 0.0.0.0 / 8080 |
 | WS Host / Port | 0.0.0.0 / 8765 |
 | UDP IP / Port | 127.0.0.1 / 5005 |
@@ -118,13 +118,13 @@ Configure a interface de transmissão da seguinte forma:
 
 #### Iniciar e abrir a página
 
-Selecione **Start Server**. O programa usa `adb reverse` para encaminhar as portas 8080 e 8765 do headset para o computador. Abra esta URL no navegador do headset:
+Selecione **Start Server**. O programa usa `adb reverse` para encaminhar as portas 8080 e 8765 do headset ao computador. Abra esta URL no navegador do headset:
 
 ```text
 http://localhost:8080/index.html?ws=ws://localhost:8765
 ```
 
-Defina o campo WebSocket da página como `ws://localhost:8765`. O modo USB usa **HTTP / WS** e não precisa de um certificado HTTPS. Nesse caso, `localhost` acessa o computador por meio do encaminhamento USB.
+Defina o campo WebSocket da página como `ws://localhost:8765`. O modo USB usa **HTTP / WS** e não precisa de um certificado HTTPS. Aqui, `localhost` acessa o computador por meio do encaminhamento USB.
 
 #### Inicialização pela linha de comando (opcional)
 
@@ -139,23 +139,23 @@ python Quest_controller_stream/start_stream_server.py --http-host 0.0.0.0 --http
 
 #### Conexão e configurações
 
-Conecte o headset e o computador que executa o SDK à mesma rede local. Esse modo não requer cabo USB, ADB nem autorização de depuração USB.
+Conecte o headset e o computador que executa o SDK à mesma LAN. Esse modo não requer cabo USB, ADB nem autorização de depuração USB.
 
-No computador, encontre seu IP na rede local e verifique o OpenSSL:
+No computador, descubra seu IP na LAN e verifique o OpenSSL:
 
 ```bash
 hostname -I
 openssl version
 ```
 
-Use o IP real do computador nessa rede local, não o endereço de um adaptador Docker ou VPN. No Ubuntu, se o OpenSSL não estiver instalado, instale-o com `sudo apt install openssl`.
+Use o IP real do computador nessa LAN, não o endereço de um adaptador Docker ou VPN. No Ubuntu, caso o OpenSSL não esteja instalado, instale-o com `sudo apt install openssl`.
 
 Configure a interface de transmissão da seguinte forma:
 
 | Configuração | Valor |
 | --- | --- |
 | Mode | WiFi |
-| Force HTTPS | True |
+| Force HTTPS | Verdadeiro |
 | HTTP Host / Port | 0.0.0.0 / 8080 |
 | WS Host / Port | 0.0.0.0 / 8765 |
 | UDP IP / Port | 127.0.0.1 / 5005 |
@@ -167,15 +167,15 @@ Configure a interface de transmissão da seguinte forma:
 
 Selecione **Start Server**. O modo WiFi usa **HTTPS / WSS**. Se o certificado e a chave privada não existirem, o programa gerará um certificado autoassinado com o OpenSSL.
 
-Abra a URL WiFi exibida na interface no navegador do headset, verificando se ela usa o IP real do computador na rede local. Por exemplo, se o IP do computador for `192.168.1.100`:
+Abra a URL WiFi exibida na interface no navegador do headset, verificando se ela usa o IP real do computador na LAN. Por exemplo, se o IP do computador for `192.168.1.100`:
 
 ```text
 https://192.168.1.100:8080/index.html?ws=wss://192.168.1.100:8765
 ```
 
-Substitua o IP do exemplo pelo IP real do computador. No primeiro acesso, responda ao aviso de certificado autoassinado no navegador e recarregue a página. Defina o campo WebSocket como `wss://ACTUAL_COMPUTER_IP:8765`, não como `localhost` ou `ws://`.
+Substitua o IP de exemplo pelo IP real do computador. No primeiro acesso, responda ao aviso de certificado autoassinado no navegador e recarregue a página. Defina o campo WebSocket como `wss://ACTUAL_COMPUTER_IP:8765`, não como `localhost` ou `ws://`.
 
-Os valores `0.0.0.0` de HTTP Host e WS Host são endereços de escuta, não endereços para abrir no headset. Quando o servidor de transmissão e o controlador dos dois braços são executados no mesmo computador, o destino UDP permanece `127.0.0.1:5005`.
+Os valores `0.0.0.0` de HTTP Host e WS Host são endereços de escuta, não endereços a serem abertos no headset. Quando o servidor de transmissão e o controlador dos dois braços são executados no mesmo computador, o destino UDP permanece `127.0.0.1:5005`.
 
 #### Inicialização pela linha de comando (opcional)
 
@@ -192,11 +192,11 @@ Após conectar-se pelo modo selecionado, selecione **Start XR Stream** na págin
 
 | Status da página | Valor esperado |
 | --- | --- |
-| WebSocket | Connected |
-| XR | Running |
-| Ambos os controles | Tracking |
+| WebSocket | Conectado |
+| XR | Em execução |
+| Ambos os controles | Rastreando |
 
-A página restaura as configurações salvas do WebSocket. Após alternar entre modos, verifique se o protocolo, o IP e a porta do campo correspondem à aba selecionada e salve as configurações.
+A página restaura as configurações de WebSocket salvas. Após alternar entre modos, verifique se o protocolo, o IP e a porta do campo correspondem à aba selecionada e salve as configurações.
 
 </section>
 
@@ -220,9 +220,9 @@ Em seguida, selecione **Stop Verify**. Mantenha o servidor, a conexão USB ou Wi
 
 ## Iniciar o controle dos dois braços
 
-:::warning[Desobstrua a área de movimento antes de começar]
+:::warning[Desobstrua a área de movimento antes de iniciar]
 
-Interrompa a verificação, `udp_receiver_test.py` e qualquer outro receptor UDP na porta 5005. Após receber os dados dos controles, o programa move o braço esquerdo e depois o direito para suas poses iniciais de VR. Fixe o robô, remova as cargas e desobstrua a área de movimento e o trajeto de retorno. Permaneça junto ao robô e mantenha distância dos pontos de esmagamento das articulações e das garras.
+Interrompa a verificação e qualquer outro receptor na porta UDP 5005. Assim que ambos os controles enviarem dados válidos, o braço esquerdo se moverá primeiro, seguido pelo direito, sem uma solicitação de seleção de braço. Fixe o robô, remova as cargas e desobstrua os trajetos de movimento e retorno antes de iniciar. Permaneça junto ao robô e mantenha distância dos pontos de esmagamento.
 
 :::
 
@@ -234,9 +234,7 @@ cd scripts
 python t701_ht_vr_dual_cartesian_qp_control.py
 ```
 
-Este comando controla ambos os braços diretamente, sem um menu de seleção de braço. Os braços esquerdo e direito usam `T701-HT_robot_param/T701-HT_left.yaml` e `T701-HT_right.yaml`, respectivamente.
-
-Aguarde a conclusão dos movimentos iniciais e a exibição da mensagem de início do controle pelo programa. Em seguida, use os seguintes controles:
+Aguarde até que ambos os braços atinjam suas poses iniciais e o terminal exiba `开始控制` (controle iniciado).
 
 | Entrada | Comportamento do robô |
 | --- | --- |
@@ -257,11 +255,12 @@ Após o encerramento do controlador, pressione `Q` na interface de transmissão 
 | Sintoma | Verificação e ação |
 | --- | --- |
 | A página USB não abre | Confirme a autorização de depuração USB, o status `device` do dispositivo em `adb devices` e se o servidor de transmissão está em execução. Use `http://localhost:8080`. |
-| A página WiFi não abre | Confirme se o headset e o computador estão na mesma rede local. Use `https://ACTUAL_COMPUTER_IP:8080`, responda ao aviso de certificado e verifique se o computador permite conexões nas portas 8080 e 8765. |
-| O WebSocket alterna entre Connecting e Reconnecting | O USB usa `ws://localhost:8765` com Force HTTPS desativado; o WiFi usa `wss://ACTUAL_COMPUTER_IP:8765`. Verifique se a página restaurou as configurações do outro modo. |
+| A página WiFi não abre | Confirme se o headset e o computador estão na mesma LAN. Use `https://ACTUAL_COMPUTER_IP:8080`, responda ao aviso de certificado e verifique se o computador permite conexões nas portas 8080 e 8765. |
+| O WebSocket alterna entre conectando e reconectando | USB usa `ws://localhost:8765` com Force HTTPS desativado; WiFi usa `wss://ACTUAL_COMPUTER_IP:8765`. Verifique se a página restaurou as configurações do outro modo. |
 | Não é possível vincular a porta UDP 5005 | Interrompa a verificação, `udp_receiver_test.py` ou outro receptor que esteja usando a porta. |
-| Nenhum pacote dos controles é recebido em até 10 segundos após a inicialização | Selecione Start XR Stream no headset, verifique se o WebSocket está conectado e defina o destino UDP como `127.0.0.1:5005`. O programa é encerrado antes de inicializar os braços. |
-| O modo de conexão muda após redefinir as configurações | Reset Defaults ou a exclusão da configuração salva restaura WiFi / 8080. Defina novamente o modo e as portas na aba selecionada; a alternância entre modos não redefine as portas automaticamente. |
+| Nenhum dado válido de ambos os controles em 10 segundos | O programa é encerrado antes de inicializar os braços. Verifique o rastreamento de ambos os controles, selecione Start XR Stream, verifique a conexão WebSocket e confirme se o destino UDP é `127.0.0.1:5005`. |
+| Um braço para de acompanhar | Se um controle não enviar atualizações por mais de 250 ms, o programa interromperá o rastreamento desse lado e comandará o braço a manter a posição. Solte Squeeze e aguarde a recuperação do rastreamento antes de pressioná-lo novamente. |
+| O modo de conexão muda após redefinir as configurações | Reset Defaults ou a exclusão da configuração salva restaura WiFi / 8080. Configure novamente o modo e as portas na aba selecionada; alternar entre modos não redefine as portas automaticamente. |
 
 </section>
 
@@ -269,7 +268,7 @@ Após o encerramento do controlador, pressione `Q` na interface de transmissão 
 
 ## Interface gráfica para desktop (opcional)
 
-A interface gráfica para desktop é `Quest_controller_stream/quest_stream_ui.py`. Ela requer a dependência opcional `PyQt5` e usa uma configuração separada em `.quest_stream_ui.json`. Os mesmos requisitos de protocolo e endereço USB e WiFi se aplicam; configure-os separadamente na interface gráfica para desktop.
+A interface gráfica para desktop é `Quest_controller_stream/quest_stream_ui.py`. Ela requer a dependência opcional `PyQt5` e usa uma configuração `.quest_stream_ui.json` separada. Os mesmos requisitos de protocolo e endereço USB e WiFi se aplicam; configure-os separadamente na interface gráfica para desktop.
 
 </section>
 

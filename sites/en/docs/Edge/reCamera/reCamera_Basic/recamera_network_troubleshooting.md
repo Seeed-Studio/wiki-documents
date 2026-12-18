@@ -1,6 +1,7 @@
 ---
-description: Connecting network and some potential troubleshoot
-title: FAQs
+description: USB NCM driver installation and network connection troubleshooting for reCamera
+title: reCamera Network & USB NCM Driver Troubleshooting
+sidebar_label: Network Troubleshooting
 keywords:
   - Edge
   - reCamera
@@ -10,14 +11,14 @@ image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /recamera_network_connection
 sidebar_position: 6
 last_update:
-  date: 04/08/2025
+  date: 12/18/2026
   author: Parker Hu
 createdAt: '2024-09-30'
 updatedAt: '2025-09-25'
 url: https://wiki.seeedstudio.com/recamera_network_connection/
 ---
 
-# Frequent Ask Questions
+# reCamera Network & USB NCM Driver Troubleshooting
 
 If you encounter a situation where the usb-connected device fails to recognize reCamera during the network configuration for reCamera, as well as the problem of network connection failure after configuring the network, please refer to this article.
 
