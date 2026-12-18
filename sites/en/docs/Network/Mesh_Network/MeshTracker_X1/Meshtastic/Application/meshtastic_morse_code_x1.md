@@ -1,6 +1,7 @@
 ---
 description: Learn how to flash a Meshtastic Morse code demo on SenseCAP MeshTracker X1 and hear incoming text as dots and dashes.
-title: Morse Code
+title: Morse Code Playback with Meshtastic on SenseCAP MeshTracker X1
+sidebar_label: Morse Code
 keywords:
   - Meshtastic
   - MeshTracker X1
