@@ -1065,7 +1065,7 @@ USB アクセスには **udev** ルールも必要です。
 次の行を追加します：
 
 ```text
-SUBSYSTEM=="usb", ATTRS\{idVendor\}=="2886", MODE="0666", GROUP="plugdev"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="2886", MODE="0666", GROUP="plugdev"
 ```
 
 udev ルールを再読み込みします：
