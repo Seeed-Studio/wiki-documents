@@ -1056,11 +1056,11 @@
     {
         "product": "j501mini-agx-orin-64g",
         "l4t": "39.2.0",
-        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQDvZETxkTZ9S7gWHBtq-xIHAboN_nYGeVXoep4xtANP7mI?e=94fjJU",
+        "mainlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBTfK_OM_cXTprx9CJvpzjLATc_KYF8KOz3UWaS6NDewaM",
         "mirrorlink": "https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBraqxVv-rUQKkcwG2EXybtAUKJgIvgi77ze4eig_Hj3Ns",
-        "filename": "mfi_recomputer-mini-agx-orin-64g-j501-7.2.0-39.2.0-2026-09-24.tar.gz",
+        "filename": "mfi_recomputer-mini-agx-orin-64g-j501-7.2.0-39.2.0-2026-11-09.tar.gz",
         "foldername": "mfi_recomputer-orin-robotics-j501",
-        "sha256": "1cd0d7004f426a524a55761bf01dd22280829b9834cbd11d4094b29865f46fe9"
+        "sha256": "F95E91C3BFB00D50EB999383F85949B4"
     },
     {
         "product": "j501mini-agx-orin-64g",
