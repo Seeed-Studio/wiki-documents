@@ -1,15 +1,15 @@
 ---
-description: Este guia explica como exibir as localizações de dispositivos Meshtastic em Meshtastic Node Maps.
-title: Meshtastic Node Map
+description: Este guia explica como exibir as localizações dos dispositivos Meshtastic nos mapas de nós Meshtastic.
+title: Mapa de nós Meshtastic
 keywords:
   - Meshtastic
   - MeshMap
-  - Meshtastic Node Map
+  - Mapa de nós Meshtastic
   - MeshTracker X1
 image: https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshMap/MeshMap.png
 slug: /meshtastic_node_map_x1
 sku: 100087698
-sidebar_position: 1
+sidebar_position: 3
 last_update:
   date: 3/19/2026
   author: Michelle Huang
