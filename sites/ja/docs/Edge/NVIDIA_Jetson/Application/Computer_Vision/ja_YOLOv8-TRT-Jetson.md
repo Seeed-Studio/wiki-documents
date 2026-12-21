@@ -5,7 +5,7 @@ tags:
   - データラベリング
   - AIモデルのトレーニング
   - AIモデルのデプロイ
-  - Roboflow
+  - Yolov8
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /YOLOv8-TRT-Jetson
 last_update:
