@@ -2,7 +2,7 @@
 description: このwikiでは、reComputer JetsonでVNCリモートデスクトップツールを段階的に使用する方法について説明します。
 title: reComputer JetsonでVNCを使用する
 tags:
-  - AI model deploy
+  - AIモデルのデプロイ
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /vnc_for_recomputer
 last_update:

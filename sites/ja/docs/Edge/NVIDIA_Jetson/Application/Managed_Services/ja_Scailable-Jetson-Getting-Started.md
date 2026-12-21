@@ -2,7 +2,7 @@
 description: NVIDIA Jetson デバイスで Scailable を使用して AI モデルをデプロイする
 title: Scailable を始める
 tags:
-  - AI model deploy
+  - AIモデルのデプロイ
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Scailable-Jetson-Getting-Started
 last_update:

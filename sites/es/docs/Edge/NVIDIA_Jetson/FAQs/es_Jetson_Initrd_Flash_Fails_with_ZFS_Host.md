@@ -3,8 +3,8 @@ description: Explica por qué falla el flasheo con initrd con mount.nfs access d
 title: Fallo de flasheo con initrd en host ZFS (mount.nfs access denied)
 tags:
   - JetPack
-  - Flashing
-  - Host PC
+  - Flasheo
+  - PC anfitrión
 keywords:
   - jetson
   - flash

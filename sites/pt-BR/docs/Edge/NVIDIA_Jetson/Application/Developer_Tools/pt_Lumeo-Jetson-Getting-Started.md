@@ -2,7 +2,7 @@
 description: Faça o deploy de modelo de IA com Lumeo em dispositivos NVIDIA Jetson
 title: Primeiros Passos com Lumeo
 tags:
-  - Deploy de modelo de IA
+  - Implantação de modelo de IA
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Lumeo-Jetson-Getting-Started
 sku: 110110144,110110146,110110184,110110185,110110186,110110187

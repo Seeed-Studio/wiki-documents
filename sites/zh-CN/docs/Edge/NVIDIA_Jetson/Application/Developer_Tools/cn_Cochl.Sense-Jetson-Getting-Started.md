@@ -2,7 +2,7 @@
 description: 在 NVIDIA Jetson 设备上使用 Cochl.Sense 部署 AI 模型
 title: Cochl.Sense 入门指南
 tags:
-  - AI model deploy
+  - AI 模型部署
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Cochl.Sense-Jetson-Getting-Started
 last_update:

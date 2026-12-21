@@ -9,7 +9,7 @@ keywords:
   - YOLOv8-Pose
   - reComputer Industrial J4012
 tags:
-  - Computer Vision
+  - Visión por Computador
   - Industrial
   - TensorRT
   - Jetson
