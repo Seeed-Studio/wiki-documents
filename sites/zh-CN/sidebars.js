@@ -2272,21 +2272,6 @@ const sidebars = {
           items: [
             {
               type: 'doc',
-              id: 'Sensor/reSpeaker_clip/cn_respeaker_clip_tutorials',
-              label: '教程',
-            },
-            {
-              type: 'doc',
-              id: 'Sensor/reSpeaker_clip/cn_respeaker_clip_agents',
-              label: 'Agent',
-            },
-            {
-              type: 'doc',
-              id: 'Sensor/reSpeaker_clip/cn_respeaker_clip_projects',
-              label: '项目',
-            },
-            {
-              type: 'doc',
               id: 'Sensor/reSpeaker_clip/cn_respeaker_clip_getting_started',
               label: '快速入门',
             },

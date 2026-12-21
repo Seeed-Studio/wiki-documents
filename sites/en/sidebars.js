@@ -2277,21 +2277,6 @@ const sidebars = {
           items: [
             {
               type: 'doc',
-              id: 'Sensor/reSpeaker_clip/respeaker_clip_tutorials',
-              label: 'Tutorials',
-            },
-            {
-              type: 'doc',
-              id: 'Sensor/reSpeaker_clip/respeaker_clip_agents',
-              label: 'Agents',
-            },
-            {
-              type: 'doc',
-              id: 'Sensor/reSpeaker_clip/respeaker_clip_projects',
-              label: 'Projects',
-            },
-            {
-              type: 'doc',
               id: 'Sensor/reSpeaker_clip/respeaker_clip_getting_started',
               label: 'Getting Started',
             },
