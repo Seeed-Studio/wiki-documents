@@ -2,7 +2,7 @@
 description: Uso do hardware e das interfaces da placa de expansão J401
 title: Uso das interfaces
 tags:
-  - J401 carrier board
+  - Placa carrier J401
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /J401_carrierboard_Hardware_Interfaces_Usage
 last_update:

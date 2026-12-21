@@ -2,9 +2,9 @@
 description: 少样本目标检测 - 使用 Yolov5 和 roboflow 在 NVIDIA Jetson 上进行数据标注、AI 模型训练、AI 模型部署
 title: Yolov5 和 roboflow 入门指南
 tags:
-  - Data Label
-  - AI model train
-  - AI model deploy
+  - 数据标注
+  - AI 模型训练
+  - AI 模型部署
   - Roboflow
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /YOLOv5-Object-Detection-Jetson

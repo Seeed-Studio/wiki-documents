@@ -2,10 +2,10 @@
 description: TensorRTとDeepStream SDKを使用してNVIDIA JetsonにYOLOv8をデプロイ - データラベル、AIモデル訓練、AIモデルデプロイ
 title: TensorRTとDeepStream SDKを使用したYOLOv8のデプロイ
 tags:
-  - Data Label
-  - AI model train
-  - AI model deploy
-  - Yolov8
+  - データラベリング
+  - AIモデルのトレーニング
+  - AIモデルのデプロイ
+  - Roboflow
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /YOLOv8-DeepStream-TRT-Jetson
 last_update:

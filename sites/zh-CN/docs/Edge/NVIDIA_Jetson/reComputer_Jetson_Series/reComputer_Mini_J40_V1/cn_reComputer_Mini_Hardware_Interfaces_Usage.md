@@ -4,8 +4,8 @@ title: reComputer Mini 硬件和接口使用
 tags:
   - reComputer
   - reComputer mini
-  - embedded computer
-  - robots
+  - 嵌入式计算机
+  - 机器人
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/reComputer_mini.webp
 slug: /recomputer_jetson_mini_hardware_interfaces_usage
 sku: 114993553,114993551,102111001,102110999,114993592,114993593

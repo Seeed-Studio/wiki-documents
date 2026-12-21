@@ -3,7 +3,7 @@ description: Falha intermitente de cold boot do Weston com EGL_NOT_INITIALIZED e
 title: Cold Boot do Weston Falha com EGL_NOT_INITIALIZED
 tags:
   - JetPack
-  - Display
+  - Tela
   - Weston
   - reComputer Super
 keywords:

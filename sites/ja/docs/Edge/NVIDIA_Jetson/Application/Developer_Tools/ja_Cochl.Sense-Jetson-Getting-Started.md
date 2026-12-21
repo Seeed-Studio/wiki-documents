@@ -2,7 +2,7 @@
 description: NVIDIA Jetson デバイスで Cochl.Sense を使用した AI モデルのデプロイ
 title: Cochl.Sense の始め方
 tags:
-  - AI model deploy
+  - AIモデルのデプロイ
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Cochl.Sense-Jetson-Getting-Started
 last_update:

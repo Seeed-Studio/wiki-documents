@@ -2,12 +2,12 @@
 description: "Layout de hardware do reComputer Robotics J401: dimensões da placa, opções de módulo, furos de montagem e posição de cada conector antes da fiação."
 title: Uso de Hardware e Interfaces do reComputer Robotics
 tags:
-  - J401-Robotics carrier board
+  - Placa carrier J401-Robotics
   - Jetson
-  - Robotics
+  - Robótica
   - reComputer
   - reComputer Robotics
-  - Hardware and Interfaces Usage
+  - Hardware e uso das interfaces
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/image-_J4011-3.webp
 slug: /recomputer_robotics_j401_hardware_interfaces_usage
 sku: 100071398

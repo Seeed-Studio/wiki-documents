@@ -2,10 +2,10 @@
 description: TensorRTを使用してNVIDIA JetsonにYOLOv8をデプロイ - データラベル、AIモデル訓練、AIモデルデプロイ
 title: TensorRTでYOLOv8をデプロイ
 tags:
-  - Data Label
-  - AI model train
-  - AI model deploy
-  - Yolov8
+  - データラベリング
+  - AIモデルのトレーニング
+  - AIモデルのデプロイ
+  - Roboflow
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /YOLOv8-TRT-Jetson
 last_update:
