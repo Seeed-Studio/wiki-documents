@@ -2267,10 +2267,29 @@ const sidebars = {
           collapsible: true,
           link: {
             type: 'doc',
-            id: 'Sensor/reSpeaker_clip/cn_respeaker_clip_getting_started',
+            id: 'Sensor/reSpeaker_clip/cn_respeaker_clip_hub',
           },
           items: [
-            'Sensor/reSpeaker_clip/cn_respeaker_clip_getting_started',
+            {
+              type: 'doc',
+              id: 'Sensor/reSpeaker_clip/cn_respeaker_clip_tutorials',
+              label: '教程',
+            },
+            {
+              type: 'doc',
+              id: 'Sensor/reSpeaker_clip/cn_respeaker_clip_agents',
+              label: 'Agent',
+            },
+            {
+              type: 'doc',
+              id: 'Sensor/reSpeaker_clip/cn_respeaker_clip_projects',
+              label: '项目',
+            },
+            {
+              type: 'doc',
+              id: 'Sensor/reSpeaker_clip/cn_respeaker_clip_getting_started',
+              label: '快速入门',
+            },
             'Sensor/reSpeaker_clip/cn_respeaker_clip_basic_sdk_guide',
             'Sensor/reSpeaker_clip/cn_respeaker_clip_rtc_streaming',
             'Sensor/reSpeaker_clip/cn_respeaker_clip_service_integration',

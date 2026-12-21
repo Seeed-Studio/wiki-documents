@@ -1,0 +1,53 @@
+name: reSpeaker Clip project
+description: Share a project built with reSpeaker Clip for the Wiki project gallery.
+title: "[Clip project] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Keep credentials, private recordings, and personal information out of your submission. Wiki maintainers review projects before listing them.
+        此 Issue 公开可见。请勿提交密钥、私人录音或个人信息。Wiki 维护者审核通过后才会展示项目。
+  - type: input
+    id: project
+    attributes:
+      label: Project name / 作品名称
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Display name / 展示署名
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What did you build? / 作品简介
+      description: Explain what it does and how it uses reSpeaker Clip. / 说明作品的功能和 Clip 在其中的用途。
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source code or demo / 公开源码或演示链接
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce / 复现条件与步骤
+      description: Include hardware, firmware or SDK versions, and setup steps or a link to them. / 写明所需硬件、固件或 SDK 版本，以及可操作的步骤或文档链接。
+    validations:
+      required: true
+  - type: textarea
+    id: cover
+    attributes:
+      label: Optional cover image / 封面图（选填）
+      description: Attach an image or link to one you can authorize for display. / 可上传图片，或提供您有权授权展示的图片链接。
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Display permission / 展示授权
+      options:
+        - label: I allow Seeed Wiki to display my project name, credit, description, and any cover image I submit. / 我授权 Seeed Wiki 展示作品名称、署名、简介及我提交的封面图。
+          required: true
