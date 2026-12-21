@@ -2,7 +2,7 @@
 description: 在 NVIDIA Jetson 设备上使用 alwaysAI 进行数据上传和标注
 title: alwaysAI 入门指南
 tags:
-  - Data Label
+  - 数据标注
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /alwaysAI-Jetson-Getting-Started
 sku: 802000061,113020031

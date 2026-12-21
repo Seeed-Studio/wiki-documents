@@ -2,9 +2,9 @@
 description: Desplegar YOLOv8 en NVIDIA Jetson usando TensorRT y DeepStream SDK - Etiquetado de Datos, Entrenamiento de Modelo de IA, Despliegue de Modelo de IA
 title: Desplegar YOLOv8 con TensorRT y DeepStream SDK
 tags:
-  - Data Label
-  - AI model train
-  - AI model deploy
+  - Etiquetado de datos
+  - Entrenamiento de modelos de IA
+  - Despliegue de modelos de IA
   - Yolov8
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /YOLOv8-DeepStream-TRT-Jetson

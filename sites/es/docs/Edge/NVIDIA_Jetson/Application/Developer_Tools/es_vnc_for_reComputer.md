@@ -2,7 +2,7 @@
 description: Este wiki describe cómo usar herramientas de escritorio remoto VNC en reComputer Jetson paso a paso.
 title: Usando VNC en reComputer Jetson
 tags:
-  - AI model deploy
+  - Despliegue de modelos de IA
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /vnc_for_recomputer
 last_update:

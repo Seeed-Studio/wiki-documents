@@ -2,9 +2,9 @@
 description: Primeiros passos com Roboflow em dispositivos NVIDIA Jetson
 title: Primeiros passos com Roboflow
 tags:
-  - Rotulagem de Dados
+  - Rotulagem de dados
   - Treinamento de modelo de IA
-  - Deploy de modelo de IA
+  - Implantação de modelo de IA
   - Roboflow
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Roboflow-Jetson-Getting-Started

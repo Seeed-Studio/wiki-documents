@@ -2,7 +2,7 @@
 description: J401 载板的硬件和接口使用
 title: 接口使用
 tags:
-  - J401 carrier board
+  - J401 载板
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /J401_carrierboard_Hardware_Interfaces_Usage
 last_update:

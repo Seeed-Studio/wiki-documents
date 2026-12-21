@@ -4,10 +4,10 @@ title: reComputer Classic J501 入門ガイド
 tags:
   - reComputer Classic J501
   - Seeed AGX Orin Dev Kit
-  - Flash Jetpack
-  - Interfaces Usage
+  - JetPackの書き込み
+  - インターフェースの使用
   - Jetson AGX Orin
-  - Embodied AI
+  - 身体性AI
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/100006184-gallery_img_1.jpg
 slug: /ai_robotics_seeed_agx_orin_dev_kit_getting_started
 sku: 100003716,100006184

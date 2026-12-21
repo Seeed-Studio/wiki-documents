@@ -2,7 +2,7 @@
 description: 在 NVIDIA Jetson 设备上使用 Deci 优化 AI 模型
 title: Deci 入门指南
 tags:
-  - AI model optimize
+  - AI 模型优化
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /DeciAI-Getting-Started
 last_update:
