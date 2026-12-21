@@ -3,11 +3,11 @@ description: 本文全面介绍 reComputer Jetson Robotics J501 载板的硬件�
 title: 烧录 Jetpack && 接口使用
 tags:
   - reComputer Robotics J501
-  - Flash Jetpack
-  - Robotics
-  - Interfaces Usage
-  - Interfaces
-  - Hardware
+  - 刷写 JetPack
+  - 机器人
+  - 接口使用
+  - 接口
+  - 硬件
 image: https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg
 slug: /ai_robotics_recomputer_j501_robotics_getting_started
 sku: 100090853,100076722,100060802,100032662

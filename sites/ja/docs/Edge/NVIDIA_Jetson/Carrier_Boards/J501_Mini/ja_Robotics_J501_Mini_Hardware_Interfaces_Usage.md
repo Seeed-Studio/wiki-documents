@@ -2,12 +2,12 @@
 description: このWikiでは、Jetson Mini J501キャリアボードのハードウェア機能とインターフェースの使用方法を包括的に紹介します。エッジAIやロボティクス向けに設計された本製品の詳細仕様、対応モジュール、セットアップ手順に加え、M.2、Ethernet、USB、CAN、UART、DI/DO、I2S、GMSL2カメラ拡張などのインターフェースの実用的な使用ガイドを掲載しています。
 title: Mini J501へのJetPackの書き込みとインターフェースの使用方法
 tags:
-  - Mini J501 carrier board
-  - Flash JetPack
-  - Robotics
-  - Interfaces Usage
-  - Interfaces
-  - Hardware
+  - Mini J501 キャリアボード
+  - JetPack のフラッシュ
+  - ロボティクス
+  - インターフェースの使用
+  - インターフェース
+  - ハードウェア
 image: https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg
 slug: /recomputer_j501_mini_getting_started
 sku: 100020039

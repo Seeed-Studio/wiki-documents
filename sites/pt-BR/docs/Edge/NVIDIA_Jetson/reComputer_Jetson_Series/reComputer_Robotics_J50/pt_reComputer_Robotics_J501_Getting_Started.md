@@ -3,9 +3,9 @@ description: Este wiki apresenta uma introdução abrangente aos recursos de har
 title: Gravação do Jetpack && Uso das interfaces
 tags:
   - reComputer Robotics J501
-  - Flash Jetpack
-  - Robotics
-  - Interfaces Usage
+  - Gravação do JetPack
+  - Robótica
+  - Uso das Interfaces
   - Interfaces
   - Hardware
 image: https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg

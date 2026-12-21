@@ -2,10 +2,10 @@
 description: Esta wiki ofrece una introducción completa a las características de hardware y al uso de las interfaces de la placa portadora Jetson Mini J501. Diseñada para aplicaciones de IA en el borde y robótica, incluye especificaciones detalladas, módulos compatibles, instrucciones de configuración y guías prácticas para usar interfaces como M.2, Ethernet, USB, CAN, UART, DI/DO, I2S y la expansión de cámaras GMSL2.
 title: Flasheo de JetPack y uso de interfaces de Mini J501
 tags:
-  - Mini J501 carrier board
-  - Flash JetPack
-  - Robotics
-  - Interfaces Usage
+  - Placa portadora Mini J501
+  - Flasheo de JetPack
+  - Robótica
+  - Uso de interfaces
   - Interfaces
   - Hardware
 image: https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg

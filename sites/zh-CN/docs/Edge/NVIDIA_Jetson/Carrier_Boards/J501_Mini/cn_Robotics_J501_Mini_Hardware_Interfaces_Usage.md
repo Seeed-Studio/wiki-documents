@@ -2,12 +2,12 @@
 description: 本 Wiki 全面介绍 Jetson Mini J501 载板的硬件特性和接口使用方法。该载板专为边缘 AI 和机器人场景设计，本文涵盖详细规格、支持的模块、设置说明，以及 M.2、以太网、USB、CAN、UART、DI/DO、I2S 和 GMSL2 摄像头扩展等接口的实用指南。
 title: Mini J501 烧录 JetPack 和接口使用
 tags:
-  - Mini J501 carrier board
-  - Flash JetPack
-  - Robotics
-  - Interfaces Usage
-  - Interfaces
-  - Hardware
+  - Mini J501 载板
+  - 刷写 JetPack
+  - 机器人
+  - 接口使用
+  - 接口
+  - 硬件
 image: https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg
 slug: /recomputer_j501_mini_getting_started
 sku: 100020039

@@ -3,9 +3,9 @@ description: Esta wiki ofrece una introducción completa a las características 
 title: Flasheo de Jetpack y uso de interfaces
 tags:
   - reComputer Robotics J501
-  - Flash Jetpack
-  - Robotics
-  - Interfaces Usage
+  - Flasheo de JetPack
+  - Robótica
+  - Uso de interfaces
   - Interfaces
   - Hardware
 image: https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg

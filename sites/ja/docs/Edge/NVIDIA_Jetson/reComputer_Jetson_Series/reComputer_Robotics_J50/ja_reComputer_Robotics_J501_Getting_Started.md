@@ -3,11 +3,11 @@ description: このWikiでは、reComputer Jetson Robotics J501キャリアボ�
 title: JetPackの書き込み && インターフェースの使用方法
 tags:
   - reComputer Robotics J501
-  - Flash Jetpack
-  - Robotics
-  - Interfaces Usage
-  - Interfaces
-  - Hardware
+  - JetPack のフラッシュ
+  - ロボティクス
+  - インターフェースの使用
+  - インターフェース
+  - ハードウェア
 image: https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg
 slug: /ai_robotics_recomputer_j501_robotics_getting_started
 sku: 100090853,100076722,100060802,100032662
