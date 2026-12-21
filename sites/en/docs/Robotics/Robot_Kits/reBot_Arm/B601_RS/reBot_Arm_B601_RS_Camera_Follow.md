@@ -17,6 +17,20 @@ updatedAt: '2026-11-16'
 import '/src/css/rebot-wiki-style.css';
 import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
 
+export const CompactPurchaseLink = ({href, children, ...props}) => (
+  <span className="rebot-buy-button-group" style={{margin: '0 auto'}}>
+    <span className="rebot-buy-button-glow" aria-hidden="true" />
+    <a className="rebot-buy-button" href={href} target="_blank" rel="noopener noreferrer"
+      style={{minHeight: '2rem', padding: '0.3rem 0.65rem', gap: '0.3rem', fontSize: '0.875rem'}} {...props}>
+      <span>{children}</span>
+      <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" fill="none">
+        <path className="rebot-buy-button-arrow-line" d="M0 5h7" />
+        <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4" />
+      </svg>
+    </a>
+  </span>
+)
+
 # reBot-RS Wrist Camera Palm Following
 
 <div align="center">
@@ -86,6 +100,29 @@ Because the camera is mounted on the wrist, the controller must transform camera
 - A configured reBot Arm B601-RS, its power supply, and a working CAN interface. See the [reBot-RS Quick Start](https://wiki.seeedstudio.com/rebot_b601_rs_getting_started/) first.
 - A Linux computer. The reference environment uses Python 3.10; the project requires the camera SDK, Pinocchio, and motorbridge. System libraries and device permissions vary by machine.
 - A wrist-mounted depth camera and a compatible mount. The web page can select Gemini 2, Gemini 305, Gemini 336, or RealSense D435i. See the camera pose requirements below.
+
+## Choose Your Camera
+
+Choose the Gemini 305 if your palm usually stays 7–50 cm from the wrist camera. The Gemini 335Lg is listed for comparison only. You can’t select it in the tracking interface.
+
+| Parameter | [<u>Gemini 2</u>](https://www.seeedstudio.com/Orbbec-Gemini-2-3D-Camera-p-6464.html) | [<u>Gemini 335Lg</u>](https://www.seeedstudio.com/Orbbec-Gemini-335LG-3D-Camera-p-6541.html) | [<u>Gemini 336</u>](https://www.seeedstudio.com/Orbbec-Gemini-336-3D-Camera-3D-p-6662.html) | [<u>Gemini 305</u>](https://www.seeedstudio.com/Orbbec-Gemini-305-p-7053.html) | [<u>RealSense D435i</u>](https://www.seeedstudio.com/Intel-RealSense-Depth-Camera-D435i-p-4423.html) |
+| --- | --- | --- | --- | --- | --- |
+| **Purchase** | <CompactPurchaseLink href="https://www.seeedstudio.com/Orbbec-Gemini-2-3D-Camera-p-6464.html" aria-label="Buy Gemini 2 from Seeed Studio">Buy now</CompactPurchaseLink> | <CompactPurchaseLink href="https://www.seeedstudio.com/Orbbec-Gemini-335LG-3D-Camera-p-6541.html" aria-label="Buy Gemini 335Lg from Seeed Studio">Buy now</CompactPurchaseLink> | <CompactPurchaseLink href="https://www.seeedstudio.com/Orbbec-Gemini-336-3D-Camera-3D-p-6662.html" aria-label="Buy Gemini 336 from Seeed Studio">Buy now</CompactPurchaseLink> | <CompactPurchaseLink href="https://www.seeedstudio.com/Orbbec-Gemini-305-p-7053.html" aria-label="Buy Gemini 305 from Seeed Studio">Buy now</CompactPurchaseLink> | <CompactPurchaseLink href="https://www.seeedstudio.com/Intel-RealSense-Depth-Camera-D435i-p-4423.html" aria-label="Buy RealSense D435i from Seeed Studio">Buy now</CompactPurchaseLink> |
+| **Best for** | General robot vision and SLAM | Industrial robots, AMRs, and long cable runs | Outdoor robots and difficult lighting | Wrist mounting and close-range grasping | Mobile robots and visual-inertial SLAM |
+| **Depth technology** | Active infrared stereo | Active and passive stereo | Active and passive stereo | Passive stereo | Active infrared stereo |
+| **Recommended range** | 0.2–5 m | 0.25–6 m | 0.26–3 m | 7–50 cm | 0.3–3 m |
+| **Operating range** | 0.15–10 m | 0.17–20 m+ | 0.10–20 m+ | 4–100 cm+ | Approx. 0.2–10 m |
+| **Depth resolution** | 1280 × 800 at 30 fps | 1280 × 800 at 30 fps<br />848 × 480 at 60 fps | 1280 × 800 at 30 fps | 1280 × 800 at 30 fps<br />848 × 480 at 60 fps | 1280 × 720 at 30 fps<br />848 × 480 at 90 fps |
+| **Color resolution** | 1920 × 1080 at 30 fps | 1280 × 800 at 60 fps | 1920 × 1080 at 30 fps | 1280 × 800 at 60 fps | 1920 × 1080 at 30 fps |
+| **Color shutter** | Rolling | Global | Rolling | Global | Rolling |
+| **IMU** | Yes | Yes | Yes | No | Yes |
+| **Connection** | USB 3.0 Type-C | GMSL2 (FAKRA-Z) or USB | USB 3.0 Type-C | USB 3.0/2.0 Type-C | USB 3.1 Gen 1 Type-C |
+| **Ingress protection** | IP5X | IP65 | IP5X | IP54 | No IP rating |
+| **Dimensions** | 90 × 25 × 30 mm | 124 × 29 × 36 mm | 90 × 25 × 30.7 mm | 42 × 42 × 23 mm | 90 × 25 × 25 mm |
+| **Weight** | 98 g | 164 g | 99 g | 68 g | 75 g |
+| **Key advantage** | Wide depth range for general 3D sensing | Secure GMSL2 connection up to 15 m and industrial protection | An IR-pass filter stabilizes depth readings in glare, shadows, and bright sunlight | Compact design optimized for short distances | Wide field of view, global-shutter depth sensors, and a built-in IMU for motion tracking |
+
+To meet the IP ratings for the Gemini 335Lg, 336, and 305, connect and secure a cable with the corresponding protection rating.
 
 ## Choose a Camera Mount
 
