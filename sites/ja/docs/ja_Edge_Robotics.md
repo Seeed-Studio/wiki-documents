@@ -16,7 +16,7 @@ last_update:
   date: 07/04/2026
   author: ZhuYaohui
 createdAt: '2023-01-12'
-updatedAt: '2026-11-25'
+updatedAt: '2026-12-15'
 url: https://wiki.seeedstudio.com/ja/robotics_page/
 ---
 
@@ -34,14 +34,14 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
   <section className="hero-panel">
     <div>
       <span className="eyebrow">Seeed Studio ロボティクス Wiki</span>
-      <h2>どこから始めればよいかわかりませんか？お持ちのロボットキットを選んでください</h2>
+      <h2>どこから始めればよいかわかりませんか？お持ちのロボットキットを選択してください</h2>
     </div>
   </section>
 
   <RoboticsPageSearch />
 
   <div className="robotics-quicklinks">
-    <a href="https://279070161-sketch.github.io/reBot/" target="_blank" rel="noopener noreferrer">🚀 ランディングページ</a>
+    <a href="https://279070161-sketch.github.io/reBot/" target="_blank" rel="noopener noreferrer">🚀 紹介ページ</a>
     <GitHubStarButton owner="Seeed-Projects" repo="reBot-DevArm" />
     <a href="https://www.seeedstudio.com/Robotics-c-2427.html" target="_blank" rel="noopener noreferrer">🛒 ショップ</a>
   </div>
@@ -76,6 +76,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/ja/rebot_arm_b601_rs_web_simulator_developer_guide/"><span className="step-index">7</span><div><b>reBot-RS ウェブ制御システム：実機ロボットと MuJoCo</b></div></a>
         <a className="step-card" href="/ja/wrc_demo_tutorial/"><span className="step-index">8</span><div><b>reBot-RS と Agent Claw</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_rs_ping_pong/"><span className="step-index">9</span><div><b>reBot-RS の卓球</b></div></a>
+        <a className="step-card" href="/ja/rebot_arm_b601_rs_parameter_identification/"><span className="step-index">10</span><div><b>reBot-RS のパラメーター同定と動力学制御</b></div></a>
       </div>
     </div>
     <div className="learning-group">
@@ -121,6 +122,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/ja/rebot_arm_b601_dm_isaacsim/"><span className="step-index">4</span><div><b>reBot-DM と Isaac Sim</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_dm_web_simulator_developer_guide/"><span className="step-index">5</span><div><b>reBot-DM ウェブ制御システム：実機ロボットと MuJoCo</b></div></a>
         <a className="step-card" href="/ja/rebot_b601_dm_holoscan_gravity_compensation/"><span className="step-index">6</span><div><b>reBot-DM の Holoscan5 重力補償</b></div></a>
+        <a className="step-card" href="/ja/rebot_arm_b601_dm_parameter_identification/"><span className="step-index">7</span><div><b>reBot-DM のパラメーター同定と動力学制御</b></div></a>
       </div>
     </div>
     <div className="learning-group">
@@ -224,13 +226,13 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <h4>クイックスタート</h4>
         <a href="/ja/reachymini_platforms_reachy_mini_get_started/">Reachy Mini（ワイヤレス）クイックスタート</a>
         <a href="/ja/reachymini_platforms_reachy_mini_lite_get_started/">Reachy Mini Lite クイックスタート</a>
-        <a href="/ja/reachymini_self_check/">Reachy Mini FAQ とセルフチェックガイド</a>
+        <a href="/ja/reachymini_self_check/">Reachy Mini よくある質問とセルフチェックガイド</a>
       </div>
       <div className="mini-track">
         <h4>開発事例</h4>
         <a href="/ja/reachymini_development_cases_home_assistant/">Home Assistant との連携</a>
         <a href="/ja/reachymini_development_cases_gripper_voice_control/">Reachy Mini による SO-ARM の音声制御</a>
-        <a href="/ja/reachymini_development_cases_sway_screen/">Reachy Mini の画面動作制御</a>
+        <a href="/ja/reachymini_development_cases_sway_screen/">Reachy Mini の画面による動作制御</a>
       </div>
     </div>
   </div>
@@ -244,7 +246,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
   <div className="product-body">
     <div className="learning-steps">
     <a className="step-card" href="/ja/lerobot_lekiwi/"><span className="step-index">1</span><div><b>Lekiwi 移動シャーシ クイックスタート</b></div></a>
-    <a className="step-card" href="/ja/sound_follow_robot/"><span className="step-index">2</span><div><b>音追従デモ</b></div></a>
+    <a className="step-card" href="/ja/sound_follow_robot/"><span className="step-index">2</span><div><b>音声追従デモ</b></div></a>
   </div>
   </div>
 </details>
@@ -295,7 +297,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <span className="section-kicker">学習</span>
         <h2>コース</h2>
       </div>
-      <p>Seeed Robotics チームが作成・公開した無料コースです。</p>
+      <p>Seeed Robotics チームが執筆・公開した無料コースです。</p>
     </div>
     <div className="learning-steps">
       <a className="step-card" href="/ja/robotics/rebot_physical_ai_course_introduction/">
