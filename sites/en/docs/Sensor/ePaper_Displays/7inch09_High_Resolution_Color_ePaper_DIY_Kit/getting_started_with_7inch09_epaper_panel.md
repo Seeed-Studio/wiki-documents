@@ -25,11 +25,9 @@ url: https://wiki.seeedstudio.com/getting_started_with_7inch09_high_resolution_c
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/1.webp" style={{width:600, height:'auto'}}/></div>
 
-<!-- TODO: replace with the 7.09" DIY Kit product link once it is on the Seeed Bazaar
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
-    <a class="get_one_now_item" href="https://www.seeedstudio.com/XIAO-7-5-ePaper-Panel-p-6416.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong></a>
+    <a class="get_one_now_item" href="https://www.seeedstudio.com/XIAO-ePaper-DIY-Kit-7-09inch-Color-ePaper-Display-p-7074.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong></a>
 </div>
--->
 
 ## Introduction
 
@@ -53,13 +51,11 @@ Whether you're building a smart home dashboard, a digital photo frame, a weather
     </div>
     </td>
     <td><div align="center"><img width ={300} src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/02_panel.png"/></div>
-    <!-- TODO: replace with the 7.09" Spectra 6 panel product link once it is on the Seeed Bazaar
     <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="https://www.seeedstudio.com/13-3inch-Six-Color-eInk-ePaper-Display-with-1200x1600-Pixels-p-6569.html" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/7-09-spectratm-6-E-Ink-p-7073.html" target="_blank">
                 <strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong>
         </a>
     </div>
-    -->
     </td>
     </tr>
  </table>
@@ -146,12 +142,12 @@ Connect the kit to a computer or USB power adapter using a USB Type-C cable.
 **Step 2. Turn On the Battery Switch**
 Turn the battery switch to the ON position to power on the kit. The power indicator LED will light up green, and the screen will refresh to display the welcome image.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/07_power_on.png" style={{width:300,height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/07_power_on.webp" style={{width:300,height:'auto'}}/></div>
 
 **Step 3. Enter Network Configuration Mode**
 After the welcome image, the screen will automatically refresh to show the Network Configuration interface. This indicates the device is ready to connect to Wi-Fi.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/08_net_config.png" style={{width:300,height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/08_net_config.webp" style={{width:300,height:'auto'}}/></div>
 
 ### Network Configuration
 
@@ -187,7 +183,7 @@ Once finished, click "Apply" button at the top right corner, and then select the
 **Step 9. Verify on the device**
 After the refresh finishes, press **KEY1** to force a refresh of the current page. If your interface contains multiple pages, use **KEY2** to switch to the next page and **KEY3** to switch to the previous page.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/15_result.png" style={{width:300, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/15_result.webp" style={{width:300, height:'auto'}}/></div>
 
 ## Getting Started with Arduino
 
