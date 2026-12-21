@@ -10,7 +10,7 @@ keywords:
   - reComputer Robotics J50
   - reComputer Robotics J40
   - Robotics J601
-  - depth camera
+  - 深度相机
   - Jetson
 image: https://files.seeedstudio.com/wiki/recomputer_mini_j501_wifi_module_installation/reComputer-Mini-J501_WiFi_installation_picture_08.png
 slug: /zed_x_gmsl_cameras_on_recomputer_robotics
@@ -215,23 +215,23 @@ import TabItem from '@theme/TabItem';
 
 <div className="zed-hero">
   <span className="zed-eyebrow">Seeed Studio × Stereolabs</span>
-  <h1>ZED X 深度视觉，为 reComputer Robotics 准备就绪</h1>
+  <h1>ZED X 深度视觉，适用于 reComputer Robotics</h1>
   <div className="zed-hero-copy">
-    为紧凑型机器人、自动化机器和物理 AI 系统带来稳健、远距离的 GMSL2 双目视觉。Seeed Studio 的 reComputer Robotics 平台在适合部署的硬件中集成了 NVIDIA Jetson 计算、面向机器人应用的 I/O，以及可扩展的 GMSL 连接能力。
+    为紧凑型机器人、自主机器和具身智能系统带来可靠的远距离 GMSL2 立体视觉。Seeed Studio 的 reComputer Robotics 平台将 NVIDIA Jetson 算力、适用于机器人的 I/O 和可扩展的 GMSL 连接集成于便于部署的硬件中。
   </div>
   <div className="zed-pill-row">
     <span className="zed-pill">Jetson Orin &amp; Thor</span>
-    <span className="zed-pill">最多 8 路 GMSL2 相机</span>
+    <span className="zed-pill">最多支持 8 个 GMSL2 相机</span>
     <span className="zed-pill">JetPack 6.2 &amp; 7.2</span>
-    <span className="zed-pill">在 ZED Studio 中预览深度</span>
+    <span className="zed-pill">在 ZED Studio 中预览深度图</span>
   </div>
 </div>
 
-本指南说明如何在 Seeed Studio 机器人硬件上使用 **Stereolabs ZED X 系列 GMSL2 相机**。我们为 **reComputer Robotics J50 Mini**、**J50 (J501)**、**J40 (J401)** 和 **J601** 提供了对应的安装步骤。
+本指南介绍如何在 Seeed Studio 机器人硬件上使用 **Stereolabs ZED X 系列 GMSL2 相机**。本文提供 **reComputer Robotics J50 Mini**、**J50 (J501)**、**J40 (J401)** 和 **J601** 的设置说明。
 
-## 选择你的平台
+## 选择您的平台
 
-从下方选择一个平台。本页上的两个选项卡组是同步的，因此你的选择会延续到对应的设备指南中。
+请在下方选择一个平台。本页面上的两组选项卡会同步，因此您的选择会应用到相应的设备指南。
 
 <Tabs groupId="zed-robotics-platform">
   <TabItem value="j50-mini" label="J50 Mini" default>
@@ -241,11 +241,11 @@ import TabItem from '@theme/TabItem';
         <img src="https://files.seeedstudio.com/wiki/recomputer_mini_j501_wifi_module_installation/reComputer-Mini-J501_WiFi_installation_picture_08.png" alt="reComputer Robotics J50 Mini"/>
       </div>
       <div className="zed-product-copy">
-        <span className="zed-status">● 指南已提供</span>
+        <span className="zed-status">● 已提供指南</span>
         <h3>reComputer Robotics J50 Mini</h3>
-        <div className="zed-product-description">一款紧凑型 AGX Orin 机器人计算机，具备可扩展至最多八路相机的 GMSL2 扩展架构，非常适合人形机器人、AMR 以及空间受限的多相机系统。</div>
+        <div className="zed-product-description">一款紧凑型 AGX Orin 机器人计算机，采用 GMSL2 扩展架构，最多支持八个相机，非常适合人形机器人、自主移动机器人和空间受限的多相机系统。</div>
         <div className="zed-actions">
-          <a className="zed-button" href="#device-specific-setup">打开安装步骤 ↓</a>
+          <a className="zed-button" href="#设备专用设置">打开设置指南 ↓</a>
           <a className="zed-button zed-button-secondary" href="https://www.seeedstudio.com/reComputer-Mini-J5012-with-GMSL-Extension-p-6878.html" target="_blank" rel="noopener noreferrer">查看产品 ↗</a>
         </div>
       </div>
@@ -259,11 +259,11 @@ import TabItem from '@theme/TabItem';
         <img src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" alt="reComputer Robotics J50"/>
       </div>
       <div className="zed-product-copy">
-        <span className="zed-status">● 指南已提供</span>
+        <span className="zed-status">● 已提供指南</span>
         <h3>reComputer Robotics J50</h3>
-        <div className="zed-product-description">一款高 I/O 的 AGX Orin 平台，面向高负载机器人应用，将 10GbE、多路 CAN 接口、灵活存储以及最多八路 GMSL2 相机扩展集成在一起。</div>
+        <div className="zed-product-description">一款面向高要求机器人工作负载的高 I/O AGX Orin 平台，集成 10GbE、多个 CAN 接口、灵活的存储选项，并可扩展连接多达八个 GMSL2 相机。</div>
         <div className="zed-actions">
-          <a className="zed-button" href="#device-specific-setup">打开安装步骤 ↓</a>
+          <a className="zed-button" href="#设备专用设置">打开设置指南 ↓</a>
           <a className="zed-button zed-button-secondary" href="https://www.seeedstudio.com/reComputer-Robotics-J5012-with-GMSL-extension-board-p-6682.html" target="_blank" rel="noopener noreferrer">查看产品 ↗</a>
         </div>
       </div>
@@ -277,11 +277,11 @@ import TabItem from '@theme/TabItem';
         <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110310-recomputer-robotics_2.jpg" alt="reComputer Robotics J40"/>
       </div>
       <div className="zed-product-copy">
-        <span className="zed-status">● 指南已提供</span>
+        <span className="zed-status">● 已提供指南</span>
         <h3>reComputer Robotics J40</h3>
-        <div className="zed-product-description">一款均衡的 Orin Nano/NX 机器人计算机，具备丰富的传感器 I/O，并可选配四路相机 GMSL2 扩展，适用于自主机器人和实时边缘感知。</div>
+        <div className="zed-product-description">一款性能均衡的 Orin Nano/NX 机器人计算机，配备丰富的传感器 I/O，并可选配支持四个相机的 GMSL2 扩展，适用于自主机器人和实时边缘感知。</div>
         <div className="zed-actions">
-          <a className="zed-button" href="#device-specific-setup">打开安装步骤 ↓</a>
+          <a className="zed-button" href="#设备专用设置">打开设置指南 ↓</a>
           <a className="zed-button zed-button-secondary" href="https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html" target="_blank" rel="noopener noreferrer">查看产品 ↗</a>
         </div>
       </div>
@@ -295,11 +295,11 @@ import TabItem from '@theme/TabItem';
         <img src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_01.jpg" alt="Robotics J601 carrier board"/>
       </div>
       <div className="zed-product-copy">
-        <span className="zed-status">● 指南已提供</span>
+        <span className="zed-status">● 已提供指南</span>
         <h3>Robotics J601 载板</h3>
-        <div className="zed-product-description">一款面向下一代物理 AI 设计的 Jetson AGX Thor 载板，具备高带宽网络、机器人 I/O，以及最多八路 GMSL2 相机扩展能力。</div>
+        <div className="zed-product-description">一款专为新一代具身智能设计的 Jetson AGX Thor 载板，配备高带宽网络、机器人 I/O，并可扩展连接多达八个 GMSL2 相机。</div>
         <div className="zed-actions">
-          <a className="zed-button" href="#device-specific-setup">查看安装指南 ↓</a>
+          <a className="zed-button" href="#设备专用设置">查看设置指南 ↓</a>
           <a className="zed-button zed-button-secondary" href="https://www.seeedstudio.com/reComputer-J601-Carrier-Board-for-Jetson-AGX-Thor-p-6937.html" target="_blank" rel="noopener noreferrer">查看产品 ↗</a>
         </div>
       </div>
@@ -308,13 +308,13 @@ import TabItem from '@theme/TabItem';
   </TabItem>
 </Tabs>
 
-## 特定设备设置 {#device-specific-setup}
+## 设备专属设置 {#device-specific-setup}
 
 <div className="zed-flow">
   <div className="zed-flow-step"><strong>01 · 连接</strong>关闭电源并连接 ZED X GMSL 相机。</div>
-  <div className="zed-flow-step"><strong>02 · 启用</strong>烧录最新 BSP，或在可用时安装匹配的 DEB。</div>
-  <div className="zed-flow-step"><strong>03 · 安装</strong>安装与您的 L4T 版本匹配的 ZED SDK。</div>
-  <div className="zed-flow-step"><strong>04 · 验证</strong>启动 ZED Studio 并检查深度数据流。</div>
+  <div className="zed-flow-step"><strong>02 · 启用</strong>烧录最新的 BSP，或在有可用软件包时安装匹配的 DEB。</div>
+  <div className="zed-flow-step"><strong>03 · 安装</strong>安装与 L4T 版本匹配的 ZED SDK。</div>
+  <div className="zed-flow-step"><strong>04 · 验证</strong>启动 ZED Studio 并检查深度流。</div>
 </div>
 
 <Tabs groupId="zed-robotics-platform">
@@ -322,32 +322,32 @@ import TabItem from '@theme/TabItem';
 
 ### reComputer Robotics J50 Mini
 
-#### 所需准备
+#### 所需物品
 
-- 搭载 GMSL 扩展板的 reComputer Robotics J50 Mini
-- 一台受支持的 ZED X 系列 GMSL2 相机
-- 一根兼容的 GMSL2 Fakra/Mini-Fakra 线缆或线束
+- 配备 GMSL 扩展板的 reComputer Robotics J50 Mini
+- 受支持的 ZED X 系列 GMSL2 相机
+- 兼容的 GMSL2 Fakra/Mini-Fakra 线缆或线束
 - JetPack 6.2.x 或 JetPack 7.2
-- 用于 ZED Studio 的互联网连接、显示器、键盘和鼠标
+- 网络连接，以及用于 ZED Studio 的显示器、键盘和鼠标
 
 :::info
-本指南涵盖 Seeed 平台驱动和 ZED SDK 的设置。相机型号支持可能取决于已安装的 ZED SDK 版本。请使用与 JetPack/L4T 版本兼容的最新 ZED SDK。
+本指南介绍 Seeed 平台驱动程序和 ZED SDK 的设置。相机型号的支持情况可能取决于安装的 ZED SDK 版本。请使用与您的 JetPack/L4T 版本兼容的最新 ZED SDK。
 :::
 
 #### 1. 连接相机
 
 1. 完全关闭 reComputer。
 2. 断开直流电源输入。
-3. 使用兼容的线缆或线束，将 ZED X 相机连接到 GMSL2 接口。确保连接器完全插入并锁定。
-4. 重新接通电源并启动设备。
+3. 使用兼容的线缆或线束将 ZED X 相机连接到 GMSL2 端口。确保连接器完全插入并锁定。
+4. 重新连接电源并启动设备。
 
 :::warning
-请勿热插拔 GMSL 相机。连接或断开相机或 GMSL 线束前务必先断电。
+请勿热插拔 GMSL 相机。连接或断开相机或 GMSL 线束之前，务必先断开电源。
 :::
 
 #### 2. 启用 ZED X GMSL 支持
 
-从以下路径中选择**一项**。为获得干净的部署，推荐烧录最新 BSP；如果希望保留现有系统，安装 DEB 会更快。
+从以下方法中选择**一种**。对于全新部署，建议烧录最新的 BSP；如果希望保留现有系统，安装 DEB 则更快捷。
 
 <Tabs groupId="j50-mini-zed-driver-method">
   <TabItem value="latest-bsp" label="选项 1 · 烧录最新 BSP" default>
@@ -358,23 +358,23 @@ import TabItem from '@theme/TabItem';
 cat /etc/nv_tegra_release
 ```
 
-查找 `DATE` 字段。如果 BSP 构建日期为 **2026 年 9 月 24 日或之后**，则已包含 ZED X GMSL 支持，可以继续进行 ZED SDK 安装。
+查找 `DATE` 字段。如果 BSP 的构建日期为 **2026 年 9 月 24 日或之后**，则已包含 ZED X GMSL 支持，可以继续安装 ZED SDK。
 
-如果构建较旧，请按照以下步骤烧录日期为 **2026 年 9 月 24 日** 的最新 **JetPack 7.2 / L4T 39.2.0** 镜像。两个模组版本使用不同的镜像，请选择与 J50 Mini 中已安装 Jetson 模组相匹配的选项卡。
+如果构建版本较旧，请按照以下步骤烧录日期为 **2026 年 9 月 24 日**的最新 **JetPack 7.2 / L4T 39.2.0** 镜像。两种模块型号使用不同的镜像，请选择与 J50 Mini 中安装的 Jetson 模块相匹配的选项卡。
 
 :::warning
-烧录会重写目标存储。在开始之前，请备份应用数据、配置文件和凭据。
+烧录会重写目标存储设备。开始之前，请备份应用程序数据、配置文件和凭据。
 :::
 
 ##### 准备主机并下载镜像
 
-准备一台物理 Ubuntu 20.04、22.04 或 24.04 主机电脑、一根 USB Type-C 数据线，以及已安装 NVMe SSD 的 J50 Mini。将与您的模组匹配的镜像直接下载到 Ubuntu 主机：
+准备一台运行 Ubuntu 20.04、22.04 或 24.04 的实体主机、一根 USB Type-C 数据线，以及已安装 NVMe SSD 的 J50 Mini。将与模块匹配的镜像直接下载到 Ubuntu 主机：
 
 <Tabs groupId="j50-mini-flash-module">
   <TabItem value="agx-orin-64gb" label="AGX Orin 64GB" default>
 
 <div className="zed-actions">
-  <a className="zed-button" href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQDvZETxkTZ9S7gWHBtq-xIHAboN_nYGeVXoep4xtANP7mI?e=94fjJU" target="_blank" rel="noopener noreferrer">下载 64GB BSP ↗</a>
+  <a className="zed-button" href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBTfK_OM_cXTprx9CJvpzjLATc_KYF8KOz3UWaS6NDewaM" target="_blank" rel="noopener noreferrer">下载 64GB BSP ↗</a>
 </div>
 
 文件名：
@@ -387,7 +387,7 @@ mfi_recomputer-mini-agx-orin-64g-j501-7.2.0-39.2.0-2026-09-24.tar.gz
   <TabItem value="agx-orin-32gb" label="AGX Orin 32GB">
 
 <div className="zed-actions">
-  <a className="zed-button" href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQB8Kv094I4nSL8OdUsLOfWgAbt1VH9e5t2uGzurR7q9iRg?e=N8WRnM" target="_blank" rel="noopener noreferrer">下载 32GB BSP ↗</a>
+  <a className="zed-button" href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBEAer-QKz0RL-69rOS52hEAXG8A8WVmcr-1AQI8zcVu3o" target="_blank" rel="noopener noreferrer">下载 32GB BSP ↗</a>
 </div>
 
 文件名：
@@ -400,23 +400,23 @@ mfi_recomputer-mini-agx-orin-32g-j501-7.2.0-39.2.0-2026-09-24.tar.gz
 </Tabs>
 
 :::tip
-如果希望保留现有的 JetPack 6.2.x 安装，请使用 **选项 2 · 安装 DEB**，而不是烧录此 JetPack 7.2 镜像。
+如果希望保留现有的 JetPack 6.2.x 安装，请使用**选项 2 · 安装 DEB**，而不是烧录此 JetPack 7.2 镜像。
 :::
 
 ##### 进入强制恢复模式
 
-1. 关闭 J50 Mini 并断开其电源。
+1. 关闭 J50 Mini 并断开电源。
 2. 按住 **REC** 按钮。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/reset.png" alt="reComputer Robotics J50 Mini 上的 REC 按钮" />
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/reset.png" alt="REC button on reComputer Robotics J50 Mini" />
 </div>
 
 3. 连接电源线，然后松开 **REC** 按钮。
-4. 使用 USB Type-C 数据线，通过下图所示的烧录接口将 J50 Mini 连接到 Ubuntu 主机。
+4. 使用 USB Type-C 数据线，通过下图所示的烧录端口将 J50 Mini 连接到 Ubuntu 主机。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/flash-port.png" alt="reComputer Robotics J50 Mini 上的 USB Type-C 烧录接口" />
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/flash-port.png" alt="USB Type-C flashing port on reComputer Robotics J50 Mini" />
 </div>
 
 5. 在 Ubuntu 主机上验证恢复模式：
@@ -425,20 +425,20 @@ mfi_recomputer-mini-agx-orin-32g-j501-7.2.0-39.2.0-2026-09-24.tar.gz
 lsusb
 ```
 
-输出中应包含您的模组对应的 USB ID：
+输出应包含模块的 USB ID：
 
-| Jetson 模组 | 期望输出 |
+| Jetson 模块 | 预期输出 |
 | --- | --- |
 | AGX Orin 64GB | `0955:7023 NVidia Corp.` |
 | AGX Orin 32GB | `0955:7223 NVidia Corp.` |
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png" alt="使用 lsusb 检测到处于强制恢复模式的 Jetson 设备" />
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png" alt="Jetson device detected in force recovery mode with lsusb" />
 </div>
 
 ##### 解压并烧录镜像
 
-运行与您所选模组对应的命令。如果浏览器将文件保存到了其他位置，请将 `~/Downloads` 替换为实际的下载目录。
+运行与所选模块对应的命令。如果浏览器将文件保存到了其他位置，请将 `~/Downloads` 替换为实际的下载目录。
 
 <Tabs groupId="j50-mini-flash-module">
   <TabItem value="agx-orin-64gb" label="AGX Orin 64GB" default>
@@ -465,26 +465,26 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh \
   </TabItem>
 </Tabs>
 
-烧录过程通常需要几分钟。出现以下信息表示烧录成功完成：
+烧录过程通常需要几分钟。出现以下消息表示烧录成功：
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Jetson 烧录成功完成" />
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Jetson flashing completed successfully" />
 </div>
 
-烧录完成后，断开 USB 线，给 J50 Mini 断电再上电，并完成 Ubuntu 的初始设置。此 BSP 已包含 ZED X GMSL 支持，因此可直接继续执行 **3. 安装 ZED SDK**。
+烧录完成后，断开 USB 线缆，关闭并重新接通 J50 Mini 的电源，然后完成 Ubuntu 初始设置。此 BSP 已包含 ZED X GMSL 支持，因此请直接继续执行**3. 安装 ZED SDK**。
 
   </TabItem>
   <TabItem value="deb-package" label="选项 2 · 安装 DEB">
 
-首先，确认已安装的 Jetson Linux 版本：
+首先，确定已安装的 Jetson Linux 版本：
 
 ```bash
 cat /etc/nv_tegra_release
 ```
 
-仅使用与报告的 L4T 版本匹配的软件包。不要同时安装两个软件包。
+仅使用与显示的 L4T 版本匹配的软件包。请勿同时安装两个软件包。
 
-下面的命令会匹配此开发板和 L4T 版本对应的驱动文件名。如果下载目录中包含多个匹配版本，请将通配符替换为实际下载的文件名。
+以下命令会匹配适用于此开发板和 L4T 版本的驱动程序文件名。如果下载目录中包含多个匹配的版本，请将通配符替换为您下载的确切文件名。
 
 <Tabs groupId="j50-mini-zed-jetpack">
   <TabItem value="jp62" label="JetPack 6.2.1" default>
@@ -536,14 +536,14 @@ dpkg -l | grep stereolabs-zedx
 
 #### 3. 安装 ZED SDK
 
-前往 [Stereolabs ZED SDK 下载页面](https://www.stereolabs.com/developers/release/)，选择与 `cat /etc/nv_tegra_release` 输出版本相匹配的 NVIDIA Jetson 安装程序：
+前往 [Stereolabs ZED SDK 下载页面](https://www.stereolabs.com/developers/release/)，选择与 `cat /etc/nv_tegra_release` 显示的版本相匹配的 NVIDIA Jetson 安装程序：
 
-| 已安装系统 | 在 ZED SDK 页面中选择 |
+| 已安装的系统 | 在 ZED SDK 页面上选择 |
 | --- | --- |
-| JetPack 6.2.x / L4T 36.4.x | ZED SDK for JetPack 6.1 and 6.2 (L4T 36.4) |
-| JetPack 7.2 / L4T 39.2 | ZED SDK for JetPack 7.2 (L4T 39.2) |
+| JetPack 6.2.x / L4T 36.4.x | 适用于 JetPack 6.1 和 6.2 的 ZED SDK（L4T 36.4） |
+| JetPack 7.2 / L4T 39.2 | 适用于 JetPack 7.2 的 ZED SDK（L4T 39.2） |
 
-安装 `zstd`，将下载的安装程序设为可执行并运行。将下面的占位符替换为实际下载的文件名。
+安装 `zstd`，为下载的安装程序添加可执行权限，然后运行该程序。将下面的占位符替换为实际下载的文件名。
 
 ```bash
 sudo apt update
@@ -553,14 +553,14 @@ chmod +x ZED_SDK_Tegra_L4T<release>_v<version>.zstd.run
 ./ZED_SDK_Tegra_L4T<release>_v<version>.zstd.run
 ```
 
-按照安装程序提示操作，并保持勾选 ZED 工具。安装完成后重启：
+按照安装程序的提示操作，并保持选中 ZED 工具。安装完成后重启：
 
 ```bash
 sudo reboot
 ```
 
 :::tip
-ZED SDK 安装程序名称中的 L4T 版本必须与 reComputer 上的 L4T 版本一致。不匹配的 SDK 或相机 DEB 可能会导致无法检测到相机。
+ZED SDK 安装程序名称中的 L4T 版本必须与 reComputer 上的 L4T 版本匹配。不匹配的 SDK 或相机 DEB 可能导致无法检测到相机。
 :::
 
 #### 4. 使用 ZED Studio 验证
@@ -571,20 +571,20 @@ ZED SDK 安装程序名称中的 L4T 版本必须与 reComputer 上的 L4T 版�
 ZED_Studio
 ```
 
-您也可以直接从 SDK 安装目录启动它：
+也可以直接从 SDK 安装目录启动：
 
 ```bash
 /usr/local/zed/tools/ZED_Studio
 ```
 
-ZED Studio 应该能够检测到已连接的相机。打开实时视图并启用 **Depth**，以确认图像数据流和深度管线均正常工作。
+ZED Studio 应能检测到已连接的相机。打开实时视图并启用 **Depth**，确认图像流和深度处理流程均正常工作。
 
 <Tabs groupId="zed-studio-result">
   <TabItem value="jp72-result" label="JetPack 7.2" default>
 
     <div className="zed-demo">
       <img src="https://files.seeedstudio.com/wiki/zed-gmsl/zed-jp72.gif" alt="ZED Studio showing a ZED X GMSL camera and depth view on JetPack 7.2"/>
-      <p className="zed-demo-caption">JetPack 7.2 上 ZED X GMSL 相机预览和深度可视化</p>
+      <p className="zed-demo-caption">JetPack 7.2 上的 ZED X GMSL 相机预览和深度可视化</p>
     </div>
 
   </TabItem>
@@ -592,14 +592,14 @@ ZED Studio 应该能够检测到已连接的相机。打开实时视图并启用
 
     <div className="zed-demo">
       <img src="https://files.seeedstudio.com/wiki/zed-gmsl/zed-jp62.gif" alt="ZED Studio showing a ZED X GMSL camera and depth view on JetPack 6.2"/>
-      <p className="zed-demo-caption">JetPack 6.2 上 ZED X GMSL 相机预览和深度可视化</p>
+      <p className="zed-demo-caption">JetPack 6.2 上的 ZED X GMSL 相机预览和深度可视化</p>
     </div>
 
   </TabItem>
 </Tabs>
 
 :::success 预期结果
-相机会出现在 ZED Studio 中，实时图像稳定，深度视图实时更新。现在，你的 reComputer Robotics J50 Mini 已准备好用于 ZED SDK 应用、ROS 集成、录制以及后续感知工作负载。
+相机显示在 ZED Studio 中，实时图像稳定，深度视图实时更新。现在，您的 reComputer Robotics J50 Mini 已准备好运行 ZED SDK 应用、进行 ROS 集成和录制，以及处理下游感知工作负载。
 :::
 
   </TabItem>
@@ -607,58 +607,58 @@ ZED Studio 应该能够检测到已连接的相机。打开实时视图并启用
 
 ### reComputer Robotics J50 (J501)
 
-本节适用于搭配 GMSL 扩展板和受支持的 ZED X 系列相机的 **reComputer Robotics J501**。有两种设置方式：刷写带有 ZED X GMSL 支持的 BSP，或者保留当前系统并安装匹配的驱动 DEB。有关板卡布局和完整刷机说明，请参阅 [J501 硬件和入门指南](/cn/ai_robotics_recomputer_j501_robotics_getting_started)。
+本节适用于配备 GMSL 扩展板和受支持的 ZED X 系列相机的 **reComputer Robotics J501**。有两种设置方式：烧录支持 ZED X GMSL 的 BSP，或保留当前系统并安装匹配的驱动 DEB 包。有关板卡布局和完整烧录说明，请参阅 [J501 硬件和入门指南](/cn/ai_robotics_recomputer_j501_robotics_getting_started)。
 
 #### 1. 连接相机
 
-关闭 J501 并断开直流电源。使用兼容的 Fakra/Mini-Fakra 线缆将相机连接到 GMSL2 接口，锁紧连接器，然后重新接通电源并启动设备。
+关闭 J501 并断开直流电源。使用兼容的 Fakra/Mini-Fakra 线缆将相机连接到 GMSL2 端口，锁紧连接器，然后重新接通电源并启动设备。
 
 #### 2. 启用 ZED X GMSL 支持
 
-从中选择 **一种** 方式。刷写 BSP 以获得干净的 JetPack 7.2 安装；如果要保留现有的受支持 JetPack 6.2.1 或 7.2 系统，则安装 DEB。
+选择**一种**方式。烧录 BSP 以全新安装 JetPack 7.2；安装 DEB 包以保留现有受支持的 JetPack 6.2.1 或 7.2 系统。
 
 <Tabs groupId="j501-robo-zed-method">
-  <TabItem value="flash-bsp" label="选项 1 · 刷写 JetPack 7.2 BSP" default>
+  <TabItem value="flash-bsp" label="选项 1 · 烧录 JetPack 7.2 BSP" default>
 
-下面的 JetPack 7.2 / L4T 39.2.0 BSP 软件包已包含 ZED X GMSL 支持。请选择与你在 Robotics J501 中安装的 AGX Orin 模块相匹配的镜像：
+以下 JetPack 7.2 / L4T 39.2.0 BSP 包包含 ZED X GMSL 支持。请选择与 Robotics J501 中安装的 AGX Orin 模块匹配的镜像：
 
 | Robotics J501 型号 | Jetson 模块 | BSP |
 | --- | --- | --- |
-| J5011 | AGX Orin 32GB | [Download J5011 BSP](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQDiT6oqoI86SazEp2f6L1OmAYjtbYa35KL2hYc6PpGajJY) |
-| J5012 | AGX Orin 64GB | [Download J5012 BSP](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQDAtCdJqu2sT4a8v5k_V0iKAUS5oCpVjlWoALrFl6UjD8Y) |
+| J5011 | AGX Orin 32GB | [下载 J5011 BSP](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQDiT6oqoI86SazEp2f6L1OmAYjtbYa35KL2hYc6PpGajJY) |
+| J5012 | AGX Orin 64GB | [下载 J5012 BSP](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQDAtCdJqu2sT4a8v5k_V0iKAUS5oCpVjlWoALrFl6UjD8Y) |
 
 :::warning
-刷机会清除目标 NVMe SSD 上的数据。开始前请备份重要数据，并在刷机完成前保持电源和 USB 连接。若希望保留当前系统，请使用选项 2。
+烧录会擦除目标 NVMe SSD 上的数据。开始前请备份重要数据，并在烧录完成前保持电源和 USB 连接。如果要保留当前系统，请使用选项 2。
 :::
 
 #### 准备主机和 J501
 
 准备以下设备：
 
-- 搭载匹配 AGX Orin 模块的 reComputer Robotics J501
+- 配备匹配的 AGX Orin 模块的 reComputer Robotics J501
 - 安装在 J501 中的 NVMe SSD
-- 运行 Ubuntu 20.04、22.04 或 24.04 的物理 Ubuntu 主机电脑
-- USB Type-C 数据传输线缆
+- 运行 Ubuntu 20.04、22.04 或 24.04 的实体 Ubuntu 主机
+- USB Type-C 数据传输线
 - 用于首次启动设置的显示器、键盘和鼠标
 
-我们推荐使用物理 Ubuntu 主机而不是虚拟机。对于 JetPack 7.2，Ubuntu 24.04 支持刷机和目标端组件安装；如果你需要主机开发组件，请使用 Ubuntu 20.04 或 22.04。
+我们建议使用实体 Ubuntu 主机，而不是虚拟机。对于 JetPack 7.2，Ubuntu 24.04 支持烧录和目标设备端组件安装；如果需要主机开发组件，请使用 Ubuntu 20.04 或 22.04。
 
-将适用于你的 J501 模块的 BSP 下载到 Ubuntu 主机。压缩包较大，下载可能需要约 60 分钟；请等待下载完成后再解压。
+将适用于您的 J501 模块的 BSP 下载到 Ubuntu 主机。压缩包较大，下载可能需要约 60 分钟；请等待下载完成后再解压。
 
 #### 进入强制恢复模式
 
-1. 关闭 J501 电源。使用 USB Type-C 数据线将主机电脑与 J501 的 **USB 2.0 DEVICE** 接口连接。
-2. 使用针按住并保持 **RECOVERY** 按钮。
+1. 关闭 J501。使用 USB Type-C 数据线连接主机和 J501 的 **USB 2.0 DEVICE** 端口。
+2. 使用细针按住 **RECOVERY** 按钮。
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/flash_1.png" alt="J501 USB DEVICE port and recovery button" />
 </div>
 
-3. 在按住 RECOVERY 的同时，接通 J501 电源。
+3. 按住 RECOVERY 的同时，连接 J501 电源。
 4. 松开 RECOVERY。
 5. 在 Ubuntu 主机上运行 `lsusb`，确认 J501 已进入强制恢复模式：
 
-| J501 模块 | 预期 `lsusb` ID |
+| J501 模块 | 预期的 `lsusb` ID |
 | --- | --- |
 | AGX Orin 32GB (J5011) | `0955:7223 NVidia Corp.` |
 | AGX Orin 64GB (J5012) | `0955:7023 NVidia Corp.` |
@@ -667,58 +667,58 @@ ZED Studio 应该能够检测到已连接的相机。打开实时视图并启用
   <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png" alt="AGX Orin module detected in force recovery mode with lsusb" />
 </div>
 
-如果未出现预期的 ID，请检查是否使用了 USB DEVICE 接口以及支持数据传输的线缆，然后重复恢复步骤。
+如果未显示预期的 ID，请检查是否使用了 USB DEVICE 端口和支持数据传输的线缆，然后重复恢复步骤。
 
-#### 解压并刷写 BSP
+#### 解压并烧录 BSP
 
-在 Ubuntu 主机上解压下载的、针对模块的压缩包。将占位符替换为上面实际下载的文件名：
+在 Ubuntu 主机上，解压下载的对应模块的压缩包。将占位符替换为上面下载的实际文件名：
 
 ```bash
 cd ~/Downloads
 sudo tar xpf <downloaded-J501-BSP>.tar.gz
 ```
 
-进入解压后的 BSP 目录。如有需要，可使用 `ls -d mfi_*` 来确认目录名称：
+进入解压后的 BSP 目录。如有需要，使用 `ls -d mfi_*` 确定其名称：
 
 ```bash
 cd <extracted-J501-BSP-directory>
 ```
 
-在 J501 仍处于强制恢复模式并保持连接的情况下，将 JetPack 刷写到 NVMe SSD：
+保持 J501 连接并处于强制恢复模式，将 JetPack 烧录到 NVMe SSD：
 
 ```bash
 sudo ./tools/kernel_flash/l4t_initrd_flash.sh \
   --flash-only --massflash 1 --network usb0 --showlogs
 ```
 
-刷机命令通常需要 2–10 分钟。成功刷机后会出现如下完成提示信息：
+烧录命令通常需要 2–10 分钟。烧录成功后会显示如下完成消息：
 
 <div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Jetson flashing completed successfully" /></div>
 
-刷机完成后，断开 USB 线缆并对 J501 进行断电重启。使用 PD 转 HDMI 转接器将其连接到显示器，或者使用支持 USB-C/PD 视频输入的显示器，然后完成 Ubuntu 初始配置：
+烧录完成后，断开 USB 线缆并重新给 J501 上电。使用 PD 转 HDMI 适配器将其连接到显示器，或使用直接支持 USB-C/PD 视频输入的显示器，然后完成 Ubuntu 初始配置：
 
 <div align="center">
   <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Ubuntu initial configuration after flashing the Jetson" />
 </div>
 
-根据需要完成 **System Configuration**。该 BSP 已包含 Robotics J501 的 ZED X GMSL 驱动，因此可以直接继续执行 **3. 安装 ZED SDK**。
+根据需要完成**系统配置**。此 BSP 已包含 Robotics J501 ZED X GMSL 驱动，因此请直接继续执行**3. 安装 ZED SDK**。
 
   </TabItem>
-  <TabItem value="install-deb" label="选项 2 · 安装驱动 DEB">
+  <TabItem value="install-deb" label="选项 2 · 安装驱动 DEB 包">
 
-如果要保留现有系统，请使用此选项。首先检查已安装的 Jetson Linux 版本：
+使用此选项可保留现有系统。首先检查已安装的 Jetson Linux 版本：
 
 ```bash
 cat /etc/nv_tegra_release
 ```
 
-根据显示的 L4T 版本选择 **Robotics J501** 软件包。不要使用 J501 Mini 软件包；Robotics 和 Mini 载板使用不同的设备树覆盖。
+根据显示的 L4T 版本选择 **Robotics J501** 软件包。请勿使用 J501 Mini 软件包；Robotics 和 Mini 载板使用不同的设备树覆盖文件。
 
 <Tabs groupId="j501-robo-zed-jetpack">
   <TabItem value="jp62" label="JetPack 6.2.1 / L4T 36.4.4" default>
 
 <div className="zed-actions">
-  <a className="zed-button" href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQA91XRGr_wCT5OZ3jgKYfgbAagIoZeL0dEzwDzNzYEw0KI?e=HKuC4U" target="_blank" rel="noopener noreferrer">Download J501 JetPack 6.2.1 DEB ↗</a>
+  <a className="zed-button" href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQA91XRGr_wCT5OZ3jgKYfgbAagIoZeL0dEzwDzNzYEw0KI?e=HKuC4U" target="_blank" rel="noopener noreferrer">下载 J501 JetPack 6.2.1 DEB 包 ↗</a>
 </div>
 
 ```bash
@@ -732,7 +732,7 @@ sudo reboot
   <TabItem value="jp72" label="JetPack 7.2 / L4T 39.2.0">
 
 <div className="zed-actions">
-  <a className="zed-button" href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCySCIz7F-aTZouAQiOovScAYXvsCA441XucMWPyICsN1Y?e=a4uLG0" target="_blank" rel="noopener noreferrer">Download J501 JetPack 7.2 DEB ↗</a>
+  <a className="zed-button" href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCySCIz7F-aTZouAQiOovScAYXvsCA441XucMWPyICsN1Y?e=a4uLG0" target="_blank" rel="noopener noreferrer">下载 J501 JetPack 7.2 DEB 包 ↗</a>
 </div>
 
 ```bash
@@ -745,7 +745,7 @@ sudo reboot
   </TabItem>
 </Tabs>
 
-重启后，确认 Robotics J501 软件包已安装：
+重启后，确认已安装 Robotics J501 软件包：
 
 ```bash
 dpkg -l | grep stereolabs-zedx-j501-robo
@@ -756,14 +756,14 @@ dpkg -l | grep stereolabs-zedx-j501-robo
 
 #### 3. 安装 ZED SDK
 
-前往 [Stereolabs ZED SDK 下载页面](https://www.stereolabs.com/developers/release/)，选择与 `cat /etc/nv_tegra_release` 输出版本相匹配的 NVIDIA Jetson 安装程序：
+前往 [Stereolabs ZED SDK 下载页面](https://www.stereolabs.com/developers/release/)，选择与 `cat /etc/nv_tegra_release` 显示的版本匹配的 NVIDIA Jetson 安装程序：
 
-| 已安装系统 | 在 ZED SDK 页面中选择 |
+| 已安装的系统 | 在 ZED SDK 页面上选择 |
 | --- | --- |
-| JetPack 6.2.x / L4T 36.4.x | ZED SDK for JetPack 6.1 and 6.2 (L4T 36.4) |
-| JetPack 7.2 / L4T 39.2 | ZED SDK for JetPack 7.2 (L4T 39.2) |
+| JetPack 6.2.x / L4T 36.4.x | 适用于 JetPack 6.1 和 6.2 (L4T 36.4) 的 ZED SDK |
+| JetPack 7.2 / L4T 39.2 | 适用于 JetPack 7.2 (L4T 39.2) 的 ZED SDK |
 
-安装 `zstd`，将下载的安装程序设为可执行并运行。将下面的占位符替换为实际下载的文件名。
+安装 `zstd`，为下载的安装程序添加可执行权限，然后运行它。将下面的占位符替换为实际下载的文件名。
 
 ```bash
 sudo apt update
@@ -773,14 +773,14 @@ chmod +x ZED_SDK_Tegra_L4T<release>_v<version>.zstd.run
 ./ZED_SDK_Tegra_L4T<release>_v<version>.zstd.run
 ```
 
-按照安装程序提示操作，并保持勾选 ZED 工具。安装完成后重启：
+按照安装程序的提示操作，并保持选中 ZED 工具。安装完成后重启：
 
 ```bash
 sudo reboot
 ```
 
 :::tip
-ZED SDK 安装包名称中的 L4T 版本必须与 reComputer 上的 L4T 版本一致。不匹配的 SDK 或相机 DEB 可能会导致相机无法被检测到。
+ZED SDK 安装程序名称中的 L4T 版本必须与 reComputer 上的 L4T 版本匹配。不匹配的 SDK 或相机 DEB 包可能导致无法检测到相机。
 :::
 
 #### 4. 使用 ZED Studio 验证
@@ -791,163 +791,163 @@ ZED SDK 安装包名称中的 L4T 版本必须与 reComputer 上的 L4T 版本�
 ZED_Studio
 ```
 
-你也可以直接从 SDK 安装目录启动它：
+您也可以直接从 SDK 安装目录启动：
 
 ```bash
 /usr/local/zed/tools/ZED_Studio
 ```
 
-ZED Studio 应该会检测到已连接的相机。打开实时视图并启用 **Depth**，以确认图像流和深度管线均正常工作。
+ZED Studio 应能检测到已连接的相机。打开实时视图并启用 **Depth**，确认图像流和深度处理流程均正常工作。
 
   </TabItem>
   <TabItem value="j40" label="J40">
 
 ### reComputer Robotics J40 (J401)
 
-本节适用于搭配 **J3010 / J3011（Orin Nano）** 或 **J4011 / J4012（Orin NX）** 模块以及 GMSL 扩展板的 Robotics J401 载板。请使用受支持的 ZED X 系列 GMSL2 相机和兼容的 Fakra/Mini-Fakra 线缆。[Robotics J401 载板指南](/cn/recomputer_jetson_robotics_j401_getting_started) 提供了板卡布局和接口详情。
+本节适用于配备 **J3010 / J3011 (Orin Nano)** 或 **J4011 / J4012 (Orin NX)** 模块以及 GMSL 扩展板的 Robotics J401 载板。请使用受支持的 ZED X 系列 GMSL2 相机和兼容的 Fakra/Mini-Fakra 线缆。[Robotics J401 载板指南](/cn/recomputer_jetson_robotics_j401_getting_started)提供了板卡布局和接口详情。
 
 #### 1. 连接相机
 
 1. 关闭 reComputer 并断开直流电源。
-2. 将 ZED X 相机连接到扩展板上的 GMSL2 接口。确保完全插入并锁紧连接器。
+2. 将 ZED X 相机连接到扩展板上的 GMSL2 端口。将连接器完全插入并锁紧。
 3. 重新接通电源并启动设备。
 
 :::warning
-在连接或断开 GMSL 相机或线束前，请先断电。
+连接或断开 GMSL 相机或线束之前，请先关闭电源。
 :::
 
 #### 2. 启用 ZED X GMSL 支持
 
-从中选择 **一种** 方式：刷写已包含 ZED X GMSL 驱动的 BSP，或者安装匹配的 DEB 以保留现有系统。
+选择**一种**方式：烧录包含 ZED X GMSL 驱动的 BSP，或安装匹配的 DEB 包以保留现有系统。
 
 <Tabs groupId="j401-zed-method">
-  <TabItem value="flash-bsp" label="选项 1 · 刷写 Robotics J401 BSP" default>
+  <TabItem value="flash-bsp" label="选项 1 · 烧录 Robotics J401 BSP" default>
 
 ##### 准备主机和硬件
 
 准备以下设备：
 
-- 搭载 Orin Nano 4GB/8GB 或 Orin NX 8GB/16GB 模块并配备主动散热的 Robotics J401 载板
-- 已安装在载板上的 NVMe M.2 2280 SSD
-- Ubuntu 主机电脑和一根 USB Type-C 数据传输线
-- 首次启动设置所需的电源、显示器、键盘和鼠标
+- Robotics J401 载板，配备 Orin Nano 4GB/8GB 或 Orin NX 8GB/16GB 模组及主动散热装置
+- 安装在载板上的 NVMe M.2 2280 SSD
+- Ubuntu 主机和一根 USB Type-C 数据传输线
+- 用于首次启动设置的电源、显示器、键盘和鼠标
 
-请使用物理 Ubuntu 主机。根据已下载 BSP 中的 JetPack 版本选择对应的 Ubuntu 版本：
+使用实体 Ubuntu 主机。根据下载的 BSP 中的 JetPack 版本选择主机的 Ubuntu 版本：
 
-| BSP JetPack 版本 | Ubuntu 20.04 主机 | Ubuntu 22.04 主机 | Ubuntu 24.04 主机 |
+| BSP 的 JetPack 版本 | Ubuntu 20.04 主机 | Ubuntu 22.04 主机 | Ubuntu 24.04 主机 |
 | --- | --- | --- | --- |
 | JetPack 6.x | 支持 | 支持 | — |
-| JetPack 7.2 | 支持 | 支持 | 支持刷写和目标端组件安装 |
+| JetPack 7.2 | 支持 | 支持 | 支持烧录和目标设备端组件安装 |
 
 对于 JetPack 7.2 主机开发组件，请使用 Ubuntu 20.04 或 22.04。
 
 :::warning
-刷写会清空目标 NVMe SSD。继续之前请先备份数据，并在刷写完成前保持电源和 USB 连接。若要保留当前系统，请使用选项 2。
+烧录会擦除目标 NVMe SSD 上的数据。继续之前请备份数据，并在烧录完成前保持电源和 USB 连接。使用选项 2 可保留当前系统。
 :::
 
-##### 下载适用于你模块的 BSP
+下载适用于您的模组的 BSP
 
-将匹配的压缩包直接下载到 Ubuntu 主机。**下面的四个 BSP 均已包含 ZED X GMSL 驱动。** 根据已安装的模块选择对应的软件包：
+将匹配的压缩包直接下载到 Ubuntu 主机。**以下四个 BSP 均包含 ZED X GMSL 驱动程序。**请选择适用于已安装模组的软件包：
 
-| Robotics 型号 | Jetson 模块 | 带 ZED X GMSL 支持的 BSP |
+| Robotics 型号 | Jetson 模组 | 支持 ZED X GMSL 的 BSP |
 | --- | --- | --- |
-| J3010 | Orin Nano 4GB | [Download J3010 BSP](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQA-2O74DXkSTp_gVyfbPTQsAW9Hi0l1j6KD1bFuKczJ5ic?e=AMqob0) |
-| J3011 | Orin Nano 8GB | [Download J3011 BSP](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQChCUynXPIQRanM6qJwgo4EAQUDEK76QzCxHlNPcI8cduI?e=fFkHPb) |
-| J4011 | Orin NX 8GB | [Download J4011 BSP](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAcbCDN78XVR4tfWz6ci3LaAX9WAkRF0jdGru20rhITq40?e=BqDdbz) |
-| J4012 | Orin NX 16GB | [Download J4012 BSP](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBWcZ484WLCQo7dVS9cZ1dkAaVzbZ88LyW6YhvqMW5bmVQ?e=4g2yVg) |
+| J3010 | Orin Nano 4GB | [下载 J3010 BSP](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQA-2O74DXkSTp_gVyfbPTQsAW9Hi0l1j6KD1bFuKczJ5ic?e=AMqob0) |
+| J3011 | Orin Nano 8GB | [下载 J3011 BSP](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQChCUynXPIQRanM6qJwgo4EAQUDEK76QzCxHlNPcI8cduI?e=fFkHPb) |
+| J4011 | Orin NX 8GB | [下载 J4011 BSP](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQAcbCDN78XVR4tfWz6ci3LaAX9WAkRF0jdGru20rhITq40?e=BqDdbz) |
+| J4012 | Orin NX 16GB | [下载 J4012 BSP](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBWcZ484WLCQo7dVS9cZ1dkAaVzbZ88LyW6YhvqMW5bmVQ?e=4g2yVg) |
 
-这些压缩包体积较大，下载可能需要约 60 分钟。请等待下载完成后再解压文件。
+压缩包体积较大，下载可能需要约 60 分钟。请等待下载完成后再解压文件。
 
 ##### 进入强制恢复模式
 
-1. 关闭 J401 并断开其电源。
-2. 将载板上的拨码开关拨到 **RESET** 档位，如下图所示。
+1. 关闭 J401 并断开电源。
+2. 如下图所示，将载板的开关拨至 **RESET**。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/flash1.jpg" alt="Robotics J401 拨码开关拨到 RESET 以进入强制恢复模式" />
+  <img width="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/flash1.jpg" alt="Robotics J401 switch set to RESET for force recovery mode" />
 </div>
 
-3. 接通电源线以启动载板。
-4. 使用数据线将载板的 **USB 2.0 Type-C 设备/调试端口** 连接到 Ubuntu 主机。
+3. 连接电源线，为载板供电。
+4. 使用数据线将载板的 **USB 2.0 Type-C 设备/调试端口**连接到 Ubuntu 主机。
 5. 在 Ubuntu 主机上打开终端并运行：
 
 ```bash
 lsusb
 ```
 
-确认输出中包含与已安装模块匹配的 ID：
+确认输出中包含与已安装模组匹配的 ID：
 
-| Robotics 型号 | Jetson 模块 | 预期恢复模式 USB ID |
+| Robotics 型号 | Jetson 模组 | 预期的恢复模式 USB ID |
 | --- | --- | --- |
 | J3010 | Orin Nano 4GB | `0955:7623 NVidia Corp.` |
 | J3011 | Orin Nano 8GB | `0955:7523 NVidia Corp.` |
 | J4011 | Orin NX 8GB | `0955:7423 NVidia Corp.` |
 | J4012 | Orin NX 16GB | `0955:7323 NVidia Corp.` |
 
-下面的示例展示的是 Orin Nano 8GB 模块：
+以下示例显示的是 Orin Nano 8GB 模组：
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/lsusb_f.png" alt="在恢复模式下检测到 USB ID 0955:7523 的 Orin Nano 8GB" />
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/lsusb_f.png" alt="Orin Nano 8GB detected in recovery mode with USB ID 0955:7523" />
 </div>
 
-如果缺少预期的 ID，请检查拨码开关位置、USB 端口和数据线，然后重复恢复步骤。
+如果未显示预期的 ID，请检查开关位置、USB 端口和数据线，然后重复恢复步骤。
 
-##### 解压并刷写 BSP
+##### 解压并烧录 BSP
 
-在 Ubuntu 主机上进入下载目录并解压压缩包。将占位符替换为你模块对应的完整下载文件名：
+在 Ubuntu 主机上，进入下载目录并解压压缩包。将占位符替换为下载的适用于您模组的完整文件名：
 
 ```bash
 cd ~/Downloads
 sudo tar xpf <downloaded-J401-BSP>.tar.gz
 ```
 
-进入解压后的 BSP 目录。如有需要，可使用 `ls -d mfi_*` 来确认目录名称：
+进入解压后的 BSP 目录。如有需要，使用 `ls -d mfi_*` 确定目录：
 
 ```bash
 cd <extracted-J401-BSP-directory>
 ```
 
-在载板仍处于强制恢复模式并保持连接的情况下，将 JetPack 刷写到 NVMe SSD：
+保持载板以强制恢复模式连接，将 JetPack 烧录到 NVMe SSD：
 
 ```bash
 sudo ./tools/kernel_flash/l4t_initrd_flash.sh \
   --flash-only --massflash 1 --network usb0 --showlogs
 ```
 
-刷写命令通常需要 **2–10 分钟**。请等待出现如下所示的成功完成提示：
+烧录命令通常需要 **2–10 分钟**。请等待出现如下所示的成功完成消息：
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Jetson 刷写成功完成" />
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Jetson flashing completed successfully" />
 </div>
 
 ##### 完成首次启动设置
 
-刷写成功后，断开 USB 数据线并关闭载板电源。将拨码开关从 RESET 拨回正常工作位置，然后重新上电启动载板。
+烧录成功后，断开 USB 数据线并关闭载板电源。将开关从 RESET 拨回正常工作位置，然后为载板上电。
 
-通过 USB-C DisplayPort 输出使用兼容的 USB-C/DP 转 HDMI 转接器连接显示器，或直接连接到支持 USB-C 视频的显示器。完成 Ubuntu 的 **系统配置**，包括用户账户和区域设置：
+使用兼容的 USB-C/DP 转 HDMI 适配器，通过 USB-C DisplayPort 输出连接显示器，或直接连接支持 USB-C 视频的显示器。完成 Ubuntu **System Configuration**，包括用户账户和区域设置：
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="为 Robotics J401 刷写后 Ubuntu 的初始系统配置界面" />
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Ubuntu initial system configuration after flashing Robotics J401" />
 </div>
 
-该 BSP 已包含 ZED X GMSL 驱动。继续执行 **3. 安装 ZED SDK**。
+BSP 已包含 ZED X GMSL 驱动程序。请继续执行 **3. 安装 ZED SDK**。
 
   </TabItem>
-  <TabItem value="install-deb" label="选项 2 · 安装驱动 DEB 包">
+  <TabItem value="install-deb" label="选项 2 · 安装驱动程序 DEB 包">
 
-使用此选项可以保留现有系统。在 reComputer 上检查已安装的 Jetson Linux 版本：
+使用此选项可保留现有系统。在 reComputer 上，检查已安装的 Jetson Linux 发行版本：
 
 ```bash
 cat /etc/nv_tegra_release
 ```
 
-下载与已安装 JetPack 版本匹配的 Robotics J401 软件包。在安装前，将下载的软件包的 L4T 版本与系统版本进行比对。请在命令中将文件名占位符替换为实际下载的文件名。
+下载适用于已安装 JetPack 版本的 Robotics J401 软件包。安装前，请将下载的软件包的 L4T 版本与系统发行版本进行核对。将命令中的文件名占位符替换为下载的准确文件名。
 
 <Tabs groupId="j401-zed-jetpack">
   <TabItem value="jp62" label="JetPack 6.2" default>
 
 <div className="zed-actions">
-  <a className="zed-button" href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQDXWxvhCDeiQIagwSY9_l_hAY8lWTwaa1m--Y1g47jbMQc?e=5Auu8A" target="_blank" rel="noopener noreferrer">Download J401 JetPack 6.2 DEB ↗</a>
+  <a className="zed-button" href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQDXWxvhCDeiQIagwSY9_l_hAY8lWTwaa1m--Y1g47jbMQc?e=5Auu8A" target="_blank" rel="noopener noreferrer">下载 J401 JetPack 6.2 DEB 包 ↗</a>
 </div>
 
 ```bash
@@ -961,7 +961,7 @@ sudo reboot
   <TabItem value="jp72" label="JetPack 7.2 / L4T 39.2.0">
 
 <div className="zed-actions">
-  <a className="zed-button" href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBBSCaFHDslQKGLj1GH__n4AceAFrLcGFn3ECFQs_zv4Gg?e=GdCXWH" target="_blank" rel="noopener noreferrer">Download J401 JetPack 7.2 DEB ↗</a>
+  <a className="zed-button" href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBBSCaFHDslQKGLj1GH__n4AceAFrLcGFn3ECFQs_zv4Gg?e=GdCXWH" target="_blank" rel="noopener noreferrer">下载 J401 JetPack 7.2 DEB 包 ↗</a>
 </div>
 
 ```bash
@@ -974,27 +974,27 @@ sudo reboot
   </TabItem>
 </Tabs>
 
-重启后，确认 ZED 驱动已安装：
+重启后，确认 ZED 驱动程序已安装：
 
 ```bash
 dpkg -l | grep stereolabs-zedx
 ```
 
-继续执行 **3. 安装 ZED SDK**。
+请继续执行 **3. 安装 ZED SDK**。
 
   </TabItem>
 </Tabs>
 
 #### 3. 安装 ZED SDK
 
-检查 `cat /etc/nv_tegra_release` 输出，然后从 [Stereolabs ZED SDK 下载页面](https://www.stereolabs.com/developers/release/) 下载匹配的 NVIDIA Jetson 安装程序：
+使用 `cat /etc/nv_tegra_release` 检查版本，然后从 [Stereolabs ZED SDK 下载页面](https://www.stereolabs.com/developers/release/)下载匹配的 NVIDIA Jetson 安装程序：
 
-| 已安装系统 | ZED SDK 构建版本 |
+| 已安装的系统 | ZED SDK 构建版本 |
 | --- | --- |
 | JetPack 6.2 / L4T 36.4.x | 适用于 JetPack 6.1 和 6.2（L4T 36.4）的 ZED SDK |
 | JetPack 7.2 / L4T 39.2 | 适用于 JetPack 7.2（L4T 39.2）的 ZED SDK |
 
-安装 `zstd`，赋予安装程序可执行权限并运行。将安装程序占位符替换为下载的文件名：
+安装 `zstd`，为安装程序添加可执行权限，然后运行它。将安装程序占位符替换为下载的文件名：
 
 ```bash
 sudo apt update
@@ -1004,7 +1004,7 @@ chmod +x ZED_SDK_Tegra_L4T<release>_v<version>.zstd.run
 ./ZED_SDK_Tegra_L4T<release>_v<version>.zstd.run
 ```
 
-按照安装程序提示操作，并保持勾选 ZED 工具。安装完成后重启：
+按照安装程序的提示操作，并保持选中 ZED 工具。安装完成后重启：
 
 ```bash
 sudo reboot
@@ -1018,52 +1018,52 @@ sudo reboot
 /usr/local/zed/tools/ZED_Studio
 ```
 
-确认已连接的相机被检测到，打开其实时画面，并启用 **Depth**。若图像稳定且深度视图实时更新，则说明 Robotics J401 ZED X GMSL 方案工作正常。
+确认已检测到连接的摄像头，打开其实时画面，并启用 **Depth**。如果图像稳定且深度视图实时更新，则表明 Robotics J401 ZED X GMSL 配置正常工作。
 
   </TabItem>
   <TabItem value="j601" label="J601">
 
 ### reComputer Robotics J601
 
-本节适用于 **搭载 AGX Thor T5000 的 J6015** 或 **搭载 AGX Thor T4000 的 J6014**。请刷写匹配的 **JetPack 7.2 / L4T 39.2.0** BSP，然后安装 ZED SDK 并验证相机。完整的载板安装和软件刷写流程请参阅 [J601 入门指南](/cn/jetson/recomputer_robotics_j601/getting_started/)。
+本节适用于**配备 AGX Thor T5000 的 J6015** 或**配备 AGX Thor T4000 的 J6014**。烧录匹配的 **JetPack 7.2 / L4T 39.2.0** BSP，然后安装 ZED SDK 并验证摄像头。有关完整的载板设置和软件烧录流程，请参阅 [J601 入门指南](/cn/jetson/recomputer_robotics_j601/getting_started/)。
 
 #### 所需设备
 
-- 搭载 AGX Thor T5000 或 T4000 模块并配备合适散热的 J601 载板
-- GMSL 扩展板、一台受支持的 ZED X 系列 GMSL2 相机，以及兼容的 Fakra/Mini-Fakra 线缆或线束
+- J601 载板，配备 AGX Thor T5000 或 T4000 模组及合适的散热装置
+- GMSL 扩展板、受支持的 ZED X 系列 GMSL2 摄像头，以及兼容的 Fakra/Mini-Fakra 线缆或线束
 - 安装在 Key M 插槽中的 NVMe M.2 2280 SSD
 - 通过 XT30 连接的 19–48 V 直流电源
-- 物理 Ubuntu 22.04 或 24.04 主机电脑，至少预留 220 GB 可用存储空间
+- 至少具有 220 GB 可用存储空间的实体 Ubuntu 22.04 或 24.04 主机
 - USB Type-C 数据线
-- 用于首次启动和 ZED Studio 的网络连接、HDMI 显示器、键盘和鼠标
+- 用于首次启动和 ZED Studio 的互联网连接、HDMI 显示器、键盘和鼠标
 
-#### 1. 连接相机
+#### 1. 连接摄像头
 
 1. 关闭 J601 并断开直流电源输入。
-2. 将 GMSL 扩展板连接到载板上的相机扩展排针。
-3. 使用兼容的 GMSL2 线缆或线束将 ZED X 相机连接到扩展板。确保连接器完全插紧并锁定。
+2. 将 GMSL 扩展板连接到载板上的摄像头扩展接口。
+3. 使用兼容的 GMSL2 线缆或线束将 ZED X 摄像头连接到扩展板。将连接器完全插入并锁定。
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/GMSL_connect.png" alt="J601 GMSL 扩展板和相机连接" loading="lazy" />
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/GMSL_connect.png" alt="J601 GMSL expansion board and camera connections" loading="lazy" />
 </div>
 
 :::warning
-请勿热插拔 GMSL 相机。连接或断开相机或 GMSL 线束前务必先断电。
+请勿热插拔 GMSL 摄像头。连接或断开摄像头或 GMSL 线束之前，务必断开电源。
 :::
 
-有关扩展板接线，请参阅 [J601 硬件与 I/O — GMSL](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#gmsl)。
+有关扩展板接线，请参阅 [J601 硬件与 I/O — GMSL](/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/#GMSL)。
 
-#### 2. 刷写 JetPack 7.2 BSP
+#### 2. 烧录 JetPack 7.2 BSP
 
-下面按模块区分的 BSP 软件包日期为 **2026 年 11 月 20 日**。请根据已安装的 Thor 模块选择对应镜像，以配置 ZED X GMSL 支持。
+以下针对不同模组的 BSP 软件包日期为 **2026 年 11 月 20 日**。使用适用于已安装 Thor 模组的镜像来配置 ZED X GMSL 支持。
 
 :::warning
-刷写会清空目标 NVMe SSD 上的数据。开始前请备份重要数据，并在刷写完成前保持电源和 USB 连接。
+烧录会擦除目标 NVMe SSD 上的数据。开始前请备份重要数据，并在烧录完成前保持电源和 USB 连接。
 :::
 
 ##### 下载并验证 BSP
 
-在 Ubuntu 主机上下载匹配的压缩包。等待下载完成后再解压。运行 `sha256sum` 并将完整结果与为你的模组显示的校验和进行比较。
+将匹配的压缩包下载到 Ubuntu 主机。等待下载完成后再解压。运行 `sha256sum`，并将完整结果与对应模块显示的校验和进行比较。
 
 <Tabs groupId="j601-zed-flash-module">
   <TabItem value="t5000" label="AGX Thor T5000 (J6015)" default>
@@ -1077,7 +1077,7 @@ cd ~/Downloads
 sha256sum mfi_recomputer-thor-carrier-j6015-7.2.0-39.2.0-2026-11-20.tar.gz
 ```
 
-预期 SHA256：
+预期的 SHA256 值：
 
 ```text
 4c8a5832dcaf9e12220c3ffd6767142f6240a6f5427f46b1157470cd4f5d0fc1
@@ -1095,7 +1095,7 @@ cd ~/Downloads
 sha256sum mfi_recomputer-thor-carrier-j6014-7.2.0-39.2.0-2026-11-20.tar.gz
 ```
 
-预期 SHA256：
+预期的 SHA256 值：
 
 ```text
 c26f82d07c5e21f9907c48aebdd217fbbcfdf45f0c9902f4b648721ec39d8c38
@@ -1106,34 +1106,34 @@ c26f82d07c5e21f9907c48aebdd217fbbcfdf45f0c9902f4b648721ec39d8c38
 
 ##### 进入强制恢复模式
 
-1. 在板卡断电的情况下，将主机 PC 连接到 **USB 3.0 Type-C 恢复/烧录接口 (J4)**。USB 2.0 Type-C 调试接口 (J3) 是一个单独的连接器。
-2. 按住 **RECOVERY**。
+1. 在开发板断电的情况下，将主机连接到 **USB 3.0 Type-C 恢复/烧录端口（J4）**。USB 2.0 Type-C 调试端口（J3）是另一个独立接口。
+2. 按住 **RECOVERY** 按钮。
 3. 通过 XT30 连接 19–48 V 直流电源。
-4. 两秒后松开 **RECOVERY**。
+4. 两秒后松开 **RECOVERY** 按钮。
 5. 在 Ubuntu 主机上检查恢复模式：
 
 ```bash
 lsusb
 ```
 
-| 配置 | Jetson 模组 | 预期恢复 USB ID |
+| 配置 | Jetson 模块 | 预期的恢复模式 USB ID |
 | --- | --- | --- |
 | J6015 | AGX Thor T5000 | `0955:7026 NVIDIA Corp.` |
 | J6014 | AGX Thor T4000 | `0955:7226 NVIDIA Corp.` |
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_03.jpg" alt="J601 USB-C 烧录接口和恢复按键连接" loading="lazy" />
+  <img width="600" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_03.jpg" alt="J601 USB-C flashing port and recovery button connections" loading="lazy" />
 </div>
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_02.jpg" alt="Ubuntu 主机检测到处于强制恢复模式的 J601" loading="lazy" />
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_02.jpg" alt="Ubuntu host detecting J601 in force recovery mode" loading="lazy" />
 </div>
 
-如果缺少预期的 ID，请检查数据线和恢复接口，然后在继续之前重复恢复步骤。
+如果未显示预期的 ID，请检查数据线和恢复端口，然后重新执行恢复步骤，再继续操作。
 
 ##### 解压并烧录 BSP
 
-运行上面为所选模组提供的命令。如果压缩包保存在其他位置，请替换 `~/Downloads`。下面的模组选项卡会与下载选项卡保持同步。
+运行上方所选模块对应的命令。如果压缩包保存在其他位置，请替换 `~/Downloads`。下方的模块选项卡与下载选项卡保持同步。
 
 <Tabs groupId="j601-zed-flash-module">
   <TabItem value="t5000" label="AGX Thor T5000 (J6015)" default>
@@ -1161,10 +1161,10 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --network usb0 recomp
 烧录命令通常需要 **2–10 分钟**。等待终端报告烧录成功：
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Jetson 烧录成功后终端输出示例" loading="lazy" />
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Example terminal output after successful Jetson flashing" loading="lazy" />
 </div>
 
-烧录成功后，断开 USB 数据线，对 J601 断电重启，并使用 HDMI 显示器、键盘和鼠标完成 Ubuntu 的初始配置。然后继续进行 ZED SDK 的安装。
+烧录成功后，断开 USB 数据线，关闭并重新接通 J601 的电源，然后使用 HDMI 显示器、键盘和鼠标完成 Ubuntu 的初始配置。接下来安装 ZED SDK。
 
 #### 3. 安装 ZED SDK
 
@@ -1174,9 +1174,9 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --network usb0 recomp
 cat /etc/nv_tegra_release
 ```
 
-从 [Stereolabs ZED SDK 下载页面](https://www.stereolabs.com/developers/release/)下载适用于 **JetPack 7.2 / L4T 39.2** 的 **Jetson AGX Thor** 安装程序。在选择 SDK 时，请同时匹配 Thor 平台和 L4T 版本。
+从 [Stereolabs ZED SDK 下载页面](https://www.stereolabs.com/developers/release/)下载适用于 **JetPack 7.2 / L4T 39.2** 的 **Jetson AGX Thor** 安装程序。选择 SDK 时，请确保 Thor 平台和 L4T 版本均匹配。
 
-安装 `zstd`，将下载的安装程序设为可执行并运行。将安装程序占位符替换为实际下载的文件名：
+安装 `zstd`，为下载的安装程序添加执行权限，然后运行该程序。将安装程序占位符替换为实际下载的文件名：
 
 ```bash
 sudo apt update
@@ -1186,7 +1186,7 @@ chmod +x <downloaded-ZED-SDK-installer>.zstd.run
 ./<downloaded-ZED-SDK-installer>.zstd.run
 ```
 
-按照安装程序提示操作，并保持勾选 ZED 工具。安装完成后重启：
+按照安装程序的提示操作，并保持选中 ZED 工具。安装完成后重启：
 
 ```bash
 sudo reboot
@@ -1200,22 +1200,22 @@ sudo reboot
 /usr/local/zed/tools/ZED_Studio
 ```
 
-确认已连接的相机被检测到，打开其实时画面，并启用 **Depth**。检查图像流是否稳定，以及深度视图是否会随场景变化而更新。
+确认已检测到连接的摄像头，打开其实时画面，并启用 **Depth**。检查图像流是否稳定，以及深度视图是否随场景变化而更新。
 
   </TabItem>
 </Tabs>
 
-## 故障排查
+## 故障排除
 
-- **未检测到相机：** 确认 BSP、ZED SDK 以及任何单独安装的驱动 DEB 与已安装的 L4T 版本匹配。然后断电并重新插拔相机线缆。
-- **APT 报告软件包不匹配：** 不要强制安装。下载与 `cat /etc/nv_tegra_release` 显示的 L4T 版本相对应的软件包。
-- **ZED Studio 无法打开：** 确认图形桌面正在运行，并从终端启动 `/usr/local/zed/tools/ZED_Studio` 以查看错误输出。
-- **有图像但无深度：** 确认你安装的是包含工具在内的完整 ZED SDK，并且所选相机型号受该 SDK 版本支持。
-- **视频断断续续：** 断电并检查 Fakra/Mini-Fakra 线缆、锁紧位置以及是否在支持的线缆长度范围内，然后再进行测试。
+- **未检测到摄像头：**确认 BSP、ZED SDK 以及任何单独安装的驱动程序 DEB 包均与已安装的 L4T 版本匹配。然后关闭电源，重新插拔摄像头线缆。
+- **APT 报告软件包不匹配：**不要强制安装。请下载与 `cat /etc/nv_tegra_release` 显示的 L4T 版本对应的软件包。
+- **ZED Studio 无法打开：**确认图形桌面正在运行，并从终端启动 `/usr/local/zed/tools/ZED_Studio` 以查看错误输出。
+- **有图像但无法使用深度功能：**确认已安装包含工具的完整 ZED SDK，且所选摄像头型号受该 SDK 版本支持。
+- **视频断断续续：**关闭电源，检查 Fakra/Mini-Fakra 线缆、锁定位置和支持的线缆长度，然后再次测试。
 
 ## 资源
 
-- [Robotics J501 Mini 载板硬件与快速上手](/cn/recomputer_j501_mini_getting_started)
+- [Robotics J501 Mini 载板硬件与入门指南](/cn/recomputer_j501_mini_getting_started)
 - [Robotics J501 硬件与烧录指南](/cn/ai_robotics_recomputer_j501_robotics_getting_started)
 - [Robotics J401 载板硬件与烧录指南](/cn/recomputer_jetson_robotics_j401_getting_started)
 - [Robotics J601 硬件与烧录指南](/cn/jetson/recomputer_robotics_j601/getting_started/)
@@ -1225,10 +1225,10 @@ sudo reboot
 
 ## 技术支持与产品讨论
 
-感谢你选择 Seeed Studio 的产品！如果在集成 ZED X 相机时遇到问题，在请求支持时请附上你的 reComputer 型号、`cat /etc/nv_tegra_release` 的完整输出、BSP 压缩包名称或已安装驱动 DEB 文件名，以及 ZED SDK 版本。
+感谢您选择 Seeed Studio 产品！如果您在集成 ZED X 摄像头时遇到问题，请在请求支持时提供您的 reComputer 型号、`cat /etc/nv_tegra_release` 的完整输出、BSP 压缩包名称或已安装的驱动程序 DEB 文件名，以及 ZED SDK 版本。
 
 <div class="button_tech_support_container">
   <a href="https://forum.seeedstudio.com/" target="_blank" rel="noopener noreferrer">
-    <button class="button_tech_support">Technical Support &amp; Product Discussion</button>
+    <button class="button_tech_support">技术支持与产品讨论</button>
   </a>
 </div>

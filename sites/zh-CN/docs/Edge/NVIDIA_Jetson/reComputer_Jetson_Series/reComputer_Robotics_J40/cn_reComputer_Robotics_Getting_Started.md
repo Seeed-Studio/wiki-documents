@@ -2,9 +2,9 @@
 description: '开始使用 reComputer Robotics J401：规格、Orin Nano 和 NX 模块、JetPack 7.2 烧录、硬件概述及首次启动检查。'
 title: reComputer Robotics 入门指南
 tags:
-  - J401-Robotics carrier board
+  - J401-Robotics 载板
   - Jetson
-  - Robotics
+  - 机器人
   - reComputer
   - reComputer Robotics
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/recomputer-robotics_2.webp

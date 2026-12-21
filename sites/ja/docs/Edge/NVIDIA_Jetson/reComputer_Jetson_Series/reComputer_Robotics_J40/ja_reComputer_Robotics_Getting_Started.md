@@ -2,9 +2,9 @@
 description: 'reComputer Robotics J401 の入門ガイド：仕様、Orin Nano および NX モジュール、JetPack 7.2 の書き込み、ハードウェア概要、初回起動時の確認事項。'
 title: reComputer Robotics 入門ガイド
 tags:
-  - J401-Robotics carrier board
+  - J401-Robotics キャリアボード
   - Jetson
-  - Robotics
+  - ロボティクス
   - reComputer
   - reComputer Robotics
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/recomputer-robotics_2.webp

@@ -3,7 +3,7 @@ description: "Interfaces de la carrier board J401 en reComputer Robotics: M.2 Ke
 title: Interfaces de reComputer Robotics J401
 sidebar_label: Uso de interfaces
 tags:
-  - Carrier board J401-Robotics
+  - Placa portadora J401-Robotics
   - Jetson
   - Robótica
   - Uso de interfaces

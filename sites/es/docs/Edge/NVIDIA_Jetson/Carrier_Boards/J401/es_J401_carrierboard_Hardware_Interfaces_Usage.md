@@ -2,7 +2,7 @@
 description: Uso del hardware y las interfaces de la placa portadora J401
 title: Uso de las interfaces
 tags:
-  - J401 carrier board
+  - Placa portadora J401
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /J401_carrierboard_Hardware_Interfaces_Usage
 last_update:

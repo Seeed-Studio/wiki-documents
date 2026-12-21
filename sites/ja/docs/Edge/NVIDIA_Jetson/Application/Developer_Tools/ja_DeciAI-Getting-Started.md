@@ -2,7 +2,7 @@
 description: NVIDIA Jetson デバイスで Deci を使用した AI モデルの最適化
 title: Deci を始める
 tags:
-  - AI model optimize
+  - AIモデルの最適化
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /DeciAI-Getting-Started
 last_update:
