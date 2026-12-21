@@ -2,9 +2,9 @@
 description: 'Comece a usar o reComputer Robotics J401: especificações, módulos Orin Nano e NX, gravação do JetPack 7.2, visão geral do hardware e verificações da primeira inicialização.'
 title: Primeiros passos com o reComputer Robotics
 tags:
-  - J401-Robotics carrier board
+  - Placa carrier J401-Robotics
   - Jetson
-  - Robotics
+  - Robótica
   - reComputer
   - reComputer Robotics
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/recomputer-robotics_2.webp

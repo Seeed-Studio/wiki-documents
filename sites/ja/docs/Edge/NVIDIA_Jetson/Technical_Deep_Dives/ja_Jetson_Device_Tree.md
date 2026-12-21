@@ -3,12 +3,12 @@ description: Jetson プラットフォームにおける Device Tree の役割�
 title: Jetson Device Tree
 tags:
   - jetson
-  - device tree
+  - デバイスツリー
   - dts
   - dtsi
   - dtb
   - dtbo
-  - carrier board
+  - キャリアボード
   - bsp
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /jetson_device_tree

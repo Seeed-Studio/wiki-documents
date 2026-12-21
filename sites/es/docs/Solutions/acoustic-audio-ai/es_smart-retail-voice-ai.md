@@ -19,7 +19,7 @@ last_update:
   date: 12/04/2025
   author: Spencer
 tags:
-  - smart-retail
+  - comercio minorista inteligente
 createdAt: '2025-12-03'
 updatedAt: '2025-12-10'
 url: https://wiki.seeedstudio.com/es/solutions/smart-retail-voice-ai-solution-1/

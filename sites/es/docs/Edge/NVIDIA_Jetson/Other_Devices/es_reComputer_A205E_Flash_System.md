@@ -2,7 +2,7 @@
 description: Flash Jetpack en A205E Mini PC
 title: A205E Mini PC
 tags:
-  - Mini PC Jetpack Flash
+  - Flasheo de JetPack en Mini PC
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_A205E_Flash_System
 sku: 114110048

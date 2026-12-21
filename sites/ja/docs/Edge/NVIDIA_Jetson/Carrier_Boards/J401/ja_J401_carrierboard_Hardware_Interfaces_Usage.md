@@ -2,7 +2,7 @@
 description: J401 キャリアボードのハードウェアとインターフェースの使用方法
 title: インターフェースの使用方法
 tags:
-  - J401 carrier board
+  - J401 キャリアボード
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /J401_carrierboard_Hardware_Interfaces_Usage
 last_update:

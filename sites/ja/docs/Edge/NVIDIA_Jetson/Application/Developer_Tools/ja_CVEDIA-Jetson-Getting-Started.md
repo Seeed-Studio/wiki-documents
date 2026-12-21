@@ -2,7 +2,7 @@
 description: NVIDIA Jetsonデバイス上でCVEDIA-RTを使用してAIモデルをデプロイする
 title: CVEDIA-RTを始める
 tags:
-  - AI model deploy
+  - AIモデルのデプロイ
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /CVEDIA-Jetson-Getting-Started
 sku: 110110144,110110146,110110184,110110185,110110186,110110187

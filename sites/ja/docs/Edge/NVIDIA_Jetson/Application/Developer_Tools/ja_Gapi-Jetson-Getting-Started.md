@@ -2,7 +2,7 @@
 description: この記事では、NVIDIA Jetsonデバイス上でGapiを使用する方法を紹介します。Gapiは、低コードワークフローエンジンとマイクロサービスフレームワークを通じて、Jetson AI Labの成果を実世界のアプリケーションに迅速に変換するために設計された組み込み可能なAPIゲートウェイです。
 title: Gapiの使い始め方
 tags:
-  - AI model optimize
+  - AIモデルの最適化
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /gapi_getting_started-with_jetson
 last_update:

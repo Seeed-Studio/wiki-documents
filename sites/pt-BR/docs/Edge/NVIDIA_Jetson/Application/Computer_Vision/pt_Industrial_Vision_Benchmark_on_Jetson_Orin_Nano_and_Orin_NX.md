@@ -15,7 +15,7 @@ tags:
   - Visão Computacional
   - YOLO
   - Jetson
-  - Benchmark
+  - Avaliação de desempenho
 image: https://files.seeedstudio.com/wiki/other/rugged-benchmark-front.png
 slug: /jetson-orin-industrial-vision-benchmark
 last_update:
