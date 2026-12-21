@@ -290,6 +290,7 @@ function Home({ locale, text, title, description }) {
     dual: useBaseUrl(`${artPath}clip_hero_render.webp`),
     front: useBaseUrl(`${artPath}clip_front_render.webp`),
     clip: useBaseUrl(`${artPath}clip_magnetic_render.webp`),
+    patch: useBaseUrl(`${artPath}clip_patch_render.webp`),
     lanyard: useBaseUrl(`${artPath}clip_lanyard_render.webp`),
     dock: useBaseUrl(`${artPath}clip_dock_render.webp`),
   };

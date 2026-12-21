@@ -29,6 +29,7 @@ export const heroAngles = [
   { id: 'dual', image: 'clip_hero_render.webp', width: 989, height: 1280 },
   { id: 'front', image: 'clip_front_render.webp', width: 913, height: 960 },
   { id: 'clip', image: 'clip_magnetic_render.webp', width: 717, height: 960 },
+  { id: 'patch', image: 'clip_patch_render.webp', width: 798, height: 960 },
   { id: 'lanyard', image: 'clip_lanyard_render.webp', width: 407, height: 960 },
   { id: 'dock', image: 'clip_dock_render.webp', width: 960, height: 724 },
 ];
