@@ -75,6 +75,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/cn/rebot_arm_b601_rs_web_simulator_developer_guide/"><span className="step-index">7</span><div><b>reBot-RS Web控制系统：真机与 MuJoCo</b></div></a>
         <a className="step-card" href="/cn/wrc_demo_tutorial/"><span className="step-index">8</span><div><b>reBot-RS 与 Agent Claw</b></div></a>
         <a className="step-card" href="/cn/rebot_arm_b601_rs_ping_pong/"><span className="step-index">9</span><div><b>reBot-RS 乒乓球</b></div></a>
+        <a className="step-card" href="/cn/rebot_arm_b601_rs_parameter_identification/"><span className="step-index">10</span><div><b>reBot-RS 参数辨识与动力学控制</b></div></a>
       </div>
     </div>
     <div className="learning-group">
@@ -120,6 +121,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/cn/rebot_arm_b601_dm_isaacsim/"><span className="step-index">4</span><div><b>reBot-DM 与 Isaac Sim</b></div></a>
         <a className="step-card" href="/cn/rebot_arm_b601_dm_web_simulator_developer_guide/"><span className="step-index">5</span><div><b>reBot-DM Web控制系统：真机与 MuJoCo</b></div></a>
         <a className="step-card" href="/cn/rebot_b601_dm_holoscan_gravity_compensation/"><span className="step-index">6</span><div><b>reBot-DM Holoscan5 重力补偿</b></div></a>
+        <a className="step-card" href="/cn/rebot_arm_b601_dm_parameter_identification/"><span className="step-index">7</span><div><b>reBot-DM 参数辨识与动力学控制</b></div></a>
       </div>
     </div>
     <div className="learning-group">
