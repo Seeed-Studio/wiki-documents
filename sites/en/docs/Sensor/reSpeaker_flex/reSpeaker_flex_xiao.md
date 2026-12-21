@@ -138,6 +138,23 @@ When the XIAO is fitted, the following connections are wired between it and the 
 - **RST line** — XIAO can assert a hardware reset on the XVF3800 via a dedicated IO pin
 - **Remaining XIAO IO** — brought out to labelled pin headers/pads for user expansion
 
+### USB Type-C Ports
+
+The reSpeaker Flex with XIAO ESP32S3 features two USB Type-C ports, each serving a different purpose.
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/respeaker_flex_usb_c_ports.png" alt="reSpeaker Flex USB Type-C Ports" width={600} height="auto" /></p>
+
+| USB Type-C Port | Description |
+| --- | --- |
+| **Flex USB-C Port** | Used for USB audio streaming, reSpeaker Flex firmware updates, and audio parameter configuration. |
+| **ESP32 USB-C Port** | Used for uploading programs to the XIAO ESP32S3 and serial debugging. |
+
+:::note
+
+To use the reSpeaker Flex as a USB audio device, connect to the **Flex USB-C Port** and make sure the reSpeaker Flex is running [USB firmware](https://wiki.seeedstudio.com/respeaker_flex_introduction/#update-firmware).
+
+:::
+
 ### Pin Header 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_flex/pinheader_2.jpg" alt="pir" width={800} height="auto" /></p>
