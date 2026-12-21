@@ -5,10 +5,10 @@ keywords:
   - weekly wiki
 image: https://files.seeedstudio.com/wiki/IndexWiki/logo_image.jpg
 last_update:
-  date: 12/14/2026
+  date: 12/21/2026
   author: Frank
 createdAt: '2022-12-20'
-updatedAt: '2026-12-16'
+updatedAt: '2026-12-21'
 ---
 <div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/IndexWiki/logo.png" /></div>
 
@@ -18,150 +18,129 @@ This is Frank in Seeed Studio and welcome to the Seeed Studio weekly wiki! Each 
 
 ✨ For each week, when a collaborator contributes a project or fixes something important, we put the stars at the end of title of "Weekly Wiki" for more people be able to see their efforts👍.
 
-Today is December 14th, and a brand new week has begun! Check out what Seeed Studio did last week!
+Today is December 21st, and a brand new week has begun! Check out what Seeed Studio did last week!
 
 ## Latest Wiki Launched
 
-### [Mobile Robot Full-Stack Development in Practice](https://wiki.seeedstudio.com/jetson_mobile_robot_course_overview/)
+### [reBot-RS Ping-Pong](https://wiki.seeedstudio.com/rebot_arm_b601_rs_ping_pong/)
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/assets/images/readme_en.png" alt="Mobile Robot Full-Stack Development course overview" width={800} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://raw.githubusercontent.com/Yakamoz-27/rebot-b601-pingpong/d52aa43e73bc6508ad958b45ccb4dba98395eecc/docs/images/banner.png" alt="reBot Arm B601-RS ping-pong project" width={800} height="auto" /></p>
 
 <div style={{ textAlign: "justify" }}>
 
-This open-source, hands-on course uses the reComputer J501 and ROS 2 Humble to explore mobile robotics from hardware setup and sensor integration to AI perception, SLAM, and autonomous navigation. The first eight modules are available, including vision-language navigation and active target tracking, while later manipulation and integrated project modules remain planned.
-
-**Course modules:**
-
-- **M1: Platform and Development Environment** — [1.1 Hardware Platform](https://wiki.seeedstudio.com/jetson_mobile_robot_hardware_platform_overview/) · [1.2 JetPack Flashing](https://wiki.seeedstudio.com/jetson_mobile_robot_system_flashing_basic_configuration/) · [1.3 Basic Software Tools](https://wiki.seeedstudio.com/jetson_mobile_robot_installation_common_tools/) · [1.4 ROS 2 Humble](https://wiki.seeedstudio.com/jetson_mobile_robot_getting_started_ros_humble/)
-- **M2: Vision Systems** — [2.1 GMSL2 Multi-Camera](https://wiki.seeedstudio.com/jetson_mobile_robot_gmsl_automotive_grade_multi_camera/) · [2.2 Depth Cameras](https://wiki.seeedstudio.com/jetson_mobile_robot_depth_cameras_d_visual_perception/) · [2.3 Camera Calibration](https://wiki.seeedstudio.com/jetson_mobile_robot_camera_calibration/) · [2.4 BEV Stitching](https://wiki.seeedstudio.com/jetson_mobile_robot_multi_camera_bev_stitching/)
-- **M3: LiDAR and Multi-Sensor Fusion** — [3.1 LiDAR Integration](https://wiki.seeedstudio.com/jetson_mobile_robot_lidar_integration_point_cloud_preprocessing/) · [3.2 IMU, GNSS and CAN-FD](https://wiki.seeedstudio.com/jetson_mobile_robot_imu_gnss_can_fd_integration/) · [3.3 Sensor Synchronization](https://wiki.seeedstudio.com/jetson_mobile_robot_multi_sensor_time_synchronization_spatial/) · [3.4 EKF and State Estimation](https://wiki.seeedstudio.com/jetson_mobile_robot_ekf_state_estimation/)
-- **[M4: AI Vision and Edge Acceleration](https://wiki.seeedstudio.com/jetson_mobile_robot_m_ai_vision_and_edge_acceleration_overview/)** — [4.1 YOLO and TensorRT](https://wiki.seeedstudio.com/jetson_mobile_robot_yolo_object_detection_tensorrt_deployment/) · [4.2 Multi-Object Tracking](https://wiki.seeedstudio.com/jetson_mobile_robot_multi_object_tracking/) · [4.3 Semantic Segmentation](https://wiki.seeedstudio.com/jetson_mobile_robot_semantic_segmentation_drivable_area_analysis/) · [4.4 Isaac ROS FoundationPose](https://wiki.seeedstudio.com/jetson_mobile_robot_isaac_ros_foundationpose_acceleration/) · [4.5 Native FoundationPose](https://wiki.seeedstudio.com/jetson_mobile_robot_native_foundationpose_d_pose/)
-- **[M5: 3D Reconstruction and SLAM](https://wiki.seeedstudio.com/jetson_mobile_robot_m_d_reconstruction_and_slam_overview/)** — [5.1 Motion Estimation](https://wiki.seeedstudio.com/jetson_mobile_robot_motion_estimation_vo_vio_lio/) · [5.2 Loop Closure and Optimization](https://wiki.seeedstudio.com/jetson_mobile_robot_complete_slam_loop_closure_optimization/) · [5.3 3D Geometric Mapping](https://wiki.seeedstudio.com/jetson_mobile_robot_d_geometric_mapping_point_cloud/) · [5.4 Semantic Mapping](https://wiki.seeedstudio.com/jetson_mobile_robot_semantic_mapping_geometry_scene_understanding/) · [5.5 Map Management](https://wiki.seeedstudio.com/jetson_mobile_robot_map_management_relocalization_navigation_interface/)
-- **[M6: Localization, Navigation and Path Planning](https://wiki.seeedstudio.com/jetson_mobile_robot_m_localization_navigation_and_path_planning_overview/)** — [6.1 Nav2 Setup](https://wiki.seeedstudio.com/jetson_mobile_robot_nav_setup_configuration/) · [6.2 Path Planning](https://wiki.seeedstudio.com/jetson_mobile_robot_global_local_path_planning/) · [6.3 Dynamic Obstacle Avoidance](https://wiki.seeedstudio.com/jetson_mobile_robot_dynamic_obstacle_avoidance_pedestrian_prediction/) · [6.4 Multi-Robot Collaboration](https://wiki.seeedstudio.com/jetson_mobile_robot_multi_robot_collaboration_formation_navigation/)
-- **[M7: Vision-Language Navigation](https://wiki.seeedstudio.com/jetson_mobile_robot_vision_language_navigation_overview/)** — [7.1 VLN Fundamentals](https://wiki.seeedstudio.com/jetson_mobile_robot_vln_fundamentals/) · [7.2 LightNav-0](https://wiki.seeedstudio.com/jetson_mobile_robot_semantic_grounding_learned_vln/) · [7.3 LightNav Demo on Jetson](https://wiki.seeedstudio.com/jetson_mobile_robot_navigation_prediction_closed_loop_control/)
-- **[M8: Gimbal and Active Vision](https://wiki.seeedstudio.com/jetson_mobile_robot_m_ptz_and_active_vision_overview/)** — [8.1 Gimbal Control and Target Tracking](https://wiki.seeedstudio.com/jetson_mobile_robot_gimbal_motor_control_active_target/)
+This guide presents a reBot Arm B601-RS ping-pong project with ball-balancing, bouncing, and lob-return demos. It walks through MuJoCo simulation, optional Isaac Lab training, camera setup, and running the demos on the real robot.
 
 </div>
 
-### [Getting Started with Seeed Studio XIAO CH32X035](https://wiki.seeedstudio.com/xiao-ch32x035-getting-started/)
+### [Multi-Camera Security with reCamera Pro and Frigate Link](https://wiki.seeedstudio.com/recamera_pro_frigate_link/)
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035 development board" width={400} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp" alt="reCamera Pro multi-camera security setup" width={800} height="auto" /></p>
 
 <div style={{ textAlign: "justify" }}>
 
-Three new guides introduce the XIAO CH32X035, a compact RISC-V development board, and explain how to develop with Arduino IDE and PlatformIO. They cover firmware uploading and bootloader recovery, GPIO and peripheral interfaces, and an analog watch project using the Round Display for XIAO.
-
-**Related guides:** [Pin Multiplexing with Seeed Studio XIAO CH32X035](https://wiki.seeedstudio.com/xiao_ch32x035_pin_multiplexing/) · [XIAO CH32X035 with PlatformIO](https://wiki.seeedstudio.com/xiao_ch32x035_platformio/).
+This guide shows how to build a multi-camera security setup by combining reCamera Pro's on-device detection with Frigate NVR and the Frigate Link app. It covers RTSP setup, camera-linkage rules, custom-label search, and forensic export.
 
 </div>
 
-### [Missing Screw Detection on Jetson Orin for Robotic Arm Assembly](https://wiki.seeedstudio.com/jetson/industrial-screw-inspection/)
+### SenseCAP MeshTracker X1: ESPHome, MeshCore and Meshtastic Guides
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/soarm-screw-inspection-20261209/assembly-inspection-cover.gif" alt="AI-assisted screw inspection on the SO-ARM assembly bench" width={800} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/0/100093876._._.png" alt="SenseCAP MeshTracker X1 LR2021 hardware diagram" width={800} height="auto" /></p>
 
 <div style={{ textAlign: "justify" }}>
 
-This project uses a single PoE camera and a reComputer Industrial J4012 with Jetson Orin NX to assist inspection of 52 screw positions on an SO-ARM. The guide explains how pose estimation, native-resolution image crops, TensorRT inference, and multi-frame confirmation work together to identify missing screws and provide feedback to the operator.
+Five new guides expand development and field applications for the SenseCAP MeshTracker X1 across ESPHome, MeshCore, and Meshtastic. They cover LR2021 packet demonstrations, Morse-code audio messaging, and passive reception of ADS-B aircraft broadcasts.
+
+**New guides:**
+
+- [Develop with the LR2021 on MeshTracker X1 using ESPHome — MeshCore](https://wiki.seeedstudio.com/meshtracker_x1_lr2021_esphome_meshcore/)
+- [Develop with the LR2021 on MeshTracker X1 using ESPHome — Meshtastic](https://wiki.seeedstudio.com/meshtracker_x1_lr2021_esphome_meshtastic/)
+- [MorseCode Messaging with SenseCAP MeshTracker X1](https://wiki.seeedstudio.com/morsecode_transmission_x1/)
+- [ADS-B Aircraft Tracking with SenseCAP MeshTracker X1](https://wiki.seeedstudio.com/lr2021_x_adsb_x1/)
+- [Morse Code Playback with Meshtastic on SenseCAP MeshTracker X1](https://wiki.seeedstudio.com/meshtastic_morse_code_x1/).
 
 </div>
 
-### [Accelerate π0.5 with FlashRT on reComputer J501](https://wiki.seeedstudio.com/accelerate_pi05_flashrt_recomputer_j501/)
+### [Getting Started with 7.09" High-Resolution Color ePaper DIY Kit](https://wiki.seeedstudio.com/getting_started_with_7inch09_high_resolution_color_epaper_diy_kit/)
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/other/faster-pi-0.5-cover.png" alt="π0.5 inference with FlashRT on reComputer J501" width={800} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/1.webp" alt="7.09-inch High-Resolution Color ePaper DIY Kit" width={800} height="auto" /></p>
 
 <div style={{ textAlign: "justify" }}>
 
-This guide explores deploying the π0.5 vision-language-action model with FlashRT on the reComputer J501. It compares a locally measured 5.80 Hz BF16 inference configuration on JetPack 7.2 with an upstream INT8 frame-caching reference of approximately 12 Hz, which has not yet been reproduced on the local setup, and explains how to prepare inference and connect a robot policy.
+This guide introduces the EE02 (XIAO ESP32-S3 Plus) driver board paired with a 7.09-inch Spectra™ 6 six-color ePaper panel at 1200 × 1600 resolution and 282 PPI. It covers the kit hardware and the SenseCraft Seeedash workflow for connecting, binding, and updating the display.
 
 </div>
 
-### [reBot-RS Parameter Identification & Dynamics Control](https://wiki.seeedstudio.com/rebot_arm_b601_rs_parameter_identification/)
+### reCamera FAQs for the 2002 Series and Pro
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" width={800} height="auto" /></p>
-
-<div style={{ textAlign: "justify" }}>
-
-Two new guides walk through static and dynamic parameter identification for the reBot Arm B601-RS and B601-DM using MuJoCo, Pinocchio, and MotorBridge. They cover simulation-based preparation, real-robot data collection, gravity compensation, and geodesic and linear trajectory feedforward control at 100 Hz.
-
-**Related guide:** [reBot-DM Parameter Identification & Dynamics Control](https://wiki.seeedstudio.com/rebot_arm_b601_dm_parameter_identification/).
-
-</div>
-
-### [Wio Tracker L1 1W Introduction](https://wiki.seeedstudio.com/wio_tracker_l1_1w_intro/)
-
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/1W/wio-tracker-l1-pro-1w-hero.jpg" alt="Wio Tracker L1 Pro (1W)" width={800} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp" alt="Seeed Studio reCamera series" width={800} height="auto" /></p>
 
 <div style={{ textAlign: "justify" }}>
 
-These two guides introduce the Wio Tracker L1 Pro (1W) and Wio Tracker L1 1W Dev Kit, covering their hardware differences, charging options, interfaces, and pin assignments. The getting-started guide walks through Meshtastic firmware installation, Bluetooth pairing, regional LoRa configuration, and peripheral setup.
+Two new FAQ pages collect common setup and support questions for the reCamera 2002 series and reCamera Pro. Topics include firmware, USB networking, Wi-Fi, static IP, SDK and model resources, lenses, RTSP, and support logs.
 
-**Related guide:** [Get Started with Wio Tracker L1 1W](https://wiki.seeedstudio.com/get_started_with_wio_tracker_l1_1w/).
-
-</div>
-
-### [1.47'' IPS Touch Display for Muse](https://wiki.seeedstudio.com/147_inch_touch_display_for_muse/)
-
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/147esp32_for_muse/muse_147_scene.jpg" alt="XIAO 1.47-inch touch display showing content from Muse" width={800} height="auto" /></p>
-
-<div style={{ textAlign: "justify" }}>
-
-This guide shows how to turn the XIAO 1.47-inch IPS Touch Display into a Muse gadget using the open-source Muse Gadget SDK. It covers firmware flashing, device binding, recording voice notes with the onboard microphone, displaying text replies, and extending the firmware with a custom pomodoro timer.
-
-</div>
-
-### [Seeed Jetson BSP Changelog](https://wiki.seeedstudio.com/seeed_jetson_bsp_changelog/)
-
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/other/Seeed-Studio-summary.png" alt="Seeed Studio Jetson BSP changelog cover" width={800} height="auto" /></p>
-
-<div style={{ textAlign: "justify" }}>
-
-This new interactive changelog brings recent Seeed Jetson BSP source changes into a filterable reference. Developers can browse changes by time period and review their importance, change type, affected boards, L4T versions, and commit references. The guide also distinguishes recorded source changes from confirmed board and image validation.
+**New FAQ pages:** [reCamera 2002 Series FAQ](https://wiki.seeedstudio.com/recamera_basic_qa/) · [reCamera Pro FAQ](https://wiki.seeedstudio.com/recamera_pro_qa/).
 
 </div>
 
 ## Existing Wiki Updated
 
-### [reBot Arm B601-RS ROS 2 Integration](https://wiki.seeedstudio.com/rebot_arm_b601_rs_ros2_integration/)
+### [reBot-RS Parameter Identification & Dynamics Control](https://wiki.seeedstudio.com/rebot_arm_b601_rs_parameter_identification/)
 
 <div style={{ textAlign: "justify" }}>
 
-The English and Chinese guides have been substantially reworked with a clearer learning path, reorganized setup and launch instructions, and interactive guide sections. The updated page helps users move from hardware preparation and SocketCAN setup to RViz visualization and MoveIt 2 motion planning.
+The B601-RS and B601-DM guides have been aligned with the updated Parameter-Identification repository and extended with physically realizable URDF export. The update also clarifies workspace-safety requirements and refreshes the two-stage identification and real-robot verification workflow.
+
+**Related guide:** [reBot-DM Parameter Identification & Dynamics Control](https://wiki.seeedstudio.com/rebot_arm_b601_dm_parameter_identification/).
 
 </div>
 
-### [B601-RS with Pinocchio](https://wiki.seeedstudio.com/rebot_arm_b601_rs_pinocchio_meshcat/)
+### [reBot-RS Wrist Camera Palm Following](https://wiki.seeedstudio.com/rebot_arm_b601_rs_camera_follow/)
 
 <div style={{ textAlign: "justify" }}>
 
-Two new hands-on demos illustrate hand-guided damping and Cartesian impedance control on the reBot Arm B601-RS. The guide explains how to observe damping and spring-like return behavior, use the impedance control panel, and review recorded pose errors.
+The guide now includes a comparison of five depth cameras and selection guidance for wrist-mounted palm tracking. It recommends Gemini 305 for typical 7–50 cm hand-to-camera distances and clarifies that Gemini 335Lg is included for comparison but is not currently selectable in the web interface.
 
 </div>
 
-### [Muse Gadget on reSpeaker XVF3800](https://wiki.seeedstudio.com/respeaker_xvf3800_muse_gadget/)
+### [reBot Arm T701 HT Quick Start](https://wiki.seeedstudio.com/rebot_t701_ht_getting_started/)
 
 <div style={{ textAlign: "justify" }}>
 
-The guide has been extensively rewritten to use the upstream Muse Gadget SDK for the reSpeaker XVF3800 and XIAO ESP32-S3. It now provides more detailed hardware preparation, XMOS I2S firmware flashing, ESP-IDF setup, device pairing, and push-to-talk voice notes, with optional live voice calling when enabled in the firmware.
+The Quick Start, Pinocchio, and VR teleoperation guides have been updated for the current SDK and communication-board requirements, with refreshed driver installation, offline environment checks, control examples, and clearer startup and shutdown safety guidance.
+
+**Related guides:** [reBot Arm T701 HT with Pinocchio](https://wiki.seeedstudio.com/rebot_t701_ht_pinocchio/) · [reBot Arm T701 HT VR Teleoperation](https://wiki.seeedstudio.com/rebot_t701_ht_vr/).
 
 </div>
 
-### [Getting Started with reTerminal E1001](https://wiki.seeedstudio.com/getting_started_with_reterminal_e1001/)
+### [Getting Started with reTerminal D1001](https://wiki.seeedstudio.com/getting_started_with_reterminal_d1001/)
 
 <div style={{ textAlign: "justify" }}>
 
-The reTerminal E1001–E1004 getting-started guides now include an illustrated walkthrough for the SenseCraft Seeedash app, covering Bluetooth binding, Wi-Fi setup, and device management. Users can also learn how to manage playlists, share devices, and update firmware from the app.
-
-**Related updated guides:** [reTerminal E1002](https://wiki.seeedstudio.com/getting_started_with_reterminal_e1002/) · [reTerminal E1003](https://wiki.seeedstudio.com/getting_started_with_reterminal_e1003/) · [reTerminal E1004](https://wiki.seeedstudio.com/getting_started_with_reterminal_e1004/).
+The getting-started and product overview pages now document hardware revision V2.0, including the ESP32-P4NRW32X (chip revision v3.2) and a BQ27220 battery fuel gauge. They also distinguish the updated power-monitoring hardware from the otherwise unchanged display, wireless, and audio architecture.
 
 </div>
 
-### [reComputer Classic J501 Getting Started](https://wiki.seeedstudio.com/ai_robotics_seeed_agx_orin_dev_kit_getting_started/)
+### [reSpeaker Clip Getting Started](https://wiki.seeedstudio.com/respeaker_clip/)
 
 <div style={{ textAlign: "justify" }}>
 
-The Classic J501 guide and the Jetson flashing selector now include JetPack 6.2.2 system images for the J5011 (32 GB) and J5012 (64 GB), alongside JetPack 7.2. The updated guide provides the image download options and host compatibility information for users choosing their development environment.
+The application SDK availability table now links to native iOS and Android SDKs and the Flutter SDK, alongside the existing Python integration path. This gives developers clearer entry points for building mobile applications around the reSpeaker Clip.
 
-**Related updated guide:** [Flash BSP with Jetpack to Selected Jetson](https://wiki.seeedstudio.com/flash/jetpack_to_selected_product/).
+</div>
+
+### [Troubleshoot by Symptom](https://wiki.seeedstudio.com/recamera_pro_faqs/)
+
+<div style={{ textAlign: "justify" }}>
+
+The reCamera Pro symptom-based FAQ now includes a dedicated macOS USB connection section, covering the network-service setup needed when the camera cannot be reached through its USB address. The page also updates its issue index and troubleshooting video.
+
+</div>
+
+### [Get Started with Meshtastic](https://wiki.seeedstudio.com/get_started_with_meshtastic_solar_node/)
+
+<div style={{ textAlign: "justify" }}>
+
+A new reference section explains how to read the Solar Node's `numPacketsTx` and `numTxRelay` counters and query Local Stats over USB with the Meshtastic Python CLI. It clarifies that the transmission total already includes relayed packets.
 
 </div>
 
@@ -325,5 +304,6 @@ By combining **Speech-to-Text (STT)**, **Text-to-Speech (TTS)**, and **Local Lar
 - [weekly wiki on 2026.11.23rd](/Seeed_Elderly/weekly_wiki/2026/wiki261123)
 - [weekly wiki on 2026.11.30th](/Seeed_Elderly/weekly_wiki/2026/wiki261130)
 - [weekly wiki on 2026.12.07th](/Seeed_Elderly/weekly_wiki/2026/wiki261207)
+- [weekly wiki on 2026.12.14th](/Seeed_Elderly/weekly_wiki/2026/wiki261214)
 
 </details>
