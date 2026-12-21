@@ -42,6 +42,7 @@ const excludedPaths = [
   path.join(docsDirectory, 'Sensor', 'SeeedStudio_XIAO', 'SeeedStudio_XIAO_CH32X035', 'xiao-ch32x035-getting-started.md'), //12.15
   path.join(docsDirectory, 'Sensor', 'SeeedStudio_XIAO', 'SeeedStudio_XIAO_CH32X035', 'xiao-ch32x035-pin-multiplexing.md'), //12.15
   path.join(docsDirectory, 'Sensor', 'SeeedStudio_XIAO', 'SeeedStudio_XIAO_CH32X035', 'xiao-ch32x035-platformio.md'), //12.15
+  path.join(docsDirectory, 'Network', 'Mesh_Network', 'MeshTracker_X1', 'Meshtastic', 'Application', 'meshtastic_lr2021_x1.md'), //12.15
 ];
 
 // 语言目录/文件名前缀映射（语言 docs 在 sites/<lang>/docs 下）
