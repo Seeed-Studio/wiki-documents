@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-17T06:54:40.663Z",
+  "generatedAt": "2026-12-21T02:24:41.947Z",
   "owner": "Seeed-Studio",
   "repo": "wiki-documents",
   "category": "Q&A",
-  "duplicateTitles": 1019,
-  "pathnameTermCount": 2171,
+  "duplicateTitles": 1020,
+  "pathnameTermCount": 2172,
   "usePathnameTerm": [
     "/Bluetooth_Bee_Standalone/",
     "/Connecting-to-TTN/",
@@ -2039,6 +2039,7 @@
     "/pt-br/contributors/form/",
     "/pt-br/development_tutorial_for_Wio-trakcer/",
     "/pt-br/easyskymesh_t1000e/",
+    "/pt-br/easyskymesh_wio_tracker_l1/",
     "/pt-br/es/",
     "/pt-br/es/knowledgebase/",
     "/pt-br/faq_for_SenseCAP_T1000/",
@@ -17701,6 +17702,18 @@
         "/zephcore_getting_started_p1/",
         "/zephcore_getting_started_t1000e/",
         "/zephcore_getting_started_x1/"
+      ]
+    },
+    {
+      "title": "Economia de energia | Wiki da Seeed Studio",
+      "keepPathname": null,
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/easyskymesh_wio_tracker_l1/"
+      ],
+      "others": [
+        "/pt-br/easyskymesh_wio_tracker_l1/"
       ]
     }
   ]
