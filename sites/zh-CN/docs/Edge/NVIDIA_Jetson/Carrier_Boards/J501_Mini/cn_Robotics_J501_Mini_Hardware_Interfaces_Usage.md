@@ -1,6 +1,6 @@
 ---
-description: 本维基提供 Jetson Mini J501 载板的硬件特性与接口使用的全面介绍。该载板专为边缘 AI 和机器人场景设计，涵盖详细规格、支持的模组、安装配置说明，以及 M.2、以太网、USB、CAN、UART、DI/DO、I2S 和 GMSL2 摄像头扩展等接口的实用使用指南。
-title: Mini J501 刷写 JetPack 与接口使用
+description: 本 Wiki 全面介绍 Jetson Mini J501 载板的硬件特性和接口使用方法。该载板专为边缘 AI 和机器人场景设计，本文涵盖详细规格、支持的模块、设置说明，以及 M.2、以太网、USB、CAN、UART、DI/DO、I2S 和 GMSL2 摄像头扩展等接口的实用指南。
+title: Mini J501 烧录 JetPack 和接口使用
 tags:
   - Mini J501 载板
   - 刷写 JetPack
@@ -15,14 +15,14 @@ last_update:
   date: 07/09/2026
   author: Dayu
 createdAt: '2025-11-25'
-updatedAt: '2026-09-28'
+updatedAt: '2026-09-27'
 url: https://wiki.seeedstudio.com/cn/recomputer_j501_mini_getting_started/
 ---
-# Mini J501 载板硬件与快速上手
+# Mini J501 载板硬件与入门指南
 
-Mini J501 是一款面向 NVIDIA Jetson AGX Orin 模组（32GB/64GB）的紧凑型高性能边缘 AI 载板。在 MAXN 模式下可提供高达 275 TOPS 的 AI 性能，并提供丰富的连接选项，包括双千兆以太网接口、用于 5G 和 Wi-Fi/Bluetooth 模组的 M.2 插槽、2 个 USB 3.2 接口、CAN、可选扩展的 GMSL2、I2C 和 UART。预装 JetPack 6.2.1 和 Linux BSP，可支持边缘 AI 应用的快速部署。
+Mini J501 是一款紧凑型高性能边缘 AI 载板，适用于 NVIDIA Jetson AGX Orin 模块（32GB/64GB）。它在 MAXN 模式下可提供高达 275 TOPS 的 AI 算力，并提供丰富的连接选项，包括双千兆以太网端口、用于 5G 和 Wi-Fi/蓝牙模块的 M.2 插槽、2 个 USB 3.2 端口、CAN、通过可选扩展提供的 GMSL2、I2C 和 UART。它预装了 JetPack 6.2.1 和 Linux BSP，支持快速部署边缘 AI 应用。
 
-Mini J501 也可用于机器人场景。通过支持 NVIDIA Isaac ROS、Hugging Face、PyTorch 和 ROS 2/1 等框架，它可以将模型驱动的决策与机器人实体控制相结合，包括运动规划、传感器融合和多摄像头感知。
+Mini J501 也可用于机器人场景。它支持 NVIDIA Isaac ROS、Hugging Face、PyTorch 和 ROS 2/1 等框架，能够将模型驱动的决策与实体机器人控制相结合，包括运动规划、传感器融合和多摄像头感知。
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg"/>
@@ -34,43 +34,43 @@ Mini J501 也可用于机器人场景。通过支持 NVIDIA Isaac ROS、Hugging 
     </a>
 </div>
 
-## reComputer Jetson Mini J501 载板概览
+## reComputer Jetson Mini J501 载板概述
 
-| **顶视图** |
+| **俯视图** |
 |:---------:|
-| ![fig1](https://files.seeedstudio.com/wiki/recomputer-j501-mini/top.png) |
+| ![图 1](https://files.seeedstudio.com/wiki/recomputer-j501-mini/top.png) |
 | **侧视图** |
-| ![fig2](https://files.seeedstudio.com/wiki/recomputer-j501-mini/side.png) |
+| ![图 2](https://files.seeedstudio.com/wiki/recomputer-j501-mini/side.png) |
 | **底视图** |
-| ![fig3](https://files.seeedstudio.com/wiki/recomputer-j501-mini/bottom.png) |
+| ![图 3](https://files.seeedstudio.com/wiki/recomputer-j501-mini/bottom.png) |
 
-## 📝 清单
+## 📝 部件清单
 
 - Mini J501 载板 x 1
 - 电源和 JST 扩展板 x 1
 - XT30 转 DC 线缆 x 1
-- USB 线缆，Type A 转 Type C x 1
+- USB Type-A 转 Type-C 线缆 x 1
 - 扩展板散热片 x 1
-- 支柱（M3*30）x 5
+- 螺柱（M3*30）x 5
 - M3 六角螺母 x 5
-- Jetson 模组和 M.2 Key M 用螺丝（CM2.5*L.4）x3
-- M.2 Key E 用螺丝（CM2*3.0）x1
-- M.2 Key B 用支柱（M2*2.0）x1
-- M.2 Key B 用螺丝（CM3*4.0）x1
+- 用于 Jetson 模块和 M.2 Key M 的螺丝（CM2.5*L.4）x3
+- 用于 M.2 Key E 的螺丝（CM2*3.0）x1
+- 用于 M.2 Key B 的螺柱（M2*2.0）x1
+- 用于 M.2 Key B 的螺丝（CM3*4.0）x1
 - 用户手册 x 1
 
 :::note
-1.在高电压供电和高工作温度下，请根据《热设计指南》设计可靠的散热方案。
-2.请为模组安装散热片以获得更佳性能。
-3.在高电压输入和高负载运行过程中，请勿触摸散热片，以防烫伤。
-4.验证阶段电源适配器推荐，请使用 Seeed 官方网站推荐的电源适配器。
+1.在高电压供电和高工作温度条件下，请根据散热设计指南设计可靠的散热方案。
+2.请为模块安装散热片，以获得更好的性能。
+3.在高电压输入和高负载运行期间，请勿触摸散热片，以防烫伤。
+4.验证用电源适配器建议：请使用 Seeed 官方网站推荐的电源适配器。
 
-- 19V/4.74A 5525 圆孔电源适配器
-- 确保满足最大功耗需求。
-2.AC 电源线兼容性
-- 请根据所在地区购买对应规格的三叶草 AC 电源线。
+- 19V/4.74A 5525 圆形插头电源适配器
+- 确保满足最大功耗要求。
+2.交流电源线兼容性
+- 请根据所在地区购买适用的三叶草型交流电源线。
 3.配件兼容性
-- 仅使用官方推荐的配件（如无线模组、摄像头、外设），以获得最佳性能和兼容性。
+- 为获得最佳性能和兼容性，请仅使用官方推荐的配件（例如无线模块、摄像头和外设）。
 
 :::
 
@@ -90,80 +90,80 @@ Mini J501 也可用于机器人场景。通过支持 NVIDIA Isaac ROS、Hugging 
     <tr>
       <th rowSpan="1">存储</th>
       <td>M.2 KEY M PCIe</td>
-      <td>1x M.2 KEY M PCIe（M.2 NVMe 2280 SSD）</td>
+      <td>1 个 M.2 KEY M PCIe（M.2 NVMe 2280 SSD）</td>
     </tr>
     <tr>
       <th rowSpan="2">网络</th>
       <td>M.2 KEY E</td>
-      <td>1x M.2 Key E，用于 WiFi/Bluetooth 模组</td>
+      <td>1 个用于 WiFi/蓝牙模块的 M.2 Key E</td>
     </tr>
     <tr>
       <td>以太网</td>
-      <td>1x RJ45 10GbE && 1x RJ45 1GbE</td>
+      <td>1 个 RJ45 10GbE && 1 个 RJ45 1GbE</td>
     </tr>
     <tr>
-      <th rowSpan="13">I/O</th>
+      <th rowSpan="13">输入/输出</th>
       <td>USB</td>
-      <td>2x USB 3.2 Type-A（10Gbps）；<br />1x USB 2.0 Type C（调试）；<br />1x USB 3.0 Type C（恢复/调试）</td>
+      <td>2 个 USB 3.2 Type-A（10Gbps）；<br />1 个 USB 2.0 Type C（调试）；<br />1 个 USB 3.0 Type C（恢复/调试）</td>
     </tr>
     <tr>
       <td>摄像头</td>
-      <td>2x 4 合 1 GMSL2 Mini-Fakra 接口（可选）；</td>
+      <td>2 个四合一 GMSL2 Mini-Fakra 连接器（可选）；</td>
     </tr>
     <tr>
       <td>CAN</td>
-      <td>2x CAN JST 4-Pin 接口（GH 1.25）；</td>
+      <td>2 个 CAN JST 4 针连接器（GH 1.25）；</td>
     </tr>
     <tr>
       <td>DI/DO</td>
-      <td>1x DI JST 6-Pin 接口（GH 1.25）；<br />1x DO JST 5-Pin 接口（GH 1.25）；</td>
+      <td>1 个 DI JST 6 针连接器（GH 1.25）；<br />1 个 DO JST 5 针连接器（GH 1.25）；</td>
     </tr>
       <tr>
       <td>I2S</td>
-      <td>1x I2S JST 6-Pin 接口（GH 1.25）</td>
+      <td>1 个 I2S JST 6 针连接器（GH 1.25）</td>
     </tr>
     <tr>
       <td>RS485</td>
-      <td>1x RS-485 JST 4-Pin 接口（GH 1.25）</td>
+      <td>1 个 RS-485 JST 4 针连接器（GH 1.25）</td>
     </tr>
     <tr>
       <td>UART</td>
-      <td>1x UART JST 6-Pin 接口（与 DO 复用）</td>
+      <td>1 个 UART JST 6 针连接器（与 DO 复用）</td>
     </tr>
     <tr>
       <td>显示</td>
-      <td>1x HDMI 2.1</td>
+      <td>1 个 HDMI 2.1</td>
     </tr>
     <tr>
       <td>风扇</td>
-      <td>1x 4 Pin 风扇接口（12V PWM）</td>
+      <td>1 个 4 针风扇连接器（12V PWM）</td>
     </tr>
     <tr>
-      <td>扩展口</td>
-      <td>2x 摄像头扩展排针（用于 GMSL2 板）</td>
+      <td>扩展端口</td>
+      <td>2 个摄像头扩展排针（用于 GMSL2 板）</td>
     </tr>
     <tr>
       <td>RTC</td>
-      <td>1x RTC 2-pin；</td>
+      <td>1 个 RTC 2 针接口；</td>
     </tr>
     <tr>
       <td>LED</td>
-      <td>1x PWR LED，绿色；<br />1x SSD LED，绿色；<br />1x USR LED，RGB</td>
+      <td>1 个电源 LED，绿色；<br />1 个 SSD LED，绿色；<br />1 个用户 LED，RGB</td>
     </tr>
     <tr>
-      <td>按键</td>
-      <td>1x Recovery 按键；<br />1x RESET 按键</td>
+      <td>按钮</td>
+      <td>1 个恢复按钮；<br />1 个复位按钮</td>
     </tr>
     <tr>
       <th rowSpan="1">电源</th>
-      <td colSpan="2">19-48V XT30（附带 XT30 转 5525 DC 插孔线缆）</td>
+      <td colSpan="2">19-48V XT30（随附 XT30 转 5525 DC 插孔线缆）</td>
     </tr>
     <tr>
       <th rowSpan="1">Jetpack 版本</th>
       <td colSpan="2">Jetpack 6.2.1</td>
     </tr>
     <tr>
-      <th rowSpan="3">机械特性</th>
+      <th rowSpan="3">机械规格</th>
       <td>尺寸（宽 x 深 x 高）</td>
       <td>110mm x 110mm x 38mm</td>
     </tr>
@@ -177,10 +177,10 @@ Mini J501 也可用于机器人场景。通过支持 NVIDIA Isaac ROS、Hugging 
     </tr>
     <tr>
       <th rowSpan="1">工作温度</th>
-      <td colSpan="2">-20℃~60℃（25W 模式）；<br />-20℃~55℃（MAXN 模式）；<br />（需搭配兼容的带风扇散热片）</td>
+      <td colSpan="2">-20℃~60℃（25W 模式）；<br />-20℃~55℃（MAXN 模式）；<br />（使用兼容的带风扇散热片）</td>
     </tr>
     <tr>
-      <th rowSpan="1">质保</th>
+      <th rowSpan="1">保修</th>
       <td colSpan="2">2 年</td>
     </tr>
     <tr>
@@ -190,32 +190,32 @@ Mini J501 也可用于机器人场景。通过支持 NVIDIA Isaac ROS、Hugging 
   </tbody>
 </table>
 
-## 📦 刷写 JetPack OS
+## 📦 烧录 JetPack 操作系统
 
-### 支持的模组
+### 支持的模块
 
-- [NVIDIA® Jetson AGX Orin™ Module 64GB](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Orin-Module-64GB-p-5957.html)
-- [NVIDIA® Jetson AGX Orin™ Module 32GB](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Orin-Module-32GB-p-5956.html)
+- [NVIDIA® Jetson AGX Orin™ 64GB 模块](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Orin-Module-64GB-p-5957.html)
+- [NVIDIA® Jetson AGX Orin™ 32GB 模块](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Orin-Module-32GB-p-5956.html)
 
-### 前置准备
+### 准备工作
 
-- Ubuntu 主机 PC
+- Ubuntu 主机
 - Mini J501 载板
-- NVIDIA® Jetson AGX Orin 模组
-- Nano/NX 模组主动散热风扇
+- NVIDIA® Jetson AGX Orin 模块
+- Nano/NX 模块主动散热风扇
 - NVMe M.2 2280 内置 SSD
-- USB Type-C 数据传输线缆
+- USB Type-C 数据传输线
 
 :::info
 
-我们建议使用物理 Ubuntu 主机设备，而不是虚拟机。
-请参考下表准备主机设备。
+我们建议使用实体 Ubuntu 主机，而不是虚拟机。
+请参考下表准备主机。
 
 <table style={{textAlign: 'center'}}>
   <tbody>
     <tr>
         <td  rowspan="2"> JetPack 版本 </td>
-        <td class="dbon" colspan="4"> Ubuntu 版本（主机电脑）</td>
+        <td class="dbon" colspan="4"> Ubuntu 版本（主机） </td>
     </tr>
     <tr>
         <td > 18.04 </td>
@@ -240,20 +240,20 @@ Mini J501 也可用于机器人场景。通过支持 NVIDIA Isaac ROS、Hugging 
   </tbody>
 </table>
 
-<p><strong>注意：</strong> 对于 JetPack 7.2，Ubuntu 24.04 仅支持刷机和目标端组件安装。如果需要主机端开发组件，请使用 Ubuntu 20.04 或 22.04。</p>
+<p><strong>注意：</strong> 对于 JetPack 7.2，Ubuntu 24.04 仅支持烧录和目标设备端组件安装。如果需要主机开发组件，请使用 Ubuntu 20.04 或 22.04。</p>
 
 :::
 
 ### 准备 Jetpack 镜像
 
-在这里，我们需要根据所使用的 Jetson 模组，将对应的系统镜像下载到 Ubuntu 主机上：
+在此，我们需要将与所用 Jetson 模块对应的系统镜像下载到 Ubuntu 主机：
 
 <div class="table-center">
 <table style={{textAlign: 'center'}}>
   <thead>
     <tr>
       <th>Jetpack 版本</th>
-      <th>Jetson 模组</th>
+      <th>Jetson 模块</th>
       <th> GMSL </th>
       <th>下载链接 1</th>
       <th>SHA256</th>
@@ -264,26 +264,26 @@ Mini J501 也可用于机器人场景。通过支持 NVIDIA Isaac ROS、Hugging 
       <td rowSpan={2}>7.2</td>
       <td> AGX Orin 64GB</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBTfK_OM_cXTprx9CJvpzjLATc_KYF8KOz3UWaS6NDewaM">Download</a></td>
-      <td>F95E91C3BFB00D50EB999383F85949B4</td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBTfK_OM_cXTprx9CJvpzjLATc_KYF8KOz3UWaS6NDewaM">下载</a></td>
+      <td><code style={{overflowWrap: 'anywhere'}}>6ff6f6150382c0989bb5b3d0d0eb04e991baf01a840588f537795a13ad5bb99b</code></td>
     </tr>
     <tr>
       <td>AGX Orin 32GB</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBEAer-QKz0RL-69rOS52hEAXG8A8WVmcr-1AQI8zcVu3o">Download</a></td>
-      <td>8FA6E750C2C21678168DAE377E95CE6C</td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBEAer-QKz0RL-69rOS52hEAXG8A8WVmcr-1AQI8zcVu3o">下载</a></td>
+      <td><code style={{overflowWrap: 'anywhere'}}>519766313e0d4bd17c885427063b74ea8ff0858720eedad4ceb972ecdf6a8e0b</code></td>
     </tr>
     <tr>
       <td rowSpan={2}>6.2.1</td>
       <td> AGX Orin 64GB</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAUQ4ithrVMQLSE274ftNcLAdScXb2OFE8LXfabvKzaGS8">Download</a></td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAUQ4ithrVMQLSE274ftNcLAdScXb2OFE8LXfabvKzaGS8">下载</a></td>
       <td>53859b314aba332c417c7295d9f6b6711bc7d8c4352dad55aa917af80757330c</td>
     </tr>
     <tr>
       <td>AGX Orin 32GB</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBvVrfoK43HRL2Y3PDLtz8wAUzka-auuvvWTx0J4QCrtwc">Download</a></td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBvVrfoK43HRL2Y3PDLtz8wAUzka-auuvvWTx0J4QCrtwc">下载</a></td>
       <td>16408ec8d3b8b0e01eb7edd81b0367357f7dddfdee09388da4c74591d31f917a</td>
     </tr>
   </tbody>
@@ -291,29 +291,29 @@ Mini J501 也可用于机器人场景。通过支持 NVIDIA Isaac ROS、Hugging 
 </div>
 
 :::danger
-JetPack 镜像文件体积较大，下载可能需要大约 60 分钟。请耐心等待下载完成。
+JetPack 镜像文件较大，下载可能需要约 60 分钟。请等待下载完成。
 :::
 
 :::info
-要验证下载固件的完整性，可以对比 SHA256 哈希值。
+要验证下载固件的完整性，可以比较 SHA256 哈希值。
 
-在 Ubuntu 主机上打开终端，运行命令 `sha256sum <File>` 获取下载文件的 SHA256 哈希值。如果结果与本维基中提供的 SHA256 值一致，则说明你下载的固件是完整且未损坏的。
+在 Ubuntu 主机上打开终端并运行命令 `sha256sum <File>`，以获取下载文件的 SHA256 哈希值。如果所得哈希值与 Wiki 中提供的 SHA256 哈希值一致，则表明下载的固件完整无损。
 :::
 
-⚙️ **SEEED Jetson 载板的所有 `.dts` 文件和其他源代码可从此处下载：** [Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra)
+⚙️ **SEEED Jetson 载板的所有 `.dts` 文件和其他源代码均可从以下位置下载：** [Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra)
 
 
 ### 进入强制恢复模式
 
 :::info
-在继续安装步骤之前，我们需要确保载板已进入强制恢复模式。
+在继续安装步骤之前，我们需要确保载板处于强制恢复模式。
 :::
 
 <details>
 
-<summary> 分步操作 </summary>
+<summary> 分步说明 </summary>
 
-**步骤 1.** 按住 **REC** 按键。
+**步骤 1.** 按住 **REC** 按钮。
 
 <div align="center">
   <img width="{600}" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/reset.png" />
@@ -321,18 +321,18 @@ JetPack 镜像文件体积较大，下载可能需要大约 60 分钟。请耐�
 
 **步骤 2.** 连接电源线为载板供电，然后松开 **REC** 按钮。
 
-**步骤 3.** 使用 USB Type-C 数据传输线将载板连接到 Ubuntu 主机 PC。
+**步骤 3.** 使用 USB Type-C 数据传输线将开发板连接到 Ubuntu 主机。
 
 <div align="center">
   <img width="{600}" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/flash-port.png" />
 </div>
 
-**步骤 4.** 在 Linux 主机 PC 上打开终端窗口并输入命令 `lsusb`。如果返回的内容中根据你所使用的 Jetson SoM 出现以下任一输出，则说明载板已进入强制恢复模式。
+**步骤 4.** 在 Linux 主机上打开终端窗口并输入命令 `lsusb`。如果返回内容中包含与所用 Jetson SoM 对应的以下输出之一，则开发板已进入强制恢复模式。
 
 - 对于 AGX Orin 32GB：**0955:7223 NVidia Corp**
 - 对于 AGX Orin 64GB：**0955:7023 NVidia Corp**
 
-下图为 AGX Orin 32GB 的示例： 
+下图以 AGX Orin 32GB 为例：
 
 <div align="center">
   <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png"/>
@@ -340,7 +340,7 @@ JetPack 镜像文件体积较大，下载可能需要大约 60 分钟。请耐�
 
 </details>
 
-### 刷写到 Jetson
+### 烧录到 Jetson
 
 **步骤 1：** 解压下载的镜像文件：
 
@@ -351,7 +351,7 @@ sudo tar xpf mfi_xxxx.tar.gz
 # For JetPack 6.2.1 example: sudo tar xpf mfi_recomputer-mini-agx-orin-32g-j501-6.2.1-36.4.4-2026-02-11.tar.gz
 ```
 
-**步骤 2：** 执行以下命令将 jetpack 系统刷写到 NVMe SSD：
+**步骤 2：** 执行以下命令，将 JetPack 系统烧录到 NVMe SSD：
 
 ```bash
 cd mfi_xxxx
@@ -359,39 +359,39 @@ cd mfi_xxxx
 sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --network usb0  --showlogs
 ```
 
-如果刷写过程成功，你将看到如下输出
+如果烧录成功，您将看到以下输出
 
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
 
 :::note
-刷写命令可能需要运行 2-10 分钟。
+烧录命令可能需要运行 2-10 分钟。
 :::
 
-**步骤 3：** 使用 PD 转 HDMI 转接器将 Mini J501 连接到显示器，或者使用 PD 线直接连接到支持 PD 输入的显示器，并完成初始配置设置：
+**步骤 3：** 使用 PD 转 HDMI 适配器将 Mini J501 连接到显示器，或使用 PD 线缆直接连接支持 PD 输入的显示器，然后完成初始配置：
 
 <div align="center">
   <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
 </div>
 
 :::info
-请根据你的需求完成 **System Configuration**。
+请根据需要完成**系统配置**。
 :::
 
 ## 🔌 接口使用
 
-以下章节将介绍 Mini J501 载板的各类接口及其使用方法。
+以下各节介绍 Mini J501 开发板的各种接口及其使用方法。
 
 ## M.2 Key M
 
-M.2 Key M 专为高速 NVMe SSD 设计，为机器人应用提供超高速数据传输。
+M.2 Key M 专为高速 NVMe SSD 设计，可为机器人应用提供超高速数据传输。
 
 ### 支持的 SSD 如下
 
-- [128GB NVMe M.2 PCle Gen3x4 2280 Internal SSD](https://www.seeedstudio.com/M-2-2280-SSD-128GB-p-5332.html)
-- [256GB NVMe M.2 PCle Gen3x4 2280 Internal SSD](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-256GB-p-5333.html)
-- [512GB NVMe M.2 PCle Gen3x4 2280 Internal SSD](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-512GB-p-5334.html)
-- [1TB NVMe M.2 PCle Gen3x4 2280 Internal SSD](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-1TB-p-5767.html)
-- [2TB NVMe M.2 PCle Gen3x4 2280 Internal SSD](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-1TB-p-5767.html)
+- [128GB NVMe M.2 PCle Gen3x4 2280 内置 SSD](https://www.seeedstudio.com/M-2-2280-SSD-128GB-p-5332.html)
+- [256GB NVMe M.2 PCle Gen3x4 2280 内置 SSD](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-256GB-p-5333.html)
+- [512GB NVMe M.2 PCle Gen3x4 2280 内置 SSD](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-512GB-p-5334.html)
+- [1TB NVMe M.2 PCle Gen3x4 2280 内置 SSD](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-1TB-p-5767.html)
+- [2TB NVMe M.2 PCle Gen3x4 2280 内置 SSD](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-1TB-p-5767.html)
 
 ### 硬件连接
 
@@ -401,7 +401,7 @@ M.2 Key M 专为高速 NVMe SSD 设计，为机器人应用提供超高速数据
 
 ### 使用说明
 
-在测试 SSD 读写速度之前，你需要在 Jetson 终端中输入以下内容：
+测试 SSD 读写速度之前，需要在 Jetson 终端中输入以下命令：
 
 ```bash
 sudo apt update
@@ -413,7 +413,7 @@ sudo smartctl -i /dev/nvme0n1
 </div>
 
 
-创建一个脚本文件来测试 SSD 读写速度：
+创建脚本文件以测试 SSD 读写速度：
 
 
 ```bash
@@ -445,7 +445,7 @@ sudo chmod +x test_nvme.sh
 
 ## M.2 Key E
 
-M.2 Key E 接口是标准的 M.2 连接器，主要用于连接无线模块，例如 Wi-Fi 和 Bluetooth，以扩展无线通信能力。
+M.2 Key E 接口是一种标准 M.2 连接器，主要用于连接 Wi-Fi 和蓝牙等无线模块，以扩展无线通信能力。
 
 ### 硬件连接
 
@@ -455,7 +455,7 @@ M.2 Key E 接口是标准的 M.2 连接器，主要用于连接无线模块，�
 
 ### 使用说明
 
-要测试 Wi-Fi 性能，请使用以下命令（将 IP 地址替换为你的测试服务器）：
+要测试 Wi-Fi 性能，请使用以下命令（将 IP 地址替换为测试服务器的地址）：
 
 ```bash
 iperf3 -c 192.168.6.191
@@ -465,7 +465,7 @@ iperf3 -c 192.168.6.191
   <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/wifi_speed.png"/>
 </div>
 
-Bluetooth 功能可通过 M.2 Key E 插槽实现。
+可通过 M.2 Key E 插槽使用蓝牙功能。
 
 <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/bluetooth.png"/>
@@ -473,20 +473,20 @@ Bluetooth 功能可通过 M.2 Key E 插槽实现。
 
 ## 以太网
 
-Mini J501 载板配备一个 1Gbps 和一个 10Gbps RJ45 以太网接口，用于高速有线网络连接。
+Mini J501 载板配备一个 1Gbps 和一个 10Gbps RJ45 以太网端口，可提供高速有线网络连接。
 
 <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethernet-real.png"/>
 </div>
 
-要测试以太网接口速度，请按如下方式使用 `iperf3`：
+要测试以太网端口速度，请按如下方式使用 `iperf3`：
 
 ```bash
 iperf3 -c <server_ip> -B <bind_ip>
 ```
 
 :::info
-`<server_ip>` 是 iperf3 服务器的 IP 地址。客户端将连接到该服务器执行带宽测试。
+`<server_ip>` 是 iperf3 服务器的 IP 地址。客户端将连接到该服务器以执行带宽测试。
 `<bind_ip>` 将指定的本地 IP 地址绑定为测试流量的源地址。
 :::
 
@@ -496,7 +496,7 @@ iperf3 -c <server_ip> -B <bind_ip>
 
 ## LED
 
-Mini J501 上有两个可控的 LED。下面演示如何将 LED 控制为 **绿色**、**红色** 或 **蓝色**。
+Mini J501 有两个可控制的 LED。下面演示如何控制 LED 显示**绿色**、**红色**或**蓝色**。
 
 <!-- <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/led.jpg"/>
@@ -530,11 +530,11 @@ LED 控制效果如下图所示：
 
 ## USB
 
-Mini J501 载板配备多种 USB 接口，包括 2 个 USB 3.2 Type-A 接口（10Gbps）、1 个 USB 3.0 Type-C 接口，以及 1 个用于设备模式/调试的 USB 2.0 Type-C 接口，提供多样化的连接选项。
+Mini J501 载板配备多种 USB 端口，包括 2 个 USB 3.2 Type-A 端口（10Gbps）、一个 USB 3.0 Type-C 端口，以及一个用于设备模式或调试的 USB 2.0 Type-C 端口，提供多样化的连接选项。
 
 ### USB-A 速度测试
 
-创建一个脚本来测试 USB 设备速度：
+创建脚本以测试 USB 设备速度：
 
 ```bash
 sudo vim test_usb
@@ -553,7 +553,7 @@ sudo dd if=/dev/$1 of=/dev/null bs=1000M count=2
 EOF
 ```
 
-使脚本具有可执行权限并进行测试： 
+赋予脚本执行权限并进行测试：
 
 ```bash
 sudo chmod +x test_usb
@@ -565,16 +565,16 @@ sudo chmod +x test_usb
 
 
 
-### USB 2.0 Type-C 接口
+### USB 2.0 Type-C 端口
 
-通过该串口，使用 USB-C 数据线，你可以在 PC 端监控输入和输出的调试信息。
+通过 USB-C 数据线使用此串口，您可以在 PC 端监控输入和输出的调试信息。
 
 <div align="center">
   <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/debug-port-real.png"/>
 </div>
 
 
-在你的 PC（不是 Jetson）上安装串口登录工具，并登录到 `/dev/ttyUSB0`（也可能是 `ttyUSB1`、2）：
+在您的 PC（而非 Jetson）上安装串口登录工具，并登录到 `/dev/ttyUSB0`（也可能是 `ttyUSB1` 或 2）：
 
 ```bash
 sudo apt update
@@ -582,7 +582,7 @@ sudo apt install screen
 screen /dev/ttyUSB0 115200
 ```
 
-然后你就可以通过另一台 Linux 主机上的串口控制 Jetson 的终端，如下所示：
+随后，您可以通过另一台 Linux 主机上的串口控制 Jetson 的终端，如下所示：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/login-usb.png"/>
@@ -593,17 +593,17 @@ screen /dev/ttyUSB0 115200
 
 reComputer Jetson Mini J501 配备：
 
-- 1x 4-Pin 风扇连接器（12V PWM）：兼容标准 12V PWM 风扇，并支持精确转速控制，非常适合高性能散热需求。
+- 1 个 4 针风扇连接器（12V PWM）：兼容标准 12V PWM 风扇，还支持精确调速，非常适合高性能散热需求。
 
 ### 硬件连接
 
-Mini J501 提供一个标准的 4 针风扇排针。
+Mini J501 提供一个用于风扇的标准 4 针排针。
 
 <div align="center">
   <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/fan0.png"/>
 </div>
 
-**Fan** 的数据手册原理图如下所示：
+**风扇**数据手册中的原理图如下所示：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/fan1.png"/>
@@ -616,12 +616,12 @@ Mini J501 提供一个标准的 4 针风扇排针。
 </div>
 
 :::note
-更多信息请查看[这里](https://docs.nvidia.com/jetson/archives/r35.4.1/DeveloperGuide/text/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html?highlight=fan#fan-profile-control)。
+有关更多信息，请查看[此处](https://docs.nvidia.com/jetson/archives/r35.4.1/DeveloperGuide/text/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html?highlight=fan#fan-profile-control)。
 :::
 
 ### 使用说明
 
-**创建脚本来设置风扇转速：**
+**创建脚本以设置风扇转速：**
 
 ```bash
 cat test_fanSpeedSet
@@ -638,45 +638,45 @@ echo $1 > /sys/devices/platform/pwm-fan/hwmon/hwmon1/pwm1
 ```
 
 
-此外，我们还可以使用 `jtop` 工具手动设置风扇转速。
+此外，我们可以使用 `jtop` 工具手动设置风扇转速。
 
 
 ## CAN
 
-CAN（控制器局域网，Controller Area Network）是一种可靠的车载总线标准，使微控制器和设备无需主机计算机即可相互通信。
+CAN（控制器局域网）是一种可靠的车载总线标准，使微控制器和设备无需主机即可相互通信。  
 
-Mini J501 提供了两个集成在 JST 4-pin（GH1.25）中的 CAN 接口。此外，这两个 CAN 接口**支持 CAN-FD**，CAN0 和 CAN1 如下所示：
+Mini J501 提供两个集成在 JST 4 针（GH1.25）接口中的 CAN 接口。此外，两个 CAN 接口均**支持 CAN-FD**，CAN0 和 CAN1 如下所示：
 
 <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can-real.png"/>
 </div>
 
-**CAN0** 和 **CAN1** 的引脚定义类似，接口示意图如下所示：
+**CAN0** 和 **CAN1** 的引脚定义类似，接口示意图如下：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can-jst.png"/>
 </div>
 
-**CAN0** 对应 **J6**，其引脚定义如下：
+**CAN0** 对应 **J6**，引脚定义如下：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can0-ds.png"/>
 </div>
 
-**CAN1** 对应 **J7**，其引脚定义如下：
+**CAN1** 对应 **J7**，引脚定义如下：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can1-ds.png"/>
 </div>
 
 ### CAN 通信
-本节将连接 Jetson 上的 CAN0 和 CAN1，演示如何在 `Classic CAN mode` 和 `CAN-FD mode` 下在 CAN0 与 CAN1 之间进行数据收发。
+本节将 Jetson 上的 CAN0 和 CAN1 连接起来，演示如何在 `Classic CAN mode` 和 `CAN-FD mode` 下在 CAN0 和 CAN1 之间发送和接收数据。
 
 <div align="center">
   <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/CAN-connect.png"/>
 </div>
 
-CAN0 和 CAN1 的终端电阻可以通过两个引脚进行控制：PAA.04 位于 gpiochip1 的 line4，PAA.07 位于 gpiochip1 的 line7。  
+CAN0 和 CAN1 的终端电阻可通过两个引脚控制：位于 gpiochip1 line4 的 PAA.04 和位于 gpiochip1 line7 的 PAA.07。  
 
 终端电阻控制遵循以下规则：  
 ```
@@ -711,9 +711,9 @@ sudo gpioset --mode=wait gpiochip1 7=1
 
 
 
-#### Classic CAN 模式
+#### 经典 CAN 模式
 
-创建 `test_can.sh`，用于在标准模式下测试 **CAN0** 与 **CAN1** 之间的数据收发：
+创建 `test_can.sh`，以测试标准模式下 **CAN0** 和 **CAN1** 之间的数据收发：
 
 ```bash
 touch test_can.sh
@@ -759,7 +759,7 @@ candump can0
 
 </details>
 
-**CAN0** 与 **CAN1** 之间的数据收发将完成：
+**CAN0** 和 **CAN1** 之间的数据收发将会完成：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can_normal.jpg"/>
@@ -768,16 +768,16 @@ candump can0
 
 #### CAN-FD 模式
 
-在 [datasheet](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_robotics_J401_datasheet.pdf) 中，你可以找到如下所示的 **CAN0/CAN1** 接口接线图：
+在[数据手册](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_robotics_J401_datasheet.pdf)中，可以找到如下所示的 **CAN0/CAN1** 接口接线图：
 
 
 <!-- <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/can1_datasheet.png"/>
 </div> -->
 
-<!-- Here we will demonstrate to you how to conduct data communication using the CAN1 interface, by utilizing the [USB to CAN Analyzer Adapter](https://www.seeedstudio.com/USB-CAN-Analyzer-p-2888.html). -->
+<!-- 这里将演示如何使用 [USB 转 CAN 分析仪适配器](https://www.seeedstudio.com/USB-CAN-Analyzer-p-2888.html)通过 CAN1 接口进行数据通信。 -->
 
-创建 `test_canfd.sh`，用于在 CAN-FD 模式下测试 CAN0 与 CAN1 之间的数据收发：
+创建 `test_canfd.sh`，以测试 CAN-FD 模式下 CAN0 和 CAN1 之间的数据收发：
 
 ```bash
 touch test_canfd.sh
@@ -831,7 +831,7 @@ cangen can1 -f
 
 </details>
 
-CAN0 与 CAN1 之间的数据收发将完成：
+CAN0 和 CAN1 之间的数据收发将会完成：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can-fd.jpg"/>
@@ -842,13 +842,13 @@ CAN0 与 CAN1 之间的数据收发将完成：
 
 ### GPI
 
-Mini J501 为 GPI 提供了一个标准的 6 针 JST 接口。
+Mini J501 提供一个用于 GPI 的标准 6 针 JST 接口。
 
 <div align="center">
   <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPI-real.png"/>
 </div>
 
-**GPI** 的数据手册原理图如下所示：
+数据手册中的 **GPI** 原理图如下：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPI-jst.png"/>
@@ -861,13 +861,13 @@ Mini J501 为 GPI 提供了一个标准的 6 针 JST 接口。
 </div>
 
 
-使能 **GPI 1** 到 **GPI 4** 以读取输入状态：
+启用 **GPI 1** 至 **GPI 4** 以读取输入状态：
 ```bash
 sudo gpioset --mode=wait 0 131=0
 ```
 
 
-要读取 **GPI 1** 到 **GPI 4** 的输入，请参考以下命令：
+要读取 **GPI 1** 至 **GPI 4** 的输入，请参考以下命令：
 ```bash
 sudo gpioget 0 96  #read the input of GPI 1
 sudo gpioget 0 104 #read the input of GPI 2
@@ -875,18 +875,18 @@ sudo gpioget 0 86  #read the input of GPI 3
 sudo gpioget 0 83  #read the input of GPI 4
 ```
 
-当读取为高电平时，将返回 1；当读取为低电平时，将返回 0。
+读取到高电平时返回 1；读取到低电平时返回 0。
 
 ### GPO
 
-Mini J501 为 GPO 提供了一个标准的 6 针 JST 接口。
+Mini J501 提供一个用于 GPO 的标准 6 针 JST 接口。
 
 <div align="center">
   <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPO-real.png"/>
 </div>
 
 
-**GPO** 的数据手册原理图如下所示：
+数据手册中的 **GPO** 原理图如下：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPO-jst.png"/>
@@ -898,13 +898,13 @@ Mini J501 为 GPO 提供了一个标准的 6 针 JST 接口。
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPO-ds.png"/>
 </div>
 
-使能 **GPO 1** 到 **GPO 4** 以输出状态：
+启用 **GPO 1** 至 **GPO 4** 以输出状态：
 ```bash
 sudo gpioset --mode=wait 0 79=1
 ```
 
 
-要设置 **GPO 1** 到 **GPO 4** 的输出，请参考以下命令：
+要设置 **GPO 1** 至 **GPO 4** 的输出，请参考以下命令：
 
 ```bash
 sudo gpioset --mode=wait 0 110=1  #set output of GPO 1 to high voltag
@@ -922,17 +922,17 @@ sudo gpioset --mode=wait 0 113=1  #set output of GPO 4 to low voltag
 
 ## UART
 
-Mini J501 为 UART 串口通信提供了一个标准的 6 针 JST 接口。
-UART 和 GPO 使用相同的 JST 接口。该接口默认具有 GPO 功能。**如果你需要切换为 UART 功能，必须指向新的设备树并重启设备，变更才会生效。**
+Mini J501 提供一个用于 UART 串行通信的标准 6 针 JST 接口。
+UART 和 GPO 使用同一个 JST 接口。该接口默认为 GPO 功能。**如果需要切换到 UART 功能，必须指定新的设备树并重启设备，才能使更改生效。**
 
 
-对于 **UART** 通信，请按照以下接线方式进行。这里我们以 USB 转 TTL 工具为例。
+进行 **UART** 通信时，请按照以下方式接线。这里以 USB 转 TTL 工具为例。
 
 <div align="center">
   <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/uart-real.png"/>
 </div>
 
-**UART** 的数据手册原理图如下所示：
+数据手册中的 **UART** 原理图如下：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPO-jst.png"/>
@@ -947,10 +947,10 @@ UART 和 GPO 使用相同的 JST 接口。该接口默认具有 GPO 功能。**�
 
 
 :::warning
-UART 和 GPO 共享同一个物理接口。默认情况下，该接口作为 GPO 使用。如果你需要切换为 UART，请参考本节内容。
+UART 和 GPO 共用同一个物理接口。默认情况下，该接口用作 GPO。如果需要切换到 UART，请参考本节内容。
 :::
 
-对于不同的模组，你需要下载对应的设备树文件。
+对于不同的模块，需要下载对应的设备树文件。
 
 AGX Orin 32G 的 `.dtb` 下载链接：  
 [https://files.seeedstudio.com/wiki/recomputer-j501-mini/tegra234-j501x-0000%2Bp3701-0004-recomputer-mini.dtb](https://files.seeedstudio.com/wiki/recomputer-j501-mini/tegra234-j501x-0000%2Bp3701-0004-recomputer-mini.dtb)  
@@ -967,14 +967,14 @@ sudo cp tegra234-j501x-0000%2Bp3701-0004-recomputer-mini.dtb /boot/
 sudo cp tegra234-j501x-0000%2Bp3701-0005-recomputer-mini.dtb /boot/
 ```
 
-备份并修改 `/boot/extlinux/extlinux.conf`，添加一行指向新的 `.dtb` 文件：
+备份并修改 `/boot/extlinux/extlinux.conf`，添加一行以指向新的 `.dtb` 文件：
 
 ```bash
 sudo cp /boot/extlinux/extlinux.conf /boot/extlinux/extlinux.conf.bak
 sudo vim /boot/extlinux/extlinux.conf
 ```
 
-根据你使用的设备树文件名，在 `extlinux.conf` 中添加一行 `FDT=/your_path`。以 AGX Orin 32G 为例：
+根据所使用的设备树文件名，在 `extlinux.conf` 中添加一行 `FDT=/your_path`。以 AGX Orin 32G 为例：
 
 ```python
 LABEL primary
@@ -988,7 +988,7 @@ LABEL primary
 </div>
 
 
-6 针 JST 排针 **UART** 在 Jetson 上映射为 `/dev/ttyTHS1`。你可以使用 `minicom` 查看串口数据的收发情况：
+6 针 JST **UART** 接口在 Jetson 上映射为 `/dev/ttyTHS1`。可以使用 `minicom` 查看串口数据的收发情况：
 
 ```bash
 sudo apt install minicom
@@ -998,17 +998,17 @@ sudo minicom -D /dev/ttyTHS1
 
 ## RS485
 
-RS485 接口提供了一个稳健且抗噪的差分通信通道，常用于工业环境。它支持长距离、多点串行通信，非常适合连接传感器、电机控制器、PLC 以及其他工业设备。 
+RS485 接口提供稳定且抗干扰的差分通信通道，常用于工业环境。它支持长距离、多点串行通信，非常适合连接传感器、电机控制器、PLC 和其他工业设备。 
 
 ### 硬件连接
 
-Mini J501 为 RS485 提供了一个 JST 4 针（GH 1.25）排针。
+Mini J501 提供一个用于 RS485 的 JST 4 针（GH 1.25）接口。
 
 <div align="center">
   <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/485-real.png"/>
 </div>
 
-**RS485** 规格书中的原理图如下所示：
+**RS485** 数据手册中的原理图如下所示：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/485-jst.png"/>
@@ -1023,7 +1023,7 @@ Mini J501 为 RS485 提供了一个 JST 4 针（GH 1.25）排针。
 
 
 ### 使用说明
-参考以下命令以启用 **RS485** 接口：
+参考以下命令启用 **RS485** 接口：
 
 ```bash
 sudo gpioset --mode=wait 1 9=0  # Enable 120R resistance
@@ -1032,14 +1032,14 @@ sudo gpioset --mode=wait 0 126=0 # Enable RS485
 ```
 
 
-**RS485** 接口在 Jetson 上映射为 `/dev/ttyTHS4`。你可以使用 `cutecom` 与 PC 一起测试串口数据的收发：
+**RS485** 接口在 Jetson 上映射为 `/dev/ttyTHS4`。可以使用 `cutecom` 与 PC 测试串口数据的收发：
 
 ```bash
 sudo apt install cutecom
 sudo cutecom
 ```
 
-选择 `/dev/ttyTHS4`，将 Jetson 和 PC 的波特率都设置为 9600，并通过 RS485 转 USB 模块连接 Jetson 和 PC。
+选择 `/dev/ttyTHS4`，将 Jetson 和 PC 的波特率均设置为 9600，并通过 RS485 转 USB 模块连接 Jetson 和 PC。
 串口数据收发效果如下图所示：
 
 <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '5px' }}>
@@ -1049,17 +1049,17 @@ sudo cutecom
 
 ## I2S
 
-I2S 接口提供了一个数字音频通信总线，用于在设备之间传输立体声音频数据。Mini J501 支持标准 I2S 信号，可为语音交互、声源定位和实时音频处理等应用提供高质量、低延迟的音频输入和输出。
+I2S 接口提供数字音频通信总线，用于在设备之间传输立体声音频数据。Mini J501 支持标准 I2S 信号，可为语音交互、声源定位和实时音频处理等应用提供高质量、低延迟的音频输入和输出。
 
 ### 硬件连接
-Mini J501 为 **I2S** 提供了 1 个 JST 5 针连接器（GH 1.25）。
+Mini J501 提供一个用于 **I2S** 的 JST 5 针连接器（GH 1.25）。
 
 <div align="center">
   <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/I2S-real.png"/>
 </div>
 
 
-**I2S** 规格书中的原理图如下所示：
+**I2S** 数据手册中的原理图如下所示：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/i2s-jst.png"/>
@@ -1081,12 +1081,12 @@ Mini J501 为 **I2S** 提供了 1 个 JST 5 针连接器（GH 1.25）。
 sudo python /opt/nvidia/jetson-io/jetson-io.py
 ```
 
-然后参考下面四个步骤启用 I2S 接口：
+然后，参考以下四个步骤启用 I2S 接口：
 
-- step1：选择 **Jetson 40-pin header** 选项  
-- step2：选择 **Configure header pins manually**  
-- step3：选择 `i2s2`；选择后会被标记为 `[*]`  
-- step4：保存设置并重启 Jetson  
+- 步骤 1：选择 **Jetson 40-pin header** 选项  
+- 步骤 2：选择 **Configure header pins manually**  
+- 步骤 3：选择 `i2s2`；选中后会显示 `[*]` 标记  
+- 步骤 4：保存设置并重启 Jetson  
 
 <div style={{ 
   display: 'grid', 
@@ -1107,7 +1107,7 @@ sudo python /opt/nvidia/jetson-io/jetson-io.py
       color: 'white',
       borderRadius: '4px',
       fontSize: '12px'
-    }}>Step 1</div>
+    }}>步骤 1</div>
     <img src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/1-i2s.png" 
          alt="Step 1" 
          height={300} 
@@ -1126,7 +1126,7 @@ sudo python /opt/nvidia/jetson-io/jetson-io.py
       color: 'white',
       borderRadius: '4px',
       fontSize: '12px'
-    }}>Step 3</div>
+    }}>步骤 3</div>
     <img src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/3-i2s.png" 
          alt="Step 3" 
          height={300} 
@@ -1145,7 +1145,7 @@ sudo python /opt/nvidia/jetson-io/jetson-io.py
       color: 'white',
       borderRadius: '4px',
       fontSize: '12px'
-    }}>Step 2</div>
+    }}>步骤 2</div>
     <img src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-i2s.png" 
          alt="Step 2" 
          height={500} 
@@ -1164,7 +1164,7 @@ sudo python /opt/nvidia/jetson-io/jetson-io.py
       color: 'white',
       borderRadius: '4px',
       fontSize: '12px'
-    }}>Step 4</div>
+    }}>步骤 4</div>
     <img src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/4-i2s.png" 
          alt="Step 4" 
          height={460} 
@@ -1175,24 +1175,24 @@ sudo python /opt/nvidia/jetson-io/jetson-io.py
 </div>
 
 
-启用 **I2S** 后，本节将演示如何使用 I2S 驱动双声道扬声器。首先在终端中输入以下命令：
+启用 **I2S** 后，本节将演示如何使用 I2S 驱动双声道扬声器。首先，在终端中输入以下命令：
 
 ```bash
 amixer -c APE cset name="I2S2 Mux" "ADMAIF1" # Speaker
 ```
 
-如果你使用的是麦克风：
+如果使用麦克风：
 ```bash
 amixer -c APE cset name="ADMAIF2 Mux" "I2S2" # Microphone
 ```
 
-参考下面的命令驱动扬声器，其中 `-c` 需要根据你使用的扬声器声道数进行修改：
+参考以下命令驱动扬声器，其中 `-c` 应改为所使用扬声器的声道数：
 
 ```bash
 speaker-test -t sine -f 440 -c 2
 ```
 
-当扬声器正常驱动时，你可以在终端中看到输出，如下图所示。
+扬声器正常工作时，可以在终端中看到输出，如下图所示。
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/i2s-speaker.png"/>
@@ -1201,13 +1201,13 @@ speaker-test -t sine -f 440 -c 2
 ## RTC
 
 
-Mini J501 为 **RTC**（3V）提供了一个标准 2 针排针。
+Mini J501 提供一个用于 **RTC**（3V）的标准 2 针接口。
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/rtc0.png"/>
 </div>
 
-**RTC** 规格书中的原理图如下所示：
+**RTC** 数据手册中的原理图如下所示：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/rtc1.png"/>
@@ -1221,27 +1221,27 @@ Mini J501 为 **RTC**（3V）提供了一个标准 2 针排针。
 
 
 
-插入外接电池后，你可以在终端中查看 `rtc0`（主 RTC，对应板载电池）的工作状态：
+接入外部电池后，可以在终端中检查 `rtc0`（主 RTC，对应板载电池）的运行状态：
 
 ```bash
 cat /sys/class/rtc/rtc0/power/runtime_status
 ```
 
 
-## 扩展端口 - GMSL
+## 扩展接口 - GMSL
 
-Mini J501 载板配备了用于 GMSL 扩展板的摄像头扩展排针。它可以同时连接并运行四个 GMSL 摄像头。
+Mini J501 载板配有用于 GMSL 扩展板的摄像头扩展接口，可同时连接并运行四个 GMSL 摄像头。
 
 ### 硬件连接
 
-下面是 Mini J501 载板 GMSL 摄像头扩展板的连接插槽（你需要提前准备好扩展板）：
+以下是 Mini J501 载板上的 GMSL 摄像头扩展板连接插槽（需要提前准备扩展板）：
 
 <div align="center">
   <img width="450" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/gmsl-real1.png"/>
   <img width="450" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/gmsl-real2.png"/>
 </div>
 
-以下是我们已经支持的 GMSL 摄像头型号：
+以下是目前已支持的 GMSL 摄像头型号：
 
 - [SG3S-ISX031C-GMSL2F](https://www.seeedstudio.com/SG3S-ISX031C-GMSL2F-p-6245.html)
 - SG2-AR0233C-5200-G2A
@@ -1251,7 +1251,7 @@ Mini J501 载板配备了用于 GMSL 扩展板的摄像头扩展排针。它可�
 ### 使用说明
 
 :::note
-在启用 GMSL 功能之前，请确保你已经安装了带有 GMSL 扩展板驱动的 JetPack 版本。
+启用 GMSL 功能之前，请确保已安装包含 GMSL 扩展板驱动程序的 JetPack 版本。
 :::
 
 ### 配置 Jetson IO 文件
@@ -1269,10 +1269,10 @@ sudo /opt/nvidia/jetson-io/jetson-io.py
 </div>
 
 :::note
-一共有三个 overlay 文件，分别是 Seeed GMSL 1X4 3G、Seeed GMSL 1X4 6G、Seeed GMSL 1X4 和 Orbbec Gemini 335Lg。它们分别对应 SG3S 的 3G 摄像头、SG2 和 SG8S 的 6G 摄像头以及 Orbbec 的摄像头。如图 3 所示，请根据你的摄像头型号配置 io 文件。
+共有三个覆盖文件，分别为 Seeed GMSL 1X4 3G、Seeed GMSL 1X4 6G、Seeed GMSL 1X4 和 Orbbec Gemini 335Lg。它们分别对应 SG3S 的 3G 摄像头、SG2 和 SG8S 的 6G 摄像头以及 Orbbec 的摄像头。如图 3 所示，请根据摄像头型号配置 IO 文件。
 :::
 
-**step 2.** 安装视频接口配置工具。
+**步骤 2.** 安装视频接口配置工具。
 
 ```bash
 sudo apt update
@@ -1290,19 +1290,19 @@ cd OrbbecViewer_v2.4.8_202507031357_a1355db_linux_aarch64
 ./OrbbecViewer
 ```
 
-The first time you turn it on, you might need to update the firmware.
+首次开机时，您可能需要更新固件。
 <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/update.png"/>
 </div>
 
-打开数据流后，你可以查看来自摄像头的视频。
+打开数据流后，您可以查看摄像头的视频。
 <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/g_camera.png"/>
 </div> -->
 
-### 使用 SGxxx 系列的摄像头
+### 使用 SGxxx 系列摄像头
 
-**步骤 1.** 为串行器和解串器设置通道格式。图中的接口编号对应串行器/解串器编号。
+**步骤 1.** 设置串行器和解串器的通道格式。图中的接口编号与串行器/解串器编号相对应。
 
 <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/gmsl-Interface.png"/>
@@ -1329,14 +1329,14 @@ The first time you turn it on, you might need to update the firmware.
 ```
 
 :::note
-`ser_0_ch_0` 是解码器的第一个通道，`des_ch_0` 是第一路摄像头上的串行器，其它通道同理。如果连接的摄像头分辨率不同，那么这里的配置将基于摄像头的实际格式。
-每次设备重启时，我们都需要为串行器和解串器设置通道格式。
+`ser_0_ch_0` 是解码器的第一个通道，`des_ch_0` 是第一个摄像头上的串行器，其他通道以此类推。如果连接的摄像头分辨率不同，则此处应根据摄像头的实际格式进行配置。
+每次设备重启后，都需要设置串行器和解串器的通道格式。
 :::
 
 **步骤 2.** 设置摄像头的分辨率。
 
 :::info
-这里我们演示如何配置不同型号和分辨率的摄像头。
+这里演示如何配置不同型号和分辨率的摄像头。
 :::
 
 ```bash
@@ -1347,7 +1347,7 @@ v4l2-ctl -V --set-fmt-video=width=3840,height=2160 -c sensor_mode=2  -d /dev/vid
 ```
 
 :::note
-`--set-fmt-video` 后面跟的是分辨率，该分辨率是根据所连接的摄像头来选择的。sensor_mode 也会相应选择。目前有三个 sensor_mode 选项，每个选项对应一种不同的分辨率。
+`--set-fmt-video` 使用根据所连接摄像头选择的分辨率。sensor_mode 也应相应选择。目前有三个 sensor_mode 选项，分别对应不同的分辨率。
 
 - sensor_mode=0 -------> YUYV8_1X16/1920x1536
 - sensor_mode=1 -------> YUYV8_1X16/1920x1080
@@ -1387,13 +1387,13 @@ Mini J501 配备了一个 HDMI 接口，用于高分辨率显示输出。
 
 - [reComputer Mini J501 载板原理图](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_mini_J501_datasheet.pdf)
 
-<!-- - [reComputer Mini J501 Carrier Board Datasheet]() -->
+<!-- - [reComputer Mini J501 载板数据手册]() -->
 
 - [Seeed 的 L4T 源代码](https://github.com/Seeed-Studio/Linux_for_Tegra)
 
 ## 技术支持与产品讨论
 
-感谢你选择我们的产品！我们将为你提供多种支持，以确保你在使用我们产品时拥有尽可能顺畅的体验。我们提供多种沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们致力于为您提供多种支持，确保您尽可能顺畅地使用我们的产品。我们提供多个沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

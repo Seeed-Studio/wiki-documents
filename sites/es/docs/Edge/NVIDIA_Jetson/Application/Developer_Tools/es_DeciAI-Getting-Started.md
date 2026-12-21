@@ -2,7 +2,7 @@
 description: Optimizar modelo de IA con Deci en dispositivos NVIDIA Jetson
 title: Primeros pasos con Deci
 tags:
-  - AI model optimize
+  - Optimización de modelos de IA
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /DeciAI-Getting-Started
 last_update:

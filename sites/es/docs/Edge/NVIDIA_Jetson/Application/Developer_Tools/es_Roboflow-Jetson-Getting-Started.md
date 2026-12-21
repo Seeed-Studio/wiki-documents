@@ -2,9 +2,9 @@
 description: Comenzando con Roboflow en Dispositivos NVIDIA Jetson
 title: Comenzando con Roboflow
 tags:
-  - Data Label
-  - AI model train
-  - AI model deploy
+  - Etiquetado de datos
+  - Entrenamiento de modelos de IA
+  - Despliegue de modelos de IA
   - Roboflow
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Roboflow-Jetson-Getting-Started

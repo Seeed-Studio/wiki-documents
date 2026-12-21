@@ -2,9 +2,9 @@
 description: Hard Hat Detection - データラベル、AIモデル訓練、NVIDIA Jetson上でのEdge ImpulseによるAIモデルデプロイ
 title: Edge Impulseを始める
 tags:
-  - Data Label
-  - AI model train
-  - AI model deploy
+  - データラベリング
+  - AIモデルのトレーニング
+  - AIモデルのデプロイ
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /HardHat
 sku: 110061402,110061483

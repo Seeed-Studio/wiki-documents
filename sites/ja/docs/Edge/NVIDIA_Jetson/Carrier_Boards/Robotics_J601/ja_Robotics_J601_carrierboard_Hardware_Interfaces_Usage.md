@@ -5,7 +5,7 @@ tags:
   - J601-Robotics キャリアボード
   - Jetson
   - AGX Thor
-  - Robotics
+  - ロボティクス
   - インターフェースの使い方
   - インターフェース
   - ハードウェア

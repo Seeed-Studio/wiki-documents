@@ -4,10 +4,10 @@ title: Primeiros passos com o reComputer Classic J501
 tags:
   - reComputer Classic J501
   - Seeed AGX Orin Dev Kit
-  - Flash Jetpack
-  - Interfaces Usage
+  - Gravação do JetPack
+  - Uso das interfaces
   - Jetson AGX Orin
-  - Embodied AI
+  - IA incorporada
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/100006184-gallery_img_1.jpg
 slug: /ai_robotics_seeed_agx_orin_dev_kit_getting_started
 sku: 100003716,100006184

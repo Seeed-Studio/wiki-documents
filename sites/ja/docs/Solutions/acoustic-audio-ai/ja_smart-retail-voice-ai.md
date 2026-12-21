@@ -19,7 +19,7 @@ last_update:
   date: 12/04/2025
   author: Spencer
 tags:
-  - smart-retail
+  - スマート小売
 createdAt: '2025-12-03'
 updatedAt: '2025-12-10'
 url: https://wiki.seeedstudio.com/ja/solutions/smart-retail-voice-ai-solution-1/

@@ -776,31 +776,38 @@ ENABLED_JOINTS = ["joint1"]  # Enable only joint1
 
 ## Hand-guided damping and spring return
 
-In Demo 11, push the B601-RS handle at two different speeds to feel how damping resists motion. In Demo 12, move the handle a short distance from its starting pose and hold it there. You can feel it pull back toward that pose even after you stop moving.
+In Demo 11, you can feel damping resist motion as you push the handle faster. In Demo 12, the handle pulls toward a reference pose even when you hold it still away from that pose. **You set the reference pose when you enable impedance.**
 
 :::caution Before enabling the arm
-Complete the CAN setup and zero calibration described earlier. Close any other motor control programs and empty the gripper. Clear space for both the hand-guided motion and the return to zero. Have a support ready at the zero position. Support the arm before starting either demo and stay ready to take its weight throughout the exercise.
+Complete the CAN setup and zero calibration described earlier. Close any other motor control programs and use the stock gripper with no payload. Clear space for both the hand-guided motion and the return to zero. Have a support ready at the zero position. Support the arm before starting either demo and stay ready to take its weight throughout the exercise.
+
+**Both demos start in `OFF` with the motors enabled. Gravity compensation and baseline damping on J3 and J4 remain active.** If the terminal shows `启动暂停` (startup paused), support the arm and keep it still. Clear the return path, then type `q` and press Enter.
 :::
 
-Both demos use `can0` by default. If the arm is connected to `can1`, append `--channel can1` to the launch command.
+Run one demo at a time from an interactive Linux terminal in the repository root. Both demos use `can0` by default. For `can1`, append `--channel can1` to the launch command.
+
+The tuning panel opens in English by default. Click **中文** in the upper right to switch to Chinese. You can also type `on`, `off` or `q` in **the terminal running the script** and press Enter. For terminal-only operation, append `--no-ui` to the launch command.
+
+To check the configuration offline first, append `--dry-run` to the launch command. The program prints the model path, estimated gravity torque at zero and control settings, then exits without connecting to CAN. Both demos load `calibration/rs/default.urdf` if present. Otherwise, they use the bundled `ReBot_Arm_RS_121.urdf` model fitted from 121 poses.
 
 <div className="rebot-step-flow">
 <section className="rebot-step-item rebot-step-item--caution">
 <span className="rebot-step-number">11</span>
 <div className="rebot-step-content">
-<h4>Compare resistance at two speeds</h4>
+<h4>Compare hand guidance with damping on and off</h4>
 <p className="rebot-step-label">Demo 11 · 11_rs_hand_guided_damping.py</p>
 
-Hold the handle steady and run this command to start hand guidance.
+**Demo 11 starts with Cartesian damping off (`OFF`).** Hold the handle steady and run this command.
 
 ```bash
 .venv/bin/python example/11_rs_hand_guided_damping.py
 ```
 
-1. Wait for `手动拖动已就绪` (ready for hand guidance) and `ON`. Slowly push the handle a short distance. Stop, then repeat the motion a little faster in the same direction.
-2. Compare what you feel with the end-effector speed (m/s) and maximum additional damping torque (N·m) in the terminal. You should feel more resistance at the higher speed. When the arm is still, the additional damping torque should drop close to zero.
-3. With the arm still, type `off` in the running terminal and press Enter. Repeat the motion to feel the resistance with gravity compensation alone. Stop, type `on` and press Enter to restore damping.
-4. Follow [Return to zero and exit](#return-to-zero-and-exit). Wait for the program to exit before starting Demo 12.
+1. **Try `OFF` first.** Wait for `手动拖动已就绪` (ready for hand guidance) and `阻尼 OFF` (damping off). Slowly push the handle a short distance and notice the resistance. Move it back and hold it still.
+2. **Type `on` and press Enter to enable damping.** You can also click **Enable damping**. Once you see `ON`, repeat the motion in the same direction, at about the same speed and over the same distance. You should feel more resistance.
+3. **Compare two speeds with damping `ON`.** Stop, then repeat the motion a little faster. Watch the end-effector speed (m/s) and maximum additional damping torque (N·m) in the terminal. Resistance usually increases with speed. Once you stop, the additional damping torque should drop close to zero.
+4. **With the arm still, type `off` and press Enter to disable damping.** You can also click **Disable damping**. Repeat the motion to feel the difference. Gravity compensation and baseline damping on J3 and J4 remain active. You can switch between `on` and `off` as often as you like while the arm is still.
+5. Follow [Return to zero and exit](#return-to-zero-and-exit). Wait for the program to exit before starting Demo 12.
 
 </div>
 </section>
@@ -810,18 +817,19 @@ Hold the handle steady and run this command to start hand guidance.
 <h4>Feel the handle pull back toward a reference pose</h4>
 <p className="rebot-step-label">Demo 12 · 12_rs_cartesian_impedance.py</p>
 
-Hold the handle steady within the joint limits, with room to move in all directions. Run this command in a terminal on your Linux desktop to open the impedance control panel.
+**Demo 12 starts with impedance off (`OFF`).** Once enabled, it uses effective-mass damping at the end effector (`mass`, damping ratio 0.8) and springs on all six joints by default. Hold the handle steady and run this command. To try end-effector impedance alone, append `--no-joint-impedance`.
 
 ```bash
-.venv/bin/python example/12_rs_cartesian_impedance.py --ui
+.venv/bin/python example/12_rs_cartesian_impedance.py
 ```
 
-1. Wait for `已将当前末端位置和姿态设为弹簧参考` (spring reference set) and `手动拖动已就绪` (ready for hand guidance). Note the position and orientation of the handle. Together they form the reference pose.
-2. Slowly move the handle a short distance without turning it, then hold it still. You should still feel a pull toward the starting position. In the terminal, `参考偏差` shows the distance from the reference in millimeters and the orientation error in degrees.
-3. Gradually ease off your push while staying ready to support the arm. Watch whether the handle moves toward the reference and the distance reading decreases. If `已达力矩限幅` (torque limit reached) stays on, try a shorter movement next time.
-4. To choose a new reference, stop moving, type `off` and press Enter. Support the handle as you move it to the new pose. Hold it still, type `on` and press Enter. Push gently again to feel the pull toward the new reference.
+1. **Choose a reference pose while impedance is `OFF`.** Wait for `手动拖动已就绪` (ready for hand guidance) and `OFF`. Move the handle to a position within the joint limits with room to move in all directions. Set the orientation and hold the handle still.
+2. **Type `on` and press Enter to enable impedance.** You can also click **Enable impedance**. When the state changes to `ON`, the program records the current position and orientation as the reference pose. By default, it also records the six joint angles as references.
+3. Slowly move the handle a short distance without turning it, then hold it still. You should still feel a pull toward the reference. In the terminal, `参考偏差` shows the distance from the reference in millimeters and the orientation error in degrees.
+4. Gradually ease off your push while staying ready to support the arm. Watch whether the handle moves toward the reference and the distance reading decreases. If `已达力矩限幅` (torque limit reached) stays on, try a shorter movement next time.
+5. **With the arm still, type `off` and press Enter to disable impedance.** The spring force should disappear. Support the handle as you move it to a new pose. Hold it still, type `on` and press Enter. Push gently again to feel the pull toward the new reference.
 
-The control panel shows pose error and torque-limit status in real time. To compare several returns after exiting, open the CSV file matching `logs/rs_cartesian_impedance_*.csv` and check `position_error_mm` and `orientation_error_deg`.
+To compare returns at the same reference pose, click **Disable joint springs** or **Enable joint springs** while impedance is `ON` and the arm is still. As you ease off, a helper can click **Mark release** or type `release`. This only marks the time in the log. After exiting, open `logs/rs_cartesian_impedance_*.csv` and compare `position_error_mm` and `orientation_error_deg` after each row with `release_mark=1`.
 
 </div>
 </section>
@@ -829,7 +837,7 @@ The control panel shows pose error and torque-limit status in real time. To comp
 
 ### Return to zero and exit
 
-For either demo, bring the handle to a stop and check that the return path is clear. Type `q` in the running terminal and press Enter. All six joints will move back to their calibrated zero positions. When prompted, take the weight of the arm or rest it on its support. Wait while the program gradually reduces torque, disables the motors and exits. Pressing `Ctrl+C` once during hand guidance also requests a return to zero. Pressing it again during the return or torque ramp-down interrupts the sequence and attempts to disable the motors.
+Both demos drive all six joints back to their calibrated zero positions on normal exit. Bring the handle to a stop and check that the return path is clear. Click **Home and exit** or type `q` and press Enter. **Closing the tuning panel also requests a return to zero.** When prompted, take the weight of the arm or rest it on its support. Wait while the program gradually reduces torque, disables the motors and exits. Pressing `Ctrl+C` once during hand guidance also requests a return to zero. Pressing it again during the return or torque ramp-down interrupts the sequence and attempts to disable the motors.
 
 ---
 

@@ -2,7 +2,7 @@
 description: "Interfaces de la carrier board J601: GMSL, USB, CAN, M.2 y pines de 40 contactos, nombres de dispositivos en Linux y comprobaciones por puerto, además de la instalación del disipador."
 title: Hardware e I/O de reComputer Robotics J601
 tags:
-  - Carrier board J601-Robotics
+  - Placa portadora J601-Robotics
   - Jetson
   - AGX Thor
   - Robótica

@@ -2,7 +2,7 @@
 description: A203E Mini PCにJetpackをフラッシュする
 title: A203E Mini PC
 tags:
-  - Mini PC Jetpack Flash
+  - Mini PCへのJetPackの書き込み
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_A203E_Flash_System
 last_update:
