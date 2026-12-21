@@ -142,12 +142,12 @@ Connect the kit to a computer or USB power adapter using a USB Type-C cable.
 **Step 2. Turn On the Battery Switch**
 Turn the battery switch to the ON position to power on the kit. The power indicator LED will light up green, and the screen will refresh to display the welcome image.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/07_power_on.png" style={{width:300,height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/07_power_on.webp" style={{width:300,height:'auto'}}/></div>
 
 **Step 3. Enter Network Configuration Mode**
 After the welcome image, the screen will automatically refresh to show the Network Configuration interface. This indicates the device is ready to connect to Wi-Fi.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/08_net_config.png" style={{width:300,height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/08_net_config.webp" style={{width:300,height:'auto'}}/></div>
 
 ### Network Configuration
 
@@ -183,7 +183,7 @@ Once finished, click "Apply" button at the top right corner, and then select the
 **Step 9. Verify on the device**
 After the refresh finishes, press **KEY1** to force a refresh of the current page. If your interface contains multiple pages, use **KEY2** to switch to the next page and **KEY3** to switch to the previous page.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/15_result.png" style={{width:300, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/15_result.webp" style={{width:300, height:'auto'}}/></div>
 
 ## Getting Started with Arduino
 
