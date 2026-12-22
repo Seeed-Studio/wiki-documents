@@ -73,13 +73,13 @@ O reComputer R1125-10 atualmente não oferece suporte ao módulo Zigbee mini-PCI
 - [Sonoff Zigbee 3.0 USB Dongle Plus（ZBDongle-E）](https://www.seeedstudio.com/sonoff-zigbee-usb-dongle-plus-p-5510.html)
 - [reComputer R1100 Getting Started](https://wiki.seeedstudio.com/pt-br/recomputer_r1100_intro/)
 
-### O reComputer ER1124-10 pode ser substituído diretamente por um módulo Laird/Ezurio BL654 (Nordic nRF52840) e conectado a uma antena externa? {#er1124-10-laird-bl654-replacement}
+### O reComputer R1124-10 pode ser substituído diretamente por um módulo Laird/Ezurio BL654 (Nordic nRF52840) e conectado a uma antena externa? {#r1124-10-laird-bl654-replacement}
 
-**Aplica-se a:** série reComputer R11xx (reComputer ER1124-10 como exemplo), para casos que precisam substituir o Bluetooth on-board por um Laird/Ezurio BL654 ou usar uma antena externa
+**Aplica-se a:** série reComputer R11xx (reComputer R1124-10 como exemplo), para casos que precisam substituir o Bluetooth on-board por um Laird/Ezurio BL654 ou usar uma antena externa
 
 **Última verificação:** 2026-11-01
 
-O Laird/Ezurio BL654 não pode substituir diretamente o Bluetooth on-board do reComputer ER1124-10. O Raspberry Pi CM4 usado nessa placa já integra Bluetooth nativamente, e o BL654 não pode assumir o lugar do Bluetooth on-board do CM4. Se o BL654 e uma antena externa forem obrigatórios, o BL654 só pode ser projetado como um módulo externo separado. Atualmente não há módulo externo BL654 nem solução de compatibilidade de antena externa que a Seeed tenha verificado para o ER1124-10, portanto isso não pode ser tratado como uma opção de upgrade que a Seeed fornece ou garante ser compatível. Antes de implementá-lo, você precisa confirmar as interfaces de placa disponíveis, o método de conexão do módulo, o suporte de driver, a alimentação e o layout da antena, e concluir toda a verificação de comunicação e RF.
+O Laird/Ezurio BL654 não pode substituir diretamente o Bluetooth on-board do reComputer R1124-10. O Raspberry Pi CM4 usado nessa placa já integra Bluetooth nativamente, e o BL654 não pode assumir o lugar do Bluetooth on-board do CM4. Se o BL654 e uma antena externa forem obrigatórios, o BL654 só pode ser projetado como um módulo externo separado. Atualmente não há módulo externo BL654 nem solução de compatibilidade de antena externa que a Seeed tenha verificado para o R1124-10, portanto isso não pode ser tratado como uma opção de upgrade que a Seeed fornece ou garante ser compatível. Antes de implementá-lo, você precisa confirmar as interfaces de placa disponíveis, o método de conexão do módulo, o suporte de driver, a alimentação e o layout da antena, e concluir toda a verificação de comunicação e RF.
 
 **Referências:**
 
@@ -136,13 +136,13 @@ Sim, mas o módulo não é vendido como item avulso; você precisa atender ao re
 
 - [reComputer R1000 Getting Started](https://wiki.seeedstudio.com/pt-br/recomputer_r/)
 
-### Há espaço no R1025-10 para instalar o Seeed PoE add-on e o Seeed SuperCAP UPS Module (LTC3350) ao mesmo tempo? {#r1025-10-poe-ups-fit}
+### Há espaço no R1025-10 para instalar o Seeed PoE add-on e o UPS Module ao mesmo tempo? {#r1025-10-poe-ups-fit}
 
-**Aplica-se a:** série reComputer R10xx (reComputer R1025-10 como exemplo), para casos que precisam do Seeed PoE add-on e do Seeed SuperCAP UPS Module (LTC3350) instalados ao mesmo tempo
+**Aplica-se a:** série reComputer R10xx (reComputer R1025-10 como exemplo), para casos que precisam do Seeed PoE add-on e do UPS Module instalados ao mesmo tempo
 
 **Última verificação:** 2026-11-01
 
-Sim, o R1025-10 pode receber o Seeed PoE add-on e o Seeed SuperCAP UPS Module (LTC3350) ao mesmo tempo. Para a instalação exata, consulte a seção "assemble-ups-and-poe-module" do guia de montagem do reComputer R1000: https://wiki.seeedstudio.com/pt-br/recomputer_r1000_assembly_guide/ .
+Sim, o R1025-10 pode receber o Seeed PoE add-on e o UPS Module ao mesmo tempo. Para a instalação exata, consulte a seção "assemble-ups-and-poe-module" do guia de montagem do reComputer R1000: https://wiki.seeedstudio.com/pt-br/recomputer_r1000_assembly_guide/ .
 
 **Referências:**
 

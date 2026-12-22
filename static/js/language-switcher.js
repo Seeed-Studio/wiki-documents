@@ -1,6 +1,6 @@
 // 语言切换器 - 生产环境优化版本
-// 生成时间: 2026-12-18 15:22:10 (北京时间)
-// 多语言页面: 2810 个
+// 生成时间: 2026-12-21 17:15:11 (北京时间)
+// 多语言页面: 2811 个
 
 (function() {
   'use strict';
@@ -4566,13 +4566,6 @@
     "ja",
     "pt"
   ],
-  "/recamera_pro_development_cpp_skill": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
   "/recamera_pro_media_dev": [
     "cn",
     "en",
@@ -5855,6 +5848,13 @@
     "pt"
   ],
   "/meshtracker_x1_lr2021_esphome_meshtastic": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/meshtastic_morse_code_x1": [
     "cn",
     "en",
     "es",

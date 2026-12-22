@@ -14,11 +14,11 @@ slug: /recamera_pro_dev_path
 sku: 10003420
 sidebar_position: 1
 last_update:
-  date: 09/21/2026
+  date: '2026-12-22'
   author: Seeed Studio
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_dev_path/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # Escolha um Caminho de Desenvolvimento
@@ -32,7 +32,7 @@ O reCamera Pro (Rockchip RV1126B, Linux aarch64) oferece várias maneiras de cri
 | Apps sem código via WebUI | Fluxos de detecção, gravação e alertas configurados no navegador | Nenhuma | [Crie Seu Próprio App](/pt-br/recamera_pro_ai_inference/) |
 | Web API | Integrar um dispositivo existente ao seu próprio backend ou script | Noções básicas de HTTP/JSON | [Introdução à API](/pt-br/recamera_pro_api_introduction/) |
 | SDK nativo (C/C++ + RKNN) | Aplicações de IA personalizadas no dispositivo com controle total | C/C++, cross-compilation | [SDK e Aplicação Minimalista](/pt-br/recamera_pro_sdk_setup/) |
-| Agentes de codificação com IA | Criar aplicações nativas por meio de conversas em linguagem natural com Codex, Claude Code, Copilot, Cursor ou Gemini CLI | Prompting; o agente cuida dos detalhes da toolchain | [Desenvolva com Agentes de Codificação com IA](/pt-br/recamera_pro_development_cpp_skill/) |
+| Agentes de codificação com IA (Python SDK) | Criar aplicações por meio de conversas em linguagem natural com Codex, Claude Code, Copilot, Cursor ou Gemini CLI | Prompting; o agente cuida dos detalhes do SDK | [Usar a Skill (Python SDK)](/pt-br/recamera_pro_python_sdk_skill/) |
 | Debian 13 experimental | Usuários que precisam de `apt`, CMake ou Docker diretamente no dispositivo | Administração Linux | [Imagem Debian 13 Experimental](/pt-br/recamera_pro_debian/) |
 
 ## Apps Sem Código via WebUI
@@ -74,7 +74,7 @@ Esta plataforma é específica para **reCamera Pro com o SoC RV1126B e Linux aar
 
 ## Agentes de Codificação com IA
 
-A [reCamera Pro Development Skill](https://github.com/Seeed-Projects/recamera-pro-development-skill) empacota o mesmo conhecimento de desenvolvimento nativo — conversão de modelos, cross-compilation, câmera, áudio, GStreamer e orientações de RTSP, além de um template de aplicação em C++ — para agentes de codificação com IA. Se você prefere descrever uma aplicação em linguagem natural e deixar que um agente conduza a toolchain, comece com [Desenvolva com Agentes de Codificação com IA](/pt-br/recamera_pro_development_cpp_skill/).
+A [reCamera Pro Python SDK Skill](https://github.com/Seeed-Studio/recamera-pro-ext-api) empacota o conhecimento de desenvolvimento da reCamera Pro — captura de frames, conversão de modelos, inferência e empacotamento de apps para o App Center — para agentes de codificação com IA. Se você prefere descrever uma aplicação em linguagem natural e deixar que um agente conduza o fluxo de desenvolvimento, comece com [Usar a Skill](/pt-br/recamera_pro_python_sdk_skill/).
 
 ## Imagem Debian 13 Experimental
 
