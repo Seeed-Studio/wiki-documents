@@ -22,8 +22,8 @@ import {
   heroAngles,
   homeGuides,
   hubRoutes,
-  issueForm,
   projects,
+  projectSubmitUrl,
   source,
   tools,
   tutorialGroups,
@@ -571,7 +571,7 @@ function Projects({ locale, text }) {
   return (
     <>
       <div className={`${glass} ${styles.submission}`} data-glass="">
-        <GradientButton href={issueForm}>
+        <GradientButton href={projectSubmitUrl}>
           <FiGithub aria-hidden="true" />
           {text.submit}
           <FiArrowUpRight aria-hidden="true" />
@@ -612,8 +612,10 @@ function Projects({ locale, text }) {
   );
 }
 
-export default function ClipHub({ locale, page }) {
-  const text = copy[locale];
+export default function ClipHub({ page }) {
+  const baseUrl = useBaseUrl('/');
+  const activeLocale = baseUrl.startsWith('/cn') ? 'cn' : 'en';
+  const text = copy[activeLocale];
   const {
     frontMatter: { title, description },
   } = useDoc();
@@ -634,7 +636,7 @@ export default function ClipHub({ locale, page }) {
       <div className={styles.hubLayer}>
         <Navigation page={page} text={text} />
         {page === 'home' ? (
-          <Home locale={locale} text={text} title={title} description={description} />
+          <Home locale={activeLocale} text={text} title={title} description={description} />
         ) : (
           <div className={styles.pageBody}>
             <header className={styles.pageHeader}>
@@ -643,7 +645,7 @@ export default function ClipHub({ locale, page }) {
             </header>
             {page === 'tutorials' && <Tutorials text={text.tutorials} />}
             {page === 'agents' && <Agents text={text.agents} />}
-            {page === 'projects' && <Projects locale={locale} text={text.projects} />}
+            {page === 'projects' && <Projects locale={activeLocale} text={text.projects} />}
           </div>
         )}
       </div>

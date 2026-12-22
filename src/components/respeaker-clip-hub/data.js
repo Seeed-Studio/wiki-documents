@@ -23,7 +23,7 @@ export function guideHref(name, anchors) {
 }
 
 export const source = 'https://github.com/Seeed-Studio/reSpeaker_Clip';
-export const issueForm = 'https://github.com/Seeed-Studio/wiki-documents/issues/new?template=respeaker_clip_project.yml';
+export const projectSubmitUrl = 'https://github.com/Seeed-Studio/wiki-documents/pulls';
 
 export const heroAngles = [
   { id: 'dual', image: 'clip_hero_render.webp', width: 989, height: 1280 },
@@ -117,9 +117,9 @@ export const tools = [
 ];
 
 // Review the Clip use case, public links, reproduction steps, and cover permission
-// in the submission issue before adding an entry. Give each entry a stable ID,
+// in the project pull request before adding an entry. Give each entry a stable ID,
 // both locales, and a tutorial, source, or demo link. Link the published gallery
-// in the submission issue after the entry goes live.
+// in the project pull request after the entry goes live.
 export const projects = [
   {
     id: 'live-transcription',

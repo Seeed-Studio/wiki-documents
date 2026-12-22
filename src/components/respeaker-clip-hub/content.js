@@ -110,7 +110,7 @@ export default {
     },
     projects: {
       submit: 'Submit a project',
-      review: 'Submissions are public on GitHub. Wiki maintainers review each project before it is listed here.',
+      review: 'Community projects are added through pull requests to Seeed-Studio/wiki-documents. You can also share your idea in the reSpeaker_Clip repository.',
       all: 'All projects',
       filter: 'Filter by use case',
       clear: 'Clear filter',
@@ -233,7 +233,7 @@ export default {
     },
     projects: {
       submit: '提交作品',
-      review: '投稿会公开显示在 GitHub。Wiki 维护者审核通过后，作品才会在此展示。',
+      review: '社区项目通过向 Seeed-Studio/wiki-documents 提交 Pull Request 添加；也可以在 reSpeaker_Clip 仓库分享你的想法。',
       all: '全部项目',
       filter: '按用途筛选',
       clear: '清空筛选',

@@ -13951,22 +13951,6 @@
     "ja",
     "pt"
   ],
-  "/respeaker_clip_hub": [
-    "cn",
-    "en"
-  ],
-  "/respeaker_clip_hub/agents": [
-    "cn",
-    "en"
-  ],
-  "/respeaker_clip_hub/projects": [
-    "cn",
-    "en"
-  ],
-  "/respeaker_clip_hub/tutorials": [
-    "cn",
-    "en"
-  ],
   "/respeaker_clip_python_build_app": [
     "cn",
     "en",
