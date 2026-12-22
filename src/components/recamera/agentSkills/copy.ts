@@ -48,9 +48,9 @@ const COPY: Record<ReCameraLocale, AgentSkillsCopy> = {
     proCardTitle: 'reCamera Pro Python SDK Skill',
     proCardDesc:
       'Python SDK skill for RV1126B: recamera_ext / Kit apps, ONNX → RKNN conversion, offline validation, packaging, and App Center deployment.',
-    legacyCardTitle: 'reCamera 2002 Skill',
+    legacyCardTitle: 'reCamera 2002 C++ Dev Skill',
     legacyCardDesc:
-      'Generate project templates, cross-compile, deploy, and verify SG200X C/C++ demos with reproducible evidence.',
+      'C++ Dev Skill for SG200X: project template generation, cross-compilation, deployment, and a reproducible evidence chain.',
     viewGuide: 'View install guide',
     worksWith: 'Works with',
   },
@@ -76,8 +76,8 @@ const COPY: Record<ReCameraLocale, AgentSkillsCopy> = {
     proCardTitle: 'reCamera Pro Python SDK Skill',
     proCardDesc:
       '面向 RV1126B 的 Python SDK Skill：recamera_ext / Kit 应用开发、ONNX → RKNN 转换、离线校验、打包与 App Center 部署。',
-    legacyCardTitle: 'reCamera 2002 Skill',
-    legacyCardDesc: '面向 SG200X 的工程模板生成、交叉编译、部署与可复现证据链。',
+    legacyCardTitle: 'reCamera 2002 C++ Dev Skill',
+    legacyCardDesc: '面向 SG200X 的 C++ Dev Skill：工程模板生成、交叉编译、部署与可复现证据链。',
     viewGuide: '查看安装指南',
     worksWith: '支持',
   },
@@ -103,8 +103,8 @@ const COPY: Record<ReCameraLocale, AgentSkillsCopy> = {
     proCardTitle: 'reCamera Pro Python SDK スキル',
     proCardDesc:
       'RV1126B 向け Python SDK スキル：recamera_ext / Kit アプリ開発、ONNX → RKNN 変換、オフライン検証、パッケージング、App Center へのデプロイ。',
-    legacyCardTitle: 'reCamera 2002 スキル',
-    legacyCardDesc: 'SG200X 向けのプロジェクト生成、クロスコンパイル、デプロイ、再現可能な証跡。',
+    legacyCardTitle: 'reCamera 2002 C++ Dev スキル',
+    legacyCardDesc: 'SG200X 向け C++ Dev スキル：プロジェクトテンプレート生成、クロスコンパイル、デプロイ、再現可能な証跡チェーン。',
     viewGuide: 'インストールガイドを見る',
     worksWith: '対応',
   },
@@ -130,9 +130,9 @@ const COPY: Record<ReCameraLocale, AgentSkillsCopy> = {
     proCardTitle: 'Skill de Python SDK para reCamera Pro',
     proCardDesc:
       'Skill del Python SDK para RV1126B: apps con recamera_ext / Kit, conversión ONNX → RKNN, validación sin conexión, empaquetado y despliegue en App Center.',
-    legacyCardTitle: 'Skill de reCamera 2002',
+    legacyCardTitle: 'Skill de C++ Dev para reCamera 2002',
     legacyCardDesc:
-      'Generación de proyectos, compilación cruzada, despliegue y verificación de demos C/C++ para SG200X con evidencias reproducibles.',
+      'Skill de C++ Dev para SG200X: generación de plantillas de proyecto, compilación cruzada, despliegue y cadena de evidencias reproducible.',
     viewGuide: 'Ver guía de instalación',
     worksWith: 'Compatible con',
   },
@@ -158,9 +158,9 @@ const COPY: Record<ReCameraLocale, AgentSkillsCopy> = {
     proCardTitle: 'Skill do Python SDK do reCamera Pro',
     proCardDesc:
       'Skill do Python SDK para o RV1126B: apps com recamera_ext / Kit, conversão ONNX → RKNN, validação offline, empacotamento e implantação no App Center.',
-    legacyCardTitle: 'Skill do reCamera 2002',
+    legacyCardTitle: 'Skill de C++ Dev do reCamera 2002',
     legacyCardDesc:
-      'Geração de projetos, compilação cruzada, implantação e verificação de demos C/C++ para SG200X com evidências reproduzíveis.',
+      'Skill de C++ Dev para o SG200X: geração de modelos de projeto, compilação cruzada, implantação e cadeia de evidências reproduzíveis.',
     viewGuide: 'Ver guia de instalação',
     worksWith: 'Compatível com',
   },
