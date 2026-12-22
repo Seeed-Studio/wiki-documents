@@ -14,11 +14,11 @@ slug: /recamera_pro_dev_path
 sku: 10003420
 sidebar_position: 1
 last_update:
-  date: 09/21/2026
+  date: '2026-12-22'
   author: Seeed Studio
 url: https://wiki.seeedstudio.com/cn/recamera_pro_dev_path/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # 选择开发路径
@@ -32,7 +32,7 @@ reCamera Pro（Rockchip RV1126B，aarch64 Linux）支持多种方式构建你的
 | WebUI 零代码应用 | 在浏览器中配置检测、录制和告警工作流 | 无 | [构建你的专属应用](/cn/recamera_pro_ai_inference/) |
 | Web API | 将现有设备集成到你自己的后端或脚本中 | HTTP/JSON 基础 | [API 简介](/cn/recamera_pro_api_introduction/) |
 | 原生 SDK（C/C++ + RKNN） | 具有完全控制权的自定义端侧 AI 应用 | C/C++、交叉编译 | [SDK 与最小应用](/cn/recamera_pro_sdk_setup/) |
-| AI 编码代理 | 通过与 Codex、Claude Code、Copilot、Cursor 或 Gemini CLI 的自然语言对话来构建原生应用 | 提示工程；代理负责工具链细节 | [使用 AI 编码代理开发](/cn/recamera_pro_development_cpp_skill/) |
+| AI 编码代理（Python SDK） | 通过与 Codex、Claude Code、Copilot、Cursor 或 Gemini CLI 的自然语言对话来构建应用 | 提示工程；代理负责 SDK 细节 | [使用 Skill（Python SDK）](/cn/recamera_pro_python_sdk_skill/) |
 | 实验性 Debian 13 | 需要在设备上使用 `apt`、CMake 或 Docker 的用户 | Linux 运维 | [实验性 Debian 13 镜像](/cn/recamera_pro_debian/) |
 
 ## WebUI 零代码应用
@@ -74,7 +74,7 @@ reCamera Pro（Rockchip RV1126B，aarch64 Linux）支持多种方式构建你的
 
 ## AI 编码代理
 
-[reCamera Pro Development Skill](https://github.com/Seeed-Projects/recamera-pro-development-skill) 将同样的原生开发知识——模型转换、交叉编译、摄像头、音频、GStreamer 和 RTSP 指南，以及 C++ 应用模板——打包给 AI 编码代理使用。如果你更倾向于用自然语言描述应用，并让代理驱动工具链，请从 [使用 AI 编码代理开发](/cn/recamera_pro_development_cpp_skill/) 开始。
+[reCamera Pro Python SDK Skill](https://github.com/Seeed-Studio/recamera-pro-ext-api) 将 reCamera Pro 开发知识——帧采集、模型转换、推理与 App Center 应用打包——打包给 AI 编码代理使用。如果你更倾向于用自然语言描述应用，并让代理驱动开发流程，请从 [使用 Skill](/cn/recamera_pro_python_sdk_skill/) 开始。
 
 ## 实验性 Debian 13 镜像
 

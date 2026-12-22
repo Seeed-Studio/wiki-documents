@@ -13,6 +13,8 @@ keywords:
   - RV1126B
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_python_sdk_skill
+aliases:
+  - /recamera_pro_development_cpp_skill
 sku: 10003420
 sidebar_position: 4.5
 last_update:
@@ -36,7 +38,7 @@ The [reCamera Pro Python SDK Skill](https://github.com/Seeed-Studio/recamera-pro
 The skill does not run on the camera. The apps it generates use the device-side `recamera_ext`, `kit`, and App Center manifest v2.
 
 :::note
-This skill targets **reCamera Pro with the RV1126B SoC and aarch64 Linux**. It is **not** for the SG2002/RISC-V reCamera 2002. For native C++ development, use the [reCamera Pro Development Skill](/recamera_pro_development_cpp_skill/).
+This skill targets **reCamera Pro with the RV1126B SoC and aarch64 Linux**. It is **not** for the SG2002/RISC-V reCamera 2002. For native C++ development, see [SDK and Minimal Application](/recamera_pro_sdk_setup/).
 :::
 
 ## What the skill can do
@@ -190,7 +192,7 @@ python skill/recamera-pysdk/scripts/deploy_app.py \
 
 - [reCamera Pro Python SDK Skill](https://github.com/Seeed-Studio/recamera-pro-ext-api/tree/main/skill/recamera-pysdk)
 - [reCamera Pro Extension API repository](https://github.com/Seeed-Studio/recamera-pro-ext-api)
-- [reCamera Pro Development Skill (C++)](/recamera_pro_development_cpp_skill/)
+- [SDK and Minimal Application (C++)](/recamera_pro_sdk_setup/)
 - [reCamera 2002 C/C++ Development](/recamera_develop_with_c_cpp/)
 - [reCamera Pro product page](https://www.seeedstudio.com/reCamera-Pro-2GB.html)
 

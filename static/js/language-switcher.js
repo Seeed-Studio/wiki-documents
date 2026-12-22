@@ -4566,13 +4566,6 @@
     "ja",
     "pt"
   ],
-  "/recamera_pro_development_cpp_skill": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
   "/recamera_pro_media_dev": [
     "cn",
     "en",

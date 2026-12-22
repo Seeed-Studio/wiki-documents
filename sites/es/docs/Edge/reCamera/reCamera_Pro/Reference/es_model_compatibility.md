@@ -13,11 +13,11 @@ slug: /recamera_pro_model_compatibility
 sku: 10003420
 sidebar_position: 4
 last_update:
-  date: 09/21/2026
+  date: '2026-12-22'
   author: yylin
 url: https://wiki.seeedstudio.com/es/recamera_pro_model_compatibility/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # Compatibilidad de modelos y formatos de salida
@@ -103,7 +103,7 @@ Las grabaciones también pueden activarse directamente mediante los resultados d
 
 ## Inferencia nativa (C/C++)
 
-Para aplicaciones personalizadas fuera de la interfaz web, los modelos se cargan a través del RKNN Runtime C API. Configuración de la compilación cruzada y una aplicación mínima: [Configuración del SDK](/es/recamera_pro_sdk_setup/), [Desarrollo nativo](/es/recamera_pro_media_dev/). Un flujo de trabajo asistido por agente de IA con una plantilla en C++: [Desarrollar con agentes de programación de IA](/es/recamera_pro_development_cpp_skill/).
+Para aplicaciones personalizadas fuera de la interfaz web, los modelos se cargan a través del RKNN Runtime C API. Configuración de la compilación cruzada y una aplicación mínima: [Configuración del SDK](/es/recamera_pro_sdk_setup/), [Desarrollo nativo](/es/recamera_pro_media_dev/). Un flujo de trabajo asistido por agente de IA: [Usar la Skill (Python SDK)](/es/recamera_pro_python_sdk_skill/).
 
 ## Modelos de sonido
 
