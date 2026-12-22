@@ -17,7 +17,7 @@ aliases:
 translation:
   skip: [zh-CN]
 last_update:
-  date: 12/17/2026
+  date: 12/22/2026
   author: liujunjie
 createdAt: '2026-11-19'
 url: https://wiki.seeedstudio.com/rebot_t701_ht_vr/
@@ -222,7 +222,9 @@ Then select **Stop Verify**. Keep the server, the selected USB or WiFi connectio
 
 :::warning[Clear the motion range before starting]
 
-Stop Verify and any other receiver on UDP 5005. Once both controllers send valid data, the left arm moves first, then the right, without an arm selection prompt. Secure the robot, remove payloads, and clear the motion and return paths before starting. Stay with the robot and keep clear of pinch points.
+Stop Verify and any other receiver on UDP 5005. **Initialization can begin as soon as the first controller packet is decoded, even without valid tracking on both sides or a press of Squeeze.** During normal startup the left arm moves first, then the right. The initial J7 motor targets are `+π/2` rad on the left and `−π/2` rad on the right.
+
+Secure the robot, remove payloads and clear the motion and return paths before launch. If setup fails partway through, the exit routine may still send homing commands to an arm that has initialized. Stay with the robot and keep clear of pinch points.
 
 :::
 
@@ -241,10 +243,10 @@ Wait for both arms to reach their starting poses and for the terminal to display
 | Hold **Squeeze** on the left or right controller | The corresponding arm follows the controller pose. |
 | Release **Squeeze** | Hold the current position. |
 | Use **Trigger** while holding Squeeze | Open or close the corresponding gripper. |
-| Press the primary button, labeled A in the program | Smoothly reset that arm to its initial joint angles for this run. |
-| Press `Ctrl+C` in the control terminal | Return the arms to zero in MIT mode and stop the motors. Wait for shutdown to finish. |
+| Press the primary button (X on the left Quest controller, A on the right, both shown as A in the terminal) | Smoothly reset that arm to its initial joint angles for this run. |
+| Press `Ctrl+C` in the control terminal | Attempt to return the joints and connected grippers to zero in MIT mode, then request braking. Press `Ctrl+C` again during homing to interrupt the return and request braking. |
 
-After the controller exits, press `Q` in the stream UI to stop the server and quit.
+VR homing has no fixed timeout if feedback keeps arriving but a joint or gripper cannot reach zero. Check each arm’s homing result and actual position. After the controller exits, press `Q` in the streaming interface to stop the server and quit.
 
 </section>
 
@@ -258,8 +260,8 @@ After the controller exits, press `Q` in the stream UI to stop the server and qu
 | WiFi page does not open | Confirm that the headset and computer are on the same LAN. Use `https://ACTUAL_COMPUTER_IP:8080`, handle the certificate prompt, and check that the computer allows connections on ports 8080 and 8765. |
 | WebSocket alternates between Connecting and Reconnecting | USB uses `ws://localhost:8765` with Force HTTPS disabled; WiFi uses `wss://ACTUAL_COMPUTER_IP:8765`. Check whether the page restored settings from the other mode. |
 | Cannot bind UDP 5005 | Stop Verify, `udp_receiver_test.py`, or another receiver using the port. |
-| No valid data from both controllers within 10 seconds | The program exits before initializing the arms. Check tracking on both controllers, select Start XR Stream, verify the WebSocket connection, and confirm the UDP destination is `127.0.0.1:5005`. |
-| One arm stops following | If a controller sends no updates for more than 250 ms, the program stops tracking that side and commands the arm to hold position. Release Squeeze and wait for tracking to recover before holding it again. |
+| No decodable controller packet within 10 seconds | The program exits before arm initialization. Check Start XR Stream, the WebSocket connection and the UDP destination `127.0.0.1:5005`. Separately verify that both controllers show Tracking before launch. |
+| One arm stops following | During tracking, the program requests a position hold if the latest packet is over 250 ms old or the pose is invalid. Release Squeeze immediately. If you keep holding it, motion may resume automatically when tracking recovers. |
 | Connection mode changes after resetting settings | Reset Defaults or deleting the saved configuration restores WiFi / 8080. Set the mode and ports in the selected tab again; switching modes does not reset ports automatically. |
 
 </section>
@@ -268,7 +270,7 @@ After the controller exits, press `Q` in the stream UI to stop the server and qu
 
 ## Desktop UI (Optional)
 
-The desktop UI is `Quest_controller_stream/quest_stream_ui.py`. It requires the optional `PyQt5` dependency and uses a separate `.quest_stream_ui.json` configuration. The same USB and WiFi protocol and address requirements apply; configure them separately in the desktop UI.
+The desktop UI (`Quest_controller_stream/quest_stream_ui.py`) uses `PyQt5`, included in `requirements.txt`, and saves its own `.quest_stream_ui.json`. Configure the same USB or WiFi protocols and addresses separately in the desktop UI.
 
 </section>
 
