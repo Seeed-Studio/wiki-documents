@@ -2,6 +2,7 @@ import React, {type ReactNode, useState, useEffect} from 'react';
 import clsx from 'clsx';
 import {useDocsSidebar} from '@docusaurus/plugin-content-docs/client';
 import {useLocation} from '@docusaurus/router';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import BackToTopButton from '@theme/BackToTopButton';
 import DocRootLayoutSidebar from '@theme/DocRoot/Layout/Sidebar';
 import DocRootLayoutMain from '@theme/DocRoot/Layout/Main';
@@ -15,6 +16,10 @@ export default function DocRootLayout({children}: Props): ReactNode {
   const [hiddenSidebarContainer, setHiddenSidebarContainer] = useState(false);
   const normalizedPath = pathname.replace(/\/+$/, '');
   const isRoboticsLandingPage = normalizedPath.endsWith('/robotics_page');
+  const clipHubPath = useBaseUrl('/respeaker_clip_hub/');
+  const isClipHubPage = normalizedPath === clipHubPath.slice(0, -1)
+    || pathname.startsWith(clipHubPath);
+  const isFullWidth = isRoboticsLandingPage || isClipHubPage;
 
   useEffect(() => {
     document.documentElement.classList.toggle(
@@ -33,20 +38,23 @@ export default function DocRootLayout({children}: Props): ReactNode {
         className={clsx(
           styles.docRoot,
           isRoboticsLandingPage && styles.fullWidthPage,
+          isClipHubPage && styles.clipHubPage,
         )}>
-        {sidebar && !isRoboticsLandingPage && (
+        {sidebar && !isFullWidth && (
           <DocRootLayoutSidebar
             sidebar={sidebar.items}
             hiddenSidebarContainer={hiddenSidebarContainer}
             setHiddenSidebarContainer={setHiddenSidebarContainer}
           />
         )}
-        <DocRootLayoutMain
-          hiddenSidebarContainer={
-            isRoboticsLandingPage || hiddenSidebarContainer
-          }>
-          {children}
-        </DocRootLayoutMain>
+        {isClipHubPage ? (
+          <main className={styles.clipHubMain}>{children}</main>
+        ) : (
+          <DocRootLayoutMain
+            hiddenSidebarContainer={isRoboticsLandingPage || hiddenSidebarContainer}>
+            {children}
+          </DocRootLayoutMain>
+        )}
       </div>
     </div>
   );
