@@ -13,7 +13,7 @@ image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_st
 translation:
   skip: [zh-CN]
 last_update:
-  date: 12/17/2026
+  date: 12/22/2026
   author: liujunjie
 createdAt: '2026-11-17'
 url: https://wiki.seeedstudio.com/es/rebot_t701_ht_pinocchio/
@@ -59,14 +59,14 @@ Sigue la [guía de inicio rápido](https://wiki.seeedstudio.com/es/rebot_t701_ht
 
 :::
 
-En una terminal nueva, ejecuta estos comandos desde la raíz del SDK.
+En una terminal nueva, ejecuta estos comandos desde el directorio raíz del SDK.
 
 ```bash
 conda activate t701-ht
 cd scripts
 ```
 
-Cuando se te solicite después de iniciar un ejemplo, introduce `1` para el brazo izquierdo, `2` para el derecho o `3` para ambos brazos.
+Cuando se te solicite después de iniciar un ejemplo, introduce `1` para el brazo izquierdo, `2` para el derecho o `3` para ambos.
 
 </section>
 
@@ -74,7 +74,9 @@ Cuando se te solicite después de iniciar un ejemplo, introduce `1` para el braz
 
 ## Verificar la cinemática directa e inversa
 
-La cinemática directa calcula la pose del efector final a partir de los ángulos articulares actuales. La comprobación de cinemática inversa calcula los ángulos articulares que producen esa pose y los compara con las lecturas actuales. Ambos ejemplos utilizan la retroalimentación de las articulaciones únicamente para sus cálculos y envían un comando de parada de los motores cuando sales con `Ctrl+C`.
+La FK calcula la pose del efector final a partir de los ángulos articulares actuales. La comprobación de IK utiliza los ángulos medidos como estimación inicial, calcula una solución para la misma pose y compara el resultado con las mediciones. Ninguno de los dos ejemplos envía objetivos de movimiento. Ambos solicitan el frenado al pulsar `Ctrl+C`.
+
+La retroalimentación y los comandos de los motores utilizan coordenadas de motor. Los ángulos articulares explícitos para FK, IK y dinámica utilizan coordenadas URDF. Conviértelos con `q_urdf = arm.joint_signs * q_motor`. Multiplica las soluciones de IK y los pares de gravedad del modelo por `arm.joint_signs` para volver a las coordenadas de motor. Los ejemplos ya realizan esta conversión.
 
 | Ejemplo | Comando | Salida esperada |
 | --- | --- | --- |
@@ -87,14 +89,14 @@ La cinemática directa calcula la pose del efector final a partir de los ángulo
 
 ## Compensación de gravedad
 
-`G(q)` es el par gravitatorio que el modelo calcula a partir de los ángulos articulares `q`. La compensación de gravedad facilita el movimiento manual de los brazos.
+`G(q)` es el par de gravedad que el modelo calcula a partir de los ángulos articulares `q`. La compensación de gravedad facilita el movimiento manual de los brazos.
 
 | Ejemplo | Comando | Comportamiento esperado |
 | --- | --- | --- |
 | Compensación de gravedad | `python t701_ht_gravity_compensation.py` | Aplica `G(q)` dentro de los límites de par y muestra el par de compensación. |
 | Compensación de gravedad con salida de FK | `python t701_ht_gravity_compensation_with_fk.py` | Aplica `G(q)` sujeto a los límites de par y muestra los ángulos articulares, el par de compensación y la pose del efector final. |
 
-Sujeta el brazo al iniciar y detener cualquiera de las dos demostraciones. Al pulsar `Ctrl+C`, los motores se detienen inmediatamente.
+Sujeta los brazos al iniciar y al salir. Los comandos de par comienzan en cuanto los brazos seleccionados superan las comprobaciones de retroalimentación. Al pulsar `Ctrl+C` se solicita el frenado. El controlador no confirma que los brazos se hayan detenido.
 
 </section>
 
@@ -102,14 +104,22 @@ Sujeta el brazo al iniciar y detener cualquiera de las dos demostraciones. Al pu
 
 ## Control cartesiano
 
-Estos ejemplos regresan a cero y se detienen al finalizar normalmente. Si se interrumpen, el programa solicita el frenado y el brazo puede detenerse a mitad del movimiento.
+Al finalizar normalmente, los ejemplos siguientes regresan a cero y solicitan el frenado. **Durante el movimiento, la primera pulsación de `Ctrl+C` solicita el frenado en la demostración del círculo con QP, pero inicia el regreso a cero en las demostraciones de IK punto a punto y MoveL.** Pulsa `Ctrl+C` de nuevo durante el regreso para interrumpirlo y solicitar el frenado.
+
+### Movimiento de IK punto a punto con control de la pinza
+
+Tras seleccionar los brazos, las articulaciones regresan primero a cero. La demostración verifica cada solución de IK y utiliza `moveJ` para alcanzar la pose inicial, elevar la muñeca y extender el brazo. Abre y cierra la pinza en las tres poses antes de retraerse y regresar a cero. Deja espacio para que la pinza se abra y se cierre.
+
+```bash
+python t701_ht_inv_posvel_control.py
+```
 
 ### Cinemática inversa mediante programación cuadrática (QP)
 
 <div className="row row--align-top">
 <div className="col col--8" style={{minWidth: 0}}>
 
-El brazo se mueve cerca de cero con el codo ligeramente flexionado, luego se eleva y traza un círculo por encima.
+El brazo se mueve cerca de la posición cero con el codo ligeramente flexionado, luego se eleva y traza un círculo por encima.
 
 ```bash
 python t701_ht_qp_ik.py
@@ -119,18 +129,20 @@ python t701_ht_qp_ik.py
 <div className="col col--4">
 <div className="image-frame" style={{marginTop: 0}}>
 
-![Demostración de cinemática inversa QP con un círculo por encima](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/T701_HT/pinocchio/rebot-t701-ht-qp-ik-circle.gif)
+![Demostración de cinemática inversa con QP que traza un círculo por encima](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/T701_HT/pinocchio/rebot-t701-ht-qp-ik-circle.gif)
 
 </div>
 </div>
 </div>
 
-### Traslación MoveL
+### Traslación con MoveL
 
 <div className="row row--align-top">
 <div className="col col--8" style={{minWidth: 0}}>
 
-Ambos ejemplos de MoveL regresan a cero antes de desplazarse a la pose inicial. El ejemplo de traslación sigue trayectorias rectas, diagonales y cuadradas mientras mantiene fija la orientación del efector final.
+Ambas demostraciones de MoveL se desplazan directamente desde la pose medida hasta la pose inicial de VR sin regresar primero a cero. La demostración de traslación mantiene fija la orientación del efector final y sigue trayectorias rectas, diagonales y cuadradas en 5 segundos, sin contar el posicionamiento inicial ni el regreso a cero.
+
+Al salir, las articulaciones y las pinzas conectadas regresan a cero. Para cada brazo, el programa permite hasta 5 segundos adicionales para alcanzar cero después de que finalicen ambas trayectorias planificadas. Si se agota el tiempo, informa qué articulaciones o pinza no alcanzaron el objetivo e intenta frenar ese brazo. El otro brazo completa sus propias comprobaciones.
 
 ```bash
 python t701_ht_moveL_pos_control.py
@@ -140,15 +152,15 @@ python t701_ht_moveL_pos_control.py
 <div className="col col--4">
 <div className="image-frame" style={{marginTop: 0}}>
 
-![Demostración de traslación MoveL](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/T701_HT/pinocchio/rebot-t701-ht-movel-translation.gif)
+![Demostración de traslación con MoveL](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/T701_HT/pinocchio/rebot-t701-ht-movel-translation.gif)
 
 </div>
 </div>
 </div>
 
-### Rotación MoveL
+### Rotación con MoveL
 
-Mantiene la posición objetivo del efector final mientras gira alrededor de sus ejes locales y realiza un movimiento cónico.
+La demostración mantiene fijo el punto medio objetivo entre las puntas de los dedos. Gira alrededor de los ejes locales durante 5 segundos y luego sigue un movimiento cónico durante otros 5 segundos.
 
 ```bash
 python t701_ht_moveL_rotate_control.py
@@ -163,7 +175,7 @@ python t701_ht_moveL_rotate_control.py
 - **Trasladar.** Utiliza `W` / `S`, `A` / `D` y `Q` / `E` para desplazarte a lo largo de los ejes X, Y y Z, respectivamente.
 - **Girar.** Utiliza `1` / `2`, `3` / `4` y `5` / `6` para girar alrededor de los ejes X, Y y Z, respectivamente.
 - **Restablecer la postura de referencia.** En el ejemplo de bloqueo de postura en el espacio nulo, pulsa `R` para establecer la postura articular actual como referencia.
-- **Salir.** Pulsa `Esc` o `Ctrl+C` para regresar a cero y detenerte.
+- **Salir.** Durante el control por teclado, pulsa `Esc` o `Ctrl+C` para intentar regresar a cero y después frenar.
 
 <div className="row row--align-top">
 <div className="col col--8" style={{minWidth: 0}}>
@@ -172,7 +184,7 @@ Ejecuta estos ejemplos en una terminal de escritorio local para que `pynput` pue
 
 **Pose del efector final**
 
-Cada pulsación cambia la pose objetivo del efector final en un paso. Si falla la IK, el ejemplo conserva el objetivo articular anterior.
+Cada pulsación cambia la pose objetivo del efector final en un paso. Si la IK falla, el ejemplo conserva el objetivo articular anterior.
 
 ```bash
 python t701_ht_keyboard_cartesian_pos_control.py
@@ -214,7 +226,7 @@ python t701_ht_keyboard_cartesian_pd_nullspace_lock_control.py
 
 :::warning[Alcance de la predicción de colisiones]
 
-Una vez que los brazos alcanzan la pose inicial, el programa comprueba los límites articulares y utiliza cajas delimitadoras para predecir colisiones durante los siguientes 0,20 segundos. El modo de dos brazos también comprueba si hay colisiones entre ellos. El modelo supone que los dedos están en cero y excluye los obstáculos externos. Deja espacio para el movimiento y el frenado durante el arranque y el regreso a cero.
+Después del posicionamiento inicial, la demostración de colisiones muestrea los siguientes 0,20 segundos para comprobar los límites articulares y las colisiones entre mallas URDF no adyacentes. El modo de dos brazos comprueba las colisiones entre ambos. El modo de un solo brazo excluye el otro brazo. El modelo utiliza dedos fijos y excluye los obstáculos externos. Deja espacio para el movimiento y el frenado durante el inicio y el regreso a cero.
 
 :::
 

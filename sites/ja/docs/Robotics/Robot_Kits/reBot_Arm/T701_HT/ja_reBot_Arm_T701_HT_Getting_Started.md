@@ -13,7 +13,7 @@ image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_st
 translation:
   skip: [zh-CN]
 last_update:
-  date: 12/17/2026
+  date: 12/22/2026
   author: liujunjie
 createdAt: '2026-11-14'
 url: https://wiki.seeedstudio.com/ja/rebot_t701_ht_getting_started/
@@ -55,15 +55,15 @@ import TabItem from '@theme/TabItem';
   ariaLabel="Star reBot Arm T701 on GitHub"
 />
 
-## プロジェクト紹介
+## プロジェクトの紹介
 
 reBot Arm T701 は、フィジカル AI、ロボット学習、実環境でのデータ収集を目的とした、Seeed Studio のオープンソース双腕ロボットプラットフォームです。reBot Arm B601 のオープンソース設計を基に構築されており、データ収集と両腕の協調作業の研究を単一のプラットフォームで行えます。
 
-- **双腕構成。** 2 本の 7 自由度アームを 1 つの胴体に取り付けます。関節は CAN バスモーターで駆動し、各アームにはそれぞれグリッパーが付いています。
-- **ビジョンとエッジコンピューティング。** RealSense D405 手首カメラ、D435i 頭部カメラ、NVIDIA Jetson Orin コンピューティングモジュールの取り付け箇所を備えています。**Basic 版にはカメラは付属しません。**
+- **双腕構成。** 2 本の 7 自由度アームを 1 つの胴体に取り付けます。関節は CAN バスモーターで駆動し、各アームにそれぞれグリッパーが付いています。
+- **ビジョンとエッジコンピューティング。** RealSense D405 手首カメラ、D435i 頭部カメラ、NVIDIA Jetson Orin コンピューティングモジュールの取り付け箇所を備えています。**Basic 版にはカメラは付属していません。**
 - **オープンソースリソース。** CAD ファイル、部品表（BOM）、組み立てガイド、ソフトウェアは、プロジェクトのロードマップに従って段階的に公開されます。
 
-## 安全に関する免責事項とリスクに関する注意
+## 安全に関する免責事項とリスクの注意
 
 <div className="rebot-disclaimer-gallery">
   <figure className="rebot-disclaimer-gallery-item">
@@ -124,10 +124,10 @@ reBot Arm T701 は、フィジカル AI、ロボット学習、実環境での�
 
 ### 同梱品の確認
 
-キャリングケースを開き、ロボットの部品と固定具を梱包明細書と照らし合わせて確認します。
+キャリングケースを開き、ロボットの部品と締結部品を梱包明細書と照らし合わせて確認します。
 
-:::note[Basic 版にはカメラは付属しません]
-お届けした製品の内容については、梱包明細書を参照してください。
+:::note[Basic 版にはカメラは付属していません]
+お届けした内容については、梱包明細書を参照してください。
 :::
 
 <div align="center">
@@ -144,7 +144,7 @@ reBot Arm T701 は、フィジカル AI、ロボット学習、実環境での�
 ### 両腕を胴体支柱に取り付ける
 
 1. 胴体支柱と右腕を取り出します。両方の写真で赤丸で囲まれた 4 つの取り付け穴を合わせます。
-2. 付属の **M6 ネジ** 4 本を使用して、右腕を支柱に固定します。
+2. 付属の **M6 ネジ** 4 本を使って、右腕を支柱に固定します。
 
 <div className="rebot-power-gallery">
   <figure className="rebot-power-gallery-item">
@@ -170,7 +170,7 @@ reBot Arm T701 は、フィジカル AI、ロボット学習、実環境での�
   </figure>
 </div>
 
-電源を切り離した状態で、胴体支柱の側面から伸びる **XT30 2+2 ケーブルハーネス**を、下図の右腕のコネクタに接続します。同じ方法で、支柱の反対側に左腕を取り付けて接続します。
+電源を切り離した状態で、胴体支柱の側面から伸びる **XT30 2+2 ケーブルハーネス**を、下図の右腕のコネクタに接続します。支柱の反対側にも同じ方法で左腕を取り付け、接続します。
 
 <div align="center">
   <img width={680} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/13-arm-connector.webp" alt="Routing of the XT30 2+2 cable harness from the torso column to the arm connector" loading="lazy" />
@@ -193,16 +193,16 @@ reBot Arm T701 は、フィジカル AI、ロボット学習、実環境での�
 | --- | ---: | --- |
 | [D405 手首カメラブラケット（STEP）](https://github.com/Seeed-Projects/reBot-Arm-T701/blob/main/hardware/reBot_T701/3D_Printed_Parts/Part_01_D405_Wrist_Camera_Bracket.step) | 2 個（各腕に 1 個） | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/camera-bracket-reference.png" width={240} alt="CAD rendering of the gripper-mounted bracket for the D405 wrist camera" /> |
 | [RealSense D405 深度カメラ](https://www.seeedstudio.com/RealSense-D405-3D-Camera-p-6758.html) | 2 個（各腕に 1 個） | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/1/-/1-100000540-realsense-d405-3d-camera.jpg" width={240} alt="RealSense D405 depth camera" loading="lazy" /> |
-| M3 × 8 六角穴付きボルト | 4 本（各腕に 2 本） | 造形したブラケットを手首アセンブリに固定します |
-| M3 × 6 六角穴付きボルト | 4 本（各腕に 2 本） | D405 カメラを造形したブラケットに固定します |
+| M3 × 8 六角穴付きボルト | 4 本（各腕に 2 本） | 造形したブラケットを手首アセンブリに固定 |
+| M3 × 6 六角穴付きボルト | 4 本（各腕に 2 本） | D405 カメラを造形したブラケットに固定 |
 
 **ブラケットの取り付け手順**
 
-写真は片方の腕を示しています。もう一方の腕にも同じ手順を繰り返してください。
+写真は片腕を示しています。もう一方の腕にも同じ手順を繰り返します。
 
 <div className="rebot-power-gallery">
   <figure className="rebot-power-gallery-item">
-    <figcaption>1. 片方の腕の緑色の手首カバーにあるネジを緩めます。</figcaption>
+    <figcaption>1. 片腕の緑色の手首カバーにあるネジを緩めます。</figcaption>
     <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d405-01-loosen-wrist-cover-screws.jpg" alt="Screws on both sides of the green wrist cover" loading="lazy" />
   </figure>
   <figure className="rebot-power-gallery-item">
@@ -233,12 +233,12 @@ reBot Arm T701 は、フィジカル AI、ロボット学習、実環境での�
 | --- | ---: | --- |
 | [D435i ヘッドカメラブラケット（STEP）](https://github.com/Seeed-Projects/reBot-Arm-T701/blob/main/hardware/reBot_T701/3D_Printed_Parts/Part_01_D435i_Head_Camera_Bracket.step) | 1 | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d435-bracket-preview.png" width={240} alt="CAD rendering of the D435i head camera bracket" /> |
 | [Intel RealSense D435i 深度カメラ](https://www.seeedstudio.com/Intel-RealSense-Depth-Camera-D435i-p-4423.html) | 1 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/i/n/intel_realsense_d435i_34_1_1.jpg" width={240} alt="Intel RealSense D435i depth camera" loading="lazy" /> |
-| M3 × 10 皿ねじ | 4 | 3Dプリント製ブラケットを胴体支柱に固定 |
-| M3 × 8 皿ねじ | 2 | D435i カメラを3Dプリント製ブラケットに固定 |
+| M3 × 10 皿ねじ | 4 | 3D プリントしたブラケットを胴体支柱に固定 |
+| M3 × 8 皿ねじ | 2 | D435i カメラを 3D プリントしたブラケットに固定 |
 
 **ブラケットの取り付け位置**
 
-まず、D435i カメラを3Dプリント製ブラケットに固定します。次に、組み立てたブラケットとカメラを、下図に示す胴体支柱の前面に固定します。
+まず、D435i カメラを 3D プリントしたブラケットに固定します。次に、組み立てたブラケットとカメラを、下図に示す胴体支柱の前面の位置に固定します。
 
 <div align="center">
   <img width={420} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d435i-head-camera-bracket-location.jpg" alt="D435i head camera bracket on the front of the torso column" loading="lazy" />
@@ -255,12 +255,12 @@ reBot Arm T701 は、フィジカル AI、ロボット学習、実環境での�
 
 ### 肩カバーの取り付け
 
-1. 緑色のカバーの上下をそれぞれ肩の周りで組み合わせます。
-2. 赤丸で示した位置に、付属の**中短サイズの M3 ねじ**を挿入します。片側に4本ずつ、合計8本使用します。
+1. 緑色のカバーの上半分と下半分を、それぞれ肩を囲むように組み合わせます。
+2. 赤丸で示した位置に、付属の**中短 M3 ねじ**を挿入します。片側に 4 本ずつ、合計 8 本使用します。
 
 <div className="rebot-power-gallery">
   <figure className="rebot-power-gallery-item">
-    <figcaption>肩カバーの上下の部品</figcaption>
+    <figcaption>肩カバーの上半分と下半分</figcaption>
     <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/13-shoulder-cover-parts.webp" alt="Two green semicircular shoulder cover pieces" loading="lazy" />
   </figure>
   <figure className="rebot-power-gallery-item">
@@ -299,7 +299,7 @@ reBot Arm T701 は、フィジカル AI、ロボット学習、実環境での�
      </figure>
    </div>
 
-2. 背面の赤丸で示した穴に、付属の**最も長い M3 ねじ**4本を挿入して胴体カバーを固定します。
+2. 背面の赤丸で示した穴に、**付属の最も長い M3 ねじ**を 4 本挿入して胴体カバーを固定します。
 
    <div align="center">
      <img width={760} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/17-torso-cover-screws-repaired.webp" alt="Four screw positions circled in red on the rear torso cover" loading="lazy" />
@@ -310,7 +310,7 @@ reBot Arm T701 は、フィジカル AI、ロボット学習、実環境での�
 
 </div>
 
-{/* - **TODO** ベースの固定とグリッパーの取り付けに関する手順を別途追加する。 */}
+{/* - **TODO** ベースの固定とグリッパーの取り付けについて、それぞれ手順を追加する。 */}
 
 ## ロボットの接続
 
@@ -320,7 +320,7 @@ reBot Arm T701 は、フィジカル AI、ロボット学習、実環境での�
 
 1. 下図のように電源を接続します。
 2. 丸い電源ボタンを押してロボットの電源を入れます。
-3. USB データケーブルでコンピューターをメインボードの USB-C ポートに接続します。
+3. USB データケーブルを使用して、コンピューターをメインボードの USB-C ポートに接続します。
 
 <div className="rebot-power-gallery">
   <figure className="rebot-power-gallery-item">
@@ -343,7 +343,7 @@ reBot Arm T701 は、フィジカル AI、ロボット学習、実環境での�
 
 ### SDK のインストール
 
-**Ubuntu 22.04（x86_64）と Python 3.10** を推奨します。`motor_whl/` ディレクトリには、Linux x86_64 および ARM64 上の CPython 3.8～3.14 向けの `hightorque_robot` ホイールが含まれています。
+**Ubuntu 22.04（x86_64）と Python 3.10** を推奨します。`motor_whl/` ディレクトリには、Linux x86_64 および ARM64 上の CPython 3.8～3.14 向けの `hightorque_robot` wheel が含まれています。
 
 [T701-HT SDK リポジトリ](https://github.com/Seeed-Projects/reBot-Arm-T701-SDK)をクローンし、SDK のルートディレクトリに移動します。
 
@@ -354,26 +354,41 @@ cd reBot-Arm-T701-SDK
 
 特に指示がない限り、以下の SDK コマンドはこのディレクトリから実行してください。
 
-Conda がない場合は、Miniforge をインストールします。
+Conda がインストールされていない場合は、Miniforge をインストールします。
 
 ```bash
 wget "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
 bash Miniforge3-$(uname)-$(uname -m).sh
 ```
 
-画面の指示に従って Conda を初期化します。新しいターミナルを開き、SDK のルートディレクトリに戻ります。環境を作成し、SDK とその依存関係をインストールします。
+Conda を初期化し、新しいターミナルを開いて SDK のルートディレクトリに戻ります。次のコマンドは、`t701-ht` 環境を初めて作成するときにのみ実行してください。
 
 ```bash
 conda create -n t701-ht python=3.10 pip
+```
+
+Python 3.10 環境を有効にし、同梱の 6.1.1 ドライバーと依存関係をインストールします。
+
+```bash
 conda activate t701-ht
 python -I -m pip install --no-index --find-links=motor_whl hightorque_robot==6.1.1
 python -I -m pip install -r requirements.txt
 ```
 
-オフラインテストを実行して、ドライバーのバージョン、依存関係、ロボットモデルを確認します。ロボットは接続しなくてもかまいません。テストで `OK` と表示されたら次に進みます。
+ロボットを接続していない状態で、依存関係、ドライバーのバージョン、デフォルトの URDF を確認します。最終行に `hightorque-robot 6.1.1, URDF nq=14` と表示されるはずです。
 
 ```bash
-python -I tests/test_v2_offline.py
+python -I -m pip check
+python -I - <<'PYTHON'
+from importlib.metadata import version
+import hightorque_robot, numpy, osqp, pinocchio, scipy, yaml
+
+driver = version("hightorque-robot")
+if driver != "6.1.1":
+    raise SystemExit(f"Expected hightorque-robot 6.1.1, got {driver}")
+model = pinocchio.buildModelFromUrdf("T701-HT_URDF/urdf/T701-HT.urdf")
+print(f"hightorque-robot {driver}, URDF nq={model.nq}")
+PYTHON
 ```
 
   </div>
@@ -385,13 +400,19 @@ python -I tests/test_v2_offline.py
 
 ### 通信ボードの確認
 
-ボードには**ファームウェア 6.0.0 以降**が必要です。Python ドライバーをインストールしても、ファームウェアは更新されません。
+このボードには**ファームウェア 6.0.0 以降**が必要です。Python ドライバーをインストールしても、ファームウェアは更新されません。
 
-左腕を **CAN1** に、右腕を **CAN2** に接続します。SDK は USB の列挙順にポートを選択します。最初の確認ではボードを1枚だけ接続し、出力に `caf1:ffff` があることを確認します。
+左腕を **CAN1** に、右腕を **CAN2** に接続します。最初の確認では、ボードを 1 枚だけ接続してください。`lsusb` の出力で `caf1:ffff` を探し、シリアルポートの詳細を確認します。
 
 ```bash
 lsusb -d caf1:ffff
+for port in /dev/ttyACM* /dev/ttyUSB*; do
+    [ -c "$port" ] || continue
+    udevadm info --query=property --name="$port" | grep -E '^(DEVNAME|ID_VENDOR_ID|ID_MODEL_ID|ID_SERIAL_SHORT|ID_USB_INTERFACE_NUM)='
+done
 ```
+
+`udevadm` の出力で、`ID_VENDOR_ID=caf1` と `ID_MODEL_ID=ffff` を持つ `DEVNAME` エントリを探します。ドライバーは、一致するシリアルポートを列挙した順に `canport_id` を割り当てます。左腕は最初のポートを使用します。右腕は単独でテストする場合でも 2 番目のポートが必要です。ボードを再接続したり、別のボードを追加したりすると、順序が変わることがあります。次の手順でドライバーのログを使用して対応関係を確認してください。デバイスのファイル名だけではポートの順序を特定できません。
 
   </div>
 </div>
@@ -402,7 +423,7 @@ lsusb -d caf1:ffff
 
 ### 関節とグリッパーの状態の読み取り
 
-左腕には `1`、右腕には `2`、両腕には `3` を入力します。選択した各腕の7つの関節とグリッパーすべての読み取り値が更新されることを確認します。終了するには `Ctrl+C` を押します。`无反馈`（フィードバックなし）と表示された場合は、電源を切り、キャリブレーションの前に配線を確認してください。
+左腕には `1`、右腕には `2`、両腕には `3` を入力します。スクリプトがシリアルポートを開きます。起動ログで `[CanPort1] serial ->` と `[CanPort2] serial ->` の横にあるデバイスパスを確認します。選択した各腕の 7 つの関節すべてとグリッパーから、最新の測定値が報告されていることを確認します。`Ctrl+C` を押すと終了し、ブレーキが要求されます。対応関係が間違っている場合や、`无反馈`（フィードバックなし）と表示される場合は、キャリブレーションと動作テストを延期してください。配線を確認する前に電源を切ってください。
 
 ```bash
 python scripts/t701_ht_read_state.py
@@ -421,10 +442,13 @@ python scripts/t701_ht_read_state.py
   <img width={520} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-zero-pose.png" alt="T701-HT zero pose" loading="lazy" />
 </div>
 
-スクリプトを実行して腕を選択します。メニューでは、`1` で状態を1回読み取り、`2` で継続的に監視し、`0` で終了します。
+:::warning[アームを選択する前に姿勢を設定してください]
 
-- **ゼロ位置を設定（`3`）**。まず、図のように関節とグリッパーを配置します。保存済みのゼロ位置が現在の姿勢で上書きされます。
-- **ゼロ位置に戻る（`4`）**。まず、移動経路に障害物がないことを確認します。腕が保存済みのゼロ位置に移動します。
+図のように関節とグリッパーを配置します。スクリプトを実行し、左アームには `1`、右アームには `2`、両方には `3` を入力します。**Enter キーを押して事前チェックに合格すると、スクリプトは保存済みのゼロ位置を現在の位置で直ちに上書きします。再確認はありません。** 状態の読み取りのみを行う場合は、前の手順を使用してください。
+
+:::
+
+両アームモードでは、スクリプトは書き込み前に両方のアームをチェックします。いずれかの事前チェックに失敗すると、両方の書き込みを中止します。チェックに合格した後は、2つの書き込みが独立して実行されるため、一方だけが成功する場合があります。各アームの結果を確認してください。成功後、スクリプトは `Ctrl+C` を押すまでリアルタイムのフィードバックを表示します。
 
 ```bash
 python scripts/t701_ht_set_zero.py
@@ -440,7 +464,7 @@ python scripts/t701_ht_set_zero.py
 ### デモの実行
 
 :::warning[デモを実行する前に]
-関節のゼロ位置を確認し、搭載物をすべて取り外して、アームの可動範囲に障害物がないことを確認してください。初回は片方のアームから始めてください。重力補償デモの開始時と停止時にはアームを支えてください。
+関節のゼロ位置を確認し、搭載物をすべて取り外して、アームの可動範囲内に障害物がないようにしてください。初回は片方のアームから始めてください。重力補償デモの開始時と停止時にはアームを支えてください。
 :::
 
 `scripts` ディレクトリに移動します。デモの開始後、左アームには `1`、右アームには `2`、両方には `3` を入力します。
@@ -451,13 +475,13 @@ cd scripts
 
 #### 重力補償
 
-このデモでは、関節トルクの制限内で重力補償 `G(q)` を適用し、アームを手で動かしやすくします。
+選択したアームがフィードバックチェックに合格すると、デモは直ちに重力補償トルクを送信します。開始前にモーターと URDF の関節方向を確認してください。デモは測定角度に `joint_signs` を適用し、モデルのトルク `G(q)` をモーター座標に戻してから、制限をかけて送信します。
 
 ```bash
 python t701_ht_gravity_compensation.py
 ```
 
-アームを支えながら `Ctrl+C` を押してモーターを停止します。
+アームを支え、`Ctrl+C` を押してブレーキを要求し、アームが停止したことを確認してください。
 
 その他の例については、[Pinocchio による運動学とキーボード制御](https://wiki.seeedstudio.com/ja/rebot_t701_ht_pinocchio/)および [VR 遠隔操作](https://wiki.seeedstudio.com/ja/rebot_t701_ht_vr/)を参照してください。
 
@@ -472,4 +496,4 @@ ROS 2 のトピック、サービス、軌道アクション、RViz2、運動学
 
 - **`lsusb` の出力がない**。ボードの電源と USB-C データケーブルを確認してください。ファームウェアが 6.0.0 以降であることを確認してください。
 - **関節のフィードバックがない**。電源を切ってから、左右のアームと CAN1 および CAN2 の接続を確認してください。電源を入れ、各アームを個別に読み取ってください。
-- **シリアルポートへのアクセスが拒否される**。`groups` を実行して、`dialout` グループに所属しているか確認してください。グループに参加した後、ログアウトして再度ログインしてください。
+- **シリアルポートへのアクセスが拒否される**。`groups` を実行して、`dialout` グループへの所属を確認してください。グループに参加した後、ログアウトして再度ログインしてください。
