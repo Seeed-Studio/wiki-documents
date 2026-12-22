@@ -451,6 +451,7 @@ const sidebars = {
         { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Agent`, label: 'reBot-RS with Agent Claw' },
         { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Ping_Pong` },
         { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Parameter_Identification`, label: 'reBot-RS Parameter Identification & Dynamics Control' },
+        { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_PolicyIK`, label: 'reBot-RS Inverse Kinematics with PolicyIK' },
       ],
     },
   ],

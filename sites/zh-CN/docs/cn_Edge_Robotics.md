@@ -76,6 +76,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/cn/wrc_demo_tutorial/"><span className="step-index">8</span><div><b>reBot-RS 与 Agent Claw</b></div></a>
         <a className="step-card" href="/cn/rebot_arm_b601_rs_ping_pong/"><span className="step-index">9</span><div><b>reBot-RS 乒乓球</b></div></a>
         <a className="step-card" href="/cn/rebot_arm_b601_rs_parameter_identification/"><span className="step-index">10</span><div><b>reBot-RS 参数辨识与动力学控制</b></div></a>
+        <a className="step-card" href="/cn/rebot_arm_b601_rs_policyik/"><span className="step-index">11</span><div><b>reBot-RS 与 PolicyIK 逆运动学控制</b></div></a>
       </div>
     </div>
     <div className="learning-group">

@@ -77,6 +77,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/wrc_demo_tutorial/"><span className="step-index">8</span><div><b>reBot-RS with Agent Claw</b></div></a>
         <a className="step-card" href="/rebot_arm_b601_rs_ping_pong/"><span className="step-index">9</span><div><b>reBot-RS Ping-Pong</b></div></a>
         <a className="step-card" href="/rebot_arm_b601_rs_parameter_identification/"><span className="step-index">10</span><div><b>reBot-RS Parameter Identification & Dynamics Control</b></div></a>
+        <a className="step-card" href="/rebot_arm_b601_rs_policyik/"><span className="step-index">11</span><div><b>reBot-RS Inverse Kinematics with PolicyIK</b></div></a>
       </div>
     </div>
     <div className="learning-group">

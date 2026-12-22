@@ -308,6 +308,7 @@ const sidebars = {
         { type: 'doc', id: `${RS}/cn_reBot_Arm_B601_RS_Agent`, label: 'reBot-RS 与 Agent Claw' },
         { type: 'doc', id: `${RS}/cn_reBot_Arm_B601_RS_Ping_Pong` },
         { type: 'doc', id: `${RS}/cn_reBot_Arm_B601_RS_Parameter_Identification`, label: 'reBot-RS 参数辨识与动力学控制' },
+        { type: 'doc', id: `${RS}/cn_reBot_Arm_B601_RS_PolicyIK`, label: 'reBot-RS 与 PolicyIK 逆运动学控制' },
       ],
     },
   ],
