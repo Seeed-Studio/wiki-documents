@@ -505,6 +505,7 @@ const sidebars = {
         { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_Web_Simulator_Developer_Guide`, label: 'reBot-DM Web Control System: Real Robot & MuJoCo' },
         { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_Holoscan_Gravity_Compensation` },
         { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_Parameter_Identification`, label: 'reBot-DM Parameter Identification & Dynamics Control' },
+        { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_PolicyIK`, label: 'reBot-DM Inverse Kinematics with PolicyIK' },
       ],
     },
   ],

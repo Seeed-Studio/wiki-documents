@@ -123,6 +123,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/cn/rebot_arm_b601_dm_web_simulator_developer_guide/"><span className="step-index">5</span><div><b>reBot-DM Web控制系统：真机与 MuJoCo</b></div></a>
         <a className="step-card" href="/cn/rebot_b601_dm_holoscan_gravity_compensation/"><span className="step-index">6</span><div><b>reBot-DM Holoscan5 重力补偿</b></div></a>
         <a className="step-card" href="/cn/rebot_arm_b601_dm_parameter_identification/"><span className="step-index">7</span><div><b>reBot-DM 参数辨识与动力学控制</b></div></a>
+        <a className="step-card" href="/cn/rebot_arm_b601_dm_policyik/"><span className="step-index">8</span><div><b>reBot-DM 与 PolicyIK 逆运动学控制</b></div></a>
       </div>
     </div>
     <div className="learning-group">
