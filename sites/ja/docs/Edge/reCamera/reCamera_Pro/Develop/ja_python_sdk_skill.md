@@ -13,14 +13,16 @@ keywords:
   - RV1126B
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_python_sdk_skill
+aliases:
+  - /recamera_pro_development_cpp_skill
 sku: 10003420
 sidebar_position: 4.5
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-22'
   author: Go
 url: https://wiki.seeedstudio.com/ja/recamera_pro_python_sdk_skill/
 createdAt: '2026-11-23'
-updatedAt: '2026-11-25'
+updatedAt: '2026-12-22'
 ---
 
 # Skill を使って reCamera Pro の Python アプリを開発する
@@ -34,7 +36,7 @@ updatedAt: '2026-11-25'
 この Skill 自体はカメラ上では動作しません。生成されるアプリは、デバイス側の `recamera_ext`、`kit`、および App Center manifest v2 を使用します。
 
 :::note
-この Skill の対象は **RV1126B SoC と aarch64 Linux を搭載した reCamera Pro** です。SG2002/RISC-V ベースの reCamera 2002 向けでは **ありません**。ネイティブ C++ 開発には [reCamera Pro Development Skill](/ja/recamera_pro_development_cpp_skill/) を使用してください。
+この Skill の対象は **RV1126B SoC と aarch64 Linux を搭載した reCamera Pro** です。SG2002/RISC-V ベースの reCamera 2002 向けでは **ありません**。ネイティブ C++ 開発については [SDK Setup](/ja/recamera_pro_sdk_setup/) を参照してください。
 :::
 
 ## Skill でできること
@@ -194,7 +196,7 @@ python skill/recamera-pysdk/scripts/deploy_app.py \
 
 - [reCamera Pro Python SDK Skill](https://github.com/Seeed-Studio/recamera-pro-ext-api/tree/main/skill/recamera-pysdk)
 - [reCamera Pro Extension API リポジトリ](https://github.com/Seeed-Studio/recamera-pro-ext-api)
-- [reCamera Pro Development Skill (C++)](/ja/recamera_pro_development_cpp_skill/)
+- [SDK Setup（C++）](/ja/recamera_pro_sdk_setup/)
 - [reCamera 2002 C/C++ Development](/ja/recamera_develop_with_c_cpp/)
 - [reCamera Pro 製品ページ](https://www.seeedstudio.com/reCamera-Pro-2GB.html)
 

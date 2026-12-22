@@ -13,14 +13,16 @@ keywords:
   - RV1126B
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_python_sdk_skill
+aliases:
+  - /recamera_pro_development_cpp_skill
 sku: 10003420
 sidebar_position: 4.5
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-22'
   author: Go
 url: https://wiki.seeedstudio.com/cn/recamera_pro_python_sdk_skill/
 createdAt: '2026-11-23'
-updatedAt: '2026-11-25'
+updatedAt: '2026-12-22'
 ---
 
 # 使用 Skill 开发 reCamera Pro Python 应用
@@ -34,7 +36,7 @@ updatedAt: '2026-11-25'
 该 skill 不在相机上运行。它生成的应用会在设备端使用 `recamera_ext`、`kit` 和 App Center manifest v2。
 
 :::note
-此 skill 面向 **搭载 RV1126B SoC 且运行 aarch64 Linux 的 reCamera Pro**。它**不适用于** SG2002/RISC-V 的 reCamera 2002。若要进行原生 C++ 开发，请使用 [reCamera Pro Development Skill](/cn/recamera_pro_development_cpp_skill/)。
+此 skill 面向 **搭载 RV1126B SoC 且运行 aarch64 Linux 的 reCamera Pro**。它**不适用于** SG2002/RISC-V 的 reCamera 2002。若要进行原生 C++ 开发，请参阅 [SDK 设置](/cn/recamera_pro_sdk_setup/)。
 :::
 
 ## Skill 能做什么
@@ -194,7 +196,7 @@ python skill/recamera-pysdk/scripts/deploy_app.py \
 
 - [reCamera Pro Python SDK Skill](https://github.com/Seeed-Studio/recamera-pro-ext-api/tree/main/skill/recamera-pysdk)
 - [reCamera Pro Extension API repository](https://github.com/Seeed-Studio/recamera-pro-ext-api)
-- [reCamera Pro Development Skill (C++)](/cn/recamera_pro_development_cpp_skill/)
+- [SDK 设置（C++）](/cn/recamera_pro_sdk_setup/)
 - [reCamera 2002 C/C++ Development](/cn/recamera_develop_with_c_cpp/)
 - [reCamera Pro product page](https://www.seeedstudio.com/reCamera-Pro-2GB.html)
 
