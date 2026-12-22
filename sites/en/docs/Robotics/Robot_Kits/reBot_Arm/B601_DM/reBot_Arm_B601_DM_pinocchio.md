@@ -773,6 +773,66 @@ ENABLED_JOINTS = ["joint1"]  # Enable only joint1
 
 ---
 
+## Hand-guided damping and spring return
+
+Run one demo at a time from the `reBotArm_control_py` repository root. The default serial port is `/dev/ttyACM0`. For `/dev/ttyACM1`, append `--channel /dev/ttyACM1` to the command.
+
+:::caution Before starting
+Calibrate the zero positions, close other programs using the serial port and empty the gripper. Clear the paths for hand guidance and the return to zero. Keep an independent support in place to carry the arm's weight. **All six motors are enabled even when the panel shows `OFF`. Within the normal range of motion, only gravity compensation remains active in `OFF`.**
+:::
+
+Both demos open the tuning panel by default. Click **中文** in the upper right to switch to Chinese. You can also type commands in the terminal running the script and press Enter. For terminal-only operation, append `--no-ui`.
+
+<div className="rebot-step-flow">
+<section className="rebot-step-item rebot-step-item--caution">
+<span className="rebot-step-number">11</span>
+<div className="rebot-step-content">
+<h4>Compare hand guidance with damping off and on</h4>
+<p className="rebot-step-label">Demo 11 · 11_dm_hand_guided_damping.py</p>
+
+```bash
+.venv/bin/python example/11_dm_hand_guided_damping.py
+```
+
+1. **Damping starts off (`OFF`).** Support the handle and wait for `手动拖动已就绪` (ready for hand guidance). Push slowly over a short distance, then return to the starting position and hold still.
+2. **Type `on` or click Enable damping.** Once you see `ON`, repeat the motion at the same speed and in the same direction. Compare the resistance. Stop, then repeat a little faster. You should feel more resistance.
+3. **Hold still, then type `off` or click Disable damping.** Repeat the motion. You can switch between `on` and `off` each time you stop to compare how the handle feels.
+4. Follow [Return to zero and exit](#return-to-zero-and-exit). Confirm that all six motors are disabled before starting Demo 12.
+
+If damping was `ON` when a joint crossed a limit, it resumes automatically once all joints are back in range. Type `off` while outside the limits to cancel automatic recovery.
+
+</div>
+</section>
+<section className="rebot-step-item rebot-step-item--caution">
+<span className="rebot-step-number">12</span>
+<div className="rebot-step-content">
+<h4>Set a reference pose and feel the spring pull</h4>
+<p className="rebot-step-label">Demo 12 · 12_dm_cartesian_impedance.py</p>
+
+```bash
+.venv/bin/python example/12_dm_cartesian_impedance.py
+```
+
+1. **Impedance starts off (`OFF`).** Support the handle and wait for `手动拖动已就绪` (ready for hand guidance). Choose a position within the joint limits with room to move in all directions. Set the orientation and hold still.
+2. **Type `on` or click Enable impedance.** The current handle position and orientation become the reference pose. Push gently over a short distance and hold still to feel the pull. Gradually ease off and watch the handle move toward the reference.
+3. **Hold still, then type `off` or click Disable impedance.** The spring pull stops. Move to a new pose, hold still and type `on` again to reset the reference.
+
+By default, the arm uses end-effector impedance and springs on all six joints. To try end-effector impedance alone, append `--no-joint-impedance` at launch. After a joint crosses a limit, the springs stay off. Bring the arm back within range and hold still before typing `on` again.
+
+</div>
+</section>
+</div>
+
+### Return to zero and exit
+
+Hold the handle still and clear the return path. Type `q` and press Enter, or click **Home and exit**. **Closing the panel also requests a return to zero.** If you see `启动暂停` (startup paused), support the arm without moving it and exit as described above.
+
+:::warning A return timeout can disable the motors immediately
+A feedback fault or return timeout can disable the motors immediately. Verify separately that the arm reached zero and that the terminal shows `已从新反馈确认六轴失能` (fresh feedback confirms all six motors are disabled). If either result is unclear, keep the support in place and check the current run's `logs/dm_cartesian_*.feedback.txt`.
+:::
+
+---
+
 ## Simulation Environment
 
 <div align="center">

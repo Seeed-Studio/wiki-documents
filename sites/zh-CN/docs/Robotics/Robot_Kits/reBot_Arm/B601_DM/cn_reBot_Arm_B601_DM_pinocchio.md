@@ -743,6 +743,66 @@ ENABLED_JOINTS = ["joint1"]  # 仅使能 joint1
 
 ---
 
+## 实机手动拖动与弹簧回位
+
+在 `reBotArm_control_py` 根目录运行以下命令，每次只启动一个案例。默认串口为 `/dev/ttyACM0`。如果使用 `/dev/ttyACM1`，在命令末尾加上 `--channel /dev/ttyACM1`。
+
+:::caution 实机启动前
+完成零点标定，关闭其他串口程序，夹爪保持空载。清空拖动和回零路径，全程用独立支撑承重。**启动后即使显示 `OFF`，六轴电机也已使能，正常拖动范围内仅保留重力补偿。**
+:::
+
+两个案例默认打开调参窗口，点击右上角的「中文」切换语言。也可以在运行脚本的终端输入命令并按回车。仅用终端时加上 `--no-ui`。
+
+<div className="rebot-step-flow">
+<section className="rebot-step-item rebot-step-item--caution">
+<span className="rebot-step-number">11</span>
+<div className="rebot-step-content">
+<h4>手动拖动，对比阻尼开关前后的手感</h4>
+<p className="rebot-step-label">Demo 11 · 11_dm_hand_guided_damping.py</p>
+
+```bash
+.venv/bin/python example/11_dm_hand_guided_damping.py
+```
+
+1. **阻尼默认关闭（`OFF`）。** 托稳手柄，等终端显示「手动拖动已就绪」。慢推一小段，再移回原处并停稳。
+2. **输入 `on` 或点击「开启阻尼」。** 确认显示 `ON` 后，用相同速度和方向再推一次，比较阻力。停稳后稍快地重复一次，阻力通常更明显。
+3. **停稳后输入 `off` 或点击「关闭阻尼」。** 重复刚才的动作。每次停稳后都可以切换 `on` 和 `off` 对比手感。
+4. 按下文「回零并退出」操作，确认六轴失能后再启动案例 12。
+
+若越界前阻尼为 `ON`，回到允许范围后会自动恢复。越界期间输入 `off` 可取消自动恢复。
+
+</div>
+</section>
+<section className="rebot-step-item rebot-step-item--caution">
+<span className="rebot-step-number">12</span>
+<div className="rebot-step-content">
+<h4>设置回位点，体验弹簧回拉</h4>
+<p className="rebot-step-label">Demo 12 · 12_dm_cartesian_impedance.py</p>
+
+```bash
+.venv/bin/python example/12_dm_cartesian_impedance.py
+```
+
+1. **阻抗默认关闭（`OFF`）。** 托稳手柄，等终端显示「手动拖动已就绪」。在关节允许范围内选一个四周有空间的位置，调整好朝向并停稳。
+2. **输入 `on` 或点击「开启阻抗」。** 此刻手柄的位置和朝向就是回位参考。轻推一小段并停住，感受回拉力。逐渐减小推力，观察手柄向回位点移动。
+3. **停稳后输入 `off` 或点击「关闭阻抗」。** 回拉力消失。移到新位置并停稳后，再输入 `on` 即可重设回位点。
+
+默认同时开启末端阻抗和六轴关节弹簧。只体验末端阻抗时，在启动命令末尾加上 `--no-joint-impedance`。越界后弹簧不会自动恢复，回到允许范围并停稳后再输入 `on`。
+
+</div>
+</section>
+</div>
+
+### 回零并退出
+
+停稳手柄，确认回零路径畅通，输入 `q` 并回车或点击「回零并退出」。**关闭窗口也会请求回零。** 若显示「启动暂停」，请勿拖动，托稳后按上述方式退出。
+
+:::warning 回零超时可能直接失能
+反馈故障或回零超时可能导致电机直接失能。先确认机械臂是否回到零位，再检查终端是否显示「已从新反馈确认六轴失能」。若结果不明确，请保持支撑并检查本次运行的 `logs/dm_cartesian_*.feedback.txt`。
+:::
+
+---
+
 ## 仿真环境
 
 <div align="center">
