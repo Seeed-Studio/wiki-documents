@@ -16,12 +16,14 @@ slug: /recamera_pro_python_sdk_skill
 sku: 10003420
 sidebar_position: 4.5
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-22'
   author: Go
 url: https://wiki.seeedstudio.com/recamera_pro_python_sdk_skill/
 createdAt: '2026-11-23'
-updatedAt: '2026-11-25'
+updatedAt: '2026-12-22'
 ---
+
+import AgentSkillsInstaller from '@site/src/components/recamera/agentSkills';
 
 # Use the Skill to Develop reCamera Pro Python Apps
 
@@ -63,15 +65,9 @@ This skill targets **reCamera Pro with the RV1126B SoC and aarch64 Linux**. It i
 
 ## Install the Skill
 
-The skill is a folder inside the SDK repository, with no separate installer. Clone the repository and copy it into your agent's skills directory:
+<AgentSkillsInstaller skill="recamera-pro" />
 
-```bash
-git clone --depth 1 https://github.com/Seeed-Studio/recamera-pro-ext-api.git
-mkdir -p ~/.claude/skills
-cp -r recamera-pro-ext-api/skill/recamera-pysdk ~/.claude/skills/recamera-pysdk
-```
-
-Codex uses `~/.agents/skills/recamera-pysdk`; for project-scoped development, use `.claude/skills/`. Keep `SKILL.md`, `references/`, and `scripts/`, then restart the agent.
+After installation, keep the skill directory name `recamera-pysdk` with `SKILL.md`, `references/`, and `scripts/`. For project-scoped development, use `.claude/skills/`. If the skill does not appear in your current session, restart the agent.
 
 ## Use the Skill: From Frames to an App Center App
 
