@@ -747,6 +747,10 @@ ENABLED_JOINTS = ["joint1"]  # 仅使能 joint1
 
 在 `reBotArm_control_py` 根目录运行以下命令，每次只启动一个案例。默认串口为 `/dev/ttyACM0`。如果使用 `/dev/ttyACM1`，在命令末尾加上 `--channel /dev/ttyACM1`。
 
+案例 11 和 12 都能直接使用仓库 `urdf/DM/identified/` 中的 B601-DM 原装空夹爪参考参数，无需另行下载。实机运行前先用 `--dry-run` 核对模型路径和参数，再用 `--preflight` 只读检查设备。参考参数来自一台机械臂，请先确认本机零位、夹爪和负载与模型相符。
+
+如果已有本机辨识结果，可将 `dm_real_identified_params.npz` 和配套的 `ReBot_Arm_DM_fixed_gripper.urdf` 放入 `calibration/dm/`，两个案例会优先使用它们。也可以用 `--params 文件路径` 指定 NPZ。只安装其中一个文件或校验失败时，程序会在连接电机前退出。
+
 :::caution 实机启动前
 完成零点标定，关闭其他串口程序，夹爪保持空载。清空拖动和回零路径，全程用独立支撑承重。**启动后即使显示 `OFF`，六轴电机也已使能，正常拖动范围内仅保留重力补偿。**
 :::
@@ -781,7 +785,7 @@ ENABLED_JOINTS = ["joint1"]  # 仅使能 joint1
 
 **默认模式仅限隔离台架，禁止手拖。** 每轴关节刚度为 3.0 N·m/rad，关节阻尼为 0.10 N·m·s/rad，附加力矩限幅为 5.0 N·m。重力补偿另行叠加。末端使用等效质量阻尼，阻尼比为 0.6，六轴基础 Kd 均为 0。
 
-台架默认从 `calibration/dm/` 加载本机的 `dm_real_identified_params.npz` 和配套的 `ReBot_Arm_DM_fixed_gripper.urdf`。这两个文件不随仓库分发，缺失时程序会在连接电机前退出。先离线核对参数。
+先离线检查台架配置。没有本机标定时，终端应显示「DM 内置参考辨识参数」。
 
 ```bash
 .venv/bin/python example/12_dm_cartesian_impedance.py --dry-run
@@ -795,7 +799,7 @@ ENABLED_JOINTS = ["joint1"]  # 仅使能 joint1
 
 等终端显示「隔离台架已就绪」。阻抗初始为 `OFF`。工装停稳后输入 `on` 记录参考位姿，仅用工装施加偏移。全程保持隔离，停稳后输入 `off` 关闭阻抗。
 
-**普通手动拖动**。请单独运行以下命令。此模式默认使用原始 URDF，关节刚度为 2.5 N·m/rad，关节阻尼为 0.08 N·m·s/rad，附加力矩限幅初始为 0.80 N·m，最高为 1.50 N·m。以下手拖步骤仅适用于此模式。
+**普通手动拖动**。请单独运行以下命令。此模式的关节刚度为 2.5 N·m/rad，关节阻尼为 0.08 N·m·s/rad，附加力矩限幅初始为 0.80 N·m，最高为 1.50 N·m。以下手拖步骤仅适用于此模式。
 
 ```bash
 .venv/bin/python example/12_dm_cartesian_impedance.py --hand-guided

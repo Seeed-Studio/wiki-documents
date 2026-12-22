@@ -777,6 +777,10 @@ ENABLED_JOINTS = ["joint1"]  # Enable only joint1
 
 Run one demo at a time from the `reBotArm_control_py` repository root. The default serial port is `/dev/ttyACM0`. For `/dev/ttyACM1`, append `--channel /dev/ttyACM1` to the command.
 
+Demos 11 and 12 include a reference fit for a B601-DM with its stock empty gripper in `urdf/DM/identified/`. No separate download is needed. Use `--dry-run` to check the selected model and settings offline, then `--preflight` for a read-only hardware check. The reference fit comes from one arm. Verify the zero positions, gripper and load on your own arm before use.
+
+To use a fit for your arm, place `dm_real_identified_params.npz` and its matching `ReBot_Arm_DM_fixed_gripper.urdf` in `calibration/dm/`. Both demos prefer this pair over the bundled fit. You can also select an NPZ explicitly with `--params FILE`. If the local pair is incomplete or validation fails, the program exits before connecting to the motors.
+
 :::caution Before starting
 Calibrate the zero positions, close other programs using the serial port and empty the gripper. Clear the paths for hand guidance and the return to zero. Keep an independent support in place to carry the arm's weight. **All six motors are enabled even when the panel shows `OFF`. Within the normal range of motion, only gravity compensation remains active in `OFF`.**
 :::
@@ -811,7 +815,7 @@ If damping was `ON` when a joint crossed a limit, it resumes automatically once 
 
 **The default mode requires an isolated test fixture. Do not move the arm by hand.** Each joint uses a stiffness of 3.0 N·m/rad, damping of 0.10 N·m·s/rad and an added torque limit of 5.0 N·m. Gravity compensation is applied separately. The end effector uses mass-based damping with a ratio of 0.6. Base Kd is zero on all six joints.
 
-Bench mode loads this arm's `dm_real_identified_params.npz` and matching `ReBot_Arm_DM_fixed_gripper.urdf` from `calibration/dm/`. The repository does not include these files. If either is missing, the program exits before connecting to the motors. Check the settings offline first.
+Check the bench settings offline. Without a local fit, the terminal should show `DM 内置参考辨识参数` (bundled DM reference fit).
 
 ```bash
 .venv/bin/python example/12_dm_cartesian_impedance.py --dry-run
@@ -825,7 +829,7 @@ Bench mode loads this arm's `dm_real_identified_params.npz` and matching `ReBot_
 
 Wait for `隔离台架已就绪` (isolated bench ready). Impedance starts `OFF`. Once the fixture is stationary, enter `on` to capture the reference pose. Use only the fixture to displace the arm. Keep everyone outside the work area and enter `off` when stationary to disable impedance.
 
-**Hand guidance.** Run the following command separately. This mode defaults to the original URDF, a joint stiffness of 2.5 N·m/rad and joint damping of 0.08 N·m·s/rad. The added torque limit starts at 0.80 N·m and cannot exceed 1.50 N·m. The following steps apply only to hand guidance.
+**Hand guidance.** Run the following command separately. This mode defaults to a joint stiffness of 2.5 N·m/rad and joint damping of 0.08 N·m·s/rad. The added torque limit starts at 0.80 N·m and cannot exceed 1.50 N·m. The following steps apply only to hand guidance.
 
 ```bash
 .venv/bin/python example/12_dm_cartesian_impedance.py --hand-guided
