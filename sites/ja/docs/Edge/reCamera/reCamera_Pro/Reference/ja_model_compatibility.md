@@ -13,11 +13,11 @@ slug: /recamera_pro_model_compatibility
 sku: 10003420
 sidebar_position: 4
 last_update:
-  date: 09/21/2026
+  date: '2026-12-22'
   author: yylin
 url: https://wiki.seeedstudio.com/ja/recamera_pro_model_compatibility/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # モデル互換性と出力フォーマット
@@ -103,7 +103,7 @@ ONNX モデルは、変換前に既知かつ静的な入力コントラクトを
 
 ## ネイティブ（C/C++）推論
 
-Web UI の外で動作するカスタムアプリケーション向けには、RKNN Runtime C API を通じてモデルをロードします。クロスコンパイル環境のセットアップと最小アプリケーションについては [SDK Setup](/ja/recamera_pro_sdk_setup/)、[Native Development](/ja/recamera_pro_media_dev/) を参照してください。C++ テンプレートを用いた AI エージェント支援ワークフローについては [Develop with AI Coding Agents](/ja/recamera_pro_development_cpp_skill/) を参照してください。
+Web UI の外で動作するカスタムアプリケーション向けには、RKNN Runtime C API を通じてモデルをロードします。クロスコンパイル環境のセットアップと最小アプリケーションについては [SDK Setup](/ja/recamera_pro_sdk_setup/)、[Native Development](/ja/recamera_pro_media_dev/) を参照してください。AI エージェント支援ワークフローについては [Skill を使う（Python SDK）](/ja/recamera_pro_python_sdk_skill/) を参照してください。
 
 ## サウンドモデル
 

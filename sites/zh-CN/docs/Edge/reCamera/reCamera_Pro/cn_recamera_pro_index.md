@@ -9,11 +9,11 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro
 sku: 10003420
 last_update:
-  date: 09/21/2026
+  date: '2026-12-22'
   author: Seeed Studio
 url: https://wiki.seeedstudio.com/cn/recamera_pro/
 createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+updatedAt: '2026-12-22'
 ---
 
 # 从这里开始
@@ -67,7 +67,7 @@ reCamera Pro 是一款基于 Rockchip RV1126B SoC（四核 Cortex-A53 @ 1.2 GHz�
 - [选择开发路径](/cn/recamera_pro_dev_path/)
 - [构建一个最小 SDK 应用](/cn/recamera_pro_sdk_setup/)
 - [终端、SSH 和调试 UART](/cn/recamera_pro_terminal/)
-- [使用 AI 编码代理进行开发](/cn/recamera_pro_development_cpp_skill/)
+- [使用 Skill（Python SDK）](/cn/recamera_pro_python_sdk_skill/)
 - [相机 / 音频 / 推理流水线](/cn/recamera_pro_media_dev/)
 - 外设：[IMU 数据](/cn/recamera_pro_imu_usage/) · [MIPI-DSI 显示屏](/cn/recamera_pro_mipi_dsi_screen_usage/) · [扬声器与音量](/cn/recamera_pro_speaker_usage/) · [GPIO 引脚](/cn/recamera_pro_gpio_guide/)
 - 示例：[倾斜与震动检测](/cn/recamera_pro_imu_tilt_shake_detection/) · [视觉唤醒 + 语音识别](/cn/recamera_pro_visual_wake_stt/)
