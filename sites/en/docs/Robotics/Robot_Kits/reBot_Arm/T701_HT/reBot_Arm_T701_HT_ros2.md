@@ -15,11 +15,11 @@ image: https://raw.githubusercontent.com/Welt-liu/T701_ROS2_SDK/main/assets/docs
 translation:
   skip: [zh-CN]
 last_update:
-  date: 12/03/2026
+  date: 12/22/2026
   author: liujunjie
 createdAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/rebot_t701_ht_ros2/
-updatedAt: '2026-12-03'
+updatedAt: '2026-12-22'
 ---
 
 import '/src/css/rebot-wiki-style.css';
@@ -50,7 +50,7 @@ import TabItem from '@theme/TabItem';
 
 The T701-HT ROS 2 SDK provides joint control, multipoint trajectories, QP inverse kinematics, gripper control, homing, and damping brake. Start with RViz2 and the examples without connecting a robot, then switch to hardware and send commands from your own ROS 2 nodes.
 
-The [SDK repository](https://github.com/Welt-liu/T701_ROS2_SDK) includes source code, the model, dependency wheels, and Chinese and English READMEs. Run every command on this page from the **`T701_ROS2_SDK` root directory** containing `start.sh`.
+This guide uses the V2 models and HighTorque 6.1.1 interface in the [T701 ROS 2 SDK](https://github.com/Welt-liu/T701_ROS2_SDK). See the [English README](https://github.com/Welt-liu/T701_ROS2_SDK/blob/main/README_EN.md) for the full reference. After cloning, open each terminal in the **T701_ROS2_SDK root directory** containing `start.sh`.
 
 :::note[Install separately from the Python SDK]
 
@@ -131,7 +131,7 @@ No robot connection is required. Simulation updates joint states from commands f
 
 Keep this terminal running. Set the RViz2 Fixed Frame to `base_link`; the model should update during the examples. To use one arm, close the current driver and replace `arms:=dual` with `arms:=left` or `arms:=right`.
 
-Dual-arm simulation uses `T701-HT-gripper.urdf` by default to display finger motion. Single-arm simulation defaults to the original model; add `gripper_model:=true` to enable movable fingers, for example `./start.sh sim arms:=left gripper_model:=true`. Use `gripper_model:=false` to select the original model.
+Dual-arm simulation defaults to the V2 movable-finger model, `T701-HT-gripper.urdf`. Single-arm simulation uses the V2 fixed-finger model, `T701-HT.urdf`. Run `./start.sh sim arms:=left gripper_model:=true` to see the left fingers move. Use `gripper_model:=false` for fixed fingers.
 
 ### Terminal B: read state
 
@@ -215,24 +215,28 @@ Follow the [Quick Start](https://wiki.seeedstudio.com/rebot_t701_ht_getting_star
 
 :::warning[First hardware run]
 
-Secure the robot, remove any payload, and clear its range of motion and return-to-zero path. Start with one arm and supervise the run. Check feedback after starting the driver before enabling motion.
+Secure the base, remove the payload, and empty the grippers. Test one arm first. Keep a trained operator within reach of the hardware emergency stop. Keep people, tables, cables, and other obstacles clear of both arms during motion, homing, and any movement after damping. The model cannot detect obstacles in the room.
+
+Nonzero angles at startup are expected. Check feedback first. Enabling attempts to hold the current pose. **Even the gripper demo returns all selected arms and grippers to zero when it finishes.** Homing preserves calibration. Ctrl+C may trigger homing. Use the hardware emergency stop in an emergency.
 
 :::
 
 ### Install the motor SDK
 
-Choose one command for your computer's architecture. Install it only once.
+Run `uname -m` and choose one installation block for your architecture. Simulation needs no motor wheel.
 
-Linux x86_64, Python 3.10:
+**Linux x86_64 · Python 3.10**. Use the build with the serial shutdown fix. The check prints `6.1.1+ros2.1`. The native API version remains `6.1.1`.
 
 ```bash
-.venv/bin/python -m pip install hardware_wheels/hightorque_robot-1.2.0-cp310-cp310-linux_x86_64.whl
+.venv/bin/python -m pip install --no-index --no-deps hardware_wheels/hightorque_robot-6.1.1+ros2.1-cp310-cp310-linux_x86_64.whl
+.venv/bin/python -I -c 'from importlib.metadata import version; print(version("hightorque-robot"))'
 ```
 
-Linux ARM64, Python 3.10:
+**Linux ARM64 · Python 3.10**. The upstream wheel lacks the shutdown fix. ARM64 hardware operation remains unverified. These commands install and check the import only. Before motion tests, [build the patched wheel](https://github.com/Welt-liu/T701_ROS2_SDK/blob/main/hardware_wheels/README.md) and verify serial feedback and shutdown on the target device.
 
 ```bash
-.venv/bin/python -m pip install hardware_wheels/hightorque_robot-1.0.0-cp310-cp310-linux_aarch64.whl
+.venv/bin/python -m pip install --no-index --no-deps hardware_wheels/hightorque_robot-6.1.1-cp310-cp310-linux_aarch64.whl
+.venv/bin/python -I -c 'import hightorque_robot as h; print(h.__version__)'
 ```
 
 ### Check wiring and serial ports
@@ -243,13 +247,17 @@ Linux ARM64, Python 3.10:
 | Right arm | CAN2 on the communication board |
 | Computer | USB connection to the communication board |
 
-Check the board's USB identity and set `board_serial` in `src/t701_ht_description/config/serial_binding.yaml` to its actual serial number. The driver resolves ports by board identity, so ACM enumeration changes do not require manual configuration changes.
+The board requires firmware 6.0.0 or later. Find the board with USB ID `caf1:ffff`. Match left CAN1 to interface `00` and right CAN2 to `02`.
 
 ```bash
-ls -l /dev/serial/by-id/
-ls -l /dev/ttyACM*
+for port in /dev/ttyACM* /dev/ttyUSB*; do
+  [ -c "$port" ] || continue
+  udevadm info -q property -n "$port" | grep -E '^(DEVNAME|ID_VENDOR_ID|ID_MODEL_ID|ID_SERIAL_SHORT|ID_USB_INTERFACE_NUM)='
+done
 id -nG
 ```
+
+Set `board_serial` in `src/t701_ht_description/config/serial_binding.yaml` to the quoted `ID_SERIAL_SHORT` of your board. Run `./build.sh` after editing. Restart the driver after reconnecting USB and check `V6 ports` in the startup log. The ttyACM suffix can change.
 
 If your user is not in the `dialout` group, run the following command, then log out of the desktop and log in again:
 
@@ -267,7 +275,7 @@ Use the left arm for the first run:
 
 Use `arms:=right` for the right arm or `arms:=dual` for both. Close the current driver before changing the arm selection. Startup reads feedback with motion disabled by default; keep terminal A running.
 
-Hardware uses `T701-HT-gripper.urdf` by default. RViz2 estimates finger travel from gripper motor feedback using an uncalibrated display mapping; it is not a measurement of the physical opening width. Add `gripper_model:=false` to the launch command to select the original model.
+Hardware defaults to the V2 movable-finger model `T701-HT-gripper.urdf`. RViz2 estimates finger travel from gripper motor feedback using an uncalibrated display mapping; it is not a measurement of the physical opening width. Add `gripper_model:=false` to the launch command to select the V2 fixed-finger model.
 
 ### Terminal B: check feedback
 
@@ -277,37 +285,52 @@ Hardware uses `T701-HT-gripper.urdf` by default. RViz2 estimates finger travel f
 ./start.sh real topic echo /diagnostics --once
 ```
 
-Check the selected arm's joint feedback and diagnostics before running a motion example. Use the gripper example below to observe the physical gripper response.
+Expect 7 joint readings for one arm or 14 for both. Motor ID 8 on each side controls its gripper separately. In `/diagnostics`, check for `backend=real`, `enabled=False`, `collision_blocked=False`, and an empty `last_error`. WARN can appear when disabled. Stop if feedback stalls, the side mapping is wrong, or a fault appears.
+
+:::warning[Hardware test results]
+
+In the [recorded tests](https://github.com/Welt-liu/T701_ROS2_SDK/blob/main/VALIDATION.md), both unloaded grippers cycled successfully. In the mirrored J1 test, the right arm undershot and the left arm timed out returning to its starting position. The operator accepted the 6.04 mm left IK error for this demo. The automatic check still failed against the 2 mm threshold. Verify feedback, motion, and homing on each arm before trying both together. If you see `Excursion unconfirmed`, `ik_hold`, or `fault`, stop testing and save the first error. Avoid increasing the amplitude or retrying automatically.
+
+:::
 
 ### Terminal B: run motion examples
 
 | Example | Expected behavior | Parameters and arm selection |
 | --- | --- | --- |
-| Joint motion | J1 of each selected arm moves back and forth from its current position | `0.10 rad` amplitude over `5 s` |
+| Joint motion | J1 of each selected arm moves back and forth from its current position | `0.05 rad` amplitude over `5 s` |
 | Multipoint trajectory | Execute four small trajectory segments from the current position | `8 s` motion time |
 | QP inverse kinematics | Generate a nearby tool target from the current pose, solve it, and check measured arrival | The example uses the left arm; use `--side right` with the right arm or both arms selected by the driver |
 | Gripper control | Set a gripper motor target and observe its response | Left target `0.4 rad`, observed for `5 s` by default; use `--side right` for the right gripper |
 
-Each command block below runs one example.
+Choose one example and run each command separately. Enable the arm first. Check that it holds its current pose and that the motion and homing paths are clear before running the second command.
 
 **Joint motion**
 
 ```bash
 ./start.sh real demo --mode enable
-./start.sh real demo --mode joint --duration 5 --amplitude 0.10
+```
+
+```bash
+./start.sh real demo --mode joint --duration 5 --amplitude 0.05
 ```
 
 **Multipoint trajectory**
 
 ```bash
 ./start.sh real demo --mode enable
-./start.sh real demo --mode trajectory --duration 8 --amplitude 0.10
+```
+
+```bash
+./start.sh real demo --mode trajectory --duration 8 --amplitude 0.05
 ```
 
 **QP inverse kinematics**
 
 ```bash
 ./start.sh real demo --mode enable
+```
+
+```bash
 ./start.sh real demo --mode ik --side left
 ```
 
@@ -315,10 +338,13 @@ Each command block below runs one example.
 
 ```bash
 ./start.sh real demo --mode enable
+```
+
+```bash
 ./start.sh real demo --mode gripper --side left --gripper 0.4
 ```
 
-On completion, these motion examples return the joints and grippers of all arms selected by the driver to zero, then apply damping brake. Enable control again before every new example. Joint and trajectory motion times exclude homing.
+Check the recorded amplitude in `Measured peaks`. On normal completion the driver homes all selected arms and grippers, disables motion, and requests damping. Joint and trajectory durations exclude homing. Check the workspace and diagnostics before re-enabling.
 
 ### Terminal B: home and stop
 
@@ -326,6 +352,9 @@ To request a separate return to zero:
 
 ```bash
 ./start.sh real demo --mode enable
+```
+
+```bash
 ./start.sh real demo --mode home
 ```
 
@@ -346,7 +375,7 @@ To request motor damping brake immediately and disable control without following
 | `--gripper` | Gripper motor angle target | `[-0.2, 2.2]` rad |
 | `--duration` | Joint and trajectory motion time, or state and gripper observation time | Joint and trajectory times exclude final homing. IK ends based on arrival checks rather than this duration |
 
-In dual-arm mode, joint motion runs on both arms together with the right J1 sign reversed. During the IK example, the other arm holds its current position.
+In dual-arm mode, joint and trajectory examples move both arms with opposite J1 signs. `--side` selects the IK or gripper action only. Both arms and grippers return to zero at the end.
 
 </section>
 
@@ -409,7 +438,7 @@ Single-arm mode creates only the selected side's tool and gripper interfaces. Mo
 
 :::note[Motor and model coordinates]
 
-Joint commands use `left_joint1` through `left_joint7` and `right_joint1` through `right_joint7`. `/joint_states` uses URDF names such as `A_l_joint1_link` with axis signs already converted; do not send it unchanged as a motor command. Each joint command must include all joints selected by the driver: 14 joints in dual-arm mode.
+Motor commands use `left_joint1` through `left_joint7` and `right_joint1` through `right_joint7`. Include every selected joint, 14 for both arms. V2 `/joint_states` uses `l_joint1` through `l_joint7` and `r_joint1` through `r_joint7`. Tool frames are `l_link7` and `r_link7`. Both sides use the sign conversion `[1, -1, -1, 1, -1, -1, 1]`. Do not send model states directly as motor commands.
 
 :::
 
@@ -442,7 +471,7 @@ Pose targets are expressed in `base_link`, with normalized quaternions in x, y, 
 | Parameter | Default | Description |
 | --- | --- | --- |
 | `arms` | `dual` | `left`, `right`, or `dual` |
-| `gripper_model` | `auto` | Use movable fingers by default on hardware and in dual-arm simulation; `true` explicitly enables them, and `false` selects the original model |
+| `gripper_model` | `auto` | Use movable fingers by default on hardware and in dual-arm simulation; `true` explicitly enables them, and `false` selects the V2 fixed-finger model |
 | `gravity_model` | `auto` | Hardware gravity feedforward follows the control model by default; explicitly select `standard` or `gripper` to override |
 | `rviz` | `true` | Start RViz2 |
 | `state_rate` | `50.0` | Control and state publication rate, from 5 to 100 Hz |
@@ -459,16 +488,16 @@ For multiple robots, set matching environment variable values in the relevant te
 
 | Trigger | Driver behavior | Notes |
 | --- | --- | --- |
-| Joint, trajectory, IK, or gripper example completes | Return home, apply damping brake, then disable motion | Re-enable before the next motion |
+| Joint, trajectory, IK, or gripper example completes | Return home, disable motion and request damping | Re-enable before the next motion |
 | First Ctrl+C in terminal B | Request the current motion to end and return home | Keep terminal A running until shutdown actions finish |
-| Ctrl+C in terminal A | Return home and brake before exiting when conditions permit | Control must be enabled, feedback valid, and the homing path checked |
+| Ctrl+C in terminal A | Return home and request damping before exiting when conditions permit | Control must be enabled, feedback valid, and the homing path checked |
 | Second interrupt | Request damping brake immediately | Stop waiting for homing |
 | Explicit stop or disable | Request damping brake immediately | Do not follow the homing path |
 | Trajectory cancellation | End the original trajectory and request homing | Confirm homing completion from actual state |
 
-A home service response of `success: true` means the request was accepted. Confirm completion from `home_phase=complete` for the corresponding task in `/diagnostics`, or use `demo --mode home` to wait for the result. `mode=braked` alone does not confirm successful homing, since an explicit stop also enters that state.
+A home response of `success: true` means the request was accepted. Match the `home_id` in `/diagnostics` and wait for `home_phase=complete`, or use `demo --mode home`. Simulation can report `braked`. A normal hardware stop reports `brake_requested`. Stopping after a fault preserves `fault` and its cause.
 
-Before sending damping brake, the driver confirms that every arm joint has a position error of at most `0.040 rad` and an absolute velocity of at most `0.080 rad/s`, and that the grippers have arrived. A successful brake command send completes homing and disables motion; a failed send reports homing failure. Per-joint targets, measured angles, errors, and velocities are available in `/diagnostics`. Joints may still move under gravity in damping mode.
+For homing, each arm joint must be within `0.040 rad` of zero and at or below `0.080 rad/s` in absolute speed. The grippers must settle too. After requesting damping, the hardware driver requires fresh feedback from all selected motors within `0.30 s`. Version 6.1.1 provides no write acknowledgement. Fresh feedback cannot confirm braking or standstill. Observe from a safe distance because gravity can still move the joints.
 
 Default geometry checks cover self-collision of selected arms, collisions with the body, and inter-arm collisions in dual-arm mode. With the gripper model, checks cover the body, arms, and wrist housings, excluding the four movable fingers. Single-arm mode does not check the other arm. Cables and external obstacles are also outside the checks, and discrete mesh checks do not represent a measured stopping distance. Invalid feedback, a rejected homing path, or failure to reach zero reports an error and attempts brake rather than reporting successful homing.
 

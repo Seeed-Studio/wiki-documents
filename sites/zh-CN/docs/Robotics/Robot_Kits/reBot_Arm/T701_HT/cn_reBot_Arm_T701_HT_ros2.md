@@ -12,7 +12,7 @@ keywords:
   - QP IK
 slug: /rebot_t701_ht_ros2
 last_update:
-  date: 12/03/2026
+  date: 12/22/2026
   author: liujunjie
 ---
 
@@ -44,7 +44,7 @@ import TabItem from '@theme/TabItem';
 
 T701-HT ROS 2 SDK 提供关节控制、多点轨迹、QP 逆运动学、夹爪、回零和阻尼刹车。你可以先在不连接机械臂的情况下，通过 RViz2 查看模型和运行例程，再切换到真机，并从自己的 ROS 2 节点发送命令。
 
-[SDK 仓库](https://github.com/Welt-liu/T701_ROS2_SDK) 提供源码、模型、依赖安装包和中英文 README。本文所有命令均从包含 `start.sh` 的 **`T701_ROS2_SDK` 根目录**执行。
+本页使用 [T701 ROS 2 SDK](https://github.com/Welt-liu/T701_ROS2_SDK) 的 V2 模型和 HighTorque 6.1.1 接口。第一次使用可以从[新手指南](https://github.com/Welt-liu/T701_ROS2_SDK/blob/main/agent.md)开始。下载后，所有终端都进入包含 `start.sh` 的 **T701_ROS2_SDK 根目录**。
 
 :::note[与 Python SDK 分别安装]
 
@@ -125,7 +125,7 @@ python3.10 -m venv --system-site-packages .venv
 
 保持该终端运行。RViz2 的 Fixed Frame 使用 `base_link`，模型应随例程更新。只查看单臂时，关闭当前驱动后，将 `arms:=dual` 改为 `arms:=left` 或 `arms:=right`。
 
-双臂仿真默认使用 `T701-HT-gripper.urdf`，可显示夹指开合。单臂仿真默认使用旧模型；需要可动夹指时，在启动命令后加 `gripper_model:=true`，例如 `./start.sh sim arms:=left gripper_model:=true`。使用 `gripper_model:=false` 可切回旧模型。
+双臂仿真默认使用 V2 可动夹指模型 `T701-HT-gripper.urdf`。单臂仿真默认使用 V2 固定夹指模型 `T701-HT.urdf`。运行 `./start.sh sim arms:=left gripper_model:=true` 可显示左夹指开合。使用 `gripper_model:=false` 可选择固定夹指。
 
 ### 终端 B：读取状态
 
@@ -209,24 +209,28 @@ python3.10 -m venv --system-site-packages .venv
 
 :::warning[首次运行真机]
 
-确认机械臂固定牢靠，取下负载并清空运动范围和回零路径。首次运行选择单臂，全程现场看护。启动驱动后先检查反馈，再使能运动。
+固定底座，取下负载，清空夹爪。先单臂测试，现场人员应能立即操作硬件急停。确保两臂动作、回零和请求阻尼后的回落范围内没有人员、桌面、线缆或其他障碍物。模型无法检测现场障碍。
+
+上电角度可以非零。启动后先读反馈，使能时驱动尝试保持当前姿态。**即使只运行夹爪例程，结束后也会让所选侧的整条手臂和夹爪回零。** 回零不会改写标定。Ctrl+C 可能触发回零，遇险请用硬件急停。
 
 :::
 
 ### 安装电机库
 
-按电脑架构选择一条命令，只需安装一次。
+运行 `uname -m`，按架构选择一个安装块。仿真无需安装电机库。
 
-Linux x86_64、Python 3.10：
+**Linux x86_64 · Python 3.10**。使用修复串口退出问题的本地构建。检查命令应输出 `6.1.1+ros2.1`。原生 API 版本仍为 `6.1.1`。
 
 ```bash
-.venv/bin/python -m pip install hardware_wheels/hightorque_robot-1.2.0-cp310-cp310-linux_x86_64.whl
+.venv/bin/python -m pip install --no-index --no-deps hardware_wheels/hightorque_robot-6.1.1+ros2.1-cp310-cp310-linux_x86_64.whl
+.venv/bin/python -I -c 'from importlib.metadata import version; print(version("hightorque-robot"))'
 ```
 
-Linux ARM64、Python 3.10：
+**Linux ARM64 · Python 3.10**。原厂包未包含上述修复，尚未在 ARM64 真机验证。以下命令仅安装并检查导入。运动测试前，请按[原生驱动说明](https://github.com/Welt-liu/T701_ROS2_SDK/blob/main/hardware_wheels/README.md)构建修复版并核对串口读数与退出过程。
 
 ```bash
-.venv/bin/python -m pip install hardware_wheels/hightorque_robot-1.0.0-cp310-cp310-linux_aarch64.whl
+.venv/bin/python -m pip install --no-index --no-deps hardware_wheels/hightorque_robot-6.1.1-cp310-cp310-linux_aarch64.whl
+.venv/bin/python -I -c 'import hightorque_robot as h; print(h.__version__)'
 ```
 
 ### 检查接线与串口
@@ -237,13 +241,17 @@ Linux ARM64、Python 3.10：
 | 右臂 | 通信板 CAN2 |
 | 电脑 | 通过 USB 连接通信板 |
 
-查看通信板的 USB 身份，将 `src/t701_ht_description/config/serial_binding.yaml` 中的 `board_serial` 设为实际通信板序列号。驱动按板子身份查找串口，无需根据 ACM 编号变化手动调整配置。
+通信板固件需为 6.0.0 或更高版本。查找 USB 标识为 `caf1:ffff` 的通信板，左 CAN1 对应接口 `00`，右 CAN2 对应接口 `02`。
 
 ```bash
-ls -l /dev/serial/by-id/
-ls -l /dev/ttyACM*
+for port in /dev/ttyACM* /dev/ttyUSB*; do
+  [ -c "$port" ] || continue
+  udevadm info -q property -n "$port" | grep -E '^(DEVNAME|ID_VENDOR_ID|ID_MODEL_ID|ID_SERIAL_SHORT|ID_USB_INTERFACE_NUM)='
+done
 id -nG
 ```
+
+将实际板卡的 `ID_SERIAL_SHORT` 填入 `src/t701_ht_description/config/serial_binding.yaml` 的 `board_serial`，保留引号。修改后运行 `./build.sh`。重新插拔 USB 后重启驱动，核对启动日志的 `V6 ports`。不要按 ttyACM 后缀推断左右臂。
 
 若当前用户不属于 `dialout` 组，执行下列命令后退出桌面登录并重新登录：
 
@@ -261,7 +269,7 @@ sudo usermod -aG dialout "$USER"
 
 右臂使用 `arms:=right`，双臂使用 `arms:=dual`。更换选臂前先关闭当前驱动。启动后只读取反馈，默认不会使能运动；保持终端 A 运行。
 
-真机默认使用 `T701-HT-gripper.urdf`。RViz2 根据夹爪电机反馈估算夹指行程，该显示映射未经真机标定，不能作为真实开度测量。需要旧模型时，在启动命令后加 `gripper_model:=false`。
+真机默认使用 V2 可动夹指模型 `T701-HT-gripper.urdf`。RViz2 根据夹爪电机反馈估算夹指行程，该显示映射未经真机标定，不能作为真实开度测量。需要 V2 固定夹指模型时，在启动命令后加 `gripper_model:=false`。
 
 ### 终端 B：检查反馈
 
@@ -271,37 +279,52 @@ sudo usermod -aG dialout "$USER"
 ./start.sh real topic echo /diagnostics --once
 ```
 
-确认所选机械臂的关节反馈和诊断无误后，再运行运动例程。夹爪例程用于观察实际开合响应。
+确认单臂有 7 个关节反馈，双臂有 14 个。每侧夹爪为 ID 8，单独控制。检查 `/diagnostics` 中的 `backend=real`、`enabled=False`、`collision_blocked=False` 和空的 `last_error`。未使能时允许出现 WARN。若反馈中断、左右臂映射错误或出现故障，先停止排查。
+
+:::warning[真机实测范围]
+
+在[本次实测](https://github.com/Welt-liu/T701_ROS2_SDK/blob/main/VALIDATION.md)中，两侧夹爪空载开合通过。双臂 J1 镜像往返时，右侧幅度不足，左侧返回起点超时。左臂 IK 复测位置误差为 6.04 mm，本次演示人工验收为 OK，驱动仍按 2 mm 门限报告未到位。先确认单臂反馈、运动和回零正常，再考虑双臂动作。若出现 `Excursion unconfirmed`、`ik_hold` 或 `fault`，停止测试并保存首条报错，不要提高幅度或自动重试。
+
+:::
 
 ### 终端 B：运行运动例程
 
 | 例程 | 预期行为 | 本例参数与选臂 |
 | --- | --- | --- |
-| 关节往返 | 所选机械臂 J1 从当前位置往返 | 幅度 `0.10 rad`，运动时间 `5 s` |
+| 关节往返 | 所选机械臂 J1 从当前位置往返 | 幅度 `0.05 rad`，运动时间 `5 s` |
 | 多点轨迹 | 从当前位置执行四段小幅轨迹 | 运动时间 `8 s` |
 | QP 逆运动学 | 根据当前姿态生成附近的末端目标，求解并检查实际到位 | 默认示例为左臂；右臂使用 `--side right`，且驱动需选择右臂或双臂 |
 | 夹爪控制 | 设置夹爪电机目标并观察响应 | 左侧目标 `0.4 rad`，默认观察 `5 s`；右侧使用 `--side right` |
 
-以下每组命令分别运行一个例程。
+每次只选一项，逐条运行。先单独使能，观察机械臂能否保持当前姿态。确认姿态稳定、运动和回零路径畅通后再发第二条命令。
 
 **关节往返**
 
 ```bash
 ./start.sh real demo --mode enable
-./start.sh real demo --mode joint --duration 5 --amplitude 0.10
+```
+
+```bash
+./start.sh real demo --mode joint --duration 5 --amplitude 0.05
 ```
 
 **多点轨迹**
 
 ```bash
 ./start.sh real demo --mode enable
-./start.sh real demo --mode trajectory --duration 8 --amplitude 0.10
+```
+
+```bash
+./start.sh real demo --mode trajectory --duration 8 --amplitude 0.05
 ```
 
 **QP 逆运动学**
 
 ```bash
 ./start.sh real demo --mode enable
+```
+
+```bash
 ./start.sh real demo --mode ik --side left
 ```
 
@@ -309,10 +332,13 @@ sudo usermod -aG dialout "$USER"
 
 ```bash
 ./start.sh real demo --mode enable
+```
+
+```bash
 ./start.sh real demo --mode gripper --side left --gripper 0.4
 ```
 
-以上运动例程完成后，会将驱动所选机械臂的关节和夹爪回零，再进入阻尼刹车状态；每次运行下一例程前都需要重新使能。关节和轨迹例程的运动时间不包含回零时间。
+检查 `Measured peaks` 中的实际幅度。正常结束后，驱动将所选机械臂和夹爪回零，再禁用运动并请求阻尼。关节和轨迹的运动时间不含回零时间。再次运动前检查现场及诊断，然后重新使能。
 
 ### 终端 B：回零与停止
 
@@ -320,6 +346,9 @@ sudo usermod -aG dialout "$USER"
 
 ```bash
 ./start.sh real demo --mode enable
+```
+
+```bash
 ./start.sh real demo --mode home
 ```
 
@@ -340,7 +369,7 @@ sudo usermod -aG dialout "$USER"
 | `--gripper` | 夹爪电机角度目标 | `[-0.2, 2.2]` rad |
 | `--duration` | 关节和轨迹的运动时间，或状态和夹爪的观察时间 | 关节和轨迹不包含最终回零时间；IK 根据到位状态结束，不用此参数指定时长 |
 
-在双臂模式下，关节例程两臂同步执行，右侧 J1 取反号；IK 例程的另一臂保持当前位置。
+双臂模式下，关节和轨迹例程同时控制两臂，右 J1 取反号。`--side` 仅选择 IK 或夹爪动作侧，例程结束后两臂及两侧夹爪都会回零。
 
 </section>
 
@@ -403,7 +432,7 @@ sudo usermod -aG dialout "$USER"
 
 :::note[电机坐标与模型坐标]
 
-关节命令使用 `left_joint1`～`left_joint7` 和 `right_joint1`～`right_joint7`。`/joint_states` 使用 `A_l_joint1_link` 等 URDF 名称，并已做方向换算，不能原样回填到电机命令。每条关节命令必须包含驱动所选侧的全部关节，双臂模式为 14 轴。
+关节命令使用 `left_joint1`～`left_joint7` 和 `right_joint1`～`right_joint7`，必须包含所选侧的全部关节，双臂为 14 轴。V2 的 `/joint_states` 使用 `l_joint1`～`l_joint7`、`r_joint1`～`r_joint7`，末端帧为 `l_link7`、`r_link7`。两侧均已按 `[1, -1, -1, 1, -1, -1, 1]` 换算方向，不能直接将模型状态回填为电机命令。
 
 :::
 
@@ -436,7 +465,7 @@ sudo usermod -aG dialout "$USER"
 | 参数 | 默认值 | 说明 |
 | --- | --- | --- |
 | `arms` | `dual` | `left`、`right` 或 `dual` |
-| `gripper_model` | `auto` | 真机和双臂仿真默认使用可动夹指模型；`true` 显式启用，`false` 使用旧模型 |
+| `gripper_model` | `auto` | 真机和双臂仿真默认使用可动夹指模型；`true` 显式启用，`false` 使用 V2 固定夹指模型 |
 | `gravity_model` | `auto` | 真机重力前馈默认跟随控制模型；可显式选择 `standard` 或 `gripper` |
 | `rviz` | `true` | 是否启动 RViz2 |
 | `state_rate` | `50.0` | 控制与状态发布频率，范围为 5～100 Hz |
@@ -453,16 +482,16 @@ sudo usermod -aG dialout "$USER"
 
 | 触发情况 | 驱动行为 | 注意事项 |
 | --- | --- | --- |
-| 关节、轨迹、IK 或夹爪例程正常完成 | 回零并阻尼刹车，完成后禁用运动 | 下次运动前重新使能 |
+| 关节、轨迹、IK 或夹爪例程正常完成 | 回零、禁用运动并请求阻尼 | 下次运动前重新使能 |
 | 终端 B 第一次按 Ctrl+C | 请求结束当前运动并回零 | 保持终端 A 运行，等待收尾完成 |
-| 终端 A 按 Ctrl+C | 条件满足时，回零刹车后退出 | 需控制已使能、反馈有效且回零路径通过检查 |
+| 终端 A 按 Ctrl+C | 条件满足时，回零并请求阻尼后退出 | 需控制已使能、反馈有效且回零路径通过检查 |
 | 再次中断 | 立即请求阻尼刹车 | 不继续等待回零 |
 | 显式停止或禁用 | 立即请求阻尼刹车 | 不执行回零 |
 | 轨迹取消 | 结束原轨迹并请求回零 | 根据实际状态确认回零完成 |
 
-回零服务返回 `success: true` 表示请求已受理。通过 `/diagnostics` 中对应任务的 `home_phase=complete` 确认完成，或使用 `demo --mode home` 等待结果；仅有 `mode=braked` 不能证明回零成功，显式停止也会进入该状态。
+回零服务返回 `success: true` 表示请求已受理。按 `home_id` 在 `/diagnostics` 中核对本次任务的 `home_phase=complete`，或运行 `demo --mode home` 等待结果。仿真可报告 `braked`。真机正常停止时报告 `brake_requested`，故障后停止会保留 `fault` 及原因。
 
-驱动在发送阻尼刹车前确认各臂关节位置误差不超过 `0.040 rad`、速度绝对值不超过 `0.080 rad/s`，且夹爪已到位。刹车指令发送成功即报告回零完成并禁用运动，发送失败则报告回零失败。各轴目标、实测角度、误差和速度可在 `/diagnostics` 查看。阻尼模式下，关节仍可能受重力而移动。
+回零时，驱动检查每个臂关节的位置误差不超过 `0.040 rad`、速度绝对值不超过 `0.080 rad/s`，并检查夹爪到位。真机请求阻尼后，所有所选电机还须在 `0.30 s` 内刷新反馈。6.1.1 没有写入确认，收到新反馈无法证明制动生效或设备静止。关节仍可能受重力移动，请在安全距离外观察。
 
 默认几何检查覆盖所选机械臂自碰撞、与本体碰撞，以及双臂模式下的两臂互撞。带夹爪模型的检查覆盖机身、手臂和腕部壳体，四个可动夹指不参与碰撞检测。单臂模式不检查另一臂，线缆和外部障碍物也不在检测范围内；离散网格检查不代表实测制动距离。反馈失效、回零路径被拒绝或未到位时，驱动报告错误并尝试刹车，不报告回零成功。
 
