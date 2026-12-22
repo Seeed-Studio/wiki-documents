@@ -4,7 +4,14 @@ import styles from './effects.module.css';
 
 // Magic UI Terminal inspired sequential typing & output demo.
 // Respects prefers-reduced-motion by showing the complete session immediately.
-export function AgentTerminal({ agentName, command, lines, replayLabel = 'Replay', title = '~/reSpeaker_Clip' }) {
+export function AgentTerminal({
+  agentName,
+  command,
+  lines,
+  replayLabel = 'Replay',
+  title = '~/reSpeaker_Clip',
+  demoLabel,
+}) {
   const [runId, setRunId] = useState(0);
   const [reduced, setReduced] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
@@ -21,7 +28,7 @@ export function AgentTerminal({ agentName, command, lines, replayLabel = 'Replay
   useEffect(() => {
     setStepIndex(reduced ? lines.length : 0);
     setTypedChars(0);
-  }, [agentName, command, runId, reduced, lines.length]);
+  }, [agentName, command, runId, reduced, lines]);
 
   useEffect(() => {
     if (reduced || stepIndex >= lines.length) return undefined;
@@ -44,7 +51,7 @@ export function AgentTerminal({ agentName, command, lines, replayLabel = 'Replay
   const finished = reduced || stepIndex >= lines.length;
 
   return (
-    <div className={`${styles.glass} ${styles.terminal}`} data-glass="" aria-label={`${agentName} terminal demo`}>
+    <div className={`${styles.glass} ${styles.terminal}`} data-glass="" aria-label={demoLabel || `${agentName} terminal demo`}>
       <div className={styles.terminalBar}>
         <div className={styles.terminalDots} aria-hidden="true">
           <span />

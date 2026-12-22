@@ -19,7 +19,7 @@ function catalog(text, locale) {
     category: text.nav.agents,
   }));
   const examples = projects.map((project) => ({
-    ...project[locale],
+    ...(project[locale] || project.en),
     to: project.guide || hubRoutes.projects,
     category: text.nav.projects,
   }));

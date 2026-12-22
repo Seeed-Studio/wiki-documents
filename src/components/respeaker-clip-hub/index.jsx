@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import { useHistory, useLocation } from '@docusaurus/router';
 import {
@@ -43,6 +44,33 @@ import styles from './styles.module.css';
 const icons = { mic: FiMic, code: FiCode, chip: FiCpu };
 const artPath = 'https://files.seeedstudio.com/wiki/reSpeaker_Clip/clip_hub/';
 const product = 'reSpeaker Clip';
+
+export function normalizeClipLocale(locale) {
+  const value = String(locale || 'en').toLowerCase();
+
+  if (value === 'cn' || value === 'zh-cn' || value.startsWith('zh-')) {
+    return 'cn';
+  }
+
+  if (value === 'ja' || value.startsWith('ja-')) return 'ja';
+  if (value === 'es' || value.startsWith('es-')) return 'es';
+
+  if (value === 'pt' || value === 'pt-br' || value === 'pt_br' || value.startsWith('pt-')) {
+    return 'pt-br';
+  }
+
+  return 'en';
+}
+
+function projectCopy(item, locale) {
+  return item[locale] || item.en;
+}
+
+function terminalLinesFor(tool, locale) {
+  const lines = tool.terminalLines;
+  if (Array.isArray(lines)) return lines;
+  return lines[locale] || lines.en || [];
+}
 
 function Navigation({ page, text }) {
   return (
@@ -98,7 +126,7 @@ function HubLinkCard({ to, tag, icon, brandIcon, title, description, footer }) {
 // Unified clickable liquid-glass card for Community Projects on Home (entire card jumps to project guide).
 function HomeProjectCard({ item, locale, text }) {
   const image = useBaseUrl(`${artPath}${item.cover || ''}`);
-  const { title, description } = item[locale];
+  const { title, description } = projectCopy(item, locale);
   const destination = item.guide || hubRoutes.projects;
 
   return (
@@ -124,7 +152,7 @@ function HomeProjectCard({ item, locale, text }) {
 // Full project card on the /projects page (keeps explicit Tutorial / Source code / Demo links).
 function ProjectDetailCard({ item, locale, text }) {
   const image = useBaseUrl(`${artPath}${item.cover || ''}`);
-  const { title, description } = item[locale];
+  const { title, description } = projectCopy(item, locale);
 
   return (
     <TiltCard as="article" className={`${glass} ${styles.projectCard}`} data-glass="">
@@ -192,7 +220,7 @@ function PromptCopyBox({ text }) {
 }
 
 // Dedicated interactive Agent workbench rendered exclusively on /respeaker_clip_hub/agents/.
-function AgentWorkbench({ text }) {
+function AgentWorkbench({ text, locale }) {
   const { search, pathname, hash } = useLocation();
   const history = useHistory();
   const validIds = tools.map((t) => t.id);
@@ -264,8 +292,9 @@ function AgentWorkbench({ text }) {
           <AgentTerminal
             agentName={tool.name}
             command={tool.command}
-            lines={tool.terminalLines}
+            lines={terminalLinesFor(tool, locale)}
             replayLabel={text.replay}
+            demoLabel={text.terminalDemo(tool.name)}
           />
         </div>
       </div>
@@ -501,7 +530,7 @@ function Workflow({ title, steps, to, label }) {
   );
 }
 
-function Agents({ text }) {
+function Agents({ text, locale }) {
   return (
     <>
       <nav className={styles.jumpLinks} aria-label={text.sections}>
@@ -532,7 +561,7 @@ function Agents({ text }) {
           <Workflow
             title={text.voiceManual}
             steps={text.manualSteps}
-            to={`${guides.start}#${text.transcriptionAnchor}`}
+            to={text.transcriptionAnchor ? `${guides.start}#${text.transcriptionAnchor}` : guides.start}
             label={text.transcriptionGuide}
           />
         </div>
@@ -545,7 +574,7 @@ function Agents({ text }) {
           </Link>
         </h2>
         <p className={styles.sectionIntro}>{text.developIntro}</p>
-        <AgentWorkbench text={text} />
+        <AgentWorkbench text={text} locale={locale} />
         <section className={`${glass} ${styles.firmware}`} data-glass="">
           <h3>
             <Link href={`${source}/blob/main/skills/clip-dev/SKILL.md`}>
@@ -613,9 +642,9 @@ function Projects({ locale, text }) {
 }
 
 export default function ClipHub({ page }) {
-  const baseUrl = useBaseUrl('/');
-  const activeLocale = baseUrl.startsWith('/cn') ? 'cn' : 'en';
-  const text = copy[activeLocale];
+  const { i18n } = useDocusaurusContext();
+  const activeLocale = normalizeClipLocale(i18n.currentLocale);
+  const text = copy[activeLocale] || copy.en;
   const {
     frontMatter: { title, description },
   } = useDoc();
@@ -644,7 +673,7 @@ export default function ClipHub({ page }) {
               <p>{description}</p>
             </header>
             {page === 'tutorials' && <Tutorials text={text.tutorials} />}
-            {page === 'agents' && <Agents text={text.agents} />}
+            {page === 'agents' && <Agents text={text.agents} locale={activeLocale} />}
             {page === 'projects' && <Projects locale={activeLocale} text={text.projects} />}
           </div>
         )}
