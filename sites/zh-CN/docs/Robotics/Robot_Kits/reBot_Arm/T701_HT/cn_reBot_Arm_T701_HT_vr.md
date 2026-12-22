@@ -71,13 +71,45 @@ import TabItem from '@theme/TabItem';
 conda activate t701-ht
 ```
 
+### 检查连接
+
+选择 USB 或 WiFi，完成对应的检查后再启动串流界面。
+
+<Tabs defaultValue="usb" groupId="t701-vr-connection">
+<TabItem value="usb" label="USB 有线">
+
+Ubuntu 上如果尚未安装 ADB，先执行 `sudo apt install adb`。在头显上开启开发者模式和 USB 调试，用 USB 数据线连接电脑，然后运行以下命令。
+
+```bash
+adb devices
+```
+
+如果显示 `unauthorized`，在头显内允许 USB 调试，再次运行 `adb devices`。确认设备状态为 `device` 后再继续。
+
+</TabItem>
+<TabItem value="wifi" label="WiFi 无线">
+
+将头显与电脑连接到同一局域网。WiFi 模式无需 USB 数据线或 ADB。
+
+Ubuntu 上如果尚未安装 OpenSSL，先执行 `sudo apt install openssl`。然后查看电脑的局域网 IP 并检查 OpenSSL 版本。
+
+```bash
+hostname -I
+openssl version
+```
+
+记下电脑与头显所在局域网的 IP 地址，跳过 Docker、VPN 等虚拟网卡地址。
+
+</TabItem>
+</Tabs>
+
 </section>
 
 <section className="section-card">
 
 ## 启动串流
 
-在第一个终端运行串流界面：
+在同一终端启动串流界面。
 
 ```bash
 python Quest_controller_stream/quest_stream_tui.py
@@ -88,17 +120,7 @@ python Quest_controller_stream/quest_stream_tui.py
 <Tabs defaultValue="usb" groupId="t701-vr-connection">
 <TabItem value="usb" label="USB 有线">
 
-#### 连接与参数
-
-在头显上开启开发者模式，用 USB 数据线连接运行 SDK 的电脑，并在头显内允许 USB 调试。在另一终端检查：
-
-```bash
-adb devices
-```
-
-设备状态应为 `device`；如果显示 `unauthorized`，在头显内确认授权。Ubuntu 未安装 `adb` 时，先执行 `sudo apt install adb`。
-
-将串流界面设为：
+#### 串流参数
 
 | 设置 | 值 |
 | --- | --- |
@@ -130,20 +152,7 @@ python Quest_controller_stream/start_stream_server.py --http-host 0.0.0.0 --http
 </TabItem>
 <TabItem value="wifi" label="WiFi 无线">
 
-#### 连接与参数
-
-头显与运行 SDK 的电脑连接同一局域网。此方式不依赖 USB 数据线、ADB 或 USB 调试授权。
-
-在电脑终端查看局域网 IP 并检查 OpenSSL：
-
-```bash
-hostname -I
-openssl version
-```
-
-使用电脑在该局域网中的实际 IP，不要选择 Docker、VPN 等虚拟网卡地址。Ubuntu 未安装 OpenSSL 时，执行 `sudo apt install openssl`。
-
-将串流界面设为：
+#### 串流参数
 
 | 设置 | 值 |
 | --- | --- |
