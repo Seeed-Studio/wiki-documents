@@ -781,7 +781,7 @@ Run one demo at a time from the `reBotArm_control_py` repository root. The defau
 Calibrate the zero positions, close other programs using the serial port and empty the gripper. Clear the paths for hand guidance and the return to zero. Keep an independent support in place to carry the arm's weight. **All six motors are enabled even when the panel shows `OFF`. Within the normal range of motion, only gravity compensation remains active in `OFF`.**
 :::
 
-Both demos open the tuning panel by default. Click **中文** in the upper right to switch to Chinese. You can also type commands in the terminal running the script and press Enter. For terminal-only operation, append `--no-ui`.
+Both demos open the tuning panel by default. Click **中文** in the upper right to switch to Chinese. You can also type commands in the terminal running the script and press Enter. Demo 11 and the hand-guided mode of Demo 12 accept `--no-ui`. The isolated bench requires the panel.
 
 <div className="rebot-step-flow">
 <section className="rebot-step-item rebot-step-item--caution">
@@ -806,11 +806,29 @@ If damping was `ON` when a joint crossed a limit, it resumes automatically once 
 <section className="rebot-step-item rebot-step-item--caution">
 <span className="rebot-step-number">12</span>
 <div className="rebot-step-content">
-<h4>Set a reference pose and feel the spring pull</h4>
+<h4>Select an impedance mode and set a reference pose</h4>
 <p className="rebot-step-label">Demo 12 · 12_dm_cartesian_impedance.py</p>
+
+**The default mode requires an isolated test fixture. Do not move the arm by hand.** Each joint uses a stiffness of 3.0 N·m/rad, damping of 0.10 N·m·s/rad and an added torque limit of 5.0 N·m. Gravity compensation is applied separately. The end effector uses mass-based damping with a ratio of 0.6. Base Kd is zero on all six joints.
+
+Bench mode loads this arm's `dm_real_identified_params.npz` and matching `ReBot_Arm_DM_fixed_gripper.urdf` from `calibration/dm/`. The repository does not include these files. If either is missing, the program exits before connecting to the motors. Check the settings offline first.
+
+```bash
+.venv/bin/python example/12_dm_cartesian_impedance.py --dry-run
+```
+
+**Starting the isolated bench.** Verify that independent fall protection and the emergency stop are ready. Clear the work area and the return path. Run the following command and enter `BENCH` at the prompt. Any other input cancels startup.
 
 ```bash
 .venv/bin/python example/12_dm_cartesian_impedance.py
+```
+
+Wait for `隔离台架已就绪` (isolated bench ready). Impedance starts `OFF`. Once the fixture is stationary, enter `on` to capture the reference pose. Use only the fixture to displace the arm. Keep everyone outside the work area and enter `off` when stationary to disable impedance.
+
+**Hand guidance.** Run the following command separately. This mode defaults to the original URDF, a joint stiffness of 2.5 N·m/rad and joint damping of 0.08 N·m·s/rad. The added torque limit starts at 0.80 N·m and cannot exceed 1.50 N·m. The following steps apply only to hand guidance.
+
+```bash
+.venv/bin/python example/12_dm_cartesian_impedance.py --hand-guided
 ```
 
 1. **Impedance starts off (`OFF`).** Support the handle and wait for `手动拖动已就绪` (ready for hand guidance). Choose a position within the joint limits with room to move in all directions. Set the orientation and hold still.
@@ -825,7 +843,7 @@ By default, the arm uses end-effector impedance and springs on all six joints. T
 
 ### Return to zero and exit
 
-Hold the handle still and clear the return path. Type `q` and press Enter, or click **Home and exit**. **Closing the panel also requests a return to zero.** If you see `启动暂停` (startup paused), support the arm without moving it and exit as described above.
+Wait for the arm to stop and clear the return path. Type `q` and press Enter, or click **Home and exit**. **Closing the panel also requests a return to zero.** If you see `启动暂停` (startup paused), support the arm without moving it and exit as described above.
 
 :::warning A return timeout can disable the motors immediately
 A feedback fault or return timeout can disable the motors immediately. Verify separately that the arm reached zero and that the terminal shows `已从新反馈确认六轴失能` (fresh feedback confirms all six motors are disabled). If either result is unclear, keep the support in place and check the current run's `logs/dm_cartesian_*.feedback.txt`.

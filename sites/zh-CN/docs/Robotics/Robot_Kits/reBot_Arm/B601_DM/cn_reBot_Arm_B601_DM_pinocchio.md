@@ -751,7 +751,7 @@ ENABLED_JOINTS = ["joint1"]  # 仅使能 joint1
 完成零点标定，关闭其他串口程序，夹爪保持空载。清空拖动和回零路径，全程用独立支撑承重。**启动后即使显示 `OFF`，六轴电机也已使能，正常拖动范围内仅保留重力补偿。**
 :::
 
-两个案例默认打开调参窗口，点击右上角的「中文」切换语言。也可以在运行脚本的终端输入命令并按回车。仅用终端时加上 `--no-ui`。
+两个案例默认打开调参窗口，点击右上角的「中文」切换语言。也可以在运行脚本的终端输入命令并按回车。案例 11 和案例 12 的普通手拖模式支持 `--no-ui`，隔离台架模式必须使用面板。
 
 <div className="rebot-step-flow">
 <section className="rebot-step-item rebot-step-item--caution">
@@ -776,11 +776,29 @@ ENABLED_JOINTS = ["joint1"]  # 仅使能 joint1
 <section className="rebot-step-item rebot-step-item--caution">
 <span className="rebot-step-number">12</span>
 <div className="rebot-step-content">
-<h4>设置回位点，体验弹簧回拉</h4>
+<h4>选择阻抗模式并设置回位点</h4>
 <p className="rebot-step-label">Demo 12 · 12_dm_cartesian_impedance.py</p>
+
+**默认模式仅限隔离台架，禁止手拖。** 每轴关节刚度为 3.0 N·m/rad，关节阻尼为 0.10 N·m·s/rad，附加力矩限幅为 5.0 N·m。重力补偿另行叠加。末端使用等效质量阻尼，阻尼比为 0.6，六轴基础 Kd 均为 0。
+
+台架默认从 `calibration/dm/` 加载本机的 `dm_real_identified_params.npz` 和配套的 `ReBot_Arm_DM_fixed_gripper.urdf`。这两个文件不随仓库分发，缺失时程序会在连接电机前退出。先离线核对参数。
+
+```bash
+.venv/bin/python example/12_dm_cartesian_impedance.py --dry-run
+```
+
+**隔离台架启动**。确认独立防坠和急停就绪、人员已撤离、回零路径已清空后，运行以下命令，在提示时输入 `BENCH`。其他输入会取消启动。
 
 ```bash
 .venv/bin/python example/12_dm_cartesian_impedance.py
+```
+
+等终端显示「隔离台架已就绪」。阻抗初始为 `OFF`。工装停稳后输入 `on` 记录参考位姿，仅用工装施加偏移。全程保持隔离，停稳后输入 `off` 关闭阻抗。
+
+**普通手动拖动**。请单独运行以下命令。此模式默认使用原始 URDF，关节刚度为 2.5 N·m/rad，关节阻尼为 0.08 N·m·s/rad，附加力矩限幅初始为 0.80 N·m，最高为 1.50 N·m。以下手拖步骤仅适用于此模式。
+
+```bash
+.venv/bin/python example/12_dm_cartesian_impedance.py --hand-guided
 ```
 
 1. **阻抗默认关闭（`OFF`）。** 托稳手柄，等终端显示「手动拖动已就绪」。在关节允许范围内选一个四周有空间的位置，调整好朝向并停稳。
@@ -795,7 +813,7 @@ ENABLED_JOINTS = ["joint1"]  # 仅使能 joint1
 
 ### 回零并退出
 
-停稳手柄，确认回零路径畅通，输入 `q` 并回车或点击「回零并退出」。**关闭窗口也会请求回零。** 若显示「启动暂停」，请勿拖动，托稳后按上述方式退出。
+等机械臂停稳，确认回零路径畅通，输入 `q` 并回车或点击「回零并退出」。**关闭窗口也会请求回零。** 若显示「启动暂停」，保持可靠支撑，不要移动机械臂，按上述方式退出。
 
 :::warning 回零超时可能直接失能
 反馈故障或回零超时可能导致电机直接失能。先确认机械臂是否回到零位，再检查终端是否显示「已从新反馈确认六轴失能」。若结果不明确，请保持支撑并检查本次运行的 `logs/dm_cartesian_*.feedback.txt`。
