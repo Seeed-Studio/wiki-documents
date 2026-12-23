@@ -245,6 +245,26 @@ The two devices only establish a connection when they have both received each ot
 
 ## FAQ
 
+### Stuck on Loading screen
+
+If the device stays on the `Loading...` screen after a reboot and cannot connect to the app, the cause may be a known issue in MeshCore v1.18.0. The device fails to start when the contact list exceeds its capacity and `Overwrite Oldest` is enabled. This issue has been fixed in [v1.19.0](https://github.com/meshcore-dev/MeshCore/pull/3782).
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/l1_meshcore_stuck_loading.jpg" alt="Wio Tracker L1 Pro stuck on the Loading screen" width={300} height="auto" /></p>
+
+**Method 1: Update the firmware**
+
+Connect the device to your computer with a USB data cable and double-press the `RST` button to enter DFU mode. In the [MeshCore Web Flasher](https://flasher.meshcore.io/), choose `Seeed Studio Wio Tracker L1 Pro` and update the `Companion Bluetooth` firmware to v1.19.0 or later. Skip `Erase Flash` so that your existing data is kept where possible.
+
+**Method 2: Erase and reflash**
+
+If the device is still stuck on the `Loading...` screen, enter DFU mode again, then click `Erase Flash` in the Web Flasher. After the erase is complete, enter DFU mode again and install the `Companion Bluetooth` firmware (v1.19.0 or later).
+
+:::warning
+Erasing the flash may delete your device identity, contacts, and settings.
+:::
+
+If the device still cannot be recovered, please contact [technical support](#tech-support--product-discussion).
+
 ### Firmware Update Failed / OTA Recovery
 
 If your Wio Tracker L1 becomes unresponsive after a firmware update, try the following:
