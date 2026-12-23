@@ -231,11 +231,11 @@ html[data-theme="dark"] .rp-mini-antenna { color: #adc4ce; }
   .rp-gaze { transition: transform 130ms ease-out; }
   .rp-eyes { animation: rpBlink 5.6s infinite; }
   .rp-lights i { animation-name: rpGlow; animation-iteration-count: infinite; }
-  .rp-rs-link { transform-origin: 45px 44px; }
-  .rp-rs-wrist { transform-origin: 108px 67px; }
+  .rp-rs-link { transform-origin: 602px 125px; }
+  .rp-rs-wrist { transform-origin: 440px 205px; }
   .rp-rs-link, .rp-rs-wrist, .rp-presents { transition: transform .28s ease-out; }
-  .rp-christmas:has(.rp-rebot-rs:is(:hover, :focus-visible)) .rp-rs-link { transform: rotate(-7deg); }
-  .rp-christmas:has(.rp-rebot-rs:is(:hover, :focus-visible)) .rp-rs-wrist { transform: rotate(7deg); }
+  .rp-christmas:has(.rp-rebot-rs:is(:hover, :focus-visible)) .rp-rs-link { transform: rotate(10deg); }
+  .rp-christmas:has(.rp-rebot-rs:is(:hover, :focus-visible)) .rp-rs-wrist { transform: rotate(-10deg); }
   .rp-christmas:has(.rp-unwrap:is(:hover, :focus-visible)) .rp-presents { transform: translateY(-5px); }
   .rp-gift-dialog[open] .rp-gift-content svg { animation: rpUnwrap .55s ease-out; }
 }

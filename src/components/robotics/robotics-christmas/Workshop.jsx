@@ -2,65 +2,80 @@ import React from 'react';
 
 function ReBotRS() {
   return (
-    <g>
+    <g transform="translate(-26 32) scale(.28)" strokeLinejoin="round">
       <defs>
         <linearGradient id="rp-rs-motor">
-          <stop stopColor="#111820"/><stop offset=".35" stopColor="#505660"/>
-          <stop offset=".65" stopColor="#20242b"/><stop offset="1" stopColor="#080d12"/>
+          <stop stopColor="#181b20"/><stop offset=".18" stopColor="#484a49"/>
+          <stop offset=".48" stopColor="#0b0d10"/><stop offset=".84" stopColor="#393a40"/>
+          <stop offset="1" stopColor="#16181d"/>
         </linearGradient>
-        <linearGradient id="rp-rs-metal" x2=".8" y2="1">
-          <stop stopColor="#a2a9ad"/><stop offset=".32" stopColor="#f5f4eb"/>
-          <stop offset=".64" stopColor="#b6bcbf"/><stop offset="1" stopColor="#727d85"/>
+        <linearGradient id="rp-rs-metal" x2=".65" y2="1">
+          <stop stopColor="#fffef7"/><stop offset=".32" stopColor="#d1d1c9"/>
+          <stop offset=".65" stopColor="#888d90"/><stop offset="1" stopColor="#c3c2bc"/>
         </linearGradient>
-        <g id="rp-rs-joint">
-          <circle r="13" fill="url(#rp-rs-metal)" stroke="#6f777e"/>
-          <circle r="9" fill="url(#rp-rs-metal)" stroke="#919999"/>
-          <path d="M-10 0q0-9 10-10" stroke="white" fill="none"/>
+        <linearGradient id="rp-rs-lime" x2=".2" y2="1">
+          <stop stopColor="#ffffa4"/><stop offset=".5" stopColor="#e6ef4f"/><stop offset="1" stopColor="#bacc26"/>
+        </linearGradient>
+        <g id="rp-rs-hub">
+          <ellipse rx="23" ry="29" fill="#55585a"/>
+          <ellipse cx="4" cy="-2" rx="21" ry="27" fill="url(#rp-rs-metal)" stroke="#eef0e9" strokeWidth="2"/>
+          <path d="M4-2l-18-10q3-10 12-15zm0 0 17 15q-6 12-15 12z" fill="#fff" opacity=".34"/>
         </g>
       </defs>
 
-      {/* Base and shoulder motor */}
-      <rect x="20" y="182" width="86" height="8" rx="3" fill="#222932" stroke="#9aa5ae"/>
-      <rect x="40" y="154" width="45" height="30" rx="4" fill="url(#rp-rs-motor)" stroke="#879099"/>
-      <path d="M41 156h43v5H41z" fill="url(#rp-rs-metal)"/>
-      <path d="M48 166v11m4-11v11m4-11v11" stroke="#141821" strokeWidth="2"/>
-      <circle cx="75" cy="172" r="2.5" fill="#d2f14a"/>
-      <path d="M43 156l4-25h29l7 25z" fill="url(#rp-rs-metal)" stroke="#787f84"/>
-      <path d="M51 152l5-9 8 9zm15-8h8l2 8z" fill="#343d46"/>
+      {/* Mounting plate and ventilated base */}
+      <path d="M322 538l112-9 187 11v12l-119 10-180-11z" fill="#1b1d23" stroke="#838789" strokeWidth="3"/>
+      <path d="M322 538l111-9 188 11-119 9z" fill="#686e72"/>
+      <path d="M401 451h139v91q-68 9-139-1z" fill="url(#rp-rs-motor)" stroke="#8f9396" strokeWidth="4"/>
+      <path d="M499 484l8-10m-8 26 20-26m-20 42 26-34m-19 41 19-25m-7 25 7-9m-96-28 9 12m-21-12 9 12"
+        stroke="#101216" strokeWidth="5"/>
+      <path d="M401 453h139v12H401z" fill="url(#rp-rs-metal)"/>
 
-      {/* Lower link and elbow */}
-      <g transform="translate(23 79) rotate(55)">
-        <rect x="0" y="-14" width="67" height="28" rx="8" fill="#2e343c" stroke="#9da3aa"/>
-        <path d="M8-13h48v5H8zm0 21h48v5H8z" fill="url(#rp-rs-metal)"/>
-        <path d="M17-6h31l4 12H21z" fill="#c6e93d"/>
-        <path d="M23-3l2 6m3-6 2 6m3-6 2 6" stroke="#39402d" strokeWidth="2"/>
-      </g>
-      <use href="#rp-rs-joint" x="62" y="134"/>
-      <path d="M13 73l21-36 22 13-22 36z" fill="url(#rp-rs-metal)" stroke="#879099"/>
-      <path d="M26 64l6-10 6 9zm4 4h11l-5 9z" fill="#323c45"/>
-      <use href="#rp-rs-joint" x="23" y="79"/>
+      {/* Shoulder, lower arm and elbow */}
+      <path d="M393 329q7-16 25-17h68v109h-73q-32-8-20-92z" fill="url(#rp-rs-motor)" stroke="#797c7c" strokeWidth="4"/>
+      <path d="M451 320l121-124 59-1 35 34-158 139z" fill="#282b2d" stroke="#93999a" strokeWidth="5"/>
+      <path d="M484 289l106-95 17 9-96 93z" fill="#565b5c"/>
+      <path d="M527 316l39-37 7-18 29-27 12 19-75 76z" fill="url(#rp-rs-lime)"/>
+      <path d="M535 301l-2-10m9 4-3-12m11 6-5-15m13 9-6-15m12 8-4-11" stroke="#e1ea4c" strokeWidth="4"/>
+      <path d="M400 396l66 8-5-48q-6-26 24-36l32-31 25 39-30 31 29 94H401z" fill="url(#rp-rs-metal)" stroke="#777d81" strokeWidth="4"/>
+      <path d="M472 397h47l-25 25zm-62 15 39 24h-36zm63 0 21 24h-20zm32 21 15-16 7 17z" fill="#343a3c"/>
+      <use href="#rp-rs-hub" x="484" y="367"/>
+      <path d="M544 110l96-30-3 76q47-22 51 49-2 47-52 39l-17 13-27-35 16-14-59-62z" fill="url(#rp-rs-metal)" stroke="#8e9291" strokeWidth="4"/>
+      <path d="M534 125l48-16 85 98-32 29z" fill="url(#rp-rs-motor)"/>
 
-      {/* Counter-rotate the wrist as the elbow lifts the present. */}
+      {/* Rotate at the upper pivot and keep the gripper level at the wrist. */}
       <g className="rp-rs-link">
-        <g transform="translate(45 44) rotate(20)">
-          <rect y="-13" width="67" height="26" rx="6" fill="#30373f" stroke="#8d9599"/>
-          <rect x="9" y="-12" width="49" height="16" rx="4" fill="#d4ef49"/>
-          <path d="M21-7l4 3-4 3zm6 0 4 3-4 3zm6 0 4 3-4 3z" fill="#313931"/>
-          <path d="M3 10h59" stroke="#919da4" strokeWidth="3"/>
-        </g>
+        <path d="M409 166l148-63 46 8-22 44-126 63z" fill="#323331" stroke="#808789" strokeWidth="4"/>
+        <path d="M437 151l83-38 45-1 8 14-47 19-5 23-40 18-6-38z" fill="url(#rp-rs-lime)"/>
+        <path d="M530 148l44-19 4 19-49 21z" fill="#e3ec4b"/>
+        <path d="M492 171l4-12 9 6zm12-12 12-5-3 12zm13-7 9-3-3 10z" fill="#474a40"/>
+        <path d="M407 163l70-17 18 55-58 27z" fill="url(#rp-rs-metal)" stroke="#8d8e8e" strokeWidth="3"/>
         <g className="rp-rs-wrist">
-          <rect x="121" y="43" width="26" height="53" rx="5" fill="url(#rp-rs-motor)" stroke="#979fa4"/>
-          <path d="M103 53l47 6v7l-20 1-18 12z" fill="url(#rp-rs-metal)" stroke="#879099"/>
-          <path d="M116 58l12 3-10 6z" fill="#323c45"/>
-          <rect x="119" y="83" width="30" height="12" rx="3" fill="#c2e435"/>
-          <use className="rp-rs-present" href="#rp-xmas-gift" transform="translate(110 134)"/>
-          <path d="M123 93l-6 10 4 15 9 4 2-6-5-3-1-9 6-10zm22 0 6 10-4 15-9 4-2-6 5-3 1-9-6-10z"
-            fill="#182027" stroke="#54606a" strokeLinejoin="round"/>
-          <path d="M119 100l6-9m24 9-6-9" stroke="#badd2b" strokeWidth="5" strokeLinecap="round"/>
-          <use href="#rp-rs-joint" x="108" y="67"/>
+          <path d="M196 322q0 28 9 39" stroke="#ffce68" strokeWidth="10" fill="none"/>
+          <use className="rp-rs-present" href="#rp-xmas-gift" transform="translate(125 392) scale(3.3)"/>
+          <path d="M221 250l130-65 33 80-146 59z" fill="url(#rp-rs-motor)" stroke="#777c77" strokeWidth="4"/>
+          <path d="M202 267l133-58 7 14-114 57z" fill="#fff" opacity=".19"/>
+          <path d="M168 276l18-27 43-6 14 26 53 2-11 40-79 13-39-13z" fill="url(#rp-rs-lime)"/>
+          <path d="M147 282l41-1 39-12 22 62-111 5-16-10z" fill="#12161a"/>
+          <path d="M121 335v-11l35-43h53l-23 50z" fill="#33373a" stroke="#696e70" strokeWidth="3"/>
+          <path d="M146 328l11-18m-1 18 14-24m-3 24 11-18" stroke="#11161c" strokeWidth="4"/>
+          <path d="M119 287l38-12 1 16-30 21zm111-9 46-7-9 38-33-8z" fill="url(#rp-rs-metal)"/>
+          <path d="M239 224l28-9q51 13 48 75l-23 11q9-58-53-77z" fill="url(#rp-rs-lime)"/>
+          <path d="M364 179l19 87-13 3-26-86z" fill="url(#rp-rs-metal)"/>
+          <g transform="rotate(-16 305 182)">
+            <rect x="266" y="109" width="84" height="76" rx="8" fill="url(#rp-rs-motor)" stroke="#838788" strokeWidth="3"/>
+            <ellipse cx="308" cy="110" rx="42" ry="9" fill="#929697"/>
+            <path d="M260 172h115v16H260z" fill="url(#rp-rs-metal)"/>
+          </g>
+          <path fillRule="evenodd" d="M360 159l61-24 40 49q24 37-4 50-26 12-46-15zm25 7 26-9-6 25zm37 13 4-25 20 17z"
+            fill="url(#rp-rs-metal)" stroke="#747a7e" strokeWidth="3"/>
+          <use href="#rp-rs-hub" x="440" y="205"/>
         </g>
       </g>
-      <use href="#rp-rs-joint" x="45" y="44"/>
+      <path fillRule="evenodd" d="M585 150q-18-46 20-54 21-6 39 26l40 61q15 37-16 44-24 6-43-23zm25 9 20-9-3 30zm26 19 4-29 18 20z"
+        fill="url(#rp-rs-metal)" stroke="#767c81" strokeWidth="4"/>
+      <use href="#rp-rs-hub" x="602" y="125"/>
+      <use href="#rp-rs-hub" x="661" y="199"/>
     </g>
   );
 }
