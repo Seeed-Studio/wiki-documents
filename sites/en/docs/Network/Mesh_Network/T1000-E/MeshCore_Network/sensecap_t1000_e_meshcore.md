@@ -300,6 +300,22 @@ To successfully enter the DFU mode, you need to perform this operation quickly. 
 
 The device not responding, no LED, can not pair with your App.
 
+If the device stops responding after a reboot, with no LED indication and no serial port detected by your computer, the cause may be a known issue in MeshCore v1.18.0. The device fails to start when the contact list exceeds its capacity and `Overwrite Oldest` is enabled. This issue has been fixed in [v1.19.0](https://github.com/meshcore-dev/MeshCore/pull/3782). To recover the device, enter DFU mode manually first: press and hold the button, then quickly connect the charging cable twice, and keep holding the button until the green LED stays on.
+
+**Method 1: Update the firmware**
+
+In the [MeshCore Web Flasher](https://flasher.meshcore.io/), choose `Seeed Studio SenseCAP T1000-E` and update the `Companion Bluetooth` firmware to v1.19.0 or later. Skip `Erase Flash` so that your existing data is kept where possible.
+
+**Method 2: Erase and reflash**
+
+If the device still fails to start, enter DFU mode manually again, then click `Erase Flash` in the Web Flasher. After the erase is complete, enter DFU mode again and install the `Companion Bluetooth` firmware (v1.19.0 or later).
+
+:::warning
+Erasing the flash may delete your device identity, contacts, and settings.
+:::
+
+If the device still cannot be recovered, or the problem started for another reason, re-flash the bootloader as described below.
+
 **1) Device can still enter the DFU mode, then try to flash the bootloader**.
 
 #### Flash the Bootloader
