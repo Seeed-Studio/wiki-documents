@@ -1,12 +1,12 @@
 ---
-description: Reconocimiento de matrículas y apertura de barrera por lista blanca con tus cámaras de acceso existentes y un único host en el borde - hardware, despliegue, interfaces y datos medidos en hosts Jetson y RK
+description: "Reconocimiento de matrículas y apertura de barreras mediante lista blanca con las cámaras existentes de acceso y un equipo de borde: hardware, despliegue, interfaces y datos medidos en equipos Jetson y RK"
 title: Reconocimiento de matrículas en el borde — Selección, despliegue y datos medidos
-sidebar_label: 'Edge License Plate Recognition'
+sidebar_label: Reconocimiento de matrículas en el borde
 keywords:
   - reconocimiento de matrículas
   - ANPR
-  - lista blanca de barrera de aparcamiento
-  - apertura automática de barrera
+  - lista blanca para barreras de aparcamiento
+  - apertura automática de barreras
   - ANPR en el borde
   - Jetson Orin Nano
   - Jetson Orin NX

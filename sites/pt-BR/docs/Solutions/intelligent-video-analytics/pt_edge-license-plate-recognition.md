@@ -1,11 +1,11 @@
 ---
-description: Reconhecimento de placas e abertura de cancelas por lista branca com suas câmeras de portão existentes e um host de borda — hardware, implantação, interfaces e dados medidos em hosts Jetson e RK
+description: Reconhecimento de placas e abertura de cancela por lista de permissões com suas câmeras de acesso existentes e um host de borda — hardware, implantação, interfaces e dados medidos em hosts Jetson e RK
 title: Reconhecimento de Placas na Borda — Seleção, Implantação e Dados Medidos
-sidebar_label: 'Edge License Plate Recognition'
+sidebar_label: Reconhecimento de Placas na Borda
 keywords:
   - reconhecimento de placas
   - ANPR
-  - lista branca para cancela de estacionamento
+  - lista de permissões para cancela de estacionamento
   - abertura automática de portão
   - ANPR na borda
   - Jetson Orin Nano
