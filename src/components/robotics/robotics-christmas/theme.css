@@ -95,7 +95,7 @@ html[data-theme] .robotics-page .robotics-search .robotics-search-shell::after {
   }
 }
 
-.rp-t701, .rp-wave, .rp-unwrap {
+.rp-rebot-rs, .rp-wave, .rp-unwrap {
   position: absolute;
   pointer-events: auto;
   border: 0;
@@ -105,8 +105,8 @@ html[data-theme] .robotics-page .robotics-search .robotics-search-shell::after {
   cursor: pointer;
 }
 
-.rp-t701 {
-  inset: 17% 62% 4% 5%;
+.rp-rebot-rs {
+  inset: 16% 62% 0 2%;
 }
 
 .rp-wave {
@@ -118,7 +118,7 @@ html[data-theme] .robotics-page .robotics-search .robotics-search-shell::after {
   height: max(38%, 40px);
 }
 
-.rp-t701:focus-visible, .rp-wave:focus-visible, .rp-unwrap:focus-visible {
+.rp-rebot-rs:focus-visible, .rp-wave:focus-visible, .rp-unwrap:focus-visible {
   outline: 3px solid #e6a634;
 }
 
@@ -137,7 +137,7 @@ html[data-theme="dark"] .rp-mini-antenna { color: #adc4ce; }
   transform: translate(var(--gaze-x, 0), var(--gaze-y, 0));
 }
 
-.rp-christmas:has(.rp-t701:is(:hover, :focus-visible)) .rp-t701-offer,
+.rp-christmas:has(.rp-rebot-rs:is(:hover, :focus-visible)) .rp-rs-present,
 .rp-christmas:has(.rp-unwrap:is(:hover, :focus-visible)) .rp-presents {
   filter: drop-shadow(0 0 6px #ffce62);
 }
@@ -231,8 +231,11 @@ html[data-theme="dark"] .rp-mini-antenna { color: #adc4ce; }
   .rp-gaze { transition: transform 130ms ease-out; }
   .rp-eyes { animation: rpBlink 5.6s infinite; }
   .rp-lights i { animation-name: rpGlow; animation-iteration-count: infinite; }
-  .rp-t701-offer, .rp-presents { transition: transform .22s ease-out; }
-  .rp-christmas:has(.rp-t701:is(:hover, :focus-visible)) .rp-t701-offer,
+  .rp-rs-link { transform-origin: 45px 44px; }
+  .rp-rs-wrist { transform-origin: 108px 67px; }
+  .rp-rs-link, .rp-rs-wrist, .rp-presents { transition: transform .28s ease-out; }
+  .rp-christmas:has(.rp-rebot-rs:is(:hover, :focus-visible)) .rp-rs-link { transform: rotate(-7deg); }
+  .rp-christmas:has(.rp-rebot-rs:is(:hover, :focus-visible)) .rp-rs-wrist { transform: rotate(7deg); }
   .rp-christmas:has(.rp-unwrap:is(:hover, :focus-visible)) .rp-presents { transform: translateY(-5px); }
   .rp-gift-dialog[open] .rp-gift-content svg { animation: rpUnwrap .55s ease-out; }
 }

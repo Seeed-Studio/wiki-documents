@@ -129,8 +129,8 @@ function Presents({copy, locale, children}) {
 
   return (
     <>
-      <button type="button" className="rp-t701" aria-label={`reBot Arm T701 HT · ${copy.open}`}
-        title={`reBot Arm T701 HT · ${copy.open}`} aria-haspopup="dialog" onClick={unwrap} />
+      <button type="button" className="rp-rebot-rs" aria-label={`reBot-RS · ${copy.open}`}
+        title={`reBot-RS · ${copy.open}`} aria-haspopup="dialog" onClick={unwrap} />
       {children}
       <button type="button" className="rp-unwrap" aria-label={copy.open} title={copy.open}
         aria-haspopup="dialog" onClick={unwrap} />

@@ -1,40 +1,66 @@
 import React from 'react';
 
-function T701() {
+function ReBotRS() {
   return (
-    <g transform="translate(10 0)">
+    <g>
       <defs>
-        <g id="rp-t701-arm">
-          <rect x="24" y="83" width="21" height="52" rx="10" fill="#a4b4bf"/>
-          <path d="M18 96h31v15q-8 6-6 18H25q2-12-7-18z" fill="url(#rp-mini-shell)" stroke="#afc0c8"/>
-          <rect x="18" y="66" width="34" height="30" rx="10" fill="url(#rp-mini-shell)" stroke="#a6b8c3"/>
-          <circle cx="30" cy="81" r="17" fill="#f5f8fb" stroke="#adbdc3"/>
-          <circle cx="30" cy="81" r="12" fill="#deebf1" stroke="#78bb20" strokeWidth="4"/>
-        </g>
-        <g id="rp-t701-gripper">
-          <path d="M30 129l11 21" stroke="#81919d" strokeWidth="32" strokeLinecap="round"/>
-          <path d="M30 128l11 21" stroke="#edf3f4" strokeWidth="30" strokeLinecap="round"/>
-          <circle cx="40" cy="148" r="15" fill="#d1dfe2" stroke="#a0b2bc"/>
-          <circle cx="40" cy="148" r="10" fill="#63b418"/>
-          <path d="M39 148l12 7" stroke="#8bd025" strokeWidth="14" strokeLinecap="round"/>
-          <path d="M49 145l10 1 5 8-5 4-5-6-5 1zm-1 13 6-2 5 7h8v6H54z" fill="#19242c" stroke="#394c55" strokeLinejoin="round"/>
-          <circle cx="53" cy="149" r="1.7" fill="white"/>
+        <linearGradient id="rp-rs-motor">
+          <stop stopColor="#111820"/><stop offset=".35" stopColor="#505660"/>
+          <stop offset=".65" stopColor="#20242b"/><stop offset="1" stopColor="#080d12"/>
+        </linearGradient>
+        <linearGradient id="rp-rs-metal" x2=".8" y2="1">
+          <stop stopColor="#a2a9ad"/><stop offset=".32" stopColor="#f5f4eb"/>
+          <stop offset=".64" stopColor="#b6bcbf"/><stop offset="1" stopColor="#727d85"/>
+        </linearGradient>
+        <g id="rp-rs-joint">
+          <circle r="13" fill="url(#rp-rs-metal)" stroke="#6f777e"/>
+          <circle r="9" fill="url(#rp-rs-metal)" stroke="#919999"/>
+          <path d="M-10 0q0-9 10-10" stroke="white" fill="none"/>
         </g>
       </defs>
-      <rect x="68" y="104" width="32" height="85" rx="4" fill="url(#rp-mini-shell)" stroke="#a8b8bf"/>
-      <path d="M52 190v-5q0-6 9-6h46q9 0 9 6v5" fill="#a0b3bd"/>
-      <rect x="47" y="34" width="74" height="82" rx="17" fill="url(#rp-mini-shell)" stroke="#a9b9c0"/>
-      <use href="#rp-t701-arm"/>
-      <use href="#rp-t701-arm" transform="translate(168 0) scale(-1 1)"/>
-      <rect x="54" y="40" width="60" height="34" rx="10" fill="#80bb26"/>
-      <rect x="54" y="41" width="57" height="30" rx="9" fill="url(#rp-mini-shell)"/>
-      <path d="M72 49v13m22-13v13" stroke="#141d28" strokeWidth="6" strokeLinecap="round"/>
-      <rect x="67" y="90" width="32" height="7" rx="3" fill="#23303b"/>
-      <g className="rp-t701-offer">
-        <use href="#rp-xmas-gift" transform="translate(62 136) scale(.91)"/>
-        <use href="#rp-t701-gripper"/>
-        <use href="#rp-t701-gripper" transform="translate(168 0) scale(-1 1)"/>
+
+      {/* Base and shoulder motor */}
+      <rect x="20" y="182" width="86" height="8" rx="3" fill="#222932" stroke="#9aa5ae"/>
+      <rect x="40" y="154" width="45" height="30" rx="4" fill="url(#rp-rs-motor)" stroke="#879099"/>
+      <path d="M41 156h43v5H41z" fill="url(#rp-rs-metal)"/>
+      <path d="M48 166v11m4-11v11m4-11v11" stroke="#141821" strokeWidth="2"/>
+      <circle cx="75" cy="172" r="2.5" fill="#d2f14a"/>
+      <path d="M43 156l4-25h29l7 25z" fill="url(#rp-rs-metal)" stroke="#787f84"/>
+      <path d="M51 152l5-9 8 9zm15-8h8l2 8z" fill="#343d46"/>
+
+      {/* Lower link and elbow */}
+      <g transform="translate(23 79) rotate(55)">
+        <rect x="0" y="-14" width="67" height="28" rx="8" fill="#2e343c" stroke="#9da3aa"/>
+        <path d="M8-13h48v5H8zm0 21h48v5H8z" fill="url(#rp-rs-metal)"/>
+        <path d="M17-6h31l4 12H21z" fill="#c6e93d"/>
+        <path d="M23-3l2 6m3-6 2 6m3-6 2 6" stroke="#39402d" strokeWidth="2"/>
       </g>
+      <use href="#rp-rs-joint" x="62" y="134"/>
+      <path d="M13 73l21-36 22 13-22 36z" fill="url(#rp-rs-metal)" stroke="#879099"/>
+      <path d="M26 64l6-10 6 9zm4 4h11l-5 9z" fill="#323c45"/>
+      <use href="#rp-rs-joint" x="23" y="79"/>
+
+      {/* Counter-rotate the wrist as the elbow lifts the present. */}
+      <g className="rp-rs-link">
+        <g transform="translate(45 44) rotate(20)">
+          <rect y="-13" width="67" height="26" rx="6" fill="#30373f" stroke="#8d9599"/>
+          <rect x="9" y="-12" width="49" height="16" rx="4" fill="#d4ef49"/>
+          <path d="M21-7l4 3-4 3zm6 0 4 3-4 3zm6 0 4 3-4 3z" fill="#313931"/>
+          <path d="M3 10h59" stroke="#919da4" strokeWidth="3"/>
+        </g>
+        <g className="rp-rs-wrist">
+          <rect x="121" y="43" width="26" height="53" rx="5" fill="url(#rp-rs-motor)" stroke="#979fa4"/>
+          <path d="M103 53l47 6v7l-20 1-18 12z" fill="url(#rp-rs-metal)" stroke="#879099"/>
+          <path d="M116 58l12 3-10 6z" fill="#323c45"/>
+          <rect x="119" y="83" width="30" height="12" rx="3" fill="#c2e435"/>
+          <use className="rp-rs-present" href="#rp-xmas-gift" transform="translate(110 134)"/>
+          <path d="M123 93l-6 10 4 15 9 4 2-6-5-3-1-9 6-10zm22 0 6 10-4 15-9 4-2-6 5-3 1-9-6-10z"
+            fill="#182027" stroke="#54606a" strokeLinejoin="round"/>
+          <path d="M119 100l6-9m24 9-6-9" stroke="#badd2b" strokeWidth="5" strokeLinecap="round"/>
+          <use href="#rp-rs-joint" x="108" y="67"/>
+        </g>
+      </g>
+      <use href="#rp-rs-joint" x="45" y="44"/>
     </g>
   );
 }
@@ -82,10 +108,10 @@ export default function Workshop() {
           <path d="M19-4h10v42H19z" fill="#ffce68"/>
         </g>
       </defs>
-      <use href="#rp-xmas-spark" x="32" y="22"/><use href="#rp-xmas-spark" x="143" y="34"/>
+      <use href="#rp-xmas-spark" x="17" y="36"/><use href="#rp-xmas-spark" x="143" y="34"/>
       <use href="#rp-xmas-spark" x="308" y="67"/><use href="#rp-xmas-spark" x="420" y="55"/>
       <g fill="#89cfcc">
-        <circle cx="91" cy="16" r="3"/><circle cx="327" cy="31" r="3"/>
+        <circle cx="88" cy="22" r="3"/><circle cx="327" cy="31" r="3"/>
         <circle cx="160" cy="55" r="2"/><circle cx="119" cy="24" r="2"/>
       </g>
       <g transform="translate(50 0)">
@@ -98,7 +124,7 @@ export default function Workshop() {
         <g fill="#ff554d"><circle cx="314" cy="66" r="6"/><circle cx="353" cy="112" r="6"/><circle cx="331" cy="143" r="7"/></g>
       </g>
       <path fill="#d6eeee" d="M0 190Q60 160 147 174T307 174T440 190Z"/>
-      <T701 />
+      <ReBotRS />
       <g transform="translate(45 0)">
         {/* Reachy Mini's tapered base, neck and knitted scarf */}
         <path d="M171 120v28m17-28v28m17-28v28" stroke="#667984" strokeWidth="5"/>
