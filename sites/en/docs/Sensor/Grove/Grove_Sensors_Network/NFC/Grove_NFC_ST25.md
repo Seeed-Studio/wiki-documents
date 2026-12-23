@@ -11,7 +11,7 @@ last_update:
   date: 5/16/2023
   author: Stephen Lo
 createdAt: '2023-05-17'
-updatedAt: '2026-01-07'
+updatedAt: '2026-12-10'
 url: https://wiki.seeedstudio.com/grove-nfc-st25dv64/
 ---
 
@@ -152,7 +152,7 @@ The Grove - NFC (ST25DV64) does not come with an NFC antenna. Therefore, you wil
 
 #### Software
 
-- **Step 1.** Download the [ST25DV Arduino Library](https://github.com/limengdu/ST25DV) from Github.
+- **Step 1.** Download the [ST25DV Arduino Library](https://github.com/stm32duino/ST25DV) from Github.
 
 - **Step 2.** Refer to [How to install library](https://wiki.seeedstudio.com/How_to_install_Arduino_Library) to install library for Arduino.
 

@@ -1,15 +1,15 @@
 ---
-description: Seeed Studio の LoRa メッシュデバイス上で、Zephyr ベースの MeshCore ファームウェアである ZephCore を試してみましょう。
+description: Seeed Studio の LoRa メッシュデバイスで、Zephyr ベースの MeshCore ファームウェアである ZephCore を紹介します。
 title: Zephyr 開発
 keywords:
   - ZephCore
   - Zephyr RTOS
   - MeshCore
-  - LoRa mesh
-image: https://files.seeedstudio.com/wiki/SenseCAP/zephcore/Zephcorephoto.png" 
+  - LoRa メッシュ
+image: https://files.seeedstudio.com/wiki/SenseCAP/zephcore/Zephcorephoto.png"
 slug: /zephcore_getting_started_x1
 sku: 100087698
-sidebar_position: 3
+sidebar_position: 5
 last_update:
   date: 11/24/2026
   author: Michelle Huang

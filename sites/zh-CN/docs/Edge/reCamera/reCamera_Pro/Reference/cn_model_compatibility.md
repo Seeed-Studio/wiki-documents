@@ -1,23 +1,23 @@
 ---
-description: reCamera Pro 支持哪些模型格式、框架、算法和输出字段——用于部署自定义模型的兼容性汇总。
+description: reCamera Pro 支持的模型格式、框架、算法和输出字段——部署自有模型的兼容性概览。
 title: 模型兼容性与输出格式
 keywords:
   - reCamera
   - reCamera Pro
   - RKNN
   - RV1126B
-  - model compatibility
-  - inference output
+  - 模型兼容性
+  - 推理输出
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_model_compatibility
 sku: 10003420
 sidebar_position: 4
 last_update:
-  date: 09/21/2026
-  author: MOSS
+  date: '2026-12-22'
+  author: yylin
 url: https://wiki.seeedstudio.com/cn/recamera_pro_model_compatibility/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # 模型兼容性与输出格式
@@ -103,7 +103,7 @@ updatedAt: '2026-09-23'
 
 ## 原生（C/C++）推理
 
-对于 Web UI 之外的自定义应用，可通过 RKNN Runtime C API 加载模型。交叉编译环境搭建与最小示例应用： [SDK 设置](/cn/recamera_pro_sdk_setup/)、[原生开发](/cn/recamera_pro_media_dev/)。基于 C++ 模板的 AI 代理辅助开发流程：[使用 AI 编码代理进行开发](/cn/recamera_pro_development_cpp_skill/)。
+对于 Web UI 之外的自定义应用，可通过 RKNN Runtime C API 加载模型。交叉编译环境搭建与最小示例应用： [SDK 设置](/cn/recamera_pro_sdk_setup/)、[原生开发](/cn/recamera_pro_media_dev/)。AI 代理辅助开发流程：[使用 Skill（Python SDK）](/cn/recamera_pro_python_sdk_skill/)。
 
 ## 声音模型
 

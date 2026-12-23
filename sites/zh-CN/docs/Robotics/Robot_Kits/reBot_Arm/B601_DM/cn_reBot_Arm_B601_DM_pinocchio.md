@@ -20,6 +20,7 @@ createdAt: '2026-03-24'
 updatedAt: '2026-09-23'
 url: https://wiki.seeedstudio.com/cn/rebot_arm_b601_dm_pinocchio_meshcat/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
@@ -31,16 +32,7 @@ import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
     src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png" alt="reBot Arm B601-DM" />
 </div>
 
-<div className="rebot-buy-button-group">
-  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
-  <a className="rebot-buy-button" href="https://detail.tmall.com/item.htm?id=1042412233386&skuId=6065255360559" target="_blank" rel="noopener noreferrer">
-    <span>点击立即获取</span>
-    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
-      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
-      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
-    </svg>
-  </a>
-</div>
+<ArmPurchaseButtons product="B601-DM" tmallUrl="https://detail.tmall.com/item.htm?id=1042412233386&skuId=6065255360559" />
 
 <p align="center">
     <a href="./LICENSE">
@@ -748,6 +740,88 @@ ENABLED_JOINTS = ["joint1"]  # 仅使能 joint1
 </div>
 </section>
 </div>
+
+---
+
+## 实机手动拖动与弹簧回位
+
+在 `reBotArm_control_py` 根目录运行以下命令，每次只启动一个案例。默认串口为 `/dev/ttyACM0`。如果使用 `/dev/ttyACM1`，在命令末尾加上 `--channel /dev/ttyACM1`。
+
+案例 11 和 12 都能直接使用仓库 `urdf/DM/identified/` 中的 B601-DM 原装空夹爪参考参数，无需另行下载。实机运行前先用 `--dry-run` 核对模型路径和参数，再用 `--preflight` 只读检查设备。参考参数来自一台机械臂，请先确认本机零位、夹爪和负载与模型相符。
+
+如果已有本机辨识结果，可将 `dm_real_identified_params.npz` 和配套的 `ReBot_Arm_DM_fixed_gripper.urdf` 放入 `calibration/dm/`，两个案例会优先使用它们。也可以用 `--params 文件路径` 指定 NPZ。只安装其中一个文件或校验失败时，程序会在连接电机前退出。
+
+:::caution 实机启动前
+完成零点标定，关闭其他串口程序，夹爪保持空载。清空拖动和回零路径，全程用独立支撑承重。**启动后即使显示 `OFF`，六轴电机也已使能，正常拖动范围内仅保留重力补偿。**
+:::
+
+两个案例默认打开调参窗口，点击右上角的「中文」切换语言。也可以在运行脚本的终端输入命令并按回车。案例 11 和案例 12 的普通手拖模式支持 `--no-ui`，隔离台架模式必须使用面板。
+
+<div className="rebot-step-flow">
+<section className="rebot-step-item rebot-step-item--caution">
+<span className="rebot-step-number">11</span>
+<div className="rebot-step-content">
+<h4>手动拖动，对比阻尼开关前后的手感</h4>
+<p className="rebot-step-label">Demo 11 · 11_dm_hand_guided_damping.py</p>
+
+```bash
+.venv/bin/python example/11_dm_hand_guided_damping.py
+```
+
+1. **阻尼默认关闭（`OFF`）。** 托稳手柄，等终端显示「手动拖动已就绪」。慢推一小段，再移回原处并停稳。
+2. **输入 `on` 或点击「开启阻尼」。** 确认显示 `ON` 后，用相同速度和方向再推一次，比较阻力。停稳后稍快地重复一次，阻力通常更明显。
+3. **停稳后输入 `off` 或点击「关闭阻尼」。** 重复刚才的动作。每次停稳后都可以切换 `on` 和 `off` 对比手感。
+4. 按下文「回零并退出」操作，确认六轴失能后再启动案例 12。
+
+若越界前阻尼为 `ON`，回到允许范围后会自动恢复。越界期间输入 `off` 可取消自动恢复。
+
+</div>
+</section>
+<section className="rebot-step-item rebot-step-item--caution">
+<span className="rebot-step-number">12</span>
+<div className="rebot-step-content">
+<h4>选择阻抗模式并设置回位点</h4>
+<p className="rebot-step-label">Demo 12 · 12_dm_cartesian_impedance.py</p>
+
+**默认模式仅限隔离台架，禁止手拖。** 每轴关节刚度为 3.0 N·m/rad，关节阻尼为 0.10 N·m·s/rad，附加力矩限幅为 5.0 N·m。重力补偿另行叠加。末端使用等效质量阻尼，阻尼比为 0.6，六轴基础 Kd 均为 0。
+
+先离线检查台架配置。没有本机标定时，终端应显示「DM 内置参考辨识参数」。
+
+```bash
+.venv/bin/python example/12_dm_cartesian_impedance.py --dry-run
+```
+
+**隔离台架启动**。确认独立防坠和急停就绪、人员已撤离、回零路径已清空后，运行以下命令，在提示时输入 `BENCH`。其他输入会取消启动。
+
+```bash
+.venv/bin/python example/12_dm_cartesian_impedance.py
+```
+
+等终端显示「隔离台架已就绪」。阻抗初始为 `OFF`。工装停稳后输入 `on` 记录参考位姿，仅用工装施加偏移。全程保持隔离，停稳后输入 `off` 关闭阻抗。
+
+**普通手动拖动**。请单独运行以下命令。此模式的关节刚度为 2.5 N·m/rad，关节阻尼为 0.08 N·m·s/rad，附加力矩限幅初始为 0.80 N·m，最高为 1.50 N·m。以下手拖步骤仅适用于此模式。
+
+```bash
+.venv/bin/python example/12_dm_cartesian_impedance.py --hand-guided
+```
+
+1. **阻抗默认关闭（`OFF`）。** 托稳手柄，等终端显示「手动拖动已就绪」。在关节允许范围内选一个四周有空间的位置，调整好朝向并停稳。
+2. **输入 `on` 或点击「开启阻抗」。** 此刻手柄的位置和朝向就是回位参考。轻推一小段并停住，感受回拉力。逐渐减小推力，观察手柄向回位点移动。
+3. **停稳后输入 `off` 或点击「关闭阻抗」。** 回拉力消失。移到新位置并停稳后，再输入 `on` 即可重设回位点。
+
+默认同时开启末端阻抗和六轴关节弹簧。只体验末端阻抗时，在启动命令末尾加上 `--no-joint-impedance`。越界后弹簧不会自动恢复，回到允许范围并停稳后再输入 `on`。
+
+</div>
+</section>
+</div>
+
+### 回零并退出
+
+等机械臂停稳，确认回零路径畅通，输入 `q` 并回车或点击「回零并退出」。**关闭窗口也会请求回零。** 若显示「启动暂停」，保持可靠支撑，不要移动机械臂，按上述方式退出。
+
+:::warning 回零超时可能直接失能
+反馈故障或回零超时可能导致电机直接失能。先确认机械臂是否回到零位，再检查终端是否显示「已从新反馈确认六轴失能」。若结果不明确，请保持支撑并检查本次运行的 `logs/dm_cartesian_*.feedback.txt`。
+:::
 
 ---
 

@@ -10,7 +10,7 @@ keywords:
   - lerobot
   - learning
   - reinforcement learning
-image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
+image: https://files.seeedstudio.com/wiki/robotics/homepage/robotics-social-preview.webp
 slug: /robotics_page
 last_update:
   date: 07/04/2026
@@ -74,6 +74,9 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/cn/rebot_arm_b601_rs_isaacsim/"><span className="step-index">6</span><div><b>reBot-RS 与 Isaac Sim</b></div></a>
         <a className="step-card" href="/cn/rebot_arm_b601_rs_web_simulator_developer_guide/"><span className="step-index">7</span><div><b>reBot-RS Web控制系统：真机与 MuJoCo</b></div></a>
         <a className="step-card" href="/cn/wrc_demo_tutorial/"><span className="step-index">8</span><div><b>reBot-RS 与 Agent Claw</b></div></a>
+        <a className="step-card" href="/cn/rebot_arm_b601_rs_ping_pong/"><span className="step-index">9</span><div><b>reBot-RS 乒乓球</b></div></a>
+        <a className="step-card" href="/cn/rebot_arm_b601_rs_parameter_identification/"><span className="step-index">10</span><div><b>reBot-RS 参数辨识与动力学控制</b></div></a>
+        <a className="step-card" href="/cn/rebot_arm_b601_rs_policyik/"><span className="step-index">11</span><div><b>reBot-RS 与 PolicyIK 逆运动学控制</b></div></a>
       </div>
     </div>
     <div className="learning-group">
@@ -119,6 +122,8 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/cn/rebot_arm_b601_dm_isaacsim/"><span className="step-index">4</span><div><b>reBot-DM 与 Isaac Sim</b></div></a>
         <a className="step-card" href="/cn/rebot_arm_b601_dm_web_simulator_developer_guide/"><span className="step-index">5</span><div><b>reBot-DM Web控制系统：真机与 MuJoCo</b></div></a>
         <a className="step-card" href="/cn/rebot_b601_dm_holoscan_gravity_compensation/"><span className="step-index">6</span><div><b>reBot-DM Holoscan5 重力补偿</b></div></a>
+        <a className="step-card" href="/cn/rebot_arm_b601_dm_parameter_identification/"><span className="step-index">7</span><div><b>reBot-DM 参数辨识与动力学控制</b></div></a>
+        <a className="step-card" href="/cn/rebot_arm_b601_dm_policyik/"><span className="step-index">8</span><div><b>reBot-DM 与 PolicyIK 逆运动学控制</b></div></a>
       </div>
     </div>
     <div className="learning-group">
@@ -144,17 +149,18 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
 
 <details id="rebot-t701-ht" className="product-card rebot product-card--cover">
   <summary className="product-head">
-    <img className="t701-ht-cover" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-cover.webp" alt="" width={921} height={904} loading="lazy" decoding="async" draggable={false} />
+    <img className="t701-ht-cover" src="https://files.seeedstudio.com/wiki/robotics/homepage/rebot-t701-ht-home.webp" alt="" width={1600} height={900} loading="lazy" decoding="async" draggable={false} />
     <h3>reBot Arm T701 HT</h3>
   </summary>
   <div className="product-body">
     <div className="learning-group">
       <h4>快速上手与 SDK</h4>
       <div className="learning-steps">
-        <a className="step-card" href="/cn/rebot_t701_ht_getting_started/"><span className="step-index" aria-hidden="true">→</span><b>快速开始</b></a>
-        <a className="step-card" href="/cn/rebot_t701_ht_control_mit/"><span className="step-index" aria-hidden="true">→</span><b>MIT 控制 SDK</b></a>
-        <a className="step-card" href="/cn/rebot_t701_ht_pinocchio/"><span className="step-index" aria-hidden="true">→</span><b>Pinocchio</b></a>
-        <a className="step-card" href="/cn/rebot_t701_ht_vr/"><span className="step-index" aria-hidden="true">→</span><b>VR 遥操作</b></a>
+        <a className="step-card" href="/cn/rebot_t701_ht_getting_started/"><span className="step-index">1</span><b>快速开始</b></a>
+        <a className="step-card" href="/cn/rebot_t701_ht_control_mit/"><span className="step-index">2</span><b>MIT 控制 SDK</b></a>
+        <a className="step-card" href="/cn/rebot_t701_ht_pinocchio/"><span className="step-index">3</span><b>Pinocchio</b></a>
+        <a className="step-card" href="/cn/rebot_t701_ht_ros2/"><span className="step-index">4</span><b>ROS 2 SDK</b></a>
+        <a className="step-card" href="/cn/rebot_t701_ht_vr/"><span className="step-index">5</span><b>VR 遥操作</b></a>
       </div>
     </div>
     <div className="learning-group">
@@ -189,9 +195,8 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/cn/soarm101_xiao_microros_wireless_teleoperation/"><span className="step-index">6</span><div><b>SO-ARM 无线遥操作</b></div></a>
         <a className="step-card" href="/cn/soarm_amazinghand_teleop/"><span className="step-index">7</span><div><b>SO-ARM结合Amazing Hand灵巧手</b></div></a>
         <a className="step-card" href="/cn/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and_deploy_on_jetson_thor/"><span className="step-index">8</span><div><b>SO101 与 NVIDIA GR00T</b></div></a>
-        <a className="step-card" href="/cn/simulate_soarm101_by_leisaac/"><span className="step-index">9</span><div><b>LeIsaac 仿真</b></div></a>
-        <a className="step-card" href="/cn/training_soarm101_policy_with_isaacLab/"><span className="step-index">10</span><div><b>Isaac Lab 强化学习</b></div></a>
-        <a className="step-card" href="/cn/soarm101_isaac_sim_dli/"><span className="step-index">11</span><div><b>SO-ARM101 与 Isaac Sim</b></div></a>
+        <a className="step-card" href="/cn/soarm101_isaac_sim_dli/"><span className="step-index">9</span><div><b>SO-ARM101 与 Isaac Sim</b></div></a>
+        <a className="step-card" href="/cn/so_arm101_google_deepmind_plugin_control/"><span className="step-index">10</span><div><b>SO-101 与 DeepMind AI Agent</b></div></a>
         <a className="step-card optional" href="/cn/control_robotic_arm_via_phospho/"><span className="step-index">+</span><div><b>Phospho LeRobot</b></div></a>
       </div>
     </div>
@@ -222,6 +227,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <h4>快速入门</h4>
         <a href="/cn/reachymini_platforms_reachy_mini_get_started/">Reachy Mini 无线版快速入门</a>
         <a href="/cn/reachymini_platforms_reachy_mini_lite_get_started/">Reachy Mini Lite 快速入门</a>
+        <a href="/cn/reachymini_self_check/">Reachy Mini 常见问题与自我排查流程</a>
       </div>
       <div className="mini-track">
         <h4>开发案例</h4>
@@ -338,6 +344,28 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
   </section>
 
     </RotatingProductShowcase>
+  </section>
+
+  <section id="rebot-rs-navigation" className="section-block">
+    <div className="section-title-row">
+      <h2>reBot 文档导航图</h2>
+      <a href="https://welt-liu.github.io/rebot-rs-navigation/" target="_blank" rel="noopener noreferrer">
+        在新标签页打开导航图 ↗
+      </a>
+    </div>
+    <iframe
+      src="https://welt-liu.github.io/rebot-rs-navigation/?theme=auto"
+      title="reBot 交互式文档导航图"
+      loading="lazy"
+      allowFullScreen
+      style={{
+        display: 'block',
+        width: '100%',
+        height: 'clamp(620px, 80vh, 820px)',
+        border: '1px solid var(--ifm-color-emphasis-300)',
+        borderRadius: '12px',
+      }}
+    />
   </section>
 
   <section id="actuators" className="section-block compact-section">

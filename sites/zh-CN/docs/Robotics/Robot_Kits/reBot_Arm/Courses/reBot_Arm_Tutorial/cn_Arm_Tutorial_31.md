@@ -19,6 +19,7 @@ createdAt: '2026-10-09'
 updatedAt: '2026-10-09'
 url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_31/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
@@ -58,7 +59,7 @@ import 'katex/dist/katex.min.css';
 
 | 硬件 | 购买 | 数量 |
 | :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://detail.tmall.com/item.htm?abbucket=14&id=1042412233386&pisk=hfB-eJgryJp7dpE0kCCZSVvHso4GO9xBAMSEAU9WrvHdSNMoK34UpwLAfQqP-wfvJZ_vPTVy-v3dlMmkO9YhpLJedubwHPmyhH-INJYBNKN2IpvYSR2GDjMMkoI3zPDG0hK6d3TWPIZvjHmWdBTCcoKBx4TBPwsbDH8XVetBREsXqHcSRwO5cntpf3tBOUTXl3-Mde_BdoIXuHpBRw9QDi_myQZrrVRZdRLqSbSWkAIVHCgMWgLjdP622R86OGGp7T_cATXygfN9LifOJ6_UsjJRA_9Wjgy-Hds5iHzFKoGQT151j1D_OTU1eOCdg4MFLWfcFtAZPkXzI61P7swqa_WdAisVljZYIJfhiTdZ3PBfZ_JwUKesDz1vPsAhnW4zLlPW0_z8BPiDyhp2DFqJ2XleOn-vSoExTXRW0nLg2blETBtV.&rn=b08f608734893daceae119d7e15a5f39&skuId=6279331210830&spm=a1z10.5-b.w4011-22390330418.66.1f361734SN96R4) | 🛒 | 1 |
+| reBot Arm B601 DM/RS | <ArmPurchaseButtons compact product="B601-DM/RS" tmallUrl="https://detail.tmall.com/item.htm?abbucket=14&amp;id=1042412233386&amp;pisk=hfB-eJgryJp7dpE0kCCZSVvHso4GO9xBAMSEAU9WrvHdSNMoK34UpwLAfQqP-wfvJZ_vPTVy-v3dlMmkO9YhpLJedubwHPmyhH-INJYBNKN2IpvYSR2GDjMMkoI3zPDG0hK6d3TWPIZvjHmWdBTCcoKBx4TBPwsbDH8XVetBREsXqHcSRwO5cntpf3tBOUTXl3-Mde_BdoIXuHpBRw9QDi_myQZrrVRZdRLqSbSWkAIVHCgMWgLjdP622R86OGGp7T_cATXygfN9LifOJ6_UsjJRA_9Wjgy-Hds5iHzFKoGQT151j1D_OTU1eOCdg4MFLWfcFtAZPkXzI61P7swqa_WdAisVljZYIJfhiTdZ3PBfZ_JwUKesDz1vPsAhnW4zLlPW0_z8BPiDyhp2DFqJ2XleOn-vSoExTXRW0nLg2blETBtV.&amp;rn=b08f608734893daceae119d7e15a5f39&amp;skuId=6279331210830&amp;spm=a1z10.5-b.w4011-22390330418.66.1f361734SN96R4" /> | 1 |
 
 
 <a id="overview"></a>

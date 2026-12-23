@@ -19,6 +19,8 @@ updatedAt: '2026-11-25'
 url: https://wiki.seeedstudio.com/es/meshtastic_long_text_transmission/
 ---
 
+# Transmisión de textos largos con OSHI Mesh en SenseCAP T1000-E
+
 ## Introducción
 
 ### Texto corto vs. texto largo en LoRa

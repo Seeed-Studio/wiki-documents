@@ -19,7 +19,7 @@ last_update:
   date: 2026-09-25
   author: Seeed Studio Robotics Team
 createdAt: '2026-09-25'
-updatedAt: '2026-10-15'
+updatedAt: '2026-11-26'
 url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_23/
 ---
 

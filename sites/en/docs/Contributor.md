@@ -9,7 +9,7 @@ last_update:
   date: 09/01/2024
   author: Matthew
 createdAt: '2023-02-15'
-updatedAt: '2026-06-17'
+updatedAt: '2026-12-15'
 url: https://wiki.seeedstudio.com/Contributor/
 ---
 
@@ -79,8 +79,7 @@ We wish to express our gratitude to our contributors by offering a range of rewa
 Depending on the estimated difficulty ***(Tier 0/1/2/3)***, the estimated time to complete ***(1/3/7/15 Days)***, as well as the actual time taken, and the quality of the submitted content, we will offer varying levels of rewards.
 
 1. Seeed products and cash bonus will be provided to our contributors as a token of appreciation.
-2. For contributors who join our **"Ranger Program"** *(to be announced soon)*, we will offer even more exciting rewards, including access to our prototype products.
-3. In addition, all contributors and their contributions will be acknowledged and showcased on our wiki platform as a token of appreciation.
+2. In addition, all contributors and their contributions will be acknowledged and showcased on our wiki platform as a token of appreciation.
 
 ## What are some examples of tasks available?
 

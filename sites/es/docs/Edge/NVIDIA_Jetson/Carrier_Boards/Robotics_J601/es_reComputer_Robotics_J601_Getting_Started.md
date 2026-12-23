@@ -6,17 +6,17 @@ keywords:
   - AGX Thor
   - Jetson
   - Carrier Board
-  - Robotics
+  - Robótica
 image: https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_01.jpg
 slug: /jetson/recomputer_robotics_j601/getting_started
 aliases:
   - /ai_robotics_recomputer_robotics_j601_carrier_board_getting_started
 sku: 100060965
 last_update:
-  date: 10/22/2026
+  date: 11/30/2026
   author: haochen
 createdAt: '2026-04-24'
-updatedAt: '2026-10-22'
+updatedAt: '2026-11-30'
 url: https://wiki.seeedstudio.com/es/jetson/recomputer_robotics_j601/getting_started/
 ---
 
@@ -35,9 +35,9 @@ import {roboticsJ601DocNav} from '@site/src/data/jetson/productDocNavigation';
   <div>
     <span className="jetson-product-eyebrow">Robótica y IA Física · NVIDIA Jetson AGX Thor</span>
     <h2>Conecta percepción y control en una sola placa carrier para robótica</h2>
-    <p>La placa carrier reComputer Robotics J601 es compatible con los módulos NVIDIA Jetson AGX Thor T5000 y T4000 para percepción multicámara, fusión de sensores y desarrollo de IA incorporada. Combina Ethernet de alta velocidad, expansión de cámaras GMSL2 e I/O robótico aislado con la plataforma de software Jetson.</p>
+    <p>La placa carrier reComputer Robotics J601 es compatible con los módulos NVIDIA Jetson AGX Thor T5000 y T4000 para percepción multicámara, fusión de sensores y desarrollo de IA encarnada. Combina Ethernet de alta velocidad, expansión de cámaras GMSL2 e I/O robótico aislado con la plataforma de software Jetson.</p>
     <div className="jetson-product-actions">
-      <a className="jetson-product-button" href="https://www.seeedstudio.com/reComputer-J601-Carrier-Board-for-Jetson-AGX-Thortm-T5000-T4000.html" target="_blank" rel="noopener noreferrer">Comprar una · Placa carrier J601 ↗</a>
+      <a className="jetson-product-button" href="https://www.seeedstudio.com/reComputer-J601-Carrier-Board-for-Jetson-AGX-Thortm-T5000-T4000.html" target="_blank" rel="noopener noreferrer">Comprar una · J601 Carrier Board ↗</a>
       <a className="jetson-product-button jetson-product-button--secondary" href="#flash-jetpack">Comenzar con JetPack ↓</a>
     </div>
   </div>
@@ -49,7 +49,7 @@ import {roboticsJ601DocNav} from '@site/src/data/jetson/productDocNavigation';
 <div className="jetson-product-fact-grid">
   <div className="jetson-product-fact"><strong>Hasta 2070 TFLOPS</strong><span>Rendimiento de IA con un módulo Jetson AGX Thor T5000</span></div>
   <div className="jetson-product-fact"><strong>Hasta 4× 10GbE</strong><span>Cuatro puertos RJ45 con T5000; tres con T4000</span></div>
-  <div className="jetson-product-fact"><strong>Hasta 8× GMSL2</strong><span>Entrada multicámara a través de dos placas de extensión GMSL</span></div>
+  <div className="jetson-product-fact"><strong>Hasta 8× GMSL2</strong><span>Entrada multicámara mediante dos placas de extensión GMSL</span></div>
   <div className="jetson-product-fact"><strong>19–48 V CC</strong><span>Entrada de amplio rango mediante un conector de alimentación XT30</span></div>
 </div>
 
@@ -92,7 +92,7 @@ Módulos compatibles: [NVIDIA Jetson AGX Thor T5000](https://www.seeedstudio.com
   <thead><tr><th scope="col">Interfaz / Propiedad</th><th scope="col">Placa carrier J601</th></tr></thead>
   <tbody>
     <tr>
-      <td>Compatibilidad de módulos</td>
+      <td>Compatibilidad de módulo</td>
       <td>NVIDIA Jetson AGX Thor T5000 / T4000</td>
     </tr>
     <tr>
@@ -144,7 +144,7 @@ Módulos compatibles: [NVIDIA Jetson AGX Thor T5000](https://www.seeedstudio.com
       <td>1x cabecera RTC de 2 pines</td>
     </tr>
     <tr>
-      <td>LEDs</td>
+      <td>LED</td>
       <td>1x LED PWR verde, 1x LED SSD verde y 1x LED USR RGB</td>
     </tr>
     <tr>
@@ -165,7 +165,7 @@ Módulos compatibles: [NVIDIA Jetson AGX Thor T5000](https://www.seeedstudio.com
     </tr>
     <tr>
       <td>JetPack</td>
-      <td>JetPack 7.1</td>
+      <td>JetPack 7.2 (L4T 39.2.0)</td>
     </tr>
   </tbody>
 </table>
@@ -194,11 +194,11 @@ Módulos compatibles: [NVIDIA Jetson AGX Thor T5000](https://www.seeedstudio.com
 | SSD | Verde | Indicador de actividad de almacenamiento |
 | USR | RGB | LED de estado controlable por el usuario |
 
-Para asignaciones de pines de conectores, cableado, pruebas de interfaz y control del LED RGB, abre [Hardware e I/O](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/).
+Para asignaciones de pines de conectores, cableado, pruebas de interfaz y control del LED RGB, abre [Hardware & I/O](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/).
 
 ## Flashear JetPack
 
-Este flujo de trabajo instala **JetPack 7.1 (L4T 38.4.0)** en un SSD NVMe en la placa carrier J601. Elige el BSP para el módulo instalado: **J6015 para T5000** o **J6014 para T4000**.
+Este flujo de trabajo instala **JetPack 7.2 (L4T 39.2.0)** en un SSD NVMe en la placa carrier J601. Elige el BSP para el módulo instalado: **J6015 para T5000** o **J6014 para T4000**. Ambas configuraciones también están disponibles en la [guía de flasheo de JetPack](/es/flash/jetpack_to_selected_product/).
 
 :::caution
 El flasheo borra los datos del SSD NVMe de destino. Haz una copia de seguridad de los datos importantes antes de comenzar y mantén la alimentación y el USB conectados hasta que el flasheo se complete.
@@ -217,7 +217,7 @@ Prepara el siguiente equipo:
 - Placa carrier J601 con un módulo Jetson AGX Thor T5000 o T4000 y refrigeración adecuada
 - SSD NVMe M.2 2280 instalado en la ranura Key M
 - Fuente de alimentación de 19–48 V CC conectada mediante XT30
-- PC host físico con Ubuntu **22.04 o 24.04** con **al menos 220 GB** de almacenamiento libre
+- PC host Ubuntu físico **22.04 o 24.04** con **al menos 220 GB** de almacenamiento libre
 - Cable USB Tipo C de **datos**
 - Pantalla HDMI, teclado y ratón para el primer arranque
 
@@ -231,11 +231,11 @@ Un host Ubuntu nativo ofrece la experiencia de flasheo más fiable. Seeed Jetson
 <section className="jetson-product-step-item">
   <span className="jetson-product-step-number">2</span>
   <div className="jetson-product-step-content">
-    <h3>Entrar en el modo de recuperación forzada</h3>
+    <h3>Entrar en modo Force Recovery</h3>
     <p className="jetson-product-step-label">Paso 2 · Conecta J4 y verifica el módulo instalado</p>
 
 1. Con la placa apagada, conecta el PC host al **puerto USB 3.0 Type-C de recuperación/flasheo (J4)**. El puerto USB 2.0 Type-C de depuración (J3) es un conector independiente.
-2. Mantén presionado **RECOVERY**.
+2. Mantén pulsado **RECOVERY**.
 3. Conecta la fuente de alimentación de CC de 19–48 V a través de XT30.
 4. Suelta **RECOVERY** después de dos segundos.
 5. Ejecuta el siguiente comando en el host Ubuntu:
@@ -249,11 +249,11 @@ lsusb
 | J6015 | AGX Thor T5000 | `0955:7026 NVIDIA Corp.` |
 | J6014 | AGX Thor T4000 | `0955:7226 NVIDIA Corp.` |
 
-<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_03.jpg" alt="Conexiones del puerto USB-C de flasheo y botón de recuperación del J601" loading="lazy" />
+<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_03.jpg" alt="Conexiones del puerto USB-C de flasheo y botón de recuperación de la J601" loading="lazy" />
 
-<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_02.jpg" alt="Salida de lsusb en el host Ubuntu mientras un J601 está en modo de recuperación forzada" loading="lazy" />
+<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_02.jpg" alt="Salida de lsusb en el host Ubuntu mientras una J601 está en modo Force Recovery" loading="lazy" />
 
-Si falta el ID esperado, comprueba el cable de datos y el puerto de recuperación, y luego repite la secuencia de recuperación antes de continuar.
+Si falta el ID esperado, comprueba el cable de datos y el puerto de recuperación y, a continuación, repite la secuencia de recuperación antes de continuar.
 
   </div>
 </section>
@@ -265,28 +265,28 @@ Si falta el ID esperado, comprueba el cable de datos y el puerto de recuperació
     <p className="jetson-product-step-label">Paso 3 · Elige flasheo por software o por línea de comandos</p>
 
 <Tabs groupId="j601-flashing-method">
-<TabItem value="software" label="Software Flashing" default>
+<TabItem value="software" label="Flasheo por software" default>
 
-Instala y ejecuta [Seeed Jetson DevelopTool](/es/jetson_developtool_installation/), luego prepara el firmware:
+Instala y ejecuta [Seeed Jetson DevelopTool](/es/jetson_developtool_installation/), y luego prepara el firmware:
 
-1. Abre **Flash Center** y selecciona **reComputer J601** y **JetPack 7.1 (L4T 38.4.0)**.
+1. Abre **Flash Center** y selecciona **reComputer J601** y **JetPack 7.2 (L4T 39.2.0)**.
 
 <img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_07.jpg" alt="Flash Center de Jetson DevelopTool con reComputer J601 seleccionado" loading="lazy" />
 
 2. Confirma el cableado de recuperación del Paso 2.
 
-<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_08.jpg" alt="Conexiones de alimentación y USB del J601 para Jetson DevelopTool" loading="lazy" />
+<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_08.jpg" alt="Conexiones de alimentación y USB de la J601 para Jetson DevelopTool" loading="lazy" />
 
 3. Haz clic en **Detect Device**, confirma el módulo instalado y haz clic en **Next**.
 
 <img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_09.jpg" alt="Jetson DevelopTool detectando el módulo AGX Thor" loading="lazy" />
 
-4. Haz clic en **Download / Prepare BSP**. La herramienta descarga el firmware, verifica su suma de comprobación SHA-256 y extrae el paquete.
+4. Haz clic en **Download / Prepare BSP**. La herramienta descarga el firmware, verifica su checksum SHA-256 y extrae el paquete.
 
-<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_10.jpg" alt="Jetson DevelopTool descargando y preparando el BSP del J601" loading="lazy" />
+<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_10.jpg" alt="Jetson DevelopTool descargando y preparando el BSP de la J601" loading="lazy" />
 
 <details>
-<summary>Mira el tutorial de flasheo de Jetson DevelopTool</summary>
+<summary>Ver el tutorial de flasheo con Jetson DevelopTool</summary>
 
 <div className="video-container" style={{paddingBottom: '56.25%'}}>
   <iframe src="https://www.youtube.com/embed/O2rlSOdYujE" title="Flashear JetPack en reComputer J601 con Seeed Jetson DevelopTool" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
@@ -295,9 +295,9 @@ Instala y ejecuta [Seeed Jetson DevelopTool](/es/jetson_developtool_installation
 </details>
 
 </TabItem>
-<TabItem value="command-line" label="Command-Line Flashing">
+<TabItem value="command-line" label="Flasheo por línea de comandos">
 
-Descarga el paquete BSP **específico del módulo** que aparece a continuación. El archivo es grande; la descarga puede tardar alrededor de 60 minutos. Espera a que la descarga termine antes de extraerlo.
+Descarga el paquete BSP **específico del módulo** que aparece a continuación. El archivo es grande; la descarga puede tardar unos 60 minutos. Espera a que la descarga termine antes de extraerlo.
 
 <Tabs groupId="j601-thor-module">
 <TabItem value="t5000" label="AGX Thor T5000 (J6015)" default>
@@ -322,13 +322,13 @@ Descarga el paquete BSP **específico del módulo** que aparece a continuación.
   </thead>
   <tbody>
     <tr>
-      <td>7.1 (L4T 38.4.0)</td>
+      <td>7.2 (L4T 39.2.0)</td>
       <td>AGX Thor T5000</td>
       <td>reComputer Robotics J6015</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAq5ofKK9Y1RaCzAfJ8-3J4ARhePBbGBc-mcjQ1bNAP0bY?e=CbmAN9" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQDYMOUFinK_QZYbge1V0xF-AZG0-7Ny1mrfgxAEqBWVhsc?e=upvrXo" target="_blank" rel="noopener noreferrer">Download</a>
       </td>
-      <td style={{overflowWrap: 'anywhere'}}>3f75780b43f6559bc950b6a97aa38fd6f61d4d001cce870bdfb498f64e6d18e5</td>
+      <td style={{overflowWrap: 'anywhere'}}>4c8a5832dcaf9e12220c3ffd6767142f6240a6f5427f46b1157470cd4f5d0fc1</td>
     </tr>
   </tbody>
 </table>
@@ -357,13 +357,13 @@ Descarga el paquete BSP **específico del módulo** que aparece a continuación.
   </thead>
   <tbody>
     <tr>
-      <td>7.1 (L4T 38.4.0)</td>
+      <td>7.2 (L4T 39.2.0)</td>
       <td>AGX Thor T4000</td>
       <td>reComputer Robotics J6014</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBofCO4bWF9SLdbLQE1V8DgAS1tW6-UmQGEH3ULOZ7W16o?e=zdnK3s" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBcPWA50D5YQIFRs0pqO3TfARqWLTP8vojwRHqRRQ3mRFM?e=6giDHc" target="_blank" rel="noopener noreferrer">Download</a>
       </td>
-      <td style={{overflowWrap: 'anywhere'}}>c63eddfe7005a088ab439c64fb5d3bf9a52b85d62d377c6a4bf829295f7222ef</td>
+      <td style={{overflowWrap: 'anywhere'}}>c26f82d07c5e21f9907c48aebdd217fbbcfdf45f0c9902f4b648721ec39d8c38</td>
     </tr>
   </tbody>
 </table>
@@ -372,7 +372,7 @@ Descarga el paquete BSP **específico del módulo** que aparece a continuación.
 </TabItem>
 </Tabs>
 
-En el host Ubuntu, verifica el archivo descargado y compara el resultado completo con la suma de comprobación para tu módulo:
+En el host Ubuntu, verifica el archivo descargado y compara el resultado completo con el checksum de tu módulo:
 
 ```bash
 sha256sum <downloaded-archive.tar.gz>
@@ -391,23 +391,23 @@ sha256sum <downloaded-archive.tar.gz>
     <p className="jetson-product-step-label">Paso 4 · Usa el mismo método de flasheo y selección de módulo</p>
 
 <Tabs groupId="j601-flashing-method">
-<TabItem value="software" label="Software Flashing" default>
+<TabItem value="software" label="Flasheo por software" default>
 
 Haz clic en **Start Flash** en Jetson DevelopTool y espera a que la interfaz indique que se ha completado correctamente. Mantén conectados la fuente de alimentación y el cable de datos USB durante todo el proceso.
 
 </TabItem>
-<TabItem value="command-line" label="Command-Line Flashing">
+<TabItem value="command-line" label="Flasheo por línea de comandos">
 
-Extrae el archivo en el host Ubuntu y luego ejecuta el comando correspondiente a tu módulo instalado. Sustituye `YYYY-MM-DD` por la fecha del nombre de archivo del archivo descargado.
+Extrae el archivo en el host Ubuntu y luego ejecuta el comando correspondiente a tu módulo instalado.
 
 <Tabs groupId="j601-thor-module">
 <TabItem value="t5000" label="AGX Thor T5000 (J6015)" default>
 
 ```bash
 cd <path-to-image>
-sudo tar xpf mfi_recomputer-thor-carrier-j6015-7.1-38.4.0-YYYY-MM-DD.tar.gz
+sudo tar xpf mfi_recomputer-thor-carrier-j6015-7.2.0-39.2.0-2026-11-20.tar.gz
 cd mfi_recomputer-thor-carrier-j6015
-sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --showlogs --external-device nvme0n1p1 -c tools/kernel_flash/flash_l4t_t264_nvme.xml -S 80GiB --network usb0 recomputer-thor-carrier-j6015 external
+sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --network usb0 recomputer-thor-carrier-j6015 external
 ```
 
 </TabItem>
@@ -415,9 +415,9 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --showlogs --external
 
 ```bash
 cd <path-to-image>
-sudo tar xpf mfi_recomputer-thor-carrier-j6014-7.1-38.4.0-YYYY-MM-DD.tar.gz
+sudo tar xpf mfi_recomputer-thor-carrier-j6014-7.2.0-39.2.0-2026-11-20.tar.gz
 cd mfi_recomputer-thor-carrier-j6014
-sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --showlogs --external-device nvme0n1p1 -c tools/kernel_flash/flash_l4t_t264_nvme.xml -S 80GiB --network usb0 recomputer-thor-carrier-j6014 external
+sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --network usb0 recomputer-thor-carrier-j6014 external
 ```
 
 </TabItem>
@@ -425,7 +425,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --showlogs --external
 
 El comando de flasheo suele tardar entre 2 y 10 minutos. Espera a que la terminal indique que el flasheo se ha realizado correctamente.
 
-<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Ejemplo de salida de la terminal tras un flasheo exitoso de Jetson" loading="lazy" />
+<img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Ejemplo de salida de la terminal tras un flasheo correcto de Jetson" loading="lazy" />
 
 </TabItem>
 </Tabs>
@@ -439,11 +439,11 @@ El comando de flasheo suele tardar entre 2 y 10 minutos. Espera a que la termina
     <h3>Completar el primer arranque</h3>
     <p className="jetson-product-step-label">Paso 5 · Configura Ubuntu y comprueba tus interfaces</p>
 
-Conecta la pantalla HDMI, el teclado y el ratón, y completa la configuración inicial del sistema de Ubuntu. Si la pantalla de configuración no aparece después del flasheo, apaga y enciende la placa después de que la herramienta de flasheo indique que se ha completado correctamente.
+Conecta la pantalla HDMI, el teclado y el ratón, y completa la configuración inicial del sistema de Ubuntu. Si la pantalla de configuración no aparece después del flasheo, apaga y vuelve a encender la placa una vez que la herramienta de flasheo indique que se ha completado correctamente.
 
 <img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Ejemplo de pantalla de configuración de primer arranque de Ubuntu en Jetson" loading="lazy" />
 
-Continúa con [Hardware & I/O](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/) para verificar tus periféricos, o explora la [demo de percepción](#aplicaciones). El device-tree de la carrier board de Seeed y las fuentes del BSP están disponibles en [Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra).
+Continúa con [Hardware & I/O](/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/) para verificar tus periféricos, o explora la [demo de percepción](#aplicaciones). El device tree de la carrier board de Seeed y las fuentes del BSP están disponibles en [Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra).
 
   </div>
 </section>
@@ -465,8 +465,8 @@ Comienza con un ejemplo de percepción con cámara y LiDAR para reComputer Robot
 
 <div className="jetson-product-application-grid">
   <article className="jetson-product-application-card">
-    <a className="jetson-product-application-cover" href="https://github.com/jjjadand/recomputer-j601-bev-demo" target="_blank" rel="noopener noreferrer" aria-label="Abrir el repositorio de la demo de percepción multicámara y LiDAR del J601">
-      <img src="https://img.youtube.com/vi/gFFaiGvRdtg/hqdefault.jpg" alt="Vista previa en video de la demo de percepción con cámara y LiDAR del J601" loading="lazy" />
+    <a className="jetson-product-application-cover" href="https://github.com/jjjadand/recomputer-j601-bev-demo" target="_blank" rel="noopener noreferrer" aria-label="Abrir el repositorio de la demo de percepción multicámara y LiDAR de la J601">
+      <img src="https://img.youtube.com/vi/gFFaiGvRdtg/hqdefault.jpg" alt="Vista previa en video de la demo de percepción con cámara y LiDAR de la J601" loading="lazy" />
     </a>
     <div className="jetson-product-application-body">
       <div className="jetson-product-application-labels" aria-label="Capacidades de la aplicación"><span>Detección</span><span>Fusión de sensores</span><span>BEV</span></div>
@@ -483,13 +483,13 @@ Comienza con un ejemplo de percepción con cámara y LiDAR para reComputer Robot
 </div>
 
 <div className="jetson-product-actions">
-  <a className="jetson-product-button" href="https://github.com/jjjadand/recomputer-j601-bev-demo" target="_blank" rel="noopener noreferrer">Obtén la guía de demostración y despliegue ↗</a>
+  <a className="jetson-product-button" href="https://github.com/jjjadand/recomputer-j601-bev-demo" target="_blank" rel="noopener noreferrer">Obtén la demo y la guía de despliegue ↗</a>
   <a className="jetson-product-button jetson-product-button--secondary" href="https://youtu.be/gFFaiGvRdtg" target="_blank" rel="noopener noreferrer">Ver en YouTube ↗</a>
 </div>
 
-El repositorio documenta la validación en **JetPack 7.2 / L4T R39.2, CUDA 13.2 y TensorRT 10.16.2**. Sigue sus instrucciones de entorno y despliegue; el paquete de flasheo **JetPack 7.1** de esta página es una línea base de software independiente. Compila los motores de TensorRT en el dispositivo de destino para las versiones de software instaladas.
+El repositorio documenta la validación en **JetPack 7.2 / L4T R39.2, CUDA 13.2 y TensorRT 10.16.2**. Sigue sus instrucciones de entorno y despliegue, y compila los motores de TensorRT en el dispositivo de destino para las versiones de software instaladas.
 
-La demostración utiliza datos grabados de nuScenes y fusión geométrica de cámara/LiDAR. Su mapa local usa poses proporcionadas por el conjunto de datos; la precisión de la segmentación en nuScenes no ha sido evaluada. Consulta el repositorio para conocer las condiciones de validación y las licencias del conjunto de datos/modelo.
+La demo utiliza datos grabados de nuScenes y fusión geométrica de cámara/LiDAR. Su mapa local usa poses proporcionadas por el conjunto de datos; la precisión de la segmentación en nuScenes no ha sido evaluada. Consulta el repositorio para conocer las condiciones de validación y las licencias del conjunto de datos/modelo.
 
 ## Recursos
 
@@ -498,12 +498,12 @@ Utiliza estos recursos para la integración de la placa, el diseño mecánico y 
 <div className="jetson-product-resource-grid">
   <a className="jetson-product-resource-card" href="https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_J601_datasheet.pdf" target="_blank" rel="noopener noreferrer">
     <span className="jetson-product-resource-icon" aria-hidden="true">PDF</span>
-    <span className="jetson-product-resource-copy"><strong>Hoja de datos de la Carrier Board</strong><small>Distribución de pines de los conectores, límites eléctricos y especificaciones de la placa</small></span>
+    <span className="jetson-product-resource-copy"><strong>Hoja de datos de la placa portadora</strong><small>Asignación de pines de conectores, límites eléctricos y especificaciones de la placa</small></span>
     <span className="jetson-product-resource-arrow" aria-hidden="true">↗</span>
   </a>
   <a className="jetson-product-resource-card" href="https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20J601%20Carrier%20Board_V1.0_SCH_260612.pdf" target="_blank" rel="noopener noreferrer">
     <span className="jetson-product-resource-icon" aria-hidden="true">SCH</span>
-    <span className="jetson-product-resource-copy"><strong>Esquemático de la Carrier Board</strong><small>Circuitos y ruteo de señales de la J601 V1.0</small></span>
+    <span className="jetson-product-resource-copy"><strong>Esquemático de la placa portadora</strong><small>Circuitos y ruteo de señales de la J601 V1.0</small></span>
     <span className="jetson-product-resource-arrow" aria-hidden="true">↗</span>
   </a>
   <a className="jetson-product-resource-card" href="https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_J601.stp" target="_blank" rel="noopener noreferrer">
@@ -513,12 +513,12 @@ Utiliza estos recursos para la integración de la placa, el diseño mecánico y 
   </a>
   <a className="jetson-product-resource-card" href="https://github.com/Seeed-Studio/Linux_for_Tegra" target="_blank" rel="noopener noreferrer">
     <span className="jetson-product-resource-icon" aria-hidden="true">GIT</span>
-    <span className="jetson-product-resource-copy"><strong>Código fuente de Linux_for_Tegra</strong><small>BSP de Jetson de Seeed y código fuente del device tree</small></span>
+    <span className="jetson-product-resource-copy"><strong>Código fuente de Linux_for_Tegra</strong><small>BSP de Jetson de Seeed y código fuente de device-tree</small></span>
     <span className="jetson-product-resource-arrow" aria-hidden="true">↗</span>
   </a>
   <a className="jetson-product-resource-card" href="https://www.seeedstudio.com/reComputer-J601-Carrier-Board-for-Jetson-AGX-Thortm-T5000-T4000.html" target="_blank" rel="noopener noreferrer">
     <span className="jetson-product-resource-icon" aria-hidden="true">SHOP</span>
-    <span className="jetson-product-resource-copy"><strong>Carrier Board J601</strong><small>Opciones de compra para la carrier board Jetson AGX Thor</small></span>
+    <span className="jetson-product-resource-copy"><strong>Placa portadora J601</strong><small>Opciones de compra para la placa portadora Jetson AGX Thor</small></span>
     <span className="jetson-product-resource-arrow" aria-hidden="true">↗</span>
   </a>
   <a className="jetson-product-resource-card" href="https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-NVIDIA_Jetson_Catalog_V1.4.pdf" target="_blank" rel="noopener noreferrer">
@@ -528,12 +528,12 @@ Utiliza estos recursos para la integración de la placa, el diseño mecánico y 
   </a>
   <a className="jetson-product-resource-card" href="https://www.seeedstudio.com/blog/wp-content/uploads/2023/07/Seeed_NVIDIA_Jetson_Success_Cases_and_Examples.pdf" target="_blank" rel="noopener noreferrer">
     <span className="jetson-product-resource-icon" aria-hidden="true">CASE</span>
-    <span className="jetson-product-resource-copy"><strong>Casos de éxito con Jetson</strong><small>Ejemplos de despliegue en aplicaciones de IA en el edge</small></span>
+    <span className="jetson-product-resource-copy"><strong>Casos de éxito de Jetson</strong><small>Ejemplos de despliegue en aplicaciones de IA en el borde</small></span>
     <span className="jetson-product-resource-arrow" aria-hidden="true">↗</span>
   </a>
   <a className="jetson-product-resource-card" href="https://files.seeedstudio.com/wiki/reComputer-Jetson/seeed_jetson_agx_new_series.pdf" target="_blank" rel="noopener noreferrer">
     <span className="jetson-product-resource-icon" aria-hidden="true">PDF</span>
-    <span className="jetson-product-resource-copy"><strong>Jetson AGX en una página</strong><small>Descripción general de la plataforma Jetson AGX de Seeed</small></span>
+    <span className="jetson-product-resource-copy"><strong>Ficha de Jetson AGX</strong><small>Descripción general de la plataforma Jetson AGX de Seeed</small></span>
     <span className="jetson-product-resource-arrow" aria-hidden="true">↗</span>
   </a>
 </div>

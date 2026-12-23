@@ -13,7 +13,7 @@ last_update:
   author: Carla
 sidebar_position: 0
 createdAt: '2024-08-06'
-updatedAt: '2026-07-13'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/getting_started_xiao_ra4m1/
 ---
 import Tabs from '@theme/Tabs';
@@ -66,6 +66,10 @@ The XIAO RA4M1 integrates Renesas' RA4M1 chip (32-bit ARM® Cortex®-M4 MCU up t
 | **Dimensions** | 21×17.8 mm |
 
 ## Hardware Overview
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=ra4" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 Before everything starts, it is quite essential to have some basic parameters of the product. The following table provides information about the characteristics of Seeed Studio XIAO RA4M1.
 

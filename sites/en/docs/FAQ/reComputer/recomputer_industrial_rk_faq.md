@@ -51,7 +51,7 @@ The firmware and the image are already on the device when it ships. Once the dev
 
 **Last verified:** 2026-11-01
 
-The device supports a UPS module, and that module is about to go on sale. For the TPM module, the RK3576 has a built-in hardware security mechanism, so no TPM module has to be added.
+This device does not support the UPS module. As for the TPM module, the RK3576 has built-in hardware security mechanisms, so no additional TPM module is required.
 
 1. Secure boot: the chip carries a BootROM code in ROM; at boot it verifies the digital signatures of the subsequent loaders step by step. The hash of the public key can be programmed into the one-time OTP memory or the eFuse of the chip for verification. Rockchip also provides tools such as rksecure to manage the secure boot state.
 2. ARM TrustZone: the RK3576 supports ARM TrustZone, which splits the CPU and memory resources into a Secure World and a Normal World

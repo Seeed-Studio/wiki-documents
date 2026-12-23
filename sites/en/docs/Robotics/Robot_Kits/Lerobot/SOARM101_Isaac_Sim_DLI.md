@@ -1,7 +1,9 @@
 ---
-title: SO-ARM101 Isaac Sim DLI Simulation and Data Collection
+title: SO-101 Isaac Sim DLI Simulation and Data Collection
 description: Use Isaac Sim 6.1 to run the SO-ARM101 vial-sorting scene, teleoperate the robot, link a physical follower, and collect LeRobot data.
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - SO-ARM101
   - Isaac Sim
   - NVIDIA DLI
@@ -13,7 +15,7 @@ last_update:
   author: ZhuYuan
 url: https://wiki.seeedstudio.com/soarm101_isaac_sim_dli/
 createdAt: '2026-11-16'
-updatedAt: '2026-11-24'
+updatedAt: '2026-12-15'
 ---
 
 import '/src/css/rebot-wiki-style.css';
@@ -199,21 +201,14 @@ cd ~/rebot_lerobot
 sudo apt update
 sudo apt install -y ffmpeg
 
-# Clone the repository
-git clone https://github.com/Seeed-Projects/lerobot.git
-
 # Create a virtual environment with Python 3.12
 uv venv --python 3.12 .venv
 source .venv/bin/activate
 
-# Install LeRobot with the dataset and visualization extras
-uv pip install -e "./lerobot[dataset,viz]"
-
-# Install the SO-ARM101 servo dependency
-uv pip install feetech-servo-sdk
+uv pip install "lerobot[feetech]==0.4.4"
 ```
 
-> The `[dataset,viz]` extras install dependencies including `datasets`, `Pillow`, `av`, and `rerun`. If these dependencies are missing, episode conversion fails and the terminal displays `[dataset-error]`.
+> This simulation project’s recording script uses the LeRobot 0.4.4 dataset-writing API. Keep this version in the dedicated environment to create datasets and append episodes.
 
 ## 5. Connect and Calibrate the SO-ARM101
 
@@ -512,7 +507,7 @@ Run `git lfs pull` from the project directory and check the assets as described 
 <details className="rebot-demo-details">
 <summary>Recording reports <code>[dataset-error]</code></summary>
 
-Check the LeRobot virtual environment and the `[dataset,viz]` extras from section 4.
+Make sure the simulation script uses the virtual environment from section 4 with LeRobot 0.4.4 installed.
 
 </details>
 

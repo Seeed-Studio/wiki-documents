@@ -188,6 +188,7 @@ const sidebars = {
           items: [
             { type: 'doc', id: 'Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/cn_Paper_Reading_SMOLVLA', label: 'SmolVLA 论文精读' },
             { type: 'doc', id: 'Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/cn_Paper_Reading_EVO1', label: 'Evo-1 论文精读' },
+            { type: 'doc', id: 'Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/cn_Paper_Reading_NAT_VLA', label: 'NAT VLA 论文精读' },
           ],
         },
         // 已迁移文章使用分类；尚无文章的部分保留标题。
@@ -237,6 +238,7 @@ const sidebars = {
             { type: 'doc', id: 'Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/cn_Paper_Reading_LONG_WAM', label: 'Long-WAM 论文精读' },
             { type: 'doc', id: 'Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/cn_Paper_Reading_FLUX3', label: 'FLUX 3 Action 技术报告精读' },
             { type: 'doc', id: 'Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/cn_Paper_Reading_COSMOS3', label: 'Cosmos 3 技术报告精读' },
+            { type: 'doc', id: 'Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/cn_Paper_Reading_PRAXIS_1', label: 'Praxis-1 技术报告精读' },
           ],
         },
         {
@@ -304,6 +306,9 @@ const sidebars = {
         { type: 'doc', id: `${RS}/cn_reBot_Arm_B601_RS_isaacsim`, label: 'reBot-RS 与 Isaac Sim' },
         { type: 'doc', id: `${RS}/cn_reBot_Arm_B601_RS_Web_Simulator_Developer_Guide`, label: 'reBot-RS Web控制系统：真机与 MuJoCo' },
         { type: 'doc', id: `${RS}/cn_reBot_Arm_B601_RS_Agent`, label: 'reBot-RS 与 Agent Claw' },
+        { type: 'doc', id: `${RS}/cn_reBot_Arm_B601_RS_Ping_Pong` },
+        { type: 'doc', id: `${RS}/cn_reBot_Arm_B601_RS_Parameter_Identification`, label: 'reBot-RS 参数辨识与动力学控制' },
+        { type: 'doc', id: `${RS}/cn_reBot_Arm_B601_RS_PolicyIK`, label: 'reBot-RS 与 PolicyIK 逆运动学控制' },
       ],
     },
   ],
@@ -356,6 +361,8 @@ const sidebars = {
         { type: 'doc', id: `${DM}/cn_reBot_Arm_B601_DM_isaacsim`, label: 'reBot-DM 与 Isaac Sim' },
         { type: 'doc', id: `${DM}/cn_reBot_Arm_B601_DM_Web_Simulator_Developer_Guide`, label: 'reBot-DM Web控制系统：真机与 MuJoCo' },
         { type: 'doc', id: `${DM}/cn_reBot_Arm_B601_DM_Holoscan_Gravity_Compensation` },
+        { type: 'doc', id: `${DM}/cn_reBot_Arm_B601_DM_Parameter_Identification`, label: 'reBot-DM 参数辨识与动力学控制' },
+        { type: 'doc', id: `${DM}/cn_reBot_Arm_B601_DM_PolicyIK`, label: 'reBot-DM 与 PolicyIK 逆运动学控制' },
       ],
     },
   ],

@@ -188,6 +188,7 @@ const sidebars = {
           items: [
             { type: 'doc', id: `${P}/ja_Paper_Reading_SMOLVLA`, label: 'SmolVLA — 手頃な Vision-Language-Action モデル' },
             { type: 'doc', id: `${P}/ja_Paper_Reading_EVO1`, label: 'Evo-1 — 軽量 VLA' },
+            { type: 'doc', id: `${P}/ja_Paper_Reading_NAT_VLA`, label: 'NAT VLA — Streaming de tokens de acción' },
           ],
         },
         {
@@ -248,6 +249,7 @@ const sidebars = {
             { type: 'doc', id: `${P}/ja_Paper_Reading_LONG_WAM`, label: 'Long-WAM — 履歴・未来予測・制御' },
             { type: 'doc', id: `${P}/ja_Paper_Reading_FLUX3`, label: 'FLUX 3 Action — 同時予測と効率的な実行' },
             { type: 'doc', id: `${P}/ja_Paper_Reading_COSMOS3`, label: 'Cosmos 3 — オムニモーダルな世界・アクション方策' },
+            { type: 'doc', id: `${P}/ja_Paper_Reading_PRAXIS_1`, label: 'Praxis-1 — 動画事前学習からロボット制御へ' },
           ],
         },
         {
@@ -315,6 +317,9 @@ const sidebars = {
         { type: 'doc', id: `${RS}/ja_reBot_Arm_B601_RS_isaacsim`, label: 'reBot-RS と Isaac Sim' },
         { type: 'doc', id: `${RS}/ja_reBot_Arm_B601_RS_Web_Simulator_Developer_Guide`, label: 'reBot-RS Web 制御システム：実機と MuJoCo' },
         { type: 'doc', id: `${RS}/ja_reBot_Arm_B601_RS_Agent`, label: 'reBot-RS と Agent Claw' },
+        { type: 'doc', id: `${RS}/ja_reBot_Arm_B601_RS_Ping_Pong` },
+        { type: 'doc', id: `${RS}/ja_reBot_Arm_B601_RS_Parameter_Identification`, label: 'reBot-RS パラメータ同定と動力学制御' },
+        { type: 'doc', id: `${RS}/ja_reBot_Arm_B601_RS_PolicyIK`, label: 'reBot-RS 逆運動学と PolicyIK' },
       ],
     },
   ],
@@ -367,6 +372,8 @@ const sidebars = {
         { type: 'doc', id: `${DM}/ja_reBot_Arm_B601_DM_isaacsim`, label: 'reBot-DM と Isaac Sim' },
         { type: 'doc', id: `${DM}/ja_reBot_Arm_B601_DM_Web_Simulator_Developer_Guide`, label: 'reBot-DM Web 制御システム：実機と MuJoCo' },
         { type: 'doc', id: `${DM}/ja_reBot_Arm_B601_DM_Holoscan_Gravity_Compensation` },
+        { type: 'doc', id: `${DM}/ja_reBot_Arm_B601_DM_Parameter_Identification`, label: 'reBot-DM パラメータ同定と動力学制御' },
+        { type: 'doc', id: `${DM}/ja_reBot_Arm_B601_DM_PolicyIK`, label: 'reBot-DM 逆運動学と PolicyIK' },
       ],
     },
   ],

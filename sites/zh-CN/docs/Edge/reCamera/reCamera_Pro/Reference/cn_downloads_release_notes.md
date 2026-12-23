@@ -1,23 +1,23 @@
 ---
-description: 将 reCamera Pro 的所有官方下载集中在一处——固件镜像、烧录工具、驱动、转换工具包和开发资源。
+description: 集中获取 reCamera Pro 的所有官方下载资源，包括固件镜像、烧录工具、驱动程序、转换工具包和开发资源。
 title: 下载与发行说明
 keywords:
   - reCamera
   - reCamera Pro
-  - download
-  - firmware
+  - 下载
+  - 固件
   - Debian 13
-  - release notes
+  - 发行说明
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_downloads
 sku: 10003420
 sidebar_position: 5
 last_update:
-  date: 09/21/2026
-  author: MOSS
+  date: '2026-12-22'
+  author: Rick
 url: https://wiki.seeedstudio.com/cn/recamera_pro_downloads/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # 下载与发行说明
@@ -57,7 +57,7 @@ updatedAt: '2026-09-23'
 
 | 项目 | 下载 | 指南 |
 | --- | --- | --- |
-| reCamera Pro Development Skill（面向 AI 编码代理） | [Seeed-Projects/recamera-pro-development-skill](https://github.com/Seeed-Projects/recamera-pro-development-skill) | [使用 AI 编码代理进行开发](/cn/recamera_pro_development_cpp_skill/) |
+| reCamera Pro Python SDK Skill（面向 AI 编码代理） | [Seeed-Studio/recamera-pro-ext-api](https://github.com/Seeed-Studio/recamera-pro-ext-api) | [使用 Skill](/cn/recamera_pro_python_sdk_skill/) |
 | Ultralytics（直接导出 YOLO→RKNN） | 在 Toolkit 环境中执行 `pip install ultralytics` | [转换与量化模型](/cn/recamera_pro_rknn_model_conversion/) |
 | 产品页面 | [reCamera Pro (2GB)](https://www.seeedstudio.com/reCamera-Pro-2GB.html) | — |
 

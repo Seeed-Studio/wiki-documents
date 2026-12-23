@@ -1,22 +1,22 @@
 ---
-description: 日常運用時に、ネットワーク上での reCamera Pro の動作（システム時刻、SSH/HTTP アクセス、シリアルボーレート、管理者パスワード）をどのようにするかを設定します。
+description: 日常運用における reCamera Pro のネットワーク上での動作を設定します。システム時刻、SSH/HTTP アクセス、シリアル通信のボーレート、管理者パスワードを設定できます。
 title: ネットワーク、時刻、アクセス制御
 keywords:
   - reCamera
   - reCamera Pro
-  - network settings
+  - ネットワーク設定
   - SSH
-  - time settings
+  - 時刻設定
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_device_info
 sku: 10003420
 sidebar_position: 2
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/ja/recamera_pro_device_info/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # ネットワーク、時刻、アクセス制御

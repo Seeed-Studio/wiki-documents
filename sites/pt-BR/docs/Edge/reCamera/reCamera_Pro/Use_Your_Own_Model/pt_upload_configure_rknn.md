@@ -1,22 +1,22 @@
 ---
-description: Envie um arquivo de modelo RKNN para a reCamera Pro, configure categorias de detecção e defina parâmetros de pós-processamento.
-title: Enviar e Configurar um Modelo RKNN
+description: Envie um arquivo de modelo RKNN para a reCamera Pro, configure as categorias de detecção e defina os parâmetros de pós-processamento.
+title: Enviar e configurar um modelo RKNN
 keywords:
   - reCamera
   - reCamera Pro
   - RKNN
-  - model upload
-  - detection categories
+  - envio de modelo
+  - categorias de detecção
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_rknn_upload
 sku: 10003420
 sidebar_position: 2
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_rknn_upload/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Enviar e Configurar um Modelo RKNN

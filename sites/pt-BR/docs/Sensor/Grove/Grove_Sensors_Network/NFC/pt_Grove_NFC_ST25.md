@@ -152,7 +152,7 @@ O Grove - NFC (ST25DV64) não vem com uma antena NFC. Portanto, você precisará
 
 #### Software
 
-- **Passo 1.** Baixe a [Biblioteca Arduino ST25DV](https://github.com/limengdu/ST25DV) do Github.
+- **Passo 1.** Baixe a [Biblioteca Arduino ST25DV](https://github.com/stm32duino/ST25DV) do Github.
 
 - **Passo 2.** Consulte [Como instalar biblioteca](https://wiki.seeedstudio.com/pt-br/How_to_install_Arduino_Library) para instalar a biblioteca para Arduino.
 

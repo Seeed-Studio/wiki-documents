@@ -1,134 +1,130 @@
 const docList = [
   [
     {
-      "path": "/respeaker_clip_for_agent",
-      "image": "https://files.seeedstudio.com/wiki/reSpeaker_Clip/clip-for-dsh-1.jpg",
-      "title": "Use reSpeaker Clip for Voice Input in DSH",
-      "date": "2026-11-20",
-      "title_cn": "在 DSH 中使用 reSpeaker Clip 进行语音输入",
-      "title_ja": "DSH で音声入力に reSpeaker Clip を使用する",
-      "title_es": "Usar reSpeaker Clip para entrada de voz en DSH",
-      "title_pt": "Usar o reSpeaker Clip para Entrada de Voz no DSH"
+      "path": "/recamera_basic_qa",
+      "image": "https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp",
+      "title": "reCamera 2002 Series FAQ",
+      "date": "2026-12-18",
+      "title_cn": "reCamera 2002 系列常见问题",
+      "title_ja": "reCamera 2002 シリーズのよくある質問",
+      "title_es": "Preguntas frecuentes sobre reCamera 2002 Serie",
+      "title_pt": "Perguntas frequentes sobre a série reCamera 2002"
     },
     {
-      "path": "/wio_lr2021_dev_kit_flrc_image_transmission_demo",
-      "image": "https://files.seeedstudio.com/wiki/Wio-LR2021_Dev_Kit/img/1-100038329-Wio-LR2021-Dev-Kit.webp",
-      "title": "Wio-LR2021 Dev Kit FLRC Image Transmission Demo",
-      "date": "2026-11-19",
-      "title_cn": "Wio-LR2021 Dev Kit FLRC 图像传输演示",
-      "title_ja": "Wio-LR2021 Dev Kit FLRC 画像伝送デモ",
-      "title_es": "Demo de transmisión de imágenes por FLRC con Wio-LR2021 Dev Kit",
-      "title_pt": "Demo de Transmissão de Imagem via FLRC com Wio-LR2021 Dev Kit"
+      "path": "/meshtastic_morse_code_x1",
+      "image": "https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/meshtastic/cw/timing.png",
+      "title": "Morse Code Playback with Meshtastic on SenseCAP MeshTracker X1",
+      "date": "2026-12-18T00:00:00.000Z",
+      "title_cn": "在 SenseCAP MeshTracker X1 上使用 Meshtastic 播放摩尔斯电码",
+      "title_ja": "SenseCAP MeshTracker X1 で Meshtastic を使ってモールス信号を再生する",
+      "title_es": "Reproducción de código Morse con Meshtastic en SenseCAP MeshTracker X1",
+      "title_pt": "Reprodução de código Morse com Meshtastic no SenseCAP MeshTracker X1"
     }
   ],
   [
     {
-      "path": "/rebot_arm_b601_dm_bimanual",
-      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS_Bimanual/rs_bimanual.webp",
-      "title": "reBot-DM Bimanual Collaboration",
-      "date": "2026-11-19",
-      "title_cn": "reBot-DM双臂协作",
-      "title_ja": "reBot-DM 両腕協調",
-      "title_es": "Colaboración Bimanual reBot-DM",
-      "title_pt": "Colaboração Bimanual reBot-DM"
+      "path": "/lr2021_x_adsb_x1",
+      "image": "https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/adsb/ADS-FIrst.png",
+      "title": "ADS-B Aircraft Tracking with SenseCAP MeshTracker X1",
+      "date": "2026-12-17T00:00:00.000Z",
+      "title_cn": "使用 SenseCAP MeshTracker X1 进行 ADS-B 航空器追踪",
+      "title_ja": "SenseCAP MeshTracker X1 による ADS-B 航空機追跡",
+      "title_es": "Seguimiento de aeronaves ADS-B con SenseCAP MeshTracker X1",
+      "title_pt": "Rastreamento de aeronaves por ADS-B com o SenseCAP MeshTracker X1"
     },
     {
-      "path": "/rebot_arm_b601_rs_bimanual",
-      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS_Bimanual/rs_bimanual.webp",
-      "title": "reBot-RS Bimanual Collaboration",
-      "date": "2026-11-19",
-      "title_cn": "reBot-RS双臂协作",
-      "title_ja": "reBot-RS 両腕協調",
-      "title_es": "Colaboración Bimanual reBot-RS",
-      "title_pt": "Colaboração Bimanual reBot-RS"
+      "path": "/meshtracker_x1_lr2021_esphome_meshcore",
+      "image": "https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/HardwareDiagram729.png",
+      "title": "Develop with the LR2021 on MeshTracker X1 using ESPHome",
+      "date": "2026-12-16",
+      "title_cn": "使用 ESPHome 在 MeshTracker X1 上开发 LR2021",
+      "title_ja": "ESPHome を使用した MeshTracker X1 の LR2021 開発",
+      "title_es": "Desarrolla con el LR2021 en MeshTracker X1 usando ESPHome",
+      "title_pt": "Desenvolva com o LR2021 no MeshTracker X1 usando ESPHome"
     }
   ],
   [
     {
-      "path": "/rebot_t701_ht_getting_started",
-      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-cover.webp",
-      "title": "reBot Arm T701 HT Quick Start",
-      "date": "11/19/2026",
-      "title_cn": "reBot Arm T701 HT 快速开始",
-      "title_ja": "reBot Arm T701 HT クイックスタート",
-      "title_es": "Guía rápida de inicio de reBot Arm T701 HT",
-      "title_pt": "Início Rápido do reBot Arm T701 HT"
+      "path": "/rebot_arm_b601_rs_ping_pong",
+      "image": "https://raw.githubusercontent.com/Yakamoz-27/rebot-b601-pingpong/d52aa43e73bc6508ad958b45ccb4dba98395eecc/docs/images/banner.png",
+      "title": "reBot-RS Ping-Pong",
+      "date": "2026-12-15",
+      "title_cn": "reBot-RS 乒乓球",
+      "title_ja": "reBot-RS 卓球",
+      "title_es": "reBot-RS Ping-Pong",
+      "title_pt": "reBot-RS Pingue-pongue"
     },
     {
-      "path": "/orbbec_gemini305",
-      "image": "https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2026/01/05024657/20260105Rectangle-431.webp",
-      "title": "Orbbec Gemini 305 3D Camera",
-      "date": "11/19/2026",
-      "title_cn": "Orbbec Gemini 305 3D 相机",
-      "title_ja": "Orbbec Gemini 305 3D カメラ",
-      "title_es": "Cámara 3D Orbbec Gemini 305",
-      "title_pt": "Câmera 3D Orbbec Gemini 305"
+      "path": "/accelerate_pi05_flashrt_recomputer_j501",
+      "image": "https://files.seeedstudio.com/wiki/other/faster-pi-0.5-cover.png",
+      "title": "Accelerate π0.5 with FlashRT on reComputer J501",
+      "date": "2026-12-12",
+      "title_cn": "在 reComputer J501 上使用 FlashRT 加速 π0.5",
+      "title_ja": "reComputer J501 で FlashRT を使用して π0.5 を高速化",
+      "title_es": "Acelera π0.5 con FlashRT en reComputer J501",
+      "title_pt": "Acelere o π0.5 com FlashRT no reComputer J501"
     }
   ],
   [
     {
-      "path": "/jetpack5_uefi_boot_failure_fix",
-      "image": "https://files.seeedstudio.com/wiki/other/JetPack-513-UEFI.png",
-      "title": "Fix JetPack 5.1.3 UEFI Boot Failure on Jetson",
-      "date": "2026-11-18",
-      "title_cn": "修复 Jetson 上 JetPack 5.1.3 的 UEFI 启动失败",
-      "title_ja": "Jetson 上の JetPack 5.1.3 UEFI ブート失敗の修正",
-      "title_es": "Solucionar el fallo de arranque UEFI de JetPack 5.1.3 en Jetson",
-      "title_pt": "Corrigir falha de boot UEFI do JetPack 5.1.3 no Jetson"
+      "path": "/rebot_arm_b601_dm_parameter_identification",
+      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png",
+      "title": "reBot-DM Parameter Identification & Dynamics Control",
+      "date": "2026-12-12",
+      "title_cn": "reBot-DM 参数辨识与动力学控制",
+      "title_ja": "reBot-DM パラメータ同定と動力学制御",
+      "title_es": "Identificación de parámetros y control dinámico de reBot-DM",
+      "title_pt": "Identificação de parâmetros e controle dinâmico do reBot-DM"
     },
     {
-      "path": "/ai_robotics_recomputer_robotics_j50_mini_getting_started",
-      "image": "https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-100020407-recomputer-mini-j5011-with-gmsl-64g_1.jpg",
-      "title": "Getting Started with reComputer Robotics J50 Mini",
-      "date": "2026-11-16",
-      "title_cn": "reComputer Robotics J50 Mini 入门指南",
-      "title_ja": "reComputer Robotics J50 Mini 入門ガイド",
-      "title_es": "Primeros pasos con reComputer Robotics J50 Mini",
-      "title_pt": "Introdução ao reComputer Robotics J50 Mini"
+      "path": "/rebot_arm_b601_rs_parameter_identification",
+      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp",
+      "title": "reBot-RS Parameter Identification & Dynamics Control",
+      "date": "2026-12-12",
+      "title_cn": "reBot-RS 参数辨识与动力学控制",
+      "title_ja": "reBot-RS パラメータ同定と動力学制御",
+      "title_es": "Identificación de parámetros y control dinámico de reBot-RS",
+      "title_pt": "Identificação de parâmetros e controle dinâmico do reBot-RS"
     }
   ],
   [
     {
-      "path": "/meshcore_ai_image_transmission_p1",
-      "image": "https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshCoreOpen/solarnode_meshcore_open_image_transmission.png",
-      "title": "AI Image Transmission over MeshCore with SenseCAP Solar Node",
-      "date": "2026-11-16T00:00:00.000Z",
-      "title_cn": "使用 SenseCAP Solar Node 在 MeshCore 上进行 AI 图像传输",
-      "title_ja": "SenseCAP Solar Node を用いた MeshCore 上での AI 画像伝送",
-      "title_es": "Transmisión de imágenes con IA sobre MeshCore con SenseCAP Solar Node",
-      "title_pt": "Transmissão de Imagem com IA pela MeshCore com SenseCAP Solar Node"
+      "path": "/jetson/industrial-screw-inspection",
+      "image": "https://files.seeedstudio.com/wiki/reComputer-Jetson/soarm-screw-inspection-20261209/assembly-inspection-cover.gif",
+      "title": "Missing Screw Detection on Jetson Orin for Robotic Arm Assembly",
+      "date": "2026-12-08",
+      "title_cn": "基于 Jetson Orin 的机械臂装配螺丝缺失检测",
+      "title_ja": "Jetson Orin によるロボットアーム組み立て時のネジ欠落検出",
+      "title_es": "Detección de tornillos faltantes en Jetson Orin para el ensamblaje de brazos robóticos",
+      "title_pt": "Detecção de parafusos ausentes no Jetson Orin para montagem de braços robóticos"
     },
     {
-      "path": "/soarm101_isaac_sim_dli",
-      "image": "https://files.seeedstudio.com/wiki/robotics/projects/lerobot/isaac%20sim/isaac_sim_dli.gif",
-      "title": "SO-ARM101 Data Collection with Isaac Sim 6.1",
-      "date": "2026-11-16",
-      "title_cn": "SO-ARM101 Isaac Sim 6.1 数据采集教程",
-      "title_ja": "Isaac Sim 6.1 を使った SO-ARM101 のデータ収集",
-      "title_es": "Recopilación de datos con SO-ARM101 en Isaac Sim 6.1",
-      "title_pt": "Coleta de Dados do SO-ARM101 com Isaac Sim 6.1"
+      "path": "/seeed_jetson_bsp_changelog",
+      "image": "https://files.seeedstudio.com/wiki/other/Seeed-Studio-summary.png",
+      "title": "Seeed Jetson BSP Changelog",
+      "date": "2026-12-08",
+      "title_cn": "Seeed Jetson BSP 更新日志",
+      "title_ja": "Seeed Jetson BSP 変更履歴",
+      "title_es": "Registro de cambios del BSP de Jetson de Seeed",
+      "title_pt": "Histórico de alterações do BSP Jetson da Seeed"
     }
   ],
   [
     {
-      "path": "/jetson-orin-industrial-vision-benchmark",
-      "image": "https://files.seeedstudio.com/wiki/other/rugged-benchmark-front.png",
-      "title": "4K Industrial Vision Benchmark on Jetson Orin Nano and Orin NX",
-      "date": "2026-11-13",
-      "title_cn": "基于 Jetson Orin Nano 和 Orin NX 的 4K 工业视觉基准测试",
-      "title_ja": "Jetson Orin Nano と Orin NX による 4K 産業用ビジョンベンチマーク",
-      "title_es": "Benchmark de visión industrial 4K en Jetson Orin Nano y Orin NX",
-      "title_pt": "Benchmark de Visão Industrial 4K no Jetson Orin Nano e Orin NX"
+      "path": "/147_inch_touch_display_for_muse",
+      "image": "https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/147esp32_for_muse/muse_147_scene.webp",
+      "title": "1.47'' IPS Touch Display for Muse",
+      "date": "2026-12-07"
     },
     {
-      "path": "/usb_kvm_capture_kit_getting_start",
-      "image": "https://files.seeedstudio.com/wiki/reComputer/usb-kvm-capture-kit/product.png",
-      "title": "Getting Started with USB KVM Capture Kit",
-      "date": "2026-11-13",
-      "title_cn": "USB KVM 采集套件快速上手",
-      "title_ja": "USB KVM Capture Kit 入門ガイド",
-      "title_es": "Introducción al USB KVM Capture Kit",
-      "title_pt": "Introdução ao Kit de Captura USB KVM"
+      "path": "/sensecap_indicator_for_muse",
+      "image": "https://files.seeedstudio.com/wiki/SenseCAP/SenseCAP_Indicator/muse/indicator_muse_scene.webp",
+      "title": "SenseCAP Indicator for Muse",
+      "date": "2026-12-04",
+      "title_cn": "适用于 Muse 的 SenseCAP Indicator",
+      "title_ja": "Muse 向け SenseCAP Indicator",
+      "title_es": "SenseCAP Indicator para Muse",
+      "title_pt": "SenseCAP Indicator para Muse"
     }
   ]
 ];

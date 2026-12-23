@@ -1,19 +1,23 @@
 ---
 title: reBot Arm T701 HT con Pinocchio
 sidebar_label: Pinocchio
-description: Verifica la cinemática directa e inversa y ejecuta los ejemplos de compensación de gravedad, trayectoria cartesiana y control por teclado en el reBot Arm T701 HT.
+description: Verifica la cinemática directa e inversa y ejecuta ejemplos de compensación de gravedad, trayectoria cartesiana y control por teclado en el reBot Arm T701 HT.
 keywords:
   - reBot
   - T701 HT
   - Pinocchio
-  - Kinematics
-  - Gravity Compensation
+  - Cinemática
+  - Compensación de gravedad
 slug: /rebot_t701_ht_pinocchio
+image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-cover.webp
 translation:
   skip: [zh-CN]
 last_update:
-  date: 11/19/2026
+  date: 12/22/2026
   author: liujunjie
+createdAt: '2026-11-17'
+url: https://wiki.seeedstudio.com/es/rebot_t701_ht_pinocchio/
+updatedAt: '2026-12-17'
 ---
 
 import '/src/css/rebot-wiki-style.css';
@@ -24,7 +28,13 @@ import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
 <div className="rebot-page">
 
 <div align="center">
-  <img width={600} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-cover.webp" alt="reBot Arm T701 HT bimanual robot" />
+  <img
+    width={800}
+    height={586}
+    style={{ height: 'auto', aspectRatio: '800 / 586', objectFit: 'contain', backgroundColor: '#000' }}
+    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-cover.webp"
+    alt="reBot Arm T701 HT bimanual robot"
+  />
 </div>
 
 <GitHubStarButton
@@ -34,29 +44,29 @@ import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
   ariaLabel="Star T701-HT SDK on GitHub"
 />
 
-El SDK T701-HT usa Pinocchio para cargar el modelo URDF y calcular las poses del efector final y los pares articulares debidos a la gravedad. Usa los ejemplos de cinemática directa (FK) e inversa (IK) para comprobar la realimentación articular del robot antes de ejecutar los ejemplos de compensación de gravedad, trayectoria cartesiana y control por teclado.
+El SDK de T701-HT utiliza Pinocchio para cargar el modelo URDF y calcular las poses del efector final y los pares articulares debidos a la gravedad. Utiliza los ejemplos de cinemática directa (FK) e inversa (IK) para comprobar la retroalimentación de las articulaciones del robot antes de ejecutar los ejemplos de compensación de gravedad, trayectoria cartesiana y control por teclado.
 
 <section className="section-card">
 
 ## Preparar el robot
 
-Instala el SDK y sus dependencias usando las [instrucciones de instalación de inicio rápido de T701 HT](https://wiki.seeedstudio.com/es/rebot_t701_ht_getting_started/#instalar-el-sdk). Luego sigue los pasos restantes del Inicio Rápido para comprobar el mapeo del puerto serie, leer la realimentación de las articulaciones y del gripper, y verificar las posiciones cero.
+Sigue la [guía de inicio rápido](https://wiki.seeedstudio.com/es/rebot_t701_ht_getting_started/#instalar-el-SDK) para instalar el SDK, comprobar la retroalimentación de las articulaciones y las pinzas, y verificar las posiciones cero.
 
 :::warning[Antes de ejecutar los ejemplos en el robot]
 
-- Asegúrate de que los brazos estén firmemente montados y retira cualquier carga. Usa un solo brazo en la primera ejecución.
-- Los brazos pueden empezar a moverse tan pronto como los selecciones en un ejemplo de movimiento. Despeja todo el rango de movimiento, incluido el espacio por encima y la trayectoria de regreso a cero. Permanece junto al robot durante toda la ejecución y mantente alejado de los puntos de pellizco en las articulaciones y los grippers.
+- Asegúrate de que los brazos estén bien montados y retira cualquier carga. Utiliza un solo brazo para la primera ejecución.
+- Los brazos pueden empezar a moverse en cuanto los selecciones en un ejemplo de movimiento. Despeja todo el rango de movimiento, incluido el espacio superior y la trayectoria de regreso a cero. Permanece junto al robot durante toda la ejecución y mantente alejado de los puntos de atrapamiento en las articulaciones y las pinzas.
 
 :::
 
-Cada vez que abras una nueva terminal o sesión SSH, ve al directorio raíz del SDK, activa el entorno Conda `t701-ht` que creaste en el Inicio Rápido y entra en el directorio `scripts`.
+En una terminal nueva, ejecuta estos comandos desde el directorio raíz del SDK.
 
 ```bash
 conda activate t701-ht
 cd scripts
 ```
 
-Cuando se te solicite después de lanzar un ejemplo, introduce `1` para el brazo izquierdo, `2` para el brazo derecho o `3` para ambos brazos.
+Cuando se te solicite después de iniciar un ejemplo, introduce `1` para el brazo izquierdo, `2` para el derecho o `3` para ambos.
 
 </section>
 
@@ -64,12 +74,14 @@ Cuando se te solicite después de lanzar un ejemplo, introduce `1` para el brazo
 
 ## Verificar la cinemática directa e inversa
 
-La cinemática directa calcula la pose del efector final a partir de los ángulos articulares actuales. La comprobación de cinemática inversa resuelve los ángulos articulares que producen esa pose y los compara con las lecturas actuales. Ambos ejemplos usan solo la realimentación articular para sus cálculos y envían un comando de parada de motor cuando sales con `Ctrl+C`.
+La FK calcula la pose del efector final a partir de los ángulos articulares actuales. La comprobación de IK utiliza los ángulos medidos como estimación inicial, calcula una solución para la misma pose y compara el resultado con las mediciones. Ninguno de los dos ejemplos envía objetivos de movimiento. Ambos solicitan el frenado al pulsar `Ctrl+C`.
+
+La retroalimentación y los comandos de los motores utilizan coordenadas de motor. Los ángulos articulares explícitos para FK, IK y dinámica utilizan coordenadas URDF. Conviértelos con `q_urdf = arm.joint_signs * q_motor`. Multiplica las soluciones de IK y los pares de gravedad del modelo por `arm.joint_signs` para volver a las coordenadas de motor. Los ejemplos ya realizan esta conversión.
 
 | Ejemplo | Comando | Salida esperada |
 | --- | --- | --- |
-| Cinemática directa (FK) en vivo | `python t701_ht_forward_kinematics_test.py` | Imprime la posición del efector final en metros y el balanceo, cabeceo y guiñada (RPY) en grados aproximadamente una vez por segundo. |
-| Comprobación de FK a IK en la pose actual | `python t701_ht_inverse_kinematics_test.py` | Imprime los ángulos articulares actuales y la posición del efector final. Si la IK tiene éxito, también imprime el error máximo de ángulo articular en radianes. |
+| Cinemática directa (FK) en tiempo real | `python t701_ht_forward_kinematics_test.py` | Muestra la posición del efector final en metros y el alabeo, cabeceo y guiñada (RPY) en grados aproximadamente una vez por segundo. |
+| Comprobación de FK a IK en la pose actual | `python t701_ht_inverse_kinematics_test.py` | Muestra los errores absolutos máximo y medio entre los ángulos articulares calculados y medidos, en radianes. |
 
 </section>
 
@@ -77,14 +89,14 @@ La cinemática directa calcula la pose del efector final a partir de los ángulo
 
 ## Compensación de gravedad
 
-`G(q)` es el par de gravedad que el modelo calcula a partir de los ángulos articulares `q`. La compensación de gravedad facilita mover los brazos a mano.
+`G(q)` es el par de gravedad que el modelo calcula a partir de los ángulos articulares `q`. La compensación de gravedad facilita el movimiento manual de los brazos.
 
 | Ejemplo | Comando | Comportamiento esperado |
 | --- | --- | --- |
-| Compensación de gravedad | `python t701_ht_gravity_compensation.py` | Aplica `0.8 × G(q)` sujeto a los límites de par e imprime el par de compensación. |
-| Compensación de gravedad con salida de FK | `python t701_ht_gravity_compensation_with_fk.py` | Aplica `G(q)` sujeto a los límites de par e imprime los ángulos articulares, el par de compensación y la pose del efector final. |
+| Compensación de gravedad | `python t701_ht_gravity_compensation.py` | Aplica `G(q)` dentro de los límites de par y muestra el par de compensación. |
+| Compensación de gravedad con salida de FK | `python t701_ht_gravity_compensation_with_fk.py` | Aplica `G(q)` sujeto a los límites de par y muestra los ángulos articulares, el par de compensación y la pose del efector final. |
 
-Cuando presionas `Ctrl+C`, ambos ejemplos de compensación de gravedad detienen los motores directamente.
+Sujeta los brazos al iniciar y al salir. Los comandos de par comienzan en cuanto los brazos seleccionados superan las comprobaciones de retroalimentación. Al pulsar `Ctrl+C` se solicita el frenado. El controlador no confirma que los brazos se hayan detenido.
 
 </section>
 
@@ -92,33 +104,22 @@ Cuando presionas `Ctrl+C`, ambos ejemplos de compensación de gravedad detienen 
 
 ## Control cartesiano
 
-### Mover a un objetivo usando IK
+Al finalizar normalmente, los ejemplos siguientes regresan a cero y solicitan el frenado. **Durante el movimiento, la primera pulsación de `Ctrl+C` solicita el frenado en la demostración del círculo con QP, pero inicia el regreso a cero en las demostraciones de IK punto a punto y MoveL.** Pulsa `Ctrl+C` de nuevo durante el regreso para interrumpirlo y solicitar el frenado.
 
-<div className="row row--align-top">
-<div className="col col--8" style={{minWidth: 0}}>
+### Movimiento de IK punto a punto con control de la pinza
 
-Primero devuelve las articulaciones a cero. Si la solución de IK para la pose objetivo supera la comprobación de error, el brazo se mueve al objetivo usando `moveJ`.
+Tras seleccionar los brazos, las articulaciones regresan primero a cero. La demostración verifica cada solución de IK y utiliza `moveJ` para alcanzar la pose inicial, elevar la muñeca y extender el brazo. Abre y cierra la pinza en las tres poses antes de retraerse y regresar a cero. Deja espacio para que la pinza se abra y se cierre.
 
 ```bash
 python t701_ht_inv_posvel_control.py
 ```
 
-</div>
-<div className="col col--4">
-<div className="image-frame" style={{marginTop: 0}}>
-
-![Demostración de mover a un objetivo usando IK (MOVEJ)](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/T701_HT/pinocchio/rebot-t701-ht-ik-movej.gif)
-
-</div>
-</div>
-</div>
-
-### Cinemática inversa por programación cuadrática (QP)
+### Cinemática inversa mediante programación cuadrática (QP)
 
 <div className="row row--align-top">
 <div className="col col--8" style={{minWidth: 0}}>
 
-Se mueve a la pose VR inicial, luego eleva el brazo y traza un círculo por encima.
+El brazo se mueve cerca de la posición cero con el codo ligeramente flexionado, luego se eleva y traza un círculo por encima.
 
 ```bash
 python t701_ht_qp_ik.py
@@ -128,18 +129,20 @@ python t701_ht_qp_ik.py
 <div className="col col--4">
 <div className="image-frame" style={{marginTop: 0}}>
 
-![Demostración de círculo por encima con cinemática inversa QP](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/T701_HT/pinocchio/rebot-t701-ht-qp-ik-circle.gif)
+![Demostración de cinemática inversa con QP que traza un círculo por encima](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/T701_HT/pinocchio/rebot-t701-ht-qp-ik-circle.gif)
 
 </div>
 </div>
 </div>
 
-### Traslación MoveL
+### Traslación con MoveL
 
 <div className="row row--align-top">
 <div className="col col--8" style={{minWidth: 0}}>
 
-Mantiene la orientación objetivo del efector final mientras sigue secuencialmente trayectorias rectilíneas, diagonales y cuadradas.
+Ambas demostraciones de MoveL se desplazan directamente desde la pose medida hasta la pose inicial de VR sin regresar primero a cero. La demostración de traslación mantiene fija la orientación del efector final y sigue trayectorias rectas, diagonales y cuadradas en 5 segundos, sin contar el posicionamiento inicial ni el regreso a cero.
+
+Al salir, las articulaciones y las pinzas conectadas regresan a cero. Para cada brazo, el programa permite hasta 5 segundos adicionales para alcanzar cero después de que finalicen ambas trayectorias planificadas. Si se agota el tiempo, informa qué articulaciones o pinza no alcanzaron el objetivo e intenta frenar ese brazo. El otro brazo completa sus propias comprobaciones.
 
 ```bash
 python t701_ht_moveL_pos_control.py
@@ -149,21 +152,19 @@ python t701_ht_moveL_pos_control.py
 <div className="col col--4">
 <div className="image-frame" style={{marginTop: 0}}>
 
-![Demostración de traslación MoveL](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/T701_HT/pinocchio/rebot-t701-ht-movel-translation.gif)
+![Demostración de traslación con MoveL](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/T701_HT/pinocchio/rebot-t701-ht-movel-translation.gif)
 
 </div>
 </div>
 </div>
 
-### Rotación MoveL
+### Rotación con MoveL
 
-Mantiene la posición objetivo del efector final mientras rota alrededor de los ejes locales del efector final y realiza un movimiento cónico.
+La demostración mantiene fijo el punto medio objetivo entre las puntas de los dedos. Gira alrededor de los ejes locales durante 5 segundos y luego sigue un movimiento cónico durante otros 5 segundos.
 
 ```bash
 python t701_ht_moveL_rotate_control.py
 ```
-
-Ambos ejemplos de MoveL comienzan moviéndose a la pose VR inicial. Cada trayectoria se ejecuta durante 5 segundos, excluyendo el posicionamiento inicial y el regreso a cero. Los cuatro ejemplos de esta sección regresan a cero y se detienen al final.
 
 </section>
 
@@ -171,19 +172,19 @@ Ambos ejemplos de MoveL comienzan moviéndose a la pose VR inicial. Cada trayect
 
 ## Control por teclado
 
-- **Trasladar.** Usa `W` / `S`, `A` / `D` y `Q` / `E` para moverte a lo largo de los ejes X, Y y Z, respectivamente.
-- **Rotar.** Usa `1` / `2`, `3` / `4` y `5` / `6` para rotar alrededor de los ejes X, Y y Z, respectivamente.
-- **Restablecer la postura de referencia.** En el ejemplo de bloqueo de postura en el espacio nulo, presiona `R` para establecer la postura articular actual como referencia.
-- **Salir.** Presiona `Esc` o `Ctrl+C` para regresar a cero y detenerte.
+- **Trasladar.** Utiliza `W` / `S`, `A` / `D` y `Q` / `E` para desplazarte a lo largo de los ejes X, Y y Z, respectivamente.
+- **Girar.** Utiliza `1` / `2`, `3` / `4` y `5` / `6` para girar alrededor de los ejes X, Y y Z, respectivamente.
+- **Restablecer la postura de referencia.** En el ejemplo de bloqueo de postura en el espacio nulo, pulsa `R` para establecer la postura articular actual como referencia.
+- **Salir.** Durante el control por teclado, pulsa `Esc` o `Ctrl+C` para intentar regresar a cero y después frenar.
 
 <div className="row row--align-top">
 <div className="col col--8" style={{minWidth: 0}}>
 
-Ejecuta estos ejemplos en una terminal local interactiva o en una sesión SSH. Después de que selecciones los brazos, se mueven automáticamente a la pose VR inicial antes de aceptar la entrada por teclado.
+Ejecuta estos ejemplos en una terminal de escritorio local para que `pynput` pueda leer las pulsaciones de teclas. Tras la selección, los brazos regresan a cero y se desplazan a la pose inicial antes de aceptar entradas del teclado.
 
 **Pose del efector final**
 
-Cada pulsación de tecla cambia la pose objetivo del efector final en un paso. Si la IK falla, el ejemplo mantiene el objetivo articular anterior.
+Cada pulsación cambia la pose objetivo del efector final en un paso. Si la IK falla, el ejemplo conserva el objetivo articular anterior.
 
 ```bash
 python t701_ht_keyboard_cartesian_pos_control.py
@@ -191,7 +192,7 @@ python t701_ht_keyboard_cartesian_pos_control.py
 
 **Velocidad del efector final**
 
-Mantén presionada una tecla para trasladar o rotar continuamente el efector final. Suéltala para reducir gradualmente la velocidad comandada hasta cero.
+Mantén pulsada una tecla para trasladar o girar el efector final de forma continua. Suéltala para reducir gradualmente la velocidad ordenada hasta cero.
 
 ```bash
 python t701_ht_keyboard_cartesian_vel_control.py
@@ -199,7 +200,7 @@ python t701_ht_keyboard_cartesian_vel_control.py
 
 **Velocidad del efector final con predicción de colisiones**
 
-Usa las teclas para controlar la velocidad del efector final. Si el ejemplo predice una colisión o una violación de límites articulares, ordena velocidad cero y muestra un mensaje.
+Utiliza las teclas para controlar la velocidad del efector final. Si el ejemplo predice una colisión o una infracción de los límites articulares, ordena una velocidad cero y muestra un mensaje.
 
 ```bash
 python t701_ht_keyboard_cartesian_vel_collision_control.py
@@ -207,7 +208,7 @@ python t701_ht_keyboard_cartesian_vel_collision_control.py
 
 **Bloqueo de postura en el espacio nulo**
 
-Sigue la pose objetivo del efector final mientras mantiene la postura articular lo más cercana posible a la postura de referencia.
+Sigue la pose objetivo del efector final mientras mantiene la postura articular lo más cerca posible de la postura de referencia.
 
 ```bash
 python t701_ht_keyboard_cartesian_pd_nullspace_lock_control.py
@@ -225,7 +226,7 @@ python t701_ht_keyboard_cartesian_pd_nullspace_lock_control.py
 
 :::warning[Alcance de la predicción de colisiones]
 
-Una vez que los brazos alcanzan la pose VR inicial, el ejemplo de velocidad del efector final con predicción de colisiones comprueba colisiones y violaciones de límites articulares durante los siguientes 0,20 segundos. Las comprobaciones de colisión usan las mallas STL en `T701-HT_URDF/meshes/` e incluyen colisiones entre los brazos en modo de doble brazo. Deja holgura durante el arranque y el regreso a cero, y permite espacio adicional para los grippers y la distancia real de parada.
+Después del posicionamiento inicial, la demostración de colisiones muestrea los siguientes 0,20 segundos para comprobar los límites articulares y las colisiones entre mallas URDF no adyacentes. El modo de dos brazos comprueba las colisiones entre ambos. El modo de un solo brazo excluye el otro brazo. El modelo utiliza dedos fijos y excluye los obstáculos externos. Deja espacio para el movimiento y el frenado durante el inicio y el regreso a cero.
 
 :::
 

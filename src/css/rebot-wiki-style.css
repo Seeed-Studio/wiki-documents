@@ -718,6 +718,50 @@
   border: 0;
 }
 
+.rebot-simulation-launch {
+  --launch-ink: #181a1b;
+  --launch-accent: #ff6b2b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.625rem 1.25rem;
+  border: 2px solid var(--launch-ink);
+  border-radius: 10px;
+  background: var(--launch-accent);
+  color: var(--launch-ink);
+  font-weight: 800;
+  box-shadow: 4px 4px 0 var(--launch-ink);
+}
+
+.rebot-simulation-launch:hover {
+  background: #ff7c43;
+  color: var(--launch-ink);
+  text-decoration: none;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--launch-ink);
+}
+
+.rebot-simulation-launch:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--launch-ink);
+}
+
+.rebot-simulation-launch:focus-visible {
+  outline: 2px solid var(--ifm-font-color-base);
+  outline-offset: 3px;
+}
+
+.rebot-simulation-launch span {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1.5px solid var(--launch-ink);
+  border-radius: 5px;
+  background: #fffdf7;
+}
+
 /* 图片 */
 .image-frame,
 .image-wrap {
@@ -940,6 +984,48 @@ html[data-theme='dark'] .course-path-item.active {
   syntax: "<angle>";
   initial-value: 0deg;
   inherits: true;
+}
+
+.rebot-purchase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1.1rem 0 1.35rem;
+}
+
+.rebot-purchase .rebot-buy-button-group {
+  margin: 0;
+}
+
+.rebot-purchase button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.rebot-purchase-options:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.rebot-purchase--compact {
+  display: inline-flex;
+  align-items: flex-start;
+  margin: 0;
+  vertical-align: middle;
+}
+
+.rebot-purchase--compact .rebot-buy-button {
+  min-height: 2rem;
+  padding: 0.3rem 0.65rem;
+  gap: 0.3rem;
+  font-size: 0.875rem;
+}
+
+.rebot-purchase--compact .rebot-purchase-options {
+  justify-content: flex-start;
 }
 
 .rebot-buy-button-group {
@@ -1424,4 +1510,39 @@ html[data-theme='dark'] .get-one-now-panel {
     width: 100%;
     padding: 0.8rem 1.25rem;
   }
+}
+
+/* 宽表格横向滚动。仅作用于显式标记 .wiki-responsive-table 的容器；
+   页面需按需引用本文件后才会生效，不会自动应用到普通表格。 */
+.theme-doc-markdown .wiki-responsive-table {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin-block: var(--ifm-paragraph-margin-bottom);
+  overflow-x: auto;
+}
+
+.theme-doc-markdown .wiki-responsive-table:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.theme-doc-markdown .wiki-responsive-table > table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  table-layout: auto;
+}
+
+.theme-doc-markdown .wiki-responsive-table :is(th, td) {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.theme-doc-markdown .wiki-responsive-table :is(th, td) code {
+  white-space: normal;
+}
+
+.theme-doc-markdown .wiki-responsive-table table:has(tr > :nth-child(4)) :is(th, td) {
+  min-width: 7rem;
 }

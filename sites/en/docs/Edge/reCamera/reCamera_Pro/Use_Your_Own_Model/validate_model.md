@@ -14,10 +14,10 @@ sku: 10003420
 sidebar_position: 5
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/recamera_pro_model_validate/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # Validate Model Performance

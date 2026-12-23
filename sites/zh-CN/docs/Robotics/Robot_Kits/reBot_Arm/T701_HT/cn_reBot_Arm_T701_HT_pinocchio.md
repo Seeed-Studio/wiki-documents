@@ -10,7 +10,7 @@ keywords:
   - 重力补偿
 slug: /rebot_t701_ht_pinocchio
 last_update:
-  date: 11/19/2026
+  date: 12/22/2026
   author: liujunjie
 ---
 
@@ -22,7 +22,13 @@ import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
 <div className="rebot-page">
 
 <div align="center">
-  <img width={600} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-cover.webp" alt="reBot Arm T701 HT 双臂机器人" />
+  <img
+    width={800}
+    height={586}
+    style={{ height: 'auto', aspectRatio: '800 / 586', objectFit: 'contain', backgroundColor: '#000' }}
+    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-cover.webp"
+    alt="reBot Arm T701 HT 双臂机器人"
+  />
 </div>
 
 <GitHubStarButton
@@ -38,7 +44,7 @@ T701-HT SDK 使用 Pinocchio 加载 URDF 模型，计算机械臂末端位姿和
 
 ## 实机准备
 
-按 [T701 HT 快速开始的 SDK 安装步骤](https://wiki.seeedstudio.com/cn/rebot_t701_ht_getting_started/#安装-sdk) 获取 SDK 并安装依赖。然后按快速开始的后续步骤检查串口映射、读取关节和夹爪反馈，并确认零点。
+按[快速开始](https://wiki.seeedstudio.com/cn/rebot_t701_ht_getting_started/#安装-sdk)安装 SDK，检查关节和夹爪反馈，确认零点。
 
 :::warning[启动实机示例前]
 
@@ -47,7 +53,7 @@ T701-HT SDK 使用 Pinocchio 加载 URDF 模型，计算机械臂末端位姿和
 
 :::
 
-每次打开新终端或连接 SSH 后，先回到 SDK 根目录，激活「快速开始」中创建的 `t701-ht` Conda 环境，再进入 `scripts` 目录。
+在新终端中，从 SDK 根目录执行以下命令。
 
 ```bash
 conda activate t701-ht
@@ -62,12 +68,14 @@ cd scripts
 
 ## 验证正逆运动学
 
-正运动学根据当前关节角计算末端位姿。逆运动学验证用这个位姿反求关节角，并与当前读数比较。两个示例只读取关节反馈用于计算，按 `Ctrl+C` 退出时发送电机停止命令。
+FK 根据当前关节角计算末端位姿。IK 验证以当前角度为初值，反求该位姿对应的关节角，并与实测值比较。两个示例都不下发运动目标，按 `Ctrl+C` 退出时会请求制动。
+
+电机反馈和控制目标使用电机坐标。显式传入 FK、IK 或动力学接口的关节角使用 URDF 坐标，按 `q_urdf = arm.joint_signs * q_motor` 换算。IK 解和模型重力矩再乘一次 `arm.joint_signs` 转回电机坐标。示例已完成换算。
 
 | 示例 | 运行命令 | 预期输出 |
 | --- | --- | --- |
 | 实时正运动学（FK） | `python t701_ht_forward_kinematics_test.py` | 约每秒输出末端位置（米）和滚转、俯仰、偏航角（RPY，单位为度）。 |
-| 当前位姿 FK → IK 验证 | `python t701_ht_inverse_kinematics_test.py` | 输出当前关节角和末端位置。逆解成功时显示最大关节角误差（弧度）。 |
+| 当前位姿 FK → IK 验证 | `python t701_ht_inverse_kinematics_test.py` | 输出逆解与实测关节角之间的最大和平均绝对误差（弧度）。 |
 
 </section>
 
@@ -79,10 +87,10 @@ cd scripts
 
 | 示例 | 运行命令 | 预期行为 |
 | --- | --- | --- |
-| 重力补偿 | `python t701_ht_gravity_compensation.py` | 施加限幅后的 `0.8 × G(q)`，输出补偿力矩。 |
+| 重力补偿 | `python t701_ht_gravity_compensation.py` | 施加限幅后的 `G(q)`，输出补偿力矩。 |
 | 重力补偿并输出 FK | `python t701_ht_gravity_compensation_with_fk.py` | 施加限幅后的 `G(q)`，输出关节角、补偿力矩和末端位姿。 |
 
-按 `Ctrl+C` 退出时，两个重力补偿示例直接停止电机。
+启动和退出时请托住机械臂。所选臂通过反馈检查后立即下发力矩。按 `Ctrl+C` 会请求制动，驱动不返回静止确认。
 
 </section>
 
@@ -90,33 +98,22 @@ cd scripts
 
 ## 笛卡尔控制
 
-### IK 到点
+正常完成时，下列示例会回零并请求制动。**在运动中首次按 `Ctrl+C` 时，QP 画圆直接请求制动，IK 到点和 MoveL 则尝试回零。** 回零过程中再次按 `Ctrl+C` 可中断回零并请求制动。
 
-<div className="row row--align-top">
-<div className="col col--8" style={{minWidth: 0}}>
+### IK 到点与夹爪开合
 
-先回关节零位。目标位姿逆解通过误差检查后，用 `moveJ` 到点。
+选臂后先回关节零位。程序逐点校验逆解，使用 `moveJ` 到达初始、抬腕和前伸姿态，在这三个位置分别开合夹爪，再收回并回零。请为夹爪开合留出空间。
 
 ```bash
 python t701_ht_inv_posvel_control.py
 ```
-
-</div>
-<div className="col col--4">
-<div className="image-frame" style={{marginTop: 0}}>
-
-![IK 到点（MOVEJ）演示](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/T701_HT/pinocchio/rebot-t701-ht-ik-movej.gif)
-
-</div>
-</div>
-</div>
 
 ### QP 逆运动学
 
 <div className="row row--align-top">
 <div className="col col--8" style={{minWidth: 0}}>
 
-先到 VR 初始姿态，再举臂并在头顶画圆。
+机械臂先移动到接近零位、肘部微弯的姿态，再举臂并在头顶画圆。
 
 ```bash
 python t701_ht_qp_ik.py
@@ -137,7 +134,9 @@ python t701_ht_qp_ik.py
 <div className="row row--align-top">
 <div className="col col--8" style={{minWidth: 0}}>
 
-保持末端目标朝向，连续走直线、对角线和正方形路径。
+两个 MoveL 示例都从实测姿态直接移到 VR 初始姿态，启动时不先回零。平移示例保持末端朝向，在 5 秒内连续走直线、对角线和正方形路径。初始定位和回零时间另计。
+
+退出时，关节和已连接的夹爪一起回零。每侧从较晚结束的轨迹算起，最多再等 5 秒。超时后，程序报告该侧未到位的关节或夹爪并尝试制动，另一侧独立检查。
 
 ```bash
 python t701_ht_moveL_pos_control.py
@@ -155,13 +154,11 @@ python t701_ht_moveL_pos_control.py
 
 ### MoveL 旋转
 
-保持末端目标位置，连续绕末端局部轴旋转并做圆锥运动。
+以两指尖中点为固定目标，先绕局部轴旋转 5 秒，再做 5 秒圆锥运动。
 
 ```bash
 python t701_ht_moveL_rotate_control.py
 ```
-
-两个 MoveL 示例先到 VR 初始姿态，轨迹演示各持续 5 秒。初始定位和回零另计。本节的四个示例结束时均会回零并停止。
 
 </section>
 
@@ -172,12 +169,12 @@ python t701_ht_moveL_rotate_control.py
 - **平移**。`W` / `S`、`A` / `D`、`Q` / `E` 分别沿 X、Y、Z 轴移动。
 - **旋转**。`1` / `2`、`3` / `4`、`5` / `6` 分别绕 X、Y、Z 轴旋转。
 - **重新锁定**。在零空间姿态锁定示例中，按 `R` 将当前关节姿态设为参考姿态。
-- **退出**。按 `Esc` 或 `Ctrl+C` 回零并停止。
+- **退出**。在键盘控制期间按 `Esc` 或 `Ctrl+C`，程序尝试回零并请求制动。
 
 <div className="row row--align-top">
 <div className="col col--8" style={{minWidth: 0}}>
 
-在本地交互式终端或 SSH 会话中运行。选臂后，机械臂先自动移动到 VR 初始姿态，再接收按键指令。
+请在本地图形桌面的终端运行，以便 `pynput` 读取按键。选臂后，机械臂会自动回零并移动到初始姿态，再接受键盘控制。
 
 **末端位姿**
 
@@ -225,7 +222,7 @@ python t701_ht_keyboard_cartesian_pd_nullspace_lock_control.py
 
 :::warning[碰撞预测的检查范围]
 
-末端速度与碰撞预测示例到达 VR 初始姿态后，使用 `T701-HT_URDF/meshes/` 中的 STL 网格，预测未来 0.20 秒内的模型碰撞和关节越限。双臂模式也检查两臂之间的碰撞。启动和回零时仍需预留空间，并为夹爪和实际制动距离留出余量。
+到达初始姿态后，碰撞预测示例使用 URDF 的非相邻碰撞网格，采样检查未来 0.20 秒内的碰撞和关节越限风险。双臂模式检查两臂互撞，单臂模式不检查另一臂。模型中的夹指固定，无法反映实际开合，周围障碍物也不在检测范围内。启动和回零时请留出足够的运动和制动空间。
 
 :::
 

@@ -11,7 +11,7 @@ last_update:
   date: 12/30/2025
   author: Zeller
 createdAt: '2025-12-30'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/xiao_esp32c5_pin_multiplexing/
 ---
 
@@ -47,6 +47,10 @@ If you have not used **Arduino IDE** before, please refer to [Getting Started wi
 If you have not used **PlatfromIO** before, please refer to [Platform IO with Seeed Studio XIAO ESP32-C5](https://wiki.seeedstudio.com/xiao_esp32c5_with_platformio/)。
 
 ### Pinout Overview
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=c5" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 Before we begin, let's review all the pins that the XIAO ESP32-C5 has and its functions with the following schematic.
 

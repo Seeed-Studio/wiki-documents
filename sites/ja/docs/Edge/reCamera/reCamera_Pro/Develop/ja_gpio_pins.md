@@ -1,6 +1,6 @@
 ---
-description: この記事では、sysfs インターフェースを介して reCamera Pro 上の GPIO ピンをエクスポート、設定、使用する方法を説明し、ピン番号の計算式と Python コードのリファレンスを提供します。
-title: GPIO ピンを使用する
+description: この記事では、sysfs インターフェースを介して reCamera Pro の GPIO ピンをエクスポート、設定、使用する方法を説明し、ピン番号の計算式と Python コードのリファレンスを紹介します。
+title: GPIO ピンの使用
 keywords:
   - reCamera
   - reCamera Pro
@@ -13,10 +13,10 @@ sku: 10003420
 sidebar_position: 9
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/ja/recamera_pro_gpio_guide/
 createdAt: '2026-08-26'
-updatedAt: '2026-09-23'
+updatedAt: '2026-09-21'
 ---
 
 # reCamera Pro GPIO ピン使用ガイド

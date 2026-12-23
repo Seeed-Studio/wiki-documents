@@ -1,6 +1,6 @@
 ---
-description: 如何从 reCamera Pro 收集系统日志、固件版本和设备信息，以便进行故障排查或技术支持请求。
-title: 为技术支持收集日志
+description: 如何从 reCamera Pro 收集系统日志、固件版本和设备信息，以便排查故障或请求技术支持。
+title: 收集日志以获取支持
 keywords:
   - reCamera
   - reCamera Pro
@@ -13,10 +13,10 @@ sku: 10003420
 sidebar_position: 2
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Rick
 url: https://wiki.seeedstudio.com/cn/recamera_pro_collect_logs/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 为技术支持收集日志

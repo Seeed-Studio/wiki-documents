@@ -7,12 +7,12 @@ keywords:
   - jetapck
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /flash/jetpack_to_selected_product
-sku: E2025032601,114110314,110110191,100020039,114110311,114110327,102111001,114993489,110110146,114110247,E24081601,100003716,100006184,100046979,100002634
+sku: E2025032601,114110314,110110191,100020039,114110311,114110327,102111001,114993489,110110146,114110247,E24081601,100003716,100006184,100046979,100002634,100060965
 last_update:
-  date: 10/22/2026
+  date: 11/30/2026
   author: robotics group
 createdAt: '2025-06-27'
-updatedAt: '2026-10-22'
+updatedAt: '2026-12-10'
 url: https://wiki.seeedstudio.com/flash/jetpack_to_selected_product/
 ---
 
@@ -23,6 +23,7 @@ import { PrepareRequirementsMini,PrepareRequirementsRobotics, PrepareRequirement
 import { ProductSelect } from '@site/src/components/jetson/JetsonSelect';
 import { RecoveryRobotics, RecoveryMini, RecoverySuper, RecoveryClassic, RecoveryIndustrial, RecoveryReserver, RecoveryJ501, RecoveryJ501Mini, RecoveryJ501Robotics} from '@site/src/components/jetson/FlashCodeBlock'; 
 import {PrepareRequirementsRugged, RecoveryRugged} from '@site/src/components/jetson/FlashCodeBlock';
+import {PrepareRequirementsJ601, RecoveryJ601, ResourcesJ601} from '@site/src/components/jetson/FlashCodeBlock';
 import {productOptions as sharedProductOptions} from '@site/src/components/jetson/productData';
 
 <style>
@@ -131,6 +132,20 @@ export const productOptions = [
     interfaceUsage: 'https://wiki.seeedstudio.com/recomputer_jetson_robotics_j401_getting_started/#interfaces-usage:~:text=to%20your%20needs.-,Interfaces%20Usage%E2%80%8B,interfaces%20of%20the%20Robotics%20J401%20board%20and%20how%20to%20use%20them.,-M.2%20Key'
   },
   {
+    value: 'j6015robotics',
+    label: 'reComputer J6015 (AGX Thor T5000)',
+    l4t: ["39.2.0"],
+    img: 'https://files.seeedstudio.com/wiki/other/2-reComputer-J6015.jpg',
+    interfaceUsage: 'https://wiki.seeedstudio.com/jetson/recomputer_robotics_j601/hardware_and_interface_usage/',
+  },
+  {
+    value: 'j6014robotics',
+    label: 'reComputer J6014 (AGX Thor T4000)',
+    l4t: ["39.2.0"],
+    img: 'https://files.seeedstudio.com/wiki/other/2-reComputer-J6015.jpg',
+    interfaceUsage: 'https://wiki.seeedstudio.com/jetson/recomputer_robotics_j601/hardware_and_interface_usage/',
+  },
+  {
     value: 'j4012classic', 
     label: 'reComputer J4012 / reComputer J4012B (Orin NX 16GB)',
     l4t: ["39.2.0","36.4.3","36.4.0","36.3.0", "35.5.0"],
@@ -161,14 +176,14 @@ export const productOptions = [
   {
     value: 'j5012classic',
     label: 'reComputer Classic J5012',
-    l4t: ["39.2.0"],
+    l4t: ["39.2.0", "36.5.0"],
     img: 'https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/100006184-gallery_img_1.jpg',
     interfaceUsage: 'https://wiki.seeedstudio.com/ai_robotics_seeed_agx_orin_dev_kit_getting_started/'
   },
   {
     value: 'j5011classic',
     label: 'reComputer Classic J5011',
-    l4t: ["39.2.0"],
+    l4t: ["39.2.0", "36.5.0"],
     img: 'https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/100006184-gallery_img_1.jpg',
     interfaceUsage: 'https://wiki.seeedstudio.com/ai_robotics_seeed_agx_orin_dev_kit_getting_started/'
   },
@@ -375,6 +390,7 @@ export const productOptions = [
     <PrepareRequirementsJ501 />
     <PrepareRequirementsJ501Mini />
     <PrepareRequirementsJ501Robotics />
+    <PrepareRequirementsJ601 />
   </div>
 </div>
 
@@ -392,6 +408,7 @@ export const productOptions = [
     <RecoveryJ501 />
     <RecoveryJ501Mini />
     <RecoveryJ501Robotics />
+    <RecoveryJ601 />
   </div>
 </div>
 
@@ -471,6 +488,8 @@ export const productOptions = [
 </div> 
 
 ## 📚 Resources & Examples
+
+<ResourcesJ601 />
 
 <div className="row margin-bottom--xl">
   <div className="col col--4">

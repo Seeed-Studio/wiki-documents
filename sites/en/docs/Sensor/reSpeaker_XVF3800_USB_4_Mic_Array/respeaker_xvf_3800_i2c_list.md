@@ -12,7 +12,7 @@ last_update:
   date: 8/24/2026
   author: Kunpeng Wang
 createdAt: '2026-08-21'
-updatedAt: '2026-08-24'
+updatedAt: '2026-11-26'
 url: https://wiki.seeedstudio.com/respeaker_xvf_3800_i2c_list/
 ---
 

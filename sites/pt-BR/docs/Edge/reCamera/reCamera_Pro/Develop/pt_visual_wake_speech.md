@@ -1,24 +1,24 @@
 ---
-description: Aprenda como implantar um sistema bilíngue de reconhecimento de fala em streaming, acionado por olhar e totalmente em dispositivo, no reCamera Pro, com visualizações de status no terminal, na web e via RTSP.
-title: Despertar Visual e Reconhecimento de Fala Offline
+description: Saiba como implantar no reCamera Pro um sistema bilíngue de reconhecimento de fala em streaming, executado no dispositivo e acionado pelo olhar, com visualizações de status no terminal, na web e via RTSP.
+title: Ativação visual e reconhecimento de fala offline
 keywords:
   - reCamera Pro
   - RV1126B
   - RKNN
-  - visual wake
-  - speech recognition
+  - ativação visual
+  - reconhecimento de fala
   - Zipformer
-  - edge AI
+  - IA de borda
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/Application/recamera_pro_visual_wake_stt/gpt_images.png
 slug: /recamera_pro_visual_wake_stt
 sku: 10003420
 sidebar_position: 11
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_visual_wake_stt/
-createdAt: '2026-08-26'
-updatedAt: '2026-09-23'
+createdAt: '2026-08-24'
+updatedAt: '2026-09-21'
 ---
 
 # Construa um Sistema de Despertar Visual e Reconhecimento de Fala Offline com reCamera Pro

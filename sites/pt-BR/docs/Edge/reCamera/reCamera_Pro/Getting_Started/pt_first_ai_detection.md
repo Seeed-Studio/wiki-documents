@@ -1,10 +1,10 @@
 ---
-description: Ligue a reCamera Pro, faça login na interface Web, inicie a visualização ao vivo e confirme seu primeiro resultado de detecção de IA — o caminho mais rápido da abertura da caixa até uma câmera de IA em funcionamento.
-title: 'Início Rápido: Veja Sua Primeira Detecção de IA'
+description: Ligue a reCamera Pro, acesse a interface web, inicie a visualização ao vivo e confira seu primeiro resultado de detecção por IA — o caminho mais rápido da abertura da caixa até uma câmera de IA funcionando.
+title: 'Início rápido: veja sua primeira detecção por IA'
 keywords:
   - reCamera
   - reCamera Pro
-  - Edge AI
+  - IA na borda
   - início rápido
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_getting_started
@@ -12,10 +12,10 @@ sku: 10003420
 sidebar_position: 1
 last_update:
   date: 10/15/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_getting_started/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-10-15'
 ---
 
 # Início Rápido: Veja Sua Primeira Detecção de IA

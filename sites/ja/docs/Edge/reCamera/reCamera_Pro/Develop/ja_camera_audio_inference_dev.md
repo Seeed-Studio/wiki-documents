@@ -1,6 +1,6 @@
 ---
-description: 独自の reCamera Pro アプリケーション内で、カメラキャプチャ、オーディオの録音と再生、RKNN 推論、および RTSP ストリーミングパイプラインを開発します。
-title: カメラ・オーディオ・推論の開発
+description: 独自の reCamera Pro アプリケーションで、カメラキャプチャ、音声の録音と再生、RKNN 推論、RTSP ストリーミングのパイプラインを開発します。
+title: カメラ、音声、推論の開発
 keywords:
   - reCamera
   - reCamera Pro
@@ -9,17 +9,17 @@ keywords:
   - RKNN
   - ALSA
   - RTSP
-  - Edge AI
+  - エッジ AI
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_media_dev
 sku: 10003420
 sidebar_position: 5
 last_update:
-  date: 09/21/2026
-  author: MOSS
+  date: '2026-12-22'
+  author: yylin
 url: https://wiki.seeedstudio.com/ja/recamera_pro_media_dev/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # カメラ・オーディオ・推論の開発
@@ -96,7 +96,7 @@ ffmpeg -i test.mp3 test.wav
 - ボード互換の RKNN Runtime とリンクし、デバイスに既にインストールされているランタイムを使用してください — アプリケーション側でこれを置き換えるべきではありません
 - モデル変換が成功しても、正しい推論が保証されるわけではありません。RKNN の数値出力を元の ONNX モデルと比較し、前処理は明示的に保つようにしてください
 
-ONNX からのモデル変換（FP16 および、キャリブレーション画像を用いた INT8 量子化を含む）については、[Develop with AI Coding Agents](/ja/recamera_pro_development_cpp_skill/) および本 Wiki のモデルデプロイメントセクションで扱っています。
+ONNX からのモデル変換（FP16 および、キャリブレーション画像を用いた INT8 量子化を含む）については、[Skill を使う（Python SDK）](/ja/recamera_pro_python_sdk_skill/) および本 Wiki のモデルデプロイメントセクションで扱っています。
 
 ## RTSP ビデオ出力
 

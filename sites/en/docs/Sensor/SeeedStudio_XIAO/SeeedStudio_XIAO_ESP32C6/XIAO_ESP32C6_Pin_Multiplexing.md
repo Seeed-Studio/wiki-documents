@@ -12,7 +12,7 @@ last_update:
   date: 04/10/2024
   author: Spencer
 createdAt: '2024-04-11'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/xiao_pin_multiplexing_esp32c6/
 ---
 
@@ -42,6 +42,10 @@ The Seeed Studio XIAO ESP32C6 is powered by the highly-integrated [ESP32-C6 SoC]
 ## Getting Started
 
 ### Pinout Overview
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=c6" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 Before we begin, let's review all the pins that the XIAO ESP32C6 has and its functions with the following schematic.
 

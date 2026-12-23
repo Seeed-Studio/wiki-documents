@@ -12,11 +12,11 @@ slug: /recamera_pro_faqs
 sku: 10003420
 sidebar_position: 1
 last_update:
-  date: 09/21/2026
-  author: MOSS
+  date: 12/18/2026
+  author: Sizhaozhou
 url: https://wiki.seeedstudio.com/recamera_pro_faqs/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-18'
 ---
 
 # Troubleshoot by Symptom
@@ -28,8 +28,9 @@ This page groups common reCamera Pro issues by **what you see**, so you can jump
 | WebUI repeatedly shows Wi-Fi errors / cannot preview | [1. Wi-Fi errors and no preview](#1-wi-fi-errors-and-no-preview) |
 | Uploading an FP16 model freezes the WebUI | [2. FP16 model upload freezes the WebUI](#2-fp16-model-upload-freezes-the-webui) |
 | Windows cannot reach `192.168.42.1` over USB | [3. Windows USB connection fails](#3-windows-usb-connection-fails) |
-| Internet access lost after plugging in USB | [4. Host computer loses Internet over USB](#4-host-computer-loses-internet-over-usb) |
-| Device needs a full reset | [5. Factory reset](#5-factory-reset) |
+| macOS cannot reach `192.168.42.1` over USB | [4. macOS USB connection fails](#4-macos-usb-connection-fails) |
+| Internet access lost after plugging in USB | [5. Host computer loses Internet over USB](#5-host-computer-loses-internet-over-usb) |
+| Device needs a full reset | [6. Factory reset](#6-factory-reset) |
 
 ---
 
@@ -88,15 +89,35 @@ Press and **hold the button on the side of the device for 15 seconds** to restor
   Your browser does not support playing this video.
 </video>
 
-{/* TODO(verify): add equivalent steps for macOS and Linux if the USB connection exposes a network interface on those platforms too. */}
+## 4. macOS USB connection fails
 
-## 4. Host computer loses Internet over USB
+**Symptom**: after connecting reCamera Pro to your Mac over USB, `http://192.168.42.1` does not load in the browser.
+
+**Solution**: macOS usually did not give the reCamera Pro USB network service a usable IP address. Assign a manual address on the `192.168.42.x` subnet.
+
+1. Connect reCamera Pro to your Mac with a USB-C cable that supports data transfer. If macOS asks whether to allow the accessory to connect, unlock your Mac and click **Allow**.
+2. Open **Apple menu → System Settings → Network**. On older versions of macOS, open **System Preferences → Network**.
+3. Select **reCamera Pro** in the network service list. If the name differs, unplug and reconnect the USB cable to identify the service that appears when the camera is connected.
+4. On newer versions of macOS, click **Details → TCP/IP**. If **Configure IPv4** is already visible in the Network pane, change it there. Set **Configure IPv4** to **Using DHCP with manual address**, then enter `192.168.42.2` in **IP Address**. Click **OK** or **Apply**.
+5. Open `http://192.168.42.1` in your browser — type the `http://` prefix explicitly, since the browser may otherwise upgrade the request to `https://` and fail. The reCamera Pro System login page confirms that the USB connection is working.
+
+<iframe width="800" height="450" src="https://www.youtube.com/embed/SLIw6Jm-GSo" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+**If the login page still does not open:**
+
+- **Verify reachability first.** In Terminal, run `ping 192.168.42.1`. If the ping succeeds but the page does not load, the problem is in the browser; if the ping fails, the problem is in the network configuration.
+- **The reCamera Pro network service is missing.** Reconnect the camera directly to your Mac and try another USB port or a known-working data cable. Hold **Option** while opening the Apple menu, choose **System Information**, and check **Hardware → USB** to see whether macOS detects the camera.
+- **The service shows "Not Connected" or a self-assigned IP (`169.254.x.x`).** In the **TCP/IP** pane, click **Renew DHCP Lease**, or disable and re-enable the reCamera Pro network service.
+
+{/* TODO(verify): add equivalent steps for Linux if the USB connection exposes a network interface on that platform too. */}
+
+## 5. Host computer loses Internet over USB
 
 **Symptom**: after connecting the reCamera to the computer via USB, the host computer cannot reach the Internet.
 
 This happens because the USB network adapter takes priority in the OS routing table. See the [network connection troubleshooting diagram](https://wiki.seeedstudio.com/recamera_network_connection/#computer-network-error) for the fix.
 
-## 5. Factory reset
+## 6. Factory reset
 
 If none of the above apply and the device is still misbehaving, restore factory settings:
 
@@ -110,6 +131,7 @@ See [Firmware update and recovery](/recamera_pro_firmware_update/) for what is p
 - RTSP, recording, or storage problems → [Event recording configuration](/recamera_pro_record_settings/) and [Find recordings and storage](/recamera_pro_storage/).
 - Model conversion or inference problems → [AI Inference configuration](/recamera_pro_ai_inference/); for custom models see [Choose a model deployment path](/recamera_pro_model_path/).
 - API call failures → [API troubleshooting](/recamera_pro_api_faq/) (B4 / T3 placeholder).
+- Anything else → [collect logs](/recamera_pro_collect_logs/), then email the log package, a description of the problem (what you did / what happened / what you expected), and your hardware and firmware versions to **techsupport@seeed.io**.
 
 {/* TODO(verify): cross-reference RTSP/recording/storage and API troubleshooting issues from real support tickets once T3 (api_troubleshooting.md) lands. */}
 

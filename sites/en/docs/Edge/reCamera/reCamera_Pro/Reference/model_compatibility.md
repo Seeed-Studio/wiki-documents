@@ -13,11 +13,11 @@ slug: /recamera_pro_model_compatibility
 sku: 10003420
 sidebar_position: 4
 last_update:
-  date: 09/21/2026
-  author: MOSS
+  date: '2026-12-22'
+  author: yylin
 url: https://wiki.seeedstudio.com/recamera_pro_model_compatibility/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # Model Compatibility and Output Formats
@@ -103,7 +103,7 @@ Recordings can also be triggered directly by inference results (categories, conf
 
 ## Native (C/C++) inference
 
-For custom applications outside the Web UI, models are loaded through the RKNN Runtime C API. Cross-compilation setup and a minimal application: [SDK Setup](/recamera_pro_sdk_setup/), [Native Development](/recamera_pro_media_dev/). An AI-agent-assisted workflow with a C++ template: [Develop with AI Coding Agents](/recamera_pro_development_cpp_skill/).
+For custom applications outside the Web UI, models are loaded through the RKNN Runtime C API. Cross-compilation setup and a minimal application: [SDK Setup](/recamera_pro_sdk_setup/), [Native Development](/recamera_pro_media_dev/). An AI-agent-assisted workflow: [Use the Skill (Python SDK)](/recamera_pro_python_sdk_skill/).
 
 ## Sound models
 

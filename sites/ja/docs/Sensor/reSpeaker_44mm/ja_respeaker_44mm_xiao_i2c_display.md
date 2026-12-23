@@ -1,6 +1,6 @@
 ---
-description: XIAO ESP32-S3 Plus から、空いている D13 と D3 パッド上の U8g2 ソフトウェア I2C で reSpeaker XVF3800 44mm の 128x64 SSD1306 OLED を駆動し、D4/D5 の XVF3800 バスには触れません。
-title: XIAO ESP32-S3 Plus を用いた reSpeaker XVF3800 44mm の I2C OLED ディスプレイ
+description: reSpeaker XVF3800 44mm 上の XIAO ESP32-S3 Plus から、空いている D13 と D3 のパッドで U8g2 のソフトウェア I2C を使用して 128x64 SSD1306 OLED を駆動し、D4/D5 の XVF3800 バスには干渉しません。
+title: XIAO ESP32-S3 Plus 搭載 reSpeaker XVF3800 44mm 用 I2C OLED ディスプレイ
 keywords:
   - reSpeaker 44mm
   - XIAO ESP32-S3 Plus
@@ -8,7 +8,7 @@ keywords:
   - SSD1306
   - U8g2
   - xvf3800
-image: https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_board_overview.jpg
+image: https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_case.png
 slug: /respeaker_44mm_xiao_i2c_display
 sku: 100066841,100065276
 last_update:
@@ -18,14 +18,25 @@ createdAt: '2026-11-25'
 updatedAt: '2026-11-25'
 url: https://wiki.seeedstudio.com/ja/respeaker_44mm_xiao_i2c_display/
 ---
-# XIAO ESP32-S3 Plus を用いた reSpeaker XVF3800 44mm の I2C OLED ディスプレイ
+# XIAO ESP32-S3 Plus 搭載 reSpeaker XVF3800 44mm 用 I2C OLED ディスプレイ
 
-このスケッチは XIAO ESP32-S3 Plus から 128×64 の SSD1306 OLED を駆動し、**HELLO!** を表示します。ディスプレイは空いている **D13** と **D3** のパッドに接続し、U8g2 はソフトウェア（ビットバンギング）I2C ドライバで通信します。そのため、XIAO が XVF3800 と D4/D5 で共有する I2C バスには触れません。より大きなオーディオスケッチにステータス出力を追加する前に、ディスプレイの配線と U8g2 ライブラリを確認するために使ってください。
+このスケッチは、XIAO ESP32-S3 Plus から 128×64 SSD1306 OLED を駆動し、**こんにちは！**と表示します。ディスプレイは空いている **D13** と **D3** のパッドに接続され、U8g2 はソフトウェア（ビットバンギング）I2C ドライバーで通信するため、XIAO が D4/D5 で XVF3800 と共有する I2C バスには一切干渉しません。より大規模なオーディオスケッチにステータス出力を追加する前に、ディスプレイの配線と U8g2 ライブラリの確認に使用してください。
+
+<div class="video-container">
+  <iframe width="800" height="400"
+          src="https://www.youtube.com/embed/HLTmz5p59SM"
+          title="reSpeaker XVF3800 44mm XIAO I2C OLED Display"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+  </iframe>
+</div>
 
 {/* TODO: replace the href="#" value with the Seeed Studio product page URL once it is published. */}
 
 <p style={{textAlign: 'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_pcb_xiao.png" alt="XIAO ESP32-S3 Plus を搭載した reSpeaker XVF3800 44mm" width={300} height="auto" />
+  <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_pcb_xiao.png" alt="reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus" width={300} height="auto" />
 </p>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -36,14 +47,14 @@ url: https://wiki.seeedstudio.com/ja/respeaker_44mm_xiao_i2c_display/
 
 ## 前提条件
 
-- ESP32 ボードパッケージをインストールした Arduino IDE。[ソフトウェアの準備](https://wiki.seeedstudio.com/ja/respeaker_44mm_xiao_getting_started/#ソフトウェアの準備) を参照してください。
-- **Sketch > Include Library > Manage Libraries** から、oliver による **U8g2** ライブラリをインストールします。
-- デフォルトアドレスが `0x3C` の 128×64 SSD1306 I2C OLED モジュール。
-- 3V3、GND、SDA、SCL 用のジャンパワイヤ 4 本。
-- ボードに **XIAO_ESP32S3_Plus** を選択し、ポート番号を選択する必要があります。
+- ESP32 ボードパッケージがインストールされた Arduino IDE。[ソフトウェアの準備](https://wiki.seeedstudio.com/ja/respeaker_44mm_xiao_getting_started/#ソフトウェアの準備)を参照してください。
+- **Sketch > Include Library > Manage Libraries** からインストールした oliver による **U8g2** ライブラリ。
+- 128×64 SSD1306 I2C OLED モジュール。デフォルトのアドレスは `0x3C` です。
+- 3V3、GND、SDA、SCL 用のジャンパーワイヤー 4 本。
+- ボードとして **XIAO_ESP32S3_Plus** を選択し、ポート番号を選択する必要があります。
 
 :::note
-このスケッチは XVF3800 と通信しないため、どのファームウェアイメージでも動作し、I2S イメージで問題ありません。D4/D5 は XVF3800 への I2C バスを、D12 はその割り込みを担っているため、ディスプレイには空いている D13/D3 パッドを使います。
+このスケッチは XVF3800 と通信しないため、どのファームウェアイメージでも動作します。I2S イメージでも問題ありません。D4/D5 は XVF3800 への I2C バスに、D12 はその割り込みに使用されるため、ディスプレイには代わりに空いている D13/D3 パッドを使用します。
 :::
 
 ## 配線
@@ -55,7 +66,9 @@ url: https://wiki.seeedstudio.com/ja/respeaker_44mm_xiao_i2c_display/
 | `SDA` | `D13` | GPIO40 |
 | `SCL` | `D3` | GPIO4 |
 
-ジャンパ線は短くしてください。ソフトウェア I2C ドライバは CPU から信号線をトグルするため、線が長すぎる、または接触が悪いと、画面が空白になったり表示が乱れたりする一般的な原因になります。
+ジャンパーワイヤーは短くしてください。ソフトウェア I2C ドライバーは CPU から信号線を切り替えるため、ワイヤーが長い、または接続が緩いと、画面が表示されなかったり表示が乱れたりする原因になります。
+
+
 
 ## Arduino スケッチ
 
@@ -88,15 +101,18 @@ void loop() {
 
 ## 期待される出力
 
-OLED が点灯し、パネルの上半分に **HELLO!** と表示されます。
+OLED が点灯し、パネルの上半分に **こんにちは！**と表示されます：
 
 ```text
 HELLO!
 ```
 
-## 技術サポート & 製品ディスカッション
 
-当社の製品をお選びいただきありがとうございます。私たちは、製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートを提供しています。お好みやニーズに応じてお選びいただける、複数のコミュニケーションチャネルをご用意しています。
+
+
+## 技術サポートと製品に関するディスカッション
+
+弊社製品をお選びいただきありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。ご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

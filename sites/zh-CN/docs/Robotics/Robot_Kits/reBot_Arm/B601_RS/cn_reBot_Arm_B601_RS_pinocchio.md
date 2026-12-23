@@ -20,6 +20,7 @@ createdAt: '2026-06-11'
 updatedAt: '2026-09-20'
 url: https://wiki.seeedstudio.com/cn/rebot_arm_b601_rs_pinocchio_meshcat/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
@@ -31,16 +32,7 @@ import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
     src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" />
 </div>
 
-<div className="rebot-buy-button-group">
-  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
-  <a className="rebot-buy-button" href="https://detail.tmall.com/item.htm?id=1057521963559" target="_blank" rel="noopener noreferrer">
-    <span>点击立即获取</span>
-    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
-      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
-      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
-    </svg>
-  </a>
-</div>
+<ArmPurchaseButtons product="B601-RS" tmallUrl="https://detail.tmall.com/item.htm?id=1057521963559" />
 
 <p align="center">
     <a href="./LICENSE">
@@ -681,6 +673,73 @@ ENABLED_JOINTS = ["joint1"]  # 仅使能 joint1
 </div>
 </section>
 </div>
+
+---
+
+## 实机手动拖动与弹簧回位
+
+案例 11 中，开启阻尼后，手柄推得越快，阻力通常越明显。案例 12 中，开启阻抗时的手柄位置和朝向就是回位的参考。把手柄推离这个位置后，即使停住，仍能感到回拉力。
+
+:::caution 实机启动前
+完成前文的 CAN 配置和零点标定，退出其他电机控制程序。使用原装空夹爪，清空拖动和回零路径，并在零位备好支撑。启动前托稳机械臂，拖动中随时准备承接重量。
+
+**两个案例就绪后默认显示 `OFF`，此时电机已使能，重力补偿和 J3/J4 基础阻尼仍然生效。** 若终端显示「启动暂停」，请托稳机械臂，勿拖动。确认回零路径畅通后输入 `q` 并回车。
+:::
+
+在 Linux 终端中进入仓库根目录，每次只启动一个案例。默认接口为 `can0`，使用 `can1` 时在启动命令末尾加上 `--channel can1`。
+
+两个案例默认打开英文调参窗口，点击右上角的「中文」即可切换语言。也可以直接在**运行脚本的终端**输入 `on`、`off` 或 `q`，按回车确认。无需图形界面时，在启动命令末尾加上 `--no-ui`。
+
+如需先离线检查，在启动命令末尾加上 `--dry-run`。程序会打印模型路径、零位重力前馈和控制参数，然后退出，全程不连接 CAN。默认优先加载本机的 `calibration/rs/default.urdf`，未设置时使用内置的 121 姿态辨识模型 `ReBot_Arm_RS_121.urdf`。
+
+<div className="rebot-step-flow">
+<section className="rebot-step-item rebot-step-item--caution">
+<span className="rebot-step-number">11</span>
+<div className="rebot-step-content">
+<h4>手动拖动，比较阻尼开启和关闭时的手感</h4>
+<p className="rebot-step-label">Demo 11 · 11_rs_hand_guided_damping.py</p>
+
+**案例 11 启动时默认关闭笛卡尔阻尼（`OFF`）。** 托稳手柄，运行以下命令。
+
+```bash
+.venv/bin/python example/11_rs_hand_guided_damping.py
+```
+
+1. **先体验 `OFF`。** 等终端显示「手动拖动已就绪」和「阻尼 OFF」。握住手柄，缓慢推一小段，再移回原处并停稳，记住这次的阻力。
+2. **输入 `on` 并回车，开启阻尼。** 也可以点击「开启阻尼」。确认显示 `ON` 后，沿相同方向、以相近速度再推相同距离。手柄通常会比刚才更难推动。
+3. **保持 `ON`，比较慢推和快推。** 停稳后稍快地重复一次，观察终端的末端线速度（m/s）和最大附加阻尼力矩（N·m）。推得越快，阻力通常越明显。停稳后，附加阻尼力矩应接近零。
+4. **停稳后输入 `off` 并回车，关闭阻尼。** 也可以点击「关闭阻尼」。再推一次，感受阻力的变化。重力补偿和 J3/J4 基础阻尼仍然生效。每次停稳后都可以用 `on` 和 `off` 反复切换。
+5. 体验结束后，按下文「回零并退出」操作。等程序退出后再启动案例 12。
+
+</div>
+</section>
+<section className="rebot-step-item rebot-step-item--caution">
+<span className="rebot-step-number">12</span>
+<div className="rebot-step-content">
+<h4>轻推手柄，观察末端回到参考位姿</h4>
+<p className="rebot-step-label">Demo 12 · 12_rs_cartesian_impedance.py</p>
+
+**案例 12 启动时默认关闭阻抗（`OFF`）。** 开启后默认采用末端等效质量阻尼（`mass`，阻尼比 0.8），并叠加六轴关节弹簧。托稳手柄，运行以下命令。若只想体验末端阻抗，在命令末尾加上 `--no-joint-impedance`。
+
+```bash
+.venv/bin/python example/12_rs_cartesian_impedance.py
+```
+
+1. **在 `OFF` 时选择回位点。** 等终端显示「手动拖动已就绪」和 `OFF`。在关节活动范围内，把手柄移到四周有空间的位置，调整好朝向并停稳。
+2. **输入 `on` 并回车，开启阻抗。** 也可以点击「开启阻抗」。切换到 `ON` 时，程序把此刻的末端位置和朝向设为参考位姿，默认还会记录六个关节的参考角度。
+3. 缓慢把手柄平移一小段并停住。此时仍能感到回拉，终端「参考偏差」中的毫米数表示末端离参考位置有多远，角度表示朝向偏差。
+4. 逐渐撤去推力，手保持在能托住机械臂的位置。观察手柄是否向回位点移动、毫米数是否减小。若终端持续显示「已达力矩限幅」，下一次把推动距离缩短。
+5. **停稳后输入 `off` 并回车，关闭阻抗。** 此时弹簧回拉消失。托住手柄移到新位置，停稳后再输入 `on` 并回车。轻推手柄，感受它向新回位点回拉。
+
+要在同一参考位姿下对比回位效果，可在阻抗为 `ON` 且停稳时点击「关闭六轴关节弹簧」或「开启六轴关节弹簧」。撤去推力时，可请同伴点击「标记松手」或输入 `release`。这只会在日志中标记时刻。退出后，在 `logs/rs_cartesian_impedance_*.csv` 中找到 `release_mark=1` 的行，对比之后的 `position_error_mm` 和 `orientation_error_deg`。
+
+</div>
+</section>
+</div>
+
+### 回零并退出
+
+正常退出时，机械臂会主动回到已标定的六轴零位。先停稳手柄，确认回零路径畅通，再点击「回零并退出」或在终端输入 `q` 并回车。**关闭调参窗口也会请求回零。** 按终端提示托稳机械臂或用支架承重，等待程序逐步卸力、失能并退出。拖动时按一次 `Ctrl+C` 也会请求回零。回零或卸力期间再次按下会中止流程并尝试失能。
 
 ---
 

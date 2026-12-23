@@ -191,7 +191,7 @@ reComputer RK3576 已经针对该安装方式完成测试。在安装 RK182x 加
 
 **最后验证时间：** 2026-11-01
 
-适用于 reComputer RK3588 的 PoE-PD 模块尚未发布，因此目前还没有确认的 SKU，也没有关于是否单独销售的说明。其次是 Hailo-8 M.2 加速器：Seeed 表示确实存在一款与 reComputer RK3588-40 兼容的 Hailo-8 M.2 模块，但目前仅作为包含 RK3588-40 主机的定制套装提供，该模块无法单独购买；
+Seeed为reComputer RK3576/RK3588提供自研的PoE模组，安装后设备即可使用PoE相关功能，其SKU为：100006642。其次是 Hailo-8 M.2 加速器，Seeed 表示确实存在一款与 reComputer RK3588-40 兼容的 Hailo-8 M.2 模块，如果要购买或预装，请与seeed客服联系；
 
 **注意：**
 

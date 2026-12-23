@@ -9,7 +9,7 @@ last_update:
   date: 11/05/2026
   author: Evelyn Chen
 createdAt: '2024-08-14'
-updatedAt: '2026-11-05'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/xiao_esp32s3_with_micropython/
 ---
 
@@ -197,6 +197,10 @@ Create a new Python file within your project.
 - [Linux](https://randomnerdtutorials.com/install-upycraft-ide-linux-ubuntu-instructions/)
 
 ## Pinout/Port Information
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=s3" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 <div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/esp32s3_micropython/10.png" /></div>
 

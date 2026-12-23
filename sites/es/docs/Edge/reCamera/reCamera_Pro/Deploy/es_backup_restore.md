@@ -1,22 +1,22 @@
 ---
-description: Exporta la configuración de reCamera Pro a un archivo e impórtala en otro dispositivo - qué contiene la copia de seguridad, cómo restaurarla y cómo verificarla.
+description: "Exporta la configuración de reCamera Pro a un archivo e impórtala en otro dispositivo: qué contiene la copia de seguridad, cómo restaurarla y cómo verificarla."
 title: Copia de seguridad y restauración de la configuración
 keywords:
   - reCamera
   - reCamera Pro
-  - backup
-  - restore
-  - configuration
+  - copia de seguridad
+  - restauración
+  - configuración
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_backup_restore
 sku: 10003420
 sidebar_position: 3
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/es/recamera_pro_backup_restore/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Copia de seguridad y restauración de la configuración

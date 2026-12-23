@@ -9,7 +9,7 @@ last_update:
   date: 06/07/2024
   author: Tim
 createdAt: '2023-07-26'
-updatedAt: '2025-09-11'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/XIAO-nRF52840-Zephyr-RTOS/
 ---
 
@@ -167,6 +167,10 @@ git clone https://github.com/Cosmic-Bee/xiao-zephyr-examples
   <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/C3-ESPHome-full_function/29.png"style={{width:700, height:'auto'}}/></div>
 
 #### Pin Definitions
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf52840sense" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
   You need to follow the graphic below to use the appropriate internal pin numbers when connecting the Grove modules to the Grove connectors on Grove Shield for Seeed Studio XIAO.
 

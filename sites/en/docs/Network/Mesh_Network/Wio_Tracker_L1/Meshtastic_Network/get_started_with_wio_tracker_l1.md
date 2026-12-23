@@ -11,7 +11,7 @@ last_update:
   date: 11/26/2026
   author: Advent Jiang
 createdAt: '2025-06-17'
-updatedAt: '2026-11-26'
+updatedAt: '2026-12-05'
 url: https://wiki.seeedstudio.com/get_started_with_meshtastic_wio_tracker_l1/
 ---
 
@@ -96,6 +96,8 @@ When the device is in the states below, please don't manually reboot or turn off
 :::caution note
 Please `don't use NRF-OTA` to update the firmware, it may cause the device to be completely dead.
 :::
+
+For the **1W** model, follow [the Wio Tracker L1 1W flashing instructions](/get_started_with_wio_tracker_l1_1w/#flash-firmware) to select its dedicated firmware.
 
 Visit [Meshtastic Web Flasher](https://flasher.meshtastic.org/).
 

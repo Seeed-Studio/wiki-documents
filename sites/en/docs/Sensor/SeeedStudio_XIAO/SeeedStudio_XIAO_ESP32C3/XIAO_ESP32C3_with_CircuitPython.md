@@ -11,7 +11,7 @@ last_update:
   date: 08/14/2024
   author: Evelyn Chen
 createdAt: '2024-08-14'
-updatedAt: '2025-09-15'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/xiao_esp32c3_with_circuitpython/
 ---
 
@@ -169,6 +169,10 @@ Then can type *"import board"* into the REPL and press enter. Next, type *"dir(b
 The editor allows you to edit files using web Bluetooth, USB, and Web Workflow over WiFi.
 
 ## Pinout/Port Information
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=c3" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/esp32c3_circuitpython/6.png" /></div>
 

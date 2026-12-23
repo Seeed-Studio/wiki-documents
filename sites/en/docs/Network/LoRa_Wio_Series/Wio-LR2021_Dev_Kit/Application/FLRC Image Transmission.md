@@ -20,7 +20,7 @@ last_update:
   date: 11/19/2026
   author: David Du
 createdAt: '2026-11-19'
-updatedAt: '2026-11-20'
+updatedAt: '2026-12-02'
 url: https://wiki.seeedstudio.com/wio_lr2021_dev_kit_flrc_image_transmission_demo/
 ---
 
@@ -123,7 +123,7 @@ The 2.6 Mbps figure is the FLRC air rate, not the frame rate. Capture, inference
 Screw the sub-GHz antenna onto the `SUB-1G` connector on each board. Tighten by hand only. On the receiver, fit the 2.4 GHz antenna to the ESP32-S3 U.FL pad marked `2.4G`. Leave the `LR-2.4G` SMA empty.
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/Wio-LR2021_Dev_Kit/img/install_antenna.jpg" style={{width:600, height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/Wio-LR2021_Dev_Kit/img/install_antenna.jpg" style={{width:200, height:'auto'}}/>
 </div>
 
 :::caution

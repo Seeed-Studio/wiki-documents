@@ -1,14 +1,14 @@
 ---
-description: この記事では、reCamera Pro に搭載されているジャイロスコープ ICM-42670-P を使用して角速度データを取得し、機器の傾き検知と振動検知を実装し、トリガー時にスピーカーから音声警告を再生する方法を説明します。
-title: 傾き検知と振動検知
+description: この記事では、reCamera Pro に搭載されたジャイロスコープ ICM-42670-P を使用して角速度データを収集し、デバイスの傾きと振動の検出を実装して、検出時にスピーカーから音声警告を再生する方法を説明します。
+title: 傾きと振動の検出
 keywords:
   - reCamera
   - reCamera Pro
   - IMU
   - ジャイロスコープ
   - ICM-42670-P
-  - 傾き検知
-  - 振動検知
+  - 傾き検出
+  - 振動検出
   - ALSA
   - aplay
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/Application/reCamera_PRO_IMU_Detect/reCamera_PRO-IMU-Detect.gif
@@ -17,10 +17,10 @@ sku: 10003420
 sidebar_position: 10
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/ja/recamera_pro_imu_tilt_shake_detection/
 createdAt: '2026-07-16'
-updatedAt: '2026-09-23'
+updatedAt: '2026-09-21'
 ---
 
 # reCamera Pro のオンボード IMU を用いた傾き・振動検知

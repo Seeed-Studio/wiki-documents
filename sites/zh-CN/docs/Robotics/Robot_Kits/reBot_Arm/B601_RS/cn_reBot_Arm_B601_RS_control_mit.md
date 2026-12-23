@@ -23,6 +23,7 @@ createdAt: '2026-08-04'
 updatedAt: '2026-09-17'
 url: https://wiki.seeedstudio.com/cn/rebot_arm_b601_rs_mit_control/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 import '/src/css/rebot-wiki-style.css';
 
 
@@ -33,16 +34,7 @@ import '/src/css/rebot-wiki-style.css';
     src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp" alt="reBot Arm B601-RS" />
 </div>
 
-<div className="rebot-buy-button-group">
-  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
-  <a className="rebot-buy-button" href="https://detail.tmall.com/item.htm?id=1057521963559" target="_blank" rel="noopener noreferrer">
-    <span>点击立即获取</span>
-    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
-      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
-      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
-    </svg>
-  </a>
-</div>
+<ArmPurchaseButtons product="B601-RS" tmallUrl="https://detail.tmall.com/item.htm?id=1057521963559" />
 
 <p align="center">
     <a href="https://github.com/LAN-GER/rebot_control/blob/main/LICENSE">
@@ -60,6 +52,10 @@ import '/src/css/rebot-wiki-style.css';
 [MotorBridge](https://github.com/motorbridge/motorbridge) 是面向 RobStride / Damiao 等电机的 Python CAN 控制 SDK。[rebot_control](https://github.com/LAN-GER/rebot_control) 在此之上封装了面向 **reBot Arm B601-RS** 的 MIT 位置控制接口：YAML 配置、独立关节限速、MOS 温度三级保护，以及 Esc / Ctrl+C / `stop()` 触发的平滑回零。
 
 本教程帮助你完成：环境准备 → CAN 配置 → 运行示例 → 作为库二次开发。
+
+<div className="video-container">
+  <iframe width="900" height="600" src="https://player.bilibili.com/player.html?bvid=BV1QQsv6DEDP&autoplay=0&muted=1" title="reBot Arm B601-RS 电机 SDK：Python 控制关节与夹爪" frameBorder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
 
 :::caution 重要安全提示
 - **本项目仅提供控制接口，不包含软件关节限位或工作空间限位。** 你设置的目标角度会直接下发给电机。

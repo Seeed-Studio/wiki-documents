@@ -1,5 +1,5 @@
 ---
-description: 将 reCamera Pro 的 AI 检测结果发送到 MQTT 代理，以便集成到看板、自动化平台或自定义应用中。
+description: 将 reCamera Pro 的 AI 检测结果发送到 MQTT 代理，以便与仪表板、自动化平台或自定义应用程序集成。
 title: 通过 MQTT 发送检测结果
 keywords:
   - reCamera
@@ -13,10 +13,10 @@ sku: 10003420
 sidebar_position: 10
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/cn/recamera_pro_mqtt/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 通过 MQTT 发送检测结果

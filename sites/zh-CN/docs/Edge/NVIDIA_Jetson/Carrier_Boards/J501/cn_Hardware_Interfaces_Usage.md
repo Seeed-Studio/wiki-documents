@@ -4,7 +4,7 @@ title: 接口使用说明
 tags:
   - J501
   - Jetson
-  - Interface
+  - 接口
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /j501_carrier_board_interfaces_usage
 last_update:

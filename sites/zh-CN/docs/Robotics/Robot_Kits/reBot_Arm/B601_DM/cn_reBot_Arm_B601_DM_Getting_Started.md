@@ -20,6 +20,7 @@ createdAt: '2026-04-13'
 updatedAt: '2026-09-23'
 url: https://wiki.seeedstudio.com/cn/rebot_b601_dm_getting_started/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 import Tabs from '@theme/Tabs';
@@ -33,16 +34,7 @@ import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
     src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png" />
 </div>
 
-<div className="rebot-buy-button-group">
-  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
-  <a className="rebot-buy-button" href="https://detail.tmall.com/item.htm?id=1042412233386&skuId=6065255360559" target="_blank" rel="noopener noreferrer">
-    <span>点击立即获取</span>
-    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
-      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
-      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
-    </svg>
-  </a>
-</div>
+<ArmPurchaseButtons product="B601-DM" tmallUrl="https://detail.tmall.com/item.htm?id=1042412233386&skuId=6065255360559" />
 
 <p align="center">
     <a href="./LICENSE">
@@ -57,9 +49,9 @@ import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
   <strong>6-DOF Robotic Arm · Multi-Motor Support · Kinematics Solver · Trajectory Planning · Fully Open Source</strong>
 </p>
 
-<p align="center">
+<div align="center">
   reBot Arm 项目已经在 [GitHub](https://github.com/Seeed-Projects/reBot-DevArm) 上开源了，欢迎前往仓库点亮 Star 小星星！仓库中包含完整的 BOM 清单。本文将带领你快速入门 B601-DM，从组装到使用。
-</p>
+</div>
 
 <GitHubStarButton
   owner="Seeed-Projects"
@@ -230,7 +222,9 @@ B601RS 与 B601DM 外观相近，请注意区分。
       <h4>连接线束</h4>
       <p className="rebot-step-label">第 4 步</p>
 
-开始前确保电源断电。接线分为两条链路：
+如果安装了泄放模块，请跳至[连接泄放模块](#discharge-module)，按所选方式完成从臂接线。
+
+不使用泄放模块时，先断开电源，再按以下步骤连接信号线和电源线。
 
 * **信号链路（机械臂 -> 信号/电源分离板 -> USB-CAN 驱动板 -> 电脑）**
   1. 用 XT30 2+2 线连接底部第一颗电机与信号/电源分离板。
@@ -252,6 +246,150 @@ B601RS 与 B601DM 外观相近，请注意区分。
 </section>
 
 </div>
+
+### 连接泄放模块（可选） {#discharge-module}
+
+机械臂减速时，电机会向电源回馈能量。[B601-DM 泄放模块](https://www.seeedstudio.com/Rebotic-Power-Discharge-Module-for-reBot-Arm-B601-DM-p-6988.html)通过制动电阻消耗这部分能量，降低母线过压导致停机的风险。
+
+:::warning
+接线或拔线前，先断开电源。B601-DM 请使用 **24 V 电源和 24 V 泄放模块**。请勿混用 B601-RS 的 48 V 电源或泄放模块。
+:::
+
+从包装盒中取出泄放模块，对照下图找到电源输入端 **PWR IN**、机械臂输出端 **PWR OUT** 和 **CAN IN** 接线端子。保持制动电阻的两根白线连接在 **R−** 和 **R+** 上。
+
+<div align="center">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/ports.webp" alt="泄放模块的电源和信号输入、机械臂输出及 CAN IN 端子位置" width={1440} height={1080} loading="lazy" style={{width: "100%", maxWidth: 560, height: "auto"}} />
+</div>
+
+根据现有线束选择一种接法。PCAN 转接器带有 **H** 和 **L** 接线端子时，可直接连接。若要保留信号/电源分离板（分电板），请先确认模块输入端标有 **SIG IN** 且支持 **XT30（2+2）**，并多准备一根直头转直头线。
+
+<Tabs>
+
+<TabItem value="pcan" label="直连 PCAN">
+
+<div className="rebot-step-flow">
+<section className="rebot-step-item">
+  <span className="rebot-step-number">1</span>
+  <div className="rebot-step-content">
+    <h4>接入两根 CAN 信号线</h4>
+    <p className="rebot-step-label">第 1 步</p>
+
+从线材包中取出两根黑色绝缘线。用螺丝刀松开 **CAN IN** 上 **H** 和 **L** 的螺丝，分别插入一根线。两根线颜色相同，先在另一端标记 H 和 L，避免接反。
+
+<div className="rebot-power-gallery">
+  <figure className="rebot-power-gallery-item">
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/loosen-can.webp" alt="用螺丝刀松开 CAN IN 端子螺丝" width={1440} height={1080} loading="lazy" />
+  </figure>
+  <figure className="rebot-power-gallery-item">
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/can-wires.webp" alt="两根黑线分别插入 H 和 L 端子" width={1440} height={1080} loading="lazy" />
+  </figure>
+</div>
+
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">2</span>
+  <div className="rebot-step-content">
+    <h4>固定线材并连接 PCAN</h4>
+    <p className="rebot-step-label">第 2 步</p>
+
+拧紧两颗端子螺丝，轻拉两根线，确认没有松脱。将另一端接到 PCAN 转接器，确保 **H 接 H，L 接 L**。
+
+<div className="rebot-power-gallery">
+  <figure className="rebot-power-gallery-item">
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/secure-can.webp" alt="拧紧 H 和 L 端子的螺丝" width={1440} height={1080} loading="lazy" />
+  </figure>
+  <figure className="rebot-power-gallery-item">
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/pcan.webp" alt="CAN IN 和 PCAN 之间的两根黑色信号线" width={1440} height={1080} loading="lazy" />
+  </figure>
+</div>
+
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">3</span>
+  <div className="rebot-step-content">
+    <h4>连接电源线和机械臂</h4>
+    <p className="rebot-step-label">第 3 步</p>
+
+保持电源断开，将电源的 **XT30** 插头插入 **PWR IN**。用一根 **XT30（2+2）** 电源信号线连接 **PWR OUT** 和机械臂底座的 1 号电机。
+
+<div className="rebot-power-gallery">
+  <figure className="rebot-power-gallery-item">
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/xt30-input.webp" alt="XT30 电源插头插入 PWR IN" width={1440} height={1080} loading="lazy" />
+  </figure>
+  <figure className="rebot-power-gallery-item">
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/direct-wiring.webp" alt="PCAN、电源和机械臂直接连接泄放模块的完整接线" width={1440} height={1080} loading="lazy" />
+  </figure>
+</div>
+
+  </div>
+</section>
+</div>
+
+</TabItem>
+
+<TabItem value="splitter" label="保留分电板">
+
+<div className="rebot-step-flow">
+<section className="rebot-step-item">
+  <span className="rebot-step-number">1</span>
+  <div className="rebot-step-content">
+    <h4>准备两根电源信号线</h4>
+    <p className="rebot-step-label">第 1 步</p>
+
+准备两根 **XT30（2+2）** 直头转直头线。按上文的标准接法将电源和 USB-CAN 转接器接到分电板，保持断电。如果分电板已直连机械臂，拔下机械臂一端的插头即可复用这根线。
+
+<div align="center">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/straight-cables.webp" alt="两根两端均为 XT30（2+2）直头的电源信号线" width={1440} height={1080} loading="lazy" style={{width: "100%", maxWidth: 560, height: "auto"}} />
+</div>
+
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">2</span>
+  <div className="rebot-step-content">
+    <h4>连接分电板与模块输入端</h4>
+    <p className="rebot-step-label">第 2 步</p>
+
+用第一根线连接分电板的 **XT30（2+2）** 输出口和模块的 **PWR IN / SIG IN**。这根线同时传输电源和 CAN 信号，**CAN IN** 无需再接两根黑线。
+
+<div className="rebot-power-gallery">
+  <figure className="rebot-power-gallery-item">
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/board-input.webp" alt="第一根线插入泄放模块的 PWR IN / SIG IN" width={750} height={563} loading="lazy" />
+  </figure>
+  <figure className="rebot-power-gallery-item">
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/splitter.webp" alt="第一根线的另一端接分电板输出口" width={750} height={563} loading="lazy" />
+  </figure>
+</div>
+
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">3</span>
+  <div className="rebot-step-content">
+    <h4>连接模块输出端与机械臂</h4>
+    <p className="rebot-step-label">第 3 步</p>
+
+用第二根线连接 **PWR OUT** 和机械臂底座的 1 号电机。沿线检查连接顺序是否为 **分电板 → 泄放模块 → 机械臂**。
+
+<div align="center">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/board-wiring.webp" alt="泄放模块接在分电板与机械臂底座之间" width={750} height={563} loading="lazy" style={{width: "100%", maxWidth: 560, height: "auto"}} />
+</div>
+
+  </div>
+</section>
+</div>
+
+</TabItem>
+
+</Tabs>
+
+**上电前检查**：确认电源电压与模块和机械臂匹配，输入、输出方向正确，插头和端子均已固定。确认机械臂底座牢固、周围无障碍物后再接通电源。USB 线的电脑端留到串口绑定时再接。
 
 ## 第二步：写入电机ID及零点
 
@@ -597,19 +735,19 @@ motorbridge-gateway -- --bind 127.0.0.1:9002 --vendor damiao --transport dm-seri
 </details>
 
 <details className="content-details">
-<summary>reBot 在哪里购买？官方淘宝链接是什么？</summary>
+<summary>reBot 在哪里购买？</summary>
 
-- [reBot Arm B601-DM 淘宝套件](https://e.tb.cn/h.RPhIHJUc4p9jhvI?tk=1WACg3iJ5lk)
-- [reBot Arm B601-RS 淘宝套件](https://e.tb.cn/h.RwJvpoc6dx5irCM?tk=cfZGgOx0guz)
+- reBot Arm B601-DM 套件：<ArmPurchaseButtons compact product="B601-DM" tmallUrl="https://e.tb.cn/h.RPhIHJUc4p9jhvI?tk=1WACg3iJ5lk" />
+- reBot Arm B601-RS 套件：<ArmPurchaseButtons compact product="B601-RS" tmallUrl="https://e.tb.cn/h.RwJvpoc6dx5irCM?tk=cfZGgOx0guz" />
 - [海外/美国用户（预售）](https://www.seeedstudio.com/reBot-Arm-B601-DM-Bundle.html)
 - [官方开源仓库（含 BOM、图纸）](https://github.com/Seeed-Projects/reBot-DevArm)
 
 </details>
 
 <details className="content-details">
-<summary>DM/RS机械臂 接电池怎么办？</summary>
+<summary>B601-DM 和 B601-RS 使用电池供电时需要注意什么？</summary>
 
-DM\RS机械臂接电池需要额外的稳压模块以及电路设计，对于电流浪涌和反向电动势，可以购买我们的 [RS 泄放模块](https://www.seeedstudio.com/Rebotic-Bleeder-Module-for-reBot-Arm-B601-RS-p-6987.html) 和 [DM 叠放模块](https://www.seeedstudio.com/Rebotic-Power-Discharge-Module-for-reBot-Arm-B601-DM-p-6988.html)
+使用电池供电时，仍需额外的稳压模块和相应的电路设计。泄放模块用于消耗电机制动时回馈的能量，不能替代稳压模块。请按型号选择 [B601-RS 泄放模块（48 V）](https://www.seeedstudio.com/Rebotic-Bleeder-Module-for-reBot-Arm-B601-RS-p-6987.html)或 [B601-DM 泄放模块（24 V）](https://www.seeedstudio.com/Rebotic-Power-Discharge-Module-for-reBot-Arm-B601-DM-p-6988.html)。接线方法见[连接泄放模块](#discharge-module)。
 
 </details>
 
@@ -789,6 +927,8 @@ DM 版：用 **motorbridge 网页端**连接 USB-CAN → 使能电机 → 写入
 
 <details className="content-details">
 <summary>增加/更换电器件：泄放模块、相机支架、腕部支架通用吗？</summary>
+
+两款机械臂的[泄放模块](#discharge-module)不通用。B601-RS 使用 48 V 版本，B601-DM 使用 24 V 版本。
 
 32×32 UVC 腕部相机支架 DM/RS 通用；RS 与 DM 的 3D 打印件大部分通用但电机侧不通用（灵足 vs 达妙）。Gemini 相机支架需联系客服补发对应型号支架。
 

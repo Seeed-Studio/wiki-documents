@@ -19,7 +19,7 @@ last_update:
   author: Spencer
 tags:
   - mcp
-  - agents
+  - 智能体
 createdAt: '2026-07-31'
 updatedAt: '2026-07-31'
 url: https://wiki.seeedstudio.com/cn/solutions/mcp-face-auth-integration/

@@ -12,7 +12,7 @@ last_update:
   date: 1/19/2025
   author: Kasun Thushara
 createdAt: '2026-01-19'
-updatedAt: '2026-01-20'
+updatedAt: '2026-11-26'
 url: https://wiki.seeedstudio.com/respeaker_xvf3800_xiao_http_audio_stream/
 ---
 

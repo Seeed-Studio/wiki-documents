@@ -12,7 +12,7 @@ last_update:
   date: 05/13/2026
   author: Zeller
 createdAt: '2025-05-15'
-updatedAt: '2026-07-21'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/xiao_nrf54lm20a_pin_multiplexing/
 ---
 
@@ -50,6 +50,10 @@ This tutorial is developed based on the PlatformIO build system and Zephyr RTOS.
 If you are not familiar with creating a project for the XIAO nRF54LM20A under PlatformIO, you can jump to [Getting Sarted With Seeed Studio XIAO nRF54LM20A Sense](https://wiki.seeedstudio.com/xiao_nrf54lm20a_getting_started/)
 
 :::
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf54lm20asense" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 ## Digital
 

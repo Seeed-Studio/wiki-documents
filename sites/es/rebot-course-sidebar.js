@@ -188,6 +188,7 @@ const sidebars = {
           items: [
             { type: 'doc', id: `${P}/es_Paper_Reading_SMOLVLA`, label: 'SmolVLA — Modelos de Visión-Lenguaje-Acción Asequibles' },
             { type: 'doc', id: `${P}/es_Paper_Reading_EVO1`, label: 'Evo-1 — VLA ligero' },
+            { type: 'doc', id: `${P}/es_Paper_Reading_NAT_VLA`, label: 'NAT VLA — Streaming de tokens de acción' },
           ],
         },
         {
@@ -248,6 +249,7 @@ const sidebars = {
             { type: 'doc', id: `${P}/es_Paper_Reading_LONG_WAM`, label: 'Long-WAM — Historial, predicción futura y control' },
             { type: 'doc', id: `${P}/es_Paper_Reading_FLUX3`, label: 'FLUX 3 Action — Predicción conjunta y ejecución eficiente' },
             { type: 'doc', id: `${P}/es_Paper_Reading_COSMOS3`, label: 'Cosmos 3 — Políticas omnimodales de mundo y acción' },
+            { type: 'doc', id: `${P}/es_Paper_Reading_PRAXIS_1`, label: 'Praxis-1 — De preentrenamiento de vídeo a control de robot' },
           ],
         },
         {
@@ -315,6 +317,9 @@ const sidebars = {
         { type: 'doc', id: `${RS}/es_reBot_Arm_B601_RS_isaacsim`, label: 'reBot-RS con Isaac Sim' },
         { type: 'doc', id: `${RS}/es_reBot_Arm_B601_RS_Web_Simulator_Developer_Guide`, label: 'Sistema de control web de reBot-RS: robot real y MuJoCo' },
         { type: 'doc', id: `${RS}/es_reBot_Arm_B601_RS_Agent`, label: 'reBot-RS con Agent Claw' },
+        { type: 'doc', id: `${RS}/es_reBot_Arm_B601_RS_Ping_Pong` },
+        { type: 'doc', id: `${RS}/es_reBot_Arm_B601_RS_Parameter_Identification`, label: 'reBot-RS Identificación de Parámetros y Control de Dinámica' },
+        { type: 'doc', id: `${RS}/es_reBot_Arm_B601_RS_PolicyIK`, label: 'reBot-RS Inverse Kinematics con PolicyIK' },
       ],
     },
   ],
@@ -367,6 +372,8 @@ const sidebars = {
         { type: 'doc', id: `${DM}/es_reBot_Arm_B601_DM_isaacsim`, label: 'reBot-DM con Isaac Sim' },
         { type: 'doc', id: `${DM}/es_reBot_Arm_B601_DM_Web_Simulator_Developer_Guide`, label: 'Sistema de control web de reBot-DM: robot real y MuJoCo' },
         { type: 'doc', id: `${DM}/es_reBot_Arm_B601_DM_Holoscan_Gravity_Compensation` },
+        { type: 'doc', id: `${DM}/es_reBot_Arm_B601_DM_Parameter_Identification`, label: 'reBot-DM Identificación de Parámetros y Control de Dinámica' },
+        { type: 'doc', id: `${DM}/es_reBot_Arm_B601_DM_PolicyIK`, label: 'reBot-DM Inverse Kinematics con PolicyIK' },
       ],
     },
   ],

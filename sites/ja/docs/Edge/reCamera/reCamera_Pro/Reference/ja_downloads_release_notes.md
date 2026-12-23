@@ -1,23 +1,23 @@
 ---
-description: reCamera Pro 向けのすべての公式ダウンロードを 1 か所に集約 — ファームウェアイメージ、書き込みツール、ドライバ、変換ツールキット、開発用リソース。
+description: reCamera Pro の公式ダウンロードを一か所に集約 — ファームウェアイメージ、書き込みツール、ドライバー、変換ツールキット、開発リソース。
 title: ダウンロードとリリースノート
 keywords:
   - reCamera
   - reCamera Pro
-  - download
-  - firmware
+  - ダウンロード
+  - ファームウェア
   - Debian 13
-  - release notes
+  - リリースノート
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_downloads
 sku: 10003420
 sidebar_position: 5
 last_update:
-  date: 09/21/2026
-  author: MOSS
+  date: '2026-12-22'
+  author: Rick
 url: https://wiki.seeedstudio.com/ja/recamera_pro_downloads/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # ダウンロードとリリースノート
@@ -57,7 +57,7 @@ updatedAt: '2026-09-23'
 
 | 項目 | ダウンロード | ガイド |
 | --- | --- | --- |
-| reCamera Pro Development Skill（AI コーディングエージェント向け） | [Seeed-Projects/recamera-pro-development-skill](https://github.com/Seeed-Projects/recamera-pro-development-skill) | [AI コーディングエージェントで開発する](/ja/recamera_pro_development_cpp_skill/) |
+| reCamera Pro Python SDK Skill（AI コーディングエージェント向け） | [Seeed-Studio/recamera-pro-ext-api](https://github.com/Seeed-Studio/recamera-pro-ext-api) | [Skill を使う](/ja/recamera_pro_python_sdk_skill/) |
 | Ultralytics（YOLO→RKNN の直接エクスポート） | Toolkit 環境で `pip install ultralytics` | [モデルの変換と量子化](/ja/recamera_pro_rknn_model_conversion/) |
 | 製品ページ | [reCamera Pro (2GB)](https://www.seeedstudio.com/reCamera-Pro-2GB.html) | — |
 

@@ -11,7 +11,7 @@ last_update:
   date: 7/2/2025
   author: Jason
 createdAt: '2025-07-28'
-updatedAt: '2026-11-25'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/xiao_nrf54l15_sense_pin_multiplexing/
 ---
 
@@ -26,6 +26,10 @@ Based on VS Code, if you want to use the following case on the nRF Connect SDK, 
 [XIAO nRF54L15 Add overlay file and modify conf file](https://wiki.seeedstudio.com/xiao_nrf54l15_sense_getting_started/#/add-overlay-and-modify-the-conf-file/).
 
 :::
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf54l15sense" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 ## Digital
 

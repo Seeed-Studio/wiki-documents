@@ -73,13 +73,13 @@ reComputer R1125-10 は現在、mini-PCIe Zigbee モジュールをサポート�
 - [Sonoff Zigbee 3.0 USB Dongle Plus（ZBDongle-E）](https://www.seeedstudio.com/sonoff-zigbee-usb-dongle-plus-p-5510.html)
 - [reComputer R1100 Getting Started](https://wiki.seeedstudio.com/ja/recomputer_r1100_intro/)
 
-### reComputer ER1124-10 のオンボード Bluetooth を Laird/Ezurio BL654（Nordic nRF52840）モジュールに直接置き換え、外部アンテナに接続できますか？ {#er1124-10-laird-bl654-replacement}
+### reComputer R1124-10 のオンボード Bluetooth を Laird/Ezurio BL654（Nordic nRF52840）モジュールに直接置き換え、外部アンテナに接続できますか？ {#r1124-10-laird-bl654-replacement}
 
-**対象:** reComputer R11xx シリーズ（例：reComputer ER1124-10）。オンボード Bluetooth を Laird/Ezurio BL654 に置き換える、または外部アンテナを使用する必要があるケース
+**対象:** reComputer R11xx シリーズ（例：reComputer R1124-10）。オンボード Bluetooth を Laird/Ezurio BL654 に置き換える、または外部アンテナを使用する必要があるケース
 
 **最終検証日:** 2026-11-01
 
-Laird/Ezurio BL654 は、reComputer ER1124-10 のオンボード Bluetooth を直接置き換えることはできません。そのボードで使用されている Raspberry Pi CM4 には、すでにネイティブに Bluetooth が統合されており、BL654 が CM4 のオンボード Bluetooth を引き継ぐことはできません。BL654 と外部アンテナが必須である場合、BL654 は別体の外付けモジュールとして設計するしかありません。現時点で、Seeed が ER1124-10 向けに検証済みの BL654 外付けモジュールや外部アンテナの互換性ソリューションは存在しないため、Seeed が提供するアップグレードオプションや互換性を保証するものとして扱うことはできません。実装前に、利用可能なボードインターフェース、モジュールの接続方法、ドライバサポート、電源供給およびアンテナレイアウトを確認し、通信および RF の完全な検証を完了する必要があります。
+Laird/Ezurio BL654 は、reComputer R1124-10 のオンボード Bluetooth を直接置き換えることはできません。そのボードで使用されている Raspberry Pi CM4 には、すでにネイティブに Bluetooth が統合されており、BL654 が CM4 のオンボード Bluetooth を引き継ぐことはできません。BL654 と外部アンテナが必須である場合、BL654 は別体の外付けモジュールとして設計するしかありません。現時点で、Seeed が R1124-10 向けに検証済みの BL654 外付けモジュールや外部アンテナの互換性ソリューションは存在しないため、Seeed が提供するアップグレードオプションや互換性を保証するものとして扱うことはできません。実装前に、利用可能なボードインターフェース、モジュールの接続方法、ドライバサポート、電源供給およびアンテナレイアウトを確認し、通信および RF の完全な検証を完了する必要があります。
 
 **参考情報:**
 
@@ -136,13 +136,13 @@ reComputer-R1024 / R1025 には、ユーザーが自分の設計で使用でき�
 
 - [reComputer R1000 Getting Started](https://wiki.seeedstudio.com/ja/recomputer_r/)
 
-### R1025-10 に Seeed PoE アドオンと Seeed SuperCAP UPS Module (LTC3350) を同時に取り付けるスペースはありますか？ {#r1025-10-poe-ups-fit}
+### R1025-10 に Seeed PoE アドオンと UPS Module を同時に取り付けるスペースはありますか？ {#r1025-10-poe-ups-fit}
 
-**対象:** reComputer R10xx シリーズ（例：reComputer R1025-10）。Seeed PoE アドオンと Seeed SuperCAP UPS Module (LTC3350) を同時に取り付ける必要があるケース
+**対象:** reComputer R10xx シリーズ（例：reComputer R1025-10）。Seeed PoE アドオンと UPS Module を同時に取り付ける必要があるケース
 
 **最終検証日:** 2026-11-01
 
-はい、R1025-10 には Seeed PoE アドオンと Seeed SuperCAP UPS Module (LTC3350) を同時に搭載できます。具体的な取り付け方法については、reComputer R1000 組み立てガイドの「assemble-ups-and-poe-module」セクション（https://wiki.seeedstudio.com/ja/recomputer_r1000_assembly_guide/）を参照してください。
+はい、R1025-10 には Seeed PoE アドオンと UPS Module を同時に搭載できます。具体的な取り付け方法については、reComputer R1000 組み立てガイドの「assemble-ups-and-poe-module」セクション（https://wiki.seeedstudio.com/ja/recomputer_r1000_assembly_guide/）を参照してください。
 
 **参考情報:**
 

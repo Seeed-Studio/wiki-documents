@@ -1,0 +1,224 @@
+# 每周根据 gh-pages 上已发布的五语言页面更新 Giscus 重复标题映射。
+# 定时任务只在默认分支 docusaurus-version 上触发。说明见 .github/scripts/giscus/README.md。
+
+name: Update Giscus mapping
+
+on:
+  schedule:
+    # Monday 02:17 UTC / 北京时间 10:17
+    - cron: "17 2 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "只生成摘要，不创建或更新 PR"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  discussions: read
+
+concurrency:
+  group: giscus-mapping-update
+  cancel-in-progress: false
+
+jobs:
+  update-mapping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          ref: docusaurus-version
+          fetch-depth: 1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test mapping guard
+        run: node --test .github/scripts/giscus/guard-giscus-dup.test.mjs
+
+      - name: Fetch published HTML from gh-pages
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          set -euo pipefail
+          rm -rf build
+          git clone --depth 1 --filter=blob:none --sparse --branch gh-pages \
+            "https://github.com/${GITHUB_REPOSITORY}.git" build
+          git -C build sparse-checkout set --no-cone '**/*.html' '**/sitemap*.xml'
+          test -s build/sitemap.xml
+          test -s build/cn/sitemap.xml
+          test -s build/ja/sitemap.xml
+          test -s build/es/sitemap.xml
+          test -s build/pt-br/sitemap.xml
+          test -s build/index.html
+          test -s build/cn/index.html
+          test -s build/ja/index.html
+          test -s build/es/index.html
+          test -s build/pt-br/index.html
+
+      - name: Generate preview mapping
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p tmp
+          node .github/scripts/giscus/gen-giscus-dup.mjs \
+            --build-dir build \
+            --out tmp/giscus-dup.preview.json \
+            --scan-out tmp/giscus-scan.json
+          test -s tmp/giscus-dup.preview.json
+          test -s tmp/giscus-scan.json
+
+      - name: Keep risky historical mappings
+        id: guard
+        run: |
+          set -euo pipefail
+          node .github/scripts/giscus/guard-giscus-dup.mjs \
+            --base src/utils/giscus-dup.json \
+            --preview tmp/giscus-dup.preview.json \
+            --scan tmp/giscus-scan.json \
+            --build-dir build \
+            --out src/utils/giscus-dup.json \
+            --summary tmp/giscus-summary.json \
+            --markdown tmp/giscus-summary.md
+
+      - name: Upload mapping summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: giscus-mapping-summary
+          path: |
+            tmp/giscus-summary.md
+            tmp/giscus-summary.json
+          if-no-files-found: ignore
+
+      - name: Commit mapping branch
+        id: commit
+        if: success() && steps.guard.outputs.changed == 'true' && github.event.inputs.dry_run != 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- src/utils/giscus-dup.json; then
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            echo "ensure_pr=false" >> "$GITHUB_OUTPUT"
+            echo "Mapping file has no diff."
+            exit 0
+          fi
+
+          if git ls-remote --exit-code --heads origin giscus-mapping-update >/dev/null 2>&1; then
+            git fetch --depth 1 origin giscus-mapping-update
+            if git cat-file -e FETCH_HEAD:src/utils/giscus-dup.json 2>/dev/null; then
+              git show FETCH_HEAD:src/utils/giscus-dup.json > tmp/giscus-dup.remote.json
+              if node --input-type=module -e "
+                import fs from 'fs';
+                const norm = (file) => {
+                  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+                  delete data.generatedAt;
+                  data.usePathnameTerm = [...data.usePathnameTerm].sort();
+                  data.report = [...data.report].map((group) => ({
+                    title: group.title,
+                    keepPathname: group.keepPathname,
+                    pages: [...(group.pages || [])].sort(),
+                    others: [...(group.others || [])].sort(),
+                  })).sort((a, b) => String(a.title).localeCompare(String(b.title)));
+                  return JSON.stringify(data);
+                };
+                process.exit(norm('src/utils/giscus-dup.json') === norm('tmp/giscus-dup.remote.json') ? 0 : 1);
+              "; then
+                owner="${GITHUB_REPOSITORY%%/*}"
+                repo="${GITHUB_REPOSITORY#*/}"
+                curl -fsS \
+                  -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+                  -H "Accept: application/vnd.github+json" \
+                  -H "X-GitHub-Api-Version: 2022-11-28" \
+                  "https://api.github.com/repos/${owner}/${repo}/pulls?state=open&base=docusaurus-version&head=${owner}:giscus-mapping-update" \
+                  -o tmp/giscus-open-prs.json
+                open_count=$(node --input-type=module -e "import fs from 'fs'; const data = JSON.parse(fs.readFileSync('tmp/giscus-open-prs.json', 'utf8')); if (!Array.isArray(data)) process.exit(2); console.log(data.length);")
+                echo "pushed=false" >> "$GITHUB_OUTPUT"
+                if [ "$open_count" = "0" ]; then
+                  echo "ensure_pr=true" >> "$GITHUB_OUTPUT"
+                  echo "Maintenance branch already has the mapping, but no open PR exists."
+                else
+                  echo "ensure_pr=false" >> "$GITHUB_OUTPUT"
+                  echo "Open maintenance PR already matches the mapping."
+                fi
+                exit 0
+              fi
+            fi
+          fi
+          echo "ensure_pr=false" >> "$GITHUB_OUTPUT"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B giscus-mapping-update
+          git add -- src/utils/giscus-dup.json
+          git commit -m "更新 Giscus 重复标题映射" -m "按已发布的五语言页面合并安全的映射变化，并保留可能影响历史评论的旧归属。"
+
+          if git ls-remote --exit-code --heads origin giscus-mapping-update >/dev/null 2>&1; then
+            git fetch origin giscus-mapping-update
+            git push --force-with-lease=refs/heads/giscus-mapping-update:refs/remotes/origin/giscus-mapping-update \
+              origin HEAD:giscus-mapping-update
+          else
+            git push -u origin HEAD:giscus-mapping-update
+          fi
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Create or update pull request
+        if: success() && (steps.commit.outputs.pushed == 'true' || steps.commit.outputs.ensure_pr == 'true')
+        uses: actions/github-script@v7
+        env:
+          ENSURE_PR: ${{ steps.commit.outputs.ensure_pr }}
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const head = 'giscus-mapping-update';
+            const base = 'docusaurus-version';
+            const ensureOnly = process.env.ENSURE_PR === 'true';
+            const title = '更新 Giscus 评论区映射';
+            let body = fs.readFileSync('tmp/giscus-summary.md', 'utf8');
+            body += [
+              '',
+              '---',
+              '此 PR 由 Update Giscus mapping 工作流维护，只改 `giscus-mapping-update` 分支。',
+              '请人工审核后合并。工作流不会自动合并，也不会推送 `docusaurus-version`。',
+              'GITHUB_TOKEN 创建或更新 PR 后，pull_request 工作流会等待批准。请在 PR 上选择 Approve workflows to run，再运行 Deploy to GitHub Pages 等检查。',
+              '未自动应用的风险条目仍保持旧映射。',
+              ''
+            ].join('\n');
+            if (body.length > 60000) body = `${body.slice(0, 60000)}\n\n（摘要已截断）\n`;
+
+            const list = await github.rest.pulls.list({
+              owner,
+              repo,
+              state: 'open',
+              head: `${owner}:${head}`,
+              base
+            });
+            if (list.data.length > 0) {
+              const pr = list.data[0];
+              if (ensureOnly) {
+                core.info(`Open PR #${pr.number} already matches the mapping; leave it unchanged.`);
+                return;
+              }
+              await github.rest.pulls.update({ owner, repo, pull_number: pr.number, title, body });
+              core.info(`Updated PR #${pr.number}`);
+            } else {
+              const pr = await github.rest.pulls.create({
+                owner,
+                repo,
+                title,
+                head,
+                base,
+                body,
+                maintainer_can_modify: true
+              });
+              core.info(`Created PR #${pr.data.number}`);
+            }

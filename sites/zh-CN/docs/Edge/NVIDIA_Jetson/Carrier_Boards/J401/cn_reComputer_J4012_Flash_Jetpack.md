@@ -10,7 +10,7 @@ last_update:
   date: 6/12/2024
   author: Lakshantha/Youjiang
 createdAt: '2023-03-02'
-updatedAt: '2026-09-28'
+updatedAt: '2026-11-04'
 url: https://wiki.seeedstudio.com/cn/reComputer_J4012_Flash_Jetpack/
 ---
 
@@ -25,12 +25,12 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
             <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
 </a></div>
 
-J401 载板是一款功能强大的扩展板，支持 NVIDIA Jetson Orin NX/Nano 模组。它具有 1 个 GbE 接口、1 个用于数据传输的 CAN 接口、用于 SSD 的 M.2 Key M、用于 WiFi/BlueTooth 的 M.2 Key E、2 路 CSI 和 1 个用于高质量视频采集与显示的 HDMI。它还包含 4 个 USB 3.2 接口、风扇、RTC，以及灵活的 9-19V 电源输入。所有这些使其在构建强大的 AI 应用时，能够可靠地应用于各种工业自动化系统。
+J401 载板是一款功能强大的扩展板，支持 NVIDIA Jetson Orin NX/Nano 模块。它具有 1 个 GbE 接口、1 个用于数据传输的 CAN 接口、用于 SSD 的 M.2 Key M、用于 WiFi/蓝牙的 M.2 Key E、2 路 CSI 和 1 个 HDMI 接口，用于高质量视频采集和显示。它还包含 4 个 USB 3.2 接口、风扇、RTC，以及灵活的 9-19V 电源输入。所有这些使其在构建强大的 AI 应用时，可可靠地应用于各种工业自动化系统。
 
 ## 特性
 
-- **卓越性能载板：** 支持 NVIDIA Jetson Orin NX/Nano 模组，利用强大的计算能力轻松应对艰巨任务
-- **多样化连接：** 提供 1 个千兆以太网接口用于网络连接、4 个 USB 3.2 Type-A（10Gbps）接口、1 个 USB2.0 Type-C 接口、1 个用于高速数据传输的 CAN 接口
+- **卓越性能载板：** 支持 NVIDIA Jetson Orin NX/Nano 模块，利用强大的计算能力轻松应对艰巨任务
+- **多样化连接：** 提供 1 个千兆以太网接口用于网络连接、4 个 USB 3.2 Type-A（10Gbps）接口、1 个 USB2.0 Type-C 接口、1 个 CAN 接口用于高速数据传输
 - **灵活的存储和无线扩展：** 搭载 1 个 M.2 Key M 2280 和 1 个 M.2 Key E 插槽，提供充足空间以灵活扩展存储和无线连接
 - **支持高级外设：** 集成 2 个 15 针 CSI 摄像头接口、1 个 HDMI 2.1、1 个风扇、1 个 RTC，可连接多种外设
 - **宽范围输入电压：** 支持 9-19V 直流电，为电源选择提供灵活性
@@ -49,7 +49,7 @@ J401 载板是一款功能强大的扩展板，支持 NVIDIA Jetson Orin NX/Nano
   </thead>
   <tbody>
     <tr>
-      <td>模组</td>
+      <td>模块</td>
       <td>Jetson Orin Nano 4GB</td>
       <td>Jetson Orin Nano 8GB</td>
       <td>Jetson Orin NX 8GB</td>
@@ -114,7 +114,7 @@ J401 载板是一款功能强大的扩展板，支持 NVIDIA Jetson Orin NX/Nano
     </tr>
     <tr>
       <td>视频编码器</td>
-      <td colSpan={2}>由 1-2 个 CPU 核心支持的 1080p30</td>
+      <td colSpan={2}>由 1-2 个 CPU 核心支持 1080p30</td>
       <td colSpan={2}>1x 4K60（H.265）| 3x 4K30（H.265）<br />6x 1080p60（H.265）| 12x 1080p30（H.265）</td>
     </tr>
     <tr>
@@ -148,7 +148,7 @@ J401 载板是一款功能强大的扩展板，支持 NVIDIA Jetson Orin NX/Nano
     </tr>
     <tr>
       <td>风扇</td>
-      <td colSpan={4}>1* 4 针风扇连接器（5V PWM）</td>
+      <td colSpan={4}>1* 4 针风扇接口（5V PWM）</td>
     </tr>
     <tr>
       <td>CAN</td>
@@ -189,16 +189,16 @@ J401 载板是一款功能强大的扩展板，支持 NVIDIA Jetson Orin NX/Nano
 
 在这里，我们将向你展示如何将 [Jetpack](https://developer.nvidia.com/embedded/jetpack) 刷写到连接在 reComputer J4012/ J4011/ J3010 和 J3011 上的 NVMe SSD。所有这些设备内部都搭载 J401 载板，刷写流程对所有设备都是相同的。
 
-reComputer J40/ J30 系列在随附的 NVMe SSD 上预装了 JetPack 5.1.3，因此你不需要重新刷写。不过，如果你想重新刷写 JetPack，可以按照本指南进行操作。
+reComputer J40/ J30 系列在随附的 NVMe SSD 上预装了 JetPack 5.1.3，因此你不需要重新刷写。不过，如果你想使用 JetPack 重新刷写，可以按照本指南进行操作。
 
-### 支持的模组
+### 支持的模块
 
 - [NVIDIA® Jetson Orin™ Nano Module 4GB](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-4GB-Module-p-5554.html)
 - [NVIDIA® Jetson Orin™ Nano Module 8GB](https://www.seeedstudio.com/NVIDIA-JETSON-ORIN-NANO-8GB-Module-p-5552.html)
 - [NVIDIA® Jetson Orin™ NX Module 8GB](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-8GB-p-5523.html)
 - [NVIDIA® Jetson Orin™ NX Module 16GB](https://www.seeedstudio.com/NVIDIA-Jetson-Orin-NX-Module-16GB-p-5524.html)
 
-### 前置条件
+### 前提条件
 
 - Ubuntu 主机电脑
 - reComputer J4012/ J4011/ J3010 或 J3011
@@ -244,17 +244,17 @@ reComputer J40/ J30 系列在随附的 NVMe SSD 上预装了 JetPack 5.1.3，因
   </tbody>
 </table>
 
-<p><strong>Note:</strong> 对于 JetPack 7.2，Ubuntu 24.04 仅支持刷写和目标端组件安装。如果你需要主机端开发组件，请使用 Ubuntu 20.04 或 22.04。</p>
+<p><strong>注意：</strong> 对于 JetPack 7.2，Ubuntu 24.04 仅支持刷写和目标端组件安装。如果你需要主机开发组件，请使用 Ubuntu 20.04 或 22.04。</p>
 
 :::
 
-:::tip 使用 Windows 刷机？试试 Seeed Jetson DevelopTool
+:::tip 从 Windows 刷写？请使用 Seeed Jetson DevelopTool
 
-手动刷写流程需要 **Ubuntu** 主机电脑。如果你使用的是 **Windows** 电脑，可以使用 [**Seeed Jetson DevelopTool**](/jetson_developtool_overview/)，这是一款支持 **Windows 主机** 的一体化 GUI 工具，无需输入命令，一键即可傻瓜式完成刷机。
+手动刷写流程需要一台 **Ubuntu** 主机电脑。如果你要从 **Windows** 电脑进行刷写，请使用 [**Seeed Jetson DevelopTool**](/cn/jetson_developtool_overview/)——我们的一体化 GUI 工具，支持 **Windows 主机**，无需任何命令即可通过一键刷写（Flash Center）轻松完成。
 
-- [Seeed Jetson DevelopTool 概览](/jetson_developtool_overview/)
-- [安装（Ubuntu / Windows）](/jetson_developtool_installation/)
-- [使用 Flash Center 刷写固件](/jetson_developtool_flash_firmware/)
+- [Seeed Jetson DevelopTool 概览](/cn/jetson_developtool_overview/)
+- [安装（Ubuntu / Windows）](/cn/jetson_developtool_installation/)
+- [使用 Flash Center 刷写固件](/cn/jetson_developtool_flash_firmware/)
 
 :::
 
@@ -273,7 +273,7 @@ reComputer J40/ J30 系列在随附的 NVMe SSD 上预装了 JetPack 5.1.3，因
 
 <summary> 分步说明 </summary>
 
-**步骤 1.** 使用跳线将 **FC REC** 引脚和 **GND** 引脚连接起来。
+**步骤 1.** 使用一根跳线将 **FC REC** 引脚和 **GND** 引脚连接起来。
 
 <table align="center">
 <thead>
@@ -326,11 +326,11 @@ reComputer J40/ J30 系列在随附的 NVMe SSD 上预装了 JetPack 5.1.3，因
 </tbody>
 </table>
 
-**步骤 2.** 将电源适配器附带的电源线连接到 reComputer 以其上电，并使用 USB Type-C 数据传输线将该板连接到 Ubuntu 主机 PC
+**步骤 2.** 将电源适配器附带的电源线连接到 reComputer 以其上电，并使用 USB Type-C 数据传输线将开发板与 Ubuntu 主机 PC 连接
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/2.png"/></div>
 
-**步骤 3.** 在 Linux 主机 PC 上打开一个终端窗口并输入命令 `lsusb`。如果根据你使用的 Jetson SoM，返回的内容中包含以下输出之一，则说明该板已进入强制恢复模式。
+**步骤 3.** 在 Linux 主机 PC 上打开一个终端窗口并输入命令 `lsusb`。如果返回的内容中根据你使用的 Jetson SoM 出现以下输出之一，则说明开发板已进入强制恢复模式。
 
 - 对于 Orin NX 16GB：**0955:7323 NVidia Corp**
 - 对于 Orin NX 8GB：**0955:7423 NVidia Corp**
@@ -362,15 +362,15 @@ wget -O ./flashing.sh https://files.seeedstudio.com/OSHW_Jetson/flashing.sh  && 
 </div>
 
 :::caution
-免责声明：一键刷机脚本旨在让 JetPack 刷机更快捷。目前版本为测试版，可能存在许多问题，敬请谅解。如果出现刷机问题，请按照下方的 `Flash The Device Step by Step` 操作，并在我们的 [Discord Jetson channel](https://discord.com/channels/862602258452578314/930732339624026152) 中反馈。我们会及时修复这些问题，并在不久的将来改进此功能。
+Disclaimer: The one-click flashing script aims to make jetpack flashing quicker. The current version is a beta one and may have many problems. We hope for your understanding. If there are flashing issues, follow the `Flash The Device Step by Step` below and give feedback in our [Discord Jetson channel](https://discord.com/channels/862602258452578314/930732339624026152). We'll fix them promptly and improve this function in the near future.
 :::
 
 </details> -->
 
-### 按步骤为设备刷机
+### 按步骤刷写设备
 
 :::note
-在进行刷机之前，需要注意 Jetson Orin NX 模组仅支持 JetPack 5.1 及以上版本，而 Jetson Orin Nano 模组仅支持 JetPack 5.1.1 及以上版本。
+在进行刷写之前，需要注意 Jetson Orin NX 模组仅支持 JetPack 5.1 及以上版本，而 Jetson Orin Nano 模组仅支持 JetPack 5.1.1 及以上版本。
 :::
 
 首先，在刷写 JetPack 之前，请在 Ubuntu 主机 PC 上安装以下所需依赖。
@@ -384,10 +384,12 @@ sudo apt install qemu-user-static sshpass abootimg nfs-kernel-server libxml2-uti
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+{/* Legacy DRAM PCN notice, retained for reference.
 :::caution
-NVIDIA 已更新其模组中使用的 DRAM。为确保与新模组兼容，我们相应地更新了 JetPack。目前稳定且受支持的版本是 `JetPack 5.1.3`。
-如果你模组上的 DRAM 来自 `Hynix`（可通过芯片封装上的标记识别），建议刷写 `JetPack 5.1.3`。
+NVIDIA has updated the DRAM used in its modules. To ensure compatibility with the new modules, we have updated JetPack accordingly. The currently stable and supported version is `JetPack 5.1.3`.
+If the DRAM on your module is from `Hynix` (this can be identified from the markings on the chip package), it is recommended to flash `JetPack 5.1.3`.
 :::
+*/}
 
 <Tabs>
 <TabItem value="JP5.1.1" label="JP5.1.1">
@@ -398,7 +400,7 @@ NVIDIA 已更新其模组中使用的 DRAM。为确保与新模组兼容，我�
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
 
-**步骤 2：** 通过进入包含这些文件的文件夹，解压 **Jetson_Linux_R35.3.1_aarch64** 和 **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64**，应用更改并安装必要的前置依赖
+**步骤 2：** 通过导航到包含这些文件的文件夹，解压 **Jetson_Linux_R35.3.1_aarch64** 和 **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64**，应用更改并安装必要的前置依赖
 
 ```sh
 tar xf Jetson_Linux_R35.3.1_aarch64
@@ -428,14 +430,14 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
   --showlogs --network usb0 p3509-a02+p3767-0000 internal
 ```
 
-如果刷机过程成功，你将看到如下输出
+如果刷写过程成功，你将看到如下输出
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
 
 现在，你可以将鼠标、键盘和显示器连接到 Jetson 设备上。它已经可以使用了！
 
 :::tip
-如果你的 Jetson 设备打开桌面花费时间较长，请重新连接电源。
+如果你的 Jetson 设备打开桌面花费的时间较长，请重新连接电源。
 :::
 
 **步骤 5（可选）：** 安装 Nvidia Jetpack SDK
@@ -457,7 +459,7 @@ sudo apt install nvidia-jetpack
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
 
-**步骤 2：** 通过进入包含这些文件的文件夹，解压 **Jetson_Linux_R35.4.1_aarch64** 和 **Tegra_Linux_Sample-Root-Filesystem_R35.4.1_aarch64**，应用更改并安装必要的前置依赖
+**步骤 2：** 通过导航到包含这些文件的文件夹，解压 **Jetson_Linux_R35.4.1_aarch64** 和 **Tegra_Linux_Sample-Root-Filesystem_R35.4.1_aarch64**，应用更改并安装必要的前置依赖
 
 ```sh
 tar xf Jetson_Linux_R35.4.1_aarch64.tbz2
@@ -467,9 +469,9 @@ sudo ./apply_binaries.sh
 sudo ./tools/l4t_flash_prerequisites.sh
 ```
 
-现在我们需要应用来自 NVIDIA 的一个补丁，该补丁是 JP5.1.2 所必需的，相关说明见官方 NVIDIA JetPack 发行说明第 4.2.3 节[此处](https://docs.nvidia.com/jetson/archives/r35.4.1/ReleaseNotes/Jetson_Linux_Release_Notes_r35.4.1.pdf)。
+现在我们需要应用来自 NVIDIA 的一个补丁，该补丁是 JP5.1.2 所必需的，并在官方 NVIDIA JetPack 发行说明的 4.2.3 节[此处](https://docs.nvidia.com/jetson/archives/r35.4.1/ReleaseNotes/Jetson_Linux_Release_Notes_r35.4.1.pdf)进行了说明。
 
-**步骤 3：** 进入以下目录
+**步骤 3：** 导航到以下目录
 
 ```sh
 cd Linux_for_Tegra/bootloader/t186ref/BCT
@@ -485,7 +487,7 @@ tfc {
     };
 ```
 
-**步骤 5（可选）：** 进入 **"Linux_for_Tegra"** 目录，并输入以下命令来配置你的用户名、密码和主机名，这样在设备完成启动后就不需要进入 Ubuntu 安装向导
+**步骤 5（可选）：** 导航到 **"Linux_for_Tegra"** 目录，并输入以下命令来配置你的用户名、密码和主机名，这样在设备完成启动后就不需要进入 Ubuntu 安装向导
 
 ```sh
 cd Linux_for_Tegra
@@ -507,14 +509,14 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1   -c t
 
 ```
 
-如果刷机过程成功，你将看到如下输出
+如果刷写过程成功，你将看到如下输出
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
 
 现在，你可以将鼠标、键盘和显示器连接到 Jetson 设备上。它已经可以使用了！
 
 :::tip
-如果你的 Jetson 设备打开桌面花费时间较长，请重新连接电源。
+如果你的 Jetson 设备打开桌面花费的时间较长，请重新连接电源。
 :::
 
 **步骤 7（可选）：** 安装 Nvidia Jetpack SDK
@@ -532,7 +534,7 @@ sudo apt install nvidia-jetpack
 
 这里我们将在 reComputer 上安装 Jetpack 5.1.3。
 
-**步骤 1：** 将与你所使用 Jetson 模组对应的系统镜像下载到 Ubuntu PC：
+**步骤 1：** 将与你所使用的 Jetson 模组对应的系统镜像下载到你的 Ubuntu PC：
 
 <div class="table-center">
 <table style={{textAlign: 'center'}}>
@@ -554,14 +556,14 @@ sudo apt install nvidia-jetpack
     <tr>
       <td>Orin NX 8GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EcAN8eoa1m1MvKCN4p4VkMIBMZWuIj4OFrcH4uUx0Amxvg?e=Re90iJ" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EcAN8eoa1m1MvKCN4p4VkMIBMZWuIj4OFrcH4uUx0Amxvg?e=Re90iJ" target="_blank" rel="noopener noreferrer">下载</a>
       </td>
       <td>4FDD5F05EE83F425AD1D8E2768BDF35FA68D3F1143B09C2FB9537CBFD1A9D5EC</td>
     </tr>
     <tr>
       <td>Orin Nano 8GB</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZnkTHuxWIxHtwNs5mzjnPIBiFuB-Ym8zYVJb13Cnl0uqg?e=2U9i4S" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZnkTHuxWIxHtwNs5mzjnPIBiFuB-Ym8zYVJb13Cnl0uqg?e=2U9i4S" target="_blank" rel="noopener noreferrer">下载</a>
       </td>
       <td>6A002620B6E40673A39710F0ECC1C56CB5750480B799F97BB7DE4A5B6F49C527</td>
     </tr>
@@ -790,7 +792,7 @@ cd mfi_xxxx
 sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --network usb0  --showlogs
 ```
 
-如果烧录过程成功，您将看到如下输出
+如果烧录过程成功，你将看到如下输出
 
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
 
@@ -803,7 +805,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
 
 :::info
-请根据您的需求完成 **System Configuration**。
+请根据你的需求完成 **System Configuration**。
 :::
 
 </TabItem>
@@ -813,11 +815,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 这里我们将使用 NVIDIA L4T 36.4.3 在 reComputer 上安装 Jetpack 6.2
 
 :::danger
-如果你正在使用 **Orin NX 16GB/8GB** 模块，**请不要启用 MAXN SUPER 模式**。
+如果你使用的是 **Orin NX 16GB/8GB** 模块，**请不要启用 MAXN SUPER 模式**。
 reComputer J401 载板的散热能力不足以支持该模式，强行启用可能会对模块造成永久性损坏。
 :::
 
-**步骤 1：** 将与你所使用 Jetson 模块对应的系统镜像下载到 Ubuntu 电脑：
+**步骤 1：** 将与你所使用 Jetson 模块对应的系统镜像下载到 Ubuntu PC：
 
 <div class="table-center">
 <table style={{textAlign: 'center'}}>
@@ -895,7 +897,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 烧录命令可能会运行 2-10 分钟。
 :::
 
-**步骤 4：** 使用板载 HDMI 接口将 J401 连接到显示器，并完成初始配置设置：
+**步骤 4：** 使用板载的 HDMI 接口将 J401 连接到显示器，并完成初始配置设置：
 
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
 
@@ -910,11 +912,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 这里我们将使用 NVIDIA L4T 39.2.0 在 reComputer Classic 系列上安装 JetPack 7.2。
 
 :::danger
-如果你正在使用 **Orin NX 16GB/8GB** 模块，**请不要启用 MAXN SUPER 模式**。
+如果你使用的是 **Orin NX 16GB/8GB** 模块，**请不要启用 MAXN SUPER 模式**。
 reComputer J401 载板的散热能力不足以支持该模式，强行启用可能会对模块造成永久性损坏。
 :::
 
-**步骤 1：** 将与你所使用 Jetson 模块对应的系统镜像下载到 Ubuntu 电脑：
+**步骤 1：** 将与你所使用 Jetson 模块对应的系统镜像下载到 Ubuntu PC：
 
 <div class="table-center">
 <table style={{textAlign: 'center'}}>
@@ -987,7 +989,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 烧录命令可能会运行 2-10 分钟。
 :::
 
-**步骤 4：** 使用板载 HDMI 接口将 J401 连接到显示器，并完成初始配置设置：
+**步骤 4：** 使用板载的 HDMI 接口将 J401 连接到显示器，并完成初始配置设置：
 
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
 
@@ -1008,7 +1010,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 - [reComputer J30/J40 原理图](https://files.seeedstudio.com/wiki/J401/reComputer_J401_SCH_V1.0.pdf)
 - [reComputer J30/J40 3D 文件](https://files.seeedstudio.com/wiki/reComputer-J4012/reComputer-J4012.stp)
 - [Seeed Jetson 系列目录](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-NVIDIA_Jetson_Catalog_V1.4.pdf)
-- [Seeed Studio Edge AI 成功案例](https://www.seeedstudio.com/blog/wp-content/uploads/2023/07/Seeed_NVIDIA_Jetson_Success_Cases_and_Examples.pdf)
+- [Seeed Studio 边缘 AI 成功案例](https://www.seeedstudio.com/blog/wp-content/uploads/2023/07/Seeed_NVIDIA_Jetson_Success_Cases_and_Examples.pdf)
 - [Seeed Jetson 系列对比](https://www.seeedstudio.com/blog/nvidia-jetson-comparison-nano-tx2-nx-xavier-nx-agx-orin/)
 - [Seeed Jetson 设备一览](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-Jetson-one-pager.pdf)
 - [Jetson 示例](https://github.com/Seeed-Projects/jetson-examples)
@@ -1023,7 +1025,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 ## 技术支持与产品讨论
 
-感谢你选择我们的产品！我们将为你提供多种支持，确保你在使用我们产品的过程中尽可能顺利。我们提供多种沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们将为您提供多种支持，确保您在使用我们产品的过程中尽可能顺畅。我们提供多种沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

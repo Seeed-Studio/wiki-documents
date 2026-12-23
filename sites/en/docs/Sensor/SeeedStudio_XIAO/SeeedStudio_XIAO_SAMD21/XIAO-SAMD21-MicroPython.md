@@ -9,7 +9,7 @@ last_update:
   date: 1/11/2023
   author: shuxu hu
 createdAt: '2023-01-16'
-updatedAt: '2026-09-21'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/XIAO-SAMD21-MicroPython/
 ---
 
@@ -85,6 +85,11 @@ It is also possible to [compile your own firmware](https://wiki.seeedstudio.com/
 ## Software Development
 
 ### SEEED XIAO SAMD21 Series pin assignment table
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=samd21" target="_blank" rel="noopener noreferrer">Explore XIAO SAMD21 Interactive Pinout</a>
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=samd21plus" target="_blank" rel="noopener noreferrer">Explore XIAO SAMD21 Plus Interactive Pinout</a>
+</div>
 
 | MicroPython Pin Name | XIAO SAMD21 GPIO (ID) | XIAO SAMD21 Plus GPIO (ID) | IRQ SAMD21 / Plus | ADC | Function |
 | :--- | :---: | :---: | :---: | :---: | :--- |

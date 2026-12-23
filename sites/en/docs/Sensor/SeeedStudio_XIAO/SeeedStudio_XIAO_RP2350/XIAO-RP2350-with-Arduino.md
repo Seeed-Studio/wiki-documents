@@ -8,7 +8,7 @@ last_update:
   date: 05/27/2026
   author: Carla
 createdAt: '2024-10-30'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/xiao_rp2350_arduino/
 ---
 import Tabs from '@theme/Tabs';
@@ -90,6 +90,10 @@ The Seeed Studio XIAO RP2350 board now supports programming via Arduino, thanks 
 </table>
 
 ## Hardware Overview
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=rp2350" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 ### Front
 

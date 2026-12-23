@@ -1,6 +1,6 @@
 ---
-description: Desenvolva pipelines de captura de câmera, captura e reprodução de áudio, inferência RKNN e streaming RTSP em seus próprios aplicativos reCamera Pro.
-title: Desenvolvimento de Câmera, Áudio e Inferência
+description: Desenvolva pipelines de captura de câmera, captura e reprodução de áudio, inferência RKNN e transmissão RTSP em seus próprios aplicativos reCamera Pro.
+title: Desenvolvimento de câmera, áudio e inferência
 keywords:
   - reCamera
   - reCamera Pro
@@ -9,17 +9,17 @@ keywords:
   - RKNN
   - ALSA
   - RTSP
-  - Edge AI
+  - IA na borda
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_media_dev
 sku: 10003420
 sidebar_position: 5
 last_update:
-  date: 09/21/2026
-  author: MOSS
+  date: '2026-12-22'
+  author: yylin
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_media_dev/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # Desenvolvimento de Câmera, Áudio e Inferência
@@ -96,7 +96,7 @@ O controle de volume e a listagem de dispositivos (`aplay -l`, `amixer`) são de
 - Faça o link contra um RKNN Runtime compatível com a placa e use o runtime já instalado no dispositivo — seu aplicativo não deve substituí-lo
 - Uma conversão de modelo bem-sucedida não garante inferência correta: compare a saída numérica RKNN com o modelo ONNX de origem e mantenha o pré-processamento explícito
 
-A conversão de modelo a partir de ONNX (incluindo quantização FP16 e INT8 com imagens de calibração) é abordada em [Desenvolver com Agentes de Codificação de IA](/pt-br/recamera_pro_development_cpp_skill/) e na seção de implantação de modelos deste wiki.
+A conversão de modelo a partir de ONNX (incluindo quantização FP16 e INT8 com imagens de calibração) é abordada em [Usar a Skill (Python SDK)](/pt-br/recamera_pro_python_sdk_skill/) e na seção de implantação de modelos deste wiki.
 
 ## Saída de Vídeo RTSP
 

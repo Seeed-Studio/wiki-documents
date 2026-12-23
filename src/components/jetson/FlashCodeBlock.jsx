@@ -25,6 +25,18 @@ import { getL4TData } from '@site/src/components/jetson/DownloadLink';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 const RUGGED_PRODUCTS = ['j4012rugged', 'j3011rugged'];
+const J601_PRODUCTS = {
+  j6015robotics: {
+    module: 'AGX Thor T5000',
+    board: 'recomputer-thor-carrier-j6015',
+    recoveryId: '0955:7026',
+  },
+  j6014robotics: {
+    module: 'AGX Thor T4000',
+    board: 'recomputer-thor-carrier-j6014',
+    recoveryId: '0955:7226',
+  },
+};
 
 const normalizeLang = (lang = 'en') => {
   const l = String(lang).toLowerCase();
@@ -210,7 +222,49 @@ const content = {
     buttonAboutReset: "button about RESET",
     pinLayout: "Pin layout",
     lsusbResult: "lsusb result",
-    jetsonFirstBoot: "Jetson first boot configuration"
+    jetsonFirstBoot: "Jetson first boot configuration",
+
+    // J601
+    j601CarrierBefore: "J601 carrier board with an NVIDIA Jetson ",
+    j601CarrierAfter: " module and suitable cooling",
+    j601NvmeSsd: "NVMe M.2 2280 SSD installed in the Key M slot",
+    j601PowerSupply: "19–48 V DC power supply connected through XT30",
+    j601UbuntuHostDetail: ": physical Ubuntu 22.04 or 24.04 PC with at least 220 GB of free storage",
+    j601FirstBootPeripherals: "HDMI display, keyboard, and mouse for first boot",
+    j601DevelopToolBefore: "For software flashing with Seeed Jetson DevelopTool, follow the ",
+    j601GettingStartedGuide: "J601 getting started guide",
+    j601GettingStartedFlashHref: "/jetson/recomputer_robotics_j601/getting_started/#flash-jetpack",
+    j601DevelopToolMid: " or watch the ",
+    j601FlashingTutorial: "flashing tutorial",
+    j601DevelopToolAfter: ".",
+    j601EraseWarning:
+      "Flashing erases data on the target NVMe SSD. Back up important data before starting, and keep power and USB connected until flashing completes.",
+    j601RecoveryStep1Before: "With the board powered off, connect the host PC to the ",
+    j601RecoveryPortJ4: "USB 3.0 Type-C recovery/flashing port (J4)",
+    j601RecoveryStep1After: ". The USB 2.0 Type-C debug port (J3) is a separate connector.",
+    j601RecoveryStep2Before: "Press and hold ",
+    j601RecoveryStep2After: ".",
+    j601RecoveryStep3: "Connect the 19–48 V DC power supply through XT30.",
+    j601RecoveryStep4Before: "Release ",
+    j601RecoveryStep4After: " after two seconds.",
+    j601RecoveryPortAlt: "J601 USB-C flashing port and recovery button connections",
+    j601LsusbAlt: "Ubuntu host lsusb output while a J601 is in Force Recovery Mode",
+    j601RecoveryMissingId:
+      "If the expected ID is missing, check the data cable and recovery port, then repeat the recovery sequence before continuing.",
+    j601ResourcesTitle: "reComputer Robotics J601 Resources",
+    j601GettingStartedHref: "/jetson/recomputer_robotics_j601/getting_started/",
+    j601ResourceGettingStarted: "Getting Started & Software Flashing",
+    j601HardwareHref: "/jetson/recomputer_robotics_j601/hardware_and_interface_usage/",
+    j601ResourceHardware: "Hardware & I/O",
+    j601ResourceDatasheet: "Carrier Board Datasheet",
+    j601ResourceSchematic: "Carrier Board Schematic",
+    j601Resource3dModel: "3D Mechanical Model",
+    j601ResourceBsp: "BSP & Device-Tree Source",
+    j601ResourceCarrier: "J601 Carrier Board",
+    j601ResourceCatalog: "Jetson Product Catalog",
+    j601ResourceOnePager: "Jetson AGX One Pager",
+    j601ResourceSuccessCases: "Jetson Success Cases",
+    j601WaitForDownload: "Wait for the download to finish before extracting it."
   },
 
   // 中文（简体）
@@ -348,7 +402,49 @@ const content = {
     buttonAboutReset: "RESET 按钮示意",
     pinLayout: "引脚布局",
     lsusbResult: "lsusb 结果",
-    jetsonFirstBoot: "Jetson 首次启动配置"
+    jetsonFirstBoot: "Jetson 首次启动配置",
+
+    // J601
+    j601CarrierBefore: "搭载 NVIDIA Jetson ",
+    j601CarrierAfter: " 模组并配备合适散热的 J601 载板",
+    j601NvmeSsd: "安装在 Key M 插槽中的 NVMe M.2 2280 SSD",
+    j601PowerSupply: "通过 XT30 连接的 19–48 V DC 电源",
+    j601UbuntuHostDetail: "：物理 Ubuntu 22.04 或 24.04 PC，至少 220 GB 可用存储空间",
+    j601FirstBootPeripherals: "用于首次启动的 HDMI 显示器、键盘和鼠标",
+    j601DevelopToolBefore: "如需使用 Seeed Jetson DevelopTool 进行软件刷写，请参阅 ",
+    j601GettingStartedGuide: "J601 入门指南",
+    j601GettingStartedFlashHref: "/cn/jetson/recomputer_robotics_j601/getting_started/#刷写-jetpack",
+    j601DevelopToolMid: "，或观看",
+    j601FlashingTutorial: "刷机教程",
+    j601DevelopToolAfter: "。",
+    j601EraseWarning:
+      "刷写会清除目标 NVMe SSD 上的数据。开始前请备份重要数据，并在刷写完成前保持电源和 USB 连接。",
+    j601RecoveryStep1Before: "在开发板断电的情况下，将主机 PC 连接到 ",
+    j601RecoveryPortJ4: "USB 3.0 Type-C 恢复/刷写接口 (J4)",
+    j601RecoveryStep1After: "。USB 2.0 Type-C 调试接口 (J3) 是一个单独的连接器。",
+    j601RecoveryStep2Before: "按住并保持 ",
+    j601RecoveryStep2After: "。",
+    j601RecoveryStep3: "通过 XT30 连接 19–48 V 直流电源。",
+    j601RecoveryStep4Before: "2 秒后松开 ",
+    j601RecoveryStep4After: "。",
+    j601RecoveryPortAlt: "J601 的 USB-C 刷写接口与 RECOVERY 按钮连接示意",
+    j601LsusbAlt: "J601 处于强制恢复模式时，Ubuntu 主机上的 lsusb 输出",
+    j601RecoveryMissingId:
+      "如果没有出现预期的 ID，请检查数据线和恢复接口，然后重新执行恢复流程后再继续。",
+    j601ResourcesTitle: "reComputer Robotics J601 资源",
+    j601GettingStartedHref: "/cn/jetson/recomputer_robotics_j601/getting_started/",
+    j601ResourceGettingStarted: "入门指南与软件刷写",
+    j601HardwareHref: "/cn/jetson/recomputer_robotics_j601/hardware_and_interface_usage/",
+    j601ResourceHardware: "硬件与 I/O",
+    j601ResourceDatasheet: "载板数据手册",
+    j601ResourceSchematic: "载板原理图",
+    j601Resource3dModel: "3D 机械模型",
+    j601ResourceBsp: "BSP 与设备树源码",
+    j601ResourceCarrier: "J601 载板",
+    j601ResourceCatalog: "Jetson 产品目录",
+    j601ResourceOnePager: "Jetson AGX 一页简介",
+    j601ResourceSuccessCases: "Jetson 成功案例",
+    j601WaitForDownload: "请等待下载完成后再解压。"
   },
 
   // 日本語
@@ -480,7 +576,49 @@ const content = {
     buttonAboutReset: "RESET ボタンの位置",
     pinLayout: "ピン配置",
     lsusbResult: "lsusb の結果",
-    jetsonFirstBoot: "Jetson 初回起動の設定"
+    jetsonFirstBoot: "Jetson 初回起動の設定",
+
+    // J601
+    j601CarrierBefore: "NVIDIA Jetson ",
+    j601CarrierAfter: " モジュールと適切な冷却機構を備えた J601 キャリアボード",
+    j601NvmeSsd: "Key M スロットに装着した NVMe M.2 2280 SSD",
+    j601PowerSupply: "XT30 経由で接続された 19–48 V DC 電源",
+    j601UbuntuHostDetail: "：空き容量が 220 GB 以上の物理 Ubuntu 22.04 または 24.04 PC",
+    j601FirstBootPeripherals: "初回起動用の HDMI ディスプレイ、キーボード、マウス",
+    j601DevelopToolBefore: "Seeed Jetson DevelopTool でソフトウェアをフラッシュする場合は、",
+    j601GettingStartedGuide: "J601 入門ガイド",
+    j601GettingStartedFlashHref: "/ja/jetson/recomputer_robotics_j601/getting_started/#jetpack-をフラッシュする",
+    j601DevelopToolMid: "に従うか、",
+    j601FlashingTutorial: "フラッシュチュートリアル",
+    j601DevelopToolAfter: "をご覧ください。",
+    j601EraseWarning:
+      "フラッシュを行うと、対象 NVMe SSD 上のデータは消去されます。開始前に重要なデータをバックアップし、フラッシュが完了するまで電源と USB 接続を維持してください。",
+    j601RecoveryStep1Before: "ボードの電源がオフの状態で、ホスト PC を ",
+    j601RecoveryPortJ4: "USB 3.0 Type-C リカバリー/フラッシュポート (J4)",
+    j601RecoveryStep1After: " に接続します。USB 2.0 Type-C デバッグポート (J3) は別のコネクタです。",
+    j601RecoveryStep2Before: "",
+    j601RecoveryStep2After: " を押し続けます。",
+    j601RecoveryStep3: "19–48 V DC 電源を XT30 から接続します。",
+    j601RecoveryStep4Before: "2 秒後に ",
+    j601RecoveryStep4After: " を離します。",
+    j601RecoveryPortAlt: "J601 の USB-C フラッシュポートと RECOVERY ボタンの接続",
+    j601LsusbAlt: "J601 が強制リカバリーモードのときの Ubuntu ホストの lsusb 出力",
+    j601RecoveryMissingId:
+      "想定される ID が表示されない場合は、データケーブルとリカバリーポートを確認し、続行する前にリカバリー手順をやり直してください。",
+    j601ResourcesTitle: "reComputer Robotics J601 リソース",
+    j601GettingStartedHref: "/ja/jetson/recomputer_robotics_j601/getting_started/",
+    j601ResourceGettingStarted: "入門ガイドとソフトウェアのフラッシュ",
+    j601HardwareHref: "/ja/jetson/recomputer_robotics_j601/hardware_and_interface_usage/",
+    j601ResourceHardware: "ハードウェアと I/O",
+    j601ResourceDatasheet: "キャリアボード データシート",
+    j601ResourceSchematic: "キャリアボード回路図",
+    j601Resource3dModel: "3D メカモデル",
+    j601ResourceBsp: "BSP とデバイスツリーのソース",
+    j601ResourceCarrier: "J601 キャリアボード",
+    j601ResourceCatalog: "Jetson 製品カタログ",
+    j601ResourceOnePager: "Jetson AGX ワンペーパー",
+    j601ResourceSuccessCases: "Jetson 導入事例",
+    j601WaitForDownload: "展開する前に、ダウンロードが完了するまで待ってください。"
   },
 
   // Español
@@ -622,7 +760,49 @@ const content = {
     buttonAboutReset: "botón RESET",
     pinLayout: "Distribución de pines",
     lsusbResult: "resultado de lsusb",
-    jetsonFirstBoot: "Configuración inicial de Jetson"
+    jetsonFirstBoot: "Configuración inicial de Jetson",
+
+    // J601
+    j601CarrierBefore: "Placa carrier J601 con un módulo NVIDIA Jetson ",
+    j601CarrierAfter: " y refrigeración adecuada",
+    j601NvmeSsd: "SSD NVMe M.2 2280 instalado en la ranura Key M",
+    j601PowerSupply: "Fuente de alimentación de 19–48 V CC conectada mediante XT30",
+    j601UbuntuHostDetail: ": PC físico con Ubuntu 22.04 o 24.04 y al menos 220 GB de almacenamiento libre",
+    j601FirstBootPeripherals: "Pantalla HDMI, teclado y ratón para el primer arranque",
+    j601DevelopToolBefore: "Para flashear el software con Seeed Jetson DevelopTool, siga la ",
+    j601GettingStartedGuide: "guía de introducción de J601",
+    j601GettingStartedFlashHref: "/es/jetson/recomputer_robotics_j601/getting_started/#flashear-jetpack",
+    j601DevelopToolMid: " o vea el ",
+    j601FlashingTutorial: "tutorial de flasheo",
+    j601DevelopToolAfter: ".",
+    j601EraseWarning:
+      "El flasheo borra los datos del SSD NVMe de destino. Haga una copia de seguridad de los datos importantes antes de comenzar y mantenga la alimentación y el USB conectados hasta que el flasheo se complete.",
+    j601RecoveryStep1Before: "Con la placa apagada, conecte el PC host al ",
+    j601RecoveryPortJ4: "puerto USB 3.0 Type-C de recuperación/flasheo (J4)",
+    j601RecoveryStep1After: ". El puerto USB 2.0 Type-C de depuración (J3) es un conector independiente.",
+    j601RecoveryStep2Before: "Mantenga presionado ",
+    j601RecoveryStep2After: ".",
+    j601RecoveryStep3: "Conecte la fuente de alimentación de CC de 19–48 V a través de XT30.",
+    j601RecoveryStep4Before: "Suelte ",
+    j601RecoveryStep4After: " después de dos segundos.",
+    j601RecoveryPortAlt: "Conexiones del puerto USB-C de flasheo y del botón de recuperación del J601",
+    j601LsusbAlt: "Salida de lsusb en el host Ubuntu mientras el J601 está en modo de recuperación forzada",
+    j601RecoveryMissingId:
+      "Si no aparece el ID esperado, compruebe el cable de datos y el puerto de recuperación y, a continuación, repita la secuencia de recuperación antes de continuar.",
+    j601ResourcesTitle: "Recursos de reComputer Robotics J601",
+    j601GettingStartedHref: "/es/jetson/recomputer_robotics_j601/getting_started/",
+    j601ResourceGettingStarted: "Introducción y flasheo de software",
+    j601HardwareHref: "/es/jetson/recomputer_robotics_j601/hardware_and_interface_usage/",
+    j601ResourceHardware: "Hardware e I/O",
+    j601ResourceDatasheet: "Hoja de datos de la Carrier Board",
+    j601ResourceSchematic: "Esquemático de la Carrier Board",
+    j601Resource3dModel: "Modelo mecánico 3D",
+    j601ResourceBsp: "Código fuente del BSP y del device tree",
+    j601ResourceCarrier: "Carrier Board J601",
+    j601ResourceCatalog: "Catálogo de productos Jetson",
+    j601ResourceOnePager: "Jetson AGX en una página",
+    j601ResourceSuccessCases: "Casos de éxito con Jetson",
+    j601WaitForDownload: "Espere a que finalice la descarga antes de extraerla."
   },
 
   // Português (Brasil)
@@ -785,7 +965,49 @@ const content = {
     buttonAboutReset: "botão RESET",
     pinLayout: "Layout de pinos",
     lsusbResult: "resultado do lsusb",
-    jetsonFirstBoot: "Configuração inicial do Jetson"
+    jetsonFirstBoot: "Configuração inicial do Jetson",
+
+    // J601
+    j601CarrierBefore: "Placa carrier J601 com um módulo NVIDIA Jetson ",
+    j601CarrierAfter: " e resfriamento adequado",
+    j601NvmeSsd: "SSD NVMe M.2 2280 instalado no slot Key M",
+    j601PowerSupply: "Fonte de alimentação de 19–48 V DC conectada via XT30",
+    j601UbuntuHostDetail: ": PC físico com Ubuntu 22.04 ou 24.04 e pelo menos 220 GB de armazenamento livre",
+    j601FirstBootPeripherals: "Monitor HDMI, teclado e mouse para o primeiro boot",
+    j601DevelopToolBefore: "Para gravar o software com o Seeed Jetson DevelopTool, siga o ",
+    j601GettingStartedGuide: "guia de introdução do J601",
+    j601GettingStartedFlashHref: "/pt-br/jetson/recomputer_robotics_j601/getting_started/#gravar-o-jetpack",
+    j601DevelopToolMid: " ou assista ao ",
+    j601FlashingTutorial: "tutorial de gravação",
+    j601DevelopToolAfter: ".",
+    j601EraseWarning:
+      "A gravação apaga os dados no SSD NVMe de destino. Faça backup dos dados importantes antes de começar e mantenha a alimentação e o USB conectados até a conclusão da gravação.",
+    j601RecoveryStep1Before: "Com a placa desligada, conecte o PC host à ",
+    j601RecoveryPortJ4: "porta USB 3.0 Type-C de recuperação/gravação (J4)",
+    j601RecoveryStep1After: ". A porta USB 2.0 Type-C de depuração (J3) é um conector separado.",
+    j601RecoveryStep2Before: "Pressione e segure ",
+    j601RecoveryStep2After: ".",
+    j601RecoveryStep3: "Conecte a fonte de alimentação CC de 19–48 V através do conector XT30.",
+    j601RecoveryStep4Before: "Solte ",
+    j601RecoveryStep4After: " após dois segundos.",
+    j601RecoveryPortAlt: "Conexões da porta USB-C de gravação e do botão de recuperação do J601",
+    j601LsusbAlt: "Saída do lsusb no host Ubuntu enquanto o J601 está no modo Force Recovery",
+    j601RecoveryMissingId:
+      "Se o ID esperado não aparecer, verifique o cabo de dados e a porta de recuperação e, em seguida, repita a sequência de recuperação antes de continuar.",
+    j601ResourcesTitle: "Recursos do reComputer Robotics J601",
+    j601GettingStartedHref: "/pt-br/jetson/recomputer_robotics_j601/getting_started/",
+    j601ResourceGettingStarted: "Introdução e gravação de software",
+    j601HardwareHref: "/pt-br/jetson/recomputer_robotics_j601/hardware_and_interface_usage/",
+    j601ResourceHardware: "Hardware e E/S",
+    j601ResourceDatasheet: "Datasheet da Carrier Board",
+    j601ResourceSchematic: "Esquemático da Carrier Board",
+    j601Resource3dModel: "Modelo mecânico 3D",
+    j601ResourceBsp: "Código-fonte do BSP e da device tree",
+    j601ResourceCarrier: "Carrier Board J601",
+    j601ResourceCatalog: "Catálogo de produtos Jetson",
+    j601ResourceOnePager: "Resumo Jetson AGX (One Pager)",
+    j601ResourceSuccessCases: "Casos de sucesso com Jetson",
+    j601WaitForDownload: "Aguarde o término do download antes de extraí-lo."
   }
 };
 
@@ -799,11 +1021,12 @@ export const VerifySHA256 = ({ lang }) => {
   const obj = getL4TData(product, l4t);
   const filename = obj?.filename || 'mfi_xxxx.tar.gz';
   const texts = useLocalizedTexts(lang);
+  const isJ601 = Boolean(J601_PRODUCTS[product]);
   return (
     <>
       <p>{texts.verifySha256Intro}</p>
       <CodeBlock language="bash">
-        {RUGGED_PRODUCTS.includes(product) ? `sha256sum ${filename}` : `sha256sum mfi_xxxx.tar.gz
+        {RUGGED_PRODUCTS.includes(product) || isJ601 ? `sha256sum ${filename}` : `sha256sum mfi_xxxx.tar.gz
 # ${texts.forExample}
 # sha256sum ${filename}`}
       </CodeBlock>
@@ -2148,6 +2371,116 @@ export const RecoveryJ501Robotics = ({ lang }) => {
   );
 };
 
+export const PrepareRequirementsJ601 = ({ lang }) => {
+  const product = useJetsonStore(state => state.product);
+  const texts = useLocalizedTexts(lang);
+  const j601 = J601_PRODUCTS[product];
+  if (!j601) return null;
+
+  return (
+    <div>
+      <ul>
+        <li>{texts.j601CarrierBefore}{j601.module}{texts.j601CarrierAfter}</li>
+        <li>{texts.j601NvmeSsd}</li>
+        <li>{texts.j601PowerSupply}</li>
+        <li>{texts.ubuntuHost}{texts.j601UbuntuHostDetail}</li>
+        <li>{texts.usbTypeC}</li>
+        <li>{texts.j601FirstBootPeripherals}</li>
+      </ul>
+      <p>{texts.hostRecommendationText}</p>
+      <p>
+        {texts.j601DevelopToolBefore}
+        <a href={texts.j601GettingStartedFlashHref}>{texts.j601GettingStartedGuide}</a>
+        {texts.j601DevelopToolMid}
+        <a href="https://www.youtube.com/watch?v=O2rlSOdYujE" target="_blank" rel="noopener noreferrer">{texts.j601FlashingTutorial}</a>
+        {texts.j601DevelopToolAfter}
+      </p>
+      <div className="alert alert--warning" role="alert">
+        {texts.j601EraseWarning}
+      </div>
+    </div>
+  );
+};
+
+export const RecoveryJ601 = ({ lang }) => {
+  const product = useJetsonStore(state => state.product);
+  const texts = useLocalizedTexts(lang);
+  const j601 = J601_PRODUCTS[product];
+  if (!j601) return null;
+
+  return (
+    <div>
+      <p>{texts.recoveryModeNote}</p>
+      <details style={{ marginBottom: '1em' }}>
+        <summary>{texts.stepByStep}</summary>
+        <ol>
+          <li>
+            {texts.j601RecoveryStep1Before}
+            <strong>{texts.j601RecoveryPortJ4}</strong>
+            {texts.j601RecoveryStep1After}
+          </li>
+          <li>
+            {texts.j601RecoveryStep2Before}
+            <strong>RECOVERY</strong>
+            {texts.j601RecoveryStep2After}
+          </li>
+          <li>{texts.j601RecoveryStep3}</li>
+          <li>
+            {texts.j601RecoveryStep4Before}
+            <strong>RECOVERY</strong>
+            {texts.j601RecoveryStep4After}
+          </li>
+        </ol>
+        <img
+          src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_03.jpg"
+          alt={texts.j601RecoveryPortAlt}
+          width={600}
+          style={{ maxWidth: '100%', height: 'auto' }}
+          loading="lazy"
+        />
+      </details>
+      <p>{texts.afterRecoveryMode}</p>
+      <CodeBlock language="bash">lsusb</CodeBlock>
+      <p>{texts.recoveryModeIds}</p>
+      <p>{j601.module}: <code>{j601.recoveryId} NVIDIA Corp.</code></p>
+      <img
+        src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_02.jpg"
+        alt={texts.j601LsusbAlt}
+        width={800}
+        style={{ maxWidth: '100%', height: 'auto' }}
+        loading="lazy"
+      />
+      <p>{texts.j601RecoveryMissingId}</p>
+    </div>
+  );
+};
+
+export const ResourcesJ601 = ({ lang }) => {
+  const product = useJetsonStore(state => state.product);
+  const texts = useLocalizedTexts(lang);
+  if (!J601_PRODUCTS[product]) return null;
+
+  return (
+    <div className="card margin-bottom--lg">
+      <div className="card__header"><h3>{texts.j601ResourcesTitle}</h3></div>
+      <div className="card__body">
+        <ul>
+          <li><a href={texts.j601GettingStartedHref}>{texts.j601ResourceGettingStarted}</a></li>
+          <li><a href={texts.j601HardwareHref}>{texts.j601ResourceHardware}</a></li>
+          <li><a href="https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_J601_datasheet.pdf" target="_blank" rel="noopener noreferrer">{texts.j601ResourceDatasheet}</a></li>
+          <li><a href="https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20J601%20Carrier%20Board_V1.0_SCH_260612.pdf" target="_blank" rel="noopener noreferrer">{texts.j601ResourceSchematic}</a></li>
+          <li><a href="https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_J601.stp" target="_blank" rel="noopener noreferrer">{texts.j601Resource3dModel}</a></li>
+          <li><a href="https://github.com/Seeed-Studio/Linux_for_Tegra" target="_blank" rel="noopener noreferrer">{texts.j601ResourceBsp}</a></li>
+          <li><a href="https://www.seeedstudio.com/reComputer-J601-Carrier-Board-for-Jetson-AGX-Thortm-T5000-T4000.html" target="_blank" rel="noopener noreferrer">{texts.j601ResourceCarrier}</a></li>
+          <li><a href="https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-NVIDIA_Jetson_Catalog_V1.4.pdf" target="_blank" rel="noopener noreferrer">{texts.j601ResourceCatalog}</a></li>
+          <li><a href="https://files.seeedstudio.com/wiki/reComputer-Jetson/seeed_jetson_agx_new_series.pdf" target="_blank" rel="noopener noreferrer">{texts.j601ResourceOnePager}</a></li>
+          <li><a href="https://www.seeedstudio.com/blog/wp-content/uploads/2023/07/Seeed_NVIDIA_Jetson_Success_Cases_and_Examples.pdf" target="_blank" rel="noopener noreferrer">{texts.j601ResourceSuccessCases}</a></li>
+        </ul>
+      </div>
+    </div>
+  );
+};
+
 /**
  * ExtractFile
  * -----------
@@ -2180,6 +2513,7 @@ export const ExtractAndFlash = ({ lang }) => {
   const obj = getL4TData(product, l4t);
   const filename = obj?.filename || 'mfi_xxxx.tar.gz';
   const isRugged = RUGGED_PRODUCTS.includes(product);
+  const j601 = J601_PRODUCTS[product];
   const foldername = obj?.foldername || (isRugged ? '<extracted-bsp-directory>' : 'mfi_xxxx');
   const texts = useLocalizedTexts(lang);
 
@@ -2188,9 +2522,10 @@ export const ExtractAndFlash = ({ lang }) => {
       <p>
         <strong>{texts.step1Extract}</strong> {texts.extractImageFile}
       </p>
+      {j601 && <p>{texts.j601WaitForDownload}</p>}
 
       <CodeBlock language="bash">
-        {isRugged ? `cd ${texts.pathToImage}
+        {isRugged || j601 ? `cd ${texts.pathToImage}
 sudo tar xpf ${filename}` : `cd ${texts.pathToImage}
 sudo tar xpf  mfi_xxxx.tar.gz
 # ${texts.forExample}
@@ -2206,7 +2541,8 @@ sudo tar xpf  mfi_xxxx.tar.gz
       )}
 
       <CodeBlock language="bash">
-        {isRugged ? `cd ${foldername}
+        {j601 ? `cd ${foldername}
+sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --network usb0 ${j601.board} external` : isRugged ? `cd ${foldername}
 sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --network usb0 --showlogs` : `cd mfi_xxxx
 # ${texts.forExample}
 # cd ${foldername}

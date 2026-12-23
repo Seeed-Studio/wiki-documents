@@ -1,20 +1,20 @@
 ---
-description: このガイドでは、MeshCore Node Map 上に MeshCore デバイスの位置を表示する方法を説明します。
-title: MeshCore Node Map
+description: このガイドでは、MeshCore Node Maps に MeshCore デバイスの位置を表示する方法を説明します。
+title: MeshCore ノードマップ
 keywords:
   - MeshCore
   - MeshMap
-  - MeshCore Node Map
+  - MeshCore ノードマップ
   - SenseCAP MeshTracker X1
 image: https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MAPPP.jpg
 slug: /meshcore_node_map_meshtracker_x1
 sku: 100087698
-sidebar_position: 4
+sidebar_position: 6
 last_update:
   date: 3/19/2026
   author: Michelle Huang
 createdAt: 2026-04-3
-updatedAt: '2026-09-18'
+updatedAt: '2026-11-24'
 url: https://wiki.seeedstudio.com/ja/meshcore_node_map_meshtracker_x1/
 ---
 import Tabs from '@theme/Tabs';

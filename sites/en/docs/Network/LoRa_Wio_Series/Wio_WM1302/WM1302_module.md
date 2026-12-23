@@ -11,7 +11,7 @@ last_update:
   date: 12/15/2025
   author: David Du
 createdAt: '2023-01-30'
-updatedAt: '2026-03-03'
+updatedAt: '2026-12-15'
 url: https://wiki.seeedstudio.com/WM1302_module/
 ---
 
@@ -886,6 +886,16 @@ Restart `lora_pkt_fwd` by using the command `./lora_pkt_fwd -c global_conf.json.
 <br />
 
 We have observed that certain modules(WM1302-US915 USB version) may fail to transmit downlink data packets properly due to difference of the hardware. To fix this issue, please modify the value of the macro `TX_JIT_DELAY` (you can find this macro in `/sx1302_hal/packet_forwarder/src/jitqueue.c`) from 40000 to 120000 and remake the sx1302_hal. 
+
+
+</details>
+
+<details>
+<summary>What is the I2C address of the temperature sensor on the WM1302 module?</summary>
+
+<br />
+
+The temperature sensor on the WM1302 module is the `STTS751-0DP3F`. Since the sensor’s **Addr/Therm** pin is grounded, the sensor is set to use the specific slave address (there are two models of the STTS751, each with a different default slave address). The 7-bit slave address for the STTS751-0DP3F is `0x39`, and the corresponding full read and write addresses are `0x73` and `0x72`, respectively.
 
 
 </details>

@@ -1,7 +1,9 @@
 ---
 description: 本 wiki 介绍如何开始使用 NVIDIA Jetson Thor，并提供在 Thor 上部署 AI 和机器人项目的示例工作流程。还提供了详细的分步说明和参考文档。
-title: SO-ARM 与 Isaac GR00T N1.5
+title: SO-101 与 Isaac GR00T N1.5
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - Thor
   - Robotics
   - Seeed
@@ -14,6 +16,7 @@ createdAt: '2025-09-15'
 updatedAt: '2026-09-16'
 url: https://wiki.seeedstudio.com/cn/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and_deploy_on_jetson_thor/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 import '/src/css/soarm101-pinocchio-style.css';
@@ -28,16 +31,7 @@ import TabItem from '@theme/TabItem';
   <img src="https://files.seeedstudio.com/wiki/other/cover1.png" width={1000} height={562} style={{height: 'auto'}} alt="SO-ARM 与 Jetson AGX Thor 的 GR00T 部署项目" />
 </div>
 
-<div className="rebot-buy-button-group">
-  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
-  <a className="rebot-buy-button" href="https://detail.tmall.com/item.htm?id=877820346195" target="_blank" rel="noopener noreferrer">
-    <span>购买 SO-ARM101 套件</span>
-    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
-      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
-      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
-    </svg>
-  </a>
-</div>
+<ArmPurchaseButtons product="SO-ARM101" tmallUrl="https://detail.tmall.com/item.htm?id=877820346195" />
 
 ## 简介
 

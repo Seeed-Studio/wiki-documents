@@ -1,105 +1,105 @@
 ---
-description: Meshcore 用 SenseCAP Card Tracker T1000-E の使用を開始します。デバイスの取り付け、ファームウェアの書き込み、デバイス接続について案内します。
+description: SenseCAP Card Tracker T1000-E を MeshCore で使い始めるためのガイドです。デバイスの取り付け、ファームウェアの書き込み、デバイスの接続について説明します。
 title: MeshCore を使い始める
 keywords:
-  - Tracker
+  - トラッカー
 image: https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/DeviceSelection.webp
 slug: /sensecap_t1000_e_meshcore
 sku: 114993369
 sidebar_position: 3
 last_update:
-  date: 10/26/2026
+  date: 12/15/2026
   author: Advent Jiang
 createdAt: '2026-02-28'
-updatedAt: '2026-10-26'
+updatedAt: '2026-12-15'
 url: https://wiki.seeedstudio.com/ja/sensecap_t1000_e_meshcore/
 ---
 
 ## ファームウェアの書き込み
 
-### 方法1 Web Flasher 経由
+### 方法1：Web フラッシャーを使用
 
-USB ケーブルでデバイスをコンピュータに接続します。 
+USB ケーブルでデバイスをコンピューターに接続します。
 
 :::warning
-データ転送中は USB ケーブルを接続したままにしてください。そうしないとデバイスが破損する可能性があります。
+データ転送中は USB ケーブルを接続したままにしてください。接続を解除すると、デバイスが損傷するおそれがあります。
 :::
 
-[MeshCore Web Flasher](https://meshcore.io/flasher) にアクセスします。 
+[MeshCore Web フラッシャー](https://meshcore.io/flasher)にアクセスします。
 
 `Community Firmware` グループで `Seeed Studio SenseCAP T1000-E` を選択します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/DeviceSelection.png" alt="pir" width={800} height="auto" /></p>
 
-`Companion Bluetooth` を選択します。Bluetooth Companion ファームウェアを書き込んだデバイスは APP に接続できます。その他のファームウェアを書き込みたい場合は、[click here](https://docs.meshcore.io/) をクリックしてチュートリアルを参照してください。
+`Companion Bluetooth` を選択します。Bluetooth コンパニオンファームウェアを書き込んだデバイスは、アプリに接続できます。他のファームウェアを書き込む場合は、[こちら](https://docs.meshcore.io/)をクリックしてチュートリアルを参照してください。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/BluetoothCompanion.png" alt="pir" width={800} height="auto" /></p>
 
-#### フラッシュ消去
+#### フラッシュの消去
 
-`Enter DFU Mode` をクリックし、「nRF xxx」または「TinyUSB」という名前のシリアルポートを選択します。その後、`Erase Flash` をクリックしてシリアルポートを選択します。
+`Enter DFU Mode` をクリックし、「nRF xxx」または「TinyUSB」という名前のシリアルポートを選択します。次に `Erase Flash` をクリックし、シリアルポートを選択します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/SerialSelection.png" alt="pir" width={800} height="auto" /></p>
 
-`Erase Flash` をクリックしても反応がない場合は、`Enter DFU` をもう一度クリックしてから `Erase Flash` をクリックし、DFU モードに正常に入っていることを確認してください。
+`Erase Flash` をクリックしても反応がない場合は、`Enter DFU` をもう一度クリックしてから `Erase Flash` をクリックし、DFU モードに正常に入ったことを確認してください。
 
-"Flashing erase firmware:100%" と表示されたら、デバイスは正常に消去されています。
+「Flashing erase firmware:100%」と表示されれば、デバイスの消去は完了です。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/FlashEraseSuccess.png" alt="pir" width={800} height="auto" /></p>
 
 #### ファームウェアの書き込み
 
-`Enter DFU Mode` をクリックし、「nRF xxx」または「TinyUSB」という名前のシリアルポートを選択します。その後、`Flash` をクリックしてシリアルポートを選択します。
+`Enter DFU Mode` をクリックし、「nRF xxx」または「TinyUSB」という名前のシリアルポートを選択します。次に `Flash` をクリックし、シリアルポートを選択します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/SerialSelection.png" alt="pir" width={800} height="auto" /></p>
 
-`Flash` をクリックしても反応がない場合は、`Enter DFU` をもう一度クリックしてから `Flash` をクリックし、DFU モードに正常に入っていることを確認してください。
+`Flash` をクリックしても反応がない場合は、`Enter DFU` をもう一度クリックしてから `Flash` をクリックし、DFU モードに正常に入ったことを確認してください。
 
-進行バーが最後まで埋まったら、Flash が完了したことを示します。その後、デバイスは自動的に再起動します。
+進行状況バーが完全に埋まると、書き込みは完了です。その後、デバイスは自動的に再起動します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/FlashProgress.png" alt="pir" width={800} height="auto" /></p>
 
-### 方法2 ドラッグ＆ドロップ
+### 方法2：ドラッグ＆ドロップ
 
-USB ケーブルでデバイスをコンピュータに接続します。
+USB ケーブルでデバイスをコンピューターに接続します。
 
 :::warning
-データ転送中は USB ケーブルを接続したままにしてください。そうしないとデバイスが破損する可能性があります。
+データ転送中は USB ケーブルを接続したままにしてください。接続を解除すると、デバイスが損傷するおそれがあります。
 :::
 
-[MeshCore Web Flasher](https://meshcore.io/flasher) にアクセスします。 
+[MeshCore Web フラッシャー](https://meshcore.io/flasher)にアクセスします。
 
 `Community Firmware` グループで `Seeed Studio SenseCAP T1000-E` を選択します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/DeviceSelection.png" alt="pir" width={800} height="auto" /></p>
 
-`Companion Bluetooth` を選択します。Bluetooth Companion ファームウェアを書き込んだデバイスは APP に接続できます。その他のファームウェアを書き込みたい場合は、[click here](https://docs.meshcore.io/) をクリックしてチュートリアルを参照してください。
+`Companion Bluetooth` を選択します。Bluetooth コンパニオンファームウェアを書き込んだデバイスは、アプリに接続できます。他のファームウェアを書き込む場合は、[こちら](https://docs.meshcore.io/)をクリックしてチュートリアルを参照してください。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/BluetoothCompanion.png" alt="pir" width={800} height="auto" /></p>
 
-#### フラッシュ消去
+#### フラッシュの消去
 
 UF2 ファイルをダウンロードします。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/EraseUF2.png" alt="pir" width={800} height="auto" /></p>
 
-DFU モードに手動で入ります：デバイスのボタンを押し続け、**素早く** 充電ケーブルを 2 回接続します。緑色の LED が点灯し続けます。
+手動で DFU モードに入ります。デバイスのボタンを押し続けながら、充電ケーブルを**素早く**2回接続すると、緑色の LED が点灯したままになります。
 
 :::warning
-DFU モードに正常に入るには、この操作を素早く行う必要があります。複数回試す必要があるかもしれません。
+DFU モードに正常に入るには、この操作を素早く行う必要があります。複数回試す必要がある場合があります。
 :::
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/dfu-mode2.gif" alt="pir" width={600} height="auto" /></p>
 
-10〜15 秒後に `T1000-E` という名前のディスクがポップアップ表示されます。 
+10～15秒後に `T1000-E` という名前のディスクが表示されます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/T1000-EDriver.png" alt="pir" width={800} height="auto" /></p>
 
-ダウンロードした UF2 ファイルをポップアップしたディスクにドラッグします。
+ダウンロードした UF2 ファイルを、表示されたディスクにドラッグします。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/EraseDrag.png" alt="pir" width={800} height="auto" /></p>
 
-ファームウェアが正常に書き込まれるとディスクは消えます。この時点ではデバイス内にファームウェアがないため、デバイスは自動的には再起動しません。
+ファームウェアの書き込みが正常に完了すると、ディスクは表示されなくなります。この時点ではデバイスにファームウェアがないため、デバイスは自動的に再起動`NOT`しません。
 
 #### ファームウェアの書き込み
 
@@ -111,60 +111,60 @@ UF2 ファイルをダウンロードします。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/FirmwareUF2.png" alt="pir" width={800} height="auto" /></p>
 
-DFU モードに手動で入ることを試します：デバイスのボタンを押し続け、**素早く** 充電ケーブルを 2 回接続します。緑色の LED が点灯し続けます。
+手動で DFU モードに入ります。デバイスのボタンを押し続けながら、充電ケーブルを**素早く**2回接続すると、緑色の LED が点灯したままになります。
 
 :::warning
-DFU モードに正常に入るには、この操作を素早く行う必要があります。複数回試す必要があるかもしれません。
+DFU モードに正常に入るには、この操作を素早く行う必要があります。複数回試す必要がある場合があります。
 :::
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/dfu-mode2.gif" alt="pir" width={600} height="auto" /></p>
 
-10〜15 秒後に `T1000-E` という名前のディスクがポップアップ表示されます。 
+10～15秒後に `T1000-E` という名前のディスクが表示されます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/T1000-EDriver.png" alt="pir" width={800} height="auto" /></p>
 
-ダウンロードした UF2 ファイルをポップアップしたディスクにドラッグします。
+ダウンロードした UF2 ファイルを、表示されたディスクにドラッグします。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/FirmwareDr.png" alt="pir" width={800} height="auto" /></p>
 
-ファームウェアが正常に書き込まれるとディスクは消えます。デバイスは自動的に再起動します。
+ファームウェアの書き込みが正常に完了すると、ディスクは表示されなくなります。デバイスは自動的に再起動します。
 
 ## 設定
 
-### デバイスの電源オン
+### デバイスの電源を入れる
 
-ボタンを押して電源を入れます。LED が点灯し、上昇音のメロディーが鳴ります。
+ボタンを押して電源を入れます。LED が点灯し、上昇音が鳴ります。
 
-### デバイスの電源オフ
+### デバイスの電源を切る
 
-ボタンを 3 秒間押して電源を切ります。LED が消灯し、下降音のメロディーが鳴ります。
+ボタンを3秒間押して電源を切ります。LED が消灯し、下降音が鳴ります。
 
 :::tip
 ボタンを押してもデバイスが反応しない場合は、まず充電してください。急速充電器は使用しないでください。
 :::
 
-### APP の入手
+### アプリの入手
 
-Google Store または Apple Store からダウンロードします。または [click here](https://meshcore.io/#download) をクリックして MeshCore APP を入手します。
+Google Store または Apple Store からダウンロードします。または、[こちら](https://meshcore.io/#download)をクリックして MeshCore アプリを入手します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/MeshcoreAPP.png" alt="pir" width={300} height="auto" /></p>
 
 ### アプリ経由で接続
 
-`Connect` をクリックし、対象デバイスを選択します。デフォルトのデバイス ID は `Meshcore-MAC Address` です。MAC アドレスはデバイス背面で確認できます。
+`Connect` をクリックし、対象のデバイスを選択します。デフォルトのデバイス ID は `Meshcore-MAC Address` です。MAC アドレスはデバイスの背面で確認できます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/DeviceConnectAn.png" alt="pir" width={600} height="auto" /></p>
 
-デフォルトの PIN コード `123456` を入力し、`Pair` をクリックしてデバイスに接続します。
+デフォルトの PIN コード `123456` を入力し、`Pair` をクリックしてデバイスを接続します。
 
 :::tip
-接続に失敗した場合は、スマートフォンの Bluetooth リストを開き、そのデバイスを `forget` または `Unpair` してから、再度接続を試してください。
+接続に失敗した場合は、スマートフォンの Bluetooth リストを開き、デバイスを `forget` または `Unpair` してください。その後、再接続を試してください。
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/Unpair.jpg" alt="pir" width={300} height="auto" /></p>
 :::
 
 ### Web インターフェース経由で接続（BLE）
 
-1. [MeshCore Web App](https://app.meshcore.nz/) を開き、**Settings** アイコンをクリックします。
+1. [MeshCore Web アプリ](https://app.meshcore.nz/)を開き、**Settings** アイコンをクリックします。
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/meshcorewebblue1.png" alt="pir" width={600} height="auto" /></p>
 
 2. **BLE** タブを選択し、**Scan Now** をクリックします。
@@ -175,7 +175,7 @@ Google Store または Apple Store からダウンロードします。または
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/meshcorewebblue3.png" alt="pir" width={600} height="auto" /></p>
 
-4. プロンプトが表示されたら、デフォルトの Bluetooth パスキー `123456` を入力し、**OK** をクリックします。
+4. 入力を求められたら、デフォルトの Bluetooth パスキー `123456` を入力し、**OK** をクリックします。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/meshcorewebblue4.png" alt="pir" width={600} height="auto" /></p>
 
@@ -185,52 +185,52 @@ Google Store または Apple Store からダウンロードします。または
 
 ### LoRa の設定
 
-メッシュ通信を開始するには、リージョンを設定する必要があります。この設定はデバイスが使用する周波数帯域を制御し、お住まいの地域に応じて設定する必要があります。
+メッシュでの通信を開始するには、地域を設定する必要があります。この設定によってデバイスが使用する周波数範囲が決まるため、使用する地域に合わせて設定してください。
 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/SetRegion.png" alt="pir" width={600} height="auto" /></p>
 
-その後、デバイスを再起動してください。そうしないと設定が有効になりません。
+その後、デバイスを再起動してください。再起動しないと設定が反映されません。
 
-**リージョン一覧**
+**地域一覧**
 
-|**Region Code**|**Description**|**Frequency Range (MHz)**|**Duty Cycle (%)**|**Power Limit (dBm)**|
+|**地域コード**|**説明**|**周波数範囲（MHz）**|**デューティサイクル（%）**|**出力制限（dBm）**|
 | :-: | :-: | :-: | :-: | :-: |
-|UNSET|Unset|N/A|N/A|N/A|
-|US|United States|902.0 - 928.0|100|30|
-|EU_868|European Union 868 MHz|869.4 - 869.65|10|27|
+|UNSET|未設定|該当なし|該当なし|該当なし|
+|US|米国|902.0 - 928.0|100|30|
+|EU_868|欧州連合 868 MHz|869.4 - 869.65|10|27|
 
-これでデバイスの LoRa リージョンを設定できたので、必要に応じて任意の[LoRa parameter](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md#5-一般)を設定し続けることができます。
+デバイスの LoRa 地域を設定したら、必要に応じて[LoRa パラメーター](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md#5-general)の設定に進むことができます。
 
 ### GPS の設定
 
-GPS を使用したい場合は、有効に設定してください。 
+GPS を使用する場合は、有効に設定してください。
 
-APP の `Position Settings` に移動して GPS を有効にできます。 
+アプリの `Position Settings` で GPS を有効にできます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/GPSConfig.png" alt="pir" width={300} height="auto" /></p>
 
 ### ボタン
 
-|Button Action|Description|
+|ボタン操作|説明|
 |--|--|
-|Press for 3s|Power on/off|
-|Double-click|broadcast advert|
-|Triple-click|Buzzer switch|
-|Quadruple-click|GPS switch|
+|3秒間押す|電源のオン／オフ|
+|2回押す|アドバタイズをブロードキャスト|
+|3回押す|ブザーの切り替え|
+|4回押す|GPS の切り替え|
 
-## メッセージ送信
+## メッセージの送信
 
-対応デバイスを2台お持ちで、近くにMeshCoreユーザーがあまりいない場合は、両方をBLE Companionファームウェアに書き換えることで、近くの友人や家族との通信に自分のデバイスを利用できます。
+対応デバイスを2台お持ちで、近くにMeshCoreユーザーがあまりいない場合は、両方にBLE Companionファームウェアを書き込むことで、近くの友人や家族と通信できます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/MeshcoreFramework.png" alt="pir" width={900} height="auto" /></p>
 
 ### アドバタイズ
 
-MeshCoreでは、自分の名前、位置情報、および公開暗号鍵を手動でブロードキャストできます。これらはなりすましを防ぐために署名されています。アドバタイズボタンをクリックすると、そのデータがLoRa経由でブロードキャストされます。MeshCoreではこれをAdvertと呼びます。アドバタイズには「ゼロホップ」と「フラッド」の2つの方法があります。
+MeshCoreでは、名前、位置、公開暗号鍵を手動でブロードキャストできます。これらのデータには、なりすましを防ぐための署名も付けられます。アドバタイズボタンをクリックすると、そのデータがLoRa経由でブロードキャストされます。MeshCoreではこれをアドバタイズと呼びます。アドバタイズには「ゼロホップ」と「フラッド」の2つの方法があります。
 
-- **Zero hop** は、自分のアドバタイズが届く範囲の相手に一度だけ送信され、それで終了することを意味します。
-- **Flooded** は、一度送信された後、それを受信したすべてのリピーターによって再送信されることを意味します。
+- **ゼロホップ**では、アドバタイズが受信可能なすべてのデバイスにブロードキャストされ、それ以上は中継されません。
+- **フラッド**では、アドバタイズがブロードキャストされた後、それを受信したすべてのリピーターによって中継されます。
 
 アプリからアドバタイズを送信できます。また、デバイスのアドバタイズページから直接送信することもできます。
 
@@ -238,54 +238,54 @@ MeshCoreでは、自分の名前、位置情報、および公開暗号鍵を手
 
 ### 公開メッセージ
 
-LoRaを設定した後、プライマリチャンネルでメッセージを送信できます。同じ周波数帯にいる近くの人は全員、そのメッセージを受信します。
+LoRaを設定すると、プライマリチャネルでメッセージを送信できます。同じ周波数帯を使用している近くのすべての人が受信できます。
 
 
 ### プライベートメッセージ
 
-2台のデバイスは、お互いのアドバタイズを両方とも受信したときにのみ接続を確立します。
+2台のデバイスは、互いのアドバタイズを両方が受信した場合にのみ接続を確立します。
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## FAQ
+## よくある質問
 
 ### デバイスを再起動する方法
 
- ボタンを押し続けたまま、充電ケーブルを接続します。
+ ボタンを長押ししながら、充電ケーブルを接続します。
 
 ## トラブルシューティング
 
-### ファームウェア更新の失敗 / OTAリカバリ
+### ファームウェア更新の失敗 / OTA復旧
 
-SenseCAP Card Tracker T1000-Eがファームウェア更新後に反応しなくなり、緑色LEDが点灯しっぱなしの場合、デバイスはDFUモードで停止しています。次の手順をお試しください。
+ファームウェアの更新後にSenseCAP Card Tracker T1000-Eが応答しなくなり、緑色のLEDが点灯したままの場合、デバイスはDFUモードで停止しています。以下をお試しください。
 
-1. DFUモードを終了するために強制再起動します：ボタンを押し続けたまま、充電ケーブルを接続します。
-2. 再起動後、デバイスが正常に起動するか確認します。起動しない場合は、手動でDFUモードに入ります — デバイスのボタンを押し続けたまま、**素早く**充電ケーブルを2回接続します。この操作は数回試す必要があるかもしれません。`T1000-E`という名前のディスクが表示されたら、[Firmware Flashing](#firmware-flashing) ガイドに従って、適切なアプリケーションファームウェアを再インストールしてください。
-3. それでもデバイスを復旧できず、DFUシリアルポートが利用可能な場合は、[Device bricked](#device-bricked) に従ってブートローダーを書き込み直し、その後アプリケーションファームウェアを再インストールしてください。
+1. 強制的に再起動してDFUモードを終了します。ボタンを長押ししながら、充電ケーブルを接続します。
+2. 再起動後、デバイスが正常に起動するか確認します。起動しない場合は、手動でDFUモードに入ります。デバイスのボタンを長押ししながら、充電ケーブルを**素早く**2回接続します。数回試す必要がある場合があります。`T1000-E`という名前のディスクが表示されたら、[ファームウェアの書き込み](#ファームウェアの書き込み)ガイドに従って、適切なアプリケーションファームウェアを再インストールします。
+3. それでもデバイスを復旧できず、DFUシリアルポートが利用可能な場合は、[デバイスが使用不能になった場合](#デバイスが使用不能になった場合)に従ってブートローダーを再書き込みし、その後アプリケーションファームウェアを再インストールします。
 
-デバイスがDFUモードに入れない、またはPCに認識されない場合は、テクニカルサポートにお問い合わせください。
+デバイスをDFUモードにできない場合や、コンピューターで検出できない場合は、テクニカルサポートにお問い合わせください。
 
 ### デバイスの電源が入らない
 
-- デバイスを1〜2時間充電します
+- デバイスを1～2時間充電します
 
 - 充電ケーブルを交換します
 
- - それでも改善しない場合は、デバイスのボタンを押し続けたまま充電ケーブルを接続し、PCにディスクが表示されるか確認してください。表示された場合は、[こちらをクリック](https://wiki.seeedstudio.com/ja/sensecap_t1000_e_meshcore/#flash-the-bootloader)してブートローダーを再インストールしてください。
+ - それでも解決しない場合は、デバイスのボタンを長押ししながら充電ケーブルを接続し、PCにディスクが表示されるか確認します。表示された場合は、[こちらをクリック](https://wiki.seeedstudio.com/ja/sensecap_t1000_e_meshcore/#ブートローダーを書き込む)してブートローダーを再インストールします。
 
-### デバイスがブートループに陥る
+### デバイスが起動ループから抜け出せない
 
-**説明：**
+**症状：**
 
-デバイスが繰り返し再起動し、シリアルポートが接続と切断を繰り返します。
+デバイスが繰り返し再起動し、シリアルポートの接続と切断が繰り返されます。
 
 **解決方法：**
 
-- ステップ1：手動でDFUモードに入ることを試します。デバイスのボタンを押し続けたまま、**素早く**充電ケーブルを2回接続します。緑色LEDが点灯しっぱなしになります。
+- ステップ1：手動でDFUモードに入ることを試みます。デバイスのボタンを長押ししながら、充電ケーブルを**素早く**2回接続すると、緑色のLEDが点灯したままになります。
 
 :::note
-DFUモードに正常に入るには、この操作を素早く行う必要があります。複数回試す必要があるかもしれません。
+DFUモードに入るには、この操作を素早く行う必要があります。複数回試す必要がある場合があります。
 :::
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/dfu-mode2.gif" alt="pir" width={600} height="auto" /></p>
@@ -294,15 +294,15 @@ DFUモードに正常に入るには、この操作を素早く行う必要が�
 
 - ステップ3：ファームウェアを書き込みます
 
-### デバイスがブリックした場合
+### デバイスが使用不能になった場合
 
-#### 説明
+#### 症状
 
-デバイスが反応せず、LEDも点灯せず、アプリとペアリングできません。
+デバイスが応答せず、LEDも点灯せず、アプリとペアリングできません。
 
-**1) デバイスがまだDFUモードに入れる場合は、ブートローダーの書き込みを試してください。**
+**1) デバイスをDFUモードにできる場合は、ブートローダーの書き込みを試してください**。
 
-#### ブートローダーを書き込む
+#### ブートローダーの書き込み
 
 - [ブートローダーのダウンロード](https://files.seeedstudio.com/wiki/SenseCAP/lorahub/t1000_e_bootloader-0.9.1-5-g488711a_s140_7.3.0.zip)
 
@@ -311,21 +311,21 @@ DFUモードに正常に入るには、この操作を素早く行う必要が�
 </div>
 
 :::danger note
-ブートローダーを書き込む際は、ケーブル接続が安定していることを必ず確認し、書き込み処理中に**絶対に**ケーブルを抜かないでください。
+ブートローダーを書き込む際は、ケーブルが安定して接続されていることを確認し、書き込み中は**絶対に**取り外さないでください。
 :::
 
-**ステップ1：Adafruit-nrfutil のインストール**
+**ステップ1：Adafruit-nrfutilのインストール**
 
-Windowsユーザーは、「Win」キーと「r」キーを押し、ポップアップウィンドウに「cmd」と入力して「Enter」を押します。これでコマンドラインを開くことができます。 
+Windowsユーザーは、"Win"キーと"r"キーを押し、表示されたウィンドウに"cmd"と入力して、"Enter"を押します。これでコマンドラインを開けます。 
 
-Macユーザーは、「Command」キーと「Space」キーを押してSpotlightを開き、「termial」と入力して「Return」を押します。これでコマンドラインを開くことができます。 
+Macユーザーは、"Command"キーと"Space"キーを押してSpotlightを開きます。次に"termial"と入力し、"Return"を押します。これでコマンドラインを開けます。 
 
 **前提条件**
 
 - [Python3](https://www.python.org/downloads/)
 - [pip3](https://pip.pypa.io/en/stable/installation/)
 
-コマンドラインで、pythonとpipが正しくインストールされているか確認します。
+コマンドラインで、Pythonとpipが正常にインストールされているか確認します。
 
 ```
 python --version
@@ -335,12 +335,12 @@ python --version
 python -m pip --version
 ```
 
-その後、「Python xxx」と「pip xxx」が表示されるはずです。表示されない場合は、Pythonを再インストールしてみてください。
+「Python xxx」と「pip xxx」が表示されるはずです。表示されない場合は、Pythonのインストールを再度お試しください。
 
 <Tabs>
-<TabItem value="pypi" label="PyPI からインストール">
+<TabItem value="pypi" label="PyPIからインストール">
 
-これは推奨される方法です。
+この方法を推奨します。
 
 <Tabs>
 <TabItem value="windows" label="Windows">
@@ -350,17 +350,17 @@ python -m pip install --user adafruit-nrfutil
 adafruit-nrfutil version
 ```
 
-`adafruit-nrfutil` が認識されない場合は、インストールパスを確認してください。
+`adafruit-nrfutil`が認識されない場合は、インストールパスを確認します。
 
 ```
 python -m pip show adafruit-nrfutil
 ```
 
-これはインストール場所の例です。
+これがインストール先です。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/location.png" alt="pir" width={600} height="auto" /></p>
 
-パスを手動で追加する必要がある場合があります。前の手順で表示されたインストール場所をコピーし、次のように追加します。
+パスを手動で追加する必要がある場合があります。前の手順で表示されたインストール先をコピーし、以下のように追加します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/AddPath.png" alt="pir" width={1000} height="auto" /></p>
 
@@ -373,13 +373,13 @@ python3 -m pip install --user adafruit-nrfutil
 adafruit-nrfutil version
 ```
 
-`adafruit-nrfutil` が認識されない場合は、Pythonユーザースクリプトディレクトリ（ホームディレクトリ配下の `bin`）をPATHに追加してください。
+`adafruit-nrfutil`が認識されない場合は、Pythonのユーザースクリプトディレクトリ（ホームディレクトリ内の`bin`）をPATHに追加します。
 
 </TabItem>
 
 <TabItem value="linux" label="Linux">
 
-pipx を使って `adafruit-nrfutil` をインストールします。
+pipxを使用して`adafruit-nrfutil`をインストールします。
 
 ```
 sudo apt install pipx
@@ -387,7 +387,7 @@ pipx install adafruit-nrfutil
 pipx ensurepath
 ```
 
-Fedoraでは、apt の代わりに `sudo dnf install pipx` を使用してください。ターミナルを再起動し、次を確認します。
+Fedoraでは、aptの代わりに`sudo dnf install pipx`を使用します。ターミナルを開き直してから、確認します。
 
 ```
 adafruit-nrfutil version
@@ -400,37 +400,37 @@ adafruit-nrfutil version
 
 <TabItem value="sou" label="ソースからインストール">
 
-PyPiでのインストールに問題がある場合や、ツールを変更したい場合はこの方法を使用します。まずこのリポジトリをクローンし、そのフォルダに移動します。
+PyPiでのインストールに問題がある場合や、ツールを変更したい場合は、この方法を使用します。まず、このリポジトリをクローンし、そのフォルダーに移動します。
 
 ```
 git clone https://github.com/adafruit/Adafruit_nRF52_nrfutil.git
 cd Adafruit_nRF52_nrfutil
 ```
 
-注意：以下のコマンドでは `python3` を使用していますが、Windowsの場合は `python` に変更する必要があるかもしれません。これは、Windows版のPython 3.xの実行ファイル名が依然としてpython.exeであるためです。
+注：以下のコマンドでは`python3`を使用していますが、Windows版のPython 3.xでは引き続きpython.exeという名前が使用されるため、Windowsでは`python`に変更する必要がある場合があります。
 
-ホームディレクトリ内のユーザースペースにインストールするには：
+ホームディレクトリ内のユーザー領域にインストールするには、次のようにします。
 
 ```
 pip3 install -r requirements.txt
 python3 setup.py install
 ```
 
-`pip3 install` 実行時にパーミッションエラーが発生する場合、`pip3` が古いか、システムディレクトリにインストールしようとしている可能性があります。その場合は `--user` フラグを使用してください。
+`pip3 install`の実行時に権限エラーが発生する場合は、`pip3`が古いか、システムディレクトリにインストールするよう設定されています。その場合は、`--user`フラグを使用します。
 
 ```
 pip3 install --user -r requirements.txt
 python3 setup.py install
 ```
 
-システムディレクトリにインストールしたい場合（一般的には非推奨）：
+システムディレクトリにインストールする場合は、次のようにします（通常は推奨されません）。
 
 ```
 sudo pip3 install -r requirements.txt
 sudo python3 setup.py install
 ```
 
-ユーティリティの自己完結型実行バイナリ（WindowsおよびMacOS）を生成するには、次のコマンドを実行します。
+このユーティリティの自己完結型実行バイナリを生成するには（WindowsおよびMacOS）、次のコマンドを実行します。
 
 ```
 pip3 install pyinstaller
@@ -440,13 +440,13 @@ cd Adafruit_nRF52_nrfutil\nordicsemi
 pyinstaller __main__.py --onefile --clean --name adafruit-nrfutil
 ```
 
-`.exe` ファイルは `Adafruit_nRF52_nrfutil\nordicsemi\dist\adafruit-nrfutil`（Windowsの場合は `.exe` 付き）にあります。
-利便性のために、%PATH% に含まれるディレクトリなど、別の場所にコピーまたは移動してください。
+実行ファイルは`Adafruit_nRF52_nrfutil\nordicsemi\dist\adafruit-nrfutil`にあります（Windowsでは拡張子が`.exe`になります）。
+必要に応じて、%PATH%内のディレクトリなど、別の場所にコピーまたは移動してください。
 
 </TabItem>
 </Tabs>
 
-**ステップ2：ポート番号を確認する**
+**ステップ2：ポート番号の確認**
 
 デバイスをPCに接続し、ポート番号を確認します。
 
@@ -456,22 +456,22 @@ Windowsユーザーの場合の例：
 Macユーザーの場合の例：
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/usb-port.png" alt="pir" width={600} height="auto" /></p>
 
-**ステップ3：ブートローダーを書き込む**
+**ステップ3：ブートローダーの書き込み**
 
-ターミナルまたはコマンドプロンプトで、ブートローダーのzipパッケージをダウンロードしたディレクトリに移動し、次のコマンドを実行します。その際、デバイスに対応する正しいポートに置き換えてください。
+ターミナルまたはコマンドプロンプトで、ダウンロードしたブートローダーのzipパッケージがあるディレクトリに移動し、デバイスの正しいポートに置き換えて次のコマンドを実行します。
 
-- **Windows の場合**：
+- **Windowsの場合**：
 
 ```
 adafruit-nrfutil --verbose dfu serial --package t1000_e_bootloader-0.9.1-5-g488711a_s140_7.3.0.zip -p COMxx -b 115200 --singlebank --touch 1200
 ```
-COMXX をお使いのCOM番号に変更してください。例えば、デバイスがcom6の場合、コマンドを次のように変更します。
+COMXXをお使いのCOM番号に変更してください。例えば、デバイスがCOM6に接続されている場合は、コマンドを次のように変更します。
 
 `adafruit-nrfutil --verbose dfu serial --package t1000_e_bootloader-0.9.1-5-g488711a_s140_7.3.0.zip -p **COM6** -b 115200 --singlebank --touch 1200`
 
- 一部のデバイスは、このコマンドを入力した後にポート番号が変わることがあります。そのため、インストールに失敗した場合は、もう一度ポート番号を確認してください。
+ このコマンドを入力すると、ポート番号が変わるデバイスもあります。インストールに失敗した場合は、ポート番号を再度確認してください。
 
-- **その他のOSの場合**：
+- **その他の場合**：
 
 ```
 adafruit-nrfutil --verbose dfu serial --package t1000_e_bootloader-0.9.1-5-g488711a_s140_7.3.0.zip -p /dev/cu.usbmodemXXXX -b 115200 --singlebank --touch 1200
@@ -479,24 +479,24 @@ adafruit-nrfutil --verbose dfu serial --package t1000_e_bootloader-0.9.1-5-g4887
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/flash-success.png" alt="pir" width={800} height="auto" /></p>
 
-上記の手順が完了したら、[こちらをクリック](https://wiki.seeedstudio.com/ja/sensecap_t1000_e_meshcore/#firmware-flashing)してアプリケーションファームウェアを書き込んでください。
+上記の手順が完了したら、[こちらをクリック](https://wiki.seeedstudio.com/ja/sensecap_t1000_e_meshcore/#ファームウェアの書き込み)してアプリケーションファームウェアを書き込みます。
 
-**2) デバイスがDFUモードに入れないが、シリアルポートは検出できる場合。**
+**2) デバイスをDFUモードにできないが、シリアルポートは検出できる場合**。
 
 - シリアルポートツールを開きます
 
-- ボーレートを `1200` に設定します。
+- ボーレートを`1200`に設定します。
 
 - デバイスを接続します。
-   接続するとライトが一瞬点滅します。ライトが点灯したままになるまでこれを繰り返してください。これはデバイスがDFUモードに戻れたことを意味します。その後、[bootloader](https://wiki.seeedstudio.com/ja/sensecap_t1000_e_meshcore/#flash-the-bootloader) -> [Erase flash](https://wiki.seeedstudio.com/ja/sensecap_t1000_e_meshcore/#flash-erase) -> [flash the firmware](https://wiki.seeedstudio.com/ja/sensecap_t1000_e_meshcore/#flash-firmware) の順に書き込みを行います。
+   接続すると、ランプが短く点滅します。ランプが点灯したままになるまで繰り返してください。点灯したままになれば、デバイスが DFU モードに戻ったことを意味します。その後、[ブートローダーを書き込み](https://wiki.seeedstudio.com/ja/sensecap_t1000_e_meshcore/#ブートローダーを書き込む)-> [フラッシュを消去](https://wiki.seeedstudio.com/ja/sensecap_t1000_e_meshcore/#フラッシュ消去) -> [ファームウェアを書き込みます](https://wiki.seeedstudio.com/ja/sensecap_t1000_e_meshcore/#ファームウェアを書き込む)
 
-**3) デバイスがDFUモードに入れず、シリアルポートも表示されない**
+**3) デバイスが DFU モードに入らず、シリアルポートも表示されない**
 
-- デバイスボタンを押し続けたまま、充電ケーブルを接続します。PCにディスクがポップアップ表示されたら、シリアルポートが見える場合があります。
+- デバイスのボタンを長押ししながら、充電ケーブルを接続します。PC にディスクが表示されると、シリアルポートが表示される場合があります。
 
-- それでもうまくいかない場合は、充電ケーブルを外し、バッテリーが完全に放電するまで数日間デバイスを放置してから、充電ケーブルを接続し直して再度ペアリングを試してください。
+- それでも解決しない場合は、充電ケーブルを取り外し、バッテリーが完全に放電するまでデバイスを数日間放置してください。その後、充電ケーブルを接続し、再度ペアリングを試してください。
 
-**4) 上記のいずれの手順でも解決しない場合は、テクニカルサポート（support@sensecapmx.com）までご連絡ください。**
+**4) 上記のいずれの手順でも解決しない場合は、テクニカルサポートにお問い合わせください：support@sensecapmx.com**
 
 ### ファームウェアの書き込みに失敗する
 
@@ -504,7 +504,7 @@ adafruit-nrfutil --verbose dfu serial --package t1000_e_bootloader-0.9.1-5-g4887
 
  <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/no-dfu-device.png" alt="pir" width={500} height="auto" /></p>
 
- デバイスがDFUモードになっているか確認してください。DFUモード中は緑色のライトが点灯し続けます。
+ デバイスが DFU モードになっているか確認してください。DFU モードでは緑色のランプが点灯したままになります。
 
 - **シリアルポートを開けない**
 
@@ -512,46 +512,54 @@ adafruit-nrfutil --verbose dfu serial --package t1000_e_bootloader-0.9.1-5-g4887
 
  ポートが正しいか確認するか、別のポートを試してください。
 
- ### デバイスが自動的に電源オフになる
+ ### デバイスの電源が自動的に切れる
 
  #### 説明
 
- - デバイスの電源を入れた後、しばらくすると自動的に電源が切れる、または再起動します。 
- - シリアルポートのログがしばらく流れた後に停止します。
+ - デバイスの電源を入れると、しばらくしてから自動的に電源が切れるか、再起動します。 
+ - シリアルポートのログがしばらく出力された後、停止します。
 
- これは、メッセージ送信処理が完了していない、設定中である、などの状態のときに、手動で強制的に再起動または電源オフしたことが原因である可能性があります。
+ これは、メッセージの送信処理が完了していないときや設定中などに、デバイスを手動で強制的に再起動または電源オフにしたことが原因である可能性があります。
 
  #### トラブルシューティング
 
-[flash-erase](https://wiki.seeedstudio.com/ja/sensecap_t1000_e_meshcore/#flash-erase) を実行します。 
+[フラッシュ消去](https://wiki.seeedstudio.com/ja/sensecap_t1000_e_meshcore/#フラッシュ消去)を実行してください。 
 
- ### 工場出荷時リセット
-デフォルト設定に戻したい場合は、工場出荷時リセットを行うことができます。工場出荷時リセットを行う方法は2つあります。
+ ### 工場出荷時設定へのリセット
+デフォルト設定に戻すには、工場出荷時設定へのリセットを実行できます。リセットには2つの方法があります。
 
-- デバイスを [Flash erase](https://wiki.seeedstudio.com/ja/sensecap_t1000_e_meshcore/#flash-erase) します。その後、最新のファームウェアを書き込みます。
+- デバイスの[フラッシュを消去](https://wiki.seeedstudio.com/ja/sensecap_t1000_e_meshcore/#フラッシュ消去)します。その後、最新のファームウェアを再度書き込みます。
 
-- アプリで `Factory Reset` ボタンをクリックします。デバイスは工場出荷時の設定で自動的に再起動します。 
+- アプリの `Factory Reset` ボタンをクリックします。デバイスが工場出荷時の設定で自動的に再起動します。 
   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/Reset.png" alt="pir" width={400} height="auto" /></p>
 
 ### 信号品質
 
-  - **SNR** は通信リンクの品質を反映します。通常のデバイスは -7 dB より高い値で動作します。SNR が -10 dB 未満のデバイスは性能が低いことを示します。
+  - **SNR** は通信リンクの品質を示します。正常なデバイスは通常、-7 dB を超える値で動作します。SNR が -10 dB 未満のデバイスは、性能が低いことを示します。
 
-  - **RSSI** はデバイスとその周囲の環境の両方によって決まります。通常のデバイスは -110 dBm より高い値で動作します。RSSI が -115 dBm 未満のデバイスは性能が低いと見なされます。 
+  - **RSSI** はデバイスとその周囲の環境の両方によって決まります。正常なデバイスは通常、-110 dBm を超える値で動作します。RSSI が -115 dBm 未満のデバイスは、性能が低いと見なされます。 
 
-      最良の信号状態を得るために、干渉が最小限で開けた障害物のない場所でデバイスを使用してください。
+      最良の信号状態を得るため、干渉が少なく、障害物のない開けた場所でデバイスを使用してください。
 
-### ポゴピン定義
+### ノードがメッセージを受信できないのはなぜですか？
+
+一方向の通信結果だけでは、ハードウェアの故障とは断定できません。以下を確認してください：
+
+- **同じ設定**：両方のデバイスで同じ LoRa リージョンと無線設定を使用していることを確認します。
+- **双方向**：プライベートメッセージには、各デバイスが相手の Advert を受信する必要があります。各デバイスから Advert を送信してください。
+- **Ping**：**Ping** が利用可能な場合、Ping が成功すれば往復通信を確認できます。
+
+### ポゴピンの定義
 
   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/PogoPin4.png" alt="pir" width={900} height="auto" /></p>
 
 ## リソース
 
 - [SenseCAP T1000 Tracker データシート](https://files.seeedstudio.com/products/SenseCAP/SenseCAP_Tracker_T1000_Datasheet.pdf)
-- [T1000-E for Meshtastic 消費テストおよびバッテリー寿命計算](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/T1000-E%20for%20Meshtastic%20Consumption%20Test%20and%20Battery%20Life%20Calculation.xlsx)
+- [Meshtastic 向け T1000-E の消費電力テストとバッテリー寿命の計算](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/T1000-E%20for%20Meshtastic%20Consumption%20Test%20and%20Battery%20Life%20Calculation.xlsx)
 - [UN38.3](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/UN38.3.zip)
 
-## 技術サポート & 製品ディスカッション
+## テクニカルサポートと製品に関するディスカッション
 
 <p style={{textAlign: 'center'}}>
   <a href="https://www.facebook.com/groups/1755190828846458" target="_blank">

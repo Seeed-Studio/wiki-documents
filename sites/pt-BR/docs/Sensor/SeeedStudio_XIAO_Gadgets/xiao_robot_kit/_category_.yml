@@ -1,0 +1,5 @@
+position: 1.5 # float position is supported
+label: 'Kit de Robô XIAO'
+collapsible: true # make the category collapsible
+collapsed: true # keep the category open by default
+className: xiao_robot_kit

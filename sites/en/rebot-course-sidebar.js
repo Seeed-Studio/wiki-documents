@@ -239,6 +239,11 @@ const sidebars = {
               "type": "doc",
               "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_EVO1",
               "label": "Evo-1 — Lightweight VLA"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_NAT_VLA",
+              "label": "NAT VLA — Streaming Action Tokens"
             }
           ]
         },
@@ -371,6 +376,11 @@ const sidebars = {
               "type": "doc",
               "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_COSMOS3",
               "label": "Cosmos 3 — Omnimodal World-Action Policies"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_PRAXIS_1",
+              "label": "Praxis-1 — From Video Pretraining to Robot Control"
             }
           ]
         },
@@ -439,6 +449,9 @@ const sidebars = {
         { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_isaacsim`, label: 'reBot-RS with Isaac Sim' },
         { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Web_Simulator_Developer_Guide`, label: 'reBot-RS Web Control System: Real Robot & MuJoCo' },
         { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Agent`, label: 'reBot-RS with Agent Claw' },
+        { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Ping_Pong` },
+        { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Parameter_Identification`, label: 'reBot-RS Parameter Identification & Dynamics Control' },
+        { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_PolicyIK`, label: 'reBot-RS Inverse Kinematics with PolicyIK' },
       ],
     },
   ],
@@ -491,6 +504,8 @@ const sidebars = {
         { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_isaacsim`, label: 'reBot-DM with Isaac Sim' },
         { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_Web_Simulator_Developer_Guide`, label: 'reBot-DM Web Control System: Real Robot & MuJoCo' },
         { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_Holoscan_Gravity_Compensation` },
+        { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_Parameter_Identification`, label: 'reBot-DM Parameter Identification & Dynamics Control' },
+        { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_PolicyIK`, label: 'reBot-DM Inverse Kinematics with PolicyIK' },
       ],
     },
   ],

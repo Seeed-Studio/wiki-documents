@@ -12,7 +12,7 @@ last_update:
   date: 2/25/2024
   author: Kasun Thushara
 createdAt: '2025-02-27'
-updatedAt: '2026-05-21'
+updatedAt: '2026-12-11'
 url: https://wiki.seeedstudio.com/recomputer_r1100_intro/
 ---
 
@@ -615,12 +615,10 @@ The **reComputer R1100** mainboard has **two Mini-PCIe slots** with the followin
   - **LoRa® module** (USB & SPI protocol)  
 
 :::note
- **4G and LoRa® modules cannot be used at the same time.**  
- **You cannot plug in two LoRa® modules on the board.**  
+
+**Both Mini-PCIe slots support LoRa® modules using the USB protocol. In addition, Mini-PCIe slot 2 supports LoRa® modules using the SPI protocol. The WM1302 module from Seeed Studio has been thoroughly tested and is fully compatible with the reComputer R1000. However, the USB version requires the use of the Mini PCIe designed for the 4G module, which means that if you would like to use both a 4G module and a LoraWAN® module at the same time, please choose the SPI version of the WM1302 LoraWAN® module.**
 
 :::
-
-This means you need to choose between using **4G or LoRa®**, and you can only have **one** LoRa® module installed at a time.
 
 ### Wi-Fi/BLE  
 

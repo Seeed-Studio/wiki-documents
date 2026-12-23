@@ -1,20 +1,20 @@
 ---
-description: Este guia explica como exibir as localizações dos dispositivos MeshCore em Mapas de Nós MeshCore.
-title: Mapa de Nós MeshCore
+description: Este guia explica como exibir as localizações dos dispositivos MeshCore nos mapas de nós do MeshCore.
+title: Mapa de nós do MeshCore
 keywords:
   - MeshCore
   - MeshMap
-  - MeshCore Node Map
+  - Mapa de nós do MeshCore
   - SenseCAP MeshTracker X1
 image: https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MAPPP.jpg
 slug: /meshcore_node_map_meshtracker_x1
 sku: 100087698
-sidebar_position: 4
+sidebar_position: 6
 last_update:
   date: 3/19/2026
   author: Michelle Huang
 createdAt: 2026-04-3
-updatedAt: '2026-09-18'
+updatedAt: '2026-11-24'
 url: https://wiki.seeedstudio.com/pt-br/meshcore_node_map_meshtracker_x1/
 ---
 import Tabs from '@theme/Tabs';

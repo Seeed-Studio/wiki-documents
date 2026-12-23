@@ -1,0 +1,10 @@
+position: 4.1
+label: 'Wio Tracker L1 1W Series'
+collapsible: true
+collapsed: true
+className: wio_tracker_l1_1w_node
+link:
+  type: generated-index
+  slug: /wio_tracker_node_1w
+  title: Wio Tracker L1 1W Node
+  description: Wio Tracker L1 1W Meshtastic Node

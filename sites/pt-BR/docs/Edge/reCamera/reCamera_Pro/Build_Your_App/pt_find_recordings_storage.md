@@ -1,22 +1,22 @@
 ---
 description: Encontre, visualize e baixe arquivos gravados na reCamera Pro e gerencie o espaço de armazenamento do dispositivo e as políticas de sobrescrita.
-title: Encontrar Gravações e Armazenamento
+title: Encontrar gravações e armazenamento
 keywords:
   - reCamera
   - reCamera Pro
-  - storage
-  - recording
-  - file preview
+  - armazenamento
+  - gravação
+  - visualização de arquivos
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_storage
 sku: 10003420
 sidebar_position: 7
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_storage/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Encontrar Gravações e Armazenamento

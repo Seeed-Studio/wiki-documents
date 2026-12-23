@@ -1,23 +1,23 @@
 ---
-description: Quais formatos de modelo, frameworks, algoritmos e campos de saída a reCamera Pro suporta — um resumo de compatibilidade para implantar seus próprios modelos.
-title: Compatibilidade de Modelos e Formatos de Saída
+description: Quais formatos de modelo, frameworks, algoritmos e campos de saída são compatíveis com a reCamera Pro — um resumo de compatibilidade para implantar seus próprios modelos.
+title: Compatibilidade de modelos e formatos de saída
 keywords:
   - reCamera
   - reCamera Pro
   - RKNN
   - RV1126B
-  - model compatibility
-  - inference output
+  - compatibilidade de modelos
+  - saída de inferência
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_model_compatibility
 sku: 10003420
 sidebar_position: 4
 last_update:
-  date: 09/21/2026
-  author: MOSS
+  date: '2026-12-22'
+  author: yylin
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_model_compatibility/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # Compatibilidade de Modelos e Formatos de Saída
@@ -103,7 +103,7 @@ Gravações também podem ser acionadas diretamente pelos resultados de inferên
 
 ## Inferência nativa (C/C++)
 
-Para aplicações personalizadas fora da interface Web, os modelos são carregados por meio da API C do RKNN Runtime. Configuração de cross-compilation e um aplicativo mínimo: [Configuração do SDK](/pt-br/recamera_pro_sdk_setup/), [Desenvolvimento Nativo](/pt-br/recamera_pro_media_dev/). Um fluxo de trabalho assistido por agente de IA com um template em C++: [Desenvolver com Agentes de Codificação em IA](/pt-br/recamera_pro_development_cpp_skill/).
+Para aplicações personalizadas fora da interface Web, os modelos são carregados por meio da API C do RKNN Runtime. Configuração de cross-compilation e um aplicativo mínimo: [Configuração do SDK](/pt-br/recamera_pro_sdk_setup/), [Desenvolvimento Nativo](/pt-br/recamera_pro_media_dev/). Um fluxo de trabalho assistido por agente de IA: [Usar a Skill (Python SDK)](/pt-br/recamera_pro_python_sdk_skill/).
 
 ## Modelos de som
 

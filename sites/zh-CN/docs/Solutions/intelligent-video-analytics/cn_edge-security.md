@@ -16,16 +16,17 @@ keywords:
   - reComputer
   - Jetson
   - RK3588
+  - RK3576
   - Hailo-8
   - MQTT
 image: https://files.seeedstudio.com/wiki/reference-design/edge_security/wall-4up-en-25c00317.png
 slug: /solutions/edge-security
 sidebar_position: 3
 last_update:
-  date: 09/07/2026
+  date: 12/23/2026
   author: seeed-solutions-hub
 createdAt: '2026-09-07'
-updatedAt: '2026-10-30'
+updatedAt: '2026-12-23'
 url: https://wiki.seeedstudio.com/cn/solutions/edge-security/
 generated_from: sensecraft-solutions@edge_security
 ---
@@ -92,7 +93,7 @@ generated_from: sensecraft-solutions@edge_security
             </div>
             <div class="info-content">
                 <h3>多平台硬件支持与代码开源</h3>
-                <p>支持 Jetson（TensorRT）、RK3588（RKNN）与 Hailo-8（HailoRT），Docker 编排与模型部署代码完全开源。</p>
+                <p>支持 Jetson（TensorRT）、RK3588 / RK3576（RKNN）与 Hailo-8（HailoRT），Docker 编排与模型部署代码完全开源。</p>
             </div>
         </li>
     </ul>
@@ -148,7 +149,15 @@ generated_from: sensecraft-solutions@edge_security
 
 ### 摄像头
 
-一路固定机位的 IP 摄像头，**必须输出 H.264**——三条路线的解码路径都是按 H.264 建的。走标准 RTSP，现有摄像头不用换。
+一路固定机位的 IP 摄像头，**必须输出 H.264**——各条路线的解码路径都是按 H.264 建的。走标准 RTSP，现有摄像头不用换。
+
+:::caution[宇视（Uniview）摄像头须关闭 Ultra 265 / H.265]
+系统不支持 H.265 与宇视 **Ultra 265** 编码。部署前请在摄像头 Web 管理页面将对应码流切换为 **H.264**，并先用 VLC 验证 RTSP 地址可正常播放。
+
+常见宇视 RTSP 地址格式：
+- 直连 IP 摄像头：`rtsp://<user>:<pass>@<ip>:554/media/video1`（主码流） / `rtsp://<user>:<pass>@<ip>:554/media/video2`（子码流）
+- 经宇视 NVR 转发：`rtsp://<user>:<pass>@<nvr-ip>:554/unicast/c<ch>/s0/live`（主码流） / `rtsp://<user>:<pass>@<nvr-ip>:554/unicast/c<ch>/s1/live`（子码流）
+:::
 
 ### 主机
 
@@ -158,12 +167,13 @@ generated_from: sensecraft-solutions@edge_security
 |---|---|---|---|---|---|
 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/961a49e1875f8c1f40e5990d74e68365/1/-/1-114110311-recomputer-super-j3010-nano-8g.jpg" alt="reComputer Super J3011" width="110" /> | [reComputer Super J3011 / Super J4012](https://www.seeedstudio.com/reComputer-Super-J3011-p-6444.html)<br/>Jetson Orin 模组 | Jetson GPU（TensorRT） | NVDEC 硬解 | 8090 / 1883 / 8099 | 约 10 GB（含引擎构建） |
 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/961a49e1875f8c1f40e5990d74e68365/3/5/3588_26__1.png" alt="reComputer RK3588" width="110" /> | [reComputer RK3588 系列](https://www.seeedstudio.com/reComputer-RK3588-30-p-6817.html)<br/>瑞芯微 NPU | 瑞芯微 NPU（RKNN） | 板载 MPP 硬解 | 8090 / 1883 / 8099 | 约 6 GB |
+| <img src="https://media-cdn.seeedstudio.com/media/catalog/product/3/5/3576_gif_26__3_1.gif" alt="reComputer RK3576" width="110" /> | [reComputer RK3576 系列](https://www.seeedstudio.com/reComputer-RK3576-30-p-6815.html)<br/>瑞芯微 NPU | 瑞芯微 NPU（RKNN） | 板载 MPP 硬解 | 8090 / 1883 / 8099 | 约 6 GB |
 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/961a49e1875f8c1f40e5990d74e68365/1/-/1-recomputer-industrail-r2000.jpg" alt="reComputer Industrial R2035-12" width="110" /> | [reComputer Industrial R2035-12](https://www.seeedstudio.com/reComputer-Industrial-R2035-12-p-6542.html)<br/>无风扇工业机箱 | Hailo-8（HailoRT） | CPU 软解 | 8090 / 1883 / 8099 | 约 6 GB |
 
 各路线的额外前置条件：
 
 - **Jetson**：检测器加载的是在目标设备上构建的 TensorRT 引擎，首次部署会在设备上构建，实测 361 秒。解码走 NVDEC，非 Jetson 主机在预检阶段就会失败，不会退到软解运行。
-- **RK3588**：板卡上要有 `/usr/lib/librknnrt.so`，`python3` 能 import `rknn_toolkit_lite2`，并存在硬解节点 `/dev/mpp_service`。三者缺一，部署步骤会提前失败。
+- **RK3588 / RK3576**：板卡必须使用预装完整组件的出厂系统镜像，包含 `/usr/lib/librknnrt.so`（2.3.2）、`python3` 可 import `rknn_toolkit_lite2`、`gstreamer1.0-rockchip1` 以及硬解节点 `/dev/mpp_service`（未预装上述组件的通用 Armbian 镜像会在预检失败）。RK3576 加载 `yolov8n_zoo_int8.rk3576.rknn`（`edge-security-detector-rknpu2`）；RK3576 整机多路 RTSP 长稳验收目前处于 staging 阶段。
 - **Hailo-8**：HailoRT 版本要与驱动一致（实测 4.21.0）。加速器上下文是独占的，`/dev/hailo0` 不能被别的进程占着。
 
 **多个点位合成一份告警列表**：装共享 Hub 套餐，在一台常开机器上跑 broker、规则引擎和工作台，本机不带检测器，再把各检测器的 `mqtt_host` 指过去。接进来的检测器不必同型。
@@ -179,7 +189,7 @@ hub 不需要单独的服务器：在一块同时跑着检测器的 RK3588 板�
 
 机位要求：要防的门、通道或区域完整在画面里，人走过时不被货架、机柜或立柱长时间挡住。装好之后不能再动。
 
-四个套餐（Jetson 单机、RK3588 单机、Hailo 单机、共享 Hub）都是两步：部署服务栈，然后打开工作台。具体到每台设备的操作步骤在可部署方案页：
+五个套餐（Jetson 单机、RK3588 单机、RK3576 单机、Hailo 单机、共享 Hub）都是两步：部署服务栈，然后打开工作台。具体到每台设备的操作步骤在可部署方案页：
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com.cn/solutions/reference-designs/edge_security" target="_blank">
@@ -191,7 +201,7 @@ hub 不需要单独的服务器：在一块同时跑着检测器的 RK3588 板�
 
 填入主机地址和摄像头 RTSP 地址，部署三个容器：`mosquitto`（broker）、`hub`（规则引擎 + 工作台）、`detector`（检测器）。
 
-部署完成后这一步会打印 hub 的健康检查返回，以及首次启动生成的管理员密码——**没有固定默认密码**，随机生成的那一条也写在 hub 容器里的 `/data/initial-password.txt`。随后打印检测器实际协商到的解码方式，期望是硬解：RK3588 上是 `mppvideodec`，Jetson 上是 `nvv4l2decoder`。
+部署完成后这一步会打印 hub 的健康检查返回，以及首次启动生成的管理员密码——**没有固定默认密码**，随机生成的那一条也写在 hub 容器里的 `/data/initial-password.txt`。随后打印检测器实际协商到的解码方式，期望是硬解：RK3588 / RK3576 上是 `mppvideodec`，Jetson 上是 `nvv4l2decoder`。
 
 ### 步骤 2：打开工作台
 
@@ -300,7 +310,7 @@ hub 不需要单独的服务器：在一块同时跑着检测器的 RK3588 板�
 | reComputer RK3588 系列 | 36.2–44.5 ms | 55.8–56.2 ms | 38.1–46.3 ms | 单核 16.4–17.9% | 214 MB | 瑞芯微 MPP，内核层确认 |
 | reComputer R2000 系列（R2135-12，Hailo-8） | 7.7 ms | 8.4 ms | 9.5 ms | 单核 8.7–13.0% | 127–131 MB | CPU 软解 |
 
-条件：30 秒预热后采样 120 秒，`inference_time_ms` 与 `pipeline_ms` 读报文字段，各平台同一套定义；CPU 按 5 秒窗口折算成单核百分比。reComputer R2000 系列没有 H.264 硬解，全管线与 CPU 占用里都含 CPU 软解：单帧推理列可以与另两台比较，全管线列不能，且差距随分辨率增大。满负荷跑分循环测出的延迟偏乐观：Jetson 上循环比实际管线快 8%，RK3588 上快 6%–66%。
+条件：30 秒预热后采样 120 秒，`inference_time_ms` 与 `pipeline_ms` 读报文字段，各平台同一套定义；CPU 按 5 秒窗口折算成单核百分比。reComputer R2000 系列没有 H.264 硬解，全管线与 CPU 占用里都含 CPU 软解：单帧推理列可以与另两台比较，全管线列不能，且差距随分辨率增大。满负荷跑分循环测出的延迟偏乐观：Jetson 上循环比实际管线快 8%，RK3588 上快 6%–66%。在 reComputer RK3576 系列（`librknnrt.so` 2.3.2、`yolov8n_zoo_int8.rk3576.rknn`）上实测单帧 NPU 推理 **59.2 ms**，多路 RTSP 整机吞吐正在补充验收。
 
 复现：[edge-security-kit](https://github.com/suharvest/edge-security-kit)。
 
