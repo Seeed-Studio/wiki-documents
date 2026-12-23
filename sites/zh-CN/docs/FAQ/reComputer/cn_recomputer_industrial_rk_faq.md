@@ -48,7 +48,7 @@ keywords:
 
 **最近验证时间：** 2026-11-01
 
-该设备支持 UPS 模块，该模块即将开售。对于 TPM 模块，RK3576 具备内置的硬件安全机制，因此无需额外添加 TPM 模块。
+该设备不支持 UPS 模块。对于 TPM 模块，RK3576 具备内置的硬件安全机制，因此无需额外添加 TPM 模块。
 
 1. 安全启动：芯片在 ROM 中携带 BootROM 代码；在启动时，它会逐步验证后续加载程序的数字签名。公钥的哈希值可以被写入芯片的一次性 OTP 存储器或 eFuse 中用于验证。Rockchip 还提供了如 rksecure 等工具来管理安全启动状态。
 2. ARM TrustZone：RK3576 支持 ARM TrustZone，可将 CPU 和内存资源划分为安全世界（Secure World）和普通世界（Normal World）

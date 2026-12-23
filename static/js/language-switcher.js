@@ -1,6 +1,6 @@
 // 语言切换器 - 生产环境优化版本
-// 生成时间: 2026-12-21 17:15:11 (北京时间)
-// 多语言页面: 2811 个
+// 生成时间: 2026-12-23 09:41:33 (北京时间)
+// 多语言页面: 2814 个
 
 (function() {
   'use strict';
@@ -4560,13 +4560,6 @@
     "pt"
   ],
   "/recamera_pro_deploy_checklist": [
-    "cn",
-    "en",
-    "es",
-    "ja",
-    "pt"
-  ],
-  "/recamera_pro_development_cpp_skill": [
     "cn",
     "en",
     "es",
@@ -13909,6 +13902,13 @@
     "ja",
     "pt"
   ],
+  "/respeaker_clip_hub/agents": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/respeaker_clip_basic_sdk_guide": [
     "cn",
     "en",
@@ -13958,6 +13958,20 @@
     "ja",
     "pt"
   ],
+  "/respeaker_clip_hub": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_clip_hub/projects": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/respeaker_clip_python_build_app": [
     "cn",
     "en",
@@ -13994,6 +14008,13 @@
     "pt"
   ],
   "/respeaker_clip_service_integration": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/respeaker_clip_hub/tutorials": [
     "cn",
     "en",
     "es",
