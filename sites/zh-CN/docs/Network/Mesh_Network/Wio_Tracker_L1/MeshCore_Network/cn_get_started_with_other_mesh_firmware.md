@@ -1,5 +1,5 @@
 ---
-description: 介绍如何通过网页 USB 或拖放方式在 Wio Tracker L1 Pro 上烧录 MeshCore 固件，以及如何在应用中配置 LoRa 区域、GPS 和发送消息。
+description: 介绍如何通过 Web USB 或拖放方式在 Wio Tracker L1 Pro 上烧录 MeshCore 固件，以及如何在应用中配置 LoRa 区域、GPS 和发送消息。
 title: MeshCore 入门指南
 keywords:
   - Meshcore
@@ -32,19 +32,19 @@ import TabItem from '@theme/TabItem';
 
 ### 方法一：通过网页烧录工具
 
-使用 USB 线将设备连接到电脑。请确保该线缆支持数据传输。
+使用 USB 线缆将设备连接到计算机。请确保线缆支持数据传输。
 
 :::warning
-数据传输期间请保持 USB 线连接，否则可能损坏设备。
+数据传输期间请保持 USB 线缆连接，否则可能损坏设备。
 :::
 
-访问 [Meshcore 网页烧录工具](https://meshcore.io/flasher)。
+前往 [Meshcore 网页烧录工具](https://meshcore.io/flasher)。
 
 在 `Community Firmware` 分组中选择 `Seeed Studio Wio Tracker L1 Pro`。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/L1ProMeshcoreSelection.png" alt="pir" width={800} height="auto" /></p>
 
-选择 `Companion Bluetooth`。烧录蓝牙伴侣固件的设备可以连接到应用。如果要烧录其他固件，请[点击此处](https://docs.meshcore.io/)查看教程。
+选择 `Companion Bluetooth`。烧录蓝牙配套固件的设备可以连接到应用。如果要烧录其他固件，请[点击此处](https://docs.meshcore.io/)查看教程。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/BluetoothCompanion.png" alt="pir" width={800} height="auto" /></p>
 
@@ -68,25 +68,25 @@ import TabItem from '@theme/TabItem';
 
 如果点击 `Flash` 后没有响应，请再次点击 `Enter DFU`，然后点击 `Flash`，确保已成功进入 DFU 模式。
 
-当进度条完全填满时，表示烧录已完成。随后设备将自动重启。
+进度条完全填满时，表示烧录已完成。随后设备将自动重启。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/FlashProgress.png" alt="pir" width={800} height="auto" /></p>
 
 ### 方法二：拖放
 
-使用 USB 线将设备连接到电脑。请确保该线缆支持数据传输。
+使用 USB 线缆将设备连接到计算机。请确保线缆支持数据传输。
 
 :::warning
-数据传输期间请保持 USB 线连接，否则可能损坏设备。
+数据传输期间请保持 USB 线缆连接，否则可能损坏设备。
 :::
 
-访问 [Meshcore 网页烧录工具](https://meshcore.io/flasher)。
+前往 [Meshcore 网页烧录工具](https://meshcore.io/flasher)。
 
 在 `Community Firmware` 分组中选择 `Seeed Studio Wio Tracker L1 Pro`。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/L1ProMeshcoreSelection.png" alt="pir" width={800} height="auto" /></p>
 
-选择 `Companion Bluetooth`。烧录蓝牙伴侣固件的设备可以连接到应用。如果要烧录其他固件，请[点击此处](https://docs.meshcore.io/)查看教程。
+选择 `Companion Bluetooth`。烧录蓝牙配套固件的设备可以连接到应用。如果要烧录其他固件，请[点击此处](https://docs.meshcore.io/)查看教程。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/BluetoothCompanion.png" alt="pir" width={800} height="auto" /></p>
 
@@ -100,11 +100,11 @@ import TabItem from '@theme/TabItem';
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/ManualDFU.png" alt="pir" width={800} height="auto" /></p>
 
-将下载的 UF2 文件拖到弹出的磁盘中。
+将下载的 UF2 文件拖放到弹出的磁盘中。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/DragDrop.png" alt="pir" width={800} height="auto" /></p>
 
-固件烧录成功后，磁盘会消失。此时设备中没有固件，因此设备`NOT`会自动重启。
+固件成功烧录后，磁盘将消失。此时设备中没有固件，因此设备`NOT`会自动重启。
 
 #### 烧录固件
 
@@ -120,11 +120,11 @@ import TabItem from '@theme/TabItem';
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/ManualDFU.png" alt="pir" width={800} height="auto" /></p>
 
-将下载的 UF2 文件拖到弹出的磁盘中。
+将下载的 UF2 文件拖放到弹出的磁盘中。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/L1FlashDragDrop.png" alt="pir" width={800} height="auto" /></p>
 
-固件烧录成功后，磁盘会消失。此时设备中没有固件，因此设备不会自动重启。
+固件成功烧录后，磁盘将消失。此时设备中没有固件，因此设备不会自动重启。
 
 ## 配置
 
@@ -151,7 +151,7 @@ import TabItem from '@theme/TabItem';
 输入设备屏幕上显示的 PIN 码，然后点击 `Pair` 连接设备。
 
 :::tip
-如果连接失败，请打开手机的蓝牙列表，对设备执行 `forget` 或 `Unpair` 操作，然后尝试重新连接。
+如果连接失败，请打开手机的蓝牙设备列表，对该设备执行 `forget` 或 `Unpair` 操作，然后尝试重新连接。
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/Unpair.jpg" alt="pir" width={300} height="auto" /></p>
 :::
 
@@ -178,7 +178,7 @@ import TabItem from '@theme/TabItem';
 
 ### 配置 LoRa
 
-要开始通过网状网络通信，必须设置您的区域。此设置决定设备使用的频率范围，应根据您所在的地区进行设置。
+要开始通过网状网络通信，必须设置所在区域。此设置决定设备使用的频率范围，应根据您的地理位置进行设置。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/SetRegion.png" alt="pir" width={600} height="auto" /></p>
 
@@ -192,19 +192,19 @@ import TabItem from '@theme/TabItem';
 |US|美国|902.0 - 928.0|100|30|
 |EU_868|欧盟 868 MHz|869.4 - 869.65|10|27|
 
-现在您已在设备上设置了 LoRa 区域，可以继续根据需要配置其他 [LoRa 参数](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md#5-general)。
+现在您已在设备上设置 LoRa 区域，可以继续根据需要配置其他 [LoRa 参数](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md#5-general)。
 
 ### 配置 GPS
 
 如果要使用 GPS，请将其启用。
 
-您可以在应用的 `Position Settings` 中启用 GPS，也可以进入设备的 GPS 页面，按下四向摇杆来开启或关闭 GPS。
+您可以前往应用中的 `Position Settings` 启用 GPS，也可以前往设备的 GPS 页面，按下四向摇杆以开启或关闭 GPS。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/GPSSetting.png" alt="pir" width={500} height="auto" /></p>
 
 ### 配置蜂鸣器
 
-按下用户按钮三次，即可控制蜂鸣器开启或关闭。
+按下 User 按钮三次，即可控制蜂鸣器开启或关闭。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/User.png" alt="pir" width={500} height="auto" /></p>
 
@@ -213,7 +213,7 @@ import TabItem from '@theme/TabItem';
 Wio Tracker L1 出厂时预装了 MeshCore 固件 `1.12`。固件 `1.13` 新增了通过内置 Grove 接口支持 Grove 传感器的功能；最新版本为 `1.16`。
 
 :::note
-Grove 传感器需要固件 `1.13` 或更高版本。如果设备仍运行出厂固件 `1.12`，请按照[方法 1：通过网页烧录工具](#方法1通过网页烧录工具)操作，并选择最新版本。
+Grove 传感器需要固件 `1.13` 或更高版本。如果设备仍运行出厂固件 `1.12`，请按照[方法 1：通过 Web 烧录工具](#方法1通过-Web-烧录工具)操作，并选择最新版本。
 :::
 
 从 `1.13` 版本开始，您可以通过 L1 的内置 Grove 接口轻松接入温度、湿度、空气质量等环境传感器，无需焊接或额外硬件。将兼容的 Grove 传感器插入接口后，设备会自动识别。
@@ -226,7 +226,7 @@ Grove 传感器需要固件 `1.13` 或更高版本。如果设备仍运行出厂
 
 ### 广播
 
-MeshCore 允许您手动广播姓名、位置和公钥，这些数据还会经过签名以防止伪造。点击广播按钮时，设备会通过 LoRa 广播这些数据。MeshCore 将其称为广播。广播有两种方式：“零跳”和“泛洪”。
+MeshCore 允许您手动广播姓名、位置和加密公钥，这些数据还会经过签名以防止伪造。点击广播按钮时，设备会通过 LoRa 广播这些数据。MeshCore 将其称为广播。广播有两种方式：“零跳”和“泛洪”。
 
 - **零跳**表示您的广播会发送给所有能够接收到它的人，仅此而已。
 - **泛洪**表示广播发出后，所有接收到它的中继器都会转发。
@@ -237,7 +237,7 @@ MeshCore 允许您手动广播姓名、位置和公钥，这些数据还会经�
 
 ### 公开消息
 
-配置 LoRa 后，您可以在主信道中发送消息。附近使用相同频段的所有人都能收到。
+配置 LoRa 后，您可以在主频道中发送消息。附近使用相同频段的所有人都能收到。
 
 ### 私信
 
@@ -245,21 +245,41 @@ MeshCore 允许您手动广播姓名、位置和公钥，这些数据还会经�
 
 ## 常见问题
 
+### 卡在加载界面
+
+如果设备重启后停留在 `Loading...` 界面且无法连接应用，原因可能是 MeshCore v1.18.0 中的一个已知问题。当联系人列表超出容量且启用了 `Overwrite Oldest` 时，设备会无法启动。此问题已在 [v1.19.0](https://github.com/meshcore-dev/MeshCore/pull/3782) 中修复。
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/l1_meshcore_stuck_loading.jpg" alt="Wio Tracker L1 Pro stuck on the Loading screen" width={300} height="auto" /></p>
+
+**方法 1：更新固件**
+
+使用 USB 数据线将设备连接到计算机，双击 `RST` 按钮进入 DFU 模式。在 [MeshCore Web 烧录工具](https://flasher.meshcore.io/)中，选择 `Seeed Studio Wio Tracker L1 Pro`，并将 `Companion Bluetooth` 固件更新至 v1.19.0 或更高版本。跳过 `Erase Flash`，以尽可能保留现有数据。
+
+**方法 2：擦除并重新烧录**
+
+如果设备仍卡在 `Loading...` 界面，请再次进入 DFU 模式，然后在 Web 烧录工具中点击 `Erase Flash`。擦除完成后，再次进入 DFU 模式并安装 `Companion Bluetooth` 固件（v1.19.0 或更高版本）。
+
+:::warning
+擦除闪存可能会删除设备身份、联系人和设置。
+:::
+
+如果设备仍无法恢复，请联系[技术支持](#技术支持产品讨论)。
+
 ### 固件更新失败 / OTA 恢复
 
-如果您的 Wio Tracker L1 在固件更新后无响应，请尝试以下操作：
+如果 Wio Tracker L1 在固件更新后无响应，请尝试以下操作：
 
-1. 使用 USB 数据线将设备连接到电脑，双击重置按钮以[手动进入 DFU 模式](#无法进入-DFU-手动进入-DFU-模式)。
+1. 使用 USB 数据线将设备连接到计算机，双击 Reset 按钮以[手动进入 DFU 模式](#无法进入-DFU-手动进入-DFU-模式)。
 2. 如果出现 UF2 驱动器，请按照[固件烧录](#固件烧录)指南重新安装相应的应用固件。
-3. 如果设备仍无法恢复，但有可用的 DFU 串口，请按照[设备变砖与引导加载程序恢复](#设备变砖与引导加载程序安装)操作，然后重新安装应用固件。
+3. 如果设备仍无法恢复且有可用的 DFU 串口，请按照[设备变砖与引导加载程序恢复](#设备变砖引导加载程序安装)操作，然后重新安装应用固件。
 
-如果设备无法进入 DFU 模式或无法被电脑检测到，请联系技术支持。
+如果设备无法进入 DFU 模式或无法被计算机检测到，请联系技术支持。
 
 ### 设备变砖与引导加载程序恢复 {#device-bricked--bootloader-installation}
 
 **说明：**
 
-设备无响应、LED 不亮，且无法与应用配对。如果您发现设备在刷入自行编写的固件后完全无法工作，也可以尝试重新安装引导加载程序。
+设备无响应、LED 不亮，且无法与应用配对。如果您发现设备在烧录自己的固件后完全无法工作，也可以尝试重新安装引导加载程序。
 
 引导加载程序通过 USB 串口（串口 DFU）使用 `adafruit-nrfutil` 恢复。
 
@@ -272,7 +292,7 @@ MeshCore 允许您手动广播姓名、位置和公钥，这些数据还会经�
 - 一台 Wio Tracker L1 系列设备（L1 / L1 Pro）
 - 一根确认可用的 USB 数据线（不是仅支持充电的线缆）
 - 一台安装了 Python 3 和 pip 的 Windows、macOS 或 Linux 电脑
-- 引导加载程序包：[点击此处下载引导加载程序](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/wio_tracker_l1_bootloader-0.10.0_s140_7.3.0.zip) — 请勿解压 ZIP 文件；`adafruit-nrfutil` 直接使用该文件
+- 引导加载程序包：[点击此处下载引导加载程序](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/wio_tracker_l1_bootloader-0.10.0_s140_7.3.0.zip)——请勿解压 ZIP 文件；`adafruit-nrfutil` 直接使用该文件
 
 **步骤 2：安装 adafruit-nrfutil**
 
@@ -336,7 +356,7 @@ adafruit-nrfutil version
 
 **步骤 3：检查串口**
 
-记下设备的串口号，以下示例因电脑而异：
+记下设备的串口号——以下示例因电脑而异：
 
 <Tabs>
 <TabItem value="windows" label="Windows">
@@ -374,7 +394,7 @@ ls /dev/ttyACM*
 
 **步骤 4：烧录引导加载程序**
 
-将端口替换为步骤 3 中找到的端口：
+将端口替换为您在步骤 3 中找到的端口：
 
 <Tabs>
 <TabItem value="windows" label="Windows">
@@ -414,7 +434,7 @@ Touched serial port COM43
 FileNotFoundError: could not open port 'COM43'
 ```
 
-这并非失败，设备已经通过新端口进入 DFU 模式。例如，在测试使用的 Windows 电脑上，端口从 `COM43` 变为 `COM45`：
+这并非失败——设备已经通过新端口进入 DFU 模式。例如，在测试用的 Windows 电脑上，端口从 `COM43` 变成了 `COM45`：
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/03_dfu_com_port.png" alt="DFU serial port after re-enumeration in Windows Device Manager" width={600} height="auto" /></p>
 
@@ -452,34 +472,34 @@ adafruit-nrfutil --verbose dfu serial --package "wio_tracker_l1_bootloader-0.10.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/04_flash_success.png" alt="adafruit-nrfutil output ending with Device programmed" width={600} height="auto" /></p>
 
-之后，电脑上会出现一个 UF2 驱动器（截图来自测试使用的 Windows 电脑）。其卷标因引导加载程序构建版本而异，测试设备显示为 `XIAO-BOOT`，但这不是判断成功或失败的标准；请勿根据驱动器名称或 `INFO_UF2.TXT` 判断结果：
+之后，电脑上会出现一个 UF2 驱动器（截图来自测试所用的 Windows 电脑）。其卷标因引导加载程序构建版本而异——测试设备显示为 `XIAO-BOOT`——卷标并非判断成功与否的标准；请勿根据驱动器名称或 `INFO_UF2.TXT` 判断结果：
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/05_uf2_drive.png" alt="UF2 drive appears after bootloader flashing" width={600} height="auto" /></p>
 
 **步骤 7：重新安装应用固件**
 
 :::warning
-恢复引导加载程序不会重新安装应用固件，在再次烧录之前，设备仍没有可运行的固件。
+恢复引导加载程序不会重新安装应用固件——在重新烧录固件之前，设备仍无法正常运行。
 :::
 
-完成上述步骤后，请按照[固件烧录](https://wiki.seeedstudio.com/cn/get_started_with_other_mesh_firmware/#固件烧录)指南烧录应用固件。
+完成上述步骤后，请按照[固件烧录](https://wiki.seeedstudio.com/cn/get_started_with_other_mesh_firmware/#固件烧录)中的说明烧录应用固件。
 
 **故障排除**
 
 - 安装后无法识别 `adafruit-nrfutil`：将 Python 用户脚本目录添加到 PATH（Windows 上为 `Scripts`，macOS 上为主目录下的 `bin`）；在 Linux 上，运行 `pipx ensurepath` 后重新打开终端。
 - 端口被占用或访问被拒绝：关闭串口监视器、网页烧录工具标签页、Arduino IDE 或其他占用该端口的程序。
-- 出现 `Touched serial port ...` 后提示 `FileNotFoundError: could not open port ...`：设备已在新端口上进入 DFU 模式，请按照步骤 5 操作。
+- 出现 `Touched serial port ...` 后又出现 `FileNotFoundError: could not open port ...`：设备已通过新端口进入 DFU 模式，请按照步骤 5 操作。
 - 无法进入 DFU 模式：请参阅[无法进入 DFU 模式及手动进入 DFU 模式](https://wiki.seeedstudio.com/cn/get_started_with_other_mesh_firmware/#无法进入-DFU-及手动进入-DFU-模式)。
 
 **手动 DFU 恢复**
 
-如果 `--touch 1200` 无法使设备进入 DFU 模式（例如固件完全无响应），请手动进入：连接设备，双击 `Reset`（黄色 LED 保持常亮），按照步骤 3 查找 DFU 串口，然后在该端口上运行步骤 5 的命令，但不要使用 `--touch 1200`。成功后的表现与步骤 6 相同。
+如果 `--touch 1200` 无法使设备进入 DFU 模式（例如固件完全无响应），请手动进入：连接设备，双击 `Reset`（黄色 LED 保持常亮），按照步骤 3 找到 DFU 串口，然后在该端口上运行步骤 5 中的命令，但不要使用 `--touch 1200`。成功时的结果与步骤 6 相同。
 
 ### 无法进入 DFU 模式及手动进入 DFU 模式
 
-将设备连接到电脑并双击 `Reset` 按钮，黄色 LED 将保持常亮，电脑上会出现一个 DFU 串口。
+将设备连接到电脑并双击 `Reset` 按钮——黄色 LED 保持常亮，电脑上会出现一个 DFU 串口。
 
-要在此模式下烧录引导程序，请按照[设备变砖及引导程序恢复](https://wiki.seeedstudio.com/cn/get_started_with_other_mesh_firmware/#设备变砖-引导程序安装)操作，但跳过 `--touch 1200`，因为设备已处于 DFU 模式。
+要在此模式下烧录引导加载程序，请按照[设备变砖及引导加载程序恢复](https://wiki.seeedstudio.com/cn/get_started_with_other_mesh_firmware/#设备变砖及引导加载程序安装)中的说明操作，但跳过 `--touch 1200`——设备已处于 DFU 模式。
 
 ### 退出 DFU 模式
 
@@ -489,18 +509,18 @@ adafruit-nrfutil --verbose dfu serial --package "wio_tracker_l1_bootloader-0.10.
 
 #### 问题描述
 
-- 设备开机后，过一段时间会自动关机或重启。
-- 串口日志运行一段时间后停止。
+- 设备开机后，运行一段时间便自动关机或重启。
+- 串口日志运行一段时间后停止输出。
 
- 这可能是由于设备处于以下状态时被手动强制重启或关机所致：消息传输过程尚未完成、正在配置等。
+ 这可能是由于设备处于以下状态时，手动强制重启或关闭设备所致：消息传输过程尚未完成、正在进行配置……
 
-#### 故障排查
+#### 故障排除
 
 对固件执行[闪存擦除](https://wiki.seeedstudio.com/cn/get_started_with_other_mesh_firmware/#闪存擦除-1)
 
 ### 恢复出厂设置
 
-如果要恢复默认设置，可以执行恢复出厂设置操作。有两种方法可以恢复出厂设置。
+如果想要恢复默认设置，可以执行恢复出厂设置操作。有两种方法可以恢复出厂设置。
 
 - 对固件执行[闪存擦除](https://wiki.seeedstudio.com/cn/get_started_with_other_mesh_firmware/#闪存擦除-1)
 
@@ -509,27 +529,27 @@ adafruit-nrfutil --verbose dfu serial --package "wio_tracker_l1_bootloader-0.10.
 
 ### 信号质量
 
-- **SNR（信噪比）**反映通信链路的质量。正常设备的信噪比通常高于 -7 dB。设备的信噪比低于 -10 dB 表示性能较差。
+- **信噪比（SNR）**反映通信链路的质量。正常设备的信噪比通常高于 -7 dB。信噪比低于 -10 dB 表示设备性能较差。
 
-- **RSSI（接收信号强度指示）**由设备及其周围环境共同决定。正常设备的 RSSI 通常高于 -110 dBm。设备的 RSSI 低于 -115 dBm 则被认为性能较差。
+- **接收信号强度指示（RSSI）**由设备及其周围环境共同决定。正常设备的 RSSI 通常高于 -110 dBm。RSSI 低于 -115 dBm 的设备被认为性能较差。
 
     为获得最佳信号效果，请在开阔、无遮挡且干扰较少的区域使用设备。
 
 ### 为什么节点无法接收我的消息？
 
-仅凭单向通信的结果无法证明存在硬件故障。请检查以下事项：
+仅凭单向通信结果无法证明存在硬件故障。请检查以下事项：
 
 - **设置相同**：两台设备使用相同的 LoRa 区域和无线电设置。
-- **双向通信**：私信要求每台设备都能接收到对方的广播。请从每台设备分别发送一次广播。
+- **双向通信**：私信要求每台设备都能接收到对方的通告。请从每台设备各发送一次通告。
 - **Ping**：如果可以使用 **Ping**，成功的 Ping 可确认双向通信正常。
 
 ### 兼容天线
 
-如果需要为 L1 Pro 更换天线，请[点击此处](https://www.seeedstudio.com/LoRa-Antenna-Kit-for-reTerminal-DM-p-5714.html)购买。
+如果需要为 L1 Pro 更换天线，请[点击此处](https://www.seeedstudio.com/LoRa-Antenna-Kit-for-reTerminal-DM-p-5714.html)获取。
 
 ## 资源
 
-- [引导程序（串口 DFU 包）](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/wio_tracker_l1_bootloader-0.10.0_s140_7.3.0.zip)
+- [引导加载程序（串口 DFU 包）](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/wio_tracker_l1_bootloader-0.10.0_s140_7.3.0.zip)
 - [(V1) 3D 打印参考文件](https://www.printables.com/model/1355571-wio-tracker-l1-pro-for-meshtastic-enclosure-casing)
 - [(V2 新款四向摇杆) 3D 打印参考文件](https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/L1pro%203D%20Enclosure.zip)
 - [L1 外壳设计挑战赛](https://www.hackster.io/contests/SeeedMeshtasticDeviceDesign2025/hardware_applications#challengeNav)
