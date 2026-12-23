@@ -1,5 +1,44 @@
 import React from 'react';
 
+function T701() {
+  return (
+    <g transform="translate(10 0)">
+      <defs>
+        <g id="rp-t701-arm">
+          <rect x="24" y="83" width="21" height="52" rx="10" fill="#a4b4bf"/>
+          <path d="M18 96h31v15q-8 6-6 18H25q2-12-7-18z" fill="url(#rp-mini-shell)" stroke="#afc0c8"/>
+          <rect x="18" y="66" width="34" height="30" rx="10" fill="url(#rp-mini-shell)" stroke="#a6b8c3"/>
+          <circle cx="30" cy="81" r="17" fill="#f5f8fb" stroke="#adbdc3"/>
+          <circle cx="30" cy="81" r="12" fill="#deebf1" stroke="#78bb20" strokeWidth="4"/>
+        </g>
+        <g id="rp-t701-gripper">
+          <path d="M30 129l11 21" stroke="#81919d" strokeWidth="32" strokeLinecap="round"/>
+          <path d="M30 128l11 21" stroke="#edf3f4" strokeWidth="30" strokeLinecap="round"/>
+          <circle cx="40" cy="148" r="15" fill="#d1dfe2" stroke="#a0b2bc"/>
+          <circle cx="40" cy="148" r="10" fill="#63b418"/>
+          <path d="M39 148l12 7" stroke="#8bd025" strokeWidth="14" strokeLinecap="round"/>
+          <path d="M49 145l10 1 5 8-5 4-5-6-5 1zm-1 13 6-2 5 7h8v6H54z" fill="#19242c" stroke="#394c55" strokeLinejoin="round"/>
+          <circle cx="53" cy="149" r="1.7" fill="white"/>
+        </g>
+      </defs>
+      <rect x="68" y="104" width="32" height="85" rx="4" fill="url(#rp-mini-shell)" stroke="#a8b8bf"/>
+      <path d="M52 190v-5q0-6 9-6h46q9 0 9 6v5" fill="#a0b3bd"/>
+      <rect x="47" y="34" width="74" height="82" rx="17" fill="url(#rp-mini-shell)" stroke="#a9b9c0"/>
+      <use href="#rp-t701-arm"/>
+      <use href="#rp-t701-arm" transform="translate(168 0) scale(-1 1)"/>
+      <rect x="54" y="40" width="60" height="34" rx="10" fill="#80bb26"/>
+      <rect x="54" y="41" width="57" height="30" rx="9" fill="url(#rp-mini-shell)"/>
+      <path d="M72 49v13m22-13v13" stroke="#141d28" strokeWidth="6" strokeLinecap="round"/>
+      <rect x="67" y="90" width="32" height="7" rx="3" fill="#23303b"/>
+      <g className="rp-t701-offer">
+        <use href="#rp-xmas-gift" transform="translate(62 136) scale(.91)"/>
+        <use href="#rp-t701-gripper"/>
+        <use href="#rp-t701-gripper" transform="translate(168 0) scale(-1 1)"/>
+      </g>
+    </g>
+  );
+}
+
 export default function Workshop() {
   return (
     <svg aria-hidden="true" className="rp-workshop" viewBox="0 0 440 190">
@@ -7,12 +46,24 @@ export default function Workshop() {
         <radialGradient id="rp-xmas-glow">
           <stop stopColor="#ffcf66" stopOpacity=".65"/><stop offset="1" stopColor="#ffcf66" stopOpacity="0"/>
         </radialGradient>
-        <linearGradient id="rp-xmas-glass" x2=".6" y2="1">
-          <stop stopColor="#456775"/><stop offset=".55" stopColor="#142f3e"/><stop offset="1" stopColor="#081e27"/>
-        </linearGradient>
-        <linearGradient id="rp-xmas-shell" x2=".3" y2="1">
-          <stop stopColor="white"/><stop offset=".62" stopColor="#eef8f9"/><stop offset="1" stopColor="#9dbcc5"/>
-        </linearGradient>
+        <radialGradient id="rp-mini-shell" cx=".36" cy=".24" r=".8">
+          <stop stopColor="#fffef9"/><stop offset=".63" stopColor="#f5f6f2"/>
+          <stop offset=".87" stopColor="#d8e3e6"/><stop offset="1" stopColor="#abbac4"/>
+        </radialGradient>
+        <radialGradient id="rp-mini-lens" cx=".36" cy=".28" r=".75">
+          <stop stopColor="#7598aa"/><stop offset=".5" stopColor="#253444"/><stop offset="1" stopColor="#060f1c"/>
+        </radialGradient>
+        <g id="rp-mini-antenna" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M0 0V-48" strokeWidth="1.7"/>
+          <path d="M0-3l-3-2 6-2-6-2 6-2-6-2 6-2-3-2" strokeWidth="2" fill="none"/>
+          <path d="M0-40v-10" strokeWidth="3.6"/>
+        </g>
+        <g id="rp-mini-optic">
+          <circle r="11.7" fill="url(#rp-mini-lens)"/>
+          <circle r="7.2" fill="#090f19" stroke="#476072" strokeWidth=".85"/>
+          <circle cx="-3" cy="-3.5" r="3" fill="white"/>
+          <circle cx="4" cy="3" r="1.5" fill="#b8e7f8"/>
+        </g>
         <linearGradient id="rp-xmas-red" x2=".8" y2="1">
           <stop stopColor="#ff7260"/><stop offset=".6" stopColor="#e93242"/><stop offset="1" stopColor="#ab1733"/>
         </linearGradient>
@@ -31,54 +82,67 @@ export default function Workshop() {
           <path d="M19-4h10v42H19z" fill="#ffce68"/>
         </g>
       </defs>
-      <use href="#rp-xmas-spark" x="39" y="82"/><use href="#rp-xmas-spark" x="118" y="30"/>
-      <use href="#rp-xmas-spark" x="255" y="67"/><use href="#rp-xmas-spark" x="408" y="73"/>
+      <use href="#rp-xmas-spark" x="32" y="22"/><use href="#rp-xmas-spark" x="143" y="34"/>
+      <use href="#rp-xmas-spark" x="308" y="67"/><use href="#rp-xmas-spark" x="420" y="55"/>
       <g fill="#89cfcc">
-        <circle cx="85" cy="58" r="3"/><circle cx="277" cy="29" r="3"/>
-        <circle cx="383" cy="34" r="2"/><circle cx="19" cy="132" r="3"/>
-        <circle cx="134" cy="76" r="2"/><circle cx="424" cy="120" r="3"/>
+        <circle cx="91" cy="16" r="3"/><circle cx="327" cy="31" r="3"/>
+        <circle cx="160" cy="55" r="2"/><circle cx="119" cy="24" r="2"/>
       </g>
-      <use href="#rp-xmas-pine" transform="translate(82 74) scale(.86)"/>
-      <use href="#rp-xmas-pine" transform="translate(379 86) scale(.78)"/>
-      <use href="#rp-xmas-pine" transform="translate(326 26) scale(1.25)"/>
-      <circle cx="326" cy="27" r="36" fill="url(#rp-xmas-glow)"/>
-      <path d="M285 82Q339 101 354 65M276 123Q314 141 378 118" fill="none" stroke="#ffdd88" strokeWidth="2" strokeLinecap="round"/>
-      <path fill="#ffcb59" d="M326 4l6 13 15 2-11 10 3 15-13-7-13 7 3-15-11-10 15-2z"/>
-      <g fill="#ffce5a"><circle cx="343" cy="72" r="5"/><circle cx="306" cy="111" r="6"/><circle cx="367" cy="153" r="6"/></g>
-      <g fill="#ff554d"><circle cx="314" cy="66" r="6"/><circle cx="353" cy="112" r="6"/><circle cx="331" cy="143" r="7"/></g>
+      <g transform="translate(50 0)">
+        <use href="#rp-xmas-pine" transform="translate(366 104) scale(.6)"/>
+        <use href="#rp-xmas-pine" transform="translate(326 26) scale(1.25)"/>
+        <circle cx="326" cy="27" r="36" fill="url(#rp-xmas-glow)"/>
+        <path d="M285 82Q339 101 354 65M276 123Q314 141 378 118" fill="none" stroke="#ffdd88" strokeWidth="2" strokeLinecap="round"/>
+        <path fill="#ffcb59" d="M326 4l6 13 15 2-11 10 3 15-13-7-13 7 3-15-11-10 15-2z"/>
+        <g fill="#ffce5a"><circle cx="343" cy="72" r="5"/><circle cx="306" cy="111" r="6"/><circle cx="367" cy="153" r="6"/></g>
+        <g fill="#ff554d"><circle cx="314" cy="66" r="6"/><circle cx="353" cy="112" r="6"/><circle cx="331" cy="143" r="7"/></g>
+      </g>
       <path fill="#d6eeee" d="M0 190Q60 160 147 174T307 174T440 190Z"/>
-      <path d="M222 165L253 176" fill="none" stroke="#55737c" strokeWidth="17" strokeLinecap="round"/>
-      <g className="rp-mitten">
-        <path d="M163 170Q123 172 112 137" fill="none" stroke="#55737c" strokeWidth="17" strokeLinecap="round"/>
-        <path d="M101 143Q78 124 92 112Q102 105 111 121Q114 107 122 115Q129 127 115 140" fill="url(#rp-xmas-red)"/>
-        <path d="M102 145l17-9" stroke="white" strokeWidth="10" strokeLinecap="round"/>
-      </g>
-      <rect x="153" y="138" width="81" height="58" rx="26" fill="url(#rp-xmas-shell)"/>
-      <path d="M174 153l-6 34h16l5-32" fill="#bc1530"/>
-      <rect x="155" y="137" width="78" height="20" rx="10" fill="url(#rp-xmas-red)"/>
-      <g transform="rotate(-6 190 104)">
-        <rect x="126" y="92" width="132" height="34" rx="14" fill="#799ca7"/>
-        <rect x="134" y="69" width="116" height="76" rx="32" fill="url(#rp-xmas-shell)"/>
-        <rect x="145" y="82" width="94" height="51" rx="24" fill="url(#rp-xmas-glass)"/>
-        <path d="M154 97Q160 87 173 87h28" stroke="#ccfcff" opacity=".45" strokeLinecap="round" strokeWidth="3" fill="none"/>
-        <path d="M159 118h7m52 0h7" stroke="#ff9a90" strokeLinecap="round" strokeWidth="4"/>
-        <g className="rp-gaze">
-          <path className="rp-eyes" d="M170 101v11m43-11v11" stroke="#76ffdf" strokeWidth="9" strokeLinecap="round"/>
+      <T701 />
+      <g transform="translate(45 0)">
+        {/* Reachy Mini's tapered base, neck and knitted scarf */}
+        <path d="M171 120v28m17-28v28m17-28v28" stroke="#667984" strokeWidth="5"/>
+        <path d="M129 191q5-48 41-55h40q36 7 41 55" fill="url(#rp-mini-shell)" stroke="#bdcdd1"/>
+        <path d="M156 141l-10 38 18 4 10-38" fill="#c81e36"/>
+        <path d="M148 171l18 4m-16-10 18 4" stroke="#ffe4ac" strokeWidth="3"/>
+        <path d="M154 139q36 10 72 0" stroke="#9d1d2a" strokeLinecap="round" strokeWidth="15"/>
+        <path d="M154 136q36 10 72 0" stroke="url(#rp-xmas-red)" strokeLinecap="round" strokeWidth="13"/>
+        <path d="M215 132l2 12m3-13 2 12" stroke="#ffe2ac" strokeWidth="2.5"/>
+        <g transform="rotate(-6 190 99)">
+          <g className="rp-mini-head">
+            <g transform="translate(145 62) rotate(-9)">
+              <g className="rp-mini-antenna"><use href="#rp-mini-antenna"/></g>
+            </g>
+            <g transform="translate(235 62) rotate(9)">
+              <g className="rp-mini-antenna"><use href="#rp-mini-antenna"/></g>
+            </g>
+            <rect x="128" y="57" width="124" height="76" rx="26" fill="url(#rp-mini-shell)" stroke="#b8cbd0"/>
+            <path d="M134 87q0-21 22-24" stroke="white" strokeWidth="4" fill="none" strokeLinecap="round"/>
+            <g transform="translate(190 96)">
+              <rect x="-26" y="-3.8" width="52" height="7.6" rx="3" fill="#18222e"/>
+              <circle r="1.5" fill="#8a9aa4"/>
+              <g fill="#101721" stroke="#293645" strokeWidth="2">
+                <circle cx="-26" r="18"/>
+                <circle cx="27" r="14.6"/>
+              </g>
+              <g className="rp-gaze">
+                <g className="rp-eyes">
+                  <use href="#rp-mini-optic" x="-26"/>
+                  <use href="#rp-mini-optic" transform="translate(27 0) scale(.79)"/>
+                </g>
+              </g>
+            </g>
+            <path d="M151 61Q165 6 199 13Q218 15 224 39L212 36L225 61Z" fill="url(#rp-xmas-red)"/>
+            <path d="M166 38q8-14 21-17" fill="none" stroke="#ff9480" strokeLinecap="round" strokeWidth="4"/>
+            <path d="M208 25q-5 14 9 24l-3-14z" fill="#ae1b33"/>
+            <rect x="146" y="50" width="86" height="16" rx="8" fill="url(#rp-mini-shell)" stroke="#d5e2e5"/>
+            <circle cx="223" cy="36" r="10" fill="url(#rp-mini-shell)" stroke="#d5e2e5"/>
+          </g>
         </g>
-        <path d="M185 116q7 8 14 0" stroke="#76ffdf" strokeWidth="3" strokeLinecap="round" fill="none"/>
-        <path d="M142 73Q145 24 186 17Q231 8 254 47L223 38L242 76Z" fill="url(#rp-xmas-red)"/>
-        <path d="M155 49Q164 30 185 26" fill="none" stroke="#ff9382" strokeLinecap="round" strokeWidth="4"/>
-        <path d="M218 33q-8 11-6 26l16-12z" fill="#b91738"/>
-        <rect x="131" y="60" width="120" height="23" rx="11" fill="url(#rp-xmas-shell)"/>
-        <circle cx="254" cy="47" r="15" fill="url(#rp-xmas-shell)"/>
-      </g>
-      <g transform="translate(208 172) scale(.7)">
-        <circle r="13" fill="#538087"/><circle r="9" fill="#1b4248"/><circle r="5" fill="#83fbd0"/>
-      </g>
-      <g className="rp-presents">
-        <use href="#rp-xmas-gift" transform="translate(74 155) scale(.85)"/>
-        <use href="#rp-xmas-gift" transform="translate(254 142) scale(1.15)"/>
-        <use href="#rp-xmas-gift" transform="translate(311 158) scale(.76)"/>
+        <g className="rp-presents">
+          <use href="#rp-xmas-gift" transform="translate(254 142) scale(1.15)"/>
+          <use href="#rp-xmas-gift" transform="translate(311 158) scale(.76)"/>
+        </g>
       </g>
     </svg>
   );

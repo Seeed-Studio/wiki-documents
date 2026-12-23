@@ -6,7 +6,7 @@ import './theme.css';
 
 const labels = {
   cn: {
-    wave: '和机器人打招呼', open: '拆开圣诞礼物', title: '圣诞快乐', again: '换一句', close: '关闭',
+    wave: '和 Reachy Mini 打招呼', open: '拆开圣诞礼物', title: '圣诞快乐', again: '换一句', close: '关闭',
     wishes: [
       '小机器人替你值一会儿班，去喝杯热可可吧。',
       '愿你拆开礼物时的那份欢喜，陪你度过整个冬天。',
@@ -35,7 +35,7 @@ const labels = {
     ],
   },
   en: {
-    wave: 'Say hello to the robot', open: 'Unwrap a Christmas gift', title: 'Merry Christmas', again: 'Another wish', close: 'Close',
+    wave: 'Say hello to Reachy Mini', open: 'Unwrap a Christmas gift', title: 'Merry Christmas', again: 'Another wish', close: 'Close',
     wishes: [
       'Your little robot has things covered for a while, so go enjoy a mug of hot cocoa.',
       'May the joy of unwrapping a gift stay with you all winter long.',
@@ -64,7 +64,7 @@ const labels = {
     ],
   },
   ja: {
-    wave: 'ロボットにあいさつ', open: 'クリスマスプレゼントを開く', title: 'メリークリスマス', again: 'もう一言', close: '閉じる',
+    wave: 'Reachy Mini にあいさつ', open: 'クリスマスプレゼントを開く', title: 'メリークリスマス', again: 'もう一言', close: '閉じる',
     wishes: [
       '温かいお茶を片手に、大切な人といつまでもおしゃべりできる冬になりますように。',
       '雪道を歩いて帰るあなたを、窓の明かりと温かいスープが迎えてくれますように。',
@@ -73,7 +73,7 @@ const labels = {
     ],
   },
   es: {
-    wave: 'Saluda al robot', open: 'Abre un regalo de Navidad', title: '¡Feliz Navidad!', again: 'Otro deseo', close: 'Cerrar',
+    wave: 'Saluda a Reachy Mini', open: 'Abre un regalo de Navidad', title: '¡Feliz Navidad!', again: 'Otro deseo', close: 'Cerrar',
     wishes: [
       'Que este invierno no te falten el té caliente y las conversaciones que nunca quieres que terminen.',
       'Que al volver a casa bajo la nieve te esperen una luz en la ventana y una sopa caliente.',
@@ -82,7 +82,7 @@ const labels = {
     ],
   },
   'pt-br': {
-    wave: 'Diga olá ao robô', open: 'Abra um presente de Natal', title: 'Feliz Natal!', again: 'Outra mensagem', close: 'Fechar',
+    wave: 'Diga olá ao Reachy Mini', open: 'Abra um presente de Natal', title: 'Feliz Natal!', again: 'Outra mensagem', close: 'Fechar',
     wishes: [
       'Que seu inverno tenha chá quentinho e conversas que você não quer que acabem.',
       'Que, ao voltar para casa pela neve, você encontre uma luz na janela e uma sopa no fogão.',
@@ -92,7 +92,7 @@ const labels = {
   },
 };
 
-function Presents({copy, locale}) {
+function Presents({copy, locale, children}) {
   const dialog = useRef(null);
   const [wish, setWish] = useState(null);
 
@@ -129,6 +129,9 @@ function Presents({copy, locale}) {
 
   return (
     <>
+      <button type="button" className="rp-t701" aria-label={`reBot Arm T701 HT · ${copy.open}`}
+        title={`reBot Arm T701 HT · ${copy.open}`} aria-haspopup="dialog" onClick={unwrap} />
+      {children}
       <button type="button" className="rp-unwrap" aria-label={copy.open} title={copy.open}
         aria-haspopup="dialog" onClick={unwrap} />
       <dialog className="rp-gift-dialog" ref={dialog} aria-label={copy.title}
@@ -175,13 +178,24 @@ export default function ChristmasScene({anchor, locale}) {
   }, [anchor]);
 
   const wave = () => {
-    const hand = scene.current.querySelector('.rp-mitten');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    hand.getAnimations().forEach((animation) => animation.cancel());
-    hand.animate(reduced
-      ? [{filter: 'brightness(1.6)'}, {filter: 'brightness(1)'}]
-      : [0, 24, -9, 22, -7, 0].map((angle) => ({transform: `rotate(${angle}deg)`})),
-    {duration: reduced ? 350 : 1050, easing: 'ease-in-out'});
+    const head = scene.current.querySelector('.rp-mini-head');
+    const antennas = head.querySelectorAll('.rp-mini-antenna');
+    head.getAnimations({subtree: true}).forEach((animation) => {
+      if (animation.id === 'rp-greeting') animation.cancel();
+    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      head.animate([{filter: 'brightness(1.25)'}, {filter: 'brightness(1)'}],
+        {id: 'rp-greeting', duration: 350});
+      return;
+    }
+
+    head.animate([0, 12, -3, 5, 0].map((angle) => ({transform: `rotate(${angle}deg)`})),
+      {id: 'rp-greeting', duration: 1050, easing: 'ease-in-out'});
+    antennas.forEach((antenna, index) => {
+      const direction = index === 0 ? -1 : 1;
+      antenna.animate([0, 21, -7, 15, -4, 0].map((angle) => ({transform: `rotate(${angle * direction}deg)`})),
+        {id: 'rp-greeting', duration: 950, delay: index * 70, easing: 'ease-in-out'});
+    });
   };
 
   if (!hero) return null;
@@ -189,8 +203,9 @@ export default function ChristmasScene({anchor, locale}) {
     <>
       <section ref={scene} className="rp-christmas">
         <Workshop />
-        <button className="rp-wave" type="button" aria-label={copy.wave} title={copy.wave} onClick={wave} />
-        <Presents key={locale} copy={copy} locale={locale} />
+        <Presents key={locale} copy={copy} locale={locale}>
+          <button className="rp-wave" type="button" aria-label={copy.wave} title={copy.wave} onClick={wave} />
+        </Presents>
       </section>
       <Lights />
       <Snow scene={scene} />
