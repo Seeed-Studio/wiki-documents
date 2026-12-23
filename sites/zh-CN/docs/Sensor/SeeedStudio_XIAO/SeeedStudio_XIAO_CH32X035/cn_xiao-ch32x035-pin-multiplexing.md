@@ -358,7 +358,7 @@ Arduino 串口监视器会显示从 USB 转 UART 适配器发送的消息。
 
 ### 软件实现
 
-使用第一个示例程序在 OLED 上显示一行文本。
+#### OLED 显示文本
 
 **步骤 1.** 在 Arduino IDE 中打开 **Library Manager**，并安装下列库的最新版本。
 
@@ -400,7 +400,7 @@ void loop() {}
 
 <div style={{textAlign:'center'}}>{/* Image: expansion-oled-result.png. OLED showing CH32 hello world in the correct orientation. */}</div>
 
-使用下一个程序在同一块 OLED 屏幕上显示 RTC 时间。
+#### OLED 显示 RTC 时间
 
 **步骤 1.** 在 Arduino IDE 的 **Library Manager** 中安装最新版 **U8g2**，然后使用 **Sketch > Include Library > Add .ZIP Library...** 从下方的 ZIP 文件安装 **PCF8563**。
 
@@ -458,8 +458,8 @@ void loop() {
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
-- **第一行：**CH32 你好，世界。
-- **第二行：**RTC 时间从 12:00:00 开始，每秒递增一次。
+- **第一行：** `CH32 hello world`。
+- **第二行：** RTC 时间从 `12:00:00` 开始，每秒递增一次。
 
 :::note 起始时间
 要更改起始时间，请编辑 `setHour()`、`setMinut()` 和 `setSecond()`。程序会在每次启动时设置起始时间。

@@ -361,7 +361,7 @@ Mount the Seeed Studio XIAO CH32X035 on the Seeed Studio Expansion Base for XIAO
 
 ### Software Implementation
 
-Use the first sketch to display a line of text on the OLED.
+#### Display text on the OLED
 
 **Step 1.** In Arduino IDE, open **Library Manager** and install the latest version of each library below.
 
@@ -403,7 +403,7 @@ The screen displays `CH32 hello world` on one line with the correct orientation.
 
 <div style={{textAlign:'center'}}>{/* Image: expansion-oled-result.png. OLED showing CH32 hello world in the correct orientation. */}</div>
 
-Use the next sketch to display the RTC time on the same OLED.
+#### Display RTC time on the OLED
 
 **Step 1.** Install the latest **U8g2** in Arduino IDE's **Library Manager**, then install **PCF8563** from the ZIP below using **Sketch > Include Library > Add .ZIP Library...**.
 
@@ -461,8 +461,8 @@ void loop() {
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
-- **First line:** CH32 hello world.
-- **Second line:** The RTC time starts at 12:00:00 and advances once per second.
+- **First line:** `CH32 hello world`.
+- **Second line:** The RTC time starts at `12:00:00` and advances once per second.
 
 :::note Starting time
 To change the starting time, edit `setHour()`, `setMinut()`, and `setSecond()`. The sketch sets the starting time on every boot.

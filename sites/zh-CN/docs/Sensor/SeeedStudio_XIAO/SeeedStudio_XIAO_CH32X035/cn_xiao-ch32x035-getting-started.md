@@ -737,30 +737,78 @@ void loop() {
 
 ## 恢复板载 TinyUF2 引导加载程序 {#restore-tinyuf2}
 
-<div style={{textAlign:'center'}}>{/* BOOT 按钮和 ISP 恢复工具 */}</div>
+如果出现以下情况，可尝试恢复 TinyUF2 Bootloader：
 
-当 TinyUF2 缺失或需要恢复时，请使用此恢复流程。恢复工具包可能会覆盖现有应用程序。
+- 无法进入 UF2 上传模式。
+- 短按 R 无法软复位。
+- 运行程序时长按 R 无法进入 UF2 上传模式。
+- TinyUF2 Bootloader 已被覆盖。
 
-**步骤 1.** 下载并解压 <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip" download="xiao-ch32x035-bootloader-recovery.zip">XIAO CH32X035 引导加载程序恢复工具包</a>，然后在 Windows 上运行 `flash.bat`。按照工具提示连接 USB。
+:::caution
+恢复操作可能覆盖现有程序。请提前备份，并断开电池、外部电源及其他 WCH 开发板。
+:::
 
-**步骤 2.** 断开 USB 连接，按住 **B (BOOT)**，然后重新连接 USB。一到两秒后松开 **B (BOOT)**。开发板进入 WCH USB ISP 模式，恢复工具将写入 `tinyuf2.bin`。
+### 步骤 1. 烧录 Bootloader
 
-**步骤 3.** 工具报告写入和验证成功后，断开 USB 连接，然后按照<a href="#使用-R-按钮上传">使用 R 按钮进入上传模式</a>中的步骤检查是否出现 `XIAO035BOOT`。
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+1. 下载并解压 [XIAO CH32X035 Bootloader 恢复工具包](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip)。
+2. 使用 Zadig 安装 WinUSB 驱动。
+
+<details>
+<summary>Zadig 驱动安装步骤</summary>
+
+1. 打开 [Zadig](https://zadig.akeo.ie/)，选择 **Options > List All Devices**。
+2. 按住 **B (BOOT)** 重新连接 USB-C，仅选择 **USB Module**（`1A86:55E0`）。
+3. 若左侧已是 **WinUSB**，则跳过安装；否则在右侧选择 **WinUSB**，点击 **Install Driver** 或 **Replace Driver**。
+
+   <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-bootloader-zadig-install-winusb.png" alt="选择 USB Module（1A86:55E0）并替换为 WinUSB 驱动" style={{width:480, maxWidth:'100%', height:'auto'}}/></div>
+4. 再次按住 **B** 重新连接 USB-C，确认左侧为 **WinUSB**，然后关闭 Zadig。
+
+   <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-bootloader-zadig-confirm-winusb.png" alt="确认当前驱动为 WinUSB" style={{width:480, maxWidth:'100%', height:'auto'}}/></div>
+
+如果 USB Module 消失，按住 B 重新上电即可。
+
+</details>
+
+3. 双击 `flash.bat`，允许管理员权限。
+4. 根据提示按住 **B (BOOT)** 重新连接 USB-C，1–2 秒后松开 B。已识别 ISP 设备时会自动烧录。
+
+</TabItem>
+<TabItem value="macos" label="macOS">
+
+无需额外安装 USB 驱动。在终端运行以下命令，自动下载、解压并启动烧录工具。
+
+```bash
+dir="$HOME/Downloads/XIAO-CH32X035"
+zip="$dir/xiao-ch32x035-bootloader-recovery.zip"
+mkdir -p "$dir" &&
+  curl -fLsS 'https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip' -o "$zip" &&
+  unzip -oq "$zip" -d "$dir" &&
+  bash "$dir/xiao-ch32x035-bootloader-kit-1.0.2/flash.sh"
+```
+
+根据提示按住 **B (BOOT)** 重新连接 USB-C，1–2 秒后松开 B。
+
+</TabItem>
+</Tabs>
+
+显示 `Bootloader flashed successfully.` 后，即可进行步骤 2。
+
+### 步骤 2. 上传 Blink UF2
+
+1. 拔掉 USB-C。
+2. 按住 **R (RESET)** 重新连接 USB-C，出现 `XIAO035BOOT` 磁盘后松开 R。
+3. 将工具包内的 <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XIAO-CH32X035-Blink-v2.uf2" download="XIAO-CH32X035-Blink-v2.uf2">XIAO-CH32X035-Blink-v2.uf2</a> 拖入磁盘。
+
+开发板自动重启，板载绿色用户 LED 开始闪烁。
 
 ## 故障排除
 
 ### 问题 1：找不到 XIAO035BOOT 怎么办？ {#xiao035boot-not-found}
 
-如果文件管理器中未出现 `XIAO035BOOT`，请检查 USB 线缆是否支持数据传输，然后按住 R 并将 USB 重新连接到计算机的另一个端口（参见[使用 R 按钮进入上传模式](#使用-R-按钮上传)）。如果驱动器仍未出现，请参见[恢复板载 TinyUF2 引导加载程序](#恢复-TinyUF2)。
-
-### 问题 2：TinyUF2 恢复工具无法在 Windows 上打开设备怎么办？
-
-如果 Windows 检测到 WCH USB ISP 设备，但 `flash.bat` 无法打开该设备，请使用 [Zadig](https://zadig.akeo.ie/) 为该设备安装 WinUSB 驱动程序。
-
-1. 按照[恢复板载 TinyUF2 引导加载程序](#恢复-TinyUF2)中的步骤，在连接 USB 时按住 **B (BOOT)**，进入 WCH USB ISP 模式。
-2. 在 Zadig 中，选择 **Options > List All Devices**。选择 USB ID 为 `1A86:55E0` 的 WCH USB ISP 设备。如果没有该 ID，请检查开发板是否已进入 ISP 模式。
-3. 选择 **WinUSB** 作为目标驱动程序，然后点击 **Install Driver** 或 **Replace Driver**。
-4. 再次运行 `flash.bat`。写入和验证成功后，按照[使用 R 按钮进入上传模式](#使用-R-按钮上传)中的步骤操作，并检查文件管理器中是否出现 `XIAO035BOOT`。
+如果文件管理器中未出现 `XIAO035BOOT`，请检查 USB 线缆是否支持数据传输，然后按住 R 并将 USB 重新连接到计算机的另一个端口（参见[使用 R 按钮进入上传模式](#upload-with-r-button)）。如果驱动器仍未出现，请参见[恢复板载 TinyUF2 引导加载程序](#restore-tinyuf2)。
 
 ## 资源
 
