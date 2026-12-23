@@ -69,7 +69,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
       <div className="learning-steps rebot-rs-applications">
         <a className="step-card" href="/pt-br/rebot_arm_b601_rs_grasping_demo/"><span className="step-index">1</span><div><b>reBot-RS com preensão visual</b></div></a>
         <a className="step-card" href="/pt-br/rebot_arm_b601_rs_python_visual_grasping/"><span className="step-index">2</span><div><b>Preensão visual com múltiplos backends no reBot-RS</b></div></a>
-        <a className="step-card" href="/pt-br/rebot_arm_b601_rs_camera_follow/"><span className="step-index">3</span><div><b>Rastreamento de pulso com reBot-RS</b></div></a>
+        <a className="step-card" href="/pt-br/rebot_arm_b601_rs_camera_follow/"><span className="step-index">3</span><div><b>Rastreamento do pulso com reBot-RS</b></div></a>
         <a className="step-card" href="/pt-br/rebot_arm_b601_rs_bimanual/"><span className="step-index">4</span><div><b>Colaboração bimanual com reBot-RS</b></div></a>
         <a className="step-card" href="/pt-br/rebot_arm_b601_rs_ros2_integration/"><span className="step-index">5</span><div><b>reBot-RS com ROS2</b></div></a>
         <a className="step-card" href="/pt-br/rebot_arm_b601_rs_isaacsim/"><span className="step-index">6</span><div><b>reBot-RS com Isaac Sim</b></div></a>
@@ -90,10 +90,10 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/reBot_B601_RS/README.md" target="_blank" rel="noopener noreferrer">Documentação de hardware e lista de materiais (BOM) do reBot-RS</a>
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/reBot_B601_RS/reBot_B601_RS_v1.0_20260625.step" target="_blank" rel="noopener noreferrer">Modelo STEP completo do reBot-RS (v1.0)</a>
         <a href="https://github.com/Yang-Ci/ReBot_Arm_DigitalTwin_RS" target="_blank" rel="noopener noreferrer">Gêmeo digital / sistema de controle web do reBot-RS</a>
-        <a href="https://github.com/Seeed-Projects/reBotArm_control_py" target="_blank" rel="noopener noreferrer">Código de cinemática e controle do Pinocchio</a>
+        <a href="https://github.com/Seeed-Projects/reBotArm_control_py" target="_blank" rel="noopener noreferrer">Código de cinemática e controle com Pinocchio</a>
         <a href="https://github.com/Seeed-Projects/reBotArmController_ROS2" target="_blank" rel="noopener noreferrer">Controlador ROS2</a>
-        <a href="https://github.com/Seeed-Projects/lerobot-robot-seeed-b601" target="_blank" rel="noopener noreferrer">Adaptador seguidor do LeRobot (B601)</a>
-        <a href="https://github.com/Seeed-Projects/lerobot-teleoperator-rebot-arm-102" target="_blank" rel="noopener noreferrer">Adaptador de teleoperação líder do LeRobot (102)</a>
+        <a href="https://github.com/Seeed-Projects/lerobot-robot-seeed-b601" target="_blank" rel="noopener noreferrer">Adaptador seguidor LeRobot (B601)</a>
+        <a href="https://github.com/Seeed-Projects/lerobot-teleoperator-rebot-arm-102" target="_blank" rel="noopener noreferrer">Adaptador de teleoperação líder LeRobot (102)</a>
       </div>
     </div>
   </div>
@@ -125,6 +125,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/pt-br/rebot_b601_dm_holoscan_gravity_compensation/"><span className="step-index">6</span><div><b>Compensação de gravidade do reBot-DM com Holoscan5</b></div></a>
         <a className="step-card" href="/pt-br/rebot_arm_b601_dm_parameter_identification/"><span className="step-index">7</span><div><b>Identificação de parâmetros e controle dinâmico do reBot-DM</b></div></a>
         <a className="step-card" href="/pt-br/rebot_arm_b601_dm_policyik/"><span className="step-index">8</span><div><b>Cinemática inversa do reBot-DM com PolicyIK</b></div></a>
+        <a className="step-card" href="/pt-br/rebot_arm_b601_dm_ping_pong/"><span className="step-index">9</span><div><b>Pingue-pongue com reBot-DM</b></div></a>
       </div>
     </div>
     <div className="learning-group">
@@ -138,10 +139,10 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/reBot_B601_DM/reBot_B601_DM_v1.1_20260625.step" target="_blank" rel="noopener noreferrer">Modelo STEP completo do reBot-DM (v1.1)</a>
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/tree/main/hardware/reBot_B601_DM/performance_testing" target="_blank" rel="noopener noreferrer">Testes de desempenho do reBot-DM em máquina real</a>
         <a href="https://github.com/Yang-Ci/ReBot_Arm_DigitalTwin_DM" target="_blank" rel="noopener noreferrer">Gêmeo digital / sistema de controle web do reBot-DM</a>
-        <a href="https://github.com/Seeed-Projects/reBotArm_control_py" target="_blank" rel="noopener noreferrer">Código de cinemática e controle do Pinocchio</a>
+        <a href="https://github.com/Seeed-Projects/reBotArm_control_py" target="_blank" rel="noopener noreferrer">Código de cinemática e controle com Pinocchio</a>
         <a href="https://github.com/Seeed-Projects/reBotArmController_ROS2" target="_blank" rel="noopener noreferrer">Controlador ROS2</a>
-        <a href="https://github.com/Seeed-Projects/lerobot-robot-seeed-b601" target="_blank" rel="noopener noreferrer">Adaptador seguidor do LeRobot (B601)</a>
-        <a href="https://github.com/Seeed-Projects/lerobot-teleoperator-rebot-arm-102" target="_blank" rel="noopener noreferrer">Adaptador de teleoperação líder do LeRobot (102)</a>
+        <a href="https://github.com/Seeed-Projects/lerobot-robot-seeed-b601" target="_blank" rel="noopener noreferrer">Adaptador seguidor LeRobot (B601)</a>
+        <a href="https://github.com/Seeed-Projects/lerobot-teleoperator-rebot-arm-102" target="_blank" rel="noopener noreferrer">Adaptador de teleoperação líder LeRobot (102)</a>
       </div>
     </div>
   </div>
@@ -184,7 +185,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
       <h4>Início rápido &amp; ferramentas</h4>
       <div className="learning-steps">
         <a className="step-card" href="/pt-br/lerobot_so100m_new/"><span className="step-index">1</span><div><b>Início rápido do SO100 / SO101</b></div></a>
-        <a className="step-card" href="/pt-br/lerobot_steering_gear_debugging_tool/"><span className="step-index">2</span><div><b>Ferramenta de depuração de servos</b></div></a>
+        <a className="step-card" href="/pt-br/lerobot_steering_gear_debugging_tool/"><span className="step-index">2</span><div><b>Ferramenta de depuração de servomotores</b></div></a>
         <a className="step-card" href="/pt-br/lerobot_dataset_tool/"><span className="step-index">3</span><div><b>Ferramenta de conjuntos de dados do SO-Arm</b></div></a>
         <a className="step-card" href="/pt-br/sensecraft_robotics_so_arm101/"><span className="step-index">4</span><div><b>VLA sem código com SenseCraft Robotics</b></div></a>
       </div>
@@ -194,7 +195,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
       <div className="learning-steps">
         <a className="step-card" href="/pt-br/lerobot_double_arm_so_arm_training/"><span className="step-index">5</span><div><b>Treinamento do SO-ARM com dois braços</b></div></a>
         <a className="step-card" href="/pt-br/soarm101_xiao_microros_wireless_teleoperation/"><span className="step-index">6</span><div><b>Teleoperação sem fio do SO-ARM</b></div></a>
-        <a className="step-card" href="/pt-br/soarm_amazinghand_teleop/"><span className="step-index">7</span><div><b>SO-ARM com a mão robótica hábil Amazing Hand</b></div></a>
+        <a className="step-card" href="/pt-br/soarm_amazinghand_teleop/"><span className="step-index">7</span><div><b>SO-ARM com a mão robótica articulada Amazing Hand</b></div></a>
         <a className="step-card" href="/pt-br/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and_deploy_on_jetson_thor/"><span className="step-index">8</span><div><b>SO101 e NVIDIA GR00T</b></div></a>
         <a className="step-card" href="/pt-br/soarm101_isaac_sim_dli/"><span className="step-index">9</span><div><b>SO-ARM101 com Isaac Sim</b></div></a>
         <a className="step-card" href="/pt-br/so_arm101_google_deepmind_plugin_control/"><span className="step-index">10</span><div><b>SO-101 com agente de IA DeepMind</b></div></a>
@@ -207,7 +208,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
 
 <details id="amazinghand" className="product-card amazinghand product-card--cover">
   <summary className="product-head">
-    <h3>Mão robótica hábil AmazingHand</h3>
+    <h3>Mão robótica articulada AmazingHand</h3>
   </summary>
   <div className="product-body">
     <div className="learning-steps">
@@ -299,7 +300,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <span className="section-kicker">Aprendizado</span>
         <h2>Cursos</h2>
       </div>
-      <p>Uma série de cursos gratuitos criados e compartilhados pela equipe Seeed Robotics.</p>
+      <p>Uma série de cursos gratuitos criados e compartilhados pela equipe da Seeed Robotics.</p>
     </div>
     <div className="learning-steps">
       <a className="step-card" href="/pt-br/robotics/rebot_physical_ai_course_introduction/">
@@ -328,14 +329,14 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
       </a>
       <a className="step-card" href="/pt-br/robotics/soarm_sim2real_vla_course/">
         <span className="step-index">🚀</span>
-        <div><b>Curso de VLA da simulação ao mundo real</b></div>
+        <div><b>Curso de VLA da simulação à realidade</b></div>
         <span className="course-compatibility" aria-label="Supported robotic arms">
           <span className="course-compatibility-badge">SO101</span>
         </span>
       </a>
       <a className="step-card" href="https://www.seeedstudio.com/sim-to-real-with-seeed-rebot-and-nvidia-isaac" target="_blank" rel="noopener noreferrer">
         <span className="step-index">📘</span>
-        <div><b>Da simulação ao mundo real com NVIDIA Isaac</b></div>
+        <div><b>Da simulação à realidade com NVIDIA Isaac</b></div>
         <span className="course-compatibility" aria-label="Supported robotic arms">
           <span className="course-compatibility-badge">reBot-rs</span>
         </span>
