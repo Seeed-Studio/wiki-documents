@@ -1,5 +1,7 @@
 import React from 'react';
 
+const seeedLogo = 'https://files.seeedstudio.com/wiki/wiki-platform/SeeedStudio.png';
+
 function ReBotRS() {
   return (
     <g transform="translate(-26 32) scale(.28)" strokeLinejoin="round">
@@ -46,9 +48,10 @@ function ReBotRS() {
       {/* Rotate at the upper pivot and keep the gripper level at the wrist. */}
       <g className="rp-rs-link">
         <path d="M409 166l148-63 46 8-22 44-126 63z" fill="#323331" stroke="#808789" strokeWidth="4"/>
-        <path d="M437 151l83-38 45-1 8 14-47 19-5 23-40 18-6-38z" fill="url(#rp-rs-lime)"/>
-        <path d="M530 148l44-19 4 19-49 21z" fill="#e3ec4b"/>
-        <path d="M492 171l4-12 9 6zm12-12 12-5-3 12zm13-7 9-3-3 10z" fill="#474a40"/>
+        <g transform="translate(532 148) rotate(-23)">
+          <rect x="-52" y="-17" width="104" height="34" rx="5" fill="url(#rp-rs-lime)"/>
+          <image href={seeedLogo} x="-51" y="-11" width="102" height="22" filter="brightness(0)"/>
+        </g>
         <path d="M407 163l70-17 18 55-58 27z" fill="url(#rp-rs-metal)" stroke="#8d8e8e" strokeWidth="3"/>
         <g className="rp-rs-wrist">
           <path d="M196 322q0 28 9 39" stroke="#ffce68" strokeWidth="10" fill="none"/>
@@ -123,11 +126,12 @@ export default function Workshop() {
           <path d="M19-4h10v42H19z" fill="#ffce68"/>
         </g>
       </defs>
-      <use href="#rp-xmas-spark" x="17" y="36"/><use href="#rp-xmas-spark" x="143" y="34"/>
+      <image className="rp-seeed-logo" href={seeedLogo} x="16" y="12" width="128" height="28"/>
+      <use href="#rp-xmas-spark" x="12" y="28"/><use href="#rp-xmas-spark" x="148" y="28"/>
       <use href="#rp-xmas-spark" x="308" y="67"/><use href="#rp-xmas-spark" x="420" y="55"/>
       <g fill="#89cfcc">
-        <circle cx="88" cy="22" r="3"/><circle cx="327" cy="31" r="3"/>
-        <circle cx="160" cy="55" r="2"/><circle cx="119" cy="24" r="2"/>
+        <circle cx="327" cy="31" r="3"/>
+        <circle cx="160" cy="55" r="2"/><circle cx="96" cy="46" r="2"/>
       </g>
       <g transform="translate(50 0)">
         <use href="#rp-xmas-pine" transform="translate(366 104) scale(.6)"/>

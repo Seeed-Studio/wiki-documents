@@ -54,6 +54,10 @@ html[data-theme] .robotics-page > .hero-panel {
   height: 100%;
 }
 
+html[data-theme='dark'] .rp-seeed-logo {
+  filter: brightness(0) invert(1);
+}
+
 .rp-snow {
   position: absolute;
   inset: auto 0 0;
