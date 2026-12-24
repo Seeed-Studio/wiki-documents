@@ -87,11 +87,11 @@ export default function Snow({scene}) {
       if (!visible || motion.matches || event.pointerType === 'touch') return;
       pointer = {x: event.clientX, y: event.clientY};
       const rect = workshop.getBoundingClientRect();
-      const dx = pointer.x - rect.left - rect.width * .435;
-      const dy = pointer.y - rect.top - rect.height * .56;
+      const dx = pointer.x - rect.left - rect.width * (235 / 440);
+      const dy = pointer.y - rect.top - rect.height * (96 / 190);
       const length = Math.max(Math.hypot(dx, dy), 65);
-      workshop.style.setProperty('--gaze-x', `${dx / length * 7}px`);
-      workshop.style.setProperty('--gaze-y', `${dy / length * 4}px`);
+      workshop.style.setProperty('--gaze-x', `${dx / length * 2.7}px`);
+      workshop.style.setProperty('--gaze-y', `${dy / length * 2.4}px`);
     };
     const resize = new ResizeObserver(refresh);
     resize.observe(layer);

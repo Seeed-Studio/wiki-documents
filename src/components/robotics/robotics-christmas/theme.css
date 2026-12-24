@@ -54,6 +54,10 @@ html[data-theme] .robotics-page > .hero-panel {
   height: 100%;
 }
 
+html[data-theme='dark'] .rp-seeed-logo {
+  filter: brightness(0) invert(1);
+}
+
 .rp-snow {
   position: absolute;
   inset: auto 0 0;
@@ -85,17 +89,17 @@ html[data-theme] .robotics-page .robotics-search .robotics-search-shell::after {
   }
 
   html[data-theme] .robotics-page > .hero-panel {
-    margin-top: 5.5rem;
+    margin-top: 7rem;
   }
 
   .rp-christmas {
-    width: 188px;
+    width: min(234px, 100%);
     right: 50%;
     transform: translateX(50%);
   }
 }
 
-.rp-wave, .rp-unwrap {
+.rp-rebot-rs, .rp-wave, .rp-unwrap {
   position: absolute;
   pointer-events: auto;
   border: 0;
@@ -105,39 +109,39 @@ html[data-theme] .robotics-page .robotics-search .robotics-search-shell::after {
   cursor: pointer;
 }
 
+.rp-rebot-rs {
+  inset: 16% 62% 0 2%;
+}
+
 .rp-wave {
-  inset: 9% 43% 4% 29%;
+  inset: 3% 33% 4% 39%;
 }
 
 .rp-unwrap {
-  inset: auto 19% 0 57%;
+  inset: auto 9% 0 67%;
   height: max(38%, 40px);
 }
 
-/* The smaller gift to the robot's left belongs to the same button. */
-.rp-unwrap::before {
-  content: '';
-  position: absolute;
-  inset: 20% auto 0 -175%;
-  width: 58%;
-}
-
-.rp-wave:focus-visible, .rp-unwrap:focus-visible {
+.rp-rebot-rs:focus-visible, .rp-wave:focus-visible, .rp-unwrap:focus-visible {
   outline: 3px solid #e6a634;
 }
 
-.rp-mitten {
-  transform-origin: 150px 168px;
+.rp-mini-head {
+  transform-origin: 190px 110px;
 }
 
-.rp-eyes {
-  transform-origin: 192px 106px;
+.rp-mini-antenna { color: #25313d; }
+html[data-theme="dark"] .rp-mini-antenna { color: #adc4ce; }
+
+.rp-mini-antenna, .rp-eyes {
+  transform-origin: 0 0;
 }
 
 .rp-gaze {
   transform: translate(var(--gaze-x, 0), var(--gaze-y, 0));
 }
 
+.rp-christmas:has(.rp-rebot-rs:is(:hover, :focus-visible)) .rp-rs-present,
 .rp-christmas:has(.rp-unwrap:is(:hover, :focus-visible)) .rp-presents {
   filter: drop-shadow(0 0 6px #ffce62);
 }
@@ -231,7 +235,11 @@ html[data-theme] .robotics-page .robotics-search .robotics-search-shell::after {
   .rp-gaze { transition: transform 130ms ease-out; }
   .rp-eyes { animation: rpBlink 5.6s infinite; }
   .rp-lights i { animation-name: rpGlow; animation-iteration-count: infinite; }
-  .rp-presents { transition: transform .22s ease-out; }
+  .rp-rs-link { transform-origin: 602px 125px; }
+  .rp-rs-wrist { transform-origin: 440px 205px; }
+  .rp-rs-link, .rp-rs-wrist, .rp-presents { transition: transform .28s ease-out; }
+  .rp-christmas:has(.rp-rebot-rs:is(:hover, :focus-visible)) .rp-rs-link { transform: rotate(10deg); }
+  .rp-christmas:has(.rp-rebot-rs:is(:hover, :focus-visible)) .rp-rs-wrist { transform: rotate(-10deg); }
   .rp-christmas:has(.rp-unwrap:is(:hover, :focus-visible)) .rp-presents { transform: translateY(-5px); }
   .rp-gift-dialog[open] .rp-gift-content svg { animation: rpUnwrap .55s ease-out; }
 }
