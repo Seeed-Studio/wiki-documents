@@ -11,7 +11,7 @@ keywords:
   - 1090 MHz
   - Web Bluetooth
 image: https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/adsb/meshtastic/reports.png
-slug: /meshtastic_x1_adsb/
+slug: /meshtastic_x1_adsb
 sku: 100093876,100019795
 sidebar_position: 2
 last_update:
