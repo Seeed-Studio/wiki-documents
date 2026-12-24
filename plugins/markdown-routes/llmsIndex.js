@@ -447,7 +447,20 @@ function createClaimer(docsById, emittedByPermalink, usedPermalinks, pageGuardra
   };
 }
 
-function generateXiaoIndex({ siteUrl, outDir, productSidebar, docsById, emittedByPermalink, loadedVersion, sidebarOrderMap }) {
+function buildSiteFileUrl(siteUrl, baseUrl, relFilePath) {
+  const cleanBase = String(baseUrl || '/')
+    .replace(/^\/+/, '')
+    .replace(/\/+$/, '');
+  const cleanRel = String(relFilePath || '').replace(/^\/+/, '');
+  const joined = [cleanBase, cleanRel].filter(Boolean).join('/');
+  const pathname = `/${joined}`;
+  if (!siteUrl) {
+    return pathname;
+  }
+  return new URL(pathname, siteUrl).toString();
+}
+
+function generateXiaoIndex({ siteUrl, baseUrl, outDir, productSidebar, docsById, emittedByPermalink, loadedVersion, sidebarOrderMap }) {
   const usedPermalinks = new Set();
   const pageGuardrails = [];
   const claimById = createClaimer(docsById, emittedByPermalink, usedPermalinks, pageGuardrails);
@@ -589,7 +602,7 @@ function generateXiaoIndex({ siteUrl, outDir, productSidebar, docsById, emittedB
 
   return {
     filename,
-    url: new URL(`/${filename}`, siteUrl).toString(),
+    url: buildSiteFileUrl(siteUrl, baseUrl, filename),
     count: usedPermalinks.size,
     bytes: Buffer.byteLength(content, 'utf8'),
     guardrailSources: pageGuardrails.length,
@@ -598,7 +611,7 @@ function generateXiaoIndex({ siteUrl, outDir, productSidebar, docsById, emittedB
   };
 }
 
-function generateGroveIndex({ siteUrl, outDir, productSidebar, docsById, emittedByPermalink, loadedVersion, sidebarOrderMap }) {
+function generateGroveIndex({ siteUrl, baseUrl, outDir, productSidebar, docsById, emittedByPermalink, loadedVersion, sidebarOrderMap }) {
   const usedPermalinks = new Set();
   const pageGuardrails = [];
   const claimById = createClaimer(docsById, emittedByPermalink, usedPermalinks, pageGuardrails);
@@ -688,7 +701,7 @@ function generateGroveIndex({ siteUrl, outDir, productSidebar, docsById, emitted
 
   return {
     filename,
-    url: new URL(`/${filename}`, siteUrl).toString(),
+    url: buildSiteFileUrl(siteUrl, baseUrl, filename),
     count: usedPermalinks.size,
     bytes: Buffer.byteLength(content, 'utf8'),
     guardrailSources: pageGuardrails.length,
@@ -697,7 +710,7 @@ function generateGroveIndex({ siteUrl, outDir, productSidebar, docsById, emitted
   };
 }
 
-function generateDisplaysIndex({ siteUrl, outDir, docsById, emittedByPermalink, loadedVersion, sidebarOrderMap }) {
+function generateDisplaysIndex({ siteUrl, baseUrl, outDir, docsById, emittedByPermalink, loadedVersion, sidebarOrderMap }) {
   const usedPermalinks = new Set();
   const pageGuardrails = [];
   const claimById = createClaimer(docsById, emittedByPermalink, usedPermalinks, pageGuardrails);
@@ -789,7 +802,7 @@ function generateDisplaysIndex({ siteUrl, outDir, docsById, emittedByPermalink, 
 
   return {
     filename,
-    url: new URL(`/${filename}`, siteUrl).toString(),
+    url: buildSiteFileUrl(siteUrl, baseUrl, filename),
     count: usedPermalinks.size,
     bytes: Buffer.byteLength(content, 'utf8'),
     guardrailSources: pageGuardrails.length,
@@ -798,7 +811,7 @@ function generateDisplaysIndex({ siteUrl, outDir, docsById, emittedByPermalink, 
   };
 }
 
-function generateMcuSensorsIndex({ siteUrl, outDir, docsById, emittedByPermalink, loadedVersion, sidebarOrderMap }) {
+function generateMcuSensorsIndex({ siteUrl, baseUrl, outDir, docsById, emittedByPermalink, loadedVersion, sidebarOrderMap }) {
   const usedPermalinks = new Set();
   const pageGuardrails = [];
   const claimById = createClaimer(docsById, emittedByPermalink, usedPermalinks, pageGuardrails);
@@ -900,7 +913,7 @@ function generateMcuSensorsIndex({ siteUrl, outDir, docsById, emittedByPermalink
 
   return {
     filename,
-    url: new URL(`/${filename}`, siteUrl).toString(),
+    url: buildSiteFileUrl(siteUrl, baseUrl, filename),
     count: usedPermalinks.size,
     bytes: Buffer.byteLength(content, 'utf8'),
     guardrailSources: pageGuardrails.length,
@@ -922,6 +935,7 @@ function generateLlmsIndexes({ siteConfig, outDir, loadedVersion, emittedByPerma
   fs.mkdirSync(outDir, { recursive: true });
 
   const siteUrl = siteConfig.url || 'https://wiki.seeedstudio.com';
+  const baseUrl = siteConfig.baseUrl || '/';
   const docsById = new Map();
   for (const doc of loadedVersion.docs) {
     docsById.set(doc.id, doc);
@@ -938,6 +952,7 @@ function generateLlmsIndexes({ siteConfig, outDir, loadedVersion, emittedByPerma
 
   const ctx = {
     siteUrl,
+    baseUrl,
     outDir,
     productSidebar,
     docsById,
@@ -1041,6 +1056,7 @@ function generateLlmsIndexes({ siteConfig, outDir, loadedVersion, emittedByPerma
 }
 
 module.exports = {
+  buildSiteFileUrl,
   normalizePermalink,
   resolveDocSummary,
   extractGuardrailsFromMd,

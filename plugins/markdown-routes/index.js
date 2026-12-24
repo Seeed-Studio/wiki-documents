@@ -3,10 +3,15 @@
 const fs = require('fs');
 const path = require('path');
 const { extractPageMarkdownFromHtml } = require('./htmlToMarkdown');
-const { normalizePermalink, generateLlmsIndexes } = require('./llmsIndex');
+const {
+  buildSiteFileUrl,
+  normalizePermalink,
+  generateLlmsIndexes,
+} = require('./llmsIndex');
 
 // Docusaurus HTML minifier strips quotes around boolean-like attribute values.
-const MARKDOWN_ROUTE_MARKER_RE = /\bdata-markdown-route=(?:"true"|'true'|true)(?=[\s>])/;
+const ARTICLE_MARKDOWN_ROUTE_RE =
+  /<article\b[^>]*\bdata-markdown-route=(?:"true"|'true'|true)(?=[\s>])/i;
 
 function trimRoutePath(routePath) {
   return String(routePath || '')
@@ -111,9 +116,11 @@ module.exports = function seeedMarkdownRoutesPlugin(context) {
   let loadedVersion = null;
   const configuredPrefixes = context?.siteConfig?.customFields?.markdownRouteSourcePrefixes;
   const isEnabled = Array.isArray(configuredPrefixes) && configuredPrefixes.length > 0;
-  const llmsUrl = context?.siteConfig?.url
-    ? new URL('/llms.txt', context.siteConfig.url).toString()
-    : '/llms.txt';
+  const llmsUrl = buildSiteFileUrl(
+    context?.siteConfig?.url,
+    context?.siteConfig?.baseUrl,
+    'llms.txt',
+  );
 
   return {
     name: 'seeed-markdown-routes',
@@ -147,6 +154,19 @@ module.exports = function seeedMarkdownRoutesPlugin(context) {
       }
 
       const startTime = Date.now();
+      const enabledPermalinks = new Set();
+      if (loadedVersion && Array.isArray(loadedVersion.docs)) {
+        for (const doc of loadedVersion.docs) {
+          if (
+            doc &&
+            doc.source &&
+            doc.permalink &&
+            prefixes.some((prefix) => doc.source.startsWith(prefix))
+          ) {
+            enabledPermalinks.add(normalizePermalink(doc.permalink));
+          }
+        }
+      }
       const targets = Array.isArray(routesPaths)
         ? routesPaths
         : getHtmlRoutePaths(outDir);
@@ -156,6 +176,13 @@ module.exports = function seeedMarkdownRoutesPlugin(context) {
       let totalBytes = 0;
 
       targets.forEach((routePath) => {
+        if (
+          enabledPermalinks.size > 0 &&
+          !enabledPermalinks.has(normalizePermalink(routePath))
+        ) {
+          return;
+        }
+
         const htmlPath = getHtmlOutputPath(outDir, routePath, siteConfig.baseUrl);
         if (!fs.existsSync(htmlPath) || !fs.statSync(htmlPath).isFile()) {
           return;
@@ -167,7 +194,7 @@ module.exports = function seeedMarkdownRoutesPlugin(context) {
         }
 
         const html = fs.readFileSync(htmlPath, 'utf8');
-        if (!MARKDOWN_ROUTE_MARKER_RE.test(html)) {
+        if (!ARTICLE_MARKDOWN_ROUTE_RE.test(html)) {
           return;
         }
 
@@ -188,9 +215,7 @@ module.exports = function seeedMarkdownRoutesPlugin(context) {
         totalBytes += Buffer.byteLength(output, 'utf8');
 
         const mdRel = path.relative(outDir, markdownPath).split(path.sep).join('/');
-        const mdUrl = siteConfig.url
-          ? new URL(`/${mdRel}`, siteConfig.url).toString()
-          : `/${mdRel}`;
+        const mdUrl = buildSiteFileUrl(siteConfig.url, siteConfig.baseUrl, mdRel);
         emittedByPermalink.set(normalizePermalink(routePath), { markdownPath, mdUrl });
       });
 

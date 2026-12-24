@@ -114,3 +114,35 @@ test('trims newlines inside href and img src attributes', () => {
   assert.ok(md.includes('[Buy Now](https://www.seeedstudio.com/item.html)'));
   assert.ok(md.includes('![Board photo](https://files.seeedstudio.com/pic.png)'));
 });
+
+test('wraps inline code containing backticks with matching fences', () => {
+  const html = wrapDoc('<p>Use <code>`foo`</code> and <code>a``b</code> in Markdown.</p>');
+  const md = extractPageMarkdownFromHtml(html, 'https://wiki.seeedstudio.com/sample/');
+  assert.ok(md.includes('`` `foo` ``'));
+  assert.ok(md.includes('```a``b```'));
+});
+
+test('collapses block newlines in link text and encodes parentheses in href', () => {
+  const html = wrapDoc(
+    '<a href="https://example.com/Board_(v1.2).pdf"><p>Download</p><p>PDF</p></a>',
+  );
+  const md = extractPageMarkdownFromHtml(html, 'https://wiki.seeedstudio.com/sample/');
+  assert.ok(md.includes('[Download PDF](https://example.com/Board_%28v1.2%29.pdf)'));
+});
+
+test('uses aria-selected tab label when lazy Tabs renders a single panel', () => {
+  const html = wrapDoc(`
+    <div class="tabs-container">
+      <ul role=tablist class=tabs>
+        <li role=tab aria-selected=false>GUI
+        <li role=tab aria-selected=true>CLI
+      </ul>
+      <div class=margin-top--md>
+        <div role=tabpanel><p>Run idf.py build</p></div>
+      </div>
+    </div>
+  `);
+  const md = extractPageMarkdownFromHtml(html, 'https://wiki.seeedstudio.com/sample/');
+  assert.ok(md.includes('**[Tab: CLI]**\n\nRun idf.py build'));
+  assert.ok(!md.includes('**[Tab: GUI]**'));
+});

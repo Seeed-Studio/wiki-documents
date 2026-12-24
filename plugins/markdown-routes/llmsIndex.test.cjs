@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const {
+  buildSiteFileUrl,
   resolveDocSummary,
   extractGuardrailsFromMd,
   generateLlmsIndexes,
@@ -256,6 +257,54 @@ test('generateLlmsIndexes partitions 4 product-line sub-indexes with zero cross-
       }
     }
     assert.equal(allSubLinks.size, fixtures.length);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('buildSiteFileUrl and generateLlmsIndexes preserve non-root baseUrl', () => {
+  assert.equal(
+    buildSiteFileUrl('https://wiki.seeedstudio.com', '/cn/', 'llms.txt'),
+    'https://wiki.seeedstudio.com/cn/llms.txt',
+  );
+  assert.equal(
+    buildSiteFileUrl('https://wiki.seeedstudio.com', '/cn', '/Sensor/foo.md'),
+    'https://wiki.seeedstudio.com/cn/Sensor/foo.md',
+  );
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'llms-baseurl-test-'));
+  try {
+    const mdPath = path.join(tmpDir, 'xiao_intro.md');
+    fs.writeFileSync(mdPath, '# XIAO Intro\n\nOverview of XIAO boards.\n', 'utf8');
+    const emittedByPermalink = new Map([
+      ['/cn/xiao_intro', { markdownPath: mdPath, mdUrl: 'https://wiki.seeedstudio.com/cn/xiao_intro.md' }],
+    ]);
+    const loadedVersion = {
+      docs: [
+        {
+          id: 'Sensor/SeeedStudio_XIAO/intro',
+          title: 'XIAO Intro',
+          description: 'XIAO family overview.',
+          permalink: '/cn/xiao_intro',
+          source: '@site/docs/Sensor/SeeedStudio_XIAO/intro.md',
+        },
+      ],
+      sidebars: {
+        ProductSidebar: [
+          { type: 'category', label: 'XIAO', link: { type: 'doc', id: 'Sensor/SeeedStudio_XIAO/intro' }, items: [] },
+        ],
+      },
+    };
+
+    const stats = generateLlmsIndexes({
+      siteConfig: { url: 'https://wiki.seeedstudio.com', baseUrl: '/cn/' },
+      outDir: tmpDir,
+      loadedVersion,
+      emittedByPermalink,
+    });
+    assert.equal(stats.xiaoCount, 1);
+    const rootTxt = fs.readFileSync(path.join(tmpDir, 'llms.txt'), 'utf8');
+    assert.ok(rootTxt.includes('https://wiki.seeedstudio.com/cn/llms-xiao.txt'));
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

@@ -301,14 +301,29 @@ function convertAdmonition($, el) {
   return `\n\n> ${headerLabel}:\n${quotedBody}\n\n`;
 }
 
+function formatInlineCode(text) {
+  if (!text) return '';
+  const runs = text.match(/`+/g) || [];
+  const maxRun = runs.reduce((max, run) => Math.max(max, run.length), 0);
+  const fence = '`'.repeat(maxRun + 1);
+  const needsPadding =
+    text.startsWith('`') ||
+    text.endsWith('`') ||
+    (text.startsWith(' ') && text.endsWith(' ') && /\S/.test(text));
+  return needsPadding ? `${fence} ${text} ${fence}` : `${fence}${text}${fence}`;
+}
+
 function convertTabs($, el) {
   const $el = $(el);
-  const labels = $el
+  const tabItems = $el
     .children('ul[role="tablist"]')
     .first()
     .children('li[role="tab"]')
     .toArray()
-    .map((li) => cleanInlineText($(li).text()).trim());
+    .map((li) => ({
+      label: cleanInlineText($(li).text()).trim(),
+      selected: $(li).attr('aria-selected') === 'true',
+    }));
 
   let panels = $el.children('[role="tabpanel"]').toArray();
   if (panels.length === 0) {
@@ -328,7 +343,10 @@ function convertTabs($, el) {
 
   const sections = [];
   panels.forEach((panel, idx) => {
-    const label = labels[idx] || `Tab ${idx + 1}`;
+    const label =
+      panels.length === 1 && tabItems.length > 1
+        ? (tabItems.find((item) => item.selected) || tabItems[0]).label || 'Tab 1'
+        : (tabItems[idx] && tabItems[idx].label) || `Tab ${idx + 1}`;
     const body = normalizeSpacing(renderChildren($, panel, {}));
     if (body) {
       sections.push(`**[Tab: ${label}]**\n\n${body}`);
@@ -440,16 +458,17 @@ function renderNode($, node, ctx = {}) {
       return $el.text();
     }
     const text = cleanInlineText($el.text()).trim();
-    return text ? `\`${text}\`` : '';
+    return formatInlineCode(text);
   }
 
   if (tag === 'pre') {
-    return inTableCell ? `\`${cleanInlineText($el.text()).trim()}\`` : convertBarePre($, node);
+    return inTableCell ? formatInlineCode(cleanInlineText($el.text()).trim()) : convertBarePre($, node);
   }
 
   if (tag === 'a') {
-    const href = cleanUrl($el.attr('href'));
-    const inner = renderChildren($, node, ctx).trim();
+    const rawHref = cleanUrl($el.attr('href'));
+    const href = rawHref.replace(/\(/g, '%28').replace(/\)/g, '%29');
+    const inner = renderChildren($, node, ctx).replace(/\s*\n+\s*/g, ' ').trim();
     if (!inner) return '';
     if (href && !href.startsWith('#')) {
       return `[${inner}](${href})`;

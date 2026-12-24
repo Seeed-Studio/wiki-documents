@@ -29,11 +29,18 @@ function toMarkdownHref(siteUrl: string, permalink?: string): string {
     .split('?')[0]
     .split('#')[0]
     .replace(/\/+$/, '');
-  const mdPath = !cleanPath || cleanPath === '/' ? '/index.md' : `${cleanPath}.md`;
+  let mdPath: string;
+  if (!cleanPath || cleanPath === '/') {
+    mdPath = '/index.md';
+  } else if (/\.html?$/i.test(cleanPath)) {
+    mdPath = cleanPath.replace(/\.html?$/i, '.md');
+  } else {
+    mdPath = `${cleanPath}.md`;
+  }
   return new URL(mdPath, siteUrl).toString();
 }
 
-function StableCopyPageButton({ markdownUrl = false }: { markdownUrl?: boolean }) {
+function StableCopyPageButton({ markdownHref }: { markdownHref?: string }) {
   const [options, setOptions] = React.useState<Record<string, any> | null>(null);
   const isBrowser = useIsBrowser();
 
@@ -55,9 +62,11 @@ function StableCopyPageButton({ markdownUrl = false }: { markdownUrl?: boolean }
   }
 
   const resolvedMarkdownUrl =
-    typeof options.markdownUrl === 'boolean'
+    typeof options.markdownUrl === 'boolean' || typeof options.markdownUrl === 'function'
       ? options.markdownUrl
-      : Boolean(options.generateMarkdownRoutes || markdownUrl);
+      : markdownHref
+        ? () => markdownHref
+        : Boolean(options.generateMarkdownRoutes);
 
   return <CopyPageButtonAny {...options} markdownUrl={resolvedMarkdownUrl} />;
 }
@@ -152,7 +161,7 @@ export default function DocItemLayout({ children }: Props): JSX.Element {
                 <div className={styles.mobileCopyPageButton}>
                   <StableCopyPageButton
                     key={location.pathname}
-                    markdownUrl={isMarkdownRouteEnabled}
+                    markdownHref={markdownRouteHref || undefined}
                   />
                 </div>
               </>
@@ -171,7 +180,7 @@ export default function DocItemLayout({ children }: Props): JSX.Element {
           <div className={styles.copyPageButtonWrapper}>
             <StableCopyPageButton
               key={location.pathname}
-              markdownUrl={isMarkdownRouteEnabled}
+              markdownHref={markdownRouteHref || undefined}
             />
           </div>
 
