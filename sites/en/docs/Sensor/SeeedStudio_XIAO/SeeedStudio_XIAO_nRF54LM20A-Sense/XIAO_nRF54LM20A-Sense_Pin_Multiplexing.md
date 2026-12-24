@@ -1,6 +1,6 @@
 ---
 title: Pin Multiplexing with XIAO nRF54LM20A Sense
-description: ''
+description: "Pin multiplexing guide for XIAO nRF54LM20A Sense (Nordic nRF54LM20A) covering 28 GPIOs, PWM, 9 analog inputs, UART, I2C, and SPI with Zephyr/NCS examples."
 keywords:
   - xiao
   - nrf54lm20a

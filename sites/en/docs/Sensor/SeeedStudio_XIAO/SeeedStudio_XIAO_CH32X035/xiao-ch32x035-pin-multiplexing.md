@@ -1,5 +1,5 @@
 ---
-description: Pin Multiplexing with Seeed Studio XIAO CH32X035
+description: "Pin multiplexing guide for XIAO CH32X035 (WCH CH32X035G8U6 RISC-V) covering 18 digital I/Os, 17 PWM outputs, 10 ADC channels, hardware UART, I2C, and SPI."
 title: Pin Multiplexing with Seeed Studio XIAO CH32X035
 keywords:
   - Seeed Studio XIAO CH32X035
