@@ -21,14 +21,12 @@ url: https://wiki.seeedstudio.com/ja/respeaker_44mm_xiao_record_playback/
 
 このサンプルでは、XVF3800 からのステレオ音声を I2S 経由で XIAO の PSRAM に 5 秒間キャプチャし、その後同じバッファを I2S 送信経路で再生します。PC を使わずにフルのオーディオ往復が動作することを確認する最も手早い方法であり、音声録音アプリケーションの良い出発点となります。
 
-{/* TODO: replace the href="#" value with the Seeed Studio product page URL once it is published. */}
-
 <p style={{textAlign: 'center'}}>
   <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_pcb_xiao.png" alt="reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus" width={300} height="auto" />
 </p>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
-    <a class="get_one_now_item" href="#" target="_blank">
+    <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
         <strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong>
     </a>
 </div>

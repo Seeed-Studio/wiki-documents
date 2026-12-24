@@ -22,14 +22,12 @@ url: https://wiki.seeedstudio.com/cn/respeaker_44mm_xiao_led_effects/
 
 44 mm 阵列上的 24 颗 WS2812 LED 由 XVF3800 驱动。主控 MCU 可以通过 I2C 接管它们——给 LED 供电、选择效果、设置亮度和速度，并推送 RGB 颜色。这个示例程序每两秒循环七种颜色，并将每种颜色读回，以确认指令已生效。
 
-{/* TODO: replace the href="#" value with the Seeed Studio product page URL once it is published. */}
-
 <p style={{textAlign: 'center'}}>
   <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_pcb_xiao.png" alt="reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus" width={300} height="auto" />
 </p>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
-    <a class="get_one_now_item" href="#" target="_blank">
+    <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
         <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
     </a>
 </div>

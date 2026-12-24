@@ -22,14 +22,12 @@ url: https://wiki.seeedstudio.com/cn/respeaker_44mm_xiao_doa_vad/
 
 XVF3800 在芯片内部计算到达方向（DoA）和语音活动检测（VAD）。主控 MCU 可以通过 I2C 使用基于资源的命令读取这两个结果——主机端无需进行原始音频处理。该示例程序每 250 ms 轮询一次 DoA 角度和语音标志，同时流式传输 I2S 音频，并打印每个通道的 RMS 电平，以便你可以看到何时存在声音。
 
-{/* TODO: replace the href="#" value with the Seeed Studio product page URL once it is published. */}
-
 <p style={{textAlign: 'center'}}>
   <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_pcb_xiao.png" alt="reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus" width={300} height="auto" />
 </p>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
-    <a class="get_one_now_item" href="#" target="_blank">
+    <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
         <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
     </a>
 </div>

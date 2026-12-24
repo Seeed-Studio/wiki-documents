@@ -21,14 +21,12 @@ url: https://wiki.seeedstudio.com/pt-br/respeaker_44mm_xiao_i2s_test/
 
 Este sketch verifica o link I2S entre o XIAO ESP32-S3 Plus e o XVF3800 no array de 44 mm. Ele gera uma onda quadrada de 440 Hz, grava na linha de transmissão I2S e, ao mesmo tempo, lê quadros estéreo retornando do array de microfones. Amostras recebidas que não sejam `0` nem `-1` são contadas como válidas, e o sketch informa PASS ou FAIL com base em quantas amostras válidas retornaram.
 
-{/* TODO: replace the href="#" value with the Seeed Studio product page URL once it is published. */}
-
 <p style={{textAlign: 'center'}}>
   <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_pcb_xiao.png" alt="reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus" width={300} height="auto" />
 </p>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
-    <a class="get_one_now_item" href="#" target="_blank">
+    <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
         <strong><span><font color={'FFFFFF'} size={"4"}> Adquira agora 🖱️</font></span></strong>
     </a>
 </div>
