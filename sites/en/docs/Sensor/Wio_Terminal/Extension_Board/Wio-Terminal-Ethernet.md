@@ -1,5 +1,5 @@
 ---
-description: Ethernet Extension board
+description: "Add wired 10BASE-T Ethernet to Wio Terminal via its 40-pin Raspberry Pi-compatible header using an ENC28J60 SPI Ethernet HAT."
 title: Ethernet Extension board
 keywords:
   - Wio_terminal Extension_Board

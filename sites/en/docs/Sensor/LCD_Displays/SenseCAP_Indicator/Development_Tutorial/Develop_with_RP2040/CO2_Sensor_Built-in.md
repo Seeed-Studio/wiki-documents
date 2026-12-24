@@ -1,5 +1,5 @@
 ---
-description: CO2 Sensor Built-in
+description: "Read 0-40,000 ppm CO2 concentration, temperature, and humidity from the built-in Sensirion SCD41 I2C sensor on SenseCAP Indicator D1S/D1Pro via RP2040."
 title: CO2 Sensor Built-in
 keywords:
   - SenseCAP Indicator RP2040 Development Tutorial

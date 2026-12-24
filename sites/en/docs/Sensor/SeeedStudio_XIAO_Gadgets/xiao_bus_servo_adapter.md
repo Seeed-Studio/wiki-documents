@@ -1,5 +1,5 @@
 ---
-description: Getting Started with XIAO Bus Servo Adapter
+description: "UART serial bus servo driver board and XIAO ESP32-C3 Bus Servo Adapter for controlling ST/SC series smart servos in robotics arms and hexapods."
 title: Getting Started with XIAO Bus Servo Adapter
 keywords:
   - servo

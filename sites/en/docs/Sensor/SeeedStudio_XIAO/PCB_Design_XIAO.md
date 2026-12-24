@@ -1,5 +1,5 @@
 ---
-description: PCB Design for XIAO
+description: "Create custom carrier PCBs and schematics with verified Seeed Studio XIAO footprints and 3D models in Flux.ai."
 title: PCB Design for XIAO
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /PCB_Design_XIAO

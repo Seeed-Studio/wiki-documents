@@ -1,5 +1,5 @@
 ---
-description: Wio Terminal Guide
+description: "Wio Terminal all-in-one ATSAMD51P19 (120 MHz Cortex-M4F) + RTL8720DN (2.4G/5G Wi-Fi & BLE 5.0) handheld dev kit with 2.4-inch 320x240 LCD, IMU, mic, buzzer, microSD, and 2 Grove ports."
 title: Wio Terminal Guide
 keywords:
   - Grove

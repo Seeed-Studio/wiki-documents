@@ -1,5 +1,5 @@
 ---
-description: Flash The Native Firmware
+description: "Flash and restore factory native firmware onto both the ESP32-S3 and RP2040 MCUs of SenseCAP Indicator over USB Type-C using esptool and UF2 mass storage."
 title: Update and Flash Firmware
 keywords:
   - SenseCAP Indicator

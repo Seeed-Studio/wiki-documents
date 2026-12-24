@@ -1,5 +1,5 @@
 ---
-description: 60GHz mmWave Fall Detection Pro
+description: "MR60FDA1 60 GHz FMCW mmWave Fall Detection Pro UART radar module for high-accuracy human fall, motion, and stationary posture detection."
 title: 60GHz mmWave Fall Detection Pro
 keywords:
   - mmWave_radar_sensor
