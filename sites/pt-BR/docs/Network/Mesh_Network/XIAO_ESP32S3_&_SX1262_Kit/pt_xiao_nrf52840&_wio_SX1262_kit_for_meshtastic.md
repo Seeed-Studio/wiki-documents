@@ -204,6 +204,14 @@ Quando conectado por USB, o aplicativo exibe "Plugged in". O ESP32-S3 não possu
 
 Primeiro, defina a região LoRa; use o mesmo canal e a mesma predefinição de modem dos outros dispositivos; mantenha a antena LoRa conectada.
 
+### Por que as mensagens chegam em apenas uma direção?
+
+Se você recebe regularmente mensagens de outro nó, mas suas respostas raramente chegam até ele, pode haver um **enlace assimétrico**. Por exemplo, um nó de alta potência pode alcançá-lo mesmo quando sua resposta é fraca demais para ele captar. A interferência perto desse nó também pode mascarar sua resposta. Uma única mensagem perdida, por si só, não indica uma falha de hardware.
+
+1. Verifique se os dois rádios usam a mesma região, a mesma predefinição do modem e o mesmo slot de frequência. Para um teste de canal, faça corresponder o nome e a chave do canal.
+2. Em uma área aberta e a curta distância, revezem-se no envio de algumas mensagens numeradas nesse canal. Verifique quais números realmente chegaram a cada extremidade. Uma confirmação de transmissão pode significar apenas que outro nó retransmitiu a mensagem.
+3. Repita o teste na distância original. Se apenas uma direção se tornar pouco confiável, eleve as antenas ou afaste o nó receptor de transmissores próximos e tente novamente.
+
 ### As configurações ou os canais desapareceram após a gravação?
 
 "Full Erase and Install" apaga toda a configuração do nó; exporte-a antes da gravação e importe-a novamente depois.

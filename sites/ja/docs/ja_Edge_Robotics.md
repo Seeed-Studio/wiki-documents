@@ -41,7 +41,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
   <RoboticsPageSearch />
 
   <div className="robotics-quicklinks">
-    <a href="https://279070161-sketch.github.io/reBot/" target="_blank" rel="noopener noreferrer">🚀 製品紹介ページ</a>
+    <a href="https://279070161-sketch.github.io/reBot/" target="_blank" rel="noopener noreferrer">🚀 紹介ページ</a>
     <GitHubStarButton owner="Seeed-Projects" repo="reBot-DevArm" />
     <a href="https://www.seeedstudio.com/Robotics-c-2427.html" target="_blank" rel="noopener noreferrer">🛒 ショップ</a>
   </div>
@@ -73,7 +73,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/ja/rebot_arm_b601_rs_bimanual/"><span className="step-index">4</span><div><b>reBot-RS の双腕協調</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_rs_ros2_integration/"><span className="step-index">5</span><div><b>reBot-RS と ROS2</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_rs_isaacsim/"><span className="step-index">6</span><div><b>reBot-RS と Isaac Sim</b></div></a>
-        <a className="step-card" href="/ja/rebot_arm_b601_rs_web_simulator_developer_guide/"><span className="step-index">7</span><div><b>reBot-RS Web 制御システム：実機と MuJoCo</b></div></a>
+        <a className="step-card" href="/ja/rebot_arm_b601_rs_web_simulator_developer_guide/"><span className="step-index">7</span><div><b>reBot-RS ウェブ制御システム：実機と MuJoCo</b></div></a>
         <a className="step-card" href="/ja/wrc_demo_tutorial/"><span className="step-index">8</span><div><b>reBot-RS と Agent Claw</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_rs_ping_pong/"><span className="step-index">9</span><div><b>reBot-RS の卓球</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_rs_parameter_identification/"><span className="step-index">10</span><div><b>reBot-RS のパラメーター同定と動力学制御</b></div></a>
@@ -89,7 +89,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a href="https://motorbridge.seeedstudio.com/" target="_blank" rel="noopener noreferrer">MotorBridge モーター SDK とデバッグガイド</a>
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/reBot_B601_RS/README.md" target="_blank" rel="noopener noreferrer">reBot-RS ハードウェアドキュメントと部品表（BOM）</a>
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/reBot_B601_RS/reBot_B601_RS_v1.0_20260625.step" target="_blank" rel="noopener noreferrer">reBot-RS 完全版 STEP モデル（v1.0）</a>
-        <a href="https://github.com/Yang-Ci/ReBot_Arm_DigitalTwin_RS" target="_blank" rel="noopener noreferrer">reBot-RS デジタルツイン / Web 制御システム</a>
+        <a href="https://github.com/Yang-Ci/ReBot_Arm_DigitalTwin_RS" target="_blank" rel="noopener noreferrer">reBot-RS デジタルツイン / ウェブ制御システム</a>
         <a href="https://github.com/Seeed-Projects/reBotArm_control_py" target="_blank" rel="noopener noreferrer">Pinocchio の運動学と制御コード</a>
         <a href="https://github.com/Seeed-Projects/reBotArmController_ROS2" target="_blank" rel="noopener noreferrer">ROS2 コントローラー</a>
         <a href="https://github.com/Seeed-Projects/lerobot-robot-seeed-b601" target="_blank" rel="noopener noreferrer">LeRobot フォロワーアダプター（B601）</a>
@@ -121,10 +121,11 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/ja/rebot_arm_b601_dm_ros2_integration/"><span className="step-index">2</span><div><b>reBot-DM と ROS2</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_dm_bimanual/"><span className="step-index">3</span><div><b>reBot-DM の双腕協調</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_dm_isaacsim/"><span className="step-index">4</span><div><b>reBot-DM と Isaac Sim</b></div></a>
-        <a className="step-card" href="/ja/rebot_arm_b601_dm_web_simulator_developer_guide/"><span className="step-index">5</span><div><b>reBot-DM Web 制御システム：実機と MuJoCo</b></div></a>
+        <a className="step-card" href="/ja/rebot_arm_b601_dm_web_simulator_developer_guide/"><span className="step-index">5</span><div><b>reBot-DM ウェブ制御システム：実機と MuJoCo</b></div></a>
         <a className="step-card" href="/ja/rebot_b601_dm_holoscan_gravity_compensation/"><span className="step-index">6</span><div><b>reBot-DM の Holoscan5 重力補償</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_dm_parameter_identification/"><span className="step-index">7</span><div><b>reBot-DM のパラメーター同定と動力学制御</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_dm_policyik/"><span className="step-index">8</span><div><b>PolicyIK を使用した reBot-DM の逆運動学</b></div></a>
+        <a className="step-card" href="/ja/rebot_arm_b601_dm_ping_pong/"><span className="step-index">9</span><div><b>reBot-DM の卓球</b></div></a>
       </div>
     </div>
     <div className="learning-group">
@@ -137,7 +138,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/reBot_B601_DM/readme.md" target="_blank" rel="noopener noreferrer">reBot-DM ハードウェアドキュメントと部品表（BOM）</a>
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/reBot_B601_DM/reBot_B601_DM_v1.1_20260625.step" target="_blank" rel="noopener noreferrer">reBot-DM 完全版 STEP モデル（v1.1）</a>
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/tree/main/hardware/reBot_B601_DM/performance_testing" target="_blank" rel="noopener noreferrer">reBot-DM 実機性能試験</a>
-        <a href="https://github.com/Yang-Ci/ReBot_Arm_DigitalTwin_DM" target="_blank" rel="noopener noreferrer">reBot-DM デジタルツイン / Web 制御システム</a>
+        <a href="https://github.com/Yang-Ci/ReBot_Arm_DigitalTwin_DM" target="_blank" rel="noopener noreferrer">reBot-DM デジタルツイン / ウェブ制御システム</a>
         <a href="https://github.com/Seeed-Projects/reBotArm_control_py" target="_blank" rel="noopener noreferrer">Pinocchio の運動学と制御コード</a>
         <a href="https://github.com/Seeed-Projects/reBotArmController_ROS2" target="_blank" rel="noopener noreferrer">ROS2 コントローラー</a>
         <a href="https://github.com/Seeed-Projects/lerobot-robot-seeed-b601" target="_blank" rel="noopener noreferrer">LeRobot フォロワーアダプター（B601）</a>
@@ -192,7 +193,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
     <div className="learning-group">
       <h4>応用例</h4>
       <div className="learning-steps">
-        <a className="step-card" href="/ja/lerobot_double_arm_so_arm_training/"><span className="step-index">5</span><div><b>デュアルアーム SO-ARM の学習</b></div></a>
+        <a className="step-card" href="/ja/lerobot_double_arm_so_arm_training/"><span className="step-index">5</span><div><b>デュアルアーム SO-ARM のトレーニング</b></div></a>
         <a className="step-card" href="/ja/soarm101_xiao_microros_wireless_teleoperation/"><span className="step-index">6</span><div><b>SO-ARM のワイヤレス遠隔操作</b></div></a>
         <a className="step-card" href="/ja/soarm_amazinghand_teleop/"><span className="step-index">7</span><div><b>SO-ARM と Amazing Hand 多指ハンド</b></div></a>
         <a className="step-card" href="/ja/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and_deploy_on_jetson_thor/"><span className="step-index">8</span><div><b>SO101 と NVIDIA GR00T</b></div></a>
@@ -228,13 +229,13 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <h4>クイックスタート</h4>
         <a href="/ja/reachymini_platforms_reachy_mini_get_started/">Reachy Mini（ワイヤレス）クイックスタート</a>
         <a href="/ja/reachymini_platforms_reachy_mini_lite_get_started/">Reachy Mini Lite クイックスタート</a>
-        <a href="/ja/reachymini_self_check/">Reachy Mini FAQ とセルフチェックガイド</a>
+        <a href="/ja/reachymini_self_check/">Reachy Mini よくある質問とセルフチェックガイド</a>
       </div>
       <div className="mini-track">
         <h4>開発事例</h4>
         <a href="/ja/reachymini_development_cases_home_assistant/">Home Assistant との連携</a>
         <a href="/ja/reachymini_development_cases_gripper_voice_control/">Reachy Mini による SO-ARM の音声制御</a>
-        <a href="/ja/reachymini_development_cases_sway_screen/">Reachy Mini の画面モーション制御</a>
+        <a href="/ja/reachymini_development_cases_sway_screen/">Reachy Mini の画面による動作制御</a>
       </div>
     </div>
   </div>
@@ -273,7 +274,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
   <div className="product-body">
     <div className="learning-steps">
     <a className="step-card" href="/ja/lerobot_starai_arm/"><span className="step-index">1</span><div><b>StarAI ロボットアーム クイックスタート</b></div></a>
-    <a className="step-card" href="/ja/starai_arm_ros_moveit/"><span className="step-index">2</span><div><b>MoveIt 2 モーションプランニング</b></div></a>
+    <a className="step-card" href="/ja/starai_arm_ros_moveit/"><span className="step-index">2</span><div><b>MoveIt 2 動作計画</b></div></a>
     <a className="step-card" href="/ja/control_robotic_arm_via_gr00t/"><span className="step-index">3</span><div><b>StarAI と NVIDIA GR00T</b></div></a>
   </div>
   </div>
@@ -282,7 +283,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
 
 <details id="atom" className="product-card atom product-card--cover">
   <summary className="product-head">
-    <h3>Atom 小型ヒューマノイドロボット</h3>
+    <h3>Atom コンパクトヒューマノイドロボット</h3>
   </summary>
   <div className="product-body">
     <div className="learning-steps">
@@ -299,7 +300,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <span className="section-kicker">学習</span>
         <h2>コース</h2>
       </div>
-      <p>Seeed Robotics チームが執筆・公開した無料コースです。</p>
+      <p>Seeed Robotics チームが作成・公開した無料コースです。</p>
     </div>
     <div className="learning-steps">
       <a className="step-card" href="/ja/robotics/rebot_physical_ai_course_introduction/">
@@ -372,7 +373,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
     <div className="section-title-row">
       <div>
         <span className="section-kicker">アクチュエータ</span>
-        <h2>関節アクチュエータ &amp; モーター</h2>
+        <h2>関節アクチュエータとモーター</h2>
       </div>
       <p>モーターのデバッグ、通信プロトコル、関節のトラブルシューティングに役立ちます。</p>
     </div>
@@ -402,13 +403,13 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
     <div className="section-title-row">
       <div>
         <span className="section-kicker">センサー</span>
-        <h2>センサー &amp; 知覚</h2>
+        <h2>センサーと認識</h2>
       </div>
-      <p>視覚による把持、SLAM、音声対話、ロボットの状態認識に役立ちます。</p>
+      <p>視覚を用いた把持、SLAM、音声対話、ロボットの状態認識に役立ちます。</p>
     </div>
     <div className="resource-columns">
       <div><h4>LiDAR</h4><a href="/ja/robosense_lidar/">RoboSense</a><a href="/ja/mid360/">Livox MID360</a><a href="/ja/a_loam/">A-LOAM アルゴリズム</a><a href="/ja/slamtec/">Slamtec シリーズ</a><h4>音声</h4><a href="/ja/respeaker_xvf3800_introduction/">reSpeaker XMOS XVF3800 4マイクアレイ</a><a href="/ja/respeaker_flex_introduction/">reSpeaker Flex 分離型4マイクアレイ</a><h4>IMU</h4><a href="/ja/hexfellow_y200/">HEXFELLOW Y200</a><a href="/ja/wheeltec_imu/">WHEELTEC IMU</a></div>
-      <div><h4>カメラ</h4><a href="/ja/orbbec_gemini2/">Orbbec Gemini 2</a><a href="/ja/orbbec_gemini305/">Orbbec Gemini 305</a><a href="/ja/orbbec_gemini_335lg/">Gemini 335Lg 深度カメラ</a><a href="/ja/orbbec_gemini336">Gemini 336 深度カメラ</a><a href="/ja/sensing_gmsl_cameras">SENSING GMSL2 カメラ</a><a href="/ja/ac1">RoboSense AC1</a><a href="/ja/orbbec_depth_camera_on_ros/">Orbbec と ROS</a><a href="/ja/orb_slam3_orbbec_gemini2/">ORB-SLAM3 と Gemini2</a><a href="/ja/csi_camera_on_ros/">Jetson 上の CSI カメラ</a><a href="/ja/pycuvslam_recomputer_robotics/">PyCuVSLAM</a></div>
+      <div><h4>カメラ</h4><a href="/ja/orbbec_gemini2/">Orbbec Gemini 2</a><a href="/ja/orbbec_gemini305/">Orbbec Gemini 305</a><a href="/ja/orbbec_gemini_335lg/">Gemini 335Lg 深度カメラ</a><a href="/ja/orbbec_gemini336">Gemini 336 深度カメラ</a><a href="/ja/sensing_gmsl_cameras">SENSING GMSL2 カメラ</a><a href="/ja/ac1">RoboSense AC1</a><a href="/ja/orbbec_depth_camera_on_ros/">Orbbec と ROS</a><a href="/ja/orb_slam3_orbbec_gemini2/">ORB-SLAM3 と Gemini2</a><a href="/ja/csi_camera_on_ros/">Jetson での CSI カメラ</a><a href="/ja/pycuvslam_recomputer_robotics/">PyCuVSLAM</a></div>
     </div>
   </section>
 
@@ -416,7 +417,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
     <div className="section-title-row">
       <div>
         <span className="section-kicker">ソフトウェア</span>
-        <h2>ソフトウェア &amp; ツール</h2>
+        <h2>ソフトウェアとツール</h2>
       </div>
       <p>セットアップ後は、ROS、Isaac、PX4、VLA に進みます。</p>
     </div>

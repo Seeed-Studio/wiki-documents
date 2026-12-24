@@ -13,37 +13,44 @@ slug: /xiao_ch32x035_pin_multiplexing
 last_update:
   date: 12/01/2026
   author: Seraphina
+createdAt: '2026-12-10'
+url: https://wiki.seeedstudio.com/es/xiao_ch32x035_pin_multiplexing/
+updatedAt: '2026-12-15'
 ---
 
 # Multiplexación de pines con Seeed Studio XIAO CH32X035
 
-El Seeed Studio XIAO CH32X035 ofrece pines digitales y analógicos, LED integrados e interfaces UART, I²C y SPI por hardware. Esta guía muestra cómo utilizar estas interfaces mediante ejemplos prácticos.
+<div style={{textAlign: 'center'}}>
+  <img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-hero.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:600, maxWidth:'100%', height:'auto'}}/>
+</div>
+
+La Seeed Studio XIAO CH32X035 ofrece pines digitales y analógicos, LED integrados e interfaces UART, I²C y SPI por hardware. Esta guía muestra cómo utilizar estas interfaces mediante ejemplos prácticos.
 
 ## Descripción general del hardware
 
-### Parte frontal del XIAO CH32X035
+### Parte frontal de XIAO CH32X035
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-front.png. Front view labeling USB-C, R/K1, onboard LEDs, and the pin labels. */}</div>
+<div style={{textAlign:'center'}}><a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-front.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-front.png" alt="XIAO CH32X035 front pinout" loading="lazy" style={{width:1000,maxWidth:'100%',height:'auto'}}/></a></div>
 
-### Parte posterior del XIAO CH32X035
+### Parte posterior de XIAO CH32X035
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-back-pinout.png. Back view with D12–D15 test pads and the relevant UART TX/RX labels. */}</div>
+<div style={{textAlign:'center'}}><a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-back.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-back.png" alt="XIAO CH32X035 back pinout" loading="lazy" style={{width:1000,maxWidth:'100%',height:'auto'}}/></a></div>
 
 ## Digital
 
-El Seeed Studio XIAO CH32X035 ofrece E/S digitales en los pines D0 a D10. Estos ejemplos utilizan D0 para hacer parpadear un LED Grove y D1 para leer el botón USER de la Expansion Base for XIAO.
+La Seeed Studio XIAO CH32X035 ofrece entradas y salidas digitales en los pines D0 a D10. Estos ejemplos utilizan D0 para hacer parpadear un LED Grove y D1 para leer el botón USER de la Expansion Base for XIAO.
 
 ### Preparación del hardware
 
 <div class="table-center">
   <table align="center">
-    <tr><th>Seeed Studio XIAO CH32X035</th><th>Grove Base for XIAO</th><th>Grove LED</th></tr>
-    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Grove-Shield-for-Seeeduino-XIAO/img/xiao_-Preview-25.png" alt="Grove Base for XIAO" style={{width:250, height:'auto'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/h/t/httpsstatics3.seeedstudio.comseeedfile2018-09bazaar939479_1040300054.jpg" alt="Grove LED" style={{width:250, height:'auto'}}/></div></td></tr>
-    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Shield-for-Seeeduino-XIAO-p-4621.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Red-LED.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td></tr>
+    <tr><th>Seeed Studio XIAO CH32X035</th><th>Grove Base for XIAO</th><th>LED Grove</th></tr>
+    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-card.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Grove-Shield-for-Seeeduino-XIAO/img/xiao_-Preview-25.png" alt="Grove Base for XIAO" style={{width:250, height:'auto'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/h/t/httpsstatics3.seeedstudio.comseeedfile2018-09bazaar939479_1040300054.jpg" alt="Grove LED" style={{width:250, height:'auto'}}/></div></td></tr>
+    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Shield-for-Seeeduino-XIAO-p-4621.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Red-LED.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td></tr>
   </table>
 </div>
 
-- Coloca el Seeed Studio XIAO CH32X035 en la Grove Base for XIAO.
+- Coloca la Seeed Studio XIAO CH32X035 en la Grove Base for XIAO.
 - Conecta el LED Grove a **A0/D0**.
 
 <div style={{textAlign:'center'}}>{/* Image: grove-led-wiring.png. Grove LED connected to the A0/D0 Grove socket. */}</div>
@@ -67,7 +74,7 @@ void loop() {
 }
 ```
 
-**Paso 2.** Mantén pulsado **R** mientras conectas el USB-C para encender el dispositivo, o mantén pulsado **R** durante unos 2 segundos mientras se ejecuta un sketch compatible con esta función. Cuando aparezca **XIAO035BOOT**, haz clic en **Upload** en Arduino IDE. Consulta [Entrar en el modo de carga con R](/es/xiao-ch32x035-getting-started#upload-with-r-button).
+**Paso 2.** Mantén pulsado **R** mientras conectas el cable USB-C para encender la placa, o mantén pulsado **R** durante unos 2 segundos mientras se ejecuta un sketch compatible con esta función. Cuando aparezca **XIAO035BOOT**, haz clic en **Upload** en Arduino IDE. Consulta [Acceder al modo de carga con R](/es/xiao-ch32x035-getting-started#carga-con-botón-r).
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -80,12 +87,12 @@ El LED externo se enciende durante unos 500 ms y se apaga durante otros 500 ms.
 <div class="table-center">
   <table align="center">
     <tr><th>Seeed Studio XIAO CH32X035</th><th>Seeed Studio Expansion Base for XIAO</th></tr>
-    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO-Expansion-Board/Update_pic/zheng1.jpg" alt="Seeed Studio Expansion Base for XIAO" style={{width:250, height:'auto'}}/></div></td></tr>
-    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td></tr>
+    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-card.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO-Expansion-Board/Update_pic/zheng1.jpg" alt="Seeed Studio Expansion Base for XIAO" style={{width:250, height:'auto'}}/></div></td></tr>
+    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td></tr>
   </table>
 </div>
 
-Coloca el Seeed Studio XIAO CH32X035 en la Seeed Studio Expansion Base for XIAO. Su botón **USER**, activo en nivel bajo, está conectado a D1.
+Coloca la Seeed Studio XIAO CH32X035 en la Seeed Studio Expansion Base for XIAO. Su botón **USER**, activo en nivel bajo, está conectado a D1.
 
 <div style={{textAlign:'center'}}>{/* Image: expansion-user-button.png. XIAO mounted on the Expansion Base for XIAO with the USER button and XIAO green LED labeled. */}</div>
 
@@ -126,11 +133,11 @@ void loop() {
 }
 ```
 
-**Paso 2.** Mantén pulsado **R** mientras conectas el USB-C para encender el dispositivo, o mantén pulsado **R** durante unos 2 segundos mientras se ejecuta un sketch compatible con esta función. Cuando aparezca **XIAO035BOOT**, haz clic en **Upload** en Arduino IDE. Consulta [Entrar en el modo de carga con R](/es/xiao-ch32x035-getting-started#upload-with-r-button).
+**Paso 2.** Mantén pulsado **R** mientras conectas el cable USB-C para encender la placa, o mantén pulsado **R** durante unos 2 segundos mientras se ejecuta un sketch compatible con esta función. Cuando aparezca **XIAO035BOOT**, haz clic en **Upload** en Arduino IDE. Consulta [Acceder al modo de carga con R](/es/xiao-ch32x035-getting-started#carga-con-botón-r).
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
-Mantén pulsado el botón **USER** de la Expansion Base for XIAO para encender el LED verde de usuario del XIAO. Suéltalo para apagar el LED.
+Mantén pulsado el botón **USER** de la Expansion Base for XIAO para encender el LED verde de usuario de la XIAO. Suéltalo para apagar el LED.
 
 <div style={{textAlign:'center'}}>{/* Image: expansion-user-button-result.png. Green user LED lit while the Expansion Base for XIAO USER button is held. */}</div> -->
 
@@ -143,12 +150,12 @@ La Seeed Studio Expansion Base for XIAO tiene un zumbador conectado a D3. Pulsa 
 <div class="table-center">
   <table align="center">
     <tr><th>Seeed Studio XIAO CH32X035</th><th>Seeed Studio Expansion Base for XIAO</th></tr>
-    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO-Expansion-Board/Update_pic/zheng1.jpg" alt="Seeed Studio Expansion Base for XIAO" style={{width:250, height:'auto'}}/></div></td></tr>
-    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td></tr>
+    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-card.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO-Expansion-Board/Update_pic/zheng1.jpg" alt="Seeed Studio Expansion Base for XIAO" style={{width:250, height:'auto'}}/></div></td></tr>
+    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td></tr>
   </table>
 </div>
 
-Monta el Seeed Studio XIAO CH32X035 en la Seeed Studio Expansion Base for XIAO. El botón **USER** utiliza D1 y el zumbador pasivo utiliza D3.
+Monta la Seeed Studio XIAO CH32X035 en la Seeed Studio Expansion Base for XIAO. El botón **USER** utiliza D1 y el zumbador pasivo utiliza D3.
 
 <div style={{textAlign:'center'}}>{/* Image: expansion-buzzer-location.png. Expansion Base for XIAO USER button and onboard buzzer locations. */}</div>
 
@@ -202,7 +209,7 @@ void loop() {
 
 </details>
 
-**Paso 2.** Mantén pulsado **R** mientras conectas el USB-C para encender el dispositivo, o mantén pulsado **R** durante unos 2 segundos mientras se ejecuta un sketch compatible con esta función. Cuando aparezca **XIAO035BOOT**, haz clic en **Upload** en Arduino IDE. Consulta [Entrar en el modo de carga con R](/es/xiao-ch32x035-getting-started#upload-with-r-button).
+**Paso 2.** Mantén pulsado **R** mientras conectas el USB-C para encender el dispositivo, o mantén pulsado **R** durante unos 2 segundos mientras se ejecuta un sketch compatible con esta función. Cuando aparezca **XIAO035BOOT**, haz clic en **Upload** en Arduino IDE. Consulta [Entrar en el modo de carga con R](/es/xiao-ch32x035-getting-started#carga-con-botón-r).
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -212,15 +219,15 @@ Pulsa y suelta **USER** repetidamente. El zumbador suena mientras mantienes puls
 
 ## Analógico
 
-El Seeed Studio XIAO CH32X035 proporciona de A0 a A3 para entradas analógicas externas. El ejemplo lee A0 y muestra el valor del ADC de 12 bits en el monitor serie.
+El Seeed Studio XIAO CH32X035 proporciona de A0 a A3 para entrada analógica externa. El ejemplo lee A0 y muestra el valor ADC de 12 bits en el monitor serie.
 
 ### Preparación del hardware
 
 <div class="table-center">
   <table align="center">
     <tr><th>Seeed Studio XIAO CH32X035</th><th>Grove Base for XIAO</th><th>Grove Rotary Angle Sensor</th></tr>
-    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Grove-Shield-for-Seeeduino-XIAO/img/xiao_-Preview-25.png" alt="Grove Base for XIAO" style={{width:250, height:'auto'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Grove-Rotary_Angle_Sensor/img/rotary.jpg" alt="Grove Rotary Angle Sensor" style={{width:250, height:'auto'}}/></div></td></tr>
-    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Shield-for-Seeeduino-XIAO-p-4621.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Rotary-Angle-Sensor.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td></tr>
+    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-card.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Grove-Shield-for-Seeeduino-XIAO/img/xiao_-Preview-25.png" alt="Grove Base for XIAO" style={{width:250, height:'auto'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Grove-Rotary_Angle_Sensor/img/rotary.jpg" alt="Grove Rotary Angle Sensor" style={{width:250, height:'auto'}}/></div></td></tr>
+    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Shield-for-Seeeduino-XIAO-p-4621.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Rotary-Angle-Sensor.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td></tr>
   </table>
 </div>
 
@@ -246,13 +253,13 @@ void loop() {
 }
 ```
 
-**Paso 2.** Mantén pulsado **R** mientras conectas el USB-C para encender el dispositivo, o mantén pulsado **R** durante unos 2 segundos mientras se ejecuta un sketch compatible con esta función. Cuando aparezca **XIAO035BOOT**, haz clic en **Upload** en Arduino IDE. Consulta [Entrar en el modo de carga con R](/es/xiao-ch32x035-getting-started#upload-with-r-button).
+**Paso 2.** Mantén pulsado **R** mientras conectas el USB-C para encender el dispositivo, o mantén pulsado **R** durante unos 2 segundos mientras se ejecuta un sketch compatible con esta función. Cuando aparezca **XIAO035BOOT**, haz clic en **Upload** en Arduino IDE. Consulta [Entrar en el modo de carga con R](/es/xiao-ch32x035-getting-started#carga-con-botón-r).
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
 **A continuación,** abre el monitor serie a **115200**.
 
-Gira la perilla y observa cómo cambian las lecturas sin procesar de 12 bits. Las lecturas abarcan de **0 a 4095** al girar la perilla.
+Gira la perilla y observa cómo cambian las lecturas sin procesar de 12 bits. Las lecturas van de **0 a 4095** al girar la perilla.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/pin-multiplexing/pm-02-analog-input-result.png" alt="Analog input bench test" style={{width:600, height:'auto'}}/></div>
 
@@ -314,7 +321,7 @@ void loop() {
 }
 ```
 
-**Paso 2.** Mantén pulsado **R** mientras conectas el USB-C para encender el dispositivo, o mantén pulsado **R** durante unos 2 segundos mientras se ejecuta un sketch compatible con esta función. Cuando aparezca **XIAO035BOOT**, haz clic en **Upload** en Arduino IDE. Consulta [Entrar en el modo de carga con R](/es/xiao-ch32x035-getting-started#upload-with-r-button).
+**Paso 2.** Mantén pulsado **R** mientras conectas el USB-C para encender el dispositivo, o mantén pulsado **R** durante unos 2 segundos mientras se ejecuta un sketch compatible con esta función. Cuando aparezca **XIAO035BOOT**, haz clic en **Upload** en Arduino IDE. Consulta [Entrar en el modo de carga con R](/es/xiao-ch32x035-getting-started#carga-con-botón-r).
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -326,9 +333,9 @@ El monitor serie de Arduino muestra el mensaje enviado desde el adaptador USB a 
 
 :::warning
 
-Con USB CDC habilitado, el XIAO aparece como un puerto serie USB (un puerto COM en Windows) cuando el sketch se ejecuta y llama a `Serial.begin(...)`. Selecciona ese puerto en Arduino IDE para ver la salida en **Serial Monitor**.
+Con USB CDC habilitado, el XIAO aparece como un puerto serie USB (un puerto COM en Windows) cuando se ejecuta el sketch y llama a `Serial.begin(...)`. Selecciona ese puerto en Arduino IDE para ver la salida en **Serial Monitor**.
 
-**Ten en cuenta que el puerto serie USB no se puede usar como puerto de carga.** Para cargar un sketch, sigue los [pasos de carga con el botón R](/es/xiao-ch32x035-getting-started#upload-with-r-button).
+**Ten en cuenta que el puerto serie USB no se puede usar como puerto de carga.** Para cargar un sketch, sigue los [pasos de carga con el botón R](/es/xiao-ch32x035-getting-started#carga-con-botón-r).
 
 :::
 
@@ -343,8 +350,8 @@ El bus I²C predeterminado utiliza D4 para SDA y D5 para SCL. La pantalla OLED y
 <div class="table-center">
   <table align="center">
     <tr><th>Seeed Studio XIAO CH32X035</th><th>Seeed Studio Expansion Base for XIAO</th></tr>
-    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO-Expansion-Board/Update_pic/zheng1.jpg" alt="Seeed Studio Expansion Base for XIAO" style={{width:250, height:'auto'}}/></div></td></tr>
-    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td></tr>
+    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-card.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO-Expansion-Board/Update_pic/zheng1.jpg" alt="Seeed Studio Expansion Base for XIAO" style={{width:250, height:'auto'}}/></div></td></tr>
+    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td></tr>
   </table>
 </div>
 
@@ -354,7 +361,7 @@ Monta el Seeed Studio XIAO CH32X035 en la Seeed Studio Expansion Base for XIAO. 
 
 ### Implementación del software
 
-Usa el primer sketch para mostrar una línea de texto en la pantalla OLED.
+#### Mostrar texto en la pantalla OLED
 
 **Paso 1.** En Arduino IDE, abre **Library Manager** e instala la versión más reciente de cada biblioteca indicada a continuación.
 
@@ -388,7 +395,7 @@ void setup() {
 void loop() {}
 ```
 
-**Paso 3.** Mantén pulsado **R** mientras conectas el USB-C para encender el dispositivo, o mantén pulsado **R** durante unos 2 segundos mientras se ejecuta un sketch compatible con esta función. Cuando aparezca **XIAO035BOOT**, haz clic en **Upload** en Arduino IDE. Consulta [Entrar en el modo de carga con R](/es/xiao-ch32x035-getting-started#upload-with-r-button).
+**Paso 3.** Mantén pulsado **R** mientras conectas el cable USB-C para encender el dispositivo, o mantén pulsado **R** durante unos 2 segundos mientras se ejecuta un sketch compatible con esta función. Cuando aparezca **XIAO035BOOT**, haz clic en **Upload** en Arduino IDE. Consulta [Entrar en el modo de carga con R](/es/xiao-ch32x035-getting-started#carga-con-botón-R).
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -396,9 +403,9 @@ La pantalla muestra `CH32 hello world` en una línea con la orientación correct
 
 <div style={{textAlign:'center'}}>{/* Image: expansion-oled-result.png. OLED showing CH32 hello world in the correct orientation. */}</div>
 
-Usa el siguiente sketch para mostrar la hora del RTC en la misma pantalla OLED.
+#### Mostrar la hora del RTC en la pantalla OLED
 
-**Paso 1.** Instala la versión más reciente de **U8g2** en el **Library Manager** de Arduino IDE y, a continuación, instala **PCF8563** desde el archivo ZIP siguiente mediante **Sketch > Include Library > Add .ZIP Library...**.
+**Paso 1.** Instala la versión más reciente de **U8g2** desde el **Library Manager** de Arduino IDE y, a continuación, instala **PCF8563** desde el archivo ZIP siguiente mediante **Sketch > Include Library > Add .ZIP Library...**.
 
 También puedes instalar U8g2 desde su archivo ZIP siguiendo la [guía de instalación de bibliotecas de Arduino](https://wiki.seeedstudio.com/es/How_to_install_Arduino_Library/).
 
@@ -450,30 +457,30 @@ void loop() {
 }
 ```
 
-**Paso 3.** Mantén pulsado **R** mientras conectas el USB-C para encender el dispositivo, o mantén pulsado **R** durante unos 2 segundos mientras se ejecuta un sketch compatible con esta función. Cuando aparezca **XIAO035BOOT**, haz clic en **Upload** en Arduino IDE. Consulta [Entrar en el modo de carga con R](/es/xiao-ch32x035-getting-started#upload-with-r-button).
+**Paso 3.** Mantén pulsado **R** mientras conectas el cable USB-C para encender el dispositivo, o mantén pulsado **R** durante unos 2 segundos mientras se ejecuta un sketch compatible con esta función. Cuando aparezca **XIAO035BOOT**, haz clic en **Upload** en Arduino IDE. Consulta [Entrar en el modo de carga con R](/es/xiao-ch32x035-getting-started#carga-con-botón-R).
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
-- **Primera línea:** CH32 hola mundo.
-- **Segunda línea:** La hora del RTC comienza en 12:00:00 y avanza una vez por segundo.
+- **Primera línea:** `CH32 hello world`.
+- **Segunda línea:** La hora del RTC comienza en `12:00:00` y avanza una vez por segundo.
 
-:::note Hora de inicio
-Para cambiar la hora de inicio, edita `setHour()`, `setMinut()` y `setSecond()`. El sketch establece la hora de inicio en cada arranque.
+:::note Hora inicial
+Para cambiar la hora inicial, edita `setHour()`, `setMinut()` y `setSecond()`. El sketch establece la hora inicial en cada arranque.
 :::
 
 <div style={{textAlign:'center'}}>{/* Image: expansion-rtc-result.png. OLED retaining CH32 hello world with HH:MM:SS underneath. */}</div>
 
 ## SPI
 
-La ranura microSD de la Expansion Base for XIAO utiliza el bus SPI de XIAO y D2 como selección de chip.
+La ranura microSD de la Seeed Studio Expansion Base for XIAO utiliza el bus SPI de XIAO y D2 como señal de selección de chip.
 
 ### Preparación del hardware
 
 <div class="table-center">
   <table align="center">
     <tr><th>Seeed Studio XIAO CH32X035</th><th>Seeed Studio Expansion Base for XIAO</th></tr>
-    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO-Expansion-Board/Update_pic/zheng1.jpg" alt="Seeed Studio Expansion Base for XIAO" style={{width:250, height:'auto'}}/></div></td></tr>
-    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td></tr>
+    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-card.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO-Expansion-Board/Update_pic/zheng1.jpg" alt="Seeed Studio Expansion Base for XIAO" style={{width:250, height:'auto'}}/></div></td></tr>
+    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a></div></td></tr>
   </table>
 </div>
 
@@ -505,10 +512,10 @@ También puedes descargar los archivos ZIP siguientes e instalarlos mediante **S
     </a>
 </div>
 
-**Paso 2.** Copia el sketch en Arduino IDE.
+**Paso 2.** Copia el programa en Arduino IDE.
 
 <details>
-<summary>Sketch de Arduino</summary>
+<summary>Programa de Arduino</summary>
 
 ```cpp
 #include <SPI.h>
@@ -574,15 +581,15 @@ void loop() {
 
 </details>
 
-**Paso 3.** Mantén pulsado **R** mientras conectas el USB-C para encender el dispositivo, o mantén pulsado **R** durante unos 2 segundos mientras se ejecuta un sketch compatible con esta función. Cuando aparezca **XIAO035BOOT**, haz clic en **Upload** en Arduino IDE. Consulta [Entrar en el modo de carga con R](/es/xiao-ch32x035-getting-started#upload-with-r-button).
+**Paso 3.** Mantén pulsado **R** mientras conectas el USB-C para encender el dispositivo, o mantén pulsado **R** durante unos 2 segundos mientras se ejecuta un programa compatible con esta función. Cuando aparezca **XIAO035BOOT**, haz clic en **Upload** en Arduino IDE. Consulta [Acceder al modo de carga con R](/es/xiao-ch32x035-getting-started#carga-con-botón-r).
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
-**A continuación,** abre el monitor serie a **115200**.
+**A continuación,** abre Serial Monitor a **115200**.
 
-- **OLED:** lectura/escritura de microSD, CH32-01.TXT y prueba superada.
-- **Monitor serie:** lectura/escritura de microSD: prueba superada.
-- **Si el archivo existe:** El sketch muestra que el archivo existe y conserva el archivo existente.
+- **OLED:** lectura/escritura de microSD, CH32-01.TXT y PASS.
+- **Serial Monitor:** lectura/escritura de microSD: PASS.
+- **Si el archivo existe:** El programa muestra File exists y conserva el archivo existente.
 
 <div style={{textAlign:'center'}}>{/* Image: expansion-microsd-result.png. OLED showing microSD R/W, CH32-01.TXT, and PASS. */}</div>
 

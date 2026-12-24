@@ -741,6 +741,14 @@ Após gerar novamente a chave, atualize a entrada do nó afetado nos outros disp
 
 Compare a entrega de pacotes, a SNR e a RSSI usando a mesma predefinição do modem, em vez de tratar um único limite como teste de aprovação ou reprovação. Para melhorar a recepção, use uma antena corretamente compatível em um local aberto, longe de obstruções e interferências.
 
+### Por que outros nós conseguem ouvir meu rádio de 1 W quando eu não consigo ouvi-los?
+
+Um nó de menor potência pode receber sua transmissão de 1 W mesmo quando a resposta dele é fraca demais para o seu rádio decodificar. Isso é um **enlace assimétrico**. Uma potência de transmissão maior pode ampliar o alcance de saída sem melhorar a sensibilidade do receptor. A interferência perto do seu receptor também pode mascarar a resposta.
+
+1. Verifique se os dois rádios usam a mesma região, a mesma predefinição do modem e o mesmo slot de frequência. Para um teste de canal, faça corresponder o nome e a chave do canal.
+2. Em uma área aberta e a curta distância, revezem-se no envio de algumas mensagens numeradas nesse canal. Verifique quais números realmente chegaram a cada extremidade. Uma confirmação de transmissão pode significar apenas que outro nó retransmitiu a mensagem.
+3. Repita o teste na distância original. Se apenas uma direção se tornar pouco confiável, eleve as antenas ou afaste o nó receptor de transmissores próximos e tente novamente.
+
 ### Antena compatível
 
 Use uma antena LoRa compatível com a frequência de operação e que suporte pelo menos 1 W de potência de entrada de RF.

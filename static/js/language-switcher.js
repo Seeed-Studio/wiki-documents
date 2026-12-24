@@ -1,6 +1,6 @@
 // 语言切换器 - 生产环境优化版本
-// 生成时间: 2026-12-23 09:41:33 (北京时间)
-// 多语言页面: 2814 个
+// 生成时间: 2026-12-23 18:04:50 (北京时间)
+// 多语言页面: 2818 个
 
 (function() {
   'use strict';
@@ -7597,7 +7597,21 @@
     "ja",
     "pt"
   ],
+  "/rebot_arm_b601_dm_ping_pong": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/rebot_arm_b601_dm_pinocchio_meshcat": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/rebot_arm_b601_dm_policyik": [
     "cn",
     "en",
     "es",
@@ -7689,6 +7703,13 @@
     "pt"
   ],
   "/rebot_arm_b601_rs_pinocchio_meshcat": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/rebot_arm_b601_rs_policyik": [
     "cn",
     "en",
     "es",
@@ -18242,6 +18263,13 @@
     "pt"
   ],
   "/solutions/frigate-on-jetson-nodered-gun-alerts": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/gun-detection-frigate": [
     "cn",
     "en",
     "es",
