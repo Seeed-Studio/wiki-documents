@@ -22,9 +22,9 @@ url: https://wiki.seeedstudio.com/7inch09_epaper_kit_with_esp_idf/
 
 # ESP-IDF Cookbook: 7.09" High-Resolution Color ePaper DIY Kit
 
-:::tip Read the main ESP-IDF guide first
-This page is the **7.09" Kit-specific operation manual**, focusing on what is specific to this hardware.  
-Looking for **ESPHome** instead (YAML configuration instead of C driver code, Home Assistant integration out of the box)? See **[Work with ESPHome](/EE04_with_esphome_advanced)**.
+:::tip Looking for ESPHome instead?
+This page is the **7.09" Kit-specific ESP-IDF operation manual**, focusing on what is specific to this hardware — ESP-IDF basics such as installation and flashing are covered in Espressif's [official getting-started guide](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/).  
+Prefer **ESPHome** (YAML configuration instead of C driver code, Home Assistant integration out of the box)? See **[Work with ESPHome](/EE04_with_esphome_advanced)**.
 :::
 
 ## ESP-IDF Introduction
@@ -83,18 +83,19 @@ idf.py set-target esp32s3
 
 ### sdkconfig
 
-Enable Octal PSRAM and USB-Serial-JTAG console:
+Put the following in `sdkconfig.defaults`, then run `idf.py set-target esp32s3` (or delete `sdkconfig` and rebuild) so the defaults take effect. 80 MHz is used for PSRAM because Octal 120 MHz depends on `CONFIG_IDF_EXPERIMENTAL_FEATURES` in current ESP-IDF v5.x releases and silently falls back without it:
 
 ```
+CONFIG_IDF_TARGET="esp32s3"
 CONFIG_SPIRAM=y
 CONFIG_SPIRAM_MODE_OCT=y
-CONFIG_SPIRAM_SPEED_120M=y
+CONFIG_SPIRAM_SPEED_80M=y
 CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
 CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
 ```
 
 :::tip
-The 1200×1600 frame buffer plus LVGL/UI allocations only fit if Octal PSRAM is on. If `heap_caps_malloc(..., MALLOC_CAP_SPIRAM)` returns NULL, check `idf.py menuconfig` → Serial flasher config → Flash size = 16MB, and System config → Support for external, SPI-connected RAM.
+The 1200×1600 frame buffer only fits if Octal PSRAM is on. If `heap_caps_malloc(..., MALLOC_CAP_SPIRAM)` returns NULL, run `idf.py menuconfig` and check **Component config → ESP PSRAM → Support for external, SPI-connected RAM** (Octal mode + 80 MHz), and **Serial flasher config → Flash size = 16MB**.
 :::
 
 ### Project Structure
@@ -129,6 +130,7 @@ Create `main/epaper_709inch_display.h`:
 #include <stdint.h>
 #include <stdbool.h>
 #include <stddef.h>
+#include "esp_err.h"
 
 #define PANEL_WIDTH   1200
 #define PANEL_HEIGHT  1600
@@ -472,7 +474,7 @@ static const glyph_t s_font[] = {
     {'7',{0x1F,0x01,0x02,0x04,0x08,0x08,0x08}},
     {'9',{0x0E,0x11,0x11,0x0F,0x01,0x02,0x0C}},
     {'-',{0x00,0x00,0x00,0x0E,0x00,0x00,0x00}},
-    {'=',{0x00,0x08,0x08,0x3E,0x08,0x08,0x00}},
+    {'=',{0x00,0x00,0x1F,0x00,0x1F,0x00,0x00}},
     {'.',{0x00,0x00,0x00,0x00,0x00,0x0C,0x0C}},
     {'\"',{0x0A,0x0A,0x00,0x00,0x00,0x00,0x00}},
 };
@@ -596,8 +598,8 @@ static void draw_page(uint8_t *f, int page)
     memset(f, 0x11, (size_t)PANEL_WIDTH * PANEL_HEIGHT / 2);  // white bg
 
     static const char *titles[] = {"PAGE ONE", "PAGE TWO", "PAGE THREE"};
-    char num[8] = "PAGE 0";
-    num[6] = '1' + page;
+    char num[7] = "PAGE 0";
+    num[5] = '1' + page;               // '0' sits at num[5]; keep num[6] = '\0'
 
     draw_str_centered(f, 500, titles[page], 6, EPD_BLACK);
     draw_str_centered(f, 650, num, 4, EPD_RED);
