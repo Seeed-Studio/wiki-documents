@@ -19,8 +19,6 @@ keywords:
   - reCamera 2002
 image: https://files.seeedstudio.com/ReferenceDesign/landpage_asset/fire_smoke_detection/fire_smoke_detection_cover-01de30ce.webp
 slug: /solutions/fire-smoke-detection
-aliases:
-  - /solutions/fire-smoke-detection
 sidebar_position: 5
 last_update:
   date: 12/24/2026
