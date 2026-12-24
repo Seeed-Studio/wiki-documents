@@ -25,7 +25,7 @@ last_update:
   date: 09/17/2026
   author: seeed-solutions-hub
 createdAt: '2026-09-17'
-updatedAt: '2026-12-24'
+updatedAt: '2026-12-25'
 url: https://wiki.seeedstudio.com/ja/solutions/retail-heatmap-grafana/
 generated_from: sensecraft-solutions@recamera_heatmap_grafana
 ---
@@ -228,9 +228,12 @@ AI ホスト 4 ルートは同一の追跡・滞留判定ロジックを動か�
 | 検出ホスト | 検出モデル | 1 回あたりの推論 | 出所 |
 |---|---|---:|---|
 | reComputer J40 / J50 シリーズ | YOLO11n FP16（TensorRT） | 9.7 ms | 上流が提示した単体推論の数値 |
-| reCamera 2002 | YOLO11n INT8 | 15.0 FPS | 実測、`retail-vision` 1.5.2、実カメラ映像 |
+| reCamera 2002、プライバシーぼかし有効（既定） | YOLO11n INT8 | 8.9 FPS | 実測、`retail-vision` 1.5.3、常に 1 人が映っている状態 |
+| reCamera 2002、プライバシーぼかし無効 | YOLO11n INT8 | 15.0 FPS | 実測、`retail-vision` 1.5.3、常に 1 人が映っている状態 |
 
-この 2 行は上のエンドツーエンド表と直接比較できません。9.7 ms はデコード・追跡・送信を含まず、15.0 FPS はカメラ内部の処理速度で、バックエンドへの到達速度ではありません。
+これらの行は上のエンドツーエンド表と直接比較できません。9.7 ms はデコード・追跡・送信を含まず、reCamera の数値はカメラ内部の処理速度で、バックエンドへの到達速度ではありません。
+
+**reCamera 2002 のプライバシーぼかし**は映像内の人物をぼかす機能で、既定で有効です。デプロイ時のフォームまたはカメラのコンソールで無効にできます。人が映っていないときは、有効・無効のどちらでも 15 FPS です。2 種類の録画で繰り返し測定し、入退場カウントは有効・無効で同じ範囲でした。上の 2 行は OS 0.2.2 のカメラ 1 台で、録画映像をアプリに入力して測定した値で、実際の人物を撮影したものではありません。
 
 #### 入退店人数
 
@@ -253,7 +256,7 @@ AI ホスト 4 ルートは同一の追跡・滞留判定ロジックを動か�
 
 | 検出ホスト | 検出モデル | 精度 | ランタイム | モデルの配布方法 |
 |---|---|---|---|---|
-| reCamera 2002 | YOLO11n（`yolo11n_detection_cv181x_int8.cvimodel`） | INT8 | SG2002 カメラ NPU | `retail-vision_1.5.2_riscv64.deb` に同梱、sha256 で検証 |
+| reCamera 2002 | YOLO11n（`yolo11n_detection_cv181x_int8.cvimodel`） | INT8 | SG2002 カメラ NPU | `retail-vision_1.5.3_riscv64.deb` に同梱、sha256 で検証 |
 | reCamera Pro | アプリセンターの `retail-vision` アプリに同梱 | アプリ側で決定 | カメラ NPU | **パッケージには含まれません**。先にデバイスのアプリセンターから導入が必要 |
 | reComputer RK3576 / RK3588 シリーズ | `yolo11n_pose_rawhead_fp16.<ボード>.rknn` | FP16 | RKNN | ボードごとに配布し sha256 で検証。ボード種別を誤るとモデルは読み込めません |
 | reComputer R2000 シリーズ（R2135-12、Hailo-8） | YOLOv8n（`yolov8n.hef`） | INT8 | HailoRT 4.21 + GStreamer | Hailo Model Zoo v2.15.0 の hailo8 ディレクトリから取得、sha256 で固定 |

@@ -25,7 +25,7 @@ last_update:
   date: 09/17/2026
   author: seeed-solutions-hub
 createdAt: '2026-09-17'
-updatedAt: '2026-12-24'
+updatedAt: '2026-12-25'
 url: https://wiki.seeedstudio.com/cn/solutions/retail-heatmap-grafana/
 generated_from: sensecraft-solutions@recamera_heatmap_grafana
 ---
@@ -228,9 +228,12 @@ generated_from: sensecraft-solutions@recamera_heatmap_grafana
 | 检测主机 | 检测模型 | 单次推理 | 来源 |
 |---|---|---:|---|
 | reComputer J40 / J50 系列 | YOLO11n FP16（TensorRT） | 9.7 ms | 上游给出的单独推理数字 |
-| reCamera 2002 | YOLO11n INT8 | 15.0 FPS | 实测，`retail-vision` 1.5.2，真实相机画面 |
+| reCamera 2002，隐私打码开（默认） | YOLO11n INT8 | 8.9 FPS | 实测，`retail-vision` 1.5.3，画面里一直有一个人 |
+| reCamera 2002，隐私打码关 | YOLO11n INT8 | 15.0 FPS | 实测，`retail-vision` 1.5.3，画面里一直有一个人 |
 
-这两行与上面的端到端表不能直接比较：9.7 ms 不含解码、跟踪与发布，15.0 FPS 是摄像头内的处理速率，不是到达后端的速率。
+这几行与上面的端到端表不能直接比较：9.7 ms 不含解码、跟踪与发布，reCamera 的数字是摄像头内的处理速率，不是到达后端的速率。
+
+**reCamera 2002 的隐私打码**会给视频里的人打码，默认开启，可以在部署表单或摄像头控制台里关闭。画面里没有人时，开和关都是 15 FPS。用两段录像多次运行，开和关的进出计数在同一范围。以上两行在一台系统版本 0.2.2 的相机上测得，是把录像输入应用，不是真人站在镜头前。
 
 #### 进出人数
 
@@ -253,7 +256,7 @@ generated_from: sensecraft-solutions@recamera_heatmap_grafana
 
 | 检测主机 | 检测模型 | 精度 | 运行时 | 模型交付方式 |
 |---|---|---|---|---|
-| reCamera 2002 | YOLO11n（`yolo11n_detection_cv181x_int8.cvimodel`） | INT8 | SG2002 摄像头 NPU | 随 `retail-vision_1.5.2_riscv64.deb` 一起下发，按 sha256 校验 |
+| reCamera 2002 | YOLO11n（`yolo11n_detection_cv181x_int8.cvimodel`） | INT8 | SG2002 摄像头 NPU | 随 `retail-vision_1.5.3_riscv64.deb` 一起下发，按 sha256 校验 |
 | reCamera Pro | 应用中心 `retail-vision` 应用自带 | 由应用决定 | 摄像头 NPU | **不随套餐分发**，需先在设备应用中心安装 |
 | reComputer RK3576 / RK3588 系列 | `yolo11n_pose_rawhead_fp16.<板卡>.rknn` | FP16 | RKNN | 按板卡下发并按 sha256 校验；选错板卡型号模型无法加载 |
 | reComputer R2000 系列（R2135-12，Hailo-8） | YOLOv8n（`yolov8n.hef`） | INT8 | HailoRT 4.21 + GStreamer | 从 Hailo Model Zoo v2.15.0 的 hailo8 目录取，按 sha256 固定 |

@@ -25,7 +25,7 @@ last_update:
   date: 09/17/2026
   author: seeed-solutions-hub
 createdAt: '2026-09-17'
-updatedAt: '2026-12-24'
+updatedAt: '2026-12-25'
 url: https://wiki.seeedstudio.com/solutions/retail-heatmap-grafana/
 generated_from: sensecraft-solutions@recamera_heatmap_grafana
 ---
@@ -228,9 +228,12 @@ The input is real RTSP footage. The measurement covers the **full path from came
 | Detection host | Model | Per inference | Source |
 |---|---|---:|---|
 | reComputer J40 / J50 series | YOLO11n FP16 (TensorRT) | 9.7 ms | Standalone inference figure provided upstream |
-| reCamera 2002 | YOLO11n INT8 | 15.0 FPS | Measured, `retail-vision` 1.5.2, live camera |
+| reCamera 2002, Privacy Blur on (default) | YOLO11n INT8 | 8.9 FPS | Measured, `retail-vision` 1.5.3, one person always in view |
+| reCamera 2002, Privacy Blur off | YOLO11n INT8 | 15.0 FPS | Measured, `retail-vision` 1.5.3, one person always in view |
 
-These two rows do not compare directly with the end-to-end table above: 9.7 ms excludes decode, tracking and publishing, and 15.0 FPS is the in-camera processing rate, not the rate at which results reach the backend.
+These rows do not compare directly with the end-to-end table above: 9.7 ms excludes decode, tracking and publishing, and the reCamera figures are the in-camera processing rate, not the rate at which results reach the backend.
+
+**Privacy Blur on reCamera 2002** blurs people in the video and is on by default; you can turn it off in the deployment form or in the camera console. With nobody in view the camera processes 15 FPS either way. Entry counts stayed in the same range with blur on and off, in repeated runs on two recorded scenes. Both rows were measured on one camera with OS 0.2.2, using recorded video fed to the app rather than a live person.
 
 #### Entry and exit counts
 
@@ -253,7 +256,7 @@ Every number above came from one host watching one camera. "Several cameras on o
 
 | Detection host | Detection model | Precision | Runtime | How the model is delivered |
 |---|---|---|---|---|
-| reCamera 2002 | YOLO11n (`yolo11n_detection_cv181x_int8.cvimodel`) | INT8 | SG2002 camera NPU | Shipped with `retail-vision_1.5.2_riscv64.deb`, verified by sha256 |
+| reCamera 2002 | YOLO11n (`yolo11n_detection_cv181x_int8.cvimodel`) | INT8 | SG2002 camera NPU | Shipped with `retail-vision_1.5.3_riscv64.deb`, verified by sha256 |
 | reCamera Pro | Bundled with the App Center `retail-vision` app | Set by the app | Camera NPU | **Not included in the package**; install it from the device App Center first |
 | reComputer RK3576 / RK3588 series | `yolo11n_pose_rawhead_fp16.<board>.rknn` | FP16 | RKNN | Delivered per board and verified by sha256; the wrong board model will not load |
 | reComputer R2000 series (R2135-12, Hailo-8) | YOLOv8n (`yolov8n.hef`) | INT8 | HailoRT 4.21 + GStreamer | Fetched from the Hailo Model Zoo v2.15.0 hailo8 directory, pinned by sha256 |
