@@ -1,5 +1,5 @@
 ---
-description: Getting started with the XIAO CAN Bus Expansion Board
+description: "XIAO CAN Bus Expansion Board using MCP2515 SPI CAN controller and SN65HVD230 transceiver for automotive and industrial CAN 2.0B communication."
 title: XIAO CAN Bus Expansion Board
 keywords:
   - Grove

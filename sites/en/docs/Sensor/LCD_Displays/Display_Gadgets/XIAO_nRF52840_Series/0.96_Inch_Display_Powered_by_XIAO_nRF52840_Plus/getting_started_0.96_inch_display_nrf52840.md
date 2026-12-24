@@ -1,5 +1,5 @@
 ---
-description: Getting Started with XIAO 0.96'' IPS Display (nRF52840).
+description: "XIAO 0.96-inch 80x160 IPS LCD expansion board powered by XIAO nRF52840 Plus (BLE 5.0) with PDM microphone, LSM6DS3 6-axis IMU, 2 user buttons, and Li-Po charging."
 title: Getting Started with XIAO 0.96'' IPS Display (nRF52840)
 sidebar_label: Getting Started
 keywords:

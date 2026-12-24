@@ -1,6 +1,6 @@
 ---
 title: Getting Started with XIAO STM32C5
-description: ''
+description: "STMicroelectronics STM32C5A3CG Arm Cortex-M33 (144 MHz, 1 MB + 16 MB Flash, 256 KB SRAM) board with dual CAN FD (TCAN3403-Q1 transceiver), 6-axis IMU, and battery charging."
 keywords:
   - xiao
   - stm32

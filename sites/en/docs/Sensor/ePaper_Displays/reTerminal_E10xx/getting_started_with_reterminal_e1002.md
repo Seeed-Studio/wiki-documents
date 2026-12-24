@@ -1,5 +1,5 @@
 ---
-description: This article will guide you to quickly get started with reTerminal E1002.
+description: "reTerminal E1002 7.3-inch 800x480 E Ink Spectra 6 full-color ePaper terminal powered by ESP32-S3 (8 MB OPI PSRAM) with 2000 mAh battery, SHT4x sensor, mic, microSD, and Seeedash/ESPHome/Arduino support."
 title: Getting Started with reTerminal E1002
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /getting_started_with_reterminal_e1002

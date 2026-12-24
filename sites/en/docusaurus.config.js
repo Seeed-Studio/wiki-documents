@@ -252,6 +252,20 @@ module.exports = (async () => {
       wikiAiPocEnabled:
         process.env.WIKI_AI_POC === '1' && process.env.NODE_ENV !== 'production',
       wikiAiApiOrigin: process.env.WIKI_AI_API_ORIGIN || '',
+      // Enable static .md routes on core product-line docs; set to ['@site/docs/'] to enable site-wide.
+      markdownRouteSourcePrefixes: [
+        '@site/docs/Sensor/SeeedStudio_XIAO/',
+        '@site/docs/Sensor/SeeedStudio_XIAO_Gadgets/',
+        '@site/docs/FAQ/XIAO/',
+        '@site/docs/Sensor/Grove/',
+        '@site/docs/Sensor/ePaper_Displays/',
+        '@site/docs/Sensor/LCD_Displays/',
+        '@site/docs/Sensor/Wio_Terminal/',
+        '@site/docs/FAQ/wio_terminal/',
+        '@site/docs/Sensor/Seeeduino_Series/',
+        '@site/docs/Sensor/mmWave_radar_sensor/',
+        '@site/docs/Sensor/IOT_Button_for_ESPHOME/',
+      ],
     },
     themes: ['docusaurus-theme-search-typesense'],
     scripts: [
@@ -431,6 +445,7 @@ module.exports = (async () => {
           enabledActions: ['copy', 'view', 'chatgpt', 'claude', 'gemini'],
         },
       ],
+      path.resolve(__dirname, '../../plugins/markdown-routes'),
     ],
 
     themeConfig:

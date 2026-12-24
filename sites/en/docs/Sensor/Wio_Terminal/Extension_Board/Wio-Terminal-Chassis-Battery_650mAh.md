@@ -1,5 +1,5 @@
 ---
-description: Wio Terminal Chassis Battery(650mAh)
+description: "Wio Terminal Battery Chassis (650 mAh rechargeable Li-Po) with BQ27441 I2C fuel gauge, overcurrent protection, and 4 Grove expansion ports."
 title: Wio Terminal Chassis Battery(650mAh)
 keywords:
   - Wio_terminal Extension_Board

@@ -1,5 +1,5 @@
 ---
-description: Pin multiplexing with Seeed Studio XIAO ESP32C6.
+description: "Pin multiplexing and Arduino guide for XIAO ESP32C6 (ESP32-C6 RISC-V) covering hardware UART0 on D6/D7, digital I/O, 7 ADC channels, PWM, I2C, and SPI."
 title: Pin Multiplexing With Seeed Studio XIAO ESP32C6
 keywords:
   - esp32c6
