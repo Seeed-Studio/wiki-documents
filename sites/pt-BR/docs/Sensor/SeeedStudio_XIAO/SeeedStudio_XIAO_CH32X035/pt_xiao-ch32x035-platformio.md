@@ -15,6 +15,9 @@ slug: /xiao_ch32x035_platformio
 last_update:
   date: 12/02/2026
   author: Seraphina
+createdAt: '2026-12-10'
+url: https://wiki.seeedstudio.com/pt-br/xiao_ch32x035_platformio/
+updatedAt: '2026-12-10'
 ---
 
 import Tabs from '@theme/Tabs';
@@ -32,7 +35,7 @@ Este guia mostra como configurar o PlatformIO para o XIAO CH32X035 e, em seguida
 
 ### Preparação do hardware
 
-Use o XIAO CH32X035 para o exemplo Blink. Adicione o Round Display e um cartão microSD formatado em FAT32 para o projeto do relógio.
+Use o XIAO CH32X035 para o Blink. Adicione o Round Display e um cartão microSD formatado em FAT32 para o projeto do relógio.
 
 <div class="table-center">
   <table align="center">
@@ -42,13 +45,13 @@ Use o XIAO CH32X035 para o exemplo Blink. Adicione o Round Display e um cartão 
       <th>Cartão microSD de 32 GB</th>
     </tr>
     <tr>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:180, maxWidth:'100%', height:'auto'}}/></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-card.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:180, maxWidth:'100%', height:'auto'}}/></div></td>
       <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/round_display_for_xiao/rounddisplay.jpg" alt="Round Display for XIAO" style={{width:250, height:'auto'}}/></div></td>
       <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-01-microsd-tool-kit.png" alt="Seeed Studio 32 GB Micro SD Card Tool Kit" style={{width:250, height:'auto'}}/></div></td>
     </tr>
     <tr>
       <td><div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank">
         <strong><span><font color={'FFFFFF'} size={"4"}> Adquira agora 🖱️</font></span></strong>
         </a>
       </div></td>
@@ -80,9 +83,9 @@ Abra **Extensions** no VS Code, pesquise por **PlatformIO IDE** e clique em **In
 
 ### Instalar o pacote de plataforma platform-seeedboards
 
-A série Seeed Studio XIAO usa uma plataforma personalizada do PlatformIO. Instale o Git e abra **PlatformIO > Quick Access > Miscellaneous > PlatformIO Core CLI** para instalar o pacote de plataforma.
+A série Seeed Studio XIAO usa uma plataforma PlatformIO personalizada. Instale o Git e abra **PlatformIO > Quick Access > Miscellaneous > PlatformIO Core CLI** para instalar o pacote da plataforma.
 
-- Para uma instalação nova, execute o comando a seguir.
+- Para uma nova instalação, execute o comando a seguir.
 
 ```shell
 pio pkg install -g -p "https://github.com/Seeed-Studio/platform-seeedboards.git"
@@ -104,7 +107,7 @@ pio pkg uninstall -g -p "SeeedStudio" && pio pkg install -g -p "SeeedStudio=http
 
 :::tip
 
-Se você estiver usando um projeto existente do PlatformIO, atualize `platformio.ini` com a configuração abaixo.
+Se você estiver usando um projeto PlatformIO existente, atualize `platformio.ini` com a configuração abaixo.
 
 ```ini
 [env:seeed-xiao-ch32x035]
@@ -190,22 +193,22 @@ Solte **R** quando a unidade `XIAO035BOOT` aparecer e escolha um dos métodos ab
 <Tabs>
   <TabItem value="toolbar" label="Barra de ferramentas do VS Code" default>
 
-**Passo 1.** Clique em **Build** (✓) na barra de ferramentas do PlatformIO.
+**Etapa 1.** Clique em **Build** (✓) na barra de ferramentas do PlatformIO.
 
-**Passo 2.** Quando a compilação informar `SUCCESS`, clique em **Upload** (→).
+**Etapa 2.** Quando a compilação indicar `SUCCESS`, clique em **Upload** (→).
 
 {/* Insert the toolbar Build and Upload screenshot here. */}
 
   </TabItem>
   <TabItem value="cli" label="Linha de comando">
 
-**Passo 1.** Abra o **PlatformIO Core CLI** na pasta do projeto e compile o projeto.
+**Etapa 1.** Abra **PlatformIO Core CLI** na pasta do projeto e compile o projeto.
 
 ```shell
 pio run
 ```
 
-**Passo 2.** Carregue o firmware.
+**Etapa 2.** Carregue o firmware.
 
 ```shell
 pio run -t upload
@@ -225,7 +228,7 @@ Ambos os métodos exibem `Upload complete! Board is restarting.` quando o firmwa
 Ao clicar em **Upload**, o PlatformIO pode usar a porta serial USB para colocar a placa automaticamente no modo de carregamento UF2, desde que a condição abaixo seja atendida.
 
 - **Quando a entrada automática funciona.** Para que o PlatformIO entre automaticamente no modo UF2 durante um carregamento, o sketch em execução na placa deve chamar `Serial.begin(...)`. Feche o monitor serial antes de clicar em **Upload**.
-- **Quando entrar manualmente.** No primeiro carregamento ou se o sketch em execução não atender a essas condições, siga as etapas do botão R acima para entrar manualmente no modo UF2. Quando `XIAO035BOOT` aparecer, clique em **Upload**.
+- **Quando entrar manualmente.** Para o primeiro carregamento ou se o sketch em execução não atender a essas condições, siga as etapas acima com o botão R para entrar manualmente no modo UF2. Quando `XIAO035BOOT` aparecer, clique em **Upload**.
 
 :::
 
@@ -253,14 +256,14 @@ Este exemplo usa o XIAO CH32X035 e o Round Display para XIAO para criar um reló
    <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/platformio/xiao-ch32x035-round-display-watch.zip" download>Baixar o arquivo ZIP do projeto do relógio analógico</a>
 
 2. Clique em **Build** e depois em **Upload**. Se a placa não entrar automaticamente no modo UF2, siga as etapas manuais na seção Blink.
-3. Abra **PlatformIO > Project Tasks > General > Monitor**. Se solicitado, selecione a porta serial USB do XIAO CH32X035. O monitor opera a 115200 baud. Os registros mostram o arquivo de inicialização e a hora lida do RTC.
+3. Abra **PlatformIO > Project Tasks > General > Monitor**. Se solicitado, selecione a porta serial USB da XIAO CH32X035. O monitor opera a 115200 baud. Os registros mostram o arquivo de inicialização e a hora lida do RTC.
 
    ```text
    +TF:BOOT=PASS,FILE=BOOT001.TXT,RTC=PCF8563
    +FACE:17:15:39,RTC=PCF8563,UPDATE=DOT,MS=2,SEQ=2
    ```
 
-4. Observe o resultado. Os ponteiros das horas e dos minutos e o ponto externo dos segundos mostram a hora do RTC. **TF SAVED** significa que o arquivo de inicialização foi gravado com sucesso, e `BOOT001.TXT` é o nome do arquivo. Na próxima inicialização, o programa usará o próximo número disponível.
+4. Observe o resultado. Os ponteiros das horas e dos minutos e o ponto externo dos segundos mostram a hora do RTC. **TF SAVED** significa que o arquivo de inicialização foi gravado com sucesso, e `BOOT001.TXT` é o nome do arquivo. Na próxima inicialização, o programa usa o próximo número disponível.
 
    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-10-round-display-watch.gif" alt="XIAO CH32X035 driving an analog watch on the Round Display" style={{width:640, height:'auto'}}/></div>
 
@@ -268,7 +271,7 @@ Este exemplo usa o XIAO CH32X035 e o Round Display para XIAO para criar um reló
 
 - `face_time()` lê a hora do RTC.
 - `watchface_draw()` desenha o mostrador e pode redesenhar apenas a área que mudou.
-- `update_boot_record()` grava um arquivo no cartão microSD durante a inicialização. O projeto inclui FatFs, uma biblioteca de sistema de arquivos FAT para sistemas embarcados que fornece acesso aos arquivos no cartão.
+- `update_boot_record()` grava um arquivo no cartão microSD durante a inicialização. O projeto inclui FatFs, uma biblioteca de sistema de arquivos FAT embarcada que fornece acesso aos arquivos no cartão.
 
 <details>
 <summary>src/main.cpp</summary>
@@ -1303,7 +1306,7 @@ Entre manualmente no modo de envio UF2.
 - Desconecte o USB-C e mantenha **R (RESET)** pressionado enquanto reconecta o USB-C para ligar a placa.
 - Se a placa estiver ligada e executando um sketch compatível com esse recurso, mantenha **R** pressionado por cerca de 2 segundos.
 
-Quando `XIAO035BOOT` aparecer no gerenciador de arquivos, solte **R** e clique novamente em **Upload**.
+Quando `XIAO035BOOT` aparecer no gerenciador de arquivos, solte **R** e clique em **Upload** novamente.
 
 ### O que significa TF ERROR?
 
@@ -1311,7 +1314,7 @@ Quando `XIAO035BOOT` aparecer no gerenciador de arquivos, solte **R** e clique n
 
 ## Recursos
 
-- **[GitHub]** [Plataforma de desenvolvimento Seeed para PlatformIO](https://github.com/Seeed-Studio/platform-seeedboards.git)
+- **[GitHub]** [Plataforma de desenvolvimento Seeed PlatformIO](https://github.com/Seeed-Studio/platform-seeedboards.git)
 
 ## Suporte técnico e discussão sobre produtos
 

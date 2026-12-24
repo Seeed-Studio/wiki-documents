@@ -396,6 +396,14 @@ Esta tela mostra o código de retorno RadioLib da inicialização do rádio LoRa
 
 - `Scan Local` lista apenas nós que respondem a solicitações de descoberta; ele não substitui anúncios de identidade de todos os dispositivos.
 
+### Por que consigo receber os anúncios de outro nó quando ele não consegue receber os meus?
+
+Se você recebe regularmente os anúncios de outro nó, mas ele raramente recebe os seus, pode haver um **enlace assimétrico**. Diferenças na potência de transmissão ou interferência perto de um receptor podem tornar uma direção menos confiável. Um único anúncio perdido, por si só, não indica uma falha de hardware.
+
+1. Faça corresponder a frequência, a largura de banda, o fator de espalhamento e a taxa de codificação nos dois rádios.
+2. A curta distância e em uma área aberta, revezem-se no envio de um **anúncio zero-hop**. No Ripple, selecione **Discover → Send ID Local**. Verifique se há um novo anúncio em cada extremidade. Um anúncio flood pode viajar por repetidores e não confirma um enlace direto.
+3. Repita o teste na distância original. Se apenas um rádio deixar de receber anúncios, eleve as antenas ou afaste esse rádio de fontes de interferência e tente novamente.
+
 ### Por que o mapa está em branco
 
 Verifique o formato do cartão SD, os caminhos dos blocos e se existem blocos para a área exibida. Em um dispositivo bloqueado, verifique também se o nível de zoom está entre 1 e 9. Uma posição GPS válida não significa que os blocos de mapa foram baixados.

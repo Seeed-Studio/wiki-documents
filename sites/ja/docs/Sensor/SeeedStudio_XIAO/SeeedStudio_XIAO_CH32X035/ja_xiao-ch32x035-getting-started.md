@@ -12,6 +12,9 @@ slug: /xiao-ch32x035-getting-started
 last_update:
   date: 12/02/2026
   author: Seraphina
+createdAt: '2026-12-10'
+url: https://wiki.seeedstudio.com/ja/xiao-ch32x035-getting-started/
+updatedAt: '2026-12-16'
 ---
 
 import Tabs from '@theme/Tabs';
@@ -20,24 +23,24 @@ import TabItem from '@theme/TabItem';
 # Seeed Studio XIAO CH32X035 入門ガイド
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:280, maxWidth:'100%', height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-hero.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:600, maxWidth:'100%', height:'auto'}}/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
-  <a class="get_one_now_item" aria-disabled="true" target="_blank">
+  <a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank">
   <strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong>
   </a>
 </div><br></br>
 
 ## はじめに
 
-Seeed Studio XIAO CH32X035 は、WCH CH32X035G8U6 マイクロコントローラーを従来の XIAO フォームファクターに搭載したコンパクトな RISC-V 開発ボードです。このマイクロコントローラーは、最大 48 MHz で動作する 32 ビット QingKe V4C コア、ネイティブのフルスピード USB、12 ビット ADC、PWM 出力を備えたハードウェアタイマーを搭載しています。また、アドレス指定可能な RGB LED とバッテリー電圧検出回路を備え、省スペースのセンサー、USB 周辺機器、バッテリー駆動の用途に適しています。
+Seeed Studio XIAO CH32X035 は、WCH CH32X035G8U6 マイクロコントローラーを従来の XIAO フォームファクターに搭載したコンパクトな開発ボードです。このマイクロコントローラーは、最大 48 MHz で動作する 32 ビット QingKe V4C コア、ネイティブのフルスピード USB、12 ビット ADC、PWM 出力に対応したハードウェアタイマーを備えています。また、アドレス指定可能な RGB LED とバッテリー電圧検出回路を搭載しており、スペースが限られたセンサー、USB 周辺機器、バッテリー駆動の用途に適しています。
 
 ### 特長
 
 - **コンパクトな XIAO フォームファクター。** 従来の XIAO レイアウトにより、センサーや拡張ボード向けの一般的なインターフェースがボードの端に配置されています。
-- **ネイティブ USB を備えた RISC-V。** CH32X035G8U6 は、QingKe V4C RISC-V コアとネイティブのフルスピード USB デバイス機能を組み合わせています。
-- **オンボード周辺機器。** アドレス指定可能な RGB LED とバッテリー電圧検出回路により、状態表示とバッテリー監視が可能です。
+- **ネイティブ USB 対応の RISC-V。** CH32X035G8U6 は、QingKe V4C RISC-V コアとネイティブのフルスピード USB デバイス対応を組み合わせています。
+- **オンボード周辺機能。** アドレス指定可能な RGB LED とバッテリー電圧検出回路により、状態表示とバッテリー監視が可能です。
 
 ### 仕様
 
@@ -48,9 +51,9 @@ Seeed Studio XIAO CH32X035 は、WCH CH32X035G8U6 マイクロコントローラ
 | **プロセッサー** | WCH CH32X035G8U6<br/>QingKe V4C RISC-V コア、最大 48 MHz |
 | **RAM** | 20 KB SRAM |
 | **フラッシュメモリ** | 62 KB オンチップフラッシュメモリ（デフォルトの TinyUF2 レイアウトではアプリケーションに 46 KB を使用可能） |
-| **LED** | 緑色ユーザー LED x 1<br/>アドレス指定可能な RGB LED x 1 |
-| **インターフェース** | GPIO x 18<br/>ADC 入力 x 10<br/>PWM x 17<br/>UART x 1（デフォルト）<br/>I²C x 1<br/>SPI x 1<br/>USB Type-C x 1 |
-| **ボタン** | RESET ボタン x 1<br/>BOOT ボタン x 1 |
+| **LED** | 緑色のユーザー LED × 1<br/>アドレス指定可能な RGB LED × 1 |
+| **インターフェース** | GPIO × 18<br/>ADC 入力 × 10<br/>PWM × 17<br/>UART × 1（デフォルト）<br/>I²C × 1<br/>SPI × 1<br/>USB Type-C × 1 |
+| **ボタン** | RESET ボタン × 1<br/>BOOT ボタン × 1 |
 | **ソフトウェア互換性** | Arduino IDE、PlatformIO（Arduino フレームワーク） |
 
 </div>
@@ -59,15 +62,14 @@ Seeed Studio XIAO CH32X035 は、WCH CH32X035G8U6 マイクロコントローラ
 
 ### 表面
 
-<div style={{textAlign:'center'}}>{/* Front board overview */}</div>
+<div style={{textAlign:'center'}}><a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-front.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-front.png" alt="XIAO CH32X035 front pinout" loading="lazy" style={{width:1000,maxWidth:'100%',height:'auto'}}/></a></div>
 
 ### 裏面
 
-<div style={{textAlign:'center'}}>{/* Back board overview */}</div>
+<div style={{textAlign:'center'}}><a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-back.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-back.png" alt="XIAO CH32X035 back pinout" loading="lazy" style={{width:1000,maxWidth:'100%',height:'auto'}}/></a></div>
 
 ## ピンマップ
 
-<div style={{textAlign:'center'}}>{/* Pinout diagram */}</div>
 
 <div class="xiao-pin-map">
   <table>
@@ -150,7 +152,7 @@ Arduino を初めて使用する場合は、[Arduino 入門ガイド](https://wi
 
 :::note
 
-XIAO CH32X035 のサポートは WCH Arduino コアへの組み込みに向けて審査中ですが、このパッケージを使用してボードのサポートを追加できます。
+XIAO CH32X035 のサポートは WCH Arduino コアへの組み込みに向けて審査中のため、このパッケージを使用してボードのサポートを追加できます。
 
 スクリプトを実行する前に、Arduino IDE の **Boards Manager** から WCH の **CH32 MCU EVT Boards** パッケージのバージョン `1.0.8-dev.4` をインストールしてください。コアをインストールしたら、お使いのオペレーティングシステムに応じて以下の手順に従ってください。
 
@@ -158,7 +160,7 @@ XIAO CH32X035 のサポートは WCH Arduino コアへの組み込みに向け�
 <TabItem value="windows" label="Windows" default>
 
 1. Arduino IDE を閉じます。[XIAO CH32X035 Arduino サポートパッケージ](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-arduino-support-v1.1.zip)をダウンロードして展開します。
-2. `install.ps1` があるフォルダーで PowerShell を開き、次のコマンドを実行します。
+2. `install.ps1` を含むフォルダーで PowerShell を開き、次のコマンドを実行します：
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\install.ps1
@@ -167,10 +169,10 @@ XIAO CH32X035 のサポートは WCH Arduino コアへの組み込みに向け�
 </TabItem>
 <TabItem value="macos" label="macOS">
 
-これらの手順には Apple シリコン搭載の Mac が必要です。このバージョンの WCH ツールチェーンは Intel ベースの Mac に対応していません。
+これらの手順には Apple シリコン搭載の Mac が必要です。このバージョンの WCH ツールチェーンは Intel ベースの Mac をサポートしていません。
 
 1. Arduino IDE を閉じます。
-2. ターミナルを開き、以下のブロック全体を実行します。サポートパッケージを `~/Downloads/XIAO-CH32X035` にダウンロードして展開し、インストーラーを実行します。
+2. ターミナルを開き、以下のブロック全体を実行します。サポートパッケージが `~/Downloads/XIAO-CH32X035` にダウンロードされ、展開された後、インストーラーが実行されます。
 
    ```bash
    dir="$HOME/Downloads/XIAO-CH32X035"
@@ -194,40 +196,40 @@ XIAO CH32X035 のサポートは WCH Arduino コアへの組み込みに向け�
 
 ### ステップ 1. Blink デモを開く
 
-XIAO CH32X035 のボードサポートを追加したら、Arduino IDE を開き、**File > Examples > 01.Basics > Blink** を選択して組み込みの Blink サンプルを開きます。
+XIAO CH32X035 ボードのサポートを追加したら、Arduino IDE を開き、**File > Examples > 01.Basics > Blink** を選択して、組み込みの Blink サンプルを開きます。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-04-arduino-open-blink-example.png" alt="Opening Blink from File > Examples > 01.Basics in Arduino IDE" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
 
-**Seeed Studio XIAO CH32X035** を選択し、**Tools** メニューで次の設定を確認します。
+**Seeed Studio XIAO CH32X035** を選択し、**Tools** メニューで次の設定を確認します：
 
 - **Flash layout:** `16K Bootloader (app at 0x4000)`
 - **Upload method:** `UF2`
-- **USB support（表示される場合）:** `USB CDC Serial (default)` を選択
+- **USB support（利用可能な場合）:** `USB CDC Serial (default)` を選択
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-03-arduino-xiao-tools-settings.png" alt="XIAO CH32X035 selected in Arduino IDE with the 16K bootloader layout, UF2 upload method, and USB CDC Serial" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
 
 ### ステップ 2. R で書き込みモードに入る {#upload-with-r-button}
 
 1. ボードから USB-C ケーブルを取り外します。
-2. **R（RESET）** を押したまま USB-C データケーブルを再接続します。コンピューターに `XIAO035BOOT` ドライブが表示されたら **R** を離します。
-3. ファイルマネージャーに `XIAO035BOOT` が表示されたら、Arduino IDE の **Upload** をクリックします。**書き込む前に、コンピューターに Python 3 がインストールされていることを確認してください。**
+2. **R（RESET）** を押したまま、USB-C データケーブルを再接続します。コンピューターに `XIAO035BOOT` ドライブが表示されたら、**R** を離します。
+3. ファイルマネージャーに `XIAO035BOOT` が表示されたら、Arduino IDE で **Upload** をクリックします。**書き込む前に、コンピューターに Python 3 がインストールされていることを確認してください。**
 
    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-05-arduino-click-upload.png" alt="Upload button in the Arduino IDE toolbar" style={{width:850, maxWidth:'100%', height:'auto'}}/></div>
 
 :::tip
 
-**R** ボタンには、書き込みモードへの移行と現在のスケッチの再起動という2つの機能があります。
+**R** ボタンには、書き込みモードへの移行と、現在のスケッチの再起動という 2 つの機能があります。
 
 1. **書き込みモードに入る**
    - **USB-C が接続されていない場合：** **R** を押したまま USB-C ケーブルを接続します。`XIAO035BOOT` が表示されたら **R** を離します。
 
      <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-06-hold-r-connect-usb-uf2-drive.gif" alt="Hold R while connecting USB-C to open the XIAO035BOOT drive" style={{width:560, maxWidth:'100%', height:'auto'}}/></div>
 
-   - **スケッチの実行中：** **R** を約2秒間押し続け、`XIAO035BOOT` が表示されたら離します。実行中のスケッチが、R の長押しによる書き込みモードへの移行に対応している必要があります。
+   - **スケッチの実行中：** **R** を約 2 秒間押し続け、`XIAO035BOOT` が表示されたら離します。実行中のスケッチが、R の長押しによる書き込みモードへの移行に対応している必要があります。
 
      <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-06-hold-r-2s-uf2-drive.gif" alt="Hold R for about 2 seconds to open the XIAO035BOOT drive" style={{width:560, maxWidth:'100%', height:'auto'}}/></div>
 
-   ドライブが表示されない場合は、[XIAO035BOOT が見つからない場合は？](#XIAO035BOOT-が見つからない)を参照してください。
+   ドライブが表示されない場合は、[XIAO035BOOT が見つからない場合はどうすればよいですか？](#XIAO035BOOTが見つからない)を参照してください。
 
 2. **現在のスケッチを再起動する**
    - **R** を短く押して離すと、スケッチが再起動します。
@@ -236,22 +238,22 @@ XIAO CH32X035 のボードサポートを追加したら、Arduino IDE を開き
 
 ### ステップ 3. Blink が動作していることを確認する
 
-書き込み後、緑色のユーザー LED が1秒間点灯し、1秒間消灯する動作を繰り返します。LED は `PA4` に接続されており、アクティブローです。
+書き込み後、緑色のユーザー LED が 1 秒間点灯し、1 秒間消灯する動作を繰り返します。LED は `PA4` に接続されており、アクティブローです。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-07-blink-green-led.gif" alt="The onboard green user LED blinking while the Blink sketch runs" style={{width:480, maxWidth:'100%', height:'auto'}}/></div>
 
 ## UF2 ファイルを手動で書き込む {#upload-uf2-manually}
 
-Arduino IDE で Upload をクリックする代わりに、TinyUF2 を使ってスケッチを手動で書き込むこともできます。**16K Bootloader (app at 0x4000)** フラッシュレイアウトで XIAO CH32X035 用にビルドされた `.uf2` ファイルを使用してください。
+Arduino IDE で Upload をクリックする代わりに、TinyUF2 を使用してスケッチを手動で書き込むこともできます。**16K Bootloader (app at 0x4000)** のフラッシュレイアウトで XIAO CH32X035 用にビルドされた `.uf2` ファイルを使用してください。
 
-1. [R で書き込みモードに入る](#R-ボタンで書き込む)に従って、`XIAO035BOOT` ドライブを開きます。
+1. [R で書き込みモードに入る](#Rボタンで書き込む)の手順に従って、`XIAO035BOOT` ドライブを開きます。
 2. `.uf2` ファイルを `XIAO035BOOT` ドライブにドラッグします。
 
-書き込みが成功すると、ボードは書き込みモードを終了し、新しいスケッチを実行します。例えば、Blink を書き込んだ後は、緑色のユーザー LED が1秒間点灯し、1秒間消灯する動作を繰り返します。
+書き込みが正常に完了すると、ボードは書き込みモードを終了し、新しいスケッチを実行します。例えば、Blink を書き込んだ後は、緑色のユーザー LED が 1 秒間点灯し、1 秒間消灯する動作を繰り返します。
 
 ## RGB LED を使ってみる
 
-XIAO CH32X035 には、アドレス指定可能な **WS2812B** RGB LED が1つ搭載されています。以下のサンプルでは、Arduino IDE でこれを制御する方法を示します。
+XIAO CH32X035 には、アドレス指定可能な **WS2812B** RGB LED が 1 個搭載されています。以下のサンプルでは、Arduino IDE でこれを制御する方法を示します。
 
 以下の ZIP ファイルをダウンロードします。
 
@@ -375,9 +377,9 @@ void loop()
 
 </details>
 
-**ステップ 1.** ZIP ファイルを展開し、Arduino IDE で `OnboardRGB/OnboardRGB.ino` を開きます。付属の `WS2812_CH32.cpp` と `WS2812_CH32.h` ファイルは、スケッチと同じフォルダーに置いてください。
+**ステップ 1.** ZIP ファイルを展開し、Arduino IDE で `OnboardRGB/OnboardRGB.ino` を開きます。付属の `WS2812_CH32.cpp` と `WS2812_CH32.h` は、スケッチと同じフォルダーに置いてください。
 
-**ステップ 2.** <a href="#upload-with-r-button">R ボタンでアップロードモードに入る</a>の手順に従って、スケッチをアップロードします。
+**ステップ 2.** <a href="#R-ボタンでアップロード">R でアップロードモードに入る</a>の手順に従って、スケッチをアップロードします。
 
 オンボードの緑色のユーザー LED と RGB LED が、1 秒ずつ交互に点灯します。RGB LED は点灯するたびに、赤、緑、青の順に色が変わります。
 
@@ -391,7 +393,7 @@ void loop()
 
 - **ステップ 2.** <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XiaoCh32x035_BatteryVoltage.zip" download="XiaoCh32x035_BatteryVoltage.zip">Arduino バッテリー電圧サンプルの ZIP ファイル</a>をダウンロードして展開し、Arduino IDE で `XiaoCh32x035_BatteryVoltage.ino` を開きます。`.ino` ファイルと `.h` ファイルが同じスケッチフォルダー内に残るよう、展開したフォルダー構造を維持してください。
 
-  Arduino IDE で **Tools > USB support (if available) > USB CDC Serial (default)** を選択し、[R ボタンでアップロードモードに入る](#R-ボタンでアップロード)の手順に従います。
+  Arduino IDE で **Tools > USB support (if available) > USB CDC Serial (default)** を選択し、[R でアップロードモードに入る](#R-ボタンでアップロード)の手順に従います。
 
 <details>
 <summary>XiaoCh32x035_BatteryVoltage.ino</summary>
@@ -585,7 +587,7 @@ void loop()
 
 - **ステップ 3.** USB-C データケーブルを取り外します。バッテリーのプラス線を VBAT に、マイナス線を GND に接続します。
 
-- **ステップ 4.** USB-C データケーブルを再接続します。Arduino IDE の **Tools > Port** でボードのシリアルポートを選択し、**Tools > Serial Monitor** を開いて **115200 baud** を選択します。スケッチは次の形式で 1 秒ごとに 1 行を出力します。
+- **ステップ 4.** USB-C データケーブルを再接続します。Arduino IDE の **Tools > Port** でボードのシリアルポートを選択し、**Tools > Serial Monitor** を開いて **115200 baud** を選択します。スケッチは次の形式で 1 秒ごとに 1 行出力します。
 
 ```text
 BAT: <mV>mV(raw=<count>,div=2,VDD=<mV>mV)
@@ -600,7 +602,7 @@ BAT: <mV>mV(raw=<count>,div=2,VDD=<mV>mV)
 
 :::warning
 
-ここで選択した USB CDC シリアルポートはシリアル出力の表示専用であり、UF2 ファイルのアップロードには使用できません。スケッチをアップロードするには、[R ボタンでアップロードモードに入る](#R-ボタンでアップロード)の手順に従ってください。
+ここで選択した USB CDC シリアルポートはシリアル出力の表示専用であり、UF2 ファイルのアップロードには使用できません。スケッチをアップロードするには、[R でアップロードモードに入る](#R-ボタンでアップロード)の手順に従ってください。
 
 :::
 
@@ -652,7 +654,7 @@ pinMode(resetButton, INPUT_PULLUP);
 checkResetButton();
 ```
 
-**スケッチに長い待機時間がある場合：** 以下のヘルパーを `setup()` の前に追加し、`delay(500);` のような呼び出しを `waitWithReset(500);` に置き換えることで、短いボタン押下を見逃さないようにします。
+**スケッチに長い待機時間がある場合：** 以下のヘルパーを `setup()` の前に追加し、`delay(500);` のような呼び出しを `waitWithReset(500);` に置き換えると、短いボタン押下を見逃さなくなります。
 
 ```cpp
 void waitWithReset(unsigned long durationMs) {
@@ -731,37 +733,85 @@ void loop() {
 
 </details>
 
-[R でアップロードモードに入る](#R-ボタンでアップロード)の手順に従います。緑色の LED がゆっくり点滅したら、USB を接続したまま **R** を短く押します。LED が3回素早く点滅した後、再びゆっくり点滅すれば、スケッチは再起動しています。
+[R でアップロードモードに入る](#R-ボタンでアップロード)の手順に従います。緑色の LED がゆっくり点滅したら、USB を接続したまま **R** を短く押します。LED が素早く3回点滅してから再びゆっくり点滅すれば、スケッチは再起動しています。
 */}
 
-{/* 画像または GIF：緑色の LED がゆっくり点滅 → R を短く押す → 3回素早く点滅 → ゆっくりした点滅に戻る。 */}
+{/* 画像または GIF：緑色の LED がゆっくり点滅 → R を短く押す → 素早く3回点滅 → ゆっくりした点滅を再開。 */}
 
 ## オンボードの TinyUF2 ブートローダーを復元する {#restore-tinyuf2}
 
-<div style={{textAlign:'center'}}>{/* BOOT ボタンと ISP 復旧ツール */}</div>
+以下のいずれかが発生した場合は、TinyUF2 ブートローダーの復元を試してください：
 
-TinyUF2 が存在しない場合や復元が必要な場合は、この復旧手順を使用します。復旧キットは既存のアプリケーションを上書きする場合があります。
+- ボードが UF2 アップロードモードに入れない。
+- R を短く押してもスケッチをリセットできない。
+- スケッチの実行中に R を長押ししても UF2 ドライブを開けない。
+- TinyUF2 ブートローダーが上書きされた。
 
-**ステップ 1.** <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip" download="xiao-ch32x035-bootloader-recovery.zip">XIAO CH32X035 ブートローダー復旧キット</a>をダウンロードして展開し、Windows で `flash.bat` を実行します。ツールの USB 接続に関する指示に従います。
+:::caution
+復旧によって現在のアプリケーションが上書きされる場合があります。バックアップを取り、バッテリー、外部電源、その他の WCH ボードを取り外してください。
+:::
 
-**ステップ 2.** USB を取り外し、**B (BOOT)** を押したまま USB を再接続します。1～2秒後に **B (BOOT)** を離します。ボードが WCH USB ISP モードに入り、復旧ツールが `tinyuf2.bin` を書き込みます。
+### ステップ1. ブートローダーを書き込む
 
-**ステップ 3.** ツールに書き込みと検証の成功が表示されたら、USB を取り外し、<a href="#upload-with-r-button">R でアップロードモードに入る</a>の手順に従って `XIAO035BOOT` を確認します。
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+1. [XIAO CH32X035 ブートローダー復旧キット](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip)をダウンロードして展開します。
+2. Zadig を使用して WinUSB ドライバーをインストールします。
+
+<details>
+<summary>Zadig ドライバーのインストール手順</summary>
+
+1. [Zadig](https://zadig.akeo.ie/) を開き、**Options > List All Devices** を選択します。
+2. **B (BOOT)** を押しながら USB-C を再接続します。**USB Module**（`1A86:55E0`）のみを選択します。
+3. 現在のドライバーがすでに **WinUSB** の場合は、インストールをスキップします。それ以外の場合は、右側で **WinUSB** を選択し、**Install Driver** または **Replace Driver** をクリックします。
+
+   <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-bootloader-zadig-install-winusb.png" alt="Select USB Module (1A86:55E0) and replace the driver with WinUSB" style={{width:480, maxWidth:'100%', height:'auto'}}/></div>
+4. **B** を押しながら USB-C を再度接続します。左側に **WinUSB** が表示されていることを確認し、Zadig を閉じます。
+
+   <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-bootloader-zadig-confirm-winusb.png" alt="Confirm the current driver is WinUSB" style={{width:480, maxWidth:'100%', height:'auto'}}/></div>
+
+USB Module が表示されなくなった場合は、B を使って USB ISP モードに再度入ります。
+
+</details>
+
+3. `flash.bat` をダブルクリックし、管理者権限の確認画面で承認します。
+4. 指示が表示されたら、**B (BOOT)** を押しながら USB-C を再接続します。1～2秒後に B を離します。USB ISP がすでに検出されている場合は、書き込みが自動的に開始されます。
+
+</TabItem>
+<TabItem value="macos" label="macOS">
+
+追加の USB ドライバーは必要ありません。ターミナルで以下のコマンドを実行し、復旧ツールをダウンロード、展開、起動します。
+
+```bash
+dir="$HOME/Downloads/XIAO-CH32X035"
+zip="$dir/xiao-ch32x035-bootloader-recovery.zip"
+mkdir -p "$dir" &&
+  curl -fLsS 'https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip' -o "$zip" &&
+  unzip -oq "$zip" -d "$dir" &&
+  bash "$dir/xiao-ch32x035-bootloader-kit-1.0.2/flash.sh"
+```
+
+指示が表示されたら、**B (BOOT)** を押しながら USB-C を再接続します。1～2秒後に B を離します。
+
+</TabItem>
+</Tabs>
+
+`Bootloader flashed successfully.` と表示されたら、ステップ2に進みます。
+
+### ステップ2. Blink UF2 をアップロードする
+
+1. USB-C を取り外します。
+2. **R (RESET)** を押しながら USB-C を再接続します。`XIAO035BOOT` が表示されたら R を離します。
+3. 付属の <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XIAO-CH32X035-Blink-v2.uf2" download="XIAO-CH32X035-Blink-v2.uf2">XIAO-CH32X035-Blink-v2.uf2</a> ファイルをドライブにドラッグします。
+
+ボードが再起動し、オンボードの緑色のユーザー LED が点滅します。
 
 ## トラブルシューティング
 
 ### Q1: XIAO035BOOT が見つからない場合はどうすればよいですか？ {#xiao035boot-not-found}
 
-ファイルマネージャーに `XIAO035BOOT` が表示されない場合は、USB ケーブルがデータ転送に対応していることを確認し、R を押したまま USB をコンピューターの別のポートに再接続します（[R でアップロードモードに入る](#R-ボタンでアップロード)を参照）。それでもドライブが表示されない場合は、[オンボードの TinyUF2 ブートローダーを復元する](#TinyUF2-を復元)を参照してください。
-
-### Q2: Windows で TinyUF2 復旧ツールがデバイスを開けない場合はどうすればよいですか？
-
-Windows が WCH USB ISP デバイスを検出しているにもかかわらず `flash.bat` がデバイスを開けない場合は、[Zadig](https://zadig.akeo.ie/) を使用して、そのデバイスに WinUSB ドライバーをインストールします。
-
-1. [オンボードの TinyUF2 ブートローダーを復元する](#TinyUF2-を復元)に従い、**B (BOOT)** を押したまま USB を接続して WCH USB ISP モードに入ります。
-2. Zadig で **Options > List All Devices** を選択します。USB ID が `1A86:55E0` の WCH USB ISP デバイスを選択します。その ID が表示されない場合は、ボードが ISP モードに入っていることを確認します。
-3. 対象のドライバーとして **WinUSB** を選択し、**Install Driver** または **Replace Driver** をクリックします。
-4. `flash.bat` を再度実行します。書き込みと検証が成功したら、[R でアップロードモードに入る](#R-ボタンでアップロード)の手順に従い、ファイルマネージャーに `XIAO035BOOT` が表示されることを確認します。
+ファイルマネージャーに `XIAO035BOOT` が表示されない場合は、USB ケーブルがデータ転送に対応していることを確認し、R を押しながら USB をコンピューターの別のポートに再接続します（[R でアップロードモードに入る](#R-ボタンでアップロード)を参照）。それでもドライブが表示されない場合は、[オンボードの TinyUF2 ブートローダーを復元する](#TinyUF2-を復元)を参照してください。
 
 ## リソース
 
@@ -777,7 +827,7 @@ Windows が WCH USB ISP デバイスを検出しているにもかかわらず `
 
 ## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のコミュニケーション窓口をご用意しています。
+弊社製品をお選びいただき、ありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。ご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

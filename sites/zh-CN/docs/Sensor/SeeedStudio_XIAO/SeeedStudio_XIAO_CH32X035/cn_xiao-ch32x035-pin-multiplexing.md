@@ -13,44 +13,51 @@ slug: /xiao_ch32x035_pin_multiplexing
 last_update:
   date: 12/01/2026
   author: Seraphina
+createdAt: '2026-12-10'
+url: https://wiki.seeedstudio.com/cn/xiao_ch32x035_pin_multiplexing/
+updatedAt: '2026-12-15'
 ---
 
 # Seeed Studio XIAO CH32X035 引脚复用
 
-Seeed Studio XIAO CH32X035 提供数字和模拟引脚、板载 LED 以及硬件 UART、I²C 和 SPI 接口。本指南通过实际示例演示如何使用这些接口。
+<div style={{textAlign: 'center'}}>
+  <img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-hero.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:600, maxWidth:'100%', height:'auto'}}/>
+</div>
+
+Seeed Studio XIAO CH32X035 提供数字和模拟引脚、板载 LED，以及硬件 UART、I²C 和 SPI 接口。本指南通过实际示例演示如何使用这些接口。
 
 ## 硬件概述
 
 ### XIAO CH32X035 正面
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-front.png. Front view labeling USB-C, R/K1, onboard LEDs, and the pin labels. */}</div>
+<div style={{textAlign:'center'}}><a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-front.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-front.png" alt="XIAO CH32X035 front pinout" loading="lazy" style={{width:1000,maxWidth:'100%',height:'auto'}}/></a></div>
 
 ### XIAO CH32X035 背面
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-back-pinout.png. Back view with D12–D15 test pads and the relevant UART TX/RX labels. */}</div>
+<div style={{textAlign:'center'}}><a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-back.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-back.png" alt="XIAO CH32X035 back pinout" loading="lazy" style={{width:1000,maxWidth:'100%',height:'auto'}}/></a></div>
 
-## 数字引脚
+## 数字功能
 
-Seeed Studio XIAO CH32X035 的 D0 至 D10 引脚提供数字输入/输出功能。这些示例使用 D0 控制 Grove LED 闪烁，并使用 D1 读取 XIAO 扩展底板上的 USER 按钮状态。
+Seeed Studio XIAO CH32X035 的 D0 至 D10 引脚提供数字输入/输出功能。这些示例使用 D0 使 Grove LED 闪烁，并使用 D1 读取 XIAO 扩展底板上的用户按钮状态。
 
 ### 硬件准备
 
 <div class="table-center">
   <table align="center">
-    <tr><th>Seeed Studio XIAO CH32X035</th><th>Grove XIAO 底板</th><th>Grove LED</th></tr>
-    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Grove-Shield-for-Seeeduino-XIAO/img/xiao_-Preview-25.png" alt="Grove Base for XIAO" style={{width:250, height:'auto'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/h/t/httpsstatics3.seeedstudio.comseeedfile2018-09bazaar939479_1040300054.jpg" alt="Grove LED" style={{width:250, height:'auto'}}/></div></td></tr>
-    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Shield-for-Seeeduino-XIAO-p-4621.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Red-LED.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td></tr>
+    <tr><th>Seeed Studio XIAO CH32X035</th><th>XIAO Grove 底板</th><th>Grove LED</th></tr>
+    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-card.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Grove-Shield-for-Seeeduino-XIAO/img/xiao_-Preview-25.png" alt="Grove Base for XIAO" style={{width:250, height:'auto'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/h/t/httpsstatics3.seeedstudio.comseeedfile2018-09bazaar939479_1040300054.jpg" alt="Grove LED" style={{width:250, height:'auto'}}/></div></td></tr>
+    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Shield-for-Seeeduino-XIAO-p-4621.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Red-LED.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td></tr>
   </table>
 </div>
 
-- 将 Seeed Studio XIAO CH32X035 安装到 Grove XIAO 底板上。
+- 将 Seeed Studio XIAO CH32X035 安装到 XIAO Grove 底板上。
 - 将 Grove LED 连接到 **A0/D0**。
 
 <div style={{textAlign:'center'}}>{/* Image: grove-led-wiring.png. Grove LED connected to the A0/D0 Grove socket. */}</div>
 
 ### 软件实现
 
-使用以下程序控制连接到 D0 的 Grove LED 闪烁。
+使用以下程序使连接到 D0 的 Grove LED 闪烁。
 
 **步骤 1.** 将程序复制到 Arduino IDE 中。
 
@@ -67,7 +74,7 @@ void loop() {
 }
 ```
 
-**步骤 2.** 按住 **R** 的同时连接 USB-C 电源，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。请参阅[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#upload-with-r-button)。
+**步骤 2.** 按住 **R** 的同时连接 USB-C 电源，或在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。参见[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#使用-R-按钮上传)。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -80,18 +87,18 @@ void loop() {
 <div class="table-center">
   <table align="center">
     <tr><th>Seeed Studio XIAO CH32X035</th><th>Seeed Studio XIAO 扩展底板</th></tr>
-    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO-Expansion-Board/Update_pic/zheng1.jpg" alt="Seeed Studio Expansion Base for XIAO" style={{width:250, height:'auto'}}/></div></td></tr>
-    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td></tr>
+    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-card.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO-Expansion-Board/Update_pic/zheng1.jpg" alt="Seeed Studio Expansion Base for XIAO" style={{width:250, height:'auto'}}/></div></td></tr>
+    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td></tr>
   </table>
 </div>
 
-将 Seeed Studio XIAO CH32X035 安装到 Seeed Studio XIAO 扩展底板上。底板上低电平有效的 **USER** 按钮连接到 D1。
+将 Seeed Studio XIAO CH32X035 安装到 Seeed Studio XIAO 扩展底板上。其低电平有效的**用户**按钮连接到 D1。
 
 <div style={{textAlign:'center'}}>{/* Image: expansion-user-button.png. XIAO mounted on the Expansion Base for XIAO with the USER button and XIAO green LED labeled. */}</div>
 
 ### 软件实现
 
-使用以下程序读取底板上连接到 D1 的 USER 按钮状态。
+使用以下程序读取底板上连接到 D1 的用户按钮状态。
 
 **步骤 1.** 将程序复制到 Arduino IDE 中。
 
@@ -126,29 +133,29 @@ void loop() {
 }
 ```
 
-**步骤 2.** 按住 **R** 的同时连接 USB-C 电源，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。请参阅[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#upload-with-r-button)。
+**步骤 2.** 按住 **R** 的同时连接 USB-C 电源，或在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。参见[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#使用-R-按钮上传)。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
-按住 XIAO 扩展底板上的 **USER** 按钮，点亮 XIAO 的绿色用户 LED。松开按钮后，LED 熄灭。
+按住 XIAO 扩展底板上的**用户**按钮，点亮 XIAO 的绿色用户 LED。松开按钮后，LED 熄灭。
 
 <div style={{textAlign:'center'}}>{/* Image: expansion-user-button-result.png. Green user LED lit while the Expansion Base for XIAO USER button is held. */}</div> -->
 
 ## 将数字引脚用作 PWM
 
-Seeed Studio XIAO 扩展底板上有一个连接到 D3 的蜂鸣器。按下其 USER 按钮即可播放提示音。
+Seeed Studio XIAO 扩展底板在 D3 上连接了一个蜂鸣器。按下其用户按钮即可播放提示音。
 
 ### 硬件准备
 
 <div class="table-center">
   <table align="center">
     <tr><th>Seeed Studio XIAO CH32X035</th><th>Seeed Studio XIAO 扩展底板</th></tr>
-    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO-Expansion-Board/Update_pic/zheng1.jpg" alt="Seeed Studio Expansion Base for XIAO" style={{width:250, height:'auto'}}/></div></td></tr>
-    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td></tr>
+    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-card.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO-Expansion-Board/Update_pic/zheng1.jpg" alt="Seeed Studio Expansion Base for XIAO" style={{width:250, height:'auto'}}/></div></td></tr>
+    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td></tr>
   </table>
 </div>
 
-将 Seeed Studio XIAO CH32X035 安装到 Seeed Studio XIAO 扩展底板上。**USER** 按钮使用 D1，无源蜂鸣器使用 D3。
+将 Seeed Studio XIAO CH32X035 安装到 Seeed Studio XIAO 扩展底板上。**用户**按钮使用 D1，无源蜂鸣器使用 D3。
 
 <div style={{textAlign:'center'}}>{/* Image: expansion-buzzer-location.png. Expansion Base for XIAO USER button and onboard buzzer locations. */}</div>
 
@@ -202,25 +209,25 @@ void loop() {
 
 </details>
 
-**步骤 2.** 按住 **R** 的同时连接 USB-C 电源，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。请参阅[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#upload-with-r-button)。
+**步骤 2.** 按住 **R** 的同时连接 USB-C 以接通电源，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，在 Arduino IDE 中点击 **Upload**。参见[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#使用-R-按钮上传)。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
-反复按下并松开 **USER** 按钮。按住按钮时蜂鸣器发声，松开后停止。
+反复按下并松开 **USER**。按住按钮时蜂鸣器发声，松开时停止。
 
 <div style={{textAlign:'center'}}>{/* Image: expansion-buzzer-result.gif. Show the USER button being pressed and released. */}</div>
 
-## 模拟输入
+## 模拟信号
 
-Seeed Studio XIAO CH32X035 提供 A0 至 A3 引脚用于外部模拟输入。此示例读取 A0，并将 12 位 ADC 值输出到串口监视器。
+Seeed Studio XIAO CH32X035 提供 A0 至 A3 引脚用于外部模拟输入。此示例读取 A0 并将 12 位 ADC 值输出到串口监视器。
 
 ### 硬件准备
 
 <div class="table-center">
   <table align="center">
     <tr><th>Seeed Studio XIAO CH32X035</th><th>Grove Base for XIAO</th><th>Grove 旋转角度传感器</th></tr>
-    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Grove-Shield-for-Seeeduino-XIAO/img/xiao_-Preview-25.png" alt="Grove Base for XIAO" style={{width:250, height:'auto'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Grove-Rotary_Angle_Sensor/img/rotary.jpg" alt="Grove Rotary Angle Sensor" style={{width:250, height:'auto'}}/></div></td></tr>
-    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Shield-for-Seeeduino-XIAO-p-4621.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Rotary-Angle-Sensor.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td></tr>
+    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-card.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Grove-Shield-for-Seeeduino-XIAO/img/xiao_-Preview-25.png" alt="Grove Base for XIAO" style={{width:250, height:'auto'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Grove-Rotary_Angle_Sensor/img/rotary.jpg" alt="Grove Rotary Angle Sensor" style={{width:250, height:'auto'}}/></div></td></tr>
+    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Shield-for-Seeeduino-XIAO-p-4621.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Rotary-Angle-Sensor.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td></tr>
   </table>
 </div>
 
@@ -231,7 +238,7 @@ Seeed Studio XIAO CH32X035 提供 A0 至 A3 引脚用于外部模拟输入。此
 
 ### 软件实现
 
-**步骤 1.** 将示例程序复制到 Arduino IDE 中。
+**步骤 1.** 将程序复制到 Arduino IDE 中。
 
 ```cpp
 void setup() {
@@ -246,11 +253,11 @@ void loop() {
 }
 ```
 
-**步骤 2.** 按住 **R** 的同时连接 USB-C 上电，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。参见[使用 R 按钮进入上传模式](/cn/xiao-ch32x035-getting-started#upload-with-r-button)。
+**步骤 2.** 按住 **R** 的同时连接 USB-C 以接通电源，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，在 Arduino IDE 中点击 **Upload**。参见[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#使用-R-按钮上传)。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
-**接下来，**打开串口监视器，将波特率设为 **115200**。
+**接下来，**打开串口监视器并将波特率设为 **115200**。
 
 转动旋钮，观察 12 位原始读数的变化。转动旋钮时，读数范围为 **0–4095**。
 
@@ -258,11 +265,11 @@ void loop() {
 
 ## UART
 
-使用 `Serial` 在 USB 串口监视器中查看输出。`Serial1` 在 **D6/TX** 和 **D7/RX** 上使用 USART1。
+使用 `Serial` 在 USB 串口监视器中查看输出。`Serial1` 使用 **D6/TX** 和 **D7/RX** 上的 USART1。
 
 ### 硬件准备
 
-使用 **3.3 V 逻辑电平**的 USB 转 UART 适配器。
+使用具有 **3.3 V 逻辑电平**的 USB 转 UART 适配器。
 
 <div class="table-center">
   <table align="center">
@@ -270,7 +277,7 @@ void loop() {
     <tr><td>GND</td><td>GND</td></tr>
     <tr><td>TX</td><td>D7/RX</td></tr>
     <tr><td>RX</td><td>D6/TX</td></tr>
-    <tr><td>VCC</td><td>保持不连接。通过 USB-C 为 XIAO 供电。</td></tr>
+    <tr><td>VCC</td><td>保持未连接。通过 USB-C 为 XIAO 供电。</td></tr>
   </table>
 </div>
 
@@ -280,7 +287,7 @@ void loop() {
 
 ### 软件实现
 
-**步骤 1.** 将示例程序复制到 Arduino IDE 中。
+**步骤 1.** 将程序复制到 Arduino IDE 中。
 
 ```cpp
 constexpr unsigned long baudRate = 115200;
@@ -314,13 +321,13 @@ void loop() {
 }
 ```
 
-**步骤 2.** 按住 **R** 的同时连接 USB-C 上电，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。参见[使用 R 按钮进入上传模式](/cn/xiao-ch32x035-getting-started#upload-with-r-button)。
+**步骤 2.** 按住 **R** 的同时连接 USB-C 以接通电源，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，在 Arduino IDE 中点击 **Upload**。参见[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#使用-R-按钮上传)。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
-**步骤 3.** 先通过 USB-C 为 XIAO 供电，然后将 USB 转 UART 适配器插入计算机。
+**步骤 3.** 首先通过 USB-C 为 XIAO 供电，然后将 USB 转 UART 适配器插入计算机。
 
-**步骤 4.** 打开 Arduino 串口监视器，将波特率设为 **115200**，然后从 USB 转 UART 适配器发送一条消息。
+**步骤 4.** 打开 Arduino 串口监视器并将波特率设为 **115200**，然后从 USB 转 UART 适配器发送一条消息。
 
 Arduino 串口监视器会显示从 USB 转 UART 适配器发送的消息。
 
@@ -328,7 +335,7 @@ Arduino 串口监视器会显示从 USB 转 UART 适配器发送的消息。
 
 启用 USB CDC 后，当程序运行并调用 `Serial.begin(...)` 时，XIAO 会显示为 USB 串口（在 Windows 上为 COM 端口）。在 Arduino IDE 中选择该端口，即可在 **Serial Monitor** 中查看输出。
 
-**请注意：USB 串口不能用作上传端口。**要上传程序，请按照 [R 按钮上传步骤](/cn/xiao-ch32x035-getting-started#upload-with-r-button)操作。
+**请注意：USB 串口不能用作上传端口。**要上传程序，请按照 [R 按钮上传步骤](/cn/xiao-ch32x035-getting-started#使用-R-按钮上传)操作。
 
 :::
 
@@ -336,15 +343,15 @@ Arduino 串口监视器会显示从 USB 转 UART 适配器发送的消息。
 
 ## I²C
 
-默认 I²C 总线使用 D4 作为 SDA，D5 作为 SCL。Expansion Base for XIAO 上的 OLED 和 RTC 共用此总线。
+默认 I²C 总线使用 D4 作为 SDA，D5 作为 SCL。Expansion Base for XIAO 上的 OLED 和 RTC 使用这条共享总线。
 
 ### 硬件准备
 
 <div class="table-center">
   <table align="center">
     <tr><th>Seeed Studio XIAO CH32X035</th><th>Seeed Studio Expansion Base for XIAO</th></tr>
-    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO-Expansion-Board/Update_pic/zheng1.jpg" alt="Seeed Studio Expansion Base for XIAO" style={{width:250, height:'auto'}}/></div></td></tr>
-    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td></tr>
+    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-card.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO-Expansion-Board/Update_pic/zheng1.jpg" alt="Seeed Studio Expansion Base for XIAO" style={{width:250, height:'auto'}}/></div></td></tr>
+    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td></tr>
   </table>
 </div>
 
@@ -354,15 +361,15 @@ Arduino 串口监视器会显示从 USB 转 UART 适配器发送的消息。
 
 ### 软件实现
 
-使用第一个示例程序在 OLED 上显示一行文本。
+#### 在 OLED 上显示文本
 
-**步骤 1.** 在 Arduino IDE 中打开 **Library Manager**，并安装下列库的最新版本。
+**步骤 1.** 在 Arduino IDE 中打开 **Library Manager**，并安装以下各库的最新版本。
 
 - **U8g2**
 
 <div style={{textAlign:'center'}}>{/* Image: arduino-library-manager-u8g2.png. Show the U8g2 entry in Arduino IDE Library Manager. */}</div>
 
-也可以通过下方链接下载最新版本的 ZIP 文件。在 Arduino IDE 中选择 **Sketch > Include Library > Add .ZIP Library...**，然后选择下载的 ZIP 文件。
+也可以通过以下链接下载最新版本的 ZIP 文件。在 Arduino IDE 中选择 **Sketch > Include Library > Add .ZIP Library...**，然后选择下载的 ZIP 文件。
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/olikraus/u8g2/tags" target="_blank">
@@ -370,7 +377,7 @@ Arduino 串口监视器会显示从 USB 转 UART 适配器发送的消息。
     </a>
 </div>
 
-**步骤 2.** 将程序复制到 Arduino IDE 中。
+**步骤 2.** 将示例程序复制到 Arduino IDE 中。
 
 ```cpp
 #include <Wire.h>
@@ -388,7 +395,7 @@ void setup() {
 void loop() {}
 ```
 
-**步骤 3.** 按住 **R** 的同时连接 USB-C 以通电，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。参见[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#upload-with-r-button)。
+**步骤 3.** 按住 **R** 的同时连接 USB-C 以接通电源，或在运行支持此功能的示例程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，在 Arduino IDE 中点击 **Upload**。参见[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#使用-R-按钮上传)。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -396,7 +403,7 @@ void loop() {}
 
 <div style={{textAlign:'center'}}>{/* Image: expansion-oled-result.png. OLED showing CH32 hello world in the correct orientation. */}</div>
 
-使用下一个程序在同一块 OLED 屏幕上显示 RTC 时间。
+#### 在 OLED 上显示 RTC 时间
 
 **步骤 1.** 在 Arduino IDE 的 **Library Manager** 中安装最新版 **U8g2**，然后使用 **Sketch > Include Library > Add .ZIP Library...** 从下方的 ZIP 文件安装 **PCF8563**。
 
@@ -414,7 +421,7 @@ void loop() {}
     </a>
 </div>
 
-**步骤 2.** 将程序复制到 Arduino IDE 中。
+**步骤 2.** 将示例程序复制到 Arduino IDE 中。
 
 ```cpp
 #include <Wire.h>
@@ -450,30 +457,30 @@ void loop() {
 }
 ```
 
-**步骤 3.** 按住 **R** 的同时连接 USB-C 以通电，或者在运行支持此功能的程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。参见[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#upload-with-r-button)。
+**步骤 3.** 按住 **R** 的同时连接 USB-C 以接通电源，或在运行支持此功能的示例程序时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，在 Arduino IDE 中点击 **Upload**。参见[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#使用-R-按钮上传)。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
-- **第一行：**CH32 你好，世界。
-- **第二行：**RTC 时间从 12:00:00 开始，每秒递增一次。
+- **第一行：** `CH32 hello world`。
+- **第二行：** RTC 时间从 `12:00:00` 开始，每秒递增一次。
 
 :::note 起始时间
-要更改起始时间，请编辑 `setHour()`、`setMinut()` 和 `setSecond()`。程序会在每次启动时设置起始时间。
+要更改起始时间，请编辑 `setHour()`、`setMinut()` 和 `setSecond()`。示例程序会在每次启动时设置起始时间。
 :::
 
 <div style={{textAlign:'center'}}>{/* Image: expansion-rtc-result.png. OLED retaining CH32 hello world with HH:MM:SS underneath. */}</div>
 
 ## SPI
 
-XIAO 扩展底板的 microSD 卡槽使用 XIAO 的 SPI 总线，并使用 D2 作为片选引脚。
+XIAO 扩展底板的 microSD 卡槽使用 XIAO SPI 总线，并使用 D2 作为片选引脚。
 
 ### 硬件准备
 
 <div class="table-center">
   <table align="center">
     <tr><th>Seeed Studio XIAO CH32X035</th><th>Seeed Studio XIAO 扩展底板</th></tr>
-    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO-Expansion-Board/Update_pic/zheng1.jpg" alt="Seeed Studio Expansion Base for XIAO" style={{width:250, height:'auto'}}/></div></td></tr>
-    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td></tr>
+    <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-card.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeeduino-XIAO-Expansion-Board/Update_pic/zheng1.jpg" alt="Seeed Studio Expansion Base for XIAO" style={{width:250, height:'auto'}}/></div></td></tr>
+    <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeeduino-XIAO-Expansion-board-p-4746.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a></div></td></tr>
   </table>
 </div>
 
@@ -491,7 +498,7 @@ XIAO 扩展底板的 microSD 卡槽使用 XIAO 的 SPI 总线，并使用 D2 作
 
 <div style={{textAlign:'center'}}>{/* Image: arduino-library-manager-u8g2.png. Show the U8g2 entry. */}</div>
 
-你也可以下载下方的 ZIP 文件，然后通过 Arduino IDE 中的 **Sketch > Include Library > Add .ZIP Library...** 进行安装。
+你也可以下载下方的 ZIP 文件，然后在 Arduino IDE 中使用 **Sketch > Include Library > Add .ZIP Library...** 安装。
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/greiman/SdFat/releases/latest" target="_blank">
@@ -574,7 +581,7 @@ void loop() {
 
 </details>
 
-**步骤 3.** 按住 **R** 的同时连接 USB-C 以通电，或者在运行支持此功能的程序时按住 **R** 约 2 秒。当 **XIAO035BOOT** 出现后，在 Arduino IDE 中点击 **Upload**。参见[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#upload-with-r-button)。
+**步骤 3.** 按住 **R** 的同时连接 USB-C 电源，或在支持此功能的程序运行时按住 **R** 约 2 秒。出现 **XIAO035BOOT** 后，点击 Arduino IDE 中的 **Upload**。请参阅[使用 R 进入上传模式](/cn/xiao-ch32x035-getting-started#使用-R-按钮上传)。
 
 <div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
@@ -588,7 +595,7 @@ void loop() {
 
 ## 技术支持与产品讨论
 
-感谢您选择我们的产品！我们致力于为您提供多种支持，确保您尽可能顺畅地使用我们的产品。我们提供多个沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们致力于为您提供各种支持，确保您顺利使用我们的产品。我们提供多个沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
