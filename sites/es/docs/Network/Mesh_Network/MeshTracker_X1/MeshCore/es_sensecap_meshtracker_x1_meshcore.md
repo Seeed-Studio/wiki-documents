@@ -357,7 +357,7 @@ Si tu dispositivo parece estar conectado pero no recibes mensajes, comprueba lo 
 1. **Mismo canal**: Asegúrate de que ambos dispositivos hayan seleccionado el mismo canal (para los canales de grupo, el nombre del canal y la clave precompartida deben coincidir exactamente).
 2. **Misma región / frecuencia LoRa**: Ambos dispositivos deben estar configurados en la misma región y, por tanto, en la misma frecuencia. Consulta [Configurar LoRa](#configurar-el-lora).
 3. **Dentro del alcance**: MeshCore utiliza transmisión LoRa, que funciona mejor con línea de visión directa. Las zonas abiertas al aire libre ofrecen mucho más alcance que los interiores; las paredes, los edificios y el terreno reducen considerablemente el alcance. Lleva ambos dispositivos a un lugar abierto y vuelve a intentarlo.
-4. **Condiciones de radio**: Comprueba los informes de calidad de señal en ambos dispositivos; consulta [Calidad de señal](#calidad-de-señal). Si la señal es deficiente, aumenta la distancia al nodo más cercano o añade un repetidor entre ambos extremos.
+4. **Condiciones de radio**: Comprueba los informes de calidad de señal en ambos dispositivos; consulta [Calidad de señal](#calidad-de-señal). Si la señal es débil, acerca los nodos entre sí o añade un repetidor entre ambos.
 
 ### ¿Por qué puedo recibir los anuncios de otro nodo cuando él no puede recibir los míos?
 
