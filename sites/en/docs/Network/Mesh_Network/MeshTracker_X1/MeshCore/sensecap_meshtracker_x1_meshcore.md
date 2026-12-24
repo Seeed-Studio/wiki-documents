@@ -357,7 +357,15 @@ If your device seems connected but you are not receiving messages, check the fol
 1. **Same channel**: Make sure both devices have selected the same channel (for group channels, the channel name and preshared key must match exactly).
 2. **Same LoRa region / frequency**: Both devices must be set to the same region, and therefore the same frequency. See [Configure the LoRa](#configure-the-lora).
 3. **Within range**: MeshCore uses line-of-sight friendly LoRa transmission. Outdoor open areas reach much farther than indoors; walls, buildings and terrain significantly reduce range. Move both devices to an open location and try again.
-4. **Radio conditions**: Check the signal quality reports on both devices, see [Signal Quality](#signal-quality). If the signal is poor, increase the distance to the nearest node or add a repeater between the two ends.
+4. **Radio conditions**: Check the signal quality reports on both devices, see [Signal Quality](#signal-quality). If the signal is weak, move the nodes closer together or add a repeater between them.
+
+### Why can I receive another node's adverts when it can't receive mine?
+
+If you regularly receive another node's adverts but it rarely receives yours, you may have an **asymmetric link**. Differences in transmit power or interference near one receiver can make one direction less reliable. One missed advert alone does not indicate a hardware fault.
+
+1. Match the frequency, bandwidth, spreading factor and coding rate on both radios.
+2. At short range in an open area, take turns sending a **zero-hop advert**. Check for a new advert at each end. A flood advert can travel through repeaters and cannot confirm a direct link.
+3. Repeat at the original distance. If only one radio misses adverts, raise the antennas or move that radio away from sources of interference and try again.
 
 ## Troubleshooting
 

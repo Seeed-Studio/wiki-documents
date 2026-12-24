@@ -730,6 +730,14 @@ A strong signal can overload the P1 receiver, causing it to miss LoRa messages w
 
 **Test with the nearby transmitter idle.** If reception returns, increase the distance between the antennas and run their cables separately.
 
+### Why do messages get through in only one direction?
+
+If you regularly receive messages from another node but your replies rarely reach it, you may have an **asymmetric link**. For example, a high-power node may reach you even when your reply is too weak for it to pick up. Interference near that node can also mask your reply. One missed message alone does not indicate a hardware fault.
+
+1. Check that both radios use the same region, modem preset and frequency slot. For a channel test, match the channel name and key.
+2. In an open area at short range, take turns sending a few numbered messages on that channel. Check which numbers actually arrived at each end. A broadcast acknowledgment may just mean another node relayed the message.
+3. Repeat at the original distance. If only one direction becomes unreliable, raise the antennas or move the receiving node away from nearby transmitters and try again.
+
 ### How many packets has my Solar Node transmitted and relayed?
 
 Check **Local Stats** on the Solar Node. The `numPacketsTx` counter shows how many packets the node has transmitted since its last reboot. The `numTxRelay` counter shows how many of those packets it forwarded for other nodes. **The total already includes relays.**

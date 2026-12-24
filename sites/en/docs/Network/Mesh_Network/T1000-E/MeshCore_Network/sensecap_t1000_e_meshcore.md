@@ -254,6 +254,14 @@ import TabItem from '@theme/TabItem';
 
  Press and hold the button, then connect the charging cable.
 
+### Why can I receive another node's adverts when it can't receive mine?
+
+If you regularly receive another node's adverts but it rarely receives yours, you may have an **asymmetric link**. Differences in transmit power or interference near one receiver can make one direction less reliable. One missed advert alone does not indicate a hardware fault.
+
+1. Match the frequency, bandwidth, spreading factor and coding rate on both radios.
+2. At short range in an open area, take turns sending a **zero-hop advert**. Check for a new advert at each end. A flood advert can travel through repeaters and cannot confirm a direct link.
+3. Repeat at the original distance. If only one radio misses adverts, raise the antennas or move that radio away from sources of interference and try again.
+
 ## Troubleshooting
 
 ### Firmware Update Failed / OTA Recovery
