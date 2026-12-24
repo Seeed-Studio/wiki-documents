@@ -374,6 +374,7 @@ const sidebars = {
         { type: 'doc', id: `${DM}/es_reBot_Arm_B601_DM_Holoscan_Gravity_Compensation` },
         { type: 'doc', id: `${DM}/es_reBot_Arm_B601_DM_Parameter_Identification`, label: 'reBot-DM Identificación de Parámetros y Control de Dinámica' },
         { type: 'doc', id: `${DM}/es_reBot_Arm_B601_DM_PolicyIK`, label: 'reBot-DM Inverse Kinematics con PolicyIK' },
+        { type: 'doc', id: `${DM}/es_reBot_Arm_B601_DM_Ping_Pong` },
       ],
     },
   ],
