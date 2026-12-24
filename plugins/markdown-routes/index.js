@@ -2,7 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { extractPageMarkdownFromHtml } = require('docusaurus-plugin-copy-page-button/src/htmlToMarkdown');
+const { extractPageMarkdownFromHtml } = require('./htmlToMarkdown');
 
 // Docusaurus HTML minifier strips quotes around boolean-like attribute values.
 const MARKDOWN_ROUTE_MARKER_RE = /\bdata-markdown-route=(?:"true"|'true'|true)(?=[\s>])/;
