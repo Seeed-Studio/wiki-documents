@@ -351,7 +351,7 @@ In this experiment, each tap on the XIAO Console for CAN touchscreen sends `Hell
 
 **Software Preparation**
 
-1. With both devices powered off, connect the console's **D6/TX** to the Debug Mate's **D7/RX** and **GND** to **GND**. Leave the console's **D7/RX** and both **5V** pins disconnected. Power the Debug Mate via USB-C.
+1. With both devices powered off, plug the Grove adapter cable into the Debug Mate's **Grove** port. On the console, connect the cable's **RX** wire to **D6/TX**, **TX** to **D7/RX**, and **GND** to **GND**.
 2. On the Debug Mate, open [UART Monitor](https://wiki.seeedstudio.com/xiao_debug_mate_serial/), select **Grove** as the source, and set the serial parameters to **9600 baud, 8N1**.
 3. Use the **Library Manager** in the Arduino IDE sidebar to install **GFX Library for Arduino** if needed. Upload the sketch to the console. Tap the touchscreen to send `Hello`.
 
