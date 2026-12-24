@@ -352,7 +352,7 @@ In this experiment, each tap on the XIAO Console for CAN touchscreen sends `Hell
 **Software Preparation**
 
 1. With both devices powered off, connect the console's **D6/TX** to the Debug Mate's **D7/RX** and **GND** to **GND**. Leave the console's **D7/RX** and both **5V** pins disconnected. Power the Debug Mate via USB-C.
-2. On the Debug Mate, open [UART Monitor](https://wiki.seeedstudio.com/xiao_debug_mate_serial/), select **XIAO** as the source, and set the serial parameters to **9600 baud, 8N1**.
+2. On the Debug Mate, open [UART Monitor](https://wiki.seeedstudio.com/xiao_debug_mate_serial/), select **Grove** as the source, and set the serial parameters to **9600 baud, 8N1**.
 3. Use the **Library Manager** in the Arduino IDE sidebar to install **GFX Library for Arduino** if needed. Upload the sketch to the console. Tap the touchscreen to send `Hello`.
 
 <details>
@@ -1227,7 +1227,7 @@ Use **24 V DC** for this motor. Secure the unloaded motor, keep the shaft clear,
 
 **Software Preparation**
 
-1. Follow steps 1 and 2 of the [CAN FD experiment](#control-dm4310-over-can-fd) to configure and connect the motor with **CAN ID** `0x01`, **Master ID** `0x11`, and a CAN FD data rate of **2 Mbit/s** (select `2M`). Secure the unloaded motor and keep the power switch within reach.
+1. Follow steps 1 and 2 of the [CAN FD experiment](#control-the-dm4310-over-can-fd) to configure and connect the motor with **CAN ID** `0x01`, **Master ID** `0x11`, and a CAN FD data rate of **2 Mbit/s** (select `2M`). Secure the unloaded motor and keep the power switch within reach.
 2. Use the **Library Manager** in the Arduino IDE sidebar to install **GFX Library for Arduino** if needed. Upload the Wi-Fi sketch below. Connect one device to **XIAO Console for CAN** using the password **12345678**. Stay connected even if the device reports no internet access.
 3. Open the IP address shown on the console in a browser using HTTP, for example `http://192.168.4.1/`.
 4. Tap **Enable** on the touchscreen or in the browser. Drag either slider to adjust the speed from **-10 to +10 rad/s** in **1 rad/s** steps. Negative values reverse the direction of rotation.

@@ -446,10 +446,10 @@ For more information about CAN and CAN FD communication, please refer to [XIAO S
 
 The XIAO Console for CAN provides two independent CAN FD channels, each equipped with a GH1.25 connector and an XT30 (2+2) connector. The GH1.25 connector is suitable for devices that require CAN communication only, while the XT30 (2+2) connector supports both power delivery and CAN communication. Both CAN channels have 120 Ω termination resistors enabled by default.
 
-Both CAN FD channels use [TCAN3403D4BQ1](https://files.seeedstudio.com/wiki/XIAO_STM32C5/res/tcan3403-q1.pdf) transceivers. Before communication, the corresponding STB pin must be driven low through software to enable normal operation.
+Both CAN FD channels use [TCAN3403DRBRQ1](https://files.seeedstudio.com/wiki/XIAO_STM32C5/res/tcan3403-q1.pdf) transceivers. Before communication, the corresponding STB pin must be driven low through software to enable normal operation.
 
-    - CAN FD1: TX and RX are mapped to MTDO (GPIO5) and MTDI (GPIO3) on the XIAO ESP32-C5, respectively.
-    - CAN FD2: TX and RX are mapped to MTMS (GPIO2) and MTCK (GPIO4) on the XIAO ESP32-C5, respectively.
+- CAN FD1: TX and RX are mapped to MTDO (GPIO5) and MTDI (GPIO3) on the XIAO ESP32-C5, respectively.
+- CAN FD2: TX and RX are mapped to MTMS (GPIO2) and MTCK (GPIO4) on the XIAO ESP32-C5, respectively.
 
 The STB pins for CAN FD1 and CAN FD2 are connected to P10 and P11 of the PCA9535 I/O expander, respectively. The two CAN status LEDs are connected to P12 and P13 and can be controlled through software to indicate communication activity on each channel.
 
@@ -814,9 +814,9 @@ This video demonstrates only one of the features available in the factory firmwa
 ## Resources
 
 **Hardware Design**
-- **📄[Datasheet]** [Espressif ESP32-C5 Datasheet](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/esp32-c5_datasheet_en.pdf )
+- **📄[Datasheet]** [Espressif ESP32-C5 Datasheet](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/esp32-c5_datasheet_en.pdf)
 - **📄[Schematic]** [XIAO ESP32-C5 Schematic](https://files.seeedstudio.com/wiki/XIAO_ESP32C5/res/Seeed_Studio_XIAO_ESP32C5.pdf )
-- **📄[Datasheet]** [TCAN3403D4BQ1](https://files.seeedstudio.com/wiki/XIAO_STM32C5/res/tcan3403-q1.pdf)
+- **📄[Datasheet]** [TCAN3403DRBRQ1](https://files.seeedstudio.com/wiki/XIAO_STM32C5/res/tcan3403-q1.pdf)
 - **📄[Datasheet]** [PCA9535](https://files.seeedstudio.com/wiki/XIAO_Console_for_CAN/res/pca9535.pdf)
 - **📄[Datasheet]** [ZJY28008-DCT 2.8-inch IPS LCD](https://files.seeedstudio.com/wiki/XIAO_Console_for_CAN/res/ZJY28008-DCT_2.8-inch_IPS_LCD.pdf)
 - **📄[Schematic]** [XIAO Console for CAN Schematic](https://files.seeedstudio.com/wiki/XIAO_Console_for_CAN/res/XIAO_Console_for_CAN_V1.01.pdf)
