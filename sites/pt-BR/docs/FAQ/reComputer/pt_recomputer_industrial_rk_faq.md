@@ -48,7 +48,7 @@ O firmware e a imagem já estão no dispositivo quando ele é enviado. Assim que
 
 **Última verificação:** 2026-11-01
 
-O dispositivo é compatível com um módulo UPS, e esse módulo está prestes a ser colocado à venda. Para o módulo TPM, o RK3576 possui um mecanismo de segurança de hardware integrado, portanto não é necessário adicionar um módulo TPM.
+Este dispositivo não suporta o módulo UPS. Quanto ao módulo TPM, o RK3576 possui um mecanismo de segurança de hardware integrado, portanto não é necessário adicionar um módulo TPM.
 
 1. Secure boot: o chip possui um código BootROM em ROM; na inicialização ele verifica as assinaturas digitais dos carregadores subsequentes passo a passo. O hash da chave pública pode ser programado na memória OTP de uso único ou no eFuse do chip para verificação. A Rockchip também fornece ferramentas como o rksecure para gerenciar o estado de secure boot.
 2. ARM TrustZone: o RK3576 é compatível com ARM TrustZone, que divide os recursos de CPU e memória em um Mundo Seguro (Secure World) e um Mundo Normal (Normal World)

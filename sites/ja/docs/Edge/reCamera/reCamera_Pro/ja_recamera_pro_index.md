@@ -9,11 +9,11 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro
 sku: 10003420
 last_update:
-  date: 09/21/2026
+  date: '2026-12-22'
   author: Seeed Studio
 url: https://wiki.seeedstudio.com/ja/recamera_pro/
 createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+updatedAt: '2026-12-22'
 ---
 
 # ここから始める
@@ -67,7 +67,7 @@ reCamera Pro は初めてですか？次の 3 ステップを順番に進めて�
 - [開発パスを選ぶ](/ja/recamera_pro_dev_path/)
 - [最小限の SDK アプリケーションを構築する](/ja/recamera_pro_sdk_setup/)
 - [ターミナル、SSH、デバッグ UART](/ja/recamera_pro_terminal/)
-- [AI コーディングエージェントで開発する](/ja/recamera_pro_development_cpp_skill/)
+- [Skill を使う（Python SDK）](/ja/recamera_pro_python_sdk_skill/)
 - [カメラ / オーディオ / 推論パイプライン](/ja/recamera_pro_media_dev/)
 - 周辺機器： [IMU データ](/ja/recamera_pro_imu_usage/) · [MIPI-DSI ディスプレイ](/ja/recamera_pro_mipi_dsi_screen_usage/) · [スピーカーと音量](/ja/recamera_pro_speaker_usage/) · [GPIO ピン](/ja/recamera_pro_gpio_guide/)
 - 例： [傾き & シェイク検出](/ja/recamera_pro_imu_tilt_shake_detection/) · [ビジュアルウェイク + 音声認識](/ja/recamera_pro_visual_wake_stt/)

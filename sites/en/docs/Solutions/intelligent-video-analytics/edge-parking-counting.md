@@ -13,14 +13,14 @@ keywords:
   - RK3576
   - YOLOX
   - MQTT
-image: https://files.seeedstudio.com/wiki/reference-design/edge_parking_counting/panel-counting-2-after-20261009-fd76361b.jpg
+image: https://files.seeedstudio.com/wiki/reference-design/edge_parking_counting/panel-counting-2-totals-20261222-b42343b1.jpg
 slug: /solutions/edge-parking-counting
 sidebar_position: 21
 last_update:
-  date: 10/09/2026
+  date: 12/24/2026
   author: seeed-solutions-hub
 createdAt: '2026-10-09'
-updatedAt: '2026-10-30'
+updatedAt: '2026-12-24'
 url: https://wiki.seeedstudio.com/solutions/edge-parking-counting/
 generated_from: sensecraft-solutions@76f6c0f
 ---
@@ -33,7 +33,7 @@ One set takes one camera, covering one entrance. Counting relies on vehicles cro
 
 Know how many spaces are left without burying loops in every lane or fitting barrier counters. After deployment you drag a counting line onto the picture in a browser; each vehicle crossing it counts as an entry or exit, and vehicles inside and free spaces go live to your MQTT broker, ready to drive a free-space sign or a parking system. It fits mall and office car parks as well as campus and factory gates.
 
-- Deployment package (Docker Compose and configuration): [github.com/suharvest/sensecraft-solutions](https://github.com/suharvest/sensecraft-solutions/tree/main/solutions/edge_parking_counting)
+- Deployment package (Docker Compose and configuration): [github.com/suharvest/sensecraft-solutions](https://github.com/suharvest/sensecraft-solutions/tree/main/solutions/parking-entry-exit-counting)
 - Selection and deployment: [reference design page](https://www.seeed.cc/solutions/reference-designs/parking-entry-exit-counting)
 
 <div class="info-section">
@@ -79,25 +79,28 @@ Know how many spaces are left without burying loops in every lane or fitting bar
 
 ### On a real device
 
-The counting host's own browser preview page: the yellow vertical line is the counting line, each vehicle carries a track ID and confidence, and the right panel shows vehicles inside, free spaces and today's totals.
+The counting host's browser counting-line editor (`/counting/editor`, default English with an EN/ZH language toggle) and live preview: the yellow line is the counting line, each vehicle carries a track ID and confidence, and the right panel shows vehicles inside, free spaces and today's totals.
 
 <div align="center">
-  <img class='img-responsive' width={680} src="https://files.seeedstudio.com/wiki/reference-design/edge_parking_counting/panel-counting-1-before-20261009-e25d0080.jpg" alt="Entry/exit counting on a reComputer J30 Series: vehicle #48 before the line, 1/120 inside, 24 in and 23 out today"/>
+  <img class='img-responsive' width={680} src="https://files.seeedstudio.com/wiki/reference-design/edge_parking_counting/panel-counting-1-crossing-20261222-4b2c7038.jpg" alt="Entry/exit counting: minivan #114 crossing the line inbound; 5/120 inside, 115 free, 7 in and 2 out today"/>
 </div>
 
 <div align="center">
-  <img class='img-responsive' width={680} src="https://files.seeedstudio.com/wiki/reference-design/edge_parking_counting/panel-counting-2-after-20261009-fd76361b.jpg" alt="The same vehicle after crossing: today's exits become 24, 0/120 inside"/>
+  <img class='img-responsive' width={680} src="https://files.seeedstudio.com/wiki/reference-design/edge_parking_counting/panel-counting-2-totals-20261222-b42343b1.jpg" alt="Later in the same clip: red car #174 heading out; 7/120 inside, 113 free, 11 in and 4 out today"/>
 </div>
 
-The two screenshots are 3 s apart. The input is a synthetic test clip (one vehicle image moving back and forth on a grey background), not site footage.
+The input for both screenshots is public parking-lot footage (Pixabay video 29947, Pixabay Content License), not footage from a customer site.
 
 ## Hardware you need
 
-Three things on site: the gate camera, one counting host, and an MQTT broker (one already on site, or install Mosquitto).
+Two deployment presets are available:
 
-**① Gate camera**: an existing network camera with an RTSP stream in H.264 or H.265, fixed on the lane.
+- **IP Camera + Edge Compute Box (`ip_camera_box`)**: Keep your existing entrance RTSP camera and add one counting host plus an MQTT broker (an existing broker or Mosquitto).
+- **Smart AI Camera (`ai_camera`)**: Run vehicle line-crossing counting directly on a **reCamera Pro** (`vision-generic` 0.1.1, RV1126B NPU) or **reCamera 2002** (`vision-edge` 0.2.0, SG2002 TPU) without an external compute host, publishing the same `parking.crossing/1` and `parking.occupancy/1` MQTT topics (hardware end-to-end verification on `reCamera Pro` and `reCamera 2002` is pending).
 
-**② Counting host**: pick one; one host per camera.
+**① Gate camera (`ip_camera_box`)**: an existing network camera with an RTSP stream in H.264 or H.265 (recommended keyframe/GOP interval ≤ 2 s), fixed on the lane.
+
+**② Counting host (`ip_camera_box`)**: pick one; one host per camera.
 
 | | Counting host | Measured speed | Choose it when |
 |---|---|---:|---|
@@ -128,13 +131,39 @@ Device-by-device steps are on the reference design page; this is the outline.
     </a>
 </div><br />
 
-1. **Deploy the counting host**: enter the camera's RTSP address, the MQTT broker and the total number of spaces; deployment checks the board's runtime libraries.
-2. **Draw the counting line**: drag the line on the preview page, pick which side means "in", and save.
-3. **Check**: after a vehicle crosses, the in or out count on the preview page goes up by one and a crossing record arrives over MQTT.
+1. **Deploy the counting host**: enter the camera's RTSP address (recommended GOP / keyframe interval ≤ 2 s), the MQTT broker and the total number of spaces; deployment checks the board's runtime libraries and, on RK3576 / RK3588 Debian 12 boards whose kernel lacks `nf_tables`, switches Docker to `iptables-legacy` automatically when `sudo` is available.
+2. **Draw the counting line**: open `http://<device-ip>:8080/counting/editor` (defaults to English with an EN/ZH toggle), drag the line across the lane, pick which side means "IN", click **Save** (persisted in `data/app-options.override.json`), and set **Vehicles inside now**.
+3. **Check**: after a vehicle crosses, the in or out count on `/counting/editor` goes up by one and a `.../crossing` + `.../occupancy` pair arrives over MQTT.
+
+### 3. Bench testing without a physical camera or broker (optional)
+
+- **Temporary anonymous MQTT broker**:
+
+```bash
+printf 'listener 1883 0.0.0.0\nallow_anonymous true\n' > /tmp/mosquitto.conf
+docker run -d --rm --name mosquitto -p 1883:1883 \
+  -v /tmp/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro eclipse-mosquitto:2
+```
+
+- **Local RTSP test stream from an MP4 clip**: start a local RTSP server (such as MediaMTX listening on port `8554`) on a LAN host and loop the clip with a short keyframe interval so startup does not hit `open_timeout_s = 8.0 s`:
+
+```bash
+ffmpeg -re -stream_loop -1 -i <video.mp4> \
+  -c:v libx264 -preset veryfast -g 15 -bf 0 -an \
+  -f rtsp -rtsp_transport tcp rtsp://<host-ip>:8554/gate
+```
+
+### Troubleshooting notes
+
+- **`HTTP 503` on `/healthz` or `add timed out after 8.0s` in container logs**: verify RTSP reachability and H.264/H.265 codec match, and ensure the camera or test stream keyframe/GOP interval is ≤ 2 s (re-encode MP4 bench clips with `-g 15 -bf 0`).
+- **`iptables: Failed to initialize nft` on RK3576 / RK3588**: switch to legacy iptables (`sudo update-alternatives --set iptables /usr/sbin/iptables-legacy && sudo update-alternatives --set ip6tables /usr/sbin/ip6tables-legacy && sudo systemctl restart docker`).
+- **Port conflict on `8080` or `8099`**: change **Counter service port** (`http_port`) or **Status port** (`health_port`, supported on Jetson, RK3588, and RK3576) in Step 1.
+- **`Permission denied` accessing `data/`**: the container runs as `root` and sets `data/` (`state_dir`) to `0700`; use `sudo` when inspecting `data/app-options.override.json` or cleaning up the deployment directory.
+- **`HTTP 429` on `/preview.jpg` in browser console**: benign rate limit (1 frame/s per stream) when reloading within 1 s; the next snapshot loads normally.
 
 ## Interfaces
 
-Counts go over MQTT to your broker; status uses HTTP.
+Counts go over MQTT to your broker; configuration and status use HTTP.
 
 - **Free-space sign / parking system**: subscribe to the lot-status topic and read free spaces; switch to "Full" at zero.
 - **Traffic statistics**: subscribe to the crossing topic and count by direction and vehicle type.
@@ -144,8 +173,9 @@ Counts go over MQTT to your broker; status uses HTTP.
 |---|---|
 | MQTT `<site>/parking/<entrance>/crossing` | One per crossing: direction (in / out), vehicle type, confidence, vehicles inside and free spaces after the crossing |
 | MQTT `<site>/parking/<entrance>/occupancy` | Vehicles inside, total spaces, free spaces, today's entries and exits; sent after every crossing |
-| HTTP 8080 `/preview` | Browser preview: picture, counting line, inside and free counts |
-| HTTP 8099 `/healthz` | Whether frames are arriving and the processing rate |
+| HTTP `8080` (configurable) `/counting/editor` | Bilingual counting-line editor (defaults to English with EN/ZH toggle): draw/save line, swap IN/OUT, set vehicles inside, live counts |
+| HTTP `8080` (configurable) `/preview` | Legacy read-only browser preview page (picture, bounding boxes, counts) |
+| HTTP `8099` (configurable via `health_port`) `/healthz` | Service readiness, decode backend, and processing rate |
 
 ## Performance and measured data
 
@@ -159,14 +189,16 @@ Counts go over MQTT to your broker; status uses HTTP.
 
 All inputs are a synthetic test clip: one vehicle image crossing back and forth on a grey background. The RK3588 processes about 3 fps, below the 5 fps input, so a vehicle has to stay near the line for about 1 s or longer.
 
-Reproduce: `sensecraft-solutions/solutions/edge_parking_counting` (deployment package) with the synthetic clip `count-synthetic-120s.mp4`
+Reproduce: `sensecraft-solutions/solutions/parking-entry-exit-counting` (deployment package) with the synthetic clip `count-synthetic-120s.mp4`
 
 ### Models and runtimes
 
 | Device | Vehicle detection | Runtime |
 |---|---|---|
-| reComputer J30 / J40 Series | YOLOX, 416×416, FP16 | TensorRT |
+| reComputer J30 / J40 Series | YOLOX, 416×416, FP16 | TensorRT, NVDEC hardware decode |
 | reComputer RK3588 / RK3576 Series | YOLOX, 416×416, INT8 (w8a8) | RKNN, MPP hardware decode |
+| reCamera Pro (`ai_camera` preset) | YOLOv8n (`yolo8n_rawhead_int8.rknn`) | `vision-generic` 0.1.1, RV1126B NPU |
+| reCamera 2002 (`ai_camera` preset) | YOLO11n (`yolo11n_detection_cv181x_int8.cvimodel`) | `vision-edge` 0.2.0, SG2002 TPU |
 
 Parameters that affect counting (deployment package `config/counting*.json`):
 
@@ -182,5 +214,6 @@ Parameters that affect counting (deployment package `config/counting*.json`):
 
 ## Data and asset sources
 
-- Screenshots and count results use a synthetic test clip; the original source of the vehicle image is still to be confirmed.
+- Preview screenshots use public parking-lot footage (Pixabay video 29947, Pixabay Content License).
+- The benchmark table uses a synthetic test clip (`count-synthetic-120s.mp4`); the original source of its vehicle cutout is still to be confirmed.
 - Detection model code YOLOX: Apache-2.0.

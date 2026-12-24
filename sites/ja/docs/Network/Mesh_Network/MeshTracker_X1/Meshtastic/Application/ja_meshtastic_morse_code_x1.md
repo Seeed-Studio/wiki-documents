@@ -1,6 +1,6 @@
 ---
 description: SenseCAP MeshTracker X1 に Meshtastic のモールス信号デモを書き込み、受信したテキストを短点と長点の音で聞く方法を学びます。
-title: SenseCAP MeshTracker X1 で Meshtastic を使ってモールス信号を再生する
+title: SenseCAP MeshTracker X1 で Meshtastic を使ったモールス信号の再生
 sidebar_label: モールス信号
 keywords:
   - Meshtastic
@@ -12,7 +12,7 @@ keywords:
 image: https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/meshtastic/cw/timing.png
 slug: /meshtastic_morse_code_x1
 sku: 100093876,100019795
-sidebar_position: 2
+sidebar_position: 3
 last_update:
   date: 12/18/2026
   author: Michelle Huang

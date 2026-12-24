@@ -44,7 +44,7 @@ USB ケーブルでデバイスをコンピューターに接続します。ケ�
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/L1ProMeshcoreSelection.png" alt="pir" width={800} height="auto" /></p>
 
-`Companion Bluetooth` を選択します。Bluetooth コンパニオンファームウェアを書き込んだデバイスは、アプリに接続できます。別のファームウェアを書き込む場合は、[こちら](https://docs.meshcore.io/)をクリックしてチュートリアルを参照してください。
+`Companion Bluetooth` を選択します。Bluetooth コンパニオンファームウェアを書き込んだデバイスは、アプリに接続できます。別のファームウェアを書き込む場合は、[こちらをクリック](https://docs.meshcore.io/)してチュートリアルを参照してください。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/BluetoothCompanion.png" alt="pir" width={800} height="auto" /></p>
 
@@ -54,9 +54,9 @@ USB ケーブルでデバイスをコンピューターに接続します。ケ�
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/FlashEraseSe.png" alt="pir" width={800} height="auto" /></p>
 
-`Erase Flash` をクリックしても反応がない場合は、`Enter DFU` をもう一度クリックしてから `Erase Flash` をクリックし、DFU モードに正常に入ったことを確認します。
+`Erase Flash` をクリックしても反応がない場合は、`Enter DFU` をもう一度クリックしてから `Erase Flash` をクリックし、DFU モードに正常に入ったことを確認してください。
 
-「Flashing erase firmware:100%」と表示されれば、デバイスの消去は完了です。
+「Flashing erase firmware:100%」と表示されれば、デバイスの消去は正常に完了しています。
 
 <p style={{textAlign: 'center'}}><img src=" https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/FlashEraseSuccess.png" alt="pir" width={800} height="auto" /></p>
 
@@ -66,7 +66,7 @@ USB ケーブルでデバイスをコンピューターに接続します。ケ�
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/FlashEraseSe.png" alt="pir" width={800} height="auto" /></p>
 
-`Flash` をクリックしても反応がない場合は、`Enter DFU` をもう一度クリックしてから `Flash` をクリックし、DFU モードに正常に入ったことを確認します。
+`Flash` をクリックしても反応がない場合は、`Enter DFU` をもう一度クリックしてから `Flash` をクリックし、DFU モードに正常に入ったことを確認してください。
 
 進行状況バーが完全に埋まると、書き込みは完了です。その後、デバイスは自動的に再起動します。
 
@@ -86,7 +86,7 @@ USB ケーブルでデバイスをコンピューターに接続します。ケ�
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/L1ProMeshcoreSelection.png" alt="pir" width={800} height="auto" /></p>
 
-`Companion Bluetooth` を選択します。Bluetooth コンパニオンファームウェアを書き込んだデバイスは、アプリに接続できます。別のファームウェアを書き込む場合は、[こちら](https://docs.meshcore.io/)をクリックしてチュートリアルを参照してください。
+`Companion Bluetooth` を選択します。Bluetooth コンパニオンファームウェアを書き込んだデバイスは、アプリに接続できます。別のファームウェアを書き込む場合は、[こちらをクリック](https://docs.meshcore.io/)してチュートリアルを参照してください。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/BluetoothCompanion.png" alt="pir" width={800} height="auto" /></p>
 
@@ -104,7 +104,7 @@ RST ボタンをダブルクリックして、手動で DFU モードに入り�
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/DragDrop.png" alt="pir" width={800} height="auto" /></p>
 
-ファームウェアの書き込みが完了すると、ディスクは表示されなくなります。この時点ではデバイスにファームウェアがないため、自動的には再起動しません（`NOT`）。
+ファームウェアの書き込みが正常に完了すると、ディスクは表示されなくなります。この時点ではデバイスにファームウェアがないため、デバイスは自動的には再起動しません（`NOT`）。
 
 #### ファームウェアの書き込み
 
@@ -124,7 +124,7 @@ RST ボタンをダブルクリックして、手動で DFU モードに入り�
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/L1FlashDragDrop.png" alt="pir" width={800} height="auto" /></p>
 
-ファームウェアの書き込みが完了すると、ディスクは表示されなくなります。この時点ではデバイスにファームウェアがないため、自動的には再起動しません。
+ファームウェアの書き込みが正常に完了すると、ディスクは表示されなくなります。この時点ではデバイスにファームウェアがないため、デバイスは自動的には再起動しません。
 
 ## 設定
 
@@ -138,11 +138,11 @@ RST ボタンをダブルクリックして、手動で DFU モードに入り�
 
 ### アプリの入手
 
-Google Store または Apple Store からダウンロードします。または、[こちら](https://meshcore.io/#download)をクリックして Meshcore アプリを入手します。
+Google Store または Apple Store からダウンロードします。または、[こちらをクリック](https://meshcore.io/#download)して Meshcore アプリを入手します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/MeshcoreAPP.png" alt="pir" width={300} height="auto" /></p>
 
-### アプリから接続する
+### アプリ経由で接続
 
 `Connect` をクリックし、対象のデバイスを選択します。デフォルトのデバイス ID は `Meshcore-MAC Address` です。MAC アドレスはデバイス底面のラベルで確認できます。
 
@@ -151,11 +151,11 @@ Google Store または Apple Store からダウンロードします。または
 デバイスの画面に表示された PIN コードを入力し、`Pair` をクリックしてデバイスに接続します。
 
 :::tip
-接続に失敗した場合は、スマートフォンの Bluetooth リストを開き、デバイスの `forget` または `Unpair` を実行します。その後、再接続を試してください。
+接続に失敗した場合は、スマートフォンの Bluetooth デバイス一覧を開き、デバイスを `forget` または `Unpair` してください。その後、再接続を試みてください。
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/Unpair.jpg" alt="pir" width={300} height="auto" /></p>
 :::
 
-### Web インターフェースから接続する（BLE）
+### Web インターフェース経由で接続（BLE）
 
 1. [MeshCore Web アプリ](https://app.meshcore.nz/)を開き、**Settings** アイコンをクリックします。
 
@@ -178,11 +178,11 @@ Google Store または Apple Store からダウンロードします。または
 
 ### LoRa の設定
 
-メッシュ通信を開始するには、地域を設定する必要があります。この設定はデバイスが使用する周波数帯域を制御するため、使用する地域に合わせて設定してください。
+メッシュ通信を開始するには、地域を設定する必要があります。この設定によってデバイスが使用する周波数範囲が決まるため、使用する地域に合わせて設定してください。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/SetRegion.png" alt="pir" width={600} height="auto" /></p>
 
-その後、デバイスを再起動してください。再起動しないと設定が反映されません。
+その後、デバイスを再起動してください。再起動しないと設定は反映されません。
 
 **地域一覧**
 
@@ -192,7 +192,7 @@ Google Store または Apple Store からダウンロードします。または
 |US|米国|902.0 - 928.0|100|30|
 |EU_868|欧州連合 868 MHz|869.4 - 869.65|10|27|
 
-デバイスの LoRa 地域を設定したら、必要に応じて[LoRa パラメーター](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md#5-general)の設定に進むことができます。
+デバイスの LoRa 地域を設定したら、必要に応じて[LoRa パラメーター](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md#5-general)を設定できます。
 
 ### GPS の設定
 
@@ -216,7 +216,7 @@ Wio Tracker L1 には MeshCore ファームウェア `1.12` がプリインス�
 Grove センサーにはファームウェア `1.13` 以降が必要です。デバイスが工場出荷時の `1.12` のままの場合は、[方法1：Web Flasher を使用](#方法1-Web-Flasher-を使用)に従って最新バージョンを選択してください。
 :::
 
-`1.13` 以降では、L1 の内蔵 Grove コネクタを通じて、温度、湿度、空気質などの環境センサーを、はんだ付けや追加のハードウェアなしで簡単に接続できます。対応する Grove センサーをコネクタに接続すると、自動的に認識されます。
+`1.13` 以降では、L1 の内蔵 Grove コネクタを介して、温度、湿度、空気質などの環境センサーを、はんだ付けや追加のハードウェアなしで簡単に接続できます。対応する Grove センサーをコネクタに接続すると、自動的に認識されます。
 
 ## メッセージの送信
 
@@ -228,8 +228,8 @@ Grove センサーにはファームウェア `1.13` 以降が必要です。デ
 
 MeshCore では、名前、位置、公開暗号鍵を手動でブロードキャストできます。これらのデータには、なりすましを防ぐための署名も付けられます。アドバタイズボタンをクリックすると、そのデータが LoRa でブロードキャストされます。MeshCore ではこれをアドバタイズと呼びます。アドバタイズには「ゼロホップ」と「フラッド」の2つの方法があります。
 
-- **ゼロホップ**では、アドバタイズが受信可能なすべての相手にブロードキャストされ、それ以上は転送されません。
-- **フラッド**では、アドバタイズがブロードキャストされた後、それを受信したすべてのリピーターによって中継されます。
+- **ゼロホップ**では、アドバタイズが受信可能なすべての相手にブロードキャストされ、それ以上は中継されません。
+- **フラッド**では、アドバタイズがブロードキャストされた後、受信したすべてのリピーターによって中継されます。
 
 アプリからアドバタイズを送信できます。また、デバイスのアドバタイズ画面から直接送信することもできます。
 
@@ -245,36 +245,56 @@ LoRa を設定すると、プライマリチャネルでメッセージを送信
 
 ## よくある質問
 
+### 読み込み画面から進まない
+
+再起動後にデバイスが `Loading...` 画面のままでアプリに接続できない場合、MeshCore v1.18.0 の既知の問題が原因である可能性があります。連絡先リストが容量を超え、`Overwrite Oldest` が有効になっていると、デバイスが起動しません。この問題は [v1.19.0](https://github.com/meshcore-dev/MeshCore/pull/3782) で修正されています。
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/l1_meshcore_stuck_loading.jpg" alt="Wio Tracker L1 Pro stuck on the Loading screen" width={300} height="auto" /></p>
+
+**方法1：ファームウェアを更新する**
+
+USB データケーブルでデバイスをコンピューターに接続し、`RST` ボタンを2回押して DFU モードに入ります。[MeshCore Web Flasher](https://flasher.meshcore.io/) で `Seeed Studio Wio Tracker L1 Pro` を選択し、`Companion Bluetooth` ファームウェアを v1.19.0 以降に更新します。既存のデータを可能な限り保持するため、`Erase Flash` は実行しないでください。
+
+**方法2：消去して再書き込みする**
+
+デバイスが引き続き `Loading...` 画面から進まない場合は、再度 DFU モードに入り、Web Flasher で `Erase Flash` をクリックします。消去が完了したら、再度 DFU モードに入り、`Companion Bluetooth` ファームウェア（v1.19.0 以降）をインストールします。
+
+:::warning
+フラッシュを消去すると、デバイスの識別情報、連絡先、設定が削除される場合があります。
+:::
+
+それでもデバイスを復旧できない場合は、[テクニカルサポート](#テクニカルサポート-製品に関するディスカッション)にお問い合わせください。
+
 ### ファームウェア更新の失敗 / OTA 復旧
 
-ファームウェアの更新後に Wio Tracker L1 が応答しなくなった場合は、次の手順を試してください。
+ファームウェアの更新後に Wio Tracker L1 が応答しなくなった場合は、次の手順をお試しください。
 
-1. USB データケーブルでデバイスをコンピューターに接続し、Reset ボタンを2回押して[手動で DFU モードに入ります](#DFU-に入れない-DFU-モードに手動で入る)。
+1. USB データケーブルでデバイスをコンピューターに接続し、Reset ボタンを2回押して[手動で DFU モードに入ります](#DFU-に入れない-手動で-DFU-モードに入る)。
 2. UF2 ドライブが表示されたら、[ファームウェアの書き込み](#ファームウェアの書き込み)ガイドに従って、適切なアプリケーションファームウェアを再インストールします。
-3. それでもデバイスを復旧できず、DFU シリアルポートが利用可能な場合は、[デバイスの故障とブートローダーの復旧](#デバイスの故障-ブートローダーのインストール)に従い、その後アプリケーションファームウェアを再インストールします。
+3. それでもデバイスを復旧できず、DFU シリアルポートが利用可能な場合は、[デバイスの動作不能とブートローダーの復旧](#デバイスの動作不能-ブートローダーのインストール)に従い、その後アプリケーションファームウェアを再インストールします。
 
 デバイスが DFU モードに入れない場合や、コンピューターに認識されない場合は、テクニカルサポートにお問い合わせください。
 
-### デバイスの故障とブートローダーの復旧 {#device-bricked--bootloader-installation}
+### デバイスの動作不能とブートローダーの復旧 {#device-bricked--bootloader-installation}
 
 **説明：**
 
-デバイスが応答せず、LED も点灯せず、アプリとペアリングできない状態です。独自のファームウェアを書き込んだ後にデバイスが完全に動作しなくなった場合は、ブートローダーの再インストールも試すことができます。
+デバイスが応答せず、LED も点灯せず、アプリとペアリングできない状態です。独自のファームウェアを書き込んだ後にデバイスが完全に動作しなくなった場合は、ブートローダーの再インストールもお試しください。
 
-ブートローダーは、`adafruit-nrfutil` を使用して USB シリアルポート（シリアル DFU）経由で復元します。
+ブートローダーは、`adafruit-nrfutil` を使用して USB シリアルポート（Serial DFU）経由で復元します。
 
 :::danger note
-書き込み中はケーブルの接続を安定させ、シリアルポート番号が変わった場合でも、ケーブルを**絶対に**抜かないでください。
+書き込み中はケーブルの接続を安定させ、シリアルポート番号が変わった場合でも**絶対に**取り外さないでください。
 :::
 
-**ステップ 1：準備**
+**ステップ1：準備**
 
 - Wio Tracker L1 シリーズのデバイス（L1 / L1 Pro）
 - 正常に動作することが確認済みの USB データケーブル（充電専用ケーブルは不可）
 - Python 3 と pip がインストールされた Windows、macOS、または Linux の PC
-- ブートローダーパッケージ：[こちらをクリックしてブートローダーをダウンロード](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/wio_tracker_l1_bootloader-0.10.0_s140_7.3.0.zip) — ZIP は展開しないでください。`adafruit-nrfutil` はそのまま使用します
+- ブートローダーパッケージ：[ここをクリックしてブートローダーをダウンロード](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/wio_tracker_l1_bootloader-0.10.0_s140_7.3.0.zip) — ZIP は展開しないでください。`adafruit-nrfutil` はそのまま使用します
 
-**ステップ 2：adafruit-nrfutil のインストール**
+**ステップ2：adafruit-nrfutil のインストール**
 
 <Tabs>
 <TabItem value="windows" label="Windows">
@@ -288,7 +308,7 @@ python -m pip --version
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/00_python_pip_check.png" alt="Check Python and pip on Windows" width={600} height="auto" /></p>
 
-次に、インストールして確認します（このガイドでテストしたバージョンは `0.5.3.post16` です）。
+次にインストールして確認します（このガイドでテストしたバージョンは `0.5.3.post16` です）。
 
 ```
 python -m pip install --user adafruit-nrfutil
@@ -321,7 +341,7 @@ pipx install adafruit-nrfutil
 pipx ensurepath
 ```
 
-Fedora では、apt の代わりに `sudo dnf install pipx` を使用します。ターミナルを開き直してから、確認します。
+Fedora では、apt の代わりに `sudo dnf install pipx` を使用します。ターミナルを開き直してから確認します。
 
 ```
 adafruit-nrfutil version
@@ -334,9 +354,9 @@ adafruit-nrfutil version
 バージョンは必ず `adafruit-nrfutil version` で確認してください。`adafruit-nrfutil --version` は使用しないでください。
 :::
 
-**ステップ 3：シリアルポートの確認**
+**ステップ3：シリアルポートの確認**
 
-デバイスのシリアルポートを確認します。以下の例は PC によって異なります。
+デバイスのシリアルポートを控えてください。以下の例は PC によって異なります。
 
 <Tabs>
 <TabItem value="windows" label="Windows">
@@ -372,9 +392,9 @@ ls /dev/ttyACM*
 </TabItem>
 </Tabs>
 
-**ステップ 4：ブートローダーの書き込み**
+**ステップ4：ブートローダーの書き込み**
 
-ポートをステップ 3 で確認したものに置き換えます。
+ポートをステップ3で確認したものに置き換えてください。
 
 <Tabs>
 <TabItem value="windows" label="Windows">
@@ -404,9 +424,9 @@ adafruit-nrfutil --verbose dfu serial --package "wio_tracker_l1_bootloader-0.10.
 </TabItem>
 </Tabs>
 
-**ステップ 5：シリアルポートの変更への対応**
+**ステップ5：シリアルポートの変更への対応**
 
-`--touch 1200` はデバイスを DFU モードで再起動するため、通常はシリアルポートが変わり、最初のコマンドが次のようなトレースバックを表示して停止することがあります。
+`--touch 1200` はデバイスを DFU モードで再起動するため、通常はシリアルポートが変わり、最初のコマンドが次のようなトレースバックを表示して停止する場合があります。
 
 ```
 Touched serial port COM43
@@ -418,7 +438,7 @@ FileNotFoundError: could not open port 'COM43'
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/03_dfu_com_port.png" alt="DFU serial port after re-enumeration in Windows Device Manager" width={600} height="auto" /></p>
 
-**USB ケーブルは接続したままにしてください。**新しいポートを確認し（**Device Manager → Ports (COM & LPT)** を更新するか、`ls /dev/cu.*` / `ls /dev/ttyACM*` を再実行します）、`--touch 1200` を付けずに新しいポートで再度書き込みます。
+**USB ケーブルは接続したままにしてください。** 新しいポートを確認し（**Device Manager → Ports (COM & LPT)** を更新するか、`ls /dev/cu.*` / `ls /dev/ttyACM*` を再実行します）、`--touch 1200` を付けずに新しいポートで再度書き込みます。
 
 <Tabs>
 <TabItem value="windows" label="Windows">
@@ -446,55 +466,55 @@ adafruit-nrfutil --verbose dfu serial --package "wio_tracker_l1_bootloader-0.10.
 </TabItem>
 </Tabs>
 
-**ステップ 6：結果の確認**
+**ステップ 6：結果を確認する**
 
-出力の末尾に `Device programmed.` と表示されれば、書き込みは成功です。
+出力の末尾に `Device programmed.` と表示されれば、書き込みは成功です：
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/04_flash_success.png" alt="adafruit-nrfutil output ending with Device programmed" width={600} height="auto" /></p>
 
-その後、PC に UF2 ドライブが表示されます（スクリーンショットはテストした Windows PC のものです）。ボリュームラベルはブートローダーのビルドによって異なり、テストしたデバイスでは `XIAO-BOOT` と表示されました。これは成功・失敗の判定基準ではないため、ドライブ名や `INFO_UF2.TXT` で結果を判断しないでください。
+その後、PC に UF2 ドライブが表示されます（スクリーンショットはテストに使用した Windows PC のものです）。ボリュームラベルはブートローダーのビルドによって異なり、テストしたデバイスでは `XIAO-BOOT` と表示されました。これは成功・失敗の判定基準ではないため、ドライブ名や `INFO_UF2.TXT` で結果を判断しないでください：
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/05_uf2_drive.png" alt="UF2 drive appears after bootloader flashing" width={600} height="auto" /></p>
 
-**ステップ 7：アプリケーションファームウェアの再インストール**
+**ステップ 7：アプリケーションファームウェアを再インストールする**
 
 :::warning
-ブートローダーを復元しても、アプリケーションファームウェアは再インストールされません。再度書き込むまでは、デバイスに動作するファームウェアがない状態です。
+ブートローダーを復元しても、アプリケーションファームウェアは再インストールされません。再度書き込むまで、デバイスには動作するファームウェアがありません。
 :::
 
-上記の手順が完了したら、[ファームウェアの書き込み](https://wiki.seeedstudio.com/ja/get_started_with_other_mesh_firmware/#ファームウェアの書き込み)に従ってアプリケーションファームウェアを書き込んでください。
+上記の手順を完了したら、[ファームウェアの書き込み](https://wiki.seeedstudio.com/ja/get_started_with_other_mesh_firmware/#ファームウェアの書き込み)に従って、アプリケーションファームウェアを書き込んでください。
 
 **トラブルシューティング**
 
-- インストール後に `adafruit-nrfutil` が認識されない場合：Python のユーザースクリプトディレクトリ（Windows では `Scripts`、macOS ではホームディレクトリ内の `bin`）を PATH に追加します。Linux では、`pipx ensurepath` の実行後にターミナルを開き直します。
-- ポートが使用中、またはアクセスが拒否された場合：シリアルモニター、ウェブフラッシャーのタブ、Arduino IDE など、ポートを使用しているものを閉じます。
-- `Touched serial port ...` の後に `FileNotFoundError: could not open port ...` が表示された場合：デバイスは新しいポートで DFU モードに入りました。手順 5 に従ってください。
-- DFU モードに入れない場合：[DFU モードに入れない場合と手動で DFU モードに入る方法](https://wiki.seeedstudio.com/ja/get_started_with_other_mesh_firmware/#DFUに入れない場合と手動でDFUモードに入る方法)を参照してください。
+- インストール後に `adafruit-nrfutil` が認識されない場合：Python のユーザースクリプトディレクトリを PATH に追加してください（Windows では `Scripts`、macOS ではホームディレクトリ内の `bin`）。Linux では、`pipx ensurepath` の実行後にターミナルを開き直してください。
+- ポートが使用中、またはアクセスが拒否される場合：シリアルモニター、ウェブ書き込みツールのタブ、Arduino IDE など、ポートを使用しているものを閉じてください。
+- `Touched serial port ...` の後に `FileNotFoundError: could not open port ...` が表示される場合：デバイスは新しいポートで DFU モードに入りました。ステップ 5 に従ってください。
+- DFU モードに入れない場合：[DFU に入れない場合と手動で DFU モードに入る方法](https://wiki.seeedstudio.com/ja/get_started_with_other_mesh_firmware/#DFUに入れない場合と手動でDFUモードに入る方法)を参照してください。
 
 **手動での DFU 復旧**
 
-`--touch 1200` でデバイスを DFU モードにできない場合（ファームウェアがまったく応答しない場合など）は、手動で DFU モードに入ります。デバイスを接続し、`Reset` を 2 回押して（黄色の LED が点灯したままになります）、手順 3 と同様に DFU シリアルポートを確認し、そのポートに対して `--touch 1200` を付けずに手順 5 のコマンドを実行します。成功時の表示は手順 6 と同じです。
+`--touch 1200` でデバイスを DFU モードにできない場合（ファームウェアがまったく応答しない場合など）は、手動で切り替えます。デバイスを接続し、`Reset` を 2 回押して（黄色の LED が点灯したままになります）、ステップ 3 と同様に DFU シリアルポートを確認します。その後、そのポートに対してステップ 5 のコマンドを `--touch 1200` なしで実行します。成功時の表示はステップ 6 と同じです。
 
-### DFU モードに入れない場合と手動で DFU モードに入る方法
+### DFU に入れない場合と手動で DFU モードに入る方法
 
 デバイスを PC に接続し、`Reset` ボタンを 2 回押します。黄色の LED が点灯したままになり、PC に DFU シリアルポートが表示されます。
 
-このモードでブートローダーを書き込むには、[デバイスが起動不能になった場合とブートローダーの復旧](https://wiki.seeedstudio.com/ja/get_started_with_other_mesh_firmware/#デバイスの起動不能とブートローダーのインストール)に従ってください。ただし、デバイスはすでに DFU モードになっているため、`--touch 1200` は省略します。
+このモードでブートローダーを書き込むには、[デバイスが動作不能になった場合とブートローダーの復旧](https://wiki.seeedstudio.com/ja/get_started_with_other_mesh_firmware/#デバイスが動作不能になった場合とブートローダーのインストール)に従ってください。ただし、デバイスはすでに DFU モードになっているため、`--touch 1200` は省略してください。
 
-### DFU モードの終了
+### DFU モードを終了する
 
-`Reset` ボタンを 1 回押すと、DFU モードを終了します。
+DFU モードを終了するには、`Reset` ボタンを 1 回押します。
 
 ### デバイスの電源が自動的に切れる
 
-#### 説明
+#### 症状
 
-- デバイスの電源を入れると、しばらくしてから自動的に電源が切れるか、再起動します。
-- シリアルポートのログがしばらく出力された後、停止しました。
+- デバイスの電源を入れると、しばらくして自動的に電源が切れるか、再起動します。
+- シリアルポートのログがしばらく出力された後、停止します。
 
  これは、メッセージの送信処理が完了していないときや設定中などに、デバイスを手動で強制的に再起動したり、電源を切ったりしたことが原因である可能性があります。
 
-#### トラブルシューティング
+#### 対処方法
 
 ファームウェアを[フラッシュ消去](https://wiki.seeedstudio.com/ja/get_started_with_other_mesh_firmware/#フラッシュ消去-1)します。
 
@@ -509,19 +529,20 @@ adafruit-nrfutil --verbose dfu serial --package "wio_tracker_l1_bootloader-0.10.
 
 ### 信号品質
 
-- **SNR** は通信リンクの品質を示します。正常なデバイスは通常、-7 dB を超える値で動作します。SNR が -10 dB 未満の場合、性能が低いことを示します。
+- **SNR** は通信リンクの品質を示します。正常なデバイスは通常、-7 dB を超える値で動作します。SNR が -10 dB 未満の場合は、性能が低いことを示します。
 
-- **RSSI** はデバイスと周囲の環境の両方によって決まります。正常なデバイスは通常、-110 dBm を超える値で動作します。RSSI が -115 dBm 未満の場合、性能が低いと見なされます。
+- **RSSI** はデバイスとその周囲の環境の両方によって決まります。正常なデバイスは通常、-110 dBm を超える値で動作します。RSSI が -115 dBm 未満の場合は、性能が低いと見なされます。
 
-    最良の信号状態を得るため、干渉が少なく、障害物のない開けた場所でデバイスを使用してください。
+    最良の信号状態を得るには、干渉が少なく、障害物のない開けた場所でデバイスを使用してください。
 
 ### ノードがメッセージを受信できないのはなぜですか？
 
-一方向の通信結果だけでは、ハードウェアの故障とは断定できません。以下を確認してください。
+別のノードのアドバタイズは定期的に受信できるのに、相手が自分のアドバタイズをほとんど受信できない場合、**非対称リンク**の可能性があります。送信電力の差や、一方の受信機付近の干渉により、一方向の信頼性が低下することがあります。アドバタイズが 1 回届かなかっただけでは、ハードウェアの故障を示すものではありません。
 
-- **同じ設定**：両方のデバイスで同じ LoRa リージョンと無線設定を使用していることを確認します。
-- **双方向**：プライベートメッセージには、各デバイスが相手のアドバタイズを受信する必要があります。各デバイスからアドバタイズを送信してください。
-- **Ping**：**Ping** が利用可能な場合、Ping が成功すれば往復通信を確認できます。
+1. 両方の無線機で、周波数、帯域幅、拡散率、符号化率を一致させます。
+2. 開けた場所で近距離から、**ゼロホップアドバタイズ**を交互に送信します。両端で新しいアドバタイズが届いたか確認します。フラッドアドバタイズはリピーター経由で届くことがあるため、直接リンクの確認には使えません。
+3. 元の距離で繰り返します。一方の無線機だけがアドバタイズを受信できない場合は、アンテナを高くするか、その無線機を干渉源から離して再試行してください。
+4. プライベートメッセージを試す前に、両方の無線機が互いのアドバタイズを受信したことを確認します。**Ping** が利用できる場合、応答があれば往復通信を確認できます。
 
 ### 対応アンテナ
 
@@ -533,7 +554,7 @@ L1 Pro の交換用アンテナが必要な場合は、[こちら](https://www.s
 - [(V1) 3D プリント用参考ファイル](https://www.printables.com/model/1355571-wio-tracker-l1-pro-for-meshtastic-enclosure-casing)
 - [(V2 新型 4 方向ジョイスティック) 3D プリント用参考ファイル](https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/L1pro%203D%20Enclosure.zip)
 - [L1 エンクロージャー設計チャレンジ](https://www.hackster.io/contests/SeeedMeshtasticDeviceDesign2025/hardware_applications#challengeNav)
-- [外形図ファイル](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Wio%20Tracker%20L1%20outline.dxf)
+- [外形ファイル](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Wio%20Tracker%20L1%20outline.dxf)
 - [TELEC 認証](https://files.seeedstudio.com/Seeed_Certificate/documents_certificate/WioL1series-TELEC.pdf)
 - [FCC 認証](https://files.seeedstudio.com/products/SenseCAP/Wio-Tracker/Wio%20Tracker%20L1%20FCC%20Certification.pdf)
 - [CE 認証](http://files.seeedstudio.com/products/SenseCAP/Wio-Tracker/Wio%20Tracker%20L1%20CE%20Certification.pdf)

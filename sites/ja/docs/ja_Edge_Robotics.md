@@ -34,7 +34,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
   <section className="hero-panel">
     <div>
       <span className="eyebrow">Seeed Studio ロボティクス Wiki</span>
-      <h2>どこから始めればよいかわかりませんか？お持ちのロボットキットを選択してください</h2>
+      <h2>どこから始めればよいかわかりませんか？お持ちのロボットキットを選んでください</h2>
     </div>
   </section>
 
@@ -70,13 +70,14 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/ja/rebot_arm_b601_rs_grasping_demo/"><span className="step-index">1</span><div><b>reBot-RS による視覚把持</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_rs_python_visual_grasping/"><span className="step-index">2</span><div><b>reBot-RS のマルチバックエンド視覚把持</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_rs_camera_follow/"><span className="step-index">3</span><div><b>reBot-RS の手首追従</b></div></a>
-        <a className="step-card" href="/ja/rebot_arm_b601_rs_bimanual/"><span className="step-index">4</span><div><b>reBot-RS の両腕協調</b></div></a>
+        <a className="step-card" href="/ja/rebot_arm_b601_rs_bimanual/"><span className="step-index">4</span><div><b>reBot-RS の双腕協調</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_rs_ros2_integration/"><span className="step-index">5</span><div><b>reBot-RS と ROS2</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_rs_isaacsim/"><span className="step-index">6</span><div><b>reBot-RS と Isaac Sim</b></div></a>
-        <a className="step-card" href="/ja/rebot_arm_b601_rs_web_simulator_developer_guide/"><span className="step-index">7</span><div><b>reBot-RS ウェブ制御システム：実機ロボットと MuJoCo</b></div></a>
+        <a className="step-card" href="/ja/rebot_arm_b601_rs_web_simulator_developer_guide/"><span className="step-index">7</span><div><b>reBot-RS ウェブ制御システム：実機と MuJoCo</b></div></a>
         <a className="step-card" href="/ja/wrc_demo_tutorial/"><span className="step-index">8</span><div><b>reBot-RS と Agent Claw</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_rs_ping_pong/"><span className="step-index">9</span><div><b>reBot-RS の卓球</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_rs_parameter_identification/"><span className="step-index">10</span><div><b>reBot-RS のパラメーター同定と動力学制御</b></div></a>
+        <a className="step-card" href="/ja/rebot_arm_b601_rs_policyik/"><span className="step-index">11</span><div><b>PolicyIK を使用した reBot-RS の逆運動学</b></div></a>
       </div>
     </div>
     <div className="learning-group">
@@ -118,11 +119,13 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
       <div className="learning-steps">
         <a className="step-card" href="/ja/rebot_arm_b601_dm_grasping_demo/"><span className="step-index">1</span><div><b>reBot-DM の視覚把持</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_dm_ros2_integration/"><span className="step-index">2</span><div><b>reBot-DM と ROS2</b></div></a>
-        <a className="step-card" href="/ja/rebot_arm_b601_dm_bimanual/"><span className="step-index">3</span><div><b>reBot-DM の両腕協調</b></div></a>
+        <a className="step-card" href="/ja/rebot_arm_b601_dm_bimanual/"><span className="step-index">3</span><div><b>reBot-DM の双腕協調</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_dm_isaacsim/"><span className="step-index">4</span><div><b>reBot-DM と Isaac Sim</b></div></a>
-        <a className="step-card" href="/ja/rebot_arm_b601_dm_web_simulator_developer_guide/"><span className="step-index">5</span><div><b>reBot-DM ウェブ制御システム：実機ロボットと MuJoCo</b></div></a>
+        <a className="step-card" href="/ja/rebot_arm_b601_dm_web_simulator_developer_guide/"><span className="step-index">5</span><div><b>reBot-DM ウェブ制御システム：実機と MuJoCo</b></div></a>
         <a className="step-card" href="/ja/rebot_b601_dm_holoscan_gravity_compensation/"><span className="step-index">6</span><div><b>reBot-DM の Holoscan5 重力補償</b></div></a>
         <a className="step-card" href="/ja/rebot_arm_b601_dm_parameter_identification/"><span className="step-index">7</span><div><b>reBot-DM のパラメーター同定と動力学制御</b></div></a>
+        <a className="step-card" href="/ja/rebot_arm_b601_dm_policyik/"><span className="step-index">8</span><div><b>PolicyIK を使用した reBot-DM の逆運動学</b></div></a>
+        <a className="step-card" href="/ja/rebot_arm_b601_dm_ping_pong/"><span className="step-index">9</span><div><b>reBot-DM の卓球</b></div></a>
       </div>
     </div>
     <div className="learning-group">
@@ -190,7 +193,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
     <div className="learning-group">
       <h4>応用例</h4>
       <div className="learning-steps">
-        <a className="step-card" href="/ja/lerobot_double_arm_so_arm_training/"><span className="step-index">5</span><div><b>デュアルアーム SO-ARM の学習</b></div></a>
+        <a className="step-card" href="/ja/lerobot_double_arm_so_arm_training/"><span className="step-index">5</span><div><b>デュアルアーム SO-ARM のトレーニング</b></div></a>
         <a className="step-card" href="/ja/soarm101_xiao_microros_wireless_teleoperation/"><span className="step-index">6</span><div><b>SO-ARM のワイヤレス遠隔操作</b></div></a>
         <a className="step-card" href="/ja/soarm_amazinghand_teleop/"><span className="step-index">7</span><div><b>SO-ARM と Amazing Hand 多指ハンド</b></div></a>
         <a className="step-card" href="/ja/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and_deploy_on_jetson_thor/"><span className="step-index">8</span><div><b>SO101 と NVIDIA GR00T</b></div></a>
@@ -246,7 +249,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
   <div className="product-body">
     <div className="learning-steps">
     <a className="step-card" href="/ja/lerobot_lekiwi/"><span className="step-index">1</span><div><b>Lekiwi 移動シャーシ クイックスタート</b></div></a>
-    <a className="step-card" href="/ja/sound_follow_robot/"><span className="step-index">2</span><div><b>音声追従デモ</b></div></a>
+    <a className="step-card" href="/ja/sound_follow_robot/"><span className="step-index">2</span><div><b>音追従デモ</b></div></a>
   </div>
   </div>
 </details>
@@ -297,7 +300,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <span className="section-kicker">学習</span>
         <h2>コース</h2>
       </div>
-      <p>Seeed Robotics チームが執筆・公開した無料コースです。</p>
+      <p>Seeed Robotics チームが作成・公開した無料コースです。</p>
     </div>
     <div className="learning-steps">
       <a className="step-card" href="/ja/robotics/rebot_physical_ai_course_introduction/">
@@ -370,7 +373,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
     <div className="section-title-row">
       <div>
         <span className="section-kicker">アクチュエータ</span>
-        <h2>関節アクチュエータ &amp; モーター</h2>
+        <h2>関節アクチュエータとモーター</h2>
       </div>
       <p>モーターのデバッグ、通信プロトコル、関節のトラブルシューティングに役立ちます。</p>
     </div>
@@ -378,7 +381,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
       <div>
         <h4>reBot 関節モーター</h4>
         <a href="/ja/damiao_series/">Damiao DM43 シリーズ</a>
-        <a href="/ja/robstride_control/">RobStride 制御</a>
+        <a href="/ja/robstride_control/">RobStride の制御</a>
       </div>
       <div>
         <h4>その他の関節モーター</h4>
@@ -400,13 +403,13 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
     <div className="section-title-row">
       <div>
         <span className="section-kicker">センサー</span>
-        <h2>センサー &amp; 認識</h2>
+        <h2>センサーと認識</h2>
       </div>
-      <p>視覚による把持、SLAM、音声対話、ロボットの状態認識に役立ちます。</p>
+      <p>視覚を用いた把持、SLAM、音声対話、ロボットの状態認識に役立ちます。</p>
     </div>
     <div className="resource-columns">
       <div><h4>LiDAR</h4><a href="/ja/robosense_lidar/">RoboSense</a><a href="/ja/mid360/">Livox MID360</a><a href="/ja/a_loam/">A-LOAM アルゴリズム</a><a href="/ja/slamtec/">Slamtec シリーズ</a><h4>音声</h4><a href="/ja/respeaker_xvf3800_introduction/">reSpeaker XMOS XVF3800 4マイクアレイ</a><a href="/ja/respeaker_flex_introduction/">reSpeaker Flex 分離型4マイクアレイ</a><h4>IMU</h4><a href="/ja/hexfellow_y200/">HEXFELLOW Y200</a><a href="/ja/wheeltec_imu/">WHEELTEC IMU</a></div>
-      <div><h4>カメラ</h4><a href="/ja/orbbec_gemini2/">Orbbec Gemini 2</a><a href="/ja/orbbec_gemini305/">Orbbec Gemini 305</a><a href="/ja/orbbec_gemini_335lg/">Gemini 335Lg 深度カメラ</a><a href="/ja/orbbec_gemini336">Gemini 336 深度カメラ</a><a href="/ja/sensing_gmsl_cameras">SENSING GMSL2 カメラ</a><a href="/ja/ac1">RoboSense AC1</a><a href="/ja/orbbec_depth_camera_on_ros/">Orbbec と ROS</a><a href="/ja/orb_slam3_orbbec_gemini2/">ORB-SLAM3 と Gemini2</a><a href="/ja/csi_camera_on_ros/">Jetson 上の CSI カメラ</a><a href="/ja/pycuvslam_recomputer_robotics/">PyCuVSLAM</a></div>
+      <div><h4>カメラ</h4><a href="/ja/orbbec_gemini2/">Orbbec Gemini 2</a><a href="/ja/orbbec_gemini305/">Orbbec Gemini 305</a><a href="/ja/orbbec_gemini_335lg/">Gemini 335Lg 深度カメラ</a><a href="/ja/orbbec_gemini336">Gemini 336 深度カメラ</a><a href="/ja/sensing_gmsl_cameras">SENSING GMSL2 カメラ</a><a href="/ja/ac1">RoboSense AC1</a><a href="/ja/orbbec_depth_camera_on_ros/">Orbbec と ROS</a><a href="/ja/orb_slam3_orbbec_gemini2/">ORB-SLAM3 と Gemini2</a><a href="/ja/csi_camera_on_ros/">Jetson での CSI カメラ</a><a href="/ja/pycuvslam_recomputer_robotics/">PyCuVSLAM</a></div>
     </div>
   </section>
 
@@ -414,7 +417,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
     <div className="section-title-row">
       <div>
         <span className="section-kicker">ソフトウェア</span>
-        <h2>ソフトウェア &amp; ツール</h2>
+        <h2>ソフトウェアとツール</h2>
       </div>
       <p>セットアップ後は、ROS、Isaac、PX4、VLA に進みます。</p>
     </div>

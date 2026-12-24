@@ -1,6 +1,6 @@
 ---
-description: Comece a usar o SenseCAP Card Tracker T1000-E com o MeshCore. Guia para instalação do dispositivo, gravação de firmware e conexão do dispositivo.
-title: Comece a usar o MeshCore
+description: Primeiros passos com o SenseCAP Card Tracker T1000-E para Meshcore. Guia para instalação do dispositivo, gravação de firmware e conexão do dispositivo.
+title: Primeiros passos com MeshCore
 keywords:
   - Rastreador
 image: https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/DeviceSelection.webp
@@ -25,13 +25,13 @@ Conecte seu dispositivo ao computador com um cabo USB.
 Mantenha o cabo USB conectado durante a transmissão de dados, caso contrário, o dispositivo poderá ser danificado.
 :::
 
-Acesse o [gravador web do MeshCore](https://meshcore.io/flasher). 
+Acesse o [gravador web MeshCore](https://meshcore.io/flasher). 
 
 Escolha `Seeed Studio SenseCAP T1000-E` no grupo `Community Firmware`.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/DeviceSelection.png" alt="pir" width={800} height="auto" /></p>
 
-Escolha `Companion Bluetooth`. Dispositivos gravados com o firmware complementar Bluetooth podem ser conectados ao aplicativo. Se quiser gravar outro firmware, [clique aqui](https://docs.meshcore.io/) para consultar o tutorial.
+Escolha `Companion Bluetooth`. Dispositivos com o firmware complementar Bluetooth gravado podem ser conectados ao aplicativo. Se quiser gravar outro firmware, [clique aqui](https://docs.meshcore.io/) para consultar o tutorial.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/BluetoothCompanion.png" alt="pir" width={800} height="auto" /></p>
 
@@ -41,19 +41,19 @@ Clique em `Enter DFU Mode` e escolha a porta serial chamada "nRF xxx" ou "TinyUS
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/SerialSelection.png" alt="pir" width={800} height="auto" /></p>
 
-Se você clicou em `Erase Flash`, mas não houve resposta, clique novamente em `Enter DFU` e depois em `Erase Flash` para garantir que entrou no modo DFU.
+Se você clicou em `Erase Flash`, mas não houve resposta, clique novamente em `Enter DFU` e depois em `Erase Flash` para garantir que o modo DFU tenha sido ativado.
 
-Se aparecer "Flashing erase firmware:100%", o dispositivo foi apagado com sucesso.
+Se você vir "Flashing erase firmware:100%", a memória do dispositivo foi apagada com sucesso.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/FlashEraseSuccess.png" alt="pir" width={800} height="auto" /></p>
 
-#### Gravar o firmware
+#### Gravar firmware
 
 Clique em `Enter DFU Mode` e escolha a porta serial chamada "nRF xxx" ou "TinyUSB". Em seguida, clique em `Flash` e escolha a porta serial.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/SerialSelection.png" alt="pir" width={800} height="auto" /></p>
 
-Se você clicou em `Flash`, mas não houve resposta, clique novamente em `Enter DFU` e depois em `Flash` para garantir que entrou no modo DFU.
+Se você clicou em `Flash`, mas não houve resposta, clique novamente em `Enter DFU` e depois em `Flash` para garantir que o modo DFU tenha sido ativado.
 
 Quando a barra de progresso estiver completamente preenchida, a gravação estará concluída. Em seguida, o dispositivo será reiniciado automaticamente.
 
@@ -67,13 +67,13 @@ Conecte seu dispositivo ao computador com um cabo USB.
 Mantenha o cabo USB conectado durante a transmissão de dados, caso contrário, o dispositivo poderá ser danificado.
 :::
 
-Acesse o [gravador web do MeshCore](https://meshcore.io/flasher). 
+Acesse o [gravador web MeshCore](https://meshcore.io/flasher). 
 
 Escolha `Seeed Studio SenseCAP T1000-E` no grupo `Community Firmware`.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/DeviceSelection.png" alt="pir" width={800} height="auto" /></p>
 
-Escolha `Companion Bluetooth`. Dispositivos gravados com o firmware complementar Bluetooth podem ser conectados ao aplicativo. Se quiser gravar outro firmware, [clique aqui](https://docs.meshcore.io/) para consultar o tutorial.
+Escolha `Companion Bluetooth`. Dispositivos com o firmware complementar Bluetooth gravado podem ser conectados ao aplicativo. Se quiser gravar outro firmware, [clique aqui](https://docs.meshcore.io/) para consultar o tutorial.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/BluetoothCompanion.png" alt="pir" width={800} height="auto" /></p>
 
@@ -91,17 +91,17 @@ Para entrar no modo DFU, você precisa realizar essa operação rapidamente. Tal
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/dfu-mode2.gif" alt="pir" width={600} height="auto" /></p>
 
-Uma unidade chamada `T1000-E` aparecerá após 10 a 15 s. 
+Um disco chamado `T1000-E` aparecerá após 10 a 15 s. 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/T1000-EDriver.png" alt="pir" width={800} height="auto" /></p>
 
-Arraste o arquivo UF2 baixado para a unidade que apareceu.
+Arraste o arquivo UF2 baixado para o disco que apareceu.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/EraseDrag.png" alt="pir" width={800} height="auto" /></p>
 
-A unidade desaparecerá após a gravação do firmware. Nesse momento, não há firmware no dispositivo, portanto ele `NOT` será reiniciado automaticamente.
+O disco desaparecerá após a gravação bem-sucedida do firmware. Nesse momento, não há firmware no dispositivo, portanto ele `NOT` será reiniciado automaticamente.
 
-#### Gravar o firmware
+#### Gravar firmware
 
 Escolha a versão mais recente do firmware.
 
@@ -119,15 +119,15 @@ Para entrar no modo DFU, você precisa realizar essa operação rapidamente. Tal
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/dfu-mode2.gif" alt="pir" width={600} height="auto" /></p>
 
-Uma unidade chamada `T1000-E` aparecerá após 10 a 15 s. 
+Um disco chamado `T1000-E` aparecerá após 10 a 15 s. 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/T1000-EDriver.png" alt="pir" width={800} height="auto" /></p>
 
-Arraste o arquivo UF2 baixado para a unidade que apareceu.
+Arraste o arquivo UF2 baixado para o disco que apareceu.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/FirmwareDr.png" alt="pir" width={800} height="auto" /></p>
 
-A unidade desaparecerá após a gravação do firmware. O dispositivo será reiniciado automaticamente.
+O disco desaparecerá após a gravação bem-sucedida do firmware. O dispositivo será reiniciado automaticamente.
 
 ## Configuração
 
@@ -171,7 +171,7 @@ Se a conexão falhar, abra a lista de dispositivos Bluetooth do celular e seleci
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/meshcorewebblue2.png" alt="pir" width={600} height="auto" /></p>
 
-3. Na janela de Bluetooth do sistema, selecione seu dispositivo (por exemplo, Meshcore-xxxxxx) e clique em **Pair**.
+3. Na janela Bluetooth do sistema, selecione seu dispositivo (por exemplo, Meshcore-xxxxxx) e clique em **Pair**.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/meshcorewebblue3.png" alt="pir" width={600} height="auto" /></p>
 
@@ -200,7 +200,7 @@ Em seguida, reinicie o dispositivo, caso contrário, a configuração não entra
 |US|Estados Unidos|902.0 - 928.0|100|30|
 |EU_868|União Europeia 868 MHz|869.4 - 869.65|10|27|
 
-Agora que você definiu a região LoRa no dispositivo, pode continuar configurando qualquer [parâmetro LoRa](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md#5-general) conforme suas necessidades.
+Agora que você definiu a região LoRa no dispositivo, pode continuar configurando qualquer [parâmetro LoRa](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md#5-general) de acordo com suas necessidades.
 
 ### Configurar o GPS
 
@@ -221,15 +221,15 @@ Você pode acessar `Position Settings` no aplicativo para ativar o GPS.
 
 ## Transmissão de mensagens
 
-Se você tiver dois dispositivos compatíveis e não houver muitos usuários do MeshCore perto de você, grave o firmware BLE Companion em ambos para usar seus dispositivos para se comunicar com amigos e familiares próximos.
+Se você tiver dois dispositivos compatíveis e não houver muitos usuários do MeshCore perto de você, grave o firmware BLE Companion em ambos para usá-los na comunicação com amigos e familiares próximos.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/MeshcoreFramework.png" alt="pir" width={900} height="auto" /></p>
 
 ### Anúncio
 
-O MeshCore permite transmitir manualmente seu nome, sua posição e sua chave pública de criptografia, que também é assinada para evitar falsificações. Ao clicar no botão de anúncio, esses dados são transmitidos via LoRa. O MeshCore chama isso de anúncio. Há duas maneiras de anunciar: "salto zero" e "inundação".
+O MeshCore permite transmitir manualmente seu nome, sua posição e sua chave pública de criptografia, que também é assinada para evitar falsificação. Ao clicar no botão de anúncio, esses dados são transmitidos via LoRa. O MeshCore chama isso de anúncio. Há duas maneiras de anunciar: "zero salto" e "inundação".
 
-- **Salto zero** significa que seu anúncio é transmitido a todos que puderem recebê-lo, e só isso.
+- **Zero salto** significa que seu anúncio é transmitido a todos que puderem recebê-lo, sem retransmissão.
 - **Inundação** significa que ele é transmitido e depois retransmitido por todos os repetidores que o receberem.
 
 Você pode enviar um anúncio pelo aplicativo. Também pode enviá-lo diretamente na página de anúncios do dispositivo.
@@ -254,35 +254,43 @@ import TabItem from '@theme/TabItem';
 
  Pressione e segure o botão e, em seguida, conecte o cabo de carregamento.
 
+### Por que consigo receber os anúncios de outro nó quando ele não consegue receber os meus?
+
+Se você recebe regularmente os anúncios de outro nó, mas ele raramente recebe os seus, pode haver um **enlace assimétrico**. Diferenças na potência de transmissão ou interferência perto de um receptor podem tornar uma direção menos confiável. Um único anúncio perdido, por si só, não indica uma falha de hardware.
+
+1. Faça corresponder a frequência, a largura de banda, o fator de espalhamento e a taxa de codificação nos dois rádios.
+2. A curta distância e em uma área aberta, revezem-se no envio de um **anúncio zero-hop**. Verifique se há um novo anúncio em cada extremidade. Um anúncio flood pode viajar por repetidores e não confirma um enlace direto.
+3. Repita o teste na distância original. Se apenas um rádio deixar de receber anúncios, eleve as antenas ou afaste esse rádio de fontes de interferência e tente novamente.
+
 ## Solução de problemas
 
-### Falha na atualização de firmware / Recuperação OTA
+### Falha na atualização do firmware / Recuperação OTA
 
 Se o seu SenseCAP Card Tracker T1000-E parar de responder após uma atualização de firmware e o LED verde permanecer aceso continuamente, o dispositivo está preso no modo DFU. Tente o seguinte:
 
 1. Force uma reinicialização para sair do modo DFU: pressione e segure o botão e, em seguida, conecte o cabo de carregamento.
-2. Após a reinicialização, verifique se o dispositivo inicia normalmente. Caso contrário, entre no modo DFU manualmente — pressione e segure o botão do dispositivo e, em seguida, conecte o cabo de carregamento duas vezes **rapidamente**; isso pode exigir várias tentativas. Quando um disco chamado `T1000-E` aparecer, siga o guia de [Gravação de firmware](#gravação-de-firmware) para reinstalar o firmware de aplicativo apropriado.
-3. Se ainda não for possível recuperar o dispositivo e uma porta serial DFU estiver disponível, siga [Dispositivo inutilizado](#dispositivo-inutilizado) para gravar novamente o bootloader e, em seguida, reinstale o firmware de aplicativo.
+2. Após a reinicialização, verifique se o dispositivo inicia normalmente. Caso contrário, entre no modo DFU manualmente — pressione e segure o botão do dispositivo e, em seguida, conecte o cabo de carregamento duas vezes **rapidamente**; talvez sejam necessárias várias tentativas. Quando aparecer um disco chamado `T1000-E`, siga o guia de [Gravação de firmware](#gravação-de-firmware) para reinstalar o firmware de aplicativo apropriado.
+3. Se ainda não for possível recuperar o dispositivo e houver uma porta serial DFU disponível, siga as instruções em [Dispositivo inutilizado](#dispositivo-inutilizado) para gravar novamente o bootloader e, em seguida, reinstale o firmware de aplicativo.
 
 Se o dispositivo não conseguir entrar no modo DFU ou não for detectado pelo computador, entre em contato com o suporte técnico.
 
-### O dispositivo nunca liga
+### O dispositivo não liga
 
 - Carregue o dispositivo por 1 a 2 horas
 
 - Troque o cabo de carregamento
 
- - Se ainda não funcionar, pressione e segure o botão do dispositivo e, em seguida, conecte o cabo de carregamento. Verifique se um disco aparece no seu computador. Em caso afirmativo, [clique aqui](https://wiki.seeedstudio.com/pt-br/sensecap_t1000_e_meshcore/#gravar-o-bootloader) para reinstalar o bootloader.
+ - Se ainda não funcionar, pressione e segure o botão do dispositivo e, em seguida, conecte o cabo de carregamento. Verifique se um disco aparece no computador. Se aparecer, [clique aqui](https://wiki.seeedstudio.com/pt-br/sensecap_t1000_e_meshcore/#gravar-o-bootloader) para reinstalar o bootloader.
 
-### Dispositivo preso em um ciclo de reinicialização
+### Dispositivo preso em um ciclo de inicialização
 
 **Descrição:**
 
-O dispositivo reiniciará repetidamente, e a porta serial se conectará e desconectará repetidamente.
+O dispositivo reinicia repetidamente, e a porta serial conecta e desconecta repetidamente.
 
 **Solução:**
 
-- Etapa 1: Tente entrar no modo DFU manualmente: pressione e segure o botão do dispositivo e, em seguida, conecte o cabo de carregamento duas vezes **rapidamente**. O LED verde permanecerá aceso continuamente.
+- Etapa 1: Tente entrar no modo DFU manualmente: pressione e segure o botão do dispositivo e, em seguida, conecte o cabo de carregamento duas vezes **rapidamente**. O LED verde permanecerá aceso.
 
 :::note
 Para entrar no modo DFU, você precisa realizar essa operação rapidamente. Talvez seja necessário tentar várias vezes.
@@ -290,15 +298,31 @@ Para entrar no modo DFU, você precisa realizar essa operação rapidamente. Tal
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/dfu-mode2.gif" alt="pir" width={600} height="auto" /></p>
 
-- Etapa 2: Apagar a memória flash
+- Etapa 2: Apague a memória flash
 
-- Etapa 3: Gravar o firmware
+- Etapa 3: Grave o firmware
 
 ### Dispositivo inutilizado
 
 #### Descrição
 
-O dispositivo não responde, o LED não acende e não é possível pareá-lo com o aplicativo.
+O dispositivo não responde, nenhum LED acende e não é possível pareá-lo com o aplicativo.
+
+Se o dispositivo parar de responder após uma reinicialização, sem indicação de LED e sem que o computador detecte uma porta serial, a causa pode ser um problema conhecido no MeshCore v1.18.0. O dispositivo não inicia quando a lista de contatos excede sua capacidade e `Overwrite Oldest` está ativado. Esse problema foi corrigido na [v1.19.0](https://github.com/meshcore-dev/MeshCore/pull/3782). Para recuperar o dispositivo, primeiro entre no modo DFU manualmente: pressione e segure o botão, conecte o cabo de carregamento duas vezes rapidamente e continue segurando o botão até que o LED verde permaneça aceso.
+
+**Método 1: Atualizar o firmware**
+
+No [MeshCore Web Flasher](https://flasher.meshcore.io/), escolha `Seeed Studio SenseCAP T1000-E` e atualize o firmware `Companion Bluetooth` para a v1.19.0 ou posterior. Não use `Erase Flash` para preservar seus dados existentes sempre que possível.
+
+**Método 2: Apagar e gravar novamente**
+
+Se o dispositivo ainda não iniciar, entre novamente no modo DFU manualmente e clique em `Erase Flash` no Web Flasher. Após a conclusão da limpeza, entre novamente no modo DFU e instale o firmware `Companion Bluetooth` (v1.19.0 ou posterior).
+
+:::warning
+Apagar a memória flash pode excluir a identidade, os contatos e as configurações do dispositivo.
+:::
+
+Se ainda não for possível recuperar o dispositivo ou se o problema tiver começado por outro motivo, grave novamente o bootloader conforme descrito abaixo.
 
 **1) Se o dispositivo ainda conseguir entrar no modo DFU, tente gravar o bootloader**.
 
@@ -360,7 +384,7 @@ Este é o local de instalação:
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/location.png" alt="pir" width={600} height="auto" /></p>
 
-Talvez seja necessário adicionar o caminho manualmente. Copie o local de instalação mostrado na etapa anterior. Em seguida, adicione-o da seguinte maneira:
+Talvez seja necessário adicionar o caminho manualmente. Copie o local de instalação mostrado na etapa anterior. Em seguida, adicione-o conforme mostrado:
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/AddPath.png" alt="pir" width={1000} height="auto" /></p>
 
@@ -373,7 +397,7 @@ python3 -m pip install --user adafruit-nrfutil
 adafruit-nrfutil version
 ```
 
-Se `adafruit-nrfutil` não for reconhecido, adicione o diretório de scripts de usuário do Python (`bin` no seu diretório pessoal) ao seu PATH.
+Se `adafruit-nrfutil` não for reconhecido, adicione o diretório de scripts do usuário do Python (`bin` no seu diretório pessoal) ao PATH.
 
 </TabItem>
 
@@ -409,7 +433,7 @@ cd Adafruit_nRF52_nrfutil
 
 Observação: os comandos a seguir usam `python3`, mas, se você estiver no Windows, talvez precise alterá-lo para `python`, pois a instalação do Python 3.x no Windows ainda usa o nome python.exe
 
-Para instalar no espaço de usuário do seu diretório pessoal:
+Para instalar no espaço do usuário em seu diretório pessoal:
 
 ```
 pip3 install -r requirements.txt
@@ -430,7 +454,7 @@ sudo pip3 install -r requirements.txt
 sudo python3 setup.py install
 ```
 
-Para gerar um executável binário independente do utilitário (Windows e macOS), execute estes comandos:
+Para gerar um binário executável independente do utilitário (Windows e macOS), execute estes comandos:
 
 ```
 pip3 install pyinstaller
@@ -440,8 +464,8 @@ cd Adafruit_nRF52_nrfutil\nordicsemi
 pyinstaller __main__.py --onefile --clean --name adafruit-nrfutil
 ```
 
-Você encontrará o arquivo .exe em `Adafruit_nRF52_nrfutil\nordicsemi\dist\adafruit-nrfutil` (com `.exe` se estiver no Windows).
-Copie-o ou mova-o para outro local de sua preferência, como um diretório no seu %PATH%.
+Você encontrará o executável em `Adafruit_nRF52_nrfutil\nordicsemi\dist\adafruit-nrfutil` (com `.exe` se estiver no Windows).
+Copie-o ou mova-o para outro local de sua preferência, como um diretório em seu %PATH%.
 
 </TabItem>
 </Tabs>
@@ -458,20 +482,20 @@ Para usuários do Mac, por exemplo:
 
 **Etapa 3: Grave o bootloader**
 
-No terminal ou prompt de comando, navegue até o diretório onde você baixou o pacote zip do bootloader e execute o comando a seguir, substituindo pela porta correta do seu dispositivo:
+No terminal ou prompt de comando, navegue até o diretório onde você baixou o pacote ZIP do bootloader e execute o comando a seguir, substituindo pela porta correta do seu dispositivo:
 
 - **Para Windows**:
 
 ```
 adafruit-nrfutil --verbose dfu serial --package t1000_e_bootloader-0.9.1-5-g488711a_s140_7.3.0.zip -p COMxx -b 115200 --singlebank --touch 1200
 ```
-Altere COMXX para o número da sua porta COM. Por exemplo, se o dispositivo estiver na porta com6, altere o comando para:
+Altere COMXX para o número da sua porta COM. Por exemplo, se o dispositivo estiver na porta COM6, altere o comando para:
 
 `adafruit-nrfutil --verbose dfu serial --package t1000_e_bootloader-0.9.1-5-g488711a_s140_7.3.0.zip -p **COM6** -b 115200 --singlebank --touch 1200`
 
- Alguns dispositivos alteram o número da porta após a execução desse comando. Portanto, se a instalação falhar, verifique o número da porta novamente.
+ Alguns dispositivos mudam o número da porta após a execução desse comando. Portanto, se a instalação falhar, verifique o número da porta novamente.
 
-- **Para outros sistemas**:
+- **Para os demais**:
 
 ```
 adafruit-nrfutil --verbose dfu serial --package t1000_e_bootloader-0.9.1-5-g488711a_s140_7.3.0.zip -p /dev/cu.usbmodemXXXX -b 115200 --singlebank --touch 1200
@@ -479,7 +503,7 @@ adafruit-nrfutil --verbose dfu serial --package t1000_e_bootloader-0.9.1-5-g4887
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/flash-success.png" alt="pir" width={800} height="auto" /></p>
 
-Após concluir as etapas acima, [clique aqui](https://wiki.seeedstudio.com/pt-br/sensecap_t1000_e_meshcore/#gravação-de-firmware) para gravar o firmware de aplicativo.
+Após concluir as etapas acima, [clique aqui](https://wiki.seeedstudio.com/pt-br/sensecap_t1000_e_meshcore/#gravação-do-firmware) para gravar o firmware do aplicativo.
 
 **2) O dispositivo não consegue entrar no modo DFU, mas a porta serial pode ser detectada**.
 
@@ -488,13 +512,13 @@ Após concluir as etapas acima, [clique aqui](https://wiki.seeedstudio.com/pt-br
 - Defina a taxa de transmissão como `1200`.
 
 - Conecte o dispositivo.
-   A luz piscará brevemente quando você conectá-lo. Continue tentando até que a luz permaneça acesa, o que significa que o dispositivo voltou ao modo DFU. Em seguida, grave o [bootloader](https://wiki.seeedstudio.com/pt-br/sensecap_t1000_e_meshcore/#gravar-o-bootloader)-> [Apague a memória flash](https://wiki.seeedstudio.com/pt-br/sensecap_t1000_e_meshcore/#apagar-flash) -> [grave o firmware](https://wiki.seeedstudio.com/pt-br/sensecap_t1000_e_meshcore/#gravar-firmware)
+   A luz piscará brevemente quando você conectá-lo. Continue tentando até que a luz permaneça acesa, o que significa que o dispositivo pode voltar ao modo DFU. Em seguida, grave o [bootloader](https://wiki.seeedstudio.com/pt-br/sensecap_t1000_e_meshcore/#gravar-o-bootloader)-> [Apague a memória flash](https://wiki.seeedstudio.com/pt-br/sensecap_t1000_e_meshcore/#apagar-flash) -> [grave o firmware](https://wiki.seeedstudio.com/pt-br/sensecap_t1000_e_meshcore/#gravar-firmware)
 
-**3) O dispositivo não entra no modo DFU e nenhuma porta serial é exibida**
+**3) O dispositivo não consegue entrar no modo DFU e nenhuma porta serial é exibida**
 
-- Mantenha pressionado o botão do dispositivo e conecte o cabo de carregamento. Quando uma unidade aparecer no computador, a porta serial poderá ser exibida.
+- Pressione e segure o botão do dispositivo e conecte o cabo de carregamento. Quando uma unidade aparecer no computador, a porta serial poderá ser exibida.
 
-- Se ainda não funcionar, desconecte o cabo de carregamento e deixe o dispositivo por alguns dias até que a bateria esteja completamente descarregada. Em seguida, conecte o cabo de carregamento e tente emparelhá-lo novamente.
+- Se ainda não funcionar, desconecte o cabo de carregamento e deixe o dispositivo por alguns dias até que a bateria esteja completamente descarregada. Em seguida, conecte o cabo de carregamento e tente pareá-lo novamente.
 
 **4) Se nenhuma das etapas acima funcionar, entre em contato com o suporte técnico: support@sensecapmx.com**
 
@@ -504,7 +528,7 @@ Após concluir as etapas acima, [clique aqui](https://wiki.seeedstudio.com/pt-br
 
  <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/no-dfu-device.png" alt="pir" width={500} height="auto" /></p>
 
- Verifique se o dispositivo está no modo DFU. A luz verde permanecerá acesa quando o dispositivo estiver no modo DFU.
+ Verifique se o dispositivo está no modo DFU. A luz verde permanecerá acesa quando o dispositivo estiver nesse modo.
 
 - **Não é possível abrir a porta serial**
 
@@ -516,21 +540,21 @@ Após concluir as etapas acima, [clique aqui](https://wiki.seeedstudio.com/pt-br
 
  #### Descrição
 
- - Depois de ligado, o dispositivo desliga ou reinicia automaticamente após algum tempo. 
+ - Após ser ligado, o dispositivo desliga ou reinicia automaticamente depois de algum tempo. 
  - O registro da porta serial funcionou por algum tempo e depois parou.
 
- Isso pode ser causado pela reinicialização ou pelo desligamento manual e forçado do dispositivo enquanto ele está nos seguintes estados: sem ter concluído o processo de transmissão de mensagens, sendo configurado......
+ Isso pode ser causado pela reinicialização ou pelo desligamento manual e forçado do dispositivo enquanto ele está nos seguintes estados: sem concluir o processo de transmissão de mensagens, sendo configurado......
 
  #### Solução de problemas
 
 Execute um [apagamento da memória flash](https://wiki.seeedstudio.com/pt-br/sensecap_t1000_e_meshcore/#apagar-flash). 
 
  ### Restauração de fábrica
-Se quiser restaurar as configurações padrão, você pode fazer uma restauração de fábrica. Há dois métodos para fazer isso.
+Se quiser restaurar as configurações padrão, você pode fazer uma restauração de fábrica. Há dois métodos para isso.
 
 - [Apague a memória flash](https://wiki.seeedstudio.com/pt-br/sensecap_t1000_e_meshcore/#apagar-flash) do dispositivo. Em seguida, grave novamente o firmware mais recente.
 
-- Clique no botão `Factory Reset` no aplicativo. O dispositivo reiniciará automaticamente com a configuração de fábrica. 
+- Clique no botão `Factory Reset` no aplicativo. O dispositivo será reiniciado automaticamente com a configuração de fábrica. 
   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/Reset.png" alt="pir" width={400} height="auto" /></p>
 
 ### Qualidade do sinal
@@ -539,17 +563,17 @@ Se quiser restaurar as configurações padrão, você pode fazer uma restauraç�
 
   - **RSSI** é determinado conjuntamente pelo dispositivo e pelo ambiente ao seu redor. Um dispositivo em condições normais geralmente opera acima de -110 dBm. Um dispositivo com RSSI inferior a -115 dBm é considerado como tendo desempenho ruim. 
 
-      Para obter o melhor sinal, use o dispositivo em uma área aberta, sem obstruções e com o mínimo de interferência.
+      Para obter a melhor qualidade de sinal, use o dispositivo em uma área aberta, sem obstruções e com o mínimo de interferência.
 
 ### Por que um nó não consegue receber minhas mensagens?
 
 Um resultado em apenas uma direção não comprova, por si só, uma falha de hardware. Verifique o seguinte:
 
 - **Mesmas configurações**: ambos os dispositivos usam a mesma região LoRa e as mesmas configurações de rádio.
-- **Ambas as direções**: as mensagens privadas exigem que cada dispositivo receba o anúncio do outro. Envie um anúncio de cada dispositivo.
+- **Ambas as direções**: mensagens privadas exigem que cada dispositivo receba o anúncio do outro. Envie um anúncio de cada dispositivo.
 - **Ping**: se o **Ping** estiver disponível, um Ping bem-sucedido confirma a comunicação de ida e volta.
 
-### Definição dos pinos de contato
+### Definição dos pinos Pogo
 
   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/PogoPin4.png" alt="pir" width={900} height="auto" /></p>
 

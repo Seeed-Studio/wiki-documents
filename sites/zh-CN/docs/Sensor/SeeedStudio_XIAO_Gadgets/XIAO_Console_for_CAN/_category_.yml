@@ -1,0 +1,5 @@
+position: 1.5 # float position is supported
+label: '适用于 CAN 的 XIAO 控制台'
+collapsible: true # make the category collapsible
+collapsed: true # keep the category open by default
+className: xiao_console_for_can

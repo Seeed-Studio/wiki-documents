@@ -332,6 +332,24 @@ For example, the device ID of the device below would be `A0D4`
 
  :::
 
+### Device appears bricked
+
+If the device stops responding after a reboot, with no LED indication and no serial port detected by your computer, the cause may be a known issue in MeshCore v1.18.0. The device fails to start when the contact list exceeds its capacity and `Overwrite Oldest` is enabled. This issue has been fixed in [v1.19.0](https://github.com/meshcore-dev/MeshCore/pull/3782). To recover the device, enter DFU mode manually first: press and hold the button, connect the device to your computer with a USB cable, and keep holding the button until the white LED stays on.
+
+**Method 1: Update the firmware**
+
+In the [MeshCore Web Flasher](https://flasher.meshcore.io/), choose `Seeed Studio SenseCAP MeshTracker X1` and update the `Companion Bluetooth` firmware to v1.19.0 or later. Skip `Erase Flash` so that your existing data is kept where possible.
+
+**Method 2: Erase and reflash**
+
+If the device still fails to start, enter DFU mode manually again, then click `Erase Flash` in the Web Flasher. After the erase is complete, enter DFU mode again and install the `Companion Bluetooth` firmware (v1.19.0 or later).
+
+:::warning
+Erasing the flash may delete your device identity, contacts, and settings.
+:::
+
+If the device still cannot be recovered, please contact [technical support](#tech-support--product-discussion).
+
 ### Why am I not receiving messages?
 
 If your device seems connected but you are not receiving messages, check the following in order:
@@ -339,7 +357,15 @@ If your device seems connected but you are not receiving messages, check the fol
 1. **Same channel**: Make sure both devices have selected the same channel (for group channels, the channel name and preshared key must match exactly).
 2. **Same LoRa region / frequency**: Both devices must be set to the same region, and therefore the same frequency. See [Configure the LoRa](#configure-the-lora).
 3. **Within range**: MeshCore uses line-of-sight friendly LoRa transmission. Outdoor open areas reach much farther than indoors; walls, buildings and terrain significantly reduce range. Move both devices to an open location and try again.
-4. **Radio conditions**: Check the signal quality reports on both devices, see [Signal Quality](#signal-quality). If the signal is poor, increase the distance to the nearest node or add a repeater between the two ends.
+4. **Radio conditions**: Check the signal quality reports on both devices, see [Signal Quality](#signal-quality). If the signal is weak, move the nodes closer together or add a repeater between them.
+
+### Why can I receive another node's adverts when it can't receive mine?
+
+If you regularly receive another node's adverts but it rarely receives yours, you may have an **asymmetric link**. Differences in transmit power or interference near one receiver can make one direction less reliable. One missed advert alone does not indicate a hardware fault.
+
+1. Match the frequency, bandwidth, spreading factor and coding rate on both radios.
+2. At short range in an open area, take turns sending a **zero-hop advert**. Check for a new advert at each end. A flood advert can travel through repeaters and cannot confirm a direct link.
+3. Repeat at the original distance. If only one radio misses adverts, raise the antennas or move that radio away from sources of interference and try again.
 
 ## Troubleshooting
 

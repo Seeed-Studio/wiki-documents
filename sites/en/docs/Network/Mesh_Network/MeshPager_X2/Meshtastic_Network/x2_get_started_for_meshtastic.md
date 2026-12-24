@@ -1014,6 +1014,14 @@ The node's public key changes, so other nodes must learn its new information. Re
 
 Check both values together with actual message delivery. A single SNR or RSSI reading does not establish that a device is faulty. To improve the link, use an antenna matched to the operating band, check its connection, and move to a higher, open location away from obstructions and interference.
 
+### Why do messages get through in only one direction?
+
+If you regularly receive messages from another node but your replies rarely reach it, you may have an **asymmetric link**. For example, a high-power node may reach you even when your reply is too weak for it to pick up. Interference near that node can also mask your reply. One missed message alone does not indicate a hardware fault.
+
+1. Check that both radios use the same region, modem preset and frequency slot. For a channel test, match the channel name and key.
+2. In an open area at short range, take turns sending a few numbered messages on that channel. Check which numbers actually arrived at each end. A broadcast acknowledgment may just mean another node relayed the message.
+3. Repeat at the original distance. If only one direction becomes unreliable, raise the antennas or move the receiving node away from nearby transmitters and try again.
+
 ### The Computer Cannot Find X2 or Connect to Its Serial Port
 
 1. Use a USB **data** cable and check the computer's port list before and after connecting X2. A charging screen alone does not confirm a USB data connection.
