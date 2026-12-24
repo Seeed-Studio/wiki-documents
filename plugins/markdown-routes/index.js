@@ -207,8 +207,14 @@ module.exports = function seeedMarkdownRoutesPlugin(context) {
         emittedByPermalink,
       });
       if (llmsStats) {
+        const parts = [
+          llmsStats.xiaoCount > 0 ? `llms-xiao.txt (${llmsStats.xiaoCount})` : '',
+          llmsStats.groveCount > 0 ? `llms-grove.txt (${llmsStats.groveCount})` : '',
+          llmsStats.displaysCount > 0 ? `llms-displays.txt (${llmsStats.displaysCount})` : '',
+          llmsStats.mcuSensorsCount > 0 ? `llms-mcu-sensors.txt (${llmsStats.mcuSensorsCount})` : '',
+        ].filter(Boolean);
         console.log(
-          `[markdown-routes] Generated llms.txt (${(llmsStats.rootBytes / 1024).toFixed(1)} KiB) and llms-xiao.txt (${(llmsStats.xiaoBytes / 1024).toFixed(1)} KiB) covering ${llmsStats.xiaoCount} docs`,
+          `[markdown-routes] Generated llms.txt (${(llmsStats.rootBytes / 1024).toFixed(1)} KiB) and ${parts.join(', ')} covering ${llmsStats.totalCount} docs`,
         );
       }
     },

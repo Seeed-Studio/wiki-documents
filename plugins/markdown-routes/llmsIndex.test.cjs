@@ -145,3 +145,118 @@ test('generateLlmsIndexes groups docs from sidebar, sweeps FAQ and optional item
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('resolveDocSummary rejects generic intro text and extracts extended spec table fields', () => {
+  const summary = resolveDocSummary(
+    {
+      title: 'Grove - Temperature Sensor',
+      description: 'This article will guide you to quickly get started with Grove sensor.',
+    },
+    [
+      '# Grove - Temperature Sensor',
+      '',
+      '| Parameter | Value |',
+      '| --- | --- |',
+      '| Operating Voltage | 3.3V / 5V |',
+      '| Interface | Analog |',
+      '| IC | NTC Thermistor |',
+    ].join('\n'),
+    { preferSpec: true },
+  );
+  assert.equal(summary, 'NTC Thermistor; Analog; 3.3V / 5V');
+});
+
+test('generateLlmsIndexes partitions 4 product-line sub-indexes with zero cross-index duplicates', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'llms-multi-test-'));
+  try {
+    const fixtures = [
+      { id: 'Sensor/SeeedStudio_XIAO/intro', title: 'XIAO Intro', desc: 'XIAO family overview.', permalink: '/xiao_intro', source: '@site/docs/Sensor/SeeedStudio_XIAO/intro.md', body: '# XIAO Intro' },
+      { id: 'Sensor/Grove/Grove_System', title: 'Grove Ecosystem', desc: 'Grove 4-pin ecosystem guide.', permalink: '/Grove_System', source: '@site/docs/Sensor/Grove/Grove_System.md', body: '# Grove Ecosystem' },
+      { id: 'Sensor/Grove/Grove_Sensors/Temp', title: 'Temp Sensor', desc: '', permalink: '/grove_temp', source: '@site/docs/Sensor/Grove/Grove_Sensors/Temp.md', body: '# Temp Sensor\n\n| Item | Val |\n| --- | --- |\n| Operating Voltage | 3.3V / 5V |\n| Interface | I2C |' },
+      { id: 'Sensor/ePaper_Displays/reTerminal_E10xx/reterminal_e10xx_main_page', title: 'reTerminal E Series', desc: 'E1001-E1004 overview.', permalink: '/reterminal_e', source: '@site/docs/Sensor/ePaper_Displays/reTerminal_E10xx/reterminal_e10xx_main_page.md', body: '# reTerminal E Series' },
+      { id: 'Sensor/LCD_Displays/reTerminal_D10xx/reterminal_D10xx_main_page', title: 'reTerminal D Series', desc: 'D1001 overview.', permalink: '/reterminal_d', source: '@site/docs/Sensor/LCD_Displays/reTerminal_D10xx/reterminal_D10xx_main_page.md', body: '# reTerminal D Series' },
+      { id: 'Sensor/LCD_Displays/SenseCAP_Indicator/Introduction', title: 'Get Started with SenseCAP Indicator', desc: 'Dual ESP32-S3 and RP2040 4-inch touch terminal.', permalink: '/indicator_intro', source: '@site/docs/Sensor/LCD_Displays/SenseCAP_Indicator/Introduction.md', body: '# SenseCAP Indicator' },
+      { id: 'Sensor/LCD_Displays/SenseCAP_Indicator/Development_Tutorial/Develop_with_ESP32S3/BLE', title: 'BLE', desc: 'BLE GATT examples on ESP32-S3.', permalink: '/indicator_ble', source: '@site/docs/Sensor/LCD_Displays/SenseCAP_Indicator/Development_Tutorial/Develop_with_ESP32S3/BLE.md', body: '# BLE' },
+      { id: 'Sensor/Wio_Terminal/Wio_Terminal_Intro', title: 'Wio Terminal Guide', desc: 'ATSAMD51 + RTL8720DN dev kit.', permalink: '/wio_intro', source: '@site/docs/Sensor/Wio_Terminal/Wio_Terminal_Intro.md', body: '# Wio Terminal Guide' },
+      { id: 'Sensor/IOT_Button_for_ESPHOME/getting_started_with_iot_button', title: 'Getting Started with IoT Button', desc: 'ESP32-C6 Wi-Fi and Zigbee button.', permalink: '/iot_btn', source: '@site/docs/Sensor/IOT_Button_for_ESPHOME/getting_started_with_iot_button.md', body: '# IoT Button' },
+    ];
+
+    const emittedByPermalink = new Map();
+    for (const f of fixtures) {
+      const slug = f.permalink.slice(1);
+      const mdPath = path.join(tmpDir, `${slug}.md`);
+      fs.writeFileSync(mdPath, `${f.body}\n`, 'utf8');
+      emittedByPermalink.set(f.permalink, {
+        markdownPath: mdPath,
+        mdUrl: `https://wiki.seeedstudio.com/${slug}.md`,
+      });
+    }
+
+    const loadedVersion = {
+      docs: fixtures.map((f) => ({
+        id: f.id,
+        title: f.title,
+        description: f.desc,
+        permalink: f.permalink,
+        source: f.source,
+      })),
+      sidebars: {
+        ProductSidebar: [
+          { type: 'category', label: 'XIAO', link: { type: 'doc', id: 'Sensor/SeeedStudio_XIAO/intro' }, items: [] },
+          {
+            type: 'category',
+            label: 'Grove',
+            link: { type: 'doc', id: 'Sensor/Grove/Grove_System' },
+            items: [
+              {
+                type: 'category',
+                label: 'Grove Sensor',
+                items: [
+                  { type: 'category', label: 'Temp & Humi', items: [{ type: 'doc', id: 'Sensor/Grove/Grove_Sensors/Temp' }] },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    };
+
+    const stats = generateLlmsIndexes({
+      siteConfig: { url: 'https://wiki.seeedstudio.com' },
+      outDir: tmpDir,
+      loadedVersion,
+      emittedByPermalink,
+    });
+
+    assert.equal(stats.totalCount, fixtures.length);
+    assert.equal(stats.xiaoCount, 1);
+    assert.equal(stats.groveCount, 2);
+    assert.equal(stats.displaysCount, 4);
+    assert.equal(stats.mcuSensorsCount, 2);
+
+    const rootTxt = fs.readFileSync(path.join(tmpDir, 'llms.txt'), 'utf8');
+    assert.ok(rootTxt.includes('/llms-xiao.txt'));
+    assert.ok(rootTxt.includes('/llms-grove.txt'));
+    assert.ok(rootTxt.includes('/llms-displays.txt'));
+    assert.ok(rootTxt.includes('/llms-mcu-sensors.txt'));
+
+    const displaysTxt = fs.readFileSync(path.join(tmpDir, 'llms-displays.txt'), 'utf8');
+    assert.ok(displaysTxt.includes('[BLE (SenseCAP Indicator - ESP32-S3)](https://wiki.seeedstudio.com/indicator_ble.md)'));
+    assert.ok(displaysTxt.includes('## SenseCAP Indicator'));
+    assert.ok(displaysTxt.includes('## reTerminal E Series ePaper Terminals'));
+    assert.ok(displaysTxt.includes('## reTerminal D Series Multimedia Terminals'));
+
+    const allSubLinks = new Set();
+    for (const file of ['llms-xiao.txt', 'llms-grove.txt', 'llms-displays.txt', 'llms-mcu-sensors.txt']) {
+      const txt = fs.readFileSync(path.join(tmpDir, file), 'utf8');
+      const matches = txt.match(/https:\/\/wiki\.seeedstudio\.com\/[^)]+\.md/g) || [];
+      for (const m of matches) {
+        assert.ok(!allSubLinks.has(m), `Duplicate link across sub-indexes: ${m}`);
+        allSubLinks.add(m);
+      }
+    }
+    assert.equal(allSubLinks.size, fixtures.length);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
