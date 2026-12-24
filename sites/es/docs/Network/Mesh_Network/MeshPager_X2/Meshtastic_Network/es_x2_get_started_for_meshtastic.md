@@ -1014,6 +1014,14 @@ La clave pública del nodo cambia, por lo que los demás nodos deben obtener su 
 
 Comprueba ambos valores junto con la entrega real de mensajes. Una sola lectura de SNR o RSSI no demuestra que un dispositivo esté defectuoso. Para mejorar el enlace, usa una antena adecuada para la banda de funcionamiento, comprueba su conexión y desplázate a un lugar elevado y despejado, lejos de obstáculos e interferencias.
 
+### ¿Por qué los mensajes llegan solo en una dirección?
+
+Si recibes con regularidad mensajes de otro nodo, pero tus respuestas rara vez le llegan, es posible que tengas un **enlace asimétrico**. Por ejemplo, un nodo de alta potencia puede alcanzarte aunque tu respuesta sea demasiado débil para que él la reciba. La interferencia cerca de ese nodo también puede enmascarar tu respuesta. Un solo mensaje perdido no indica por sí solo un fallo de hardware.
+
+1. Comprueba que ambas radios usen la misma región, la misma configuración predefinida del módem y la misma ranura de frecuencia. Para una prueba de canal, haz coincidir el nombre y la clave del canal.
+2. En un área abierta y a corta distancia, envía por turnos unos cuantos mensajes numerados por ese canal. Comprueba qué números llegaron realmente a cada extremo. Un acuse de recibo de difusión puede significar simplemente que otro nodo retransmitió el mensaje.
+3. Repite la prueba a la distancia original. Si solo una dirección se vuelve poco fiable, eleva las antenas o aleja el nodo receptor de los transmisores cercanos e inténtalo de nuevo.
+
 ### El ordenador no encuentra X2 o no puede conectarse a su puerto serie
 
 1. Usa un cable USB de **datos** y comprueba la lista de puertos del ordenador antes y después de conectar X2. Una pantalla de carga por sí sola no confirma una conexión de datos USB.

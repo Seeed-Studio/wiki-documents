@@ -741,6 +741,14 @@ Después de regenerar la clave, actualiza la entrada del nodo afectado en los de
 
 Compara la entrega de paquetes, la SNR y el RSSI usando la misma configuración predefinida del módem, en lugar de considerar un único umbral como prueba de éxito o fallo. Para mejorar la recepción, utiliza una antena correctamente adaptada en un lugar abierto, alejado de obstáculos e interferencias.
 
+### ¿Por qué otros nodos pueden oír mi radio de 1 W cuando yo no puedo oírlos?
+
+Un nodo de menor potencia puede recibir tu transmisión de 1 W aunque su respuesta sea demasiado débil para que tu radio la decodifique. Esto es un **enlace asimétrico**. Una mayor potencia de transmisión puede ampliar tu alcance de salida sin mejorar la sensibilidad de tu receptor. La interferencia cerca de tu receptor también puede enmascarar la respuesta.
+
+1. Comprueba que ambas radios usen la misma región, la misma configuración predefinida del módem y la misma ranura de frecuencia. Para una prueba de canal, haz coincidir el nombre y la clave del canal.
+2. En un área abierta y a corta distancia, envía por turnos unos cuantos mensajes numerados por ese canal. Comprueba qué números llegaron realmente a cada extremo. Un acuse de recibo de difusión puede significar simplemente que otro nodo retransmitió el mensaje.
+3. Repite la prueba a la distancia original. Si solo una dirección se vuelve poco fiable, eleva las antenas o aleja el nodo receptor de los transmisores cercanos e inténtalo de nuevo.
+
 ### Antena compatible
 
 Utiliza una antena LoRa que coincida con la frecuencia de funcionamiento y admita una potencia de entrada de RF de al menos 1 W.

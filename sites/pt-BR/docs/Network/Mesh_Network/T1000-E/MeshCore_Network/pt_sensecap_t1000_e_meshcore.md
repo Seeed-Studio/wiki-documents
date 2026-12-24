@@ -254,6 +254,14 @@ import TabItem from '@theme/TabItem';
 
  Pressione e segure o botão e, em seguida, conecte o cabo de carregamento.
 
+### Por que consigo receber os anúncios de outro nó quando ele não consegue receber os meus?
+
+Se você recebe regularmente os anúncios de outro nó, mas ele raramente recebe os seus, pode haver um **enlace assimétrico**. Diferenças na potência de transmissão ou interferência perto de um receptor podem tornar uma direção menos confiável. Um único anúncio perdido, por si só, não indica uma falha de hardware.
+
+1. Faça corresponder a frequência, a largura de banda, o fator de espalhamento e a taxa de codificação nos dois rádios.
+2. A curta distância e em uma área aberta, revezem-se no envio de um **anúncio zero-hop**. Verifique se há um novo anúncio em cada extremidade. Um anúncio flood pode viajar por repetidores e não confirma um enlace direto.
+3. Repita o teste na distância original. Se apenas um rádio deixar de receber anúncios, eleve as antenas ou afaste esse rádio de fontes de interferência e tente novamente.
+
 ## Solução de problemas
 
 ### Falha na atualização do firmware / Recuperação OTA

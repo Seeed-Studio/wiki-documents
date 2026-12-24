@@ -537,11 +537,12 @@ Se quiser restaurar as configurações padrão, você pode fazer uma restauraç�
 
 ### Por que um nó não consegue receber minhas mensagens?
 
-Um resultado em apenas uma direção não comprova, por si só, uma falha de hardware. Verifique o seguinte:
+Se você recebe regularmente os anúncios de outro nó, mas ele raramente recebe os seus, pode haver um **enlace assimétrico**. Diferenças na potência de transmissão ou interferência perto de um receptor podem tornar uma direção menos confiável. Um único anúncio perdido, por si só, não indica uma falha de hardware.
 
-- **Mesmas configurações**: ambos os dispositivos usam a mesma região LoRa e as mesmas configurações de rádio.
-- **Ambas as direções**: mensagens privadas exigem que cada dispositivo receba o anúncio do outro. Envie um anúncio de cada dispositivo.
-- **Ping**: se o **Ping** estiver disponível, um ping bem-sucedido confirma a comunicação de ida e volta.
+1. Faça corresponder a frequência, a largura de banda, o fator de espalhamento e a taxa de codificação nos dois rádios.
+2. A curta distância e em uma área aberta, revezem-se no envio de um **anúncio zero-hop**. Verifique se há um novo anúncio em cada extremidade. Um anúncio flood pode viajar por repetidores e não confirma um enlace direto.
+3. Repita o teste na distância original. Se apenas um rádio deixar de receber anúncios, eleve as antenas ou afaste esse rádio de fontes de interferência e tente novamente.
+4. Antes de tentar uma mensagem privada, confirme que os dois rádios receberam os anúncios um do outro. Se o **Ping** estiver disponível, uma resposta confirma a comunicação de ida e volta.
 
 ### Antena compatível
 
