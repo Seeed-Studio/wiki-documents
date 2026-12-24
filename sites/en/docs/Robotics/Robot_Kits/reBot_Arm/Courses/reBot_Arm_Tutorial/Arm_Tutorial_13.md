@@ -24,24 +24,21 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_13/
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 3 · Chapter 13 · Practice</span>
-    <h2>13. Camera Configuration and LeRobot Data Collection</h2>
-    <p>
-      Chapter 13 of the Seeed Physical AI Beginner's Course — single vs dual camera setup,
-      finding camera device names, image/action synchronization, creating a dataset, recording and
-      re-recording, visualization, and supplementing or deleting data.
-    </p>
+    <span className="eyebrow">Stage 3 · Chapter 13</span>
+    <h1>Camera Configuration and LeRobot Data Collection</h1>
+    <p>Choose a camera layout, identify the devices, record episodes, and check the results in playback.</p>
     <div className="hero-actions">
-      <a href="#camera-setup">Cameras</a>
-      <a href="#sync">Sync</a>
+      <a href="#overview">Chapter overview</a>
       <a href="#create-dataset">Dataset</a>
     </div>
   </div>
 </section>
+
+<a id="overview"></a>
 
 <div className="sensecraft-banner">
   <div className="sensecraft-banner__copy">
@@ -61,13 +58,9 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-## 13.1 Single-Camera vs. Dual-Camera Setup
+<a id="camera-setup"></a>
 
-<section id="camera-setup" className="section-card">
-  <div className="section-title">
-    <span>Setup</span>
-    <h2>13.1 Single-Camera vs. Dual-Camera Setup</h2>
-  </div>
+## 13.1 Single-Camera vs. Dual-Camera Setup
 
 - **Single-camera setup:** only the overhead camera connected. Good for a first pipeline run and environment verification — one fewer camera means one fewer variable when debugging.
 - **Dual-camera setup** (main course path, for formal collection): overhead + wrist; the ACT model also defaults to two input streams. You can also choose overhead + side view.
@@ -76,15 +69,9 @@ Three or four cameras can also be used for training and collection. ACT itself h
 
 - **Cost:** each additional camera roughly linearly increases VRAM and compute, and also increases data requirements (more viewpoints mean more to learn); each stream must maintain synchronization and fixed positioning.
 
-</section>
+<a id="camera-roles"></a>
 
 ## 13.2 Overhead and Wrist Cameras
-
-<section id="camera-roles" className="section-card">
-  <div className="section-title">
-    <span>Cameras</span>
-    <h2>13.2 Overhead and Wrist Cameras</h2>
-  </div>
 
 - **Overhead camera (front):** fixed on a mount overlooking the entire workspace; tells the model "where the target is and the arm's overall state."
 - **Wrist camera (wrist):** mounted at the arm end, follows the gripper; tells the model "the relative position between gripper and target, and whether to close."
@@ -93,15 +80,9 @@ Three or four cameras can also be used for training and collection. ACT itself h
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-13/ch13-01.png" alt="Overhead and wrist cameras" />
 </div>
 
-</section>
+<a id="camera-names"></a>
 
 ## 13.3 Finding Camera Device Names
-
-<section id="camera-names" className="section-card">
-  <div className="section-title">
-    <span>Devices</span>
-    <h2>13.3 Finding Camera Device Names</h2>
-  </div>
 
 To check camera indices, first run:
 
@@ -134,15 +115,9 @@ Also note: if using a laptop, the built-in camera will be scanned; you'll need t
 - **Plug order changes indices.** Today overhead is 0; tomorrow after replugging it might change. Spend 10 seconds re-running `lerobot-find-cameras` before each recording session to confirm.
 - **USB cameras must be plugged directly into the computer, not through a dock.** Bandwidth contention on passive hubs directly manifests as unreadable images or dropped frames; ideally, the two cameras should plug into different USB controllers.
 
-</section>
+<a id="sync"></a>
 
 ## 13.4 Image and Action Synchronization
-
-<section id="sync" className="section-card">
-  <div className="section-title">
-    <span>Sync</span>
-    <h2>13.4 Image and Action Synchronization</h2>
-  </div>
 
 ### Single Camera
 
@@ -222,15 +197,9 @@ Recommended parameters: **640 × 480 @ 30 fps, `fourcc: "MJPG"`**. The three par
 - **FPS 30:** matches collection FPS. If camera FPS is lower, recording will repeatedly reuse old frames.
 - **`fourcc: "MJPG"`:** image is compressed before transmission, reducing USB bandwidth pressure by an order of magnitude. You can of course try `YUYV` format images, but this will reduce resolution and FPS, causing arm stuttering. Currently `MJPG` format supports 3 cameras at 1920×1080 resolution while maintaining 30 FPS.
 
-</section>
+<a id="create-dataset"></a>
 
 ## 13.5 Create LeRobot Dataset
-
-<section id="create-dataset" className="section-card">
-  <div className="section-title">
-    <span>Dataset</span>
-    <h2>13.5 Create LeRobot Dataset</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-13/ch13-03.png" alt="Create LeRobot dataset" />
@@ -294,17 +263,11 @@ There are several parameters related to the dataset itself:
 
 Afterward, the dataset will be saved in the home directory under `~/.cache/huggingface/lerobot`. The above folder will be created under `seeed_rebot_b601_rs/test`.
 
-</section>
+<a id="recording"></a>
 
 ## 13.6 Recording, Pausing, and Re-recording Episodes
 
-<section id="recording" className="section-card">
-  <div className="section-title">
-    <span>Recording</span>
-    <h2>13.6 Recording, Pausing, and Re-recording Episodes</h2>
-  </div>
-
-### Recording
+### Recording {#start-recording}
 
 Keyboard controls during recording:
 
@@ -328,15 +291,9 @@ After recording 5 Episodes and verifying playback, for formal collection: change
 Don't press Ctrl+C to pause recording — press <kbd>Esc</kbd>, otherwise it will exit abnormally.
 :::
 
-</section>
+<a id="viz-replay"></a>
 
 ## 13.7 Visualizing and Playing Back a Dataset
-
-<section id="viz-replay" className="section-card">
-  <div className="section-title">
-    <span>Playback</span>
-    <h2>13.7 Visualizing and Playing Back a Dataset</h2>
-  </div>
 
 ### Visualizing a Dataset
 
@@ -405,15 +362,9 @@ lerobot-replay \
 
 The robot should now perform the same actions you recorded during teleoperation.
 
-</section>
+<a id="edit-dataset"></a>
 
 ## 13.8 Supplementing and Deleting Data
-
-<section id="edit-dataset" className="section-card">
-  <div className="section-title">
-    <span>Editing</span>
-    <h2>13.8 Supplementing and Deleting Data</h2>
-  </div>
 
 - Checkpoints are automatically created during recording.
 - Add `--resume=true` to the original command to continue supplementing data.
@@ -428,7 +379,5 @@ lerobot-edit-dataset \
   --operation.type delete_episodes \
   --operation.episode_indices "[0]"
 ```
-
-</section>
 
 </div>

@@ -23,19 +23,16 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_3
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 8 阶段 · 第 38 章 · 实践</span>
-    <h2>38. 在 Isaac Sim 中运行 reBot Arm</h2>
-    <p>
-      本章讲解 reBotArm-RS 机械臂在 NVIDIA Isaac Sim 中的模型导入与基础控制。Isaac Sim使用 USD（Universal Scene Description）作为场景格式，与 MuJoCo 的 MJCF 有本质区别。关节名称映射、夹爪单位转换、通信频率和安全设计等内容已在第 39 章详细讲解，本章不再重复，只聚焦 Isaac Sim 特有的概念和操作。
-    </p>
+    <span className="eyebrow">第 8 阶段 · 第 38 章</span>
+    <h1>在 Isaac Sim 中运行 reBot Arm</h1>
+    <p>在 Isaac Sim 中导入 reBot Arm，配置关节与夹爪，再使用 Python 验证基础控制。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">导入 reBot Arm</a>
     </div>
   </div>
 </section>
@@ -58,7 +55,7 @@ Isaac Sim 基于 NVIDIA Omniverse 平台，需要 RTX GPU。两种运行方式�
 
 中间是 3D 视口。
 
-```Bash
+```bash
 # Python 脚本方式启动（Isaac Sim 4.x+）
 ./python.sh my_script.py
 ```
@@ -94,7 +91,7 @@ MuJoCo 把执行器作为独立元素定义；Isaac Sim 把"驱动"作为关节�
 
 USD（Universal Scene Description）是 Pixar 开发的场景描述格式，Isaac Sim 用它替代URDF/MJCF。
 
-## **USD vs URDF**
+### **USD vs URDF**
 
 本仓库已有 RS 机械臂的 URDF 文件：
 
@@ -108,7 +105,7 @@ Isaac Sim 不直接使用 URDF，而是通过 URDF Importer 把它转成 USD。
 | 关节驱动 | 无（需外部控制器） | Joint Drive 属性内建 |
 | 物理引擎耦合 | 不耦合 | 可绑定 PhysX 属性 |
 
-## **关键 USD 概念**
+### **关键 USD 概念**
 
 \- **Reference**：一个 USD 文件引用另一个，类似 MuJoCo 的 `<include>`。
 
@@ -135,9 +132,11 @@ base_link
 
 六个旋转关节加一个固定关节连接末端，两个棱柱关节驱动左右夹爪。
 
+<a id="course-topic"></a>
+
 ## **38.4 导入 reBot Arm USD**
 
-## **URDF Importer**
+### **URDF Importer**
 
 Isaac Sim 内置 URDF Importer 工具，菜单路径：
 
@@ -147,7 +146,7 @@ Isaac Utils → Workflows → URDF Importer
 
 或者用 Python API：
 
-```Python
+```python
 from isaacsim.import_config.urdf import ImportConfig
 from omni.importer.urdf import _urdf
 
@@ -161,7 +160,7 @@ import_config.default_drive_type = _urdf.UrdfJointTargetType.JOINT_DRIVE_POSITIO
 _urdf.import_urdf(urdf_path, output_usd_path, import_config)
 ```
 
-## **导入时的关键选择**
+### **导入时的关键选择**
 
 1. **merge_fixed_joints**：设为 False 保留 `j_gripper_end` 固定关节，否则会把
 
@@ -171,7 +170,7 @@ _urdf.import_urdf(urdf_path, output_usd_path, import_config)
 
 3. **default_drive_type**：选择位置驱动（POSITION），导入后可以直接发目标角度。
 
-## **网格文件路径**
+### **网格文件路径**
 
 URDF 引用的 STL 网格在 `meshes_rs/` 目录下。导入器会自动解析`package://rebotarm_bringup/description/meshes_rs/` 前缀。如果导入失败，检查`ROS_PACKAGE_PATH` 环境变量或手动把 mesh 路径改为绝对路径。
 
@@ -196,7 +195,7 @@ URDF 引用的 STL 网格在 `meshes_rs/` 目录下。导入器会自动解析`p
 
 URDF 的 `<visual>` 和 `<collision>` 在 USD 中分别用不同的 API 标注：
 
-```Python
+```python
 from pxr import UsdPhysics
 
 # 检查碰撞体
@@ -216,7 +215,7 @@ for prim in stage.Traverse():
 
 这是 Isaac Sim 中最重要的概念，MuJoCo 中没有直接对应物。
 
-## **什么是 Articulation Root**
+### **什么是 Articulation Root**
 
 Articulation Root 告诉 PhysX："这些关节和 link 组成一个铰接系统，用 Featherstone
 
@@ -232,11 +231,11 @@ Articulation Root 告诉 PhysX："这些关节和 link 组成一个铰接系统�
   整条运动链用 Featherstone 算法一次性求解，数值稳定。
 ```
 
-## **配置方法**
+### **配置方法**
 
 在 `base_link` 上添加 `PhysicsArticulationRootAPI`：
 
-```Python
+```python
 from pxr import UsdPhysics
 
 base_link = stage.GetPrimAtPath("/rebotarm_rs/base_link")
@@ -247,18 +246,18 @@ UsdPhysics.ArticulationRootAPI.Apply(base_link)
 
 ## **38.8 配置关节 Drive**
 
-## Drive 的原理
+### Drive 的原理
 
 MuJoCo 用 *`<motor>`* 或 *`<position>`* 执行器，驱动力矩由 Python 外部计算。Isaac Sim 的 Drive 是**关节内建的 PD 控制器**，力矩在 PhysX 内部计算：
 
-```Bash
+```bash
 tau = kp * (target_pos - current_pos) + kv * (target_vel - current_vel) + feedforward
 #这和 MuJoCo physics 模式的 PD 控制公式几乎相同，区别在于 Isaac Sim 把 PD 环放在引擎内部，而 MuJoCo 在 Python 中计算后写入 `data.ctrl`。
 ```
 
-## **配置方法**
+### **配置方法**
 
-```Python
+```python
 from pxr import UsdPhysics
 
 joint_path = "/rebotarm_rs/base_link/link1/joint1"
@@ -272,13 +271,13 @@ drive.GetDampingAttr().Set(5.0)             # kv
 drive.GetMaxForceAttr().Set(36.0)           # 力矩上限
 ```
 
-## **与真机增益的对应**
+### **与真机增益的对应**
 
 Isaac Sim Drive 的 `Stiffness` 和 `Damping` 对应真机 MIT 模式的 `kp` 和 `kd`。
 
 可以直接使用真机配置值（见 [rebotarm_hardware.yaml]/ReBot_Arm_DigitalTwin_RS/rebotarm_ros2/src/rebotarm_bringup/config/rebotarm_hardware.yaml)）：
 
-```YAML
+```yaml
 # 真机 RS MIT 增益
 mit_kp: [80.0, 150.0, 150.0, 50.0, 50.0, 50.0]
 mit_kd: [5.0, 10.0, 10.0, 5.0, 4.0, 4.0]
@@ -313,11 +312,11 @@ mit_kd: [5.0, 10.0, 10.0, 5.0, 4.0, 4.0]
 
 ## **38.10 配置夹爪联动**
 
-## **Isaac Sim 的方式**
+### **Isaac Sim 的方式**
 
 Isaac Sim 没有 equality 约束，用 **Mimic Joint** 实现联动。URDF 的`<mimic>` 标签在导入时会被转换：
 
-```Python
+```python
 # URDF 中的 mimic（如果 URDF 没有写，需要手动在 USD 中添加）
 # <mimic joint="gripper_joint1" multiplier="1.43" offset="0"/>
 ```
@@ -326,7 +325,7 @@ Isaac Sim 没有 equality 约束，用 **Mimic Joint** 实现联动。URDF 的`<
 
 **方法一：PhysX Mimic Joint API**
 
-```Python
+```python
 from pxr import UsdPhysics
 
 left_joint = UsdPhysics.Joint.Get(stage, ".../gripper_joint1")
@@ -340,7 +339,7 @@ mimic.GetMultiplierAttr().Set(1.43)  # 0.0715 / 0.05 = 1.43
 
 如果不用 Mimic API，直接在控制代码中把同一个目标同时发给两个夹爪关节：
 
-```Python
+```python
 # 左右夹爪行程不同：left 0-0.05m, right 0-0.0715m
 # 发命令时按各自行程比例缩放
 left_target = target_ratio * 0.05
@@ -351,11 +350,11 @@ right_target = target_ratio * 0.0715
 
 ## **38.11 添加地面和工作台**
 
-## **地面**
+### **地面**
 
 Isaac Sim 自带地面生成工具：
 
-```Python
+```python
 from isaacsim.core.api import World
 
 world = World(stage_units_in_meters=1.0)
@@ -366,11 +365,11 @@ world.scene.add_default_ground_plane()  # 添加 Z=0 地面碰撞面
 
 0.5。MuJoCo 中地面是 `<geom type="plane"/>`，Isaac Sim 中是一个带碰撞的平面 mesh。
 
-## **工作台**
+### **工作台**
 
 添加一个 Box 作为工作台：
 
-```Python
+```python
 from isaacsim.core.api.objects import DynamicCuboid
 
 table = DynamicCuboid(
@@ -382,9 +381,9 @@ table = DynamicCuboid(
 )
 ```
 
-## **简单任务物体**
+### **简单任务物体**
 
-```Python
+```python
 red_cube = DynamicCuboid(
     prim_path="/World/red_cube",
     name="red_cube",
@@ -398,11 +397,11 @@ red_cube = DynamicCuboid(
 
 ## **38.12 使用 Python 控制机械臂**
 
-## **Articulation API**
+### **Articulation API**
 
 Isaac Sim 用 `Articulation` 类封装整个机械臂的控制接口，不需要逐关节操作：
 
-```Python
+```python
 from isaacsim.core.api import World
 from isaacsim.core.primitives import Articulation
 
@@ -421,11 +420,11 @@ joint_names = robot.get_dof_names()
 
 ## **实践 Demo**
 
-## **Demo 1：加载 reBot Arm USD**
+### **Demo 1：加载 reBot Arm USD**
 
 **原理**：Isaac Sim 加载 USD 文件时会构建 Stage 树，PhysX 为带有 Articulation Root的 Prim 子树创建一个铰接体。视觉 mesh 关联到渲染层，带 CollisionAPI 的 mesh关联到物理层。
 
-```Python
+```python
 from isaacsim.core.api import World
 from isaacsim.core.primitives import Articulation
 import numpy as np
@@ -461,11 +460,11 @@ print("关节名称:", robot.get_dof_names())
 
 **预期结果**：3D 视口中显示机械臂模型立在地面工作台上，红色立方体放在桌面。Stage Tree 中能看到 base_link 到 gripper_right 的完整层级。
 
-## **Demo 2：关节状态读取**
+### **Demo 2：关节状态读取**
 
 **原理**：`Articulation` 每帧从 PhysX 读取铰接体的关节状态数组。位置和速度是PhysX 内部求解器的输出，不是从外部传感器读的——这和 MuJoCo 的`data.qpos` / `data.qvel` 一样是仿真状态。
 
-```Python
+```python
 world.step(render=True)  # 先推进一帧物理
 
 # 关节位置（弧度）
@@ -487,11 +486,11 @@ ee_position, ee_orientation = robot.get_local_pose()  # 末端 link 位姿
 
 **原理说明**：`get_joint_positions()` 返回的是一个 NumPy 数组，顺序与`get_dof_names()` 一致。Articulation Root 决定了哪些关节属于这个铰接体，不在铰接体内的关节读不到。
 
-## **Demo 3：关节位置控制**
+### **Demo 3：关节位置控制**
 
 **原理**：设置 Drive 的目标位置后，PhysX 内部的 PD 控制器每帧计算力矩并驱动关节。你只需要发一次目标值，引擎自己完成到达过程。这和 MuJoCo physics 模式中用 Python 每帧计算 PD 力矩再写入 `data.ctrl` 不同——Isaac Sim 把 PD 环放到了引擎内部。
 
-```Python
+```python
 # 目标姿态（弧度）：所有关节归零
 target_positions = np.array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
 
@@ -510,7 +509,7 @@ print("到位误差:", error)
 
 也可以发一个非零目标让机械臂运动到指定姿态：
 
-```Python
+```python
 wave_pose = np.array([0.0, 0.5, 1.0, 0.0, 0.5, 0.0])  # 举臂挥手
 robot.set_joint_position_targets(wave_pose)
 for _ in range(200):
@@ -523,11 +522,11 @@ for _ in range(200):
 
 `Max Force`。
 
-## **Demo 4：夹爪控制**
+### **Demo 4：夹爪控制**
 
 **原理**：夹爪的两个棱柱关节（gripper_joint1 和 gripper_joint2）行程不同（0.05m 和 0.0715m），但需要同步运动。原理是把同一个开合比例同时映射到两个关节的目标位置。
 
-```Python
+```python
 GRIPPER_LEFT_RANGE = 0.05      # gripper_joint1 行程
 GRIPPER_RIGHT_RANGE = 0.0715   # gripper_joint2 行程
 

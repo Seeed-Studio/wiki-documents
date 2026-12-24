@@ -19,56 +19,41 @@ createdAt: '2026-10-09'
 updatedAt: '2026-10-09'
 url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_27/
 ---
-import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 6 阶段 · 第 27 章 · 理论</span>
-    <h2>27. 机器人视觉与三维感知</h2>
-    <p>
-      机器人视觉是机器人感知外部环境的重要方式。对于机械臂而言，仅仅知道“物体在图片中的位置”是不够的，机器人真正需要的是物体在真实三维空间中的位置。
-    </p>
+    <span className="eyebrow">第 6 阶段 · 第 27 章</span>
+    <h1>机器人视觉与三维感知</h1>
+    <p>从 RGB 和深度图出发，理解相机内外参、三维坐标与点云如何支持视觉抓取。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#本阶段需要的硬件">硬件准备</a>
+      <a href="#course-topic">相机坐标与内参</a>
     </div>
   </div>
 </section>
 
-### 本阶段需要的硬件
+<a id="本阶段需要的硬件"></a>
 
-本阶段需要准备的硬件如下。全部阶段的完整清单见 [第 3 章](/cn/robotics/rebot_physical_ai_course_chapter_3/)。
+<section className="section-card">
 
-**主控单元**
+## 本阶段硬件
 
-| 硬件 | 购买 | 数量 |
-| :--- | :---: | :---: |
-| [Jetson Orin Nano Super 8G](https://detail.tmall.com/item.htm?abbucket=14&id=712054933688&mi_id=0000b4o7-mmwtJhlvCEhSP4viA7xIJPisw8IuibhHvzfMNs&rn=79312731d60820183c59a45a12571cae&skuId=6114111210073&spm=a1z10.5-b.w4011-22390330418.113.43ae1734XfPvdN) | 🛒 | 1 |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://detail.tmall.com/item.htm?abbucket=14&id=957845742837&mi_id=0000pv-h8DvXhmbEW2jrasWWe-BhFP2E5HGxD4KpP2RKKpE&rn=79312731d60820183c59a45a12571cae&skuId=6281653119238&spm=a1z10.5-b.w4011-22390330418.169.43ae1734XfPvdN) | 🛒 | 1 |
+准备主控、1 台 B601、1 款实验支持的深度相机及对应的腕部支架。
 
-另外还需要一台台式机或笔记本:Ubuntu 22.04、GTX 4080 以上(12G 显存以上)、16GB 以上内存。
+[查看第 3 章的主控配置](/cn/robotics/rebot_physical_ai_course_chapter_3/#overview) · [查看本阶段清单与购买入口](/cn/robotics/rebot_physical_ai_course_chapter_3/#stage-6)
 
-**本阶段**
-
-| 硬件 | 购买 | 数量 |
-| :--- | :---: | :---: |
-| reBot Arm B601 DM/RS | <ArmPurchaseButtons compact product="B601-DM/RS" tmallUrl="https://detail.tmall.com/item.htm?abbucket=14&amp;id=1042412233386&amp;pisk=hfB-eJgryJp7dpE0kCCZSVvHso4GO9xBAMSEAU9WrvHdSNMoK34UpwLAfQqP-wfvJZ_vPTVy-v3dlMmkO9YhpLJedubwHPmyhH-INJYBNKN2IpvYSR2GDjMMkoI3zPDG0hK6d3TWPIZvjHmWdBTCcoKBx4TBPwsbDH8XVetBREsXqHcSRwO5cntpf3tBOUTXl3-Mde_BdoIXuHpBRw9QDi_myQZrrVRZdRLqSbSWkAIVHCgMWgLjdP622R86OGGp7T_cATXygfN9LifOJ6_UsjJRA_9Wjgy-Hds5iHzFKoGQT151j1D_OTU1eOCdg4MFLWfcFtAZPkXzI61P7swqa_WdAisVljZYIJfhiTdZ3PBfZ_JwUKesDz1vPsAhnW4zLlPW0_z8BPiDyhp2DFqJ2XleOn-vSoExTXRW0nLg2blETBtV.&amp;rn=b08f608734893daceae119d7e15a5f39&amp;skuId=6279331210830&amp;spm=a1z10.5-b.w4011-22390330418.66.1f361734SN96R4" /> | 1 |
-| Realsense 435i 或者 Orbbec Gemini2 深度相机 或者Realsense 405双目相机 | — | 1 |
-| 相机腕部支架 | — | 1 |
-
+</section>
 
 <a id="overview"></a>
 
-<figure view-type="Card"><source name="【理论】.mp4" mime="video/mp4" size="261180901" token="QgxPbpEGNobQYfxUEm3cxBjpnNc"/></figure>
+{/* 视频公开地址待补充。原始附件记录：<figure view-type="Card"><source name="【理论】.mp4" mime="video/mp4" size="261180901" token="QgxPbpEGNobQYfxUEm3cxBjpnNc"/></figure> */}
 
-## 机器人视觉与三维感知
+<a id="机器人视觉与三维感知"></a>
 
 ## 章节概述：
 
@@ -95,7 +80,7 @@ import 'katex/dist/katex.min.css';
 
 ## 机器人视觉系统简介
 
-## 什么是机器人视觉
+### 什么是机器人视觉
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-27cn/ch27-03cn.jpg" alt="" />
@@ -113,7 +98,7 @@ import 'katex/dist/katex.min.css';
 
 因此机器人视觉不仅需要识别能力，还需要空间定位能力。
 
-## 机械臂视觉抓取流程
+### 机械臂视觉抓取流程
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-27cn/ch27-04cn.jpg" alt="" />
@@ -210,7 +195,7 @@ $u=\frac{x_{1}+x_{2}}{2}$、$v=\frac{y_{1}+y_{2}}{2}$
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-27cn/ch27-07cn.jpg" alt="" />
 </div>
 
-## 深度图
+### 深度图
 
 深度图（Depth Image）表示：每一个像素距离相机的距离。
 
@@ -218,7 +203,7 @@ $u=\frac{x_{1}+x_{2}}{2}$、$v=\frac{y_{1}+y_{2}}{2}$
 
 表示：这个位置距离相机约65厘米。与RGB图像不同，RGB表示颜色。Depth，表示距离。
 
-## RGB-D图像
+### RGB-D图像
 
 将RGB图像与Depth图像融合，得到RGB-D数据。RGB-D包含：
 
@@ -237,7 +222,7 @@ $u=\frac{x_{1}+x_{2}}{2}$、$v=\frac{y_{1}+y_{2}}{2}$
 
 目前机器人视觉中常见三类深度相机有双目相机、结构光相机、TOF相机。
 
-## 双目相机
+### 双目相机
 
 原理：模拟人眼。人类能够判断距离，是因为左右眼看到的图像存在差异，这个差异称为视差。机器人通过两个摄像头，左摄像头与右摄像头来比较同一个物体的位置差异，根据视差计算深度。
 
@@ -245,7 +230,7 @@ $u=\frac{x_{1}+x_{2}}{2}$、$v=\frac{y_{1}+y_{2}}{2}$
 
 缺点：如果物体纹理太少，例如白墙+纯色物体，两个摄像头看到的信息接近，计算困难。
 
-## 结构光相机
+### 结构光相机
 
 原理：结构光相机会主动向环境投射特殊光，例如点阵、条纹、网格 。光照射物体后会产生形变，相机根据光线变化程度计算物体距离。
 
@@ -253,7 +238,7 @@ $u=\frac{x_{1}+x_{2}}{2}$、$v=\frac{y_{1}+y_{2}}{2}$
 
 缺点：容易受到强光、室外环境影响。
 
-## TOF相机
+### TOF相机
 
 TOF：Time Of Flight（飞行时间）。
 
@@ -263,9 +248,11 @@ TOF：Time Of Flight（飞行时间）。
 
 缺点：容易受到反光、透明物体、多路径反射影响。
 
+<a id="course-topic"></a>
+
 ## 相机坐标模型与内参
 
-## 坐标体系
+### 坐标体系
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-27cn/ch27-09cn.jpg" alt="" />
@@ -293,7 +280,7 @@ TOF：Time Of Flight（飞行时间）。
 
   - 表示：机械臂执行抓取的参考坐标系
 
-## 相机内参
+### 相机内参
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-27cn/ch27-10cn.jpg" alt="" />
@@ -309,7 +296,7 @@ TOF：Time Of Flight（飞行时间）。
 
 - 镜头物理畸变会造成图像边缘像素位置偏移，若不做畸变校正，(u,v) 像素坐标本身存在误差，三维转换结果偏差变大。实际工程中，需要先对图像去畸变，再使用像素坐标进行计算。
 
-## 像素坐标转换三维坐标
+### 像素坐标转换三维坐标
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-27cn/ch27-11cn.jpg" alt="" />

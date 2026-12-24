@@ -34,7 +34,12 @@
   overflow: hidden;
 }
 
-.doc-hero h2 {
+.doc-hero--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.doc-hero h2,
+.doc-hero--single h1 {
   margin: 0 0 0.75rem;
   color: var(--rb-text);
   font-size: clamp(1.55rem, 3vw, 2.35rem);
@@ -212,6 +217,97 @@
 .rebot-page h3,
 .rebot-page h4 {
   scroll-margin-top: calc(var(--ifm-navbar-height) + 0.75rem);
+}
+
+.rebot-course a[id] {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 0.75rem);
+}
+
+.rebot-course > h2 {
+  margin-block: 2.4rem 0.9rem;
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid var(--rb-border);
+}
+
+.rebot-course h3 {
+  margin-block: 1.65rem 0.7rem;
+  line-height: 1.45;
+}
+
+.rebot-course table {
+  max-width: 100%;
+  border-radius: 0.55rem;
+}
+
+.rebot-course table th {
+  background: var(--rb-surface-soft);
+  color: var(--rb-text);
+}
+
+.rebot-course .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
+}
+
+.rebot-course .katex-display > .katex {
+  width: max-content;
+  min-width: 100%;
+}
+
+.rebot-course .course-path-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  margin-block-end: 1.5rem;
+}
+
+.rebot-course .course-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.15rem;
+}
+
+.rebot-course .course-comparison > div {
+  min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--rb-border);
+  border-radius: 0.8rem;
+  background: var(--rb-surface);
+}
+
+.rebot-course .course-comparison > div > :last-child {
+  margin-block-end: 0;
+}
+
+.rebot-course .hero-actions a:focus-visible,
+.rebot-course .course-path-item:focus-visible {
+  outline: 2px solid var(--rb-primary);
+  outline-offset: 3px;
+}
+
+.rebot-course .rebot-step-content > h3 {
+  margin-block: 0 0.65rem;
+}
+
+@media (max-width: 560px) {
+  .rebot-course > h2 {
+    margin-block-start: 1.9rem;
+  }
+
+  .rebot-course .rebot-step-item {
+    padding-inline-start: 0;
+  }
+
+  .rebot-course .rebot-step-item:not(:last-child)::after {
+    display: none;
+  }
+
+  .rebot-course .rebot-step-content > h3,
+  .rebot-course .rebot-step-content > h5 {
+    padding-inline-start: 2.5rem;
+    min-height: 2rem;
+  }
 }
 
 /* 卡片网格 */

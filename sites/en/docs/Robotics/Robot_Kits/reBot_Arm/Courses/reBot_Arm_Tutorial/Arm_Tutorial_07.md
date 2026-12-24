@@ -25,31 +25,25 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_7/
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 2 · Chapter 7 · Practice</span>
-    <h2>7. MotorBridge Motor Control Library</h2>
-    <p>
-      Chapter 7 of the Seeed Physical AI Beginner's Course — MotorBridge, the cross-vendor
-      CAN motor control library, and how to control DM and RS motors via web and Python.
-    </p>
+    <span className="eyebrow">Stage 2 · Chapter 7</span>
+    <h1>MotorBridge Motor Control Library</h1>
+    <p>Set up MotorBridge and use the web interface or Python to control DM and RS motors.</p>
     <div className="hero-actions">
+      <a href="#overview">Chapter overview</a>
       <a href="#install">Installation</a>
-      <a href="#dm-motors">DM motors</a>
-      <a href="#rs-motors">RS motors</a>
     </div>
   </div>
 </section>
 
-## 7.1 What is MotorBridge?
+<a id="overview"></a>
 
-<section id="what-is-motorbridge" className="section-card">
-  <div className="section-title">
-    <span>Overview</span>
-    <h2>7.1 What is MotorBridge?</h2>
-  </div>
+<a id="what-is-motorbridge"></a>
+
+## 7.1 What is MotorBridge?
 
 MotorBridge is a **cross-vendor unified CAN motor control software stack** open-sourced by **Seeed Studio**, oriented toward integrated joint motors for robotic arms/humanoid robots. It uses a high-performance Rust core at the bottom layer, provides a standard C ABI interface, and comes with Python/C++/ROS2 language bindings. One set of APIs can drive mainstream integrated joint motors on the market.
 
@@ -96,15 +90,9 @@ Supports Python, C++ (in development), ROS2 nodes. Developers directly call unif
 | Protocol encapsulation | Requires developers to manually parse CAN messages | Completely shields underlying CAN protocol details |
 | Cross-platform | Inconsistent adaptation | Full platform support for Windows/macOS/Linux |
 
-</section>
+<a id="install"></a>
 
 ## 7.2 Installation Environment
-
-<section id="install" className="section-card">
-  <div className="section-title">
-    <span>Setup</span>
-    <h2>7.2 Installation Environment</h2>
-  </div>
 
 ### 7.2.1 Install Miniforge
 
@@ -176,15 +164,9 @@ After activating the `rebot_motorbridge` virtual environment, execute the follow
 pip install motorbridge
 ```
 
-</section>
+<a id="dm-motors"></a>
 
 ## 7.3 MotorBridge Controls DM Motors
-
-<section id="dm-motors" className="section-card">
-  <div className="section-title">
-    <span>DM Motors</span>
-    <h2>7.3 MotorBridge Controls DM Motors</h2>
-  </div>
 
 ### Web Control
 
@@ -721,17 +703,13 @@ ctrl.close()
 
 Phenomenon: After successfully setting the zero point, the current state of the motor will be read to confirm whether the zero point setting was successful.
 
-</section>
-
 ## 7.4 MotorBridge Controls RS Motors
 
 If your system does not yet have the PCAN driver installed, please refer to this page: [PCAN driver installed](https://wiki.seeedstudio.com/rebot_b601_rs_getting_started/#software-setup-and-calibration-workflow)
 
-<section id="rs-motors" className="section-card">
-  <div className="section-title">
-    <span>RS Motors</span>
-    <h2>7.4 MotorBridge Controls RS Motors</h2>
-  </div>
+<a id="rs-motors"></a>
+
+## 7.4 MotorBridge Controls RS Motors
 
 ### Web Control
 
@@ -1205,7 +1183,5 @@ ctrl.close()
 ```
 
 Phenomenon: After successfully setting the zero point, the current state of the motor will be read to confirm whether the zero point setting was successful.
-
-</section>
 
 </div>

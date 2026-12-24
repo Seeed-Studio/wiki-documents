@@ -24,22 +24,20 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_29/
 ---
 
 import '/src/css/rebot-wiki-style.css';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 6 · Chapter 29 · Practice</span>
-    <h2>29. reBot Arm Autonomous Visual Grasping</h2>
-    <p>
-      Chapter 29 of the Seeed Physical AI Beginner's Course — hands-on autonomous visual grasping on the reBot Arm: installing the RGB-D camera SDK and the grasping repository, running the grasp and grasp-and-place programs, position compensation, and an optional GraspNet point-cloud grasping track.
-    </p>
+    <span className="eyebrow">Stage 6 · Chapter 29</span>
+    <h1>reBot Arm Autonomous Visual Grasping</h1>
+    <p>Set up a depth camera and run the visual grasping examples, then try point-cloud grasping if your task needs it.</p>
     <div className="hero-actions">
       <a href="#overview">Chapter overview</a>
       <a href="#setup">Environment setup</a>
-      <a href="#grasping">Visual grasping</a>
-      <a href="#graspnet">GraspNet</a>
     </div>
   </div>
 </section>
@@ -72,6 +70,8 @@ This practice covers:
 | Host PC | Ubuntu 22.04+, Python 3.10+, x86_64 |
 
 
+[View the Stage 6 hardware and purchase links](/robotics/rebot_physical_ai_course_chapter_3/#stage-6) · [Compare wrist camera mounts](/robotics/rebot_physical_ai_course_chapter_3/#wrist-camera-mounts)
+
 ### Wiring
 
 - Connect the depth camera to the host via USB 3.0.
@@ -88,6 +88,12 @@ This practice covers:
 
 ## 29.3 Environment Setup
 
+<div className="rebot-step-flow">
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
+
 ### Step 1: Clone the visual grasping repository
 
 - Prefer the official Seeed-Projects repository; it contains only the visual grasping part, and the arm control SDK must be installed separately.
@@ -97,6 +103,13 @@ This practice covers:
     cd rebot_grasp
     ```
 
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
+
 ### Step 2: Create and configure the conda environment
 
 ```bash
@@ -105,6 +118,13 @@ conda activate rebotarm
 ```
 
 - Tip: to use a different environment name, replace `rebotarm` in the commands with your chosen name.
+
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+<div className="rebot-step-content">
 
 ### Step 3. Install the arm control library
 
@@ -128,6 +148,13 @@ cd ../..
 
 - The visual grasping program reads this SDK config and automatically selects the matching arm control mode and gripper parameters.
 
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">4</span>
+<div className="rebot-step-content">
+
 ### Step 4. Configure the arm model
 
 - Under `/rebot_grasp/sdk/reBotArm_control_py/config/`, find the arm's `rebotarm.yaml`. Set `hardware_yaml:` to match the arm model; the program then loads the corresponding motor hardware parameters.
@@ -142,55 +169,75 @@ cd ../..
     # rebotarm_dm.yaml is B601 DM
     ```
 
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">5</span>
+<div className="rebot-step-content">
+
 ### Step 5. Install the depth camera SDK
 
 - This project supports RGB-D cameras such as Orbbec Gemini 2 and RealSense D435i / D405. Install the matching SDK for your camera; skip this step if the camera driver already imports correctly in the current environment.
-- **Orbbec Gemini 2**
-    - Orbbec Gemini 2 requires **pyorbbecsdk** (the Python version of the Orbbec SDK v2). Prefer installing the prebuilt Python package:
-        - **Option 1: install via pip (recommended)**
+<Tabs groupId="rebot-course-depth-camera">
+<TabItem value="orbbec" label="Orbbec Gemini 2">
 
-            ```bash
-            pip install pyorbbecsdk2
-            ```
-
-        - **Option 2: build from GitHub**
-
-            ```bash
-            # install build deps
-            sudo apt-get install -y cmake build-essential libusb-1.0-0-dev
-
-            cd sdk
-            git clone https://github.com/orbbec/pyorbbecsdk.git
-            cd pyorbbecsdk
-            pip install -e .
-            ```
-
-        - **For users in mainland China, you may use**
-
-            ```bash
-            git clone https://gitee.com/orbbecdeveloper/pyorbbecsdk.git
-            ```
-
-        - When installing from source, first use CMake to build the native extension and ensure `install/lib` contains `pyorbbecsdk*.so` and the Orbbec shared library, then run `pip install -e .`.
-        - Note: if all the above attempts fail, refer to the official Orbbec documentation.
-        - **Verify installation**
-
-            ```bash
-            python -c "import pyorbbecsdk; print('pyorbbecsdk OK')"
-            ```
-
-        - **OrbbecViewer (optional, to verify the camera)**
-            - Download the prebuilt package and run `OrbbecViewer` to confirm camera connection and depth stream before running the demo.
-            - GitHub: [https://github.com/orbbec/OrbbecSDK_v2/releases](https://github.com/orbbec/OrbbecSDK_v2/releases)
-            - Gitee: [https://gitee.com/orbbecdeveloper/OrbbecSDK_v2/releases](https://gitee.com/orbbecdeveloper/OrbbecSDK_v2/releases)
-- **RealSense D435i / D405**
-    - RealSense cameras require `pyrealsense2`, usually installed directly via pip:
+- Orbbec Gemini 2 requires **pyorbbecsdk** (the Python version of the Orbbec SDK v2). Prefer installing the prebuilt Python package:
+    - **Option 1: install via pip (recommended)**
 
         ```bash
-        pip install pyrealsense2
-        python -c "import pyrealsense2; print('pyrealsense2 OK')"
+        pip install pyorbbecsdk2
         ```
 
+    - **Option 2: build from GitHub**
+
+        ```bash
+        # install build deps
+        sudo apt-get install -y cmake build-essential libusb-1.0-0-dev
+
+        cd sdk
+        git clone https://github.com/orbbec/pyorbbecsdk.git
+        cd pyorbbecsdk
+        pip install -e .
+        ```
+
+    - **For users in mainland China, you may use**
+
+        ```bash
+        git clone https://gitee.com/orbbecdeveloper/pyorbbecsdk.git
+        ```
+
+    - When installing from source, first use CMake to build the native extension and ensure `install/lib` contains `pyorbbecsdk*.so` and the Orbbec shared library, then run `pip install -e .`.
+    - Note: if all the above attempts fail, refer to the official Orbbec documentation.
+    - **Verify installation**
+
+        ```bash
+        python -c "import pyorbbecsdk; print('pyorbbecsdk OK')"
+        ```
+
+    - **OrbbecViewer (optional, to verify the camera)**
+        - Download the prebuilt package and run `OrbbecViewer` to confirm camera connection and depth stream before running the demo.
+        - GitHub: [https://github.com/orbbec/OrbbecSDK_v2/releases](https://github.com/orbbec/OrbbecSDK_v2/releases)
+        - Gitee: [https://gitee.com/orbbecdeveloper/OrbbecSDK_v2/releases](https://gitee.com/orbbecdeveloper/OrbbecSDK_v2/releases)
+
+</TabItem>
+
+<TabItem value="realsense" label="RealSense D435i / D405">
+
+- RealSense cameras require `pyrealsense2`, usually installed directly via pip:
+
+    ```bash
+    pip install pyrealsense2
+    python -c "import pyrealsense2; print('pyrealsense2 OK')"
+    ```
+
+</TabItem>
+</Tabs>
+
+</div>
+</section>
+
+</div>
 
 ## 29.4 RGB-D Camera Installation
 

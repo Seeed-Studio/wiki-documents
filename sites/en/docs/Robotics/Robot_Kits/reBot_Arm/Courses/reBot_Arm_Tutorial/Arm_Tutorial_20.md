@@ -25,25 +25,21 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_20/
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 4 · Chapter 20 · Practice</span>
-    <h2>20. Preparing the reBot VLA Dataset</h2>
-    <p>
-      Chapter 20 of the Seeed Physical AI Beginner's Course — prerequisites, checking the
-      LeRobot dataset, adding language task descriptions, configuring state/action/camera keys,
-      creating meta/modality.json, setting the embodiment tag, verifying joint order and dimensions,
-      and multi-task organization.
-    </p>
+    <span className="eyebrow">Stage 4 · Chapter 20</span>
+    <h1>Preparing the reBot VLA Dataset</h1>
+    <p>Prepare recorded LeRobot data for GR00T by adding language annotations and checking modality definitions and dimensions.</p>
     <div className="hero-actions">
-      <a href="#check-dataset">Check dataset</a>
+      <a href="#overview">Chapter overview</a>
       <a href="#modality-json">modality.json</a>
-      <a href="#quality">Checklist</a>
     </div>
   </div>
 </section>
+
+<a id="overview"></a>
 
 <div className="sensecraft-banner">
   <div className="sensecraft-banner__copy">
@@ -63,21 +59,15 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-<section className="section-card">
-  <p>GR00T uses the <strong>LeRobotDataset v2/v3 format</strong> on LeRobot, and additionally requires <code>meta/modality.json</code> to describe the semantic split of state, action, video, and annotation. This chapter assumes you have already collected ACT data on the reBot Arm via <code>lerobot-record</code>; next we will upgrade it to VLA training data.</p>
+<p>GR00T uses the <strong>LeRobotDataset v2/v3 format</strong> on LeRobot, and additionally requires <code>meta/modality.json</code> to describe the semantic split of state, action, video, and annotation. This chapter assumes you have already collected ACT data on the reBot Arm via <code>lerobot-record</code>; next we will upgrade it to VLA training data.</p>
 
   <div className="image-frame">
     <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-01.png" alt="Preparing the reBot VLA dataset" />
   </div>
-</section>
+
+<a id="prerequisites"></a>
 
 ## 20.1 Prerequisites
-
-<section id="prerequisites" className="section-card">
-  <div className="section-title">
-    <span>Prerequisites</span>
-    <h2>20.1 Prerequisites</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-02.png" alt="Prerequisites" />
@@ -106,15 +96,9 @@ Reference documents:
 - [reBot B601-DM LeRobot Tutorial](https://wiki.seeedstudio.com/rebot_arm_b601_dm_lerobot/)
 - [GR00T Data Preparation](https://nvidia-isaac-gr00t.mintlify.app/guides/data-preparation)
 
-</section>
+<a id="check-dataset"></a>
 
 ## 20.2 Checking the LeRobot Dataset
-
-<section id="check-dataset" className="section-card">
-  <div className="section-title">
-    <span>Check dataset</span>
-    <h2>20.2 Checking the LeRobot Dataset</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-03.png" alt="Checking the LeRobot dataset" />
@@ -167,15 +151,9 @@ print("Frame 0 action shape:", dataset[0]["action"].shape)
 If state/action is not 7-dimensional, the robot configuration during recording was wrong; go back to `lerobot-record` to troubleshoot. **Do not force-edit `modality.json` to pad dimensions.**
 :::
 
-</section>
+<a id="language"></a>
 
 ## 20.3 Adding Language Task Descriptions
-
-<section id="language" className="section-card">
-  <div className="section-title">
-    <span>Language</span>
-    <h2>20.3 Adding Language Task Descriptions</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-04.png" alt="Adding language task descriptions" />
@@ -230,15 +208,9 @@ In a multi-task dataset, different episodes are associated with different descri
 4. **Either Chinese or English works**, but the language should be consistent between training and inference.
 5. Avoid multiple phrasings for one data point (especially during early fine-tuning).
 
-</section>
+<a id="state-action-keys"></a>
 
 ## 20.4 Configuring State Keys and Action Keys
-
-<section id="state-action-keys" className="section-card">
-  <div className="section-title">
-    <span>State &amp; Action</span>
-    <h2>20.4 Configuring State Keys and Action Keys</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-05.png" alt="Configuring state keys and action keys" />
@@ -265,15 +237,9 @@ In GR00T's `modality.json`, the above 7 dimensions are split into two semantic k
 Python slicing is half-open: `"end": 6` means up to index 5, and `"start": 6, "end": 7` means index 6.
 :::
 
-</section>
+<a id="camera-keys"></a>
 
 ## 20.5 Configuring Camera Keys
-
-<section id="camera-keys" className="section-card">
-  <div className="section-title">
-    <span>Camera</span>
-    <h2>20.5 Configuring Camera Keys</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-06.png" alt="Configuring camera keys" />
@@ -314,15 +280,9 @@ Find the local camera index:
 lerobot-find-cameras opencv
 ```
 
-</section>
+<a id="modality-json"></a>
 
 ## 20.6 Creating meta/modality.json
-
-<section id="modality-json" className="section-card">
-  <div className="section-title">
-    <span>modality.json</span>
-    <h2>20.6 Creating meta/modality.json</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-07.png" alt="Creating meta/modality.json" />
@@ -380,15 +340,9 @@ Create `modality.json` in the dataset's `meta/` directory. Below is the complete
 If the dataset has only one task and no `task_index` field, first ensure `lerobot-record` wrote `tasks.jsonl`, otherwise GR00T cannot read the language condition.
 :::
 
-</section>
+<a id="embodiment-tag"></a>
 
 ## 20.7 Setting the Embodiment Tag
-
-<section id="embodiment-tag" className="section-card">
-  <div className="section-title">
-    <span>Embodiment tag</span>
-    <h2>20.7 Setting the Embodiment Tag</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-08.png" alt="Setting the embodiment tag" />
@@ -410,21 +364,21 @@ Meaning:
 Do not use pretraining tags such as `LIBERO_PANDA`, `DROID`, `SIMPLER_ENV_GOOGLE` on reBot data — their state/action dimensions and semantics do not match reBot. There is also no official tag called `libero_sim`.
 :::
 
-</section>
+<a id="verify"></a>
 
 ## 20.8 Checking Joint Order and Data Dimensions
-
-<section id="verify" className="section-card">
-  <div className="section-title">
-    <span>Verify</span>
-    <h2>20.8 Checking Joint Order and Data Dimensions</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-09.png" alt="Checking joint order and data dimensions" />
 </div>
 
 This is the most common cause of "training loss decreases but the real robot does not move at all." Please verify item by item:
+
+<div className="rebot-step-flow">
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
 
 ### Step 1: Print dataset meta
 
@@ -436,6 +390,13 @@ meta_dir = Path.home() / ".cache/huggingface/lerobot/seeed_rebot_b601_rs/pick_cu
 print(json.dumps(json.loads((meta_dir / "info.json").read_text()), indent=2))
 print((meta_dir / "modality.json").read_text())
 ```
+
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
 
 ### Step 2: Verify modality slicing
 
@@ -453,6 +414,13 @@ print("single_arm:", arm.shape)  # expect (6,)
 print("gripper:", grip.shape)    # expect (1,)
 ```
 
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+<div className="rebot-step-content">
+
 ### Step 3: Visualize the data
 
 ```bash
@@ -465,6 +433,13 @@ Observe:
 - Does the `gripper` dimension change when the gripper opens/closes?
 - Does the language description match the visual content?
 
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">4</span>
+<div className="rebot-step-content">
+
 ### Step 4: Statistical checks
 
 ```python
@@ -474,15 +449,14 @@ print(ds.meta.stats["action"])
 
 If some dimension has `min == max` (no variation), that joint did not move in the data; consider excluding it from training or recollecting.
 
+</div>
 </section>
 
-## 20.9 Multi-task Dataset Organization
+</div>
 
-<section id="multi-task" className="section-card">
-  <div className="section-title">
-    <span>Multi-task</span>
-    <h2>20.9 Multi-task Dataset Organization</h2>
-  </div>
+<a id="multi-task"></a>
+
+## 20.9 Multi-task Dataset Organization
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-10.png" alt="Multi-task dataset organization" />
@@ -513,15 +487,9 @@ LeRobot supports multi-dataset training (depending on version); the simpler appr
 | Multi-task (3 tasks) | ≥ 30 episodes each |
 | Position generalization | ≥ 10 episodes per position variant |
 
-</section>
+<a id="quality"></a>
 
 ## 20.10 Data Quality Checklist
-
-<section id="quality" className="section-card">
-  <div className="section-title">
-    <span>Checklist</span>
-    <h2>20.10 Data Quality Checklist</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-11.png" alt="Data quality checklist" />
@@ -547,22 +515,14 @@ lerobot-record ... --dataset.push_to_hub=true
 huggingface-cli upload ${HF_USER}/rebot_vla_pick_cube ~/.cache/huggingface/lerobot/seeed_rebot_b601_rs/pick_cube
 ```
 
-</section>
+<a id="summary"></a>
 
 ## 20.11 Chapter Summary
-
-<section id="summary" className="section-card">
-  <div className="section-title">
-    <span>Summary</span>
-    <h2>20.11 Chapter Summary</h2>
-  </div>
 
 - GR00T needs standard LeRobot data + **`meta/modality.json`**.
 - reBot's 7-dimensional vector is split into `single_arm`(6) + `gripper`(1); RS / DM have the same dimensions, only driver parameters differ.
 - Language is connected via `tasks.jsonl` + `annotation.human.task_description`.
 - Camera key names must align across recording, modality, and inference.
 - The next chapter uses the prepared data to start `lerobot-train --policy.type=groot`.
-
-</section>
 
 </div>

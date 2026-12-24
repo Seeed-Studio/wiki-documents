@@ -19,48 +19,35 @@ createdAt: '2026-10-09'
 updatedAt: '2026-10-09'
 url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_23/
 ---
-import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 5 阶段 · 第 23 章 · 理论</span>
-    <h2>23. 机械臂数学基础与坐标系</h2>
-    <p>
-      本章节介绍的内容属于传统控制，即通过"死编程"来控制机械臂。传统控制应用在绝大多数已落地的项目中。它的好处是稳定可靠，在工业生产场景中，这点尤为可贵 。它的不足之处就是在一个新场景中，需要重新调试，才能稳定运行。在本章节，将着重介绍运动控制。建立运动学、手眼标定和视觉抓取所需的数学基础。
-    </p>
+    <span className="eyebrow">第 5 阶段 · 第 23 章</span>
+    <h1>机械臂数学基础与坐标系</h1>
+    <p>用向量、矩阵和坐标变换建立机械臂运动学、手眼标定与抓取所需的数学基础。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#本阶段需要的硬件">硬件准备</a>
+      <a href="#course-topic">坐标变换</a>
     </div>
   </div>
 </section>
 
-### 本阶段需要的硬件
+<a id="本阶段需要的硬件"></a>
 
-本阶段需要准备的硬件如下。全部阶段的完整清单见 [第 3 章](/cn/robotics/rebot_physical_ai_course_chapter_3/)。
+<section className="section-card">
 
-**主控单元**
+## 本阶段硬件
 
-| 硬件 | 购买 | 数量 |
-| :--- | :---: | :---: |
-| [Jetson Orin Nano Super 8G](https://detail.tmall.com/item.htm?abbucket=14&id=712054933688&mi_id=0000b4o7-mmwtJhlvCEhSP4viA7xIJPisw8IuibhHvzfMNs&rn=79312731d60820183c59a45a12571cae&skuId=6114111210073&spm=a1z10.5-b.w4011-22390330418.113.43ae1734XfPvdN) | 🛒 | 1 |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://detail.tmall.com/item.htm?abbucket=14&id=957845742837&mi_id=0000pv-h8DvXhmbEW2jrasWWe-BhFP2E5HGxD4KpP2RKKpE&rn=79312731d60820183c59a45a12571cae&skuId=6281653119238&spm=a1z10.5-b.w4011-22390330418.169.43ae1734XfPvdN) | 🛒 | 1 |
+准备主控和 1 台 reBot Arm B601。真机练习沿用已完成组装和校准的机械臂。
 
-另外还需要一台台式机或笔记本:Ubuntu 22.04、GTX 4080 以上(12G 显存以上)、16GB 以上内存。
+[查看第 3 章的主控配置](/cn/robotics/rebot_physical_ai_course_chapter_3/#overview) · [查看本阶段清单与购买入口](/cn/robotics/rebot_physical_ai_course_chapter_3/#stage-5)
 
-**本阶段**
-
-| 硬件 | 购买 | 数量 |
-| :--- | :---: | :---: |
-| reBot Arm B601 DM/RS | <ArmPurchaseButtons compact product="B601-DM/RS" tmallUrl="https://detail.tmall.com/item.htm?abbucket=14&amp;id=1042412233386&amp;pisk=hfB-eJgryJp7dpE0kCCZSVvHso4GO9xBAMSEAU9WrvHdSNMoK34UpwLAfQqP-wfvJZ_vPTVy-v3dlMmkO9YhpLJedubwHPmyhH-INJYBNKN2IpvYSR2GDjMMkoI3zPDG0hK6d3TWPIZvjHmWdBTCcoKBx4TBPwsbDH8XVetBREsXqHcSRwO5cntpf3tBOUTXl3-Mde_BdoIXuHpBRw9QDi_myQZrrVRZdRLqSbSWkAIVHCgMWgLjdP622R86OGGp7T_cATXygfN9LifOJ6_UsjJRA_9Wjgy-Hds5iHzFKoGQT151j1D_OTU1eOCdg4MFLWfcFtAZPkXzI61P7swqa_WdAisVljZYIJfhiTdZ3PBfZ_JwUKesDz1vPsAhnW4zLlPW0_z8BPiDyhp2DFqJ2XleOn-vSoExTXRW0nLg2blETBtV.&amp;rn=b08f608734893daceae119d7e15a5f39&amp;skuId=6279331210830&amp;spm=a1z10.5-b.w4011-22390330418.66.1f361734SN96R4" /> | 1 |
-
+</section>
 
 <a id="overview"></a>
 
@@ -120,6 +107,8 @@ import 'katex/dist/katex.min.css';
 
 - 原点：相机光心
 - 约定：z 轴沿光轴向前，x 右、y 下（OpenCV 惯例；OpenGL/ROS 某些工具是 y 上）
+
+<a id="course-topic"></a>
 
 ## 坐标变换的矩阵表示
 

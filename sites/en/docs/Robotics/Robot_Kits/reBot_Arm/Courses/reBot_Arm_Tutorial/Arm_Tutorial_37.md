@@ -28,21 +28,15 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_37/
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 8 · Chapter 37 · Theory &amp; Practice</span>
-    <h2>37. Kinematics and Trajectory Control in MuJoCo</h2>
-    <p>
-      Chapter 37 of the Seeed Physical AI Beginner's Course — kinematics and trajectory control in MuJoCo: joint space versus Cartesian space, reading the end-effector pose, forward and inverse kinematics with the DLS algorithm, target position and orientation, joint interpolation, linear and minimum-jerk trajectories, control frequency, joint limits, and four runnable demos.
-    </p>
+    <span className="eyebrow">Stage 8 · Chapter 37</span>
+    <h1>Kinematics and Trajectory Control in MuJoCo</h1>
+    <p>Read the end-effector pose in MuJoCo and practice forward and inverse kinematics, trajectory interpolation, and joint limits.</p>
     <div className="hero-actions">
       <a href="#overview">Chapter overview</a>
-      <a href="#kinematics">Forward and inverse kinematics</a>
-      <a href="#trajectory">Trajectories</a>
       <a href="#demos">The four demos</a>
     </div>
   </div>
@@ -359,7 +353,9 @@ If the specified `duration` is less than the minimum time, the arm moves at full
 
 <a id="demos"></a>
 
-## 37.11 Demo 1: Forward Kinematics
+## Practice Demos
+
+### 37.11 Demo 1: Forward Kinematics
 
 Goal: input a set of joint angles, compute and display the end-effector (TCP) pose. This Demo does not need to start ROS2—
 
@@ -409,7 +405,7 @@ TCP rotation matrix:
 
 Demo 1 is pure computation: load the MJCF model -> set joint angles -> compute forward kinematics with `mj_forward` -> print the TCP pose. The whole process happens in memory: no viewer, no ROS2 topics, no fake driver, so the arm does not move. Pure MuJoCo Python calls. It verifies whether the joint-angle-to-end-pose mapping is correct—if you manually measure the arm's end position at the zero pose, it should match the FK result.
 
-## 37.12 Demo 2: Inverse Kinematics
+### 37.12 Demo 2: Inverse Kinematics
 
 **Goal**: given a target position, solve the joint angles and move the arm there. Use the ROS2 Service interface `/rebotarm/move_to_pose_ik`:
 
@@ -440,7 +436,7 @@ Note: move_to_pose_ik only returns the joint solution; it does not execute motio
 
 error indicates the distance (in mm) between the IK-solved end position and the target. The launch script sets ik_tolerance to 0.020 (20 mm); an error within 20 mm is judged as success.
 
-## 37.13 Demo 3: Trajectory Control
+### 37.13 Demo 3: Trajectory Control
 
 **Goal**: move the end-effector to the object target point and observe the smooth transition effect.
 
@@ -472,7 +468,7 @@ eased = 10 * ratio**3 - 15 * ratio**4 + 6 * ratio**5
 
 Run each and observe the end-effector motion: linear interpolation has obvious jerkiness at waypoint switches, smoothstep starts and stops smoothly, and Minimum Jerk is silky smooth throughout.
 
-## 37.14 Demo 4: A Simple Grasping Action
+### 37.14 Demo 4: A Simple Grasping Action
 
 **Goal**: place a block in the scene and complete the pick-and-place flow.
 

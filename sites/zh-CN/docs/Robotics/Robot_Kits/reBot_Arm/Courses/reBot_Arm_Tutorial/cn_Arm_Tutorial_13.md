@@ -23,19 +23,16 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_1
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 3 阶段 · 第 13 章 · 实践</span>
-    <h2>13. 相机配置与 LeRobot 数据采集</h2>
-    <p>
-      3个相机，4个相机也可以训练和采集，ACT 本身对相机路数没有硬性限制：每路图像各自过一个共享的 ResNet18 骨干网络得到一个特征 token 序列，再拼接进 Transformer 编码器。原版 ACT 论文（ALOHA 双臂）就是 4 路相机（2 个顶部 + 2 个腕部）。
-    </p>
+    <span className="eyebrow">第 3 阶段 · 第 13 章</span>
+    <h1>相机配置与 LeRobot 数据采集</h1>
+    <p>选择相机布局、识别设备并录制 Episode，再用回放检查采集结果。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">创建数据集</a>
     </div>
   </div>
 </section>
@@ -60,7 +57,7 @@ import 'katex/dist/katex.min.css';
 
 <a id="overview"></a>
 
-## 相机配置与 LeRobot 数据采集
+<a id="相机配置与-lerobot-数据采集"></a>
 
 ## 单相机和双相机方案
 
@@ -84,13 +81,12 @@ import 'katex/dist/katex.min.css';
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-13cn/ch13-01cn.jpg" alt="" />
 </div>
 
----
 
 ## 查找相机设备名称
 
 查看相机索引号，首先运行
 
-```Bash
+```bash
 lerobot-find-cameras opencv
 ```
 
@@ -119,7 +115,6 @@ Camera #0:
 - **插拔顺序会改变索引。** 今天前置是 0，明天重插可能就变了。每次开录前花十秒钟重跑一次 `lerobot-find-cameras` 确认；
 - **USB 相机必须直插电脑，不要接扩展坞**。无源 Hub 的带宽竞争会直接表现为读不到图像或掉帧；两路相机最好分插不同的 USB 控制器。
 
----
 
 ## 图像与动作同步
 
@@ -201,7 +196,8 @@ lerobot-teleoperate \
 - **帧率 30**：与采集帧率一致（12.3 讲过逻辑时间戳的由来）。相机帧率低于它，记录时就会反复用旧帧充数；
 - **`fourcc: "MJPG"`**：图像压缩后再传输，USB 带宽压力小一个量级。当然你可以尝试`YUYV`格式图像，但是这会导致图像的分辨率和FPS降低导致机械臂运行卡顿。目前`MJPG`格式下可支持`3`个摄像头`1920*1080`分辨率并且保持`30FPS`
 
----
+
+<a id="course-topic"></a>
 
 ## 创建 LeRobot Dataset
 
@@ -267,7 +263,6 @@ lerobot-record \
 
 后数据集会保存在主目录的`－/.cache/huggingface/lerobot`下会创建上述`seeed_rebot_b601_rs/test`文件夹
 
----
 
 ## 录制、暂停录制和重新录制 Episode
 
@@ -291,7 +286,6 @@ lerobot-record \
 
 切记，暂停录制不要按Ctrl+C,需要按Esc，不然会可能会导致异常退出
 
----
 
 ## 可视化与回放一个数据集
 
@@ -299,11 +293,11 @@ lerobot-record \
 
 如果您上传了数据，您也可以在本地通过以下命令进行可视化：
 
-```Bash
+```bash
 echo ${HF_USER}/rebot_test  
 ```
 
-```Bash
+```bash
 lerobot-dataset-viz \
   --repo-id ${HF_USER}/rebot_test \
   --episode-index 0 \
@@ -314,7 +308,7 @@ lerobot-dataset-viz \
 
 **RS版本：**
 
-```Bash
+```bash
 lerobot-dataset-viz \
   --repo-id seeed_rebot_b601_rs/test \
   --episode-index 0 \
@@ -323,7 +317,7 @@ lerobot-dataset-viz \
 
 **DM版本：**
 
-```Bash
+```bash
 lerobot-dataset-viz \
   --repo-id seeed_rebot_b601_dm/test \
   --episode-index 0 \
@@ -338,7 +332,7 @@ lerobot-dataset-viz \
 
 **RS版本：**
 
-```Bash
+```bash
 lerobot-replay \
 --robot.type=seeed_b601_rs_follower \
 --robot.port=can0 \
@@ -350,7 +344,7 @@ lerobot-replay \
 
 **DM版本：**
 
-```Bash
+```bash
 lerobot-replay \
 --robot.type=seeed_b601_dm_follower \
 --robot.port=/dev/ttyACM0 \
@@ -371,7 +365,7 @@ lerobot-replay \
 
 使用以下命令可以删除相应的数据集--operation.episode_indices "[0]"代表删除第一个数据集，依次类推，删除数据时需要耐心等待,需修改对应的数据集名称
 
-```Bash
+```bash
 lerobot-edit-dataset \
   --repo_id seeed_rebot_b601_rs/test \
   --operation.type delete_episodes \

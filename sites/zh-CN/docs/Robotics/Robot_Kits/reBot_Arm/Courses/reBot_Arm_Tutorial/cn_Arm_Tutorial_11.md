@@ -23,35 +23,40 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_1
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 3 阶段 · 第 11 章 · 实践</span>
-    <h2>11. Leader 与 Follower 校准及遥操作</h2>
-    <p>
-      如果你的系统还没有安装PCAN驱动，请看这里[reBot Arm B601-RS Quick Start | Seeed Studio Wiki](https://wiki.seeedstudio.com/rebot_b601_rs_getting_started/#software-setup-and-calibration-workflow)
-    </p>
+    <span className="eyebrow">第 3 阶段 · 第 11 章</span>
+    <h1>Leader 与 Follower 校准及遥操作</h1>
+    <p>完成接线和主从臂校准，再启动遥操作并检查关节映射、延迟与安全限制。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">校准从臂</a>
     </div>
   </div>
 </section>
 
 <a id="overview"></a>
 
-## Leader 与 Follower 校准及遥操作
+<a id="leader-与-follower-校准及遥操作"></a>
 
 ## 开箱接线及固定机械臂
 
 - reBot DM
 
-<iframe width="600" height="400" src="https://www.youtube.com/embed/llSa6qn3yrY?si=D3ZUoBbih8_qtcFD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<div className="video-container">
+  <iframe width="600" height="400" src="https://www.youtube.com/embed/vVxCOfu5ZCE" title="B601-DM 接线" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
+
 - reBot RS 
 
-<iframe width="600" height="400" src="https://www.youtube.com/embed/llSa6qn3yrY?si=Ejc4Q97tFzURuh1u" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<div className="video-container">
+  <iframe width="600" height="400" src="https://www.youtube.com/embed/llSa6qn3yrY?si=Ejc4Q97tFzURuh1u" title="B601-RS 接线" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
+
 如果你的系统还没有安装PCAN驱动，请看这里[reBot Arm B601-RS Quick Start | Seeed Studio Wiki](https://wiki.seeedstudio.com/rebot_b601_rs_getting_started/#software-setup-and-calibration-workflow)
 
 <div className="sensecraft-banner">
@@ -76,32 +81,52 @@ import 'katex/dist/katex.min.css';
 
 相信大家已经在第二阶段的时候创建了虚拟环境了，接下来我们只需要克隆相应的仓库和在所创建的conda中进行相应环境安装即可，这里一定不要使用虚拟机或者是WSL，最好装个Ubuntu22.04系统。
 
-**第 1 步**：克隆 Seeed 的 LeRobot 仓库
+<div className="rebot-step-flow">
 
-```Bash
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
+
+### 第 1 步：克隆 Seeed 的 LeRobot 仓库
+
+```bash
 mkdir ~/rebot_lerobot
 cd ~/rebot_lerobot
 git clone https://github.com/Seeed-Projects/lerobot.git
 ```
 
-**第 2 步**：进入虚拟环境并安装 LeRobot 与 reBot 插件
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
+
+### 第 2 步：进入虚拟环境并安装 LeRobot 与 reBot 插件
 
 切记，后续所有的流程都必须在虚拟环境和lerobot环境下进行
 
-```Bash
+```bash
 conda create -y -n rebot_arm python=3.12
 pip install -e ./lerobot
 ```
 
-```Bash
+```bash
 pip install lerobot-teleoperator-rebot-arm-102
 pip install lerobot-robot-seeed-b601
 pip install motorbridge
 ```
 
-**第 3 步**：安装 ffmpeg（视频编解码依赖）
+</div>
+</section>
 
-```Bash
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+<div className="rebot-step-content">
+
+### 第 3 步：安装 ffmpeg（视频编解码依赖）
+
+```bash
 conda install ffmpeg -c conda-forge
 ```
 
@@ -110,17 +135,24 @@ conda install ffmpeg -c conda-forge
 - 默认会安装 ffmpeg 7.X（支持 libsvtav1 编码器）
 - 如果遇到版本兼容问题，可以指定安装 ffmpeg 7.1.1：
 
-```Bash
+```bash
 conda install ffmpeg=7.1.1 -c conda-forge
 ```
 
 - 可通过 `ffmpeg -encoders | grep svtav1` 检查是否支持 libsvtav1 编码器
 
-**第 4 步**：Nvidia Jetson 设备特殊配置（电脑端跳过这一步）
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">4</span>
+<div className="rebot-step-content">
+
+### 第 4 步：Nvidia Jetson 设备特殊配置（电脑端跳过这一步）
 
 1. 对于 Jetson JetPack 6.0+ 设备（请确保在执行此步骤前安装了适配jetson的 PyTorch-gpu 和 Torchvision）：
 
-```Bash
+```bash
 # 通过 conda 安装 OpenCV 和其他依赖，仅适用于 Jetson JetPack 6.0+
 conda install -y -c conda-forge "opencv>=4.10.0.84"
  # 卸载 OpenCV
@@ -133,9 +165,16 @@ conda uninstall numpy
 pip3 install numpy==1.26.0 
 ```
 
-**第 5 步**：检查 PyTorch GPU 是否可用
+</div>
+</section>
 
-```Bash
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">5</span>
+<div className="rebot-step-content">
+
+### 第 5 步：检查 PyTorch GPU 是否可用
+
+```bash
 python3
 
 import torch
@@ -145,6 +184,13 @@ print(torch.cuda.is_available())   # 应输出 True
 输入exit()退出
 
 预警：输出 False 说明装成了 CPU 版，需进行重装PyTorch
+
+</div>
+</section>
+
+</div>
+
+<a id="course-topic"></a>
 
 ## 校准 Follower 臂
 
@@ -159,7 +205,7 @@ print(torch.cuda.is_available())   # 应输出 True
 
 **对于DM从臂校准**
 
-```Bash
+```bash
 sudo chmod 666 /dev/ttyACM*
 cd ~/rebot_lerobot/lerobot
 lerobot-calibrate \
@@ -171,7 +217,7 @@ lerobot-calibrate \
 
 **对于RS从臂校准**
 
-```Bash
+```bash
 sudo ip link set can0 down 2>/dev/null
 sudo ip link set can0 type can bitrate 1000000 
 sudo ip link set can0 up
@@ -186,7 +232,7 @@ lerobot-calibrate \
 
 （可选）如果你使用 Jetson（Jetpack 6.x），请执行以下命令查找 Jetson 对应的 CAN 端口号：
 
-```Bash
+```bash
 for i in /sys/class/net/can*; do
     [ "$(basename "$(readlink -f "$i/device/driver" 2>/dev/null)")" = "pcan" ] && basename "$i"
 done
@@ -215,7 +261,7 @@ can2  # 也可能是 can0、can1、其他 can 编号
 
 如果是初次连接，可能会报找不到串口/dev/ttyACM0,此时因为brltty在占用该串口，请执行如下步骤
 
-```Bash
+```bash
 sudo dmesg | grep ttyUSB #看到最后一行显示disconnected
 sudo apt remove brltty #移除brltty
 ```
@@ -226,7 +272,7 @@ sudo apt remove brltty #移除brltty
 
 按照提示，将leader机械臂移动到上图所示的零点，
 
-```Bash
+```bash
 sudo chmod 666 /dev/ttyUSB0
 
 lerobot-calibrate \
@@ -259,7 +305,7 @@ lerobot-calibrate \
 
 先对串口给予权限：
 
-```Bash
+```bash
 # leader
 sudo chmod 666 /dev/ttyUSB*
 # follower
@@ -268,7 +314,7 @@ sudo chmod 666 /dev/ttyACM*
 
 运行遥操作：
 
-```Bash
+```bash
 lerobot-teleoperate \
     --robot.type=seeed_b601_dm_follower \
     --robot.port=/dev/ttyACM0 \
@@ -283,7 +329,7 @@ lerobot-teleoperate \
 
 先对串口给予权限：
 
-```Bash
+```bash
 # leader
 sudo chmod 666 /dev/ttyUSB*  
 # follower
@@ -294,7 +340,7 @@ sudo ip link set can0 up
 
 运行遥操作：
 
-```Bash
+```bash
 lerobot-teleoperate \
 --robot.type=seeed_b601_rs_follower \
 --robot.port=can0 \
@@ -309,13 +355,13 @@ lerobot-teleoperate \
 
 遥操作"跟不跟手"，取决于两件事：转发回路每秒跑多少圈（频率），以及你的手到机械臂之间隔了多久（延迟）。
 
-## 延迟从哪里来？为什么必然存在？
+### 延迟从哪里来？为什么必然存在？
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-11cn/ch11-05cn.jpg" alt="" />
 </div>
 
-## 控制频率是多少？能设置吗？
+### 控制频率是多少？能设置吗？
 
 遥操作回路默认 **60 Hz**——每秒完成 60 圈"读 Leader → 映射 → 发 CAN → 回读"，每圈的时间预算是 16.7 ms。这个频率可以通过 teleoperate 配置中的 `fps` 参数调整，但有两点要知道：
 

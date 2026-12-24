@@ -28,20 +28,16 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_28/
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 6 · Chapter 28 · Theory</span>
-    <h2>28. Object Detection and Hand-Eye Calibration</h2>
-    <p>
-      Chapter 28 of the Seeed Physical AI Beginner's Course — object detection and hand-eye calibration: the vision task taxonomy, YOLO and open-vocabulary detection, oriented bounding boxes, NMS and mAP, ArUco markers with solvePnP, AX = XB hand-eye calibration, and 6-DoF grasp pose estimation with GraspNet.
-    </p>
+    <span className="eyebrow">Stage 6 · Chapter 28</span>
+    <h1>Object Detection and Hand-Eye Calibration</h1>
+    <p>Combine object detection, ArUco pose estimation, and hand-eye calibration to estimate usable grasp poses.</p>
     <div className="hero-actions">
       <a href="#overview">Chapter overview</a>
-      <a href="#detection">Detection algorithms</a>
       <a href="#hand-eye">Hand-eye calibration</a>
-      <a href="#grasp">6-DoF grasping</a>
     </div>
   </div>
 </section>

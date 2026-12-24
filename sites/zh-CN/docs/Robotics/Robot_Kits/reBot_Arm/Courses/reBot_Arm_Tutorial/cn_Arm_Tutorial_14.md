@@ -23,26 +23,23 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_1
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 3 阶段 · 第 14 章 · 理论与实践</span>
-    <h2>14. 数据集结构与质量检查</h2>
-    <p>
-      判断一份数据集能不能进训练，看四个维度：
-    </p>
+    <span className="eyebrow">第 3 阶段 · 第 14 章</span>
+    <h1>数据集结构与质量检查</h1>
+    <p>从文件结构、图像与动作回放检查数据集，判断何时删除、补录或重录。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">回放与图像检查</a>
     </div>
   </div>
 </section>
 
 <a id="overview"></a>
 
-## 数据集结构与质量检查
+<a id="数据集结构与质量检查"></a>
 
 ## 数据集的结构：硬盘上到底存了什么
 
@@ -77,7 +74,6 @@ import 'katex/dist/katex.min.css';
 | Parquet 表 | 每帧的数值：state、action、时间戳、索引 | 列式存储，读"第 3 关节的全部取值"不必加载整个文件 |
 | meta 元信息 | 结构定义、统计量、任务、episode 索引 | 加载器和训练程序先读它，才知道怎么解释前两者 |
 
----
 
 ## 什么样的数据算"好"：四条质量标准
 
@@ -87,7 +83,8 @@ import 'katex/dist/katex.min.css';
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-14cn/ch14-01cn.jpg" alt="" />
 </div>
 
----
+
+<a id="course-topic"></a>
 
 ## 回放与图像检查
 
@@ -100,7 +97,6 @@ import 'katex/dist/katex.min.css';
 - 动作与画面同步：夹爪闭合的瞬间，画面里正是夹爪碰到方块
 - 开头在标准起始姿态，结尾达成结束条件
 
----
 
 ## 发现问题怎么办：删除、补录还是整集重录
 

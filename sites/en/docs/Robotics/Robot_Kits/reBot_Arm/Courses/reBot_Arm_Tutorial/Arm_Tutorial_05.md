@@ -25,26 +25,25 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_5/
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 2 · Chapter 5 · Theory</span>
-    <h2>5. CAN Bus and Motor Communication</h2>
-    <p>
-      Chapter 5 of the Seeed Physical AI Beginner's Course — CAN bus basics, standard vs
-      extended data frames, the CAN data link layer, and SocketCAN.
-    </p>
+    <span className="eyebrow">Stage 2 · Chapter 5</span>
+    <h1>CAN Bus and Motor Communication</h1>
+    <p>Start with CAN bus fundamentals, compare the DM and RS data frames, and see where SocketCAN fits.</p>
     <div className="hero-actions">
-      <a href="#principles">CAN principles</a>
-      <a href="#protocol">CAN protocol</a>
+      <a href="#overview">Chapter overview</a>
       <a href="#socketcan">SocketCAN</a>
     </div>
   </div>
 </section>
 
-<section className="section-card">
-  <p>After completing this section, you should be able to understand the following questions:</p>
+<a id="overview"></a>
+
+## Learning Objectives
+
+<p>After completing this section, you should be able to understand the following questions:</p>
 
 - How a piece of data is sent out on the CAN bus;
 - What parts a CAN data frame consists of;
@@ -58,15 +57,9 @@ For practical development, it is not necessary to memorize every bit in a CAN fr
 The most important thing at the beginner stage is to first understand: **ID, DLC, Data**.
 :::
 
-</section>
+<a id="principles"></a>
 
 ## 5.1 CAN Basic Principles
-
-<section id="principles" className="section-card">
-  <div className="section-title">
-    <span>Principles</span>
-    <h2>5.1 CAN Basic Principles</h2>
-  </div>
 
 CAN is the abbreviation for Controller Area Network, and is an ISO international standardized serial communication protocol. The CAN bus network structure has two forms: closed-loop and open-loop.
 
@@ -78,15 +71,9 @@ Generally, the CAN bus network structure used by robotic arms or robots uses a c
 
 The bus consists of two signal lines, CAN_L and CAN_H. CAN transmits differential signals, representing the bus level through the voltage difference between the two signal lines, that is, CAN_H - CAN_L. The one corresponding to logic 1 is called the recessive level, and the one corresponding to logic 0 is called the dominant level. In ISO 11898, the recessive level is near a voltage difference of 0, and the dominant level is mainly near a voltage difference of 2V.
 
-</section>
+<a id="protocol"></a>
 
 ## 5.2 CAN Protocol
-
-<section id="protocol" className="section-card">
-  <div className="section-title">
-    <span>Protocol</span>
-    <h2>5.2 CAN Protocol</h2>
-  </div>
 
 | Frame Type | Frame Purpose |
 | :--- | :--- |
@@ -202,20 +189,12 @@ See the table below for a detailed explanation:
   <img width={600} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-5/ch5-03.png" alt="CAN data link layer" />
 </div>
 
-</section>
+<a id="socketcan"></a>
 
 ## 5.3 SocketCAN
 
-<section id="socketcan" className="section-card">
-  <div className="section-title">
-    <span>Tooling</span>
-    <h2>5.3 SocketCAN</h2>
-  </div>
-
 SocketCAN is a mainstream implementation of the CAN protocol on Linux systems. SocketCAN uses the socket API and Linux network stack technology to implement CAN device drivers as network interfaces, making it easy to use and highly compatible.
 
-Reference documentation for detailed usage: <a href="https://docs.linuxkernel.org.cn/networking/can.html" target="_blank" rel="noopener noreferrer">https://docs.linuxkernel.org.cn/networking/can.html</a>
-
-</section>
+Reference documentation for detailed usage: [SocketCAN documentation](https://docs.linuxkernel.org.cn/networking/can.html)
 
 </div>
