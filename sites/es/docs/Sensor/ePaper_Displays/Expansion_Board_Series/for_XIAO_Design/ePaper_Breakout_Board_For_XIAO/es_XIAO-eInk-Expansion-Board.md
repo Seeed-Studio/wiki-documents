@@ -1,8 +1,8 @@
 ---
-description: Introducción a la ePaper Breakout Board
-title: Introducción a la ePaper Breakout Board
+description: "Placa de expansión ePaper compacta con FPC de 24 pines, compatible con todas las placas Seeed Studio XIAO para controlar paneles E Ink mediante SPI."
+title: Primeros pasos con la placa de expansión ePaper
 keywords:
-  - XIAO eInk Expansion
+  - Expansión eInk para XIAO
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /XIAO-eInk-Expansion-Board
 sku: 104990843,104990845,104990846,104990847,104990853,104990855,104990857,104990858,104990859,104990861,105990172
@@ -11,7 +11,7 @@ last_update:
   date: 05/23/2023
   author: Carla
 createdAt: '2023-10-30'
-updatedAt: '2026-04-28'
+updatedAt: '2026-04-27'
 url: https://wiki.seeedstudio.com/es/XIAO-eInk-Expansion-Board/
 ---
 # Introducción a la ePaper Breakout Board

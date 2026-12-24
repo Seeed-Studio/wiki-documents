@@ -1,11 +1,11 @@
 ---
 title: XIAO STM32C5 のピン多重化
-description: ''
+description: "XIAO STM32C5（STM32C5A3CG Cortex-M33）のピン多重化ガイド。デジタル I/O、PWM、アナログ ADC、UART、I2C、SPI、RTC の使用方法を解説します。"
 keywords:
   - xiao
   - stm32
   - stm32c5
-  - pin multiplexing
+  - ピン多重化
 image: https://files.seeedstudio.com/wiki/XIAO_STM32C5/img/Seeed-Studio-XIAO-STM32C5.webp
 slug: /xiao_stm32c5_pin_multiplexing
 sku: 100036669
@@ -13,7 +13,7 @@ last_update:
   date: 08/26/2026
   author: Zeller
 createdAt: '2026-08-26'
-updatedAt: '2026-10-12'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/xiao_stm32c5_pin_multiplexing/
 ---
 import Tabs from '@theme/Tabs';

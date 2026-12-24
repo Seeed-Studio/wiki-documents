@@ -1,15 +1,15 @@
 ---
-description: Comenzando con la pantalla LCD SPI de 1.47 pulgadas
-title: Pantalla LCD SPI de 1.47 pulgadas
+description: "Módulo LCD IPS RGB SPI de 1,47 pulgadas y 172x320 con esquinas redondeadas, controlado por ST7789V3 (compatible con 3,3 V/5 V) para XIAO, Arduino y Raspberry Pi."
+title: Pantalla LCD SPI de 1,47 pulgadas
 keywords:
-  - oled display
+  - pantalla OLED
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /1-47inch_lcd_spi_display
 sku: 104990803
 last_update:
   date: 08/17/2023
   author: Citric
-createdAt: '2025-09-03'
+createdAt: '2023-08-17'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/es/1-47inch_lcd_spi_display/
 ---

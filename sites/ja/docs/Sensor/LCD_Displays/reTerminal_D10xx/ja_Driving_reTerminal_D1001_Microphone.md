@@ -1,5 +1,5 @@
 ---
-description: この記事では、reTerminal D1001 上の I2S マイクを駆動し、スピーカーを使って 10 秒録音・10 秒再生を繰り返すループを実装する方法を説明します。
+description: "ES7210 ADC を介してデュアルマイクの PCM 音声をキャプチャし、reTerminal D1001 の ES8311 スピーカー経路を使用して ESP-IDF の録音・再生ループを構築します。"
 sku: 100058144
 title: reTerminal D1001 マイクの駆動
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp

@@ -1,15 +1,15 @@
 ---
-description: Wio Terminal Chassis Battery(650mAh)
-title: Wio Terminal Chassis Battery(650mAh)
+description: "Wio Terminal 电池底座（650 mAh 可充电锂聚合物电池），配备 BQ27441 I2C 电量计、过流保护和 4 个 Grove 扩展接口。"
+title: Wio Terminal 电池底座（650mAh）
 keywords:
-  - Wio_terminal Extension_Board
+  - Wio_terminal 扩展板
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Wio-Terminal-Chassis-Battery_650mAh
 sku: 103990463, 103990564
 last_update:
   date: 1/30/2023
   author: jianjing Huang
-createdAt: '2025-08-07'
+createdAt: '2023-01-31'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/Wio-Terminal-Chassis-Battery_650mAh/
 ---

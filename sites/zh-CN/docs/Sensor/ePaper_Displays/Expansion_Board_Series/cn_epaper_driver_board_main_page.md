@@ -1,6 +1,6 @@
 ---
-description: 本文是 ePaper 驱动板的汇总页面。
-title: ePaper 驱动板总览
+description: "Seeed Studio XIAO 电子纸驱动板概述，对比 ESP32-S3（EE02、EE03、EE04、EE05）、nRF52840 BLE（EN04、EN05）以及 24 针/50 针 FPC 电子纸转接板。"
+title: 电子纸驱动板概述
 image: https://files.seeedstudio.com/wiki/Epaper/EE02/ee02head.webp
 slug: /xiao_epaper_display_board_overview
 sidebar_position: 1
@@ -8,7 +8,7 @@ last_update:
   date: 09/10/2026
   author: Luki
 createdAt: '2025-12-19'
-updatedAt: '2026-09-11'
+updatedAt: '2026-09-10'
 url: https://wiki.seeedstudio.com/cn/xiao_epaper_display_board_overview/
 ---
 

@@ -1,5 +1,5 @@
 ---
-description: 本文是 reTerminal D 系列的汇总页面。
+description: "以 reTerminal D1001 为代表的 reTerminal D 系列多媒体 HMI 终端概述（ESP32-P4 + ESP32-C6、8 英寸 800x1280 MIPI-DSI 触摸显示屏、摄像头和双麦克风音频）。"
 title: reTerminal D 系列
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/6-reTeriminal-D1001.webp
 slug: /reterminal_d10xx_main_page
@@ -8,7 +8,7 @@ last_update:
   date: 03/06/2026
   author: Jackson.Li
 createdAt: '2026-03-06'
-updatedAt: '2026-03-11'
+updatedAt: '2026-12-18'
 url: https://wiki.seeedstudio.com/cn/reterminal_d10xx_main_page/
 ---
 

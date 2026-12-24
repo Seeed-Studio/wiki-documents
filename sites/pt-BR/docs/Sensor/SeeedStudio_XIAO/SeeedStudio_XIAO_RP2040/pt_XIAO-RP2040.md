@@ -1,6 +1,6 @@
 ---
-description: Visão geral
-title: Introdução à Série Seeed Studio XIAO RP2040
+description: "Placa Raspberry Pi RP2040 com Arm Cortex-M0+ de dois núcleos (133 MHz, 2 MB de Flash, 264 KB de SRAM), 11 pinos PWM/digitais, 4 entradas analógicas, LED RGB e variante Plus com PMIC."
+title: Primeiros passos com a série Seeed Studio XIAO RP2040
 keywords:
   - xiao
 image: https://files.seeedstudio.com/wiki/XIAO-RP2040/img/xiao-rp2040-45font_1.webp
@@ -10,7 +10,7 @@ last_update:
   date: 10/12/2026
   author: shuxu hu
 createdAt: '2023-01-16'
-updatedAt: '2026-10-12'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/pt-br/XIAO-RP2040/
 ---
 

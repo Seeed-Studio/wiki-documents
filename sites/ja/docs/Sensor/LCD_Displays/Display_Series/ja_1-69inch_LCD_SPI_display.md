@@ -1,15 +1,15 @@
 ---
-description: 1.69インチLCD SPIディスプレイの使い方
-title: 1.69インチLCD SPIディスプレイ
+description: "ST7789V2で駆動する、XIAO、Arduino、Raspberry Pi向けの1.69インチ240x280角丸IPS RGB SPI LCDモジュール（3.3 V/5 V対応）。"
+title: 1.69インチ LCD SPIディスプレイ
 keywords:
-  - oledディスプレイ
+  - OLEDディスプレイ
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /1-69inch_lcd_spi_display
 sku: 104990802
 last_update:
-  date: 05/15/2025
+  date: 08/17/2023
   author: Citric
-createdAt: '2025-05-27'
+createdAt: '2023-08-17'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/1-69inch_lcd_spi_display/
 ---

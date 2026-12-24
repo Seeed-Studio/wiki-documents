@@ -1,11 +1,11 @@
 ---
-description: XIAO 0.96'' IPS Display (nRF52840) のはじめに。
-title: XIAO 0.96'' IPS Display (nRF52840) のはじめに
-sidebar_label: Getting Started
+description: "XIAO nRF52840 Plus（BLE 5.0）を搭載した XIAO 0.96インチ 80x160 IPS LCD 拡張ボード。PDM マイク、LSM6DS3 6軸 IMU、2つのユーザーボタン、Li-Po 充電機能を備えています。"
+title: XIAO 0.96インチ IPS ディスプレイ（nRF52840）入門
+sidebar_label: 入門ガイド
 keywords:
   - XIAO
   - nRF52840
-  - Display
+  - ディスプレイ
   - LCD
   - 0.96
 image: https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/logo_nrf52840.webp

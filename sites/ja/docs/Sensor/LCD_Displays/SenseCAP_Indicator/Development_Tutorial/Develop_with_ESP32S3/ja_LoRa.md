@@ -1,15 +1,15 @@
 ---
-description: LoRa®
+description: "ESP-IDF を使用して、SenseCAP Indicator D1L および D1Pro に搭載された SX1262 LoRa トランシーバーでサブ GHz のピアツーピアパケットを送受信します。"
 title: LoRa®
 keywords:
-  - SenseCAP Indicator ESP32 Development Tutorial Lora
+  - SenseCAP Indicator ESP32 開発チュートリアル Lora
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_ESP32_LoRa
 last_update:
   date: 5/23/2023
   author: Thomas
 createdAt: '2023-05-17'
-updatedAt: '2025-09-10'
+updatedAt: '2025-09-04'
 url: https://wiki.seeedstudio.com/ja/SenseCAP_Indicator_ESP32_LoRa/
 ---
 # **LoRa®**

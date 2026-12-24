@@ -1,5 +1,5 @@
 ---
-description: Este artigo irá guiá-lo a acionar o alto-falante I2S no reTerminal D1001.
+description: "Acione o alto-falante integrado do reTerminal D1001 no ESP-IDF usando o I2S do ESP32-P4, o codec de áudio mono ES8311, o expansor de E/S I2C PCA9535 e o amplificador de potência NS4150B."
 sku: 100058144
 title: Acionando o alto-falante do reTerminal D1001
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp

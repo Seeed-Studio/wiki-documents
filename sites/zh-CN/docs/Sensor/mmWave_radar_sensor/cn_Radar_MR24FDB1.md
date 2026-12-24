@@ -1,15 +1,15 @@
 ---
-description: 24GHz 毫米波人体跌倒检测
+description: "MR24FDB1 24 GHz Infineon 多普勒毫米波 UART 雷达模块，用于保护隐私的人体跌倒检测和运动警报。"
 title: 24GHz 毫米波人体跌倒检测
 keywords:
-  - mmWave_radar_sensor
+  - 毫米波雷达传感器
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR24FDB1
 sku: 101990884
 last_update:
   date: 1/12/2023
   author: jianjing Huang
-createdAt: '2024-07-18'
+createdAt: '2023-01-12'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/Radar_MR24FDB1/
 ---

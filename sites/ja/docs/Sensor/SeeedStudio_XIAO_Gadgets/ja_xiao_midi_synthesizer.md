@@ -1,12 +1,12 @@
 ---
-description: XIAO MIDI シンセサイザーの入門ガイド
-title: XIAO MIDI シンセサイザーの入門ガイド
+description: "XIAO ESP32-C3とDream SAM2695 64音ポリフォニックGeneral MIDI音源ICを搭載し、オーディオジャックとボタンを備えたポケットサイズのMIDIシンセサイザーガジェット。"
+title: XIAO MIDI Synthesizer 入門
 keywords:
   - XIAO
   - MIDI
   - ESP32-C3
   - SAM2695
-  - synthesizer
+  - シンセサイザー
 sidebar_position: 7
 image: https://files.seeedstudio.com/wiki/xiao_midi_synthesizer/1.webp
 slug: /xiao_midi_synthesizer

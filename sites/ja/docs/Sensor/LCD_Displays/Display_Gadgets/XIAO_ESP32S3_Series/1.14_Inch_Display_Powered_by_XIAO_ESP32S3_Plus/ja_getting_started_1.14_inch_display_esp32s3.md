@@ -1,6 +1,6 @@
 ---
-description: XIAO 1.14'' IPS Display (ESP32-S3) の入門ガイド。
-title: XIAO 1.14'' IPS Display (ESP32-S3) 入門ガイド
+description: "XIAO ESP32-S3 Plusを搭載した1.14インチ135x240 IPS LCD拡張ボード。PDMマイク、6軸IMU、Grove I2Cポート、ユーザーボタン、リチウムポリマーバッテリー管理機能を備えています。"
+title: XIAO 1.14インチ IPSディスプレイ（ESP32-S3）入門
 keywords:
   - XIAO
   - ESP32-S3

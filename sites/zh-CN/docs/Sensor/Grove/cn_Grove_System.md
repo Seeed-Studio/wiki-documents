@@ -1,6 +1,6 @@
 ---
-description: Grove 生态系统简介
-title: Grove 生态系统简介
+description: "全面介绍 Seeed Studio Grove 模块化 4 针生态系统，涵盖 I2C、UART、数字和模拟引脚定义标准、3.3 V/5 V 兼容性、基础扩展板以及 400 多种模块。"
+title: Grove 生态系统介绍
 keywords:
   - Grove
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

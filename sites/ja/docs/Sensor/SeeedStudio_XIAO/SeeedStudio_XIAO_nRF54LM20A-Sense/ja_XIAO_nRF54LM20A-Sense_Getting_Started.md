@@ -1,10 +1,10 @@
 ---
 title: XIAO nRF54LM20A Sense 入門ガイド
-description: ''
+description: "Nordic nRF54LM20A（128 MHz Cortex-M33 + RISC-V コプロセッサ、2 MB NVM + 8 MB フラッシュ、512 KB RAM、nPM1300 PMIC）を搭載し、28 個の GPIO と Sense IMU／マイクを備えた BLE 6.0/Matter/Thread ボード。"
 keywords:
   - xiao
   - nrf54lm20a
-  - pin_multiplexing
+  - ピン多重化
 image: https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/Seeed-Studio-XIAO-nRF54LM20A-Sense.webp
 slug: /xiao_nrf54lm20a_getting_started
 sku: 100018440
@@ -12,7 +12,7 @@ last_update:
   date: 08/24/2026
   author: Zeller
 createdAt: '2025-05-13'
-updatedAt: '2026-10-12'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/xiao_nrf54lm20a_getting_started/
 ---
 import Tabs from '@theme/Tabs';

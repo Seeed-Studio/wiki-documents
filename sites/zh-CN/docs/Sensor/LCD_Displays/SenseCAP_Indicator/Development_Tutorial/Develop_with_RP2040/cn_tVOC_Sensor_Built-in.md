@@ -1,15 +1,15 @@
 ---
-description: tVOC 传感器内置
-title: tVOC 传感器内置
+description: "通过 RP2040 从 SenseCAP Indicator D1S/D1Pro 内置的 Sensirion SGP40 I2C 传感器读取室内空气质量 VOC 指数（1-500）。"
+title: 内置 tVOC 传感器
 keywords:
-  - Indicator Development Tutorial RP2040
+  - Indicator RP2040 开发教程
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_RP2040_tVOC
 last_update:
   date: 5/23/2023
   author: Thomas
 createdAt: '2023-05-17'
-updatedAt: '2025-09-04'
+updatedAt: '2023-12-21'
 url: https://wiki.seeedstudio.com/cn/SenseCAP_Indicator_RP2040_tVOC/
 ---
 # **tVOC 传感器（内置）**

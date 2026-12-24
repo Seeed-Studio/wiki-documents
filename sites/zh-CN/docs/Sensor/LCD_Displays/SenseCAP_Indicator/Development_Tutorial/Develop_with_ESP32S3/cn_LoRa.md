@@ -1,8 +1,8 @@
 ---
-description: LoRa®
+description: "使用 ESP-IDF 和 SenseCAP Indicator D1L 及 D1Pro 板载的 SX1262 LoRa 收发器，发送和接收亚 GHz 点对点数据包。"
 title: LoRa®
 keywords:
-  - SenseCAP Indicator ESP32 Development Tutorial Lora
+  - SenseCAP Indicator ESP32 开发教程 LoRa
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_ESP32_LoRa
 last_update:

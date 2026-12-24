@@ -1,5 +1,5 @@
 ---
-description: Wio Terminal com CircuitPython
+description: "Grave e execute o Adafruit CircuitPython por meio do bootloader UF2 no Wio Terminal equipado com ATSAMD51."
 title: Wio Terminal com CircuitPython
 keywords:
   - Wio_terminal
@@ -9,7 +9,7 @@ last_update:
   date: 1/31/2023
   author: jianjing Huang
 createdAt: '2023-01-31'
-updatedAt: '2026-03-13'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/pt-br/Wio-Terminal-CircuitPython/
 ---
 # CircuitPython no Wio Terminal

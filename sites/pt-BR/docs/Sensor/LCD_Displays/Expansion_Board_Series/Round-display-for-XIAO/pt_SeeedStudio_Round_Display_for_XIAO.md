@@ -1,9 +1,9 @@
 ---
-description: Tutorial básico da XIAO Round Dislay
-title: Introdução ao Seeed Studio Round Display para XIAO
+description: "Placa de expansão Seeed Studio com tela redonda de 1,28 polegada, resolução de 240x240 e toque capacitivo (GC9A01 + CHSC6X) para XIAO, com RTC PCF8563, slot microSD e carregamento de bateria Li-Po."
+title: Primeiros passos com a tela redonda Seeed Studio para XIAO
 keywords:
   - XIAO
-  - Round Dislay
+  - Tela redonda
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /get_start_round_display
 sidebar_position: 1

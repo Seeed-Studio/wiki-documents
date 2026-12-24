@@ -1,14 +1,14 @@
 ---
-description: MicroSD
+description: "使用 Arduino 从 RP2040 协处理器通过 SPI 读取和写入 SenseCAP Indicator microSD 卡槽中的文件。"
 title: MicroSD
 keywords:
-  - Development Tutorial
+  - 开发教程
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_RP2040_MicroSD
 last_update:
   date: 5/23/2023
   author: Thomas
-createdAt: '2025-05-30'
+createdAt: '2023-05-17'
 updatedAt: '2025-09-04'
 url: https://wiki.seeedstudio.com/cn/SenseCAP_Indicator_RP2040_MicroSD/
 ---

@@ -1,6 +1,6 @@
 ---
-description: SenseCAP Indicator ネイティブファームウェアの使用開始
-title: ネイティブファームウェア
+description: "SenseCAP Indicator D1、D1S、D1Pro、D1L の工場出荷時ファームウェアを使用して、SCD41 の CO2、SGP40 の tVOC、Grove の温湿度をリアルタイムで表示し、LoRaWAN でデータをアップリンクします。"
+title: 標準ファームウェア
 keywords:
   - SenseCAP Indicator
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -9,8 +9,8 @@ sidebar_position: 1
 last_update:
   date: 11/16/2023
   author: Spencer
-createdAt: '2025-05-27'
-updatedAt: '2025-09-17'
+createdAt: '2023-05-17'
+updatedAt: '2023-11-16'
 url: https://wiki.seeedstudio.com/ja/SenseCAP_Indicator_Native_Firmware/
 ---
 

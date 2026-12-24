@@ -1,6 +1,6 @@
 ---
-description: Multiplexação de pinos com o Seeed Studio XIAO CH32X035
-title: Multiplexação de pinos com o Seeed Studio XIAO CH32X035
+description: "Guia de multiplexação de pinos para XIAO CH32X035 (WCH CH32X035G8U6 RISC-V), abrangendo 18 entradas/saídas digitais, 17 saídas PWM, 10 canais ADC, UART por hardware, I2C e SPI."
+title: Multiplexação de pinos com Seeed Studio XIAO CH32X035
 keywords:
   - Seeed Studio XIAO CH32X035
   - Arduino

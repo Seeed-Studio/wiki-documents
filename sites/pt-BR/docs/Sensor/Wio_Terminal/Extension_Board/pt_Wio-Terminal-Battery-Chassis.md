@@ -1,15 +1,15 @@
 ---
-description: Chassi de Bateria para Wio Terminal
-title: Chassi de Bateria para Wio Terminal
+description: "Base de expansão Wio Terminal Battery Chassis v1 com bateria Li-Po de 650 mAh, carregamento USB-C e 4 portas Grove I2C/analógicas/digitais/UART adicionais."
+title: Chassi de bateria do Wio Terminal
 keywords:
-  - Wio_terminal Extension_Board
+  - Wio_terminal Placa_de_expansão
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Wio-Terminal-Battery-Chassis
 last_update:
   date: 1/30/2023
   author: jianjing Huang
 createdAt: '2023-01-31'
-updatedAt: '2026-03-16'
+updatedAt: '2025-08-18'
 url: https://wiki.seeedstudio.com/pt-br/Wio-Terminal-Battery-Chassis/
 ---
 

@@ -1,15 +1,15 @@
 ---
-description: 入门指南：1.69英寸LCD SPI 显示屏
-title: 1.69英寸LCD SPI 显示屏
+description: "1.69 英寸 240x280 圆角 IPS RGB SPI LCD 模块，由 ST7789V2 驱动（兼容 3.3 V/5 V），适用于 XIAO、Arduino 和 Raspberry Pi。"
+title: 1.69 英寸 LCD SPI 显示屏
 keywords:
-  - oled display
+  - OLED 显示屏
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /1-69inch_lcd_spi_display
 sku: 104990802
 last_update:
   date: 08/17/2023
   author: Citric
-createdAt: '2025-08-07'
+createdAt: '2023-08-17'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/1-69inch_lcd_spi_display/
 ---

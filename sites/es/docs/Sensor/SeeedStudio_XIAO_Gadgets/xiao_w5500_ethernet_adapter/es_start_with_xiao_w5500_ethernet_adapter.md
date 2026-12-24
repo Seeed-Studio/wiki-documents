@@ -1,6 +1,6 @@
 ---
-description: Primeros pasos con el Adaptador Ethernet XIAO W5500
-title: Primeros pasos con el Adaptador Ethernet XIAO W5500
+description: "Dispositivo compacto de desarrollo Ethernet cableado con PoE que combina XIAO ESP32-S3 Plus, un controlador Ethernet SPI W5500 y un módulo de alimentación aislado de 5 V IEEE 802.3af."
+title: Primeros pasos con el adaptador Ethernet XIAO W5500
 keywords:
   - ethernet
   - w5500
@@ -12,7 +12,7 @@ last_update:
   date: 10/13/2026
   author: Citric
 createdAt: '2025-06-10'
-updatedAt: '2026-08-03'
+updatedAt: '2026-10-13'
 url: https://wiki.seeedstudio.com/es/xiao_w5500_ethernet_adapter/
 ---
 

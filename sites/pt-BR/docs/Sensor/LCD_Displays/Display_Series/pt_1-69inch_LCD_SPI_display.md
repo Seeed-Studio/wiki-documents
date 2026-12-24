@@ -1,8 +1,8 @@
 ---
-description: Introdução ao Display LCD SPI de 1,69 polegadas
-title: 1.69 inch LCD SPI Display
+description: "Módulo LCD IPS RGB SPI de 1,69 polegada, 240x280 e cantos arredondados, controlado pelo ST7789V2 (compatível com 3,3 V/5 V) para XIAO, Arduino e Raspberry Pi."
+title: Display LCD SPI de 1,69 polegada
 keywords:
-  - oled display
+  - display OLED
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /1-69inch_lcd_spi_display
 sku: 104990802
@@ -10,7 +10,7 @@ last_update:
   date: 08/17/2023
   author: Citric
 createdAt: '2023-08-17'
-updatedAt: '2026-03-20'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/1-69inch_lcd_spi_display/
 ---
 

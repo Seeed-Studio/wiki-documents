@@ -1,6 +1,6 @@
 ---
-description: mmWave Kit And Grove を ESPHome に接続
-title: mmWave Kit And Grove を ESPHome に接続
+description: "ESPHome と Home Assistant で、XIAO ESP32-C3 MR24HPC1 24 GHz ミリ波人体検知キットを外部 Grove センサーで拡張します。"
+title: ミリ波キットと Grove を ESPHome に接続する
 keywords:
   - ESPHome
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
@@ -9,8 +9,8 @@ sidebar_position: 1
 last_update:
   date: 12/09/2023
   author: Allen
-createdAt: '2025-05-27'
-updatedAt: '2025-09-19'
+createdAt: '2023-12-12'
+updatedAt: '2025-09-11'
 url: https://wiki.seeedstudio.com/ja/mmWave_Kit_And_Grove_Connect_To_ESPHome/
 ---
 

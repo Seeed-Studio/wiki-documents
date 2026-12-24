@@ -1,10 +1,10 @@
 ---
-title: Introdução ao XIAO nRF54LM20A Sense
-description: ''
+title: Primeiros passos com o XIAO nRF54LM20A Sense
+description: "Placa Nordic nRF54LM20A (Cortex-M33 de 128 MHz + coprocessador RISC-V, 2 MB de NVM + 8 MB de Flash, 512 KB de RAM, PMIC nPM1300) com BLE 6.0/Matter/Thread, 28 GPIOs e IMU/microfone Sense."
 keywords:
   - xiao
   - nrf54lm20a
-  - pin_multiplexing
+  - multiplexação_de_pinos
 image: https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/Seeed-Studio-XIAO-nRF54LM20A-Sense.webp
 slug: /xiao_nrf54lm20a_getting_started
 sku: 100018440
@@ -12,7 +12,7 @@ last_update:
   date: 08/24/2026
   author: Zeller
 createdAt: '2025-05-13'
-updatedAt: '2026-10-12'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/pt-br/xiao_nrf54lm20a_getting_started/
 ---
 import Tabs from '@theme/Tabs';

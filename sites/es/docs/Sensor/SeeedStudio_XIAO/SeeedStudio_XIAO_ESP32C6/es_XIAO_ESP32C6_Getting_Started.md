@@ -1,5 +1,5 @@
 ---
-description: Primeros pasos con Seeed Studio XIAO ESP32C6.
+description: "Placa Espressif ESP32-C6 con doble RISC-V (160 MHz, 4 MB de Flash, 512 KB de SRAM), Wi-Fi 6 de 2,4 GHz, BLE 5.0, Zigbee y Thread, con 11 GPIO PWM, 7 pines ADC y carga de batería."
 title: Primeros pasos con Seeed Studio XIAO ESP32C6
 image: https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/2/-/2-113991254-seeedxiao-esp32c6-font.jpg
 keywords:
@@ -14,7 +14,7 @@ last_update:
   date: 08/05/2024
   author: Spencer
 createdAt: '2024-03-29'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/es/xiao_esp32c6_getting_started/
 ---
 import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';

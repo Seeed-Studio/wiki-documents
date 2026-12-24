@@ -1,5 +1,5 @@
 ---
-description: 本文是 reTerminal E 系列的汇总页面。
+description: "reTerminal E 系列 ESP32-S3 电子纸终端概览，对比 E1001（7.5\" 单色）、E1002（7.3\" Spectra 6 彩色）、E1003（10.3\" 16 级灰度触控）和 E1004（13.3\" Spectra 6 彩色）。"
 title: reTerminal E 系列
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /reterminal_e10xx_main_page
@@ -9,7 +9,7 @@ last_update:
   date: 09/10/2026
   author: Luki
 createdAt: '2025-07-25'
-updatedAt: '2026-09-11'
+updatedAt: '2026-09-10'
 url: https://wiki.seeedstudio.com/cn/reterminal_e10xx_main_page/
 ---
 # reTerminal E 系列电子纸显示器概览

@@ -1,15 +1,15 @@
 ---
-description: 播放和录音
-title: 播放和录音
+description: "通过 I2S 在 microSD 和 Wio Terminal 上的 WM8960 ReSpeaker 2-Mics HAT 之间播放和录制立体声音频。"
+title: 播放和录制
 keywords:
-  - Wio_terminal Audio
+  - Wio_terminal 音频
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Wio-Terminal-Audio-Play-Record
 last_update:
   date: 1/16/2023
   author: jianjing Huang
 createdAt: '2023-01-16'
-updatedAt: '2025-08-07'
+updatedAt: '2023-03-06'
 url: https://wiki.seeedstudio.com/cn/Wio-Terminal-Audio-Play-Record/
 ---
 

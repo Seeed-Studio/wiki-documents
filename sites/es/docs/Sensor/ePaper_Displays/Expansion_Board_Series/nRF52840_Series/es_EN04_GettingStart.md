@@ -1,8 +1,8 @@
 ---
-description: Introducción a XIAO ePaper Display Board(nRF52840) - EN04
-title: Introducción a EN04
+description: "Placa de pantalla ePaper XIAO EN04 con XIAO nRF52840 Plus de consumo ultrabajo (BLE 5.0), compatible con paneles ePaper de 24 y 50 pines, carga Li-Po y OpenDisplay/OpenEPaperLink."
+title: Primeros pasos con EN04
 keywords:
-  - epaper
+  - papel electrónico
 image: https://files.seeedstudio.com/wiki/Epaper/EN04/EN04_2.webp
 sidebar_position: 1
 slug: /epaper_EN04
@@ -11,7 +11,7 @@ last_update:
   date: 10/8/2026
   author: Nemo
 createdAt: '2025-09-25'
-updatedAt: '2026-10-08'
+updatedAt: '2026-10-20'
 url: https://wiki.seeedstudio.com/es/epaper_EN04/
 ---
 import Tabs from '@theme/Tabs';

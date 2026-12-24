@@ -1,6 +1,6 @@
 ---
-description: Grove エコシステムの概要
-title: Grove エコシステムの概要
+description: "Seeed Studio Grove モジュール式4ピンエコシステムの包括的な概要。I2C、UART、デジタル、アナログのピン配置規格、3.3 V/5 V互換性、ベースシールド、400種類以上のモジュールを紹介します。"
+title: Grove エコシステムの紹介
 keywords:
   - Grove
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

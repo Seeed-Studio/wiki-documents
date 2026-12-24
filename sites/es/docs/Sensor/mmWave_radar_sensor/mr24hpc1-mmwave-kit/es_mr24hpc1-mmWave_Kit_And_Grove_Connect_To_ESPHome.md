@@ -1,6 +1,6 @@
 ---
-description: Kit mmWave y Grove se conectan a ESPHome
-title: Kit mmWave y Grove se conectan a ESPHome
+description: "Amplía el kit de detección humana mmWave de 24 GHz XIAO ESP32-C3 MR24HPC1 con sensores Grove externos en ESPHome y Home Assistant."
+title: Conexión del kit mmWave y Grove a ESPHome
 keywords:
   - ESPHome
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
@@ -10,7 +10,7 @@ last_update:
   date: 12/09/2023
   author: Allen
 createdAt: '2023-12-12'
-updatedAt: '2025-09-03'
+updatedAt: '2025-09-11'
 url: https://wiki.seeedstudio.com/es/mmWave_Kit_And_Grove_Connect_To_ESPHome/
 ---
 
