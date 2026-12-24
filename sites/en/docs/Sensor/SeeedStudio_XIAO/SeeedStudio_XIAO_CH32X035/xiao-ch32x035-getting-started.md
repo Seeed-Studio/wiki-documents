@@ -23,11 +23,11 @@ import TabItem from '@theme/TabItem';
 # Getting Started with Seeed Studio XIAO CH32X035
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:280, maxWidth:'100%', height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-hero.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:600, maxWidth:'100%', height:'auto'}}/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
-  <a class="get_one_now_item" aria-disabled="true" target="_blank">
+  <a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank">
   <strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong>
   </a>
 </div><br></br>
@@ -62,15 +62,14 @@ Seeed Studio XIAO CH32X035 is a compact RISC-V development board that brings the
 
 ### Front
 
-<div style={{textAlign:'center'}}>{/* Front board overview */}</div>
+<div style={{textAlign:'center'}}><a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-front.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-front.png" alt="XIAO CH32X035 front pinout" loading="lazy" style={{width:1000,maxWidth:'100%',height:'auto'}}/></a></div>
 
 ### Back
 
-<div style={{textAlign:'center'}}>{/* Back board overview */}</div>
+<div style={{textAlign:'center'}}><a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-back.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-back.png" alt="XIAO CH32X035 back pinout" loading="lazy" style={{width:1000,maxWidth:'100%',height:'auto'}}/></a></div>
 
 ## Pin Map
 
-<div style={{textAlign:'center'}}>{/* Pinout diagram */}</div>
 
 <div class="xiao-pin-map">
   <table>
@@ -741,30 +740,78 @@ Follow the steps in [Enter upload mode with R](#upload-with-r-button). Once the 
 
 ## Restore the Onboard TinyUF2 Bootloader {#restore-tinyuf2}
 
-<div style={{textAlign:'center'}}>{/* BOOT button and ISP recovery tool */}</div>
+If any of the following occurs, try restoring the TinyUF2 bootloader:
 
-Use this recovery procedure when TinyUF2 is missing or needs to be restored. The recovery kit can overwrite the existing application.
+- The board cannot enter UF2 upload mode.
+- A short press of R cannot reset the sketch.
+- A long press of R cannot open the UF2 drive while a sketch is running.
+- The TinyUF2 bootloader has been overwritten.
 
-**Step 1.** Download and extract the <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip" download="xiao-ch32x035-bootloader-recovery.zip">XIAO CH32X035 bootloader recovery kit</a>, then run `flash.bat` on Windows. Follow the tool's USB connection prompt.
+:::caution
+Recovery may overwrite the current application. Back it up and disconnect the battery, external power, and other WCH boards.
+:::
 
-**Step 2.** Disconnect USB, hold **B (BOOT)**, and reconnect USB. Release **B (BOOT)** after one to two seconds. The board enters WCH USB ISP and the recovery tool writes `tinyuf2.bin`.
+### Step 1. Flash the bootloader
 
-**Step 3.** After the tool reports a successful write and verification, disconnect USB and follow the steps in <a href="#upload-with-r-button">Enter upload mode with R</a> to check for `XIAO035BOOT`.
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+1. Download and extract the [XIAO CH32X035 Bootloader Recovery Kit](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip).
+2. Install the WinUSB driver using Zadig.
+
+<details>
+<summary>Zadig driver installation steps</summary>
+
+1. Open [Zadig](https://zadig.akeo.ie/) and select **Options > List All Devices**.
+2. Hold **B (BOOT)** while reconnecting USB-C. Select **USB Module** (`1A86:55E0`) only.
+3. If the current driver is already **WinUSB**, skip installation. Otherwise, select **WinUSB** on the right and click **Install Driver** or **Replace Driver**.
+
+   <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-bootloader-zadig-install-winusb.png" alt="Select USB Module (1A86:55E0) and replace the driver with WinUSB" style={{width:480, maxWidth:'100%', height:'auto'}}/></div>
+4. Hold **B** while reconnecting USB-C again. Confirm **WinUSB** on the left, then close Zadig.
+
+   <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-bootloader-zadig-confirm-winusb.png" alt="Confirm the current driver is WinUSB" style={{width:480, maxWidth:'100%', height:'auto'}}/></div>
+
+If USB Module disappears, re-enter USB ISP mode with B.
+
+</details>
+
+3. Double-click `flash.bat` and approve the administrator prompt.
+4. When prompted, hold **B (BOOT)** while reconnecting USB-C. Release B after one to two seconds. If USB ISP is already detected, flashing starts automatically.
+
+</TabItem>
+<TabItem value="macos" label="macOS">
+
+No additional USB driver is required. Run the following commands in Terminal to download, extract, and launch the recovery tool.
+
+```bash
+dir="$HOME/Downloads/XIAO-CH32X035"
+zip="$dir/xiao-ch32x035-bootloader-recovery.zip"
+mkdir -p "$dir" &&
+  curl -fLsS 'https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip' -o "$zip" &&
+  unzip -oq "$zip" -d "$dir" &&
+  bash "$dir/xiao-ch32x035-bootloader-kit-1.0.2/flash.sh"
+```
+
+When prompted, hold **B (BOOT)** while reconnecting USB-C. Release B after one to two seconds.
+
+</TabItem>
+</Tabs>
+
+When `Bootloader flashed successfully.` appears, continue to Step 2.
+
+### Step 2. Upload the Blink UF2
+
+1. Disconnect USB-C.
+2. Hold **R (RESET)** while reconnecting USB-C. Release R when `XIAO035BOOT` appears.
+3. Drag the included <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XIAO-CH32X035-Blink-v2.uf2" download="XIAO-CH32X035-Blink-v2.uf2">XIAO-CH32X035-Blink-v2.uf2</a> file onto the drive.
+
+The board restarts and the onboard green user LED blinks.
 
 ## Troubleshooting
 
 ### Q1: What if I can't find XIAO035BOOT? {#xiao035boot-not-found}
 
 If `XIAO035BOOT` does not appear in your file manager, check that the USB cable supports data transfer, then hold R while reconnecting USB to a different port on your computer (see [Enter upload mode with R](#upload-with-r-button)). If the drive still does not appear, see [Restore the onboard TinyUF2 bootloader](#restore-tinyuf2).
-
-### Q2: What if the TinyUF2 recovery tool cannot open the device on Windows?
-
-If Windows detects the WCH USB ISP device but `flash.bat` cannot open it, use [Zadig](https://zadig.akeo.ie/) to install the WinUSB driver for that device.
-
-1. Follow [Restore the Onboard TinyUF2 Bootloader](#restore-tinyuf2) to enter WCH USB ISP mode by holding **B (BOOT)** while connecting USB.
-2. In Zadig, choose **Options > List All Devices**. Select the WCH USB ISP device with USB ID `1A86:55E0`. If that ID is missing, check that the board has entered ISP mode.
-3. Select **WinUSB** as the target driver, then click **Install Driver** or **Replace Driver**.
-4. Run `flash.bat` again. After the write and verification succeed, follow the steps in [Enter upload mode with R](#upload-with-r-button) and check that `XIAO035BOOT` appears in your file manager.
 
 ## Resources
 
