@@ -1,5 +1,5 @@
 ---
-description: tVOC Sensor Built-in
+description: "Read indoor air-quality VOC Index (1-500) from the built-in Sensirion SGP40 I2C sensor on SenseCAP Indicator D1S/D1Pro via RP2040."
 title: tVOC Sensor Built-in
 keywords:
   - Indicator Development Tutorial RP2040

@@ -1,5 +1,5 @@
 ---
-description: mmWave Kit And Grove Connect To ESPHome
+description: "Extend the XIAO ESP32-C3 MR24HPC1 24 GHz mmWave Human Detection Kit with external Grove sensors in ESPHome and Home Assistant."
 title: mmWave Kit And Grove Connect To ESPHome
 keywords:
   - ESPHome

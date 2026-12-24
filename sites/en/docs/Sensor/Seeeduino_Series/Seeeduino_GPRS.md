@@ -1,5 +1,5 @@
 ---
-description: Seeeduino GPRS
+description: "Seeeduino GPRS ATmega32U4 + SIM800H quad-band GSM/GPRS, Bluetooth 3.0, and FM radio IoT board supporting cellular data, SMS, and voice calls."
 title: Seeeduino GPRS
 keywords:
   - Seeeduino

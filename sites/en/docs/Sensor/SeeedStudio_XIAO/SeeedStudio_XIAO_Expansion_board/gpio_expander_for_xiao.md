@@ -1,5 +1,5 @@
 ---
-description: Create a doc page with rich content.
+description: "MCP23017 I2C GPIO expansion board adding 16 configurable digital I/O pins and Grove/header breakouts to Seeed Studio XIAO boards."
 title: IO Expander for XIAO
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /io_expander_for_xiao

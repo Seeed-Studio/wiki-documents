@@ -1,5 +1,5 @@
 ---
-description: Wi-Fi
+description: "Configure 2.4 GHz Wi-Fi station scanning, connection, and HTTP networking in ESP-IDF on the SenseCAP Indicator ESP32-S3 MCU."
 title: Wi-Fi
 keywords:
   - SenseCAP Indicator ESP32 Development Tutorial

@@ -1,6 +1,6 @@
 ---
 title: Getting Started with XIAO nRF54LM20A Sense
-description: ''
+description: "Nordic nRF54LM20A (128 MHz Cortex-M33 + RISC-V coprocessor, 2 MB NVM + 8 MB Flash, 512 KB RAM, nPM1300 PMIC) BLE 6.0/Matter/Thread board with 28 GPIOs and Sense IMU/mic."
 keywords:
   - xiao
   - nrf54lm20a

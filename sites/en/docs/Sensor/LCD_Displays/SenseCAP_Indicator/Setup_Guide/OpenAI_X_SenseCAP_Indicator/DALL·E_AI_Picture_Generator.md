@@ -1,5 +1,5 @@
 ---
-description: DALL·E AI Picture Generator
+description: "Generate and render AI images from text prompts on the SenseCAP Indicator 4-inch 480x480 screen using the OpenAI DALL-E API."
 title: DALL·E AI Picture Generator
 keywords:
   - Get Started with SenseCAP Indicator

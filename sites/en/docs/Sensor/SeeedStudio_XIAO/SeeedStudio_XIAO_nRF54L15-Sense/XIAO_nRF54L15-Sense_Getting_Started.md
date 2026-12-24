@@ -1,6 +1,6 @@
 ---
 title: Seeed Studio XIAO nRF54L15(Sense)
-description: ''
+description: "Nordic nRF54L15 (128 MHz Arm Cortex-M33 + RISC-V coprocessor, 1.5 MB NVM, 256 KB RAM) BLE 6.0, Matter, Thread, Zigbee, and NFC board; Sense adds 6-axis IMU and PDM mic."
 image: https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/1-101991422-XIAO-nRF54L15-Sense.webp
 slug: /xiao_nrf54l15_sense_getting_started
 sku: 101991421, 101991422, 114993696, 114993697, 100039813

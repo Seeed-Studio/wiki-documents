@@ -1,5 +1,5 @@
 ---
-description: 24GHz mmWave Human Static Presence
+description: "MR24HPB1 24 GHz Infineon Doppler mmWave UART radar module for stationary and moving human presence detection."
 title: 24GHz mmWave Human Static Presence
 keywords:
   - mmWave_radar_sensor

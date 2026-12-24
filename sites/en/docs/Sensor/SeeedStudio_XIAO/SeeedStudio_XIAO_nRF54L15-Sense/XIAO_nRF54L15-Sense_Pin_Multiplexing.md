@@ -1,6 +1,6 @@
 ---
 title: Pin Multiplexing with Seeed Studio XIAO nRF54L15 Sense
-description: ''
+description: "Pin multiplexing guide for XIAO nRF54L15 Sense on Zephyr/PlatformIO covering digital GPIO, 14-bit ADC, UART, I2C, and SPI device-tree configuration."
 image: https://files.seeedstudio.com/wiki/XIAO_MG24/Getting_Start/top.jpg
 slug: /xiao_nrf54l15_sense_pin_multiplexing
 sidebar_position: 2

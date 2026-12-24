@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Cortex M0
+description: "Seeeduino Cortex-M0+ Arduino Zero-compatible ATSAMD21G18 (48 MHz ARM Cortex-M0+, 3.3 V I/O) board with USB Type-C and 3 onboard Grove ports."
 title: Seeeduino Cortex M0
 keywords:
   - Seeeduino
