@@ -25,13 +25,13 @@ last_update:
   date: 09/17/2026
   author: seeed-solutions-hub
 createdAt: '2026-09-17'
-updatedAt: '2026-10-30'
+updatedAt: '2026-12-24'
 url: https://wiki.seeedstudio.com/solutions/retail-heatmap-grafana/
 generated_from: sensecraft-solutions@recamera_heatmap_grafana
 ---
 
 :::caution[Usage notice]
-The heatmap records only **where people are**. It does not identify anyone and does no face matching. Detection accuracy has not been evaluated; see [Performance and measured data](#appendix-measured-data).
+The heatmap records only **where people are**. It does not identify anyone and does no face matching. For measured entry and exit counts and their limits, see [Performance and measured data](#appendix-measured-data).
 :::
 
 ## What this solution does
@@ -156,7 +156,7 @@ Per-device instructions live on the reference design page, where you answer a fe
 3. **Calibrate the floor plan (optional)** — open the heatmap on port 8080, upload a camera snapshot and the store floor plan, and click four matching points on each. Pick widely spaced landmarks such as pillars, doorways and wall corners. Calibration is saved on the server, and several cameras can share one plan. Skip this if the camera view is all you need.
 4. **Open the dashboard** — Grafana on port 3000, the live heatmap on 8080, the video gateway on 1984.
 
-Upstream states **15 minutes** end to end. The Jetson route is the exception: the first deployment builds a TensorRT engine on the device, which takes 2–5 minutes and is reused afterwards.
+Upstream states **15 minutes** end to end. The Jetson route is the exception: the first deployment builds a TensorRT engine on the device, which takes 2–10 minutes and is reused afterwards.
 
 ## Which interfaces it exposes
 
@@ -228,9 +228,22 @@ The input is real RTSP footage. The measurement covers the **full path from came
 | Detection host | Model | Per inference | Source |
 |---|---|---:|---|
 | reComputer J40 / J50 series | YOLO11n FP16 (TensorRT) | 9.7 ms | Standalone inference figure provided upstream |
-| reCamera 2002 | YOLO11n INT8 | about 10 FPS | In-camera rate stated in the upstream app notes |
+| reCamera 2002 | YOLO11n INT8 | 15.0 FPS | Measured, `retail-vision` 1.5.2, live camera |
 
-These two rows do not compare directly with the end-to-end table above: 9.7 ms excludes decode, tracking and publishing, and about 10 FPS is the in-camera processing rate, not the rate at which results reach the backend.
+These two rows do not compare directly with the end-to-end table above: 9.7 ms excludes decode, tracking and publishing, and 15.0 FPS is the in-camera processing rate, not the rate at which results reach the backend.
+
+#### Entry and exit counts
+
+| Setup | Test video | Result |
+|---|---|---|
+| With an entry line | 26 clips of a shopping-centre corridor, 24 minutes, 112 real crossings, 25 frames per second | 108 counted, 4 missed, 23 extra |
+| With an entry line | 26 clips of a shop front, 24 minutes, 100 real crossings, 25 frames per second | 86 counted, 14 missed, 16 extra |
+| Without a line | 65 seconds of a store aisle, 6 people hiding each other | 8 to 11 counted |
+
+- The first two rows use the public CAVIAR data set (2004, 384 × 288 pixels), the third a public Intel video. All were run on a workstation with YOLO11n.
+- **Draw an entry line if the number of entries matters.** Without one, people who hide each other are counted more than once.
+- `speed_m_s` is estimated from movement in the picture and reads far too low for people walking toward or away from the camera. The dashboard does not use it.
+- This applies to detectors updated in December 2026 or later. **Do not compare counts, speeds and dwell data from before and after the update.** The update for reCamera Pro follows later.
 
 #### Multi-stream
 
@@ -240,11 +253,11 @@ Every number above came from one host watching one camera. "Several cameras on o
 
 | Detection host | Detection model | Precision | Runtime | How the model is delivered |
 |---|---|---|---|---|
-| reCamera 2002 | YOLO11n (`yolo11n_detection_cv181x_int8.cvimodel`) | INT8 | SG2002 camera NPU | Shipped with `retail-vision_1.5.1_riscv64.deb`, verified by sha256 |
+| reCamera 2002 | YOLO11n (`yolo11n_detection_cv181x_int8.cvimodel`) | INT8 | SG2002 camera NPU | Shipped with `retail-vision_1.5.2_riscv64.deb`, verified by sha256 |
 | reCamera Pro | Bundled with the App Center `retail-vision` app | Set by the app | Camera NPU | **Not included in the package**; install it from the device App Center first |
 | reComputer RK3576 / RK3588 series | `yolo11n_pose_rawhead_fp16.<board>.rknn` | FP16 | RKNN | Delivered per board and verified by sha256; the wrong board model will not load |
 | reComputer R2000 series (R2135-12, Hailo-8) | YOLOv8n (`yolov8n.hef`) | INT8 | HailoRT 4.21 + GStreamer | Fetched from the Hailo Model Zoo v2.15.0 hailo8 directory, pinned by sha256 |
-| reComputer J40 / J50 series | YOLO11n (`yolo11n.engine`) | FP16 | TensorRT | The engine is **built on the device** (`ultralytics` export, `half=True`, `imgsz=640`): 2–5 minutes the first time, reused afterwards |
+| reComputer J40 / J50 series | YOLO11n (`yolo11n.engine`) | FP16 | TensorRT | The engine is **built on the device** (`ultralytics` export, `half=True`, `imgsz=640`): 2–10 minutes the first time, reused afterwards |
 
 - **Hailo is locked to HailoRT 4.21.** Deployment checks the libraries on the board and stops, printing the installed version, if they do not match. One Hailo-8 runs one application at a time; if another Hailo app holds the accelerator, the detector will not start.
 - **RK boards need the NPU driver present** (`/usr/lib/librknnrt.so`).
@@ -254,7 +267,7 @@ Parameters that change deployment behaviour (shipped values on the RK and Jetson
 
 - `dwell_min_duration` (1.5 s) — a person counts as dwelling only after moving slower than `dwell_speed_threshold` (10.0) for this long, so turning around in front of a shelf does not count.
 - `dwell_assistance_threshold` (20.0 s) — dwell time beyond this enters the needs-assistance state.
-- `avg_person_height_m` (1.7) — converts the speed threshold from pixels to real distance. Where the average height of the people on camera differs substantially from 1.7 m, dwell detection becomes looser or stricter across the board.
+- `avg_person_height_m` (1.7) — only used to estimate `speed_m_s` from the speed in the picture. It does not affect dwell detection.
 
 ### Known degradation
 

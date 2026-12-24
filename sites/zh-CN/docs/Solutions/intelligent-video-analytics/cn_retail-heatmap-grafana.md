@@ -25,13 +25,13 @@ last_update:
   date: 09/17/2026
   author: seeed-solutions-hub
 createdAt: '2026-09-17'
-updatedAt: '2026-10-30'
+updatedAt: '2026-12-24'
 url: https://wiki.seeedstudio.com/cn/solutions/retail-heatmap-grafana/
 generated_from: sensecraft-solutions@recamera_heatmap_grafana
 ---
 
 :::caution[使用须知]
-热力图只记录**人在哪里**，不识别身份，也不做人脸比对。检测准确率未评测，见[性能与实测数据](#附录实测数据)。
+热力图只记录**人在哪里**，不识别身份，也不做人脸比对。进出人数的实测结果和限制，见[性能与实测数据](#附录实测数据)。
 :::
 
 ## 这套方案是干什么的
@@ -156,7 +156,7 @@ generated_from: sensecraft-solutions@recamera_heatmap_grafana
 3. **校准平面图（可选）** — 打开 8080 端口的热力图，上传一张摄像头截图和一张店铺平面图，各点 4 个对应位置。参考点选柱子、门口、墙角这类间距大的标志物。校准保存在服务器上，多台摄像头可共用一张平面图。只看摄像头视角时这一步可以跳过。
 4. **打开看板** — Grafana 在 3000 端口，实时热力图在 8080，视频网关在 1984。
 
-上游标注的整体耗时为 **15 分钟**。Jetson 路线例外：首次部署要在设备上编译 TensorRT engine，需要 2–5 分钟，之后的部署直接复用。
+上游标注的整体耗时为 **15 分钟**。Jetson 路线例外：首次部署要在设备上编译 TensorRT engine，需要 2–10 分钟，之后的部署直接复用。
 
 ## 有哪些接口
 
@@ -228,9 +228,22 @@ generated_from: sensecraft-solutions@recamera_heatmap_grafana
 | 检测主机 | 检测模型 | 单次推理 | 来源 |
 |---|---|---:|---|
 | reComputer J40 / J50 系列 | YOLO11n FP16（TensorRT） | 9.7 ms | 上游给出的单独推理数字 |
-| reCamera 2002 | YOLO11n INT8 | 约 10 FPS | 上游在应用说明里标注的摄像头内帧率 |
+| reCamera 2002 | YOLO11n INT8 | 15.0 FPS | 实测，`retail-vision` 1.5.2，真实相机画面 |
 
-这两行与上面的端到端表不能直接比较：9.7 ms 不含解码、跟踪与发布，约 10 FPS 是摄像头内的处理速率，不是到达后端的速率。
+这两行与上面的端到端表不能直接比较：9.7 ms 不含解码、跟踪与发布，15.0 FPS 是摄像头内的处理速率，不是到达后端的速率。
+
+#### 进出人数
+
+| 做法 | 测试视频 | 结果 |
+|---|---|---|
+| 画进出线 | 商场走廊录像 26 段，共 24 分钟，真实过线 112 次，每秒 25 帧 | 数对 108 次，漏 4 次，多数 23 次 |
+| 画进出线 | 商店正面录像 26 段，共 24 分钟，真实过线 100 次，每秒 25 帧 | 数对 86 次，漏 14 次，多数 16 次 |
+| 不画线 | 货架通道录像 65 秒，6 个人互相遮挡 | 数出 8～11 人 |
+
+- 前两行用 CAVIAR 公开数据集（2004 年，384 × 288 像素），第三行用 Intel 公开视频。检测模型都是 YOLO11n，在工作站上运行。
+- **要准确的进店人数，请画进出线。** 不画线时，互相遮挡的人会被重复计数。
+- `speed_m_s` 是按画面位移估算的速度，人正对或背对镜头走时会严重偏低。看板不使用它。
+- 以上适用于 2026 年 12 月更新后的检测端。**更新前后的计数、速度和驻足数据不能直接对比。** reCamera Pro 的更新稍后提供。
 
 #### 多路
 
@@ -240,11 +253,11 @@ generated_from: sensecraft-solutions@recamera_heatmap_grafana
 
 | 检测主机 | 检测模型 | 精度 | 运行时 | 模型交付方式 |
 |---|---|---|---|---|
-| reCamera 2002 | YOLO11n（`yolo11n_detection_cv181x_int8.cvimodel`） | INT8 | SG2002 摄像头 NPU | 随 `retail-vision_1.5.1_riscv64.deb` 一起下发，按 sha256 校验 |
+| reCamera 2002 | YOLO11n（`yolo11n_detection_cv181x_int8.cvimodel`） | INT8 | SG2002 摄像头 NPU | 随 `retail-vision_1.5.2_riscv64.deb` 一起下发，按 sha256 校验 |
 | reCamera Pro | 应用中心 `retail-vision` 应用自带 | 由应用决定 | 摄像头 NPU | **不随套餐分发**，需先在设备应用中心安装 |
 | reComputer RK3576 / RK3588 系列 | `yolo11n_pose_rawhead_fp16.<板卡>.rknn` | FP16 | RKNN | 按板卡下发并按 sha256 校验；选错板卡型号模型无法加载 |
 | reComputer R2000 系列（R2135-12，Hailo-8） | YOLOv8n（`yolov8n.hef`） | INT8 | HailoRT 4.21 + GStreamer | 从 Hailo Model Zoo v2.15.0 的 hailo8 目录取，按 sha256 固定 |
-| reComputer J40 / J50 系列 | YOLO11n（`yolo11n.engine`） | FP16 | TensorRT | 引擎在**设备上现场构建**（`ultralytics` 导出，`half=True`、`imgsz=640`），首次 2–5 分钟，之后复用 |
+| reComputer J40 / J50 系列 | YOLO11n（`yolo11n.engine`） | FP16 | TensorRT | 引擎在**设备上现场构建**（`ultralytics` 导出，`half=True`、`imgsz=640`），首次 2–10 分钟，之后复用 |
 
 - **Hailo 锁定 HailoRT 4.21。** 部署前检查板上库版本，不匹配就停下并打印实际版本。一块 Hailo-8 同时只跑一个应用，板上已有别的 Hailo 应用在跑时检测器起不来。
 - **RK 板卡需已装 NPU 驱动**（`/usr/lib/librknnrt.so`）。
@@ -254,7 +267,7 @@ generated_from: sensecraft-solutions@recamera_heatmap_grafana
 
 - `dwell_min_duration`（1.5 秒）— 移动速度低于 `dwell_speed_threshold`（10.0）并持续这么久才计为驻足，在货架前转个身不会计入。
 - `dwell_assistance_threshold`（20.0 秒）— 驻足计时超过它进入「需要帮助」状态。
-- `avg_person_height_m`（1.7）— 速度阈值靠它从像素折算成实际距离。现场人群平均身高与 1.7 m 差得多时，驻足判定会整体偏松或偏紧。
+- `avg_person_height_m`（1.7）— 只用来把画面上的速度估算成 `speed_m_s`，不影响驻足判定。
 
 ### 已知退化
 
