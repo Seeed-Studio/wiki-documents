@@ -357,7 +357,15 @@ Si tu dispositivo parece estar conectado pero no recibes mensajes, comprueba lo 
 1. **Mismo canal**: Asegúrate de que ambos dispositivos hayan seleccionado el mismo canal (para los canales de grupo, el nombre del canal y la clave precompartida deben coincidir exactamente).
 2. **Misma región / frecuencia LoRa**: Ambos dispositivos deben estar configurados en la misma región y, por tanto, en la misma frecuencia. Consulta [Configurar LoRa](#configurar-el-lora).
 3. **Dentro del alcance**: MeshCore utiliza transmisión LoRa, que funciona mejor con línea de visión directa. Las zonas abiertas al aire libre ofrecen mucho más alcance que los interiores; las paredes, los edificios y el terreno reducen considerablemente el alcance. Lleva ambos dispositivos a un lugar abierto y vuelve a intentarlo.
-4. **Condiciones de radio**: Comprueba los informes de calidad de señal en ambos dispositivos; consulta [Calidad de señal](#calidad-de-señal). Si la señal es deficiente, aumenta la distancia al nodo más cercano o añade un repetidor entre ambos extremos.
+4. **Condiciones de radio**: Comprueba los informes de calidad de señal en ambos dispositivos; consulta [Calidad de señal](#calidad-de-señal). Si la señal es débil, acerca los nodos entre sí o añade un repetidor entre ambos.
+
+### ¿Por qué puedo recibir los anuncios de otro nodo cuando él no puede recibir los míos?
+
+Si recibes con regularidad los anuncios de otro nodo, pero él rara vez recibe los tuyos, es posible que tengas un **enlace asimétrico**. Las diferencias de potencia de transmisión o la interferencia cerca de un receptor pueden hacer que una dirección sea menos fiable. Un solo anuncio perdido no indica por sí solo un fallo de hardware.
+
+1. Haz coincidir la frecuencia, el ancho de banda, el factor de dispersión y la tasa de codificación en ambas radios.
+2. A corta distancia y en un área abierta, envía por turnos un **anuncio de cero saltos**. Comprueba si aparece un anuncio nuevo en cada extremo. Un anuncio de inundación puede viajar a través de repetidores y no puede confirmar un enlace directo.
+3. Repite la prueba a la distancia original. Si solo una radio deja de recibir anuncios, eleva las antenas o aleja esa radio de las fuentes de interferencia e inténtalo de nuevo.
 
 ## Solución de problemas
 

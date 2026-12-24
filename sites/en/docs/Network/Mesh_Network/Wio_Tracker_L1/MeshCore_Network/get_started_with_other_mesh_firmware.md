@@ -537,11 +537,12 @@ If you want to restore to the default settings, you can do the factory reset. Th
 
 ### Why can't a node receive my messages?
 
-A one-way result alone does not prove a hardware fault. Check the following:
+If you regularly receive another node's adverts but it rarely receives yours, you may have an **asymmetric link**. Differences in transmit power or interference near one receiver can make one direction less reliable. One missed advert alone does not indicate a hardware fault.
 
-- **Same settings**: both devices use the same LoRa region and radio settings.
-- **Both directions**: private messages require each device to receive the other's Advert. Send an Advert from each device.
-- **Ping**: if **Ping** is available, a successful Ping confirms a round trip.
+1. Match the frequency, bandwidth, spreading factor and coding rate on both radios.
+2. At short range in an open area, take turns sending a **zero-hop advert**. Check for a new advert at each end. A flood advert can travel through repeaters and cannot confirm a direct link.
+3. Repeat at the original distance. If only one radio misses adverts, raise the antennas or move that radio away from sources of interference and try again.
+4. Before trying a private message, confirm that both radios received each other’s adverts. If **Ping** is available, a reply confirms a round trip.
 
 ### Compatible Antenna
 

@@ -630,6 +630,14 @@ A strong signal can overload the P1 receiver, causing it to miss LoRa messages w
 
 **Test with the nearby transmitter idle.** If reception returns, increase the distance between the antennas and run their cables separately.
 
+### Why can I see the repeater but get no reply?
+
+Receiving an advert tells you that a packet from the repeater reached your Companion, possibly via another repeater. The repeater may transmit at higher power or have more interference at its location, so it may miss your request. This is an **asymmetric link**.
+
+1. Match the frequency, bandwidth, spreading factor and coding rate on both radios.
+2. With the Companion nearby and in clear line of sight, open the repeater contact and use **Ping** if available. A reply confirms a round trip. A timeout alone cannot tell you which direction failed.
+3. Repeat from the original location. If Ping works only at short range, improve antenna placement and check for interference near the repeater.
+
 ### Charging Current
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/solar_node_diagram.png" alt="pir" width={800} height="auto" /></p>
