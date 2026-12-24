@@ -374,6 +374,7 @@ const sidebars = {
         { type: 'doc', id: `${DM}/ja_reBot_Arm_B601_DM_Holoscan_Gravity_Compensation` },
         { type: 'doc', id: `${DM}/ja_reBot_Arm_B601_DM_Parameter_Identification`, label: 'reBot-DM パラメータ同定と動力学制御' },
         { type: 'doc', id: `${DM}/ja_reBot_Arm_B601_DM_PolicyIK`, label: 'reBot-DM 逆運動学と PolicyIK' },
+        { type: 'doc', id: `${DM}/ja_reBot_Arm_B601_DM_Ping_Pong` },
       ],
     },
   ],
