@@ -252,6 +252,12 @@ module.exports = (async () => {
       wikiAiPocEnabled:
         process.env.WIKI_AI_POC === '1' && process.env.NODE_ENV !== 'production',
       wikiAiApiOrigin: process.env.WIKI_AI_API_ORIGIN || '',
+      // Pilot static .md routes on XIAO docs; set to ['@site/docs/'] to enable site-wide.
+      markdownRouteSourcePrefixes: [
+        '@site/docs/Sensor/SeeedStudio_XIAO/',
+        '@site/docs/Sensor/SeeedStudio_XIAO_Gadgets/',
+        '@site/docs/FAQ/XIAO/',
+      ],
     },
     themes: ['docusaurus-theme-search-typesense'],
     scripts: [
@@ -431,6 +437,7 @@ module.exports = (async () => {
           enabledActions: ['copy', 'view', 'chatgpt', 'claude', 'gemini'],
         },
       ],
+      path.resolve(__dirname, '../../plugins/markdown-routes'),
     ],
 
     themeConfig:
