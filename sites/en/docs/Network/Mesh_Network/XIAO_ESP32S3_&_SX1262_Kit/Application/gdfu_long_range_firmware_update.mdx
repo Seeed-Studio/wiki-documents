@@ -1,0 +1,430 @@
+---
+description: Use a XIAO ESP32S3 and Wio-SX1262 kit as a GDFU proxy to send a MeshCore application to a prepared target device over a direct Sub-GHz GFSK link.
+title: Long-Range Firmware Update with GDFU
+keywords:
+  - GDFU
+  - XIAO ESP32S3
+  - Wio-SX1262
+  - MeshCore
+  - Firmware Update
+  - GFSK
+image: https://files.seeedstudio.com/wiki/reCamera/Applications/Meshtastic/t2.jpg
+slug: /gdfu_long_range_firmware_update
+sku: 102010611,113110064
+sidebar_position: 5
+draft: true
+last_update:
+  date: 12/24/2026
+  author: Advent Jiang
+createdAt: '2026-12-24'
+updatedAt: '2026-12-24'
+url: https://wiki.seeedstudio.com/gdfu_long_range_firmware_update/
+---
+
+:::warning[Community project, read this first]
+
+**GDFU (GFSK Device Firmware Update)** is a community project of [MeshCore Portugal](https://www.meshcore.pt/en/projects/gdfu). It is not an official Seeed Studio feature and is not preinstalled on any Seeed device.
+
+GDFU replaces the bootloader on the target device. An interrupted update can leave the target without a working application, and replacing the bootloader can remove the USB recovery path. Read [Before you start](#before-you-start) before you erase or overwrite anything.
+
+:::
+
+<table align="center">
+<tbody><tr>
+<th>XIAO ESP32S3 &amp; Wio-SX1262 Kit</th>
+</tr>
+<tr>
+<td><div align="center"><img src="https://files.seeedstudio.com/wiki/reCamera/Applications/Meshtastic/t2.jpg" style={{width:600, height:'auto'}}/></div></td>
+</tr>
+<tr>
+<td align="center"><div class="get_one_now_container" style={{textAlign: 'center'}}>
+<a class="get_one_now_item" href="https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html" target="_blank" rel="noopener noreferrer" aria-label="Get the XIAO ESP32S3 and Wio-SX1262 kit from Seeed Studio">
+<strong><span><font color={'FFFFFF'} size={"4"}> Get One Now🖱️</font></span></strong>
+</a>
+</div></td>
+</tr>
+</tbody></table>
+
+## Overview
+
+A node that is mounted high up, such as on a roof or a pole, is hard to reach with a USB cable. GDFU lets you update it from the ground. A **XIAO ESP32S3 and Wio-SX1262 kit** works as the GDFU proxy. Your phone sends the firmware to the proxy over Bluetooth, and the proxy forwards it directly to the bootloader of the target device over Sub-GHz GFSK.
+
+<div style={{overflowX:'auto', margin:'1.3em 0'}}>
+<svg viewBox="0 0 696 300" width="100%" style={{minWidth:540, display:'block', fontFamily:'system-ui, sans-serif'}} role="img" aria-label="Step one: an admin app sends the start ota command to the running application on the target. Step two: the GDFU app on the phone sends the firmware over Bluetooth to the XIAO proxy, which forwards it to the target bootloader over a direct GFSK link.">
+  <rect width="696" height="300" rx="14" fill="#f2f7f6"/>
+  <text x="20" y="27" fontSize="14" fontWeight="700" fill="#365763">1. Request update mode (once)</text>
+  <rect x="20" y="40" width="164" height="56" rx="9" fill="#dae7ed"/>
+  <rect x="514" y="40" width="162" height="56" rx="9" fill="#dae7ed"/>
+  <g fill="#183a49" textAnchor="middle" fontSize="15" fontWeight="600">
+    <text x="102" y="63">Admin app</text>
+    <text x="349" y="61">MeshCore command</text>
+    <text x="349" y="79">start ota</text>
+    <text x="595" y="63">Target application</text>
+  </g>
+  <g fill="#183a49" textAnchor="middle" fontSize="14" fontStyle="italic">
+    <text x="102" y="83">e.g. Repeater Admin</text>
+    <text x="595" y="83">e.g. P1 Pro</text>
+  </g>
+  <path d="M195 68H499m-8 -6l8 6 -8 6" fill="none" stroke="#366479" strokeWidth="2"/>
+  <path d="M20 112H676" stroke="#cadbd8"/>
+  <text x="20" y="139" fontSize="14" fontWeight="700" fill="#006950">2. Transfer the application</text>
+  <rect x="20" y="152" width="146" height="66" rx="9" fill="#d2eee6"/>
+  <rect x="241" y="152" width="207" height="66" rx="9" fill="#056752"/>
+  <rect x="530" y="152" width="146" height="66" rx="9" fill="#d2eee6"/>
+  <g textAnchor="middle" fontSize="15" fontWeight="600">
+    <text x="93" y="178" fill="#064d40">GDFU app</text>
+    <text x="93" y="198" fill="#064d40">on phone</text>
+    <text x="345" y="178" fill="#ffffff">XIAO ESP32S3</text>
+    <text x="345" y="198" fill="#ffffff">+ Wio-SX1262</text>
+    <text x="603" y="178" fill="#064d40">Target</text>
+    <text x="603" y="198" fill="#064d40">bootloader</text>
+  </g>
+  <path d="M176 185h55l-7 -5m7 5 -7 5M458 185h62l-7 -5m7 5 -7 5M231 200h-55l7 -5m-7 5 7 5M520 200h-62l7 -5m-7 5 7 5" fill="none" stroke="#047660" strokeWidth="2"/>
+  <g textAnchor="middle" fontSize="14" fontWeight="600" fill="#064d40">
+    <text x="203" y="176">BLE</text>
+    <text x="489" y="176">GFSK</text>
+  </g>
+  <text x="348" y="238" textAnchor="middle" fontSize="13" fill="#355750">The target sends beacons and acknowledgments directly to the proxy.</text>
+  <text x="348" y="258" textAnchor="middle" fontSize="13" fill="#355750">This hop uses GFSK. LoRa modulation and MeshCore forwarding are not used.</text>
+  <text x="348" y="283" textAnchor="middle" fontSize="13" fill="#365763">The names in italics are the example used in this guide, not the only devices that GDFU supports.</text>
+</svg>
+</div>
+
+The command and the firmware travel separately:
+
+- **The command to enter update mode** is an ordinary MeshCore admin command, such as `start ota`. It can pass through other MeshCore nodes on its way to the target.
+- **The firmware** goes over one direct GFSK hop between the proxy and the target bootloader. LoRa modulation and MeshCore mesh forwarding play no part in this hop.
+
+A working route to the node in Repeater Admin therefore does not prove that the proxy can reach its bootloader by radio. Run the first update on the bench, with the node within reach. If the proxy does not exchange packets with the bootloader of the target on the bench, stop. A later remote recovery is not guaranteed, and you may need to take the node down.
+
+## What you need
+
+| Item | What to check |
+| --- | --- |
+| [XIAO ESP32S3 + Wio-SX1262 kit](https://wiki.seeedstudio.com/xiao_esp32s3_&_wio_SX1262_kit_for_meshtastic/) | Use the ESP32-S3-compatible Wio-SX1262 module and check the orientation of the board-to-board (B2B) connector. Fit the antenna before either radio transmits. |
+| Target device with a GDFU bootloader | Only the devices in [Tested target devices](#tested-target-devices) have been tried. See [Prepare the target device](#prepare-the-target-device). |
+| Android phone | The GDFU app runs on Android. Allow it to use Bluetooth. |
+| Admin access to the target | You need to send admin commands to the target, for example through Repeater Admin. |
+| Computer, USB data cable and stable power | For flashing the proxy and for the wired recovery of the target. |
+
+:::caution[Antenna and power]
+
+Fit the correct antennas to both radios before they transmit. Transmitting without an antenna can damage the radio. Keep both the proxy and the target on a stable power source for the whole update.
+
+:::
+
+## Tested target devices
+
+GDFU is not tied to one device, but each target needs a matching GDFU bootloader and an application build that enters GDFU when it receives the update command. The table lists what has been tested. Do not assume that an unlisted device works.
+
+| Device | Firmware / Role | Test scope | Device guide |
+| --- | --- | --- | --- |
+| SenseCAP Solar Node P1 Pro | MeshCore repeater | One application update was reported as successful on a bench setup with two local test builds (proxy `2026.12.3-diag3`, application `v1.19.0-a292187-gdfu-test1`). No completion log or version reading after the reboot is recorded. | [GDFU Firmware Update for SenseCAP Solar Node P1 Pro](/gdfu_firmware_update_p1) |
+| MeshCore repeater on other nRF52840 boards | MeshCore repeater | Not tested with this proxy. Upstream provides bootloader builds for several boards, and most are build-tested only. | None. See the [upstream bootloader releases](https://github.com/jbrazio/gdfu-bootloader/releases/tag/v2026.12.3). |
+| Custom bench builds | Custom | Local test builds with a version suffix. Not published. | None. Write a device guide before you list a custom build here. |
+
+Other Seeed devices, such as the Wio Tracker L1 Pro, MeshTracker X1 and SenseCAP Card Tracker T1000-E, have not been tested with this setup. To add a target, extend this table and write a device guide for it.
+
+## Before you start
+
+:::danger[Keep a wired way back]
+
+The first installation of the GDFU bootloader requires wired access to the target. Before you start:
+
+- Save a private backup of the node identity, keys and settings. Keep this backup on your own storage and do not share it.
+- Keep a known-good application image for the same board and role, so that you can restore it over USB.
+- Confirm that you can still enter USB DFU mode on the target.
+
+Stop if the board, the SoftDevice, the flash layout or the recovery path is uncertain. A damaged bootloader may require board-level repair.
+
+:::
+
+:::warning[The links are not protected]
+
+The Bluetooth link between the phone and the proxy has no authentication or encryption, so any client in range can operate the proxy. The radio link between the proxy and the target has no authentication or encryption either. The bootloader cannot verify who supplied an image and cannot prevent a downgrade. Use firmware from a source that you trust, and check its hash before the transfer.
+
+The Target ID is derived from the device's Bluetooth address. Remove IDs, addresses, credentials and location details before you share logs or screenshots.
+
+:::
+
+:::caution[Check radio rules before you transmit]
+
+The target starts to send beacons as soon as it enters radio update mode. Check the local rules for frequency, bandwidth, antenna gain, radiated power and duty cycle at both ends, and use an authorized test environment. The values in this guide (915 MHz, 10 dBm) describe one bench setup. They are not compliance advice and do not guarantee any range.
+
+:::
+
+## Configure the proxy
+
+The proxy is the XIAO ESP32S3 with the Wio-SX1262 module mounted on it. It receives the firmware from the phone and sends it to the target.
+
+### Assemble the kit
+
+1. Disconnect the power. Align the B2B connectors and seat the **Wio-SX1262** on the **XIAO ESP32S3**. Check that both ends are level.
+2. Fit the antenna to the Wio-SX1262.
+3. Connect the XIAO to the computer with a USB data cable.
+
+### Flash the proxy image
+
+Use the proxy build for this kit. The upstream build name is `xiao_s3_wio_proxy`, and the public release is [GDFU proxy v2026.12.3](https://github.com/jbrazio/gdfu-proxy/releases/tag/v2026.12.3). Upstream lists this kit as not hardware-validated, and the bench setup in this guide used a local build. See the note at the end of this section.
+
+The release provides two files:
+
+- `xiao_s3_wio_proxy-<version>-merged.bin` contains the bootloader, the partition table and the application. Flash it at `0x0`. Use it when the matching bootloader and partition table are not installed.
+- `xiao_s3_wio_proxy-<version>.bin` contains the application only. Flash it at `0x10000` when the matching bootloader and partition table are already installed.
+
+The upstream command for the merged image is:
+
+```bash
+esptool.py --chip esp32s3 write_flash 0x0 xiao_s3_wio_proxy-<version>-merged.bin
+```
+
+Before you flash, put the XIAO into download mode. On the XIAO ESP32S3, hold the **Boot** button, press and release the **Reset** button, then release **Boot**. For details, see [Get Started with ESP32 MeshCore](/get_started_with_esp32s3_meshcore).
+
+After the flash, press **Reset**. The proxy advertises itself over Bluetooth as `GDFU 0x…`, followed by part of its Bluetooth address. This name belongs to the proxy. The target has a separate Target ID.
+
+:::note[Which proxy build was tested]
+
+The bench setup in this guide used a local proxy build named `2026.12.3-diag3`. The public release `2026.12.3` was used in an earlier setup. There is no record that the public release alone gives the same result.
+
+[TODO: Confirm the esptool command, the download-mode sequence and the port name against the proxy build that you actually use. The source and the hash of the local build `2026.12.3-diag3` are not recorded.]
+
+:::
+
+### Connect the GDFU app
+
+1. Install the [GDFU app](https://github.com/jbrazio/gdfu) on your Android phone and allow it to use Bluetooth.
+2. Open the app and connect to the XIAO proxy.
+3. If Android shows a pairing request, cancel it and continue in the GDFU app.
+4. Select the **Profile** that matches the bootloader on the target.
+5. Set **TX power** to a value that your local radio rules allow for this band.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_04_proxy.png" style={{width:440, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>The proxy is connected, with the 915 MHz profile and 10 dBm selected. Change the profile and the power only while no transfer is running.</i></div>
+
+:::note[The profile and the power must match the target]
+
+The **Profile** in the GDFU app must match the radio profile that the bootloader on the target was built for. Profile 1 is 433.175 MHz, Profile 2 is 864.1 MHz and Profile 3 is 915 MHz. Changing the MeshCore region or the proxy profile cannot retune the bootloader on the target. The upstream protocol document lists Profile 3 as selectable without a recorded end-to-end test for this band. The bench setup in this guide used Profile 3.
+
+The bench setup also selected **10 dBm**, which is the default of the proxy. This value is an example, not a recommended power. Use the value that your local regulations allow.
+
+:::
+
+## Prepare the target device
+
+Prepare the proxy first, as described in [Configure the proxy](#configure-the-proxy). Then prepare the target.
+
+Each target has its own guide for these steps. The guide covers the bootloader, the way to enter wireless DFU and the expected replies. For the SenseCAP Solar Node P1 Pro, see [GDFU Firmware Update for SenseCAP Solar Node P1 Pro](/gdfu_firmware_update_p1).
+
+The order matters:
+
+1. Confirm that the proxy is connected in the GDFU app and that its profile matches the target.
+2. Make sure that you have a wired recovery path for the target.
+3. Ask the target to enter wireless DFU.
+4. Start the transfer promptly. With a valid application on the target, the bootloader returns to the application if no transfer starts within 10 minutes. If that happens, send the command to enter update mode again.
+
+:::tip[Use the command set of the target firmware for other devices]
+
+The P1 Pro guide shows the commands for one device. For other targets, use the command set of the running firmware and check the reply format against the [GDFU documentation](https://www.meshcore.pt/en/projects/gdfu).
+
+:::
+
+## Update the firmware
+
+This section uses the **SenseCAP Solar Node P1 Pro** as the example. The screens and values come from one bench setup. Other targets use the same steps, but their device names and firmware packages differ.
+
+Before you start, read the safety notes in [Before you start](#before-you-start) and complete [Configure the proxy](#configure-the-proxy).
+
+### Step 1. Check the target in Targets
+
+Ask the target to enter wireless DFU, as described in its device guide. For the P1 Pro, see [Enter update mode](/gdfu_firmware_update_p1#enter-update-mode).
+
+:::tip[What if the reply contains a Bluetooth address?]
+
+An earlier MeshCore build, `v1.19.0-a292187`, replied to `start ota` with `OK - mac: …`, a Bluetooth address, and started a Bluetooth update service instead of the GDFU bootloader. The GDFU proxy listens for a radio beacon, so the target does not appear in **Targets**. In that case, check the version of the running application and see the notes in the device guide of the target.
+
+:::
+
+In the GDFU app, open **Targets**. The list shows each device that currently sends GDFU beacons. Tap **Scan again** if the list is empty. Compare the ID of the target with the reply that the target gave to your command.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_06_target.png" style={{width:440, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>The ID matches the reply from the target. The RSSI value is one beacon reading at the proxy.</i></div>
+
+In this example the entry shows the name **SenseCAP Solar P1**, the profile **915 MHz** and one RSSI reading of **−56 dBm**.
+
+Check each value before you continue:
+
+- **ID**: must match the reply from the target character by character. Save the real value privately.
+- **Name and profile**: must match the board and the radio profile of the target bootloader. The profile in the app must be the same.
+- **RSSI**: a single reading at the proxy. It cannot establish the distance to the node.
+
+Stop if the ID differs, if the entry is stale or if the board mapping is uncertain. If you have already confirmed the target in its device guide, continue with Step 2.
+
+<details>
+<summary>Board ID and profile are different fields</summary>
+
+The protocol assigns **Board ID 3** to `sensecap_solar_p1`. **Profile 3** selects 915 MHz. The two numbers are unrelated.
+
+</details>
+
+### Step 2. Choose the firmware
+
+1. Open **Firmware** in the GDFU app.
+2. Under **Download**, choose the source, the release and the board. Then tap **Download**.
+3. If the package is already on the phone, select it under **Saved on this device**.
+
+The bench setup showed these choices:
+
+| Field | Selection in this example |
+| --- | --- |
+| Source | Community (meshcore.io) |
+| Release | `repeater-v1.19.0 (stable)` |
+| Board | SenseCap Solar repeater |
+| Saved package | SenseCap Solar · repeater · 1.19.0 · 377.8 kB (the community `repeater-v1.19.0` package) |
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_07_package.png" style={{width:390, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>Firmware selected in the GDFU app. Choose the board and the role that match the target.</i></div>
+
+If you use **Import ZIP**, use an application-only Nordic DFU ZIP package. The package must contain `manifest.json` and the `.dat` and `.bin` files that it references. Never select the bootloader package of the target, a UF2 file or the XIAO proxy image.
+
+:::warning[Check the package before you select it]
+
+Use a package that matches the board and the role of the target. Verify the source, the hash and the installed SoftDevice compatibility. Resolve all validation errors in the app before you continue.
+
+:::
+
+:::warning[The new application may change how the next update starts]
+
+The community `repeater-v1.19.0` release and the local test build `v1.19.0-a292187-gdfu-test1` share the same base version, but they may not handle `start ota` in the same way. Installing the community package can replace the code that enters GDFU directly. Before you install the node out of reach, confirm that the incoming application can still enter GDFU.
+
+:::
+
+### Step 3. Start the update
+
+Check the selected Target ID, the firmware package, your backup, the power and the USB recovery path one last time. Keep the phone near the XIAO, keep the GDFU app connected and leave both radios powered.
+
+Start the transfer in **Update**. The app first negotiates with the target, and the target erases the flash area for the new image before it acknowledges the request. For this reason, the progress bar can stay at **0%** while the status reads **Negotiating (flash erase)**. The timer shows only the beginning of the update.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_08_erase.png" style={{width:440, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>The update starts. Flash erase can already be in progress while the progress bar shows 0%.</i></div>
+
+Do not restart the devices just because the counter stays at zero.
+
+[TODO: Confirm the label of the start button and any confirmation prompt on the app version that you use.]
+
+:::danger[The erase starts before you see progress]
+
+GDFU writes the new application over the running one. An erased or half-written application leaves the node without a working firmware. There is no automatic rollback and no resume. If the transfer stops, start a new transfer from zero after you have found the cause.
+
+:::
+
+### Step 4. Watch the transfer
+
+The app shows two byte counters. They mean different things:
+
+| Counter | What it counts |
+| --- | --- |
+| `accepted_bytes` | Data that the proxy has buffered from the phone. |
+| `confirmed_bytes` | Data that the target has acknowledged over the radio. |
+
+The example shows **377.8 kB** on the saved package and **377.0 kB** in the transfer panel. The app lists the size of the ZIP separately from the transfer total.
+
+The proxy sends one data frame at a time and waits for an acknowledgment from the target before it sends the next. When the last frame is confirmed, the target checks the received image and restarts.
+
+[TODO: Confirm the labels of the completion screen and the final status text on the tested app.]
+:::note[How the transfer works]
+
+1. The target bootloader sends a beacon every 5 seconds while it waits.
+2. The proxy sends a start request. The target checks the ID, the profile, the image type and the size, and then erases the required flash pages before it acknowledges.
+3. The proxy sends the data in small frames. The first frame carries the init packet of the DFU package. Each frame is acknowledged by the target.
+4. After the last frame, the target checks the image. If the check passes, it starts the new application.
+
+See the upstream [radio protocol](https://github.com/jbrazio/gdfu-bootloader/blob/v2026.12.3/docs/PROTOCOL_DFU_GFSK.md) and [architecture](https://github.com/jbrazio/gdfu-bootloader/blob/v2026.12.3/docs/ARCHITECTURE.md) documents for the details of `v2026.12.3`.
+
+:::
+
+### Step 5. Verify after the reboot
+
+The target restarts on its own after it has checked the image. The update is complete only when the node runs the new application.
+
+1. After the target restarts, connect to it again in Repeater Admin. Run `ver` and `get bootloader.ver`.
+2. Compare the **full** application string, including any suffix, with the intended image.
+3. Compare the identity and the radio settings with your private backup.
+4. Send a **Ping** from a MeshCore companion and wait for the reply.
+
+The bootloader version should stay the same for an application-only update. For the P1 Pro, see [Verify and recover the P1 Pro](/gdfu_firmware_update_p1#verify-and-recover).
+
+[TODO: Confirm the version replies after the reboot from the operator's notes. The screenshots for this guide cover the steps up to the start of the flash erase. The screen that the app shows at completion is also not recorded.]
+
+## Troubleshooting
+
+The table lists the problems that can occur with any target. For problems with one device, see its device guide.
+
+| Symptom | What to do |
+| --- | --- |
+| The proxy shows as connected, but the profile controls are missing | Check the Bluetooth pairing prompt and the app permissions. Reconnect from the GDFU app when no transfer is running. |
+| The target does not appear in **Targets** | Confirm that the target has entered wireless DFU. Check that the profile of the proxy matches the target bootloader, that both antennas are fitted and that both devices are powered. Move the proxy closer and tap **Scan again**. |
+| The target appears, then disappears | The proxy removes an entry about 15 seconds after the last beacon. Tap **Scan again**. With a valid application, the bootloader returns to the application after 10 minutes without a transfer. |
+| The target rejects the package | Stop. Check the ID, the board revision, the role, the manifest, the init packet and the checksum. Never bypass a failed check. |
+| The progress stays at 0% | The target erases flash before it acknowledges the start request. Wait. Do not restart the devices. |
+| The transfer stops | Save the last status and the error message. Check whether the target still acknowledges frames. Wait for the session to end before you try to recover. |
+| The node restarts but does not answer a Ping | Compare its identity, radio region and settings with your backup. Check for a new Advert before you blame the update. |
+
+## Recovery and limits
+
+GDFU uses a single application bank. A cancelled, interrupted or failed transfer can leave the target without a bootable application. There is no automatic rollback and no resume.
+
+- **If the bootloader is intact and the target still sends beacons**: correct the original problem, check the ID and the package again, and start a new transfer from zero.
+- **If the radio link is unreliable**: return to the bench and restore a known-good application over USB. Repeat the version and mesh checks.
+- **If USB DFU is also unavailable**: stop and ask for board-specific recovery. GDFU cannot promise a remote recovery.
+
+[TODO: Add the tested USB recovery instructions and the hashes of known-good images.]
+
+### Limits
+
+- The Bluetooth link and the radio link have no authentication or encryption.
+- The bootloader cannot verify who supplied an image and cannot prevent a downgrade.
+- A local build with a version suffix can behave differently from the public release with the same base version.
+- The proxy and the target bootloader must use the same radio profile.
+
+## Licenses and sources
+
+GDFU is an open-source project of the MeshCore Portugal community. Seeed Studio provides this guide as a reference and distributes no GDFU firmware.
+
+| Project | License scope |
+| --- | --- |
+| [GDFU app](https://github.com/jbrazio/gdfu) | MIT for the project source. Dependencies have their own terms. |
+| [GDFU proxy](https://github.com/jbrazio/gdfu-proxy/tree/v2026.12.3) | GPL-3.0-only. The Arduino-ESP32 core uses LGPL-2.1-or-later. ESP-IDF and the bundled BLE library use Apache-2.0. |
+| [GDFU bootloader](https://github.com/jbrazio/gdfu-bootloader/tree/v2026.12.3) | MIT at the project root. Keep the Adafruit and OTAFIX notices. nrfx uses BSD-3-Clause. TinyUSB and UF2 use MIT. SEGGER RTT, the Nordic SDK, the SoftDevice and the MBR have separate terms. |
+| [MeshCore](https://github.com/meshcore-dev/MeshCore) | MIT for the project source. Check any additional components in the selected build. |
+
+Review the GPL corresponding-source and notice requirements before you share proxy binaries, including modified builds. The Nordic SoftDevice terms limit use to Nordic chips and include notice and reverse-engineering restrictions.
+
+Under the [Seeed Wiki license](https://wiki.seeedstudio.com/License/), original documentation and associated images use CC BY-SA 4.0. Embedded code examples are MIT unless otherwise stated. Third-party software and assets keep their own terms.
+
+## Tech Support & Product Discussion
+
+<p style={{textAlign: 'center'}}>
+  <a href="https://www.facebook.com/groups/1755190828846458" target="_blank">
+    <img
+      src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/BannerQRCode_FBNew.jpg"
+      border="0"
+      style={{width: '90%', maxWidth: '800px', height: 'auto'}}
+    />
+  </a>
+</p>
+
+<div class="button_tech_support_container">
+<a href="https://forum.seeedstudio.com/" class="button_forum"></a>
+<a href="https://www.seeedstudio.com/contacts" class="button_email"></a>
+</div>
+
+<div class="button_tech_support_container">
+<a href="https://discord.gg/eWkprNDMU7" class="button_discord"></a>
+<a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" class="button_discussion"></a>
+</div>
+
+For GDFU behavior, report the app, proxy and bootloader versions to the corresponding upstream project. Keep identity backups, private keys, addresses and unredacted logs private.
