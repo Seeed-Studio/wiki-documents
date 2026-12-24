@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { extractPageMarkdownFromHtml } = require('./htmlToMarkdown');
+const { normalizePermalink, generateLlmsIndexes } = require('./llmsIndex');
 
 // Docusaurus HTML minifier strips quotes around boolean-like attribute values.
 const MARKDOWN_ROUTE_MARKER_RE = /\bdata-markdown-route=(?:"true"|'true'|true)(?=[\s>])/;
@@ -106,9 +107,38 @@ function getHtmlRoutePaths(outDir) {
   return routePaths;
 }
 
-module.exports = function seeedMarkdownRoutesPlugin() {
+module.exports = function seeedMarkdownRoutesPlugin(context) {
+  let loadedVersion = null;
+  const configuredPrefixes = context?.siteConfig?.customFields?.markdownRouteSourcePrefixes;
+  const isEnabled = Array.isArray(configuredPrefixes) && configuredPrefixes.length > 0;
+  const llmsUrl = context?.siteConfig?.url
+    ? new URL('/llms.txt', context.siteConfig.url).toString()
+    : '/llms.txt';
+
   return {
     name: 'seeed-markdown-routes',
+
+    injectHtmlTags() {
+      if (!isEnabled) {
+        return {};
+      }
+      return {
+        headTags: [
+          {
+            tagName: 'link',
+            attributes: {
+              rel: 'llms-txt',
+              href: llmsUrl,
+            },
+          },
+        ],
+      };
+    },
+
+    allContentLoaded({ allContent }) {
+      const docsPlugin = allContent?.['docusaurus-plugin-content-docs']?.default;
+      loadedVersion = docsPlugin?.loadedVersions?.[0] || null;
+    },
 
     postBuild({ siteConfig, routesPaths, outDir }) {
       const prefixes = siteConfig?.customFields?.markdownRouteSourcePrefixes;
@@ -121,6 +151,7 @@ module.exports = function seeedMarkdownRoutesPlugin() {
         ? routesPaths
         : getHtmlRoutePaths(outDir);
       const generatedPaths = new Set();
+      const emittedByPermalink = new Map();
       let emittedCount = 0;
       let totalBytes = 0;
 
@@ -155,6 +186,12 @@ module.exports = function seeedMarkdownRoutesPlugin() {
         generatedPaths.add(markdownPath);
         emittedCount += 1;
         totalBytes += Buffer.byteLength(output, 'utf8');
+
+        const mdRel = path.relative(outDir, markdownPath).split(path.sep).join('/');
+        const mdUrl = siteConfig.url
+          ? new URL(`/${mdRel}`, siteConfig.url).toString()
+          : `/${mdRel}`;
+        emittedByPermalink.set(normalizePermalink(routePath), { markdownPath, mdUrl });
       });
 
       const elapsedMs = Date.now() - startTime;
@@ -162,6 +199,18 @@ module.exports = function seeedMarkdownRoutesPlugin() {
       console.log(
         `[markdown-routes] Emitted ${emittedCount} .md files (${totalKiB} KiB) in ${elapsedMs}ms`,
       );
+
+      const llmsStats = generateLlmsIndexes({
+        siteConfig,
+        outDir,
+        loadedVersion,
+        emittedByPermalink,
+      });
+      if (llmsStats) {
+        console.log(
+          `[markdown-routes] Generated llms.txt (${(llmsStats.rootBytes / 1024).toFixed(1)} KiB) and llms-xiao.txt (${(llmsStats.xiaoBytes / 1024).toFixed(1)} KiB) covering ${llmsStats.xiaoCount} docs`,
+        );
+      }
     },
   };
 };
