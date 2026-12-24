@@ -15,6 +15,9 @@ slug: /xiao_ch32x035_platformio
 last_update:
   date: 12/02/2026
   author: Seraphina
+createdAt: '2026-12-10'
+url: https://wiki.seeedstudio.com/cn/xiao_ch32x035_platformio/
+updatedAt: '2026-12-10'
 ---
 
 import Tabs from '@theme/Tabs';
@@ -42,13 +45,13 @@ PlatformIO 是一个嵌入式开发平台，支持多种开发板，并允许添
       <th>32 GB microSD 卡</th>
     </tr>
     <tr>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:180, maxWidth:'100%', height:'auto'}}/></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-card.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:180, maxWidth:'100%', height:'auto'}}/></div></td>
       <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/round_display_for_xiao/rounddisplay.jpg" alt="Round Display for XIAO" style={{width:250, height:'auto'}}/></div></td>
       <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-01-microsd-tool-kit.png" alt="Seeed Studio 32 GB Micro SD Card Tool Kit" style={{width:250, height:'auto'}}/></div></td>
     </tr>
     <tr>
       <td><div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank">
         <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
         </a>
       </div></td>
@@ -104,7 +107,7 @@ pio pkg uninstall -g -p "SeeedStudio" && pio pkg install -g -p "SeeedStudio=http
 
 :::tip
 
-如果您使用现有的 PlatformIO 项目，请按照以下配置更新 `platformio.ini`。
+如果您使用的是现有 PlatformIO 项目，请按照以下配置更新 `platformio.ini`。
 
 ```ini
 [env:seeed-xiao-ch32x035]
@@ -150,9 +153,9 @@ C:\Users\your_name\Documents\PlatformIO\Projects
 此项目使用 Arduino 框架。需要操作的两个文件是：
 
 - `platformio.ini` 用于选择开发平台、开发板和框架。
-- `src/main.cpp` 包含控制板载 LED 闪烁的代码。
+- `src/main.cpp` 包含使板载 LED 闪烁的代码。
 
-打开 `src/main.cpp` 并添加以下程序。引脚 `PA4` 驱动绿色用户 LED，低电平将其点亮。
+打开 `src/main.cpp` 并添加以下程序。引脚 `PA4` 驱动绿色用户 LED，低电平时点亮。
 
 <details>
 <summary>main.cpp</summary>
@@ -182,17 +185,17 @@ void loop() {
 
 首次上传时，请手动进入 UF2 上传模式。
 
-- 断开 USB-C 连接，然后按住 **R (RESET)** 并重新连接 USB-C 以接通电源。
+- 断开 USB-C 连接，然后按住 **R (RESET)**，同时重新连接 USB-C 以通电。
 - 如果开发板已通电且正在运行支持此功能的程序，请按住 **R** 约 2 秒。
 
-当 `XIAO035BOOT` 驱动器出现时松开 **R**，然后选择以下任一方法。
+当 `XIAO035BOOT` 驱动器出现时，松开 **R**，然后选择以下任一方法。
 
 <Tabs>
   <TabItem value="toolbar" label="VS Code 工具栏" default>
 
-**步骤 1.** 点击 PlatformIO 工具栏中的 **Build** (✓)。
+**步骤 1.** 点击 PlatformIO 工具栏中的 **Build**（✓）。
 
-**步骤 2.** 构建显示 `SUCCESS` 后，点击 **Upload** (→)。
+**步骤 2.** 构建显示 `SUCCESS` 后，点击 **Upload**（→）。
 
 {/* Insert the toolbar Build and Upload screenshot here. */}
 
@@ -225,13 +228,13 @@ pio run -t upload
 点击 **Upload** 时，如果满足以下条件，PlatformIO 可以通过 USB 串口自动使开发板进入 UF2 上传模式。
 
 - **自动进入的条件。** 要让 PlatformIO 在上传时自动进入 UF2 模式，开发板当前运行的程序必须调用 `Serial.begin(...)`。点击 **Upload** 前请关闭串口监视器。
-- **何时需要手动进入。** 首次上传时，或者正在运行的程序不满足上述条件时，请按照上面的 R 按钮操作步骤手动进入 UF2 模式。当 `XIAO035BOOT` 出现时，点击 **Upload**。
+- **何时需要手动进入。** 首次上传时，或者正在运行的程序不满足这些条件时，请按照上述 R 按钮操作步骤手动进入 UF2 模式。当 `XIAO035BOOT` 出现时，点击 **Upload**。
 
 :::
 
 ### 观察结果
 
-开发板重启后，绿色 LED 应反复亮起半秒、熄灭半秒。下方的终端截图显示了通过 USB CDC 和 TinyUF2 完成的上传。
+开发板重启后，绿色 LED 应反复亮起半秒、熄灭半秒。下方终端截图显示了通过 USB CDC 和 TinyUF2 完成的上传。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-09-blink-uf2-upload-success.png" alt="The PlatformIO Upload task detects USB CDC, writes the UF2 firmware and reports success" style={{width:800, height:'auto'}}/></div>
 
@@ -239,7 +242,7 @@ pio run -t upload
 
 ## 使用 XIAO 圆形显示屏制作指针式手表
 
-本示例使用 XIAO CH32X035 和 XIAO 圆形显示屏制作一块指针式手表。手表每次启动时都会读取显示屏板载实时时钟，并向 microSD 卡写入一个文件。写入成功后，文件名会显示在表盘底部。
+本示例使用 XIAO CH32X035 和 XIAO 圆形显示屏制作指针式手表。手表每次启动时都会读取显示屏板载实时时钟，并向 microSD 卡写入一个文件。写入成功后，文件名会显示在表盘底部。
 
 ### 连接硬件
 
@@ -250,9 +253,9 @@ pio run -t upload
 
 1. 下载并解压项目。在 VS Code 中打开包含 `platformio.ini` 的文件夹。
 
-   <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/platformio/xiao-ch32x035-round-display-watch.zip" download>下载指针式手表项目 ZIP 压缩包</a>
+   <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/platformio/xiao-ch32x035-round-display-watch.zip" download>下载指针式手表项目 ZIP 文件</a>
 
-2. 点击 **Build**，然后点击 **Upload**。如果开发板无法自动进入 UF2 模式，请按照闪烁部分的手动步骤操作。
+2. 点击 **Build**，然后点击 **Upload**。如果开发板无法自动进入 UF2 模式，请按照闪烁示例部分的手动步骤操作。
 3. 打开 **PlatformIO > Project Tasks > General > Monitor**。如果出现提示，请选择 XIAO CH32X035 的 USB 串口。监视器的波特率为 115200。日志会显示启动文件和从 RTC 读取的时间。
 
    ```text
@@ -260,14 +263,14 @@ pio run -t upload
    +FACE:17:15:39,RTC=PCF8563,UPDATE=DOT,MS=2,SEQ=2
    ```
 
-4. 观察结果。时针、分针和外圈的秒针圆点显示 RTC 时间。**TF 已保存**表示启动文件已成功写入，`BOOT001.TXT` 是文件名。下次启动时，程序会使用下一个可用编号。
+4. 观察结果。时针、分针和外圈的秒针圆点显示 RTC 时间。**TF SAVED** 表示启动文件已成功写入，`BOOT001.TXT` 是文件名。下次启动时，程序会使用下一个可用编号。
 
    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-10-round-display-watch.gif" alt="XIAO CH32X035 driving an analog watch on the Round Display" style={{width:640, height:'auto'}}/></div>
 
 ### 手表项目的工作原理
 
 - `face_time()` 从 RTC 读取时间。
-- `watchface_draw()` 绘制表盘，并且可以仅重绘发生变化的区域。
+- `watchface_draw()` 绘制表盘，并且可以只重绘发生变化的区域。
 - `update_boot_record()` 在启动时向 microSD 卡写入文件。该项目包含 FatFs，这是一个嵌入式 FAT 文件系统库，可用于访问卡上的文件。
 
 <details>
@@ -1292,7 +1295,7 @@ void loop()
 
 ### 为什么点击 Upload 后开发板没有自动进入 UF2 上传模式？
 
-正在运行的示例程序可能禁用了 USB CDC。例如，电池电压示例在 `platformio.ini` 中使用了以下设置：
+正在运行的程序可能禁用了 USB CDC。例如，电池电压示例在 `platformio.ini` 中使用了以下设置：
 
 ```ini
 board_build.usb_cdc = false
@@ -1300,14 +1303,14 @@ board_build.usb_cdc = false
 
 请手动进入 UF2 上传模式。
 
-- 断开 USB-C 连接，然后按住 **R（复位）**，同时重新连接 USB-C 以接通电源。
-- 如果开发板已通电且正在运行支持此功能的示例程序，请按住 **R** 约 2 秒。
+- 断开 USB-C，然后按住 **R（复位）**，同时重新连接 USB-C 以通电。
+- 如果开发板已通电且正在运行支持此功能的程序，请按住 **R** 约 2 秒。
 
 当文件管理器中出现 `XIAO035BOOT` 时，松开 **R** 并再次点击 **Upload**。
 
 ### TF ERROR 是什么意思？
 
-`TF ERROR` 表示程序无法将启动文件保存到 microSD 卡。断开 USB 连接并牢固插入卡。在计算机上检查该卡是否能够挂载、是否使用 FAT32 文件系统以及是否可写入。
+`TF ERROR` 表示程序无法将启动文件保存到 microSD 卡。断开 USB 并牢固插入卡。在计算机上检查该卡是否能够挂载、是否使用 FAT32 格式以及是否可写入。
 
 ## 资源
 
@@ -1315,7 +1318,7 @@ board_build.usb_cdc = false
 
 ## 技术支持与产品讨论
 
-感谢您选择我们的产品！我们致力于为您提供多种支持，确保您尽可能顺畅地使用我们的产品。我们提供多个沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们致力于为您提供多种支持，确保您使用我们的产品时拥有尽可能流畅的体验。我们提供多个沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

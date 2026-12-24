@@ -12,6 +12,9 @@ slug: /xiao-ch32x035-getting-started
 last_update:
   date: 12/02/2026
   author: Seraphina
+createdAt: '2026-12-10'
+url: https://wiki.seeedstudio.com/cn/xiao-ch32x035-getting-started/
+updatedAt: '2026-12-16'
 ---
 
 import Tabs from '@theme/Tabs';
@@ -20,22 +23,22 @@ import TabItem from '@theme/TabItem';
 # Seeed Studio XIAO CH32X035 入门指南
 
 <div style={{textAlign: 'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:280, maxWidth:'100%', height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-hero.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:600, maxWidth:'100%', height:'auto'}}/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
-  <a class="get_one_now_item" aria-disabled="true" target="_blank">
+  <a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank">
   <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
   </a>
 </div><br></br>
 
 ## 简介
 
-Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，将 WCH CH32X035G8U6 微控制器融入经典的 XIAO 外形设计。该微控制器配备最高运行频率为 48 MHz 的 32 位 QingKe V4C 内核、原生全速 USB、12 位 ADC 以及支持 PWM 输出的硬件定时器。开发板还配备可寻址 RGB LED 和电池电压检测电路，适用于空间受限的传感器、USB 外设和电池供电应用。
+Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，采用经典的 XIAO 外形设计，搭载 WCH CH32X035G8U6 微控制器。该微控制器配备最高运行频率为 48 MHz 的 32 位 QingKe V4C 内核、原生全速 USB、12 位 ADC 以及支持 PWM 输出的硬件定时器。开发板还配备可寻址 RGB LED 和电池电压检测电路，适用于空间受限的传感器、USB 外设和电池供电应用。
 
 ### 特性
 
-- **紧凑的 XIAO 外形。** 经典的 XIAO 布局将常用接口引出至开发板边缘，方便连接传感器和扩展板。
+- **紧凑的 XIAO 外形设计。** 经典的 XIAO 布局将常用接口引出至开发板边缘，方便连接传感器和扩展板。
 - **支持原生 USB 的 RISC-V。** CH32X035G8U6 集成 QingKe V4C RISC-V 内核，并支持原生全速 USB 设备功能。
 - **板载外设。** 可寻址 RGB LED 和电池电压检测电路支持状态指示和电池监测。
 
@@ -50,7 +53,7 @@ Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，将 WCH CH32X03
 | **闪存** | 62 KB 片上闪存（使用默认 TinyUF2 布局时，应用程序可用 46 KB） |
 | **LED** | 绿色用户 LED x 1<br/>可寻址 RGB LED x 1 |
 | **接口** | GPIO x 18<br/>ADC 输入 x 10<br/>PWM x 17<br/>UART x 1（默认）<br/>I²C x 1<br/>SPI x 1<br/>USB Type-C x 1 |
-| **按键** | 复位按键 x 1<br/>启动按键 x 1 |
+| **按键** | RESET 按键 x 1<br/>BOOT 按键 x 1 |
 | **软件兼容性** | Arduino IDE、PlatformIO（Arduino 框架） |
 
 </div>
@@ -59,22 +62,21 @@ Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，将 WCH CH32X03
 
 ### 正面
 
-<div style={{textAlign:'center'}}>{/* Front board overview */}</div>
+<div style={{textAlign:'center'}}><a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-front.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-front.png" alt="XIAO CH32X035 front pinout" loading="lazy" style={{width:1000,maxWidth:'100%',height:'auto'}}/></a></div>
 
 ### 背面
 
-<div style={{textAlign:'center'}}>{/* Back board overview */}</div>
+<div style={{textAlign:'center'}}><a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-back.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-back.png" alt="XIAO CH32X035 back pinout" loading="lazy" style={{width:1000,maxWidth:'100%',height:'auto'}}/></a></div>
 
-## 引脚图
+## 引脚映射
 
-<div style={{textAlign:'center'}}>{/* Pinout diagram */}</div>
 
 <div class="xiao-pin-map">
   <table>
     <tr><th align="center">XIAO 引脚</th><th align="center">功能</th><th align="center">芯片引脚</th><th align="center">复用功能</th><th align="center">说明</th><th align="center">Arduino 名称</th></tr>
     <tr><td align="center">5V</td><td align="center">VBUS</td><td align="center"></td><td align="center"></td><td align="center">USB VBUS 电源</td><td align="center"></td></tr>
     <tr><td align="center">GND</td><td align="center">GND</td><td align="center"></td><td align="center"></td><td align="center">电源地</td><td align="center"></td></tr>
-    <tr><td align="center">3V3</td><td align="center">3V3_OUT</td><td align="center"></td><td align="center"></td><td align="center">板载稳压器的 3.3 V 输出</td><td align="center"></td></tr>
+    <tr><td align="center">3V3</td><td align="center">3V3_OUT</td><td align="center"></td><td align="center"></td><td align="center">板载稳压器输出的 3.3 V 电压</td><td align="center"></td></tr>
     <tr><td align="center">D0</td><td align="center">A0</td><td align="center">PA0</td><td align="center">TIM2_CH1</td><td align="center">GPIO、ADC AIN0、PWM</td><td align="center">0</td></tr>
     <tr><td align="center">D1</td><td align="center">A1</td><td align="center">PA1</td><td align="center">TIM2_CH2</td><td align="center">GPIO、ADC AIN1、PWM</td><td align="center">1</td></tr>
     <tr><td align="center">D2</td><td align="center">A2</td><td align="center">PA2</td><td align="center">TIM2_CH3, USART2_TX</td><td align="center">GPIO、ADC AIN2、PWM、UART TX</td><td align="center">2</td></tr>
@@ -95,7 +97,7 @@ Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，将 WCH CH32X03
     <tr><td align="center">D17</td><td align="center">TP9</td><td align="center">PB7</td><td align="center">TIM1_CH2N</td><td align="center">GPIO、PWM</td><td align="center">17</td></tr>
     <tr><td align="center">用户 LED</td><td align="center">LED_BUILTIN</td><td align="center">PA4</td><td align="center"></td><td align="center">GPIO，低电平有效的绿色用户 LED</td><td align="center">LED_BUILTIN</td></tr>
     <tr><td align="center">RGB LED</td><td align="center">PIN_NEOPIXEL</td><td align="center">PB8</td><td align="center"></td><td align="center">GPIO，板载 RGB LED 数据</td><td align="center">PIN_NEOPIXEL</td></tr>
-    <tr><td align="center">复位</td><td align="center">K1</td><td align="center">PB12</td><td align="center"></td><td align="center">GPIO，低电平有效的按键输入</td><td align="center">USER_BTN</td></tr>
+    <tr><td align="center">RESET</td><td align="center">K1</td><td align="center">PB12</td><td align="center"></td><td align="center">GPIO，低电平有效的按键输入</td><td align="center">USER_BTN</td></tr>
     <tr><td align="center">电池检测</td><td align="center">A6</td><td align="center">PC0</td><td align="center"></td><td align="center">ADC AIN10，电池电压检测</td><td align="center">A6</td></tr>
     <tr><td align="center">电池检测使能</td><td align="center">BAT_EN</td><td align="center">PB9</td><td align="center"></td><td align="center">GPIO，高电平有效的电池检测使能</td><td align="center">PB9</td></tr>
   </table>
@@ -119,7 +121,7 @@ Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，将 WCH CH32X03
 
 ### 软件准备
 
-推荐使用 Arduino IDE 为 XIAO CH32X035 编程，因此在软件准备阶段，您需要完成 Arduino 的安装。
+XIAO CH32X035 推荐使用 Arduino IDE 进行编程，因此在软件准备阶段，您需要完成 Arduino 的安装。
 
 :::tip
 如果您是第一次使用 Arduino，强烈建议您参考 [Arduino 入门指南](https://wiki.seeedstudio.com/cn/Getting_Started_with_Arduino/)。
@@ -133,7 +135,7 @@ Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，将 WCH CH32X03
 
 - **步骤 2.** 启动 Arduino 应用程序。
 
-- **步骤 3.** 添加 WCH 开发板包索引。
+- **步骤 3.** 添加 WCH 开发板软件包索引。
 
     在 **File > Preferences > Additional boards manager URLs** 中添加以下网址，然后点击 **OK**：
 
@@ -150,9 +152,9 @@ Seeed Studio XIAO CH32X035 是一款紧凑型 RISC-V 开发板，将 WCH CH32X03
 
 :::note
 
-XIAO CH32X035 支持正在接受审核，以纳入 WCH Arduino 核心；在此期间，您可以使用此软件包添加开发板支持。
+XIAO CH32X035 支持正在接受审核，以便纳入 WCH Arduino 核心；在此期间，您可以使用此软件包添加开发板支持。
 
-运行脚本前，请在 Arduino IDE 的 **Boards Manager** 中安装 WCH 的 **CH32 MCU EVT Boards** 软件包 `1.0.8-dev.4` 版本。安装开发板核心后，请按照适用于您操作系统的以下步骤操作。
+运行脚本之前，请在 Arduino IDE 的 **Boards Manager** 中安装 WCH 的 **CH32 MCU EVT Boards** 软件包 `1.0.8-dev.4` 版本。安装核心后，请按照适用于您操作系统的以下步骤操作。
 
 <Tabs>
 <TabItem value="windows" label="Windows" default>
@@ -194,22 +196,22 @@ XIAO CH32X035 支持正在接受审核，以纳入 WCH Arduino 核心；在此�
 
 ### 步骤 1. 打开 Blink 示例
 
-添加 XIAO CH32X035 开发板支持后，打开 Arduino IDE 并选择 **File > Examples > 01.Basics > Blink**，打开内置的 Blink 示例。
+添加 XIAO CH32X035 开发板支持后，打开 Arduino IDE，选择 **File > Examples > 01.Basics > Blink**，打开内置的 Blink 示例。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-04-arduino-open-blink-example.png" alt="Opening Blink from File > Examples > 01.Basics in Arduino IDE" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
 
 选择 **Seeed Studio XIAO CH32X035**，然后在 **Tools** 菜单中检查以下设置：
 
-- **Flash layout：** `16K Bootloader (app at 0x4000)`
-- **Upload method：** `UF2`
-- **USB support（如果可用）：** 选择 `USB CDC Serial (default)`
+- **Flash 布局：** `16K Bootloader (app at 0x4000)`
+- **上传方式：** `UF2`
+- **USB 支持（如果可用）：** 选择 `USB CDC Serial (default)`
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-03-arduino-xiao-tools-settings.png" alt="XIAO CH32X035 selected in Arduino IDE with the 16K bootloader layout, UF2 upload method, and USB CDC Serial" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
 
 ### 步骤 2. 使用 R 按钮进入上传模式 {#upload-with-r-button}
 
 1. 从开发板上拔下 USB-C 线缆。
-2. 按住 **R（RESET）**，同时重新连接 USB-C 数据线。当计算机显示 `XIAO035BOOT` 驱动器时，松开 **R**。
+2. 按住 **R（复位）**，同时重新连接 USB-C 数据线。当计算机显示 `XIAO035BOOT` 驱动器时，松开 **R**。
 3. 文件管理器中出现 `XIAO035BOOT` 后，点击 Arduino IDE 中的 **Upload**。**上传前，请确保计算机已安装 Python 3。**
 
    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-05-arduino-click-upload.png" alt="Upload button in the Arduino IDE toolbar" style={{width:850, maxWidth:'100%', height:'auto'}}/></div>
@@ -227,7 +229,7 @@ XIAO CH32X035 支持正在接受审核，以纳入 WCH Arduino 核心；在此�
 
      <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-06-hold-r-2s-uf2-drive.gif" alt="Hold R for about 2 seconds to open the XIAO035BOOT drive" style={{width:560, maxWidth:'100%', height:'auto'}}/></div>
 
-   看不到驱动器？请参阅[找不到 XIAO035BOOT 怎么办？](#未找到-XIAO035BOOT)。
+   看不到驱动器？请参阅[找不到 XIAO035BOOT 怎么办？](#XIAO035BOOT-未找到)。
 
 2. **重启当前程序**
    - 短按并松开 **R** 即可重启程序。
@@ -242,7 +244,7 @@ XIAO CH32X035 支持正在接受审核，以纳入 WCH Arduino 核心；在此�
 
 ## 手动上传 UF2 文件 {#upload-uf2-manually}
 
-您也可以使用 TinyUF2 手动上传程序，而无需点击 Arduino IDE 中的 Upload。请使用针对 XIAO CH32X035 构建、采用 **16K Bootloader (app at 0x4000)** 闪存布局的 `.uf2` 文件。
+您也可以使用 TinyUF2 手动上传程序，而无需点击 Arduino IDE 中的 Upload。请使用针对 XIAO CH32X035 构建、采用 **16K Bootloader (app at 0x4000)** Flash 布局的 `.uf2` 文件。
 
 1. 按照[使用 R 按钮进入上传模式](#使用-R-按钮上传)中的步骤打开 `XIAO035BOOT` 驱动器。
 2. 将 `.uf2` 文件拖到 `XIAO035BOOT` 驱动器中。
@@ -251,7 +253,7 @@ XIAO CH32X035 支持正在接受审核，以纳入 WCH Arduino 核心；在此�
 
 ## 使用 RGB LED
 
-XIAO CH32X035 板载一个 **WS2812B** 可寻址 RGB LED。以下示例展示如何使用 Arduino IDE 控制它。
+XIAO CH32X035 板载一个 **WS2812B** 可寻址 RGB LED。下面的示例展示如何使用 Arduino IDE 控制它。
 
 下载下面的 ZIP 文件。
 
@@ -375,9 +377,9 @@ void loop()
 
 </details>
 
-**步骤 1.** 解压 ZIP 文件，并在 Arduino IDE 中打开 `OnboardRGB/OnboardRGB.ino`。将随附的 `WS2812_CH32.cpp` 和 `WS2812_CH32.h` 文件与程序保存在同一文件夹中。
+**步骤 1.** 解压 ZIP 文件，然后在 Arduino IDE 中打开 `OnboardRGB/OnboardRGB.ino`。将随附的 `WS2812_CH32.cpp` 和 `WS2812_CH32.h` 文件与草图保存在同一文件夹中。
 
-**步骤 2.** 按照<a href="#使用-R-按钮上传">使用 R 按钮进入上传模式</a>中的步骤上传程序。
+**步骤 2.** 按照<a href="#upload-with-r-button">使用 R 按钮进入上传模式</a>中的步骤上传草图。
 
 板载绿色用户 LED 和 RGB LED 交替亮起，每次持续一秒。RGB LED 每次亮起时都会切换到下一种颜色：红色、绿色，然后是蓝色。
 
@@ -389,7 +391,7 @@ void loop()
 
 - **步骤 1.** 准备一块 XIAO CH32X035、一根 USB-C 数据线和一块电池。
 
-- **步骤 2.** 下载并解压 <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XiaoCh32x035_BatteryVoltage.zip" download="XiaoCh32x035_BatteryVoltage.zip">Arduino 电池电压示例 ZIP 文件</a>，然后在 Arduino IDE 中打开 `XiaoCh32x035_BatteryVoltage.ino`。保持解压后的文件夹结构，使 `.ino` 和 `.h` 文件位于同一个程序文件夹中。
+- **步骤 2.** 下载并解压 <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XiaoCh32x035_BatteryVoltage.zip" download="XiaoCh32x035_BatteryVoltage.zip">Arduino 电池电压示例 ZIP 文件</a>，然后在 Arduino IDE 中打开 `XiaoCh32x035_BatteryVoltage.ino`。保持解压后的文件夹结构，使 `.ino` 和 `.h` 文件位于同一个草图文件夹中。
 
   在 Arduino IDE 中，选择 **Tools > USB support (if available) > USB CDC Serial (default)**，然后按照[使用 R 按钮进入上传模式](#使用-R-按钮上传)中的步骤操作。
 
@@ -583,33 +585,33 @@ void loop()
 
 </details>
 
-- **步骤 3.** 断开 USB-C 数据线。将电池正极连接到 VBAT，负极连接到 GND。
+- **步骤 3.** 断开 USB-C 数据线。将电池正极线连接到 VBAT，负极线连接到 GND。
 
-- **步骤 4.** 重新连接 USB-C 数据线。在 Arduino IDE 中，通过 **Tools > Port** 选择开发板的串口，然后打开 **Tools > Serial Monitor** 并选择 **115200 baud**。程序每秒按以下格式输出一行。
+- **步骤 4.** 重新连接 USB-C 数据线。在 Arduino IDE 中，通过 **Tools > Port** 选择开发板的串口，然后打开 **Tools > Serial Monitor** 并选择 **115200 baud**。草图每秒按以下格式输出一行。
 
 ```text
 BAT: <mV>mV(raw=<count>,div=2,VDD=<mV>mV)
 ```
 
-- `BAT` 是电池电压，单位为毫伏。
-- `raw` 是原始 ADC 计数值。
-- `div` 是电压转换倍数。分压器将电池电压减半，因此程序将读数乘以 2。
-- `VDD` 是 ADC 参考电压，单位为毫伏，根据内部基准电压估算得出。
+- `BAT` 是以毫伏为单位的电池电压。
+- `raw` 是 ADC 原始计数值。
+- `div` 是电压转换倍数。分压器将电池电压减半，因此草图将读数乘以 2。
+- `VDD` 是以毫伏为单位的 ADC 参考电压，根据内部基准电压估算得出。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-09-battery-voltage-serial-monitor.png" alt="Battery voltage readings in the Arduino IDE Serial Monitor" style={{width:740, maxWidth:'100%', height:'auto'}}/></div>
 
 :::warning
 
-此处选择的 USB CDC 串口仅用于查看串口输出，不能用于上传 UF2 文件。要上传程序，请按照[使用 R 按钮进入上传模式](#使用-R-按钮上传)中的步骤操作。
+此处选择的 USB CDC 串口仅用于查看串口输出，不能用于上传 UF2 文件。要上传草图，请按照[使用 R 按钮进入上传模式](#使用-R-按钮上传)中的步骤操作。
 
 :::
 
 {/*
 ## R 按钮软件复位 {#arduino-software-reset}
 
-添加以下代码后，在开发板通电时短按 **R**，即可重新启动正在运行的程序。
+添加以下代码后，在开发板通电时短按 **R**，即可重新启动正在运行的草图。
 
-### 为程序添加软件复位功能
+### 为草图添加软件复位功能
 
 **步骤 1.** 在 `setup()` 之前添加以下代码：
 
@@ -652,7 +654,7 @@ pinMode(resetButton, INPUT_PULLUP);
 checkResetButton();
 ```
 
-**如果程序中有较长的延时：**在 `setup()` 之前添加以下辅助函数，然后将 `delay(500);` 等调用替换为 `waitWithReset(500);`，以免漏检短按操作。
+**如果程序中有较长的延时：**在 `setup()` 上方添加下面的辅助函数，然后将 `delay(500);` 等调用替换为 `waitWithReset(500);`，以免漏掉短按操作。
 
 ```cpp
 void waitWithReset(unsigned long durationMs) {
@@ -664,12 +666,12 @@ void waitWithReset(unsigned long durationMs) {
 }
 ```
 
-### 使用闪烁示例进行测试
+### 使用 Blink 测试
 
-此示例将上述步骤添加到闪烁示例中。三次快速闪烁可让你观察到程序何时重启。
+此示例将上述步骤添加到 Blink 中。快速闪烁三次可让你看到程序何时重启。
 
 <details>
-<summary>显示完整的闪烁示例程序</summary>
+<summary>显示完整的 Blink 程序</summary>
 
 ```cpp
 constexpr int userLed = PA4;
@@ -731,37 +733,85 @@ void loop() {
 
 </details>
 
-按照[使用 R 按钮进入上传模式](#使用-R-按钮上传)中的步骤操作。绿色 LED 缓慢闪烁后，保持 USB 连接并短按 **R**。如果 LED 快速闪烁三次，然后恢复缓慢闪烁，则表示程序已重启。
+按照[使用 R 进入上传模式](#使用-R-按钮上传)中的步骤操作。绿色 LED 开始缓慢闪烁后，保持 USB 连接并短按 **R**。如果 LED 快速闪烁三次，然后恢复缓慢闪烁，则表示程序已重启。
 */}
 
 {/* 图片或动图：绿色 LED 缓慢闪烁 → 短按 R → 快速闪烁三次 → 恢复缓慢闪烁。 */}
 
-## 恢复板载 TinyUF2 引导加载程序 {#restore-tinyuf2}
+## 恢复板载 TinyUF2 引导程序 {#restore-tinyuf2}
 
-<div style={{textAlign:'center'}}>{/* BOOT 按钮和 ISP 恢复工具 */}</div>
+如果出现以下任一情况，请尝试恢复 TinyUF2 引导程序：
 
-当 TinyUF2 缺失或需要恢复时，请使用此恢复流程。恢复工具包可能会覆盖现有应用程序。
+- 开发板无法进入 UF2 上传模式。
+- 短按 R 无法重置程序。
+- 程序运行时，长按 R 无法打开 UF2 驱动器。
+- TinyUF2 引导程序已被覆盖。
 
-**步骤 1.** 下载并解压 <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip" download="xiao-ch32x035-bootloader-recovery.zip">XIAO CH32X035 引导加载程序恢复工具包</a>，然后在 Windows 上运行 `flash.bat`。按照工具提示连接 USB。
+:::caution
+恢复操作可能会覆盖当前应用程序。请先备份，并断开电池、外部电源和其他 WCH 开发板。
+:::
 
-**步骤 2.** 断开 USB 连接，按住 **B (BOOT)**，然后重新连接 USB。一到两秒后松开 **B (BOOT)**。开发板进入 WCH USB ISP 模式，恢复工具将写入 `tinyuf2.bin`。
+### 步骤 1. 烧录引导程序
 
-**步骤 3.** 工具报告写入和验证成功后，断开 USB 连接，然后按照<a href="#使用-R-按钮上传">使用 R 按钮进入上传模式</a>中的步骤检查是否出现 `XIAO035BOOT`。
+<Tabs>
+<TabItem value="windows" label="Windows" default>
+
+1. 下载并解压 [XIAO CH32X035 引导程序恢复工具包](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip)。
+2. 使用 Zadig 安装 WinUSB 驱动程序。
+
+<details>
+<summary>Zadig 驱动程序安装步骤</summary>
+
+1. 打开 [Zadig](https://zadig.akeo.ie/) 并选择 **Options > List All Devices**。
+2. 按住 **B（BOOT）**，同时重新连接 USB-C。仅选择 **USB Module**（`1A86:55E0`）。
+3. 如果当前驱动程序已经是 **WinUSB**，请跳过安装。否则，在右侧选择 **WinUSB**，然后点击 **Install Driver** 或 **Replace Driver**。
+
+   <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-bootloader-zadig-install-winusb.png" alt="Select USB Module (1A86:55E0) and replace the driver with WinUSB" style={{width:480, maxWidth:'100%', height:'auto'}}/></div>
+4. 按住 **B**，同时再次重新连接 USB-C。确认左侧显示 **WinUSB**，然后关闭 Zadig。
+
+   <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-bootloader-zadig-confirm-winusb.png" alt="Confirm the current driver is WinUSB" style={{width:480, maxWidth:'100%', height:'auto'}}/></div>
+
+如果 USB Module 消失，请使用 B 重新进入 USB ISP 模式。
+
+</details>
+
+3. 双击 `flash.bat` 并确认管理员权限提示。
+4. 出现提示时，按住 **B（BOOT）**，同时重新连接 USB-C。一到两秒后松开 B。如果已检测到 USB ISP，烧录将自动开始。
+
+</TabItem>
+<TabItem value="macos" label="macOS">
+
+无需额外的 USB 驱动程序。在终端中运行以下命令，下载、解压并启动恢复工具。
+
+```bash
+dir="$HOME/Downloads/XIAO-CH32X035"
+zip="$dir/xiao-ch32x035-bootloader-recovery.zip"
+mkdir -p "$dir" &&
+  curl -fLsS 'https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip' -o "$zip" &&
+  unzip -oq "$zip" -d "$dir" &&
+  bash "$dir/xiao-ch32x035-bootloader-kit-1.0.2/flash.sh"
+```
+
+出现提示时，按住 **B（BOOT）**，同时重新连接 USB-C。一到两秒后松开 B。
+
+</TabItem>
+</Tabs>
+
+出现 `Bootloader flashed successfully.` 时，继续执行步骤 2。
+
+### 步骤 2. 上传 Blink UF2
+
+1. 断开 USB-C。
+2. 按住 **R（RESET）**，同时重新连接 USB-C。出现 `XIAO035BOOT` 时松开 R。
+3. 将随附的 <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XIAO-CH32X035-Blink-v2.uf2" download="XIAO-CH32X035-Blink-v2.uf2">XIAO-CH32X035-Blink-v2.uf2</a> 文件拖到该驱动器中。
+
+开发板重启，板载绿色用户 LED 开始闪烁。
 
 ## 故障排除
 
 ### 问题 1：找不到 XIAO035BOOT 怎么办？ {#xiao035boot-not-found}
 
-如果文件管理器中未出现 `XIAO035BOOT`，请检查 USB 线缆是否支持数据传输，然后按住 R 并将 USB 重新连接到计算机的另一个端口（参见[使用 R 按钮进入上传模式](#使用-R-按钮上传)）。如果驱动器仍未出现，请参见[恢复板载 TinyUF2 引导加载程序](#恢复-TinyUF2)。
-
-### 问题 2：TinyUF2 恢复工具无法在 Windows 上打开设备怎么办？
-
-如果 Windows 检测到 WCH USB ISP 设备，但 `flash.bat` 无法打开该设备，请使用 [Zadig](https://zadig.akeo.ie/) 为该设备安装 WinUSB 驱动程序。
-
-1. 按照[恢复板载 TinyUF2 引导加载程序](#恢复-TinyUF2)中的步骤，在连接 USB 时按住 **B (BOOT)**，进入 WCH USB ISP 模式。
-2. 在 Zadig 中，选择 **Options > List All Devices**。选择 USB ID 为 `1A86:55E0` 的 WCH USB ISP 设备。如果没有该 ID，请检查开发板是否已进入 ISP 模式。
-3. 选择 **WinUSB** 作为目标驱动程序，然后点击 **Install Driver** 或 **Replace Driver**。
-4. 再次运行 `flash.bat`。写入和验证成功后，按照[使用 R 按钮进入上传模式](#使用-R-按钮上传)中的步骤操作，并检查文件管理器中是否出现 `XIAO035BOOT`。
+如果文件管理器中未出现 `XIAO035BOOT`，请检查 USB 线缆是否支持数据传输，然后按住 R，同时将 USB 重新连接到计算机的另一个端口（参见[使用 R 进入上传模式](#使用-R-按钮上传)）。如果驱动器仍未出现，请参见[恢复板载 TinyUF2 引导程序](#恢复-TinyUF2)。
 
 ## 资源
 
@@ -777,7 +827,7 @@ void loop() {
 
 ## 技术支持与产品讨论
 
-感谢你选择我们的产品！我们致力于为你提供多种支持，确保你尽可能顺畅地使用我们的产品。我们提供多个沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们致力于为您提供多种支持，确保您使用我们的产品时获得尽可能流畅的体验。我们提供多个沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
