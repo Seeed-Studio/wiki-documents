@@ -1,10 +1,10 @@
 ---
-title: Uso de los sensores integrados en XIAO nRF54LM20A Sense
+title: Uso de los sensores integrados de XIAO nRF54LM20A Sense
 description: ''
 keywords:
   - xiao
   - nrf54lm20a
-  - pin_multiplexing
+  - multiplexación_de_pines
 image: https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/XIAO_nRF54LM20A_IMU_MIC.webp
 slug: /xiao_nrf54lm20a_with_onboard
 sku: 100018440
@@ -12,11 +12,11 @@ last_update:
   date: 05/13/2026
   author: Zeller
 createdAt: '2025-05-15'
-updatedAt: '2026-09-02'
+updatedAt: '2026-09-01'
 url: https://wiki.seeedstudio.com/es/xiao_nrf54lm20a_with_onboard/
 ---
 
-# Uso de los sensores integrados en XIAO nRF54LM20A Sense
+# Uso de los sensores integrados de XIAO nRF54LM20A Sense
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/getting_start/8.IMU_MIC.png" style={{width:400, height:'auto'}}/></div>
 
@@ -41,23 +41,23 @@ url: https://wiki.seeedstudio.com/es/xiao_nrf54lm20a_with_onboard/
   </table>
 </div>
 
-El XIAO nRF54LM20A Sense está equipado con abundantes sensores integrados para admitir aplicaciones en múltiples escenarios. Incluye el sensor de seis ejes LSM6DS3TR-C para reconocimiento de postura y el micrófono digital MEMS MSM261DGT006 que admite salida digital PDM y captación de sonido omnidireccional, lo que lo hace adecuado para escenarios de voz inteligente. Este artículo presenta los métodos de desarrollo y uso basados en los ricos periféricos integrados del XIAO nRF54LM20A.
+El XIAO nRF54LM20A Sense está equipado con numerosos sensores integrados para admitir aplicaciones en diversos escenarios. Incluye el sensor de seis ejes LSM6DS3TR-C para el reconocimiento de posturas y el micrófono MEMS digital MSM261DGT006, que admite salida digital PDM y captación de sonido omnidireccional, adecuado para aplicaciones de voz inteligente. Este artículo presenta los métodos de desarrollo y uso de los numerosos periféricos integrados del XIAO nRF54LM20A.
 
 :::tip
 
-- Este artículo se desarrolla sobre la base del sistema de compilación PlatformIO y Zephyr RTOS. Si no tienes experiencia previa con ellos, consulta [Getting Started With SeeedStudio XIAO nRF54LM20A](https://wiki.seeedstudio.com/es/xiao_nrf54lm20a_sense_getting_started/)
+- Este artículo se basa en el sistema de compilación PlatformIO y Zephyr RTOS. Si no tienes experiencia previa con ellos, consulta [Primeros pasos con SeeedStudio XIAO nRF54LM20A](https://wiki.seeedstudio.com/es/xiao_nrf54lm20a_sense_getting_started/)
 
 :::
 
-## Preparación de hardware
+## Preparación del hardware
 
-Este artículo se desarrolla basándose en el XIAO nRF54LM20A Sense, y necesitas preparar el hardware correspondiente con antelación.
+Este artículo se basa en el XIAO nRF54LM20A Sense, y debes preparar el hardware necesario de antemano.
 
 <div className="table-center">
 <table align="center">
  <tr>
    <th>Seeed Studio XIAO nRF54LM20A Sense</th>
-   <th>Matriz RGB WS2812 6x10 para Seeed Studio XIAO</th>
+   <th>Matriz RGB WS2812 de 6x10 para Seeed Studio XIAO</th>
  </tr>
  <tr>
     <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/1X1A9197.jpg" style={{width:400, height:'auto'}}/></div></td>
@@ -80,20 +80,20 @@ Este artículo se desarrolla basándose en el XIAO nRF54LM20A Sense, y necesitas
 
 ## IMU
 
-El LSM6DS3TR-C es un sensor de seis ejes que integra un acelerómetro digital de 3 ejes y un giroscopio digital de 3 ejes, que pertenece a la unidad de medición inercial (IMU) iNEMO lanzada por STMicroelectronics. En el XIAO nRF54LM20A Sense, este sensor admite salida de datos activada por interrupción. Presenta un rango de aceleración a escala completa de ±2/±4/±8/±16 g y un rango de velocidad angular de ±125/±250/±500/±1000/±2000 dps, y admite un modo de bajo consumo persistente, lo que lo hace adecuado para diversos escenarios de detección de movimiento. El chip integrado se comunica con él mediante el protocolo I2C para adquirir los datos.
+El LSM6DS3TR-C es un sensor de seis ejes que integra un acelerómetro digital de 3 ejes y un giroscopio digital de 3 ejes, y pertenece a la familia de unidades de medición inercial (IMU) iNEMO de STMicroelectronics. En el XIAO nRF54LM20A Sense, este sensor admite la salida de datos activada por interrupciones. Cuenta con un rango de aceleración a escala completa de ±2/±4/±8/±16 g y un rango de velocidad angular de ±125/±250/±500/±1000/±2000 dps, y admite un modo persistente de bajo consumo, lo que lo hace adecuado para diversos escenarios de detección de movimiento. El chip integrado se comunica con él mediante el protocolo I2C para adquirir datos.
 :::tip
 
-- Para obtener más información sobre el LSM6DS3TR-C, visita: [Product overview for LSM6DS3TR-C](https://www.st.com/en/mems-and-sensors/lsm6ds3tr-c.html) y [LSM6DS3TR-C Datasheet](https://www.st.com/resource/en/datasheet/lsm6ds3tr-c.pdf)
+- Para obtener más información sobre el LSM6DS3TR-C, visita: [Descripción general del producto LSM6DS3TR-C](https://www.st.com/en/mems-and-sensors/lsm6ds3tr-c.html) y [Hoja de datos del LSM6DS3TR-C](https://www.st.com/resource/en/datasheet/lsm6ds3tr-c.pdf)
 
 :::
 
 ### Obtener datos de seis ejes
 
-1. Modifica el archivo del árbol de dispositivos `app.overlay` para vincular los pines de hardware utilizados por el LSM6DS3TR-C al árbol de dispositivos. Vincula IMU_SDA e IMU_SCL al nodo i2c30, que corresponde a P0.08 y P0.07 en el XIAO nRF54LM20A Sense. Vincula el pin de disparo de interrupción IMU_INT1 a P0.06.
+1. Modifica el archivo del árbol de dispositivos `app.overlay` para vincular los pines de hardware utilizados por el LSM6DS3TR-C al árbol de dispositivos. Vincula IMU_SDA e IMU_SCL al nodo i2c30, correspondientes a P0.08 y P0.07 en el XIAO nRF54LM20A Sense. Vincula el pin de activación de interrupción IMU_INT1 a P0.06.
 
 :::tip
 
-- Para el pinout del XIAO nRF54LM20A, haz clic en [XIAO nRF54LM20A Sense Pin List](https://wiki.seeedstudio.com/es/xiao_nrf54lm20a_getting_started/#visión-general-del-hardware) para ver los detalles.
+- Para consultar la distribución de pines del XIAO nRF54LM20A, haz clic en [Lista de pines del XIAO nRF54LM20A Sense](https://wiki.seeedstudio.com/es/xiao_nrf54lm20a_getting_started/#visión-general-del-hardware).
 
 :::
 
@@ -129,7 +129,7 @@ El LSM6DS3TR-C es un sensor de seis ejes que integra un acelerómetro digital de
 
 ```
 
-2. Modifica el archivo prj.conf para habilitar las configuraciones de I2C y de disparo por interrupción.
+2. Modifica el archivo prj.conf para habilitar las configuraciones de I2C y de activación por interrupción.
 
 ```prj
 CONFIG_STDOUT_CONSOLE=y
@@ -369,7 +369,7 @@ int main(void)
 <br/>
 
 :::tip
-Si deseas verificar directamente el rendimiento de la IMU, clona el repositorio Platform-seeedboards, localiza el ejemplo zephyr-imu en el directorio examples, luego compila y flashea el programa para iniciar la prueba.
+Si deseas verificar directamente el rendimiento de la IMU, clona el repositorio Platform-seeedboards, localiza el ejemplo zephyr-imu en el directorio examples y, a continuación, compila y flashea el programa para iniciar la prueba.
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-imu" target="_blank" rel="noopener noreferrer">
@@ -381,14 +381,14 @@ Si deseas verificar directamente el rendimiento de la IMU, clona el repositorio 
 
 #### Resultado
 
-Después de flashear el firmware, puedes abrir el asistente de puerto serie en tu PC para la visualización de datos. La frecuencia de disparo es de 12,5 Hz con un intervalo de 80 milisegundos.
+Después de flashear el firmware, puedes abrir el asistente de puerto serie en tu PC para visualizar los datos. La frecuencia de activación es de 12,5 Hz, con un intervalo de 80 milisegundos.
 
-- Acelerómetro digital de 3 ejes: Mide la aceleración a lo largo de los ejes X, Y y Z.
-- Giroscopio digital de 3 ejes: Mide la velocidad angular alrededor de los ejes X, Y y Z.
+- Acelerómetro digital de 3 ejes: mide la aceleración a lo largo de los ejes X, Y y Z.
+- Giroscopio digital de 3 ejes: mide la velocidad angular alrededor de los ejes X, Y y Z.
 
 :::tip
 
-1. Configura la velocidad en baudios a 115200 cuando veas los datos a través del monitor serie.
+1. Establece la velocidad en baudios en 115200 al visualizar los datos mediante el monitor serie.
 2. Especifica la velocidad en baudios como 115200 en el archivo de configuración **platformio.ini** para el monitor serie de PlatformIO IDE.
 
 ```ini
@@ -405,17 +405,17 @@ monitor_speed = 115200
 
 ### Aplicación
 
-La IMU puede fusionar datos de aceleración de tres ejes para calcular los ángulos de actitud de cabeceo, guiñada y alabeo para el reconocimiento de postura. También puede trabajar con controladores correspondientes para realizar control de movimiento, o aplicarse en escenarios de bajo consumo como el despertar activado por actitud.
+La IMU puede fusionar datos de aceleración de tres ejes para calcular los ángulos de actitud de cabeceo, guiñada y alabeo para el reconocimiento de la postura. También puede funcionar con los controladores correspondientes para realizar el control de movimiento o aplicarse en escenarios de bajo consumo, como la activación mediante la actitud.
 
 #### Océano electrónico
 
-Este es un ejemplo basado en la IMU integrada de XIAO nRF54LM20A Sense. Recoge datos de actitud y fusiona información de aceleración para mapear los estados de movimiento en el panel de luz RGB, logrando efectos visuales de ritmo oceánico.
+Este es un ejemplo basado en la IMU integrada de XIAO nRF54LM20A Sense. Recopila datos de actitud y fusiona información de aceleración para representar los estados de movimiento en el panel de luces RGB, creando efectos visuales del ritmo del océano.
 
-- **Control de nivel de agua por inclinación** — Ajusta la altura del nivel de agua mediante la inclinación de alabeo hacia la izquierda y derecha
-- **Animación de olas** — Superposición de ondas de tres capas de frecuencia, propagación de ondas 2D y efecto de reflexión en los bordes
-- **Inercia del fluido** — Superficie de agua con momento; una inclinación rápida provoca sobreimpulso y posterior vaivén de oscilación
-- **Detección de volteo** — La pantalla se invierte automáticamente cuando la placa se voltea
-- **Color dinámico** — Cambio de tono oceánico con degradado aleatorio para cada columna
+- **Control del nivel del agua mediante inclinación** — Ajusta la altura del nivel del agua mediante la inclinación de alabeo hacia la izquierda y la derecha
+- **Animación de olas** — Superficie de olas con tres capas de frecuencia superpuestas, propagación de olas en 2D y efecto de reflexión en los bordes
+- **Inercia del fluido** — Superficie del agua con inercia; una inclinación rápida provoca un desplazamiento excesivo y un posterior rebote oscilante
+- **Detección de volteo** — La pantalla se refleja automáticamente cuando se voltea la placa
+- **Color dinámico** — Cambio aleatorio de tonos oceánicos degradados para cada columna
 
 Además, puedes modificar la configuración de la matriz RGB de la placa mediante definiciones de macros en main.c.
 
@@ -512,7 +512,7 @@ Además, puedes modificar la configuración de la matriz RGB de la placa mediant
 };
 ```
 
-3. Habilita las configuraciones relacionadas con el uso de la IMU
+3. Habilita las opciones de configuración relacionadas con el uso de la IMU
 
 ```prj
 CONFIG_STDOUT_CONSOLE=y
@@ -536,25 +536,25 @@ CONFIG_FAULT_DUMP=2
 CONFIG_LOG_MODE_IMMEDIATE=y
 ```
 
-- Agita el dispositivo para activar el efecto visual de olas oceánicas.
+- Agita el dispositivo para activar el efecto visual de las olas del océano.
 
 <div class="video-container">
 <iframe width="560" height="315" src="https://www.youtube.com/embed/WHPSAryN-W4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div><br/>
 
-- Al mismo tiempo, el puerto serie también emitirá los datos correspondientes de la IMU y la altura actual del nivel de agua de las olas.
+- Al mismo tiempo, el puerto serie también mostrará los datos correspondientes de la IMU y la altura actual del nivel del agua de las olas.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_imu_2.png" style={{width:800, height:'auto'}}/></div>
 
-#### Despertar por IMU
+#### Activación mediante la IMU
 
-En esta rutina, el canal verde de los LEDs RGB se enciende y apaga después del encendido, luego el sistema entra en modo de suspensión de ultra bajo consumo. Cuando la placa detecta un toque, XIAO nRF54LM20A Sense se despertará mediante una interrupción. El evento de toque se registrará e imprimirá a través del puerto serie.
+En esta rutina, el canal verde del LED RGB se enciende y se apaga después del encendido; a continuación, el sistema entra en modo de suspensión de consumo ultrabajo. Cuando la placa detecta un toque, XIAO nRF54LM20A Sense se activa mediante una interrupción. El evento de toque se registra y se muestra a través del puerto serie.
 
-Descarga la rutina para implementar la función de despertar por IMU.
+Descarga la rutina para implementar la función de activación mediante la IMU.
 
-1. Descarga el programa [imu-click-main.c](https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/RES/imu_click_main.c) y reemplaza con él el contenido de main.c.
+1. Descarga el programa [imu-click-main.c](https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/RES/imu_click_main.c) y sustituye el contenido de main.c por el de este archivo.
 
-2. Modifica el archivo del árbol de dispositivos `app.overlay` y añade las configuraciones de nodo requeridas.
+2. Modifica el archivo del árbol de dispositivos `app.overlay` y añade las configuraciones de nodo necesarias.
 
 ```dts
 /*
@@ -624,7 +624,7 @@ Descarga la rutina para implementar la función de despertar por IMU.
 };
 ```
 
-3. Habilita las configuraciones relevantes de la IMU en prj.conf
+3. Habilita las opciones de configuración pertinentes de la IMU en prj.conf
 
 ```prj
 CONFIG_STDOUT_CONSOLE=y
@@ -650,29 +650,29 @@ CONFIG_LOG_MODE_IMMEDIATE=y
 ```
 
 <br/>
-- Después de flashear y encender, el LED RGB-G parpadeará brevemente. Toca en cualquier lugar de la placa para encender el LED RGB-G.
+- Después de flashear y encender la placa, el LED RGB-G parpadeará brevemente. Toca cualquier parte de la placa para encender el LED RGB-G.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_imu_3_1.gif" style={{width:800, height:'auto'}}/></div>
 
-- Al mismo tiempo, la información del evento de toque también se emitirá a través del puerto serie.
+- Al mismo tiempo, la información del evento de toque también se mostrará a través del puerto serie.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_imu_3.png" style={{width:800, height:'auto'}}/></div>
 <br/>
 :::tip
 
-La posición de detección es solo de referencia. El reconocimiento preciso de la posición del toque depende del algoritmo de control de fusión de la IMU.
+La posición detectada es solo orientativa. El reconocimiento preciso de la posición del toque depende del algoritmo de control de fusión de la IMU.
 
 :::
 
 ## RTC
 
-El chip adoptado por XIAO nRF54LM20A Sense está equipado con recursos de hardware GRTC integrados, lo que permite funciones de RTC sin módulos RTC adicionales.
+El chip utilizado por XIAO nRF54LM20A Sense incorpora recursos de hardware GRTC, lo que permite utilizar funciones RTC sin módulos RTC adicionales.
 
-El RTC admite el conteo de marcas de tiempo y puede registrar el tiempo de funcionamiento incluso después de un fallo de alimentación, lo que facilita el registro de registros y el seguimiento del tiempo.
+El RTC admite el recuento de marcas de tiempo y puede registrar el tiempo de funcionamiento incluso después de un corte de alimentación, lo que facilita el registro de eventos y el seguimiento del tiempo.
 
-Esta sección presenta un programa de ejemplo implementado en XIAO nRF54LM20A Sense. Después de encenderlo, obtiene marcas de tiempo a partir de la hora de compilación mediante el RTC y muestra los datos cada segundo. Tras entrar en el modo System OFF, el sistema será despertado por la alarma del RTC para continuar el conteo.
+Esta sección presenta un programa de ejemplo implementado en XIAO nRF54LM20A Sense. Tras el encendido, obtiene marcas de tiempo a partir de la hora de compilación mediante el RTC e imprime datos cada segundo. Después de entrar en el modo System OFF, la alarma del RTC activará el sistema para continuar el recuento.
 
-1. Copia [rtc-main.c](https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/RES/rtc-main.c) en el archivo main.c. Utiliza las funciones del RTC para imprimir la marca de tiempo.
+1. Copia [rtc-main.c](https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/RES/rtc-main.c) en el archivo main.c. Utiliza las funciones RTC para imprimir la marca de tiempo.
 
 2. Modifica el árbol de dispositivos `app.overlay` para habilitar el nodo RTC.
 
@@ -704,7 +704,7 @@ Esta sección presenta un programa de ejemplo implementado en XIAO nRF54LM20A Se
 };
 ```
 
-3. Edita el archivo prj.conf para habilitar las configuraciones relacionadas con el RTC.
+3. Edita el archivo prj.conf para habilitar las configuraciones pertinentes del RTC.
 
 ```prj
 # Console and serial
@@ -734,33 +734,33 @@ CONFIG_NEWLIB_LIBC=y
 
 ### Resultado
 
-- El programa comienza a contar desde el momento de la compilación y la grabación en la memoria. Abre la herramienta de puerto serie para observar el efecto de ejecución, y todas las funciones esperadas se implementan.
+- El programa comienza a contar desde el momento de la compilación y el flasheo. Abre la herramienta de puerto serie para observar su funcionamiento; se implementan todas las funciones previstas.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_rtc_1.png" style={{width:800, height:'auto'}}/></div>
 <br/>
 
-## MIC 
+## Micrófono 
 
-El XIAO nRF54LM20A Sense está equipado con el micrófono digital MEMS MSM261DGT006 para entrada de voz. Se conecta directamente a través de la interfaz PDM sin necesidad de un ADC. Es adecuado para dispositivos portátiles, dispositivos inteligentes, reconocimiento de voz, grabación de audio y otros escenarios de aplicación que requieren funciones de detección acústica.
+El XIAO nRF54LM20A Sense está equipado con el micrófono MEMS digital MSM261DGT006 para la entrada de voz. Se conecta directamente mediante la interfaz PDM sin necesidad de un ADC. Es adecuado para dispositivos portátiles, dispositivos inteligentes, reconocimiento de voz, grabación de audio y otras aplicaciones que requieren funciones de detección acústica.
 
 :::tip
 
-Entre la serie XIAO nRF54LM20A, solo el XIAO nRF54M20A Sense está equipado con un micrófono, que se encuentra en la esquina inferior izquierda de la placa de desarrollo.
+De la serie XIAO nRF54LM20A, solo el XIAO nRF54M20A Sense está equipado con un micrófono, situado en la esquina inferior izquierda de la placa de desarrollo.
 
 :::
 
-### Grabación de audio y carga por BLE
+### Grabación de audio y envío por BLE
 
-Esta sección demuestra la función del micrófono mediante un ejemplo de voz. El proceso específico es el siguiente:
+Esta sección muestra la función del micrófono mediante un ejemplo de voz. El proceso es el siguiente:
 
-- Pulsa el botón BOOT, el LED RGB-G permanecerá encendido y comenzará la grabación; púlsalo de nuevo para detener la grabación (máximo 10 segundos).
-- Después de la grabación, el archivo de audio se enviará al ordenador host mediante Bluetooth. El LED RGB-G parpadea durante la transmisión.
+- Pulsa el botón BOOT; el LED RGB-G permanecerá encendido y comenzará la grabación. Vuelve a pulsarlo para detenerla (máximo 10 segundos).
+- Después de la grabación, el archivo de audio se enviará al ordenador anfitrión mediante Bluetooth. El LED RGB-G parpadea durante la transmisión.
 - Ejecuta el script de recepción en Windows para guardar el archivo de audio en el directorio `./recordings`.
-- El LED RGB-G se apaga después de que se complete la transmisión.
+- El LED RGB-G se apaga cuando finaliza la transmisión.
 
-1. Copia el programa desde <a href="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/main.c" download>mic-main.c</a> en `main.c`.
+1. Copia el programa de <a href="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/main.c" download>mic-main.c</a> en `main.c`.
 
-2. Modifica el archivo de árbol de dispositivos `app.overlay` para enlazar el nodo BLE.
+2. Modifica el archivo del árbol de dispositivos `app.overlay` para vincular el nodo BLE.
 
 ```dts
 /*
@@ -799,7 +799,7 @@ Esta sección demuestra la función del micrófono mediante un ejemplo de voz. E
 };
 ```
 
-2. Modifica el archivo `prj.conf` para habilitar las configuraciones de Bluetooth y micrófono, y establece el nombre del dispositivo Bluetooth como **XIAO-MIC**.
+2. Modifica el archivo `prj.conf` para habilitar las configuraciones de Bluetooth y del micrófono, y establece el nombre del dispositivo Bluetooth como **XIAO-MIC**.
 
 ```prj
 # ===== Audio / DMIC =====
@@ -868,11 +868,11 @@ CONFIG_BT_CTLR_ASSERT_OPTIMIZE_FOR_SIZE=n
 
 ### Resultado
 
-Compila y graba el programa en la placa, luego utiliza un ordenador con Windows para recibir el audio grabado mediante Bluetooth con la ayuda de scripts.
+Compila y flashea el programa; después, utiliza un ordenador con Windows para recibir el audio grabado mediante Bluetooth con ayuda de scripts.
 
 1. Ejecuta el script de Python
 
-Instala las bibliotecas dependientes necesarias antes de la ejecución:
+Instala las bibliotecas de dependencias necesarias antes de ejecutarlo:
 
 ```bash
 pip install bleak 
@@ -880,7 +880,7 @@ pip install bleak
 
 <br/>
 
-Copia el archivo de script de Python.
+Copia el archivo del script de Python.
 
 <details>
 
@@ -1046,24 +1046,24 @@ if __name__ == "__main__":
 </details>
 <br/>
 
-Comando de ejecución del script:
+Comando para ejecutar el script:
 
 ```bash
 python ble_recorder_receiver.py
 ```
 
 :::tip
-El UUID BLE ya está configurado en el programa de Python, por lo que se conectará automáticamente después de ejecutar el script.
+El UUID de BLE ya está configurado en el programa de Python, por lo que se conectará automáticamente después de ejecutar el script.
 :::
 
-2. Verificar el resultado
+2. Comprueba el resultado
 
-- Pulsa la tecla BOOT para iniciar la grabación. El LED RGB verde fijo indica que la grabación está en curso. Puedes hablar en voz alta hacia el micrófono y luego pulsar de nuevo la tecla BOOT para detener la grabación. El LED RGB verde parpadeando significa que se está transmitiendo el archivo de audio.
+- Pulsa el botón BOOT para iniciar la grabación. El LED RGB verde fijo indica que la grabación está en curso. Puedes hablar en voz alta hacia el micrófono y volver a pulsar el botón BOOT para detener la grabación. El LED RGB verde intermitente indica que el archivo de audio se está transmitiendo.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_mic_1.gif" style={{width:800, height:'auto'}}/></div>
 <br/>
 
-- Abre el puerto serie, se imprimirá el registro. Configura la velocidad en baudios a 921600.
+- Abre el puerto serie para ver el registro. Configura la velocidad en baudios en 921600.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_mic_2.png" style={{width:800, height:'auto'}}/></div>
 <br/>
@@ -1073,9 +1073,9 @@ El UUID BLE ya está configurado en el programa de Python, por lo que se conecta
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_mic_3.png" style={{width:800, height:'auto'}}/></div>
 <br/>
 
-## Soporte técnico y debate sobre el producto
+## Soporte técnico y debate sobre productos
 
-Gracias por elegir nuestros productos. Estamos aquí para ofrecerte diferentes tipos de soporte y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para adaptarnos a distintas preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diferentes tipos de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

@@ -18,17 +18,17 @@ url: https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_pin_multiplexing/
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-使いやすさのために、以下のピン多重化のサンプルはすべて **PlatformIO** 上で動作します。[XIAO nRF54L5](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_with_platform_io/) の設定および使用方法については、このリンクをクリックしてください。
+使いやすさを考慮し、以下のピン多重化の例はすべて **PlatformIO** 上で実行します。[XIAO nRF54L5](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_with_platform_io/) の設定と使用方法については、このリンクをクリックしてください。
 
 :::tip
-VS Code をベースとして、nRF Connect SDK 上で以下のケースを使用したい場合は、提示された接続を参照し、`app.overlay` ファイルを追加して `prj.conf` 内の内容を変更してください。
+VS Code を使用して nRF Connect SDK で以下の例を実行する場合は、提供されているリンクを参照し、app.overlay ファイルを追加して prj.conf の内容を変更してください。
 
-[XIAO nRF54L15 で overlay ファイルを追加し conf ファイルを変更する](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_getting_started/#/add-overlay-and-modify-the-conf-file/)。
+[XIAO nRF54L15 のオーバーレイファイルの追加と設定ファイルの変更](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_getting_started/#/オーバーレイを追加して設定ファイルを変更/).
 
 :::
 
 <div className="interactive_pinout_container">
-  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf54l15sense" target="_blank" rel="noopener noreferrer">インタラクティブ Pinout を試す</a>
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf54l15sense" target="_blank" rel="noopener noreferrer">インタラクティブなピン配置を見る</a>
 </div>
 
 ## デジタル
@@ -38,8 +38,8 @@ VS Code をベースとして、nRF Connect SDK 上で以下のケースを使�
 <table align="center">
   <tr>
       <th>Seeed Studio XIAO nRF54L15 Sense</th>
-        <th>Seeed Studio Expansion Base for XIAO with Grove OLED</th>
-        <th>Grove - Relay</th>
+        <th>Grove OLED 搭載 Seeed Studio XIAO 用拡張ベース</th>
+        <th>Grove - リレー</th>
   </tr>
   <tr>
       <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/2-101991422-XIAO-nRF54L15-Sense.jpg" style={{width:500, height:'auto'}}/></div></td>
@@ -65,7 +65,7 @@ VS Code をベースとして、nRF Connect SDK 上で以下のケースを使�
   </tr>
 </table>
 
-### ソフトウェア実装
+### ソフトウェアの実装
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-gpio" target="_blank" rel="noopener noreferrer">
@@ -139,47 +139,47 @@ int main(void)
 }
 ```
 
-**デバイスツリー設定**
+**デバイスツリーの設定**
 
 `static const struct gpio_dt_spec button = GPIO_DT_SPEC_GET(DT_ALIAS(sw1), gpios);`
 
-- このコード行は、Zephyr のデバイスツリーシステムを利用して、`sw1` というエイリアス名を通じてボタンの GPIO デバイス情報を取得します。この方法により、コードは特定のハードウェアピンから切り離され、移植性が向上します。
+- このコードは Zephyr のデバイスツリーシステムを利用し、sw1 というエイリアスを通じてボタンの GPIO デバイス情報を取得します。この方法により、コードが特定のハードウェアピンから切り離され、移植性が向上します。
 
 `static const struct gpio_dt_spec relay = GPIO_DT_SPEC_GET(DT_ALIAS(relay0), gpios);`
 
-- 同様に、このコード行は `relay0` という名前のリレー GPIO デバイスの情報を取得します。
+- 同様に、このコードは relay0 という名前のリレー GPIO デバイスに関する情報を取得します。
 
-**デバイスの準備完了チェック**
+**デバイスの準備状態の確認**
 
-`if (!gpio_is_ready_dt(&button))` および `if (!gpio_is_ready_dt(&relay))`
+`if (!gpio_is_ready_dt(&button))` と `if (!gpio_is_ready_dt(&relay))`
 
-- プログラムが何らかの処理を開始する前に、コードはボタンとリレーのデバイスが正常に初期化され、使用可能な状態かどうかを確認します。これは Zephyr ドライバプログラミングにおけるベストプラクティスであり、デバイスが正しく設定されていない場合にプログラムがクラッシュするのを防ぎます。
+- プログラムが操作を開始する前に、ボタンとリレーのデバイスが正常に初期化され、使用可能な状態であるかを確認します。これは Zephyr のドライバープログラミングにおけるベストプラクティスであり、デバイスが正しく設定されていない場合にプログラムがクラッシュするのを防ぎます。
 
-**ピン設定**
+**ピンの設定**
 
 `gpio_pin_configure_dt(&button, GPIO_INPUT);`
 
-- このコード行は、ボタンの GPIO ピンを入力モードに設定します。これはピンのレベルを読み取るために必要なステップであり、プログラムはピンの電圧レベルを監視してボタンが押されているかどうかを判断します。
+- このコードはボタンの GPIO ピンを入力モードに設定します。これはピンのレベルを読み取るために必要な手順であり、プログラムはピンの電圧レベルを監視してボタンが押されたかどうかを判断します。
 
 `gpio_pin_configure_dt(&relay, GPIO_OUTPUT_ACTIVE);`
 
-- このコード行は、リレーの GPIO ピンを出力モードに設定します。`GPIO_OUTPUT_ACTIVE` フラグは通常、リレーを制御する準備として、設定後にピンがアクティブ状態になることを示します。
+- このコードはリレーの GPIO ピンを出力モードに設定します。`GPIO_OUTPUT_ACTIVE` フラグは通常、リレーの制御に備えて、設定後にピンがアクティブになることを示します。
 
 **メインループのロジック**
 
-`while (1):` コードは無限ループに入り、以下の処理を継続的に実行します。
+`while (1):` コードは無限ループに入り、以下の操作を繰り返し実行します。
 
-`int button_state = gpio_pin_get_dt(&button);:` 各ループで、プログラムはボタンピンの現在のレベル状態を読み取ります。
+`int button_state = gpio_pin_get_dt(&button);:` 各ループで、プログラムはボタンのピンの現在のレベル状態を読み取ります。
 
-`if (button_state == 0):` このロジックはボタンが押されているかどうかを判定します。多くの回路設計では、ボタンが押されるとピンが GND（グラウンド）に接続され、レベル 0（すなわち Low）になります。
+`if (button_state == 0):` このロジックはボタンが押されているかどうかを確認します。多くの回路設計では、ボタンを押すとピンがグラウンド（GND）に接続され、レベルが 0（つまり低）になります。
 
-`gpio_pin_set_dt(&relay, 1);:` ボタン状態が 0（押されている）の場合、リレーピンを 1（High）に設定し、リレーを閉じて接続されているデバイス（例：ランプ）をオンにします。
+`gpio_pin_set_dt(&relay, 1);:` ボタンの状態が 0（押されている）の場合、リレーのピンを 1（高）に設定します。これによりリレーが閉じ、接続されたデバイス（ランプなど）がオンになります。
 
-`else:` ボタンが押されていない（状態が 1）場合は、`perform gpio_pin_set_dt(&relay, 0);` を実行してリレーピンを 0（Low）に設定し、リレーを開放して接続されているデバイスの電源を切ります。
+`else:` ボタンが押されていない場合（状態が 1）、`perform gpio_pin_set_dt(&relay, 0);` を実行してリレーのピンを 0（低）に設定します。これによりリレーが閉じ、接続されたデバイスがオフになります。
 
-`k_msleep(10);:` 各ループの最後に 10 ミリ秒の短いディレイを追加し、CPU がビジー状態になることなどを避けます。これは簡単なチャタリング対策であり、ボタンの物理的な揺れによる複数回のトリガーを防ぐとともに、消費電力も削減します。
+`k_msleep(10);:` コードは各ループの最後に 10 ミリ秒の短い遅延を追加し、CPU がビジー状態になることなどを防ぎます。これは簡単なチャタリング防止処理です。ボタンの物理的なチャタリングによる複数回のトリガーを防ぎ、消費電力も削減します。
 
-### 結果グラフ
+### 実行結果
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/light2.gif" style={{width:700, height:'auto'}}/></div>
 
@@ -190,9 +190,9 @@ int main(void)
 <table align="center">
  <tr>
      <th>Seeed Studio XIAO nRF54L15 Sense</th>
-         <th>Grove-Variable Color LED</th>
-     <th>Grove-Rotary Angle Sensor </th>
-     <th>Seeed Studio Grove Base for XIAO </th>
+         <th>Grove-可変色 LED</th>
+     <th>Grove-回転角度センサー </th>
+     <th>Seeed Studio XIAO 用 Grove ベース </th>
  </tr>
  <tr>
      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/2-101991422-XIAO-nRF54L15-Sense.jpg" style={{width:500, height:'auto'}}/></div></td>
@@ -224,11 +224,11 @@ int main(void)
  </tr>
 </table>
 
-### ソフトウェア実装
+### ソフトウェアの実装
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-pwm" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> ライブラリをダウンロード</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><span><font color={'FFFFFF'} size={"4"}> ライブラリをダウンロード</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-0.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div><br />
 
@@ -346,74 +346,74 @@ int main(void)
 }
 ```
 
-**ADC（アナログ-デジタルコンバータ）および PWM（パルス幅変調）デバイス構成**
+**ADC（アナログ・デジタル変換器）と PWM（パルス幅変調）のデバイス設定**
 
 - pot_pwm_example ログモジュール：
 
-  - LOG_MODULE_REGISTER(pot_pwm_example, CONFIG_LOG_DEFAULT_LEVEL): これは pot_pwm_example という名前のログモジュールを登録し、そのログレベルをシステムのデフォルト設定にします。これによりデバッグが容易になります。
+  - LOG_MODULE_REGISTER(pot_pwm_example, CONFIG_LOG_DEFAULT_LEVEL)：pot_pwm_example という名前のログモジュールを登録し、そのログレベルをシステムのデフォルト設定にすることで、デバッグを容易にします。
 
-- ADC 構成：
+- ADC の設定：
 
-  - #if !DT_NODE_EXISTS(DT_PATH(zephyr_user)) ... #endif: このプリプロセッサディレクティブは、ADC チャネル定義を含む有効なオーバーレイファイルが存在することを確認するための Device Tree チェックです。これにより、ユーザーは特定のハードウェアに対して正しい構成を提供することが必須となります。
+  - #if !DT_NODE_EXISTS(DT_PATH(zephyr_user)) ... #endif：このプリプロセッサディレクティブは、ADC チャネルの定義を含む有効なオーバーレイファイルが存在することを確認するデバイスツリーのチェックです。ユーザーは対象のハードウェアに適した設定を用意する必要があります。
 
-  - static const struct adc_dt_spec adc_channels[];: このコード部分は Zephyr の Device Tree を利用して、設定されたすべての ADC チャネルの情報を自動的に取得します。このアプローチにより、コードは異なるハードウェア間で手動の設定変更なしに柔軟かつ移植性の高いものになります。
+  - static const struct adc_dt_spec adc_channels[];：コードのこの部分では、Zephyr のデバイスツリーを利用して、設定済みのすべての ADC チャネルの情報を自動的に取得します。この方法により、手動で設定を変更しなくても、さまざまなハードウェアで柔軟にコードを使用できます。
 
-  - #define POTENTIOMETER_ADC_CHANNEL_IDX 1: adc_channels 配列のどのチャネルにポテンショメータが接続されているかを指定するマクロを定義します。
+  - #define POTENTIOMETER_ADC_CHANNEL_IDX 1：ポテンショメータが adc_channels 配列のどのチャネルに接続されているかを指定するマクロを定義します。
 
-- PWM 構成：
+- PWM の設定：
 
-  - static const struct pwm_dt_spec led = PWM_DT_SPEC_GET(DT_ALIAS(pwm_led));: この行は Device Tree からエイリアス pwm_led に対応する PWM デバイス情報を取得します。これはハードウェアデバイスを検索・参照するための Zephyr における標準的な方法です。
+  - static const struct pwm_dt_spec led = PWM_DT_SPEC_GET(DT_ALIAS(pwm_led));：この行は、デバイスツリーからエイリアス pwm_led に対応する PWM デバイスの情報を取得します。これは、ハードウェアデバイスを検索して参照するための Zephyr の標準的な方法です。
 
-  - #define PWM_PERIOD_NS 1000000UL: PWM 信号の周期を 1 ミリ秒（1,000,000 ナノ秒）として定義します。これは 1 kHz の周波数に相当し、LED の調光に適した、ちらつきが目視されない十分高い周波数です。
+  - #define PWM_PERIOD_NS 1000000UL：PWM 信号の周期を 1 ミリ秒（1,000,000 ナノ秒）に定義します。これは周波数 1 kHz に相当します。この周波数は、目に見えるちらつきを防ぐのに十分高いため、LED の調光に適しています。
 
 **初期化とセットアップ**
 
 - ログ情報：
 
-  - LOG_INF("Starting Zephyr Potentiometer to PWM example...");: プログラム開始時に情報ログメッセージを出力し、このサンプルが開始されたことをユーザーに通知します。
+  - LOG_INF("Starting Zephyr Potentiometer to PWM example...");：プログラムの開始時に情報ログメッセージを出力し、サンプルが開始されたことをユーザーに通知します。
 
-- ADC 初期化：
+- ADC の初期化：
 
-  - !adc_is_ready_dt(): ADC デバイスを使用しようとする前に、そのデバイスが使用可能かどうかを確認します。デバイスが準備できていない場合はエラーをログに記録し、プログラムを終了します。
+  - !adc_is_ready_dt()：ADC デバイスを使用する前に、準備ができていることを確認します。デバイスの準備ができていない場合は、エラーをログに記録してプログラムを終了します。
 
-  - adc_channel_setup_dt(): この関数はポテンショメータに接続された特定の ADC チャネルを構成し、その分解能やゲインなどを設定します。
+  - adc_channel_setup_dt()：この関数は、ポテンショメータに接続された ADC チャネルの分解能やゲインなどを設定します。
 
-- PWM 初期化：
+- PWM の初期化：
 
-  - !device_is_ready(led.dev): ADC と同様に、この行は PWM デバイスが使用可能かどうかを確認します。使用できない場合はエラーをログに記録し、プログラムを終了します。
+  - !device_is_ready(led.dev)：ADC と同様に、この行は PWM デバイスの準備ができているかを確認します。準備ができていない場合は、エラーをログに記録してプログラムを終了します。
 
-  - LOG_INF(...): PWM の周期および周波数に関する情報を出力し、ユーザーが設定内容を確認できるようにします。
+  - LOG_INF(...)：ユーザーが設定を確認できるように、PWM の周期と周波数の情報を出力します。
 
-- ADC シーケンス構成：
+- ADC シーケンスの設定：
 
-  - struct adc_sequence sequence: 単一の ADC 変換処理を記述する adc_sequence 構造体を定義します。結果を格納するバッファ（adc_raw_value）、そのサイズ（sizeof(adc_raw_value)）、および使用する ADC 分解能を指定します。
+  - struct adc_sequence sequence：単一の ADC 変換操作を記述する adc_sequence 構造体を定義します。結果を格納するバッファ（adc_raw_value）、そのサイズ（sizeof(adc_raw_value)）、および使用する ADC の分解能を指定します。
 
 **メインループ**
-コードの中核となるロジックは、無限の while (1) ループ内で実行されます：
+コードの中核となる処理は、無限の while (1) ループ内で実行されます：
 
-- ADC 読み取り：
+- ADC の読み取り：
 
-  - adc_sequence_init_dt(): 各読み取りで正しい構成が使用されるように、ADC シーケンスを初期化します。
+  - adc_sequence_init_dt()：各読み取りで正しい設定が使用されるように、ADC シーケンスを初期化します。
 
-  - adc_read(): ポテンショメータからアナログ値を読み取るために ADC 変換を開始します。読み取りに失敗した場合はエラーをログに記録し、100 ミリ秒待機してから処理を続行します。
+  - adc_read()：ADC 変換を開始し、ポテンショメータからアナログ値を読み取ります。読み取りに失敗した場合は、エラーをログに記録し、プログラムを 100 ミリ秒間停止してから処理を続行します。
 
-  - int sensor_value = adc_raw_value;: 生の ADC 値を sensor_value 変数に代入します。
+  - int sensor_value = adc_raw_value;：ADC の生の値を sensor_value 変数に代入します。
 
-- ADC 値から PWM デューティ比へのマッピング：
+- ADC 値の PWM デューティサイクルへの変換：
 
-  - uint32_t max_adc_raw: 可能な最大の生 ADC 値を計算します。
+  - uint32_t max_adc_raw：ADC の生の値が取り得る最大値を計算します。
 
-  - uint32_t output_duty_ns = (PWM_PERIOD_NS * sensor_value) / max_adc_raw;: これはコアとなるマッピングロジックです。生の ADC 値（sensor_value）を PWM 周期（PWM_PERIOD_NS）の範囲に比例してスケーリングし、LED の明るさを調整するデューティサイクル値を取得します。
+  - uint32_t output_duty_ns = (PWM_PERIOD_NS * sensor_value) / max_adc_raw;：これがマッピングの中核となるロジックです。ADC の生の値（sensor_value）を PWM 周期（PWM_PERIOD_NS）の範囲に比例してスケーリングし、LED の明るさを調整するデューティサイクル値を取得します。
 
-- PWM デューティサイクルの設定:
+- PWM デューティサイクルの設定：
 
-  - pwm_set_dt(): この関数は、新しく計算されたデューティサイクル（output_duty_ns）を PWM デバイスに適用し、LED の明るさを即座に変化させます。
+  - pwm_set_dt()：この関数は、新しく計算されたデューティサイクル（output_duty_ns）を PWM デバイスに適用し、LED の明るさを即座に変更します。
 
-- ディレイ:
+- 待機：
 
-  - k_msleep(100): プログラムは各ループの後に 100 ミリ秒一時停止します。これにより ADC 読み取りと PWM 更新の頻度が制御され、CPU 負荷の過剰な増加を防ぎ、安定したユーザー体験を提供します。
+  - k_msleep(100)：プログラムは各ループの後に 100 ミリ秒間停止します。これにより ADC の読み取りと PWM の更新の頻度を制御し、CPU の過度な負荷を防いで、安定した操作性を実現します。
 
-### 結果グラフ
+### 結果のグラフ
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/adc.gif" style={{width:700, height:'auto'}}/></div>
 
@@ -425,7 +425,7 @@ int main(void)
  <table align="center">
   <tr>
    <th>Seeed Studio XIAO nRF54L15 Sense</th>
-   <th>L76K GNSS Module for Seeed Studio XIAO</th>
+   <th>Seeed Studio XIAO 用 L76K GNSS モジュール</th>
   </tr>
   <tr>
    <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/2-101991422-XIAO-nRF54L15-Sense.jpg" style={{width:300, height:'auto'}}/></div></td>
@@ -446,7 +446,7 @@ int main(void)
  </table>
 </div>
 
-### ソフトウェア実装
+### ソフトウェアの実装
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-gps" target="_blank" rel="noopener noreferrer">
@@ -942,69 +942,69 @@ static Coordinates transform(Coordinates gps)
 
 - `gps_app` ログモジュール：
 
- -`LOG_MODULE_REGISTER(gps_app, LOG_LEVEL_INF):` gps_app という名前のログモジュールを登録し、そのログレベルを INFO に設定します。これにより、Zephyr のロギングシステムを通じて情報を出力できるようになり、デバッグやモニタリングに役立ちます。
+ -`LOG_MODULE_REGISTER(gps_app, LOG_LEVEL_INF):` gps_app という名前のログモジュールを登録し、ログレベルを INFO に設定します。これにより、プログラムは Zephyr のログシステムを通じて情報を出力でき、デバッグや監視に役立ちます。
 
 - 型定義とマクロ：
 
- -`UBYTE`, `UWORD`, `UDOUBLE:`これらは、変数の想定サイズを明確にすることでコードの可読性を向上させる、カスタムの符号なし整数型エイリアスです。
+ -`UBYTE`, `UWORD`, `UDOUBLE:`これらは独自の符号なし整数型の別名で、変数の想定サイズを明確にすることでコードの可読性を高めます。
 
-- `SENTENCE_SIZE, BUFFSIZE:` NMEA センテンスやより大きなデータバッファを格納するために使用されるバッファの固定サイズを定義します。
+- `SENTENCE_SIZE, BUFFSIZE:` NMEA センテンスを格納するバッファと、より大きなデータバッファの固定サイズを定義します。
 
-- `HOT_START, SET_NMEA_OUTPUT:` のようなマクロ：これらのマクロは、L76X GPS モジュールに送信されるさまざまな NMEA プロトコルコマンドを定義し、動作モード、出力周波数、ボーレートなどを設定します。
+- `HOT_START, SET_NMEA_OUTPUT:`などのマクロ：これらのマクロは、動作モード、出力頻度、ボーレートなどを設定するために L76X GPS モジュールへ送信する各種 NMEA プロトコルコマンドを定義します。
 
-- 構造体定義：
+- 構造体の定義：
 
-  - `GNRMC:` この構造体は、GNRMC（GPS Recommended Minimum Specific data）NMEA センテンスから解析された主要情報（経度、緯度、時刻、ステータス、方位など）を格納するために使用されます。
+  - `GNRMC:` GNRMC（GPS 推奨最小限データ）NMEA センテンスから解析された経度、緯度、時刻、状態、方位などの主要情報を格納する構造体です。
 
-  - `Coordinates:` 地理座標の経度と緯度を格納するためのシンプルな構造体です。
+  - `Coordinates:` 地理座標の経度と緯度を格納するシンプルな構造体です。
 
 - グローバル変数と定数：
 
-  - `buff_t:` 生の UART データを格納するための、サイズ BUFFSIZE のグローバルバッファです。
+  - `buff_t:` 生の UART データを格納する、サイズが BUFFSIZE のグローバルバッファです。
 
- -` GPS: `解析された GPS データを保持するための、グローバルな GNRMC 構造体インスタンスです。
+ -` GPS: `解析された GPS データを保持するグローバルな GNRMC 構造体のインスタンスです。
 
-- `uart_dev:` UART 通信に使用される UART デバイス構造体へのポインタです。
+- `uart_dev:` UART 通信に使用する UART デバイス構造体へのポインタです。
 
-- `new_gnrmc_available:` 新しい有効な GNRMC センテンスを受信したときに true に設定される volatile なブールフラグで、メインループに新しいデータが処理可能であることを通知します。
+- `new_gnrmc_available:` 新しい有効な GNRMC センテンスを受信すると真に設定される volatile ブールフラグで、処理可能な新しいデータがあることをメインループに通知します。
 
-- `uart_callback() 関数:`
+- `uart_callback() Function:`
 
-  - UART がデータを受信したときにトリガーされる UART 割り込みコールバック関数です。
+  - UART がデータを受信すると呼び出される UART 割り込みコールバック関数です。
 
-  - 関数は UART FIFO を 1 バイトずつ読み取り、改行文字 \n が検出されたときにデータを 1 つの完全なセンテンスとして処理します。
+  - この関数は UART FIFO をバイト単位で読み取り、改行文字 \n が現れるとデータを完全なセンテンスとして処理します。
 
 **メイン関数 main()**
 
-- システム初期化：
+- システムの初期化：
 
-  - `nrfx_power_constlat_mode_request():` 電源管理がリアルタイム動作に干渉しないように、一定レイテンシモードを要求します。
+  - `nrfx_power_constlat_mode_request():` 電源管理がリアルタイム動作を妨げないように、一定レイテンシモードを要求します。
 
-  - `uart_dev = DEVICE_DT_GET:` UART デバイスハンドルを取得し、device_is_ready() を使用してデバイスが使用可能かどうかを確認します。
+  - `uart_dev = DEVICE_DT_GET:` UART デバイスのハンドルを取得し、device_is_ready() を使用してデバイスの準備ができているか確認します。
 
-  - `uart_irq_callback_user_data_set()`と `uart_irq_rx_enable():` これらは UART 受信割り込みを設定および有効化し、uart_callback 関数を割り込みハンドラとして登録して GPS データの非同期受信を実現します。
+  - `uart_irq_callback_user_data_set()`と `uart_irq_rx_enable():`UART 受信割り込みを設定して有効にし、uart_callback 関数を割り込みハンドラとして登録することで、GPS データの非同期受信を実現します。
 
 - GPS モジュールの初期化：
 
-  - `L76X_Send_Command(SET_NMEA_OUTPUT):` GNRMC など、指定した NMEA センテンスのみを出力するように GPS モジュールを設定するコマンドを送信し、不要なデータトラフィックを削減します。
+  - `L76X_Send_Command(SET_NMEA_OUTPUT):`GPS モジュールが GNRMC などの指定された NMEA センテンスのみを出力するように設定するコマンドを送信し、不要なデータ通信を削減します。
 
- -` L76X_Send_Command(SET_POS_FIX_1S): `GPS モジュールの位置更新頻度を 1 秒に設定します。
+ -` L76X_Send_Command(SET_POS_FIX_1S): `GPS モジュールの位置更新間隔を 1 秒に設定します。
 
 - メインループ：
 
-  - ループは無限に実行され、new_gnrmc_available フラグを継続的にチェックします。
+  - ループは無期限に実行され、new_gnrmc_available フラグを継続的に確認します。
 
-  - フラグが true の場合、latest_gnrmc から最新の GPS センテンスを buff_t にコピーし、その後 L76X_Gat_GNRMC() を呼び出してデータを解析します。
+  - フラグが真の場合、最新の GPS センテンスを latest_gnrmc から buff_t にコピーし、L76X_Gat_GNRMC() を呼び出してデータを解析します。
 
   - 解析結果に基づいて、時刻、WGS-84 の経度と緯度、および変換された Baidu と Google の座標を出力します。
 
-  - GPS.Status が 0 の場合、「positioning failed」というメッセージを出力します。
+  - GPS.Status が 0 の場合、「測位に失敗しました」というメッセージを出力します。
 
-  - 新しいデータがない場合、「No new GNRMC data available.」と出力します。
+  - 新しいデータがない場合は、「新しい GNRMC データはありません。」と出力します。
 
-  - k_msleep(2000): 各ループの後に 2 秒間プログラムを一時停止し、出力頻度を制御します。
+  - k_msleep(2000)：出力頻度を制御するため、各ループの後にプログラムを 2 秒間停止します。
 
-### 結果グラフ
+### 実行結果
 
 <div class="table-center">
  <table align="center">
@@ -1017,7 +1017,7 @@ static Coordinates transform(Coordinates gps)
 
 ## I2C
 
-### ハードウェア準備
+### ハードウェアの準備
 
 <div class="table-center">
  <table align="center">
@@ -1044,7 +1044,7 @@ static Coordinates transform(Coordinates gps)
  </table>
 </div>
 
-### ソフトウェア実装
+### ソフトウェアの実装
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-expansion-base-for-xiao/oled" target="_blank" rel="noopener noreferrer">
@@ -1207,54 +1207,54 @@ int main(void) {
 
 - `main_app` ログモジュール：
 
-  - #define LOG_LEVEL CONFIG_LOG_DEFAULT_LEVEL と LOG_MODULE_REGISTER(main_app, LOG_LEVEL) によって、main_app という名前のログモジュールを登録し、そのログレベルをシステムのデフォルト設定にします。これにより、開発者は Zephyr のロギングシステムを通じて簡単にデバッグや情報出力を行うことができます。
+  - #define LOG_LEVEL CONFIG_LOG_DEFAULT_LEVEL と LOG_MODULE_REGISTER(main_app, LOG_LEVEL) は、main_app という名前のログモジュールを登録し、そのログレベルをシステムのデフォルト設定に設定します。これにより、開発者は Zephyr のログシステムを通じて簡単にデバッグや情報の出力を行えます。
 
 - `display_init()` 関数：
 
-  - `*dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));:` この行は、Zephyr の Device Tree から選択されたディスプレイデバイスを取得します。このアプローチにより、コードはハードウェア非依存になります。
+  - `*dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));:` この行は、Zephyr デバイスツリーから選択されたディスプレイデバイスを取得します。この方法により、コードはハードウェアに依存しなくなります。
 
-  - `display_set_pixel_format(*dev, PIXEL_FORMAT_MONO10):`このコードは、ディスプレイのピクセルフォーマットを PIXEL_FORMAT_MONO10 に設定しようとします。これに失敗した場合は、PIXEL_FORMAT_MONO01 を試みます。これにより、ディスプレイがモノクロモードで動作することが保証され、OLED や e-Paper など一部のディスプレイ技術に必要となります。
+  - `display_set_pixel_format(*dev, PIXEL_FORMAT_MONO10):`コードはディスプレイのピクセル形式を PIXEL_FORMAT_MONO10 に設定しようとします。失敗した場合は、PIXEL_FORMAT_MONO01 を試します。これにより、ディスプレイはモノクロモードで動作します。これは、一部のディスプレイ技術（OLED や電子ペーパーなど）に必要です。
 
 - `framebuffer_setup()` 関数：
 
-  - `cfb_framebuffer_init(dev):`これは Compact Framebuffer（CFB）を初期化します。CFB は Zephyr における軽量なグラフィックスライブラリで、ディスプレイ上にテキストや簡単なグラフィックスを描画するために使用されます。
+  - `cfb_framebuffer_init(dev):`コンパクトフレームバッファ（CFB）を初期化します。CFB は、ディスプレイにテキストや単純なグラフィックを描画するために使用される Zephyr の軽量グラフィックライブラリです。
 
-  - `cfb_framebuffer_clear(dev, true):`これはフレームバッファをクリアし、その内容をすぐにディスプレイへ書き込み、画面をクリーンな状態にします。
+  - `cfb_framebuffer_clear(dev, true):`フレームバッファをクリアし、その内容を直ちにディスプレイに書き込むことで、画面を消去します。
 
-  - `display_blanking_off(dev):`これはディスプレイのブランキング機能をオフにします。通常、これはディスプレイがデータを受信して画像を表示する準備ができたことを示す信号です。
+  - `display_blanking_off(dev):`ディスプレイのブランキング機能をオフにします。これは通常、ディスプレイがデータを受信して画像を表示する準備ができたことを示します。
 
 - `select_font()` 関数：
 
-  - `cfb_get_font_size():`この関数は利用可能なフォントをループし、適切なフォントを探します。
+  - `cfb_get_font_size():`この関数は、利用可能なフォントを順に調べて適切なフォントを探します。
 
-  - コードは` 8x8 `ピクセルフォントを優先します。これは一般的で読みやすい小さなフォントであるためです。
+  - コードは、一般的で読みやすい小型フォントである ` 8x8 ` ピクセルのフォントを優先します。
 
-  - `8x8`フォントが見つからない場合は、フォールバックとして最初に見つかったサイズが 0 でないフォントを選択します。
+  - `8x8` フォントが見つからない場合は、代替としてサイズがゼロでない最初の利用可能なフォントを選択します。
 
-  - `cfb_framebuffer_set_font(dev, chosen_font_idx):` 適切なフォントが見つかると、それがフレームバッファ用の現在のフォントとして設定されます。
+  - `cfb_framebuffer_set_font(dev, chosen_font_idx):` 適切なフォントが見つかると、フレームバッファの現在のフォントとして設定されます。
 
 - `print_text_by_row_col()` 関数：
 
- -` int pixel_x = col * font_width; `と `int pixel_y = row * font_height;:` この関数はテキストの行・列座標（文字単位）をピクセル座標に変換し、テキストの位置指定をより直感的にします。
+ -` int pixel_x = col * font_width; `と `int pixel_y = row * font_height;:` この関数は、テキストの行と列の座標（文字単位）をピクセル座標に変換し、テキストの配置をより直感的にします。
 
-- `cfb_print():` これは指定したピクセル位置にテキストを印字するために使用される、CFB ライブラリの中核となる関数です。
+- `cfb_print():` 指定されたピクセル位置にテキストを表示するために使用される CFB ライブラリの中核関数です。
 
 **メインループ**
-コードの中核ロジックは、無限 `while (1)`ループ内で実行されます：
+コードの中核となる処理は、無限の `while (1)` ループ内で実行されます：
 
-- 画面のクリア：`cfb_framebuffer_clear(dev, false):` 各ループの冒頭で、ディスプレイを即座にリフレッシュせずにフレームバッファをクリアします。これにより、複数の要素を一度に描画でき、画面のちらつきを防ぎます。
+- 画面のクリア：`cfb_framebuffer_clear(dev, false):` 各ループの開始時に、ディスプレイを直ちに更新せずにフレームバッファをクリアします。これにより、複数の要素をまとめて描画でき、画面のちらつきを防ぎます。
 
 - テキストの表示：
 
-  - 2 つの文字列 `line1_text` と `line2_text` が定義されています。
+  - `line1_text` と `line2_text` の2つの文字列を定義します。
 
-  - print_text_by_row_col(): このカスタム関数を使用して、これら 2 行のテキストを画面上の指定された行と列の位置に表示します。1 行目は `(1, 2)` に、2 行目は `(2, 1)` に表示されます。
+  - print_text_by_row_col(): このカスタム関数を使用して、画面上の指定された行と列の位置に2行のテキストを表示します。1行目は `(1, 2)` に、2行目は `(2, 1).` に表示されます。
 
-  - ディスプレイの更新：`cfb_framebuffer_finalize(dev)`: この関数は、フレームバッファからディスプレイへ保留中の描画コマンドを一括送信し、すべての内容を同時に表示させます。
+  - ディスプレイの更新：`cfb_framebuffer_finalize(dev)`：この関数は、フレームバッファ内の保留中の描画コマンドをすべて一度にディスプレイに送信し、すべての内容を同時に表示します。
 
-  - 遅延：`k_sleep(K_MSEC(1000)):` 各ループの後、プログラムは 1000 ミリ秒（1 秒）一時停止します。これは画面の更新頻度を制御するもので、時計やセンサーデータなどの静的な情報を安定して表示する用途に適しています。
+  - 待機：`k_sleep(K_MSEC(1000)):` 各ループの後、プログラムは1000ミリ秒（1秒）間停止します。これにより画面の更新頻度が制御され、時計やセンサーデータなどの静的な情報を安定して表示するアプリケーションに適しています。
 
-### 結果グラフ
+### 実行結果
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nrf_oled.jpg" style={{width:700, height:'auto'}}/></div>
 
@@ -1266,7 +1266,7 @@ int main(void) {
  <table align="center">
   <tr>
    <th>Seeed Studio XIAO nRF54L15 Sense</th>
-   <th>ePaper Driver Board for Seeed Studio XIAO</th>
+   <th>Seeed Studio XIAO 用電子ペーパードライバーボード</th>
   </tr>
   <tr>
    <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/2-101991422-XIAO-nRF54L15-Sense.jpg" style={{width:300, height:'auto'}}/></div></td>
@@ -1287,7 +1287,7 @@ int main(void) {
  </table>
 </div>
 
-### ソフトウェア実装
+### ソフトウェアの実装
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-epaper" target="_blank" rel="noopener noreferrer">
@@ -1411,29 +1411,29 @@ int main(void)
 
 **デバイスの初期化：**
 
-- このコードはまず、`DEVICE_DT_GET(DT_CHOSEN(zephyr_display)).` を使用してデバイスツリーからディスプレイデバイスを取得します。
+- コードはまず、`DEVICE_DT_GET(DT_CHOSEN(zephyr_display)).` を使用してデバイスツリーからディスプレイデバイスを取得します。
 
-- 次に `device_is_ready()` を呼び出して、デバイスが正しく初期化され、動作可能な状態かどうかを確認します。これはあらゆるハードウェアとやり取りする際の重要な最初のステップです。
+- 次に `device_is_ready()` を呼び出し、デバイスが正しく初期化され、動作可能な状態かどうかを確認します。これはハードウェアを操作する際の重要な最初のステップです。
 
 **LVGL の初期化：**
 
-- `lv_init()` は LVGL グラフィックスライブラリのエントリポイントです。ライブラリの内部状態を初期化するため、LVGL オブジェクトを作成したり、何らかの操作を行ったりする前に必ず呼び出す必要があります。
+- `lv_init()` は LVGL グラフィックスライブラリのエントリーポイントです。ライブラリの内部状態を初期化するため、LVGL オブジェクトの作成や操作を行う前に呼び出す必要があります。
 
-**画面のクリア：**
+**画面の消去：**
 
-- `display_blanking_off()` 関数が呼び出されます。E-Paper ディスプレイでは、通常これは画面上の古いコンテンツを消去するためのフルリフレッシュをトリガーします。
+- `display_blanking_off()` 関数が呼び出されます。電子ペーパーディスプレイでは、通常、画面上の古い内容を消去するために全画面更新が実行されます。
 
-- さらにクリーンなキャンバスを確保するために、コードは `lv_scr_act()` を使用して現在アクティブなスクリーンを取得し、`lv_obj_set_style_bg_color()` を使ってその背景色を白に設定し、ディスプレイ全体を覆います。
+- さらに描画領域を確実に消去するため、コードは `lv_scr_act()` を使用して現在アクティブな画面を取得し、`lv_obj_set_style_bg_color()` を使用して背景色を白に設定することで、ディスプレイ領域全体を覆います。
 
 **画面レイアウトの準備：**
 
-- `lv_disp_get_hor_res()` と `lv_disp_get_ver_res()` 関数を使用して、ディスプレイの実際の幅と高さを取得します。これは後で UI 要素を正確に配置するのに役立ちます。
+- `lv_disp_get_hor_res()` 関数と `lv_disp_get_ver_res()` 関数を使用してディスプレイの実際の幅と高さを取得します。これは後で UI 要素を正確に配置する際に役立ちます。
 
-- また、コードはスクリーンのパディング `(lv_obj_set_style_pad_all())` とスクロールバー ` (lv_obj_set_scrollbar_mode()) ` を削除し、使用可能な描画領域を最大化します。
+- コードは、使用可能な描画領域を最大化するために、画面のパディング `(lv_obj_set_style_pad_all())` とスクロールバー ` (lv_obj_set_scrollbar_mode()) ` を削除します。
 
 **UI 要素の作成と設定：**
 
-- パネル：`lv_obj_create(scr)` でパネルオブジェクトを作成します。そのサイズと中央揃えは `lv_obj_set_size()` と `lv_obj_align()` を使って設定します。白い背景と黒い枠線を含むスタイルは、`lv_obj_set_style_bg_color()` や `lv_obj_set_style_border_color().` といった関数で設定されます。
+- パネル：`lv_obj_create(scr)` でパネルオブジェクトを作成します。`lv_obj_set_size()` と `lv_obj_align()` を使用して、サイズと中央揃えを設定します。白い背景や黒い枠線などのスタイルは、`lv_obj_set_style_bg_color()` や `lv_obj_set_style_border_color().` などの関数で設定します。
 
 - ラベル：
 
@@ -1443,25 +1443,25 @@ int main(void)
 
   - `lv_obj_set_style_text_color()` と lv_obj_set_style_text_font() を使用して、テキストの色とフォントサイズを設定します。
 
-- `lv_obj_align()` 関数は、各ラベルを画面上の特定の位置（中央、右上、左下、右下など）に配置します。
+- `lv_obj_align()` 関数は、各ラベルを画面の中央、右上、左下、右下などの特定の位置に配置します。
 
-四角形：for ループを使用して 4 つの小さな四角形オブジェクトを作成します。それぞれのサイズ、スタイル（白い塗りつぶしと黒い枠線）、位置を順番に設定し、画面左上に水平方向に並べて配置します。
+正方形：for ループを使用して、4 つの小さな正方形オブジェクトを作成します。サイズ、スタイル（白い塗りつぶしと黒い枠線）、位置を順に設定し、画面の左上隅に横一列に配置します。
 
 **メインループ：**
 
-- `while(1)` ループは、プログラムの連続実行部分です。
+- `The while(1)` ループは、プログラムの継続的に実行される部分です。
 
-- `lv_task_handler()` は、UI 要素の更新やイベント処理など、LVGL の内部タスクを処理するためにループ内で継続的に呼び出されます。
+- ループ内で `lv_task_handler()` を継続的に呼び出し、UI 要素の更新やイベントの処理など、すべての LVGL 内部タスクを処理します。
 
-- `k_sleep(K_MSEC(1000))` はスレッドを 1000 ミリ秒一時停止します。静的 d
+- `k_sleep(K_MSEC(1000))` はスレッドを 1000 ミリ秒間停止します。静的な d の場合
 
-### 結果のグラフ
+### 実行結果
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/epaper_nrf54.jpg" style={{width:600, height:'auto'}}/></div>
 
-## 技術サポート & 製品ディスカッション
+## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。弊社は、製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートを提供しています。お好みやニーズに応じて選択いただけるよう、複数のコミュニケーションチャネルをご用意しています。
+弊社製品をお選びいただきありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

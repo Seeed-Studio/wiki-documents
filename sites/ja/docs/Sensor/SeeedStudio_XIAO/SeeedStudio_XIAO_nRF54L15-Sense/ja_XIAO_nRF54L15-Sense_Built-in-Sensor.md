@@ -1,6 +1,6 @@
 ---
 title: Seeed Studio XIAO nRF54L15 Sense 内蔵センサー
-description: この記事では、XIAO MG24 Sense のマイクロフォンの使用方法について説明します。
+description: この記事では、XIAO MG24 Sense のマイクの使用方法について説明します。
 image: https://files.seeedstudio.com/wiki/mg24_mic/mg24.jpg
 slug: /xiao_nrf54l15_sense_built_in_sensor
 keywords:
@@ -17,50 +17,50 @@ url: https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_built_in_sensor/
 
 # Seeed Studio XIAO nRF54L15 Sense 内蔵センサーの使用方法
 
-以下のサンプルコードは PlatformIO 用に設計されていますが、nRF Connect SDK とも互換性があります。
+以下のサンプルコードは PlatformIO 向けに設計されていますが、nRF Connect SDK とも互換性があります。
 
 :::tip
-VS Code をベースとして、nRF Connect SDK で以下のケースを使用したい場合は、提供されたリンクを参照し、app.overlay ファイルを追加して prj.conf の内容を変更してください
+VS Code を使用して nRF Connect SDK で以下の例を実行する場合は、提供されているリンクを参照し、app.overlay ファイルを追加して prj.conf の内容を変更してください。
 
-[XIAO nRF54L15 オーバーレイファイルの追加と conf ファイルの変更](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_getting_started/#/add-overlay-and-modify-the-conf-file/)。
+[XIAO nRF54L15 オーバーレイファイルの追加と conf ファイルの変更](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_getting_started/#/オーバーレイを追加してconfファイルを変更/).
 
 :::
 
 ## XIAO nRF54L15 Sense IMU
 
-**6軸 IMU（慣性測定ユニット）** **LSM6DS3TR-C** のようなセンサーは、加速度計とジャイロスコープを統合して、三次元空間における物体の動きと方向を測定します。具体的に、LSM6DS3TR-C には以下の機能があります：
+**6軸 IMU（慣性計測ユニット）**である **LSM6DS3TR-C** などのセンサーは、加速度計とジャイロスコープを統合し、三次元空間における物体の動きと姿勢を測定します。LSM6DS3TR-C には、具体的に以下の機能があります：
 
-**加速度計機能：**
+**加速度計の機能：**
 
-- X、Y、Z軸に沿った物体の加速度を測定します。物体の動き（例：静止、加速、減速）と傾きの変化（例：物体の角度）を感知できます。
-- 歩行、位置変化、振動などの検出に使用できます。
+- 物体の X、Y、Z 軸方向の加速度を測定します。物体の動き（静止、加速、減速など）や傾きの変化（物体の角度など）を検知できます。
+- 歩行、位置の変化、振動などの検出に使用できます。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/mg24_mic/xyz1.5.jpg" style={{width:320, height:'auto'}}/></div>
 
-**ジャイロスコープ機能：**
+**ジャイロスコープの機能：**
 
-- X、Y、Z軸周りの物体の角速度、つまり物体の回転を測定します。
+- 物体の X、Y、Z 軸周りの角速度、つまり物体の回転を測定します。
 - 回転、回転速度、方向の変化の検出に使用できます。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/mg24_mic/xyz2.0.jpg" style={{width:320, height:'auto'}}/></div>
 
-- **X軸角度（Roll）** は、X軸周りの回転方向の角度です。
-- **Y軸角度（Pitch）** は、Y軸周りの回転方向の角度です。
-- **Z軸角度（Yaw）** は、Z軸周りの回転方向の角度です。
+- **X 軸角度（ロール）**は、X 軸周りの回転方向の角度です。
+- **Y 軸角度（ピッチ）**は、Y 軸周りの回転方向の角度です。
+- **Z 軸角度（ヨー）**は、Z 軸周りの回転方向の角度です。
 
 ### IMU ドライバー
 
-開発体験を簡素化し、この IMU プログラムでの迅速なスタートを確保するため、必要なドライバーコードの作成に PlatformIO プラットフォームを活用しました。PlatformIO は組み込み開発のための包括的で効率的な環境を提供し、XIAO nRF54L15 Sense にとって理想的な選択肢となっています。
+開発を簡素化し、この IMU プログラムをすぐに使い始められるよう、必要なドライバーコードの作成に PlatformIO プラットフォームを活用しました。PlatformIO は組み込み開発向けの包括的かつ効率的な環境を提供するため、XIAO nRF54L15 Sense に最適です。
 
-続行する前に、開発環境が正しく設定されていることを確認してください。まだ Seeed Studio XIAO nRF54L15 開発ボードを PlatformIO 設定に追加していない場合は、設定方法の詳細な手順について、この[リンク](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_with_platform_io/)を参照してください。この重要なステップにより、PlatformIO がボードを適切に認識し、コードをコンパイルできるようになります。
+先に進む前に、開発環境が正しく設定されていることを確認してください。Seeed Studio XIAO nRF54L15 開発ボードをまだ PlatformIO の設定に追加していない場合は、設定方法の詳細についてこちらの[リンク](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_with_platform_io/)を参照してください。この重要な手順により、PlatformIO がボードを正しく認識し、コードをコンパイルできるようになります。
 
-環境の準備ができたら、IMU ドライバーを使用して LSM6DS3TR-C から生のセンサーデータを読み取ることができます。このデータには以下が含まれます：
+環境の準備ができたら、IMU ドライバーを使用して LSM6DS3TR-C からセンサーの生データを読み取ることができます。このデータには以下が含まれます：
 
-- 加速度計生値（accel raw）：X、Y、Z軸に沿った加速度を表します。
+- 加速度計の生の値（加速度の生データ）：X、Y、Z 軸方向の加速度を表します。
 
-- ジャイロスコープ生値（gyro raw）：X、Y、Z軸周りの角速度を示します。
+- ジャイロスコープの生の値（ジャイロの生データ）：X、Y、Z 軸周りの角速度を示します。
 
-- トリガーカウント（trig_cnt）：新しいデータサンプルごとに増加するカウンター。
+- トリガー回数（trig_cnt）：新しいデータサンプルごとに増加するカウンターです。
 
 
 ---
@@ -71,7 +71,7 @@ VS Code をベースとして、nRF Connect SDK で以下のケースを使用�
     </a>
 </div><br />
 
-リポジトリを ``C:\Users\xxx\.platformio\platforms`` にダウンロードし、VS Code で ``examples\zephyr-imu`` フォルダを開きます。次に main.c をクリックすると、以下のコードが表示されます：
+リポジトリを ``C:\Users\xxx\.platformio\platforms`` にダウンロードし、VS Code で ``examples\zephyr-imu`` フォルダーを開きます。次に main.c をクリックすると、以下のコードが表示されます：
 
 ```cpp
 #include <zephyr/kernel.h>
@@ -198,51 +198,51 @@ int main(void)
 }
 ```
 
-次に、XIAO nRF54L15 を USB 経由でコンピューターに接続します。VS Code で：
+次に、XIAO nRF54L15 を USB でコンピューターに接続します。VS Code で以下の操作を行います：
 
-- ビルド：VS Code 下部の PlatformIO ツールバーの「Build」アイコン（チェックマーク）をクリックするか、PlatformIO サイドバーを使用します：PROJECT TASKS -> your_project_name -> General -> Build。
+- ビルド：VS Code の下部にある PlatformIO ツールバーの "Build" アイコン（チェックマーク）をクリックするか、PlatformIO サイドバーで PROJECT TASKS -> your_project_name -> General -> Build を選択します。
 
-- アップロード：ビルドが成功した後、PlatformIO ツールバーの「Upload」アイコン（右矢印）をクリックするか、PlatformIO サイドバーを使用します：PROJECT TASKS -> your_project_name -> General -> Upload。
+- アップロード：ビルドが成功したら、PlatformIO ツールバーの "Upload" アイコン（右矢印）をクリックするか、PlatformIO サイドバーで PROJECT TASKS -> your_project_name -> General -> Upload を選択します。
 
-アップロードが成功した後、PlatformIO Device Monitor（PROJECT TASKS -> your_project_name -> General -> Monitor）で以下の例のような出力が表示されるはずです。このシリアル出力は、リアルタイムの加速度計とジャイロスコープの読み取り値を示し、デバイスの動きと方向に関する重要な洞察を提供します。
+アップロードが成功すると、PlatformIO デバイスモニター（PROJECT TASKS -> your_project_name -> General -> Monitor）に以下の例のような出力が表示されます。このシリアル出力には加速度計とジャイロスコープのリアルタイムの測定値が表示され、デバイスの動きと姿勢を把握できます。
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/imu_display.png" alt="XIAO nRF54L15 BLE Advertising Power Consumption" style={{width:1000, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
-    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em> PlatformIO Device Monitor からのリアルタイム IMU データ出力、生の加速度計とジャイロスコープの読み取り値を表示。</em></p>
+    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em> PlatformIO デバイスモニターからのリアルタイム IMU データ出力。加速度計とジャイロスコープの生の測定値を表示しています。</em></p>
 </div>
 
-この生データは、適切なアルゴリズム（例：フィルタリング、センサーフュージョン）を適用することで、単純な動き検出から複雑な方向追跡まで、さまざまなアプリケーションの基礎となります。
+この生データに適切なアルゴリズム（フィルタリングやセンサーフュージョンなど）を適用することで、単純な動作検出から複雑な姿勢追跡まで、さまざまな用途に活用できます。
 
 
-## XIAO nRF54L15 Sense MIC
+## XIAO nRF54L15 Sense マイク
 
-**MSM261DGT006** は、パルス密度変調（PDM）データを出力するデジタルマイクロフォン（DMIC）で、XIAO nRF54L15 Sense のようなマイクロコントローラーとの直接デジタルインターフェースに適しています。私たちの DMIC ドライバーは、この PDM 出力を処理し、使用可能なオーディオサンプルに変換し、さまざまなアプリケーション用に処理するように特別に設計されています。
+**MSM261DGT006** は、パルス密度変調（PDM）データを出力するデジタルマイク（DMIC）で、XIAO nRF54L15 Sense のようなマイクロコントローラーとの直接的なデジタル接続に適しています。この DMIC ドライバーは、PDM 出力を処理して利用可能な音声サンプルに変換し、さまざまな用途に向けて処理するように設計されています。
 
-ドライバーはマイクロフォンを初期化し、適切なサンプリングレート（例：標準オーディオ用の 16000 Hz）を設定し、PDM クロック周波数を構成します。その後、マイクロフォンからサンプルバッファを継続的に読み取り、リアルタイムオーディオキャプチャを可能にします。
+ドライバーはマイクを初期化し、適切なサンプリングレート（標準的な音声の場合は 16000 Hz など）を設定して、PDM クロック周波数を構成します。その後、マイクからサンプルバッファーを継続的に読み取り、リアルタイムで音声を取得します。
 
-PlatformIO Device Monitor で表示される DMIC ドライバーからの出力は、マイクロフォンの動作と入力オーディオデータに関する重要な情報を提供します。観察される主要なメッセージには以下があります：
+PlatformIO デバイスモニターで DMIC ドライバーの出力を確認すると、マイクの動作と入力される音声データに関する重要な情報が得られます。主に以下のメッセージが表示されます：
 
-- `DMIC sample=:`：DMIC サンプリングプロセスの開始を示します。
+- `DMIC sample=:` DMIC のサンプリング処理の開始を示します。
 
-- `PCM output rate:` 16000, channels: 1：オーディオ出力設定を確認し、通常は 16 kHz のサンプルレートと単一チャンネル（モノ）オーディオです。
+- `PCM output rate:` 16000、チャンネル数：1：音声出力の設定を確認します。通常、サンプリングレートは 16 kHz、チャンネル数は 1（モノラル）です。
 
-- `dmic_nrf_pdm:` PDM clock frequency: 1280000, actual PCM rate: 16000：内部 PDM クロック周波数と結果として得られる PCM オーディオサンプルレートを示します。
+- `dmic_nrf_pdm:` PDM クロック周波数：1280000、実際の PCM レート：16000：内部の PDM クロック周波数と、それに基づく PCM 音声のサンプリングレートを示します。
 
-- `got buffer 0x... of 3200 bytes:` ドライバがマイクから音声データのバッファを正常に受信したことを確認します。16進数のアドレス（例：0x20004C8）とバイト単位のサイズ（例：3200バイト）が表示されます。これらのバッファには、処理や分析が可能な生の音声サンプルが含まれています。
+- `got buffer 0x... of 3200 bytes:` ドライバーがマイクから音声データのバッファーを正常に受信したことを示します。16進数のアドレス（例：0x20004C8）とバイト単位のサイズ（例：3200バイト）が表示されます。これらのバッファーには、処理や解析に使用できる生の音声サンプルが含まれています。
 
-- `dmix_sample: Exiting:` DMICサンプリングプロセスが停止されたことを示します。
+- `dmix_sample: Exiting:` DMICのサンプリング処理が停止したことを示します。
 
-以下は、DMICドライバが動作している際にPlatformIO Device Monitorで確認できる典型的な出力例で、音声データの正常なキャプチャとバッファリングを示しています。
+以下は、DMICドライバーの実行中にPlatformIO Device Monitorに表示される一般的な出力例です。音声データが正常に取得され、バッファーに格納されたことを示しています。
 
-### DMICドライバ
+### DMICドライバー
 
-キャプチャされたこの生の音声データは、音声コマンド、音響イベント検出、環境騒音監視、より複雑な音声処理タスクなど、幅広いアプリケーションに使用できます。
+取得した生の音声データは、音声コマンド、音響イベントの検出、環境騒音の監視、さらに複雑な音声処理など、幅広い用途に使用できます。
 
-以下のコード例は、XIAO nRF54L15ボード上のプッシュボタンを使用して音声を録音し、録音されたWAVファイルをコンピュータに保存する方法を示しています。
+次のコード例では、XIAO nRF54L15ボードのプッシュボタンを使って音声を録音し、録音したWAVファイルをコンピューターに保存する方法を示します。
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-dmic-recorder">
-    <strong><span><font color={'FFFFFF'} size={"4"}> ライブラリをダウンロード</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><span><font color={'FFFFFF'} size={"4"}> ライブラリをダウンロード</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-0.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div><br />
 
@@ -482,31 +482,31 @@ int main(void)
 }
 ```
 
-次に、scriptsフォルダディレクトリでターミナルを開き、プログラムが既に書き込まれていることを前提として、以下の操作を実行します。
+次に、プログラムがすでに書き込まれていることを確認し、scriptsフォルダーでターミナルを開いて、以下の操作を行います。
 
-**ステップ 1:**
+**ステップ1：**
 
 - `python3 -m pip install pyserial`
 
-**ステップ 2:**
+**ステップ2：**
 
 - `python record.py -p /dev/cu.usbmodemA0CBDDC33 -o output.wav -b 921600`
 
 :::tip
-このコマンド`python record.py -p **/dev/cu.usbmodemA0CBDDC33** -o output.wav -b 921600`では、使用するシリアルポートに置き換える必要があります。
+このコマンド`python record.py -p **/dev/cu.usbmodemA0CBDDC33** -o output.wav -b 921600`を使用する際は、シリアルポートをお使いの環境に合わせて置き換えてください。
 :::
-**ステップ 3:**
+**ステップ3：**
 
-- コマンドを実行すると、音声を録音するためにボタンを押すよう促されます。
+- コマンドを実行すると、音声を録音するためにボタンを押すよう求められます。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/dmic_record1.jpg" style={{width:900, height:'auto'}}/></div>
 
-音声を録音した後、ファイルはscriptsに保存されます
+音声を録音すると、ファイルは scripts に保存されます。
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/dmic_record2.jpg" style={{width:500, height:'auto'}}/></div>
 
-## 技術サポート & 製品ディスカッション
+## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただき、ありがとうございます！弊社では、お客様の製品体験が可能な限りスムーズになるよう、さまざまなサポートを提供しています。異なる好みやニーズに対応するため、複数のコミュニケーションチャンネルを用意しています。
+弊社製品をお選びいただき、ありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
