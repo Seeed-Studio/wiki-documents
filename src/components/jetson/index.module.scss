@@ -153,6 +153,37 @@
     }
   }
 
+  .hero_actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .hero_cta_shop {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border: 1px solid rgba(118, 185, 0, 0.55);
+    border-radius: 999px;
+    color: #76b900;
+    text-decoration: none;
+    font-weight: 500;
+    line-height: 1.4;
+    background: transparent;
+    transition: all 0.3s ease;
+    width: fit-content;
+
+    &:hover {
+      color: #101010;
+      background: #76b900;
+      border-color: #76b900;
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+  }
+
   .hero_image {
     display: flex;
     align-items: center;
