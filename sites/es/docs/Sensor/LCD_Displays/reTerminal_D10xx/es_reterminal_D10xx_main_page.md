@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/es/reterminal_d10xx_main_page/
 
 ## Introducción
 
-reTerminal D Serie representa la familia más reciente de terminales inteligentes de Seeed Studio. Basada en el éxito de la serie E, la serie D ofrece un rendimiento mejorado y nuevas tecnologías de pantalla para aplicaciones profesionales e industriales. Equipados con el chip ESP32-P4 de alto rendimiento, estos dispositivos están diseñados para escenarios de AIoT que requieren gráficos avanzados, procesamiento de vídeo e interacción multidimensional.
+reTerminal D Serie representa la familia más reciente de terminales inteligentes de Seeed Studio. Basándose en el éxito de reTerminal E Serie, reTerminal D Serie ofrece un mayor rendimiento y nuevas tecnologías de visualización para aplicaciones profesionales e industriales. Equipados con el chip de alto rendimiento ESP32-P4, estos dispositivos están diseñados para escenarios de AIoT que requieren gráficos avanzados, procesamiento de vídeo e interacción multidimensional.
 
 ## reTerminal D1001
 
@@ -34,21 +34,21 @@ reTerminal D Serie representa la familia más reciente de terminales inteligente
 El reTerminal D1001 cuenta con una pantalla táctil capacitiva de alta resolución de 8 pulgadas, controlada por el procesador RISC-V de doble núcleo ESP32-P4. Integra una cámara de 2 MP, dos micrófonos y conectividad Wi-Fi 6, lo que lo convierte en un terminal potente y energéticamente eficiente para el control del hogar inteligente, HMI industrial y aplicaciones de IA en el borde.
 
 :::note Revisión de hardware V2.0
-La **revisión de hardware V2.0** actualiza el procesador principal a **ESP32-P4NRW32X (revisión del chip v3.2)** y añade un **medidor de carga de batería BQ27220** con una resistencia de derivación de 10 mΩ y un NTC de batería. La plataforma inalámbrica ESP32-C6, la pantalla táctil de 8 pulgadas, la cámara y la arquitectura de audio no han cambiado. Consulta [Revisión de hardware V2.0](https://wiki.seeedstudio.com/es/getting_started_with_reterminal_d1001/#revisión-de-hardware-v20) en la guía de introducción para obtener más información.
+Los nuevos envíos de reTerminal D1001 utilizan la **revisión de hardware V2.0**, que actualiza el procesador principal a **ESP32-P4NRW32X (revisión del chip v3.2)** y añade un **medidor de carga de batería BQ27220** con una resistencia de derivación de 10 mΩ y un NTC de batería. La plataforma inalámbrica ESP32-C6, la pantalla táctil de 8 pulgadas, la cámara y la arquitectura de audio no han cambiado. El firmware V1.0 y el V2.0 **no son intercambiables**; consulta [Identifica tu revisión de hardware](https://wiki.seeedstudio.com/es/getting_started_with_reterminal_d1001/#identifica-tu-revisión-de-hardware-v10-frente-a-v20) y [Revisión de hardware V2.0](https://wiki.seeedstudio.com/es/getting_started_with_reterminal_d1001/#revisión-de-hardware-v20) en la guía de introducción.
 :::
 
 ### Características principales
 
-- **Procesamiento potente**: procesador RISC-V de doble núcleo ESP32-P4 (400 MHz) con 32 MB de PSRAM.
+- **Procesamiento potente**: procesador RISC-V de doble núcleo ESP32-P4 (400 MHz); ESP32-P4NRW32X (V2.0, revisión del chip v3.2) / ESP32-P4NRW32 (V1.0), ambos con 32 MB de PSRAM.
 - **Pantalla táctil de 8 pulgadas**: resolución de 800×1280 con interfaz MIPI-DSI y compatibilidad con orientación vertical y horizontal.
 - **Visión y audio integrados**: cámara MIPI-CSI de 2 MP, dos micrófonos y altavoz integrado.
 - **Conectividad inalámbrica**: Wi-Fi 6 (2,4 GHz) y Bluetooth 5 (LE) integrados mediante ESP32-C6.
 - **Diseño industrial**: carcasa robusta con interfaces de expansión flexibles (GPIO, I2C, UART).
-- **Revisión de hardware V2.0**: ESP32-P4NRW32X (revisión del chip v3.2) con un medidor de carga de batería BQ27220.
+- **Revisión de hardware V2.0**: ESP32-P4NRW32X (revisión del chip v3.2) con un medidor de carga de batería BQ27220; requiere una compilación de firmware V2.0 independiente.
 
 ## Aplicaciones
 
-reTerminal D Serie es compatible con múltiples plataformas y entornos de desarrollo, lo que proporciona un entorno versátil para tus proyectos.
+reTerminal D Serie es compatible con múltiples plataformas y marcos de desarrollo, lo que proporciona un entorno versátil para tus proyectos.
 
 - [Primeros pasos con reTerminal D1001](https://wiki.seeedstudio.com/es/getting_started_with_reterminal_d1001)
 
