@@ -1,5 +1,5 @@
 ---
-description: 开始使用 SenseCAP Indicator 原生固件
+description: "使用 SenseCAP Indicator D1、D1S、D1Pro 和 D1L 出厂固件，实时显示 SCD41 CO2、SGP40 tVOC 和 Grove 温湿度数据，并通过 LoRaWAN 上行传输数据。"
 title: 原生固件
 keywords:
   - SenseCAP Indicator
@@ -9,8 +9,8 @@ sidebar_position: 1
 last_update:
   date: 11/16/2023
   author: Spencer
-createdAt: '2025-05-30'
-updatedAt: '2025-09-17'
+createdAt: '2023-05-17'
+updatedAt: '2023-11-16'
 url: https://wiki.seeedstudio.com/cn/SenseCAP_Indicator_Native_Firmware/
 ---
 

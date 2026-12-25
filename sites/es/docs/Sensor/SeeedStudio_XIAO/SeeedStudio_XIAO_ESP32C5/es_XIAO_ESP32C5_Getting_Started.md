@@ -1,6 +1,6 @@
 ---
 title: Primeros pasos con Seeed Studio XIAO ESP32-C5
-description: ''
+description: "Placa Espressif ESP32-C5 RISC-V de 32 bits (240 MHz, 8 MB de PSRAM, 8 MB de memoria flash) con Wi-Fi 6 de doble banda de 2,4/5 GHz y BLE 5, y detección del voltaje de la batería en GPIO6 (habilitada mediante GPIO26)."
 keywords:
   - xiao
   - esp32c5
@@ -11,7 +11,7 @@ last_update:
   author: Zeller
   sidebar_position: 0
 createdAt: '2025-12-15'
-updatedAt: '2026-09-11'
+updatedAt: '2026-12-01'
 url: https://wiki.seeedstudio.com/es/xiao_esp32c5_getting_started/
 ---
 ## Introducción

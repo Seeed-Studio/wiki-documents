@@ -1,5 +1,5 @@
 ---
-description: Multiplexación de pines en Seeed Studio XIAO RP2350
+description: "Guía de multiplexación de pines para XIAO RP2350 (Raspberry Pi RP2350) en Arduino que abarca 19 E/S digitales compatibles con PWM, 3 entradas ADC, UART, I2C y SPI."
 title: Multiplexación de pines (Arduino)
 keywords:
   - xiao
@@ -10,7 +10,7 @@ last_update:
   date: 11/02/2024
   author: Allen
 createdAt: '2024-11-13'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/es/XIAO_RP2350_Pin_Multiplexing/
 ---
 

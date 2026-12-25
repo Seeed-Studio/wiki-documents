@@ -1,5 +1,5 @@
 ---
-description: Overview
+description: "Raspberry Pi RP2040 dual-core Arm Cortex-M0+ (133 MHz, 2 MB Flash, 264 KB SRAM) board with 11 PWM/digital pins, 4 analog inputs, RGB LED, and Plus variant with PMIC."
 title: Getting Started with Seeed Studio XIAO RP2040 Series
 keywords:
   - xiao
@@ -10,7 +10,7 @@ last_update:
   date: 10/12/2026
   author: shuxu hu
 createdAt: '2023-01-16'
-updatedAt: '2026-10-12'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/XIAO-RP2040/
 ---
 

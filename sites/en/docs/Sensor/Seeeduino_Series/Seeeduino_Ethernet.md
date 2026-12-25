@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Ethernet
+description: "Seeeduino Ethernet ATmega328P + WIZnet W5100 RJ45 Ethernet board with microSD card slot and 2 onboard Grove connectors."
 title: Seeeduino Ethernet
 keywords:
   - Seeeduino

@@ -8,7 +8,7 @@ last_update:
   date: 12/01/2026
   author: Advent Jiang
 createdAt: '2024-10-09'
-updatedAt: '2026-09-18'
+updatedAt: '2026-12-01'
 url: https://wiki.seeedstudio.com/xiao_esp32s3_&_wio_SX1262_kit_for_meshtastic/
 ---
 
@@ -338,6 +338,14 @@ On USB the app reports "Plugged in". The ESP32-S3 has no battery ADC, so on-batt
 ### Device won't transmit / can't reach peers?
 
 Set the LoRa region first; use the same channel + modem preset as peers; keep the LoRa antenna connected.
+
+### Why do messages get through in only one direction?
+
+If you regularly receive messages from another node but your replies rarely reach it, you may have an **asymmetric link**. For example, a high-power node may reach you even when your reply is too weak for it to pick up. Interference near that node can also mask your reply. One missed message alone does not indicate a hardware fault.
+
+1. Check that both radios use the same region, modem preset and frequency slot. For a channel test, match the channel name and key.
+2. In an open area at short range, take turns sending a few numbered messages on that channel. Check which numbers actually arrived at each end. A broadcast acknowledgment may just mean another node relayed the message.
+3. Repeat at the original distance. If only one direction becomes unreliable, raise the antennas or move the receiving node away from nearby transmitters and try again.
 
 ### Settings/channels gone after flashing?
 

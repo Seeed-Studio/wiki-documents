@@ -1,6 +1,6 @@
 ---
 title: Getting Started with Seeed Studio XIAO ESP32-C5
-description: ''
+description: "Espressif ESP32-C5 32-bit RISC-V (240 MHz, 8 MB PSRAM, 8 MB Flash) 2.4/5 GHz dual-band Wi-Fi 6 and BLE 5 board with battery voltage sensing on GPIO6 (enabled via GPIO26)."
 keywords:
   - xiao
   - esp32c5
@@ -11,7 +11,7 @@ last_update:
   author: Zeller
   sidebar_position: 0
 createdAt: '2025-12-15'
-updatedAt: '2026-09-11'
+updatedAt: '2026-12-01'
 url: https://wiki.seeedstudio.com/xiao_esp32c5_getting_started/
 ---
 ## Introduction

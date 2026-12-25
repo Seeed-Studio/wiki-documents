@@ -2,7 +2,7 @@
 description: Esta wiki proporciona una guía completa de las interfaces de hardware y funcionalidades de la placa portadora reComputer J401B, incluyendo instalación de módulo 4G, expansión SSD/Wi-Fi, conexiones de cámara, uso de GPIO, y control de ventilador.
 title: Uso de Interfaces J401B
 tags:
-  - J401 carrier board
+  - Placa portadora J401
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/J401B/j401b_interfaces.webp
 slug: /recomputer_j401b_interfaces_usage
 sku: 114993486,114993487,114993489,114993488,E2025031201

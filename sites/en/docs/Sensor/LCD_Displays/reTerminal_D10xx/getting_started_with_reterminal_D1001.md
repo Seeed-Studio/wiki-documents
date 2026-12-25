@@ -1,5 +1,5 @@
 ---
-description: This article will guide you to quickly get started with reTerminal D1001.
+description: "reTerminal D1001 multimedia terminal powered by ESP32-P4 (32 MB PSRAM/Flash) + ESP32-C6 SDIO Wi-Fi 6/BLE, 8-inch 800x1280 MIPI-DSI touch screen, SC2356 camera, and ES8311/ES7210 audio."
 title: Getting Started with reTerminal D1001
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp
 slug: /getting_started_with_reterminal_d1001
@@ -9,7 +9,7 @@ last_update:
   date: 7/17/2026
   author: Jackson.Li
 createdAt: '2026-03-06'
-updatedAt: '2026-07-17'
+updatedAt: '2026-12-18'
 url: https://wiki.seeedstudio.com/getting_started_with_reterminal_d1001/
 ---
 
@@ -25,6 +25,10 @@ import TabItem from '@theme/TabItem';
             <strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong>
     </a>
 </div><br />
+
+:::note Hardware Revision V2.0
+reTerminal D1001 is transitioning to the V2.0 hardware revision, which updates the ESP32-P4 implementation to **ESP32-P4NRW32X (chip revision v3.2)** and adds a **BQ27220 battery fuel gauge**. The ESP32-C6 wireless platform, 8-inch touch display, camera, and audio architecture are unchanged. See [Hardware Revision V2.0](#hardware-revision-v20) and [Battery Fuel Gauge (V2.0)](#battery-fuel-gauge-v20) for details.
+:::
 
 ## Product Introduction
 
@@ -43,7 +47,7 @@ reTerminal D1001 is an intelligent large-screen interaction terminal powered by 
 
 | Category | Parameter | Description |
 | :--- | :--- | :--- |
-| **Basic** | Processor | ESP32-P4NRW32 with 32MB PSRAM |
+| **Basic** | Processor | ESP32-P4NRW32 (V1.0) / ESP32-P4NRW32X, chip revision v3.2 (V2.0) with 32MB PSRAM |
 | | Wireless SoC | ESP32-C6 |
 | | Storage | 32MB QSPI Flash, support Micro SD card |
 | **Display** | Size | 8” |
@@ -67,9 +71,40 @@ reTerminal D1001 is an intelligent large-screen interaction terminal powered by 
 | | Cellular | Mini-PCIe for 4G (optional) |
 | | Antenna | On-board antenna and external Antenna |
 | **Power** | Battery | 2500mAh |
+| | Battery Monitoring | Switched-ADC VBAT divider (V1.0) / BQ27220 fuel gauge with 10 mΩ shunt and NTC (V2.0) |
 | | Power Input | USB Type-C 5V |
 | **Other** | RTC | PCF8563T (supports timed interrupt wake-up) |
 | | Motion Sensor | LSM6DS3TR Six-Axis |
+
+### Hardware Revision V2.0
+
+The V2.0 hardware revision updates the ESP32-P4 implementation for **ESP32-P4NRW32X (chip revision v3.2)** and adds battery fuel-gauge support. The ESP32-C6FH4 wireless platform, display, camera, and audio architecture are retained.
+
+| Area | V2.0 change |
+| :--- | :--- |
+| Main processor | Updated to ESP32-P4NRW32X, chip revision v3.2. |
+| Processor power | Adapted Pin54 (VDD_HP_1) and Pin77 (VDD_DCDCC), including local decoupling. |
+| DC-DC feedback | Populated the feedback network: R11/R12 = 499 kΩ, 1%; C15 = 22 pF. |
+| Battery monitoring | Replaced the switched-ADC VBAT divider with a BQ27220 fuel gauge. |
+| Current sensing | Added a 10 mΩ shunt resistor (R142). |
+| Battery temperature | Added an NCP15XH103F03RC NTC connected to the fuel gauge's BIN input. |
+| Fuel-gauge interface | BQ27220 SDA/SCL connect to GPIO20/GPIO21 on the shared I²C bus. |
+| Camera clock | Updated the X5 footprint; no functional change. |
+| Design documents | Updated the block diagram, I²C tree, and power tree. |
+
+**Integration note:** The fuel gauge shares the main I²C bus with the audio codecs, RTC, IMU, and I/O expander. Its GPOUT signal is routed to test point TP28 and is not connected directly to an ESP32-P4 GPIO in V2.0.
+
+### Battery Fuel Gauge (V2.0)
+
+- **Fuel gauge**: BQ27220 (U4, BQ27220YZFR).
+- **Current sensing**: 10 mΩ shunt resistor R142.
+- **Battery temperature**: NCP15XH103F03RC NTC (R143), connected to the fuel gauge's BIN input.
+- **Bus and pins**: The fuel gauge connects to the main I²C bus on **GPIO20 (SDA)** and **GPIO21 (SCL)**. The same bus also connects ES8311, ES7210, PCF8563, LSM6DS3TR-C, and the I/O expander, so it is not a dedicated fuel-gauge bus.
+- **Interrupt**: GPOUT is routed only to test point TP28 and is not connected to an ESP32-P4 GPIO in V2.0.
+
+:::note
+Firmware-side details such as fuel-gauge driver initialization, battery parameter configuration, and low-battery warning/shutdown behavior depend on the software release. Refer to the firmware repository for the supported behavior.
+:::
 
 ### Hardware Overview
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/hardware.webp" style={{width:800, height:'auto'}}/></div>

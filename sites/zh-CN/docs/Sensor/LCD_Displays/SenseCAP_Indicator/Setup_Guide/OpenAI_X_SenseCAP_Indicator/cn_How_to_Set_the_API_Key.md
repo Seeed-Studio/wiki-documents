@@ -1,16 +1,16 @@
 ---
-description: 如何设置 API 密钥
+description: "通过触摸屏界面或 ESP32-S3 USB 串行控制台，在 SenseCAP Indicator 上配置 Wi-Fi 凭据并设置 OpenAI API 密钥。"
 title: 如何设置 API 密钥
 keywords:
-  - Get Started with SenseCAP Indicator
+  - SenseCAP Indicator 入门
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Sensor/SenseCAP/SenseCAP_Indicator/Set_An_API_Key
 sidebar_position: 4
 last_update:
   date: 5/31/2023
   author: Thomas
-createdAt: '2025-05-30'
-updatedAt: '2025-09-04'
+createdAt: '2023-05-17'
+updatedAt: '2023-12-21'
 url: https://wiki.seeedstudio.com/cn/Sensor/SenseCAP/SenseCAP_Indicator/Set_An_API_Key/
 ---
 

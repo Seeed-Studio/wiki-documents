@@ -8,10 +8,10 @@ slug: /sensecap_t1000_e_meshcore
 sku: 114993369
 sidebar_position: 3
 last_update:
-  date: 10/26/2026
+  date: 12/15/2026
   author: Advent Jiang
 createdAt: '2026-02-28'
-updatedAt: '2026-10-26'
+updatedAt: '2026-12-15'
 url: https://wiki.seeedstudio.com/sensecap_t1000_e_meshcore/
 ---
   
@@ -254,6 +254,14 @@ import TabItem from '@theme/TabItem';
 
  Press and hold the button, then connect the charging cable.
 
+### Why can I receive another node's adverts when it can't receive mine?
+
+If you regularly receive another node's adverts but it rarely receives yours, you may have an **asymmetric link**. Differences in transmit power or interference near one receiver can make one direction less reliable. One missed advert alone does not indicate a hardware fault.
+
+1. Match the frequency, bandwidth, spreading factor and coding rate on both radios.
+2. At short range in an open area, take turns sending a **zero-hop advert**. Check for a new advert at each end. A flood advert can travel through repeaters and cannot confirm a direct link.
+3. Repeat at the original distance. If only one radio misses adverts, raise the antennas or move that radio away from sources of interference and try again.
+
 ## Troubleshooting
 
 ### Firmware Update Failed / OTA Recovery
@@ -299,6 +307,22 @@ To successfully enter the DFU mode, you need to perform this operation quickly. 
 #### Description
 
 The device not responding, no LED, can not pair with your App.
+
+If the device stops responding after a reboot, with no LED indication and no serial port detected by your computer, the cause may be a known issue in MeshCore v1.18.0. The device fails to start when the contact list exceeds its capacity and `Overwrite Oldest` is enabled. This issue has been fixed in [v1.19.0](https://github.com/meshcore-dev/MeshCore/pull/3782). To recover the device, enter DFU mode manually first: press and hold the button, then quickly connect the charging cable twice, and keep holding the button until the green LED stays on.
+
+**Method 1: Update the firmware**
+
+In the [MeshCore Web Flasher](https://flasher.meshcore.io/), choose `Seeed Studio SenseCAP T1000-E` and update the `Companion Bluetooth` firmware to v1.19.0 or later. Skip `Erase Flash` so that your existing data is kept where possible.
+
+**Method 2: Erase and reflash**
+
+If the device still fails to start, enter DFU mode manually again, then click `Erase Flash` in the Web Flasher. After the erase is complete, enter DFU mode again and install the `Companion Bluetooth` firmware (v1.19.0 or later).
+
+:::warning
+Erasing the flash may delete your device identity, contacts, and settings.
+:::
+
+If the device still cannot be recovered, or the problem started for another reason, re-flash the bootloader as described below.
 
 **1) Device can still enter the DFU mode, then try to flash the bootloader**.
 
@@ -540,6 +564,14 @@ If you want to restore to the default settings, you can do the factory reset. Th
   - **RSSI** is determined jointly by the device and its surrounding environment. Normal device usually operates above -110 dBm. Device with an RSSI lower than -115 dBm is considered to have poor performance. 
 
       To achieve the best signal effect, please use the device in an open, unobstructed area with minimal interference for use.
+
+### Why can't a node receive my messages?
+
+A one-way result alone does not prove a hardware fault. Check the following:
+
+- **Same settings**: both devices use the same LoRa region and radio settings.
+- **Both directions**: private messages require each device to receive the other's Advert. Send an Advert from each device.
+- **Ping**: if **Ping** is available, a successful Ping confirms a round trip.
 
 ### Pogo Pin Definition
 

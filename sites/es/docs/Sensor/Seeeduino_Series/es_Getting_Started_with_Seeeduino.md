@@ -1,5 +1,5 @@
 ---
-description: Primeros pasos con Seeeduino
+description: "Guía rápida de configuración de Arduino IDE, instalación del controlador USB y tutorial del programa Blink para placas Seeeduino ATmega328P y SAMD21."
 title: Primeros pasos con Seeeduino
 keywords:
   - Seeeduino_Series
@@ -8,8 +8,8 @@ slug: /Getting_Started_with_Seeeduino
 last_update:
   date: 1/12/2022
   author: hushuxu
-createdAt: '2025-09-03'
-updatedAt: '2025-09-03'
+createdAt: '2023-01-30'
+updatedAt: '2023-05-26'
 url: https://wiki.seeedstudio.com/es/Getting_Started_with_Seeeduino/
 ---
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/Getting_Started_with_Seeeduino/img/Hello_world.jpg" alt="pir" width={600} height="auto" /></p>

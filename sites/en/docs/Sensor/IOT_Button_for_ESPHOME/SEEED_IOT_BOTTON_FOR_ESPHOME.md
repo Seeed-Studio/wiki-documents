@@ -1,5 +1,5 @@
 ---
-description: Connect Seeed Studio IoT Button To ESPHome
+description: "Configure single-click, double-click, and long-press Wi-Fi automation triggers on the ESP32-C6 Seeed Studio IoT Button with ESPHome and Home Assistant."
 title: Connect Seeed Studio IoT Button To ESPHome
 keywords:
   - ESPHOME

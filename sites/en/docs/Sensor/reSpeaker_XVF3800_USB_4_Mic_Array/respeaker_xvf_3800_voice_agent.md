@@ -14,7 +14,7 @@ last_update:
   date: 12/16/2025
   author: Kasun Thushara
 createdAt: '2025-12-17'
-updatedAt: '2025-12-31'
+updatedAt: '2026-11-26'
 url: https://wiki.seeedstudio.com/respeaker_voice_assistant/
 ---
 

@@ -1,8 +1,8 @@
 ---
-description: Introdução ao SenseCAP Indicator
-title: Introdução ao SenseCAP Indicator
+description: "Terminal com tela sensível ao toque de 4 polegadas e resolução de 480x480, equipado com dois MCUs ESP32-S3 e RP2040, Wi-Fi, BLE, SX1262 LoRa opcional, sensores integrados de qualidade do ar e duas portas Grove."
+title: Primeiros passos com o SenseCAP Indicator
 keywords:
-  - Introdução SenseCAP Indicator
+  - Primeiros passos com o SenseCAP Indicator
 image: https://files.seeedstudio.com/wiki/SenseCAP/SenseCAP_Indicator/SenseCAP_Indicator_1.png
 slug: /Sensor/SenseCAP/SenseCAP_Indicator/Get_started_with_SenseCAP_Indicator
 sku: 114993068,114993071,114993069,114993070
@@ -11,7 +11,7 @@ last_update:
   date: 09/20/2026
   author: Twelve
 createdAt: '2023-05-17'
-updatedAt: '2026-09-21'
+updatedAt: '2026-09-20'
 url: https://wiki.seeedstudio.com/pt-br/Sensor/SenseCAP/SenseCAP_Indicator/Get_started_with_SenseCAP_Indicator/
 ---
 

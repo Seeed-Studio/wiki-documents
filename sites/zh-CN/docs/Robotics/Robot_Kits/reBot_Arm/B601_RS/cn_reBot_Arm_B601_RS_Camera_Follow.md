@@ -15,6 +15,20 @@ import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons
 import '/src/css/rebot-wiki-style.css';
 import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
 
+export const CompactPurchaseLink = ({href, children, ...props}) => (
+  <span className="rebot-buy-button-group" style={{margin: '0 auto'}}>
+    <span className="rebot-buy-button-glow" aria-hidden="true" />
+    <a className="rebot-buy-button" href={href} target="_blank" rel="noopener noreferrer"
+      style={{minHeight: '2rem', padding: '0.3rem 0.65rem', gap: '0.3rem', fontSize: '0.875rem'}} {...props}>
+      <span>{children}</span>
+      <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" fill="none">
+        <path className="rebot-buy-button-arrow-line" d="M0 5h7" />
+        <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4" />
+      </svg>
+    </a>
+  </span>
+)
+
 # reBot-RS 腕部相机手掌跟随
 
 <div align="center">
@@ -75,6 +89,29 @@ import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
 - 一台已完成基本配置的 reBot Arm B601-RS、供电设备和可用的 CAN 接口。可先参考 [reBot-RS 快速入门](https://wiki.seeedstudio.com/cn/rebot_b601_rs_getting_started/)。
 - 一台运行 Linux 的电脑，参考环境为 Python 3.10；项目依赖相机 SDK、Pinocchio 和 motorbridge，具体系统库与设备权限取决于机器。
 - 安装在腕部的深度相机和适配支架。网页支持选择 Gemini 2、Gemini 305、Gemini 336 或 RealSense D435i；不同相机的位姿要求见下文。
+
+## 选择相机（Choose Your Camera） {#choose-your-camera}
+
+如果手掌与腕部相机的距离通常在 7–50 cm 之间，建议选择 Gemini 305。下表中的 Gemini 335Lg 仅供对比，跟随程序的网页界面暂未提供该型号的选项。
+
+| <span style={{display: "inline-block", minWidth: "5em"}}>参数</span> | [<u>Gemini 2</u>](https://www.seeedstudio.com/Orbbec-Gemini-2-3D-Camera-p-6464.html) | [<u>Gemini 335Lg</u>](https://www.seeedstudio.com/Orbbec-Gemini-335LG-3D-Camera-p-6541.html) | [<u>Gemini 336</u>](https://www.seeedstudio.com/Orbbec-Gemini-336-3D-Camera-3D-p-6662.html) | [<u>Gemini 305</u>](https://www.seeedstudio.com/Orbbec-Gemini-305-p-7053.html) | [<u>RealSense D435i</u>](https://www.seeedstudio.com/Intel-RealSense-Depth-Camera-D435i-p-4423.html) |
+| --- | --- | --- | --- | --- | --- |
+| **购买链接** | <CompactPurchaseLink href="https://www.seeedstudio.com/Orbbec-Gemini-2-3D-Camera-p-6464.html" aria-label="点击购买 Gemini 2（Seeed Studio 商城）">点击购买</CompactPurchaseLink> | <CompactPurchaseLink href="https://www.seeedstudio.com/Orbbec-Gemini-335LG-3D-Camera-p-6541.html" aria-label="点击购买 Gemini 335Lg（Seeed Studio 商城）">点击购买</CompactPurchaseLink> | <CompactPurchaseLink href="https://www.seeedstudio.com/Orbbec-Gemini-336-3D-Camera-3D-p-6662.html" aria-label="点击购买 Gemini 336（Seeed Studio 商城）">点击购买</CompactPurchaseLink> | <CompactPurchaseLink href="https://www.seeedstudio.com/Orbbec-Gemini-305-p-7053.html" aria-label="点击购买 Gemini 305（Seeed Studio 商城）">点击购买</CompactPurchaseLink> | <CompactPurchaseLink href="https://www.seeedstudio.com/Intel-RealSense-Depth-Camera-D435i-p-4423.html" aria-label="点击购买 RealSense D435i（Seeed Studio 商城）">点击购买</CompactPurchaseLink> |
+| **适用场景** | 通用机器人视觉与 SLAM | 工业机器人、自主移动机器人（AMR）及长距离布线 | 户外机器人及复杂光照环境 | 机械臂腕部安装与近距离抓取 | 移动机器人与视觉惯性 SLAM |
+| **深度技术** | 主动红外双目视觉 | 主动和被动双目视觉 | 主动和被动双目视觉 | 被动双目视觉 | 主动红外双目视觉 |
+| **推荐距离** | 0.2–5 m | 0.25–6 m | 0.26–3 m | 7–50 cm | 0.3–3 m |
+| **工作范围** | 0.15–10 m | 0.17–20 m+ | 0.10–20 m+ | 4–100 cm+ | 约 0.2–10 m |
+| **深度分辨率** | 1280 × 800 @ 30 fps | 1280 × 800 @ 30 fps<br />848 × 480 @ 60 fps | 1280 × 800 @ 30 fps | 1280 × 800 @ 30 fps<br />848 × 480 @ 60 fps | 1280 × 720 @ 30 fps<br />848 × 480 @ 90 fps |
+| **彩色分辨率** | 1920 × 1080 @ 30 fps | 1280 × 800 @ 60 fps | 1920 × 1080 @ 30 fps | 1280 × 800 @ 60 fps | 1920 × 1080 @ 30 fps |
+| **彩色快门** | 卷帘快门 | 全局快门 | 卷帘快门 | 全局快门 | 卷帘快门 |
+| **IMU** | 支持 | 支持 | 支持 | 无 | 支持 |
+| **连接方式** | USB 3.0 Type-C | GMSL2（FAKRA-Z）或 USB | USB 3.0 Type-C | USB 3.0/2.0 Type-C | USB 3.1 Gen 1 Type-C |
+| **防护等级** | IP5X | IP65 | IP5X | IP54 | 无 IP 防护等级 |
+| **尺寸** | 90 × 25 × 30 mm | 124 × 29 × 36 mm | 90 × 25 × 30.7 mm | 42 × 42 × 23 mm | 90 × 25 × 25 mm |
+| **重量** | 98 g | 164 g | 99 g | 68 g | 75 g |
+| **主要优势** | 测距范围广，适合通用三维感知 | GMSL2 连接牢固，传输距离可达 15 m，具备工业级防护 | 滤光片可滤除可见光，减少眩光、阴影和户外强光对测深的干扰 | 体积小，针对近距离深度感知优化 | 广视场全局快门深度相机配合内置 IMU，适合运动跟踪 |
+
+要达到表中所列的防护等级，请为 Gemini 335Lg、336 和 305 选用相应防护等级的线缆，并将其固定好。
 
 ## 选择相机支架
 

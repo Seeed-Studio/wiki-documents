@@ -1,5 +1,5 @@
 ---
-description: Getting started with L76-L GNSS for XIAO
+description: "Compact Quectel L76-L multi-GNSS UART positioning expansion module (GPS, GLONASS, QZSS) designed for Seeed Studio XIAO boards."
 title: L76-L GNSS for XIAO
 keywords:
   - gps

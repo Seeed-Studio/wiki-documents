@@ -1,5 +1,5 @@
 ---
-description: Getting Started with XIAO 1.14'' IPS Display (ESP32-S3).
+description: "XIAO 1.14-inch 135x240 IPS LCD expansion board powered by XIAO ESP32-S3 Plus with PDM microphone, 6-axis IMU, Grove I2C port, user buttons, and Li-Po battery management."
 title: Getting Started with XIAO 1.14'' IPS Display (ESP32-S3)
 keywords:
   - XIAO

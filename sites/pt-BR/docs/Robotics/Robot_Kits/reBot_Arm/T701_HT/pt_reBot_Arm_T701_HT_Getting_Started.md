@@ -1,23 +1,23 @@
 ---
 title: Guia rápido do reBot Arm T701 HT
-sidebar_label: Início Rápido
+sidebar_label: Guia rápido
 description: Desembale e monte o reBot Arm T701 HT, instale o SDK no Ubuntu, verifique o feedback das articulações, defina as posições zero e execute as demonstrações.
 keywords:
   - reBot
   - T701 HT
   - OpenArm-HT-A1
-  - Bimanual Robot
-  - Python SDK
+  - Robô bimanual
+  - SDK Python
 slug: /rebot_t701_ht_getting_started
 image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-cover.webp
 translation:
   skip: [zh-CN]
 last_update:
-  date: 11/19/2026
+  date: 12/22/2026
   author: liujunjie
 createdAt: '2026-11-14'
 url: https://wiki.seeedstudio.com/pt-br/rebot_t701_ht_getting_started/
-updatedAt: '2026-11-23'
+updatedAt: '2026-12-17'
 ---
 
 import '/src/css/rebot-wiki-style.css';
@@ -77,7 +77,7 @@ O reBot Arm T701 é uma plataforma robótica bimanual de código aberto da Seeed
 {/*
 ## Sobre a fonte de alimentação
 
-- **A FAZER** Adicionar o modelo da fonte de alimentação, a saída nominal, as especificações do conector e a disponibilidade.
+- **PENDENTE** Adicionar o modelo da fonte de alimentação, a saída nominal, as especificações do conector e a disponibilidade.
 */}
 
 ## Desembale e monte o robô
@@ -124,7 +124,7 @@ Selecione seu modelo T701 para assistir ao vídeo de desembalagem e montagem.
 
 ### Verifique o conteúdo da embalagem
 
-Abra a maleta de transporte e confira as peças do robô e os elementos de fixação com a lista de embalagem.
+Abra a maleta de transporte e confira as peças e os elementos de fixação do robô com a lista de embalagem.
 
 :::note[A versão Basic não inclui câmeras]
 Consulte a lista de embalagem para verificar o conteúdo da sua remessa.
@@ -157,7 +157,7 @@ Consulte a lista de embalagem para verificar o conteúdo da sua remessa.
   </figure>
 </div>
 
-Depois de fixar o braço direito, verifique como ele está encaixado na coluna, observando-o de cima e de lado.
+Depois de fixar o braço direito, verifique seu encaixe na coluna por cima e pela lateral.
 
 <div className="rebot-power-gallery">
   <figure className="rebot-power-gallery-item">
@@ -170,7 +170,7 @@ Depois de fixar o braço direito, verifique como ele está encaixado na coluna, 
   </figure>
 </div>
 
-Com a alimentação desconectada, conecte o **chicote de cabos XT30 2+2** que sai da lateral da coluna do torso ao conector do braço direito mostrado abaixo. Monte e conecte o braço esquerdo da mesma forma no outro lado da coluna.
+Com a alimentação desconectada, conecte o **chicote de cabos XT30 2+2** que sai da lateral da coluna do torso ao conector do braço direito mostrado abaixo. Monte e conecte o braço esquerdo da mesma maneira no outro lado da coluna.
 
 <div align="center">
   <img width={680} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/13-arm-connector.webp" alt="Routing of the XT30 2+2 cable harness from the torso column to the arm connector" loading="lazy" />
@@ -191,10 +191,10 @@ Com a alimentação desconectada, conecte o **chicote de cabos XT30 2+2** que sa
 
 | Item | Quantidade (ambos os braços) | Observações |
 | --- | ---: | --- |
-| [Suporte da câmera de pulso D405 (STEP)](https://github.com/Seeed-Projects/reBot-Arm-T701/blob/main/hardware/reBot_T701/3D_Printed_Parts/Part_01_D405_Wrist_Camera_Bracket.step) | 2 peças (1 por braço) | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/camera-bracket-reference.png" width={240} alt="CAD rendering of the gripper-mounted bracket for the D405 wrist camera" /> |
-| [Câmera de profundidade RealSense D405](https://www.seeedstudio.com/RealSense-D405-3D-Camera-p-6758.html) | 2 peças (1 por braço) | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/1/-/1-100000540-realsense-d405-3d-camera.jpg" width={240} alt="RealSense D405 depth camera" loading="lazy" /> |
-| Parafuso M3 × 8 de cabeça cilíndrica com sextavado interno | 4 peças (2 por braço) | Fixa o suporte impresso ao conjunto do pulso |
-| Parafuso M3 × 6 de cabeça cilíndrica com sextavado interno | 4 peças (2 por braço) | Fixa a câmera D405 ao suporte impresso |
+| [Suporte da câmera de pulso D405 (STEP)](https://github.com/Seeed-Projects/reBot-Arm-T701/blob/main/hardware/reBot_T701/3D_Printed_Parts/Part_01_D405_Wrist_Camera_Bracket.step) | 2 unidades (1 por braço) | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/camera-bracket-reference.png" width={240} alt="CAD rendering of the gripper-mounted bracket for the D405 wrist camera" /> |
+| [Câmera de profundidade RealSense D405](https://www.seeedstudio.com/RealSense-D405-3D-Camera-p-6758.html) | 2 unidades (1 por braço) | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/1/-/1-100000540-realsense-d405-3d-camera.jpg" width={240} alt="RealSense D405 depth camera" loading="lazy" /> |
+| Parafuso M3 × 8 de cabeça cilíndrica com sextavado interno | 4 unidades (2 por braço) | Fixa o suporte impresso ao conjunto do pulso |
+| Parafuso M3 × 6 de cabeça cilíndrica com sextavado interno | 4 unidades (2 por braço) | Fixa a câmera D405 ao suporte impresso |
 
 **Etapas de instalação do suporte**
 
@@ -202,7 +202,7 @@ As fotos mostram um braço. Repita estas etapas para o outro braço.
 
 <div className="rebot-power-gallery">
   <figure className="rebot-power-gallery-item">
-    <figcaption>1. Solte os parafusos da tampa verde do pulso de um dos braços.</figcaption>
+    <figcaption>1. Afrouxe os parafusos da tampa verde do pulso de um dos braços.</figcaption>
     <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d405-01-loosen-wrist-cover-screws.jpg" alt="Screws on both sides of the green wrist cover" loading="lazy" />
   </figure>
   <figure className="rebot-power-gallery-item">
@@ -227,14 +227,14 @@ As fotos mostram um braço. Repita estas etapas para o outro braço.
 
 <section aria-labelledby="install-d435i-head-camera-bracket">
 
-#### Instale o suporte da câmera de cabeça D435i {#install-d435i-head-camera-bracket}
+#### Instale o suporte da câmera D435i da cabeça {#install-d435i-head-camera-bracket}
 
 | Item | Quantidade | Observações |
 | --- | ---: | --- |
-| [Suporte da câmera de cabeça D435i (STEP)](https://github.com/Seeed-Projects/reBot-Arm-T701/blob/main/hardware/reBot_T701/3D_Printed_Parts/Part_01_D435i_Head_Camera_Bracket.step) | 1 | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d435-bracket-preview.png" width={240} alt="CAD rendering of the D435i head camera bracket" /> |
+| [Suporte da câmera D435i da cabeça (STEP)](https://github.com/Seeed-Projects/reBot-Arm-T701/blob/main/hardware/reBot_T701/3D_Printed_Parts/Part_01_D435i_Head_Camera_Bracket.step) | 1 | <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d435-bracket-preview.png" width={240} alt="CAD rendering of the D435i head camera bracket" /> |
 | [Câmera de profundidade Intel RealSense D435i](https://www.seeedstudio.com/Intel-RealSense-Depth-Camera-D435i-p-4423.html) | 1 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/i/n/intel_realsense_d435i_34_1_1.jpg" width={240} alt="Intel RealSense D435i depth camera" loading="lazy" /> |
-| Parafuso M3 × 10 de cabeça escareada | 4 | Fixa o suporte impresso à coluna do torso |
-| Parafuso M3 × 8 de cabeça escareada | 2 | Fixa a câmera D435i ao suporte impresso |
+| Parafuso de cabeça escareada M3 × 10 | 4 | Fixa o suporte impresso à coluna do torso |
+| Parafuso de cabeça escareada M3 × 8 | 2 | Fixa a câmera D435i ao suporte impresso |
 
 **Local de montagem do suporte**
 
@@ -253,26 +253,26 @@ Primeiro, fixe a câmera D435i ao suporte impresso em 3D. Em seguida, fixe o con
   <span className="rebot-step-number" aria-hidden="true">4</span>
   <div className="rebot-step-content">
 
-### Instale as coberturas dos ombros
+### Instale as tampas dos ombros
 
-1. Encaixe as metades superior e inferior de cada cobertura verde ao redor do ombro.
+1. Encaixe as metades superior e inferior de cada tampa verde ao redor do ombro.
 2. Insira os **parafusos M3 médio-curtos** fornecidos nas posições circuladas em vermelho. Use quatro parafusos de cada lado, oito no total.
 
 <div className="rebot-power-gallery">
   <figure className="rebot-power-gallery-item">
-    <figcaption>Metades superior e inferior de uma cobertura de ombro</figcaption>
+    <figcaption>Metades superior e inferior de uma tampa do ombro</figcaption>
     <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/13-shoulder-cover-parts.webp" alt="Two green semicircular shoulder cover pieces" loading="lazy" />
   </figure>
   <figure className="rebot-power-gallery-item">
-    <figcaption>Cobertura de ombro instalada</figcaption>
+    <figcaption>Tampa do ombro instalada</figcaption>
     <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/14-shoulder-cover-fit.webp" alt="Red box marking the position of the assembled green shoulder cover" loading="lazy" />
   </figure>
   <figure className="rebot-power-gallery-item">
-    <figcaption>Posições dos parafusos da cobertura de ombro, vista superior</figcaption>
+    <figcaption>Posições dos parafusos da tampa do ombro, vista superior</figcaption>
     <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/15-shoulder-cover-screws-top.webp" alt="Two shoulder cover screws circled in red in the top view" loading="lazy" />
   </figure>
   <figure className="rebot-power-gallery-item">
-    <figcaption>Posição do parafuso da cobertura de ombro, vista lateral</figcaption>
+    <figcaption>Posição do parafuso da tampa do ombro, vista lateral</figcaption>
     <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/15-shoulder-cover-screws-side.webp" alt="Shoulder cover screw circled in red in the side view" loading="lazy" />
   </figure>
 </div>
@@ -284,22 +284,22 @@ Primeiro, fixe a câmera D435i ao suporte impresso em 3D. Em seguida, fixe o con
   <span className="rebot-step-number" aria-hidden="true">5</span>
   <div className="rebot-step-content">
 
-### Instale a cobertura do torso
+### Instale a tampa do torso
 
-1. Depois de fixar as duas coberturas dos ombros, encaixe a cobertura do torso e passe os cabos laterais pelas aberturas correspondentes. Se o seu robô tiver a câmera **RealSense D435i** mostrada abaixo, alinhe-a com a abertura na cobertura frontal. **A versão Basic não inclui câmeras.**
+1. Depois de fixar as duas tampas dos ombros, encaixe a tampa do torso e passe os cabos laterais pelos recortes correspondentes. Se o robô tiver a câmera **RealSense D435i** mostrada abaixo, alinhe-a com a abertura na tampa frontal. **A versão Basic não inclui câmeras.**
 
    <div className="rebot-power-gallery">
      <figure className="rebot-power-gallery-item">
-       <figcaption>Abertura para a câmera na cobertura frontal (a versão Basic não inclui câmeras)</figcaption>
+       <figcaption>Abertura para a câmera na tampa frontal (a versão Basic não inclui câmeras)</figcaption>
        <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/16-torso-cover-front.webp" alt="Red box marking where the D435i aligns with the opening in the front cover" loading="lazy" />
      </figure>
      <figure className="rebot-power-gallery-item">
-       <figcaption>Abertura lateral para cabos</figcaption>
+       <figcaption>Recorte lateral para cabos</figcaption>
        <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/16-torso-cover-cable.webp" alt="Red circle marking the cable cutout on the side of the torso cover" loading="lazy" />
      </figure>
    </div>
 
-2. Fixe a cobertura do torso inserindo os quatro **parafusos M3 mais longos fornecidos** nos furos circulados em vermelho na parte traseira.
+2. Fixe a tampa do torso inserindo os quatro **parafusos M3 mais longos fornecidos** nos furos circulados em vermelho na parte traseira.
 
    <div align="center">
      <img width={760} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/17-torso-cover-screws-repaired.webp" alt="Four screw positions circled in red on the rear torso cover" loading="lazy" />
@@ -315,12 +315,12 @@ Primeiro, fixe a câmera D435i ao suporte impresso em 3D. Em seguida, fixe o con
 ## Conecte o robô
 
 :::warning
-Desconecte a alimentação antes de fazer as conexões. Antes de ligar o robô, certifique-se de que ele esteja firmemente fixado e mantenha livre toda a área de movimento dos dois braços.
+Desconecte a alimentação antes de fazer as conexões. Antes de ligar o robô, certifique-se de que ele esteja bem fixado e mantenha livre toda a área de movimento dos dois braços.
 :::
 
 1. Conecte a fonte de alimentação conforme mostrado abaixo.
 2. Pressione o botão redondo de alimentação para ligar o robô.
-3. Conecte o computador à porta USB-C da placa principal usando um cabo USB de dados.
+3. Conecte o computador à porta USB-C da placa principal com um cabo USB de dados.
 
 <div className="rebot-power-gallery">
   <figure className="rebot-power-gallery-item">
@@ -333,7 +333,7 @@ Desconecte a alimentação antes de fazer as conexões. Antes de ligar o robô, 
   </figure>
 </div>
 
-## Calibre e opere o robô com o SDK T701-HT
+## Calibre e execute o robô com o SDK T701-HT
 
 <div className="rebot-step-flow" role="list">
 
@@ -343,18 +343,7 @@ Desconecte a alimentação antes de fazer as conexões. Antes de ligar o robô, 
 
 ### Instale o SDK
 
-:::info[Plataformas compatíveis com a biblioteca de motores]
-
-O SDK inclui os seguintes pacotes wheel pré-compilados de `hightorque_robot` em `motor_whl/`.
-
-| Plataforma | Versão da biblioteca de motores | Versões do CPython |
-| --- | --- | --- |
-| Linux x86_64 | 1.2.0 | 3.9, 3.10, 3.11, 3.12 |
-| Linux aarch64 (ARM64) | 1.0.0 | 3.9, 3.10, 3.11, 3.12 |
-
-O exemplo de instalação abaixo usa **Ubuntu 22.04 (x86_64) e Python 3.10**. Para outra combinação da tabela, escolha o arquivo `.whl` correspondente à sua arquitetura e versão do Python e execute a verificação do ambiente abaixo.
-
-:::
+Recomendamos **Ubuntu 22.04 (x86_64) e Python 3.10**. O diretório `motor_whl/` contém pacotes wheel `hightorque_robot` para CPython 3.8–3.14 no Linux x86_64 e ARM64.
 
 Clone o [repositório do SDK T701-HT](https://github.com/Seeed-Projects/reBot-Arm-T701-SDK) e acesse o diretório raiz do SDK.
 
@@ -372,19 +361,34 @@ wget "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforg
 bash Miniforge3-$(uname)-$(uname -m).sh
 ```
 
-Siga as instruções para inicializar o Conda. Abra um novo terminal e retorne ao diretório raiz do SDK. Crie o ambiente e instale o SDK e suas dependências.
+Inicialize o Conda, abra um novo terminal e retorne ao diretório raiz do SDK. Execute o comando a seguir somente ao criar o ambiente `t701-ht` pela primeira vez.
 
 ```bash
 conda create -n t701-ht python=3.10 pip
+```
+
+Ative o ambiente Python 3.10 e instale o driver 6.1.1 incluído e as dependências.
+
+```bash
 conda activate t701-ht
-python -I -m pip install ./motor_whl/hightorque_robot-1.2.0-cp310-cp310-linux_x86_64.whl
+python -I -m pip install --no-index --find-links=motor_whl hightorque_robot==6.1.1
 python -I -m pip install -r requirements.txt
 ```
 
-Execute o comando a seguir para verificar se o Python consegue importar as dependências e carregar o modelo URDF. Você pode executar essa verificação com o robô desconectado.
+Com o robô desconectado, verifique as dependências, a versão do driver e o URDF padrão. A última linha deve exibir `hightorque-robot 6.1.1, URDF nq=14`.
 
 ```bash
-python -I -c "import hightorque_robot, numpy, osqp, pinocchio, scipy, yaml; pinocchio.buildModelFromUrdf('T701-HT_URDF/urdf/T701-HT.urdf'); print('T701-HT environment check passed')"
+python -I -m pip check
+python -I - <<'PYTHON'
+from importlib.metadata import version
+import hightorque_robot, numpy, osqp, pinocchio, scipy, yaml
+
+driver = version("hightorque-robot")
+if driver != "6.1.1":
+    raise SystemExit(f"Expected hightorque-robot 6.1.1, got {driver}")
+model = pinocchio.buildModelFromUrdf("T701-HT_URDF/urdf/T701-HT.urdf")
+print(f"hightorque-robot {driver}, URDF nq={model.nq}")
+PYTHON
 ```
 
   </div>
@@ -394,16 +398,21 @@ python -I -c "import hightorque_robot, numpy, osqp, pinocchio, scipy, yaml; pino
   <span className="rebot-step-number" aria-hidden="true">2</span>
   <div className="rebot-step-content">
 
-### Verifique a conexão serial
+### Verifique a placa de comunicação
 
-O braço esquerdo se conecta à CAN1 e o braço direito à CAN2. Defina `board_serial` em `T701-HT_robot_param/serial_binding.yaml` do SDK como o número de série USB da sua placa de comunicação. O SDK usa a identidade USB da placa para localizar os dispositivos seriais atuais na inicialização.
+A placa requer **firmware 6.0.0 ou posterior**. A instalação do driver Python não atualiza o firmware.
 
-Execute os comandos a seguir para verificar o mapeamento dos dois braços sem abrir as portas seriais. Para verificar um braço, informe apenas o arquivo YAML correspondente.
+Conecte o braço esquerdo à **CAN1** e o braço direito à **CAN2**. Conecte apenas uma placa para a primeira verificação. Procure `caf1:ffff` na saída de `lsusb` e, em seguida, examine os detalhes da porta serial.
 
 ```bash
-ls -l /dev/serial/by-id/
-python scripts/t701_ht_can_serial_adapter.py T701-HT_robot_param/T701-HT_left.yaml T701-HT_robot_param/T701-HT_right.yaml
+lsusb -d caf1:ffff
+for port in /dev/ttyACM* /dev/ttyUSB*; do
+    [ -c "$port" ] || continue
+    udevadm info --query=property --name="$port" | grep -E '^(DEVNAME|ID_VENDOR_ID|ID_MODEL_ID|ID_SERIAL_SHORT|ID_USB_INTERFACE_NUM)='
+done
 ```
+
+Na saída de `udevadm`, encontre as entradas `DEVNAME` com `ID_VENDOR_ID=caf1` e `ID_MODEL_ID=ffff`. O driver atribui `canport_id` na ordem em que enumera as portas seriais correspondentes. O braço esquerdo usa a primeira porta. O braço direito precisa da segunda porta mesmo quando testado sozinho. Reconectar uma placa ou adicionar outra pode alterar a ordem. Use o registro do driver na próxima etapa para confirmar o mapeamento. Os nomes dos arquivos de dispositivo, por si só, não determinam a ordem das portas.
 
   </div>
 </div>
@@ -412,9 +421,9 @@ python scripts/t701_ht_can_serial_adapter.py T701-HT_robot_param/T701-HT_left.ya
   <span className="rebot-step-number" aria-hidden="true">3</span>
   <div className="rebot-step-content">
 
-### Leia o estado das articulações e da garra
+### Leia o estado das articulações e das garras
 
-Execute o script e digite `1` para o braço esquerdo, `2` para o braço direito ou `3` para ambos. Confirme se todas as sete articulações e a garra de cada braço selecionado retornam dados. Pressione `Ctrl+C` para sair.
+Digite `1` para o braço esquerdo, `2` para o braço direito ou `3` para ambos. O script abre as portas seriais. Verifique os caminhos dos dispositivos ao lado de `[CanPort1] serial ->` e `[CanPort2] serial ->` no registro de inicialização. Confirme que todas as sete articulações e a garra de cada braço selecionado estejam fornecendo leituras atualizadas. Pressione `Ctrl+C` para sair e solicitar a frenagem. Se o mapeamento estiver incorreto ou você vir `无反馈` (sem retorno), adie a calibração e os testes de movimento. Desligue a alimentação antes de verificar as conexões.
 
 ```bash
 python scripts/t701_ht_read_state.py
@@ -427,13 +436,19 @@ python scripts/t701_ht_read_state.py
   <span className="rebot-step-number" aria-hidden="true">4</span>
   <div className="rebot-step-content">
 
-### Defina as posições zero
+### Definir as posições zero
 
 <div align="center">
   <img width={520} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-zero-pose.png" alt="T701-HT zero pose" loading="lazy" />
 </div>
 
-Inicie o script e selecione o braço. Mova as articulações e a garra para as posições zero desejadas e selecione `3` no menu de operações para substituir as posições zero armazenadas do braço selecionado pela configuração atual. Selecione `4` para mover o braço para a posição zero salva ou `0` para sair.
+:::warning[Defina a pose antes de selecionar um braço]
+
+Posicione as articulações e as garras conforme mostrado. Execute o script e digite `1` para o braço esquerdo, `2` para o braço direito ou `3` para ambos. **Assim que você pressionar Enter e as verificações preliminares forem aprovadas, o script substituirá imediatamente as posições zero salvas pelas posições atuais. Não há uma segunda confirmação.** Para apenas ler o estado, use a etapa anterior.
+
+:::
+
+No modo de dois braços, o script verifica ambos antes de gravar. Se qualquer uma das verificações preliminares falhar, ele cancelará as duas gravações. Após a aprovação das verificações, as duas gravações serão executadas independentemente e apenas uma poderá ser bem-sucedida. Verifique o resultado de cada braço. Após a conclusão bem-sucedida, o script exibirá o retorno em tempo real até você pressionar `Ctrl+C`.
 
 ```bash
 python scripts/t701_ht_set_zero.py
@@ -446,10 +461,10 @@ python scripts/t701_ht_set_zero.py
   <span className="rebot-step-number" aria-hidden="true">5</span>
   <div className="rebot-step-content">
 
-### Execute as demonstrações
+### Executar as demonstrações
 
 :::warning[Antes de executar as demonstrações]
-Verifique as posições zero das articulações, remova qualquer carga e desobstrua a área de movimento dos braços. Na primeira execução, comece com um braço. Apoie o braço ao iniciar e interromper a demonstração de compensação da gravidade.
+Verifique as posições zero das articulações, remova qualquer carga e desobstrua a área de movimento dos braços. Na primeira execução, comece com um braço. Sustente o braço ao iniciar e interromper a demonstração de compensação da gravidade.
 :::
 
 Acesse o diretório `scripts`. Após iniciar uma demonstração, digite `1` para o braço esquerdo, `2` para o braço direito ou `3` para ambos.
@@ -460,19 +475,17 @@ cd scripts
 
 #### Compensação da gravidade
 
-A demonstração aplica `0.8 × G(q)` como torque de antecipação MIT para facilitar a movimentação manual do braço. Os ganhos `Kp` e `Kd` das articulações e o torque da garra são zero.
+A demonstração envia torques de compensação da gravidade assim que os braços selecionados passam nas verificações de retorno. Verifique os sentidos das articulações do motor e do URDF antes de começar. A demonstração aplica `joint_signs` aos ângulos medidos, converte os torques do modelo `G(q)` de volta para as coordenadas do motor e os limita antes do envio.
 
 ```bash
 python t701_ht_gravity_compensation.py
 ```
 
-A demonstração aplica os limites de torque configurados para as articulações. Pressione `Ctrl+C` para parar os motores.
+Sustente o braço, pressione `Ctrl+C` para solicitar a frenagem e verifique se o braço parou.
 
-Para controle de um único motor com cinco parâmetros, feedback de estado e desligamento com retorno à posição zero, consulte [SDK de controle MIT](https://wiki.seeedstudio.com/pt-br/rebot_t701_ht_control_mit/).
+Para mais exemplos, consulte [Cinemática e controle por teclado com Pinocchio](https://wiki.seeedstudio.com/pt-br/rebot_t701_ht_pinocchio/) e [Teleoperação por VR](https://wiki.seeedstudio.com/pt-br/rebot_t701_ht_vr/).
 
-Consulte [T701 HT com Pinocchio](https://wiki.seeedstudio.com/pt-br/rebot_t701_ht_pinocchio/) para verificações de cinemática direta e inversa, trajetórias cartesianas e exemplos de controle por teclado.
-
-Para tópicos, serviços e ações de trajetória do ROS 2, RViz2 e simulação cinemática, consulte [SDK do ROS 2](https://wiki.seeedstudio.com/pt-br/rebot_t701_ht_ros2/). Instale esse SDK separadamente, seguindo as instruções correspondentes.
+Para tópicos, serviços e ações de trajetória do ROS 2, RViz2 e simulação cinemática, consulte [SDK do ROS 2](https://wiki.seeedstudio.com/pt-br/rebot_t701_ht_ros2/). Instale esse SDK separadamente, seguindo as instruções próprias dele.
 
   </div>
 </div>
@@ -481,6 +494,6 @@ Para tópicos, serviços e ações de trajetória do ROS 2, RViz2 e simulação 
 
 ## Solução de problemas
 
-- **Nenhuma porta serial encontrada.** Confirme se o robô está ligado e se o cabo de dados USB está conectado à porta USB-C da placa principal. Em seguida, execute `ls -l /dev/serial/by-id/` novamente.
-- **Interface USB correspondente não encontrada.** Verifique se `board_serial` corresponde à placa conectada e se o braço esquerdo usa CAN1 e o braço direito usa CAN2.
-- **Permissão negada.** No Ubuntu, verifique se o usuário tem acesso de leitura e gravação ao dispositivo serial por meio do grupo `dialout`.
+- **Nenhuma saída de `lsusb`**. Verifique a alimentação da placa e o cabo de dados USB-C. Verifique se o firmware é da versão 6.0.0 ou posterior.
+- **Ausência de retorno das articulações**. Desligue a alimentação antes de verificar as conexões dos braços esquerdo e direito com CAN1 e CAN2. Ligue a alimentação e leia cada braço separadamente.
+- **Permissão negada para a porta serial**. Execute `groups` para verificar se você pertence ao grupo `dialout`. Saia da sessão e entre novamente após ingressar no grupo.

@@ -1065,7 +1065,7 @@ Crea el siguiente archivo:
 Añade la siguiente línea:
 
 ```text
-SUBSYSTEM=="usb", ATTRS\{idVendor\}=="2886", MODE="0666", GROUP="plugdev"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="2886", MODE="0666", GROUP="plugdev"
 ```
 
 Vuelve a cargar las reglas de udev:

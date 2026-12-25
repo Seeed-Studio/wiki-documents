@@ -14,11 +14,11 @@ slug: /recamera_pro_dev_path
 sku: 10003420
 sidebar_position: 1
 last_update:
-  date: 09/21/2026
+  date: '2026-12-22'
   author: Seeed Studio
 url: https://wiki.seeedstudio.com/ja/recamera_pro_dev_path/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # 開発パスを選ぶ
@@ -32,7 +32,7 @@ reCamera Pro（Rockchip RV1126B、aarch64 Linux）は、ノーコード設定か
 | WebUI ノーコードアプリ | ブラウザで設定する検出・録画・アラートワークフロー | 不要 | [独自アプリを構築](/ja/recamera_pro_ai_inference/) |
 | Web API | 既存デバイスを自前のバックエンドやスクリプトに統合する場合 | HTTP/JSON の基礎 | [API 入門](/ja/recamera_pro_api_introduction/) |
 | ネイティブ SDK（C/C++ + RKNN） | 完全な制御を持つカスタムオンデバイス AI アプリケーション | C/C++、クロスコンパイル | [SDK と最小アプリケーション](/ja/recamera_pro_sdk_setup/) |
-| AI コーディングエージェント | Codex、Claude Code、Copilot、Cursor、Gemini CLI との自然言語対話を通じてネイティブアプリケーションを構築 | プロンプト作成（ツールチェーンの詳細はエージェントが処理） | [AI コーディングエージェントで開発](/ja/recamera_pro_development_cpp_skill/) |
+| AI コーディングエージェント（Python SDK） | Codex、Claude Code、Copilot、Cursor、Gemini CLI との自然言語対話を通じてアプリケーションを構築 | プロンプト作成（SDK の詳細はエージェントが処理） | [Skill を使う（Python SDK）](/ja/recamera_pro_python_sdk_skill/) |
 | 実験的 Debian 13 | デバイス上で `apt`、CMake、Docker を利用したいユーザー | Linux 管理 | [Experimental Debian 13 Image](/ja/recamera_pro_debian/) |
 
 ## WebUI ノーコードアプリ
@@ -74,7 +74,7 @@ Linux（または WSL）ホスト上で reCamera Pro 互換の sysroot に対し
 
 ## AI コーディングエージェント
 
-[reCamera Pro Development Skill](https://github.com/Seeed-Projects/recamera-pro-development-skill) は、同じネイティブ開発の知識 ― モデル変換、クロスコンパイル、カメラ、オーディオ、GStreamer、RTSP のガイド、および C++ アプリケーションテンプレート ― を AI コーディングエージェント向けにパッケージ化したものです。アプリケーションを自然言語で記述し、ツールチェーンの操作をエージェントに任せたい場合は、[AI コーディングエージェントで開発](/ja/recamera_pro_development_cpp_skill/) から始めてください。
+[reCamera Pro Python SDK Skill](https://github.com/Seeed-Studio/recamera-pro-ext-api) は、reCamera Pro の開発知識 ― フレーム取得、モデル変換、推論、App Center アプリのパッケージング ― を AI コーディングエージェント向けにパッケージ化したものです。アプリケーションを自然言語で記述し、開発フローをエージェントに任せたい場合は、[Skill を使う](/ja/recamera_pro_python_sdk_skill/) から始めてください。
 
 ## 実験的 Debian 13 イメージ
 

@@ -1,5 +1,5 @@
 ---
-description: XIAO ePaper Display Board(ESP32-S3) - EE05 入门指南
+description: "XIAO 电子纸显示驱动板 EE05 由 XIAO ESP32-S3 Plus 驱动，适用于 24 针电子纸显示屏，支持 SenseCraft Seeedash，并配备 GPIO 扩展、锂聚合物电池充电器和 3 个用户按键。"
 sku: 100057220
 title: EE05 入门指南
 image: https://files.seeedstudio.com/wiki/Epaper/EE05/22_2.webp

@@ -1,6 +1,6 @@
 ---
-description: Esta página é a página de navegação para o painel epaper XIAO 7,5".
-title: Introdução ao painel ePaper XIAO 7,5"
+description: "Painel inteligente ePaper monocromático XIAO de 7,5 polegadas e 800x480, equipado com XIAO ESP32-C3, moldura fechada e bateria, para Home Assistant, ESPHome, TRMNL e Arduino."
+title: Primeiros passos com o painel ePaper XIAO de 7,5"
 image: https://files.seeedstudio.com/wiki/xiao_075inch_epaper_panel/100.webp
 slug: /xiao_075inch_epaper_panel
 sku: 114993635

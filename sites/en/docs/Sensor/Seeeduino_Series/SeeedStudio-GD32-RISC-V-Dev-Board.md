@@ -1,5 +1,5 @@
 ---
-description: SeeedStudio GD32 RISC-V Dev Board
+description: "SeeedStudio GD32 RISC-V development board based on GigaDevice GD32VF103VBT6 (108 MHz 32-bit RISC-V, 128 KB Flash, 32 KB SRAM) with LCD interface, USB-C, and microSD."
 title: SeeedStudio GD32 RISC-V Dev Board
 keywords:
   - Seeeduino

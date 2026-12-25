@@ -1,15 +1,15 @@
 ---
-description: 蜂鸣器
+description: "使用 Arduino PWM 音调生成驱动连接到 RP2040 GPIO19 的 SenseCAP Indicator 无源蜂鸣器，实现警报和界面反馈。"
 title: 蜂鸣器
 keywords:
-  - SenseCAP Indicator RP2040 Development Tutorial
+  - SenseCAP Indicator RP2040 开发教程
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_RP2040_Buzzer
 last_update:
   date: 5/23/2023
   author: Thomas
 createdAt: '2023-05-17'
-updatedAt: '2025-09-04'
+updatedAt: '2023-12-21'
 url: https://wiki.seeedstudio.com/cn/SenseCAP_Indicator_RP2040_Buzzer/
 ---
 # **蜂鸣器**

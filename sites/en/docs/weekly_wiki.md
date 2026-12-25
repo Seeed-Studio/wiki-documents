@@ -5,10 +5,10 @@ keywords:
   - weekly wiki
 image: https://files.seeedstudio.com/wiki/IndexWiki/logo_image.jpg
 last_update:
-  date: 12/07/2026
+  date: 12/21/2026
   author: Frank
 createdAt: '2022-12-20'
-updatedAt: '2026-12-07'
+updatedAt: '2026-12-21'
 ---
 <div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/IndexWiki/logo.png" /></div>
 
@@ -18,141 +18,87 @@ This is Frank in Seeed Studio and welcome to the Seeed Studio weekly wiki! Each 
 
 ✨ For each week, when a collaborator contributes a project or fixes something important, we put the stars at the end of title of "Weekly Wiki" for more people be able to see their efforts👍.
 
-Today is December 7th, and a brand new week has begun! Check out what Seeed Studio did last week!
+Today is December 21st, and a brand new week has begun! Check out what Seeed Studio did last week!
 
 ## Latest Wiki Launched
 
-### [Getting Started with XIAO Robot Kit](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/)
+### [reBot-RS Ping-Pong](https://wiki.seeedstudio.com/rebot_arm_b601_rs_ping_pong/)
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/xiao_gadgets_xiao_robot_kit/Getting_Started/Image/xiao_robot_kit.jpg" alt="Seeed Studio XIAO Robot Kit" width={800} height="auto" /></p>
-
-<div style={{ textAlign: "justify" }}>
-
-Four new guides introduce the XIAO Robot Kit, from setting up its ESP32-S3 Plus-based controller and testing the IMU, servos, and encoder motors to building a Wi-Fi or BLE-controlled robot car. They also cover hardware experiments and AI-assisted firmware development, including a browser-based path-drawing remote.
-
-**Related guides:** [Hardware Experiments](https://wiki.seeedstudio.com/xiao_robot_kit_hardware_experiments/) · [Application](https://wiki.seeedstudio.com/xiao_robot_kit_application/) · [AI-Assisted Development](https://wiki.seeedstudio.com/xiao_robot_kit_ai_assisted_development/).
-
-</div>
-
-### [SO-101 with Google Antigravity and DeepMind AI Agent](https://wiki.seeedstudio.com/so_arm101_google_deepmind_plugin_control/)
-
-<div style={{width: '100%', maxWidth: '800px', aspectRatio: '16 / 9', margin: '0 auto'}}>
-  <iframe
-    src="https://www.youtube.com/embed/2J5zoJ_ghfk?autoplay=0" title="SO-101 with Google Antigravity and DeepMind AI Agent Video Demo" width="100%" height="100%"style={{border: 0, display: 'block'}} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen
-  />
-</div>
+<p style={{textAlign: 'center'}}><img src="https://raw.githubusercontent.com/Yakamoz-27/rebot-b601-pingpong/d52aa43e73bc6508ad958b45ccb4dba98395eecc/docs/images/banner.png" alt="reBot Arm B601-RS ping-pong project" width={800} height="auto" /></p>
 
 <div style={{ textAlign: "justify" }}>
 
-This tutorial shows how to connect the SO-101 robotic arm to Google Antigravity using the Google DeepMind Robotics plugin. It walks through natural-language control, camera and calibration-marker setup, automatic calibration, and a tabletop object-grasping example.
+This guide presents a reBot Arm B601-RS ping-pong project with ball-balancing, bouncing, and lob-return demos. It walks through MuJoCo simulation, optional Isaac Lab training, camera setup, and running the demos on the real robot.
 
 </div>
 
-### [AOI Demo - 4-Station PCB Component Inspection](https://wiki.seeedstudio.com/recamera_pro_aoi_demo/)
+### [Multi-Camera Security with reCamera Pro and Frigate Link](https://wiki.seeedstudio.com/recamera_pro_frigate_link/)
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reCamera-Pro/Application/AOI/AOI_14.gif" alt="Desktop automated optical inspection demo using reCamera Pro" width={400} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp" alt="reCamera Pro multi-camera security setup" width={800} height="auto" /></p>
 
 <div style={{ textAlign: "justify" }}>
 
-This project combines reCamera Pro and XIAO ESP32-C5 to build a desktop automated optical inspection demo with a servo-driven four-station turntable, on-device PCB component detection, and a PASS/FAIL LED ring. The guide covers assembly, firmware, calibration, and inspection rules, and explains why a task-specific model and controlled lighting are needed for production use.
+This guide shows how to build a multi-camera security setup by combining reCamera Pro's on-device detection with Frigate NVR and the Frigate Link app. It covers RTSP setup, camera-linkage rules, custom-label search, and forensic export.
 
 </div>
 
-### [Reachy Mini FAQ and Self-Check Guide](https://wiki.seeedstudio.com/reachymini_self_check/)
+### SenseCAP MeshTracker X1: ESPHome, MeshCore and Meshtastic Guides
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/robotics/Reachymini/funny/Reachy-mini-wake-up-companion.webp" alt="Reachy Mini desktop robot" width={800} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/0/100093876._._.png" alt="SenseCAP MeshTracker X1 LR2021 hardware diagram" width={800} height="auto" /></p>
 
 <div style={{ textAlign: "justify" }}>
 
-This new troubleshooting guide helps Reachy Mini Lite and Wireless users diagnose common camera, microphone, servo, SSH, Wi-Fi, and app issues. It provides illustrated self-check steps for both versions, along with assembly resources and guidance on when to contact technical support.
+Five new guides expand development and field applications for the SenseCAP MeshTracker X1 across ESPHome, MeshCore, and Meshtastic. They cover LR2021 packet demonstrations, Morse-code audio messaging, and passive reception of ADS-B aircraft broadcasts.
+
+**New guides:**
+
+- [Develop with the LR2021 on MeshTracker X1 using ESPHome — MeshCore](https://wiki.seeedstudio.com/meshtracker_x1_lr2021_esphome_meshcore/)
+- [Develop with the LR2021 on MeshTracker X1 using ESPHome — Meshtastic](https://wiki.seeedstudio.com/meshtracker_x1_lr2021_esphome_meshtastic/)
+- [MorseCode Messaging with SenseCAP MeshTracker X1](https://wiki.seeedstudio.com/morsecode_transmission_x1/)
+- [ADS-B Aircraft Tracking with SenseCAP MeshTracker X1](https://wiki.seeedstudio.com/lr2021_x_adsb_x1/)
+- [Morse Code Playback with Meshtastic on SenseCAP MeshTracker X1](https://wiki.seeedstudio.com/meshtastic_morse_code_x1/).
 
 </div>
 
-### [Muse AI Integration with reTerminal ePaper](https://wiki.seeedstudio.com/epaper_work_with_muse/)
+### [Getting Started with 7.09" High-Resolution Color ePaper DIY Kit](https://wiki.seeedstudio.com/getting_started_with_7inch09_high_resolution_color_epaper_diy_kit/)
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/muse_00_device_scene.jpg" alt="reTerminal ePaper display connected to Muse" width={800} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/1.webp" alt="7.09-inch High-Resolution Color ePaper DIY Kit" width={800} height="auto" /></p>
 
 <div style={{ textAlign: "justify" }}>
 
-Three new guides show how to connect reTerminal E1001/E1002, SenseCAP Watcher, and SenseCAP Indicator to the Muse AI assistant using the open-source Muse Gadget SDK. They cover firmware installation, device pairing, and device-specific interactions such as ePaper display updates, Watcher voice conversations, and Indicator screen content, with a developer example for building a pomodoro timer.
-
-**Related guides:** [SenseCAP Watcher for Muse](https://wiki.seeedstudio.com/sensecap_watcher_for_muse/) · [SenseCAP Indicator for Muse](https://wiki.seeedstudio.com/sensecap_indicator_for_muse/).
+This guide introduces the EE02 (XIAO ESP32-S3 Plus) driver board paired with a 7.09-inch Spectra™ 6 six-color ePaper panel at 1200 × 1600 resolution and 282 PPI. It covers the kit hardware and the SenseCraft Seeedash workflow for connecting, binding, and updating the display.
 
 </div>
 
-### [Develop with Zephyr on the Wio-LR2021 Dev Kit](https://wiki.seeedstudio.com/wio_lr2021_dev_kit_zephyr_getting_started/)
+### reCamera FAQs for the 2002 Series and Pro
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/Wio-LR2021_Dev_Kit/img/1-100038329-Wio-LR2021-Dev-Kit.webp" alt="Wio-LR2021 Dev Kit" width={800} height="auto" /></p>
-
-<div style={{ textAlign: "justify" }}>
-
-This three-part series introduces Zephyr development for the ESP32-S3 and Semtech LR2021-based Wio-LR2021 Dev Kit. It covers workspace and SDK setup, building and flashing applications, peripheral samples for the OLED, Grove sensor and camera, and radio samples for RF self-testing, FLRC links and LoRaWAN uplinks.
-
-**Related guides:** [Peripheral Samples on the Wio-LR2021 Dev Kit](https://wiki.seeedstudio.com/wio_lr2021_dev_kit_zephyr_peripheral_samples/) · [Radio Samples on the Wio-LR2021 Dev Kit](https://wiki.seeedstudio.com/wio_lr2021_dev_kit_zephyr_radio_samples/).
-
-</div>
-
-### [SD Card Game Development on Wio Tracker L2 Pro](https://wiki.seeedstudio.com/meshtastic_l2_pro_games/)
-
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/l2-pro-games/l2-pro-games-hero.jpg" alt="WioCraft running on Wio Tracker L2 Pro" width={800} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp" alt="Seeed Studio reCamera series" width={800} height="auto" /></p>
 
 <div style={{ textAlign: "justify" }}>
 
-This guide explores how the Wio Tracker L2 Pro can be used as a handheld game development platform, with its ESP32-S3, touchscreen, audio and microSD storage. It introduces seven community projects, including game platforms and classic ports, and explains how to install game firmware and restore mesh networking firmware afterward.
+Two new FAQ pages collect common setup and support questions for the reCamera 2002 series and reCamera Pro. Topics include firmware, USB networking, Wi-Fi, static IP, SDK and model resources, lenses, RTSP, and support logs.
 
-**Also available in the MeshCore documentation:** [MeshCore version](https://wiki.seeedstudio.com/meshcore_l2_pro_games/).
-
-</div>
-
-### [NAT VLA: Moving Before the Full Action Chunk Is Ready](https://wiki.seeedstudio.com/robotics/paper_reading_nat_vla/)
-
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/paper_reading/nat-vla/fig-01-nat-architecture.png" alt="NAT VLA causal action tokenizer architecture" width={800} height="auto" /></p>
-
-<div style={{ textAlign: "justify" }}>
-
-Two new entries in the robotics paper-reading series explore approaches to generating robot actions: NAT VLA uses causal action tokenization and streaming decoding, while Praxis-1 jointly predicts future video and actions. The articles explain their architectures, training and evaluation methods, limitations, and LeRobot integration scope.
-
-**Related article:** [Praxis-1: How a Video Model Generates Robot Actions](https://wiki.seeedstudio.com/robotics/paper_reading_praxis_1/).
+**New FAQ pages:** [reCamera 2002 Series FAQ](https://wiki.seeedstudio.com/recamera_basic_qa/) · [reCamera Pro FAQ](https://wiki.seeedstudio.com/recamera_pro_qa/).
 
 </div>
 
 ## Existing Wiki Updated
 
-### [B601-RS with LeRobot](https://wiki.seeedstudio.com/rebot_arm_b601_rs_lerobot/)
+### [reBot-RS Parameter Identification & Dynamics Control](https://wiki.seeedstudio.com/rebot_arm_b601_rs_parameter_identification/)
 
 <div style={{ textAlign: "justify" }}>
 
-The reBot B601-RS and B601-DM single-arm and bimanual guides have been updated for LeRobot v0.7.0, including Trackio logging, the new rollout workflow, and Zenoh-based remote inference. The SO-101 guides also refine installation, camera setup and training commands, and add dataset migration instructions from v2.1 to v3.0.
+The B601-RS and B601-DM guides have been aligned with the updated Parameter-Identification repository and extended with physically realizable URDF export. The update also clarifies workspace-safety requirements and refreshes the two-stage identification and real-robot verification workflow.
 
-**Related updated guides:** [B601-DM with LeRobot](https://wiki.seeedstudio.com/rebot_arm_b601_dm_lerobot/) · [reBot-RS Bimanual Collaboration](https://wiki.seeedstudio.com/rebot_arm_b601_rs_bimanual/) · [reBot-DM Bimanual Collaboration](https://wiki.seeedstudio.com/rebot_arm_b601_dm_bimanual/) · [Getting Started with Seeed SO-101 in LeRobot](https://wiki.seeedstudio.com/lerobot_so100m_new/) · [LeRobot Dataset Tools for Seeed SO-101](https://wiki.seeedstudio.com/lerobot_dataset_tool/).
+**Related guide:** [reBot-DM Parameter Identification & Dynamics Control](https://wiki.seeedstudio.com/rebot_arm_b601_dm_parameter_identification/).
 
 </div>
 
-### [reComputer Super Hardware and Interfaces Usage](https://wiki.seeedstudio.com/recomputer_jetson_super_hardware_interfaces_usage/)
+### [reBot-RS Wrist Camera Palm Following](https://wiki.seeedstudio.com/rebot_arm_b601_rs_camera_follow/)
 
 <div style={{ textAlign: "justify" }}>
 
-The reComputer Super and J401 carrier board hardware guides now include detailed developer references for quad and dual CSI camera configurations, respectively. The additions explain connector and lane mapping, device-tree overlays, sensor enumeration, and how to build and enable camera layouts for the matching Jetson BSP.
-
-**Related updated guide:** [J401 Carrier Board Interfaces Usage](https://wiki.seeedstudio.com/J401_carrierboard_Hardware_Interfaces_Usage/).
-
-</div>
-
-### [Use ZED X-Series GMSL Cameras with reComputer Robotics](https://wiki.seeedstudio.com/zed_x_gmsl_cameras_on_recomputer_robotics/)
-
-<div style={{ textAlign: "justify" }}>
-
-Following last week's J501 and J401 additions, the guide now covers the reComputer Robotics J601 with Jetson AGX Thor T5000 and T4000 modules. The new workflow explains GMSL camera connection, module-specific JetPack 7.2 BSP flashing, ZED SDK installation, and validation using ZED Studio.
-
-</div>
-
-### [Get Started with XIAO ESP32-S3 & Wio-SX1262 Kit](https://wiki.seeedstudio.com/xiao_esp32s3_&_wio_SX1262_kit_for_meshtastic/)
-
-<div style={{ textAlign: "justify" }}>
-
-The ESP32-S3 and nRF52840 Wio-SX1262 Meshtastic guides have been expanded with clearer firmware installation and recovery, Bluetooth pairing, LoRa region configuration, GNSS setup, and troubleshooting. They also clarify differences in battery-level reporting between the two kits and how to preserve settings when updating firmware.
-
-**Related updated guide:** [Get Started with XIAO nRF52840 & Wio-SX1262 Kit](https://wiki.seeedstudio.com/xiao_nrf52840&_wio_SX1262_kit_for_meshtastic/).
+The guide now includes a comparison of five depth cameras and selection guidance for wrist-mounted palm tracking. It recommends Gemini 305 for typical 7–50 cm hand-to-camera distances and clarifies that Gemini 335Lg is included for comparison but is not currently selectable in the web interface.
 
 </div>
 
@@ -160,7 +106,41 @@ The ESP32-S3 and nRF52840 Wio-SX1262 Meshtastic guides have been expanded with c
 
 <div style={{ textAlign: "justify" }}>
 
-The quick-start guide now includes illustrated installation steps for the RealSense D405 wrist camera and D435i head camera brackets on the T701 HT Basic version. It explains the mounting positions and assembly sequence for users adding cameras to the robot.
+The Quick Start, Pinocchio, and VR teleoperation guides have been updated for the current SDK and communication-board requirements, with refreshed driver installation, offline environment checks, control examples, and clearer startup and shutdown safety guidance.
+
+**Related guides:** [reBot Arm T701 HT with Pinocchio](https://wiki.seeedstudio.com/rebot_t701_ht_pinocchio/) · [reBot Arm T701 HT VR Teleoperation](https://wiki.seeedstudio.com/rebot_t701_ht_vr/).
+
+</div>
+
+### [Getting Started with reTerminal D1001](https://wiki.seeedstudio.com/getting_started_with_reterminal_d1001/)
+
+<div style={{ textAlign: "justify" }}>
+
+The getting-started and product overview pages now document hardware revision V2.0, including the ESP32-P4NRW32X (chip revision v3.2) and a BQ27220 battery fuel gauge. They also distinguish the updated power-monitoring hardware from the otherwise unchanged display, wireless, and audio architecture.
+
+</div>
+
+### [reSpeaker Clip Getting Started](https://wiki.seeedstudio.com/respeaker_clip/)
+
+<div style={{ textAlign: "justify" }}>
+
+The application SDK availability table now links to native iOS and Android SDKs and the Flutter SDK, alongside the existing Python integration path. This gives developers clearer entry points for building mobile applications around the reSpeaker Clip.
+
+</div>
+
+### [Troubleshoot by Symptom](https://wiki.seeedstudio.com/recamera_pro_faqs/)
+
+<div style={{ textAlign: "justify" }}>
+
+The reCamera Pro symptom-based FAQ now includes a dedicated macOS USB connection section, covering the network-service setup needed when the camera cannot be reached through its USB address. The page also updates its issue index and troubleshooting video.
+
+</div>
+
+### [Get Started with Meshtastic](https://wiki.seeedstudio.com/get_started_with_meshtastic_solar_node/)
+
+<div style={{ textAlign: "justify" }}>
+
+A new reference section explains how to read the Solar Node's `numPacketsTx` and `numTxRelay` counters and query Local Stats over USB with the Meshtastic Python CLI. It clarifies that the transmission total already includes relayed packets.
 
 </div>
 
@@ -323,5 +303,7 @@ By combining **Speech-to-Text (STT)**, **Text-to-Speech (TTS)**, and **Local Lar
 - [weekly wiki on 2026.11.16th](/Seeed_Elderly/weekly_wiki/2026/wiki261116)
 - [weekly wiki on 2026.11.23rd](/Seeed_Elderly/weekly_wiki/2026/wiki261123)
 - [weekly wiki on 2026.11.30th](/Seeed_Elderly/weekly_wiki/2026/wiki261130)
+- [weekly wiki on 2026.12.07th](/Seeed_Elderly/weekly_wiki/2026/wiki261207)
+- [weekly wiki on 2026.12.14th](/Seeed_Elderly/weekly_wiki/2026/wiki261214)
 
 </details>

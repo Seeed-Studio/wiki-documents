@@ -10,7 +10,7 @@ last_update:
   date: 11/26/2026
   author: Advent Jiang
 createdAt: '2026-08-28'
-updatedAt: '2026-11-26'
+updatedAt: '2026-12-07'
 url: https://wiki.seeedstudio.com/x2_get_started_for_meshtastic/
 ---
 
@@ -27,7 +27,7 @@ Connect a LoRa antenna matched to the operating band. Use the specified X2 batte
 
 ## Flash Firmware
 
-If firmware is already installed, continue to [Get Started](/x2_get_started_for_meshtastic/#get-started).
+If firmware is already installed, continue to [Get Started](/x2_get_started_for_meshtastic/#get-started). If X2’s serial port is missing or the flasher cannot connect, [enter download mode manually](/x2_get_started_for_meshtastic/#enter-download-mode-manually).
 
 1. Connect X2 to your computer with a USB data cable. Open the [Meshtastic Web Flasher](https://flasher.meshtastic.org/) in desktop Chrome or Edge.
 2. Click **Select Target Device**, search for `MeshPager`, and choose **Seeed MeshPager X2** under **Supported Devices**.
@@ -50,13 +50,24 @@ If firmware is already installed, continue to [Get Started](/x2_get_started_for_
 
    <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/X2_flasher4.png" alt="Web Flasher showing the filesystem write at 100% during a full erase and install" width={3614} height={1788} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
 
-To force X2 into firmware flashing mode, **press and hold Power and Return at the same time**, then **plug in the USB cable**. Keep both buttons held for **1 second**, then release them.
-
 For a downloaded release, you can [flash the X2 images with Espressif’s browser tool](/x2_get_started_for_meshtastic/#flash-a-release-with-esptool-js). For command-line instructions, see [Manual Firmware Installation with esptool](/x2_get_started_for_meshtastic/#manual-firmware-installation).
 
 :::caution Use X2 firmware only
 Use firmware for **Seeed MeshPager X2** (`seeed_meshpager_x2`) and follow the instructions supplied with the image. Enable full erase only when required, and back up your settings first.
 :::
+
+### Enter Download Mode Manually
+
+1. With USB disconnected, hold down both **Power** (on the right side of X2) and **Return** (to the right of the direction pad).
+2. Keep both buttons pressed while you connect X2 to your computer with a USB-C data cable.
+3. Hold both buttons for **1 more second**.
+4. Release both buttons. Leave the cable connected.
+
+<figure style={{textAlign: 'center', margin: '1.5rem 0'}}>
+  <img src="https://files.seeedstudio.com/wiki/MeshPagerX2/meshpager-x2-download-mode.webp" alt="Holding the side Power button and front Return button while connecting USB-C, then releasing both buttons after one second" width={800} height={520} style={{maxWidth: '100%', height: 'auto'}} loading="lazy" />
+</figure>
+
+Reopen the flasher’s port list and select X2’s serial port. The port name may have changed.
 
 ## Get Started
 
@@ -513,7 +524,7 @@ Direct messaging requires the devices to exchange node information and public ke
 Espressif’s browser tool lets you select each image from a Meshtastic release and specify its flash address. The example below uses **Seeed MeshPager X2** and **Meshtastic 2.8.3.65961e2 Alpha**.
 
 1. Download and extract the [ESP32-S3 firmware ZIP for this release](https://github.com/meshtastic/firmware/releases/download/v2.8.3.65961e2/firmware-esp32s3-2.8.3.65961e2.zip). Keep all three images from the same ZIP.
-2. Close any flasher or serial monitor using X2. With USB unplugged, hold **Power** and **Return** together and plug in a USB data cable. After one second, release both buttons.
+2. Close any flasher or serial monitor using X2. With USB unplugged, hold **Power** and **Return** together and plug in a USB data cable. After one second, release both buttons. [View the button demonstration](/x2_get_started_for_meshtastic/#enter-download-mode-manually).
 3. Open [Espressif’s esptool-js](https://espressif.github.io/esptool-js/) in desktop Chrome or Edge. Click **Connect**, select X2’s serial port, and check that the page identifies an **ESP32-S3**.
 4. Select the `.factory.bin` in the first row. Click **Add File** twice, then fill in the three rows as shown.
 
@@ -1003,13 +1014,21 @@ The node's public key changes, so other nodes must learn its new information. Re
 
 Check both values together with actual message delivery. A single SNR or RSSI reading does not establish that a device is faulty. To improve the link, use an antenna matched to the operating band, check its connection, and move to a higher, open location away from obstructions and interference.
 
+### Why do messages get through in only one direction?
+
+If you regularly receive messages from another node but your replies rarely reach it, you may have an **asymmetric link**. For example, a high-power node may reach you even when your reply is too weak for it to pick up. Interference near that node can also mask your reply. One missed message alone does not indicate a hardware fault.
+
+1. Check that both radios use the same region, modem preset and frequency slot. For a channel test, match the channel name and key.
+2. In an open area at short range, take turns sending a few numbered messages on that channel. Check which numbers actually arrived at each end. A broadcast acknowledgment may just mean another node relayed the message.
+3. Repeat at the original distance. If only one direction becomes unreliable, raise the antennas or move the receiving node away from nearby transmitters and try again.
+
 ### The Computer Cannot Find X2 or Connect to Its Serial Port
 
 1. Use a USB **data** cable and check the computer's port list before and after connecting X2. A charging screen alone does not confirm a USB data connection.
 2. Recheck the port after reconnecting X2, changing USB sockets, or entering download mode. On macOS, the `/dev/cu.usbmodem...` suffix can change.
 3. Close other flashers, serial monitors, or browser connections using the port. On Linux, also check [USB access permissions](/x2_get_started_for_meshtastic/#linux-usb-access).
 4. If the device is absent from the port list, try another data cable or connect directly to the computer to check the USB connection.
-5. For firmware installation, enter flashing mode as described in [Flash Firmware](/x2_get_started_for_meshtastic/#flash-firmware). For the Web Client, run Meshtastic normally.
+5. For firmware installation, [enter download mode manually](/x2_get_started_for_meshtastic/#enter-download-mode-manually). For the Web Client, run Meshtastic normally.
 
 If a flasher reports **No serial data received**, it has not established communication with the bootloader. The message alone does not identify a Flash capacity problem or a defective device.
 
@@ -1125,7 +1144,7 @@ Keep USB connected until esptool reports **`Hash of data verified`** and finishe
 
 If esptool reports **No serial data received**, check for another application holding the port, repeat the 1200 bps reset, and select the newly enumerated port. Lowering the transfer speed alone does not put X2 into download mode.
 
-If the software reset is unavailable, use the X2 button procedure described in [Flash Firmware](/x2_get_started_for_meshtastic/#flash-firmware), then recheck the port. The required reset behavior can depend on the installed firmware and hardware revision.
+If the software reset is unavailable, [enter download mode manually](/x2_get_started_for_meshtastic/#enter-download-mode-manually), then recheck the port. The required reset behavior can depend on the installed firmware and hardware revision.
 
 If a connection is established but writing repeatedly fails, retry the write command with `--baud 115200`.
 

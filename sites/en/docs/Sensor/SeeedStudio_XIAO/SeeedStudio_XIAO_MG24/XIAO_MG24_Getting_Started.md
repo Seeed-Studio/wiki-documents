@@ -1,6 +1,6 @@
 ---
 title: Getting Started with Seeed Studio XIAO MG24
-description: ''
+description: "Silicon Labs EFR32MG24 Arm Cortex-M33 (78 MHz, 1536 KB + 4 MB Flash, 256 KB RAM) Matter/Thread/BLE board; Sense variant adds analog microphone and 6-axis IMU."
 image: https://files.seeedstudio.com/wiki/XIAO_MG24/Getting_Start/top.jpg
 slug: /xiao_mg24_getting_started
 sku: 102010590,102010610,102010693,102010690,102010691,102010692
@@ -12,7 +12,7 @@ last_update:
   author: Jason
 sidebar_position: 0
 createdAt: '2024-11-01'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/xiao_mg24_getting_started/
 ---
 

@@ -1,5 +1,5 @@
 ---
-description: Visão geral do OpenAI X SenseCAP Indicator
+description: "Integre o assistente de voz e texto OpenAI ChatGPT e a geração de imagens DALL-E à tela sensível ao toque ESP32-S3 de 4 polegadas do SenseCAP Indicator."
 title: Visão geral do SenseCAP Indicator X OpenAI
 keywords:
   - Primeiros passos com o SenseCAP Indicator
@@ -10,7 +10,7 @@ last_update:
   date: 11/16/2023
   author: Spencer
 createdAt: '2023-05-17'
-updatedAt: '2026-03-16'
+updatedAt: '2025-12-10'
 url: https://wiki.seeedstudio.com/pt-br/SenseCAP_Indicator_OpenAI_X_Overview/
 ---
 

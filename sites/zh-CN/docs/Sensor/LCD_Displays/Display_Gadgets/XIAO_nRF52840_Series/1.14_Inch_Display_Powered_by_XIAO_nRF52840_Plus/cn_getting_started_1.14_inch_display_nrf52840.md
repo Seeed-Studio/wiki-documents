@@ -1,6 +1,6 @@
 ---
-description: XIAO 1.14'' IPS Display（nRF52840）入门指南。
-title: Getting Started with XIAO 1.14'' IPS Display (nRF52840)
+description: "XIAO 1.14 英寸 135x240 IPS LCD 扩展板，由 XIAO nRF52840 Plus（BLE 5.0）驱动，配备 PDM 麦克风、6 轴 IMU、Grove I2C 接口和锂聚合物电池充电功能。"
+title: XIAO 1.14'' IPS 显示屏（nRF52840）入门指南
 sidebar_label: 入门指南
 keywords:
   - XIAO

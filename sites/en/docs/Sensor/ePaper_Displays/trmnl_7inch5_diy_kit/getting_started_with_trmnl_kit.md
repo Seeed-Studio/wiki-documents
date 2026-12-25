@@ -1,5 +1,5 @@
 ---
-description: This page is the navigation page for TRMNL 7inch5(OG) DIY Kit.
+description: "TRMNL 7.5-inch (OG) DIY Kit combining an 800x480 monochrome ePaper display, XIAO ESP32-S3 Plus driver board, and rechargeable battery for TRMNL, ESPHome, and Arduino dashboards."
 title: Getting Started with TRMNL 7.5inch(OG) DIY Kit
 image: https://files.seeedstudio.com/wiki/XIAO_Gadget/TRMNL_Kit_Pic/head.webp
 slug: /trmnl_7inch5_diy_kit_main_page

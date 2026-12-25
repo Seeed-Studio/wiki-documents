@@ -1,5 +1,5 @@
 ---
-description: Seeed Studio XIAO RP2040 with Arduino
+description: "Arduino setup and pin multiplexing guide for XIAO RP2040 (dual-core Cortex-M0+) covering digital I/O, 4 ADC pins, UART, I2C, SPI, and onboard RGB LEDs."
 title: Arduino
 keywords:
   - xiao
@@ -9,7 +9,7 @@ last_update:
   date: 1/24/2023
   author: Spencer
 createdAt: '2023-01-16'
-updatedAt: '2026-08-06'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/XIAO-RP2040-with-Arduino/
 ---
 

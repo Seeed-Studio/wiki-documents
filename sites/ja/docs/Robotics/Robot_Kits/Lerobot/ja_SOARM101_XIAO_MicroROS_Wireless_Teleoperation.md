@@ -1,7 +1,9 @@
 ---
 description: XIAO ESP32-C3 Bus Servo Adapter と Wi-Fi UDP 経由の micro-ROS を使用して、SO-ARM101 フォロワー向けの低遅延ワイヤレス ROS 2 遠隔操作リンクを構築します。
-title: XIAO による SO-Arm のワイヤレス遠隔操作
+title: XIAO による SO-101 のワイヤレス遠隔操作
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - SO-ARM101
   - XIAO ESP32-C3
   - micro-ROS

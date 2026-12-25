@@ -1,6 +1,6 @@
 ---
-title: "M04 AI Vision and Edge Acceleration"
-description: "Mobile robot full-stack course: M04 AI Vision and Edge Acceleration"
+title: M04 AI Vision and Edge Acceleration
+description: 'Mobile robot full-stack course: M04 AI Vision and Edge Acceleration'
 keywords:
   - reComputer
   - Jetson
@@ -10,6 +10,9 @@ slug: /jetson_mobile_robot_m_ai_vision_and_edge_acceleration_overview
 last_update:
   date: 12/10/2026
   author: Youjiang
+createdAt: '2026-12-11'
+url: https://wiki.seeedstudio.com/jetson_mobile_robot_m_ai_vision_and_edge_acceleration_overview/
+updatedAt: '2026-12-15'
 ---
 
 > Experiment code and configurations: [GitHub repository](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main).
@@ -55,11 +58,11 @@ Isaac ROS FoundationPose route and the native NVlabs route is 4.5.*
 
 ## Chapters
 
-1. [4.1 YOLO Object Detection: From a Pretrained Model to TensorRT](4.1_YOLO_Object_Detection_and_TensorRT_Deployment.md)
-2. [4.2 Multi-Object Tracking](4.2_Multi-Object_Tracking.md)
-3. [4.3 Semantic Segmentation: From Pixel Classes to Ground Candidates](4.3_Semantic_Segmentation_and_Drivable_Area_Analysis.md)
-4. [4.4 Isaac ROS FoundationPose: From RGB-D to 6D Pose](4.4_Isaac_ROS_FoundationPose_and_Acceleration.md)
-5. [4.5 Native NVlabs FoundationPose: From RGB-D to 6D Pose](4.5_Native_FoundationPose_6D_Pose.md)
+1. [4.1 YOLO Object Detection: From a Pretrained Model to TensorRT](/jetson_mobile_robot_yolo_object_detection_tensorrt_deployment)
+2. [4.2 Multi-Object Tracking](/jetson_mobile_robot_multi_object_tracking)
+3. [4.3 Semantic Segmentation: From Pixel Classes to Ground Candidates](/jetson_mobile_robot_semantic_segmentation_drivable_area_analysis)
+4. [4.4 Isaac ROS FoundationPose: From RGB-D to 6D Pose](/jetson_mobile_robot_isaac_ros_foundationpose_acceleration)
+5. [4.5 Native NVlabs FoundationPose: From RGB-D to 6D Pose](/jetson_mobile_robot_native_foundationpose_d_pose)
 
 ## Prerequisites
 

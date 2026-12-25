@@ -7,7 +7,7 @@ last_update:
   date: 09/18/2023
   author: Bruno Santos (Feiticeir0)
 createdAt: '2023-09-17'
-updatedAt: '2025-09-02'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/XIAO_BLE_HA/
 ---
 

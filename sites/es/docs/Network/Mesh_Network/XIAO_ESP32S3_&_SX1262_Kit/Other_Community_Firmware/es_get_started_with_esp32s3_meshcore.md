@@ -314,6 +314,14 @@ Además, puedes ajustar el intervalo de difusión de anuncios. El rango de inter
 
 ## Preguntas frecuentes
 
+### ¿Por qué puedo ver el repetidor pero no obtengo respuesta?
+
+Recibir un anuncio indica que un paquete del repetidor llegó a tu Companion, posiblemente a través de otro repetidor. El repetidor puede transmitir a mayor potencia o tener más interferencia en su ubicación, por lo que puede no recibir tu solicitud. Esto es un **enlace asimétrico**.
+
+1. Haz coincidir la frecuencia, el ancho de banda, el factor de dispersión y la tasa de codificación en ambas radios.
+2. Con el Companion cerca y con línea de visión despejada, abre el contacto del repetidor y usa **Ping** si está disponible. Una respuesta confirma un recorrido de ida y vuelta. Un tiempo de espera agotado por sí solo no permite saber qué dirección falló.
+3. Repite la prueba desde la ubicación original. Si Ping solo funciona a corta distancia, mejora la colocación de la antena y comprueba si hay interferencia cerca del repetidor.
+
 ### El dispositivo pierde la configuración guardada después de un corte de energía
 
 Si el nombre del dispositivo, la Región LoRa u otros ajustes parecen haberse guardado correctamente en la aplicación pero desaparecen después de apagar el dispositivo, comprueba si la tabla de particiones de la memoria flash del ESP32-S3 es anormal.

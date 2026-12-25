@@ -1,13 +1,13 @@
 ---
-description: この Wiki では、reComputer Jetson Robotics J501 キャリアボードのハードウェア機能とインターフェースの使用方法について包括的に紹介します。詳細な仕様、対応モジュール、セットアップ手順、デュアル M.2 Key M スロット、10GbE + 4x 1GbE Ethernet、USB 3.0、4 つの CAN インターフェース（2 ネイティブ + 2 SPI-to-CAN）、UART、DI/DO、I2S、GMSL2 カメラ拡張など、さまざまなインターフェースの実用的なガイドを網羅し、ユーザーが J501 プラットフォームでのロボティクス開発をすばやく開始できるよう支援します。
-title: Jetpack のフラッシュ && インターフェースの使用
+description: このWikiでは、reComputer Jetson Robotics J501キャリアボードのハードウェア機能とインターフェースの使用方法を詳しく紹介します。詳細な仕様、対応モジュール、セットアップ手順に加え、2基のM.2 Key Mスロット、10GbE + 4基の1GbEイーサネット、USB 3.0、4基のCANインターフェース（ネイティブ2基 + SPI-CAN変換2基）、UART、DI/DO、I2S、GMSL2カメラ拡張など、各種インターフェースの実践的な使用ガイドを掲載し、J501プラットフォームでのロボット開発をすぐに始められるよう支援します。
+title: JetPackの書き込み && インターフェースの使用方法
 tags:
   - reComputer Robotics J501
-  - Flash Jetpack
-  - Robotics
-  - Interfaces Usage
-  - Interfaces
-  - Hardware
+  - JetPack のフラッシュ
+  - ロボティクス
+  - インターフェースの使用
+  - インターフェース
+  - ハードウェア
 image: https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg
 slug: /ai_robotics_recomputer_j501_robotics_getting_started
 sku: 100090853,100076722,100060802,100032662
@@ -19,13 +19,13 @@ updatedAt: '2026-09-22'
 url: https://wiki.seeedstudio.com/ja/ai_robotics_recomputer_j501_robotics_getting_started/
 ---
 
-# Robotics J501 ハードウェアと入門ガイド
+# Robotics J501のハードウェアと入門ガイド
 
-reComputer Robotics J501 は、高度なロボティクスおよび産業用途向けに設計された高性能エッジ AI キャリアボードです。MAXN モードの NVIDIA Jetson AGX Orin モジュール（32GB/64GB）に対応し、最大 275 TOPS の AI 性能を発揮します。
+reComputer Robotics J501は、高度なロボット工学および産業用途向けに設計された高性能エッジAIキャリアボードです。MAXNモードのNVIDIA Jetson AGX Orinモジュール（32GB/64GB）に対応し、最大275 TOPSのAI性能を発揮します。
 
-1x 10GbE および 4x 1GbE Ethernet ポート、NVMe SSD 用デュアル M.2 Key M スロット、5G および Wi-Fi/BT モジュール用 M.2 スロット、複数の USB 3.0 ポート、4 つの CAN インターフェース（2 ネイティブ + 2 SPI-to-CAN）、GMSL2 カメラ拡張、DI/DO、I2S、UART、RS485 を含む包括的な I/O など、豊富な接続オプションを備え、複雑なマルチセンサーフュージョンとリアルタイム AI 処理のための強力なロボットブレインとして機能します。
+1基の10GbEと4基の1GbEイーサネットポート、NVMe SSD用の2基のM.2 Key Mスロット、5GおよびWi-Fi/BTモジュール用のM.2スロット、複数のUSB 3.0ポート、4基のCANインターフェース（ネイティブ2基 + SPI-CAN変換2基）、GMSL2カメラ拡張、DI/DO、I2S、UART、RS485を含む豊富なI/Oなど、多彩な接続機能を備え、複雑なマルチセンサーフュージョンとリアルタイムAI処理を実現する強力なロボットの頭脳として機能します。
 
-JetPack 6.2.1 と Linux BSP をプリインストールしており、シームレスなデプロイを実現します。NVIDIA Isaac ROS、Hugging Face、PyTorch、ROS 2/1 などのフレームワークをサポートし、J501 は大規模言語モデル駆動の意思決定と物理ロボット制御をつなぎ、すぐに使えるインターフェースと最適化された AI フレームワークによって自律ロボット開発を加速します。
+JetPack 6.2.1とLinux BSPがプリインストールされており、スムーズに導入できます。NVIDIA Isaac ROS、Hugging Face、PyTorch、ROS 2/1などのフレームワークに対応するJ501は、大規模言語モデルによる意思決定と実際のロボット制御をつなぎ、すぐに使えるインターフェースと最適化されたAIフレームワークによって自律ロボットの開発を加速します。
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg"/>
@@ -39,12 +39,12 @@ JetPack 6.2.1 と Linux BSP をプリインストールしており、シーム�
 
 ## 主な特長  
 
-- **高性能 AI**: Jetson AGX Orin 32/64GB モジュール、Ampere GPU および DLA エンジンにより最大 275 TOPS
-- **豊富な接続性**: デュアル M.2 Key M（NVMe）、Key E（WiFi/BT）+ Key B（5G）、1x 10GbE + 4x 1GbE、3x USB 3.0、2x USB-C
-- **クアッド CAN-FD**: 電気的に絶縁された 2x ネイティブ + 2x SPI-to-CAN インターフェース
-- **GMSL2 ビジョン**: 高速カメラ接続用の単一 GMSL2 インターフェース（1x）
-- **産業用設計**: 19〜48V DC 入力、-10〜60°C 動作、絶縁インターフェース、JetPack 6.2.1 プリインストール
-- **ロボティクス対応**: ROS 2/1、Isaac ROS サポート、DI/DO、I2S、UART、RS485、AMR および自動化向けに最適化
+- **高性能AI**：Jetson AGX Orin 32/64GBモジュール、Ampere GPU、DLAエンジンにより最大275 TOPSを実現
+- **豊富な接続機能**：2基のM.2 Key M（NVMe）、Key E（WiFi/BT）+ Key B（5G）、1基の10GbE + 4基の1GbE、3基のUSB 3.0、2基のUSB-C
+- **4基のCAN-FD**：電気的に絶縁されたネイティブ2基 + SPI-CAN変換2基のインターフェース
+- **GMSL2ビジョン**：高速カメラ接続用のGMSL2インターフェース1基
+- **産業向け設計**：19～48V DC入力、-10～60°Cでの動作、絶縁インターフェース、JetPack 6.2.1プリインストール
+- **ロボット対応**：ROS 2/1、Isaac ROSに対応、DI/DO、I2S、UART、RS485を搭載、AMRと自動化に最適化
 
 ## 仕様
 
@@ -52,7 +52,7 @@ JetPack 6.2.1 と Linux BSP をプリインストールしており、シーム�
 <table style={{textAlign: 'center'}}>
   <tbody>
     <tr>
-      <th colSpan={3} style={{ fontSize: '24px', fontWeight: 'bold' }}>Jetson AGX Orin System on Module</th>
+      <th colSpan={3} style={{ fontSize: '24px', fontWeight: 'bold' }}>Jetson AGX Orinシステムオンモジュール</th>
     </tr>
     <tr>
       <th style={{width: '25%'}}>仕様</th>
@@ -65,147 +65,147 @@ JetPack 6.2.1 と Linux BSP をプリインストールしており、シーム�
       <td>NVIDIA Jetson AGX Orin 64GB</td>
     </tr>
     <tr>
-      <td>AI 性能</td>
+      <td>AI性能</td>
       <td>200 TOPS</td>
       <td>275 TOPS</td>
     </tr>
     <tr>
       <td>GPU</td>
-      <td>1792 コア NVIDIA Ampere @ 930 MHz</td>
-      <td>2048 コア NVIDIA Ampere @ 1.3 GHz</td>
+      <td>1792コア NVIDIA Ampere @ 930 MHz</td>
+      <td>2048コア NVIDIA Ampere @ 1.3 GHz</td>
     </tr>
     <tr>
       <td>CPU</td>
-      <td>8 コア Arm Cortex-A78AE @ 2.0 GHz</td>
-      <td>12 コア Arm Cortex-A78AE @ 2.2 GHz</td>
+      <td>8コア Arm Cortex-A78AE @ 2.0 GHz</td>
+      <td>12コア Arm Cortex-A78AE @ 2.2 GHz</td>
     </tr>
     <tr>
       <td>メモリ</td>
-      <td>32GB 256-bit LPDDR5 @ 204.8 GB/s</td>
-      <td>64GB 256-bit LPDDR5 @ 204.8 GB/s</td>
+      <td>32GB 256ビット LPDDR5 @ 204.8 GB/s</td>
+      <td>64GB 256ビット LPDDR5 @ 204.8 GB/s</td>
     </tr>
     <tr>
-      <td>ビデオエンコーダ</td>
+      <td>ビデオエンコーダー</td>
       <td>1x 4K60 / 3x 4K30 / 6x 1080p60 / 12x 1080p30 (H.265)</td>
       <td>2x 4K60 / 6x 4K30 / 8x 1080p60 / 16x 1080p30 (H.265)</td>
     </tr>
     <tr>
-      <td>ビデオデコーダ</td>
+      <td>ビデオデコーダー</td>
       <td>1x 8K30 / 2x 4K60 / 4x 4K30 / 9x 1080p60 / 18x 1080p30 (H.265)</td>
       <td>1x 8K30 / 3x 4K60 / 7x 4K30 / 11x 1080p60 / 22x 1080p30 (H.265)</td>
     </tr>
     <tr>
-      <td>CSI カメラ</td>
-      <td colSpan={2}>最大 6 台のカメラ（バーチャルチャネル経由で 16 台）<br/>16 レーン MIPI CSI-2<br/>D-PHY 2.1（最大 40Gbps）/ C-PHY 2.0（最大 164Gbps）</td>
+      <td>CSIカメラ</td>
+      <td colSpan={2}>最大6台のカメラ（仮想チャネル経由で16台）<br/>16レーン MIPI CSI-2<br/>D-PHY 2.1（最大40Gbps） / C-PHY 2.0（最大164Gbps）</td>
     </tr>
     <tr>
-      <td>メカニカル</td>
-      <td colSpan={2}>100mm x 87mm<br/>699 ピン Molex Mirror Mezz コネクタ<br/>一体型サーマルトランスファープレート</td>
+      <td>機械仕様</td>
+      <td colSpan={2}>100mm x 87mm<br/>699ピン Molex Mirror Mezzコネクター<br/>一体型熱伝達プレート</td>
     </tr>
     <tr>
       <th colSpan={3} style={{ fontSize: '24px', fontWeight: 'bold' }}>キャリアボード</th>
     </tr>
     <tr>
       <th>ストレージ</th>
-      <td colSpan={2}>2x M.2 Key-M（NVMe 2280 SSD）<br/>1x M.2 Key-B（4G/5G モジュール用）</td>
+      <td colSpan={2}>2基のM.2 Key-M（NVMe 2280 SSD）<br/>1基のM.2 Key-B（4G/5Gモジュール用）</td>
     </tr>
     <tr>
-      <th>ネットワーキング</th>
-      <td colSpan={2}>1x M.2 Key-E（WiFi/BT）<br/>1x RJ45 10GbE + 4x RJ45 1GbE</td>
+      <th>ネットワーク</th>
+      <td colSpan={2}>1基のM.2 Key-E（WiFi/BT）<br/>1基のRJ45 10GbE + 4基のRJ45 1GbE</td>
     </tr>
     <tr>
       <th>USB</th>
-      <td colSpan={2}>3x USB 3.0 Type-A<br/>1x USB 3.0 Type-C（リカバリ）<br/>1x USB 2.0 Type-C（デバッグ UART）</td>
+      <td colSpan={2}>3基のUSB 3.0 Type-A<br/>1基のUSB 3.0 Type-C（リカバリー）<br/>1基のUSB 2.0 Type-C（デバッグUART）</td>
     </tr>
     <tr>
       <th>DI/DO/CAN</th>
-      <td colSpan={2}>1x 2x10P 3.81mm 端子台 - 4x DI @12V + 4x DO @40V + 4x CAN（CAN-FD 対応、電気的絶縁）</td>
+      <td colSpan={2}>1基の2x10P 3.81mm端子台 - 4基のDI @12V + 4基のDO @40V + 4基のCAN（CAN-FD対応、電気的に絶縁）</td>
     </tr>
     <tr>
       <th>GMSL</th>
-      <td colSpan={2}>2x Mini-Fakra コネクタ（8x GMSL2 カメラ用）（オプション）</td>
+      <td colSpan={2}>2基のMini-Fakraコネクター（GMSL2カメラ8台用）（オプション）</td>
     </tr>
     <tr>
       <th>シリアル</th>
-      <td colSpan={2}>2x DB9（RS232/422/485）</td>
+      <td colSpan={2}>2基のDB9（RS232/422/485）</td>
     </tr>
     <tr>
       <th>ディスプレイ</th>
-      <td colSpan={2}>1x HDMI 2.1</td>
+      <td colSpan={2}>1基のHDMI 2.1</td>
     </tr>
     <tr>
       <th>ファン</th>
-      <td colSpan={2}>1×12 V（2.54 mm）、1×5 V（1.25 mm JST）</td>
+      <td colSpan={2}>1×12 V (2.54 mm), 1×5 V (1.25 mm JST)</td>
     </tr>
     <tr>
       <th>ボタン</th>
-      <td colSpan={2}>1x リカバリ + 1x リセット</td>
+      <td colSpan={2}>リカバリー1基 + リセット1基</td>
     </tr>
     <tr>
       <th>LED</th>
-      <td colSpan={2}>3x LED（PWR、SSD、およびユーザー LED）</td>
+      <td colSpan={2}>3基のLED（電源、SSD、ユーザーLED）</td>
     </tr>
     <tr>
       <th>RTC</th>
-      <td colSpan={2}>1x CR1220 電池ホルダー、1x RTC 2 ピンヘッダー</td>
+      <td colSpan={2}>1基のCR1220電池ホルダー、1基のRTC 2ピンヘッダー</td>
     </tr>
     <tr>
       <th>電源入力</th>
-      <td colSpan={2}>5.08mm 端子台経由で 19〜48V DC（電源アダプタは付属しません）</td>
+      <td colSpan={2}>5.08mm端子台経由で19～48V DC（電源アダプターは付属しません）</td>
     </tr>
     <tr>
       <th>消費電力</th>
-      <td colSpan={2}>Jetson AGX Orin モジュール: 最大 60W（MAXN モード）<br/>システム全体のピーク: 75W（周辺機器を含む）</td>
+      <td colSpan={2}>Jetson AGX Orinモジュール：最大60W（MAXNモード）<br/>システム全体のピーク：75W（周辺機器を含む）</td>
     </tr>
     <tr>
       <th>ソフトウェア</th>
       <td colSpan={2}>Jetpack 6.2.1</td>
     </tr>
     <tr>
-      <th>メカニカル</th>
+      <th>機械仕様</th>
       <td colSpan={2}>
-        寸法: 210mm x 180mm x 87mm（スタンド含む）<br/>
-        重量: 200g<br/>
-        取り付け方法: デスク / 壁 / DIN レール（DIN ブラケットは付属品に含まれます）<br/>
-        動作温度: -10℃〜60℃（25W）/ -10℃〜55℃（MAXN）
+        寸法：210mm x 180mm x 87mm（スタンドを含む）<br/>
+        重量：200g<br/>
+        取り付け：デスク / 壁 / DINレール（DINブラケットは付属品に同梱）<br/>
+        動作温度：-10℃～60℃（25W） / -10℃～55℃（MAXN）
       </td>
     </tr>
     <tr>
       <th>保証</th>
-      <td colSpan={2}>2 年</td>
+      <td colSpan={2}>2年間</td>
     </tr>
     <tr>
       <th>認証</th>
-      <td colSpan={2}>RoHS、REACH、CE、FCC、UKCA、KC</td>
+      <td colSpan={2}>RoHS, REACH, CE, FCC, UKCA, KC</td>
     </tr>
   </tbody>
 </table>
 </div>
 
-**GMSL 拡張ボード仕様（オプション）**
+**GMSL拡張ボードの仕様（オプション）**
 
 <div class="table-center">
 <table style={{textAlign: 'center'}}>
   <tbody>
     <tr>
-      <th>デシリアライザ</th>
+      <th>デシリアライザー</th>
       <td>MAX96712</td>
     </tr>
     <tr>
-      <th>GMSL インターフェース</th>
-      <td>2x Robotics-Fakra オスコネクタ</td>
+      <th>GMSLインターフェース</th>
+      <td>2基のRobotics-Fakraオスコネクター</td>
     </tr>
     <tr>
-      <th>GMSL 入力</th>
-      <td>最大 8x GMSL2 カメラ</td>
+      <th>GMSL入力</th>
+      <td>最大8台のGMSL2カメラ</td>
     </tr>
     <tr>
       <th>接続方法</th>
-      <td>GMSL2 Fakra 1-to-4 M-M ケーブル</td>
+      <td>GMSL2 Fakra 1対4オス-オスケーブル</td>
     </tr>
     <tr>
-      <th>POC インターフェース機能</th>
-      <td>電源とデータの同時伝送をサポート</td>
+      <th>POCインターフェースの機能</th>
+      <td>電力とデータの同時伝送に対応</td>
     </tr>
   </tbody>
 </table>
@@ -225,29 +225,29 @@ JetPack 6.2.1 と Linux BSP をプリインストールしており、シーム�
   <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hw_overview_3.png"/>
 </div>
 
-## 📦 JetPack OS をフラッシュする
+## 📦 JetPack OSの書き込み
 
 ### 対応モジュール
 
-- [NVIDIA® Jetson AGX Orin™ Module 64GB](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Orin-Module-64GB-p-5957.html)
-- [NVIDIA® Jetson AGX Orin™ Module 32GB](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Orin-Module-32GB-p-5956.html)
+- [NVIDIA® Jetson AGX Orin™ モジュール 64GB](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Orin-Module-64GB-p-5957.html)
+- [NVIDIA® Jetson AGX Orin™ モジュール 32GB](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Orin-Module-32GB-p-5956.html)
 
-### 事前準備
+### 前提条件
 
-- Ubuntu ホスト PC
+- UbuntuホストPC
 - reComputer Robotics J501
-- USB Type-C データ転送ケーブル
+- USB Type-Cデータ転送ケーブル
 
 :::info
 
-仮想マシンではなく、物理的な Ubuntu ホストデバイスを使用することを推奨します。
-ホストマシンを準備する際は、以下の表を参照してください。
+仮想マシンではなく、物理的なUbuntuホストデバイスの使用を推奨します。
+以下の表を参照してホストマシンを準備してください。
 
 <table style={{textAlign: 'center'}}>
   <tbody>
     <tr>
-        <td  rowspan="2"> JetPack Version </td>
-        <td class="dbon" colspan="4"> Ubuntu Version (Host Computer) </td>
+        <td  rowspan="2"> JetPackバージョン </td>
+        <td class="dbon" colspan="4"> Ubuntuバージョン（ホストコンピューター） </td>
     </tr>
     <tr>
         <td > 18.04 </td>
@@ -272,22 +272,22 @@ JetPack 6.2.1 と Linux BSP をプリインストールしており、シーム�
   </tbody>
 </table>
 
-<p><strong>Note:</strong> JetPack 7.2 では、Ubuntu 24.04 はフラッシュおよびターゲット側コンポーネントのインストールのみサポートされます。ホスト開発コンポーネントが必要な場合は、Ubuntu 20.04 または 22.04 を使用してください。</p>
+<p><strong>注：</strong> JetPack 7.2では、Ubuntu 24.04は書き込みとターゲット側コンポーネントのインストールにのみ対応しています。ホスト開発用コンポーネントが必要な場合は、Ubuntu 20.04または22.04を使用してください。</p>
 
 :::
 
-### Jetpack イメージの準備
+### JetPackイメージの準備
 
-ここでは、使用している Jetson モジュールに対応するシステムイメージを Ubuntu PC にダウンロードする必要があります。
+ここでは、使用するJetsonモジュールに対応するシステムイメージをUbuntu PCにダウンロードします：
 
 <div class="table-center">
 <table style={{textAlign: 'center'}}>
   <thead>
     <tr>
-      <th>Jetpack Version</th>
-      <th>Jetson Module</th>
+      <th>JetPackバージョン</th>
+      <th>Jetsonモジュール</th>
       <th> GMSL </th>
-      <th>Download Link1</th>
+      <th>ダウンロードリンク1</th>
       <th>SHA256</th>
     </tr>
   </thead>
@@ -296,14 +296,14 @@ JetPack 6.2.1 と Linux BSP をプリインストールしており、シーム�
       <td rowSpan={2}>7.2</td>
       <td> AGX Orin 64GB</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBHOaCA_77pT4TRnRM80ZRwAYWI6uFAkaoXvMawW_SrD5Q">Download</a></td>
-      <td>dddee915df6dcd939dc05743c6e5e9df<br />6c2b2b6836a969ce4ae4bc02d3078d50</td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQA9N1xTmC0GQa150Xb3g_sHAf_jKB4BNG8zIqqLkaQzO9g">ダウンロード</a></td>
+      <td><code style={{overflowWrap: 'anywhere'}}>70d986c9d8a553c03a9179c75d3c1e7a4123f63dd2c4170088afc4036b8cae94</code></td>
     </tr>
     <tr>
       <td>AGX Orin 32GB</td>
       <td>✅</td>
-      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQC3k6dHKR8cSZjMUL7j7u9yAbnjbBg84bmV2Cg5YRQnFA8">Download</a></td>
-      <td>6da5c7cd6c143460958a460a5f9d663<br />91cb49bb4da8f0e158ecbd34c0a6336f1</td>
+      <td><a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQCmyse95YrNRY2xFlcE8oNvAeuU6bg7_zZrmk8IRrHw-6M">ダウンロード</a></td>
+      <td><code style={{overflowWrap: 'anywhere'}}>70d986c9d8a553c03a9179c75d3c1e7a4123f63dd2c4170088afc4036b8cae94</code></td>
     </tr>
     <tr>
       <td rowSpan={2}>6.2.1</td>
@@ -323,16 +323,16 @@ JetPack 6.2.1 と Linux BSP をプリインストールしており、シーム�
 </div>
 
 :::danger
-JetPack イメージファイルはサイズが大きく、ダウンロードに約 60 分かかる場合があります。ダウンロードが完了するまでお待ちください。
+JetPack イメージファイルはサイズが大きく、ダウンロードに約60分かかる場合があります。ダウンロードが完了するまでお待ちください。
 :::
 
 :::info
-ダウンロードしたファームウェアの完全性を検証するには、SHA256 ハッシュ値を比較します。
+ダウンロードしたファームウェアの整合性を確認するには、SHA256 ハッシュ値を比較できます。
 
-Ubuntu ホストマシンでターミナルを開き、`sha256sum <File>` コマンドを実行して、ダウンロードしたファイルの SHA256 ハッシュ値を取得します。結果のハッシュが wiki に記載されている SHA256 ハッシュと一致すれば、ダウンロードしたファームウェアが完全かつ正常であることが確認できます。
+Ubuntu ホストマシンでターミナルを開き、コマンド `sha256sum <File>` を実行して、ダウンロードしたファイルの SHA256 ハッシュ値を取得します。得られたハッシュ値が Wiki に記載されている SHA256 ハッシュ値と一致すれば、ダウンロードしたファームウェアが完全で破損していないことを確認できます。
 :::
 
-⚙️ **SEEED の Jetson キャリアボード用のすべての `.dts` ファイルおよびその他のソースコードは、次からダウンロードできます：** [Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra)
+⚙️ **SEEED の Jetson キャリアボード用のすべての `.dts` ファイルとその他のソースコードは、以下からダウンロードできます：** [Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra)
 
 ### 強制リカバリーモードに入る
 
@@ -350,16 +350,16 @@ Ubuntu ホストマシンでターミナルを開き、`sha256sum <File>` コマ
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/flash_1.png" />
 </div>
 
-**ステップ 2.** ピンを使用して RECOVERY ホールに差し込み、リカバリーボタンを押したままにします。
+**ステップ 2.** ピンを RECOVERY ホールに差し込み、リカバリーボタンを押したままにします。
 
 **ステップ 3.** 電源を接続します。
 
 **ステップ 4.** リカバリーボタンを離します。
 
-**ステップ 5.** Linux ホスト PC でターミナルウィンドウを開き、`lsusb` コマンドを入力します。使用している Jetson SoM に応じて、返された内容に次のいずれかの出力が含まれていれば、ボードは強制リカバリーモードになっています。
+**ステップ 5.** Linux ホスト PC でターミナルウィンドウを開き、コマンド `lsusb` を入力します。使用している Jetson SoM に応じて、以下のいずれかが出力されれば、ボードは強制リカバリーモードになっています。
 
-- AGX Orin 32GB の場合: **0955:7223 NVidia Corp**
-- AGX Orin 64GB の場合: **0955:7023 NVidia Corp**
+- AGX Orin 32GB の場合：**0955:7223 NVidia Corp**
+- AGX Orin 64GB の場合：**0955:7023 NVidia Corp**
 
 以下の画像は AGX Orin 32GB の例です：
 
@@ -369,9 +369,9 @@ Ubuntu ホストマシンでターミナルを開き、`sha256sum <File>` コマ
 
 </details>
 
-### Jetson へのフラッシュ
+### Jetson への書き込み
 
-**ステップ 1:** ダウンロードしたイメージファイルを解凍します：
+**ステップ 1：** ダウンロードしたイメージファイルを展開します：
 
 ```bash
 cd <path-to-image>
@@ -380,7 +380,7 @@ sudo tar xpf mfi_xxxx.tar.gz
 # For JetPack 6.2.1 example: sudo tar xpf mfi_recomputer-robo-agx-orin-32g-j501-6.2.1-36.4.4-2026-02-11.tar.gz
 ```
 
-**ステップ 2:** 次のコマンドを実行して、JetPack システムを NVMe SSD にフラッシュします：
+**ステップ 2：** 以下のコマンドを実行して、JetPack システムを NVMe SSD に書き込みます：
 
 ```bash
 cd mfi_xxxx
@@ -388,39 +388,39 @@ cd mfi_xxxx
 sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --network usb0  --showlogs
 ```
 
-フラッシュ処理が成功すると、次のような出力が表示されます。
+書き込みが成功すると、以下の出力が表示されます。
 
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
 
 :::note
-フラッシュコマンドの実行には 2〜10 分かかる場合があります。
+書き込みコマンドの実行には2〜10分かかる場合があります。
 :::
 
-**ステップ 3:** Robotics J501 を PD から HDMI へのアダプタを使用して HDMI 入力対応ディスプレイに接続するか、PD ケーブルを使用して PD 入力対応ディスプレイに直接接続し、初期設定を完了します：
+**ステップ 3：** PD-HDMI アダプターを使用して Robotics J501 を HDMI 入力対応ディスプレイに接続するか、PD ケーブルを使用して PD 入力対応ディスプレイに直接接続し、初期設定を完了します：
 
 <div align="center">
   <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
 </div>
 
 :::info
-ニーズに応じて **System Configuration** を完了してください。
+必要に応じて **System Configuration** を完了してください。
 :::
 
 ## 🔌 インターフェースの使用方法
 
-以下では、Robotics J501 ボードの各種インターフェースとその使用方法について紹介します。
+以下では、Robotics J501 ボードの各種インターフェースとその使用方法を紹介します。
 
 ## M.2 Key M
 
-J501 には、PCIe Gen4x4 NVMe SSD に対応したデュアル M.2 Key M スロットが搭載されており、高速なストレージ拡張が可能です。
+J501 には、高速ストレージ拡張用に PCIe Gen4x4 NVMe SSD をサポートする M.2 Key M スロットが2つ搭載されています。
 
-### 対応 SSD は次のとおりです
+### 対応 SSD は以下のとおりです
 
-- [128GB NVMe M.2 PCle Gen3x4 2280 Internal SSD](https://www.seeedstudio.com/M-2-2280-SSD-128GB-p-5332.html)
-- [256GB NVMe M.2 PCle Gen3x4 2280 Internal SSD](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-256GB-p-5333.html)
-- [512GB NVMe M.2 PCle Gen3x4 2280 Internal SSD](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-512GB-p-5334.html)
-- [1TB NVMe M.2 PCle Gen3x4 2280 Internal SSD](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-1TB-p-5767.html)
-- [2TB NVMe M.2 PCle Gen3x4 2280 Internal SSD](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-2TB-p-5768.html)
+- [128GB NVMe M.2 PCle Gen3x4 2280 内蔵 SSD](https://www.seeedstudio.com/M-2-2280-SSD-128GB-p-5332.html)
+- [256GB NVMe M.2 PCle Gen3x4 2280 内蔵 SSD](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-256GB-p-5333.html)
+- [512GB NVMe M.2 PCle Gen3x4 2280 内蔵 SSD](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-512GB-p-5334.html)
+- [1TB NVMe M.2 PCle Gen3x4 2280 内蔵 SSD](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-1TB-p-5767.html)
+- [2TB NVMe M.2 PCle Gen3x4 2280 内蔵 SSD](https://www.seeedstudio.com/NVMe-M-2-2280-SSD-2TB-p-5768.html)
 
 ### ハードウェア接続
 
@@ -428,9 +428,9 @@ J501 には、PCIe Gen4x4 NVMe SSD に対応したデュアル M.2 Key M スロ�
   <img width="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_m_1.png"/>
 </div>
 
-### 使用手順
+### 使用方法
 
-Jetson デバイスでターミナルを開き、次のコマンドを入力して SSD の読み書き速度をテストします。
+Jetson デバイスでターミナルを開き、以下のコマンドを入力して SSD の読み書き速度をテストします。
 
 **ステップ 1.** テスト用ディレクトリとファイルを作成します：
 
@@ -449,7 +449,7 @@ dd if=/dev/zero of=/home/$USER/ssd/test bs=1024M count=5 conv=fdatasync
   <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_m2.png"/>
 </div>
 
-**ステップ 3.** SSD 情報を確認します：
+**ステップ 3.** SSD の情報を確認します：
 
 ```bash
 nvme list
@@ -460,12 +460,12 @@ nvme list
 </div>
 
 :::danger
-テスト完了後は、キャッシュファイルを削除するために sudo rm /home/$USER/ssd/test コマンドを実行してください。
+テスト完了後、sudo rm /home/$USER/ssd/test コマンドを実行してキャッシュファイルを削除してください。
 :::
 
-## M.2 Key E (WiFi/BT)
+## M.2 Key E（WiFi/BT）
 
-M.2 Key E スロットは、Wi-Fi 6 および Bluetooth 5.x モジュールに対応しており、ワイヤレス接続を提供します。
+M.2 Key E スロットは、無線接続用の Wi-Fi 6 および Bluetooth 5.x モジュールをサポートします。
 
 
 ### ハードウェア接続
@@ -476,16 +476,16 @@ M.2 Key E スロットは、Wi-Fi 6 および Bluetooth 5.x モジュールに�
 
 :::tip
 
-**注意: インターフェースを使用する前に、下図のように筐体のネジを外し、対応するモジュールを取り付ける必要があります。**
+**注：インターフェースを使用する前に、筐体のネジを取り外し、下図のように対応するモジュールを取り付ける必要があります。**
 <div align="center">
   <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/open-board.png"/>
 </div>
 :::
 
-### 使用手順
+### 使用方法
 
 **性能テスト：**
-Wi-Fi の性能をテストするには、次のコマンドを使用します（IP アドレスはテストサーバーのものに置き換えてください）：
+Wi-Fi の性能をテストするには、以下のコマンドを使用します（IP アドレスをテストサーバーのものに置き換えてください）：
 
 ```bash
 # On server: iperf3 -s
@@ -497,15 +497,15 @@ iperf3 -c 192.168.7.157
   <img width="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_e_2.png"/>
 </div>
 
-Bluetooth 機能は M.2 Key E スロット経由で利用できます。
+M.2 Key E スロットを介して Bluetooth 機能を利用できます。
 **Bluetooth テスト：**
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_e_3.png"/>
 </div>
 
-## M.2 Key B (4G/5G モジュール)
+## M.2 Key B（4G/5G モジュール）
 
-M.2 Key B スロットは、Nano SIM カードホルダー付きの 4G/5G セルラーモジュールに対応しています。
+M.2 Key B スロットは、Nano SIM カードホルダーを備えた 4G/5G セルラーモジュールをサポートします。
 
 ### ハードウェア接続
 
@@ -515,115 +515,115 @@ M.2 Key B スロットは、Nano SIM カードホルダー付きの 4G/5G セル
 
 :::tip
 
-**注意: インターフェースを使用する前に、下図のように筐体のネジを外し、対応するモジュールを取り付ける必要があります。**
+**注：インターフェースを使用する前に、筐体のネジを取り外し、下図のように対応するモジュールを取り付ける必要があります。**
 <div align="center">
   <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/open-board.png"/>
 </div>
 :::
 
-### 使用手順
+### 使用方法
 
-**ステップ 1.** ハードウェア認識を確認する
+**ステップ 1.** ハードウェアの認識を確認する
 
 ```bash
 lsusb 
 ```
 
-このコマンドは、システムに接続されているすべての USB デバイスの一覧を、メーカー（ID）、種類、その他の情報とともに表示します。たとえば、出力に Quectel Wireless Solutions Co., Ltd. EM12-G などのデバイスが表示されていれば、5G モジュールが存在していることを示します。
+このコマンドは、システムに接続されているすべての USB デバイスの一覧を、メーカー（ID）、種類、その他の情報とともに表示します。例えば、Quectel Wireless Solutions Co., Ltd. EM12-G のデバイスが出力に表示されれば、5G モジュールが存在することを示します。
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_1.png"/>
 </div>
 
 **ステップ 2.** ドライバーの読み込みを確認する
-5G モジュールに必要な option ドライバーが読み込まれていることを確認することが重要です。これを確認するために lsmod コマンドを使用します。
+5G モジュールに必要な option ドライバーが読み込まれていることを確認する必要があります。lsmod コマンドで確認できます。
 
 ```bash
 lsmod | grep option 
 ```
 
-option ドライバーが正常に読み込まれていれば、出力にドライバーに関する関連情報が表示されます。
+option ドライバーが正常に読み込まれていれば、ドライバーに関する情報が出力に表示されます。
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_2.png"/>
 </div>
 
 **ステップ 3.** ModemManager を設定する
-ModemManager はモデムデバイスを管理するためのツールであり、インストールして再起動する必要があります。
+ModemManager はモデムデバイスを管理するためのツールで、インストールして再起動する必要があります。
 
 ```bash
 sudo apt install modemmanager 
 sudo systemctl restart ModemManager 
 ```
 
-apt install コマンドは ModemManager パッケージをインストールするために使用され、systemctl restart は ModemManager サービスを再起動して、新しい設定が有効になるようにします。
+apt install コマンドで ModemManager パッケージをインストールし、systemctl restart で ModemManager サービスを再起動して、新しい設定を反映させます。
 
-**ステップ 4.** モジュール認識を確認する
-ModemManager が 5G モジュールを正しく認識できるかどうかを確認するために、mmcli -L コマンドを使用します。
+**ステップ 4.** モジュールの識別を確認する
+mmcli -L コマンドを使用して、ModemManager が 5G モジュールを正しく識別できるか確認します。
 
 ```bash
 mmcli -L 
 ```
 
-5G モジュールが認識されていれば、/org/freedesktop/ModemManager1/Modem/0 のような出力が表示され、検出されたモデムデバイスへのパスを示します。
+5G モジュールが認識されると、/org/freedesktop/ModemManager1/Modem/0 のような出力が表示され、検出されたモデムデバイスへのパスが示されます。
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_3.png"/>
 </div>
 
 **ステップ 5.** APN を設定する
-APN（Access Point Name）は、モバイルデバイスをネットワークに接続するために重要です。nmcli コマンドを使用してベアラープロファイルを作成します。China Mobile を例に、次のコマンドで設定ファイルを作成できます：
+APN（アクセスポイント名）は、モバイルデバイスをネットワークに接続するために重要です。nmcli コマンドを使用してベアラープロファイルを作成します。China Mobile を例に、以下のコマンドで設定ファイルを作成できます：
 
 ```bash
 sudo nmcli con add type gsm ifname "*" apn "CMNET" ipv4.method  auto 
 ```
 
-このコマンドは、新しい GSM（Global System for Mobile Communications）タイプの接続を追加し、APN を "CMNET" に指定し、IPv4 自動設定を使用します。
+このコマンドは、新しい GSM（移動体通信用グローバルシステム）タイプの接続を追加し、APN に "CMNET" を指定して、IPv4 の自動設定を使用します。
 
-**ステップ 6.** 接続を有効化する
-ベアラープロファイルを作成したら、接続を有効化する必要があります。
+**ステップ 6.** 接続を有効にする
+ベアラープロファイルを作成したら、接続を有効にする必要があります。
 
 ```bash
 sudo nmcli con up "gsm" 
 ```
 
-このコマンドは GSM 接続を有効化し、成功すると確認メッセージが表示されます。
+このコマンドは GSM 接続を有効にします。成功すると確認メッセージが表示されます。
 <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_4.png"/>
 </div>
 
-**ステップ 7.** モジュール認識を再確認する
-APN を設定した後もモジュールが認識されていることを確認するために、再度 mmcli -L コマンドを実行します。
+**ステップ 7.** モジュールの識別を再確認する
+mmcli -L コマンドを再度実行し、APN の設定後もモジュールが認識されていることを確認します。
 
 ```bash
 mmcli -L 
 ```
 
-**ステップ 8.** モジュールステータスを確認する
-最後に、`mmcli -m 0` コマンドを使用して、IP 割り当て、キャリア、ネットワーク接続状態など、モジュールに関する詳細情報を確認できます。
+**ステップ 8.** モジュールの状態を確認する
+最後に、mmcli -m 0 コマンドを使用して、IP アドレスの割り当て、通信事業者、ネットワーク接続状態など、モジュールの詳細情報を確認できます。
 
 ```bash
 mmcli -m 0 
 ```
 
-このコマンドは、メーカー、モデル、対応および現在使用中のネットワーク技術、デバイスステータス、接続中のネットワークオペレーターなど、5G モジュールに関する包括的な詳細情報を提供します。
+このコマンドは、メーカー、モデル、サポートされているネットワーク技術と現在のネットワーク技術、デバイスの状態、接続先のネットワーク事業者など、5G モジュールの包括的な情報を表示します。
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_5.png"/>
 </div>
 
-## Ethernet
+## イーサネット
 
-Robotics J501 は、1x 10GbE（ネイティブ）および 4x 1GbE（PCIe スイッチ経由）の RJ45 ポートを備えています。10GbE ポートは TI TQSPH-10G PHY を搭載し、10/5/2.5/1/0.1 GbE の 5 つの速度をサポートします。1GbE ポートは 10/100/1000M の速度をサポートします。
+Robotics J501 は、10GbE（ネイティブ）RJ45 ポートを 1 基、1GbE（PCIe スイッチ経由）RJ45 ポートを 4 基備えています。10GbE ポートには TI TQSPH-10G PHY が搭載され、10/5/2.5/1/0.1 GbE の 5 つの速度に対応しています。1GbE ポートは 10/100/1000M の速度に対応しています。
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/eth_1.png"/>
 </div>
 
-**ポートごとの LED インジケータ：**
+**各ポートの LED インジケーター：**
 
 - **緑色 LED：** 10G/5G/2.5G/1000M リンク時に点灯
-- **黄色 LED：** ネットワークアクティビティ時に点滅
+- **黄色 LED：** ネットワーク通信時に点滅
 
-Ethernet ポートの速度をテストするには、次のように `iperf3` を使用します：
+イーサネットポートの速度をテストするには、次のように `iperf3` を使用します：
 
 ```bash
 iperf3 -c <server_ip> -B <bind_ip>
@@ -631,7 +631,7 @@ iperf3 -c <server_ip> -B <bind_ip>
 
 :::info
 `<server_ip>` は iperf3 サーバーの IP アドレスです。クライアントはこのサーバーに接続して帯域幅テストを実行します。
-`<bind_ip>` は、テストトラフィックの送信元として使用するローカル IP アドレスをバインドします。
+`<bind_ip>` は、指定したローカル IP アドレスをテストトラフィックの送信元としてバインドします。
 :::
 
 <div align="center">
@@ -642,17 +642,17 @@ iperf3 -c <server_ip> -B <bind_ip>
 
 J501 には複数のステータス LED が搭載されています：
 
-- **PWR LED：** 電源ステータス（緑）
-- **ACT LED：** システムアクティビティ（黄）
-- **USR LED：** GPIO 制御経由
+- **PWR LED：** 電源状態（緑色）
+- **ACT LED：** システムの動作状態（黄色）
+- **USR LED：** GPIO による制御
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/led_1.png"/>
 </div>
 
-### 使用手順
+### 使用方法
 
-以下では、USER LED を緑、赤、青に制御する方法を示します。
+以下では、USER LED を緑色、赤色、または青色に制御する方法を示します。
 
 ```bash
 #change to red
@@ -668,7 +668,7 @@ echo 0 | sudo tee /sys/class/leds/on-board:blue/brightness
 
 ```
 
-LED 制御の効果は、以下の図のとおりです：
+LED の制御結果を以下の図に示します：
 
 <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/led_test.png"/>
@@ -676,7 +676,7 @@ LED 制御の効果は、以下の図のとおりです：
 
 ## USB
 
-Robotics J501 は、4x USB 3.2 Type-A ポート（内部 USB 3.1 Gen1 ハブ経由で、高速周辺機器、ストレージデバイス、カメラなどの接続に最大 5Gbps のデータレートをサポート）と、1x USB 2.0 Type-C デバッグポート（シリアルコンソールとして機能し、システムログへのアクセス、ブート問題のデバッグ、ファームウェア更新の実行に使用）を提供します。
+Robotics J501 は、USB 3.2 Type-A ポートを 4 基（内部 USB 3.1 Gen1 ハブ経由で、高速周辺機器、ストレージデバイス、カメラの接続に最大 5Gbps のデータ転送速度をサポート）と、USB 2.0 Type-C デバッグポートを 1 基（システムログへのアクセス、起動時の問題のデバッグ、ファームウェア更新を行うためのシリアルコンソールとして機能）備えています。
 
 ### USB-A 速度テスト
 
@@ -686,7 +686,7 @@ USB デバイスの速度をテストするスクリプトを作成します：
 vim test_usb.sh
 ```
 
-次の内容を貼り付けます：
+以下の内容を貼り付けます：
 <details>
 <summary> test_usb.sh </summary>
 ```bash
@@ -749,13 +749,13 @@ sudo chmod +x test_usb.sh
 
 ### USB 2.0 Type-C ポート
 
-このシリアルポートを USB-C データケーブル経由で使用することで、PC 側で入出力のデバッグ情報をモニタリングできます。
+このシリアルポートを USB-C データケーブルで接続すると、PC 側で入出力のデバッグ情報を監視できます。
 
 <div align="center">
   <img width="300" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/usb_debug.png"/>
 </div>
 
-**ステップ 1.** シリアルポートツールを開きます（ここでは例として MobaXterm ツールを使用します）。新しいセッションを作成します。
+**ステップ 1.** シリアルポートツールを開き（ここでは MobaXterm を例として使用します）、新しいセッションを作成します。
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/1.png"/>
@@ -781,12 +781,12 @@ sudo chmod +x test_usb.sh
 
 ## ファン
 
-Robotics J501 には、Jetson モジュールおよびキャリアボード上のコンポーネントを冷却するために設計された 2 つの 4 ピン PWM ファンコネクタが用意されています：
+Robotics J501 は、Jetson モジュールとキャリアボードのコンポーネントを冷却するための 4 ピン PWM ファンコネクタを 2 つ備えています：
 
-- **12V ファン**：2.54 mm コネクタ、最大 1.5A、高性能冷却に最適
-- **5V ファン**：1.25 mm JST コネクタ、最大 1.5A、低消費電力かつ静音冷却に最適
+- **12V ファン**：2.54 mm コネクタ、最大 1.5A、高性能な冷却に適しています
+- **5V ファン**：1.25 mm JST コネクタ、最大 1.5A、低消費電力で静音性の高い冷却に最適です
 
-PWM 制御により、システム温度に基づいてファン速度を動的かつ精密に調整でき、効率的な冷却を実現しつつ、ノイズと消費電力を最小限に抑えることができます。
+PWM 制御により、システム温度に応じてファン速度を動的かつ正確に調整でき、騒音と消費電力を抑えながら効率的に冷却できます。
 
 **12V ファンのピン配置：**
 
@@ -796,7 +796,7 @@ PWM 制御により、システム温度に基づいてファン速度を動的�
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/fan_12v_pinout.png"/>
 </div>
 
-### 使用手順
+### 使用方法
 
 **手動 PWM 制御：**
 
@@ -811,10 +811,10 @@ echo 200 > /sys/bus/platform/devices/pwm-fan/hwmon/hwmon1/pwm1
 </div>
 
 :::note
-デフォルトのサーマルポリシーは `/etc/nvpmodel.conf` に事前設定されています。カスタムプロファイルについては、[NVIDIA Jetson Linux Developer Guide](https://docs.nvidia.com/jetson/archives/r35.4.1/DeveloperGuide/text/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html?highlight=fan#fan-profile-control) を参照してください。
+デフォルトの温度管理ポリシーは `/etc/nvpmodel.conf` にあらかじめ設定されています。カスタムプロファイルについては、[NVIDIA Jetson Linux 開発者ガイド](https://docs.nvidia.com/jetson/archives/r35.4.1/DeveloperGuide/text/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html?highlight=fan#fan-profile-control)を参照してください。
 :::
 
-さらに、`jtop` ツールを使用してファン速度を手動で設定することもできます。
+また、`jtop` ツールを使用してファン速度を手動で設定することもできます。
 
 ターミナルで次のコマンドを入力して **jtop** をインストールできます。
 
@@ -824,13 +824,13 @@ sudo apt install python3-pip -y
 sudo pip3 install jetson-stats
 ```
 
-その後、reComputer Mini を再起動します：
+次に、reComputer Mini を再起動します：
 
 ```bash
 sudo reboot
 ```
 
-**jtop** をインストールしたら、ターミナルで起動できます：
+**jtop** をインストールした後、ターミナルで起動できます：
 
 ```bash
 jtop
@@ -842,9 +842,9 @@ jtop
 
 ## CAN
 
-reComputer Robotics J501 は、4 つの独立した CAN インターフェース（CAN 0、CAN 1、CAN 2、CAN 3）を備えており、これらは DI/DO インターフェースと J25 2x10P コネクタを共有します。これらのインターフェースは Classic CAN と CAN FD の両方の通信プロトコルをサポートし、高い耐ノイズ性能とリアルタイムデータ伝送機能を備えているため、自動車エレクトロニクス、産業オートメーション、ロボティクスなどの産業用制御シナリオに適しています。
+reComputer Robotics J501 は、4 つの独立した CAN インターフェース（CAN 0、CAN 1、CAN 2、CAN 3）を備えており、DI/DO インターフェースと J25 2x10P コネクタを共有します。これらのインターフェースは Classic CAN と CAN FD の両方の通信プロトコルに対応し、高い耐干渉性能とリアルタイムのデータ伝送を備えているため、車載電子機器、産業オートメーション、ロボット工学などの産業制御用途に適しています。
 
-### 使用手順
+### 使用方法
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_hw_1.png"/>
@@ -853,24 +853,24 @@ reComputer Robotics J501 は、4 つの独立した CAN インターフェース
 
 ### CAN 通信
 
-このセクションでは、Jetson 上で CAN0↔CAN1 および CAN2↔CAN3 を接続し、Classic CAN モードと CAN‑FD モードの両方で、それぞれのペア間でデータを送受信する方法を示します。
+このセクションでは、Jetson 上で CAN0↔CAN1 と CAN2↔CAN3 を接続し、Classic CAN モードと CAN‑FD モードの両方で各ペア間のデータを送受信する方法を示します。
 
-| チャンネル名 | インターフェース種別 | ピン名 | GPIO チップ | GPIO 番号 | 終端抵抗制御 |
+| チャンネル名 | インターフェースの種類 | ピン名 | GPIO チップ | GPIO 番号 | 終端抵抗の制御 |
 |--------------|----------------|----------|-----------|-------------|------------------------------|
-| CAN0         | ネイティブ     | CAN0_120R_EN | gpiochip2 | 9        | gpiochip2 line9              |
-| CAN1         | ネイティブ     | CAN1_120R_EN | gpiochip2 | 8        | gpiochip2 line8              |
-| CAN2         | SPI-to-CAN     | CAN2_120R_EN | gpiochip2 | 10       | gpiochip2 line10             |
-| CAN3         | SPI-to-CAN     | CAN3_120R_EN | gpiochip2 | 12       | gpiochip2 line12             |
+| CAN0         | ネイティブ         | CAN0_120R_EN | gpiochip2 | 9        | gpiochip2 line9              |
+| CAN1         | ネイティブ         | CAN1_120R_EN | gpiochip2 | 8        | gpiochip2 line8              |
+| CAN2         | SPI-CAN 変換     | CAN2_120R_EN | gpiochip2 | 10       | gpiochip2 line10             |
+| CAN3         | SPI-CAN 変換     | CAN3_120R_EN | gpiochip2 | 12       | gpiochip2 line12             |
 
-4 つの CAN チャンネル用の 120 Ω 終端抵抗は、`gpiochip2` 上の対応する GPIO ラインによって制御されます。制御信号はアクティブ Low であり、ラインを `0` に設定すると終端抵抗が接続され、`1` に設定すると終端抵抗が切断されます。
+4 つの CAN チャンネルの 120 Ω 終端抵抗は、`gpiochip2` の対応する GPIO ラインによって制御されます。制御信号はアクティブローです。ラインを `0` に設定すると終端抵抗が接続され、`1` に設定すると切断されます。
 
-次のコマンドを入力して GPIO ラインを表示します：
+GPIO ラインを表示するには、次のコマンドを入力します：
 
 ```bash
 gpioinfo gpiochip2
 ```
 
-次のコマンドを使用して終端抵抗を接続します：
+終端抵抗を接続するには、次のコマンドを使用します：
 
 ```bash
 sudo gpioset --mode=wait gpiochip2 9=0  # CAN0
@@ -879,7 +879,7 @@ sudo gpioset --mode=wait gpiochip2 10=0 # CAN2
 sudo gpioset --mode=wait gpiochip2 12=0 # CAN3
 ```
 
-次のコマンドを使用して終端抵抗を切断します：
+終端抵抗を切断するには、次のコマンドを使用します：
 
 ```bash
 sudo gpioset --mode=wait gpiochip2 9=1  # CAN0
@@ -890,28 +890,28 @@ sudo gpioset --mode=wait gpiochip2 12=1 # CAN3
 
 #### Classic CAN モード
 
-以下のスクリプトは、CAN0/CAN1 および CAN2/CAN3 間のループバック通信テストを実装しており、終端抵抗の有効化、ビットレートの設定、双方向データ送信を含みます。
+次のスクリプトは、終端抵抗の有効化、ビットレートの設定、双方向のデータ送信を含む、CAN0/CAN1 間および CAN2/CAN3 間のループバック通信テストを実行します。
 
 <div align="center">
   <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_hw_2.png"/>
 </div>
 
-配線図は次のとおりです：
+配線図を以下に示します：
 
-| From | To |
+| 接続元 | 接続先 |
 | --- | --- |
 | CAN0_H | CAN1_H |
 | CAN0_L | CAN1_L |
 | CAN2_H | CAN3_H |
 | CAN2_L | CAN3_L |
 
-配線図は次のとおりです：
+配線図を以下に示します：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/CAN-connect.png"/>
 </div>
 
-標準モードで CAN0↔CAN1 および CAN2↔CAN3 間のデータ送受信をテストするために、`test_can.sh` を作成します：
+`test_can.sh` を作成し、標準モードで CAN0↔CAN1 および CAN2↔CAN3 間のデータ送受信をテストします：
 
 ```bash
 touch test_can.sh
@@ -1010,7 +1010,7 @@ wait
 </details>
 
 :::note
-CAN テストスクリプト内の PW は、ご自身の Jetson のパスワードに置き換えてください。
+CAN テストスクリプト内の PW を、ご自身の Jetson のパスワードに置き換えてください。
 :::
 
 **CAN0** と **CAN1** 間のデータ送受信が完了します：
@@ -1021,9 +1021,9 @@ CAN テストスクリプト内の PW は、ご自身の Jetson のパスワー�
 
 #### CAN-FD モード
 
-CAN FD は、より高いデータ伝送レートとより大きなデータフレーム長をサポートします。以下のスクリプトは CAN FD ループバックテストを実装します。
+CAN FD は、より高速なデータ転送速度と、より長いデータフレームに対応しています。以下のスクリプトは CAN FD のループバックテストを実行します。
 
-CAN-FD モードで **CAN0↔CAN1** および **CAN2↔CAN3** 間のデータ送受信をテストするために、`test_canfd.sh` を作成します：
+`test_canfd.sh` を作成し、CAN-FD モードで **CAN0↔CAN1** および **CAN2↔CAN3** 間のデータ送受信をテストします：
 
 ```bash
 touch test_canfd.sh
@@ -1125,7 +1125,7 @@ wait
 </details>
 
 :::note
-CAN テストスクリプト内の PW は、ご自身の Jetson のパスワードに置き換えてください。
+CAN テストスクリプト内の PW を、ご自身の Jetson のパスワードに置き換えてください。
 :::
 
 **CAN0↔CAN1** および **CAN2↔CAN3** 間のデータ送受信が完了します：
@@ -1136,7 +1136,7 @@ CAN テストスクリプト内の PW は、ご自身の Jetson のパスワー�
 
 ## DI/DO
 
-reComputer Robotics J501 の DI/DO インターフェースは、CAN インターフェースと共用で J25 2x10P コネクタ上に統合されています。4 チャンネルのデジタル入力と 4 チャンネルのデジタル出力をサポートし、安定した信号伝送と産業グレードの電圧適応を備えており、デジタルセンサ、リレーなどの周辺機器の接続に適しています。
+reComputer Robotics J501 の DI/DO インターフェースは J25 2x10P コネクタに統合されており、CAN インターフェースとコネクタを共有しています。4 チャンネルのデジタル入力と 4 チャンネルのデジタル出力に対応し、安定した信号伝送と産業用電圧への対応を特長としており、デジタルセンサー、リレー、その他の周辺機器の接続に適しています。
 
 <div align="center">
   <img width="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/di_do_test.png"/>
@@ -1144,50 +1144,50 @@ reComputer Robotics J501 の DI/DO インターフェースは、CAN インタ�
 
 ### ハードウェア接続
 
-#### デジタル入力（DI）チャネル
+#### デジタル入力（DI）チャンネル
 
-| チャネル名 | 電圧特性 | GPIO ラベル | ピン名 | GPIO チップ | GPIO 番号 |
+| チャンネル名 | 電圧特性 | GPIO ラベル | ピン名 | GPIO チップ | GPIO 番号 |
 |--------------|-------------------------|------------|----------|-----------|-------------|
-| DI_12V_1     | 12V 入力適応           | DI_1_GPIO17 | PP.04    | gpiochip0 | 96          |
-| DI_12V_2     | 12V 入力適応           | DI_1_GPIO18 | PQ.04    | gpiochip0 | 104         |
-| DI_12V_3     | 12V 入力適応           | DI_1_GPIO19 | PN.02    | gpiochip0 | 86          |
-| DI_12V_4     | 12V 入力適応           | DI_1_GPIO33 | PM.07    | gpiochip0 | 83          |
+| DI_12V_1     | 12V 入力対応      | DI_1_GPIO17 | PP.04    | gpiochip0 | 96          |
+| DI_12V_2     | 12V 入力対応      | DI_1_GPIO18 | PQ.04    | gpiochip0 | 104         |
+| DI_12V_3     | 12V 入力対応      | DI_1_GPIO19 | PN.02    | gpiochip0 | 86          |
+| DI_12V_4     | 12V 入力対応      | DI_1_GPIO33 | PM.07    | gpiochip0 | 83          |
 
-#### デジタル出力（DO）チャネル
+#### デジタル出力（DO）チャンネル
 
-| チャネル名 | 電圧特性 | GPIO ラベル | ピン名 | GPIO チップ | GPIO 番号 | 追加情報 |
+| チャンネル名 | 電圧特性 | GPIO ラベル | ピン名 | GPIO チップ | GPIO 番号 | 補足情報 |
 |--------------|-------------------------|------------|----------|-----------|-------------|-----------------|
-| DO_40V_1     | オープンドレイン出力；プルアップされていないときは約 0V（Low）、プルアップされているときは 12V（High） | DO_1_GPIO | PAA.04 | gpiochip1 | 4 | 対応番号：320 |
-| DO_40V_2     | オープンドレイン出力；プルアップされていないときは約 0V（Low）、プルアップされているときは 12V（High） | DO_2_GPIO | PAA.07 | gpiochip1 | 7 | 対応番号：323 |
-| DO_40V_3     | オープンドレイン出力；プルアップされていないときは約 0V（Low）、プルアップされているときは 12V（High） | DO_3_GPIO | PBB.01 | gpiochip1 | 9 | 対応番号：325 |
-| DO_40V_4     | オープンドレイン出力；プルアップされていないときは約 0V（Low）、プルアップされているときは 12V（High） | DO_4_GPIO | PBB.00 | gpiochip1 | 8 | 対応番号：324 |
+| DO_40V_1     | オープンドレイン出力：プルアップなしで約 0V（低）、プルアップ時に 12V（高） | DO_1_GPIO | PAA.04 | gpiochip1 | 4 | 対応番号：320 |
+| DO_40V_2     | オープンドレイン出力：プルアップなしで約 0V（低）、プルアップ時に 12V（高） | DO_2_GPIO | PAA.07 | gpiochip1 | 7 | 対応番号：323 |
+| DO_40V_3     | オープンドレイン出力：プルアップなしで約 0V（低）、プルアップ時に 12V（高） | DO_3_GPIO | PBB.01 | gpiochip1 | 9 | 対応番号：325 |
+| DO_40V_4     | オープンドレイン出力：プルアップなしで約 0V（低）、プルアップ時に 12V（高） | DO_4_GPIO | PBB.00 | gpiochip1 | 8 | 対応番号：324 |
 
-J25 コネクタ上の DI/DO インターフェースの主要なピン定義は次のとおりです（ピン番号は物理コネクタに対応します）：
+J25 コネクタの DI/DO インターフェースにおける主なピン定義は次のとおりです（ピン番号は実際のコネクタに対応しています）：
 
 | ピン番号 | 機能ラベル | 説明 |
 |------------|----------------|-------------|
-| 1          | DI_12V_1       | 12V デジタル入力チャネル 1 |
-| 3          | DI_12V_2       | 12V デジタル入力チャネル 2 |
-| 5          | DI_12V_3       | 12V デジタル入力チャネル 3 |
-| 7          | DI_12V_4       | 12V デジタル入力チャネル 4 |
-| 9          | GND_DI         | デジタル入力チャネル用 GND |
-| 2          | DO_40V_1       | 40V デジタル出力チャネル 1 |
-| 4          | DO_40V_2       | 40V デジタル出力チャネル 2 |
-| 6          | DO_40V_3       | 40V デジタル出力チャネル 3 |
-| 8          | DO_40V_4       | 40V デジタル出力チャネル 4 |
-| 10         | GND_DO         | デジタル出力チャネル用 GND |
+| 1          | DI_12V_1       | 12V デジタル入力チャンネル 1 |
+| 3          | DI_12V_2       | 12V デジタル入力チャンネル 2 |
+| 5          | DI_12V_3       | 12V デジタル入力チャンネル 3 |
+| 7          | DI_12V_4       | 12V デジタル入力チャンネル 4 |
+| 9          | GND_DI         | デジタル入力チャンネル用グラウンド |
+| 2          | DO_40V_1       | 40V デジタル出力チャンネル 1 |
+| 4          | DO_40V_2       | 40V デジタル出力チャンネル 2 |
+| 6          | DO_40V_3       | 40V デジタル出力チャンネル 3 |
+| 8          | DO_40V_4       | 40V デジタル出力チャンネル 4 |
+| 10         | GND_DO         | デジタル出力チャンネル用グラウンド |
 
 :::note
-完全なピン配置（CAN インターフェースを含む）については、誤接続を避けるために reComputer Robotics J501 のハードウェアドキュメントを参照してください。
+誤接続を避けるため、CAN インターフェースを含む完全なピン配置については、reComputer Robotics J501 のハードウェアドキュメントを参照してください。
 :::
 
-### 使用手順
+### 使用方法
 
 **デジタル出力（DO）の操作**
 
-DO インターフェースはオープンドレイン出力方式を採用しています。コマンドによって出力レベル（High/Low）を設定し、リレーや LED などの周辺機器を制御できます。
+DO インターフェースはオープンドレイン出力を採用しています。コマンドで出力レベル（高／低）を設定し、リレーや LED などの周辺機器を制御できます。
 
-DO チャンネルを有効化するには、次のコマンドを実行します（出力 12V、外部プルアップ抵抗および 12V 電源で駆動）:
+次のコマンドを実行して、DO チャネルを有効にします（12V を出力。外部プルアップ抵抗と 12V 電源から給電）：
 
 ```
 # Enable DO_40V_1 (gpiochip1 4)
@@ -1203,19 +1203,19 @@ sudo gpioset --mode=wait 1 9=1
 sudo gpioset --mode=wait 1 8=1
 ```
 
-DO を High に引き上げる前:
+DO をハイにプルアップする前：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/di_do_before.png"/>
 </div>
 
-DO を High に引き上げた後:
+DO をハイにプルアップした後：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/do_after.png"/>
 </div>
 
-DO チャンネルを無効化するには、次のコマンドを実行します（出力約 0V）:
+次のコマンドを実行して、DO チャネルを無効にします（出力は約 0V）：
 
 ```
 # Disable DO_40V_1 (gpiochip1 4)
@@ -1231,11 +1231,11 @@ sudo gpioset --mode=wait 1 9=0
 sudo gpioset --mode=wait 1 8=0
 ```
 
-**デジタル入力 (DI) の操作**
+**デジタル入力（DI）の操作**
 
-DI チャンネルの入力レベルを読み取り（戻り値 `1` = 高レベル、`0` = 低レベル）、周辺機器の状態を取得するには、`gpioget` コマンドを使用します。
+`gpioget` コマンドを使用して DI チャネルの入力レベルを読み取り（戻り値 `1` = ハイレベル、`0` = ローレベル）、周辺機器の状態を取得します。
 
-DI チャンネルレベルを読み取るコマンドは次のとおりです:
+DI チャネルのレベルを読み取るコマンドは次のとおりです：
 
 ```
 # Read DI_12V_1 (gpiochip0 96) status
@@ -1263,42 +1263,42 @@ gpioget gpiochip0 83
   <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/spi.png"/>
 </div>
 
-### 使用手順
+### 使用方法
 
-Dupont ケーブルを使用して、対象 SPI チャンネルのコアピンを接続します（ここでは /dev/spidev2.0 を例とします）:
-SPI2.0 の MOSI ピンをその MISO ピンに接続します（データのループバック送受信を実現）。
+デュポンワイヤを使用して、対象の SPI チャネルの主要ピンを接続します（/dev/spidev2.0 を例にします）：
+SPI2.0 の MOSI ピンを MISO ピンに接続します（データのループバック送受信を実現します）。
 
-配線図は次のとおりです:
+配線図は次のとおりです：
 <div align="center">
   <img width ="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/spi_conn_2.png"/>
 </div>
 
 :::note
-SPI を使用するには、上図のようにドライバーを使ってデバイスの側面カバーを取り外してください。
+SPI を使用するには、上図のようにドライバーでデバイスの側面カバーを取り外します。
 :::
 
-**ステップ 1: SPI カーネルモジュールのロード（前提条件）**
-SPI インターフェースを操作する前に、`spidev` カーネルモジュールがロードされていることを確認します（デフォルトのシステムでは事前にロードされている場合がありますが、手動で確認することを推奨します）:
+**ステップ 1：SPI カーネルモジュールの読み込み（前提条件）**
+SPI インターフェースを操作する前に、`spidev` カーネルモジュールが読み込まれていることを確認します（システムの初期設定で読み込まれている場合もありますが、手動での確認を推奨します）：
 
 ```bash
 sudo modprobe spidev
 ```
 
 :::note
-コマンド実行時にエラーメッセージが表示されなければ、モジュールは正常にロードされています。すでにロード済みの場合、コマンドは何も情報を返しませんが、これは正常な動作です。
+コマンドがエラー表示なしで実行された場合、モジュールは正常に読み込まれています。モジュールがすでに読み込まれている場合、コマンドは何も出力しませんが、これは正常な動作です。
 :::
 
-**ステップ 2: SPI デバイスノードの確認**
-ターミナルで次のコマンドを入力し、reComputer Robotics J501 の SPI インターフェースにマッピングされたデバイス名を確認します:
+**ステップ 2：SPI デバイスノードの確認**
+ターミナルで次のコマンドを入力し、reComputer Robotics J501 の SPI インターフェースに割り当てられたデバイス名を確認します：
 
 ```bash
 ls /dev/spidev*
 ```
 
-デバイスノードが表示されない場合は、`spidev` モジュールが正常にロードされていません。`sudo modprobe spidev` を再実行し、システムログを確認してトラブルシューティングを行ってください。
+デバイスノードが表示されない場合、`spidev` モジュールが正常に読み込まれていません。`sudo modprobe spidev` を再実行し、システムログを確認して問題を解決してください。
 
-**ステップ 3: SPI テストコードの取得とコンパイル**
-GitHub から `spidev-test` テストコードを取得し、コンパイルします:
+**ステップ 3：SPI テストコードの取得とコンパイル**
+GitHub から `spidev-test` テストコードを取得し、コンパイルします：
 
 ```bash
 git clone https://github.com/rm-hull/spidev-test
@@ -1306,76 +1306,76 @@ cd spidev-test
 gcc spidev_test.c -o spidev_test
 ```
 
-**ステップ 4: SPI テストプログラムの実行**
-ターミナルで次のコマンドを入力して SPI テストプログラムを実行します（`/dev/spidev2.0` を例とします）:
+**ステップ 4：SPI テストプログラムの実行**
+ターミナルで次のコマンドを入力し、SPI テストプログラムを実行します（`/dev/spidev2.0` を例にします）：
 
 ```bash
 sudo ./spidev_test -v -D /dev/spidev2.0 -s 100000
 ```
 
-**ステップ 5: テスト結果の確認**
-テストコマンドを実行した後、ターミナル上で SPI2.0 インターフェースのデータ送受信状況を確認できます。主な出力は次のとおりです:
+**ステップ 5：テスト結果の確認**
+テストコマンドを実行すると、ターミナルで SPI2.0 インターフェースのデータ送受信状態を確認できます。主な出力は次のとおりです：
 <div align="center">
   <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/spi_out.png"/>
 </div>
 
-> 重要な判定基準: TX（送信）データと RX（受信）データが一致していれば、SPI ループバックテストが成功し、SPI インターフェース機能が正常であることを示します。
+> 主な判定基準：TX（送信）データと RX（受信）データが一致していれば、SPI ループバックテストは成功し、SPI インターフェースは正常に動作しています。
 
 ## UART
 
-reComputer Robotics J501 には 2 つの独立した UART インターフェース（UART1 と UART2）が搭載されており、RS232、RS422、RS485 通信モードをサポートします。信号伝送が安定しており、周辺機器との高い互換性を備えています。
+reComputer Robotics J501 は、RS232、RS422、RS485 通信モードに対応する 2 つの独立した UART インターフェース（UART1 と UART2）を搭載し、安定した信号伝送と周辺機器との幅広い互換性を備えています。
 
 ### ハードウェア接続
 
-#### UART インターフェースチャンネル
+#### UART インターフェースチャネル
 
-| チャンネル名 | デバイスノード | 対応モード | デフォルトボーレート | GPIO 有効化コマンド | モード切り替え方法 |
+| チャネル名 | デバイスノード | 対応モード | デフォルトのボーレート | GPIO 有効化コマンド | モード切り替え方法 |
 |--------------|-------------|-----------------|-------------------|--------------------|-------------------|
-| UART1 (DB9-1) | /dev/ttyTHS1 | RS232, RS422, RS485 | RS232: 115200 bps; RS422/RS485: 9600 bps | `gpioset --mode=wait gpiochip0 2=0` | SW3 ディップスイッチ（8 ピン DIP） |
-| UART2 (DB9-2) | /dev/ttyTHS4 | RS232（デフォルト） | 115200 bps | `gpioset --mode=wait gpiochip2 15=0` | RS232 固定（切り替え不可） |
+| UART1 (DB9-1) | /dev/ttyTHS1 | RS232、RS422、RS485 | RS232: 115200 bps; RS422/RS485: 9600 bps | `gpioset --mode=wait gpiochip0 2=0` | SW3 DIP スイッチ（8 ピン DIP） |
+| UART2 (DB9-2) | /dev/ttyTHS4 | RS232（デフォルト） | 115200 bps | `gpioset --mode=wait gpiochip2 15=0` | RS232 固定（スイッチなし） |
 
-**ピン配置定義（DB9 コネクタ）**
+**ピン配置の定義（DB9 コネクタ）**
 
-各 DB9 ピンの機能は通信モードによって異なります。正確な配線のため、以下の表を参照してください（ピン番号は標準的な DB9 オスコネクタ仕様に従います）:
+各 DB9 ピンの機能は通信モードによって異なります。正しく配線するために、以下の表を参照してください（ピン番号は標準の DB9 オスコネクタの仕様に従います）：
 
-| DB9 ピン番号 | RS232 モード機能 | RS422 モード機能 | RS485 モード機能 |
+| DB9 ピン番号 | RS232 モードの機能 | RS422 モードの機能 | RS485 モードの機能 |
 |----------------|---------------------|---------------------|---------------------|
-| 1              | -                   | TXD- (Transmit Data-) | Data- (Differential Data-) |
-| 2              | RXD (Receive Data)  | TXD+ (Transmit Data+) | Data+ (Differential Data+) |
-| 3              | TXD (Transmit Data) | RXD+ (Receive Data+) | -                   |
-| 4              | -                   | RXD- (Receive Data-) | -                   |
-| 5              | GND (Ground)        | GND (Ground)        | GND (Ground)        |
+| 1              | -                   | TXD-（送信データ-） | Data-（差動データ-） |
+| 2              | RXD（受信データ）  | TXD+（送信データ+） | Data+（差動データ+） |
+| 3              | TXD（送信データ） | RXD+（受信データ+） | -                   |
+| 4              | -                   | RXD-（受信データ-） | -                   |
+| 5              | GND（グランド）        | GND（グランド）        | GND（グランド）        |
 | 6              | -                   | -                   | -                   |
-| 7              | RTS (Request to Send) | -                   | -                   |
-| 8              | CTS (Clear to Send) | -                   | -                   |
+| 7              | RTS（送信要求） | -                   | -                   |
+| 8              | CTS（送信許可） | -                   | -                   |
 | 9              | -                   | -                   | -                   |
 
-**モード設定（SW3 ディップスイッチ）**
+**モード設定（SW3 DIP スイッチ）**
 
-モード切り替えを SW3 ディップスイッチで行えるのは UART1（DB9-1）のみです（UART2 は RS232 固定）。スイッチは 8 ピン DIP タイプで、回路図上では MODE_0、MODE_1、MODE_2 として示されるコア設定ピンがあります。
+SW3 DIP スイッチによるモード切り替えに対応しているのは UART1（DB9-1）のみです（UART2 は RS232 に固定されています）。スイッチは 8 ピン DIP タイプで、主要な設定ピンは回路図上で MODE_0、MODE_1、MODE_2 と表記されています。
 
-インターフェースは次の図のようになっています:
+インターフェースを以下の図に示します：
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/Switch.png"/>
 </div>
 
 **設定ルール**
 
-| 動作モード | ディップスイッチの組み合わせ (MODE_2, MODE_1, MODE_0) | スイッチ状態の操作 |
+| 動作モード | DIP スイッチの組み合わせ（MODE_2、MODE_1、MODE_0） | スイッチの操作 |
 |--------------|------------------------------------------------|------------------------|
-| RS232        | 0 (OFF), 0 (OFF), 1 (ON)                       | MODE_0: ON に切り替え; MODE_1/MODE_2: OFF のまま |
-| RS422        | 0 (OFF), 0 (OFF), 0 (OFF) または 1 (ON), 0 (OFF), 0 (OFF) | MODE_0/MODE_1: OFF のまま; MODE_2: 任意（ON/OFF） |
-| RS485        | 0 (OFF), 1 (ON), 0 (OFF) または 1 (ON), 1 (ON), 0 (OFF) | MODE_1: ON に切り替え; MODE_0/MODE_2: 任意（ON/OFF） |
+| RS232        | 0（オフ）、0（オフ）、1（オン）                       | MODE_0：オンに切り替え、MODE_1/MODE_2：オフのまま |
+| RS422        | 0（オフ）、0（オフ）、0（オフ）または 1（オン）、0（オフ）、0（オフ） | MODE_0/MODE_1：オフのまま、MODE_2：任意（オン/オフ） |
+| RS485        | 0（オフ）、1（オン）、0（オフ）または 1（オン）、1（オン）、0（オフ） | MODE_1：オンに切り替え、MODE_0/MODE_2：任意（オン/オフ） |
 
 :::note
-ハードウェア接続が完了したら、ターミナルソフトウェア（例: CuteCom）を使用して UART 通信機能をテストします。CuteCom がインストールされていない場合は、`sudo apt-get install cutecom` を実行してインストールしてください。UART チャンネルが GPIO コマンドによって有効化されていることを確認してください。
+ハードウェアの接続が完了したら、ターミナルソフトウェア（CuteCom など）を使用して UART 通信機能をテストします。CuteCom がインストールされていない場合は、`sudo apt-get install cutecom` を実行してインストールしてください。GPIO コマンドで UART チャネルが有効になっていることを確認してください。
 :::
 
-### 使用手順
+### 使用方法
 
 **GPIO 有効化コマンド**
 
-接続前に、ターミナルで GPIO 有効化コマンドを実行し、対応する UART チャンネルを有効にします:
+接続する前に、ターミナルで GPIO 有効化コマンドを実行し、対応する UART チャネルを有効にします：
 
 ```bash
 # Enable UART1 (ttyTHS1)
@@ -1385,35 +1385,35 @@ sudo gpioset --mode=wait gpiochip0 2=0
 sudo gpioset --mode=wait gpiochip2 15=0
 ```
 
-#### RS232 モードテスト
+#### RS232 モードのテスト
 
-ここでは USB–RS232 アダプタを使用してインターフェースをテストできます。テストには [UGREEN USB to RS232 Adapter](https://www.amazon.com/UGREEN-Converter-Adapter-Chipset-Windows/dp/B00QUZY4UG?th=1) を使用しました。
+USB-RS232 アダプターを使用してインターフェースをテストできます。このテストでは [UGREEN USB-RS232 アダプター](https://www.amazon.com/UGREEN-Converter-Adapter-Chipset-Windows/dp/B00QUZY4UG?th=1)を使用しました。
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_1.png"/>
 </div>
 
-配線図は次のとおりです:
+配線図を以下に示します：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/232-PC.png"/>
 </div>
 
-**ステップ 1: CuteCom の起動**
-`sudo cutecom` を実行して CuteCom ターミナルソフトウェアを起動します。
+**ステップ 1：CuteCom の起動**
+`sudo cutecom` を実行して、CuteCom ターミナルソフトウェアを起動します。
 
-**ステップ 2: シリアルポートパラメータの設定**
-シリアルポートを次のパラメータで設定します:
+**ステップ 2：シリアルポートのパラメーター設定**
+シリアルポートに次のパラメーターを設定します：
 
-- Device: `/dev/ttyTHS1`（UART1）または `/dev/ttyTHS4`（UART2）
-- Baud Rate: 115200 bps
-- Data Bits: 8, Parity: None, Stop Bits: 1, Flow Control: None
+- デバイス：`/dev/ttyTHS1`（UART1）または `/dev/ttyTHS4`（UART2）
+- ボーレート：115200 bps
+- データビット：8、パリティ：なし、ストップビット：1、フロー制御：なし
 
-**ステップ 3: シリアルポートを開く**
+**ステップ 3：シリアルポートを開く**
 "Open Device" をクリックしてシリアルポートを開きます。
 
-**ステップ 4: テストデータの送信**
-テストデータ（例: "232 test from jetson"）を送信し、周辺機器側でのデータ受信を確認します。
+**ステップ 4：テストデータの送信**
+テストデータ（例：「Jetson からの 232 テスト」）を送信し、周辺機器でデータを受信したことを確認します。
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_2.png"/>
@@ -1422,61 +1422,61 @@ sudo gpioset --mode=wait gpiochip2 15=0
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_3.png"/>
 </div>
 
-#### RS485 モードテスト
+#### RS485 モードのテスト
 
-ここでは USB–RS485 アダプタを使用してインターフェースをテストできます。テストには [DTech USB to RS485 Adapter](https://www.amazon.com/Adapter-Serial-Terminal-Ferrite-Windows/dp/B08SM5MX8K) を使用しました。
+USB-RS485 アダプターを使用してインターフェースをテストできます。このテストでは [DTech USB-RS485 アダプター](https://www.amazon.com/Adapter-Serial-Terminal-Ferrite-Windows/dp/B08SM5MX8K)を使用しました。
 
-配線図は次のとおりです:
+配線図を以下に示します：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/422-485.png"/>
 </div>
 
-**ステップ 1: CuteCom の起動**
-`sudo cutecom` を実行して CuteCom ターミナルソフトウェアを起動します。
+**ステップ 1：CuteCom の起動**
+`sudo cutecom` を実行して、CuteCom ターミナルソフトウェアを起動します。
 
-**ステップ 2: シリアルポートパラメータの設定**
-シリアルポートを次のパラメータで設定します:
+**ステップ 2：シリアルポートのパラメーター設定**
+シリアルポートに次のパラメーターを設定します：
 
-- Device: `/dev/ttyTHS1`
-- Baud Rate: 9600 bps
-- Data Bits: 8, Parity: None, Stop Bits: 1, Flow Control: None
+- デバイス：`/dev/ttyTHS1`
+- ボーレート：9600 bps
+- データビット：8、パリティ：なし、ストップビット：1、フロー制御：なし
 
-**ステップ 3: シリアルポートを開く**
+**ステップ 3：シリアルポートを開く**
 "Open Device" をクリックしてシリアルポートを開きます。
 
-**ステップ 4: テストデータの送信**
-テストデータ（例: "485 test from jetson"）を送信し、周辺機器側でのデータ受信を確認します。
+**ステップ 4：テストデータの送信**
+テストデータ（例：「Jetson からの 485 テスト」）を送信し、周辺機器でデータを受信したことを確認します。
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs485_1.png"/>
 </div>
 
-#### RS422 モードテスト
+#### RS422 モードのテスト
 
-ここでは USB–RS422 アダプタを使用してインターフェースをテストできます。テストには [DTech USB to RS485 Adapter](https://www.amazon.com/Adapter-Serial-Terminal-Ferrite-Windows/dp/B08SM5MX8K) を使用しました。
+USB-RS422 アダプターを使用してインターフェースをテストできます。このテストでは [DTech USB-RS485 アダプター](https://www.amazon.com/Adapter-Serial-Terminal-Ferrite-Windows/dp/B08SM5MX8K)を使用しました。
 
-配線図は以下のとおりです：
+配線図を以下に示します：
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/422-485.png"/>
 </div>
 
-**ステップ 1: CuteCom を起動する**
-CuteCom ターミナルソフトウェアを起動するには、`sudo cutecom` を実行します。
+**ステップ 1：CuteCom を起動する**
+`sudo cutecom` を実行して、ターミナルソフトウェアの CuteCom を起動します。
 
-**ステップ 2: シリアルポートパラメータを設定する**
-シリアルポートを次のパラメータで設定します：
+**ステップ 2：シリアルポートのパラメータを設定する**
+シリアルポートを以下のパラメータで設定します：
 
-- デバイス: `/dev/ttyTHS1`
-- ボーレート: 9600 bps
-- データビット: 8、パリティ: なし、ストップビット: 1、フロー制御: なし
+- デバイス：`/dev/ttyTHS1`
+- ボーレート：9600 bps
+- データビット：8、パリティ：なし、ストップビット：1、フロー制御：なし
 
-**ステップ 3: シリアルポートを開く**
-「Open Device」をクリックしてシリアルポートを開きます。
+**ステップ 3：シリアルポートを開く**
+"Open Device" をクリックしてシリアルポートを開きます。
 
-**ステップ 4: テストデータを送信する**
-テストデータ（例: 「422 test from jetson」）を送信し、周辺機器からのデータ受信を確認します。
+**ステップ 4：テストデータを送信する**
+テストデータ（例：「Jetson からの 422 テスト」）を送信し、周辺機器からのデータ受信を確認します。
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs422.png"/>
@@ -1484,36 +1484,36 @@ CuteCom ターミナルソフトウェアを起動するには、`sudo cutecom` 
 
 ## RTC
 
-reComputer Robotics J501 には、バッテリーバックアップ付きのハードウェア RTC が搭載されており、正確な時刻管理が可能です。RTC にバックアップ電源を供給する方法は 2 つあります：
+reComputer Robotics J501 には、正確な時刻を維持するためのバッテリーバックアップ付きハードウェア RTC が搭載されています。RTC にバックアップ電源を供給する方法は 2 つあります：
 
 1. CR1220 コイン電池ホルダー（J14）を使用する
-2. 外部電源接続用の RTC 2 ピンヘッダー - J4 を使用する
+2. RTC 2 ピンヘッダー（J4）を使用して外部電源を接続する
 
 ### ハードウェア接続
 
-**方法 1: CR1220 コイン電池ホルダーを使用する**
+**方法 1：CR1220 コイン電池ホルダーを使用する**
 
-下図のように、3V CR1220 コイン電池をボード上の RTC ソケットに接続します。電池のプラス（+）側が上向きになっていることを確認してください。
+以下に示すように、3V CR1220 コイン電池をボード上の RTC ソケットに接続します。電池のプラス（+）側が上を向いていることを確認してください。
 
 <div align="center">
   <img width="300" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_0.png"/>
 </div>
 
-**方法 2: RTC 2 ピンヘッダーを使用する**
+**方法 2：RTC 2 ピンヘッダーを使用する**
 
-RTC 2 ピンヘッダーは、RTC に外部電源を接続するための代替手段を提供します。
+RTC 2 ピンヘッダーを使用して、RTC に外部電源を接続することもできます。
 
 <div align="center">
   <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_2pin_pinout.png"/>
 </div>
 
-### 使用手順
+### 使用方法
 
-**ステップ 1.** 上述のいずれかの方法で RTC バッテリーを接続します。
+**ステップ 1.** 上記の方法で RTC バッテリーを接続します。
 
 **ステップ 2.** reComputer Robotics J501 の電源を入れます。
 
-**ステップ 3.** Ubuntu デスクトップで、右上のドロップダウンメニューをクリックし、`Settings > Date & Time` に移動して、Ethernet ケーブルでネットワークに接続し、**Automatic Date & Time** を選択して日付と時刻を自動取得します。
+**ステップ 3.** Ubuntu デスクトップの右上にあるドロップダウンメニューをクリックし、`Settings > Date & Time` に移動します。Ethernet ケーブルでネットワークに接続し、**Automatic Date & Time** を選択して日付と時刻を自動的に取得します。
 
 <div align="center">
   <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_1.png"/>
@@ -1529,22 +1529,22 @@ Ethernet 経由でインターネットに接続していない場合は、こ�
 cat /sys/devices/platform/bpmp/bpmp\:i2c/i2c-4/4-003c/nvvrs-pseq-rtc/rtc/rtc0/time
 ```
 
-**ステップ 5.** ネットワーク接続を切断してデバイスを再起動します。システムは電源が切れても時刻が保持され、正常に動作していることがわかります。
+**ステップ 5.** ネットワーク接続を切断し、デバイスを再起動します。電源が切れてもシステム時刻が正常に維持されていることを確認できます。
 <div align="center">
   <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_2.png"/>
 </div>
 
 ## ディスプレイ
 
-Robotics J501 は、高解像度ディスプレイ出力用の HDMI を備えています。
+Robotics J501 には、高解像度の映像出力用に HDMI が搭載されています。
 
 ## 拡張ポート
 
-Robotics J501 キャリアボードには、GMSL 拡張ボード用のカメラ拡張ヘッダーが搭載されています。最大 4 台の GMSL カメラを同時に接続して動作させることができます。
+Robotics J501 キャリアボードには、GMSL 拡張ボード用のカメラ拡張ヘッダーが搭載されています。4 台の GMSL カメラを同時に接続して動作させることができます。
 
 ### ハードウェア接続
 
-以下は、Robotics J501 キャリアボードの GMSL カメラ拡張ボード接続スロットです（事前に拡張ボードを用意しておく必要があります）:
+以下は Robotics J501 キャリアボードの GMSL カメラ拡張ボード接続スロットです（拡張ボードを事前に用意する必要があります）：
 
 <div style={{display: 'flex', justifyContent: 'center', gap: '20px'}}>
   <div>
@@ -1555,7 +1555,7 @@ Robotics J501 キャリアボードには、GMSL 拡張ボード用のカメラ�
   </div>
 </div>
 
-以下は、すでにサポートしている GMSL カメラモデルです：
+現在サポートされている GMSL カメラのモデルは以下のとおりです：
 
 - [SG3S-ISX031C-GMSL2F](https://www.seeedstudio.com/SG3S-ISX031C-GMSL2F-p-6245.html)
 - SG2-AR0233C-5200-G2A
@@ -1563,10 +1563,10 @@ Robotics J501 キャリアボードには、GMSL 拡張ボード用のカメラ�
 - SG8S-AR0820C-5300-G2A
 - [Orbbec Gemini 335Lg](https://www.seeedstudio.com/Orbbec-Gemini-335LG-3D-Camera-p-6541.html)
 
-### 使用手順
+### 使用方法
 
 :::note
-GMSL 機能を有効にする前に、GMSL 拡張ボードドライバを含む JetPack バージョンをインストールしていることを確認してください。
+GMSL 機能を有効にする前に、GMSL 拡張ボードのドライバーを含むバージョンの JetPack がインストールされていることを確認してください。
 :::
 
 ### Jetson IO ファイルを設定する
@@ -1592,24 +1592,24 @@ sudo /opt/nvidia/jetson-io/jetson-io.py
 </div>
 
 :::note
-オーバーレイファイルは全部で 3 つあり、それぞれ Seeed GMSL 1X4 3G、Seeed GMSL 1X4 6G、Seeed GMSL 1X4、および Orbbec Gemini 335Lg です。これらはそれぞれ、SG3S の 3G カメラ、SG2 および SG8S の 6G カメラ、そして Orbbec のカメラに対応しています。図 3 に示すように、お使いのカメラのモデルに応じて io ファイルを設定してください。
+オーバーレイファイルは全部で 3 つあり、Seeed GMSL 1X4 3G、Seeed GMSL 1X4 6G、Seeed GMSL 1X4、Orbbec Gemini 335Lg です。これらはそれぞれ SG3S の 3G カメラ、SG2 および SG8S の 6G カメラ、Orbbec のカメラに対応しています。図 3 に示すように、お使いのカメラのモデルに応じて IO ファイルを設定してください。
 :::
 
-**ステップ 2.** ビデオインターフェース設定ツールをインストールします。
+**ステップ 2.** 映像インターフェース設定ツールをインストールします。
 
 ```bash
 sudo apt update
 sudo apt install v4l-utils wmctrl
 ```
 <!-- 
-### Use the camera of Gemini 335Lg
+### Gemini 335Lg のカメラを使用する
 
-The first time you turn it on, you might need to update the firmware.
+初めて電源を入れる際は、ファームウェアの更新が必要になる場合があります。
 <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/update.png"/>
 </div>
 
-Opening the data stream, you can view the video from the camera.
+データストリームを開くと、カメラの映像を確認できます。
 <div align="center">
   <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/g_camera.png"/>
 </div> -->
@@ -1619,7 +1619,7 @@ Opening the data stream, you can view the video from the camera.
 **ステップ 1.** フレーム同期モードを設定します（デフォルトでは有効になっていません！）。
 
 :::info
-ここでは、異なるモデルおよび解像度のカメラを設定する方法を示します。
+ここでは、異なるモデルと解像度のカメラを設定する方法を説明します。
 :::
 
 ```bash
@@ -1632,9 +1632,9 @@ v4l2-ctl -V --set-fmt-video=width=1920,height=1536 -c sensor_mode=0 -d /dev/vide
 ```
 
 :::note
-`trig_mode = 1` はフレーム同期を有効にし、`trig_mode = 0` はフレーム同期を無効にします。デフォルト設定はフレーム同期を無効にすることです。
+`trig_mode = 1` はフレーム同期を有効にし、`trig_mode = 0` はフレーム同期を無効にします。デフォルトではフレーム同期は無効です。
 
-`--set-fmt-video` は、接続されているカメラに基づいて選択された解像度に従います。現在、3 つの sensor_mode オプションがあり、それぞれ異なる解像度に対応しています。
+`--set-fmt-video` には、接続するカメラに応じて選択した解像度を指定します。現在、sensor_mode には 3 つの選択肢があり、それぞれ異なる解像度に対応しています。
 
 - sensor_mode=0 -------> YUYV8_1X16/1920x1536
 - sensor_mode=1 -------> YUYV8_1X16/1920x1080
@@ -1683,16 +1683,16 @@ gst-launch-1.0 \
 - [reComputer Robotics J501 キャリアボード回路図](https://files.seeedstudio.com/wiki/recomputer_robotic_j501/reComputer%20Robotics%20J501%20Main%20Board%20for%20Jetson%20AGX%20Orin_V1.0_SCH_2512161.pdf)
 - [reComputer Robotics J501 キャリアボードデータシート](https://files.seeedstudio.com/wiki/recomputer_robotic_j501/reComputer_robotics_J501_datasheet.pdf)
 - [Seeed NVIDIA Jetson 製品カタログ](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed_NVIDIA_Jetson_Catalog_in_Robotics_and_Edge_AI.pdf)
-- [Nvidia Jetson 比較](https://www.seeedstudio.com/blog/nvidia-jetson-comparison-nano-tx2-nx-xavier-nx-agx-orin/)
-- [Seeed Nvidia Jetson 導入事例](https://www.seeedstudio.com/blog/wp-content/uploads/2023/07/Seeed_NVIDIA_Jetson_Success_Cases_and_Examples.pdf)
-- [Seeed Jetson ワンページ資料](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-Jetson-one-pager.pdf)
+- [Nvidia Jetson の比較](https://www.seeedstudio.com/blog/nvidia-jetson-comparison-nano-tx2-nx-xavier-nx-agx-orin/)
+- [Seeed Nvidia Jetson の導入事例](https://www.seeedstudio.com/blog/wp-content/uploads/2023/07/Seeed_NVIDIA_Jetson_Success_Cases_and_Examples.pdf)
+- [Seeed Jetson 製品概要](https://files.seeedstudio.com/wiki/Seeed_Jetson/Seeed-Jetson-one-pager.pdf)
 - [Seeed の L4T ソースコード](https://github.com/Seeed-Studio/Linux_for_Tegra)
 
-<!-- - [reComputer Robotics 3D file](https://files.seeedstudio.com/products/NVIDIA-Jetson/recomputer_robotics_j401.stp) -->
-<!-- - [Mechanical Document-reComputer Robotics PCBA](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Robotics_PCBA.dxf) -->
-## 技術サポート & 製品ディスカッション
+<!-- - [reComputer Robotics 3D ファイル](https://files.seeedstudio.com/products/NVIDIA-Jetson/recomputer_robotics_j401.stp) -->
+<!-- - [機構図面-reComputer Robotics PCBA](https://files.seeedstudio.com/products/NVIDIA-Jetson/Mechanical_reComputer_Robotics_PCBA.dxf) -->
+## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートをご用意しています。お好みやニーズに応じて選べる複数のコミュニケーションチャネルを提供しています。
+弊社製品をお選びいただきありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

@@ -1,5 +1,5 @@
 ---
-description: 24GHz mmWave Human Fall Detection
+description: "MR24FDB1 24 GHz Infineon Doppler mmWave UART radar module for privacy-preserving human fall detection and motion alerts."
 title: 24GHz mmWave Human Fall Detection
 keywords:
   - mmWave_radar_sensor

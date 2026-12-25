@@ -13,11 +13,11 @@ image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_st
 translation:
   skip: [zh-CN]
 last_update:
-  date: 11/19/2026
+  date: 12/22/2026
   author: liujunjie
 createdAt: '2026-11-14'
 url: https://wiki.seeedstudio.com/rebot_t701_ht_getting_started/
-updatedAt: '2026-11-23'
+updatedAt: '2026-12-17'
 ---
 
 import '/src/css/rebot-wiki-style.css';
@@ -343,18 +343,7 @@ Disconnect power before wiring. Before turning the robot on, make sure it is sec
 
 ### Install the SDK
 
-:::info[Supported Platforms for the Motor Library]
-
-The SDK includes the following prebuilt `hightorque_robot` wheels in `motor_whl/`.
-
-| Platform | Motor library version | CPython versions |
-| --- | --- | --- |
-| Linux x86_64 | 1.2.0 | 3.9, 3.10, 3.11, 3.12 |
-| Linux aarch64 (ARM64) | 1.0.0 | 3.9, 3.10, 3.11, 3.12 |
-
-The installation example below uses **Ubuntu 22.04 (x86_64) and Python 3.10**. For another combination in the table, choose the `.whl` file that matches your architecture and Python version, then run the environment check below.
-
-:::
+We recommend **Ubuntu 22.04 (x86_64) and Python 3.10**. The `motor_whl/` directory contains `hightorque_robot` wheels for CPython 3.8–3.14 on Linux x86_64 and ARM64.
 
 Clone the [T701-HT SDK repository](https://github.com/Seeed-Projects/reBot-Arm-T701-SDK) and enter the SDK root directory.
 
@@ -372,19 +361,34 @@ wget "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforg
 bash Miniforge3-$(uname)-$(uname -m).sh
 ```
 
-Follow the prompts to initialize Conda. Open a new terminal and return to the SDK root directory. Create the environment, then install the SDK and its dependencies.
+Initialize Conda, open a new terminal and return to the SDK root. Run the following command only when creating the `t701-ht` environment for the first time.
 
 ```bash
 conda create -n t701-ht python=3.10 pip
+```
+
+Activate the Python 3.10 environment and install the bundled 6.1.1 driver and dependencies.
+
+```bash
 conda activate t701-ht
-python -I -m pip install ./motor_whl/hightorque_robot-1.2.0-cp310-cp310-linux_x86_64.whl
+python -I -m pip install --no-index --find-links=motor_whl hightorque_robot==6.1.1
 python -I -m pip install -r requirements.txt
 ```
 
-Run the following command to check that Python can import the dependencies and load the URDF model. You can run this check with the robot disconnected.
+With the robot disconnected, check the dependencies, driver version and default URDF. The last line should read `hightorque-robot 6.1.1, URDF nq=14`.
 
 ```bash
-python -I -c "import hightorque_robot, numpy, osqp, pinocchio, scipy, yaml; pinocchio.buildModelFromUrdf('T701-HT_URDF/urdf/T701-HT.urdf'); print('T701-HT environment check passed')"
+python -I -m pip check
+python -I - <<'PYTHON'
+from importlib.metadata import version
+import hightorque_robot, numpy, osqp, pinocchio, scipy, yaml
+
+driver = version("hightorque-robot")
+if driver != "6.1.1":
+    raise SystemExit(f"Expected hightorque-robot 6.1.1, got {driver}")
+model = pinocchio.buildModelFromUrdf("T701-HT_URDF/urdf/T701-HT.urdf")
+print(f"hightorque-robot {driver}, URDF nq={model.nq}")
+PYTHON
 ```
 
   </div>
@@ -394,16 +398,21 @@ python -I -c "import hightorque_robot, numpy, osqp, pinocchio, scipy, yaml; pino
   <span className="rebot-step-number" aria-hidden="true">2</span>
   <div className="rebot-step-content">
 
-### Check the Serial Connection
+### Check the Communication Board
 
-The left arm connects to CAN1 and the right arm to CAN2. Set `board_serial` in the SDK's `T701-HT_robot_param/serial_binding.yaml` to the USB serial number of your communication board. The SDK uses the board's USB identity to find the current serial devices at startup.
+The board requires **firmware 6.0.0 or later**. Installing the Python driver does not update the firmware.
 
-Run the following commands to check the mapping for both arms without opening the serial ports. To check one arm, pass only its YAML file.
+Connect the left arm to **CAN1** and the right arm to **CAN2**. Connect only one board for the first check. Look for `caf1:ffff` in the `lsusb` output, then inspect the serial port details.
 
 ```bash
-ls -l /dev/serial/by-id/
-python scripts/t701_ht_can_serial_adapter.py T701-HT_robot_param/T701-HT_left.yaml T701-HT_robot_param/T701-HT_right.yaml
+lsusb -d caf1:ffff
+for port in /dev/ttyACM* /dev/ttyUSB*; do
+    [ -c "$port" ] || continue
+    udevadm info --query=property --name="$port" | grep -E '^(DEVNAME|ID_VENDOR_ID|ID_MODEL_ID|ID_SERIAL_SHORT|ID_USB_INTERFACE_NUM)='
+done
 ```
+
+In the `udevadm` output, find the `DEVNAME` entries with `ID_VENDOR_ID=caf1` and `ID_MODEL_ID=ffff`. The driver assigns `canport_id` in the order it enumerates matching serial ports. The left arm uses the first port. The right arm needs the second port even when tested alone. Reconnecting a board or adding another one can change the order. Use the driver log in the next step to confirm the mapping. Device filenames alone do not establish port order.
 
   </div>
 </div>
@@ -414,7 +423,7 @@ python scripts/t701_ht_can_serial_adapter.py T701-HT_robot_param/T701-HT_left.ya
 
 ### Read Joint and Gripper State
 
-Run the script and enter `1` for the left arm, `2` for the right arm, or `3` for both. Confirm that all seven joints and the gripper of each selected arm report feedback. Press `Ctrl+C` to exit.
+Enter `1` for the left arm, `2` for the right arm or `3` for both. The script opens the serial ports. Check the device paths next to `[CanPort1] serial ->` and `[CanPort2] serial ->` in the startup log. Verify that all seven joints and the gripper on each selected arm report fresh readings. Press `Ctrl+C` to exit and request braking. If the mapping is wrong or you see `无反馈` (no feedback), postpone calibration and motion tests. Power off before checking the wiring.
 
 ```bash
 python scripts/t701_ht_read_state.py
@@ -433,7 +442,13 @@ python scripts/t701_ht_read_state.py
   <img width={520} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-zero-pose.png" alt="T701-HT zero pose" loading="lazy" />
 </div>
 
-Start the script and select the arm. Move the joints and gripper to their intended zero positions, then select `3` in the operation menu to replace the selected arm's stored zero positions with the current pose. Select `4` to move to the saved zero position or `0` to exit.
+:::warning[Set the pose before selecting an arm]
+
+Position the joints and grippers as shown. Run the script and enter `1` for the left arm, `2` for the right arm or `3` for both. **Once you press Enter and the prechecks pass, the script immediately overwrites the saved zeros with the current positions. There is no second confirmation.** To read state only, use the previous step.
+
+:::
+
+In dual-arm mode the script checks both arms before writing. If either precheck fails, it cancels both writes. After the checks pass, the two writes run independently and only one may succeed. Verify the result for each arm. After success the script displays live feedback until you press `Ctrl+C`.
 
 ```bash
 python scripts/t701_ht_set_zero.py
@@ -460,17 +475,15 @@ cd scripts
 
 #### Gravity Compensation
 
-The demo applies `0.8 × G(q)` as MIT torque feedforward to make the arm easier to move by hand. The joint `Kp` and `Kd` gains and the gripper torque are zero.
+The demo sends gravity compensation torques as soon as the selected arms pass the feedback checks. Verify the motor and URDF joint directions before starting. The demo applies `joint_signs` to the measured angles, converts the model torques `G(q)` back to motor coordinates and limits them before sending.
 
 ```bash
 python t701_ht_gravity_compensation.py
 ```
 
-The demo applies the configured joint torque limits. Press `Ctrl+C` to stop the motors.
+Support the arm, press `Ctrl+C` to request braking and check that the arm has stopped.
 
-For single-motor five-parameter control, state feedback, and return-to-zero shutdown, see [MIT Control SDK](https://wiki.seeedstudio.com/rebot_t701_ht_control_mit/).
-
-See [T701 HT with Pinocchio](https://wiki.seeedstudio.com/rebot_t701_ht_pinocchio/) for forward and inverse kinematics checks, Cartesian trajectories, and keyboard control examples.
+For more examples, see [Kinematics and Keyboard Control with Pinocchio](https://wiki.seeedstudio.com/rebot_t701_ht_pinocchio/) and [VR Teleoperation](https://wiki.seeedstudio.com/rebot_t701_ht_vr/).
 
 For ROS 2 topics, services, trajectory actions, RViz2, and kinematic simulation, see [ROS 2 SDK](https://wiki.seeedstudio.com/rebot_t701_ht_ros2/). Install that SDK separately using its own instructions.
 
@@ -481,6 +494,6 @@ For ROS 2 topics, services, trajectory actions, RViz2, and kinematic simulation,
 
 ## Troubleshooting
 
-- **No serial port found.** Confirm that the robot is powered on and the USB data cable is connected to the mainboard's USB-C port, then run `ls -l /dev/serial/by-id/` again.
-- **Matching USB interface missing.** Check that `board_serial` matches the connected board and that the left arm uses CAN1 and the right arm uses CAN2.
-- **Permission denied.** On Ubuntu, check that your user has read and write access to the serial device through the `dialout` group.
+- **No output from `lsusb`**. Check the board power and USB-C data cable. Verify that the firmware is 6.0.0 or later.
+- **Missing joint feedback**. Power off before checking the left and right arm connections to CAN1 and CAN2. Power on and read each arm separately.
+- **Serial port permission denied**. Run `groups` to check your `dialout` membership. Log out and back in after joining the group.

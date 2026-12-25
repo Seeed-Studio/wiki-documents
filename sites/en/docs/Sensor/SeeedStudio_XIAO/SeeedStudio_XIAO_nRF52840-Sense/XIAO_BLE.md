@@ -1,5 +1,5 @@
 ---
-description: Getting Started with Seeed Studio XIAO nRF52840 Series
+description: "Nordic nRF52840 Arm Cortex-M4F (64 MHz, 1 MB + 2 MB QSPI Flash, 256 KB RAM) BLE 5.4/NFC board; Sense adds 6-axis IMU and PDM mic, Plus expands to 20 PWM pins."
 title: Getting Started with Seeed Studio XIAO nRF52840 Series
 keywords:
   - xiao
@@ -10,7 +10,7 @@ last_update:
   date: 9/16/2026
   author: Clara
 createdAt: '2023-01-16'
-updatedAt: '2026-10-29'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/XIAO_BLE/
 ---
 import Tabs from '@theme/Tabs';

@@ -1,5 +1,5 @@
 ---
-description: 使用 Arduino 的 Seeed Studio XIAO RP2040
+description: "XIAO RP2040（双核 Cortex-M0+）的 Arduino 设置和引脚复用指南，涵盖数字输入/输出、4 个 ADC 引脚、UART、I2C、SPI 和板载 RGB LED。"
 title: Arduino
 keywords:
   - xiao
@@ -9,7 +9,7 @@ last_update:
   date: 1/24/2023
   author: Spencer
 createdAt: '2023-01-16'
-updatedAt: '2026-08-06'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/XIAO-RP2040-with-Arduino/
 ---
 

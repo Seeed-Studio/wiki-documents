@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-07-21T02:52:51.026Z",
+  "generatedAt": "2026-12-21T02:24:41.947Z",
   "owner": "Seeed-Studio",
   "repo": "wiki-documents",
   "category": "Q&A",
-  "duplicateTitles": 935,
-  "pathnameTermCount": 2003,
+  "duplicateTitles": 1020,
+  "pathnameTermCount": 2172,
   "usePathnameTerm": [
     "/Bluetooth_Bee_Standalone/",
     "/Connecting-to-TTN/",
@@ -18,20 +18,6 @@
     "/K1100-Vision-AI-Module-Grove-LoRa-E5/",
     "/ModelAssistant_Introduce_Installation/",
     "/ModelAssistant_Tutorials_Training_Overview/",
-    "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_FAQ/",
-    "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Overview/",
-    "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Quick_Start/",
-    "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_FAQ/",
-    "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Local_Console/",
-    "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Overview/",
-    "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Quick_Start/",
-    "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/M2_Local_Console/",
-    "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/FAQ/",
-    "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Overview/",
-    "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Quick_Start/",
-    "/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_FAQ/",
-    "/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Overview/",
-    "/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Quick_Start/",
     "/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Introduction/",
     "/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Tutorial/Connect-M2-Multi-Platform-Gateway-to-ChirpStack/",
     "/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Tutorial/Connect-M2-Multi-Platform-Gateway-to-The-Things-Network/",
@@ -201,6 +187,26 @@
     "/Seeed_Elderly/weekly_wiki/2026/wiki260629/",
     "/Seeed_Elderly/weekly_wiki/2026/wiki260706/",
     "/Seeed_Elderly/weekly_wiki/2026/wiki260713/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki260720/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki260727/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki260803/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki260810/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki260817/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki260824/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki260831/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki260907/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki260914/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki260921/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki260928/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki261012/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki261019/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki261026/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki261102/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki261109/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki261116/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki261123/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki261130/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki261207/",
     "/Seeeduino-XIAO-CircuitPython/",
     "/SenseCAP_Indicator_ESP32_Wi-Fi/",
     "/SenseCAP_T1000_tracker/Introduction/",
@@ -263,6 +269,7 @@
     "/cn/DSO_Nano_v3/",
     "/cn/DSO_Quad/",
     "/cn/Dfu-util/",
+    "/cn/EE04_with_esphome_advanced/",
     "/cn/EL_Shield/",
     "/cn/Eagleye_530s/",
     "/cn/Edgebox-rpi-200-codesys/",
@@ -359,21 +366,7 @@
     "/cn/NFC_Shield/",
     "/cn/NFC_Shield_V1.0/",
     "/cn/NFC_Shield_V2.0/",
-    "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_FAQ/",
-    "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Overview/",
-    "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Quick_Start/",
-    "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_FAQ/",
-    "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Local_Console/",
-    "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Overview/",
-    "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Quick_Start/",
-    "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/M2_Local_Console/",
-    "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/FAQ/",
-    "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Overview/",
-    "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Quick_Start/",
     "/cn/Network/SenseCAP_Network/SenseCAP_Gateway_Intro/",
-    "/cn/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_FAQ/",
-    "/cn/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Overview/",
-    "/cn/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Quick_Start/",
     "/cn/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Introduction/",
     "/cn/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Tutorial/Connect-M2-Multi-Platform-Gateway-to-AWS-IoT/",
     "/cn/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Tutorial/Connect-M2-Multi-Platform-Gateway-to-ChirpStack/",
@@ -526,12 +519,24 @@
     "/cn/contributors/",
     "/cn/contributors/form/",
     "/cn/development_tutorial_for_Wio-trakcer/",
+    "/cn/easyskymesh_wio_tracker_l1/",
     "/cn/edgeimpulse/",
+    "/cn/ee04_with_platformio/",
     "/cn/es/knowledgebase/",
     "/cn/faq_for_SenseCAP_T1000/",
     "/cn/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and_deploy_on_jetson_thor_bk/",
     "/cn/frigate_nvr_with_raspberrypi_5/",
+    "/cn/function_0.96_inch_display_nrf52840/",
+    "/cn/function_1.14_inch_display_esp32s3/",
+    "/cn/function_1.14_inch_display_nrf52840/",
+    "/cn/function_1.47_inch_touch_display_esp32s3/",
+    "/cn/function_1.47_inch_touch_display_nrf52840/",
     "/cn/get_start_l76k_gnss/",
+    "/cn/get_started_with_meshcore_solar_node/",
+    "/cn/get_started_with_meshtastic_solar_node/",
+    "/cn/get_started_with_meshtastic_wio_tracker_l1/",
+    "/cn/get_started_with_meshtastic_wio_tracker_l2/",
+    "/cn/getting_started_1.14_inch_display_nrf52840/",
     "/cn/getting_started_with_rs485_vision_ai_cam/",
     "/cn/getting_started_with_seeedstudio_beaglebone_green_eco/",
     "/cn/getting_started_with_watcher/",
@@ -546,28 +551,42 @@
     "/cn/j401_mini_carrierboard_hardware_interfaces_usage/",
     "/cn/ja/",
     "/cn/ja/knowledgebase/",
+    "/cn/jetson_camera_data_chain/",
     "/cn/jetson_developtool_app_market/",
     "/cn/jetson_developtool_device_management/",
     "/cn/jetson_developtool_faq/",
     "/cn/jetson_developtool_flash_firmware/",
     "/cn/jetson_developtool_skills/",
+    "/cn/jetson_device_tree/",
+    "/cn/jetson_usb/",
     "/cn/knowledgebase/",
     "/cn/knowledgebase/KnowledgebasePage/",
     "/cn/linkstar-install-system/",
     "/cn/local_chatbot_recomputer_bk/",
     "/cn/local_voice_llm_on_recomputer_jetson_for_reachy_mini_bk/",
+    "/cn/meshcore_ai_image_transmission_l2/",
+    "/cn/meshcore_ai_image_transmission_p1/",
+    "/cn/meshcore_ai_image_transmission_t1000e/",
+    "/cn/meshcore_ai_image_transmission_x1/",
+    "/cn/meshcore_node_map_meshtracker_x1/",
     "/cn/meshcore_node_map_solar_node/",
     "/cn/meshcore_node_map_t1000e/",
     "/cn/meshcore_source_code_pratical_tutorial_solar_node/",
     "/cn/meshcore_source_code_pratical_tutorial_t1000_e/",
+    "/cn/meshtastic_l2_pro_games/",
     "/cn/meshtastic_node_map_esp32s3/",
+    "/cn/meshtastic_node_map_l2/",
     "/cn/meshtastic_node_map_solar_node/",
     "/cn/meshtastic_node_map_t1000_e/",
     "/cn/meshtastic_node_map_x1/",
+    "/cn/meshtastic_node_monitor_l2/",
     "/cn/meshtastic_source_code_practical_tutorial_solar_node/",
+    "/cn/meshtastic_source_code_practical_tutorial_t1000_e/",
     "/cn/mmwave_for_xiao/",
+    "/cn/orbbec_gemini2/",
     "/cn/pt-br/",
     "/cn/pt-br/knowledgebase/",
+    "/cn/reCamera_hq_poe_hardware_and_specs/",
     "/cn/reComputer_J1020_A206_Flash_JetPack/",
     "/cn/reTerminal-DM-Getting-Started-with-Node-Red/",
     "/cn/reTerminal-DM-Ignition-Edge-Panel-Builder/",
@@ -577,21 +596,22 @@
     "/cn/reTerminal-new_FAQ/",
     "/cn/reTerminalBridge/",
     "/cn/reachymini_api_utils/",
+    "/cn/reachymini_development_cases_home_assistant/",
     "/cn/reachymini_intro/",
     "/cn/reachymini_platforms_reachy_mini_lite_media_advanced_controls/",
     "/cn/reachymini_sdk_quickstart/",
     "/cn/reachymini_sdk_readme/",
+    "/cn/rebot_t701_ht_ros2/",
     "/cn/recamera_gimbal_getting_started/",
     "/cn/recamera_gimbal_hardware_and_specs/",
-    "/cn/recamera_hardware_and_specs/",
-    "/cn/recamera_hq_poe/",
     "/cn/recamera_hq_poe_getting_started/",
     "/cn/recamera_network_connection/",
     "/cn/recamera_pro/",
     "/cn/recamera_pro_api_faq/",
+    "/cn/recamera_pro_api_network/",
     "/cn/recamera_pro_api_quick_start/",
-    "/cn/recamera_pro_applications/",
-    "/cn/recamera_pro_secondary_development_api/",
+    "/cn/recamera_pro_audio_development/",
+    "/cn/recamera_servies_getting_start/",
     "/cn/recomputer_jetson_robotics_j401_getting_started/",
     "/cn/recomputer_jetson_robotics_j601_interfaces_usage/",
     "/cn/recomputer_mini_j401_getting_started/",
@@ -599,9 +619,12 @@
     "/cn/respeaker_lite_beagley-ai_chatgpt/",
     "/cn/respeaker_lite_pi5/",
     "/cn/respeaker_mic_array_v3.0/",
+    "/cn/robotics/soarm_physical_ai_course_chapter_18/",
+    "/cn/robotics/soarm_physical_ai_course_chapter_19/",
     "/cn/search/",
     "/cn/seeedstudio_round_display_usage/",
     "/cn/semtech_lr2021_evk_class/",
+    "/cn/sensecap_meshtracker_x1_meshcore/",
     "/cn/sensecap_t2000_tracker/",
     "/cn/sensecap_t2000_tracker_helium/",
     "/cn/sensecap_t2000_tracker_ttn/",
@@ -609,34 +632,63 @@
     "/cn/sensecraft-ai/sensecraft-ai-main/",
     "/cn/sensecraft-app/overview/",
     "/cn/sensecraft-data-platform/tutorials/dashboard/",
+    "/cn/t1000e_for_lorawan_introduction/",
     "/cn/tags/",
     "/cn/tags/agents/",
     "/cn/tags/agx-thor/",
+    "/cn/tags/ai-model-optimize/",
+    "/cn/tags/ai-model-train/",
+    "/cn/tags/ai/",
+    "/cn/tags/bsp/",
+    "/cn/tags/carrier-board/",
     "/cn/tags/cloud/",
+    "/cn/tags/data-label/",
     "/cn/tags/deepseek/",
+    "/cn/tags/device-tree/",
     "/cn/tags/device/",
+    "/cn/tags/dtb/",
+    "/cn/tags/dtbo/",
+    "/cn/tags/dts/",
+    "/cn/tags/dtsi/",
     "/cn/tags/embedded-computer/",
+    "/cn/tags/embodied-ai/",
     "/cn/tags/flash-jetpack/",
-    "/cn/tags/hardware-and-interfaces-usage/",
+    "/cn/tags/home-assistant/",
     "/cn/tags/interface/",
     "/cn/tags/j-501/",
     "/cn/tags/jet-pack/",
+    "/cn/tags/jetson-agx-orin/",
+    "/cn/tags/jetson/",
     "/cn/tags/llm/",
     "/cn/tags/mcp/",
+    "/cn/tags/micro-bit/",
+    "/cn/tags/mini-pc-jetpack-flash/",
+    "/cn/tags/nvidia-jetson-h-01/",
     "/cn/tags/re-bot-arm/",
+    "/cn/tags/re-computer-classic-j-501/",
+    "/cn/tags/re-computer-industrial/",
     "/cn/tags/re-computer-jetson/",
     "/cn/tags/re-computer-mini/",
     "/cn/tags/re-computer-robotics-j-501/",
+    "/cn/tags/re-computer-robotics/",
     "/cn/tags/re-computer-super/",
+    "/cn/tags/re-computer/",
     "/cn/tags/remote-manage/",
+    "/cn/tags/roboflow/",
     "/cn/tags/robots/",
+    "/cn/tags/seeed-agx-orin-dev-kit/",
     "/cn/tags/sense-craft-app/",
     "/cn/tags/sense-craft-data-platform/",
     "/cn/tags/sense-craft/",
     "/cn/tags/smart-retail/",
     "/cn/tags/super/",
+    "/cn/tags/tensor-rt/",
+    "/cn/tags/vlm/",
+    "/cn/tags/weston/",
     "/cn/tags/windows/",
     "/cn/tags/wsl-2/",
+    "/cn/tags/yolo/",
+    "/cn/tags/yolov-8/",
     "/cn/tinyml_topic/",
     "/cn/wheeltec_imu/",
     "/cn/wifi_halow/",
@@ -645,13 +697,15 @@
     "/cn/wio_s3_class/",
     "/cn/wio_sx1262_class/",
     "/cn/wio_sx1262_xiao_esp32s3_LNS_TTN/",
+    "/cn/wio_sx1262_xiao_esp32s3_for_meshtastic/",
     "/cn/wio_tracker_1110_dev_board_development_tutorial_class/",
+    "/cn/wio_tracker_l1_3d_enclosure_meshcore/",
     "/cn/wio_wm1110_dev_kit__development_tutorial_class/",
     "/cn/wio_wm1302_class/",
     "/cn/xiao_075inch_epaper_panel_arduino/",
     "/cn/xiao_075inch_epaper_panel_esphome/",
     "/cn/xiao_ble_microblocks/",
-    "/cn/xiao_esp32c5_buletooth_usage/",
+    "/cn/xiao_esp32c5_bluetooth_usage/",
     "/cn/xiao_esp32c5_wifi_usage/",
     "/cn/xiao_esp32c6_espnow/",
     "/cn/xiao_esp32s3_espnow/",
@@ -664,9 +718,14 @@
     "/cn/xiao_samd21_microblocks/",
     "/cn/xiao_wifi_usage_esp32c6/",
     "/cn/xiaoesp32c3-chatgpt/",
+    "/cn/zephcore_getting_started_p1/",
+    "/cn/zephcore_getting_started_t1000e/",
+    "/cn/zephcore_getting_started_x1/",
     "/connect_wio_tracker_to_TTN/",
     "/contributors/",
     "/contributors/form/",
+    "/easyskymesh_t1000e/",
+    "/easyskymesh_wio_tracker_l1/",
     "/es/",
     "/es/2.8inch-TFT_Touch_Shield_V1.0/",
     "/es/2.8inch_TFT_Touch_Shield_v2.0/",
@@ -862,30 +921,12 @@
     "/es/NFC_Shield_V1.0/",
     "/es/NFC_Shield_V2.0/",
     "/es/NPi-i.MX6ULL-Dev-Board-Linux-SBC/",
-    "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_FAQ/",
-    "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Overview/",
-    "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_FAQ/",
-    "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Local_Console/",
-    "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Overview/",
-    "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Quick_Start/",
-    "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/FAQ/",
-    "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/M2_Local_Console/",
-    "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/FAQ/",
-    "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Overview/",
-    "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Quick_Start/",
     "/es/Network/SenseCAP_Network/SenseCAP_Gateway_Intro/",
     "/es/Network/SenseCAP_Network/SenseCAP_LoRaWAN_Outdoor_Gateway/SenseCAP_LoRaWAN_Outdoor_Gateway_Overview/",
-    "/es/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_FAQ/",
-    "/es/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Local_Console/",
-    "/es/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/M2_Local_Console/",
-    "/es/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_FAQ/",
-    "/es/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Overview/",
-    "/es/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Quick_Start/",
     "/es/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Introduction/",
     "/es/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Tutorial/Connect-M2-Multi-Platform-Gateway-to-AWS-IoT/",
     "/es/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Tutorial/Connect-M2-Multi-Platform-Gateway-to-ChirpStack/",
     "/es/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Tutorial/Connect-M2-Multi-Platform-Gateway-to-The-Things-Network/",
-    "/es/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_FAQ/",
     "/es/ODYSSEY-STM32MP157C/",
     "/es/ODYSSEY-X86-Home-Assistant/",
     "/es/ODYSSEY-X86J4105-AzureIOT/",
@@ -1075,19 +1116,36 @@
     "/es/connect_wio_tracker_to_TTN/",
     "/es/contributors/",
     "/es/contributors/form/",
+    "/es/damiao_series/",
     "/es/development_tutorial_for_Wio-trakcer/",
+    "/es/easyskymesh_t1000e/",
+    "/es/easyskymesh_wio_tracker_l1/",
     "/es/edge_ai_topic/",
     "/es/edgeimpulse/",
     "/es/es/",
     "/es/es/knowledgebase/",
     "/es/esp32c3_smart_thermostat/",
     "/es/faq_for_SenseCAP_T1000/",
+    "/es/fashionstar_servo/",
+    "/es/feetech_servo/",
+    "/es/function_0.96_inch_display_nrf52840/",
+    "/es/function_1.14_inch_display_esp32s3/",
+    "/es/function_1.14_inch_display_nrf52840/",
+    "/es/function_1.47_inch_touch_display_esp32s3/",
+    "/es/function_1.47_inch_touch_display_nrf52840/",
     "/es/get_start_l76k_gnss/",
+    "/es/get_started_with_meshtastic_solar_node/",
+    "/es/get_started_with_meshtastic_wio_tracker_l1/",
+    "/es/get_started_with_meshtastic_wio_tracker_l2/",
+    "/es/get_started_with_other_mesh_firmware/",
     "/es/getting_started_with_rs485_vision_ai_cam/",
     "/es/getting_started_with_seeedstudio_beaglebone_green_eco/",
     "/es/grove-nfc-st25dv64/",
     "/es/grove_mp3_v4/",
+    "/es/halowlink2_introduction/",
+    "/es/halowlink2_media_gateway/",
     "/es/hand_amazinghand/",
+    "/es/hightorque_series/",
     "/es/home/lib/locale/",
     "/es/home_assistant_topic/",
     "/es/home_assistant_with_sensecap_lorawan_sensors/",
@@ -1099,25 +1157,38 @@
     "/es/jetson_developtool_app_market/",
     "/es/jetson_developtool_device_management/",
     "/es/jetson_developtool_faq/",
+    "/es/jetson_developtool_flash_firmware/",
     "/es/jetson_developtool_skills/",
+    "/es/jetson_device_tree/",
     "/es/knowledgebase/",
     "/es/knowledgebase/KnowledgebasePage/",
     "/es/linkstar-install-system/",
     "/es/local_chatbot_recomputer_bk/",
     "/es/local_voice_llm_on_recomputer_jetson_for_reachy_mini_bk/",
     "/es/mbed_Shield/",
+    "/es/meshcore_ai_image_transmission_l2/",
+    "/es/meshcore_ai_image_transmission_t1000e/",
+    "/es/meshcore_ai_image_transmission_x1/",
     "/es/meshcore_node_map_solar_node/",
     "/es/meshcore_node_map_t1000e/",
     "/es/meshcore_source_code_pratical_tutorial_solar_node/",
     "/es/meshcore_source_code_pratical_tutorial_t1000_e/",
+    "/es/meshtastic_l2_pro_games/",
     "/es/meshtastic_node_map_esp32s3/",
+    "/es/meshtastic_node_map_l1/",
     "/es/meshtastic_node_map_solar_node/",
     "/es/meshtastic_node_map_t1000_e/",
+    "/es/meshtastic_node_monitor_l2/",
+    "/es/meshtastic_source_code_practical_tutorial_meshtracker_x1/",
+    "/es/meshtastic_source_code_practical_tutorial_solar_node/",
     "/es/meshtastic_source_code_practical_tutorial_t1000_e/",
+    "/es/meshtracker_x1_lr2021_esphome_meshtastic/",
     "/es/mission_pack_intro_v3/",
+    "/es/myactuator_series/",
     "/es/ogdiy_kit_works_with_esphome/",
     "/es/pt-br/",
     "/es/pt-br/knowledgebase/",
+    "/es/reCamera_hq_poe_hardware_and_specs/",
     "/es/reComputer_A203E_Flash_System/",
     "/es/reComputer_A203_Flash_System/",
     "/es/reComputer_A205E_Flash_System/",
@@ -1129,20 +1200,20 @@
     "/es/reTerminal-Home-Assistant-Customize/",
     "/es/reTerminal-new_FAQ/",
     "/es/reTerminalBridge/",
+    "/es/reachymini_development_cases_home_assistant/",
     "/es/reachymini_intro/",
     "/es/reachymini_platforms_reachy_mini_lite_media_advanced_controls/",
     "/es/reachymini_sdk_quickstart/",
     "/es/reachymini_sdk_readme/",
-    "/es/recamera_gimbal/",
+    "/es/rebot_arm_b601_rs_ping_pong/",
+    "/es/rebot_t701_ht_control_mit/",
     "/es/recamera_gimbal_getting_started/",
     "/es/recamera_gimbal_hardware_and_specs/",
-    "/es/recamera_hardware_and_specs/",
-    "/es/recamera_hq_poe/",
     "/es/recamera_hq_poe_getting_started/",
     "/es/recamera_pro/",
     "/es/recamera_pro_api_faq/",
     "/es/recamera_pro_api_quick_start/",
-    "/es/recamera_pro_secondary_development_api/",
+    "/es/recamera_pro_audio_development/",
     "/es/recamera_pro_terminal/",
     "/es/recomputer_ai_industrial_r2000_flash_os/",
     "/es/recomputer_industrial_r22xx_flash_os/",
@@ -1150,22 +1221,27 @@
     "/es/recomputer_jetson_robotics_j601_interfaces_usage/",
     "/es/recomputer_mini_j401_getting_started/",
     "/es/recomputer_r1000_flash_OS/",
+    "/es/reserver_j501_getting_started/",
     "/es/respeaker_2_mics_pi_hat_raspberry_v2/",
     "/es/respeaker_lite_beagley-ai_chatgpt/",
     "/es/respeaker_lite_pi5/",
     "/es/respeaker_mic_array_v3.0/",
+    "/es/robotics/soarm_physical_ai_course_chapter_1/",
+    "/es/robotics/soarm_physical_ai_course_chapter_18/",
+    "/es/robstride_control/",
     "/es/search/",
     "/es/seeedstudio_round_display_usage/",
     "/es/semtech_lr2021_evk_class/",
+    "/es/sensecap_combo_introduction/",
+    "/es/sensecap_meshtracker_x1_meshcore/",
     "/es/sensecap_t1000_tracker/",
     "/es/sensecap_t2000_tracker_helium/",
     "/es/sensecap_t2000_tracker_ttn/",
     "/es/sensecraft-ai/overview/",
     "/es/sensecraft-ai/sensecraft-ai-main/",
     "/es/sensecraft-app/overview/",
-    "/es/sensecraft-blockchain/sensecraft-hotspot-app/app-settings/",
-    "/es/sensecraft-blockchain/sensecraft-hotspot-app/sensecap_hotspot_app/",
     "/es/simulate_soarm101_by_leisaac/",
+    "/es/stackforce_series/",
     "/es/t1000_e_tracker_meshtastic/",
     "/es/t1000e_for_lorawan_introduction/",
     "/es/tinyml_course_Key_Word_Spotting/",
@@ -1177,12 +1253,14 @@
     "/es/wio_sx1262_class/",
     "/es/wio_sx1262_xiao_esp32s3_LNS_TTN/",
     "/es/wio_tracker_1110_dev_board_development_tutorial_class/",
+    "/es/wio_tracker_l1_3d_enclosure_meshcore/",
     "/es/wio_wm1110_dev_kit__development_tutorial_class/",
     "/es/wio_wm1302_class/",
+    "/es/x1_get_started_for_meshtastic/",
     "/es/xiao_075inch_epaper_panel_arduino/",
     "/es/xiao_075inch_epaper_panel_esphome/",
     "/es/xiao_ble_microblocks/",
-    "/es/xiao_esp32c5_buletooth_usage/",
+    "/es/xiao_esp32c5_bluetooth_usage/",
     "/es/xiao_esp32c5_esp-mesh_audio/",
     "/es/xiao_esp32c5_wifi_usage/",
     "/es/xiao_esp32c6_espnow/",
@@ -1197,8 +1275,21 @@
     "/es/xiao_wifi_usage_esp32c6/",
     "/es/xiaoesp32c3-chatgpt/",
     "/es/xiaoesp32c3-flash-storage/",
+    "/es/zephcore_getting_started_p1/",
+    "/es/zephcore_getting_started_t1000e/",
+    "/es/zephcore_getting_started_x1/",
     "/faq_for_SenseCAP_T1000/",
     "/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and_deploy_on_jetson_thor_bk/",
+    "/function_0.96_inch_display_nrf52840/",
+    "/function_1.14_inch_display_esp32s3/",
+    "/function_1.14_inch_display_nrf52840/",
+    "/function_1.47_inch_touch_display_esp32s3/",
+    "/function_1.47_inch_touch_display_nrf52840/",
+    "/get_started_with_meshcore_solar_node/",
+    "/get_started_with_meshtastic_solar_node/",
+    "/get_started_with_meshtastic_wio_tracker_l1/",
+    "/get_started_with_meshtastic_wio_tracker_l2/",
+    "/get_started_with_other_mesh_firmware/",
     "/grove_vision_ai_v2a/",
     "/home/_Home/",
     "/home/lib/locale/",
@@ -1441,30 +1532,11 @@
     "/ja/Music_Shield_V2.2/",
     "/ja/NFC_Shield_V1.0/",
     "/ja/NFC_Shield_V2.0/",
-    "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_FAQ/",
-    "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Overview/",
-    "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Quick_Start/",
-    "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_FAQ/",
-    "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Local_Console/",
-    "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Overview/",
-    "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Quick_Start/",
-    "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/FAQ/",
-    "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/M2_Local_Console/",
-    "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/FAQ/",
-    "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Overview/",
-    "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Quick_Start/",
     "/ja/Network/SenseCAP_Network/SenseCAP_Gateway_Intro/",
-    "/ja/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_FAQ/",
-    "/ja/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/M2_Local_Console/",
-    "/ja/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_FAQ/",
-    "/ja/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Overview/",
-    "/ja/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Quick_Start/",
-    "/ja/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_FAQ/",
     "/ja/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Introduction/",
     "/ja/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Tutorial/Connect-M2-Multi-Platform-Gateway-to-AWS-IoT/",
     "/ja/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Tutorial/Connect-M2-Multi-Platform-Gateway-to-ChirpStack/",
     "/ja/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Tutorial/Connect-M2-Multi-Platform-Gateway-to-The-Things-Network/",
-    "/ja/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_FAQ/",
     "/ja/ODYSSEY-STM32MP157C/",
     "/ja/ODYSSEY-X86J4105-AzureIOT/",
     "/ja/ODYSSEY-X86J4105-Frigate/",
@@ -1647,18 +1719,31 @@
     "/ja/connect_wio_tracker_to_TTN/",
     "/ja/contributors/",
     "/ja/contributors/form/",
+    "/ja/damiao_series/",
     "/ja/deploy_gptoss_on_jetson/",
     "/ja/development_tutorial_for_Wio-trakcer/",
+    "/ja/easyskymesh_t1000e/",
+    "/ja/easyskymesh_wio_tracker_l1/",
     "/ja/edge_ai_topic/",
     "/ja/edge_box_rpi_200_node_red_influxdb/",
     "/ja/edge_box_rpi_200_node_red_modbus_tcp/",
     "/ja/edgebox_rpi_200_grafana/",
     "/ja/edgeimpulse/",
+    "/ja/ee04_with_platformio/",
     "/ja/es/",
     "/ja/es/knowledgebase/",
     "/ja/faq_for_SenseCAP_T1000/",
+    "/ja/fashionstar_servo/",
+    "/ja/feetech_servo/",
     "/ja/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and_deploy_on_jetson_thor_bk/",
+    "/ja/function_1.14_inch_display_esp32s3/",
+    "/ja/function_1.14_inch_display_nrf52840/",
+    "/ja/function_1.47_inch_touch_display_esp32s3/",
+    "/ja/function_1.47_inch_touch_display_nrf52840/",
     "/ja/get_start_l76k_gnss/",
+    "/ja/get_started_with_meshtastic_wio_tracker_l1/",
+    "/ja/get_started_with_meshtastic_wio_tracker_l2/",
+    "/ja/get_started_with_other_mesh_firmware/",
     "/ja/getting_started_with_rs485_vision_ai_cam/",
     "/ja/getting_started_with_seeedstudio_beaglebone_green_eco/",
     "/ja/getting_started_with_watcher/",
@@ -1668,7 +1753,11 @@
     "/ja/grove_mp3_v4/",
     "/ja/grove_vision_ai_v2/",
     "/ja/grove_vision_ai_v2a/",
+    "/ja/halowlink2_introduction/",
+    "/ja/halowlink2_media_gateway/",
     "/ja/hand_amazinghand/",
+    "/ja/hightorque_control/",
+    "/ja/hightorque_series/",
     "/ja/home/lib/locale/",
     "/ja/home_assistant_topic/",
     "/ja/io_expander_for_xiao/",
@@ -1677,9 +1766,12 @@
     "/ja/j401_mini_carrierboard_hardware_interfaces_usage/",
     "/ja/ja/",
     "/ja/ja/knowledgebase/",
+    "/ja/jetson_camera_data_chain/",
     "/ja/jetson_developtool_app_market/",
     "/ja/jetson_developtool_faq/",
     "/ja/jetson_developtool_skills/",
+    "/ja/jetson_device_tree/",
+    "/ja/jetson_usb/",
     "/ja/knowledgebase/",
     "/ja/knowledgebase/KnowledgebasePage/",
     "/ja/led_driver_board/",
@@ -1688,27 +1780,40 @@
     "/ja/local_chatbot_recomputer_bk/",
     "/ja/local_voice_llm_on_recomputer_jetson_for_reachy_mini_bk/",
     "/ja/mbed_Shield/",
+    "/ja/meshcore_ai_image_transmission_l2/",
+    "/ja/meshcore_ai_image_transmission_p1/",
+    "/ja/meshcore_ai_image_transmission_t1000e/",
+    "/ja/meshcore_ai_image_transmission_x1/",
+    "/ja/meshcore_node_map_l1/",
+    "/ja/meshcore_node_map_meshtracker_x1/",
     "/ja/meshcore_node_map_solar_node/",
     "/ja/meshcore_node_map_t1000e/",
     "/ja/meshcore_source_code_pratical_tutorial_solar_node/",
     "/ja/meshcore_source_code_pratical_tutorial_t1000_e/",
+    "/ja/meshtastic_l2_pro_games/",
     "/ja/meshtastic_node_map_esp32s3/",
     "/ja/meshtastic_node_map_l1/",
+    "/ja/meshtastic_node_map_l2/",
     "/ja/meshtastic_node_map_solar_node/",
     "/ja/meshtastic_node_map_t1000_e/",
     "/ja/meshtastic_node_map_x1/",
+    "/ja/meshtastic_node_monitor_l2/",
+    "/ja/meshtastic_source_code_practical_tutorial_meshtracker_x1/",
     "/ja/meshtastic_source_code_practical_tutorial_solar_node/",
     "/ja/meshtastic_source_code_practical_tutorial_t1000_e/",
     "/ja/microbit_wiki_page/",
     "/ja/mid360/",
     "/ja/mission_pack_intro_v3/",
     "/ja/mmwave_for_xiao/",
+    "/ja/myactuator_series/",
     "/ja/ogdiy_kit_works_with_esphome/",
     "/ja/orb_slam3_orbbec_gemini2/",
     "/ja/orbbec_depth_camera_on_ros/",
+    "/ja/orbbec_gemini2/",
     "/ja/pt-br/",
     "/ja/pt-br/knowledgebase/",
     "/ja/raspberry_pi_4g_lte_hat_rndis/",
+    "/ja/reCamera_hq_poe_hardware_and_specs/",
     "/ja/reComputer_A203E_Flash_System/",
     "/ja/reComputer_A203_Flash_System/",
     "/ja/reComputer_A205E_Flash_System/",
@@ -1735,10 +1840,10 @@
     "/ja/reachymini_intro/",
     "/ja/reachymini_sdk_quickstart/",
     "/ja/reachymini_sdk_readme/",
+    "/ja/rebot_t701_ht_ros2/",
+    "/ja/recamera_basic/",
     "/ja/recamera_gimbal_getting_started/",
     "/ja/recamera_gimbal_hardware_and_specs/",
-    "/ja/recamera_hardware_and_specs/",
-    "/ja/recamera_hq_poe/",
     "/ja/recamera_hq_poe_getting_started/",
     "/ja/recamera_network_connection/",
     "/ja/recamera_pro/",
@@ -1746,10 +1851,11 @@
     "/ja/recamera_pro_api_introduction/",
     "/ja/recamera_pro_api_network/",
     "/ja/recamera_pro_api_quick_start/",
-    "/ja/recamera_pro_applications/",
-    "/ja/recamera_pro_secondary_development_api/",
+    "/ja/recamera_pro_audio_development/",
+    "/ja/recamera_servies_getting_start/",
     "/ja/recomputer_ai_industrial_r2000_flash_os/",
     "/ja/recomputer_industrial_r22xx_flash_os/",
+    "/ja/recomputer_industrial_rk_faq/",
     "/ja/recomputer_jetson_robotics_j401_getting_started/",
     "/ja/recomputer_jetson_robotics_j601_interfaces_usage/",
     "/ja/recomputer_mini_j401_getting_started/",
@@ -1758,9 +1864,17 @@
     "/ja/recomputer_r1000_grafana/",
     "/ja/recomputer_r1000_n3uron/",
     "/ja/recomputer_r1000_nodered_mqtt/",
+    "/ja/recomputer_rk_faq/",
+    "/ja/recomputer_rk_module_faq/",
+    "/ja/respeaker_2_mics_pi_hat_faq/",
+    "/ja/respeaker_clip_faq/",
+    "/ja/respeaker_flex_faq/",
     "/ja/respeaker_lite_beagley-ai_chatgpt/",
+    "/ja/respeaker_lite_faq/",
     "/ja/respeaker_lite_pi5/",
     "/ja/respeaker_mic_array_v3.0/",
+    "/ja/respeaker_xvf3000_faq/",
+    "/ja/respeaker_xvf3800_faq/",
     "/ja/respeaker_xvf3800_xiao_doa_vad/",
     "/ja/respeaker_xvf3800_xiao_mqtt_audio_stream/",
     "/ja/respeaker_xvf3800_xiao_udp_audio_stream/",
@@ -1768,10 +1882,14 @@
     "/ja/reterminal_dm_node_red_modbus_tcp/",
     "/ja/reterminal_e10xx_main_page/",
     "/ja/robosense_lidar/",
+    "/ja/robotics/soarm_physical_ai_course_chapter_1/",
+    "/ja/robotics/soarm_physical_ai_course_chapter_2/",
+    "/ja/robstride_control/",
     "/ja/search/",
     "/ja/seeedstudio_round_display_usage/",
     "/ja/semtech_lr2021_evk_class/",
     "/ja/sensecap_app_introduction/",
+    "/ja/sensecap_combo_introduction/",
     "/ja/sensecap_indicator_meshtastic_main_page/",
     "/ja/sensecap_t1000_tracker/",
     "/ja/sensecap_t2000_tracker_helium/",
@@ -1779,11 +1897,6 @@
     "/ja/sensecraft-ai/sensecraft-ai-main/",
     "/ja/sensecraft-ai/tutorials/sensecraft-ai-training-classification/",
     "/ja/sensecraft-app/overview/",
-    "/ja/sensecraft-blockchain/blockchain-dashboard/hotspot-registration/",
-    "/ja/sensecraft-blockchain/sensecraft-hotspot-app/app-settings/",
-    "/ja/sensecraft-blockchain/sensecraft-hotspot-app/deeplink_helium_wallet/",
-    "/ja/sensecraft-blockchain/sensecraft-hotspot-app/faq/",
-    "/ja/sensecraft-blockchain/sensecraft-hotspot-app/sensecap_hotspot_app/",
     "/ja/sensecraft-data-platform/applications/ai-advisor/",
     "/ja/sensecraft-data-platform/sensecraft-data-platform-api/sensecraft-data-platform-api/",
     "/ja/sensecraft-data-platform/tutorials/dashboard/",
@@ -1791,6 +1904,7 @@
     "/ja/simulate_soarm101_by_leisaac/",
     "/ja/stackforce_giant_bipedal_wheeled_robot/",
     "/ja/stackforce_mini_wheeled_legged_robot/",
+    "/ja/stackforce_series/",
     "/ja/t1000e_for_lorawan_introduction/",
     "/ja/tinyml_topic/",
     "/ja/watcher_node_red_to_discord/",
@@ -1806,13 +1920,16 @@
     "/ja/wifi_halow/",
     "/ja/wio_e5_class/",
     "/ja/wio_lr2021_class/",
+    "/ja/wio_lr2021_dev_kit_class/",
     "/ja/wio_s3_class/",
     "/ja/wio_sx1262_class/",
     "/ja/wio_sx1262_xiao_esp32s3_LNS_TTN/",
     "/ja/wio_tracker_1110_dev_board_class/",
     "/ja/wio_tracker_1110_dev_board_development_tutorial_class/",
+    "/ja/wio_tracker_l1_3d_enclosure_meshcore/",
     "/ja/wio_wm1110_dev_kit__development_tutorial_class/",
     "/ja/wio_wm1302_class/",
+    "/ja/x2_get_started_for_meshtastic/",
     "/ja/xiao-esp32c3-prism-display/",
     "/ja/xiao-esp32s3-freertos/",
     "/ja/xiao-rp2040-with-nuttx/",
@@ -1832,6 +1949,7 @@
     "/ja/xiao_mg24_with_platform_io/",
     "/ja/xiao_nrf52840_nuttx/",
     "/ja/xiao_nrf52840_with_platform_io/",
+    "/ja/xiao_nrf54l15_sense_arduino/",
     "/ja/xiao_nrf54l15_sense_getting_started/",
     "/ja/xiao_nrf54l15_sense_matter/",
     "/ja/xiao_nrf54l15_with_platform_io/",
@@ -1847,6 +1965,9 @@
     "/ja/xiao_wifi_usage_esp32c6/",
     "/ja/xiaoesp32c3-chatgpt/",
     "/ja/xiaoesp32c3-flash-storage/",
+    "/ja/zephcore_getting_started_p1/",
+    "/ja/zephcore_getting_started_t1000e/",
+    "/ja/zephcore_getting_started_x1/",
     "/jetson_developtool_faq/",
     "/jetson_developtool_flash_firmware/",
     "/knowledgebase/",
@@ -1855,16 +1976,25 @@
     "/knowledgebase/_components/ShowcaseTagSelect/",
     "/local_chatbot_recomputer_bk/",
     "/local_voice_llm_on_recomputer_jetson_for_reachy_mini_bk/",
+    "/meshcore_ai_image_transmission_l2/",
+    "/meshcore_ai_image_transmission_p1/",
+    "/meshcore_ai_image_transmission_t1000e/",
+    "/meshcore_ai_image_transmission_x1/",
+    "/meshcore_node_map_meshtracker_x1/",
     "/meshcore_node_map_solar_node/",
     "/meshcore_node_map_t1000e/",
     "/meshcore_source_code_pratical_tutorial_solar_node/",
     "/meshcore_source_code_pratical_tutorial_t1000_e/",
+    "/meshtastic_l2_pro_games/",
     "/meshtastic_node_map_esp32s3/",
+    "/meshtastic_node_map_l2/",
     "/meshtastic_node_map_solar_node/",
     "/meshtastic_node_map_t1000_e/",
     "/meshtastic_node_map_x1/",
+    "/meshtastic_source_code_practical_tutorial_meshtracker_x1/",
     "/meshtastic_source_code_practical_tutorial_solar_node/",
     "/meshtastic_source_code_practical_tutorial_t1000_e/",
+    "/meshtracker_x1_lr2021_esphome_meshtastic/",
     "/mission_pack_intro_v3/",
     "/ogdiy_kit_works_with_esphome/",
     "/pt-br/Bluetooth_Bee_Standalone/",
@@ -1877,13 +2007,6 @@
     "/pt-br/ModelAssistant_Introduce_Installation/",
     "/pt-br/ModelAssistant_Introduce_Quick_Start/",
     "/pt-br/ModelAssistant_Tutorials_Training_Overview/",
-    "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_FAQ/",
-    "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Overview/",
-    "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Local_Console/",
-    "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Overview/",
-    "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Overview/",
-    "/pt-br/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_FAQ/",
-    "/pt-br/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Overview/",
     "/pt-br/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Introduction/",
     "/pt-br/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Tutorial/Connect-M2-Multi-Platform-Gateway-to-AWS-IoT/",
     "/pt-br/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Tutorial/Connect-M2-Multi-Platform-Gateway-to-ChirpStack/",
@@ -1915,11 +2038,19 @@
     "/pt-br/contributors/",
     "/pt-br/contributors/form/",
     "/pt-br/development_tutorial_for_Wio-trakcer/",
+    "/pt-br/easyskymesh_t1000e/",
+    "/pt-br/easyskymesh_wio_tracker_l1/",
     "/pt-br/es/",
     "/pt-br/es/knowledgebase/",
     "/pt-br/faq_for_SenseCAP_T1000/",
+    "/pt-br/function_0.96_inch_display_nrf52840/",
+    "/pt-br/function_1.14_inch_display_nrf52840/",
+    "/pt-br/function_1.47_inch_touch_display_esp32s3/",
+    "/pt-br/function_1.47_inch_touch_display_nrf52840/",
+    "/pt-br/get_started_with_meshcore_solar_node/",
     "/pt-br/get_started_with_meshtastic_solar_node/",
     "/pt-br/get_started_with_meshtastic_wio_tracker_l1/",
+    "/pt-br/get_started_with_meshtastic_wio_tracker_l2/",
     "/pt-br/getting_started_with_watcher/",
     "/pt-br/grove_vision_ai_v2a/",
     "/pt-br/home/lib/locale/",
@@ -1927,35 +2058,50 @@
     "/pt-br/ja/",
     "/pt-br/ja/knowledgebase/",
     "/pt-br/jetson_developtool_faq/",
+    "/pt-br/jetson_developtool_flash_firmware/",
     "/pt-br/knowledgebase/",
     "/pt-br/knowledgebase/KnowledgebasePage/",
     "/pt-br/linkstar-install-system/",
     "/pt-br/local_chatbot_recomputer_bk/",
+    "/pt-br/meshcore_ai_image_transmission_l2/",
+    "/pt-br/meshcore_ai_image_transmission_p1/",
+    "/pt-br/meshcore_ai_image_transmission_t1000e/",
     "/pt-br/meshcore_node_map_solar_node/",
     "/pt-br/meshcore_node_map_t1000e/",
+    "/pt-br/meshcore_source_code_pratical_tutorial_solar_node/",
+    "/pt-br/meshcore_source_code_pratical_tutorial_t1000_e/",
+    "/pt-br/meshtastic_l2_pro_games/",
     "/pt-br/meshtastic_node_map_esp32s3/",
+    "/pt-br/meshtastic_node_map_l2/",
     "/pt-br/meshtastic_node_map_solar_node/",
     "/pt-br/meshtastic_node_map_t1000_e/",
+    "/pt-br/meshtastic_source_code_practical_tutorial_meshtracker_x1/",
     "/pt-br/meshtastic_source_code_practical_tutorial_solar_node/",
+    "/pt-br/meshtracker_x1_lr2021_esphome_meshtastic/",
     "/pt-br/mission_pack_intro_v3/",
     "/pt-br/ogdiy_kit_works_with_esphome/",
     "/pt-br/pt-br/",
     "/pt-br/pt-br/knowledgebase/",
     "/pt-br/reComputer_J4012_Flash_Jetpack/",
     "/pt-br/reTerminal-Home-Assistant-Customize/",
+    "/pt-br/reachymini_development_cases_home_assistant/",
     "/pt-br/reachymini_platforms_reachy_mini_lite_media_advanced_controls/",
     "/pt-br/reachymini_sdk_quickstart/",
     "/pt-br/recamera_gimbal_getting_started/",
     "/pt-br/recamera_gimbal_hardware_and_specs/",
-    "/pt-br/recamera_hardware_and_specs/",
     "/pt-br/recamera_hq_poe_getting_started/",
     "/pt-br/recamera_pro_api_faq/",
     "/pt-br/recamera_pro_api_quick_start/",
+    "/pt-br/recamera_pro_audio_development/",
+    "/pt-br/recamera_servies_getting_start/",
     "/pt-br/recomputer_jetson_robotics_j401_getting_started/",
     "/pt-br/recomputer_jetson_robotics_j601_interfaces_usage/",
     "/pt-br/recomputer_mini_j401_getting_started/",
     "/pt-br/respeaker_2_mics_pi_hat_raspberry_v2/",
+    "/pt-br/robotics/soarm_physical_ai_course_chapter_1/",
     "/pt-br/seeedstudio_round_display_usage/",
+    "/pt-br/sensecap_combo_introduction/",
+    "/pt-br/sensecap_meshtracker_x1_meshcore/",
     "/pt-br/sensecap_t2000_tracker_helium/",
     "/pt-br/sensecraft-ai/overview/",
     "/pt-br/sensecraft-ai/sensecraft-ai-main/",
@@ -1964,8 +2110,11 @@
     "/pt-br/t2000_payload_format/",
     "/pt-br/wio_sx1262_xiao_esp32s3_LNS_TTN/",
     "/pt-br/wio_tracker_1110_dev_board_development_tutorial_class/",
+    "/pt-br/wio_tracker_l1_3d_enclosure_meshcore/",
     "/pt-br/wio_wm1110_dev_kit__development_tutorial_class/",
     "/pt-br/xiao_075inch_epaper_panel_arduino/",
+    "/pt-br/xiao_075inch_epaper_panel_esphome/",
+    "/pt-br/xiao_esp32c5_bluetooth_usage/",
     "/pt-br/xiao_esp32c5_wifi_usage/",
     "/pt-br/xiao_esp32c6_espnow/",
     "/pt-br/xiao_esp32s3_espnow/",
@@ -1973,23 +2122,36 @@
     "/pt-br/xiao_rp2040_microblocks/",
     "/pt-br/xiao_samd21_microblocks/",
     "/pt-br/xiao_wifi_usage_esp32c6/",
+    "/pt-br/zephcore_getting_started_p1/",
+    "/pt-br/zephcore_getting_started_t1000e/",
+    "/pt-br/zephcore_getting_started_x1/",
     "/quick_start_with_M2_MP/",
+    "/reCamera_hq_poe_hardware_and_specs/",
     "/reTerminal-Home-Assistant-Customize/",
     "/reTerminal-new_FAQ/",
+    "/reachymini_development_cases_home_assistant/",
     "/reachymini_platforms_reachy_mini_lite_media_advanced_controls/",
+    "/recamera_2002_development_cpp_skill/",
     "/recamera_getting_started/",
     "/recamera_gimbal_getting_started/",
     "/recamera_gimbal_hardware_and_specs/",
     "/recamera_hq_poe_getting_started/",
-    "/recamera_hq_poe_hardware/",
     "/recamera_pro_api_faq/",
     "/recamera_pro_api_quick_start/",
-    "/recamera_pro_hardware_usage/",
+    "/recamera_pro_audio_development/",
+    "/recamera_servies_getting_start/",
     "/recomputer_jetson_robotics_j401_getting_started/",
     "/recomputer_jetson_robotics_j601_interfaces_usage/",
     "/recomputer_mini_j401_getting_started/",
     "/reserver_j501_getting_started/",
     "/respeaker_2_mics_pi_hat_raspberry_v2/",
+    "/robotics/soarm_physical_ai_course_chapter_1/",
+    "/robotics/soarm_physical_ai_course_chapter_18/",
+    "/robotics/soarm_physical_ai_course_chapter_19/",
+    "/robotics/soarm_physical_ai_course_chapter_2/",
+    "/robotics/soarm_physical_ai_course_chapter_3/",
+    "/robotics_page/",
+    "/sensecap_meshtracker_x1_meshcore/",
     "/sensecap_t2000_tracker_helium/",
     "/sensecap_t2000_tracker_ttn/",
     "/sensecraft-ai/overview/",
@@ -1999,16 +2161,23 @@
     "/t1000e_for_lorawan_introduction/",
     "/t2000_payload_format/",
     "/wio_tracker_1110_dev_board_development_tutorial_class/",
+    "/wio_tracker_l1_3d_enclosure_meshcore/",
     "/wio_wm1110_dev_kit__development_tutorial_class/",
+    "/x1_get_started_for_meshtastic/",
+    "/x2_get_started_for_meshtastic/",
     "/xiao_075inch_epaper_panel_arduino/",
     "/xiao_075inch_epaper_panel_esphome/",
     "/xiao_ble_microblocks/",
+    "/xiao_esp32c5_bluetooth_usage/",
     "/xiao_esp32c5_wifi_usage/",
     "/xiao_esp32c6_bluetooth/",
     "/xiao_esp32c6_espnow/",
     "/xiao_esp32s3_espnow/",
     "/xiao_esp32s3_microblocks/",
-    "/xiao_rp2040_microblocks/"
+    "/xiao_rp2040_microblocks/",
+    "/zephcore_getting_started_p1/",
+    "/zephcore_getting_started_t1000e/",
+    "/zephcore_getting_started_x1/"
   ],
   "report": [
     {
@@ -2226,19 +2395,6 @@
       ],
       "others": [
         "/cn/tags/flash-jetpack/"
-      ]
-    },
-    {
-      "title": "One doc tagged with \"Hardware and Interfaces Usage\" | Seeed Studio Wiki",
-      "keepPathname": "/tags/hardware-and-interfaces-usage/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/tags/hardware-and-interfaces-usage/",
-        "/tags/hardware-and-interfaces-usage/"
-      ],
-      "others": [
-        "/cn/tags/hardware-and-interfaces-usage/"
       ]
     },
     {
@@ -2486,19 +2642,6 @@
       ],
       "others": [
         "/cn/tags/wsl-2/"
-      ]
-    },
-    {
-      "title": "应用 | Seeed Studio Wiki",
-      "keepPathname": "/cn/application/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/application/",
-        "/cn/recamera_pro_applications/"
-      ],
-      "others": [
-        "/cn/recamera_pro_applications/"
       ]
     },
     {
@@ -3100,11 +3243,10 @@
     },
     {
       "title": "连接到 Helium | Seeed Studio Wiki",
-      "keepPathname": "/cn/Connecting-to-Helium/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/cn/Connecting-to-Helium/",
         "/cn/sensecap_t2000_tracker_helium/"
       ],
       "others": [
@@ -3497,12 +3639,11 @@
     },
     {
       "title": "快速开始 | Seeed Studio Wiki",
-      "keepPathname": "/cn/recamera_pro_getting_start/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/cn/Get_Started_with_SenseCAP_T2000_tracker/",
-        "/cn/recamera_pro_getting_start/"
+        "/cn/Get_Started_with_SenseCAP_T2000_tracker/"
       ],
       "others": [
         "/cn/Get_Started_with_SenseCAP_T2000_tracker/"
@@ -5002,11 +5143,13 @@
       "pages": [
         "/cn/meshcore_node_map_l1/",
         "/cn/meshcore_node_map_solar_node/",
-        "/cn/meshcore_node_map_t1000e/"
+        "/cn/meshcore_node_map_t1000e/",
+        "/cn/meshcore_node_map_meshtracker_x1/"
       ],
       "others": [
         "/cn/meshcore_node_map_solar_node/",
-        "/cn/meshcore_node_map_t1000e/"
+        "/cn/meshcore_node_map_t1000e/",
+        "/cn/meshcore_node_map_meshtracker_x1/"
       ]
     },
     {
@@ -5034,13 +5177,15 @@
         "/cn/meshtastic_node_map_l1/",
         "/cn/meshtastic_node_map_solar_node/",
         "/cn/meshtastic_node_map_t1000_e/",
-        "/cn/meshtastic_node_map_x1/"
+        "/cn/meshtastic_node_map_x1/",
+        "/cn/meshtastic_node_map_l2/"
       ],
       "others": [
         "/cn/meshtastic_node_map_esp32s3/",
         "/cn/meshtastic_node_map_solar_node/",
         "/cn/meshtastic_node_map_t1000_e/",
-        "/cn/meshtastic_node_map_x1/"
+        "/cn/meshtastic_node_map_x1/",
+        "/cn/meshtastic_node_map_l2/"
       ]
     },
     {
@@ -5203,188 +5348,6 @@
         "/cn/Network/SenseCAP_Network/SenseCAP_Gateway_Intro/",
         "/es/Network/SenseCAP_Network/SenseCAP_Gateway_Intro/",
         "/ja/Network/SenseCAP_Network/SenseCAP_Gateway_Intro/"
-      ]
-    },
-    {
-      "title": "SenseCAP M1 常见问题 | Seeed Studio Wiki",
-      "keepPathname": "/cn/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_FAQ/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_FAQ/",
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_FAQ/"
-      ],
-      "others": [
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_FAQ/"
-      ]
-    },
-    {
-      "title": "SenseCAP M1 本地控制台 | Seeed Studio Wiki",
-      "keepPathname": "/cn/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Local_Console/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Local_Console/",
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Local_Console/"
-      ],
-      "others": [
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Local_Console/"
-      ]
-    },
-    {
-      "title": "SenseCAP M1 概述 | Seeed Studio Wiki",
-      "keepPathname": "/cn/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Overview/",
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Overview/"
-      ],
-      "others": [
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Overview/"
-      ]
-    },
-    {
-      "title": "SenseCAP M1 快速入门 | Seeed Studio Wiki",
-      "keepPathname": "/cn/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Quick_Start/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Quick_Start/",
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Quick_Start/"
-      ],
-      "others": [
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Quick_Start/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Data Only 本地控制台 | Seeed Studio Wiki",
-      "keepPathname": "/cn/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/M2_Local_Console/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/M2_Local_Console/",
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/M2_Local_Console/"
-      ],
-      "others": [
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/M2_Local_Console/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Data Only 常见问题 | Seeed Studio Wiki",
-      "keepPathname": "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/FAQ/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_FAQ/",
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/FAQ/"
-      ],
-      "others": [
-        "/cn/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_FAQ/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Data Only 概述 | Seeed Studio Wiki",
-      "keepPathname": "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Overview/",
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Overview/"
-      ],
-      "others": [
-        "/cn/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Overview/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Data Only 快速入门 | Seeed Studio Wiki",
-      "keepPathname": "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Quick_Start/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Quick_Start/",
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Quick_Start/"
-      ],
-      "others": [
-        "/cn/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Quick_Start/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Light Gateway 常见问题 | Seeed Studio Wiki",
-      "keepPathname": "/cn/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_FAQ/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_FAQ/",
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/FAQ/"
-      ],
-      "others": [
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/FAQ/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Light Gateway 概述 | Seeed Studio Wiki",
-      "keepPathname": "/cn/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Overview/",
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Overview/"
-      ],
-      "others": [
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Overview/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Light Gateway 快速入门 | Seeed Studio Wiki",
-      "keepPathname": "/cn/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Quick_Start/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Quick_Start/",
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Quick_Start/"
-      ],
-      "others": [
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Quick_Start/"
-      ]
-    },
-    {
-      "title": "SenseCAP M4 常见问题 | Seeed Studio Wiki",
-      "keepPathname": "/cn/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_FAQ/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_FAQ/",
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_FAQ/"
-      ],
-      "others": [
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_FAQ/"
-      ]
-    },
-    {
-      "title": "SenseCAP M4 概述 | Seeed Studio Wiki",
-      "keepPathname": "/cn/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Overview/",
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Overview/"
-      ],
-      "others": [
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Overview/"
-      ]
-    },
-    {
-      "title": "SenseCAP M4 快速入门 | Seeed Studio Wiki",
-      "keepPathname": "/cn/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Quick_Start/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Quick_Start/",
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Quick_Start/"
-      ],
-      "others": [
-        "/cn/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Quick_Start/"
       ]
     },
     {
@@ -5673,64 +5636,44 @@
     },
     {
       "title": "硬件和规格 | Seeed Studio Wiki",
-      "keepPathname": "/cn/recamera_hq_poe_hardware/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/cn/recamera_gimbal_hardware_and_specs/",
-        "/cn/recamera_hardware_and_specs/",
-        "/cn/recamera_hq_poe_hardware/"
+        "/cn/recamera_gimbal_hardware_and_specs/"
       ],
       "others": [
-        "/cn/recamera_gimbal_hardware_and_specs/",
-        "/cn/recamera_hardware_and_specs/"
+        "/cn/recamera_gimbal_hardware_and_specs/"
       ]
     },
     {
       "title": "reCamera HQ POE | Seeed Studio Wiki",
-      "keepPathname": "/recamera_hq_poe/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/cn/recamera_hq_poe/",
-        "/es/recamera_hq_poe/",
-        "/ja/recamera_hq_poe/",
-        "/recamera_hq_poe/"
+        "/cn/reCamera_hq_poe_hardware_and_specs/",
+        "/es/reCamera_hq_poe_hardware_and_specs/",
+        "/ja/reCamera_hq_poe_hardware_and_specs/",
+        "/reCamera_hq_poe_hardware_and_specs/"
       ],
       "others": [
-        "/cn/recamera_hq_poe/",
-        "/es/recamera_hq_poe/",
-        "/ja/recamera_hq_poe/"
+        "/cn/reCamera_hq_poe_hardware_and_specs/",
+        "/es/reCamera_hq_poe_hardware_and_specs/",
+        "/ja/reCamera_hq_poe_hardware_and_specs/",
+        "/reCamera_hq_poe_hardware_and_specs/"
       ]
     },
     {
       "title": "硬件使用 | Seeed Studio Wiki",
-      "keepPathname": "/cn/recamera_pro_hardware_usage/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/cn/recamera_pro_hardware_usage/",
         "/cn/seeedstudio_round_display_usage/"
       ],
       "others": [
         "/cn/seeedstudio_round_display_usage/"
-      ]
-    },
-    {
-      "title": "API | Seeed Studio Wiki",
-      "keepPathname": "/recamera_pro_secondary_development_api/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/recamera_pro_secondary_development_api/",
-        "/es/recamera_pro_secondary_development_api/",
-        "/ja/recamera_pro_secondary_development_api/",
-        "/recamera_pro_secondary_development_api/"
-      ],
-      "others": [
-        "/cn/recamera_pro_secondary_development_api/",
-        "/es/recamera_pro_secondary_development_api/",
-        "/ja/recamera_pro_secondary_development_api/"
       ]
     },
     {
@@ -8033,12 +7976,12 @@
       "keepDiscussionNumber": null,
       "pages": [
         "/cn/XIAO_ESP32C3_Bluetooth_Usage/",
-        "/cn/xiao_esp32c5_buletooth_usage/",
-        "/cn/xiao_esp32c6_bluetooth/"
+        "/cn/xiao_esp32c6_bluetooth/",
+        "/cn/xiao_esp32c5_bluetooth_usage/"
       ],
       "others": [
         "/cn/XIAO_ESP32C3_Bluetooth_Usage/",
-        "/cn/xiao_esp32c5_buletooth_usage/"
+        "/cn/xiao_esp32c5_bluetooth_usage/"
       ]
     },
     {
@@ -8316,12 +8259,11 @@
     },
     {
       "title": "Aplicaciones | Seeed Studio Wiki",
-      "keepPathname": "/es/recamera_pro_applications/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/es/applications_with_watcher_main_page/",
-        "/es/recamera_pro_applications/"
+        "/es/applications_with_watcher_main_page/"
       ],
       "others": [
         "/es/applications_with_watcher_main_page/"
@@ -8457,7 +8399,8 @@
         "/es/SenseCAP_T1000_tracker/Introduction/",
         "/es/SenseCAP_T2000_tracker/Introduction/",
         "/es/t1000e_for_lorawan_introduction/",
-        "/es/Wio-WM1110_Dev_Kit/Introduction/"
+        "/es/Wio-WM1110_Dev_Kit/Introduction/",
+        "/es/sensecap_combo_introduction/"
       ],
       "others": [
         "/es/bluetooth_beacon03_for_tracker_introduction/",
@@ -8465,7 +8408,8 @@
         "/es/SenseCAP_T1000_tracker/Introduction/",
         "/es/SenseCAP_T2000_tracker/Introduction/",
         "/es/t1000e_for_lorawan_introduction/",
-        "/es/Wio-WM1110_Dev_Kit/Introduction/"
+        "/es/Wio-WM1110_Dev_Kit/Introduction/",
+        "/es/sensecap_combo_introduction/"
       ]
     },
     {
@@ -8621,11 +8565,10 @@
     },
     {
       "title": "Conectar a Helium | Seeed Studio Wiki",
-      "keepPathname": "/es/Connecting-to-Helium/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/es/Connecting-to-Helium/",
         "/es/SenseCAP_T1000_tracker_Helium/",
         "/es/sensecap_t2000_tracker_helium/"
       ],
@@ -9753,12 +9696,14 @@
         "/es/meshtastic_node_map_esp32s3/",
         "/es/meshtastic_node_map_solar_node/",
         "/es/meshtastic_node_map_t1000_e/",
-        "/es/meshtastic_node_map_x1/"
+        "/es/meshtastic_node_map_x1/",
+        "/es/meshtastic_node_map_l1/"
       ],
       "others": [
         "/es/meshtastic_node_map_esp32s3/",
         "/es/meshtastic_node_map_solar_node/",
-        "/es/meshtastic_node_map_t1000_e/"
+        "/es/meshtastic_node_map_t1000_e/",
+        "/es/meshtastic_node_map_l1/"
       ]
     },
     {
@@ -9772,19 +9717,6 @@
       ],
       "others": [
         "/es/meshtastic_source_code_practical_tutorial_t1000_e/"
-      ]
-    },
-    {
-      "title": "Configuración | Seeed Studio Wiki",
-      "keepPathname": "/es/ModelAssistant_Tutorials_Config/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/es/ModelAssistant_Tutorials_Config/",
-        "/es/sensecraft-blockchain/sensecraft-hotspot-app/app-settings/"
-      ],
-      "others": [
-        "/es/sensecraft-blockchain/sensecraft-hotspot-app/app-settings/"
       ]
     },
     {
@@ -9869,211 +9801,6 @@
       ],
       "others": [
         "/es/Network/SenseCAP_Network/SenseCAP_LoRaWAN_Outdoor_Gateway/SenseCAP_LoRaWAN_Outdoor_Gateway_Overview/"
-      ]
-    },
-    {
-      "title": "SenseCAP M1 FAQ | Seeed Studio Wiki",
-      "keepPathname": "/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_FAQ/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_FAQ/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_FAQ/",
-        "/ja/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_FAQ/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_FAQ/",
-        "/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_FAQ/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_FAQ/"
-      ],
-      "others": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_FAQ/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_FAQ/",
-        "/ja/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_FAQ/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_FAQ/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_FAQ/"
-      ]
-    },
-    {
-      "title": "SenseCAP M1 Local Console | Seeed Studio Wiki",
-      "keepPathname": "/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Local_Console/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Local_Console/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Local_Console/",
-        "/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Local_Console/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Local_Console/"
-      ],
-      "others": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Local_Console/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Local_Console/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Local_Console/"
-      ]
-    },
-    {
-      "title": "Descripción general de SenseCAP M1 | Seeed Studio Wiki",
-      "keepPathname": "/es/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Overview/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Overview/"
-      ],
-      "others": [
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Overview/"
-      ]
-    },
-    {
-      "title": "SenseCAP M1 Inicio Rápido | Seeed Studio Wiki",
-      "keepPathname": "/es/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Quick_Start/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Quick_Start/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Quick_Start/"
-      ],
-      "others": [
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Quick_Start/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Data Only Local Console | Seeed Studio Wiki",
-      "keepPathname": "/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/M2_Local_Console/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/M2_Local_Console/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/M2_Local_Console/",
-        "/ja/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/M2_Local_Console/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/M2_Local_Console/",
-        "/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/M2_Local_Console/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/M2_Local_Console/"
-      ],
-      "others": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/M2_Local_Console/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/M2_Local_Console/",
-        "/ja/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/M2_Local_Console/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/M2_Local_Console/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/M2_Local_Console/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Data Only FAQ | Seeed Studio Wiki",
-      "keepPathname": "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/FAQ/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_FAQ/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/FAQ/",
-        "/ja/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_FAQ/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/FAQ/",
-        "/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_FAQ/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/FAQ/"
-      ],
-      "others": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_FAQ/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/FAQ/",
-        "/ja/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_FAQ/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/FAQ/",
-        "/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_FAQ/"
-      ]
-    },
-    {
-      "title": "Descripción general de SenseCAP M2 Data Only | Seeed Studio Wiki",
-      "keepPathname": "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Overview/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Overview/"
-      ],
-      "others": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Overview/"
-      ]
-    },
-    {
-      "title": "Inicio Rápido de SenseCAP M2 Data Only | Seeed Studio Wiki",
-      "keepPathname": "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Quick_Start/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Quick_Start/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Quick_Start/"
-      ],
-      "others": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Quick_Start/"
-      ]
-    },
-    {
-      "title": "Preguntas frecuentes del SenseCAP M2 Light Gateway | Seeed Studio Wiki",
-      "keepPathname": "/es/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_FAQ/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_FAQ/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/FAQ/"
-      ],
-      "others": [
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/FAQ/"
-      ]
-    },
-    {
-      "title": "Descripción general del SenseCAP M2 Light Gateway | Seeed Studio Wiki",
-      "keepPathname": "/es/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Overview/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Overview/"
-      ],
-      "others": [
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Overview/"
-      ]
-    },
-    {
-      "title": "Inicio Rápido del SenseCAP M2 Light Gateway | Seeed Studio Wiki",
-      "keepPathname": "/es/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Quick_Start/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Quick_Start/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Quick_Start/"
-      ],
-      "others": [
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Quick_Start/"
-      ]
-    },
-    {
-      "title": "SenseCAP M4 FAQ | Seeed Studio Wiki",
-      "keepPathname": "/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_FAQ/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_FAQ/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_FAQ/",
-        "/ja/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_FAQ/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_FAQ/",
-        "/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_FAQ/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_FAQ/"
-      ],
-      "others": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_FAQ/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_FAQ/",
-        "/ja/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_FAQ/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_FAQ/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_FAQ/"
-      ]
-    },
-    {
-      "title": "Descripción general de SenseCAP M4 | Seeed Studio Wiki",
-      "keepPathname": "/es/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/es/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Overview/",
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Overview/"
-      ],
-      "others": [
-        "/es/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Overview/"
       ]
     },
     {
@@ -10255,30 +9982,14 @@
     },
     {
       "title": "Hardware y Especificaciones | Seeed Studio Wiki",
-      "keepPathname": "/es/recamera_hq_poe_hardware/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/es/recamera_gimbal_hardware_and_specs/",
-        "/es/recamera_hardware_and_specs/",
-        "/es/recamera_hq_poe_hardware/"
+        "/es/recamera_gimbal_hardware_and_specs/"
       ],
       "others": [
-        "/es/recamera_gimbal_hardware_and_specs/",
-        "/es/recamera_hardware_and_specs/"
-      ]
-    },
-    {
-      "title": "reCamera Gimbal | Seeed Studio Wiki",
-      "keepPathname": "/recamera_gimbal/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/es/recamera_gimbal/",
-        "/recamera_gimbal/"
-      ],
-      "others": [
-        "/es/recamera_gimbal/"
+        "/es/recamera_gimbal_hardware_and_specs/"
       ]
     },
     {
@@ -10308,11 +10019,10 @@
     },
     {
       "title": "Uso de hardware | Seeed Studio Wiki",
-      "keepPathname": "/es/recamera_pro_hardware_usage/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/es/recamera_pro_hardware_usage/",
         "/es/seeedstudio_round_display_usage/"
       ],
       "others": [
@@ -10444,10 +10154,12 @@
       "keepDiscussionNumber": null,
       "pages": [
         "/es/reComputer_J4012_Flash_Jetpack/",
-        "/es/recomputer_mini_j401_getting_started/"
+        "/es/recomputer_mini_j401_getting_started/",
+        "/es/reserver_j501_getting_started/"
       ],
       "others": [
-        "/es/recomputer_mini_j401_getting_started/"
+        "/es/recomputer_mini_j401_getting_started/",
+        "/es/reserver_j501_getting_started/"
       ]
     },
     {
@@ -10782,21 +10494,6 @@
       "others": [
         "/es/sensecap_t1000_tracker/",
         "/ja/sensecap_t1000_tracker/"
-      ]
-    },
-    {
-      "title": "SenseCraft Hotspot APP | Seeed Studio Wiki",
-      "keepPathname": "/sensecraft-blockchain/sensecraft-hotspot-app/sensecap_hotspot_app/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/es/sensecraft-blockchain/sensecraft-hotspot-app/sensecap_hotspot_app/",
-        "/ja/sensecraft-blockchain/sensecraft-hotspot-app/sensecap_hotspot_app/",
-        "/sensecraft-blockchain/sensecraft-hotspot-app/sensecap_hotspot_app/"
-      ],
-      "others": [
-        "/es/sensecraft-blockchain/sensecraft-hotspot-app/sensecap_hotspot_app/",
-        "/ja/sensecraft-blockchain/sensecraft-hotspot-app/sensecap_hotspot_app/"
       ]
     },
     {
@@ -11272,12 +10969,12 @@
       "keepDiscussionNumber": null,
       "pages": [
         "/es/XIAO_ESP32C3_Bluetooth_Usage/",
-        "/es/xiao_esp32c5_buletooth_usage/",
-        "/es/xiao_esp32c6_bluetooth/"
+        "/es/xiao_esp32c6_bluetooth/",
+        "/es/xiao_esp32c5_bluetooth_usage/"
       ],
       "others": [
         "/es/XIAO_ESP32C3_Bluetooth_Usage/",
-        "/es/xiao_esp32c5_buletooth_usage/"
+        "/es/xiao_esp32c5_bluetooth_usage/"
       ]
     },
     {
@@ -11413,17 +11110,14 @@
     },
     {
       "title": "アプリケーション | Seeed Studio Wiki",
-      "keepPathname": "/ja/application/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/ja/application/",
-        "/ja/applications_with_watcher_main_page/",
-        "/ja/recamera_pro_applications/"
+        "/ja/applications_with_watcher_main_page/"
       ],
       "others": [
-        "/ja/applications_with_watcher_main_page/",
-        "/ja/recamera_pro_applications/"
+        "/ja/applications_with_watcher_main_page/"
       ]
     },
     {
@@ -11441,14 +11135,13 @@
     },
     {
       "title": "はじめに | Seeed Studio Wiki",
-      "keepPathname": "/ja/recamera_pro_getting_start/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
         "/ja/bluetooth_beacon03_for_tracker_introduction/",
         "/ja/Network/SenseCAP_Network/SenseCAP_M2_Multi_Platform/Introduction/",
         "/ja/recamera_pro_api_introduction/",
-        "/ja/recamera_pro_getting_start/",
         "/ja/SenseCAP_T2000_tracker/Introduction/"
       ],
       "others": [
@@ -11491,7 +11184,8 @@
         "/ja/Wio-Terminal-LCD-Overview/",
         "/ja/Wio-Terminal-Network-Overview/",
         "/ja/Wio-Terminal-USBCLIENT-Overview/",
-        "/ja/Wio-Terminal-USBH-Overview/"
+        "/ja/Wio-Terminal-USBH-Overview/",
+        "/ja/sensecap_combo_introduction/"
       ],
       "others": [
         "/ja/cloud/sensecraft-data/sensecraft-data-platform/overview/",
@@ -11507,7 +11201,8 @@
         "/ja/Wio-Terminal-LCD-Overview/",
         "/ja/Wio-Terminal-Network-Overview/",
         "/ja/Wio-Terminal-USBCLIENT-Overview/",
-        "/ja/Wio-Terminal-USBH-Overview/"
+        "/ja/Wio-Terminal-USBH-Overview/",
+        "/ja/sensecap_combo_introduction/"
       ]
     },
     {
@@ -11566,11 +11261,10 @@
     },
     {
       "title": "Heliumへの接続 | Seeed Studio Wiki",
-      "keepPathname": "/ja/Connecting-to-Helium/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/ja/Connecting-to-Helium/",
         "/ja/sensecap_t2000_tracker_helium/"
       ],
       "others": [
@@ -12770,13 +12464,17 @@
         "/ja/meshcore_node_map_t1000e/",
         "/meshcore_node_map_l1/",
         "/meshcore_node_map_solar_node/",
-        "/meshcore_node_map_t1000e/"
+        "/meshcore_node_map_t1000e/",
+        "/ja/meshcore_node_map_l1/",
+        "/meshcore_node_map_meshtracker_x1/"
       ],
       "others": [
         "/ja/meshcore_node_map_solar_node/",
         "/ja/meshcore_node_map_t1000e/",
         "/meshcore_node_map_solar_node/",
-        "/meshcore_node_map_t1000e/"
+        "/meshcore_node_map_t1000e/",
+        "/ja/meshcore_node_map_l1/",
+        "/meshcore_node_map_meshtracker_x1/"
       ]
     },
     {
@@ -12809,7 +12507,9 @@
         "/meshtastic_node_map_l1/",
         "/meshtastic_node_map_solar_node/",
         "/meshtastic_node_map_t1000_e/",
-        "/meshtastic_node_map_x1/"
+        "/meshtastic_node_map_x1/",
+        "/ja/meshtastic_node_map_l2/",
+        "/meshtastic_node_map_l2/"
       ],
       "others": [
         "/ja/meshtastic_node_map_esp32s3/",
@@ -12820,7 +12520,9 @@
         "/meshtastic_node_map_esp32s3/",
         "/meshtastic_node_map_solar_node/",
         "/meshtastic_node_map_t1000_e/",
-        "/meshtastic_node_map_x1/"
+        "/meshtastic_node_map_x1/",
+        "/ja/meshtastic_node_map_l2/",
+        "/meshtastic_node_map_l2/"
       ]
     },
     {
@@ -12875,153 +12577,6 @@
       ],
       "others": [
         "/ja/Mini_AI_Computer_T906/"
-      ]
-    },
-    {
-      "title": "設定 | Seeed Studio Wiki",
-      "keepPathname": "/ja/ModelAssistant_Tutorials_Config/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/ja/ModelAssistant_Tutorials_Config/",
-        "/ja/sensecraft-blockchain/sensecraft-hotspot-app/app-settings/"
-      ],
-      "others": [
-        "/ja/sensecraft-blockchain/sensecraft-hotspot-app/app-settings/"
-      ]
-    },
-    {
-      "title": "SenseCAP M1 ローカルコンソール | Seeed Studio Wiki",
-      "keepPathname": "/ja/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Local_Console/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/ja/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Local_Console/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Local_Console/"
-      ],
-      "others": [
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Local_Console/"
-      ]
-    },
-    {
-      "title": "SenseCAP M1 概要 | Seeed Studio Wiki",
-      "keepPathname": "/ja/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/ja/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Overview/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Overview/"
-      ],
-      "others": [
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Overview/"
-      ]
-    },
-    {
-      "title": "SenseCAP M1 クイックスタート | Seeed Studio Wiki",
-      "keepPathname": "/ja/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Quick_Start/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/ja/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Quick_Start/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Quick_Start/"
-      ],
-      "others": [
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Quick_Start/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Data Only 概要 | Seeed Studio Wiki",
-      "keepPathname": "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/ja/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Overview/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Overview/"
-      ],
-      "others": [
-        "/ja/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Overview/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Data Only クイックスタート | Seeed Studio Wiki",
-      "keepPathname": "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Quick_Start/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/ja/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Quick_Start/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Quick_Start/"
-      ],
-      "others": [
-        "/ja/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Quick_Start/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Light Gateway FAQ | Seeed Studio Wiki",
-      "keepPathname": "/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_FAQ/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/ja/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_FAQ/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/FAQ/",
-        "/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_FAQ/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/FAQ/"
-      ],
-      "others": [
-        "/ja/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_FAQ/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/FAQ/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/FAQ/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Light Gateway 概要 | Seeed Studio Wiki",
-      "keepPathname": "/ja/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/ja/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Overview/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Overview/"
-      ],
-      "others": [
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Overview/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Light Gateway クイックスタート | Seeed Studio Wiki",
-      "keepPathname": "/ja/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Quick_Start/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/ja/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Quick_Start/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Quick_Start/"
-      ],
-      "others": [
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Quick_Start/"
-      ]
-    },
-    {
-      "title": "SenseCAP M4 概要 | Seeed Studio Wiki",
-      "keepPathname": "/ja/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/ja/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Overview/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Overview/"
-      ],
-      "others": [
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Overview/"
-      ]
-    },
-    {
-      "title": "SenseCAP M4 クイックスタート | Seeed Studio Wiki",
-      "keepPathname": "/ja/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Quick_Start/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/ja/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Quick_Start/",
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Quick_Start/"
-      ],
-      "others": [
-        "/ja/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Quick_Start/"
       ]
     },
     {
@@ -13143,17 +12698,14 @@
     },
     {
       "title": "ハードウェアと仕様 | Seeed Studio Wiki",
-      "keepPathname": "/ja/recamera_hq_poe_hardware/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/ja/recamera_gimbal_hardware_and_specs/",
-        "/ja/recamera_hardware_and_specs/",
-        "/ja/recamera_hq_poe_hardware/"
+        "/ja/recamera_gimbal_hardware_and_specs/"
       ],
       "others": [
-        "/ja/recamera_gimbal_hardware_and_specs/",
-        "/ja/recamera_hardware_and_specs/"
+        "/ja/recamera_gimbal_hardware_and_specs/"
       ]
     },
     {
@@ -13176,19 +12728,20 @@
       "keepDiscussionNumber": null,
       "pages": [
         "/ja/recamera_pro_api_network/",
-        "/recamera_pro_api_network/"
+        "/recamera_pro_api_network/",
+        "/cn/recamera_pro_api_network/"
       ],
       "others": [
-        "/ja/recamera_pro_api_network/"
+        "/ja/recamera_pro_api_network/",
+        "/cn/recamera_pro_api_network/"
       ]
     },
     {
       "title": "ハードウェアの使用方法 | Seeed Studio Wiki",
-      "keepPathname": "/ja/recamera_pro_hardware_usage/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/ja/recamera_pro_hardware_usage/",
         "/ja/seeedstudio_round_display_usage/"
       ],
       "others": [
@@ -13583,45 +13136,6 @@
       ],
       "others": [
         "/ja/sensecraft-ai/tutorials/sensecraft-ai-training-classification/"
-      ]
-    },
-    {
-      "title": "Hotspot Registration | Seeed Studio Wiki",
-      "keepPathname": "/sensecraft-blockchain/blockchain-dashboard/hotspot-registration/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/ja/sensecraft-blockchain/blockchain-dashboard/hotspot-registration/",
-        "/sensecraft-blockchain/blockchain-dashboard/hotspot-registration/"
-      ],
-      "others": [
-        "/ja/sensecraft-blockchain/blockchain-dashboard/hotspot-registration/"
-      ]
-    },
-    {
-      "title": "Deeplink Helium Wallet | Seeed Studio Wiki",
-      "keepPathname": "/sensecraft-blockchain/sensecraft-hotspot-app/deeplink_helium_wallet/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/ja/sensecraft-blockchain/sensecraft-hotspot-app/deeplink_helium_wallet/",
-        "/sensecraft-blockchain/sensecraft-hotspot-app/deeplink_helium_wallet/"
-      ],
-      "others": [
-        "/ja/sensecraft-blockchain/sensecraft-hotspot-app/deeplink_helium_wallet/"
-      ]
-    },
-    {
-      "title": "APP FAQ | Seeed Studio Wiki",
-      "keepPathname": "/sensecraft-blockchain/sensecraft-hotspot-app/faq/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/ja/sensecraft-blockchain/sensecraft-hotspot-app/faq/",
-        "/sensecraft-blockchain/sensecraft-hotspot-app/faq/"
-      ],
-      "others": [
-        "/ja/sensecraft-blockchain/sensecraft-hotspot-app/faq/"
       ]
     },
     {
@@ -14402,12 +13916,11 @@
     },
     {
       "title": "Aplicações | Wiki da Seeed Studio",
-      "keepPathname": "/pt-br/recamera_pro_applications/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/pt-br/applications_with_watcher_main_page/",
-        "/pt-br/recamera_pro_applications/"
+        "/pt-br/applications_with_watcher_main_page/"
       ],
       "others": [
         "/pt-br/applications_with_watcher_main_page/"
@@ -14425,7 +13938,8 @@
         "/pt-br/SenseCAP_T1000_tracker/Introduction/",
         "/pt-br/SenseCAP_T2000_tracker/Introduction/",
         "/pt-br/t1000e_for_lorawan_introduction/",
-        "/pt-br/Wio-WM1110_Dev_Kit/Introduction/"
+        "/pt-br/Wio-WM1110_Dev_Kit/Introduction/",
+        "/pt-br/sensecap_combo_introduction/"
       ],
       "others": [
         "/pt-br/bluetooth_beacon03_for_tracker_introduction/",
@@ -14433,7 +13947,8 @@
         "/pt-br/SenseCAP_T1000_tracker/Introduction/",
         "/pt-br/SenseCAP_T2000_tracker/Introduction/",
         "/pt-br/t1000e_for_lorawan_introduction/",
-        "/pt-br/Wio-WM1110_Dev_Kit/Introduction/"
+        "/pt-br/Wio-WM1110_Dev_Kit/Introduction/",
+        "/pt-br/sensecap_combo_introduction/"
       ]
     },
     {
@@ -14538,11 +14053,10 @@
     },
     {
       "title": "Conectar ao Helium | Wiki da Seeed Studio",
-      "keepPathname": "/pt-br/Connecting-to-Helium/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/pt-br/Connecting-to-Helium/",
         "/pt-br/SenseCAP_T1000_tracker_Helium/",
         "/pt-br/sensecap_t2000_tracker_helium/"
       ],
@@ -14821,11 +14335,13 @@
       "pages": [
         "/pt-br/meshtastic_node_map_solar_node/",
         "/pt-br/meshtastic_node_map_t1000_e/",
-        "/pt-br/meshtastic_node_map_x1/"
+        "/pt-br/meshtastic_node_map_x1/",
+        "/pt-br/meshtastic_node_map_l2/"
       ],
       "others": [
         "/pt-br/meshtastic_node_map_solar_node/",
-        "/pt-br/meshtastic_node_map_t1000_e/"
+        "/pt-br/meshtastic_node_map_t1000_e/",
+        "/pt-br/meshtastic_node_map_l2/"
       ]
     },
     {
@@ -14852,97 +14368,6 @@
       ],
       "others": [
         "/pt-br/ModelAssistant_Tutorials_Training_Overview/"
-      ]
-    },
-    {
-      "title": "Console Local do SenseCAP M1 | Wiki da Seeed Studio",
-      "keepPathname": "/pt-br/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Local_Console/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/pt-br/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Local_Console/",
-        "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Local_Console/"
-      ],
-      "others": [
-        "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Local_Console/"
-      ]
-    },
-    {
-      "title": "Visão geral do SenseCAP M1 | Wiki da Seeed Studio",
-      "keepPathname": "/pt-br/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/pt-br/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Overview/",
-        "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Overview/"
-      ],
-      "others": [
-        "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Overview/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Somente Dados FAQ | Wiki da Seeed Studio",
-      "keepPathname": "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/FAQ/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/pt-br/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_FAQ/",
-        "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/FAQ/"
-      ],
-      "others": [
-        "/pt-br/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_FAQ/"
-      ]
-    },
-    {
-      "title": "Visão geral do SenseCAP M2 Data Only | Wiki da Seeed Studio",
-      "keepPathname": "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/pt-br/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Overview/",
-        "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Overview/"
-      ],
-      "others": [
-        "/pt-br/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Overview/"
-      ]
-    },
-    {
-      "title": "Visão geral do SenseCAP M2 Light Gateway | Wiki da Seeed Studio",
-      "keepPathname": "/pt-br/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/pt-br/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Overview/",
-        "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Overview/"
-      ],
-      "others": [
-        "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Overview/"
-      ]
-    },
-    {
-      "title": "SenseCAP M4 FAQ | Wiki da Seeed Studio",
-      "keepPathname": "/pt-br/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_FAQ/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/pt-br/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_FAQ/",
-        "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_FAQ/"
-      ],
-      "others": [
-        "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_FAQ/"
-      ]
-    },
-    {
-      "title": "Visão geral do SenseCAP M4 | Wiki da Seeed Studio",
-      "keepPathname": "/pt-br/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/pt-br/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Overview/",
-        "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Overview/"
-      ],
-      "others": [
-        "/pt-br/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Overview/"
       ]
     },
     {
@@ -14986,26 +14411,22 @@
     },
     {
       "title": "Hardware e Especificações | Wiki da Seeed Studio",
-      "keepPathname": "/pt-br/recamera_hq_poe_hardware/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/pt-br/recamera_gimbal_hardware_and_specs/",
-        "/pt-br/recamera_hardware_and_specs/",
-        "/pt-br/recamera_hq_poe_hardware/"
+        "/pt-br/recamera_gimbal_hardware_and_specs/"
       ],
       "others": [
-        "/pt-br/recamera_gimbal_hardware_and_specs/",
-        "/pt-br/recamera_hardware_and_specs/"
+        "/pt-br/recamera_gimbal_hardware_and_specs/"
       ]
     },
     {
       "title": "Uso de Hardware | Wiki da Seeed Studio",
-      "keepPathname": "/pt-br/recamera_pro_hardware_usage/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/pt-br/recamera_pro_hardware_usage/",
         "/pt-br/seeedstudio_round_display_usage/"
       ],
       "others": [
@@ -15144,10 +14565,12 @@
       "keepDiscussionNumber": null,
       "pages": [
         "/pt-br/XIAO_ESP32C3_Bluetooth_Usage/",
-        "/pt-br/xiao_esp32c6_bluetooth/"
+        "/pt-br/xiao_esp32c6_bluetooth/",
+        "/pt-br/xiao_esp32c5_bluetooth_usage/"
       ],
       "others": [
-        "/pt-br/XIAO_ESP32C3_Bluetooth_Usage/"
+        "/pt-br/XIAO_ESP32C3_Bluetooth_Usage/",
+        "/pt-br/xiao_esp32c5_bluetooth_usage/"
       ]
     },
     {
@@ -15195,12 +14618,11 @@
     },
     {
       "title": "Applications | Seeed Studio Wiki",
-      "keepPathname": "/recamera_pro_applications/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/applications_with_watcher_main_page/",
-        "/recamera_pro_applications/"
+        "/applications_with_watcher_main_page/"
       ],
       "others": [
         "/applications_with_watcher_main_page/"
@@ -15322,11 +14744,10 @@
     },
     {
       "title": "Connect to Helium | Seeed Studio Wiki",
-      "keepPathname": "/Connecting-to-Helium/",
+      "keepPathname": null,
       "keepDiscussionUrl": null,
       "keepDiscussionNumber": null,
       "pages": [
-        "/Connecting-to-Helium/",
         "/SenseCAP_T1000_tracker_Helium/",
         "/sensecap_t2000_tracker_helium/"
       ],
@@ -15399,11 +14820,13 @@
       "pages": [
         "/EE04_with_esphome_advanced/",
         "/ogdiy_kit_works_with_esphome/",
-        "/xiao_075inch_epaper_panel_esphome/"
+        "/xiao_075inch_epaper_panel_esphome/",
+        "/cn/EE04_with_esphome_advanced/"
       ],
       "others": [
         "/ogdiy_kit_works_with_esphome/",
-        "/xiao_075inch_epaper_panel_esphome/"
+        "/xiao_075inch_epaper_panel_esphome/",
+        "/cn/EE04_with_esphome_advanced/"
       ]
     },
     {
@@ -15583,110 +15006,6 @@
       ]
     },
     {
-      "title": "SenseCAP M1 Overview | Seeed Studio Wiki",
-      "keepPathname": "/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Overview/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Overview/"
-      ],
-      "others": [
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Overview/"
-      ]
-    },
-    {
-      "title": "SenseCAP M1 Quick Start | Seeed Studio Wiki",
-      "keepPathname": "/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Quick_Start/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/Network/SenseCAP_Network/SenseCAP_M1-Helium_gateway/SenseCAP_M1_Quick_Start/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Quick_Start/"
-      ],
-      "others": [
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M1/SenseCAP_M1_Quick_Start/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Data Only Overview | Seeed Studio Wiki",
-      "keepPathname": "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Overview/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Overview/"
-      ],
-      "others": [
-        "/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Overview/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Data Only Quick Start | Seeed Studio Wiki",
-      "keepPathname": "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Quick_Start/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Quick_Start/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Data_Only/Quick_Start/"
-      ],
-      "others": [
-        "/Network/SenseCAP_Network/SenseCAP_M2_Data_Only-Helium_gateway/SenseCAP_M2_Data_Only_Quick_Start/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Light Gateway Overview | Seeed Studio Wiki",
-      "keepPathname": "/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Overview/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Overview/"
-      ],
-      "others": [
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Overview/"
-      ]
-    },
-    {
-      "title": "SenseCAP M2 Light Gateway Quick Start | Seeed Studio Wiki",
-      "keepPathname": "/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Quick_Start/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/Network/SenseCAP_Network/SenseCAP_M2_Light_Gateway/SenseCAP_M2_Light_Gateway_Quick_Start/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Quick_Start/"
-      ],
-      "others": [
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Helium_Gateway/SenseCAP_M2_Light/Quick_Start/"
-      ]
-    },
-    {
-      "title": "SenseCAP M4 Overview | Seeed Studio Wiki",
-      "keepPathname": "/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Overview/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Overview/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Overview/"
-      ],
-      "others": [
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Overview/"
-      ]
-    },
-    {
-      "title": "SenseCAP M4 Quick Start | Seeed Studio Wiki",
-      "keepPathname": "/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Quick_Start/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/Network/SenseCAP_Network/SenseCAP_M4_Square-Flux_gateway/SenseCAP_M4_Quick_Start/",
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Quick_Start/"
-      ],
-      "others": [
-        "/Network/SenseCAP_Network/SenseCAPMX_Hotspot/Flux_Gateway/SenseCAP_M4_Square/SenseCAP_M4_Quick_Start/"
-      ]
-    },
-    {
       "title": "How to Customize Home Assistant | Seeed Studio Wiki",
       "keepPathname": "/ODYSSEY-Home-Assistant-Customize/",
       "keepDiscussionUrl": null,
@@ -15740,30 +15059,14 @@
     },
     {
       "title": "Hardware and Specs | Seeed Studio Wiki",
-      "keepPathname": "/recamera_hardware_and_specs/",
-      "keepDiscussionUrl": "https://github.com/Seeed-Studio/wiki-documents/discussions/2486",
-      "keepDiscussionNumber": 2486,
+      "keepPathname": null,
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
       "pages": [
-        "/recamera_gimbal_hardware_and_specs/",
-        "/recamera_hardware_and_specs/",
-        "/recamera_hq_poe_hardware/"
+        "/recamera_gimbal_hardware_and_specs/"
       ],
       "others": [
-        "/recamera_gimbal_hardware_and_specs/",
-        "/recamera_hq_poe_hardware/"
-      ]
-    },
-    {
-      "title": "Hardware Usage | Seeed Studio Wiki",
-      "keepPathname": "/seeedstudio_round_display_usage/",
-      "keepDiscussionUrl": "https://github.com/Seeed-Studio/wiki-documents/discussions/4277",
-      "keepDiscussionNumber": 4277,
-      "pages": [
-        "/recamera_pro_hardware_usage/",
-        "/seeedstudio_round_display_usage/"
-      ],
-      "others": [
-        "/recamera_pro_hardware_usage/"
+        "/recamera_gimbal_hardware_and_specs/"
       ]
     },
     {
@@ -15993,7 +15296,27 @@
         "/Seeed_Elderly/weekly_wiki/2026/wiki260629/",
         "/Seeed_Elderly/weekly_wiki/2026/wiki260706/",
         "/Seeed_Elderly/weekly_wiki/2026/wiki260713/",
-        "/weekly_wiki/"
+        "/weekly_wiki/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260720/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260727/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260803/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260810/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260817/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260824/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260831/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260907/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260914/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260921/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260928/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261012/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261019/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261026/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261102/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261109/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261116/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261123/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261130/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261207/"
       ],
       "others": [
         "/Seeed_Elderly/weekly_wiki/2023/wiki1030/",
@@ -16140,7 +15463,27 @@
         "/Seeed_Elderly/weekly_wiki/2026/wiki260622/",
         "/Seeed_Elderly/weekly_wiki/2026/wiki260629/",
         "/Seeed_Elderly/weekly_wiki/2026/wiki260706/",
-        "/Seeed_Elderly/weekly_wiki/2026/wiki260713/"
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260713/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260720/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260727/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260803/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260810/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260817/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260824/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260831/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260907/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260914/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260921/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki260928/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261012/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261019/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261026/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261102/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261109/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261116/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261123/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261130/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261207/"
       ]
     },
     {
@@ -16253,10 +15596,12 @@
       "keepDiscussionNumber": 1170,
       "pages": [
         "/XIAO_ESP32C3_Bluetooth_Usage/",
-        "/xiao_esp32c6_bluetooth/"
+        "/xiao_esp32c6_bluetooth/",
+        "/xiao_esp32c5_bluetooth_usage/"
       ],
       "others": [
-        "/xiao_esp32c6_bluetooth/"
+        "/xiao_esp32c6_bluetooth/",
+        "/xiao_esp32c5_bluetooth_usage/"
       ]
     },
     {
@@ -16300,6 +15645,2075 @@
       ],
       "others": [
         "/XIAO-RP2040-EI/"
+      ]
+    },
+    {
+      "title": "2 docs tagged with \"AI model optimize\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/ai-model-optimize/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/ai-model-optimize/",
+        "/tags/ai-model-optimize/"
+      ],
+      "others": [
+        "/cn/tags/ai-model-optimize/"
+      ]
+    },
+    {
+      "title": "5 docs tagged with \"AI model train\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/ai-model-train/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/ai-model-train/",
+        "/tags/ai-model-train/"
+      ],
+      "others": [
+        "/cn/tags/ai-model-train/"
+      ]
+    },
+    {
+      "title": "2 docs tagged with \"AI\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/ai/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/ai/",
+        "/tags/ai/"
+      ],
+      "others": [
+        "/cn/tags/ai/"
+      ]
+    },
+    {
+      "title": "One doc tagged with \"bsp\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/bsp/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/bsp/",
+        "/tags/bsp/"
+      ],
+      "others": [
+        "/cn/tags/bsp/"
+      ]
+    },
+    {
+      "title": "One doc tagged with \"carrier board\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/carrier-board/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/carrier-board/",
+        "/tags/carrier-board/"
+      ],
+      "others": [
+        "/cn/tags/carrier-board/"
+      ]
+    },
+    {
+      "title": "6 docs tagged with \"Data Label\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/data-label/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/data-label/",
+        "/tags/data-label/"
+      ],
+      "others": [
+        "/cn/tags/data-label/"
+      ]
+    },
+    {
+      "title": "One doc tagged with \"device tree\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/device-tree/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/device-tree/",
+        "/tags/device-tree/"
+      ],
+      "others": [
+        "/cn/tags/device-tree/"
+      ]
+    },
+    {
+      "title": "One doc tagged with \"dtb\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/dtb/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/dtb/",
+        "/tags/dtb/"
+      ],
+      "others": [
+        "/cn/tags/dtb/"
+      ]
+    },
+    {
+      "title": "One doc tagged with \"dtbo\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/dtbo/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/dtbo/",
+        "/tags/dtbo/"
+      ],
+      "others": [
+        "/cn/tags/dtbo/"
+      ]
+    },
+    {
+      "title": "One doc tagged with \"dts\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/dts/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/dts/",
+        "/tags/dts/"
+      ],
+      "others": [
+        "/cn/tags/dts/"
+      ]
+    },
+    {
+      "title": "One doc tagged with \"dtsi\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/dtsi/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/dtsi/",
+        "/tags/dtsi/"
+      ],
+      "others": [
+        "/cn/tags/dtsi/"
+      ]
+    },
+    {
+      "title": "One doc tagged with \"Embodied AI\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/embodied-ai/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/embodied-ai/",
+        "/tags/embodied-ai/"
+      ],
+      "others": [
+        "/cn/tags/embodied-ai/"
+      ]
+    },
+    {
+      "title": "3 docs tagged with \"Home Assistant\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/home-assistant/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/home-assistant/",
+        "/tags/home-assistant/"
+      ],
+      "others": [
+        "/cn/tags/home-assistant/"
+      ]
+    },
+    {
+      "title": "One doc tagged with \"Jetson AGX Orin\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/jetson-agx-orin/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/jetson-agx-orin/",
+        "/tags/jetson-agx-orin/"
+      ],
+      "others": [
+        "/cn/tags/jetson-agx-orin/"
+      ]
+    },
+    {
+      "title": "10 docs tagged with \"Jetson\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/jetson/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/jetson/",
+        "/tags/jetson/"
+      ],
+      "others": [
+        "/cn/tags/jetson/"
+      ]
+    },
+    {
+      "title": "2 docs tagged with \"micro_bit\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/micro-bit/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/micro-bit/",
+        "/tags/micro-bit/"
+      ],
+      "others": [
+        "/cn/tags/micro-bit/"
+      ]
+    },
+    {
+      "title": "3 docs tagged with \"Mini PC Jetpack Flash\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/mini-pc-jetpack-flash/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/mini-pc-jetpack-flash/",
+        "/tags/mini-pc-jetpack-flash/"
+      ],
+      "others": [
+        "/cn/tags/mini-pc-jetpack-flash/"
+      ]
+    },
+    {
+      "title": "2 docs tagged with \"NVIDIA Jetson H01\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/nvidia-jetson-h-01/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/nvidia-jetson-h-01/",
+        "/tags/nvidia-jetson-h-01/"
+      ],
+      "others": [
+        "/cn/tags/nvidia-jetson-h-01/"
+      ]
+    },
+    {
+      "title": "One doc tagged with \"reComputer Classic J501\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/re-computer-classic-j-501/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/re-computer-classic-j-501/",
+        "/tags/re-computer-classic-j-501/"
+      ],
+      "others": [
+        "/cn/tags/re-computer-classic-j-501/"
+      ]
+    },
+    {
+      "title": "2 docs tagged with \"reComputer Industrial\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/re-computer-industrial/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/re-computer-industrial/",
+        "/tags/re-computer-industrial/"
+      ],
+      "others": [
+        "/cn/tags/re-computer-industrial/"
+      ]
+    },
+    {
+      "title": "2 docs tagged with \"reComputer Robotics\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/re-computer-robotics/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/re-computer-robotics/",
+        "/tags/re-computer-robotics/"
+      ],
+      "others": [
+        "/cn/tags/re-computer-robotics/"
+      ]
+    },
+    {
+      "title": "7 docs tagged with \"reComputer\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/re-computer/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/re-computer/",
+        "/tags/re-computer/"
+      ],
+      "others": [
+        "/cn/tags/re-computer/"
+      ]
+    },
+    {
+      "title": "2 docs tagged with \"Roboflow\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/roboflow/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/roboflow/",
+        "/tags/roboflow/"
+      ],
+      "others": [
+        "/cn/tags/roboflow/"
+      ]
+    },
+    {
+      "title": "One doc tagged with \"Seeed AGX Orin Dev Kit\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/seeed-agx-orin-dev-kit/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/seeed-agx-orin-dev-kit/",
+        "/tags/seeed-agx-orin-dev-kit/"
+      ],
+      "others": [
+        "/cn/tags/seeed-agx-orin-dev-kit/"
+      ]
+    },
+    {
+      "title": "One doc tagged with \"TensorRT\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/tensor-rt/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/tensor-rt/",
+        "/tags/tensor-rt/"
+      ],
+      "others": [
+        "/cn/tags/tensor-rt/"
+      ]
+    },
+    {
+      "title": "One doc tagged with \"VLM\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/vlm/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/vlm/",
+        "/tags/vlm/"
+      ],
+      "others": [
+        "/cn/tags/vlm/"
+      ]
+    },
+    {
+      "title": "One doc tagged with \"Weston\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/weston/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/weston/",
+        "/tags/weston/"
+      ],
+      "others": [
+        "/cn/tags/weston/"
+      ]
+    },
+    {
+      "title": "4 docs tagged with \"YOLO\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/yolo/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/yolo/",
+        "/tags/yolo/"
+      ],
+      "others": [
+        "/cn/tags/yolo/"
+      ]
+    },
+    {
+      "title": "2 docs tagged with \"Yolov8\" | Seeed Studio Wiki",
+      "keepPathname": "/tags/yolov-8/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/tags/yolov-8/",
+        "/tags/yolov-8/"
+      ],
+      "others": [
+        "/cn/tags/yolov-8/"
+      ]
+    },
+    {
+      "title": "省电 | Seeed Studio Wiki",
+      "keepPathname": "/cn/easyskymesh_x1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/easyskymesh_wio_tracker_l1/",
+        "/cn/easyskymesh_x1/"
+      ],
+      "others": [
+        "/cn/easyskymesh_wio_tracker_l1/"
+      ]
+    },
+    {
+      "title": "PlatformIO Cookbook | Seeed Studio Wiki",
+      "keepPathname": "/ee04_with_platformio/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/ee04_with_platformio/",
+        "/ja/ee04_with_platformio/",
+        "/ee04_with_platformio/"
+      ],
+      "others": [
+        "/cn/ee04_with_platformio/",
+        "/ja/ee04_with_platformio/"
+      ]
+    },
+    {
+      "title": "板载外设使用 | Seeed Studio Wiki",
+      "keepPathname": "/cn/function_0.96_inch_display_esp32s3/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/function_0.96_inch_display_esp32s3/",
+        "/cn/function_0.96_inch_display_nrf52840/",
+        "/cn/function_1.14_inch_display_esp32s3/",
+        "/cn/function_1.14_inch_display_nrf52840/",
+        "/cn/function_1.47_inch_touch_display_esp32s3/",
+        "/cn/function_1.47_inch_touch_display_nrf52840/"
+      ],
+      "others": [
+        "/cn/function_0.96_inch_display_nrf52840/",
+        "/cn/function_1.14_inch_display_esp32s3/",
+        "/cn/function_1.14_inch_display_nrf52840/",
+        "/cn/function_1.47_inch_touch_display_esp32s3/",
+        "/cn/function_1.47_inch_touch_display_nrf52840/"
+      ]
+    },
+    {
+      "title": "开始使用 MeshCore | Seeed Studio Wiki",
+      "keepPathname": "/cn/sensecap_t1000_e_meshcore/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/get_started_with_meshcore_solar_node/",
+        "/cn/sensecap_meshtracker_x1_meshcore/",
+        "/cn/sensecap_t1000_e_meshcore/"
+      ],
+      "others": [
+        "/cn/get_started_with_meshcore_solar_node/",
+        "/cn/sensecap_meshtracker_x1_meshcore/"
+      ]
+    },
+    {
+      "title": "Meshtastic 入门指南 | Seeed Studio Wiki",
+      "keepPathname": "/cn/x2_get_started_for_meshtastic/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/get_started_with_meshtastic_solar_node/",
+        "/cn/get_started_with_meshtastic_wio_tracker_l1/",
+        "/cn/get_started_with_meshtastic_wio_tracker_l2/",
+        "/cn/wio_sx1262_xiao_esp32s3_for_meshtastic/",
+        "/cn/x2_get_started_for_meshtastic/"
+      ],
+      "others": [
+        "/cn/get_started_with_meshtastic_solar_node/",
+        "/cn/get_started_with_meshtastic_wio_tracker_l1/",
+        "/cn/get_started_with_meshtastic_wio_tracker_l2/",
+        "/cn/wio_sx1262_xiao_esp32s3_for_meshtastic/"
+      ]
+    },
+    {
+      "title": "Getting Started with XIAO 1.14'' IPS Display (nRF52840) | Seeed Studio Wiki",
+      "keepPathname": "/getting_started_1.14_inch_display_nrf52840/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/getting_started_1.14_inch_display_nrf52840/",
+        "/getting_started_1.14_inch_display_nrf52840/"
+      ],
+      "others": [
+        "/cn/getting_started_1.14_inch_display_nrf52840/"
+      ]
+    },
+    {
+      "title": "Jetson Camera | Seeed Studio Wiki",
+      "keepPathname": "/jetson_camera_data_chain/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/jetson_camera_data_chain/",
+        "/ja/jetson_camera_data_chain/",
+        "/jetson_camera_data_chain/"
+      ],
+      "others": [
+        "/cn/jetson_camera_data_chain/",
+        "/ja/jetson_camera_data_chain/"
+      ]
+    },
+    {
+      "title": "Jetson Device Tree | Seeed Studio Wiki",
+      "keepPathname": "/jetson_device_tree/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/jetson_device_tree/",
+        "/es/jetson_device_tree/",
+        "/ja/jetson_device_tree/",
+        "/jetson_device_tree/"
+      ],
+      "others": [
+        "/cn/jetson_device_tree/",
+        "/es/jetson_device_tree/",
+        "/ja/jetson_device_tree/"
+      ]
+    },
+    {
+      "title": "Jetson USB | Seeed Studio Wiki",
+      "keepPathname": "/jetson_usb/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/jetson_usb/",
+        "/ja/jetson_usb/",
+        "/jetson_usb/"
+      ],
+      "others": [
+        "/cn/jetson_usb/",
+        "/ja/jetson_usb/"
+      ]
+    },
+    {
+      "title": "图像传输 | Seeed Studio Wiki",
+      "keepPathname": "/cn/meshcore_ai_image_transmission_l1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/meshcore_ai_image_transmission_l1/",
+        "/cn/meshcore_ai_image_transmission_l2/",
+        "/cn/meshcore_ai_image_transmission_p1/",
+        "/cn/meshcore_ai_image_transmission_t1000e/",
+        "/cn/meshcore_ai_image_transmission_x1/"
+      ],
+      "others": [
+        "/cn/meshcore_ai_image_transmission_l2/",
+        "/cn/meshcore_ai_image_transmission_p1/",
+        "/cn/meshcore_ai_image_transmission_t1000e/",
+        "/cn/meshcore_ai_image_transmission_x1/"
+      ]
+    },
+    {
+      "title": "音频开发 | Seeed Studio Wiki",
+      "keepPathname": "/cn/meshcore_audio_development_l2/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/meshcore_audio_development_l2/",
+        "/cn/recamera_pro_audio_development/"
+      ],
+      "others": [
+        "/cn/recamera_pro_audio_development/"
+      ]
+    },
+    {
+      "title": "SD 卡游戏开发 | Seeed Studio Wiki",
+      "keepPathname": "/cn/meshcore_l2_pro_games/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/meshcore_l2_pro_games/",
+        "/cn/meshtastic_l2_pro_games/"
+      ],
+      "others": [
+        "/cn/meshtastic_l2_pro_games/"
+      ]
+    },
+    {
+      "title": "Meshtastic Network Monitor | Seeed Studio Wiki",
+      "keepPathname": "/meshtastic_node_monitor_l2/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/meshtastic_node_monitor_l2/",
+        "/es/meshtastic_node_monitor_l2/",
+        "/ja/meshtastic_node_monitor_l2/",
+        "/meshtastic_node_monitor_l2/"
+      ],
+      "others": [
+        "/cn/meshtastic_node_monitor_l2/",
+        "/es/meshtastic_node_monitor_l2/",
+        "/ja/meshtastic_node_monitor_l2/"
+      ]
+    },
+    {
+      "title": "Meshtastic 开发实用教程 | Seeed Studio Wiki",
+      "keepPathname": null,
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/meshtastic_source_code_practical_tutorial_t1000_e/"
+      ],
+      "others": [
+        "/cn/meshtastic_source_code_practical_tutorial_t1000_e/"
+      ]
+    },
+    {
+      "title": "Orbbec Gemini2 3D Camera | Seeed Studio Wiki",
+      "keepPathname": "/orbbec_gemini2/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/orbbec_gemini2/",
+        "/ja/orbbec_gemini2/",
+        "/orbbec_gemini2/"
+      ],
+      "others": [
+        "/cn/orbbec_gemini2/",
+        "/ja/orbbec_gemini2/"
+      ]
+    },
+    {
+      "title": "Home Assistant 集成 | Seeed Studio Wiki",
+      "keepPathname": "/cn/wio_tracker_home_assistant/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/reachymini_development_cases_home_assistant/",
+        "/cn/wio_tracker_home_assistant/"
+      ],
+      "others": [
+        "/cn/reachymini_development_cases_home_assistant/"
+      ]
+    },
+    {
+      "title": "reBot Arm T701 HT ROS 2 SDK | Seeed Studio Wiki",
+      "keepPathname": "/rebot_t701_ht_ros2/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/rebot_t701_ht_ros2/",
+        "/ja/rebot_t701_ht_ros2/",
+        "/rebot_t701_ht_ros2/"
+      ],
+      "others": [
+        "/cn/rebot_t701_ht_ros2/",
+        "/ja/rebot_t701_ht_ros2/"
+      ]
+    },
+    {
+      "title": "reCamera 2002 系列快速上手 | Seeed Studio Wiki",
+      "keepPathname": "/cn/recamera_gimbal_getting_start/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/recamera_gimbal_getting_start/",
+        "/cn/recamera_servies_getting_start/"
+      ],
+      "others": [
+        "/cn/recamera_servies_getting_start/"
+      ]
+    },
+    {
+      "title": "AI Robotics Wiki | Seeed Studio Wiki",
+      "keepPathname": "/cn/robotics_page/",
+      "keepDiscussionUrl": "https://github.com/Seeed-Studio/wiki-documents/discussions/5747",
+      "keepDiscussionNumber": 5747,
+      "pages": [
+        "/cn/robotics_page/",
+        "/robotics_page/"
+      ],
+      "others": [
+        "/robotics_page/"
+      ]
+    },
+    {
+      "title": "第 18 章 - 多模态学习与 VLA 基础 | Seeed Studio Wiki",
+      "keepPathname": "/cn/robotics/rebot_physical_ai_course_chapter_18/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/robotics/rebot_physical_ai_course_chapter_18/",
+        "/cn/robotics/soarm_physical_ai_course_chapter_18/"
+      ],
+      "others": [
+        "/cn/robotics/soarm_physical_ai_course_chapter_18/"
+      ]
+    },
+    {
+      "title": "第 19 章 - 机器人本体与 GR00T 系统架构 | Seeed Studio Wiki",
+      "keepPathname": "/cn/robotics/rebot_physical_ai_course_chapter_19/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/robotics/rebot_physical_ai_course_chapter_19/",
+        "/cn/robotics/soarm_physical_ai_course_chapter_19/"
+      ],
+      "others": [
+        "/cn/robotics/soarm_physical_ai_course_chapter_19/"
+      ]
+    },
+    {
+      "title": "简介 | Seeed Studio Wiki",
+      "keepPathname": "/cn/sensecap_combo_introduction/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/sensecap_combo_introduction/",
+        "/cn/t1000e_for_lorawan_introduction/"
+      ],
+      "others": [
+        "/cn/t1000e_for_lorawan_introduction/"
+      ]
+    },
+    {
+      "title": "3D 外壳 | Seeed Studio Wiki",
+      "keepPathname": "/cn/wio_tracker_l1_3d_enclosure/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/wio_tracker_l1_3d_enclosure_meshcore/",
+        "/cn/wio_tracker_l1_3d_enclosure/"
+      ],
+      "others": [
+        "/cn/wio_tracker_l1_3d_enclosure_meshcore/"
+      ]
+    },
+    {
+      "title": "Zephyr 开发 | Seeed Studio Wiki",
+      "keepPathname": "/cn/zephcore_getting_started_l1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/zephcore_getting_started_l1/",
+        "/cn/zephcore_getting_started_p1/",
+        "/cn/zephcore_getting_started_t1000e/",
+        "/cn/zephcore_getting_started_x1/"
+      ],
+      "others": [
+        "/cn/zephcore_getting_started_p1/",
+        "/cn/zephcore_getting_started_t1000e/",
+        "/cn/zephcore_getting_started_x1/"
+      ]
+    },
+    {
+      "title": "Damiao | Seeed Studio Wiki",
+      "keepPathname": "/damiao_series/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/damiao_series/",
+        "/ja/damiao_series/",
+        "/damiao_series/"
+      ],
+      "others": [
+        "/es/damiao_series/",
+        "/ja/damiao_series/"
+      ]
+    },
+    {
+      "title": "Ahorro de energía | Seeed Studio Wiki",
+      "keepPathname": "/es/easyskymesh_x1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/easyskymesh_t1000e/",
+        "/es/easyskymesh_wio_tracker_l1/",
+        "/es/easyskymesh_x1/"
+      ],
+      "others": [
+        "/es/easyskymesh_t1000e/",
+        "/es/easyskymesh_wio_tracker_l1/"
+      ]
+    },
+    {
+      "title": "FashionStar | Seeed Studio Wiki",
+      "keepPathname": "/fashionstar_servo/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/fashionstar_servo/",
+        "/ja/fashionstar_servo/",
+        "/fashionstar_servo/"
+      ],
+      "others": [
+        "/es/fashionstar_servo/",
+        "/ja/fashionstar_servo/"
+      ]
+    },
+    {
+      "title": "Feetech | Seeed Studio Wiki",
+      "keepPathname": "/feetech_servo/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/feetech_servo/",
+        "/ja/feetech_servo/",
+        "/feetech_servo/"
+      ],
+      "others": [
+        "/es/feetech_servo/",
+        "/ja/feetech_servo/"
+      ]
+    },
+    {
+      "title": "Flashear firmware | Seeed Studio Wiki",
+      "keepPathname": "/es/flash_meshtastic_kit/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/flash_meshtastic_kit/",
+        "/es/jetson_developtool_flash_firmware/"
+      ],
+      "others": [
+        "/es/jetson_developtool_flash_firmware/"
+      ]
+    },
+    {
+      "title": "Uso de periféricos integrados | Seeed Studio Wiki",
+      "keepPathname": "/es/function_0.96_inch_display_esp32s3/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/function_0.96_inch_display_esp32s3/",
+        "/es/function_0.96_inch_display_nrf52840/",
+        "/es/function_1.14_inch_display_esp32s3/",
+        "/es/function_1.14_inch_display_nrf52840/",
+        "/es/function_1.47_inch_touch_display_esp32s3/",
+        "/es/function_1.47_inch_touch_display_nrf52840/"
+      ],
+      "others": [
+        "/es/function_0.96_inch_display_nrf52840/",
+        "/es/function_1.14_inch_display_esp32s3/",
+        "/es/function_1.14_inch_display_nrf52840/",
+        "/es/function_1.47_inch_touch_display_esp32s3/",
+        "/es/function_1.47_inch_touch_display_nrf52840/"
+      ]
+    },
+    {
+      "title": "Primeros pasos con Meshtastic | Seeed Studio Wiki",
+      "keepPathname": "/es/x2_get_started_for_meshtastic/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/get_started_with_meshtastic_solar_node/",
+        "/es/get_started_with_meshtastic_wio_tracker_l1/",
+        "/es/get_started_with_meshtastic_wio_tracker_l2/",
+        "/es/x2_get_started_for_meshtastic/"
+      ],
+      "others": [
+        "/es/get_started_with_meshtastic_solar_node/",
+        "/es/get_started_with_meshtastic_wio_tracker_l1/",
+        "/es/get_started_with_meshtastic_wio_tracker_l2/"
+      ]
+    },
+    {
+      "title": "Primeros pasos con MeshCore | Seeed Studio Wiki",
+      "keepPathname": "/es/sensecap_t1000_e_meshcore/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/get_started_with_other_mesh_firmware/",
+        "/es/sensecap_meshtracker_x1_meshcore/",
+        "/es/sensecap_t1000_e_meshcore/"
+      ],
+      "others": [
+        "/es/get_started_with_other_mesh_firmware/",
+        "/es/sensecap_meshtracker_x1_meshcore/"
+      ]
+    },
+    {
+      "title": "HaLowLink 2 Wi-Fi HaLow Gateway | Seeed Studio Wiki",
+      "keepPathname": "/halowlink2_introduction/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/halowlink2_introduction/",
+        "/ja/halowlink2_introduction/",
+        "/halowlink2_introduction/"
+      ],
+      "others": [
+        "/es/halowlink2_introduction/",
+        "/ja/halowlink2_introduction/"
+      ]
+    },
+    {
+      "title": "Wi-Fi HaLow Media Gateway | Seeed Studio Wiki",
+      "keepPathname": "/halowlink2_media_gateway/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/halowlink2_media_gateway/",
+        "/ja/halowlink2_media_gateway/",
+        "/halowlink2_media_gateway/"
+      ],
+      "others": [
+        "/es/halowlink2_media_gateway/",
+        "/ja/halowlink2_media_gateway/"
+      ]
+    },
+    {
+      "title": "HighTorque SDK | Seeed Studio Wiki",
+      "keepPathname": "/hightorque_series/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/hightorque_series/",
+        "/ja/hightorque_series/",
+        "/hightorque_series/"
+      ],
+      "others": [
+        "/es/hightorque_series/",
+        "/ja/hightorque_series/"
+      ]
+    },
+    {
+      "title": "Transmisión de Imágenes | Seeed Studio Wiki",
+      "keepPathname": "/es/meshcore_ai_image_transmission_l1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/meshcore_ai_image_transmission_l1/",
+        "/es/meshcore_ai_image_transmission_l2/",
+        "/es/meshcore_ai_image_transmission_t1000e/"
+      ],
+      "others": [
+        "/es/meshcore_ai_image_transmission_l2/",
+        "/es/meshcore_ai_image_transmission_t1000e/"
+      ]
+    },
+    {
+      "title": "Transmisión de imágenes | Seeed Studio Wiki",
+      "keepPathname": "/es/meshcore_ai_image_transmission_p1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/meshcore_ai_image_transmission_p1/",
+        "/es/meshcore_ai_image_transmission_x1/"
+      ],
+      "others": [
+        "/es/meshcore_ai_image_transmission_x1/"
+      ]
+    },
+    {
+      "title": "Desarrollo de audio | Seeed Studio Wiki",
+      "keepPathname": "/es/meshcore_audio_development_l2/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/meshcore_audio_development_l2/",
+        "/es/recamera_pro_audio_development/"
+      ],
+      "others": [
+        "/es/recamera_pro_audio_development/"
+      ]
+    },
+    {
+      "title": "Desarrollo de juegos con tarjeta SD | Seeed Studio Wiki",
+      "keepPathname": "/es/meshcore_l2_pro_games/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/meshcore_l2_pro_games/",
+        "/es/meshtastic_l2_pro_games/"
+      ],
+      "others": [
+        "/es/meshtastic_l2_pro_games/"
+      ]
+    },
+    {
+      "title": "Tutorial de desarrollo de Meshtastic | Seeed Studio Wiki",
+      "keepPathname": null,
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/meshtastic_source_code_practical_tutorial_meshtracker_x1/",
+        "/es/meshtastic_source_code_practical_tutorial_solar_node/"
+      ],
+      "others": [
+        "/es/meshtastic_source_code_practical_tutorial_meshtracker_x1/",
+        "/es/meshtastic_source_code_practical_tutorial_solar_node/"
+      ]
+    },
+    {
+      "title": "Desarrolla con el LR2021 en MeshTracker X1 usando ESPHome | Seeed Studio Wiki",
+      "keepPathname": "/es/meshtracker_x1_lr2021_esphome_meshcore/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/meshtracker_x1_lr2021_esphome_meshcore/",
+        "/es/meshtracker_x1_lr2021_esphome_meshtastic/"
+      ],
+      "others": [
+        "/es/meshtracker_x1_lr2021_esphome_meshtastic/"
+      ]
+    },
+    {
+      "title": "MyActuator | Seeed Studio Wiki",
+      "keepPathname": "/myactuator_series/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/myactuator_series/",
+        "/ja/myactuator_series/",
+        "/myactuator_series/"
+      ],
+      "others": [
+        "/es/myactuator_series/",
+        "/ja/myactuator_series/"
+      ]
+    },
+    {
+      "title": "Integración con Home Assistant | Seeed Studio Wiki",
+      "keepPathname": "/es/wio_tracker_home_assistant/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/reachymini_development_cases_home_assistant/",
+        "/es/wio_tracker_home_assistant/"
+      ],
+      "others": [
+        "/es/reachymini_development_cases_home_assistant/"
+      ]
+    },
+    {
+      "title": "reBot-RS Ping-Pong | Seeed Studio Wiki",
+      "keepPathname": "/rebot_arm_b601_rs_ping_pong/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/rebot_arm_b601_rs_ping_pong/",
+        "/rebot_arm_b601_rs_ping_pong/"
+      ],
+      "others": [
+        "/es/rebot_arm_b601_rs_ping_pong/"
+      ]
+    },
+    {
+      "title": "reBot Arm T701 HT MIT Control SDK | Seeed Studio Wiki",
+      "keepPathname": "/rebot_t701_ht_control_mit/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/rebot_t701_ht_control_mit/",
+        "/rebot_t701_ht_control_mit/"
+      ],
+      "others": [
+        "/es/rebot_t701_ht_control_mit/"
+      ]
+    },
+    {
+      "title": "Capítulo 1 - Robots e IA Física | Seeed Studio Wiki",
+      "keepPathname": "/es/robotics/rebot_physical_ai_course_chapter_1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/robotics/rebot_physical_ai_course_chapter_1/",
+        "/es/robotics/soarm_physical_ai_course_chapter_1/"
+      ],
+      "others": [
+        "/es/robotics/soarm_physical_ai_course_chapter_1/"
+      ]
+    },
+    {
+      "title": "Capítulo 18 - Aprendizaje multimodal y fundamentos de VLA | Seeed Studio Wiki",
+      "keepPathname": "/es/robotics/rebot_physical_ai_course_chapter_18/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/robotics/rebot_physical_ai_course_chapter_18/",
+        "/es/robotics/soarm_physical_ai_course_chapter_18/"
+      ],
+      "others": [
+        "/es/robotics/soarm_physical_ai_course_chapter_18/"
+      ]
+    },
+    {
+      "title": "RobStride | Seeed Studio Wiki",
+      "keepPathname": "/robstride_control/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/robstride_control/",
+        "/ja/robstride_control/",
+        "/robstride_control/"
+      ],
+      "others": [
+        "/es/robstride_control/",
+        "/ja/robstride_control/"
+      ]
+    },
+    {
+      "title": "Comienza con Meshtastic | Seeed Studio Wiki",
+      "keepPathname": "/es/sensecap_t1000_e/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/sensecap_t1000_e/",
+        "/es/x1_get_started_for_meshtastic/"
+      ],
+      "others": [
+        "/es/x1_get_started_for_meshtastic/"
+      ]
+    },
+    {
+      "title": "Stackforce | Seeed Studio Wiki",
+      "keepPathname": "/stackforce_series/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/stackforce_series/",
+        "/ja/stackforce_series/",
+        "/stackforce_series/"
+      ],
+      "others": [
+        "/es/stackforce_series/",
+        "/ja/stackforce_series/"
+      ]
+    },
+    {
+      "title": "Carcasa 3D | Seeed Studio Wiki",
+      "keepPathname": "/es/wio_tracker_l1_3d_enclosure/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/wio_tracker_l1_3d_enclosure_meshcore/",
+        "/es/wio_tracker_l1_3d_enclosure/"
+      ],
+      "others": [
+        "/es/wio_tracker_l1_3d_enclosure_meshcore/"
+      ]
+    },
+    {
+      "title": "Desarrollo con Zephyr | Seeed Studio Wiki",
+      "keepPathname": "/es/zephcore_getting_started_l1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/zephcore_getting_started_l1/",
+        "/es/zephcore_getting_started_p1/",
+        "/es/zephcore_getting_started_t1000e/",
+        "/es/zephcore_getting_started_x1/"
+      ],
+      "others": [
+        "/es/zephcore_getting_started_p1/",
+        "/es/zephcore_getting_started_t1000e/",
+        "/es/zephcore_getting_started_x1/"
+      ]
+    },
+    {
+      "title": "省電力 | Seeed Studio Wiki",
+      "keepPathname": "/ja/easyskymesh_x1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/easyskymesh_t1000e/",
+        "/ja/easyskymesh_wio_tracker_l1/",
+        "/ja/easyskymesh_x1/"
+      ],
+      "others": [
+        "/ja/easyskymesh_t1000e/",
+        "/ja/easyskymesh_wio_tracker_l1/"
+      ]
+    },
+    {
+      "title": "オンボードペリフェラルの使い方 | Seeed Studio Wiki",
+      "keepPathname": "/ja/function_0.96_inch_display_esp32s3/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/function_0.96_inch_display_esp32s3/",
+        "/ja/function_1.14_inch_display_esp32s3/",
+        "/ja/function_1.14_inch_display_nrf52840/",
+        "/ja/function_1.47_inch_touch_display_esp32s3/"
+      ],
+      "others": [
+        "/ja/function_1.14_inch_display_esp32s3/",
+        "/ja/function_1.14_inch_display_nrf52840/",
+        "/ja/function_1.47_inch_touch_display_esp32s3/"
+      ]
+    },
+    {
+      "title": "オンボードペリフェラルの使用方法 | Seeed Studio Wiki",
+      "keepPathname": "/ja/function_0.96_inch_display_nrf52840/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/function_0.96_inch_display_nrf52840/",
+        "/ja/function_1.47_inch_touch_display_nrf52840/"
+      ],
+      "others": [
+        "/ja/function_1.47_inch_touch_display_nrf52840/"
+      ]
+    },
+    {
+      "title": "Meshtastic 入門 | Seeed Studio Wiki",
+      "keepPathname": "/ja/get_started_with_meshtastic_solar_node/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/get_started_with_meshtastic_solar_node/",
+        "/ja/get_started_with_meshtastic_wio_tracker_l2/"
+      ],
+      "others": [
+        "/ja/get_started_with_meshtastic_wio_tracker_l2/"
+      ]
+    },
+    {
+      "title": "Meshtastic を使い始める | Seeed Studio Wiki",
+      "keepPathname": "/ja/sensecap_t1000_e/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/get_started_with_meshtastic_wio_tracker_l1/",
+        "/ja/sensecap_t1000_e/",
+        "/ja/x2_get_started_for_meshtastic/"
+      ],
+      "others": [
+        "/ja/get_started_with_meshtastic_wio_tracker_l1/",
+        "/ja/x2_get_started_for_meshtastic/"
+      ]
+    },
+    {
+      "title": "MeshCore を使い始める | Seeed Studio Wiki",
+      "keepPathname": "/ja/sensecap_t1000_e_meshcore/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/get_started_with_other_mesh_firmware/",
+        "/ja/sensecap_t1000_e_meshcore/"
+      ],
+      "others": [
+        "/ja/get_started_with_other_mesh_firmware/"
+      ]
+    },
+    {
+      "title": "HighTorque Motor SDK | Seeed Studio Wiki",
+      "keepPathname": "/hightorque_control/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/hightorque_control/",
+        "/hightorque_control/"
+      ],
+      "others": [
+        "/ja/hightorque_control/"
+      ]
+    },
+    {
+      "title": "画像伝送 | Seeed Studio Wiki",
+      "keepPathname": "/ja/meshcore_ai_image_transmission_l1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/meshcore_ai_image_transmission_l1/",
+        "/ja/meshcore_ai_image_transmission_l2/",
+        "/ja/meshcore_ai_image_transmission_p1/",
+        "/ja/meshcore_ai_image_transmission_t1000e/",
+        "/ja/meshcore_ai_image_transmission_x1/"
+      ],
+      "others": [
+        "/ja/meshcore_ai_image_transmission_l2/",
+        "/ja/meshcore_ai_image_transmission_p1/",
+        "/ja/meshcore_ai_image_transmission_t1000e/",
+        "/ja/meshcore_ai_image_transmission_x1/"
+      ]
+    },
+    {
+      "title": "オーディオ開発 | Seeed Studio Wiki",
+      "keepPathname": "/ja/meshcore_audio_development_l2/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/meshcore_audio_development_l2/",
+        "/ja/recamera_pro_audio_development/"
+      ],
+      "others": [
+        "/ja/recamera_pro_audio_development/"
+      ]
+    },
+    {
+      "title": "SD カードを使ったゲーム開発 | Seeed Studio Wiki",
+      "keepPathname": "/ja/meshcore_l2_pro_games/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/meshcore_l2_pro_games/",
+        "/ja/meshtastic_l2_pro_games/"
+      ],
+      "others": [
+        "/ja/meshtastic_l2_pro_games/"
+      ]
+    },
+    {
+      "title": "MeshCore ノードマップ | Seeed Studio Wiki",
+      "keepPathname": null,
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/meshcore_node_map_meshtracker_x1/"
+      ],
+      "others": [
+        "/ja/meshcore_node_map_meshtracker_x1/"
+      ]
+    },
+    {
+      "title": "Meshtastic 開発チュートリアル | Seeed Studio Wiki",
+      "keepPathname": null,
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/meshtastic_source_code_practical_tutorial_meshtracker_x1/"
+      ],
+      "others": [
+        "/ja/meshtastic_source_code_practical_tutorial_meshtracker_x1/"
+      ]
+    },
+    {
+      "title": "reCamera Basic | Seeed Studio Wiki",
+      "keepPathname": "/recamera_basic/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/recamera_basic/",
+        "/recamera_basic/"
+      ],
+      "others": [
+        "/ja/recamera_basic/"
+      ]
+    },
+    {
+      "title": "reCamera 2002 シリーズ入門 | Seeed Studio Wiki",
+      "keepPathname": "/ja/recamera_gimbal_getting_start/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/recamera_gimbal_getting_start/",
+        "/ja/recamera_servies_getting_start/"
+      ],
+      "others": [
+        "/ja/recamera_servies_getting_start/"
+      ]
+    },
+    {
+      "title": "reComputer Industrial RK FAQ | Seeed Studio Wiki",
+      "keepPathname": "/recomputer_industrial_rk_faq/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/recomputer_industrial_rk_faq/",
+        "/recomputer_industrial_rk_faq/"
+      ],
+      "others": [
+        "/ja/recomputer_industrial_rk_faq/"
+      ]
+    },
+    {
+      "title": "reComputer RK FAQ | Seeed Studio Wiki",
+      "keepPathname": "/recomputer_rk_faq/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/recomputer_rk_faq/",
+        "/recomputer_rk_faq/"
+      ],
+      "others": [
+        "/ja/recomputer_rk_faq/"
+      ]
+    },
+    {
+      "title": "reComputer RK Module FAQ | Seeed Studio Wiki",
+      "keepPathname": "/recomputer_rk_module_faq/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/recomputer_rk_module_faq/",
+        "/recomputer_rk_module_faq/"
+      ],
+      "others": [
+        "/ja/recomputer_rk_module_faq/"
+      ]
+    },
+    {
+      "title": "reSpeaker 2-Mics Pi HAT V2.0 FAQ | Seeed Studio Wiki",
+      "keepPathname": "/respeaker_2_mics_pi_hat_faq/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/respeaker_2_mics_pi_hat_faq/",
+        "/respeaker_2_mics_pi_hat_faq/"
+      ],
+      "others": [
+        "/ja/respeaker_2_mics_pi_hat_faq/"
+      ]
+    },
+    {
+      "title": "reSpeaker Clip FAQ | Seeed Studio Wiki",
+      "keepPathname": "/respeaker_clip_faq/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/respeaker_clip_faq/",
+        "/respeaker_clip_faq/"
+      ],
+      "others": [
+        "/ja/respeaker_clip_faq/"
+      ]
+    },
+    {
+      "title": "reSpeaker Flex FAQ | Seeed Studio Wiki",
+      "keepPathname": "/respeaker_flex_faq/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/respeaker_flex_faq/",
+        "/respeaker_flex_faq/"
+      ],
+      "others": [
+        "/ja/respeaker_flex_faq/"
+      ]
+    },
+    {
+      "title": "reSpeaker Lite FAQ | Seeed Studio Wiki",
+      "keepPathname": "/respeaker_lite_faq/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/respeaker_lite_faq/",
+        "/respeaker_lite_faq/"
+      ],
+      "others": [
+        "/ja/respeaker_lite_faq/"
+      ]
+    },
+    {
+      "title": "reSpeaker XVF3000 FAQ | Seeed Studio Wiki",
+      "keepPathname": "/respeaker_xvf3000_faq/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/respeaker_xvf3000_faq/",
+        "/respeaker_xvf3000_faq/"
+      ],
+      "others": [
+        "/ja/respeaker_xvf3000_faq/"
+      ]
+    },
+    {
+      "title": "reSpeaker XVF3800 USB 4-Mic Array FAQ | Seeed Studio Wiki",
+      "keepPathname": "/respeaker_xvf3800_faq/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/respeaker_xvf3800_faq/",
+        "/respeaker_xvf3800_faq/"
+      ],
+      "others": [
+        "/ja/respeaker_xvf3800_faq/"
+      ]
+    },
+    {
+      "title": "第 1 章 - ロボットと Physical AI | Seeed Studio Wiki",
+      "keepPathname": "/ja/robotics/rebot_physical_ai_course_chapter_1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/robotics/rebot_physical_ai_course_chapter_1/",
+        "/ja/robotics/soarm_physical_ai_course_chapter_1/"
+      ],
+      "others": [
+        "/ja/robotics/soarm_physical_ai_course_chapter_1/"
+      ]
+    },
+    {
+      "title": "第 2 章 - ハードウェアとオープンソースプロジェクト | Seeed Studio Wiki",
+      "keepPathname": "/ja/robotics/rebot_physical_ai_course_chapter_2/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/robotics/rebot_physical_ai_course_chapter_2/",
+        "/ja/robotics/soarm_physical_ai_course_chapter_2/"
+      ],
+      "others": [
+        "/ja/robotics/soarm_physical_ai_course_chapter_2/"
+      ]
+    },
+    {
+      "title": "Wio-LR2021 Dev Kit | Seeed Studio Wiki",
+      "keepPathname": "/wio_lr2021_dev_kit_class/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/wio_lr2021_dev_kit_class/",
+        "/wio_lr2021_dev_kit_class/"
+      ],
+      "others": [
+        "/ja/wio_lr2021_dev_kit_class/"
+      ]
+    },
+    {
+      "title": "3D エンクロージャ | Seeed Studio Wiki",
+      "keepPathname": "/ja/wio_tracker_l1_3d_enclosure/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/wio_tracker_l1_3d_enclosure_meshcore/",
+        "/ja/wio_tracker_l1_3d_enclosure/"
+      ],
+      "others": [
+        "/ja/wio_tracker_l1_3d_enclosure_meshcore/"
+      ]
+    },
+    {
+      "title": "Arduino for Seeed Studio XIAO nRF54L15 | Seeed Studio Wiki",
+      "keepPathname": "/xiao_nrf54l15_sense_arduino/",
+      "keepDiscussionUrl": "https://github.com/Seeed-Studio/wiki-documents/discussions/4703",
+      "keepDiscussionNumber": 4703,
+      "pages": [
+        "/ja/xiao_nrf54l15_sense_arduino/",
+        "/xiao_nrf54l15_sense_arduino/"
+      ],
+      "others": [
+        "/ja/xiao_nrf54l15_sense_arduino/"
+      ]
+    },
+    {
+      "title": "Zephyr 開発 | Seeed Studio Wiki",
+      "keepPathname": "/ja/zephcore_getting_started_l1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/zephcore_getting_started_l1/",
+        "/ja/zephcore_getting_started_p1/",
+        "/ja/zephcore_getting_started_t1000e/",
+        "/ja/zephcore_getting_started_x1/"
+      ],
+      "others": [
+        "/ja/zephcore_getting_started_p1/",
+        "/ja/zephcore_getting_started_t1000e/",
+        "/ja/zephcore_getting_started_x1/"
+      ]
+    },
+    {
+      "title": "Economia de Energia | Wiki da Seeed Studio",
+      "keepPathname": "/pt-br/easyskymesh_x1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/easyskymesh_t1000e/",
+        "/pt-br/easyskymesh_x1/"
+      ],
+      "others": [
+        "/pt-br/easyskymesh_t1000e/"
+      ]
+    },
+    {
+      "title": "Cookbook ESPHome | Wiki da Seeed Studio",
+      "keepPathname": null,
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/xiao_075inch_epaper_panel_esphome/"
+      ],
+      "others": [
+        "/pt-br/xiao_075inch_epaper_panel_esphome/"
+      ]
+    },
+    {
+      "title": "Gravar firmware | Wiki da Seeed Studio",
+      "keepPathname": "/pt-br/flash_meshtastic_kit/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/flash_meshtastic_kit/",
+        "/pt-br/jetson_developtool_flash_firmware/"
+      ],
+      "others": [
+        "/pt-br/jetson_developtool_flash_firmware/"
+      ]
+    },
+    {
+      "title": "Uso dos Periféricos Onboard | Wiki da Seeed Studio",
+      "keepPathname": "/pt-br/function_0.96_inch_display_esp32s3/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/function_0.96_inch_display_esp32s3/",
+        "/pt-br/function_1.47_inch_touch_display_nrf52840/"
+      ],
+      "others": [
+        "/pt-br/function_1.47_inch_touch_display_nrf52840/"
+      ]
+    },
+    {
+      "title": "Uso dos periféricos onboard | Wiki da Seeed Studio",
+      "keepPathname": "/pt-br/function_1.14_inch_display_esp32s3/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/function_0.96_inch_display_nrf52840/",
+        "/pt-br/function_1.14_inch_display_esp32s3/",
+        "/pt-br/function_1.14_inch_display_nrf52840/",
+        "/pt-br/function_1.47_inch_touch_display_esp32s3/"
+      ],
+      "others": [
+        "/pt-br/function_0.96_inch_display_nrf52840/",
+        "/pt-br/function_1.14_inch_display_nrf52840/",
+        "/pt-br/function_1.47_inch_touch_display_esp32s3/"
+      ]
+    },
+    {
+      "title": "Comece a usar o MeshCore | Wiki da Seeed Studio",
+      "keepPathname": "/pt-br/sensecap_t1000_e_meshcore/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/get_started_with_meshcore_solar_node/",
+        "/pt-br/sensecap_meshtracker_x1_meshcore/",
+        "/pt-br/sensecap_t1000_e_meshcore/"
+      ],
+      "others": [
+        "/pt-br/get_started_with_meshcore_solar_node/",
+        "/pt-br/sensecap_meshtracker_x1_meshcore/"
+      ]
+    },
+    {
+      "title": "Primeiros passos com Meshtastic | Wiki da Seeed Studio",
+      "keepPathname": "/pt-br/x2_get_started_for_meshtastic/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/get_started_with_meshtastic_wio_tracker_l2/",
+        "/pt-br/x2_get_started_for_meshtastic/"
+      ],
+      "others": [
+        "/pt-br/get_started_with_meshtastic_wio_tracker_l2/"
+      ]
+    },
+    {
+      "title": "Transmissão de Imagem | Wiki da Seeed Studio",
+      "keepPathname": "/pt-br/meshcore_ai_image_transmission_l1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/meshcore_ai_image_transmission_l1/",
+        "/pt-br/meshcore_ai_image_transmission_l2/",
+        "/pt-br/meshcore_ai_image_transmission_p1/",
+        "/pt-br/meshcore_ai_image_transmission_t1000e/"
+      ],
+      "others": [
+        "/pt-br/meshcore_ai_image_transmission_l2/",
+        "/pt-br/meshcore_ai_image_transmission_p1/",
+        "/pt-br/meshcore_ai_image_transmission_t1000e/"
+      ]
+    },
+    {
+      "title": "Desenvolvimento de Áudio | Wiki da Seeed Studio",
+      "keepPathname": "/pt-br/meshcore_audio_development_l2/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/meshcore_audio_development_l2/",
+        "/pt-br/recamera_pro_audio_development/"
+      ],
+      "others": [
+        "/pt-br/recamera_pro_audio_development/"
+      ]
+    },
+    {
+      "title": "Desenvolvimento de jogos em cartão SD | Wiki da Seeed Studio",
+      "keepPathname": "/pt-br/meshcore_l2_pro_games/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/meshcore_l2_pro_games/",
+        "/pt-br/meshtastic_l2_pro_games/"
+      ],
+      "others": [
+        "/pt-br/meshtastic_l2_pro_games/"
+      ]
+    },
+    {
+      "title": "Tutorial de Desenvolvimento MeshCore | Wiki da Seeed Studio",
+      "keepPathname": "/pt-br/meshcore_source_code_pratical_tutorial_l1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/meshcore_source_code_pratical_tutorial_l1/",
+        "/pt-br/meshcore_source_code_pratical_tutorial_solar_node/",
+        "/pt-br/meshcore_source_code_pratical_tutorial_t1000_e/"
+      ],
+      "others": [
+        "/pt-br/meshcore_source_code_pratical_tutorial_solar_node/",
+        "/pt-br/meshcore_source_code_pratical_tutorial_t1000_e/"
+      ]
+    },
+    {
+      "title": "Tutorial de Desenvolvimento Meshtastic | Wiki da Seeed Studio",
+      "keepPathname": "/pt-br/meshtastic_source_code_practical_tutorial/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/meshtastic_source_code_practical_tutorial_meshtracker_x1/",
+        "/pt-br/meshtastic_source_code_practical_tutorial/"
+      ],
+      "others": [
+        "/pt-br/meshtastic_source_code_practical_tutorial_meshtracker_x1/"
+      ]
+    },
+    {
+      "title": "Desenvolva com o LR2021 no MeshTracker X1 usando ESPHome | Wiki da Seeed Studio",
+      "keepPathname": "/pt-br/meshtracker_x1_lr2021_esphome_meshcore/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/meshtracker_x1_lr2021_esphome_meshcore/",
+        "/pt-br/meshtracker_x1_lr2021_esphome_meshtastic/"
+      ],
+      "others": [
+        "/pt-br/meshtracker_x1_lr2021_esphome_meshtastic/"
+      ]
+    },
+    {
+      "title": "Integração com Home Assistant | Wiki da Seeed Studio",
+      "keepPathname": "/pt-br/wio_tracker_home_assistant/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/reachymini_development_cases_home_assistant/",
+        "/pt-br/wio_tracker_home_assistant/"
+      ],
+      "others": [
+        "/pt-br/reachymini_development_cases_home_assistant/"
+      ]
+    },
+    {
+      "title": "Introdução à Série reCamera 2002 | Wiki da Seeed Studio",
+      "keepPathname": "/pt-br/recamera_gimbal_getting_start/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/recamera_gimbal_getting_start/",
+        "/pt-br/recamera_servies_getting_start/"
+      ],
+      "others": [
+        "/pt-br/recamera_servies_getting_start/"
+      ]
+    },
+    {
+      "title": "Capítulo 1 - Robôs e Physical AI | Wiki da Seeed Studio",
+      "keepPathname": "/pt-br/robotics/rebot_physical_ai_course_chapter_1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/robotics/rebot_physical_ai_course_chapter_1/",
+        "/pt-br/robotics/soarm_physical_ai_course_chapter_1/"
+      ],
+      "others": [
+        "/pt-br/robotics/soarm_physical_ai_course_chapter_1/"
+      ]
+    },
+    {
+      "title": "Gabinete 3D | Wiki da Seeed Studio",
+      "keepPathname": "/pt-br/wio_tracker_l1_3d_enclosure/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/wio_tracker_l1_3d_enclosure_meshcore/",
+        "/pt-br/wio_tracker_l1_3d_enclosure/"
+      ],
+      "others": [
+        "/pt-br/wio_tracker_l1_3d_enclosure_meshcore/"
+      ]
+    },
+    {
+      "title": "Desenvolvimento com Zephyr | Wiki da Seeed Studio",
+      "keepPathname": "/pt-br/zephcore_getting_started_l1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/zephcore_getting_started_l1/",
+        "/pt-br/zephcore_getting_started_p1/",
+        "/pt-br/zephcore_getting_started_t1000e/",
+        "/pt-br/zephcore_getting_started_x1/"
+      ],
+      "others": [
+        "/pt-br/zephcore_getting_started_p1/",
+        "/pt-br/zephcore_getting_started_t1000e/",
+        "/pt-br/zephcore_getting_started_x1/"
+      ]
+    },
+    {
+      "title": "Power Saving | Seeed Studio Wiki",
+      "keepPathname": "/easyskymesh_x1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/easyskymesh_t1000e/",
+        "/easyskymesh_wio_tracker_l1/",
+        "/easyskymesh_x1/"
+      ],
+      "others": [
+        "/easyskymesh_t1000e/",
+        "/easyskymesh_wio_tracker_l1/"
+      ]
+    },
+    {
+      "title": "Onboard Peripheral Usage | Seeed Studio Wiki",
+      "keepPathname": "/function_0.96_inch_display_esp32s3/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/function_0.96_inch_display_esp32s3/",
+        "/function_0.96_inch_display_nrf52840/",
+        "/function_1.14_inch_display_esp32s3/",
+        "/function_1.14_inch_display_nrf52840/",
+        "/function_1.47_inch_touch_display_esp32s3/",
+        "/function_1.47_inch_touch_display_nrf52840/"
+      ],
+      "others": [
+        "/function_0.96_inch_display_nrf52840/",
+        "/function_1.14_inch_display_esp32s3/",
+        "/function_1.14_inch_display_nrf52840/",
+        "/function_1.47_inch_touch_display_esp32s3/",
+        "/function_1.47_inch_touch_display_nrf52840/"
+      ]
+    },
+    {
+      "title": "Get Started with MeshCore | Seeed Studio Wiki",
+      "keepPathname": "/sensecap_t1000_e_meshcore/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/get_started_with_meshcore_solar_node/",
+        "/get_started_with_other_mesh_firmware/",
+        "/sensecap_meshtracker_x1_meshcore/",
+        "/sensecap_t1000_e_meshcore/"
+      ],
+      "others": [
+        "/get_started_with_meshcore_solar_node/",
+        "/get_started_with_other_mesh_firmware/",
+        "/sensecap_meshtracker_x1_meshcore/"
+      ]
+    },
+    {
+      "title": "Get Started with Meshtastic | Seeed Studio Wiki",
+      "keepPathname": "/sensecap_t1000_e/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/get_started_with_meshtastic_solar_node/",
+        "/get_started_with_meshtastic_wio_tracker_l1/",
+        "/get_started_with_meshtastic_wio_tracker_l2/",
+        "/sensecap_t1000_e/",
+        "/x1_get_started_for_meshtastic/",
+        "/x2_get_started_for_meshtastic/"
+      ],
+      "others": [
+        "/get_started_with_meshtastic_solar_node/",
+        "/get_started_with_meshtastic_wio_tracker_l1/",
+        "/get_started_with_meshtastic_wio_tracker_l2/",
+        "/x1_get_started_for_meshtastic/",
+        "/x2_get_started_for_meshtastic/"
+      ]
+    },
+    {
+      "title": "Image Transmission | Seeed Studio Wiki",
+      "keepPathname": "/meshcore_ai_image_transmission_l1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/meshcore_ai_image_transmission_l1/",
+        "/meshcore_ai_image_transmission_l2/",
+        "/meshcore_ai_image_transmission_p1/",
+        "/meshcore_ai_image_transmission_t1000e/",
+        "/meshcore_ai_image_transmission_x1/"
+      ],
+      "others": [
+        "/meshcore_ai_image_transmission_l2/",
+        "/meshcore_ai_image_transmission_p1/",
+        "/meshcore_ai_image_transmission_t1000e/",
+        "/meshcore_ai_image_transmission_x1/"
+      ]
+    },
+    {
+      "title": "Audio Development | Seeed Studio Wiki",
+      "keepPathname": "/meshcore_audio_development_l2/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/meshcore_audio_development_l2/",
+        "/recamera_pro_audio_development/"
+      ],
+      "others": [
+        "/recamera_pro_audio_development/"
+      ]
+    },
+    {
+      "title": "SD Card Game Development | Seeed Studio Wiki",
+      "keepPathname": "/meshcore_l2_pro_games/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/meshcore_l2_pro_games/",
+        "/meshtastic_l2_pro_games/"
+      ],
+      "others": [
+        "/meshtastic_l2_pro_games/"
+      ]
+    },
+    {
+      "title": "Meshtastic Development Tutorial | Seeed Studio Wiki",
+      "keepPathname": null,
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/meshtastic_source_code_practical_tutorial_meshtracker_x1/"
+      ],
+      "others": [
+        "/meshtastic_source_code_practical_tutorial_meshtracker_x1/"
+      ]
+    },
+    {
+      "title": "Develop with the LR2021 on MeshTracker X1 using ESPHome | Seeed Studio Wiki",
+      "keepPathname": "/meshtracker_x1_lr2021_esphome_meshcore/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/meshtracker_x1_lr2021_esphome_meshcore/",
+        "/meshtracker_x1_lr2021_esphome_meshtastic/"
+      ],
+      "others": [
+        "/meshtracker_x1_lr2021_esphome_meshtastic/"
+      ]
+    },
+    {
+      "title": "Home Assistant Integration | Seeed Studio Wiki",
+      "keepPathname": "/wio_tracker_home_assistant/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/reachymini_development_cases_home_assistant/",
+        "/wio_tracker_home_assistant/"
+      ],
+      "others": [
+        "/reachymini_development_cases_home_assistant/"
+      ]
+    },
+    {
+      "title": "Use the Skill | Seeed Studio Wiki",
+      "keepPathname": "/recamera_pro_python_sdk_skill/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/recamera_2002_development_cpp_skill/",
+        "/recamera_pro_python_sdk_skill/"
+      ],
+      "others": [
+        "/recamera_2002_development_cpp_skill/"
+      ]
+    },
+    {
+      "title": "reCamera 2002 Series Getting Start | Seeed Studio Wiki",
+      "keepPathname": "/recamera_gimbal_getting_start/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/recamera_gimbal_getting_start/",
+        "/recamera_servies_getting_start/"
+      ],
+      "others": [
+        "/recamera_servies_getting_start/"
+      ]
+    },
+    {
+      "title": "Chapter 1 - Robots and Physical AI | Seeed Studio Wiki",
+      "keepPathname": "/robotics/rebot_physical_ai_course_chapter_1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/robotics/rebot_physical_ai_course_chapter_1/",
+        "/robotics/soarm_physical_ai_course_chapter_1/"
+      ],
+      "others": [
+        "/robotics/soarm_physical_ai_course_chapter_1/"
+      ]
+    },
+    {
+      "title": "Chapter 18 - Multimodal Learning and VLA Basics | Seeed Studio Wiki",
+      "keepPathname": "/robotics/rebot_physical_ai_course_chapter_18/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/robotics/rebot_physical_ai_course_chapter_18/",
+        "/robotics/soarm_physical_ai_course_chapter_18/"
+      ],
+      "others": [
+        "/robotics/soarm_physical_ai_course_chapter_18/"
+      ]
+    },
+    {
+      "title": "Chapter 19 - Robot Embodiment and GR00T System Architecture | Seeed Studio Wiki",
+      "keepPathname": "/robotics/rebot_physical_ai_course_chapter_19/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/robotics/rebot_physical_ai_course_chapter_19/",
+        "/robotics/soarm_physical_ai_course_chapter_19/"
+      ],
+      "others": [
+        "/robotics/soarm_physical_ai_course_chapter_19/"
+      ]
+    },
+    {
+      "title": "Chapter 2 - Hardware and the Open-Source Project | Seeed Studio Wiki",
+      "keepPathname": "/robotics/rebot_physical_ai_course_chapter_2/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/robotics/rebot_physical_ai_course_chapter_2/",
+        "/robotics/soarm_physical_ai_course_chapter_2/"
+      ],
+      "others": [
+        "/robotics/soarm_physical_ai_course_chapter_2/"
+      ]
+    },
+    {
+      "title": "Chapter 3 - Hardware Selection for Courses | Seeed Studio Wiki",
+      "keepPathname": "/robotics/rebot_physical_ai_course_chapter_3/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/robotics/rebot_physical_ai_course_chapter_3/",
+        "/robotics/soarm_physical_ai_course_chapter_3/"
+      ],
+      "others": [
+        "/robotics/soarm_physical_ai_course_chapter_3/"
+      ]
+    },
+    {
+      "title": "3D Enclosure | Seeed Studio Wiki",
+      "keepPathname": "/wio_tracker_l1_3d_enclosure/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/wio_tracker_l1_3d_enclosure_meshcore/",
+        "/wio_tracker_l1_3d_enclosure/"
+      ],
+      "others": [
+        "/wio_tracker_l1_3d_enclosure_meshcore/"
+      ]
+    },
+    {
+      "title": "Zephyr Development | Seeed Studio Wiki",
+      "keepPathname": "/zephcore_getting_started_l1/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/zephcore_getting_started_l1/",
+        "/zephcore_getting_started_p1/",
+        "/zephcore_getting_started_t1000e/",
+        "/zephcore_getting_started_x1/"
+      ],
+      "others": [
+        "/zephcore_getting_started_p1/",
+        "/zephcore_getting_started_t1000e/",
+        "/zephcore_getting_started_x1/"
+      ]
+    },
+    {
+      "title": "Economia de energia | Wiki da Seeed Studio",
+      "keepPathname": null,
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/pt-br/easyskymesh_wio_tracker_l1/"
+      ],
+      "others": [
+        "/pt-br/easyskymesh_wio_tracker_l1/"
       ]
     }
   ]

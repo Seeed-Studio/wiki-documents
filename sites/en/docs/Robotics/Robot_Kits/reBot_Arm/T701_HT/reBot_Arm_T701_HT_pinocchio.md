@@ -13,11 +13,11 @@ image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_st
 translation:
   skip: [zh-CN]
 last_update:
-  date: 11/19/2026
+  date: 12/22/2026
   author: liujunjie
 createdAt: '2026-11-17'
 url: https://wiki.seeedstudio.com/rebot_t701_ht_pinocchio/
-updatedAt: '2026-11-23'
+updatedAt: '2026-12-17'
 ---
 
 import '/src/css/rebot-wiki-style.css';
@@ -50,7 +50,7 @@ The T701-HT SDK uses Pinocchio to load the URDF model and compute end-effector p
 
 ## Prepare the Robot
 
-Install the SDK and its dependencies using the [T701 HT Quick Start installation instructions](https://wiki.seeedstudio.com/rebot_t701_ht_getting_started/#install-the-sdk). Then follow the remaining Quick Start steps to check the serial port mapping, read joint and gripper feedback, and verify the zero positions.
+Follow the [Quick Start](https://wiki.seeedstudio.com/rebot_t701_ht_getting_started/#install-the-sdk) to install the SDK, check joint and gripper feedback, and verify the zero positions.
 
 :::warning[Before running the examples on the robot]
 
@@ -59,7 +59,7 @@ Install the SDK and its dependencies using the [T701 HT Quick Start installation
 
 :::
 
-Whenever you open a new terminal or SSH session, go to the SDK root directory, activate the `t701-ht` Conda environment you created in the Quick Start, and enter the `scripts` directory.
+In a new terminal, run these commands from the SDK root.
 
 ```bash
 conda activate t701-ht
@@ -74,12 +74,14 @@ When prompted after launching an example, enter `1` for the left arm, `2` for th
 
 ## Verify Forward and Inverse Kinematics
 
-Forward kinematics computes the end-effector pose from the current joint angles. The inverse kinematics check solves for the joint angles that produce that pose and compares them with the current readings. Both examples use joint feedback only for their calculations and send a motor stop command when you exit with `Ctrl+C`.
+FK computes the end-effector pose from the current joint angles. The IK check uses the measured angles as its initial guess, solves for the same pose and compares the result with the measurements. Neither example sends motion targets. Both request braking on `Ctrl+C`.
+
+Motor feedback and commands use motor coordinates. Explicit joint angles for FK, IK and dynamics use URDF coordinates. Convert them with `q_urdf = arm.joint_signs * q_motor`. Multiply IK solutions and model gravity torques by `arm.joint_signs` to return to motor coordinates. The examples already do this.
 
 | Example | Command | Expected output |
 | --- | --- | --- |
 | Live forward kinematics (FK) | `python t701_ht_forward_kinematics_test.py` | Prints the end-effector position in meters and roll, pitch, and yaw (RPY) in degrees about once per second. |
-| FK to IK check at the current pose | `python t701_ht_inverse_kinematics_test.py` | Prints the current joint angles and end-effector position. If IK succeeds, it also prints the maximum joint angle error in radians. |
+| FK to IK check at the current pose | `python t701_ht_inverse_kinematics_test.py` | Prints the maximum and mean absolute errors between the computed and measured joint angles in radians. |
 
 </section>
 
@@ -91,10 +93,10 @@ Forward kinematics computes the end-effector pose from the current joint angles.
 
 | Example | Command | Expected behavior |
 | --- | --- | --- |
-| Gravity compensation | `python t701_ht_gravity_compensation.py` | Applies `0.8 × G(q)` subject to the torque limits and prints the compensation torque. |
+| Gravity compensation | `python t701_ht_gravity_compensation.py` | Applies `G(q)` within the torque limits and prints the compensation torque. |
 | Gravity compensation with FK output | `python t701_ht_gravity_compensation_with_fk.py` | Applies `G(q)` subject to the torque limits and prints the joint angles, compensation torque, and end-effector pose. |
 
-When you press `Ctrl+C`, both gravity compensation examples stop the motors directly.
+Support the arms at startup and exit. Torque commands begin as soon as the selected arms pass the feedback checks. Pressing `Ctrl+C` requests braking. The driver does not confirm that the arms have stopped.
 
 </section>
 
@@ -102,33 +104,22 @@ When you press `Ctrl+C`, both gravity compensation examples stop the motors dire
 
 ## Cartesian Control
 
-### Move to a target using IK
+On normal completion, the examples below return to zero and request braking. **During motion, the first `Ctrl+C` requests braking in the QP circle demo but starts a return to zero in the IK point-to-point and MoveL demos.** Press `Ctrl+C` again during the return to interrupt it and request braking.
 
-<div className="row row--align-top">
-<div className="col col--8" style={{minWidth: 0}}>
+### IK point-to-point motion with gripper control
 
-First returns the joints to zero. If the IK solution for the target pose passes the error check, the arm moves to the target using `moveJ`.
+After arm selection, the joints first return to zero. The demo verifies each IK solution and uses `moveJ` to reach the starting pose, raise the wrist and extend the arm. It opens and closes the gripper at all three poses before retracting and returning to zero. Leave room for the gripper to open and close.
 
 ```bash
 python t701_ht_inv_posvel_control.py
 ```
-
-</div>
-<div className="col col--4">
-<div className="image-frame" style={{marginTop: 0}}>
-
-![Move to a target using IK (MOVEJ) demo](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/T701_HT/pinocchio/rebot-t701-ht-ik-movej.gif)
-
-</div>
-</div>
-</div>
 
 ### Quadratic programming (QP) inverse kinematics
 
 <div className="row row--align-top">
 <div className="col col--8" style={{minWidth: 0}}>
 
-Moves to the initial VR pose, then raises the arm and traces a circle overhead.
+The arm moves close to zero with the elbow slightly bent, then rises and traces a circle overhead.
 
 ```bash
 python t701_ht_qp_ik.py
@@ -149,7 +140,9 @@ python t701_ht_qp_ik.py
 <div className="row row--align-top">
 <div className="col col--8" style={{minWidth: 0}}>
 
-Holds the target end-effector orientation while following straight-line, diagonal, and square paths in sequence.
+Both MoveL demos move directly from the measured pose to the VR starting pose without homing first. The translation demo keeps the end-effector orientation fixed and follows straight, diagonal and square paths in 5 seconds, excluding initial positioning and homing.
+
+On exit, the joints and connected grippers return to zero. For each arm, the program allows up to 5 extra seconds to reach zero after both planned trajectories end. On timeout it reports which joints or gripper missed the target and attempts to brake that arm. The other arm completes its own checks.
 
 ```bash
 python t701_ht_moveL_pos_control.py
@@ -167,13 +160,11 @@ python t701_ht_moveL_pos_control.py
 
 ### MoveL rotation
 
-Holds the target end-effector position while rotating about the end effector's local axes and performing a conical motion.
+The demo keeps the target midpoint between the fingertips fixed. It rotates about local axes for 5 seconds, then follows a conical motion for another 5 seconds.
 
 ```bash
 python t701_ht_moveL_rotate_control.py
 ```
-
-Both MoveL examples start by moving to the initial VR pose. Each trajectory runs for 5 seconds, excluding initial positioning and the return to zero. All four examples in this section return to zero and stop at the end.
 
 </section>
 
@@ -184,12 +175,12 @@ Both MoveL examples start by moving to the initial VR pose. Each trajectory runs
 - **Translate.** Use `W` / `S`, `A` / `D`, and `Q` / `E` to move along the X, Y, and Z axes, respectively.
 - **Rotate.** Use `1` / `2`, `3` / `4`, and `5` / `6` to rotate about the X, Y, and Z axes, respectively.
 - **Reset the reference posture.** In the null-space posture lock example, press `R` to set the current joint posture as the reference.
-- **Exit.** Press `Esc` or `Ctrl+C` to return to zero and stop.
+- **Exit.** During keyboard control, press `Esc` or `Ctrl+C` to attempt a return to zero followed by braking.
 
 <div className="row row--align-top">
 <div className="col col--8" style={{minWidth: 0}}>
 
-Run these examples in an interactive local terminal or SSH session. After you select the arms, they automatically move to the initial VR pose before accepting keyboard input.
+Run these examples in a local desktop terminal so `pynput` can read keystrokes. After selection, the arms return to zero and move to the starting pose before accepting keyboard input.
 
 **End-effector pose**
 
@@ -235,7 +226,7 @@ python t701_ht_keyboard_cartesian_pd_nullspace_lock_control.py
 
 :::warning[Scope of collision prediction]
 
-Once the arms reach the initial VR pose, the end-effector velocity example with collision prediction checks for collisions and joint limit violations over the next 0.20 seconds. Collision checks use the STL meshes in `T701-HT_URDF/meshes/` and include collisions between the arms in dual-arm mode. Leave clearance during startup and the return to zero, and allow extra space for the grippers and the actual stopping distance.
+After initial positioning, the collision demo samples the next 0.20 seconds to check joint limits and collisions between nonadjacent URDF meshes. Dual-arm mode checks for collisions between arms. Single-arm mode excludes the other arm. The model uses fixed fingers and excludes external obstacles. Allow room for motion and braking during startup and homing.
 
 :::
 

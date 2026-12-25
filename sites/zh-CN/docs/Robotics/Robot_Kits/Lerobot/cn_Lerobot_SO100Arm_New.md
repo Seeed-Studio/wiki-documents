@@ -1,7 +1,7 @@
 ---
 description: "用 LeRobot 配置 Seeed SO-101，完成组装、校准、遥操作、数据采集和训练。教程也标明适用 SO-100 的步骤。"
 title: "Seeed SO-101 LeRobot 入门教程"
-keywords: ["Seeed SO-101","lerobot SO-101","LeRobot","Hugging Face","Arm","Robotics"]
+keywords: ["Seeed SO-101","LeRobot SO-101","LeRobot","Hugging Face","Arm","Robotics"]
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp
 slug: /lerobot_so100m_new
 aliases:
@@ -22,6 +22,7 @@ import CodeBlock from '@theme/CodeBlock';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
+import So101CommunityShowcase from '@site/src/components/robotics/So101CommunityShowcase';
 
 # Seeed SO-101 LeRobot 入门教程（含 SO-100）
 
@@ -341,8 +342,7 @@ ffmpeg 相关异常说明已统一整理到文末 FAQ。
 conda remove opencv   # 卸载 OpenCV
 pip3 install opencv-python==4.10.0.84  # 使用 pip3 安装指定版本 OpenCV
 conda install -y -c conda-forge ffmpeg
-conda uninstall numpy
-pip3 install numpy==1.26.0  # 该版本需与 Torchvision 兼容`}
+python -m pip check`}
 </CodeBlock>
 
 </div>
@@ -1542,27 +1542,27 @@ lerobot-record \\
   </div>
 
 <CodeBlock language="bash">
-{`echo \${HF_USER}/so101_test`}
+{`echo \${HF_USER}/record-test`}
 </CodeBlock>
 
 如果您没有使用 `--dataset.push_to_hub=false` ，并上传了数据，您也可以在本地通过以下命令进行可视化：
 
 <CodeBlock language="bash">
 {`lerobot-dataset-viz \\
-  --repo-id \${HF_USER}/so101_test`}
+  --repo-id \${HF_USER}/record-test`}
 </CodeBlock>
 
 如果您使用了 `--dataset.push_to_hub=false` ，没有上传数据，您也可以通过以下命令在本地进行可视化：
 
 <CodeBlock language="bash">
 {`lerobot-dataset-viz \\
-  --repo-id seeedstudio123 \\
-  --root ~/.cache/huggingface/lerobot/seeedstudio123 \\
+  --repo-id seeedstudio123/test \\
+  --root ~/.cache/huggingface/lerobot/seeedstudio123/test \\
   --episode-index 0 \\
   --display-compressed-images false`}
 </CodeBlock>
 
-这里，`repo-id`：`seeedstudio123` 是数据收集时自定义的名称，`root` 是数据集在硬盘上的绝对路径，`episode-index` 是想查看的具体轮次。
+这里，`repo-id`：`seeedstudio123/test` 是数据收集时自定义的名称，`root` 是数据集在硬盘上的绝对路径，`episode-index` 是想查看的具体轮次。
 
 <div className="image-frame">
       <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/visualize_datasets.png" alt="LeRobot 数据集查看器，展示相机录像与机器人关节状态和动作曲线" />
@@ -1585,8 +1585,8 @@ lerobot-record \\
   --robot.type=so101_follower \\
   --robot.port=/dev/ttyACM0 \\
   --robot.id=my_awesome_follower_arm \\
-  --dataset.repo_id=seeedstudio123 \\
-  --dataset.root=~/.cache/huggingface/lerobot/seeedstudio123 \\
+  --dataset.repo_id=seeedstudio123/test \\
+  --dataset.root=~/.cache/huggingface/lerobot/seeedstudio123/test \\
   --dataset.episode=0`}
 </CodeBlock>
 
@@ -1630,8 +1630,9 @@ lerobot-record \\
 
 <CodeBlock language="bash">
 {`lerobot-train \\
-  --dataset.repo_id=\${HF_USER}/so101_test \\
+  --dataset.repo_id=\${HF_USER}/record-test \\
   --policy.type=act \\
+  --policy.repo_id=\${HF_USER}/act_so101_test \\
   --output_dir=outputs/train/act_so101_test \\
   --job_name=act_so101_test \\
   --policy.device=cuda \\
@@ -1649,7 +1650,7 @@ lerobot-record \\
   --job_name=act_so101_test \\
   --policy.device=cuda \\
   --trackio.enable=false \\
-  --policy.push_to_hub=false\\
+  --policy.push_to_hub=false \\
   --steps=300000`}
 </CodeBlock>
 
@@ -1677,35 +1678,36 @@ lerobot-record \\
 
 | 项目 | 说明 |
 | --- | --- |
-| 数据集指定 | 我们通过 `--dataset.repo_id=\${HF_USER}/so101_test` 参数提供了数据集。 |
+| 数据集指定 | 我们通过 `--dataset.repo_id=\${HF_USER}/record-test` 参数提供了数据集。 |
 | 训练步数 | 我们通过 `--steps=300000` 修改训练步数，算法默认为800000，根据自己的任务难易程度，来进行调整，如果不确定，可以调高一些，因为训练过程中会生成检查点，评估可以从检查点开始。 |
 | 策略类型 | 我们使用 `policy.type=act` 提供了策略，同样你可以更换[act,diffusion,pi0,pi0fast,pi0fast,sac,smolvla]等策略，这将从 `configuration_act.py` 加载配置。重要的是，这个策略会自动适应您机器人（例如 `laptop` 和 `phone`）的电机状态、电机动作和摄像头数量，这些信息已保存在您的数据集中。 |
 | 设备选择 | 我们提供了 `policy.device=cuda`，因为我们正在 NVIDIA GPU 上进行训练，但您可以使用 `policy.device=mps` 在 Apple Silicon 上进行训练。 |
-| 可视化工具 | 我们提供了 `wandb.enable=true` 来使用 [Weights and Biases](https://docs.wandb.ai/quickstart) 可视化训练图表。这是可选的，但如果您使用它，请确保您已通过运行 `wandb login` 登录。 |
+| 可视化工具 | 使用 `--trackio.enable=true` 可记录训练指标。 |
 
 </div>
 
 **评估**
 
-您可以使用 [`lerobot/record.py`](https://github.com/huggingface/lerobot/blob/main/lerobot/record.py) 中的 `record` 功能，但需要将策略训练结果训练结果权重文件作为输入。例如，运行以下命令记录 10 个评估回合：
+使用 `lerobot-rollout --strategy.type=episodic` 加载训练好的策略，并沿用采集时的机械臂 ID、相机配置和任务描述。
 
 <CodeBlock language="bash">
 {`lerobot-rollout \\
   --strategy.type=episodic \\
-  --policy.path=\${HF_USER}/act_policy \\
+  --policy.path=\${HF_USER}/act_so101_test \\
   --robot.type=so101_follower \\
   --robot.port=/dev/ttyACM0 \\
-  --robot.cameras="{ front: {type: opencv, index_or_path: 8, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}" \\
+  --robot.id=my_awesome_follower_arm \\
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \\
   --display_data=true \\
-  --dataset.single_task="Your task description" \\
-  --dataset.repo_id=\${HF_USER}/eval_so101 \\
+  --dataset.single_task="Grab the black cube" \\
+  --dataset.repo_id=\${HF_USER}/rollout_so101 \\
   --dataset.num_episodes=10 \\
   --dataset.episode_time_s=60`}
 </CodeBlock>
 
 1. `--policy.path` 参数，指示您的策略训练结果权重文件的路径（例如 `outputs/train/act_so101_test/checkpoints/last/pretrained_model`）。如果您将模型训练结果权重文件上传到 Hub，也可以使用模型仓库（例如 `\${HF_USER}/act_so100_test`）。
-2. 数据集的名称 `dataset.repo_id`以 `eval_` 开头，这个操作会在你评估的时候为你单独录制评估时候的视频和数据，将保存在 `eval_` 开头的文件夹下，例如`seeed/eval_test123`。
-3. 如果评估阶段遇到`File exists: 'home/xxxx/.cache/huggingface/lerobot/xxxxx/seeed/eval_xxxx'`请先删除`eval_`开头的这个文件夹再次运行程序。
+2. 评估录制的 `--dataset.repo_id` 必须使用以 `rollout_` 开头的数据集名，例如 `\${HF_USER}/rollout_so101`。
+3. 如果收到 `File exists`，换一个 `rollout_` 数据集名，或去掉 `--dataset.no_stamp=true` 以自动追加时间戳。
 4. 当遇到 `mean is infinity. You should either initialize with stats as an argument or use a pretrained model`请注意 `--robot.cameras` 这个参数中的 `front` 和 `side`等关键词必须和采集数据集的时候保持严格一致。
 
 </details>
@@ -1740,12 +1742,14 @@ SmolVLA 是“底座模型”，要在你的桌面、你的相机、你的夹爪
 
 使用 `smolvla_base`（预训练的 450M 模型）作为起点，在你的数据集上微调。官方示例是训练 20k steps；在一张 A100 上大约需要 4 小时（仅供参考，实际会因硬件而变）。
 
-如果你没有可用的 GPU，可以考虑用 Colab 的 notebook 方式训练（见官方教程）。
+如果你没有可用的 GPU，可以考虑用 Colab 的 notebook 方式训练（见官方教程）。训练和推理使用相同的 `--rename_map`，把录制用的 `front`、`side` 映射到 `smolvla_base` 的相机输入。
 
 <CodeBlock language="bash">
 {`lerobot-train \\
   --policy.path=lerobot/smolvla_base \\
-  --dataset.repo_id=\${HF_USER}/mydataset \\
+  --dataset.repo_id=\${HF_USER}/record-test \\
+  --policy.repo_id=\${HF_USER}/so101_smolvla \\
+  --rename_map='{"observation.images.front": "observation.images.camera1", "observation.images.side": "observation.images.camera2"}' \\
   --batch_size=64 \\
   --steps=20000 \\
   --output_dir=outputs/train/my_smolvla \\
@@ -1768,14 +1772,15 @@ SmolVLA 是“底座模型”，要在你的桌面、你的相机、你的夹爪
   --strategy.type=episodic \\
   --robot.type=so101_follower \\
   --robot.port=/dev/ttyACM0 \\
-  --robot.id=my_blue_follower_arm \\
+  --robot.id=my_awesome_follower_arm \\
   --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \\
-  --dataset.single_task="Grasp a lego block and put it in the bin." \\
+  --rename_map='{"observation.images.front": "observation.images.camera1", "observation.images.side": "observation.images.camera2"}' \\
+  --dataset.single_task="Grab the black cube" \\
   --dataset.no_stamp=true \\
-  --dataset.repo_id=\${HF_USER}/eval_DATASET_NAME_test \\
+  --dataset.repo_id=\${HF_USER}/rollout_so101_smolvla \\
   --dataset.episode_time_s=50 \\
   --dataset.num_episodes=10 \\
-  --policy.path=\${HF_USER}/FINETUNE_MODEL_NAME`}
+  --policy.path=\${HF_USER}/so101_smolvla`}
 </CodeBlock>
 
 参数怎么填：
@@ -1862,7 +1867,7 @@ python -m pip install "lerobot[feetech,core_scripts,training,pi] @ git+https://g
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
   --dataset.no_stamp=true \\
-  --dataset.repo_id=\${HF_USER}/eval_my_pi0_test \\
+  --dataset.repo_id=\${HF_USER}/rollout_my_pi0_test \\
   --dataset.single_task="Put lego brick into the transparent box" \\
   --dataset.episode_time_s=50 \\
   --dataset.num_episodes=10 \\
@@ -1947,7 +1952,7 @@ python -m pip install "lerobot[feetech,core_scripts,training,pi] @ git+https://g
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
   --dataset.no_stamp=true \\
-  --dataset.repo_id=\${HF_USER}/eval_my_pi05_test \\
+  --dataset.repo_id=\${HF_USER}/rollout_my_pi05_test \\
   --dataset.single_task="Put lego brick into the transparent box" \\
   --dataset.episode_time_s=50 \\
   --dataset.num_episodes=10 \\
@@ -2605,6 +2610,14 @@ macOS：
   --config_path=outputs/train/act_so101_test/checkpoints/last/pretrained_model/train_config.json \\
   --resume=true`}
 </CodeBlock>
+</section>
+
+<section className="section-card" aria-labelledby="community-showcase">
+
+## Seeed SO-101 社区案例 {#community-showcase}
+
+<So101CommunityShowcase language="cn" />
+
 </section>
 
 ## FAQ

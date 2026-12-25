@@ -252,6 +252,20 @@ module.exports = (async () => {
       wikiAiPocEnabled:
         process.env.WIKI_AI_POC === '1' && process.env.NODE_ENV !== 'production',
       wikiAiApiOrigin: process.env.WIKI_AI_API_ORIGIN || '',
+      // Enable static .md routes on core product-line docs; set to ['@site/docs/'] to enable site-wide.
+      markdownRouteSourcePrefixes: [
+        '@site/docs/Sensor/SeeedStudio_XIAO/',
+        '@site/docs/Sensor/SeeedStudio_XIAO_Gadgets/',
+        '@site/docs/FAQ/XIAO/',
+        '@site/docs/Sensor/Grove/',
+        '@site/docs/Sensor/ePaper_Displays/',
+        '@site/docs/Sensor/LCD_Displays/',
+        '@site/docs/Sensor/Wio_Terminal/',
+        '@site/docs/FAQ/wio_terminal/',
+        '@site/docs/Sensor/Seeeduino_Series/',
+        '@site/docs/Sensor/mmWave_radar_sensor/',
+        '@site/docs/Sensor/IOT_Button_for_ESPHOME/',
+      ],
     },
     themes: ['docusaurus-theme-search-typesense'],
     scripts: [
@@ -431,6 +445,7 @@ module.exports = (async () => {
           enabledActions: ['copy', 'view', 'chatgpt', 'claude', 'gemini'],
         },
       ],
+      path.resolve(__dirname, '../../plugins/markdown-routes'),
     ],
 
     themeConfig:
@@ -616,7 +631,6 @@ module.exports = (async () => {
             {
               type: 'dropdown',
               label: 'Get Involved',
-              to: 'https://www.seeedstudio.com/ranger-program',
               position: 'left',
               className: 'navbar_dorp_items',
               items: [
@@ -625,26 +639,12 @@ module.exports = (async () => {
                   to: 'https://www.seeedstudio.com/blog/affiliate-program/',
                 },
                 {
-                  label: 'Rangers',
-                  to: 'https://www.seeedstudio.com/ranger-program/',
-                },
-                {
                   label: 'Contributors',
                   to: '/contributors',
                 },
                 {
-                  label: 'Apply for Rangers',
-                  href:
-                    'https://docs.google.com/forms/d/e/1FAIpQLSdiAWHmRJqgVNTJyJDkzhufc1dygFyhWFyEtUTm-mrgSKaEgg/viewform',
-                },
-                {
                   label: 'Direct to Assignments',
                   href: 'https://github.com/orgs/Seeed-Studio/projects/6',
-                },
-                {
-                  label: 'More about Rangers',
-                  href:
-                    'https://www.seeedstudio.com/blog/2023/09/15/join-the-seeed-ranger-program-empowering-developers-and-building-communities/',
                 },
                 {
                   label: 'More about Contributors',
@@ -829,7 +829,7 @@ module.exports = (async () => {
         },
         announcementBar: {
           id: 'support_us',
-          content: '<span id="announcement-text">Collaborate with Seeed - <a target="_blank" href="https://www.seeedstudio.com/blog/affiliate-program/">Creator</a>, <a target="_blank" href="https://www.seeedstudio.com/ranger-program/">Ranger</a>, or <a target="_blank" href="https://wiki.seeedstudio.com/contributors/">Contributor</a>, there is always a role ideal for you!</span>',
+          content: '<span id="announcement-text">Collaborate with Seeed - <a target="_blank" href="https://www.seeedstudio.com/blog/affiliate-program/">Creator</a> or <a target="_blank" href="https://wiki.seeedstudio.com/contributors/">Contributor</a>, there is always a role ideal for you!</span>',
           backgroundColor: '#013949',
           textColor: '#FFFFFF',
           isCloseable: false,

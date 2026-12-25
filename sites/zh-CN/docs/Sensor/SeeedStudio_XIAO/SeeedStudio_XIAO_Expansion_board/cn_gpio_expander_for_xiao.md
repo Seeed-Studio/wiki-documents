@@ -1,5 +1,5 @@
 ---
-description: 创建一个包含丰富内容的文档页面。
+description: "MCP23017 I2C GPIO 扩展板，为 Seeed Studio XIAO 开发板增加 16 个可配置数字输入/输出引脚，并提供 Grove 接口和排针引出。"
 title: XIAO IO 扩展板
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /io_expander_for_xiao

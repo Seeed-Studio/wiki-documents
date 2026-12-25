@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Ethernet
+description: "microSDカードスロットと2つのオンボードGroveコネクタを備えた、ATmega328P + WIZnet W5100 RJ45 Ethernetボード、Seeeduino Ethernet。"
 title: Seeeduino Ethernet
 keywords:
   - Seeeduino
@@ -7,9 +7,9 @@ image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Seeeduino_Ethernet
 sku: 102010000
 last_update:
-  date: 05/15/2025
+  date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-05-27'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Seeeduino_Ethernet/
 ---

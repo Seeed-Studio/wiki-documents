@@ -1,5 +1,5 @@
 ---
-description: Pin multiplexing with Seeed Studio XIAO RA4M1.
+description: "Pin multiplexing guide for XIAO RA4M1 (Renesas RA4M1 Cortex-M4) covering 19 digital IOs, 6 analog inputs, PWM, 2x UART, 2x I2C, 2x SPI, and CAN bus wiring."
 title: Pin Multiplexing with Seeed Studio XIAO RA4M1
 keywords:
   - ra4m1
@@ -12,7 +12,7 @@ last_update:
   date: 08/15/2024
   author: Jason
 createdAt: '2024-08-21'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/xiao_ra4m1_pin_multiplexing/
 ---
 

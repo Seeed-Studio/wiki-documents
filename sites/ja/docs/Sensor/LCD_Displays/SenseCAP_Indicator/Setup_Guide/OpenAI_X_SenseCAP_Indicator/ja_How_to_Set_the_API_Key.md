@@ -1,16 +1,16 @@
 ---
-description: API キーの設定方法
+description: "タッチスクリーン UI または ESP32-S3 USB シリアルコンソールを使用して、SenseCAP Indicator の Wi-Fi 認証情報を設定し、OpenAI API キーを設定します。"
 title: API キーの設定方法
 keywords:
-  - Get Started with SenseCAP Indicator
+  - SenseCAP Indicator の入門ガイド
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Sensor/SenseCAP/SenseCAP_Indicator/Set_An_API_Key
 sidebar_position: 4
 last_update:
   date: 5/31/2023
   author: Thomas
-createdAt: '2025-05-27'
-updatedAt: '2025-09-10'
+createdAt: '2023-05-17'
+updatedAt: '2023-12-21'
 url: https://wiki.seeedstudio.com/ja/Sensor/SenseCAP/SenseCAP_Indicator/Set_An_API_Key/
 ---
 

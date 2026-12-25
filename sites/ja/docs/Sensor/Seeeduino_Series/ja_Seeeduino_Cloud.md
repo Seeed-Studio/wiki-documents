@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Cloud
+description: "ATmega32U4 MCUとDragino HE OpenWrt Linux 2.4 GHz Wi-Fi SoC（Arduino Yun互換）を組み合わせ、2つのGroveポートを備えたSeeeduino Cloud IoTボード。"
 title: Seeeduino Cloud
 keywords:
   - Seeeduino
@@ -7,9 +7,9 @@ image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Seeeduino_Cloud
 sku: 102010021
 last_update:
-  date: 05/15/2025
+  date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-05-27'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Seeeduino_Cloud/
 ---

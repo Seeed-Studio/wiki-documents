@@ -1502,6 +1502,15 @@ const sidebars = {
         },
         {
           type: 'category',
+          label: 'XIAO CH32X035',
+          items: [
+            { type: 'doc', id: 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_CH32X035/ja_xiao-ch32x035-getting-started', label: 'Seeed Studio XIAO CH32X035 入門ガイド' },
+            { type: 'doc', id: 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_CH32X035/ja_xiao-ch32x035-pin-multiplexing', label: 'Seeed Studio XIAO CH32X035のピン多重化' },
+            { type: 'doc', id: 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_CH32X035/ja_xiao-ch32x035-platformio', label: 'PlatformIO を使用した XIAO CH32X035' },
+          ],
+        },
+        {
+          type: 'category',
           label: 'XIAO デバッグメイト',
           collapsed: true,
           collapsible: true,
@@ -2258,10 +2267,14 @@ const sidebars = {
           collapsible: true,
           link: {
             type: 'doc',
-            id: 'Sensor/reSpeaker_clip/ja_respeaker_clip_getting_started',
+            id: 'Sensor/reSpeaker_clip/ja_respeaker_clip_hub',
           },
           items: [
-            'Sensor/reSpeaker_clip/ja_respeaker_clip_getting_started',
+            {
+              type: 'doc',
+              id: 'Sensor/reSpeaker_clip/ja_respeaker_clip_getting_started',
+              label: '入門ガイド',
+            },
             'Sensor/reSpeaker_clip/ja_respeaker_clip_basic_sdk_guide',
             'Sensor/reSpeaker_clip/ja_respeaker_clip_rtc_streaming',
             'Sensor/reSpeaker_clip/ja_respeaker_clip_service_integration',

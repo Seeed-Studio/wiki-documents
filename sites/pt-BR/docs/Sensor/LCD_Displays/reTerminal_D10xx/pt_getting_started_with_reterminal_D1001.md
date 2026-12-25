@@ -1,6 +1,6 @@
 ---
-description: Este artigo irá guiá-lo para começar rapidamente a usar o reTerminal D1001.
-title: Introdução ao reTerminal D1001
+description: "Terminal multimídia reTerminal D1001 equipado com ESP32-P4 (32 MB de PSRAM/Flash) + ESP32-C6 SDIO Wi-Fi 6/BLE, tela sensível ao toque MIPI-DSI de 8 polegadas e 800x1280, câmera SC2356 e áudio ES8311/ES7210."
+title: Primeiros passos com o reTerminal D1001
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp
 slug: /getting_started_with_reterminal_d1001
 sku: 100058144
@@ -9,14 +9,14 @@ last_update:
   date: 7/17/2026
   author: Jackson.Li
 createdAt: '2026-03-06'
-updatedAt: '2026-07-17'
+updatedAt: '2026-12-18'
 url: https://wiki.seeedstudio.com/pt-br/getting_started_with_reterminal_d1001/
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Introdução ao reTerminal D1001
+# Primeiros passos com o reTerminal D1001
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.jpg" style={{width:800, height:'auto'}}/></div>
 
@@ -26,89 +26,124 @@ import TabItem from '@theme/TabItem';
     </a>
 </div><br />
 
+:::note Revisão de hardware V2.0
+O reTerminal D1001 está passando para a revisão de hardware V2.0, que atualiza a implementação do ESP32-P4 para **ESP32-P4NRW32X (revisão do chip v3.2)** e adiciona um **medidor de carga da bateria BQ27220**. A plataforma sem fio ESP32-C6, a tela sensível ao toque de 8 polegadas, a câmera e a arquitetura de áudio permanecem inalteradas. Consulte [Revisão de hardware V2.0](#revisão-de-hardware-v20) e [Medidor de carga da bateria (V2.0)](#medidor-de-carga-da-bateria-v20) para obter detalhes.
+:::
+
 ## Introdução ao produto
 
 ### Visão geral
-O reTerminal D1001 é um terminal inteligente de interação com tela grande, alimentado pelo mais recente chip de alto desempenho **ESP32-P4** da Espressif. Projetado para cenários de aplicação de AIoT que exigem exibição gráfica de alto desempenho, processamento de vídeo e interação por voz, ele aproveita o poderoso processador RISC-V dual-core de 400 MHz do ESP32-P4 e as ricas interfaces de periféricos multimídia para lidar facilmente com tarefas complexas de computação de borda e multimídia.
+O reTerminal D1001 é um terminal inteligente de interação com tela grande, equipado com o mais recente chip de alto desempenho da Espressif, o **ESP32-P4**. Projetado para cenários de aplicação de AIoT que exigem exibição gráfica de alto desempenho, processamento de vídeo e interação por voz, ele utiliza o poderoso processador RISC-V de dois núcleos de 400 MHz do ESP32-P4 e suas diversas interfaces periféricas multimídia para lidar facilmente com tarefas complexas de computação de borda e multimídia.
 
 ### Principais recursos
-*   **Processamento poderoso para interfaces ricas**: Alimentado pelo ESP32-P4, um processador RISC-V dual-core de 32 bits com 32 MB de PSRAM, este dispositivo oferece o desempenho necessário para interfaces ricas em gráficos, interação em tempo real suave e mais aplicações de borda.
-*   **Conectividade sem fio integrada**: A comunicação sem fio é habilitada por um ESP32-C6 onboard que suporta Wi-Fi 6, Bluetooth 5 (LE) e 802.15.4 (Zigbee/Thread/Matter). O processador principal se comunica com o subsistema de conectividade via interface SDIO, permitindo uma rede sem fio confiável para dispositivos conectados e aplicações de IoT.
-*   **Expansão celular pronta para campo**: Equipado com um slot mPCIe integrado que suporta sinais USB 2.0, o dispositivo permite conectividade 4G LTE perfeita para rede confiável em ambientes remotos. É ideal para implantações em campo, monitoramento remoto e aplicações de borda sempre conectadas, onde a comunicação sem fio estável é essencial.
-*   **Tela touch de 8 polegadas com amplo suporte a IHM**: A tela LCD capacitiva de 8 polegadas 800 × 1280, acionada via MIPI-DSI e com suporte aos modos retrato e paisagem, oferece o espaço para criar painéis de controle refinados, painéis de controle inteligentes e outros dispositivos embarcados focados em UI.
-*   **Interface de câmera para desenvolvimento de visão**: Com uma câmera MIPI-CSI baseada no sensor SC2356 e suporte para até 1600 × 1200 a 30 fps, a plataforma está pronta para captura de imagem, visualização ao vivo e desenvolvimento de visão embarcada imediatamente após a saída da caixa.
-*   **Recursos de voz e áudio**: Microfones duplos e um alto-falante integrado permitem entrada de voz, captura de som e reprodução. Com cancelamento de eco suportado pelo conversor de áudio ES7210, o sistema ajuda a oferecer captura de voz mais clara para assistentes de IA e aplicações com comando de voz.
+*   **Processamento poderoso para interfaces ricas**: Equipado com o ESP32-P4, um processador RISC-V de 32 bits e dois núcleos com 32 MB de PSRAM, este dispositivo oferece o desempenho necessário para interfaces com gráficos elaborados, interação fluida em tempo real e mais aplicações de borda.
+*   **Conectividade sem fio integrada**: A comunicação sem fio é fornecida por um ESP32-C6 integrado, com suporte a Wi-Fi 6, Bluetooth 5 (LE) e 802.15.4 (Zigbee/Thread/Matter). O processador principal se comunica com o subsistema de conectividade por meio de uma interface SDIO, permitindo redes sem fio confiáveis para dispositivos conectados e aplicações de IoT.
+*   **Expansão celular pronta para uso em campo**: Equipado com um slot mPCIe integrado que suporta sinais USB 2.0, o dispositivo permite conectividade 4G LTE integrada para redes confiáveis em ambientes remotos. É ideal para implantações em campo, monitoramento remoto e aplicações de borda sempre conectadas, nas quais a comunicação sem fio estável é essencial.
+*   **Tela sensível ao toque de 8 polegadas com amplo suporte a HMI**: A tela LCD capacitiva de 8 polegadas e 800 × 1280, acionada por MIPI-DSI e compatível com os modos retrato e paisagem, oferece espaço para criar painéis bem elaborados, painéis de controle inteligentes e outros dispositivos embarcados com foco na interface do usuário.
+*   **Interface de câmera para desenvolvimento de visão computacional**: Com uma câmera MIPI-CSI baseada no sensor SC2356 e suporte a até 1600 × 1200 a 30 fps, a plataforma está pronta para captura de imagens, visualização ao vivo e desenvolvimento de visão computacional embarcada assim que sai da caixa.
+*   **Recursos de voz e áudio**: Dois microfones e um alto-falante integrado permitem entrada de voz, captura e reprodução de som. Com o cancelamento de eco oferecido pelo ADC de áudio ES7210, o sistema ajuda a proporcionar uma captura de voz mais clara para assistentes de IA e aplicações com recursos de voz.
 
 ### Especificações de hardware
 
 | Categoria | Parâmetro | Descrição |
 | :--- | :--- | :--- |
-| **Básico** | Processador | ESP32-P4NRW32 com 32MB PSRAM |
+| **Básico** | Processador | ESP32-P4NRW32 (V1.0) / ESP32-P4NRW32X, revisão do chip v3.2 (V2.0) com 32 MB de PSRAM |
 | | SoC sem fio | ESP32-C6 |
-| | Armazenamento | Flash QSPI de 32MB, suporta cartão Micro SD |
+| | Armazenamento | Flash QSPI de 32 MB, suporte a cartão Micro SD |
 | **Tela** | Tamanho | 8” |
 | | Resolução | 800×1280 |
 | | Luminância (cd/㎡) | 250 |
-| | Ângulo de visão ideal (O’Clock) | TODOS |
+| | Ângulo de visão ideal (posição no relógio) | TODOS |
 | | Interface | MIPI-DSI |
-| | CI de driver | 9365DA-H3 |
+| | CI controlador | 9365DA-H3 |
 | | Tipo de toque | Toque capacitivo |
 | | CI de toque | GSL3670 |
-| | Orientação | Suporte à rotação retrato/paisagem |
+| | Orientação | Suporte à rotação entre retrato e paisagem |
 | **Câmera** | Sensor | SC2356 |
 | | Tamanho da matriz ativa | 1608×1208 |
-| | Taxa de quadros máxima | (1600*1200)30fps 10bit |
+| | Taxa máxima de quadros | (1600*1200)30fps 10bit |
 | | Interface | MIPI-CSI |
-| **Áudio** | Microfone | Microfone duplo |
+| **Áudio** | Microfone | Dois microfones |
 | | Alto-falante | 2W@8Ω NS4150B |
 | | CI de áudio | Codec: ES8311 <br /> ADC de áudio: ES7210 |
-| **Comunicação sem fio** | Wi-Fi | Wi-Fi 6 (2.4GHz) |
+| **Comunicação sem fio** | Wi-Fi | Wi-Fi 6 (2,4 GHz) |
 | | BLE | Bluetooth 5 (LE) |
 | | Celular | Mini-PCIe para 4G (opcional) |
-| | Antena | Antena onboard e antena externa |
+| | Antena | Antena integrada e antena externa |
 | **Alimentação** | Bateria | 2500mAh |
-| | Entrada de energia | USB Type-C 5V |
-| **Outros** | RTC | PCF8563T (suporta despertar por interrupção temporizada) |
+| | Monitoramento da bateria | Divisor VBAT com ADC comutado (V1.0) / medidor de carga BQ27220 com resistor shunt de 10 mΩ e NTC (V2.0) |
+| | Entrada de alimentação | USB Type-C 5V |
+| **Outros** | RTC | PCF8563T (suporta ativação por interrupção temporizada) |
 | | Sensor de movimento | LSM6DS3TR de seis eixos |
+
+### Revisão de hardware V2.0
+
+A revisão de hardware V2.0 atualiza a implementação do ESP32-P4 para **ESP32-P4NRW32X (revisão do chip v3.2)** e adiciona suporte a um medidor de carga da bateria. A plataforma sem fio ESP32-C6FH4, a tela, a câmera e a arquitetura de áudio são mantidas.
+
+| Área | Alteração na V2.0 |
+| :--- | :--- |
+| Processador principal | Atualizado para ESP32-P4NRW32X, revisão do chip v3.2. |
+| Alimentação do processador | Adaptados Pin54 (VDD_HP_1) e Pin77 (VDD_DCDCC), incluindo desacoplamento local. |
+| Realimentação DC-DC | Rede de realimentação montada: R11/R12 = 499 kΩ, 1%; C15 = 22 pF. |
+| Monitoramento da bateria | Divisor VBAT com ADC comutado substituído por um medidor de carga BQ27220. |
+| Medição de corrente | Adicionado um resistor shunt de 10 mΩ (R142). |
+| Temperatura da bateria | Adicionado um NTC NCP15XH103F03RC conectado à entrada BIN do medidor de carga. |
+| Interface do medidor de carga | SDA/SCL do BQ27220 conectados a GPIO20/GPIO21 no barramento I²C compartilhado. |
+| Clock da câmera | Footprint X5 atualizado; sem alteração funcional. |
+| Documentos de projeto | Atualizados o diagrama de blocos, a árvore I²C e a árvore de alimentação. |
+
+**Nota de integração:** O medidor de carga compartilha o barramento I²C principal com os codecs de áudio, o RTC, a IMU e o expansor de E/S. Seu sinal GPOUT é encaminhado ao ponto de teste TP28 e não está conectado diretamente a um GPIO do ESP32-P4 na V2.0.
+
+### Medidor de carga da bateria (V2.0)
+
+- **Medidor de carga**: BQ27220 (U4, BQ27220YZFR).
+- **Medição de corrente**: Resistor shunt R142 de 10 mΩ.
+- **Temperatura da bateria**: NTC NCP15XH103F03RC (R143), conectado à entrada BIN do medidor de carga.
+- **Barramento e pinos**: O medidor de carga se conecta ao barramento I²C principal em **GPIO20 (SDA)** e **GPIO21 (SCL)**. O mesmo barramento também conecta ES8311, ES7210, PCF8563, LSM6DS3TR-C e o expansor de E/S, portanto não é um barramento dedicado ao medidor de carga.
+- **Interrupção**: GPOUT é encaminhado apenas ao ponto de teste TP28 e não está conectado a um GPIO do ESP32-P4 na V2.0.
+
+:::note
+Detalhes do firmware, como inicialização do driver do medidor de carga, configuração dos parâmetros da bateria e comportamento de aviso ou desligamento por bateria fraca, dependem da versão do software. Consulte o repositório de firmware para conhecer o comportamento suportado.
+:::
 
 ### Visão geral do hardware
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/hardware.webp" style={{width:800, height:'auto'}}/></div>
 
-### Aplicação
-*   **Hub central de casa inteligente**: Um dispositivo IHM tudo-em-um para gerenciar iluminação, segurança e sistemas de automação residencial.
-*   **Sistemas de vídeo porteiro**: Comunicação visual em tempo real para entrada inteligente, campainhas e controle de acesso de segurança.
-*   **Assistentes de IA interativos**: Displays inteligentes com comando de voz que fornecem feedback visual intuitivo e controle responsivo.
-*   **Painéis de dados industriais**: Terminais de monitoramento profissionais para rastreamento de equipamentos em tempo real e visualização de dados comerciais.
-*   **Terminais de visão de borda**: Soluções compactas para captura de imagem, digitalização e totens interativos de varejo.
+### Aplicações
+*   **Central de casa inteligente**: Um dispositivo HMI completo para gerenciar sistemas de iluminação, segurança e automação residencial.
+*   **Sistemas de videoporteiro**: Comunicação visual em tempo real para entradas inteligentes, campainhas e controle de acesso.
+*   **Assistentes de IA interativos**: Telas inteligentes com recursos de voz que oferecem retorno visual intuitivo e controle responsivo.
+*   **Painéis de dados industriais**: Terminais profissionais de monitoramento para acompanhamento de equipamentos em tempo real e visualização de dados comerciais.
+*   **Terminais de visão computacional de borda**: Soluções compactas para captura de imagens, digitalização e quiosques interativos de varejo.
 
 
-## Introdução ao ESP-IDF
+## Primeiros passos com o ESP-IDF
 
-Esta seção orienta você na configuração do ambiente de desenvolvimento e na execução do firmware de demonstração de fábrica para experimentar os poderosos recursos do reTerminal D1001.
+Esta seção orienta você na configuração do ambiente de desenvolvimento e na execução do firmware de demonstração de fábrica para conhecer os recursos avançados do reTerminal D1001.
 
 ### Configurar o ambiente de desenvolvimento ESP-IDF
 
-**Passo 1. Instalar o ESP-IDF**
+**Etapa 1. Instalar o ESP-IDF**
 
-Use a mais recente ferramenta de instalação multiplataforma da Espressif, o **ESP-IDF Installation Manager**.
+Use a ferramenta de instalação multiplataforma mais recente da Espressif, o **ESP-IDF Installation Manager**.
 
-1.  **Baixar o ESP-IDF**: Visite a [página de download do ESP-IDF Installation Manager](https://dl.espressif.cn/dl/eim/), selecione a aba **Offline Installer**, escolha a versão para **Windows** (recomendada v5.4.2+), e clique em **Download** para obter os arquivos `.zst` e `.exe`.
+1.  **Baixar o ESP-IDF**: Acesse a [página de download do ESP-IDF Installation Manager](https://dl.espressif.cn/dl/eim/), selecione a aba **Offline Installer**, escolha a versão **Windows** (recomenda-se v5.4.2 ou superior) e clique em **Download** para obter os arquivos `.zst` e `.exe`.
 
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/1.png" style={{width:600, height:'auto'}}/></div>
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/2.png" style={{width:600, height:'auto'}}/></div>
 
-2.  **Instalar a partir do arquivo compactado**: Execute o instalador (`eim-gui-windows-x64.exe`), selecione **Install from archive** (o pacote offline será detectado automaticamente), escolha um caminho de instalação (recomendado o padrão; evite caracteres chineses ou espaços) e clique em **Start Installation**.
+2.  **Instalar a partir do arquivo**: Execute o instalador (`eim-gui-windows-x64.exe`), selecione **Install from archive** (o pacote offline será detectado automaticamente), escolha um caminho de instalação (recomenda-se o padrão; evite caracteres chineses ou espaços) e clique em **Start Installation**.
 
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/3.png" style={{width:800, height:'auto'}}/></div>
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/4.png" style={{width:800, height:'auto'}}/></div>
-3.  **Concluir a instalação**: Quando terminar, clique em **Install Driver** para concluir a configuração.
+3.  **Concluir a instalação**: Ao terminar, clique em **Install Driver** para concluir a configuração.
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/0_5.png" style={{width:800, height:'auto'}}/></div>
 
-**Passo 2. Instalar o Visual Studio Code e a extensão ESP-IDF**
+**Etapa 2. Instalar o Visual Studio Code e a extensão ESP-IDF**
 
 1.  Baixe e instale o [Visual Studio Code](https://code.visualstudio.com/).
-    *   Durante a instalação, é recomendável marcar **"Add 'Open with Code' action to Windows Explorer file context menu"** para abrir rapidamente pastas de projeto.
-2.  Abra o VS Code, clique no ícone **Extensions** na barra lateral (ou use `Ctrl + Shift + X`) para abrir a visualização de extensões.
+    *   Durante a instalação, recomenda-se marcar **"Add 'Open with Code' action to Windows Explorer file context menu"** para abrir rapidamente as pastas dos projetos.
+2.  Abra o VS Code e clique no ícone **Extensions** na barra lateral (ou use `Ctrl + Shift + X`) para abrir a visualização de extensões.
 3.  Digite `ESP-IDF` na caixa de pesquisa, encontre a extensão **ESP-IDF** e clique em **Install**.
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/5.png" style={{width:600, height:'auto'}}/></div>
 
@@ -123,8 +158,8 @@ Baixe o repositório oficial do reTerminal D1001 no GitHub.
 </a>
 </div>
 
-### Compilar e gravar o firmware de demonstração
-1.  **Abrir o projeto**: Use o VS Code para abrir a pasta clonada `reTerminal-D1001`.
+### Compile e grave o firmware de demonstração
+1.  **Abra o projeto**: Use o VS Code para abrir a pasta clonada `reTerminal-D1001`.
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/7.png" style={{width:600, height:'auto'}}/></div>
 
     :::tip
@@ -132,45 +167,45 @@ Baixe o repositório oficial do reTerminal D1001 no GitHub.
     :::
 
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/8.png" style={{width:800, height:'auto'}}/></div>
-2.  **Definir o chip de destino**:
-    *   Na barra de status do VS Code na parte inferior, selecione o chip de destino como `esp32p4`.
+2.  **Defina o chip de destino**:
+    *   Na barra de status na parte inferior do VS Code, selecione `esp32p4` como chip de destino.
     *   Ou execute no terminal: `idf.py set-target esp32p4`.
-3.  **Selecionar o modo de gravação**:
+3.  **Selecione o modo de gravação**:
     *   Selecione o modo de gravação correto antes de gravar.
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/uart.jpg" style={{width:800, height:'auto'}}/></div>
-4.  **Compilar, gravar e monitorar**:
+4.  **Compile, grave e monitore**:
     *   Conecte o dispositivo ao computador via USB Type-C.
     *   Clique no botão **"Flash" (ícone de chama)** na barra de status do VS Code para compilar, gravar e iniciar o monitor em uma única etapa.
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/9.jpg" style={{width:800, height:'auto'}}/></div>
 
 ### Experimente os recursos de demonstração
-Após o firmware ser gravado com sucesso, o dispositivo será reiniciado automaticamente. Você pode interagir com o dispositivo da seguinte forma:
+Após a gravação bem-sucedida do firmware, o dispositivo será reiniciado automaticamente. Você pode interagir com o dispositivo da seguinte forma:
 
-*   **Controle de energia e tela**: Pressione e segure o botão verde por mais de 3 segundos para ligar. Pressione rapidamente o botão para desligar a tela e pressione rapidamente novamente para despertá-la.
-*   **Interação de UI suave**: Experimente transições de deslizamento suaves e animações de abertura de aplicativos.
+*   **Controle de energia e tela**: Mantenha o botão verde pressionado por mais de 3 segundos para ligar. Pressione o botão brevemente para desligar a tela e pressione-o novamente para ativá-la.
+*   **Interação fluida com a interface**: Experimente transições de deslizamento e animações de abertura de aplicativos fluidas.
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/UI.gif" style={{width:300, height:'auto'}}/></div>
-*   **Pré-visualização da câmera**: Abra o aplicativo Camera para visualizar imagens em tempo real.
+*   **Visualização da câmera**: Abra o aplicativo da câmera para visualizar imagens em tempo real.
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/10.jpg" style={{width:300, height:'auto'}}/></div>
-*   **Demonstração de sensores**: Gire o dispositivo para observar o efeito de rotação automática da tela ou verifique outros dados de sensores.
+*   **Demonstração dos sensores**: Gire o dispositivo para observar o efeito de rotação automática da tela ou verificar outros dados dos sensores.
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/sensor.gif" style={{width:300, height:'auto'}}/></div>
 
 
 ## Recursos
 
 *   **Documentos de hardware**:
-    *   [reTerminal D1001 Main Board V1.0 SCH & PCB ](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/reTerminal_D1001_main_board_V1.0_SCH&PCB_260715.zip)
-    *   [ reTerminal D1001 Schematic (PDF) ](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/reTerminal_D1001_260715.pdf)
-    *   [Arquivo STP do modelo 3D geral do exterior](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/D1001_asm.stp)
+    *   [Esquema e PCB da placa principal reTerminal D1001 V1.0 ](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/reTerminal_D1001_main_board_V1.0_SCH&PCB_260715.zip)
+    *   [ Esquema do reTerminal D1001 (PDF) ](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/reTerminal_D1001_260715.pdf)
+    *   [Arquivo STP do modelo 3D externo completo](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/D1001_asm.stp)
 *   **Folhas de dados**:
-    *   [ESP32-P4NRW32 Datasheet](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/Espressif_ESP32-P4NRW32_Datasheet.pdf)
-    *   [ESP32-C6 Datasheet](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/esp32-c6_datasheet_en.pdf)
-    *   [Folha de dados do display (GJX080C13-31BY)](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/GangJingXin_GJX080C13-31BY_Datasheet.pdf.pdf)
+    *   [Folha de dados do ESP32-P4NRW32](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/Espressif_ESP32-P4NRW32_Datasheet.pdf)
+    *   [Folha de dados do ESP32-C6](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/esp32-c6_datasheet_en.pdf)
+    *   [Folha de dados da tela (GJX080C13-31BY)](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/GangJingXin_GJX080C13-31BY_Datasheet.pdf.pdf)
     *   [Folha de dados do sensor IMU (LSM6DS3TR)](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/ST_LSM6DS3TR_Datasheet.pdf)
     *   [Folha de dados do módulo de câmera (SC2356)](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/ZD2481-D1001-V2.0_Datasheet.pdf)
 
-## Suporte técnico e discussão sobre o produto
+## Suporte técnico e discussão sobre produtos
 
-Obrigado por escolher nossos produtos! Estamos aqui para oferecer diferentes tipos de suporte para garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+Obrigado por escolher nossos produtos! Estamos aqui para oferecer diferentes tipos de suporte e garantir que sua experiência com nossos produtos seja a melhor possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

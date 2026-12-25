@@ -1,0 +1,430 @@
+---
+description: 使用 XIAO ESP32S3 和 Wio-SX1262 套件作为 GDFU 代理，通过直接的 Sub-GHz GFSK 链路向已准备好的目标设备发送 MeshCore 应用程序。
+title: 使用 GDFU 进行远距离固件更新
+keywords:
+  - GDFU
+  - XIAO ESP32S3
+  - Wio-SX1262
+  - MeshCore
+  - 固件更新
+  - GFSK
+image: https://files.seeedstudio.com/wiki/reCamera/Applications/Meshtastic/t2.jpg
+slug: /gdfu_long_range_firmware_update
+sku: 102010611,113110064
+sidebar_position: 5
+draft: true
+last_update:
+  date: 12/24/2026
+  author: Advent Jiang
+createdAt: '2026-12-24'
+updatedAt: '2026-12-24'
+url: https://wiki.seeedstudio.com/cn/gdfu_long_range_firmware_update/
+---
+
+:::warning[社区项目，请先阅读]
+
+**GDFU（GFSK 设备固件更新）**是 [MeshCore Portugal](https://www.meshcore.pt/en/projects/gdfu) 的社区项目。它不是 Seeed Studio 的官方功能，也未预装在任何 Seeed 设备上。
+
+GDFU 会替换目标设备上的引导加载程序。更新中断可能导致目标设备没有可运行的应用程序，而替换引导加载程序可能会使 USB 恢复途径失效。在擦除或覆盖任何内容之前，请先阅读[开始之前](#开始之前)。
+
+:::
+
+<table align="center">
+<tbody><tr>
+<th>XIAO ESP32S3 &amp; Wio-SX1262 套件</th>
+</tr>
+<tr>
+<td><div align="center"><img src="https://files.seeedstudio.com/wiki/reCamera/Applications/Meshtastic/t2.jpg" style={{width:600, height:'auto'}}/></div></td>
+</tr>
+<tr>
+<td align="center"><div class="get_one_now_container" style={{textAlign: 'center'}}>
+<a class="get_one_now_item" href="https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html" target="_blank" rel="noopener noreferrer" aria-label="Get the XIAO ESP32S3 and Wio-SX1262 kit from Seeed Studio">
+<strong><span><font color={'FFFFFF'} size={"4"}> 立即获取🖱️</font></span></strong>
+</a>
+</div></td>
+</tr>
+</tbody></table>
+
+## 概述
+
+安装在屋顶或杆顶等高处的节点很难用 USB 线缆连接。GDFU 让你可以在地面上更新节点。**XIAO ESP32S3 和 Wio-SX1262 套件**充当 GDFU 代理。手机通过蓝牙将固件发送给代理，代理再通过 Sub-GHz GFSK 将固件直接转发给目标设备的引导加载程序。
+
+<div style={{overflowX:'auto', margin:'1.3em 0'}}>
+<svg viewBox="0 0 696 300" width="100%" style={{minWidth:540, display:'block', fontFamily:'system-ui, sans-serif'}} role="img" aria-label="Step one: an admin app sends the start ota command to the running application on the target. Step two: the GDFU app on the phone sends the firmware over Bluetooth to the XIAO proxy, which forwards it to the target bootloader over a direct GFSK link.">
+  <rect width="696" height="300" rx="14" fill="#f2f7f6"/>
+  <text x="20" y="27" fontSize="14" fontWeight="700" fill="#365763">1. 请求进入更新模式（一次）</text>
+  <rect x="20" y="40" width="164" height="56" rx="9" fill="#dae7ed"/>
+  <rect x="514" y="40" width="162" height="56" rx="9" fill="#dae7ed"/>
+  <g fill="#183a49" textAnchor="middle" fontSize="15" fontWeight="600">
+    <text x="102" y="63">管理应用</text>
+    <text x="349" y="61">MeshCore 命令</text>
+    <text x="349" y="79">启动 OTA</text>
+    <text x="595" y="63">目标应用程序</text>
+  </g>
+  <g fill="#183a49" textAnchor="middle" fontSize="14" fontStyle="italic">
+    <text x="102" y="83">例如 Repeater Admin</text>
+    <text x="595" y="83">例如 P1 Pro</text>
+  </g>
+  <path d="M195 68H499m-8 -6l8 6 -8 6" fill="none" stroke="#366479" strokeWidth="2"/>
+  <path d="M20 112H676" stroke="#cadbd8"/>
+  <text x="20" y="139" fontSize="14" fontWeight="700" fill="#006950">2. 传输应用程序</text>
+  <rect x="20" y="152" width="146" height="66" rx="9" fill="#d2eee6"/>
+  <rect x="241" y="152" width="207" height="66" rx="9" fill="#056752"/>
+  <rect x="530" y="152" width="146" height="66" rx="9" fill="#d2eee6"/>
+  <g textAnchor="middle" fontSize="15" fontWeight="600">
+    <text x="93" y="178" fill="#064d40">GDFU 应用</text>
+    <text x="93" y="198" fill="#064d40">手机上</text>
+    <text x="345" y="178" fill="#ffffff">XIAO ESP32S3</text>
+    <text x="345" y="198" fill="#ffffff">+ Wio-SX1262</text>
+    <text x="603" y="178" fill="#064d40">目标设备</text>
+    <text x="603" y="198" fill="#064d40">引导加载程序</text>
+  </g>
+  <path d="M176 185h55l-7 -5m7 5 -7 5M458 185h62l-7 -5m7 5 -7 5M231 200h-55l7 -5m-7 5 7 5M520 200h-62l7 -5m-7 5 7 5" fill="none" stroke="#047660" strokeWidth="2"/>
+  <g textAnchor="middle" fontSize="14" fontWeight="600" fill="#064d40">
+    <text x="203" y="176">BLE</text>
+    <text x="489" y="176">GFSK</text>
+  </g>
+  <text x="348" y="238" textAnchor="middle" fontSize="13" fill="#355750">目标设备直接向代理发送信标和确认消息。</text>
+  <text x="348" y="258" textAnchor="middle" fontSize="13" fill="#355750">此跳使用 GFSK，不使用 LoRa 调制和 MeshCore 转发。</text>
+  <text x="348" y="283" textAnchor="middle" fontSize="13" fill="#365763">斜体名称是本指南使用的示例，并非 GDFU 支持的全部设备。</text>
+</svg>
+</div>
+
+命令和固件分别传输：
+
+- **进入更新模式的命令**是普通的 MeshCore 管理命令，例如 `start ota`。它可以经过其他 MeshCore 节点到达目标设备。
+- **固件**通过代理与目标设备引导加载程序之间的一跳直接 GFSK 链路传输。此跳不涉及 LoRa 调制和 MeshCore 网状网络转发。
+
+因此，Repeater Admin 中存在通往节点的可用路由，并不能证明代理可以通过无线电连接到其引导加载程序。首次更新应在工作台上进行，并确保节点触手可及。如果代理在工作台上无法与目标设备的引导加载程序交换数据包，请停止操作。之后无法保证能够远程恢复，你可能需要将节点拆下来。
+
+## 所需物品
+
+| 物品 | 检查事项 |
+| --- | --- |
+| [XIAO ESP32S3 + Wio-SX1262 套件](https://wiki.seeedstudio.com/cn/xiao_esp32s3_&_wio_SX1262_kit_for_meshtastic/) | 使用兼容 ESP32-S3 的 Wio-SX1262 模块，并检查板对板（B2B）连接器的方向。在任一无线电设备发射前安装天线。 |
+| 带有 GDFU 引导加载程序的目标设备 | 仅测试过[已测试的目标设备](#已测试的目标设备)中列出的设备。请参阅[准备目标设备](#准备目标设备)。 |
+| Android 手机 | GDFU 应用在 Android 上运行。请允许其使用蓝牙。 |
+| 目标设备的管理权限 | 你需要向目标设备发送管理命令，例如通过 Repeater Admin 发送。 |
+| 计算机、USB 数据线和稳定电源 | 用于烧录代理以及对目标设备进行有线恢复。 |
+
+:::caution[天线和电源]
+
+在两个无线电设备发射前，为它们安装正确的天线。未安装天线就发射可能会损坏无线电设备。整个更新过程中，请确保代理和目标设备均使用稳定的电源。
+
+:::
+
+## 已测试的目标设备
+
+GDFU 不局限于某一种设备，但每个目标设备都需要匹配的 GDFU 引导加载程序，以及收到更新命令时会进入 GDFU 的应用程序构建版本。下表列出了已测试的设备。不要假定未列出的设备可以正常工作。
+
+| 设备 | 固件 / 角色 | 测试范围 | 设备指南 |
+| --- | --- | --- | --- |
+| SenseCAP Solar Node P1 Pro | MeshCore 中继器 | 据报告，在工作台环境中使用两个本地测试构建版本（代理 `2026.12.3-diag3`，应用程序 `v1.19.0-a292187-gdfu-test1`）成功完成了一次应用程序更新。未记录完成日志或重启后的版本信息。 | [SenseCAP Solar Node P1 Pro 的 GDFU 固件更新](/cn/gdfu_firmware_update_p1) |
+| 其他 nRF52840 开发板上的 MeshCore 中继器 | MeshCore 中继器 | 未使用此代理进行测试。上游为多款开发板提供了引导加载程序构建版本，其中大多数仅经过构建测试。 | 无。请参阅[上游引导加载程序发布版本](https://github.com/jbrazio/gdfu-bootloader/releases/tag/v2026.12.3)。 |
+| 自定义工作台构建版本 | 自定义 | 带有版本后缀的本地测试构建版本。未发布。 | 无。在此处列出自定义构建版本之前，请先编写设备指南。 |
+
+其他 Seeed 设备，例如 Wio Tracker L1 Pro、MeshTracker X1 和 SenseCAP Card Tracker T1000-E，尚未使用此配置进行测试。要添加目标设备，请扩充此表并为其编写设备指南。
+
+## 开始之前
+
+:::danger[保留有线恢复途径]
+
+首次安装 GDFU 引导加载程序需要通过有线方式连接目标设备。开始之前：
+
+- 私下备份节点身份信息、密钥和设置。将备份保存在自己的存储设备上，不要分享。
+- 保留适用于相同开发板和角色的已知可用应用程序镜像，以便通过 USB 恢复。
+- 确认目标设备仍可进入 USB DFU 模式。
+
+如果不确定开发板、SoftDevice、闪存布局或恢复途径，请停止操作。引导加载程序损坏可能需要进行板级维修。
+
+:::
+
+:::warning[链路未受保护]
+
+手机与代理之间的蓝牙链路没有身份验证或加密，因此范围内的任何客户端都可以操作代理。代理与目标设备之间的无线电链路也没有身份验证或加密。引导加载程序无法验证镜像的提供者，也无法阻止降级。请使用来自可信来源的固件，并在传输前检查其哈希值。
+
+目标 ID 由设备的蓝牙地址派生。分享日志或截图之前，请移除 ID、地址、凭据和位置详情。
+
+:::
+
+:::caution[发射前检查无线电规定]
+
+目标设备一进入无线电更新模式就会开始发送信标。请检查两端所在地关于频率、带宽、天线增益、辐射功率和占空比的规定，并使用经授权的测试环境。本指南中的数值（915 MHz、10 dBm）描述的是一种工作台配置，并非合规建议，也不保证任何通信距离。
+
+:::
+
+## 配置代理
+
+代理是安装了 Wio-SX1262 模块的 XIAO ESP32S3。它从手机接收固件并将其发送给目标设备。
+
+### 组装套件
+
+1. 断开电源。对齐 B2B 连接器，将 **Wio-SX1262** 安装到 **XIAO ESP32S3** 上。检查两端是否平齐。
+2. 将天线安装到 Wio-SX1262 上。
+3. 使用 USB 数据线将 XIAO 连接到计算机。
+
+### 烧录代理镜像
+
+使用适用于此套件的代理构建版本。上游构建版本名称为 `xiao_s3_wio_proxy`，公开发布版本为 [GDFU 代理 v2026.12.3](https://github.com/jbrazio/gdfu-proxy/releases/tag/v2026.12.3)。上游将此套件列为未经硬件验证，本指南中的工作台配置使用的是本地构建版本。请参阅本节末尾的说明。
+
+该版本提供两个文件：
+
+- `xiao_s3_wio_proxy-<version>-merged.bin` 包含引导加载程序、分区表和应用程序。将其烧录到 `0x0`。当尚未安装匹配的引导加载程序和分区表时使用此文件。
+- `xiao_s3_wio_proxy-<version>.bin` 仅包含应用程序。当已安装匹配的引导加载程序和分区表时，将其烧录到 `0x10000`。
+
+上游提供的合并镜像烧录命令如下：
+
+```bash
+esptool.py --chip esp32s3 write_flash 0x0 xiao_s3_wio_proxy-<version>-merged.bin
+```
+
+烧录前，请将 XIAO 置于下载模式。在 XIAO ESP32S3 上，按住 **Boot** 按钮，按下并松开 **Reset** 按钮，然后松开 **Boot**。详情请参阅 [ESP32 MeshCore 入门指南](/cn/get_started_with_esp32s3_meshcore)。
+
+烧录完成后，按下 **Reset**。代理通过蓝牙广播自身，名称为 `GDFU 0x…`，后面跟着其蓝牙地址的一部分。此名称属于代理。目标设备有单独的目标 ID。
+
+:::note[测试使用的代理构建版本]
+
+本指南中的台架测试使用了名为 `2026.12.3-diag3` 的本地代理构建版本。公开发布的 `2026.12.3` 版本曾用于较早的测试环境。没有记录表明仅使用公开版本能获得相同结果。
+
+[待办：根据实际使用的代理构建版本，确认 esptool 命令、进入下载模式的操作顺序和端口名称。本地构建版本 `2026.12.3-diag3` 的来源和哈希值未记录。]
+
+:::
+
+### 连接 GDFU 应用
+
+1. 在 Android 手机上安装 [GDFU 应用](https://github.com/jbrazio/gdfu)，并允许其使用蓝牙。
+2. 打开应用并连接到 XIAO 代理。
+3. 如果 Android 显示配对请求，请取消该请求并在 GDFU 应用中继续操作。
+4. 选择与目标设备上的引导加载程序匹配的 **Profile**。
+5. 将 **TX power** 设置为当地无线电法规允许在该频段使用的值。
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_04_proxy.png" style={{width:440, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>代理已连接，并选择了 915 MHz 配置和 10 dBm 功率。仅在没有传输进行时更改配置和功率。</i></div>
+
+:::note[配置和功率必须与目标设备匹配]
+
+GDFU 应用中的 **Profile** 必须与目标设备上的引导加载程序构建时所用的无线电配置匹配。配置 1 为 433.175 MHz，配置 2 为 864.1 MHz，配置 3 为 915 MHz。更改 MeshCore 区域或代理配置无法重新调整目标设备上引导加载程序的频率。上游协议文档将配置 3 列为可选项，但没有记录该频段的端到端测试。本指南中的台架测试使用了配置 3。
+
+台架测试还选择了 **10 dBm**，这是代理的默认值。此值仅为示例，并非推荐功率。请使用当地法规允许的值。
+
+:::
+
+## 准备目标设备
+
+首先按照[配置代理](#配置代理)中的说明准备代理，然后准备目标设备。
+
+每种目标设备都有各自的操作指南，涵盖引导加载程序、进入无线 DFU 的方法以及预期回复。有关 SenseCAP Solar Node P1 Pro，请参阅 [SenseCAP Solar Node P1 Pro 的 GDFU 固件更新](/cn/gdfu_firmware_update_p1)。
+
+操作顺序很重要：
+
+1. 确认代理已在 GDFU 应用中连接，且其配置与目标设备匹配。
+2. 确保目标设备有可用的有线恢复途径。
+3. 让目标设备进入无线 DFU 模式。
+4. 及时开始传输。如果目标设备上有有效的应用程序，且 10 分钟内未开始传输，引导加载程序将返回应用程序。如果发生这种情况，请再次发送进入更新模式的命令。
+
+:::tip[其他设备请使用目标固件的命令集]
+
+P1 Pro 指南展示了一种设备的命令。对于其他目标设备，请使用正在运行的固件的命令集，并对照 [GDFU 文档](https://www.meshcore.pt/en/projects/gdfu)检查回复格式。
+
+:::
+
+## 更新固件
+
+本节以 **SenseCAP Solar Node P1 Pro** 为例。界面和数值来自一次台架测试。其他目标设备使用相同的步骤，但设备名称和固件包有所不同。
+
+开始前，请阅读[开始之前](#开始之前)中的安全注意事项，并完成[配置代理](#配置代理)。
+
+### 步骤 1. 在 Targets 中检查目标设备
+
+按照目标设备指南中的说明，让设备进入无线 DFU 模式。对于 P1 Pro，请参阅[进入更新模式](/cn/gdfu_firmware_update_p1#进入更新模式)。
+
+:::tip[如果回复中包含蓝牙地址怎么办？]
+
+较早的 MeshCore 构建版本 `v1.19.0-a292187` 对 `start ota` 的回复为 `OK - mac: …`，其中包含蓝牙地址，并且会启动蓝牙更新服务，而不是 GDFU 引导加载程序。GDFU 代理监听无线电信标，因此目标设备不会出现在 **Targets** 中。遇到这种情况，请检查正在运行的应用程序版本，并参阅目标设备指南中的说明。
+
+:::
+
+在 GDFU 应用中打开 **Targets**。列表显示当前发送 GDFU 信标的所有设备。如果列表为空，请点击 **Scan again**。将目标设备的 ID 与其对命令的回复进行比较。
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_06_target.png" style={{width:440, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>ID 与目标设备的回复一致。RSSI 值是代理接收到的一次信标读数。</i></div>
+
+在此示例中，条目显示名称 **SenseCAP Solar P1**、配置 **915 MHz**，以及一次 RSSI 读数 **−56 dBm**。
+
+继续之前，请检查每个值：
+
+- **ID**：必须与目标设备的回复逐字符一致。请私下保存实际值。
+- **名称和配置**：必须与目标设备的开发板及其引导加载程序的无线电配置匹配。应用中的配置也必须相同。
+- **RSSI**：代理处的一次读数，无法据此确定与节点的距离。
+
+如果 ID 不一致、条目已过时或无法确定开发板对应关系，请停止操作。如果已按照设备指南确认目标设备，请继续执行步骤 2。
+
+<details>
+<summary>开发板 ID 和配置是不同的字段</summary>
+
+协议将 **开发板 ID 3** 分配给 `sensecap_solar_p1`。**配置 3** 选择的是 915 MHz。这两个数字互不相关。
+
+</details>
+
+### 步骤 2. 选择固件
+
+1. 在 GDFU 应用中打开 **Firmware**。
+2. 在 **Download** 下选择来源、版本和开发板，然后点击 **Download**。
+3. 如果固件包已保存在手机上，请在 **Saved on this device** 下选择它。
+
+台架测试中显示了以下选项：
+
+| 字段 | 本示例中的选择 |
+| --- | --- |
+| 来源 | Community (meshcore.io) |
+| 版本 | `repeater-v1.19.0 (stable)` |
+| 开发板 | SenseCap Solar repeater |
+| 已保存的固件包 | SenseCap Solar · repeater · 1.19.0 · 377.8 kB（社区 `repeater-v1.19.0` 固件包） |
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_07_package.png" style={{width:390, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>在 GDFU 应用中选择固件。请选择与目标设备匹配的开发板和角色。</i></div>
+
+如果使用 **Import ZIP**，请选择仅包含应用程序的 Nordic DFU ZIP 包。该包必须包含 `manifest.json` 及其引用的 `.dat` 和 `.bin` 文件。切勿选择目标设备的引导加载程序包、UF2 文件或 XIAO 代理镜像。
+
+:::warning[选择固件包前请先检查]
+
+请使用与目标设备的开发板和角色匹配的固件包。验证来源、哈希值以及与已安装 SoftDevice 的兼容性。继续之前，请解决应用中的所有验证错误。
+
+:::
+
+:::warning[新应用程序可能改变下次更新的启动方式]
+
+社区发布的 `repeater-v1.19.0` 版本和本地测试构建版本 `v1.19.0-a292187-gdfu-test1` 使用相同的基础版本，但它们处理 `start ota` 的方式可能不同。安装社区固件包可能会替换直接进入 GDFU 的代码。在将节点安装到难以触及的位置之前，请确认即将安装的应用程序仍能进入 GDFU。
+
+:::
+
+### 步骤 3. 开始更新
+
+最后再次检查所选目标 ID、固件包、备份、电源和 USB 恢复途径。将手机放在 XIAO 附近，保持 GDFU 应用连接，并让两个无线电设备保持通电。
+
+在 **Update** 中开始传输。应用首先与目标设备协商，目标设备在确认请求之前会擦除用于新镜像的闪存区域。因此，当状态显示 **Negotiating (flash erase)** 时，进度条可能停留在 **0%**。计时器仅显示更新开始后的时间。
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_08_erase.png" style={{width:440, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>更新开始。进度条显示 0% 时，闪存擦除可能已经在进行。</i></div>
+
+不要仅因为计数器停留在零就重启设备。
+
+[待办：确认所用应用版本中开始按钮的标签以及可能出现的确认提示。]
+
+:::danger[看到进度之前擦除就已开始]
+
+GDFU 会用新应用程序覆盖正在运行的应用程序。应用程序被擦除或只写入一半时，节点将没有可正常运行的固件。系统不会自动回滚，也不支持续传。如果传输停止，请在查明原因后从零开始重新传输。
+
+:::
+
+### 步骤 4. 观察传输过程
+
+应用显示两个字节计数器，它们的含义不同：
+
+| 计数器 | 计数内容 |
+| --- | --- |
+| `accepted_bytes` | 代理已从手机接收并缓冲的数据。 |
+| `confirmed_bytes` | 目标设备已通过无线电确认接收的数据。 |
+
+示例中，已保存的固件包显示为 **377.8 kB**，传输面板显示为 **377.0 kB**。应用分别列出 ZIP 文件大小和传输总量。
+
+代理每次发送一个数据帧，并等待目标设备确认后再发送下一个。最后一帧得到确认后，目标设备会检查收到的镜像并重启。
+
+[待办：确认所测试应用的完成界面标签和最终状态文本。]
+:::note[传输工作原理]
+
+1. 目标设备的引导加载程序在等待期间每 5 秒发送一次信标。
+2. 代理发送启动请求。目标设备检查 ID、配置、镜像类型和大小，然后擦除所需的闪存页，再发送确认。
+3. 代理以小帧形式发送数据。第一帧包含 DFU 软件包的初始化数据包。目标设备会确认每一帧。
+4. 最后一帧传输完成后，目标设备检查镜像。如果检查通过，就会启动新应用。
+
+有关 `v2026.12.3` 的详细信息，请参阅上游[无线电协议](https://github.com/jbrazio/gdfu-bootloader/blob/v2026.12.3/docs/PROTOCOL_DFU_GFSK.md)和[架构](https://github.com/jbrazio/gdfu-bootloader/blob/v2026.12.3/docs/ARCHITECTURE.md)文档。
+
+:::
+
+### 步骤 5. 重启后验证
+
+目标设备检查镜像后会自行重启。只有当节点运行新应用时，更新才算完成。
+
+1. 目标设备重启后，在 Repeater Admin 中重新连接。运行 `ver` 和 `get bootloader.ver`。
+2. 将**完整的**应用版本字符串（包括任何后缀）与预期镜像进行比较。
+3. 将身份信息和无线电设置与您的私有备份进行比较。
+4. 从 MeshCore 配套设备发送 **Ping** 并等待回复。
+
+仅更新应用时，引导加载程序版本应保持不变。对于 P1 Pro，请参阅[验证和恢复 P1 Pro](/cn/gdfu_firmware_update_p1#验证和恢复)。
+
+[待办：根据操作人员的记录确认重启后的版本回复。本指南的截图仅涵盖到开始擦除闪存的步骤。应用在完成时显示的界面也未记录。]
+
+## 故障排除
+
+下表列出了任何目标设备都可能遇到的问题。有关特定设备的问题，请参阅其设备指南。
+
+| 现象 | 处理方法 |
+| --- | --- |
+| 代理显示已连接，但缺少配置控件 | 检查蓝牙配对提示和应用权限。在没有传输任务运行时，从 GDFU 应用重新连接。 |
+| 目标设备未出现在 **Targets** 中 | 确认目标设备已进入无线 DFU 模式。检查代理的配置是否与目标设备的引导加载程序匹配、两根天线是否均已安装，以及两台设备是否均已通电。将代理移近并点击 **Scan again**。 |
+| 目标设备出现后又消失 | 代理会在收到最后一个信标约 15 秒后移除该条目。点击 **Scan again**。如果存在有效应用，引导加载程序会在 10 分钟内没有传输时返回应用。 |
+| 目标设备拒绝软件包 | 停止操作。检查 ID、开发板修订版本、角色、清单、初始化数据包和校验和。切勿绕过未通过的检查。 |
+| 进度停留在 0% | 目标设备会在确认启动请求之前擦除闪存。请耐心等待，不要重启设备。 |
+| 传输停止 | 保存最后的状态和错误消息。检查目标设备是否仍在确认数据帧。等待会话结束后再尝试恢复。 |
+| 节点重启但不响应 Ping | 将其身份信息、无线电区域和设置与备份进行比较。在将问题归因于更新之前，检查是否有新的广播。 |
+
+## 恢复与限制
+
+GDFU 使用单个应用存储区。取消、中断或失败的传输可能导致目标设备没有可启动的应用。不支持自动回滚或断点续传。
+
+- **如果引导加载程序完好且目标设备仍在发送信标**：解决原有问题，再次检查 ID 和软件包，然后从头开始新的传输。
+- **如果无线电链路不可靠**：返回工作台，通过 USB 恢复已知正常的应用。重新执行版本和网状网络检查。
+- **如果 USB DFU 也不可用**：停止操作并寻求针对该开发板的恢复方法。GDFU 无法保证远程恢复。
+
+[待办：添加经过测试的 USB 恢复说明和已知正常镜像的哈希值。]
+
+### 限制
+
+- 蓝牙链路和无线电链路均无身份验证或加密。
+- 引导加载程序无法验证镜像的提供者，也无法阻止降级。
+- 带有版本后缀的本地构建版本，其行为可能与基础版本号相同的公开发行版不同。
+- 代理和目标设备的引导加载程序必须使用相同的无线电配置。
+
+## 许可证与来源
+
+GDFU 是 MeshCore Portugal 社区的开源项目。Seeed Studio 提供本指南作为参考，不分发任何 GDFU 固件。
+
+| 项目 | 许可证适用范围 |
+| --- | --- |
+| [GDFU 应用](https://github.com/jbrazio/gdfu) | 项目源代码采用 MIT 许可证。依赖项有各自的条款。 |
+| [GDFU 代理](https://github.com/jbrazio/gdfu-proxy/tree/v2026.12.3) | 仅限 GPL-3.0。Arduino-ESP32 核心采用 LGPL-2.1 或更高版本。ESP-IDF 和捆绑的 BLE 库采用 Apache-2.0。 |
+| [GDFU 引导加载程序](https://github.com/jbrazio/gdfu-bootloader/tree/v2026.12.3) | 项目根目录采用 MIT 许可证。保留 Adafruit 和 OTAFIX 声明。nrfx 采用 BSD-3-Clause。TinyUSB 和 UF2 采用 MIT 许可证。SEGGER RTT、Nordic SDK、SoftDevice 和 MBR 有各自的条款。 |
+| [MeshCore](https://github.com/meshcore-dev/MeshCore) | 项目源代码采用 MIT 许可证。请检查所选构建版本中的其他组件。 |
+
+在分享代理二进制文件（包括修改后的构建版本）之前，请查阅 GPL 对相应源代码和声明的要求。Nordic SoftDevice 条款将使用范围限制在 Nordic 芯片上，并包含声明和逆向工程方面的限制。
+
+根据 [Seeed Wiki 许可证](https://wiki.seeedstudio.com/cn/License/)，原创文档及相关图片采用 CC BY-SA 4.0 许可证。除非另有说明，嵌入的代码示例采用 MIT 许可证。第三方软件和资源遵循各自的条款。
+
+## 技术支持与产品讨论
+
+<p style={{textAlign: 'center'}}>
+  <a href="https://www.facebook.com/groups/1755190828846458" target="_blank">
+    <img
+      src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/BannerQRCode_FBNew.jpg"
+      border="0"
+      style={{width: '90%', maxWidth: '800px', height: 'auto'}}
+    />
+  </a>
+</p>
+
+<div class="button_tech_support_container">
+<a href="https://forum.seeedstudio.com/" class="button_forum"></a>
+<a href="https://www.seeedstudio.com/contacts" class="button_email"></a>
+</div>
+
+<div class="button_tech_support_container">
+<a href="https://discord.gg/eWkprNDMU7" class="button_discord"></a>
+<a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" class="button_discussion"></a>
+</div>
+
+报告 GDFU 行为问题时，请向相应的上游项目提供应用、代理和引导加载程序的版本。请勿公开身份信息备份、私钥、地址和未经脱敏的日志。

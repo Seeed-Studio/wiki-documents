@@ -4,7 +4,7 @@ title: Hardware y Uso de Interfaces del reComputer Mini
 tags:
   - reComputer
   - reComputer mini
-  - embedded computer
+  - computadora embebida
   - robots
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/reComputer_mini.webp
 slug: /recomputer_jetson_mini_hardware_interfaces_usage

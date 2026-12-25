@@ -1,5 +1,5 @@
 ---
-description: Getting Started with XIAO 1.47'' IPS Display (nRF52840).
+description: "XIAO 1.47-inch 172x320 capacitive-touch IPS LCD board powered by XIAO nRF52840 Plus (BLE 5.0) with PDM microphone, 6-axis IMU, microSD slot, and Li-Po charging."
 title: Getting Started with XIAO 1.47'' IPS Display (nRF52840)
 sidebar_label: Getting Started
 keywords:

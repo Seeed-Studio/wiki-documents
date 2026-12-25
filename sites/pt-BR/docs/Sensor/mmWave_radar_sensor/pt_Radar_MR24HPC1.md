@@ -1,8 +1,8 @@
 ---
-description: 24GHz mmWave Presença Humana Estática Lite
-title: 24GHz mmWave Presença Humana Estática Lite
+description: "Módulo Lite MR24HPC1 de presença humana estática por ondas milimétricas FMCW de 24 GHz, com saída de presença, energia de movimento e distância via UART."
+title: Módulo Lite de presença humana estática por ondas milimétricas de 24 GHz
 keywords:
-  - mmWave_radar_sensor
+  - sensor_de_radar_de_ondas_milimétricas
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR24HPC1
 sku: 101991030
@@ -10,7 +10,7 @@ last_update:
   date: 03/03/2023
   author: Citric
 createdAt: '2023-01-12'
-updatedAt: '2026-03-19'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/Radar_MR24HPC1/
 ---
 

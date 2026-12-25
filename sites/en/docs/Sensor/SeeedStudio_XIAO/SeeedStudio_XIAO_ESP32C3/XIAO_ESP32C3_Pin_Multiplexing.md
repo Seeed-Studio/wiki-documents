@@ -1,5 +1,5 @@
 ---
-description: Pin Multiplexing on Seeed Studio XIAO ESP32C3
+description: "Pin multiplexing guide for XIAO ESP32C3 (ESP32-C3 RISC-V) covering 11 PWM digital I/Os, 4 ADC inputs, hardware UART, I2C, SPI, and strapping/IO allocation notes."
 title: Pin Multiplexing
 keywords:
   - xiao
@@ -9,7 +9,7 @@ last_update:
   date: 07/25/2024
   author: Spencer
 createdAt: '2023-01-16'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/XIAO_ESP32C3_Pin_Multiplexing/
 ---
 

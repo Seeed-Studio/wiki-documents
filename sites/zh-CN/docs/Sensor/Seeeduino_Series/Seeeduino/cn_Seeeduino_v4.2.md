@@ -1,15 +1,15 @@
 ---
-description: Seeeduino v4.2
+description: "Seeeduino v4.2 是一款兼容 Arduino UNO 的 ATmega328P 开发板，配备 3.3 V/5 V 系统电压选择开关和 3 个板载 Grove 接口。"
 title: Seeeduino v4.2
 keywords:
-  - Seeeduino_Series
+  - Seeeduino_系列
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Seeeduino_v4.2
 sku: 102010026
 last_update:
   date: 1/12/2022
   author: jianjing Huang
-createdAt: '2025-08-07'
+createdAt: '2023-01-12'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/Seeeduino_v4.2/
 ---

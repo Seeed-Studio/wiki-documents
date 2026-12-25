@@ -2,7 +2,7 @@
 description: NVIDIA Jetsonデバイス上でのalwaysAIを使用したデータアップロードとラベル付け
 title: alwaysAIの始め方
 tags:
-  - Data Label
+  - データラベリング
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /alwaysAI-Jetson-Getting-Started
 sku: 802000061,113020031

@@ -1,5 +1,5 @@
 ---
-description: Getting Started with Seeed Studio XIAO ESP32C3
+description: "Espressif ESP32-C3 32-bit RISC-V (160 MHz, 4 MB Flash, 400 KB SRAM) 2.4 GHz Wi-Fi and BLE 5.0 board with 11 PWM GPIOs, 4 ADC pins, U.FL antenna, and Li-ion charging."
 title: Getting Started with Seeed Studio XIAO ESP32C3
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /XIAO_ESP32C3_Getting_Started
@@ -9,7 +9,7 @@ last_update:
   date: 08/14/2024
   author: Spencer
 createdAt: '2022-11-22'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/
 ---
 import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';

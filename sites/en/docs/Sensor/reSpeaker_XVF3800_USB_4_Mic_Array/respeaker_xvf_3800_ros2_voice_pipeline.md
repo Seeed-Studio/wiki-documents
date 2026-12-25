@@ -12,7 +12,7 @@ last_update:
   date: 5/25/2026
   author: Kasun Thushara
 createdAt: '2026-05-25'
-updatedAt: '2026-05-25'
+updatedAt: '2026-11-26'
 url: https://wiki.seeedstudio.com/respeaker_xvf3800_ros2_voice_pipeline/
 ---
 

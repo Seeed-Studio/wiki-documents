@@ -1,8 +1,8 @@
 ---
-description: ePaper Breakout Board 入门指南
-title: ePaper Breakout Board 入门指南
+description: "紧凑型 24 针 FPC 电子纸转接板，兼容所有 Seeed Studio XIAO 开发板，用于驱动 SPI E Ink 显示屏。"
+title: 电子纸转接板入门指南
 keywords:
-  - XIAO eInk Expansion
+  - XIAO 电子墨水屏扩展板
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /XIAO-eInk-Expansion-Board
 sku: 104990843,104990845,104990846,104990847,104990853,104990855,104990857,104990858,104990859,104990861,105990172
@@ -11,7 +11,7 @@ last_update:
   date: 05/23/2023
   author: Carla
 createdAt: '2023-10-30'
-updatedAt: '2026-04-28'
+updatedAt: '2026-04-27'
 url: https://wiki.seeedstudio.com/cn/XIAO-eInk-Expansion-Board/
 ---
 # ePaper Breakout Board 入门指南

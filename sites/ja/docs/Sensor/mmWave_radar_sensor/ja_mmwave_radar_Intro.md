@@ -1,15 +1,15 @@
 ---
-description: mmWave レーダーセンサー紹介
-title: mmWave レーダーセンサー紹介
+description: "在室、転倒、バイタルサインの検知に対応する Seeed Studio の 24 GHz および 60 GHz FMCW/ドップラー mmWave レーダーモジュールと XIAO ESP32 センサーキットの概要と比較・選定ガイド。"
+title: mmWave レーダーセンサーの紹介
 keywords:
   - Grove
-  - mmWave Radar Sensor
+  - mmWave レーダーセンサー
 image: https://files.seeedstudio.com/wiki/mmwave-for-xiao/mr60/2-mmWave-45font.webp
 slug: /mmwave_radar_Intro
 last_update:
   date: 03/28/2025
   author: Hugo
-createdAt: '2025-05-27'
+createdAt: '2023-07-20'
 updatedAt: '2026-05-12'
 url: https://wiki.seeedstudio.com/ja/mmwave_radar_Intro/
 ---

@@ -13,11 +13,11 @@ image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_st
 translation:
   skip: [zh-CN]
 last_update:
-  date: 11/19/2026
+  date: 12/22/2026
   author: liujunjie
 createdAt: '2026-11-18'
 url: https://wiki.seeedstudio.com/rebot_t701_ht_control_mit/
-updatedAt: '2026-11-23'
+updatedAt: '2026-11-27'
 ---
 
 import '/src/css/rebot-wiki-style.css';
@@ -52,7 +52,7 @@ The T701-HT SDK's MIT interface sets target position, target velocity, feedforwa
 
 Get the SDK and install its dependencies using the [T701 HT Quick Start installation instructions](https://wiki.seeedstudio.com/rebot_t701_ht_getting_started/#install-the-sdk). Complete the serial mapping and joint and gripper feedback checks, then verify the selected motor's zero position.
 
-- **Connections.** The left arm uses CAN1; the right arm uses CAN2. Set `board_serial` in `T701-HT_robot_param/serial_binding.yaml` to the communication board's USB serial number.
+- **Connections.** Connect the left arm to CAN1 and the right arm to CAN2. The driver uses matching serial ports in enumeration order. Check the mapping in Quick Start before running. The right arm needs the second matching port even when tested alone.
 - **Motor IDs.** On each arm, ID1–ID7 are the seven joints, and ID8 is the gripper.
 - **Working directory.** Run all commands on this page from the SDK root. In each new terminal or SSH session, return to that directory and activate the environment.
 
@@ -64,7 +64,7 @@ conda activate t701-ht
 
 The selected motor starts moving immediately when you run a motion command, without another arm selection or confirmation. Secure the hardware, remove payloads, and clear the motion range and return path. Stay with the hardware and keep clear of joint and gripper pinch points.
 
-The original target is **±π rad (±180°)**. The motion loop calls the low-level motor interface directly, without applying the high-level joint limits or gravity compensation. This trajectory may exceed the permitted range of an assembled joint or gripper. In particular, the high-level range for the ID8 gripper is **−0.2 to 2.2 rad**, so it cannot execute the original trajectory. Before running, adjust the target position and corresponding velocity to suit the selected mechanism, and verify the entire trajectory and return path.
+The original target is **±π rad (±180°)**. The motion loop calls the low-level motor interface directly, without applying the high-level joint limits or gravity compensation. **Do not run the original trajectory on an assembled arm.** In particular, the high-level range for the ID8 gripper is **−0.2 to 2.2 rad**, so it cannot execute the original trajectory. Before running, adjust the target position and corresponding velocity to suit the selected mechanism, and verify the entire trajectory and return path.
 
 :::
 
@@ -90,7 +90,7 @@ python scripts/motor_example/t701_ht_pos_vel_torque_kp_kd_control.py --can-port 
 
 | Argument | Values | Purpose |
 | --- | --- | --- |
-| `--can-port` | 1–7 | Logical CAN channel on the communication board. Standard wiring uses 1 for the left arm and 2 for the right. |
+| `--can-port` | 1–7 | The driver's one-based `canport_id`. With standard wiring and verified port mapping, use 1 for the left arm and 2 for the right. |
 | `--motor-id` | 1–8 | Selects just one motor with this ID on the specified channel. |
 | `--arm` | `left` / `right` | Selects that side's motor types and homing configuration. |
 
@@ -106,7 +106,7 @@ This excerpt comes from the motion loop; the example creates `motor` and `robot`
 
 ```python
 motor.pos_vel_tqe_kp_kd(pos, vel, 0.0, 2, 0.5)
-robot.motor_send_cmd()
+robot.send()
 ```
 
 | Parameter (in call order) | Meaning | Original setting |
@@ -119,7 +119,7 @@ robot.motor_send_cmd()
 
 The original frequency is **0.1 Hz**, the period is **10 seconds**, and peak target velocity is about **1.974 rad/s**. If you change the position to `offset + A × sin(2π × f × t)`, use the corresponding velocity `A × 2π × f × cos(2π × f × t)`, and verify that the full range from `offset − A` to `offset + A` is permitted.
 
-`t` uses `time.time()`, so the initial phase depends on the launch time; the target does not necessarily start at zero. The source comment says “1.0 rad amplitude,” but the formula uses **π rad**.
+The example uses `time.time()` for `t`. The initial phase depends on the launch time, so the target may start away from zero.
 
 The loop sleeps for `0.001` seconds after each send. Communication, computation, and printing add to the cycle time, so this is not a fixed 1 kHz real-time loop.
 
@@ -139,7 +139,7 @@ At startup, the terminal displays the number of controlled motors. It then print
 | `mode` | Mode value returned by the low-level SDK. |
 | `fault` | Fault code returned by the low-level SDK, printed in hexadecimal. |
 
-The example reads these fields through `motor.get_current_motor_state()`. The printing interval depends on actual loop timing. The example displays mode and fault values without decoding fault codes.
+The example reads these fields through `motor.get_motor_state()`. The printing interval depends on actual loop timing. The example displays mode and fault values without decoding fault codes.
 
 </section>
 
@@ -147,11 +147,11 @@ The example reads these fields through `motor.get_current_motor_state()`. The pr
 
 ## Return to Zero and Exit
 
-1. The first `Ctrl+C` exits sinusoidal tracking and starts a smooth return of the selected motor to its saved zero position.
+1. The first `Ctrl+C` ends sinusoidal tracking. The script checks feedback and attempts a smooth return to zero.
 2. Homing uses the position, velocity, and maximum torque interface `pos_vel_MAXtqe()`, with the homing configuration for the side selected by `--arm`.
 3. After homing, the shutdown logic sends damping brake commands. Press `Ctrl+C` again during homing to interrupt the return and attempt braking. Invalid feedback or a homing failure also causes the shutdown logic to attempt braking.
 
-The first `Ctrl+C` triggers return motion. Damping braking is not a position hold; support the mechanism during startup and shutdown.
+The first `Ctrl+C` can trigger motion. Damping braking does not guarantee a position hold. Support the mechanism during startup and shutdown.
 
 </section>
 
@@ -163,7 +163,7 @@ The single-motor example uses a low-level `motor` object. Whole-arm control uses
 
 | Interface | Parameters and sending behavior |
 | --- | --- |
-| `motor.pos_vel_tqe_kp_kd(pos, vel, tqe, kp, kd)` | Five scalar parameters for one motor. Call `robot.motor_send_cmd()` afterward to send. |
+| `motor.pos_vel_tqe_kp_kd(pos, vel, tqe, kp, kd)` | Five scalar parameters for one motor. Call `robot.send()` afterward to send. |
 | `arm.pos_vel_tqe_kp_kd(pos, vel, tqe, kp, kd)` | Five joint vectors of length 7, excluding the gripper. Checks the configured target joint position range before sending; returns `False` for an out-of-range target. |
 | `arm.gripper_control_MIT(pos, vel, tqe, kp, kd, send=True)` | Five scalar gripper parameters. Checks the target gripper position range and sends by default. With `send=False`, only queues the command for sending with the joint command in the same cycle. Returns `False` for an out-of-range target. |
 

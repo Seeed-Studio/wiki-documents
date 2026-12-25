@@ -1,11 +1,11 @@
 ---
-description: XIAO 1.47'' IPS Display (nRF52840) の入門ガイド。
-title: XIAO 1.47'' IPS Display (nRF52840) 入門ガイド
+description: "XIAO nRF52840 Plus（BLE 5.0）を搭載した、172x320解像度の1.47インチ静電容量式タッチ対応IPS液晶ボード。PDMマイク、6軸IMU、microSDスロット、Li-Po充電機能を備えています。"
+title: XIAO 1.47インチ IPSディスプレイ（nRF52840）入門
 sidebar_label: 入門ガイド
 keywords:
   - XIAO
   - nRF52840
-  - IPS Display
+  - IPSディスプレイ
   - LCD
 image: https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/logo_nrf52840.webp
 slug: /getting_started_1.47_inch_touch_display_nrf52840
@@ -16,7 +16,7 @@ last_update:
   date: 09/07/2026
   author: FaiyuetCik
 createdAt: '2026-08-11'
-updatedAt: '2026-09-09'
+updatedAt: '2026-09-08'
 url: https://wiki.seeedstudio.com/ja/getting_started_1.47_inch_touch_display_nrf52840/
 ---
 

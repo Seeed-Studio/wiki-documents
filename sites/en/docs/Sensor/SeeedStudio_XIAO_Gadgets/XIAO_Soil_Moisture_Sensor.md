@@ -1,5 +1,5 @@
 ---
-description: Getting Started with XIAO Soil Moisture Sensor
+description: "Battery-powered Zigbee/Thread/Wi-Fi capacitive soil moisture and temperature sensor powered by XIAO ESP32-C6 for Home Assistant and ESPHome."
 title: Getting Started with XIAO Soil Moisture Sensor
 keywords:
   - XIAO

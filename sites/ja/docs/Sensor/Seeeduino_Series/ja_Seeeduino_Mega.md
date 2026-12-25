@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Mega
+description: "70本のデジタルI/O、16本のアナログ入力、14本のPWM、4つのUART、3.3 V/5 Vロジック切り替えスイッチを備えた、コンパクトなATmega2560開発ボードSeeeduino Mega。"
 title: Seeeduino Mega
 keywords:
   - Seeeduino
@@ -7,9 +7,9 @@ image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Seeeduino_Mega
 sku: 102010007
 last_update:
-  date: 05/15/2025
+  date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-05-27'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Seeeduino_Mega/
 ---

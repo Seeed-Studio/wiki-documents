@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Cortex M0
+description: "Seeeduino Cortex-M0+ 开发板，兼容 Arduino Zero，搭载 ATSAMD21G18（48 MHz ARM Cortex-M0+，3.3 V I/O），配备 USB Type-C 和 3 个板载 Grove 接口。"
 title: Seeeduino Cortex M0
 keywords:
   - Seeeduino
@@ -9,7 +9,7 @@ sku: 102010248
 last_update:
   date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-08-07'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/Seeeduino-Cortex-M0/
 ---

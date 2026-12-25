@@ -16,7 +16,7 @@ permissions:
   issues: write
 
 jobs:
-  # 检测 PR 中的文档变更（以英文站点为 source）
+  # 检测 PR 中的英文文档变更。只读取基线提交里的可信脚本，再通过 GitHub API 列文件。
   detect-docs-changes:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -25,112 +25,75 @@ jobs:
       cancel-in-progress: true
     permissions:
       contents: read
-      pull-requests: write
-      issues: write
+      pull-requests: read
     outputs:
-      has-docs-changes: ${{ steps.changes.outputs.any_changed }}
+      has-docs-changes: ${{ steps.analyze.outputs.has_docs_changes }}
       changed-files: ${{ steps.analyze.outputs.changed_files }}
       total-files: ${{ steps.analyze.outputs.total_files }}
       operation-summary: ${{ steps.analyze.outputs.operation_summary }}
-      skip-comment: ${{ steps.check-skip.outputs.skip }}
+      skip-comment: ${{ steps.analyze.outputs.skip }}
     steps:
-      - name: Check if should skip (via last PR commit message)
-        id: check-skip
+      - name: Detect English documentation changes
+        id: analyze
         uses: actions/github-script@v7
         with:
           script: |
-            const { owner, repo } = context.repo;
-            const pull_number = context.payload.pull_request.number;
-            try {
-              const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number });
-              const [headOwner, headRepo] = pr.head.repo.full_name.split('/');
-              const headSha = pr.head.sha;
-              const { data: commit } = await github.rest.repos.getCommit({ owner: headOwner, repo: headRepo, ref: headSha });
-              const message = commit?.commit?.message || '';
-              if (
-                message.includes('🌍 自动翻译文档') ||
-                message.includes('[TRANSLATION_COMMIT]: true')
-              ) {
-                core.info('检测到翻译 commit，跳过文档变更检测和评论');
-                core.setOutput('skip', 'true');
-                return;
-              }
-            } catch (e) {
-              core.warning('读取 PR 提交信息失败：' + e.message);
+            const scriptPath = '.github/scripts/translation/pr-doc-changes.js';
+            if (context.eventName !== 'pull_request' && context.eventName !== 'pull_request_target') {
+              throw new Error('文档变更检测只能在 pull_request 或 pull_request_target 中执行基线仓库脚本');
             }
-            core.setOutput('skip', 'false');
-
-      - uses: actions/checkout@v4
-        if: steps.check-skip.outputs.skip != 'true'
-        with:
-          fetch-depth: 2
-          fetch-tags: false
-          sparse-checkout: |
-            sites/en/docs
-          sparse-checkout-cone-mode: true
-
-      - name: Check for docs changes
-        id: changes
-        if: steps.check-skip.outputs.skip != 'true'
-        uses: tj-actions/changed-files@v40
-        with:
-          files: |
-            sites/en/docs/**/*.{md,mdx}
-            sites/en/docs/**/_category_.yml
-
-      - name: Ensure base commit is available
-        if: steps.changes.outputs.any_changed == 'true' && steps.check-skip.outputs.skip != 'true'
-        run: |
-          git fetch --depth=1 origin ${{ github.event.pull_request.base.sha }}
-
-      - name: Analyze changes
-        id: analyze
-        if: steps.changes.outputs.any_changed == 'true' && steps.check-skip.outputs.skip != 'true'
-        run: |
-          echo "📊 分析文档变更..."
-          base_sha="${{ github.event.pull_request.base.sha }}"
-          echo "🔍 基础SHA: $base_sha"
-
-          added_count=0
-          modified_count=0
-          deleted_count=0
-          renamed_count=0
-          renamed_modified_count=0
-          all_files=""
-
-          if operations=$(git diff --name-status --find-renames=90 $base_sha..HEAD -- sites/en/docs/ 2>/dev/null); then
-            filtered_operations=$(echo "$operations" | grep -E '\.(md|mdx)$|_category_\.yml$' || true)
-            if [[ -n "$filtered_operations" ]]; then
-              while IFS=$'\t' read -r status file rest || [[ -n "$status" ]]; do
-                [[ -z "$status" ]] && continue
-                case "$status" in
-                  A*) added_count=$((added_count + 1)); all_files="$all_files$file " ;;
-                  M*) modified_count=$((modified_count + 1)); all_files="$all_files$file " ;;
-                  D*) deleted_count=$((deleted_count + 1)); all_files="$all_files$file " ;;
-                  R[0-9][0-9])
-                    similarity=${status#R}
-                    if [ "$similarity" -lt 100 ]; then
-                      renamed_modified_count=$((renamed_modified_count + 1))
-                    else
-                      renamed_count=$((renamed_count + 1))
-                    fi
-                    all_files="$all_files$file "
-                    [[ -n "$rest" ]] && all_files="$all_files$rest "
-                    ;;
-                  R*)
-                    renamed_count=$((renamed_count + 1))
-                    all_files="$all_files$file "
-                    [[ -n "$rest" ]] && all_files="$all_files$rest "
-                    ;;
-                esac
-              done <<< "$filtered_operations"
-            fi
-          fi
-
-          total_count=$((added_count + modified_count + deleted_count + renamed_count + renamed_modified_count))
-          echo "changed_files=$all_files" >> $GITHUB_OUTPUT
-          echo "total_files=$total_count" >> $GITHUB_OUTPUT
-          echo "operation_summary=新增:$added_count 修改:$modified_count 删除:$deleted_count 移动:$renamed_count 移动+修改:$renamed_modified_count" >> $GITHUB_OUTPUT
+            const baseRef = context.payload.pull_request
+              && context.payload.pull_request.base
+              && context.payload.pull_request.base.sha;
+            const refs = [];
+            if (context.eventName === 'pull_request_target') {
+              if (!context.sha) throw new Error('缺少工作流提交，拒绝加载检测脚本');
+              refs.push(context.sha);
+            } else {
+              if (!baseRef) throw new Error('缺少基线提交，拒绝加载检测脚本');
+              refs.push(baseRef);
+              if (context.sha && context.sha !== baseRef) refs.push(context.sha);
+            }
+            async function readDetectionScript(ref) {
+              try {
+                const response = await github.rest.repos.getContent({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  path: scriptPath,
+                  ref,
+                });
+                const data = response.data;
+                if (!data || Array.isArray(data) || data.encoding !== 'base64' || !data.content) {
+                  throw new Error('检测脚本内容无效');
+                }
+                return Buffer.from(data.content, 'base64').toString('utf8');
+              } catch (error) {
+                const status = error.status || (error.response && error.response.status);
+                if (status === 404) return null;
+                throw error;
+              }
+            }
+            let source = null;
+            let loadedFrom = null;
+            for (const ref of refs) {
+              source = await readDetectionScript(ref);
+              if (source) {
+                loadedFrom = ref;
+                break;
+              }
+            }
+            if (!source) {
+              throw new Error('无法读取文档检测脚本，拒绝把结果当成没有文档变更');
+            }
+            core.info('已从提交 ' + loadedFrom + ' 加载文档检测脚本');
+            const Module = require('module');
+            const path = require('path');
+            const filename = path.join(process.cwd(), scriptPath);
+            const loaded = new Module(filename);
+            loaded.filename = filename;
+            loaded.paths = Module._nodeModulePaths(path.dirname(filename));
+            loaded._compile(source, filename);
+            await loaded.exports.detectAndSetOutputs({ github, context, core });
 
   # 添加翻译提示评论（通过 API 快速统计英文 docs 的变更）
   add-translation-comment:
@@ -144,71 +107,70 @@ jobs:
       issues: write
       contents: read
     steps:
-      - name: Check if should skip (via last PR commit message)
-        id: check-skip
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const { owner, repo } = context.repo;
-            const pull_number = context.payload.pull_request.number;
-            try {
-              const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number });
-              const [headOwner, headRepo] = pr.head.repo.full_name.split('/');
-              const headSha = pr.head.sha;
-              const { data: commit } = await github.rest.repos.getCommit({ owner: headOwner, repo: headRepo, ref: headSha });
-              const message = commit?.commit?.message || '';
-              if (
-                message.includes('🌍 自动翻译文档') ||
-                message.includes('[TRANSLATION_COMMIT]: true')
-              ) {
-                core.info('检测到翻译 commit，跳过评论');
-                core.setOutput('skip', 'true');
-                return;
-              }
-            } catch (e) {
-              core.warning('读取 PR 提交信息失败：' + e.message);
-            }
-            core.setOutput('skip', 'false');
-
-      - name: Analyze docs changes (fast via API)
+      - name: Detect English documentation changes
         id: analyze
-        if: steps.check-skip.outputs.skip != 'true'
         uses: actions/github-script@v7
         with:
           script: |
-            const { owner, repo } = context.repo;
-            const pr_number = context.payload.pull_request.number;
-            let page = 1, files = [];
-            while (true) {
-              const { data } = await github.rest.pulls.listFiles({
-                owner, repo, pull_number: pr_number, per_page: 100, page
-              });
-              if (!data.length) break;
-              files = files.concat(data);
-              page++;
+            const scriptPath = '.github/scripts/translation/pr-doc-changes.js';
+            if (context.eventName !== 'pull_request' && context.eventName !== 'pull_request_target') {
+              throw new Error('文档变更检测只能在 pull_request 或 pull_request_target 中执行基线仓库脚本');
             }
-
-            const isDocs = f =>
-              /^sites\/en\/docs\//.test(f.filename) &&
-              (/\.(md|mdx)$/.test(f.filename) || /_category_\.yml$/.test(f.filename));
-
-            const picked = files.filter(isDocs);
-
-            let added=0, modified=0, deleted=0, renamed=0, renamed_modified=0;
-            for (const f of picked) {
-              if (f.status === 'added') added++;
-              else if (f.status === 'modified') modified++;
-              else if (f.status === 'removed') deleted++;
-              else if (f.status === 'renamed') {
-                if ((f.changes ?? 0) > 0) renamed_modified++; else renamed++;
+            const baseRef = context.payload.pull_request
+              && context.payload.pull_request.base
+              && context.payload.pull_request.base.sha;
+            const refs = [];
+            if (context.eventName === 'pull_request_target') {
+              if (!context.sha) throw new Error('缺少工作流提交，拒绝加载检测脚本');
+              refs.push(context.sha);
+            } else {
+              if (!baseRef) throw new Error('缺少基线提交，拒绝加载检测脚本');
+              refs.push(baseRef);
+              if (context.sha && context.sha !== baseRef) refs.push(context.sha);
+            }
+            async function readDetectionScript(ref) {
+              try {
+                const response = await github.rest.repos.getContent({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  path: scriptPath,
+                  ref,
+                });
+                const data = response.data;
+                if (!data || Array.isArray(data) || data.encoding !== 'base64' || !data.content) {
+                  throw new Error('检测脚本内容无效');
+                }
+                return Buffer.from(data.content, 'base64').toString('utf8');
+              } catch (error) {
+                const status = error.status || (error.response && error.response.status);
+                if (status === 404) return null;
+                throw error;
               }
             }
-            const total = picked.length;
-            core.setOutput('total_files', String(total));
-            core.setOutput('operation_summary', `新增:${added} 修改:${modified} 删除:${deleted} 移动:${renamed} 移动+修改:${renamed_modified}`);
+            let source = null;
+            let loadedFrom = null;
+            for (const ref of refs) {
+              source = await readDetectionScript(ref);
+              if (source) {
+                loadedFrom = ref;
+                break;
+              }
+            }
+            if (!source) {
+              throw new Error('无法读取文档检测脚本，拒绝把结果当成没有文档变更');
+            }
+            core.info('已从提交 ' + loadedFrom + ' 加载文档检测脚本');
+            const Module = require('module');
+            const path = require('path');
+            const filename = path.join(process.cwd(), scriptPath);
+            const loaded = new Module(filename);
+            loaded.filename = filename;
+            loaded.paths = Module._nodeModulePaths(path.dirname(filename));
+            loaded._compile(source, filename);
+            await loaded.exports.detectAndSetOutputs({ github, context, core });
 
       - name: Add translation comment
-        if: steps.check-skip.outputs.skip != 'true' && steps.analyze.outputs.total_files != '0'
+        if: success() && steps.analyze.outputs.skip != 'true' && steps.analyze.outputs.total_files != '0'
         uses: actions/github-script@v7
         with:
           script: |
@@ -313,7 +275,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ${{ steps.pr-info.outputs.head-repo }}
-          ref: ${{ steps.pr-info.outputs.head-ref }}
+          ref: ${{ steps.pr-info.outputs.head-sha }}
           fetch-depth: 2
           fetch-tags: false
           sparse-checkout: |
@@ -346,10 +308,37 @@ jobs:
           echo "BEFORE_TRANSLATION_SHA=$BEFORE_TRANSLATION_SHA" >> $GITHUB_ENV
           echo "📌 记录翻译前的SHA: $BEFORE_TRANSLATION_SHA"
 
+      - name: Record canonical PR doc changes
+        id: doc-changes
+        if: steps.check-permissions.outputs.has_permission == 'true'
+        uses: actions/github-script@v7
+        env:
+          EXPECTED_HEAD_SHA: ${{ steps.pr-info.outputs.head-sha }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+        with:
+          script: |
+            const pullNumber = Number(process.env.PR_NUMBER);
+            const { writeDetectionFile } = require('./_trusted/.github/scripts/translation/pr-doc-changes.js');
+            const payload = await writeDetectionFile({
+              github,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pullNumber,
+              outputPath: '/tmp/pr-doc-changes.json',
+              headSha: process.env.EXPECTED_HEAD_SHA,
+            });
+            core.setOutput('head_sha', payload.head_sha);
+            core.setOutput('base_sha', payload.base_sha);
+            core.setOutput('summary', payload.summary);
+            core.info(payload.summary);
+
       - name: Ensure base SHA is available for diff
         if: steps.check-permissions.outputs.has_permission == 'true'
-        run: |
-          git fetch --depth=1 origin ${{ steps.pr-info.outputs.base-sha }}
+        env:
+          UPSTREAM_REPO: https://github.com/${{ github.repository }}.git
+          BASE_REF: ${{ steps.pr-info.outputs.base-ref }}
+          BASE_SHA: ${{ steps.doc-changes.outputs.base_sha }}
+        run: bash _trusted/.github/scripts/translation/fetch-base-commit.sh
 
       - name: Setup Node.js
         if: steps.check-permissions.outputs.has_permission == 'true'
@@ -397,7 +386,8 @@ jobs:
         env:
           TRANSLATION_API_KEY: ${{ secrets.TRANSLATION_API_KEY }}
           TARGET_LANGUAGES: ${{ steps.parse.outputs.languages }}
-          BASE_SHA: ${{ steps.pr-info.outputs.base-sha }}
+          BASE_SHA: ${{ steps.doc-changes.outputs.base_sha }}
+          PR_DOC_CHANGES_FILE: /tmp/pr-doc-changes.json
         run: |
           echo "🚀 开始翻译任务..."
           echo "目标语言: $TARGET_LANGUAGES"
@@ -413,16 +403,20 @@ jobs:
           fi
 
           {
-            git diff --no-renames --name-only -- \
+            git diff --no-renames --name-only -z -- \
               sites/zh-CN/docs sites/ja/docs sites/es/docs sites/pt-BR/docs
-            git ls-files --others --exclude-standard -- \
-              sites/zh-CN/docs sites/ja/docs sites/es/docs sites/pt-BR/docs
-          } | sort -u > /tmp/translation-changed-files.txt
 
-          if [ -s /tmp/translation-changed-files.txt ]; then
+            git ls-files --others --exclude-standard -z -- \
+              sites/zh-CN/docs sites/ja/docs sites/es/docs sites/pt-BR/docs
+          } | sort -zu > /tmp/translation-changed-files.nul
+
+          if [ -s /tmp/translation-changed-files.nul ]; then
             echo "had_changes=true" >> "$GITHUB_OUTPUT"
             echo "📦 本次已生成/修改的译文文件："
-            cat /tmp/translation-changed-files.txt
+
+            while IFS= read -r -d '' relpath; do
+              printf ' - %s\n' "$relpath"
+            done < /tmp/translation-changed-files.nul
           else
             echo "had_changes=false" >> "$GITHUB_OUTPUT"
             echo "ℹ️ 本次没有生成可保存的译文文件"
@@ -475,9 +469,7 @@ jobs:
             git checkout -B "$BRANCH" "origin/$BASE_REF"
           fi
 
-          while IFS= read -r relpath; do
-            [ -z "$relpath" ] && continue
-
+          while IFS= read -r -d '' relpath; do
             case "$relpath" in
               sites/zh-CN/docs/*|sites/ja/docs/*|sites/es/docs/*|sites/pt-BR/docs/*)
                 ;;
@@ -497,7 +489,7 @@ jobs:
               rm -f "$relpath"
               echo "  删除: $relpath"
             fi
-          done < /tmp/translation-changed-files.txt
+          done < /tmp/translation-changed-files.nul
 
           git config user.email "action@github.com"
           git config user.name "GitHub Action Bot"

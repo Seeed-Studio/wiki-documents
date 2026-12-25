@@ -9,12 +9,12 @@ keywords:
 image: https://files.seeedstudio.com/wiki/SenseCAP/zephcore/Zephcorephoto.png"
 slug: /zephcore_getting_started_x1
 sku: 100087698
-sidebar_position: 3
+sidebar_position: 5
 last_update:
   date: 11/24/2026
   author: Michelle Huang
 createdAt: 2026-11-24T00:00:00.000Z
-updatedAt: '2026-11-24'
+updatedAt: '2026-12-17'
 url: https://wiki.seeedstudio.com/zephcore_getting_started_x1/
 ---
 

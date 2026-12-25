@@ -19,7 +19,7 @@ last_update:
 translation:
   skip: [zh-CN]
 createdAt: '2026-11-23'
-updatedAt: '2026-11-25'
+updatedAt: '2026-12-01'
 url: https://wiki.seeedstudio.com/rebot_arm_b601_rs_python_visual_grasping/
 ---
 

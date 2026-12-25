@@ -1,5 +1,5 @@
 ---
-description: Getting Started with Seeed Studio XIAO ESP32-S3 Series.
+description: "Espressif ESP32-S3R8 dual-core Xtensa LX7 (240 MHz, 8 MB OPI PSRAM, 8/16 MB Flash) Wi-Fi/BLE 5.0 series; Sense adds OV5640 camera, PDM mic, and microSD, Plus adds 9 GPIOs."
 title: Getting Started with Seeed Studio XIAO ESP32-S3 Series
 keywords:
   - esp32s3
@@ -12,7 +12,7 @@ last_update:
   date: 11/24/2026
   author: Luki
 createdAt: '2023-03-22'
-updatedAt: '2026-11-24'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
 ---
 import Tabs from '@theme/Tabs';
