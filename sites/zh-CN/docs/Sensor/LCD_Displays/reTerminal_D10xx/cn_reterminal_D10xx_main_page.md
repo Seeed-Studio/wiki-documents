@@ -1,5 +1,5 @@
 ---
-description: "以 reTerminal D1001 为代表的 reTerminal D 系列多媒体 HMI 终端概述（ESP32-P4 + ESP32-C6、8 英寸 800x1280 MIPI-DSI 触摸显示屏、摄像头和双麦克风音频）。"
+description: "reTerminal D 系列多媒体 HMI 终端概述，以 reTerminal D1001 为代表（ESP32-P4 + ESP32-C6、8 英寸 800x1280 MIPI-DSI 触摸显示屏、摄像头和双麦克风音频）。"
 title: reTerminal D 系列
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/6-reTeriminal-D1001.webp
 slug: /reterminal_d10xx_main_page
@@ -34,13 +34,13 @@ reTerminal D 系列是 Seeed Studio 最新推出的智能终端产品系列。�
 reTerminal D1001 配备 8 英寸高分辨率电容式触摸显示屏，由 ESP32-P4 双核 RISC-V 处理器驱动。它集成了 200 万像素摄像头、双麦克风和 Wi-Fi 6 连接功能，是适用于智能家居控制、工业 HMI 和边缘 AI 应用的高性能、低功耗终端。
 
 :::note 硬件版本 V2.0
-新出货的 reTerminal D1001 采用 **V2.0 硬件版本**，将主处理器升级为 **ESP32-P4NRW32X（芯片版本 v3.2）**，并新增了配备 10 mΩ 分流电阻和电池 NTC 的 **BQ27220 电池电量计**。ESP32-C6 无线平台、8 英寸触摸显示屏、摄像头和音频架构保持不变。V1.0 和 V2.0 固件**不可互换**——请参阅入门指南中的[识别您的硬件版本](https://wiki.seeedstudio.com/cn/getting_started_with_reterminal_d1001/#识别您的硬件版本-v10-与-v20)和[硬件版本 V2.0](https://wiki.seeedstudio.com/cn/getting_started_with_reterminal_d1001/#硬件版本-v20)。
+新出货的 reTerminal D1001 采用 **V2.0 硬件版本**，将主处理器更新为 **ESP32-P4NRW32X（芯片版本 v3.2）**，并新增了带有 10 mΩ 分流电阻和电池 NTC 的 **BQ27220 电池电量计**。ESP32-C6 无线平台、8 英寸触摸显示屏、摄像头和音频架构保持不变。V1.0 和 V2.0 固件**不可互换**——请参阅入门指南中的[识别您的硬件版本](https://wiki.seeedstudio.com/cn/getting_started_with_reterminal_d1001/#识别您的硬件版本-v10-与-v20)和[硬件版本 V2.0](https://wiki.seeedstudio.com/cn/getting_started_with_reterminal_d1001/#硬件版本-v20)。
 :::
 
 ### 主要特性
 
-- **强大的处理能力**：ESP32-P4 双核 RISC-V 处理器（400MHz）；ESP32-P4NRW32X（V2.0，芯片版本 v3.2）/ ESP32-P4NRW32（V1.0），两者均配备 32 MB PSRAM。
-- **8 英寸触摸显示屏**：800×1280 分辨率，采用 MIPI-DSI 接口，支持纵向和横向显示。
+- **强大的处理能力**：ESP32-P4 双核 RISC-V 处理器（400MHz）；ESP32-P4NRW32X（V2.0，芯片版本 v3.2）/ ESP32-P4NRW32（V1.0），均配备 32 MB PSRAM。
+- **8 英寸触摸显示屏**：800×1280 分辨率，采用 MIPI-DSI 接口，支持竖屏和横屏。
 - **集成视觉与音频**：200 万像素 MIPI-CSI 摄像头、双麦克风和内置扬声器。
 - **无线连接**：通过 ESP32-C6 提供板载 Wi-Fi 6（2.4GHz）和蓝牙 5（LE）。
 - **工业设计**：坚固的外壳，配备灵活的扩展接口（GPIO、I2C、UART）。
@@ -62,7 +62,7 @@ reTerminal D 系列支持多种开发平台和框架，为您的项目提供多�
 
 ## 技术支持与产品讨论
 
-感谢您选择我们的产品！我们致力于为您提供多种支持，确保您尽可能顺畅地使用我们的产品。我们提供多个沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们致力于为您提供多种支持，确保您获得尽可能顺畅的产品使用体验。我们提供多个沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
