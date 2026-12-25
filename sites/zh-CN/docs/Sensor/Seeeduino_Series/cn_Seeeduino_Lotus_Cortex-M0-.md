@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Lotus Cortex-M0+
+description: "Seeeduino Lotus Cortex-M0+ 32 位 ATSAMD21G18（48 MHz、256 KB 闪存、3.3 V 逻辑电平）开发板，板载 12 个 Grove 接口。"
 title: Seeeduino Lotus Cortex-M0+
 keywords:
   - Seeeduino
@@ -9,7 +9,7 @@ sku: 102010228
 last_update:
   date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-08-07'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/Seeeduino_Lotus_Cortex-M0-/
 ---

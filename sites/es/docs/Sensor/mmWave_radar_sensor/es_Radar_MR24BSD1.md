@@ -1,15 +1,15 @@
 ---
-description: Monitoreo de Respiración Durante el Sueño con mmWave de 24GHz
-title: Monitoreo de Respiración Durante el Sueño con mmWave de 24GHz
+description: "Módulo sensor de radar Doppler mmWave UART MR24BSD1 de 24 GHz para la monitorización sin contacto de la respiración y la calidad del sueño."
+title: Monitorización de la respiración durante el sueño con mmWave de 24 GHz
 keywords:
-  - mmWave_radar_sensor
+  - sensor_de_radar_mmWave
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR24BSD1
 sku: 101990885
 last_update:
   date: 1/12/2023
   author: jianjing Huang
-createdAt: '2025-09-03'
+createdAt: '2023-01-12'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/es/Radar_MR24BSD1/
 ---

@@ -1,15 +1,15 @@
 ---
-description: 24GHz mmWave 人体転倒検知
+description: "プライバシーを保護しながら人の転倒検知と動作アラートを実現する、MR24FDB1 24 GHz Infineon ドップラー mmWave UART レーダーモジュール。"
 title: 24GHz mmWave 人体転倒検知
 keywords:
-  - mmWave_radar_sensor
+  - mmWave_レーダー_センサー
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR24FDB1
 sku: 101990884
 last_update:
   date: 1/12/2023
   author: jianjing Huang
-createdAt: '2025-05-27'
+createdAt: '2023-01-12'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Radar_MR24FDB1/
 ---

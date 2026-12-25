@@ -1,5 +1,5 @@
 ---
-description: Seeed Studio XIAO ESP32C3 的引脚复用
+description: "XIAO ESP32C3（ESP32-C3 RISC-V）引脚复用指南，涵盖 11 个 PWM 数字 I/O、4 个 ADC 输入、硬件 UART、I2C、SPI 以及启动配置引脚和 I/O 分配注意事项。"
 title: 引脚复用
 keywords:
   - xiao
@@ -9,7 +9,7 @@ last_update:
   date: 07/25/2024
   author: Spencer
 createdAt: '2023-01-16'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/XIAO_ESP32C3_Pin_Multiplexing/
 ---
 

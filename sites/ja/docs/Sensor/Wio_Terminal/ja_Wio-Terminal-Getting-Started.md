@@ -1,16 +1,17 @@
 ---
-title: Wio Terminal の使い方を始める
+title: Wio Terminal を使い始める
+description: "Arduino IDE で Wio Terminal（ATSAMD51P19 + Realtek RTL8720DN Wi-Fi/BLE、2.4 インチ ILI9341 LCD、3.3 V 40 ピン GPIO、デュアル Grove ポート）を使い始めましょう。"
 nointro: null
 keywords:
   - ドキュメント
-  - ドキュサウルス
+  - docusaurus
 image: https://wiki.seeedstudio.com/ja/Wio-Terminal-Getting-Started/
 slug: /Wio-Terminal-Getting-Started
 sku: 102991299
 last_update:
-  date: 05/15/2025
+  date: 01/11/2022
   author: gunengyu
-createdAt: '2025-05-27'
+createdAt: '2023-01-18'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Wio-Terminal-Getting-Started/
 ---

@@ -1,15 +1,15 @@
 ---
-description: 概要
-title: Wio Terminal 用オーディオライブラリ概要
+description: "Wio Terminal の I2S と WM8960 ベースの ReSpeaker 2-Mics Pi HAT を組み合わせるためのハードウェア配線と Seeed Arduino Audio ライブラリの概要。"
+title: Wio Terminal 向けオーディオライブラリの概要
 keywords:
-  - Wio_terminal Audio
+  - Wio_terminal オーディオ
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Wio-Terminal-Audio-Overview
 sku: A1716470
 last_update:
-  date: 05/15/2025
+  date: 1/16/2023
   author: jianjing Huang
-createdAt: '2025-05-27'
+createdAt: '2023-01-16'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Wio-Terminal-Audio-Overview/
 ---

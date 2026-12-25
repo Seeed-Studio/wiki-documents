@@ -1,6 +1,6 @@
 ---
-description: Introducción al Ecosistema Grove
-title: Introducción al Ecosistema Grove
+description: "Descripción completa del ecosistema modular Grove de 4 pines de Seeed Studio, que abarca los estándares de distribución de pines I2C, UART, digital y analógico, la compatibilidad con 3,3 V/5 V, las placas base y más de 400 módulos."
+title: Introducción al ecosistema Grove
 keywords:
   - Grove
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

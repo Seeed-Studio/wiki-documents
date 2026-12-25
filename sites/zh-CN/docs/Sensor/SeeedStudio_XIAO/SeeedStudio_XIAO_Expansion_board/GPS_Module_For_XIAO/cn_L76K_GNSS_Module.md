@@ -1,6 +1,6 @@
 ---
 title: Quectel L76K
-description: L76K GNSS 模块 XIAO 入门指南
+description: "适用于 Seeed Studio XIAO 的 Quectel L76K 多 GNSS UART 插接模块（GPS、北斗、GLONASS、QZSS），配备陶瓷天线和 RTC 后备电池。"
 keywords:
   - XIAO
   - Quectel L76K
@@ -12,8 +12,8 @@ sidebar_position: 0
 last_update:
   date: 2024-10-14
   author: Spencer
-createdAt: '2024-11-27'
-updatedAt: '2026-01-07'
+createdAt: '2024-01-19'
+updatedAt: '2026-02-09'
 url: https://wiki.seeedstudio.com/cn/get_start_l76k_gnss/
 ---
 

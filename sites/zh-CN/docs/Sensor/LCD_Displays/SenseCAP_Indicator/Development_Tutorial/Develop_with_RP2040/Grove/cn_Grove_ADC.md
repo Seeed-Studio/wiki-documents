@@ -1,15 +1,15 @@
 ---
-description: Grove ADC
+description: "通过由 SenseCAP Indicator RP2040 MCU 管理的后置可配置 Grove 数字/ADC 端口采集模拟传感器数据并输出 PWM 信号。"
 title: Grove ADC
 keywords:
-  - Development Tutorial
+  - 开发教程
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_RP2040_Grove_ADC
 last_update:
   date: 5/23/2023
   author: Thomas
-createdAt: '2025-05-30'
-updatedAt: '2025-09-17'
+createdAt: '2023-05-17'
+updatedAt: '2025-04-27'
 url: https://wiki.seeedstudio.com/cn/SenseCAP_Indicator_RP2040_Grove_ADC/
 ---
 # **概述**

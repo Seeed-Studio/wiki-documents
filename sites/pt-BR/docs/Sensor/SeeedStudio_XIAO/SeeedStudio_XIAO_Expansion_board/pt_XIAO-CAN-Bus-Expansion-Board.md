@@ -1,9 +1,9 @@
 ---
-description: Introdução à XIAO CAN Bus Expansion Board
-title: XIAO CAN Bus Expansion Board
+description: "Placa de expansão de barramento CAN para XIAO com controlador CAN SPI MCP2515 e transceptor SN65HVD230 para comunicação CAN 2.0B automotiva e industrial."
+title: Placa de expansão de barramento CAN para XIAO
 keywords:
   - Grove
-  - can bus
+  - barramento CAN
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /xiao-can-bus-expansion
 sku: 105100001
@@ -11,7 +11,7 @@ last_update:
   date: 6/6/2023
   author: Stephen Lo
 createdAt: '2023-06-06'
-updatedAt: '2026-03-12'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/xiao-can-bus-expansion/
 ---
 

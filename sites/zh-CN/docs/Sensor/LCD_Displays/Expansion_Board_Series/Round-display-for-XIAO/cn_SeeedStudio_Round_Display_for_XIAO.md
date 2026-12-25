@@ -1,9 +1,9 @@
 ---
-description: XIAO 圆形显示屏基础教程
+description: "适用于 XIAO 的 Seeed Studio 1.28 英寸 240x240 电容触摸圆形显示屏扩展板（GC9A01 + CHSC6X），配备 PCF8563 实时时钟、microSD 卡槽和锂聚合物电池充电功能。"
 title: Seeed Studio XIAO 圆形显示屏入门指南
 keywords:
   - XIAO
-  - Round Dislay
+  - 圆形显示屏
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /get_start_round_display
 sidebar_position: 1

@@ -1,10 +1,10 @@
 ---
-title: 使用 XIAO nRF54LM20A Sense 进行引脚复用
-description: ''
+title: XIAO nRF54LM20A Sense 引脚复用
+description: "XIAO nRF54LM20A Sense（Nordic nRF54LM20A）引脚复用指南，涵盖 28 个 GPIO、PWM、9 个模拟输入、UART、I2C 和 SPI，并提供 Zephyr/NCS 示例。"
 keywords:
   - xiao
   - nrf54lm20a
-  - pin_multiplexing
+  - 引脚复用
 image: https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/XIAO_nRD54LM20A_pin_1.webp
 slug: /xiao_nrf54lm20a_pin_multiplexing
 sku: 100018440
@@ -12,7 +12,7 @@ last_update:
   date: 05/13/2026
   author: Zeller
 createdAt: '2025-05-15'
-updatedAt: '2026-07-21'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/xiao_nrf54lm20a_pin_multiplexing/
 ---
 

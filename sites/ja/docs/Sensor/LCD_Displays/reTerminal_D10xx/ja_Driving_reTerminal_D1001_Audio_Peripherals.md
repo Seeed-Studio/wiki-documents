@@ -1,5 +1,5 @@
 ---
-description: この記事では、reTerminal D1001 上の I2S スピーカーを駆動する方法を説明します。
+description: "ESP32-P4 I2S、ES8311 モノラルオーディオコーデック、PCA9535 I2C IO エキスパンダー、NS4150B パワーアンプを使用して、ESP-IDF で reTerminal D1001 のオンボードスピーカーを駆動します。"
 sku: 100058144
 title: reTerminal D1001 スピーカーの駆動
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp

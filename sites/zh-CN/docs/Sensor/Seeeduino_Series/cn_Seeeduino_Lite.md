@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Lite
+description: "Seeeduino Lite 是一款兼容 Arduino Leonardo 的 ATmega32U4 开发板，支持原生 USB HID、可选 3.3 V/5 V 逻辑电平，并配备 2 个板载 Grove 接口。"
 title: Seeeduino Lite
 keywords:
   - Seeeduino
@@ -9,7 +9,7 @@ sku: 102010008
 last_update:
   date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-08-07'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/Seeeduino_Lite/
 ---

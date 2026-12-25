@@ -1,6 +1,6 @@
 ---
-description: Comenzar con el Firmware Nativo del SenseCAP Indicator
-title: Firmware Nativo
+description: "Utiliza el firmware de fábrica de SenseCAP Indicator D1, D1S, D1Pro y D1L para visualizar en tiempo real el CO2 del SCD41, los tVOC del SGP40 y la temperatura y humedad de Grove, y enviar datos mediante LoRaWAN."
+title: Firmware nativo
 keywords:
   - SenseCAP Indicator
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -9,8 +9,8 @@ sidebar_position: 1
 last_update:
   date: 11/16/2023
   author: Spencer
-createdAt: '2025-09-03'
-updatedAt: '2025-09-03'
+createdAt: '2023-05-17'
+updatedAt: '2023-11-16'
 url: https://wiki.seeedstudio.com/es/SenseCAP_Indicator_Native_Firmware/
 ---
 

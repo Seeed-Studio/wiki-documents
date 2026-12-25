@@ -1,6 +1,6 @@
 ---
 title: Quectel L76K
-description: XIAO 用 L76K GNSS モジュールを始めよう
+description: "Seeed Studio XIAO 向けのセラミックアンテナと RTC バックアップバッテリーを搭載した Quectel L76K マルチ GNSS UART プラグインモジュール（GPS、BeiDou、GLONASS、QZSS）。"
 keywords:
   - XIAO
   - Quectel L76K
@@ -12,8 +12,8 @@ sidebar_position: 0
 last_update:
   date: 2024-10-14
   author: Spencer
-createdAt: '2025-05-27'
-updatedAt: '2026-01-07'
+createdAt: '2024-01-19'
+updatedAt: '2026-02-09'
 url: https://wiki.seeedstudio.com/ja/get_start_l76k_gnss/
 ---
 

@@ -1,10 +1,10 @@
 ---
-description: Primeros pasos con XIAO Pantalla IPS de 0,96'' (ESP32-S3).
-title: Primeros pasos con XIAO Pantalla IPS de 0,96'' (ESP32-S3)
+description: "Placa de expansión XIAO con pantalla LCD IPS de 0,96 pulgadas y 80x160, equipada con XIAO ESP32-S3 Plus, micrófono PDM, IMU de 6 ejes, 2 botones de usuario, carga Li-Po y conectores I2C/I2S."
+title: Primeros pasos con la pantalla IPS XIAO de 0,96'' (ESP32-S3)
 keywords:
   - XIAO
   - ESP32-S3
-  - Display
+  - Pantalla
   - LCD
   - 0.96
 image: https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/logo_esp32s3.webp

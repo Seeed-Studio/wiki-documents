@@ -1,15 +1,15 @@
 ---
-description: BLE
+description: "Crie aplicativos de servidor GATT e de anúncio Bluetooth Low Energy (BLE) no ESP-IDF para o MCU ESP32-S3 do SenseCAP Indicator."
 title: BLE
 keywords:
-  - SenseCAP Indicator ESP32 Development Tutorial
+  - Tutorial de desenvolvimento ESP32 do SenseCAP Indicator
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_ESP32_BLE
 last_update:
   date: 5/23/2023
   author: Thomas
 createdAt: '2023-05-17'
-updatedAt: '2026-03-16'
+updatedAt: '2023-12-21'
 url: https://wiki.seeedstudio.com/pt-br/SenseCAP_Indicator_ESP32_BLE/
 ---
 # **BLE**

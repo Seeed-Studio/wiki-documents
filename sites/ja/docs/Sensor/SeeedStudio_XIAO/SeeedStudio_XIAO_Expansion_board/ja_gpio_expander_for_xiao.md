@@ -1,6 +1,6 @@
 ---
-description: 豊富なコンテンツを備えたドキュメントページを作成します。
-title: IO Expander for XIAO
+description: "Seeed Studio XIAO ボードに設定可能なデジタル I/O ピン16本と Grove／ヘッダー端子を追加する MCP23017 I2C GPIO 拡張ボード。"
+title: XIAO 用 IO エキスパンダー
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /io_expander_for_xiao
 sku: 103030415

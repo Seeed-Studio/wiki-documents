@@ -1,14 +1,14 @@
 ---
-description: Wio Terminal 电池底座
+description: "Wio Terminal 电池底座 v1 扩展底座，配备 650 mAh 锂聚合物电池、USB-C 充电接口和 4 个额外的 Grove I2C/模拟/数字/UART 接口。"
 title: Wio Terminal 电池底座
 keywords:
-  - Wio_terminal Extension_Board
+  - Wio_terminal 扩展板
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Wio-Terminal-Battery-Chassis
 last_update:
   date: 1/30/2023
   author: jianjing Huang
-createdAt: '2025-08-07'
+createdAt: '2023-01-31'
 updatedAt: '2025-08-18'
 url: https://wiki.seeedstudio.com/cn/Wio-Terminal-Battery-Chassis/
 ---

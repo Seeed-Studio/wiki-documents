@@ -1,5 +1,5 @@
 ---
-description: Seeeduino v4.2
+description: "Placa de desenvolvimento Seeeduino v4.2 com ATmega328P, compatível com Arduino UNO, com chave seletora de tensão do sistema de 3,3 V/5 V e 3 conectores Grove integrados."
 title: Seeeduino v4.2
 keywords:
   - Seeeduino_Series
@@ -10,7 +10,7 @@ last_update:
   date: 1/12/2022
   author: jianjing Huang
 createdAt: '2023-01-12'
-updatedAt: '2026-03-16'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/Seeeduino_v4.2/
 ---
 

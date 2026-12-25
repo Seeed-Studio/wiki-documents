@@ -1,5 +1,5 @@
 ---
-description: Seeed Studio XIAO CH32X035 入門ガイド
+description: "WCH CH32X035G8U6 QingKe V4C RISC-V（48 MHz、62 KB フラッシュ、20 KB SRAM）を搭載し、18 個の GPIO、10 個の ADC 入力、17 チャンネルの PWM、ネイティブ USB Type-C、TinyUF2、RGB LED を備えたボード。"
 title: Seeed Studio XIAO CH32X035 入門ガイド
 keywords:
   - XIAO CH32X035

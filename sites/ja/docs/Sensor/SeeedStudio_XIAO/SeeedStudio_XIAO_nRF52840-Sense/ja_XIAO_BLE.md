@@ -1,6 +1,6 @@
 ---
-description: Seeed Studio XIAO nRF52840 シリーズ入門ガイド
-title: Seeed Studio XIAO nRF52840 シリーズ入門ガイド
+description: "Nordic nRF52840 Arm Cortex-M4F（64 MHz、1 MB + 2 MB QSPI フラッシュ、256 KB RAM）搭載の BLE 5.4/NFC ボード。Sense は 6 軸 IMU と PDM マイクを追加し、Plus は PWM ピンを 20 本に拡張します。"
+title: Seeed Studio XIAO nRF52840 シリーズ入門
 keywords:
   - xiao
 image: https://files.seeedstudio.com/wiki/XIAO-BLE/102010469_Front-14.jpg
@@ -10,7 +10,7 @@ last_update:
   date: 9/16/2026
   author: Clara
 createdAt: '2023-01-16'
-updatedAt: '2026-10-29'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/XIAO_BLE/
 ---
 import Tabs from '@theme/Tabs';

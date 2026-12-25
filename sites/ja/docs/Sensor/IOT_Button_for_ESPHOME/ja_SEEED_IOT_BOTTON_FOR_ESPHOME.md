@@ -1,17 +1,17 @@
 ---
-description: Seeed Studio IoT ボタンを ESPHome に接続する
-title: Seeed Studio IoT ボタンを ESPHome に接続する
+description: "ESPHome と Home Assistant を使用して、ESP32-C6 搭載の Seeed Studio IoT Button でシングルクリック、ダブルクリック、長押しによる Wi-Fi オートメーションのトリガーを設定します。"
+title: Seeed Studio IoT Button を ESPHome に接続する
 keywords:
   - ESPHOME
-  - IoT ボタン
+  - IoT Button
   - ESP32-C6
 image: https://files.seeedstudio.com/wiki/IoT_Botton_ESPHOME/button_esphome/button_buzzer.webp
 slug: /iot_button_for_esphome
 last_update:
-  date: 05/15/2025
+  date: 03/14/2025
   author: qiuyu wei, Citric
-createdAt: '2025-05-27'
-updatedAt: '2025-09-17'
+createdAt: '2024-11-11'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/ja/iot_button_for_esphome/
 ---
 

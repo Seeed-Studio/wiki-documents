@@ -1,5 +1,5 @@
 ---
-description: Primeros pasos con Seeed Studio XIAO nRF52840 Serie
+description: "Placa BLE 5.4/NFC con Nordic nRF52840 Arm Cortex-M4F (64 MHz, 1 MB + 2 MB de memoria flash QSPI, 256 KB de RAM); Sense añade una IMU de 6 ejes y un micrófono PDM, mientras que Plus amplía a 20 pines PWM."
 title: Primeros pasos con Seeed Studio XIAO nRF52840 Serie
 keywords:
   - xiao
@@ -10,7 +10,7 @@ last_update:
   date: 9/16/2026
   author: Clara
 createdAt: '2023-01-16'
-updatedAt: '2026-10-29'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/es/XIAO_BLE/
 ---
 import Tabs from '@theme/Tabs';

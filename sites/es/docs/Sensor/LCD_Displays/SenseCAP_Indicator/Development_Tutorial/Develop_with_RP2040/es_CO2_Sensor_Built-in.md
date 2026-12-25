@@ -1,15 +1,15 @@
 ---
-description: Sensor de CO2 Integrado
-title: Sensor de CO2 Integrado
+description: "Lee la concentración de CO2 de 0 a 40.000 ppm, la temperatura y la humedad del sensor I2C Sensirion SCD41 integrado en SenseCAP Indicator D1S/D1Pro mediante RP2040."
+title: Sensor de CO2 integrado
 keywords:
-  - SenseCAP Indicator RP2040 Development Tutorial
+  - Tutorial de desarrollo de SenseCAP Indicator RP2040
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_RP2040_CO2
 last_update:
   date: 5/23/2023
   author: Thomas
 createdAt: '2023-05-17'
-updatedAt: '2025-09-03'
+updatedAt: '2023-12-21'
 url: https://wiki.seeedstudio.com/es/SenseCAP_Indicator_RP2040_CO2/
 ---
 # **Sensor de CO2 (Integrado)**
