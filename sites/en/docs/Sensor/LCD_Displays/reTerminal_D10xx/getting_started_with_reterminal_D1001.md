@@ -27,7 +27,7 @@ import TabItem from '@theme/TabItem';
 </div><br />
 
 :::note Hardware Revision V2.0
-reTerminal D1001 is transitioning to the V2.0 hardware revision, which updates the ESP32-P4 implementation to **ESP32-P4NRW32X (chip revision v3.2)** and adds a **BQ27220 battery fuel gauge**. The ESP32-C6 wireless platform, 8-inch touch display, camera, and audio architecture are unchanged. See [Hardware Revision V2.0](#hardware-revision-v20) and [Battery Fuel Gauge (V2.0)](#battery-fuel-gauge-v20) for details.
+New shipments of reTerminal D1001 use the V2.0 hardware revision, which updates the ESP32-P4 implementation to **ESP32-P4NRW32X (chip revision v3.2)** and adds a **BQ27220 battery fuel gauge**. The ESP32-C6 wireless platform, 8-inch touch display, camera, and audio architecture are unchanged. V1.0 and V2.0 firmware are **not interchangeable** — identify your hardware revision before building or flashing. See [Identify Your Hardware Revision](#identify-your-hardware-revision-v10-vs-v20), [Hardware Revision V2.0](#hardware-revision-v20), and [Battery Fuel Gauge (V2.0)](#battery-fuel-gauge-v20) for details.
 :::
 
 ## Product Introduction
@@ -47,7 +47,7 @@ reTerminal D1001 is an intelligent large-screen interaction terminal powered by 
 
 | Category | Parameter | Description |
 | :--- | :--- | :--- |
-| **Basic** | Processor | ESP32-P4NRW32 (V1.0) / ESP32-P4NRW32X, chip revision v3.2 (V2.0) with 32MB PSRAM |
+| **Basic** | Processor | ESP32-P4NRW32X (V2.0, chip rev. v3.2) / ESP32-P4NRW32 (V1.0), both with 32 MB PSRAM |
 | | Wireless SoC | ESP32-C6 |
 | | Storage | 32MB QSPI Flash, support Micro SD card |
 | **Display** | Size | 8” |
@@ -76,6 +76,25 @@ reTerminal D1001 is an intelligent large-screen interaction terminal powered by 
 | **Other** | RTC | PCF8563T (supports timed interrupt wake-up) |
 | | Motion Sensor | LSM6DS3TR Six-Axis |
 
+### Identify Your Hardware Revision (V1.0 vs V2.0)
+
+The V1.0 and V2.0 hardware revisions are **not firmware-compatible**: the battery-monitoring hardware differs, so each revision requires a separate firmware build and configuration.
+
+**Method 1 — SN label on the device**
+
+Check the SN label on the back of the device. The SN format is `100058144YYWWxxxxx` (SKU `100058144` + 2-digit year + 2-digit week).
+
+- Example: `100058144264800003` → year `26` (2026), week `48`.
+- **Week 48 of 2026 or later** (week number `>= 48`) = **V2.0**.
+- **Earlier than week 48 of 2026** = **V1.0**.
+
+**Method 2 — Read the ESP32-P4 chip revision with esptool**
+
+Run `esptool chip_id` (or `esptool.py --port <PORT> chip_id`) and check the reported ESP32-P4 chip revision:
+
+- **chip revision v3.2** = **V2.0**.
+- Earlier chip revision = **V1.0**.
+
 ### Hardware Revision V2.0
 
 The V2.0 hardware revision updates the ESP32-P4 implementation for **ESP32-P4NRW32X (chip revision v3.2)** and adds battery fuel-gauge support. The ESP32-C6FH4 wireless platform, display, camera, and audio architecture are retained.
@@ -91,6 +110,7 @@ The V2.0 hardware revision updates the ESP32-P4 implementation for **ESP32-P4NRW
 | Fuel-gauge interface | BQ27220 SDA/SCL connect to GPIO20/GPIO21 on the shared I²C bus. |
 | Camera clock | Updated the X5 footprint; no functional change. |
 | Design documents | Updated the block diagram, I²C tree, and power tree. |
+| Firmware compatibility | V1.0 and V2.0 firmware are not interchangeable; use separate builds and matching ESP-IDF/esptool versions. |
 
 **Integration note:** The fuel gauge shares the main I²C bus with the audio codecs, RTC, IMU, and I/O expander. Its GPOUT signal is routed to test point TP28 and is not connected directly to an ESP32-P4 GPIO in V2.0.
 
@@ -127,7 +147,14 @@ This section guides you through setting up the development environment and runni
 
 Use Espressif's latest cross-platform installation tool, **ESP-IDF Installation Manager**.
 
-1.  **Download ESP-IDF**: Visit the [ESP-IDF Installation Manager Download Page](https://dl.espressif.cn/dl/eim/), select the **Offline Installer** tab, choose the **Windows** version (v5.4.2+ recommended), and click **Download** to get both the `.zst` and `.exe` files.
+1.  **Download ESP-IDF**: Visit the [ESP-IDF Installation Manager Download Page](https://dl.espressif.cn/dl/eim/), select the **Offline Installer** tab, choose the **Windows** version, and click **Download** to get both the `.zst` and `.exe` files.
+
+    :::warning Check your hardware revision first
+    V1.0 and V2.0 require **different ESP-IDF versions and separate firmware builds**, and their firmware is not interchangeable. Identify your revision via the SN label or `esptool chip_id` before selecting an SDK.
+    :::
+
+    - **V1.0**: ESP-IDF **v5.4.2+** (recommended for V1.0).
+    - **V2.0**: use a supported ESP-IDF version (**v5.5.3+** or **v6.0+**) with the matching **esptool**. Use separate, validated firmware builds for V1.0 and V2.0.
 
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/1.png" style={{width:600, height:'auto'}}/></div>
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/2.png" style={{width:600, height:'auto'}}/></div>
@@ -159,6 +186,11 @@ Download the official reTerminal D1001 repository from GitHub.
 </div>
 
 ### Build and Flash Demo Firmware
+
+:::warning
+Confirm your hardware revision (V1.0 or V2.0) before building. Use the matching build configuration and ESP-IDF version for your revision — do not flash V1.0 firmware onto V2.0 hardware or vice versa.
+:::
+
 1.  **Open Project**: Use VS Code to open the cloned `reTerminal-D1001` folder.
     <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/7.png" style={{width:600, height:'auto'}}/></div>
     
