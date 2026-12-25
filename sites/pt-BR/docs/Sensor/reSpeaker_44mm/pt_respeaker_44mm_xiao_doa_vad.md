@@ -22,14 +22,12 @@ url: https://wiki.seeedstudio.com/pt-br/respeaker_44mm_xiao_doa_vad/
 
 O XVF3800 calcula a direção de chegada (DoA) e a detecção de atividade de voz (VAD) dentro do próprio chip. Um MCU host pode ler ambos os resultados via I2C usando comandos baseados em recursos — sem necessidade de processamento de áudio bruto no host. Este sketch consulta o ângulo de DoA e o sinalizador de fala a cada 250 ms, transmite áudio I2S ao mesmo tempo e imprime o nível RMS de cada canal para que você possa ver quando há som presente.
 
-{/* TODO: replace the href="#" value with the Seeed Studio product page URL once it is published. */}
-
 <p style={{textAlign: 'center'}}>
   <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_pcb_xiao.png" alt="reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus" width={300} height="auto" />
 </p>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
-    <a class="get_one_now_item" href="#" target="_blank">
+    <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
         <strong><span><font color={'FFFFFF'} size={"4"}> Adquira agora 🖱️</font></span></strong>
     </a>
 </div>

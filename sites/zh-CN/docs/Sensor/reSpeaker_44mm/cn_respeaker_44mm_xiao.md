@@ -28,8 +28,6 @@ reSpeaker XVF3800 USB 44mm with XIAO ESP32-S3 Plus 是一款基于 XMOS XVF3800 
 
 该板保持了标准 44 mm 阵列的紧凑 **44 mm 麦克风间距**，因此可以适配相同的外壳，同时 XIAO 模组直接焊接在背面，并通过 I2S 和 I2C 与 XVF3800 连接。
 
-{/* TODO: replace the href="#" values with the Seeed Studio product page URLs once they are published. */}
-
 <div class="table-center">
 <table>
   <tr>
@@ -51,7 +49,7 @@ reSpeaker XVF3800 USB 44mm with XIAO ESP32-S3 Plus 是一款基于 XMOS XVF3800 
       <code>SKU 100066841</code><br />
       预焊接 XIAO ESP32-S3 Plus 的 PCBA，I2S 固件</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
         </a>
       </div>
@@ -61,7 +59,7 @@ reSpeaker XVF3800 USB 44mm with XIAO ESP32-S3 Plus 是一款基于 XMOS XVF3800 
       <code>SKU 100065276</code><br />
       PCBA + 外壳 + 预焊接 XIAO ESP32-S3 Plus</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-Case-XIAO-ESP32S3-Plus-p-7089.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
         </a>
       </div>

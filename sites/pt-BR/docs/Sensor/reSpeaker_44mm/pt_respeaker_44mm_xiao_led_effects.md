@@ -22,14 +22,12 @@ url: https://wiki.seeedstudio.com/pt-br/respeaker_44mm_xiao_led_effects/
 
 Os 24 LEDs WS2812 na matriz de 44 mm são acionados pelo XVF3800. Um MCU host pode assumi-los via I2C — alimentar o trilho de LED, escolher um efeito, definir brilho e velocidade e enviar uma cor RGB. Este sketch alterna entre sete cores a cada dois segundos e lê cada cor de volta para confirmar que o comando foi recebido.
 
-{/* TODO: replace the href="#" value with the Seeed Studio product page URL once it is published. */}
-
 <p style={{textAlign: 'center'}}>
   <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_pcb_xiao.png" alt="reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus" width={300} height="auto" />
 </p>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
-    <a class="get_one_now_item" href="#" target="_blank">
+    <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
         <strong><span><font color={'FFFFFF'} size={"4"}> Adquira agora 🖱️</font></span></strong>
     </a>
 </div>
