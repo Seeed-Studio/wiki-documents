@@ -1,5 +1,5 @@
 ---
-description: reSpeaker XVF3800 USB 4マイクアレイの入門ガイド。音声収集機能とUSBまたはI2Cによるクロスプラットフォーム対応を備えた高性能音声インターフェースモジュールです。
+description: reSpeaker XVF3800 USB 4マイクアレイの入門ガイド。音声収集機能を備え、USBまたはI2Cを介してクロスプラットフォームに対応する高性能音声インターフェースモジュールです。
 title: reSpeaker XVF3800 USBマイクアレイ入門
 keywords:
   - reSpeaker
@@ -10,7 +10,7 @@ last_update:
   date: 11/16/2026
   author: Kasun Thushara
 createdAt: '2025-08-20'
-updatedAt: '2026-11-16'
+updatedAt: '2026-12-18'
 url: https://wiki.seeedstudio.com/ja/respeaker_xvf3800_introduction/
 ---
 
@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/ja/respeaker_xvf3800_introduction/
 
 ## 概要
 
-reSpeaker XVF3800 USB 4マイクアレイは、XMOS XVF3800を搭載したプロフェッショナル向けの円形4マイクアレイです。AEC、AGC、DoA、ビームフォーミング、VAD、ノイズ抑制、残響除去、360°の音声収集（最大5m）、高度な音声アプリケーション向けの2つの動作モードを備えています。
+reSpeaker XVF3800 USB 4マイクアレイは、XMOS XVF3800を搭載したプロ仕様の円形4マイクアレイです。AEC、AGC、DoA、ビームフォーミング、VAD、ノイズ抑制、残響除去、360°の音声収集（最大5m）、高度な音声アプリケーション向けの2つの動作モードを備えています。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/banner-new.jpg" alt="pir" width={800} height="auto" /></p>
 
@@ -32,52 +32,58 @@ reSpeaker XVF3800 USB 4マイクアレイは、XMOS XVF3800を搭載したプロ
 
 - **チップのアップグレード**：XVF3000からXVF3800へ
 
-- **4マイクアレイ**：4つの高性能マイクを円形に配置し、最大5メートル先まで360°の遠距離音声を収集
+- **4マイクアレイ**：円形に配置された4つの高性能マイクにより、最大5メートル先の音声を360°全方向から収集
 
 - **高度な音声処理**：XVF3800によるAEC、マルチビームフォーミング、残響除去、DoA検出、動的ノイズ抑制、60dBのAGC範囲
 
-- **固有のデバイスシリアル番号**：内蔵SNにより、複数デバイスの導入と高度なデバイス管理が可能
+- **固有のデバイスシリアル番号**：内蔵のシリアル番号により、複数デバイスの導入と高度なデバイス管理が可能
 
-- **2つの動作モード**：PCにすぐ接続できるUSBプラグアンドプレイモードと、組み込みシステムに統合するためのINT-Device（I2S）モード。ファームウェアを切り替えることで、USBまたはI2Cコマンドによる設定が可能
+- **2つの動作モード**：PCにすぐ接続できるUSBプラグアンドプレイモードと、組み込みシステムに統合するためのINT-Device（I2S）モードを搭載。ファームウェアを切り替えることで、USBまたはI2Cコマンドから設定可能
 
-- **オープンソースとの互換性**：USBホスト（Windows、macOS、Raspberry Pi OS）およびI2Sホスト（XIAO シリーズ、ESP32、Arduino）で動作します。
+- **オープンソースとの互換性**：USBホスト（Windows、macOS、Raspberry Pi OS）およびI2Sホスト（XIAO シリーズ、ESP32、Arduino）で動作
 
-- **視覚的なフィードバック**：プログラム可能なRGB LEDとステータスインジケーターでデバイスの状態と音声アクティビティを表示
+- **視覚的なフィードバック**：プログラム可能なRGB LEDとステータスインジケーターで、デバイスの状態と音声の検出状況を表示
 
-- **同等以上の音質**：従来モデルと比較
+- **同等以上の音質**：従来モデルと比較して同等以上の音質
+
+- **オンボードスピーカーアンプ**：JSTコネクターを介した5W 4Ωスピーカーの駆動に対応し、3.5mm AUXヘッドホン出力を搭載。
+
+:::note
+3.5mmオーディオジャックとJSTスピーカーの両方を接続した場合、音声は3.5mmオーディオジャックからのみ出力され、JSTスピーカーは自動的にミュートされます。
+:::
 
 ## ハードウェア概要
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/no-xiao-xvf.jpg" alt="pir" width={900} height="auto" /></p>
 
-### 主なコンポーネント
+### 主な構成要素
 
-| **コンポーネント / 機能**       | **説明**                                                                                      |
+| **構成要素 / 機能**       | **説明**                                                                                      |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------- |
-| **メイン音声プロセッサ**      | **XMOS XVF3800**。AEC、ビームフォーミング、ノイズ抑制などの音声処理を担当します。       |
-| **マイクアレイ**          | 円形に配置された**4つのPDM MEMSマイク**。**360°の遠距離音声収集（5m）**に対応します。 |
-| **オーディオコーデック**               | **TLV320AIC3104**。音声の変換と出力を担当します。                                              |
-| **アンプ**               | **LM48511**、D級アンプ                                              |
-| **RGB LED**                  | 視覚的なフィードバック（状態、音声アクティビティなど）を提供する、個別に制御可能な**12個のWS2812** RGB LED。 |
-| **ミュートボタン**               | 押すとマイク入力を**ミュート / ミュート解除**します。                                                       |
-| **ミュートインジケーターLED**        | 点灯して（通常は赤色）、音声がミュートされていることを示します。                                               |
-| **リセットボタン**              | ボード / システムをハードウェアリセットします。                                                                 |
-| **USB Type-Cポート**           | **電源とデータ**の両方に使用します（USB Audio Class 2.0準拠）。                                    |
+| **メインオーディオプロセッサー**      | **XMOS XVF3800**。AEC、ビームフォーミング、ノイズ抑制などの音声処理を担当。       |
+| **マイクアレイ**          | 円形に配置された**4つのPDM MEMSマイク**。**360°全方向からの遠距離音声収集（5m）**に対応。 |
+| **オーディオコーデック**               | **TLV320AIC3104**。音声の変換と出力を担当。                                              |
+| **アンプ**               | **LM48511**、クラスDアンプ                                              |
+| **RGB LED**                  | 視覚的なフィードバック（状態や音声の検出状況など）を提供する、個別に制御可能な**12個のWS2812** RGB LED。 |
+| **ミュートボタン**               | 押すとマイク入力を**ミュート／ミュート解除**。                                                       |
+| **ミュートインジケーターLED**        | 点灯して（通常は赤色）、音声がミュートされていることを表示。                                               |
+| **リセットボタン**              | ボード／システムをハードウェアリセット。                                                                 |
+| **USB Type-Cポート**           | **電源とデータ**の両方に使用（USB Audio Class 2.0準拠）。                                    |
 | **3.5mm AUXヘッドホンジャック**  | ヘッドホンまたはアクティブスピーカー用の音声出力。                                                      |
-| **スピーカーコネクタ**         | **JSTスピーカーインターフェース**。**5Wアンプ付きスピーカー**に対応します。                                       |
-| **デバッグパッド**                | **XTAG4**またはその他のプログラマー用のデバッグ接続部。                                                     |
+| **スピーカーコネクター**         | **JSTスピーカーインターフェース**。**5Wアンプ付きスピーカー**に対応。                                       |
+| **デバッグパッド**                | **XTAG4**またはその他のプログラマーによるデバッグ用。                                                     |
 | **I2C・I2Sヘッダー**         | 外部デバイスとの**I2CおよびI2S通信**用に引き出されたヘッダー。                             |
 | **未使用IOパッド（XIAO）**     | XIAOモジュールに接続された追加のI/Oはんだパッド。                                                 |
-| **I2S・I2C通信**   | これらのプロトコルを使用して、Raspberry PiやPCなどの外部ホストへの接続に対応します。             |
+| **I2S・I2C通信**   | これらのプロトコルを使用して、Raspberry PiやPCなどの外部ホストへの接続に対応。             |
 | **USB・INT-Deviceモード**    | 2つの動作モード：プラグアンドプレイUSBまたはI2S経由の内部INTデバイスモード。                          |
-| **固有のシリアル番号**      | 識別と複数デバイスの管理に使用する内蔵**デバイスSN**。                               |
-| **オープンソースとの互換性** | **Arduino、Raspberry Pi、PC/Mac**で動作し、**XIAO シリーズ**と互換性があります。                   |
+| **固有のシリアル番号**      | 識別と複数デバイスの管理に使用する**デバイスシリアル番号**を内蔵。                               |
+| **オープンソースとの互換性** | **Arduino、Raspberry Pi、PC/Mac**で動作し、**XIAO シリーズ**と互換。                   |
 | **高度な音声機能**   | AEC、ビームフォーミング、残響除去、**DoA検出**、DNNベースのノイズ抑制、60dB AGC。         |
-| **視覚的なフィードバック**           | **RGB LEDパターン**と**ステータスインジケーター**でデバイスの状態と音声アクティビティを表示します。            |
+| **視覚的なフィードバック**           | **RGB LEDパターン**と**ステータスインジケーター**でデバイスの状態と音声の検出状況を表示。            |
 | **音質**             | **従来のXVF3000ベースの設計**と同等以上。                                         |
 
 :::note
-reSpeaker XVF3800には、XIAOを搭載していないモデルと、XIAO ESP32S3を搭載したモデルの2種類があります。XIAOを搭載していないモデルは、標準のUSBファームウェアで動作します。XIAO搭載モデルを使用するには、**INT-Device（I2S）モード**用にビルドされたファームウェアを書き込む必要があります。詳しいセットアップ手順については、[公式Wikiガイド](/ja/respeaker_xvf3800_xiao_getting_started)を参照してください。
+reSpeaker XVF3800には、XIAOを搭載しないモデルと、XIAO ESP32S3をオンボードに搭載したモデルの2種類があります。XIAOを搭載しないモデルは、標準のUSBファームウェアで動作します。XIAO搭載モデルを使用するには、**INT-Device（I2S）モード**用にビルドされたファームウェアを書き込む必要があります。詳しいセットアップ手順については、[公式Wikiガイド](/ja/respeaker_xvf3800_xiao_getting_started)を参照してください。
 :::
 
 ### XIAO ESP32S3のサポート
@@ -94,11 +100,11 @@ reSpeaker XVF3800には、XIAOを搭載していないモデルと、XIAO ESP32S
 
 ### GPIOの概要
 
-reSpeaker XVF3800は、外部制御用に3つの入力ピン（GPI）と5つの出力ピン（GPO）を備えています。これらを使用して、ボタンの状態を読み取ったり、ミュートLED、アンプ、LEDなどのハードウェアを制御したりできます。
+reSpeaker XVF3800には、外部制御用に3つの入力ピン（GPI）と5つの出力ピン（GPO）が引き出されています。これらを使用して、ボタンの状態を読み取ったり、ミュートLED、アンプ、LEDなどのハードウェアを制御したりできます。
 
 | **ピン名** | **方向** | **機能**                                         |
 |--------------|---------------|------------------------------------------------------|
-| X1D09        | 入力（RO）    | ミュートボタンの状態（離したときにハイ）              |
+| X1D09        | 入力（RO）    | ミュートボタンの状態（離すとハイ）              |
 | X1D13        | 入力（RO）    | フローティング                                             |
 | X1D34        | 入力（RO）    | フローティング                                             |
 | X0D11        | 出力（RW）   | フローティング                                             |
@@ -107,7 +113,7 @@ reSpeaker XVF3800は、外部制御用に3つの入力ピン（GPI）と5つの�
 | X0D33        | 出力（RW）   | WS2812 LEDの電源制御（ハイ＝オン）                 |
 | X0D39        | 出力（RW）   | フローティング                                             |
 
-## はじめに
+## 入門ガイド
 
 ### ハードウェアの準備
 
@@ -116,18 +122,18 @@ reSpeaker XVF3800は、外部制御用に3つの入力ピン（GPI）と5つの�
 
 ### ソフトウェアの準備
 
-### 開封後の使用方法
+### 開封後すぐの使用
 
 :::note
 
-最適な音声収集性能と音声アルゴリズムの正常な動作を確保するため、デバイス背面のマイクポート（マイク入力口 / 集音孔）が音源に向いていることを確認してください。マイクポートは、Seeed Studioのロゴが印刷されている側にあります。
+最適な集音性能と音声アルゴリズムの正常な動作を確保するため、デバイス背面のマイクポート（マイク入力口／集音孔）が音源の方向を向いていることを確認してください。マイクポートは、Seeed Studioのロゴが印刷されている側にあります。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/mic-outlet.png" alt="pir" width={800} height="auto"/></p>
 :::
 
 #### DOA（到来方向）
 
-入力される音声の方向にLEDアレイが追従する様子を確認できます。
+LEDアレイが入力された音声の方向を追従する様子を確認できます。
 
 <div class="video-container">
   <iframe width="800" height="400"
@@ -151,7 +157,7 @@ reSpeakerの**ミュートボタン**は、マイクアレイによる**音声�
 - **赤色LEDが点灯**し、**ミュートモードが有効**であることを示します。
 - つまり、reSpeakerはコンピューターやホストデバイスに**音声入力を送信しなくなります**。
 
-**Audacityで試してみる**
+**Audacityで試してみましょう**
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/mute.gif" alt="pir" width={600} height="auto"/></p>
 
@@ -163,7 +169,7 @@ reSpeakerの**ミュートボタン**は、マイクアレイによる**音声�
 
 #### スピーカーの接続
 
-ここでは、音声出力の用途に応じて、3.5mm AUXヘッドホンジャックまたは基板上のJSTスピーカーインターフェースを使用してスピーカーを接続する方法を紹介します。
+ここでは、音声出力の用途に応じて、3.5mm AUXヘッドホンジャックまたはオンボードのJSTスピーカーインターフェースを使用してスピーカーを接続する方法を紹介します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/audio.gif" alt="pir" width={600} height="auto"/></p>
 
@@ -171,39 +177,39 @@ reSpeakerの**ミュートボタン**は、マイクアレイによる**音声�
 
 #### セーフモード
 
-セーフモードはreSpeaker XVF3800の特別な復旧モードで、USB DFUまたはI2Cを介してファームウェアを書き込むことができます。I2CはRaspberry PiやESP32などのデバイスで使用します。以前にI2Sファームウェアを書き込み、USBファームウェアに戻したい場合は、セーフモードに入り、USB DFUを使用してUSBファームウェアを書き直すことができます。
+セーフモードは、reSpeaker XVF3800の特別なリカバリーモードで、USB DFUまたはI2Cを介してファームウェアを書き込むことができます。I2CはRaspberry PiやESP32などのデバイスで使用できます。以前にI2Sファームウェアを書き込み、USBファームウェアに戻したい場合は、セーフモードに入り、USB DFUを使用してUSBファームウェアを再書き込みできます。
 
 :::note
-reSpeaker XVF3800 の各ファームウェアは、それぞれ異なる更新方法に対応しています：
+reSpeaker XVF3800の各ファームウェアは、それぞれ異なる更新方法に対応しています：
 
-- **USB ファームウェア**は **USB DFU** のみに対応しており、USB 接続を使用してデバイスを更新できます。ただし、**I2C DFU には対応していません**。
+- **USBファームウェア**は**USB DFU**のみに対応しており、USB接続を使用してデバイスを更新できます。ただし、**I2C DFUには対応していません**。
 
-- **I2S ファームウェア**はその逆で、**I2C DFU** に対応しており、I2C インターフェース経由でファームウェアを更新できますが、**USB DFU には対応していません**。
+- **I2Sファームウェア**はその逆で、**I2C DFU**に対応しており、I2Cインターフェースを介してファームウェアを更新できますが、**USB DFUには対応していません**。
 
-- Factory パーティションに保存されている**セーフモードファームウェア**は、最も柔軟に利用できます。**USB DFU と I2C DFU の両方**に対応しています。
+- Factoryパーティションに保存されている**セーフモードファームウェア**は、最も柔軟に使用できます。**USB DFUとI2C DFUの両方**に対応しています。
 
 :::
 
 **セーフモードを使用する場合**
 
-- ファームウェアが正常に動作しない場合（USB が検出されない、LED が期待どおりに点灯しないなど）。
-- 新しいファームウェアを書き込み直す必要があるものの、現在のファームウェアが応答しない場合。
-- 誤ったファームウェアを誤って書き込み、復旧したい場合。
+- ファームウェアが正常に動作しない場合（USBが検出されない、LEDが期待どおりに点灯しないなど）。
+- 新しいファームウェアを再書き込みする必要があるものの、現在のファームウェアが応答しない場合。
+- 誤ったものを書き込んでしまい、復旧したい場合。
 
 **セーフモードに入る方法**
 
 - デバイスの電源を完全に切ります。
-- ミュートボタンを長押しします。
+- ミュートボタンを押し続けます。
 - ミュートボタンを押したまま、電源を再接続します。
-- 赤い LED が点滅し始めます。これはデバイスがセーフモードに入ったことを示します。
-- デバイスは Factory パーティションに保存されたセーフモードファームウェアで動作します。
+- 赤いLEDが点滅し始めます。これはデバイスがセーフモードに入ったことを示します。
+- デバイスはFactoryパーティションに保存されたセーフモードファームウェアで動作します。
 
 ### ファームウェアの更新
 
-USB および I2S ファームウェアイメージは、公式 GitHub リポジトリで入手できます。用途の要件に応じて適切なファームウェアを選択し、書き込むことができます。詳細とダウンロードについては、[GitHub リンク](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY)を参照してください。
+USBおよびI2Sファームウェアイメージは、公式GitHubリポジトリで入手できます。用途に応じて適切なファームウェアを選択し、書き込むことができます。詳細とダウンロードについては、[GitHubリンク](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY)を参照してください。
 
 :::note
-GitHub からファームウェアファイルをダウンロードする際に "save as" を使用**しないでください**。ファイルが破損します。リポジトリをクローンするか、"Download as ZIP" を使用してリポジトリ全体（含まれるすべてのファイル）を ZIP ファイルとしてダウンロードしてください。
+GitHubからファームウェアファイルをダウンロードする際は、ファイルが破損するため「名前を付けて保存」を**使用しないでください**。リポジトリをクローンするか、「Download as ZIP」を使用して、リポジトリ全体（含まれるすべてのファイル）をZIPファイルとしてダウンロードしてください。
 :::
 
 import Tabs from '@theme/Tabs';
@@ -212,59 +218,59 @@ import TabItem from '@theme/TabItem';
 <Tabs>
 <TabItem value="USB" label="USB">
 
-### USB ファームウェア
+### USBファームウェア
 
-USB ファームウェアは、Windows、Linux、macOS などのホストシステム向けです。公式 USB ファームウェアの変更履歴では v2.1.0 が現行リリースとされており、現在のファームウェアディレクトリには次の v2.1.0 イメージが含まれています：
+USBファームウェアは、Windows、Linux、macOSなどのホストシステム向けです。公式USBファームウェアの変更履歴では、v2.1.0が現行リリースとして記載されており、現在のファームウェアディレクトリには次のv2.1.0イメージが含まれています：
 
-| ファームウェアイメージ | リポジトリに記載された USB プロファイル |
+| ファームウェアイメージ | リポジトリに記載されたUSBプロファイル |
 | --- | --- |
-| `respeaker_xvf3800_usb_dfu_firmware_v2.1.0.bin` | 標準の v2.1.0 USB イメージ。ファイル名にはサンプルレートやチャンネル数が記載されていません。 |
-| `respeaker_xvf3800_usb_dfu_firmware_v2.1.0_16k6ch.bin` | 16 kHz、6 チャンネルの USB イメージ。 |
-| `respeaker_xvf3800_usb_dfu_firmware_v2.1.0_48k2ch.bin` | 48 kHz、2 チャンネルの USB イメージ。 |
+| `respeaker_xvf3800_usb_dfu_firmware_v2.1.0.bin` | 標準のv2.1.0 USBイメージ。ファイル名にはサンプルレートやチャンネル数が記載されていません。 |
+| `respeaker_xvf3800_usb_dfu_firmware_v2.1.0_16k6ch.bin` | 16 kHz、6チャンネルのUSBイメージ。 |
+| `respeaker_xvf3800_usb_dfu_firmware_v2.1.0_48k2ch.bin` | 48 kHz、2チャンネルのUSBイメージ。 |
 
-記載されたプロファイルが用途に合うイメージを選択してください。48 kHz、2 チャンネルの USB 録音には、必ず `_48k2ch` イメージを使用してください。汎用の v2.1.0 ファイル名から 48 kHz 対応を推測しないでください。
+記載されたプロファイルが用途に合うイメージを選択してください。48 kHz、2チャンネルのUSB録音には、必ず`_48k2ch`イメージを使用してください。汎用のv2.1.0ファイル名から48 kHzへの対応を推測しないでください。
 
-ファームウェアディレクトリと変更履歴では、これらのバイナリの USB Audio Class ディスクリプタダンプは公開されていません。書き込み後、録音アプリケーションを設定する前に、ホストが報告するフォーマットを確認してください。デバイスディスクリプタによる裏付けなしに、USB のサンプル幅やその他のサンプルレートとチャンネル数の組み合わせを明記しないでください。
+ファームウェアディレクトリと変更履歴では、これらのバイナリのUSB Audio Classディスクリプタダンプは公開されていません。書き込み後、録音アプリケーションを設定する前に、ホストが報告するフォーマットを確認してください。デバイスディスクリプタによる裏付けなしに、USBのサンプル幅やその他のサンプルレートとチャンネル数の組み合わせを断定しないでください。
 </TabItem>
 
  <TabItem value="I2S" label="I2S / HA">
 
-### I2S ファームウェアと Home Assistant の連携
+### I2SファームウェアとHome Assistantの連携
 
-I2S ファームウェアは、デバイスを **XIAO ESP32S3** などのマイクロコントローラホストに接続して使用する場合を想定しています。サンプルレートと I2S クロックの役割が ESP32 またはその他の接続デバイスに合う XMOS ファームウェアを選択してください。
+I2Sファームウェアは、デバイスを**XIAO ESP32S3**などのマイクロコントローラーホストに接続して使用する場合を想定しています。サンプルレートとI2Sクロックの役割がESP32またはその他の接続デバイスに合うXMOSファームウェアを選択してください。
 
-| ファームウェア | サンプルレート | XVF3800 の役割 | 接続デバイスに必要な役割 |
+| ファームウェア | サンプルレート | XVF3800の役割 | 接続デバイスに必要な役割 |
 | --- | --- | --- | --- |
 | [`respeaker_xvf3800_i2s_master_v1.0.9_48k.bin`](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/blob/master/xmos_firmwares/i2s/respeaker_xvf3800_i2s_master_v1.0.9_48k.bin) | 48 kHz | マスター | スレーブ |
 | [`respeaker_xvf3800_i2s_slave_v1.0.9_16k.bin`](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/blob/master/xmos_firmwares/i2s/respeaker_xvf3800_i2s_slave_v1.0.9_16k.bin) | 16 kHz | スレーブ | マスター |
 
-XVF3800 が 48 kHz の I2S クロックを供給する必要がある Home Assistant / ESPHome の構成では、**respeaker_xvf3800_i2s_master_v1.0.9_48k.bin** を使用し、ESP32 を I2S スレーブとして設定してください。
+XVF3800が48 kHzのI2Sクロックを供給する必要があるHome Assistant / ESPHomeの構成では、**respeaker_xvf3800_i2s_master_v1.0.9_48k.bin**を使用し、ESP32をI2Sスレーブとして設定してください。
 
-「マスター」と「スレーブ」は、音声の送受信方向とは関係なく、どちらが BCLK と WS/LRCLK を供給するかを示します。
+「マスター」と「スレーブ」は、音声の送受信方向とは関係なく、どちらがBCLKとWS/LRCLKを供給するかを示します。
 
-これらのイメージは XMOS XVF3800 上で動作します。ESP32 には、それに対応する専用のアプリケーションファームウェアが必要です。
+これらのイメージはXMOS XVF3800上で動作します。ESP32には、別途対応するアプリケーションファームウェアが必要です。
 
-現在のファイルとバージョンごとの変更については、[I2S ファームウェアディレクトリと変更履歴](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/tree/master/xmos_firmwares/i2s)を参照してください。過去のイメージは `old_firmwares` に保存されています。
+最新のファイルとバージョンごとの変更については、[I2Sファームウェアディレクトリと変更履歴](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/tree/master/xmos_firmwares/i2s)を参照してください。過去のイメージは`old_firmwares`に保存されています。
 
 </TabItem>
 </Tabs>
 
-reSpeaker XVF3800 を USB ケーブルで PC に接続します。XMOS のファームウェアを書き込むには、XMOS USB-C ポート（3.5 mm ジャックポートの近く）を使用する必要があります。
+USBケーブルでreSpeaker XVF3800をPCに接続します。XMOSのファームウェアを書き込むには、XMOS USB-Cポート（3.5 mmジャックポートの近く）を使用する必要があります。
 
-#### DFU Util のインストール
+#### DFU Utilのインストール
 
-[`dfu-util`](http://dfu-util.sourceforge.net/) は、USB 経由でデバイスのファームウェアを更新するためのコマンドラインツールです。
+[`dfu-util`](http://dfu-util.sourceforge.net/)は、USB経由でデバイスのファームウェアを更新するためのコマンドラインツールです。
 
 <Tabs>
 <TabItem value="windows" label="Windows">
 
-- `dfu-util-0.11-binaries.tar.xz` をダウンロードして展開します。例：`D:\dfu-util-0.11-binaries\win64\`  
+- `dfu-util-0.11-binaries.tar.xz`をダウンロードして展開します。例：`D:\dfu-util-0.11-binaries\win64\`  
   [ダウンロードリンク](http://dfu-util.sourceforge.net/)
 
-- `dfu-util.exe` へのパスをシステムの `Path` 変数に追加します：  
+- `dfu-util.exe`へのパスをシステムの`Path`変数に追加します：  
   `My Computer > Properties > Advanced > Environment Variables > Path`
 
-- **Command Prompt**（`cmd`）を開き、インストールを確認します：
+- **コマンドプロンプト**（`cmd`）を開き、インストールを確認します：
 
 ```bash
 dfu-util -V
@@ -272,7 +278,7 @@ dfu-util -V
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/image.png" alt="pir" width={600} height="auto"/></p>
 
-- reSpeaker XVF3800 を接続し、デバイスが検出されることを確認します：
+- reSpeaker XVF3800を接続し、デバイスが検出されることを確認します：
 
 ```bash
 dfu-util -l
@@ -280,22 +286,22 @@ dfu-util -l
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/image2.png" alt="pir" width={600} height="auto"/></p>
 
-> 次のエラーが表示された場合：  
+> 次のメッセージが表示された場合：  
 > `Cannot open DFU device 2886:001a ... (LIBUSB_ERROR_NOT_SUPPORTED)`  
-> 以下のドライバーのインストール手順に進んでください。
+> 以下のドライバーインストール手順に進んでください。
 
-- [Zadig](https://zadig.akeo.ie/) をインストールします  
-  - Zadig を開き、`Options > List All Devices` を選択します  
-  - `reSpeaker 3800` または `reSpeaker XVF3800 4-Mic Array` を選択します  
-  - **WinUSB** ドライバーをインストールします  
+- [Zadig](https://zadig.akeo.ie/)をインストールします  
+  - Zadigを開き、`Options > List All Devices`を選択します  
+  - `reSpeaker 3800`または`reSpeaker XVF3800 4-Mic Array`を選択します  
+  - **WinUSB**ドライバーをインストールします  
   - デバイスの電源を入れ直します  
-  - `dfu-util -l` を再度実行し、検出を確認します。
+  - `dfu-util -l`を再度実行し、検出を確認します。
 
 </TabItem>
 
  <TabItem value="macos" label="macOS">
 
-- Homebrew で dfu-util をインストールします：
+- Homebrewを使用してdfu-utilをインストールします：
 
 ```bash
 brew install dfu-util
@@ -327,13 +333,13 @@ Found DFU: [2886:001a] ver=0202, devnum=3, cfg=1, intf=4, path="2-1.1.4", alt=0,
 
 <TabItem value="linux" label="Linux">
 
-- dfu-util をインストールします：
+- dfu-utilをインストールします：
 
 ```bash
 sudo apt install dfu-util
 ```
 
-- XVF3800 を接続し、検出を確認します：
+- XVF3800を接続し、検出を確認します：
 
 ```bash
 sudo dfu-util -l
@@ -360,7 +366,7 @@ Found DFU: [2886:001a] ver=0202, devnum=5, cfg=1, intf=3, path="1-1.1", alt=0, n
 
 #### ファームウェアの書き込み
 
-GitHub からファームウェアリポジトリ全体をダウンロードします：[`XMOS XVF 3800`](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY)
+GitHubからファームウェアリポジトリ全体をダウンロードします：[`XMOS XVF 3800`](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY)
 
 - 次のコマンドを実行してファームウェアを書き込みます
 
@@ -369,27 +375,27 @@ GitHub からファームウェアリポジトリ全体をダウンロードし�
 dfu-util -R -e -a 1 -D /path/to/dfu_firmware.bin
 ```
 
-- Linux では sudo を付けて実行します
+- Linuxでは、sudoを付けて実行します
 
 ```bash
 sudo dfu-util -R -e -a 1 -D /path/to/dfu_firmware.bin
 ```
 
-- `-R` オプションにより、書き込み後にボードが自動的に再起動します。
+- `-R`オプションを指定すると、書き込み後にボードが自動的に再起動します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/image3.png" alt="pir" width={600} height="auto"/></p>
 
-- `dfu-util -l` コマンドでファームウェアのバージョンを再度確認し、新しいファームウェアが書き込まれたことを確認します
+- `dfu-util -l`コマンドでファームウェアのバージョンを再度確認し、新しいファームウェアが書き込まれたことを確認します
 
 ## 録音と再生
 
 <Tabs>
 <TabItem value="windows" label="Windows">
 
-### Audacity の設定（Windows）
+### Audacityの設定（Windows）
 
-1. **Audacity** を開きます
-2. **Audio Setup > Audio Settings** に移動します
+1. **Audacity**を開きます
+2. **Audio Setup > Audio Settings**を開きます
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/windw1.png" alt="pir" width={600} height="auto"/></p>
 
@@ -397,12 +403,12 @@ sudo dfu-util -R -e -a 1 -D /path/to/dfu_firmware.bin
    - **Host**：`Windows WASAPI`
    - **Recording Device**：`reSpeaker 3800`
    - **Channels**：`2 (Stereo)`
-   - **Sample Rate**：`16000 Hz`（**Project** と **Default Sample Rate** の両方）
+   - **Sample Rate**：`16000 Hz`（**Project**と**Default Sample Rate**の両方）
    - **Sample Format**：`24-bit`
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/windw2.png" alt="pir" width={600} height="auto"/></p>
 
-1. **OK** をクリックします
+1. **OK**をクリックします
 2. 準備完了です。録音を開始しましょう！
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/windw3.png" alt="pir" width={600} height="auto"/></p>
@@ -411,10 +417,10 @@ sudo dfu-util -R -e -a 1 -D /path/to/dfu_firmware.bin
 
 <TabItem value="macos" label="macOS">
 
-### Audacity の設定（macOS）
+### Audacityの設定（macOS）
 
-1. **Audacity** を開きます
-2. **Audio Setup** に移動し、**Recording Device** に **reSpeaker 3800** を選択します
+1. **Audacity**を開きます
+2. **Audio Setup**を開き、**Recording Device**に**reSpeaker 3800**を選択します
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/mac1.png" alt="pir" width={600} height="auto"/></p>
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/mac2.png" alt="pir" width={600} height="auto"/></p>
@@ -423,8 +429,8 @@ sudo dfu-util -R -e -a 1 -D /path/to/dfu_firmware.bin
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/mac3.png" alt="pir" width={600} height="auto"/></p>
 
-- **Recording Device**：`reSpeaker 3800`
-- **Channels**：`2 (Stereo)`
+- **Recording Device**: `reSpeaker 3800`
+- **Channels**: `2 (Stereo)`
 - **Sample Rate**: `16000 Hz`（**Project** と **Default Sample Rate** の両方）
 - **Sample Format**: `24-bit`
 
@@ -441,7 +447,7 @@ sudo dfu-util -R -e -a 1 -D /path/to/dfu_firmware.bin
 
 ### Raspberry Pi での録音（コマンドライン）
 
-1. **サウンドカード番号を確認する**：
+1. **サウンドカード番号を確認します**：
 
 ```bash
 arecord -l
@@ -460,7 +466,7 @@ card 4: Array [reSpeaker XVF3800 4-Mic Array], device 0: USB Audio [USB Audio]
 
 ---
 
-2. **音声を録音する（5 秒間）**：
+2. **音声を録音します（5 秒間）**：
 
 ```bash
 arecord -D plughw:4,0 -c 2 -r 16000 -f S16_LE -d 5 output.wav
@@ -488,7 +494,7 @@ aplay -D plughw:4,0 output.wav
 
 ### Raspberry Pi での録音（Audacity）
 
-1. **Pi-Apps をインストールする（未インストールの場合）**
+1. **Pi-Apps をインストールします（未インストールの場合）**
 
 Raspberry Pi でターミナルを開きます。次のコマンドを実行して Pi-Apps をインストールします
 
@@ -498,9 +504,9 @@ wget -qO- https://raw.githubusercontent.com/Botspot/pi-apps/master/install | bas
 
 インストールが完了するまで待ちます。メニューに新しい Pi-Apps アイコンが表示されます。
 
-2. **Pi-Apps を使って Audacity をインストールする**
+2. **Pi-Apps を使って Audacity をインストールします**
 
-3. **音声入力と出力を設定する**
+3. **音声入力と出力を設定します**
 
 - ツールバーの "Audio Setup" をクリックします。
 - ドロップダウンメニューから "Audio Settings" を選択します。
@@ -510,12 +516,12 @@ wget -qO- https://raw.githubusercontent.com/Botspot/pi-apps/master/install | bas
 - Audio Settings ウィンドウで：
   - 適切な Recording Device を選択します（例：reSpeaker XVF3800）。
   - 適切な Playback Device を選択します（例：reSpeaker XVF3800）。
-  - Raspberry Pi で最適な互換性を得るため、Host が ALSA に設定されていることを確認します。
+  - Raspberry Pi での互換性を最大限に高めるため、Host が ALSA に設定されていることを確認します。
 - OK をクリックして設定を適用します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/raspberry-audiopy.PNG" alt="pir" width={600} height="auto"/></p>
 
-4. **音声を録音して再生する**
+4. **音声を録音して再生します**
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/raspberry-audiopy-3.PNG" alt="pir" width={600} height="auto"/></p>
 
@@ -524,17 +530,17 @@ wget -qO- https://raw.githubusercontent.com/Botspot/pi-apps/master/install | bas
 
 ## パラメータを調整するには？
 
-チューニングにより、内蔵音声アルゴリズムのパラメータを設定し、XMOS チップと直接通信できます。
+チューニングにより、内蔵オーディオアルゴリズムのパラメータを設定し、XMOS チップと直接通信できます。
 
-パラメータの設定とデバイスの操作には、専用の Python 制御インターフェースが用意されています。
+パラメータの設定とデバイスとのやり取りのために、専用の Python 制御インターフェースが用意されています。
 
 [**Python 制御ディレクトリ**](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/tree/master/python_control)
 
 提供されている Python スクリプトを使用すると、次の操作ができます：
 
-- 内蔵音声アルゴリズムのパラメータを設定する
+- 内蔵オーディオアルゴリズムのパラメータを設定する
 - DoA（到来方向）データを取得する
-- VAD（音声区間検出）データを取得する
+- VAD（音声活動検出）データを取得する
 - オンボード LED を制御する
 - 音声処理パイプラインを制御する
 - XMOS デバイスと直接通信する
@@ -549,7 +555,7 @@ Python 制御インターフェースを使用するには、次の依存関係�
 
 ### インストールと依存関係
 
-次のコマンドで必要な Python の依存パッケージをインストールします：
+次のコマンドで必要な Python の依存ライブラリをインストールします：
 
 ```bash
 pip install pyusb
@@ -571,7 +577,7 @@ python xvf_host.py [options] command [value(s)...]
 | -------------- | ----------------------------------------------------- |
 | `-l`, `--list` | サポートされているすべてのコマンドを詳細情報とともに一覧表示する |
 | `--vid`        | USB ベンダー ID を設定する（デフォルト：`0x2886`）                 |
-| `--pid`        | USB プロダクト ID を設定する（デフォルト：`0x001A`）                |
+| `--pid`        | USB 製品 ID を設定する（デフォルト：`0x001A`）                |
 | `--values`     | 書き込みコマンドの値を指定する（任意）          |
 
 ### 使用例
@@ -657,7 +663,7 @@ AEC_MIC_ARRAY_GEO:
 
 ホストアプリケーションは、リポジトリの `host_control` ディレクトリにあります。
 
-代表的なプラットフォームディレクトリは次のとおりです：
+主なプラットフォームディレクトリは次のとおりです：
 
 ```text
 host_control/
@@ -699,7 +705,7 @@ host_control/mac_arm64/
 └── xvf_host
 ```
 
-> **重要：** ホストアプリケーションを別のコンピューターにコピーする際は、プラットフォームディレクトリ全体をまとめてコピーしてください。実行ファイルは同じディレクトリにあるライブラリに依存しています。
+> **重要：** ホストアプリケーションを別のコンピューターにコピーする際は、プラットフォームディレクトリ全体をまとめて保持してください。実行ファイルは同じディレクトリ内のライブラリに依存しています。
 
 <Tabs>
 <TabItem value="windows" label="Windows">
@@ -858,15 +864,15 @@ Linux の USB 権限が原因でアプリケーションが USB デバイスに�
 sudo ./xvf_host VERSION
 ```
 
-コマンドが `sudo` を付けた場合に動作し、付けない場合に動作しないときは、Linux の USB デバイス権限または udev ルールに問題がある可能性があります。
+コマンドが `sudo` を付けた場合にのみ動作する場合、Linux の USB デバイス権限または udev ルールに問題がある可能性があります。
 
-**7. GPI 値を読み取る**
+**7. GPI 値の読み取り**
 
 ```bash
 ./xvf_host GPI_READ_VALUES
 ```
 
-**8. GPO 値を読み取る**
+**8. GPO 値の読み取り**
 
 ```bash
 ./xvf_host GPO_READ_VALUES
@@ -878,13 +884,13 @@ sudo ./xvf_host VERSION
 ./xvf_host AEC_AZIMUTH_VALUES
 ```
 
-**10. 利用可能なコマンドの一覧表示**
+**10. 使用可能なコマンドの一覧表示**
 
 ```bash
 ./xvf_host --list-commands
 ```
 
-次の方法で、サポートされているコマンドを実行できます：
+次のようにして、サポートされているコマンドを実行できます：
 
 ```bash
 ./xvf_host <COMMAND>
@@ -900,11 +906,11 @@ sudo ./xvf_host VERSION
 
 <TabItem value="macos" label="macOS">
 
-**1. XVF3800 を接続する**
+**1. XVF3800 の接続**
 
 reSpeaker XVF3800 を USB で Mac に接続します。
 
-**2. macOS ホストアプリケーションのディレクトリに移動する**
+**2. macOS ホストアプリケーションのディレクトリに移動**
 
 Apple Silicon 搭載 Mac の場合：
 
@@ -912,7 +918,7 @@ Apple Silicon 搭載 Mac の場合：
 cd ~/reSpeaker_XVF3800_USB_4MIC_ARRAY/host_control/mac_arm64
 ```
 
-**3. アプリケーションに実行権限を付与する**
+**3. アプリケーションに実行権限を付与**
 
 次を実行します：
 
@@ -920,7 +926,7 @@ cd ~/reSpeaker_XVF3800_USB_4MIC_ARRAY/host_control/mac_arm64
 chmod +x xvf_host
 ```
 
-**4. ホストアプリケーションを確認する**
+**4. ホストアプリケーションの確認**
 
 次を実行します：
 
@@ -928,13 +934,13 @@ chmod +x xvf_host
 ./xvf_host --help
 ```
 
-利用可能なすべての制御コマンドを表示するには：
+使用可能なすべての制御コマンドを表示するには：
 
 ```bash
 ./xvf_host --list-commands
 ```
 
-**5. XVF3800 の接続を確認する**
+**5. XVF3800 の接続確認**
 
 次を実行します：
 
@@ -969,7 +975,7 @@ VERSION 2 0 10
 ./xvf_host AEC_AZIMUTH_VALUES
 ```
 
-**9. 利用可能なコマンドの一覧表示**
+**9. 使用可能なコマンドの一覧表示**
 
 ```bash
 ./xvf_host --list-commands
@@ -984,15 +990,15 @@ VERSION 2 0 10
 
 | コマンド              | 説明                        |
 | -------------------- | ---------------------------------- |
-| `--help`             | ホストアプリケーションのヘルプを表示する      |
-| `--list-commands`    | 利用可能な XVF3800 コマンドを表示する |
-| `VERSION`            | XVF3800 のファームウェアバージョンを読み取る  |
-| `GPI_READ_VALUES`    | GPI 値を読み取る                    |
-| `GPO_READ_VALUES`    | GPO 値を読み取る                    |
-| `AEC_AZIMUTH_VALUES` | 現在の DoA／方位角の値を読み取る |
+| `--help`             | ホストアプリケーションのヘルプを表示      |
+| `--list-commands`    | 使用可能な XVF3800 コマンドを表示 |
+| `VERSION`            | XVF3800 のファームウェアバージョンを読み取り  |
+| `GPI_READ_VALUES`    | GPI 値を読み取り                    |
+| `GPO_READ_VALUES`    | GPO 値を読み取り                    |
+| `AEC_AZIMUTH_VALUES` | 現在の DoA／方位角の値を読み取り |
 
 
-その他のコマンドは[こちら](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/tree/master/host_control)で確認できます。
+その他のコマンドは[こちら](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/tree/master/host_control)をご覧ください。
 
 
 ## reSpeaker Console アプリケーション
@@ -1002,7 +1008,7 @@ reSpeaker デバイスを制御・設定するためのデスクトップアプ�
 このアプリケーションでは、次のことができます：
 
 - reSpeaker デバイスへの接続
-- オーディオ設定（ノイズ抑制、ゲイン、AEC、チャンネル構成）の変更
+- 音声設定（ノイズ抑制、ゲイン、AEC、チャンネル構成）の変更
 - 到来方向（DoA）と音声活動検出（VAD）の監視
 - LED エフェクトの制御
 - デバイスパラメータの調整
@@ -1036,7 +1042,7 @@ https://github.com/respeaker/respeaker-console/releases
 
 **ステップ 6：** デバイスを取り外して再接続します。
 
-**ステップ 7：** 次のコマンドを実行し、デバイスが検出されていることを確認します：
+**ステップ 7：** 次のコマンドを実行して、デバイスが検出されていることを確認します：
 
 ```bash
 dfu-util -l
@@ -1084,7 +1090,7 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 brew install dfu-util
 ```
 
-### アプリケーションの使用方法
+### アプリケーションの使用
 
 アプリケーションをインストールしたら、起動して **reSpeaker Console** を開きます。
 
@@ -1096,24 +1102,24 @@ brew install dfu-util
 
 1. **Scan Devices** をクリックします。
 2. アプリケーションに検出されたすべてのデバイスが一覧表示されます。
-3. 使用するデバイスを選択します。
-4. **Connect** をクリックして接続を確立します。
+3. デバイスを選択します。
+4. **Connect** をクリックして接続します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/app/scan.jpg" alt="Device Connection" width={800} height="auto"/></p>
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/app/connect.jpg" alt="Device Connection" width={800} height="auto"/></p>
 
 #### オーディオ
 
-**Audio** タブでは、オーディオ処理パイプラインの設定と改善ができます。
+**Audio** タブでは、音声処理パイプラインの設定と改善ができます。
 
 ここでは次の項目を設定できます：
 
 - 非定常ノイズ抑制
 - 定常ノイズ抑制
 - 自動ゲイン制御（AGC）
-- 音響エコーキャンセレーション（AEC）
+- 音響エコーキャンセル（AEC）
 - 出力チャンネル構成
-- 左右チャンネルのマッピング
+- 左右チャンネルの割り当て
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/app/audio.jpg" alt="Audio Tab" width={800} height="auto"/></p>
 
@@ -1135,9 +1141,9 @@ brew install dfu-util
 
 **LEDs** タブでは、LED リングをカスタマイズできます。
 
-利用可能な機能は次のとおりです：
+使用可能な機能は次のとおりです：
 
-- ブリージングエフェクト
+- 呼吸エフェクト
 - レインボーエフェクト
 - リングエフェクト
 - 明るさの調整
@@ -1153,12 +1159,12 @@ brew install dfu-util
 設定は次のようなカテゴリに分類されています：
 
 - オーディオ
-- 音響エコーキャンセレーション（AEC）
+- 音響エコーキャンセル（AEC）
 - 後処理
-- LED／GPIO
+- LED / GPIO
 - システム
 
-この画面からパラメータの値を直接更新できます。
+この画面から、パラメータの値を直接更新できます。
 
 各パラメータには、その用途と推奨値の範囲を理解するための説明が付いています。
 
@@ -1166,9 +1172,9 @@ brew install dfu-util
 
 ## トラブルシューティング
 
-### スピーカー出力の再生音が小さすぎる場合
+### スピーカーからの再生音が小さい場合
 
-Linux で **reSpeaker XVF3800** のスピーカー出力音量が小さすぎる場合は、XVF3800 サウンドカードの **ALSA ミキサーレベル**を調整する必要がある場合があります。以下の手順に従って出力音量を上げてください。
+Linux で **reSpeaker XVF3800** のスピーカー出力音量が小さすぎる場合は、XVF3800 サウンドカードの **ALSA ミキサーレベル**を調整する必要があるかもしれません。以下の手順に従って出力音量を上げてください。
 
 **ステップ 1：ALSA ミキサーを開く**
 
@@ -1179,20 +1185,20 @@ Linux で **reSpeaker XVF3800** のスピーカー出力音量が小さすぎる
    alsamixer
    ```
 
-**ステップ 2：XVF3800 サウンドカードを選択する**
+**ステップ 2：XVF3800 サウンドカードを選択**
 
-1. **F6** キーを押してサウンドカードの選択メニューを開きます。
+1. **F6** キーを押して、サウンドカードの選択メニューを開きます。
 2. **上下の矢印キー**を使って **XVF3800** サウンドカードを選択します。
 3. **Enter** キーを押して選択を確定します。
 
-**ステップ 3：PCM-1 の音量を調整する**
+**ステップ 3：PCM-1 の音量を調整**
 
 1. **左右の矢印キー**を使って **PCM-1** に移動します。
-2. **上矢印キー**を使って音量を **100%** まで上げます。
+2. **上矢印キー**を使って音量を最大 **100%** まで上げます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/alexa.png" alt="pir" width={600} height="auto"/></p>
 
-**ステップ 4：ALSA 設定を保存する**
+**ステップ 4：ALSA 設定を保存**
 
 1. **ESC** キーを押して `alsamixer` を終了します。
 2. XVF3800 を取り外す前に、次のコマンドを実行して設定を保存します：
@@ -1203,7 +1209,7 @@ Linux で **reSpeaker XVF3800** のスピーカー出力音量が小さすぎる
 
 **ステップ 5：追加の方法（PulseAudio の使用）**
 
-ALSA レベルを調整しても音がはっきり聞こえない場合は、**PulseAudio Volume Control** をインストールして、より詳細な音量調整を試してください：
+ALSA レベルを調整しても音がはっきり聞こえない場合は、より詳細な音量調整のために **PulseAudio Volume Control** をインストールしてみてください：
 
 ```bash
 sudo apt install pavucontrol -y
@@ -1213,23 +1219,23 @@ sudo apt install pavucontrol -y
 
 ### USB ドライバーを再インストールした後、reSpeaker で録音と再生ができない
 
-デバイスマネージャーで reSpeaker に関連するすべてのドライバーをアンインストールしてください。これにより問題が解決しました。
+デバイスマネージャーで reSpeaker に関連するすべてのドライバーをアンインストールします。これにより問題が解決しました。
 
-### ファームウェアを書き込んだ後、Windows でサウンドデバイスとして使用できない場合
+### ファームウェアの書き込み後、Windows でサウンドデバイスとして使用できない場合
 
-スタートメニューを開き、デバイスマネージャーと入力します。関連する reSpeaker XVF 3800 デバイスを見つけて右クリックし、デバイスのアンインストールを選択します。その後、デバイスを再起動すると（USB を抜き差しすると）、Windows が適切なサウンドカードドライバーを再インストールします。
+スタートメニューを開き、Device manager と入力します。関連する reSpeaker XVF 3800 デバイスを見つけて右クリックし、Uninstall devices を選択します。その後、デバイスを再起動すると（USB を抜き差しすると）、Windows が適切なサウンドカードドライバーを再インストールします。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker_xvf_3800_dfu.png" alt="pir" width={600} height="auto"/></p>
 
 ### ケースを傷つけずに開けるにはどうすればよいですか？
 
-爪を使ってケースの端をゆっくり持ち上げてください。カバーは 3 つの固定クリップで留められています。クリップを 1 つ外すと、ケースを比較的簡単に開けられます。クリップやケースを傷つけないよう、慎重に扱ってください。
+爪を使ってケースの端をゆっくり持ち上げます。カバーは 3 つの固定クリップで留められています。クリップの 1 つを外すと、比較的簡単にケースを開けられます。クリップやケースを傷つけないよう、慎重に扱ってください。
 
 ### reSpeaker XVF3800 がサウンドデバイスとして検出されないのはなぜですか？
 
-reSpeaker XVF3800 ESP32 版には、出荷時に I2S ファームウェアがインストールされているため、PC に接続しても USB オーディオデバイスとして表示されません。この情報は Bazaar の製品ページと公式ドキュメントに記載されています。
+reSpeaker XVF3800 ESP32 版には、出荷時に I2S ファームウェアが搭載されているため、PC に接続しても USB オーディオデバイスとして表示されません。この情報は Bazaar の製品ページと公式ドキュメントに記載されています。
 
-デバイスを **USB オーディオデバイス**として使用するには、USB ファームウェアを書き込み直す必要があります。次の手順に従ってください：
+デバイスを **USB オーディオデバイス**として使用するには、USB ファームウェアを書き直す必要があります。次の手順に従ってください：
 
 1. **まずセーフモードに入ります：**
    [セーフモードの手順](https://wiki.seeedstudio.com/ja/respeaker_xvf3800_introduction/#セーフモード)
@@ -1237,9 +1243,9 @@ reSpeaker XVF3800 ESP32 版には、出荷時に I2S ファームウェアがイ
 2. **USB ファームウェアを書き込みます：**
    [ファームウェア更新の手順](https://wiki.seeedstudio.com/ja/respeaker_xvf3800_introduction/#ファームウェアを更新)
 
-### XVF3800 の 6 チャンネルファームウェアで一部のチャンネルが無音になるのはなぜですか？
+### XVF3800 の 6 チャンネルファームウェアで一部のチャンネルから音声が出ないのはなぜですか？
 
-6 チャンネルファームウェアを書き込んだ後、システムのオーディオミキサーコントロールで生のマイクチャンネルを有効にする必要がある場合があります。
+6 チャンネルファームウェアを書き込んだ後、システムのオーディオミキサーのコントロールで生のマイクチャンネルを有効にする必要がある場合があります。
 
 Linux では、まずオーディオカードの ID を確認します：
 
@@ -1262,11 +1268,11 @@ sudo alsactl store 1
 
 これらの設定を適用すると、6 つのチャンネルすべてでゼロ以外の音声がキャプチャされるようになります。
 
-**Windows：** 一部のチャンネルが無音のままの場合は、**Device Manager** から XVF3800 のデバイスドライバーをアンインストールし、デバイスを取り外してから再接続してください。これにより、Windows がデバイスとドライバーを再設定します。
+**Windows：** 一部のチャンネルから音声が出ない場合は、**Device Manager** から XVF3800 のデバイスドライバーをアンインストールし、デバイスを取り外してから再接続してください。これにより、Windows がデバイスとドライバーを再構成します。
 
-## I2C コマンドを使用して XIAO ESP32S3 で reSpeaker XVF3800 USB Mic Array を制御するには？
+## XIAO ESP32S3 で I2C コマンドを使用して reSpeaker XVF3800 USB マイクアレイを制御するには？
 
-詳細な I2C コマンド一覧とコード例を用意しています。[I2C コマンドを使用して XIAO ESP32S3 で reSpeaker XVF3800 USB Mic Array を制御する](/ja/respeaker_xvf_3800_i2c_list)セクションを参照してください。
+詳細な I2C コマンド一覧とコード例を用意しています。[XIAO ESP32S3 で I2C コマンドを使用して reSpeaker XVF3800 USB マイクアレイを制御する](/ja/respeaker_xvf_3800_i2c_list)セクションを参照してください。
 
 ## リソース
 
@@ -1281,7 +1287,7 @@ sudo alsactl store 1
 
 ## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のコミュニケーション窓口をご用意しています。
+弊社製品をお選びいただきありがとうございます。製品をできるだけ快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のコミュニケーションチャネルをご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
