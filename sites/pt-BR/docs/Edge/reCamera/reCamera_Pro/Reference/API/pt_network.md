@@ -2,7 +2,7 @@
 description: Apresenta as APIs básicas de rede.
 title: Rede
 keywords:
-  - Edge AI
+  - IA na borda
   - reCamera Pro
   - API
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
@@ -10,10 +10,10 @@ slug: /recamera_pro_api_network
 sku: 10003420
 sidebar_position: 6
 last_update:
-  date: 09/21/2026
+  date: 12/25/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
-updatedAt: '2026-09-23'
+updatedAt: '2026-09-21'
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_api_network/
 ---
 
@@ -23,20 +23,21 @@ url: https://wiki.seeedstudio.com/pt-br/recamera_pro_api_network/
 
 | Método | Caminho | Finalidade |
 |---|---|---|
-| GET | `/network/lan` | Obter configuração de rede cabeada |
-| PUT | `/network/lan` | Definir configuração de rede cabeada |
-| GET | `/network/wlan` | Obter configuração IPv4 sem fio |
-| PUT | `/network/wlan` | Definir configuração IPv4 sem fio |
+| GET | `/network/lan` | Obter a configuração da rede com fio |
+| PUT | `/network/lan` | Definir a configuração da rede com fio |
+| GET | `/network/wlan` | Obter a configuração IPv4 da rede sem fio |
+| PUT | `/network/wlan` | Definir a configuração IPv4 da rede sem fio |
 | GET | `/network/wifi` | Obter informações da conexão Wi-Fi atual |
-| GET | `/network/wifi-status` | Consultar status de energia do Wi-Fi |
-| POST | `/network/wifi-status?power=on/off` | Alternar energia do Wi-Fi |
-| GET | `/network/wifi-list` | Escanear redes Wi-Fi próximas |
+| GET | `/network/wifi-status` | Consultar o estado de ativação do Wi-Fi |
+| POST | `/network/wifi-status?power=on/off` | Ativar ou desativar o Wi-Fi |
+| GET | `/network/wifi-list` | Buscar redes Wi-Fi próximas |
 | POST | `/network/wifi` | Conectar ao Wi-Fi |
-| DELETE | `/network/wifi` | Desconectar ou esquecer Wi-Fi |
-| GET | `/web/setting` | Consultar configurações da API HTTP |
-| POST | `/web/setting` | Definir configurações da API HTTP |
-| GET | `/ftp/setting` | Consultar configurações do serviço FTP |
-| POST | `/ftp/setting` | Definir configurações do serviço FTP |
+| DELETE | `/network/wifi` | Desconectar ou esquecer uma rede Wi-Fi |
+| POST | `/network/wifi-internet` | Verificar o acesso à Internet pelo Wi-Fi |
+| GET | `/web/setting` | Consultar as configurações da API HTTP |
+| POST | `/web/setting` | Definir as configurações da API HTTP |
+| GET | `/ftp/setting` | Consultar as configurações do serviço FTP |
+| POST | `/ftp/setting` | Definir as configurações do serviço FTP |
 
 ## Configuração de LAN e WLAN
 
@@ -63,7 +64,8 @@ Resposta:
     "sAddress": "40:FD:F3:25:1A:8E",
     "sDNS1": "202.96.134.133",
     "sDNS2": "223.5.5.5",
-    "sInterface": "wlan0"
+    "sInterface": "wlan0",
+    "sNicSpeed": "100baseT/Full"
   }
 }
 ```
@@ -72,13 +74,14 @@ Resposta:
 |---|---|
 | `dIpv4.sV4Address` | Endereço IPv4 |
 | `dIpv4.sV4Gateway` | Gateway IPv4 |
-| `dIpv4.sV4Method` | Método de atribuição de IP, `dhcp` ou `static` |
+| `dIpv4.sV4Method` | Método de atribuição de IP, `dhcp` ou `static` (manual) |
 | `dIpv4.sV4Netmask` | Máscara de sub-rede IPv4 |
 | `dLink.sDNS1` / `dLink.sDNS2` | Servidores DNS |
 | `dLink.sAddress` | Endereço MAC |
 | `dLink.sInterface` | Nome da interface de rede, por exemplo, `eth0` ou `wlan0` |
-| `dLink.iPower` | Estado de energia da interface |
-| `dLink.bEnableMethod` | Se a configuração manual está habilitada |
+| `dLink.iPower` | Estado de ativação da interface |
+| `dLink.sNicSpeed` | Velocidade da conexão, por exemplo, `100baseT/Full` |
+| `dLink.bEnableMethod` | Indica se a configuração manual está habilitada |
 
 ### Definir configuração
 
@@ -86,6 +89,8 @@ Resposta:
 PUT /network/lan
 PUT /network/wlan
 ```
+
+POST também é aceito para esses endpoints.
 
 Corpo da requisição:
 
@@ -110,9 +115,16 @@ Resposta:
 ```json
 {
   "code": 0,
-  "message": "SUCCESS TO SET IP"
+  "message": "SUCCESS TO SET IP",
+  "sExpectedIp": "192.168.8.123",
+  "sDnsPending": true
 }
 ```
+
+| Campo | Descrição |
+|---|---|
+| `sExpectedIp` | Endereço IP esperado ao mudar para DHCP; não está presente na configuração manual (estática) |
+| `sDnsPending` | `true` significa que o DNS ainda não foi atribuído; aguarde e consulte novamente |
 
 ## Informações atuais do Wi-Fi
 
@@ -122,9 +134,9 @@ GET /network/wifi
 
 A estrutura da resposta é a mesma da configuração de LAN/WLAN.
 
-## Energia do Wi-Fi
+## Ativação do Wi-Fi
 
-### Consultar status de energia do Wi-Fi
+### Consultar o estado de ativação do Wi-Fi
 
 ```text
 GET /network/wifi-status
@@ -135,18 +147,18 @@ Resposta:
 ```json
 {
   "iPower": 1,
-  "id": 1,
+  "iId": 1,
   "sType": "wifi"
 }
 ```
 
 | Campo | Descrição |
 |---|---|
-| `iPower` | Estado de energia do Wi-Fi, `1` ligado, `0` desligado |
-| `id` | ID da interface |
+| `iPower` | Estado de ativação do Wi-Fi, `1` ativado, `0` desativado |
+| `iId` | ID da interface |
 | `sType` | Tipo de interface |
 
-### Alternar energia do Wi-Fi
+### Ativar ou desativar o Wi-Fi
 
 ```text
 POST /network/wifi-status?power=on
@@ -155,11 +167,11 @@ POST /network/wifi-status?power=off
 
 | Parâmetro | Valor | Descrição |
 |---|---|---|
-| `power` | `on`, `off` | Ligar ou desligar o Wi-Fi |
+| `power` | `on`, `off` | Ativar ou desativar o Wi-Fi |
 
-## Varredura e conexão Wi-Fi
+## Busca e conexão Wi-Fi
 
-### Escanear lista de Wi-Fi
+### Buscar redes Wi-Fi
 
 ```text
 GET /network/wifi-list
@@ -186,10 +198,10 @@ Resposta:
 | `sBssid` | BSSID do Wi-Fi, usado como identificador exclusivo para conexão |
 | `sSsid` | Nome da rede Wi-Fi |
 | `iFrequency` | Canal de frequência |
-| `iRssi` | Força do sinal |
+| `iRssi` | Intensidade do sinal |
 | `sFlags` | Tipo de segurança |
-| `sConnected` | Se está conectado no momento |
-| `sReserved` | Se a senha está salva |
+| `sConnected` | Indica se está conectado no momento |
+| `sReserved` | Indica se a senha está salva |
 
 ### Conectar ao Wi-Fi
 
@@ -208,7 +220,7 @@ Corpo da requisição:
 
 | Campo | Descrição |
 |---|---|
-| `sSsid` | Identificador exclusivo do Wi-Fi; use o valor `sBssid` de `/network/wifi-list` |
+| `sSsid` | Identificador exclusivo do Wi-Fi; use o valor de `sBssid` de `/network/wifi-list` |
 | `sPassword` | Senha do Wi-Fi |
 
 Resposta:
@@ -220,7 +232,7 @@ Resposta:
 }
 ```
 
-### Desconectar ou esquecer Wi-Fi
+### Desconectar ou esquecer uma rede Wi-Fi
 
 ```text
 DELETE /network/wifi?disconnect=<ssid>
@@ -229,8 +241,8 @@ DELETE /network/wifi?Ignore=<ssid>
 
 | Parâmetro | Descrição |
 |---|---|
-| `disconnect` | Desconectar do Wi-Fi especificado |
-| `Ignore` | Esquecer o Wi-Fi especificado |
+| `disconnect` | Desconectar da rede Wi-Fi especificada |
+| `Ignore` | Esquecer a rede Wi-Fi especificada |
 
 Resposta:
 
@@ -245,8 +257,33 @@ Resposta:
 | `status` | Descrição |
 |---:|---|
 | `0` | Sucesso |
-| `-1` | Tempo limite excedido |
+| `-1` | Tempo limite esgotado |
 | `-2` | Senha incorreta |
+
+## Conectividade com a Internet via Wi-Fi
+
+Verifique se o dispositivo consegue acessar a Internet pela conexão Wi-Fi atual:
+
+```text
+POST /network/wifi-internet
+```
+
+Resposta:
+
+```json
+{
+  "code": 0,
+  "iAgeSec": 0,
+  "sDetail": "223.5.5.5:53",
+  "sState": "reachable"
+}
+```
+
+| Campo | Descrição |
+|---|---|
+| `iAgeSec` | Tempo decorrido desde o resultado da verificação de conectividade, em segundos |
+| `sDetail` | Detalhes da verificação, por exemplo, o servidor DNS usado |
+| `sState` | Estado da conectividade, por exemplo, `reachable` |
 
 ## Configurações da API HTTP
 
@@ -267,8 +304,8 @@ Resposta:
 
 | Campo | Descrição |
 |---|---|
-| `sEnable` | Se a API HTTP está habilitada |
-| `sApiKey` | Chave de API |
+| `sEnable` | Indica se a API HTTP está habilitada |
+| `sApiKey` | Chave da API |
 
 ### Definir configurações
 
@@ -306,7 +343,7 @@ Resposta:
 
 | Campo | Descrição |
 |---|---|
-| `sEnable` | Se o serviço FTP está habilitado |
+| `sEnable` | Indica se o serviço FTP está habilitado |
 | `sFtpPort` | Porta FTP |
 | `sFtpUser` | Nome de usuário FTP |
 | `sFtpPassword` | Senha FTP |
@@ -336,7 +373,7 @@ GET /network/muticast
 ```
 
 :::note
-Este endpoint está listado na tabela de API do dispositivo. Se o firmware atual não o suportar, o dispositivo poderá retornar uma resposta 404 ou API Not Found.
+Este endpoint está listado na tabela de APIs do dispositivo. Se o firmware atual não oferecer suporte a ele, o dispositivo poderá retornar uma resposta 404 ou de API não encontrada.
 :::
 
 Códigos de erro:
@@ -344,13 +381,46 @@ Códigos de erro:
 | Código | Descrição |
 |---:|---|
 | `10001` | Senha FTP muito fraca |
-| `10004` | Porta FTP fora do intervalo |
+| `10004` | Porta FTP fora do intervalo permitido |
 | `10005` | Porta FTP já em uso |
 
+## Perguntas e respostas
 
-## Suporte técnico e discussão sobre o produto
+### Não consigo acessar o dispositivo após alterar as configurações de rede. O que devo fazer?
 
-Obrigado por escolher nossos produtos! Estamos aqui para oferecer diversos tipos de suporte para garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+O endereço IP pode ter mudado. Ao mudar para DHCP, verifique `sExpectedIp` na resposta e aguarde até que `sDnsPending` seja resolvido. Em seguida, consulte `GET /network/lan` ou `GET /network/wifi` pelo novo endereço. Se não conseguir localizar o dispositivo, recupere o acesso por uma conexão de rede direta ou pelo endereço padrão do ponto de acesso `192.168.42.1`.
+
+### O Wi-Fi conecta, mas não há acesso à Internet. Como posso verificar?
+
+Chame `POST /network/wifi-internet` e examine `sState`. Se não for `reachable`, verifique o roteador de acesso à Internet, as configurações de DNS (`dLink.sDNS1` / `sDNS2`) e a intensidade do sinal (`iRssi` de `/network/wifi-list`).
+
+### Como exportar registros para o suporte
+
+Se um problema de rede persistir, colete os registros do dispositivo e envie-os ao suporte técnico:
+
+1. Certifique-se de que o SSH esteja habilitado (nas configurações de conexão da interface web ou por meio de `POST /system/ssh` com `{"bRunning": true}`) e compacte os registros no dispositivo:
+
+```bash
+ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
+```
+
+2. Transfira o arquivo compactado para o computador:
+
+```bash
+scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
+```
+
+3. Registre a versão do firmware e o modelo do dispositivo:
+
+```bash
+curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
+```
+
+Envie o arquivo compactado de registros, uma descrição do problema (o que você fez / o que aconteceu / o que esperava), o modelo do hardware e a versão do firmware para **techsupport@seeed.io**. Consulte [Coletar registros para o suporte](/pt-br/recamera_pro_collect_logs/) para conhecer outras maneiras de coletar registros.
+
+## Suporte técnico e discussão sobre produtos
+
+Obrigado por escolher nossos produtos! Estamos aqui para oferecer diversas formas de suporte e garantir que sua experiência com nossos produtos seja a melhor possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
