@@ -1,5 +1,5 @@
 ﻿---
-description: 初めての reCamera Pro API 呼び出しを3ステップで始めましょう。ログインし、トークンを取得して、API を呼び出します。
+description: 初めての reCamera Pro API 呼び出しを3ステップで開始します。ログインし、トークンを取得して、API を呼び出します。
 title: 初めての API 呼び出し
 keywords:
   - reCamera
@@ -11,24 +11,24 @@ slug: /recamera_pro_api_quick_start
 sku: 10003420
 sidebar_position: 14
 last_update:
-  date: 09/21/2026
+  date: 12/25/2026
   author: Sizhao zhou
 url: https://wiki.seeedstudio.com/ja/recamera_pro_api_quick_start/
 createdAt: '2026-07-15'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # クイックスタート
 
-このページでは、ログインから初めての API 呼び出しまでを最初から説明します。
+このページでは、初めてのログインから API 呼び出しの完了までを案内します。
 
 ## 前提条件
 
 * デバイスの電源が入っており、ネットワークに接続されていること
-* デバイスの IP アドレスがわかっていること（このガイドでは例として `192.168.7.200` を使用します）
-* ログイン用のユーザー名とパスワードがわかっていること（デフォルトのユーザー名は `admin` です）
+* デバイスの IP アドレスが分かっていること（このガイドでは例として `192.168.7.200` を使用します）
+* ログイン用のユーザー名とパスワードが分かっていること（デフォルトのユーザー名は `admin` です）
 
-## ステップ1：デバイスへのアクセスを確認する
+## ステップ 1：デバイスへの接続を確認する
 
 ウェブブラウザで次の URL を開きます：
 
@@ -38,7 +38,7 @@ https://192.168.7.200
 
 デバイスで自己署名証明書を使用した HTTPS が有効になっている場合、ブラウザに証明書が信頼されていないという警告が表示されます。ローカルでのテストでは、警告を無視して続行できます。
 
-## ステップ2：ログインしてトークンを取得する
+## ステップ 2：ログインしてトークンを取得する
 
 ログインエンドポイントには認証は必要ありません。デバイスにログインリクエストを送信します：
 
@@ -47,7 +47,7 @@ POST https://192.168.7.200/cgi-bin/entry.cgi/system/login
 Content-Type: application/json
 ```
 
-リクエストボディ：
+リクエスト本文：
 
 ```json
 {
@@ -57,24 +57,26 @@ Content-Type: application/json
 ```
 
 :::note
-ログインパスワードは平文で送信されます。HTTPS が有効な場合、パスワードは送信中に TLS によって保護されます。
+HTTPS が有効な場合、パスワードは送信中に TLS によって保護されます。デバイスは `GET /system/key` を通じて RSA 公開鍵も提供します。この公開鍵は、ログインパスワードとパスワード変更時に送信されるパスワードの暗号化に使用されます。詳細は[認証](https://wiki.seeedstudio.com/ja/recamera_pro_api_authentication)を参照してください。
 :::
 
-成功した場合、レスポンスは次のようになります：
+成功すると、次のレスポンスが返されます：
 
 ```json
 {
   "iStatus": 0,
   "iAuth": 1,
-  "sWaittime": 0
+  "sWaittime": 0,
+  "iLoginAttempts": 1
 }
 ```
 
 | フィールド | 説明 |
 |---|---|
-| `iStatus` | `0` = パスワードが正しい、`-1` = パスワードが間違っている、`-3` = 繰り返し失敗したため一時的にロックされている |
+| `iStatus` | `0` = パスワードが正しい、`-1` = パスワードが間違っている、`-3` = 失敗が繰り返されたため一時的にロックされている |
 | `iAuth` | `1` = ログイン成功、`0` = ログイン失敗、`2` = パスワードの変更が必要 |
 | `sWaittime` | ロック時の待機時間（秒） |
+| `iLoginAttempts` | 現在の連続ログイン失敗回数。5回失敗するとログインが制限されます |
 
 レスポンスヘッダーには次の内容も含まれます：
 
@@ -84,7 +86,7 @@ Set-Cookie: token=<JWT_TOKEN>; Max-Age=86400; Path=/
 
 この `token` は、以降のすべての API リクエストに使用する認証情報です。
 
-## ステップ3：トークンを使用して API を呼び出す
+## ステップ 3：トークンを使用して API を呼び出す
 
 デバイス情報を取得します：
 
@@ -119,13 +121,43 @@ Cookie: token=<JWT_TOKEN>
 
 ## 次のステップ
 
-* ログインとパスワード変更の詳細については、[認証](https://wiki.seeedstudio.com/ja/recamera_pro_api_authentication)を参照してください
+* ログイン、ログアウト、パスワード変更の詳細なリファレンスについては、[認証](https://wiki.seeedstudio.com/ja/recamera_pro_api_authentication)を参照してください
 * レスポンス形式とフィールドの命名規則については、[共通規約](https://wiki.seeedstudio.com/ja/recamera_pro_api_common_conventions)を参照してください
-* 機能別のエンドポイントの説明については、[API リファレンス](https://wiki.seeedstudio.com/ja/recamera_pro_api_reference)を参照してください
+* 機能別に整理されたエンドポイントの説明については、[デバイスとシステム](https://wiki.seeedstudio.com/ja/recamera_pro_api_device-and-system)およびその他の API リファレンスページを参照してください
 
-## 技術サポートと製品に関するディスカッション
+## 質問と回答
 
-弊社製品をお選びいただきありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数の連絡手段をご用意しています。
+### ログインリクエストが iStatus=-3 で失敗した場合はどうすればよいですか？
+
+5回連続で失敗すると、IP アドレスに基づくロックがかかります。`sWaittime` 秒待ってから再試行してください。
+
+### サポート用にログをエクスポートする方法
+
+初めての API 呼び出しが繰り返し失敗する場合は、デバイスのログを収集してテクニカルサポートに送信してください：
+
+1. デバイスで SSH が有効になっていることを確認し（ウェブ UI の接続設定、または `{"bRunning": true}` を指定した `POST /system/ssh`）、デバイス上でログをアーカイブします：
+
+```bash
+ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
+```
+
+2. アーカイブをコンピューターに取得します：
+
+```bash
+scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
+```
+
+3. ファームウェアのバージョンとデバイスのモデルを記録します：
+
+```bash
+curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
+```
+
+ログのアーカイブ、問題の説明（実行した操作／発生した事象／期待した結果）、ハードウェアのモデルとファームウェアのバージョンを **techsupport@seeed.io** に送信してください。ログを収集するその他の方法については、[サポート用のログ収集](/ja/recamera_pro_collect_logs/)を参照してください。
+
+## テクニカルサポートと製品に関するディスカッション
+
+弊社製品をお選びいただきありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数の連絡窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

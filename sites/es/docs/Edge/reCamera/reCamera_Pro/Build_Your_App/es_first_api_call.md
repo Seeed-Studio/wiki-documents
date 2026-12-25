@@ -1,5 +1,5 @@
 ﻿---
-description: Guía rápida de tres pasos para realizar tu primera llamada a la API de reCamera Pro - inicia sesión, obtén un token y realiza una llamada a la API.
+description: Guía rápida de tres pasos para realizar tu primera llamada a la API de reCamera Pro: inicia sesión, obtén un token y realiza una llamada a la API.
 title: Tu primera llamada a la API
 keywords:
   - reCamera
@@ -11,11 +11,11 @@ slug: /recamera_pro_api_quick_start
 sku: 10003420
 sidebar_position: 14
 last_update:
-  date: 09/21/2026
+  date: 12/25/2026
   author: Sizhao zhou
 url: https://wiki.seeedstudio.com/es/recamera_pro_api_quick_start/
 createdAt: '2026-07-15'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # Inicio rápido
@@ -40,7 +40,7 @@ Si el dispositivo tiene HTTPS habilitado con un certificado autofirmado, el nave
 
 ## Paso 2: Iniciar sesión para obtener un token
 
-El punto de conexión de inicio de sesión no requiere autenticación. Envía una solicitud de inicio de sesión al dispositivo:
+El endpoint de inicio de sesión no requiere autenticación. Envía una solicitud de inicio de sesión al dispositivo:
 
 ```text
 POST https://192.168.7.200/cgi-bin/entry.cgi/system/login
@@ -57,7 +57,7 @@ Cuerpo de la solicitud:
 ```
 
 :::note
-La contraseña de inicio de sesión se transmite en texto plano. Si HTTPS está habilitado, TLS protege la contraseña durante la transmisión.
+Si HTTPS está habilitado, TLS protege la contraseña durante la transmisión. El dispositivo también proporciona una clave pública RSA mediante `GET /system/key`, que se utiliza para cifrar la contraseña de inicio de sesión y las contraseñas enviadas durante el cambio de contraseña. Consulta [Autenticación](https://wiki.seeedstudio.com/es/recamera_pro_api_authentication) para obtener más información.
 :::
 
 Si la operación se realiza correctamente, la respuesta es:
@@ -66,7 +66,8 @@ Si la operación se realiza correctamente, la respuesta es:
 {
   "iStatus": 0,
   "iAuth": 1,
-  "sWaittime": 0
+  "sWaittime": 0,
+  "iLoginAttempts": 1
 }
 ```
 
@@ -74,9 +75,10 @@ Si la operación se realiza correctamente, la respuesta es:
 |---|---|
 | `iStatus` | `0` = contraseña correcta, `-1` = contraseña incorrecta, `-3` = bloqueado temporalmente tras varios intentos fallidos |
 | `iAuth` | `1` = inicio de sesión correcto, `0` = inicio de sesión fallido, `2` = se requiere cambiar la contraseña |
-| `sWaittime` | Tiempo de espera en segundos cuando está bloqueado |
+| `sWaittime` | Tiempo de espera en segundos cuando hay un bloqueo |
+| `iLoginAttempts` | Número actual de intentos fallidos consecutivos de inicio de sesión; el inicio de sesión se restringe después de 5 intentos fallidos |
 
-Las cabeceras de la respuesta también contendrán:
+Los encabezados de la respuesta también contendrán:
 
 ```text
 Set-Cookie: token=<JWT_TOKEN>; Max-Age=86400; Path=/
@@ -86,7 +88,7 @@ Este `token` es la credencial de autenticación para todas las solicitudes poste
 
 ## Paso 3: Llamar a una API con el token
 
-Obtén información del dispositivo:
+Obtén la información del dispositivo:
 
 ```text
 GET https://192.168.7.200/cgi-bin/entry.cgi/system/device-info
@@ -115,17 +117,47 @@ Si la solicitud no incluye un token o el token ha caducado, el dispositivo devue
 
 ## Duración del token
 
-El token es válido durante 24 horas de forma predeterminada (`Max-Age=86400`). Una vez que caduque, inicia sesión de nuevo para obtener un token nuevo.
+El token tiene una validez predeterminada de 24 horas (`Max-Age=86400`). Una vez que caduque, inicia sesión de nuevo para obtener un token nuevo.
 
 ## Próximos pasos
 
-* Consulta [Autenticación](https://wiki.seeedstudio.com/es/recamera_pro_api_authentication) para obtener la referencia completa sobre el inicio de sesión y el cambio de contraseña
+* Consulta [Autenticación](https://wiki.seeedstudio.com/es/recamera_pro_api_authentication) para obtener la referencia completa sobre el inicio de sesión, el cierre de sesión y el cambio de contraseña
 * Consulta [Convenciones comunes](https://wiki.seeedstudio.com/es/recamera_pro_api_common_conventions) para conocer los formatos de respuesta y las reglas de nomenclatura de campos
-* Consulta la [Referencia de la API](https://wiki.seeedstudio.com/es/recamera_pro_api_reference) para ver las descripciones de los puntos de conexión organizadas por función
+* Consulta [Dispositivo y sistema](https://wiki.seeedstudio.com/es/recamera_pro_api_device-and-system) y las demás páginas de referencia de la API para ver las descripciones de los endpoints organizadas por función
+
+## Preguntas y respuestas
+
+### La solicitud de inicio de sesión falla con iStatus=-3, ¿qué debo hacer?
+
+Cinco intentos fallidos consecutivos activan un bloqueo basado en la dirección IP. Espera `sWaittime` segundos antes de volver a intentarlo.
+
+### Cómo exportar registros para soporte técnico
+
+Si tu primera llamada a la API sigue fallando, recopila los registros del dispositivo y envíalos al soporte técnico:
+
+1. Asegúrate de que SSH esté habilitado en el dispositivo (en la configuración de conexión de la interfaz web o mediante `POST /system/ssh` con `{"bRunning": true}`) y, a continuación, empaqueta los registros en el dispositivo:
+
+```bash
+ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
+```
+
+2. Descarga el archivo en tu ordenador:
+
+```bash
+scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
+```
+
+3. Anota la versión del firmware y el modelo del dispositivo:
+
+```bash
+curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
+```
+
+Envía el archivo de registros, una descripción del problema (qué hiciste / qué ocurrió / qué esperabas), el modelo de hardware y la versión del firmware a **techsupport@seeed.io**. Consulta [Recopilar registros para soporte técnico](/es/recamera_pro_collect_logs/) para conocer otras formas de recopilar registros.
 
 ## Soporte técnico y debate sobre productos
 
-¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diversos tipos de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos múltiples canales de comunicación para satisfacer diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diversos tipos de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para satisfacer diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
