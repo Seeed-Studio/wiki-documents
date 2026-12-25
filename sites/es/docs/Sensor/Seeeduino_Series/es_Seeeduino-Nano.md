@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Nano
+description: "Placa compacta Seeeduino Nano con ATmega328P (distribución de pines de Arduino Nano), con USB tipo C, 1 conector Grove I2C integrado y lógica de 5 V."
 title: Seeeduino Nano
 keywords:
   - Seeeduino
@@ -9,7 +9,7 @@ sku: 102010268
 last_update:
   date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-09-03'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/es/Seeeduino-Nano/
 ---

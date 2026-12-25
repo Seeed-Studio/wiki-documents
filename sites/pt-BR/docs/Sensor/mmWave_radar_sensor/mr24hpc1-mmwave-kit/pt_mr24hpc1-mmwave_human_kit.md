@@ -1,9 +1,9 @@
 ---
-description: Primeiros passos com o Kit de Sensor mmWave de Detecção de Pessoas
-title: Kit de Sensor mmWave de Detecção de Pessoas
+description: "Kit de sensor de detecção humana mmWave MR24HPC1 de 24 GHz, equipado com XIAO ESP32-C3 (Wi-Fi/BLE) e portas Grove integradas para Home Assistant e ESPHome."
+title: Kit de sensor de detecção humana mmWave
 keywords:
   - radar
-  - mmwave kit
+  - kit mmWave
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /mmwave_human_detection_kit
 sku: E23010426,110061541,E24121301
@@ -12,7 +12,7 @@ last_update:
   date: 08/17/2023
   author: Citric
 createdAt: '2023-08-24'
-updatedAt: '2026-03-20'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/mmwave_human_detection_kit/
 ---
 

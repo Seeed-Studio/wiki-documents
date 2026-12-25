@@ -1,15 +1,15 @@
 ---
-description: MicroSD
+description: "Arduino を使用して、RP2040 コプロセッサから SPI 経由で SenseCAP Indicator の microSD カードスロット上のファイルを読み書きします。"
 title: MicroSD
 keywords:
-  - Development Tutorial
+  - 開発チュートリアル
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_RP2040_MicroSD
 last_update:
   date: 5/23/2023
   author: Thomas
-createdAt: '2025-05-27'
-updatedAt: '2025-09-10'
+createdAt: '2023-05-17'
+updatedAt: '2025-09-04'
 url: https://wiki.seeedstudio.com/ja/SenseCAP_Indicator_RP2040_MicroSD/
 ---
 # **MicroSD**

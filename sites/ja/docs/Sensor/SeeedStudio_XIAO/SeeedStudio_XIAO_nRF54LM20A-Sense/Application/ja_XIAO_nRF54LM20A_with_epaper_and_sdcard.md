@@ -1,10 +1,10 @@
 ---
-title: XIAO nRF54LM20A で E-Paper と MicroSD カードを駆動する
+title: XIAO nRF54LM20A で電子ペーパーと MicroSD カードを駆動する
 description: ''
 keywords:
   - xiao
   - nrf54lm20a
-  - sdcard
+  - SDカード
 image: https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/XIAO_nRF54LM20A_epaper.webp
 slug: /xiao_nrf54lm20a_with_epaper_and_sdcard
 sku: 100018440
@@ -12,30 +12,30 @@ last_update:
   date: 05/13/2026
   author: Zeller
 createdAt: '2025-05-15'
-updatedAt: '2026-06-12'
+updatedAt: '2026-06-10'
 url: https://wiki.seeedstudio.com/ja/xiao_nrf54lm20a_with_epaper_and_sdcard/
 ---
 
-# XIAO nRF54LM20A Sense で E-Paper と SD カードを駆動する
+# XIAO nRF54LM20A Sense で電子ペーパーと SD カードを駆動する
 
-XIAO nRF54LM20A は、XIAO シリーズの周辺モジュールによる開発をサポートしており、XIAO 製品の開発エコシステム全体と完全な互換性があります。本記事では、XIAO シリーズの ePaper ドライバと MicroSD カードの読み書き機能を例に、そのエコシステム互換性を紹介します。
+XIAO nRF54LM20A は、XIAO シリーズの周辺モジュールを使用した開発をサポートし、XIAO 製品の開発エコシステム全体と完全に互換性があります。この記事では、XIAO シリーズの電子ペーパードライバーと MicroSD カードの読み書き機能を例に、エコシステムとの互換性を紹介します。
 
 :::tip
 
-このチュートリアルは PlatformIO ビルドシステムと Zephyr RTOS をベースに作成されています。PlatformIO で XIAO nRF54LM20A 向けプロジェクトの作成に慣れていない場合は、[Getting Sarted With Seeed Studio XIAO nRF54LM20A](https://wiki.seeedstudio.com/ja/xiao_nrf54lm20a_getting_started/) にジャンプしてください。
+このチュートリアルは、PlatformIO ビルドシステムと Zephyr RTOS を使用して作成されています。PlatformIO で XIAO nRF54LM20A のプロジェクトを作成する方法がわからない場合は、[Seeed Studio XIAO nRF54LM20A 入門](https://wiki.seeedstudio.com/ja/xiao_nrf54lm20a_getting_started/)を参照してください。
 
 :::
 
 ## ハードウェアの準備
 
-始める前に、XIAO nRF54LM20A と対応する周辺機器を用意します。
+始める前に、XIAO nRF54LM20A と対応する周辺機器を準備してください。
 
 <table align="center">
  <tr>
    <th>Seeed Studio XIAO nRF54LM20A Sense</th>
-   <th>ePaper Driver Board for Seeed Studio XIAO</th>
-   <th>2.13" Monochrome eInk</th>
-   <th>Seeed Studio Expansion Board Base for XIAO</th>
+   <th>Seeed Studio XIAO 用電子ペーパードライバーボード</th>
+   <th>2.13 インチモノクロ eInk</th>
+   <th>Seeed Studio XIAO 用拡張ボードベース</th>
  </tr>
  <tr>
     <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/Seeed-Studio-XIAO-ESP32C5_Start.jpg" style={{width:400, height:'auto'}}/></div></td>
@@ -67,13 +67,13 @@ XIAO nRF54LM20A は、XIAO シリーズの周辺モジュールによる開発�
  </tr>
 </table>
 
-## 2.13" モノクロ eInk を用いた Epaer
+## 2.13 インチモノクロ eInk を使用した電子ペーパー
 
-このセクションでは、ePaper Breakout Board を使用して 2.13" モノクロ eInk ディスプレイを駆動し、目的のグラフィックを描画する方法を説明します。
+このセクションでは、電子ペーパーブレークアウトボードを使用して 2.13 インチモノクロ eInk ディスプレイを駆動し、目的の画像を表示する方法を説明します。
 
 ### ソフトウェアの準備
 
-1. デバイスツリー・ファイル **app.overlay** を編集し、対象ディスプレイドライバのハードウェア構成を記述します。
+1. デバイスツリーファイル **app.overlay** を変更し、対象のディスプレイドライバーのハードウェア設定を記述します。
 
 ```dts
 / {
@@ -117,7 +117,7 @@ XIAO nRF54LM20A は、XIAO シリーズの周辺モジュールによる開発�
 };
 ```
 
-2. **prj.conf** を編集して、ソフトウェア構成を有効にします。
+2. **prj.conf** を変更して、ソフトウェア設定を有効にします。
 
 ```prj
 CONFIG_MAIN_STACK_SIZE=4096
@@ -149,7 +149,7 @@ CONFIG_LV_FONT_MONTSERRAT_24=y
 CONFIG_LV_USE_FONT_COMPRESSED=y
 ```
 
-3. **main.c** ファイルを編集し、表示ロジックとコンテンツを実装します。
+3. **main.c** ファイルを変更し、表示ロジックと表示内容を実装します。
 
 <details>
 
@@ -272,7 +272,7 @@ int main(void)
 </details>
 
 :::tip
-他のサイズや種類のディスプレイを駆動する必要がある場合は、以下のリポジトリリンクを参照してください。
+他のサイズや種類のディスプレイを駆動する必要がある場合は、以下のリポジトリのリンクを参照してください。
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-epaper" target="_blank" rel="noopener noreferrer">
@@ -284,17 +284,17 @@ int main(void)
 
 ### 結果
 
-プログラムを書き込み、デバイスの電源を入れると、2.13インチのモノクロ eInk ディスプレイに `nRF54LM20A Hello World` というテキストが表示されます。
+プログラムを書き込み、デバイスの電源を入れると、2.13インチのモノクロ電子ペーパーディスプレイに `nRF54LM20A Hello World` というテキストが表示されます。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/epaper_1.jpg" style={{width:800, height:'auto'}}/></div>
 
-## SD カード
+## SDカード
 
-このサンプルを始める前に、XIAO 用 Expansion Board Base に加えて、FAT32 でフォーマットされた 32 GB 以下の MicroSD カードが必要です。カードスロットは XIAO 用 Expansion Board Base の背面にあります。
+このサンプルを始める前に、Expansion Board Base for XIAO に加えて、FAT32でフォーマットされた容量32 GB以下のMicroSDカードが必要です。カードスロットは Expansion Board Base for XIAO の背面にあります。
 
 ### ソフトウェアの準備
 
-1. デバイスツリーファイル **app.overlay** を編集し、SD カードの読み書き用に SPI プロトコルの設定を追加します。
+1. デバイスツリーファイル **app.overlay** を変更し、SDカードの読み書き用のSPIプロトコル設定を追加します。
 
 ```dts
 
@@ -316,7 +316,7 @@ int main(void)
 };
 ```
 
-2. **prj.conf** で SPI のソフトウェア設定を有効にします。
+2. **prj.conf** でSPIのソフトウェア設定を有効にします。
 
 ```prj
 CONFIG_DISK_ACCESS=y
@@ -352,7 +352,7 @@ CONFIG_SHELL_STACK_SIZE=16000
 CONFIG_FILE_SYSTEM_SHELL=y
 ```
 
-3. **main.c** に SD カードへデータを書き込むロジックを追加します。コードがかなり長いため、リポジトリ内のサンプルコードを参照することをおすすめします。
+3. **main.c** にSDカードへデータを書き込む処理を追加します。コードはかなり長いため、リポジトリ内のサンプルコードを参照することをお勧めします。
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/blob/main/examples/seeed-xiao-nrf54lm20a/zephyr-expansion-base-for-xiao/sd_card/src/main.c" target="_blank" rel="noopener noreferrer">
@@ -362,32 +362,32 @@ CONFIG_FILE_SYSTEM_SHELL=y
 
 ### 結果
 
-1. MicroSD カードを XIAO 用 Expansion Board のカードスロットに挿入します。デバイスの電源を入れ、シリアルモニタを開きます。システムは SD カードの容量を読み取り、マウント機能をテストした後、ファイルを書き込みます。
+1. MicroSDカードを Expansion Board for XIAO のカードスロットに挿入します。デバイスの電源を入れ、シリアルモニターを開きます。システムはSDカードの容量を読み取り、マウント機能をテストしてから、ファイルを書き込みます。
 
-- `some` という名前の新しいフォルダを作成
-- `some.dat` という名前の新しいファイルを作成
-- `test.txt` という名前の新しいファイルを作成し、その中に内容を書き込む
+- `some` という名前の新しいフォルダーを作成します
+- `some.dat` という名前の新しいファイルを作成します
+- `test.txt` という名前の新しいファイルを作成し、内容を書き込みます
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/epaper_4.png" style={{width:600, height:'auto'}}/></div>
 <br/>
 
-2. カードリーダーを使って SD カードにアクセスすると、作成された 3 つのファイルが中身とともに存在することが確認できます。
+2. カードリーダーを使ってSDカードにアクセスすると、作成された3つのファイルとその内容を確認できます。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/epaper_5.png" style={{width:600, height:'auto'}}/></div>
 <br/>
 
-3. TXT ファイルを開きます。その内容は `XIAO nRF54LM20A SD Card Test` となっており、SD カードへの書き込みが正常に行われたことを確認できます。
+3. TXTファイルを開きます。内容は `XIAO nRF54LM20A SD Card Test` であり、SDカードへの書き込みが成功したことを確認できます。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/epaper_6_1.png" style={{width:600, height:'auto'}}/></div>
 <br/>
 
 ## まとめ
 
-ここまでのサンプルにより、XIAO nRF54LM20A 上で ePaper ディスプレイと MicroSD カードを使用する方法を十分に理解できたはずです。ぜひオープンソースコミュニティであなたのアイデアを共有してください。
+以上の例を通じて、XIAO nRF54LM20A での電子ペーパーディスプレイとMicroSDカードの使い方を十分に理解できたはずです。ぜひオープンソースコミュニティでアイデアを共有してください。
 
-## 技術サポート & 製品ディスカッション
+## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。私たちは、製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートを提供しています。お好みやニーズに応じて選べる、複数のコミュニケーションチャネルをご用意しています。
+弊社製品をお選びいただきありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数の連絡手段をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

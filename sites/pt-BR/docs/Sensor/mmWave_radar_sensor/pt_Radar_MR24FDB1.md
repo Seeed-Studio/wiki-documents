@@ -1,8 +1,8 @@
 ---
-description: Detecção de Quedas Humanas por mmWave de 24GHz
-title: Detecção de Quedas Humanas por mmWave de 24GHz
+description: "Módulo de radar UART mmWave Doppler Infineon MR24FDB1 de 24 GHz para detecção de quedas de pessoas e alertas de movimento com preservação da privacidade."
+title: Detecção de quedas de pessoas com mmWave de 24 GHz
 keywords:
-  - mmWave_radar_sensor
+  - sensor_de_radar_mmWave
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR24FDB1
 sku: 101990884
@@ -10,7 +10,7 @@ last_update:
   date: 1/12/2023
   author: jianjing Huang
 createdAt: '2023-01-12'
-updatedAt: '2026-03-20'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/Radar_MR24FDB1/
 ---
 

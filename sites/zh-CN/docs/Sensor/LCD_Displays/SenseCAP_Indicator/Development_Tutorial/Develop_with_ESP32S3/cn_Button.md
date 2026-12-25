@@ -1,5 +1,5 @@
 ---
-description: 按钮
+description: "在 SenseCAP Indicator ESP32-S3 MCU 上使用 ESP-IDF 处理硬件顶部按钮的按下、长按以及休眠/唤醒回调事件。"
 title: 按钮
 keywords:
   - SenseCAP Indicator ESP32 开发教程
@@ -9,7 +9,7 @@ last_update:
   date: 5/23/2023
   author: Thomas
 createdAt: '2023-05-17'
-updatedAt: '2025-09-04'
+updatedAt: '2023-12-21'
 url: https://wiki.seeedstudio.com/cn/SenseCAP_Indicator_ESP32_Button/
 ---
 # **按钮**

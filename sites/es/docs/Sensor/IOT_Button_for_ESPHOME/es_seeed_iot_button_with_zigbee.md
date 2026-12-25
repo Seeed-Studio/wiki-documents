@@ -1,5 +1,5 @@
 ---
-description: Conecta el Seeed Studio IoT Button a Home Assistant mediante Zigbee
+description: "Flashea el firmware Zigbee en el Seeed Studio IoT Button con ESP32-C6 y vincúlalo con Home Assistant mediante ZHA o Zigbee2MQTT."
 title: Conecta el Seeed Studio IoT Button a Home Assistant mediante Zigbee
 keywords:
   - Zigbee
@@ -13,7 +13,7 @@ last_update:
   date: 03/14/2025
   author: Citric
 createdAt: '2025-03-14'
-updatedAt: '2026-01-07'
+updatedAt: '2026-11-14'
 url: https://wiki.seeedstudio.com/es/seeed_iot_button_with_zigbee/
 ---
 

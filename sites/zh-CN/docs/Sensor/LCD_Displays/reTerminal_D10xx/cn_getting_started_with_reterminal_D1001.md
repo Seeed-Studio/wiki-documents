@@ -1,5 +1,5 @@
 ---
-description: 本文将指导您快速上手 reTerminal D1001。
+description: "reTerminal D1001 多媒体终端搭载 ESP32-P4（32 MB PSRAM/Flash）和 ESP32-C6 SDIO Wi-Fi 6/BLE，配备 8 英寸 800x1280 MIPI-DSI 触摸屏、SC2356 摄像头以及 ES8311/ES7210 音频。"
 title: reTerminal D1001 入门指南
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp
 slug: /getting_started_with_reterminal_d1001
@@ -9,7 +9,7 @@ last_update:
   date: 7/17/2026
   author: Jackson.Li
 createdAt: '2026-03-06'
-updatedAt: '2026-07-17'
+updatedAt: '2026-12-18'
 url: https://wiki.seeedstudio.com/cn/getting_started_with_reterminal_d1001/
 ---
 

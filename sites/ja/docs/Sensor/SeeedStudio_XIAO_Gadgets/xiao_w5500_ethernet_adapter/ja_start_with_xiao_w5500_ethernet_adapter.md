@@ -1,8 +1,8 @@
 ---
-description: XIAO W5500 Ethernet Adapter 入門ガイド
-title: XIAO W5500 Ethernet Adapter 入門ガイド
+description: "XIAO ESP32-S3 Plus、W5500 SPI Ethernet コントローラー、絶縁型 IEEE 802.3af 5 V 電源モジュールを組み合わせた、コンパクトな PoE 有線 Ethernet 開発デバイス。"
+title: XIAO W5500 Ethernet Adapter 入門
 keywords:
-  - ethernet
+  - イーサネット
   - w5500
 image: https://files.seeedstudio.com/wiki/xiao_w5500_poe/0.webp
 sidebar_position: 9
@@ -12,7 +12,7 @@ last_update:
   date: 10/13/2026
   author: Citric
 createdAt: '2025-06-10'
-updatedAt: '2026-08-03'
+updatedAt: '2026-10-13'
 url: https://wiki.seeedstudio.com/ja/xiao_w5500_ethernet_adapter/
 ---
 

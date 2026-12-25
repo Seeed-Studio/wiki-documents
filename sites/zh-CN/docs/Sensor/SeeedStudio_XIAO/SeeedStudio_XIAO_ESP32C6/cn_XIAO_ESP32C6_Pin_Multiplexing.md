@@ -1,10 +1,10 @@
 ---
-description: 使用 Seeed Studio XIAO ESP32C6 进行引脚复用。
-title: 使用 Seeed Studio XIAO ESP32C6 进行引脚复用
+description: "XIAO ESP32C6（ESP32-C6 RISC-V）的引脚复用和 Arduino 指南，涵盖 D6/D7 上的硬件 UART0、数字 I/O、7 个 ADC 通道、PWM、I2C 和 SPI。"
+title: Seeed Studio XIAO ESP32C6 引脚复用
 keywords:
   - esp32c6
   - xiao
-  - pin multiple
+  - 引脚复用
 image: https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32C6/img/xiaoc6.jpg
 slug: /xiao_pin_multiplexing_esp32c6
 sidebar_position: 2
@@ -12,7 +12,7 @@ last_update:
   date: 04/10/2024
   author: Spencer
 createdAt: '2024-04-11'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/xiao_pin_multiplexing_esp32c6/
 ---
 

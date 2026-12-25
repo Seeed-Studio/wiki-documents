@@ -1,7 +1,7 @@
 ---
-title: Uso de BLE do Seeed Studio XIAO nRF54L15 Sense
+title: Uso de BLE no Seeed Studio XIAO nRF54L15 Sense
 description: |
-  Guia completo para uso de Bluetooth Low Energy (BLE) com XIAO nRF54L15 Sense, incluindo advertising, conexões, serviços GATT e otimização de energia.
+  Guia completo para usar Bluetooth Low Energy (BLE) com o XIAO nRF54L15 Sense, incluindo anúncios, conexões, serviços GATT e otimização de energia.
 image: https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/1-101991422-XIAO-nRF54L15-Sense.webp
 slug: /xiao_nrf54l15_sense_bluetooth_usage
 keywords:
@@ -15,45 +15,45 @@ last_update:
   author: Jason
 sidebar_position: 3
 createdAt: '2025-07-28'
-updatedAt: '2026-03-12'
+updatedAt: '2025-09-15'
 url: https://wiki.seeedstudio.com/pt-br/xiao_nrf54l15_sense_bluetooth_usage/
 ---
 
-O código de exemplo a seguir foi desenvolvido para PlatformIO, mas também é compatível com o nRF Connect SDK.
+O código de exemplo a seguir foi desenvolvido para o PlatformIO, mas também é compatível com o nRF Connect SDK.
 
 :::tip
-Baseado no VS Code, se você quiser usar o caso a seguir no nRF Connect SDK, consulte a conexão fornecida, adicione o arquivo app.overlay e modifique o conteúdo em prj.conf
+No VS Code, se quiser usar o exemplo a seguir no nRF Connect SDK, consulte o link fornecido, adicione o arquivo app.overlay e modifique o conteúdo de prj.conf
 
-[XIAO nRF54L15 Adicionar arquivo overlay e modificar o arquivo conf](https://wiki.seeedstudio.com/pt-br/xiao_nrf54l15_sense_getting_started/#/add-overlay-and-modify-the-conf-file/).
+[XIAO nRF54L15: adicionar arquivo de sobreposição e modificar arquivo de configuração](https://wiki.seeedstudio.com/pt-br/xiao_nrf54l15_sense_getting_started/#/adicionar-sobreposição-e-modificar-o-arquivo-de-configuração/).
 
 :::
 
 ## Observador BLE
 
-Uma aplicação simples que demonstra a funcionalidade do papel de Observador Bluetooth Low Energy. A aplicação irá periodicamente varrer dispositivos próximos. Se algum for encontrado, imprime o endereço do dispositivo, o valor RSSI, o tipo de Advertising e o comprimento dos dados de Advertising no console.
+Um aplicativo simples que demonstra a funcionalidade da função de observador Bluetooth Low Energy. O aplicativo procura periodicamente dispositivos próximos. Se encontrar algum, imprime no console o endereço do dispositivo, o valor de RSSI, o tipo de anúncio e o tamanho dos dados do anúncio.
 
-Se o controlador Bluetooth Low Energy utilizado suportar Varredura Estendida, você pode habilitar `CONFIG_BT_EXT_ADV` no arquivo de configuração do projeto `prj.conf`. Consulte o arquivo de configuração do projeto para mais detalhes.
+Se o controlador Bluetooth Low Energy utilizado oferecer suporte à varredura estendida, você poderá habilitar `CONFIG_BT_EXT_ADV` no arquivo de configuração do projeto `prj.conf`. Consulte o arquivo de configuração do projeto para obter mais detalhes.
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/obersever.png" alt="XIAO nRF54L15 Observer" style={{width:900, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
-    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>Resultado da Varredura</em></p>
+    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>Resultado da varredura</em></p>
 </div>
 
-### Adicionar Placa XIAO nRF54L15
+### Adicionar a placa XIAO nRF54L15
 
-Para adicionar a placa XIAO nRF54L15(Sense) ao NCS (nRF Connect SDK), você pode consultar o guia ["Primeiros Passos"](https://wiki.seeedstudio.com/pt-br/xiao_nrf54l15_sense_getting_started/) na Wiki da Seeed Studio. Este guia fornecerá instruções detalhadas sobre o processo.
+Para adicionar a placa XIAO nRF54L15(Sense) ao NCS (nRF Connect SDK), consulte o guia ["Primeiros passos"](https://wiki.seeedstudio.com/pt-br/xiao_nrf54l15_sense_getting_started/) na Wiki da Seeed Studio. Esse guia fornece instruções detalhadas sobre o processo.
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/nrf" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Baixar as Bibliotecas</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><span><font color={'FFFFFF'} size={"4"}> Baixar as bibliotecas</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
 
-### Código do Observador BLE
+### Código do observador BLE
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/observer" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Baixar as Bibliotecas</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><span><font color={'FFFFFF'} size={"4"}> Baixar as bibliotecas</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
 
@@ -88,11 +88,11 @@ int main(void)
 
 - `main.c:` Inicializa o subsistema Bluetooth e inicia a demonstração do observador.
 
-- `bt_enable(NULL):` Inicializa o Subsistema Bluetooth.
+- `bt_enable(NULL):` Inicializa o subsistema Bluetooth.
 
 - `observer_start():` Chama a função que inicia o observador.
 
-- `printk("Exiting %s thread.\n", __func__):` Imprime uma mensagem quando a função principal está encerrando.
+- `printk("Exiting %s thread.\n", __func__):` Imprime uma mensagem quando a função principal está sendo encerrada.
 
 :::
 
@@ -208,46 +208,46 @@ int observer_start(void)
 
 :::note
 
-- `device_found:` Função de callback chamada quando um dispositivo é encontrado durante uma varredura. Imprime o endereço do dispositivo, RSSI, tipo e comprimento dos dados AD.
+- `device_found:` Função de retorno chamada quando um dispositivo é encontrado durante uma varredura. Ela imprime o endereço, o RSSI, o tipo e o tamanho dos dados de anúncio do dispositivo.
 
-- `scan_recv:` Função de callback para advertising estendido que imprime informações detalhadas sobre o pacote de advertisement recebido, incluindo o endereço do dispositivo, potência Tx, RSSI e dados de advertisement.
+- `scan_recv:` Função de retorno para anúncios estendidos que imprime informações detalhadas sobre o pacote de anúncio recebido, incluindo o endereço do dispositivo, a potência de transmissão, o RSSI e os dados do anúncio.
 
-- `data_cb:` Função de callback usada por bt_data_parse para extrair o nome do dispositivo dos dados de advertisement. Trata tanto nomes abreviados quanto completos.
+- `data_cb:` Função de retorno usada por bt_data_parse para extrair o nome do dispositivo dos dados do anúncio. Ela processa nomes abreviados e completos.
 
-- `phy2str:` Função auxiliar que converte o valor PHY (Camada Física) em uma string legível por humanos (ex.: "LE 1M", "LE 2M", etc.).
+- `phy2str:` Função auxiliar que converte o valor de PHY (camada física) em uma cadeia de caracteres legível por humanos (por exemplo, "LE 1M", "LE 2M" etc.).
 
-- `observer_start:` A função principal para iniciar o observador. Define os parâmetros de varredura e inicia o processo de varredura.
+- `observer_start:` A função principal para iniciar o observador. Ela define os parâmetros de varredura e inicia o processo de varredura.
 
-- `bt_le_scan_start:` Função que inicia a varredura BLE com os parâmetros especificados e uma função de callback para quando dispositivos são encontrados.
+- `bt_le_scan_start:` Função que inicia a varredura BLE com os parâmetros especificados e uma função de retorno para quando dispositivos forem encontrados.
 
 :::
 
-## Advertising BLE
+## Anúncios BLE
 
-Este tutorial de advertising Bluetooth é baseado no código [de exemplo](https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/lessons/lesson-2-bluetooth-le-advertising/topic/blefund-lesson-2-exercise-1/) oficial modificado para rodar no Nordic Connect SDK. Com nossa placa de desenvolvimento combinada com a documentação oficial, você pode se aprofundar em mais [aplicações](https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/) Bluetooth.
+Este tutorial de anúncios Bluetooth é baseado no código de [exemplo](https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/lessons/lesson-2-bluetooth-le-advertising/topic/blefund-lesson-2-exercise-1/) oficial, modificado para ser executado no Nordic Connect SDK. Com nossa placa de desenvolvimento e a documentação oficial, você pode explorar mais [aplicações](https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/) Bluetooth.
 
-Enquanto o telefone não estiver conectado ao XIAO nRF54L15, o indicador integrado permanecerá aceso permanentemente. Assim que o telefone for conectado com sucesso, o indicador começará a piscar para indicar que uma conexão foi estabelecida.
+Enquanto o celular não estiver conectado ao XIAO nRF54L15, o indicador integrado permanecerá aceso continuamente. Quando o celular for conectado com sucesso, o indicador começará a piscar para indicar que uma conexão foi estabelecida.
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/BLE.gif" alt="XIAO nRF54L15 Ultra-low Power Consumption in System Off Mode" style={{width:900, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
-    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>Conexão do Celular com o XIAO nRF54L15</em></p>
+    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>Conexão do celular ao XIAO nRF54L15</em></p>
 </div>
 
-### Instalação de Software para Advertising BLE
+### Instalação do software para anúncios BLE
 
-Para este exemplo, você precisará baixar o [aplicativo](https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-mobile) oficial de teste Bluetooth, nRF Connect, em seu celular.
+Para este exemplo, você precisará baixar no celular o [aplicativo](https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-mobile) oficial de testes Bluetooth, nRF Connect.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nrfconnect_app.png" style={{width:600, height:'auto'}}/></div>
 
-Depois de gravar o programa na sua placa XIAO nRF54L15 Sense, você pode abrir a página principal do aplicativo nRF Connect para interagir com ela.
+Depois de gravar o programa na placa XIAO nRF54L15 Sense, você pode abrir a página principal do aplicativo nRF Connect para interagir com ela.
 
-- Passo 1 . No aplicativo nRF Connect, clique no botão de varredura no canto superior direito para iniciar a busca por dispositivos Bluetooth.
+- Etapa 1. No aplicativo nRF Connect, clique no botão de busca no canto superior direito para começar a procurar dispositivos Bluetooth.
 
-- Passo 2 . Em seguida, insira o nome do seu dispositivo XIAO nRF54L15 Sense no campo "Name". Isso ajudará você a filtrar e localizar rapidamente o seu dispositivo.
+- Etapa 2. Em seguida, insira o nome do dispositivo XIAO nRF54L15 Sense no campo "Name". Isso ajudará você a filtrar e localizar rapidamente seu dispositivo.
 
-- Passo 3 . Na área de resultados da varredura, encontre o seu dispositivo XIAO nRF54L15 Sense e clique no botão "Connect" ao lado dele.
+- Etapa 3. Na área de resultados da busca, encontre seu dispositivo XIAO nRF54L15 Sense e clique no botão "Connect" ao lado dele.
 
-Após a conexão bem-sucedida, você será direcionado à página de detalhes do dispositivo. Nessa página, você pode observar a distribuição da intensidade do sinal Bluetooth (RSSI) ao longo de diferentes períodos de tempo, o que ajuda a entender a estabilidade da conexão do dispositivo.
+Após a conexão bem-sucedida, você será direcionado à página de detalhes do dispositivo. Nessa página, é possível observar a distribuição da intensidade do sinal Bluetooth (RSSI) em diferentes períodos, o que ajuda a entender a estabilidade da conexão do dispositivo.
 
 <div class="table-center">
  <table align="center">
@@ -258,17 +258,17 @@ Após a conexão bem-sucedida, você será direcionado à página de detalhes do
  </table>
 </div>
 
-### Adicionar a Placa XIAO nRF54L15
+### Adicionar a placa XIAO nRF54L15
 
-Para adicionar a placa XIAO nRF54L15(Sense) ao NCS (nRF Connect SDK), você pode consultar o guia ["Primeiros Passos"](https://wiki.seeedstudio.com/pt-br/xiao_nrf54l15_sense_getting_started/) na Wiki da Seeed Studio. Este guia fornecerá instruções detalhadas sobre o processo.
+Para adicionar a placa XIAO nRF54L15(Sense) ao NCS (nRF Connect SDK), consulte o guia ["Primeiros passos"](https://wiki.seeedstudio.com/pt-br/xiao_nrf54l15_sense_getting_started/) na Wiki da Seeed Studio. Esse guia fornece instruções detalhadas sobre o processo.
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/nrf" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Baixar as Bibliotecas</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><span><font color={'FFFFFF'} size={"4"}> Baixar as bibliotecas</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
 
-### Código de Advertising BLE
+### Código de anúncio BLE
 
 ```c
 #include <zephyr/kernel.h>
@@ -380,64 +380,64 @@ int main(void)
 
 :::note
 
-- `ad:` Define os dados de advertising, incluindo os flags para modo geral detectável e sem suporte a BR/EDR, além do nome completo do dispositivo.
+- `ad:` Define os dados de anúncio, incluindo os sinalizadores de descoberta geral e ausência de suporte a BR/EDR, além do nome completo do dispositivo.
 
-- `sd:` Define os dados de resposta de varredura, que contêm um URI (Identificador Uniforme de Recursos).
+- `sd:` Define os dados de resposta à busca, que contêm um URI (Identificador Uniforme de Recursos).
 
-- `connected:` Esta função de callback é executada quando um dispositivo Bluetooth se conecta com sucesso. Ela define o flag device_connected como verdadeiro.
+- `connected:` Esta função de retorno é executada quando um dispositivo Bluetooth se conecta com sucesso. Ela define o sinalizador device_connected como verdadeiro.
 
-- `disconnected:` Esta função de callback é executada quando um dispositivo Bluetooth se desconecta. Ela define o flag device_connected como falso e reinicia o advertising para permitir novas conexões.
+- `disconnected:` Esta função de retorno é executada quando um dispositivo Bluetooth se desconecta. Ela define o sinalizador device_connected como falso e reinicia o anúncio para permitir novas conexões.
 
-- `conn_callbacks:` Uma estrutura que define os callbacks de conexão, atribuindo as funções connected e disconnected aos seus respectivos eventos.
+- `conn_callbacks:` Uma estrutura que define as funções de retorno de conexão, atribuindo as funções connected e disconnected aos respectivos eventos.
 
 - `main:` A função principal do programa.
 
 - `gpio_is_ready_dt:` Verifica se o dispositivo GPIO do LED está pronto.
 
-- `gpio_pin_configure_dt:` Configura o pino do LED como saída, inicialmente definido como inativo.
+- `gpio_pin_configure_dt:` Configura o pino do LED como saída, inicialmente definida como inativa.
 
 - `bt_enable(NULL):` Inicializa o subsistema Bluetooth.
 
-- `bt_le_adv_start:` Inicia o advertising Bluetooth. Este código inicia o advertising conectável usando os dados ad e sd.
+- `bt_le_adv_start:` Inicia o anúncio Bluetooth. Este código inicia um anúncio que permite conexões usando os dados ad e sd.
 
-- `while (1):` Um loop infinito que controla o comportamento do LED com base no status da conexão.
+- `while (1):` Um laço infinito que controla o comportamento do LED com base no estado da conexão.
 
 - `gpio_pin_toggle_dt:` Alterna o LED entre ligado e desligado.
 
-- `k_sleep:` Coloca a thread em suspensão por um período de tempo especificado.
+- `k_sleep:` Coloca a thread em espera por um período especificado.
 
-- `device_connected:` Um flag booleano que rastreia o status da conexão. O LED pisca em intervalos de 500ms quando um dispositivo está conectado. Quando nenhum dispositivo está conectado, o LED é apagado e o programa dorme por 1000ms.
+- `device_connected:` Um sinalizador booleano que acompanha o estado da conexão. O LED pisca em intervalos de 500 ms quando um dispositivo está conectado. Quando não há um dispositivo conectado, o LED é desligado e o programa entra em espera por 1000 ms.
 
 - `LOG_INF, LOG_ERR:` Funções para registrar informações e erros.
 
 :::
 
-## BLE Central/GATT Write
+## Central BLE/Gravação GATT
 
-Juntos, esses arquivos de código implementam um dispositivo Central de Bluetooth Low Energy (BLE). O Central varre continuamente periféricos Bluetooth próximos e estabelece automaticamente uma conexão ao encontrar um dispositivo específico (RSSI maior que -50). Uma vez estabelecida a conexão, ele realiza uma troca de MTU (Maximum Transmission Unit) via GATT (Generic Attribute Profile) para otimizar a eficiência da transferência de dados.
+Juntos, esses arquivos de código implementam um dispositivo central Bluetooth Low Energy (BLE). O dispositivo central procura continuamente periféricos Bluetooth próximos e estabelece uma conexão automaticamente quando encontra um dispositivo específico (RSSI maior que -50). Após estabelecer a conexão, ele realiza uma troca de MTU (Unidade Máxima de Transmissão) do GATT (Perfil de Atributos Genérico) para otimizar a eficiência da transferência de dados.
 
-A função principal do programa é enviar continuamente comandos GATT Write Without Response ao periférico conectado. Isso é frequentemente usado para testes de desempenho, por exemplo, para medir a taxa de transferência de dados ou a taxa de escrita de uma conexão Bluetooth.
+A função principal do programa é enviar continuamente comandos de gravação GATT sem resposta ao periférico conectado. Isso é frequentemente usado em testes de desempenho, por exemplo, para medir a taxa de transferência de dados ou a taxa de gravação de uma conexão Bluetooth.
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/gatt.png" alt="XIAO nRF54L15 gatt" style={{width:900, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
-    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>Resultado do gatt</em></p>
+    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>Resultado GATT</em></p>
 </div>
 
-### Adicionar a Placa XIAO nRF54L15
+### Adicionar a placa XIAO nRF54L15
 
-Para adicionar a placa XIAO nRF54L15(Sense) ao NCS (nRF Connect SDK), você pode consultar o guia ["Primeiros Passos"](https://wiki.seeedstudio.com/pt-br/xiao_nrf54l15_sense_getting_started/) na Wiki da Seeed Studio. Este guia fornecerá instruções detalhadas sobre o processo.
+Para adicionar a placa XIAO nRF54L15(Sense) ao NCS (nRF Connect SDK), consulte o guia ["Primeiros passos"](https://wiki.seeedstudio.com/pt-br/xiao_nrf54l15_sense_getting_started/) na Wiki da Seeed Studio. Esse guia fornece instruções detalhadas sobre o processo.
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/nrf" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Baixar as Bibliotecas</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><span><font color={'FFFFFF'} size={"4"}> Baixar as bibliotecas</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
 
-### Código BLE Central/GATT
+### Código da central BLE/GATT
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/central_gatt_write" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Baixar as Bibliotecas</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><span><font color={'FFFFFF'} size={"4"}> Baixar as bibliotecas</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
 
@@ -600,15 +600,15 @@ uint32_t central_gatt_write(uint32_t count)
 
 :::note
 
-- `device_found:` Função de callback acionada quando um novo dispositivo é encontrado durante uma varredura. Ela imprime informações sobre o dispositivo encontrado e tenta se conectar a dispositivos que sejam conectáveis e estejam próximos (RSSI maior que -50). Ela interrompe o processo de varredura antes de criar uma conexão.
+- `device_found:` Função de retorno acionada quando um novo dispositivo é encontrado durante uma varredura. Ela exibe informações sobre o dispositivo encontrado e tenta se conectar a dispositivos que aceitam conexões e estão próximos (RSSI maior que -50). Ela interrompe a varredura antes de estabelecer uma conexão.
 
-- `start_scan:` Função que inicia uma varredura BLE ativa com `device_found` como callback para dispositivos encontrados.
+- `start_scan:` Função que inicia uma varredura BLE ativa com `device_found` como função de retorno para os dispositivos encontrados.
 
-- `mtu_updated:` Função de callback para atualizações de MTU do GATT que imprime os novos tamanhos de MTU de TX e RX.
+- `mtu_updated:` Função de retorno para atualizações da MTU GATT que exibe os novos tamanhos de MTU de TX e RX.
 
-- `gatt_callbacks:` Uma estrutura que registra a função` mtu_updated `como callback para eventos GATT.
+- `gatt_callbacks:` Uma estrutura que registra a função ` mtu_updated ` como função de retorno para eventos GATT.
 
-- `central_gatt_write:` A função principal da aplicação do dispositivo central. Ela inicializa o subsistema Bluetooth, registra os callbacks GATT e inicia a varredura por dispositivos. Em seguida, entra em um loop, onde aguarda uma conexão e chama repetidamente write_cmd para realizar escritas GATT. O loop pode ser configurado para executar um número específico de vezes ou indefinidamente.
+- `central_gatt_write:` A função principal do aplicativo do dispositivo central. Ela inicializa o subsistema Bluetooth, registra as funções de retorno GATT e inicia a varredura de dispositivos. Em seguida, entra em um laço no qual aguarda uma conexão e chama repetidamente write_cmd para realizar escritas GATT. O laço pode ser configurado para executar um número específico de vezes ou indefinidamente.
 
 :::
 
@@ -851,29 +851,29 @@ int write_cmd(struct bt_conn *conn)
 
 :::note
 
-- `write_cmd_cb:` Uma função de callback para bt_gatt_write_without_response_cb. Ela calcula e imprime a contagem de escritas, o comprimento e a taxa de dados em bits por segundo (bps). Ela redefine essas métricas se o tempo desde o último dado recebido exceder um segundo.
+- `write_cmd_cb:` Uma função de retorno para bt_gatt_write_without_response_cb. Ela calcula e exibe a contagem de escritas, o comprimento e a taxa de dados em bits por segundo (bps). Ela redefine essas métricas se o tempo desde o recebimento dos últimos dados ultrapassar um segundo.
 
-- `mtu_exchange_cb:` Uma função de callback chamada após um procedimento de troca de MTU (Unidade Máxima de Transmissão). Ela imprime se a troca foi bem-sucedida ou falhou e exibe o novo tamanho do MTU.
+- `mtu_exchange_cb:` Uma função de retorno chamada após um procedimento de troca de MTU (unidade máxima de transmissão). Ela informa se a troca foi bem-sucedida ou falhou e exibe o novo tamanho da MTU.
 
-- `mtu_exchange:`Inicia um procedimento de troca de MTU. Primeiro imprime o MTU atual e, em seguida, tenta trocá-lo, usando mtu_exchange_cb como callback.
+- `mtu_exchange:`Inicia um procedimento de troca de MTU. Primeiro, exibe a MTU atual e, em seguida, tenta trocá-la, usando mtu_exchange_cb como função de retorno.
 
-- `connected:`Uma função de callback executada quando uma conexão é estabelecida. Imprime o endereço do dispositivo conectado e sua função. Em seguida, armazena uma referência à conexão e inicia uma troca de MTU. Se a segurança estiver habilitada, tenta definir o nível de segurança.
+- `connected:`Uma função de retorno executada quando uma conexão é estabelecida. Ela exibe o endereço do dispositivo conectado e sua função. Em seguida, armazena uma referência à conexão e inicia uma troca de MTU. Se a segurança estiver habilitada, tenta definir o nível de segurança.
 
-- `disconnected:`Uma função de callback executada quando uma conexão é encerrada. Imprime o endereço do dispositivo desconectado, sua função e o motivo da desconexão. Limpa a referência de conexão e, se o dispositivo era um central, reinicia a varredura.
+- `disconnected:`Uma função de retorno executada quando uma conexão é encerrada. Ela exibe o endereço do dispositivo desconectado, sua função e o motivo da desconexão. Ela limpa a referência à conexão e, se o dispositivo era central, reinicia a varredura.
 
-- `le_param_req:` Uma função de callback para lidar com solicitações de atualização de parâmetros de conexão LE do periférico. Imprime os parâmetros solicitados (intervalo, latência e tempo limite).
+- `le_param_req:` Uma função de retorno para lidar com solicitações de atualização dos parâmetros de conexão LE enviadas pelo dispositivo periférico. Ela exibe os parâmetros solicitados (intervalo, latência e tempo limite).
 
-- `le_param_updated:` Uma função de callback chamada quando os parâmetros de conexão são atualizados com sucesso. Imprime os novos valores de intervalo, latência e tempo limite.
+- `le_param_updated:` Uma função de retorno chamada quando os parâmetros de conexão são atualizados com sucesso. Ela exibe os novos valores de intervalo, latência e tempo limite.
 
-- `security_changed:`Uma função de callback chamada quando o nível de segurança de uma conexão é alterado.
+- `security_changed:`Uma função de retorno chamada quando o nível de segurança de uma conexão é alterado.
 
-- `write_cmd:` Uma função que prepara e envia um comando de escrita GATT sem resposta. Determina o comprimento máximo dos dados com base no MTU atual e envia os dados para o handle 0x0001. Usa write_cmd_cb como callback.
+- `write_cmd:` Uma função que prepara e envia um comando de gravação GATT sem resposta. Ela determina o comprimento máximo dos dados com base na MTU atual e envia os dados para o identificador 0x0001. Ela usa write_cmd_cb como função de retorno.
 
 :::
 
-## Suporte Técnico e Discussão de Produtos
+## Suporte técnico e discussão sobre produtos
 
-Obrigado por escolher nossos produtos! Estamos aqui para fornecer diferentes tipos de suporte para garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+Obrigado por escolher nossos produtos! Estamos aqui para oferecer diferentes tipos de suporte e garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

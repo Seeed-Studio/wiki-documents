@@ -1,5 +1,5 @@
 ---
-description: Grove 入门级传感器指南
+description: "Seeed Studio Grove 环境、气体、光线、运动、生物识别、距离和 AI 传感器模块选型指南，这些模块均采用标准化 4 针连接器。"
 title: Grove 入门级传感器指南
 keywords:
   - Grove

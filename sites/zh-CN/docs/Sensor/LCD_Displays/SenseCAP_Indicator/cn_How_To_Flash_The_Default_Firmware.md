@@ -1,6 +1,6 @@
 ---
-description: 刷写原生固件
-title: 更新和刷写固件
+description: "通过 USB Type-C 使用 esptool 和 UF2 大容量存储，将出厂原生固件烧录并恢复到 SenseCAP Indicator 的 ESP32-S3 和 RP2040 两个 MCU 上。"
+title: 更新和烧录固件
 keywords:
   - SenseCAP Indicator
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -10,8 +10,8 @@ sidebar_position: 3
 last_update:
   date: 11/17/2023
   author: Spencer
-createdAt: '2025-05-30'
-updatedAt: '2025-10-20'
+createdAt: '2023-05-01'
+updatedAt: '2025-10-17'
 url: https://wiki.seeedstudio.com/cn/SenseCAP_Indicator_How_To_Flash_The_Default_Firmware/
 ---
 import Tabs from '@theme/Tabs';

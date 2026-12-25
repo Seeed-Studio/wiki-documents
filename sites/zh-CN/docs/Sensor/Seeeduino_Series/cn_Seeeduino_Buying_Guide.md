@@ -1,6 +1,6 @@
 ---
-description: Seeeduino 购买指南
-title: Seeeduino 购买指南
+description: "Seeeduino 开发板的比较与选购指南，涵盖 MCU 架构、3.3 V/5 V 逻辑电平、板载 Grove 接口和无线接口。"
+title: Seeeduino 选购指南
 keywords:
   - Seeeduino_Series
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -8,8 +8,8 @@ slug: /Seeeduino_Buying_Guide
 last_update:
   date: 1/12/2022
   author: hushuxu
-createdAt: '2025-08-07'
-updatedAt: '2025-08-07'
+createdAt: '2023-01-30'
+updatedAt: '2023-05-26'
 url: https://wiki.seeedstudio.com/cn/Seeeduino_Buying_Guide/
 ---
 

@@ -1,15 +1,15 @@
 ---
-description: Ferramenta de Design de Sistema de Áudio
-title: Ferramenta de Design de Sistema de Áudio
+description: "Projete visualmente grafos de roteamento de áudio DSP para Wio Terminal e ReSpeaker 2-Mics HAT usando a ferramenta PJRC Audio System Design Tool."
+title: Ferramenta de Projeto de Sistema de Áudio
 keywords:
-  - Wio_terminal Audio
+  - Áudio Wio_terminal
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Wio-Terminal-Audio-GUI
 last_update:
   date: 1/16/2023
   author: jianjing Huang
 createdAt: '2023-01-16'
-updatedAt: '2026-03-16'
+updatedAt: '2023-03-06'
 url: https://wiki.seeedstudio.com/pt-br/Wio-Terminal-Audio-GUI/
 ---
 

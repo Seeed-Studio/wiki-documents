@@ -1,5 +1,5 @@
 ---
-description: Este artículo explica cómo controlar el micrófono I2S en reTerminal D1001 e implementar un bucle de grabación de 10 segundos y reproducción de 10 segundos con el altavoz.
+description: "Captura audio PCM de dos micrófonos mediante el ADC ES7210 y crea un bucle de grabación y reproducción con ESP-IDF usando la ruta de altavoz ES8311 en reTerminal D1001."
 sku: 100058144
 title: Control del micrófono de reTerminal D1001
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp

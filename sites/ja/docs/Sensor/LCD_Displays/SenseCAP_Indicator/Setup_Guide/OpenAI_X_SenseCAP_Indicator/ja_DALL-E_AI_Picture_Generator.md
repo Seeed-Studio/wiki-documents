@@ -1,5 +1,5 @@
 ---
-description: DALL·E AI画像生成器
+description: "OpenAI DALL-E APIを使用して、SenseCAP Indicatorの4インチ（480 × 480）画面にテキストプロンプトからAI画像を生成・表示します。"
 title: DALL·E AI画像生成器
 keywords:
   - Get Started with SenseCAP Indicator

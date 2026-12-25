@@ -1,11 +1,11 @@
 ---
-description: Primeros pasos con XIAO 0.96'' IPS Display (nRF52840).
-title: Primeros pasos con XIAO 0.96'' IPS Display (nRF52840)
+description: "Placa de expansión con pantalla LCD IPS de 0,96 pulgadas y 80x160 para XIAO, equipada con XIAO nRF52840 Plus (BLE 5.0), micrófono PDM, IMU LSM6DS3 de 6 ejes, 2 botones de usuario y carga de batería Li-Po."
+title: Primeros pasos con la pantalla IPS XIAO de 0,96'' (nRF52840)
 sidebar_label: Primeros pasos
 keywords:
   - XIAO
   - nRF52840
-  - Display
+  - Pantalla
   - LCD
   - 0.96
 image: https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/logo_nrf52840.webp

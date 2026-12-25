@@ -1,6 +1,6 @@
 ---
-description: Introdução ao Kit de Sensor de Detecção de Queda mmWave de 60GHz com XIAO ESP32C6 (MR60FDA2)
-title: Introdução ao MR60FDA2
+description: "Kit de sensor de detecção de quedas mmWave FMCW de 60 GHz MR60FDA2, equipado com XIAO ESP32-C6 (Wi-Fi 6/BLE/Zigbee/Thread), sensor de luz BH1750 e LED RGB para Home Assistant."
+title: Primeiros passos com o MR60FDA2
 keywords:
   - mmwave
   - radar

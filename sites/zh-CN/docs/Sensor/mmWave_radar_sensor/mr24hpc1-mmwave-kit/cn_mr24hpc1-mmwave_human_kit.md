@@ -1,9 +1,9 @@
 ---
-description: mmWave 人体检测传感器套件入门指南
-title: mmWave 人体检测传感器套件
+description: "MR24HPC1 24 GHz 毫米波人体检测传感器套件，搭载 XIAO ESP32-C3（Wi-Fi/BLE），板载 Grove 接口，适用于 Home Assistant 和 ESPHome。"
+title: 毫米波人体检测传感器套件
 keywords:
-  - radar
-  - mmwave kit
+  - 雷达
+  - 毫米波套件
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /mmwave_human_detection_kit
 sku: E23010426,110061541,E24121301
@@ -11,7 +11,7 @@ sidebar_position: 0
 last_update:
   date: 08/17/2023
   author: Citric
-createdAt: '2025-08-07'
+createdAt: '2023-08-24'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/mmwave_human_detection_kit/
 ---

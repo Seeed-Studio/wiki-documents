@@ -1,6 +1,6 @@
 ---
-description: Placa de Desenvolvimento SeeedStudio GD32 RISC-V
-title: Placa de Desenvolvimento SeeedStudio GD32 RISC-V
+description: "Placa de desenvolvimento SeeedStudio GD32 RISC-V baseada no GigaDevice GD32VF103VBT6 (RISC-V de 32 bits a 108 MHz, 128 KB de Flash, 32 KB de SRAM), com interface LCD, USB-C e microSD."
+title: Placa de desenvolvimento SeeedStudio GD32 RISC-V
 keywords:
   - Seeeduino
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -10,7 +10,7 @@ last_update:
   date: 1/31/2023
   author: shuxu hu
 createdAt: '2023-02-01'
-updatedAt: '2026-03-13'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/SeeedStudio-GD32-RISC-V-Dev-Board/
 ---
 

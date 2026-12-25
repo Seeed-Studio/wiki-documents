@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Mega
+description: "Placa de desenvolvimento compacta Seeeduino Mega com ATmega2560, que oferece 70 pinos de E/S digital, 16 entradas analógicas, 14 PWM, 4 UARTs e uma chave de nível lógico de 3,3 V/5 V."
 title: Seeeduino Mega
 keywords:
   - Seeeduino
@@ -10,7 +10,7 @@ last_update:
   date: 1/31/2023
   author: shuxu hu
 createdAt: '2023-02-01'
-updatedAt: '2026-03-13'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/Seeeduino_Mega/
 ---
 

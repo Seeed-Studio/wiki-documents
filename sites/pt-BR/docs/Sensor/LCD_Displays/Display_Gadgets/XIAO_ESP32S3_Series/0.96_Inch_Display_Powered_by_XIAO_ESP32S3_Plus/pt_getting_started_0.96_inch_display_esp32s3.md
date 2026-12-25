@@ -1,16 +1,16 @@
 ---
-description: Introdução ao XIAO 0.96'' IPS Display (ESP32-S3).
-title: Introdução ao XIAO 0.96'' IPS Display (ESP32-S3)
+description: "Placa de expansão XIAO com tela LCD IPS de 0,96 polegada e resolução de 80x160, equipada com XIAO ESP32-S3 Plus, microfone PDM, IMU de 6 eixos, 2 botões de usuário, carregamento Li-Po e conectores I2C/I2S."
+title: Primeiros passos com a tela IPS XIAO de 0,96'' (ESP32-S3)
 keywords:
   - XIAO
   - ESP32-S3
-  - Display
+  - Tela
   - LCD
   - 0.96
 image: https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/logo_esp32s3.webp
 slug: /getting_started_0.96_inch_display_esp32s3
 sku: 100037468
-sidebar_label: Introdução
+sidebar_label: Primeiros passos
 sidebar_position: 1
 type: gettingstarted
 last_update:

@@ -1,10 +1,10 @@
 ---
-title: Control de E-Paper y tarjeta MicroSD con XIAO nRF54LM20A
+title: Control de una pantalla de papel electrónico y una tarjeta MicroSD con XIAO nRF54LM20A
 description: ''
 keywords:
   - xiao
   - nrf54lm20a
-  - sdcard
+  - tarjeta SD
 image: https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/XIAO_nRF54LM20A_epaper.webp
 slug: /xiao_nrf54lm20a_with_epaper_and_sdcard
 sku: 100018440
@@ -12,29 +12,29 @@ last_update:
   date: 05/13/2026
   author: Zeller
 createdAt: '2025-05-15'
-updatedAt: '2026-06-12'
+updatedAt: '2026-06-10'
 url: https://wiki.seeedstudio.com/es/xiao_nrf54lm20a_with_epaper_and_sdcard/
 ---
 
-# Control de E-Paper y tarjeta SD con XIAO nRF54LM20A Sense
+# Control de una pantalla de papel electrónico y una tarjeta SD con XIAO nRF54LM20A Sense
 
-El XIAO nRF54LM20A admite el desarrollo con módulos periféricos de la serie XIAO y es totalmente compatible con todo el ecosistema de desarrollo de productos XIAO. Este artículo demuestra su compatibilidad con el ecosistema utilizando como ejemplos el controlador de ePaper y las funciones de lectura/escritura de tarjetas MicroSD de la serie XIAO.
+El XIAO nRF54LM20A permite desarrollar con módulos periféricos de la serie XIAO y es totalmente compatible con todo el ecosistema de desarrollo de los productos XIAO. Este artículo demuestra su compatibilidad con el ecosistema mediante ejemplos del controlador de papel electrónico y las funciones de lectura y escritura de tarjetas MicroSD de la serie XIAO.
 
 :::tip
 
-Este tutorial se desarrolla sobre la base del sistema de compilación PlatformIO y Zephyr RTOS. Si no estás familiarizado con la creación de un proyecto para el XIAO nRF54LM20A en PlatformIO, puedes ir a [Getting Sarted With Seeed Studio XIAO nRF54LM20A](https://wiki.seeedstudio.com/es/xiao_nrf54lm20a_getting_started/).
+Este tutorial se ha desarrollado con el sistema de compilación PlatformIO y Zephyr RTOS. Si no estás familiarizado con la creación de un proyecto para el XIAO nRF54LM20A en PlatformIO, puedes consultar [Primeros pasos con Seeed Studio XIAO nRF54LM20A](https://wiki.seeedstudio.com/es/xiao_nrf54lm20a_getting_started/).
 
 :::
 
-## Preparación de hardware
+## Preparación del hardware
 
-Antes de empezar, prepara un XIAO nRF54LM20A y los periféricos correspondientes.
+Antes de comenzar, prepara un XIAO nRF54LM20A y los periféricos correspondientes.
 
 <table align="center">
  <tr>
    <th>Seeed Studio XIAO nRF54LM20A Sense</th>
-   <th>Placa controladora de ePaper para Seeed Studio XIAO</th>
-   <th>eInk monocromático de 2,13"</th>
+   <th>Placa controladora de papel electrónico para Seeed Studio XIAO</th>
+   <th>Pantalla eInk monocromática de 2,13"</th>
    <th>Placa base de expansión Seeed Studio para XIAO</th>
  </tr>
  <tr>
@@ -67,13 +67,13 @@ Antes de empezar, prepara un XIAO nRF54LM20A y los periféricos correspondientes
  </tr>
 </table>
 
-## Epaer con eInk monocromático de 2,13"
+## Papel electrónico con pantalla eInk monocromática de 2,13"
 
-Esta sección te muestra cómo utilizar la ePaper Breakout Board para controlar la pantalla eInk monocromática de 2,13" y renderizar los gráficos de destino.
+Esta sección muestra cómo utilizar la placa de conexión de papel electrónico para controlar la pantalla eInk monocromática de 2,13" y mostrar los gráficos deseados.
 
-### Preparación de software
+### Preparación del software
 
-1. Modifica el archivo del árbol de dispositivos **app.overlay** y escribe la configuración de hardware para el controlador de pantalla de destino.
+1. Modifica el archivo del árbol de dispositivos **app.overlay** y escribe la configuración de hardware para el controlador de la pantalla.
 
 ```dts
 / {
@@ -117,7 +117,7 @@ Esta sección te muestra cómo utilizar la ePaper Breakout Board para controlar 
 };
 ```
 
-2. Modifica **prj.conf** para habilitar las configuraciones de software.
+2. Modifica **prj.conf** para habilitar las opciones de configuración del software.
 
 ```prj
 CONFIG_MAIN_STACK_SIZE=4096
@@ -272,11 +272,11 @@ int main(void)
 </details>
 
 :::tip
-Si necesitas controlar pantallas de otros tamaños y tipos, visita el siguiente enlace del repositorio.
+Si necesitas controlar pantallas de otros tamaños y tipos, visita el enlace al repositorio que aparece a continuación.
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-epaper" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> platform-seeedboards</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><span><font color={'FFFFFF'} size={"4"}> platform-seeedboards</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-0.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
 
@@ -290,11 +290,11 @@ Después de flashear el programa y encender el dispositivo, el texto `nRF54LM20A
 
 ## Tarjeta SD
 
-Antes de comenzar este ejemplo, además de la Expansion Board Base for XIAO, también necesitas una tarjeta MicroSD formateada como FAT32 con una capacidad no mayor de 32 GB. La ranura de la tarjeta se encuentra en la parte posterior de la Expansion Board Base for XIAO.
+Antes de comenzar este ejemplo, además de la placa base de expansión para XIAO, también necesitas una tarjeta MicroSD formateada en FAT32 con una capacidad máxima de 32 GB. La ranura para tarjetas se encuentra en la parte posterior de la placa base de expansión para XIAO.
 
-### Preparación de software
+### Preparación del software
 
-1. Modifica el archivo del árbol de dispositivos **app.overlay** y añade configuraciones del protocolo SPI para las operaciones de lectura y escritura de la tarjeta SD.
+1. Modifica el archivo de árbol de dispositivos **app.overlay** y añade las configuraciones del protocolo SPI para las operaciones de lectura y escritura de la tarjeta SD.
 
 ```dts
 
@@ -352,7 +352,7 @@ CONFIG_SHELL_STACK_SIZE=16000
 CONFIG_FILE_SYSTEM_SHELL=y
 ```
 
-3. Añade la lógica para escribir datos en la tarjeta SD en **main.c**. Dado que el código es bastante extenso, se recomienda consultar el código de ejemplo en el repositorio.
+3. Añade la lógica para escribir datos en la tarjeta SD en **main.c**. Como el código es bastante extenso, se recomienda consultar el código de ejemplo en el repositorio.
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/blob/main/examples/seeed-xiao-nrf54lm20a/zephyr-expansion-base-for-xiao/sd_card/src/main.c" target="_blank" rel="noopener noreferrer">
@@ -362,32 +362,32 @@ CONFIG_FILE_SYSTEM_SHELL=y
 
 ### Resultado
 
-1. Inserta la tarjeta MicroSD en la ranura de la Expansion Board for XIAO. Enciende el dispositivo y abre el monitor serie. El sistema leerá el tamaño de la tarjeta SD, probará la función de montaje y luego escribirá archivos.
+1. Inserta la tarjeta MicroSD en la ranura para tarjetas de la placa de expansión para XIAO. Enciende el dispositivo y abre el monitor serie. El sistema leerá el tamaño de la tarjeta SD, probará la función de montaje y después escribirá archivos.
 
-- Crea una nueva carpeta llamada `some`
-- Crea un nuevo archivo llamado `some.dat`
-- Crea un nuevo archivo llamado `test.txt` y escribe contenido en él
+- Crea una carpeta nueva llamada `some`
+- Crea un archivo nuevo llamado `some.dat`
+- Crea un archivo nuevo llamado `test.txt` y escribe contenido en él
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/epaper_4.png" style={{width:600, height:'auto'}}/></div>
 <br/>
 
-2. Usa un lector de tarjetas para acceder a la tarjeta SD y encontrarás los tres archivos creados con contenido dentro.
+2. Utiliza un lector de tarjetas para acceder a la tarjeta SD y encontrarás los tres archivos creados con contenido en su interior.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/epaper_5.png" style={{width:600, height:'auto'}}/></div>
 <br/>
 
-3. Abre el archivo TXT. Su contenido es `XIAO nRF54LM20A SD Card Test`, lo que verifica la escritura correcta en la tarjeta SD.
+3. Abre el archivo TXT. Su contenido es `XIAO nRF54LM20A SD Card Test`, lo que confirma que la escritura en la tarjeta SD se realizó correctamente.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/epaper_6_1.png" style={{width:600, height:'auto'}}/></div>
 <br/>
 
 ## Resumen
 
-Con los ejemplos anteriores, ahora deberías tener un buen dominio del uso de la pantalla ePaper y la tarjeta MicroSD en la XIAO nRF54LM20A. No dudes en compartir tus ideas con la comunidad de código abierto.
+Con los ejemplos anteriores, ya deberías comprender bien cómo utilizar la pantalla ePaper y la tarjeta MicroSD en el XIAO nRF54LM20A. No dudes en compartir tus ideas con la comunidad de código abierto.
 
-## Soporte técnico y debate sobre el producto
+## Soporte técnico y debate sobre productos
 
-Gracias por elegir nuestros productos. Estamos aquí para ofrecerte diferentes tipos de soporte y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para adaptarnos a diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diferentes tipos de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
