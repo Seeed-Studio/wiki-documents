@@ -189,7 +189,11 @@ jobs:
             comment += `- \`/translate es\` - 仅翻译到西班牙语\n`;
             comment += `- \`/translate pt\` - 仅翻译到葡萄牙语 (巴西)\n`;
             comment += `- \`/translate zh ja\` - 翻译到中文和日文\n`;
-            comment += `- \`/translate zh es\` - 翻译到中文和西班牙语\n\n`;
+            comment += `- \`/translate zh es\` - 翻译到中文和西班牙语\n`;
+            comment += `- \`/translate all --file <path>\` - 只翻译指定文件到全部语言\n`;
+            comment += `- \`/translate zh ja --file <path>\` - 只翻译指定文件到中文和日文\n`;
+            comment += `- 支持重复 \`--file\` 指定多个文件\n\n`;
+            comment += `指定文件必须属于当前 PR 新增或修改的英文 Markdown/MDX 文档。\n\n`;
             comment += `> 译文将提交到 base 仓库分支 \`auto-translate/pr-<PR号>\` 并打开/复用一个翻译 PR，原 PR 不会被翻译提交污染，也不会阻塞合并。`;
             await github.rest.issues.createComment({ owner, repo, issue_number: pull_number, body: comment });
 
@@ -349,21 +353,48 @@ jobs:
       - name: Parse translation command
         if: steps.check-permissions.outputs.has_permission == 'true'
         id: parse
-        run: |
-          comment="${{ github.event.comment.body }}"
-          echo "🔍 解析翻译命令: $comment"
-          if [[ "$comment" == *"/translate all"* ]]; then
-            languages="zh-CN ja es pt-BR"
-          else
-            languages=""
-            [[ "$comment" == *" zh"* ]] && languages="$languages zh-CN"
-            [[ "$comment" == *" ja"* ]] && languages="$languages ja"
-            [[ "$comment" == *" es"* ]] && languages="$languages es"
-            [[ "$comment" == *" pt"* ]] && languages="$languages pt-BR"
-          fi
-          languages=$(echo $languages | xargs)
-          echo "languages=$languages" >> $GITHUB_OUTPUT
-          echo "🎯 最终翻译语言: $languages"
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { parseTranslationCommand } = require('./_trusted/.github/scripts/translation/translation-command.js');
+            const commentBody = context.payload && context.payload.comment && context.payload.comment.body;
+            const parsed = parseTranslationCommand(commentBody);
+            const fileMode = parsed.files.length > 0;
+            const languages = parsed.languages.join(' ');
+            core.setOutput('languages', languages);
+            core.setOutput('file_mode', fileMode ? 'true' : 'false');
+            core.setOutput('selected_files_json', JSON.stringify(parsed.files));
+            core.setOutput(
+              'doc_changes_file',
+              fileMode ? '/tmp/pr-doc-changes-selected.json' : '/tmp/pr-doc-changes.json'
+            );
+            core.info('解析翻译命令完成');
+            core.info('目标语言: ' + languages);
+            core.info('文件筛选模式: ' + (fileMode ? 'true' : 'false'));
+            if (fileMode) core.info('指定文件: ' + parsed.files.join(', '));
+
+      - name: Filter selected translation files
+        if: steps.check-permissions.outputs.has_permission == 'true' && steps.parse.outputs.file_mode == 'true'
+        uses: actions/github-script@v7
+        env:
+          SELECTED_FILES_JSON: ${{ steps.parse.outputs.selected_files_json }}
+        with:
+          script: |
+            const fs = require('fs');
+            const { filterTranslationManifest } = require('./_trusted/.github/scripts/translation/translation-command.js');
+            const manifest = JSON.parse(fs.readFileSync('/tmp/pr-doc-changes.json', 'utf8'));
+            const selectedFiles = JSON.parse(process.env.SELECTED_FILES_JSON);
+            const filtered = filterTranslationManifest(
+              manifest,
+              selectedFiles,
+              process.env.GITHUB_WORKSPACE || process.cwd()
+            );
+            fs.writeFileSync('/tmp/pr-doc-changes-selected.json', JSON.stringify(filtered));
+            core.info('本次实际选择的文件路径:');
+            for (const filePath of selectedFiles) {
+              core.info(filePath);
+            }
+            core.info(filtered.summary);
 
       - name: Cache npm
         if: steps.check-permissions.outputs.has_permission == 'true'
@@ -387,7 +418,7 @@ jobs:
           TRANSLATION_API_KEY: ${{ secrets.TRANSLATION_API_KEY }}
           TARGET_LANGUAGES: ${{ steps.parse.outputs.languages }}
           BASE_SHA: ${{ steps.doc-changes.outputs.base_sha }}
-          PR_DOC_CHANGES_FILE: /tmp/pr-doc-changes.json
+          PR_DOC_CHANGES_FILE: ${{ steps.parse.outputs.doc_changes_file }}
         run: |
           echo "🚀 开始翻译任务..."
           echo "目标语言: $TARGET_LANGUAGES"
