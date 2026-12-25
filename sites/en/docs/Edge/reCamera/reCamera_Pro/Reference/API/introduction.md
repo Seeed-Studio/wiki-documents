@@ -10,7 +10,7 @@ slug: /recamera_pro_api_introduction
 sku: 10003420
 sidebar_position: 1
 last_update:
-  date: 09/21/2026
+  date: 12/25/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -45,11 +45,12 @@ For example, to get device information:
 http://192.168.42.1/cgi-bin/entry.cgi/system/device-info
 ```
 
-Some endpoints do not go through the CGI base path and are accessed directly, such as serial port and file APIs:
+Some endpoints do not go through the CGI base path and are accessed directly, such as serial port, file, and storage relay APIs:
 
 ```text
 http://<DEVICE_IP>/api/v1/device/serial-port
 http://<DEVICE_IP>/api/v1/file?path=/mnt/sdcard/test.mp4
+http://<DEVICE_IP>/storage/relay/<relay_uuid>
 ```
 
 ## Documentation Overview
@@ -63,6 +64,39 @@ http://<DEVICE_IP>/api/v1/file?path=/mnt/sdcard/test.mp4
 | Error Codes | Error code reference |
 | FAQ | Frequently asked questions |
 
+## Q&A
+
+### Which endpoints need the CGI base path?
+
+Most endpoints use `http://<DEVICE_IP>/cgi-bin/entry.cgi/<api_category>/<resource>`. Serial port (`/api/v1/device/serial-port`), basic file (`/api/v1/file`), and storage relay (`/storage/relay/...`) endpoints are direct paths without the CGI prefix. All of them still require the Token cookie unless explicitly marked as unauthenticated.
+
+### Where do I start if I have never called the API before?
+
+Follow [Your First API Call](/recamera_pro_api_quick_start/) to log in and make your first request, then read [Authentication](/recamera_pro_api_authentication) and [Common Conventions](/recamera_pro_api_common_conventions).
+
+### How to export logs for support
+
+If an API call fails and you cannot determine why, collect the device logs and send them to technical support:
+
+1. Make sure SSH is enabled on the device (Web UI connection settings, or `POST /system/ssh` with `{"bRunning": true}`), then pack the logs on the device:
+
+```bash
+ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
+```
+
+2. Pull the archive back to your computer:
+
+```bash
+scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
+```
+
+3. Record the firmware version and device model:
+
+```bash
+curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
+```
+
+Send the log archive, a problem description (what you did / what happened / what you expected), and the hardware model and firmware version to **techsupport@seeed.io**. See [Collect Logs for Support](/recamera_pro_collect_logs/) for more ways to gather logs.
 
 ## Technical Support and Product Discussion
 
