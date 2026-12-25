@@ -1,0 +1,405 @@
+---
+description: SenseCAP Solar Node P1 Pro に GDFU ブートローダーを準備し、Repeater Admin からワイヤレスファームウェア更新を開始して、更新後にノードを確認します。
+title: SenseCAP Solar Node P1 Pro の GDFU ファームウェア更新
+keywords:
+  - GDFU
+  - SenseCAP Solar Node P1 Pro
+  - MeshCore
+  - XIAO ESP32S3
+  - Wio-SX1262
+  - ファームウェア更新
+image: https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/image1_2.jpeg
+slug: /gdfu_firmware_update_p1
+sku: 114993633,114993643
+sidebar_position: 2
+draft: true
+last_update:
+  date: 12/24/2026
+  author: Advent Jiang
+createdAt: '2026-12-24'
+updatedAt: '2026-12-24'
+url: https://wiki.seeedstudio.com/ja/gdfu_firmware_update_p1/
+---
+
+:::warning[コミュニティプロジェクト：最初にお読みください]
+
+**GDFU（GFSK デバイスファームウェア更新）**は、[MeshCore Portugal](https://www.meshcore.pt/en/projects/gdfu) のコミュニティプロジェクトです。Seeed Studio の公式機能ではなく、P1 Pro にプリインストールされていません。この更新では、ノードのブートローダーをサードパーティ製のブートローダーに置き換えます。
+
+更新が中断されると、ノードでアプリケーションが動作しなくなる可能性があります。ブートローダーを置き換えると、ノードの有線復旧手段である USB DFU が使えなくなる場合があります。消去や上書きを行う前に、[始める前に](#始める前に)をお読みください。
+
+:::
+
+<div className="table-center" style={{width:'100%', maxWidth:688, margin:'1.5rem auto'}}>
+  <table style={{display:'table', width:'100%', tableLayout:'fixed', textAlign:'center', margin:0}}>
+    <thead>
+      <tr>
+        <th scope="col" style={{width:'50%', padding:'0.8rem 0.35rem', overflowWrap:'anywhere'}}>XIAO ESP32S3 &amp; Wio-SX1262 キット</th>
+        <th scope="col" style={{width:'50%', padding:'0.8rem 0.35rem', overflowWrap:'anywhere'}}>SenseCAP Solar Node P1 Pro</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style={{padding:'0.7rem'}}>
+          <img src="https://files.seeedstudio.com/wiki/reCamera/Applications/Meshtastic/t2.jpg" alt="XIAO ESP32S3 and Wio-SX1262 kit" width={300} style={{display:'block', margin:'0 auto', width:'100%', maxWidth:300, aspectRatio:'4 / 3', objectFit:'contain', backgroundColor:'#fff'}} />
+        </td>
+        <td style={{padding:'0.7rem'}}>
+          <div style={{position:'relative', width:'100%', maxWidth:300, margin:'0 auto', aspectRatio:'4 / 3', overflow:'hidden', backgroundColor:'#fff'}}>
+            <img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/image1_2.jpeg" alt="Solar panel and mounting hardware on the SenseCAP Solar Node P1 Pro" style={{position:'absolute', maxWidth:'none', width:'166.6667%', height:'auto', top:'-62%', left:'-62%'}} />
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td style={{padding:'0.6rem 0.25rem'}}>
+          <div className="get_one_now_container">
+            <a className="get_one_now_item" href="https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html" target="_blank" rel="noopener noreferrer" aria-label="Get the XIAO ESP32S3 and Wio-SX1262 kit from Seeed Studio" style={{boxSizing:'border-box', width:'100%', maxWidth:219, height:'auto', minHeight:52, padding:'8px 4px', display:'inline-flex', alignItems:'center', justifyContent:'center', textAlign:'center', fontSize:'clamp(14px, 2.4vw, 18px)'}}>
+              <strong>今すぐ入手 <span aria-hidden="true">🖱️</span></strong>
+            </a>
+          </div>
+        </td>
+        <td style={{padding:'0.6rem 0.25rem'}}>
+          <div className="get_one_now_container">
+            <a className="get_one_now_item" href="https://www.seeedstudio.com/SenseCAP-Solar-Node-P1-Pro-for-Meshcore-p-6741.html" target="_blank" rel="noopener noreferrer" aria-label="Get the SenseCAP Solar Node P1 Pro for MeshCore from Seeed Studio" style={{boxSizing:'border-box', width:'100%', maxWidth:219, height:'auto', minHeight:52, padding:'8px 4px', display:'inline-flex', alignItems:'center', justifyContent:'center', textAlign:'center', fontSize:'clamp(14px, 2.4vw, 18px)'}}>
+              <strong>今すぐ入手 <span aria-hidden="true">🖱️</span></strong>
+            </a>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+2 つの製品にはそれぞれ異なる役割があります：
+
+- **XIAO ESP32S3 & Wio-SX1262 キット**：GDFU プロキシです。スマートフォンから Bluetooth 経由でファームウェアを受信し、サブ GHz 帯の GFSK で P1 Pro のブートローダーに送信します。
+- **SenseCAP Solar Node P1 Pro**：更新対象です。更新する MeshCore リピーターアプリケーションが動作します。
+
+## 概要
+
+このガイドでは、ノードに USB ケーブルを接続せずに、GDFU を使って **SenseCAP Solar Node P1 Pro** の MeshCore アプリケーションを更新する方法を説明します。P1 Pro は、MeshCore リピーターとして動作するよう、ポールや屋根などの高い場所に設置されることがよくあります。その場合、USB で更新するにはノードを取り外す必要があります。
+
+GDFU は、XIAO ESP32S3 と Wio-SX1262 のプロキシから P1 Pro のブートローダーにファームウェアを送信します。このガイドでは、P1 Pro に固有の手順を説明します：
+
+- USB 経由で GDFU ブートローダーをインストールする。
+- 動作中のアプリケーションを確認する。
+- Repeater Admin からノードに更新モードへの移行を指示する。
+- GDFU アプリで更新対象を確認する。
+- 更新後にノードを確認し、必要に応じて復旧する。
+
+プロキシの設定方法や転送の開始方法などの一般的な手順は、[GDFU による長距離ファームウェア更新](/ja/gdfu_long_range_firmware_update)を参照してください。
+
+## 始める前に
+
+:::danger[有線で復旧する手段を確保する]
+
+ブートローダーを置き換えると、P1 Pro で USB DFU が使えなくなる場合があります。USB DFU が使えない場合、更新に失敗すると基板レベルの修理が必要になることがあります。ブートローダーを置き換える前に、次のことを行ってください：
+
+- ノードの識別情報、鍵、設定のバックアップを非公開で保存します。このバックアップは自分のストレージに保管し、共有しないでください。
+- USB 経由で復元できるように、同じ基板用の動作確認済みアプリケーションイメージを用意します。
+- 現在のブートローダーでノードが USB DFU モードに移行できることと、USB データケーブルが使用できることを確認します。
+
+ハードウェアリビジョン、インストール済みの SoftDevice バージョン、または USB DFU モードへの移行方法が不明な場合は、作業を中止してください。
+
+:::
+
+P1 Pro に互換性のある GDFU ブートローダーがすでにインストールされている場合は、[GDFU ブートローダーのインストール](#GDFU-ブートローダーをインストールする)を省略できます。通常のアプリケーション更新では、ブートローダーを再インストールする必要はありません。
+
+### 必要なもの
+
+| 項目 | 備考 |
+| --- | --- |
+| MeshCore リピーターアプリケーションを搭載した SenseCAP Solar Node P1 Pro | ハードウェアリビジョンと無線バリアントがブートローダーパッケージに対応していることを確認してください。 |
+| XIAO ESP32S3 と Wio-SX1262 のキット | GDFU プロキシとして動作します。[GDFU による長距離ファームウェア更新](/ja/gdfu_long_range_firmware_update)を参照してください。 |
+| USB データケーブルを備えたコンピューター | 有線でのブートローダーのインストールと復旧に使用します。 |
+| Android スマートフォン | GDFU アプリと Repeater Admin に使用します。 |
+| ノードへの管理者アクセス権 | Repeater Admin からコマンドを送信するために必要です。 |
+
+:::warning[通信は保護されていません]
+
+スマートフォンとプロキシ間の Bluetooth 通信、およびプロキシとノード間の無線通信には、認証も暗号化もありません。通信範囲内のどのクライアントでもプロキシを操作できます。ブートローダーはイメージの提供元を検証できず、ダウングレードも防止できません。信頼できる提供元のファームウェアを使用してください。
+
+ターゲット ID はノードの Bluetooth アドレスから生成されます。ログやスクリーンショットを共有する前に、ID、アドレス、認証情報、位置情報を削除してください。
+
+:::
+
+:::caution[送信前に電波に関する規則を確認する]
+
+ノードが更新モードに入ると、ブートローダーは直ちにビーコンを送信します。両端で適用される周波数、帯域幅、アンテナ利得、放射電力、デューティサイクルに関する地域の規則を確認してください。このガイドの値（915 MHz、10 dBm）は、ある試験環境の設定を示したものです。法令への適合を保証するものではありません。
+
+:::
+
+## GDFU ブートローダーのインストール
+
+### 3 種類のパッケージを理解する
+
+3 種類の異なるファームウェアパッケージを使用します。混同しないでください。
+
+| パッケージ | 動作する機器 | 用途 |
+| --- | --- | --- |
+| P1 Pro 用ブートローダーパッケージ | P1 Pro | ノードに GDFU を追加します。USB 経由で一度だけインストールします。 |
+| リピーター用アプリケーション ZIP | P1 Pro | GDFU が転送する MeshCore リピーターアプリケーションです。 |
+| プロキシイメージ | XIAO ESP32S3 | キットを GDFU プロキシとして動作させます。 |
+
+P1 Pro 向けに、開発元のブートローダーリリースでは、無線プロファイルごとに 2 種類のパッケージが提供されています：
+
+- `sensecap_solar_p1_repeater-2026.12.3_<profile>_nosd.zip` にはブートローダーのみが含まれます。USB シリアル DFU 経由で使用し、ノードにすでにあるファームウェアと設定を保持できます。
+- `sensecap_solar_p1_repeater-2026.12.3_<profile>_s140_7.3.0.zip` には Nordic SoftDevice S140 7.3.0 も含まれます。
+
+プロファイルはパッケージ名の `433`、`868`、または `915` です。これにより、ブートローダーが受信待機する周波数が固定されます。`868` パッケージは 864.1 MHz を使用します。GDFU アプリで選択するプロファイルを選んでください。MeshCore の地域設定を変更しても、この周波数は変わりません。
+
+[要対応：使用するパッケージの名前とハッシュを確認してください。]
+
+### USB 経由でインストールする
+
+:::danger[この手順は検証されていません]
+
+P1 Pro にブートローダーをインストールする手順は、このガイドでは確認されていません。正確なボタン操作の順序、USB シリアル DFU ツール、コマンド、および想定される出力は記録されていません。以下の概要を、検証済みの手順として実行しないでください。操作を誤ると、ノードで USB DFU が使えなくなる可能性があります。
+
+:::
+
+検証されたインストールについては、概要のみが判明しています：
+
+1. ノードの現在のファームウェアバージョンと基板ラベルを記録します。
+2. [GDFU ブートローダーリリース v2026.12.3](https://github.com/jbrazio/gdfu-bootloader/releases/tag/v2026.12.3) からブートローダーパッケージをダウンロードします。
+3. ノードを USB DFU モードにします。
+4. USB シリアル DFU ツールを使ってブートローダーをインストールします。
+5. 次のセクションの説明に従って、インストールされたバージョンを確認します。
+
+以下の詳細は未確認です：
+
+- [要対応：使用するハードウェアリビジョンの元のブートローダーで、USB DFU モードに移行する操作手順を確認してください。]
+- [要対応：USB シリアル DFU ツール、そのバージョン、およびポートを確認してください。]
+- [要対応：検証済みの正確なコマンド、想定される出力、および再起動時の動作を追加してください。]
+
+シリアル DFU の ZIP には適切なツールが必要です。ZIP を UF2 ドライブにドラッグしないでください。
+
+:::warning[推測でブートローダーを置き換えないでください]
+
+検証されたインストールでは、互換性のある S140 7.3.0 がすでにノードにインストールされた状態で、USB シリアル DFU 経由で `sensecap_solar_p1_repeater-2026.12.3_915_nosd.zip` を使用しました。開発元は UF2 バリアントも提供しています。UF2 バリアントの手順は、このガイドでは検証されていません。
+
+:::
+
+### ブートローダーのバージョンを確認する
+
+インストール後、ノードを USB 経由でコンピューターに接続します。試験機では、`SENSECAP` UF2 ボリューム内の `INFO_UF2.TXT` に次の行が表示されました：
+
+```text
+gdfu-2026.12.3
+S140 7.3.0
+```
+
+このファイルには GFSK プロファイルは表示されません。
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_02_bootloader.png" style={{width:390, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>UF2 のボード名は製品名より短くなっています。実機のハードウェアリビジョンは別途確認してください。</i></div>
+
+:::note[ボード ID とプロファイル]
+
+GDFU プロトコルでは、`sensecap_solar_p1` に**ボード ID 3** が割り当てられています。アプリにはボードが **SenseCAP Solar P1** と表示されます。ブートローダーのプロファイルは、GDFU アプリで選択するプロファイルと一致している必要があります。
+
+:::
+
+### アプリケーションを復元する
+
+ブートローダーのインストール後にノードに MeshCore アプリケーションがない場合は、USB 経由で復元してください。通常の有線によるアプリケーションの更新については、MeshCore 入門ガイドの[フラッシュの消去](https://wiki.seeedstudio.com/ja/get_started_with_meshcore_solar_node/#フラッシュの消去)と[ファームウェアの書き込み](https://wiki.seeedstudio.com/ja/get_started_with_meshcore_solar_node/#ファームウェアの書き込み)に従ってください。
+
+[要対応：有線での復元手順と直接起動ビルドの入手元を確認する。]
+
+## 実行中のアプリケーションを確認する
+
+ノードを通常動作に戻します。更新は、更新モードに入るコマンドを処理するアプリケーションと、転送を処理するブートローダーの2つの部分で行われます。開始する前に両方を確認してください。
+
+Repeater Admin で **Command Line** タブを開き、各コマンドを個別に送信して応答を保存します：
+
+```text
+ver
+get bootloader.ver
+```
+
+テスト機での応答は次のとおりでした：
+
+| コマンド | テスト機での応答 |
+| --- | --- |
+| `ver` | `v1.19.0-a292187-gdfu-test1 (Build: 23-Dec-2026)` |
+| `get bootloader.ver` | `gdfu-2026.12.3` |
+
+表のバージョンは、ある1つのベンチテスト環境を示しています。どちらもサフィックス付きのローカルビルドです。同じ基本バージョンの公開リリースでも、動作が異なる場合があります。
+
+<details>
+<summary>インストール済みブートローダーのモード選択方法</summary>
+
+<div style={{overflowX:'auto', margin:'1em 0'}}>
+<svg width="100%" viewBox="0 0 612 258" style={{minWidth:465, display:'block', fontFamily:'system-ui, sans-serif'}} role="img" aria-label="At boot, a USB DFU request takes priority. Otherwise, a missing valid application or a radio DFU request leads to GFSK beacons. In all other cases the bootloader runs the application.">
+  <rect width="612" height="258" fill="#f2f7f6" rx="12"/>
+  <g fill="#dce9ed">
+    <rect x="16" y="16" width="318" height="46" rx="8"/>
+    <rect x="16" y="105" width="318" height="46" rx="8"/>
+  </g>
+  <g fill="#076a55">
+    <rect x="412" y="16" width="184" height="46" rx="8"/>
+    <rect x="412" y="105" width="184" height="46" rx="8"/>
+    <rect x="16" y="194" width="318" height="46" rx="8"/>
+  </g>
+  <g stroke="#54797e" strokeWidth="2" fill="none">
+    <path d="M334 39H407l-6 -5m6 5 -6 5M334 128H407l-6 -5m6 5 -6 5"/>
+    <path d="M175 62V100l-5 -6m5 6 5 -6M175 151V189l-5 -6m5 6 5 -6"/>
+  </g>
+  <g fontSize="15" textAnchor="middle" fill="#203f48" fontWeight="600">
+    <text x="175" y="45">USB DFU の要求あり？</text>
+    <text x="175" y="124">有効なアプリケーションがない、または</text>
+    <text x="175" y="142">無線 DFU の要求あり？</text>
+    <text x="371" y="32">はい</text>
+    <text x="371" y="121">はい</text>
+    <text x="197" y="86">いいえ</text>
+    <text x="197" y="175">いいえ</text>
+    <text x="504" y="45" fill="#fff">USB DFU に入る</text>
+    <text x="504" y="134" fill="#fff">GFSK ビーコンを送信</text>
+    <text x="175" y="223" fill="#fff">アプリケーションを実行</text>
+  </g>
+</svg>
+</div>
+
+GDFU ブートローダーは、ダブルリセット時、または USB フラグ `0x4E` と `0x57` が設定されている場合に USB DFU を優先します。DFU 入力の検出、または `GPREGRET` の値が `0xA8` か `0xB1` である場合に、無線 DFU を要求できます。これらの規則だけでは、特定の P1 Pro リビジョンで動作するボタン操作の手順は特定できません。
+
+ノードに有効なアプリケーションがある場合、10分以内に転送が開始されなければ、ブートローダーはアプリケーションに戻ります。有効なアプリケーションがない場合は、ビーコンの送信を続けます。待機しても消去を元に戻すことはできません。
+
+</details>
+
+## 更新モードに入る
+
+まず、[プロキシを設定する](/ja/gdfu_long_range_firmware_update#プロキシを設定する)の説明に従ってプロキシを設定します。ノードが更新モードに入る前に、GDFU アプリでプロキシを接続しておく必要があります。
+
+Repeater Admin で **Command Line** タブを開き、上で記録した2つのバージョンを確認します。次に、このコマンドを1回送信します：
+
+```text
+start ota
+```
+
+テストしたアプリケーション `v1.19.0-a292187-gdfu-test1` では、応答は次のとおりでした：
+
+```text
+OK: 0xXXXXXXXX
+```
+
+各 `X` はターゲット ID の16進数の1桁を表します。実際の値は非公開で保存してください。GDFU アプリでノードを識別するために必要です。
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_05_trigger.png" style={{width:520, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>応答にはノードの ID が含まれています。GDFU アプリで正しい項目を識別するために使用してください。</i></div>
+
+:::tip[応答が「OK - mac」で始まる場合は？]
+
+以前のビルド `v1.19.0-a292187` は `OK - mac: …` と応答し、代わりに Bluetooth 更新サービスを開始していました。GDFU プロキシは無線ビーコンを待ち受けるため、ノードは GDFU アプリに表示されません。その場合は、無線設定を変更する前に Repeater Admin で `ver` を確認してください。GDFU に戻すには、[アプリケーションを復元する](#アプリケーションを復元する)を参照してください。違いについては、[GDFU への直接移行に関する MeshCore の変更](https://github.com/meshcore-dev/MeshCore/pull/3938)を参照してください。
+
+:::
+
+:::note[ノードが見つかったことを確認するには]
+
+応答 `OK: 0x…` は、アプリケーションがコマンドを受け付けたことだけを示します。LED の点灯パターンやスマートフォンの接続状態は、ノードが更新モードに入った証拠にはなりません。GDFU アプリの **Targets** にノードの ID が表示されて初めて、準備が整ったことになります。
+
+:::
+
+## ターゲットを確認する
+
+GDFU アプリで **Targets** を開きます。リストが空の場合は **Scan again** をタップします。ID 全体を自分の画面に表示された応答と照合してください。
+
+ベンチテスト環境では、項目に名前 **SenseCAP Solar P1**、プロファイル **915 MHz**、RSSI の測定値 **−56 dBm** が表示されました。ID はノードからの応答と一致しました。
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_06_target.png" style={{width:400, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>このスクリーンショットでは ID を非表示にしています。自分の画面に表示された ID をノードからの応答と照合してください。</i></div>
+
+続行する前に、次の値を確認してください：
+
+- **ID**：ノードからの応答と1文字ずつ一致している必要があります。
+- **名前**：アプリには **SenseCAP Solar P1** と表示されます。この名前は製品名より短くなっています。
+- **プロファイル**：ブートローダーとプロキシのプロファイルに一致している必要があります。
+- **RSSI**：プロキシで受信した1回のビーコンの測定値です。ノードまでの距離を特定することはできません。
+
+ID が異なる場合、項目が古い場合、またはボードの対応関係が不明な場合は中止してください。ベンチテストの対象は P1 Pro 1台です。SenseCAP Solar Node P1（Pro なし）や、P1 Pro のすべてのハードウェアリビジョンとの互換性を示すものではありません。
+
+項目が一致したら、共通ガイドの[ファームウェアを更新する](/ja/gdfu_long_range_firmware_update#ファームウェアを更新する)に進みます。このガイドでは、アプリケーションパッケージの選択方法、転送の開始方法、進捗の確認方法を説明しています。インストールするアプリケーションによって `start ota` の動作が変わる場合があるため、ノードを手の届かない場所に設置する前に、そのガイドのステップ2にある警告を読んでください。
+
+## 確認と復旧
+
+### 更新後にノードを確認する
+
+ノードが新しいアプリケーションを実行して初めて、更新は完了です。ノードの再起動後に次の項目を確認してください：
+
+1. **アプリケーションの完全なバージョン。** Repeater Admin でノードに接続し、`ver` を実行します。サフィックスを含む完全なバージョン文字列を、選択したイメージと照合します。
+2. **ブートローダーのバージョン。** `get bootloader.ver` を実行します。アプリケーションのみの更新ではブートローダーは変更されないため、応答は引き続き `gdfu-2026.12.3` であるはずです。
+3. **識別情報。** ノードの識別情報と鍵を、非公開のバックアップと照合します。
+4. **設定。** 無線の地域設定とその他の設定をバックアップと照合します。
+5. **アドバタイズ。** 他の MeshCore ノードが同じノードから新しいアドバタイズを受信することを確認します。
+6. **Ping。** MeshCore コンパニオンから Ping を送信し、応答を待ちます。
+
+[要対応：再起動後のバージョン応答と、アドバタイズおよび Ping の確認結果を記録する。このガイドのスクリーンショットにはこの手順が含まれていない。]
+
+### ノードを復旧する
+
+更新後にノードが復帰しない場合は、どの状態にあるかを確認してください。
+
+| ノードの状態 | 対処方法 |
+| --- | --- |
+| ノードがビーコンを送信し、**Targets** に表示される | 元の問題を修正し、ID とパッケージを確認してから、新しい転送を最初から開始します。 |
+| ノードはアプリケーションを実行しているが、接続できない | USB 経由で接続し、バージョンと設定を確認します。 |
+| ノードがアプリケーションを実行せず、**Targets** にも表示されない | 正常に動作することが確認済みのアプリケーションを USB 経由で復元します。MeshCore 入門ガイドの[デバイスが起動不能になった場合](https://wiki.seeedstudio.com/ja/get_started_with_meshcore_solar_node/#デバイスが起動不能になった場合)に従ってください。 |
+| USB DFU も利用できない | 作業を中止し、ボードに対応した修理を依頼してください。GDFU ではリモート復旧を保証できません。 |
+
+:::danger[ロールバックと再開は不可]
+
+GDFU は実行中のアプリケーションに新しいアプリケーションを上書きします。更新が中断されると、ノードには有効なアプリケーションがなくなり、ブートローダーは以前のアプリケーションを復元できません。障害の原因を特定したら、新しい転送を最初から開始してください。
+
+:::
+
+[要対応：テスト済みの USB 復旧手順と、正常に動作することが確認済みのイメージのハッシュを追加する。]
+
+### ベンチテストの結果
+
+作業者から、アプリケーションの更新が1回成功したと報告されました。利用可能なスクリーンショットには、起動コマンドへの応答、**Targets** の項目、ファームウェアの選択、フラッシュ消去の開始が示されています。完了画面、転送ログ全体、再起動後のバージョンを示すスクリーンショットはありません。
+
+| 項目 | ベンチテスト環境での値 |
+| --- | --- |
+| 更新前のアプリケーション | `v1.19.0-a292187-gdfu-test1`、2026年12月23日ビルド |
+| ブートローダー | `gdfu-2026.12.3`、S140 7.3.0 使用 |
+| プロキシ | `2026.12.3-diag3` |
+| 無線プロファイル | プロファイル 3、915 MHz、アプリで 10 dBm を選択 |
+| 選択したパッケージ | コミュニティ版 `repeater-v1.19.0 (stable)`、ボード `SenseCap Solar repeater` |
+
+接尾辞が付いた2つのバージョンはローカルビルドです。公開されているプロキシのリリース版とアプリケーションの標準リリース版で同じ手順が機能するという証拠はありません。
+
+## ライセンスとソース
+
+GDFU は MeshCore Portugal コミュニティのオープンソースプロジェクトです。Seeed Studio はこのガイドを参考資料として提供しており、GDFU ファームウェアは配布していません。
+
+- [GDFU プロジェクトページ](https://www.meshcore.pt/en/projects/gdfu)
+- [GDFU ブートローダーのリリース v2026.12.3](https://github.com/jbrazio/gdfu-bootloader/releases/tag/v2026.12.3)
+- [GDFU プロキシのリリース v2026.12.3](https://github.com/jbrazio/gdfu-proxy/releases/tag/v2026.12.3)
+- [GDFU アプリ](https://github.com/jbrazio/gdfu)
+- [GDFU への直接移行に関する MeshCore の変更](https://github.com/meshcore-dev/MeshCore/pull/3938)
+
+ブートローダーは Adafruit nRF52 Bootloader と OTAFIX をベースにしています。プロジェクトのルートでは MIT ライセンスが適用されますが、Nordic SDK、SoftDevice、およびその他の同梱ライブラリには別の条件が適用されます。ライセンスの一覧については、一般ガイドの[ライセンスとソース](/ja/gdfu_long_range_firmware_update#ライセンスとソース)を参照してください。
+
+## 技術サポートと製品に関するディスカッション
+
+<p style={{textAlign: 'center'}}>
+  <a href="https://www.facebook.com/groups/1755190828846458" target="_blank">
+    <img
+      src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/BannerQRCode_FBNew.jpg"
+      border="0"
+      style={{width: '90%', maxWidth: '800px', height: 'auto'}}
+    />
+  </a>
+</p>
+
+<div class="button_tech_support_container">
+<a href="https://forum.seeedstudio.com/" class="button_forum"></a>
+<a href="https://www.seeedstudio.com/contacts" class="button_email"></a>
+</div>
+
+<div class="button_tech_support_container">
+<a href="https://discord.gg/eWkprNDMU7" class="button_discord"></a>
+<a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" class="button_discussion"></a>
+</div>
+
+P1 Pro のハードウェアに関する質問は、ボードのリビジョンと機密情報を伏せた症状を[Seeed フォーラム](https://forum.seeedstudio.com/)で共有してください。GDFU の動作については、アプリ、プロキシ、ブートローダーのバージョンを該当する開発元のプロジェクトに報告してください。ID のバックアップ、秘密鍵、アドレス、機密情報を伏せていないログは公開しないでください。
