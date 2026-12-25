@@ -78,15 +78,15 @@ reTerminal D1001 is an intelligent large-screen interaction terminal powered by 
 
 ### Identify Your Hardware Revision (V1.0 vs V2.0)
 
-The V1.0 and V2.0 hardware revisions are **not firmware-compatible**: the battery-monitoring hardware differs, so each revision requires a separate firmware build and configuration.
+The V1.0 and V2.0 hardware revisions are **not firmware-compatible**: both the ESP32-P4 chip revision (v3.2) and the battery-monitoring hardware differ, so each revision requires a separate firmware build, configuration, and matching ESP-IDF/esptool version.
 
 **Method 1 — SN label on the device**
 
 Check the SN label on the back of the device. The SN format is `100058144YYWWxxxxx` (SKU `100058144` + 2-digit year + 2-digit week).
 
 - Example: `100058144264800003` → year `26` (2026), week `48`.
-- **Week 48 of 2026 or later** (week number `>= 48`) = **V2.0**.
-- **Earlier than week 48 of 2026** = **V1.0**.
+- **Week 48 of 2026 or later** (`YYWW >= 2648`, e.g. `2648`–`2653` or any `27xx` and later) = **V2.0**.
+- **Earlier than week 48 of 2026** (`YYWW < 2648`) = **V1.0**.
 
 **Method 2 — Read the ESP32-P4 chip revision with esptool**
 
