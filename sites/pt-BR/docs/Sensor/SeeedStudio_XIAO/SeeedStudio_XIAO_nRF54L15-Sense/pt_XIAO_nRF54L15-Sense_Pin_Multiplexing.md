@@ -18,28 +18,28 @@ url: https://wiki.seeedstudio.com/pt-br/xiao_nrf54l15_sense_pin_multiplexing/
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Para facilitar o uso, todos os seguintes exemplos de multiplexação de pinos são em **PlatformIO**. Clique neste link para obter um guia de configuração e uso para o [XIAO nRF54L5](https://wiki.seeedstudio.com/pt-br/xiao_nrf54l15_with_platform_io/)
+Para facilitar o uso, todos os exemplos de multiplexação de pinos a seguir são apresentados no **PlatformIO**. Acesse este link para consultar um guia de configuração e uso do [XIAO nRF54L5](https://wiki.seeedstudio.com/pt-br/xiao_nrf54l15_with_platform_io/)
 
 :::tip
-Com base no VS Code, se você quiser usar o seguinte caso no nRF Connect SDK, consulte a conexão fornecida, adicione o arquivo app.overlay e modifique o conteúdo em prj.conf
+Se você quiser usar o exemplo a seguir no nRF Connect SDK com o VS Code, consulte o link fornecido, adicione o arquivo app.overlay e modifique o conteúdo de prj.conf
 
-[XIAO nRF54L15 Adicionar arquivo overlay e modificar arquivo conf](https://wiki.seeedstudio.com/pt-br/xiao_nrf54l15_sense_getting_started/#/add-overlay-and-modify-the-conf-file/).
+[XIAO nRF54L15: adicionar arquivo de sobreposição e modificar arquivo de configuração](https://wiki.seeedstudio.com/pt-br/xiao_nrf54l15_sense_getting_started/#/adicionar-sobreposição-e-modificar-o-arquivo-de-configuração/).
 
 :::
 
 <div className="interactive_pinout_container">
-  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf54l15sense" target="_blank" rel="noopener noreferrer">Explore o Pinout Interativo</a>
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf54l15sense" target="_blank" rel="noopener noreferrer">Explore a pinagem interativa</a>
 </div>
 
 ## Digital
 
-### Preparação de hardware
+### Preparação do hardware
 
 <table align="center">
   <tr>
       <th>Seeed Studio XIAO nRF54L15 Sense</th>
-        <th>Seeed Studio Expansion Base for XIAO with Grove OLED</th>
-        <th>Grove - Relay</th>
+        <th>Base de expansão Seeed Studio para XIAO com Grove OLED</th>
+        <th>Grove - Relé</th>
   </tr>
   <tr>
       <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/2-101991422-XIAO-nRF54L15-Sense.jpg" style={{width:500, height:'auto'}}/></div></td>
@@ -69,7 +69,7 @@ Com base no VS Code, se você quiser usar o seguinte caso no nRF Connect SDK, co
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-gpio" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Baixar a biblioteca</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><span><font color={'FFFFFF'} size={"4"}> Baixe a biblioteca</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div><br />
 
@@ -139,60 +139,60 @@ int main(void)
 }
 ```
 
-**Configuração da Device Tree**
+**Configuração da árvore de dispositivos**
 
 `static const struct gpio_dt_spec button = GPIO_DT_SPEC_GET(DT_ALIAS(sw1), gpios);`
 
-- Esta linha de código utiliza o sistema de device tree do Zephyr para obter as informações do dispositivo GPIO do botão por meio de um alias chamado sw1. Essa abordagem desacopla o código dos pinos de hardware específicos e melhora a portabilidade.
+- Esta linha de código utiliza o sistema de árvore de dispositivos do Zephyr para obter as informações do dispositivo GPIO do botão por meio de um alias chamado sw1. Essa abordagem desacopla o código dos pinos específicos do hardware e melhora a portabilidade.
 
 `static const struct gpio_dt_spec relay = GPIO_DT_SPEC_GET(DT_ALIAS(relay0), gpios);`
 
-- Novamente, esta linha de código obtém informações sobre o dispositivo GPIO do relé chamado relay0.
+- Da mesma forma, esta linha de código obtém informações sobre o dispositivo GPIO do relé chamado relay0.
 
-**Verificação de prontidão do dispositivo**
+**Verificação da prontidão dos dispositivos**
 
 `if (!gpio_is_ready_dt(&button))` e `if (!gpio_is_ready_dt(&relay))`
 
-- Antes de o programa começar a executar qualquer operação, o código verifica se os dispositivos botão e relé foram inicializados com sucesso e estão prontos. Esta é uma boa prática na programação de drivers Zephyr e evita que o programa trave se os dispositivos não estiverem configurados corretamente.
+- Antes de o programa começar a executar qualquer operação, o código verifica se os dispositivos do botão e do relé foram inicializados com sucesso e estão prontos. Essa é uma boa prática na programação de drivers do Zephyr e evita que o programa falhe caso os dispositivos não estejam configurados corretamente.
 
-**Configuração de pinos**
+**Configuração dos pinos**
 
 `gpio_pin_configure_dt(&button, GPIO_INPUT);`
 
-- Esta linha de código configura o pino GPIO do botão para o modo de entrada. Este é um passo necessário para ler o nível do pino, e o programa irá monitorar o nível de tensão do pino para determinar se o botão foi pressionado.
+- Esta linha de código configura o pino GPIO do botão no modo de entrada. Essa etapa é necessária para ler o nível do pino, e o programa monitorará seu nível de tensão para determinar se o botão está pressionado.
 
 `gpio_pin_configure_dt(&relay, GPIO_OUTPUT_ACTIVE);`
 
-- Esta linha de código configura o pino GPIO do relé para o modo de saída. A flag `GPIO_OUTPUT_ACTIVE` geralmente indica que o pino ficará ativo após a configuração, em preparação para controlar o relé.
+- Esta linha de código configura o pino GPIO do relé no modo de saída. O sinalizador `GPIO_OUTPUT_ACTIVE` geralmente indica que o pino estará ativo após a configuração, em preparação para controlar o relé.
 
-**Lógica do loop principal**
+**Lógica do laço principal**
 
-`while (1):` O código entra em um loop infinito que executa continuamente as seguintes ações.
+`while (1):` O código entra em um laço infinito que executa continuamente as seguintes ações.
 
-`int button_state = gpio_pin_get_dt(&button);:` Em cada loop, o programa lê o estado de nível atual dos pinos do botão.
+`int button_state = gpio_pin_get_dt(&button);:` Em cada iteração, o programa lê o estado atual do nível dos pinos do botão.
 
-`if (button_state == 0):` Esta lógica verifica se o botão foi pressionado. Em muitos projetos de circuito, pressionar o botão conecta o pino ao terra (GND), resultando em um nível 0 (ou seja, baixo).
+`if (button_state == 0):` Esta lógica verifica se o botão está pressionado. Em muitos projetos de circuitos, pressionar um botão conecta o pino ao terra (GND), resultando em um nível de 0 (ou seja, baixo).
 
-`gpio_pin_set_dt(&relay, 1);:` Se o estado do botão for 0 (pressionado), então o pino do relé é definido como 1 (alto), o que fecha o relé e liga o dispositivo (por exemplo, lâmpada) ao qual ele está conectado.
+`gpio_pin_set_dt(&relay, 1);:` Se o estado do botão for 0 (pressionado), o pino do relé será definido como 1 (alto), o que fecha o relé e liga o dispositivo ao qual ele está conectado (por exemplo, uma lâmpada).
 
-`else:` Se o botão não estiver pressionado (estado é 1), `perform gpio_pin_set_dt(&relay, 0);` para definir o pino do relé como 0 (baixo), o que fecha o relé e desliga o dispositivo ao qual ele está conectado.
+`else:` Se o botão não estiver pressionado (o estado é 1), `perform gpio_pin_set_dt(&relay, 0);` para definir o pino do relé como 0 (baixo), o que fecha o relé e desliga o dispositivo ao qual ele está conectado.
 
-`k_msleep(10);:` o código adiciona um pequeno atraso de 10 milissegundos no final de cada loop para evitar que a CPU fique ocupada, etc. Este é um tratamento simples de anti-repique. Este é um tratamento simples de anti-repique que evita múltiplos disparos devido ao repique físico dos botões e também reduz o consumo de energia.
+`k_msleep(10);:` o código adiciona um pequeno atraso de 10 milissegundos ao final de cada iteração para evitar que a CPU fique ocupada, entre outros motivos. Esse é um tratamento simples contra oscilações. Esse tratamento simples evita múltiplos acionamentos causados por oscilações físicas dos botões e também reduz o consumo de energia.
 
-### Gráfico de resultado
+### Resultado
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/light2.gif" style={{width:700, height:'auto'}}/></div>
 
 ## Analógico
 
-### Preparação de hardware
+### Preparação do hardware
 
 <table align="center">
  <tr>
      <th>Seeed Studio XIAO nRF54L15 Sense</th>
-         <th>Grove-Variable Color LED</th>
-     <th>Grove-Rotary Angle Sensor </th>
-     <th>Seeed Studio Grove Base for XIAO </th>
+         <th>Grove-LED de cor variável</th>
+     <th>Grove-Sensor de ângulo rotativo </th>
+     <th>Base Grove Seeed Studio para XIAO </th>
  </tr>
  <tr>
      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/2-101991422-XIAO-nRF54L15-Sense.jpg" style={{width:500, height:'auto'}}/></div></td>
@@ -228,7 +228,7 @@ int main(void)
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-pwm" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Baixar a biblioteca</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><span><font color={'FFFFFF'} size={"4"}> Baixar a biblioteca</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-0.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div><br />
 
@@ -346,80 +346,80 @@ int main(void)
 }
 ```
 
-**Configuração dos dispositivos ADC (Conversor Analógico‑Digital) e PWM (Modulação por Largura de Pulso)**
+**Configuração dos dispositivos ADC (conversor analógico-digital) e PWM (modulação por largura de pulso)**
 
-- Módulo de log pot_pwm_example:
+- Módulo de registro pot_pwm_example:
 
-  - LOG_MODULE_REGISTER(pot_pwm_example, CONFIG_LOG_DEFAULT_LEVEL): Isso registra um módulo de log chamado pot_pwm_example e define seu nível de log para a configuração padrão do sistema, o que facilita a depuração.
+  - LOG_MODULE_REGISTER(pot_pwm_example, CONFIG_LOG_DEFAULT_LEVEL): Registra um módulo de registro chamado pot_pwm_example e define seu nível de registro conforme a configuração padrão do sistema, o que facilita a depuração.
 
 - Configuração do ADC:
 
-  - #if !DT_NODE_EXISTS(DT_PATH(zephyr_user)) ... #endif: Esta diretiva de pré‑processador é uma verificação da Device Tree que garante que exista um arquivo de overlay válido contendo definições de canais de ADC. Isso exige que o usuário forneça a configuração correta para o hardware específico.
+  - #if !DT_NODE_EXISTS(DT_PATH(zephyr_user)) ... #endif: Esta diretiva de pré-processador verifica a árvore de dispositivos para garantir que exista um arquivo de sobreposição válido contendo as definições dos canais ADC. Isso exige que o usuário forneça a configuração correta para o hardware específico.
 
-  - static const struct adc_dt_spec adc_channels[];: Esta parte do código aproveita a Device Tree do Zephyr para recuperar automaticamente informações de todos os canais de ADC configurados. Essa abordagem torna o código flexível e portátil entre diferentes hardwares sem alterações manuais de configuração.
+  - static const struct adc_dt_spec adc_channels[];: Esta parte do código utiliza a árvore de dispositivos do Zephyr para obter automaticamente informações sobre todos os canais ADC configurados. Essa abordagem torna o código flexível e portátil entre diferentes hardwares, sem alterações manuais na configuração.
 
-  - #define POTENTIOMETER_ADC_CHANNEL_IDX 1: Uma macro é definida para especificar a qual canal no array adc_channels o potenciômetro está conectado.
+  - #define POTENTIOMETER_ADC_CHANNEL_IDX 1: Uma macro é definida para especificar a qual canal do array adc_channels o potenciômetro está conectado.
 
 - Configuração do PWM:
 
-  - static const struct pwm_dt_spec led = PWM_DT_SPEC_GET(DT_ALIAS(pwm_led));: Esta linha obtém as informações do dispositivo PWM para o alias pwm_led a partir da Device Tree. Esta é uma prática padrão do Zephyr para localizar e referenciar dispositivos de hardware.
+  - static const struct pwm_dt_spec led = PWM_DT_SPEC_GET(DT_ALIAS(pwm_led));: Esta linha obtém as informações do dispositivo PWM para o alias pwm_led na árvore de dispositivos. Essa é uma prática padrão do Zephyr para localizar e referenciar dispositivos de hardware.
 
-  - #define PWM_PERIOD_NS 1000000UL: Isso define o período do sinal PWM como 1 milissegundo (1.000.000 nanossegundos), o que corresponde a uma frequência de 1 kHz. Essa frequência é adequada para o controle de brilho de LEDs, pois é alta o suficiente para evitar cintilação visível.
+  - #define PWM_PERIOD_NS 1000000UL: Define o período do sinal PWM como 1 milissegundo (1.000.000 de nanossegundos), o que corresponde a uma frequência de 1 kHz. Essa frequência é adequada para controlar o brilho do LED, pois é alta o suficiente para evitar cintilação visível.
 
 **Inicialização e configuração**
 
-- Informações de log:
+- Informações de registro:
 
-  - LOG_INF("Starting Zephyr Potentiometer to PWM example...");: Uma mensagem de log informativa é impressa no início do programa para notificar o usuário de que o exemplo foi iniciado.
+  - LOG_INF("Starting Zephyr Potentiometer to PWM example...");: Uma mensagem informativa de registro é exibida no início do programa para avisar ao usuário que o exemplo começou.
 
 - Inicialização do ADC:
 
   - !adc_is_ready_dt(): Antes de tentar usar o dispositivo ADC, é feita uma verificação para confirmar que ele está pronto. Se o dispositivo não estiver pronto, um erro é registrado e o programa é encerrado.
 
-  - adc_channel_setup_dt(): Esta função configura o canal específico do ADC conectado ao potenciômetro, incluindo sua resolução e ganho.
+  - adc_channel_setup_dt(): Esta função configura o canal ADC específico conectado ao potenciômetro, incluindo sua resolução e seu ganho.
 
 - Inicialização do PWM:
 
-  - !device_is_ready(led.dev): Semelhante ao ADC, esta linha verifica se o dispositivo PWM está pronto. Caso não esteja, um erro é registrado e o programa é encerrado.
+  - !device_is_ready(led.dev): Assim como no ADC, esta linha verifica se o dispositivo PWM está pronto. Caso contrário, um erro é registrado e o programa é encerrado.
 
-  - LOG_INF(...): As informações de período e frequência do PWM são impressas para ajudar o usuário a confirmar a configuração.
+  - LOG_INF(...): As informações de período e frequência do PWM são exibidas para ajudar o usuário a confirmar a configuração.
 
-- Configuração da sequência do ADC:
+- Configuração da sequência ADC:
 
-  - struct adc_sequence sequence: Uma struct adc_sequence é definida para descrever uma única operação de conversão do ADC. Ela especifica o buffer (adc_raw_value) para armazenar o resultado, seu tamanho (sizeof(adc_raw_value)) e a resolução do ADC a ser usada.
+  - struct adc_sequence sequence: Uma estrutura adc_sequence é definida para descrever uma única operação de conversão ADC. Ela especifica o buffer (adc_raw_value) para armazenar o resultado, seu tamanho (sizeof(adc_raw_value)) e a resolução ADC a ser usada.
 
-**Loop principal**
-A lógica central do código é executada dentro de um loop infinito while (1):
+**Laço principal**
+A lógica principal do código é executada em um laço infinito while (1):
 
 - Leitura do ADC:
 
-  - adc_sequence_init_dt(): A sequência do ADC é inicializada para garantir que a configuração correta seja usada em cada leitura.
+  - adc_sequence_init_dt(): A sequência ADC é inicializada para garantir que a configuração correta seja usada em cada leitura.
 
-  - adc_read(): Isso aciona uma conversão do ADC para ler o valor analógico do potenciômetro. Se a leitura falhar, um erro é registrado e o programa faz uma pausa de 100 milissegundos antes de continuar.
+  - adc_read(): Aciona uma conversão ADC para ler o valor analógico do potenciômetro. Se a leitura falhar, um erro é registrado e o programa pausa por 100 milissegundos antes de continuar.
 
   - int sensor_value = adc_raw_value;: O valor bruto do ADC é atribuído à variável sensor_value.
 
-- Mapeando o valor do ADC para o ciclo de trabalho do PWM:
+- Mapeamento do valor ADC para o ciclo de trabalho PWM:
 
-  - uint32_t max_adc_raw: Isso calcula o valor bruto máximo possível do ADC.
+  - uint32_t max_adc_raw: Calcula o valor bruto máximo possível do ADC.
 
-  - uint32_t output_duty_ns = (PWM_PERIOD_NS * sensor_value) / max_adc_raw;: Esta é a lógica principal de mapeamento. Ela escala o valor bruto do ADC (sensor_value) proporcionalmente ao intervalo do período de PWM (PWM_PERIOD_NS) para obter um valor de ciclo de trabalho que ajusta o brilho do LED.
+  - uint32_t output_duty_ns = (PWM_PERIOD_NS * sensor_value) / max_adc_raw;: Esta é a lógica central de mapeamento. Ela dimensiona o valor bruto do ADC (sensor_value) proporcionalmente à faixa do período PWM (PWM_PERIOD_NS) para obter um valor de ciclo de trabalho que ajusta o brilho do LED.
 
-- Configurando o ciclo de trabalho do PWM:
+- Configuração do ciclo de trabalho PWM:
 
   - pwm_set_dt(): Esta função aplica o ciclo de trabalho recém-calculado (output_duty_ns) ao dispositivo PWM, alterando instantaneamente o brilho do LED.
 
 - Atraso:
 
-  - k_msleep(100): O programa faz uma pausa de 100 milissegundos após cada loop. Isso controla a frequência das leituras do ADC e das atualizações de PWM, evitando carga excessiva da CPU e proporcionando uma experiência estável ao usuário.
+  - k_msleep(100): O programa pausa por 100 milissegundos após cada iteração. Isso controla a frequência das leituras do ADC e das atualizações do PWM, evitando carga excessiva na CPU e proporcionando uma experiência estável ao usuário.
 
-### Gráfico de resultado
+### Gráfico do resultado
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/adc.gif" style={{width:700, height:'auto'}}/></div>
 
 ## UART
 
-### Preparação de hardware
+### Preparação do hardware
 
 <div class="table-center">
  <table align="center">
@@ -446,11 +446,11 @@ A lógica central do código é executada dentro de um loop infinito while (1):
  </table>
 </div>
 
-### Implementação de software
+### Implementação do software
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-gps" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Baixar a biblioteca</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><span><font color={'FFFFFF'} size={"4"}> Baixe a biblioteca</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div><br />
 
@@ -938,73 +938,73 @@ static Coordinates transform(Coordinates gps)
 
 </details>
 
-**Configuração e Inicialização do Módulo GPS**
+**Configuração e inicialização do módulo GPS**
 
-- Módulo de Log `gps_app`:
+- Módulo de registro `gps_app`:
 
- -`LOG_MODULE_REGISTER(gps_app, LOG_LEVEL_INF):` Isso registra um módulo de log chamado gps_app e define seu nível de log como INFO. Isso permite que o programa envie informações por meio do sistema de log do Zephyr, o que é útil para depuração e monitoramento.
+ -`LOG_MODULE_REGISTER(gps_app, LOG_LEVEL_INF):` Isso registra um módulo de registro chamado gps_app e define seu nível de registro como INFO. Isso permite que o programa emita informações pelo sistema de registro do Zephyr, o que é útil para depuração e monitoramento.
 
-- Definições de Tipos e Macros:
+- Definições de tipos e macros:
 
- -`UBYTE`, `UWORD`, `UDOUBLE:`São aliases de tipos inteiros sem sinal personalizados que melhoram a legibilidade do código ao esclarecer o tamanho esperado das variáveis.
+ -`UBYTE`, `UWORD`, `UDOUBLE:`Estes são aliases personalizados para tipos inteiros sem sinal que melhoram a legibilidade do código ao esclarecer o tamanho esperado das variáveis.
 
-- `SENTENCE_SIZE, BUFFSIZE:` Definem tamanhos fixos para buffers usados para armazenar sentenças NMEA e buffers de dados maiores.
+- `SENTENCE_SIZE, BUFFSIZE:` Definem tamanhos fixos para buffers usados para armazenar sentenças NMEA e para buffers de dados maiores.
 
-- Macros como `HOT_START, SET_NMEA_OUTPUT:`Essas macros definem vários comandos do protocolo NMEA enviados ao módulo GPS L76X para configurar seu modo de operação, frequência de saída, taxa de baud e assim por diante.
+- Macros como `HOT_START, SET_NMEA_OUTPUT:`Essas macros definem vários comandos do protocolo NMEA enviados ao módulo GPS L76X para configurar seu modo de operação, frequência de saída, taxa de transmissão e assim por diante.
 
-- Definições de Struct:
+- Definições de estruturas:
 
-  - `GNRMC:` Esta struct é usada para armazenar informações-chave analisadas de uma sentença NMEA GNRMC (GPS Recommended Minimum Specific data), incluindo longitude, latitude, hora, status e direções cardeais.
+  - `GNRMC:` Esta estrutura é usada para armazenar informações essenciais extraídas de uma sentença NMEA GNRMC (dados mínimos específicos recomendados de GPS), incluindo longitude, latitude, horário, status e direções cardeais.
 
-  - `Coordinates:` Uma struct simples para armazenar a longitude e a latitude de uma coordenada geográfica.
+  - `Coordinates:` Uma estrutura simples para armazenar a longitude e a latitude de uma coordenada geográfica.
 
-- Variáveis Globais e Constantes:
+- Variáveis globais e constantes:
 
   - `buff_t:` Um buffer global de tamanho BUFFSIZE usado para armazenar dados brutos da UART.
 
- -` GPS: `Uma instância global da struct GNRMC usada para manter os dados de GPS analisados.
+ -` GPS: `Uma instância global da estrutura GNRMC usada para armazenar os dados de GPS analisados.
 
-- `uart_dev:` Um ponteiro para a struct do dispositivo UART, usado para comunicação UART.
+- `uart_dev:` Um ponteiro para a estrutura do dispositivo UART, usado para comunicação UART.
 
-- `new_gnrmc_available:` Uma flag booleana volátil que é definida como true quando uma nova sentença GNRMC válida é recebida, notificando o loop principal de que novos dados estão disponíveis para processamento.
+- `new_gnrmc_available:` Um sinalizador booleano volátil definido como verdadeiro quando uma nova sentença GNRMC válida é recebida, notificando o loop principal de que há novos dados disponíveis para processamento.
 
-- Função `uart_callback()`:
+- `uart_callback() Function:`
 
-  - Esta é uma função de callback de interrupção da UART que é acionada quando a UART recebe dados.
+  - Esta é uma função de retorno de chamada de interrupção da UART, acionada quando a UART recebe dados.
 
-  - A função lê o FIFO da UART byte a byte e processa os dados como uma sentença completa quando um caractere de nova linha \n é encontrado.
+  - A função lê a FIFO da UART byte por byte e processa os dados como uma sentença completa quando encontra um caractere de nova linha \n.
 
-**Função Principal main()**
+**Função principal main()**
 
-- Inicialização do Sistema:
+- Inicialização do sistema:
 
   - `nrfx_power_constlat_mode_request():` Solicita um modo de latência constante para garantir que o gerenciamento de energia não interfira nas operações em tempo real.
 
-  - `uart_dev = DEVICE_DT_GET:` Obtém o handle do dispositivo UART e usa device_is_ready() para verificar se o dispositivo está pronto.
+  - `uart_dev = DEVICE_DT_GET:` Obtém o identificador do dispositivo UART e usa device_is_ready() para verificar se o dispositivo está pronto.
 
-  - `uart_irq_callback_user_data_set()`and `uart_irq_rx_enable():`Essas funções configuram e habilitam a interrupção de recepção da UART, registrando a função uart_callback como o manipulador de interrupção para garantir a recepção assíncrona dos dados de GPS.
+  - `uart_irq_callback_user_data_set()`e `uart_irq_rx_enable():`Configuram e habilitam a interrupção de recepção da UART, registrando a função uart_callback como tratadora da interrupção para garantir a recepção assíncrona dos dados de GPS.
 
-- Inicialização do Módulo GPS:
+- Inicialização do módulo GPS:
 
-  - `L76X_Send_Command(SET_NMEA_OUTPUT):`Um comando é enviado para configurar o módulo GPS para emitir apenas sentenças NMEA específicas como GNRMC, reduzindo o tráfego de dados desnecessário.
+  - `L76X_Send_Command(SET_NMEA_OUTPUT):`Um comando é enviado para configurar o módulo GPS para emitir apenas as sentenças NMEA especificadas, como GNRMC, reduzindo o tráfego de dados desnecessário.
 
- -` L76X_Send_Command(SET_POS_FIX_1S): `Define a frequência de atualização de posição do módulo GPS para 1 segundo.
+ -` L76X_Send_Command(SET_POS_FIX_1S): `Define a frequência de atualização da posição do módulo GPS para 1 segundo.
 
-- Loop Principal:
+- Loop principal:
 
-  - O loop é executado indefinidamente, verificando continuamente a flag new_gnrmc_available.
+  - O loop é executado indefinidamente, verificando continuamente o sinalizador new_gnrmc_available.
 
-  - Se a flag for true, ele copia a sentença GPS mais recente de latest_gnrmc para buff_t e então chama L76X_Gat_GNRMC() para analisar os dados.
+  - Se o sinalizador for verdadeiro, ele copia a sentença GPS mais recente de latest_gnrmc para buff_t e, em seguida, chama L76X_Gat_GNRMC() para analisar os dados.
 
-  - Com base no resultado da análise, imprime a hora, a longitude e latitude WGS-84 e as coordenadas convertidas do Baidu e do Google.
+  - Com base no resultado da análise, ele exibe o horário, a longitude e a latitude WGS-84 e as coordenadas convertidas para Baidu e Google.
 
-  - Se GPS.Status for 0, imprime uma mensagem de "falha no posicionamento".
+  - Se GPS.Status for 0, ele exibe uma mensagem de "falha no posicionamento".
 
-  - Se não houver novos dados disponíveis, imprime "No new GNRMC data available."
+  - Se não houver novos dados disponíveis, ele exibe "Nenhum novo dado GNRMC disponível."
 
-  - k_msleep(2000): O programa pausa por 2 segundos após cada loop para controlar a frequência de saída.
+  - k_msleep(2000): O programa pausa por 2 segundos após cada iteração para controlar a frequência de saída.
 
-### Gráfico de resultados
+### Imagem do resultado
 
 <div class="table-center">
  <table align="center">
@@ -1017,13 +1017,13 @@ static Coordinates transform(Coordinates gps)
 
 ## I2C
 
-### Preparação de Hardware
+### Preparação do hardware
 
 <div class="table-center">
  <table align="center">
   <tr>
    <th>Seeed Studio XIAO nRF54L15 Sense</th>
-   <th>Placa de Expansão Base da Seeed Studio para XIAO</th>
+   <th>Placa de expansão Seeed Studio para XIAO</th>
   </tr>
   <tr>
    <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/2-101991422-XIAO-nRF54L15-Sense.jpg" style={{width:300, height:'auto'}}/></div></td>
@@ -1044,11 +1044,11 @@ static Coordinates transform(Coordinates gps)
  </table>
 </div>
 
-### Implementação de Software
+### Implementação de software
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-expansion-base-for-xiao/oled" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Baixar a biblioteca</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><span><font color={'FFFFFF'} size={"4"}> Baixe a biblioteca</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-0.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div><br />
 
@@ -1203,35 +1203,35 @@ int main(void) {
 
 ```
 
-**Configuração e Inicialização do Dispositivo de Exibição**
+**Configuração e inicialização do dispositivo de exibição**
 
-- Módulo de log `main_app`:
+- Módulo de registro `main_app`:
 
-  - #define LOG_LEVEL CONFIG_LOG_DEFAULT_LEVEL e LOG_MODULE_REGISTER(main_app, LOG_LEVEL) registram um módulo de log chamado main_app e definem seu nível de log para a configuração padrão do sistema. Isso permite que os desenvolvedores depurem e exibam informações facilmente por meio do sistema de log do Zephyr.
+  - #define LOG_LEVEL CONFIG_LOG_DEFAULT_LEVEL e LOG_MODULE_REGISTER(main_app, LOG_LEVEL) registram um módulo de registro chamado main_app e definem seu nível de registro como a configuração padrão do sistema. Isso permite que os desenvolvedores depurem e exibam informações facilmente por meio do sistema de registro do Zephyr.
 
 - Função `display_init()`:
 
-  - `*dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));:` Esta linha obtém o dispositivo de exibição escolhido a partir do Device Tree do Zephyr. Essa abordagem garante que o código seja independente de hardware.
+  - `*dev = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));:` Esta linha obtém o dispositivo de exibição selecionado na árvore de dispositivos do Zephyr. Essa abordagem garante que o código seja independente do hardware.
 
-  - `display_set_pixel_format(*dev, PIXEL_FORMAT_MONO10):`O código tenta definir o formato de pixel da tela para PIXEL_FORMAT_MONO10. Se isso falhar, ele tenta então PIXEL_FORMAT_MONO01. Isso garante que a tela opere em modo monocromático, o que é necessário para algumas tecnologias de exibição (por exemplo, OLED ou e-Paper).
+  - `display_set_pixel_format(*dev, PIXEL_FORMAT_MONO10):`O código tenta definir o formato de pixel da tela como PIXEL_FORMAT_MONO10. Se isso falhar, ele tenta PIXEL_FORMAT_MONO01. Isso garante que a tela opere em modo monocromático, necessário para algumas tecnologias de exibição (por exemplo, OLED ou e-Paper).
 
 - Função `framebuffer_setup()`:
 
-  - `cfb_framebuffer_init(dev):`Isso inicializa o Compact Framebuffer (CFB). O CFB é uma biblioteca gráfica leve no Zephyr usada para desenhar texto e gráficos simples em telas.
+  - `cfb_framebuffer_init(dev):`Isso inicializa o framebuffer compacto (CFB). O CFB é uma biblioteca gráfica leve do Zephyr usada para desenhar texto e gráficos simples em telas.
 
   - `cfb_framebuffer_clear(dev, true):`Isso limpa o framebuffer e grava imediatamente seu conteúdo na tela, garantindo uma tela limpa.
 
-  - `display_blanking_off(dev):`Isso desativa o recurso de blanking da tela, que normalmente é um sinal de que a tela está pronta para receber dados e exibir uma imagem.
+  - `display_blanking_off(dev):`Isso desativa o recurso de apagamento da tela, o que normalmente indica que ela está pronta para receber dados e exibir uma imagem.
 
 - Função `select_font()`:
 
   - `cfb_get_font_size():`Esta função percorre as fontes disponíveis para encontrar uma adequada.
 
-  - O código prioriza uma fonte de pixels` 8x8 `, pois é uma fonte pequena comum e fácil de ler.
+  - O código prioriza uma fonte de ` 8x8 `pixels, pois é uma fonte pequena, comum e fácil de ler.
 
   - Se uma fonte `8x8` não for encontrada, ele seleciona a primeira fonte disponível com tamanho diferente de zero como alternativa.
 
-  - `cfb_framebuffer_set_font(dev, chosen_font_idx):` Uma vez encontrada uma fonte adequada, ela é definida como a fonte atual para o framebuffer.
+  - `cfb_framebuffer_set_font(dev, chosen_font_idx):` Quando uma fonte adequada é encontrada, ela é definida como a fonte atual do framebuffer.
 
 - Função `print_text_by_row_col()`:
 
@@ -1239,34 +1239,34 @@ int main(void) {
 
 - `cfb_print():` Esta é a função principal da biblioteca CFB usada para imprimir texto na posição de pixel especificada.
 
-**Laço Principal**
-A lógica central do código é executada dentro de um laço infinito `while (1)`:
+**Laço principal**
+A lógica principal do código é executada em um laço infinito `while (1)`:
 
-- Limpeza da tela: `cfb_framebuffer_clear(dev, false):` No início de cada laço, isso limpa o framebuffer sem atualizar imediatamente a tela. Isso permite que vários elementos sejam desenhados de uma só vez, evitando cintilação na tela.
+- Limpeza da tela: `cfb_framebuffer_clear(dev, false):` No início de cada iteração, isso limpa o framebuffer sem atualizar imediatamente a tela. Isso permite desenhar vários elementos de uma só vez, evitando a cintilação da tela.
 
 - Impressão de texto:
 
-  - Duas strings, `line1_text` e `line2_text`, são definidas.
+  - Duas cadeias de caracteres, `line1_text` e `line2_text`, são definidas.
 
-  - print_text_by_row_col(): A função personalizada é usada para imprimir essas duas linhas de texto em posições específicas de linha e coluna na tela. A primeira linha é impressa em `(1, 2)` e a segunda linha em `(2, 1).`
+  - print_text_by_row_col(): A função personalizada é usada para imprimir essas duas linhas de texto nas posições de linha e coluna especificadas na tela. A primeira linha é impressa em `(1, 2)` e a segunda em `(2, 1).`
 
   - Atualização da tela: `cfb_framebuffer_finalize(dev)`: Esta função envia todos os comandos de desenho pendentes do framebuffer para a tela de uma só vez, fazendo com que todo o conteúdo apareça simultaneamente.
 
-  - Atraso: `k_sleep(K_MSEC(1000)):` Após cada laço, o programa pausa por 1000 milissegundos (1 segundo). Isso controla a frequência de atualização da tela, o que é adequado para aplicações que exibem informações estáticas, como um relógio ou dados de sensores, de forma estável.
+  - Atraso: `k_sleep(K_MSEC(1000)):` Após cada iteração, o programa pausa por 1000 milissegundos (1 segundo). Isso controla a frequência de atualização da tela, adequada para aplicações que exibem informações estáticas, como um relógio ou dados de sensores, de maneira estável.
 
-### Gráfico de resultado
+### Imagem do resultado
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nrf_oled.jpg" style={{width:700, height:'auto'}}/></div>
 
 ## SPI
 
-### Preparação de hardware
+### Preparação do hardware
 
 <div class="table-center">
  <table align="center">
   <tr>
    <th>Seeed Studio XIAO nRF54L15 Sense</th>
-   <th>Placa Controladora de ePaper para Seeed Studio XIAO</th>
+   <th>Placa controladora ePaper para Seeed Studio XIAO</th>
   </tr>
   <tr>
    <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/2-101991422-XIAO-nRF54L15-Sense.jpg" style={{width:300, height:'auto'}}/></div></td>
@@ -1291,7 +1291,7 @@ A lógica central do código é executada dentro de um laço infinito `while (1)
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-epaper" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Baixar a biblioteca</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><span><font color={'FFFFFF'} size={"4"}> Baixe a biblioteca</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div><br />
 
@@ -1411,57 +1411,57 @@ int main(void)
 
 **Inicialização do dispositivo:**
 
-- O código primeiro obtém o dispositivo de display da device tree usando `DEVICE_DT_GET(DT_CHOSEN(zephyr_display)).`
+- O código primeiro obtém o dispositivo de exibição da árvore de dispositivos usando `DEVICE_DT_GET(DT_CHOSEN(zephyr_display)).`
 
-- Em seguida, chama `device_is_ready()` para verificar se o dispositivo está devidamente inicializado e pronto para operação. Este é um primeiro passo crucial para qualquer interação com hardware.
+- Em seguida, chama `device_is_ready()` para verificar se o dispositivo foi inicializado corretamente e está pronto para operar. Esta é uma primeira etapa essencial para qualquer interação com o hardware.
 
 **Inicialização do LVGL:**
 
-- `lv_init()` é o ponto de entrada para a biblioteca gráfica LVGL. Ele deve ser chamado antes que quaisquer objetos LVGL sejam criados ou quaisquer operações sejam realizadas, pois inicializa o estado interno da biblioteca.
+- `lv_init()` é o ponto de entrada da biblioteca gráfica LVGL. Ela deve ser chamada antes da criação de qualquer objeto LVGL ou da execução de qualquer operação, pois inicializa o estado interno da biblioteca.
 
 **Limpeza da tela:**
 
-- A função `display_blanking_off()` é chamada. Para displays de E-Paper, isso normalmente aciona uma atualização completa para limpar qualquer conteúdo antigo na tela.
+- A função `display_blanking_off()` é chamada. Em telas E-Paper, isso normalmente aciona uma atualização completa para limpar qualquer conteúdo antigo da tela.
 
-- Para garantir ainda mais uma tela limpa, o código usa `lv_scr_act()` para obter a tela ativa atual e define sua cor de fundo como branca usando `lv_obj_set_style_bg_color()`, cobrindo toda a área de exibição.
+- Para garantir uma área de desenho limpa, o código usa `lv_scr_act()` para obter a tela ativa atual e define sua cor de fundo como branca usando `lv_obj_set_style_bg_color()`, cobrindo toda a área de exibição.
 
 **Preparação do layout da tela:**
 
-- As funções `lv_disp_get_hor_res()` e `lv_disp_get_ver_res()` são usadas para obter a largura e a altura reais do display, o que é útil para o posicionamento preciso de elementos de UI posteriormente.
+- As funções `lv_disp_get_hor_res()` e `lv_disp_get_ver_res()` são usadas para obter a largura e a altura reais da tela, o que ajuda no posicionamento preciso dos elementos da interface posteriormente.
 
-- O código também remove o padding da tela `(lv_obj_set_style_pad_all())` e a barra de rolagem `(lv_obj_set_scrollbar_mode())` para maximizar a área útil de desenho.
+- O código também remove o preenchimento interno da tela `(lv_obj_set_style_pad_all())` e a barra de rolagem ` (lv_obj_set_scrollbar_mode()) ` para maximizar a área de desenho utilizável.
 
-**Criação e configuração de elementos de UI:**
+**Criação e configuração dos elementos da interface:**
 
 - Painel: Um objeto de painel é criado com `lv_obj_create(scr)`. Seu tamanho e alinhamento centralizado são definidos usando `lv_obj_set_size()` e `lv_obj_align()`. Seu estilo, incluindo o fundo branco e a borda preta, é configurado com funções como `lv_obj_set_style_bg_color()` e `lv_obj_set_style_border_color().`
 
 - Rótulos:
 
-  - `lv_label_create()` é usado para criar rótulos de texto.
+  - `lv_label_create()` é usada para criar rótulos de texto.
 
-  - `lv_label_set_text()` define o conteúdo de texto dos rótulos.
+  - `lv_label_set_text()` define o conteúdo textual dos rótulos.
 
-  - `lv_obj_set_style_text_color()` e lv_obj_set_style_text_font() são usados para definir a cor do texto e o tamanho da fonte.
+  - `lv_obj_set_style_text_color()` e lv_obj_set_style_text_font() são usadas para definir a cor e o tamanho da fonte do texto.
 
-- A função `lv_obj_align()` posiciona cada rótulo em um local específico na tela, como centro, canto superior direito, canto inferior esquerdo e canto inferior direito.
+- A função `lv_obj_align()` posiciona cada rótulo em um local específico da tela, como centro, canto superior direito, canto inferior esquerdo e canto inferior direito.
 
 Quadrados: Um laço for é usado para criar quatro pequenos objetos quadrados. Seu tamanho, estilo (preenchimento branco com borda preta) e posição são definidos sequencialmente, organizando-os horizontalmente no canto superior esquerdo da tela.
 
-**Loop principal:**
+**Laço principal:**
 
-- O loop `while(1)` é a parte de execução contínua do programa.
+- O laço `The while(1)` é a parte do programa executada continuamente.
 
-- `lv_task_handler()` é chamado continuamente dentro do loop para processar todas as tarefas internas do LVGL, como atualizar elementos de UI e lidar com eventos.
+- `lv_task_handler()` é chamada continuamente dentro do laço para processar todas as tarefas internas do LVGL, como atualizar elementos da interface e tratar eventos.
 
-- `k_sleep(K_MSEC(1000))` pausa a thread por 1000 milissegundos. Para d estático
+- `k_sleep(K_MSEC(1000))` pausa a thread por 1000 milissegundos. Para d estáticos
 
-### Gráfico de resultado
+### Imagem do resultado
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/epaper_nrf54.jpg" style={{width:600, height:'auto'}}/></div>
 
-## Suporte técnico e discussão sobre o produto
+## Suporte técnico e discussão sobre produtos
 
-Obrigado por escolher nossos produtos! Estamos aqui para fornecer diferentes tipos de suporte para garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+Agradecemos por escolher nossos produtos! Estamos aqui para oferecer diferentes tipos de suporte e garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

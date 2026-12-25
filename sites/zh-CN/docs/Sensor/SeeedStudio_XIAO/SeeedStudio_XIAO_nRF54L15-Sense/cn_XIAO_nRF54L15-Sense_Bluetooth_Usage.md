@@ -1,38 +1,38 @@
 ---
 title: Seeed Studio XIAO nRF54L15 Sense BLE 使用指南
 description: |
-  XIAO nRF54L15 Sense 蓝牙低功耗 (BLE) 使用完整指南，包括广播、连接、GATT 服务和功耗优化。
+  使用 XIAO nRF54L15 Sense 的低功耗蓝牙（BLE）完整指南，包括广播、连接、GATT 服务和功耗优化。
 image: https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/1-101991422-XIAO-nRF54L15-Sense.webp
 slug: /xiao_nrf54l15_sense_bluetooth_usage
 keywords:
   - XIAO
   - nRF54L15
   - BLE
-  - Bluetooth
+  - 蓝牙
   - Zephyr
 last_update:
   date: 7/2/2025
   author: Jason
 sidebar_position: 3
 createdAt: '2025-07-28'
-updatedAt: '2025-09-17'
+updatedAt: '2025-09-15'
 url: https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_bluetooth_usage/
 ---
 
 以下示例代码专为 PlatformIO 设计，但也兼容 nRF Connect SDK。
 
 :::tip
-基于 VS Code，如果您想在 nRF Connect SDK 上使用以下案例，请参考提供的连接，添加 app.overlay 文件并修改 prj.conf 中的内容
+如果您想在基于 VS Code 的 nRF Connect SDK 中使用以下示例，请参考提供的链接，添加 app.overlay 文件并修改 prj.conf 中的内容。
 
-[XIAO nRF54L15 添加 overlay 文件并修改 conf 文件](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_getting_started/#/add-overlay-and-modify-the-conf-file/)。
+[XIAO nRF54L15 添加 overlay 文件并修改 conf 文件](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_getting_started/#/添加-overlay-并修改-conf-文件/)。
 
 :::
 
 ## BLE 观察者
 
-一个演示蓝牙低功耗观察者角色功能的简单应用程序。该应用程序将定期扫描附近的设备。如果发现任何设备，将设备地址、RSSI 值、广播类型和广播数据长度打印到控制台。
+这是一个演示低功耗蓝牙观察者角色功能的简单应用程序。该应用程序会定期扫描附近的设备。如果发现设备，就会将设备地址、RSSI 值、广播类型和广播数据长度输出到控制台。
 
-如果使用的蓝牙低功耗控制器支持扩展扫描，您可以在项目配置文件 `prj.conf` 中启用 `CONFIG_BT_EXT_ADV`。有关更多详细信息，请参考项目配置文件。
+如果所使用的低功耗蓝牙控制器支持扩展扫描，您可以在项目配置文件 `prj.conf` 中启用 `CONFIG_BT_EXT_ADV`。有关更多详细信息，请参阅项目配置文件。
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/obersever.png" alt="XIAO nRF54L15 Observer" style={{width:900, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
@@ -41,7 +41,7 @@ url: https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_bluetooth_usage/
 
 ### 添加 XIAO nRF54L15 开发板
 
-要将 XIAO nRF54L15(Sense) 开发板添加到 NCS (nRF Connect SDK)，您可以参考 Seeed Studio Wiki 上的["入门指南"](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_getting_started/)。该指南将提供详细的操作说明。
+要将 XIAO nRF54L15(Sense) 开发板添加到 NCS（nRF Connect SDK），您可以参考 Seeed Studio Wiki 上的[“入门指南”](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_getting_started/)。该指南详细介绍了操作过程。
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/nrf" target="_blank" rel="noopener noreferrer">
@@ -86,13 +86,13 @@ int main(void)
 
 :::note
 
-- `main.c:` 初始化蓝牙子系统并启动观察者演示。
+- `main.c:` 初始化蓝牙子系统并启动观察者演示程序。
 
 - `bt_enable(NULL):` 初始化蓝牙子系统。
 
 - `observer_start():` 调用启动观察者的函数。
 
-- `printk("Exiting %s thread.\n", __func__):` 在主函数退出时打印消息。
+- `printk("Exiting %s thread.\n", __func__):` 在主函数退出时输出一条消息。
 
 :::
 
@@ -208,46 +208,46 @@ int observer_start(void)
 
 :::note
 
-- `device_found:`在扫描过程中发现设备时调用的回调函数。它打印设备的地址、RSSI、类型和AD数据长度。
+- `device_found:`扫描过程中发现设备时调用的回调函数。它会输出设备的地址、RSSI、类型和广播数据长度。
 
-- `scan_recv:` 用于扩展广播的回调函数，打印接收到的广播数据包的详细信息，包括设备地址、发射功率、RSSI和广播数据。
+- `scan_recv:` 用于扩展广播的回调函数，输出接收到的广播数据包的详细信息，包括设备地址、发射功率、RSSI 和广播数据。
 
-- `data_cb:`由bt_data_parse使用的回调函数，用于从广播数据中提取设备名称。它处理缩短名称和完整名称。
+- `data_cb:`由 bt_data_parse 使用的回调函数，用于从广播数据中提取设备名称。它可以处理缩短名称和完整名称。
 
-- `phy2str:` 将PHY（物理层）值转换为人类可读字符串（例如"LE 1M"、"LE 2M"等）的辅助函数。
+- `phy2str:` 将 PHY（物理层）值转换为易读字符串的辅助函数（例如“LE 1M”、“LE 2M”等）。
 
 - `observer_start:`启动观察者的主函数。它定义扫描参数并启动扫描过程。
 
-- `bt_le_scan_start:` 使用指定参数和发现设备时的回调函数启动BLE扫描的函数。
+- `bt_le_scan_start:` 使用指定参数和发现设备时调用的回调函数启动 BLE 扫描的函数。
 
 :::
 
-## BLE广播
+## BLE 广播
 
-这个蓝牙广播教程基于官方[示例](https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/lessons/lesson-2-bluetooth-le-advertising/topic/blefund-lesson-2-exercise-1/)代码，经过修改以在Nordic Connect SDK上运行。结合我们的开发板和官方文档，您可以深入了解更多蓝牙[应用](https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/)。
+本蓝牙广播教程基于官方[示例](https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/)，其代码经过修改，可在 Nordic Connect SDK 上运行。结合我们的开发板和官方文档，您可以深入了解更多蓝牙[应用](https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/)。
 
-当手机未连接到XIAO nRF54L15时，板载指示灯将保持常亮。一旦手机成功连接，指示灯将开始闪烁，表示已建立连接。
+当手机未连接到 XIAO nRF54L15 时，板载指示灯将保持常亮。手机成功连接后，指示灯将开始闪烁，表示连接已建立。
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/BLE.gif" alt="XIAO nRF54L15 Ultra-low Power Consumption in System Off Mode" style={{width:900, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
-    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>手机连接XIAO nRF54L15</em></p>
+    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>手机连接 XIAO nRF54L15</em></p>
 </div>
 
-### BLE广播软件安装
+### 安装 BLE 广播软件
 
-对于这个示例，您需要在手机上下载官方蓝牙测试[应用](https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-mobile)nRF Connect。
+在本示例中，您需要在手机上下载官方蓝牙测试[应用](https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-mobile) nRF Connect。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nrfconnect_app.png" style={{width:600, height:'auto'}}/></div>
 
-将程序烧录到XIAO nRF54L15 Sense开发板后，您可以打开nRF Connect应用的主页面与其交互。
+将程序烧录到 XIAO nRF54L15 Sense 开发板后，您可以打开 nRF Connect 应用的主页与其交互。
 
-- 步骤1. 在nRF Connect应用中，点击右上角的扫描按钮开始扫描蓝牙设备。
+- 步骤 1. 在 nRF Connect 应用中，点击右上角的扫描按钮，开始扫描蓝牙设备。
 
-- 步骤2. 接下来，在"Name"字段中输入您的XIAO nRF54L15 Sense设备名称。这将帮助您过滤并快速定位您的设备。
+- 步骤 2. 接下来，在 "Name" 字段中输入 XIAO nRF54L15 Sense 设备的名称。这有助于您筛选并快速找到设备。
 
-- 步骤3. 在扫描结果区域，找到您的XIAO nRF54L15 Sense设备并点击旁边的"Connect"按钮。
+- 步骤 3. 在扫描结果区域中找到您的 XIAO nRF54L15 Sense 设备，然后点击其旁边的 "Connect" 按钮。
 
-成功连接后，您将进入设备详情页面。在此页面上，您可以观察不同时间段内的蓝牙信号强度（RSSI）分布，这有助于您了解设备连接的稳定性。
+连接成功后，您将进入设备详情页面。在此页面上，您可以观察不同时段的蓝牙信号强度（RSSI）分布，从而了解设备连接的稳定性。
 
 <div class="table-center">
  <table align="center">
@@ -260,7 +260,7 @@ int observer_start(void)
 
 ### 添加 XIAO nRF54L15 开发板
 
-要将 XIAO nRF54L15(Sense) 开发板添加到 NCS (nRF Connect SDK) 中，您可以参考 Seeed Studio Wiki 上的["入门指南"](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_getting_started/)。该指南将提供详细的操作步骤说明。
+要将 XIAO nRF54L15(Sense) 开发板添加到 NCS（nRF Connect SDK），您可以参考 Seeed Studio Wiki 上的[“入门指南”](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_getting_started/)。该指南详细介绍了操作过程。
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/nrf" target="_blank" rel="noopener noreferrer">
@@ -384,48 +384,48 @@ int main(void)
 
 - `sd:` 定义扫描响应数据，其中包含一个 URI（统一资源标识符）。
 
-- `connected:` 当蓝牙设备成功连接时执行此回调函数。它将 device_connected 标志设置为 true。
+- `connected:` 蓝牙设备成功连接时执行此回调函数。它将 device_connected 标志设为真。
 
-- `disconnected:` 当蓝牙设备断开连接时执行此回调函数。它将 device_connected 标志设置为 false 并重新启动广播以允许新连接。
+- `disconnected:` 蓝牙设备断开连接时执行此回调函数。它将 device_connected 标志设为假，并重新启动广播以允许新的连接。
 
-- `conn_callbacks:` 定义连接回调的结构，将 connected 和 disconnected 函数分配给各自的事件。
+- `conn_callbacks:` 定义连接回调的结构体，将连接和断开连接函数分配给各自的事件。
 
 - `main:` 程序的主函数。
 
 - `gpio_is_ready_dt:` 检查 LED GPIO 设备是否就绪。
 
-- `gpio_pin_configure_dt:` 将 LED 引脚配置为输出，初始设置为非活动状态。
+- `gpio_pin_configure_dt:` 将 LED 引脚配置为输出，初始状态设为非活动。
 
 - `bt_enable(NULL):` 初始化蓝牙子系统。
 
 - `bt_le_adv_start:` 启动蓝牙广播。此代码使用 ad 和 sd 数据启动可连接广播。
 
-- `while (1):` 根据连接状态控制 LED 行为的无限循环。
+- `while (1):`根据连接状态控制 LED 行为的无限循环。
 
-- `gpio_pin_toggle_dt:` 切换 LED 的开关状态。
+- `gpio_pin_toggle_dt:`切换 LED 的开关状态。
 
-- `k_sleep:` 让线程休眠指定的时间。
+- `k_sleep:`使线程休眠指定的时间。
 
-- `device_connected:` 跟踪连接状态的布尔标志。当设备连接时，LED 以 500ms 间隔闪烁。当设备未连接时，LED 关闭，程序休眠 1000ms。
+- `device_connected:`用于跟踪连接状态的布尔标志。设备连接时，LED 每隔 500 毫秒闪烁一次。设备未连接时，LED 熄灭，程序休眠 1000 毫秒。
 
-- `LOG_INF, LOG_ERR:` 用于记录信息和错误的函数。
+- `LOG_INF, LOG_ERR:`用于记录信息和错误的函数。
 
 :::
 
-## BLE Central/GATT Write
+## BLE 中心设备/GATT 写入
 
-这些代码文件共同实现了一个蓝牙低功耗（BLE）中央设备。中央设备持续扫描附近的蓝牙外围设备，当找到特定设备（RSSI 大于 -50）时自动建立连接。一旦建立连接，它会执行 GATT（通用属性配置文件）MTU（最大传输单元）交换以优化数据传输效率。
+这些代码文件共同实现了一个低功耗蓝牙（BLE）中心设备。中心设备持续扫描附近的蓝牙外设，并在找到特定设备（RSSI 大于 -50）时自动建立连接。连接建立后，它会执行 GATT（通用属性配置文件）MTU（最大传输单元）交换，以优化数据传输效率。
 
-程序的核心功能是持续向连接的外围设备发送 GATT Write Without Response 命令。这通常用于性能测试，例如测量蓝牙连接的数据吞吐量或写入速率。
+该程序的核心功能是持续向已连接的外设发送 GATT 无响应写入命令。这通常用于性能测试，例如测量蓝牙连接的数据吞吐量或写入速率。
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/gatt.png" alt="XIAO nRF54L15 gatt" style={{width:900, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
-    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>gatt 结果</em></p>
+    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>GATT 结果</em></p>
 </div>
 
 ### 添加 XIAO nRF54L15 开发板
 
-要将 XIAO nRF54L15(Sense) 开发板添加到 NCS（nRF Connect SDK），您可以参考 Seeed Studio Wiki 上的["入门指南"](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_getting_started/)。该指南将提供详细的操作说明。
+要将 XIAO nRF54L15(Sense) 开发板添加到 NCS（nRF Connect SDK），您可以参考 Seeed Studio Wiki 上的[“入门指南”](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_getting_started/)。该指南详细介绍了操作过程。
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/nrf" target="_blank" rel="noopener noreferrer">
@@ -433,7 +433,7 @@ int main(void)
     </a>
 </div>
 
-### BLE Central/GATT 代码
+### BLE 中心设备/GATT 代码
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/central_gatt_write" target="_blank" rel="noopener noreferrer">
@@ -458,7 +458,7 @@ int main(void)
 
 :::note
 
-- `main:` 程序的入口点。它调用 `central_gatt_write` 函数，计数为 `0U`，这意味着写入命令将无限期发送。
+- `main:` 程序的入口点。它调用 `central_gatt_write` 函数，并将计数设为 `0U`，这意味着写入命令将无限期发送。
 
 :::
 **central_gatt_write.c**
@@ -600,15 +600,15 @@ uint32_t central_gatt_write(uint32_t count)
 
 :::note
 
-- `device_found:` 在扫描过程中发现新设备时触发的回调函数。它打印找到的设备信息，并尝试连接既可连接又在近距离内的设备（RSSI 大于 -50）。在创建连接之前，它会停止扫描过程。
+- `device_found:` 扫描期间发现新设备时触发的回调函数。它会打印所发现设备的信息，并尝试连接既可连接又距离较近的设备（RSSI 大于 -50）。它会在建立连接之前停止扫描。
 
-- `start_scan:` 启动主动 BLE 扫描的函数，使用 `device_found` 作为发现设备的回调函数。
+- `start_scan:` 启动主动 BLE 扫描的函数，使用 `device_found` 作为发现设备时的回调函数。
 
-- `mtu_updated:` GATT MTU 更新的回调函数，打印新的 TX 和 RX MTU 大小。
+- `mtu_updated:` GATT MTU 更新的回调函数，用于打印新的发送和接收 MTU 大小。
 
-- `gatt_callbacks:` 注册 `mtu_updated` 函数作为 GATT 事件回调的结构体。
+- `gatt_callbacks:` 将 ` mtu_updated ` 函数注册为 GATT 事件回调函数的结构体。
 
-- `central_gatt_write:` 中心设备应用程序的主函数。它初始化蓝牙子系统，注册 GATT 回调，并开始扫描设备。然后进入循环，等待连接并重复调用 write_cmd 来执行 GATT 写入。该循环可以配置为运行特定次数或无限期运行。
+- `central_gatt_write:` 中心设备应用程序的主函数。它初始化蓝牙子系统、注册 GATT 回调函数并开始扫描设备。随后进入循环，等待连接并反复调用 write_cmd 执行 GATT 写入。该循环可配置为运行指定次数或无限期运行。
 
 :::
 
@@ -851,15 +851,15 @@ int write_cmd(struct bt_conn *conn)
 
 :::note
 
-- `write_cmd_cb:`一个用于 bt_gatt_write_without_response_cb 的回调函数。它计算并打印写入次数、长度和数据速率（以每秒比特数 bps 为单位）。如果自上次接收数据以来的时间超过一秒，它会重置这些指标。
+- `write_cmd_cb:` bt_gatt_write_without_response_cb 的回调函数。它计算并打印写入次数、长度和以比特每秒（bps）为单位的数据速率。如果距离上次接收数据的时间超过一秒，它会重置这些指标。
 
-- `mtu_exchange_cb:`一个在 MTU（最大传输单元）交换过程后调用的回调函数。它打印交换是否成功或失败，并显示新的 MTU 大小。
+- `mtu_exchange_cb:` MTU（最大传输单元）交换过程结束后调用的回调函数。它会打印交换成功或失败的结果，并显示新的 MTU 大小。
 
-- `mtu_exchange:`启动 MTU 交换过程。它首先打印当前 MTU，然后尝试进行交换，使用 mtu_exchange_cb 作为回调。
+- `mtu_exchange:`启动 MTU 交换过程。它首先打印当前 MTU，然后尝试进行交换，并使用 mtu_exchange_cb 作为回调函数。
 
-- `connected:`连接建立时执行的回调函数。它打印已连接设备的地址及其角色。然后存储连接的引用并启动 MTU 交换。如果启用了安全性，它会尝试设置安全级别。
+- `connected:`建立连接时执行的回调函数。它打印已连接设备的地址及其角色，然后保存对该连接的引用并启动 MTU 交换。如果启用了安全功能，它会尝试设置安全级别。
 
-- `disconnected:`连接终止时执行的回调函数。它打印已断开连接设备的地址、其角色和断开连接的原因。它清除连接引用，如果设备是中心设备，则重新启动扫描。
+- `disconnected:`连接终止时执行的回调函数。它打印已断开连接设备的地址、角色以及断开原因。它会清除连接引用，如果该设备是中心设备，则重新启动扫描。
 
 - `le_param_req:` 用于处理来自外围设备的 LE 连接参数更新请求的回调函数。它打印请求的参数（间隔、延迟和超时）。
 
@@ -867,13 +867,13 @@ int write_cmd(struct bt_conn *conn)
 
 - `security_changed:`连接的安全级别发生变化时调用的回调函数。
 
-- `write_cmd:` 准备并发送不需要响应的 GATT 写入命令的函数。它根据当前 MTU 确定最大数据长度，并将数据发送到句柄 0x0001。它使用 write_cmd_cb 作为回调。
+- `write_cmd:` 用于准备并发送无需响应的 GATT 写入命令的函数。它根据当前 MTU 确定最大数据长度，并将数据发送到句柄 0x0001。它使用 write_cmd_cb 作为回调函数。
 
 :::
 
 ## 技术支持与产品讨论
 
-感谢您选择我们的产品！我们在这里为您提供不同的支持，以确保您使用我们产品的体验尽可能顺畅。我们提供多种沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们致力于为您提供多种支持，确保您尽可能顺畅地使用我们的产品。我们提供多种沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
