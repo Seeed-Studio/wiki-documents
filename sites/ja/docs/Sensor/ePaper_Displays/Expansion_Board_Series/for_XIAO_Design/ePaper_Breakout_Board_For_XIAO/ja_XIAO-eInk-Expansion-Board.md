@@ -1,8 +1,8 @@
 ---
-description: ePaper Breakout Board 入門ガイド
-title: ePaper Breakout Board 入門ガイド
+description: "SPI E Ink パネルを駆動するための、すべての Seeed Studio XIAO ボードに対応したコンパクトな24ピン FPC ePaper ブレークアウトボード。"
+title: ePaper ブレークアウトボードの入門ガイド
 keywords:
-  - XIAO eInk Expansion
+  - XIAO eInk 拡張
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /XIAO-eInk-Expansion-Board
 sku: 104990843,104990845,104990846,104990847,104990853,104990855,104990857,104990858,104990859,104990861,105990172
@@ -11,7 +11,7 @@ last_update:
   date: 05/23/2023
   author: Carla
 createdAt: '2023-10-30'
-updatedAt: '2026-04-28'
+updatedAt: '2026-04-27'
 url: https://wiki.seeedstudio.com/ja/XIAO-eInk-Expansion-Board/
 ---
 # ePaper Breakout Board 入門ガイド

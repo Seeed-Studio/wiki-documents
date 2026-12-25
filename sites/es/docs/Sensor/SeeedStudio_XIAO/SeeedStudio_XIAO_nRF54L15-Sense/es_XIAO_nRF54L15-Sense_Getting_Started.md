@@ -1,6 +1,6 @@
 ---
 title: Seeed Studio XIAO nRF54L15(Sense)
-description: ''
+description: "Placa Nordic nRF54L15 (Arm Cortex-M33 de 128 MHz + coprocesador RISC-V, 1,5 MB de NVM, 256 KB de RAM) con BLE 6.0, Matter, Thread, Zigbee y NFC; Sense añade una IMU de 6 ejes y un micrófono PDM."
 image: https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/1-101991422-XIAO-nRF54L15-Sense.webp
 slug: /xiao_nrf54l15_sense_getting_started
 sku: 101991421, 101991422, 114993696, 114993697, 100039813
@@ -12,7 +12,7 @@ last_update:
   author: Jason
 sidebar_position: 0
 createdAt: '2025-07-28'
-updatedAt: '2026-11-25'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/es/xiao_nrf54l15_sense_getting_started/
 ---
 import Tabs from '@theme/Tabs';

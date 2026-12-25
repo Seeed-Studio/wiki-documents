@@ -1,15 +1,15 @@
 ---
-description: 24GHz mmWave Human Static Presence Lite
-title: 24GHz mmWave Human Static Presence Lite
+description: "MR24HPC1 24 GHz FMCW ミリ波人体静止存在検知モジュール Lite は、存在、動きのエネルギー、距離を UART 経由で出力します。"
+title: 24GHz ミリ波人体静止存在検知 Lite
 keywords:
-  - mmWave_radar_sensor
+  - ミリ波_レーダー_センサー
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR24HPC1
 sku: 101991030
 last_update:
   date: 03/03/2023
   author: Citric
-createdAt: '2025-05-27'
+createdAt: '2023-01-12'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Radar_MR24HPC1/
 ---

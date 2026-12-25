@@ -1,5 +1,5 @@
 ---
-description: Este artículo proporciona instrucciones sobre cómo crear la interfaz de usuario para la pantalla de papel de la reTerminal E Serie en SquareLine.
+description: "Diseña interfaces de usuario LVGL en SquareLine Vision y despliégalas en pantallas de tinta electrónica reTerminal E Serie con ESP32-S3."
 title: Trabajar con SquareLine Vision
 image: https://files.seeedstudio.com/wiki/reterminal_e10xx/img/sample_5.webp
 slug: /reterminal_e10xx_with_squareline_vision
@@ -8,7 +8,7 @@ last_update:
   date: 10/29/2025
   author: Zovey
 createdAt: '2025-11-03'
-updatedAt: '2026-07-09'
+updatedAt: '2026-06-30'
 url: https://wiki.seeedstudio.com/es/reterminal_e10xx_with_squareline_vision/
 ---
 

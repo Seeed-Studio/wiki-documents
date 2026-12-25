@@ -1,6 +1,6 @@
 ---
-title: 使用 Seeed Studio XIAO nRF54L15 Sense 进行引脚复用
-description: ''
+title: Seeed Studio XIAO nRF54L15 Sense 引脚复用
+description: "XIAO nRF54L15 Sense 在 Zephyr/PlatformIO 上的引脚复用指南，涵盖数字 GPIO、14 位 ADC、UART、I2C 和 SPI 设备树配置。"
 image: https://files.seeedstudio.com/wiki/XIAO_MG24/Getting_Start/top.jpg
 slug: /xiao_nrf54l15_sense_pin_multiplexing
 sidebar_position: 2
@@ -11,7 +11,7 @@ last_update:
   date: 7/2/2025
   author: Jason
 createdAt: '2025-07-28'
-updatedAt: '2026-11-25'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_pin_multiplexing/
 ---
 

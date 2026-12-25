@@ -1,6 +1,6 @@
 ---
-description: 本页面是 XIAO 7.5" 电子纸面板的导航页面。
-title: XIAO 7.5" 电子纸面板入门指南
+description: "XIAO 7.5 英寸 800x480 单色电子纸智能面板，由 XIAO ESP32-C3 驱动，配备封闭式外框和电池，适用于 Home Assistant、ESPHome、TRMNL 和 Arduino。"
+title: XIAO 7.5 英寸电子纸面板入门指南
 image: https://files.seeedstudio.com/wiki/xiao_075inch_epaper_panel/100.webp
 slug: /xiao_075inch_epaper_panel
 sku: 114993635

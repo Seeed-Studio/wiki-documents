@@ -1,6 +1,6 @@
 ---
-description: この記事では、Seeed Studio XIAO Debug Mateの包括的な紹介と使用ガイドを提供します。
-title: XIAO Debug Mateの入門ガイド
+description: "ESP32-S3を搭載したXIAOボード向けのオールインワンDAPLink/OpenOCD SWDデバッガー、UARTモニター、電力プロファイラー。2.01インチ240x296 TFT LCDと36個のLEDによるステータスマトリックスを搭載。"
+title: XIAO Debug Mate 入門ガイド
 image: https://files.seeedstudio.com/wiki/xiao_debug_mate/main_1.webp
 slug: /getting_started_with_xiao_debug_mate
 sku: 109990585
@@ -8,7 +8,7 @@ sidebar_position: 1
 last_update:
   date: 10/22/2025
   author: Citric
-createdAt: '2025-11-25'
+createdAt: '2025-10-30'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/getting_started_with_xiao_debug_mate/
 ---

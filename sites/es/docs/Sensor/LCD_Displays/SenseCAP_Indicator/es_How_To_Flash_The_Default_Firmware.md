@@ -1,6 +1,6 @@
 ---
-description: Flashear el Firmware Nativo
-title: Actualizar y Flashear Firmware
+description: "Flashea y restaura el firmware original de fábrica en los microcontroladores ESP32-S3 y RP2040 de SenseCAP Indicator mediante USB Type-C, utilizando esptool y almacenamiento masivo UF2."
+title: Actualizar y flashear el firmware
 keywords:
   - SenseCAP Indicator
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -10,8 +10,8 @@ sidebar_position: 3
 last_update:
   date: 11/17/2023
   author: Spencer
-createdAt: '2025-09-03'
-updatedAt: '2025-10-20'
+createdAt: '2023-05-01'
+updatedAt: '2025-10-17'
 url: https://wiki.seeedstudio.com/es/SenseCAP_Indicator_How_To_Flash_The_Default_Firmware/
 ---
 import Tabs from '@theme/Tabs';

@@ -1,6 +1,6 @@
 ---
-description: Seeed Studio XIAO RP2350 のピン多重化
-title: ピン多重化 (Arduino)
+description: "XIAO RP2350（Raspberry Pi RP2350）のArduinoにおけるピン多重化ガイド。PWM対応のデジタルI/O 19本、ADC入力3本、UART、I2C、SPIについて説明します。"
+title: ピン多重化（Arduino）
 keywords:
   - xiao
 image: https://files.seeedstudio.com/wiki/XIAO-RP2350/img/xiao_rp2350_pins/2350image.png
@@ -10,7 +10,7 @@ last_update:
   date: 11/02/2024
   author: Allen
 createdAt: '2024-11-13'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/XIAO_RP2350_Pin_Multiplexing/
 ---
 

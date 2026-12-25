@@ -1,6 +1,6 @@
 ---
-title: Seeed Studio XIAO nRF54L15 Sense でのピン多重化
-description: ''
+title: Seeed Studio XIAO nRF54L15 Sense のピン多重化
+description: "Zephyr/PlatformIO 上の XIAO nRF54L15 Sense におけるピン多重化ガイド。デジタル GPIO、14 ビット ADC、UART、I2C、SPI のデバイスツリー設定を解説します。"
 image: https://files.seeedstudio.com/wiki/XIAO_MG24/Getting_Start/top.jpg
 slug: /xiao_nrf54l15_sense_pin_multiplexing
 sidebar_position: 2
@@ -11,7 +11,7 @@ last_update:
   date: 7/2/2025
   author: Jason
 createdAt: '2025-07-28'
-updatedAt: '2026-11-25'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_pin_multiplexing/
 ---
 

@@ -1,6 +1,6 @@
 ---
-description: Seeed Studio XIAO CH32X035 のピン多重化
-title: Seeed Studio XIAO CH32X035 のピン多重化
+description: "XIAO CH32X035（WCH CH32X035G8U6 RISC-V）のピン多重化ガイド。18本のデジタル入出力、17本のPWM出力、10チャンネルのADC、ハードウェアUART、I2C、SPIについて説明します。"
+title: Seeed Studio XIAO CH32X035のピン多重化
 keywords:
   - Seeed Studio XIAO CH32X035
   - Arduino

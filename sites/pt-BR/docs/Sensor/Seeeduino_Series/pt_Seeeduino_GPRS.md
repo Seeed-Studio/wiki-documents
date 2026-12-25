@@ -1,5 +1,5 @@
 ---
-description: Seeeduino GPRS
+description: "Placa IoT Seeeduino GPRS com ATmega32U4 + SIM800H GSM/GPRS quadribanda, Bluetooth 3.0 e rádio FM, com suporte a dados celulares, SMS e chamadas de voz."
 title: Seeeduino GPRS
 keywords:
   - Seeeduino
@@ -10,7 +10,7 @@ last_update:
   date: 1/31/2023
   author: shuxu hu
 createdAt: '2023-02-01'
-updatedAt: '2026-03-13'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/Seeeduino_GPRS/
 ---
 

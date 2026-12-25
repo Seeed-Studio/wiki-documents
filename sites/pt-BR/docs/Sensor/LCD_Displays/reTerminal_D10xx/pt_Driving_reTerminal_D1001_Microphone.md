@@ -1,7 +1,7 @@
 ---
-description: Este artigo explica como acionar o microfone I2S no reTerminal D1001 e implementar um loop de gravação de 10 segundos e reprodução de 10 segundos com o alto-falante.
+description: "Capture áudio PCM de dois microfones pelo ADC ES7210 e crie um ciclo de gravação e reprodução com ESP-IDF usando o caminho de áudio do alto-falante ES8311 no reTerminal D1001."
 sku: 100058144
-title: Acionando o Microfone do reTerminal D1001
+title: Controlando o microfone do reTerminal D1001
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp
 slug: /driving_reterminal_d1001_microphone
 last_update:

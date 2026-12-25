@@ -1,6 +1,6 @@
 ---
-description: Seeed Studio XIAO ESP32C3 入門ガイド
-title: Seeed Studio XIAO ESP32C3 入門ガイド
+description: "Espressif ESP32-C3 32ビット RISC-V（160 MHz、4 MB フラッシュ、400 KB SRAM）を搭載し、11個のPWM GPIO、4個のADCピン、U.FLアンテナ、リチウムイオン電池の充電機能を備えた2.4 GHz Wi-FiおよびBLE 5.0ボード。"
+title: Seeed Studio XIAO ESP32C3 入門
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /XIAO_ESP32C3_Getting_Started
 sku: 113991054,102010633,101991467
@@ -9,7 +9,7 @@ last_update:
   date: 08/14/2024
   author: Spencer
 createdAt: '2022-11-22'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/XIAO_ESP32C3_Getting_Started/
 ---
 import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';

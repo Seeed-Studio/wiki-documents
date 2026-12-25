@@ -403,16 +403,20 @@ jobs:
           fi
 
           {
-            git diff --no-renames --name-only -- \
+            git diff --no-renames --name-only -z -- \
               sites/zh-CN/docs sites/ja/docs sites/es/docs sites/pt-BR/docs
-            git ls-files --others --exclude-standard -- \
-              sites/zh-CN/docs sites/ja/docs sites/es/docs sites/pt-BR/docs
-          } | sort -u > /tmp/translation-changed-files.txt
 
-          if [ -s /tmp/translation-changed-files.txt ]; then
+            git ls-files --others --exclude-standard -z -- \
+              sites/zh-CN/docs sites/ja/docs sites/es/docs sites/pt-BR/docs
+          } | sort -zu > /tmp/translation-changed-files.nul
+
+          if [ -s /tmp/translation-changed-files.nul ]; then
             echo "had_changes=true" >> "$GITHUB_OUTPUT"
             echo "📦 本次已生成/修改的译文文件："
-            cat /tmp/translation-changed-files.txt
+
+            while IFS= read -r -d '' relpath; do
+              printf ' - %s\n' "$relpath"
+            done < /tmp/translation-changed-files.nul
           else
             echo "had_changes=false" >> "$GITHUB_OUTPUT"
             echo "ℹ️ 本次没有生成可保存的译文文件"
@@ -465,9 +469,7 @@ jobs:
             git checkout -B "$BRANCH" "origin/$BASE_REF"
           fi
 
-          while IFS= read -r relpath; do
-            [ -z "$relpath" ] && continue
-
+          while IFS= read -r -d '' relpath; do
             case "$relpath" in
               sites/zh-CN/docs/*|sites/ja/docs/*|sites/es/docs/*|sites/pt-BR/docs/*)
                 ;;
@@ -487,7 +489,7 @@ jobs:
               rm -f "$relpath"
               echo "  删除: $relpath"
             fi
-          done < /tmp/translation-changed-files.txt
+          done < /tmp/translation-changed-files.nul
 
           git config user.email "action@github.com"
           git config user.name "GitHub Action Bot"

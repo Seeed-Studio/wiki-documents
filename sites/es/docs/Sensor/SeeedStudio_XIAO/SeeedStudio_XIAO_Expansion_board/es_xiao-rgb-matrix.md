@@ -1,6 +1,6 @@
 ---
-description: Primeros pasos con la MATRIZ RGB 6x10 para XIAO
-title: Primeros pasos con la MATRIZ RGB 6x10 para XIAO
+description: "Shield de expansión con matriz LED RGB direccionable WS2812B de 6x10 (60 NeoPixels) y cadena de datos de un solo cable para placas Seeed Studio XIAO."
+title: Primeros pasos con 6x10 RGB MATRIX para XIAO
 keywords:
   - XIAO RGB
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
@@ -9,7 +9,7 @@ sku: 104030107
 last_update:
   date: 08/11/2023
   author: Citric
-createdAt: '2025-09-03'
+createdAt: '2023-08-14'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/es/rgb_matrix_for_xiao/
 ---

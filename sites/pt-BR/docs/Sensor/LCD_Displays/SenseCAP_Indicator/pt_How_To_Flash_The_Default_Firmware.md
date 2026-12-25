@@ -1,6 +1,6 @@
 ---
-description: Gravar o firmware nativo
-title: Atualizar e Gravar Firmware
+description: "Grave e restaure o firmware original de fábrica nos MCUs ESP32-S3 e RP2040 do SenseCAP Indicator via USB Type-C usando esptool e armazenamento em massa UF2."
+title: Atualizar e gravar firmware
 keywords:
   - SenseCAP Indicator
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -11,7 +11,7 @@ last_update:
   date: 11/17/2023
   author: Spencer
 createdAt: '2023-05-01'
-updatedAt: '2026-03-19'
+updatedAt: '2025-10-17'
 url: https://wiki.seeedstudio.com/pt-br/SenseCAP_Indicator_How_To_Flash_The_Default_Firmware/
 ---
 import Tabs from '@theme/Tabs';

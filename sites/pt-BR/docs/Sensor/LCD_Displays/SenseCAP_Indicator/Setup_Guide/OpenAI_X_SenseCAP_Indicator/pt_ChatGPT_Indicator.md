@@ -1,8 +1,8 @@
 ---
-description: Indicador ChatGPT
-title: Indicador ChatGPT
+description: "Execute o fluxo de trabalho da interface de toque do OpenAI ChatGPT no SenseCAP Indicator para enviar prompts e exibir respostas em tempo real na tela de 4 polegadas."
+title: ChatGPT Indicator
 keywords:
-  - Primeiros Passos com SenseCAP Indicator
+  - Primeiros passos com o SenseCAP Indicator
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_ChatGPT
 sidebar_position: 2
@@ -10,7 +10,7 @@ last_update:
   date: 5/31/2023
   author: Thomas
 createdAt: '2023-05-17'
-updatedAt: '2026-03-16'
+updatedAt: '2023-12-21'
 url: https://wiki.seeedstudio.com/pt-br/SenseCAP_Indicator_ChatGPT/
 ---
   # **SenseCAP Indicator X ChatGPT**

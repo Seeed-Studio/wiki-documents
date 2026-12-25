@@ -1,6 +1,6 @@
 ---
-description: Seeed Studio XIAO 扩展板
-title: XIAO 扩展底板
+description: "适用于 Seeed Studio XIAO 的基础扩展板，配备 0.96 英寸 SSD1306 I2C OLED、PCF8563 RTC、microSD 卡槽、无源蜂鸣器、用户按键、锂聚合物电池充电器和 4 个 Grove 接口。"
+title: XIAO 基础扩展板
 keywords:
   - xiao
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

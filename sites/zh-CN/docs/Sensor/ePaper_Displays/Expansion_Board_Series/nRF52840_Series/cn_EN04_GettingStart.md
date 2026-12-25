@@ -1,8 +1,8 @@
 ---
-description: XIAO ePaper Display Board(nRF52840) - EN04 入门指南
+description: "XIAO 电子纸显示驱动板 EN04 采用超低功耗 XIAO nRF52840 Plus（BLE 5.0），支持 24 针和 50 针电子纸屏幕、锂聚合物电池充电以及 OpenDisplay/OpenEPaperLink。"
 title: EN04 入门指南
 keywords:
-  - epaper
+  - 电子纸
 image: https://files.seeedstudio.com/wiki/Epaper/EN04/EN04_2.webp
 sidebar_position: 1
 slug: /epaper_EN04
@@ -11,7 +11,7 @@ last_update:
   date: 10/8/2026
   author: Nemo
 createdAt: '2025-09-25'
-updatedAt: '2026-10-08'
+updatedAt: '2026-10-20'
 url: https://wiki.seeedstudio.com/cn/epaper_EN04/
 ---
 import Tabs from '@theme/Tabs';

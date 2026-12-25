@@ -1,6 +1,6 @@
 ---
-description: 概述
-title: Seeed Studio XIAO RP2040 系列快速上手
+description: "搭载 Raspberry Pi RP2040 双核 Arm Cortex-M0+（133 MHz、2 MB 闪存、264 KB SRAM）的开发板，具有 11 个 PWM/数字引脚、4 个模拟输入和 RGB LED，另有配备 PMIC 的 Plus 版本。"
+title: Seeed Studio XIAO RP2040 系列入门指南
 keywords:
   - xiao
 image: https://files.seeedstudio.com/wiki/XIAO-RP2040/img/xiao-rp2040-45font_1.webp
@@ -10,7 +10,7 @@ last_update:
   date: 10/12/2026
   author: shuxu hu
 createdAt: '2023-01-16'
-updatedAt: '2026-10-12'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/XIAO-RP2040/
 ---
 

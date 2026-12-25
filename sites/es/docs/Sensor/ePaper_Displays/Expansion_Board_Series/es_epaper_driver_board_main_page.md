@@ -1,6 +1,6 @@
 ---
-description: Este artículo es una página de recopilación para las ePaper Driver Boards.
-title: Descripción general de la ePaper Driver Board
+description: "Descripción general de las placas controladoras ePaper Seeed Studio XIAO, con una comparación de las placas ESP32-S3 (EE02, EE03, EE04, EE05), nRF52840 BLE (EN04, EN05) y las placas de conexión ePaper FPC de 24 y 50 pines."
+title: Descripción general de las placas controladoras ePaper
 image: https://files.seeedstudio.com/wiki/Epaper/EE02/ee02head.webp
 slug: /xiao_epaper_display_board_overview
 sidebar_position: 1
@@ -8,7 +8,7 @@ last_update:
   date: 09/10/2026
   author: Luki
 createdAt: '2025-12-19'
-updatedAt: '2026-09-11'
+updatedAt: '2026-09-10'
 url: https://wiki.seeedstudio.com/es/xiao_epaper_display_board_overview/
 ---
 

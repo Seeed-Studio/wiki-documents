@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Lotus Cortex-M0+
+description: "Placa de desarrollo Seeeduino Lotus Cortex-M0+ de 32 bits con ATSAMD21G18 (48 MHz, 256 KB de memoria Flash, lógica de 3,3 V) y 12 conectores Grove integrados."
 title: Seeeduino Lotus Cortex-M0+
 keywords:
   - Seeeduino
@@ -9,7 +9,7 @@ sku: 102010228
 last_update:
   date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-09-03'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/es/Seeeduino_Lotus_Cortex-M0-/
 ---

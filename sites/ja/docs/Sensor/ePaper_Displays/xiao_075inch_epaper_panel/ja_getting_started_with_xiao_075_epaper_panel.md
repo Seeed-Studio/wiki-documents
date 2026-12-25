@@ -1,6 +1,6 @@
 ---
-description: このページは XIAO 7.5" ePaper パネルのナビゲーションページです。
-title: XIAO 7.5" ePaper パネル 入門ガイド
+description: "XIAO ESP32-C3を搭載した7.5インチ800x480モノクロ電子ペーパースマートパネル。フレームとバッテリーを内蔵し、Home Assistant、ESPHome、TRMNL、Arduinoに対応。"
+title: XIAO 7.5インチ電子ペーパーパネル入門
 image: https://files.seeedstudio.com/wiki/xiao_075inch_epaper_panel/100.webp
 slug: /xiao_075inch_epaper_panel
 sku: 114993635

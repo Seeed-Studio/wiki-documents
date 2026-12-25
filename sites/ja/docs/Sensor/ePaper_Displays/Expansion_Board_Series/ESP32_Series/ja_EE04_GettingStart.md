@@ -1,8 +1,8 @@
 ---
-description: XIAO ePaper Display Board(ESP32-S3) - EE04 入門ガイド
+description: "XIAO ESP32-S3 Plusを搭載したXIAO ePaper Display Board EE04は、24ピンと50ピンの両方のFPC電子ペーパーパネルに対応し、リチウムポリマーバッテリーの充電機能と3つのユーザーボタンを備えています。"
 title: EE04 入門ガイド
 keywords:
-  - epaper
+  - 電子ペーパー
 image: https://files.seeedstudio.com/wiki/Epaper/EE04/EE04_2.webp
 slug: /epaper_ee04
 sidebar_position: 3
