@@ -11,7 +11,7 @@ last_update:
   date: 9/11/2025
   author: Jason
 createdAt: '2025-09-11'
-updatedAt: '2025-10-11'
+updatedAt: '2026-11-25'
 url: https://wiki.seeedstudio.com/es/xiao_nrf54l15_sense_power_consumptions/
 ---
 
@@ -19,32 +19,32 @@ url: https://wiki.seeedstudio.com/es/xiao_nrf54l15_sense_power_consumptions/
 El siguiente código de ejemplo está diseñado para PlatformIO, pero también es compatible con nRF Connect SDK.
 
 :::tip
-Basado en VS Code, si deseas usar el siguiente caso en nRF Connect SDK, consulta la conexión proporcionada, añade el archivo app.overlay y modifica el contenido en prj.conf
+Si deseas utilizar el siguiente ejemplo en nRF Connect SDK desde VS Code, consulta el enlace proporcionado, añade el archivo app.overlay y modifica el contenido de prj.conf.
 
-[XIAO nRF54L15 Añadir archivo overlay y modificar archivo conf](https://wiki.seeedstudio.com/es/xiao_nrf54l15_sense_getting_started/#/añadir-archivo-overlay-y-modificar-el-archivo-conf/).
+[XIAO nRF54L15: añadir el archivo overlay y modificar el archivo conf](https://wiki.seeedstudio.com/es/xiao_nrf54l15_sense_getting_started/#/añadir-overlay-y-modificar-el-archivo-conf/).
 
 :::
 
 :::caution
-Para las mediciones de bajo consumo de la versión V1.2, alimenta la placa a través de los pads BAT traseros con una fuente nominal de 3,7 V y desconecta el USB-C y el pin lateral de 5V/VBUS. Registra la revisión de la placa, el firmware, el punto de medición y si el IMU y el micrófono Sense están habilitados.
+Para las mediciones de bajo consumo de la V1.2, alimenta la placa a través de las almohadillas BAT posteriores con una fuente nominal de 3,7 V y desconecta USB-C y el pin lateral 5V/VBUS. Registra la revisión de la placa, el firmware, el punto de medición y si la IMU y el micrófono de Sense están habilitados.
 :::
 
 ## Bluetooth conectado
 
-Esta sección detalla las características de consumo de energía del dispositivo mientras está anunciando activamente como un periférico Bluetooth Low Energy (BLE). El dispositivo implementa un servicio BLE personalizado, lo que permite que otros dispositivos centrales se conecten e interactúen con él.
+Esta sección detalla las características de consumo de energía del dispositivo mientras anuncia activamente su presencia como periférico Bluetooth de baja energía (BLE). El dispositivo implementa un servicio BLE personalizado que permite a otros dispositivos centrales conectarse e interactuar con él.
 
-El siguiente gráfico ilustra el perfil típico de consumo de energía cuando el dispositivo está anunciando de forma continua:
+El siguiente gráfico ilustra el perfil típico de consumo de energía cuando el dispositivo anuncia su presencia de forma continua:
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/new/7.png" alt="XIAO nRF54L15 BLE Advertising Power Consumption" style={{width:900, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
-    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>Consumo de energía del dispositivo durante la publicidad BLE</em></p>
+    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>Consumo de energía del dispositivo durante el anuncio BLE</em></p>
 </div>
 
-Como se muestra en el gráfico, el dispositivo presenta picos de corriente periódicos que corresponden a cada evento de publicidad, seguidos de períodos de menor consumo de corriente. El consumo medio de energía durante la publicidad es mayor que en el modo System Off, lo que refleja las operaciones activas de radio necesarias para la transmisión.
+Como se muestra en el gráfico, el dispositivo presenta picos periódicos de corriente correspondientes a cada evento de anuncio, seguidos de períodos de menor consumo de corriente. El consumo medio de energía durante el anuncio es mayor que en el modo de sistema apagado, debido a las operaciones de radio activas necesarias para la difusión.
 
 ---
 
-### Ejemplo de código de publicidad BLE
+### Ejemplo de código de anuncio BLE
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-ble-onoff" target="_blank" rel="noopener noreferrer">
@@ -52,7 +52,7 @@ Como se muestra en el gráfico, el dispositivo presenta picos de corriente peri�
     </a>
 </div><br />
 
-A continuación se muestra el código utilizado para probar el consumo de energía durante la publicidad BLE:
+A continuación se muestra el código utilizado para probar el consumo de energía durante el anuncio BLE:
 
 ```c
 #include <stdio.h>
@@ -232,22 +232,22 @@ int main(void)
 }
 ```
 
-## Estado de ultra bajo consumo
+## Estado de consumo ultrabajo
 
-Para lograr un consumo de energía extremadamente bajo para el dispositivo, realizamos pruebas de consumo de energía en el modo **System Off**. El modo System Off es un modo de sueño profundo proporcionado por Zephyr OS, en el que la mayoría de los periféricos y la CPU se apagan, conservando solo las fuentes de activación esenciales (como interrupciones GPIO) para minimizar el consumo de energía.
+Para lograr un consumo de energía extremadamente bajo en el dispositivo, realizamos pruebas de consumo en el modo de **sistema apagado**. Este es un modo de suspensión profunda proporcionado por Zephyr OS, en el que se apagan la mayoría de los periféricos y la CPU, y solo se mantienen las fuentes de activación esenciales, como las interrupciones GPIO, para minimizar el consumo de energía.
 
-El siguiente gráfico ilustra la curva típica de consumo de energía después de que el dispositivo entra en el modo System Off:
+El siguiente gráfico ilustra la curva típica de consumo de energía después de que el dispositivo entra en el modo de sistema apagado:
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/new/6.png" alt="XIAO nRF54L15 Ultra-low Power Consumption in System Off Mode" style={{width:900, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
-    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>Consumo de energía del dispositivo en modo System Off</em></p>
+    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>Consumo de energía del dispositivo en modo de sistema apagado</em></p>
 </div>
 
-Como se muestra en el gráfico, después de entrar en el modo System Off, el consumo de energía se reduce significativamente, manteniéndose solo en niveles de microamperios, lo que prolonga en gran medida la vida útil de la batería. Cuando se presiona el botón `sw0`, el dispositivo se despertará del modo System Off y se reiniciará.
+Como se muestra en la gráfica, después de entrar en el modo de apagado del sistema, el consumo de energía se reduce considerablemente y se mantiene en niveles de microamperios, lo que prolonga notablemente la duración de la batería. Al pulsar el botón `sw0`, el dispositivo saldrá del modo de apagado del sistema y se reiniciará.
 
 ---
 
-#### Ejemplo de código de consumo de energía
+#### Ejemplo de código para el consumo de energía
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-lowpower" target="_blank" rel="noopener noreferrer">
@@ -255,7 +255,7 @@ Como se muestra en el gráfico, después de entrar en el modo System Off, el con
     </a>
 </div><br />
 
-A continuación se muestra el código utilizado para probar el consumo de energía en el modo System Off descrito anteriormente:
+A continuación se muestra el código utilizado para probar el consumo de energía en el modo de apagado del sistema descrito anteriormente:
 
 ```c
 /*
@@ -334,9 +334,9 @@ int main(void)
 }
 ```
 
-## Soporte técnico y debate sobre el producto
+## Soporte técnico y debate sobre productos
 
-Gracias por elegir nuestros productos. Estamos aquí para ofrecerte diferentes tipos de soporte para garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para adaptarnos a diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diferentes tipos de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a> 

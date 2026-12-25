@@ -1,6 +1,6 @@
 ---
-title: Sensor integrado del Seeed Studio XIAO nRF54L15 Sense
-description: Este artículo describe cómo usar el micrófono en el XIAO MG24 Sense.
+title: Sensor integrado de Seeed Studio XIAO nRF54L15 Sense
+description: Este artículo describe cómo utilizar el micrófono del XIAO MG24 Sense.
 image: https://files.seeedstudio.com/wiki/mg24_mic/mg24.jpg
 slug: /xiao_nrf54l15_sense_built_in_sensor
 keywords:
@@ -15,63 +15,63 @@ updatedAt: '2025-12-18'
 url: https://wiki.seeedstudio.com/es/xiao_nrf54l15_sense_built_in_sensor/
 ---
 
-# Uso del sensor integrado del Seeed Studio XIAO nRF54L15 Sense
+# Uso del sensor integrado de Seeed Studio XIAO nRF54L15 Sense
 
-El siguiente código de ejemplo está diseñado para PlatformIO, pero también es compatible con el nRF Connect SDK.
+El siguiente código de ejemplo está diseñado para PlatformIO, pero también es compatible con nRF Connect SDK.
 
 :::tip
-Basado en VS Code, si quieres usar el siguiente caso en el nRF Connect SDK, consulta la conexión proporcionada, agrega el archivo app.overlay y modifica el contenido en prj.conf
+Si deseas utilizar el siguiente ejemplo en nRF Connect SDK con VS Code, consulta el enlace proporcionado, añade el archivo app.overlay y modifica el contenido de prj.conf.
 
-[XIAO nRF54L15 Agregar archivo overlay y modificar archivo conf](https://wiki.seeedstudio.com/es/xiao_nrf54l15_sense_getting_started/#/agregar-overlay-y-modificar-el-archivo-conf/).
+[XIAO nRF54L15: añadir el archivo overlay y modificar el archivo conf](https://wiki.seeedstudio.com/es/xiao_nrf54l15_sense_getting_started/#/añadir-overlay-y-modificar-el-archivo-conf/).
 
 :::
 
-## IMU del XIAO nRF54L15 Sense
+## IMU de XIAO nRF54L15 Sense
 
-Los sensores **IMU de 6 ejes (Unidad de Medición Inercial)** como el **LSM6DS3TR-C** integran acelerómetros y giroscopios para medir el movimiento y la orientación de un objeto en el espacio tridimensional. Específicamente, el LSM6DS3TR-C tiene las siguientes características:
+**IMU de 6 ejes (unidad de medición inercial)** Los sensores como el **LSM6DS3TR-C** integran acelerómetros y giroscopios para medir el movimiento y la orientación de un objeto en el espacio tridimensional. En concreto, el LSM6DS3TR-C tiene las siguientes características:
 
 **Función del acelerómetro:**
 
-- Mide la aceleración de un objeto a lo largo de los ejes X, Y y Z. Es capaz de detectar el movimiento del objeto (por ejemplo, reposo, aceleración, desaceleración) y cambios de inclinación (por ejemplo, ángulo del objeto).
-- Se puede usar para detectar la marcha, cambios de posición, vibraciones, etc.
+- Mide la aceleración de un objeto a lo largo de los ejes X, Y y Z. Puede detectar el movimiento del objeto (por ejemplo, reposo, aceleración o desaceleración) y los cambios de inclinación (por ejemplo, el ángulo del objeto).
+- Puede utilizarse para detectar la marcha, cambios de posición, vibraciones, etc.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/mg24_mic/xyz1.5.jpg" style={{width:320, height:'auto'}}/></div>
 
 **Función del giroscopio:**
 
 - Mide la velocidad angular de un objeto alrededor de los ejes X, Y y Z, es decir, la rotación del objeto.
-- Se puede usar para detectar rotación, velocidad de rotación y cambio de dirección.
+- Puede utilizarse para detectar la rotación, la velocidad de rotación y los cambios de dirección.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/mg24_mic/xyz2.0.jpg" style={{width:320, height:'auto'}}/></div>
 
-- El **ángulo del eje X (Roll)** es el ángulo en la dirección de rotación alrededor del eje X.
-- El **ángulo del eje Y (Pitch)** es el ángulo en la dirección de rotación alrededor del eje Y.
-- El **ángulo del eje Z (Yaw)** es el ángulo en la dirección de rotación alrededor del eje Z.
+- El **ángulo del eje X ( alabeo )** es el ángulo en la dirección de rotación alrededor del eje X.
+- El **ángulo del eje Y ( cabeceo )** es el ángulo en la dirección de rotación alrededor del eje Y.
+- El **ángulo del eje Z ( guiñada )** es el ángulo en la dirección de rotación alrededor del eje Z.
 
-### Controlador IMU
+### Controlador de la IMU
 
-Para simplificar tu experiencia de desarrollo y asegurar un inicio rápido con este programa IMU, hemos aprovechado la plataforma PlatformIO para escribir el código de controlador necesario. PlatformIO ofrece un entorno integral y eficiente para el desarrollo embebido, convirtiéndolo en una opción ideal para el XIAO nRF54L15 Sense.
+Para simplificar tu experiencia de desarrollo y facilitar el inicio rápido con este programa de la IMU, hemos utilizado la plataforma PlatformIO para escribir el código del controlador necesario. PlatformIO ofrece un entorno completo y eficiente para el desarrollo de sistemas embebidos, lo que lo convierte en una opción ideal para XIAO nRF54L15 Sense.
 
-Antes de continuar, asegúrate de que tu entorno de desarrollo esté configurado correctamente. Si aún no has agregado la placa de desarrollo Seeed Studio XIAO nRF54L15 a tu configuración de PlatformIO, consulta este [enlace](https://wiki.seeedstudio.com/es/xiao_nrf54l15_with_platform_io/) para obtener instrucciones detalladas sobre cómo configurarla. Este paso crucial permitirá que PlatformIO reconozca y compile correctamente el código para tu placa.
+Antes de continuar, asegúrate de que tu entorno de desarrollo esté configurado correctamente. Si aún no has añadido la placa de desarrollo Seeed Studio XIAO nRF54L15 a tu configuración de PlatformIO, consulta este [enlace](https://wiki.seeedstudio.com/es/xiao_nrf54l15_with_platform_io/) para obtener instrucciones detalladas sobre cómo configurarla. Este paso esencial permitirá que PlatformIO reconozca correctamente tu placa y compile código para ella.
 
-Una vez que tu entorno esté listo, el controlador IMU te permitirá leer datos de sensor en bruto del LSM6DS3TR-C. Estos datos incluyen:
+Una vez que tu entorno esté listo, el controlador de la IMU te permitirá leer los datos sin procesar del sensor LSM6DS3TR-C. Estos datos incluyen:
 
-- Valores en bruto del acelerómetro (accel raw): Representando la aceleración a lo largo de los ejes X, Y y Z.
+- Valores sin procesar del acelerómetro: representan la aceleración a lo largo de los ejes X, Y y Z.
 
-- Valores en bruto del giroscopio (gyro raw): Indicando la velocidad angular alrededor de los ejes X, Y y Z.
+- Valores sin procesar del giroscopio: indican la velocidad angular alrededor de los ejes X, Y y Z.
 
-- Contador de disparos (trig_cnt): Un contador que se incrementa con cada nueva muestra de datos.
+- Recuento de activaciones (trig_cnt): un contador que aumenta con cada nueva muestra de datos.
 
 
 ---
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-imu" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Descargar la Biblioteca</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><span><font color={'FFFFFF'} size={"4"}> Descargar la biblioteca</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div><br />
 
-Descarga el repositorio a ``C:\Users\xxx\.platformio\platforms`` y abre la carpeta ``examples\zephyr-imu`` en VS Code. Luego haz clic en main.c, y verás el siguiente código:
+Descarga el repositorio en ``C:\Users\xxx\.platformio\platforms`` y abre la carpeta ``examples\zephyr-imu`` en VS Code. Después, haz clic en main.c y verás el siguiente código:
 
 ```cpp
 #include <zephyr/kernel.h>
@@ -198,51 +198,51 @@ int main(void)
 }
 ```
 
-Ahora, conecta tu XIAO nRF54L15 a tu computadora vía USB. En VS Code:
+Ahora, conecta tu XIAO nRF54L15 al ordenador mediante USB. En VS Code:
 
-- Compilar: Haz clic en el ícono "Build" (marca de verificación) en la barra de herramientas de PlatformIO en la parte inferior de VS Code, o usa la barra lateral de PlatformIO: PROJECT TASKS -> nombre_de_tu_proyecto -> General -> Build.
+- Compilar: haz clic en el icono "Build" (marca de verificación) de la barra de herramientas de PlatformIO en la parte inferior de VS Code, o utiliza la barra lateral de PlatformIO: PROJECT TASKS -> your_project_name -> General -> Build.
 
-- Cargar: Después de una compilación exitosa, haz clic en el ícono "Upload" (flecha derecha) en la barra de herramientas de PlatformIO, o usa la barra lateral de PlatformIO: PROJECT TASKS -> nombre_de_tu_proyecto -> General -> Upload.
+- Cargar: después de compilar correctamente, haz clic en el icono "Upload" (flecha hacia la derecha) de la barra de herramientas de PlatformIO, o utiliza la barra lateral de PlatformIO: PROJECT TASKS -> your_project_name -> General -> Upload.
 
-Después de una carga exitosa, deberías ver una salida similar al ejemplo a continuación en el Monitor de Dispositivo de PlatformIO (PROJECT TASKS -> nombre_de_tu_proyecto -> General -> Monitor). Esta salida serial muestra lecturas en tiempo real del acelerómetro y giroscopio, proporcionando información clave sobre el movimiento y orientación de tu dispositivo.
+Después de cargar el programa correctamente, deberías ver una salida similar al siguiente ejemplo en el monitor de dispositivos de PlatformIO (PROJECT TASKS -> your_project_name -> General -> Monitor). Esta salida serie muestra las lecturas del acelerómetro y del giroscopio en tiempo real, lo que proporciona información clave sobre el movimiento y la orientación de tu dispositivo.
 
 <div style={{textAlign:'center'}}>
-    <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/imu_display.png" alt="Consumo de energía de publicidad BLE del XIAO nRF54L15" style={{width:1000, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
-    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em> Salida de datos IMU en tiempo real del Monitor de Dispositivo de PlatformIO, mostrando lecturas en bruto del acelerómetro y giroscopio.</em></p>
+    <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/imu_display.png" alt="XIAO nRF54L15 BLE Advertising Power Consumption" style={{width:1000, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
+    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em> Salida de datos de la IMU en tiempo real desde el monitor de dispositivos de PlatformIO, que muestra las lecturas sin procesar del acelerómetro y del giroscopio.</em></p>
 </div>
 
-Estos datos en bruto forman la base para varias aplicaciones, desde la detección simple de movimiento hasta el seguimiento complejo de orientación, aplicando algoritmos apropiados (por ejemplo, filtrado, fusión de sensores).
+Estos datos sin procesar constituyen la base de diversas aplicaciones, desde la detección sencilla de movimiento hasta el seguimiento complejo de la orientación, mediante la aplicación de algoritmos adecuados (por ejemplo, filtrado y fusión de sensores).
 
 
-## MIC del XIAO nRF54L15 Sense
+## Micrófono de XIAO nRF54L15 Sense
 
-El **MSM261DGT006** es un Micrófono Digital (DMIC) que produce datos de Modulación de Densidad de Pulsos (PDM), haciéndolo adecuado para interfaz digital directa con microcontroladores como el XIAO nRF54L15 Sense. Nuestro controlador DMIC está específicamente diseñado para manejar esta salida PDM, convertirla en muestras de audio utilizables y procesarla para varias aplicaciones.
+El **MSM261DGT006** es un micrófono digital (DMIC) que emite datos de modulación por densidad de pulsos (PDM), lo que lo hace adecuado para la conexión digital directa con microcontroladores como el XIAO nRF54L15 Sense. Nuestro controlador DMIC está diseñado específicamente para gestionar esta salida PDM, convertirla en muestras de audio utilizables y procesarlas para diversas aplicaciones.
 
-El controlador inicia el micrófono, establece la frecuencia de muestreo apropiada (por ejemplo, 16000 Hz para audio estándar) y configura la frecuencia del reloj PDM. Luego lee continuamente buffers de muestras del micrófono, permitiendo la captura de audio en tiempo real.
+El controlador inicializa el micrófono, establece la frecuencia de muestreo adecuada (por ejemplo, 16000 Hz para audio estándar) y configura la frecuencia del reloj PDM. A continuación, lee continuamente los búferes de muestras del micrófono, lo que permite capturar audio en tiempo real.
 
-La salida del controlador DMIC, cuando se ve en el Monitor de Dispositivo de PlatformIO, proporciona información crucial sobre la operación del micrófono y los datos de audio entrantes. Los mensajes clave que observarás incluyen:
+La salida del controlador DMIC, al visualizarse en el monitor de dispositivos de PlatformIO, proporciona información esencial sobre el funcionamiento del micrófono y los datos de audio entrantes. Entre los mensajes principales que observarás se incluyen:
 
-- `DMIC sample=:` Indica el inicio del proceso de muestreo DMIC.
+- `DMIC sample=:` indica el inicio del proceso de muestreo del DMIC.
 
-- `PCM output rate:` 16000, channels: 1: Confirma la configuración de salida de audio, típicamente una frecuencia de muestreo de 16 kHz y audio de un solo canal (mono).
+- `PCM output rate:` 16000, canales: 1: confirma la configuración de salida de audio, normalmente una frecuencia de muestreo de 16 kHz y audio de un solo canal (mono).
 
-- `dmic_nrf_pdm:` PDM clock frequency: 1280000, actual PCM rate: 16000: Muestra la frecuencia interna del reloj PDM y la frecuencia de muestreo de audio PCM resultante.
+- `dmic_nrf_pdm:` frecuencia del reloj PDM: 1280000, frecuencia PCM real: 16000: muestra la frecuencia interna del reloj PDM y la frecuencia de muestreo de audio PCM resultante.
 
-- `got buffer 0x... of 3200 bytes:` Confirma que el controlador recibió exitosamente un buffer de datos de audio del micrófono. Se muestran la dirección hexadecimal (ej., 0x20004C8) y el tamaño en bytes (ej., 3200 bytes). Estos buffers contienen las muestras de audio sin procesar que luego pueden ser procesadas o analizadas.
+- `got buffer 0x... of 3200 bytes:` Confirma que el controlador ha recibido correctamente un búfer de datos de audio del micrófono. Se muestran la dirección hexadecimal (por ejemplo, 0x20004C8) y el tamaño en bytes (por ejemplo, 3200 bytes). Estos búferes contienen las muestras de audio sin procesar que luego pueden procesarse o analizarse.
 
-- `dmix_sample: Exiting:` Indica que el proceso de muestreo DMIC ha sido detenido.
+- `dmix_sample: Exiting:` Indica que el proceso de muestreo de DMIC se ha detenido.
 
-A continuación se muestra un ejemplo de la salida típica que puedes esperar ver en el Monitor de Dispositivo de PlatformIO cuando el controlador DMIC está funcionando, ilustrando la captura y almacenamiento exitoso de datos de audio.
+A continuación se muestra un ejemplo de la salida habitual que puedes esperar en el monitor de dispositivos de PlatformIO cuando el controlador DMIC está en funcionamiento, que ilustra la captura y el almacenamiento en búfer correctos de los datos de audio.
 
 ### Controlador DMIC
 
-Estos datos de audio sin procesar, una vez capturados, pueden ser utilizados para una amplia gama de aplicaciones, incluyendo comandos de voz, detección de eventos sonoros, monitoreo de ruido ambiental y tareas más complejas de procesamiento de audio.
+Una vez capturados, estos datos de audio sin procesar pueden utilizarse para una amplia variedad de aplicaciones, como comandos de voz, detección de eventos sonoros, monitorización del ruido ambiental y tareas de procesamiento de audio más complejas.
 
-El siguiente ejemplo de código demuestra cómo grabar audio usando el botón pulsador en la placa XIAO nRF54L15 y guardar el archivo WAV grabado en una computadora.
+El siguiente ejemplo de código muestra cómo grabar audio con el pulsador de la placa XIAO nRF54L15 y guardar el archivo WAV grabado en un ordenador.
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-dmic-recorder">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Descargar la Biblioteca</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><span><font color={'FFFFFF'} size={"4"}> Descargar la biblioteca</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div><br />
 
@@ -482,7 +482,7 @@ int main(void)
 }
 ```
 
-A continuación, abre la terminal en el directorio de la carpeta scripts y realiza las siguientes operaciones, siempre que el programa ya haya sido grabado.
+A continuación, abre la terminal en el directorio de la carpeta de scripts y realiza las siguientes operaciones, siempre que el programa ya se haya grabado.
 
 **Paso 1:**
 
@@ -493,20 +493,20 @@ A continuación, abre la terminal en el directorio de la carpeta scripts y reali
 - `python record.py -p /dev/cu.usbmodemA0CBDDC33 -o output.wav -b 921600`
 
 :::tip
-En este comando `python record.py -p **/dev/cu.usbmodemA0CBDDC33** -o output.wav -b 921600`, necesitas reemplazarlo con tu puerto serie para usarlo.
+En este comando `python record.py -p **/dev/cu.usbmodemA0CBDDC33** -o output.wav -b 921600`, debes sustituir la ruta indicada por la de tu puerto serie.
 :::
 **Paso 3:**
 
-- Después de ejecutar el comando, se te pedirá que presiones el botón para grabar sonido.
+- Después de ejecutar el comando, se te pedirá que pulses el botón para grabar sonido.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/dmic_record1.jpg" style={{width:900, height:'auto'}}/></div>
 
 Después de grabar el audio, el archivo se guardará en scripts
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/dmic_record2.jpg" style={{width:500, height:'auto'}}/></div>
 
-## Soporte Técnico y Discusión de Productos
+## Soporte técnico y debate sobre productos
 
-¡Gracias por elegir nuestros productos! Estamos aquí para brindarle diferentes tipos de soporte para asegurar que su experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para satisfacer diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diferentes tipos de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
