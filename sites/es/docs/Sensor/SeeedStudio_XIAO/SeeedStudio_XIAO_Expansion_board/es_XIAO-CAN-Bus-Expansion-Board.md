@@ -1,16 +1,16 @@
 ---
-description: Comenzando con la Placa de Expansión CAN Bus XIAO
-title: Placa de Expansión CAN Bus XIAO
+description: "Placa de expansión de bus CAN para XIAO que utiliza el controlador CAN SPI MCP2515 y el transceptor SN65HVD230 para comunicaciones CAN 2.0B automotrices e industriales."
+title: Placa de expansión de bus CAN para XIAO
 keywords:
   - Grove
-  - can bus
+  - bus CAN
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /xiao-can-bus-expansion
 sku: 105100001
 last_update:
   date: 6/6/2023
   author: Stephen Lo
-createdAt: '2025-09-03'
+createdAt: '2023-06-06'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/es/xiao-can-bus-expansion/
 ---

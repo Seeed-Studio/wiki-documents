@@ -1,5 +1,5 @@
 ---
-description: Get Started with SenseCAP Indicator
+description: "SenseCAP Indicator 4-inch 480x480 touch terminal powered by dual ESP32-S3 and RP2040 MCUs with Wi-Fi, BLE, optional SX1262 LoRa, built-in air-quality sensors, and dual Grove ports."
 title: Get Started with SenseCAP Indicator
 keywords:
   - Get Started SenseCAP Indicator

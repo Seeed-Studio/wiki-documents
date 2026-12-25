@@ -1,17 +1,17 @@
 ---
-title: 使用 Seeed Studio XIAO ESP32-C5 进行引脚复用
-description: ''
+title: Seeed Studio XIAO ESP32-C5 引脚复用
+description: "XIAO ESP32-C5（ESP32-C5 RISC-V）引脚复用指南，涵盖 11 个支持 PWM 的 GPIO、5 个 ADC 通道、2 个 UART、I2C、SPI 和背面 JTAG 焊盘。"
 keywords:
   - xiao
   - esp32c5
-  - pin_multiplexing
+  - 引脚复用
 image: https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/Seeed-Studio-XIAO-ESP32C5_1.webp
 slug: /xiao_esp32c5_pin_multiplexing
 last_update:
   date: 12/30/2025
   author: Zeller
 createdAt: '2025-12-30'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/xiao_esp32c5_pin_multiplexing/
 ---
 

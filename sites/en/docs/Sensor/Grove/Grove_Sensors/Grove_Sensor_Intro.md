@@ -1,5 +1,5 @@
 ---
-description: Grove Entry-level Sensors Guide
+description: "Selection guide to Seeed Studio Grove environmental, gas, light, motion, biometric, distance, and AI sensor modules with standardized 4-pin connectors."
 title: Grove Entry-level Sensors Guide
 keywords:
   - Grove

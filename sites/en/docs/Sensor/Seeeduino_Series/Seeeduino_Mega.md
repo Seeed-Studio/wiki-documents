@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Mega
+description: "Seeeduino Mega compact ATmega2560 development board providing 70 digital I/O, 16 analog inputs, 14 PWM, 4 UARTs, and a 3.3 V/5 V logic switch."
 title: Seeeduino Mega
 keywords:
   - Seeeduino

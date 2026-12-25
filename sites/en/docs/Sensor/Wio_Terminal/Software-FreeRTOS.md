@@ -1,5 +1,5 @@
 ---
-description: FreeRTOS with Wio Terminal
+description: "Run multi-tasking FreeRTOS threads and queues in Arduino sketches on the ATSAMD51 Wio Terminal."
 title: FreeRTOS with Wio Terminal
 keywords:
   - Sorftware

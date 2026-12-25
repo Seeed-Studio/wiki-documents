@@ -1,5 +1,5 @@
 ---
-description: This article will guide you to quickly get started with reTerminal D1001.
+description: "reTerminal D1001 multimedia terminal powered by ESP32-P4 (32 MB PSRAM/Flash) + ESP32-C6 SDIO Wi-Fi 6/BLE, 8-inch 800x1280 MIPI-DSI touch screen, SC2356 camera, and ES8311/ES7210 audio."
 title: Getting Started with reTerminal D1001
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp
 slug: /getting_started_with_reterminal_d1001

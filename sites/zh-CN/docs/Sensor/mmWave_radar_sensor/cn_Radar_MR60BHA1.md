@@ -1,15 +1,15 @@
 ---
-description: 60GHz 毫米波静态呼吸和心跳检测
-title: 60GHz 毫米波静态呼吸和心跳检测
+description: "MR60BHA1 60 GHz FMCW 毫米波 UART 雷达模块，用于非接触式实时人体呼吸频率和心跳检测。"
+title: 60GHz 毫米波静态呼吸与心跳检测
 keywords:
-  - mmWave_radar_sensor
+  - 毫米波雷达传感器
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR60BHA1
 sku: 101990886
 last_update:
   date: 03/03/2023
   author: Citric
-createdAt: '2024-07-18'
+createdAt: '2023-01-12'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/Radar_MR60BHA1/
 ---

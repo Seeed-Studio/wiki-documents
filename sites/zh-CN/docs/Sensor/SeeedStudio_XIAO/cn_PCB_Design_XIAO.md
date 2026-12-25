@@ -1,5 +1,5 @@
 ---
-description: XIAO 的 PCB 设计
+description: "在 Flux.ai 中使用经过验证的 Seeed Studio XIAO 封装和 3D 模型创建自定义载板 PCB 和原理图。"
 title: XIAO 的 PCB 设计
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /PCB_Design_XIAO

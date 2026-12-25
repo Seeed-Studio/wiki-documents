@@ -1,5 +1,5 @@
 ---
-description: Seeed Studio XIAO ESP32C3 におけるピン多重化
+description: "XIAO ESP32C3（ESP32-C3 RISC-V）のピン多重化ガイド。11個のPWM対応デジタルI/O、4個のADC入力、ハードウェアUART、I2C、SPI、およびストラッピングとI/O割り当てに関する注意事項を説明します。"
 title: ピン多重化
 keywords:
   - xiao
@@ -9,7 +9,7 @@ last_update:
   date: 07/25/2024
   author: Spencer
 createdAt: '2023-01-16'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/XIAO_ESP32C3_Pin_Multiplexing/
 ---
 

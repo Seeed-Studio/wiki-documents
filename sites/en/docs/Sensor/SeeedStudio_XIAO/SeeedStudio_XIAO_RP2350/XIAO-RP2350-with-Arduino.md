@@ -1,5 +1,5 @@
 ---
-description: Using Arduino on your XIAO RP2350 board
+description: "Raspberry Pi RP2350 dual-core Arm Cortex-M33 (150 MHz, 2 MB Flash, 520 KB SRAM) Arduino guide covering 19 PWM-capable GPIOs, 3 ADC pins, RGB LED, and battery power."
 title: Getting Started with Seeed Studio XIAO RP2350(Arduino)
 image: https://files.seeedstudio.com/wiki/XIAO-RP2350/img/2-102010550_XIAO_RP2350-45font_1.webp
 slug: /xiao_rp2350_arduino

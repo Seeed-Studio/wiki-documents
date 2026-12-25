@@ -1,7 +1,6 @@
 ---
-title: Introdução ao Seeed Studio XIAO RA4M1
-description: |
-  XIAO RA4M1 - Menor placa de desenvolvimento baseada no Renesas RA4M1 de 32 bits, compatível com Arduino IDE, 19 GPIOs, LED RGB, CAN BUS, USB 2.0
+title: Primeiros passos com o Seeed Studio XIAO RA4M1
+description: "Placa Renesas RA4M1 Arm Cortex-M4 de 32 bits (48 MHz, 256 KB de Flash, 32 KB de SRAM) com 19 GPIOs, ADC de 14 bits, DAC de 12 bits, barramento CAN, USB 2.0, LED RGB e carregamento de bateria."
 image: https://files.seeedstudio.com/wiki/XIAO-R4AM1/img/1-102010551-Seeed-Studio-XIAO-RA4M1.jpg
 slug: /getting_started_xiao_ra4m1
 sku: 102010551,102010638
@@ -13,7 +12,7 @@ last_update:
   author: Carla
 sidebar_position: 0
 createdAt: '2024-08-06'
-updatedAt: '2026-07-13'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/pt-br/getting_started_xiao_ra4m1/
 ---
 import Tabs from '@theme/Tabs';

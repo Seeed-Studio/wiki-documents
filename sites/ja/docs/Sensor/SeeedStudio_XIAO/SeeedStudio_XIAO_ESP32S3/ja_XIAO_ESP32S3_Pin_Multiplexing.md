@@ -1,10 +1,10 @@
 ---
-description: Seeed Studio XIAO ESP32-S3 を用いたピン多重化。
-title: Seeed Studio XIAO ESP32-S3 (Sense) によるピン多重化
+description: "XIAO ESP32-S3、Sense、Plus のピン多重化ガイド。デジタル I/O、PWM、9 本の ADC ピン（A11/GPIO41 と A12/GPIO42 は ADC 非対応）、UART、I2C、SPI、タッチ、JTAG を解説します。"
+title: Seeed Studio XIAO ESP32-S3 (Sense) のピン多重化
 keywords:
   - esp32s3
   - xiao
-  - pin multiple
+  - ピン多重化
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /xiao_esp32s3_pin_multiplexing
 sku: 113991114, 113991115
@@ -13,7 +13,7 @@ last_update:
   date: 4/27/2026
   author: Citric
 createdAt: '2022-11-15'
-updatedAt: '2026-09-11'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/xiao_esp32s3_pin_multiplexing/
 ---
 

@@ -1,6 +1,6 @@
 ---
-title: Seeed Studio XIAO MG24(Sense) 入門ガイド
-description: ''
+title: Seeed Studio XIAO MG24 入門ガイド
+description: "Silicon Labs EFR32MG24 Arm Cortex-M33（78 MHz、1536 KB + 4 MB フラッシュ、256 KB RAM）を搭載した Matter/Thread/BLE ボード。Sense モデルにはアナログマイクと6軸 IMU が追加されています。"
 image: https://files.seeedstudio.com/wiki/XIAO_MG24/Getting_Start/top.jpg
 slug: /xiao_mg24_getting_started
 sku: 102010590,102010610,102010693,102010690,102010691,102010692
@@ -12,7 +12,7 @@ last_update:
   author: Jason
 sidebar_position: 0
 createdAt: '2024-11-01'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/xiao_mg24_getting_started/
 ---
 

@@ -1,15 +1,15 @@
 ---
-description: ブザー
+description: "Arduino の PWM による音生成を使用して、RP2040 の GPIO19 に接続された SenseCAP Indicator のパッシブブザーを駆動し、アラートや UI フィードバックを提供します。"
 title: ブザー
 keywords:
-  - SenseCAP Indicator RP2040 Development Tutorial
+  - SenseCAP Indicator RP2040 開発チュートリアル
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_RP2040_Buzzer
 last_update:
   date: 5/23/2023
   author: Thomas
 createdAt: '2023-05-17'
-updatedAt: '2025-09-10'
+updatedAt: '2023-12-21'
 url: https://wiki.seeedstudio.com/ja/SenseCAP_Indicator_RP2040_Buzzer/
 ---
 # **ブザー**

@@ -1,5 +1,5 @@
 ---
-description: Primeros pasos con Seeed Studio XIAO CH32X035
+description: "Placa WCH CH32X035G8U6 QingKe V4C RISC-V (48 MHz, 62 KB de Flash, 20 KB de SRAM) con 18 GPIO, 10 entradas ADC, 17 canales PWM, USB Type-C nativo, TinyUF2 y LED RGB."
 title: Primeros pasos con Seeed Studio XIAO CH32X035
 keywords:
   - XIAO CH32X035

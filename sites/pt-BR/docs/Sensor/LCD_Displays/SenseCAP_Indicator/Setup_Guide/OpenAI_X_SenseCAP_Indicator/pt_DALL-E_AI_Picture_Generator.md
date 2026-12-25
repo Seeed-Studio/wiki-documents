@@ -1,5 +1,5 @@
 ---
-description: Gerador de Imagens com IA DALL·E
+description: "Gere e exiba imagens de IA a partir de prompts de texto na tela de 4 polegadas (480 × 480) do SenseCAP Indicator usando a API DALL-E da OpenAI."
 title: Gerador de Imagens com IA DALL·E
 keywords:
   - Introdução ao SenseCAP Indicator

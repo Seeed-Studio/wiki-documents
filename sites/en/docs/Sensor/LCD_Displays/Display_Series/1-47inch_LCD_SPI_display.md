@@ -1,5 +1,5 @@
 ---
-description: Getting started with 1.47 inch LCD SPI Display
+description: "1.47-inch 172x320 rounded-corner IPS RGB SPI LCD module driven by ST7789V3 (3.3 V/5 V compatible) for XIAO, Arduino, and Raspberry Pi."
 title: 1.47 inch LCD SPI Display
 keywords:
   - oled display

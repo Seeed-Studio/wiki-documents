@@ -1,5 +1,5 @@
 ---
-description: This article is a collection page for the reTerminal D Series.
+description: "Overview of the reTerminal D Series multimedia HMI terminals led by reTerminal D1001 (ESP32-P4 + ESP32-C6, 8-inch 800x1280 MIPI-DSI touch display, camera, and dual-mic audio)."
 title: reTerminal D Series
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/6-reTeriminal-D1001.webp
 slug: /reterminal_d10xx_main_page

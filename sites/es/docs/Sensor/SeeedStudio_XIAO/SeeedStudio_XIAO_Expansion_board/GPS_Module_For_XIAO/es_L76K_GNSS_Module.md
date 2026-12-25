@@ -1,6 +1,6 @@
 ---
 title: Quectel L76K
-description: Comience con el módulo L76K GNSS para XIAO
+description: "Módulo enchufable UART multi-GNSS Quectel L76K (GPS, BeiDou, GLONASS, QZSS) con antena cerámica y batería de respaldo para el RTC, para Seeed Studio XIAO."
 keywords:
   - XIAO
   - Quectel L76K
@@ -12,8 +12,8 @@ sidebar_position: 0
 last_update:
   date: 2024-10-14
   author: Spencer
-createdAt: '2025-02-21'
-updatedAt: '2026-01-07'
+createdAt: '2024-01-19'
+updatedAt: '2026-02-09'
 url: https://wiki.seeedstudio.com/es/get_start_l76k_gnss/
 ---
 

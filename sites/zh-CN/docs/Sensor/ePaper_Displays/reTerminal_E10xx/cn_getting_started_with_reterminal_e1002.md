@@ -1,5 +1,5 @@
 ---
-description: 本文将指导您快速上手 reTerminal E1002。
+description: "reTerminal E1002 是一款 7.3 英寸、800x480 分辨率的 E Ink Spectra 6 全彩电子纸终端，搭载 ESP32-S3（8 MB OPI PSRAM）、2000 mAh 电池、SHT4x 传感器、麦克风和 microSD，并支持 Seeedash、ESPHome 和 Arduino。"
 title: reTerminal E1002 入门指南
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /getting_started_with_reterminal_e1002
@@ -8,7 +8,7 @@ last_update:
   date: 09/10/2026
   author: Luki
 createdAt: '2025-07-25'
-updatedAt: '2026-11-12'
+updatedAt: '2026-12-11'
 url: https://wiki.seeedstudio.com/cn/getting_started_with_reterminal_e1002/
 ---
 import Tabs from '@theme/Tabs';

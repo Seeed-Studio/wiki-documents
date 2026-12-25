@@ -1,5 +1,5 @@
 ---
-description: この記事では、reTerminal E1002 をすぐに使い始めるための手順を説明します。
+description: "reTerminal E1002 は、ESP32-S3（8 MB OPI PSRAM）を搭載した7.3インチ、800x480の E Ink Spectra 6 フルカラー電子ペーパー端末です。2000 mAh バッテリー、SHT4x センサー、マイク、microSD を備え、Seeedash、ESPHome、Arduino に対応しています。"
 title: reTerminal E1002 入門ガイド
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /getting_started_with_reterminal_e1002
@@ -8,7 +8,7 @@ last_update:
   date: 09/10/2026
   author: Luki
 createdAt: '2025-07-25'
-updatedAt: '2026-11-12'
+updatedAt: '2026-12-11'
 url: https://wiki.seeedstudio.com/ja/getting_started_with_reterminal_e1002/
 ---
 import Tabs from '@theme/Tabs';

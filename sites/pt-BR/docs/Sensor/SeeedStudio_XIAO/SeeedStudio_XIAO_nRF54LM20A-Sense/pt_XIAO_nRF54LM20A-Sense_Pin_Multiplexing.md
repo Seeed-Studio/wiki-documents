@@ -1,10 +1,10 @@
 ---
 title: Multiplexação de pinos com XIAO nRF54LM20A Sense
-description: ''
+description: "Guia de multiplexação de pinos para XIAO nRF54LM20A Sense (Nordic nRF54LM20A), abrangendo 28 GPIOs, PWM, 9 entradas analógicas, UART, I2C e SPI com exemplos para Zephyr/NCS."
 keywords:
   - xiao
   - nrf54lm20a
-  - pin_multiplexing
+  - multiplexação_de_pinos
 image: https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/XIAO_nRD54LM20A_pin_1.webp
 slug: /xiao_nrf54lm20a_pin_multiplexing
 sku: 100018440
@@ -12,7 +12,7 @@ last_update:
   date: 05/13/2026
   author: Zeller
 createdAt: '2025-05-15'
-updatedAt: '2026-07-21'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/pt-br/xiao_nrf54lm20a_pin_multiplexing/
 ---
 

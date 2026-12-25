@@ -1,12 +1,12 @@
 ---
-description: XIAO MIDI 合成器入门指南
+description: "由 XIAO ESP32-C3 和 Dream SAM2695 64 复音通用 MIDI 音源芯片驱动的口袋 MIDI 合成器，配有音频插孔和按键。"
 title: XIAO MIDI 合成器入门指南
 keywords:
   - XIAO
   - MIDI
   - ESP32-C3
   - SAM2695
-  - synthesizer
+  - 合成器
 sidebar_position: 7
 image: https://files.seeedstudio.com/wiki/xiao_midi_synthesizer/1.webp
 slug: /xiao_midi_synthesizer

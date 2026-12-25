@@ -1,5 +1,5 @@
 ---
-description: Getting Started with Seeed Studio XIAO ESP32C6.
+description: "Espressif ESP32-C6 dual RISC-V (160 MHz, 4 MB Flash, 512 KB SRAM) 2.4 GHz Wi-Fi 6, BLE 5.0, Zigbee, and Thread board with 11 PWM GPIOs, 7 ADC pins, and battery charging."
 title: Getting Started with Seeed Studio XIAO ESP32C6
 image: https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/2/-/2-113991254-seeedxiao-esp32c6-font.jpg
 keywords:

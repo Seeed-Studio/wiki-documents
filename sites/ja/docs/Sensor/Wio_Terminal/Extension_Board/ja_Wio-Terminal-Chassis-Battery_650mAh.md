@@ -1,15 +1,15 @@
 ---
-description: Wio Terminal シャーシバッテリー(650mAh)
-title: Wio Terminal シャーシバッテリー(650mAh)
+description: "BQ27441 I2C 残量計、過電流保護、4つの Grove 拡張ポートを備えた Wio Terminal バッテリーシャーシ（650 mAh 充電式リチウムポリマー電池）。"
+title: Wio Terminal シャーシバッテリー（650mAh）
 keywords:
   - Wio_terminal 拡張ボード
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Wio-Terminal-Chassis-Battery_650mAh
 sku: 103990463, 103990564
 last_update:
-  date: 05/15/2025
+  date: 1/30/2023
   author: jianjing Huang
-createdAt: '2025-05-27'
+createdAt: '2023-01-31'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Wio-Terminal-Chassis-Battery_650mAh/
 ---

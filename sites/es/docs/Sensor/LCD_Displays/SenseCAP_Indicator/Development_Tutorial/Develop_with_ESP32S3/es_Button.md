@@ -1,15 +1,15 @@
 ---
-description: Botón
+description: "Gestiona los eventos de pulsación, pulsación prolongada y funciones de devolución de llamada de suspensión y activación del botón superior físico en ESP-IDF en el MCU ESP32-S3 de SenseCAP Indicator."
 title: Botón
 keywords:
-  - SenseCAP Indicator ESP32 Development Tutorial
+  - Tutorial de desarrollo de SenseCAP Indicator ESP32
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_ESP32_Button
 last_update:
   date: 5/23/2023
   author: Thomas
 createdAt: '2023-05-17'
-updatedAt: '2025-09-03'
+updatedAt: '2023-12-21'
 url: https://wiki.seeedstudio.com/es/SenseCAP_Indicator_ESP32_Button/
 ---
 # **Botón**

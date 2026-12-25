@@ -1,9 +1,9 @@
 ---
-description: mmWave人体検知センサーキットの使用開始
-title: mmWave人体検知センサーキット
+description: "XIAO ESP32-C3（Wi-Fi/BLE）を搭載した MR24HPC1 24 GHz ミリ波人体検知センサーキット。Home Assistant と ESPHome 向けの Grove ポートを備えています。"
+title: ミリ波人体検知センサーキット
 keywords:
-  - radar
-  - mmwave kit
+  - レーダー
+  - ミリ波キット
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /mmwave_human_detection_kit
 sku: E23010426,110061541,E24121301
@@ -11,7 +11,7 @@ sidebar_position: 0
 last_update:
   date: 08/17/2023
   author: Citric
-createdAt: '2025-05-27'
+createdAt: '2023-08-24'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/mmwave_human_detection_kit/
 ---

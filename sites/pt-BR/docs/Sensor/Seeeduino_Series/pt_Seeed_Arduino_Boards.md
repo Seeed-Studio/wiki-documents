@@ -1,6 +1,6 @@
 ---
-description: Como adicionar placas Seeed à Arduino IDE
-title: Como adicionar placas Seeed à Arduino IDE
+description: "Adicione as URLs do Gerenciador de Placas da Seeed Studio ao Arduino IDE para instalar os núcleos de placas AVR, SAMD21/SAMD51, nRF52 e GD32 para Seeeduino, XIAO e Wio."
+title: Como adicionar placas Seeed ao Arduino IDE
 keywords:
   - Tutorial
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -9,7 +9,7 @@ last_update:
   date: 02/02/2023
   author: w0x7ce
 createdAt: '2023-02-01'
-updatedAt: '2026-03-13'
+updatedAt: '2025-04-27'
 url: https://wiki.seeedstudio.com/pt-br/Seeed_Arduino_Boards/
 ---
 

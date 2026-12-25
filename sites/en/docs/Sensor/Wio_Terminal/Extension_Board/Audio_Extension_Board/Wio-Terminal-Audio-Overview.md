@@ -1,5 +1,5 @@
 ---
-description: Overview
+description: "Hardware wiring and Seeed Arduino Audio library overview for pairing Wio Terminal I2S with the WM8960-based ReSpeaker 2-Mics Pi HAT."
 title: Audio Library For Wio Terminal Overview
 keywords:
   - Wio_terminal Audio

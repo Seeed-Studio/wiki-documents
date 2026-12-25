@@ -311,14 +311,14 @@ Estas asignaciones se aplican a la PCB Wio Tracker L1 Pro (1W) v1.2. Los nombres
 | Función | Señal del esquema | GPIO del nRF52840 |
 | --- | --- | --- |
 | Reloj SPI de LoRa | `LoRa_SCK` | P0.30 |
-| Salida de datos SPI de LoRa | `LoRa_MOSI` | P0.29 |
-| Entrada de datos SPI de LoRa | `LoRa_MISO` | P0.02 |
-| Selección de chip LoRa | `LoRa_CS` | P1.15 |
+| Salida de datos SPI de LoRa | `LoRa_MOSI` | P0.28 |
+| Entrada de datos SPI de LoRa | `LoRa_MISO` | P0.03 |
+| Selección de chip LoRa | `LoRa_CS` | P1.14 |
 | Interrupción de LoRa | `LoRa_DIO1` | P0.07 |
 | Estado ocupado de LoRa | `LoRa_BUSY` | P1.10 |
 | Reinicio de LoRa | `LoRa_RST` | P1.07 |
 | Habilitación de alimentación de LoRa | `Lora_PWR_EN` | P0.14 |
-| Entrada del detector de LoRa | `LoRa_VDET` | P0.31 |
+| Entrada del detector de LoRa | `LoRa_VDET` | P0.29 |
 | Recepción UART de GNSS | `nRF_GNSS_RX` | P0.26 |
 | Transmisión UART de GNSS | `nRF_GNSS_TX` | P0.27 |
 | Activación de GNSS | `nRF_GNSS_WAKEUP` | P1.09 |
@@ -326,12 +326,12 @@ Estas asignaciones se aplican a la PCB Wio Tracker L1 Pro (1W) v1.2. Los nombres
 | Reloj I2C de OLED | `OLED_I2C_SCL` | P0.05 |
 | Datos I2C de OLED | `OLED_I2C_SDA` | P0.06 |
 | Señal 0 de Grove | `Grove_D0` | P1.11 |
-| Señal 1 de Grove | `Grove_D1` | P1.14 |
+| Señal 1 de Grove | `Grove_D1` | P1.12 |
 | Habilitación del elevador de Grove | `Boost EN` | P0.13 |
 | Zumbador | `BUZ_PWM` | P1.00 |
-| Tensión de la batería | `BAT_ADC` | P0.03 |
+| Tensión de la batería | `BAT_ADC` | P0.31 |
 | Habilitación de medición de la batería | `BAT_ADC_CTR` | P0.04 |
-| Entrada de estado de carga | `nRF_Sig_Charge_State` | P1.13 |
+| Entrada de estado de carga | `nRF_Sig_Charge_State` | P1.15 |
 | LED de malla | `Mesh_LED` | P1.01 |
 
 ### Botones y memoria flash externa
@@ -342,9 +342,9 @@ Estas asignaciones se aplican a la PCB Wio Tracker L1 Pro (1W) v1.2. Los nombres
 | Reinicio | P0.18 |
 | Joystick izquierda / abajo | P0.11 / P0.12 |
 | Joystick arriba / derecha / pulsación | P1.04 / P1.03 / P1.05 |
-| Reloj QSPI / selección de chip | P0.20 / P0.25 |
-| QSPI IO0 / IO1 | P0.19 / P0.23 |
-| QSPI IO2 / IO3 | P0.21 / P0.22 |
+| Reloj QSPI / selección de chip | P0.21 / P0.25 |
+| QSPI IO0 / IO1 | P0.20 / P0.24 |
+| QSPI IO2 / IO3 | P0.22 / P0.23 |
 
 ## Compatibilidad del firmware
 
