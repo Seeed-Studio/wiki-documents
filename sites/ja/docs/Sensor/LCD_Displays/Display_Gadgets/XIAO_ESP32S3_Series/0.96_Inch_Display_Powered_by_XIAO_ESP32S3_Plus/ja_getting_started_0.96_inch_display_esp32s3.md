@@ -1,10 +1,10 @@
 ---
-description: XIAO 0.96'' IPS Display (ESP32-S3) の入門ガイド。
-title: XIAO 0.96'' IPS Display (ESP32-S3) の入門ガイド
+description: "XIAO ESP32-S3 Plusを搭載したXIAO 0.96インチ80x160 IPS LCD拡張ボード。PDMマイク、6軸IMU、ユーザーボタン2個、リチウムポリマー電池の充電機能、I2C/I2Sヘッダーを備えています。"
+title: XIAO 0.96インチ IPSディスプレイ（ESP32-S3）入門
 keywords:
   - XIAO
   - ESP32-S3
-  - Display
+  - ディスプレイ
   - LCD
   - 0.96
 image: https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/logo_esp32s3.webp

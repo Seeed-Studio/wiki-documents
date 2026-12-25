@@ -1,6 +1,6 @@
 ---
-description: XIAO Soil Moisture Sensor のはじめかた
-title: XIAO Soil Moisture Sensor のはじめかた
+description: "XIAO ESP32-C6を搭載した、Home AssistantおよびESPHome向けのバッテリー駆動Zigbee/Thread/Wi-Fi静電容量式土壌水分・温度センサー。"
+title: XIAO 土壌水分センサー入門
 keywords:
   - XIAO
   - 土壌水分センサー
@@ -12,7 +12,7 @@ last_update:
   date: 05/26/2025
   author: Robben
 createdAt: '2025-05-26'
-updatedAt: '2026-02-24'
+updatedAt: '2026-11-14'
 url: https://wiki.seeedstudio.com/ja/xiao_soil_moisture_sensor/
 ---
 

@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Mega
+description: "Seeeduino Mega 是一款紧凑型 ATmega2560 开发板，提供 70 个数字 I/O、16 个模拟输入、14 个 PWM、4 个 UART 以及一个 3.3 V/5 V 逻辑电平切换开关。"
 title: Seeeduino Mega
 keywords:
   - Seeeduino
@@ -9,7 +9,7 @@ sku: 102010007
 last_update:
   date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-08-07'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/Seeeduino_Mega/
 ---

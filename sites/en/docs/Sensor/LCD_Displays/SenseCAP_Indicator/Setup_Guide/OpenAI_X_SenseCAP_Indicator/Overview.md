@@ -1,5 +1,5 @@
 ---
-description: OpenAI X SenseCAP Indicator Overview
+description: "Integrate OpenAI ChatGPT voice/text assistant and DALL-E image generation onto the SenseCAP Indicator 4-inch ESP32-S3 touch display."
 title: SenseCAP Indicator X OpenAI Overview
 keywords:
   - Get Started with SenseCAP Indicator

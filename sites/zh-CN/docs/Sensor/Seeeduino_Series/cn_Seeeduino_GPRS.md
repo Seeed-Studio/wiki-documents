@@ -1,5 +1,5 @@
 ---
-description: Seeeduino GPRS
+description: "Seeeduino GPRS 是一款搭载 ATmega32U4 和 SIM800H 的物联网开发板，支持四频 GSM/GPRS、蓝牙 3.0 和 FM 收音机，以及蜂窝数据、短信和语音通话。"
 title: Seeeduino GPRS
 keywords:
   - Seeeduino
@@ -9,7 +9,7 @@ sku: 102010016
 last_update:
   date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-08-07'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/Seeeduino_GPRS/
 ---

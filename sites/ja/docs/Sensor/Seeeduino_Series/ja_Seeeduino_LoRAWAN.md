@@ -1,5 +1,5 @@
 ---
-description: Seeeduino LoRaWAN
+description: "Seeeduino LoRaWANは、ATSAMD21G18とRHF76-052AMを搭載したデュアルバンド（434/868/915 MHz）LoRaWANボードです。4つのGroveポート、リチウムポリマー充電器、オプションのGPSを備えています。"
 title: Seeeduino LoRaWAN
 keywords:
   - Seeeduino
@@ -7,9 +7,9 @@ image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Seeeduino_LoRAWAN
 sku: 102010129, 102010128
 last_update:
-  date: 05/15/2025
+  date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-05-27'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Seeeduino_LoRAWAN/
 ---

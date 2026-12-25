@@ -1,12 +1,12 @@
 ---
-description: Grove エントリーレベルセンサーガイド
-title: Grove エントリーレベルセンサーガイド
+description: "標準化された4ピンコネクタを備えたSeeed Studio Groveの環境、ガス、光、動き、生体認証、距離、AIセンサーモジュールの選定ガイド。"
+title: Grove 入門用センサーガイド
 keywords:
   - Grove
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Grove_Sensor_Intro
 last_update:
-  date: 05/15/2025
+  date: 07/19/2023
   author: Matthew
 createdAt: '2023-07-20'
 updatedAt: '2026-07-27'

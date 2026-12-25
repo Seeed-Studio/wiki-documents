@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Nano
+description: "Seeeduino Nano compact ATmega328P board (Arduino Nano pinout) featuring USB Type-C, 1 onboard Grove I2C connector, and 5 V logic."
 title: Seeeduino Nano
 keywords:
   - Seeeduino

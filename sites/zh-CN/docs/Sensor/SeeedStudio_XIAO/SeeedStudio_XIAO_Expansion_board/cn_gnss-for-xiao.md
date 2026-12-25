@@ -1,6 +1,6 @@
 ---
-description: XIAO 的 L76-L GNSS 入门指南
-title: XIAO 的 L76-L GNSS
+description: "专为 Seeed Studio XIAO 开发板设计的紧凑型 Quectel L76-L 多 GNSS UART 定位扩展模块（GPS、GLONASS、QZSS）。"
+title: 适用于 XIAO 的 L76-L GNSS
 keywords:
   - gps
   - gnss
@@ -9,8 +9,8 @@ slug: /gnss_for_xiao
 last_update:
   date: 10/09/2023
   author: Stephen Lo
-createdAt: '2023-11-27'
-updatedAt: '2025-09-17'
+createdAt: '2023-10-10'
+updatedAt: '2025-09-11'
 url: https://wiki.seeedstudio.com/cn/gnss_for_xiao/
 ---
 

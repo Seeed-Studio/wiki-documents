@@ -1,6 +1,6 @@
 ---
-title: Multiplexação de pinos com Seeed Studio XIAO MG24
-description: Multiplexação de pinos com Seeed Studio XIAO MG24(Sense).
+title: Multiplexação de pinos com o Seeed Studio XIAO MG24
+description: "Guia de multiplexação de pinos para XIAO MG24 e MG24 Sense (EFR32MG24), abrangendo até 22 pinos compatíveis com PWM, entradas analógicas e interfaces 2x UART, I2C e 2x SPI."
 image: https://files.seeedstudio.com/wiki/XIAO_MG24/Pin/2.webp
 slug: /xiao_mg24_pin_multiplexing
 keywords:
@@ -11,7 +11,7 @@ last_update:
   author: Jason
 sidebar_position: 1
 createdAt: '2024-11-08'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/pt-br/xiao_mg24_pin_multiplexing/
 ---
 

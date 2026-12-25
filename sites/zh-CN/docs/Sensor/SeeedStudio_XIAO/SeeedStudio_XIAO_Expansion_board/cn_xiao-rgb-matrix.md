@@ -1,5 +1,5 @@
 ---
-description: XIAO 6x10 RGB 矩阵入门指南
+description: "适用于 Seeed Studio XIAO 开发板的 6x10 WS2812B 可寻址 RGB LED 矩阵扩展板（60 个 NeoPixel），采用单线数据链。"
 title: XIAO 6x10 RGB 矩阵入门指南
 keywords:
   - XIAO RGB
@@ -9,7 +9,7 @@ sku: 104030107
 last_update:
   date: 08/11/2023
   author: Citric
-createdAt: '2023-11-27'
+createdAt: '2023-08-14'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/rgb_matrix_for_xiao/
 ---

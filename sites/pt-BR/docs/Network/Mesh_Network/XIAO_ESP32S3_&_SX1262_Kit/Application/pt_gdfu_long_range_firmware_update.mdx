@@ -1,0 +1,430 @@
+---
+description: Use um kit XIAO ESP32S3 e Wio-SX1262 como proxy GDFU para enviar uma aplicação MeshCore a um dispositivo de destino preparado por meio de uma conexão GFSK Sub-GHz direta.
+title: Atualização de firmware de longo alcance com GDFU
+keywords:
+  - GDFU
+  - XIAO ESP32S3
+  - Wio-SX1262
+  - MeshCore
+  - Atualização de firmware
+  - GFSK
+image: https://files.seeedstudio.com/wiki/reCamera/Applications/Meshtastic/t2.jpg
+slug: /gdfu_long_range_firmware_update
+sku: 102010611,113110064
+sidebar_position: 5
+draft: true
+last_update:
+  date: 12/24/2026
+  author: Advent Jiang
+createdAt: '2026-12-24'
+updatedAt: '2026-12-24'
+url: https://wiki.seeedstudio.com/pt-br/gdfu_long_range_firmware_update/
+---
+
+:::warning[Projeto da comunidade, leia isto primeiro]
+
+**GDFU (atualização de firmware de dispositivo por GFSK)** é um projeto da comunidade [MeshCore Portugal](https://www.meshcore.pt/en/projects/gdfu). Não é um recurso oficial da Seeed Studio e não vem pré-instalado em nenhum dispositivo Seeed.
+
+O GDFU substitui o bootloader no dispositivo de destino. Uma atualização interrompida pode deixar o dispositivo de destino sem uma aplicação funcional, e a substituição do bootloader pode eliminar a opção de recuperação por USB. Leia [Antes de começar](#antes-de-começar) antes de apagar ou sobrescrever qualquer coisa.
+
+:::
+
+<table align="center">
+<tbody><tr>
+<th>Kit XIAO ESP32S3 &amp; Wio-SX1262</th>
+</tr>
+<tr>
+<td><div align="center"><img src="https://files.seeedstudio.com/wiki/reCamera/Applications/Meshtastic/t2.jpg" style={{width:600, height:'auto'}}/></div></td>
+</tr>
+<tr>
+<td align="center"><div class="get_one_now_container" style={{textAlign: 'center'}}>
+<a class="get_one_now_item" href="https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html" target="_blank" rel="noopener noreferrer" aria-label="Get the XIAO ESP32S3 and Wio-SX1262 kit from Seeed Studio">
+<strong><span><font color={'FFFFFF'} size={"4"}> Adquira agora🖱️</font></span></strong>
+</a>
+</div></td>
+</tr>
+</tbody></table>
+
+## Visão geral
+
+É difícil alcançar com um cabo USB um nó instalado em um local alto, como um telhado ou poste. O GDFU permite atualizá-lo a partir do chão. Um **kit XIAO ESP32S3 e Wio-SX1262** funciona como proxy GDFU. Seu celular envia o firmware ao proxy por Bluetooth, e o proxy o encaminha diretamente ao bootloader do dispositivo de destino por GFSK Sub-GHz.
+
+<div style={{overflowX:'auto', margin:'1.3em 0'}}>
+<svg viewBox="0 0 696 300" width="100%" style={{minWidth:540, display:'block', fontFamily:'system-ui, sans-serif'}} role="img" aria-label="Step one: an admin app sends the start ota command to the running application on the target. Step two: the GDFU app on the phone sends the firmware over Bluetooth to the XIAO proxy, which forwards it to the target bootloader over a direct GFSK link.">
+  <rect width="696" height="300" rx="14" fill="#f2f7f6"/>
+  <text x="20" y="27" fontSize="14" fontWeight="700" fill="#365763">1. Solicitar o modo de atualização (uma vez)</text>
+  <rect x="20" y="40" width="164" height="56" rx="9" fill="#dae7ed"/>
+  <rect x="514" y="40" width="162" height="56" rx="9" fill="#dae7ed"/>
+  <g fill="#183a49" textAnchor="middle" fontSize="15" fontWeight="600">
+    <text x="102" y="63">Aplicativo de administração</text>
+    <text x="349" y="61">Comando MeshCore</text>
+    <text x="349" y="79">start ota</text>
+    <text x="595" y="63">Aplicação de destino</text>
+  </g>
+  <g fill="#183a49" textAnchor="middle" fontSize="14" fontStyle="italic">
+    <text x="102" y="83">ex.: Repeater Admin</text>
+    <text x="595" y="83">ex.: P1 Pro</text>
+  </g>
+  <path d="M195 68H499m-8 -6l8 6 -8 6" fill="none" stroke="#366479" strokeWidth="2"/>
+  <path d="M20 112H676" stroke="#cadbd8"/>
+  <text x="20" y="139" fontSize="14" fontWeight="700" fill="#006950">2. Transferir a aplicação</text>
+  <rect x="20" y="152" width="146" height="66" rx="9" fill="#d2eee6"/>
+  <rect x="241" y="152" width="207" height="66" rx="9" fill="#056752"/>
+  <rect x="530" y="152" width="146" height="66" rx="9" fill="#d2eee6"/>
+  <g textAnchor="middle" fontSize="15" fontWeight="600">
+    <text x="93" y="178" fill="#064d40">Aplicativo GDFU</text>
+    <text x="93" y="198" fill="#064d40">no celular</text>
+    <text x="345" y="178" fill="#ffffff">XIAO ESP32S3</text>
+    <text x="345" y="198" fill="#ffffff">+ Wio-SX1262</text>
+    <text x="603" y="178" fill="#064d40">Bootloader</text>
+    <text x="603" y="198" fill="#064d40">de destino</text>
+  </g>
+  <path d="M176 185h55l-7 -5m7 5 -7 5M458 185h62l-7 -5m7 5 -7 5M231 200h-55l7 -5m-7 5 7 5M520 200h-62l7 -5m-7 5 7 5" fill="none" stroke="#047660" strokeWidth="2"/>
+  <g textAnchor="middle" fontSize="14" fontWeight="600" fill="#064d40">
+    <text x="203" y="176">BLE</text>
+    <text x="489" y="176">GFSK</text>
+  </g>
+  <text x="348" y="238" textAnchor="middle" fontSize="13" fill="#355750">O dispositivo de destino envia sinais de anúncio e confirmações diretamente ao proxy.</text>
+  <text x="348" y="258" textAnchor="middle" fontSize="13" fill="#355750">Este enlace usa GFSK. A modulação LoRa e o encaminhamento MeshCore não são usados.</text>
+  <text x="348" y="283" textAnchor="middle" fontSize="13" fill="#365763">Os nomes em itálico são os exemplos usados neste guia, não os únicos dispositivos compatíveis com GDFU.</text>
+</svg>
+</div>
+
+O comando e o firmware são transmitidos separadamente:
+
+- **O comando para entrar no modo de atualização** é um comando comum de administração do MeshCore, como `start ota`. Ele pode passar por outros nós MeshCore a caminho do dispositivo de destino.
+- **O firmware** é transmitido por um enlace GFSK direto entre o proxy e o bootloader de destino. A modulação LoRa e o encaminhamento pela rede mesh do MeshCore não participam desse enlace.
+
+Portanto, uma rota funcional até o nó no Repeater Admin não comprova que o proxy consegue alcançar seu bootloader por rádio. Faça a primeira atualização em bancada, com o nó ao alcance. Se o proxy não trocar pacotes com o bootloader do dispositivo de destino na bancada, pare. Uma recuperação remota posterior não é garantida, e talvez seja necessário retirar o nó do local.
+
+## O que você precisa
+
+| Item | O que verificar |
+| --- | --- |
+| [Kit XIAO ESP32S3 + Wio-SX1262](https://wiki.seeedstudio.com/pt-br/xiao_esp32s3_&_wio_SX1262_kit_for_meshtastic/) | Use o módulo Wio-SX1262 compatível com ESP32-S3 e verifique a orientação do conector entre placas (B2B). Instale a antena antes que qualquer um dos rádios transmita. |
+| Dispositivo de destino com bootloader GDFU | Apenas os dispositivos em [Dispositivos de destino testados](#dispositivos-de-destino-testados) foram testados. Consulte [Preparar o dispositivo de destino](#preparar-o-dispositivo-de-destino). |
+| Celular Android | O aplicativo GDFU funciona no Android. Permita que ele use o Bluetooth. |
+| Acesso de administrador ao dispositivo de destino | Você precisa enviar comandos de administração ao dispositivo de destino, por exemplo, pelo Repeater Admin. |
+| Computador, cabo USB de dados e alimentação estável | Para gravar o firmware no proxy e recuperar o dispositivo de destino por cabo. |
+
+:::caution[Antena e alimentação]
+
+Instale as antenas corretas nos dois rádios antes que transmitam. Transmitir sem antena pode danificar o rádio. Mantenha o proxy e o dispositivo de destino conectados a uma fonte de alimentação estável durante toda a atualização.
+
+:::
+
+## Dispositivos de destino testados
+
+O GDFU não está vinculado a um único dispositivo, mas cada dispositivo de destino precisa de um bootloader GDFU compatível e de uma compilação da aplicação que entre no GDFU ao receber o comando de atualização. A tabela lista o que foi testado. Não presuma que um dispositivo não listado funcione.
+
+| Dispositivo | Firmware / Função | Escopo do teste | Guia do dispositivo |
+| --- | --- | --- | --- |
+| SenseCAP Solar Node P1 Pro | Repetidor MeshCore | Uma atualização da aplicação foi relatada como bem-sucedida em uma configuração de bancada com duas compilações locais de teste (proxy `2026.12.3-diag3`, aplicação `v1.19.0-a292187-gdfu-test1`). Não há registro de conclusão nem de leitura da versão após a reinicialização. | [Atualização de firmware GDFU para SenseCAP Solar Node P1 Pro](/pt-br/gdfu_firmware_update_p1) |
+| Repetidor MeshCore em outras placas nRF52840 | Repetidor MeshCore | Não testado com este proxy. O projeto original fornece compilações do bootloader para várias placas, e a maioria foi testada apenas quanto à compilação. | Nenhum. Consulte as [versões do bootloader do projeto original](https://github.com/jbrazio/gdfu-bootloader/releases/tag/v2026.12.3). |
+| Compilações personalizadas de bancada | Personalizada | Compilações locais de teste com sufixo de versão. Não publicadas. | Nenhum. Escreva um guia do dispositivo antes de listar uma compilação personalizada aqui. |
+
+Outros dispositivos Seeed, como Wio Tracker L1 Pro, MeshTracker X1 e SenseCAP Card Tracker T1000-E, não foram testados com esta configuração. Para adicionar um dispositivo de destino, amplie esta tabela e escreva um guia para ele.
+
+## Antes de começar
+
+:::danger[Mantenha uma opção de recuperação por cabo]
+
+A primeira instalação do bootloader GDFU exige acesso por cabo ao dispositivo de destino. Antes de começar:
+
+- Salve um backup privado da identidade, das chaves e das configurações do nó. Mantenha esse backup em seu próprio armazenamento e não o compartilhe.
+- Mantenha uma imagem da aplicação comprovadamente funcional para a mesma placa e função, para que você possa restaurá-la por USB.
+- Confirme que você ainda consegue entrar no modo USB DFU no dispositivo de destino.
+
+Pare se houver dúvidas sobre a placa, o SoftDevice, o layout da memória flash ou a opção de recuperação. Um bootloader danificado pode exigir reparo na placa.
+
+:::
+
+:::warning[As conexões não são protegidas]
+
+A conexão Bluetooth entre o celular e o proxy não tem autenticação nem criptografia, portanto qualquer cliente ao alcance pode operar o proxy. A conexão de rádio entre o proxy e o dispositivo de destino também não tem autenticação nem criptografia. O bootloader não consegue verificar quem forneceu uma imagem nem impedir a instalação de uma versão anterior. Use firmware de uma fonte confiável e verifique seu hash antes da transferência.
+
+O ID de destino é derivado do endereço Bluetooth do dispositivo. Remova IDs, endereços, credenciais e detalhes de localização antes de compartilhar registros ou capturas de tela.
+
+:::
+
+:::caution[Verifique as regras de rádio antes de transmitir]
+
+O dispositivo de destino começa a enviar sinais de anúncio assim que entra no modo de atualização por rádio. Verifique as regras locais de frequência, largura de banda, ganho da antena, potência irradiada e ciclo de trabalho nas duas extremidades e use um ambiente de teste autorizado. Os valores neste guia (915 MHz, 10 dBm) descrevem uma configuração de bancada. Eles não constituem orientação de conformidade e não garantem nenhum alcance.
+
+:::
+
+## Configurar o proxy
+
+O proxy é o XIAO ESP32S3 com o módulo Wio-SX1262 instalado. Ele recebe o firmware do celular e o envia ao dispositivo de destino.
+
+### Montar o kit
+
+1. Desconecte a alimentação. Alinhe os conectores B2B e encaixe o **Wio-SX1262** no **XIAO ESP32S3**. Verifique se as duas extremidades estão niveladas.
+2. Instale a antena no Wio-SX1262.
+3. Conecte o XIAO ao computador com um cabo USB de dados.
+
+### Gravar a imagem do proxy
+
+Use a compilação do proxy para este kit. O nome da compilação no projeto original é `xiao_s3_wio_proxy`, e a versão pública é [proxy GDFU v2026.12.3](https://github.com/jbrazio/gdfu-proxy/releases/tag/v2026.12.3). O projeto original informa que o hardware deste kit não foi validado, e a configuração de bancada neste guia usou uma compilação local. Consulte a observação no final desta seção.
+
+A versão disponibiliza dois arquivos:
+
+- `xiao_s3_wio_proxy-<version>-merged.bin` contém o bootloader, a tabela de partições e o aplicativo. Grave-o em `0x0`. Use-o quando o bootloader e a tabela de partições correspondentes não estiverem instalados.
+- `xiao_s3_wio_proxy-<version>.bin` contém apenas o aplicativo. Grave-o em `0x10000` quando o bootloader e a tabela de partições correspondentes já estiverem instalados.
+
+O comando do projeto original para a imagem combinada é:
+
+```bash
+esptool.py --chip esp32s3 write_flash 0x0 xiao_s3_wio_proxy-<version>-merged.bin
+```
+
+Antes de gravar, coloque o XIAO no modo de download. No XIAO ESP32S3, mantenha pressionado o botão **Boot**, pressione e solte o botão **Reset** e, em seguida, solte **Boot**. Para obter detalhes, consulte [Introdução ao ESP32 MeshCore](/pt-br/get_started_with_esp32s3_meshcore).
+
+Após a gravação, pressione **Reset**. O proxy se anuncia via Bluetooth como `GDFU 0x…`, seguido de parte do seu endereço Bluetooth. Esse nome pertence ao proxy. O dispositivo de destino tem um ID de destino separado.
+
+:::note[Qual compilação do proxy foi testada]
+
+A configuração de bancada deste guia usou uma compilação local do proxy chamada `2026.12.3-diag3`. A versão pública `2026.12.3` foi usada em uma configuração anterior. Não há registro de que a versão pública, por si só, produza o mesmo resultado.
+
+[PENDENTE: Confirme o comando esptool, a sequência do modo de download e o nome da porta para a compilação do proxy que você realmente usa. A origem e o hash da compilação local `2026.12.3-diag3` não foram registrados.]
+
+:::
+
+### Conecte o aplicativo GDFU
+
+1. Instale o [aplicativo GDFU](https://github.com/jbrazio/gdfu) no seu celular Android e permita que ele use o Bluetooth.
+2. Abra o aplicativo e conecte-se ao proxy XIAO.
+3. Se o Android exibir uma solicitação de pareamento, cancele-a e continue no aplicativo GDFU.
+4. Selecione o **Profile** correspondente ao bootloader do dispositivo de destino.
+5. Defina **TX power** com um valor permitido pelas normas locais de rádio para essa faixa.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_04_proxy.png" style={{width:440, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>O proxy está conectado, com o perfil de 915 MHz e 10 dBm selecionados. Altere o perfil e a potência somente quando não houver uma transferência em andamento.</i></div>
+
+:::note[O perfil e a potência devem corresponder ao dispositivo de destino]
+
+O **Profile** no aplicativo GDFU deve corresponder ao perfil de rádio para o qual o bootloader do dispositivo de destino foi compilado. O perfil 1 é 433,175 MHz, o perfil 2 é 864,1 MHz e o perfil 3 é 915 MHz. Alterar a região do MeshCore ou o perfil do proxy não altera a frequência do bootloader no dispositivo de destino. O documento de protocolo do projeto original lista o perfil 3 como selecionável, sem um teste de ponta a ponta registrado para essa faixa. A configuração de bancada deste guia usou o perfil 3.
+
+A configuração de bancada também selecionou **10 dBm**, que é o padrão do proxy. Esse valor é um exemplo, não uma potência recomendada. Use o valor permitido pelas normas locais.
+
+:::
+
+## Prepare o dispositivo de destino
+
+Prepare primeiro o proxy, conforme descrito em [Configure o proxy](#configure-o-proxy). Em seguida, prepare o dispositivo de destino.
+
+Cada dispositivo de destino tem seu próprio guia para essas etapas. O guia aborda o bootloader, a forma de entrar no modo DFU sem fio e as respostas esperadas. Para o SenseCAP Solar Node P1 Pro, consulte [Atualização de firmware GDFU para SenseCAP Solar Node P1 Pro](/pt-br/gdfu_firmware_update_p1).
+
+A ordem é importante:
+
+1. Confirme que o proxy está conectado no aplicativo GDFU e que seu perfil corresponde ao dispositivo de destino.
+2. Certifique-se de ter uma forma de recuperação por cabo para o dispositivo de destino.
+3. Solicite que o dispositivo de destino entre no modo DFU sem fio.
+4. Inicie a transferência imediatamente. Se houver um aplicativo válido no dispositivo de destino, o bootloader retornará ao aplicativo caso nenhuma transferência seja iniciada em até 10 minutos. Se isso acontecer, envie novamente o comando para entrar no modo de atualização.
+
+:::tip[Use o conjunto de comandos do firmware de destino para outros dispositivos]
+
+O guia do P1 Pro mostra os comandos para um dispositivo. Para outros dispositivos de destino, use o conjunto de comandos do firmware em execução e confira o formato da resposta na [documentação do GDFU](https://www.meshcore.pt/en/projects/gdfu).
+
+:::
+
+## Atualize o firmware
+
+Esta seção usa o **SenseCAP Solar Node P1 Pro** como exemplo. As telas e os valores vêm de uma configuração de bancada. Outros dispositivos de destino usam as mesmas etapas, mas seus nomes e pacotes de firmware são diferentes.
+
+Antes de começar, leia as notas de segurança em [Antes de começar](#antes-de-começar) e conclua [Configure o proxy](#configure-o-proxy).
+
+### Etapa 1. Verifique o dispositivo de destino em Targets
+
+Solicite que o dispositivo de destino entre no modo DFU sem fio, conforme descrito no guia do dispositivo. Para o P1 Pro, consulte [Entre no modo de atualização](/pt-br/gdfu_firmware_update_p1#entrar-no-modo-de-atualização).
+
+:::tip[E se a resposta contiver um endereço Bluetooth?]
+
+Uma compilação anterior do MeshCore, `v1.19.0-a292187`, respondia a `start ota` com `OK - mac: …`, um endereço Bluetooth, e iniciava um serviço de atualização Bluetooth em vez do bootloader GDFU. O proxy GDFU escuta um sinalizador de rádio, portanto o dispositivo de destino não aparece em **Targets**. Nesse caso, verifique a versão do aplicativo em execução e consulte as notas no guia do dispositivo de destino.
+
+:::
+
+No aplicativo GDFU, abra **Targets**. A lista mostra cada dispositivo que está enviando sinalizadores GDFU no momento. Toque em **Scan again** se a lista estiver vazia. Compare o ID do dispositivo de destino com a resposta que ele forneceu ao seu comando.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_06_target.png" style={{width:440, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>O ID corresponde à resposta do dispositivo de destino. O valor de RSSI é uma leitura de sinalizador no proxy.</i></div>
+
+Neste exemplo, a entrada mostra o nome **SenseCAP Solar P1**, o perfil **915 MHz** e uma leitura de RSSI de **−56 dBm**.
+
+Verifique cada valor antes de continuar:
+
+- **ID**: deve corresponder à resposta do dispositivo de destino caractere por caractere. Guarde o valor real em local privado.
+- **Nome e perfil**: devem corresponder à placa e ao perfil de rádio do bootloader do dispositivo de destino. O perfil no aplicativo deve ser o mesmo.
+- **RSSI**: uma única leitura no proxy. Ela não permite determinar a distância até o nó.
+
+Pare se o ID for diferente, se a entrada estiver desatualizada ou se o mapeamento da placa for incerto. Se você já confirmou o dispositivo de destino no guia correspondente, prossiga para a etapa 2.
+
+<details>
+<summary>O ID da placa e o perfil são campos diferentes</summary>
+
+O protocolo atribui o **ID de placa 3** a `sensecap_solar_p1`. O **perfil 3** seleciona 915 MHz. Os dois números não estão relacionados.
+
+</details>
+
+### Etapa 2. Escolha o firmware
+
+1. Abra **Firmware** no aplicativo GDFU.
+2. Em **Download**, escolha a origem, a versão e a placa. Em seguida, toque em **Download**.
+3. Se o pacote já estiver no celular, selecione-o em **Saved on this device**.
+
+A configuração de bancada mostrou estas opções:
+
+| Campo | Seleção neste exemplo |
+| --- | --- |
+| Origem | Community (meshcore.io) |
+| Versão | `repeater-v1.19.0 (stable)` |
+| Placa | SenseCap Solar repeater |
+| Pacote salvo | SenseCap Solar · repeater · 1.19.0 · 377.8 kB (o pacote `repeater-v1.19.0` da comunidade) |
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_07_package.png" style={{width:390, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>Firmware selecionado no aplicativo GDFU. Escolha a placa e a função correspondentes ao dispositivo de destino.</i></div>
+
+Se usar **Import ZIP**, use um pacote ZIP Nordic DFU que contenha apenas o aplicativo. O pacote deve conter `manifest.json` e os arquivos `.dat` e `.bin` aos quais ele faz referência. Nunca selecione o pacote do bootloader do dispositivo de destino, um arquivo UF2 ou a imagem do proxy XIAO.
+
+:::warning[Verifique o pacote antes de selecioná-lo]
+
+Use um pacote correspondente à placa e à função do dispositivo de destino. Verifique a origem, o hash e a compatibilidade com o SoftDevice instalado. Resolva todos os erros de validação no aplicativo antes de continuar.
+
+:::
+
+:::warning[O novo aplicativo pode alterar a forma como a próxima atualização é iniciada]
+
+A versão `repeater-v1.19.0` da comunidade e a compilação de teste local `v1.19.0-a292187-gdfu-test1` compartilham a mesma versão base, mas podem não tratar `start ota` da mesma forma. A instalação do pacote da comunidade pode substituir o código que entra diretamente no GDFU. Antes de instalar o nó fora de alcance, confirme que o aplicativo a ser instalado ainda consegue entrar no GDFU.
+
+:::
+
+### Etapa 3. Inicie a atualização
+
+Verifique uma última vez o ID de destino selecionado, o pacote de firmware, seu backup, a alimentação e a forma de recuperação por USB. Mantenha o celular perto do XIAO, mantenha o aplicativo GDFU conectado e deixe os dois rádios ligados.
+
+Inicie a transferência em **Update**. O aplicativo primeiro negocia com o dispositivo de destino, e este apaga a área da memória flash para a nova imagem antes de confirmar a solicitação. Por isso, a barra de progresso pode permanecer em **0%** enquanto o status exibe **Negotiating (flash erase)**. O cronômetro mostra apenas o início da atualização.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_08_erase.png" style={{width:440, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>A atualização começa. O apagamento da memória flash já pode estar em andamento enquanto a barra de progresso mostra 0%.</i></div>
+
+Não reinicie os dispositivos apenas porque o contador permanece em zero.
+
+[PENDENTE: Confirme o rótulo do botão de início e qualquer solicitação de confirmação na versão do aplicativo que você usa.]
+
+:::danger[O apagamento começa antes de você ver o progresso]
+
+O GDFU grava o novo aplicativo sobre o que está em execução. Um aplicativo apagado ou parcialmente gravado deixa o nó sem um firmware funcional. Não há reversão automática nem retomada. Se a transferência parar, inicie uma nova transferência do zero depois de identificar a causa.
+
+:::
+
+### Etapa 4. Acompanhe a transferência
+
+O aplicativo mostra dois contadores de bytes. Eles têm significados diferentes:
+
+| Contador | O que ele conta |
+| --- | --- |
+| `accepted_bytes` | Dados que o proxy armazenou em buffer a partir do celular. |
+| `confirmed_bytes` | Dados cujo recebimento o dispositivo de destino confirmou via rádio. |
+
+O exemplo mostra **377,8 kB** no pacote salvo e **377,0 kB** no painel de transferência. O aplicativo lista o tamanho do ZIP separadamente do total da transferência.
+
+O proxy envia um quadro de dados por vez e aguarda uma confirmação do dispositivo de destino antes de enviar o próximo. Quando o último quadro é confirmado, o dispositivo de destino verifica a imagem recebida e reinicia.
+
+[A FAZER: Confirmar os rótulos da tela de conclusão e o texto de status final no aplicativo testado.]
+:::note[Como funciona a transferência]
+
+1. O bootloader do dispositivo de destino envia um sinal de anúncio a cada 5 segundos enquanto aguarda.
+2. O proxy envia uma solicitação de início. O dispositivo de destino verifica o ID, o perfil, o tipo e o tamanho da imagem e, em seguida, apaga as páginas necessárias da memória flash antes de confirmar.
+3. O proxy envia os dados em pequenos quadros. O primeiro quadro contém o pacote de inicialização do pacote DFU. Cada quadro é confirmado pelo dispositivo de destino.
+4. Após o último quadro, o dispositivo de destino verifica a imagem. Se a verificação for bem-sucedida, ele inicia o novo aplicativo.
+
+Consulte os documentos originais sobre o [protocolo de rádio](https://github.com/jbrazio/gdfu-bootloader/blob/v2026.12.3/docs/PROTOCOL_DFU_GFSK.md) e a [arquitetura](https://github.com/jbrazio/gdfu-bootloader/blob/v2026.12.3/docs/ARCHITECTURE.md) para obter detalhes sobre a versão `v2026.12.3`.
+
+:::
+
+### Etapa 5. Verifique após a reinicialização
+
+O dispositivo de destino reinicia automaticamente após verificar a imagem. A atualização só estará concluída quando o nó executar o novo aplicativo.
+
+1. Após a reinicialização do dispositivo de destino, conecte-se a ele novamente no Repeater Admin. Execute `ver` e `get bootloader.ver`.
+2. Compare a string **completa** do aplicativo, incluindo qualquer sufixo, com a imagem desejada.
+3. Compare a identidade e as configurações de rádio com seu backup privado.
+4. Envie um **Ping** de um dispositivo complementar MeshCore e aguarde a resposta.
+
+A versão do bootloader deve permanecer a mesma em uma atualização apenas do aplicativo. Para o P1 Pro, consulte [Verificar e recuperar o P1 Pro](/pt-br/gdfu_firmware_update_p1#verificar-e-recuperar).
+
+[A FAZER: Confirmar as respostas de versão após a reinicialização nas anotações do operador. As capturas de tela deste guia abrangem as etapas até o início do apagamento da memória flash. A tela exibida pelo aplicativo na conclusão também não foi registrada.]
+
+## Solução de problemas
+
+A tabela lista os problemas que podem ocorrer com qualquer dispositivo de destino. Para problemas com um dispositivo específico, consulte o guia correspondente.
+
+| Sintoma | O que fazer |
+| --- | --- |
+| O proxy aparece como conectado, mas os controles de perfil estão ausentes | Verifique a solicitação de pareamento Bluetooth e as permissões do aplicativo. Reconecte-se pelo aplicativo GDFU quando não houver uma transferência em andamento. |
+| O dispositivo de destino não aparece em **Targets** | Confirme se o dispositivo de destino entrou no modo DFU sem fio. Verifique se o perfil do proxy corresponde ao bootloader do dispositivo de destino, se ambas as antenas estão instaladas e se ambos os dispositivos estão ligados. Aproxime o proxy e toque em **Scan again**. |
+| O dispositivo de destino aparece e depois desaparece | O proxy remove uma entrada cerca de 15 segundos após o último sinal de anúncio. Toque em **Scan again**. Se houver um aplicativo válido, o bootloader retorna a ele após 10 minutos sem uma transferência. |
+| O dispositivo de destino rejeita o pacote | Pare. Verifique o ID, a revisão da placa, a função, o manifesto, o pacote de inicialização e a soma de verificação. Nunca ignore uma verificação malsucedida. |
+| O progresso permanece em 0% | O dispositivo de destino apaga a memória flash antes de confirmar a solicitação de início. Aguarde. Não reinicie os dispositivos. |
+| A transferência para | Salve o último status e a mensagem de erro. Verifique se o dispositivo de destino ainda confirma os quadros. Aguarde o término da sessão antes de tentar a recuperação. |
+| O nó reinicia, mas não responde a um Ping | Compare sua identidade, região de rádio e configurações com seu backup. Verifique se há um novo anúncio antes de atribuir o problema à atualização. |
+
+## Recuperação e limitações
+
+O GDFU usa um único banco de aplicativos. Uma transferência cancelada, interrompida ou malsucedida pode deixar o dispositivo de destino sem um aplicativo inicializável. Não há reversão automática nem retomada.
+
+- **Se o bootloader estiver intacto e o dispositivo de destino ainda enviar sinais de anúncio**: corrija o problema original, verifique novamente o ID e o pacote e inicie uma nova transferência do zero.
+- **Se a conexão de rádio não for confiável**: volte à bancada e restaure um aplicativo comprovadamente funcional via USB. Repita as verificações de versão e da rede mesh.
+- **Se o DFU via USB também estiver indisponível**: pare e solicite uma recuperação específica para a placa. O GDFU não pode garantir uma recuperação remota.
+
+[A FAZER: Adicionar as instruções testadas de recuperação via USB e os hashes das imagens comprovadamente funcionais.]
+
+### Limitações
+
+- A conexão Bluetooth e a conexão de rádio não têm autenticação nem criptografia.
+- O bootloader não consegue verificar quem forneceu uma imagem nem impedir a instalação de uma versão anterior.
+- Uma compilação local com um sufixo de versão pode se comportar de maneira diferente da versão pública com a mesma versão base.
+- O proxy e o bootloader do dispositivo de destino devem usar o mesmo perfil de rádio.
+
+## Licenças e fontes
+
+O GDFU é um projeto de código aberto da comunidade MeshCore Portugal. A Seeed Studio fornece este guia como referência e não distribui firmware GDFU.
+
+| Projeto | Escopo da licença |
+| --- | --- |
+| [Aplicativo GDFU](https://github.com/jbrazio/gdfu) | MIT para o código-fonte do projeto. As dependências têm seus próprios termos. |
+| [Proxy GDFU](https://github.com/jbrazio/gdfu-proxy/tree/v2026.12.3) | GPL-3.0-only. O núcleo Arduino-ESP32 usa LGPL-2.1-or-later. O ESP-IDF e a biblioteca BLE incluída usam Apache-2.0. |
+| [Bootloader GDFU](https://github.com/jbrazio/gdfu-bootloader/tree/v2026.12.3) | MIT na raiz do projeto. Mantenha os avisos da Adafruit e do OTAFIX. O nrfx usa BSD-3-Clause. O TinyUSB e o UF2 usam MIT. O SEGGER RTT, o Nordic SDK, o SoftDevice e o MBR têm termos separados. |
+| [MeshCore](https://github.com/meshcore-dev/MeshCore) | MIT para o código-fonte do projeto. Verifique os componentes adicionais na compilação selecionada. |
+
+Revise os requisitos da GPL relativos ao código-fonte correspondente e aos avisos antes de compartilhar binários do proxy, incluindo compilações modificadas. Os termos do Nordic SoftDevice limitam o uso a chips Nordic e incluem restrições relativas a avisos e engenharia reversa.
+
+De acordo com a [licença da Seeed Wiki](https://wiki.seeedstudio.com/pt-br/License/), a documentação original e as imagens associadas usam CC BY-SA 4.0. Os exemplos de código incorporados usam MIT, salvo indicação em contrário. Softwares e recursos de terceiros mantêm seus próprios termos.
+
+## Suporte técnico e discussão sobre produtos
+
+<p style={{textAlign: 'center'}}>
+  <a href="https://www.facebook.com/groups/1755190828846458" target="_blank">
+    <img
+      src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/BannerQRCode_FBNew.jpg"
+      border="0"
+      style={{width: '90%', maxWidth: '800px', height: 'auto'}}
+    />
+  </a>
+</p>
+
+<div class="button_tech_support_container">
+<a href="https://forum.seeedstudio.com/" class="button_forum"></a>
+<a href="https://www.seeedstudio.com/contacts" class="button_email"></a>
+</div>
+
+<div class="button_tech_support_container">
+<a href="https://discord.gg/eWkprNDMU7" class="button_discord"></a>
+<a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" class="button_discussion"></a>
+</div>
+
+Para relatar o comportamento do GDFU, informe as versões do aplicativo, do proxy e do bootloader ao projeto original correspondente. Mantenha privados os backups de identidade, as chaves privadas, os endereços e os registros sem dados ocultados.

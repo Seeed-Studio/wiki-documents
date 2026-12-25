@@ -1,6 +1,6 @@
 ---
-description: ネイティブファームウェアをフラッシュする
-title: ファームウェアの更新とフラッシュ
+description: "esptool と UF2 マスストレージを使用して、USB Type-C 経由で SenseCAP Indicator の ESP32-S3 および RP2040 マイコンの両方に工場出荷時の純正ファームウェアを書き込み、復元します。"
+title: ファームウェアの更新と書き込み
 keywords:
   - SenseCAP Indicator
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -10,8 +10,8 @@ sidebar_position: 3
 last_update:
   date: 11/17/2023
   author: Spencer
-createdAt: '2025-05-27'
-updatedAt: '2025-10-20'
+createdAt: '2023-05-01'
+updatedAt: '2025-10-17'
 url: https://wiki.seeedstudio.com/ja/SenseCAP_Indicator_How_To_Flash_The_Default_Firmware/
 ---
 import Tabs from '@theme/Tabs';

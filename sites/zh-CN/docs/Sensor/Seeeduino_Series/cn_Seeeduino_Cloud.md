@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Cloud
+description: "Seeeduino Cloud 物联网开发板，集成 ATmega32U4 MCU 和 Dragino HE OpenWrt Linux 2.4 GHz Wi-Fi SoC（兼容 Arduino Yun），并配备 2 个 Grove 接口。"
 title: Seeeduino Cloud
 keywords:
   - Seeeduino
@@ -9,7 +9,7 @@ sku: 102010021
 last_update:
   date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-08-07'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/Seeeduino_Cloud/
 ---

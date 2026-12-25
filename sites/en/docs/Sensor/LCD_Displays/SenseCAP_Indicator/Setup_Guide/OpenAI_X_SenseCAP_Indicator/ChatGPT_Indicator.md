@@ -1,5 +1,5 @@
 ---
-description: ChatGPT Indicator
+description: "Run the OpenAI ChatGPT touch UI workflow on SenseCAP Indicator to send prompts and display streaming responses on the 4-inch screen."
 title: ChatGPT Indicator
 keywords:
   - Get Started with SenseCAP Indicator

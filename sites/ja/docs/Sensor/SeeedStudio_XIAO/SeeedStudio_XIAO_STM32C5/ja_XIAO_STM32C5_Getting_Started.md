@@ -1,6 +1,6 @@
 ---
-title: XIAO STM32C5 入門ガイド
-description: ''
+title: XIAO STM32C5 入門
+description: "STMicroelectronics STM32C5A3CG Arm Cortex-M33（144 MHz、1 MB + 16 MB フラッシュ、256 KB SRAM）を搭載し、デュアル CAN FD（TCAN3403-Q1 トランシーバー）、6軸 IMU、バッテリー充電機能を備えたボード。"
 keywords:
   - xiao
   - stm32
@@ -13,7 +13,7 @@ last_update:
   date: 08/11/2026
   author: Zeller
 createdAt: '2026-08-07'
-updatedAt: '2026-10-19'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/xiao_stm32c5_getting_started/
 ---
 import Tabs from '@theme/Tabs';

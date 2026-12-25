@@ -1,5 +1,5 @@
 ---
-description: XIAO Round Dislay Basic Tutorial
+description: "Seeed Studio 1.28-inch 240x240 capacitive-touch Round Display expansion board (GC9A01 + CHSC6X) for XIAO with PCF8563 RTC, microSD slot, and Li-Po charging."
 title: Getting Started with Seeed Studio Round Display for XIAO
 keywords:
   - XIAO

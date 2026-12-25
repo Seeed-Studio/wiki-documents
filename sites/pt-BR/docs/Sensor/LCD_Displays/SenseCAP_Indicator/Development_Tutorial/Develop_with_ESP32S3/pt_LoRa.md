@@ -1,15 +1,15 @@
 ---
-description: LoRa®
+description: "Transmita e receba pacotes ponto a ponto em frequências abaixo de 1 GHz usando o transceptor LoRa SX1262 integrado ao SenseCAP Indicator D1L e D1Pro com ESP-IDF."
 title: LoRa®
 keywords:
-  - Tutorial de Desenvolvimento SenseCAP Indicator ESP32 Lora
+  - Tutorial de desenvolvimento ESP32 para SenseCAP Indicator LoRa
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_ESP32_LoRa
 last_update:
   date: 5/23/2023
   author: Thomas
 createdAt: '2023-05-17'
-updatedAt: '2026-03-16'
+updatedAt: '2025-09-04'
 url: https://wiki.seeedstudio.com/pt-br/SenseCAP_Indicator_ESP32_LoRa/
 ---
 # **LoRa®**

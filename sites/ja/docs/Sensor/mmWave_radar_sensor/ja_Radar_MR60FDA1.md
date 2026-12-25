@@ -1,15 +1,15 @@
 ---
-description: 60GHz mmWave Fall Detection Pro
-title: 60GHz mmWave Fall Detection Pro
+description: "MR60FDA1 60 GHz FMCW ミリ波転倒検知 Pro UART レーダーモジュールは、人の転倒、動き、静止姿勢を高精度に検知します。"
+title: 60GHz ミリ波転倒検知 Pro
 keywords:
-  - mmWave_radar_sensor
+  - ミリ波レーダーセンサー
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR60FDA1
 sku: 101990981
 last_update:
   date: 03/03/2023
   author: Citric
-createdAt: '2025-05-27'
+createdAt: '2023-01-12'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Radar_MR60FDA1/
 ---

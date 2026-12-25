@@ -611,7 +611,9 @@ function testWorkflowContract() {
   assert.match(commentJob, /success\(\) && steps\.analyze\.outputs\.skip != 'true'/);
   assert.match(translateJob, /ref: \$\{\{ steps\.pr-info\.outputs\.head-sha \}\}/);
   assert.equal(translateJob.includes('steps.pr-info.outputs.head-ref'), false);
-  assert.match(translateJob, /PR_DOC_CHANGES_FILE: \/tmp\/pr-doc-changes\.json/);
+  assert.match(translateJob, /PR_DOC_CHANGES_FILE: \$\{\{ steps\.parse\.outputs\.doc_changes_file \}\}/);
+  assert.match(translateJob, /\/tmp\/pr-doc-changes\.json/);
+  assert.match(translateJob, /\/tmp\/pr-doc-changes-selected\.json/);
   assert.match(translateJob, /writeDetectionFile/);
   assert.match(translateJob, /_trusted\/\.github\/scripts\/translation\/pr-doc-changes\.js/);
   assert.match(translateJob, /steps\.doc-changes\.outputs\.base_sha/);

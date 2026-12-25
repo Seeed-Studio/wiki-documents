@@ -1,15 +1,15 @@
 ---
-description: Sensor tVOC Embutido
-title: Sensor tVOC Embutido
+description: "Leia o índice de VOC (1-500) da qualidade do ar interno usando o sensor I2C Sensirion SGP40 integrado ao SenseCAP Indicator D1S/D1Pro via RP2040."
+title: Sensor tVOC integrado
 keywords:
-  - Tutorial de Desenvolvimento do Indicator RP2040
+  - Tutorial de desenvolvimento do Indicator RP2040
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_RP2040_tVOC
 last_update:
   date: 5/23/2023
   author: Thomas
 createdAt: '2023-05-17'
-updatedAt: '2026-03-16'
+updatedAt: '2023-12-21'
 url: https://wiki.seeedstudio.com/pt-br/SenseCAP_Indicator_RP2040_tVOC/
 ---
 # **Sensor tVOC (Embutido)**

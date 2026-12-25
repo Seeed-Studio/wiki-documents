@@ -1,5 +1,5 @@
 ---
-description: Pin Multiplexing on Seeed Studio XIAO nRF52840 (Sense)
+description: "Pin multiplexing guide for XIAO nRF52840 and nRF52840 Sense covering 11 digital/PWM pins, 6 ADC channels (AIN0-AIN5), UART, I2C, and SPI across both Arduino cores."
 title: Pin Multiplexing for both versions
 keywords:
   - xiao

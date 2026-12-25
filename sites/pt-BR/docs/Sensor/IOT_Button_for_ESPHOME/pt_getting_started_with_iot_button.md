@@ -1,8 +1,8 @@
 ---
-description: Primeiros passos com o Seeed Studio IoT Button
-title: Primeiros passos com o Seeed Studio IoT Button
+description: "Botão IoT da Seeed Studio com ESP32-C6, compatível com acionamentos via Wi-Fi (ESPHome) e Zigbee 3.0, LED RGB de status e alimentação por bateria para o Home Assistant."
+title: Primeiros passos com o Botão IoT da Seeed Studio
 keywords:
-  - IoT Button
+  - Botão IoT
   - ESP32-C6
 image: https://files.seeedstudio.com/wiki/IoT_Botton_ESPHOME/button_esphome/button_buzzer.webp
 slug: /getting_started_with_seeed_iot_button
@@ -11,7 +11,7 @@ last_update:
   date: 04/08/2025
   author: Citric
 createdAt: '2025-04-08'
-updatedAt: '2026-03-13'
+updatedAt: '2026-01-19'
 url: https://wiki.seeedstudio.com/pt-br/getting_started_with_seeed_iot_button/
 ---
 

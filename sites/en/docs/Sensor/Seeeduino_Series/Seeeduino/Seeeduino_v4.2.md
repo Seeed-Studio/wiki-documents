@@ -1,5 +1,5 @@
 ---
-description: Seeeduino v4.2
+description: "Seeeduino v4.2 Arduino UNO-compatible ATmega328P development board with 3.3 V/5 V system voltage selector switch and 3 onboard Grove connectors."
 title: Seeeduino v4.2
 keywords:
   - Seeeduino_Series

@@ -1,5 +1,5 @@
 ---
-description: この記事では、SquareLine 上で reTerminal E シリーズのペーパーディスプレイ用 UI インターフェースを作成する手順を説明します。
+description: "SquareLine Vision で LVGL ユーザーインターフェースを設計し、ESP32-S3 搭載の reTerminal E シリーズ電子ペーパーディスプレイにデプロイします。"
 title: SquareLine Vision を使う
 image: https://files.seeedstudio.com/wiki/reterminal_e10xx/img/sample_5.webp
 slug: /reterminal_e10xx_with_squareline_vision
@@ -8,7 +8,7 @@ last_update:
   date: 10/29/2025
   author: Zovey
 createdAt: '2025-11-03'
-updatedAt: '2026-07-09'
+updatedAt: '2026-06-30'
 url: https://wiki.seeedstudio.com/ja/reterminal_e10xx_with_squareline_vision/
 ---
 

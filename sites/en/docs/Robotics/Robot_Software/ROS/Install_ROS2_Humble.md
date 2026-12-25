@@ -111,6 +111,8 @@ sudo apt install ros-humble-desktop -y
 
 To verify whether ROS2 has been successfully installed, we can create two new terminals in the device and run the following commands respectively.
 
+If your shell does not load ROS 2 Humble automatically, run `source /opt/ros/humble/setup.bash` in each Bash terminal before starting the nodes.
+
 ```bash
 # terminal1
 ros2 run demo_nodes_cpp talker

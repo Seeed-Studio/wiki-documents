@@ -1,9 +1,9 @@
 ---
-description: 60GHz mmWave転倒検知センサーキット XIAO ESP32C6 (MR60FDA2) の使用開始
-title: MR60FDA2の使用開始
+description: "XIAO ESP32-C6（Wi-Fi 6/BLE/Zigbee/Thread）を搭載し、BH1750 光センサーと RGB LED を備えた Home Assistant 向け MR60FDA2 60 GHz FMCW ミリ波転倒検知センサーキット。"
+title: MR60FDA2 入門
 keywords:
-  - mmwave
-  - radar
+  - ミリ波
+  - レーダー
   - MR60FDA2
 image: https://files.seeedstudio.com/wiki/mmwave-for-xiao/mr60/2-mmWave-45font.webp
 slug: /getting_started_with_mr60fda2_mmwave_kit
@@ -12,7 +12,7 @@ sidebar_position: 0
 last_update:
   date: 08/19/2024
   author: Spencer
-createdAt: '2025-05-27'
+createdAt: '2024-08-07'
 updatedAt: '2026-05-12'
 url: https://wiki.seeedstudio.com/ja/getting_started_with_mr60fda2_mmwave_kit/
 ---

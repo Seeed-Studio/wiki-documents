@@ -1,8 +1,8 @@
 ---
-description: 以太网扩展板
+description: "使用 ENC28J60 SPI 以太网 HAT，通过 Wio Terminal 的 40 针 Raspberry Pi 兼容排针为其添加有线 10BASE-T 以太网连接。"
 title: 以太网扩展板
 keywords:
-  - Wio_terminal Extension_Board
+  - Wio_terminal 扩展板
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Wio-Terminal-Ethernet
 sku: 103990283, A1716470

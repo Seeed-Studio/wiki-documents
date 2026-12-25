@@ -1,6 +1,6 @@
 ---
-description: Crea una página de documentación con contenido enriquecido.
-title: IO Expander para XIAO
+description: "Placa de expansión GPIO I2C MCP23017 que añade 16 pines de E/S digital configurables y conexiones Grove y de cabecera a las placas Seeed Studio XIAO."
+title: Expansor de E/S para XIAO
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /io_expander_for_xiao
 sku: 103030415

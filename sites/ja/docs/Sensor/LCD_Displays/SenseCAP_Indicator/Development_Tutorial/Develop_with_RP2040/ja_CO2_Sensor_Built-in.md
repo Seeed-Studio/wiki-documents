@@ -1,15 +1,15 @@
 ---
-description: CO2 Sensor Built-in
-title: CO2 Sensor Built-in
+description: "SenseCAP Indicator D1S/D1Pro に内蔵された Sensirion SCD41 I2C センサーから、RP2040 を介して 0～40,000 ppm の CO2 濃度、温度、湿度を読み取ります。"
+title: 内蔵 CO2 センサー
 keywords:
-  - SenseCAP Indicator RP2040 Development Tutorial
+  - SenseCAP Indicator RP2040 開発チュートリアル
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_RP2040_CO2
 last_update:
   date: 5/23/2023
   author: Thomas
-createdAt: '2025-05-27'
-updatedAt: '2025-09-10'
+createdAt: '2023-05-17'
+updatedAt: '2023-12-21'
 url: https://wiki.seeedstudio.com/ja/SenseCAP_Indicator_RP2040_CO2/
 ---
 # **CO2センサー（内蔵）**

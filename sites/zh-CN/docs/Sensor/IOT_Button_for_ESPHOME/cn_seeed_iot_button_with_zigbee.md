@@ -1,6 +1,6 @@
 ---
-description: 通过 Zigbee 将 Seeed Studio IoT 按钮连接到 Home Assistant
-title: 通过 Zigbee 将 Seeed Studio IoT 按钮连接到 Home Assistant
+description: "将 Zigbee 固件烧录到基于 ESP32-C6 的 Seeed Studio IoT Button，并通过 ZHA 或 Zigbee2MQTT 将其与 Home Assistant 配对。"
+title: 通过 Zigbee 将 Seeed Studio IoT Button 连接到 Home Assistant
 keywords:
   - Zigbee
   - IoT Button
@@ -13,7 +13,7 @@ last_update:
   date: 03/14/2025
   author: Citric
 createdAt: '2025-03-14'
-updatedAt: '2026-01-07'
+updatedAt: '2026-11-14'
 url: https://wiki.seeedstudio.com/cn/seeed_iot_button_with_zigbee/
 ---
 

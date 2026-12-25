@@ -1,5 +1,5 @@
 ---
-description: 本文介绍如何驱动 reTerminal D1001 上的 I2S 麦克风，并通过扬声器实现 10 秒录音和 10 秒回放循环。
+description: "通过 ES7210 ADC 采集双麦克风 PCM 音频，并在 reTerminal D1001 上使用 ES8311 扬声器通路构建 ESP-IDF 录音与播放循环。"
 sku: 100058144
 title: 驱动 reTerminal D1001 麦克风
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp

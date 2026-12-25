@@ -1,5 +1,5 @@
 ---
-description: 本文将指导您快速上手 reTerminal E1001。
+description: "reTerminal E1001 是一款 7.5 英寸 800x480 单色电子纸终端，搭载 ESP32-S3（8 MB OPI PSRAM），配备 2000 mAh 电池、SHT4x 传感器、蜂鸣器、麦克风和 microSD，并支持 Seeedash/ESPHome/Arduino。"
 title: reTerminal E1001 入门指南
 image: https://files.seeedstudio.com/wiki/reterminal_e10xx/img/132.webp
 slug: /getting_started_with_reterminal_e1001
@@ -9,7 +9,7 @@ last_update:
   date: 09/10/2026
   author: Luki
 createdAt: '2025-07-25'
-updatedAt: '2026-11-12'
+updatedAt: '2026-12-11'
 url: https://wiki.seeedstudio.com/cn/getting_started_with_reterminal_e1001/
 ---
 import Tabs from '@theme/Tabs';

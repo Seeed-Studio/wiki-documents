@@ -1,8 +1,8 @@
 ---
-description: Seeed Studio IoT Button 入门指南
-title: Seeed Studio IoT Button 入门指南
+description: "Seeed Studio IoT 按钮采用 ESP32-C6，支持 Wi-Fi（ESPHome）和 Zigbee 3.0 触发、RGB 状态指示灯及电池供电，适用于 Home Assistant。"
+title: Seeed Studio IoT 按钮入门指南
 keywords:
-  - IoT Button
+  - IoT 按钮
   - ESP32-C6
 image: https://files.seeedstudio.com/wiki/IoT_Botton_ESPHOME/button_esphome/button_buzzer.webp
 slug: /getting_started_with_seeed_iot_button
@@ -10,7 +10,7 @@ sku: 113110044
 last_update:
   date: 04/08/2025
   author: Citric
-createdAt: '2025-08-07'
+createdAt: '2025-04-08'
 updatedAt: '2026-01-19'
 url: https://wiki.seeedstudio.com/cn/getting_started_with_seeed_iot_button/
 ---

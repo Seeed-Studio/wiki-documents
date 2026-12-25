@@ -1,5 +1,5 @@
 ---
-description: Primeros pasos con XIAO ePaper Display Board(nRF52840) - EN05
+description: "Placa de pantalla ePaper XIAO EN05 con XIAO nRF52840 Plus (BLE 5.0) para paneles ePaper de 24 pines, con E/S de expansión para sensores, circuito integrado de carga Li-Po y 3 botones de usuario."
 sku: 100085486
 title: Primeros pasos con EN05
 sidebar_position: 1

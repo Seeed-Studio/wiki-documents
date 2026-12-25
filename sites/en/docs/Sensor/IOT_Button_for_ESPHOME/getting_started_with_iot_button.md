@@ -1,5 +1,5 @@
 ---
-description: Getting Started with Seeed Studio IoT Button
+description: "Seeed Studio IoT Button powered by ESP32-C6 supporting Wi-Fi (ESPHome) and Zigbee 3.0 triggers, RGB status LED, and battery operation for Home Assistant."
 title: Getting Started with Seeed Studio IoT Button
 keywords:
   - IoT Button

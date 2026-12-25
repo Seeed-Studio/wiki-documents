@@ -1,15 +1,15 @@
 ---
-description: 60GHz 毫米波跌倒检测专业版
+description: "MR60FDA1 60 GHz FMCW 毫米波跌倒检测专业版 UART 雷达模块，可高精度检测人体跌倒、运动和静止姿态。"
 title: 60GHz 毫米波跌倒检测专业版
 keywords:
-  - mmWave_radar_sensor
+  - 毫米波雷达传感器
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR60FDA1
 sku: 101990981
 last_update:
   date: 03/03/2023
   author: Citric
-createdAt: '2024-07-18'
+createdAt: '2023-01-12'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/Radar_MR60FDA1/
 ---

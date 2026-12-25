@@ -1,15 +1,15 @@
 ---
-description: Wio Terminal バッテリーチャーシス
-title: Wio Terminal バッテリーチャーシス
+description: "650 mAh Li-Poバッテリー、USB-C充電、4つの追加Grove I2C/アナログ/デジタル/UARTポートを備えたWio Terminal Battery Chassis v1拡張ベース。"
+title: Wio Terminal Battery Chassis
 keywords:
-  - Wio_terminal Extension_Board
+  - Wio_terminal 拡張ボード
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Wio-Terminal-Battery-Chassis
 last_update:
-  date: 05/15/2025
+  date: 1/30/2023
   author: jianjing Huang
-createdAt: '2025-05-27'
-updatedAt: '2025-09-17'
+createdAt: '2023-01-31'
+updatedAt: '2025-08-18'
 url: https://wiki.seeedstudio.com/ja/Wio-Terminal-Battery-Chassis/
 ---
 

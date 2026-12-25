@@ -1,5 +1,5 @@
 ---
-description: Seeed Studio XIAO Expansion board
+description: "Base expansion board for Seeed Studio XIAO featuring 0.96-inch SSD1306 I2C OLED, PCF8563 RTC, microSD slot, passive buzzer, user button, Li-Po charger, and 4 Grove ports."
 title: Expansion Board Base for XIAO
 keywords:
   - xiao

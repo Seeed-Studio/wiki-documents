@@ -1,5 +1,5 @@
 ---
-description: Getting Started with 6x10 RGB MATRIX for XIAO
+description: "6x10 WS2812B addressable RGB LED matrix expansion shield (60 NeoPixels) with single-wire data chain for Seeed Studio XIAO boards."
 title: Getting Started with 6x10 RGB MATRIX for XIAO
 keywords:
   - XIAO RGB

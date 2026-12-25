@@ -1,6 +1,6 @@
 ---
 title: Pin Multiplexing with XIAO STM32C5
-description: ''
+description: "Pin multiplexing guide for XIAO STM32C5 (STM32C5A3CG Cortex-M33) covering digital I/O, PWM, analog ADC, UART, I2C, SPI, and RTC usage."
 keywords:
   - xiao
   - stm32

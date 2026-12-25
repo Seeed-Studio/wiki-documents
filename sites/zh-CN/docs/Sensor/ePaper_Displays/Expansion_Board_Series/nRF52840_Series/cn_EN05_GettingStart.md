@@ -1,5 +1,5 @@
 ---
-description: XIAO ePaper Display Board(nRF52840) - EN05 入门指南
+description: "XIAO ePaper 显示驱动板 EN05 由 XIAO nRF52840 Plus（BLE 5.0）驱动，适用于 24 针电子纸屏幕，配备传感器扩展 I/O、锂聚合物电池充电 IC 和 3 个用户按键。"
 sku: 100085486
 title: EN05 入门指南
 sidebar_position: 1

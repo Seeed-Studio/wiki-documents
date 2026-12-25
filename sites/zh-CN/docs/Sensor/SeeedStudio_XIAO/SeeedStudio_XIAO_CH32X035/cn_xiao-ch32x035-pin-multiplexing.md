@@ -1,5 +1,5 @@
 ---
-description: Seeed Studio XIAO CH32X035 引脚复用
+description: "XIAO CH32X035（WCH CH32X035G8U6 RISC-V）引脚复用指南，涵盖 18 个数字 I/O、17 个 PWM 输出、10 个 ADC 通道、硬件 UART、I2C 和 SPI。"
 title: Seeed Studio XIAO CH32X035 引脚复用
 keywords:
   - Seeed Studio XIAO CH32X035

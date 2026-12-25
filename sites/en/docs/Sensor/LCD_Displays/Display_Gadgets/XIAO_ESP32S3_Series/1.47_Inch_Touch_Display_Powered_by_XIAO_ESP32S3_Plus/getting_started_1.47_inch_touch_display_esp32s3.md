@@ -1,5 +1,5 @@
 ---
-description: Getting Started with XIAO 1.47'' IPS Display (ESP32-S3).
+description: "XIAO 1.47-inch 172x320 capacitive-touch IPS LCD board powered by XIAO ESP32-S3 Plus with PDM microphone, 6-axis IMU, microSD slot, and Li-Po battery charging."
 title: Getting Started with XIAO 1.47'' IPS Display (ESP32-S3)
 keywords:
   - XIAO
