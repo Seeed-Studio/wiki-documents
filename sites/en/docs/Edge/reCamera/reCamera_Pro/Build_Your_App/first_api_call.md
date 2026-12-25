@@ -11,7 +11,7 @@ slug: /recamera_pro_api_quick_start
 sku: 10003420
 sidebar_position: 14
 last_update:
-  date: 09/21/2026
+  date: 12/25/2026
   author: Sizhao zhou
 url: https://wiki.seeedstudio.com/recamera_pro_api_quick_start/
 createdAt: '2026-07-15'
@@ -57,7 +57,7 @@ Request body:
 ```
 
 :::note
-The login password is transmitted in plaintext. If HTTPS is enabled, the password is protected by TLS during transmission.
+If HTTPS is enabled, the password is protected by TLS during transmission. The device also provides an RSA public key via `GET /system/key`, which is used to encrypt the login password and the passwords submitted during password change — see [Authentication](https://wiki.seeedstudio.com/recamera_pro_api_authentication) for details.
 :::
 
 On success, the response is:
@@ -66,7 +66,8 @@ On success, the response is:
 {
   "iStatus": 0,
   "iAuth": 1,
-  "sWaittime": 0
+  "sWaittime": 0,
+  "iLoginAttempts": 1
 }
 ```
 
@@ -75,6 +76,7 @@ On success, the response is:
 | `iStatus` | `0` = correct password, `-1` = wrong password, `-3` = temporarily locked after repeated failures |
 | `iAuth` | `1` = login successful, `0` = login failed, `2` = password change required |
 | `sWaittime` | Wait time in seconds when locked |
+| `iLoginAttempts` | Current consecutive failed login attempts; login is restricted after 5 failed attempts |
 
 The response headers will also contain:
 
@@ -119,9 +121,39 @@ The Token is valid for 24 hours by default (`Max-Age=86400`). After it expires, 
 
 ## Next Steps
 
-* See [Authentication](https://wiki.seeedstudio.com/recamera_pro_api_authentication) for the full login and password change reference
+* See [Authentication](https://wiki.seeedstudio.com/recamera_pro_api_authentication) for the full login, logout, and password change reference
 * See [Common Conventions](https://wiki.seeedstudio.com/recamera_pro_api_common_conventions) for response formats and field naming rules
-* See [API Reference](https://wiki.seeedstudio.com/recamera_pro_api_reference) for endpoint descriptions organized by function
+* See [Device & System](https://wiki.seeedstudio.com/recamera_pro_api_device-and-system) and the other API Reference pages for endpoint descriptions organized by function
+
+## Q&A
+
+### The login request fails with iStatus=-3, what should I do?
+
+Five consecutive failed attempts trigger an IP-based lockout. Wait for `sWaittime` seconds before trying again.
+
+### How to export logs for support
+
+If your first API call keeps failing, collect the device logs and send them to technical support:
+
+1. Make sure SSH is enabled on the device (Web UI connection settings, or `POST /system/ssh` with `{"bRunning": true}`), then pack the logs on the device:
+
+```bash
+ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
+```
+
+2. Pull the archive back to your computer:
+
+```bash
+scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
+```
+
+3. Record the firmware version and device model:
+
+```bash
+curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
+```
+
+Send the log archive, a problem description (what you did / what happened / what you expected), and the hardware model and firmware version to **techsupport@seeed.io**. See [Collect Logs for Support](/recamera_pro_collect_logs/) for more ways to gather logs.
 
 ## Technical Support and Product Discussion
 
