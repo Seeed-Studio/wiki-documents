@@ -1,0 +1,44 @@
+# reTerminal D Series Overview
+
+URL: https://wiki.seeedstudio.com/reterminal_d10xx_main_page/
+
+## Introduction
+
+The reTerminal D Series represents Seeed Studio's latest family of intelligent terminals. Building on the success of the E series, the D series offers enhanced performance and new display technologies for professional and industrial applications. Powered by the high-performance ESP32-P4 chip, these devices are designed for AIoT scenarios requiring rich graphics, video processing, and multi-dimensional interaction.
+
+## reTerminal D1001
+
+ ![](https://files.seeedstudio.com/wiki/reTerminal_d10xx/6-reTeriminal-D1001.jpg)
+
+ [**reTerminal D1001 Wiki**](https://wiki.seeedstudio.com/getting_started_with_reterminal_d1001) [**Get One Now**](https://www.seeedstudio.com/catalogsearch/result/?q=D1001)
+
+The reTerminal D1001 features an 8-inch high-resolution capacitive touch display, driven by the ESP32-P4 dual-core RISC-V processor. It integrates a 2MP camera, dual microphones, and Wi-Fi 6 connectivity, making it a powerful yet energy-efficient terminal for smart home control, industrial HMI, and edge AI applications.
+
+> **NOTE: Hardware Revision V2.0**: The **V2.0 hardware revision** updates the main processor to **ESP32-P4NRW32X (chip revision v3.2)** and adds a **BQ27220 battery fuel gauge** with a 10 mΩ shunt and battery NTC. The ESP32-C6 wireless platform, 8-inch touch display, camera, and audio architecture are unchanged. See [Hardware Revision V2.0](https://wiki.seeedstudio.com/getting_started_with_reterminal_d1001/#hardware-revision-v20) in the Getting Started guide for details.
+
+### Key Features
+
+- **Powerful Processing**: ESP32-P4 dual-core RISC-V processor (400MHz) with 32MB PSRAM.
+- **8-Inch Touch Display**: 800×1280 resolution with MIPI-DSI interface and portrait/landscape support.
+- **Integrated Vision & Audio**: 2MP MIPI-CSI camera, dual microphones, and built-in speaker.
+- **Wireless Connectivity**: Onboard Wi-Fi 6 (2.4GHz) and Bluetooth 5 (LE) via ESP32-C6.
+- **Industrial Design**: Robust enclosure with flexible expansion interfaces (GPIO, I2C, UART).
+- **Hardware Revision V2.0**: ESP32-P4NRW32X (chip revision v3.2) with a BQ27220 battery fuel gauge.
+
+## Applications
+
+The reTerminal D Series supports multiple development platforms and frameworks, providing a versatile environment for your projects.
+
+- [Getting Started with reTerminal D1001](https://wiki.seeedstudio.com/getting_started_with_reterminal_d1001)
+
+  A comprehensive guide to setting up the ESP-IDF development environment and running the factory demo firmware.
+
+## Resources
+
+- [reTerminal D1001 Main Board V1.0 SCH & PCB](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/reTerminal_D1001_main_board_V1.0_SCH_&_PCB_251128.zip)
+- [ESP32-P4 Datasheet](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/ESP32P4-Datasheet-V0.4.pdf)
+- [Camera Module Datasheet (SC2356)](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/ZD2481-D1001-V2.0_Datasheet.pdf)
+
+## Tech Support & Product Discussion
+
+Thank you for choosing our products! We are here to provide you with different support to ensure that your experience with our products is as smooth as possible. We offer several communication channels to cater to different preferences and needs.

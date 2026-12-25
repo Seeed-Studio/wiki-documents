@@ -1,0 +1,69 @@
+# Seeed Studio Wiki
+
+> Official technical documentation for Seeed Studio hardware. Indexed English product-line pages expose clean static Markdown (.md) mirrors alongside their HTML pages.
+
+To fetch clean Markdown for any indexed page, replace the trailing slash with `.md` (for example, `/xiao_esp32c5_getting_started/` -> `/xiao_esp32c5_getting_started.md`).
+
+## Hardware Guardrails
+
+- XIAO Series: all general-purpose I/O pins are 3.3 V logic; confirm FQBN with `arduino-cli board listall XIAO` and check ADC/strapping/battery-sense enable pins on the board Pin Multiplexing `.md` page.
+- Grove Ecosystem: verify 3.3 V vs 5 V operating voltage, hardware revision / sensor IC (e.g., Color Sensor V2.0 `TCS3472`), and I2C address before wiring or installing libraries.
+- reTerminal E Series (`E1001`-`E1004`): enable OPI PSRAM on `ESP32-S3`, use `Seeed_GxEPD2` or `Seeed_GFX` (`driver.h` IDs `520`-`523`) instead of upstream `GxEPD2`, use `Serial1` (`RX=GPIO44`, `TX=GPIO43`, `115200`) for CH340 UART; Spectra 6 color panels (`E1002`, `E1004`) do not support partial refresh.
+- reTerminal D1001 (`ESP32-P4` + `ESP32-C6`): wireless runs through `ESP32-C6` over SDIO; run `idf.py set-target esp32p4 && idf.py build` inside an example subdirectory, not the repository root.
+- SenseCAP Indicator (`ESP32-S3` + `RP2040`): `ESP32-S3` handles the 4-inch `480x480` RGB touch display, Wi-Fi/BLE, and `SX1262` LoRa; `RP2040` handles `SCD41` CO2, `SGP40` tVOC, passive buzzer (`GPIO19`), microSD, and Grove `I2C`/`ADC` ports over the internal UART bridge.
+- Wio Terminal / Seeeduino / mmWave / IoT Button: Wio Terminal GPIOs are 3.3 V and require updated `RTL8720DN` firmware for Wi-Fi/BLE; check Seeeduino `3.3 V`/`5 V` switch positions; match `24 GHz`/`60 GHz` mmWave UART protocols and ESP32-C6 IoT Button firmware mode (Wi-Fi ESPHome vs Zigbee).
+
+## Product Line Indexes
+
+- [Seeed Studio XIAO Documentation Index](https://wiki.seeedstudio.com/llms-xiao.txt): 233 English docs covering XIAO boards, pin multiplexing, expansion boards, gadgets, and FAQs.
+- [Seeed Studio Grove Ecosystem Documentation Index](https://wiki.seeedstudio.com/llms-grove.txt): 303 English docs covering Grove sensors, network modules, and actuators/accessories.
+- [Seeed Studio Displays & HMI Terminals Documentation Index](https://wiki.seeedstudio.com/llms-displays.txt): 120 English docs covering reTerminal E/D Series, SenseCAP Indicator, ePaper driver boards/kits, and LCD displays.
+- [Seeed Studio Wio Terminal, Seeeduino & Smart Sensors Index](https://wiki.seeedstudio.com/llms-mcu-sensors.txt): 156 English docs covering Wio Terminal, Seeeduino boards, mmWave radar sensors, and IoT Button for ESPHome.
+
+## Quick Start (.md)
+
+### XIAO Series
+
+- [XIAO INTRODUCTION](https://wiki.seeedstudio.com/SeeedStudio_XIAO_Series_Introduction.md): Overview and specification comparison of the thumb-sized Seeed Studio XIAO MCU family across ESP32, nRF52/nRF54, RP2040/RP2350, SAMD21, RA4M1, MG24, STM32C5, and CH32X035.
+- [Getting Started with Seeed Studio XIAO SAMD21 Series](https://wiki.seeedstudio.com/Seeeduino-XIAO.md): Microchip ATSAMD21G18A Arm Cortex-M0+ (48 MHz, 256 KB Flash, 32 KB SRAM) board with 11 analog/digital pins, DAC on D0, and Plus variant with 30 GPIOs and Li-ion PMIC.
+- [Getting Started with Seeed Studio XIAO RA4M1](https://wiki.seeedstudio.com/getting_started_xiao_ra4m1.md): Renesas RA4M1 32-bit Arm Cortex-M4 (48 MHz, 256 KB Flash, 32 KB SRAM) board with 19 GPIOs, 14-bit ADC, 12-bit DAC, CAN bus, USB 2.0, RGB LED, and battery charging.
+- [Getting Started with Seeed Studio XIAO MG24](https://wiki.seeedstudio.com/xiao_mg24_getting_started.md): Silicon Labs EFR32MG24 Arm Cortex-M33 (78 MHz, 1536 KB + 4 MB Flash, 256 KB RAM) Matter/Thread/BLE board; Sense variant adds analog microphone and 6-axis IMU.
+- [Getting Started with Seeed Studio XIAO RP2040 Series](https://wiki.seeedstudio.com/XIAO-RP2040.md): Raspberry Pi RP2040 dual-core Arm Cortex-M0+ (133 MHz, 2 MB Flash, 264 KB SRAM) board with 11 PWM/digital pins, 4 analog inputs, RGB LED, and Plus variant with PMIC.
+- [Getting Started with Seeed Studio XIAO RP2350(Arduino)](https://wiki.seeedstudio.com/xiao_rp2350_arduino.md): Raspberry Pi RP2350 dual-core Arm Cortex-M33 (150 MHz, 2 MB Flash, 520 KB SRAM) Arduino guide covering 19 PWM-capable GPIOs, 3 ADC pins, RGB LED, and battery power.
+- [Getting Started with Seeed Studio XIAO nRF52840 Series](https://wiki.seeedstudio.com/XIAO_BLE.md): Nordic nRF52840 Arm Cortex-M4F (64 MHz, 1 MB + 2 MB QSPI Flash, 256 KB RAM) BLE 5.4/NFC board; Sense adds 6-axis IMU and PDM mic, Plus expands to 20 PWM pins.
+- [Seeed Studio XIAO nRF54L15(Sense)](https://wiki.seeedstudio.com/xiao_nrf54l15_sense_getting_started.md): Nordic nRF54L15 (128 MHz Arm Cortex-M33 + RISC-V coprocessor, 1.5 MB NVM, 256 KB RAM) BLE 6.0, Matter, Thread, Zigbee, and NFC board; Sense adds 6-axis IMU and PDM mic.
+- [Getting Started with XIAO nRF54LM20A Sense](https://wiki.seeedstudio.com/xiao_nrf54lm20a_getting_started.md): Nordic nRF54LM20A (128 MHz Cortex-M33 + RISC-V coprocessor, 2 MB NVM + 8 MB Flash, 512 KB RAM, nPM1300 PMIC) BLE 6.0/Matter/Thread board with 28 GPIOs and Sense IMU/mic.
+- [Getting Started with Seeed Studio XIAO ESP32C3](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started.md): Espressif ESP32-C3 32-bit RISC-V (160 MHz, 4 MB Flash, 400 KB SRAM) 2.4 GHz Wi-Fi and BLE 5.0 board with 11 PWM GPIOs, 4 ADC pins, U.FL antenna, and Li-ion charging.
+- [Getting Started with Seeed Studio XIAO ESP32-C5](https://wiki.seeedstudio.com/xiao_esp32c5_getting_started.md): Espressif ESP32-C5 32-bit RISC-V (240 MHz, 8 MB PSRAM, 8 MB Flash) 2.4/5 GHz dual-band Wi-Fi 6 and BLE 5 board with battery voltage sensing on GPIO6 (enabled via GPIO26).
+- [Getting Started with Seeed Studio XIAO ESP32C6](https://wiki.seeedstudio.com/xiao_esp32c6_getting_started.md): Espressif ESP32-C6 dual RISC-V (160 MHz, 4 MB Flash, 512 KB SRAM) 2.4 GHz Wi-Fi 6, BLE 5.0, Zigbee, and Thread board with 11 PWM GPIOs, 7 ADC pins, and battery charging.
+- [Getting Started with Seeed Studio XIAO ESP32-S3 Series](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started.md): Espressif ESP32-S3R8 dual-core Xtensa LX7 (240 MHz, 8 MB OPI PSRAM, 8/16 MB Flash) Wi-Fi/BLE 5.0 series; Sense adds OV5640 camera, PDM mic, and microSD, Plus adds 9 GPIOs.
+- [Getting Started with XIAO STM32C5](https://wiki.seeedstudio.com/xiao_stm32c5_getting_started.md): STMicroelectronics STM32C5A3CG Arm Cortex-M33 (144 MHz, 1 MB + 16 MB Flash, 256 KB SRAM) board with dual CAN FD (TCAN3403-Q1 transceiver), 6-axis IMU, and battery charging.
+- [Getting Started with Seeed Studio XIAO CH32X035](https://wiki.seeedstudio.com/xiao-ch32x035-getting-started.md): WCH CH32X035G8U6 QingKe V4C RISC-V (48 MHz, 62 KB Flash, 20 KB SRAM) board with 18 GPIOs, 10 ADC inputs, 17 PWM channels, native USB Type-C, TinyUF2, and RGB LED.
+
+### Grove Ecosystem
+
+- [Grove Ecosystem Introduction](https://wiki.seeedstudio.com/Grove_System.md): Complete overview of the Seeed Studio Grove modular 4-pin ecosystem covering I2C, UART, Digital, and Analog pinout standards, 3.3 V/5 V compatibility, base shields, and 400+...
+- [Grove Entry-level Sensors Guide](https://wiki.seeedstudio.com/Grove_Sensor_Intro.md): Selection guide to Seeed Studio Grove environmental, gas, light, motion, biometric, distance, and AI sensor modules with standardized 4-pin connectors.
+- [Grove Network Module Guide](https://wiki.seeedstudio.com/Grove_network_module_intro.md): Overview of Seeed Studio Grove wireless and bus communication modules covering LoRa/LoRaWAN, BLE, Wi-Fi, NFC/RFID, GPS/GNSS, Sub-GHz RF, RS485, and CAN.
+- [Grove Accessories Guide](https://wiki.seeedstudio.com/Grove_Accessories_Intro.md): Selection guide to Seeed Studio Grove actuators, relays, motor drivers, RTCs, current sensors, RGB LEDs, displays, switches, and I/O accessories.
+
+### Displays, reTerminal E/D & SenseCAP Indicator
+
+- [reTerminal E Series](https://wiki.seeedstudio.com/reterminal_e10xx_main_page.md): reTerminal E Series ESP32-S3 ePaper terminals overview comparing E1001 (7.5" mono), E1002 (7.3" Spectra 6 color), E1003 (10.3" 16-gray touch), and E1004 (13.3" Spectra 6 color).
+- [Getting Started with reTerminal E1001](https://wiki.seeedstudio.com/getting_started_with_reterminal_e1001.md): reTerminal E1001 7.5-inch 800x480 monochrome ePaper terminal powered by ESP32-S3 (8 MB OPI PSRAM) with 2000 mAh battery, SHT4x sensor, buzzer, mic, microSD, and...
+- [Getting Started with reTerminal E1002](https://wiki.seeedstudio.com/getting_started_with_reterminal_e1002.md): reTerminal E1002 7.3-inch 800x480 E Ink Spectra 6 full-color ePaper terminal powered by ESP32-S3 (8 MB OPI PSRAM) with 2000 mAh battery, SHT4x sensor, mic, microSD, and...
+- [Getting Started with reTerminal E1003](https://wiki.seeedstudio.com/getting_started_with_reterminal_e1003.md): reTerminal E1003 is a 10.3 inch open-source monochrome ePaper display featuring 16 levels of grayscale and a high-resolution of 1404×1872 pixels, with touch interaction support...
+- [Getting Started with reTerminal E1004](https://wiki.seeedstudio.com/getting_started_with_reterminal_e1004.md): reTerminal E1004 is a 13.3-inch open-source full-color ePaper display powered by ESP32-S3, featuring E Ink® Spectra™ 6 technology and SenseCraft Seeedash support.
+- [reTerminal D Series](https://wiki.seeedstudio.com/reterminal_d10xx_main_page.md): Overview of the reTerminal D Series multimedia HMI terminals led by reTerminal D1001 (ESP32-P4 + ESP32-C6, 8-inch 800x1280 MIPI-DSI touch display, camera, and dual-mic audio).
+- [Getting Started with reTerminal D1001](https://wiki.seeedstudio.com/getting_started_with_reterminal_d1001.md): reTerminal D1001 multimedia terminal powered by ESP32-P4 (32 MB PSRAM/Flash) + ESP32-C6 SDIO Wi-Fi 6/BLE, 8-inch 800x1280 MIPI-DSI touch screen, SC2356 camera, and...
+- [Get Started with SenseCAP Indicator](https://wiki.seeedstudio.com/Sensor/SenseCAP/SenseCAP_Indicator/Get_started_with_SenseCAP_Indicator.md): SenseCAP Indicator 4-inch 480x480 touch terminal powered by dual ESP32-S3 and RP2040 MCUs with Wi-Fi, BLE, optional SX1262 LoRa, built-in air-quality sensors, and dual Grove ports.
+- [Dive into the Hardware (SenseCAP Indicator)](https://wiki.seeedstudio.com/SenseCAP_Indicator_Dive_into_the_Hardware.md): Covers the device's construction and operation, detailing how each component contributes to the SenseCAP Indicator's overall functionality.
+- [Seeed ePaper Displays](https://wiki.seeedstudio.com/seeed_epaper_displays.md): A complete overview of Seeed Studio's ePaper display product matrix, from integrated reTerminal E Series terminals to driver boards, DIY kits, and the application frameworks...
+
+### Wio Terminal, Seeeduino, mmWave Radar & IoT Button
+
+- [Wio Terminal Guide](https://wiki.seeedstudio.com/Wio_Terminal_Intro.md): Wio Terminal all-in-one ATSAMD51P19 (120 MHz Cortex-M4F) + RTL8720DN (2.4G/5G Wi-Fi & BLE 5.0) handheld dev kit with 2.4-inch 320x240 LCD, IMU, mic, buzzer, microSD, and 2...
+- [Get Started with Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started.md): Get started with Wio Terminal (ATSAMD51P19 + Realtek RTL8720DN Wi-Fi/BLE, 2.4-inch ILI9341 LCD, 3.3 V 40-pin GPIO & dual Grove ports) in Arduino IDE.
+- [Getting Started with Seeeduino](https://wiki.seeedstudio.com/Getting_Started_with_Seeeduino.md): Quick-start Arduino IDE setup, USB driver installation, and Blink sketch tutorial for Seeeduino ATmega328P and SAMD21 boards.
+- [mmWave Radar Sensor Introduction](https://wiki.seeedstudio.com/mmwave_radar_Intro.md): Overview and selection guide comparing Seeed Studio 24 GHz and 60 GHz FMCW/Doppler mmWave radar modules and XIAO ESP32 sensor kits for presence, fall, and vital-sign detection.
+- [Getting Started with Seeed Studio IoT Button](https://wiki.seeedstudio.com/getting_started_with_seeed_iot_button.md): Seeed Studio IoT Button powered by ESP32-C6 supporting Wi-Fi (ESPHome) and Zigbee 3.0 triggers, RGB status LED, and battery operation for Home Assistant.

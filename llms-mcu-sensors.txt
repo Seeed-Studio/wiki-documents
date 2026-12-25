@@ -1,0 +1,180 @@
+# Seeed Studio Wio Terminal, Seeeduino & Smart Sensors Documentation Index
+
+> Structured index of Wio Terminal, Seeeduino Series, mmWave Radar Sensors, and Seeed Studio IoT Button English documentation. Every link points to a clean static Markdown (.md) mirror.
+
+## Hardware Guardrails
+
+- Wio Terminal (`ATSAMD51P19` + `RTL8720DN`): all 40-pin header and Grove GPIOs use 3.3 V logic; wireless features require updated `RTL8720DN` co-processor firmware and are supported in Arduino.
+- Seeeduino Series: confirm the onboard `3.3 V`/`5 V` logic selector switch position on AVR boards (e.g., Seeeduino v4.2, Mega, Lite), and treat SAMD21/GD32 boards as strictly 3.3 V logic.
+- mmWave Radar & IoT Button: match UART baud rates and frame protocols between `24 GHz` (`MR24*`) and `60 GHz` (`MR60*`) radar modules; on ESP32-C6 IoT Button, choose either Wi-Fi (ESPHome) or Zigbee firmware before flashing.
+
+## Wio Terminal
+
+- [Wio Terminal Guide](https://wiki.seeedstudio.com/Wio_Terminal_Intro.md): Wio Terminal all-in-one ATSAMD51P19 (120 MHz Cortex-M4F) + RTL8720DN (2.4G/5G Wi-Fi & BLE 5.0) handheld dev kit with 2.4-inch 320x240 LCD, IMU, mic, buzzer, microSD, and 2...
+- [Get Started with Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started.md): Get started with Wio Terminal (ATSAMD51P19 + Realtek RTL8720DN Wi-Fi/BLE, 2.4-inch ILI9341 LCD, 3.3 V 40-pin GPIO & dual Grove ports) in Arduino IDE.
+- [Wio Terminal with CircuitPython](https://wiki.seeedstudio.com/Wio-Terminal-CircuitPython.md): Flash and run Adafruit CircuitPython via UF2 bootloader on the ATSAMD51-powered Wio Terminal.
+- [FreeRTOS with Wio Terminal](https://wiki.seeedstudio.com/Software-FreeRTOS.md): Run multi-tasking FreeRTOS threads and queues in Arduino sketches on the ATSAMD51 Wio Terminal.
+- [FAQs for Wio Terminal](https://wiki.seeedstudio.com/wio_terminal_faq.md): For details, please click here
+- [Overview (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-LCD-Overview.md): This repo introduce how to install the TFT LCD library used on Wio Terminal. It provides basic graphical functions to the Wio Terminal with minimum effort!
+- [Basic of LCD (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-LCD-Basic.md): Pixel Coordinates Systems
+- [Graphics (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-LCD-Graphics.md): This repo describes some of the basic graphical functions of the TFT LCD library on Wio Terminal. You can use these functions to create you own drawing functions!
+- [Fonts (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-LCD-Fonts.md): This repo describes how to use different free fonts(GNU FreeFonts) included in the library. You can follow this guide to choose your favourite font to display on the Wio Terminal!
+- [Smooth Fonts (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-LCD-Anti-aliased-Fonts.md): This repo demonstrates how to use Anti-aliased fonts in Wio Terminal (i.e. Displaying Japanese characters, Greek characters and other UCS-2 glyphs)! Further, smooth fonts can...
+- [Loading Image (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-LCD-Loading-Image.md): This repo describes how to load and display images from the SD card to the TFT LCD screen on Wio Terminal. This can be very useful implementation to your design and can be used...
+- [Line Charts (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-LCD-Linecharts.md): This repo describes how to draw line graphs on Wio Terminal. You can use this to display raw sensor values to visualize readings on screen just like the serial plotter! The...
+- [Histogram (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-LCD-Histogram.md): This repo describes how to draw histogram on Wio Terminal. Similar to the Line Charts library, you can use this to display raw sensor values to visualize readings on screen....
+- [LCD API Examples (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-LCD-APIs.md): This repo provides some gifs for the TFT LCD library examples, all the examples can be found under File->Example->SeeedArduinoLCD -> 320 x 240. You can use these examples to...
+- [How to use LvGL Graphics Library (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-LVGL.md): In this tutorial, we will teach you how to use the LvGL (Light and Versatile
+- [Overview (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-IO-Overview.md): This repo introduce how to use the Grove IOs on the Wio Terminal. This allows you to enjoy the plug and play functionality of the Grove Ecosystem as well as using the 40 pin...
+- [Analog (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-IO-Analog.md): This repo demonstrates how to use Analog as inputs on Wio Terminal. To use analog pins on Wio Terminal, you must use RPI pins.
+- [Digital (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-IO-Digital.md): This repo demonstrates how to use the Grove Ports on Wio Terminal as Digital Ports. You can simply use this functionality to play with the Grove Ecosystem!
+- [I2C (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-IO-I2C.md): This repo demonstrates how to use the Grove I2C Port on Wio Terminal, you can simply use this plug and play functionality with the Grove Ecosystem!
+- [SPI (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-IO-SPI.md): This Repo will demonstrate how to use SPI on Wio Terminal. You can use this to control other devices!
+- [Grove Port (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-Grove.md): This repo introduces how to use Wio Terminal with the Grove Ecosystem.
+- [Accelerator Overview (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-IMU-Overview.md): This repo introduce how to install the built-in 3-Axis Digital Accelerometer(LIS3DHTR) library used on Wio Terminal.
+- [Getting Started with accelerometer (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-IMU-Basic.md): This repo demonstrates how to read accelerometer values from Wio Terminal.
+- [Tapping (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-IMU-Tapping.md): This repo demonstrates how Wio Terminal used the built-in acclerator to sense the Single-click tapping or Double-click tapping motion!
+- [Overview (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-FS-Overview.md): This repo introduce how to install the File System library used on Wio Terminal.
+- [Read and Write (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-FS-ReadWrite.md): This repo describes how to Read/Write from or to the SD Card.
+- [Overview (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-Network-Overview.md): This wiki introduces how to update the latest firmware for the Wireless Core Realtek RTL8720 on the Wio Terminal, as well as installing all the dependent libraries for Wio...
+- [Wi-Fi (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-Wi-Fi.md): This wiki introduces how to configure Wi-Fi connectivity on Wio Terminal using the Realtek RTL8720 core.
+- [Advanced Wi-Fi Usage (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-Advanced-Wi-Fi.md): This wiki introduces some of the advanced library usage of the Wi-Fi such as HTTPClient, DNSServer and WebServer Libraries. With these libraries implemented, you are able to...
+- [Bluetooth Overview (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-Bluetooth-Overview.md): Please follow this guide to update the wireless core firmware on the Wio Terminal.
+- [Client and Server introduction (Wio Terminal)](https://wiki.seeedstudio.com/Wio-terminal-BLE-introduction.md): This wiki introduces Client and server communicate function via BLE using the Wio terminal.
+- [Web Bluetooth APIs (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-Web-Bluetooth.md): This is the wiki of interacting Wio Terminal's Bluetooth Feature with the Web Bluetooth APIs.
+- [Bluetooth Ibeacon (Wio Terminal)](https://wiki.seeedstudio.com/BLE-ibeacon-using-Wio-terminal.md): Wio terminal is a powerful IoT device having inbuilt support for classic Bluetooth and Bluetooth LOW Energy (BLE), the classic Bluetooth is used to in the Bluetooth audio...
+- [RTC Overview (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-RTC.md): Visit the Seeed_Arduino_RTC repositories and download the entire repo to your local drive.
+- [Getting Started with Configurable Buttons (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-Buttons.md): This repo demonstrates how to use the configurable buttons in Wio Terminal.
+- [Getting Started with 5 Way Switch (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-Switch.md): This repo demonstrates how to use the 5 way Switch in Wio Terminal.
+- [Getting Started with Light Sensor (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-Light.md): This repo demonstrates how to use the built-in light sensor as a component in Wio Terminal.
+- [Getting Started with Infrared Emitter (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-Infrared-Emitter.md): This repo demonstrates how to use the built-in Infrared Emitter as component in Wio Terminal.
+- [Getting Started with Microphone (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-Mic.md): Note: WIO_MIC is defined for the built-in microphone.
+- [Getting Started with Buzzer (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-Buzzer.md): This repo demonstrates how to use the built-in piezo buzzer as a component in Wio Terminal.
+- [Wio Terminal Battery Chassis](https://wiki.seeedstudio.com/Wio-Terminal-Battery-Chassis.md): Wio Terminal Battery Chassis v1 extension base with 650 mAh Li-Po battery, USB-C charging, and 4 additional Grove I2C/Analog/Digital/UART ports.
+- [Wio Terminal Chassis Battery(650mAh)](https://wiki.seeedstudio.com/Wio-Terminal-Chassis-Battery_650mAh.md): Wio Terminal Battery Chassis (650 mAh rechargeable Li-Po) with BQ27441 I2C fuel gauge, overcurrent protection, and 4 Grove expansion ports.
+- [Wio Terminal LoRaWan Chassis with Antenna-built-in LoRa-E5 and GNSS, EU868/US915](https://wiki.seeedstudio.com/Wio_Terminal_LoRaWan_Chassis_with_Antenna-built-in_LoRa-E5_and_GNSS_EU868_US915.md): Wio Terminal LoRaWAN Chassis integrating STM32WLE5JC LoRa-E5 (EU868/US915) and Quectel L76-LB multi-GNSS (GPS/GLONASS/BeiDou) module.
+- [Ethernet Extension board (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-Ethernet.md): Add wired 10BASE-T Ethernet to Wio Terminal via its 40-pin Raspberry Pi-compatible header using an ENC28J60 SPI Ethernet HAT.
+- [Audio Library For Wio Terminal Overview](https://wiki.seeedstudio.com/Wio-Terminal-Audio-Overview.md): Hardware wiring and Seeed Arduino Audio library overview for pairing Wio Terminal I2S with the WM8960-based ReSpeaker 2-Mics Pi HAT.
+- [Play and Record (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-Audio-Play-Record.md): Play and record stereo audio between microSD and the WM8960 ReSpeaker 2-Mics HAT on Wio Terminal over I2S.
+- [Audio System Design Tool (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-Audio-GUI.md): Visually design DSP audio routing graphs for Wio Terminal and ReSpeaker 2-Mics HAT using the PJRC Audio System Design Tool.
+- [How to avoid the program loss after restarting Wio Terminal multiple times](https://wiki.seeedstudio.com/Program_loss_by_repeated_power.md): Wio Terminal - FAQ
+
+## Seeeduino Series
+
+- [Getting Started with Seeeduino](https://wiki.seeedstudio.com/Getting_Started_with_Seeeduino.md): Quick-start Arduino IDE setup, USB driver installation, and Blink sketch tutorial for Seeeduino ATmega328P and SAMD21 boards.
+- [How to Add Seeed boards to Arduino IDE](https://wiki.seeedstudio.com/Seeed_Arduino_Boards.md): Add Seeed Studio Board Manager URLs to Arduino IDE to install AVR, SAMD21/SAMD51, nRF52, and GD32 board cores for Seeeduino, XIAO, and Wio.
+- [Seeeduino Buying Guide](https://wiki.seeedstudio.com/Seeeduino_Buying_Guide.md): Comparison and selection guide across Seeeduino boards covering MCU architecture, 3.3 V/5 V logic level, onboard Grove connectors, and wireless interfaces.
+- [Seeeduino v4.2](https://wiki.seeedstudio.com/Seeeduino_v4.2.md): Seeeduino v4.2 Arduino UNO-compatible ATmega328P development board with 3.3 V/5 V system voltage selector switch and 3 onboard Grove connectors.
+- [Seeeduino v4.0](https://wiki.seeedstudio.com/Seeeduino_v4.0.md): The Seeeduino v4.0 is an ATMEGA328 Microcontroller development board.
+- [Seeeduino V2.2 Atmega 168P](https://wiki.seeedstudio.com/Seeeduino_V2.2_Atmega-168P.md): Seeeduino is Arduino compatible board.
+- [Seeeduino V2.2](https://wiki.seeedstudio.com/Seeeduino_V2.2.md): And Now Seeeduino V2.2 Atmega 168P is out of stock.
+- [Seeeduino V2.21](https://wiki.seeedstudio.com/Seeeduino_v2.21.md): Seeeduino is Arduino compatible board.
+- [Seeeduino v3.0](https://wiki.seeedstudio.com/Seeeduino_v3.0.md): 5V or 3.3V (choice by slide switch)
+- [Seeeduino](https://wiki.seeedstudio.com/Seeeduino.md): Seeeduino is an Arduino compatible board.
+- [Seeeduino Cloud](https://wiki.seeedstudio.com/Seeeduino_Cloud.md): Seeeduino Cloud IoT board combining an ATmega32U4 MCU with a Dragino HE OpenWrt Linux 2.4 GHz Wi-Fi SoC (Arduino Yun compatible) and 2 Grove ports.
+- [Seeeduino Cortex M0](https://wiki.seeedstudio.com/Seeeduino-Cortex-M0.md): Seeeduino Cortex-M0+ Arduino Zero-compatible ATSAMD21G18 (48 MHz ARM Cortex-M0+, 3.3 V I/O) board with USB Type-C and 3 onboard Grove ports.
+- [Seeeduino Ethernet](https://wiki.seeedstudio.com/Seeeduino_Ethernet.md): Seeeduino Ethernet ATmega328P + WIZnet W5100 RJ45 Ethernet board with microSD card slot and 2 onboard Grove connectors.
+- [Seeeduino GPRS](https://wiki.seeedstudio.com/Seeeduino_GPRS.md): Seeeduino GPRS ATmega32U4 + SIM800H quad-band GSM/GPRS, Bluetooth 3.0, and FM radio IoT board supporting cellular data, SMS, and voice calls.
+- [Seeeduino Lite](https://wiki.seeedstudio.com/Seeeduino_Lite.md): Seeeduino Lite Arduino Leonardo-compatible ATmega32U4 board with native USB HID support, selectable 3.3 V/5 V logic, and 2 onboard Grove connectors.
+- [Seeeduino LoRaWAN](https://wiki.seeedstudio.com/Seeeduino_LoRAWAN.md): Seeeduino LoRaWAN ATSAMD21G18 + RHF76-052AM dual-band (434/868/915 MHz) LoRaWAN board with 4 onboard Grove ports, Li-Po charger, and optional GPS.
+- [Seeeduino Lotus](https://wiki.seeedstudio.com/Seeeduino_Lotus.md): Seeeduino Lotus ATmega328P-MU + CH340 Arduino-compatible board integrating 12 onboard Grove Digital, Analog, I2C, and UART connectors.
+- [Seeeduino Lotus Cortex-M0+](https://wiki.seeedstudio.com/Seeeduino_Lotus_Cortex-M0-.md): Seeeduino Lotus Cortex-M0+ 32-bit ATSAMD21G18 (48 MHz, 256 KB Flash, 3.3 V logic) development board with 12 onboard Grove connectors.
+- [Seeeduino Mega](https://wiki.seeedstudio.com/Seeeduino_Mega.md): Seeeduino Mega compact ATmega2560 development board providing 70 digital I/O, 16 analog inputs, 14 PWM, 4 UARTs, and a 3.3 V/5 V logic switch.
+- [Seeeduino Mega Protoshield Kit](https://wiki.seeedstudio.com/Seeeduino_Mega_Protoshield_Kit.md): This is the 1st Protoshield for Seeeduino Mega, which brought all pins from Seeeduino, even Arduino to the top!
+- [Seeeduino Nano](https://wiki.seeedstudio.com/Seeeduino-Nano.md): Seeeduino Nano compact ATmega328P board (Arduino Nano pinout) featuring USB Type-C, 1 onboard Grove I2C connector, and 5 V logic.
+- [Seeeduino Stalker V3 - Waterproof Solar Kit](https://wiki.seeedstudio.com/Seeeduino_Stalker_V3-Waterproof_Solar_Kit.md): Stalker Kit is a Seeeduino-Stalker_v3 based Wireless Sensor Network node data-logger.
+- [Seeeduino Stalker V3.1](https://wiki.seeedstudio.com/Seeeduino_Stalker_V3.1.md): Maybe you are very familiar with the Seeeduino stalker series, or maybe you are totally new to this feature rich Wireless Sensor Network Node.
+- [Seeeduino Stalker v3 enclosure](https://wiki.seeedstudio.com/Seeeduino_Stalker_v3_enclosure.md): Seeeduino Stalker V3 enclosure is used for Arch GPRS V3, It's waterproof and enough strength, Can carry Arch GPRS V3 environmental testing and data collection very well.
+- [Seeeduino Stalker v1.0](https://wiki.seeedstudio.com/Seeeduino_Stalker_v1.0.md): 5
+- [Seeeduino Stalker v2.3](https://wiki.seeedstudio.com/Seeeduino_Stalker_v2.3.md): Seeeduino Stalker is a feature rich Arduino compatible Wireless Sensor Network node.
+- [Seeeduino Stalker](https://wiki.seeedstudio.com/Seeeduino_Stalker.md): I 2 C
+- [Seeeduino Stalker V3](https://wiki.seeedstudio.com/Seeeduino-Stalker_v3.md): ATmega328; 3.7v LiPo Battery, Use 5VDC solar panel for charging the battery.
+- [SeeedStudio GD32 RISC-V Dev Board (Seeeduino)](https://wiki.seeedstudio.com/SeeedStudio-GD32-RISC-V-Dev-Board.md): SeeedStudio GD32 RISC-V development board based on GigaDevice GD32VF103VBT6 (108 MHz 32-bit RISC-V, 128 KB Flash, 32 KB SRAM) with LCD interface, USB-C, and microSD.
+- [Seeeduino Crypto (ATmega4809 ECC608)](https://wiki.seeedstudio.com/Seeeduino-Crypto-ATmega4809-ECC608.md): Seeeduino Crypto development board pairing an ATmega4809 MCU with a Microchip ECC608 hardware I2C cryptographic co-processor, USB-C, and 2 Grove ports.
+- [Seeeduino Arch](https://wiki.seeedstudio.com/Seeeduino_Arch.md): Seeeduino Arch is an mbed enabled development board which combines the advantages of mbed SDK and Arduino formfactor.
+- [Seeeduino Arch V1.0](https://wiki.seeedstudio.com/Seeeduino_Arch_V1.0.md): Seeeduino Arch is a mbed enabled development board which combines the advantages of mbed SDK and Arduino formfactor.
+- [Seeeduino ADK Main Board](https://wiki.seeedstudio.com/Seeeduino_ADK_Main_Board.md): The Android 3.1 platform (also backported to Android 2.3.4) introduces Android Open Accessory support, which allows external USB hardware (an Android USB accessory) to interact...
+
+## mmWave Radar Sensors
+
+- [mmWave Radar Sensor Introduction](https://wiki.seeedstudio.com/mmwave_radar_Intro.md): Overview and selection guide comparing Seeed Studio 24 GHz and 60 GHz FMCW/Doppler mmWave radar modules and XIAO ESP32 sensor kits for presence, fall, and vital-sign detection.
+- [24GHz mmWave for XIAO](https://wiki.seeedstudio.com/mmwave_for_xiao.md): 24 GHz FMCW mmWave Human Static Presence expansion module for Seeed Studio XIAO communicating over UART with Bluetooth parameter tuning.
+- [Development of 24GHz mmWave in XIAO and Arduino](https://wiki.seeedstudio.com/mmwave_for_xiao_arduino.md): Introduction of how to develop mmWave Sensor on XIAO.
+- [mmWave for XIAO to Home Assistant via Bluetooth or Wifi](https://wiki.seeedstudio.com/mmwave_for_xiao_to_ha_bt.md): Introduction of how the mmWave Sensor connect to HA.
+- [Getting started with MR60FDA2](https://wiki.seeedstudio.com/getting_started_with_mr60fda2_mmwave_kit.md): MR60FDA2 60 GHz FMCW mmWave Fall Detection Sensor Kit powered by XIAO ESP32-C6 (Wi-Fi 6/BLE/Zigbee/Thread) with BH1750 light sensor and RGB LED for Home Assistant.
+- [MR60FDA2 Fall detection Sensor with Home Assistant](https://wiki.seeedstudio.com/ha_with_mr60fda2.md): MR60FDA2 Fall detection mmWave Sensor with Home Assistant
+- [Getting started with MR60BHA2](https://wiki.seeedstudio.com/getting_started_with_mr60bha2_mmwave_kit.md): MR60BHA2 60 GHz FMCW mmWave Breathing and Heartbeat Sensor Kit powered by XIAO ESP32-C6 (Wi-Fi 6/BLE/Zigbee/Thread) with BH1750 light sensor and RGB LED for Home Assistant.
+- [MR60BHA2 Breath-Heartbeat Sensor with Home Assistant](https://wiki.seeedstudio.com/ha_with_mr60bha2.md): MR60BHA2 Heartbeat mmWave Sensor with Home Assistant
+- [mmWave Human Detection Sensor Kit](https://wiki.seeedstudio.com/mmwave_human_detection_kit.md): MR24HPC1 24 GHz mmWave Human Detection Sensor Kit powered by XIAO ESP32-C3 (Wi-Fi/BLE) with onboard Grove ports for Home Assistant and ESPHome.
+- [mmWave Kit And Grove Connect To ESPHome](https://wiki.seeedstudio.com/mmWave_Kit_And_Grove_Connect_To_ESPHome.md): Extend the XIAO ESP32-C3 MR24HPC1 24 GHz mmWave Human Detection Kit with external Grove sensors in ESPHome and Home Assistant.
+- [24GHz mmWave Human Static Presence Lite](https://wiki.seeedstudio.com/Radar_MR24HPC1.md): MR24HPC1 24 GHz FMCW mmWave Human Static Presence Module Lite outputting presence, motion energy, and distance over UART.
+- [60GHz mmWave Static Breathing and Heartbeat](https://wiki.seeedstudio.com/Radar_MR60BHA1.md): MR60BHA1 60 GHz FMCW mmWave UART radar module for non-contact real-time human breathing rate and heartbeat detection.
+- [60GHz mmWave Fall Detection Pro](https://wiki.seeedstudio.com/Radar_MR60FDA1.md): MR60FDA1 60 GHz FMCW mmWave Fall Detection Pro UART radar module for high-accuracy human fall, motion, and stationary posture detection.
+- [24GHz mmWave Sleep Breathing Monitoring](https://wiki.seeedstudio.com/Radar_MR24BSD1.md): MR24BSD1 24 GHz Doppler mmWave UART radar sensor module for non-contact human sleep breathing and sleep-quality monitoring.
+- [24GHz mmWave Human Static Presence](https://wiki.seeedstudio.com/Radar_MR24HPB1.md): MR24HPB1 24 GHz Infineon Doppler mmWave UART radar module for stationary and moving human presence detection.
+- [24GHz mmWave Human Fall Detection](https://wiki.seeedstudio.com/Radar_MR24FDB1.md): MR24FDB1 24 GHz Infineon Doppler mmWave UART radar module for privacy-preserving human fall detection and motion alerts.
+
+## Seeed Studio IoT Button for ESPHome
+
+- [Getting Started with Seeed Studio IoT Button](https://wiki.seeedstudio.com/getting_started_with_seeed_iot_button.md): Seeed Studio IoT Button powered by ESP32-C6 supporting Wi-Fi (ESPHome) and Zigbee 3.0 triggers, RGB status LED, and battery operation for Home Assistant.
+- [Connect Seeed Studio IoT Button To ESPHome](https://wiki.seeedstudio.com/iot_button_for_esphome.md): Configure single-click, double-click, and long-press Wi-Fi automation triggers on the ESP32-C6 Seeed Studio IoT Button with ESPHome and Home Assistant.
+- [Connect Seeed Studio IoT Button To Home Assistant via Zigbee](https://wiki.seeedstudio.com/seeed_iot_button_with_zigbee.md): Flash Zigbee firmware onto the ESP32-C6 Seeed Studio IoT Button and pair it with Home Assistant via ZHA or Zigbee2MQTT.
+- [Connect IoT Button to Home Assistant via Seeed HA Discovery](https://wiki.seeedstudio.com/iot_button_v2_ha_discovery.md): Connect your Seeed Studio IoT Button V2 to Home Assistant using Seeed HA Discovery integration for seamless smart home control.
+
+## Optional
+
+- [Connect Wio Terminal to Microsoft Azure IoT Central](https://wiki.seeedstudio.com/Connect-Wio-Terminal-to-Microsoft-Azure-IoT-Central.md): Microsoft Azure is Microsoft's public cloud computing platform.
+- [Connecting the Wio Terminal to Microsoft Azure IoT](https://wiki.seeedstudio.com/Wio-Terminal-Azure-IOT.md): This is a document written by @Benjamin Cabé. Thank you Benjamin for the great work! You may also find Benjamin's work here.
+- [Connect Wio Terminal to Google Cloud IoT Core](https://wiki.seeedstudio.com/Connect-Wio-Terminal-to-Google-Cloud-IoT-Core.md): Google Cloud consists of a set of physical assets, such as computers and hard disk drives, and virtual resources, such as virtual machines (VMs), that are contained in Google's...
+- [Get Started with Wio Terminal and Wappsto IoT](https://wiki.seeedstudio.com/Get-Started-with-Wio-Terminal-and-Wappsto-IoT.md): The Wio Terminal is a SAMD51-based microcontroller with Wireless Connectivity powered by Realtek RTL8720DN that’s compatible with Arduino and MicroPython.
+- [Cyber Desk on Wio Terminal using Platform IO, powered by Cursor AI](https://wiki.seeedstudio.com/CyberDeck_Wio-Terminal.md): - The Whole Project Overview
+- [Edge Impulse Getting Started (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-TinyML-EI-1.md): Edge Impulse enables developers to create the next generation of intelligent device solutions with embedded Machine Learning.
+- [Continuous Motion Recognition (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-TinyML-EI-2.md): In this tutorial, you'll use machine learning to build a gesture recognition system that runs on Wio Terminal.
+- [Audio scene recognition (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-TinyML-EI-3.md): In this project we will learn how to train and deploy an audio scene classifier with Wio Terminal and Edge Impulse.
+- [People counting with Ultrasonic sensor (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-TinyML-EI-4.md): In this project we will create a people counting system by using Wio Terminal, an ordinary Ultrasonic ranger and special Deep Learning sauce to top it off and actually make it...
+- [Distinguishing Beverage (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-TinyML-EI-5.md): This is a project inspired by Benjamin Cabé's Artificial nose project.
+- [Anomaly detection for Predictive Maintenance (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-TinyML-EI-6.md): In this project, we will use data from Wio Terminal built-in accelerometer, perform anomaly detection on-device and then send data to Blynk Edgent Cloud.
+- [TensorFlow Lite Micro Getting Started (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-TinyML-TFLM-1.md): This article introduces how to install the official Arduino Tensorflow Lite library into your Wio Terminal, allowing you to test out some Machine Learning models using Wio...
+- [Weather Prediction with BME280 (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-TinyML-TFLM-2.md): In this project we’re going to use Wio Terminal and Tensorflow Lite for Microcontrollers to create an intelligent meteostation, able to predict the weather and precipitation...
+- [Speech Recognition and Speech-to-Intent (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-TinyML-TFLM-3.md): A traditional approach to using speech for device control/user request fulfillment is first, to transcribe the speech to text and then parse the text to the commands/queries in...
+- [Gesture Recognition with Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Gesture-Recognition.md): This tutorial will demonstrates how to use Wio Terminal to set up a simple gesture recognition machine learning demo with the help of TensorFlow Lite.
+- [LoRa Node with AIoTs GPS (Wio Terminal)](https://wiki.seeedstudio.com/AIoTs_GPS_state_tester.md): The AIoTs GPS & state tester is basic on Wio Terminal Chassis-LoRa-E5 and GNSS to develop.
+- [Applications Kit ML101 with Prof. Vijay Course (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-TinyML-Kit-Course.md): We live in a world dominated by data, and while machine learning has given rise to some daunting implications, there is plenty that can be done with it to make the world...
+- [What is TinyML (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-TinyML.md): ML as you might have guessed stands for Machine Learning and in most of cases (not always though) nowadays refers to Deep Learning.
+- [Introduction to Artificial Intelligence for Makers (Wio Terminal)](https://wiki.seeedstudio.com/Introduction_to_Artificial_Intelligence_for_Makers.md): A beginners guide to Artificial Intelligence (AI) for makers with no prior training in computer science.
+- [Wio Terminal Retro Gaming Firmware](https://wiki.seeedstudio.com/Wio-Terminal-Firmware.md): Here we released the initial factory firmware of the Wio Terminal, which is a simple game that you can play with Wio Terminal!
+- [Codecraft connecting Azure IoT with Wio Terminal](https://wiki.seeedstudio.com/Azure_IoT_CC.md): Here we gonna show you how to connect Codecraft with Azure IoT based on Wio Terminal and apply sensors to IoT projects.
+- [Connecting to Blynk (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-Blynk.md): This wiki introduces how to use the Wio Terminal with the Blynk software to interact with Wi-Fi or Bluetooth. This allows you to use Wio Terminal as the core of an IoT device...
+- [WT OTA for Blynk (Wio Terminal)](https://wiki.seeedstudio.com/Blynk-wireless-OTA-functionality-to-Wio-Terminal.md): In this wiki we will describe how to use Blynk wireless OTA functionality to Wio Terminal.
+- [Overview (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-USBH-Overview.md): This repo introduces how to use the Wio Terminal as a USB-Host, which means you could plug USB devices into the Wio Terminal and play with it just like a computer!
+- [Keyboard (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-USBH-Keyboard.md): This repo introduces how to use a USB keyboard on Wio Terminal.
+- [Mouse (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-USBH-Mouse.md): This repo introduces how to use a USB Mouse on Wio Terminal.
+- [Xbox (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-USBH-Xbox.md): This repo introduces how to use a Xbox ONE Controller on Wio Terminal.
+- [Overview (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-USBCLIENT-Overview.md): This repo introduce how to use the Wio Terminal as USB-Client, including using it for Human Interface Device(HID) such as keyboard, mouse and etc.
+- [Keyboard (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-USBCLIENT-Keyboard.md): This example also requires an additional Arduino keyboard library:
+- [Mouse (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-USBCLIENT-Mouse.md): This example also requires an additional Arduino mouse library:
+- [MIDI (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-USBCLIENT-MIDI.md): This repo introduce how to use the Wio Terminal as a USB MIDI (Musical Instrument Digital Interface) Device, where it can be used to control musical instruments!
+- [Build a HMI Display for Windows/MacOS using Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-HMI-Usermode-SDK.md): If you want to use Wio Terminal with Raspberry Pi as HMI display, please check this wiki.
+- [Build a DAPLink Device using Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-DAPLink.md): Now, we have developed the DAPLink firmware running on your Arduino Boards (SAMD Series) such as Wio Terminal and Seeeduino Xiao so that you can upload and debug development...
+- [Reading Raspberry Pi's Info using Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Reading-Raspberry-Pi.md): Raspberry Pi (3B+ used here)
+- [Wio Terminal Displaying Gyro](https://wiki.seeedstudio.com/Wio-Terminal-Displaying-Gyro.md): This example demonstrates how to draw line graph on Wio Terminal.
+- [Wio Terminal Storing Data](https://wiki.seeedstudio.com/Wio-Terminal-Storting-Analog-Data.md): This example demonstrates using the line graph functions to display the Grove - Light sensor reading on Wio Terminal, just like the Serial Plotter!
+- [Wio Terminal Displaying Photos](https://wiki.seeedstudio.com/Wio-Terminal-Displaying-Photos.md): This example demonstrates how to display images from SD card in loop.
+- [Wio Terminal Interactive Faces Demo](https://wiki.seeedstudio.com/Wio-Terminal-Interactive-Face.md): This example demonstrates how to display multiple images (eyes) onto the LCD screen through SD card (BMP format), and with the use of the built-in buttons and gyroscope to...
+- [Pressure sensor using the Wio terminal](https://wiki.seeedstudio.com/Barometric-Pressure-sensor-using-the-Wio-terminal.md): The demo shows that the Grove- high precision pressure sensor DPS310 is fully compatible with the Wio terminal, and its measurement has high precision.
+- [Reading Coronavirus Live Data using Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Reading-COVID19.md): This wiki is a modification of Reading Github Repository Stats from Wio Terminal, where it is modified to access to Coronavirus COVID19 API and parse the data and display Live...
+- [Build a IR Thermal Imaging Camera using Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Thermal-Camera.md): With Grove - Infrared Temperature Sensor Array (AMG8833) and Wio Terminal, we can build a low cost FLIR™ like Thermal Imagining camera with ease!
+- [Build a HMI Display for Raspberry Pi (Wio Terminal)](https://wiki.seeedstudio.com/Wio-Terminal-HMI.md): Build a HMI Display for Raspberry Pi using Wio Terminal
+- [How to measure noise levels with Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Sound-Meter.md): This example showing how perfectly display the Decibel Meter on the Wio Terminal.
+- [Getting started wizard (Wio Terminal)](https://wiki.seeedstudio.com/Getting_started_wizard.md): Edge Impulse has launched a new Getting Started Wizard which is very friendly to Machine Learning beginners.
+- [Edge Impulse Tuner (Wio Terminal)](https://wiki.seeedstudio.com/Edge-Impulse-Tuner.md): Edge Impulse introduced an optimized function that can optimize embedded Machine Learning models and devices memory usage.
+- [Accessing to GitHub using Wio Terminal](https://wiki.seeedstudio.com/Wio-Terminal-Reading-Github.md): With this, you can implement the Demo to others api such as grabbing Weather information, Youtube Stats and etc.
+- [Driver for Seeeduino](https://wiki.seeedstudio.com/Driver_for_Seeeduino.md): *Plug in your board and wait for Windows to begin its driver installation process.
+- [FM Receiver (Seeeduino)](https://wiki.seeedstudio.com/FM_Receiver.md): Grove - LCD RGB Backlight
+- [Correction for SGP41(raw) measurement dependent on humidity and temperature (Seeeduino)](https://wiki.seeedstudio.com/grove-sgp41-with-aht20.md): This article focuses on the use of the Grove SGP41 sensor.
+- [Grove IoT Starter Kits Powered by AWS (Seeeduino)](https://wiki.seeedstudio.com/Grove_IoT_Starter_Kits_Powered_by_AWS.md): Grove IoT Starter Kits Powered by Amazon Web Service (AWS) are four different kits that are designed for AWS to make IoT easier.
+- [Seeeduino Cloud and Grove IoT Starter Kit Powered by AWS](https://wiki.seeedstudio.com/Seeeduino_Cloud_and_Grove_IoT_Starter_Kit_Powered_by_AWS.md): Main articles: Start here Grove IoT Starter Kits Powered by AWS , Seeeduino Cloud Boards
+- [ArduPy LCD (Wio Terminal)](https://wiki.seeedstudio.com/ArduPy-LCD.md): This is the LCD API reference for ArduPy usage.
+- [How to Write an ArduPy Library (Wio Terminal)](https://wiki.seeedstudio.com/ArduPy-Libraries.md): This would require some software programming knowledge, but it should be simple to follow through some key points.
+- [ArduPy with Wio Terminal](https://wiki.seeedstudio.com/ArduPy.md): The description of ArduPy
+- [How to Use Wio Terminal as RTL8720DN Dev Board](https://wiki.seeedstudio.com/Wio-Terminal-8720-dev.md): Wio Terminal is equipped with the Atmel SAMD51 core with the Realtek RTL8720DN wireless core.
