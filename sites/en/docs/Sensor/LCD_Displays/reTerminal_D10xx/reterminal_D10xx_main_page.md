@@ -34,17 +34,17 @@ The reTerminal D Series represents Seeed Studio's latest family of intelligent t
 The reTerminal D1001 features an 8-inch high-resolution capacitive touch display, driven by the ESP32-P4 dual-core RISC-V processor. It integrates a 2MP camera, dual microphones, and Wi-Fi 6 connectivity, making it a powerful yet energy-efficient terminal for smart home control, industrial HMI, and edge AI applications.
 
 :::note Hardware Revision V2.0
-The **V2.0 hardware revision** updates the main processor to **ESP32-P4NRW32X (chip revision v3.2)** and adds a **BQ27220 battery fuel gauge** with a 10 mΩ shunt and battery NTC. The ESP32-C6 wireless platform, 8-inch touch display, camera, and audio architecture are unchanged. See [Hardware Revision V2.0](https://wiki.seeedstudio.com/getting_started_with_reterminal_d1001/#hardware-revision-v20) in the Getting Started guide for details.
+New shipments of reTerminal D1001 use the **V2.0 hardware revision**, which updates the main processor to **ESP32-P4NRW32X (chip revision v3.2)** and adds a **BQ27220 battery fuel gauge** with a 10 mΩ shunt and battery NTC. The ESP32-C6 wireless platform, 8-inch touch display, camera, and audio architecture are unchanged. V1.0 and V2.0 firmware are **not interchangeable** — see [Identify Your Hardware Revision](https://wiki.seeedstudio.com/getting_started_with_reterminal_d1001/#identify-your-hardware-revision-v10-vs-v20) and [Hardware Revision V2.0](https://wiki.seeedstudio.com/getting_started_with_reterminal_d1001/#hardware-revision-v20) in the Getting Started guide.
 :::
 
 ### Key Features
 
-- **Powerful Processing**: ESP32-P4 dual-core RISC-V processor (400MHz) with 32MB PSRAM.
+- **Powerful Processing**: ESP32-P4 dual-core RISC-V processor (400MHz); ESP32-P4NRW32X (V2.0, chip rev. v3.2) / ESP32-P4NRW32 (V1.0), both with 32 MB PSRAM.
 - **8-Inch Touch Display**: 800×1280 resolution with MIPI-DSI interface and portrait/landscape support.
 - **Integrated Vision & Audio**: 2MP MIPI-CSI camera, dual microphones, and built-in speaker.
 - **Wireless Connectivity**: Onboard Wi-Fi 6 (2.4GHz) and Bluetooth 5 (LE) via ESP32-C6.
 - **Industrial Design**: Robust enclosure with flexible expansion interfaces (GPIO, I2C, UART).
-- **Hardware Revision V2.0**: ESP32-P4NRW32X (chip revision v3.2) with a BQ27220 battery fuel gauge.
+- **Hardware Revision V2.0**: ESP32-P4NRW32X (chip revision v3.2) with a BQ27220 battery fuel gauge; requires a separate V2.0 firmware build.
 
 ## Applications
 
