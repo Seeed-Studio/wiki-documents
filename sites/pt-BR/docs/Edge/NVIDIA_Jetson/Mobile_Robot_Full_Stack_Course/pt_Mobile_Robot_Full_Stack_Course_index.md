@@ -1,6 +1,6 @@
 ---
 title: "Desenvolvimento Full-Stack de Robôs Móveis na Prática"
-description: "Curso de desenvolvimento full-stack de robôs móveis: Desenvolvimento Full-Stack de Robôs Móveis na Prática"
+description: "Curso de desenvolvimento full-stack de robôs móveis: construa um robô móvel, desde sensores e percepção por IA até SLAM, Nav2, navegação por visão e linguagem e manipulação no reComputer J501"
 keywords:
   - reComputer
   - Jetson
@@ -8,8 +8,11 @@ keywords:
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /jetson_mobile_robot_course_overview
 last_update:
-  date: 12/10/2026
+  date: 12/25/2026
   author: Youjiang
+createdAt: '2026-12-11'
+url: https://wiki.seeedstudio.com/pt-br/jetson_mobile_robot_course_overview/
+updatedAt: '2026-12-15'
 ---
 
 > Código e configurações dos experimentos: [repositório no GitHub](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main).
@@ -17,165 +20,149 @@ last_update:
 <div align="center">
 
 # Desenvolvimento Full-Stack de Robôs Móveis na Prática
-
-### Um curso de código aberto sobre inteligência incorporada e sistemas autônomos baseado no reComputer J501 (Jetson AGX Orin)
-
-Construa um ciclo completo de desenvolvimento de robótica móvel, desde a integração de sensores, percepção por IA, SLAM e navegação autônoma até a compreensão semântica, visão ativa e preensão robótica.
-
-[![Status](https://img.shields.io/badge/Status-Work%20in%20Progress-orange)](#project-status)
-[![Plataforma](https://img.shields.io/badge/Platform-reComputer%20J501-76B900)](#hardware-and-software)
-[![JetPack](https://img.shields.io/badge/JetPack-6.2-76B900)](#hardware-and-software)
-[![ROS](https://img.shields.io/badge/ROS%202-Humble-22314E)](#hardware-and-software)
-[![Licença](https://img.shields.io/badge/License-TBD-lightgrey)](#open-source-license)
-
 </div>
 
-<div align="center"><img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/assets/images/readme_en.png" alt="image" /></div>
+<div align="center"><img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/assets/showcase/course/banner-en.png" alt="The J501 dual-arm robot with cameras, LiDAR, SLAM, Nav2, VLN and active vision" /></div>
+
+## Demonstração do Robô
+
+| `SIM` **[Busca de sofá com VLN](M07-Vision-Language-Navigation/7.3_From_Navigation_Prediction_to_Closed_Loop_Control.md)** | `REAL` **[Pegar e posicionar com SO-101](M09-Robot-Arms/9.1_SO101_Pick_and_Place.md)** |
+| :---: | :---: |
+| <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/assets/showcase/01-vln-sofa.webp" alt="A simulated robot crosses the doorway and approaches the white sofa. Sped up." /> | <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/docs/M09-Robot-Arms/07-so101-grasp.gif" alt="One SO-101 arm lifts a toy banana over the fence and places it in the tray." /> |
+| `REAL` **[Mapeamento com LiDAR](M06-Localization-Navigation-and-Path-Planning/6.1_Nav2_Setup_and_Configuration.md)** | `REAL` **[Rastreamento com gimbal](M08-PTZ-and-Active-Vision/8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md)** |
+| <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/assets/showcase/03-lidar-mapping.webp" alt="The occupancy grid updates as the robot drives between desks." /> | <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/assets/showcase/04-gimbal-tracking.webp" alt="A pan-tilt camera tracks a moving banana. The inset shows the detection box." /> |
+| `REPLAY` **[Correspondência estéreo](M02-Fundamentals-of-Vision-Systems/2.3_Camera_Calibration.md)** | `REAL` **[Visão panorâmica](M02-Fundamentals-of-Vision-Systems/2.4_Multi-Camera_BEV_Stitching.md)** |
+| <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/assets/showcase/05-stereo-matches.webp" alt="Two detectors match 13 and 28 shared corners on the same pair of front camera images." /> | <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/assets/showcase/06-surround-view.webp" alt="A person passes a parked robot. Two stitching versions use the same four camera feeds." /> |
+| `3D` **[Montagem do J501](#atualizações-do-robô)** | `REAL` **[Marcha a ré guiada por visão](M10-Integrated-Projects/10.2_Vision_Based_Parking.md)** |
+| <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/assets/showcase/02-j501-assembly.webp" alt="The J501, chassis, battery, sensors and two optional SO-101 arms come together." /> | <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/docs/M10-Integrated-Projects/08-visual-parking.gif" alt="Supervised reversing next to a BEV replay from a separate run." /> |
 
 ## Visão Geral do Projeto
 
-Este projeto é um curso prático de código aberto para desenvolvedores de robótica, engenheiros de IA e estudantes universitários. Ele usa o **Seeed Studio reComputer J501 (Jetson AGX Orin 32GB/64GB)** como plataforma central de computação e aborda:
+Construa um robô móvel com **reComputer J501 e ROS 2**. Comece conectando uma câmera e um sensor LiDAR. Depois, ensine o robô a reconhecer objetos e mapear um ambiente enquanto se movimenta.
 
-```text
-Perception -> Cognition -> Decision -> Actuation -> Deployment
-```
+Na simulação, escolha um destino no mapa e observe o robô contornar obstáculos para chegar até lá. Depois, experimente dar a ele apenas uma instrução: "Encontre a geladeira." Dessa vez, o robô usa a câmera para escolher uma rota enquanto se desloca.
 
-O curso enfatiza a integração de sistemas em robôs reais, em vez de explicar apenas um algoritmo isoladamente. O conteúdo será disponibilizado progressivamente. Se você tem interesse neste projeto, dê uma estrela e contribua conosco.
+## Primeiros Passos
 
+O curso tem **10 módulos**. Você pode começar antes de terminar de montar o robô.
+
+- **Ainda não tem um robô?** Abra uma [execução de navegação gravada](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/evidence/README.md). O modelo propôs cinco trajetórias, mas o controlador aceitou apenas as quatro primeiras. Compare os quadros da câmera e as verificações das trajetórias para entender por que ele rejeitou a quinta.
+
+- **Experimente a navegação no seu computador.** Siga a [lição 6.1](M06-Localization-Navigation-and-Path-Planning/6.1_Nav2_Setup_and_Configuration.md) para mapear um ambiente no Gazebo Fortress usando ROS 2 Humble no Ubuntu 22.04. Salve o mapa, reinicie a simulação e veja se o robô consegue encontrar sua posição no mapa.
+
+- **Acabou de receber um J501?** [Instale o JetPack](M01-Platform-and-Dev-Environment/1.2_System_Flashing_and_Basic_Configuration.md) e [execute seu primeiro nó ROS 2](M01-Platform-and-Dev-Environment/1.4_Getting_Started_with_ROS2_Humble.md). Se o chassi estiver montado, use o [guia do SDK](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/hardware/robot_drivers/README_EN.md) para verificar a fiação e a interface CAN. Depois, [leia o status dos motores](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/hardware/robot_drivers/examples/read_status.py) sem girar as rodas.
+
+- **Dê ao robô uma tarefa em linguagem natural.** Veja [como o LightNav usa imagens da câmera e instruções para escolher uma rota](M07-Vision-Language-Navigation/7.2_Semantic_Grounding_and_Learned_VLN.md). Siga o [guia do laboratório](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/7.3_From_Navigation_Prediction_to_Closed_Loop_Control/LAB_GUIDE.md) para configurar os pesos do modelo e a cena. Depois, experimente "Encontre a geladeira" na [simulação da lição 7.3](M07-Vision-Language-Navigation/7.3_From_Navigation_Prediction_to_Closed_Loop_Control.md).
 
 ## Destaques do Curso
 
-- **Pilha tecnológica completa**: abrange Jetson, ROS 2, visão, LiDAR, SLAM, Nav2, VLN, braços robóticos e otimização de implantação.
-- **Progressão estruturada**: começa com sensores e fundamentos de sistemas de coordenadas e avança para navegação, compreensão semântica e preensão.
-- **Prática com hardware real**: usa J501, câmeras, LiDAR, chassi, PTZ e braços robóticos como plataforma principal de validação.
-- **Resultados verificáveis por capítulo**: cada módulo fornece código, configuração, etapas dos experimentos, resultados esperados e problemas comuns.
-- **Orientado à engenharia**: o curso termina com TensorRT, DeepStream, Isaac ROS, monitoramento de sistemas e OTA.
+| Tópico | Experimente você mesmo |
+| --- | --- |
+| **Sincronização das câmeras** | Leia um relógio em quatro imagens de câmeras olho de peixe para verificar se as câmeras estão sincronizadas. |
+| **IA na borda** | Execute o YOLO com TensorRT no Jetson e acompanhe cada objeto detectado pelo seu ID de rastreamento. |
+| **Mapeamento** | Retorne ao ponto de partida e veja como o fechamento de ciclo corrige um mapa. |
+| **Navegação** | Coloque um cone não mapeado no caminho do robô e compare DWB com MPPI. |
+| **Linguagem** | Acompanhe uma previsão do LightNav, desde um quadro da câmera e uma instrução até um conjunto de pontos de passagem. |
+| **Atuação** | Transforme o erro na imagem em comandos de rotação e inclinação que trazem um alvo em movimento de volta ao centro. |
 
+## Roteiro do Curso
 
-<a id="project-status"></a>
+<div align="center"><img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/assets/showcase/course/roadmap-en.png" alt="Course roadmap: M9 covers pick and place, M10 covers mobile manipulation and reverse parking" /></div>
+
+Se você está começando em robótica móvel, comece pelo M1 e siga as setas contínuas.
+
+**Após o M4, você pode ir diretamente para a simulação "Encontre a geladeira" no M7.** O M6 aborda navegação e desvio de obstáculos. Você pode estudá-lo antes do M7 ou voltar a ele após o experimento. É isso que significa a seta tracejada do M6 para o M7.
 
 ## Módulos do Curso
 
-O curso está planejado em **11 módulos, com cerca de 43 horas de aula** no total. A partir de **22 de julho de 2026**, o plano é concluir um módulo a cada duas semanas. Se não houver grandes mudanças, todos os módulos deverão ser concluídos antes de **22 de dezembro de 2026**.
+**33 lições têm pontos de entrada em inglês e chinês.** Abra o número de uma lição para acessar seu guia. A lição 1.3 direciona ao curso introdutório do Jetson para a instalação de ferramentas.
 
-| Módulo | Tema                                                                                                                                    | Conteúdo Principal                                                                                   | Status                                                               |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| M1     | Introdução à Plataforma e Ambiente de Desenvolvimento                                                                                        | J501, JetPack, Docker, ROS 2                                                                   | ✅ Concluído                                                          |
-| M2     | Fundamentos de Sistemas de Visão                                                                                                                | CSI, GMSL2, RGB-D, calibração, BEV                                                            | ✅ Concluído                                                          |
-| M3     | LiDAR e Fusão de Múltiplos Sensores                                                       | LiDAR, IMU, GNSS, CAN-FD, PTP, EKF                                                             | ✅ Concluído                                                          |
-| M4     | Visão por IA e Aceleração na Borda                                                                                                          | YOLO, rastreamento, segmentação, pose 6D, Isaac ROS                                               | ✅ Concluído                                                          |
-| M5     | Reconstrução 3D e SLAM                                                                                                               | ORB-SLAM3, Fast-LIO, R3LIVE, 3DGS, mapas semânticos                                               | ✅ Concluído                                                      |
-| M6     | [Camada de Decisão: Localização, Navegação e Planejamento de Trajetórias](/pt-br/jetson_mobile_robot_m_localization_navigation_and_path_planning_overview) | Mapeamento com LiDAR, salvamento de mapas, relocalização com AMCL, planejamento global/local, detecção de obstáculos por nuvem de pontos | ✅ Concluído |
-| M7     | [Navegação por Visão e Linguagem](/pt-br/jetson_mobile_robot_vision_language_navigation_overview) · [Código](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/docs/M07-Vision-Language-Navigation/code/README.md) | Fundamentos de VLN, princípios do LightNav, simulação de chassi com Jetson, demonstração de navegação até uma geladeira | ✅ Concluído |
-| M8     | [Camada de Execução: Gimbal e Visão Ativa](/pt-br/jetson_mobile_robot_gimbal_motor_control_active_target) | Controle de PTZ, rastreamento de alvos, coordenação do chassi | ✅ Concluído |
-| M9     | Braço Robótico e Manipulação                                                                                                             | MoveIt 2, Pinocchio, calibração mão-olho, GraspNet                                            | ⏳ Planejado                                                            |
-| M10    | Projetos Integrados                                                                                                                      | inspeção, BEV+3DGS, VLN, preensão semântica                                                   | ⏳ Planejado                                                            |
+| Módulo | Resultados e lições | Status |
+| --- | --- | --- |
+| **[M1 · Configuração do Jetson](M01-Platform-and-Dev-Environment/1.1_Hardware_Platform_Overview.md)** | Configure o JetPack e execute um nó ROS 2. [1.1 Hardware](M01-Platform-and-Dev-Environment/1.1_Hardware_Platform_Overview.md) · [1.2 Gravação](M01-Platform-and-Dev-Environment/1.2_System_Flashing_and_Basic_Configuration.md) · [1.3 Ferramentas](M01-Platform-and-Dev-Environment/1.3_Installation_of_Common_Tools.md) · [1.4 Nós ROS 2](M01-Platform-and-Dev-Environment/1.4_Getting_Started_with_ROS2_Humble.md) | Pronto |
+| **[M2 · Sistemas de câmeras](M02-Fundamentals-of-Vision-Systems/M02-Fundamentals-of-Vision-Systems_index.md)** | Sincronize câmeras e combine imagens em uma visão aérea. [2.1 GMSL2](M02-Fundamentals-of-Vision-Systems/2.1_GMSL2_Automotive-Grade_Multi-Camera_Integration.md) · [2.2 Profundidade](M02-Fundamentals-of-Vision-Systems/2.2_Depth_Cameras_and_3D_Visual_Perception.md) · [2.3 Calibração](M02-Fundamentals-of-Vision-Systems/2.3_Camera_Calibration.md) · [2.4 Composição de imagens BEV](M02-Fundamentals-of-Vision-Systems/2.4_Multi-Camera_BEV_Stitching.md) | Pronto |
+| **[M3 · Fusão de sensores](M03-LiDAR-and-Multi-Sensor-Fusion/M03-LiDAR-and-Multi-Sensor-Fusion_index.md)** | Combine dados de LiDAR, IMU e rodas. [3.1 Nuvens de pontos](M03-LiDAR-and-Multi-Sensor-Fusion/3.1_LiDAR_Integration_and_Point_Cloud_Preprocessing.md) · [3.2 IMU e CAN-FD](M03-LiDAR-and-Multi-Sensor-Fusion/3.2_IMU_GNSS_and_CAN-FD_Integration.md) · [3.3 Alinhamento](M03-LiDAR-and-Multi-Sensor-Fusion/3.3_Multi-Sensor_Time_Synchronization_and_Spatial_Alignment.md) · [3.4 EKF](M03-LiDAR-and-Multi-Sensor-Fusion/3.4_EKF_and_State_Estimation.md) | Pronto |
+| **[M4 · Visão com IA](M04-AI-Vision-And-Edge-Acceleration/M04-AI-Vision-And-Edge-Acceleration_index.md)** | Implemente modelos de detecção, rastreamento e segmentação. [4.1 YOLO e TensorRT](M04-AI-Vision-And-Edge-Acceleration/4.1_YOLO_Object_Detection_and_TensorRT_Deployment.md) · [4.2 Rastreamento](M04-AI-Vision-And-Edge-Acceleration/4.2_Multi-Object_Tracking.md) · [4.3 Máscaras de pixels](M04-AI-Vision-And-Edge-Acceleration/4.3_Semantic_Segmentation_and_Drivable_Area_Analysis.md) · [4.4 Pose com Isaac ROS](M04-AI-Vision-And-Edge-Acceleration/4.4_Isaac_ROS_FoundationPose_and_Acceleration.md) · [4.5 Pose 6D nativa](M04-AI-Vision-And-Edge-Acceleration/4.5_Native_FoundationPose_6D_Pose.md) | Pronto |
+| **[M5 · Mapeamento 3D e SLAM](M05-3D-Reconstruction-and-SLAM/M05-3D-Reconstruction-and-SLAM_index.md)** | Corrija o desvio com fechamento de ciclo e construa um mapa 3D. [5.1 Odometria](M05-3D-Reconstruction-and-SLAM/5.1_Motion_Estimation_VO_VIO_LIO.md) · [5.2 Fechamento de ciclo](M05-3D-Reconstruction-and-SLAM/5.2_Complete_SLAM_Loop_Closure_and_Optimization.md) · [5.3 Geometria 3D](M05-3D-Reconstruction-and-SLAM/5.3_3D_Geometric_Mapping_Point_Cloud_to_Dense_Reconstruction.md) · [5.4 Mapas semânticos](M05-3D-Reconstruction-and-SLAM/5.4_Semantic_Mapping_From_Geometry_to_Scene_Understanding.md) · [5.5 Reutilização de mapas](M05-3D-Reconstruction-and-SLAM/5.5_Map_Management_Relocalization_and_Navigation_Interface.md) | Pronto |
+| **[M6 · Navegação](M06-Localization-Navigation-and-Path-Planning/M06-Localization-Navigation-and-Path-Planning_index.md)** | Mapeie, localize e desvie de obstáculos com Nav2. [6.1 Configuração do Nav2](M06-Localization-Navigation-and-Path-Planning/6.1_Nav2_Setup_and_Configuration.md) · [6.2 Planejamento de trajetórias](M06-Localization-Navigation-and-Path-Planning/6.2_Global_and_Local_Path_Planning.md) · [6.3 Obstáculos dinâmicos](M06-Localization-Navigation-and-Path-Planning/6.3_Dynamic_Obstacle_Avoidance_and_Pedestrian_Prediction.md) · [6.4 Equipes de múltiplos robôs](M06-Localization-Navigation-and-Path-Planning/6.4_Multi-Robot_Collaboration_and_Formation_Navigation.md) | Pronto |
+| **[M7 · Navegação por visão e linguagem](M07-Vision-Language-Navigation/M07-Vision-Language-Navigation_index.md)** | Execute um ciclo de controle do LightNav no MuJoCo. [7.1 Fundamentos de VLN](M07-Vision-Language-Navigation/7.1_VLN_Fundamentals.md) · [7.2 LightNav](M07-Vision-Language-Navigation/7.2_Semantic_Grounding_and_Learned_VLN.md) · [7.3 Controle em malha fechada](M07-Vision-Language-Navigation/7.3_From_Navigation_Prediction_to_Closed_Loop_Control.md) | Pronto |
+| **[M8 · Visão ativa](M08-PTZ-and-Active-Vision/M08-PTZ-and-Active-Vision_index.md)** | Use o erro na imagem para orientar o gimbal. [8.1 Rastreamento com gimbal](M08-PTZ-and-Active-Vision/8.1_Gimbal_Motor_Control_and_Active_Target_Tracking.md) · 8.2 Controle do gimbal e da base (em andamento) | Pronto |
+| **[M9 · Braços robóticos](M09-Robot-Arms/M09-Robot-Arms_index.md)** | Localize um ponto de preensão a partir da profundidade e verifique o alcance da garra. [9.1 Pegar e posicionar com SO-101](M09-Robot-Arms/9.1_SO101_Pick_and_Place.md) | Pronto |
+| **[M10 · Projetos finais](M10-Integrated-Projects/M10-Integrated-Projects_index.md)** | [10.1 Manipulação móvel](M10-Integrated-Projects/10.1_Mobile_Manipulation.md) · [10.2 Estacionamento em marcha a ré guiado por visão](M10-Integrated-Projects/10.2_Vision_Based_Parking.md) | Pronto |
 
-> O status de progresso será atualizado para `✅ Completed` após o lançamento de cada módulo, juntamente com a documentação, o código, as configurações, os resultados dos testes e os vídeos de demonstração correspondentes.
+## Hardware principal
 
+Escolha os equipamentos de acordo com o laboratório. O M6 é executado em simulação, a lição 8.1 funciona sem uma base móvel e a montagem do chassi funciona sem braços.
 
-<a id="hardware-and-software"></a>
+| Parte | Configuração do curso |
+| --- | --- |
+| Computação | reComputer Robotics J5012 com Jetson AGX Orin, JetPack 6.2 e ROS 2 Humble |
+| Visão | Comece com uma câmera. Escolha CSI, GMSL2 ou RGB-D para o laboratório selecionado. |
+| Localização | LiDAR, IMU e odometria das rodas, com GNSS para trabalhos ao ar livre. |
+| Acionamento | Tração diferencial DM-H65 e uma unidade de movimento horizontal e vertical. Os dois braços SO-101 são opcionais. |
+| Interfaces | CAN-FD, UART ou Ethernet para sensores. O controlador do chassi usa CAN clássico. |
+| Alimentação | Bateria do chassi e fontes de alimentação adequadas para cada dispositivo. Verifique as especificações de entrada de cada um. |
 
-## Hardware Principal
+### Lista de materiais do chassi
 
-| Categoria | Configuração Recomendada |
-|---|---|
-| Controlador Principal | [reComputer Robotics J5012](https://www.seeedstudio.com/reComputer-Robotics-J5012-with-GMSL-extension-board-p-6682.html) |
-| Visão | Câmeras CSI / GMSL2 / RGB-D |
-| Localização | LiDAR, IMU, GNSS |
-| Atuação | Chassi móvel, PTZ de 2 eixos, reBot ou braço robótico compatível |
-| Barramento | CAN-FD, UART, Ethernet |
-| Alimentação | Sistema de alimentação do robô móvel |
+Os preços a seguir são preços de referência do documento original. Eles não incluem frete, impostos, taxas de importação e flutuações de preço.
 
-Você não precisa comprar todo o hardware de uma só vez. Os primeiros módulos podem ser concluídos apenas com o J501 e uma câmera. O hardware relacionado à navegação e ao braço robótico pode ser adicionado gradualmente mais tarde.
+#### Componentes mecânicos e elétricos
 
-<div align="center"><img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/assets/images/amr_structural_frame.jpg" alt="image" /></div>
+| Componente | Modelo / Especificação | Quantidade | Preço unitário de referência | Total de referência | Link de compra |
+| --- | --- | ---: | ---: | ---: | --- |
+| Motor de cubo (com controlador) | DM-H65 | 2 | USD 102.00 | USD 204.00 | [Taobao](https://item.taobao.com/item.htm?id=1002963236796) |
+| Rodízio | 2 pol. | 4 | USD 1.25 | USD 5.00 | [Taobao](https://item.taobao.com/item.htm?id=983591596145) |
+| Trilho guia de eixo linear | 10 × 100 mm | 4 | USD 1.65 | USD 6.60 | [Tmall](https://detail.tmall.com/item.htm?id=1059125228704&skuId=6265384679529) |
+| Bloco de rolamento linear tipo caixa SCS | 10 mm | 4 | USD 1.20 | USD 4.80 | [Tmall](https://detail.tmall.com/item.htm?id=768281961318&skuId=5270283392468) |
+| Mola de compressão | 1 × 12 × 90 mm | 4 | USD 0.80 | USD 3.20 | [Tmall](https://detail.tmall.com/item.htm?id=681532707350&skuId=5054730067587) |
+| Bateria de lítio | 48 V, 20 Ah | 1 | USD 45.00 | USD 45.00 | [Taobao](https://item.taobao.com/item.htm?id=742408712433) |
+| Conjunto de parafusos e porcas | M5 × 8 | 50 | -- | CNY 3.69 | [Tmall](https://detail.tmall.com/item.htm?id=733911022247) |
+| Conjunto de parafusos e porcas | M5 × 16 | 20 | -- | CNY 3.42 | [Tmall](https://detail.tmall.com/item.htm?id=670156781468) |
 
-### Lista de Materiais do Chassi
+**Subtotal de referência: USD 269.60 + CNY 7.11**
 
-Acesse o [GitHub](https://github.com/Seeed-Projects/mobile-robot-full-stack-course) para obter a lista de materiais (BOM) mais recente.
+#### Perfis de alumínio e conectores
 
-### SDK Python do Chassi DM-H65
+O documento original fornece apenas os seguintes totais de referência, sem preços unitários individuais.
 
-O repositório inclui um [SDK Python instalável para o chassi de duas rodas DM-H65](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/hardware/robot_drivers/README.md), com comunicação SocketCAN, controle de acionamento diferencial, diagnóstico por CLI, serviços Jetson e uma interface web para depuração remota. Essa integração usa apenas Python; nenhuma implementação em C++ está incluída.
+| Componente | Comprimento | Quantidade | Total de referência | Link de compra |
+| --- | ---: | ---: | ---: | --- |
+| Perfil de alumínio anodizado prateado da série 20, padrão europeu | 450 mm | 8 | CNY 50.00 | [Taobao](https://item.taobao.com/item.htm?id=758268175413) |
+| Perfil de alumínio anodizado prateado da série 20, padrão europeu | 490 mm | 4 | CNY 27.00 | [Taobao](https://item.taobao.com/item.htm?id=758268175413) |
+| Perfil de alumínio anodizado prateado da série 20, padrão europeu | 116 mm | 8 | CNY 13.00 | [Taobao](https://item.taobao.com/item.htm?id=758268175413) |
+| Cantoneira da série 20, padrão europeu | Não especificado | 50 | CNY 35.00 | [Taobao](https://item.taobao.com/item.htm?id=758268175413) |
 
+**Subtotal de referência: CNY 125.00**
 
-## Estrutura do Repositório
+> Observação: Estes custos são apenas para referência. Os custos reais de aquisição dependem dos preços no momento da compra, do frete e dos impostos aplicáveis.
 
-```text
-mobile-robot-full-stack-course/
-├── hardware/             # Hardware-related files
-├── docs/                 # Course documentation
-├── projects/             # Integrated projects
-├── hardware/             # Mobile chassis Python drivers and WebUI
-├── assets/               # Images and videos
-├── README.md
-├── README_CN.md
-├── CONTRIBUTING.md
-└── LICENSE
-```
+#### Layout do chassi
 
+<div align="center"><img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/assets/showcase/hardware/chassis-cad.jpg" alt="Chassis CAD with front and side views on the left and top view on the right" /></div>
 
-## Público-Alvo e Pré-requisitos
+O chassi usa perfis de alumínio da série 20 e cantoneiras. Um motor de cubo DM-H65 aciona cada lado. O robô faz curvas variando a velocidade das rodas. Quatro rodízios sustentam a estrutura, e uma bateria de 48 V alimenta a base.
 
-Indicado para:
+<a id="robot-updates"></a>
 
-- iniciantes em ROS 2 e desenvolvimento de robótica;
-- engenheiros de IA, visão computacional e computação de borda;
-- desenvolvedores de AMR, AGV, robôs de inspeção e robôs de serviço;
-- estudantes universitários, instrutores e equipes de laboratório.
+### Atualizações do robô
 
-Recomenda-se conhecimento básico de Linux, Python, Git e álgebra linear. Os fundamentos de ROS 2, Docker e Jetson serão apresentados no curso.
+| Modelo de simulação com dois braços | Vista lateral |
+| :---: | :---: |
+| <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/assets/showcase/hardware/vln-assembly.png" alt="VLN model with cameras, LiDAR and two SO-101 arms" /> | <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/assets/showcase/hardware/vln-side.png" alt="Side view of the upper deck and folded arms" /> |
 
+**Hardware.** A base se move até que o alvo esteja ao alcance e, em seguida, um dos dois braços SO-101 o coloca na bandeja. Para dar ré, o robô usa uma imagem composta de quatro câmeras olho de peixe para se alinhar com a vaga. [Explore os dois projetos](M10-Integrated-Projects/M10-Integrated-Projects_index.md).
 
-<a id="open-source-license"></a>
+### SDK Python do chassi DM-H65
 
-## Licença de Código Aberto
+O SDK Python usa SocketCAN para tração diferencial. Ele inclui diagnósticos por CLI, uma interface Web e uma ponte de velocidade ROS 2. Ajuste a interface CAN do exemplo à sua fiação. A interface Web e o controle de velocidade ROS 2 são mutuamente exclusivos.
 
-Este projeto será disponibilizado integralmente como código aberto. Todo o conteúdo do curso desenvolvido pela equipe será tornado público, incluindo:
-
-- documentação do curso e instruções de laboratório;
-- código-fonte ROS 2 e arquivos de configuração;
-- Dockerfiles, scripts de instalação e ferramentas de implantação;
-- scripts de conversão de modelos, testes e avaliação de desempenho;
-- código dos projetos integrados e soluções de integração de sistemas;
-- dados de exemplo, imagens e recursos de demonstração que possam ser distribuídos publicamente.
-
-Os termos específicos da licença serão definidos no arquivo `LICENSE` da raiz e nas notas de licença específicas de cada subdiretório. Código, documentação, dados e arquivos de projeto de hardware podem usar diferentes licenças de código aberto, dependendo do tipo de conteúdo.
+[Instalação](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/hardware/robot_drivers/README_EN.md) · [Exemplo somente de leitura](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/hardware/robot_drivers/examples/read_status.py) · [API Python](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/hardware/robot_drivers/docs/PYTHON_API.md) · [Ponte ROS 2](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/blob/main/hardware/robot_drivers/docs/ROS2.md)
 
 
-## Avisos de Segurança
+## Observações de segurança
 
-Sistemas robóticos envolvem baterias, motores, braços robóticos e peças que se movem em alta velocidade. Antes de operar hardware real, certifique-se de:
-
-- configurar uma parada de emergência;
-- limitar a velocidade do chassi e do braço robótico;
-- verificar a alimentação e a fiação;
-- desobstruir a área de movimentação;
-- concluir primeiro a simulação ou a validação em baixa velocidade;
-- evitar executar políticas não verificadas em ambientes com muitas pessoas.
-
-
-## Comunidade
-
-Participe da comunidade para fazer perguntas, compartilhar seus projetos e se conectar com outros desenvolvedores:
-
-- [Discord](https://discord.gg/9PQnDAHmkK)
-- [Grupo do Facebook](https://www.facebook.com/groups/rebotarm)
-
-
-## Agradecimentos
-
-Este curso usará ou fará referência a projetos de código aberto, incluindo ROS 2, NVIDIA Jetson, Isaac ROS, Nav2, MoveIt 2, OpenCV, PyTorch, Open3D, ORB-SLAM3, Fast-LIO, LIO-SAM, 3D Gaussian Splatting, GraspNet e LeRobot.
-
-
-<div align="center">
-
-**De “ver” a “entender”, de “mobilidade autônoma” a “manipulação autônoma”.**
-
-Dê uma estrela, acompanhe, crie uma bifurcação e contribua.
-
-</div>
+> Antes de ligar o hardware, verifique a alimentação, a fiação e a parada de emergência. Mantenha livre toda a área de movimento das rodas e dos braços. Teste novas políticas primeiro em simulação e depois em baixa velocidade, sob supervisão. Mantenha políticas não verificadas longe de multidões.
 
 ---
 
