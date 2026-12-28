@@ -95,9 +95,9 @@ The module runs the full XVF3800 voice pipeline — Acoustic Echo Cancellation (
     </td>
     <td align="center" width="320" valign="top">
       <div style={{height: 300, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-        <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Sound Base" style={{maxWidth: 300, maxHeight: 300}} />
+        <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Speaker Expansion" style={{maxWidth: 300, maxHeight: 300}} />
       </div>
-      <p><strong>reSpeaker Sound Base</strong><br />
+      <p><strong>reSpeaker Speaker Expansion</strong><br />
       <code>SKU 100052499</code><br />
       5 W 4 Ω speaker, 1200 mAh battery, USB-C charging, power switch</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -183,7 +183,7 @@ The XIAO ESP32-S3 Plus can be soldered directly onto the back of the board. When
 
 {/* TODO(image): xiao_soldered.jpg — XIAO ESP32-S3 Plus soldered on the board */}
 
-### reSpeaker Sound Base (Speaker Expansion)
+### reSpeaker Speaker Expansion
 
 The speaker expansion turns the microphone array into a standalone voice terminal. It combines a **5 W, 4 Ω speaker**, a **1200 mAh rechargeable battery**, charging and power-management circuitry, a USB-C charging port, and a physical power switch in a modular enclosure that clips or slides onto the bottom of the array housing.
 
@@ -192,9 +192,9 @@ The speaker expansion turns the microphone array into a standalone voice termina
 - A charging LED ring shows the battery percentage while charging and stays off when no battery is connected.
 - The switch only controls the output; charging continues with the switch off.
 
-{/* TODO(image): replace with a photo of the Sound Base attached to the array */}
+{/* TODO(image): replace with a photo of the Speaker Expansion attached to the array */}
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Sound Base speaker expansion" width={300} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Speaker Expansion" width={300} height="auto" /></p>
 
 ### Pinout
 

@@ -95,9 +95,9 @@ reSpeaker XVF3800 4-Mic Array 44mm は、XMOS XVF3800 オーディオプロセ�
     </td>
     <td align="center" width="320" valign="top">
       <div style={{height: 300, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-        <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Sound Base" style={{maxWidth: 300, maxHeight: 300}} />
+        <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Speaker Expansion" style={{maxWidth: 300, maxHeight: 300}} />
       </div>
-      <p><strong>reSpeaker Sound Base</strong><br />
+      <p><strong>reSpeaker Speaker Expansion</strong><br />
       <code>SKU 100052499</code><br />
       5 W 4 Ω スピーカー、1200 mAh バッテリー、USB-C 充電、電源スイッチ</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -183,7 +183,7 @@ XIAO ESP32-S3 Plus は、ボード背面に直接はんだ付けすることが�
 
 {/* TODO(image): xiao_soldered.jpg — XIAO ESP32-S3 Plus soldered on the board */}
 
-### reSpeaker Sound Base（スピーカー拡張）
+### reSpeaker Speaker Expansion（スピーカー拡張）
 
 スピーカー拡張は、マイクアレイをスタンドアロンの音声端末に変えます。**5 W、4 Ω スピーカー**、**1200 mAh 充電式バッテリー**、充電および電源管理回路、USB-C 充電ポート、物理電源スイッチを組み合わせ、アレイ筐体の底面にクリップまたはスライドして取り付けられるモジュラーエンクロージャに収めています。
 
@@ -192,9 +192,9 @@ XIAO ESP32-S3 Plus は、ボード背面に直接はんだ付けすることが�
 - 充電用 LED リングは、充電中にバッテリー残量を表示し、バッテリーが接続されていない場合は消灯したままです。
 - スイッチは出力のみを制御し、スイッチがオフでも充電は継続されます。
 
-{/* TODO(image): replace with a photo of the Sound Base attached to the array */}
+{/* TODO(image): replace with a photo of the Speaker Expansion attached to the array */}
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Sound Base speaker expansion" width={300} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Speaker Expansion" width={300} height="auto" /></p>
 
 ### ピン配置
 

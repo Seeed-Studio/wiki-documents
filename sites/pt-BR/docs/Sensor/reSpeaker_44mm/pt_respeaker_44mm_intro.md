@@ -95,9 +95,9 @@ O módulo executa todo o pipeline de voz do XVF3800 — Cancelamento de Eco Acú
     </td>
     <td align="center" width="320" valign="top">
       <div style={{height: 300, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-        <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Sound Base" style={{maxWidth: 300, maxHeight: 300}} />
+        <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Speaker Expansion" style={{maxWidth: 300, maxHeight: 300}} />
       </div>
-      <p><strong>reSpeaker Sound Base</strong><br />
+      <p><strong>reSpeaker Speaker Expansion</strong><br />
       <code>SKU 100052499</code><br />
       alto-falante de 5 W 4 Ω, bateria de 1200 mAh, carregamento USB-C, interruptor de energia</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -183,7 +183,7 @@ O XIAO ESP32-S3 Plus pode ser soldado diretamente na parte de trás da placa. Qu
 
 {/* TODO(image): xiao_soldered.jpg — XIAO ESP32-S3 Plus soldered on the board */}
 
-### reSpeaker Sound Base (Expansão de Alto-falante)
+### reSpeaker Speaker Expansion (Expansão de Alto-falante)
 
 A expansão de alto-falante transforma a matriz de microfones em um terminal de voz autônomo. Ela combina um **alto-falante de 5 W, 4 Ω**, uma **bateria recarregável de 1200 mAh**, circuito de carregamento e gerenciamento de energia, uma porta USB-C para carregamento e uma chave física de energia em um gabinete modular que se encaixa ou desliza na parte inferior da carcaça da matriz.
 
@@ -192,9 +192,9 @@ A expansão de alto-falante transforma a matriz de microfones em um terminal de 
 - Um anel de LED de carregamento mostra a porcentagem da bateria durante o carregamento e permanece apagado quando nenhuma bateria está conectada.
 - A chave controla apenas a saída; o carregamento continua com a chave desligada.
 
-{/* TODO(image): replace with a photo of the Sound Base attached to the array */}
+{/* TODO(image): replace with a photo of the Speaker Expansion attached to the array */}
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="Expansão de alto-falante reSpeaker Sound Base" width={300} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="Expansão de alto-falante reSpeaker Speaker Expansion" width={300} height="auto" /></p>
 
 ### Pinagem
 
