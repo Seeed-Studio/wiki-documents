@@ -1,9 +1,9 @@
 ---
-description: 使用 XIAO ESP32C6 (MR60BHA2) 的 60GHz 毫米波呼吸与心跳检测传感器套件入门指南
+description: "MR60BHA2 60 GHz FMCW 毫米波呼吸和心跳传感器套件，搭载 XIAO ESP32-C6（Wi-Fi 6/BLE/Zigbee/Thread）、BH1750 光传感器和 RGB LED，适用于 Home Assistant。"
 title: MR60BHA2 入门指南
 keywords:
-  - mmwave
-  - radar
+  - 毫米波
+  - 雷达
   - MR60BHA2
 image: https://files.seeedstudio.com/wiki/mmwave-for-xiao/mr60/22-114993387-mr60bha2-60ghz-mmwave-45font.jpg
 slug: /getting_started_with_mr60bha2_mmwave_kit
@@ -12,7 +12,7 @@ sidebar_position: 0
 last_update:
   date: 08/19/2024
   author: Spencer
-createdAt: '2025-08-07'
+createdAt: '2024-08-07'
 updatedAt: '2026-03-02'
 url: https://wiki.seeedstudio.com/cn/getting_started_with_mr60bha2_mmwave_kit/
 ---

@@ -1,5 +1,5 @@
 ---
-description: Seeed Studio XIAO SAMD21 入门指南
+description: "搭载 Microchip ATSAMD21G18A Arm Cortex-M0+（48 MHz、256 KB 闪存、32 KB SRAM）的开发板，具有 11 个模拟/数字引脚和 D0 引脚上的 DAC；Plus 版本具有 30 个 GPIO 和锂离子电池 PMIC。"
 title: Seeed Studio XIAO SAMD21 系列入门指南
 keywords:
   - xiao
@@ -10,7 +10,7 @@ last_update:
   date: 10/12/2026
   author: shuxu hu
 createdAt: '2023-01-16'
-updatedAt: '2026-10-12'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/Seeeduino-XIAO/
 ---
 

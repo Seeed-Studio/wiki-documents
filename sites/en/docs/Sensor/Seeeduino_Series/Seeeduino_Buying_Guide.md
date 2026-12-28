@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Buying Guide
+description: "Comparison and selection guide across Seeeduino boards covering MCU architecture, 3.3 V/5 V logic level, onboard Grove connectors, and wireless interfaces."
 title: Seeeduino Buying Guide
 keywords:
   - Seeeduino_Series

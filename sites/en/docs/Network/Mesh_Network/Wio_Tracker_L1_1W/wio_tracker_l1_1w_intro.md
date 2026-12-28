@@ -311,14 +311,14 @@ These assignments apply to the Wio Tracker L1 Pro (1W) v1.2 PCB. Names such as `
 | Function | Schematic signal | nRF52840 GPIO |
 | --- | --- | --- |
 | LoRa SPI clock | `LoRa_SCK` | P0.30 |
-| LoRa SPI data out | `LoRa_MOSI` | P0.29 |
-| LoRa SPI data in | `LoRa_MISO` | P0.02 |
-| LoRa chip select | `LoRa_CS` | P1.15 |
+| LoRa SPI data out | `LoRa_MOSI` | P0.28 |
+| LoRa SPI data in | `LoRa_MISO` | P0.03 |
+| LoRa chip select | `LoRa_CS` | P1.14 |
 | LoRa interrupt | `LoRa_DIO1` | P0.07 |
 | LoRa busy | `LoRa_BUSY` | P1.10 |
 | LoRa reset | `LoRa_RST` | P1.07 |
 | LoRa supply enable | `Lora_PWR_EN` | P0.14 |
-| LoRa detector input | `LoRa_VDET` | P0.31 |
+| LoRa detector input | `LoRa_VDET` | P0.29 |
 | GNSS UART receive | `nRF_GNSS_RX` | P0.26 |
 | GNSS UART transmit | `nRF_GNSS_TX` | P0.27 |
 | GNSS wake-up | `nRF_GNSS_WAKEUP` | P1.09 |
@@ -326,12 +326,12 @@ These assignments apply to the Wio Tracker L1 Pro (1W) v1.2 PCB. Names such as `
 | OLED I2C clock | `OLED_I2C_SCL` | P0.05 |
 | OLED I2C data | `OLED_I2C_SDA` | P0.06 |
 | Grove signal 0 | `Grove_D0` | P1.11 |
-| Grove signal 1 | `Grove_D1` | P1.14 |
+| Grove signal 1 | `Grove_D1` | P1.12 |
 | Grove boost enable | `Boost EN` | P0.13 |
 | Buzzer | `BUZ_PWM` | P1.00 |
-| Battery voltage | `BAT_ADC` | P0.03 |
+| Battery voltage | `BAT_ADC` | P0.31 |
 | Battery measurement enable | `BAT_ADC_CTR` | P0.04 |
-| Charge-state input | `nRF_Sig_Charge_State` | P1.13 |
+| Charge-state input | `nRF_Sig_Charge_State` | P1.15 |
 | Mesh LED | `Mesh_LED` | P1.01 |
 
 ### Buttons and External Flash
@@ -342,9 +342,9 @@ These assignments apply to the Wio Tracker L1 Pro (1W) v1.2 PCB. Names such as `
 | Reset | P0.18 |
 | Joystick left / down | P0.11 / P0.12 |
 | Joystick up / right / press | P1.04 / P1.03 / P1.05 |
-| QSPI clock / chip select | P0.20 / P0.25 |
-| QSPI IO0 / IO1 | P0.19 / P0.23 |
-| QSPI IO2 / IO3 | P0.21 / P0.22 |
+| QSPI clock / chip select | P0.21 / P0.25 |
+| QSPI IO0 / IO1 | P0.20 / P0.24 |
+| QSPI IO2 / IO3 | P0.22 / P0.23 |
 
 ## Firmware Compatibility
 

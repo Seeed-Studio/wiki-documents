@@ -30,8 +30,6 @@ El módulo ejecuta toda la canalización de voz del XVF3800: Cancelación de Eco
 
 ## Gama de productos
 
-{/* TODO: replace the five href="#" values with the Seeed Studio product page URLs once they are published. */}
-
 <div class="table-center">
 <table>
   <tr>
@@ -43,7 +41,7 @@ El módulo ejecuta toda la canalización de voz del XVF3800: Cancelación de Eco
       <code>SKU 100040880</code><br />
       PCBA individual, firmware USB pregrabado</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-p-7086.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong>
         </a>
       </div>
@@ -56,7 +54,7 @@ El módulo ejecuta toda la canalización de voz del XVF3800: Cancelación de Eco
       <code>SKU 100020767</code><br />
       PCBA + carcasa</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-Case-p-7087.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong>
         </a>
       </div>
@@ -69,7 +67,7 @@ El módulo ejecuta toda la canalización de voz del XVF3800: Cancelación de Eco
       <code>SKU 100066841</code><br />
       PCBA + XIAO ESP32-S3 Plus</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong>
         </a>
       </div>
@@ -90,7 +88,7 @@ El módulo ejecuta toda la canalización de voz del XVF3800: Cancelación de Eco
       <code>SKU 100065276</code><br />
       PCBA + carcasa + XIAO ESP32-S3 Plus</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-Case-XIAO-ESP32S3-Plus-p-7089.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong>
         </a>
       </div>
@@ -103,7 +101,7 @@ El módulo ejecuta toda la canalización de voz del XVF3800: Cancelación de Eco
       <code>SKU 100052499</code><br />
       Altavoz de 5 W 4 Ω, batería de 1200 mAh, carga por USB-C, interruptor de encendido</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XVF3800-44mm-Speaker-Expansion.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong>
         </a>
       </div>

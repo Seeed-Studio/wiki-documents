@@ -1,5 +1,5 @@
 ---
-description: Seeeduino GPRS
+description: "Seeeduino GPRSは、ATmega32U4とSIM800Hを搭載したクアッドバンドGSM/GPRS、Bluetooth 3.0、FMラジオ対応のIoTボードで、モバイルデータ通信、SMS、音声通話をサポートします。"
 title: Seeeduino GPRS
 keywords:
   - Seeeduino
@@ -7,9 +7,9 @@ image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Seeeduino_GPRS
 sku: 102010016
 last_update:
-  date: 05/15/2025
+  date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-05-27'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Seeeduino_GPRS/
 ---

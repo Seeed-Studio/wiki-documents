@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Cloud
+description: "Seeeduino Cloud IoT board combining an ATmega32U4 MCU with a Dragino HE OpenWrt Linux 2.4 GHz Wi-Fi SoC (Arduino Yun compatible) and 2 Grove ports."
 title: Seeeduino Cloud
 keywords:
   - Seeeduino

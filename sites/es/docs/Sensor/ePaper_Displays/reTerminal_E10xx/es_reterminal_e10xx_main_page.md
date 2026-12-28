@@ -1,5 +1,5 @@
 ---
-description: Este artículo es una página de recopilación para la reTerminal E Serie.
+description: "Descripción general de los terminales ePaper ESP32-S3 de la reTerminal E Serie, con una comparación de E1001 (7,5\" monocromo), E1002 (7,3\" Spectra 6 a color), E1003 (10,3\" táctil con 16 niveles de gris) y E1004 (13,3\" Spectra 6 a color)."
 title: reTerminal E Serie
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /reterminal_e10xx_main_page
@@ -9,7 +9,7 @@ last_update:
   date: 09/10/2026
   author: Luki
 createdAt: '2025-07-25'
-updatedAt: '2026-09-11'
+updatedAt: '2026-09-10'
 url: https://wiki.seeedstudio.com/es/reterminal_e10xx_main_page/
 ---
 # Descripción general de la pantalla ePaper reTerminal E Serie

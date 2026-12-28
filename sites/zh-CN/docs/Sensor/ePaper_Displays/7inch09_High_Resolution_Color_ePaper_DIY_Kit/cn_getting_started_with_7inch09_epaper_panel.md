@@ -25,15 +25,13 @@ url: https://wiki.seeedstudio.com/cn/getting_started_with_7inch09_high_resolutio
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/1.webp" style={{width:600, height:'auto'}}/></div>
 
-<!-- 待办：7.09 英寸 DIY 套件在 Seeed Bazaar 上架后，替换为其产品链接
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
-    <a class="get_one_now_item" href="https://www.seeedstudio.com/XIAO-7-5-ePaper-Panel-p-6416.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a>
+    <a class="get_one_now_item" href="https://www.seeedstudio.com/XIAO-ePaper-DIY-Kit-7-09inch-Color-ePaper-Display-p-7074.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a>
 </div>
--->
 
 ## 简介
 
-**7.09 英寸高分辨率彩色电子纸 DIY 套件**是一款完整的即用型电子纸开发套件，基于 **XIAO 电子纸显示驱动板 EE02（ESP32-S3 Plus）**和 **7.09 英寸 Spectra™ 6 六色电子纸显示屏**，分辨率为 1200×1600，像素密度为 282 PPI。显示屏通过 **60 针 FPC 连接器**连接至驱动板。套件预先组装了 3D 打印外壳、3000mAh 电池、天线和 USB-C 线缆，并**预烧录了 SenseCraft Seeedash 固件**，因此开箱即可设计和部署自定义界面，无需编写代码。
+**7.09 英寸高分辨率彩色电子纸 DIY 套件**是一款完整的即用型电子纸开发套件，基于 **XIAO ePaper 显示驱动板 EE02（ESP32-S3 Plus）**和一块 **7.09 英寸 Spectra™ 6 六色电子纸显示屏**，分辨率为 1200×1600，像素密度为 282 PPI。显示屏通过 **60 针 FPC 连接器**连接至驱动板。套件出厂时已组装好 3D 打印外壳、3000mAh 电池、天线和 USB-C 线缆，并**预烧录了 SenseCraft Seeedash 固件**，因此无需编写代码，开箱即可开始设计和部署自定义界面。
 无论您是要制作智能家居仪表盘、数码相框、天气显示屏、桌面信息面板还是物联网状态屏，该套件都能为您提供易于设置且可完全自定义的高分辨率、低功耗彩色电子纸解决方案。
 
 ### 套件内容
@@ -41,7 +39,7 @@ url: https://wiki.seeedstudio.com/cn/getting_started_with_7inch09_high_resolutio
 <div class="table-center">
 <table align="center">
     <tr>
-        <th>XIAO 电子纸显示驱动板 EE02</th>
+        <th>XIAO ePaper 显示驱动板 EE02</th>
         <th>7.09 英寸 Spectra™ 6 六色电子纸显示屏</th>
     </tr>
     <tr>
@@ -53,13 +51,11 @@ url: https://wiki.seeedstudio.com/cn/getting_started_with_7inch09_high_resolutio
     </div>
     </td>
     <td><div align="center"><img width ={300} src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/02_panel.png"/></div>
-    <!-- 待办：7.09 英寸 Spectra 6 显示屏在 Seeed Bazaar 上架后，替换为其产品链接
     <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="https://www.seeedstudio.com/13-3inch-Six-Color-eInk-ePaper-Display-with-1200x1600-Pixels-p-6569.html" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/7-09-spectratm-6-E-Ink-p-7073.html" target="_blank">
                 <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
         </a>
     </div>
-    -->
     </td>
     </tr>
  </table>
@@ -67,25 +63,25 @@ url: https://wiki.seeedstudio.com/cn/getting_started_with_7inch09_high_resolutio
 
 ### 特性
 
-- **7.09 英寸 Spectra™ 6 六色显示屏：**分辨率为 1200×1600，像素密度为 282 PPI，支持黑、白、红、黄、蓝、绿六种颜色，在高分辨率电子纸屏幕上呈现鲜艳色彩。
+- **7.09 英寸 Spectra™ 6 六色显示屏：**分辨率为 1200×1600，像素密度为 282 PPI，支持黑、白、红、黄、蓝、绿六种颜色，在高分辨率电子纸屏幕上呈现鲜艳的彩色画面。
 - **搭载 XIAO ESP32-S3 Plus（EE02）：**具备强大的处理能力，支持 Wi-Fi 802.11 b/g/n 和蓝牙 5.0（LE）连接，配备 16MB 闪存和 8MB 八线 PSRAM。
-- **预烧录 SenseCraft Seeedash 固件：**开箱即用，接通电源即可开始设计界面，无需烧录固件。
+- **预烧录 SenseCraft Seeedash 固件：**出厂即可使用，接通电源后即可开始设计界面，无需烧录固件。
 - **电池供电并配有开关：**内置 3000mAh 锂聚合物电池和电源开关，便于便携式低功耗运行。
-- **灵活的安装方式：**配备背部悬挂结构以及横向和纵向安装接口，可根据不同空间和显示需求灵活摆放和安装。
+- **灵活的安装方式：**配备背部悬挂结构以及横向和纵向安装接口，可根据不同空间和显示需求灵活放置和安装。
 
 ### 规格
 
-| 参数 | 描述 |
+| 参数 | 说明 |
 | :--- | :--- |
 | **MCU** | XIAO ESP32-S3 Plus（板载于 EE02 驱动板） |
 | **显示屏** | 7.09 英寸 Spectra™ 6 六色电子纸 |
 | **分辨率** | 1200 × 1600（282 PPI） |
 | **显示颜色** | 黑、白、红、黄、蓝、绿 |
-| **电子纸连接器** | FPC 60 针，间距 0.5mm |
+| **电子纸连接器** | 60 针 FPC，间距 0.5mm |
 | **闪存 / PSRAM** | 16MB 闪存 / 8MB 八线 PSRAM |
 | **电池** | 3000mAh 可充电锂聚合物电池（JST 2.0mm），带电源开关 |
 | **连接方式** | Wi-Fi 802.11 b/g/n、蓝牙 5.0（LE） |
-| **电源** | 通过 USB Type-C 供电 5V / 3.7V 锂聚合物电池 |
+| **供电方式** | 通过 USB Type-C 提供 5V 电源 / 3.7V 锂聚合物电池 |
 | **接口** | USB Type-C、电子纸 FPC 连接器 |
 | **尺寸** | 172mm x 122mm x 15mm |
 | **工作温度** | 0°C 至 50°C |
@@ -122,41 +118,41 @@ url: https://wiki.seeedstudio.com/cn/getting_started_with_7inch09_high_resolutio
 - **FPC 排线**：连接显示屏和驱动板。金属触点必须朝向正确的一侧，插入后必须将锁扣推回原位。
 
 :::tip
-显示屏的 FPC 排线较为脆弱。请勿通过拉拽排线将显示屏从驱动板上移开，也不要在锁扣完全闭合前通电，否则屏幕将无法显示内容。
+显示屏的 FPC 排线较为脆弱。请勿通过拉扯排线将显示屏从驱动板上移开，也不要在锁扣完全闭合之前通电，否则屏幕将无法显示内容。
 :::
 
 ## SenseCraft Seeedash 入门指南
 
-本节将指导您把 7.09 英寸高分辨率彩色电子纸 DIY 套件连接到 SenseCraft Seeedash 平台，以便轻松无线更新屏幕内容。
+本节将指导您将 7.09 英寸高分辨率彩色电子纸 DIY 套件连接至 SenseCraft Seeedash 平台，以便轻松无线更新屏幕内容。
 
 ### 准备工作
 
 开始之前，请确保您已准备好以下内容：
 
-- 用于登录 SenseCraft Seeedash 平台的 Seeed Studio 账户（如果没有，请[在此注册](https://sensecraft.seeed.cc/hmi)）
+- 用于登录 SenseCraft Seeedash 平台的 Seeed Studio 账户（如果没有账户，请[在此注册](https://sensecraft.seeed.cc/hmi)）
 - 2.4GHz Wi-Fi 网络（不支持 5GHz）
 
 ### 设备安装
 
 **步骤 1. 连接 USB 线缆**
-使用 USB Type-C 线缆将套件连接到计算机或 USB 电源适配器。
+使用 USB Type-C 线缆将套件连接至计算机或 USB 电源适配器。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/06_usb_power.gif" style={{width:400, height:'auto'}}/></div>
 
 **步骤 2. 打开电池开关**
 将电池开关拨至开启位置，为套件通电。电源 LED 指示灯将亮起绿灯，屏幕将刷新并显示欢迎画面。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/07_power_on.png" style={{width:300,height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/07_power_on.webp" style={{width:300,height:'auto'}}/></div>
 
 **步骤 3. 进入网络配置模式**
 显示欢迎画面后，屏幕将自动刷新并显示网络配置界面。这表示设备已准备好连接 Wi-Fi。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/08_net_config.png" style={{width:300,height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/08_net_config.webp" style={{width:300,height:'auto'}}/></div>
 
 ### 网络配置
 
 **步骤 4. 通过手机配置 Wi-Fi**
-使用手机扫描屏幕上显示的二维码（或连接所示热点）。按照手机上的提示输入本地 Wi-Fi 的 SSID 和密码，将套件连接到互联网。
+使用手机扫描屏幕上显示的二维码（或连接所示热点）。按照手机上的提示输入本地 Wi-Fi 的 SSID 和密码，将套件连接至互联网。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/Step_4.png" style={{width:600,height:'auto'}}/></div>
 
@@ -168,7 +164,7 @@ url: https://wiki.seeedstudio.com/cn/getting_started_with_7inch09_high_resolutio
 ### 平台绑定与更新
 
 **步骤 6. 在 SenseCraft Seeedash 上绑定设备**
-访问 [SenseCraft Seeedash 平台](https://sensecraft.seeed.cc/hmi/device)并登录账户。进入设备管理部分，选择 "New Device"。输入电子墨水屏上显示的配对码，将设备绑定到您的账户。
+访问 [SenseCraft Seeedash 平台](https://sensecraft.seeed.cc/hmi/device)并登录账户。进入设备管理部分，选择 "New Device"。输入电子墨水屏上显示的配对码，将设备绑定至您的账户。
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/9.png" style={{width:800, height:'auto'}}/></div>
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/8.png" style={{width:500, height:'auto'}}/></div>
@@ -185,14 +181,14 @@ url: https://wiki.seeedstudio.com/cn/getting_started_with_7inch09_high_resolutio
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/14_apply.png" style={{width:800, height:'auto'}}/></div>
 
 **步骤 9. 在设备上验证**
-刷新完成后，按下 **KEY1** 强制刷新当前页面。如果界面包含多个页面，使用 **KEY2** 切换到下一页，使用 **KEY3** 切换到上一页。
+刷新完成后，按下 **KEY1** 强制刷新当前页面。如果界面包含多个页面，请使用 **KEY2** 切换到下一页，使用 **KEY3** 切换到上一页。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/15_result.png" style={{width:300, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/15_result.webp" style={{width:300, height:'auto'}}/></div>
 
 ## Arduino 入门
 
 :::tip
-套件出厂时已安装 SenseCraft Seeedash 固件。烧录 Arduino 程序会**覆盖**该固件。如果之后想恢复使用 Seeedash，请在重新开始设计前从平台重新烧录 Seeedash 固件。
+套件出厂时预装了 SenseCraft Seeedash 固件。烧录 Arduino 程序会**覆盖**该固件。如果之后想重新使用 Seeedash，请在重新开始设计之前，通过平台重新烧录 Seeedash 固件。
 :::
 
 ### 安装 Seeed GFX2 库
@@ -235,7 +231,7 @@ File → Examples → Seeed_GFX2 → ePaper Displays → Expansion Board Series 
 
 **问题 1：通电后屏幕不刷新。**
 *   检查电池开关是否已拨至**开启**位置。
-*   确保 USB Type-C 线缆提供足够的电力，或电池电量充足。
+*   确保 USB Type-C 线缆能够提供足够的电力，或电池电量充足。
 *   按下复位按钮重启开发板，然后稍等片刻。
 *   确保已在 Arduino IDE 的 Tools 菜单中启用 PSRAM。
 
@@ -255,13 +251,13 @@ File → Examples → Seeed_GFX2 → ePaper Displays → Expansion Board Series 
 
 ## 资源
 - **[PDF]** [Seeed Studio XIAO ePaper Display EE02 原理图](https://files.seeedstudio.com/wiki/Epaper/EE02/XIAO_ePaper_Display_Board_EE02_V1.11_261116.pdf.pdf)
-- **[ZIP]** [Seeed Studio XIAO ePaper Display EE02 电路板组件及原理图](https://files.seeedstudio.com/wiki/Epaper/EE02/XIAO_ePaper_Display_Board_EE02_V1.11_SCH&PCB_261116.zip)
+- **[ZIP]** [Seeed Studio XIAO ePaper Display EE02 PCBA 和原理图](https://files.seeedstudio.com/wiki/Epaper/EE02/XIAO_ePaper_Display_Board_EE02_V1.11_SCH&PCB_261116.zip)
 - **[STP]** [外壳 3D 模型](https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/res/XIAO_ePaper_Diy_Kit_EE02_for_7.09%27%27_Spectra_6_E-Ink_asm.stp)
 
 
 ## 技术支持与产品讨论
 
-感谢您选择我们的产品！我们致力于为您提供各种支持，确保您尽可能顺畅地使用我们的产品。我们提供多个沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们致力于为您提供各种支持，确保您尽可能顺畅地使用我们的产品。我们提供多种沟通渠道，以满足不同的偏好和需求。
 
 <div class="table-center">
   <div class="button_tech_support_container">

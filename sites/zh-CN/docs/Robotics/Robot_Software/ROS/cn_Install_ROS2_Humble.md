@@ -111,6 +111,8 @@ sudo apt install ros-humble-desktop -y
 
 为了验证 ROS2 是否已成功安装，我们可以在设备中创建两个新终端并分别运行以下命令。
 
+如未配置自动加载 ROS 2 Humble 环境，请先在两个 Bash 终端中分别运行 `source /opt/ros/humble/setup.bash`，再启动节点。
+
 ```bash
 # terminal1
 ros2 run demo_nodes_cpp talker

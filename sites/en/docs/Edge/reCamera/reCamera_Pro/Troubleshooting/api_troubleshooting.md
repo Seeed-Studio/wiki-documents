@@ -10,7 +10,7 @@ slug: /recamera_pro_api_faq
 sku: 10003420
 sidebar_position: 3
 last_update:
-  date: 09/21/2026
+  date: 12/25/2026
   author: Sizhao zhou
 url: https://wiki.seeedstudio.com/recamera_pro_api_faq/
 createdAt: '2026-07-15'
@@ -65,11 +65,51 @@ After enabling HTTPS, use `https://<DEVICE_IP>` for all subsequent access.
 
 ### Why do some paths start with /api/v1/ and others with /cgi-bin/?
 
-Most endpoints require the CGI base path `/cgi-bin/entry.cgi`. Serial port and file endpoints are direct paths that bypass the CGI layer and are accessed at `/api/v1/...`.
+Most endpoints require the CGI base path `/cgi-bin/entry.cgi`. Serial port (`/api/v1/device/serial-port`), basic file (`/api/v1/file`), and storage relay (`/storage/relay/...`) endpoints are direct paths that bypass the CGI layer.
 
 ### Why does an endpoint return 404?
 
 The current firmware version may not implement that endpoint, or the path may be constructed incorrectly. Verify whether the path needs `/cgi-bin/entry.cgi` and check the firmware version.
+
+## Storage and Capture
+
+### My /storage/relay/... URL stopped working, why?
+
+Relay directories are temporary and expire after inactivity (default 300 seconds). Request `RELAY` again via `POST /record/storage/control` to refresh the timeout, and check `iRelayTimeoutRemain` in `dRelayStatus`. The slot must be in `CONFIGURED` state or higher.
+
+### Capture start returned success but the file is missing, what should I check?
+
+Capture is asynchronous. Poll `GET /record/capture/status` and watch `dLastCapture.sStatus` (`PENDING` → `WRITING` → `COMPLETED`). Make sure `sOutput` is an absolute path under `/mnt` and the storage slot is `READY`.
+
+### Firmware update returns code 10003, what should I do?
+
+A firmware download is already in progress. Check `GET /system/firmware-download-progress`, wait for it to finish, or cancel it with `POST /system/firmware-download-cancel`.
+
+## Exporting Logs
+
+### How to export logs for support
+
+If the steps above do not resolve the issue, collect the device logs and send them to technical support:
+
+1. Make sure SSH is enabled on the device (Web UI connection settings, or `POST /system/ssh` with `{"bRunning": true}`), then pack the logs on the device:
+
+```bash
+ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
+```
+
+2. Pull the archive back to your computer:
+
+```bash
+scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
+```
+
+3. Record the firmware version and device model:
+
+```bash
+curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
+```
+
+Send the log archive, a problem description (what you did / what happened / what you expected), and the hardware model and firmware version to **techsupport@seeed.io**. See [Collect Logs for Support](/recamera_pro_collect_logs/) for more ways to gather logs, including the Web UI System Log download.
 
 For the full list of response status codes, see [API Error Codes](/recamera_pro_api_error_codes/). For general API usage, start with the [API Introduction](/recamera_pro_api_introduction/).
 

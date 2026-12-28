@@ -1,5 +1,5 @@
 ---
-description: 24GHz mmWave Sleep Breathing Monitoring
+description: "MR24BSD1 24 GHz Doppler mmWave UART radar sensor module for non-contact human sleep breathing and sleep-quality monitoring."
 title: 24GHz mmWave Sleep Breathing Monitoring
 keywords:
   - mmWave_radar_sensor

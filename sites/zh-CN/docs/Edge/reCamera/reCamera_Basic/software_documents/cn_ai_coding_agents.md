@@ -13,10 +13,10 @@ image: https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp
 slug: /recamera_2002_development_cpp_skill
 sidebar_position: 6
 last_update:
-  date: '2026-12-04'
+  date: '2026-12-22'
   author: Go
 createdAt: '2026-11-20'
-updatedAt: '2026-12-04'
+updatedAt: '2026-12-22'
 url: https://wiki.seeedstudio.com/cn/recamera_2002_development_cpp_skill/
 ---
 
@@ -33,7 +33,7 @@ import AgentSkillsInstaller from '@site/src/components/recamera/agentSkills';
 该技能由配置驱动：`demo.json` 描述演示程序的功能，每个阶段对应一条命令，且必须先通过离线阶段，才能使用设备。
 
 :::note
-此技能适用于**搭载 SG200X SoC 的 reCamera 2002**（操作系统版本 >= 0.2.4），**不适用于** reCamera Pro / RV1126B / RKNN。对于 reCamera Pro，请使用 [reCamera Pro 技能](/cn/recamera_pro_development_cpp_skill/)。
+此技能适用于**搭载 SG200X SoC 的 reCamera 2002**（操作系统版本 >= 0.2.4），**不适用于** reCamera Pro / RV1126B / RKNN。对于 reCamera Pro，请使用 [reCamera Pro Python SDK Skill](/cn/recamera_pro_python_sdk_skill/)。
 :::
 
 ## 技能功能
@@ -157,13 +157,13 @@ python3 scripts/launch_demo.py --demo-dir ~/reCamera_demo/my_live --host <device
 - [reCamera 2002 C++ 开发工具包仓库](https://github.com/Seeed-Projects/recamera-2002-cpp-dev)
 - [使用 C/C++ 在 reCamera 上开发](https://wiki.seeedstudio.com/cn/recamera_develop_with_c_cpp/)
 - [reCamera 2002 硬件规格](https://wiki.seeedstudio.com/cn/recamera_2002_series_hardware_and_specs/)
-- [reCamera Pro 开发技能](https://wiki.seeedstudio.com/cn/recamera_pro_development_cpp_skill/)
+- [reCamera Pro Python SDK Skill](https://wiki.seeedstudio.com/cn/recamera_pro_python_sdk_skill/)
 
 ## 常见问题
 
 ### 我可以在 reCamera Pro 上使用此技能吗？
 
-不可以。此技能仅适用于 **reCamera 2002（SG200X）**。对于 reCamera Pro（RV1126B / RKNN），请使用 [reCamera Pro 开发技能](/cn/recamera_pro_development_cpp_skill/)。
+不可以。此技能仅适用于 **reCamera 2002（SG200X）**。对于 reCamera Pro（RV1126B / RKNN），请使用 [reCamera Pro Python SDK Skill](/cn/recamera_pro_python_sdk_skill/)。
 
 ### 如何导出日志以排查故障？
 

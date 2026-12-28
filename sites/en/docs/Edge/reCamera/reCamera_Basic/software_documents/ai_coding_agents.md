@@ -13,10 +13,10 @@ image: https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp
 slug: /recamera_2002_development_cpp_skill
 sidebar_position: 6
 last_update:
-  date: '2026-12-04'
+  date: '2026-12-22'
   author: Go
 createdAt: '2026-11-20'
-updatedAt: '2026-12-09'
+updatedAt: '2026-12-22'
 url: https://wiki.seeedstudio.com/recamera_2002_development_cpp_skill/
 ---
 
@@ -33,7 +33,7 @@ The [reCamera 2002 C++ Dev Toolkit](https://github.com/Seeed-Projects/recamera-2
 The skill is configuration-driven: `demo.json` describes what the demo should do, every stage is a command, and offline stages must pass before a device is involved.
 
 :::note
-This skill targets **reCamera 2002 with the SG200X SoC** (OS >= 0.2.4). It is **not** for reCamera Pro / RV1126B / RKNN. For reCamera Pro, use the [reCamera Pro skill](/recamera_pro_development_cpp_skill/).
+This skill targets **reCamera 2002 with the SG200X SoC** (OS >= 0.2.4). It is **not** for reCamera Pro / RV1126B / RKNN. For reCamera Pro, use the [reCamera Pro Python SDK Skill](/recamera_pro_python_sdk_skill/).
 :::
 
 ## What the skill can do
@@ -157,13 +157,13 @@ By default, the skill builds and inspects artifacts locally. File transfer, serv
 - [reCamera 2002 C++ Dev Toolkit repository](https://github.com/Seeed-Projects/recamera-2002-cpp-dev)
 - [Develop on reCamera with C/C++](https://wiki.seeedstudio.com/recamera_develop_with_c_cpp/)
 - [reCamera 2002 hardware specifications](https://wiki.seeedstudio.com/recamera_2002_series_hardware_and_specs/)
-- [reCamera Pro Development Skill](https://wiki.seeedstudio.com/recamera_pro_development_cpp_skill/)
+- [reCamera Pro Python SDK Skill](https://wiki.seeedstudio.com/recamera_pro_python_sdk_skill/)
 
 ## Q&A
 
 ### Can I use this skill with reCamera Pro?
 
-No. This skill targets **reCamera 2002 (SG200X)** only. For reCamera Pro (RV1126B / RKNN), use the [reCamera Pro Development Skill](/recamera_pro_development_cpp_skill/).
+No. This skill targets **reCamera 2002 (SG200X)** only. For reCamera Pro (RV1126B / RKNN), use the [reCamera Pro Python SDK Skill](/recamera_pro_python_sdk_skill/).
 
 ### How do I export logs for troubleshooting?
 

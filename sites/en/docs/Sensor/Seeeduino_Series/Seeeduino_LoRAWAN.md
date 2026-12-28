@@ -1,5 +1,5 @@
 ---
-description: Seeeduino LoRaWAN
+description: "Seeeduino LoRaWAN ATSAMD21G18 + RHF76-052AM dual-band (434/868/915 MHz) LoRaWAN board with 4 onboard Grove ports, Li-Po charger, and optional GPS."
 title: Seeeduino LoRaWAN
 keywords:
   - Seeeduino

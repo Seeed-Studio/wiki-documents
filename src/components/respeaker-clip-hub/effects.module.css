@@ -1,0 +1,640 @@
+/* =====================================================================
+   reSpeaker Clip Hub — v3 Airy Precision Liquid Glass
+   ===================================================================== */
+
+/* ----- Full-page WebGL background (viewport-locked) ----- */
+.backgroundTrack {
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+.background {
+  background:
+    radial-gradient(50% 56% at 78% 18%, rgba(193, 238, 118, 0.095), transparent 70%),
+    radial-gradient(46% 52% at 12% 30%, rgba(111, 168, 255, 0.11), transparent 72%),
+    radial-gradient(66% 48% at 50% 108%, rgba(76, 118, 196, 0.1), transparent 70%),
+    #05080c;
+  height: 100vh;
+  overflow: hidden;
+  position: sticky;
+  top: 0;
+  width: 100%;
+}
+
+.background > div {
+  height: 100%;
+  width: 100%;
+}
+
+/* Soft edge vignette keeps visual weight centered and calm. */
+.background::after {
+  background: radial-gradient(96% 88% at 50% 38%, transparent 44%, rgba(5, 8, 12, 0.56) 100%);
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* Gently calms background brightness as the reader scrolls into dense content. */
+.background::before {
+  background: #05080c;
+  content: '';
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+@supports (animation-timeline: scroll()) {
+  .background::before {
+    animation: clip-bg-dim linear both;
+    animation-range: 0 110vh;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes clip-bg-dim {
+  to {
+    opacity: 0.3;
+  }
+}
+
+/* ----- Crystal-clear Liquid Glass surface ----- */
+.glass {
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  backdrop-filter: blur(28px) saturate(185%);
+  background:
+    linear-gradient(
+      152deg,
+      rgba(255, 255, 255, 0.082) 0%,
+      rgba(255, 255, 255, 0.022) 34%,
+      rgba(255, 255, 255, 0.008) 66%,
+      rgba(255, 255, 255, 0.038) 100%
+    ),
+    rgba(9, 14, 21, 0.34);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -18px 36px -28px rgba(152, 206, 255, 0.14),
+    0 24px 54px -32px rgba(0, 0, 0, 0.82);
+  isolation: isolate;
+  position: relative;
+}
+
+/* Feather-thin refractive rim: clean white entry light, whisper green exit edge. */
+.glass::before {
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.09) 20%,
+    rgba(255, 255, 255, 0.025) 52%,
+    rgba(255, 255, 255, 0.05) 80%,
+    rgba(193, 238, 118, 0.24) 100%
+  );
+  border-radius: inherit;
+  content: '';
+  inset: 0;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  padding: 1px;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* Subtle pointer caustic highlight (--gx / --gy delegated from hub root). */
+.glass::after {
+  background: radial-gradient(
+    340px circle at var(--gx, 50%) var(--gy, -40%),
+    rgba(255, 255, 255, 0.075),
+    transparent 62%
+  );
+  border-radius: inherit;
+  content: '';
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 320ms ease;
+}
+
+.glass:hover::after {
+  opacity: 1;
+}
+
+/* ----- Aceternity 3D Card Effect (restrained precision tilt) ----- */
+.tiltCard {
+  transform: perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms ease;
+  will-change: transform;
+}
+
+.tiltCard:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 32px 64px -30px rgba(0, 0, 0, 0.88),
+    0 0 40px -20px rgba(193, 238, 118, 0.28);
+}
+
+/* ----- Aceternity Hover Border Gradient on an airy glass pill ----- */
+.gradientButton {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.72);
+  color: #f4f8fc;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  isolation: isolate;
+  justify-content: center;
+  overflow: hidden;
+  padding: 1px;
+  position: relative;
+  text-decoration: none;
+  transition:
+    transform 200ms ease,
+    box-shadow 260ms ease;
+}
+
+.borderLight {
+  animation: clip-border-orbit 4.4s linear infinite;
+  background: conic-gradient(
+    from 0deg,
+    transparent 38%,
+    rgba(111, 168, 255, 0.85) 56%,
+    #c1ee76 68%,
+    rgba(240, 250, 255, 0.95) 76%,
+    transparent 88%
+  );
+  height: 600%;
+  left: -50%;
+  pointer-events: none;
+  position: absolute;
+  top: -250%;
+  width: 200%;
+  z-index: -1;
+}
+
+.gradientSecondary .borderLight {
+  opacity: 0.42;
+}
+
+.gradientButton:hover .borderLight,
+.gradientButton:focus-visible .borderLight {
+  animation-duration: 2s;
+  opacity: 1;
+}
+
+.buttonContent {
+  align-items: center;
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -8px 16px -12px rgba(0, 0, 0, 0.65);
+  display: inline-flex;
+  gap: 0.52rem;
+  justify-content: center;
+  min-height: 2.85rem;
+  padding: 0.68rem 1.38rem;
+  transition: background 220ms ease;
+  width: 100%;
+}
+
+.gradientPrimary .buttonContent {
+  background:
+    linear-gradient(180deg, rgba(193, 238, 118, 0.22) 0%, rgba(193, 238, 118, 0.05) 100%),
+    linear-gradient(180deg, #162219 0%, #0a110c 100%);
+  color: #f4ffe2;
+}
+
+.gradientSecondary .buttonContent {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%),
+    linear-gradient(180deg, #131c26 0%, #0a1017 100%);
+  color: #e4ecf4;
+}
+
+.gradientButton:hover {
+  box-shadow:
+    0 16px 36px -16px rgba(0, 0, 0, 0.8),
+    0 0 28px -8px rgba(193, 238, 118, 0.28);
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.gradientPrimary:hover .buttonContent {
+  background:
+    linear-gradient(180deg, rgba(193, 238, 118, 0.3) 0%, rgba(193, 238, 118, 0.09) 100%),
+    linear-gradient(180deg, #1a2a1d 0%, #0c150e 100%);
+}
+
+.gradientSecondary:hover .buttonContent {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 100%),
+    linear-gradient(180deg, #17212d 0%, #0b121a 100%);
+}
+
+.gradientButton:active {
+  transform: translateY(1px);
+}
+
+.gradientButton:focus-visible {
+  outline: 2px solid #c1ee76;
+  outline-offset: 3px;
+}
+
+@keyframes clip-border-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ----- Halo Tabs: Content-Hugging Liquid Glass Pill Rail + Gliding Thumb ----- */
+.haloTabs {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.haloRail {
+  border-radius: 999px;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 0.2rem;
+  justify-self: start;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.28rem;
+  scrollbar-width: none;
+  width: fit-content;
+}
+
+.haloRail::-webkit-scrollbar {
+  display: none;
+}
+
+.haloThumb,
+.segThumb {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+    inset 0 -6px 12px -8px rgba(193, 238, 118, 0.34),
+    0 6px 18px -8px rgba(0, 0, 0, 0.65);
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  transition:
+    transform 440ms cubic-bezier(0.34, 1.25, 0.64, 1),
+    width 440ms cubic-bezier(0.34, 1.25, 0.64, 1),
+    height 440ms cubic-bezier(0.34, 1.25, 0.64, 1),
+    opacity 180ms ease;
+  z-index: 0;
+}
+
+.haloThumb::after {
+  background: linear-gradient(90deg, transparent, #c1ee76 30%, #e9ffc4 50%, #c1ee76 70%, transparent);
+  border-radius: 2px;
+  bottom: 2px;
+  box-shadow: 0 0 10px rgba(193, 238, 118, 0.85);
+  content: '';
+  height: 2px;
+  left: 22%;
+  position: absolute;
+  right: 22%;
+}
+
+.haloTab,
+.segItem {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  color: var(--clip-muted, #94a7bc);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 560;
+  justify-content: center;
+  position: relative;
+  transition: color 200ms ease;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.haloTab {
+  flex: 0 0 auto;
+  font-size: 0.93rem;
+  gap: 0.5rem;
+  min-height: 2.6rem;
+  padding: 0.48rem 1.2rem;
+}
+
+.haloTab:hover,
+.segItem:hover {
+  color: #edf3f9;
+}
+
+.haloTab[data-active='true'],
+.segItem[aria-pressed='true'] {
+  color: #ffffff;
+}
+
+.haloTab:focus-visible,
+.segItem:focus-visible {
+  outline: 2px solid #c1ee76;
+  outline-offset: -2px;
+}
+
+.haloTabIcon {
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 0.95rem;
+  justify-content: center;
+  opacity: 0.78;
+  transition: opacity 200ms ease;
+}
+
+.haloTabIcon > svg {
+  flex: 0 0 auto;
+}
+
+/* Keep official brand colours on agent icons: distinguish the active tab with
+   opacity only instead of recolouring the mark to the site accent green. */
+.haloTab[data-active='true'] .haloTabIcon {
+  opacity: 1;
+}
+
+.haloPanel {
+  animation: clip-panel-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  min-width: 0;
+}
+
+@keyframes clip-panel-in {
+  from {
+    filter: blur(5px);
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    filter: blur(0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ----- Segmented control ----- */
+.segmented {
+  border-radius: 999px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.12rem;
+  justify-content: center;
+  padding: 0.24rem;
+}
+
+.segItem {
+  font-size: 0.88rem;
+  min-height: 2.2rem;
+  padding: 0.36rem 0.92rem;
+}
+
+.segmented[data-size='sm'] {
+  padding: 0.2rem;
+}
+
+.segmented[data-size='sm'] .segItem {
+  font-size: 0.875rem;
+  min-height: 2rem;
+  padding: 0.28rem 0.82rem;
+}
+
+/* ----- Magic UI Terminal on crystal dark glass ----- */
+.terminal {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.01) 30%, transparent 100%),
+    rgba(5, 9, 14, 0.62);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 21.5rem;
+  overflow: hidden;
+}
+
+.terminalBar {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+  padding: 0.68rem 1rem;
+}
+
+.terminalDots {
+  display: inline-flex;
+  gap: 0.42rem;
+}
+
+.terminalDots span {
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  display: inline-block;
+  height: 0.64rem;
+  width: 0.64rem;
+}
+
+.terminalDots span:nth-child(1) {
+  background: #ef6b6b;
+}
+
+.terminalDots span:nth-child(2) {
+  background: #e5b567;
+}
+
+.terminalDots span:nth-child(3) {
+  background: #7ec67b;
+}
+
+.terminalTitle {
+  align-items: center;
+  color: var(--clip-muted, #94a7bc);
+  display: inline-flex;
+  font-family: var(--clip-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  gap: 0.5rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.terminalBadge {
+  background: rgba(193, 238, 118, 0.1);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(193, 238, 118, 0.28);
+  color: #c1ee76;
+  font-family: var(--ifm-font-family-base);
+  font-size: 0.875rem;
+  font-weight: 560;
+  padding: 0.08rem 0.58rem;
+}
+
+.terminalReplay {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  color: var(--clip-muted, #94a7bc);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.875rem;
+  gap: 0.35rem;
+  padding: 0.24rem 0.68rem;
+  transition: color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.terminalReplay:hover {
+  background: rgba(193, 238, 118, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(193, 238, 118, 0.42);
+  color: #c1ee76;
+}
+
+.terminalReplay:focus-visible {
+  outline: 2px solid #c1ee76;
+  outline-offset: 2px;
+}
+
+.terminalBody {
+  color: #dce7f3;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  font-family: var(--clip-mono, ui-monospace, monospace);
+  font-size: 0.89rem;
+  gap: 0.46rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  padding: 1.15rem 1.25rem 1.35rem;
+}
+
+.termLine {
+  align-items: flex-start;
+  animation: clip-term-in 220ms ease-out backwards;
+  display: flex;
+  gap: 0.55rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.termLine[data-kind='cmd'] {
+  color: #f4f8fc;
+  font-weight: 600;
+}
+
+.termLine[data-kind='agent'] {
+  color: #a9d1ff;
+}
+
+.termLine[data-kind='meta'] {
+  color: #7f95ad;
+}
+
+.termLine[data-kind='ok'] {
+  color: #c1ee76;
+}
+
+.termPrompt,
+.termOkMark {
+  color: #c1ee76;
+  flex: 0 0 auto;
+  user-select: none;
+}
+
+.termOkMark {
+  font-weight: 700;
+}
+
+.termAgentMark {
+  color: #7bb8ff;
+  flex: 0 0 auto;
+  user-select: none;
+}
+
+.termCursor {
+  animation: clip-blink 1s steps(1) infinite;
+  background: #c1ee76;
+  box-shadow: 0 0 10px rgba(193, 238, 118, 0.7);
+  display: inline-block;
+  height: 1.05em;
+  margin-left: 0.15rem;
+  vertical-align: -0.16em;
+  width: 0.5rem;
+}
+
+@keyframes clip-term-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes clip-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ----- Comfort & accessibility ----- */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: #0d141c;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .borderLight,
+  .termLine,
+  .termCursor,
+  .haloPanel {
+    animation: none;
+  }
+
+  .tiltCard {
+    transform: none;
+    transition: none;
+  }
+
+  .gradientButton,
+  .haloThumb,
+  .segThumb {
+    transition: none;
+  }
+}
+
+@media (hover: none) {
+  .tiltCard {
+    transform: none;
+  }
+}

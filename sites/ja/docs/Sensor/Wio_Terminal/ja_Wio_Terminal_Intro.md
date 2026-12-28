@@ -1,15 +1,15 @@
 ---
-description: Wio Terminal ガイド
+description: "Wio Terminalは、ATSAMD51P19（120 MHz Cortex-M4F）とRTL8720DN（2.4G/5G Wi-FiおよびBLE 5.0）を搭載したオールインワンの携帯型開発キットです。2.4インチ320x240 LCD、IMU、マイク、ブザー、microSD、2つのGroveポートを備えています。"
 title: Wio Terminal ガイド
 keywords:
   - Grove
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Wio_Terminal_Intro
 last_update:
-  date: 05/15/2025
+  date: 08/6/2024
   author: Frank
 createdAt: '2023-07-20'
-updatedAt: '2025-09-17'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/ja/Wio_Terminal_Intro/
 ---
 

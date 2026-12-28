@@ -1,5 +1,5 @@
 ---
-description: Getting Started with XIAO ePaper Display Board(ESP32-S3) - EE04
+description: "XIAO ePaper Display Board EE04 powered by XIAO ESP32-S3 Plus supporting both 24-pin and 50-pin FPC ePaper panels with Li-Po battery charging and 3 user buttons."
 title: Getting Started with EE04
 keywords:
   - epaper

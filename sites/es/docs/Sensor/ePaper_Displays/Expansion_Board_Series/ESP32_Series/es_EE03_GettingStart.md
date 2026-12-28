@@ -1,10 +1,10 @@
 ---
-description: Primeros pasos con la placa controladora EE03 de tinta electrónica de 10,3 pulgadas
+description: "Placa de pantalla ePaper XIAO EE03 con XIAO ESP32-S3 Plus para controlar pantallas ePaper monocromáticas de 10,3 pulgadas, con circuito integrado de carga Li-Po y 3 botones de usuario."
 title: Primeros pasos con EE03
 keywords:
-  - E-ink
-  - Driver Board
-  - 10.3 inch
+  - Tinta electrónica
+  - Placa controladora
+  - 10,3 pulgadas
   - ESP32
   - SenseCraft Seeedash
 image: https://files.seeedstudio.com/wiki/Epaper/EE03/3-XIAO-ePaper-Display-Board-EE03-kit.webp

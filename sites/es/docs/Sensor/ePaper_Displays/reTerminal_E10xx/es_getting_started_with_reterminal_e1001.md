@@ -1,5 +1,5 @@
 ---
-description: Este artículo te guiará para comenzar rápidamente con reTerminal E1001.
+description: "Terminal ePaper monocromático reTerminal E1001 de 7,5 pulgadas y 800x480, equipado con ESP32-S3 (8 MB de OPI PSRAM), batería de 2000 mAh, sensor SHT4x, zumbador, micrófono, microSD y compatibilidad con Seeedash/ESPHome/Arduino."
 title: Primeros pasos con reTerminal E1001
 image: https://files.seeedstudio.com/wiki/reterminal_e10xx/img/132.webp
 slug: /getting_started_with_reterminal_e1001
@@ -9,7 +9,7 @@ last_update:
   date: 09/10/2026
   author: Luki
 createdAt: '2025-07-25'
-updatedAt: '2026-11-12'
+updatedAt: '2026-12-11'
 url: https://wiki.seeedstudio.com/es/getting_started_with_reterminal_e1001/
 ---
 import Tabs from '@theme/Tabs';

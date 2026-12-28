@@ -1,6 +1,6 @@
 ---
 title: Primeros pasos con XIAO STM32C5
-description: ''
+description: "Placa STMicroelectronics STM32C5A3CG Arm Cortex-M33 (144 MHz, 1 MB + 16 MB de memoria Flash, 256 KB de SRAM) con CAN FD dual (transceptor TCAN3403-Q1), IMU de 6 ejes y carga de batería."
 keywords:
   - xiao
   - stm32
@@ -13,7 +13,7 @@ last_update:
   date: 08/11/2026
   author: Zeller
 createdAt: '2026-08-07'
-updatedAt: '2026-10-19'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/es/xiao_stm32c5_getting_started/
 ---
 import Tabs from '@theme/Tabs';

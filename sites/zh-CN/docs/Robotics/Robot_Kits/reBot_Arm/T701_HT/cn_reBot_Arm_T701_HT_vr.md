@@ -13,7 +13,7 @@ keywords:
 slug: /rebot_t701_ht_vr
 aliases: ["/rebot_t701_ht_quest"]
 last_update:
-  date: 12/17/2026
+  date: 12/22/2026
   author: liujunjie
 ---
 
@@ -71,13 +71,45 @@ import TabItem from '@theme/TabItem';
 conda activate t701-ht
 ```
 
+### 检查连接
+
+选择 USB 或 WiFi，完成对应的检查后再启动串流界面。
+
+<Tabs defaultValue="usb" groupId="t701-vr-connection">
+<TabItem value="usb" label="USB 有线">
+
+Ubuntu 上如果尚未安装 ADB，先执行 `sudo apt install adb`。在头显上开启开发者模式和 USB 调试，用 USB 数据线连接电脑，然后运行以下命令。
+
+```bash
+adb devices
+```
+
+如果显示 `unauthorized`，在头显内允许 USB 调试，再次运行 `adb devices`。确认设备状态为 `device` 后再继续。
+
+</TabItem>
+<TabItem value="wifi" label="WiFi 无线">
+
+将头显与电脑连接到同一局域网。WiFi 模式无需 USB 数据线或 ADB。
+
+Ubuntu 上如果尚未安装 OpenSSL，先执行 `sudo apt install openssl`。然后查看电脑的局域网 IP 并检查 OpenSSL 版本。
+
+```bash
+hostname -I
+openssl version
+```
+
+记下电脑与头显所在局域网的 IP 地址，跳过 Docker、VPN 等虚拟网卡地址。
+
+</TabItem>
+</Tabs>
+
 </section>
 
 <section className="section-card">
 
 ## 启动串流
 
-在第一个终端运行串流界面：
+在同一终端启动串流界面。
 
 ```bash
 python Quest_controller_stream/quest_stream_tui.py
@@ -88,17 +120,7 @@ python Quest_controller_stream/quest_stream_tui.py
 <Tabs defaultValue="usb" groupId="t701-vr-connection">
 <TabItem value="usb" label="USB 有线">
 
-#### 连接与参数
-
-在头显上开启开发者模式，用 USB 数据线连接运行 SDK 的电脑，并在头显内允许 USB 调试。在另一终端检查：
-
-```bash
-adb devices
-```
-
-设备状态应为 `device`；如果显示 `unauthorized`，在头显内确认授权。Ubuntu 未安装 `adb` 时，先执行 `sudo apt install adb`。
-
-将串流界面设为：
+#### 串流参数
 
 | 设置 | 值 |
 | --- | --- |
@@ -130,20 +152,7 @@ python Quest_controller_stream/start_stream_server.py --http-host 0.0.0.0 --http
 </TabItem>
 <TabItem value="wifi" label="WiFi 无线">
 
-#### 连接与参数
-
-头显与运行 SDK 的电脑连接同一局域网。此方式不依赖 USB 数据线、ADB 或 USB 调试授权。
-
-在电脑终端查看局域网 IP 并检查 OpenSSL：
-
-```bash
-hostname -I
-openssl version
-```
-
-使用电脑在该局域网中的实际 IP，不要选择 Docker、VPN 等虚拟网卡地址。Ubuntu 未安装 OpenSSL 时，执行 `sudo apt install openssl`。
-
-将串流界面设为：
+#### 串流参数
 
 | 设置 | 值 |
 | --- | --- |
@@ -215,7 +224,9 @@ python Quest_controller_stream/start_stream_server.py --http-host 0.0.0.0 --http
 
 :::warning[启动前清空运动范围]
 
-停止 Verify 和其他占用 UDP 5005 的接收程序。收到左右手柄的有效数据后，程序无需选臂就会依次移动左臂和右臂。请提前固定机械臂、取下负载、清空运动范围和回零路径。全程看护，避开关节和夹爪夹点。
+先停止 Verify 和其他占用 UDP 5005 的接收程序。**程序收到首个可解析的手柄数据包就可能开始初始化，不等待两侧追踪都有效，也无需按下 Squeeze。** 正常启动时先移动左臂，再移动右臂。VR 初始姿态的 J7 电机目标为左侧 `+π/2`、右侧 `−π/2` rad。
+
+启动前固定机械臂、取下负载，清空运动范围和回零路径。即使初始化中途失败，退出时也可能对已初始化的手臂下发回零指令。全程看护，避开关节和夹爪夹点。
 
 :::
 
@@ -234,10 +245,10 @@ python t701_ht_vr_dual_cartesian_qp_control.py
 | 按住左 / 右手柄的 **Squeeze 握持键** | 对应侧机械臂跟随手柄位姿。 |
 | 松开 **Squeeze** | 保持当前位置。 |
 | 按住 Squeeze 时操作 **Trigger 扳机** | 控制对应侧夹爪开合。 |
-| 按手柄主按键（程序提示为 A 键） | 对应侧机械臂平滑复位到本次初始关节角。 |
-| 在控制终端按 `Ctrl+C` | 机械臂以 MIT 模式回零并停止，等待退出流程完成。 |
+| 按主按键（Quest 左 X、右 A，终端均提示 A） | 对应侧机械臂平滑复位到本次初始关节角。 |
+| 在控制终端按 `Ctrl+C` | 尝试以 MIT 模式将关节和已连接的夹爪回零，再请求制动。回零期间再次按 `Ctrl+C` 可中断回零并请求制动。 |
 
-控制程序退出后，在串流界面按 `Q` 停止服务并退出。
+当反馈持续刷新但关节或夹爪无法到位时，VR 回零没有固定超时。请核对各臂的回零结果和实际状态。控制程序退出后，在串流界面按 `Q` 停止服务并退出。
 
 </section>
 
@@ -251,8 +262,8 @@ python t701_ht_vr_dual_cartesian_qp_control.py
 | WiFi 网页打不开 | 确认头显与电脑处于同一局域网，使用 `https://电脑实际IP:8080`，按提示处理证书，并检查电脑允许 8080、8765 端口的连接。 |
 | WebSocket 在 Connecting / Reconnecting 间切换 | USB 使用 `ws://localhost:8765`，Force HTTPS 为 False；WiFi 使用 `wss://电脑实际IP:8765`。检查网页是否恢复了另一种连接方式的旧设置。 |
 | 无法监听 UDP 5005 | 停止 Verify、`udp_receiver_test.py` 或其他占用该端口的接收程序。 |
-| 启动后 10 秒内未收到双手柄有效数据 | 程序会在初始化机械臂前退出。确认两个手柄均可追踪，已点击 Start XR Stream，WebSocket 已连接，UDP 目标为 `127.0.0.1:5005`。 |
-| 某一侧停止跟随 | 该侧手柄数据超过 250 ms 未更新时，程序会停止跟随并请求保持当前位置。松开 Squeeze，确认追踪恢复后再按住。 |
+| 启动后 10 秒内未收到可解析的手柄数据包 | 程序在初始化机械臂前退出。检查 Start XR Stream、WebSocket 连接和 UDP 目标 `127.0.0.1:5005`。启动前另行确认双手柄均为 Tracking。 |
+| 某一侧停止跟随 | 跟随期间，程序发现数据包已超过 250 ms 或该侧位姿无效时，会请求保持当前位置。立即松开 Squeeze。若持续按住，追踪恢复后可能自动继续跟随。 |
 | 重置设置后连接方式变化 | Reset Defaults 或删除保存配置会恢复 WiFi / 8080。按所选标签重新设置模式和端口；切换模式不会自动恢复另一种方式的端口。 |
 
 </section>
@@ -261,7 +272,7 @@ python t701_ht_vr_dual_cartesian_qp_control.py
 
 ## 桌面界面（可选）
 
-桌面界面为 `Quest_controller_stream/quest_stream_ui.py`，需额外安装 `PyQt5`，使用独立的 `.quest_stream_ui.json` 配置。USB 和 WiFi 的协议与地址要求同上，需在桌面界面中单独设置。
+桌面界面 `Quest_controller_stream/quest_stream_ui.py` 使用 `requirements.txt` 已列出的 `PyQt5`，配置保存在独立的 `.quest_stream_ui.json` 中。USB 和 WiFi 的协议与地址要求同上，请在桌面界面中单独设置。
 
 </section>
 

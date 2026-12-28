@@ -1,8 +1,8 @@
 ---
-description: Introducción al uso del kit de sensor de detección de respiración y latidos cardíacos mmWave de 60GHz con XIAO ESP32C6 (MR60BHA2)
-title: Introducción al uso de MR60BHA2
+description: "Kit de sensor de respiración y latidos cardíacos mmWave FMCW de 60 GHz MR60BHA2, basado en XIAO ESP32-C6 (Wi-Fi 6/BLE/Zigbee/Thread), con sensor de luz BH1750 y LED RGB para Home Assistant."
+title: Primeros pasos con MR60BHA2
 keywords:
-  - mmwave
+  - mmWave
   - radar
   - MR60BHA2
 image: https://files.seeedstudio.com/wiki/mmwave-for-xiao/mr60/22-114993387-mr60bha2-60ghz-mmwave-45font.jpg
@@ -12,8 +12,8 @@ sidebar_position: 0
 last_update:
   date: 08/19/2024
   author: Spencer
-createdAt: '2025-09-03'
-updatedAt: '2026-03-05'
+createdAt: '2024-08-07'
+updatedAt: '2026-03-02'
 url: https://wiki.seeedstudio.com/es/getting_started_with_mr60bha2_mmwave_kit/
 ---
 

@@ -13,7 +13,7 @@ image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_st
 translation:
   skip: [zh-CN]
 last_update:
-  date: 12/17/2026
+  date: 12/22/2026
   author: liujunjie
 createdAt: '2026-11-14'
 url: https://wiki.seeedstudio.com/es/rebot_t701_ht_getting_started/
@@ -59,7 +59,7 @@ import TabItem from '@theme/TabItem';
 
 El reBot Arm T701 es una plataforma robótica bimanual de código abierto de Seeed Studio para IA física, aprendizaje robótico y recopilación de datos del mundo real. Se basa en el diseño de código abierto del reBot Arm B601 y ofrece a los desarrolladores una única plataforma para recopilar datos y estudiar tareas coordinadas con dos brazos.
 
-- **Configuración bimanual.** Dos brazos de 7 grados de libertad se montan en un solo torso. Los motores de bus CAN accionan las articulaciones y cada brazo tiene su propia pinza.
+- **Configuración bimanual.** Dos brazos de 7 grados de libertad se montan en un único torso. Los motores de bus CAN accionan las articulaciones y cada brazo tiene su propia pinza.
 - **Visión y computación en el borde.** La plataforma cuenta con puntos de montaje para cámaras de muñeca RealSense D405, una cámara de cabeza D435i y un módulo de computación NVIDIA Jetson Orin. **La versión Basic no incluye cámaras.**
 - **Recursos de código abierto.** Los archivos CAD, la lista de materiales (BOM), las guías de montaje y el software se publican por etapas según la hoja de ruta del proyecto.
 
@@ -85,7 +85,7 @@ El reBot Arm T701 es una plataforma robótica bimanual de código abierto de See
 Selecciona tu modelo T701 para ver el vídeo de desembalaje y montaje.
 
 <Tabs>
-<TabItem value="basic" label="Basic">
+<TabItem value="basic" label="Básico">
 
 <div className="video-container">
   <iframe
@@ -238,7 +238,7 @@ Las fotos muestran un brazo. Repite estos pasos para el otro brazo.
 
 **Ubicación de montaje del soporte**
 
-Primero fija la cámara D435i al soporte impreso en 3D. Después fija el conjunto del soporte y la cámara a la parte frontal de la columna del torso en la posición que se muestra a continuación.
+Primero fija la cámara D435i al soporte impreso en 3D. Después, fija el conjunto del soporte y la cámara a la parte frontal de la columna del torso en la posición que se muestra a continuación.
 
 <div align="center">
   <img width={420} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/camera-bracket/d435i-head-camera-bracket-location.jpg" alt="D435i head camera bracket on the front of the torso column" loading="lazy" />
@@ -256,7 +256,7 @@ Primero fija la cámara D435i al soporte impreso en 3D. Después fija el conjunt
 ### Instalar las cubiertas de los hombros
 
 1. Encaja las mitades superior e inferior de cada cubierta verde alrededor del hombro.
-2. Inserta los **tornillos M3 medianos-cortos** suministrados en las posiciones marcadas con círculos rojos. Utiliza cuatro tornillos por lado, ocho en total.
+2. Inserta los **tornillos M3 medianos-cortos** suministrados en las posiciones marcadas con círculos rojos. Usa cuatro tornillos por lado, ocho en total.
 
 <div className="rebot-power-gallery">
   <figure className="rebot-power-gallery-item">
@@ -319,7 +319,7 @@ Desconecta la alimentación antes de realizar el cableado. Antes de encender el 
 :::
 
 1. Conecta la fuente de alimentación como se muestra a continuación.
-2. Pulsa el botón redondo de encendido para encender el robot.
+2. Pulsa el botón de encendido redondo para encender el robot.
 3. Conecta el ordenador al puerto USB-C de la placa principal con un cable de datos USB.
 
 <div className="rebot-power-gallery">
@@ -328,7 +328,7 @@ Desconecta la alimentación antes de realizar el cableado. Antes de encender el 
     <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-power-connection.jpg" alt="Power connector and cable at the base of the T701 HT" loading="lazy" />
   </figure>
   <figure className="rebot-power-gallery-item">
-    <figcaption>Botón redondo de encendido y puerto USB-C de la placa principal</figcaption>
+    <figcaption>Botón de encendido redondo y puerto USB-C de la placa principal</figcaption>
     <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-type-c-mainboard.jpg" alt="Round power button next to the mainboard and a USB data cable plugged into the USB-C port" loading="lazy" />
   </figure>
 </div>
@@ -361,19 +361,34 @@ wget "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforg
 bash Miniforge3-$(uname)-$(uname -m).sh
 ```
 
-Sigue las indicaciones para inicializar Conda. Abre una nueva terminal y vuelve al directorio raíz del SDK. Crea el entorno y, a continuación, instala el SDK y sus dependencias.
+Inicializa Conda, abre una nueva terminal y vuelve al directorio raíz del SDK. Ejecuta el siguiente comando solo cuando crees el entorno `t701-ht` por primera vez.
 
 ```bash
 conda create -n t701-ht python=3.10 pip
+```
+
+Activa el entorno de Python 3.10 e instala el controlador 6.1.1 incluido y las dependencias.
+
+```bash
 conda activate t701-ht
 python -I -m pip install --no-index --find-links=motor_whl hightorque_robot==6.1.1
 python -I -m pip install -r requirements.txt
 ```
 
-Ejecuta las pruebas sin conexión para comprobar la versión del controlador, las dependencias y el modelo del robot. Puedes dejar el robot desconectado. Continúa cuando las pruebas indiquen `OK`.
+Con el robot desconectado, comprueba las dependencias, la versión del controlador y el URDF predeterminado. La última línea debe mostrar `hightorque-robot 6.1.1, URDF nq=14`.
 
 ```bash
-python -I tests/test_v2_offline.py
+python -I -m pip check
+python -I - <<'PYTHON'
+from importlib.metadata import version
+import hightorque_robot, numpy, osqp, pinocchio, scipy, yaml
+
+driver = version("hightorque-robot")
+if driver != "6.1.1":
+    raise SystemExit(f"Expected hightorque-robot 6.1.1, got {driver}")
+model = pinocchio.buildModelFromUrdf("T701-HT_URDF/urdf/T701-HT.urdf")
+print(f"hightorque-robot {driver}, URDF nq={model.nq}")
+PYTHON
 ```
 
   </div>
@@ -387,11 +402,17 @@ python -I tests/test_v2_offline.py
 
 La placa requiere **firmware 6.0.0 o posterior**. La instalación del controlador de Python no actualiza el firmware.
 
-Conecta el brazo izquierdo a **CAN1** y el brazo derecho a **CAN2**. El SDK selecciona los puertos según el orden de enumeración USB. Conecta solo una placa para la primera comprobación y busca `caf1:ffff` en la salida.
+Conecta el brazo izquierdo a **CAN1** y el brazo derecho a **CAN2**. Conecta solo una placa para la primera comprobación. Busca `caf1:ffff` en la salida de `lsusb` y, a continuación, examina los detalles del puerto serie.
 
 ```bash
 lsusb -d caf1:ffff
+for port in /dev/ttyACM* /dev/ttyUSB*; do
+    [ -c "$port" ] || continue
+    udevadm info --query=property --name="$port" | grep -E '^(DEVNAME|ID_VENDOR_ID|ID_MODEL_ID|ID_SERIAL_SHORT|ID_USB_INTERFACE_NUM)='
+done
 ```
+
+En la salida de `udevadm`, busca las entradas `DEVNAME` con `ID_VENDOR_ID=caf1` e `ID_MODEL_ID=ffff`. El controlador asigna `canport_id` en el orden en que enumera los puertos serie coincidentes. El brazo izquierdo utiliza el primer puerto. El brazo derecho necesita el segundo puerto incluso cuando se prueba por separado. Volver a conectar una placa o añadir otra puede cambiar el orden. Usa el registro del controlador en el siguiente paso para confirmar la asignación. Los nombres de archivo de los dispositivos por sí solos no determinan el orden de los puertos.
 
   </div>
 </div>
@@ -400,9 +421,9 @@ lsusb -d caf1:ffff
   <span className="rebot-step-number" aria-hidden="true">3</span>
   <div className="rebot-step-content">
 
-### Leer el estado de las articulaciones y la pinza
+### Leer el estado de las articulaciones y las pinzas
 
-Introduce `1` para el brazo izquierdo, `2` para el brazo derecho o `3` para ambos. Comprueba que las lecturas se actualicen para las siete articulaciones y la pinza de cada brazo seleccionado. Pulsa `Ctrl+C` para salir. Si aparece `无反馈` (sin respuesta), apaga el robot y comprueba el cableado antes de calibrarlo.
+Introduce `1` para el brazo izquierdo, `2` para el brazo derecho o `3` para ambos. El script abre los puertos serie. Comprueba las rutas de los dispositivos junto a `[CanPort1] serial ->` y `[CanPort2] serial ->` en el registro de inicio. Verifica que las siete articulaciones y la pinza de cada brazo seleccionado proporcionen lecturas actualizadas. Pulsa `Ctrl+C` para salir y solicitar el frenado. Si la asignación es incorrecta o ves `无反馈` (sin respuesta), pospón la calibración y las pruebas de movimiento. Desconecta la alimentación antes de comprobar el cableado.
 
 ```bash
 python scripts/t701_ht_read_state.py
@@ -421,10 +442,13 @@ python scripts/t701_ht_read_state.py
   <img width={520} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-zero-pose.png" alt="T701-HT zero pose" loading="lazy" />
 </div>
 
-Ejecuta el script y selecciona el brazo. En el menú, `1` lee el estado una vez, `2` lo supervisa continuamente y `0` sale.
+:::warning[Establece la postura antes de seleccionar un brazo]
 
-- **Establecer cero (`3`)**. Primero coloca las articulaciones y la pinza como se muestra. Esto sobrescribe las posiciones cero guardadas con la postura actual.
-- **Volver a cero (`4`)**. Primero despeja la trayectoria. El brazo se moverá a las posiciones cero guardadas.
+Coloca las articulaciones y las pinzas como se muestra. Ejecuta el script e introduce `1` para el brazo izquierdo, `2` para el derecho o `3` para ambos. **Una vez que pulses Intro y se superen las comprobaciones previas, el script sobrescribirá inmediatamente las posiciones cero guardadas con las posiciones actuales. No hay una segunda confirmación.** Para consultar únicamente el estado, utiliza el paso anterior.
+
+:::
+
+En el modo de dos brazos, el script comprueba ambos brazos antes de escribir. Si falla alguna de las comprobaciones previas, cancela ambas escrituras. Una vez superadas las comprobaciones, las dos escrituras se ejecutan de forma independiente y es posible que solo una se complete correctamente. Verifica el resultado de cada brazo. Tras completarse correctamente, el script muestra información en tiempo real hasta que pulses `Ctrl+C`.
 
 ```bash
 python scripts/t701_ht_set_zero.py
@@ -440,10 +464,10 @@ python scripts/t701_ht_set_zero.py
 ### Ejecutar las demostraciones
 
 :::warning[Antes de ejecutar las demostraciones]
-Verifica las posiciones cero de las articulaciones, retira cualquier carga y despeja el rango de movimiento de los brazos. Comienza con un solo brazo en la primera ejecución. Sujeta el brazo al iniciar y detener la demostración de compensación de gravedad.
+Verifica las posiciones cero de las articulaciones, retira cualquier carga y despeja el área de movimiento de los brazos. En la primera ejecución, comienza con un solo brazo. Sujeta el brazo al iniciar y detener la demostración de compensación de gravedad.
 :::
 
-Entra en el directorio `scripts`. Después de iniciar una demostración, introduce `1` para el brazo izquierdo, `2` para el brazo derecho o `3` para ambos.
+Entra en el directorio `scripts`. Después de iniciar una demostración, introduce `1` para el brazo izquierdo, `2` para el derecho o `3` para ambos.
 
 ```bash
 cd scripts
@@ -451,15 +475,15 @@ cd scripts
 
 #### Compensación de gravedad
 
-La demostración aplica la compensación de gravedad `G(q)` dentro de los límites de par de las articulaciones para que puedas mover el brazo más fácilmente con la mano.
+La demostración envía pares de compensación de gravedad en cuanto los brazos seleccionados superan las comprobaciones de retroalimentación. Verifica las direcciones de las articulaciones del motor y del URDF antes de comenzar. La demostración aplica `joint_signs` a los ángulos medidos, convierte los pares del modelo `G(q)` de nuevo a coordenadas del motor y los limita antes de enviarlos.
 
 ```bash
 python t701_ht_gravity_compensation.py
 ```
 
-Sujeta el brazo y pulsa `Ctrl+C` para detener los motores.
+Sujeta el brazo, pulsa `Ctrl+C` para solicitar el frenado y comprueba que el brazo se haya detenido.
 
-Para ver más ejemplos, consulta [Cinemática y control por teclado con Pinocchio](https://wiki.seeedstudio.com/es/rebot_t701_ht_pinocchio/) y [Teleoperación con realidad virtual](https://wiki.seeedstudio.com/es/rebot_t701_ht_vr/).
+Para más ejemplos, consulta [Cinemática y control por teclado con Pinocchio](https://wiki.seeedstudio.com/es/rebot_t701_ht_pinocchio/) y [Teleoperación con VR](https://wiki.seeedstudio.com/es/rebot_t701_ht_vr/).
 
 Para obtener información sobre temas, servicios, acciones de trayectoria, RViz2 y simulación cinemática de ROS 2, consulta [SDK de ROS 2](https://wiki.seeedstudio.com/es/rebot_t701_ht_ros2/). Instala ese SDK por separado siguiendo sus propias instrucciones.
 
@@ -471,5 +495,5 @@ Para obtener información sobre temas, servicios, acciones de trayectoria, RViz2
 ## Solución de problemas
 
 - **`lsusb` no muestra ningún resultado**. Comprueba la alimentación de la placa y el cable de datos USB-C. Verifica que el firmware sea la versión 6.0.0 o posterior.
-- **No se reciben datos de las articulaciones**. Apaga el equipo antes de comprobar las conexiones de los brazos izquierdo y derecho a CAN1 y CAN2. Enciéndelo y lee los datos de cada brazo por separado.
+- **Falta la retroalimentación de las articulaciones**. Apaga el sistema antes de comprobar las conexiones de los brazos izquierdo y derecho a CAN1 y CAN2. Enciéndelo y consulta cada brazo por separado.
 - **Permiso denegado para el puerto serie**. Ejecuta `groups` para comprobar si perteneces al grupo `dialout`. Cierra sesión y vuelve a iniciarla después de unirte al grupo.

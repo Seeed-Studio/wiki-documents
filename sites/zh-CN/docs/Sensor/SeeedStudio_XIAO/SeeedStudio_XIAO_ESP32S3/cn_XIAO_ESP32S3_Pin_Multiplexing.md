@@ -1,10 +1,10 @@
 ---
-description: 使用 Seeed Studio XIAO ESP32-S3 进行引脚复用。
-title: 使用 Seeed Studio XIAO ESP32-S3（Sense）进行引脚复用
+description: "XIAO ESP32-S3、Sense 和 Plus 的引脚复用指南，涵盖数字输入/输出、PWM、9 个 ADC 引脚（A11/GPIO41 和 A12/GPIO42 不支持 ADC）、UART、I2C、SPI、触摸和 JTAG。"
+title: Seeed Studio XIAO ESP32-S3 (Sense) 引脚复用
 keywords:
   - esp32s3
   - xiao
-  - pin multiple
+  - 引脚复用
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /xiao_esp32s3_pin_multiplexing
 sku: 113991114, 113991115
@@ -13,7 +13,7 @@ last_update:
   date: 4/27/2026
   author: Citric
 createdAt: '2022-11-15'
-updatedAt: '2026-09-11'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/xiao_esp32s3_pin_multiplexing/
 ---
 

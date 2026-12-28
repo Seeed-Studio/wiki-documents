@@ -22,14 +22,12 @@ url: https://wiki.seeedstudio.com/es/respeaker_44mm_xiao_volume_control/
 
 Este sketch hace que el XIAO ESP32-S3 Plus reproduzca un tono generado de **440 Hz** a través del códec **AIC3104** integrado mediante I2S, y luego ajusta el volumen escribiendo `+` o `-` en el Monitor Serie. Al escribir `m` se conmuta la salida entre auriculares (`HPLOUT`/`HPROUT`) y salida de línea (`LOP`), y el códec se configura completamente por I2C. El tono se sintetiza en el código, por lo que no se necesita ningún archivo de audio.
 
-{/* TODO: replace the href="#" value with the Seeed Studio product page URL once it is published. */}
-
 <p style={{textAlign: 'center'}}>
   <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_pcb_xiao.png" alt="reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus" width={300} height="auto" />
 </p>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
-    <a class="get_one_now_item" href="#" target="_blank">
+    <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
         <strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong>
     </a>
 </div>

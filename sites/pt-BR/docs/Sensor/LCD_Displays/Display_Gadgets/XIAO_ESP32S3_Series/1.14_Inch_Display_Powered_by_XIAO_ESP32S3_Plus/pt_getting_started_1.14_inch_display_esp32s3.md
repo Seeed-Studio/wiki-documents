@@ -1,16 +1,16 @@
 ---
-description: Introdução ao XIAO 1.14'' IPS Display (ESP32-S3).
-title: Introdução ao XIAO 1.14'' IPS Display (ESP32-S3)
+description: "Placa de expansão com tela LCD IPS de 1,14 polegada e resolução de 135x240 para XIAO, equipada com XIAO ESP32-S3 Plus, microfone PDM, IMU de 6 eixos, porta Grove I2C, botões de usuário e gerenciamento de bateria Li-Po."
+title: Primeiros passos com a tela IPS XIAO de 1,14'' (ESP32-S3)
 keywords:
   - XIAO
   - ESP32-S3
-  - Display
+  - Tela
   - LCD
   - 1.14
 image: https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/logo_esp32s3.webp
 slug: /getting_started_1.14_inch_display_esp32s3
 sku: 100086099
-sidebar_label: Introdução
+sidebar_label: Primeiros passos
 sidebar_position: 1
 type: gettingstarted
 last_update:

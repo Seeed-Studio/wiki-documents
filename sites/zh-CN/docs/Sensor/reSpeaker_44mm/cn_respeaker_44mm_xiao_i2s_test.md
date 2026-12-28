@@ -21,14 +21,12 @@ url: https://wiki.seeedstudio.com/cn/respeaker_44mm_xiao_i2s_test/
 
 此示例用于验证 XIAO ESP32-S3 Plus 与 44 mm 阵列上的 XVF3800 之间的 I2S 连接。它会生成一个 440 Hz 方波，将其写入 I2S 发送线，同时从麦克风阵列读取返回的立体声帧。接收到的采样值只要不是 `0` 或 `-1` 就会被计为有效，示例会根据返回的有效采样数量报告测试通过（PASS）或失败（FAIL）。
 
-{/* TODO: replace the href="#" value with the Seeed Studio product page URL once it is published. */}
-
 <p style={{textAlign: 'center'}}>
   <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_pcb_xiao.png" alt="reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus" width={300} height="auto" />
 </p>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
-    <a class="get_one_now_item" href="#" target="_blank">
+    <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
         <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
     </a>
 </div>

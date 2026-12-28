@@ -1,5 +1,5 @@
 ---
-description: Audio System Design Tool
+description: "Visually design DSP audio routing graphs for Wio Terminal and ReSpeaker 2-Mics HAT using the PJRC Audio System Design Tool."
 title: Audio System Design Tool
 keywords:
   - Wio_terminal Audio

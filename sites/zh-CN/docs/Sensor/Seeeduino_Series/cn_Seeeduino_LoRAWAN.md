@@ -1,5 +1,5 @@
 ---
-description: Seeeduino LoRaWAN
+description: "Seeeduino LoRaWAN ATSAMD21G18 + RHF76-052AM 双频段（434/868/915 MHz）LoRaWAN 开发板，配备 4 个板载 Grove 接口、锂聚合物电池充电器和可选 GPS。"
 title: Seeeduino LoRaWAN
 keywords:
   - Seeeduino
@@ -9,7 +9,7 @@ sku: 102010129, 102010128
 last_update:
   date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-08-07'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/Seeeduino_LoRAWAN/
 ---

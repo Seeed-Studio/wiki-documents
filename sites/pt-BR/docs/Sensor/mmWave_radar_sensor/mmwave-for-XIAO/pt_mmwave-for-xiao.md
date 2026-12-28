@@ -1,6 +1,6 @@
 ---
-description: Introdução ao Seeed Studio 24GHz mmWave for XIAO
-title: 24GHz mmWave for XIAO
+description: "Módulo de expansão mmWave FMCW de 24 GHz para detecção de presença humana estática para Seeed Studio XIAO, com comunicação via UART e ajuste de parâmetros por Bluetooth."
+title: mmWave de 24 GHz para XIAO
 keywords:
   - mmwave
   - radar
@@ -11,7 +11,7 @@ last_update:
   date: 11/09/2023
   author: Citric
 createdAt: '2023-10-10'
-updatedAt: '2026-03-16'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/mmwave_for_xiao/
 ---
 

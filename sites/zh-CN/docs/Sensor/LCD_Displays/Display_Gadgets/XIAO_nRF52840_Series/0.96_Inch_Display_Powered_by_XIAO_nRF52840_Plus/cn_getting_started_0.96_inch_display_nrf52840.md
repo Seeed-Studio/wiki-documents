@@ -1,6 +1,6 @@
 ---
-description: XIAO 0.96'' IPS Display（nRF52840）入门指南。
-title: XIAO 0.96'' IPS Display（nRF52840）入门指南
+description: "XIAO 0.96 英寸 80x160 IPS LCD 扩展板，由 XIAO nRF52840 Plus（BLE 5.0）驱动，配备 PDM 麦克风、LSM6DS3 六轴 IMU、2 个用户按键和锂聚合物电池充电功能。"
+title: XIAO 0.96 英寸 IPS 显示屏（nRF52840）入门指南
 sidebar_label: 入门指南
 keywords:
   - XIAO

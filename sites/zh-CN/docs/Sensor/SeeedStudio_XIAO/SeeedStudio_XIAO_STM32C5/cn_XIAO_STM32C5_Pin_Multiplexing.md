@@ -1,11 +1,11 @@
 ---
-title: 使用 XIAO STM32C5 进行引脚复用
-description: ''
+title: XIAO STM32C5 引脚复用
+description: "XIAO STM32C5（STM32C5A3CG Cortex-M33）引脚复用指南，涵盖数字 I/O、PWM、模拟 ADC、UART、I2C、SPI 和 RTC 的使用。"
 keywords:
   - xiao
   - stm32
   - stm32c5
-  - pin multiplexing
+  - 引脚复用
 image: https://files.seeedstudio.com/wiki/XIAO_STM32C5/img/Seeed-Studio-XIAO-STM32C5.webp
 slug: /xiao_stm32c5_pin_multiplexing
 sku: 100036669
@@ -13,7 +13,7 @@ last_update:
   date: 08/26/2026
   author: Zeller
 createdAt: '2026-08-26'
-updatedAt: '2026-10-12'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/xiao_stm32c5_pin_multiplexing/
 ---
 import Tabs from '@theme/Tabs';

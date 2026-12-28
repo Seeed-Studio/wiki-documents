@@ -14,7 +14,7 @@ const require = createRequire(import.meta.url);
 // Render the actual component with minimal hook/element doubles, then exercise
 // its native listener. This verifies the wiring without pretending to reproduce
 // browser hit-testing or physical trackpad input.
-function componentHarness(pathname = '/cn/robotics_page/', initialIndex = 0) {
+function componentHarness(pathname = '/cn/robotics_page/', initialIndex = 0, timers = null) {
   class Element {
     constructor(onCard = true) { this.onCard = onCard; }
     closest(selector) { return selector === '.rotating-product-card' && this.onCard ? this : null; }
@@ -57,7 +57,11 @@ function componentHarness(pathname = '/cn/robotics_page/', initialIndex = 0) {
     },
     performance: {now: () => now},
     Element,
-    window: {matchMedia: () => ({matches: true})},
+    window: {
+      matchMedia: () => ({matches: !timers}),
+      setTimeout(callback) { timers.add(callback); return callback; },
+      clearTimeout(callback) { timers.delete(callback); },
+    },
   });
   const tree = exports.EnhancedProductShowcase({
     children: Array.from({length: 4}, () => ({props: {children: []}})),
@@ -111,6 +115,34 @@ test('hydrated carousel renders and navigates from the card selected in the nati
   assert.equal(cards[2].props['data-active'], 'true');
   tree.props.onKeyDown({key: 'ArrowRight', preventDefault() {}});
   assert.equal(refs[2].current, 3);
+});
+
+testComponentLocales('Space after navigation opens the current card, not the old focused button', ({tree, refs}) => {
+  let target = {};
+  const root = {
+    matches: (selector) => selector === ':focus-within',
+    focus: () => { target = root; },
+  };
+  refs[0].current = root;
+  const press = (key, repeat = false) => tree.props.onKeyDown({key, target, repeat, preventDefault() {}});
+  press('ArrowRight');
+  press(' ');
+  press(' ', true);
+  assert.equal(refs[3].current, 1);
+});
+
+test('Space during collapse opens the incoming card after rotation', () => {
+  const timers = new Set();
+  const {tree, refs} = componentHarness('/cn/robotics_page/', 0, timers);
+  const target = refs[0].current = {matches: () => true, focus() {}};
+  const press = (key) => tree.props.onKeyDown({key, target, preventDefault() {}});
+  press(' ');
+  press('ArrowRight');
+  press(' ');
+  assert.equal(refs[3].current, null);
+  for (const callback of timers) callback();
+  assert.equal(refs[2].current, 1);
+  assert.equal(refs[3].current, 1);
 });
 
 test('repeated swipes rotate without changing the event target or moving the pointer', () => {

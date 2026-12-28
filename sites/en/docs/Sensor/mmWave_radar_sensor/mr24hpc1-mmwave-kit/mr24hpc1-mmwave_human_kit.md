@@ -1,5 +1,5 @@
 ---
-description: Getting started with mmWave Human Detection Sensor Kit
+description: "MR24HPC1 24 GHz mmWave Human Detection Sensor Kit powered by XIAO ESP32-C3 (Wi-Fi/BLE) with onboard Grove ports for Home Assistant and ESPHome."
 title: mmWave Human Detection Sensor Kit
 keywords:
   - radar

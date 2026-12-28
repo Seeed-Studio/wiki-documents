@@ -1,6 +1,6 @@
 ---
-description: Usando Arduino na sua placa XIAO RP2350
-title: Introdução ao Seeed Studio XIAO RP2350 (Arduino)
+description: "Guia do Arduino para Raspberry Pi RP2350 com Arm Cortex-M33 de dois núcleos (150 MHz, 2 MB de Flash, 520 KB de SRAM), abordando 19 GPIOs compatíveis com PWM, 3 pinos ADC, LED RGB e alimentação por bateria."
+title: Primeiros passos com Seeed Studio XIAO RP2350 (Arduino)
 image: https://files.seeedstudio.com/wiki/XIAO-RP2350/img/2-102010550_XIAO_RP2350-45font_1.webp
 slug: /xiao_rp2350_arduino
 sidebar_position: 1
@@ -8,7 +8,7 @@ last_update:
   date: 05/27/2026
   author: Carla
 createdAt: '2024-10-30'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/pt-br/xiao_rp2350_arduino/
 ---
 import Tabs from '@theme/Tabs';

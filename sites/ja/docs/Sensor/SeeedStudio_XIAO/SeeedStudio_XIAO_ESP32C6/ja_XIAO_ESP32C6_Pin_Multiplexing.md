@@ -1,10 +1,10 @@
 ---
-description: Seeed Studio XIAO ESP32C6 によるピン多重化。
-title: Seeed Studio XIAO ESP32C6 によるピン多重化
+description: "XIAO ESP32C6（ESP32-C6 RISC-V）のピン多重化と Arduino ガイド。D6/D7 のハードウェア UART0、デジタル I/O、7 つの ADC チャンネル、PWM、I2C、SPI を解説します。"
+title: Seeed Studio XIAO ESP32C6 のピン多重化
 keywords:
   - esp32c6
   - xiao
-  - pin multiple
+  - ピン多重化
 image: https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32C6/img/xiaoc6.jpg
 slug: /xiao_pin_multiplexing_esp32c6
 sidebar_position: 2
@@ -12,7 +12,7 @@ last_update:
   date: 04/10/2024
   author: Spencer
 createdAt: '2024-04-11'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/xiao_pin_multiplexing_esp32c6/
 ---
 

@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Lotus
+description: "Placa Seeeduino Lotus ATmega328P-MU + CH340 compatible con Arduino que integra 12 conectores Grove digitales, analógicos, I2C y UART."
 title: Seeeduino Lotus
 keywords:
   - Seeeduino
@@ -9,7 +9,7 @@ sku: 102010168, 102020001
 last_update:
   date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-09-03'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/es/Seeeduino_Lotus/
 ---

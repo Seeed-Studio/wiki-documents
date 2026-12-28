@@ -1,5 +1,5 @@
 ---
-description: Seeed Studio XIAO ESP32C3 入门指南
+description: "搭载 Espressif ESP32-C3 32 位 RISC-V 处理器（160 MHz、4 MB 闪存、400 KB SRAM）的开发板，支持 2.4 GHz Wi-Fi 和 BLE 5.0，配备 11 个 PWM GPIO、4 个 ADC 引脚、U.FL 天线和锂离子电池充电功能。"
 title: Seeed Studio XIAO ESP32C3 入门指南
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /XIAO_ESP32C3_Getting_Started
@@ -9,7 +9,7 @@ last_update:
   date: 08/14/2024
   author: Spencer
 createdAt: '2022-11-22'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/XIAO_ESP32C3_Getting_Started/
 ---
 import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';

@@ -452,6 +452,7 @@ export function EnhancedProductShowcase({children, native = false, initialIndex 
   const suppressClickRef = useRef(false);
   const wheelRef = useRef(createWheelGestureState());
   const transitionTimersRef = useRef(new Set());
+  const pendingRotationRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(initialIndex);
   const [openIndex, setOpenIndex] = useState(null);
   const [isGridView, setIsGridView] = useState(false);
@@ -465,6 +466,7 @@ export function EnhancedProductShowcase({children, native = false, initialIndex 
   );
 
   const clearTransitionTimers = useCallback(() => {
+    pendingRotationRef.current = null;
     transitionTimersRef.current.forEach((timer) => window.clearTimeout(timer));
     transitionTimersRef.current.clear();
   }, []);
@@ -556,10 +558,12 @@ export function EnhancedProductShowcase({children, native = false, initialIndex 
     const needsCollapse = openIndexRef.current !== null;
     if (needsCollapse) updateOpenIndex(null);
 
+    const rotation = {openAfter};
     const rotate = () => {
+      pendingRotationRef.current = null;
       activeIndexRef.current = nextIndex;
       setActiveIndex(nextIndex);
-      if (!openAfter) return;
+      if (!rotation.openAfter) return;
       if (reduceMotion) {
         updateOpenIndex(nextIndex);
       } else {
@@ -568,6 +572,7 @@ export function EnhancedProductShowcase({children, native = false, initialIndex 
     };
 
     if (needsCollapse && !reduceMotion) {
+      pendingRotationRef.current = rotation;
       scheduleTransition(rotate, COLLAPSE_DELAY);
     } else {
       rotate();
@@ -575,8 +580,11 @@ export function EnhancedProductShowcase({children, native = false, initialIndex 
   }, [clearTransitionTimers, count, scheduleTransition, updateOpenIndex]);
 
   const move = useCallback((direction) => {
+    // Space on a previously focused button would click it again after rotation.
+    const root = rootRef.current;
+    if (root?.matches(':focus-within')) root.focus({preventScroll: true});
     switchToCard(activeIndexRef.current + direction);
-  }, [switchToCard]);
+  }, [rootRef, switchToCard]);
 
   const selectCard = useCallback((index) => {
     switchToCard(index, true);
@@ -845,6 +853,11 @@ export function EnhancedProductShowcase({children, native = false, initialIndex 
     } else if (event.key === ' ' || event.code === 'Space') {
       if (event.target !== rootRef.current) return;
       event.preventDefault();
+      if (event.repeat) return;
+      if (pendingRotationRef.current) {
+        pendingRotationRef.current.openAfter = true;
+        return;
+      }
       if (gridReturnRef.current && openIndexRef.current !== null) {
         returnToGrid();
         return;

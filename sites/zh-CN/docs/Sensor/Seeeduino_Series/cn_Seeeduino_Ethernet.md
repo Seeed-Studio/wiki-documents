@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Ethernet
+description: "Seeeduino Ethernet ATmega328P + WIZnet W5100 RJ45 以太网开发板，配备 microSD 卡槽和 2 个板载 Grove 接口。"
 title: Seeeduino Ethernet
 keywords:
   - Seeeduino
@@ -9,7 +9,7 @@ sku: 102010000
 last_update:
   date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-08-07'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/Seeeduino_Ethernet/
 ---

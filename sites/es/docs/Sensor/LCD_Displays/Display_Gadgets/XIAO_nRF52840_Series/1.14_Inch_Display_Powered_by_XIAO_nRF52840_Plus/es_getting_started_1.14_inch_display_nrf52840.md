@@ -1,11 +1,11 @@
 ---
-description: Introducción a la pantalla IPS XIAO de 1,14'' (nRF52840).
-title: Introducción a la pantalla IPS XIAO de 1,14'' (nRF52840)
-sidebar_label: Getting Started
+description: "Placa de expansión XIAO con pantalla LCD IPS de 1,14 pulgadas y 135x240, equipada con XIAO nRF52840 Plus (BLE 5.0), micrófono PDM, IMU de 6 ejes, conector Grove I2C y carga Li-Po."
+title: Primeros pasos con la pantalla IPS XIAO de 1,14'' (nRF52840)
+sidebar_label: Primeros pasos
 keywords:
   - XIAO
   - nRF52840
-  - Display
+  - Pantalla
   - LCD
   - 1.14
 image: https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/logo_nrf52840.webp

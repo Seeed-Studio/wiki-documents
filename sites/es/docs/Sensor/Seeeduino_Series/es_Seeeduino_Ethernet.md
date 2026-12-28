@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Ethernet
+description: "Placa Ethernet RJ45 Seeeduino Ethernet ATmega328P + WIZnet W5100 con ranura para tarjeta microSD y 2 conectores Grove integrados."
 title: Seeeduino Ethernet
 keywords:
   - Seeeduino

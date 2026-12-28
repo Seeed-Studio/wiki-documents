@@ -1,6 +1,6 @@
 ---
-description: XIAO用6x10 RGBマトリックスの使用開始
-title: XIAO用6x10 RGBマトリックスの使用開始
+description: "Seeed Studio XIAO ボード向けの、単線データチェーンを備えた 6x10 WS2812B アドレス指定可能 RGB LED マトリックス拡張シールド（60 個の NeoPixel）。"
+title: 6x10 RGB MATRIX for XIAO 入門
 keywords:
   - XIAO RGB
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
@@ -9,7 +9,7 @@ sku: 104030107
 last_update:
   date: 08/11/2023
   author: Citric
-createdAt: '2025-05-27'
+createdAt: '2023-08-14'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/rgb_matrix_for_xiao/
 ---

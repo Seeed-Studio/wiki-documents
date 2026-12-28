@@ -1,6 +1,6 @@
 ---
-description: Seeed Studio XIAO nRF52840 (Sense) のピン多重化
-title: 両バージョン向けピン多重化
+description: "XIAO nRF52840 および nRF52840 Sense のピン多重化ガイド。両方の Arduino コアにおける11本のデジタル/PWMピン、6つのADCチャンネル（AIN0-AIN5）、UART、I2C、SPIについて説明します。"
+title: 両バージョンのピン多重化
 keywords:
   - xiao
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -9,7 +9,7 @@ last_update:
   date: 1/11/2023
   author: shuxu hu
 createdAt: '2023-01-16'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/XIAO-BLE-Sense-Pin-Multiplexing/
 ---
 

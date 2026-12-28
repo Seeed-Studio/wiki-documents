@@ -1,5 +1,5 @@
 ---
-description: Getting Started with Seeed Studio XIAO SAMD21
+description: "Microchip ATSAMD21G18A Arm Cortex-M0+ (48 MHz, 256 KB Flash, 32 KB SRAM) board with 11 analog/digital pins, DAC on D0, and Plus variant with 30 GPIOs and Li-ion PMIC."
 title: Getting Started with Seeed Studio XIAO SAMD21 Series
 keywords:
   - xiao

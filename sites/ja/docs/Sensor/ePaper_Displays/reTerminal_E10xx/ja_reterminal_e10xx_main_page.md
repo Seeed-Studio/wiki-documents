@@ -1,5 +1,5 @@
 ---
-description: この記事は reTerminal E シリーズのまとめページです。
+description: "reTerminal E シリーズの ESP32-S3 電子ペーパー端末の概要。E1001（7.5インチモノクロ）、E1002（7.3インチ Spectra 6 カラー）、E1003（10.3インチ16階調グレースケールタッチ対応）、E1004（13.3インチ Spectra 6 カラー）を比較します。"
 title: reTerminal E シリーズ
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /reterminal_e10xx_main_page
@@ -9,7 +9,7 @@ last_update:
   date: 09/10/2026
   author: Luki
 createdAt: '2025-07-25'
-updatedAt: '2026-09-11'
+updatedAt: '2026-09-10'
 url: https://wiki.seeedstudio.com/ja/reterminal_e10xx_main_page/
 ---
 # reTerminal E シリーズ 電子ペーパーディスプレイ概要

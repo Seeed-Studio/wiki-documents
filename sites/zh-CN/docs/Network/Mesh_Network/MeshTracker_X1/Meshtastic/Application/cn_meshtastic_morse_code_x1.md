@@ -12,7 +12,7 @@ keywords:
 image: https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/meshtastic/cw/timing.png
 slug: /meshtastic_morse_code_x1
 sku: 100093876,100019795
-sidebar_position: 2
+sidebar_position: 3
 last_update:
   date: 12/18/2026
   author: Michelle Huang

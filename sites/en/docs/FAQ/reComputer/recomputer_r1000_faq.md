@@ -76,13 +76,13 @@ The reComputer R1125-10 does not currently support the mini-PCIe Zigbee module. 
 - [Sonoff Zigbee 3.0 USB Dongle Plus（ZBDongle-E）](https://www.seeedstudio.com/sonoff-zigbee-usb-dongle-plus-p-5510.html)
 - [reComputer R1100 Getting Started](https://wiki.seeedstudio.com/recomputer_r1100_intro/)
 
-### Can the reComputer ER1124-10 be replaced directly with a Laird/Ezurio BL654 (Nordic nRF52840) module and connected to an external antenna? {#er1124-10-laird-bl654-replacement}
+### Can the reComputer R1124-10 be replaced directly with a Laird/Ezurio BL654 (Nordic nRF52840) module and connected to an external antenna? {#r1124-10-laird-bl654-replacement}
 
-**Applies to:** reComputer R11xx series (reComputer ER1124-10 as an example), for cases that need to replace the on-board Bluetooth with a Laird/Ezurio BL654 or to use an external antenna
+**Applies to:** reComputer R11xx series (reComputer R1124-10 as an example), for cases that need to replace the on-board Bluetooth with a Laird/Ezurio BL654 or to use an external antenna
 
 **Last verified:** 2026-11-01
 
-The Laird/Ezurio BL654 cannot replace the on-board Bluetooth of the reComputer ER1124-10 directly. The Raspberry Pi CM4 used on that board already integrates Bluetooth natively, and the BL654 cannot take over the on-board Bluetooth of the CM4. If the BL654 and an external antenna are mandatory, the BL654 can only be designed as a separate external module. There is currently no BL654 external module or external antenna compatibility solution that Seeed has verified for the ER1124-10, so this cannot be treated as an upgrade option that Seeed provides or guarantees to be compatible. Before implementing it, you have to confirm the available board interfaces, the module connection method, the driver support, the power supply and the antenna layout, and complete the full communication and RF verification.
+The Laird/Ezurio BL654 cannot replace the on-board Bluetooth of the reComputer R1124-10 directly. The Raspberry Pi CM4 used on that board already integrates Bluetooth natively, and the BL654 cannot take over the on-board Bluetooth of the CM4. If the BL654 and an external antenna are mandatory, the BL654 can only be designed as a separate external module. There is currently no BL654 external module or external antenna compatibility solution that Seeed has verified for the R1124-10, so this cannot be treated as an upgrade option that Seeed provides or guarantees to be compatible. Before implementing it, you have to confirm the available board interfaces, the module connection method, the driver support, the power supply and the antenna layout, and complete the full communication and RF verification.
 
 **References:**
 
@@ -139,13 +139,13 @@ Yes, but the module is not sold as a standalone item; you need to meet the requi
 
 - [reComputer R1000 Getting Started](https://wiki.seeedstudio.com/recomputer_r/)
 
-### Is there room on the R1025-10 to install the Seeed PoE add-on and the Seeed SuperCAP UPS Module (LTC3350) at the same time? {#r1025-10-poe-ups-fit}
+### Is there room on the R1025-10 to install the Seeed PoE add-on and the UPS Module at the same time? {#r1025-10-poe-ups-fit}
 
-**Applies to:** reComputer R10xx series (reComputer R1025-10 as an example), for cases that need the Seeed PoE add-on and the Seeed SuperCAP UPS Module (LTC3350) installed at the same time
+**Applies to:** reComputer R10xx series (reComputer R1025-10 as an example), for cases that need the Seeed PoE add-on and the UPS Module installed at the same time
 
 **Last verified:** 2026-11-01
 
-Yes, the R1025-10 can take the Seeed PoE add-on and the Seeed SuperCAP UPS Module (LTC3350) at the same time. For the exact installation, see the "assemble-ups-and-poe-module" section of the reComputer R1000 assembly guide: https://wiki.seeedstudio.com/recomputer_r1000_assembly_guide/ .
+Yes, the R1025-10 can take the Seeed PoE add-on and the UPS Module at the same time. For the exact installation, see the "assemble-ups-and-poe-module" section of the reComputer R1000 assembly guide: https://wiki.seeedstudio.com/recomputer_r1000_assembly_guide/ .
 
 **References:**
 

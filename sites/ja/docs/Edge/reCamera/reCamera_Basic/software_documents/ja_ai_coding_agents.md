@@ -13,10 +13,10 @@ image: https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp
 slug: /recamera_2002_development_cpp_skill
 sidebar_position: 6
 last_update:
-  date: '2026-12-04'
+  date: '2026-12-22'
   author: Go
 createdAt: '2026-11-20'
-updatedAt: '2026-12-04'
+updatedAt: '2026-12-22'
 url: https://wiki.seeedstudio.com/ja/recamera_2002_development_cpp_skill/
 ---
 
@@ -33,7 +33,7 @@ import AgentSkillsInstaller from '@site/src/components/recamera/agentSkills';
 このスキルは設定に基づいて動作します。`demo.json` にデモの動作を記述し、各段階をコマンドとして実行します。デバイスを使用する前に、オフラインの各段階をすべて通過する必要があります。
 
 :::note
-このスキルは **SG200X SoC を搭載した reCamera 2002**（OS >= 0.2.4）を対象としています。reCamera Pro / RV1126B / RKNN には**対応していません**。reCamera Pro には [reCamera Pro スキル](/ja/recamera_pro_development_cpp_skill/)を使用してください。
+このスキルは **SG200X SoC を搭載した reCamera 2002**（OS >= 0.2.4）を対象としています。reCamera Pro / RV1126B / RKNN には**対応していません**。reCamera Pro には [reCamera Pro Python SDK スキル](/ja/recamera_pro_python_sdk_skill/)を使用してください。
 :::
 
 ## スキルでできること
@@ -157,13 +157,13 @@ python3 scripts/launch_demo.py --demo-dir ~/reCamera_demo/my_live --host <device
 - [reCamera 2002 C++ Dev Toolkit リポジトリ](https://github.com/Seeed-Projects/recamera-2002-cpp-dev)
 - [C/C++ を使用した reCamera での開発](https://wiki.seeedstudio.com/ja/recamera_develop_with_c_cpp/)
 - [reCamera 2002 ハードウェア仕様](https://wiki.seeedstudio.com/ja/recamera_2002_series_hardware_and_specs/)
-- [reCamera Pro 開発スキル](https://wiki.seeedstudio.com/ja/recamera_pro_development_cpp_skill/)
+- [reCamera Pro Python SDK スキル](https://wiki.seeedstudio.com/ja/recamera_pro_python_sdk_skill/)
 
 ## 質問と回答
 
 ### このスキルを reCamera Pro で使用できますか？
 
-いいえ。このスキルは **reCamera 2002（SG200X）** のみを対象としています。reCamera Pro（RV1126B / RKNN）には、[reCamera Pro 開発スキル](/ja/recamera_pro_development_cpp_skill/)を使用してください。
+いいえ。このスキルは **reCamera 2002（SG200X）** のみを対象としています。reCamera Pro（RV1126B / RKNN）には、[reCamera Pro Python SDK スキル](/ja/recamera_pro_python_sdk_skill/)を使用してください。
 
 ### トラブルシューティング用のログをエクスポートするにはどうすればよいですか？
 

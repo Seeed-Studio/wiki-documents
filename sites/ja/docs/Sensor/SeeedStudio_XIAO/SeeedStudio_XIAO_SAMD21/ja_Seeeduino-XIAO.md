@@ -1,6 +1,6 @@
 ---
-description: Seeed Studio XIAO SAMD21 入門ガイド
-title: Seeed Studio XIAO SAMD21 シリーズ入門ガイド
+description: "Microchip ATSAMD21G18A Arm Cortex-M0+（48 MHz、256 KB Flash、32 KB SRAM）を搭載し、11本のアナログ／デジタルピンとD0のDACを備えたボード。Plusモデルは30本のGPIOとリチウムイオン電池用PMICを搭載。"
+title: Seeed Studio XIAO SAMD21 シリーズ入門
 keywords:
   - xiao
 image: https://files.seeedstudio.com/wiki/Seeeduino-XIAO/img/get_sarted.webp
@@ -10,7 +10,7 @@ last_update:
   date: 10/12/2026
   author: shuxu hu
 createdAt: '2023-01-16'
-updatedAt: '2026-10-12'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/Seeeduino-XIAO/
 ---
 

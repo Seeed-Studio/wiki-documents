@@ -13,7 +13,7 @@ image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_st
 translation:
   skip: [zh-CN]
 last_update:
-  date: 12/17/2026
+  date: 12/22/2026
   author: liujunjie
 createdAt: '2026-11-14'
 url: https://wiki.seeedstudio.com/rebot_t701_ht_getting_started/
@@ -361,19 +361,34 @@ wget "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforg
 bash Miniforge3-$(uname)-$(uname -m).sh
 ```
 
-Follow the prompts to initialize Conda. Open a new terminal and return to the SDK root directory. Create the environment, then install the SDK and its dependencies.
+Initialize Conda, open a new terminal and return to the SDK root. Run the following command only when creating the `t701-ht` environment for the first time.
 
 ```bash
 conda create -n t701-ht python=3.10 pip
+```
+
+Activate the Python 3.10 environment and install the bundled 6.1.1 driver and dependencies.
+
+```bash
 conda activate t701-ht
 python -I -m pip install --no-index --find-links=motor_whl hightorque_robot==6.1.1
 python -I -m pip install -r requirements.txt
 ```
 
-Run the offline tests to check the driver version, dependencies, and robot model. You can leave the robot disconnected. Continue when the tests report `OK`.
+With the robot disconnected, check the dependencies, driver version and default URDF. The last line should read `hightorque-robot 6.1.1, URDF nq=14`.
 
 ```bash
-python -I tests/test_v2_offline.py
+python -I -m pip check
+python -I - <<'PYTHON'
+from importlib.metadata import version
+import hightorque_robot, numpy, osqp, pinocchio, scipy, yaml
+
+driver = version("hightorque-robot")
+if driver != "6.1.1":
+    raise SystemExit(f"Expected hightorque-robot 6.1.1, got {driver}")
+model = pinocchio.buildModelFromUrdf("T701-HT_URDF/urdf/T701-HT.urdf")
+print(f"hightorque-robot {driver}, URDF nq={model.nq}")
+PYTHON
 ```
 
   </div>
@@ -387,11 +402,17 @@ python -I tests/test_v2_offline.py
 
 The board requires **firmware 6.0.0 or later**. Installing the Python driver does not update the firmware.
 
-Connect the left arm to **CAN1** and the right arm to **CAN2**. The SDK selects ports in USB enumeration order. Connect only one board for the first check and look for `caf1:ffff` in the output.
+Connect the left arm to **CAN1** and the right arm to **CAN2**. Connect only one board for the first check. Look for `caf1:ffff` in the `lsusb` output, then inspect the serial port details.
 
 ```bash
 lsusb -d caf1:ffff
+for port in /dev/ttyACM* /dev/ttyUSB*; do
+    [ -c "$port" ] || continue
+    udevadm info --query=property --name="$port" | grep -E '^(DEVNAME|ID_VENDOR_ID|ID_MODEL_ID|ID_SERIAL_SHORT|ID_USB_INTERFACE_NUM)='
+done
 ```
+
+In the `udevadm` output, find the `DEVNAME` entries with `ID_VENDOR_ID=caf1` and `ID_MODEL_ID=ffff`. The driver assigns `canport_id` in the order it enumerates matching serial ports. The left arm uses the first port. The right arm needs the second port even when tested alone. Reconnecting a board or adding another one can change the order. Use the driver log in the next step to confirm the mapping. Device filenames alone do not establish port order.
 
   </div>
 </div>
@@ -402,7 +423,7 @@ lsusb -d caf1:ffff
 
 ### Read Joint and Gripper State
 
-Enter `1` for the left arm, `2` for the right arm, or `3` for both. Check that readings refresh for all seven joints and the gripper on each selected arm. Press `Ctrl+C` to exit. If you see `无反馈` (no feedback), power off and check the wiring before calibration.
+Enter `1` for the left arm, `2` for the right arm or `3` for both. The script opens the serial ports. Check the device paths next to `[CanPort1] serial ->` and `[CanPort2] serial ->` in the startup log. Verify that all seven joints and the gripper on each selected arm report fresh readings. Press `Ctrl+C` to exit and request braking. If the mapping is wrong or you see `无反馈` (no feedback), postpone calibration and motion tests. Power off before checking the wiring.
 
 ```bash
 python scripts/t701_ht_read_state.py
@@ -421,10 +442,13 @@ python scripts/t701_ht_read_state.py
   <img width={520} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-zero-pose.png" alt="T701-HT zero pose" loading="lazy" />
 </div>
 
-Run the script and select the arm. In the menu, `1` reads the state once, `2` monitors it continuously, and `0` exits.
+:::warning[Set the pose before selecting an arm]
 
-- **Set zero (`3`)**. Position the joints and gripper as shown first. This overwrites the saved zero positions with the current pose.
-- **Return to zero (`4`)**. Clear the path first. The arm will move to the saved zero positions.
+Position the joints and grippers as shown. Run the script and enter `1` for the left arm, `2` for the right arm or `3` for both. **Once you press Enter and the prechecks pass, the script immediately overwrites the saved zeros with the current positions. There is no second confirmation.** To read state only, use the previous step.
+
+:::
+
+In dual-arm mode the script checks both arms before writing. If either precheck fails, it cancels both writes. After the checks pass, the two writes run independently and only one may succeed. Verify the result for each arm. After success the script displays live feedback until you press `Ctrl+C`.
 
 ```bash
 python scripts/t701_ht_set_zero.py
@@ -451,13 +475,13 @@ cd scripts
 
 #### Gravity Compensation
 
-The demo applies gravity compensation `G(q)` within the joint torque limits so you can move the arm more easily by hand.
+The demo sends gravity compensation torques as soon as the selected arms pass the feedback checks. Verify the motor and URDF joint directions before starting. The demo applies `joint_signs` to the measured angles, converts the model torques `G(q)` back to motor coordinates and limits them before sending.
 
 ```bash
 python t701_ht_gravity_compensation.py
 ```
 
-Support the arm and press `Ctrl+C` to stop the motors.
+Support the arm, press `Ctrl+C` to request braking and check that the arm has stopped.
 
 For more examples, see [Kinematics and Keyboard Control with Pinocchio](https://wiki.seeedstudio.com/rebot_t701_ht_pinocchio/) and [VR Teleoperation](https://wiki.seeedstudio.com/rebot_t701_ht_vr/).
 

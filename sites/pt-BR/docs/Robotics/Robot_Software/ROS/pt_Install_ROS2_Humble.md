@@ -1,5 +1,5 @@
 ---
-description: "Guia passo a passo para instalar o ROS 2 Humble no Ubuntu e no Jetson: configuração do repositório, instalação, criação do workspace e primeiros nós."
+description: 'Guia passo a passo para instalar o ROS 2 Humble no Ubuntu e no Jetson: configuração do repositório, instalação, criação do espaço de trabalho e primeiros nós.'
 title: Instalar o ROS2 Humble
 keywords:
   - NVIDIA
@@ -11,7 +11,7 @@ last_update:
   date: 5/28/2025
   author: ZhuYaoHui
 createdAt: '2025-05-28'
-updatedAt: '2026-03-16'
+updatedAt: '2026-10-29'
 url: https://wiki.seeedstudio.com/pt-br/install_ros2_humble/
 ---
 
@@ -20,14 +20,14 @@ import TabItem from '@theme/TabItem';
 
 # Instalação do ROS2 Humble
 
-ROS 2 é um middleware de robótica open-source de próxima geração, projetado para construir sistemas robóticos em tempo real, confiáveis e escaláveis. Este wiki demonstrará o processo detalhado de instalação do ROS 2 usando o Jetson como exemplo.
+O ROS 2 é um middleware de robótica de código aberto de próxima geração, projetado para criar sistemas robóticos confiáveis, escaláveis e em tempo real. Este wiki demonstrará o processo detalhado de instalação do ROS 2 usando o Jetson como exemplo.
 
 
 <Tabs>
 
 <TabItem value="JP5.1.2" label="JP5.1.2">
 
-## Definir localidade (Locale)
+## Configurar a localidade
 ```bash
 locale  # check for UTF-8
 sudo apt update && sudo apt install locales
@@ -44,7 +44,7 @@ sudo apt install software-properties-common
 sudo add-apt-repository universe
 ```
 
-## Inicializar fontes (Escolha uma região)
+## Inicializar fontes (escolha uma região)
 ```bash
 # US Region
 echo 'deb https://isaac.download.nvidia.com/isaac-ros/ubuntu/main focal main' | sudo tee -a /etc/apt/sources.list
@@ -53,7 +53,7 @@ echo 'deb https://isaac.download.nvidia.com/isaac-ros/ubuntu/main focal main' | 
 echo 'deb https://isaac.download.nvidia.cn/isaac-ros/ubuntu/main focal main' | sudo tee -a /etc/apt/sources.list
 ```
 
-## Adicionar repositório APT do ROS 2
+## Adicionar o repositório APT do ROS 2
 ```bash
 sudo apt update && sudo apt install curl -y \
 && sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
@@ -61,18 +61,18 @@ sudo apt update && sudo apt install curl -y \
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu focal main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
 ```
 
-## Instalar ROS2
+## Instalar o ROS2
 ```bash
 sudo apt update
 sudo apt install ros-humble-desktop-full  # Options: ros-humble-desktop-full, ros-humble-desktop, or ros-humble-ros-base
 ```
 
-## Instalar ferramentas de build adicionais
+## Instalar ferramentas adicionais de compilação
 ```bash
 sudo apt install ros-dev-tools
 ```
 
-## Inicializar ambiente do ROS
+## Inicializar o ambiente ROS
 ```bash
 sudo rosdep init
 rosdep update
@@ -88,7 +88,7 @@ source ~/.bashrc
 
 <TabItem value="JP6.2" label="JP6.2">
 
-No dispositivo Jetson, abra um terminal e insira o seguinte comando:
+No dispositivo Jetson, abra um terminal e digite o seguinte comando:
 
 ```bash
 sudo apt install software-properties-common -y
@@ -109,7 +109,9 @@ sudo apt install ros-humble-desktop -y
 
 </Tabs>
 
-Para verificar se o ROS2 foi instalado com sucesso, podemos criar dois novos terminais no dispositivo e executar os seguintes comandos, respectivamente.
+Para verificar se o ROS2 foi instalado com sucesso, podemos abrir dois novos terminais no dispositivo e executar os seguintes comandos, respectivamente.
+
+Se o seu shell não carregar o ROS 2 Humble automaticamente, execute `source /opt/ros/humble/setup.bash` em cada terminal Bash antes de iniciar os nós.
 
 ```bash
 # terminal1
@@ -123,11 +125,11 @@ ros2 run demo_nodes_py listener
   <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ros/ros_test.png"/>
 </div>
 
-Se ambos os terminais imprimirem as mensagens, isso significa que o ROS 2 Humble foi instalado com sucesso! 🎉
+Se ambos os terminais exibirem as mensagens, isso significa que o ROS 2 Humble foi instalado com sucesso! 🎉
 
-## Suporte Técnico & Discussão sobre Produtos
+## Suporte técnico e discussão sobre produtos
 
-Obrigado por escolher nossos produtos! Estamos aqui para fornecer diferentes tipos de suporte para garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+Obrigado por escolher nossos produtos! Estamos aqui para oferecer diferentes formas de suporte e garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a> 

@@ -1,6 +1,6 @@
 ---
-description: 在 XIAO RP2350 开发板上使用 Arduino
-title: Seeed Studio XIAO RP2350(Arduino) 入门指南
+description: "Raspberry Pi RP2350 双核 Arm Cortex-M33（150 MHz、2 MB 闪存、520 KB SRAM）Arduino 指南，涵盖 19 个支持 PWM 的 GPIO、3 个 ADC 引脚、RGB LED 和电池供电。"
+title: Seeed Studio XIAO RP2350 入门指南（Arduino）
 image: https://files.seeedstudio.com/wiki/XIAO-RP2350/img/2-102010550_XIAO_RP2350-45font_1.webp
 slug: /xiao_rp2350_arduino
 sidebar_position: 1
@@ -8,7 +8,7 @@ last_update:
   date: 05/27/2026
   author: Carla
 createdAt: '2024-10-30'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/xiao_rp2350_arduino/
 ---
 import Tabs from '@theme/Tabs';

@@ -10,7 +10,7 @@ slug: /recamera_pro_api_network
 sku: 10003420
 sidebar_position: 6
 last_update:
-  date: 09/21/2026
+  date: 12/25/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -33,6 +33,7 @@ url: https://wiki.seeedstudio.com/recamera_pro_api_network/
 | GET | `/network/wifi-list` | Scan nearby Wi-Fi networks |
 | POST | `/network/wifi` | Connect to Wi-Fi |
 | DELETE | `/network/wifi` | Disconnect or forget Wi-Fi |
+| POST | `/network/wifi-internet` | Check Internet reachability over Wi-Fi |
 | GET | `/web/setting` | Query HTTP API settings |
 | POST | `/web/setting` | Set HTTP API settings |
 | GET | `/ftp/setting` | Query FTP service settings |
@@ -63,7 +64,8 @@ Response:
     "sAddress": "40:FD:F3:25:1A:8E",
     "sDNS1": "202.96.134.133",
     "sDNS2": "223.5.5.5",
-    "sInterface": "wlan0"
+    "sInterface": "wlan0",
+    "sNicSpeed": "100baseT/Full"
   }
 }
 ```
@@ -72,12 +74,13 @@ Response:
 |---|---|
 | `dIpv4.sV4Address` | IPv4 address |
 | `dIpv4.sV4Gateway` | IPv4 gateway |
-| `dIpv4.sV4Method` | IP assignment method, `dhcp` or `static` |
+| `dIpv4.sV4Method` | IP assignment method, `dhcp` or `static` (manual) |
 | `dIpv4.sV4Netmask` | IPv4 subnet mask |
 | `dLink.sDNS1` / `dLink.sDNS2` | DNS servers |
 | `dLink.sAddress` | MAC address |
 | `dLink.sInterface` | Network interface name, e.g. `eth0` or `wlan0` |
 | `dLink.iPower` | Interface power state |
+| `dLink.sNicSpeed` | Link speed, e.g. `100baseT/Full` |
 | `dLink.bEnableMethod` | Whether manual configuration is enabled |
 
 ### Set Configuration
@@ -86,6 +89,8 @@ Response:
 PUT /network/lan
 PUT /network/wlan
 ```
+
+POST is also accepted for these endpoints.
 
 Request body:
 
@@ -110,9 +115,16 @@ Response:
 ```json
 {
   "code": 0,
-  "message": "SUCCESS TO SET IP"
+  "message": "SUCCESS TO SET IP",
+  "sExpectedIp": "192.168.8.123",
+  "sDnsPending": true
 }
 ```
+
+| Field | Description |
+|---|---|
+| `sExpectedIp` | Expected IP address when switching to DHCP; not present for manual (static) configuration |
+| `sDnsPending` | `true` means DNS has not been assigned yet; wait and query again |
 
 ## Current Wi-Fi Info
 
@@ -135,7 +147,7 @@ Response:
 ```json
 {
   "iPower": 1,
-  "id": 1,
+  "iId": 1,
   "sType": "wifi"
 }
 ```
@@ -143,7 +155,7 @@ Response:
 | Field | Description |
 |---|---|
 | `iPower` | Wi-Fi power state, `1` on, `0` off |
-| `id` | Interface ID |
+| `iId` | Interface ID |
 | `sType` | Interface type |
 
 ### Toggle Wi-Fi Power
@@ -248,6 +260,31 @@ Response:
 | `-1` | Timeout |
 | `-2` | Wrong password |
 
+## Wi-Fi Internet Connectivity
+
+Check whether the device can reach the Internet through the current Wi-Fi connection:
+
+```text
+POST /network/wifi-internet
+```
+
+Response:
+
+```json
+{
+  "code": 0,
+  "iAgeSec": 0,
+  "sDetail": "223.5.5.5:53",
+  "sState": "reachable"
+}
+```
+
+| Field | Description |
+|---|---|
+| `iAgeSec` | Age of the connectivity result in seconds |
+| `sDetail` | Probe detail, e.g. the DNS server used for the check |
+| `sState` | Connectivity state, e.g. `reachable` |
+
 ## HTTP API Settings
 
 ### Query Settings
@@ -347,6 +384,39 @@ Error codes:
 | `10004` | FTP port out of range |
 | `10005` | FTP port already in use |
 
+## Q&A
+
+### The device is unreachable after changing network settings, what should I do?
+
+The IP address may have changed. When switching to DHCP, check `sExpectedIp` in the response and wait for `sDnsPending` to clear, then query `GET /network/lan` or `GET /network/wifi` from the new address. If the device is lost, recover via a direct network connection or the default AP address `192.168.42.1`.
+
+### Wi-Fi connects but there is no Internet access, how do I check?
+
+Call `POST /network/wifi-internet` and inspect `sState`. If it is not `reachable`, verify the upstream router, DNS settings (`dLink.sDNS1` / `sDNS2`), and signal strength (`iRssi` from `/network/wifi-list`).
+
+### How to export logs for support
+
+If a network problem persists, collect the device logs and send them to technical support:
+
+1. Make sure SSH is enabled (Web UI connection settings, or `POST /system/ssh` with `{"bRunning": true}`), then pack the logs on the device:
+
+```bash
+ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
+```
+
+2. Pull the archive back to your computer:
+
+```bash
+scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
+```
+
+3. Record the firmware version and device model:
+
+```bash
+curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
+```
+
+Send the log archive, a problem description (what you did / what happened / what you expected), and the hardware model and firmware version to **techsupport@seeed.io**. See [Collect Logs for Support](/recamera_pro_collect_logs/) for more ways to gather logs.
 
 ## Technical Support and Product Discussion
 

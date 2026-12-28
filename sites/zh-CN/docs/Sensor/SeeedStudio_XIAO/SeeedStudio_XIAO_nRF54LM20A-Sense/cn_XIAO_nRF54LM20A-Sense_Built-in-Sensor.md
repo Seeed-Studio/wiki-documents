@@ -1,10 +1,10 @@
 ---
-title: XIAO nRF54LM20A Sense 板载传感器使用方法
+title: XIAO nRF54LM20A Sense 内置传感器的使用
 description: ''
 keywords:
   - xiao
   - nrf54lm20a
-  - pin_multiplexing
+  - 引脚复用
 image: https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/XIAO_nRF54LM20A_IMU_MIC.webp
 slug: /xiao_nrf54lm20a_with_onboard
 sku: 100018440
@@ -12,11 +12,11 @@ last_update:
   date: 05/13/2026
   author: Zeller
 createdAt: '2025-05-15'
-updatedAt: '2026-09-02'
+updatedAt: '2026-09-01'
 url: https://wiki.seeedstudio.com/cn/xiao_nrf54lm20a_with_onboard/
 ---
 
-# XIAO nRF54LM20A Sense 板载传感器使用方法
+# XIAO nRF54LM20A Sense 内置传感器的使用
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/getting_start/8.IMU_MIC.png" style={{width:400, height:'auto'}}/></div>
 
@@ -41,23 +41,23 @@ url: https://wiki.seeedstudio.com/cn/xiao_nrf54lm20a_with_onboard/
   </table>
 </div>
 
-XIAO nRF54LM20A Sense 配备了丰富的板载传感器，可支持多场景应用。其集成了用于姿态识别的 LSM6DS3TR-C 六轴传感器，以及支持 PDM 数字输出和全向拾音的 MSM261DGT006 数字 MEMS 麦克风，适用于智能语音场景。本文将介绍基于 XIAO nRF54LM20A 丰富板载外设的开发与使用方法。
+XIAO nRF54LM20A Sense 配备了丰富的板载传感器，支持多种应用场景。其中包括用于姿态识别的 LSM6DS3TR-C 六轴传感器，以及支持 PDM 数字输出和全向拾音的 MSM261DGT006 数字 MEMS 麦克风，适用于智能语音场景。本文介绍基于 XIAO nRF54LM20A 丰富板载外设的开发和使用方法。
 
 :::tip
 
-- 本文基于 PlatformIO 构建系统和 Zephyr RTOS 进行开发。如果你之前没有相关经验，请参考 [Getting Started With SeeedStudio XIAO nRF54LM20A](https://wiki.seeedstudio.com/cn/xiao_nrf54lm20a_sense_getting_started/)
+- 本文基于 PlatformIO 构建系统和 Zephyr RTOS 进行开发。如果您此前没有使用经验，请参阅 [SeeedStudio XIAO nRF54LM20A 入门指南](https://wiki.seeedstudio.com/cn/xiao_nrf54lm20a_sense_getting_started/)
 
 :::
 
 ## 硬件准备
 
-本文基于 XIAO nRF54LM20A Sense 进行开发，你需要提前准备好相关硬件。
+本文基于 XIAO nRF54LM20A Sense 进行开发，您需要提前准备相关硬件。
 
 <div className="table-center">
 <table align="center">
  <tr>
    <th>Seeed Studio XIAO nRF54LM20A Sense</th>
-   <th>6x10 RGB WS2812 Matrix for Seeed Studio XIAO</th>
+   <th>适用于 Seeed Studio XIAO 的 6x10 RGB WS2812 点阵</th>
  </tr>
  <tr>
     <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/1X1A9197.jpg" style={{width:400, height:'auto'}}/></div></td>
@@ -80,20 +80,20 @@ XIAO nRF54LM20A Sense 配备了丰富的板载传感器，可支持多场景应�
 
 ## IMU
 
-LSM6DS3TR-C 是一款集成 3 轴数字加速度计和 3 轴数字陀螺仪的六轴传感器，属于意法半导体推出的 iNEMO 惯性测量单元（IMU）。在 XIAO nRF54LM20A Sense 上，该传感器支持中断触发数据输出，具有 ±2/±4/±8/±16 g 的加速度全量程范围和 ±125/±250/±500/±1000/±2000 dps 的角速度范围，并支持持续低功耗模式，适用于多种运动检测场景。板载芯片通过 I2C 协议与其通信以获取数据。
+LSM6DS3TR-C 是一款集成三轴数字加速度计和三轴数字陀螺仪的六轴传感器，属于意法半导体推出的 iNEMO 惯性测量单元（IMU）。在 XIAO nRF54LM20A Sense 上，该传感器支持中断触发的数据输出。其加速度满量程范围为 ±2/±4/±8/±16 g，角速度范围为 ±125/±250/±500/±1000/±2000 dps，并支持持续低功耗模式，适用于各种运动检测场景。板载芯片通过 I2C 协议与其通信以获取数据。
 :::tip
 
-- 关于 LSM6DS3TR-C 的更多信息，请访问：[Product overview for LSM6DS3TR-C](https://www.st.com/en/mems-and-sensors/lsm6ds3tr-c.html) 和 [LSM6DS3TR-C Datasheet](https://www.st.com/resource/en/datasheet/lsm6ds3tr-c.pdf)
+- 有关 LSM6DS3TR-C 的更多信息，请访问：[LSM6DS3TR-C 产品概述](https://www.st.com/en/mems-and-sensors/lsm6ds3tr-c.html)和 [LSM6DS3TR-C 数据手册](https://www.st.com/resource/en/datasheet/lsm6ds3tr-c.pdf)
 
 :::
 
 ### 获取六轴数据
 
-1. 修改设备树文件 `app.overlay`，将 LSM6DS3TR-C 使用的硬件引脚绑定到设备树中。将 IMU_SDA 和 IMU_SCL 绑定到 i2c30 节点，对应 XIAO nRF54LM20A Sense 上的 P0.08 和 P0.07。将中断触发引脚 IMU_INT1 绑定到 P0.06。
+1. 修改设备树文件 `app.overlay`，将 LSM6DS3TR-C 使用的硬件引脚绑定到设备树。将 IMU_SDA 和 IMU_SCL 绑定到 i2c30 节点，分别对应 XIAO nRF54LM20A Sense 上的 P0.08 和 P0.07。将中断触发引脚 IMU_INT1 绑定到 P0.06。
 
 :::tip
 
-- 关于 XIAO nRF54LM20A 的引脚分布，请点击 [XIAO nRF54LM20A Sense Pin List](https://wiki.seeedstudio.com/cn/xiao_nrf54lm20a_getting_started/#硬件概述) 查看详情。
+- 有关 XIAO nRF54LM20A 的引脚分布，请点击 [XIAO nRF54LM20A Sense 引脚列表](https://wiki.seeedstudio.com/cn/xiao_nrf54lm20a_getting_started/#硬件概述)查看详情。
 
 :::
 
@@ -129,7 +129,7 @@ LSM6DS3TR-C 是一款集成 3 轴数字加速度计和 3 轴数字陀螺仪的�
 
 ```
 
-2. 修改 prj.conf 文件，开启 I2C 和中断触发相关配置。
+2. 修改 prj.conf 文件，启用 I2C 和中断触发配置。
 
 ```prj
 CONFIG_STDOUT_CONSOLE=y
@@ -152,7 +152,7 @@ CONFIG_CBPRINTF_COMPLETE=y
 
 ```
 
-3. 编写程序，通过 USB 串口输出获取到的 3 轴数字加速度计数据和 3 轴数字陀螺仪数据。
+3. 编写程序，通过 USB 串口输出获取的三轴数字加速度计数据和三轴数字陀螺仪数据。
 
 <details>
 
@@ -369,10 +369,10 @@ int main(void)
 <br/>
 
 :::tip
-如果你想直接验证 IMU 的性能，请克隆 Platform-seeedboards 仓库，在 examples 目录下找到 zephyr-imu 示例，然后编译并烧录程序以开始测试。
+如果想直接验证 IMU 的性能，请克隆 Platform-seeedboards 仓库，在 examples 目录下找到 zephyr-imu 示例，然后编译并烧录程序以开始测试。
 
 <div class="github_container" style={{textAlign: 'center'}}>
-    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/boards" target="_blank" rel="noopener noreferrer">
+    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-imu" target="_blank" rel="noopener noreferrer">
     <strong><span><font color={'FFFFFF'} size={"4"}> 下载库文件</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
@@ -381,7 +381,7 @@ int main(void)
 
 #### 结果
 
-烧录固件后，你可以在电脑上打开串口助手进行数据查看。触发频率为 12.5 Hz，间隔为 80 毫秒。
+烧录固件后，可以在电脑上打开串口助手查看数据。触发频率为 12.5 Hz，间隔为 80 毫秒。
 
 - 三轴数字加速度计：测量 X、Y 和 Z 轴方向的加速度。
 - 三轴数字陀螺仪：测量绕 X、Y 和 Z 轴的角速度。
@@ -389,7 +389,7 @@ int main(void)
 :::tip
 
 1. 通过串口监视器查看数据时，将波特率设置为 115200。
-2. 在 PlatformIO IDE 串口监视器中，在 **platformio.ini** 配置文件中将波特率指定为 115200。
+2. 在 **platformio.ini** 配置文件中将 PlatformIO IDE 串口监视器的波特率指定为 115200。
 
 ```ini
 [env:seeed-xiao-nrf54lm20a]
@@ -405,19 +405,19 @@ monitor_speed = 115200
 
 ### 应用
 
-IMU 可以融合三轴加速度数据，计算俯仰、偏航和横滚姿态角，用于姿态识别。它还可以与相应的控制器配合实现运动控制，或应用于姿态触发唤醒等低功耗场景。
+IMU 可以融合三轴加速度数据，计算俯仰角、偏航角和横滚角，以实现姿态识别。它还可以配合相应的控制器实现运动控制，或应用于姿态触发唤醒等低功耗场景。
 
 #### 电子海洋
 
 这是一个基于 XIAO nRF54LM20A Sense 板载 IMU 的示例。它采集姿态数据并融合加速度信息，将运动状态映射到 RGB 灯板上，实现可视化的海洋律动效果。
 
-- **倾斜水位控制** — 通过左右横滚倾斜调节水位高度
-- **波浪动画** — 三层频率叠加的波面，2D 波浪传播和边缘反射效果
-- **流体惯性** — 具有动量的水面；快速倾斜会产生过冲以及随后的晃动回弹
-- **翻转检测** — 板子翻转时显示自动镜像
-- **动态色彩** — 每一列随机渐变切换海洋色调
+- **倾斜水位控制** — 通过左右横滚倾斜调整水位高度
+- **波浪动画** — 三层频率叠加的波面、二维波浪传播和边缘反射效果
+- **流体惯性** — 水面具有动量；快速倾斜会导致过冲和随后的晃荡回弹
+- **翻转检测** — 开发板翻转时，显示画面自动镜像
+- **动态色彩** — 每一列随机切换渐变海洋色调
 
-此外，你可以通过在 main.c 中的宏定义修改板载 RGB 阵列配置。
+此外，还可以通过 main.c 中的宏定义修改开发板的 RGB 阵列配置。
 
 ```cpp
 #define COLS 10          // Number of matrix columns
@@ -430,7 +430,7 @@ IMU 可以融合三轴加速度数据，计算俯仰、偏航和横滚姿态角�
 
 ##### 使用说明
 
-1. 将对应程序 [imu_ocean-main.c](https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/RES/imu_ocean_main.c) 的内容复制并粘贴到 main.c 中。<br/>
+1. 复制对应程序 [imu_ocean-main.c](https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/RES/imu_ocean_main.c) 的内容，并粘贴到 main.c 中。<br/>
 
 2. 修改设备树文件 `app.overlay`。
 
@@ -542,19 +542,19 @@ CONFIG_LOG_MODE_IMMEDIATE=y
 <iframe width="560" height="315" src="https://www.youtube.com/embed/WHPSAryN-W4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div><br/>
 
-- 同时，串口也会输出对应的 IMU 数据以及当前波浪的水位高度。
+- 同时，串口也会输出相应的 IMU 数据和当前波浪水位高度。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_imu_2.png" style={{width:800, height:'auto'}}/></div>
 
 #### IMU 唤醒
 
-在本例程中，RGB 的绿色通道在上电后会点亮然后熄灭，随后系统进入超低功耗睡眠模式。当板子检测到轻敲时，XIAO nRF54LM20A Sense 将通过中断被唤醒。轻敲事件会被记录并通过串口打印输出。
+在此例程中，上电后 RGB 的绿色通道会亮起并熄灭，随后系统进入超低功耗睡眠模式。当开发板检测到敲击时，XIAO nRF54LM20A Sense 将通过中断唤醒。敲击事件会被记录并通过串口打印。
 
-下载该例程即可实现 IMU 唤醒功能。
+下载例程以实现 IMU 唤醒功能。
 
-1. 下载 [imu-click-main.c](https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/RES/imu_click_main.c) 程序，并用其内容替换 main.c。
+1. 下载 [imu-click-main.c](https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/RES/imu_click_main.c) 程序，并用其替换 main.c 的内容。
 
-2. 修改设备树文件 `app.overlay` 并添加所需的节点配置。
+2. 修改设备树文件 `app.overlay`，并添加所需的节点配置。
 
 ```dts
 /*
@@ -624,7 +624,7 @@ CONFIG_LOG_MODE_IMMEDIATE=y
 };
 ```
 
-3. 在 prj.conf 中启用相关 IMU 配置
+3. 在 prj.conf 中启用相关的 IMU 配置
 
 ```prj
 CONFIG_STDOUT_CONSOLE=y
@@ -650,17 +650,17 @@ CONFIG_LOG_MODE_IMMEDIATE=y
 ```
 
 <br/>
-- 烧录并上电后，RGB-G LED 会短暂闪烁。轻敲板子任意位置即可点亮 RGB-G LED。
+- 烧录并上电后，RGB-G LED 会短暂闪烁。敲击开发板上的任意位置即可点亮 RGB-G LED。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_imu_3_1.gif" style={{width:800, height:'auto'}}/></div>
 
-- 同时，轻敲事件信息也会通过串口输出。
+- 同时，敲击事件信息也会通过串口输出。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_imu_3.png" style={{width:800, height:'auto'}}/></div>
 <br/>
 :::tip
 
-感应位置仅供参考。准确的轻敲位置识别取决于 IMU 融合控制算法。
+感应位置仅供参考。准确识别敲击位置取决于 IMU 融合控制算法。
 
 :::
 
@@ -668,13 +668,13 @@ CONFIG_LOG_MODE_IMMEDIATE=y
 
 XIAO nRF54LM20A Sense 采用的芯片内置 GRTC 硬件资源，无需额外的 RTC 模块即可实现 RTC 功能。
 
-RTC 支持时间戳计数，即使在断电后也能记录运行时间，方便进行日志记录和时间追踪。
+RTC 支持时间戳计数，即使断电后也能记录运行时间，便于日志记录和时间跟踪。
 
-本节介绍在 XIAO nRF54LM20A Sense 上实现的一个示例程序。上电后，通过 RTC 从编译时间开始获取时间戳，并每秒打印一次数据。进入 System OFF 模式后，系统将由 RTC 闹钟唤醒以继续计数。
+本节介绍一个在 XIAO nRF54LM20A Sense 上实现的示例程序。上电后，程序通过 RTC 获取从编译时间开始的时间戳，并每秒打印一次数据。进入系统关闭模式后，系统将由 RTC 闹钟唤醒并继续计数。
 
-1. 将 [rtc-main.c](https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/RES/rtc-main.c) 拷贝到 main.c 文件中，使用 RTC 功能打印时间戳。
+1. 将 [rtc-main.c](https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/RES/rtc-main.c) 的内容复制到 main.c 文件中。使用 RTC 功能打印时间戳。
 
-2. 修改设备树 `app.overlay` 以使能 RTC 节点。
+2. 修改设备树 `app.overlay`，启用 RTC 节点。
 
 ```dts
 / {
@@ -704,7 +704,7 @@ RTC 支持时间戳计数，即使在断电后也能记录运行时间，方便�
 };
 ```
 
-3. 编辑 prj.conf 文件以使能相关 RTC 配置。
+3. 编辑 prj.conf 文件，启用相关的 RTC 配置。
 
 ```prj
 # Console and serial
@@ -732,16 +732,16 @@ CONFIG_CRC=y
 CONFIG_NEWLIB_LIBC=y
 ```
 
-### 结果
+### 运行结果
 
-- 程序从编译和烧录的时间开始计数。打开串口工具观察运行效果，所有预期功能均已实现。
+- 程序从编译和烧录时的时间开始计数。打开串口工具观察运行效果，所有预期功能均已实现。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_rtc_1.png" style={{width:800, height:'auto'}}/></div>
 <br/>
 
-## MIC 
+## 麦克风 
 
-XIAO nRF54LM20A Sense 搭载 MSM261DGT006 数字 MEMS 麦克风用于语音输入。它通过 PDM 接口直接连接，无需 ADC。适用于可穿戴设备、智能设备、语音识别、音频录制以及其他需要声学感知功能的应用场景。
+XIAO nRF54LM20A Sense 配备 MSM261DGT006 数字 MEMS 麦克风，用于语音输入。它通过 PDM 接口直接连接，无需 ADC。适用于可穿戴设备、智能设备、语音识别、音频录制等需要声音感知功能的应用场景。
 
 :::tip
 
@@ -751,16 +751,16 @@ XIAO nRF54LM20A Sense 搭载 MSM261DGT006 数字 MEMS 麦克风用于语音输�
 
 ### 音频录制与 BLE 上传
 
-本节通过一个语音示例演示麦克风功能，具体流程如下：
+本节通过一个语音示例演示麦克风功能。具体流程如下：
 
-- 按下 BOOT 按钮，RGB-G LED 常亮并开始录音；再次按下停止录音（最长 10 秒）。
-- 录音结束后，音频文件将通过蓝牙发送到上位机。传输过程中 RGB-G LED 闪烁。
+- 按下 BOOT 按钮，RGB-G LED 将保持常亮并开始录音；再次按下可停止录音（最长 10 秒）。
+- 录音结束后，音频文件将通过蓝牙发送至上位机。传输期间 RGB-G LED 闪烁。
 - 在 Windows 上运行接收脚本，将音频文件保存到 `./recordings` 目录。
-- 传输完成后 RGB-G LED 熄灭。
+- 传输完成后，RGB-G LED 熄灭。
 
-1. 将 <a href="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/main.c" download>mic-main.c</a> 程序拷贝到 `main.c` 中。
+1. 将 <a href="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/main.c" download>mic-main.c</a> 中的程序复制到 `main.c`。
 
-2. 修改设备树文件 `app.overlay` 以绑定 BLE 节点。
+2. 修改设备树文件 `app.overlay`，绑定 BLE 节点。
 
 ```dts
 /*
@@ -799,7 +799,7 @@ XIAO nRF54LM20A Sense 搭载 MSM261DGT006 数字 MEMS 麦克风用于语音输�
 };
 ```
 
-2. 修改 `prj.conf` 文件以使能蓝牙和麦克风相关配置，并将蓝牙设备名称设置为 **XIAO-MIC**。
+2. 修改 `prj.conf` 文件，启用蓝牙和麦克风的相关配置，并将蓝牙设备名称设置为 **XIAO-MIC**。
 
 ```prj
 # ===== Audio / DMIC =====
@@ -866,13 +866,13 @@ CONFIG_BT_CTLR_ASSERT_OPTIMIZE_FOR_SIZE=n
 
 ```
 
-### 结果
+### 运行结果
 
-编译并烧录程序，然后在 Windows 电脑上借助脚本通过蓝牙接收录制的音频。
+编译并烧录程序，然后借助脚本使用 Windows 电脑通过蓝牙接收录制的音频。
 
 1. 运行 Python 脚本
 
-在执行前安装所需依赖库：
+运行前安装所需的依赖库：
 
 ```bash
 pip install bleak 
@@ -1053,29 +1053,29 @@ python ble_recorder_receiver.py
 ```
 
 :::tip
-BLE UUID 已在 Python 程序中配置好，因此运行脚本后会自动连接。
+BLE UUID 已在 Python 程序中配置，因此运行脚本后会自动连接。
 :::
 
-2. 检查结果
+2. 查看结果
 
-- 按下 BOOT 键开始录音。常亮的绿色 RGB LED 表示正在录音。你可以对着麦克风大声说话，然后再次按下 BOOT 键停止录音。闪烁的绿色 RGB LED 表示正在传输音频文件。
+- 按下 BOOT 按键开始录音。RGB LED 绿灯常亮表示正在录音。您可以对着麦克风大声说话，然后再次按下 BOOT 按键停止录音。RGB LED 绿灯闪烁表示正在传输音频文件。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_mic_1.gif" style={{width:800, height:'auto'}}/></div>
 <br/>
 
-- 打开串口，会打印日志。请将波特率设置为 921600。
+- 打开串口，即可看到打印的日志。请将波特率设置为 921600。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_mic_2.png" style={{width:800, height:'auto'}}/></div>
 <br/>
 
-- 将显示接收到的音频文件及其字节大小。
+- 接收到的音频文件及其字节大小将显示出来。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_mic_3.png" style={{width:800, height:'auto'}}/></div>
 <br/>
 
 ## 技术支持与产品讨论
 
-感谢你选择我们的产品！我们为你提供多种支持，确保你在使用我们产品的过程中尽可能顺利。我们提供多种沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们致力于为您提供多种支持，确保您尽可能顺畅地使用我们的产品。我们提供多个沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

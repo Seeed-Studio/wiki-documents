@@ -1,15 +1,15 @@
 ---
-description: Ethernet拡張ボード
-title: Ethernet拡張ボード
+description: "ENC28J60 SPI Ethernet HAT を使用し、40ピンの Raspberry Pi 互換ヘッダーを介して Wio Terminal に有線 10BASE-T Ethernet を追加します。"
+title: Ethernet 拡張ボード
 keywords:
-  - Wio_terminal Extension_Board
+  - Wio_terminal 拡張ボード
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Wio-Terminal-Ethernet
 sku: 103990283, A1716470
 last_update:
-  date: 05/15/2025
+  date: 1/30/2023
   author: jianjing Huang
-createdAt: '2025-05-27'
+createdAt: '2023-01-18'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Wio-Terminal-Ethernet/
 ---

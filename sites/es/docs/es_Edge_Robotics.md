@@ -60,7 +60,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/es/rebot_b601_rs_getting_started/"><span className="step-index">1</span><div><b>Inicio rápido de reBot-RS</b></div></a>
         <a className="step-card" href="/es/rebot_arm_b601_rs_lerobot/"><span className="step-index">2</span><div><b>reBot-RS con LeRobot</b></div></a>
         <a className="step-card" href="/es/rebot_arm_b601_rs_pinocchio_meshcat/"><span className="step-index">3</span><div><b>reBot-RS con Pinocchio</b></div></a>
-        <a className="step-card" href="/es/rebot_arm_b601_rs_mit_control/"><span className="step-index">4</span><div><b>SDK del motor de reBot-RS</b></div></a>
+        <a className="step-card" href="/es/rebot_arm_b601_rs_mit_control/"><span className="step-index">4</span><div><b>SDK de motores de reBot-RS</b></div></a>
         <a className="step-card" href="/es/sensecraft_robotics/"><span className="step-index">🖥️</span><div><b>VLA sin código: plataforma SenseCraft Robotics</b></div></a>
       </div>
     </div>
@@ -69,14 +69,15 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
       <div className="learning-steps rebot-rs-applications">
         <a className="step-card" href="/es/rebot_arm_b601_rs_grasping_demo/"><span className="step-index">1</span><div><b>reBot-RS con agarre visual</b></div></a>
         <a className="step-card" href="/es/rebot_arm_b601_rs_python_visual_grasping/"><span className="step-index">2</span><div><b>Agarre visual con múltiples motores de reBot-RS</b></div></a>
-        <a className="step-card" href="/es/rebot_arm_b601_rs_camera_follow/"><span className="step-index">3</span><div><b>Seguimiento de muñeca de reBot-RS</b></div></a>
-        <a className="step-card" href="/es/rebot_arm_b601_rs_bimanual/"><span className="step-index">4</span><div><b>Colaboración bimanual de reBot-RS</b></div></a>
+        <a className="step-card" href="/es/rebot_arm_b601_rs_camera_follow/"><span className="step-index">3</span><div><b>Seguimiento de muñeca con reBot-RS</b></div></a>
+        <a className="step-card" href="/es/rebot_arm_b601_rs_bimanual/"><span className="step-index">4</span><div><b>Colaboración bimanual con reBot-RS</b></div></a>
         <a className="step-card" href="/es/rebot_arm_b601_rs_ros2_integration/"><span className="step-index">5</span><div><b>reBot-RS con ROS2</b></div></a>
         <a className="step-card" href="/es/rebot_arm_b601_rs_isaacsim/"><span className="step-index">6</span><div><b>reBot-RS con Isaac Sim</b></div></a>
         <a className="step-card" href="/es/rebot_arm_b601_rs_web_simulator_developer_guide/"><span className="step-index">7</span><div><b>Sistema de control web de reBot-RS: robot real y MuJoCo</b></div></a>
         <a className="step-card" href="/es/wrc_demo_tutorial/"><span className="step-index">8</span><div><b>reBot-RS con Agent Claw</b></div></a>
         <a className="step-card" href="/es/rebot_arm_b601_rs_ping_pong/"><span className="step-index">9</span><div><b>Ping-pong con reBot-RS</b></div></a>
         <a className="step-card" href="/es/rebot_arm_b601_rs_parameter_identification/"><span className="step-index">10</span><div><b>Identificación de parámetros y control dinámico de reBot-RS</b></div></a>
+        <a className="step-card" href="/es/rebot_arm_b601_rs_policyik/"><span className="step-index">11</span><div><b>Cinemática inversa de reBot-RS con PolicyIK</b></div></a>
       </div>
     </div>
     <div className="learning-group">
@@ -85,7 +86,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/tree/main/Rebot_Arm_description/RS" target="_blank" rel="noopener noreferrer">Modelos de descripción y simulación de reBot-RS (URDF / MJCF / malla)</a>
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/tree/main/hardware/camera-mounts" target="_blank" rel="noopener noreferrer">Colección de soportes para cámaras</a>
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/tree/main/hardware/reBot_B601_RS/3D_Printed_Parts/Soft_Gripper" target="_blank" rel="noopener noreferrer">Kit de pinza blanda (compartido por RS / DM)</a>
-        <a href="https://motorbridge.seeedstudio.com/" target="_blank" rel="noopener noreferrer">SDK del motor MotorBridge y guía de depuración</a>
+        <a href="https://motorbridge.seeedstudio.com/" target="_blank" rel="noopener noreferrer">SDK de motores y guía de depuración de MotorBridge</a>
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/reBot_B601_RS/README.md" target="_blank" rel="noopener noreferrer">Documentación de hardware y lista de materiales (BOM) de reBot-RS</a>
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/reBot_B601_RS/reBot_B601_RS_v1.0_20260625.step" target="_blank" rel="noopener noreferrer">Modelo STEP completo de reBot-RS (v1.0)</a>
         <a href="https://github.com/Yang-Ci/ReBot_Arm_DigitalTwin_RS" target="_blank" rel="noopener noreferrer">Gemelo digital / sistema de control web de reBot-RS</a>
@@ -116,13 +117,15 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
     <div className="learning-group">
       <h4>Aplicaciones</h4>
       <div className="learning-steps">
-        <a className="step-card" href="/es/rebot_arm_b601_dm_grasping_demo/"><span className="step-index">1</span><div><b>Agarre visual de reBot-DM</b></div></a>
+        <a className="step-card" href="/es/rebot_arm_b601_dm_grasping_demo/"><span className="step-index">1</span><div><b>Agarre visual con reBot-DM</b></div></a>
         <a className="step-card" href="/es/rebot_arm_b601_dm_ros2_integration/"><span className="step-index">2</span><div><b>reBot-DM con ROS2</b></div></a>
-        <a className="step-card" href="/es/rebot_arm_b601_dm_bimanual/"><span className="step-index">3</span><div><b>Colaboración bimanual de reBot-DM</b></div></a>
+        <a className="step-card" href="/es/rebot_arm_b601_dm_bimanual/"><span className="step-index">3</span><div><b>Colaboración bimanual con reBot-DM</b></div></a>
         <a className="step-card" href="/es/rebot_arm_b601_dm_isaacsim/"><span className="step-index">4</span><div><b>reBot-DM con Isaac Sim</b></div></a>
         <a className="step-card" href="/es/rebot_arm_b601_dm_web_simulator_developer_guide/"><span className="step-index">5</span><div><b>Sistema de control web de reBot-DM: robot real y MuJoCo</b></div></a>
         <a className="step-card" href="/es/rebot_b601_dm_holoscan_gravity_compensation/"><span className="step-index">6</span><div><b>Compensación de gravedad de reBot-DM con Holoscan5</b></div></a>
         <a className="step-card" href="/es/rebot_arm_b601_dm_parameter_identification/"><span className="step-index">7</span><div><b>Identificación de parámetros y control dinámico de reBot-DM</b></div></a>
+        <a className="step-card" href="/es/rebot_arm_b601_dm_policyik/"><span className="step-index">8</span><div><b>Cinemática inversa de reBot-DM con PolicyIK</b></div></a>
+        <a className="step-card" href="/es/rebot_arm_b601_dm_ping_pong/"><span className="step-index">9</span><div><b>Ping-pong con reBot-DM</b></div></a>
       </div>
     </div>
     <div className="learning-group">
@@ -131,7 +134,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/tree/main/Rebot_Arm_description/DM" target="_blank" rel="noopener noreferrer">Modelos de descripción y simulación de reBot-DM (URDF / MJCF / malla)</a>
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/tree/main/hardware/camera-mounts" target="_blank" rel="noopener noreferrer">Colección de soportes para cámaras</a>
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/tree/main/hardware/reBot_B601_DM/3D_Printed_Parts/Soft_Gripper" target="_blank" rel="noopener noreferrer">Kit de pinza blanda (compartido por RS / DM)</a>
-        <a href="https://motorbridge.seeedstudio.com/" target="_blank" rel="noopener noreferrer">SDK del motor MotorBridge y guía de depuración</a>
+        <a href="https://motorbridge.seeedstudio.com/" target="_blank" rel="noopener noreferrer">SDK de motores y guía de depuración de MotorBridge</a>
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/reBot_B601_DM/readme.md" target="_blank" rel="noopener noreferrer">Documentación de hardware y lista de materiales (BOM) de reBot-DM</a>
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/reBot_B601_DM/reBot_B601_DM_v1.1_20260625.step" target="_blank" rel="noopener noreferrer">Modelo STEP completo de reBot-DM (v1.1)</a>
         <a href="https://github.com/Seeed-Projects/reBot-DevArm/tree/main/hardware/reBot_B601_DM/performance_testing" target="_blank" rel="noopener noreferrer">Pruebas de rendimiento de reBot-DM en una máquina real</a>
@@ -190,12 +193,12 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
     <div className="learning-group">
       <h4>Aplicaciones</h4>
       <div className="learning-steps">
-        <a className="step-card" href="/es/lerobot_double_arm_so_arm_training/"><span className="step-index">5</span><div><b>Entrenamiento de SO-ARM con dos brazos</b></div></a>
+        <a className="step-card" href="/es/lerobot_double_arm_so_arm_training/"><span className="step-index">5</span><div><b>Entrenamiento de SO-ARM de doble brazo</b></div></a>
         <a className="step-card" href="/es/soarm101_xiao_microros_wireless_teleoperation/"><span className="step-index">6</span><div><b>Teleoperación inalámbrica de SO-ARM</b></div></a>
         <a className="step-card" href="/es/soarm_amazinghand_teleop/"><span className="step-index">7</span><div><b>SO-ARM con la mano diestra Amazing Hand</b></div></a>
         <a className="step-card" href="/es/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and_deploy_on_jetson_thor/"><span className="step-index">8</span><div><b>SO101 y NVIDIA GR00T</b></div></a>
         <a className="step-card" href="/es/soarm101_isaac_sim_dli/"><span className="step-index">9</span><div><b>SO-ARM101 con Isaac Sim</b></div></a>
-        <a className="step-card" href="/es/so_arm101_google_deepmind_plugin_control/"><span className="step-index">10</span><div><b>SO-101 con el agente de IA de DeepMind</b></div></a>
+        <a className="step-card" href="/es/so_arm101_google_deepmind_plugin_control/"><span className="step-index">10</span><div><b>SO-101 con agente de IA de DeepMind</b></div></a>
         <a className="step-card optional" href="/es/control_robotic_arm_via_phospho/"><span className="step-index">+</span><div><b>Phospho LeRobot</b></div></a>
       </div>
     </div>
@@ -232,7 +235,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <h4>Casos de desarrollo</h4>
         <a href="/es/reachymini_development_cases_home_assistant/">Integración con Home Assistant</a>
         <a href="/es/reachymini_development_cases_gripper_voice_control/">Control por voz de SO-ARM con Reachy Mini</a>
-        <a href="/es/reachymini_development_cases_sway_screen/">Control del movimiento de la pantalla de Reachy Mini</a>
+        <a href="/es/reachymini_development_cases_sway_screen/">Control de movimiento de pantalla de Reachy Mini</a>
       </div>
     </div>
   </div>
@@ -271,7 +274,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
   <div className="product-body">
     <div className="learning-steps">
     <a className="step-card" href="/es/lerobot_starai_arm/"><span className="step-index">1</span><div><b>Inicio rápido del brazo robótico StarAI</b></div></a>
-    <a className="step-card" href="/es/starai_arm_ros_moveit/"><span className="step-index">2</span><div><b>Planificación de movimientos con MoveIt 2</b></div></a>
+    <a className="step-card" href="/es/starai_arm_ros_moveit/"><span className="step-index">2</span><div><b>Planificación de movimiento con MoveIt 2</b></div></a>
     <a className="step-card" href="/es/control_robotic_arm_via_gr00t/"><span className="step-index">3</span><div><b>StarAI y NVIDIA GR00T</b></div></a>
   </div>
   </div>
@@ -370,21 +373,21 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
     <div className="section-title-row">
       <div>
         <span className="section-kicker">Actuadores</span>
-        <h2>Actuadores y motores de articulaciones</h2>
+        <h2>Actuadores y motores para articulaciones</h2>
       </div>
-      <p>Para la depuración de motores, los protocolos de comunicación y la resolución de problemas de articulaciones.</p>
+      <p>Para la depuración de motores, los protocolos de comunicación y la resolución de problemas de las articulaciones.</p>
     </div>
     <div className="resource-columns">
       <div>
-        <h4>Motores de articulaciones reBot</h4>
+        <h4>Motores para articulaciones reBot</h4>
         <a href="/es/damiao_series/">Damiao DM43 Serie</a>
         <a href="/es/robstride_control/">Control de RobStride</a>
       </div>
       <div>
-        <h4>Otros motores de articulaciones</h4>
+        <h4>Otros motores para articulaciones</h4>
         <a href="/es/myactuator_series/">MyActuator X Serie</a>
         <a href="/es/hightorque_series/">HighTorque Serie / SDK</a>
-        <a href="/es/hightorque_getting_started/">Introducción a HighTorque</a>
+        <a href="/es/hightorque_getting_started/">Primeros pasos con HighTorque</a>
         <a href="/es/hightorque_control/">Control de motores HighTorque</a>
         <a href="/es/stackforce_series/">Stackforce Serie</a>
       </div>
@@ -405,7 +408,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
       <p>Para el agarre visual, SLAM, la interacción por voz y la percepción del estado del robot.</p>
     </div>
     <div className="resource-columns">
-      <div><h4>LiDAR</h4><a href="/es/robosense_lidar/">RoboSense</a><a href="/es/mid360/">Livox MID360</a><a href="/es/a_loam/">Algoritmo A-LOAM</a><a href="/es/slamtec/">Slamtec Serie</a><h4>Voz</h4><a href="/es/respeaker_xvf3800_introduction/">Matriz de 4 micrófonos reSpeaker XMOS XVF3800</a><a href="/es/respeaker_flex_introduction/">Matriz dividida de 4 micrófonos reSpeaker Flex</a><h4>IMU</h4><a href="/es/hexfellow_y200/">HEXFELLOW Y200</a><a href="/es/wheeltec_imu/">WHEELTEC IMU</a></div>
+      <div><h4>LiDAR</h4><a href="/es/robosense_lidar/">RoboSense</a><a href="/es/mid360/">Livox MID360</a><a href="/es/a_loam/">Algoritmo A-LOAM</a><a href="/es/slamtec/">Slamtec Serie</a><h4>Voz</h4><a href="/es/respeaker_xvf3800_introduction/">Matriz de 4 micrófonos reSpeaker XMOS XVF3800</a><a href="/es/respeaker_flex_introduction/">Matriz separada de 4 micrófonos reSpeaker Flex</a><h4>IMU</h4><a href="/es/hexfellow_y200/">HEXFELLOW Y200</a><a href="/es/wheeltec_imu/">WHEELTEC IMU</a></div>
       <div><h4>Cámaras</h4><a href="/es/orbbec_gemini2/">Orbbec Gemini 2</a><a href="/es/orbbec_gemini305/">Orbbec Gemini 305</a><a href="/es/orbbec_gemini_335lg/">Cámara de profundidad Gemini 335Lg</a><a href="/es/orbbec_gemini336">Cámara de profundidad Gemini 336</a><a href="/es/sensing_gmsl_cameras">Cámara SENSING GMSL2</a><a href="/es/ac1">RoboSense AC1</a><a href="/es/orbbec_depth_camera_on_ros/">Orbbec y ROS</a><a href="/es/orb_slam3_orbbec_gemini2/">ORB-SLAM3 y Gemini2</a><a href="/es/csi_camera_on_ros/">Cámara CSI en Jetson</a><a href="/es/pycuvslam_recomputer_robotics/">PyCuVSLAM</a></div>
     </div>
   </section>

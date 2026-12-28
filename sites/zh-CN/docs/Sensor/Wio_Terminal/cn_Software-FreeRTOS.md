@@ -1,15 +1,15 @@
 ---
-description: 在 Wio Terminal 上使用 FreeRTOS
+description: "在 ATSAMD51 Wio Terminal 的 Arduino 草图中运行多任务 FreeRTOS 线程和队列。"
 title: 在 Wio Terminal 上使用 FreeRTOS
 keywords:
-  - Sorftware
+  - 软件
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Software-FreeRTOS
 last_update:
   date: 1/16/2023
   author: jianjing Huang
 createdAt: '2023-01-16'
-updatedAt: '2025-08-07'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/cn/Software-FreeRTOS/
 ---
 

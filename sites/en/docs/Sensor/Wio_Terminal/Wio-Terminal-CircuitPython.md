@@ -1,5 +1,5 @@
 ---
-description: Wio Terminal with CircuitPython
+description: "Flash and run Adafruit CircuitPython via UF2 bootloader on the ATSAMD51-powered Wio Terminal."
 title: Wio Terminal with CircuitPython
 keywords:
   - Wio_terminal

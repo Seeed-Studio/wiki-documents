@@ -314,6 +314,14 @@ Also, you can adjust the advert broadcast interval. The interval range of `auto 
 
 ## FAQ
 
+### Why can I see the repeater but get no reply?
+
+Receiving an advert tells you that a packet from the repeater reached your Companion, possibly via another repeater. The repeater may transmit at higher power or have more interference at its location, so it may miss your request. This is an **asymmetric link**.
+
+1. Match the frequency, bandwidth, spreading factor and coding rate on both radios.
+2. With the Companion nearby and in clear line of sight, open the repeater contact and use **Ping** if available. A reply confirms a round trip. A timeout alone cannot tell you which direction failed.
+3. Repeat from the original location. If Ping works only at short range, improve antenna placement and check for interference near the repeater.
+
 ### Device loses saved settings after power loss
 
 If the device name, LoRa Region, or other settings appear to be saved successfully in the app but disappear after the device is powered off, check whether the ESP32-S3 flash partition table is abnormal.

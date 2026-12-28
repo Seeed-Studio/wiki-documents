@@ -1,5 +1,5 @@
 ---
-description: Getting Started with XIAO MIDI Synthesizer
+description: "Pocket MIDI synthesizer gadget powered by XIAO ESP32-C3 and Dream SAM2695 64-voice General MIDI sound generator IC with audio jack and buttons."
 title: Getting Started with XIAO MIDI Synthesizer
 keywords:
   - XIAO

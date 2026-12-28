@@ -13,6 +13,7 @@ keywords:
   - reComputer
   - Jetson
   - RK3588
+  - RK3576
   - Hailo-8
   - MQTT
   - RTSP
@@ -20,10 +21,10 @@ image: https://files.seeedstudio.com/wiki/reference-design/edge_security/wall-4u
 slug: /solutions/edge-security
 sidebar_position: 3
 last_update:
-  date: 09/07/2026
+  date: 12/23/2026
   author: seeed-solutions-hub
 createdAt: '2026-09-07'
-updatedAt: '2026-10-30'
+updatedAt: '2026-12-23'
 url: https://wiki.seeedstudio.com/solutions/edge-security/
 generated_from: sensecraft-solutions@edge_security
 ---
@@ -90,7 +91,7 @@ Scope: people only — vehicles, parcels and tools need a different detection mo
             </div>
             <div class="info-content">
                 <h3>Multi-platform and open source</h3>
-                <p>Supports Jetson (TensorRT), RK3588 (RKNN) and Hailo-8 (HailoRT). Container compose and model scripts are fully open.</p>
+                <p>Supports Jetson (TensorRT), RK3588 / RK3576 (RKNN) and Hailo-8 (HailoRT). Container compose and model scripts are fully open.</p>
             </div>
         </li>
     </ul>
@@ -148,6 +149,14 @@ Press `F` for full screen: the top bar collapses and the tiles fill the display,
 
 One fixed-mount IP camera per stream, and it **must produce H.264** — every route's decode path is built for it. Standard RTSP, so cameras you already own stay where they are.
 
+:::caution[Disable Ultra 265 / H.265 on Uniview cameras]
+H.265 and Uniview **Ultra 265** are not supported. Before deploying, open the camera's web UI and switch the stream codec to **H.264**, then verify the RTSP URL in VLC.
+
+Common Uniview RTSP paths:
+- Direct IP camera: `rtsp://<user>:<pass>@<ip>:554/media/video1` (main stream) / `rtsp://<user>:<pass>@<ip>:554/media/video2` (sub-stream)
+- Uniview NVR: `rtsp://<user>:<pass>@<nvr-ip>:554/unicast/c<ch>/s0/live` (main stream) / `rtsp://<user>:<pass>@<nvr-ip>:554/unicast/c<ch>/s1/live` (sub-stream)
+:::
+
 ### The host
 
 One machine is enough — detection, verdicts and the workbench all run on it.
@@ -156,12 +165,13 @@ One machine is enough — detection, verdicts and the workbench all run on it.
 |---|---|---|---|---|---|
 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/961a49e1875f8c1f40e5990d74e68365/1/-/1-114110311-recomputer-super-j3010-nano-8g.jpg" alt="reComputer Super J3011" width="110" /> | [reComputer Super J3011 / Super J4012](https://www.seeedstudio.com/reComputer-Super-J3011-p-6444.html)<br/>Jetson Orin module | Jetson GPU (TensorRT) | NVDEC hardware decode | 8090 / 1883 / 8099 | ~10 GB, engine build included |
 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/961a49e1875f8c1f40e5990d74e68365/3/5/3588_26__1.png" alt="reComputer RK3588" width="110" /> | [reComputer RK3588 Series](https://www.seeedstudio.com/reComputer-RK3588-30-p-6817.html)<br/>Rockchip NPU | Rockchip NPU (RKNN) | On-board MPP hardware decode | 8090 / 1883 / 8099 | ~6 GB |
+| <img src="https://media-cdn.seeedstudio.com/media/catalog/product/3/5/3576_gif_26__3_1.gif" alt="reComputer RK3576" width="110" /> | [reComputer RK3576 Series](https://www.seeedstudio.com/reComputer-RK3576-30-p-6815.html)<br/>Rockchip NPU | Rockchip NPU (RKNN) | On-board MPP hardware decode | 8090 / 1883 / 8099 | ~6 GB |
 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/961a49e1875f8c1f40e5990d74e68365/1/-/1-recomputer-industrail-r2000.jpg" alt="reComputer Industrial R2035-12" width="110" /> | [reComputer Industrial R2035-12](https://www.seeedstudio.com/reComputer-Industrial-R2035-12-p-6542.html)<br/>Fanless industrial box | Hailo-8 (HailoRT) | CPU software decode | 8090 / 1883 / 8099 | ~6 GB |
 
 Route-specific prerequisites:
 
 - **Jetson**: the detector loads a TensorRT engine built on the target device, and the first deploy builds it there — measured at 361 s. Decode is on NVDEC, so a non-Jetson host fails the before-checks and does not fall back to software decode.
-- **RK3588**: the board needs `/usr/lib/librknnrt.so`, a `python3` that can import `rknn_toolkit_lite2`, and the hardware decode node `/dev/mpp_service`. Any one missing and the deploy step fails early.
+- **RK3588 / RK3576**: the board must run a vendor/factory OS image with `/usr/lib/librknnrt.so` (2.3.2), `python3` able to import `rknn_toolkit_lite2`, `gstreamer1.0-rockchip1`, and the hardware decode node `/dev/mpp_service` (generic Armbian images without these packages fail the pre-check). RK3576 uses the `yolov8n_zoo_int8.rk3576.rknn` model (`edge-security-detector-rknpu2`); full multi-stream RTSP soak on RK3576 is currently in staging.
 - **Hailo-8**: HailoRT must match the driver (measured on 4.21.0). Accelerator contexts are exclusive: no other process may hold `/dev/hailo0`.
 
 **One alert list for several sites**: deploy the shared hub preset — broker, rule engine and workbench on an always-on machine with no detector of its own — then point each detector's `mqtt_host` at it. The detectors do not have to match.
@@ -177,7 +187,7 @@ The hub does not need a server of its own: it measured 3.7% of one core and 52.8
 
 Mounting: the door, aisle or area you are protecting sits fully inside the frame, and a person walking through is not hidden behind racking, cabinets or a pillar for long. Once set, the camera must not move.
 
-All four presets (Jetson single box, RK3588 single box, Hailo single box, shared hub) are two steps: deploy the stack, then open the workbench. Full configuration options and packages are on the reference design page:
+All five presets (Jetson single box, RK3588 single box, RK3576 single box, Hailo single box, shared hub) are two steps: deploy the stack, then open the workbench. Full configuration options and packages are on the reference design page:
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeed.cc/solutions/reference-designs/edge_security" target="_blank">
@@ -189,7 +199,7 @@ All four presets (Jetson single box, RK3588 single box, Hailo single box, shared
 
 Enter the host address and the camera's RTSP URL. Three containers go up: `mosquitto` (broker), `hub` (rule engine and workbench) and `detector`.
 
-The step prints the hub's health response and the admin password generated on first start — **there is no fixed default**. The generated one is also written to `/data/initial-password.txt` inside the hub container. It then prints the decode path the detector actually negotiated; hardware decode is what you want: `mppvideodec` on RK3588, `nvv4l2decoder` on Jetson.
+The step prints the hub's health response and the admin password generated on first start — **there is no fixed default**. The generated one is also written to `/data/initial-password.txt` inside the hub container. It then prints the decode path the detector actually negotiated; hardware decode is what you want: `mppvideodec` on RK3588 / RK3576, `nvv4l2decoder` on Jetson.
 
 ### Step 2: open the workbench
 
@@ -298,7 +308,7 @@ Reproduce: [edge-security-kit](https://github.com/suharvest/edge-security-kit).
 | reComputer RK3588 Series | 36.2-44.5 ms | 55.8-56.2 ms | 38.1-46.3 ms | 16.4-17.9% of one core | 214 MB | Rockchip MPP, confirmed in-kernel |
 | reComputer R2000 Series (R2135-12, Hailo-8) | 7.7 ms | 8.4 ms | 9.5 ms | 8.7-13.0% of one core | 127-131 MB | CPU software decode |
 
-Conditions: 30 s warmup, then a 120 s sample; `inference_time_ms` and `pipeline_ms` are read off the message fields, with identical definitions on every platform; CPU is a percentage of one core over 5 s windows. The reComputer R2000 Series has no H.264 hardware decoder, so its full-pipeline and CPU figures include software decode: the inference column compares with the other two hosts, the full-pipeline column does not, and the gap widens with resolution. Latency from a flat-out benchmark loop reads optimistic: the loop is 8% faster than the real pipeline on Jetson and 6-66% faster on RK3588.
+Conditions: 30 s warmup, then a 120 s sample; `inference_time_ms` and `pipeline_ms` are read off the message fields, with identical definitions on every platform; CPU is a percentage of one core over 5 s windows. The reComputer R2000 Series has no H.264 hardware decoder, so its full-pipeline and CPU figures include software decode: the inference column compares with the other two hosts, the full-pipeline column does not, and the gap widens with resolution. Latency from a flat-out benchmark loop reads optimistic: the loop is 8% faster than the real pipeline on Jetson and 6-66% faster on RK3588. On reComputer RK3576 Series (`librknnrt.so` 2.3.2, `yolov8n_zoo_int8.rk3576.rknn`), single-frame NPU inference measured **59.2 ms**; full multi-stream RTSP throughput validation is in progress.
 
 Reproduce: [edge-security-kit](https://github.com/suharvest/edge-security-kit).
 

@@ -1,5 +1,5 @@
 ---
-description: How to Add Seeed boards to Arduino IDE
+description: "Add Seeed Studio Board Manager URLs to Arduino IDE to install AVR, SAMD21/SAMD51, nRF52, and GD32 board cores for Seeeduino, XIAO, and Wio."
 title: How to Add Seeed boards to Arduino IDE
 keywords:
   - Tutorial

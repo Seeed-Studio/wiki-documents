@@ -1,5 +1,5 @@
 ---
-description: SeeedStudio GD32 RISC-V 開発ボード
+description: "GigaDevice GD32VF103VBT6（108 MHz 32ビット RISC-V、128 KB フラッシュ、32 KB SRAM）を搭載し、LCD インターフェース、USB-C、microSD に対応した SeeedStudio GD32 RISC-V 開発ボード。"
 title: SeeedStudio GD32 RISC-V 開発ボード
 keywords:
   - Seeeduino
@@ -7,9 +7,9 @@ image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SeeedStudio-GD32-RISC-V-Dev-Board
 sku: 102991315,102060105
 last_update:
-  date: 05/15/2025
+  date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-05-27'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/SeeedStudio-GD32-RISC-V-Dev-Board/
 ---

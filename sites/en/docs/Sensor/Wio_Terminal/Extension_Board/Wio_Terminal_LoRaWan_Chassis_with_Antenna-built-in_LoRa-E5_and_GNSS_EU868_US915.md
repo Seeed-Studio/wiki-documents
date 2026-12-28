@@ -1,5 +1,5 @@
 ---
-description: Wio Terminal LoRaWan Chassis with Antenna-built-in LoRa-E5 and GNSS, EU868/US915
+description: "Wio Terminal LoRaWAN Chassis integrating STM32WLE5JC LoRa-E5 (EU868/US915) and Quectel L76-LB multi-GNSS (GPS/GLONASS/BeiDou) module."
 title: Wio Terminal LoRaWan Chassis with Antenna-built-in LoRa-E5 and GNSS, EU868/US915
 keywords:
   - Wio_terminal Extension_Board

@@ -396,6 +396,14 @@ Esta pantalla muestra el código de retorno de RadioLib de la inicialización de
 
 - `Scan Local` solo muestra nodos que responden a solicitudes de descubrimiento; no sustituye los anuncios de identidad de todos los dispositivos.
 
+### ¿Por qué puedo recibir los anuncios de otro nodo cuando él no puede recibir los míos?
+
+Si recibes con regularidad los anuncios de otro nodo, pero él rara vez recibe los tuyos, es posible que tengas un **enlace asimétrico**. Las diferencias de potencia de transmisión o la interferencia cerca de un receptor pueden hacer que una dirección sea menos fiable. Un solo anuncio perdido no indica por sí solo un fallo de hardware.
+
+1. Haz coincidir la frecuencia, el ancho de banda, el factor de dispersión y la tasa de codificación en ambas radios.
+2. A corta distancia y en un área abierta, envía por turnos un **anuncio de cero saltos**. En Ripple, selecciona **Discover → Send ID Local**. Comprueba si aparece un anuncio nuevo en cada extremo. Un anuncio de inundación puede viajar a través de repetidores y no puede confirmar un enlace directo.
+3. Repite la prueba a la distancia original. Si solo una radio deja de recibir anuncios, eleva las antenas o aleja esa radio de las fuentes de interferencia e inténtalo de nuevo.
+
 ### Por qué el mapa está en blanco
 
 Comprueba el formato de la tarjeta SD, las rutas de las teselas y si existen teselas para el área mostrada. En un dispositivo bloqueado, comprueba también que el nivel de zoom esté entre 1 y 9. Una posición GPS válida no significa que se hayan descargado las teselas del mapa.

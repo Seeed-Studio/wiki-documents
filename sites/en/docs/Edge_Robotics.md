@@ -77,6 +77,7 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/wrc_demo_tutorial/"><span className="step-index">8</span><div><b>reBot-RS with Agent Claw</b></div></a>
         <a className="step-card" href="/rebot_arm_b601_rs_ping_pong/"><span className="step-index">9</span><div><b>reBot-RS Ping-Pong</b></div></a>
         <a className="step-card" href="/rebot_arm_b601_rs_parameter_identification/"><span className="step-index">10</span><div><b>reBot-RS Parameter Identification & Dynamics Control</b></div></a>
+        <a className="step-card" href="/rebot_arm_b601_rs_policyik/"><span className="step-index">11</span><div><b>reBot-RS Inverse Kinematics with PolicyIK</b></div></a>
       </div>
     </div>
     <div className="learning-group">
@@ -123,6 +124,8 @@ import RoboticsQuote from '@site/src/components/robotics/RoboticsQuote';
         <a className="step-card" href="/rebot_arm_b601_dm_web_simulator_developer_guide/"><span className="step-index">5</span><div><b>reBot-DM Web Control System: Real Robot & MuJoCo</b></div></a>
         <a className="step-card" href="/rebot_b601_dm_holoscan_gravity_compensation/"><span className="step-index">6</span><div><b>reBot-DM Holoscan5 Gravity Compensation</b></div></a>
         <a className="step-card" href="/rebot_arm_b601_dm_parameter_identification/"><span className="step-index">7</span><div><b>reBot-DM Parameter Identification & Dynamics Control</b></div></a>
+        <a className="step-card" href="/rebot_arm_b601_dm_policyik/"><span className="step-index">8</span><div><b>reBot-DM Inverse Kinematics with PolicyIK</b></div></a>
+        <a className="step-card" href="/rebot_arm_b601_dm_ping_pong/"><span className="step-index">9</span><div><b>reBot-DM Ping-Pong</b></div></a>
       </div>
     </div>
     <div className="learning-group">

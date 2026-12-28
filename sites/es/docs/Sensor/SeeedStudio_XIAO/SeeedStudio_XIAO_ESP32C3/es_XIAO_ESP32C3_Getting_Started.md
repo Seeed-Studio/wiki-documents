@@ -1,5 +1,5 @@
 ---
-description: Primeros pasos con Seeed Studio XIAO ESP32C3
+description: "Placa Espressif ESP32-C3 RISC-V de 32 bits (160 MHz, 4 MB de memoria Flash, 400 KB de SRAM) con Wi-Fi de 2,4 GHz y BLE 5.0, 11 GPIO PWM, 4 pines ADC, antena U.FL y carga de baterías de iones de litio."
 title: Primeros pasos con Seeed Studio XIAO ESP32C3
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /XIAO_ESP32C3_Getting_Started
@@ -9,7 +9,7 @@ last_update:
   date: 08/14/2024
   author: Spencer
 createdAt: '2022-11-22'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/es/XIAO_ESP32C3_Getting_Started/
 ---
 import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';

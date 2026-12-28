@@ -1,15 +1,15 @@
 ---
-description: Introducción a XIAO 1.47'' IPS Display (ESP32-S3).
-title: Introducción a XIAO 1.47'' IPS Display (ESP32-S3)
+description: "Placa XIAO con pantalla LCD IPS táctil capacitiva de 1,47 pulgadas y 172x320, equipada con XIAO ESP32-S3 Plus, micrófono PDM, IMU de 6 ejes, ranura microSD y carga de batería Li-Po."
+title: Primeros pasos con la pantalla IPS XIAO de 1,47'' (ESP32-S3)
 keywords:
   - XIAO
   - ESP32-S3
-  - IPS Display
+  - Pantalla IPS
   - LCD
 image: https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/logo_esp32s3.webp
 slug: /getting_started_1.47_inch_touch_display_esp32s3
 sku: 100069905
-sidebar_label: Introducción
+sidebar_label: Primeros pasos
 sidebar_position: 1
 type: gettingstarted
 last_update:

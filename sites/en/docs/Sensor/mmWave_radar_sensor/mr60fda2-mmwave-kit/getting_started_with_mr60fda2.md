@@ -1,5 +1,5 @@
 ---
-description: Getting started with 60GHz mmWave Fall Detection Sensor Kit with XIAO ESP32C6 (MR60FDA2)
+description: "MR60FDA2 60 GHz FMCW mmWave Fall Detection Sensor Kit powered by XIAO ESP32-C6 (Wi-Fi 6/BLE/Zigbee/Thread) with BH1750 light sensor and RGB LED for Home Assistant."
 title: Getting started with MR60FDA2
 keywords:
   - mmwave

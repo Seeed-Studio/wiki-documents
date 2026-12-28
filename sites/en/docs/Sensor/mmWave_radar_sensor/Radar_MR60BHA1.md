@@ -1,5 +1,5 @@
 ---
-description: 60GHz mmWave Static Breathing and Heartbeat
+description: "MR60BHA1 60 GHz FMCW mmWave UART radar module for non-contact real-time human breathing rate and heartbeat detection."
 title: 60GHz mmWave Static Breathing and Heartbeat
 keywords:
   - mmWave_radar_sensor

@@ -1,5 +1,5 @@
 ---
-description: SeeedStudio XIAO Series Introduction
+description: "Overview and specification comparison of the thumb-sized Seeed Studio XIAO MCU family across ESP32, nRF52/nRF54, RP2040/RP2350, SAMD21, RA4M1, MG24, STM32C5, and CH32X035."
 title: XIAO INTRODUCTION
 keywords:
   - xiao

@@ -30,8 +30,6 @@ reSpeaker XVF3800 4-Mic Array 44mm 是一款紧凑的圆形语音处理模块，
 
 ## 产品阵容
 
-{/* TODO: replace the five href="#" values with the Seeed Studio product page URLs once they are published. */}
-
 <div class="table-center">
 <table>
   <tr>
@@ -43,7 +41,7 @@ reSpeaker XVF3800 4-Mic Array 44mm 是一款紧凑的圆形语音处理模块，
       <code>SKU 100040880</code><br />
       单块 PCBA，预烧录 USB 固件</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-p-7086.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
         </a>
       </div>
@@ -56,7 +54,7 @@ reSpeaker XVF3800 4-Mic Array 44mm 是一款紧凑的圆形语音处理模块，
       <code>SKU 100020767</code><br />
       PCBA + 外壳</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-Case-p-7087.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
         </a>
       </div>
@@ -69,7 +67,7 @@ reSpeaker XVF3800 4-Mic Array 44mm 是一款紧凑的圆形语音处理模块，
       <code>SKU 100066841</code><br />
       PCBA + XIAO ESP32-S3 Plus</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
         </a>
       </div>
@@ -90,7 +88,7 @@ reSpeaker XVF3800 4-Mic Array 44mm 是一款紧凑的圆形语音处理模块，
       <code>SKU 100065276</code><br />
       PCBA + 外壳 + XIAO ESP32-S3 Plus</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-Case-XIAO-ESP32S3-Plus-p-7089.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
         </a>
       </div>
@@ -103,7 +101,7 @@ reSpeaker XVF3800 4-Mic Array 44mm 是一款紧凑的圆形语音处理模块，
       <code>SKU 100052499</code><br />
       5 W 4 Ω 扬声器、1200 mAh 电池、USB-C 充电、电源开关</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XVF3800-44mm-Speaker-Expansion.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
         </a>
       </div>

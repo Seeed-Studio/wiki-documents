@@ -1,5 +1,5 @@
 ---
-description: Getting started with Seeed Studio 24GHz mmWave for XIAO
+description: "24 GHz FMCW mmWave Human Static Presence expansion module for Seeed Studio XIAO communicating over UART with Bluetooth parameter tuning."
 title: 24GHz mmWave for XIAO
 keywords:
   - mmwave

@@ -1,5 +1,5 @@
 ---
-description: 本文提供了在 SquareLine 上为 reTerminal E 系列纸屏创建 UI 界面的操作说明。
+description: "在 SquareLine Vision 中设计 LVGL 用户界面，并将其部署到基于 ESP32-S3 的 reTerminal E 系列电子纸显示屏。"
 title: 使用 SquareLine Vision
 image: https://files.seeedstudio.com/wiki/reterminal_e10xx/img/sample_5.webp
 slug: /reterminal_e10xx_with_squareline_vision
@@ -8,7 +8,7 @@ last_update:
   date: 10/29/2025
   author: Zovey
 createdAt: '2025-11-03'
-updatedAt: '2026-07-09'
+updatedAt: '2026-06-30'
 url: https://wiki.seeedstudio.com/cn/reterminal_e10xx_with_squareline_vision/
 ---
 

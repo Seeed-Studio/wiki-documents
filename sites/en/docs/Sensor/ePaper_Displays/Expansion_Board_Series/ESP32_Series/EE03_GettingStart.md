@@ -1,5 +1,5 @@
 ---
-description: Getting Started with EE03 10.3-inch E-ink Driver Board
+description: "XIAO ePaper Display Board EE03 powered by XIAO ESP32-S3 Plus for driving 10.3-inch monochrome ePaper displays with Li-Po charging IC and 3 user buttons."
 title: Getting Started with EE03
 keywords:
   - E-ink

@@ -1,5 +1,5 @@
 ---
-description: Grove Network Module Guide
+description: "Overview of Seeed Studio Grove wireless and bus communication modules covering LoRa/LoRaWAN, BLE, Wi-Fi, NFC/RFID, GPS/GNSS, Sub-GHz RF, RS485, and CAN."
 title: Grove Network Module Guide
 keywords:
   - Grove

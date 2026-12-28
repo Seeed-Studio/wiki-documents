@@ -2266,10 +2266,14 @@ const sidebars = {
           collapsible: true,
           link: {
             type: 'doc',
-            id: 'Sensor/reSpeaker_clip/es_respeaker_clip_getting_started',
+            id: 'Sensor/reSpeaker_clip/es_respeaker_clip_hub',
           },
           items: [
-            'Sensor/reSpeaker_clip/es_respeaker_clip_getting_started',
+            {
+              type: 'doc',
+              id: 'Sensor/reSpeaker_clip/es_respeaker_clip_getting_started',
+              label: 'Introducción',
+            },
             'Sensor/reSpeaker_clip/es_respeaker_clip_basic_sdk_guide',
             'Sensor/reSpeaker_clip/es_respeaker_clip_rtc_streaming',
             'Sensor/reSpeaker_clip/es_respeaker_clip_service_integration',
@@ -2330,6 +2334,7 @@ const sidebars = {
                 'Sensor/Sound_event_sensor/es_sound_event_sensor_intro_ha',
                 'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/es_respeaker_xvf_3800_ha',
                 'Sensor/ReSpeaker_Lite/Application/es_respeaker_lite_ha',
+                'Sensor/reSpeaker_44mm/es_respeaker_44mm_ha_ma',
               ],
             },
             {

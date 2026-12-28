@@ -1,15 +1,15 @@
 ---
-description: 如何将 Seeed 开发板添加到 Arduino IDE
+description: "将 Seeed Studio 开发板管理器 URL 添加到 Arduino IDE，为 Seeeduino、XIAO 和 Wio 安装 AVR、SAMD21/SAMD51、nRF52 和 GD32 开发板核心。"
 title: 如何将 Seeed 开发板添加到 Arduino IDE
 keywords:
-  - Tutorial
+  - 教程
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Seeed_Arduino_Boards
 last_update:
   date: 02/02/2023
   author: w0x7ce
-createdAt: '2025-08-07'
-updatedAt: '2025-09-22'
+createdAt: '2023-02-01'
+updatedAt: '2025-04-27'
 url: https://wiki.seeedstudio.com/cn/Seeed_Arduino_Boards/
 ---
 

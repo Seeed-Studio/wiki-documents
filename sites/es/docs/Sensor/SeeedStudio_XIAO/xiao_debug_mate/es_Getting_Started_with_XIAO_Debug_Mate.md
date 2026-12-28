@@ -1,6 +1,6 @@
 ---
-description: Este artículo proporciona una introducción completa y guía de uso para el Seeed Studio XIAO Debug Mate.
-title: Introducción al XIAO Debug Mate
+description: "Depurador SWD DAPLink/OpenOCD, monitor UART y analizador de consumo todo en uno con ESP32-S3 para placas XIAO, con pantalla LCD TFT de 2,01 pulgadas y 240x296 píxeles y matriz de estado de 36 LED."
+title: Primeros pasos con XIAO Debug Mate
 image: https://files.seeedstudio.com/wiki/xiao_debug_mate/main_1.webp
 slug: /getting_started_with_xiao_debug_mate
 sku: 109990585
@@ -8,7 +8,7 @@ sidebar_position: 1
 last_update:
   date: 10/22/2025
   author: Citric
-createdAt: '2025-11-25'
+createdAt: '2025-10-30'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/es/getting_started_with_xiao_debug_mate/
 ---

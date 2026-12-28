@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Crypto (ATmega4809 ECC608)
+description: "Seeeduino Crypto development board pairing an ATmega4809 MCU with a Microchip ECC608 hardware I2C cryptographic co-processor, USB-C, and 2 Grove ports."
 title: Seeeduino Crypto (ATmega4809 ECC608)
 keywords:
   - Seeeduino

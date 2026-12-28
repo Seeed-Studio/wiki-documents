@@ -1,5 +1,5 @@
 ---
-description: Grove Accessories Guide
+description: "Selection guide to Seeed Studio Grove actuators, relays, motor drivers, RTCs, current sensors, RGB LEDs, displays, switches, and I/O accessories."
 title: Grove Accessories Guide
 keywords:
   - Grove

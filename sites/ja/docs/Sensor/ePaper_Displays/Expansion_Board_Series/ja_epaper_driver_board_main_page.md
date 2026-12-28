@@ -1,6 +1,6 @@
 ---
-description: この記事は、ePaper Driver Board のコレクションページです。
-title: ePaper Driver Board 概要
+description: "Seeed Studio XIAO ePaper ドライバーボードの概要。ESP32-S3（EE02、EE03、EE04、EE05）、nRF52840 BLE（EN04、EN05）、24ピン/50ピン FPC ePaper ブレークアウトボードを比較します。"
+title: ePaper ドライバーボードの概要
 image: https://files.seeedstudio.com/wiki/Epaper/EE02/ee02head.webp
 slug: /xiao_epaper_display_board_overview
 sidebar_position: 1
@@ -8,7 +8,7 @@ last_update:
   date: 09/10/2026
   author: Luki
 createdAt: '2025-12-19'
-updatedAt: '2026-09-11'
+updatedAt: '2026-09-10'
 url: https://wiki.seeedstudio.com/ja/xiao_epaper_display_board_overview/
 ---
 

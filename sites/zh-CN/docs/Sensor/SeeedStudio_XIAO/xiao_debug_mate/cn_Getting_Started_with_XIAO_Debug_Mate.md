@@ -1,5 +1,5 @@
 ---
-description: 本文提供了 Seeed Studio XIAO Debug Mate 的全面介绍和使用指南。
+description: "基于 ESP32-S3 的一体化 DAPLink/OpenOCD SWD 调试器、UART 监视器和功耗分析仪，适用于 XIAO 开发板，配备 2.01 英寸 240x296 TFT LCD 和 36 颗 LED 状态矩阵。"
 title: XIAO Debug Mate 入门指南
 image: https://files.seeedstudio.com/wiki/xiao_debug_mate/main_1.webp
 slug: /getting_started_with_xiao_debug_mate
@@ -8,7 +8,7 @@ sidebar_position: 1
 last_update:
   date: 10/22/2025
   author: Citric
-createdAt: '2025-11-25'
+createdAt: '2025-10-30'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/getting_started_with_xiao_debug_mate/
 ---

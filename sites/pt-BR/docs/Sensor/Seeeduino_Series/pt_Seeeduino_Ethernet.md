@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Ethernet
+description: "Placa Ethernet Seeeduino com ATmega328P + WIZnet W5100 RJ45, slot para cartão microSD e 2 conectores Grove integrados."
 title: Seeeduino Ethernet
 keywords:
   - Seeeduino
@@ -10,7 +10,7 @@ last_update:
   date: 1/31/2023
   author: shuxu hu
 createdAt: '2023-02-01'
-updatedAt: '2026-03-13'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/Seeeduino_Ethernet/
 ---
 ![enter image description here](https://files.seeedstudio.com/wiki/Seeeduino_Ethernet/img/Seeeduino_ethernet-2.jpg)

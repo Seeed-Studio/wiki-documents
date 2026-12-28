@@ -1,16 +1,16 @@
 ---
-description: ChatGPT Indicator
+description: "SenseCAP Indicator で OpenAI ChatGPT のタッチ UI ワークフローを実行し、プロンプトを送信してストリーミング応答を 4 インチ画面に表示します。"
 title: ChatGPT Indicator
 keywords:
-  - Get Started with SenseCAP Indicator
+  - SenseCAP Indicator 入門
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_ChatGPT
 sidebar_position: 2
 last_update:
   date: 5/31/2023
   author: Thomas
-createdAt: '2025-05-27'
-updatedAt: '2025-09-17'
+createdAt: '2023-05-17'
+updatedAt: '2023-12-21'
 url: https://wiki.seeedstudio.com/ja/SenseCAP_Indicator_ChatGPT/
 ---
   # **SenseCAP Indicator X ChatGPT**

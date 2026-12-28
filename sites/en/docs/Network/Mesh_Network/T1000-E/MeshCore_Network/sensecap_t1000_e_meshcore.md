@@ -254,6 +254,14 @@ import TabItem from '@theme/TabItem';
 
  Press and hold the button, then connect the charging cable.
 
+### Why can I receive another node's adverts when it can't receive mine?
+
+If you regularly receive another node's adverts but it rarely receives yours, you may have an **asymmetric link**. Differences in transmit power or interference near one receiver can make one direction less reliable. One missed advert alone does not indicate a hardware fault.
+
+1. Match the frequency, bandwidth, spreading factor and coding rate on both radios.
+2. At short range in an open area, take turns sending a **zero-hop advert**. Check for a new advert at each end. A flood advert can travel through repeaters and cannot confirm a direct link.
+3. Repeat at the original distance. If only one radio misses adverts, raise the antennas or move that radio away from sources of interference and try again.
+
 ## Troubleshooting
 
 ### Firmware Update Failed / OTA Recovery
@@ -299,6 +307,22 @@ To successfully enter the DFU mode, you need to perform this operation quickly. 
 #### Description
 
 The device not responding, no LED, can not pair with your App.
+
+If the device stops responding after a reboot, with no LED indication and no serial port detected by your computer, the cause may be a known issue in MeshCore v1.18.0. The device fails to start when the contact list exceeds its capacity and `Overwrite Oldest` is enabled. This issue has been fixed in [v1.19.0](https://github.com/meshcore-dev/MeshCore/pull/3782). To recover the device, enter DFU mode manually first: press and hold the button, then quickly connect the charging cable twice, and keep holding the button until the green LED stays on.
+
+**Method 1: Update the firmware**
+
+In the [MeshCore Web Flasher](https://flasher.meshcore.io/), choose `Seeed Studio SenseCAP T1000-E` and update the `Companion Bluetooth` firmware to v1.19.0 or later. Skip `Erase Flash` so that your existing data is kept where possible.
+
+**Method 2: Erase and reflash**
+
+If the device still fails to start, enter DFU mode manually again, then click `Erase Flash` in the Web Flasher. After the erase is complete, enter DFU mode again and install the `Companion Bluetooth` firmware (v1.19.0 or later).
+
+:::warning
+Erasing the flash may delete your device identity, contacts, and settings.
+:::
+
+If the device still cannot be recovered, or the problem started for another reason, re-flash the bootloader as described below.
 
 **1) Device can still enter the DFU mode, then try to flash the bootloader**.
 

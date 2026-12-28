@@ -1,6 +1,6 @@
 ---
-description: このページは TRMNL 7inch5(OG) DIY Kit のナビゲーションページです。
-title: TRMNL 7.5inch(OG) DIY Kit 入門ガイド
+description: "800x480のモノクロ電子ペーパーディスプレイ、XIAO ESP32-S3 Plusドライバーボード、充電式バッテリーを組み合わせた、TRMNL、ESPHome、Arduinoのダッシュボード向けTRMNL 7.5インチ (OG) DIYキット。"
+title: TRMNL 7.5インチ(OG) DIYキット入門
 image: https://files.seeedstudio.com/wiki/XIAO_Gadget/TRMNL_Kit_Pic/head.webp
 slug: /trmnl_7inch5_diy_kit_main_page
 sidebar_position: 1

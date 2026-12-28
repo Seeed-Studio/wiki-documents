@@ -1,16 +1,16 @@
 ---
-description: ChatGPT 指示器
-title: ChatGPT 指示器
+description: "在 SenseCAP Indicator 上运行 OpenAI ChatGPT 触控界面工作流，发送提示词并在 4 英寸屏幕上显示流式响应。"
+title: ChatGPT Indicator
 keywords:
-  - Get Started with SenseCAP Indicator
+  - SenseCAP Indicator 入门
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_ChatGPT
 sidebar_position: 2
 last_update:
   date: 5/31/2023
   author: Thomas
-createdAt: '2025-05-30'
-updatedAt: '2025-09-17'
+createdAt: '2023-05-17'
+updatedAt: '2023-12-21'
 url: https://wiki.seeedstudio.com/cn/SenseCAP_Indicator_ChatGPT/
 ---
   # **SenseCAP Indicator X ChatGPT**

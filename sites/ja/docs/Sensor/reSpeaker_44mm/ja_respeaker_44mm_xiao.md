@@ -28,8 +28,6 @@ reSpeaker XVF3800 USB 44mm with XIAO ESP32-S3 Plus は、XMOS XVF3800 をベー�
 
 このボードは標準の 44 mm アレイと同じ **44 mm マイクピッチ** を維持しているため、同じエンクロージャに収まり、XIAO モジュールは背面に直接はんだ付けされ、XVF3800 とは I2S および I2C で接続されています。
 
-{/* TODO: href="#" の値を、公開後に Seeed Studio 製品ページの URL に置き換える。 */}
-
 <div class="table-center">
 <table>
   <tr>
@@ -51,7 +49,7 @@ reSpeaker XVF3800 USB 44mm with XIAO ESP32-S3 Plus は、XMOS XVF3800 をベー�
       <code>SKU 100066841</code><br />
       はんだ付け済み XIAO ESP32-S3 Plus 搭載の PCBA、I2S ファームウェア</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong>
         </a>
       </div>
@@ -61,7 +59,7 @@ reSpeaker XVF3800 USB 44mm with XIAO ESP32-S3 Plus は、XMOS XVF3800 をベー�
       <code>SKU 100065276</code><br />
       PCBA + エンクロージャ + はんだ付け済み XIAO ESP32-S3 Plus</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-Case-XIAO-ESP32S3-Plus-p-7089.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong>
         </a>
       </div>

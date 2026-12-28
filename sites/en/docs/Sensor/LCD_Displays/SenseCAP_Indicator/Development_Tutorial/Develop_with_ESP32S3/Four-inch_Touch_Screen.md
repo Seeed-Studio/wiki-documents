@@ -1,5 +1,5 @@
 ---
-description: 4-inch Touch Screen
+description: "Drive the SenseCAP Indicator 4-inch 480x480 RGB touch display with ESP-IDF and LVGL on the ESP32-S3 main processor."
 title: 4-inch Touch Screen
 keywords:
   - SenseCAP Indicator ESP32 Development Tutorial

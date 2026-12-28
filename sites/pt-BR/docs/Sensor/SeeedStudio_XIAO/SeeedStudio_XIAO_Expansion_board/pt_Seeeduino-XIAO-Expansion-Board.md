@@ -1,6 +1,6 @@
 ---
-description: Placa de expansão Seeed Studio XIAO
-title: Base de Placa de Expansão para XIAO
+description: "Placa de expansão base para Seeed Studio XIAO com OLED SSD1306 I2C de 0,96 polegada, RTC PCF8563, slot para microSD, buzzer passivo, botão de usuário, carregador Li-Po e 4 portas Grove."
+title: Placa de expansão base para XIAO
 keywords:
   - xiao
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -10,7 +10,7 @@ last_update:
   date: 07/18/2024
   author: Spencer
 createdAt: '2023-01-16'
-updatedAt: '2026-03-20'
+updatedAt: '2026-01-28'
 url: https://wiki.seeedstudio.com/pt-br/Seeeduino-XIAO-Expansion-Board/
 ---
 

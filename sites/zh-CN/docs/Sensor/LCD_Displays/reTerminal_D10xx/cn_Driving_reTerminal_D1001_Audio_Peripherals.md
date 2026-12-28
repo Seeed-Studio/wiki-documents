@@ -1,5 +1,5 @@
 ---
-description: 本文将指导你在 reTerminal D1001 上驱动 I2S 扬声器。
+description: "在 ESP-IDF 中使用 ESP32-P4 I2S、ES8311 单声道音频编解码器、PCA9535 I2C IO 扩展器和 NS4150B 功率放大器驱动 reTerminal D1001 板载扬声器。"
 sku: 100058144
 title: 驱动 reTerminal D1001 扬声器
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp

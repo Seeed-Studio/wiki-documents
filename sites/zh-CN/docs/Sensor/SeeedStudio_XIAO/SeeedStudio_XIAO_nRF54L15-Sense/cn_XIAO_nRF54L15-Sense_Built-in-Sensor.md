@@ -10,68 +10,68 @@ last_update:
   date: 11/20/2024
   author: Jason
 sidebar_position: 1
-createdAt: '2025-08-07'
+createdAt: '2025-07-28'
 updatedAt: '2025-12-18'
 url: https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_built_in_sensor/
 ---
 
-# Seeed Studio XIAO nRF54L15 Sense 内置传感器使用指南
+# Seeed Studio XIAO nRF54L15 Sense 内置传感器的使用
 
 以下示例代码专为 PlatformIO 设计，但也兼容 nRF Connect SDK。
 
 :::tip
-基于 VS Code，如果您想在 nRF Connect SDK 上使用以下案例，请参考提供的连接，添加 app.overlay 文件并修改 prj.conf 中的内容
+如果您想在基于 VS Code 的 nRF Connect SDK 中使用以下示例，请参考提供的链接，添加 app.overlay 文件并修改 prj.conf 中的内容。
 
-[XIAO nRF54L15 添加 overlay 文件并修改 conf 文件](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_getting_started/#/add-overlay-and-modify-the-conf-file/)。
+[XIAO nRF54L15 添加 overlay 文件并修改 conf 文件](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_sense_getting_started/#/添加-overlay-并修改-conf-文件/)。
 
 :::
 
-## XIAO nRF54L15 Sense IMU
+## XIAO nRF54L15 Sense 惯性测量单元
 
-**6 轴 IMU（惯性测量单元）** 传感器如 **LSM6DS3TR-C** 集成了加速度计和陀螺仪，用于测量物体在三维空间中的运动和方向。具体来说，LSM6DS3TR-C 具有以下特性：
+**六轴惯性测量单元（IMU）**传感器（如 **LSM6DS3TR-C**）集成了加速度计和陀螺仪，用于测量物体在三维空间中的运动和方向。具体而言，LSM6DS3TR-C 具有以下功能：
 
 **加速度计功能：**
 
-- 测量物体沿 X、Y 和 Z 轴的加速度。能够感知物体运动（例如静止、加速、减速）和倾斜变化（例如物体的角度）。
+- 测量物体沿 X、Y 和 Z 轴的加速度。它能够感知物体的运动状态（例如静止、加速、减速）和倾斜变化（例如物体的角度）。
 - 可用于检测步态、位置变化、振动等。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/mg24_mic/xyz1.5.jpg" style={{width:320, height:'auto'}}/></div>
 
-**陀螺仪功能（Gyroscope）：**
+**陀螺仪功能：**
 
 - 测量物体绕 X、Y 和 Z 轴的角速度，即物体的旋转。
 - 可用于检测旋转、旋转速率和方向变化。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/mg24_mic/xyz2.0.jpg" style={{width:320, height:'auto'}}/></div>
 
-- **X 轴角度（Roll）** 是绕 X 轴旋转方向的角度。
-- **Y 轴角度（Pitch）** 是绕 Y 轴旋转方向的角度。
-- **Z 轴角度（Yaw）** 是绕 Z 轴旋转方向的角度。
+- **X 轴角度（横滚角）**是绕 X 轴旋转方向上的角度。
+- **Y 轴角度（俯仰角）**是绕 Y 轴旋转方向上的角度。
+- **Z 轴角度（偏航角）**是绕 Z 轴旋转方向上的角度。
 
 ### IMU 驱动程序
 
-为了简化您的开发体验并确保快速启动此 IMU 程序，我们利用 PlatformIO 平台编写了必要的驱动程序代码。PlatformIO 为嵌入式开发提供了全面高效的环境，是 XIAO nRF54L15 Sense 的理想选择。
+为了简化开发过程并确保您能够快速上手此 IMU 程序，我们使用 PlatformIO 平台编写了所需的驱动代码。PlatformIO 为嵌入式开发提供了全面高效的环境，是 XIAO nRF54L15 Sense 的理想选择。
 
-在继续之前，请确保您的开发环境已正确设置。如果您尚未将 Seeed Studio XIAO nRF54L15 开发板添加到您的 PlatformIO 配置中，请参考此[链接](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_with_platform_io/)获取如何配置的详细说明。这个关键步骤将使 PlatformIO 能够正确识别并为您的开发板编译代码。
+继续之前，请确保您的开发环境已正确配置。如果您尚未在 PlatformIO 配置中添加 Seeed Studio XIAO nRF54L15 开发板，请参阅此[链接](https://wiki.seeedstudio.com/cn/xiao_nrf54l15_with_platform_io/)了解详细配置说明。这一关键步骤将使 PlatformIO 能够正确识别开发板并为其编译代码。
 
-一旦您的环境准备就绪，IMU 驱动程序将允许您从 LSM6DS3TR-C 读取原始传感器数据。这些数据包括：
+环境准备就绪后，IMU 驱动程序将允许您从 LSM6DS3TR-C 读取原始传感器数据。这些数据包括：
 
-- 加速度计原始值（accel raw）：表示沿 X、Y 和 Z 轴的加速度。
+- 加速度计原始值：表示沿 X、Y 和 Z 轴的加速度。
 
-- 陀螺仪原始值（gyro raw）：表示绕 X、Y 和 Z 轴的角速度。
+- 陀螺仪原始值：表示绕 X、Y 和 Z 轴的角速度。
 
-- 触发计数（trig_cnt）：随每个新数据样本递增的计数器。
+- 触发计数：每获取一个新数据样本就递增的计数器。
 
 
 ---
 
 <div class="github_container" style={{textAlign: 'center'}}>
-    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-imu" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> 下载库文件</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-imu" target="_blank" rel="noopener noreferrer">
+    <strong><span><font color={'FFFFFF'} size={"4"}> 下载库</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div><br />
 
-将仓库下载到 ``C:\Users\xxx\.platformio\platforms`` 并在 VS Code 中打开 ``examples\zephyr-imu`` 文件夹。然后点击 main.c，您将看到以下代码：
+将代码仓库下载到 ``C:\Users\xxx\.platformio\platforms``，然后在 VS Code 中打开 ``examples\zephyr-imu`` 文件夹。接着点击 main.c，您将看到以下代码：
 
 ```cpp
 #include <zephyr/kernel.h>
@@ -198,51 +198,51 @@ int main(void)
 }
 ```
 
-现在，通过 USB 将您的 XIAO nRF54L15 连接到计算机。在 VS Code 中：
+现在，通过 USB 将 XIAO nRF54L15 连接到计算机。在 VS Code 中：
 
-- 构建：点击 VS Code 底部 PlatformIO 工具栏中的"Build"图标（对勾），或使用 PlatformIO 侧边栏：PROJECT TASKS -> your_project_name -> General -> Build。
+- 构建：点击 VS Code 底部 PlatformIO 工具栏中的 "Build" 图标（勾号），或使用 PlatformIO 侧边栏：PROJECT TASKS -> your_project_name -> General -> Build。
 
-- 上传：构建成功后，点击 PlatformIO 工具栏中的"Upload"图标（右箭头），或使用 PlatformIO 侧边栏：PROJECT TASKS -> your_project_name -> General -> Upload。
+- 上传：构建成功后，点击 PlatformIO 工具栏中的 "Upload" 图标（右箭头），或使用 PlatformIO 侧边栏：PROJECT TASKS -> your_project_name -> General -> Upload。
 
-上传成功后，您应该在 PlatformIO Device Monitor（PROJECT TASKS -> your_project_name -> General -> Monitor）中看到类似下面示例的输出。此串行输出显示实时加速度计和陀螺仪读数，为您的设备运动和方向提供关键洞察。
+上传成功后，您应该能在 PlatformIO 设备监视器（PROJECT TASKS -> your_project_name -> General -> Monitor）中看到与下方示例类似的输出。此串口输出显示实时加速度计和陀螺仪读数，有助于了解设备的运动和方向。
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/imu_display.png" alt="XIAO nRF54L15 BLE Advertising Power Consumption" style={{width:1000, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
-    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em> 来自 PlatformIO Device Monitor 的实时 IMU 数据输出，显示原始加速度计和陀螺仪读数。</em></p>
+    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em> PlatformIO 设备监视器输出的实时 IMU 数据，显示加速度计和陀螺仪的原始读数。</em></p>
 </div>
 
-这些原始数据通过应用适当的算法（例如滤波、传感器融合），为从简单运动检测到复杂方向跟踪的各种应用奠定了基础。
+通过应用适当的算法（例如滤波、传感器融合），这些原始数据可作为各种应用的基础，从简单的运动检测到复杂的方向跟踪均可实现。
 
 
-## XIAO nRF54L15 Sense MIC
+## XIAO nRF54L15 Sense 麦克风
 
-**MSM261DGT006** 是一个数字麦克风（DMIC），输出脉冲密度调制（PDM）数据，适合与 XIAO nRF54L15 Sense 等微控制器直接数字接口。我们的 DMIC 驱动程序专门设计用于处理此 PDM 输出，将其转换为可用的音频样本，并为各种应用进行处理。
+**MSM261DGT006** 是一款数字麦克风（DMIC），输出脉冲密度调制（PDM）数据，适合与 XIAO nRF54L15 Sense 等微控制器直接进行数字接口连接。我们的 DMIC 驱动程序专门用于处理此 PDM 输出，将其转换为可用的音频样本，并进行处理以供各种应用使用。
 
-驱动程序初始化麦克风，设置适当的采样率（例如，标准音频为 16000 Hz），并配置 PDM 时钟频率。然后它持续从麦克风读取样本缓冲区，允许实时音频捕获。
+驱动程序初始化麦克风，设置适当的采样率（例如标准音频使用 16000 Hz），并配置 PDM 时钟频率。随后，它会持续读取麦克风的采样缓冲区，从而实现实时音频采集。
 
-在 PlatformIO Device Monitor 中查看时，DMIC 驱动程序的输出提供了关于麦克风操作和传入音频数据的重要信息。您将观察到的关键消息包括：
+在 PlatformIO 设备监视器中查看 DMIC 驱动程序的输出时，可以获得有关麦克风运行状态和输入音频数据的重要信息。您将看到的主要消息包括：
 
-- `DMIC sample=:`：表示 DMIC 采样过程的开始。
+- `DMIC sample=:` 表示 DMIC 采样过程开始。
 
-- `PCM output rate:` 16000, channels: 1：确认音频输出设置，通常为 16 kHz 采样率和单声道音频。
+- `PCM output rate:` 16000，通道数：1：确认音频输出设置，通常为 16 kHz 采样率和单声道音频。
 
-- `dmic_nrf_pdm:` PDM clock frequency: 1280000, actual PCM rate: 16000：显示内部 PDM 时钟频率和生成的 PCM 音频采样率。
+- `dmic_nrf_pdm:` PDM 时钟频率：1280000，实际 PCM 采样率：16000：显示内部 PDM 时钟频率及由此产生的 PCM 音频采样率。
 
-- `got buffer 0x... of 3200 bytes:` 确认驱动程序成功从麦克风接收到音频数据缓冲区。显示十六进制地址（例如 0x20004C8）和字节大小（例如 3200 字节）。这些缓冲区包含可以进行处理或分析的原始音频样本。
+- `got buffer 0x... of 3200 bytes:` 确认驱动程序已成功从麦克风接收到一个音频数据缓冲区。输出中显示了十六进制地址（例如 0x20004C8）和以字节为单位的大小（例如 3200 字节）。这些缓冲区包含可供后续处理或分析的原始音频样本。
 
 - `dmix_sample: Exiting:` 表示 DMIC 采样过程已停止。
 
-以下是在 DMIC 驱动程序运行时，您可以在 PlatformIO Device Monitor 中看到的典型输出示例，展示了音频数据的成功捕获和缓冲。
+下面是 DMIC 驱动程序运行时，PlatformIO 设备监视器中可能显示的典型输出示例，展示了音频数据的成功采集和缓冲。
 
 ### DMIC 驱动程序
 
-一旦捕获，这些原始音频数据可用于广泛的应用，包括语音命令、声音事件检测、环境噪声监测以及更复杂的音频处理任务。
+采集到的原始音频数据可用于多种应用，包括语音命令、声音事件检测、环境噪声监测以及更复杂的音频处理任务。
 
 以下代码示例演示了如何使用 XIAO nRF54L15 开发板上的按钮录制音频，并将录制的 WAV 文件保存到计算机上。
 
 <div class="github_container" style={{textAlign: 'center'}}>
-    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-dmic-recorder">
-    <strong><span><font color={'FFFFFF'} size={"4"}> 下载库文件</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-dmic-recorder">
+    <strong><span><font color={'FFFFFF'} size={"4"}> 下载库</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div><br />
 
@@ -482,7 +482,7 @@ int main(void)
 }
 ```
 
-接下来，在 scripts 文件夹目录中打开终端并执行以下操作，前提是程序已经烧录完成。
+接下来，在程序已烧录的前提下，在 scripts 文件夹目录中打开终端并执行以下操作。
 
 **步骤 1：**
 
@@ -493,20 +493,20 @@ int main(void)
 - `python record.py -p /dev/cu.usbmodemA0CBDDC33 -o output.wav -b 921600`
 
 :::tip
-在此命令 `python record.py -p **/dev/cu.usbmodemA0CBDDC33** -o output.wav -b 921600` 中，您需要将其替换为您的串口以供使用。
+在此命令 `python record.py -p **/dev/cu.usbmodemA0CBDDC33** -o output.wav -b 921600` 中，使用时需要将其替换为你的串口。
 :::
 **步骤 3：**
 
-- 执行命令后，系统会提示您按下按钮开始录制声音。
+- 执行命令后，系统会提示你按下按钮录音。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/dmic_record1.jpg" style={{width:900, height:'auto'}}/></div>
 
-录制音频后，文件将保存在 scripts 中
+录制音频后，文件将保存在脚本目录中
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/dmic_record2.jpg" style={{width:500, height:'auto'}}/></div>
 
 ## 技术支持与产品讨论
 
-感谢您选择我们的产品！我们在这里为您提供不同的支持，以确保您使用我们产品的体验尽可能顺畅。我们提供多种沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们致力于为您提供多种支持，确保您获得尽可能流畅的产品使用体验。我们提供多个沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

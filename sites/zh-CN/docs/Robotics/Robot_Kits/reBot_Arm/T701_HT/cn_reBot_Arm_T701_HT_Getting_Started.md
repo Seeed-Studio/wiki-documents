@@ -10,7 +10,7 @@ keywords:
   - Python SDK
 slug: /rebot_t701_ht_getting_started
 last_update:
-  date: 12/17/2026
+  date: 12/22/2026
   author: liujunjie
 ---
 
@@ -347,19 +347,34 @@ wget "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforg
 bash Miniforge3-$(uname)-$(uname -m).sh
 ```
 
-按安装提示初始化 Conda，重新打开终端并回到 SDK 项目根目录。创建环境后安装 SDK 和依赖。
+按提示初始化 Conda，重新打开终端并回到 SDK 根目录。仅在首次创建 `t701-ht` 环境时执行以下命令。
 
 ```bash
 conda create -n t701-ht python=3.10 pip
+```
+
+激活 Python 3.10 环境，安装仓库中的 6.1.1 驱动和依赖。
+
+```bash
 conda activate t701-ht
 python -I -m pip install --no-index --find-links=motor_whl hightorque_robot==6.1.1
 python -I -m pip install -r requirements.txt
 ```
 
-运行离线检查，验证驱动版本、依赖和机械臂模型。看到 `OK` 即可继续，无需连接机械臂。
+无需连接机械臂。先检查依赖，再确认驱动版本和默认 URDF。最后一行应为 `hightorque-robot 6.1.1, URDF nq=14`。
 
 ```bash
-python -I tests/test_v2_offline.py
+python -I -m pip check
+python -I - <<'PYTHON'
+from importlib.metadata import version
+import hightorque_robot, numpy, osqp, pinocchio, scipy, yaml
+
+driver = version("hightorque-robot")
+if driver != "6.1.1":
+    raise SystemExit(f"Expected hightorque-robot 6.1.1, got {driver}")
+model = pinocchio.buildModelFromUrdf("T701-HT_URDF/urdf/T701-HT.urdf")
+print(f"hightorque-robot {driver}, URDF nq={model.nq}")
+PYTHON
 ```
 
   </div>
@@ -373,11 +388,17 @@ python -I tests/test_v2_offline.py
 
 通信板固件需为 **6.0.0 或更高版本**。安装 Python 驱动不会更新固件。
 
-左臂接 **CAN1**，右臂接 **CAN2**。SDK 按 USB 枚举顺序选择端口。首次检查时只连接一块通信板，运行以下命令，确认输出中包含 `caf1:ffff`。
+左臂接 **CAN1**，右臂接 **CAN2**。首次检查时只连接一块通信板。确认 `lsusb` 输出包含 `caf1:ffff`，再查看各串口的设备信息。
 
 ```bash
 lsusb -d caf1:ffff
+for port in /dev/ttyACM* /dev/ttyUSB*; do
+    [ -c "$port" ] || continue
+    udevadm info --query=property --name="$port" | grep -E '^(DEVNAME|ID_VENDOR_ID|ID_MODEL_ID|ID_SERIAL_SHORT|ID_USB_INTERFACE_NUM)='
+done
 ```
+
+在 `udevadm` 输出中找出 `ID_VENDOR_ID=caf1`、`ID_MODEL_ID=ffff` 对应的 `DEVNAME`。驱动按匹配串口的枚举顺序分配 `canport_id`，左臂用第一个，右臂用第二个。即使只测试右臂，也要有第二个匹配串口。重新插拔或连接多块板后，顺序可能变化。请以下一步的驱动日志为准，避免按设备文件名推断顺序。
 
   </div>
 </div>
@@ -388,7 +409,7 @@ lsusb -d caf1:ffff
 
 ### 读取关节和夹爪状态
 
-输入 `1` 选择左臂、`2` 选择右臂或 `3` 选择双臂。确认每侧 7 个关节和夹爪的读数持续刷新。按 `Ctrl+C` 退出。若显示“无反馈”，请先断电检查接线。
+输入 `1` 选择左臂、`2` 选择右臂或 `3` 选择双臂。脚本会打开串口。核对启动日志中 `[CanPort1] serial ->` 和 `[CanPort2] serial ->` 对应的设备路径，确认所选臂的 7 个关节和夹爪反馈持续刷新。按 `Ctrl+C` 退出时，脚本会请求制动。端口不符或出现“无反馈”时，暂停置零和运动测试，先断电检查接线。
 
 ```bash
 python scripts/t701_ht_read_state.py
@@ -407,10 +428,13 @@ python scripts/t701_ht_read_state.py
   <img width={520} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/Getting_start/T701_HT/rebot-t701-ht-zero-pose.png" alt="T701-HT 零点姿态" loading="lazy" />
 </div>
 
-运行脚本并选臂。在操作菜单中，`1` 读取一次状态，`2` 连续读取，`0` 退出。
+:::warning[先摆好零位，再选臂]
 
-- **设置零点（`3`）**。按图摆好关节和夹爪后再选择。当前姿态会覆盖原有零点。
-- **回零（`4`）**。机械臂会移动到已保存的零位。请先清空运动路径。
+按图摆好关节和夹爪。运行脚本，输入 `1` 选左臂、`2` 选右臂或 `3` 选双臂。**按回车并通过预检后，脚本立即将当前位置写为零点，覆盖原零点，无二次确认。** 只需读取状态时，请使用上一步的脚本。
+
+:::
+
+双臂模式先预检两侧，任一侧预检失败都取消写入。通过后两侧分别写入，可能只有一侧成功。请逐臂核对结果。成功后脚本持续显示状态，按 `Ctrl+C` 退出。
 
 ```bash
 python scripts/t701_ht_set_zero.py
@@ -437,13 +461,13 @@ cd scripts
 
 #### 重力补偿
 
-示例按关节力矩上限施加重力补偿 `G(q)`，方便手动移动机械臂。
+选臂并通过启动反馈检查后，示例立即下发重力补偿力矩。运行前核对电机与 URDF 的关节方向。示例按 `joint_signs` 换算关节角，将模型重力矩 `G(q)` 转回电机坐标并限幅。
 
 ```bash
 python t701_ht_gravity_compensation.py
 ```
 
-托住机械臂，按 `Ctrl+C` 停止电机。
+托住机械臂，按 `Ctrl+C` 请求制动并确认实际状态。
 
 更多示例见 [Pinocchio 运动学与键盘控制](https://wiki.seeedstudio.com/cn/rebot_t701_ht_pinocchio/) 和 [VR 遥操作](https://wiki.seeedstudio.com/cn/rebot_t701_ht_vr/)。
 

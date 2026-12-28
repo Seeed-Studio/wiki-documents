@@ -1,15 +1,15 @@
 ---
-description: 24GHz mmWave 人体静的存在
-title: 24GHz mmWave 人体静的存在
+description: "静止中および移動中の人の存在を検知するMR24HPB1 24 GHz Infineonドップラーミリ波UARTレーダーモジュール。"
+title: 24GHzミリ波による静止した人の存在検知
 keywords:
-  - mmWave_radar_sensor
+  - ミリ波_レーダー_センサー
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR24HPB1
 last_update:
   date: 1/12/2023
   author: jianjing Huang
-createdAt: '2025-05-27'
-updatedAt: '2026-02-09'
+createdAt: '2023-01-12'
+updatedAt: '2026-02-06'
 url: https://wiki.seeedstudio.com/ja/Radar_MR24HPB1/
 ---
 

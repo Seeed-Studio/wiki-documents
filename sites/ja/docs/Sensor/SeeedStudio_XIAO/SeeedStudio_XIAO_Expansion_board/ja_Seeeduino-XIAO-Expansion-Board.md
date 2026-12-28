@@ -1,6 +1,6 @@
 ---
-description: Seeed Studio XIAO 拡張ボード
-title: XIAO 用拡張ボードベース
+description: "0.96インチ SSD1306 I2C OLED、PCF8563 RTC、microSD スロット、パッシブブザー、ユーザーボタン、Li-Po 充電器、4つの Grove ポートを搭載した Seeed Studio XIAO 用ベース拡張ボード。"
+title: XIAO 用ベース拡張ボード
 keywords:
   - xiao
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -9,7 +9,7 @@ sku: 103030356
 last_update:
   date: 07/18/2024
   author: Spencer
-createdAt: '2025-05-27'
+createdAt: '2023-01-16'
 updatedAt: '2026-01-28'
 url: https://wiki.seeedstudio.com/ja/Seeeduino-XIAO-Expansion-Board/
 ---

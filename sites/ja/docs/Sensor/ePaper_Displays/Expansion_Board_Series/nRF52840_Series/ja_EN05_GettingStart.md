@@ -1,5 +1,5 @@
 ---
-description: XIAO ePaper Display Board(nRF52840) - EN05 入門ガイド
+description: "XIAO nRF52840 Plus（BLE 5.0）を搭載した24ピンePaperパネル用のXIAO ePaper Display Board EN05。センサー拡張I/O、リチウムポリマー充電IC、3つのユーザーボタンを備えています。"
 sku: 100085486
 title: EN05 入門ガイド
 sidebar_position: 1

@@ -1,5 +1,5 @@
 ---
-description: Começando com L76-L GNSS para XIAO
+description: "Módulo de expansão compacto de posicionamento multi-GNSS UART Quectel L76-L (GPS, GLONASS, QZSS), projetado para placas Seeed Studio XIAO."
 title: L76-L GNSS para XIAO
 keywords:
   - gps
@@ -10,7 +10,7 @@ last_update:
   date: 10/09/2023
   author: Stephen Lo
 createdAt: '2023-10-10'
-updatedAt: '2026-03-20'
+updatedAt: '2025-09-11'
 url: https://wiki.seeedstudio.com/pt-br/gnss_for_xiao/
 ---
 

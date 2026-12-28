@@ -1,16 +1,16 @@
 ---
-description: Cómo Configurar La Clave API
-title: Cómo Configurar La Clave API
+description: "Configura las credenciales de Wi-Fi y establece una clave de API de OpenAI en SenseCAP Indicator mediante la interfaz de pantalla táctil o la consola serie USB del ESP32-S3."
+title: Cómo establecer la clave de API
 keywords:
-  - Get Started with SenseCAP Indicator
+  - Primeros pasos con SenseCAP Indicator
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Sensor/SenseCAP/SenseCAP_Indicator/Set_An_API_Key
 sidebar_position: 4
 last_update:
   date: 5/31/2023
   author: Thomas
-createdAt: '2025-07-28'
-updatedAt: '2025-09-03'
+createdAt: '2023-05-17'
+updatedAt: '2023-12-21'
 url: https://wiki.seeedstudio.com/es/Sensor/SenseCAP/SenseCAP_Indicator/Set_An_API_Key/
 ---
 
