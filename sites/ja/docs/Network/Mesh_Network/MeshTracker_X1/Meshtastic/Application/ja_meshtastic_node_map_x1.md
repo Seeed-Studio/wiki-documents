@@ -1,5 +1,5 @@
 ---
-description: このガイドでは、Meshtastic デバイスの位置情報を Meshtastic Node Map 上に表示する方法を説明します。
+description: このガイドでは、Meshtastic Node Map に Meshtastic デバイスの位置を表示する方法を説明します。
 title: Meshtastic Node Map
 keywords:
   - Meshtastic
@@ -9,7 +9,7 @@ keywords:
 image: https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshMap/MeshMap.png
 slug: /meshtastic_node_map_x1
 sku: 100087698
-sidebar_position: 1
+sidebar_position: 3
 last_update:
   date: 3/19/2026
   author: Michelle Huang

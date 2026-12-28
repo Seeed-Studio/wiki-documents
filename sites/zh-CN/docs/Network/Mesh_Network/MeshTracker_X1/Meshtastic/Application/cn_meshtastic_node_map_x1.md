@@ -1,15 +1,15 @@
 ---
-description: 本指南介绍如何使用 Meshtastic Node Map 显示 Meshtastic 设备在地图上的位置。
+description: 本指南介绍如何在 Meshtastic 节点地图上显示 Meshtastic 设备的位置。
 title: Meshtastic 节点地图
 keywords:
   - Meshtastic
   - MeshMap
-  - Meshtastic Node Map
+  - Meshtastic 节点地图
   - MeshTracker X1
 image: https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshMap/MeshMap.png
 slug: /meshtastic_node_map_x1
 sku: 100087698
-sidebar_position: 1
+sidebar_position: 3
 last_update:
   date: 3/19/2026
   author: Michelle Huang

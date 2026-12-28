@@ -9,7 +9,7 @@ last_update:
   date: 3/14/2023
   author: Matthew
 createdAt: '2023-03-14'
-updatedAt: '2025-07-11'
+updatedAt: '2026-12-04'
 url: https://wiki.seeedstudio.com/Deploy_Page_Locally/
 ---
 
@@ -33,7 +33,7 @@ git clone {your repository}
 
 Please download the [node.js](https://nodejs.org/en/download/) according to your operating system(Windows, Mac).
 
-Please install the `v20.18.1 (LTS)` version of nodejs, otherwise errors may occur during the installation process.
+Please install `Node.js 22 LTS`, otherwise errors may occur during the installation process.
 
 ### 3. Download Visual Studio Code
 

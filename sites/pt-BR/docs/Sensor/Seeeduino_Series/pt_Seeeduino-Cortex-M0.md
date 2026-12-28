@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Cortex M0
+description: "Placa Seeeduino Cortex-M0+ ATSAMD21G18 compatível com Arduino Zero (ARM Cortex-M0+ de 48 MHz, E/S de 3,3 V), com USB Type-C e 3 portas Grove integradas."
 title: Seeeduino Cortex M0
 keywords:
   - Seeeduino
@@ -10,7 +10,7 @@ last_update:
   date: 1/31/2023
   author: shuxu hu
 createdAt: '2023-02-01'
-updatedAt: '2026-03-13'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/Seeeduino-Cortex-M0/
 ---
 

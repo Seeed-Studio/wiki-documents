@@ -4,7 +4,7 @@ title: Uso de Interfaces
 tags:
   - J501
   - Jetson
-  - Interface
+  - Interfaz
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /j501_carrier_board_interfaces_usage
 last_update:

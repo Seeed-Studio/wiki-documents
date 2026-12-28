@@ -1,15 +1,15 @@
 ---
-description: Presença Humana Estática com mmWave de 24GHz
-title: Presença Humana Estática com mmWave de 24GHz
+description: "Módulo de radar UART mmWave Doppler Infineon MR24HPB1 de 24 GHz para detecção de presença humana em repouso e em movimento."
+title: Detecção de presença humana estática por mmWave de 24 GHz
 keywords:
-  - mmWave_radar_sensor
+  - sensor_de_radar_mmWave
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR24HPB1
 last_update:
   date: 1/12/2023
   author: jianjing Huang
 createdAt: '2023-01-12'
-updatedAt: '2026-03-13'
+updatedAt: '2026-02-06'
 url: https://wiki.seeedstudio.com/pt-br/Radar_MR24HPB1/
 ---
 

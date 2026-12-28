@@ -9,7 +9,7 @@ last_update:
   date: 12/25/2023
   author: Zachay-NAU
 createdAt: '2023-12-20'
-updatedAt: '2025-09-11'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/XIAO_ESP32S3_esphome/
 ---
 
@@ -283,6 +283,10 @@ Now we will connect Grove modules to Seeed Studio XIAO ESP32S3 (sense) so that w
   <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/C3-ESPHome-full_function/29.png"style={{width:700, height:'auto'}}/></div>
 
 #### Pin Definitions
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=s3sense" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
   You need to follow the graphic below to use the appropriate internal pin numbers when connecting the Grove modules to the Grove connectors on Grove Shield for Seeed Studio XIAO.
 <!-- <img src="https://github.com/Zachay-NAU/ESPHome-Support-on-Seeed-Studio-XIAO-ESP32S3/blob/main/Figures/pinout.png" width="1000"> -->

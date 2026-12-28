@@ -212,7 +212,7 @@ const cameraRecords = [
     fps: 'Depth 1280 × 800 @ 30 fps; RGB 1920 × 1080 @ 30 fps',
   }),
   usb({
-    id: 'd435i', name: 'Intel RealSense D435i', sku: '113990795', sensor: 'Active stereo depth + RGB + IMU', resolution: 'Depth up to 1280 × 720 · RGB up to 1920 × 1080', fov: '87° × 58°', fovBasis: 'Depth, H × V; RGB 69° × 42°', depthRange: 'Ideal 0.3–3 m',
+    id: 'd435i', name: 'RealSense D435i', sku: '113990795', sensor: 'Active stereo depth + RGB + IMU', resolution: 'Depth up to 1280 × 720 · RGB up to 1920 × 1080', fov: '87° × 58°', fovBasis: 'Depth, H × V; RGB 69° × 42°', depthRange: 'Ideal 0.3–3 m',
     connector: 'USB 3; confirm supplied cable and host connector', features: ['depth', 'stereo', 'ir'],
     bestFor: 'RGB-D SLAM and near-to-mid-range robot perception with an onboard IMU.',
     imageUrl: seeedImage('i/n/intel_realsense_d435i_34_1_1.jpg'),

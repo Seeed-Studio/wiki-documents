@@ -1,6 +1,6 @@
 ---
 title: Seeed Studio XIAO nRF54L15(Sense)
-description: ''
+description: "Placa Nordic nRF54L15 (Arm Cortex-M33 de 128 MHz + coprocesador RISC-V, 1,5 MB de NVM, 256 KB de RAM) con BLE 6.0, Matter, Thread, Zigbee y NFC; Sense añade una IMU de 6 ejes y un micrófono PDM."
 image: https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/1-101991422-XIAO-nRF54L15-Sense.webp
 slug: /xiao_nrf54l15_sense_getting_started
 sku: 101991421, 101991422, 114993696, 114993697, 100039813
@@ -8,11 +8,11 @@ keywords:
   - XIAO
   - nRF54L15
 last_update:
-  date: 10/28/2026
+  date: 11/13/2026
   author: Jason
 sidebar_position: 0
 createdAt: '2025-07-28'
-updatedAt: '2026-06-30'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/es/xiao_nrf54l15_sense_getting_started/
 ---
 import Tabs from '@theme/Tabs';
@@ -37,12 +37,12 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
   <tr>
    <td><div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/XIAO-nRF54L15-p-6493.html" target="_blank">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong>
+    <strong><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></strong>
     </a>
    </div></td>
    <td><div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/XIAO-nRF54L15-Sense-p-6494.html" target="_blank">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong>
+    <strong><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></strong>
     </a>
    </div></td>
   </tr>
@@ -51,19 +51,8 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 ## Introducción
 
-La **Seeed Studio XIAO nRF54L15** es una placa de desarrollo compacta y de alto rendimiento que incorpora el avanzado chip Nordic nRF54L15. Este SoC de nueva generación integra una radio multiprotocolo de 2,4 GHz de ultra bajo consumo con un MCU que contiene un **procesador Arm® Cortex®-M33 de 128 MHz** y un **coprocesador RISC-V de 128 MHz**. Ofrece memoria escalable de hasta **1,5 MB de NVM y 256 KB de RAM**, y un diseño interno de ultra bajo consumo que prolonga significativamente la vida útil de la batería. Su potente radio es compatible con **Bluetooth® 6.0 (incluido Channel Sounding), Matter, Thread, Zigbee** y modos propietarios de 2,4 GHz de alto rendimiento de hasta **4 Mbps**. La placa incluye un conjunto completo de periféricos, un **coprocesador RISC-V de 128 MHz** integrado y funciones de seguridad avanzadas como el aislamiento **TrustZone®** y la protección del motor criptográfico. Con **gestión de batería de ion-litio integrada**, la XIAO nRF54L15 es ideal para soluciones IoT compactas, seguras y de bajo consumo, como wearables inteligentes, sensores industriales y HMI avanzadas.
+La **Seeed Studio XIAO nRF54L15** es una placa de desarrollo compacta y de alto rendimiento que incorpora el avanzado chip Nordic nRF54L15. Este SoC de nueva generación integra una radio multiprotocolo de 2,4 GHz y consumo ultrabajo con un MCU que contiene un **procesador Arm® Cortex®-M33 de 128 MHz** y un **coprocesador RISC-V de 128 MHz**. Ofrece memoria escalable de hasta **1,5 MB de NVM y 256 KB de RAM**, y un diseño interno de consumo ultrabajo que prolonga considerablemente la duración de la batería. Su potente radio admite **Bluetooth® 6.0 (incluido el sondeo de canal), Matter, Thread, Zigbee** y modos propietarios de 2,4 GHz de alto rendimiento de hasta **4 Mbps**. La placa incluye un completo conjunto de periféricos, un **coprocesador RISC-V de 128 MHz** integrado y funciones de seguridad avanzadas, como el aislamiento **TrustZone®** y la protección del motor criptográfico. Con **gestión integrada de baterías de iones de litio**, la XIAO nRF54L15 es ideal para soluciones IoT compactas, seguras y energéticamente eficientes, como dispositivos inteligentes portátiles, sensores industriales e interfaces HMI avanzadas.
 
-export const Highlight = ({children, color}) => (
-  <span
-    style={{
-      backgroundColor: color,
-      borderRadius: '2px',
-      color: '#fff',
-      padding: '0.2rem',
-    }}>
-    {children}
-  </span>
-);
 
 ### Especificaciones
 
@@ -75,13 +64,13 @@ export const Highlight = ({children, color}) => (
   </tr>
   <tr>
       <th>MCU</th>
-      <td align="center">Arm Cortex-M33 128 MHz<br/>RISC-V coprocessor 128 MHz FLPR</td>
-      <td align="center">Arm Cortex-M33 128 MHz<br/>RISC-V coprocessor 128 MHz FLPR</td>
+      <td align="center">Arm Cortex-M33 de 128 MHz<br/>Coprocesador RISC-V FLPR de 128 MHz</td>
+      <td align="center">Arm Cortex-M33 de 128 MHz<br/>Coprocesador RISC-V FLPR de 128 MHz</td>
   </tr>
   <tr>
       <th>Conectividad inalámbrica</th>
       <td align="center">
-        Bluetooth LE 6.0（incluye Channel Sounding）<br/>
+        Bluetooth LE 6.0（incluye sondeo de canal）<br/>
         NFC<br/>
         Thread<br/>
         Zigbee<br/>
@@ -90,7 +79,7 @@ export const Highlight = ({children, color}) => (
         Protocolos propietarios de 2,4 GHz<br/>
       </td>
       <td align="center">
-        Bluetooth LE 6.0（incluye Channel Sounding）<br/>
+        Bluetooth LE 6.0（incluye sondeo de canal）<br/>
         NFC<br/>
         Thread<br/>
         Zigbee<br/>
@@ -101,56 +90,56 @@ export const Highlight = ({children, color}) => (
   </tr>
   <tr>
       <th>Memoria</th>
-      <td align="center">NVM 1.5 MB + RAM256 KB</td>
-      <td align="center">NVM 1.5 MB + RAM256 KB</td>
+      <td align="center">NVM de 1,5 MB + RAM de 256 KB</td>
+      <td align="center">NVM de 1,5 MB + RAM de 256 KB</td>
   </tr>
   <tr>
       <th>Sensor integrado</th>
-      <td align="center">N/A</td>
-      <td align="center">IMU de 6 DOF (LSM6DS3TR-C)<br/>Micrófono (MSM261DGT006)</td>
+      <td align="center">No disponible</td>
+      <td align="center">IMU de 6 grados de libertad (LSM6DS3TR-C)<br/>Micrófono (MSM261DGT006)</td>
   </tr>
   <tr>
-      <th>Potencia de transmisión (TX)</th>
+      <th>Potencia de transmisión</th>
       <td align="center">+8 dBm</td>
       <td align="center">+8 dBm</td>
   </tr>
   <tr>
-      <th>Sensibilidad de recepción (RX)</th>
+      <th>Sensibilidad de recepción</th>
       <td align="center">-96 dBm</td>
       <td align="center">-96 dBm</td>
   </tr>
   <tr>
       <th>Periféricos destacados</th>
-      <td align="center">ADC de 14 bits, Global RTC</td>
-      <td align="center">ADC de 14 bits, Global RTC</td>
+      <td align="center">ADC de 14 bits, RTC global</td>
+      <td align="center">ADC de 14 bits, RTC global</td>
   </tr>
   <tr>
       <th>Alimentación</th>
       <td align="center">
-        Alimentación mediante interfaz USB Type-C<br/>
+        Alimentación mediante interfaz USB tipo C<br/>
         El PMIC interno admite alimentación mediante batería de litio<br/>
-        Soporta la recolección de energía de la batería de litio
+        Admite la captación de energía de la batería de litio
       </td>
       <td align="center">
-        Alimentación mediante interfaz USB Type-C<br/>
+        Alimentación mediante interfaz USB tipo C<br/>
         El PMIC interno admite alimentación mediante batería de litio<br/>
-        Soporta la recolección de energía de la batería de litio
+        Admite la captación de energía de la batería de litio
       </td>
   </tr>
   <tr>
       <th>Temperatura de funcionamiento</th>
-      <td align="center">-40 a 105°C</td>
-      <td align="center">-40 a 105°C</td>
+      <td align="center">De -40 a 105 °C</td>
+      <td align="center">De -40 a 105 °C</td>
   </tr>
   <tr>
       <th>Rango de tensión de alimentación</th>
-      <td align="center">3.7 a 5 V</td>
-      <td align="center">3.7 a 5 V</td>
+      <td align="center">De 3,7 a 5 V</td>
+      <td align="center">De 3,7 a 5 V</td>
   </tr>
   <tr>
       <th>ESB y protocolos propietarios de 2,4 GHz</th>
-      <td align="center">hasta 4 Mbps</td>
-      <td align="center">hasta 4 Mbps</td>
+      <td align="center">Hasta 4 Mbps</td>
+      <td align="center">Hasta 4 Mbps</td>
   </tr>
   <tr>
       <th>Detectores de manipulación</th>
@@ -158,7 +147,7 @@ export const Highlight = ({children, color}) => (
       <td align="center">SÍ</td>
   </tr>
   <tr>
-      <th>Bluetooth channel sounding</th>
+      <th>Sondeo de canal Bluetooth</th>
       <td align="center">SÍ</td>
       <td align="center">SÍ</td>
   </tr>
@@ -166,37 +155,52 @@ export const Highlight = ({children, color}) => (
 
 ### Características
 
-- **CPU potente**: procesador Arm® Cortex®-M33 de 128 MHz con soporte para instrucciones DSP y operaciones de coma flotante FPU, arquitectura RISC de 32 bits y coprocesador RISC-V integrado de 128 MHz.
-- **Ultra bajo consumo**: diseñada para un consumo de energía ultra bajo superior, prolonga significativamente la vida útil de la batería e incluye una gestión de energía avanzada.
-- **Transmisión inalámbrica multimodo**: transceptor inalámbrico multiprotocolo de 2,4 GHz integrado que admite Bluetooth Low Energy (incluido Channel Sounding), 802.15.4-2020, Matter, Thread, Zigbee y modos propietarios de 2,4 GHz (hasta 4 Mbps).
-- **Seguridad robusta**: funciones de seguridad avanzadas que incluyen aislamiento TrustZone®, detección de manipulación y protección contra fugas de canal en el lado del motor de cifrado.
-- **Ricos recursos integrados**: configuraciones de memoria escalables de hasta 1,5 MB de NVM y 256 KB de RAM que proporcionan un amplio espacio de almacenamiento.
-- **Interfaces ricas**: conjunto completo de periféricos que incluye el nuevo Global RTC (disponible en modo System OFF), ADC de 14 bits e interfaces serie de alta velocidad. Gestión de batería de litio integrada.
+- **CPU potente**: procesador Arm® Cortex®-M33 de 128 MHz compatible con instrucciones DSP y operaciones de punto flotante FPU, arquitectura RISC de 32 bits y coprocesador RISC-V de 128 MHz integrado.
+- **Consumo ultrabajo**: diseñado para ofrecer un consumo ultrabajo excepcional, prolonga considerablemente la duración de la batería e incluye gestión avanzada de energía.
+- **Transmisión inalámbrica multimodo**: el transceptor inalámbrico multiprotocolo de 2,4 GHz integrado admite Bluetooth Low Energy (incluido el sondeo de canal), 802.15.4-2020, Matter, Thread, Zigbee y modos propietarios de 2,4 GHz (hasta 4 Mbps).
+- **Seguridad robusta**: funciones de seguridad avanzadas que incluyen aislamiento TrustZone®, detección de manipulación y protección contra fugas de canal en el motor de cifrado.
+- **Abundantes recursos integrados en el chip**: las configuraciones de memoria escalables de hasta 1,5 MB de NVM y 256 KB de RAM proporcionan un amplio espacio de almacenamiento.
+- **Amplia variedad de interfaces**: completo conjunto de periféricos que incluye el nuevo RTC global (disponible en modo de sistema apagado), ADC de 14 bits e interfaces serie de alta velocidad. Gestión integrada de baterías de litio.
 
 ## Descripción general del hardware
 
 <Tabs>
 <TabItem  value="XIAO nRF54L15" label="XIAO nRF54L15" default>
 
-### Parte frontal de XIAO nRF54L15
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf54l15" target="_blank" rel="noopener noreferrer">Explora la distribución interactiva de pines</a>
+</div>
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_front_pinout.png" style={{width:1000, height:'auto'}}/></div>
+### XIAO nRF54L15 V1.2 (actual)
 
-### Parte trasera de XIAO nRF54L15
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_Pinout_Back_20261112.png" alt="XIAO nRF54L15 V1.2 back pinout" style={{width:1000, height:'auto'}}/></div>
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_back_pinout.png" style={{width:1000, height:'auto'}}/></div>
+Identifica la V1.2 por la serigrafía <code>v1.2</code> impresa en la parte posterior de la PCB; no te guíes por la fecha de compra. Los conectores laterales no han cambiado entre revisiones. En la parte posterior, las almohadillas <strong>3V3</strong>, <strong>RST2</strong>, <strong>SWCLK2</strong> y <strong>SWDIO2</strong> han cambiado de posición, por lo que los útiles, los pines de resorte y los diseños de alimentación mediante almohadillas posteriores deben comprobarse con la imagen correspondiente a cada versión. Una imagen específica de la distribución frontal de pines de la V1.2 está pendiente de aprobación; las etiquetas de los conectores laterales que aparecen a continuación se aplican a ambas revisiones.
 
+### XIAO nRF54L15 Revisión anterior del hardware
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_front_pinout.png" alt="XIAO nRF54L15 earlier hardware revision front pinout" style={{width:1000, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_back_pinout.png" alt="XIAO nRF54L15 earlier hardware revision back pinout" style={{width:1000, height:'auto'}}/></div>
 
 </TabItem>
-<TabItem value="XIAO nRF54L15 Sense" label="XIAO nRF54L15 Sense" default>
+<TabItem value="XIAO nRF54L15 Sense" label="XIAO nRF54L15 Sense">
 
-### Parte frontal de XIAO nRF54L15 Sense
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf54l15sense" target="_blank" rel="noopener noreferrer">Explora la distribución interactiva de pines</a>
+</div>
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_Sense_front_pinout.png" style={{width:1000, height:'auto'}}/></div>
+### XIAO nRF54L15 Sense V1.2 (actual)
 
-### Parte trasera de XIAO nRF54L15 Sense
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_Pinout_Back_20261112.png" alt="XIAO nRF54L15 Sense V1.2 back pinout" style={{width:1000, height:'auto'}}/></div>
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_Sense_back_pinout.png" style={{width:1000, height:'auto'}}/></div>
+Identifica la V1.2 por la serigrafía <code>v1.2</code> impresa en la parte posterior de la PCB; no te guíes por la fecha de compra. Los conectores laterales no han cambiado entre revisiones. En la parte posterior, las almohadillas <strong>3V3</strong>, <strong>RST2</strong>, <strong>SWCLK2</strong> y <strong>SWDIO2</strong> han cambiado de posición, por lo que los útiles, los pines de resorte y los diseños de alimentación mediante almohadillas posteriores deben comprobarse con la imagen correspondiente a cada versión. Una imagen específica de la distribución frontal de pines de la V1.2 está pendiente de aprobación; las etiquetas de los conectores laterales que aparecen a continuación se aplican a ambas revisiones.
+
+### XIAO nRF54L15 Sense Revisión anterior del hardware
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_Sense_front_pinout.png" alt="XIAO nRF54L15 Sense earlier hardware revision front pinout" style={{width:1000, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_Sense_back_pinout.png" alt="XIAO nRF54L15 Sense earlier hardware revision back pinout" style={{width:1000, height:'auto'}}/></div>
 
 </TabItem>
 </Tabs>
@@ -205,7 +209,7 @@ export const Highlight = ({children, color}) => (
 
 | Pin XIAO                | Función   | Pin del chip   | Descripción                  |
 | :--------------------: | :-------: | :-------:| :-------------------------- |
-| 5V                     | VBUS       |                               | Entrada/Salida de alimentación           |
+| 5V                     | VBUS       |                               | Entrada/salida de alimentación           |
 | GND                    |            |                               |                              |
 | 3V3                    | 3V3_OUT    |                              | Salida de alimentación                 |
 | D0                     | Analógico     | P1.04                        | GPIO, ADC                    |
@@ -232,32 +236,32 @@ export const Highlight = ({children, color}) => (
 | SAMD11_RST             |            | RST2                          | JTAG                         |
 | NFC1                   |            | P1.02                         | NRF                          |
 | NFC2                   |            | P1.03                         | NRF                          |
-| Reset                  |            | nRF54_RESET                    | EN                           |
-| USER KEY               |            | P0.00                         | Tecla de usuario                     |
-| RF Switch Port Select  |            | P2.05                         | Cambiar antena integrada       |
-| RF Switch Power        |            | P2.03                         | Alimentación                        |
-| AIN7_VBAT              |            | P1.14                         | Leer el valor de tensión de la batería   |
-| CHARGE_LED             |            | charge_LED                    | CHG-LED_Red                  |
+| Reinicio                  |            | nRF54_RESET                    | EN                           |
+| BOTÓN DE USUARIO               |            | P0.00                         | Botón de usuario                     |
+| Selección de puerto del conmutador RF  |            | P2.05                         | Conmutar la antena integrada       |
+| Alimentación del conmutador RF        |            | P2.03                         | Alimentación                        |
+| AIN7_VBAT              |            | P1.14                         | Leer el valor de tensión de BAT   |
+| CHARGE_LED             |            | charge_LED                    | CHG-LED_Rojo                  |
 | USER_LED               |            | P2.00                         | Luz de usuario                   |
 
 
-## Uso del nRFConnect SDK
+## Uso de nRFConnect SDK
 
-El nRF Connect SDK (NCS) es un kit de desarrollo de software extensible y unificado de Nordic Semiconductor diseñado específicamente para crear aplicaciones inalámbricas de bajo consumo para dispositivos inalámbricos basados en las series Nordic nRF52, nRF53, nRF54, nRF70 y nRF91.
+El nRF Connect SDK (NCS) es un kit de desarrollo de software extensible y unificado de Nordic Semiconductor, diseñado específicamente para crear aplicaciones inalámbricas de bajo consumo para dispositivos inalámbricos basados en las series Nordic nRF52, nRF53, nRF54, nRF70 y nRF91.
 
-NCS proporciona un rico ecosistema de aplicaciones de ejemplo listas para usar, pilas de protocolos, bibliotecas y controladores de hardware diseñados para simplificar el proceso de desarrollo y acelerar el tiempo de salida al mercado. Su naturaleza modular y configurable ofrece a los desarrolladores la flexibilidad de crear software optimizado en tamaño para dispositivos con limitaciones de memoria, así como potentes funcionalidades para aplicaciones más avanzadas y complejas. NCS es un proyecto de código abierto alojado en GitHub y ofrece un excelente soporte para entornos de desarrollo integrados como Visual Studio Code.
+NCS ofrece un amplio ecosistema de aplicaciones de ejemplo listas para usar, pilas de protocolos, bibliotecas y controladores de hardware diseñados para simplificar el proceso de desarrollo y acelerar la comercialización. Su naturaleza modular y configurable ofrece a los desarrolladores la flexibilidad de crear software optimizado en tamaño para dispositivos con memoria limitada, así como funciones avanzadas para aplicaciones más complejas. NCS es un proyecto de código abierto alojado en GitHub y ofrece una excelente compatibilidad con entornos de desarrollo integrados como Visual Studio Code.
 
 ### Uso de nRF Connect SDK en VSCode
 
 <details>
 
-<summary>Instalar previamente los conocimientos sobre nRF Connect SDK</summary>
+<summary>Conocimientos previos para instalar nRF Connect SDK</summary>
 
-Este documento detalla cómo instalar el entorno de desarrollo de nRF Connect SDK en un ordenador con Windows 11. A continuación se ofrece una visión general de las herramientas que deben instalarse
+Este documento detalla cómo instalar el entorno de desarrollo de nRF Connect SDK en un equipo con Windows 11. A continuación se presenta una descripción general de las herramientas que deben instalarse.
 
 - Instalar VS Studio Code
 
-  [Visual Studio Code - Code Editing .Redefined](https://code.visualstudio.com/ )
+  [Visual Studio Code - Edición de código redefinida](https://code.visualstudio.com/ )
 
 - nRF Command Line Tools
 - nRF Connect for Desktop
@@ -282,94 +286,94 @@ west --version
 ```
 
 - nRF Connect SDK
-- VSCode nRF Connect plugin
+- Complemento nRF Connect para VSCode
 
-***Si ya lo has preinstalado en tu ordenador, puedes comprobar el número de versión de tu herramienta siguiendo el siguiente comando***
+***Si ya lo has instalado en tu equipo, puedes comprobar el número de versión de tu herramienta mediante el siguiente comando***
 
 </details>
 
 <Steppers>
 
-<!-- #### Installation of SEGGER J-Link v8.18
-Download the installer for your platform from https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack. Run the installer; when the “Select Optional Components” window appears during the installation process, be sure to check “Install legacy USB driver for J-Link”, which is a required component for some supported development kits.
+<!-- #### Instalación de SEGGER J-Link v8.18
+Descarga el instalador para tu plataforma desde https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack. Ejecuta el instalador; cuando aparezca la ventana “Select Optional Components” durante la instalación, asegúrate de marcar “Install legacy USB driver for J-Link”, un componente necesario para algunos kits de desarrollo compatibles.
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/jlink2.png" style={{width:600, height:'auto'}}/></div>
-#### Install the nrfutil and nrfutil device commands.
+#### Instalar los comandos nrfutil y nrfutil device.
 
-- 2.1. Download a binary file compatible with your operating system from https://www.nordicsemi.com/Products/Development-tools/nRF-Util/Download?lang=en#infotabs and save it to your disk drive (e.g. Windows). For Windows, save it as C:\nordic_tools\nrfutil.exe. 
-If you are using macOS or Linux, save it in a directory that has been added to your system's PATH (e.g., /usr/bin/), and you can skip step 2.2.
+- 2.1. Descarga un archivo binario compatible con tu sistema operativo desde https://www.nordicsemi.com/Products/Development-tools/nRF-Util/Download?lang=en#infotabs y guárdalo en tu unidad de disco (por ejemplo, en Windows). En Windows, guárdalo como C:\nordic_tools\nrfutil.exe. 
+Si utilizas macOS o Linux, guárdalo en un directorio que se haya añadido al PATH de tu sistema (por ejemplo, /usr/bin/) y puedes omitir el paso 2.2.
 
-- 2.2. (Windows) Update your system's PATH to include where nrfutil is stored. Open “Edit account environment variables” and add the path where the nrfutil binaries are stored (C:\nordic_tools\). 
+- 2.2. (Windows) Actualiza el PATH de tu sistema para incluir la ubicación donde se almacena nrfutil. Abre “Edit account environment variables” y añade la ruta donde se almacenan los archivos binarios de nrfutil (C:\nordic_tools\). 
 
-- 2.3. The nrfutil binaries you just downloaded do not contain any pre-installed commands. In this step, we will upgrade the core nrfutil and download the device commands.
+- 2.3. Los archivos binarios de nrfutil que acabas de descargar no contienen ningún comando preinstalado. En este paso, actualizaremos el núcleo de nrfutil y descargaremos los comandos de dispositivo.
 
-- 2.3.1 To make sure we have the latest version of nrfutil, run the following command in a terminal (command prompt or PowerShell). It does not matter which terminal you use, as nrfutil was set globally in step 2.2.
+- 2.3.1 Para asegurarte de tener la versión más reciente de nrfutil, ejecuta el siguiente comando en una terminal (símbolo del sistema o PowerShell). No importa qué terminal utilices, ya que nrfutil se configuró globalmente en el paso 2.2.
 ```cpp
 nrfutil self-upgrade
 ```
 
-- 2.3.2 Installing the nrfutil device Command 
-We need to burn the binary to the development kit using the device command.
-In your currently active terminal, type: nrfutil install device 
-You should see the following output:
+- 2.3.2 Instalación del comando nrfutil device 
+Debemos grabar el archivo binario en el kit de desarrollo mediante el comando device.
+En la terminal activa, escribe: nrfutil install device 
+Deberías ver la siguiente salida:
 ```cpp
 [00:00:02] ###### 100% [Install packages] Install packages
 ```
 -->
 
-#### VScode configura la placa y construye el archivo de grabación
+#### Configurar la placa y compilar el archivo de grabación con VSCode
 
-Abre VS Code y busca nRF Connect for VS Code Extension Pack en el Centro de Plugins. Este paquete de plugins instalará automáticamente otros plugins de VS Code necesarios para nRF Connect.
+Abre VS Code y busca nRF Connect for VS Code Extension Pack en el centro de complementos. Este paquete instalará automáticamente otros complementos de VS Code necesarios para nRF Connect.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/Learn8.png" style={{width:600, height:'auto'}}/></div>
 <br />
-La extensión nRF Connect for VS Code permite a los desarrolladores utilizar el popular entorno de desarrollo integrado Visual Studio Code (VS Code IDE) para desarrollar, compilar, depurar y desplegar aplicaciones embebidas basadas en el nRF Connect SDK (Software Development Kit) de Nordic. La extensión incluye útiles herramientas de desarrollo como una interfaz de compilador, enlazador, sistema de construcción completo, depurador habilitado para RTOS, una integración fluida con el nRF Connect SDK, editor de visualización del device tree y un terminal serie integrado.
+La extensión nRF Connect for VS Code permite a los desarrolladores utilizar el popular entorno de desarrollo integrado Visual Studio Code (VS Code IDE) para desarrollar, compilar, depurar e implementar aplicaciones integradas basadas en nRF Connect SDK de Nordic. La extensión incluye herramientas de desarrollo útiles, como una interfaz de compilador, un enlazador, un sistema de compilación completo, un depurador compatible con RTOS, integración directa con nRF Connect SDK, un editor de visualización del árbol de dispositivos y una terminal serie integrada.
 
 El paquete de extensiones nRF Connect para VS Code incluye los siguientes componentes:
 
-- nRF Connect for VS Code: La extensión principal contiene la interfaz entre el sistema de construcción y el nRF Connect SDK, así como una interfaz para gestionar la versión del nRF Connect SDK y la toolchain.
-- nRF DeviceTree: Proporciona soporte para el lenguaje device tree y un editor de visualización del device tree.
-- nRF Kconfig: Proporciona soporte para el lenguaje Kconfig.
+- nRF Connect for VS Code: La extensión principal contiene la interfaz entre el sistema de compilación y nRF Connect SDK, así como una interfaz para gestionar la versión de nRF Connect SDK y la cadena de herramientas.
+- nRF DeviceTree: Proporciona compatibilidad con el lenguaje de árbol de dispositivos y un editor de visualización del árbol de dispositivos.
+- nRF Kconfig: Proporciona compatibilidad con el lenguaje Kconfig.
 - nRF Terminal: Terminales serie y RTT.
-- Microsoft C/C++: Añade soporte de lenguaje para C/C++, incluyendo funciones de IntelliSense.
-- CMake: Soporte para el lenguaje CMake.
-- GNU Linker Mapping Files: Soporte para archivos de mapeo del enlazador.
-Podemos descargar cualquier versión preferida del nRF Connect SDK y su toolchain a través de la extensión. La documentación completa de nRF Connect for VS Code está disponible en https://docs.nordicsemi.com/bundle/nrf-connect-vscode/page/index.html.
+- Microsoft C/C++: Añade compatibilidad con el lenguaje C/C++, incluidas las funciones de IntelliSense.
+- CMake: Compatibilidad con el lenguaje CMake.
+- GNU Linker Mapping Files: Compatibilidad con archivos de asignación del enlazador.
+Podemos descargar cualquier versión de nRF Connect SDK y su cadena de herramientas mediante la extensión. La documentación completa de nRF Connect for VS Code está disponible en https://docs.nordicsemi.com/bundle/nrf-connect-vscode/page/index.html.
 
-#### Instalación de la toolchain
+#### Instalación de la cadena de herramientas
 
-La toolchain es un conjunto de herramientas que trabajan juntas para compilar aplicaciones del nRF Connect SDK, incluyendo ensamblador, compilador, enlazador y componentes de CMake.
-La primera vez que abras nRF Connect for VS Code, se te pedirá que instales la toolchain. Esto suele ocurrir si la extensión no detecta ninguna toolchain instalada en tu ordenador.
-Haz clic en Install Toolchain y se mostrará una lista de versiones de toolchain que se pueden descargar e instalar en tu ordenador. Selecciona la versión de la toolchain que coincida con la versión del nRF Connect SDK que planeas utilizar. Siempre recomendamos utilizar la última versión etiquetada del nRF Connect SDK.
+La cadena de herramientas es un conjunto de herramientas que funcionan conjuntamente para compilar aplicaciones de nRF Connect SDK, incluidos el ensamblador, el compilador, el enlazador y los componentes de CMake.
+La primera vez que abras nRF Connect for VS Code, se te pedirá que instales la cadena de herramientas. Esto suele ocurrir si la extensión no detecta ninguna cadena de herramientas instalada en tu equipo.
+Haz clic en Install Toolchain y aparecerá una lista de versiones de la cadena de herramientas que puedes descargar e instalar en tu equipo. Selecciona la versión de la cadena de herramientas que coincida con la versión de nRF Connect SDK que planeas utilizar. Siempre recomendamos utilizar la versión etiquetada más reciente de nRF Connect SDK.
 
-Por defecto, nRF Connect for VS Code solo muestra la pestaña Released (es decir, la versión estable) de la toolchain. Si estás evaluando una nueva función y deseas utilizar la pestaña Preview u otro tipo de pestaña (por ejemplo, Customer Sampling -cs), haz clic en "Show all toolchain versions" como se muestra a continuación:
+De forma predeterminada, nRF Connect for VS Code solo muestra la pestaña Released (es decir, la versión estable) de la cadena de herramientas. Si estás evaluando una función nueva y deseas utilizar la pestaña Preview u otro tipo de pestaña (por ejemplo, Customer Sampling -cs), haz clic en "Show all toolchain versions" como se muestra a continuación:
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/toolchain2.png" style={{width:800, height:'auto'}}/></div>
 
 :::note
-**La ToolChain aquí es 3.0.1 o superior**
+**La versión de la cadena de herramientas utilizada aquí es la 3.0.1 o superior**
 :::
 
-#### Instalación del nRF Connect SDK
+#### Instalación de nRF Connect SDK
 
-En la extensión nRF Connect para VS Code, haz clic en Manage SDK. Desde el menú Manage SDK, podemos instalar o desinstalar la versión de nRF Connect SDK. Dado que es la primera vez que utilizamos la extensión, la interfaz solo mostrará dos opciones.
+En la extensión nRF Connect para VS Code, haz clic en Manage SDK. Desde el menú Manage SDK, podemos instalar o desinstalar la versión de nRF Connect SDK. Como es la primera vez que utilizamos la extensión, la interfaz solo mostrará dos opciones.
 
-Al hacer clic en Install SDK se enumerarán todas las versiones disponibles de nRF Connect SDK que se pueden descargar e instalar localmente. Selecciona la versión de nRF Connect SDK que se requiera para el desarrollo de tu proyecto.
+Al hacer clic en Install SDK, se mostrarán todas las versiones disponibles de nRF Connect SDK que se pueden descargar e instalar localmente. Selecciona la versión de nRF Connect SDK necesaria para el desarrollo de tu proyecto.
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/install_sdk.png" style={{width:800, height:'auto'}}/></div>
 
-Si has abierto la carpeta del SDK en VS Code, en lugar de la opción de menú Manage SDK, verás Manage west workspace. Para resolver este problema, abre otra ventana o carpeta en VS Code.
+Si has abierto la carpeta del SDK en VS Code, verás Manage west workspace en lugar de la opción de menú Manage SDK. Para resolver este problema, abre otra ventana o carpeta en VS Code.
 
 :::note
-**El nRF Connect SDK aquí es 3.0.1 o superior**
+**La versión de nRF Connect SDK utilizada aquí es la 3.0.1 o superior**
 :::
 
 :::tip
-Si no ves ninguna de estas opciones, asegúrate de tener instalada la última versión del paquete de extensiones nRF Connect for VS Code.
-Es importante señalar que el nRF Connect SDK es independiente del IDE, lo que significa que puedes optar por utilizar cualquier IDE o ninguno. El nRF Connect SDK está disponible a través de la interfaz de línea de comandos (CLI) https://www.nordicsemi.com/Products/Development-tools/nRF-Util (nrfutil). La interfaz de línea de comandos (CLI) (nrfutil) descargará e instalará nRF Connect. Sin embargo, recomendamos encarecidamente utilizar nuestra extensión nRF Connect for VS Code con VS Code, ya que integra no solo una cómoda interfaz gráfica de usuario (GUI) y una eficiente interfaz de línea de comandos (CLI), sino que también incluye una serie de funciones que simplificarán enormemente el desarrollo de firmware. Configurar otros IDE para que funcionen con el nRF Connect SDK requiere pasos manuales adicionales que van más allá del alcance de este curso.
+Si no ves ninguna de estas opciones, asegúrate de tener instalada la versión más reciente del paquete de extensiones nRF Connect for VS Code.
+Es importante señalar que nRF Connect SDK es independiente del IDE, lo que significa que puedes elegir cualquier IDE o no utilizar ninguno. nRF Connect SDK está disponible mediante la línea de comandos https://www.nordicsemi.com/Products/Development-tools/nRF-Util (nrfutil). La interfaz de línea de comandos (CLI) de nrfutil descargará e instalará nRF Connect. Sin embargo, recomendamos encarecidamente utilizar nuestra extensión nRF Connect for VS Code con VS Code, ya que integra una práctica interfaz gráfica de usuario (GUI) y una eficiente interfaz de línea de comandos (CLI), además de incluir varias funciones que simplificarán considerablemente el desarrollo de firmware. Configurar otros IDE para trabajar con nRF Connect SDK requiere pasos manuales adicionales que quedan fuera del alcance de este curso.
 :::
 
 #### Creación de programas de usuario
 
-En este ejercicio escribiremos una aplicación sencilla basada en el ejemplo blinky para controlar el parpadeo de los LED en una placa de desarrollo. Lo mismo se aplica a todas las placas de desarrollo de Nordic Semiconductor compatibles (series nRF54, nRF53, nRF52, nRF70 o nRF91). El objetivo es asegurarse de que todas las herramientas necesarias para compilar y grabar el ejemplo estén configuradas correctamente. El enfoque está en aprender cómo crear una aplicación, compilarla y grabarla en una placa de desarrollo con chip Nordic utilizando la plantilla “Copy Example”.
+En este ejercicio escribiremos una aplicación sencilla basada en el ejemplo blinky para controlar el parpadeo de los LED de una placa de desarrollo. Lo mismo se aplica a todas las placas de desarrollo compatibles de Nordic Semiconductor (series nRF54, nRF53, nRF52, nRF70 o nRF91). El objetivo es asegurarse de que todas las herramientas necesarias para compilar y grabar el ejemplo estén configuradas correctamente. ¡Nos centraremos en aprender a crear una aplicación, compilarla y grabarla en una placa de desarrollo con un chip Nordic mediante la plantilla “Copy Example”!
 
 - En VS Code, haz clic en el icono de la extensión nRF Connect. En la vista Welcome, haz clic en Create New Application.
 
@@ -380,27 +384,27 @@ En este ejercicio escribiremos una aplicación sencilla basada en el ejemplo bli
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/create_project2.png" style={{width:800, height:'auto'}}/></div>
 
 El ejemplo Blinky hará que el LED1 de la placa de desarrollo parpadee continuamente.
-Nuestra primera aplicación se basará en el ejemplo Blinky. El ejemplo Blinky se deriva del bloque de molde Zephyr en el nRF Connect SDK, por lo que verás el nombre zephyr en la ruta del ejemplo: zephyr\samples\basic\blinky.
+Nuestra primera aplicación se basará en el ejemplo Blinky. El ejemplo Blinky procede del módulo Zephyr de nRF Connect SDK, por lo que verás el nombre zephyr en la ruta del ejemplo: zephyr\samples\basic\blinky.
 
 #### Añadir la placa XIAO nRF54L15
 
 <div class="github_container" style={{textAlign: 'center'}}>
-    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/boards" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Descargar las bibliotecas</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/nrf" target="_blank" rel="noopener noreferrer">
+    <strong><font color={'FFFFFF'} size={"4"}> Descargar las bibliotecas</font></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-0.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
 
-Para comenzar, **clona el repositorio desde el enlace de GitHub**`git clone https://github.com/Seeed-Studio/platform-seeedboards.git` en tu carpeta local preferida. Una vez clonado, navega al directorio `platform-seeedboards/zephyr/`. **Recuerda esta ruta de la carpeta `zephyr`**;
+Para empezar, **clona el repositorio desde el enlace de GitHub**`git clone https://github.com/Seeed-Studio/platform-seeedboards.git` en la carpeta local que prefieras. Una vez clonado, accede al directorio `platform-seeedboards/zephyr/`. **Recuerda la ruta de esta carpeta `zephyr`**;
 
-Para configurar tu placa para nRF Connect en VS Code, puedes seguir estos pasos:
+Para configurar tu placa para nRF Connect en VS Code, sigue estos pasos:
 
 - Abre VS Code y ve a Settings.
 
 - Escribe nRF Connect en el cuadro de búsqueda.
 
-- Busca el elemento de configuración Board Roots y haz clic en Edit in settings.json.
+- Busca la opción Board Roots y haz clic en Edit in settings.json.
 
-- Añade la ruta `zephyr` del archivo de la placa XIAO nRF54L15 descargado al array boardRoots.
+- Añade la ruta `zephyr` del archivo descargado de la placa XIAO nRF54L15 al arreglo boardRoots.
 
 <!-- <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/config1.jpg" style={{width:600, height:'auto'}}/></div> -->
 
@@ -408,30 +412,30 @@ Para configurar tu placa para nRF Connect en VS Code, puedes seguir estos pasos:
 
 - En la vista de la aplicación, haz clic en Add Build Configuration debajo del nombre de la aplicación.
 
-- Podemos seleccionar el modelo de XIAO nRF54L15 en Board target, y seleccionar el archivo prj.config predeterminado en Base configuration files, y finalmente hacer clic en `Generate and Build` para compilar el archivo.
+- Selecciona el modelo de XIAO nRF54L15 en Board target y el archivo prj.config predeterminado en Base configuration files. Por último, haz clic en `Generate and Build` para compilar el archivo.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/add_board2.png" style={{width:800, height:'auto'}}/></div>
 
-#### Descargar plugin de grabación
+#### Descargar el complemento de grabación
 
 <Tabs>
-<TabItem  value="window" label="Window" default>
+<TabItem  value="window" label="Windows" default>
 
-**Plugins adicionales:**
+**Complementos adicionales:**
 
 En Windows, usaremos el gestor de paquetes Chocolatey para instalar OpenOCD.
 
-**1.Abre PowerShell (Ejecutar como administrador):**
+**1.Abre PowerShell (ejecutar como administrador):**
 
 - En la barra de búsqueda de Windows, escribe "PowerShell".
 - Haz clic derecho en "Windows PowerShell" y selecciona "Run as administrator".
 
-**2.Comprobar la Execution Policy de PowerShell:**
+**2.Comprueba la directiva de ejecución de PowerShell:**
 
-- Escribe `Get-ExecutionPolicy` y pulsa Enter.
-- Escribe `Get-ExecutionPolicy -List` y pulsa Enter.
+- Escribe `Get-ExecutionPolicy` y pulsa Intro.
+- Escribe `Get-ExecutionPolicy -List` y pulsa Intro.
 
-**3.Instalar Chocolatey:**
+**3.Instala Chocolatey:**
 
 - Pega y ejecuta el siguiente comando:
 
@@ -439,9 +443,9 @@ En Windows, usaremos el gestor de paquetes Chocolatey para instalar OpenOCD.
 Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
 ```
 
-Este comando omite la execution policy para la sesión actual de PowerShell e instala Chocolatey. Después de la instalación, cierra y vuelve a abrir la ventana de PowerShell (ejecutándola de nuevo como administrador).
+Este comando omite la directiva de ejecución para la sesión actual de PowerShell e instala Chocolatey. Después de la instalación, cierra y vuelve a abrir la ventana de PowerShell (de nuevo como administrador).
 
-**4.Instalar OpenOCD:**
+**4.Instala OpenOCD:**
 
 - En la nueva ventana de PowerShell (como administrador), escribe:
 
@@ -449,9 +453,9 @@ Este comando omite la execution policy para la sesión actual de PowerShell e in
 choco install openocd
 ```
 
-**5.Verificar la instalación de OpenOCD:**
+**5.Verifica la instalación de OpenOCD:**
 
-- Escribe `Get-Command openocd` y pulsa Enter.
+- Escribe `Get-Command openocd` y pulsa Intro.
 
 - Si la instalación se ha realizado correctamente, este comando mostrará la ruta a openocd.exe.
 
@@ -459,11 +463,11 @@ choco install openocd
 
 <TabItem value="mac" label="Mac OS" default>
 
-**Plugins adicionales:**
+**Complementos adicionales:**
 
 En macOS, usaremos el gestor de paquetes Homebrew para instalar las herramientas necesarias.
 
-**1.Instalar Homebrew (si aún no está instalado):**
+**1.Instala Homebrew (si aún no está instalado):**
 
 - Abre Terminal.app.
 
@@ -473,9 +477,9 @@ En macOS, usaremos el gestor de paquetes Homebrew para instalar las herramientas
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-- Sigue las indicaciones en pantalla; puede que tengas que introducir la contraseña de usuario de macOS. Después de la instalación, ejecuta los comandos que te indique la terminal para añadir Homebrew a tu variable de entorno PATH `(e.g., eval "$(/opt/homebrew/bin/brew shellenv)")`. Luego cierra y vuelve a abrir la terminal.
+- Sigue las instrucciones en pantalla; es posible que debas introducir la contraseña de usuario de macOS. Después de la instalación, ejecuta los comandos indicados por la terminal para añadir Homebrew a la variable de entorno PATH `(e.g., eval "$(/opt/homebrew/bin/brew shellenv)")`. Luego cierra y vuelve a abrir la terminal.
 
-**2.Instalar Ccache:**
+**2.Instala Ccache:**
 
 En la terminal, escribe:
 
@@ -483,7 +487,7 @@ En la terminal, escribe:
 brew install ccache
 ```
 
-**3.Instalar OpenOCD:**
+**3.Instala OpenOCD:**
 
 En la terminal, escribe:
 
@@ -491,9 +495,9 @@ En la terminal, escribe:
 brew install openocd
 ```
 
-**4.Verificar la instalación de OpenOCD::**
+**4.Verifica la instalación de OpenOCD::**
 
-- Escribe `which openocd` y pulsa Enter.
+- Escribe `which openocd` y pulsa Intro.
 
 - Si la instalación se ha realizado correctamente, este comando mostrará la ruta al ejecutable `openocd`.
 
@@ -501,20 +505,20 @@ brew install openocd
 
 </Tabs>
 
-#### Programa de grabación West Flash
+#### Grabar el programa con West Flash
 
 - Abre la terminal de nRF
 
-- Solo tienes que introducir el comando `west flash`. Para grabar tu dispositivo, simplemente introduce el comando west flash. La ruta resaltada en rojo indica la ubicación de tu archivo .elf compilado. Puedes usar esta misma ruta para encontrar el archivo .hex correspondiente, que es adecuado para programar con un depurador J-Link.
+- Introduce el comando `west flash`. Para grabar tu dispositivo, simplemente introduce el comando west flash. La ruta resaltada en rojo indica la ubicación del archivo .elf compilado. Puedes usar esta misma ruta para encontrar el archivo .hex correspondiente, adecuado para programar con un depurador J-Link.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/west_flash_1.png" style={{width:800, height:'auto'}}/></div>
 
 :::tip
-Si se produce un error de west flash, significa que hay un conflicto con el plugin CMake en VS Code, y necesitas eliminar el plugin CMake.
+Si se produce un error de west flash, significa que hay un conflicto con el complemento CMake de VS Code y debes eliminarlo.
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/error.jpg" style={{width:800, height:'auto'}}/></div>
 :::
 
-Cuando hayamos grabado correctamente el programa en la Seeed Studio XIAO nRF54L15 Sense, podrás ver en la placa, sobre el indicador de usuario, una luz verde parpadeando sin parar; si en tus manos también se ve el mismo efecto, ¡significa que lo has conseguido con éxito!🎊
+Cuando el programa se haya grabado correctamente en la Seeed Studio XIAO nRF54L15 Sense, verás que el indicador de usuario de la placa parpadea continuamente en verde. Si observas el mismo resultado, ¡lo has conseguido!🎊
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/light3.gif" style={{width:400, height:'auto'}}/></div>
 
@@ -573,71 +577,71 @@ return 0;
 
 **Definición del dispositivo LED**:
 
-- `#define LED0_NODE DT_ALIAS(led0)`: Recupera el identificador del nodo del device tree para el alias "led0", lo que permite una referencia al LED independiente del hardware.
-- `static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED0_NODE, gpios)`: Crea una estructura de especificación GPIO (`led`) usando el nodo del device tree, que contiene los detalles de hardware (pin, puerto) para el LED. Un error de compilación aquí indica hardware no compatible.
+- `#define LED0_NODE DT_ALIAS(led0)`: Obtiene el identificador del nodo del árbol de dispositivos para el alias "led0", lo que permite hacer referencia al LED independientemente del hardware.
+- `static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED0_NODE, gpios)`: Crea una estructura de especificación GPIO (`led`) mediante el nodo del árbol de dispositivos, que contiene los detalles de hardware (pin y puerto) del LED. Un error de compilación aquí indica que el hardware no es compatible.
 
 **Inicialización de la función main()**：
 
 - **Configuración de variables**:
-  - `int ret`: Almacena los valores de retorno de las funciones para comprobar el éxito de las operaciones.
-  - `bool led_state = true`: Rastrea el estado del LED (inicializado como "ON").
+  - `int ret`: Almacena los valores devueltos por las funciones para comprobar si las operaciones se realizaron correctamente.
+  - `bool led_state = true`: Registra el estado del LED (inicializado como "ENCENDIDO").
 
-- **Comprobación de disponibilidad del GPIO**:
-  - `if (!gpio_is_ready_dt(&led)) { return 0; }`: Verifica si el hardware GPIO del LED está listo (por ejemplo, si el driver está cargado). Sale si no está listo.
+- **Comprobación de disponibilidad de GPIO**:
+  - `if (!gpio_is_ready_dt(&led)) { return 0; }`: Comprueba si el hardware GPIO del LED está listo (por ejemplo, si el controlador está cargado). Sale si no está listo.
 
-- **Configuración del GPIO**:
-  - `ret = gpio_pin_configure_dt(&led, GPIO_OUTPUT_ACTIVE)`: Configura el pin GPIO del LED como salida activa en alto.
+- **Configuración de GPIO**:
+  - `ret = gpio_pin_configure_dt(&led, GPIO_OUTPUT_ACTIVE)`: Configura el pin GPIO del LED como una salida activa en nivel alto.
   - Sale en caso de fallo (`ret < 0`) para evitar operaciones no válidas.
 
 **Bucle principal**:
-Se ejecuta en un bucle infinito `while (1)` para conmutar el LED periódicamente:
+Se ejecuta en un bucle infinito `while (1)` para alternar periódicamente el LED:
 
-- **Conmutar el estado del LED**:
-  - `ret = gpio_pin_toggle_dt(&led)`: Invierte la salida GPIO del LED (ON ↔ OFF). Sale en caso de fallo.
+- **Alternar el estado del LED**:
+  - `ret = gpio_pin_toggle_dt(&led)`: Invierte la salida GPIO del LED (ENCENDIDO ↔ APAGADO). Sale en caso de fallo.
 
 - **Actualizar el seguimiento del estado**:
-  - `led_state = !led_state`: Sincroniza el indicador de estado de software con el estado del hardware.
+  - `led_state = !led_state`: Sincroniza el indicador de estado del software con el estado del hardware.
 
 - **Registro y retardo**:
-  - `printf("LED state: %s\n", led_state ? "ON" : "OFF")`: Imprime el estado actual del LED a través de la salida serie.
-  - `k_msleep(SLEEP_TIME_MS)`: Pausa durante 1000 ms (1 segundo) usando la función de retardo del RTOS de Zephyr, controlando la frecuencia de parpadeo.
+  - `printf("LED state: %s\n", led_state ? "ON" : "OFF")`: Imprime el estado actual del LED mediante la salida serie.
+  - `k_msleep(SLEEP_TIME_MS)`: Hace una pausa de 1000 ms (1 segundo) mediante la función de retardo del RTOS de Zephyr, controlando la frecuencia de parpadeo.
 
-#### Análisis profundo de los internos de nRF Connect SDK
+#### Análisis detallado del funcionamiento interno de nRF Connect SDK
 
-Si quieres tener una comprensión más profunda de los principios internos de nRF Connect SDK, puedes consultar los siguientes cursos:
+Si deseas comprender mejor los principios internos de nRF Connect SDK, puedes consultar los siguientes cursos:
 
-- [**nRF Connect SDK Fundamentals**](https://academy.nordicsemi.com/courses/nrf-connect-sdk-fundamentals/)
+- [**Fundamentos de nRF Connect SDK**](https://academy.nordicsemi.com/courses/nrf-connect-sdk-fundamentals/)
 
-- [**nRF Connect SDK Intermediate**](https://academy.nordicsemi.com/courses/nrf-connect-sdk-intermediate/)
+- [**nRF Connect SDK intermedio**](https://academy.nordicsemi.com/courses/nrf-connect-sdk-intermediate/)
 
-- [**nRF Connect Vscode**](https://docs.nordicsemi.com/bundle/nrf-connect-vscode/page/index.html)
+- [**nRF Connect para VS Code**](https://docs.nordicsemi.com/bundle/nrf-connect-vscode/page/index.html)
 
 </Steppers>
 
 ## Restaurar la configuración de fábrica
 
-Para las placas XIAO nRF54L15, se proporciona un script de restablecimiento de fábrica para recuperar la placa de un estado erróneo (por ejemplo, cuando no se puede subir debido a la protección de escritura NVM interna). Este script realizará un borrado masivo de la flash y programará un firmware de fábrica.
+Para las placas XIAO nRF54L15, se proporciona un script de restablecimiento de fábrica para recuperar la placa de un estado incorrecto (por ejemplo, cuando no se puede cargar un programa debido a la protección contra escritura de la NVM interna). Este script realizará un borrado completo de la memoria flash y grabará un firmware de fábrica.
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/scripts/factory_reset" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Factory Reset</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><font color={'FFFFFF'} size={"4"}> Restablecimiento de fábrica</font></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div><br />
 
 **Ubicación**
 Los scripts se encuentran en el directorio scripts/factory_reset/.
 **Uso**
-El script creará y gestionará automáticamente un entorno virtual de Python local para instalar las herramientas necesarias, por lo que se puede ejecutar directamente.
+El script creará y gestionará automáticamente un entorno virtual local de Python para instalar las herramientas necesarias, por lo que puede ejecutarse directamente.
 
-### Window
+### Windows
 
-- Para Windows: Navega al directorio scripts/factory_reset y ejecuta:
+- Para Windows: Accede al directorio scripts/factory_reset y ejecuta:
 
 ```cpp
 .\factory_reset.bat
 ```
 
 ### Linux-MacOS
-- Para Linux y macOS: Navega al directorio scripts/factory_reset y ejecuta:
+- Para Linux y macOS: Accede al directorio scripts/factory_reset y ejecuta:
 
 ```cpp
 bash factory_reset.sh
@@ -645,10 +649,10 @@ bash factory_reset.sh
 
 ## Modo de conmutación inalámbrica
 
-Este ejemplo demuestra cómo controlar el conmutador RF en la Seeed Studio XIAO nRF54L15 para alternar entre la antena integrada 
+Este ejemplo muestra cómo controlar el conmutador de RF del Seeed Studio XIAO nRF54L15 para alternar entre la antena integrada 
 
 :::
-El siguiente ejemplo funciona tanto para PlatformIO como para nRF Connect SDK. Se puede usar directamente en PlatformIO, mientras que el SDK requiere añadir archivos manualmente. Consulta este [enlace](https://wiki.seeedstudio.com/es/xiao_nrf54l15_sense_getting_started/#battery-powered-board)
+El siguiente ejemplo funciona tanto en PlatformIO como en nRF Connect SDK. Se puede utilizar directamente en PlatformIO, mientras que el SDK requiere añadir archivos manualmente. Consulta este [enlace](https://wiki.seeedstudio.com/es/xiao_nrf54l15_sense_getting_started/#placa-alimentada-por-batería)
 :::
 
 <div style={{textAlign:'center'}}>
@@ -657,18 +661,18 @@ El siguiente ejemplo funciona tanto para PlatformIO como para nRF Connect SDK. S
 </div>
 
 <div class="github_container" style={{textAlign: 'center'}}>
-    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-rfsw" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Descargar las bibliotecas</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-rfsw" target="_blank" rel="noopener noreferrer">
+    <strong><font color={'FFFFFF'} size={"4"}> Descargar las bibliotecas</font></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-0.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
 
-- Antena cerámica y una antena externa.
+- Antena cerámica y antena externa.
 
-- Pulsa el botón de usuario (SW0) para cambiar entre las antenas cerámica y externa.
+- Pulsa el botón de usuario (SW0) para alternar entre la antena cerámica y la externa.
 
-- El LED de usuario indica la antena seleccionada actualmente (LED ENCENDIDO para la externa, LED APAGADO para la cerámica).
+- El LED de usuario indica la antena seleccionada actualmente (LED encendido para la externa, LED apagado para la cerámica).
 
-- La antena predeterminada al inicio se puede configurar mediante prj.conf.
+- La antena predeterminada al iniciar se puede configurar mediante prj.conf.
 
 ```cpp
 /*
@@ -843,7 +847,7 @@ int main(void)
 ```
 
 :::tip
-Si deseas cambiar entre la antena externa o interna, debes modificar el archivo zephyr/prj.conf.,
+Si deseas alternar entre la antena externa y la interna, debes modificar el archivo zephyr/prj.conf.,
 Descomenta # CONFIG_DEFAULT_ANTENNA_EXTERNAL=y para habilitar la antena externa. Si utilizas la antena interna, comenta la línea.
 :::
 
@@ -871,26 +875,26 @@ CONFIG_BT_DEVICE_NAME="zephyr-ble"
 
 ## Acceder a los pines J-Link para grabar un programa
 
-Si quieres usar JLink para programar, puedes seguir los pasos a continuación. Sin embargo, te sugerimos que utilices el puerto serie incorporado en la placa Seeed Stduio XIAO nRF54L15 para programar, lo cual será mucho más conveniente.
+Si deseas utilizar JLink para programar, puedes seguir los pasos que se indican a continuación. Sin embargo, te recomendamos utilizar el puerto serie integrado en la placa Seeed Stduio XIAO nRF54L15 para programar, ya que será mucho más cómodo.
 
-**Hardware requerido**
+**Hardware necesario**
 
 - [Seeed Studio XIAO nRF54L15](https://www.seeedstudio.com/Seeed-XIAO-BLE-Sense-nRF52840-p-5253.html)
 - [Jlink](https://www.segger.com/downloads/jlink/)
 
 :::tip
-Necesitas descargar la última versión de J-Link para disponer de compatibilidad con la placa modelo nRF54L15.
+Debes descargar la versión más reciente de J-Link para contar con compatibilidad con la placa del modelo nRF54L15.
 :::
 
-**Software requerido**
+**Software necesario**
 
-Es necesario descargar el software [Segger](https://www.segger.com/downloads/jlink/) desde la página web.
+Es necesario descargar el software [Segger](https://www.segger.com/downloads/jlink/) desde el sitio web.
 
-- **Paso 1.** Usa Jlink para conectar los siguientes pines:
+- **Paso 1.** Utiliza Jlink para conectar los siguientes pines:
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/j_link.png" alt="pir" width={250} height="auto" /></p>
 
-- **Paso 2.** Inicia J-Flash y busca nRF54L15_M33, creando un nuevo proyecto:
+- **Paso 2.** Inicia J-Flash y busca nRF54L15_M33 para crear un proyecto nuevo:
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/j_link4.jpg" alt="pir" width={700} height="auto" /></p>
 
@@ -898,147 +902,145 @@ Es necesario descargar el software [Segger](https://www.segger.com/downloads/jli
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/j_link3.jpg" alt="pir" width={700} height="auto" /></p>
 
-- **Paso 4.** Arrastra el archivo bin o el [archivo hex](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/zephyr.hex) al software. Luego pulsa F4 y F5 en ese orden. El reflash se habrá completado.
+- **Paso 4.** Arrastra el archivo bin o [hex](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/zephyr.hex) al software. Luego pulsa F4 y F5 en ese orden. La reprogramación habrá finalizado.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/j_link2.jpg" alt="pir" width={700} height="auto" /></p>
 
 ## Placa alimentada por batería
 
-La XIAO nRF54L15 tiene un chip de gestión de energía integrado que permite que la XIAO nRF54L15 se alimente de forma independiente usando una batería o que cargue la batería a través del puerto USB de la XIAO nRF54L15.
+El XIAO nRF54L15 tiene un chip de gestión de energía integrado que permite alimentarlo de forma independiente mediante una batería o cargar la batería a través de su puerto USB.
 
-Si deseas conectar la batería para la XIAO, te recomendamos comprar una batería de litio recargable de 3,7 V certificada. Al soldar la batería, ten cuidado de distinguir entre los terminales positivo y negativo.
+Si deseas conectar una batería al XIAO, te recomendamos adquirir una batería de litio recargable de 3,7 V de calidad. Al soldar la batería, ten cuidado de distinguir entre los terminales positivo y negativo.
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/battery_connect.jpg" alt="XIAO nRF54L15 BLE Advertising Power Consumption" style={{width:500, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
     <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>Esquema de conexión de la batería</em></p>
 </div>
 
-**Instrucciones sobre el uso de baterías:**
+**Instrucciones para el uso de baterías:**
 
-1. Utiliza baterías calificadas que cumplan con las especificaciones.
-2. XIAO se puede conectar a tu dispositivo informático mediante un cable de datos mientras usas la batería; ten la seguridad de que XIAO tiene un chip de protección de circuito integrado, lo cual es seguro.
-3. El XIAO nRF54L15 no tendrá ningún LED encendido cuando funcione con batería (a menos que hayas escrito un programa específico), por favor no juzgues si el XIAO nRF54L15 está funcionando o no por el estado del LED, júzgalo razonablemente según tu programa.
+1. Utiliza baterías homologadas que cumplan las especificaciones.
+2. Puedes conectar XIAO al ordenador mediante un cable de datos mientras utilizas la batería. XIAO incorpora un chip de protección de circuitos que garantiza la seguridad.
+3. El XIAO nRF54L15 no tendrá ningún LED encendido cuando funcione con batería (a menos que hayas escrito un programa específico). No determines si el XIAO nRF54L15 está funcionando por el estado del LED; compruébalo según el comportamiento de tu programa.
 
-Al mismo tiempo, diseñamos una luz indicadora roja para la carga de la batería, que a través de la indicación luminosa informa al usuario del estado actual de la batería durante la carga.
+También hemos incorporado un indicador luminoso rojo que informa al usuario del estado actual de carga de la batería.
 
-<!-- 1. When XIAO nRF54L15 is not connected to the battery, the red light comes on when the Type-C cable is connected and goes off after 30 seconds.
-2. The red light flashes when the battery is connected and the Type-C cable is connected for charging.
-3. When connecting Type-C to charge the battery fully, the red light turns off. -->
+<!-- 1. Cuando el XIAO nRF54L15 no está conectado a la batería, la luz roja se enciende al conectar el cable Type-C y se apaga después de 30 segundos.
+2. La luz roja parpadea cuando la batería está conectada y se conecta el cable Type-C para cargarla.
+3. Cuando la batería se carga por completo mediante Type-C, la luz roja se apaga. -->
 
 :::caution
-Ten cuidado de no cortocircuitar los terminales positivo y negativo y quemar la batería y el equipo al soldar.
+Al soldar, ten cuidado de no cortocircuitar los terminales positivo y negativo ni quemar la batería y el equipo.
 :::
 
-### Detección de voltaje de la batería
+### Guía de alimentación
+
+La siguiente tabla resume qué entradas de alimentación mantienen activo el coprocesador SAMD11 de depuración/UART integrado en la revisión anterior del hardware y en la V1.2.
+
+| Fuente de alimentación | SAMD11 de la revisión anterior | SAMD11 de la V1.2 | Indicaciones |
+| --- | --- | --- | --- |
+| USB-C de 5 V | Alimentado | Alimentado | Utilízalo para programar, usar el puerto serie USB y cargar una batería conectada. |
+| Pin lateral <code>5V</code> / <code>VBUS</code> | Sin alimentación activa | Alimentado | Acepta una entrada regulada de 5 V. En la V1.2, esta vía también alimenta el cargador, por lo que se puede cargar una batería conectada. |
+| Contactos traseros <code>BAT</code> | Sin alimentación activa | Sin alimentación activa | Conecta una batería recargable de Li-ion/LiPo de una celda y 3,7 V con la polaridad correcta. Utiliza esta entrada para el funcionamiento autónomo con batería y la medición de bajo consumo. |
+
+- En la V1.2, cuando la placa se alimenta únicamente a través de los contactos BAT, el pin lateral <code>5V</code> / <code>VBUS</code> no proporciona una salida utilizable de 5 V.
+- En la revisión anterior del hardware, cuando la placa se alimenta únicamente con una batería, el pin lateral de 5 V puede mostrar una tensión cercana a la de la batería, pero no es una salida estable de 5 V.
+- Para realizar mediciones de bajo consumo en la V1.2, alimenta la placa a través de los contactos traseros BAT con una fuente nominal de 3,7 V y desconecta USB-C, el pin lateral 5V/VBUS y cualquier otra conexión externa en la vía de carga de la batería.
+
+La corriente de carga configurada en el esquema de la V1.2 es de 200 mA; la corriente de carga real depende del estado de carga.
+
+### Detección de la tensión de la batería
 :::tip
 
-Si te encuentras con una situación en la que el XIAO nRF54L15 no arranca cuando se alimenta únicamente con una batería de litio de 3,7 V después de flashear el programa, consulta las soluciones siguientes.
+En la V1.2, el UM3204H integrado aísla las señales entre el nRF54L15 y el SAMD11, eliminando la vía de alimentación inversa por UART que aborda la solución alternativa descrita a continuación. El firmware de la V1.2 utilizado con batería no necesita desactivar UART únicamente por este antiguo problema de arranque en frío. Cuando la placa se alimenta solo a través de BAT, el SAMD11 integrado no recibe alimentación activa; utiliza un depurador SWD externo compatible con RTT si necesitas registros.
 
-Para la versión de hardware actual (v1.0), recomendamos gestionar dos configuraciones de compilación para cambiar fácilmente entre **Depuración en banco** (USB conectado, UART habilitado) y **Despliegue con batería** (autónomo, UART deshabilitado).
+:::
 
-**Escenario A: Depuración en banco por USB**
+<strong>Revisión anterior del hardware: solución alternativa histórica para UART</strong>
 
-**Cuándo usarlo:** Estás escribiendo código, flasheando firmware y necesitas ver los registros a través del **Puerto Serie USB**.
+Si una placa de la revisión anterior arranca mediante USB-C, pero no arranca después de desconectar completamente la alimentación y volver a conectar solo la batería, comprueba si el firmware habilita la UART integrada de conversión USB a serie. En el hardware anterior, las señales UART del nRF54L15 y del SAMD11 están conectadas directamente. Cuando solo se alimenta mediante BAT, el SAMD11 sin alimentación puede recibir alimentación inversa a través de esas señales e interferir con el arranque en frío. Esto afecta únicamente a la UART integrada de conversión USB a serie y depuración, no a los pines laterales UART de usuario <code>D6/TX</code> y <code>D7/RX</code>.
 
-**Configuración (`prj_uart.conf`):**
-Crea un nuevo archivo llamado `prj_uart.conf` en el directorio de tu proyecto. Este archivo overlay volverá a habilitar temporalmente UART para fines de depuración.
+Para conservar los registros durante la depuración en banco mediante USB y, al mismo tiempo, generar una compilación para batería destinada al hardware anterior, gestiona dos configuraciones de compilación:
 
-```properties
-# Enable UART for USB debugging
+<strong>Escenario A: depuración en banco mediante USB (revisión anterior del hardware)</strong>
+
+Crea un archivo llamado <code>prj_uart.conf</code> en el directorio de tu proyecto para habilitar temporalmente UART durante la depuración.
+
+```ini
+# Enable UART for USB debugging (earlier hardware revision)
 CONFIG_SERIAL=y
 CONFIG_UART_CONSOLE=y
 ```
 
-```cpp
-# Optional: Keep RTT enabled as a secondary logging backend
-CONFIG_USE_SEGGER_RTT=y
-CONFIG_RTT_CONSOLE=y
-CONFIG_LOG_BACKEND_RTT=y
-CONFIG_LOG_BACKEND_UART=y
-```
-
-**Cómo compilar:**
-Añade el argumento de configuración overlay al compilar tu proyecto.
+Compila con la configuración superpuesta:
 
 ```bash
-# Build with UART enabled for USB debugging
 west build -p always -d build_uart -b xiao_nrf54l15/nrf54l15/cpuapp . -DOVERLAY_CONFIG="prj_uart.conf"
 ```
 
-**Escenario B: Despliegue con batería (predeterminado)**
+<strong>Escenario B: uso con batería (revisión anterior del hardware)</strong>
 
-**Cuándo usarlo:** Has terminado la depuración y pretendes alimentar la placa únicamente a través de las **almohadillas de la batería**.
+Modifica el archivo principal <code>prj.conf</code> para desactivar UART en la compilación para batería.
 
-**Configuración (`prj.conf`):**
-Modifica tu archivo principal `prj.conf` para deshabilitar UART de forma predeterminada. Esto garantiza que la placa pueda arrancar correctamente cuando se alimente con una batería.
-
-```cpp
-# Disable UART to ensure successful boot on battery
+```ini
 CONFIG_SERIAL=n
 CONFIG_UART_CONSOLE=n
-```
 
-```cpp
-# Use RTT for low-power logging (requires J-Link)
+# Optional: view logs through an SWD debugger with RTT support
 CONFIG_USE_SEGGER_RTT=y
 CONFIG_RTT_CONSOLE=y
 CONFIG_LOG=y
 CONFIG_LOG_BACKEND_RTT=y
 ```
 
-**Cómo compilar:**
-Compila normalmente sin el argumento overlay.
+Compila normalmente sin la configuración superpuesta:
 
 ```bash
-# Build default firmware (Battery Safe)
 west build -p always -d build_batt -b xiao_nrf54l15/nrf54l15/cpuapp .
 ```
 
-**Resumen**
-
-- **Conectado por USB**  Usa el overlay **`prj_uart.conf`** para habilitar el Monitor Serie.
-- **Funcionando con batería**  Usa el **`prj.conf`** predeterminado para garantizar que el dispositivo arranque sin problemas.
-
+:::caution
+<code>CONFIG_SERIAL=n</code> también desactiva otros periféricos UART utilizados por la aplicación. Aplica esta configuración únicamente a la compilación para uso con batería de la revisión anterior del hardware. No es necesaria en la V1.2 solo para solucionar el antiguo problema de alimentación inversa del SAMD11.
 :::
 
-El XIAO nRF54L15 integra una función de detección de voltaje de la batería que se centra en gestionar de forma eficiente las mediciones de potencia de la batería utilizando el interruptor de carga TPS22916CYFPR. Esta guía se centrará en analizar la implementación de software de la detección de la batería **(especialmente el código main.c)** y te guiará sobre cómo desplegar y utilizar fácilmente esta función en un entorno PlatformIO, evitando la complejidad del SDK Zephyr NCS.
+El XIAO nRF54L15 integra una función de detección de la tensión de la batería que permite gestionar eficientemente las mediciones de alimentación mediante el interruptor de carga TPS22916CYFPR. Esta guía se centrará en analizar la implementación de software de la detección de la batería **(especialmente el código de main.c)** y te mostrará cómo implementar y utilizar fácilmente esta función en un entorno PlatformIO, evitando la complejidad del Zephyr NCS SDK.
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/battery_A.png" alt="XIAO nRF54L15 BLE Advertising Power Consumption" style={{width:600, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
     <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>Esquema de detección de la batería</em></p>
 </div>
 
-Qué hace el chip TPS22916CYFPR:
+Función del chip TPS22916CYFPR:
 
-- Es un interruptor de alimentación inteligente que controla el encendido y apagado del voltaje de la batería según demanda. Cuando es necesario medir el voltaje de la batería, se encenderá, conectando la batería al circuito divisor de voltaje; cuando no sea necesario medirlo, se apagará, desconectando la conexión.
+- Es un interruptor de alimentación inteligente que controla la conexión y desconexión de la tensión de la batería según sea necesario. Cuando es necesario medir la tensión de la batería, se activa y conecta la batería al circuito divisor de tensión; cuando no es necesario medirla, se desactiva y la desconecta.
 
-- ¿En qué nos ayuda esta función?
-A través de este mecanismo de conmutación bajo demanda, el chip reduce en gran medida el consumo de corriente innecesario y prolonga eficazmente la vida útil de la batería. Combinado con el posterior circuito divisor de voltaje y el ADC (convertidor analógico-digital) del nRF54L15, el XIAO nRF54L15 es capaz de monitorizar con precisión la carga restante de la batería, proporcionando una importante optimización de autonomía para aplicaciones de baja potencia alimentadas por batería, como los dispositivos IoT.
+- ¿Para qué sirve esta función?
+Mediante este mecanismo de conmutación bajo demanda, el chip reduce considerablemente el consumo de corriente innecesario y prolonga eficazmente la vida útil de la batería. En combinación con el circuito divisor de tensión posterior y el ADC (convertidor analógico-digital) del nRF54L15, el XIAO nRF54L15 puede supervisar con precisión la carga restante de la batería, lo que permite optimizar considerablemente la autonomía de aplicaciones de bajo consumo alimentadas por batería, como los dispositivos IoT.
 
 :::note
-El siguiente código de ejemplo está diseñado para PlatformIO, pero también es compatible con el nRF Connect SDK.
+El siguiente código de ejemplo está diseñado para PlatformIO, pero también es compatible con nRF Connect SDK.
 
 Uso de XIAO nRF54L15 en PlatformIO
-Si quieres usar XIAO nRF54L15 en PlatformIO, consulta este tutorial para configurarlo: [XIAO nRF54L15 PlatformIO Configuration](https://wiki.seeedstudio.com/es/xiao_nrf54l15_with_platform_io/).
+Si deseas utilizar XIAO nRF54L15 en PlatformIO, consulta este tutorial para configurarlo: [Configuración de XIAO nRF54L15 en PlatformIO](https://wiki.seeedstudio.com/es/xiao_nrf54l15_with_platform_io/).
 
 :::
 <div class="github_container" style={{textAlign: 'center'}}>
-    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-battery" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Descargar la librería</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-battery" target="_blank" rel="noopener noreferrer">
+    <strong><font color={'FFFFFF'} size={"4"}> Descargar la biblioteca</font></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div><br />
 
-### Añadir overlay y modificar el archivo conf
+### Añadir una configuración superpuesta y modificar el archivo conf
 
-Si quieres usar esta rutina de batería en el nRF Connect SDK, necesitas añadir app.overlay y modificar el archivo prj.conf.
+Si deseas utilizar esta rutina de batería en nRF Connect SDK, debes añadir app.overlay y modificar el archivo prj.conf.
 
-- Crea un nuevo archivo llamado `app.overlay` en el directorio del proyecto. Luego pega en él el siguiente código y, por último, pulsa Ctrl + S para guardar.
+- Crea un archivo llamado `app.overlay` en el directorio del proyecto. Después, pega el siguiente código en él y, por último, pulsa Ctrl + S para guardarlo.
 
-  - El archivo overlay amplía la capa de descripción de hardware y personaliza las conexiones físicas de hardware a través del device tree. No modifica la lógica del código, sino que declara los detalles reales del hardware para garantizar que el controlador pueda inicializar correctamente el dispositivo físico.
+  - El archivo de configuración superpuesta amplía la capa de descripción del hardware y personaliza las conexiones físicas del hardware mediante el árbol de dispositivos. No modifica la lógica del código, sino que declara los detalles reales del hardware para garantizar que el controlador pueda inicializar correctamente el dispositivo físico.
 <br />
   <details>
 
-  <summary>código de app.overlay</summary>
+  <summary>Código de app.overlay</summary>
 
   ```cpp
   / {
@@ -1220,13 +1222,13 @@ Si quieres usar esta rutina de batería en el nRF Connect SDK, necesitas añadir
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/add_overlay1.png" style={{width:800, height:'auto'}}/></div>
 
-- Añade el siguiente contenido en el archivo prj.conf
+- Añade el siguiente contenido al archivo prj.conf
 
-  - prj.conf es el archivo de configuración principal del proyecto Zephyr. Está gestionado por el sistema Kconfig para la selección de funciones de software durante la compilación. Determina qué controladores (como ADC, pantalla, Bluetooth), middleware (como LVGL) y servicios del sistema (como registro, gestión de memoria) se incluyen en el firmware, y establece sus parámetros de comportamiento (como nivel de registro, tamaño del heap), finalmente pulsa Ctrl + S para guardar.
+  - prj.conf es el archivo de configuración principal del proyecto Zephyr. El sistema Kconfig lo gestiona para seleccionar las funciones de software durante la compilación. Determina qué controladores (como ADC, pantalla y Bluetooth), middleware (como LVGL) y servicios del sistema (como registro y gestión de memoria) se incluyen en el firmware, y establece sus parámetros de comportamiento (como el nivel de registro y el tamaño del montón). Por último, pulsa Ctrl + S para guardar.
 <br />
   <details>
 
-  <summary>código de prj.conf</summary>
+  <summary>Código de prj.conf</summary>
 
     ```python
     # =========================================================
@@ -1420,38 +1422,70 @@ int main(void)
 }
 ```
 
+## Preguntas frecuentes sobre las revisiones de hardware
+
+<p><strong>P1: ¿Cómo identifico la V1.2?</strong></p>
+<p>Busca la serigrafía <code>v1.2</code> impresa en la parte posterior de la PCB. No determines la versión a partir de la fecha de compra.</p>
+
+
+
+<p><strong>P2: ¿Qué cambió en la V1.2?</strong></p>
+<p>La V1.2 añade aislamiento a las señales UART entre nRF54L15 y SAMD11, rediseña la conmutación de alimentación USB/VBUS/BAT, añade los condensadores de adaptación NFC C21/C26, ajusta los circuitos de indicación de carga y medición de batería, y cambia de lugar las almohadillas posteriores <code>3V3</code>, <code>RST2</code>, <code>SWCLK2</code> y <code>SWDIO2</code>.</p>
+
+
+
+<p><strong>P3: ¿Por qué una placa anterior puede fallar al arrancar en frío con batería cuando UART está habilitado?</strong></p>
+<p>En el hardware anterior, las señales UART del conversor USB a serie integrado están conectadas directamente, y un SAMD11 sin alimentación puede recibir alimentación inversa a través de ellas durante el arranque en frío solo con BAT. Consulta la solución alternativa para la revisión de hardware anterior indicada arriba. Esto solo afecta a la UART integrada de conversión USB a serie y depuración, no a los pines UART de usuario laterales <code>D6/TX</code> y <code>D7/RX</code>.</p>
+
+
+
+<p><strong>P4: ¿Cómo debo alimentar la V1.2 para realizar mediciones de bajo consumo?</strong></p>
+<p>Alimenta la placa a través de las almohadillas BAT posteriores con una fuente nominal de 3,7 V y desconecta USB-C y el pin lateral 5V/VBUS. En la variante Sense, registra si la IMU y el micrófono están habilitados.</p>
+
+
+
+<p><strong>P5: ¿Puedo reutilizar una distribución de pines o una aplicación anterior?</strong></p>
+<p>Las definiciones de las señales de los conectores laterales no han cambiado, por lo que las aplicaciones anteriores que los utilizan suelen seguir siendo compatibles. Las sondas posteriores, los dispositivos de prueba, las almohadillas de depuración y la ruta de alimentación deben comprobarse con el diagrama de la revisión correspondiente.</p>
+
+
+
+<p><strong>P6: ¿Puede el pin lateral 5V/VBUS alimentar y cargar una placa V1.2?</strong></p>
+<p>Sí, el pin acepta una entrada regulada de 5 V. En la V1.2, el cargador también se alimenta desde VBUS, por lo que se puede cargar una batería conectada. No es una salida de 5 V cuando se utiliza solo la batería.</p>
+
 ## Recursos
 
 ### Seeed Studio XIAO nRF54L15
 
 **Diseño de hardware**
-- **📄[Hoja de datos]** [Nordic nRF54L15 Datasheet](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/Nordic_nRF54L15_Datasheet_v1.0.pdf )
-- **📄[Esquemático]** [XIAO nRF54L15 Schematic](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004629_XIAO_nRF54L15_V1.2_SCH_260605.pdf.pdf )
-- **🗃️[Archivos de diseño de PCB]** [XIAO nRF54L15 KiCad Project](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004629_XIAO_nRF54L15_V1.2_SCH_&PCB_260605.zip )
-- **🗃️[Librerías de diseño de PCB]** 
-  - [XIAO Series KiCad Footprints](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
-  - [XIAO Series KiCad SCH Symbols](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
-- **📄[Diagrama de pines]** [XIAO nRF54L15 Pinout Sheet](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15datasheet.xlsx )
+- **📄[Hoja de datos]** [Hoja de datos de Nordic nRF54L15](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/Nordic_nRF54L15_Datasheet_v1.0.pdf )
+- **📄[Esquema]** [Esquema de XIAO nRF54L15 (V1.2)](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004629_XIAO_nRF54L15_V1.2_SCH_260605.pdf.pdf )
+- 📄 [Esquema] [Esquema de XIAO nRF54L15 (V0.9, anterior)](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15_Schematic.pdf)
+- **🗃️[Archivos de diseño de PCB]** [Proyecto KiCad de XIAO nRF54L15](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004629_XIAO_nRF54L15_V1.2_SCH_&PCB_260605.zip )
+- **🗃️[Bibliotecas de diseño de PCB]** 
+  - [Huellas de KiCad de XIAO Serie](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
+  - [Símbolos esquemáticos de KiCad de XIAO Serie](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
+- **📄[Diagrama de pines]** [Hoja de distribución de pines de XIAO nRF54L15](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15datasheet.xlsx )
 
-**Mecánico**
-- **🗃️[Dimensiones 2D]** [XIAO nRF54L15 Dimension in DXF](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15(Sense)_DXF.zip )
+**Diseño mecánico**
+- **🗃️[Dimensiones 2D]** [Dimensiones de XIAO nRF54L15 en DXF](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15(Sense)_DXF.zip )
 
 ### Seeed Studio XIAO nRF54L15 Sense
 
 **Diseño de hardware**
-- **📄[Hoja de datos]** [Nordic nRF54L15 Datasheet](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/Nordic_nRF54L15_Datasheet_v1.0.pdf )
-- **📄[Esquemático]** [XIAO nRF54L15 Sense Schematic](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004618_XIAO_nRF54L15_Sense_V1.2_SCH_260605.pdf.pdf )
+- **📄[Hoja de datos]** [Hoja de datos de Nordic nRF54L15](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/Nordic_nRF54L15_Datasheet_v1.0.pdf )
+- **📄[Esquema]** [Esquema de XIAO nRF54L15 Sense (V1.2)](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004618_XIAO_nRF54L15_Sense_V1.2_SCH_260605.pdf.pdf )
+- 📄 [Esquema] [Esquema de XIAO nRF54L15 Sense (V0.9, anterior)](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15_Sense_Schematic.pdf)
 - **🗃️[Archivos de diseño de PCB]** 
-  - [XIAO nRF54L15 Sense KiCad Project](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004618_XIAO%20nRF54L15_Sense_V1.2_SCH_&_PCB_260605.zip )
-  - [XIAO nRF54L15 Sense Flux.ai Project](https://www.flux.ai/seeedstudio/seeed-studio-xiao-nrf54l15-sense )
-- **🗃️[Librerías de diseño de PCB]** 
-  - [XIAO Series KiCad Footprints](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
-  - [XIAO Series KiCad SCH Symbols](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
-- **🗃️[Diagrama de pines]** [XIAO nRF54L15 Sense Pinout Sheet](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15datasheet.xlsx )
+  - [Proyecto KiCad de XIAO nRF54L15 Sense](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004618_XIAO%20nRF54L15_Sense_V1.2_SCH_&_PCB_260605.zip )
+  - [Proyecto Flux.ai de XIAO nRF54L15 Sense](https://www.flux.ai/seeedstudio/seeed-studio-xiao-nrf54l15-sense )
+- **🗃️[Bibliotecas de diseño de PCB]** 
+  - [Huellas de KiCad de XIAO Serie](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
+  - [Símbolos SCH de KiCad para XIAO Serie](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
+- **🗃️[Diagrama de pines]** [Hoja de distribución de pines de XIAO nRF54L15 Sense](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15datasheet.xlsx )
 
-**Mecánico**
-- **📄[Dimensiones 2D]** [XIAO nRF54L15 Sense Dimension in DXF](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15(Sense)_DXF.zip )
-- **🗃️[Dimensiones 3D]** [XIAO nRF54L15 Sense 3D imensions](https://grabcad.com/library/seeed-studio-xiao-nrf54l15-sense-1 )
+**Mecánica**
+- **📄[Dimensiones 2D]** [Dimensiones de XIAO nRF54L15 Sense en DXF](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15(Sense)_DXF.zip )
+- **🗃️[Dimensiones 3D]** [Dimensiones 3D de XIAO nRF54L15 Sense](https://grabcad.com/library/seeed-studio-xiao-nrf54l15-sense-1 )
 
 <JetsonLeadQuote
   buttonText="Request Quote of Customization"
@@ -1460,9 +1494,9 @@ int main(void)
   triggerValue={typeof window !== 'undefined' ? window.location.href : ''}
 />
 
-## Soporte técnico y debate sobre el producto
+## Soporte técnico y debate sobre productos
 
-Gracias por elegir nuestros productos. Estamos aquí para ofrecerte diferentes tipos de soporte y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para adaptarnos a diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diferentes tipos de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

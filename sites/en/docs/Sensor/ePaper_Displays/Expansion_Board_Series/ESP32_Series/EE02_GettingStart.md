@@ -1,10 +1,12 @@
 ---
-description: Getting Started with EE02 13.3-inch E-ink Driver Board
+description: Getting Started with XIAO ePaper Display Board EE02 (ESP32-S3) — supports 13.3-inch and 7.09-inch Spectra™ 6 color ePaper displays
 title: Getting Started with EE02
 keywords:
   - E-ink
   - Driver Board
   - 13.3 inch
+  - 7.09 inch
+  - High Resolution
   - ESP32
   - SenseCraft Seeedash
 image: https://files.seeedstudio.com/wiki/Epaper/EE02/ee02head.webp
@@ -12,10 +14,10 @@ sidebar_position: 1
 slug: /getting_started_with_ee02
 sku: 100067144
 last_update:
-  date: 09/10/2026
-  author: Luki
+  date: 12/22/2026
+  author: Nemo
 createdAt: '2025-12-19'
-updatedAt: '2026-09-10'
+updatedAt: '2026-12-22'
 url: https://wiki.seeedstudio.com/getting_started_with_ee02/
 ---
 
@@ -26,6 +28,7 @@ url: https://wiki.seeedstudio.com/getting_started_with_ee02/
     <tr>
         <th>XIAO ePaper Display Board EE02</th>
         <th>13.3" spectra™ 6 E-Ink Display</th>
+        <th>7.09" Spectra™ 6 E-Ink Display</th>
     </tr>
     <tr>
     <td><div align="center"><img width ={300} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/2/-/2-xiao-epaper-display-board-ee02.jpg"/></div>
@@ -40,22 +43,32 @@ url: https://wiki.seeedstudio.com/getting_started_with_ee02/
                 <strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong>
         </a>
     </div></td>
+    <td><div align="center"><img width ={300} src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/02_panel.png"/></div>
+    <div class="get_one_now_container" style={{textAlign: 'center'}}>
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/7-09-spectratm-6-E-Ink-p-7073.html" target="_blank">
+                <strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong>
+        </a>
+    </div></td>
     </tr>
  </table>
 </div>
 
 ## Introduction
 
-The **XIAO ePaper Display Board EE02** is a high-performance ePaper screen driver board specifically designed for **13.3-inch Spectra™ 6 six-color** electronic paper displays. Powered by the **XIAO ESP32-S3 Plus**, it supports Wi-Fi and Bluetooth connectivity, and comes **pre-flashed with SenseCraft Seeedash firmware** — enabling AI-powered, drag-and-drop UI design with zero coding required. It is an ideal solution for wireless display applications such as real-time dashboards, digital signage, and smart home control panels.
+The **XIAO ePaper Display Board EE02** is a high-performance ePaper screen driver board specifically designed for **13.3-inch and 7.09-inch Spectra™ 6 six-color** electronic paper displays. Powered by the **XIAO ESP32-S3 Plus**, it supports Wi-Fi and Bluetooth connectivity, and comes **pre-flashed with SenseCraft Seeedash firmware** — enabling AI-powered, drag-and-drop UI design with zero coding required. It is an ideal solution for wireless display applications such as real-time dashboards, digital signage, and smart home control panels.
 
 Similar to its sibling, the EE04 (designed for smaller screens), the EE02 offers a seamless experience for developers looking to integrate large-format ePaper displays into their IoT projects. It simplifies the driving process and supports the SenseCraft Seeedash platform for easy content management.
+
+:::tip
+Looking for a ready-to-use kit with the EE02 and the 7.09" panel? See the **[Getting Started with 7.09" High-Resolution Color ePaper DIY Kit](https://wiki.seeedstudio.com/getting_started_with_7inch09_high_resolution_color_epaper_diy_kit/)**.
+:::
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/1.jpg" style={{width:800, height:'auto'}}/></div>
 
 ### Features
 
 - **Built in XIAO ESP32-S3 Plus:** Works immediately when connected to a compatible ePaper display.
-- **Dedicated 13.3" Spectra™ 6 E-Ink Support:** Specifically designed for 13.3" Spectra™ 6 displays, ensuring quick setup and stable operation.
+- **Dedicated 13.3" & 7.09" Spectra™ 6 E-Ink Support:** Supports both the 13.3" (1200×1600) and 7.09" (1200×1600, 282 PPI) Spectra™ 6 displays over the same 60-pin FPC connector, ensuring quick setup and stable operation.
 - **BAT Connector with Switch:** Provides simple battery connection and integrates a switch, enabling efficient power management and energy savings.
 - **User-Friendly Buttons:** Features 1 reset button and 3 user-programmable buttons, providing flexibility for project acceleration and customizable functions.
 - **SenseCraft Seeedash Firmware Pre-Flashed:** Simply plug in and start right away with SenseCraft Seeedash, our AI-powered no-code UI design platform. Choose from rich templates or drag-and-drop UI building (with optional AI assistance), and deploy to the ePaper display in just a few clicks.
@@ -66,7 +79,8 @@ Similar to its sibling, the EE04 (designed for smaller screens), the EE02 offers
 | :--- | :--- |
 | **Controller** | XIAO ESP32-S3 Plus |
 | **ePaper Connector** | FPC 60 Pin, 0.5mm pitch |
-| **Supported Screen Size** | 13.3-inch E-ink Display |
+| **Supported Screen Size** | 13.3-inch / 7.09-inch Spectra™ 6 E-ink Display |
+| **Display Resolution** | 1200 × 1600 (13.3-inch and 7.09-inch) |
 | **Connectivity** | Wi-Fi 802.11 b/g/n, Bluetooth 5.0 (LE) |
 | **Power Supply** | 5V via USB Type-C / 3.7V Li-Battery (JST 2.0mm) |
 | **Battery Connector** | JST 2.0mm 2-pin |
@@ -94,7 +108,7 @@ Similar to its sibling, the EE04 (designed for smaller screens), the EE02 offers
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/overview.png" style={{width:800, height:'auto'}}/></div>
 
 - **USB Type-C**: For power supply and firmware flashing.
-- **FPC Connector**: To connect the 13.3-inch E-ink display.
+- **FPC Connector**: To connect the 13.3-inch or 7.09-inch E-ink display.
 - **Reset Button**: To reset the board.
 - **Buttons**: They are "refresh the page","switch previous page" and "switch next page"
 - **Switch**: Control the power of battery on/off.
@@ -116,7 +130,7 @@ Before you begin, make sure you have the following:
 ### Equipment Installation
 
 **Step 1. Connect the Screen and Board**
-Carefully connect the FPC cable of the 13.3-inch E-ink screen to the connector on the EE02 driver board. Ensure the locking mechanism is secure.
+Carefully connect the FPC cable of the 13.3-inch or 7.09-inch E-ink screen to the connector on the EE02 driver board. Ensure the locking mechanism is secure.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/1.gif" style={{width:800, height:'auto'}}/></div>
 
@@ -159,17 +173,21 @@ On the SenseCraft Seeedash platform, use the editor to create a new interface (e
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/11.png" style={{width:500, height:'auto'}}/></div>
 
 **Step 8. Apply your images**
-Once finished, click "Apply" button at the top right corner, and then select the device you want to receive the image. The EE02 will receive the data and refresh the 13.3-inch screen with your new content.
+Once finished, click "Apply" button at the top right corner, and then select the device you want to receive the image. The EE02 will receive the data and refresh the screen with your new content.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/12.png" style={{width:800, height:'auto'}}/></div>
 
 **Step 9. Display on the screen**
 
-Finally the EE02 will receive the data and refresh the 13.3-inch screen with your new content.
+Finally, the EE02 will receive the data and refresh the screen with your new content.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/13.png" style={{width:300, height:'auto'}}/></div>
 
 ## Getting Started with Arduino
+
+:::note
+This section uses the **13.3-inch Spectra™ 6** display as an example. For the **7.09-inch Spectra™ 6** display, choose the corresponding 7.09-inch example under EE02 → 7.09-inch ePaper Displays — all other steps are identical.
+:::
 
 ### Install Seeed GFX2 Library
 
@@ -234,9 +252,10 @@ Now you will see the feedback in your epaper screen! Following is the result of 
 *   If the device shows as offline, press the Reset button and try pairing again.
 
 ## Resources
-- **[PDF]** [13.3 E6 eInk Display module Datasheet](https://files.seeedstudio.com/wiki/Epaper/EE02/13_3_E6_eInk_Display_module_Datasheet.pdf)
-- **[PDF]** [Seeed Studio XIAO ePaper Display EE02 Schematic](https://files.seeedstudio.com/wiki/Epaper/EE02/202000224_XIAO_ePaper_Display_Board_EE02_V1.pdf)
-- **[ZIP]** [Seeed Studio XIAO ePaper Display EE02 PCBA&SCH](https://files.seeedstudio.com/wiki/Epaper/EE02/XIAO_ePaper_Display_Board_EE02_V1.0_final_SCH_and_PCB_251202.zip)
+- **[PDF]** [13.3 E6 eInk Display module Datasheet](https://files.seeedstudio.com/wiki/Other_Display/1330-E6-epaper/13.3_E6_eInk_Display_module_Datasheet.pdf)
+- **[PDF]** [Seeed Studio XIAO ePaper Display EE02 Schematic](https://files.seeedstudio.com/wiki/Epaper/EE02/XIAO_ePaper_Display_Board_EE02_V1.11_261116.pdf.pdf)
+- **[ZIP]** [Seeed Studio XIAO ePaper Display EE02 PCBA&SCH](https://files.seeedstudio.com/wiki/Epaper/EE02/XIAO_ePaper_Display_Board_EE02_V1.11_SCH&PCB_261116.zip)
+- **[Wiki]** [Getting Started with 7.09" High-Resolution Color ePaper DIY Kit](https://wiki.seeedstudio.com/getting_started_with_7inch09_high_resolution_color_epaper_diy_kit/)
 
 ## Tech Support & Product Discussion
 

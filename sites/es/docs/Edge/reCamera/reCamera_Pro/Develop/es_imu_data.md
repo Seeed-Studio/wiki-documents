@@ -1,5 +1,5 @@
 ---
-description: Este wiki proporcionará una breve introducción sobre cómo obtener los datos de la IMU en el dispositivo.
+description: Esta wiki ofrece una breve introducción sobre cómo obtener los datos de la IMU del dispositivo.
 title: Leer datos de la IMU
 keywords:
   - reCamera
@@ -11,10 +11,10 @@ sku: 10003420
 sidebar_position: 6
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/es/recamera_pro_imu_usage/
 createdAt: '2026-07-09'
-updatedAt: '2026-09-23'
+updatedAt: '2026-09-21'
 ---
 
 # Uso de la IMU de reCamera Pro

@@ -33,7 +33,7 @@ git clone {your repository}
 
 请根据您的操作系统（Windows, Mac）下载 [node.js](https://nodejs.org/en/download/)。
 
-请安装 `v20.18.1 (LTS)` 版本的 node.js，否则在安装过程中可能会出现错误。
+请安装 `Node.js 22 LTS`，否则在安装过程中可能会出现错误。
 
 ### 3. 下载 Visual Studio Code
 

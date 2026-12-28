@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Crypto (ATmega4809 ECC608)
+description: "Placa de desenvolvimento Seeeduino Crypto que combina um microcontrolador ATmega4809 com um coprocessador criptográfico de hardware I2C Microchip ECC608, USB-C e 2 portas Grove."
 title: Seeeduino Crypto (ATmega4809 ECC608)
 keywords:
   - Seeeduino
@@ -10,7 +10,7 @@ last_update:
   date: 1/31/2023
   author: shuxu hu
 createdAt: '2023-02-01'
-updatedAt: '2026-03-13'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/Seeeduino-Crypto-ATmega4809-ECC608/
 ---
 

@@ -1,22 +1,22 @@
 ---
-description: reCamera Pro からシステムログ、ファームウェアバージョン、およびデバイス情報を収集して、トラブルシューティングやテクニカルサポート依頼に役立てる方法。
+description: トラブルシューティングやテクニカルサポートへの問い合わせのために、reCamera Pro からシステムログ、ファームウェアバージョン、デバイス情報を収集する方法。
 title: サポート用ログの収集
 keywords:
   - reCamera
   - reCamera Pro
-  - logs
-  - troubleshooting
-  - support
+  - ログ
+  - トラブルシューティング
+  - サポート
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_collect_logs
 sku: 10003420
 sidebar_position: 2
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Rick
 url: https://wiki.seeedstudio.com/ja/recamera_pro_collect_logs/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # サポート用ログの収集

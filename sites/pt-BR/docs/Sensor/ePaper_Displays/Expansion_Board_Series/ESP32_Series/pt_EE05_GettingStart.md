@@ -1,7 +1,7 @@
 ---
-description: Introdução à XIAO ePaper Display Board(ESP32-S3) - EE05
+description: "Placa de exibição ePaper XIAO EE05 equipada com XIAO ESP32-S3 Plus para displays ePaper de 24 pinos, com suporte ao SenseCraft Seeedash, expansão GPIO, carregador Li-Po e 3 botões de usuário."
 sku: 100057220
-title: Introdução à EE05
+title: Primeiros passos com a EE05
 image: https://files.seeedstudio.com/wiki/Epaper/EE05/22_2.webp
 slug: /epaper_ee05
 sidebar_position: 4

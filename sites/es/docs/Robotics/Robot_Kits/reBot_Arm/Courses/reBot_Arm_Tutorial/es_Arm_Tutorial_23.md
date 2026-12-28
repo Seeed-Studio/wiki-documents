@@ -319,7 +319,7 @@ x' \\ y' \\ z' \\ 1
 x \\ y \\ z \\ 1
 \end{pmatrix}
 =
-\begin{pmatrix]
+\begin{pmatrix}
 x + t_x \\ y + t_y \\ z + t_z \\ 1
 \end{pmatrix}
 $$

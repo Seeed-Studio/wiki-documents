@@ -1,5 +1,5 @@
 ---
-description: Uso da demonstração LoRa
+description: "Desenvolva aplicações de comunicação LoRa SX1262 ponto a ponto e painéis LVGL no SenseCAP Indicator D1L e D1Pro com ESP-IDF."
 title: Comunicação LoRa - SenseCAP Indicator
 keywords:
   - SenseCAP Indicator
@@ -13,7 +13,7 @@ last_update:
   date: 11/17/2023
   author: Spencer
 createdAt: '2023-08-15'
-updatedAt: '2026-03-16'
+updatedAt: '2025-09-10'
 url: https://wiki.seeedstudio.com/pt-br/SenseCAP_Indicator_LoRa/
 ---
 import Tabs from '@theme/Tabs';

@@ -79,8 +79,7 @@ Deseamos expresar nuestra gratitud a nuestros colaboradores ofreciendo una varie
 Dependiendo de las dificultades estimadas ***(Nivel 0/1/2/3)*** y del tiempo de trabajo estimado ***(1/3/7/15 días)***, así como del tiempo real empleado y del contenido enviado, ofreceremos distintos niveles de recompensas.
 
 1. Se proporcionarán productos de Seeed y una bonificación en efectivo a nuestros colaboradores como muestra de agradecimiento.
-2. Para los colaboradores que se unan a nuestro **"Ranger Program"** *(que se anunciará pronto)*, ofreceremos recompensas aún más emocionantes, incluido el acceso a nuestros productos prototipo.
-3. Además, todos los colaboradores y sus contribuciones serán reconocidos y mostrados en nuestra plataforma wiki como muestra de agradecimiento.
+2. Además, todos los colaboradores y sus contribuciones serán reconocidos y mostrados en nuestra plataforma wiki como muestra de agradecimiento.
 
 ## ¿Cuáles son algunos ejemplos de tareas disponibles?
 

@@ -1195,6 +1195,7 @@ const sidebars = {
               label: 'Wireless Connection',
               items: [
                 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_nRF54L15-Sense/XIAO_nRF54L15-Sense_Bluetooth_Usage',
+                'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_nRF54L15-Sense/XIAO_nRF54L15-Sense_NFC_Usage',
                 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_nRF54L15-Sense/XIAO_nRF54L15-Sense_Matter_Use',
                  'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_nRF54L15-Sense/XIAO_nRF54L15-Sense_Zigbee',
               ],
@@ -1378,6 +1379,7 @@ const sidebars = {
               label: 'Platform',
               items: [
                 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_ESP32C6/XIAO_ESP32C6_with_PlatformIO',
+                'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_ESP32C6/XIAO_ESP32C6_with_Visual_Studio',
               ],
             },
             {
@@ -1501,6 +1503,15 @@ const sidebars = {
                 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_STM32C5/XIAO_STM32C5_With_MicroPython',
               ],
             },
+          ],
+        },
+        {
+          type: 'category',
+          label: 'XIAO CH32X035',
+          items: [
+            { type: 'doc', id: 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_CH32X035/xiao-ch32x035-getting-started', label: 'Getting Started with Seeed Studio XIAO CH32X035' },
+            { type: 'doc', id: 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_CH32X035/xiao-ch32x035-pin-multiplexing', label: 'Pin Multiplexing with Seeed Studio XIAO CH32X035' },
+            { type: 'doc', id: 'Sensor/SeeedStudio_XIAO/SeeedStudio_XIAO_CH32X035/xiao-ch32x035-platformio', label: 'XIAO CH32X035 with PlatformIO' },
           ],
         },
         {
@@ -2082,6 +2093,61 @@ const sidebars = {
         },
         {
           type: 'category',
+          label: 'reSpeaker 44mm',
+          collapsed: true,
+          collapsible: true,
+          link: {
+            type: 'doc',
+            id: 'Sensor/reSpeaker_44mm/respeaker_44mm_intro',
+          },
+          items: [
+            {
+              type: 'category',
+              label: 'reSpeaker 44mm with XIAO',
+              collapsed: true,
+              collapsible: true,
+              link: {
+                type: 'doc',
+                id: 'Sensor/reSpeaker_44mm/respeaker_44mm_xiao',
+              },
+              items: [
+                {
+                  type: 'category',
+                  label: 'Playback & Recording',
+                  items: [
+                    'Sensor/reSpeaker_44mm/respeaker_44mm_xiao_i2s_test',
+                    'Sensor/reSpeaker_44mm/respeaker_44mm_xiao_record_playback',
+                    'Sensor/reSpeaker_44mm/respeaker_44mm_xiao_volume',
+                  ],
+                },
+                {
+                  type: 'category',
+                  label: 'Audio Streaming',
+                  items: [
+                    'Sensor/reSpeaker_44mm/respeaker_44mm_xiao_udp_stream',
+                  ],
+                },
+                {
+                  type: 'category',
+                  label: 'Device Control',
+                  items: [
+                    'Sensor/reSpeaker_44mm/respeaker_44mm_xiao_doa_vad',
+                    'Sensor/reSpeaker_44mm/respeaker_44mm_xiao_led_effects',
+                  ],
+                },
+                {
+                  type: 'category',
+                  label: 'Xiao GPIO',
+                  items: [
+                    'Sensor/reSpeaker_44mm/respeaker_44mm_xiao_i2c_display',
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          type: 'category',
           label: 'reSpeaker Lite',
           collapsed: true,
           collapsible: true,
@@ -2206,10 +2272,14 @@ const sidebars = {
           collapsible: true,
           link: {
             type: 'doc',
-            id: 'Sensor/reSpeaker_clip/respeaker_clip_getting_started',
+            id: 'Sensor/reSpeaker_clip/respeaker_clip_hub',
           },
           items: [
-            'Sensor/reSpeaker_clip/respeaker_clip_getting_started',
+            {
+              type: 'doc',
+              id: 'Sensor/reSpeaker_clip/respeaker_clip_getting_started',
+              label: 'Getting Started',
+            },
             'Sensor/reSpeaker_clip/respeaker_clip_basic_sdk_guide',
             'Sensor/reSpeaker_clip/respeaker_clip_rtc_streaming',
             'Sensor/reSpeaker_clip/respeaker_clip_service_integration',
@@ -2270,6 +2340,7 @@ const sidebars = {
                 'Sensor/Sound_event_sensor/sound_event_sensor_intro_ha',
                 'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/respeaker_xvf_3800_ha',
                 'Sensor/ReSpeaker_Lite/Application/respeaker_lite_ha',
+                'Sensor/reSpeaker_44mm/respeaker_44mm_ha_ma',
               ],
             },
             {
@@ -2300,6 +2371,7 @@ const sidebars = {
               'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/respeaker_xvf_3800_edgeimpulse',                
               'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/respeaker_xvf_3800_picovoice',
               'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/respeaker_xvf_3800_sensecraft',
+              'Sensor/reSpeaker_44mm/respeaker_44mm_wakeword',
               ],
             },
             {
@@ -2311,9 +2383,11 @@ const sidebars = {
                 'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/respeaker_xvf_3800_agora',
                 'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/respeaker_xvf_3800_agora_ten_framework',
                 'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/respeaker_xvf_3800_openclaw',
+                'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/respeaker_xvf_3800_muse_gadget',
                 'Sensor/reSpeaker_clip/respeaker_clip_python_usage_stt_llm_transcribe',
                 'Sensor/reSpeaker_clip/respeaker_clip_python_usage_stt_llm_transcribe_memory',
                 'Sensor/reSpeaker_clip/respeaker_clip_chat_architecture',
+                'Sensor/reSpeaker_clip/respeaker_clip_for_agent',
               ],
             },
           ],
@@ -3297,10 +3371,39 @@ const sidebars = {
         'Network/LoRa_Antenna_Selection_Guide',
         {
           type: 'category',
-          label: 'Wio-WM6108 WiFi-Halow Devices',
+          label: 'Wio-WM6108 Wi-Fi HaLow Devices',
           items: [
             'Network/WiFi-Halow/wifi-halow-module-for-xiao',
             'Network/WiFi-Halow/wifi-halow-mini-pcie-module',
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Wio-WM8108 Wi-Fi HaLow Devices',
+          items: [
+            {
+              type: 'category',
+              label: 'HaLowLink 2 Wi-Fi HaLow Gateway',
+              items: [
+                {
+                  type: 'doc',
+                  id: 'Network/WiFi-Halow/HaLowLink2/HaLowLink2_Introduction',
+                  label: 'Introduction',
+                },
+                {
+                  type: 'doc',
+                  id: 'Network/WiFi-Halow/HaLowLink2/HaLowLink2_Getting_Started',
+                  label: 'Getting Started',
+                },
+                {
+                  type: 'category',
+                  label: 'Application',
+                  items: [
+                    'Network/WiFi-Halow/HaLowLink2/Applications/Media_Gateway',
+                  ],
+                },
+              ],
+            },
           ],
         },
       ],
@@ -3341,8 +3444,23 @@ const sidebars = {
           collapsible: true,
           items: [
             'Edge/RockChip_Devices/Application/object_detection_with_yolov11_on_recomputer_rk'
-            ]
-        }
+          ]
+        },
+        {
+          type: 'category',
+          label: 'FAQ',
+          collapsed: true,
+          collapsible: true,
+          link: {
+            type: 'doc',
+            id: 'FAQ/reComputer/recomputer_faq',
+          },
+          items: [
+            'FAQ/reComputer/recomputer_rk_faq',
+            'FAQ/reComputer/recomputer_industrial_rk_faq',
+            'FAQ/reComputer/recomputer_rk_module_faq',
+          ],
+        },
       ]
     },
     {
@@ -3551,6 +3669,22 @@ const sidebars = {
                 'Edge/Raspberry_Pi_Devices/Edge_Controller/reComputer_R1100/recomputer_r1100_assembly_guide',
               ],
             },
+          ],
+        },
+        {
+          type: 'category',
+          label: 'FAQ',
+          collapsed: true,
+          collapsible: true,
+          link: {
+            type: 'doc',
+            id: 'FAQ/reComputer/recomputer_pi_faq',
+          },
+          items: [
+            'FAQ/reComputer/recomputer_r1000_faq',
+            'FAQ/reComputer/recomputer_ai_r2000_faq',
+            'FAQ/reComputer/recomputer_industrial_r2x_faq',
+            'FAQ/reComputer/reterminal_faq',
           ],
         },
         {
@@ -4183,6 +4317,18 @@ const sidebars = {
               type: 'doc',
               id: 'Cloud_Chain/SenseCraft_Robotics/guides/sensecraft_robotics_rebot_arm_102_b601_rs',
               label: 'reBot Arm 102 + B601 RS',
+            },
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Applications',
+          collapsed: false,
+          items: [
+            {
+              type: 'doc',
+              id: 'Cloud_Chain/SenseCraft_Robotics/applications/sensecraft_robotics_so_arm_pi05',
+              label: 'SO-ARM + π0.5',
             },
           ],
         },

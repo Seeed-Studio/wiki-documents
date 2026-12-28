@@ -1,20 +1,20 @@
 ---
-description: Este wiki fornecerá uma breve introdução sobre como conectar uma tela MIPI ao dispositivo.
-title: Conectar um Display MIPI-DSI
+description: Este wiki apresenta uma breve introdução sobre como conectar uma tela MIPI ao dispositivo.
+title: Conectar uma tela MIPI-DSI
 keywords:
   - reCamera
   - reCamera Pro
-  - MIPI-DSI Screen
+  - Tela MIPI-DSI
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_mipi_dsi_screen_usage
 sku: 10003420
 sidebar_position: 7
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_mipi_dsi_screen_usage/
 createdAt: '2026-07-09'
-updatedAt: '2026-09-23'
+updatedAt: '2026-09-21'
 ---
 
 # Usando a interface MIPI DSI no reCamera Pro

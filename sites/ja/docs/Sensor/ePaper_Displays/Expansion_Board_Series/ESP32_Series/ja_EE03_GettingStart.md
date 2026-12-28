@@ -1,10 +1,10 @@
 ---
-description: EE03 10.3インチE-inkドライバボード入門ガイド
+description: "XIAO ESP32-S3 Plusを搭載したXIAO ePaper Display Board EE03は、10.3インチのモノクロ電子ペーパーディスプレイを駆動するためのボードで、リチウムポリマー充電ICと3つのユーザーボタンを備えています。"
 title: EE03 入門ガイド
 keywords:
-  - E-ink
-  - ドライバボード
-  - 10.3 inch
+  - 電子インク
+  - ドライバーボード
+  - 10.3インチ
   - ESP32
   - SenseCraft Seeedash
 image: https://files.seeedstudio.com/wiki/Epaper/EE03/3-XIAO-ePaper-Display-Board-EE03-kit.webp

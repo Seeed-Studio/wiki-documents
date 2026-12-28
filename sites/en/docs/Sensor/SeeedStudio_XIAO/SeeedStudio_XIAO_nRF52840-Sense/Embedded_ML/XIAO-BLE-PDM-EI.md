@@ -7,7 +7,7 @@ last_update:
   date: 10/12/2023
   author: Bruno Santos (Feiticeir0)
 createdAt: '2023-10-11'
-updatedAt: '2025-09-11'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/XIAO-BLE-PDM-EI/
 ---
 
@@ -50,6 +50,10 @@ To follow this tutorial , you need the following hardware
 We don't need any hardware preparation. The XIAO nRF52840 already has everything we need to this project. We just need the PDM microphone.
 
 #### Here's the hardware pinout for XIAO nRF52840 Sense
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf52840sense" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/BLE-PDM-TinyML/XIAO_nrf82840_hardware.png" alt="XIAO nrf82840 hardware" width={600} height="auto" /></p>
 <p style={{textAlign: 'center'}}></p>

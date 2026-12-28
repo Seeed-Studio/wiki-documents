@@ -1,5 +1,5 @@
 ---
-description: Pin Multiplexing on Seeed Studio XIAO ESP32C3
+description: "Pin multiplexing guide for XIAO ESP32C3 (ESP32-C3 RISC-V) covering 11 PWM digital I/Os, 4 ADC inputs, hardware UART, I2C, SPI, and strapping/IO allocation notes."
 title: Pin Multiplexing
 keywords:
   - xiao
@@ -9,7 +9,7 @@ last_update:
   date: 07/25/2024
   author: Spencer
 createdAt: '2023-01-16'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/XIAO_ESP32C3_Pin_Multiplexing/
 ---
 
@@ -18,6 +18,10 @@ url: https://wiki.seeedstudio.com/XIAO_ESP32C3_Pin_Multiplexing/
 Seeed Studio XIAO ESP32C3 has rich interfaces. There are **11 digital I/O** that can be used as **PWM pins** and **4 analog inputs** that can be used as **ADC pins**. It supports four serial communication interfaces such as **UART, I2C, SPI and I2S**. This wiki will be helpful to learn about these interfaces and implement them in your next projects!
 
 ## Hardware overview
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=c3" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 > *A3(GP105) - Uses ADC2, which may become inoperative due to false sampling signals. For reliable analog reads, use ADC1(A0/A1/A2) instead. Refer to the ESP32-C3 datasheet.
 

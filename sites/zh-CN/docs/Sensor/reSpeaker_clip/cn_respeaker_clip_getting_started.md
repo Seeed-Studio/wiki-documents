@@ -470,8 +470,9 @@ reSpeaker Clip 固件基于 nRF Connect SDK / Zephyr RTOS 构建，运行在 nRF
 
 | 平台 | 语言 | 状态 |
 | --- | --- | --- |
-| iOS | Swift | 即将推出 |
-| Android | Kotlin | 即将推出 |
+| iOS | Swift | [可用](https://github.com/Seeed-Studio/reSpeaker_Clip/tree/main/mobile/sdk/ios) |
+| Android | Kotlin | [可用](https://github.com/Seeed-Studio/reSpeaker_Clip/tree/main/mobile/sdk/android) |
+| Flutter (iOS / Android) | Dart | [可用](/cn/respeaker_clip_sensecraft_voice_sdk) |
 | 桌面 / 服务器 | Python | [可用](/cn/respeaker_clip_basic_sdk_guide) |
 
 ## 应用场景

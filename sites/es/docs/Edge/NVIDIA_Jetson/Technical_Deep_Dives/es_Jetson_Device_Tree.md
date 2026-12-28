@@ -3,12 +3,12 @@ description: Explicar el papel del Device Tree en la plataforma Jetson - cómo s
 title: Jetson Device Tree
 tags:
   - jetson
-  - device tree
+  - árbol de dispositivos
   - dts
   - dtsi
   - dtb
   - dtbo
-  - carrier board
+  - placa portadora
   - bsp
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /jetson_device_tree

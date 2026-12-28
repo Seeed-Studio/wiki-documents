@@ -2,7 +2,7 @@
 description: 在 NVIDIA Jetson 设备上使用 CVEDIA-RT 部署 AI 模型
 title: CVEDIA-RT 入门指南
 tags:
-  - AI model deploy
+  - AI 模型部署
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /CVEDIA-Jetson-Getting-Started
 sku: 110110144,110110146,110110184,110110185,110110186,110110187

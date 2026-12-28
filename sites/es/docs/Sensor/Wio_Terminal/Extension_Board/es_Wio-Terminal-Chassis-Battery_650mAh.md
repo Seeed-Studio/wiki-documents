@@ -1,8 +1,8 @@
 ---
-description: Wio Terminal Chassis Battery(650mAh)
-title: Wio Terminal Chassis Battery(650mAh)
+description: "Chasis con batería para Wio Terminal (Li-Po recargable de 650 mAh) con medidor de carga BQ27441 I2C, protección contra sobrecorriente y 4 puertos de expansión Grove."
+title: Chasis con batería para Wio Terminal (650 mAh)
 keywords:
-  - Wio_terminal Extension_Board
+  - Placa_de_expansión Wio_terminal
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Wio-Terminal-Chassis-Battery_650mAh
 sku: 103990463, 103990564

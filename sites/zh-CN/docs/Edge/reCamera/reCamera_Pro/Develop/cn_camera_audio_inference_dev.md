@@ -1,6 +1,6 @@
 ---
-description: 在您自己的 reCamera Pro 应用中开发相机采集、音频采集与回放、RKNN 推理以及 RTSP 流媒体管线。
-title: 相机、音频与推理开发
+description: 在您自己的 reCamera Pro 应用中开发摄像头采集、音频采集与播放、RKNN 推理和 RTSP 流媒体管线。
+title: 摄像头、音频与推理开发
 keywords:
   - reCamera
   - reCamera Pro
@@ -9,17 +9,17 @@ keywords:
   - RKNN
   - ALSA
   - RTSP
-  - Edge AI
+  - 边缘 AI
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_media_dev
 sku: 10003420
 sidebar_position: 5
 last_update:
-  date: 09/21/2026
-  author: MOSS
+  date: '2026-12-22'
+  author: yylin
 url: https://wiki.seeedstudio.com/cn/recamera_pro_media_dev/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # 相机、音频与推理开发
@@ -96,7 +96,7 @@ ffmpeg -i test.mp3 test.wav
 - 链接与开发板兼容的 RKNN Runtime，并使用设备上已安装的运行时——你的应用不应替换它
 - 模型成功转换并不保证推理正确：请将 RKNN 数值输出与源 ONNX 模型进行对比，并保持预处理逻辑显式清晰
 
-从 ONNX 进行模型转换（包括使用校准图像的 FP16 和 INT8 量化）在 [使用 AI 编码智能体开发](/cn/recamera_pro_development_cpp_skill/) 以及本 Wiki 的模型部署章节中有介绍。
+从 ONNX 进行模型转换（包括使用校准图像的 FP16 和 INT8 量化）在 [使用 Skill（Python SDK）](/cn/recamera_pro_python_sdk_skill/) 以及本 Wiki 的模型部署章节中有介绍。
 
 ## RTSP 视频输出
 

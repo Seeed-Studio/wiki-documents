@@ -13,7 +13,7 @@ last_update:
   date: 2024-01-15
   author: Spencer
 tags:
-  - device
+  - dispositivo
 categories:
   - SenseCAP
 createdAt: '2025-09-03'

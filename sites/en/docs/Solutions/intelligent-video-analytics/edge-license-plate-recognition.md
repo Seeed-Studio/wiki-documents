@@ -1,7 +1,7 @@
 ---
 description: License plate recognition and whitelist barrier opening with your existing gate cameras and one edge host — hardware, deployment, interfaces and measured data on Jetson and RK hosts
 title: Edge License Plate Recognition — Selection, Deployment and Measured Data
-sidebar_label: 'Edge License Plate Recognition'
+sidebar_label: Edge License Plate Recognition
 keywords:
   - license plate recognition
   - ANPR
@@ -16,6 +16,8 @@ keywords:
   - MQTT
 image: https://files.seeedstudio.com/wiki/reference-design/edge_plate_recognition/panel-plate-1-jetson-blue-oblique-20261009-2e5b3792.jpg
 slug: /solutions/edge-license-plate-recognition
+aliases:
+  - /solutions/edge-anpr-plate-recognition
 sidebar_position: 20
 last_update:
   date: 10/09/2026

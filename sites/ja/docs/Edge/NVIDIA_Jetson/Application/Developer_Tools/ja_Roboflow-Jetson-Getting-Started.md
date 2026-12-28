@@ -2,9 +2,9 @@
 description: NVIDIA Jetson デバイスでの Roboflow の使用開始
 title: Roboflow の使用開始
 tags:
-  - Data Label
-  - AI model train
-  - AI model deploy
+  - データラベリング
+  - AIモデルのトレーニング
+  - AIモデルのデプロイ
   - Roboflow
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Roboflow-Jetson-Getting-Started

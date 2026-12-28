@@ -1,8 +1,8 @@
 ---
-description: Diagnostique e corrija falhas comuns da Web API da reCamera Pro — erros de login, expiração de token, mudanças de rede, certificados HTTPS e problemas de caminho de API.
-title: Solucionar Problemas de Chamadas de API
+description: Diagnostique e corrija falhas comuns da API Web da reCamera Pro — erros de login, expiração de token, alterações de rede, certificados HTTPS e problemas de caminho da API.
+title: Solução de problemas em chamadas de API
 keywords:
-  - Edge AI
+  - IA na borda
   - reCamera Pro
   - API
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
@@ -11,10 +11,10 @@ sku: 10003420
 sidebar_position: 3
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_api_faq/
-createdAt: '2026-07-16'
-updatedAt: '2026-09-23'
+createdAt: '2026-07-15'
+updatedAt: '2026-09-21'
 ---
 
 # Solucionar Problemas de Chamadas de API

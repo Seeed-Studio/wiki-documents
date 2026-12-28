@@ -7,7 +7,7 @@ last_update:
   date: 09/18/2023
   author: Bruno Santos (Feiticeir0)
 createdAt: '2023-09-17'
-updatedAt: '2025-09-02'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/XIAO_BLE_HA/
 ---
 
@@ -54,6 +54,10 @@ The Grove DHT20 sensor uses I2C for communication. We need to connect it to the 
 - Connect the DHT20 sensor directly to the XIAO nRF52840 Sense using a 4 pin Female Jumper to Grove 4 pin Conversion Cable
 
 #### Here's the pinout for XIAO nRF52840 Sense and XIAO Grove Shield
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf52840sense" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/BLE-HA/XIAO_nRF52840_pinout.png" alt="pir" width={600} height="auto" /></p>
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/BLE-HA/XIAO_shield_Pinout.png" alt="pir" width={600} height="auto" /></p>

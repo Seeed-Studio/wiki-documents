@@ -268,7 +268,8 @@ export const translations = {
       title: 'NVIDIA® Jetson™ Powered Edge AI Devices Guide',
       subtitle: 'NVIDIA Jetson Series',
       desc: 'NVIDIA® Jetson™ delivers high-performance AI at the edge with energy-efficient modules using NVIDIA CUDA-X™ software. As an authorized reseller and Elite Partner, Seeed provides a comprehensive edge AI development solution, leveraging 15+ years of hardware expertise.',
-      cta: 'Explore Devices'
+      cta: 'Explore Devices',
+      ctaShop: 'Jetson Main Page'
     },
     usage1: {
       title: 'Jetpack Flash and Hardware Usage',
@@ -412,7 +413,8 @@ export const translations = {
       title: 'NVIDIA® Jetson™ エッジAIデバイスガイド',
       subtitle: 'NVIDIA Jetson シリーズ',
       desc: 'NVIDIA® Jetson™ は、エネルギー効率に優れたモジュールを使用し、エッジで高性能な AI を実現します。Seeed は正規代理店およびエリートパートナーとして、15 年以上のハードウェア経験を活かし、エッジ AI ソリューションを提供します。',
-      cta: 'デバイスを探索'
+      cta: 'デバイスを探索',
+      ctaShop: 'Jetson Main Page'
     },
     usage1: {
       title: 'JetPack フラッシュとハードウェア使用法',
@@ -556,7 +558,8 @@ export const translations = {
       title: 'NVIDIA® Jetson™ 边缘AI设备指南',
       subtitle: 'NVIDIA Jetson 系列',
       desc: 'NVIDIA® Jetson™ 通过搭载 NVIDIA CUDA-X™ 软件的高能效模块，在边缘提供高性能 AI。作为授权经销商和精英合作伙伴，Seeed 凭借 15 年以上的硬件经验，提供全面的边缘 AI 开发解决方案。',
-      cta: '探索设备'
+      cta: '探索设备',
+      ctaShop: 'Jetson Main Page'
     },
     usage1: {
       title: 'JetPack 刷机和硬件使用',
@@ -700,7 +703,8 @@ export const translations = {
       title: 'Guía de Dispositivos Edge AI con NVIDIA® Jetson™',
       subtitle: 'Serie NVIDIA Jetson',
       desc: 'NVIDIA® Jetson™ ofrece inteligencia artificial de alto rendimiento en el borde mediante módulos energéticamente eficientes y el software NVIDIA CUDA-X™. Como distribuidor autorizado y socio Elite, Seeed proporciona una solución integral de desarrollo de IA en el borde con más de 15 años de experiencia en hardware.',
-      cta: 'Explorar Dispositivos'
+      cta: 'Explorar Dispositivos',
+      ctaShop: 'Jetson Main Page'
     },
     usage1: {
       title: 'Flasheo JetPack y Uso de Hardware',
@@ -844,7 +848,8 @@ export const translations = {
       title: 'Guia de Dispositivos Edge AI com NVIDIA® Jetson™',
       subtitle: 'Série NVIDIA Jetson',
       desc: 'O NVIDIA® Jetson™ oferece IA de alto desempenho na borda com módulos energeticamente eficientes que utilizam o software NVIDIA CUDA-X™. Como revendedor autorizado e parceiro Elite, a Seeed fornece uma solução abrangente de desenvolvimento de IA na borda, aproveitando mais de 15 anos de experiência em hardware.',
-      cta: 'Explorar Dispositivos'
+      cta: 'Explorar Dispositivos',
+      ctaShop: 'Jetson Main Page'
     },
     usage1: {
       title: 'Gravação do JetPack e Uso do Hardware',
@@ -1601,12 +1606,25 @@ const RecomputerPage = ({ lang }: Props) => {
               <div className={styles.hero_subtitle}>{t.banner.subtitle}</div>
               <h1>{t.banner.title}</h1>
               <p className={styles.hero_description}>{t.banner.desc}</p>
-              <a href="#devices" className={styles.hero_cta}>
-                <span>{t.banner.cta}</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
+              <div className={styles.hero_actions}>
+                <a href="#devices" className={styles.hero_cta}>
+                  <span>{t.banner.cta}</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.seeedstudio.com/tag/nvidia.html"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.hero_cta_shop}
+                >
+                  <span>{t.banner.ctaShop}</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M7 17 17 7M9 7h8v8" />
+                  </svg>
+                </a>
+              </div>
             </div>
             <div className={styles.hero_image}>
               <img src="https://files.seeedstudio.com/wiki/other/2026-2-Product-1.png" alt="NVIDIA Jetson Devices" />

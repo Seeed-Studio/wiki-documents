@@ -13,6 +13,7 @@ keywords:
   - reComputer
   - Jetson
   - RK3588
+  - RK3576
   - Hailo-8
   - MQTT
   - RTSP
@@ -20,10 +21,10 @@ image: https://files.seeedstudio.com/wiki/reference-design/edge_security/wall-4u
 slug: /solutions/edge-security
 sidebar_position: 3
 last_update:
-  date: 09/07/2026
+  date: 12/23/2026
   author: seeed-solutions-hub
 createdAt: '2026-09-07'
-updatedAt: '2026-10-30'
+updatedAt: '2026-12-23'
 url: https://wiki.seeedstudio.com/ja/solutions/edge-security/
 generated_from: sensecraft-solutions@edge_security
 ---
@@ -90,7 +91,7 @@ generated_from: sensecraft-solutions@edge_security
             </div>
             <div class="info-content">
                 <h3>マルチプラットフォーム対応とオープンソース</h3>
-                <p>Jetson（TensorRT）、RK3588（RKNN）、Hailo-8（HailoRT）をサポート。Docker 構成とモデルコードは完全公開されています。</p>
+                <p>Jetson（TensorRT）、RK3588 / RK3576（RKNN）、Hailo-8（HailoRT）をサポート。Docker 構成とモデルコードは完全公開されています。</p>
             </div>
         </li>
     </ul>
@@ -148,6 +149,14 @@ generated_from: sensecraft-solutions@edge_security
 
 ストリームごとに固定設置の IP カメラを1台用意します。すべてのデコード経路が H.264 用に構成されているため、**H.264 を出力できることが必須**です。標準 RTSP を使うため、既存のカメラもそのまま利用できます。
 
+:::caution[Uniview カメラは Ultra 265 / H.265 を無効化してください]
+H.265 および Uniview の **Ultra 265** には対応していません。導入前にカメラの Web 管理画面で対象ストリームのコーデックを **H.264** に切り替え、VLC で RTSP URL が再生できることを確認してください。
+
+主な Uniview RTSP パス:
+- カメラ直結：`rtsp://<user>:<pass>@<ip>:554/media/video1`（メインストリーム） / `rtsp://<user>:<pass>@<ip>:554/media/video2`（サブストリーム）
+- Uniview NVR 経由：`rtsp://<user>:<pass>@<nvr-ip>:554/unicast/c<ch>/s0/live`（メインストリーム） / `rtsp://<user>:<pass>@<nvr-ip>:554/unicast/c<ch>/s1/live`（サブストリーム）
+:::
+
 ### ホスト
 
 検出、判定、操作画面は1台のマシンで実行できます。
@@ -156,12 +165,13 @@ generated_from: sensecraft-solutions@edge_security
 |---|---|---|---|---|---|
 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/961a49e1875f8c1f40e5990d74e68365/1/-/1-114110311-recomputer-super-j3010-nano-8g.jpg" alt="reComputer Super J3011" width="110" /> | [reComputer Super J3011 / Super J4012](https://www.seeedstudio.com/reComputer-Super-J3011-p-6444.html)<br/>Jetson Orin モジュール | Jetson GPU (TensorRT) | NVDEC ハードウェアデコード | 8090 / 1883 / 8099 | 約10 GB、エンジン構築を含む |
 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/961a49e1875f8c1f40e5990d74e68365/3/5/3588_26__1.png" alt="reComputer RK3588" width="110" /> | [reComputer RK3588 シリーズ](https://www.seeedstudio.com/reComputer-RK3588-30-p-6817.html)<br/>Rockchip NPU | Rockchip NPU (RKNN) | オンボード MPP ハードウェアデコード | 8090 / 1883 / 8099 | 約6 GB |
+| <img src="https://media-cdn.seeedstudio.com/media/catalog/product/3/5/3576_gif_26__3_1.gif" alt="reComputer RK3576" width="110" /> | [reComputer RK3576 シリーズ](https://www.seeedstudio.com/reComputer-RK3576-30-p-6815.html)<br/>Rockchip NPU | Rockchip NPU (RKNN) | オンボード MPP ハードウェアデコード | 8090 / 1883 / 8099 | 約6 GB |
 | <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/961a49e1875f8c1f40e5990d74e68365/1/-/1-recomputer-industrail-r2000.jpg" alt="reComputer Industrial R2035-12" width="110" /> | [reComputer Industrial R2035-12](https://www.seeedstudio.com/reComputer-Industrial-R2035-12-p-6542.html)<br/>ファンレス産業用筐体 | Hailo-8 (HailoRT) | CPU ソフトウェアデコード | 8090 / 1883 / 8099 | 約6 GB |
 
 経路ごとの前提条件:
 
 - **Jetson**: 検出器は対象デバイス上で構築した TensorRT エンジンを読み込みます。初回デプロイ時に対象デバイス上で構築し、実測値は361秒でした。デコードには NVDEC を使い、Jetson 以外のホストは事前チェックで失敗し、ソフトウェアデコードには切り替わりません。
-- **RK3588**: `/usr/lib/librknnrt.so`、`python3` からの `rknn_toolkit_lite2` import、ハードウェアデコードノード `/dev/mpp_service` が必要です。どれか1つでも欠けるとデプロイは早期に失敗します。
+- **RK3588 / RK3576**: `/usr/lib/librknnrt.so`（2.3.2）、`python3` からの `rknn_toolkit_lite2` import、`gstreamer1.0-rockchip1`、およびハードウェアデコードノード `/dev/mpp_service` を備えた出荷時 OS イメージが必要です（これらを欠く汎用 Armbian イメージは事前チェックで失敗します）。RK3576 は `yolov8n_zoo_int8.rk3576.rknn`（`edge-security-detector-rknpu2`）を使用し、RK3576 の複数ストリーム RTSP 連続検証は現在 staging 段階です。
 - **Hailo-8**: HailoRT とドライバのバージョンを一致させます（4.21.0 で実測）。アクセラレータコンテキストは排他的で、他のプロセスが `/dev/hailo0` を保持していてはいけません。
 
 **複数拠点のアラートを1つの一覧にまとめる**：共有ハブプリセットをデプロイします。検出器を持たない常時稼働マシンにブローカー、ルールエンジン、操作画面を置き、各検出器の `mqtt_host` をそのマシンに向けます。検出器の種類は統一する必要がありません。
@@ -177,7 +187,7 @@ generated_from: sensecraft-solutions@edge_security
 
 設置条件：監視対象のドア、通路、区域全体がフレーム内に入り、通行する人物が棚、キャビネット、柱などに長時間隠れないようにします。設置後はカメラを動かさないでください。
 
-4つのプリセット（Jetson 単体、RK3588 単体、Hailo 単体、共有ハブ）は、スタックのデプロイと操作画面の起動の2段階です。構成の詳細とパッケージは参考設計ページにあります：
+5つのプリセット（Jetson 単体、RK3588 単体、RK3576 単体、Hailo 単体、共有ハブ）は、スタックのデプロイと操作画面の起動の2段階です。構成の詳細とパッケージは参考設計ページにあります：
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeed.co.jp/solutions/reference-designs/edge_security" target="_blank">
@@ -189,7 +199,7 @@ generated_from: sensecraft-solutions@edge_security
 
 ホストアドレスとカメラの RTSP URL を入力します。`mosquitto`（ブローカー）、`hub`（ルールエンジンと操作画面）、`detector`（検出器）の3コンテナが起動します。
 
-このステップではハブのヘルスレスポンスと、初回起動時に生成された管理者パスワードを表示します。**固定の既定パスワードはありません**。生成されたパスワードはハブコンテナ内の `/data/initial-password.txt` にも保存されます。続いて、検出器が実際にネゴシエートしたデコード経路を表示します。RK3588 では `mppvideodec`、Jetson では `nvv4l2decoder` と表示されるハードウェアデコードが期待される状態です。
+このステップではハブのヘルスレスポンスと、初回起動時に生成された管理者パスワードを表示します。**固定の既定パスワードはありません**。生成されたパスワードはハブコンテナ内の `/data/initial-password.txt` にも保存されます。続いて、検出器が実際にネゴシエートしたデコード経路を表示します。RK3588 / RK3576 では `mppvideodec`、Jetson では `nvv4l2decoder` と表示されるハードウェアデコードが期待される状態です。
 
 ### ステップ2: 操作画面を開く
 
@@ -298,7 +308,7 @@ generated_from: sensecraft-solutions@edge_security
 | reComputer RK3588 シリーズ | 36.2-44.5 ms | 55.8-56.2 ms | 38.1-46.3 ms | 1コアの16.4-17.9% | 214 MB | Rockchip MPP、カーネル内で確認 |
 | reComputer R2000 シリーズ (R2135-12, Hailo-8) | 7.7 ms | 8.4 ms | 9.5 ms | 1コアの8.7-13.0% | 127-131 MB | CPU ソフトウェアデコード |
 
-条件：30秒のウォームアップ後に120秒をサンプリングし、`inference_time_ms` と `pipeline_ms` はメッセージのフィールドを読み取るため、全プラットフォームで同じ定義です。CPU は5秒間隔で1コアに対する割合として計算しています。reComputer R2000 シリーズには H.264 ハードウェアデコーダがなく、全パイプラインと CPU の値にはソフトウェアデコードが含まれます。推論列は他の2機種と比較できますが、全パイプライン列は比較できず、解像度が上がるほど差が広がります。連続実行ループで測ったレイテンシは楽観的な値になり、実際のパイプラインより Jetson で8%、RK3588 で6-66%速く出ます。
+条件：30秒のウォームアップ後に120秒をサンプリングし、`inference_time_ms` と `pipeline_ms` はメッセージのフィールドを読み取るため、全プラットフォームで同じ定義です。CPU は5秒間隔で1コアに対する割合として計算しています。reComputer R2000 シリーズには H.264 ハードウェアデコーダがなく、全パイプラインと CPU の値にはソフトウェアデコードが含まれます。推論列は他の2機種と比較できますが、全パイプライン列は比較できず、解像度が上がるほど差が広がります。連続実行ループで測ったレイテンシは楽観的な値になり、実際のパイプラインより Jetson で8%、RK3588 で6-66%速く出ます。reComputer RK3576 シリーズ（`librknnrt.so` 2.3.2、`yolov8n_zoo_int8.rk3576.rknn`）の単一フレーム NPU 推論は **59.2 ms** を実測しており、複数ストリーム RTSP スループットの検証は進行中です。
 
 再現：[edge-security-kit](https://github.com/suharvest/edge-security-kit)。
 

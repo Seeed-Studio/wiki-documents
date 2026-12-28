@@ -313,6 +313,10 @@ h1:has(+ .jetson-product-doc-nav) {
   grid-column: 1 / -1;
 }
 
+.jetson-product-hardware-gallery--two figure:last-child {
+  grid-column: auto;
+}
+
 .jetson-product-hardware-gallery img {
   display: block;
   width: 100%;

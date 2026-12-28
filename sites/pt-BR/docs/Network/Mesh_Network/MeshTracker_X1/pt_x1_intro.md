@@ -1,8 +1,8 @@
 ---
-description: Introdução ao SenseCAP MeshTracker X1 para Meshtastic. Este wiki apresentará os recursos, especificações, visão geral de hardware, botão, LED e lista de pinos.
+description: Introdução ao SenseCAP MeshTracker X1 para Meshtastic. Esta wiki apresenta os recursos, as especificações, a visão geral do hardware, o botão, o LED e a lista de pinos.
 title: Introdução ao SenseCAP MeshTracker X1
 keywords:
-  - Tracker
+  - Rastreador
   - Meshtastic
 image: https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/0/100093876._._.png
 sku: 100087698
@@ -24,60 +24,60 @@ updatedAt: '2026-09-18'
     </a>
 </div>
 
-O primeiro dispositivo Meshtastic do mundo do tamanho de um cartão com GPS de banda dupla. Desenvolvido para comunicação confiável fora da rede, o MeshTracker X1 é um rastreador GPS [Meshtastic®](https://meshtastic.org/) com classificação IP66 que suporta frequências de 863–928 MHz. Alimentado pelo mais recente chip LoRa Semtech LR2021, ele oferece conectividade USB-C, até 5 dias de duração de bateria e um design compacto, pronto para uso ao ar livre.
+O primeiro dispositivo Meshtastic do mundo do tamanho de um cartão com GPS de banda dupla. Desenvolvido para comunicação confiável fora da rede celular, o MeshTracker X1 é um rastreador GPS [Meshtastic®](https://meshtastic.org/) com classificação IP66 e suporte a frequências de 863–928 MHz. Equipado com o mais recente chip LoRa Semtech LR2021, ele oferece conectividade USB-C, até 5 dias de autonomia e um design compacto preparado para ambientes externos.
 
 ### Recursos
 <p style={{textAlign: 'center'}}><img src="https://media-cdn.seeedstudio.com/media/wysiwyg/LoRaWio/20260723-194348.jpg" alt="pir" width={900} height="auto" /></p>
 
 
-- **Um dispositivo Meshtastic que você realmente vai carregar** 
+- **Um dispositivo Meshtastic que você realmente levará consigo** 
 
-O SenseCAP MeshTracker X1 é projetado para pessoas que precisam de comunicação confiável e compartilhamento de localização além das redes celulares — seja em ambientes externos, em grandes eventos ou durante situações de emergência. Com um formato verdadeiramente portátil e proteção robusta IP66, ele leva a conectividade Meshtastic para o uso diário e para o campo de verdade.
+O SenseCAP MeshTracker X1 foi projetado para pessoas que precisam de comunicação e compartilhamento de localização confiáveis fora das redes celulares, seja ao ar livre, em grandes eventos ou em situações de emergência. Com um formato realmente portátil e proteção robusta IP66, ele leva a conectividade Meshtastic ao dia a dia e ao uso em campo.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/CompactTracker.jpg" alt="pir" width={900} height="auto" /></p>
 
-- **Rastreamento GPS de banda dupla ultrapréciso** 
+- **Rastreamento GPS de banda dupla ultrapreciso** 
 
-Alimentado por GNSS de banda dupla L1+L5 e um barômetro integrado, o MeshTracker X1 oferece posicionamento e percepção de altitude mais confiáveis do que o GPS de banda única. Ele também é o primeiro dispositivo Meshtastic do mundo do tamanho de um cartão com GPS de banda dupla.
+Equipado com GNSS L1+L5 de banda dupla e um barômetro integrado, o MeshTracker X1 oferece posicionamento e informações de altitude mais confiáveis do que o GPS de banda única. Ele também é o primeiro dispositivo Meshtastic do mundo do tamanho de um cartão com GPS de banda dupla.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/GNSSBazzar.jpg" alt="pir" width={900} height="auto" /></p>
 
-- **Conectividade LoRa de próxima geração (LR2021)** 
+- **Conectividade LoRa de nova geração (LR2021)** 
 
-Alimentado pelo Semtech LR2021, o MeshTracker X1 oferece desempenho de RF mais forte com sensibilidade de até -141 dBm e taxas de dados FLRC de 2,6 Mbps para comunicação em malha mais rápida e confiável, criando uma base para recursos futuros como transmissão de voz e imagem.
+Equipado com o Semtech LR2021, o MeshTracker X1 oferece melhor desempenho de RF, com sensibilidade de até -141 dBm e taxas de dados FLRC de 2,6 Mbps para uma comunicação em malha mais rápida e confiável, criando uma base para recursos futuros, como transmissão de voz e imagem.
 
 - **Comunicação confiável de longo alcance** 
 
-Testado em 915 MHz, o MeshTracker X1 permite comunicação confiável em distâncias de até 8 km em condições de linha de visada aberta, mantendo as equipes conectadas durante aventuras ao ar livre, eventos e situações de emergência.
+Testado em 915 MHz, o MeshTracker X1 permite comunicação confiável a distâncias de até 8 km em condições de linha de visada desobstruída, mantendo equipes conectadas durante aventuras ao ar livre, eventos e situações de emergência.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/Dazzaristance.jpg" alt="pir" width={900} height="auto" /></p>
 
-- **Design do tamanho de um cartão, fácil de carregar** 
+- **Design do tamanho de um cartão, fácil de transportar** 
 
-Fino e leve, o MeshTracker X1 é projetado para ser carregado no dia a dia durante aventuras ao ar livre. Use-o em um cordão, prenda-o a uma mochila, fixe-o em uma bolsa de bicicleta ou simplesmente coloque-o no bolso para uma conectividade fora da rede sem esforço.
+Fino e leve, o MeshTracker X1 foi projetado para ser levado no dia a dia e em aventuras ao ar livre. Use-o em um cordão, prenda-o a uma mochila ou a uma bolsa de bicicleta, ou simplesmente coloque-o no bolso para ter conectividade fora da rede celular sem complicações.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/EasyTakingBazzar.jpg" alt="pir" width={900} height="auto" /></p>
 
-- **Alertas flexíveis de vibração e som** 
+- **Alertas flexíveis por vibração e som** 
 
-O MeshTracker X1 oferece opções flexíveis de notificação com vibração integrada e feedback por buzzer. Mantenha-se ciente das mensagens recebidas, esteja você em um evento barulhento, pedalando ao ar livre ou explorando trilhas silenciosas onde prefere distrações mínimas.
+O MeshTracker X1 oferece opções flexíveis de notificação com vibração e sinal sonoro integrados. Fique atento às mensagens recebidas em eventos barulhentos, ao pedalar ao ar livre ou ao explorar trilhas tranquilas onde você prefere o mínimo de distrações.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/VibraBazzar.jpg" alt="pir" width={900} height="auto" /></p>
 
-- **Proteção robusta IP66 para uso externo** 
+- **Proteção robusta IP66 para ambientes externos** 
 
-Construído com proteção IP66 contra poeira e água, garantindo desempenho confiável em ambientes externos severos, como chuva, lama e trilhas empoeiradas.
+Construído com proteção IP66 contra poeira e água, garantindo desempenho confiável em condições externas adversas, como chuva, lama e trilhas empoeiradas.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/IP66Bazzar.jpg" alt="pir" width={900} height="auto" /></p>
 
 - **Conectividade USB-C** 
-Interface USB-C padrão para carregamento, atualizações de firmware e depuração, projetada para uso robusto ao ar livre e conveniência no dia a dia.
+Interface USB-C padrão para carregamento, atualizações de firmware e depuração, projetada para uso robusto ao ar livre e praticidade no dia a dia.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/Type-CBazzar.jpg" alt="pir" width={900} height="auto" /></p>
 
-- **Vida útil estendida da bateria** 
+- **Maior autonomia da bateria** 
 
-Um formato altamente integrado, do tamanho de um cartão, otimizado em torno de uma bateria de alta capacidade de 1100mAh, oferecendo até 5 dias de funcionamento, mantendo-se compacto e portátil para uso ao ar livre e comunicação fora da rede.
+Um formato altamente integrado, do tamanho de um cartão, otimizado em torno de uma bateria de alta capacidade de 1100 mAh, oferecendo até 5 dias de autonomia e mantendo-se compacto e portátil para uso ao ar livre e comunicação fora da rede celular.
 
 
 ### Especificações
@@ -86,20 +86,20 @@ Um formato altamente integrado, do tamanho de um cartão, otimizado em torno de 
 
 |Item|Parâmetro|
 | :- | :- |
-|**Controlador Principal**|Nordic nRF52840|
-|**Sem fio**|Bluetooth (v5.0)|
-|**LoRa**|Semtech LR2021<br/>863–928 MHz<br/>Potência máxima de TX: 22dBm|
+|**Controlador principal**|Nordic nRF52840|
+|**Conexão sem fio**|Bluetooth (v5.0)|
+|**LoRa**|Semtech LR2021<br/>863–928 MHz<br/>Potência máxima de transmissão: 22 dBm|
 |**LED**|1\* RGB|
-|**Buzzer**|1\* buzzer para indicar status|
-|**Botão**|1\* botão para operar|
+|**Sinalizador sonoro**|1\* sinalizador sonoro para indicar o status|
+|**Botão**|1\* botão para operação|
 |**Motor**|1\* DRV2605L|
-| **Pressão do ar**|Faixa: 300–1100 hPa<br/>Precisão: ±0,03 hPa<br/>Resolução: 0,06 Pa|
-| **Temperatura**<br/>(A temperatura é lida a partir do barômetro)| Faixa:-40-85°C<br/>Precisão: ± 1°C<br/>Resolução: 0,0006 °C |
+| **Pressão atmosférica**|Faixa: 300–1100 hPa|
+| **Temperatura**<br/>(A temperatura é lida pelo barômetro)| Faixa: -40 a 85°C|
 |**Antena**|Interna (GNSS/LoRa/Bluetooth)|
 |**Distância de comunicação**|até 8 km|
 |**Grau de proteção IP**|IP66|
 |**Dimensões**|90\*57\*8 mm|
-|**Peso do dispositivo**|45g|
+|**Peso do dispositivo**|45 g|
 |**Temperatura de operação**|-20 a 60℃|
 |**Certificação**|CE/FCC/RoHS/TELEC|
 
@@ -107,15 +107,15 @@ Um formato altamente integrado, do tamanho de um cartão, otimizado em torno de 
 
 |Item|Parâmetro|
 | :- | :- |
-|**Capacidade da bateria**|Bateria recarregável de alta voltagem, 1100mAh|
-|**Monitoramento da vida útil da bateria**|Nível de bateria enviado periodicamente em uplink|
+|**Capacidade da bateria**|Bateria recarregável de alta tensão, 1100 mAh|
+|**Monitoramento da bateria**|Envio periódico do nível da bateria|
 |**Protocolo de carregamento**|USB Type-C|
-|**Entrada de energia do dispositivo**|5V, 0,55A|
-|**Entrada de energia da bateria**|4,4V, 0,22A|
-|**Tensão de corte totalmente carregada**|4,37V|
+|**Entrada de alimentação do dispositivo**|5 V, 0,55 A|
+|**Entrada de alimentação da bateria**|4,4 V, 0,22 A|
+|**Tensão de corte com carga completa**|4,37 V|
 |**Limite de temperatura de carregamento**|5 a +45℃|
 
-O X1 pode ser desenvolvido em uma linha de produtos, na qual novos modelos a serem lançados no futuro serão equipados com sensores adicionais (sensores de 3 eixos, magnetômetros de seis eixos etc.).
+O X1 poderá dar origem a uma série de produtos, na qual novos modelos lançados futuramente serão equipados com sensores adicionais (IMU etc.).
 
 ### Lista de pinos
 
@@ -141,19 +141,19 @@ O X1 pode ser desenvolvido em uma linha de produtos, na qual novos modelos a ser
     <td>P0.28</td>
   </tr>
   <tr>
-    <td>Sensor PWR EN</td>
+    <td>Habilitação da alimentação do sensor</td>
     <td>-</td>
     <td>P1.07</td>
     <td>GPIO</td>
   </tr>
   <tr>
-    <td>Buzzer</td>
+    <td>Sinalizador sonoro</td>
     <td>-</td>
     <td>P0.25</td>
     <td>GPIO</td>
   </tr>
   <tr>
-    <td rowspan="3">Driver do motor</td>
+    <td rowspan="3">Controlador do motor</td>
     <td>EN</td>
     <td>P1.05</td>
     <td>GPIO</td>
@@ -168,7 +168,7 @@ O X1 pode ser desenvolvido em uma linha de produtos, na qual novos modelos a ser
     <td>P1.15</td>
   </tr>
   <tr>
-    <td rowspan="2">Sensor de pressão do ar</td>
+    <td rowspan="2">Sensor de pressão atmosférica</td>
     <td>SCL</td>
     <td>P1.14</td>
     <td rowspan="2">IIC</td>
@@ -276,7 +276,7 @@ O X1 pode ser desenvolvido em uma linha de produtos, na qual novos modelos a ser
     <td>P1.13</td>
   </tr>
    <tr>
-    <td rowspan="6">Flash de 8MB</td>
+    <td rowspan="6">Memória flash de 8 MB</td>
     <td>SPISCK</td>
     <td>P0.19</td>
     <td rowspan="6">SPI</td>
@@ -305,20 +305,20 @@ O X1 pode ser desenvolvido em uma linha de produtos, na qual novos modelos a ser
 
 ### Botão
 
-|Ação do botão|Descrição|Buzzer|
+|Ação do botão|Descrição|Sinalizador sonoro|
 |- |- |- |
 |Pressionar uma vez|Ligar|Melodia ascendente|
-|Pressionar duas vezes|Atualizar informações de nó/localização|-|
+|Pressionar duas vezes|Atualizar informações do nó/localização|-|
 |Pressionar três vezes|Ligar/desligar o GPS|-|
-|Quatro cliques|Silenciar/reativar temporariamente|-|
-|Pressionar e segurar por 5s|Desligar|Melodia descendente|
+|Pressionar quatro vezes|Silenciar/reativar o som temporariamente|-|
+|Manter pressionado por 5 s|Desligar|Melodia descendente|
 
 ### LED
 
 <table>
   <tr>
-    <th colspan="2">Status da luz</th>
-    <th colspan="1">Status do dispositivo</th>
+    <th colspan="2">Estado da luz</th>
+    <th colspan="1">Estado do dispositivo</th>
   </tr>
   <tr>
     <td rowspan="4">🟢verde</td>
@@ -326,11 +326,11 @@ O X1 pode ser desenvolvido em uma linha de produtos, na qual novos modelos a ser
     <td>Dispositivo ligando</td>
   </tr>
   <tr>
-    <td>Piscando rápido </td>
-    <td>Funcionando normalmente</td>
+    <td>Piscando rapidamente </td>
+    <td>Funcionamento normal</td>
   </tr>
   <tr>
-    <td>Piscando devagar </td>
+    <td>Piscando lentamente </td>
     <td>Carregando</td>
   </tr>
  <tr>
@@ -340,12 +340,12 @@ O X1 pode ser desenvolvido em uma linha de produtos, na qual novos modelos a ser
   <tr>
     <td>🔴Vermelho</td>
     <td>Piscando</td>
-    <td>Baixa energia</td>
+    <td>Bateria fraca</td>
   </tr>
     <tr>
     <td>⚪️branco</td>
     <td>Constante</td>
-    <td>Modo DFU/Modo Bootloader</td>
+    <td>Modo DFU/modo de bootloader</td>
   </tr>
 </table>
 
@@ -355,13 +355,13 @@ O X1 pode ser desenvolvido em uma linha de produtos, na qual novos modelos a ser
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/HardwareDiagram729.png" alt="pir" width={900} height="auto" /></p>
 
-### Recurso
+### Recursos
 
-[Relatório de Teste da Bateria](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/Battry_Certification.zip)
+[Relatório de teste da bateria](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/Battry_Certification.zip)
 
-[X1_for_Meshtastic_Consumption_Test_and_Battery_Life_Calculation.xlsx](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/X1_for_Meshtastic_Consumption_Test_and_Battery_Life_Calculation.xlsx)
+[Cálculo da duração da bateria.xlsx](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/X1_for_Meshtastic_Consumption_Test_and_Battery_Life_Calculation.xlsx)
 
-## Suporte Técnico e Discussão de Produto
+## Suporte técnico e discussão sobre o produto
 
 <p style={{textAlign: 'center'}}>
   <a href="https://www.facebook.com/groups/1755190828846458" target="_blank">

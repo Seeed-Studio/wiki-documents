@@ -1,0 +1,281 @@
+---
+description: ESP32-S3、タッチスクリーン、オーディオコーデック、microSD スロット、USB ポートが Wio Tracker L2 Pro でのゲーム開発をどのように支えるかを紹介します。コミュニティによる7つのプロジェクトをご覧ください。
+title: SD カードを使ったゲーム開発
+keywords:
+  - Wio Tracker L2 Pro
+  - ゲームファームウェア
+  - WioCraft
+  - MeshPunk
+  - MeshDesk
+  - ESP32-S3
+image: https://files.seeedstudio.com/l2-pro-games/l2-pro-games-gallery.jpg
+slug: /meshtastic_l2_pro_games
+sidebar_position: 0.5
+last_update:
+  date: 11/27/2026
+---
+
+import {useWindowSize} from '@docusaurus/theme-common';
+
+export const games = [
+  {
+    id: 'wiocraft', name: 'WioCraft', group: 'original', devices: ['L2'],
+    type: 'L2 Pro オリジナル · ボクセルサバイバル', version: 'v0.3', badge: 'info',
+    image: 'https://files.seeedstudio.com/l2-pro-games/l2-pro-games-hero.jpg', alt: 'ブロックの世界、タッチジョイスティック、インベントリバーを表示する L2 Pro 上の WioCraft',
+    credit: '写真：zxw19', source: 'https://seeed-projects.github.io/seeed-meshtastic-projects/#projects',
+    description: 'zxw19 によるボクセルゲームで、ブロックの世界を生成し、ESP32-S3 で描画します。タッチスクリーン上で移動と建築の操作を行えます。',
+    links: [
+      ['v0.3 をダウンロード', 'https://github.com/zxw19/WioCraft-L2/releases/tag/v0.3-baseline'],
+      ['ソースリポジトリ', 'https://github.com/zxw19/WioCraft-L2'],
+    ],
+  },
+  {
+    id: 'meshpunk', name: 'MeshPunk', group: 'platform', devices: ['L2'],
+    type: 'ゲームプラットフォーム', version: 'v0.5.0 安定版', badge: 'success',
+    image: 'https://files.seeedstudio.com/l2-pro-games/meshpunk-flappy-bird.jpg', alt: 'タッチ操作のプレイボタンがある Flappy Bird のタイトル画面',
+    credit: 'Flappy Bird デモ', source: 'https://github.com/PhilMo6/meshpunk/blob/v0.5.0/website/site/img/shots/flappy-bird.jpg',
+    description: '共通の入力レイヤーを備えたゲームプラットフォームです。各ゲームで同じ設定済み USB コントローラーを使用でき、App Library から Wi-Fi 経由でゲームやエミュレーターを追加できます。',
+    bundled: 'Snake · Flappy Bird · Scorched Earth',
+    library: 'Doom · PICO-8 カートリッジ · Pyxel ゲーム · Game Boy · NES · SNES · Neo Geo Pocket / Color · Sega 8ビット（Game Gear / Master System / SG-1000） · Genesis / Mega Drive · DOS',
+    links: [
+      ['ファームウェアをダウンロード', 'https://github.com/PhilMo6/meshpunk/releases/tag/v0.5.0'],
+      ['アプリカタログ', 'https://github.com/PhilMo6/meshpunk-apps/blob/main/catalog.toml'],
+    ],
+  },
+  {
+    id: 'quake', name: 'Quake', group: 'classic', devices: ['L2'],
+    type: 'クラシックゲームの移植版 · FPS', version: 'v1.0', badge: 'info',
+    image: 'https://files.seeedstudio.com/l2-pro-games/quake.jpg', alt: 'Quake の石造りの通路を一人称視点で見た画面',
+    credit: 'PC 版のスクリーンショット', source: 'https://store.steampowered.com/app/2310/',
+    description: '変換済みのレベルデータを microSD から読み込み、タッチまたは Bluetooth LE 入力に対応する一人称視点のエンジンです。',
+    links: [['L2 ファームウェアをダウンロード', 'https://github.com/recrof/Quake-ESP32S3/releases/tag/v1.0']],
+  },
+  {
+    id: 'quake-ii', name: 'Quake II', group: 'classic', devices: ['L2'],
+    type: 'クラシックゲームの移植版 · FPS', version: 'v1.0', badge: 'info',
+    image: 'https://files.seeedstudio.com/l2-pro-games/quake-ii.jpg', alt: 'Quake II の金属製の建物内での銃撃戦',
+    credit: 'PC 版のスクリーンショット', source: 'https://store.steampowered.com/app/2320/',
+    description: 'microSD の baseq2 フォルダーから製品版ゲームの PAK アーカイブを読み込む、別の移植版です。',
+    links: [['L2 ファームウェアをダウンロード', 'https://github.com/recrof/Quake2-ESP32S3/releases/tag/v1.0']],
+  },
+  {
+    id: 'meshdesk', name: 'MeshDesk', group: 'preview', devices: ['L2'],
+    type: 'microSD 上のタッチスクリーンアプリ', version: '開発プレビュー版', badge: 'warning',
+    image: 'https://files.seeedstudio.com/l2-pro-games/meshdesk.jpg', alt: '左側にスコア、New、Undo の操作項目がある4×4の 2048 ボード',
+    credit: '2048 アプリのプレビュー', source: 'https://github.com/mtoolstec/MeshDesk/blob/0965e6f8122b6d7d98d91c81a9d5fcf7eaf31ab8/apps/2048/app.js',
+    description: 'microSD からタッチスクリーンアプリを読み込む開発プレビュー版です。2048 アプリは、タッチ操作のボードゲームの小さな例です。プロジェクトガイドではソースからのビルド方法を説明しています。',
+    library: '2048 · Tetris · Dinosaur · Whack-a-Mole · Memory Pairs',
+    links: [
+      ['プロジェクトガイド', 'https://github.com/mtoolstec/MeshDesk'],
+      ['アプリカタログ', 'https://github.com/mtoolstec/MeshDesk/tree/main/apps'],
+    ],
+  },
+  {
+    id: 'duke', name: 'Duke Nukem 3D', group: 'classic', devices: ['L2'],
+    type: 'クラシックゲームの移植版 · FPS', version: 'v1.0', badge: 'info',
+    heroFocus: 'xMaxYMid', image: 'https://files.seeedstudio.com/l2-pro-games/duke-nukem-3d.jpg', alt: 'Duke Nukem 3D の屋内シーンを一人称視点で見た画面',
+    credit: 'PC 版アニバーサリーエディション', source: 'https://store.steampowered.com/app/434050/',
+    description: 'タッチまたは Bluetooth LE ゲームパッドの入力に対応し、初回起動時に効果音と音楽のアセットを変換する移植版です。',
+    links: [['L2 ファームウェアをダウンロード', 'https://github.com/recrof/Duke3D-ESP32S3/releases/tag/v1.0']],
+  },
+  {
+    id: 'cnc', name: 'Command & Conquer', group: 'classic', devices: ['L2'],
+    type: 'クラシックゲームの移植版 · リアルタイムストラテジー', version: 'v1.0', badge: 'info',
+    image: 'https://files.seeedstudio.com/l2-pro-games/command-and-conquer.jpg', alt: 'Tiberian Dawn の砂漠の基地、ミニマップ、建設用サイドバー',
+    credit: 'Tiberian Dawn（PC）', source: 'https://store.steampowered.com/app/2229830/',
+    description: 'タッチ操作でユニットの選択やマップのスクロールを行うリアルタイムストラテジーの移植版です。Tiberian Dawn と Red Alert には、それぞれ専用のファームウェアイメージとゲームデータがあります。',
+    links: [['L2 イメージを選択', 'https://github.com/recrof/CommandConquer-ESP32S3/releases/tag/v1.0']],
+  },
+
+];
+
+export const GameImage = ({game}) => (
+  <figure className="card__image margin--none">
+    <img src={game.image} alt={game.alt} loading="lazy"
+      style={{width:'100%', aspectRatio:'16/10', objectFit:'cover'}} />
+    <figcaption className="margin-horiz--md margin-vert--xs">
+      <small><a href={game.source}>{game.credit}</a></small>
+    </figcaption>
+  </figure>
+);
+
+export const GameDetails = ({game}) => <>
+  <div className="card__body">
+    <p className="margin-bottom--xs"><strong>{game.name}</strong>{' '}
+      <span className={'badge badge--' + game.badge} style={{color:'var(--ifm-color-black)'}}>{game.version}</span>
+    </p>
+    <p><small>{game.type}</small></p>
+    <p>{game.description}</p>
+    {game.bundled && <p><strong>内蔵ゲーム</strong><br/>{game.bundled}</p>}
+    {game.library && <p><strong>{game.bundled ? 'App Library → Games からインストール' : 'microSD 上のゲーム'}</strong><br/>{game.library}</p>}
+  </div>
+  <div className="card__footer">
+    {game.links.map(([label, url], index) => <a key={url} href={url}
+      className={'button button--sm margin-right--sm margin-bottom--xs button--' + (index ? 'secondary' : 'primary')}>{label}</a>)}
+  </div>
+</>;
+
+export const GameCard = ({game}) => ['original', 'platform'].includes(game.group) ? (
+  <article className="card shadow--md margin-bottom--lg">
+    <div className="row">
+      <div className="col col--5"><GameImage game={game}/></div>
+      <div className="col col--7"><GameDetails game={game}/></div>
+    </div>
+  </article>
+) : (
+  <div className="col col--6 margin-bottom--lg">
+    <article className="card shadow--md">
+      <GameImage game={game}/>
+      <GameDetails game={game}/>
+    </article>
+  </div>
+);
+
+export const GameGroup = ({group}) => games.filter(game => game.group === group).map(game => <GameCard key={game.id} game={game}/>);
+
+export const ProjectLink = ({id}) => {
+  const [label, url] = games.find(game => game.id === id).links[0];
+  return <a href={url}>{label}</a>;
+};
+
+export const GameGallery = () => {
+  const compact = useWindowSize({desktopBreakpoint: 740}) === 'mobile';
+  const layout = compact
+    ? {columns: 4, width: 800, stride: 178, panel: 234, height: 124, rise: 75, top: 8, row: 250, label: 22}
+    : {columns: 7, width: 1600, stride: 194, panel: 402, height: 570, rise: 245, top: 42, row: 1000, label: 23};
+  const {columns, width, stride, panel, height, rise, top, row, label} = layout;
+  const rows = Math.ceil(games.length / columns);
+  return <svg role="img" aria-labelledby="game-gallery-title" viewBox={`0 0 ${width} ${rows * row}`}
+    style={{display:'block', width:'100%', marginInline:'auto'}}>
+    <title id="game-gallery-title">コミュニティのゲーム、左から順に：{games.map(game => game.name).join(', ')}</title>
+    <defs>
+      <pattern id="game-scanlines" patternUnits="userSpaceOnUse" width="4" height="4">
+        <path d="M 0 0 H 4" stroke="var(--ifm-color-black)" strokeOpacity=".16" />
+      </pattern>
+    </defs>
+    {games.map((game, index) => {
+      const rowStart = index - index % columns;
+      const count = Math.min(columns, games.length - rowStart);
+      const x = (width - (count - 1) * stride - panel) / 2 + (index % columns) * stride;
+      const y = top + rise + Math.floor(index / columns) * row;
+      const caption = y + height + (compact ? 28 : 58);
+      return <g key={game.id}>
+        <g transform={`matrix(1 ${-rise / panel} 0 1 ${x} ${y})`}>
+          <image href={game.image} width={panel} height={height} preserveAspectRatio={`${game.heroFocus || 'xMidYMid'} slice`} />
+          <rect width={panel} height={height} fill="url(#game-scanlines)" />
+        </g>
+        <path d={`M ${x} ${caption - label * .8} v ${label}`} stroke="currentColor" opacity=".35" strokeWidth="2" />
+        <text x={x + 10} y={caption} fill="currentColor" fontSize={label} fontWeight="500">
+          {game.id === 'cnc' ? 'C&C' : game.name}
+        </text>
+      </g>;
+    })}
+  </svg>;
+};
+
+Wio Tracker L2 Pro には、携帯型ゲームシステムの主要な部品が備わっています。ESP32-S3 はメモリ内でシーンを描画し、タッチスクリーンにピクセルを送信し、microSD からレベルデータを読み込み、内蔵スピーカーから音を再生できます。ボクセルエンジンから USB ゲームパッドに対応したプラットフォームまで、コミュニティのプロジェクトはこれらの部品がどのように連携するかを示しています。
+
+## ハードウェアでゲームを動かす仕組み {#hardware}
+
+| ハードウェア | ゲームでの活用方法 |
+| --- | --- |
+| デュアルコア ESP32-S3、16 MB フラッシュ、8 MB PSRAM | フラッシュにはファームウェアを保存します。外部 RAM は、エンジンがフレームバッファーやキャッシュされたアセットを格納する領域を提供します。WioCraft は 160 × 120 で描画し、各辺を2倍に拡大して 320 × 240 のディスプレイに表示します。これにより、CPU がフレームごとに描画するシーンのピクセル数を4分の1に減らせます。 |
+| 3.2インチ QSPI ディスプレイと GT911 タッチコントローラー | ディスプレイは QSPI 経由で描画済みのピクセルを受け取ります。タッチ座標を使って、3D ゲームの仮想スティックを操作したり、ストラテジーマップ上のユニットを直接選択したりできます。 |
+| microSD スロット | 移植版は必要に応じてカードからレベル、テクスチャ、サウンドを読み込めます。Quake は変換済みの PAK アーカイブを microSD から読み込み、最近使用したデータを PSRAM にキャッシュします。 |
+| ES8311 オーディオコーデックと内蔵スピーカー | エンジンは効果音をサンプルのストリームにミックスします。ESP32-S3 は I²S 経由でサンプルをコーデックに送信し、スピーカーから再生します。 |
+
+移植する場合は、Quake のボード初期化から始めてください。L2 がディスプレイ、タッチコントローラー、オーディオハードウェアをどのように起動するかが示されています。[L2 のハードウェア仕様とピン配置](https://wiki.seeedstudio.com/ja/meshtastic_wio_tracker_l2_intro/) · [Quake の L2 ボードコード](https://github.com/recrof/Quake-ESP32S3/blob/HEAD/QuakeESP32S3/main/esp_board_l2.c) · [WioCraft のソース](https://github.com/zxw19/WioCraft-L2)
+
+## ゲームパッドとマルチプレイヤー接続 {#connectivity}
+
+**USB ゲームパッド。** MeshPunk v0.5.0 では、L2 が USB ホストとして動作し、USB-C を通じて対応コントローラーに電力を供給します。ゲームパッドドライバーがコントローラーの入力を読み取り、MeshPunk がそのボタンをゲーム内の操作に割り当てます。ゲームを追加する開発者は、この割り当てを画面上の操作と併用して、移動やアクションに利用できます。[MeshPunk v0.5.0 L2 リリースノート](https://github.com/PhilMo6/meshpunk/releases/tag/v0.5.0)
+
+**ワイヤレス入力。** ゲームは ESP32-S3 の Bluetooth LE 無線機能を入力に使用し、USB-C ポートを空けておくこともできます。Quake の移植版は BLE キーボード、マウス、ゲームパッドに対応しています。メンテナーは一例として、BLE/Android モードの 8BitDo コントローラーを挙げています。移植用のハードウェアを選ぶ際は、コントローラーの Bluetooth モードを確認してください。[Quake の入力サポート](https://github.com/recrof/Quake-ESP32S3#hardware)
+
+**2 人用 USB 接続。** 有線のゲーム接続では、USB ポートを別の用途に使用します。一方の携帯端末がホスト、もう一方が USB デバイスとして動作します。両端のゲームファームウェアは、次のターンに向けた各プレイヤーの入力など、交換するデータについて一致している必要があります。MeshPunk は、2 台の T-Deck 上で動作する Game Boy エミュレーター向けに、この構成を文書化しています。開発者は L2 同士の実装の参考にできます。2 台の L2 Pro での動作は未検証です。[MeshPunk の Game Boy 接続例](https://github.com/PhilMo6/meshpunk/blob/v0.5.0/README.md)
+
+**ローカル Wi-Fi マルチプレイヤー。** Wi-Fi は、携帯端末間でゲームデータを交換するもう一つの方法です。MeshPunk の Doom アプリでは、2～4 人のプレイヤーが共有 Wi-Fi ネットワークを使用する方法が説明されています。そのドキュメントはデッキについて説明しており、L2 Pro のマルチプレイヤー互換性は未確認です。[Doom のマルチプレイヤーに関する説明](https://github.com/PhilMo6/meshpunk-apps/blob/main/apps/Doom/readme.lua)
+
+## コミュニティプロジェクト {#projects}
+
+<GameGallery/>
+
+WioCraft は L2 Pro 上で動作している様子を掲載しています。その他の画像は、PC のスクリーンショットを含むゲームやアプリのプレビューです。
+
+<nav aria-label="Browse the game collection" className="margin-bottom--md">
+  <a className="button button--secondary button--sm margin-right--sm margin-bottom--xs" href="#original">🧱 注目のオリジナル作品</a>
+  <a className="button button--secondary button--sm margin-right--sm margin-bottom--xs" href="#platform">🎮 ゲームプラットフォーム</a>
+  <a className="button button--secondary button--sm margin-right--sm margin-bottom--xs" href="#classics">🕹️ クラシックゲームの移植版</a>
+  <a className="button button--secondary button--sm margin-right--sm margin-bottom--xs" href="#preview">🧪 開発プレビュー</a>
+  <a className="button button--secondary button--sm margin-bottom--xs" href="#compare">📊 簡易比較</a>
+</nav>
+
+### 注目のオリジナル作品 {#original}
+
+<GameGroup group="original"/>
+
+### ゲームプラットフォーム {#platform}
+
+<GameGroup group="platform"/>
+
+### クラシックゲームの移植版 {#classics}
+
+<div className="row">
+  <GameGroup group="classic"/>
+</div>
+
+### 開発プレビュー {#preview}
+
+<div className="row">
+  <GameGroup group="preview"/>
+  <div className="col col--6 margin-bottom--lg">
+    <article className="card shadow--md">
+      <div className="card__body">
+        <p><strong>L2 Pro のゲームを共有しましょう</strong></p>
+        <p>L2 Pro で動作するゲームを作りましたか？デバイス上で動作している写真、プロジェクトへのリンク、インストール手順を共有してください。</p>
+      </div>
+      <div className="card__footer">
+        <a className="button button--secondary button--sm" href="https://seeed-projects.github.io/seeed-meshtastic-projects/l2.html">プロジェクトを投稿する →</a>
+      </div>
+    </article>
+  </div>
+</div>
+
+## 簡易比較 {#compare}
+
+| ファームウェア | 種類 | バージョン | プレイできる内容 | ダウンロード |
+| --- | --- | --- | --- | --- |
+| WioCraft | オリジナルのボクセルサバイバルゲーム | v0.3 | 探索 · 採掘 · 建築 · クラフト | <ProjectLink id="wiocraft"/> |
+| MeshPunk | ゲームプラットフォーム | v0.5.0 安定版 | 内蔵：Snake · Flappy Bird · Scorched Earth<br/>インストール可能：Doom · PICO-8 · Pyxel · GB / NES / SNES · Neo Geo Pocket / Color · Sega 8-bit · Mega Drive · DOS | <ProjectLink id="meshpunk"/> |
+| Quake | FPS | v1.0 | Quake | <ProjectLink id="quake"/> |
+| Quake II | FPS | v1.0 | Quake II | <ProjectLink id="quake-ii"/> |
+| Duke Nukem 3D | FPS | v1.0 | Duke Nukem 3D | <ProjectLink id="duke"/> |
+| Command & Conquer | リアルタイムストラテジー | v1.0 | Tiberian Dawn · Red Alert | <ProjectLink id="cnc"/> |
+| MeshDesk | タッチスクリーンアプリ | 開発プレビュー | 2048 · Tetris · Dinosaur · Whack-a-Mole · Memory Pairs | <ProjectLink id="meshdesk"/>（ソース） |
+
+## ファームウェアと復旧 {#flash}
+
+上記のリリースリンクからコミュニティのファームウェアにアクセスできます。**Wio Tracker L2** または **L2 Pro** 用のビルドを選び、書き込みアドレスと microSD のレイアウトについては各プロジェクトの手順に従ってください。MeshDesk は PlatformIO のソースビルドを提供しています。MeshPunk v0.5.0 の L2 リリースには、コンピューターからインストールするための完全イメージと、bmorcelli Launcher 用の別個の `-launcher.bin` イメージが含まれています。[MeshPunk のリリースファイル](https://github.com/PhilMo6/meshpunk/releases/tag/v0.5.0)
+
+ゲームファームウェアをインストールすると、現在のファームウェアが置き換えられます。完全消去では設定とキーも削除されるため、保持したい設定と識別情報を先にエクスポートしてください。メッシュでの使用に戻すには、以前使用していたファームウェアのガイドに従ってください。[Meshtastic を復元する](https://wiki.seeedstudio.com/ja/get_started_with_meshtastic_wio_tracker_l2/#ファームウェアを書き込む) · [MeshCore Ripple を復元する](https://wiki.seeedstudio.com/ja/get_started_with_ripple_l2_pro/#ファームウェアを書き込む)
+
+## 技術サポートと製品に関するディスカッション {#support}
+
+<p style={{textAlign: 'center'}}>
+  <a href="https://www.facebook.com/groups/1755190828846458" target="_blank" rel="noopener noreferrer">
+    <img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/BannerQRCode_FBNew.jpg"
+      alt="Join the Seeed Facebook community for technical support and product discussions"
+      style={{width: '90%', maxWidth: '800px', height: 'auto'}} />
+  </a>
+</p>
+
+{/* 公開前チェックリスト（表示ページには表示されません）
+ギャラリーでは、games 配列の順序で 7 枚のカード画像を使用します。各カードのキャプションは出典にリンクしています。
+ゲーム画像とソーシャルプレビューは https://files.seeedstudio.com/l2-pro-games/ でホストされています。
+l2-pro-games-gallery.jpg — 共有用のデスクトップギャラリープレビュー。カード画像が変更されたら再度エクスポートしてください。
+l2-pro-games-hero.jpg — L2 Pro 上で動作する WioCraft。Seeed Project Hub より。
+meshpunk-flappy-bird.jpg — 別のハードウェア上で動作する作者の Flappy Bird デモのトリミング写真。
+quake.jpg、quake-ii.jpg、duke-nukem-3d.jpg、command-and-conquer.jpg — Steam の PC スクリーンショット。Command & Conquer の画像は Tiberian Dawn を示しています。
+meshdesk.jpg — プロジェクトの 2048 アプリのソースからブラウザーで描画したボード。
+残り 6 枚の参考画像は、L2 Pro の写真が用意でき次第、差し替えてください。代替テキスト、キャプション、出典も併せて更新してください。
+*/}

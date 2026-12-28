@@ -1,5 +1,5 @@
 ---
-description: Getting Started with Seeed Studio XIAO ESP32-S3 Series.
+description: "Espressif ESP32-S3R8 dual-core Xtensa LX7 (240 MHz, 8 MB OPI PSRAM, 8/16 MB Flash) Wi-Fi/BLE 5.0 series; Sense adds OV5640 camera, PDM mic, and microSD, Plus adds 9 GPIOs."
 title: Getting Started with Seeed Studio XIAO ESP32-S3 Series
 keywords:
   - esp32s3
@@ -9,10 +9,10 @@ slug: /xiao_esp32s3_getting_started
 sku: 113991114, 113991115, 114010001, 102010634, 102010635, 102010671
 type: gettingstarted
 last_update:
-  date: 11/04/2026
+  date: 11/24/2026
   author: Luki
 createdAt: '2023-03-22'
-updatedAt: '2026-09-11'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
 ---
 import Tabs from '@theme/Tabs';
@@ -58,7 +58,7 @@ Seeed Studio XIAO Series are diminutive development boards, sharing a similar ha
 Seeed Studio XIAO ESP32-S3 Sense integrates camera sensor, digital microphone and SD card supporting. Combining embedded ML computing power and photography capability, this development board can be your great tool to get started with intelligent voice and vision AI.
 
 :::tip
-The **OV2640 camera** has been discontinued, and the subsequent XIAO ESP32-S3 Sense used the **OV3660 camera** model. Due to the OV3660 being out of stock, the XIAO ESP32-S3 Sense camera is now upgraded to the **OV5640 camera with auto-focus (AF)** — a higher-resolution module that supports automatic focus. The Wiki camera example code applies to the OV2640, OV3660 and OV5640; AF support is integrated into the examples for the OV5640 (the OV3660 and OV2640 have no AF hardware and operate at a fixed focus). During this camera module transition, boards may ship with either the OV5640 or the OV3660 — the Wiki example code has been adapted to support both, so either module works without affecting usage.
+The **OV2640 camera** has been discontinued, and the subsequent XIAO ESP32-S3 Sense used the **OV3660 camera** model. Due to the OV3660 being out of stock, the XIAO ESP32-S3 Sense camera is now upgraded to the **OV5640 camera** — a higher-resolution module. The OV5640 shipped with the Sense expansion board is a **fixed-focus** version; only the **standalone long OV5640 module (sold separately, with heat sink)** supports auto-focus (AF). During this camera module transition, boards may ship with either the OV5640 or the OV3660 — the Wiki example code has been adapted to support both, so either module works without affecting usage.
 :::
 
 ### Specification
@@ -80,7 +80,7 @@ The **OV2640 camera** has been discontinued, and the subsequent XIAO ESP32-S3 Se
   <tr>
     <th>Built-in Sensors</th>
     <td>/</td>
-    <td>1x OV5640 camera sensor (with Auto-Focus)<br/>1x Digital Microphone</td>
+    <td>1x OV5640 camera sensor (fixed-focus)<br/>1x Digital Microphone</td>
     <td>/</td>
   </tr>
   <tr>
@@ -153,7 +153,7 @@ The **OV2640 camera** has been discontinued, and the subsequent XIAO ESP32-S3 Se
 ### Features
 
 - **Powerful MCU Board**: Incorporate the ESP32S3 32-bit, dual-core, Xtensa processor chip operating up to 240 MHz, mounted multiple development ports, Arduino / MicroPython supported
-- **Advanced Functionality** (for Sense): Detachable **OV5640 camera sensor with auto-focus for 2592x1944** resolution (also compatible with the OV3660 camera sensor for 2048x1536 and the OV2640 camera sensor for 1600x1200), integrating additional digital microphone
+- **Advanced Functionality** (for Sense): Detachable **OV5640 camera sensor (fixed-focus) for 2592x1944** resolution (also compatible with the OV3660 camera sensor for 2048x1536 and the OV2640 camera sensor for 1600x1200), integrating additional digital microphone
 - **Elaborate Power Design**: Lithium battery charge management capability, offer 4 power consumption model which allows for deep sleep mode with power consumption as low as 14μA
 - **Great Memory for more Possibilities**: Offer 8MB PSRAM and 8MB FLASH (16MB in **Plus** version), supporting SD card slot for external 32GB FAT memory (only for XIAO ESP32-S3)
 - **Outstanding RF performance**: Support 2.4GHz Wi-Fi and BLE dual wireless communication, support 100m+ remote communication when connected with U.FL antenna
@@ -162,7 +162,7 @@ The **OV2640 camera** has been discontinued, and the subsequent XIAO ESP32-S3 Se
 <table align="center">
  <tr>
      <th>Item</th>
-     <th style={{width:300, height:'auto'}}>OV5640 Camera (with AF)</th>
+     <th style={{width:300, height:'auto'}}>OV5640 Camera</th>
         <th style={{width:300, height:'auto'}}>OV3660 Camera</th>
         <th style={{width:300, height:'auto'}}>OV2640 Camera</th>
  </tr>
@@ -192,6 +192,10 @@ Before everything starts, it is quite essential to have some basic parameters of
 
 <Tabs>
 <TabItem value="ESP32S3" label="XIAO ESP32-S3" default>
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=s3" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 ### XIAO ESP32-S3 Front
 
@@ -233,6 +237,10 @@ Before everything starts, it is quite essential to have some basic parameters of
 
 </TabItem>
 <TabItem value="ESP32S3Sense" label="XIAO ESP32-S3 Sense">
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=s3sense" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 ### XIAO ESP32-S3 Sense Front
 
@@ -299,6 +307,10 @@ Before everything starts, it is quite essential to have some basic parameters of
 
 </TabItem>
 <TabItem value="ESP32S3Plus" label="XIAO ESP32-S3 Plus">
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=s3plus" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 ### XIAO ESP32-S3 Plus Front
 
@@ -434,7 +446,7 @@ Remove the antenna is also the case, do not use brute force to pull the antenna 
 
 #### Installation of expansion boards (for Sense)
 
-If you are shopping for the XIAO ESP32-S3 Sense, then you should also include an expansion board. This expansion board has a 2592x1944 OV5640 camera sensor with auto-focus (also available with 2048x1536 OV3660 / 1600x1200 OV2640 camera sensor), Onboard SD Card Slot and digital microphone.
+If you are shopping for the XIAO ESP32-S3 Sense, then you should also include an expansion board. This expansion board has a 2592x1944 OV5640 camera sensor (fixed-focus; also available with 2048x1536 OV3660 / 1600x1200 OV2640 camera sensor), Onboard SD Card Slot and digital microphone.
 
 By installing the expansion board with XIAO ESP32-S3 Sense, you can use the functions on the expansion board.
 
@@ -442,7 +454,7 @@ Installing the expansion board is very simple, you just need to align the connec
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/61.gif" style={{width:500, height:'auto'}}/></div>
 
-We now have a new fully XIAO ESP32-S3 Sense-compatible powerful camera, the OV5640, on our shelves, and if you purchase it, you can replace the camera to use it.
+We now have a fully XIAO ESP32-S3 Sense-compatible powerful camera, the OV5640, on our shelves — the **auto-focus (AF) version with a heat sink**. If you purchase it, you can replace the camera to use it.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/ov5640.gif" style={{width:500, height:'auto'}}/></div>
 
@@ -595,11 +607,7 @@ Navigate to **Tools > Board > Boards Manager...**, type the keyword **esp32** in
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/9.png" style={{width:1000, height:'auto'}}/></div>
 
-:::caution
-The on-board package for XIAO ESP32-S3 requires version **2.0.8** and above to be available.
-:::
-
-- **Step 4.** Select your board and port.
+- **Step 4.** Select your board as shown below, then select its port.
 
 On top of the Arduino IDE, you can select the port directly. This is likely to be COM3 or higher (**COM1** and **COM2** are usually reserved for hardware serial ports).
 
@@ -625,11 +633,7 @@ Navigate to **Tools > Board > Boards Manager...**, type the keyword **esp32** in
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/9.png" style={{width:1000, height:'auto'}}/></div>
 
-:::caution
-The on-board package for XIAO ESP32-S3 requires version **2.0.8** and above to be available.
-:::
-
-- **Step 4.** Select your board and port.
+- **Step 4.** Select your board as shown below, then select its port.
 
 At the top of the Arduino IDE you can directly select the port. This will probably be the one with "usbmodem" or "usbserial" in the name. If you're unsure, unplug and plug again to see which port is missing.
 
@@ -677,14 +681,14 @@ After you have downloaded the above zip, please unzip it and you will see two fi
 <Tabs>
 <TabItem value="(Sense)" label="for XIAO ESP32-S3 (Sense)" default>
 
-Also, search for **xiao** in the development board on the left. select **XIAO_ESP32S3**.
+In **Tools > Board > esp32**, select `XIAO_ESP32S3` for the XIAO ESP32-S3 or Sense. This entry is available in **esp32 by Espressif Systems** version **2.0.8** or later.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/10.png" style={{width:600, height:'auto'}}/></div>
 
 </TabItem>
 <TabItem value="Plus" label="for XIAO ESP32-S3 Plus" default>
 
-It will be released soon; keep tuned for future updates.
+In **Tools > Board > esp32**, select `XIAO_ESP32S3_PLUS`. This entry is available in **esp32 by Espressif Systems** version **3.1.2** or later.
 
 </TabItem>
 </Tabs>
@@ -721,7 +725,7 @@ By now, I believe you have a good understanding of the features and hardware of 
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/11.png" style={{width:700, height:'auto'}}/></div>
 
-- **Step 3.** Select the board model to **XIAO ESP32-S3**, and select the correct port number to upload the program.
+- **Step 3.** Follow [Software Preparation](#software-preparation) to select your board and port, then upload the sketch.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/12.png" style={{width:1000, height:'auto'}}/></div>
 
@@ -887,6 +891,7 @@ To flash the firmware, simply run the appropriate `.bat` file. If the flashing p
 ### For Seeed Studio XIAO ESP32-S3
 
 **Hardware Design**
+- **📄[Datasheet]** [Seeed Studio XIAO ESP32-S3 Series Datasheet](https://files.seeedstudio.com/wiki/XIAO/Seeed_Studio_XIAO_ESP32-S3_Series_Datasheet-26.11.3.pdf)
 - **📄[Datasheet]** [Espressif ESP32-S3 Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf )
 - **📄[Schematic]** [XIAO ESP32-S3 Schematic](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH_260226.pdf.pdf)
 - **🗃️[PCB Design Files]** 
@@ -907,6 +912,7 @@ To flash the firmware, simply run the appropriate `.bat` file. If the flashing p
 
 <!-- - **[PDF]** [Seeed Studio XIAO Step By Step Course](https://files.seeedstudio.com/wiki/Seeeduino-XIAO/res/Seeeduino-XIAO-in-Action-Minitype&Wearable-Projects-Step-by-Step.pdf) -->
 **Hardware Design**
+- **📄[Datasheet]** [Seeed Studio XIAO ESP32-S3 Series Datasheet](https://files.seeedstudio.com/wiki/XIAO/Seeed_Studio_XIAO_ESP32-S3_Series_Datasheet-26.11.3.pdf)
 - **📄[Datasheet]** [Espressif ESP32-S3 Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf )
 - **📄[Schematic]** [XIAO ESP32-S3 Sense Schematic](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003753_XIAO%20ESP32S3%20Sense_V1.51_SCH_260611.pdf)
 - **📄[Schematic]** [XIAO ESP32-S3 ExpBoard Schematic](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Exp_Board_v1.2_SCH_PDF_260810.pdf)
@@ -930,6 +936,7 @@ To flash the firmware, simply run the appropriate `.bat` file. If the flashing p
 ### For Seeed Studio XIAO ESP32-S3 Plus
 
 **Hardware Design**
+- **📄[Datasheet]** [Seeed Studio XIAO ESP32-S3 Series Datasheet](https://files.seeedstudio.com/wiki/XIAO/Seeed_Studio_XIAO_ESP32-S3_Series_Datasheet-26.11.3.pdf)
 - **📄[Datasheet]** [Espressif ESP32-S3 Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf )
 - **📄[Schematic]** [XIAO ESP32-S3 Plus Schematic](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Plus_V1.1_SCH_260115.pdf )
 - **🗃️[PCB Design Files]** 

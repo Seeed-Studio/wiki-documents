@@ -21,6 +21,7 @@ createdAt: '2026-10-19'
 updatedAt: '2026-10-19'
 url: https://wiki.seeedstudio.com/cn/robotics/soarm_physical_ai_course_chapter_3/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 
@@ -76,7 +77,7 @@ import '/src/css/rebot-wiki-style.css';
 
 | 硬件 | 购买 | 数量 | 说明 |
 | :--- | :--- | :---: | :--- |
-| SO-ARM101 套件（主臂 + 从臂 + 2个摄像头及支架） | [淘宝](https://detail.tmall.com/item.htm?id=877820346195&mi_id=0000OU1g76NMAq5LGIUiPORgyMk3E8XbnysI4JwJCeVC1ow&skuId=6312174298846&spm=a1z10.1-b-s.w4004-26191638149.2.4789262ePdEW84) | 1 |  |
+| SO-ARM101 套件（主臂 + 从臂 + 2个摄像头及支架） | <ArmPurchaseButtons compact product="SO-ARM101" tmallUrl="https://detail.tmall.com/item.htm?id=877820346195&amp;mi_id=0000OU1g76NMAq5LGIUiPORgyMk3E8XbnysI4JwJCeVC1ow&amp;skuId=6312174298846&amp;spm=a1z10.1-b-s.w4004-26191638149.2.4789262ePdEW84" /> | 1 |  |
 
 ---
 
@@ -87,7 +88,7 @@ import '/src/css/rebot-wiki-style.css';
 | 硬件 | 购买 | 数量 | 说明 |
 | :--- | :--- | :---: | :--- |
 | 台式机或笔记本 | - | 1 | 原生 Ubuntu 22.04、CUDA 12+、Python 3.12、Torch 2.6+；训练建议 12GB 显存以上的 NVIDIA GPU（如 RTX 4080）与 16GB 以上内存 | 全部章节 |
-| SO-ARM101 套件（主臂 + 从臂 + 2个摄像头及支架） | [淘宝](https://detail.tmall.com/item.htm?id=877820346195&mi_id=0000OU1g76NMAq5LGIUiPORgyMk3E8XbnysI4JwJCeVC1ow&skuId=6312174298846&spm=a1z10.1-b-s.w4004-26191638149.2.4789262ePdEW84) | 1 |  |
+| SO-ARM101 套件（主臂 + 从臂 + 2个摄像头及支架） | <ArmPurchaseButtons compact product="SO-ARM101" tmallUrl="https://detail.tmall.com/item.htm?id=877820346195&amp;mi_id=0000OU1g76NMAq5LGIUiPORgyMk3E8XbnysI4JwJCeVC1ow&amp;skuId=6312174298846&amp;spm=a1z10.1-b-s.w4004-26191638149.2.4789262ePdEW84" /> | 1 |  |
 | 鼠标垫 / 桌垫 | - | 1 | 保护并稳定工作面，让物体摆放可复现 |
 
 ---
@@ -99,7 +100,7 @@ import '/src/css/rebot-wiki-style.css';
 | 硬件 | 购买 | 数量 | 说明 |
 | :--- | :--- | :---: | :--- |
 | 台式机或笔记本 | - | 1 | 原生 Ubuntu 22.04、CUDA 12+、Python 3.12、Torch 2.6+；训练建议 12GB 显存以上的 NVIDIA GPU（如 RTX 4080）与 16GB 以上内存 | 全部章节 |
-| SO-ARM101 套件（主臂 + 从臂 + 2个摄像头及支架） | [淘宝](https://detail.tmall.com/item.htm?id=877820346195&mi_id=0000OU1g76NMAq5LGIUiPORgyMk3E8XbnysI4JwJCeVC1ow&skuId=6312174298846&spm=a1z10.1-b-s.w4004-26191638149.2.4789262ePdEW84) | 1 |  |
+| SO-ARM101 套件（主臂 + 从臂 + 2个摄像头及支架） | <ArmPurchaseButtons compact product="SO-ARM101" tmallUrl="https://detail.tmall.com/item.htm?id=877820346195&amp;mi_id=0000OU1g76NMAq5LGIUiPORgyMk3E8XbnysI4JwJCeVC1ow&amp;skuId=6312174298846&amp;spm=a1z10.1-b-s.w4004-26191638149.2.4789262ePdEW84" /> | 1 |  |
 | 训练 GPU（或云端） | - | 1 | GR00T 微调约需 25GB 显存（Ampere 及以上架构，如 RTX 4090 / A6000）；不支持 V100。替代方案：NVIDIA Brev 云端，或第 22 章的无代码路径 |
 |  或者 NVIDIA Jetson AGX Thor（可选，边缘推理） | [天猫](https://detail.tmall.com/item.htm?id=957845742837) | 1 | 在边缘端运行微调后的 GR00T N1.5 推理服务 |
 

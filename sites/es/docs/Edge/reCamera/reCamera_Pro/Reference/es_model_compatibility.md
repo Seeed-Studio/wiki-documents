@@ -1,23 +1,23 @@
 ---
-description: Qué formatos de modelo, frameworks, algoritmos y campos de salida admite reCamera Pro - un resumen de compatibilidad para desplegar tus propios modelos.
+description: "Qué formatos de modelo, frameworks, algoritmos y campos de salida admite reCamera Pro: un resumen de compatibilidad para desplegar tus propios modelos."
 title: Compatibilidad de modelos y formatos de salida
 keywords:
   - reCamera
   - reCamera Pro
   - RKNN
   - RV1126B
-  - model compatibility
-  - inference output
+  - compatibilidad de modelos
+  - salida de inferencia
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_model_compatibility
 sku: 10003420
 sidebar_position: 4
 last_update:
-  date: 09/21/2026
-  author: MOSS
+  date: '2026-12-22'
+  author: yylin
 url: https://wiki.seeedstudio.com/es/recamera_pro_model_compatibility/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # Compatibilidad de modelos y formatos de salida
@@ -103,7 +103,7 @@ Las grabaciones también pueden activarse directamente mediante los resultados d
 
 ## Inferencia nativa (C/C++)
 
-Para aplicaciones personalizadas fuera de la interfaz web, los modelos se cargan a través del RKNN Runtime C API. Configuración de la compilación cruzada y una aplicación mínima: [Configuración del SDK](/es/recamera_pro_sdk_setup/), [Desarrollo nativo](/es/recamera_pro_media_dev/). Un flujo de trabajo asistido por agente de IA con una plantilla en C++: [Desarrollar con agentes de programación de IA](/es/recamera_pro_development_cpp_skill/).
+Para aplicaciones personalizadas fuera de la interfaz web, los modelos se cargan a través del RKNN Runtime C API. Configuración de la compilación cruzada y una aplicación mínima: [Configuración del SDK](/es/recamera_pro_sdk_setup/), [Desarrollo nativo](/es/recamera_pro_media_dev/). Un flujo de trabajo asistido por agente de IA: [Usar la Skill (Python SDK)](/es/recamera_pro_python_sdk_skill/).
 
 ## Modelos de sonido
 

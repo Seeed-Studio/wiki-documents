@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Nano
+description: "USB Type-C、オンボードの Grove I2C コネクタ1基、5 V ロジックを備えた、コンパクトな ATmega328P ボード（Arduino Nano ピン配置）の Seeeduino Nano。"
 title: Seeeduino Nano
 keywords:
   - Seeeduino
@@ -7,9 +7,9 @@ image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Seeeduino-Nano
 sku: 102010268
 last_update:
-  date: 05/15/2025
+  date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-05-27'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Seeeduino-Nano/
 ---

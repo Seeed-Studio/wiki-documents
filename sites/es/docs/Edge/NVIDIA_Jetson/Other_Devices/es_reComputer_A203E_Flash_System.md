@@ -2,7 +2,7 @@
 description: Flashear Jetpack en A203E Mini PC
 title: A203E Mini PC
 tags:
-  - Mini PC Jetpack Flash
+  - Flasheo de JetPack en Mini PC
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_A203E_Flash_System
 last_update:

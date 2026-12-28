@@ -1,5 +1,5 @@
 ---
-description: Seeeduino 入门指南
+description: "Seeeduino ATmega328P 和 SAMD21 开发板的 Arduino IDE 快速配置、USB 驱动安装及 Blink 示例程序教程。"
 title: Seeeduino 入门指南
 keywords:
   - Seeeduino_Series
@@ -8,8 +8,8 @@ slug: /Getting_Started_with_Seeeduino
 last_update:
   date: 1/12/2022
   author: hushuxu
-createdAt: '2025-08-07'
-updatedAt: '2025-08-07'
+createdAt: '2023-01-30'
+updatedAt: '2023-05-26'
 url: https://wiki.seeedstudio.com/cn/Getting_Started_with_Seeeduino/
 ---
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/Getting_Started_with_Seeeduino/img/Hello_world.jpg" alt="pir" width={600} height="auto" /></p>

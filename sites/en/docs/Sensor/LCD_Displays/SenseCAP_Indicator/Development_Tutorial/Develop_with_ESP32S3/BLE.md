@@ -1,5 +1,5 @@
 ---
-description: BLE
+description: "Build Bluetooth Low Energy (BLE) GATT server and advertising applications in ESP-IDF on the SenseCAP Indicator ESP32-S3 MCU."
 title: BLE
 keywords:
   - SenseCAP Indicator ESP32 Development Tutorial

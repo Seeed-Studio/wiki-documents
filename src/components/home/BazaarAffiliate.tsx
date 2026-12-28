@@ -2,23 +2,21 @@ import React, { useState } from 'react';
 import clsx from 'clsx';
 import css from './form.module.scss';
 import contributorBanner from '../../../assets/index/contributor_banner.png';
-import rangerBanner from '../../../assets/index/ranger_banner.png';
 import affiliateBanner from '../../../assets/index/bazaar_affiliate_banner.png';
 import { detectLocaleFromPath, localizeHref } from '../../pages/home/lib/locale';
 
 const imageMap: Record<string, string> = {
   'contributor_banner.png': contributorBanner,
-  'ranger_banner.png': rangerBanner,
   'bazaar_affiliate_banner.png': affiliateBanner,
 };
 
-// 主标题与三个 Tab 文案（按各语言习惯微调）
+// 主标题与 Tab 文案（按各语言习惯微调）
 const I18N_HEADER_TABS = {
-  en: { header: 'Get Involved', tabs: { contributor: 'Contributors', ranger: 'Rangers', affiliate: 'Creator & Affiliate' } },
-  cn: { header: '加入我们',       tabs: { contributor: '贡献者',          ranger: '社区大使',                 affiliate: '创作者与推广' } },
-  ja: { header: '参加しよう',     tabs: { contributor: 'コントリビューター', ranger: 'コミュニティアンバサダー',   affiliate: 'クリエイター＆アフィリエイト' } },
-  es: { header: 'Participa',      tabs: { contributor: 'Colaboradores',    ranger: 'Embajador/a de la comunidad', affiliate: 'Creadores y afiliados' } },
-  'pt-br': { header: 'Participe', tabs: { contributor: 'Contribuidores', ranger: 'Embaixadores da comunidade', affiliate: 'Criadores e afiliados' } },
+  en: { header: 'Get Involved', tabs: { contributor: 'Contributors', affiliate: 'Creator & Affiliate' } },
+  cn: { header: '加入我们',       tabs: { contributor: '贡献者',          affiliate: '创作者与推广' } },
+  ja: { header: '参加しよう',     tabs: { contributor: 'コントリビューター', affiliate: 'クリエイター＆アフィリエイト' } },
+  es: { header: 'Participa',      tabs: { contributor: 'Colaboradores',    affiliate: 'Creadores y afiliados' } },
+  'pt-br': { header: 'Participe', tabs: { contributor: 'Contribuidores', affiliate: 'Criadores e afiliados' } },
 } as const;
 
 // 统一主题色
@@ -38,23 +36,6 @@ const programsData = [
       { text: 'Learn More', link: 'https://wiki.seeedstudio.com/contributors/', primary: true },
     ],
     image: 'contributor_banner.png',
-  },
-  {
-    id: 'ranger',
-    title: 'Become a Seeed Ranger',
-    subtitle: 'Join our exclusive developer community!',
-    description: `The Seeed Studio Ranger Program gathers skilled developers who provide expertise, build communities, and drive innovation.
-
-Join us to foster global connections, strengthen local partnerships, and gain insights from community feedback.
-
-Enjoy flexible recruitment and opportunities to explore diverse experiences with meaningful rewards.`,
-    contact: 'Interested in becoming a Ranger? Apply here: ',
-    contactEmail: 'https://docs.google.com/forms/d/e/1FAIpQLSdiAWHmRJqgVNTJyJDkzhufc1dygFyhWFyEtUTm-mrgSKaEgg/viewform',
-    contactLinkText: 'Ranger Application Form',
-    buttons: [
-      { text: 'Explore Ranger Program', link: 'https://www.seeedstudio.com/ranger-program/', primary: true },
-    ],
-    image: 'ranger_banner.png',
   },
   {
     id: 'affiliate',
@@ -84,18 +65,6 @@ const COPY = {
       contactLinkText: 'GitHub 任务看板',
       buttons: [{ text: '了解更多' }],
     },
-    ranger: {
-      title: '成为 Seeed 社区大使',
-      subtitle: '加入我们的开发者核心社区！',
-      description: `Seeed 社区大使计划汇聚经验丰富的开发者，共同提供技术见解、建设社区并推动创新。
-
-加入我们，建立全球连接、加强本地合作，并通过社区反馈获得一线洞察。
-
-灵活的招募机制，丰富的体验机会，以及具有价值的回馈等着你。`,
-      contact: '想成为社区大使吗？可以在此申请：',
-      contactLinkText: 'Ranger 申请表',
-      buttons: [{ text: '了解更多' }],
-    },
     affiliate: {
       title: '加入创作者与推广计划',
       subtitle: 'Seeed 正在寻找技术内容创作者与社区推广者！',
@@ -114,18 +83,6 @@ const COPY = {
       contact: 'GitHub のタスク一覧：',
       contactLinkText: 'GitHub プロジェクトボード',
       buttons: [{ text: '詳しく見る' }],
-    },
-    ranger: {
-      title: 'Seeed コミュニティアンバサダーになろう',
-      subtitle: '開発者コミュニティに参加！',
-      description: `Seeed コミュニティアンバサダープログラムは、知見共有・コミュニティ形成・イノベーション推進に取り組む熟練の開発者を集めています。
-
-グローバルなつながりを築き、ローカルパートナーシップを強化し、コミュニティからのフィードバックを活かしましょう。
-
-柔軟な募集と多様な体験機会、そして価値あるリワードをご用意しています。`,
-      contact: 'アンバサダーに応募：',
-      contactLinkText: '申請フォーム',
-      buttons: [{ text: 'アンバサダーについて' }],
     },
     affiliate: {
       title: 'クリエイター＆アフィリエイトプログラム',
@@ -146,18 +103,6 @@ const COPY = {
       contactLinkText: 'Tablero del proyecto en GitHub',
       buttons: [{ text: 'Saber más' }],
     },
-    ranger: {
-      title: 'Conviértete en Embajador/a de la comunidad de Seeed',
-      subtitle: 'Únete a nuestra comunidad de desarrolladores',
-      description: `El programa de Embajadores de Seeed reúne a desarrolladores con experiencia para aportar conocimientos, construir comunidad e impulsar la innovación.
-
-Únete para crear conexiones globales, fortalecer alianzas locales y obtener ideas valiosas del feedback de la comunidad.
-
-Reclutamiento flexible, experiencias diversas y recompensas significativas.`,
-      contact: '¿Quieres ser Embajador/a? Solicita aquí: ',
-      contactLinkText: 'Formulario de solicitud',
-      buttons: [{ text: 'Conocer el programa' }],
-    },
     affiliate: {
       title: 'Programa de creadores y afiliados',
       subtitle: 'Buscamos creadores técnicos y promotores de comunidad',
@@ -177,18 +122,6 @@ No lo dudes: empieza a promocionar y gana grandes recompensas.`,
       contactLinkText: 'Quadro de projetos no GitHub',
       buttons: [{ text: 'Saiba mais' }],
     },
-    ranger: {
-      title: 'Torne-se um Seeed Ranger',
-      subtitle: 'Junte-se à nossa comunidade exclusiva de desenvolvedores!',
-      description: `O programa Seeed Studio Ranger reúne desenvolvedores experientes que compartilham conhecimento, constroem comunidades e impulsionam a inovação.
-
-Junte-se a nós para criar conexões globais, fortalecer parcerias locais e obter insights valiosos a partir do feedback da comunidade.
-
-Aproveite um recrutamento flexível e oportunidades para explorar experiências diversas com recompensas significativas.`,
-      contact: 'Tem interesse em se tornar um Ranger? Inscreva-se aqui: ',
-      contactLinkText: 'Formulário de inscrição para Ranger',
-      buttons: [{ text: 'Conheça o programa Ranger' }],
-    },
     affiliate: {
       title: 'Participe do programa de criadores e afiliados',
       subtitle: 'A Seeed está procurando criadores de tecnologia e promotores de comunidade!',
@@ -203,7 +136,7 @@ Não hesite, comece a divulgar e ganhe ótimas recompensas.`,
 
 type LocaleKey = keyof typeof I18N_HEADER_TABS;
 
-// ✅ 英文直连白名单：contributors / ranger 一律不加语言前缀
+// 英文直连：contributors 不加语言前缀
 function isEnglishOnlyWiki(url: string) {
   if (!url) return false;
   try {
@@ -272,7 +205,6 @@ const BazaarAffiliate: React.FC = () => {
               onClick={() => setCurrentIndex(index)}
             >
               {program.id === 'contributor' && I18N_HEADER_TABS[locale].tabs.contributor}
-              {program.id === 'ranger' && I18N_HEADER_TABS[locale].tabs.ranger}
               {program.id === 'affiliate' && I18N_HEADER_TABS[locale].tabs.affiliate}
             </button>
           ))}

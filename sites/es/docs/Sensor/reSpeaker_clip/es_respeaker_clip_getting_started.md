@@ -470,8 +470,9 @@ El SDK de aplicaciones se puede utilizar para la integración de apps móviles o
 
 | Plataforma | Lenguaje | Estado |
 | --- | --- | --- |
-| iOS | Swift | Próximamente |
-| Android | Kotlin | Próximamente |
+| iOS | Swift | [Disponible](https://github.com/Seeed-Studio/reSpeaker_Clip/tree/main/mobile/sdk/ios) |
+| Android | Kotlin | [Disponible](https://github.com/Seeed-Studio/reSpeaker_Clip/tree/main/mobile/sdk/android) |
+| Flutter (iOS / Android) | Dart | [Disponible](/es/respeaker_clip_sensecraft_voice_sdk) |
 | Escritorio / Servidor | Python | [Disponible](/es/respeaker_clip_basic_sdk_guide) |
 
 ## Aplicaciones

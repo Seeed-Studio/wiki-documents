@@ -2,9 +2,9 @@
 description: Few-shot Object Detection - YOLOv5とroboflowを使用したNVIDIA Jetson上でのデータラベル、AIモデル訓練、AIモデルデプロイ
 title: YOLOv5とroboflowを始める
 tags:
-  - Data Label
-  - AI model train
-  - AI model deploy
+  - データラベリング
+  - AIモデルのトレーニング
+  - AIモデルのデプロイ
   - Roboflow
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /YOLOv5-Object-Detection-Jetson

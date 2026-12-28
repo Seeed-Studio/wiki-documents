@@ -14,10 +14,10 @@ sku: 10003420
 sidebar_position: 11
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/recamera_pro_http_uart/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # Send Detection Results over HTTP or UART

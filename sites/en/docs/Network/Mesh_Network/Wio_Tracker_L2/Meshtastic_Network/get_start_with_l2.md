@@ -5,13 +5,13 @@ keywords:
   - Meshtastic
 image: https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/L2First.png
 slug: /get_started_with_meshtastic_wio_tracker_l2
-sku: 114993648,114993649,114993653,114993654
+sku: 100029766
 sidebar_position: 1
 last_update:
-  date: 3/13/2026
-  author: Michelle Huang
+  date: 11/26/2026
+  author: Advent Jiang
 createdAt: '2025-06-17'
-updatedAt: '2026-09-24'
+updatedAt: '2026-12-09'
 url: https://wiki.seeedstudio.com/get_started_with_meshtastic_wio_tracker_l2/
 ---
 
@@ -33,7 +33,7 @@ When the device is in the states below, please don't manually reboot or turn off
 
 Visit [Meshtastic Web Flasher](https://flasher.meshtastic.org/).
 
-Select the target device to `Seeed Wio Tracker L2` and choose the latest firmware, then click `Flash`.
+For Wio tracker `Wio Tracker L2 Pro` and `Wio Tracker L2` firmware flashing, select the target device to `Seeed Wio Tracker L2` and choose the latest firmware, then click `Flash`.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/Flash.png" alt="pir" width={800} height="auto" /></p>
 
@@ -41,7 +41,9 @@ Switch on the device, click `Enter DFU Mode`, there will be a serial port named 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/StartFlash.png" alt="pir" width={800} height="auto" /></p>
 
-And then click "Flash". Don't forget to tick "Full Erase and Install" if you want to cover previous firmware.
+Click **Flash** to begin. Selecting **Full Erase and Install** also clears the settings and channels saved on the device.
+
+If an update fails and the L2 stops responding, follow the [USB recovery steps](#screen-stays-black-after-flashing-the-firmware).
 
 ## Get Started
 
@@ -78,7 +80,13 @@ If you just click the Bluetooth icon, you will enter Bluetooth mode. If so, long
 
 ### Phone Connection
 
-**Step1. Get in Bluetooth Connection Mode**
+**Step1. Find Node ID**
+
+Find MAC address on device sticker. The Node ID is based on the last four digits of the MAC address. The last digit should `-2`. For example, if the device is 29CA, then the real node if should be 29c8.
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/MACAddress.png" alt="pir" width={300} height="auto" /></p>
+
+**Step2. Get in Bluetooth Connection Mode**
 
 <Tabs>
 
@@ -89,6 +97,7 @@ Go to `Setting` page, click `Reboot/Shutdown`, then click the `Bluetooth icon`.
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/BluetoothModeMUI.png" alt="pir" width={800} height="auto" /></p>
 
 :::tip
+
 While using MUI, please first switch to Bluetooth Pairing mode before pairing with your ohone. Or else your phone can not recognize your device.
 :::
 
@@ -364,6 +373,10 @@ You can add sensor to the device via the grove interface. The following sensors 
 </TabItem>
 </Tabs>
 
+For example, when a Grove BME280 environmental sensor (temperature, humidity and barometer) is plugged into the Grove interface, the readings can be displayed directly on the device's touchscreen:
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/BME280.png" alt="BME280 display effect" width={600} height="auto" /></p>
+
 ### Other Function
 
 <Tabs>
@@ -548,6 +561,26 @@ Wifi is disabled when the wifi ip is empty and the wifi icon is grey. Wifi is en
 
 You need to perform a flash erase, and the re-flash the latest firmware.
 
+### Screen stays black after flashing the firmware
+
+If the flasher has finished or reported an error and the screen stays black, press **RST** once (on the right side, below the microSD slot). If Meshtastic starts, recovery is complete.
+
+If the L2 still does not start, use USB download mode to reinstall the firmware.
+
+1. Slide the power switch to **OFF**. Connect the L2 directly to your computer with a USB-C data cable.
+2. Press and hold **U/B** (the button just below the power switch). Keep it held as you slide the switch to **ON**. Wait about two seconds, then release **U/B**.
+
+   <p style={{textAlign: 'center'}}>
+     <a href="https://files.seeedstudio.com/l2-pro-games/L2_USB_Recovery.gif">
+       <img src="https://files.seeedstudio.com/l2-pro-games/L2_USB_Recovery.gif" alt="Holding the U/B button while sliding the Wio Tracker L2 power switch to ON, then releasing U/B." width={270} height={480} loading="lazy" />
+     </a>
+   </p>
+
+3. The screen stays black in download mode. Open the [Meshtastic Web Flasher](https://flasher.meshtastic.org/) in desktop Chrome or Edge, select **Seeed Wio Tracker L2**, choose the firmware version, and click **Flash**. Select the L2's USB serial port when prompted. If no port appears, try another USB data cable or USB port and repeat steps 1 and 2.
+4. Keep the USB cable connected until the flasher reports that installation is complete. With **U/B** released, press **RST** once to start Meshtastic.
+
+If the L2 still shows a black screen after a successful flash, try the L2 factory firmware or Meshtastic `2.8.2 beta` first, then flash the version you need.
+
 ### Factory Reset
 
 If you want to restore to the default settings, you can do the factory reset. There are two methods for you to do the factory reset.
@@ -629,10 +662,60 @@ After the key regeneration, other device needs to reconnect with the node. So it
 
       To achieve the best signal effect, please use the device in an open, unobstructed area with minimal interference for use.
 
+### Why do messages get through in only one direction?
 
-<JetsonLeadQuote
-  buttonText="Request Quote of Customization"
-  imageSrc="https://files.seeedstudio.com/wiki/JetsonLeadQuote-Component/Seeed_Studio_XIAO.jpg"
-  imageAlt="Request Quote for XIAO"
-  triggerValue={typeof window !== 'undefined' ? window.location.href : ''}
-/>
+If you regularly receive messages from another node but your replies rarely reach it, you may have an **asymmetric link**. For example, a high-power node may reach you even when your reply is too weak for it to pick up. Interference near that node can also mask your reply. One missed message alone does not indicate a hardware fault.
+
+1. Check that both radios use the same region, modem preset and frequency slot. For a channel test, match the channel name and key.
+2. In an open area at short range, take turns sending a few numbered messages on that channel. Check which numbers actually arrived at each end. A broadcast acknowledgment may just mean another node relayed the message.
+3. Repeat at the original distance. If only one direction becomes unreliable, raise the antennas or move the receiving node away from nearby transmitters and try again.
+
+### Battery Mapping
+
+```bash
+#define OCV_ARRAY 4180, 4040, 3864, 3800, 3745, 3710, 3687, 3663, 3623, 3482, 3300 
+```
+
+### Why is my position offset on other nodes?
+
+This is expected behavior, not a GPS or hardware fault. Each channel has a **Position precision** setting, defaulting to **13 bits**. That rounds every position you broadcast to a ~±2.9 km grid (a privacy default for shared channels), while your own device shows its full-precision fix over Bluetooth — so your own position looks accurate but other nodes see an offset.
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-off.png" alt="Precise location off, slider at ±2.9 km" width={300} height="auto" /></p>
+
+To send full precision, enable it on **every** device:
+
+1. Open **Channels** in the Meshtastic app and tap your channel.
+2. Turn on **Precise location** (sets precision to 32 = full).
+3. Repeat on each device — the setting takes effect on the sender.
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-on.jpg" alt="Precise location on (full precision)" width={300} height="auto" /></p>
+
+CLI alternative: `meshtastic --ch-set module_settings.position_precision 32 --ch-index 0`
+
+**Note (firmware 2.8+):** public channels (no key, default key, or single-byte key) are limited to 15 bits (~729 m). Use a **private channel with a random key** for full precision.
+
+## Resource
+
+- [Power Consumption Calcultion](https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/wio-tracker-l2%20power%20consumption%20.xlsx)
+
+## Tech Support & Product Discussion
+
+<p style={{textAlign: 'center'}}>
+  <a href="https://www.facebook.com/groups/1755190828846458" target="_blank">
+    <img 
+      src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/BannerQRCode_FBNew.jpg" 
+      border="0" 
+      style={{width: '90%', maxWidth: '800px', height: 'auto'}} 
+    />
+  </a>
+</p>
+
+<div class="button_tech_support_container">
+<a href="https://forum.seeedstudio.com/" class="button_forum"></a>
+<a href="https://www.seeedstudio.com/contacts" class="button_email"></a>
+</div>
+
+<div class="button_tech_support_container">
+<a href="https://discord.gg/eWkprNDMU7" class="button_discord"></a>
+<a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" class="button_discussion"></a>
+</div>

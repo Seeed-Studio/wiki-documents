@@ -19,7 +19,7 @@ tags:
   - SenseCraft Data Platform
   - SenseCraft App
   - AI
-  - Cloud
+  - Nube
   - LLM
 last_update:
   date: 06/06/2025

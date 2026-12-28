@@ -16,9 +16,16 @@ last_update:
   date: 07/15/2026
   author: Dayu
 createdAt: '2026-07-14'
-updatedAt: '2026-07-15'
+updatedAt: '2026-11-09'
 url: https://wiki.seeedstudio.com/jetpack72_ax210_ax200_wifi_setup_guide_bk/
 ---
+
+import Head from '@docusaurus/Head';
+
+<Head>
+  <meta name="robots" content="noindex, follow" />
+</Head>
+
 
 # JetPack 7.2 Wireless Module Setup Guide
 

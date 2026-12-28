@@ -1,15 +1,15 @@
 ---
-description: FreeRTOS con Wio Terminal
+description: "Ejecuta hilos y colas multitarea de FreeRTOS en sketches de Arduino en el Wio Terminal con ATSAMD51."
 title: FreeRTOS con Wio Terminal
 keywords:
-  - Sorftware
+  - Software
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Software-FreeRTOS
 last_update:
   date: 1/16/2023
   author: jianjing Huang
 createdAt: '2023-01-16'
-updatedAt: '2025-09-03'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/es/Software-FreeRTOS/
 ---
 

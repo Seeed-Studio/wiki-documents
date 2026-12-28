@@ -449,10 +449,10 @@ export const productOptions: ProductOption[] = [
   {
     value: 'j601robotics',
     label: 'reComputer Robotics J601',
-    l4t: ["39.2.0", "36.4.4 (GMSL✅)"],
+    l4t: ["39.2.0"],
     img: 'https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/thor.jpg',
-    interfaceUsage: createLocalizedWikiUrl('https://wiki.seeedstudio.com/recomputer_jetson_robotics_j601_interfaces_usage/'),
-    flashUrl: createLocalizedWikiUrl('https://wiki.seeedstudio.com/ai_robotics_recomputer_robotics_j601_carrier_board_getting_started/')
+    interfaceUsage: createLocalizedWikiUrl('https://wiki.seeedstudio.com/jetson/recomputer_robotics_j601/hardware_and_interface_usage/'),
+    flashUrl: createLocalizedWikiUrl('https://wiki.seeedstudio.com/jetson/recomputer_robotics_j601/getting_started/')
   }
 ];
 

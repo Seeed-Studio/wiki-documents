@@ -1,22 +1,22 @@
 ---
-description: RKNN モデルファイルを reCamera Pro にアップロードし、検出カテゴリを設定し、後処理パラメータを構成します。
+description: RKNN モデルファイルを reCamera Pro にアップロードし、検出カテゴリと後処理パラメータを設定します。
 title: RKNN モデルのアップロードと設定
 keywords:
   - reCamera
   - reCamera Pro
   - RKNN
-  - model upload
-  - detection categories
+  - モデルのアップロード
+  - 検出カテゴリ
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_rknn_upload
 sku: 10003420
 sidebar_position: 2
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/ja/recamera_pro_rknn_upload/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # RKNN モデルのアップロードと設定

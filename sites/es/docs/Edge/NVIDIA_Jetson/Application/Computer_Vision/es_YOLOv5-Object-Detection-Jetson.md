@@ -2,9 +2,9 @@
 description: Detección de Objetos Few-shot - Etiquetado de Datos, Entrenamiento de Modelo de IA, Despliegue de Modelo de IA con Yolov5 y roboflow en NVIDIA Jetson
 title: Comenzando con Yolov5 y roboflow
 tags:
-  - Data Label
-  - AI model train
-  - AI model deploy
+  - Etiquetado de datos
+  - Entrenamiento de modelos de IA
+  - Despliegue de modelos de IA
   - Roboflow
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /YOLOv5-Object-Detection-Jetson

@@ -1,5 +1,5 @@
 ---
-description: Button
+description: "Handle hardware top-button press, long-press, and sleep/wake callback events in ESP-IDF on the SenseCAP Indicator ESP32-S3 MCU."
 title: Button
 keywords:
   - SenseCAP Indicator ESP32 Development Tutorial

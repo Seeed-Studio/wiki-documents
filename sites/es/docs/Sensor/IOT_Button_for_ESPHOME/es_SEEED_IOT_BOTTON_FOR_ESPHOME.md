@@ -1,6 +1,6 @@
 ---
-description: Conectar el Botón IoT de Seeed Studio a ESPHome
-title: Conectar el Botón IoT de Seeed Studio a ESPHome
+description: "Configura activadores de automatización Wi-Fi mediante pulsación simple, doble pulsación y pulsación prolongada en el Seeed Studio IoT Button con ESP32-C6, ESPHome y Home Assistant."
+title: Conectar Seeed Studio IoT Button a ESPHome
 keywords:
   - ESPHOME
   - IoT Button
@@ -10,8 +10,8 @@ slug: /iot_button_for_esphome
 last_update:
   date: 03/14/2025
   author: qiuyu wei, Citric
-createdAt: '2025-09-03'
-updatedAt: '2025-09-03'
+createdAt: '2024-11-11'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/es/iot_button_for_esphome/
 ---
 

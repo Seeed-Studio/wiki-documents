@@ -1,23 +1,23 @@
 ---
-description: Todas las descargas oficiales de reCamera Pro en un solo lugar - imágenes de firmware, herramientas de flasheo, controladores, toolkits de conversión y recursos de desarrollo.
+description: "Todas las descargas oficiales de reCamera Pro en un solo lugar: imágenes de firmware, herramientas de flasheo, controladores, kits de conversión y recursos de desarrollo."
 title: Descargas y notas de la versión
 keywords:
   - reCamera
   - reCamera Pro
-  - download
+  - descarga
   - firmware
   - Debian 13
-  - release notes
+  - notas de la versión
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_downloads
 sku: 10003420
 sidebar_position: 5
 last_update:
-  date: 09/21/2026
-  author: MOSS
+  date: '2026-12-22'
+  author: Rick
 url: https://wiki.seeedstudio.com/es/recamera_pro_downloads/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # Descargas y notas de la versión
@@ -57,7 +57,7 @@ Regla de alineación de versiones: la versión de Toolkit debe coincidir con el 
 
 | Elemento | Descarga | Guía |
 | --- | --- | --- |
-| reCamera Pro Development Skill (para agentes de programación con IA) | [Seeed-Projects/recamera-pro-development-skill](https://github.com/Seeed-Projects/recamera-pro-development-skill) | [Desarrollar con agentes de programación con IA](/es/recamera_pro_development_cpp_skill/) |
+| reCamera Pro Python SDK Skill (para agentes de programación con IA) | [Seeed-Studio/recamera-pro-ext-api](https://github.com/Seeed-Studio/recamera-pro-ext-api) | [Usar la Skill](/es/recamera_pro_python_sdk_skill/) |
 | Ultralytics (exportación directa YOLO→RKNN) | `pip install ultralytics` en el entorno de Toolkit | [Convertir y cuantizar modelos](/es/recamera_pro_rknn_model_conversion/) |
 | Página del producto | [reCamera Pro (2GB)](https://www.seeedstudio.com/reCamera-Pro-2GB.html) | — |
 

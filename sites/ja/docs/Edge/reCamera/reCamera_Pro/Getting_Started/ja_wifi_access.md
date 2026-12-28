@@ -1,21 +1,21 @@
 ---
-description: reCamera Pro を Wi-Fi ネットワークに接続し、その LAN IP アドレスを確認して、USB 直接接続から完全なワイヤレス管理へ切り替えます。
+description: reCamera Pro を Wi-Fi ネットワークに接続し、LAN IP アドレスを確認して、USB 直接接続から完全なワイヤレス管理に切り替えます。
 title: Wi-Fi 経由でデバイスにアクセスする
 keywords:
   - reCamera
   - reCamera Pro
   - Wi-Fi
-  - wireless access
+  - ワイヤレスアクセス
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_wifi_access
 sku: 10003420
 sidebar_position: 3
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/ja/recamera_pro_wifi_access/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Wi-Fi 経由でデバイスにアクセスする

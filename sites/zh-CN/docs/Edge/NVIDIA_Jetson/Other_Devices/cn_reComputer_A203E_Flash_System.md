@@ -2,7 +2,7 @@
 description: 在 A203E 迷你电脑上刷写 Jetpack
 title: A203E 迷你电脑
 tags:
-  - Mini PC Jetpack Flash
+  - Mini PC 刷写 JetPack
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_A203E_Flash_System
 last_update:

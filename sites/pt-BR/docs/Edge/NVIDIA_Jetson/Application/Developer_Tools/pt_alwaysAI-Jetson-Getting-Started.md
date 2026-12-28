@@ -2,7 +2,7 @@
 description: Envio e Rotulagem de Dados com alwaysAI em dispositivos NVIDIA Jetson
 title: Primeiros Passos com alwaysAI
 tags:
-  - Data Label
+  - Rotulagem de dados
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /alwaysAI-Jetson-Getting-Started
 sku: 802000061,113020031

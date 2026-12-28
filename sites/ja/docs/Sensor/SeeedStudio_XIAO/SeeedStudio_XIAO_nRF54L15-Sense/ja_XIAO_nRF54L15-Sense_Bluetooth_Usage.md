@@ -1,7 +1,7 @@
 ---
-title: Seeed Studio XIAO nRF54L15 Sense BLE使用方法
+title: Seeed Studio XIAO nRF54L15 Sense の BLE の使い方
 description: |
-  XIAO nRF54L15 SenseでBluetooth Low Energy（BLE）を使用するための完全ガイド。アドバタイジング、接続、GATTサービス、電力最適化を含みます。
+  XIAO nRF54L15 Sense で Bluetooth Low Energy（BLE）を使用するための完全ガイドです。アドバタイジング、接続、GATT サービス、電力の最適化について説明します。
 image: https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/1-101991422-XIAO-nRF54L15-Sense.webp
 slug: /xiao_nrf54l15_sense_bluetooth_usage
 keywords:
@@ -15,45 +15,45 @@ last_update:
   author: Jason
 sidebar_position: 3
 createdAt: '2025-07-28'
-updatedAt: '2025-09-29'
+updatedAt: '2025-09-15'
 url: https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_bluetooth_usage/
 ---
 
-以下のサンプルコードはPlatformIO用に設計されていますが、nRF Connect SDKとも互換性があります。
+以下のサンプルコードは PlatformIO 向けに設計されていますが、nRF Connect SDK とも互換性があります。
 
 :::tip
-VS Codeベースで、nRF Connect SDKで以下のケースを使用したい場合は、提供されたリンクを参照して、app.overlayファイルを追加し、prj.confの内容を変更してください。
+VS Code を使用して nRF Connect SDK で以下の例を実行する場合は、以下のリンクを参照し、app.overlay ファイルを追加して prj.conf の内容を変更してください。
 
-[XIAO nRF54L15 オーバーレイファイルの追加とconfファイルの変更](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_getting_started/#/add-overlay-and-modify-the-conf-file/)。
+[XIAO nRF54L15 のオーバーレイファイルの追加と設定ファイルの変更](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_getting_started/#/オーバーレイを追加して設定ファイルを変更する/)。
 
 :::
 
-## BLE Observer
+## BLE オブザーバー
 
-Bluetooth Low Energy Observerロール機能を実演するシンプルなアプリケーションです。アプリケーションは定期的に近くのデバイスをスキャンします。デバイスが見つかった場合、デバイスのアドレス、RSSI値、アドバタイジングタイプ、アドバタイジングデータ長をコンソールに出力します。
+Bluetooth Low Energy のオブザーバーロールの機能を示すシンプルなアプリケーションです。周辺のデバイスを定期的にスキャンします。デバイスが見つかると、そのアドレス、RSSI 値、アドバタイジングの種類、アドバタイジングデータの長さをコンソールに出力します。
 
-使用するBluetooth Low Energy ControllerがExtended Scanningをサポートしている場合、プロジェクト設定ファイル`prj.conf`で`CONFIG_BT_EXT_ADV`を有効にできます。詳細については、プロジェクト設定ファイルを参照してください。
+使用する Bluetooth Low Energy コントローラーが拡張スキャンに対応している場合は、プロジェクト設定ファイル `prj.conf` で `CONFIG_BT_EXT_ADV` を有効にできます。詳細はプロジェクト設定ファイルを参照してください。
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/obersever.png" alt="XIAO nRF54L15 Observer" style={{width:900, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
     <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>スキャン結果</em></p>
 </div>
 
-### XIAO nRF54L15ボードの追加
+### XIAO nRF54L15 ボードの追加
 
-XIAO nRF54L15（Sense）ボードをNCS（nRF Connect SDK）に追加するには、Seeed Studio Wikiの[「Getting Started」](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_getting_started/)ガイドを参照してください。このガイドでは、プロセスの詳細な手順を提供します。
+XIAO nRF54L15(Sense) ボードを NCS（nRF Connect SDK）に追加するには、Seeed Studio Wiki の[「入門ガイド」](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_getting_started/)を参照してください。このガイドでは、手順を詳しく説明しています。
 
 <div class="github_container" style={{textAlign: 'center'}}>
-    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/boards" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> ライブラリをダウンロードする</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/nrf" target="_blank" rel="noopener noreferrer">
+    <strong><span><font color={'FFFFFF'} size={"4"}> ライブラリをダウンロード</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
 
-### BLE Observerコード
+### BLE オブザーバーのコード
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/observer" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> ライブラリをダウンロードする</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><span><font color={'FFFFFF'} size={"4"}> ライブラリをダウンロード</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
 
@@ -86,13 +86,13 @@ int main(void)
 
 :::note
 
-- `main.c:` Bluetoothサブシステムを初期化し、observerデモを開始します。
+- `main.c:` Bluetooth サブシステムを初期化し、オブザーバーのデモを開始します。
 
-- `bt_enable(NULL):` Bluetoothサブシステムを初期化します。
+- `bt_enable(NULL):` Bluetooth サブシステムを初期化します。
 
-- `observer_start():` observerを開始する関数を呼び出します。
+- `observer_start():` オブザーバーを開始する関数を呼び出します。
 
-- `printk("Exiting %s thread.\n", __func__):` main関数が終了する際にメッセージを出力します。
+- `printk("Exiting %s thread.\n", __func__):` メイン関数の終了時にメッセージを出力します。
 
 :::
 
@@ -208,45 +208,46 @@ int observer_start(void)
 
 :::note
 
-- `device_found:`スキャン中にデバイスが見つかった際に呼び出されるコールバック関数です。デバイスのアドレス、RSSI、タイプ、ADデータ長を出力します。
+- `device_found:`スキャン中にデバイスが見つかったときに呼び出されるコールバック関数です。デバイスのアドレス、RSSI、種類、AD データの長さを出力します。
 
-- `scan_recv:` 拡張アドバタイジング用のコールバック関数で、受信したアドバタイジングパケットの詳細情報（デバイスアドレス、Tx電力、RSSI、アドバタイジングデータ）を出力します。
+- `scan_recv:` 拡張アドバタイジング用のコールバック関数です。デバイスのアドレス、送信電力、RSSI、アドバタイジングデータなど、受信したアドバタイジングパケットの詳細情報を出力します。
 
-- `data_cb:`bt_data_parseで使用されるコールバック関数で、アドバタイジングデータからデバイス名を抽出します。短縮名と完全名の両方を処理します。
+- `data_cb:`bt_data_parse がアドバタイジングデータからデバイス名を抽出するために使用するコールバック関数です。短縮名と完全名の両方に対応します。
 
-- `phy2str:` PHY（物理層）値を人間が読める文字列（例：「LE 1M」、「LE 2M」など）に変換するヘルパー関数です。
+- `phy2str:` PHY（物理層）の値を人が読める文字列（「LE 1M」、「LE 2M」など）に変換する補助関数です。
 
-- `observer_start:`observerを開始するメイン関数です。スキャンパラメータを定義し、スキャンプロセスを開始します。
+- `observer_start:`オブザーバーを開始するメイン関数です。スキャンパラメーターを定義し、スキャン処理を開始します。
 
-- `bt_le_scan_start:` 指定されたパラメータとデバイスが見つかった際のコールバック関数でBLEスキャンを開始する関数です。
+- `bt_le_scan_start:` 指定されたパラメーターと、デバイスが見つかったときのコールバック関数を使用して BLE スキャンを開始する関数です。
 
 :::
 
-## BLE Advertising
+## BLE アドバタイジング
 
-このBluetoothアドバタイジングチュートリアルは、Nordic Connect SDKで動作するように変更された公式[サンプル](https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/lessons/lesson-2-bluetooth-le-advertising/topic/blefund-lesson-2-exercise-1/)コードに基づいています。開発ボードと公式ドキュメントを組み合わせることで、より多くのBluetooth[アプリケーション](https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/)に取り組むことができます。
+この Bluetooth アドバタイジングのチュートリアルは、Nordic Connect SDK で動作するように変更された公式の[サンプル](https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/lessons/lesson-2-bluetooth-le-advertising/topic/blefund-lesson-2-exercise-1/)コードに基づいています。当社の開発ボードと公式ドキュメントを組み合わせることで、さらに多くの Bluetooth [アプリケーション](https://academy.nordicsemi.com/courses/bluetooth-low-energy-fundamentals/)を学ぶことができます。
 
-スマートフォンがXIAO nRF54L15に接続されていない間、オンボードインジケータは常時点灯したままです。スマートフォンが正常に接続されると、インジケータが点滅を開始し、接続が確立されたことを示します。
+スマートフォンが XIAO nRF54L15 に接続されていない間、オンボードのインジケーターは点灯したままになります。スマートフォンが正常に接続されると、接続が確立されたことを示すためにインジケーターが点滅し始めます。
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/BLE.gif" alt="XIAO nRF54L15 Ultra-low Power Consumption in System Off Mode" style={{width:900, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
-    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>携帯電話接続 XIAO nRF54L15</em></p>
+    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>スマートフォンと XIAO nRF54L15 の接続</em></p>
 </div>
 
-### BLE Advertisingソフトウェアのインストール
+### BLE アドバタイジング用ソフトウェアのインストール
 
-この例では、携帯電話に公式Bluetoothテスト[アプリ](https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-mobile)であるnRF Connectをダウンロードする必要があります。
+この例では、公式の Bluetooth テスト用[アプリ](https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-mobile)である nRF Connect をスマートフォンにダウンロードする必要があります。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nrfconnect_app.png" style={{width:600, height:'auto'}}/></div>
-XIAO nRF54L15 Senseボードにプログラムをフラッシュした後、nRF Connectアプリのメインページを開いて操作できます。
 
-- ステップ1. nRF Connectアプリで、右上角のスキャンボタンをクリックしてBluetoothデバイスのスキャンを開始します。
+プログラムを XIAO nRF54L15 Sense ボードに書き込んだら、nRF Connect アプリのメインページを開いて操作できます。
 
-- ステップ2. 次に、XIAO nRF54L15 Senseデバイスの名前を「Name」フィールドに入力します。これにより、デバイスをフィルタリングして素早く見つけることができます。
+- ステップ 1 . nRF Connect アプリで、右上隅のスキャンボタンをクリックして Bluetooth デバイスのスキャンを開始します。
 
-- ステップ3. スキャン結果エリアで、XIAO nRF54L15 Senseデバイスを見つけて、その横にある「Connect」ボタンをクリックします。
+- ステップ 2 . 次に、"Name" フィールドに XIAO nRF54L15 Sense デバイスの名前を入力します。これにより、デバイスを絞り込んですばやく見つけることができます。
 
-接続が成功すると、デバイス詳細ページに移動します。このページでは、異なる時間帯におけるBluetooth信号強度（RSSI）の分布を観察でき、デバイス接続の安定性を理解するのに役立ちます。
+- ステップ 3 . スキャン結果の領域で XIAO nRF54L15 Sense デバイスを見つけ、その横にある "Connect" ボタンをクリックします。
+
+接続に成功すると、デバイスの詳細ページに移動します。このページでは、時間の経過に伴う Bluetooth 信号強度（RSSI）の分布を確認でき、デバイスの接続の安定性を把握できます。
 
 <div class="table-center">
  <table align="center">
@@ -257,17 +258,17 @@ XIAO nRF54L15 Senseボードにプログラムをフラッシュした後、nRF 
  </table>
 </div>
 
-### XIAO nRF54L15ボードの追加
+### XIAO nRF54L15 ボードの追加
 
-XIAO nRF54L15(Sense)ボードをNCS（nRF Connect SDK）に追加するには、Seeed Studio Wikiの[「Getting Started」](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_getting_started/)ガイドを参照してください。このガイドでは、プロセスの詳細な手順を提供します。
+XIAO nRF54L15(Sense) ボードを NCS（nRF Connect SDK）に追加するには、Seeed Studio Wiki の[「入門ガイド」](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_getting_started/)を参照してください。このガイドでは、手順を詳しく説明しています。
 
 <div class="github_container" style={{textAlign: 'center'}}>
-    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/boards" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Download the Libraries</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/nrf" target="_blank" rel="noopener noreferrer">
+    <strong><span><font color={'FFFFFF'} size={"4"}> ライブラリをダウンロード</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
 
-### BLEアドバタイジングコード
+### BLE アドバタイジングコード
 
 ```c
 #include <zephyr/kernel.h>
@@ -379,66 +380,67 @@ int main(void)
 
 :::note
 
-- `ad:` アドバタイジングデータを定義し、一般的な発見可能フラグとBR/EDRサポートなしフラグ、および完全なデバイス名を含みます。
+- `ad:` アドバタイジングデータを定義します。一般検出可能および BR/EDR 非対応を示すフラグと、完全なデバイス名が含まれます。
 
-- `sd:` スキャン応答データを定義し、URI（Uniform Resource Identifier）を含みます。
+- `sd:` URI（統一資源識別子）を含むスキャン応答データを定義します。
 
-- `connected:` このコールバック関数は、Bluetoothデバイスが正常に接続されたときに実行されます。device_connectedフラグをtrueに設定します。
+- `connected:` このコールバック関数は、Bluetooth デバイスが正常に接続されたときに実行されます。device_connected フラグを真に設定します。
 
-- `disconnected:` このコールバック関数は、Bluetoothデバイスが切断されたときに実行されます。device_connectedフラグをfalseに設定し、新しい接続を許可するためにアドバタイジングを再開します。
+- `disconnected:` このコールバック関数は、Bluetooth デバイスが切断されたときに実行されます。device_connected フラグを偽に設定し、新しい接続を受け付けるためにアドバタイジングを再開します。
 
-- `conn_callbacks:` 接続コールバックを定義する構造体で、connectedおよびdisconnected関数をそれぞれのイベントに割り当てます。
+- `conn_callbacks:` 接続コールバックを定義する構造体で、connected 関数と disconnected 関数をそれぞれのイベントに割り当てます。
 
-- `main:` プログラムのメイン関数。
+- `main:` プログラムのメイン関数です。
 
-- `gpio_is_ready_dt:` LED GPIOデバイスが準備完了かどうかをチェックします。
+- `gpio_is_ready_dt:` LED の GPIO デバイスの準備ができているかを確認します。
 
-- `gpio_pin_configure_dt:` LEDピンを出力として設定し、初期状態を非アクティブに設定します。
+- `gpio_pin_configure_dt:` LED ピンを出力として設定し、初期状態を非アクティブにします。
 
-- `bt_enable(NULL):` Bluetoothサブシステムを初期化します。
+- `bt_enable(NULL):` Bluetooth サブシステムを初期化します。
 
-- `bt_le_adv_start:` Bluetoothアドバタイジングを開始します。このコードは、adおよびsdデータを使用して接続可能なアドバタイジングを開始します。
+- `bt_le_adv_start:` Bluetooth アドバタイジングを開始します。このコードは、ad と sd のデータを使用して接続可能なアドバタイジングを開始します。
 
-- `while (1):` 接続状態に基づいてLEDの動作を制御する無限ループ。
+- `while (1):`接続状態に基づいて LED の動作を制御する無限ループです。
 
-- `gpio_pin_toggle_dt:` LEDのオン/オフを切り替えます。
+- `gpio_pin_toggle_dt:`LED のオンとオフを切り替えます。
 
-- `k_sleep:` 指定された時間だけスレッドをスリープ状態にします。
+- `k_sleep:`スレッドを指定した時間スリープさせます。
 
-- `device_connected:` 接続状態を追跡するブール値フラグ。デバイスが接続されているときはLEDが500ms間隔で点滅します。デバイスが接続されていないときは、LEDがオフになり、プログラムは1000msスリープします。
+- `device_connected:`接続状態を追跡する真偽値フラグです。デバイスが接続されている場合、LED は 500ms 間隔で点滅します。デバイスが接続されていない場合、LED は消灯し、プログラムは 1000ms スリープします。
 
-- `LOG_INF, LOG_ERR:` 情報とエラーをログ出力する関数。
+- `LOG_INF, LOG_ERR:`情報とエラーをログに記録する関数です。
 
 :::
 
-## BLE Central/GATT Write
+## BLE セントラル/GATT 書き込み
 
-これらのコードファイルは、Bluetooth Low Energy（BLE）Centralデバイスを実装しています。Centralは継続的に近くのBluetoothペリフェラルをスキャンし、特定のデバイス（RSSIが-50より大きい）を見つけると自動的に接続を確立します。接続が確立されると、データ転送効率を最適化するためにGATT（Generic Attribute Profile）MTU（Maximum Transmission Unit）交換を実行します。
+これらのコードファイルは、連携して Bluetooth Low Energy（BLE）セントラルデバイスを実装します。セントラルは近くの Bluetooth ペリフェラルを継続的にスキャンし、特定のデバイス（RSSI が -50 より大きい）を見つけると自動的に接続を確立します。接続が確立されると、データ転送効率を最適化するために GATT（汎用属性プロファイル）の MTU（最大転送単位）交換を実行します。
 
-プログラムの中核機能は、接続されたペリフェラルに対してGATT Write Without Responseコマンドを継続的に送信することです。これは、Bluetooth接続のデータスループットや書き込み速度を測定するなど、パフォーマンステストによく使用されます。
+このプログラムの主な機能は、接続されたペリフェラルに応答なしの GATT 書き込みコマンドを継続的に送信することです。これは、Bluetooth 接続のデータスループットや書き込み速度を測定するなど、パフォーマンステストによく使用されます。
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/gatt.png" alt="XIAO nRF54L15 gatt" style={{width:900, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
-    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>gatt結果</em></p>
+    <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>GATT の結果</em></p>
 </div>
 
-### XIAO nRF54L15ボードの追加
+### XIAO nRF54L15 ボードの追加
 
-XIAO nRF54L15(Sense)ボードをNCS（nRF Connect SDK）に追加するには、Seeed Studio Wikiの[「Getting Started」](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_getting_started/)ガイドを参照してください。このガイドでは、プロセスの詳細な手順を提供します。
+XIAO nRF54L15(Sense) ボードを NCS（nRF Connect SDK）に追加するには、Seeed Studio Wiki の[「入門ガイド」](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_getting_started/)を参照してください。このガイドでは、手順を詳しく説明しています。
 
 <div class="github_container" style={{textAlign: 'center'}}>
-    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/boards" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Download the Libraries</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/nrf" target="_blank" rel="noopener noreferrer">
+    <strong><span><font color={'FFFFFF'} size={"4"}> ライブラリをダウンロード</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
 
-### BLE Central/GATTコード
+### BLE セントラル/GATT コード
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/zephyrproject-rtos/zephyr/tree/main/samples/bluetooth/central_gatt_write" target="_blank" rel="noopener noreferrer">
-    <strong><span><font color={'FFFFFF'} size={"4"}> Download the Libraries</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><span><font color={'FFFFFF'} size={"4"}> ライブラリをダウンロード</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
+
 **Main.c**
 
 ```cpp
@@ -456,7 +458,7 @@ int main(void)
 
 :::note
 
-- `main:` プログラムのエントリーポイント。`0U`のカウントで`central_gatt_write`関数を呼び出します。これは書き込みコマンドが無限に送信されることを意味します。
+- `main:` プログラムのエントリーポイントです。`central_gatt_write`関数をカウント`0U`で呼び出します。これにより、書き込みコマンドが無期限に送信されます。
 
 :::
 **central_gatt_write.c**
@@ -598,15 +600,15 @@ uint32_t central_gatt_write(uint32_t count)
 
 :::note
 
-- `device_found:` スキャン中に新しいデバイスが見つかったときにトリガーされるコールバック関数。見つかったデバイスの情報を出力し、接続可能で近距離（RSSI が -50 より大きい）のデバイスに接続を試みます。接続を作成する前にスキャンプロセスを停止します。
+- `device_found:` スキャン中に新しいデバイスが見つかったときに呼び出されるコールバック関数です。見つかったデバイスの情報を表示し、接続可能で近距離にあるデバイス（RSSI が -50 より大きい）への接続を試みます。接続を確立する前にスキャンを停止します。
 
-- `start_scan:` 見つかったデバイスのコールバックとして`device_found`を使用してアクティブBLEスキャンを開始する関数。
+- `start_scan:` デバイスが見つかったときのコールバックとして`device_found`を指定し、アクティブ BLE スキャンを開始する関数です。
 
-- `mtu_updated:` 新しいTXおよびRX MTUサイズを出力するGATT MTU更新のコールバック関数。
+- `mtu_updated:` GATT MTU の更新時に呼び出され、新しい送信および受信 MTU サイズを表示するコールバック関数です。
 
-- `gatt_callbacks:` GATTイベントのコールバックとして`mtu_updated`関数を登録する構造体。
+- `gatt_callbacks:` ` mtu_updated `関数を GATT イベントのコールバックとして登録する構造体です。
 
-- `central_gatt_write:` セントラルデバイスアプリケーションのメイン関数。Bluetoothサブシステムを初期化し、GATTコールバックを登録し、デバイスのスキャンを開始します。その後ループに入り、接続を待機し、GATT書き込みを実行するためにwrite_cmdを繰り返し呼び出します。ループは特定の回数実行するか、無限に実行するように設定できます。
+- `central_gatt_write:` セントラルデバイスアプリケーションのメイン関数です。Bluetooth サブシステムを初期化し、GATT コールバックを登録して、デバイスのスキャンを開始します。その後、ループに入り、接続を待機してから write_cmd を繰り返し呼び出して GATT 書き込みを実行します。ループは指定した回数または無期限に実行するように設定できます。
 
 :::
 
@@ -849,28 +851,29 @@ int write_cmd(struct bt_conn *conn)
 
 :::note
 
-- `write_cmd_cb:` bt_gatt_write_without_response_cbのコールバック関数。書き込み回数、長さ、およびビット毎秒（bps）でのデータレートを計算して出力します。最後にデータが受信されてからの時間が1秒を超えた場合、これらのメトリクスをリセットします。
+- `write_cmd_cb:` bt_gatt_write_without_response_cb のコールバック関数です。書き込み回数、長さ、データレートをビット毎秒（bps）で計算して表示します。最後にデータを受信してから1秒を超えた場合、これらの指標をリセットします。
 
-- `mtu_exchange_cb:` MTU（最大転送単位）交換手順後に呼び出されるコールバック関数。交換が成功したか失敗したかを出力し、新しいMTUサイズを表示します。
-- `mtu_exchange:`MTU交換手順を開始します。まず現在のMTUを印刷し、その後mtu_exchange_cbをコールバックとして使用してMTU交換を試行します。
+- `mtu_exchange_cb:` MTU（最大伝送単位）の交換手順後に呼び出されるコールバック関数です。交換の成功または失敗を表示し、新しい MTU サイズを表示します。
 
-- `connected:`接続が確立されたときに実行されるコールバック関数です。接続されたデバイスのアドレスとその役割を印刷します。その後、接続への参照を保存し、MTU交換を開始します。セキュリティが有効な場合、セキュリティレベルの設定を試行します。
+- `mtu_exchange:`MTU 交換手順を開始します。まず現在の MTU を出力し、次に mtu_exchange_cb をコールバックとして使用して交換を試みます。
 
-- `disconnected:`接続が終了したときに実行されるコールバック関数です。切断されたデバイスのアドレス、その役割、および切断の理由を印刷します。接続参照をクリアし、デバイスがセントラルだった場合はスキャンを再開します。
+- `connected:`接続が確立されたときに実行されるコールバック関数です。接続されたデバイスのアドレスと役割を出力します。その後、接続への参照を保存し、MTU 交換を開始します。セキュリティが有効な場合は、セキュリティレベルの設定を試みます。
 
-- `le_param_req:` ペリフェラルからのLE接続パラメータ更新要求を処理するコールバック関数です。要求されたパラメータ（間隔、レイテンシ、タイムアウト）を印刷します。
+- `disconnected:`接続が終了したときに実行されるコールバック関数です。切断されたデバイスのアドレス、役割、切断理由を出力します。接続への参照をクリアし、デバイスがセントラルだった場合はスキャンを再開します。
 
-- `le_param_updated:` 接続パラメータが正常に更新されたときに呼び出されるコールバック関数です。新しい間隔、レイテンシ、タイムアウト値を印刷します。
+- `le_param_req:` ペリフェラルからの LE 接続パラメータ更新要求を処理するコールバック関数です。要求されたパラメータ（間隔、レイテンシ、タイムアウト）を出力します。
+
+- `le_param_updated:` 接続パラメータが正常に更新されたときに呼び出されるコールバック関数です。新しい間隔、レイテンシ、タイムアウトの値を出力します。
 
 - `security_changed:`接続のセキュリティレベルが変更されたときに呼び出されるコールバック関数です。
 
-- `write_cmd:` 応答なしのGATT書き込みコマンドを準備して送信する関数です。現在のMTUに基づいて最大データ長を決定し、ハンドル0x0001にデータを送信します。write_cmd_cbをコールバックとして使用します。
+- `write_cmd:` 応答を伴わない GATT 書き込みコマンドを準備して送信する関数です。現在の MTU に基づいて最大データ長を決定し、ハンドル 0x0001 にデータを送信します。write_cmd_cb をコールバックとして使用します。
 
 :::
 
-## 技術サポートと製品ディスカッション
+## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます！弊社製品でのご体験ができる限りスムーズになるよう、さまざまなサポートを提供いたします。さまざまな好みやニーズに対応するため、複数のコミュニケーションチャンネルを提供しています。
+弊社製品をお選びいただきありがとうございます。製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のコミュニケーション窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

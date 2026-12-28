@@ -1,5 +1,5 @@
 ---
-description: Getting Started with XIAO W5500 Ethernet Adapter
+description: "Compact PoE wired Ethernet development gadget combining XIAO ESP32-S3 Plus, W5500 SPI Ethernet controller, and isolated IEEE 802.3af 5 V power module."
 title: Getting Started with XIAO W5500 Ethernet Adapter
 keywords:
   - ethernet
@@ -12,7 +12,7 @@ last_update:
   date: 10/13/2026
   author: Citric
 createdAt: '2025-06-10'
-updatedAt: '2026-08-03'
+updatedAt: '2026-10-13'
 url: https://wiki.seeedstudio.com/xiao_w5500_ethernet_adapter/
 ---
 

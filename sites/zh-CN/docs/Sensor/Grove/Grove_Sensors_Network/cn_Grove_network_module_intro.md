@@ -1,5 +1,5 @@
 ---
-description: Grove 网络模块指南
+description: "Seeed Studio Grove 无线和总线通信模块概览，涵盖 LoRa/LoRaWAN、BLE、Wi-Fi、NFC/RFID、GPS/GNSS、Sub-GHz 射频、RS485 和 CAN。"
 title: Grove 网络模块指南
 keywords:
   - Grove
@@ -9,7 +9,7 @@ last_update:
   date: 07/19/2023
   author: Matthew
 createdAt: '2023-07-20'
-updatedAt: '2025-08-18'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/cn/Grove_network_module_intro/
 ---
 

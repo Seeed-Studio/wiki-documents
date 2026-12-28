@@ -3,12 +3,12 @@ description: 解释 Device Tree 在 Jetson 平台中的作用：Linux 如何知�
 title: Jetson Device Tree
 tags:
   - jetson
-  - device tree
+  - 设备树
   - dts
   - dtsi
   - dtb
   - dtbo
-  - carrier board
+  - 载板
   - bsp
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /jetson_device_tree

@@ -1,23 +1,23 @@
 ---
-description: Configure a gravação acionada por eventos na reCamera Pro usando detecção por IA, temporizadores agendados, GPIO, porta serial, HTTPS, loop ou gatilhos por evento de som.
-title: Configurar gravação por evento
+description: Configure a gravação acionada por eventos na reCamera Pro usando detecção por IA, temporizadores programados, GPIO, porta serial, HTTPS, loop ou eventos sonoros.
+title: Configurar gravação de eventos
 keywords:
   - reCamera
   - reCamera Pro
-  - recording
-  - event trigger
+  - gravação
+  - acionamento por evento
   - GPIO
-  - AI trigger
+  - acionamento por IA
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_record_settings
 sku: 10003420
 sidebar_position: 6
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_record_settings/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Configurar gravação por evento

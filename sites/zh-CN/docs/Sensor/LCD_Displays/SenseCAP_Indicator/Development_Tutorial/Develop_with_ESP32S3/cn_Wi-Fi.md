@@ -1,15 +1,15 @@
 ---
-description: Wi-Fi
+description: "在 SenseCAP Indicator ESP32-S3 MCU 上使用 ESP-IDF 配置 2.4 GHz Wi-Fi 站点扫描、连接和 HTTP 网络通信。"
 title: Wi-Fi
 keywords:
-  - SenseCAP Indicator ESP32 Development Tutorial
+  - SenseCAP Indicator ESP32 开发教程
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_ESP32_Wi-Fi
 last_update:
   date: 5/23/2023
   author: Thomas
-createdAt: '2025-05-30'
-updatedAt: '2025-09-04'
+createdAt: '2023-05-17'
+updatedAt: '2025-08-07'
 url: https://wiki.seeedstudio.com/cn/SenseCAP_Indicator_ESP32_Wi-Fi/
 ---
 # **Wi-Fi**

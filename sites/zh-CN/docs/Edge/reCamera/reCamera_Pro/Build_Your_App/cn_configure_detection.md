@@ -1,12 +1,12 @@
 ---
 description: 选择要运行的 AI 模型，配置检测类别，设置置信度和 IOU 阈值，控制推理频率，并在 reCamera Pro 上监控实时输出。
-title: 配置检测：类别、阈值和频率
+title: '配置检测：类别、阈值和频率'
 keywords:
   - reCamera
   - reCamera Pro
-  - AI inference
-  - detection
-  - confidence
+  - AI 推理
+  - 检测
+  - 置信度
   - IOU
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_ai_inference
@@ -14,10 +14,10 @@ sku: 10003420
 sidebar_position: 5
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/cn/recamera_pro_ai_inference/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 配置检测：类别、阈值和频率

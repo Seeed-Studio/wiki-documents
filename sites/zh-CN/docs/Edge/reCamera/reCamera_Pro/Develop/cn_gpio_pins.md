@@ -1,5 +1,5 @@
 ---
-description: 本文介绍如何通过 sysfs 接口在 reCamera Pro 上导出、配置和使用 GPIO 引脚，并提供引脚编号计算公式和 Python 代码参考。
+description: 本文介绍如何通过 sysfs 接口导出、配置和使用 reCamera Pro 上的 GPIO 引脚，并提供引脚编号计算公式和 Python 代码参考。
 title: 使用 GPIO 引脚
 keywords:
   - reCamera
@@ -13,10 +13,10 @@ sku: 10003420
 sidebar_position: 9
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/cn/recamera_pro_gpio_guide/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-08-26'
+updatedAt: '2026-09-21'
 ---
 
 # reCamera Pro GPIO 引脚使用指南

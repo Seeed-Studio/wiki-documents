@@ -33,7 +33,7 @@ git clone {your repository}
 
 Por favor descarga [node.js](https://nodejs.org/en/download/) según tu sistema operativo (Windows, Mac).
 
-Por favor instala la versión `v20.18.1 (LTS)` de nodejs, de lo contrario pueden ocurrir errores durante el proceso de instalación.
+Por favor instala `Node.js 22 LTS`, de lo contrario pueden ocurrir errores durante el proceso de instalación.
 
 ### 3. Descargar Visual Studio Code
 

@@ -1,8 +1,8 @@
 ---
-description: ChatGPT & DALL·E with Indicator
+description: "SenseCAP Indicator ボードサポートパッケージ（BSP）を使用して、ESP-IDF OpenAI ChatGPT および DALL-E のファームウェアプロジェクトをカスタマイズしてビルドします。"
 title: ChatGPT - DALL·E - SenseCAP Indicator
 keywords:
-  - SenseCAP Indicator ChatGPT DALL·E Application Development
+  - SenseCAP Indicator ChatGPT DALL·E アプリケーション開発
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_Application_ChatGPT
 sidebar_position: 9

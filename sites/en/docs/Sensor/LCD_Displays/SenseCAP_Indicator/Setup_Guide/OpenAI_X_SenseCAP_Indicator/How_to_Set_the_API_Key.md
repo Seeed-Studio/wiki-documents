@@ -1,5 +1,5 @@
 ---
-description: How To Set The API Key
+description: "Configure Wi-Fi credentials and set an OpenAI API key on SenseCAP Indicator via the touchscreen UI or ESP32-S3 USB serial console."
 title: How To Set The API Key
 keywords:
   - Get Started with SenseCAP Indicator

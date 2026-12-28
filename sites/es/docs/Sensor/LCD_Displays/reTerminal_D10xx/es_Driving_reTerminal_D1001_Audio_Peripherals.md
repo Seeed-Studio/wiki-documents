@@ -1,7 +1,7 @@
 ---
-description: Este artículo te guiará para controlar el altavoz I2S en el reTerminal D1001.
+description: "Controla el altavoz integrado del reTerminal D1001 en ESP-IDF mediante I2S del ESP32-P4, el códec de audio mono ES8311, el expansor de E/S I2C PCA9535 y el amplificador de potencia NS4150B."
 sku: 100058144
-title: Control del altavoz reTerminal D1001
+title: Control del altavoz del reTerminal D1001
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp
 slug: /driving_reterminal_d1001_speaker
 last_update:

@@ -2,7 +2,7 @@
 description: このwikiは、reComputer J401Bキャリアボードのハードウェアインターフェースと機能に関する包括的なガイドを提供します。4Gモジュールのインストール、SSD/Wi-Fi拡張、カメラ接続、GPIOの使用、ファン制御などが含まれます。
 title: J401Bインターフェースの使用方法
 tags:
-  - J401 carrier board
+  - J401 キャリアボード
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/J401B/j401b_interfaces.webp
 slug: /recomputer_j401b_interfaces_usage
 sku: 114993486,114993487,114993489,114993488,E2025031201

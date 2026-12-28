@@ -438,6 +438,9 @@ html[data-theme='dark'] .robotics-quicklinks {
 .section-title-row h2 { margin: 0.15rem 0 0; font-size: 1.7rem; letter-spacing: -0.02em; }
 .section-title-row p { margin: 0; max-width: 580px; color: var(--rp-text-muted); line-height: 1.68; }
 
+#rebot-rs-navigation > iframe { color-scheme: light; }
+html[data-theme='dark'] #rebot-rs-navigation > iframe { color-scheme: dark; }
+
 .product-stack {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -596,24 +599,38 @@ html[data-theme='dark'] .robotics-quicklinks {
   transform: translateY(-3px);
 }
 
-#rebot-rs {
-  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp');
+#rebot-rs, .robotics-page [data-preview='rebot-rs'] {
+  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/rebot-rs-home.webp');
 }
 #rebot-rs .product-head h3 {
   max-width: none;
   white-space: nowrap;
 }
-#rebot-dm {
-  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png');
+#rebot-dm, .robotics-page [data-preview='rebot-dm'] {
+  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/rebot-dm-home.webp');
 }
 #rebot-dm .product-head h3 {
   max-width: none;
   white-space: nowrap;
 }
-#soarm {
-  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp');
+#rebot-t701-ht .product-head, .robotics-page [data-preview='rebot-t701-ht'] .product-head {
+  background: #000;
 }
-#soarm.product-card--cover .product-head {
+#rebot-t701-ht .product-head::before {
+  content: none;
+}
+.t701-ht-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+#soarm, .robotics-page [data-preview='soarm'] {
+  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/soarm-home.webp');
+}
+#soarm.product-card--cover .product-head, .robotics-page [data-preview='soarm'] .product-head {
   background:
     linear-gradient(
       105deg,
@@ -636,10 +653,10 @@ html[data-theme='dark'] .robotics-quicklinks {
   max-width: none;
   white-space: nowrap;
 }
-#amazinghand {
-  --rp-cover: url('https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-100063642_amazing_hand_right-1_1.jpg');
+#amazinghand, .robotics-page [data-preview='amazinghand'] {
+  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/amazinghand-home.webp');
 }
-#amazinghand.product-card--cover .product-head {
+#amazinghand.product-card--cover .product-head, .robotics-page [data-preview='amazinghand'] .product-head {
   background:
     linear-gradient(0deg, rgba(8, 15, 30, 0.72), transparent 58%) center / 100% 100% no-repeat,
     var(--rp-cover) center / contain no-repeat,
@@ -647,24 +664,24 @@ html[data-theme='dark'] .robotics-quicklinks {
   background-size: 100% 100%, contain;
 }
 
-#lekiwi {
-  --rp-cover: url('https://media-cdn.seeedstudio.com/media/catalog/product/f/u/full-kit-0_annotation.jpg');
+#lekiwi, .robotics-page [data-preview='lekiwi'] {
+  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/lekiwi-home.webp');
 }
-#stackforce {
-  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/projects/stackfoce/stackforce_showcase.png');
+#stackforce, .robotics-page [data-preview='stackforce'] {
+  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/stackforce-home.webp');
 }
 #stackforce .product-head h3 {
   max-width: none;
   white-space: nowrap;
 }
-#reachy {
+#reachy, .robotics-page [data-preview='reachy'] {
   --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/Reachymini/funny/Reachy-mini-wake-up-companion.webp');
 }
-#starai {
-  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/cello.png');
+#starai, .robotics-page [data-preview='starai'] {
+  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/starai-home.webp');
 }
-#atom {
-  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/projects/humanoid/atom-s/atom_s_showcase.png');
+#atom, .robotics-page [data-preview='atom'] {
+  --rp-cover: url('https://files.seeedstudio.com/wiki/robotics/homepage/atom-s-home.webp');
 }
 
 @media (max-width: 560px) {
@@ -719,6 +736,20 @@ html[data-theme='dark'] .robotics-quicklinks {
 }
 .step-card > div { grid-area: title / title / desc / desc; display: contents; }
 .step-card b { grid-area: title; color: var(--rp-text); font-size: 0.95rem; line-height: 1.35; }
+/* These application links contain only a title; avoid empty description/tag rows. */
+.rebot-rs-applications .step-card {
+  grid-template-areas: "index title";
+  grid-template-rows: 32px;
+  align-items: center;
+}
+.rebot-rs-applications .step-card b {
+  font-size: 0.85rem;
+  line-height: 1.15;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
 .step-card small { grid-area: desc; color: var(--rp-text-muted); line-height: 1.45; font-size: 0.82rem; }
 .step-card em {
   grid-area: tag;
@@ -865,6 +896,9 @@ html[data-theme='dark'] .robotics-quicklinks {
 
 /* Circular product selector */
 .rotating-showcase {
+  container: robotics-showcase / inline-size;
+  --rp-panel-width: clamp(11rem, 17cqi, 16rem);
+  --rp-panel-gap: clamp(0.7rem, 1.2cqi, 1.15rem);
   position: relative;
   width: 100%;
   margin-top: 0.35rem;
@@ -923,7 +957,7 @@ html[data-theme='dark'] .robotics-quicklinks {
     transform 0.3s cubic-bezier(0.22, 1.26, 0.36, 1),
     box-shadow 0.25s ease;
 }
-.rotating-showcase-view-toggle span {
+.robotics-page .rotating-showcase-view-toggle span[aria-hidden] {
   font-size: 1rem;
   line-height: 1;
 }
@@ -993,7 +1027,67 @@ html[data-theme='dark'] .robotics-quicklinks {
 .rotating-showcase .rotating-product-card[data-carousel-distance='2'] {
   filter: saturate(0.58) brightness(0.72);
 }
-.rotating-showcase.is-grid-view .rotating-showcase-stage.product-stack {
+/* The static document is a scrollable carousel even without JavaScript. */
+.robotics-page .rotating-showcase.is-native {
+  --native-card-width: min(60cqi, 58rem);
+  touch-action: auto;
+}
+.robotics-page .is-native .rotating-showcase-stage.product-stack {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.robotics-page .is-native .rotating-showcase-stage::-webkit-scrollbar { display: none; }
+.robotics-page .native-product-slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  overflow: clip;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.robotics-page .native-product-slide > details {
+  width: var(--native-card-width);
+  margin: 0 auto;
+  transform: none;
+  z-index: 20;
+}
+.robotics-page .native-product-slide > details .product-head {
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+.robotics-page .native-product-slide > [data-preview] {
+  --rp-carousel-scale: 0.84;
+  --rp-carousel-opacity: 0.72;
+  --rp-carousel-z-index: 19;
+}
+.robotics-page .native-product-slide .rotating-showcase-controls {
+  margin-top: calc(36px + 0.55rem);
+}
+.robotics-page .is-native:has(.rotating-showcase-native-toggle[open]) .native-product-slide > details { width: 100%; }
+.robotics-page .is-native:has(.rotating-showcase-native-toggle[open]) .native-product-slide > :not(details) { display: none; }
+.robotics-page .rotating-showcase-native-toggle {
+  position: absolute;
+  right: 0.35rem;
+}
+.robotics-page .rotating-showcase-native-toggle > summary {
+  position: static;
+  list-style: none;
+}
+.robotics-page .rotating-showcase-native-toggle:not([open]) .native-close-grid,
+.robotics-page .rotating-showcase-native-toggle[open] .native-show-grid {
+  display: none;
+}
+.robotics-page .rotating-showcase-native-toggle > summary::-webkit-details-marker {
+  display: none;
+}
+.robotics-page .rotating-showcase.is-native:has(.rotating-showcase-native-toggle[open]) .rotating-showcase-stage.product-stack,
+.robotics-page .rotating-showcase.is-grid-view .rotating-showcase-stage.product-stack {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
@@ -1122,6 +1216,14 @@ html[data-theme='dark'] .robotics-quicklinks {
 .rotating-showcase .rotating-product-card[data-active='true']:hover .product-head {
   background-size: 100% 100%, contain, cover;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .rotating-showcase:not(.is-grid-view):not(.is-expanded) .rotating-product-card[data-active='true'] .product-head {
+    animation: rpActiveCardBreathe 3.6s ease-in-out;
+  }
+}
+@keyframes rpActiveCardBreathe {
+  50% { transform: scale(1.025); }
+}
 .rotating-showcase.is-dragging .rotating-product-card {
   transition: opacity 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
 }
@@ -1130,9 +1232,6 @@ html[data-theme='dark'] .robotics-quicklinks {
 }
 .rotating-showcase-stage {
   cursor: grab;
-}
-.rotating-showcase.is-expanded .rotating-product-card[data-active='true'] {
-  width: min(68%, 58rem) !important;
 }
 .rotating-showcase.is-expanded .rotating-product-card[data-active='false'] {
   opacity: 0.08;
@@ -1171,7 +1270,8 @@ html[data-theme='dark'] .robotics-quicklinks {
 }
 .rotating-showcase .rotating-product-card[data-expanded='true'] {
   display: block;
-  width: min(68%, 58rem) !important;
+  /* Reserve equal space for both panels and their inner and outer gutters. */
+  width: min(58rem, calc(100% - 2 * var(--rp-panel-width) - 4 * var(--rp-panel-gap))) !important;
   padding: 0;
   overflow: visible;
   background: transparent;
@@ -1191,15 +1291,15 @@ html[data-theme='dark'] .robotics-quicklinks {
   position: absolute;
   top: 0;
   z-index: 30;
-  width: calc(23.5% - 0.7rem);
+  width: var(--rp-panel-width);
   min-width: 0;
   pointer-events: auto;
 }
 .rotating-product-side--left {
-  right: calc(100% + 0.7rem);
+  right: calc(100% + var(--rp-panel-gap));
 }
 .rotating-product-side--right {
-  left: calc(100% + 0.7rem);
+  left: calc(100% + var(--rp-panel-gap));
 }
 .rotating-showcase .rotating-product-card[data-expanded='true'] .rotating-product-card-inner > .rotating-product-side {
   display: grid;
@@ -1343,7 +1443,7 @@ html[data-theme='dark'] .rotating-product-side .mini-track > h4 {
   gap: 0.85rem;
   margin-top: 0.55rem;
 }
-.rotating-showcase-controls button {
+.robotics-page .rotating-showcase-controls :is(button, a) {
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -1385,7 +1485,7 @@ html[data-theme='dark'] .rotating-product-side .mini-track > h4 {
   filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.85));
   transition: transform 0.24s cubic-bezier(0.22, 1.26, 0.36, 1);
 }
-.rotating-showcase-controls button:hover {
+.robotics-page .rotating-showcase-controls :is(button, a):hover {
   color: var(--rp-accent);
   border-color: color-mix(in srgb, var(--rp-accent) 38%, rgba(255, 255, 255, 0.54));
   background:
@@ -1397,16 +1497,16 @@ html[data-theme='dark'] .rotating-product-side .mini-track > h4 {
     inset 0 -3px 7px rgba(15, 23, 42, 0.08),
     0 16px 30px rgba(15, 23, 42, 0.16);
 }
-.rotating-showcase-controls button:first-child:hover .rotating-showcase-arrow {
+.robotics-page .rotating-showcase-controls :is(button, a):first-child:hover .rotating-showcase-arrow {
   transform: translateX(-1px);
 }
-.rotating-showcase-controls button:last-child:hover .rotating-showcase-arrow {
+.robotics-page .rotating-showcase-controls :is(button, a):last-child:hover .rotating-showcase-arrow {
   transform: translateX(1px);
 }
-.rotating-showcase-controls button:active {
+.robotics-page .rotating-showcase-controls :is(button, a):active {
   transform: translateY(1px) scale(0.95);
 }
-.rotating-showcase-controls button:focus-visible {
+.robotics-page .rotating-showcase-controls :is(button, a):focus-visible {
   outline: 3px solid var(--rp-accent-border);
   outline-offset: 3px;
 }
@@ -1449,7 +1549,7 @@ html[data-theme='dark'] .rotating-product-side .mini-track > h4 {
   opacity: 1;
 }
 
-html[data-theme='dark'] .rotating-showcase-controls button {
+html[data-theme='dark'] .robotics-page .rotating-showcase-controls :is(button, a) {
   color: #f8fafc;
   background:
     radial-gradient(125% 125% at 32% 18%, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.03) 54%, rgba(0, 0, 0, 0.22)),
@@ -1461,7 +1561,7 @@ html[data-theme='dark'] .rotating-showcase-controls button {
     inset 0 -3px 7px rgba(0, 0, 0, 0.2),
     0 12px 26px rgba(0, 0, 0, 0.3);
 }
-html[data-theme='dark'] .rotating-showcase-controls button:hover {
+html[data-theme='dark'] .robotics-page .rotating-showcase-controls :is(button, a):hover {
   color: var(--rp-accent);
   border-color: color-mix(in srgb, var(--rp-accent) 44%, rgba(255, 255, 255, 0.24));
   background:
@@ -1564,24 +1664,26 @@ html[data-theme='dark'] .rotating-showcase-arrow {
     padding: 0;
   }
   .rotating-showcase-instructions { font-size: 0.76rem; }
-  .rotating-showcase-view-toggle {
+  .robotics-page .rotating-showcase-native-toggle,
+  .robotics-page .rotating-showcase-view-toggle {
     position: static;
     align-self: center;
   }
-  .rotating-showcase.is-grid-view .rotating-showcase-stage.product-stack {
+  .robotics-page .rotating-showcase.is-native:has(.rotating-showcase-native-toggle[open]) .rotating-showcase-stage.product-stack,
+  .robotics-page .rotating-showcase.is-grid-view .rotating-showcase-stage.product-stack {
     grid-template-columns: 1fr;
     gap: 0.75rem;
   }
   .rotating-showcase-stage.product-stack { min-height: 10.25rem; }
+  .robotics-page .rotating-showcase.is-native { --native-card-width: min(82cqi, 32rem); }
   .rotating-showcase .rotating-product-card {
     width: min(82%, 32rem) !important;
     transform: translateX(
       calc(-50% + var(--rp-carousel-x-mobile) + var(--rp-carousel-drag-x))
     ) scale(var(--rp-carousel-scale));
   }
-  .rotating-showcase.is-expanded .rotating-product-card[data-active='true'] { width: 100% !important; }
   .rotating-showcase-controls { gap: 0.55rem; }
-  .rotating-showcase-controls button {
+  .robotics-page .rotating-showcase-controls :is(button, a) {
     width: 2.6rem;
     height: 2.6rem;
   }
@@ -1589,17 +1691,28 @@ html[data-theme='dark'] .rotating-showcase-arrow {
   .rotating-showcase-status { min-width: min(14rem, 58vw); }
 }
 
-@media (max-width: 1000px) {
+@container robotics-showcase (max-width: 60rem) {
   .rotating-showcase .rotating-product-card[data-expanded='true'] {
     width: 100% !important;
   }
-  .rotating-product-side {
+  .rotating-product-card[data-expanded='true'] > .rotating-product-card-inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--rp-panel-gap);
+  }
+  .rotating-product-card[data-expanded='true'] > .rotating-product-card-inner > :is(.product-head, .robotics-courses) {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .rotating-product-card[data-expanded='true'] .rotating-product-side {
     position: static;
     width: auto;
-    margin: 0.9rem 1rem 0;
   }
-  .rotating-product-side:last-child {
-    margin-bottom: 1rem;
+}
+
+@container robotics-showcase (max-width: 34rem) {
+  .rotating-product-card[data-expanded='true'] > .rotating-product-card-inner {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1614,6 +1727,7 @@ html[data-theme='dark'] .rotating-showcase-arrow {
 .resource-grid a, .resource-columns a { display: block; padding: 0.75rem 0.85rem; border-radius: 13px; text-decoration: none !important; color: var(--rp-text-muted); background: var(--rp-card-bg); border: 1px solid var(--rp-border); transition: all 0.2s ease; }
 .resource-grid a:hover, .resource-columns a:hover { color: var(--rp-accent); border-color: var(--rp-accent-border); transform: translateY(-2px); box-shadow: var(--rp-shadow-accent); }
 .resource-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+#sensors .resource-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .resource-columns div { padding: 1rem; border-radius: 19px; background: var(--rp-card-bg-soft); border: 1px solid var(--rp-border); }
 .resource-columns h4 { margin: 0 0 0.75rem; color: var(--rp-text); }
 .resource-columns a { margin-bottom: 0.55rem; }
@@ -1664,7 +1778,7 @@ html[data-theme='dark'] .step-card.optional em { color: #cbd5e1; background: rgb
 
 @media (max-width: 900px) {
   .robotics-page { --rp-anchor-offset: 6.5rem; }
-  .hero-panel, .resource-columns { grid-template-columns: 1fr; }
+  .hero-panel, .resource-columns, #sensors .resource-columns { grid-template-columns: 1fr; }
   .section-title-row { display: block; }
   .section-title-row p { margin-top: 0.5rem; }
   .robotics-page .quick-nav { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }

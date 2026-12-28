@@ -1,6 +1,9 @@
 import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {useLocation} from '@docusaurus/router';
 
+// Set SeasonalScene to null to remove the seasonal module and its CSS from all locales.
+const SeasonalScene = require('./robotics-christmas').default;
+
 const QUOTES = {
   en: [
     {text: 'The science of today is the technology of tomorrow.', author: 'Edward Teller'},
@@ -179,6 +182,7 @@ export default function RoboticsQuote() {
 
   return (
     <div className="robotics-quote" ref={rootRef}>
+      {SeasonalScene && <SeasonalScene anchor={rootRef} locale={locale} />}
       <blockquote data-transitioning={isTransitioning ? 'true' : 'false'}>
         <p>{quote.text}</p>
         <footer>- {quote.author}</footer>

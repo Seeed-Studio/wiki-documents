@@ -1,12 +1,14 @@
 ---
-description: "Como treinar uma política bimanual (dois braços) do SO-ARM com o LeRobot: calibrar quatro braços, teleoperar, gravar datasets, treinar ACT e implantar nos robôs reais."
-title: SO-Arm Teleoperação Dupla
+description: 'Como treinar uma política bimanual (de dois braços) SO-ARM com LeRobot: calibre quatro braços, faça a teleoperação, grave conjuntos de dados, treine ACT e implante nos robôs reais.'
+title: Teleoperação bimanual SO-101
 keywords:
-  - Lerobot
+  - Seeed SO-101
+  - LeRobot SO-101
+  - LeRobot
   - SO-ARM
-  - Double Arm
-  - Robotics
-  - Training
+  - Braço duplo
+  - Robótica
+  - Treinamento
 image: https://files.seeedstudio.com/wiki/robotics/projects/lerobot/double_soarm/Arm_kit.webp
 slug: /lerobot_double_arm_so_arm_training
 sku: 114993666,114993667
@@ -17,63 +19,151 @@ translation:
   skip: [zh-CN]
 url: https://wiki.seeedstudio.com/pt-br/lerobot_double_arm_so_arm_training/
 createdAt: '2026-07-01'
-updatedAt: '2026-09-22'
+updatedAt: '2026-11-24'
 ---
 
-import Link from '@docusaurus/Link';
+import '/src/css/rebot-wiki-style.css';
+import '/src/css/soarm101-pinocchio-style.css';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
-# Guia Completo para Treinamento de SO-ARM de Dois Braços
+# Guia completo para treinamento bimanual do SO-ARM
+
+<div align="center">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/double_soarm/Arm_kit.webp" width={800} height={456} style={{height: 'auto'}} alt="Bimanual SO-ARM robotic arm kit" />
+</div>
+
+<div className="rebot-buy-button-group">
+  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
+  <a className="rebot-buy-button" href="https://www.seeedstudio.com/SO-ARM101-Bimanual-Robot-Arm-Kit.html" target="_blank" rel="noopener noreferrer">
+    <span>Adquira o kit SO-ARM101</span>
+    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
+      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
+      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
+    </svg>
+  </a>
+</div>
 
 ## Introdução
 
-Este guia percorre todo o fluxo para treinar um sistema robótico SO-ARM de dois braços com o LeRobot. Ele abrange a configuração de hardware, calibração dos braços, teleoperação de dois braços, gravação e gerenciamento de conjuntos de dados, treinamento de política ACT e implantação no robô real. Seguindo estas etapas, você pode coletar dados de demonstração com dois braços líderes e dois braços seguidores, treinar uma política de aprendizado por imitação e implantá-la no robô real.
+Este guia apresenta todo o processo de treinamento de um sistema robótico bimanual SO-ARM com LeRobot. Ele aborda a configuração do hardware, a calibração dos braços, a teleoperação bimanual, a gravação e o gerenciamento de conjuntos de dados, o treinamento de uma política ACT e a implantação no robô real. Seguindo estas etapas, você poderá coletar dados de demonstração com dois braços líderes e dois braços seguidores, treinar uma política de aprendizado por imitação e implantá-la no robô real.
 
-Primeiro, conecte os cabos da seguinte forma.
+### Percurso de aprendizado recomendado
 
+<div className="rebot-page rebot-step-flow soarm-learning-path">
 
-| Função             | Porta          |
-| ------------------ | -------------- |
-| Braço seguidor esquerdo  | `/dev/ttyACM0` |
-| Braço seguidor direito | `/dev/ttyACM1` |
-| Braço líder esquerdo    | `/dev/ttyACM2` |
-| Braço líder direito   | `/dev/ttyACM3` |
+<section className="rebot-step-item">
+<span className="rebot-step-number">1</span>
+<div className="rebot-step-content">
+<h4><a href="#0-prerequisites">Prepare o ambiente</a></h4>
+<p>Instale o LeRobot e identifique as quatro portas seriais.</p>
+</div>
+</section>
 
-O tipo de braço seguidor é `so101_follower`, e o tipo de braço líder é `so101_leader` (no LeRobot, `so100_leader` e `so101_leader` compartilham a mesma implementação).
+<section className="rebot-step-item">
+<span className="rebot-step-number">2</span>
+<div className="rebot-step-content">
+<h4><a href="#1-calibration-key-step">Calibre os braços</a></h4>
+<p>Calibre os braços líderes e seguidores esquerdo e direito.</p>
+</div>
+</section>
 
----
+<section className="rebot-step-item">
+<span className="rebot-step-number">3</span>
+<div className="rebot-step-content">
+<h4><a href="#2-bimanual-teleoperation">Teleopere ambos os braços</a></h4>
+<p>Verifique o controle e adicione câmeras conforme necessário.</p>
+</div>
+</section>
 
-Vídeo de demonstração de colaboração bimanual:
+<section className="rebot-step-item">
+<span className="rebot-step-number">4</span>
+<div className="rebot-step-content">
+<h4><a href="#3-record-dataset">Grave um conjunto de dados</a></h4>
+<p>Grave demonstrações e, conforme necessário, retome a gravação ou reproduza-as.</p>
+</div>
+</section>
 
-<div class="video-container">
-<iframe width="900" height="500" src="https://www.youtube.com/embed/Y_P0BmlM7VI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<section className="rebot-step-item">
+<span className="rebot-step-number">5</span>
+<div className="rebot-step-content">
+<h4><a href="#4-act-training">Treine uma política ACT</a></h4>
+<p>Escolha um conjunto de dados local ou do Hub como entrada.</p>
+</div>
+</section>
+
+<section className="rebot-step-item">
+<span className="rebot-step-number">6</span>
+<div className="rebot-step-content">
+<h4><a href="#5-real-robot-deployment">Avalie no robô</a></h4>
+<p>Carregue um ponto de verificação e salve os dados de avaliação.</p>
+</div>
+</section>
+
 </div>
 
-<div class="get_one_now_container" style={{textAlign: 'center'}}>
-<a class="get_one_now_item" style={{width: 'auto', minWidth: '195px', height: 'auto', whiteSpace: 'nowrap', paddingLeft: '20px', paddingRight: '20px'}} href="https://www.seeedstudio.com/SO-ARM101-Low-Cost-AI-Arm-Kit-Pro-p-6427.html" target="_blank">
-        <strong><span><font color={'FFFFFF'} size={"4"}> Compre o SO-ARM101 agora 🖱️</font></span></strong>
-</a></div>
+### Demonstração de colaboração bimanual do SO-ARM
+
+<div className="video-container">
+  <iframe src="https://www.youtube.com/embed/Y_P0BmlM7VI" title="SO-ARM bimanual collaboration demo" width="900" height="500" loading="lazy" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+</div>
 
 ## 0. Pré-requisitos
 
-### 0.1 Instalar dependências
+<div className="rebot-step-flow">
 
-Para a configuração do ambiente, consulte o tutorial do SO-ARM:
+<section className="rebot-step-item">
+<span className="rebot-step-number">1</span>
+<div className="rebot-step-content">
 
-<div style={{textAlign: 'center'}}>
-    <Link to="/lerobot_so100m_new/#instalar-lerobot" style={{display: 'inline-block', width: 'auto', height: '40px', lineHeight: '40px', padding: '0 24px', whiteSpace: 'nowrap', backgroundColor: '#1eff00', color: '#ffffff', textDecoration: 'none', borderRadius: '28px', fontWeight: 'bold', fontSize: '18px', textAlign: 'center'}}>
-        ▶ Ir para Configuração do Ambiente
-    </Link>
+### Instale as dependências {#01-install-dependencies}
+
+<p className="rebot-step-label">Etapa 1</p>
+
+Configure o LeRobot usando o [Guia de início rápido do SO-ARM](/pt-br/lerobot_so100m_new/#instalar-LeRobot).
+
 </div>
+</section>
 
-### 0.2 Permissões USB
+<section className="rebot-step-item">
+<span className="rebot-step-number">2</span>
+<div className="rebot-step-content">
+
+### Conecte os braços e verifique as permissões USB {#02-usb-permissions}
+
+<p className="rebot-step-label">Etapa 2</p>
+
+Confirme as portas atribuídas aos quatro braços. Os comandos posteriores usam as portas de exemplo abaixo. Substitua-as pelas portas reais e mantenha consistentes as atribuições de esquerda e direita.
+
+| Função | Exemplo de porta serial | Tipo LeRobot |
+| --- | --- | --- |
+| Braço seguidor esquerdo | `/dev/ttyACM0` | `so101_follower` |
+| Braço seguidor direito | `/dev/ttyACM1` | `so101_follower` |
+| Braço líder esquerdo | `/dev/ttyACM2` | `so101_leader` |
+| Braço líder direito | `/dev/ttyACM3` | `so101_leader` |
+
+`so100_leader` e `so101_leader` compartilham a mesma implementação.
 
 ```bash
 sudo chmod 666 /dev/ttyACM0 /dev/ttyACM1 /dev/ttyACM2 /dev/ttyACM3
 ```
 
-## 1. Calibração (Etapa-chave)
+</div>
+</section>
 
-### 1.1 Calibrar o braço seguidor esquerdo
+</div>
+
+## 1. Calibração (etapa essencial)
+
+<div className="rebot-step-flow">
+
+<section className="rebot-step-item">
+<span className="rebot-step-number">1</span>
+<div className="rebot-step-content">
+
+### Calibre o braço seguidor esquerdo {#11-calibrate-the-left-follower-arm}
+
+<p className="rebot-step-label">Etapa 1</p>
 
 ```bash
 lerobot-calibrate \
@@ -82,7 +172,16 @@ lerobot-calibrate \
   --robot.id=my_awesome_bimanual_follower_left
 ```
 
-### 1.2 Calibrar o braço seguidor direito
+</div>
+</section>
+
+<section className="rebot-step-item">
+<span className="rebot-step-number">2</span>
+<div className="rebot-step-content">
+
+### Calibre o braço seguidor direito {#12-calibrate-the-right-follower-arm}
+
+<p className="rebot-step-label">Etapa 2</p>
 
 ```bash
 lerobot-calibrate \
@@ -91,7 +190,16 @@ lerobot-calibrate \
   --robot.id=my_awesome_bimanual_follower_right
 ```
 
-### 1.3 Calibrar o braço líder esquerdo
+</div>
+</section>
+
+<section className="rebot-step-item">
+<span className="rebot-step-number">3</span>
+<div className="rebot-step-content">
+
+### Calibre o braço líder esquerdo {#13-calibrate-the-left-leader-arm}
+
+<p className="rebot-step-label">Etapa 3</p>
 
 ```bash
 lerobot-calibrate \
@@ -100,7 +208,16 @@ lerobot-calibrate \
   --teleop.id=my_awesome_bimanual_leader_left
 ```
 
-### 1.4 Calibrar o braço líder direito
+</div>
+</section>
+
+<section className="rebot-step-item">
+<span className="rebot-step-number">4</span>
+<div className="rebot-step-content">
+
+### Calibre o braço líder direito {#14-calibrate-the-right-leader-arm}
+
+<p className="rebot-step-label">Etapa 4</p>
 
 ```bash
 lerobot-calibrate \
@@ -109,40 +226,58 @@ lerobot-calibrate \
   --teleop.id=my_awesome_bimanual_leader_right
 ```
 
-Após a calibração, os arquivos serão salvos em:
+</div>
+</section>
 
-```text
-~/.cache/huggingface/lerobot/calibration/robots/so101_follower/my_awesome_bimanual_follower_left.json
-~/.cache/huggingface/lerobot/calibration/robots/so101_follower/my_awesome_bimanual_follower_right.json
-~/.cache/huggingface/lerobot/calibration/robots/so101_leader/my_awesome_bimanual_leader_left.json
-~/.cache/huggingface/lerobot/calibration/robots/so101_leader/my_awesome_bimanual_leader_right.json
-```
+</div>
 
-### (Opcional) Se você já tiver calibrado com outros IDs
+Verifique o caminho de salvamento exibido pelo LeRobot. Estas são as pastas padrão atuais do Seeed LeRobot. Cada nome de arquivo corresponde ao respectivo `<id>.json`.
 
-Por exemplo, se você tiver usado anteriormente `my_awesome_follower_arm1`, `my_awesome_follower_arm2`, etc., você pode copiar os arquivos de calibração:
+| Braço | Pasta de calibração |
+| --- | --- |
+| Seguidor | `~/.cache/huggingface/lerobot/calibration/robots/so_follower/` |
+| Líder | `~/.cache/huggingface/lerobot/calibration/teleoperators/so_leader/` |
+
+<div className="rebot-page soarm-guide">
+
+<details className="rebot-demo-details" id="optional-if-you-have-previously-calibrated-with-other-ids">
+<summary>Opcional: reutilize arquivos de calibração para os mesmos braços</summary>
+
+Reutilize arquivos somente para o mesmo braço físico. O exemplo usa IDs antigos. Verifique a pasta e os nomes dos arquivos nos registros do LeRobot.
 
 ```bash
-CAL_DIR=~/.cache/huggingface/lerobot/calibration/robots
+CAL_DIR=~/.cache/huggingface/lerobot/calibration
 
-cp $CAL_DIR/so101_follower/my_awesome_follower_arm1.json \
-   $CAL_DIR/so101_follower/my_awesome_bimanual_follower_left.json
+cp $CAL_DIR/robots/so_follower/my_awesome_follower_arm1.json \
+   $CAL_DIR/robots/so_follower/my_awesome_bimanual_follower_left.json
 
-cp $CAL_DIR/so101_follower/my_awesome_follower_arm2.json \
-   $CAL_DIR/so101_follower/my_awesome_bimanual_follower_right.json
+cp $CAL_DIR/robots/so_follower/my_awesome_follower_arm2.json \
+   $CAL_DIR/robots/so_follower/my_awesome_bimanual_follower_right.json
 
-cp $CAL_DIR/so101_leader/my_awesome_leader_arm3.json \
-   $CAL_DIR/so101_leader/my_awesome_bimanual_leader_left.json
+cp $CAL_DIR/teleoperators/so_leader/my_awesome_leader_arm3.json \
+   $CAL_DIR/teleoperators/so_leader/my_awesome_bimanual_leader_left.json
 
-cp $CAL_DIR/so101_leader/my_awesome_leader_arm4.json \
-   $CAL_DIR/so101_leader/my_awesome_bimanual_leader_right.json
+cp $CAL_DIR/teleoperators/so_leader/my_awesome_leader_arm4.json \
+   $CAL_DIR/teleoperators/so_leader/my_awesome_bimanual_leader_right.json
 ```
 
----
+</details>
 
-## 2. Teleoperação de Dois Braços
+</div>
 
-### 2.1 Sem câmera
+## 2. Teleoperação bimanual
+
+<span id="safety-tips" aria-hidden="true" />
+
+:::caution Dicas de segurança
+Antes da teleoperação, fixe os braços, desobstrua o espaço de trabalho e verifique se cada líder controla o seguidor correspondente.
+:::
+
+<span id="21-without-camera" aria-hidden="true" />
+<span id="22-with-camera" aria-hidden="true" />
+
+<Tabs defaultValue="no-camera">
+<TabItem value="no-camera" label="Sem câmeras">
 
 ```bash
 lerobot-teleoperate \
@@ -157,9 +292,10 @@ lerobot-teleoperate \
   --display_data=true
 ```
 
-### 2.2 Com câmera
+</TabItem>
+<TabItem value="with-camera" label="Com câmeras">
 
-Você pode usar `lerobot-find-cameras opencv` para visualizar os índices das câmeras, e pode adicionar ou remover câmeras conforme necessário.
+Execute `lerobot-find-cameras opencv` para encontrar os índices das câmeras e substitua os valores pelos da sua configuração.
 
 ```bash
 lerobot-teleoperate \
@@ -180,17 +316,22 @@ lerobot-teleoperate \
   --display_data=true
 ```
 
-### Dicas de segurança
+</TabItem>
+</Tabs>
 
-- Fique atento ao ambiente ao redor para evitar colisões dos braços seguidores.
+## 3. Grave um conjunto de dados
 
-## 3. Gravar conjunto de dados
+Aqui, um episódio é uma gravação completa de uma ação do robô.
 
-### 3.1 Salvar localmente (não enviar para o Hub)
+Execute `lerobot-find-cameras opencv` para encontrar os índices das câmeras e substitua os valores pelos da sua configuração.
 
-Adicione `--dataset.root` e `--dataset.push_to_hub=false`.
+<span id="31-save-locally-do-not-upload-to-hub" aria-hidden="true" />
+<span id="32-upload-to-hugging-face-hub" aria-hidden="true" />
 
-> Observação: `repo_id` deve conter `/`. Para conjuntos de dados locais, você pode usar `local/` como um prefixo de espaço reservado; isso não fará upload de fato.
+<Tabs defaultValue="local">
+<TabItem value="local" label="Salvar localmente">
+
+Este exemplo desativa o envio e usa o diretório de cache padrão. Para usar um caminho personalizado, adicione `--dataset.root`. O formato de `repo_id` é `namespace/dataset`.
 
 ```bash
 lerobot-record \
@@ -208,6 +349,7 @@ lerobot-record \
   --teleop.left_arm_config.port=/dev/ttyACM2 \
   --teleop.right_arm_config.port=/dev/ttyACM3 \
   --teleop.id=my_awesome_bimanual_leader \
+  --dataset.no_stamp=true \
   --dataset.repo_id=seeed/bimanual_so101_task \
   --dataset.push_to_hub=false \
   --dataset.single_task="Pick the cube with left arm and hand it to right arm" \
@@ -216,11 +358,11 @@ lerobot-record \
   --dataset.episode_time_s=30 \
   --dataset.reset_time_s=10 \
   --dataset.video=true \
-  --dataset.vcodec=libsvtav1 \
+  --dataset.rgb_encoder.vcodec=libsvtav1 \
   --display_data=true
 ```
 
-Os dados serão salvos em `~/.cache/huggingface/lerobot/seeed/bimanual_so101_task/`, estruturados da seguinte forma:
+O caminho padrão é `~/.cache/huggingface/lerobot/seeed/bimanual_so101_task/`.
 
 ```text
 ├── meta/
@@ -232,48 +374,56 @@ Os dados serão salvos em `~/.cache/huggingface/lerobot/seeed/bimanual_so101_tas
 └── videos/
 ```
 
-### 3.2 Enviar para o Hugging Face Hub
+</TabItem>
+<TabItem value="hub" label="Enviar para o Hugging Face Hub">
 
-Se você quiser enviar automaticamente, mantenha `HF_USER` e remova `root` e `push_to_hub=false`:
+Defina `HF_USER` como seu nome de usuário do Hugging Face e verifique se você tem acesso de gravação ao repositório de destino. Este exemplo ativa o envio explicitamente.
 
 ```bash
 export HF_USER=your_hf_username
 
 lerobot-record \
   --robot.type=bi_so_follower \
-  --robot.left_arm_config.port=/dev/ttyACM1 \
-  --robot.right_arm_config.port=/dev/ttyACM2 \
+  --robot.left_arm_config.port=/dev/ttyACM0 \
+  --robot.right_arm_config.port=/dev/ttyACM1 \
   --robot.id=my_awesome_bimanual_follower \
   --robot.left_arm_config.cameras='{
-    left_wrist: {"type": "opencv", "index_or_path": 0, "width": 640, "height": 480, "fps": 30}
+    left_wrist: {"type": "opencv", "index_or_path": 2, "width": 640, "height": 480, "fps": 30}
   }' \
   --robot.right_arm_config.cameras='{
-    right_wrist: {"type": "opencv", "index_or_path": 1, "width": 640, "height": 480, "fps": 30}
+    right_wrist: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30}
   }' \
   --teleop.type=bi_so_leader \
-  --teleop.left_arm_config.port=/dev/ttyACM3 \
-  --teleop.right_arm_config.port=/dev/ttyACM4 \
+  --teleop.left_arm_config.port=/dev/ttyACM2 \
+  --teleop.right_arm_config.port=/dev/ttyACM3 \
   --teleop.id=my_awesome_bimanual_leader \
+  --dataset.no_stamp=true \
   --dataset.repo_id=${HF_USER}/bimanual_so101_task \
+  --dataset.push_to_hub=true \
   --dataset.single_task="Pick the cube with left arm and hand it to right arm" \
   --dataset.num_episodes=50 \
   --dataset.fps=30 \
   --dataset.episode_time_s=30 \
   --dataset.reset_time_s=10 \
   --dataset.video=true \
-  --dataset.vcodec=libsvtav1 \
+  --dataset.rgb_encoder.vcodec=libsvtav1 \
   --display_data=true
 ```
 
-### 3.3 Continuar gravação (retomar)
+</TabItem>
+</Tabs>
 
-Se a gravação for encerrada inesperadamente (por exemplo, ao pressionar o botão direito para sair durante a fase de reinicialização) ou se você quiser concluir a coleta em várias sessões, você pode usar `--resume` para continuar adicionando episódios ao mesmo conjunto de dados.
+| Opção | Significado |
+| --- | --- |
+| `--dataset.num_episodes` | Número de episódios a serem gravados nesta execução. |
+| `--dataset.episode_time_s` | Duração de cada gravação, em segundos. |
+| `--dataset.reset_time_s` | Tempo de reinicialização entre gravações, em segundos. |
+| `--dataset.fps` | Taxa de quadros da gravação. |
+| `--dataset.single_task` | Descrição textual da tarefa demonstrada. |
 
-**Observações**:
+### 3.3 Continuar a gravação (retomar)
 
-- Você deve adicionar `--resume=true`; caso contrário, `LeRobotDataset.create()` irá relatar um erro porque o diretório já existe.
-- `--dataset.num_episodes` se refere a **quantos episódios gravar desta vez**, não ao total desejado. Por exemplo, se 15 episódios já tiverem sido gravados e você quiser chegar a 50, defina como `35`.
-- Tente sair durante a gravação de um episódio ou após um término natural; evite sair durante a fase "Reset the environment" (o que pode causar falhas ao salvar episódios vazios).
+Use `--resume=true` para adicionar dados ao mesmo conjunto de dados. Mantenha consistentes o ID do conjunto de dados, o caminho de armazenamento e a configuração dos dispositivos. Se você já gravou 15 episódios e precisa de 50 no total, defina `--dataset.num_episodes` como 35. Sempre que possível, pare após a conclusão de um episódio para evitar uma gravação sem quadros durante a reinicialização.
 
 ```bash
 lerobot-record \
@@ -292,6 +442,7 @@ lerobot-record \
   --teleop.left_arm_config.port=/dev/ttyACM2 \
   --teleop.right_arm_config.port=/dev/ttyACM3 \
   --teleop.id=my_awesome_bimanual_leader \
+  --dataset.no_stamp=true \
   --dataset.repo_id=seeed/bimanual_so101_task \
   --dataset.push_to_hub=false \
   --dataset.single_task="Pick the cube with left arm and hand it to right arm" \
@@ -300,7 +451,7 @@ lerobot-record \
   --dataset.episode_time_s=30 \
   --dataset.reset_time_s=10 \
   --dataset.video=true \
-  --dataset.vcodec=libsvtav1 \
+  --dataset.rgb_encoder.vcodec=libsvtav1 \
   --display_data=true
 ```
 
@@ -318,34 +469,38 @@ lerobot-replay \
   --dataset.episode=24
 ```
 
-> `episode` é um índice baseado em 0, então `24` significa o 25º episódio.
+Os índices dos episódios começam em 0, portanto `24` se refere à 25ª gravação.
 
 #### Excluir um episódio específico
 
+:::caution
+O exemplo abaixo reescreve o conjunto de dados no mesmo local e salva uma cópia dos dados anteriores em um diretório terminado em `_old`. Para manter o conjunto de dados original, use [Salvar como um novo conjunto de dados](/pt-br/lerobot_dataset_tool/#excluir-episódios).
+:::
+
 ```bash
-python -m lerobot.scripts.lerobot_edit_dataset \
+lerobot-edit-dataset \
   --repo_id=seeed/bimanual_so101_task \
   --operation.type=delete_episodes \
   --operation.episode_indices="[24]"
 ```
 
-Após a exclusão, o conjunto de dados será reescrito no local, e os dados originais serão copiados para backup em `~/.cache/huggingface/lerobot/seeed/bimanual_so101_task_old/`. Depois de confirmar que o novo conjunto de dados está correto, você pode excluir manualmente o backup:
+#### Limpar a cópia de segurança antiga {#delete-the-entire-dataset}
+
+Depois de verificar o novo conjunto de dados e quando a cópia de segurança não for mais necessária, confirme que o caminho termina em `_old` antes de removê-la.
 
 ```bash
 rm -rf ~/.cache/huggingface/lerobot/seeed/bimanual_so101_task_old
 ```
-
-#### Excluir todo o dataset
-
-```bash
-rm -rf ~/.cache/huggingface/lerobot/seeed/bimanual_so101_task_old
-```
-
----
 
 ## 4. Treinamento ACT
 
-### 4.1 Treinar a partir de dataset local
+<span id="41-train-from-local-dataset" aria-hidden="true" />
+<span id="42-train-from-hugging-face-hub" aria-hidden="true" />
+
+<Tabs defaultValue="local">
+<TabItem value="local" label="Treinar com dados locais">
+
+Se você gravou em um diretório personalizado, defina `--dataset.root` também para o treinamento.
 
 ```bash
 lerobot-train \
@@ -354,11 +509,12 @@ lerobot-train \
   --policy.device=cuda \
   --steps=60000 \
   --output_dir=outputs/train/act_bimanual_so101 \
-  --wandb.enable=false \
+  --trackio.enable=false \
   --policy.push_to_hub=false
 ```
 
-### 4.2 Treinar a partir do Hugging Face Hub
+</TabItem>
+<TabItem value="hub" label="Treinar com dados do Hub">
 
 ```bash
 export HF_USER=your_hf_username
@@ -369,18 +525,38 @@ lerobot-train \
   --policy.device=cuda \
   --steps=100000 \
   --output_dir=outputs/train/act_bimanual_so101 \
-  --wandb.enable=false \
+  --trackio.enable=false \
   --policy.push_to_hub=false
 ```
 
-> O comando acima usa os parâmetros padrão do ACT (`chunk_size=100`, `dim_model=512`, etc.).
+</TabItem>
+</Tabs>
+
+| Opção | Significado |
+| --- | --- |
+| `--dataset.repo_id` | ID do conjunto de dados de treinamento. |
+| `--policy.type=act` | Seleciona a política ACT. |
+| `--policy.device=cuda` | Treina em uma GPU CUDA. |
+| `--steps` | Número de etapas de treinamento. Os comandos mostram valores de exemplo. |
+| `--output_dir` | Diretório para os resultados do treinamento. |
+
+Os exemplos usam os valores padrão do ACT, incluindo `chunk_size=100` e `dim_model=512`.
 
 ## 5. Implantação em robô real
 
-### 5.1 Salvar dados de avaliação localmente
+:::caution
+Verifique o ponto de verificação da política, as portas seriais e as câmeras e, em seguida, desobstrua o espaço de trabalho dos braços antes de iniciar a avaliação.
+:::
+
+<span id="51-save-evaluation-data-locally" aria-hidden="true" />
+<span id="52-upload-to-hugging-face-hub" aria-hidden="true" />
+
+<Tabs defaultValue="local">
+<TabItem value="local" label="Salvar dados de avaliação localmente">
 
 ```bash
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=episodic \
   --robot.type=bi_so_follower \
   --robot.left_arm_config.port=/dev/ttyACM0 \
   --robot.right_arm_config.port=/dev/ttyACM1 \
@@ -391,7 +567,9 @@ lerobot-record \
   --robot.right_arm_config.cameras='{
     right_wrist: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30}
   }' \
-  --dataset.root=seeed_eval/eval_bimanual_so101_task8 \
+  --dataset.no_stamp=true \
+  --dataset.repo_id=seeed_eval/rollout_bimanual_so101_task8 \
+  --dataset.root=seeed_eval/rollout_bimanual_so101_task8 \
   --dataset.push_to_hub=false \
   --dataset.num_episodes=10 \
   --dataset.single_task="Pick the cube with left arm and hand it to right arm" \
@@ -401,23 +579,29 @@ lerobot-record \
   --display_data=true
 ```
 
-### 5.2 Fazer upload para o Hugging Face Hub
+</TabItem>
+<TabItem value="hub" label="Enviar dados de avaliação para o Hub">
+
+Defina `HF_USER` como seu nome de usuário do Hugging Face e verifique se você tem acesso de gravação ao repositório de destino. Este exemplo ativa o envio explicitamente.
 
 ```bash
 export HF_USER=your_hf_username
 
-lerobot-record \
+lerobot-rollout \
+  --strategy.type=episodic \
   --robot.type=bi_so_follower \
-  --robot.left_arm_config.port=/dev/ttyACM1 \
-  --robot.right_arm_config.port=/dev/ttyACM2 \
+  --robot.left_arm_config.port=/dev/ttyACM0 \
+  --robot.right_arm_config.port=/dev/ttyACM1 \
   --robot.id=my_awesome_bimanual_follower \
   --robot.left_arm_config.cameras='{
-    left_wrist: {"type": "opencv", "index_or_path": 0, "width": 640, "height": 480, "fps": 30}
+    left_wrist: {"type": "opencv", "index_or_path": 2, "width": 640, "height": 480, "fps": 30}
   }' \
   --robot.right_arm_config.cameras='{
-    right_wrist: {"type": "opencv", "index_or_path": 1, "width": 640, "height": 480, "fps": 30}
+    right_wrist: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30}
   }' \
-  --dataset.repo_id=${HF_USER}/eval_bimanual_so101_task \
+  --dataset.no_stamp=true \
+  --dataset.repo_id=${HF_USER}/rollout_bimanual_so101_task \
+  --dataset.push_to_hub=true \
   --dataset.num_episodes=10 \
   --dataset.single_task="Pick the cube with left arm and hand it to right arm" \
   --dataset.fps=30 \
@@ -426,18 +610,17 @@ lerobot-record \
   --display_data=true
 ```
 
----
+</TabItem>
+</Tabs>
 
-## 6. FAQ
+## 6. Perguntas frequentes
 
-
-| Problema                                                                 | Causa                                                                         | Solução                                                                                                                                                                  |
+| Problema | Causa | Solução |
 | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| A teleoperação solicita recalibração                                      | `bi_so_follower` não consegue encontrar arquivos de calibração com sufixo `_left` / `_right` | Recalibre com IDs contendo `_left` / `_right`, ou copie arquivos de calibração existentes                                                                               |
-| O braço líder não pode ser movido à mão                                   | O torque do líder não está desativado                                         | Recalibre ou verifique os motores                                                                                                                                        |
-| "Directory already exists" ao continuar a gravação                        | `--resume=true` não foi adicionado                                            | Adicione `--resume=true` ao comando `lerobot-record`                                                                                                                     |
-| Os braços esquerdo e direito estão trocados                               | Erro de configuração de porta                                                 | Troque `left_arm_config.port` e `right_arm_config.port`                                                                                                                  |
-| Dataset não encontrado durante o treinamento                              | `root` não foi especificado para o dataset local                              | Adicione `--dataset.root=./datasets/xxx` durante o treinamento                                                                                                           |
-| O dataset é enviado automaticamente                                       | `push_to_hub=false` não foi definido                                          | Adicione `--dataset.push_to_hub=false` durante a gravação                                                                                                                |
-| Sai com `You must add one or several frames before calling add_episode`   | Saiu durante a fase de reset, o episódio atual não tem frames                 | Não afeta os dados já gravados; continue gravando com `--resume=true`; o código atual corrigiu esse cenário e episódios vazios serão automaticamente ignorados          |
-|                                                                           |                                                                               |                                                                                                                                                                          |
+| A teleoperação solicita uma nova calibração | `bi_so_follower` não encontra arquivos de calibração com os sufixos `_left` / `_right` | Calibre novamente com IDs que contenham `_left` / `_right` ou copie os arquivos de calibração existentes |
+| O braço líder não pode ser movido manualmente | O torque do líder não está desativado | Calibre novamente ou verifique os motores |
+| "O diretório já existe" ao continuar a gravação | `--resume=true` não foi adicionado | Adicione `--resume=true` ao comando `lerobot-record` |
+| Os braços esquerdo e direito estão trocados | Erro na configuração das portas | Troque `left_arm_config.port` e `right_arm_config.port` |
+| Conjunto de dados não encontrado durante o treinamento | `root` não foi especificado para o conjunto de dados local | Adicione `--dataset.root=./datasets/xxx` durante o treinamento |
+| O conjunto de dados é enviado automaticamente | `push_to_hub=false` não foi definido | Adicione `--dataset.push_to_hub=false` durante a gravação |
+| Encerra com `You must add one or several frames before calling add_episode` | Encerrou durante a fase de reinicialização, o episódio atual não tem quadros | Não afeta os dados já gravados; continue a gravação com `--resume=true`; o código atual corrigiu esse cenário e episódios vazios serão ignorados automaticamente |

@@ -2,7 +2,7 @@
 description: 本文介绍如何在 NVIDIA Jetson 设备上使用 Gapi，这是一个可嵌入的 API 网关，旨在通过低代码工作流引擎和微服务框架，快速将 Jetson AI Lab 的成果转化为实际应用。
 title: Gapi 入门指南
 tags:
-  - AI model optimize
+  - AI 模型优化
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /gapi_getting_started-with_jetson
 last_update:

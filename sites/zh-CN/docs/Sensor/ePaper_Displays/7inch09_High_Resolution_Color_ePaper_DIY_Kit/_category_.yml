@@ -1,0 +1,5 @@
+position: 7
+label: '7.09 英寸高分辨率彩色电子纸 DIY 套件'
+collapsible: true # make the category collapsible
+collapsed: true # keep the category open by default
+className: 7_09inch_High_Resolution_Color_ePaper_DIY_Kit

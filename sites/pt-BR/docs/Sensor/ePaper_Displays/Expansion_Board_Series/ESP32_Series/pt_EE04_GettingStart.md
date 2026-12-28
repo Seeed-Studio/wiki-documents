@@ -1,8 +1,8 @@
 ---
-description: Introdução à XIAO ePaper Display Board(ESP32-S3) - EE04
-title: Introdução à EE04
+description: "Placa de exibição ePaper XIAO EE04 equipada com XIAO ESP32-S3 Plus, compatível com painéis ePaper FPC de 24 e 50 pinos, com carregamento de bateria Li-Po e 3 botões para o usuário."
+title: Primeiros passos com a EE04
 keywords:
-  - epaper
+  - papel eletrônico
 image: https://files.seeedstudio.com/wiki/Epaper/EE04/EE04_2.webp
 slug: /epaper_ee04
 sidebar_position: 3

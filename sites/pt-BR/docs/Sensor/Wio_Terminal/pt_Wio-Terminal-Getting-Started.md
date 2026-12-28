@@ -1,8 +1,9 @@
 ---
-title: Primeiros Passos com o Wio Terminal
+title: Primeiros passos com o Wio Terminal
+description: "Comece a usar o Wio Terminal (ATSAMD51P19 + Realtek RTL8720DN Wi-Fi/BLE, LCD ILI9341 de 2,4 polegadas, GPIO de 40 pinos e 3,3 V e duas portas Grove) no Arduino IDE."
 nointro: null
 keywords:
-  - docs
+  - documentação
   - docusaurus
 image: https://wiki.seeedstudio.com/pt-br/Wio-Terminal-Getting-Started/
 slug: /Wio-Terminal-Getting-Started
@@ -11,7 +12,7 @@ last_update:
   date: 01/11/2022
   author: gunengyu
 createdAt: '2023-01-18'
-updatedAt: '2026-03-13'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/Wio-Terminal-Getting-Started/
 ---
 

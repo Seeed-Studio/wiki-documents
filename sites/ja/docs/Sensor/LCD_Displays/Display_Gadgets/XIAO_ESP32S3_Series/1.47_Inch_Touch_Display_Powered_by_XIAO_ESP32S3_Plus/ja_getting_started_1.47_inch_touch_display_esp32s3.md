@@ -1,10 +1,10 @@
 ---
-description: XIAO 1.47'' IPS Display (ESP32-S3) の入門ガイド。
-title: XIAO 1.47'' IPS Display (ESP32-S3) 入門ガイド
+description: "XIAO ESP32-S3 Plusを搭載し、PDMマイク、6軸IMU、microSDスロット、Li-Poバッテリー充電機能を備えた、XIAO 1.47インチ172x320静電容量式タッチ対応IPS LCDボード。"
+title: XIAO 1.47'' IPSディスプレイ（ESP32-S3）入門
 keywords:
   - XIAO
   - ESP32-S3
-  - IPS Display
+  - IPSディスプレイ
   - LCD
 image: https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/logo_esp32s3.webp
 slug: /getting_started_1.47_inch_touch_display_esp32s3

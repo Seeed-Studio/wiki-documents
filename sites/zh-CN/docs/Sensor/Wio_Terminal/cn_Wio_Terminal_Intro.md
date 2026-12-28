@@ -1,5 +1,5 @@
 ---
-description: Wio Terminal 指南
+description: "Wio Terminal 一体式手持开发套件，搭载 ATSAMD51P19（120 MHz Cortex-M4F）和 RTL8720DN（2.4G/5G Wi-Fi 和 BLE 5.0），配备 2.4 英寸 320x240 LCD、IMU、麦克风、蜂鸣器、microSD 和 2 个 Grove 接口。"
 title: Wio Terminal 指南
 keywords:
   - Grove
@@ -9,7 +9,7 @@ last_update:
   date: 08/6/2024
   author: Frank
 createdAt: '2023-07-20'
-updatedAt: '2025-09-19'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/cn/Wio_Terminal_Intro/
 ---
 

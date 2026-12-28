@@ -22,6 +22,7 @@ createdAt: '2026-10-19'
 updatedAt: '2026-10-19'
 url: https://wiki.seeedstudio.com/cn/robotics/soarm_physical_ai_course_chapter_18/
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 
@@ -56,7 +57,7 @@ import '/src/css/rebot-wiki-style.css';
 
 | 硬件 | 购买 | 数量 |
 | :--- | :---: | :---: |
-| [SO-ARM101 套件（主臂 + 从臂 + 2个摄像头及支架）](https://detail.tmall.com/item.htm?id=877820346195&mi_id=0000OU1g76NMAq5LGIUiPORgyMk3E8XbnysI4JwJCeVC1ow&skuId=6312174298846&spm=a1z10.1-b-s.w4004-26191638149.2.4789262ePdEW84) | 🛒 | 1 |
+| SO-ARM101 套件（主臂 + 从臂 + 2个摄像头及支架） | <ArmPurchaseButtons compact product="SO-ARM101" tmallUrl="https://detail.tmall.com/item.htm?id=877820346195&amp;mi_id=0000OU1g76NMAq5LGIUiPORgyMk3E8XbnysI4JwJCeVC1ow&amp;skuId=6312174298846&amp;spm=a1z10.1-b-s.w4004-26191638149.2.4789262ePdEW84" /> | 1 |
 
 在之前的章节里，你已经在 SO-ARM 上用 **ACT（Action Chunking with Transformers）** 等策略完成了"看图输出关节动作"的模仿学习。这类方法通常为**单一任务**而训练：模型只学会"把红方块放进盒子"这一种行为，换任务就要重新采数据、重新训练。
 

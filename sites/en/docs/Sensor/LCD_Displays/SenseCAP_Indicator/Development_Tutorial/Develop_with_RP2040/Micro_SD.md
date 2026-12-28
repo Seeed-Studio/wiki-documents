@@ -1,5 +1,5 @@
 ---
-description: MicroSD
+description: "Read and write files on the SenseCAP Indicator microSD card slot over SPI from the RP2040 co-processor using Arduino."
 title: MicroSD
 keywords:
   - Development Tutorial

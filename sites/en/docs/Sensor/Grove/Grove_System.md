@@ -1,5 +1,5 @@
 ---
-description: Grove Ecosystem Introduction
+description: "Complete overview of the Seeed Studio Grove modular 4-pin ecosystem covering I2C, UART, Digital, and Analog pinout standards, 3.3 V/5 V compatibility, base shields, and 400+ modules."
 title: Grove Ecosystem Introduction
 keywords:
   - Grove

@@ -2,7 +2,7 @@
 description: 在 A205E 迷你电脑上刷写 Jetpack
 title: A205E 迷你电脑
 tags:
-  - Mini PC Jetpack Flash
+  - Mini PC 刷写 JetPack
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_A205E_Flash_System
 sku: 114110048

@@ -1,12 +1,12 @@
 ---
-description: Assista à transmissão ao vivo no navegador, tire fotos, inicie e pare gravações manuais e alterne entre o fluxo principal e o subfluxo na reCamera Pro.
-title: Pré-visualização, Captura e Gravação Manual
+description: Assista à transmissão ao vivo no navegador, tire fotos, inicie e interrompa gravações manuais e alterne entre o fluxo principal e o fluxo secundário na reCamera Pro.
+title: Visualização, captura e gravação manual
 keywords:
   - reCamera
   - reCamera Pro
-  - live preview
-  - take photo
-  - record video
+  - visualização ao vivo
+  - tirar foto
+  - gravar vídeo
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_live_preview
 aliases:
@@ -15,10 +15,10 @@ sku: 10003420
 sidebar_position: 1
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_live_preview/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # Pré-visualização, Captura e Gravação Manual

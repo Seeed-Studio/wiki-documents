@@ -1,0 +1,405 @@
+---
+description: Prepara un SenseCAP Solar Node P1 Pro con el gestor de arranque GDFU, inicia una actualización inalámbrica del firmware desde Repeater Admin y comprueba el nodo después de la actualización.
+title: Actualización de firmware GDFU para SenseCAP Solar Node P1 Pro
+keywords:
+  - GDFU
+  - SenseCAP Solar Node P1 Pro
+  - MeshCore
+  - XIAO ESP32S3
+  - Wio-SX1262
+  - Actualización de firmware
+image: https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/image1_2.jpeg
+slug: /gdfu_firmware_update_p1
+sku: 114993633,114993643
+sidebar_position: 2
+draft: true
+last_update:
+  date: 12/24/2026
+  author: Advent Jiang
+createdAt: '2026-12-24'
+updatedAt: '2026-12-24'
+url: https://wiki.seeedstudio.com/es/gdfu_firmware_update_p1/
+---
+
+:::warning[Proyecto comunitario, lee esto primero]
+
+**GDFU (actualización de firmware de dispositivos mediante GFSK)** es un proyecto comunitario de [MeshCore Portugal](https://www.meshcore.pt/en/projects/gdfu). No es una función oficial de Seeed Studio y no viene preinstalada en el P1 Pro. La actualización sustituye el gestor de arranque del nodo por uno de terceros.
+
+Una actualización interrumpida puede dejar el nodo sin una aplicación funcional. Sustituir el gestor de arranque puede desactivar USB DFU, que es el método de recuperación por cable del nodo. Lee [Antes de empezar](#antes-de-empezar) antes de borrar o sobrescribir nada.
+
+:::
+
+<div className="table-center" style={{width:'100%', maxWidth:688, margin:'1.5rem auto'}}>
+  <table style={{display:'table', width:'100%', tableLayout:'fixed', textAlign:'center', margin:0}}>
+    <thead>
+      <tr>
+        <th scope="col" style={{width:'50%', padding:'0.8rem 0.35rem', overflowWrap:'anywhere'}}>Kit XIAO ESP32S3 &amp; Wio-SX1262</th>
+        <th scope="col" style={{width:'50%', padding:'0.8rem 0.35rem', overflowWrap:'anywhere'}}>SenseCAP Solar Node P1 Pro</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style={{padding:'0.7rem'}}>
+          <img src="https://files.seeedstudio.com/wiki/reCamera/Applications/Meshtastic/t2.jpg" alt="XIAO ESP32S3 and Wio-SX1262 kit" width={300} style={{display:'block', margin:'0 auto', width:'100%', maxWidth:300, aspectRatio:'4 / 3', objectFit:'contain', backgroundColor:'#fff'}} />
+        </td>
+        <td style={{padding:'0.7rem'}}>
+          <div style={{position:'relative', width:'100%', maxWidth:300, margin:'0 auto', aspectRatio:'4 / 3', overflow:'hidden', backgroundColor:'#fff'}}>
+            <img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/image1_2.jpeg" alt="Solar panel and mounting hardware on the SenseCAP Solar Node P1 Pro" style={{position:'absolute', maxWidth:'none', width:'166.6667%', height:'auto', top:'-62%', left:'-62%'}} />
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td style={{padding:'0.6rem 0.25rem'}}>
+          <div className="get_one_now_container">
+            <a className="get_one_now_item" href="https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html" target="_blank" rel="noopener noreferrer" aria-label="Get the XIAO ESP32S3 and Wio-SX1262 kit from Seeed Studio" style={{boxSizing:'border-box', width:'100%', maxWidth:219, height:'auto', minHeight:52, padding:'8px 4px', display:'inline-flex', alignItems:'center', justifyContent:'center', textAlign:'center', fontSize:'clamp(14px, 2.4vw, 18px)'}}>
+              <strong>Consigue uno ahora <span aria-hidden="true">🖱️</span></strong>
+            </a>
+          </div>
+        </td>
+        <td style={{padding:'0.6rem 0.25rem'}}>
+          <div className="get_one_now_container">
+            <a className="get_one_now_item" href="https://www.seeedstudio.com/SenseCAP-Solar-Node-P1-Pro-for-Meshcore-p-6741.html" target="_blank" rel="noopener noreferrer" aria-label="Get the SenseCAP Solar Node P1 Pro for MeshCore from Seeed Studio" style={{boxSizing:'border-box', width:'100%', maxWidth:219, height:'auto', minHeight:52, padding:'8px 4px', display:'inline-flex', alignItems:'center', justifyContent:'center', textAlign:'center', fontSize:'clamp(14px, 2.4vw, 18px)'}}>
+              <strong>Consigue uno ahora <span aria-hidden="true">🖱️</span></strong>
+            </a>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Los dos elementos cumplen funciones diferentes:
+
+- **Kit XIAO ESP32S3 y Wio-SX1262**: el intermediario GDFU. Recibe el firmware de tu teléfono por Bluetooth y lo envía al gestor de arranque del P1 Pro mediante GFSK por debajo de 1 GHz.
+- **SenseCAP Solar Node P1 Pro**: el dispositivo de destino. Ejecuta la aplicación de repetidor MeshCore que vas a actualizar.
+
+## Descripción general
+
+Esta guía muestra cómo actualizar la aplicación MeshCore en un **SenseCAP Solar Node P1 Pro** con GDFU, sin conectar un cable USB al nodo. El P1 Pro suele instalarse en lugares elevados, por ejemplo, en un poste o un tejado, donde funciona como repetidor MeshCore. En ese caso, una actualización por USB requiere bajar el nodo.
+
+GDFU envía el firmware desde un intermediario XIAO ESP32S3 y Wio-SX1262 al gestor de arranque del P1 Pro. La guía cubre los pasos específicos del P1 Pro:
+
+- Instalar el gestor de arranque GDFU por USB.
+- Comprobar la aplicación en ejecución.
+- Solicitar al nodo que entre en modo de actualización desde Repeater Admin.
+- Confirmar el dispositivo de destino en la aplicación GDFU.
+- Comprobar el nodo después de la actualización y recuperarlo si es necesario.
+
+Los pasos generales, como configurar el intermediario e iniciar la transferencia, se encuentran en [Actualización de firmware de largo alcance con GDFU](/es/gdfu_long_range_firmware_update).
+
+## Antes de empezar
+
+:::danger[Conserva un método de recuperación por cable]
+
+Sustituir el gestor de arranque puede desactivar USB DFU en el P1 Pro. Sin USB DFU, una actualización fallida puede requerir una reparación de la placa. Antes de sustituir el gestor de arranque:
+
+- Guarda una copia de seguridad privada de la identidad, las claves y la configuración del nodo. Consérvala en tu propio almacenamiento y no la compartas.
+- Conserva una imagen de aplicación que sepas que funciona para la misma placa, de modo que puedas restaurarla por USB.
+- Confirma que el nodo puede entrar en modo USB DFU con su gestor de arranque actual y que funciona con un cable USB de datos.
+
+Detente si no tienes certeza de la revisión del hardware, la versión instalada de SoftDevice o la forma de entrar en modo USB DFU.
+
+:::
+
+Si tu P1 Pro ya tiene un gestor de arranque GDFU compatible, puedes omitir [Instalar el gestor de arranque GDFU](#instalar-el-gestor-de-arranque-GDFU). No es necesario reinstalar el gestor de arranque para una actualización rutinaria de la aplicación.
+
+### Qué necesitas
+
+| Elemento | Nota |
+| --- | --- |
+| SenseCAP Solar Node P1 Pro con una aplicación de repetidor MeshCore | Comprueba que la revisión del hardware y la variante de radio coincidan con el paquete del gestor de arranque. |
+| Kit XIAO ESP32S3 y Wio-SX1262 | Funciona como intermediario GDFU. Consulta [Actualización de firmware de largo alcance con GDFU](/es/gdfu_long_range_firmware_update). |
+| Ordenador con un cable USB de datos | Para instalar el gestor de arranque por cable y para la recuperación. |
+| Teléfono Android | Para la aplicación GDFU y Repeater Admin. |
+| Acceso de administrador al nodo | Necesario para enviar comandos desde Repeater Admin. |
+
+:::warning[Los enlaces no están protegidos]
+
+El enlace Bluetooth entre el teléfono y el intermediario, y el enlace de radio entre el intermediario y el nodo, no tienen autenticación ni cifrado. Cualquier cliente dentro del alcance puede manejar el intermediario. El gestor de arranque no puede verificar quién proporcionó una imagen ni impedir la instalación de una versión anterior. Utiliza firmware de una fuente de confianza.
+
+El identificador de destino se deriva de la dirección Bluetooth del nodo. Elimina los identificadores, las direcciones, las credenciales y los datos de ubicación antes de compartir registros o capturas de pantalla.
+
+:::
+
+:::caution[Consulta las normas de radio antes de transmitir]
+
+El gestor de arranque envía balizas en cuanto el nodo entra en modo de actualización. Consulta las normas locales sobre frecuencia, ancho de banda, ganancia de antena, potencia radiada y ciclo de trabajo en ambos extremos. Los valores de esta guía (915 MHz, 10 dBm) describen una configuración de prueba. No constituyen asesoramiento sobre cumplimiento normativo.
+
+:::
+
+## Instalar el gestor de arranque GDFU
+
+### Conoce los tres paquetes
+
+Se utilizan tres paquetes de firmware diferentes. No los confundas.
+
+| Paquete | Se ejecuta en | Propósito |
+| --- | --- | --- |
+| Paquete del gestor de arranque para el P1 Pro | P1 Pro | Añade GDFU al nodo. Se instala una sola vez por USB. |
+| ZIP de la aplicación para el repetidor | P1 Pro | La aplicación de repetidor MeshCore que transfiere GDFU. |
+| Imagen del intermediario | XIAO ESP32S3 | Hace que el kit funcione como intermediario GDFU. |
+
+Para el P1 Pro, la versión original del gestor de arranque proporciona dos paquetes para cada perfil de radio:
+
+- `sensecap_solar_p1_repeater-2026.12.3_<profile>_nosd.zip` contiene únicamente el gestor de arranque. Se utiliza mediante DFU serie por USB y puede conservar el firmware y la configuración que ya están en el nodo.
+- `sensecap_solar_p1_repeater-2026.12.3_<profile>_s140_7.3.0.zip` también contiene Nordic SoftDevice S140 7.3.0.
+
+El perfil es `433`, `868` o `915` en el nombre del paquete. Determina la frecuencia en la que escucha el gestor de arranque. El paquete `868` utiliza 864.1 MHz. Elige el perfil que seleccionarás en la aplicación GDFU. La configuración de región de MeshCore no lo modifica.
+
+[PENDIENTE: Confirma el nombre y el hash del paquete que utilices.]
+
+### Instalar por USB
+
+:::danger[Este procedimiento no está verificado]
+
+Los pasos para instalar el gestor de arranque en el P1 Pro no se han confirmado para esta guía. No se han documentado la secuencia exacta de botones, la herramienta DFU serie por USB, el comando ni su salida esperada. No sigas el esquema siguiente como si fuera un procedimiento probado. Un paso incorrecto puede dejar el nodo sin USB DFU.
+
+:::
+
+Solo se conoce un esquema general de la instalación probada:
+
+1. Anota la versión actual del firmware y la etiqueta de la placa del nodo.
+2. Descarga el paquete del gestor de arranque desde la [versión v2026.12.3 del gestor de arranque GDFU](https://github.com/jbrazio/gdfu-bootloader/releases/tag/v2026.12.3).
+3. Pon el nodo en modo USB DFU.
+4. Instala el gestor de arranque con la herramienta DFU serie por USB.
+5. Comprueba la versión instalada, como se describe en la siguiente sección.
+
+Los siguientes detalles están pendientes:
+
+- [PENDIENTE: Confirma la secuencia para entrar en modo USB DFU con el gestor de arranque original de tu revisión de hardware.]
+- [PENDIENTE: Confirma la herramienta DFU serie por USB, su versión y el puerto.]
+- [PENDIENTE: Añade el comando exacto probado, la salida esperada y el comportamiento de reinicio.]
+
+Un ZIP de DFU serie necesita la herramienta adecuada. No arrastres el ZIP a una unidad UF2.
+
+:::warning[No sustituyas el gestor de arranque basándote en suposiciones]
+
+La instalación probada utilizó `sensecap_solar_p1_repeater-2026.12.3_915_nosd.zip` mediante DFU serie por USB, con una versión compatible de S140 7.3.0 ya instalada en el nodo. El proyecto original también proporciona una variante UF2. Los pasos para la variante UF2 no se han probado para esta guía.
+
+:::
+
+### Comprobar la versión del gestor de arranque
+
+Después de la instalación, conecta el nodo al ordenador por USB. En la unidad de prueba, el volumen UF2 `SENSECAP` mostraba `INFO_UF2.TXT` con las siguientes líneas:
+
+```text
+gdfu-2026.12.3
+S140 7.3.0
+```
+
+Este archivo no muestra el perfil GFSK.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_02_bootloader.png" style={{width:390, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>El nombre de la placa UF2 es más corto que el nombre del producto. Confirma por separado la revisión del hardware físico.</i></div>
+
+:::note[ID y perfil de la placa]
+
+El protocolo GDFU asigna el **ID de placa 3** a `sensecap_solar_p1`. La aplicación muestra la placa como **SenseCAP Solar P1**. El perfil del gestor de arranque debe coincidir con el perfil que selecciones en la aplicación GDFU.
+
+:::
+
+### Restaurar la aplicación
+
+Si el nodo no tiene la aplicación MeshCore después de instalar el gestor de arranque, restáurala mediante USB. Para una actualización normal de la aplicación por cable, sigue [Borrado de la memoria flash](https://wiki.seeedstudio.com/es/get_started_with_meshcore_solar_node/#borrado-de-la-memoria-flash) y [Flashear firmware](https://wiki.seeedstudio.com/es/get_started_with_meshcore_solar_node/#flashear-firmware) en la guía de introducción a MeshCore.
+
+[PENDIENTE: Confirmar los pasos de restauración por cable y el origen de la compilación de entrada directa.]
+
+## Comprobar la aplicación en ejecución
+
+Devuelve el nodo a su funcionamiento normal. Dos componentes gestionan la actualización: la aplicación gestiona el comando que activa el modo de actualización y el gestor de arranque gestiona la transferencia. Comprueba ambos antes de empezar.
+
+En Repeater Admin, abre la pestaña **Command Line**, envía cada comando por separado y guarda las respuestas:
+
+```text
+ver
+get bootloader.ver
+```
+
+En la unidad de prueba, las respuestas fueron:
+
+| Comando | Respuesta en la unidad de prueba |
+| --- | --- |
+| `ver` | `v1.19.0-a292187-gdfu-test1 (Build: 23-Dec-2026)` |
+| `get bootloader.ver` | `gdfu-2026.12.3` |
+
+Las versiones de la tabla identifican una configuración de prueba. Ambas son compilaciones locales con un sufijo. Una versión pública con la misma versión base puede comportarse de forma diferente.
+
+<details>
+<summary>Cómo el gestor de arranque instalado elige un modo</summary>
+
+<div style={{overflowX:'auto', margin:'1em 0'}}>
+<svg width="100%" viewBox="0 0 612 258" style={{minWidth:465, display:'block', fontFamily:'system-ui, sans-serif'}} role="img" aria-label="At boot, a USB DFU request takes priority. Otherwise, a missing valid application or a radio DFU request leads to GFSK beacons. In all other cases the bootloader runs the application.">
+  <rect width="612" height="258" fill="#f2f7f6" rx="12"/>
+  <g fill="#dce9ed">
+    <rect x="16" y="16" width="318" height="46" rx="8"/>
+    <rect x="16" y="105" width="318" height="46" rx="8"/>
+  </g>
+  <g fill="#076a55">
+    <rect x="412" y="16" width="184" height="46" rx="8"/>
+    <rect x="412" y="105" width="184" height="46" rx="8"/>
+    <rect x="16" y="194" width="318" height="46" rx="8"/>
+  </g>
+  <g stroke="#54797e" strokeWidth="2" fill="none">
+    <path d="M334 39H407l-6 -5m6 5 -6 5M334 128H407l-6 -5m6 5 -6 5"/>
+    <path d="M175 62V100l-5 -6m5 6 5 -6M175 151V189l-5 -6m5 6 5 -6"/>
+  </g>
+  <g fontSize="15" textAnchor="middle" fill="#203f48" fontWeight="600">
+    <text x="175" y="45">¿Se solicitó DFU por USB?</text>
+    <text x="175" y="124">¿No hay una aplicación válida o</text>
+    <text x="175" y="142">se solicitó DFU por radio?</text>
+    <text x="371" y="32">Sí</text>
+    <text x="371" y="121">Sí</text>
+    <text x="197" y="86">No</text>
+    <text x="197" y="175">No</text>
+    <text x="504" y="45" fill="#fff">Entrar en DFU por USB</text>
+    <text x="504" y="134" fill="#fff">Enviar balizas GFSK</text>
+    <text x="175" y="223" fill="#fff">Ejecutar la aplicación</text>
+  </g>
+</svg>
+</div>
+
+El gestor de arranque GDFU da prioridad a DFU por USB cuando se produce un doble reinicio o se reciben los indicadores USB `0x4E` y `0x57`. Una entrada DFU detectada o un valor de `GPREGRET` de `0xA8` o `0xB1` pueden solicitar DFU por radio. Estas reglas por sí solas no identifican una secuencia de botones que funcione para una revisión concreta del P1 Pro.
+
+Si el nodo tiene una aplicación válida, el gestor de arranque vuelve a ella si no se inicia ninguna transferencia en 10 minutos. Si no hay una aplicación válida, sigue enviando balizas. Esperar no puede deshacer un borrado.
+
+</details>
+
+## Entrar en el modo de actualización
+
+Primero configura el proxy, como se describe en [Configurar el proxy](/es/gdfu_long_range_firmware_update#configurar-el-proxy). El proxy debe estar conectado en la aplicación GDFU antes de que el nodo entre en el modo de actualización.
+
+En Repeater Admin, abre la pestaña **Command Line** y comprueba las dos versiones que anotaste anteriormente. Después, envía este comando una vez:
+
+```text
+start ota
+```
+
+En la aplicación probada `v1.19.0-a292187-gdfu-test1`, la respuesta fue:
+
+```text
+OK: 0xXXXXXXXX
+```
+
+Cada `X` sustituye un dígito hexadecimal del ID del destino. Guarda el valor real de forma privada. Lo necesitas para identificar el nodo en la aplicación GDFU.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_05_trigger.png" style={{width:520, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>La respuesta contiene el ID del nodo. Úsalo para identificar la entrada correcta en la aplicación GDFU.</i></div>
+
+:::tip[¿Qué ocurre si la respuesta empieza por "OK - mac"?]
+
+Una compilación anterior, `v1.19.0-a292187`, respondía con `OK - mac: …` e iniciaba en su lugar un servicio de actualización por Bluetooth. El proxy GDFU escucha una baliza de radio, por lo que el nodo no aparece en la aplicación GDFU. En ese caso, comprueba `ver` en Repeater Admin antes de cambiar cualquier ajuste de radio. Para volver a GDFU, consulta [Restaurar la aplicación](#restaurar-la-aplicación). Consulta el [cambio de MeshCore para la entrada directa a GDFU](https://github.com/meshcore-dev/MeshCore/pull/3938) para conocer la diferencia.
+
+:::
+
+:::note[Qué demuestra que se ha encontrado el nodo]
+
+La respuesta `OK: 0x…` solo indica que la aplicación aceptó el comando. Un patrón de LED o el estado de conexión del teléfono no demuestran que el nodo haya entrado en el modo de actualización. El nodo solo está listo cuando su ID aparece en **Targets** en la aplicación GDFU.
+
+:::
+
+## Comprobar el destino
+
+Abre **Targets** en la aplicación GDFU. Pulsa **Scan again** si la lista está vacía. Compara el ID completo con la respuesta que aparece en tu pantalla.
+
+En la configuración de prueba, la entrada mostraba el nombre **SenseCAP Solar P1**, el perfil **915 MHz** y una lectura RSSI de **−56 dBm**. El ID coincidía con la respuesta del nodo.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_06_target.png" style={{width:400, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>El ID está oculto en esta captura de pantalla. Compara el ID de tu pantalla con la respuesta del nodo.</i></div>
+
+Comprueba estos valores antes de continuar:
+
+- **ID**: debe coincidir carácter por carácter con la respuesta del nodo.
+- **Nombre**: la aplicación muestra **SenseCAP Solar P1**. El nombre es más corto que el nombre del producto.
+- **Perfil**: debe coincidir con el perfil del gestor de arranque y el perfil del proxy.
+- **RSSI**: una única lectura de baliza en el proxy. No permite determinar la distancia al nodo.
+
+Detente si el ID es diferente, si la entrada está desactualizada o si la correspondencia de la placa no es segura. La prueba de banco abarca una unidad P1 Pro. No demuestra que el SenseCAP Solar Node P1 (sin Pro) ni todas las revisiones de hardware del P1 Pro sean compatibles.
+
+Cuando la entrada coincida, continúa con [Actualizar el firmware](/es/gdfu_long_range_firmware_update#actualizar-el-firmware) en la guía general. La guía describe cómo elegir el paquete de la aplicación, cómo iniciar la transferencia y cómo interpretar el progreso. La aplicación que instales puede cambiar el comportamiento de `start ota`, así que lee la advertencia del paso 2 de esa guía antes de montar el nodo fuera de tu alcance.
+
+## Verificar y recuperar
+
+### Verificar el nodo después de la actualización
+
+La actualización solo se completa cuando el nodo ejecuta la nueva aplicación. Realiza estas comprobaciones después de que el nodo se reinicie:
+
+1. **Versión completa de la aplicación.** Conéctate al nodo en Repeater Admin y ejecuta `ver`. Compara la cadena de versión completa, incluido cualquier sufijo, con la imagen que seleccionaste.
+2. **Versión del gestor de arranque.** Ejecuta `get bootloader.ver`. El gestor de arranque no cambia en una actualización exclusiva de la aplicación, por lo que la respuesta debería seguir siendo `gdfu-2026.12.3`.
+3. **Identidad.** Compara la identidad del nodo y las claves con tu copia de seguridad privada.
+4. **Configuración.** Compara la región de radio y los demás ajustes con tu copia de seguridad.
+5. **Anuncio.** Comprueba que otros nodos MeshCore reciban un nuevo anuncio del mismo nodo.
+6. **Ping.** Envía un ping desde un dispositivo complementario MeshCore y espera la respuesta.
+
+[PENDIENTE: Registrar las respuestas de versión y los resultados de las comprobaciones de anuncio y ping después del reinicio. Las capturas de pantalla de esta guía no cubren este paso.]
+
+### Recuperar el nodo
+
+Si el nodo no vuelve a funcionar después de la actualización, averigua en qué estado se encuentra.
+
+| Estado del nodo | Qué hacer |
+| --- | --- |
+| El nodo envía balizas y aparece en **Targets** | Corrige el problema original, comprueba el ID y el paquete y, después, inicia una nueva transferencia desde cero. |
+| El nodo ejecuta la aplicación, pero no es accesible | Conéctate mediante USB y comprueba la versión y la configuración. |
+| El nodo no ejecuta ninguna aplicación y no aparece en **Targets** | Restaura mediante USB una aplicación cuyo funcionamiento se haya verificado. Sigue [Dispositivo inutilizado](https://wiki.seeedstudio.com/es/get_started_with_meshcore_solar_node/#dispositivo-inutilizado) en la guía de introducción a MeshCore. |
+| DFU por USB tampoco está disponible | Detente y solicita una reparación específica para la placa. GDFU no puede garantizar una recuperación remota. |
+
+:::danger[Sin reversión ni reanudación]
+
+GDFU escribe la nueva aplicación sobre la que está en ejecución. Una actualización interrumpida deja el nodo sin una aplicación válida y el gestor de arranque no puede restaurar la anterior. Después de encontrar la causa del fallo, inicia una nueva transferencia desde cero.
+
+:::
+
+[PENDIENTE: Añadir las instrucciones de recuperación por USB probadas y los hashes de imágenes cuyo funcionamiento se haya verificado.]
+
+### Qué mostró la prueba de banco
+
+El operador informó de una actualización correcta de la aplicación. Las capturas de pantalla disponibles muestran la respuesta al comando de activación, la entrada en **Targets**, la selección del firmware y el inicio del borrado de la memoria flash. Ninguna captura muestra la pantalla de finalización, el registro completo de la transferencia ni la versión después del reinicio.
+
+| Elemento | Valor en la configuración de prueba |
+| --- | --- |
+| Aplicación antes de la actualización | `v1.19.0-a292187-gdfu-test1`, compilada el 23 de diciembre de 2026 |
+| Gestor de arranque | `gdfu-2026.12.3` con S140 7.3.0 |
+| Proxy | `2026.12.3-diag3` |
+| Perfil de radio | Perfil 3, 915 MHz, 10 dBm seleccionado en la aplicación |
+| Paquete seleccionado | De la comunidad `repeater-v1.19.0 (stable)`, placa `SenseCap Solar repeater` |
+
+Las dos versiones con sufijo son compilaciones locales. No hay pruebas de que los mismos pasos funcionen con la versión pública del proxy y una versión estándar de la aplicación.
+
+## Licencias y fuentes
+
+GDFU es un proyecto de código abierto de la comunidad MeshCore Portugal. Seeed Studio proporciona esta guía como referencia y no distribuye firmware de GDFU.
+
+- [Página del proyecto GDFU](https://www.meshcore.pt/en/projects/gdfu)
+- [Versión v2026.12.3 del gestor de arranque GDFU](https://github.com/jbrazio/gdfu-bootloader/releases/tag/v2026.12.3)
+- [Versión v2026.12.3 del proxy GDFU](https://github.com/jbrazio/gdfu-proxy/releases/tag/v2026.12.3)
+- [Aplicación GDFU](https://github.com/jbrazio/gdfu)
+- [Cambio de MeshCore para el acceso directo a GDFU](https://github.com/meshcore-dev/MeshCore/pull/3938)
+
+El gestor de arranque se basa en Adafruit nRF52 Bootloader y OTAFIX. Está sujeto a la licencia MIT en la raíz del proyecto, con términos independientes para Nordic SDK, SoftDevice y otras bibliotecas incluidas. Consulta [Licencias y fuentes](/es/gdfu_long_range_firmware_update#licencias-y-fuentes) en la guía general para ver la tabla completa de licencias.
+
+## Soporte técnico y debate sobre productos
+
+<p style={{textAlign: 'center'}}>
+  <a href="https://www.facebook.com/groups/1755190828846458" target="_blank">
+    <img
+      src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/BannerQRCode_FBNew.jpg"
+      border="0"
+      style={{width: '90%', maxWidth: '800px', height: 'auto'}}
+    />
+  </a>
+</p>
+
+<div class="button_tech_support_container">
+<a href="https://forum.seeedstudio.com/" class="button_forum"></a>
+<a href="https://www.seeedstudio.com/contacts" class="button_email"></a>
+</div>
+
+<div class="button_tech_support_container">
+<a href="https://discord.gg/eWkprNDMU7" class="button_discord"></a>
+<a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" class="button_discussion"></a>
+</div>
+
+Para consultas sobre el hardware P1 Pro, comparte la revisión de la placa y los síntomas sin datos sensibles en el [foro de Seeed](https://forum.seeedstudio.com/). Para cuestiones sobre el funcionamiento de GDFU, comunica las versiones de la aplicación, el proxy y el gestor de arranque al proyecto original correspondiente. Mantén privadas las copias de seguridad de identidad, las claves privadas, las direcciones y los registros sin censurar.

@@ -9,11 +9,11 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro
 sku: 10003420
 last_update:
-  date: 09/21/2026
+  date: '2026-12-22'
   author: Seeed Studio
 url: https://wiki.seeedstudio.com/recamera_pro/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # Start Here
@@ -67,7 +67,7 @@ New to reCamera Pro? Follow these three steps in order:
 - [Choose a development path](/recamera_pro_dev_path/)
 - [Build a minimal SDK application](/recamera_pro_sdk_setup/)
 - [Terminal, SSH and debug UART](/recamera_pro_terminal/)
-- [Develop with AI coding agents](/recamera_pro_development_cpp_skill/)
+- [Use the Skill (Python SDK)](/recamera_pro_python_sdk_skill/)
 - [Camera / audio / inference pipelines](/recamera_pro_media_dev/)
 - Peripherals: [IMU data](/recamera_pro_imu_usage/) · [MIPI-DSI display](/recamera_pro_mipi_dsi_screen_usage/) · [speaker & volume](/recamera_pro_speaker_usage/) · [GPIO pins](/recamera_pro_gpio_guide/)
 - Examples: [tilt & shake detection](/recamera_pro_imu_tilt_shake_detection/) · [visual wake + speech recognition](/recamera_pro_visual_wake_stt/)

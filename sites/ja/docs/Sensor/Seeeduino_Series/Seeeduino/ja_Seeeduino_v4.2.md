@@ -1,5 +1,5 @@
 ---
-description: Seeeduino v4.2
+description: "Seeeduino v4.2 は、3.3 V/5 V のシステム電圧切り替えスイッチと 3 つの Grove コネクタを搭載した、Arduino UNO 互換の ATmega328P 開発ボードです。"
 title: Seeeduino v4.2
 keywords:
   - Seeeduino_Series
@@ -7,9 +7,9 @@ image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Seeeduino_v4.2
 sku: 102010026
 last_update:
-  date: 05/15/2025
+  date: 1/12/2022
   author: jianjing Huang
-createdAt: '2025-05-27'
+createdAt: '2023-01-12'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Seeeduino_v4.2/
 ---

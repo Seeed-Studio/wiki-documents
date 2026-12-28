@@ -1,23 +1,23 @@
 ---
-description: 特定の音が検出されたときに、MQTT を使用してメッセージとカメラスナップショットを Home Assistant に送信するように reCamera Pro を統合します。
-title: Home Assistant：音声トリガー付き写真アラート
+description: reCamera Pro を Home Assistant と連携し、MQTT を使用して特定の音を検出したときにメッセージとカメラのスナップショットを送信します。
+title: 'Home Assistant：音を検出して写真を通知'
 keywords:
   - reCamera
   - reCamera Pro
   - Home Assistant
   - MQTT
-  - Sound Detection
-  - Edge AI
+  - 音声検出
+  - エッジ AI
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/Application/reCamera_HA_Voice_Capture/reCamera-PRO_Voice_Capture.gif
 slug: /recamera_pro_ha_sound_alert
 sku: 10003420
 sidebar_position: 13
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/ja/recamera_pro_ha_sound_alert/
-createdAt: '2026-07-30'
-updatedAt: '2026-09-23'
+createdAt: '2026-07-28'
+updatedAt: '2026-09-21'
 ---
 
 # reCamera Pro と Home Assistant の連携：音声トリガー付き写真アラート

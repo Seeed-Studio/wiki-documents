@@ -1,5 +1,5 @@
 ---
-description: Getting Started with XIAO ePaper Display Board(nRF52840) - EN04
+description: "XIAO ePaper Display Board EN04 powered by ultra-low-power XIAO nRF52840 Plus (BLE 5.0) supporting 24-pin and 50-pin ePaper panels, Li-Po charging, and OpenDisplay/OpenEPaperLink."
 title: Getting Started with EN04
 keywords:
   - epaper
@@ -11,7 +11,7 @@ last_update:
   date: 10/8/2026
   author: Nemo
 createdAt: '2025-09-25'
-updatedAt: '2026-10-08'
+updatedAt: '2026-10-20'
 url: https://wiki.seeedstudio.com/epaper_EN04/
 ---
 import Tabs from '@theme/Tabs';

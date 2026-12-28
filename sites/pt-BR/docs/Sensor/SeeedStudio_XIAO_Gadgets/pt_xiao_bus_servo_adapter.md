@@ -1,6 +1,6 @@
 ---
-description: Introdução ao XIAO Bus Servo Adapter
-title: Introdução ao XIAO Bus Servo Adapter
+description: "Placa controladora de servos com barramento serial UART e XIAO ESP32-C3 Bus Servo Adapter para controlar servos inteligentes da série ST/SC em braços robóticos e hexápodes."
+title: Primeiros passos com o XIAO Bus Servo Adapter
 keywords:
   - servo
 image: https://files.seeedstudio.com/wiki/bus_servo_driver_board/10.webp
@@ -10,7 +10,7 @@ last_update:
   date: 05/26/2025
   author: Citric
 createdAt: '2025-05-30'
-updatedAt: '2026-03-20'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/pt-br/xiao_bus_servo_adapter/
 ---
 

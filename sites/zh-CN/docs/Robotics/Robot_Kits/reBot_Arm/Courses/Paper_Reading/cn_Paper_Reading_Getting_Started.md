@@ -25,10 +25,10 @@ translation:
   skip: [zh-CN]
 sku: 100019336,100065783,100095532,100063143,100045679,100040187,114993666,114993667,114993668,101090144
 last_update:
-  date: 2026-10-22
+  date: 2026-12-01
   author: LiuJunJie
 createdAt: '2026-10-16'
-updatedAt: '2026-10-22'
+updatedAt: '2026-12-01'
 url: https://wiki.seeedstudio.com/cn/robotics/paper_reading_getting_started/
 ---
 
@@ -69,7 +69,7 @@ import '/src/css/paper-reading-style.css';
     </ul>
   </div>
   <div className="sensecraft-banner__actions">
-    <a className="sensecraft-banner__cta" href="https://sensecraft.seeed.cc/zh?utm_source=rebot_wiki&utm_medium=wiki&utm_campaign=sensecraft_banner" target="_blank" rel="noopener noreferrer">前往 SenseCraft Robotics ↗</a>
+    <a className="sensecraft-banner__cta" href="https://sensecraft.seeed.cc/zh/download?utm_source=rebot_wiki&utm_medium=wiki&utm_campaign=sensecraft_banner" target="_blank" rel="noopener noreferrer">前往 SenseCraft Robotics ↗</a>
     <a className="sensecraft-banner__link" href="/cn/sensecraft_robotics/">软件使用教程</a>
   </div>
 </div>
@@ -101,6 +101,7 @@ import '/src/css/paper-reading-style.css';
       <ul className="paper-reading-directory-list">
         <li><a href="/cn/robotics/paper_reading_smolvla/">SmolVLA 论文精读</a></li>
         <li><a href="/cn/robotics/paper_reading_evo1/">Evo-1 论文精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_nat_vla/">NAT VLA 论文精读</a></li>
       </ul>
       <h3>第三部分：π 系列机器人基础模型</h3>
       <ul className="paper-reading-directory-list">
@@ -113,10 +114,25 @@ import '/src/css/paper-reading-style.css';
         <li><a href="/cn/robotics/paper_reading_gr00t_n1/">GR00T N1 论文精读</a></li>
         <li><a href="/cn/robotics/paper_reading_eo1/">EO-1 论文精读</a></li>
         <li><a href="/cn/robotics/paper_reading_wall_oss/">WALL-OSS 论文精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_lingbot_vla2/">LingBot-VLA 2.0 论文精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_dm05/">DM0.5 博客精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_g05/">G0.5 论文精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_fineart_vla/">FineART-VLA 论文精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_molmoact2/">MolmoAct2 论文精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_x_vla/">X-VLA 论文精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_wall_oss_05/">WALL-OSS-0.5 论文精读</a></li>
       </ul>
       <h3>第五部分：世界模型与 Video-Action</h3>
       <ul className="paper-reading-directory-list">
         <li><a href="/cn/robotics/paper_reading_vla_jepa/">VLA-JEPA 论文精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_lingbot_va/">LingBot-VA 论文精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_gr00t_2/">GR00T 2 论文精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_lawam/">LaWAM 论文精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_fastwam/">Fast-WAM 论文精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_long_wam/">Long-WAM 论文精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_flux3/">FLUX 3 Action 技术报告精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_cosmos3/">Cosmos 3 技术报告精读</a></li>
+        <li><a href="/cn/robotics/paper_reading_praxis_1/">Praxis-1 技术报告精读</a></li>
       </ul>
       <span className="paper-reading-update-badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">

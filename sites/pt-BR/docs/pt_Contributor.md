@@ -79,8 +79,7 @@ Desejamos expressar nossa gratidão aos nossos contribuidores oferecendo uma var
 Dependendo das dificuldades estimadas ***(Nível 0/1/2/3)*** e do tempo estimado de trabalho ***(1/3/7/15 dias)***, bem como do tempo real gasto e do conteúdo enviado, ofereceremos diferentes níveis de recompensas.
 
 1. Produtos Seeed e bônus em dinheiro serão fornecidos aos nossos contribuidores como um gesto de agradecimento.
-2. Para os contribuidores que entrarem em nosso **"Ranger Program"** *(a ser anunciado em breve)*, ofereceremos recompensas ainda mais empolgantes, incluindo acesso aos nossos produtos em fase de protótipo.
-3. Além disso, todos os contribuidores e suas contribuições serão reconhecidos e exibidos em nossa plataforma wiki como um gesto de agradecimento.
+2. Além disso, todos os contribuidores e suas contribuições serão reconhecidos e exibidos em nossa plataforma wiki como um gesto de agradecimento.
 
 ## Quais são alguns exemplos de tarefas disponíveis?
 

@@ -1,24 +1,24 @@
 ---
-description: reCamera Pro 上で、視線トリガー式のオンデバイス二言語ストリーミング音声認識システムを、ターミナル・Web・RTSP ステータスビュー付きでデプロイする方法を学びます。
-title: Visual Wake とオフライン音声認識
+description: reCamera Pro に、視線をトリガーとするデバイス上のバイリンガルストリーミング音声認識システムを導入し、ターミナル、ウェブ、RTSP で状態を確認する方法を学びます。
+title: 視覚ウェイクとオフライン音声認識
 keywords:
   - reCamera Pro
   - RV1126B
   - RKNN
-  - visual wake
-  - speech recognition
+  - 視覚ウェイク
+  - 音声認識
   - Zipformer
-  - edge AI
+  - エッジ AI
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/Application/recamera_pro_visual_wake_stt/gpt_images.png
 slug: /recamera_pro_visual_wake_stt
 sku: 10003420
 sidebar_position: 11
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/ja/recamera_pro_visual_wake_stt/
-createdAt: '2026-08-26'
-updatedAt: '2026-09-23'
+createdAt: '2026-08-24'
+updatedAt: '2026-09-21'
 ---
 
 # reCamera Pro で Visual Wake とオフライン音声認識システムを構築する

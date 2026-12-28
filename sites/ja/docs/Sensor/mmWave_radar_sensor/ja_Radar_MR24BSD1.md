@@ -1,15 +1,15 @@
 ---
-description: 24GHz mmWave 睡眠呼吸監視
-title: 24GHz mmWave 睡眠呼吸監視
+description: "非接触で人の睡眠中の呼吸と睡眠の質をモニタリングするための、MR24BSD1 24 GHz ドップラー mmWave UART レーダーセンサーモジュール。"
+title: 24GHz mmWave 睡眠呼吸モニタリング
 keywords:
-  - mmWave_radar_sensor
+  - mmWave_レーダーセンサー
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR24BSD1
 sku: 101990885
 last_update:
   date: 1/12/2023
   author: jianjing Huang
-createdAt: '2025-05-27'
+createdAt: '2023-01-12'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Radar_MR24BSD1/
 ---

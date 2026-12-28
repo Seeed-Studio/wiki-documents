@@ -1,8 +1,8 @@
 ---
-description: Introducción a XIAO ePaper Display Board(ESP32-S3) - EE04
-title: Introducción a EE04
+description: "Placa de pantalla de tinta electrónica XIAO EE04 con XIAO ESP32-S3 Plus, compatible con paneles de tinta electrónica FPC de 24 y 50 pines, con carga de batería Li-Po y 3 botones de usuario."
+title: Primeros pasos con EE04
 keywords:
-  - epaper
+  - tinta electrónica
 image: https://files.seeedstudio.com/wiki/Epaper/EE04/EE04_2.webp
 slug: /epaper_ee04
 sidebar_position: 3

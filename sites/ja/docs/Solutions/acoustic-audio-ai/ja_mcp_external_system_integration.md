@@ -20,7 +20,7 @@ last_update:
   author: Spencer
 tags:
   - mcp
-  - agents
+  - エージェント
 createdAt: '2025-12-01'
 updatedAt: '2026-05-07'
 url: https://wiki.seeedstudio.com/ja/mcp_external_system_integration/

@@ -1,23 +1,23 @@
 ---
-description: reCamera Pro からの AI 検出結果を HTTP または UART シリアルポート経由で外部システムに送信します。
+description: reCamera Pro から HTTP または UART シリアルポートを介して AI 検出結果を外部システムに送信します。
 title: HTTP または UART で検出結果を送信する
 keywords:
   - reCamera
   - reCamera Pro
   - HTTP
   - UART
-  - AI inference
-  - detection output
+  - AI 推論
+  - 検出結果の出力
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_http_uart
 sku: 10003420
 sidebar_position: 11
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: Sizhao zhou
 url: https://wiki.seeedstudio.com/ja/recamera_pro_http_uart/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # HTTP または UART で検出結果を送信する

@@ -1,5 +1,5 @@
 ---
-description: 开始使用适用于 Meshtastic 的 SenseCAP MeshTracker X1。本教程将介绍该设备的设置指南和常见问题解答指南
+description: 开始使用适用于 Meshtastic 的 SenseCAP MeshTracker X1。本教程将介绍该设备的设置指南和常见问题指南
 title: 开始使用 Meshtastic
 keywords:
   - 追踪器
@@ -9,10 +9,10 @@ slug: /x1_get_started_for_meshtastic
 sku: 100087698
 sidebar_position: 1
 last_update:
-  date: 10/30/2026
-  author: Michelle Huang
+  date: 11/26/2026
+  author: Advent Jiang
 createdAt: '2026-07-13'
-updatedAt: '2026-10-30'
+updatedAt: '2026-11-26'
 url: https://wiki.seeedstudio.com/cn/x1_get_started_for_meshtastic/
 ---
 import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
@@ -26,13 +26,25 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 ## 入门指南
 
+### 快速预览
+
+<div className="table-center">
+  <video width="730" height="500" autoPlay muted playsInline controls>
+    <source
+      src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/x1-open-box.mp4"
+      type="video/mp4"
+    />
+    您的浏览器不支持 video 标签。
+  </video>
+</div>
+
 
 ### 打开设备电源
 
-短按一次按键即可打开设备电源。会有一个上升的提示音，并且绿色 🟢 指示灯会常亮约 1 秒。
+短按一次按键即可打开设备电源。此时会有一个上升的提示音，并且绿色 🟢 指示灯会常亮约 1 秒。
 
 :::tip
-如果按下按钮时设备没有响应，请先为其充电。不要使用快充充电器。
+如果按下按键后设备没有响应，请先为其充电。请不要使用快充充电器。
 ::: 
 
 ### 关闭设备电源
@@ -78,7 +90,7 @@ import TabItem from '@theme/TabItem';
 
 ### 配置 LoRa
 
-为了开始在 Mesh 网络中通信，你必须设置所在区域。该设置控制设备使用的频率范围，应根据你所在的地区进行设置。
+为了开始在 Mesh 网络中通信，您必须先设置所在区域。该设置会控制设备使用的频率范围，应根据您所在的地区进行设置。
 
 <Tabs>
 <TabItem value="ios" label="IOS App">
@@ -104,10 +116,10 @@ import TabItem from '@theme/TabItem';
 更多完整列表请参考 [LoRa Region by Country](https://meshtastic.org/docs/configuration/region-by-country/)。
 
 :::info
-**EU_868** 必须遵守每小时 10% 的占空比限制，以滚动 1 小时为周期、每分钟计算一次。当你的设备达到该限制时，将会停止发射，直到再次被允许。
+**EU_868** 必须遵守每小时 10% 的占空比限制，以滚动 1 小时为周期、每分钟计算一次。当达到限制时，您的设备将停止发射，直到再次被允许。
 :::
 
-现在你已经在设备上设置了 LoRa 区域，可以继续配置任意适合你需求的 [LoRa Configs](https://meshtastic.org/docs/configuration/radio/lora/)。
+现在您已经在设备上设置好了 LoRa 区域，可以继续配置任意适合您需求的 [LoRa Configs](https://meshtastic.org/docs/configuration/radio/lora/)。
 
 ### 设备状态
 
@@ -179,20 +191,31 @@ import TabItem from '@theme/TabItem';
 :::caution note
 请 `不要使用 OTA` 更新固件，这可能会导致设备完全损坏。详细信息请[点击这里](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/ota/)
 :::
+
+**出厂固件**
+
+X1 出厂时已预装 Meshtastic 固件 **v2.7.23**（[`firmware-mesh-tracker-x1-2.7.23.2546839.uf2`](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/firmware-mesh-tracker-x1-2.7.23.2546839.uf2)）。如果您想恢复出厂固件，可以下载此版本并通过 Web Flasher 或 DFU 模式进行刷写。
+
+:::note
+**为什么 X1 没有 v2.7.26 版本的固件？**
+
+Meshtastic 团队在 X1 发布之前就将 v2.7.26 发布为稳定版本，因此没有为该设备制作专门的 v2.7.26 构建。官方团队也决定不再将 v2.8 的错误修复回移到 v2.7 分支，因此之后也不会新增该版本。如果您需要最新的修复，请通过 Web Flasher 刷写最新的稳定版本。
+:::
+
 #### 步骤 1：进入 DFU 模式
 
-通过 Web Flasher 进入 DFU。如果多次失败，请手动进入 DFU。
+通过 Web Flasher 进入 DFU 模式。如果多次失败，请手动进入 DFU 模式。
 
 <Tabs>
 <TabItem value="method1" label="通过 Web Flasher">
 
 访问 [Meshtastic Web Flasher](https://flasher.meshtastic.org/)。
 
-将设备连接到电脑，在设备列表中选择 `SenseCAP Mesh Tracker X1`，并选择最新固件，然后点击 `Flash`。
+将设备连接到电脑，在设备列表中选择 `SenseCAP Mesh Tracker X1` 并选择最新固件，然后点击 `Flash`。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/SelectX1111.png" alt="pir" width={800} height="auto" /></p>
 
-点击 `Enter DFU Mode`，此时会显示一个名为 `X1 xxx` 的串口。点击并连接它。 
+点击 `Enter DFU Mode`，此时会出现一个名为 `X1 xxx` 的串口。点击并连接它。 
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/SerialSelectionX111.png" alt="pir" width={800} height="auto" /></p>
 
@@ -200,10 +223,10 @@ import TabItem from '@theme/TabItem';
 
 <TabItem value="method2" label="手动进入">
 
-尝试手动进入 DFU 模式：按住设备按键不放，然后**迅速**通过 USB 线将设备连接到电脑，持续按住按键直到白色 ⚪️ 指示灯亮起。
+尝试手动进入 DFU 模式：按住设备按键不放，然后**迅速**通过 USB 线将设备连接到电脑，保持按键按下，直到白色 ⚪️ 指示灯亮起。
 
 :::warning
-要成功进入 DFU 模式，你需要快速完成上述操作，可能需要多次尝试。
+要成功进入 DFU 模式，需要快速完成上述操作。您可能需要多次尝试。
 :::
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/lv_0_20260817162729.gif" alt="pir" width={300} height="auto" /></p>
@@ -211,7 +234,7 @@ import TabItem from '@theme/TabItem';
 </TabItem>
 </Tabs>
 
-当 X1 处于 DFU 模式时，白色 ⚪️ 指示灯会常亮。同时，你的电脑上应显示一个名为 `X1` 的驱动器。
+当 X1 处于 DFU 模式时，白色 ⚪️ 指示灯会常亮。同时，您的电脑上应出现一个名为 `X1` 的驱动器。
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/X1DriveMAC.png" alt="pir" width={300} height="auto" /></p>
 
 #### 步骤 2：擦除 Flash
@@ -240,7 +263,7 @@ import TabItem from '@theme/TabItem';
 
 ### 配置 GPS
 
-请将 GPS 设置为启用状态。你可以调整更新间隔和广播间隔，以获取更实时的位置信息。
+请将 GPS 设置为启用状态。您可以调整更新间隔和广播间隔，以获取更加实时的位置数据。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS.png" alt="pir" width={500} height="auto" /></p>
 
@@ -251,7 +274,7 @@ import TabItem from '@theme/TabItem';
 
 ### 通过网页连接
 
-如果你想在网页端发送文本消息并与其他节点通信，现在可以将设备连接到 [Meshtastic 网站](https://client.meshtastic.org/messages/broadcast/0)。 
+如果您想在网页端发送文本消息并与其他节点通信，现在可以将设备连接到 [Meshtastic 网站](https://client.meshtastic.org/messages/broadcast/0)。 
 
   步骤 1：打开网页
 
@@ -259,11 +282,11 @@ import TabItem from '@theme/TabItem';
 
   步骤 2：添加新设备 
 
-    点击 "+ New Connection"。 
+    点击 “+ New Connection”。 
 
   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/WebsiteAddNewConnection.png" alt="pir" width={600} height="auto" /></p>
 
-    有两种连接方式，你可以选择自己偏好的方式。
+    有两种连接方式，您可以选择自己喜欢的方式。
 
 <Tabs>
 
@@ -277,44 +300,44 @@ import TabItem from '@theme/TabItem';
 
 <TabItem value="12" label="Serial">
 
-    选择串口方式。打开设备管理器查看设备连接到哪个端口，然后在弹出的窗口中选择该端口。
+    选择串口方式。打开设备管理器查看设备连接到哪个端口。在弹出窗口中选择该端口。
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/WebsiteSerialConnection.png" alt="pir" width={1000} height="auto" /></p>
 
 </TabItem>
 </Tabs>
 
-  你的设备会显示在列表中。点击进行连接。如果连接成功，你可以在网页上直接查看设备状态。
+  你的设备会显示在列表中。点击进行连接。如果连接成功，你可以直接在网页上看到设备状态。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/Websitestatus.png" alt="pir" width={300} height="auto" /></p>
 
 ### 配置传感器
 
-|传感器|描述|
+|传感器|说明|
 |-|-|
-|压力|✅|
+|气压|✅|
 |6 轴传感器（后续版本）|✅|
 |3 轴传感器（后续版本）|✅|
 
 **蜂鸣器和 LED 配置**
 
-||类型|输出 PIN|
+||类型|输出引脚|
 |-|-|-|
 |蜂鸣器|PWM 蜂鸣器|25|
 |LED|RGB|R:03<br/>G:24<br/>B:28|
 |振动|-|05|
 
 <Tabs>
-<TabItem value="ios" label="IOS 应用">
+<TabItem value="ios" label="IOS App">
 
-导航到 `Settings` -> `External Notification` -> 启用 `GPIO` -> 设置 `Output Pin GPIO`。
+进入 `Settings` -> `External Notification` -> 启用 `GPIO` -> 设置 `Output Pin GPIO`。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/buzzer-en.png" alt="pir" width={600} height="auto" /></p>
 
 </TabItem>
 
-<TabItem value="android" label="Android 应用">
+<TabItem value="android" label="Android App">
 
-导航到 `Settings` -> `External Notification` -> 启用 `GPIO` -> 设置 `Output Pin GPIO`。
+进入 `Settings` -> `External Notification` -> 启用 `GPIO` -> 设置 `Output Pin GPIO`。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/buzzer-an.png" alt="pir" width={500} height="auto" /></p>
 
@@ -329,58 +352,58 @@ import TabItem from '@theme/TabItem';
 
 ### 配置铃声
 
-导航到 `Settings` -> `Ringtone Config`，然后输入你想用于外部通知的 RTTTL 铃声字符串。
+进入 `Settings` -> `Ringtone Config`，然后输入你想用于外部通知的 RTTTL 铃声字符串。
 
 <Tabs>
-<TabItem value="ios" label="IOS 应用">
+<TabItem value="ios" label="IOS App">
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/T1000E20260410.png" alt="pir" width={500} height="auto" /></p>
 
 </TabItem>
 
-<TabItem value="android" label="Android 应用">
+<TabItem value="android" label="Android App">
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/ringtonex1.png" alt="pir" width={900} height="auto" /></p>
 
 </TabItem>
 </Tabs>
 
 <Tabs>
-<TabItem value="13" label="塞尔达传说：获得道具">
+<TabItem value="13" label="The Legend of Zelda: Item Get">
 
 ```plain
 24:d=16,o=5,b=120:g,c6,d6,2g6
 ```
 </TabItem>
 
-<TabItem value="14" label="超级马里奥主题曲（短版）">
+<TabItem value="14" label="Super Mario Theme (Short)">
 
 ```plain
 24:d=4,o=5,b=100:16e6,16e6,32p,8e6,16c6,8e6,8g6,8p,8g
 ```
 </TabItem>
 
-<TabItem value="15" label="马里奥金币">
+<TabItem value="15" label="Mario Coin">
 
 ```plain
 24:d=8,o=6,b=200:b,e7
 ```
 </TabItem>
 
-<TabItem value="16" label="诺基亚铃声">
+<TabItem value="16" label="Nokia Ringtone">
 
 ```plain
 24:d=4,o=5,b=180:8e6,8d6,f#,g#,8c#6,8b,d,e,8b,8a,c#,e,2a
 ```
 </TabItem>
 
-<TabItem value="17" label="马里奥能量提升">
+<TabItem value="17" label="Mario Power-Up">
 
 ```plain
 powerup:d=16,o=5,b=200:g,a,b,c6,d6,e6,f#6,g6,a6,b6,2c7
 ```
 </TabItem>
 
-<TabItem value="18" label="摩尔斯电码 CQ">
+<TabItem value="18" label="Morse Code CQ">
 
 ```plain
 24:d=16,o=6,b=120:8c,p,c,p,8c,p,c,4p,8c,p,8c,p,c,p,8c,8p
@@ -403,7 +426,7 @@ powerup:d=16,o=5,b=200:g,a,b,c6,d6,e6,f#6,g6,a6,b6,2c7
 
 <TabItem value="aaa" label="IOS">
 
-导航到 `Setting` -> `External Notification`
+进入 `Setting` -> `External Notification`
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/ExternalNotificationIOS.png" alt="pir" width={300} height="auto" /></p>
 
@@ -419,7 +442,7 @@ powerup:d=16,o=5,b=200:g,a,b,c6,d6,e6,f#6,g6,a6,b6,2c7
 
 <TabItem value="bbb" label="Android">
 
-导航到 `Setting` -> `Module Configuration` -> `External Notification`
+进入 `Setting` -> `Module Configuration` -> `External Notification`
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/Module_Notification_Android.png" alt="pir" width={600} height="auto" /></p>
 
@@ -442,8 +465,8 @@ powerup:d=16,o=5,b=200:g,a,b,c6,d6,e6,f#6,g6,a6,b6,2c7
 ### 如何查看设备 ID
 
 <Tabs>
-<TabItem value="23" label="查看设备背面">
-MAC 地址的 `最后四位数字` 即为设备 ID
+<TabItem value="23" label="Check the device back">
+MAC 地址的 `后四位` 即为设备 ID
 
 例如，下方设备的设备 ID 为 `A0D4`
 
@@ -451,10 +474,10 @@ MAC 地址的 `最后四位数字` 即为设备 ID
 
 </TabItem>
 
-<TabItem value="22" label="通过串口工具">
+<TabItem value="22" label="Via Serial Tool">
 访问 [Meshtastic Web Flasher](https://flasher.meshtastic.org/).<br/>
 
- 点击 `Open Serial Monitor`，将设备连接到你的电脑，查看串口日志，查找关键字 `using nodenum`。
+ 点击 `Open Serial Monitor`，将设备连接到电脑，查看串口日志，关键字 `using nodenum`。
 
  <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/monitor2.png" alt="pir" width={800} height="auto" /></p>
 
@@ -466,57 +489,83 @@ MAC 地址的 `最后四位数字` 即为设备 ID
 
 ### 如何重启设备
 
-按住按键不放，然后连接充电线，并立即松开按键。
+按住按键，然后连接充电线，并立即松开按键。
 
 ### 温度读数精度
 
-温度数据是从气压计中读取的，而不是从独立的温度传感器中读取。设备在运行时会产生热量，因此测得的温度会高于实际温度。
+温度数据是从气压计中读取的，而不是来自独立的温度传感器。设备在运行时会产生热量，因此测得的温度会高于实际温度。
 
 ### 功耗
 
-你可以通过 [Power Consumption Table](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Ffiles.seeedstudio.com%2Fwiki%2FSenseCAP%2FMeshTrackerX1%2FX1_for_Meshtastic_Consumption_Test_and_Battery_Life_Calculation.xlsx&wdOrigin=BROWSELINK) 来计算功耗。该设备配备了高电压电池。当电池电量较低时，会加速放电过程。该设备配备了高电压电池。当电池电量较低时，会加速放电过程。因此你会注意到，当电池电量较低时，设备的耗电速度会非常快。
+你可以通过 [Power Consumption Table](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Ffiles.seeedstudio.com%2Fwiki%2FSenseCAP%2FMeshTrackerX1%2FX1_for_Meshtastic_Consumption_Test_and_Battery_Life_Calculation.xlsx&wdOrigin=BROWSELINK) 来计算功耗。该设备配备了高压电池。当电池电量较低时，会加速放电过程。该设备配备了高压电池。当电池电量较低时，会加速放电过程。因此你会注意到，当电池电量较低时，设备的耗电速度会非常快。
+
+### 为什么消息只能单向送达？
+
+如果你经常能收到另一个节点的消息，但你的回复很少能到达对方，可能存在**非对称链路**。例如，高功率节点即使在你的回复过弱、对方无法接收时，仍可能把消息送到你这里。该节点附近的干扰也可能掩盖你的回复。仅一次消息丢失并不能说明存在硬件故障。
+
+1. 检查两台无线电是否使用相同的区域、调制解调器预设和频率槽。进行信道测试时，请匹配信道名称和密钥。
+2. 在开阔区域的短距离内，轮流在该信道上发送几条带编号的消息。检查两端实际收到了哪些编号。广播确认可能只是表示另一个节点转发了该消息。
+3. 在原来的距离重复测试。如果只有一个方向变得不可靠，请升高天线，或将接收节点远离附近的发射源后重试。
+
+### 为什么其他节点上显示的位置有偏移？
+
+这是预期行为，而不是 GPS 或硬件故障。每个信道都有一个**位置精度（Position precision）**设置，默认是 **13 bits**。这会将你广播的每个位置四舍五入到约 ±2.9 km 的网格（共享信道的隐私默认设置），而你自己的设备通过蓝牙显示的是全精度定位——因此你在本机上看到的位置是准确的，但其他节点看到的会有偏移。
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-off.png" alt="Precise location off, slider at ±2.9 km" width={300} height="auto" /></p>
+
+如需发送全精度位置，请在**每一台**设备上启用：
+
+1. 在 Meshtastic 应用中打开 **Channels** 并点击你的信道。
+2. 打开 **Precise location**（将精度设置为 32 = 全精度）。
+3. 在每台设备上重复上述操作——该设置在发送端生效。
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/MeshGPS/meshtastic-faq-precise-location-on.jpg" alt="Precise location on (full precision)" width={300} height="auto" /></p>
+
+CLI 备用方式：`meshtastic --ch-set module_settings.position_precision 32 --ch-index 0`
+
+**注意（固件 2.8+）：** 公共信道（无密钥、默认密钥或单字节密钥）被限制为 15 bits（约 729 m）。如需全精度，请使用**带随机密钥的私有信道**。
 
 ## 故障排查
 
 ### 固件更新失败 / OTA 恢复
 
-如果 SenseCAP MeshTracker X1 在固件更新后无法启动、没有响应，或白色 ⚪️ LED 保持常亮，设备可能卡在 DFU 模式。请尝试以下操作：
+如果你的 SenseCAP MeshTracker X1 无法启动、无响应，或者在固件更新后白色 ⚪️ LED 一直常亮，设备可能卡在 DFU 模式。请尝试以下操作：
 
-1. 强制重启以退出 DFU 模式：断开 USB 充电线，按住设备按键，连接 USB 充电线，然后立即松开按键。不要持续按住按键——连接充电线后按住超过 3 秒会强制设备重新进入 DFU 模式。
-2. 检查设备是否正常启动。如果没有，请使用 USB 数据线将设备连接到电脑，按照[步骤 1：进入 DFU 模式](#步骤-1进入-dfu-模式)操作，然后执行[步骤 2：擦除 Flash](#步骤-2擦除-flash)和[步骤 3：刷写固件](#步骤-3刷写固件)，重新安装 Meshtastic 固件。
-3. 如果设备仍然无法恢复，请按照 [Bootloader 安装](#bootloader-安装)重新烧录 bootloader，然后再安装应用固件。
+1. 强制重启以退出 DFU 模式：拔下 USB 充电线，按住设备按键，连接 USB 充电线，并立即松开按键。不要一直按住按键——在连接线缆后继续按住超过 3 秒会使设备再次进入 DFU 模式。
+2. 检查设备是否能正常启动。如果仍然不能，使用 USB 数据线将设备连接到电脑，并按照 [Step 1: Enter DFU mode](#step-1-enter-dfu-mode) 操作，然后执行 [Step 2: Flash Erase](#step-2-flash-erase) 和 [Step 3: Flash Firmware](#step-3-flash-firmware) 重新安装 Meshtastic 固件。
+3. 如果设备仍然无法恢复，请按照 [Bootloader Installation](#bootloader-installation) 重新烧录 bootloader，然后重新安装应用固件。
 
-在固件擦除或刷写过程中，不要强制重启或拔出 USB 线。如果设备无法进入 DFU 模式或无法被电脑识别，请联系技术支持。
+在固件擦除或烧录过程中，请不要强制重启或拔掉 USB 线。如果设备无法进入 DFU 模式或无法被电脑识别，请联系技术支持。
 
-### 设备无法开机
+### 设备始终无法开机
 
-- 当 LED 指示灯和蜂鸣器未激活时，设备可能看起来像是已关机。在执行上述步骤之前，建议先 `检查以下参数`：
+- 当 LED 指示灯和蜂鸣器未激活时，设备可能看起来像是关机状态。在执行上述步骤之前，建议先 `check the following parameters`：
 
  <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/LEDLightEnable.png" alt="pir" width={600} height="auto" /></p>
 
-- 使用一根已知正常的 USB 线，持续 `为设备充电` 1–2 小时，以确保电池有足够电量唤醒系统。
+- 使用一根已知正常工作的 USB 线连续为设备 `charge the device` 充电 1–2 小时，以确保电池有足够电量唤醒系统。
 
-- 如果设备在充电后仍然没有响应，请按如下方式 `执行硬重置`：拔下 USB 线。按住按键不放，然后插入 USB 线，随后立即松开按键。 
+- 如果设备在充电后仍然没有响应，请按如下方式 `perform a hard reset`：拔下 USB 线。按住按键不放，然后插入 USB 线，随后立即松开按键。 
 
- - 如果仍然无效，将 USB 线连接到电脑。按住设备按键，然后将设备连接到电脑，再松开按键，查看电脑中是否弹出一个磁盘。如果有，请重新安装 bootloader
+ - 如果仍然无效，将 USB 线连接到电脑。按住设备按键，然后将设备连接到电脑，再松开按键，查看电脑中是否弹出一个磁盘。如果有，请重新安装 bootloader。
 
 ### 设备卡在启动循环中
 
-**现象说明：**
+**描述：**
 
-设备会不断重启，串口会反复连接和断开。
+设备会反复重启，串口会反复连接和断开。
 
 **解决方案：**
 
-- 步骤 1：尝试手动进入 DFU 模式：按住设备按键，然后**迅速**通过 USB 线将设备连接到电脑，持续按住按键直到白色 ⚪️ LED 亮起。
+- 步骤 1：尝试手动进入 DFU 模式：按住设备按键，然后**快速**通过 USB 线将设备连接到电脑，持续按住按键，直到白色 ⚪️ LED 亮起。
 
 :::warning
-要成功进入 DFU 模式，你需要快速完成这一操作。可能需要多次尝试。
+要成功进入 DFU 模式，需要快速完成此操作。你可能需要尝试多次。
 :::
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/lv_0_20260817162729.gif" alt="pir" width={300} height="auto" /></p>
 
-如果白色 LED 常亮，则表示设备已进入 DFU 模式。
+如果白灯常亮，则表示设备处于 DFU 模式。
 
 - 步骤 2：[擦除 Flash](https://wiki.seeedstudio.com/cn/x1_get_started_for_meshtastic/#step-2-flash-erase)
 
@@ -528,14 +577,14 @@ MAC 地址的 `最后四位数字` 即为设备 ID
 - [Bootloader 下载](https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/Bootloader.zip)
 
 :::danger note
-在烧录 bootloader 时，请确保线缆连接稳定，并且在烧录过程中 **不要** 断开连接。
+在烧录 bootloader 时，请确保线缆连接稳定，并且在烧录过程中**不要**断开连接。
 :::
 
 **步骤 1：安装 Adafruit-nrfutil**
 
-对于 Windows 用户，同时按下 "Win" 键和 "r" 键，然后在弹出的窗口中输入 "cmd"，再按下 "Enter"。这样可以打开命令行。 
+对于 Windows 用户，同时按下 "Win" 键和 "r" 键，然后在弹出的窗口中输入 "cmd"，再按 "Enter"。这样可以打开命令行。 
 
-对于 MAC 用户，同时按下 "Command" 键和 "Space" 键，即可打开 Spotlight。然后输入 "termial"，点击 "Return"。这样可以打开命令行。 
+对于 Mac 用户，同时按下 "Command" 键和 "Space" 键，以打开 Spotlight。然后输入 "termial"，按 "Return"。这样可以打开命令行。 
 
 **前置条件**
 
@@ -570,15 +619,15 @@ python -m pip show adafruit-nrfutil
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/location.png" alt="pir" width={600} height="auto" /></p>
 
-对于 Windows 用户，你可能需要手动添加该路径。复制上一步中显示的安装位置。然后按如下方式添加：
+对于 Windows 用户，可能需要手动添加路径。复制上一步显示的安装位置，然后按如下方式添加：
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/AddPath.png" alt="pir" width={1000} height="auto" /></p>
 
-**步骤 2：检查你的端口号**
+**步骤 2：检查端口号**
 
 将设备连接到电脑，并检查端口号。
 
-对于 Windows 用户，打开设备管理器，进入 `port`，设备连接后新弹出的端口号就是设备的端口号。
+对于 Windows 用户，打开设备管理器，进入 `port`，设备连接后新出现的端口号就是设备的端口号。
 
 对于 Mac 用户，例如：
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/usb-port.png" alt="pir" width={600} height="auto" /></p>
@@ -596,11 +645,11 @@ python -m pip show adafruit-nrfutil
 adafruit-nrfutil --verbose dfu serial --package mesh_tracker_x1_bootloader-0.10.0-13.zip -p COMxx -b 115200 --singlebank --touch 1200
 ```
 
-请将 COMXX 改为你的 COM 号。例如，如果你的设备在 com6 上，将命令改为：
+请将 COMXX 改为你的 COM 号。例如，如果你的设备在 com6 上，请将命令改为：
 
 `adafruit-nrfutil --verbose dfu serial --package mesh_tracker_x1_bootloader-0.10.0-13.zip -p **COM6** -b 115200 --singlebank --touch 1200`
 
- 部分设备在你输入此命令后会改变其端口号。因此如果安装失败，请再次检查端口号。
+ 部分设备在你输入此命令后会改变端口号。因此如果安装失败，请再次检查端口号。
 
 - **其他平台**：
 
@@ -610,24 +659,24 @@ adafruit-nrfutil --verbose dfu serial --package mesh_tracker_x1_bootloader-0.10.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/flash-success.png" alt="pir" width={800} height="auto" /></p>
 
-完成以上步骤后，你可以按照这个[步骤](https://wiki.seeedstudio.com/cn/x1_get_started_for_meshtastic/#flash-firmware)来烧录应用固件。
+完成以上步骤后，你可以按照此[步骤](https://wiki.seeedstudio.com/cn/x1_get_started_for_meshtastic/#flash-firmware)烧录应用固件。
 
 
 
 **2) 设备无法进入 DFU 模式，但可以检测到串口**
 
-- 打开一个串口工具
+- 打开串口工具
 
 - 将波特率设置为 `1200`。
 
 - 连接设备。
-   连接时指示灯会短暂闪烁。持续尝试，直到指示灯常亮，这意味着设备可以回到 DFU 模式，然后按顺序进行[烧录 bootloader](https://wiki.seeedstudio.com/cn/x1_get_started_for_meshtastic/#bootloader-installation) -> [擦除 flash](https://wiki.seeedstudio.com/cn/x1_get_started_for_meshtastic/#step-2-flash-erase) -> [烧录固件](https://wiki.seeedstudio.com/cn/x1_get_started_for_meshtastic/#step-3-flash-firmware)。
+   连接时指示灯会短暂闪烁。持续尝试，直到指示灯保持常亮，这意味着设备可以回到 DFU 模式，然后依次进行 [flash bootloader](https://wiki.seeedstudio.com/cn/x1_get_started_for_meshtastic/#bootloader-installation) -> [erase flash](https://wiki.seeedstudio.com/cn/x1_get_started_for_meshtastic/#step-2-flash-erase) -> [flash the firmware](https://wiki.seeedstudio.com/cn/x1_get_started_for_meshtastic/#step-3-flash-firmware)。
 
 **3) 设备无法进入 DFU 模式，且没有串口显示**
 
 - 按住设备按键，然后连接充电线，随后立即松开按键。当电脑上弹出一个磁盘后，你可能就能看到串口。
 
-- 如果仍然不行，请断开充电线，将设备放置几天直到电池完全耗尽，然后重新连接充电线并再次尝试配对。
+- 如果仍然无效，请断开充电线，将设备放置几天直至电池完全耗尽，然后重新连接充电线并再次尝试配对。
 
 **4) 如果以上步骤都无效，请联系技术支持：support@sensecapmx.com**
 
@@ -638,16 +687,16 @@ adafruit-nrfutil --verbose dfu serial --package mesh_tracker_x1_bootloader-0.10.
  - 设备开机后，过一段时间会自动关机或重启。 
  - 串口日志运行一段时间后停止。
 
- 这可能是由于在设备处于以下状态时，手动强制重启或关机导致的：尚未完成消息发送过程、正在配置中……
+ 这可能是由于在以下状态下手动强制重启或关闭设备导致的：尚未完成消息发送过程、正在配置中……
 
-- **排查步骤**
+- **故障排查**
 
- [点击这里](https://wiki.seeedstudio.com/cn/x1_get_started_for_meshtastic/#step-2-flash-erase) 执行 flash 擦除。 
+ [点击此处](https://wiki.seeedstudio.com/cn/x1_get_started_for_meshtastic/#step-2-flash-erase) 执行 flash-erase。 
 
  ### 恢复出厂设置
-如果你想恢复到默认设置，可以执行恢复出厂设置。你可以通过以下两种方式进行恢复出厂设置。
+如果你想恢复默认设置，可以执行恢复出厂设置。你可以通过两种方式进行恢复出厂设置。
 
-- [点击这里](https://wiki.seeedstudio.com/cn/x1_get_started_for_meshtastic/#step-2-flash-erase) 对设备进行 flash 擦除，然后重新烧录最新固件。
+- [点击此处](https://wiki.seeedstudio.com/cn/x1_get_started_for_meshtastic/#step-2-flash-erase) 擦除设备的 flash，然后重新烧录最新固件。
 
 - 在应用中点击 `Factory Reset` 按钮。设备将自动以出厂配置重启。 
   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Factory.png" alt="pir" width={400} height="auto" /></p>
@@ -666,13 +715,13 @@ NodeDB 是本地数据库，用于存储当前 Mesh 网络中已发现节点的�
 
 #### 交换用户信息
 
-每个节点会周期性地发送自己的节点信息，使 Mesh 中的其他节点能够“看到”和“识别”它。两个节点需要彼此交换节点信息，才能相互通信。如果你无法与列表中的某个节点收发私信，可以在应用中手动触发它们交换信息。
+每个节点会周期性发送自己的节点信息，使 Mesh 中的其他节点能够“看到”和“识别”它。两个节点需要彼此交换节点信息，才能相互通信。如果你无法与列表中的某个节点收发私信，可以在应用中手动触发它们交换信息。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/USERINFO.png" alt="Device entry in Settings" width={300} height="auto" /></p>
 
 #### 重新生成私钥
 
-每个节点都会保留自己的私钥且从不共享。要进行私密通信，两个节点会在 Mesh 网络中互相交换各自的公钥。如果某个节点在私信传输中总是失败，尝试为它重新生成私钥——这会轮换其密钥对，因此其他节点需要重新与它的新公钥进行同步。
+每个节点都会保留自己的私钥且从不共享。要进行私密通信，两个节点会在 Mesh 网络中互相交换公钥。如果某个节点在私信传输中总是失败，尝试为其重新生成私钥——这会轮换其密钥对，因此其他节点需要重新与它的新公钥同步。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/RenerateKey.png" alt="Device entry in Settings" width={600} height="auto" /></p>
 
@@ -686,10 +735,15 @@ NodeDB 是本地数据库，用于存储当前 Mesh 网络中已发现节点的�
 
   - **SNR** 反映通信链路的质量。正常设备通常在 -7 dB 以上工作。SNR 低于 -10 dB 的设备表示性能较差。
 
-  - **RSSI** 由设备及其周围环境共同决定。正常设备通常在 -110 dBm 以上工作。RSSI 低于 -115 dBm 的设备被认为性能较差。 
+  - **RSSI** 由设备及其周围环境共同决定。正常设备通常在 -110 dBm 以上工作。RSSI 低于 -115 dBm 的设备被认为性能较差。
 
-      为获得最佳信号效果，请在开阔、无遮挡且干扰较少的环境中使用设备。
+      为获得最佳信号效果，请在开阔、无遮挡且干扰最小的环境中使用本设备。
 
+### 电池映射
+
+```bash
+#define OCV_ARRAY 4290, 4118, 4002, 3889, 3798, 3728, 3677, 3643, 3594, 3500, 3100
+```
 
 ## 技术支持与产品讨论
 

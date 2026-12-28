@@ -1,0 +1,136 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid > li + li {
+  margin-top: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--rb-border);
+  border-radius: 14px;
+  background: var(--rb-surface);
+  color: var(--rb-text);
+  text-decoration: none;
+}
+
+a.card:focus-visible {
+  outline: 2px solid var(--rb-primary);
+  outline-offset: 3px;
+}
+
+.cover,
+.motionCover {
+  display: block;
+  flex: none;
+  aspect-ratio: var(--so101-cover-ratio, 4 / 3);
+  background: var(--rb-surface-soft) var(--so101-case-cover, none)
+    var(--so101-case-position, center) / var(--so101-case-fit, cover) no-repeat;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 14px 12px;
+}
+
+.content h3 {
+  margin: 0;
+  color: var(--rb-text);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.content p {
+  margin: 7px 0 13px;
+  color: var(--rb-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.platform {
+  margin-top: auto;
+  color: var(--rb-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.moreActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+a.moreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--rb-primary-soft);
+  color: var(--rb-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+a.moreLink:hover {
+  border-color: var(--rb-primary);
+  text-decoration: none;
+}
+
+a.moreLink:focus-visible {
+  outline: 2px solid var(--rb-primary);
+  outline-offset: 3px;
+}
+
+.projects {
+  --so101-cover-ratio: 16 / 9;
+}
+
+@media (hover: hover) {
+  a.card:hover {
+    border-color: var(--rb-primary);
+    background: var(--rb-surface-soft);
+    text-decoration: none;
+  }
+
+  .card:hover .platform {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover,
+  .motionCover {
+    background-image: var(--so101-case-animated-cover, var(--so101-case-cover, none));
+    background-size: var(--so101-case-animated-fit, var(--so101-case-fit, cover));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motionCover {
+    display: none;
+  }
+}

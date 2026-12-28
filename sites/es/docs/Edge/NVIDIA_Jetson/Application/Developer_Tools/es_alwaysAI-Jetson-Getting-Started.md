@@ -2,7 +2,7 @@
 description: Carga de datos y etiquetado con alwaysAI en dispositivos NVIDIA Jetson
 title: Primeros pasos con alwaysAI
 tags:
-  - Data Label
+  - Etiquetado de datos
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /alwaysAI-Jetson-Getting-Started
 sku: 802000061,113020031

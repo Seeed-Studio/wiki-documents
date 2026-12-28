@@ -1,5 +1,5 @@
 ---
-description: Pin Multiplexing on Seeed Studio XIAO RP2350
+description: "Pin multiplexing guide for XIAO RP2350 (Raspberry Pi RP2350) in Arduino covering 19 PWM-capable digital I/Os, 3 ADC inputs, UART, I2C, and SPI."
 title: Pin Multiplexing (Arduino)
 keywords:
   - xiao
@@ -10,7 +10,7 @@ last_update:
   date: 11/02/2024
   author: Allen
 createdAt: '2024-11-13'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/XIAO_RP2350_Pin_Multiplexing/
 ---
 
@@ -21,6 +21,10 @@ url: https://wiki.seeedstudio.com/XIAO_RP2350_Pin_Multiplexing/
 Seeed Studio XIAO RP2350 has rich interfaces. There are **19 digital I/O** that can be used as **PWM pins** and **3 analog inputs** that can be used as **ADC pins**. It supports four serial communication interfaces such as **UART, I2C and SPI**. This wiki will be helpful to learn about these interfaces and implement them in your next projects!
 
 ## Hardware Overview
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=rp2350" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 ### Front
 

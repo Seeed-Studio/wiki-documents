@@ -1,15 +1,15 @@
 ---
-description: 60GHz mmWave 静的呼吸・心拍検出
-title: 60GHz mmWave 静的呼吸・心拍検出
+description: "MR60BHA1 60 GHz FMCW mmWave UART レーダーモジュールは、非接触で人の呼吸数と心拍をリアルタイムに検出します。"
+title: 60GHz mmWave 静止時の呼吸と心拍
 keywords:
-  - mmWave_radar_sensor
+  - mmWave_レーダー_センサー
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR60BHA1
 sku: 101990886
 last_update:
   date: 03/03/2023
   author: Citric
-createdAt: '2025-05-27'
+createdAt: '2023-01-12'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Radar_MR60BHA1/
 ---

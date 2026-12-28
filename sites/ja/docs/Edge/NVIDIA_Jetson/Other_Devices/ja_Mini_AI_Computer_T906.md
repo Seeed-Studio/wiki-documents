@@ -2,7 +2,7 @@
 description: T906 Mini PCにJetpackをフラッシュする
 title: T906 Mini PC
 tags:
-  - Mini PC Jetpack Flash
+  - Mini PCへのJetPackの書き込み
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Mini_AI_Computer_T906
 sku: 114110168

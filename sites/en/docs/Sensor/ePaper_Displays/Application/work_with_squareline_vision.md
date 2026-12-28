@@ -1,5 +1,5 @@
 ---
-description: This article provides instructions on how to create the UI interface for the reTerminal E series paper display on SquareLine.
+description: "Design LVGL user interfaces in SquareLine Vision and deploy them to ESP32-S3 reTerminal E Series ePaper displays."
 title: Work with SquareLine Vision
 image: https://files.seeedstudio.com/wiki/reterminal_e10xx/img/sample_5.webp
 slug: /reterminal_e10xx_with_squareline_vision

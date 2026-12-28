@@ -1,8 +1,8 @@
 ---
-description: XIAO ePaper Display Board(ESP32-S3) - EE04 入门指南
+description: "XIAO 电子纸显示驱动板 EE04 由 XIAO ESP32-S3 Plus 驱动，支持 24 针和 50 针 FPC 电子纸屏幕，具备锂聚合物电池充电功能和 3 个用户按键。"
 title: EE04 入门指南
 keywords:
-  - epaper
+  - 电子纸
 image: https://files.seeedstudio.com/wiki/Epaper/EE04/EE04_2.webp
 slug: /epaper_ee04
 sidebar_position: 3

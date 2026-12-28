@@ -1,5 +1,5 @@
 ---
-description: Stream audio from the ReSpeaker XVF3800 USB 4-Mic Array via WebSocket to a Python server. Capture 48 kHz stereo 32-bit PCM audio on XIAO ESP32S3, buffer in PSRAM, transmit over WebSocket, and save as a WAV file on your PC.
+description: Stream audio from the reSpeaker XVF3800 USB 4-Mic Array via WebSocket to a Python server. Capture 48 kHz stereo 32-bit PCM audio on XIAO ESP32S3, buffer in PSRAM, transmit over WebSocket, and save as a WAV file on your PC.
 title: reSpeaker XVF3800 USB Mic Array with XIAO ESP32S3 WebSocket Audio Streaming
 keywords:
   - reSpeaker
@@ -13,7 +13,7 @@ last_update:
   date: 7/29/2026
   author: Kasun Thushara
 createdAt: '2026-07-29'
-updatedAt: '2026-07-29'
+updatedAt: '2026-11-26'
 url: https://wiki.seeedstudio.com/respeaker_xvf3800_xiao_websocket_audio_stream/
 ---
 

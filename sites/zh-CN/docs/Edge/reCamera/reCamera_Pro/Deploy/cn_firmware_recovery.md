@@ -1,22 +1,22 @@
 ---
-description: 检查固件版本、更新 reCamera Pro 固件、重启系统，以及通过出厂重置（按键或 Web UI）恢复设备。
+description: 查看固件版本、更新 reCamera Pro 固件、重启系统，以及通过恢复出厂设置（按钮或 Web 界面）恢复设备。
 title: 固件更新与恢复
 keywords:
   - reCamera
   - reCamera Pro
-  - firmware update
-  - factory reset
-  - recovery
+  - 固件更新
+  - 恢复出厂设置
+  - 恢复
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_firmware_update
 sku: 10003420
 sidebar_position: 4
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/cn/recamera_pro_firmware_update/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 固件更新与恢复

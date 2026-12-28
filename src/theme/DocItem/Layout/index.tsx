@@ -17,13 +17,30 @@ import { useLocation } from '@docusaurus/router';
 import { judgeHomePath } from '../../../utils/jsUtils';
 import TopNav from '../../../components/topNav';
 import Head from '@docusaurus/Head';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import CopyPageButton from 'docusaurus-plugin-copy-page-button/react';
 import prepareTablesForCopyPage from '../../../utils/prepareTablesForCopyPage';
 import useIsBrowser from '@docusaurus/useIsBrowser';
 
 const CopyPageButtonAny = CopyPageButton as React.ComponentType<any>;
 
-function StableCopyPageButton() {
+function toMarkdownHref(siteUrl: string, permalink?: string): string {
+  const cleanPath = String(permalink || '/')
+    .split('?')[0]
+    .split('#')[0]
+    .replace(/\/+$/, '');
+  let mdPath: string;
+  if (!cleanPath || cleanPath === '/') {
+    mdPath = '/index.md';
+  } else if (/\.html?$/i.test(cleanPath)) {
+    mdPath = cleanPath.replace(/\.html?$/i, '.md');
+  } else {
+    mdPath = `${cleanPath}.md`;
+  }
+  return new URL(mdPath, siteUrl).toString();
+}
+
+function StableCopyPageButton({ markdownHref }: { markdownHref?: string }) {
   const [options, setOptions] = React.useState<Record<string, any> | null>(null);
   const isBrowser = useIsBrowser();
 
@@ -44,7 +61,14 @@ function StableCopyPageButton() {
     return null;
   }
 
-  return <CopyPageButtonAny {...options} />;
+  const resolvedMarkdownUrl =
+    typeof options.markdownUrl === 'boolean' || typeof options.markdownUrl === 'function'
+      ? options.markdownUrl
+      : markdownHref
+        ? () => markdownHref
+        : Boolean(options.generateMarkdownRoutes);
+
+  return <CopyPageButtonAny {...options} markdownUrl={resolvedMarkdownUrl} />;
 }
 
 /**
@@ -80,9 +104,22 @@ export default function DocItemLayout({ children }: Props): JSX.Element {
   } = frontMatter as any;
 
   const location = useLocation();
+  const { siteConfig } = useDocusaurusContext();
+  const docMetadata = metadata as { source?: string; permalink?: string };
   const isRoboticsDoc = Boolean(
-    (metadata as { source?: string }).source?.startsWith('@site/docs/Robotics/'),
+    docMetadata.source?.startsWith('@site/docs/Robotics/'),
   );
+  const rawPrefixes = siteConfig.customFields?.markdownRouteSourcePrefixes;
+  const markdownRoutePrefixes = Array.isArray(rawPrefixes)
+    ? rawPrefixes.filter((prefix): prefix is string => typeof prefix === 'string' && prefix.length > 0)
+    : [];
+  const isMarkdownRouteEnabled = Boolean(
+    docMetadata.source &&
+      markdownRoutePrefixes.some((prefix) => docMetadata.source!.startsWith(prefix)),
+  );
+  const markdownRouteHref = isMarkdownRouteEnabled
+    ? toMarkdownHref(siteConfig.url, docMetadata.permalink)
+    : '';
 
   useEffect(() => {
     judgeHomePath();
@@ -94,6 +131,9 @@ export default function DocItemLayout({ children }: Props): JSX.Element {
       <Head>
         {sku && <meta name="docsearch:sku_tag" content={sku} />}
         {docType && <meta name="docsearch:doc_type_tag" content={docType} />}
+        {isMarkdownRouteEnabled && (
+          <link rel="alternate" type="text/markdown" href={markdownRouteHref} />
+        )}
       </Head>
 
       {/* 添加数据属性到静态 HTML 元素 */}
@@ -107,7 +147,10 @@ export default function DocItemLayout({ children }: Props): JSX.Element {
       >
         <DocVersionBanner />
         <div className={styles.docItemContainer}>
-          <article className={clsx(isRoboticsDoc && 'robotics-doc')}>
+          <article
+            className={clsx(isRoboticsDoc && 'robotics-doc')}
+            data-markdown-route={isMarkdownRouteEnabled ? 'true' : undefined}
+          >
             <DocBreadcrumbs />
             <DocVersionBadge />
 
@@ -116,7 +159,10 @@ export default function DocItemLayout({ children }: Props): JSX.Element {
                 {docTOC.mobile}
 
                 <div className={styles.mobileCopyPageButton}>
-                  <StableCopyPageButton key={location.pathname} />
+                  <StableCopyPageButton
+                    key={location.pathname}
+                    markdownHref={markdownRouteHref || undefined}
+                  />
                 </div>
               </>
             )}
@@ -132,7 +178,10 @@ export default function DocItemLayout({ children }: Props): JSX.Element {
       {docTOC.desktop && (
         <div className="col col--3">
           <div className={styles.copyPageButtonWrapper}>
-            <StableCopyPageButton key={location.pathname} />
+            <StableCopyPageButton
+              key={location.pathname}
+              markdownHref={markdownRouteHref || undefined}
+            />
           </div>
 
           {docTOC.desktop}

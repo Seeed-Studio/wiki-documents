@@ -1,15 +1,15 @@
 ---
-description: Wio Terminal LoRaWan 底盘，内置天线的 LoRa-E5 和 GNSS，EU868/US915
-title: Wio Terminal LoRaWan 底盘，内置天线的 LoRa-E5 和 GNSS，EU868/US915
+description: "Wio Terminal LoRaWAN 扩展底座，集成 STM32WLE5JC LoRa-E5（EU868/US915）和 Quectel L76-LB 多 GNSS（GPS/GLONASS/北斗）模块。"
+title: Wio Terminal LoRaWAN 扩展底座，内置天线、LoRa-E5 和 GNSS，EU868/US915
 keywords:
-  - Wio_terminal Extension_Board
+  - Wio_terminal 扩展板
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Wio_Terminal_LoRaWan_Chassis_with_Antenna-built-in_LoRa-E5_and_GNSS_EU868_US915
 last_update:
   date: 1/30/2023
   author: jianjing Huang
-createdAt: '2025-08-07'
-updatedAt: '2025-09-23'
+createdAt: '2023-01-31'
+updatedAt: '2025-07-11'
 url: https://wiki.seeedstudio.com/cn/Wio_Terminal_LoRaWan_Chassis_with_Antenna-built-in_LoRa-E5_and_GNSS_EU868_US915/
 ---
 

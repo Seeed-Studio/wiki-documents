@@ -1,0 +1,281 @@
+---
+description: 了解 ESP32-S3、触摸屏、音频编解码器、microSD 卡槽和 USB 端口如何支持在 Wio Tracker L2 Pro 上开发游戏。探索七个社区项目。
+title: SD 卡游戏开发
+keywords:
+  - Wio Tracker L2 Pro
+  - 游戏固件
+  - WioCraft
+  - MeshPunk
+  - MeshDesk
+  - ESP32-S3
+image: https://files.seeedstudio.com/l2-pro-games/l2-pro-games-gallery.jpg
+slug: /meshcore_l2_pro_games
+sidebar_position: 3
+last_update:
+  date: 11/27/2026
+---
+
+import {useWindowSize} from '@docusaurus/theme-common';
+
+export const games = [
+  {
+    id: 'wiocraft', name: 'WioCraft', group: 'original', devices: ['L2'],
+    type: 'L2 Pro 原创 · 体素生存', version: 'v0.3', badge: 'info',
+    image: 'https://files.seeedstudio.com/l2-pro-games/l2-pro-games-hero.jpg', alt: 'L2 Pro 上的 WioCraft，显示方块世界、触摸摇杆和物品栏',
+    credit: '照片由 zxw19 提供', source: 'https://seeed-projects.github.io/seeed-meshtastic-projects/#projects',
+    description: '由 zxw19 开发的体素游戏，可生成方块世界并在 ESP32-S3 上渲染。触摸屏将移动和建造控制集成在同一屏幕上。',
+    links: [
+      ['下载 v0.3', 'https://github.com/zxw19/WioCraft-L2/releases/tag/v0.3-baseline'],
+      ['源代码仓库', 'https://github.com/zxw19/WioCraft-L2'],
+    ],
+  },
+  {
+    id: 'meshpunk', name: 'MeshPunk', group: 'platform', devices: ['L2'],
+    type: '游戏平台', version: 'v0.5.0 稳定版', badge: 'success',
+    image: 'https://files.seeedstudio.com/l2-pro-games/meshpunk-flappy-bird.jpg', alt: '带有触摸开始按钮的 Flappy Bird 标题画面',
+    credit: 'Flappy Bird 演示', source: 'https://github.com/PhilMo6/meshpunk/blob/v0.5.0/website/site/img/shots/flappy-bird.jpg',
+    description: '具有共享输入层的游戏平台。游戏可以使用同一个映射后的 USB 控制器，App Library 可通过 Wi-Fi 添加游戏和模拟器。',
+    bundled: '贪吃蛇 · Flappy Bird · 焦土',
+    library: 'Doom · PICO-8 游戏卡带 · Pyxel 游戏 · Game Boy · NES · SNES · Neo Geo Pocket / Color · Sega 8 位（Game Gear / Master System / SG-1000）· Genesis / Mega Drive · DOS',
+    links: [
+      ['下载固件', 'https://github.com/PhilMo6/meshpunk/releases/tag/v0.5.0'],
+      ['应用目录', 'https://github.com/PhilMo6/meshpunk-apps/blob/main/catalog.toml'],
+    ],
+  },
+  {
+    id: 'quake', name: 'Quake', group: 'classic', devices: ['L2'],
+    type: '经典移植 · 第一人称射击', version: 'v1.0', badge: 'info',
+    image: 'https://files.seeedstudio.com/l2-pro-games/quake.jpg', alt: 'Quake 中石质走廊的第一人称视角',
+    credit: 'PC 截图', source: 'https://store.steampowered.com/app/2310/',
+    description: '第一人称游戏引擎，从 microSD 读取转换后的关卡数据，并接受触摸或 Bluetooth LE 输入。',
+    links: [['下载 L2 固件', 'https://github.com/recrof/Quake-ESP32S3/releases/tag/v1.0']],
+  },
+  {
+    id: 'quake-ii', name: 'Quake II', group: 'classic', devices: ['L2'],
+    type: '经典移植 · 第一人称射击', version: 'v1.0', badge: 'info',
+    image: 'https://files.seeedstudio.com/l2-pro-games/quake-ii.jpg', alt: 'Quake II 中金属建筑内的交火场景',
+    credit: 'PC 截图', source: 'https://store.steampowered.com/app/2320/',
+    description: '独立移植版本，从 microSD 上的 baseq2 文件夹加载零售版游戏的 PAK 归档文件。',
+    links: [['下载 L2 固件', 'https://github.com/recrof/Quake2-ESP32S3/releases/tag/v1.0']],
+  },
+  {
+    id: 'meshdesk', name: 'MeshDesk', group: 'preview', devices: ['L2'],
+    type: 'microSD 上的触摸屏应用', version: '开发预览版', badge: 'warning',
+    image: 'https://files.seeedstudio.com/l2-pro-games/meshdesk.jpg', alt: '四乘四的 2048 棋盘，左侧显示分数、New 和 Undo 控件',
+    credit: '2048 应用预览', source: 'https://github.com/mtoolstec/MeshDesk/blob/0965e6f8122b6d7d98d91c81a9d5fcf7eaf31ab8/apps/2048/app.js',
+    description: '从 microSD 加载触摸屏应用的开发预览版。其中的 2048 应用是触摸操作棋盘游戏的一个小示例。项目指南介绍了如何从源代码构建。',
+    library: '2048 · 俄罗斯方块 · 恐龙游戏 · 打地鼠 · 记忆配对',
+    links: [
+      ['项目指南', 'https://github.com/mtoolstec/MeshDesk'],
+      ['应用目录', 'https://github.com/mtoolstec/MeshDesk/tree/main/apps'],
+    ],
+  },
+  {
+    id: 'duke', name: 'Duke Nukem 3D', group: 'classic', devices: ['L2'],
+    type: '经典移植 · 第一人称射击', version: 'v1.0', badge: 'info',
+    heroFocus: 'xMaxYMid', image: 'https://files.seeedstudio.com/l2-pro-games/duke-nukem-3d.jpg', alt: 'Duke Nukem 3D 中室内场景的第一人称视角',
+    credit: 'PC 周年纪念版', source: 'https://store.steampowered.com/app/434050/',
+    description: '支持触摸或 Bluetooth LE 游戏手柄输入的移植版本，首次启动时会转换音效和音乐资源。',
+    links: [['下载 L2 固件', 'https://github.com/recrof/Duke3D-ESP32S3/releases/tag/v1.0']],
+  },
+  {
+    id: 'cnc', name: 'Command & Conquer', group: 'classic', devices: ['L2'],
+    type: '经典移植 · 即时战略', version: 'v1.0', badge: 'info',
+    image: 'https://files.seeedstudio.com/l2-pro-games/command-and-conquer.jpg', alt: 'Tiberian Dawn 中的沙漠基地、小地图和建造侧边栏',
+    credit: 'Tiberian Dawn（PC）', source: 'https://store.steampowered.com/app/2229830/',
+    description: '即时战略游戏移植版本，通过触摸选择单位和滚动地图。Tiberian Dawn 和 Red Alert 各自拥有独立的固件镜像和游戏数据。',
+    links: [['选择 L2 镜像', 'https://github.com/recrof/CommandConquer-ESP32S3/releases/tag/v1.0']],
+  },
+
+];
+
+export const GameImage = ({game}) => (
+  <figure className="card__image margin--none">
+    <img src={game.image} alt={game.alt} loading="lazy"
+      style={{width:'100%', aspectRatio:'16/10', objectFit:'cover'}} />
+    <figcaption className="margin-horiz--md margin-vert--xs">
+      <small><a href={game.source}>{game.credit}</a></small>
+    </figcaption>
+  </figure>
+);
+
+export const GameDetails = ({game}) => <>
+  <div className="card__body">
+    <p className="margin-bottom--xs"><strong>{game.name}</strong>{' '}
+      <span className={'badge badge--' + game.badge} style={{color:'var(--ifm-color-black)'}}>{game.version}</span>
+    </p>
+    <p><small>{game.type}</small></p>
+    <p>{game.description}</p>
+    {game.bundled && <p><strong>内置游戏</strong><br/>{game.bundled}</p>}
+    {game.library && <p><strong>{game.bundled ? '从 App Library → Games 安装' : 'microSD 上的游戏'}</strong><br/>{game.library}</p>}
+  </div>
+  <div className="card__footer">
+    {game.links.map(([label, url], index) => <a key={url} href={url}
+      className={'button button--sm margin-right--sm margin-bottom--xs button--' + (index ? 'secondary' : 'primary')}>{label}</a>)}
+  </div>
+</>;
+
+export const GameCard = ({game}) => ['original', 'platform'].includes(game.group) ? (
+  <article className="card shadow--md margin-bottom--lg">
+    <div className="row">
+      <div className="col col--5"><GameImage game={game}/></div>
+      <div className="col col--7"><GameDetails game={game}/></div>
+    </div>
+  </article>
+) : (
+  <div className="col col--6 margin-bottom--lg">
+    <article className="card shadow--md">
+      <GameImage game={game}/>
+      <GameDetails game={game}/>
+    </article>
+  </div>
+);
+
+export const GameGroup = ({group}) => games.filter(game => game.group === group).map(game => <GameCard key={game.id} game={game}/>);
+
+export const ProjectLink = ({id}) => {
+  const [label, url] = games.find(game => game.id === id).links[0];
+  return <a href={url}>{label}</a>;
+};
+
+export const GameGallery = () => {
+  const compact = useWindowSize({desktopBreakpoint: 740}) === 'mobile';
+  const layout = compact
+    ? {columns: 4, width: 800, stride: 178, panel: 234, height: 124, rise: 75, top: 8, row: 250, label: 22}
+    : {columns: 7, width: 1600, stride: 194, panel: 402, height: 570, rise: 245, top: 42, row: 1000, label: 23};
+  const {columns, width, stride, panel, height, rise, top, row, label} = layout;
+  const rows = Math.ceil(games.length / columns);
+  return <svg role="img" aria-labelledby="game-gallery-title" viewBox={`0 0 ${width} ${rows * row}`}
+    style={{display:'block', width:'100%', marginInline:'auto'}}>
+    <title id="game-gallery-title">社区游戏，从左到右依次为：{games.map(game => game.name).join(', ')}</title>
+    <defs>
+      <pattern id="game-scanlines" patternUnits="userSpaceOnUse" width="4" height="4">
+        <path d="M 0 0 H 4" stroke="var(--ifm-color-black)" strokeOpacity=".16" />
+      </pattern>
+    </defs>
+    {games.map((game, index) => {
+      const rowStart = index - index % columns;
+      const count = Math.min(columns, games.length - rowStart);
+      const x = (width - (count - 1) * stride - panel) / 2 + (index % columns) * stride;
+      const y = top + rise + Math.floor(index / columns) * row;
+      const caption = y + height + (compact ? 28 : 58);
+      return <g key={game.id}>
+        <g transform={`matrix(1 ${-rise / panel} 0 1 ${x} ${y})`}>
+          <image href={game.image} width={panel} height={height} preserveAspectRatio={`${game.heroFocus || 'xMidYMid'} slice`} />
+          <rect width={panel} height={height} fill="url(#game-scanlines)" />
+        </g>
+        <path d={`M ${x} ${caption - label * .8} v ${label}`} stroke="currentColor" opacity=".35" strokeWidth="2" />
+        <text x={x + 10} y={caption} fill="currentColor" fontSize={label} fontWeight="500">
+          {game.id === 'cnc' ? 'C&C' : game.name}
+        </text>
+      </g>;
+    })}
+  </svg>;
+};
+
+Wio Tracker L2 Pro 具备掌上游戏系统的核心部件。其 ESP32-S3 可以在内存中渲染场景、向触摸屏发送像素、从 microSD 读取关卡数据，并通过内置扬声器播放声音。社区项目展示了这些部件如何协同工作，涵盖从体素引擎到支持 USB 游戏手柄的平台。
+
+## 硬件如何运行游戏 {#hardware}
+
+| 硬件 | 游戏如何使用 |
+| --- | --- |
+| 双核 ESP32-S3、16 MB 闪存、8 MB PSRAM | 闪存用于存储固件。外部 RAM 为引擎提供空间，用于存放帧缓冲区和缓存资源。WioCraft 以 160 × 120 的分辨率渲染，并将每个维度放大一倍，以适配 320 × 240 的显示屏。这使 CPU 每帧需要绘制的场景像素数量减少到原来的四分之一。 |
+| 3.2 英寸 QSPI 显示屏和 GT911 触摸控制器 | 显示屏通过 QSPI 接收渲染完成的像素。触摸坐标可用于控制 3D 游戏中的虚拟摇杆，或直接在战略地图上选择单位。 |
+| microSD 卡槽 | 移植游戏可以根据需要从卡中读取关卡、纹理和声音。Quake 从 microSD 读取转换后的 PAK 归档文件，并将最近使用的数据缓存在 PSRAM 中。 |
+| ES8311 音频编解码器和内置扬声器 | 引擎将音效混合成采样流。ESP32-S3 通过 I²S 将采样数据发送给编解码器，再通过扬声器播放。 |
+
+进行移植时，可以从 Quake 中的开发板初始化代码入手。它展示了 L2 如何初始化显示屏、触摸控制器和音频硬件。[L2 硬件规格和引脚定义](https://wiki.seeedstudio.com/cn/meshtastic_wio_tracker_l2_intro/) · [Quake L2 开发板代码](https://github.com/recrof/Quake-ESP32S3/blob/HEAD/QuakeESP32S3/main/esp_board_l2.c) · [WioCraft 源代码](https://github.com/zxw19/WioCraft-L2)
+
+## 游戏手柄和多人游戏连接 {#connectivity}
+
+**USB 游戏手柄。** 使用 MeshPunk v0.5.0 时，L2 充当 USB 主机，并通过 USB-C 为兼容的控制器供电。游戏手柄驱动程序读取控制器输入，MeshPunk 将其按键映射到游戏操作。添加游戏的开发者可以利用这些映射，结合屏幕控件实现移动和操作。[MeshPunk v0.5.0 L2 发行说明](https://github.com/PhilMo6/meshpunk/releases/tag/v0.5.0)
+
+**无线输入。** 游戏也可以使用 ESP32-S3 的蓝牙 LE 无线功能接收输入，从而空出 USB-C 端口。Quake 移植版支持 BLE 键盘、鼠标和游戏手柄。其维护者列举了处于 BLE/Android 模式的 8BitDo 控制器作为示例。为移植项目选择硬件时，请检查控制器的蓝牙模式。[Quake 输入支持](https://github.com/recrof/Quake-ESP32S3#hardware)
+
+**双人 USB 连接。** 有线游戏连接让 USB 端口承担不同的任务。一台掌机充当主机，另一台充当 USB 设备。两端的游戏固件必须就交换的数据达成一致，例如每位玩家下一回合的输入。MeshPunk 文档介绍了在两台 T-Deck 上为其 Game Boy 模拟器采用的这种连接方式。开发者可以将其作为实现 L2 与 L2 连接的参考。两台 L2 Pro 设备之间的运行情况尚未验证。[MeshPunk Game Boy 连接示例](https://github.com/PhilMo6/meshpunk/blob/v0.5.0/README.md)
+
+**本地 Wi-Fi 多人游戏。** Wi-Fi 为开发者提供了另一种在掌机之间交换游戏数据的方式。MeshPunk 的 Doom 应用介绍了供两到四名玩家使用的共享 Wi-Fi 网络。其文档描述的是 T-Deck 设备，L2 Pro 的多人游戏兼容性尚未确认。[Doom 多人游戏说明](https://github.com/PhilMo6/meshpunk-apps/blob/main/apps/Doom/readme.lua)
+
+## 社区项目 {#projects}
+
+<GameGallery/>
+
+图片展示了在 L2 Pro 上运行的 WioCraft。其他图片是游戏和应用预览，包括 PC 截图。
+
+<nav aria-label="Browse the game collection" className="margin-bottom--md">
+  <a className="button button--secondary button--sm margin-right--sm margin-bottom--xs" href="#original">🧱 精选原创游戏</a>
+  <a className="button button--secondary button--sm margin-right--sm margin-bottom--xs" href="#platform">🎮 游戏平台</a>
+  <a className="button button--secondary button--sm margin-right--sm margin-bottom--xs" href="#classics">🕹️ 经典移植游戏</a>
+  <a className="button button--secondary button--sm margin-right--sm margin-bottom--xs" href="#preview">🧪 开发预览</a>
+  <a className="button button--secondary button--sm margin-bottom--xs" href="#compare">📊 快速对比</a>
+</nav>
+
+### 精选原创游戏 {#original}
+
+<GameGroup group="original"/>
+
+### 游戏平台 {#platform}
+
+<GameGroup group="platform"/>
+
+### 经典移植游戏 {#classics}
+
+<div className="row">
+  <GameGroup group="classic"/>
+</div>
+
+### 开发预览 {#preview}
+
+<div className="row">
+  <GameGroup group="preview"/>
+  <div className="col col--6 margin-bottom--lg">
+    <article className="card shadow--md">
+      <div className="card__body">
+        <p><strong>分享你的 L2 Pro 游戏</strong></p>
+        <p>你是否已在 L2 Pro 上运行游戏？欢迎分享游戏在设备上运行的照片、项目链接和安装说明。</p>
+      </div>
+      <div className="card__footer">
+        <a className="button button--secondary button--sm" href="https://seeed-projects.github.io/seeed-meshtastic-projects/l2.html">提交你的项目 →</a>
+      </div>
+    </article>
+  </div>
+</div>
+
+## 快速对比 {#compare}
+
+| 固件 | 类型 | 版本 | 可玩内容 | 下载 |
+| --- | --- | --- | --- | --- |
+| WioCraft | 原创体素生存游戏 | v0.3 | 探索 · 采矿 · 建造 · 制作 | <ProjectLink id="wiocraft"/> |
+| MeshPunk | 游戏平台 | v0.5.0 稳定版 | 内置：贪吃蛇 · Flappy Bird · Scorched Earth<br/>可安装：Doom · PICO-8 · Pyxel · GB / NES / SNES · Neo Geo Pocket / Color · Sega 8 位 · Mega Drive · DOS | <ProjectLink id="meshpunk"/> |
+| Quake | 第一人称射击游戏 | v1.0 | Quake | <ProjectLink id="quake"/> |
+| Quake II | 第一人称射击游戏 | v1.0 | Quake II | <ProjectLink id="quake-ii"/> |
+| Duke Nukem 3D | 第一人称射击游戏 | v1.0 | Duke Nukem 3D | <ProjectLink id="duke"/> |
+| Command & Conquer | 即时战略游戏 | v1.0 | Tiberian Dawn · Red Alert | <ProjectLink id="cnc"/> |
+| MeshDesk | 触摸屏应用 | 开发预览版 | 2048 · 俄罗斯方块 · 恐龙游戏 · 打地鼠 · 记忆配对 | <ProjectLink id="meshdesk"/>（源代码） |
+
+## 固件与恢复 {#flash}
+
+上方的发行版链接指向社区固件。请选择适用于 **Wio Tracker L2** 或 **L2 Pro** 的构建版本，并按照相应项目的说明设置烧录地址和 microSD 卡布局。MeshDesk 提供基于 PlatformIO 源代码的构建版本。对于 MeshPunk v0.5.0，L2 发行版包含一个用于从计算机安装的完整镜像，以及一个供 bmorcelli Launcher 使用的独立 `-launcher.bin` 镜像。[MeshPunk 发行文件](https://github.com/PhilMo6/meshpunk/releases/tag/v0.5.0)
+
+安装游戏固件会替换当前固件。完全擦除还会删除设置和密钥，因此请先导出需要保留的配置和身份信息。要恢复网状网络功能，请按照之前使用的固件指南操作。[恢复 Meshtastic](https://wiki.seeedstudio.com/cn/get_started_with_meshtastic_wio_tracker_l2/#烧录固件) · [恢复 MeshCore Ripple](https://wiki.seeedstudio.com/cn/get_started_with_ripple_l2_pro/#烧录固件)
+
+## 技术支持与产品讨论 {#support}
+
+<p style={{textAlign: 'center'}}>
+  <a href="https://www.facebook.com/groups/1755190828846458" target="_blank" rel="noopener noreferrer">
+    <img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/BannerQRCode_FBNew.jpg"
+      alt="Join the Seeed Facebook community for technical support and product discussions"
+      style={{width: '90%', maxWidth: '800px', height: 'auto'}} />
+  </a>
+</p>
+
+{/* 发布前检查清单（在渲染后的页面中隐藏）
+图库按照游戏数组的顺序使用七张卡片图片。每张卡片的说明文字都链接到其来源。
+游戏图片和社交分享预览图托管在 https://files.seeedstudio.com/l2-pro-games/。
+l2-pro-games-gallery.jpg — 用于分享的桌面端图库预览图。卡片图片更改后请重新导出。
+l2-pro-games-hero.jpg — 在 L2 Pro 上运行的 WioCraft，来自 Seeed Project Hub。
+meshpunk-flappy-bird.jpg — 作者在其他硬件上演示 Flappy Bird 的裁剪照片。
+quake.jpg、quake-ii.jpg、duke-nukem-3d.jpg、command-and-conquer.jpg — 来自 Steam 的 PC 截图。Command & Conquer 图片展示的是 Tiberian Dawn。
+meshdesk.jpg — 根据项目的 2048 应用源代码在浏览器中渲染的开发板。
+获得 L2 Pro 照片后，请替换其余六张示意图片，并同时更新其替代文本、说明文字和来源。
+*/}

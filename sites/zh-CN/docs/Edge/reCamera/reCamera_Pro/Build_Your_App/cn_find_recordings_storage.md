@@ -1,11 +1,11 @@
 ---
-description: 在 reCamera Pro 上查找、预览和下载录制文件，并管理设备存储空间和覆盖策略。
-title: 查找录制文件与存储
+description: 在 reCamera Pro 上查找、预览和下载录像文件，并管理设备存储空间和覆盖策略。
+title: 查找录像和管理存储
 keywords:
   - reCamera
   - reCamera Pro
   - 存储
-  - 录制
+  - 录像
   - 文件预览
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_storage
@@ -13,10 +13,10 @@ sku: 10003420
 sidebar_position: 7
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/cn/recamera_pro_storage/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 查找录制文件与存储

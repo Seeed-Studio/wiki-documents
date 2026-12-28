@@ -1,6 +1,6 @@
 ---
 title: Pin Multiplexing with Seeed Studio XIAO MG24
-description: Pin multiplexing with Seeed Studio XIAO MG24(Sense).
+description: "Pin multiplexing guide for XIAO MG24 and MG24 Sense (EFR32MG24) covering up to 22 PWM-capable pins, analog inputs, 2x UART, I2C, and 2x SPI interfaces."
 image: https://files.seeedstudio.com/wiki/XIAO_MG24/Pin/2.webp
 slug: /xiao_mg24_pin_multiplexing
 keywords:
@@ -11,7 +11,7 @@ last_update:
   author: Jason
 sidebar_position: 1
 createdAt: '2024-11-08'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/xiao_mg24_pin_multiplexing/
 ---
 
@@ -27,6 +27,10 @@ import TabItem from '@theme/TabItem';
 <Tabs>
 <TabItem value="XIAO MG24" label="XIAO MG24">
 
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=mg24" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
+
 ### XIAO MG24 Front
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_MG24/Getting_Start/XIAO_MG24_front_pinout.png" style={{width:1000, height:'auto'}}/></div>
@@ -38,6 +42,10 @@ import TabItem from '@theme/TabItem';
 </TabItem>
 
 <TabItem value="XIAO MG24 Sense" label="XIAO MG24 Sense">
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=mg24sense" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 ### XIAO MG24 Sense Front
 

@@ -20,30 +20,29 @@ const excludedPaths = [
   path.join(docsDirectory, 'weekly_wiki.md'), // 排除 weekly wiki 的文件
   path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'ReachyMini'), // 排除 ReachyMini 目录
   path.join(docsDirectory, 'FAQ', 'respeaker'), // 9.2 排除 respeaker FAQ目录
+  path.join(docsDirectory, 'FAQ', 'reComputer'), // 排除 reComputer FAQ 目录（管线生成的 FAQ 页不进入最新文档列表）
   path.join(docsDirectory, 'Edge', 'reCamera', 'reCamera_Pro'), // 9.21 排除 reCamera_Pro 目录
   path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'reBot_Arm', 'Courses', 'reBot_Arm_Tutorial'), // 9.17 排除 reBot_Arm_Tutorial 目录
   path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'reBot_Arm', 'Courses', 'Paper_Reading'), // 10.22 排除 Paper_Reading 目录
   path.join(docsDirectory, 'Contribution', 'Fusion'), // 10.21 排除 Fusion 目录
   path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'SO_ARM101', 'Courses', 'SO_ARM_Tutorial'), // 10.19 排除 SO_ARM_Tutorial 目录
+  path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'SO_ARM101', 'Courses'), // 11.16 排除 SO_ARM101 课程目录
+  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'Mobile_Robot_Full_Stack_Course'), //12.15 排除 Mobile_Robot_Full_Stack_Course 目录
 
   // 排除指定文档
-  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'FAQs', 'Weston_EGL_NOT_INITIALIZED_on_Jetson_Cold_Boot.md'), //8.17
-  path.join(docsDirectory, 'Edge', 'reCamera', 'reCamera_Pro', 'faqs', 'FAQs.md'), //8.19
-  path.join(docsDirectory, 'Sensor', 'SenseCAP', 'SenseCAP_Data_Logger', 'SenseCAP_Combo', 'Get_Started_with_SenseCAP_Combo.md'), //8.23
-  path.join(docsDirectory, 'Edge', 'reCamera', 'reCamera_Pro', 'Hardware_Usage', 'GPIO_Usage.md'), //8.25
-  path.join(docsDirectory, 'Edge', 'reCamera', 'reCamera_Pro', 'Secondary_Development', 'reCamera_Pro_RKNN_Model_Conversion.md'), //8.28
-  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'Application', 'Physical_AI', 'Microduck_RL_Custom_Motion_Training.md'), //9.7
-  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'Application', 'Physical_AI', 'Microduck_RL_Jetson_Environment.md'), //9.7
-  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'Application', 'Physical_AI', 'Microduck_RL_Official_Policies.md'), //9.7
-  path.join(docsDirectory, 'Network', 'Mesh_Network', 'T1000-E', 'MeshCore_Network', 'Application', 'meshcore_open_image_transmission_mesh_t1000e.md'), //9.19
-  path.join(docsDirectory, 'Network', 'Mesh_Network', 'Wio_Tracker_L1', 'MeshCore_Network', 'Application', 'meshcore_open_image_transmission_mesh_l1.md'), //9.19
-  path.join(docsDirectory, 'Network', 'Mesh_Network', 'Wio_Tracker_L2', 'MeshCore_Network', 'Application', 'meshcore_open_image_transmission_mesh_l2.md'), //9.19
-  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'Application', 'Generative_AI', 'Jetson_LLM_Deployment_Guide.md'), //9.25
-  path.join(docsDirectory, 'Cloud_Chain', 'SenseCraft_Robotics', 'faq', 'sensecraft_robotics_common_issues.md'), //9.24
-  path.join(docsDirectory, 'Cloud_Chain', 'SenseCraft_Robotics', 'faq', 'sensecraft_robotics_data_collection_configuration_recommendation.md'), //9.24
-  path.join(docsDirectory, 'Cloud_Chain', 'SenseCraft_Robotics', 'sensecraft_robotics_overview.md'), //9.24
-
-  path.join(docsDirectory, 'Network', 'Mesh_Network', 'MeshPager_X2', 'x2_node.md'), //占位文档，暂时没更新内容
+  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'reComputer_Jetson_Series', 'reComputer_Mini_J40_V2', 'reComputer_Mini_J401_V2_Applications.md'), //12.07
+  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'reComputer_Jetson_Series', 'reComputer_Mini_J40_V2', 'reComputer_Mini_J401_V2_Hardware_and_Interface_Usage.md'), //12.07
+  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'reComputer_Jetson_Series', 'reComputer_Mini_J40_V2', 'reComputer_Mini_J401_V2_Getting_Started.md'), //12.06
+  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'reComputer_Jetson_Series', 'reComputer_J601', 'reComputer_J601_Application.md'), //12.03
+  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'reComputer_Jetson_Series', 'reComputer_J601', 'reComputer_J601_Getting_Started.md'), //12.03
+  path.join(docsDirectory, 'Edge', 'NVIDIA_Jetson', 'reComputer_Jetson_Series', 'reComputer_J601', 'reComputer_J601_Hardware_and_Interface_Usage.md'), //12.03
+  path.join(docsDirectory, 'Network', 'LoRa_Wio_Series', 'Wio-LR2021_Dev_Kit', 'Development with Zephyr', 'Wio-LR2021_Dev_Kit_Zephyr_Peripheral_Samples.md'), //11.26
+  path.join(docsDirectory, 'Network', 'LoRa_Wio_Series', 'Wio-LR2021_Dev_Kit', 'Development with Zephyr', 'Wio-LR2021_Dev_Kit_Zephyr_Radio_Samples.md'), //11.26
+  path.join(docsDirectory, 'Robotics', 'Robot_Kits', 'Lerobot', 'SO101_More_Projects.md'), //12.15
+  path.join(docsDirectory, 'Sensor', 'SeeedStudio_XIAO', 'SeeedStudio_XIAO_CH32X035', 'xiao-ch32x035-getting-started.md'), //12.15
+  path.join(docsDirectory, 'Sensor', 'SeeedStudio_XIAO', 'SeeedStudio_XIAO_CH32X035', 'xiao-ch32x035-pin-multiplexing.md'), //12.15
+  path.join(docsDirectory, 'Sensor', 'SeeedStudio_XIAO', 'SeeedStudio_XIAO_CH32X035', 'xiao-ch32x035-platformio.md'), //12.15
+  path.join(docsDirectory, 'Network', 'Mesh_Network', 'MeshTracker_X1', 'Meshtastic', 'Application', 'meshtastic_lr2021_x1.md'), //12.15
 ];
 
 // 语言目录/文件名前缀映射（语言 docs 在 sites/<lang>/docs 下）

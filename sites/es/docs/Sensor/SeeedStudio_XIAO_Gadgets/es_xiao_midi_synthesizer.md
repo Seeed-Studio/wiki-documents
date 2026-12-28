@@ -1,12 +1,12 @@
 ---
-description: Introducción al Sintetizador MIDI XIAO
-title: Introducción al Sintetizador MIDI XIAO
+description: "Dispositivo sintetizador MIDI de bolsillo basado en XIAO ESP32-C3 y el circuito integrado generador de sonido General MIDI Dream SAM2695 de 64 voces, con conector de audio y botones."
+title: Primeros pasos con el sintetizador MIDI XIAO
 keywords:
   - XIAO
   - MIDI
   - ESP32-C3
   - SAM2695
-  - synthesizer
+  - sintetizador
 sidebar_position: 7
 image: https://files.seeedstudio.com/wiki/xiao_midi_synthesizer/1.webp
 slug: /xiao_midi_synthesizer

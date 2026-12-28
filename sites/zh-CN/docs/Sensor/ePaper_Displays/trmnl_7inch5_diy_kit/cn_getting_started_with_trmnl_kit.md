@@ -1,6 +1,6 @@
 ---
-description: 本页面是 TRMNL 7inch5(OG) DIY Kit 的导航页面。
-title: TRMNL 7.5inch(OG) DIY Kit 入门指南
+description: "TRMNL 7.5 英寸（OG）DIY 套件集成了 800x480 单色电子纸显示屏、XIAO ESP32-S3 Plus 驱动板和可充电电池，适用于 TRMNL、ESPHome 和 Arduino 仪表盘。"
+title: TRMNL 7.5 英寸（OG）DIY 套件入门指南
 image: https://files.seeedstudio.com/wiki/XIAO_Gadget/TRMNL_Kit_Pic/head.webp
 slug: /trmnl_7inch5_diy_kit_main_page
 sidebar_position: 1

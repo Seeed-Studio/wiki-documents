@@ -1,11 +1,11 @@
 ---
-description: Introdução ao XIAO 1.14'' IPS Display (nRF52840).
-title: Introdução ao XIAO 1.14'' IPS Display (nRF52840)
-sidebar_label: Introdução
+description: "Placa de expansão XIAO com tela LCD IPS de 1,14 polegada e resolução de 135x240, equipada com XIAO nRF52840 Plus (BLE 5.0), microfone PDM, IMU de 6 eixos, conector Grove I2C e carregamento Li-Po."
+title: Primeiros passos com a tela IPS XIAO de 1,14'' (nRF52840)
+sidebar_label: Primeiros passos
 keywords:
   - XIAO
   - nRF52840
-  - Display
+  - Tela
   - LCD
   - 1.14
 image: https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/logo_nrf52840.webp

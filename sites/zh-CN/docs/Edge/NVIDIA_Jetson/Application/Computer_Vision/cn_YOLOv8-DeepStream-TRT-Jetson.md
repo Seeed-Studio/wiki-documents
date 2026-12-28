@@ -2,9 +2,9 @@
 description: 在 NVIDIA Jetson 上使用 TensorRT 和 DeepStream SDK 部署 YOLOv8 - 数据标注、AI 模型训练、AI 模型部署
 title: 使用 TensorRT 和 DeepStream SDK 部署 YOLOv8
 tags:
-  - Data Label
-  - AI model train
-  - AI model deploy
+  - 数据标注
+  - AI 模型训练
+  - AI 模型部署
   - Yolov8
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /YOLOv8-DeepStream-TRT-Jetson

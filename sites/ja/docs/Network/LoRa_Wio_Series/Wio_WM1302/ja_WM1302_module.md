@@ -10,8 +10,8 @@ sku: 114992549, 114992550, 114992629, 114992628, 113100022, 114992967, 114992969
 last_update:
   date: 12/15/2025
   author: David Du
-createdAt: '2025-05-27'
-updatedAt: '2026-01-08'
+createdAt: '2023-01-30'
+updatedAt: '2026-03-03'
 url: https://wiki.seeedstudio.com/ja/WM1302_module/
 ---
 
@@ -20,40 +20,40 @@ url: https://wiki.seeedstudio.com/ja/WM1302_module/
 
 <!-- <p style="text-align:center"><a href="https://www.seeedstudio.com/WM1302-LoRaWAN-Gateway-Module-SPI-EU868-p-4889.html" target="_blank"><img src="https://files.seeedstudio.com/wiki/Seeed-WiKi/docs/images/get_one_now.png" border=0 /></a></p>  -->
 [<p><img src="https://files.seeedstudio.com/wiki/common/Get_One_Now_Banner.png" alt="pir" width={600} height="auto" /></p>](https://www.seeedstudio.com/WM1302-LoRaWAN-Gateway-Module-SPI-EU868-p-4889.html)
-> LoRaWAN® は LoRa Alliance® からライセンスを受けて使用されているマークです。
-LoRa® マークは Semtech Corporation またはその子会社の商標です。
+> LoRaWAN® は、LoRa Alliance® のライセンスに基づいて使用される商標です。
+LoRa® マークは、Semtech Corporation またはその子会社の商標です。
 
 :::note
-私たちは最近、Wio-E5 モジュールをベースとした Wio-E5 シリーズをリリースしました。
+Wio-E5 モジュールをベースとした Wio-E5 シリーズを最近リリースしました。
 
-[ここ](https://www.seeedstudio.com/lora-c-755.html?product_list_stock=3)をクリックして、[Wio-E5 Module](https://wiki.seeedstudio.com/ja/LoRa-E5_STM32WLE5JC_Module/) [Grove module](https://wiki.seeedstudio.com/ja/Grove_LoRa_E5_New_Version/)、[mini Dev boards](https://wiki.seeedstudio.com/ja/LoRa_E5_mini/) から [Development Kit](https://wiki.seeedstudio.com/ja/LoRa_E5_Dev_Board/) まで、LoRa-E5 ファミリーの新しいメンバーをご覧ください。
+[こちら](https://www.seeedstudio.com/lora-c-755.html?product_list_stock=3)をクリックして、[Wio-E5 モジュール](https://wiki.seeedstudio.com/ja/LoRa-E5_STM32WLE5JC_Module/)、[Grove モジュール](https://wiki.seeedstudio.com/ja/Grove_LoRa_E5_New_Version/)、[ミニ開発ボード](https://wiki.seeedstudio.com/ja/LoRa_E5_mini/)から[開発キット](https://wiki.seeedstudio.com/ja/LoRa_E5_Dev_Board/)まで、LoRa-E5 ファミリーの新製品をご覧ください。
 
-STM32WL シリーズ用 STM32Cube MCU パッケージ（SDK）を使用して LoRaWAN® エンドノードを作成し、LoRaWAN® ネットワークに参加してデータを送信する方法について詳しく学ぶには、[mini Dev boards](https://wiki.seeedstudio.com/ja/LoRa_E5_mini/) と [Development Kit](https://wiki.seeedstudio.com/ja/LoRa_E5_Dev_Board/) の wiki ページをお読みください。
+STM32WL シリーズ向け STM32Cube MCU パッケージ（SDK）を使用した LoRaWAN® エンドノードの作成、LoRaWAN® ネットワークへの参加とデータ送信については、[ミニ開発ボード](https://wiki.seeedstudio.com/ja/LoRa_E5_mini/)および[開発キット](https://wiki.seeedstudio.com/ja/LoRa_E5_Dev_Board/)の Wiki ページをご覧ください。
 :::
 
 :::note
-WM1302 モジュールは 2 つの異なるインターフェースバージョンを提供しています。`SPI` バージョンが現在主流の選択肢です。`USB` バージョンをお好みの場合、ハードウェアの変更により、モジュールが正常に機能するために元の公式ファームウェアに特定の調整が必要です。詳細については、**FAQ** 部分をご参照ください。
+WM1302 モジュールには、インターフェースが異なる2つのバージョンがあります。現在は `SPI` バージョンが主流です。`USB` バージョンを使用する場合、ハードウェアの変更に伴い、モジュールを正常に動作させるには元の公式ファームウェアを調整する必要があります。詳しくは**よくある質問**のセクションをご覧ください。
 :::
 
-WM1302 モジュールは、mini-PCIe フォームファクターを持つ新世代の LoRaWAN® ゲートウェイモジュールです。Semtech® SX1302 ベースバンド LoRaWAN® チップをベースとして、WM1302 はゲートウェイ製品の長距離無線伝送のより大きな潜在能力を解き放ちます。従来の SX1301 および SX1308 LoRa® チップよりも高い感度、低い消費電力、低い動作温度を特徴としています。
+WM1302 モジュールは、Mini PCIe フォームファクターを採用した新世代の LoRaWAN® ゲートウェイモジュールです。Semtech® SX1302 ベースバンド LoRaWAN® チップを搭載し、ゲートウェイ製品における長距離無線伝送の可能性をさらに広げます。従来の SX1301 および SX1308 LoRa® チップと比べて、感度が高く、消費電力と動作温度が低いことが特長です。
 
-WM1302 LoRaWAN® ゲートウェイモジュールは、US915 と EU868 の両方の周波数帯域で SPI と USB バージョンを持ち、EU868、US915、AS923、AS920、AU915、KR920、IN865 を含む幅広い LoRaWAN® 周波数プランオプションから選択できます。
+WM1302 LoRaWAN® ゲートウェイモジュールには、US915 と EU868 の両周波数帯に SPI バージョンと USB バージョンがあり、EU868、US915、AS923、AS920、AU915、KR920、IN865 など、幅広い LoRaWAN® 周波数プランから選択できます。
 
-WM1302 モジュールは CE、FCC、Telec 認証を取得しており、LoRaWAN® ゲートウェイデバイスの開発と認証プロセスの簡素化に役立ちます。
+WM1302 モジュールは CE、FCC、TELEC 認証を取得しており、LoRaWAN® ゲートウェイデバイスの開発および認証プロセスの簡素化に役立ちます。
 
-WM1302 は M2M および IoT アプリケーション向けに設計されており、LPWAN ゲートウェイ対応シナリオで広く適用できます。LoRaWAN® ゲートウェイ、ホットスポットなどの LoRa® ゲートウェイデバイスを開発する際の技術的困難と時間消費を大幅に削減するための完璧な選択肢となるでしょう。
+WM1302 は M2M および IoT アプリケーション向けに設計されており、LPWAN ゲートウェイが対応するさまざまな用途に幅広く利用できます。LoRaWAN® ゲートウェイやホットスポットなどの LoRa® ゲートウェイデバイスを開発する際に、技術的な難しさと所要時間を大幅に削減するための最適な選択肢です。
 
-## 特徴
+## 特長
 
-- **Semtech® SX1302 ベースバンド LoRa® チップを搭載**、極めて低い消費電力と高性能。
-- **標準 52 ピンゴールドフィンガーを持つ Mini-PCIe フォームファクター**、様々なゲートウェイデバイスとの統合が容易。
-- **超低動作温度**、追加の放熱が不要で、LoRaWAN® ゲートウェイのサイズを削減。
-- **高感度** SX1250 TX/RX フロントエンドで -139 dBm @SF12 まで対応；TX 出力は @3.3V で最大 26 dBm。
-- **CE、FCC、TELEC 認証取得済み**。最終製品の認証プロセスを簡素化。
+- **Semtech® SX1302 ベースバンド LoRa® チップを搭載**し、極めて低い消費電力と高い性能を実現。
+- **標準の52ピンエッジコネクタを備えた Mini PCIe フォームファクター**により、さまざまなゲートウェイデバイスに容易に組み込み可能。
+- **極めて低い動作温度**により、追加の放熱対策が不要で、LoRaWAN® ゲートウェイを小型化。
+- SX1250 送受信フロントエンドにより、SF12 で -139 dBm までの**高感度**を実現。3.3V で最大 26 dBm の送信電力。
+- **CE、FCC、TELEC 認証を取得**。最終製品の認証プロセスを簡素化。
 
 ## ハードウェア概要
 
-### 図
+### 構成図
 
 <!-- ![](https://files.seeedstudio.com/wiki/WM1302_module/diagram.jpg) -->
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/WM1302_module/diagram.jpg" alt="pir" width={600} height="auto" /></p>
@@ -67,12 +67,12 @@ WM1302 は M2M および IoT アプリケーション向けに設計されてお
 
 <br />
 
-#### Raspberry Pi ピン配置マッピング
+#### Raspberry Pi ピン配置の対応表
 
 <table class="tg">
 <thead>
 <tr>
-<th class="tg-4onr">40 ピン番号（BOARD#）</th><th class="tg-ev79">Raspberry Pi GPIO（BCM#）</th><th class="tg-ev79">WM1302 Pi HAT ピン配置</th>
+<th class="tg-4onr">40ピン番号（BOARD#）</th><th class="tg-ev79">Raspberry Pi GPIO（BCM#）</th><th class="tg-ev79">WM1302 Pi HAT ピン配置</th>
 </tr>
 </thead>
 <tbody>
@@ -139,7 +139,7 @@ WM1302 は M2M および IoT アプリケーション向けに設計されてお
 <tr>
   <td class="tg-4onr">11</td>
   <td class="tg-f42p">GPIO 17</td>
-  <td class="tg-f42p">SX1302_RESET<br />SPI バージョン：アクティブ HIGH<br />USB バージョン：アクティブ LOW</td>
+  <td class="tg-f42p">SX1302_RESET<br />SPI バージョン：アクティブハイ<br />USB バージョン：アクティブロー</td>
 </tr>
 
 <tr>
@@ -338,29 +338,29 @@ WM1302 は M2M および IoT アプリケーション向けに設計されてお
     <td class="tg-f42p">-125dBm @125K/SF7<br />-139dBm @125K/SF12</td>
   </tr>
   <tr>
-    <td class="tg-4onr">TX 出力</td>
-    <td class="tg-f42p">26 dBm（3.3V 電源供給時）</td>
-    <td class="tg-f42p">25 dBm（3.3V 電源供給時）</td>
+    <td class="tg-4onr">送信電力</td>
+    <td class="tg-f42p">26 dBm（3.3V 電源使用時）</td>
+    <td class="tg-f42p">25 dBm（3.3V 電源使用時）</td>
   </tr>
   <tr>
     <td class="tg-4onr">LED</td>
-    <td class="tg-f42p" colspan="2">電源：緑 設定：赤 TX：緑 RX：青</td>
+    <td class="tg-f42p" colspan="2">電源：緑 設定：赤 送信：緑 受信：青</td>
   </tr>
   <tr>
     <td class="tg-4onr">フォームファクター</td>
-    <td class="tg-f42p" colspan="2">Mini PCIe、52 ピンゴールドフィンガー</td>
+    <td class="tg-f42p" colspan="2">Mini PCIe、52ピンエッジコネクタ</td>
   </tr>
   <tr>
     <td class="tg-4onr">消費電力（SPI バージョン）</td>
-    <td class="tg-f42p" colspan="2">スタンバイ: 7.5 mA<br />TX 最大電力: 415 mA<br />RX: 40 mA</td>
+    <td class="tg-f42p" colspan="2">待機時：7.5 mA<br />送信時の最大電力：415 mA<br />受信時：40 mA</td>
   </tr>
   <tr>
     <td class="tg-4onr">消費電力（USB版）</td>
-    <td class="tg-f42p" colspan="2">スタンバイ: 20 mA<br />TX 最大電力: 425 mA<br />RX: 53 mA</td>
+    <td class="tg-f42p" colspan="2">待機時：20 mA<br />送信時の最大電力：425 mA<br />受信時：53 mA</td>
   </tr>
   <tr>
-    <td class="tg-4onr">LBT（Listen Before Talk）</td>
-    <td class="tg-f42p" colspan="2">サポート</td>
+    <td class="tg-4onr">LBT（送信前の受信確認）</td>
+    <td class="tg-f42p" colspan="2">対応</td>
   </tr>
   <tr>
     <td class="tg-4onr">アンテナコネクタ</td>
@@ -368,7 +368,7 @@ WM1302 は M2M および IoT アプリケーション向けに設計されてお
   </tr>
   <tr>
     <td class="tg-4onr">動作温度</td>
-    <td class="tg-f42p" colspan="2">-40°C から 85°C</td>
+    <td class="tg-f42p" colspan="2">-40°C～85°C</td>
   </tr>
   <tr>
     <td class="tg-4onr">寸法</td>
@@ -381,11 +381,11 @@ WM1302 は M2M および IoT アプリケーション向けに設計されてお
 </tbody>
 </table>
 
-## アプリケーション
+## 用途
 
-- LPWAN ゲートウェイデバイス開発
+- LPWAN ゲートウェイデバイスの開発
 
-- あらゆる長距離無線通信アプリケーション開発
+- あらゆる長距離無線通信アプリケーションの開発
 
 - LoRa® および LoRaWAN® アプリケーションの学習と研究
 
@@ -394,39 +394,39 @@ WM1302 は M2M および IoT アプリケーション向けに設計されてお
 <!-- ![](https://files.seeedstudio.com/wiki/WM1302_module/WM1302_4.jpeg) -->
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/WM1302_module/WM1302_4.jpeg" alt="pir" width={600} height="auto" /></p>
 
-## 入門ガイド
+## はじめに
 
 ### SPI版とUSB版の違い
 
-WM1302 LoRaWAN® ゲートウェイモジュール SPI版では、Semtech SX1302 と SX126x チップは、異なるチップセレクト（CS）ピンを使用して同じ SPI バス経由で Raspberry Pi に接続されます。
+WM1302 LoRaWAN® ゲートウェイモジュールのSPI版では、Semtech SX1302およびSX126xチップは、異なるチップセレクト（CS）ピンを使用して同じSPIバス経由でRaspberry Piに接続されます。
 
-WM1302 LoRaWAN® ゲートウェイモジュール USB版では、Semtech SX1302 と SX126x チップは STM32L4 MCU に接続され、この工場でプログラムされた MCU は USB デバイスとして動作し、Raspberry Pi と SX1302/SX126x 間のブリッジとなります。
+WM1302 LoRaWAN® ゲートウェイモジュールのUSB版では、Semtech SX1302およびSX126xチップはSTM32L4 MCUに接続されます。工場出荷時にプログラムされたこのMCUはUSBデバイスとして動作し、Raspberry PiとSX1302/SX126xの間のブリッジとなります。
 
-### WM1302 のクイックスタート
+### WM1302のクイックスタート
 
 #### 必要なハードウェア
 
 - WM1302 LoRaWAN® ゲートウェイモジュール
 
-- 40ピン GPIO ヘッダー付き Raspberry Pi ボード（例：Raspberry Pi 4B または Raspberry 3B+）
+- 40ピンGPIOヘッダーを備えたRaspberry Piボード（例：Raspberry Pi 4BまたはRaspberry 3B+）
 
-- Raspberry Pi 用 WM1302 Pi Hat
+- Raspberry Pi用WM1302 Pi Hat
 
-- Raspberry Pi 用電源アダプタ
+- Raspberry Pi用電源アダプター
 
 - LoRa® アンテナ
 
-- 8GB 以上の SD カードとカードリーダー
+- 8 GB以上のSDカードとカードリーダー
 
-- WM1302 LoRaWAN® ゲートウェイモジュール USB版を使用する場合は Type C USB ケーブル
+- WM1302 LoRaWAN® ゲートウェイモジュールのUSB版を使用する場合はUSB Type-Cケーブル
 
 #### 必要なソフトウェア
 
-- [最新の Raspberry Pi OS イメージ](https://www.raspberrypi.org/software/operating-systems/)：Raspberry Pi OS Lite を推奨
+- [最新のRaspberry Pi OSイメージ](https://www.raspberrypi.org/software/operating-systems/)：Raspberry Pi OS Liteを推奨
 
-- [Balena Etcher](https://www.balena.io/etcher/)：Raspberry Pi OS イメージを SD カードに書き込むため
+- [Balena Etcher](https://www.balena.io/etcher/)：Raspberry Pi OSイメージをSDカードに書き込むために使用
 
-- [putty](https://www.putty.org/)：Windows で SSH 経由で Raspberry Pi に接続するため
+- [putty](https://www.putty.org/)：Windows上でSSH経由でRaspberry Piに接続するために使用
 
 <br />
 
@@ -438,19 +438,19 @@ import TabItem from '@theme/TabItem';
 <Tabs>
 <TabItem value="WM1302 SPI Version" label="WM1302 SPI版">
 
-#### ステップ1. WM1302 Raspberry Pi Hat の取り付けと WM1302 モジュールのインストール
+#### ステップ1. WM1302 Raspberry Pi Hatの取り付けとWM1302モジュールの設置
 
-まず Raspberry Pi の電源を切り、以下の写真のように WM1302 モジュールを Pi Hat に挿入してネジで固定します。
+まずRaspberry Piの電源を切り、次の図のようにWM1302モジュールをPi Hatに挿入してネジで固定します。
 
 <!-- ![](https://files.seeedstudio.com/products/114992549/WM1302_Wiki1.jpg) -->
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/products/114992549/WM1302_Wiki1.jpg" alt="pir" width={600} height="auto" /></p>
 
 
-#### ステップ2. Raspbian I2C および SPI インターフェースの有効化
+#### ステップ2. RaspbianのI2CおよびSPIインターフェースを有効にする
 
-WM1302 モジュールは SPI および I2C インターフェース経由で Raspberry Pi と通信します。しかし、これら2つのインターフェースは Raspbian ではデフォルトで有効になっていないため、開発者は WM1302 を使用する前にそれらを有効にする必要があります。ここでは、SPI および I2C インターフェースを有効にするコマンドライン方法を紹介します。
+WM1302モジュールはSPIおよびI2Cインターフェースを介してRaspberry Piと通信します。ただし、Raspbianではこれらのインターフェースはデフォルトで有効になっていないため、WM1302を使用する前に有効にする必要があります。ここでは、コマンドラインでSPIおよびI2Cインターフェースを有効にする方法を紹介します。
 
-まず、SSH 経由または モニター を使用して Raspberry Pi にログインし（Pi Hat の GPS モジュールが Pi のハードウェア UART ピンを占有するため、シリアルコンソールは使用しないでください）、コマンドラインで `sudo raspi-config` と入力して Raspberry Pi ソフトウェア設定ツールを開きます：
+まず、SSH経由またはモニターを使用してRaspberry Piにログインします（Pi Hat上のGPSモジュールがPiのハードウェアUARTピンを使用するため、シリアルコンソールは使用しないでください）。次に、コマンドラインで `sudo raspi-config` と入力してRaspberry Piソフトウェア設定ツールを開きます：
 
 ```shell
 sudo raspi-config
@@ -459,19 +459,19 @@ sudo raspi-config
 <!-- ![](https://files.seeedstudio.com/products/114992549/WM1302_Wiki3.png) -->
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/products/114992549/WM1302_Wiki3.png" alt="pir" width={600} height="auto" /></p>
 
-1. `Interface Options` を選択
+1. `Interface Options` を選択します
 
-2. `SPI` を選択し、`Yes` を選択して有効にする
+2. `SPI` を選択し、`Yes` を選択して有効にします
 
-3. `I2C` を選択し、`Yes` を選択して有効にする
+3. `I2C` を選択し、`Yes` を選択して有効にします
 
-4. `Serial Port` を選択し、"Would you like a login shell..." に対して `No` を選択し、"Would you like the serial port hardware..." に対して `Yes` を選択
+4. `Serial Port` を選択し、"Would you like a login shell..." には `No` を、"Would you like the serial port hardware..." には `Yes` を選択します
 
-5. この後、これらの設定が動作することを確認するために Raspberry Pi を再起動してください。
+5. 設定を確実に反映するため、Raspberry Piを再起動してください。
 
-#### ステップ3. SX1302 ソースコードの取得とコンパイル
+#### ステップ3. SX1302のソースコードを取得してコンパイルする
 
-それでは `git` をインストールし、github から `sx1302_hal`（SX1302 LoRa ゲートウェイ用のライブラリとプログラム）をダウンロードしましょう：
+次に、`git` をインストールし、GitHubから `sx1302_hal`（SX1302 LoRaゲートウェイ用のライブラリとプログラム）をダウンロードします：
 
 ```shell
 sudo apt update
@@ -480,16 +480,16 @@ cd ~
 git clone https://github.com/Lora-net/sx1302_hal
 ```
 
-`sx1302_hal` フォルダに移動してすべてをコンパイルします：
+`sx1302_hal` フォルダーに移動し、すべてをコンパイルします：
 
 ```shell
 cd ~/sx1302_hal
 make
 ```
 
-#### ステップ4. Semtech SX1302 パケットフォワーダーの実行
+#### ステップ4. Semtech SX1302パケットフォワーダーを実行する
 
-`reset_lgw.sh` を `packet_forwarder` フォルダにコピーし、テキストエディタ `nano` を使用して `reset_lgw.sh` スクリプト内の SX1302 と SX1261 の `reset pin` を変更します：
+`reset_lgw.sh` を `packet_forwarder` フォルダーにコピーし、テキストエディター `nano` を使用して `reset_lgw.sh` スクリプト内のSX1302およびSX1261の `reset pin` を変更します：
 
 ```shell
 cp tools/reset_lgw.sh packet_forwarder/
@@ -497,7 +497,7 @@ cd packet_forwarder
 nano tools/reset_lgw.sh
 ```
 
-デフォルトの `reset pin` が以下のように表示されます：
+デフォルトの `reset pin` は次のように表示されます：
 
 ```shell
 # GPIO mapping has to be adapted with HW
@@ -509,9 +509,9 @@ SX1261_RESET_PIN=22     # SX1261 reset (LBT / Spectral Scan)
 AD5338R_RESET_PIN=13    # AD5338R reset (full-duplex CN490 reference design)
 ```
 
-ここでは `cat /sys/kernel/debug/gpio` コマンドを使用します。これはカーネルの `debugfs` ファイルシステムによって提供されるデバッグインターフェースです。主に Raspberry Pi 上のすべての GPIO ピンのリアルタイムステータスを監視するために使用されます。
+ここでは、カーネルの `debugfs` ファイルシステムが提供するデバッグインターフェースである `cat /sys/kernel/debug/gpio` コマンドを使用します。これは主に、Raspberry Pi上のすべてのGPIOピンの状態をリアルタイムで監視するために使用されます。
 
-`gpiochip0` が実際に興味のある部分です：WM1302 モジュールは Pi HAT の 40ピンヘッダー経由で Raspberry Pi に接続され、すべてこのコントローラーによって管理されます。
+ここで注目するのは `gpiochip0` です。WM1302モジュールはPi HATの40ピンヘッダーを介してRaspberry Piに接続され、そのすべてがこのコントローラーによって管理されます。
 
 ```shell
 pi@raspberrypi:~/sx1302_hal/packet_forwarder $ cat /sys/kernel/debug/gpio
@@ -572,19 +572,19 @@ gpiochip0: GPIOs 571-624, parent: platform/1f000d0000.gpio, pinctrl-rp1:
  gpio-624 (-                   )
 ```
 
-システムが debugfs を自動的にマウントしない場合は、まず手動でマウントする必要があります：
+システムがdebugfsを自動的にマウントしない場合は、まず手動でマウントする必要があります：
 
 ```shell
 sudo mount -t debugfs none /sys/kernel/debug
 ```
 
-この情報に基づいて、GPIO ピン `gpio-588, gpio-589, gpio-576` とそれに対応する物理ピンアウトインデックス `(GPIO17), (GPIO18), (GPIO5)` の関係を見つけることができます。
+この情報から、GPIOピン `gpio-588, gpio-589, gpio-576` と、それぞれに対応する物理ピンの番号 `(GPIO17), (GPIO18), (GPIO5)` の関係を確認できます。
 
 :::note
-包括的な GPIO ピンマッピングについては、**Raspberry Pi ピンアウトマッピング**テーブルを参照してください。
+GPIOピンの対応関係の詳細については、**Raspberry Piピン配置対応表**を参照してください。
 :::
 
-取得した GPIO 情報に基づいて、以下のように `SX1302_RESET_PIN`、`SX1302_POWER_EN_PIN`、`SX1261_RESET_PIN` を変更します：
+取得したGPIO情報に基づいて、`SX1302_RESET_PIN`、`SX1302_POWER_EN_PIN`、`SX1261_RESET_PIN` を次のように変更します：
 
 ```shell
 # GPIO mapping has to be adapted with HW
@@ -596,7 +596,7 @@ SX1261_RESET_PIN=576      # SX1261 reset (LBT / Spectral Scan)
 AD5338R_RESET_PIN=13    # AD5338R reset (full-duplex CN490 reference design)
 ```
 
-`CTRL + x` を押し、続いて `y` と `Enter` を押してテキストエディタを閉じ、これらの変更を保存します。
+`CTRL + x`、`y`、`Enter` の順に押して変更を保存し、テキストエディターを閉じます。
 
 <br />
 
@@ -705,7 +705,7 @@ exit 0
 
 <br />
 
-使用しているモジュールに基づいて、対応する `global_conf.json.sx1250.xxxxx` で希望する LoRaWAN ネットワークサーバー `server_address` とゲートウェイ EUI `gateway_ID` を選択し、`up/down port` を `1700` に変更します。その後、以下のコードを実行してコンセントレーターを開始します：
+使用するモジュールに対応する `global_conf.json.sx1250.xxxxx` で、使用する LoRaWAN ネットワークサーバーの `server_address` とゲートウェイ EUI の `gateway_ID` を設定し、`up/down port` を `1700` に変更します。次に、以下のコードを実行してコンセントレーターを起動します：
 
 
 ```shell
@@ -720,20 +720,20 @@ cd ~/sx1302_hal/packet_forwarder
 ```
 
 </TabItem>
-<TabItem value="WM1302 USB Version" label="WM1302 USB バージョン">
+<TabItem value="WM1302 USB Version" label="WM1302 USB 版">
 
-#### ステップ1. WM1302 Raspberry Pi Hat の取り付けと WM1302 モジュールのインストール
+#### ステップ1. WM1302 Raspberry Pi Hat の取り付けと WM1302 モジュールの設置
 
-まず Raspberry Pi の電源を切り、以下の写真のように WM1302 モジュールを Pi Hat に挿入してネジで固定します。Type C ケーブルを使用して、その Type C ポートを Raspberry Pi の USB ポートの一つに接続します。
+まず Raspberry Pi の電源を切り、下図のように WM1302 モジュールを Pi Hat に挿入してネジで固定します。Type C USB ケーブルを使用して、Type C ポートを Raspberry Pi の USB ポートのいずれかに接続します。
 
 <!-- ![](https://files.seeedstudio.com/products/114992549/WM1302_Wiki2.jpg) -->
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/products/114992549/WM1302_Wiki2.jpg" alt="pir" width={600} height="auto" /></p>
 
-#### ステップ2. Raspbian I2C および SPI インターフェースの有効化
+#### ステップ2. Raspbian の I2C および SPI インターフェースを有効化
 
-WM1302 モジュールは SPI と I2C で Raspberry Pi と通信します。しかし、これら2つのインターフェースは Raspbian ではデフォルトで有効になっていないため、WM1302 を使用する前に開発者がそれらを有効にする必要があります。ここでは、SPI と I2C インターフェースを有効にするコマンドライン方式を紹介します。
+WM1302 モジュールは SPI と I2C を使用して Raspberry Pi と通信します。ただし、Raspbian ではこれらのインターフェースはデフォルトで有効になっていないため、WM1302 を使用する前に有効にする必要があります。ここでは、コマンドラインで SPI と I2C インターフェースを有効にする方法を紹介します。
 
-まず、SSH 経由または モニター を使用して Raspberry Pi にログインし（Pi Hat の GPS モジュールが Pi のハードウェア UART ピンを占有するため、シリアルコンソールは使用しないでください）、コマンドラインで `sudo raspi-config` と入力して Raspberry Pi ソフトウェア設定ツールを開きます：
+まず、SSH またはモニターを使用して Raspberry Pi にログインします（Pi Hat の GPS モジュールが Pi のハードウェア UART ピンを使用するため、シリアルコンソールは使用しないでください）。次に、コマンドラインで `sudo raspi-config` と入力し、Raspberry Pi ソフトウェア設定ツールを開きます：
 
 
 ```shell
@@ -743,19 +743,19 @@ sudo raspi-config
 <!-- ![](https://files.seeedstudio.com/products/114992549/WM1302_Wiki3.png) -->
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/products/114992549/WM1302_Wiki3.png" alt="pir" width={600} height="auto" /></p>
 
-1. `Interface Options` を選択
+1. `Interface Options` を選択します
 
-2. `SPI` を選択し、`Yes` を選択して有効にする
+2. `SPI` を選択し、`Yes` を選択して有効にします
 
-3. `I2C` を選択し、`Yes` を選択して有効にする
+3. `I2C` を選択し、`Yes` を選択して有効にします
 
-4. `Serial Port` を選択し、"Would you like a login shell..." に対して `No` を選択し、"Would you like the serial port hardware..." に対して `Yes` を選択する
+4. `Serial Port` を選択し、"Would you like a login shell..." には `No` を、"Would you like the serial port hardware..." には `Yes` を選択します
 
-5. この後、これらの設定が動作することを確認するために Raspberry Pi を再起動してください。
+5. 設定を確実に反映するため、Raspberry Pi を再起動してください。
 
-#### ステップ3. SX1302 ソースコードの取得とコンパイル
+#### ステップ3. SX1302 のソースコードの取得とコンパイル
 
-それでは `git` をインストールし、github から `sx1302_hal`（SX1302 LoRa ゲートウェイ用のライブラリとプログラム）をダウンロードしましょう：
+次に、`git` をインストールし、GitHub から `sx1302_hal`（SX1302 LoRa ゲートウェイ用のライブラリとプログラム）をダウンロードします：
 
 ```shell
 sudo apt update
@@ -764,7 +764,7 @@ cd ~
 git clone https://github.com/Lora-net/sx1302_hal
 ```
 
-`sx1302_hal` フォルダに移動してすべてをコンパイルします：
+`sx1302_hal` フォルダーに移動し、すべてをコンパイルします：
 
 ```shell
 cd ~/sx1302_hal
@@ -773,13 +773,13 @@ make
 
 #### ステップ4. Semtech SX1302 パケットフォワーダーの実行
 
-特定の USB ポートを取得するには、以下の手順に従ってください：
+該当する USB ポートを特定するには、以下の手順に従ってください：
 
 ```shell
 lsusb
 ```
 
-私の場合、WM1302 モジュールの `Product` ID は `8047` です
+この例では、WM1302 モジュールの `Product` ID は `8047` です
 
 ```shell
 pi@raspberrypi:~/sx1302_hal/packet_forwarder $ lsusb
@@ -789,21 +789,21 @@ Bus 001 Device 003: ID 2886:8047 Seeed Technology Co., Ltd. WM1302 USB Port
 Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
 ```
 
-次に、`Product ID` `8047` の USB デバイスを取得します。
+次に、`Product ID` が `8047` の USB デバイスを特定します。 
 
 ```shell
 sudo dmesg | grep 8047
 sudo modprobe cdc_acm
 ```
 
-私の場合、USB ポート番号は `1-1.3` です。
+この例では、USB ポート番号は `1-1.3` です。
 
 ```shell
 pi@raspberrypi:~/sx1302_hal/packet_forwarder $ sudo dmesg | grep 8047
 [  215.459617] usb 1-1.3: New USB device found, idVendor=2886, idProduct=8047, bcdDevice= 2.00
 ```
 
-これで以下を使用してデバイスポートを取得できます：
+次のコマンドでデバイスポートを確認できます：
 
 ```shell
 sudo dmesg | grep 1-1.3
@@ -820,13 +820,13 @@ pi@raspberrypi:~/sx1302_hal/packet_forwarder $ sudo dmesg | grep 1-1.3
 [  215.543301] cdc_acm 1-1.3:1.0: ttyACM0: USB ACM device
 ```
 
-つまり私の場合、USB デバイスは `ttyACM0` です。`global_conf.json.sx1250.xxxxx.USB` のデフォルト USB デバイス設定は `ttyACM0` なので、ここでは何もする必要がありません。
+この例では、USB デバイスは `ttyACM0` です。`global_conf.json.sx1250.xxxxx.USB` のデフォルトの USB デバイス設定は `ttyACM0` なので、ここでは何も変更する必要はありません。
 
-デバイスが他の USB ポートを使用している場合、`sed` コマンド `sed -i 's/search_string/replacement_string/g' filename` を使用して、対応する地域の `global_conf.json.sx1250.xxxxx.USB` 設定ファイルを変更できます。
+デバイスが別の USB ポートを使用している場合は、`sed` コマンド `sed -i 's/search_string/replacement_string/g' filename` を使用して、該当する地域の `global_conf.json.sx1250.xxxxx.USB` 設定ファイルを変更できます。
 
 <br />
 
-使用しているモジュールに基づいて、対応する `global_conf.json.sx1250.xxxxx` で希望する LoRaWAN ネットワークサーバー `server_address` とゲートウェイ EUI `gateway_ID` を選択し、`up/down port` を `1700` に変更します。その後、以下のコードを実行してコンセントレーターを開始します：
+使用するモジュールに対応する `global_conf.json.sx1250.xxxxx` で、使用する LoRaWAN ネットワークサーバーの `server_address` とゲートウェイ EUI の `gateway_ID` を設定し、`up/down port` を `1700` に変更します。次に、以下のコードを実行してコンセントレーターを起動します：
 
 ```shell
 cd ~/sx1302_hal/packet_forwarder
@@ -847,15 +847,15 @@ cd ~/sx1302_hal/packet_forwarder
 
 ---
 
-これで、パケットフォワーダーが正常に動作できるようになりました。LoRaWAN ネットワークサーバー（TTN や ChirpStack など）にデータを正常に転送するには、サーバー側でいくつかの設定を行う必要があります。
+これで、パケットフォワーダーが正常に動作するようになりました。LoRaWAN ネットワークサーバー（TTN や ChripStack など）にデータを転送するには、サーバー側でもいくつかの設定が必要です。
 
-そのためには、まず構築した Raspberry Pi ゲートウェイを LoRa ネットワークサーバーに登録する必要があります。[TTN](https://www.thethingsindustries.com/docs/getting-started/) を例に取ると、[TTN コンソール](https://eu1.cloud.thethings.network/console) にログインし、左側パネルの `Gateways` ボタンをクリックして `Register gateway` をクリックします。`Gateway EUI`、`Gateway Server address`、`Frequency plan` を入力し、他のオプションはデフォルト設定のままにします。
+そのために、まず作成した Raspberry Pi ゲートウェイを LoRa ネットワークサーバーに登録する必要があります。[TTN](https://www.thethingsindustries.com/docs/getting-started/) を例にすると、[TTN コンソール](https://eu1.cloud.thethings.network/console)にログインし、左側のパネルにある `Gateways` ボタンをクリックしてから `Register gateway` をクリックします。`Gateway EUI`、`Gateway Server address`、`Frequency plan` を入力し、その他のオプションはデフォルト設定のままにします。
 
-- **Gateway EUI:** ゲートウェイの 64 ビット一意識別子。
+- **ゲートウェイ EUI：** ゲートウェイの 64 ビットの一意な識別子です。
 
-- **Gateway Server address:** ネットワークサーバーがデプロイされているクラスターの URL（例：`eu1.cloud.thethings.network`）。
+- **ゲートウェイサーバーアドレス：**  ネットワークサーバーがデプロイされているクラスターの URL です（例：`eu1.cloud.thethings.network`）。 
 
-- **Frequency plan:** 地域に基づいて対応する周波数プランを設定します。ヨーロッパの場合は `Europe 863-870 MHz (SF9 for RX2-recommended)`、米国の場合は `United States 902-928 MHz, FSB 2`。
+- **周波数プラン：**  地域に対応する周波数プランを設定します。ヨーロッパでは `Europe 863-870 MHz (SF9 for RX2-recommended)`、米国では `United States 902-928 MHz, FSB 2` を選択します。
 
 <!-- 
 ![](https://files.seeedstudio.com/products/114992549/WM1302_Wiki4.png) -->
@@ -863,7 +863,7 @@ cd ~/sx1302_hal/packet_forwarder
 
 <br />
 
-ゲートウェイの登録が正常に完了したら、`CTRL + c` を押して `lora_pkt_fwd` を停止し、`global_conf.json.sx1250.xxxx` 設定ファイルを編集・確認して、`"gateway_ID"` と `"server_address"` エントリが LNS の設定と正確に一致することを確認します。
+ゲートウェイの登録が完了したら、`CTRL + c` を押して `lora_pkt_fwd` を停止し、`global_conf.json.sx1250.xxxx` 設定ファイルを編集・確認して、`"gateway_ID"` と `"server_address"` の項目が LNS の設定と完全に一致していることを確認します。
 
 ```json
     ...
@@ -876,34 +876,44 @@ cd ~/sx1302_hal/packet_forwarder
     ...
 ```
 
-コマンド `./lora_pkt_fwd -c global_conf.json.sx1250.xxxxx` を使用して `lora_pkt_fwd` を再起動すると、Raspberry Pi ゲートウェイが TTN に接続されていることを確認できるはずです。
+コマンド `./lora_pkt_fwd -c global_conf.json.sx1250.xxxxx` を使用して `lora_pkt_fwd` を再起動すると、Raspberry Pi ゲートウェイが TTN に接続されていることを確認できます。
 
-## FAQ
+## よくある質問
 
 <details>
-<summary>すべての設定が正しくてもデバイスがネットワークサーバーに参加できないのはなぜですか？</summary>
+<summary>すべての設定が正しいにもかかわらず、デバイスがネットワークサーバーに接続できないのはなぜですか？</summary>
 
 <br />
 
-ハードウェアの違いにより、特定のモジュール（WM1302-US915 USB バージョン）がダウンリンクデータパケットを適切に送信できない場合があることが確認されています。この問題を修正するには、マクロ `TX_JIT_DELAY`（このマクロは `/sx1302_hal/packet_forwarder/src/jitqueue.c` にあります）の値を 40000 から 120000 に変更し、sx1302_hal を再作成してください。
+一部のモジュール（WM1302-US915 USB 版）では、ハードウェアの違いによりダウンリンクデータパケットを正常に送信できない場合があることが確認されています。この問題を解決するには、マクロ `TX_JIT_DELAY`（`/sx1302_hal/packet_forwarder/src/jitqueue.c` にあります）の値を 40000 から 120000 に変更し、sx1302_hal を再ビルドしてください。 
 
 
 </details>
 
-## ソース
+<details>
+<summary>WM1302 モジュール上の温度センサーの I2C アドレスは何ですか？</summary>
+
+<br />
+
+WM1302 モジュール上の温度センサーは `STTS751-0DP3F` です。センサーの **Addr/Therm** ピンが接地されているため、特定のスレーブアドレスを使用するように設定されています（STTS751 には 2 つのモデルがあり、それぞれデフォルトのスレーブアドレスが異なります）。STTS751-0DP3F の 7 ビットスレーブアドレスは `0x39` で、対応する完全な読み取りアドレスと書き込みアドレスはそれぞれ `0x73` と `0x72` です。
+
+
+</details>
+
+## 参考資料
 
 - [Semtech SX1302 データシート](https://semtech.my.salesforce.com/sfc/p/#E0000000JelG/a/2R000000Hkyg/U8CIV3e9yI9T_aILFMxuzLNs_6_0Io1WIaksrNYyCMQ)
 
 ## 認証
 
-- [WM1302(USB) CE 認証](https://files.seeedstudio.com/products/114992549/SHEA587_EU_Cert.pdf)
-- [WM1302(SPI) CE 認証](https://files.seeedstudio.com/products/114992549/SHEA588_EU_Cert.pdf)
+- [WM1302(USB) CE 認証書](https://files.seeedstudio.com/products/114992549/SHEA587_EU_Cert.pdf)
+- [WM1302(SPI) CE 認証書](https://files.seeedstudio.com/products/114992549/SHEA588_EU_Cert.pdf)
 
-## 技術サポート & 製品ディスカッション
+## 技術サポートと製品に関するディスカッション
 
-技術的な問題については、[フォーラム](http://forum.seeedstudio.com/) に投稿してください。
+技術的な問題は[フォーラム](http://forum.seeedstudio.com/)に投稿してください。
 
-弊社製品をお選びいただきありがとうございます！弊社製品での体験が可能な限りスムーズになるよう、さまざまなサポートを提供しています。さまざまな好みやニーズに対応するため、複数のコミュニケーションチャンネルを提供しています。
+弊社製品をお選びいただきありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

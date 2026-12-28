@@ -1,6 +1,6 @@
 ---
-description: Meshtastic 向け SenseCAP MeshTracker X1 の紹介。この Wiki では、機能、仕様、ハードウェア概要、ボタン、LED、およびピン一覧を紹介します。
-title: SenseCAP MeshTracker X1 入門
+description: Meshtastic 向け SenseCAP MeshTracker X1 の紹介。この Wiki では、機能、仕様、ハードウェアの概要、ボタン、LED、ピン一覧を紹介します。
+title: SenseCAP MeshTracker X1 の紹介
 keywords:
   - トラッカー
   - Meshtastic
@@ -24,60 +24,60 @@ updatedAt: '2026-09-18'
     </a>
 </div>
 
-世界初のカードサイズ Meshtastic デバイスで、デュアルバンド GPS を搭載しています。オフグリッド環境での信頼性の高い通信のために設計された MeshTracker X1 は、IP66 等級の [Meshtastic®](https://meshtastic.org/) GPS トラッカーで、863–928 MHz の周波数帯をサポートします。最新の Semtech LR2021 LoRa チップを搭載し、USB-C 接続、最長 5 日間のバッテリー駆動、屋外使用に適したコンパクトなデザインを備えています。
+デュアルバンド GPS を搭載した世界初のカードサイズの Meshtastic デバイスです。信頼性の高いオフグリッド通信向けに設計された MeshTracker X1 は、863～928 MHz の周波数に対応する IP66 等級の [Meshtastic®](https://meshtastic.org/) GPS トラッカーです。最新の Semtech LR2021 LoRa チップを搭載し、USB-C 接続、最大5日間のバッテリー駆動、屋外での使用に適したコンパクトな設計を特長としています。
 
 ### 特長
 <p style={{textAlign: 'center'}}><img src="https://media-cdn.seeedstudio.com/media/wysiwyg/LoRaWio/20260723-194348.jpg" alt="pir" width={900} height="auto" /></p>
 
 
-- **実際に持ち歩ける Meshtastic デバイス** 
+- **いつでも持ち歩ける Meshtastic デバイス** 
 
-SenseCAP MeshTracker X1 は、アウトドア、大規模イベント、緊急時など、セルラー網の外でも信頼できる通信と位置共有を必要とする人のために設計されています。真に携帯しやすいフォームファクタと堅牢な IP66 保護により、Meshtastic 接続を日常の持ち歩きや実際のフィールド利用に持ち込みます。
+SenseCAP MeshTracker X1 は、アウトドア、大規模イベント、緊急時など、携帯電話網の圏外で信頼性の高い通信と位置情報の共有を必要とする人々のために設計されています。携帯しやすい形状と堅牢な IP66 保護性能により、Meshtastic 接続を日常の携帯や実際の現場で活用できます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/CompactTracker.jpg" alt="pir" width={900} height="auto" /></p>
 
-- **超高精度デュアルバンド GPS トラッキング** 
+- **超高精度のデュアルバンド GPS トラッキング** 
 
-デュアルバンド L1+L5 GNSS と内蔵気圧センサにより、MeshTracker X1 はシングルバンド GPS よりも高い信頼性の位置情報と高度認識を実現します。また、デュアルバンド GPS を搭載した世界初のカードサイズ Meshtastic デバイスでもあります。
+デュアルバンド L1+L5 GNSS と内蔵気圧計により、MeshTracker X1 はシングルバンド GPS よりも信頼性の高い測位と高度の把握を実現します。また、デュアルバンド GPS を搭載した世界初のカードサイズの Meshtastic デバイスです。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/GNSSBazzar.jpg" alt="pir" width={900} height="auto" /></p>
 
 - **次世代 LoRa 接続（LR2021）** 
 
-Semtech LR2021 によって駆動される MeshTracker X1 は、最大 -141 dBm の感度と 2.6 Mbps の FLRC データレートにより、より強力な RF 性能と高速で信頼性の高いメッシュ通信を実現し、音声や画像伝送など将来の機能の基盤を築きます。
+Semtech LR2021 を搭載した MeshTracker X1 は、最大 -141 dBm の感度と 2.6 Mbps の FLRC データレートによる優れた RF 性能を発揮し、より高速で信頼性の高いメッシュ通信を実現します。また、音声や画像の伝送といった将来の機能の基盤となります。
 
-- **信頼できる長距離通信** 
+- **信頼性の高い長距離通信** 
 
-915 MHz でのテストにおいて、MeshTracker X1 は見通しの良い環境で最大 8 km の距離で信頼性の高い通信を可能にし、アウトドアアクティビティ、イベント、緊急時にチームの接続を維持します。
+915 MHz での試験において、MeshTracker X1 は見通しの良い開けた環境で最大 8 km の信頼性の高い通信を実現し、アウトドアでの冒険、イベント、緊急時にもチームのつながりを維持します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/Dazzaristance.jpg" alt="pir" width={900} height="auto" /></p>
 
-- **カードサイズのデザインで持ち運びやすい** 
+- **持ち運びやすいカードサイズの設計** 
 
-スリムで軽量な MeshTracker X1 は、アウトドアアクティビティ中の毎日の持ち歩きを想定して設計されています。ネックストラップで身に着けたり、バックパックに取り付けたり、自転車バッグに固定したり、ポケットにそのまま入れて、手軽にオフグリッド接続を利用できます。
+薄型軽量の MeshTracker X1 は、アウトドアでの冒険に日常的に携帯できるよう設計されています。ストラップで首から下げたり、バックパックに取り付けたり、自転車用バッグに固定したり、ポケットに入れたりするだけで、手軽にオフグリッド接続を利用できます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/EasyTakingBazzar.jpg" alt="pir" width={900} height="auto" /></p>
 
-- **柔軟な振動 & サウンドアラート** 
+- **柔軟な振動・音声通知** 
 
-MeshTracker X1 は、内蔵バイブレーションとブザーによる柔軟な通知オプションを提供します。騒がしいイベント中、屋外走行中、あるいは静かなトレイルを散策していて気を散らしたくない場合でも、受信メッセージに気付きやすくなります。
+MeshTracker X1 は、内蔵の振動機能とブザーによる柔軟な通知方法を提供します。騒がしいイベント会場、屋外での走行中、静かな小道を気を散らさずに探索したいときでも、受信メッセージに気づくことができます。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/VibraBazzar.jpg" alt="pir" width={900} height="auto" /></p>
 
-- **IP66 の堅牢な屋外保護** 
+- **屋外での使用に耐える堅牢な IP66 保護性能** 
 
-IP66 等級の防塵・防水保護構造により、雨、泥、ほこりっぽいトレイルなど、過酷な屋外環境でも信頼性の高い動作を保証します。
+IP66 等級の防塵・防水性能を備え、雨や泥、ほこりの多い小道など、過酷な屋外環境でも信頼性の高い動作を実現します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/IP66Bazzar.jpg" alt="pir" width={900} height="auto" /></p>
 
 - **USB-C 接続** 
-標準的な USB-C インターフェースにより、充電、ファームウェア更新、デバッグが可能で、堅牢な屋外利用と日常の利便性の両立を図っています。
+充電、ファームウェアの更新、デバッグに使用できる標準 USB-C インターフェースを備え、過酷な屋外での使用と日常の利便性を両立しています。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/Type-CBazzar.jpg" alt="pir" width={900} height="auto" /></p>
 
-- **長時間バッテリー駆動** 
+- **長時間のバッテリー駆動** 
 
-高容量 1100mAh バッテリーを中心に最適化された高集積のカードサイズフォームファクタにより、コンパクトで携帯性を保ちながら、アウトドアでの持ち歩きやオフグリッド通信において最長 5 日間の連続動作を実現します。
+大容量の 1100mAh バッテリーを中心に最適化された高集積のカードサイズ設計により、最大5日間の駆動時間を実現しながら、屋外への携帯やオフグリッド通信に適したコンパクトさと携帯性を維持しています。
 
 
 ### 仕様
@@ -86,21 +86,21 @@ IP66 等級の防塵・防水保護構造により、雨、泥、ほこりっぽ
 
 |項目|パラメータ|
 | :- | :- |
-|**メインコントローラ**|Nordic nRF52840|
+|**メインコントローラー**|Nordic nRF52840|
 |**無線**|Bluetooth (v5.0)|
-|**LoRa**|Semtech LR2021<br/>863–928 MHz<br/>最大送信電力: 22dBm|
+|**LoRa**|Semtech LR2021<br/>863–928 MHz<br/>最大送信電力：22dBm|
 |**LED**|1\* RGB|
-|**ブザー**|ステータスを示す 1\* ブザー|
-|**ボタン**|操作用 1\* ボタン|
+|**ブザー**|状態表示用ブザー 1\*|
+|**ボタン**|操作用ボタン 1\*|
 |**モーター**|1\* DRV2605L|
-| **気圧**|範囲: 300–1100 hPa<br/>精度: ±0.03 hPa<br/>分解能: 0.06 Pa|
-| **温度**<br/>(温度は気圧センサから取得)| 範囲:-40-85°C<br/>精度: ± 1°C<br/>分解能: 0.0006 °C |
-|**アンテナ**|内蔵 (GNSS/LoRa/Bluetooth)|
+| **気圧**|範囲：300–1100 hPa|
+| **温度**<br/>（温度は気圧計から読み取ります）| 範囲：-40～85°C|
+|**アンテナ**|内蔵（GNSS/LoRa/Bluetooth）|
 |**通信距離**|最大 8 km|
 |**IP 等級**|IP66|
 |**寸法**|90\*57\*8 mm|
 |**デバイス重量**|45g|
-|**動作温度**|-20 ～ 60℃|
+|**動作温度**|-20～60℃|
 |**認証**|CE/FCC/RoHS/TELEC|
 
 **バッテリー**
@@ -108,14 +108,14 @@ IP66 等級の防塵・防水保護構造により、雨、泥、ほこりっぽ
 |項目|パラメータ|
 | :- | :- |
 |**バッテリー容量**|充電式高電圧バッテリー、1100mAh|
-|**バッテリー寿命モニタリング**|バッテリーレベルを定期的にアップリンク|
+|**バッテリー残量監視**|バッテリー残量を定期的にアップリンク|
 |**充電プロトコル**|USB Type-C|
 |**デバイス電源入力**|5V, 0.55A|
 |**バッテリー電源入力**|4.4V, 0.22A|
-|**満充電カットオフ電圧**|4.37V|
-|**充電温度範囲**|5 ～ +45℃|
+|**満充電時のカットオフ電圧**|4.37V|
+|**充電温度範囲**|5～+45℃|
 
-X1 は製品シリーズへと発展する可能性があり、将来発売される新しい製品モデルには、追加のセンサ（3 軸センサ、6 軸磁力計など）が搭載される予定です。
+X1 は製品シリーズとして展開される可能性があり、将来発売される新しい製品モデルには追加のセンサー（IMU など）が搭載される予定です。
 
 ### ピン一覧
 
@@ -141,7 +141,7 @@ X1 は製品シリーズへと発展する可能性があり、将来発売さ�
     <td>P0.28</td>
   </tr>
   <tr>
-    <td>センサ PWR EN</td>
+    <td>センサー PWR EN</td>
     <td>-</td>
     <td>P1.07</td>
     <td>GPIO</td>
@@ -153,7 +153,7 @@ X1 は製品シリーズへと発展する可能性があり、将来発売さ�
     <td>GPIO</td>
   </tr>
   <tr>
-    <td rowspan="3">モータードライバ</td>
+    <td rowspan="3">モータードライバー</td>
     <td>EN</td>
     <td>P1.05</td>
     <td>GPIO</td>
@@ -168,7 +168,7 @@ X1 は製品シリーズへと発展する可能性があり、将来発売さ�
     <td>P1.15</td>
   </tr>
   <tr>
-    <td rowspan="2">気圧センサ</td>
+    <td rowspan="2">気圧センサー</td>
     <td>SCL</td>
     <td>P1.14</td>
     <td rowspan="2">IIC</td>
@@ -178,7 +178,7 @@ X1 は製品シリーズへと発展する可能性があり、将来発売さ�
     <td>P1.15</td>
   </tr>
   <tr>
-    <td rowspan="3">6 軸センサ（将来バージョン）</td>
+    <td rowspan="3">6軸センサー（将来のバージョン）</td>
     <td>INT</td>
     <td>P1.02</td>
     <td>GPIO</td>
@@ -193,7 +193,7 @@ X1 は製品シリーズへと発展する可能性があり、将来発売さ�
     <td>P1.15</td>
   </tr>
   <tr>
-    <td rowspan="3">3 軸センサ（将来バージョン）</td>
+    <td rowspan="3">3軸センサー（将来のバージョン）</td>
     <td>INT</td>
     <td>P1.12</td>
     <td>GPIO</td>
@@ -307,30 +307,30 @@ X1 は製品シリーズへと発展する可能性があり、将来発売さ�
 
 |ボタン操作|説明|ブザー|
 |- |- |- |
-|1 回押す|電源オン|上昇メロディー|
-|2 回押す|ノード/位置情報を更新|-|
-|3 回押す|GPS のオン/オフを切り替え|-|
-|4 回クリック|一時的にミュート/ミュート解除|-|
-|5 秒間長押し|電源オフ|下降メロディー|
+|1回押す|電源オン|上昇音|
+|2回押す|ノード・位置情報を更新|-|
+|3回押す|GPS のオン・オフを切り替え|-|
+|4回押す|一時的にミュート・ミュート解除|-|
+|5秒間長押し|電源オフ|下降音|
 
 ### LED
 
 <table>
   <tr>
     <th colspan="2">点灯状態</th>
-    <th colspan="1">デバイス状態</th>
+    <th colspan="1">デバイスの状態</th>
   </tr>
   <tr>
     <td rowspan="4">🟢緑</td>
     <td>点灯</td>
-    <td>デバイス起動中</td>
+    <td>デバイスの起動中</td>
   </tr>
   <tr>
-    <td>高速点滅 </td>
-    <td>通常動作中</td>
+    <td>速い点滅 </td>
+    <td>正常動作中</td>
   </tr>
   <tr>
-    <td>低速点滅 </td>
+    <td>遅い点滅 </td>
     <td>充電中</td>
   </tr>
  <tr>
@@ -345,7 +345,7 @@ X1 は製品シリーズへと発展する可能性があり、将来発売さ�
     <tr>
     <td>⚪️白</td>
     <td>点灯</td>
-    <td>DFU モード/ブートローダーモード</td>
+    <td>DFU モード／ブートローダーモード</td>
   </tr>
 </table>
 
@@ -357,11 +357,11 @@ X1 は製品シリーズへと発展する可能性があり、将来発売さ�
 
 ### リソース
 
-[バッテリーテストレポート](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/Battry_Certification.zip)
+[バッテリー試験報告書](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/Battry_Certification.zip)
 
-[X1_for_Meshtastic_Consumption_Test_and_Battery_Life_Calculation.xlsx](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/X1_for_Meshtastic_Consumption_Test_and_Battery_Life_Calculation.xlsx)
+[バッテリー寿命の計算.xlsx](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/X1_for_Meshtastic_Consumption_Test_and_Battery_Life_Calculation.xlsx)
 
-## 技術サポート & 製品ディスカッション
+## 技術サポートと製品に関するディスカッション
 
 <p style={{textAlign: 'center'}}>
   <a href="https://www.facebook.com/groups/1755190828846458" target="_blank">

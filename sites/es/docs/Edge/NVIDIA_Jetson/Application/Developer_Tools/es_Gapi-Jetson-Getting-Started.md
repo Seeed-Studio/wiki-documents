@@ -2,7 +2,7 @@
 description: Este artículo presenta cómo usar Gapi en dispositivos NVIDIA Jetson, una puerta de enlace API embebible diseñada para transformar rápidamente los logros del Jetson AI Lab en aplicaciones del mundo real a través de un motor de flujo de trabajo de bajo código y un marco de microservicios.
 title: Comenzando con Gapi
 tags:
-  - AI model optimize
+  - Optimización de modelos de IA
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /gapi_getting_started-with_jetson
 last_update:

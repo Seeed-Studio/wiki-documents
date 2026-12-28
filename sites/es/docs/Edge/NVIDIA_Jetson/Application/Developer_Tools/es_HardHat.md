@@ -2,9 +2,9 @@
 description: Detección de Cascos de Seguridad - Etiquetado de Datos, Entrenamiento de Modelo de IA, Despliegue de Modelo de IA con Edge Impulse en NVIDIA Jetson
 title: Comenzando con Edge Impulse
 tags:
-  - Data Label
-  - AI model train
-  - AI model deploy
+  - Etiquetado de datos
+  - Entrenamiento de modelos de IA
+  - Despliegue de modelos de IA
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /HardHat
 sku: 110061402,110061483

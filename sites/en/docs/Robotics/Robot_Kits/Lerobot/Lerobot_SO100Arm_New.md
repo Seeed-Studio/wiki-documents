@@ -1,7 +1,9 @@
 ---
-description: This wiki provides a complete LeRobot workflow for SO-ARM100 / SO-ARM101, including assembly, calibration, teleoperation, cameras, dataset recording, training, evaluation, and deployment tips.
-title: SO-Arm LeRobot Tutorial
+description: Set up Seeed SO-101 with LeRobot, from assembly and calibration to teleoperation, data collection, and training. The guide also covers applicable steps for the SO-100.
+title: Getting Started with Seeed SO-101 in LeRobot
 keywords:
+  - Seeed SO-101
+  - LeRobot SO-101
   - Lerobot
   - Huggingface
   - Arm
@@ -15,20 +17,23 @@ last_update:
   date: 3/11/2026
   author: ZhangJiaQuan
 createdAt: '2025-06-05'
-updatedAt: '2026-09-23'
+updatedAt: '2026-12-15'
 translation:
   skip: [zh-CN]
 url: https://wiki.seeedstudio.com/lerobot_so100m_new/
 ---
 
 import '/src/css/rebot-wiki-style.css';
+import So101CommunityShowcase from '@site/src/components/robotics/So101CommunityShowcase';
+import '/src/css/soarm101-pinocchio-style.css';
 import CodeBlock from '@theme/CodeBlock';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
 
-# Getting Started with SO-ARM100 and SO-ARM101 Robotic Arms in LeRobot
+# Getting Started with Seeed SO-101 in LeRobot (also covers SO-100)
 
-<div className="sensecraft-banner">
+<div className="sensecraft-banner soarm-sensecraft">
   <div className="sensecraft-banner__copy">
     <span className="sensecraft-banner__badge">⚡ No-code · No environment setup</span>
     <p className="sensecraft-banner__title">Skip the setup — run the reBot Arm and LeRobot from one app</p>
@@ -41,89 +46,116 @@ import TabItem from '@theme/TabItem';
     </ul>
   </div>
   <div className="sensecraft-banner__actions">
-    <a className="sensecraft-banner__cta" href="https://sensecraft.seeed.cc/en?utm_source=rebot_wiki&utm_medium=wiki&utm_campaign=sensecraft_banner" target="_blank" rel="noopener noreferrer">Go to SenseCraft Robotics ↗</a>
+    <a className="sensecraft-banner__cta" href="https://sensecraft.seeed.cc/en/download?utm_source=rebot_wiki&utm_medium=wiki&utm_campaign=sensecraft_banner" target="_blank" rel="noopener noreferrer">Go to SenseCraft Robotics ↗</a>
     <a className="sensecraft-banner__link" href="/sensecraft_robotics/">Software guide</a>
   </div>
 </div>
 
-<div className="rebot-page">
-
-<section className="doc-hero">
-  <div>
-    <span className="eyebrow">SO-ARM10x × LeRobot</span>
-    <h2>From assembly and calibration to dataset collection, training, and real-robot deployment</h2>
-    <p>
-      This wiki walks you through the complete SO-ARM100 / SO-ARM101 workflow in LeRobot:
-      hardware setup, servo configuration, arm calibration, teleoperation, camera integration,
-      dataset recording, visualization, replay, policy training, evaluation, and deployment tips.
-    </p>
-    <div className="hero-actions">
-      <a href="#quick-path">View learning path</a>
-      <a href="#install-lerobot">Install LeRobot</a>
-      <a href="#record-dataset">Record a dataset</a>
-    </div>
-  </div>
-  <div className="hero-card">
-    <strong>Recommended reading path</strong>
-    <span>New users: start with specifications, power rules, and servo setup.</span>
-    <span>Pre-assembled arm users: jump to full-arm calibration and teleoperation.</span>
-    <span>Existing LeRobot users: jump directly to cameras, dataset recording, training, or FAQ.</span>
-  </div>
-</section>
-
-<div className="safety-alert">
-  <div className="safety-alert-icon">⚠️</div>
-  <div className="safety-alert-content">
-    <strong>Safety warning: clear the robotic arm workspace before running motion programs</strong>
-    <p>
-      Before running any program that can move the robotic arm, clear valuable items, fragile objects,
-      tools, cables, and unrelated objects within 1 meter of the workspace. During debugging and operation,
-      keep people away from the arm’s motion range.
-    </p>
-    <ul>
-      <li>Do not touch joints, motors, links, the gripper, or end tools after the arm is powered on.</li>
-      <li>Before servo setup, calibration, teleoperation, dataset recording, replay, or policy evaluation, make sure the arm is firmly fixed.</li>
-      <li>Keep at least 1 meter of safety distance and make sure nearby people understand that the arm may move suddenly.</li>
-      <li>If abnormal motion, noise, shaking, loose cables, poor power contact, or communication loss occurs, stop the program immediately and power off before inspection.</li>
-      <li>Power off before plugging or unplugging servo cables, USB cables, power connectors, or motor control board cables.</li>
-    </ul>
-  </div>
+<div align="center">
+    <img width={800}
+    src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.webp" alt="SO-ARM100 and SO-ARM101 robotic arm kits" />
 </div>
 
-{/* Markdown headings are intentionally kept outside visual cards so Docusaurus can generate the right-side table of contents. */}
+<div className="rebot-buy-button-group">
+  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
+  <a className="rebot-buy-button" href="https://www.seeedstudio.com/SO-101-Assembled-Kit-Pro-p-6691.html" target="_blank" rel="noopener noreferrer">
+    <span>Get One Now</span>
+    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
+      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
+      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
+    </svg>
+  </a>
+</div>
 
-<nav className="doc-nav" aria-label="SO-ARM10x LeRobot quick navigation">
-  <a href="#quick-path">Learning Path</a>
-  <a href="#overview">Overview</a>
-  <a href="#specifications">Specs</a>
-  <a href="#install-lerobot">Install</a>
-  <a href="#setup-motors-assembly">Motors</a>
-  <a href="#calibration">Calibration</a>
-  <a href="#teleoperation">Teleop</a>
-  <a href="#camera">Cameras</a>
-  <a href="#record-dataset">Dataset</a>
-  <a href="#training">Training</a>
-  <a href="#faq">FAQ</a>
-</nav>
+<p align="center">
+    <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python Version" />
+    <img src="https://img.shields.io/badge/Platform-Ubuntu%20%7C%20Jetson-orange.svg" alt="Platform" />
+    <img src="https://img.shields.io/badge/Framework-LeRobot-yellow.svg" alt="Framework" />
+</p>
+
+<p align="center">
+  <strong>Low-cost open-source arm · LeRobot ecosystem · Imitation learning · Real-robot deployment</strong>
+</p>
+
+This wiki walks you through the complete SO-ARM100 / SO-ARM101 workflow in LeRobot: hardware setup, servo configuration, arm calibration, teleoperation, camera integration, dataset recording, visualization, replay, policy training, evaluation, and deployment tips.
+
+<GitHubStarButton owner="Seeed-Projects" repo="lerobot" />
+
+:::caution Safety warning — clear the workspace before running motion programs
+Before running any program that can move the robotic arm, clear valuable items, fragile objects, tools, cables, and unrelated objects within 1 meter of the workspace. During debugging and operation, keep people away from the arm’s motion range.
+
+- Do not touch joints, motors, links, the gripper, or end tools after the arm is powered on.
+- Before servo setup, calibration, teleoperation, dataset recording, replay, or policy evaluation, make sure the arm is firmly fixed.
+- Keep at least 1 meter of safety distance and make sure nearby people understand that the arm may move suddenly.
+- If abnormal motion, noise, shaking, loose cables, poor power contact, or communication loss occurs, stop the program immediately and power off before inspection.
+- Power off before plugging or unplugging servo cables, USB cables, power connectors, or motor control board cables.
+:::
+
+<div className="rebot-page soarm-guide">
 
 ## Recommended Learning Path
 
-<section id="quick-path" className="section-card course-path-section">
-  <div className="section-title">
-    <span>Step Overview</span>
-    <h2>Follow the real debugging workflow step by step</h2>
-    <p>For a first-time SO-ARM10x setup, complete hardware preparation, environment setup, and calibration before moving to teleoperation, cameras, datasets, training, and evaluation.</p>
-  </div>
+For a first-time SO-ARM10x setup, complete hardware preparation, environment setup, and calibration before moving to teleoperation, cameras, datasets, training, and evaluation.
 
-  <div className="course-path-grid">
-    <div className="course-path-item"><span className="course-index">1</span><div className="course-path-copy"><strong>Understand the kit</strong><p>Confirm your SO-ARM100 / SO-ARM101 version, motor type, voltage, and BOM.</p></div><span className="course-tag">Prepare</span></div>
-    <div className="course-path-item"><span className="course-index">2</span><div className="course-path-copy"><strong>Install LeRobot</strong><p>Set up Miniforge, the verified Seeed LeRobot repository, ffmpeg, PyTorch, and camera dependencies.</p></div><span className="course-tag">Environment</span></div>
-    <div className="course-path-item"><span className="course-index">3</span><div className="course-path-copy"><strong>Configure motors and assemble</strong><p>Set servo IDs and baud rates, then assemble the leader and follower arms.</p></div><span className="course-tag">Hardware</span></div>
-    <div className="course-path-item"><span className="course-index">4</span><div className="course-path-copy"><strong>Calibrate and teleoperate</strong><p>Calibrate both arms and verify that the leader-to-follower control chain is stable.</p></div><span className="course-tag">Control</span></div>
-    <div className="course-path-item"><span className="course-index">5</span><div className="course-path-copy"><strong>Add cameras and record data</strong><p>Connect OpenCV, RealSense, or Orbbec cameras and record clean, repeatable episodes.</p></div><span className="course-tag">Data</span></div>
-    <div className="course-path-item"><span className="course-index">6</span><div className="course-path-copy"><strong>Train and evaluate policies</strong><p>Start with ACT, then explore SmolVLA, Pi0, Pi0.5, GR00T, PEFT, and asynchronous inference.</p></div><span className="course-tag">AI</span></div>
-  </div>
+<div className="rebot-step-flow soarm-learning-path">
+<div className="soarm-pino-step-header">
+  Your path from setup to deployment
+</div>
+
+<section className="rebot-step-item">
+<span className="rebot-step-number">1</span>
+<div className="rebot-step-content">
+<h4><a href="#overview">Understand the kit</a></h4>
+<p className="rebot-step-label">Prepare</p>
+<p>Confirm your SO-ARM100 / SO-ARM101 version, motor type, voltage, and BOM.</p>
+</div>
 </section>
+
+<section className="rebot-step-item">
+<span className="rebot-step-number">2</span>
+<div className="rebot-step-content">
+<h4><a href="#install-lerobot">Install LeRobot</a></h4>
+<p className="rebot-step-label">Environment</p>
+<p>Set up Miniforge, the verified Seeed LeRobot repository, ffmpeg, PyTorch, and camera dependencies.</p>
+</div>
+</section>
+
+<section className="rebot-step-item">
+<span className="rebot-step-number">3</span>
+<div className="rebot-step-content">
+<h4><a href="#setup-motors-assembly">Configure motors and assemble</a></h4>
+<p className="rebot-step-label">Hardware</p>
+<p>Set servo IDs and baud rates, then assemble the leader and follower arms.</p>
+</div>
+</section>
+
+<section className="rebot-step-item">
+<span className="rebot-step-number">4</span>
+<div className="rebot-step-content">
+<h4><a href="#calibration">Calibrate and teleoperate</a></h4>
+<p className="rebot-step-label">Control</p>
+<p>Calibrate both arms and verify that the leader-to-follower control chain is stable.</p>
+</div>
+</section>
+
+<section className="rebot-step-item">
+<span className="rebot-step-number">5</span>
+<div className="rebot-step-content">
+<h4><a href="#camera">Add cameras and record data</a></h4>
+<p className="rebot-step-label">Data</p>
+<p>Connect OpenCV, RealSense, or Orbbec cameras and record clean, repeatable episodes.</p>
+</div>
+</section>
+
+<section className="rebot-step-item">
+<span className="rebot-step-number">6</span>
+<div className="rebot-step-content">
+<h4><a href="#training">Train and evaluate policies</a></h4>
+<p className="rebot-step-label">AI</p>
+<p>Start with ACT, then explore SmolVLA, Pi0, Pi0.5, GR00T, PEFT, and asynchronous inference.</p>
+</div>
+</section>
+</div>
 
 ## Overview
 
@@ -137,16 +169,6 @@ import TabItem from '@theme/TabItem';
 :::tip
 This guide follows the Seeed-verified LeRobot setup. Before using a newer version, check the [dependency requirements](https://github.com/Seeed-Projects/lerobot/blob/main/pyproject.toml).
 :::
-
-<div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/Arm_kit.png" alt="SO-ARM100 and SO-ARM101 open-source robotic arm kits" />
-</div>
-
-<div className="get-one-now-panel">
-  <a className="get-one-now-button" href="https://www.seeedstudio.com/SO-101-Assembled-Kit-Pro-p-6691.html" target="_blank" rel="noopener noreferrer">
-    <span>Get One Now 🖱️</span>
-  </a>
-</div>
 
 :::caution
 Seeed Studio is responsible for the hardware quality of the kit. The software tutorial follows the official LeRobot documentation as closely as possible. If you encounter unresolved software or dependency issues, check the FAQ at the end of this page and report issues to the [LeRobot GitHub repository](https://github.com/huggingface/lerobot) or the [LeRobot Discord channel](https://discord.gg/8TnwDdjFGU).
@@ -163,7 +185,7 @@ Seeed Studio is responsible for the hardware quality of the kit. The software tu
     <p>Print settings and the STL download for the kit version of the arm.</p>
   </div>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>View print settings and download</summary>
 
 **Recommended print settings** (tested on common FDM printers):
@@ -223,8 +245,12 @@ Environments such as pytorch and torchvision need to be installed based on your 
 <Tabs defaultValue="Jetson">
 
 <TabItem value="Jetson" label="Jetson">
-
-1. Install Miniforge:
+<div className="rebot-step-flow">
+<section className="rebot-step-item">
+<span className="rebot-step-number">1</span>
+<div className="rebot-step-content">
+<h4>Install Miniforge</h4>
+<p className="rebot-step-label">Step 1</p>
 
 <CodeBlock language="bash">
 {`wget https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-aarch64.sh
@@ -234,19 +260,37 @@ chmod +x Miniforge3-Linux-aarch64.sh
 source ~/.bashrc`}
 </CodeBlock>
 
-2. Create and activate a fresh conda environment for lerobot
+</div>
+</section>
+<section className="rebot-step-item">
+<span className="rebot-step-number">2</span>
+<div className="rebot-step-content">
+<h4>Create and activate the conda environment</h4>
+<p className="rebot-step-label">Step 2</p>
 
 <CodeBlock language="bash">
 {`conda create -y -n lerobot python=3.12 && conda activate lerobot`}
 </CodeBlock>
 
-3. Clone Lerobot:
+</div>
+</section>
+<section className="rebot-step-item">
+<span className="rebot-step-number">3</span>
+<div className="rebot-step-content">
+<h4>Clone the LeRobot repository</h4>
+<p className="rebot-step-label">Step 3</p>
 
 <CodeBlock language="bash">
 {`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot`}
 </CodeBlock>
 
-4. When using miniforge, install ffmpeg in your environment:
+</div>
+</section>
+<section className="rebot-step-item">
+<span className="rebot-step-number">4</span>
+<div className="rebot-step-content">
+<h4>Install ffmpeg</h4>
+<p className="rebot-step-label">Step 4</p>
 
 <CodeBlock language="bash">
 {`conda install ffmpeg -c conda-forge`}
@@ -272,24 +316,43 @@ If you encounter an error like this, you can use this command too.
 
 :::
 
-5. Install LeRobot with dependencies for the feetech motors:
+</div>
+</section>
+<section className="rebot-step-item">
+<span className="rebot-step-number">5</span>
+<div className="rebot-step-content">
+<h4>Install LeRobot and motor dependencies</h4>
+<p className="rebot-step-label">Step 5</p>
 
 <CodeBlock language="bash">
-{`cd ~/lerobot && pip install -e ".[feetech]"`}
+{`cd ~/lerobot && python -m pip install -e ".[feetech,core_scripts,training]"`}
 </CodeBlock>
 
-6. For Jetson JetPack 6.0 and 6.1 devices (please make sure to install [Pytorch-gpu and Torchvision](https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners/tree/main/3-Basic-Tools-and-Getting-Started/3.5-Pytorch) from step 5 before executing this step):
+</div>
+</section>
+<section className="rebot-step-item">
+<span className="rebot-step-number">6</span>
+<div className="rebot-step-content">
+<h4>Install Jetson dependencies</h4>
+<p className="rebot-step-label">Step 6</p>
+
+For Jetson JetPack 6.0 and 6.1 devices (please make sure to install [Pytorch-gpu and Torchvision](https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners/tree/main/3-Basic-Tools-and-Getting-Started/3.5-Pytorch) from step 5 before executing this step):
 
 <CodeBlock language="bash">
 {`conda install -y -c conda-forge "opencv>=4.10.0.84"  # Install OpenCV and other dependencies through conda, this step is only for Jetson JetPack 6.0 and 6.1
 conda remove opencv   # Uninstall OpenCV
 pip3 install opencv-python==4.10.0.84  # Then install opencv-python via pip3
 conda install -y -c conda-forge ffmpeg
-conda uninstall numpy
-pip3 install numpy==1.26.0  # This should match torchvision`}
+python -m pip check`}
 </CodeBlock>
 
-7. Check Pytorch and Torchvision
+</div>
+</section>
+<section className="rebot-step-item">
+<span className="rebot-step-number">7</span>
+<div className="rebot-step-content">
+<h4>Check PyTorch and Torchvision</h4>
+<p className="rebot-step-label">Step 7</p>
 
 Since installing the lerobot environment via pip will uninstall the original Pytorch and Torchvision and install the CPU versions of Pytorch and Torchvision, you need to perform a check in Python.
 
@@ -302,11 +365,19 @@ exit()   # Exit Python`}
 
 If the printed result is `False`, the current environment is using the CPU version of PyTorch. If you need GPU-enabled PyTorch and Torchvision on Jetson, install them according to [this tutorial](https://github.com/Seeed-Projects/reComputer-Jetson-for-Beginners/blob/main/3-Basic-Tools-and-Getting-Started/3.3-Pytorch-and-Tensorflow/README.md#installing-pytorch-on-recomputer-nvidia-jetson). For environments that need GPU training or inference, the final check result should be `True`.
 
+</div>
+</section>
+</div>
+
 </TabItem>
 
 <TabItem value="X86" label="X86 Ubuntu 22.04">
-
-1. Install Miniforge:
+<div className="rebot-step-flow">
+<section className="rebot-step-item">
+<span className="rebot-step-number">1</span>
+<div className="rebot-step-content">
+<h4>Install Miniforge</h4>
+<p className="rebot-step-label">Step 1</p>
 
 <CodeBlock language="bash">
 {`wget https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
@@ -318,19 +389,37 @@ source ~/.bashrc
 conda init --all`}
 </CodeBlock>
 
-2. Create and activate a fresh conda environment for lerobot
+</div>
+</section>
+<section className="rebot-step-item">
+<span className="rebot-step-number">2</span>
+<div className="rebot-step-content">
+<h4>Create and activate the conda environment</h4>
+<p className="rebot-step-label">Step 2</p>
 
 <CodeBlock language="bash">
 {`conda create -y -n lerobot python=3.12 && conda activate lerobot`}
 </CodeBlock>
 
-3. Clone Lerobot:
+</div>
+</section>
+<section className="rebot-step-item">
+<span className="rebot-step-number">3</span>
+<div className="rebot-step-content">
+<h4>Clone the LeRobot repository</h4>
+<p className="rebot-step-label">Step 3</p>
 
 <CodeBlock language="bash">
 {`git clone https://github.com/Seeed-Projects/lerobot.git ~/lerobot`}
 </CodeBlock>
 
-4. When using miniforge, install ffmpeg in your environment:
+</div>
+</section>
+<section className="rebot-step-item">
+<span className="rebot-step-number">4</span>
+<div className="rebot-step-content">
+<h4>Install ffmpeg</h4>
+<p className="rebot-step-label">Step 4</p>
 
 <CodeBlock language="bash">
 {`conda install ffmpeg -c conda-forge`}
@@ -356,7 +445,13 @@ If you encounter an error like this, you can use this command too.
 
 :::
 
-5. Install LeRobot with dependencies for the feetech motors:
+</div>
+</section>
+<section className="rebot-step-item">
+<span className="rebot-step-number">5</span>
+<div className="rebot-step-content">
+<h4>Install LeRobot and motor dependencies</h4>
+<p className="rebot-step-label">Step 5</p>
 
 :::tip
 On a newly configured Ubuntu 22.04 VM, especially a minimal installation, `gcc` and other C build tools may not be installed by default. In that case, installing LeRobot with feetech dependencies can fail because the `evdev` Python package cannot be built.
@@ -372,10 +467,16 @@ After installation, rerun the LeRobot installation command.
 :::
 
 <CodeBlock language="bash">
-{`cd ~/lerobot && pip install -e ".[feetech]"`}
+{`cd ~/lerobot && python -m pip install -e ".[feetech,core_scripts,training]"`}
 </CodeBlock>
 
-6. Check Pytorch and Torchvision
+</div>
+</section>
+<section className="rebot-step-item">
+<span className="rebot-step-number">6</span>
+<div className="rebot-step-content">
+<h4>Check PyTorch and Torchvision</h4>
+<p className="rebot-step-label">Step 6</p>
 
 Since installing the lerobot environment via pip will uninstall the original Pytorch and Torchvision and install the CPU versions of Pytorch and Torchvision, you need to perform a check in Python.
 
@@ -400,6 +501,10 @@ The download command is as follows:
 
 :::
 
+</div>
+</section>
+</div>
+
 </TabItem>
 
 </Tabs>
@@ -415,27 +520,18 @@ The download command is as follows:
     <p>Set servo IDs and baud rates, verify wiring and power, then assemble the leader and follower arms.</p>
   </div>
 
-  <div className="safety-alert compact">
-    <div className="safety-alert-icon">⚠️</div>
-    <div className="safety-alert-content">
-      <strong>Safety check before running</strong>
-      <p>
-        Clear valuable items and unrelated people within 1 meter of the robotic arm workspace.
-        Make sure the arm is firmly mounted and that power and cables are connected properly before running this section.
-      </p>
-    </div>
-  </div>
-
 :::tip
 Using a pre-assembled SO-ARM101? Skip motor assembly and proceed directly to the [arm calibration section](#calibration).
 :::
-<details className="content-details">
+<details className="rebot-demo-details">
 
 <summary> For kit version, please follow the steps below </summary>
 
 The servo calibration and initialization process for SO-ARM101 is the same as that of SO-ARM100 in terms of both method and code. However, please note that the gear ratios for the first three joints of the SO-ARM101 Leader Arm differ from those of SO-ARM100, so it’s important to distinguish and calibrate them carefully.
 
 To configure the motors designate one bus servo adapter and 6 motors for your leader arm, and similarly the other bus servo adapter and 6 motors for the follower arm. It's convenient to label them and write on each motor if it's for the follower F or for the leader L and it's ID from 1 to 6. We use **F1–F6** to represent joints 1 to 6 of the **Follower Arm**, and **L1–L6** to represent joints 1 to 6 of the **Leader Arm**. The corresponding servo model, joint assignments, and gear ratio details are as follows:
+
+<div className="wiki-responsive-table" role="group" aria-label="Servo Model, Gear Ratio, Corresponding Joints" tabIndex={0}>
 
 | Servo Model                            | Gear Ratio | Corresponding Joints         |
 |----------------------------------------|------------|------------------------------|
@@ -444,6 +540,12 @@ To configure the motors designate one bus servo adapter and 6 motors for your le
 | ST-3215-C044(7.4V)                           | 1:191      | L3                           |
 | ST-3215-C046(7.4V)                           | 1:147      | L4–L6                        |
 | ST-3215-C001(7.4V) / C018(12V) / C047(12V)             | 1:345      | F1–F6                        |
+
+</div>
+
+:::danger
+For the DAMO Academy version of SO-ARM, both the Leader Arm and the Follower Arm use a **5 V power supply**.
+:::
 
 :::danger
 You now should plug the 5V or 12V power supply to the motor bus. 5V for the STS3215 7.4V motors and 12V for the STS3215 12V motors. Note that the leader arm always uses the 7.4V motors, so watch out that you plug in the right power supply if you have 12V and 7.4V motors, otherwise you might burn your motors! Now, connect the motor bus to your computer via USB. Note that the USB doesn't provide any power, and both the power supply and USB have to be plugged in.
@@ -501,15 +603,23 @@ When connecting the arms, the first device plugged in will be assigned to ttyACM
 
 **Leader servo calibration reference images**
 
+<div className="wiki-responsive-table" role="group" aria-label="Leader Arm Joint 6 Calibration, Leader Arm Joint 5 Calibration, Leader Arm Joint 4 Calibration, Leader Arm Joint 3 Calibration, Leader Arm Joint 2 Calibration, Leader Arm Joint 1 Calibration" tabIndex={0}>
+
 | **Leader Arm Joint 6 Calibration** | **Leader Arm Joint 5 Calibration** | **Leader Arm Joint 4 Calibration** | **Leader Arm Joint 3 Calibration** | **Leader Arm Joint 2 Calibration** | **Leader Arm Joint 1 Calibration** |
 |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
 | ![SO-ARM101 leader arm servo L6 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L6.jpg) | ![SO-ARM101 leader arm servo L5 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L5.jpg) | ![SO-ARM101 leader arm servo L4 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L4.jpg) |![SO-ARM101 leader arm servo L3 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L3.jpg) |![SO-ARM101 leader arm servo L2 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L2.jpg) |![SO-ARM101 leader arm servo L1 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_L1.jpg) |
 
+</div>
+
 **Follower servo calibration reference images**
+
+<div className="wiki-responsive-table" role="group" aria-label="Follower Arm Joint 6 Calibration, Follower Arm Joint 5 Calibration, Follower Arm Joint 4 Calibration, Follower Arm Joint 3 Calibration, Follower Arm Joint 2 Calibration, Follower Arm Joint 1 Calibration" tabIndex={0}>
 
 | **Follower Arm Joint 6 Calibration** | **Follower Arm Joint 5 Calibration** | **Follower Arm Joint 4 Calibration** | **Follower Arm Joint 3 Calibration** | **Follower Arm Joint 2 Calibration** | **Follower Arm Joint 1 Calibration** |
 |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
 | ![SO-ARM101 follower arm servo F6 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F6.jpg) | ![SO-ARM101 follower arm servo F5 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F5.jpg) | ![SO-ARM101 follower arm servo F4 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F4.jpg) |![SO-ARM101 follower arm servo F3 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F3.jpg) |![SO-ARM101 follower arm servo F2 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F2.jpg) |![SO-ARM101 follower arm servo F1 connected to the motor bus adapter](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/cal_F1.jpg) |
+
+</div>
 
 :::tip
 Again, please make sure that the servo joint IDs and gear ratios strictly correspond to those of the SO-ARM101.
@@ -583,6 +693,8 @@ Do the same steps for the leader arm.
 
 **Assemble Leader Arm**
 
+<div className="wiki-responsive-table" role="group" aria-label="Step 1, Step 2, Step 3, Step 4, Step 5, Step 6" tabIndex={0}>
+
 | **Step 1** | **Step 2** | **Step 3** | **Step 4** | **Step 5** | **Step 6** |
 |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
 | ![SO-ARM101 leader arm assembly step 1 showing a servo attached to the 3D-printed bracket](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L1.jpg) | ![SO-ARM101 leader arm assembly step 2 showing servo cable routing through the bracket](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L2.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L3.jpg) |![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L4.jpg) |![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L5.jpg) |![fig6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L6.jpg) |
@@ -593,6 +705,8 @@ Do the same steps for the leader arm.
 | **Step 19** | **Step 20** |
 | ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L22.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_L23.jpg) |
 
+</div>
+
 **Assemble Follower Arm**
 
 :::tip
@@ -601,6 +715,8 @@ Do the same steps for the leader arm.
 
 :::
 
+<div className="wiki-responsive-table" role="group" aria-label="Step 1, Step 2, Step 3, Step 4, Step 5, Step 6" tabIndex={0}>
+
 | **Step 1** | **Step 2** | **Step 3** | **Step 4** | **Step 5** | **Step 6** |
 |:---------:|:---------:|:---------:|:---------:|:---------:|:---------:|
 | ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F1.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F2.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F3.jpg) |![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F3.5.jpg) |![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F4.jpg) |![fig6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F5.jpg) |
@@ -608,6 +724,8 @@ Do the same steps for the leader arm.
 | ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F6.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F7.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F8.jpg) |![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F9.jpg) |![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F11.jpg) |![fig6](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F12.jpg) |
 | **Step 13** | **Step 14** | **Step 15** | **Step 16** | **Step 17** |
 | ![fig1](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F13.jpg) | ![fig2](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F14.jpg) | ![fig3](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F15.jpg) |![fig4](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F16.jpg) |![fig5](https://files.seeedstudio.com/wiki/robotics/projects/lerobot/so101/install_F17.jpg) |
+
+</div>
 
 </details>
 
@@ -622,30 +740,88 @@ Do the same steps for the leader arm.
     <p>Calibrate the follower and leader arms so their physical positions match their software state.</p>
   </div>
 
-  <div className="safety-alert compact">
-    <div className="safety-alert-icon">⚠️</div>
-    <div className="safety-alert-content">
-      <strong>Safety check before running</strong>
-      <p>
-        Clear valuable items and unrelated people within 1 meter of the robotic arm workspace.
-        Make sure the arm is firmly mounted and that power and cables are connected properly before running this section.
-      </p>
-    </div>
-  </div>
+**Before running:** Clear valuable items and unrelated people within 1 meter of the workspace. Confirm that the arm is firmly mounted and that power and cables are connected properly.
 
-:::tip
-The SO100 and SO101 codes are compatible. Users of SO100 can directly utilize SO101's parameters and code for operation.
-:::
+SO100 and SO101 code is compatible; SO100 users can use SO101 parameters and code. Calibration aligns the leader and follower position values at the same physical positions, enabling trained policies to transfer between robots of the same model.
 
 :::danger
 If you purchased the **SO101 Arm Kit Standard Edition**, all power supplies are 5V. If you purchased the **SO101 Arm Kit Pro Edition**, the Leader Arm should be calibrated and operated at every step using a 5V power supply, while the Follower Arm should be calibrated and operated at every step using a 12V power supply.
 :::
 
-Next, you need to connect the power supply and data cable to your SO-10x robot for calibration to ensure that the leader and follower arms have the same position values when they are in the same physical position. This calibration is essential because it allows a neural network trained on one SO-10x robot to work on another.
+<div className="rebot-step-flow">
+
+<section className="rebot-step-item">
+<span className="rebot-step-number">1</span>
+<div className="rebot-step-content">
+
+<h3>Connect the arms and check ports</h3>
+
+<p className="rebot-step-label">Step 1</p>
+
+Connect the six servos via their 3-pin interfaces, connect the base servo to the driver board, and connect the arm’s power and data cables.
+
+Linux PCs and Jetson devices typically map the first and second connected USB devices to `ttyACM0` and `ttyACM1`. Check the actual leader and follower ports before running the commands.
+
+Grant access to the serial ports:
+
+<CodeBlock language="bash">
+{`sudo chmod 666 /dev/ttyACM*`}
+</CodeBlock>
+
+</div>
+</section>
+
+<section className="rebot-step-item">
+<span className="rebot-step-number">2</span>
+<div className="rebot-step-content">
+
+### Calibrate the follower arm
+
+<p className="rebot-step-label">Step 2</p>
+
+Run the following command to calibrate the follower arm:
+
+<CodeBlock language="bash">
+{`lerobot-calibrate \\
+    --robot.type=so101_follower \\
+    --robot.port=/dev/ttyACM0 # <- The port of your robot
+    --robot.id=my_awesome_follower_arm  # <- Give the robot a unique name`}
+</CodeBlock>
+
+Move all joints to the middle of their ranges. After pressing Enter, move each joint through its full range of motion.
+
+Due to a LeRobot repository update, the terminal may not receive a signal from servo 5 during leader and follower calibration; this is described as normal in this guide.
+
+</div>
+</section>
+
+<section className="rebot-step-item">
+<span className="rebot-step-number">3</span>
+<div className="rebot-step-content">
+
+### Calibrate the leader arm
+
+<p className="rebot-step-label">Step 3</p>
+
+Repeat the same procedure for the leader arm using the following command:
+
+<CodeBlock language="bash">
+{`lerobot-calibrate \\
+    --teleop.type=so101_leader \\
+    --teleop.port=/dev/ttyACM1 # <- The port of your robot
+    --teleop.id=my_awesome_leader_arm  # <- Give the robot a unique name`}
+</CodeBlock>
+
+If a serial connection fails, check the port mapping and permissions. See the FAQ for troubleshooting.
+
+</div>
+</section>
+
+</div>
 
 ### Recalibrate the robotic arm
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>View recalibration options</summary>
 
 If you need to re-calibrate the robotic arms, there are two options available:
@@ -665,53 +841,6 @@ Run the calibration command directly in the terminal. If the arm has been calibr
 Type `c` and press **Enter** to start recalibration. Press **Enter** directly to keep and use the existing calibration data.
 
 </details>
-
-Connect the 6 robot servos via the 3-pin interfaces and connect the chassis servo to the servo driver board. Then, run the following command or API example to calibrate the arm:
-
-:::tip
-On PC (Linux) and Jetson devices, the first USB device you plug in typically maps to `ttyACM0`, and the second maps to `ttyACM1`. Double-check which port is mapped to the leader and follower before running commands.
-:::
-
-**Manual calibration of follower arm**
-
-Please connect the interfaces of the 6 robot servos via a 3-pin cable and connect the chassis servo to the servo drive plate, then run the following command or API example to calibrate the robot arm:
-
-***Interface permissions are given first***
-
-<CodeBlock language="bash">
-{`sudo chmod 666 /dev/ttyACM*`}
-</CodeBlock>
-
-***Then calibrate the follower arm***
-
-<CodeBlock language="bash">
-{`lerobot-calibrate \\
-    --robot.type=so101_follower \\
-    --robot.port=/dev/ttyACM0 # <- The port of your robot
-    --robot.id=my_awesome_follower_arm  # <- Give the robot a unique name`}
-</CodeBlock>
-
-The video below shows how to perform the calibration. First you need to move the robot to the position where all joints are in the middle of their ranges. Then after pressing enter you have to move each joint through its full range of motion.
-
-:::tip
-Due to the update of the lerobot repository, it is normal that the terminal does not receive a signal from servo 5 when performing master-slave arm calibration. You can continue with the operation.
-:::
-
-**Manual calibration of leader arm**
-
-Do the same steps to calibrate the leader arm, run the following command or API example:
-
-<CodeBlock language="bash">
-{`lerobot-calibrate \\
-    --teleop.type=so101_leader \\
-    --teleop.port=/dev/ttyACM1 # <- The port of your robot
-    --teleop.id=my_awesome_leader_arm  # <- Give the robot a unique name`}
-</CodeBlock>
-
-:::tip
-
-If you encounter the error “Could not connect on port '/dev/ttyACM0'. Make sure you are using the correct port., Try running lerobot-find-port” while calibrating the Leader or Follower arms, you need to grant the necessary permissions by running:`sudo chmod 666 /dev/ttyACM*`
-:::
 
 <div className="video-container">
 <iframe
@@ -766,10 +895,16 @@ After the middle-position calibration, return to the `lerobot-calibrate` steps a
 
 If you encounter the above errors, you can use the Steering Gear Debugging Tool for debugging. It supports Windows, Ubuntu, and Mac.
 
-<div className="hero-actions">
-    <a href="/lerobot_steering_gear_debugging_tool">▶ Open Steering Gear Debugging Tool Tutorial</a>
+<div className="rebot-buy-button-group soarm-tool-button">
+  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
+  <a className="rebot-buy-button" href="/lerobot_steering_gear_debugging_tool">
+    <span>Open Steering Gear Debugging Tool Tutorial</span>
+    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
+      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
+      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
+    </svg>
+  </a>
 </div>
-
 </section>
 
 ## Teleoperation
@@ -832,7 +967,7 @@ The teleoperate command will automatically:
     <p>Add OpenCV, RealSense, or Orbbec cameras and verify image streams before recording datasets.</p>
   </div>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary> If using RealSense D435i/D405 </summary>
 
 RealSense depth cameras can provide RGB-D perception for LeRobot and are suitable for tasks such as object recognition, point cloud reconstruction, and tabletop manipulation. The recommended models here are **RealSense D405** and **RealSense D435i**.
@@ -860,8 +995,14 @@ The RealSense D435i combines depth sensing, RGB imaging, and an IMU, making it s
 Current camera support is available on the `DepthCameraSupport` branch:
 
 <CodeBlock language="bash">
-{`git checkout DepthCameraSupport
-git pull origin DepthCameraSupport`}
+{`if ! conda run -n lerobot-depth python --version >/dev/null 2>&1; then
+  conda create -y -n lerobot-depth python=3.12
+fi
+conda activate lerobot-depth
+if [ ! -d "$HOME/lerobot-depth/.git" ]; then
+  git clone --single-branch --branch DepthCameraSupport https://github.com/Seeed-Projects/lerobot.git "$HOME/lerobot-depth"
+fi
+cd "$HOME/lerobot-depth" && git pull --ff-only`}
 </CodeBlock>
 
 Confirm the current branch:
@@ -881,7 +1022,7 @@ Expected output:
 If you only use RealSense:
 
 <CodeBlock language="bash">
-{`pip install -e ".[realsense]"`}
+{`pip install -e ".[realsense,feetech]"`}
 </CodeBlock>
 
 **3. Grant Camera Permissions**
@@ -973,7 +1114,7 @@ Dual RealSense test:
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary> If using Orbbec Gemini2/Gemini336 cameras </summary>
 
 
@@ -981,9 +1122,14 @@ Dual RealSense test:
     <img width={800}
     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-101090144--orbbec-gemini-2-3d-camera.jpg" alt="" />
 </div>
-<div className="get-one-now-panel">
-  <a className="get-one-now-button" href="https://www.seeedstudio.com/Orbbec-Gemini-2-3D-Camera-p-6464.html" target="_blank" rel="noopener noreferrer">
-    Get One Now 🖱️
+<div className="rebot-buy-button-group">
+  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
+  <a className="rebot-buy-button" href="https://www.seeedstudio.com/Orbbec-Gemini-2-3D-Camera-p-6464.html" target="_blank" rel="noopener noreferrer">
+    <span>Get One Now</span>
+    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
+      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
+      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
+    </svg>
   </a>
 </div>
 
@@ -1001,8 +1147,14 @@ Gemini 336 is a new member of the Gemini 330 series. It inherits the strong dept
 Current camera support is available on the `DepthCameraSupport` branch:
 
 <CodeBlock language="bash">
-{`git checkout DepthCameraSupport
-git pull origin DepthCameraSupport`}
+{`if ! conda run -n lerobot-depth python --version >/dev/null 2>&1; then
+  conda create -y -n lerobot-depth python=3.12
+fi
+conda activate lerobot-depth
+if [ ! -d "$HOME/lerobot-depth/.git" ]; then
+  git clone --single-branch --branch DepthCameraSupport https://github.com/Seeed-Projects/lerobot.git "$HOME/lerobot-depth"
+fi
+cd "$HOME/lerobot-depth" && git pull --ff-only`}
 </CodeBlock>
 
 Confirm the current branch:
@@ -1022,7 +1174,7 @@ Expected output:
 If you only use Orbbec:
 
 <CodeBlock language="bash">
-{`pip install -e ".[orbbec]"`}
+{`pip install -e ".[orbbec,feetech]"`}
 </CodeBlock>
 
 **3. Grant Camera Permissions**
@@ -1054,7 +1206,7 @@ If you still encounter the `timeout error TimeoutError: Timed out waiting for fr
 **5. Detect Cameras**
 
 <CodeBlock language="bash">
-{`lerobot-find-cameras orbbec`}
+{`conda run --no-capture-output -n lerobot-depth lerobot-find-cameras orbbec`}
 </CodeBlock>
 
 This step will output:
@@ -1161,7 +1313,7 @@ For camera-related errors, see the FAQ section at the end of this page.
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 
 <summary> If using a regular camera </summary>
 
@@ -1216,7 +1368,7 @@ Then you will be able to display the cameras on your computer while you are tele
     --display_data=true`}
 </CodeBlock>
 
-If you have more cameras, you can change `--robot.cameras` to add cameras. You should note the format of the index_or_path, which is determined by the last digit of the camera ID output by `python -m lerobot.find_cameras opencv`.
+If you have more cameras, you can change `--robot.cameras` to add cameras. You should note the format of the index_or_path, which is determined by the last digit of the camera ID output by `lerobot-find-cameras opencv`.
 
 :::tip
 Images in the `fourcc: "MJPG"` format are compressed. You can try higher resolutions, and you may also attempt the `YUYV` format. However, the latter will reduce the image resolution and FPS, leading to lag in the robotic arm's operation. Currently, under the `MJPG` format, it can support 3 cameras at a resolution of `1920*1080` while maintaining `30FPS`. That said, connecting 2 cameras to a computer via the same USB HUB is still not recommended.
@@ -1263,7 +1415,7 @@ You can downgrade the rerun version to resolve the issue.
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 
 <summary>Camera Mount Installation and Usage</summary>
 
@@ -1276,10 +1428,16 @@ Fix the camera position for clean data collection. It supports free multi-angle 
   loading="lazy" width="900" height="600" src="https://www.youtube.com/embed/2r3tvA7oJ_c" title="YouTube video player" frameBorder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 </div>
 
-<div class="get_one_now_container" style={{textAlign: 'center'}}>
-<a class="get_one_now_item" style={{width: 'auto', minWidth: '195px', height: 'auto', whiteSpace: 'nowrap', paddingLeft: '20px', paddingRight: '20px'}} href="https://www.seeedstudio.com/Robot-Arm-Camera-Mount-for-LeRobot-SO-10&reBot-B601-p-7003.html" target="_blank">
-        <strong><span><font color={'FFFFFF'} size={"4"}> Buy Now 🖱️</font></span></strong>
-</a></div>
+<div className="rebot-buy-button-group">
+  <span className="rebot-buy-button-glow" aria-hidden="true"></span>
+  <a className="rebot-buy-button" href="https://www.seeedstudio.com/Robot-Arm-Camera-Mount-for-LeRobot-SO-10&reBot-B601-p-7003.html" target="_blank" rel="noopener noreferrer">
+    <span>Get One Now</span>
+    <svg className="rebot-buy-button-arrow" aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
+      <path className="rebot-buy-button-arrow-line" d="M0 5h7"></path>
+      <path className="rebot-buy-button-arrow-head" d="M1 1l4 4-4 4"></path>
+    </svg>
+  </a>
+</div>
 
 </details>
 
@@ -1294,21 +1452,11 @@ Fix the camera position for clean data collection. It supports free multi-angle 
     <p>Record local datasets or upload them to Hugging Face Hub, then keep the dataset clean and consistent.</p>
   </div>
 
-  <div className="safety-alert compact">
-    <div className="safety-alert-icon">⚠️</div>
-    <div className="safety-alert-content">
-      <strong>Safety check before running</strong>
-      <p>
-        Clear valuable items and unrelated people within 1 meter of the robotic arm workspace.
-        Make sure the arm is firmly mounted and that power and cables are connected properly before running this section.
-      </p>
-    </div>
-  </div>
-
-- If you want to save the dataset locally, you can run it directly:
+  - If you want to save the dataset locally, you can run it directly:
 
 <CodeBlock language="bash">
-{`lerobot-record \\
+{`conda activate lerobot
+lerobot-record \\
     --robot.type=so101_follower \\
     --robot.port=/dev/ttyACM0 \\
     --robot.id=my_awesome_follower_arm \\
@@ -1317,6 +1465,7 @@ Fix the camera position for clean data collection. It supports free multi-angle 
     --teleop.port=/dev/ttyACM1 \\
     --teleop.id=my_awesome_leader_arm \\
     --display_data=true \\
+    --dataset.no_stamp=true \\
     --dataset.repo_id=seeedstudio123/test \\
     --dataset.num_episodes=5 \\
     --dataset.single_task="Grab the black cube" \\
@@ -1330,20 +1479,21 @@ Among them, `repo_id` can be modified customarily, and `push_to_hub=false`. Fina
 - If you want to use the Hugging Face hub features for uploading your dataset and you haven't previously done it, make sure you've logged in using a write-access token, which can be generated from the [Hugging Face settings](https://huggingface.co/settings/tokens):
 
 <CodeBlock language="bash">
-{`huggingface-cli login --token \${HUGGINGFACE_TOKEN} --add-to-git-credential`}
+{`hf auth login --token \${HUGGINGFACE_TOKEN} --add-to-git-credential`}
 </CodeBlock>
 
 Store your Hugging Face repository name in a variable to run these commands:
 
 <CodeBlock language="bash">
-{`HF_USER=$(huggingface-cli whoami | head -n 1)
+{`HF_USER=$(python -c "from huggingface_hub import whoami; print(whoami()['name'])")
 echo $HF_USER`}
 </CodeBlock>
 
 Record 5 episodes and upload your dataset to the hub:
 
 <CodeBlock language="bash">
-{`lerobot-record \\
+{`conda activate lerobot
+lerobot-record \\
     --robot.type=so101_follower \\
     --robot.port=/dev/ttyACM0 \\
     --robot.id=my_awesome_follower_arm \\
@@ -1352,6 +1502,7 @@ Record 5 episodes and upload your dataset to the hub:
     --teleop.port=/dev/ttyACM1 \\
     --teleop.id=my_awesome_leader_arm \\
     --display_data=true \\
+    --dataset.no_stamp=true \\
     --dataset.repo_id=\${HF_USER}/record-test \\
     --dataset.num_episodes=5 \\
     --dataset.single_task="Grab the black cube" \\
@@ -1389,21 +1540,29 @@ The **record** function provides a suite of tools for capturing and managing dat
 
 Set the flow of data recording using command-line arguments:
 
+<div className="wiki-responsive-table" role="group" aria-label="Parameter, Description, Default" tabIndex={0}>
+
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | --dataset.episode_time_s | Duration per data episode (seconds) | 60 |
 | --dataset.reset_time_s | Environment reset time after each episode (seconds) | 60 |
 | --dataset.num_episodes | Total episodes to record | 50 |
 
+</div>
+
 **4. Keyboard Controls During Recording**
 
 Control the data recording flow using keyboard shortcuts:
+
+<div className="wiki-responsive-table" role="group" aria-label="Key, Action" tabIndex={0}>
 
 | Key | Action |
 |-----|--------|
 | → (Right Arrow) | Early-stop current episode/reset; move to next. |
 | ← (Left Arrow) | Cancel current episode; re-record it. |
 | ESC | Stop session immediately, encode videos, and upload dataset. |
+
+</div>
 
 :::tip
 
@@ -1452,27 +1611,27 @@ For keyboard shortcut issues during recording, see the FAQ section at the end of
 The SO100 and SO101 codes are compatible. Users of SO100 can directly utilize SO101's parameters and code for operation.
 :::
 
-If you uploaded your dataset to the hub with `--control.push_to_hub=true`, you can [visualize your dataset online](https://huggingface.co/spaces/lerobot/visualize_dataset) by copy pasting your repo id given by:
+If you uploaded your dataset to the hub with `--dataset.push_to_hub=true`, you can [visualize your dataset online](https://huggingface.co/spaces/lerobot/visualize_dataset) by copy pasting your repo id given by:
 
 <CodeBlock language="bash">
-{`echo \${HF_USER}/so101_test`}
+{`echo \${HF_USER}/record-test`}
 </CodeBlock>
 
-If you didn't upload with `--dataset.push_to_hub=false`, you can also visualize it locally with:
-
-<CodeBlock language="bash">
-{`lerobot-dataset-viz \\
-  --repo-id \${HF_USER}/so101_test \\`}
-</CodeBlock>
-
-If you upload with `--dataset.push_to_hub=false`, you can also visualize it locally with:
+If you uploaded the dataset, you can also visualize it locally with:
 
 <CodeBlock language="bash">
 {`lerobot-dataset-viz \\
-  --repo-id seeed_123/so101_test \\`}
+  --repo-id \${HF_USER}/record-test`}
 </CodeBlock>
 
-**Here, `seeed_123` is the custom `repo_id` name defined when collecting data.**
+If you recorded with `--dataset.push_to_hub=false`, you can also visualize it locally with:
+
+<CodeBlock language="bash">
+{`lerobot-dataset-viz \\
+  --repo-id seeedstudio123/test`}
+</CodeBlock>
+
+**Here, `seeedstudio123/test` is the custom `repo_id` name defined when collecting data.**
 
 <div className="image-frame">
     <img width={800}
@@ -1490,18 +1649,7 @@ If you upload with `--dataset.push_to_hub=false`, you can also visualize it loca
     <p>Replay a recorded episode on the real arm to check action consistency.</p>
   </div>
 
-  <div className="safety-alert compact">
-    <div className="safety-alert-icon">⚠️</div>
-    <div className="safety-alert-content">
-      <strong>Safety check before running</strong>
-      <p>
-        Clear valuable items and unrelated people within 1 meter of the robotic arm workspace.
-        Make sure the arm is firmly mounted and that power and cables are connected properly before running this section.
-      </p>
-    </div>
-  </div>
-
-:::tip
+  :::tip
 The SO100 and SO101 codes are compatible. Users of SO100 can directly utilize SO101's parameters and code for operation.
 :::
 
@@ -1514,9 +1662,9 @@ You can replay the first episode on your robot with either the command below or 
     --robot.type=so101_follower \\
     --robot.port=/dev/ttyACM0 \\
     --robot.id=my_awesome_follower_arm \\
-    --dataset.repo_id=seeedstudio123 \\
-    --dataset.root=~/.cache/huggingface/lerobot/seeedstudio123 \\
-    --dataset.episode=0 \\`}
+    --dataset.repo_id=seeedstudio123/test \\
+    --dataset.root=~/.cache/huggingface/lerobot/seeedstudio123/test \\
+    --dataset.episode=0`}
 </CodeBlock>
 
 Your robot should replicate movements similar to those you recorded.
@@ -1534,18 +1682,7 @@ In this command, `dataset.root` specifies the physical path to the dataset, and 
     <p>Train and evaluate policies such as ACT, SmolVLA, Pi0, Pi0.5, GR00T, PEFT, and asynchronous inference.</p>
   </div>
 
-  <div className="safety-alert compact">
-    <div className="safety-alert-icon">⚠️</div>
-    <div className="safety-alert-content">
-      <strong>Safety check before running</strong>
-      <p>
-        Clear valuable items and unrelated people within 1 meter of the robotic arm workspace.
-        Make sure the arm is firmly mounted and that power and cables are connected properly before running this section.
-      </p>
-    </div>
-  </div>
-
-<details className="content-details">
+  <details className="rebot-demo-details">
 
 <summary>[ACT](https://huggingface.co/docs/lerobot/act) </summary>
 
@@ -1557,12 +1694,13 @@ To train a policy to control your robot, use the [lerobot-train](https://github.
 
 <CodeBlock language="bash">
 {`lerobot-train \\
-  --dataset.repo_id=\${HF_USER}/so101_test \\
+  --dataset.repo_id=\${HF_USER}/record-test \\
   --policy.type=act \\
+  --policy.repo_id=\${HF_USER}/act_so101_test \\
   --output_dir=outputs/train/act_so101_test \\
   --job_name=act_so101_test \\
   --policy.device=cuda \\
-  --wandb.enable=false \\
+  --trackio.enable=false \\
   --steps=300000`}
 </CodeBlock>
 
@@ -1576,8 +1714,8 @@ To train a policy to control your robot, use the [lerobot-train](https://github.
   --output_dir=outputs/train/act_so101_test \\
   --job_name=act_so101_test \\
   --policy.device=cuda \\
-  --wandb.enable=false \\
-  --policy.push_to_hub=false\\
+  --trackio.enable=false \\
+  --policy.push_to_hub=false \\
   --steps=300000`}
 </CodeBlock>
 
@@ -1592,20 +1730,26 @@ If you are using an RTX 50-series GPU, you must append --dataset.video_backend=p
   --policy.type=act \\
   --output_dir=outputs/train/act_so101_test \\
   --policy.device=cuda \\
-  --wandb.enable=false \\
+  --trackio.enable=false \\
   --policy.push_to_hub=false \\
-  --steps=300000 \\`}
+  --steps=300000`}
 </CodeBlock>
 
 :::
 
 Let's explain it:
 
-- **Dataset specification**: We provide the dataset via the parameter `--dataset.repo_id=\${HF_USER}/so101_test`.
-- **Training steps**: We modify the number of training steps using `--steps=300000`. The algorithm defaults to 800000 steps, and you can adjust it based on the difficulty of your task and by observing the loss during training.
-- **Policy type**: We provide the policy with `policy.type=act`. Similarly, you can switch between policies such as [`act`, `diffusion`, `pi0`, `pi0fast`, `pi0fast`, `sac`, `smolvla`]., which will load the configuration from `configuration_act.py`. Importantly, this policy will automatically adapt to your robot's (e.g., `laptop` and `phone`) motor states, motor actions, and the number of cameras, as this information is already stored in your dataset.
-- **Device selection**: We provide `policy.device=cuda` because we are training on an Nvidia GPU, but you can use `policy.device=mps` for training on Apple Silicon.
-- **Visualization tool**: We provide `wandb.enable=true` to visualize training charts using [Weights and Biases](https://docs.wandb.ai/quickstart). This is optional, but if you use it, ensure you have logged in by running `wandb login`.
+<div className="wiki-responsive-table" role="group" aria-label="Item, Description" tabIndex={0}>
+
+| Item | Description |
+| --- | --- |
+| Dataset specification | We provide the dataset via the parameter `--dataset.repo_id=\${HF_USER}/record-test`. |
+| Training steps | We modify the number of training steps using `--steps=300000`. The algorithm defaults to 800000 steps, and you can adjust it based on the difficulty of your task and by observing the loss during training. |
+| Policy type | We provide the policy with `policy.type=act`. Similarly, you can switch between policies such as [`act`, `diffusion`, `pi0`, `pi0fast`, `pi0fast`, `sac`, `smolvla`]., which will load the configuration from `configuration_act.py`. Importantly, this policy will automatically adapt to your robot's (e.g., `laptop` and `phone`) motor states, motor actions, and the number of cameras, as this information is already stored in your dataset. |
+| Device selection | We provide `policy.device=cuda` because we are training on an Nvidia GPU, but you can use `policy.device=mps` for training on Apple Silicon. |
+| Visualization tool | Use `--trackio.enable=true` to log training metrics. |
+
+</div>
 
 **Evaluate**
 
@@ -1613,16 +1757,18 @@ Let's explain it:
 The SO100 and SO101 codes are compatible. Users of SO100 can directly utilize SO101's parameters and code for operation.
 :::
 
-You can use the `record` function from [`lerobot/record.py`](https://github.com/huggingface/lerobot/blob/main/lerobot/record.py) but with a policy checkpoint as input. For instance, run this command to record 10 evaluation episodes:
+Use `lerobot-rollout --strategy.type=episodic` with a trained policy checkpoint. Keep the robot ID, camera configuration, and task description from data collection.
 
 <CodeBlock language="bash">
-{`lerobot-record \\
+{`lerobot-rollout \\
+  --strategy.type=episodic \\
   --robot.type=so100_follower \\
   --robot.port=/dev/ttyACM0 \\
   --robot.cameras="{ up: {type: opencv, index_or_path: /dev/video10, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: intelrealsense, serial_number_or_name: 233522074606, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}" \\
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
-  --dataset.repo_id=\${HF_USER}/eval_so100 \\
+  --dataset.no_stamp=true \\
+  --dataset.repo_id=\${HF_USER}/rollout_so100 \\
   --dataset.single_task="Put lego brick into the transparent box" \\
   --policy.path=\${HF_USER}/my_policy`}
 </CodeBlock>
@@ -1630,22 +1776,26 @@ You can use the `record` function from [`lerobot/record.py`](https://github.com/
 such as:
 
 <CodeBlock language="bash">
-{`lerobot-record \\
+{`lerobot-rollout \\
+  --strategy.type=episodic \\
   --robot.type=so101_follower \\
   --robot.port=/dev/ttyACM0 \\
   --robot.cameras="{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"},   side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}" \\
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
-  --dataset.repo_id=seeed/eval_test123 \\
-  --dataset.single_task="Put lego brick into the transparent box" \\
+  --dataset.no_stamp=true \\
+  --dataset.repo_id=seeed/rollout_so101_act \\
+  --dataset.num_episodes=10 \\
+  --dataset.push_to_hub=false \\
+  --dataset.single_task="Grab the black cube" \\
   --policy.path=outputs/train/act_so101_test/checkpoints/last/pretrained_model`}
 </CodeBlock>
 
 1. The `--policy.path` parameter indicates the path to the weight file of your policy training results (e.g., `outputs/train/act_so101_test/checkpoints/last/pretrained_model`). If you upload the model training result weight file to Hub, you can also use the model repository (e.g., `\${HF_USER}/act_so100_test`).
 
-2. The dataset name `dataset.repo_id` starts with `eval_`. This operation will separately record videos and data during evaluation, which will be saved in the folder starting with `eval_`, such as `seeed/eval_test123`.
+2. Use a dataset name starting with `rollout_` in `--dataset.repo_id`, for example `seeed/rollout_so101_act`.
 
-3. If you encounter `File exists: 'home/xxxx/.cache/huggingface/lerobot/xxxxx/seeed/eval_xxxx'` during the evaluation phase, please delete the folder starting with `eval_` first and then run the program again.
+3. If you get `File exists`, choose a new `rollout_` dataset name or omit `--dataset.no_stamp=true` to append a timestamp.
 
 4. When encountering `mean is infinity. You should either initialize with stats as an argument or use a pretrained model`, please note that keywords like front and side in the `--robot.cameras` parameter must be strictly consistent with those used when collecting the dataset.
 
@@ -1656,7 +1806,7 @@ such as:
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary> SmolVLA </summary>
 
 [SmolVLA](https://huggingface.co/docs/lerobot/smolvla) is Hugging Face’s lightweight foundation model for robotics. Designed for easy fine-tuning on LeRobot datasets, it helps accelerate your development!
@@ -1666,7 +1816,8 @@ such as:
 Install SmolVLA dependencies by running:
 
 <CodeBlock language="bash">
-{`pip install -e ".[smolvla]"`}
+{`conda activate lerobot
+python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,smolvla]"`}
 </CodeBlock>
 
 **Finetune SmolVLA on your data**
@@ -1675,18 +1826,20 @@ Use [smolvla_base](https://hf.co/lerobot/smolvla_base), our pretrained 450M mode
 
 If you don’t have a gpu device, you can train using our notebook on [Google Colab](https://colab.research.google.com/github/huggingface/notebooks/blob/main/lerobot/training-smolvla.ipynb).
 
-Pass your dataset to the training script using `--dataset.repo_id`. If you want to test your installation, run the following command where we use one of the datasets we collected for the [SmolVLA Paper](https://huggingface.co/papers/2506.01844).
+Use the dataset you recorded earlier. Map its `front` and `side` cameras to the inputs expected by `smolvla_base` and use the same mapping at inference.
 
 <CodeBlock language="bash">
 {`lerobot-train \\
   --policy.path=lerobot/smolvla_base \\
-  --dataset.repo_id=\${HF_USER}/mydataset \\
+  --dataset.repo_id=\${HF_USER}/record-test \\
+  --policy.repo_id=\${HF_USER}/so101_smolvla \\
+  --rename_map='{"observation.images.front": "observation.images.camera1", "observation.images.side": "observation.images.camera2"}' \\
   --batch_size=64 \\
   --steps=20000 \\
   --output_dir=outputs/train/my_smolvla \\
   --job_name=my_smolvla_training \\
   --policy.device=cuda \\
-  --wandb.enable=true`}
+  --trackio.enable=true`}
 </CodeBlock>
 
 :::tip
@@ -1705,14 +1858,18 @@ Similarly for when recording an episode, it is recommended that you are logged i
 
 <CodeBlock language="bash">
 {`lerobot-rollout \\
-  --strategy.type=base \\
-  --policy.path=\${HF_USER}/act_policy \\
+  --strategy.type=episodic \\
+  --policy.path=\${HF_USER}/so101_smolvla \\
   --robot.type=so101_follower \\
   --robot.port=/dev/ttyACM0 \\
-  --robot.cameras=="{ front: {type: opencv, index_or_path: 8, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}" \\
+  --robot.id=my_awesome_follower_arm \\
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' \\
+  --rename_map='{"observation.images.front": "observation.images.camera1", "observation.images.side": "observation.images.camera2"}' \\
   --display_data=true \\
-  --task="Your task description" \\ # can be skipped for ACT
-  --duration=60`}
+  --dataset.single_task="Grab the black cube" \\
+  --dataset.repo_id=\${HF_USER}/rollout_so101_smolvla \\
+  --dataset.num_episodes=10 \\
+  --dataset.episode_time_s=60`}
 </CodeBlock>
 
 
@@ -1720,7 +1877,7 @@ Depending on your evaluation setup, you can configure the duration and the numbe
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary> LIBERO </summary>
 
 [LIBERO](https://huggingface.co/docs/lerobot/libero) is a benchmark designed to study lifelong robot learning. The idea is that robots won’t just be pretrained once in a factory, they’ll need to keep learning and adapting with their human users over time. This ongoing adaptation is called lifelong learning in decision making (LLDM), and it’s a key step toward building robots that become truly personalized helpers.
@@ -1749,9 +1906,15 @@ Evaluate a policy on one LIBERO suite:
   --eval.n_episodes=3`}
 </CodeBlock>
 
-- `--env.task` picks the suite (`libero_object`, `libero_spatial`, etc.).
-- `--eval.batch_size` controls how many environments run in parallel.
-- `--eval.n_episodes` sets how many episodes to run in total.
+<div className="wiki-responsive-table" role="group" aria-label="Option or field, Description" tabIndex={0}>
+
+| Option or field | Description |
+| --- | --- |
+| `--env.task` | picks the suite (`libero_object`, `libero_spatial`, etc.). |
+| `--eval.batch_size` | controls how many environments run in parallel. |
+| `--eval.n_episodes` | sets how many episodes to run in total. |
+
+</div>
 
 ***Multi-suite evaluation***
 
@@ -1795,13 +1958,14 @@ LeRobot uses MuJoCo for simulation. You need to set the rendering backend before
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>[Pi0](https://huggingface.co/docs/lerobot/pi0) </summary>
 
 Refer to [Pi0](https://huggingface.co/docs/lerobot/pi0)
 
 <CodeBlock language="bash">
-{`pip install -e ".[pi]"`}
+{`conda activate lerobot
+python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,pi]"`}
 </CodeBlock>
 
 **Train**
@@ -1827,33 +1991,36 @@ Refer to [Pi0](https://huggingface.co/docs/lerobot/pi0)
 **Evaluate**
 
 <CodeBlock language="bash">
-{`lerobot-record \\
+{`lerobot-rollout \\
+  --strategy.type=episodic \\
   --robot.type=so101_follower \\
   --robot.port=/dev/ttyACM0 \\
   --robot.cameras="{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"},   side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30,fourcc: "MJPG"}}" \\
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
-  --dataset.repo_id=seeed/eval_test123 \\
+  --dataset.no_stamp=true \\
+  --dataset.repo_id=seeed/rollout_so101_pi0 \\
   --dataset.single_task="Put lego brick into the transparent box" \\
   --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model`}
 </CodeBlock>
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>[Pi0.5](https://huggingface.co/docs/lerobot/pi05) </summary>
 
 Refer to [Pi0.5](https://huggingface.co/docs/lerobot/pi05)
 
 <CodeBlock language="bash">
-{`pip install -e ".[pi]"`}
+{`conda activate lerobot
+python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,pi]"`}
 </CodeBlock>
 
 **Train**
 
 <CodeBlock language="bash">
 {`lerobot-train \\
-    --dataset.repo_id=seeed/eval_test123 \\
+    --dataset.repo_id=your_dataset \\
     --policy.type=pi05 \\
     --output_dir=./outputs/pi05_training \\
     --job_name=pi05_training \\
@@ -1861,7 +2028,7 @@ Refer to [Pi0.5](https://huggingface.co/docs/lerobot/pi05)
     --policy.pretrained_path=lerobot/pi05_base \\
     --policy.compile_model=true \\
     --policy.gradient_checkpointing=true \\
-    --wandb.enable=true \\
+    --trackio.enable=true \\
     --policy.dtype=bfloat16 \\
     --policy.freeze_vision_encoder=false \\
     --policy.train_expert_only=false \\
@@ -1873,20 +2040,22 @@ Refer to [Pi0.5](https://huggingface.co/docs/lerobot/pi05)
 **Evaluate**
 
 <CodeBlock language="bash">
-{`lerobot-record \\
+{`lerobot-rollout \\
+  --strategy.type=episodic \\
   --robot.type=so101_follower \\
   --robot.port=/dev/ttyACM0 \\
   --robot.cameras="{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"},   side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30,fourcc: "MJPG"}}" \\
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
-  --dataset.repo_id=seeed/eval_test123 \\
+  --dataset.no_stamp=true \\
+  --dataset.repo_id=seeed/rollout_so101_pi05 \\
   --dataset.single_task="Put lego brick into the transparent box" \\
   --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model`}
 </CodeBlock>
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>[GR00T N1.5](https://huggingface.co/docs/lerobot/groot) </summary>
 
 Refer to the official documentation: [GR00T N1.5](https://huggingface.co/docs/lerobot/groot).
@@ -1905,7 +2074,11 @@ Recommended order:
 2. Install PyTorch for your CUDA version (different CUDA versions may require a different `--index-url`; follow the PyTorch install page).
 
 <CodeBlock language="bash">
-{`pip install "torch>=2.2.1,<2.8.0" "torchvision>=0.21.0,<0.23.0"`}
+{`if ! conda run -n lerobot-groot-n15 python --version >/dev/null 2>&1; then
+  conda create -y -n lerobot-groot-n15 python=3.12
+fi
+conda activate lerobot-groot-n15
+pip install torch==2.7.1 torchvision==0.22.1`}
 </CodeBlock>
 
 :::tip
@@ -1914,7 +2087,11 @@ If you are using an RTX 50 Series GPU, the following requirements must be met: P
 
 The download command is as follows:
 <CodeBlock language="bash">
-{`pip install torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cu128`}
+{`if ! conda run -n lerobot-groot-n15 python --version >/dev/null 2>&1; then
+  conda create -y -n lerobot-groot-n15 python=3.12
+fi
+conda activate lerobot-groot-n15
+pip install torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cu128`}
 </CodeBlock>
 :::
 
@@ -1939,7 +2116,8 @@ The download command is as follows:
 4. Install LeRobot with the `groot` optional dependencies (`lerobot[groot]`).
 
 <CodeBlock language="bash">
-{`pip install "lerobot[groot]"`}
+{`conda activate lerobot-groot-n15
+python -m pip install "lerobot[groot,feetech]==0.5.1"`}
 </CodeBlock>
 
 :::tip
@@ -1951,7 +2129,8 @@ If `flash-attn` installation fails, it is usually due to (1) a PyTorch/CUDA mism
 The official docs provide a multi-GPU example with `accelerate launch --multi_gpu ...`. If you only have a single GPU, you can still start by getting a single-process run working first (exact support/arguments depend on the official docs).
 
 <CodeBlock language="bash">
-{`accelerate launch \\
+{`conda activate lerobot-groot-n15
+accelerate launch \\
   --multi_gpu \\
   --num_processes=$NUM_GPUS \\
   $(which lerobot-train) \\
@@ -1976,10 +2155,11 @@ The official docs provide a multi-GPU example with `accelerate launch --multi_gp
 After training, you can evaluate and record replays with `lerobot-record` like other policies. The official docs include a bimanual example; SO101 single-arm users do not need `left_arm_port/right_arm_port`-style arguments.
 
 <CodeBlock language="bash">
-{`lerobot-record \\
+{`conda activate lerobot-groot-n15
+lerobot-record \\
   --robot.type=bi_so_follower \\
-  --robot.left_arm_port=/dev/ttyACM1 \\
-  --robot.right_arm_port=/dev/ttyACM0 \\
+  --robot.left_arm_config.port=/dev/ttyACM1 \\
+  --robot.right_arm_config.port=/dev/ttyACM0 \\
   --robot.id=bimanual_follower \\
   --robot.cameras='{ right: {"type": "opencv", "index_or_path": 0, "width": 640, "height": 480, "fps": 30}, left: {"type": "opencv", "index_or_path": 2, "width": 640, "height": 480, "fps": 30}, top: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30} }' \\
   --display_data=true \\
@@ -1995,7 +2175,7 @@ License: Apache 2.0 (same as the original GR00T repository).
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>(Optional) Parameter-Efficient Fine-Tuning (PEFT)</summary>
 
 PEFT (Parameter-Efficient Fine-Tuning) is a family of methods and tools that help a large pretrained model adapt to new tasks **without updating all parameters**. For pretrained LeRobot policies (e.g., SmolVLA, Pi0), you can often train only a small set of “adapter” parameters (e.g., LoRA) to reduce VRAM usage and training cost, while still achieving performance close to full fine-tuning.
@@ -2005,11 +2185,13 @@ PEFT (Parameter-Efficient Fine-Tuning) is a family of methods and tools that hel
 After installing LeRobot with the optional `peft` dependencies, you can use PEFT-related arguments in training.
 
 <CodeBlock language="bash">
-{`pip install -e ".[peft]"`}
+{`conda activate lerobot
+python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,peft]"`}
 </CodeBlock>
 
 <CodeBlock language="bash">
-{`pip install "lerobot[peft]"`}
+{`conda activate lerobot
+python -m pip install "lerobot[feetech,core_scripts,training,peft] @ git+https://github.com/Seeed-Projects/lerobot.git@d490e472a5d1a207cfe0255caaaf74b6d66e4656"`}
 </CodeBlock>
 
 More concepts and methods: [🤗 PEFT documentation](https://huggingface.co/docs/peft/index).
@@ -2037,8 +2219,14 @@ This example fine-tunes `lerobot/smolvla_base` with LoRA on the `HuggingFaceVLA/
 
 **Key PEFT arguments**
 
-- `--peft.method_type`: Select the PEFT method. LoRA (Low-Rank Adapter) is one of the most common options.
-- `--peft.r`: LoRA rank. Higher rank usually increases capacity, but also increases parameter count and VRAM usage.
+<div className="wiki-responsive-table" role="group" aria-label="Option or field, Description" tabIndex={0}>
+
+| Option or field | Description |
+| --- | --- |
+| `--peft.method_type` | Select the PEFT method. LoRA (Low-Rank Adapter) is one of the most common options. |
+| `--peft.r` | LoRA rank. Higher rank usually increases capacity, but also increases parameter count and VRAM usage. |
+
+</div>
 
 **Choose which layers/modules to inject LoRA into (optional)**
 
@@ -2072,7 +2260,7 @@ LoRA learning rates are often ~10× higher than full fine-tuning. For example, i
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>(Optional) Multi-GPU training with Accelerate</summary>
 
 **Training steps**
@@ -2089,24 +2277,14 @@ Method 1: Use CLI flags.
 
 <CodeBlock language="bash">
 {`accelerate launch \\
-
---multi_gpu \\
-
 --num_processes=2 \\
-
 $(which lerobot-train) \\
-
 --dataset.repo_id=\${HF_USER}/my_dataset \\
-
 --policy.type=act \\
-
 --policy.repo_id=\${HF_USER}/my_trained_policy \\
-
 --output_dir=outputs/train/act_multi_gpu \\
-
 --job_name=act_multi_gpu \\
-
---wandb.enable=true`}
+--trackio.enable=true`}
 </CodeBlock>
 
 Key `accelerate` flags:
@@ -2117,10 +2295,14 @@ Key `accelerate` flags:
 
 Please note: **bf16 requires hardware support** and is not available on all GPUs.
 
+<div className="wiki-responsive-table" role="group" aria-label="Precision, Hardware support" tabIndex={0}>
+
 | Precision | Hardware support |
 |--|--|
 | fp16 | Supported by almost all NVIDIA GPUs |
 | bf16 | Only supported by some newer GPUs (Ampere and later) |
+
+</div>
 
 If your GPU does not support bf16, choose fp16 in the Accelerate configuration, or specify fp16 explicitly.
 
@@ -2145,19 +2327,13 @@ In the interactive configuration, for the common “single machine + multiple GP
 </CodeBlock>
 
 <CodeBlock language="bash">
-{`accelerate launch $(which lerobot-train) \\
-
+{`accelerate launch --num_processes=2 $(which lerobot-train) \\
 --dataset.repo_id=\${HF_USER}/my_dataset \\
-
 --policy.type=act \\
-
 --policy.repo_id=\${HF_USER}/my_trained_policy \\
-
 --output_dir=outputs/train/act_multi_gpu \\
-
 --job_name=act_multi_gpu \\
-
---wandb.enable=true`}
+--trackio.enable=true`}
 </CodeBlock>
 
 **How multi-GPU affects hyperparameters (and how to adjust)**
@@ -2170,14 +2346,10 @@ If you want to adjust hyperparameters for multi-GPU, a common approach is:
 
 <CodeBlock language="bash">
 {`accelerate launch --num_processes=2 $(which lerobot-train) \\
-
 --batch_size=8 \\
-
 --steps=50000 \\
-
 --dataset.repo_id=lerobot/pusht \\
-
---policy=act`}
+--policy.type=act`}
 </CodeBlock>
 
 - **Learning rate**: since each step uses more samples, you can often scale the learning rate linearly with the number of GPUs:
@@ -2185,12 +2357,9 @@ If you want to adjust hyperparameters for multi-GPU, a common approach is:
 
 <CodeBlock language="bash">
 {`accelerate launch --num_processes=2 $(which lerobot-train) \\
-
 --optimizer.lr=2e-4 \\
-
 --dataset.repo_id=lerobot/pusht \\
-
---policy=act`}
+--policy.type=act`}
 </CodeBlock>
 
 These are not strict rules; they are common heuristics. If you’re unsure, you can also keep the learning rate and steps unchanged as long as training remains stable.
@@ -2199,7 +2368,7 @@ For advanced configuration and troubleshooting, see the Accelerate documentation
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 
 <summary>(Optional) Asynchronous Inference</summary>
 
@@ -2217,11 +2386,15 @@ You can read more about asynchronous inference in the [blog by Hugging Face](htt
 
 Let us first introduce some basic concepts:
 
-- **Client**: connects to the robotic arm and cameras, collects observation data (such as images and robot poses), sends these observations to the server, and receives the action chunks returned by the server and executes them in order.
+<div className="wiki-responsive-table" role="group" aria-label="Item, Description" tabIndex={0}>
 
-- **Server**: the device that provides compute resources. It receives camera data and robotic arm data, performs inference (that is, computation) to produce action chunks, and sends them back to the client. It can be the same device connected to the robotic arm and cameras, another computer on the same local network, or a rented cloud server on the Internet.
+| Item | Description |
+| --- | --- |
+| Client | connects to the robotic arm and cameras, collects observation data (such as images and robot poses), sends these observations to the server, and receives the action chunks returned by the server and executes them in order. |
+| Server | the device that provides compute resources. It receives camera data and robotic arm data, performs inference (that is, computation) to produce action chunks, and sends them back to the client. It can be the same device connected to the robotic arm and cameras, another computer on the same local network, or a rented cloud server on the Internet. |
+| Action chunk | a sequence of robotic arm action commands obtained by policy inference on the server side. |
 
-- **Action chunk**: a sequence of robotic arm action commands obtained by policy inference on the server side.
+</div>
 
 Three deployment scenarios for asynchronous inference
 
@@ -2252,7 +2425,8 @@ Security note: the LeRobot async inference pipeline has a risk related to unauth
 First, use pip to install the additional dependencies required for asynchronous inference. Both the client and the server need to have lerobot installed along with the extra dependencies:
 
 <CodeBlock language="bash">
-{`pip install -e ".[async]"`}
+{`python -m venv "$HOME/.venvs/lerobot-async"
+"$HOME/.venvs/lerobot-async/bin/python" -m pip install "lerobot[async,core_scripts,feetech,smolvla]==0.6.1"`}
 </CodeBlock>
 
 **Step 2: Network configuration and checks**
@@ -2352,13 +2526,13 @@ LAN / cloud deployment: it is recommended to test from the client side whether t
 LAN example: run on the client side
 
 <CodeBlock language="bash">
-{`nc -vz <LAN IP address> 8080`}
+{`nc -vz "YOUR_SERVER_IP" 8080`}
 </CodeBlock>
 
 Cloud example: run on the client side
 
 <CodeBlock language="bash">
-{`nc -vz <server public IP> 8080`}
+{`nc -vz "YOUR_SERVER_IP" 8080`}
 </CodeBlock>
 
 **Step 3: Start the service**
@@ -2368,7 +2542,7 @@ Cloud example: run on the client side
 Start the local service in one terminal:
 
 <CodeBlock language="bash">
-{`python -m lerobot.async_inference.policy_server \\
+{`"$HOME/.venvs/lerobot-async/bin/python" -m lerobot.async_inference.policy_server \\
 --host=127.0.0.1 \\
 --port=8080`}
 </CodeBlock>
@@ -2380,7 +2554,7 @@ After it starts successfully, you need to keep this terminal open. You will need
 Run on the server side:
 
 <CodeBlock language="bash">
-{`python -m lerobot.async_inference.policy_server \\
+{`"$HOME/.venvs/lerobot-async/bin/python" -m lerobot.async_inference.policy_server \\
 --host=0.0.0.0 \\
 --port=8080`}
 </CodeBlock>
@@ -2392,7 +2566,7 @@ In this case, when the client connects, the `--server_address` should be the ser
 Run on the server side:
 
 <CodeBlock language="bash">
-{`python -m lerobot.async_inference.policy_server \\
+{`"$HOME/.venvs/lerobot-async/bin/python" -m lerobot.async_inference.policy_server \\
 --host=0.0.0.0 \\
 --port=8080`}
 </CodeBlock>
@@ -2404,8 +2578,8 @@ In this case, when the client connects, the `--server_address` should be the ser
 Run on the client side:
 
 <CodeBlock language="bash">
-{`python -m lerobot.async_inference.robot_client \\
---server_address=<ip address>:8080 \\
+{`"$HOME/.venvs/lerobot-async/bin/python" -m lerobot.async_inference.robot_client \\
+--server_address="YOUR_SERVER_IP:8080" \\
 --robot.type=so100_follower \\
 --robot.port=/dev/tty.usbmodem585A0076841 \\
 --robot.id=follower_so100 \\
@@ -2538,7 +2712,7 @@ If you encounter the following error:
 Try running the following command to resolve it:
 
 <CodeBlock language="bash">
-{`pip install datasets==2.19`}
+{`python -m pip install "datasets>=4.8,<6"`}
 </CodeBlock>
 
 Training should take several hours. You will find checkpoints in `outputs/train/act_so100_test/checkpoints`.
@@ -2556,7 +2730,7 @@ To resume training from a checkpoint, below is an example command to resume from
 Once training is done, upload the latest checkpoint with:
 
 <CodeBlock language="bash">
-{`huggingface-cli upload \${HF_USER}/act_so101_test \\
+{`hf upload \${HF_USER}/act_so101_test \\
   outputs/train/act_so101_test/checkpoints/last/pretrained_model`}
 </CodeBlock>
 
@@ -2564,9 +2738,17 @@ You can also upload intermediate checkpoints with:
 
 <CodeBlock language="bash">
 {`CKPT=010000
-huggingface-cli upload \${HF_USER}/act_so101_test\${CKPT} \\
+hf upload \${HF_USER}/act_so101_test\${CKPT} \\
   outputs/train/act_so101_test/checkpoints/\${CKPT}/pretrained_model`}
 </CodeBlock>
+
+</section>
+
+<section className="section-card" aria-labelledby="community-showcase">
+
+## Seeed SO-101 community showcase {#community-showcase}
+
+<So101CommunityShowcase />
 
 </section>
 
@@ -2579,7 +2761,7 @@ huggingface-cli upload \${HF_USER}/act_so101_test\${CKPT} \\
     <p>Centralized troubleshooting for ports, servo IDs, ffmpeg, cameras, datasets, evaluation, and training.</p>
   </div>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>Which LeRobot repository should I use?</summary>
 
 Use the repository recommended in this wiki:
@@ -2592,7 +2774,7 @@ This version has been verified with SO-ARM10x. The upstream LeRobot repository c
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>`Motor 'gripper' was not found` during servo ID setup</summary>
 
 If you see the following error:
@@ -2605,7 +2787,7 @@ check whether the communication cable is connected correctly and whether the ser
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>`Could not connect on port "/dev/ttyACM0"`</summary>
 
 If `/dev/ttyACM0` exists but LeRobot cannot connect to it, the serial port permissions are usually missing. Run:
@@ -2618,7 +2800,7 @@ Also double-check whether the leader and follower arms are mapped to the expecte
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>`No valid stream found in input file`</summary>
 
 If you see:
@@ -2639,7 +2821,7 @@ install ffmpeg 7.1.1:
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>`Present_Position` sync read failed</summary>
 
 If you see:
@@ -2652,7 +2834,7 @@ check whether the corresponding arm is powered on and whether the bus-servo data
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>`Magnitude 30841 exceeds 2047` during calibration</summary>
 
 If you see:
@@ -2665,7 +2847,7 @@ power off and restart the arm, then calibrate again. If the issue persists, use 
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>How do I recalibrate after repair or part replacement?</summary>
 
 Delete the old calibration files and recalibrate:
@@ -2679,7 +2861,7 @@ Calibration information is stored as JSON files in these directories. If the har
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>Keyboard shortcuts do not work during recording</summary>
 
 If the right arrow, left arrow, or ESC key does not respond during dataset recording, first check that the `$DISPLAY` environment variable is set. You can also try downgrading `pynput`:
@@ -2690,14 +2872,14 @@ If the right arrow, left arrow, or ESC key does not respond during dataset recor
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>How should I handle failed episodes during recording?</summary>
 
 If the object falls, the gripper misses, or the episode quality is poor, move the arm back to a safe rest pose and press the left arrow key to discard and re-record the episode. If the task finishes early and the robot has returned to rest, press the right arrow key to move to the next episode without waiting for the full remaining time.
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>What should I pay attention to during dataset collection?</summary>
 
 Keep camera position, camera angle, and ambient lighting stable. Avoid unstable backgrounds or pedestrians in the camera view, because large differences between the recording and deployment environment may cause the policy to fail.
@@ -2706,7 +2888,7 @@ Set `--dataset.num_episodes` high enough before starting. Do not manually stop t
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>How do I delete or modify recorded datasets?</summary>
 
 For deleting or editing recorded datasets, refer to the dataset tool tutorial:
@@ -2715,14 +2897,14 @@ For deleting or editing recorded datasets, refer to the dataset tool tutorial:
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>USB camera image data cannot be read</summary>
 
 Avoid connecting the USB camera through a USB hub. Connect it directly to the device, preferably through a USB 3.0 port, to ensure sufficient image transmission bandwidth.
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>Orbbec camera timeout or serial-number mismatch</summary>
 
 If you see a timeout while waiting for frames, unplug and reconnect the camera. If you see:
@@ -2734,12 +2916,12 @@ If you see a timeout while waiting for frames, unplug and reconnect the camera. 
 run the camera detection command and update `serial_number_or_name` with the actual serial number:
 
 <CodeBlock language="bash">
-{`lerobot-find-cameras orbbec`}
+{`conda run --no-capture-output -n lerobot-depth lerobot-find-cameras orbbec`}
 </CodeBlock>
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>`File exists` during evaluation</summary>
 
 If evaluation reports that an `eval_` directory already exists, delete the existing evaluation folder first and run the program again.
@@ -2750,7 +2932,7 @@ If evaluation reports that an `eval_` directory already exists, delete the exist
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>`mean is infinity` during evaluation</summary>
 
 If you see:
@@ -2763,7 +2945,7 @@ make sure the camera keys in `--robot.cameras`, such as `front` and `side`, exac
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>`TypeError: stack(): argument 'tensors' must be tuple of Tensors`</summary>
 
 If you see:
@@ -2775,12 +2957,12 @@ If you see:
 try installing the compatible datasets version:
 
 <CodeBlock language="bash">
-{`pip install datasets==2.19`}
+{`python -m pip install "datasets>=4.8,<6"`}
 </CodeBlock>
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>`rerun` has no attribute `scalar`</summary>
 
 If you see:
@@ -2797,7 +2979,7 @@ downgrade the rerun SDK:
 
 </details>
 
-<details className="content-details">
+<details className="rebot-demo-details">
 <summary>How long does ACT training usually take?</summary>
 
 As a rough reference, training ACT on 50 episodes takes about 6 hours on a laptop RTX 3060 8GB, and about 2–3 hours on an RTX 4090 or A100. Actual time depends on dataset size, image resolution, batch size, and hardware.

@@ -2,7 +2,7 @@
 description: Implantar modelo de IA com CVEDIA-RT em Dispositivos NVIDIA Jetson
 title: Primeiros Passos com CVEDIA-RT
 tags:
-  - implantação de modelo de IA
+  - Implantação de modelo de IA
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /CVEDIA-Jetson-Getting-Started
 sku: 110110144,110110146,110110184,110110185,110110186,110110187

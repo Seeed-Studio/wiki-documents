@@ -1,6 +1,6 @@
 ---
-description: reCamera Pro からの AI 検出結果を MQTT ブローカーへ送信し、ダッシュボード、オートメーションプラットフォーム、またはカスタムアプリケーションと連携します。
-title: MQTT 経由で検出結果を送信
+description: reCamera Pro から MQTT ブローカーに AI 検出結果を送信し、ダッシュボード、自動化プラットフォーム、またはカスタムアプリケーションと連携します。
+title: MQTT で検出結果を送信する
 keywords:
   - reCamera
   - reCamera Pro
@@ -13,10 +13,10 @@ sku: 10003420
 sidebar_position: 10
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/ja/recamera_pro_mqtt/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # MQTT 経由で検出結果を送信

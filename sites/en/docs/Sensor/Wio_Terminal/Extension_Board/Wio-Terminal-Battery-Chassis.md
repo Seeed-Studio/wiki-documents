@@ -1,5 +1,5 @@
 ---
-description: Wio Terminal Battery Chassis
+description: "Wio Terminal Battery Chassis v1 extension base with 650 mAh Li-Po battery, USB-C charging, and 4 additional Grove I2C/Analog/Digital/UART ports."
 title: Wio Terminal Battery Chassis
 keywords:
   - Wio_terminal Extension_Board

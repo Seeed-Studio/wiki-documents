@@ -1,6 +1,6 @@
 ---
-description: Seeed Studio XIAO ESP32-S3 系列快速上手。
-title: Seeed Studio XIAO ESP32-S3 系列快速上手
+description: "搭载 Espressif ESP32-S3R8 双核 Xtensa LX7（240 MHz、8 MB OPI PSRAM、8/16 MB 闪存）的 Wi-Fi/BLE 5.0 系列；Sense 增加了 OV5640 摄像头、PDM 麦克风和 microSD，Plus 增加了 9 个 GPIO。"
+title: Seeed Studio XIAO ESP32-S3 系列入门指南
 keywords:
   - esp32s3
   - xiao
@@ -9,10 +9,10 @@ slug: /xiao_esp32s3_getting_started
 sku: 113991114, 113991115, 114010001, 102010634, 102010635, 102010671
 type: gettingstarted
 last_update:
-  date: 11/04/2026
+  date: 11/24/2026
   author: Luki
 createdAt: '2023-03-22'
-updatedAt: '2026-09-11'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/xiao_esp32s3_getting_started/
 ---
 import Tabs from '@theme/Tabs';
@@ -53,12 +53,12 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 ## 介绍
 
-Seeed Studio XIAO 系列是体积小巧的开发板，具有相似的硬件结构，尺寸真正做到了拇指大小。代号 “XIAO” 在这里代表其一半特性是“小巧”，另一半则是“强大”。
+Seeed Studio XIAO 系列是袖珍型开发板，具有相似的硬件结构，尺寸真正做到了拇指大小。这里的代号 “XIAO” 代表其一半特性是“小巧 (Tiny)”，另一半则是“强大 (Puissant)”。
 
-Seeed Studio XIAO ESP32-S3 Sense 集成了摄像头传感器、数字麦克风以及 SD 卡支持。结合嵌入式机器学习算力与成像能力，这块开发板可以成为你入门智能语音与视觉 AI 的得力工具。
+Seeed Studio XIAO ESP32-S3 Sense 集成了摄像头传感器、数字麦克风以及 SD 卡支持。结合嵌入式 ML 计算能力和成像能力，这块开发板可以成为你入门智能语音与视觉 AI 的得力工具。
 
 :::tip
-**OV2640 摄像头**已停产，后续的 XIAO ESP32-S3 Sense 使用 **OV3660 摄像头**型号。由于 OV3660 断货，XIAO ESP32-S3 Sense 摄像头现已升级为带自动对焦（AF）的 **OV5640 摄像头**——这是一款支持自动对焦的更高分辨率模组。Wiki 中的摄像头示例代码适用于 OV2640、OV3660 和 OV5640；对 OV5640 的 AF 支持已集成到示例中（OV3660 和 OV2640 不具备 AF 硬件，仅支持固定焦距）。在本次摄像头模组切换期间，出货的板卡可能搭载 OV5640 或 OV3660——Wiki 示例代码已适配两者，因此任一模组都可正常使用，不会影响功能。
+**OV2640 摄像头**已停产，后续的 XIAO ESP32-S3 Sense 使用 **OV3660 摄像头**型号。由于 OV3660 缺货，XIAO ESP32-S3 Sense 摄像头现已升级为分辨率更高的 **OV5640 摄像头**。随 Sense 扩展板出货的 OV5640 为**定焦**版本；只有**独立长款 OV5640 模组（单独销售，带散热片）**支持自动对焦（AF）。在本次摄像头模组切换期间，板卡可能会搭载 OV5640 或 OV3660——Wiki 示例代码已适配两者，因此任一模组均可正常使用，不影响功能。
 :::
 
 ### 规格参数
@@ -75,24 +75,24 @@ Seeed Studio XIAO ESP32-S3 Sense 集成了摄像头传感器、数字麦克风�
   </tr>
   <tr>
     <th>无线</th>
-    <td colspan="3">完整的 2.4GHz Wi-Fi 子系统<br/>Bluetooth Low Energy 5.0 / Bluetooth Mesh</td>
+    <td colspan="3">完整的 2.4GHz Wi-Fi 子系统<br/>Bluetooth 低功耗 5.0 / Bluetooth Mesh</td>
   </tr>
   <tr>
     <th>板载传感器</th>
     <td>/</td>
-    <td>1x OV5640 摄像头传感器（带自动对焦）<br/>1x 数字麦克风</td>
+    <td>1x OV5640 摄像头传感器（定焦）<br/>1x 数字麦克风</td>
     <td>/</td>
   </tr>
   <tr>
     <th>存储</th>
-    <td>片上 8MB PSRAM &amp; 8MB Flash</td>
-    <td>片上 8MB PSRAM &amp; 8MB Flash<br/>板载 SD 卡槽，支持 32GB FAT</td>
-    <td>片上 8MB PSRAM &amp; 16MB Flash</td>
+    <td>片上 8MB PSRAM 和 8MB Flash</td>
+    <td>片上 8MB PSRAM 和 8MB Flash<br/>板载 SD 卡槽，支持 32GB FAT</td>
+    <td>片上 8MB PSRAM 和 16MB Flash</td>
   </tr>
   <tr>
     <th>接口</th>
     <td>1x UART<br/>1x IIC<br/>1x SPI<br/>11x GPIO(PWM)<br/>9x ADC<br/>1x 用户 LED<br/>1x 充电 LED<br/>1x 复位按钮<br/>1x Boot 按钮</td>
-    <td>1x UART<br/>1x IIC<br/>1x IIS<br/>1x SPI<br/>11x GPIO（PWM）<br/>9x ADC<br/>1x 用户 LED<br/>1x 充电 LED<br/>1x B2B 连接器（带 2 个额外 GPIO）<br/>1x 复位按钮<br/>1x Boot 按钮</td>
+    <td>1x UART<br/>1x IIC<br/>1x IIS<br/>1x SPI<br/>11x GPIO（PWM）<br/>9x ADC<br/>1x 用户 LED<br/>1x 充电 LED<br/>1x B2B 连接器（带额外 2 个 GPIO）<br/>1x 复位按钮<br/>1x Boot 按钮</td>
     <td>2x UART<br/>1x IIC<br/>1x IIS<br/>2x SPI<br/>18x GPIO（PWM）<br/>9x ADC<br/>1x 用户 LED<br/>1x 充电 LED<br/>1x B2B 连接器<br/>1x 复位按钮<br/>1x Boot 按钮</td>
   </tr>
   <tr>
@@ -107,9 +107,9 @@ Seeed Studio XIAO ESP32-S3 Sense 集成了摄像头传感器、数字麦克风�
   </tr>
   <tr>
     <th rowspan="4">功耗</th>
-    <td>电路工作电压：<br/>- Type-C: 5V@19mA<br/>- BAT: 3.8V@22mA</td>
+    <td>电路工作电压：<br/>- Type-C：5V@19mA<br/>- BAT：3.8V@22mA</td>
     <td>电路工作电压：<br/>`- Type-C: 5V@38.3mA`<br/>`- BAT: 3.8V@43.2mA (with expansion board)`</td>
-    <td>电路工作电压：<br/>- Type-C: 5V@28mA<br/>- BAT: 3.8V@35mA</td>
+    <td>电路工作电压：<br/>- Type-C：5V@28mA<br/>- BAT：3.8V@35mA</td>
   </tr>
   <tr>
     <td>/</td>
@@ -127,7 +127,7 @@ Seeed Studio XIAO ESP32-S3 Sense 集成了摄像头传感器、数字麦克风�
     <td>充电电流：<br/>100mA（快速）/ 0.9mA（涓流）</td>
   </tr>
   <tr>
-    <th>低功耗模式（典型值）<br/>(供电：3.8V)</th>
+    <th>低功耗模式（典型值）<br/>(供电电压：3.8V)</th>
     <td>Modem-sleep 模式：27mA<br/>Light-sleep 模式：2mA<br/>Deep Sleep 模式：14μA</td>
     <td>Modem-sleep 模式：44mA<br/>Light-sleep 模式：5mA<br/>Deep Sleep 模式：3mA</td>
     <td>Modem-sleep 模式：3.8V/31.6 mA<br/>Light-sleep 模式：3.8V/2.45 mA<br/>Deep Sleep 模式：3.8V/33.51 μA</td>
@@ -153,34 +153,34 @@ Seeed Studio XIAO ESP32-S3 Sense 集成了摄像头传感器、数字麦克风�
 ### 特性
 
 - **强大的 MCU 开发板**：集成 ESP32S3 32 位双核 Xtensa 处理器芯片，最高运行频率 240 MHz，板载多种开发接口，支持 Arduino / MicroPython
-- **高级功能**（适用于 Sense）：可拆卸的 **OV5640 自动对焦摄像头传感器，分辨率 2592x1944**（同时兼容分辨率为 2048x1536 的 OV3660 摄像头传感器以及分辨率为 1600x1200 的 OV2640 摄像头传感器），并集成额外的数字麦克风
-- **精心设计的电源方案**：具备锂电池充电管理能力，提供 4 种功耗模式，在深度睡眠模式下功耗低至 14μA
+- **高级功能**（适用于 Sense）：可拆卸的 **OV5640 摄像头传感器（定焦），分辨率 2592x1944**（也兼容分辨率为 2048x1536 的 OV3660 摄像头传感器以及分辨率为 1600x1200 的 OV2640 摄像头传感器），并集成额外的数字麦克风
+- **精心设计的电源方案**：具备锂电池充电管理能力，提供 4 种功耗模式，深度睡眠模式下功耗最低可达 14μA
 - **充裕存储，释放更多可能**：提供 8MB PSRAM 和 8MB FLASH（**Plus** 版本为 16MB），支持 SD 卡槽扩展 32GB FAT 存储（仅适用于 XIAO ESP32-S3）
 - **出色的射频性能**：支持 2.4GHz Wi-Fi 和 BLE 双无线通信，配合 U.FL 天线时支持 100m+ 远距离通信
-- **拇指大小的紧凑设计**：21 x 17.8mm，采用 XIAO 经典外形尺寸，适用于可穿戴设备等空间受限项目
+- **拇指大小的紧凑设计**：21 x 17.8mm，采用 XIAO 经典外形规格，适用于可穿戴设备等空间受限项目
 
 <table align="center">
  <tr>
      <th>项目</th>
-     <th style={{width:300, height:'auto'}}>OV5640 摄像头（带 AF）</th>
+     <th style={{width:300, height:'auto'}}>OV5640 摄像头</th>
         <th style={{width:300, height:'auto'}}>OV3660 摄像头</th>
         <th style={{width:300, height:'auto'}}>OV2640 摄像头</th>
  </tr>
     <tr>
         <th>在 (640*480) 下的最大功耗</th>
-        <td align="center">Active 模式：<strong>~ TBD</strong></td>
+        <td align="center">Active 模式：<strong>~ 待定</strong></td>
         <td align="center">Active 模式：<strong>~ 0.6A</strong></td>
         <td align="center">Active 模式：<strong>~ 0.65A</strong></td>
     </tr>
     <tr>
         <th>在 (640*480) 下的平均功耗</th>
-        <td align="center">Active 模式：<strong>~ TBD</strong></td>
+        <td align="center">Active 模式：<strong>~ 待定</strong></td>
         <td align="center">Active 模式：<strong>~ 0.12A</strong></td>
         <td align="center">Active 模式：<strong>~ 0.24A</strong></td>
     </tr>
     <tr>
         <th>在 (640*480) 下的最小功耗</th>
-        <td align="center">Active 模式：<strong>~ TBD</strong></td>
+        <td align="center">Active 模式：<strong>~ 待定</strong></td>
         <td align="center">Active 模式：<strong>~ 0.12A</strong></td>
         <td align="center">Active 模式：<strong>~ 0.15A</strong></td>
     </tr>
@@ -193,6 +193,10 @@ Seeed Studio XIAO ESP32-S3 Sense 集成了摄像头传感器、数字麦克风�
 <Tabs>
 <TabItem value="ESP32S3" label="XIAO ESP32-S3" default>
 
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=s3" target="_blank" rel="noopener noreferrer">探索交互式引脚图</a>
+</div>
+
 ### XIAO ESP32-S3 正面
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/XIAO_ESP32-S3_front_pinout.png" style={{width:1000, height:'auto'}}/></div>
@@ -203,11 +207,11 @@ Seeed Studio XIAO ESP32-S3 Sense 集成了摄像头传感器、数字麦克风�
 
 **引脚映射**
 
-| XIAO 引脚               | 功能             | 芯片引脚 | 复用功能             | 描述                                 |
+| XIAO 引脚                 | 功能             | 芯片引脚  | 复用功能             | 描述                                  |
 | :---------------------: | :-------------: | :-------: | :----------------: | :---------------------------------- |
-| 5V                      | VBUS             |           |                    | 电源输入/输出                        |
+| 5V                      | VBUS             |           |                    | 电源输入/输出                         |
 | GND                     |                  |           |                    |                                      |
-| 3V3                     | 3V3_OUT          |           |                    | 电源输出                             |
+| 3V3                     | 3V3_OUT          |           |                    | 电源输出                              |
 | D0                      | 模拟             | GPIO1     | TOUCH1             | GPIO，ADC                            |
 | D1                      | 模拟             | GPIO2     | TOUCH2             | GPIO，ADC                            |
 | D2                      | 模拟             | GPIO3     | TOUCH3             | GPIO，ADC                            |
@@ -228,11 +232,15 @@ Seeed Studio XIAO ESP32-S3 Sense 集成了摄像头传感器、数字麦克风�
 | Reset                   |                  | CHIP_PU   |                    |                                      |
 | Boot                    |                  | GPIO0     |                    | 进入 Boot 模式                       |
 | U.FL-R-SMT1             |                  | LNA_IN    |                    | UFL 天线                             |
-| CHARGE_LED              |                  |           |                    | 充电指示灯                           |
+| CHARGE_LED              |                  |           |                    | CHG-LED                              |
 | USER_LED                |                  | GPIO21    |                    | 用户指示灯                           |
 
 </TabItem>
 <TabItem value="ESP32S3Sense" label="XIAO ESP32-S3 Sense">
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=s3sense" target="_blank" rel="noopener noreferrer">探索交互式引脚图</a>
+</div>
 
 ### XIAO ESP32-S3 Sense 正面
 
@@ -244,11 +252,11 @@ Seeed Studio XIAO ESP32-S3 Sense 集成了摄像头传感器、数字麦克风�
 
 **引脚映射**
 
-| XIAO 引脚               | 功能             | 芯片引脚  | 复用功能             | 描述                                  |
+| XIAO 引脚                 | 功能             | 芯片引脚  | 复用功能             | 描述                                  |
 | :---------------------: | :-------------: | :-------: | :----------------: | :---------------------------------- |
 | 5V                      | VBUS             |           |                    | 电源输入/输出                         |
 | GND                     |                  |           |                    |                                      |
-| 3V3                     | 3V3_OUT          |           |                    | 电源输出                             |
+| 3V3                     | 3V3_OUT          |           |                    | 电源输出                              |
 | D0                      | 模拟             | GPIO1     | TOUCH1             | GPIO，ADC                            |
 | D1                      | 模拟             | GPIO2     | TOUCH2             | GPIO，ADC                            |
 | D2                      | 模拟             | GPIO3     | TOUCH3             | GPIO，ADC                            |
@@ -267,7 +275,7 @@ Seeed Studio XIAO ESP32-S3 Sense 集成了摄像头传感器、数字麦克风�
 | MTCK                    |                  | GPIO39    |                    | JTAG，ADC                            |
 | MTMS                    |                  | GPIO42    |                    | JTAG，ADC                            |
 | Reset                   |                  | CHIP_PU   |                    |                                      |
-| Boot                    |                  | GPIO0     |                    | 进入启动模式                         |
+| Boot                    |                  | GPIO0     |                    | 进入 Boot 模式                       |
 | U.FL-R-SMT1             |                  | LNA_IN    |                    | UFL 天线                             |
 | CHARGE_LED              |                  |           |                    | CHG-LED                              |
 | USER_LED                |                  | GPIO21    |                    | 用户指示灯                           |
@@ -283,22 +291,26 @@ Seeed Studio XIAO ESP32-S3 Sense 集成了摄像头传感器、数字麦克风�
 | 芯片引脚  | 描述                                  |
 | :-------: | :---------------------------------- |
 | GPIO10    | 摄像头相关时钟引脚                   |
-| GPIO11    | 摄像头视频数据引脚 (Y8)              |
-| GPIO12    | 摄像头视频数据引脚 (Y7)              |
+| GPIO11    | 摄像头视频数据引脚（Y8）             |
+| GPIO12    | 摄像头视频数据引脚（Y7）             |
 | GPIO13    | 摄像头像素时钟引脚                   |
-| GPIO14    | 摄像头视频数据引脚 (Y6)              |
-| GPIO15    | 摄像头视频数据引脚 (Y2)              |
-| GPIO16    | 摄像头视频数据引脚 (Y5)              |
-| GPIO17    | 摄像头视频数据引脚 (Y3)              |
-| GPIO18    | 摄像头视频数据引脚 (Y4)              |
+| GPIO14    | 摄像头视频数据引脚（Y6）             |
+| GPIO15    | 摄像头视频数据引脚（Y2）             |
+| GPIO16    | 摄像头视频数据引脚（Y5）             |
+| GPIO17    | 摄像头视频数据引脚（Y3）             |
+| GPIO18    | 摄像头视频数据引脚（Y4）             |
 | GPIO40    | 摄像头 I2C 数据引脚                   |
 | GPIO39    | 摄像头 I2C 时钟引脚                   |
 | GPIO38    | 摄像头垂直同步引脚                   |
 | GPIO47    | 摄像头水平同步引脚                   |
-| GPIO48    | 摄像头视频数据引脚 (Y9)              |
+| GPIO48    | 摄像头视频数据引脚（Y9）             |
 
 </TabItem>
 <TabItem value="ESP32S3Plus" label="XIAO ESP32-S3 Plus">
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=s3plus" target="_blank" rel="noopener noreferrer">探索交互式引脚图</a>
+</div>
 
 ### XIAO ESP32-S3 Plus 正面
 
@@ -310,11 +322,11 @@ Seeed Studio XIAO ESP32-S3 Sense 集成了摄像头传感器、数字麦克风�
 
 **引脚映射**
 
-| XIAO 引脚               | 功能             | 芯片引脚  | 复用功能             | 描述                                  |
+| XIAO 引脚                 | 功能             | 芯片引脚  | 复用功能             | 描述                                  |
 | :---------------------: | :-------------: | :-------: | :----------------: | :---------------------------------- |
 | 5V                      | VBUS             |           |                    | 电源输入/输出                         |
 | GND                     |                  |           |                    |                                      |
-| 3V3                     | 3V3_OUT          |           |                    | 电源输出                             |
+| 3V3                     | 3V3_OUT          |           |                    | 电源输出                              |
 | D0                      | 模拟             | GPIO1     |                    | GPIO，ADC                            |
 | D1                      | 模拟             | GPIO2     |                    | GPIO，ADC                            |
 | D2                      | 模拟             | GPIO3     |                    | GPIO，ADC                            |
@@ -340,7 +352,7 @@ Seeed Studio XIAO ESP32-S3 Sense 集成了摄像头传感器、数字麦克风�
 | MTCK                    |                  | GPIO39    |                    | JTAG，ADC                            |
 | MTMS                    |                  | GPIO42    |                    | JTAG，ADC                            |
 | Reset                   |                  | CHIP_PU   |                    |                                      |
-| Boot                    |                  | GPIO0     |                    | 进入启动模式                         |
+| Boot                    |                  | GPIO0     |                    | 进入 Boot 模式                       |
 | ADC_BAT                 |                  | GPIO10    |                    | 读取电池电压值                       |
 | U.FL-R-SMT1             |                  | LNA_IN    |                    | UFL 天线                             |
 | CHARGE_LED              |                  | VCC_3V3   |                    | CHG-LED                              |
@@ -357,29 +369,29 @@ Seeed Studio XIAO ESP32-S3 Sense 集成了摄像头传感器、数字麦克风�
 
 ### 电源引脚
 
-- 5V - 这是来自 USB 端口的 5V 输出。你也可以将其用作电压输入，但必须在外部电源和该引脚之间串联某种二极管（肖特基、信号或功率二极管），二极管的阳极接电池，阴极接 5V 引脚。
-- 3V3 - 这是板载稳压器的稳压输出。你可以从中汲取 700mA 电流
+- 5V - 这是来自 USB 接口的 5V 输出。你也可以将其作为电压输入使用，但必须在外部电源和该引脚之间串联某种二极管（肖特基、信号或功率二极管），二极管的阳极接电池，阴极接 5V 引脚。
+- 3V3 - 这是板载稳压器的稳压输出，你可以从中汲取 700mA 电流
 - GND - 电源/数据/信号地
 
 ### 启动配置引脚（Strapping Pins）
 
-在每次上电或复位时，芯片都需要一些初始配置参数，例如以哪种启动模式加载芯片、Flash 存储器电压等。这些参数通过启动配置引脚（strapping pins）传递。复位之后，启动配置引脚会作为普通 IO 引脚工作。
+在每次上电或复位时，芯片都需要一些初始配置参数，例如以哪种启动模式加载芯片、Flash 存储器电压等。这些参数是通过启动配置引脚（strapping pins）传递的。复位之后，这些引脚就作为普通 IO 引脚使用。
 
-在芯片复位时，由相应启动配置引脚控制的参数如下：
+在芯片复位时，由以下启动配置引脚控制的参数如下：
 
 - **芯片启动模式（Chip boot mode）** – GPIO0 和 GPIO46
 - **VDD_SPI 电压** – GPIO45
 - **ROM 信息打印** – GPIO46
 - **JTAG 信号源** – GPIO3
 
-GPIO0、GPIO45 和 GPIO46 在芯片复位时连接到芯片内部的弱上拉/下拉电阻。
+在芯片复位时，GPIO0、GPIO45 和 GPIO46 连接到芯片内部的弱上拉/下拉电阻。
 这些电阻决定了启动配置引脚的默认位值。如果启动配置引脚连接到外部高阻抗电路，这些电阻也会决定其位值。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/110.png" style={{width:400, height:'auto'}}/></div>
 
-若要改变这些位值，应将启动配置引脚连接到外部下拉/上拉电阻。如果将 ESP32-S3 作为主控 MCU 的从设备使用，主控 MCU 也可以控制启动配置引脚的电压电平。
+若要改变这些位值，应将启动配置引脚连接到外部上拉/下拉电阻。如果 ESP32-S3 作为从设备由主 MCU 控制，启动配置引脚的电平也可以由主 MCU 控制。
 
-所有启动配置引脚都带有锁存器。在系统复位时，锁存器会采样各自启动配置引脚的位值，并一直保存，直到芯片断电或关机。锁存器的状态不能通过其他方式改变。这样可以在整个芯片运行期间提供启动配置引脚的值，并在复位后释放这些引脚，用作普通 IO 引脚。
+所有启动配置引脚都带有锁存器。在系统复位时，锁存器会采样各自启动配置引脚的位值，并一直保存到芯片断电或关机为止。锁存器的状态不能通过其他方式改变。这样可以在整个芯片运行期间保持启动配置引脚的值，同时在复位后释放这些引脚，用作普通 IO 引脚。
 
 关于启动配置引脚的时序要求，包括建立时间和保持时间等参数。
 
@@ -393,7 +405,7 @@ GPIO0、GPIO45 和 GPIO46 在芯片复位时连接到芯片内部的弱上拉/�
 
 1. **XIAO ESP32-S3**
 
-常规版本中预置的出厂程序是触摸引脚点亮指示灯程序。当你给 XIAO 上电后，触摸它的一些引脚，橙色用户指示灯就会亮起。
+常规版本出厂预置的程序是触摸引脚点亮指示灯程序。当你给 XIAO 上电后，触摸它的一些引脚，橙色用户指示灯就会亮起。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/105.jpg" style={{width:600, height:'auto'}}/></div>
 
@@ -404,10 +416,10 @@ XIAO ESP32-S3 Sense 出厂时预装了 WebCam 示例程序。你只需为 XIAO �
 - [视频流传输](https://wiki.seeedstudio.com/cn/xiao_esp32s3_camera_usage#project-ii-video-streaming)
 
 :::note
-自 **2025 年 6 月** 起，XIAO ESP32-S3 Sense 的出厂固件会启用一个默认的 AP Wi‑Fi，凭据如下：
+从 **2025 年 6 月** 起，XIAO ESP32-S3 Sense 的出厂固件会启用一个默认的 AP Wi‑Fi，凭据如下：
 
-- **SSID：** `XIAO_ESP32S3_Sense`
-- **Password：** `seeedstudio`
+- **SSID:** `XIAO_ESP32S3_Sense`
+- **Password:** `seeedstudio`
 :::
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/98.png" style={{width:900, height:'auto'}}/></div>
@@ -418,31 +430,31 @@ XIAO ESP32-S3 Sense 出厂时预装了 WebCam 示例程序。你只需为 XIAO �
 
 XIAO ESP32-S3 默认不焊接排针，你需要自备排针并将其焊接到 XIAO 对应的引脚上，这样才能连接到扩展板或传感器。
 
-由于 XIAO ESP32-S3 体积非常小，在焊接排针时请务必小心，不要把不同引脚焊连在一起，也不要把焊锡粘到屏蔽罩或其他元件上。否则可能导致 XIAO 短路或无法正常工作，由此造成的后果需由用户自行承担。
+由于 XIAO ESP32-S3 体积非常小，请在焊接排针时务必小心，不要把不同的引脚焊连在一起，也不要把焊锡粘到屏蔽罩或其他元件上。否则可能导致 XIAO 短路或无法正常工作，由此造成的后果需由用户自行承担。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/4.jpg" style={{width:400, height:'auto'}}/></div>
 
-#### 天线安装
+#### 安装天线
 
-在 XIAO ESP32-S3 正面左下角，有一个独立的 “WiFi/BT Antenna Connector”。为了获得更好的 WiFi/Bluetooth 信号，你需要将包装内附带的天线取出并安装到该连接器上。
+在 XIAO ESP32-S3 正面左下角，有一个独立的 “WiFi/BT Antenna Connector”。为了获得更好的 WiFi/Bluetooth 信号，你需要取出包装内的天线并将其安装到该连接器上。
 
-天线的安装有一个小技巧，如果直接用力向下按，你会发现非常难按下去，而且手指会很疼！正确的安装方式是先将天线连接器的一侧卡入连接器座中，然后轻轻按下另一侧，天线就会安装到位。
+安装天线有一个小技巧，如果直接用力向下按，你会发现非常难按下去，而且手指会很疼！正确的安装方式是先将天线连接器的一侧卡入连接器座中，然后再轻轻按下另一侧，天线就会安装到位。
 
-拆卸天线也是同样的道理，不要用蛮力直接向上拔天线，而是从一侧用力向上撬起，这样天线就很容易取下。
+拆卸天线也是同样的道理，不要用蛮力直接把天线往外拽，而是从一侧用力向上撬起，这样天线就很容易取下。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/5.gif" style={{width:500, height:'auto'}}/></div>
 
 #### 安装扩展板（适用于 Sense）
 
-如果你购买的是 XIAO ESP32-S3 Sense，那么你还会得到一块扩展板。该扩展板上配备了 2592x1944 OV5640 自动对焦摄像头传感器（也可选配 2048x1536 OV3660 / 1600x1200 OV2640 摄像头传感器）、板载 SD 卡槽以及数字麦克风。
+如果你购买的是 XIAO ESP32-S3 Sense，那么你还会得到一块扩展板。该扩展板上带有 2592x1944 OV5640 摄像头传感器（定焦；也可选配 2048x1536 OV3660 / 1600x1200 OV2640 摄像头传感器）、板载 SD 卡槽以及数字麦克风。
 
-通过将扩展板与 XIAO ESP32-S3 Sense 组合安装，你就可以使用扩展板上的各项功能。
+将扩展板与 XIAO ESP32-S3 Sense 安装在一起后，你就可以使用扩展板上的各项功能。
 
-安装扩展板非常简单，只需将扩展板上的连接器与 XIAO ESP32-S3 上的 B2B 连接器对齐，用力按下并听到 “咔哒” 一声，安装就完成了。
+安装扩展板非常简单，只需将扩展板上的连接器与 XIAO ESP32-S3 上的 B2B 连接器对齐，用力按下并听到 “咔哒” 一声，即表示安装完成。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/61.gif" style={{width:500, height:'auto'}}/></div>
 
-我们现在上架了一款与 XIAO ESP32-S3 Sense 完全兼容的全新高性能摄像头 OV5640，如果你购买它，就可以更换摄像头来使用。
+我们现在已经上架了一款与 XIAO ESP32-S3 Sense 完全兼容的强大摄像头 OV5640 —— **带散热片的自动对焦（AF）版本**。如果你购买它，就可以更换摄像头来使用。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/ov5640.gif" style={{width:500, height:'auto'}}/></div>
 
@@ -466,7 +478,7 @@ Wiki 中所有与摄像头相关的程序都兼容 OV5640、OV2640 和 OV3660 �
 
 **步骤 1.** 一只手牢牢握住 XIAO ESP32-S3，另一只手握住扩展板。
 
-**步骤 2.** 从板对的**侧面**轻轻用力，将扩展板沿 B2B 连接器方向滑出。先从一侧边缘开始，逐步释放连接器的其余部分。
+**步骤 2.** 从两块板的**侧面**施加轻柔的力量，将扩展板沿着 B2B 连接器方向滑出。先从一侧边缘开始，逐步释放连接器的其余部分。
 
 **步骤 3.** 当扩展板完全脱离后，将其放置在平整且防静电的表面上。
 
@@ -477,22 +489,22 @@ Wiki 中所有与摄像头相关的程序都兼容 OV5640、OV2640 和 OV3660 �
 :::caution 请勿垂直撬开两块板
 切勿将扩展板**直接向上**或**直接向下**拉，也不要像翻书一样扭动或摇晃两块板。XIAO 与扩展板是通过 **B2B（板对板）连接器** 连接的——在垂直方向撬动可能会弯折引脚、损坏连接器外壳，甚至损坏 XIAO 本体上的 B2B 插座。
 
-务必通过从**侧面**推或滑动的方式分离两块板，使运动方向始终与连接器平行。如果感觉卡住，请重新检查你的角度，并施加稳定的侧向压力，而不是一味增大向上的拉力。
+务必通过从**侧面**推或滑动的方式分离两块板，使运动方向始终与连接器平行。如果感觉卡住，请重新检查你的角度，并保持稳定的侧向用力，而不是加大向上的拉力。
 :::
 
 #### 安装升级版散热片
 
-通过安装我们的升级版散热片，为你的 XIAO ESP32-S3 Sense 提供最佳散热效果。这个全新设计专门用来解决旧款在高强度运行（尤其是使用摄像头时）中暴露出的散热不足问题。用户反馈指出原有散热片的散热效果不佳，因此我们开发了这一更高效的解决方案。
+通过安装我们升级版的散热片，为你的 XIAO ESP32-S3 Sense 提供最佳散热效果。这个全新设计专门用来解决旧款在高强度运行（尤其是摄像头使用）时散热不足的问题。此前的反馈指出，原有散热片无法充分散热，因此我们开发了更高效的解决方案。
 
 <details>
 <summary>点击查看性能对比</summary>
 
-我们的测试结果表明，升级版散热片相较原始方案具有明显优势：
+我们的测试表明，升级版散热片相较原始方案具有明显优势：
 
-| 测试样品              | 背面峰值温度              |
+| 测试样本              | 背面峰值温度              |
 | --------------------- | ------------------------- |
 | **无散热片**          | 63.6°C                    |
-| **双散热片**          | 53.5°C（🔻10°C）         |
+| **双散热片**          | 53.5°C (🔻10°C)           |
 
 ***测试详情：***
 
@@ -509,11 +521,11 @@ Wiki 中所有与摄像头相关的程序都兼容 OV5640、OV2640 和 OV3660 �
 - 在使用 WebCamera 的 SVGA（800x600）模式进行测试时：
   - XIAO ESP32-S3 运行流畅。
   - 视频输出顺滑。
-  - 温度显著降低，确保了可靠的性能，没有出现掉帧或断连。
+  - 温度显著降低，确保了可靠性能，没有出现掉帧或断连情况。
 
 </details>
 
-***在开始安装前，请准备以下物品：***
+***在开始安装之前，请准备以下物品：***
 
 - 选定的散热片（单散热片或双散热片）
 - 一块干净的 ESP32S3
@@ -524,13 +536,13 @@ Wiki 中所有与摄像头相关的程序都兼容 OV5640、OV2640 和 OV3660 �
 
 ***购买说明：*** 在购买 XIAO ESP32-S3 Sense 时，需要注意只有**带摄像头的型号**才会附带散热片。如果你使用的是不带摄像头的 ESP32S3 版本，则需要单独购买散热片。
 
-***安装提示：*** 安装时请优先确保散热片覆盖 Thermal PAD，因为它正好位于 ESP32S3 芯片上方，是主要的发热源。正确对齐可以确保最佳散热效果，并注意尽可能保持 BAT 引脚不被遮挡。
+***安装提示：*** 安装时请优先确保散热片覆盖 Thermal PAD，因为它正好位于 ESP32S3 芯片上方，是主要的发热源。正确对齐可以确保最佳散热效果，并注意尽量保持 BAT 引脚不被遮挡。
 :::
 
 现在，让我们开始安装过程：
 
 ***步骤 1. 准备散热片：***
-首先撕下散热片上的保护膜，露出导热胶面。这样就可以将散热片牢固地贴合在 ESP32S3 芯片上。
+首先撕下散热片上的保护膜，露出导热胶面。这样就可以将散热片牢固地贴合到 ESP32S3 芯片上。
 
 <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/heat-sink.jpg" style={{width:400, height:'auto'}}/></div></td>
 <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/remove-heat-sink-cover.jpg" style={{width:400, height:'auto'}}/></div></td>
@@ -595,11 +607,7 @@ https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/9.png" style={{width:1000, height:'auto'}}/></div>
 
-:::caution
-XIAO ESP32-S3 的板载包要求版本为 **2.0.8** 及以上才可用。
-:::
-
-- **步骤 4.** 选择你的开发板和端口。
+- **步骤 4.** 按下图所示选择你的开发板，然后选择其端口。
 
 在 Arduino IDE 顶部，你可以直接选择端口。端口号通常为 COM3 或更高（**COM1** 和 **COM2** 通常保留给硬件串口）。
 
@@ -625,13 +633,9 @@ https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/9.png" style={{width:1000, height:'auto'}}/></div>
 
-:::caution
-XIAO ESP32-S3 的板载包要求版本为 **2.0.8** 及以上才可用。
-:::
+- **步骤 4.** 按下图所示选择你的开发板，然后选择其端口。
 
-- **步骤 4.** 选择你的开发板和端口。
-
-在 Arduino IDE 顶部，你可以直接选择端口。通常是名称中带有 "usbmodem" 或 "usbserial" 的那个。如果不确定，可以先拔掉再插上，查看哪个端口消失和出现。
+在 Arduino IDE 顶部你可以直接选择端口。通常是名称中带有 "usbmodem" 或 "usbserial" 的那个。如果不确定，可以先拔掉再插上，查看哪个端口消失和重新出现。
 
 </TabItem>
 </Tabs>
@@ -677,14 +681,14 @@ After you have downloaded the above zip, please unzip it and you will see two fi
 <Tabs>
 <TabItem value="(Sense)" label="适用于 XIAO ESP32-S3 (Sense)" default>
 
-同时，在左侧的开发板中搜索 **xiao**，选择 **XIAO_ESP32S3**。
+在 **Tools > Board > esp32** 中，为 XIAO ESP32-S3 或 Sense 选择 `XIAO_ESP32S3`。该条目在 **esp32 by Espressif Systems** 版本 **2.0.8** 或更高版本中可用。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/10.png" style={{width:600, height:'auto'}}/></div>
 
 </TabItem>
 <TabItem value="Plus" label="适用于 XIAO ESP32-S3 Plus" default>
 
-即将发布，敬请关注后续更新。
+在 **Tools > Board > esp32** 中选择 `XIAO_ESP32S3_PLUS`。该条目在 **esp32 by Espressif Systems** 版本 **3.1.2** 或更高版本中可用。
 
 </TabItem>
 </Tabs>
@@ -695,13 +699,13 @@ After you have downloaded the above zip, please unzip it and you will see two fi
 
 有时，由于使用了错误的程序，会导致 XIAO 丢失端口或无法正常工作。常见问题包括：
 
-- XIAO 已连接到电脑，但*找不到端口号*。
+- XIAO 已连接到电脑，但*未找到端口号*。
 - XIAO 已连接并出现端口号，但*程序上传失败*。
 
 当你遇到以上两种情况时，可以尝试将 XIAO 置于 BootLoader 模式，这可以解决大多数设备无法识别和上传失败的问题。具体方法如下：
 
-- **步骤 1**。按住 XIAO ESP32-S3 上的 `BOOT` 按钮不要松开。
-- **步骤 2**。在按住 `BOOT` 按钮的同时，通过数据线连接电脑，连接完成后再松开 `BOOT` 按钮。
+- **步骤 1**. 按住 XIAO ESP32-S3 上的 `BOOT` 按钮不要松开。
+- **步骤 2**. 保持按住 `BOOT` 按钮的同时，通过数据线连接电脑。连接电脑后再松开 `BOOT` 按钮。
 - **步骤 3**. 上传 **File > Examples > 01.Basics > Blink** 程序，以检查 XIAO ESP32-S3 的运行情况。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/15.gif" style={{width:500, height:'auto'}}/></div>
@@ -714,18 +718,18 @@ After you have downloaded the above zip, please unzip it and you will see two fi
 
 ### 运行你的第一个 Blink 程序
 
-到目前为止，我相信你已经对 XIAO ESP32-S3 的特性和硬件有了很好的了解。接下来，我们以最简单的 Blink 程序为例，为你的 XIAO ESP32-S3 完成第一次闪烁！
+到目前为止，我相信你已经对 XIAO ESP32-S3 的特性和硬件有了比较深入的了解。接下来，我们以最简单的 Blink 程序为例，为你的 XIAO ESP32-S3 完成第一次闪烁！
 
 - **步骤 1.** 启动 Arduino 应用程序。
-- **步骤 2.** 进入 **File > Examples > 01.Basics > Blink**，打开该程序。
+- **步骤 2.** 依次进入 **File > Examples > 01.Basics > Blink**，打开该程序。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/11.png" style={{width:700, height:'auto'}}/></div>
 
-- **步骤 3.** 将开发板型号选择为 **XIAO ESP32-S3**，并选择正确的端口号来上传程序。
+- **步骤 3.** 按照 [软件准备](#软件准备) 中的说明选择你的开发板和端口，然后上传示例程序。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/12.png" style={{width:1000, height:'auto'}}/></div>
 
-程序成功上传后，你会看到如下输出信息，并且可以观察到 XIAO ESP32-S3 右侧的橙色 LED 在闪烁。
+程序成功上传后，你会看到如下输出信息，并且可以观察到 XIAO ESP32-S3 右侧的橙色 LED 正在闪烁。
 
 <table align="center">
  <tr>
@@ -734,7 +738,7 @@ After you have downloaded the above zip, please unzip it and you will see two fi
  </tr>
 </table>
 
-恭喜，你已经学会了如何为 XIAO ESP32-S3 编写并上传程序！
+恭喜你，你已经学会了如何为 XIAO ESP32-S3 编写并上传程序！
 
 :::note
 只有当 XIAO ESP32-S3 上的用户 LED 引脚被设置为高电平时，LED 才会熄灭；只有当该引脚被设置为低电平时，LED 才会点亮。
@@ -749,20 +753,20 @@ XIAO ESP32-S3 系列内置电源管理芯片，可以让 XIAO ESP32-S3 通过电
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/16.jpg" style={{width:400, height:'auto'}}/></div>
 
 :::note
-由于 XIAO ESP32-S3 的所有 GPIO 引脚都已分配了各自的功能，我们没有为电池引脚配置单独的 GPIO。这意味着我们无法通过读取某个 GPIO 的模拟值，在软件层面获取电池电压。如有需要，你可以考虑将电池的正负极连接到两个引脚上，以测量电池电压。
+由于 XIAO ESP32-S3 的所有 GPIO 引脚都已分配了各自的功能，我们没有为电池引脚配置单独的 GPIO。这意味着我们无法通过读取某个 GPIO 的模拟值，在软件层面获取电池电压。如有需要，你可以考虑将电池的正负极连接到其中两个引脚上，以测量电池电压。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/17.png" style={{width:800, height:'auto'}}/></div>
 :::
 
 :::caution
-当你使用电池供电时，5V 引脚上将不会有电压。
+当你使用电池供电时，5V 引脚上将不会有电压输出。
 :::
 
 同时，我们为电池充电设计了一个红色指示灯，通过指示灯的显示来告知用户当前电池的充电状态。
 
-1. 当 XIAO ESP32-S3 未连接电池时，连接 Type-C 线后红灯会亮起，并在 30 秒后熄灭。
-2. 当连接电池并插入 Type-C 线进行充电时，红灯会闪烁。
-3. 当通过 Type-C 为电池充满电时，红灯会熄灭。
+1. 当 XIAO ESP32-S3 未连接电池时，连接 Type-C 线缆后红灯会亮起，并在 30 秒后熄灭。
+2. 当连接电池并插入 Type-C 线缆进行充电时，红灯会闪烁。
+3. 当通过 Type-C 将电池充满电后，红灯会熄灭。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/104.jpg" style={{width:600, height:'auto'}}/></div>
 
@@ -774,7 +778,7 @@ XIAO ESP32-S3 系列内置电源管理芯片，可以让 XIAO ESP32-S3 通过电
 <TabItem value="method1" label="方法一" default>
 
 :::note
-这种方法目前仅适用于 Windows 系统。
+该方法目前仅适用于 Windows 系统。
 :::
 
 **步骤 1**：下载并解压脚本
@@ -789,7 +793,7 @@ XIAO ESP32-S3 系列内置电源管理芯片，可以让 XIAO ESP32-S3 通过电
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/106.png" style={{width:600, height:'auto'}}/></div>
 
-将 `BIN` 文件复制到之前解压得到的 **xiaos3-bin2uf2** 目录中。然后运行 **convert_uf2.bat** 脚本来生成 UF2 文件，此时会需要你输入 `bin` 文件的名称。
+将 `BIN` 文件复制到你之前解压的 **xiaos3-bin2uf2** 目录中。然后运行 **convert_uf2.bat** 脚本来生成 UF2 文件，此时会需要你输入 `bin` 文件的名称。
 
 **步骤 3**：进入 UF2 BootLoader 模式
 
@@ -803,26 +807,26 @@ XIAO ESP32-S3 系列内置电源管理芯片，可以让 XIAO ESP32-S3 通过电
 
 :::tip
 
-1. 请确保你的程序已正确编译并能正常运行，否则 UF2 文件可能无法按预期执行。
+1. 请确保你的程序已正确编译并能正常运行，否则生成的 UF2 文件可能无法按预期执行。
 2. 在 **xiaos3-bin2uf2** 文件夹中提供了一个用于 Blink 的示例 UF2 文件。上传后，XIAO ESP32-S3 上的橙色 LED 会闪烁。你可以使用该 UF2 文件进行测试。
 
 :::
 
 **步骤 5**：重新进入 UF2 BootLoader 模式
 
-如果你需要重新进入 UF2 BootLoader 模式来上传另一个 UF2 文件，快速按下 **Reset** 按钮，然后按下 **Boot** 按钮。无需再次运行 boot_uf2.bat 脚本。
+如果你需要重新进入 UF2 BootLoader 模式以上传另一个 UF2 文件，只需快速按下 **Reset** 按钮，然后再按下 **Boot** 按钮。无需再次运行 boot_uf2.bat 脚本。
 
 :::note
-快速按下 Reset，然后按下 Boot！
+先按 Reset，再按 Boot，要快！
 :::
 
 </TabItem>
 
 <TabItem value="method2" label="方法二" >
 
-该项目由从 IDF 自定义的第二阶段引导加载程序以及作为第三阶段引导加载程序的 UF2 出厂应用组成。
+该项目由来自 IDF 的自定义二级 bootloader 和作为三级 bootloader 的 UF2 出厂应用程序组成。
 
-**注意：** 由于 IDF 正在积极开发且经常变更，它作为子模块包含在 lib/esp-idf 中，请在该目录下运行 export 脚本，以正确完成环境配置。
+**注意：** 由于 IDF 正在积极开发且经常变更，它作为子模块包含在 lib/esp-idf 中，请在该目录下运行导出脚本，以正确完成环境配置。
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}><a class="get_one_now_item" href="https://github.com/adafruit/tinyuf2/tree/master/ports/espressif" target="_blank" rel="noopener noreferrer"><strong><span><font color={'FFFFFF'} size={"4"}>📚 了解更多</font></span></strong></a></div>
 
@@ -833,7 +837,7 @@ XIAO ESP32-S3 系列内置电源管理芯片，可以让 XIAO ESP32-S3 通过电
 
 ### Q1: 如果上传程序失败 / 程序运行异常 / 找不到设备端口，我该怎么办？
 
-如果你遇到上述问题，建议你先尝试按下 XIAO ESP32-S3 上的复位按钮，尝试让程序重新运行。如果问题仍然存在，请重新检查你的程序，并阅读 **[BootLoader 模式](#bootloader-模式)** 中提供的方法来恢复设备。
+如果你遇到上述问题，建议你先尝试按下 XIAO ESP32-S3 上的复位按钮，尝试让程序重新运行。如果问题仍然存在，请重新检查你的程序，并阅读 **[BootLoader 模式](#BootLoader-模式)** 中提供的方法来恢复设备。
 
 ### Q2: 为什么我的 XIAO 在圆角处有不对齐的问题？这是质量问题吗？
 
@@ -841,7 +845,7 @@ XIAO ESP32-S3 系列内置电源管理芯片，可以让 XIAO ESP32-S3 通过电
 
 首先，需要说明的是，这不是质量问题，也不会影响 XIAO 的正常功能。
 
-由于高度集成，XIAO ESP32-S3 是所有 XIAO 中最复杂的一款，PCB 在工厂生产时需要拼板。由于集成度很高，拼板连接只能放在四个圆角处，这就会导致如图所示圆角不平整的问题。我们会努力改进工艺，确保在后续生产中解决这一问题。
+由于集成度很高，XIAO ESP32-S3 是所有 XIAO 中最复杂的一款，PCB 在工厂生产时需要拼板。由于集成度高，拼板连接只能放在四个圆角处，这就会导致如图所示的圆角不平整问题。我们会努力改进工艺，确保在后续生产中解决这一问题。
 
 ### Q3: 如何将资源部分提供的出厂固件烧录到 XIAO ESP32-S3？
 
@@ -887,17 +891,18 @@ XIAO ESP32-S3 系列内置电源管理芯片，可以让 XIAO ESP32-S3 通过电
 ### 适用于 Seeed Studio XIAO ESP32-S3
 
 **硬件设计**
-- **📄[数据手册]** [Espressif ESP32-S3 Datasheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf )
-- **📄[原理图]** [XIAO ESP32-S3 Schematic](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH_260226.pdf.pdf)
-- **🗃️[PCB 设计文件]** 
-  - [XIAO ESP32-S3 KiCad Project](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH&PCB_260226.zip)
-- **🗃️[PCB 设计库]** 
-  - [XIAO Series KiCad Footprints](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
-  - [XIAO Series KiCad SCH Symbols](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
-- **📄[引脚图]** [XIAO ESP32-S3 Pinout Sheet](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Sense_Pinout.xlsx )
+- **📄[Datasheet]** [Seeed Studio XIAO ESP32-S3 系列数据手册](https://files.seeedstudio.com/wiki/XIAO/Seeed_Studio_XIAO_ESP32-S3_Series_Datasheet-26.11.3.pdf)
+- **📄[Datasheet]** [Espressif ESP32-S3 数据手册](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf )
+- **📄[Schematic]** [XIAO ESP32-S3 原理图](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH_260226.pdf.pdf)
+- **🗃️[PCB Design Files]** 
+  - [XIAO ESP32-S3 KiCad 项目](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH&PCB_260226.zip)
+- **🗃️[PCB Design Libraries]** 
+  - [XIAO 系列 KiCad 封装库](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
+  - [XIAO 系列 KiCad 原理图符号库](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
+- **📄[引脚图]** [XIAO ESP32-S3 引脚表](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Sense_Pinout.xlsx )
 
 **机械设计**
-- **📄[2D 尺寸]** [XIAO ESP32-S3 DXF 尺寸图](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_v1.1_Dimensioning.dxf )
+- **📄[2D 尺寸]** [DXF 格式的 XIAO ESP32-S3 尺寸图](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_v1.1_Dimensioning.dxf )
 - **🗃️[3D 模型]** [XIAO ESP32-S3 3D 模型](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-3d_model.zip )
 
 **软件与工具**
@@ -907,6 +912,7 @@ XIAO ESP32-S3 系列内置电源管理芯片，可以让 XIAO ESP32-S3 通过电
 
 <!-- - **[PDF]** [Seeed Studio XIAO Step By Step Course](https://files.seeedstudio.com/wiki/Seeeduino-XIAO/res/Seeeduino-XIAO-in-Action-Minitype&Wearable-Projects-Step-by-Step.pdf) -->
 **硬件设计**
+- **📄[数据手册]** [Seeed Studio XIAO ESP32-S3 系列数据手册](https://files.seeedstudio.com/wiki/XIAO/Seeed_Studio_XIAO_ESP32-S3_Series_Datasheet-26.11.3.pdf)
 - **📄[数据手册]** [Espressif ESP32-S3 数据手册](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf )
 - **📄[原理图]** [XIAO ESP32-S3 Sense 原理图](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003753_XIAO%20ESP32S3%20Sense_V1.51_SCH_260611.pdf)
 - **📄[原理图]** [XIAO ESP32-S3 扩展板原理图](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Exp_Board_v1.2_SCH_PDF_260810.pdf)
@@ -918,8 +924,8 @@ XIAO ESP32-S3 系列内置电源管理芯片，可以让 XIAO ESP32-S3 通过电
 - **📄[引脚图]** [XIAO ESP32-S3 Sense 引脚表](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Sense_Pinout.xlsx )
 
 **机械设计**
-- **📄[2D 尺寸]** [XIAO ESP32-S3 Sense DXF 尺寸图（顶层）](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_top.dxf )
-- **📄[2D 尺寸]** [XIAO ESP32-S3 Sense DXF 尺寸图（底层）](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_bot.dxf )
+- **📄[2D 尺寸]** [DXF 格式的 XIAO ESP32-S3 Sense 尺寸图（顶层）](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_top.dxf )
+- **📄[2D 尺寸]** [DXF 格式的 XIAO ESP32-S3 Sense 尺寸图（底层）](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_bot.dxf )
 - **🗃️[3D 模型]** [XIAO ESP32-S3 Sense 3D 模型](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-sense-3d_model.zip )
 - **📄[3D 模型]** [XIAO ESP32-S3 Sense 3D 打印紫色外壳（顶盖）](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(top).stp )
 - **📄[3D 模型]** [XIAO ESP32-S3 Sense 3D 打印紫色外壳（底盖）](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO-ESP32S3-Sense-housing-design(bottom).stp )
@@ -930,6 +936,7 @@ XIAO ESP32-S3 系列内置电源管理芯片，可以让 XIAO ESP32-S3 通过电
 ### 适用于 Seeed Studio XIAO ESP32-S3 Plus
 
 **硬件设计**
+- **📄[数据手册]** [Seeed Studio XIAO ESP32-S3 系列数据手册](https://files.seeedstudio.com/wiki/XIAO/Seeed_Studio_XIAO_ESP32-S3_Series_Datasheet-26.11.3.pdf)
 - **📄[数据手册]** [Espressif ESP32-S3 数据手册](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/esp32-s3_datasheet.pdf )
 - **📄[原理图]** [XIAO ESP32-S3 Plus 原理图](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_Plus_V1.1_SCH_260115.pdf )
 - **🗃️[PCB 设计文件]** 
@@ -942,8 +949,8 @@ XIAO ESP32-S3 系列内置电源管理芯片，可以让 XIAO ESP32-S3 通过电
 - **📄[引脚图]** [XIAO ESP32-S3 Plus 引脚表](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/Seeed_Studio_XIAO_ESP32S3_Plus_Pinout.xlsx )
 
 **机械设计**
-- **📄[2D 尺寸]** [XIAO ESP32-S3 Plus DXF 尺寸图（顶层）](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/TOP.dxf )
-- **📄[2D 尺寸]** [XIAO ESP32-S3 Plus DXF 尺寸图（底层）](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/BOTTOM.dxf )
+- **📄[2D 尺寸]** [DXF 格式的 XIAO ESP32-S3 Plus 尺寸图（顶层）](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/TOP.dxf )
+- **📄[2D 尺寸]** [DXF 格式的 XIAO ESP32-S3 Plus 尺寸图（底层）](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/BOTTOM.dxf )
 - **🔗[3D 模型]** [XIAO ESP32-S3 Plus 3D 模型](https://grabcad.com/library/seeed-studio-xiao-esp32s3-plus-1/files )
 
 ### 适用于 Seeed Studio XIAO ESP32-S3 Sense Camera
@@ -970,7 +977,7 @@ XIAO ESP32-S3 系列内置电源管理芯片，可以让 XIAO ESP32-S3 通过电
 
 <div align="middle"><img width="400" src="https://mjrovai.github.io/XIAO_Big_Power_Small_Board-ebook/cover.jpg" /></div>
 
-- **[电子书]** [XIAO: Big Power, Small Board Mastering Arduino and TinyML](https://mjrovai.github.io/XIAO_Big_Power_Small_Board-ebook/)
+- **[电子书]** [XIAO：强大性能，小巧主板——精通 Arduino 与 TinyML](https://mjrovai.github.io/XIAO_Big_Power_Small_Board-ebook/)
 
 ### 其他
 

@@ -1,15 +1,15 @@
 ---
-description: Wio Terminal LoRaWan Chassis with Antenna-built-in LoRa-E5 and GNSS, EU868/US915
-title: Wio Terminal LoRaWan Chassis with Antenna-built-in LoRa-E5 and GNSS, EU868/US915
+description: "Chasis LoRaWAN para Wio Terminal que integra el módulo LoRa-E5 STM32WLE5JC (EU868/US915) y el módulo multi-GNSS Quectel L76-LB (GPS/GLONASS/BeiDou)."
+title: Chasis LoRaWan para Wio Terminal con LoRa-E5 con antena integrada y GNSS, EU868/US915
 keywords:
-  - Wio_terminal Extension_Board
+  - Wio_terminal Placa_de_expansión
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Wio_Terminal_LoRaWan_Chassis_with_Antenna-built-in_LoRa-E5_and_GNSS_EU868_US915
 last_update:
   date: 1/30/2023
   author: jianjing Huang
-createdAt: '2025-09-03'
-updatedAt: '2025-09-03'
+createdAt: '2023-01-31'
+updatedAt: '2025-07-11'
 url: https://wiki.seeedstudio.com/es/Wio_Terminal_LoRaWan_Chassis_with_Antenna-built-in_LoRa-E5_and_GNSS_EU868_US915/
 ---
 

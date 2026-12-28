@@ -13,10 +13,10 @@ aliases:
   - /ai_robotics_recomputer_robotics_j601_carrier_board_getting_started
 sku: 100060965
 last_update:
-  date: 10/22/2026
+  date: 11/30/2026
   author: haochen
 createdAt: '2026-04-24'
-updatedAt: '2026-10-22'
+updatedAt: '2026-11-30'
 url: https://wiki.seeedstudio.com/jetson/recomputer_robotics_j601/getting_started/
 ---
 
@@ -165,7 +165,7 @@ Compatible modules: [NVIDIA Jetson AGX Thor T5000](https://www.seeedstudio.com/N
     </tr>
     <tr>
       <td>JetPack</td>
-      <td>JetPack 7.1</td>
+      <td>JetPack 7.2 (L4T 39.2.0)</td>
     </tr>
   </tbody>
 </table>
@@ -198,7 +198,7 @@ For connector pinouts, wiring, interface tests, and RGB LED control, open [Hardw
 
 ## Flash JetPack
 
-This workflow installs **JetPack 7.1 (L4T 38.4.0)** to an NVMe SSD on the J601 carrier board. Choose the BSP for the installed module: **J6015 for T5000** or **J6014 for T4000**.
+This workflow installs **JetPack 7.2 (L4T 39.2.0)** to an NVMe SSD on the J601 carrier board. Choose the BSP for the installed module: **J6015 for T5000** or **J6014 for T4000**. Both configurations are also available in the [JetPack flashing guide](/flash/jetpack_to_selected_product/).
 
 :::caution
 Flashing erases data on the target NVMe SSD. Back up important data before starting, and keep power and USB connected until flashing completes.
@@ -269,7 +269,7 @@ If the expected ID is missing, check the data cable and recovery port, then repe
 
 Install and launch [Seeed Jetson DevelopTool](/jetson_developtool_installation/), then prepare the firmware:
 
-1. Open **Flash Center** and select **reComputer J601** and **JetPack 7.1 (L4T 38.4.0)**.
+1. Open **Flash Center** and select **reComputer J601** and **JetPack 7.2 (L4T 39.2.0)**.
 
 <img className="jetson-product-step-image" src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_07.jpg" alt="Jetson DevelopTool Flash Center with reComputer J601 selected" loading="lazy" />
 
@@ -322,13 +322,13 @@ Download the **module-specific** BSP package below. The archive is large; downlo
   </thead>
   <tbody>
     <tr>
-      <td>7.1 (L4T 38.4.0)</td>
+      <td>7.2 (L4T 39.2.0)</td>
       <td>AGX Thor T5000</td>
       <td>reComputer Robotics J6015</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAq5ofKK9Y1RaCzAfJ8-3J4ARhePBbGBc-mcjQ1bNAP0bY?e=CbmAN9" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQDYMOUFinK_QZYbge1V0xF-AZG0-7Ny1mrfgxAEqBWVhsc?e=upvrXo" target="_blank" rel="noopener noreferrer">Download</a>
       </td>
-      <td style={{overflowWrap: 'anywhere'}}>3f75780b43f6559bc950b6a97aa38fd6f61d4d001cce870bdfb498f64e6d18e5</td>
+      <td style={{overflowWrap: 'anywhere'}}>4c8a5832dcaf9e12220c3ffd6767142f6240a6f5427f46b1157470cd4f5d0fc1</td>
     </tr>
   </tbody>
 </table>
@@ -357,13 +357,13 @@ Download the **module-specific** BSP package below. The archive is large; downlo
   </thead>
   <tbody>
     <tr>
-      <td>7.1 (L4T 38.4.0)</td>
+      <td>7.2 (L4T 39.2.0)</td>
       <td>AGX Thor T4000</td>
       <td>reComputer Robotics J6014</td>
       <td>
-        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQBofCO4bWF9SLdbLQE1V8DgAS1tW6-UmQGEH3ULOZ7W16o?e=zdnK3s" target="_blank" rel="noopener noreferrer">Download</a>
+        <a href="https://seeedstudio88-my.sharepoint.com/:u:/g/personal/dayu_li_seeedstudio88_onmicrosoft_com/IQBcPWA50D5YQIFRs0pqO3TfARqWLTP8vojwRHqRRQ3mRFM?e=6giDHc" target="_blank" rel="noopener noreferrer">Download</a>
       </td>
-      <td style={{overflowWrap: 'anywhere'}}>c63eddfe7005a088ab439c64fb5d3bf9a52b85d62d377c6a4bf829295f7222ef</td>
+      <td style={{overflowWrap: 'anywhere'}}>c26f82d07c5e21f9907c48aebdd217fbbcfdf45f0c9902f4b648721ec39d8c38</td>
     </tr>
   </tbody>
 </table>
@@ -398,16 +398,16 @@ Click **Start Flash** in Jetson DevelopTool and wait for the interface to report
 </TabItem>
 <TabItem value="command-line" label="Command-Line Flashing">
 
-Extract the archive on the Ubuntu host, then run the command for your installed module. Replace `YYYY-MM-DD` with the date in the downloaded archive's filename.
+Extract the archive on the Ubuntu host, then run the command for your installed module.
 
 <Tabs groupId="j601-thor-module">
 <TabItem value="t5000" label="AGX Thor T5000 (J6015)" default>
 
 ```bash
 cd <path-to-image>
-sudo tar xpf mfi_recomputer-thor-carrier-j6015-7.1-38.4.0-YYYY-MM-DD.tar.gz
+sudo tar xpf mfi_recomputer-thor-carrier-j6015-7.2.0-39.2.0-2026-11-20.tar.gz
 cd mfi_recomputer-thor-carrier-j6015
-sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --showlogs --external-device nvme0n1p1 -c tools/kernel_flash/flash_l4t_t264_nvme.xml -S 80GiB --network usb0 recomputer-thor-carrier-j6015 external
+sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --network usb0 recomputer-thor-carrier-j6015 external
 ```
 
 </TabItem>
@@ -415,9 +415,9 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --showlogs --external
 
 ```bash
 cd <path-to-image>
-sudo tar xpf mfi_recomputer-thor-carrier-j6014-7.1-38.4.0-YYYY-MM-DD.tar.gz
+sudo tar xpf mfi_recomputer-thor-carrier-j6014-7.2.0-39.2.0-2026-11-20.tar.gz
 cd mfi_recomputer-thor-carrier-j6014
-sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --showlogs --external-device nvme0n1p1 -c tools/kernel_flash/flash_l4t_t264_nvme.xml -S 80GiB --network usb0 recomputer-thor-carrier-j6014 external
+sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --network usb0 recomputer-thor-carrier-j6014 external
 ```
 
 </TabItem>
@@ -487,7 +487,7 @@ Start with a camera-and-LiDAR perception example for reComputer Robotics J601.
   <a className="jetson-product-button jetson-product-button--secondary" href="https://youtu.be/gFFaiGvRdtg" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
 </div>
 
-The repository documents validation on **JetPack 7.2 / L4T R39.2, CUDA 13.2, and TensorRT 10.16.2**. Follow its environment and deployment instructions; this page's **JetPack 7.1** flash package is a separate software baseline. Build TensorRT engines on the target device for the installed software versions.
+The repository documents validation on **JetPack 7.2 / L4T R39.2, CUDA 13.2, and TensorRT 10.16.2**. Follow its environment and deployment instructions, and build TensorRT engines on the target device for the installed software versions.
 
 The demo uses recorded nuScenes data and geometric camera/LiDAR fusion. Its local map uses dataset-provided poses; segmentation accuracy on nuScenes has not been evaluated. See the repository for validation conditions and dataset/model licenses.
 

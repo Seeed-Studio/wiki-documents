@@ -2,7 +2,7 @@
 description: Desplegar modelo de IA con Scailable en dispositivos NVIDIA Jetson
 title: Primeros pasos con Scailable
 tags:
-  - AI model deploy
+  - Despliegue de modelos de IA
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Scailable-Jetson-Getting-Started
 last_update:

@@ -15,11 +15,11 @@ slug: /recamera_pro_media_dev
 sku: 10003420
 sidebar_position: 5
 last_update:
-  date: 09/21/2026
-  author: MOSS
+  date: '2026-12-22'
+  author: yylin
 url: https://wiki.seeedstudio.com/recamera_pro_media_dev/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # Camera, Audio, and Inference Development
@@ -96,7 +96,7 @@ Volume control and device listing (`aplay -l`, `amixer`) are described in [Play 
 - Link against a board-compatible RKNN Runtime and use the runtime already installed on the device — your application should not replace it
 - A successful model conversion does not guarantee correct inference: compare RKNN numerical output against the source ONNX model, and keep preprocessing explicit
 
-Model conversion from ONNX (including FP16 and INT8 quantization with calibration images) is covered in [Develop with AI Coding Agents](/recamera_pro_development_cpp_skill/) and the model deployment section of this wiki.
+Model conversion from ONNX (including FP16 and INT8 quantization with calibration images) is covered in [Use the Skill (Python SDK)](/recamera_pro_python_sdk_skill/) and the model deployment section of this wiki.
 
 ## RTSP Video Output
 

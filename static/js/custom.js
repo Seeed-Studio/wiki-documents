@@ -1,10 +1,10 @@
 function initCustomScripts() {
   const announcementTranslations = {
-    en: `Collaborate with Seeed - <a target="_blank" href="https://www.seeedstudio.com/blog/affiliate-program/">Creator</a>, <a target="_blank" href="https://www.seeedstudio.com/ranger-program/">Ranger</a>, or <a target="_blank" href="https://wiki.seeedstudio.com/contributors/">Contributor</a>, there is always a role ideal for you!`,
-    cn: `与 Seeed 合作 - <a target="_blank" href="https://www.seeedstudio.com/blog/affiliate-program/">创作者</a>、<a target="_blank" href="https://www.seeedstudio.com/ranger-program/">社区大使</a>， <a target="_blank" href="https://wiki.seeedstudio.com/contributors/">贡献者</a>，总有一个角色适合你！`,
-    ja: `Seeed と協力しましょう - <a target="_blank" href="https://www.seeedstudio.com/blog/affiliate-program/">クリエイター</a>、<a target="_blank" href="https://www.seeedstudio.com/ranger-program/">コミュニティアンバサダー</a>、または <a target="_blank" href="https://wiki.seeedstudio.com/contributors/">コントリビューター</a>、あなたにぴったりの役割がきっと見つかります！`,
-    es: `Colabora con Seeed - <a target="_blank" href="https://www.seeedstudio.com/blog/affiliate-program/">Creadores</a>, <a target="_blank" href="https://www.seeedstudio.com/ranger-program/">Embajador/a de la comunidad</a> o <a target="_blank" href="https://wiki.seeedstudio.com/contributors/">Colaboradores</a>, siempre hay un rol ideal para ti.`,
-    'pt-br': `Colabore com a Seeed - <a target="_blank" href="https://www.seeedstudio.com/blog/affiliate-program/">Criadores</a>, <a target="_blank" href="https://www.seeedstudio.com/ranger-program/">Ranger</a> ou <a target="_blank" href="https://wiki.seeedstudio.com/contributors/">Contribuidor</a>, sempre existe uma função ideal para você!`,
+    en: `Collaborate with Seeed - <a target="_blank" href="https://www.seeedstudio.com/blog/affiliate-program/">Creator</a> or <a target="_blank" href="https://wiki.seeedstudio.com/contributors/">Contributor</a>, there is always a role ideal for you!`,
+    cn: `与 Seeed 合作 - <a target="_blank" href="https://www.seeedstudio.com/blog/affiliate-program/">创作者</a>或<a target="_blank" href="https://wiki.seeedstudio.com/contributors/">贡献者</a>，总有一个角色适合你！`,
+    ja: `Seeed と協力しましょう - <a target="_blank" href="https://www.seeedstudio.com/blog/affiliate-program/">クリエイター</a>または<a target="_blank" href="https://wiki.seeedstudio.com/contributors/">コントリビューター</a>、あなたにぴったりの役割がきっと見つかります！`,
+    es: `Colabora con Seeed - <a target="_blank" href="https://www.seeedstudio.com/blog/affiliate-program/">Creadores</a> o <a target="_blank" href="https://wiki.seeedstudio.com/contributors/">Colaboradores</a>, siempre hay un rol ideal para ti.`,
+    'pt-br': `Colabore com a Seeed - <a target="_blank" href="https://www.seeedstudio.com/blog/affiliate-program/">Criadores</a> ou <a target="_blank" href="https://wiki.seeedstudio.com/contributors/">Contribuidores</a>, sempre existe um papel ideal para você!`,
   };
   const LOCALE_PREFIXES = ['/cn', '/ja', '/es', '/pt-br'];
 

@@ -2,7 +2,7 @@
 description: Desplegar modelo de IA con CVEDIA-RT en dispositivos NVIDIA Jetson
 title: Comenzando con CVEDIA-RT
 tags:
-  - AI model deploy
+  - Despliegue de modelos de IA
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /CVEDIA-Jetson-Getting-Started
 sku: 110110144,110110146,110110184,110110185,110110186,110110187

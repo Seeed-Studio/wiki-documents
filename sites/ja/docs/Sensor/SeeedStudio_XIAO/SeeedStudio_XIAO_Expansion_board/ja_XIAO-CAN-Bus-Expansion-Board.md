@@ -1,16 +1,16 @@
 ---
-description: XIAO CAN Bus拡張ボードの使用開始
-title: XIAO CAN Bus拡張ボード
+description: "MCP2515 SPI CANコントローラーとSN65HVD230トランシーバーを使用し、自動車および産業用途のCAN 2.0B通信に対応するXIAO CANバス拡張ボード。"
+title: XIAO CANバス拡張ボード
 keywords:
   - Grove
-  - can bus
+  - CANバス
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /xiao-can-bus-expansion
 sku: 105100001
 last_update:
   date: 6/6/2023
   author: Stephen Lo
-createdAt: '2025-05-27'
+createdAt: '2023-06-06'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/xiao-can-bus-expansion/
 ---

@@ -14,6 +14,7 @@ createdAt: '2026-09-24'
 url: https://wiki.seeedstudio.com/cn/sensecraft_robotics/
 updatedAt: '2026-09-24'
 ---
+import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 ## 1. 软件介绍
 
@@ -56,9 +57,9 @@ SenseCraft™ Robotics 是面向真实机械臂任务的训练与运行平台，
 
 | 款式 | 设备组合（主臂 + 从臂） | 购买链接 | 专用指南 |
 |---|---|---|---|
-| 01 | SO-ARM101 + SO-ARM101 | [立即购买](https://detail.tmall.com/item.htm?id=877820346195&utm_source=sensecraft_wiki&utm_medium=socil) | [SO-ARM101 指南](/cn/sensecraft_robotics_so_arm101/) |
-| 02 | reBot Arm 102 + B601 DM | [立即购买](https://detail.tmall.com/item.htm?id=1042412233386&mi_id=0000Tzgf56Ahe5TEREo2RwCfxjt6ShkRlY9Js5w8wxbwScA&skuId=6073790464610&spm=a21xtw.29978518.0.0&xxc=shop&utm_source=sensecraft_wiki&utm_medium=socil) | [DM 指南](/cn/sensecraft_robotics_rebot_arm_102_b601_dm/) |
-| 03 | reBot Arm 102 + B601 RS | [立即购买](https://detail.tmall.com/item.htm?id=1042412233386&mi_id=0000Tzgf56Ahe5TEREo2RwCfxjt6ShkRlY9Js5w8wxbwScA&skuId=6279331210830&spm=a21xtw.29978518.0.0&xxc=shop&utm_source=sensecraft_wiki&utm_medium=socil) | [RS 指南](/cn/sensecraft_robotics_rebot_arm_102_b601_rs/) |
+| 01 | SO-ARM101 + SO-ARM101 | <ArmPurchaseButtons compact product="SO-ARM101" tmallUrl="https://detail.tmall.com/item.htm?id=877820346195&amp;utm_source=sensecraft_wiki&amp;utm_medium=socil" /> | [SO-ARM101 指南](/cn/sensecraft_robotics_so_arm101/) |
+| 02 | reBot Arm 102 + B601 DM | <ArmPurchaseButtons compact product="B601-DM" tmallUrl="https://detail.tmall.com/item.htm?id=1042412233386&amp;mi_id=0000Tzgf56Ahe5TEREo2RwCfxjt6ShkRlY9Js5w8wxbwScA&amp;skuId=6073790464610&amp;spm=a21xtw.29978518.0.0&amp;xxc=shop&amp;utm_source=sensecraft_wiki&amp;utm_medium=socil" /> | [DM 指南](/cn/sensecraft_robotics_rebot_arm_102_b601_dm/) |
+| 03 | reBot Arm 102 + B601 RS | <ArmPurchaseButtons compact product="B601-RS" tmallUrl="https://detail.tmall.com/item.htm?id=1042412233386&amp;mi_id=0000Tzgf56Ahe5TEREo2RwCfxjt6ShkRlY9Js5w8wxbwScA&amp;skuId=6279331210830&amp;spm=a21xtw.29978518.0.0&amp;xxc=shop&amp;utm_source=sensecraft_wiki&amp;utm_medium=socil" /> | [RS 指南](/cn/sensecraft_robotics_rebot_arm_102_b601_rs/) |
 
 
 > 本文介绍三种设备组合的通用软件流程。机械臂安装、接线和电源要求请参考对应的专用指南。

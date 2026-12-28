@@ -1,22 +1,22 @@
 ---
-description: reCamera Pro で録画ファイルを検索・プレビュー・ダウンロードし、デバイスのストレージ容量と上書きポリシーを管理します。
-title: 録画ファイルの検索とストレージ管理
+description: reCamera Pro で録画ファイルを検索、プレビュー、ダウンロードし、デバイスのストレージ容量と上書きポリシーを管理します。
+title: 録画ファイルとストレージの確認
 keywords:
   - reCamera
   - reCamera Pro
-  - storage
-  - recording
-  - file preview
+  - ストレージ
+  - 録画
+  - ファイルプレビュー
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_storage
 sku: 10003420
 sidebar_position: 7
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/ja/recamera_pro_storage/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 録画ファイルの検索とストレージ管理

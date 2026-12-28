@@ -2,7 +2,7 @@
 description: Desplegar modelo de IA con Cochl.Sense en dispositivos NVIDIA Jetson
 title: Primeros pasos con Cochl.Sense
 tags:
-  - AI model deploy
+  - Despliegue de modelos de IA
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Cochl.Sense-Jetson-Getting-Started
 last_update:

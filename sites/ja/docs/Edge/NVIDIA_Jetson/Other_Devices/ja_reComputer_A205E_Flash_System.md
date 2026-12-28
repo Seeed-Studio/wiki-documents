@@ -2,7 +2,7 @@
 description: A205E Mini PC に Jetpack をフラッシュする
 title: A205E Mini PC
 tags:
-  - Mini PC Jetpack Flash
+  - Mini PCへのJetPackの書き込み
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_A205E_Flash_System
 sku: 114110048

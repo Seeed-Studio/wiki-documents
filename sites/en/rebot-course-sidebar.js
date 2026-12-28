@@ -239,6 +239,11 @@ const sidebars = {
               "type": "doc",
               "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_EVO1",
               "label": "Evo-1 — Lightweight VLA"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_NAT_VLA",
+              "label": "NAT VLA — Streaming Action Tokens"
             }
           ]
         },
@@ -287,6 +292,41 @@ const sidebars = {
               "type": "doc",
               "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_WALL_OSS",
               "label": "WALL-OSS — Embodied Reasoning & Robot Control"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_LINGBOT_VLA2",
+              "label": "LingBot-VLA 2.0 — Cross-Embodiment Actions & Future Perception"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_DM05",
+              "label": "DM0.5 — Historical Context & Trajectory Alignment"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_G05",
+              "label": "G0.5 — Reasoning and Action in One Sequence"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_FINEART_VLA",
+              "label": "FineART-VLA — Subtask-Guided Bimanual Actions"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_MOLMOACT2",
+              "label": "MolmoAct2 — Layer-Wise Context for Continuous Control"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_X_VLA",
+              "label": "X-VLA — Soft Prompts for Cross-Embodiment Learning"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_WALL_OSS_05",
+              "label": "WALL-OSS-0.5 — Gradient-Bridged Action Learning"
             }
           ]
         },
@@ -301,6 +341,46 @@ const sidebars = {
               "type": "doc",
               "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_VLA_JEPA",
               "label": "VLA-JEPA — Video Supervision & Latent World Models"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_LINGBOT_VA",
+              "label": "LingBot-VA — Causal World Modeling & Robot Control"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_GR00T_2",
+              "label": "GR00T 2 — Joint World-Action Modeling"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_LAWAM",
+              "label": "LaWAM — Predicting Scene Changes Before Generating Robot Actions"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_FASTWAM",
+              "label": "Fast-WAM — Video Co-Training and Direct Action Inference"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_LONG_WAM",
+              "label": "Long-WAM — History, Future Prediction and Control"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_FLUX3",
+              "label": "FLUX 3 Action — Joint Prediction and Efficient Execution"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_COSMOS3",
+              "label": "Cosmos 3 — Omnimodal World-Action Policies"
+            },
+            {
+              "type": "doc",
+              "id": "Robotics/Robot_Kits/reBot_Arm/Courses/Paper_Reading/Paper_Reading_PRAXIS_1",
+              "label": "Praxis-1 — From Video Pretraining to Robot Control"
             }
           ]
         },
@@ -362,10 +442,16 @@ const sidebars = {
       collapsible: false,
       items: [
         { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Grasping_Demo`, label: 'reBot-RS with Visual Grasping' },
+        { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Python_Visual_Grasping` },
+        { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Camera_Follow`, label: 'reBot-RS Wrist Following' },
+        { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Bimanual`, label: 'reBot-RS Bimanual Collaboration' },
         { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_ROS2_Integration`, label: 'reBot-RS with ROS2' },
         { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_isaacsim`, label: 'reBot-RS with Isaac Sim' },
         { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Web_Simulator_Developer_Guide`, label: 'reBot-RS Web Control System: Real Robot & MuJoCo' },
         { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Agent`, label: 'reBot-RS with Agent Claw' },
+        { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Ping_Pong` },
+        { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_Parameter_Identification`, label: 'reBot-RS Parameter Identification & Dynamics Control' },
+        { type: 'doc', id: `${RS}/reBot_Arm_B601_RS_PolicyIK`, label: 'reBot-RS Inverse Kinematics with PolicyIK' },
       ],
     },
   ],
@@ -414,8 +500,13 @@ const sidebars = {
       items: [
         { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_Grasping_Demo`, label: 'reBot-DM Visual Grasp' },
         { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_ROS2_Integration`, label: 'reBot-DM with ROS2' },
+        { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_Bimanual`, label: 'reBot-DM Bimanual Collaboration' },
         { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_isaacsim`, label: 'reBot-DM with Isaac Sim' },
         { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_Web_Simulator_Developer_Guide`, label: 'reBot-DM Web Control System: Real Robot & MuJoCo' },
+        { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_Holoscan_Gravity_Compensation` },
+        { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_Parameter_Identification`, label: 'reBot-DM Parameter Identification & Dynamics Control' },
+        { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_PolicyIK`, label: 'reBot-DM Inverse Kinematics with PolicyIK' },
+        { type: 'doc', id: `${DM}/reBot_Arm_B601_DM_Ping_Pong` },
       ],
     },
   ],

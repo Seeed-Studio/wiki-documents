@@ -1,5 +1,5 @@
 ---
-description: This page is the navigation page for the XIAO 7.5" epaper panel.
+description: "XIAO 7.5-inch 800x480 monochrome ePaper smart panel powered by XIAO ESP32-C3 with enclosed frame and battery for Home Assistant, ESPHome, TRMNL, and Arduino."
 title: Getting Started with XIAO 7.5" ePaper Panel
 image: https://files.seeedstudio.com/wiki/xiao_075inch_epaper_panel/100.webp
 slug: /xiao_075inch_epaper_panel

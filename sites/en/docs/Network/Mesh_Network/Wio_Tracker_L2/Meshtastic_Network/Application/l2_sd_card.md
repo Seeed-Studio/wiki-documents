@@ -1,6 +1,6 @@
 ---
 description: SD Card Tutorial for Wio Tracker L2 Series. Including formatting, map generating and map installation
-title: SD Card Usage
+title: Use SD Card for Map
 keywords:
   - Meshtastic
   - Wio Tracker L2
@@ -13,7 +13,7 @@ last_update:
   date: 3/13/2026
   author: Michelle Huang
 createdAt: '2025-06-17'
-updatedAt: '2026-09-07'
+updatedAt: '2026-11-12'
 url: https://wiki.seeedstudio.com/l2_sd_card/
 ---
 

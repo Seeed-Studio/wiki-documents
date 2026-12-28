@@ -195,7 +195,7 @@ const cmpVersions = (a, b) => {
           )}
         </Row>
 
-        <Row align="top" style={downloadRowStyle}>
+        {obj.filename && <Row align="top" style={downloadRowStyle}>
           <Col xs={24} sm={3}><p style={{ fontWeight: 'bold', margin: 0 }}>{texts.file}</p></Col>
           <Col xs={24} sm={21} style={metadataStackStyle}>
             <div style={metadataLineStyle}><Tag color="blue">{texts.latest}</Tag><span>{obj.filename}</span></div>
@@ -203,7 +203,7 @@ const cmpVersions = (a, b) => {
               <div style={metadataLineStyle}><Tag color="green">{texts.stable}</Tag><span>{stableFilename}</span></div>
             )}
           </Col>
-        </Row>
+        </Row>}
 
         <Row align="top">
           <Col xs={24} sm={3}><p style={{ fontWeight: 'bold', margin: 0 }}>{texts.sha256}</p></Col>

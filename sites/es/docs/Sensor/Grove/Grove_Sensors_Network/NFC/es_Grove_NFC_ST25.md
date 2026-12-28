@@ -152,7 +152,7 @@ El Grove - NFC (ST25DV64) no viene con una antena NFC. Por lo tanto, necesitará
 
 #### Software
 
-- **Paso 1.** Descarga la [Librería Arduino ST25DV](https://github.com/limengdu/ST25DV) desde Github.
+- **Paso 1.** Descarga la [Librería Arduino ST25DV](https://github.com/stm32duino/ST25DV) desde Github.
 
 - **Paso 2.** Consulta [Cómo instalar librería](https://wiki.seeedstudio.com/es/How_to_install_Arduino_Library) para instalar la librería para Arduino.
 

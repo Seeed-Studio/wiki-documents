@@ -1,6 +1,6 @@
 ---
-description: Seeed Studio IoT Button の使用開始
-title: Seeed Studio IoT Button の使用開始
+description: "ESP32-C6を搭載したSeeed Studio IoT Buttonは、Wi-Fi（ESPHome）とZigbee 3.0によるトリガー、RGBステータスLED、Home Assistant向けのバッテリー駆動に対応しています。"
+title: Seeed Studio IoT Button 入門ガイド
 keywords:
   - IoT Button
   - ESP32-C6
@@ -10,7 +10,7 @@ sku: 113110044
 last_update:
   date: 04/08/2025
   author: Citric
-createdAt: '2025-05-27'
+createdAt: '2025-04-08'
 updatedAt: '2026-01-19'
 url: https://wiki.seeedstudio.com/ja/getting_started_with_seeed_iot_button/
 ---

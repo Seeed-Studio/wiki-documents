@@ -1,14 +1,14 @@
 ---
-description: O reTerminal E1004 é um display ePaper colorido completo de 13,3 polegadas, open-source, alimentado por ESP32-S3, com tecnologia E Ink® Spectra™ 6 e suporte ao SenseCraft Seeedash.
-title: Introdução ao reTerminal E1004
+description: O reTerminal E1004 é uma tela ePaper colorida de código aberto de 13,3 polegadas, equipada com ESP32-S3, tecnologia E Ink® Spectra™ 6 e suporte ao SenseCraft Seeedash.
+title: Primeiros passos com o reTerminal E1004
 sidebar_position: 5
 keywords:
   - reTerminal E1004
-  - Display ePaper
+  - Tela ePaper
   - ESP32-S3
   - SenseCraft Seeedash
   - E Ink Spectra 6
-  - Dashboard para Casa Inteligente
+  - Painel de casa inteligente
 image: https://files.seeedstudio.com/wiki/reterminal_e10xx/img/e1004/mainpic2.jpeg
 slug: /getting_started_with_reterminal_e1004
 sku: 100064156
@@ -16,13 +16,13 @@ last_update:
   date: 09/10/2026
   author: Luki
 createdAt: '2026-01-29'
-updatedAt: '2026-09-11'
+updatedAt: '2026-09-10'
 url: https://wiki.seeedstudio.com/pt-br/getting_started_with_reterminal_e1004/
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Introdução ao reTerminal E1004
+# Primeiros passos com o reTerminal E1004
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/e1004/mainpic2.jpeg" style={{width:800, height:'auto'}}/></div>
 
@@ -32,26 +32,26 @@ import TabItem from '@theme/TabItem';
     </a>
 </div>
 
-:::tip Teste demos sem configurar um ambiente de desenvolvimento
-Se você quiser visualizar rapidamente os resultados de projetos ou testar o firmware demo básico antes de configurar um ambiente de desenvolvimento, abra o **[reTerminal E-Series Firmware Hub](https://seeed-projects.github.io/OSHW-reTerminal-Series-E-D/)**. Você pode escolher um dispositivo compatível da linha reTerminal E e gravar o firmware de demonstração diretamente a partir de um navegador.
+:::tip Experimente demonstrações sem configurar um ambiente de desenvolvimento
+Se quiser visualizar rapidamente os resultados dos projetos ou experimentar o firmware básico de demonstração antes de configurar um ambiente de desenvolvimento, acesse o **[reTerminal E-Series Firmware Hub](https://seeed-projects.github.io/OSHW-reTerminal-Series-E-D/)**. Você pode escolher um dispositivo compatível da série reTerminal E e gravar o firmware de demonstração diretamente pelo navegador.
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://seeed-projects.github.io/OSHW-reTerminal-Series-E-D/" target="_blank">
-            <strong><span><font color={'FFFFFF'} size={"4"}> Gravador de Firmware 🖱️</font></span></strong>
+            <strong><span><font color={'FFFFFF'} size={"4"}> Gravador de firmware 🖱️</font></span></strong>
     </a>
 </div><br />
 :::
 
 ## Introdução
 
-O reTerminal E1004 é um display ePaper colorido completo de 13,3 polegadas, open-source, com até 6 meses de duração de bateria. Alimentado por ESP32-S3, ele oferece suporte nativo à nossa plataforma de UI sem código SenseCraft Seeedash para criação de dashboards sem esforço, além de suportar Home Assistant via [ESPHome](/pt-br/reterminal_e10xx_with_esphome), Arduino e ESP-IDF para desenvolvimento adicional. Com o display ePaper colorido completo E Ink® Spectra™ 6, é perfeito para porta-retratos digitais e visualização de dashboards coloridos. É necessário ESPHome **2026.7.0 ou posterior** para o driver de display do E1004.
+O reTerminal E1004 é uma tela ePaper colorida de código aberto de 13,3 polegadas com autonomia de bateria de até 6 meses. Equipado com ESP32-S3, ele oferece suporte nativo à nossa plataforma de interface sem código SenseCraft Seeedash para criar painéis com facilidade, além de ser compatível com Home Assistant via [ESPHome](/pt-br/reterminal_e10xx_with_esphome), Arduino e ESP-IDF para desenvolvimento adicional. Com a tela ePaper colorida E Ink® Spectra™ 6, é ideal para porta-retratos digitais e visualização de painéis coloridos. O driver da tela E1004 requer o ESPHome **2026.7.0 ou posterior**.
 
 ### Recursos
 
-- Display ePaper colorido E Ink® Spectra™ 6 de alta resolução, bonito e pronto para uso
-- Design e implantação de UI sem código com SenseCraft Seeedash
+- Tela ePaper colorida E Ink® Spectra™ 6 de alta resolução, bonita e pronta para uso
+- Criação e implantação de interfaces sem código com o SenseCraft Seeedash
 - Apresentações de imagens com sincronização de dados em tempo real e bateria que dura meses
-- Adapta-se às necessidades de decoração e exibição em diferentes cenários
+- Adaptação às necessidades de decoração e exibição em diferentes cenários
 
 ## Especificações
 
@@ -62,28 +62,28 @@ O reTerminal E1004 é um display ePaper colorido completo de 13,3 polegadas, ope
 			<th align="center">Descrição</th>
 		</tr>
 		<tr>
-			<td align="center"><strong>Nome do Produto</strong></td>
+			<td align="center"><strong>Nome do produto</strong></td>
 			<td align="center">reTerminal E1004</td>
 		</tr>
 		<tr>
 			<td align="center"><strong>Processador</strong></td>
-			<td align="center">ESP32-S3 com 8MB PSRAM</td>
+			<td align="center">ESP32-S3 com 8 MB de PSRAM</td>
 		</tr>
 		<tr>
 			<td align="center"><strong>Armazenamento</strong></td>
-			<td align="center">Flash de 32MB, suporta cartão Micro SD (até 32GB, 16GB incluído)</td>
+			<td align="center">32 MB de memória flash, suporte a cartão Micro SD (até 32 GB, cartão de 16 GB incluído)</td>
 		</tr>
 		<tr>
-			<td align="center"><strong>Display</strong></td>
-			<td align="center">13,3" Spectra™ 6 ePaper colorido completo</td>
+			<td align="center"><strong>Tela</strong></td>
+			<td align="center">ePaper colorida Spectra™ 6 de 13,3"</td>
 		</tr>
 		<tr>
 			<td align="center"><strong>Resolução</strong></td>
 			<td align="center">1200 x 1600 pixels</td>
 		</tr>
 		<tr>
-			<td align="center"><strong>Conectividade sem Fio</strong></td>
-			<td align="center">Wi-Fi 2,4GHz 802.11 b/g/n, Bluetooth 5.0</td>
+			<td align="center"><strong>Conectividade sem fio</strong></td>
+			<td align="center">Wi-Fi 2,4 GHz 802.11 b/g/n, Bluetooth 5.0</td>
 		</tr>
 		<tr>
 			<td align="center"><strong>Sensores</strong></td>
@@ -98,11 +98,11 @@ O reTerminal E1004 é um display ePaper colorido completo de 13,3 polegadas, ope
 			<td align="center">5000mAh</td>
 		</tr>
 		<tr>
-			<td align="center"><strong>Entrada de Energia</strong></td>
+			<td align="center"><strong>Entrada de alimentação</strong></td>
 			<td align="center">USB-C 5V / 1A</td>
 		</tr>
 		<tr>
-			<td align="center"><strong>Temperatura de Operação</strong></td>
+			<td align="center"><strong>Temperatura de operação</strong></td>
 			<td align="center">0-40°C</td>
 		</tr>
 		<tr>
@@ -114,80 +114,80 @@ O reTerminal E1004 é um display ePaper colorido completo de 13,3 polegadas, ope
 
 ## Aplicações
 
-- **Porta-retratos eletrônico de baixo consumo:** Exiba fotos de família ou arte em alta resolução com qualidade semelhante a papel, sem se preocupar com recarga diária.
-- **Quadro de Informações da Família:** Acompanhe calendários, notificações, clima e notícias em um formato elegante e sempre ligado.
-- **Dashboard de Automação Residencial:** Visualize dados em tempo real da casa inteligente (temperatura, umidade, qualidade do ar) via Home Assistant.
-- **Display para Escritório Inteligente:** Mostre agendas de salas de reunião, disponibilidade ou orientações de direção.
-- **Sinalização para Varejo e Espaços Públicos:** Menus, horários ou indicadores de ocupação com eficiência energética.
-- **Educação e Prototipagem:** Uma plataforma ideal para aprender IoT, sistemas embarcados e design de UI.
+- **Porta-retratos eletrônico de baixo consumo:** Exiba fotos de família ou obras de arte em alta resolução com qualidade semelhante à do papel, sem se preocupar com recargas diárias.
+- **Quadro de informações da família:** Acompanhe calendários, notificações, previsão do tempo e notícias em um formato elegante e sempre ativo.
+- **Painel de automação residencial:** Visualize dados da casa inteligente em tempo real (temperatura, umidade e qualidade do ar) por meio do Home Assistant.
+- **Tela inteligente para escritório:** Exiba horários de salas de reunião, disponibilidade ou orientações de direção.
+- **Sinalização para varejo e espaços públicos:** Cardápios, horários ou indicadores de ocupação com baixo consumo de energia.
+- **Educação e prototipagem:** Uma plataforma ideal para aprender sobre IoT, sistemas embarcados e design de interfaces.
 
-## Visão Geral de Hardware
+## Visão geral do hardware
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/209.png" style={{width:1000, height:'auto'}}/></div>
 
-1. **Display ePaper:** Área de display ePaper colorido completo E Ink® Spectra™ 6 de 13,3". 
-2. **Botões de Toque:** Botões capacitivos de toque na moldura frontal para atualização de tela e navegação de páginas (anterior / próxima).
-3. **Botões de Página Acima / Abaixo / Atualizar:** Botões físicos na parte traseira para virar páginas e atualizar manualmente o display ePaper.
-4. **LED Vermelho de Carga:** Indica o status de carregamento da bateria.
-5. **Porta USB-C de Dados e Carga:** Para carregar o dispositivo e transmissão de dados.
-6. **Interruptor de Energia:** Para ligar ou desligar a alimentação do dispositivo.
-7. **LED Verde de Status:** Indica o status operacional ou de sistema atual.
-8. **Botão de Reset:** Para reiniciar o dispositivo.
-9. **Botão de Boot:** Usado para entrar no modo de boot / download de firmware.
-10. **Porta de Expansão:** Conector de 2 × 4 pinos fornecendo conexões VDD, GND, UART, I2C, GPIO e ADC para sensores, módulos ou periféricos externos.
-11. **Inserções para Montagem do Suporte:** Inserções rosqueadas na parte traseira para fixar o dispositivo em seu suporte.
+1. **Tela ePaper:** Área de exibição ePaper colorida E Ink® Spectra™ 6 de 13,3".
+2. **Botões de toque:** Botões capacitivos na moldura frontal para atualizar a tela e navegar entre páginas (anterior / próxima).
+3. **Botões de página anterior / próxima / atualização:** Botões físicos na parte traseira para mudar de página e atualizar manualmente a tela ePaper.
+4. **LED vermelho de carregamento:** Indica o status de carregamento da bateria.
+5. **Porta USB-C para dados e carregamento:** Para carregar o dispositivo e transmitir dados.
+6. **Interruptor de alimentação:** Para ligar ou desligar o dispositivo.
+7. **LED verde de status:** Indica o status operacional ou do sistema.
+8. **Botão de reinicialização:** Para reiniciar o dispositivo.
+9. **Botão de inicialização:** Usado para entrar no modo de inicialização / download de firmware.
+10. **Porta de expansão:** Conector de 2 × 4 pinos que fornece conexões VDD, GND, UART, I2C, GPIO e ADC para sensores, módulos ou periféricos externos.
+11. **Insertos de montagem do suporte:** Insertos roscados na parte traseira para fixar o dispositivo ao suporte.
 
-## Primeiros Passos
+## Primeiros passos
 
-O reTerminal E1004 vem pré-carregado com firmware que oferece suporte ao **SenseCraft Seeedash**, uma plataforma sem código que permite projetar e implantar dashboards personalizados com facilidade.
+O reTerminal E1004 vem com firmware pré-instalado compatível com o **SenseCraft Seeedash**, uma plataforma sem código que permite criar e implantar painéis personalizados com facilidade.
 
 ### Preparação
 
-**Passo 1.** Desembale seu reTerminal E1004 e verifique se todos os componentes estão incluídos:
+**Etapa 1.** Retire o reTerminal E1004 da embalagem e verifique se todos os componentes estão incluídos:
 
 - Dispositivo reTerminal E1004
 - Cabo USB-C
 - Guia de início rápido
 - Chave de fenda
 - Parafusos
-- Suporte metálico (suporta orientação tanto em retrato quanto em paisagem)
+- Suporte metálico (compatível com as orientações retrato e paisagem)
 
-**Passo 2.** (Opcional) Prenda o suporte metálico para posicionar o dispositivo na orientação retrato ou paisagem:
+**Etapa 2.** (Opcional) Fixe o suporte metálico para posicionar o dispositivo na orientação retrato ou paisagem:
 
-Localize o suporte metálico incluído no pacote. O suporte utiliza as inserções rosqueadas na parte traseira do reTerminal E1004 — você pode montá-lo verticalmente para orientação retrato ou girá-lo 90° e montar no outro conjunto de inserções para orientação paisagem. Use a chave de fenda e os parafusos incluídos para fixar o suporte. Depois de preso, coloque o reTerminal E1004 em uma superfície plana; o suporte irá sustentá-lo na orientação escolhida.
+Localize o suporte metálico incluído na embalagem. O suporte utiliza os insertos roscados na parte traseira do reTerminal E1004 — você pode montá-lo verticalmente para a orientação retrato ou girá-lo 90° e montá-lo no outro conjunto de insertos para a orientação paisagem. Use a chave de fenda e os parafusos incluídos para fixar o suporte. Depois de fixá-lo, coloque o reTerminal E1004 em uma superfície plana; o suporte manterá o dispositivo na orientação escolhida.
 
 <div class="table-center">
 <iframe width="600" height="380" src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/213.mp4?autoplay=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
 </div>
 
-**Passo 3.** (Opcional) Substitua ou remova o cartão microSD.
+**Etapa 3.** (Opcional) Substitua ou remova o cartão microSD.
 
-O reTerminal E1004 vem com um cartão microSD de 16GB pré-instalado, portanto, na maioria dos casos você não precisa inserir um por conta própria. Se quiser trocá-lo por um cartão diferente ou remover o cartão, consulte o vídeo abaixo para orientação.
+O reTerminal E1004 vem com um cartão microSD de 16 GB pré-instalado, portanto, na maioria dos casos, você não precisa inserir um cartão. Se quiser substituí-lo por outro ou removê-lo, consulte o vídeo abaixo para obter orientações.
 
 <div class="table-center">
 <iframe width="600" height="380" src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/214.mp4?autoplay=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
 </div>
 
 :::note
-O display ePaper da linha reTerminal E suporta apenas cartões MicroSD de até 32GB no formato Fat32.  
-O cartão SD de 32GB vem formatado como exFAT por padrão. Após formatá-lo para FAT32, ele pode ser montado com sucesso e usado para armazenar imagens.
+A tela ePaper da série reTerminal E é compatível apenas com cartões MicroSD de até 32 GB no formato FAT32.  
+O cartão SD de 32 GB é formatado como exFAT por padrão. Após a formatação em FAT32, ele pode ser montado e usado para armazenar imagens.
 :::
 
-**Passo 4.** (Opcional) Instale drivers USB, se necessário:
+**Etapa 4.** (Opcional) Instale os drivers USB, se necessário:
 
-Dependendo do seu sistema operacional, talvez seja necessário instalar drivers USB para garantir a comunicação adequada com o seu reTerminal E1004:
+Dependendo do seu sistema operacional, talvez seja necessário instalar drivers USB para garantir a comunicação adequada com o reTerminal E1004:
 
 <Tabs>
 <TabItem value="Windows" label="Windows" default>
 
-- Sistemas Windows 11 normalmente incluem o driver por padrão
-- Para Windows 10 e versões anteriores, talvez seja necessário baixar e instalar o driver CH341 a partir do [site oficial da WCH](https://www.wch-ic.com/downloads/CH341SER_ZIP.html)
+- Os sistemas Windows 11 geralmente incluem o driver por padrão
+- Para o Windows 10 e versões anteriores, talvez seja necessário baixar e instalar o driver CH341 no [site oficial da WCH](https://www.wch-ic.com/downloads/CH341SER_ZIP.html)
 
 </TabItem>
 
 <TabItem value="MacOS" label="MacOS">
 
-Baixe e instale o driver CH34X a partir do [site oficial da WCH](https://www.wch-ic.com/downloads/CH34XSER_MAC_ZIP.html)
+Baixe e instale o driver CH34X no [site oficial da WCH](https://www.wch-ic.com/downloads/CH34XSER_MAC_ZIP.html)
 
 </TabItem>
 
@@ -198,48 +198,48 @@ A maioria das distribuições Linux modernas inclui os drivers necessários por 
 </TabItem>
 </Tabs>
 
-### Ligar o Dispositivo
+### Ligar o dispositivo
 
-**Passo 1.** Ligue o dispositivo deslizando o interruptor de energia para a posição **ON**. O interruptor de energia está localizado na parte traseira da unidade.
+**Etapa 1.** Ligue o dispositivo deslizando o interruptor de alimentação para a posição **LIGADO**. O interruptor está localizado na parte traseira da unidade.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/215.gif" style={{width:600, height:'auto'}}/></div>
 
-**Passo 2.** Na primeira inicialização, o dispositivo exibirá informações do produto e instruções de configuração de rede.
+**Etapa 2.** Na primeira inicialização, o dispositivo exibirá informações sobre o produto e instruções de configuração de rede.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/212.png" style={{width:400, height:'auto'}}/></div><br />
 
-**Passo 3.** O LED verde do usuário acenderá por aproximadamente 3 segundos, indicando que o dispositivo está ligado e inicializando. Após 30 segundos sem operação do dispositivo, para garantir a energia, o dispositivo entrará automaticamente no modo de suspensão e o LED será desligado automaticamente.
+**Etapa 3.** O LED verde do usuário acenderá por aproximadamente 3 segundos, indicando que o dispositivo está ligado e inicializando. Após 30 segundos sem operação, o dispositivo entrará automaticamente no modo de suspensão para economizar energia, e o LED se apagará.
 
 :::tip
-Portanto, precisamos concluir as próximas etapas de configuração da rede durante esse período. Quando o dispositivo entra em suspensão, você não conseguirá encontrar o hotspot do dispositivo. Se isso acontecer, você pode acordar o dispositivo pressionando o botão de toque **Refresh** na moldura frontal ou o botão físico **Refresh** na parte traseira da unidade.
+Portanto, precisamos concluir as próximas etapas de configuração da rede durante esse período. Quando o dispositivo entrar em suspensão, você não conseguirá encontrar seu ponto de acesso. Nesse caso, você pode ativá-lo pressionando o botão de toque **Atualizar** na moldura frontal ou o botão físico **Atualizar** na parte traseira da unidade.
 :::
 
-### Configuração de Rede
+### Configuração de rede
 
 <Tabs>
-<TabItem value="Network Setup via PC" label="Configuração de Rede via PC" default>
+<TabItem value="Network Setup via PC" label="Configuração de rede pelo PC" default>
 
-**Passo 1.** Conecte-se ao ponto de acesso Wi-Fi do dispositivo a partir do seu smartphone ou computador. O nome do AP aparecerá na tela (sem senha). As credenciais da rede são `reTerminal E1004-{MAC Address}`.
+**Etapa 1.** Conecte-se ao ponto de acesso Wi-Fi do dispositivo pelo smartphone ou computador. O nome do ponto de acesso aparecerá na tela (não é necessária senha). As credenciais de rede são `reTerminal E1004-{MAC Address}`.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/5.png" style={{width:400, height:'auto'}}/></div><br />
 
-**Passo 2.** Depois de conectado, seu telefone deve redirecionar automaticamente para a página de configuração de Wi-Fi. Caso isso não aconteça, abra um navegador e acesse `192.168.4.1`.
+**Passo 2.** Após a conexão, seu celular deverá redirecionar automaticamente para a página de configuração do Wi-Fi. Caso contrário, abra um navegador e acesse `192.168.4.1`.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/6.png" style={{width:700, height:'auto'}}/></div><br />
 
-**Passo 3.** Selecione sua rede Wi-Fi local e insira a senha, depois clique em "Connect".
+**Passo 3.** Selecione sua rede Wi-Fi local e digite a senha. Em seguida, clique em "Connect".
 
 :::note
-O reTerminal E Series ePaper Display suporta apenas redes Wi-Fi de 2,4 GHz, não 5 GHz ou outras bandas.
+A tela ePaper da série reTerminal E é compatível apenas com redes Wi-Fi de 2,4 GHz, não com redes de 5 GHz ou outras bandas.
 :::
 
 **Passo 4.** Após a conexão bem-sucedida, o dispositivo emitirá um bipe de confirmação e exibirá uma tela com o código de pareamento.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/213.png" style={{width:400, height:'auto'}}/></div>
 
-### Conectando à Plataforma SenseCraft
+### Conexão à plataforma SenseCraft
 
-**Passo 1.** Acesse o [SenseCraft Seeedash](https://sensecraft.seeed.cc/hmi) no seu navegador e crie uma conta ou faça login.
+**Passo 1.** Acesse o [SenseCraft Seeedash](https://sensecraft.seeed.cc/hmi) no navegador e crie uma conta ou entre na sua conta.
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://sensecraft.seeed.cc/hmi" target="_blank" rel="noopener noreferrer">
@@ -248,71 +248,39 @@ O reTerminal E Series ePaper Display suporta apenas redes Wi-Fi de 2,4 GHz, não
 </div><br />
 
 
-**Passo 2.** Na barra lateral esquerda, clique em **Device** para entrar na página de dispositivos e, em seguida, clique no botão **+ New Device** no canto superior esquerdo.
+**Passo 2.** Na barra lateral esquerda, clique em **Device** para acessar a página de dispositivos e, em seguida, clique no botão **+ New Device** no canto superior esquerdo.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/200.png" style={{width:600, height:'auto'}}/></div>
 
-**Passo 3.** Dê um nome ao seu dispositivo e insira o código de pareamento exibido na tela do dispositivo e clique em **Create**.
+**Passo 3.** Dê um nome ao dispositivo, digite o código de pareamento exibido na tela e clique em **Create**.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/e1004/12.jpg" style={{width:1000, height:'auto'}}/></div>
 
-**Passo 4.** Depois de pareado, o dispositivo exibirá uma mensagem solicitando que você crie seu primeiro dashboard.
+**Passo 4.** Após o pareamento, o dispositivo exibirá uma mensagem solicitando que você crie seu primeiro painel.
 
 </TabItem>
-<TabItem value="Network Setup via SenseCraft APP" label="Configuração de rede via SenseCraft APP">
+<TabItem value="Network Setup via SenseCraft Seeedash App" label="Configuração de rede pelo aplicativo Seeedash">
 
-Este método usa o aplicativo móvel SenseCraft para configurar a rede do dispositivo e adicioná-lo à sua conta SenseCraft via Bluetooth.
+O aplicativo SenseCraft Seeedash pode adicionar seu reTerminal E1004 via Bluetooth e configurar o Wi-Fi no mesmo processo.
 
-Primeiro, baixe o SenseCraft App. Você pode encontrá-lo pesquisando por "SenseCraft" na Google Play Store ou Apple App Store. Como alternativa, você pode baixá-lo neste site.
+**Passo 1.** Baixe o aplicativo na [página do aplicativo SenseCraft](https://sensecraft.seeed.cc/hmi/tools/app) ou procure por **Seeedash** na App Store ou no Google Play. Em seguida, entre com sua conta SenseCraft.
 
-<div class="get_one_now_container" style={{textAlign: 'center'}}>
-    <a class="get_one_now_item" href="https://sensecraft-app-download.seeed.cc" target="_blank" rel="noopener noreferrer">
-            <strong><span><font color={'FFFFFF'} size={"4"}> Download APP 🖱️</font></span></strong>
-    </a>
-</div><br />
+**Passo 2.** Na página **Devices**, toque em **Connect Device** → **Scan device** e selecione seu reTerminal E1004 na lista.
 
-**Passo 1.** Abra o SenseCraft App, faça login na sua conta e vá até a aba **User**. Toque em **Device Bluetooth Configuration** para iniciar o processo.
+**Passo 3.** Quando **Connected Successfully** aparecer, toque em **Connect Wi-Fi Network**, selecione sua rede Wi-Fi de 2,4 GHz e digite a senha.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/151.png" style={{width:250, height:'auto'}}/></div><br />
-
-**Passo 2.** Na tela "Please select the device type", escolha **reTerminal E1004**.
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/152.png" style={{width:250, height:'auto'}}/></div><br />
-
-**Passo 3.** Siga as instruções na tela para colocar seu dispositivo em modo de transmissão Bluetooth. Certifique-se de que o Bluetooth do seu telefone esteja ativado. Toque em **Scan**, e o aplicativo irá detectar os dispositivos próximos. Selecione seu dispositivo na lista para conectar.
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/153.png" style={{width:250, height:'auto'}}/></div><br />
-
-**Passo 4.** Depois de conectado via Bluetooth, o aplicativo solicitará que você configure a conexão Wi-Fi. Selecione sua rede Wi-Fi local de 2,4 GHz na lista suspensa, insira a senha e toque em **Next**.
-
-:::note
-O dispositivo só pode ser configurado por meio de uma rede Wi-Fi de 2,4G.
-:::
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/154.png" style={{width:250, height:'auto'}}/></div><br />
-
-**Passo 5.** O aplicativo enviará as credenciais de Wi-Fi para o dispositivo e o adicionará à sua conta SenseCraft. Uma mensagem "Device added successfully" aparecerá ao concluir. Agora você pode tocar em **Start exploring!** para continuar.
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/155.png" style={{width:250, height:'auto'}}/></div><br />
-
-**Passo 6.** Seu reTerminal agora aparecerá na sua lista de dispositivos na aba principal **Device** do aplicativo, conectado com sucesso à sua conta SenseCraft.
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/156.png" style={{width:250, height:'auto'}}/></div><br />
-
-**Passo 7.** Você pode tocar no dispositivo na lista para ver sua página de **Device Detail**. A partir daí, você pode gerenciar o dispositivo e enviar fotos. Para um design de dashboard e canvas mais complexo, será solicitado que você use a versão em navegador web do SenseCraft.
-
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/157.png" style={{width:250, height:'auto'}}/></div><br />
+Para o guia completo de vinculação, configuração do Wi-Fi e uso diário, consulte [Vinculação e uso do aplicativo](#vinculação-e-uso-do-aplicativo).
 
 </TabItem>
 </Tabs>
 
-### Atualização de Firmware
+### Atualização de firmware
 
-Depois que o dispositivo for adicionado com sucesso à sua conta SenseCraft, a plataforma verificará automaticamente a versão do firmware. Se houver um firmware mais recente disponível, você será solicitado a atualizar.
+Após adicionar o dispositivo à sua conta SenseCraft, a plataforma verificará automaticamente a versão do firmware. Se houver uma versão mais recente disponível, você receberá uma solicitação para atualizar.
 
 Você também pode verificar a versão do firmware manualmente a qualquer momento:
 
-**Passo 1.** Na página **Device**, encontre seu reTerminal E1004 para ver seus detalhes e observe a **versão atual do firmware**.
+**Passo 1.** Na página **Device**, encontre seu reTerminal E1004 para visualizar os detalhes e anote a **versão atual do firmware**.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/201.png" style={{width:350, height:'auto'}}/></div>
 
@@ -320,127 +288,202 @@ Você também pode verificar a versão do firmware manualmente a qualquer moment
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/202.png" style={{width:1000, height:'auto'}}/></div>
 
-**Passo 3.** Se a versão atual for mais antiga que a mais recente, siga o fluxo de 3 etapas na página Firmware Flasher para atualizar:
+**Passo 3.** Se a versão atual for anterior à mais recente, siga o processo de três etapas na página Firmware Flasher para atualizar:
 
-1. **Select your device** — conecte o reTerminal E1004 ao seu computador via cabo USB-C, certifique-se de que o interruptor de energia esteja **ON**, depois clique em **Select** e escolha seu dispositivo na lista.
+1. **Selecione seu dispositivo** — conecte o reTerminal E1004 ao computador pelo cabo USB-C, verifique se o interruptor de alimentação está **ligado**, clique em **Select** e escolha seu dispositivo na lista.
 
-2. **Select firmware** — escolha o firmware mais recente nas opções de lançamento do menu suspenso.
+2. **Selecione o firmware** — escolha o firmware mais recente no menu suspenso de opções de versão.
 
-3. **Flash** — clique em **Flash** e aguarde a conclusão da atualização. Ative **Full Flash** somente se quiser redefinir o dispositivo para o estado de fábrica (todos os dados, configurações e designs serão apagados).
+3. **Grave o firmware** — clique em **Flash** e aguarde a conclusão da atualização. Ative **Full Flash** somente se quiser restaurar o dispositivo ao estado de fábrica (todos os dados, configurações e designs serão apagados).
 
 :::note
 
-1. Atualizar o firmware garante desempenho ideal e acesso aos recursos mais recentes.
+1. A atualização do firmware garante o melhor desempenho e acesso aos recursos mais recentes.
 
-2. Não é possível gravar o firmware corretamente quando o dispositivo está desligado ou em estado de suspensão. Se você selecionar a porta correta para o seu dispositivo, mas nunca vir o progresso de gravação do firmware, talvez seja necessário acordar o dispositivo pressionando o botão **Refresh** na unidade e tentar novamente.
+2. Não é possível gravar o firmware corretamente quando o dispositivo está desligado ou em modo de suspensão. Se você selecionar a porta correta do dispositivo, mas o progresso da gravação do firmware não aparecer, talvez seja necessário ativar o dispositivo pressionando o botão **Refresh** na unidade e tentar novamente.
 
-3. **Faça um Flash padrão** para manter sua configuração: Wi-Fi, designs implantados e imagens são preservados. **Faça um Full Flash para começar do zero**: todos os dados, configurações e designs são apagados (estado de fábrica).
+3. **Faça uma gravação padrão** para manter sua configuração: o Wi-Fi, os designs implantados e as imagens serão preservados. **Faça uma gravação completa para recomeçar**: todos os dados, configurações e designs serão apagados (estado de fábrica).
 
 :::
 
-## Exibir Conteúdo no Seu reTerminal E1004
+### Vinculação e uso do aplicativo
 
-Depois que seu dispositivo estiver pareado, você poderá começar a usá-lo para exibir o que quiser. Recomendamos o **SenseCraft Seeedash** — uma plataforma em nuvem sem código que permite projetar e implantar conteúdo no seu reTerminal E1004 em apenas alguns cliques.
+O **aplicativo SenseCraft Seeedash** (v1.4.0) permite adicionar seu reTerminal E1004 via Bluetooth, conectá-lo ao Wi-Fi e gerenciar seu conteúdo pelo celular. O aplicativo é compatível com reTerminal E1001–E1004 e reTerminal Sticky. O dispositivo deve executar o firmware **v2.0.0 ou posterior**.
 
-O SenseCraft Seeedash possui um Wiki dedicado com tutoriais completos e documentação de recursos. Para guias detalhados (configuração de conta, gravação de firmware, uso avançado do editor, implantação etc.), consulte:
+:::note
+O aplicativo e a plataforma web SenseCraft Seeedash usam a mesma conta SenseCraft. Os designs criados no espaço de trabalho web também aparecem no aplicativo.
+:::
 
-- **[SenseCraft Seeedash Wiki](https://sensecraft-hmi-docs.seeed.cc/en/)**
+:::note
+As capturas de tela do aplicativo usam o reTerminal Sticky e o reTerminal E1001 como exemplos. O processo de vinculação e a disposição das configurações são iguais em todos os modelos reTerminal E1001–E1004.
+:::
 
-Como este artigo é um **Guia de Introdução** ao produto, não repetiremos o mesmo conteúdo aqui — a seguir mostramos apenas como exibir rapidamente algo no seu reTerminal E1004.
+#### Antes de começar
 
-### Home — Comece a Partir de um Template da Comunidade
+- Baixe e instale o aplicativo pela [página do aplicativo SenseCraft](https://sensecraft.seeed.cc/hmi/tools/app) ou procure por **Seeedash** na App Store (iOS) ou no Google Play (Android).
+- Entre com uma conta Google, Apple, GitHub ou de e-mail. Aceite o Contrato do Usuário e a Política de Privacidade.
+- Ative o Bluetooth no celular e conceda ao aplicativo permissão para usá-lo.
+- Ligue o reTerminal E1004 e mantenha-o por perto. O dispositivo deve executar o firmware v2.0.0 ou posterior.
+- Tenha em mãos o nome e a senha da sua rede Wi-Fi de 2,4 GHz se quiser conectá-la durante a vinculação.
 
-A maneira mais rápida de colocar algo na sua tela é começar a partir de um template pronto. Na página **Home** do SenseCraft Seeedash, você encontrará uma coleção grande e em constante crescimento de templates contribuídos pela comunidade — dashboards, relógios, painéis de clima, paredes de citações, calendários, porta-retratos e muito mais. Navegue pela galeria, escolha o design que preferir e faça o deploy para o seu reTerminal E1004 com um clique.
+#### Vincule seu reTerminal E1004
+
+**Passo 1.** Na página **Devices**, toque em **Connect Device** e escolha **Scan device**. Se nenhum dispositivo tiver sido adicionado, a página exibirá **No Devices Connected**.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/app/seeedash_app_bind_01_connect_device.png" style={{width:300, height:'auto'}}/></div><br />
+
+**Passo 2.** Aguarde enquanto **Searching for devices...** é exibido e selecione seu reTerminal E1004 na lista. Cada item mostra o nome e o número de série do dispositivo.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/app/seeedash_app_bind_02_search_devices.png" style={{width:300, height:'auto'}}/></div><br />
+
+**Passo 3.** O aplicativo exibe **Connecting to device...** e solicita que você verifique a tela do dispositivo.
+
+**Passo 4.** Quando **Connected Successfully** aparecer, escolha **Connect Wi-Fi Network** para configurar o Wi-Fi agora ou **Skip Wi-Fi setup** para fazer isso mais tarde.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/app/seeedash_app_bind_03_connected_successfully.png" style={{width:300, height:'auto'}}/></div><br />
+
+**Passo 5.** Selecione sua rede Wi-Fi de 2,4 GHz na lista, digite a senha e toque em **Connect**.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/app/seeedash_app_bind_04_wifi_password.png" style={{width:300, height:'auto'}}/></div><br />
+
+**Passo 6.** Após a conexão, o dispositivo aparecerá na página **Devices** e abrirá seu painel.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/app/seeedash_app_bind_05_device_home_e1001.png" style={{width:300, height:'auto'}}/></div><br />
+
+:::tip
+Se você escolher **Skip Wi-Fi setup**, o dispositivo permanecerá conectado via Bluetooth. Alguns recursos na nuvem, como conteúdo remoto e atualizações de firmware, só funcionarão depois que o dispositivo estiver conectado ao Wi-Fi.
+:::
+
+:::note
+Para reabrir a janela de provisionamento Bluetooth, ative o dispositivo e mantenha pressionadas **as teclas de página para cima e para baixo ao mesmo tempo**. Em seguida, abra **Device Settings > Wi-Fi Settings** no aplicativo.
+:::
+
+#### O que você pode fazer no aplicativo
+
+- **Tela inicial do dispositivo e lista de reprodução** — veja o que o dispositivo está exibindo, adicione fotos ou designs e toque em **Apply** para enviar a lista de reprodução ao dispositivo. Adicionar conteúdo não altera o dispositivo até que você o aplique.
+- **Configurações do dispositivo** — renomeie o dispositivo, altere a rede Wi-Fi, defina o intervalo de atualização, silencie o sinal sonoro, ative a economia de bateria, atualize o firmware, compartilhe o dispositivo ou remova-o da sua conta.
+- **Compartilhamento do dispositivo** — convide outra conta SenseCraft com um código de compartilhamento de seis dígitos.
+- **Atualização de firmware** — quando uma nova versão do firmware estiver disponível, siga a solicitação no aplicativo. Mantenha o dispositivo por perto e conectado via Bluetooth durante a atualização.
+- **Web e aplicativo** — os designs criados no espaço de trabalho web também aparecem no aplicativo. Os designs que usam componentes exclusivos da web são marcados como **Web Only**.
+
+A página **Device Settings** reúne informações do dispositivo, compartilhamento, economia de energia, Wi-Fi e atualizações de firmware:
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/app/seeedash_app_bind_06_device_settings_e1001.png" style={{width:300, height:'auto'}}/></div><br />
+
+#### Saiba mais
+
+Para consultar os guias completos passo a passo, acesse a documentação oficial do aplicativo SenseCraft Seeedash:
+
+- [Início rápido do aplicativo](https://sensecraft-hmi-docs.seeed.cc/en/guides/app/getting_started/)
+- [Lista de dispositivos e compatibilidade](https://sensecraft-hmi-docs.seeed.cc/en/guides/app/device_list/)
+- [Tela inicial do dispositivo e lista de reprodução](https://sensecraft-hmi-docs.seeed.cc/en/guides/app/device_home/)
+- [Fotos e designs](https://sensecraft-hmi-docs.seeed.cc/en/guides/app/photos_designs/)
+- [Configurações do dispositivo e Wi-Fi](https://sensecraft-hmi-docs.seeed.cc/en/guides/app/device_settings/)
+- [Compartilhamento do dispositivo](https://sensecraft-hmi-docs.seeed.cc/en/guides/app/device_share/)
+
+## Exiba conteúdo no seu reTerminal E1004
+
+Depois de emparelhar seu dispositivo, você pode começar a usá-lo para exibir o que quiser. Recomendamos o **SenseCraft Seeedash** — uma plataforma em nuvem sem código que permite criar e enviar conteúdo para seu reTerminal E1004 com apenas alguns cliques.
+
+O SenseCraft Seeedash tem sua própria Wiki, com tutoriais completos e documentação dos recursos. Para guias detalhados (configuração de conta, gravação de firmware, uso avançado do editor, envio de conteúdo etc.), consulte:
+
+- **[Wiki do SenseCraft Seeedash](https://sensecraft-hmi-docs.seeed.cc/en/)**
+
+Como este artigo é um **guia de introdução** ao produto, não repetiremos o mesmo conteúdo aqui — a seguir, mostramos apenas como exibir algo rapidamente no seu reTerminal E1004.
+
+### Home — Comece com um modelo da comunidade
+
+A maneira mais rápida de exibir algo na tela é começar com um modelo pronto. Na página **Home** do SenseCraft Seeedash, você encontrará uma grande coleção de modelos criados pela comunidade, que cresce continuamente — painéis, relógios, painéis meteorológicos, murais de citações, calendários, porta-retratos e muito mais. Explore a galeria, escolha o design que preferir e envie-o para seu reTerminal E1004 com um clique.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/206.png" style={{width:1000, height:'auto'}}/></div>
 
-### Workspace — Gerencie e Crie Seu Próprio Conteúdo
+### Workspace — Gerencie e crie seu próprio conteúdo
 
-A página **Workspace** é onde você gerencia todas as páginas e conteúdos exibidos no dispositivo atualmente vinculado. A partir daqui você pode:
+Na página **Workspace**, você gerencia todas as páginas e conteúdos exibidos no dispositivo atualmente vinculado. Nela, você pode:
 
-- Criar e organizar suas próprias páginas de design do zero
-- Enviar imagens e organizá-las em apresentações de slides
-- Combinar texto, widgets, formas, dados, feeds RSS, conteúdo da web e mais em um único editor de arrastar e soltar
-- Fazer o deploy do design final sem fio para o seu reTerminal E1004
+- Criar e organizar suas próprias páginas do zero
+- Carregar imagens e organizá-las em apresentações de slides
+- Combinar texto, widgets, formas, dados, feeds RSS, conteúdo da web e muito mais em um único editor de arrastar e soltar
+- Enviar o design final sem fio para seu reTerminal E1004
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/205.png" style={{width:1000, height:'auto'}}/></div>
 
-Depois que seu design for salvo, clique em **Deploy to Device**, selecione seu reTerminal E1004 pareado e o conteúdo será transmitido sem fio para o dispositivo. O display ePaper será atualizado para mostrar seu design.
+Depois de salvar seu design, clique em **Deploy to Device**, selecione seu reTerminal E1004 emparelhado e o conteúdo será transmitido sem fio para o dispositivo. A tela ePaper será atualizada para exibir seu design.
 
 :::note
-Devido à natureza da tecnologia E Ink, a atualização da tela pode levar alguns segundos para atualizar totalmente a imagem e eliminar qualquer efeito fantasma.
+Devido à natureza da tecnologia E Ink, a atualização da tela pode levar alguns segundos para exibir a imagem por completo e eliminar eventuais imagens residuais.
 :::
 
-Para todo o restante — operações detalhadas do editor, dicas e notas de versão — consulte o [SenseCraft Seeedash Wiki](https://sensecraft-hmi-docs.seeed.cc/en/).
+Para todo o restante — operações detalhadas do editor, dicas e notas de versão — consulte a [Wiki do SenseCraft Seeedash](https://sensecraft-hmi-docs.seeed.cc/en/).
 
-## Operando o Dispositivo
+## Operação do dispositivo
 
-### Botão de Refresh
+### Botão de atualização
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/216.jpg" style={{width:700, height:'auto'}}/></div>
 
-O botão de atualização está localizado como o botão mais à esquerda na parte frontal inferior do dispositivo ou na parte de trás do dispositivo na posição mostrada na imagem acima. Ele possui várias funções:
+O botão de atualização fica na extremidade esquerda da parte frontal inferior do dispositivo ou na parte traseira, na posição mostrada na imagem acima. Ele tem várias funções:
 
-- **Pressionar uma vez**: Atualiza manualmente a tela e verifica se há novo conteúdo na plataforma SenseCraft. O buzzer emitirá um bipe para confirmar a ação. Este botão também é comumente usado para ativar o dispositivo. Você pode usar este botão para ativar um dispositivo quando ele entrou em modo de suspensão e um comando de atualização do dashboard geralmente não está imediatamente disponível para o dispositivo.
+- **Pressionar uma vez**: Atualiza a tela manualmente e verifica se há novo conteúdo na plataforma SenseCraft. O buzzer emitirá um bipe para confirmar a ação. Esse botão também é comumente usado para despertar o dispositivo. Você pode usá-lo quando o dispositivo estiver em repouso e um comando de atualização do painel normalmente não estiver disponível imediatamente para ele.
 
 
-### Botões de Navegação
+### Botões de navegação
 
-Os botões esquerdo e direito permitem que você navegue entre várias páginas se o seu dashboard contiver mais de uma página:
+Os botões esquerdo e direito permitem navegar entre várias páginas se o painel contiver mais de uma:
 
-- **Botão Esquerdo**: Navega para a página anterior
+- **Botão esquerdo**: Navega para a página anterior
 
-- **Botão Direito**: Navega para a próxima página
+- **Botão direito**: Navega para a próxima página
 
-### Redefinição de Rede
+### Redefinição de rede
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/217.jpg" style={{width:700, height:'auto'}}/></div>
 
-Se você precisar se conectar a uma rede Wi-Fi diferente:
+Se precisar se conectar a outra rede Wi-Fi:
 
-**Passo 1.** Pressione e segure ambos os botões de navegação (esquerdo e direito) simultaneamente por 2 segundos.
+**Etapa 1.** Mantenha os dois botões de navegação (esquerdo e direito) pressionados simultaneamente por 2 segundos.
 
-**Passo 2.** O dispositivo entrará no modo de configuração de Wi-Fi, e você poderá seguir novamente as etapas de [Network Setup](#configuração-de-rede) para se conectar a uma nova rede.
+**Etapa 2.** O dispositivo entrará no modo de configuração de Wi-Fi, e você poderá seguir novamente as etapas de [Configuração de rede](#configuração-de-rede) para se conectar a uma nova rede.
 
 ### Indicadores LED
 
-- **LED Vermelho**:
-  - Desligado: Totalmente carregado ou não está carregando
-  - Sempre ligado: carregando
+- **LED vermelho**:
+  - Apagado: Totalmente carregado ou não está carregando
+  - Sempre aceso: carregando
 
-- **LED Verde**:
-  - Ligado por 3 segundos na inicialização: O dispositivo está ligando
+- **LED verde**:
+  - Aceso por 3 segundos na inicialização: O dispositivo está ligando
 
-### Funcionamento com Bateria
+### Operação com bateria
 
 Ao operar com alimentação por bateria:
 
-- O dispositivo entrará automaticamente em modo de baixo consumo entre as atualizações
+- O dispositivo entrará automaticamente no modo de baixo consumo entre as atualizações
 
-- A vida útil da bateria depende da frequência de atualização (até 6 meses em modo de baixo consumo com intervalo de atualização de 6 horas)
+- A duração da bateria depende da frequência de atualização (até 6 meses no modo de baixo consumo com intervalo de atualização de 6 horas)
 
 - O dispositivo exibirá um ícone de bateria fraca no canto superior direito quando o nível da bateria estiver abaixo de 20%
 
 :::tip
-Se você quiser escrever algum código por conta própria para ler a tensão da bateria, será mais preciso adicionar um atraso de 10ms antes da função analogRead().
+Se você quiser escrever seu próprio código para ler a tensão da bateria, será mais preciso adicionar um atraso de 10 ms antes da função analogRead().
 :::
 
-### Pinos de Expansão
+### Pinos de expansão
 
-O reTerminal E1004 possui um conector de expansão de 8 pinos (J2) que fornece opções de conectividade para adicionar sensores externos, módulos ou outros hardwares para estender a funcionalidade do seu dispositivo. Este conector de expansão expõe vários pinos GPIO do ESP32-S3 e interfaces de comunicação, tornando-o um ponto de conexão versátil para seus projetos DIY.
+O reTerminal E1004 possui um conector de expansão de 8 pinos (J2) que oferece opções de conectividade para adicionar sensores externos, módulos ou outros componentes de hardware e ampliar as funcionalidades do dispositivo. Esse conector disponibiliza vários pinos GPIO e interfaces de comunicação do ESP32-S3, tornando-se um ponto de conexão versátil para seus projetos pessoais.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/217.png" style={{width:700, height:'auto'}}/></div>
 
-#### Pinagem do Conector de Expansão
+#### Pinagem do conector de expansão
 
-O conector de expansão (J2) é um cabeçalho 2×4 (número da peça **ST-FH-254-0148-2×4P**) que fornece 8 pinos organizados em duas colunas. A notação de posição dos pinos abaixo usa `Lx` para a coluna esquerda e `Rx` para a coluna direita (numerados de cima para baixo, conforme mostrado na imagem acima):
+O conector de expansão (J2) é um conector 2×4 (código da peça **ST-FH-254-0148-2×4P**) que disponibiliza 8 pinos organizados em duas colunas. A notação de posição dos pinos abaixo usa `Lx` para a coluna esquerda e `Rx` para a coluna direita (numerados de cima para baixo, conforme mostrado na imagem acima):
 
 <div class="table-center">
 	<table align="center">
 		<tr>
 			<th>Pino</th>
-			<th>Rótulo</th>
-			<th>Pino ESP32-S3</th>
+			<th>Identificação</th>
+			<th>Pino do ESP32-S3</th>
 			<th>Tipo</th>
 			<th>Descrição</th>
 		</tr>
@@ -449,14 +492,14 @@ O conector de expansão (J2) é um cabeçalho 2×4 (número da peça **ST-FH-254
 			<td>I2C2_SCL</td>
 			<td>GPIO40</td>
 			<td>GPIO / I2C SCL</td>
-			<td>GPIO ou sinal de clock I2C</td>
+			<td>Sinal de clock GPIO ou I2C</td>
 		</tr>
 		<tr>
 			<td>L2</td>
 			<td>I2C1_SDA</td>
 			<td>GPIO39</td>
 			<td>GPIO / I2C SDA</td>
-			<td>GPIO ou sinal de dados I2C</td>
+			<td>Sinal de dados GPIO ou I2C</td>
 		</tr>
 		<tr>
 			<td>L3</td>
@@ -470,28 +513,28 @@ O conector de expansão (J2) é um cabeçalho 2×4 (número da peça **ST-FH-254
 			<td>3V3</td>
 			<td>-</td>
 			<td>Alimentação</td>
-			<td>Fonte de alimentação de 3,3V para dispositivos externos</td>
+			<td>Alimentação de 3,3 V para dispositivos externos</td>
 		</tr>
 		<tr>
 			<td>R1</td>
 			<td>RX1</td>
 			<td>GPIO42</td>
 			<td>GPIO / UART RX</td>
-			<td>GPIO ou sinal de recepção (RX) UART</td>
+			<td>Sinal GPIO ou de recepção UART (RX)</td>
 		</tr>
 		<tr>
 			<td>R2</td>
 			<td>TX1</td>
 			<td>GPIO41</td>
 			<td>GPIO / UART TX</td>
-			<td>GPIO ou sinal de transmissão (TX) UART</td>
+			<td>Sinal GPIO ou de transmissão UART (TX)</td>
 		</tr>
 		<tr>
 			<td>R3</td>
 			<td>ADC</td>
 			<td>GPIO6</td>
 			<td>GPIO / ADC</td>
-			<td>GPIO de uso geral com capacidade de entrada analógica</td>
+			<td>Entrada/saída de uso geral com capacidade de entrada analógica</td>
 		</tr>
 		<tr>
 			<td>R4</td>
@@ -503,59 +546,59 @@ O conector de expansão (J2) é um cabeçalho 2×4 (número da peça **ST-FH-254
 	</table>
 </div>
 
-## Solução de Problemas
+## Solução de problemas
 
-### P1: O Dispositivo Não Liga
+### P1: O dispositivo não liga
 
-- Certifique-se de que o interruptor de alimentação esteja na posição ON
+- Certifique-se de que o interruptor de alimentação esteja na posição ligada
 - Conecte o cabo USB-C para carregar o dispositivo
-- Verifique se o LED vermelho está sempre ligado (indicando carregamento)
-- Se estiver usando alimentação por bateria, certifique-se de que a bateria esteja devidamente conectada e carregada
+- Verifique se o LED vermelho está sempre aceso (indicando carregamento)
+- Se estiver usando a bateria, certifique-se de que ela esteja conectada corretamente e carregada
 
-### P2: Não Consigo Conectar ao Wi-Fi
+### P2: Não é possível conectar ao Wi-Fi
 
 - Verifique se você está digitando a senha correta do Wi-Fi
-- Certifique-se de que sua rede Wi-Fi esteja operacional
-- Verifique se o seu roteador Wi-Fi oferece suporte a redes de 2,4GHz (5GHz não é suportado)
-- Tente posicionar o dispositivo mais próximo do seu roteador Wi-Fi
+- Certifique-se de que sua rede Wi-Fi esteja funcionando
+- Verifique se seu roteador Wi-Fi é compatível com redes de 2,4 GHz (5 GHz não é compatível)
+- Tente posicionar o dispositivo mais perto do roteador Wi-Fi
 
-### P3: Tela Não Atualiza
+### P3: A tela não atualiza
 
-- Pressione o botão de atualização para acionar uma atualização manualmente
+- Pressione o botão de atualização para iniciar uma atualização manualmente
 - Verifique se o dispositivo está conectado ao Wi-Fi (sem ícone de desconexão no canto)
-- Verifique sua conta SenseCraft para garantir que o dashboard esteja devidamente implantado
+- Verifique sua conta SenseCraft para garantir que o painel tenha sido enviado corretamente
 - Se o problema persistir, tente reiniciar o dispositivo
-- Se o dispositivo ainda não responder após a reinicialização, regrave o firmware correspondente na plataforma SenseCraft Seeedash e verifique se o dispositivo consegue atualizar normalmente
+- Se o dispositivo ainda não responder após a reinicialização, grave novamente o firmware correspondente na plataforma SenseCraft Seeedash e verifique se o dispositivo consegue atualizar normalmente
 
-### P4: Conexão de Rede Perdida
+### P4: Conexão de rede perdida
 
-- O dispositivo tentará automaticamente se reconectar a redes conhecidas
-- Quando reconectado, o ícone de desconexão do Wi-Fi desaparecerá
-- Se não conseguir se reconectar, siga o procedimento de Redefinição de Rede acima
+- O dispositivo tentará se reconectar automaticamente às redes conhecidas
+- Quando a conexão for restabelecida, o ícone de desconexão do Wi-Fi desaparecerá
+- Se não conseguir se reconectar, siga o procedimento de redefinição de rede acima
 
-### P5: Não Consigo Encontrar a Porta Serial (COM) no macOS
+### P5: Não é possível encontrar a porta serial (COM) no macOS
 
-Se o seu Mac não reconhecer o reTerminal via USB, siga este guia compacto para instalar o driver CH340/CH340K:
+Se o Mac não reconhecer o reTerminal via USB, siga este guia resumido para instalar o driver CH340/CH340K:
 
-**Passo 1. Baixar e Instalar o Driver**
+**Etapa 1. Baixe e instale o driver**
 Baixe o driver na [página oficial da WCH](https://www.wch-ic.com/downloads/CH34XSER_MAC_ZIP.html) e execute `CH34xVCPDriver.pkg`. 
 :::tip
-Se o macOS bloquear a instalação, vá para **System Settings → Privacy & Security**, role para encontrar o software WCH bloqueado e clique em **Allow**.
+Se o macOS bloquear a instalação, acesse **System Settings → Privacy & Security**, role a tela para encontrar o software WCH bloqueado e clique em **Allow**.
 :::
 <div style={{ display: 'flex', justifyContent: 'center', gap: '10px' }}>
   <img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/Serial_Driver_Wiki/02_installer_welcome.jpg" style={{ width: '48%', height: 'auto' }} />
   <img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/Serial_Driver_Wiki/03_install_success.jpg" style={{ width: '48%', height: 'auto' }} />
 </div>
 
-**Passo 2. Ativar a Extensão do Driver (Crítico)**
-Abra o app **CH34xVCPDriver** a partir do Launchpad, clique em **Install**, depois vá para **System Settings → General → Login Items & Extensions → Driver Extensions**. Ative **CH34xVCPDriver Extensions** para **ON** (azul).
+**Etapa 2. Ative a extensão do driver (essencial)**
+Abra o aplicativo **CH34xVCPDriver** pelo Launchpad, clique em **Install** e acesse **System Settings → General → Login Items & Extensions → Driver Extensions**. Altere **CH34xVCPDriver Extensions** para **ON** (azul).
 <div style={{ display: 'flex', justifyContent: 'center', gap: '10px' }}>
   <img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/Serial_Driver_Wiki/04_driver_extension_toggle1.jpg" style={{ width: '48%', height: 'auto' }} />
   <img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/Serial_Driver_Wiki/04_driver_extension_toggle2.jpg" style={{ width: '48%', height: 'auto' }} />
 </div>
 
-**Passo 3. Conectar e Verificar**
-Certifique-se de que o **interruptor de alimentação do dispositivo esteja em ON** e use um **cabo USB-C de dados** (não apenas de carregamento). Abra o Terminal e execute:
+**Etapa 3. Conecte e verifique**
+Certifique-se de que o **interruptor de alimentação do dispositivo esteja ligado** e use um **cabo USB-C de dados** (não apenas de carregamento). Abra o Terminal e execute:
 ```bash
 ls /dev/tty.wch*
 # Expected output: /dev/tty.wchusbserialxxx
@@ -566,11 +609,11 @@ Se você vir o caminho do dispositivo na saída, o driver está instalado corret
 
 ## Recursos
 
-- [Esquemático do reTerminal E1004 (PDF)](https://files.seeedstudio.com/wiki/reterminal_e10xx/res/202004523_reTerminal%20E1004_V1.0_SCH_260105.pdf)
+- [Esquema do reTerminal E1004 (PDF)](https://files.seeedstudio.com/wiki/reterminal_e10xx/res/202004523_reTerminal%20E1004_V1.0_SCH_260105.pdf)
 
-## Suporte Técnico e Discussão de Produto
+## Suporte técnico e discussão sobre produtos
 
-Obrigado por escolher nossos produtos! Estamos aqui para fornecer diferentes tipos de suporte para garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+Obrigado por escolher nossos produtos! Estamos aqui para oferecer diferentes tipos de suporte e garantir que sua experiência com nossos produtos seja a melhor possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

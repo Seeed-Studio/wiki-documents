@@ -2,9 +2,9 @@
 description: 安全帽检测 - 使用 Edge Impulse 在 NVIDIA Jetson 上进行数据标注、AI 模型训练和 AI 模型部署
 title: Edge Impulse 入门指南
 tags:
-  - Data Label
-  - AI model train
-  - AI model deploy
+  - 数据标注
+  - AI 模型训练
+  - AI 模型部署
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /HardHat
 sku: 110061402,110061483

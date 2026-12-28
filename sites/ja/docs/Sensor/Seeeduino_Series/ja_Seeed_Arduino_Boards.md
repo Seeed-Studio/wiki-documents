@@ -1,15 +1,15 @@
 ---
-description: Arduino IDEにSeeedボードを追加する方法
-title: Arduino IDEにSeeedボードを追加する方法
+description: "Seeed Studio のボードマネージャー URL を Arduino IDE に追加し、Seeeduino、XIAO、Wio 用の AVR、SAMD21/SAMD51、nRF52、GD32 ボードコアをインストールします。"
+title: Arduino IDE に Seeed ボードを追加する方法
 keywords:
   - チュートリアル
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Seeed_Arduino_Boards
 last_update:
-  date: 05/15/2025
+  date: 02/02/2023
   author: w0x7ce
-createdAt: '2025-05-27'
-updatedAt: '2025-09-24'
+createdAt: '2023-02-01'
+updatedAt: '2025-04-27'
 url: https://wiki.seeedstudio.com/ja/Seeed_Arduino_Boards/
 ---
 

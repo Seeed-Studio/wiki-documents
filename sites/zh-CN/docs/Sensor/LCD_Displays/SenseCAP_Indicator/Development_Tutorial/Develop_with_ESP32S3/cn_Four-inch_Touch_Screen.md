@@ -1,15 +1,15 @@
 ---
-description: 4英寸触摸屏
-title: 4英寸触摸屏
+description: "在 ESP32-S3 主处理器上使用 ESP-IDF 和 LVGL 驱动 SenseCAP Indicator 4 英寸 480x480 RGB 触摸显示屏。"
+title: 4 英寸触摸屏
 keywords:
-  - SenseCAP Indicator ESP32 Development Tutorial
+  - SenseCAP Indicator ESP32 开发教程
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_ESP32_4_inch_Touch_Screen
 last_update:
   date: 5/23/2023
   author: Thomas
-createdAt: '2025-05-30'
-updatedAt: '2025-09-04'
+createdAt: '2023-05-17'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/cn/SenseCAP_Indicator_ESP32_4_inch_Touch_Screen/
 ---
 # **4英寸触摸屏**

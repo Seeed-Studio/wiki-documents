@@ -1,5 +1,5 @@
 ---
-description: XIAO ePaper Display Board(ESP32-S3) - EE05 入門ガイド
+description: "XIAO ESP32-S3 Plus を搭載した24ピン ePaper ディスプレイ向け XIAO ePaper Display Board EE05。SenseCraft Seeedash 対応、GPIO 拡張、Li-Po 充電器、3つのユーザーボタンを備えています。"
 sku: 100057220
 title: EE05 入門ガイド
 image: https://files.seeedstudio.com/wiki/Epaper/EE05/22_2.webp

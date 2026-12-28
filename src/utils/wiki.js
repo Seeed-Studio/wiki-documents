@@ -1,134 +1,130 @@
 const docList = [
   [
     {
-      "path": "/solutions/crayfish-behavior-recognition",
-      "image": "https://files.seeedstudio.com/ReferenceDesign/landpage_asset/crayfish_behavior_recognition/cover-10d95d7f.png",
-      "title": "Aquaculture Crayfish Behavior Recognition: 4-Stage Pipeline and Edge Benchmarks",
-      "date": "2026-10-30",
-      "title_cn": "水产小龙虾争斗识别：4 级漏斗流水线与端侧实测性能",
-      "title_ja": "水産ザリガニ争闘行動認識：4段階ファネルパイプラインとエッジ実測性能",
-      "title_es": "Reconocimiento de Comportamiento de Cangrejo de Río en Acuicultura: Canalización de 4 Etapas y Benchmarks en el Borde",
-      "title_pt": "Reconhecimento de Comportamento de Lagostim em Aquicultura: Pipeline em 4 Estágios e Benchmarks na Borda"
-    },
-    {
-      "path": "/solutions/rehab-posture-analysis",
-      "image": "https://files.seeedstudio.com/ReferenceDesign/landpage_asset/rehab_posture_analysis/cover-93765b27.png",
-      "title": "Edge AI Rehabilitation Posture Analysis: 33-Keypoint Pose and Clinical Kinematics",
-      "date": "2026-10-30",
-      "title_cn": "边缘 AI 康复姿态与动作分析：33 关键点与临床运动学评估",
-      "title_ja": "エッジ AI リハビリ姿勢・動作分析：33キーポイント骨格と臨床運動力学評価",
-      "title_es": "Análisis de Postura para Rehabilitación con Edge AI: Pose de 33 Puntos Clave y Cinemática Clínica",
-      "title_pt": "Análise de Postura para Reabilitação com IA de Borda: Pose de 33 Pontos-Chave e Cinemática Clínica"
-    }
-  ],
-  [
-    {
-      "path": "/jetson/accelerate_llm_inference_mtp",
-      "image": "https://files.seeedstudio.com/wiki/Jetson/Application/jetson-mtp-cover-en.png",
-      "title": "Speed Up llama.cpp on NVIDIA Jetson AGX Orin with MTP",
-      "date": "2026-10-23",
-      "title_cn": "使用 MTP 加速 NVIDIA Jetson AGX Orin 上的 llama.cpp",
-      "title_ja": "NVIDIA Jetson AGX Orin 上の llama.cpp を MTP で高速化",
-      "title_es": "Acelera llama.cpp en NVIDIA Jetson AGX Orin con MTP",
-      "title_pt": "Acelere o llama.cpp no NVIDIA Jetson AGX Orin com MTP"
-    },
-    {
-      "path": "/recamera_firgate",
+      "path": "/recamera_basic_qa",
       "image": "https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp",
-      "title": "Integrate reCamera into Frigate",
-      "date": "2026-10-18T00:00:00.000Z",
-      "title_cn": "将 reCamera 集成到 Frigate 中",
-      "title_ja": "reCamera を Frigate に統合する",
-      "title_es": "Integrar reCamera en Frigate",
-      "title_pt": "Integrar a reCamera ao Frigate"
+      "title": "reCamera 2002 Series FAQ",
+      "date": "2026-12-18",
+      "title_cn": "reCamera 2002 系列常见问题",
+      "title_ja": "reCamera 2002 シリーズのよくある質問",
+      "title_es": "Preguntas frecuentes sobre reCamera 2002 Serie",
+      "title_pt": "Perguntas frequentes sobre a série reCamera 2002"
+    },
+    {
+      "path": "/meshtastic_morse_code_x1",
+      "image": "https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/meshtastic/cw/timing.png",
+      "title": "Morse Code Playback with Meshtastic on SenseCAP MeshTracker X1",
+      "date": "2026-12-18T00:00:00.000Z",
+      "title_cn": "在 SenseCAP MeshTracker X1 上使用 Meshtastic 播放摩尔斯电码",
+      "title_ja": "SenseCAP MeshTracker X1 で Meshtastic を使ってモールス信号を再生する",
+      "title_es": "Reproducción de código Morse con Meshtastic en SenseCAP MeshTracker X1",
+      "title_pt": "Reprodução de código Morse com Meshtastic no SenseCAP MeshTracker X1"
     }
   ],
   [
     {
-      "path": "/t1000e_meshcore_contact_sharing_companion_repeat",
-      "image": "https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/T1000-E/application/t1000e-meshcore-hero.png",
-      "title": "Extend Your MeshCore Network with T1000-E: Contact Sharing and Companion Repeat",
-      "date": "10/16/2026",
-      "title_cn": "使用 T1000-E 扩展 MeshCore 网络：联系人共享与同伴重复中继",
-      "title_ja": "T1000-E で MeshCore ネットワークを拡張する：連絡先共有と Companion リピート",
-      "title_es": "Amplía tu red MeshCore con T1000-E: compartir contactos y repetición con Companion",
-      "title_pt": "Estenda sua rede MeshCore com o T1000-E: Compartilhamento de Contatos e Companion Repeat"
+      "path": "/lr2021_x_adsb_x1",
+      "image": "https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/adsb/ADS-FIrst.png",
+      "title": "ADS-B Aircraft Tracking with SenseCAP MeshTracker X1",
+      "date": "2026-12-17T00:00:00.000Z",
+      "title_cn": "使用 SenseCAP MeshTracker X1 进行 ADS-B 航空器追踪",
+      "title_ja": "SenseCAP MeshTracker X1 による ADS-B 航空機追跡",
+      "title_es": "Seguimiento de aeronaves ADS-B con SenseCAP MeshTracker X1",
+      "title_pt": "Rastreamento de aeronaves por ADS-B com o SenseCAP MeshTracker X1"
     },
     {
-      "path": "/respeaker_xvf3800_i2s_usb_bridge",
-      "image": "https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/6-ReSpeaker-XVF3800-4-Mic-Array-With-XIAO-ESP32S3.webp",
-      "title": "reSpeaker XVF3800 USB Audio Bridge with XIAO ESP32S3",
-      "date": "2026-10-12",
-      "title_cn": "reSpeaker XVF3800 搭配 XIAO ESP32S3 的 USB 音频桥",
-      "title_ja": "reSpeaker XVF3800 USB オーディオブリッジ with XIAO ESP32S3",
-      "title_es": "Puente de audio USB reSpeaker XVF3800 con XIAO ESP32S3",
-      "title_pt": "Ponte de Áudio USB reSpeaker XVF3800 com XIAO ESP32S3"
+      "path": "/meshtracker_x1_lr2021_esphome_meshcore",
+      "image": "https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/HardwareDiagram729.png",
+      "title": "Develop with the LR2021 on MeshTracker X1 using ESPHome",
+      "date": "2026-12-16",
+      "title_cn": "使用 ESPHome 在 MeshTracker X1 上开发 LR2021",
+      "title_ja": "ESPHome を使用した MeshTracker X1 の LR2021 開発",
+      "title_es": "Desarrolla con el LR2021 en MeshTracker X1 usando ESPHome",
+      "title_pt": "Desenvolva com o LR2021 no MeshTracker X1 usando ESPHome"
     }
   ],
   [
     {
-      "path": "/solutions/clip-private-transcription",
-      "image": "https://files.seeedstudio.com/wiki/reference-design/clip_private_transcription/panel-transcript-detail-zh-20261009-a9a0f4d1.jpg",
-      "title": "Private On-Premise Transcription for reSpeaker Clip — Selection, Deployment and Measured Data",
-      "date": "2026-10-09",
-      "title_cn": "reSpeaker Clip 本地私有化转写方案：选型、部署与实测数据",
-      "title_ja": "reSpeaker Clip ローカル文字起こし：選定・導入・実測データ",
-      "title_es": "Transcripción privada local para reSpeaker Clip — Selección, despliegue y datos medidos",
-      "title_pt": "Transcrição privada local para reSpeaker Clip — seleção, implantação e dados medidos"
+      "path": "/rebot_arm_b601_rs_ping_pong",
+      "image": "https://raw.githubusercontent.com/Yakamoz-27/rebot-b601-pingpong/d52aa43e73bc6508ad958b45ccb4dba98395eecc/docs/images/banner.png",
+      "title": "reBot-RS Ping-Pong",
+      "date": "2026-12-15",
+      "title_cn": "reBot-RS 乒乓球",
+      "title_ja": "reBot-RS 卓球",
+      "title_es": "reBot-RS Ping-Pong",
+      "title_pt": "reBot-RS Pingue-pongue"
     },
     {
-      "path": "/solutions/home-assistant-local-voice",
-      "image": "https://files.seeedstudio.com/wiki/reference-design/home_assistant_whole_home/voice-light-on-zh-20261008-a03bf773.jpg",
-      "title": "Home Assistant Local Voice Control — Selection, Deployment and Measured Data",
-      "date": "2026-10-09",
-      "title_cn": "Home Assistant 本地语音控制方案：选型、部署与实测数据",
-      "title_ja": "Home Assistant ローカル音声操作：選定・導入・実測データ",
-      "title_es": "Control de voz local en Home Assistant — Selección, despliegue y datos medidos",
-      "title_pt": "Controle de Voz Local no Home Assistant — Seleção, Implantação e Dados Medidos"
+      "path": "/accelerate_pi05_flashrt_recomputer_j501",
+      "image": "https://files.seeedstudio.com/wiki/other/faster-pi-0.5-cover.png",
+      "title": "Accelerate π0.5 with FlashRT on reComputer J501",
+      "date": "2026-12-12",
+      "title_cn": "在 reComputer J501 上使用 FlashRT 加速 π0.5",
+      "title_ja": "reComputer J501 で FlashRT を使用して π0.5 を高速化",
+      "title_es": "Acelera π0.5 con FlashRT en reComputer J501",
+      "title_pt": "Acelere o π0.5 com FlashRT no reComputer J501"
     }
   ],
   [
     {
-      "path": "/solutions/edge-license-plate-recognition",
-      "image": "https://files.seeedstudio.com/wiki/reference-design/edge_plate_recognition/panel-plate-1-jetson-blue-oblique-20261009-2e5b3792.jpg",
-      "title": "Edge License Plate Recognition — Selection, Deployment and Measured Data",
-      "date": "2026-10-09",
-      "title_cn": "边缘车牌识别方案：选型、部署与实测数据",
-      "title_ja": "エッジ ナンバープレート認識：選定・導入・実測データ",
-      "title_es": "Reconocimiento de matrículas en el borde — Selección, despliegue y datos medidos",
-      "title_pt": "Reconhecimento de Placas na Borda — Seleção, Implantação e Dados Medidos"
+      "path": "/rebot_arm_b601_dm_parameter_identification",
+      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png",
+      "title": "reBot-DM Parameter Identification & Dynamics Control",
+      "date": "2026-12-12",
+      "title_cn": "reBot-DM 参数辨识与动力学控制",
+      "title_ja": "reBot-DM パラメータ同定と動力学制御",
+      "title_es": "Identificación de parámetros y control dinámico de reBot-DM",
+      "title_pt": "Identificação de parâmetros e controle dinâmico do reBot-DM"
     },
     {
-      "path": "/solutions/edge-parking-counting",
-      "image": "https://files.seeedstudio.com/wiki/reference-design/edge_parking_counting/panel-counting-2-after-20261009-fd76361b.jpg",
-      "title": "Parking Entry/Exit Vehicle Counting — Selection, Deployment and Measured Data",
-      "date": "2026-10-09",
-      "title_cn": "停车场车辆进出计数方案：选型、部署与实测数据",
-      "title_ja": "駐車場 入出庫カウント：選定・導入・実測データ",
-      "title_es": "Conteo de vehículos en entradas/salidas de aparcamientos — Selección, despliegue y datos medidos",
-      "title_pt": "Contagem de Veículos em Entradas/Saídas de Estacionamento — Seleção, Implantação e Dados Medidos"
+      "path": "/rebot_arm_b601_rs_parameter_identification",
+      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp",
+      "title": "reBot-RS Parameter Identification & Dynamics Control",
+      "date": "2026-12-12",
+      "title_cn": "reBot-RS 参数辨识与动力学控制",
+      "title_ja": "reBot-RS パラメータ同定と動力学制御",
+      "title_es": "Identificación de parámetros y control dinámico de reBot-RS",
+      "title_pt": "Identificação de parâmetros e controle dinâmico do reBot-RS"
     }
   ],
   [
     {
-      "path": "/solutions/edge-parking-occupancy",
-      "image": "https://files.seeedstudio.com/wiki/reference-design/edge_parking_occupancy/panel-occupancy-1-mixed-20261009-5635c9d1.jpg",
-      "title": "Camera-Based Parking Occupancy Detection — Selection, Deployment and Measured Data",
-      "date": "2026-10-09",
-      "title_cn": "视频车位占用检测方案：选型、部署与实测数据",
-      "title_ja": "カメラによる駐車スペース検知：選定・導入・実測データ",
-      "title_es": "Detección de Ocupación de Aparcamiento Basada en Cámara — Selección, Despliegue y Datos Medidos",
-      "title_pt": "Detecção de Ocupação de Estacionamento Baseada em Câmera — Seleção, Implantação e Dados Medidos"
+      "path": "/jetson/industrial-screw-inspection",
+      "image": "https://files.seeedstudio.com/wiki/reComputer-Jetson/soarm-screw-inspection-20261209/assembly-inspection-cover.gif",
+      "title": "Missing Screw Detection on Jetson Orin for Robotic Arm Assembly",
+      "date": "2026-12-08",
+      "title_cn": "基于 Jetson Orin 的机械臂装配螺丝缺失检测",
+      "title_ja": "Jetson Orin によるロボットアーム組み立て時のネジ欠落検出",
+      "title_es": "Detección de tornillos faltantes en Jetson Orin para el ensamblaje de brazos robóticos",
+      "title_pt": "Detecção de parafusos ausentes no Jetson Orin para montagem de braços robóticos"
     },
     {
-      "path": "/sensecraft_robotics_rebot_arm_102_b601_dm",
-      "image": "https://files.seeedstudio.com/wiki/sensecraft-robotics/guide-assets/rebot-arm-102-b601-dm/00-task-overview-dm-en.webp",
-      "title": "reBot Arm 102 + B601 DM Training Guide",
-      "date": "2026-09-24",
-      "title_cn": "reBot Arm 102 + B601 DM 训练指南",
-      "title_ja": "reBot Arm 102 + B601 DM トレーニングガイド",
-      "title_es": "Guía de entrenamiento reBot Arm 102 + B601 DM",
-      "title_pt": "Guia de Treinamento reBot Arm 102 + B601 DM"
+      "path": "/seeed_jetson_bsp_changelog",
+      "image": "https://files.seeedstudio.com/wiki/other/Seeed-Studio-summary.png",
+      "title": "Seeed Jetson BSP Changelog",
+      "date": "2026-12-08",
+      "title_cn": "Seeed Jetson BSP 更新日志",
+      "title_ja": "Seeed Jetson BSP 変更履歴",
+      "title_es": "Registro de cambios del BSP de Jetson de Seeed",
+      "title_pt": "Histórico de alterações do BSP Jetson da Seeed"
+    }
+  ],
+  [
+    {
+      "path": "/147_inch_touch_display_for_muse",
+      "image": "https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/147esp32_for_muse/muse_147_scene.webp",
+      "title": "1.47'' IPS Touch Display for Muse",
+      "date": "2026-12-07"
+    },
+    {
+      "path": "/sensecap_indicator_for_muse",
+      "image": "https://files.seeedstudio.com/wiki/SenseCAP/SenseCAP_Indicator/muse/indicator_muse_scene.webp",
+      "title": "SenseCAP Indicator for Muse",
+      "date": "2026-12-04",
+      "title_cn": "适用于 Muse 的 SenseCAP Indicator",
+      "title_ja": "Muse 向け SenseCAP Indicator",
+      "title_es": "SenseCAP Indicator para Muse",
+      "title_pt": "SenseCAP Indicator para Muse"
     }
   ]
 ];

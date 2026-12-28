@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Lite
+description: "Placa Seeeduino Lite con ATmega32U4 compatible con Arduino Leonardo, soporte USB HID nativo, lógica seleccionable de 3,3 V/5 V y 2 conectores Grove integrados."
 title: Seeeduino Lite
 keywords:
   - Seeeduino
@@ -9,7 +9,7 @@ sku: 102010008
 last_update:
   date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-09-03'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/es/Seeeduino_Lite/
 ---

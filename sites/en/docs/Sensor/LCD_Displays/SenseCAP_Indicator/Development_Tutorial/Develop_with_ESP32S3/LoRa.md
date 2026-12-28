@@ -1,5 +1,5 @@
 ---
-description: LoRa®
+description: "Transmit and receive sub-GHz peer-to-peer packets using the onboard SX1262 LoRa transceiver on SenseCAP Indicator D1L and D1Pro with ESP-IDF."
 title: LoRa®
 keywords:
   - SenseCAP Indicator ESP32 Development Tutorial Lora

@@ -1,5 +1,5 @@
 ---
-description: Overview
+description: "Raspberry Pi RP2040 dual-core Arm Cortex-M0+ (133 MHz, 2 MB Flash, 264 KB SRAM) board with 11 PWM/digital pins, 4 analog inputs, RGB LED, and Plus variant with PMIC."
 title: Getting Started with Seeed Studio XIAO RP2040 Series
 keywords:
   - xiao
@@ -10,7 +10,7 @@ last_update:
   date: 10/12/2026
   author: shuxu hu
 createdAt: '2023-01-16'
-updatedAt: '2026-08-25'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/XIAO-RP2040/
 ---
 
@@ -203,6 +203,10 @@ Seeed Studio XIAO RP2040 is compatible to the Seeed Studio XIAO expansion board.
 <Tabs>
 <TabItem value="XIAO RP2040" label="XIAO RP2040" default>
 
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=rp2040" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
+
 ### XIAO RP2040 Front
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-RP2040/img/XIAO_RP2040_front_pinout.png" style={{width:1000, height:'auto'}}/></div>
@@ -214,6 +218,10 @@ Seeed Studio XIAO RP2040 is compatible to the Seeed Studio XIAO expansion board.
 </TabItem>
 
 <TabItem value="XIAO RP2040 Plus" label="XIAO RP2040 Plus">
+
+<div className="interactive_pinout_container">
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=rp2040plus" target="_blank" rel="noopener noreferrer">Explore the Interactive Pinout</a>
+</div>
 
 ### XIAO RP2040 Plus Front
 

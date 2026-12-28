@@ -3,8 +3,8 @@ description: Explica por que a gravação com initrd falha com mount.nfs access 
 title: Gravação Initrd Falha em Host ZFS (mount.nfs access denied)
 tags:
   - JetPack
-  - Flashing
-  - Host PC
+  - Gravação
+  - PC host
 keywords:
   - jetson
   - flash

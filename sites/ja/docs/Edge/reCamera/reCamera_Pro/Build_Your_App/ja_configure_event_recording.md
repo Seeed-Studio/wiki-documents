@@ -1,23 +1,23 @@
 ---
-description: AI 検出、スケジュールタイマー、GPIO、シリアルポート、HTTPS、ループ、またはサウンドイベントトリガーを使用して、reCamera Pro でイベントトリガー録画を設定します。
-title: イベント録画を設定する
+description: reCamera Pro で、AI 検出、スケジュールタイマー、GPIO、シリアルポート、HTTPS、ループ、または音声イベントをトリガーとする録画を設定します。
+title: イベント録画の設定
 keywords:
   - reCamera
   - reCamera Pro
-  - recording
-  - event trigger
+  - 録画
+  - イベントトリガー
   - GPIO
-  - AI trigger
+  - AI トリガー
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_record_settings
 sku: 10003420
 sidebar_position: 6
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/ja/recamera_pro_record_settings/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # イベント録画を設定する

@@ -1,5 +1,5 @@
 ---
-description: Guia do Wio Terminal
+description: "Kit de desenvolvimento portátil Wio Terminal tudo em um com ATSAMD51P19 (Cortex-M4F de 120 MHz) + RTL8720DN (Wi-Fi de 2,4G/5G e BLE 5.0), LCD de 2,4 polegadas e 320x240, IMU, microfone, buzzer, microSD e 2 portas Grove."
 title: Guia do Wio Terminal
 keywords:
   - Grove
@@ -9,7 +9,7 @@ last_update:
   date: 08/6/2024
   author: Frank
 createdAt: '2023-07-20'
-updatedAt: '2026-03-13'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/pt-br/Wio_Terminal_Intro/
 ---
 

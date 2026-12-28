@@ -154,7 +154,7 @@ Grove - NFC (ST25DV64) 不包含 NFC 天线。因此，您需要单独购买一�
 
 #### 软件
 
-- **步骤 1.** 从 Github 下载 [ST25DV Arduino 库](https://github.com/limengdu/ST25DV)。
+- **步骤 1.** 从 Github 下载 [ST25DV Arduino 库](https://github.com/stm32duino/ST25DV)。
 
 - **步骤 2.** 参考 [如何安装库](https://wiki.seeedstudio.com/cn/How_to_install_Arduino_Library) 为 Arduino 安装库。
 

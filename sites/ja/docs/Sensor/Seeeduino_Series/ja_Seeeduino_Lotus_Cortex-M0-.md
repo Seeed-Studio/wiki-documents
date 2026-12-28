@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Lotus Cortex-M0+
+description: "Seeeduino Lotus Cortex-M0+ 32ビット ATSAMD21G18（48 MHz、256 KB フラッシュ、3.3 V ロジック）開発ボード。12個の Grove コネクタを搭載。"
 title: Seeeduino Lotus Cortex-M0+
 keywords:
   - Seeeduino
@@ -7,9 +7,9 @@ image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Seeeduino_Lotus_Cortex-M0-
 sku: 102010228
 last_update:
-  date: 05/15/2025
+  date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-05-27'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Seeeduino_Lotus_Cortex-M0-/
 ---

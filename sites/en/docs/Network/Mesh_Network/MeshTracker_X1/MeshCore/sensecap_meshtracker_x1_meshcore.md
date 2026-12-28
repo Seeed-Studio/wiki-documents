@@ -13,14 +13,19 @@ last_update:
   date: 10/30/2026
   author: Advent Jiang
 createdAt: '2026-02-28'
-updatedAt: '2026-10-30'
+updatedAt: '2026-12-16'
 url: https://wiki.seeedstudio.com/sensecap_meshtracker_x1_meshcore/
 ---
 
-# Get Started with MeshCore on SenseCAP MeshTracker X1
+<p style={{textAlign: 'center'}}><img src="https://media-cdn.seeedstudio.com/cdn-cgi/image/format=auto%2Cwidth=640%2Cquality=75/media/catalog/product/1/-/1-1100019795-sensecap-meshtracker-x1-for-meshcore.jpeg" alt="pir" width={900} height="auto" /></p>
+
+<div class="get_one_now_container" style={{textAlign: 'center'}}>
+    <a class="get_one_now_item" href="https://www.seeedstudio.com/SenseCAP-MeshTracker-X1-for-Meshcore-p-7047.html?qid=fxlglhxr_1797387019462&c_event_medium=search%3A%3Aquick_search" target="_blank">
+            <strong><span><font color={'FFFFFF'} size={"4"}> Get One Now </font></span></strong>
+    </a>
+</div>
 
 ## Firmware Flashing
-
 
 <Tabs>
 <TabItem value="111" label="Via Web Flasher">
@@ -255,6 +260,53 @@ import TabItem from '@theme/TabItem';
 
 ## FAQ
 
+### Button Shortcuts
+
+The X1 Companion firmware (v1.18.0+) supports multi-press shortcuts on the button. Each click must be within 0.5 seconds of the previous one.
+
+| Button Action | Function |
+| --- | --- |
+| Double press | Send an Advert |
+| Triple press | Cycle alert mode: Buzz+Vibe → Buzz only → Vibe only → Silent |
+| Quadruple press | Toggle GPS on / off |
+| Long press 3 s (with charging cable) | Force reset / enter DFU mode |
+
+:::note
+- On a triple press, the new alert mode is confirmed with a beep and/or a vibration, so you can switch modes without opening the app.
+- Pressing the button 4 or more times is always treated as a quadruple press.
+- For details on the long-press behavior (reboot and DFU mode), see [How to reboot the device](#how-to-reboot-the-device).
+:::
+
+### Alert & Notification Behavior
+
+When a message arrives, the device vibrates **whether or not the app is connected**. The buzzer melody for incoming messages only plays when the **app is NOT connected**, so you won't get double-notified on both the app and the device.
+
+- Alert mode changes are saved automatically and persist across reboots.
+- After switching to `Alerts: Silent` (triple press), there is no beep or vibration confirmation. Triple press once more to switch back to `Alerts: Buzz+Vibe` and you will hear the beep and feel the vibration again.
+
+### Status LED Indicators
+
+The RGB status LED uses different colors to indicate the device state:
+
+| LED Effect | Meaning |
+| --- | --- |
+| Rainbow sweep (~1.2 s) | Powering on |
+| Rainbow sweep (~0.8 s) | New message received |
+| Green short blink (every 4 s) | Normal heartbeat — everything OK, no unread messages |
+| Blue short blink | App connected |
+| Amber blink (every 4 s) | Unread messages |
+| Red short blink | Low battery (below 3.5 V) |
+| Amber breathing | Charging (when there are no unread messages) |
+| Dim green solid | Charge complete |
+
+Priority when several conditions apply: **Red (low battery) > Amber (unread) > Blue (connected) > Green (heartbeat)**. Charging indicators (breathing / solid green) are only shown when there are no unread messages, so they never mask an unread reminder.
+
+### Battery & Charging
+
+- The battery percentage shown in the app is mapped linearly from 3.0 V (0%) to 4.2 V (100%).
+  - This applies to the MeshCore Companion firmware. The Meshtastic firmware instead uses the OCV lookup table shown in [Battery Mapping](#battery-mapping).
+- When the battery voltage drops below **3.5 V**, the status LED starts blinking red. Charge the device when you see the red blink.
+- While charging, the LED breathes amber; when fully charged it stays dim green (as long as there are no unread messages).
 
 ### How to check the device ID
 
@@ -279,6 +331,41 @@ For example, the device ID of the device below would be `A0D4`
    If you want to get out of DFU mode, just press and hold the button, then connect the charging cable, release the button immediately.
 
  :::
+
+### Device appears bricked
+
+If the device stops responding after a reboot, with no LED indication and no serial port detected by your computer, the cause may be a known issue in MeshCore v1.18.0. The device fails to start when the contact list exceeds its capacity and `Overwrite Oldest` is enabled. This issue has been fixed in [v1.19.0](https://github.com/meshcore-dev/MeshCore/pull/3782). To recover the device, enter DFU mode manually first: press and hold the button, connect the device to your computer with a USB cable, and keep holding the button until the white LED stays on.
+
+**Method 1: Update the firmware**
+
+In the [MeshCore Web Flasher](https://flasher.meshcore.io/), choose `Seeed Studio SenseCAP MeshTracker X1` and update the `Companion Bluetooth` firmware to v1.19.0 or later. Skip `Erase Flash` so that your existing data is kept where possible.
+
+**Method 2: Erase and reflash**
+
+If the device still fails to start, enter DFU mode manually again, then click `Erase Flash` in the Web Flasher. After the erase is complete, enter DFU mode again and install the `Companion Bluetooth` firmware (v1.19.0 or later).
+
+:::warning
+Erasing the flash may delete your device identity, contacts, and settings.
+:::
+
+If the device still cannot be recovered, please contact [technical support](#tech-support--product-discussion).
+
+### Why am I not receiving messages?
+
+If your device seems connected but you are not receiving messages, check the following in order:
+
+1. **Same channel**: Make sure both devices have selected the same channel (for group channels, the channel name and preshared key must match exactly).
+2. **Same LoRa region / frequency**: Both devices must be set to the same region, and therefore the same frequency. See [Configure the LoRa](#configure-the-lora).
+3. **Within range**: MeshCore uses line-of-sight friendly LoRa transmission. Outdoor open areas reach much farther than indoors; walls, buildings and terrain significantly reduce range. Move both devices to an open location and try again.
+4. **Radio conditions**: Check the signal quality reports on both devices, see [Signal Quality](#signal-quality). If the signal is weak, move the nodes closer together or add a repeater between them.
+
+### Why can I receive another node's adverts when it can't receive mine?
+
+If you regularly receive another node's adverts but it rarely receives yours, you may have an **asymmetric link**. Differences in transmit power or interference near one receiver can make one direction less reliable. One missed advert alone does not indicate a hardware fault.
+
+1. Match the frequency, bandwidth, spreading factor and coding rate on both radios.
+2. At short range in an open area, take turns sending a **zero-hop advert**. Check for a new advert at each end. A flood advert can travel through repeaters and cannot confirm a direct link.
+3. Repeat at the original distance. If only one radio misses adverts, raise the antennas or move that radio away from sources of interference and try again.
 
 ## Troubleshooting
 
@@ -452,6 +539,11 @@ When you have completed the above steps, then you can follow this [step](https:/
 
       To achieve the best signal effect, please use the device in an open, unobstructed area with minimal interference for use.
 
+### Battery Mapping
+
+```bash
+#define OCV_ARRAY 4290, 4118, 4002, 3889, 3798, 3728, 3677, 3643, 3594, 3500, 3100
+```
 
 ## Tech Support & Product Discussion
 

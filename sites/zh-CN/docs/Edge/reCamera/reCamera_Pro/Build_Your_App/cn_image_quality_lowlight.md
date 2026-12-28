@@ -1,23 +1,23 @@
 ---
-description: 配置主码流和子码流编码，调节亮度、曝光和昼夜切换，以在 reCamera Pro 的低照度环境下获得可用图像。
-title: 图像质量与低照度
+description: 配置主码流和子码流编码，调整亮度、曝光和日夜切换，以便在低光照条件下通过 reCamera Pro 获取可用图像。
+title: 图像质量与低光照
 keywords:
   - reCamera
   - reCamera Pro
   - 图像质量
-  - 低照度
+  - 低光照
   - 曝光
-  - 昼夜
+  - 日夜
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_image_quality
 sku: 10003420
 sidebar_position: 2
 last_update:
   date: 09/21/2026
-  author: MOSS
+  author: yylin
 url: https://wiki.seeedstudio.com/cn/recamera_pro_image_quality/
-createdAt: '2026-09-23'
-updatedAt: '2026-09-23'
+createdAt: '2026-09-21'
+updatedAt: '2026-09-21'
 ---
 
 # 图像质量与低照度

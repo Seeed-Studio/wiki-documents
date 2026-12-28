@@ -461,16 +461,17 @@
 }
 
 .rebot-demo-details > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  /* Keep text and inline code in one flow, with the marker positioned separately. */
+  position: relative;
+  display: block;
   margin: 0 -1rem;
   padding: 0.8rem 1rem;
+  padding-inline-end: 2.75rem;
   cursor: pointer;
   color: var(--ifm-font-color-base);
   font-weight: 700;
   list-style: none;
+  overflow-wrap: anywhere;
 }
 
 .rebot-demo-details > summary::-webkit-details-marker {
@@ -485,13 +486,29 @@
 
 .rebot-demo-details > summary::after {
   content: '+';
-  flex: 0 0 auto;
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 1rem;
+  transform: translateY(-50%);
+  pointer-events: none;
   font-size: 1.2rem;
   line-height: 1;
 }
 
 .rebot-demo-details[open]:not([data-collapsed='true']) > summary::after {
   content: '−';
+}
+
+.robotics-doc .rebot-demo-details {
+  margin-bottom: 1.25rem;
+}
+
+.robotics-doc .rebot-demo-details > summary {
+  padding-inline-end: 1rem;
+}
+
+.robotics-doc .rebot-demo-details > summary::after {
+  display: none;
 }
 
 .rebot-demo-details > summary:focus-visible {
@@ -605,6 +622,82 @@
   padding: 1rem 0;
 }
 
+/* RS FAQ: the list sits outside .rebot-page, so use theme tokens directly. */
+.robotics-doc .theme-doc-markdown .rebot-rs-faq .content-details {
+  --docusaurus-details-decoration-color: var(--ifm-color-emphasis-300);
+  margin: 0.7rem 0;
+  padding: 0 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 14px;
+  background: var(--ifm-background-surface-color);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.robotics-doc .theme-doc-markdown .rebot-rs-faq .content-details > summary {
+  position: relative;
+  display: block;
+  margin: 0 -1rem;
+  padding: 0.9rem 1rem;
+  padding-inline-end: 2.55rem;
+  color: var(--ifm-font-color-base);
+  font-weight: 700;
+  line-height: 1.5;
+  border-radius: 13px;
+  overflow-wrap: anywhere;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.robotics-doc .theme-doc-markdown .rebot-rs-faq .content-details > summary::before {
+  content: none;
+}
+
+.robotics-doc .theme-doc-markdown .rebot-rs-faq .content-details > summary::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 1rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-75%) rotate(45deg);
+  pointer-events: none;
+  transition: transform 200ms ease;
+}
+
+.robotics-doc .theme-doc-markdown .rebot-rs-faq .content-details:is([data-collapsed='false'], [open]:not([data-collapsed])) > summary::after {
+  transform: translateY(-25%) rotate(225deg);
+}
+
+.robotics-doc .theme-doc-markdown .rebot-rs-faq .content-details:focus-within {
+  border-color: var(--ifm-color-primary);
+}
+
+.robotics-doc .theme-doc-markdown .rebot-rs-faq .content-details > summary:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -3px;
+}
+
+@media (hover: hover) {
+  .robotics-doc .theme-doc-markdown .rebot-rs-faq .content-details:hover {
+    border-color: var(--ifm-color-primary);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  .robotics-doc .theme-doc-markdown .rebot-rs-faq .content-details > summary:hover {
+    color: var(--ifm-color-primary);
+    background: var(--ifm-color-emphasis-100);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robotics-doc .theme-doc-markdown .rebot-rs-faq .content-details,
+  .robotics-doc .theme-doc-markdown .rebot-rs-faq .content-details > summary,
+  .robotics-doc .theme-doc-markdown .rebot-rs-faq .content-details > summary::after {
+    transition: none;
+  }
+}
+
 /* 安全提示 */
 .safety-alert {
   display: grid;
@@ -671,6 +764,50 @@
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+.rebot-simulation-launch {
+  --launch-ink: #181a1b;
+  --launch-accent: #ff6b2b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.625rem 1.25rem;
+  border: 2px solid var(--launch-ink);
+  border-radius: 10px;
+  background: var(--launch-accent);
+  color: var(--launch-ink);
+  font-weight: 800;
+  box-shadow: 4px 4px 0 var(--launch-ink);
+}
+
+.rebot-simulation-launch:hover {
+  background: #ff7c43;
+  color: var(--launch-ink);
+  text-decoration: none;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--launch-ink);
+}
+
+.rebot-simulation-launch:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--launch-ink);
+}
+
+.rebot-simulation-launch:focus-visible {
+  outline: 2px solid var(--ifm-font-color-base);
+  outline-offset: 3px;
+}
+
+.rebot-simulation-launch span {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1.5px solid var(--launch-ink);
+  border-radius: 5px;
+  background: #fffdf7;
 }
 
 /* 图片 */
@@ -895,6 +1032,48 @@ html[data-theme='dark'] .course-path-item.active {
   syntax: "<angle>";
   initial-value: 0deg;
   inherits: true;
+}
+
+.rebot-purchase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1.1rem 0 1.35rem;
+}
+
+.rebot-purchase .rebot-buy-button-group {
+  margin: 0;
+}
+
+.rebot-purchase button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.rebot-purchase-options:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.rebot-purchase--compact {
+  display: inline-flex;
+  align-items: flex-start;
+  margin: 0;
+  vertical-align: middle;
+}
+
+.rebot-purchase--compact .rebot-buy-button {
+  min-height: 2rem;
+  padding: 0.3rem 0.65rem;
+  gap: 0.3rem;
+  font-size: 0.875rem;
+}
+
+.rebot-purchase--compact .rebot-purchase-options {
+  justify-content: flex-start;
 }
 
 .rebot-buy-button-group {
@@ -1379,4 +1558,39 @@ html[data-theme='dark'] .get-one-now-panel {
     width: 100%;
     padding: 0.8rem 1.25rem;
   }
+}
+
+/* 宽表格横向滚动。仅作用于显式标记 .wiki-responsive-table 的容器；
+   页面需按需引用本文件后才会生效，不会自动应用到普通表格。 */
+.theme-doc-markdown .wiki-responsive-table {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin-block: var(--ifm-paragraph-margin-bottom);
+  overflow-x: auto;
+}
+
+.theme-doc-markdown .wiki-responsive-table:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.theme-doc-markdown .wiki-responsive-table > table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  table-layout: auto;
+}
+
+.theme-doc-markdown .wiki-responsive-table :is(th, td) {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.theme-doc-markdown .wiki-responsive-table :is(th, td) code {
+  white-space: normal;
+}
+
+.theme-doc-markdown .wiki-responsive-table table:has(tr > :nth-child(4)) :is(th, td) {
+  min-width: 7rem;
 }
