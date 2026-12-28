@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-21T02:24:41.947Z",
+  "generatedAt": "2026-12-28T02:24:55.592Z",
   "owner": "Seeed-Studio",
   "repo": "wiki-documents",
   "category": "Q&A",
-  "duplicateTitles": 1020,
-  "pathnameTermCount": 2172,
+  "duplicateTitles": 1014,
+  "pathnameTermCount": 2169,
   "usePathnameTerm": [
     "/Bluetooth_Bee_Standalone/",
     "/Connecting-to-TTN/",
@@ -207,6 +207,7 @@
     "/Seeed_Elderly/weekly_wiki/2026/wiki261123/",
     "/Seeed_Elderly/weekly_wiki/2026/wiki261130/",
     "/Seeed_Elderly/weekly_wiki/2026/wiki261207/",
+    "/Seeed_Elderly/weekly_wiki/2026/wiki261214/",
     "/Seeeduino-XIAO-CircuitPython/",
     "/SenseCAP_Indicator_ESP32_Wi-Fi/",
     "/SenseCAP_T1000_tracker/Introduction/",
@@ -233,6 +234,7 @@
     "/bluetooth_beacon03_for_tracker_introduction/",
     "/cloud/sensecraft-data/sensecraft-data-platform/overview/",
     "/cn/",
+    "/cn/7inch09_epaper_kit_with_esp_idf/",
     "/cn/Arch_BLE/",
     "/cn/Arch_GPRS/",
     "/cn/Arch_GPRS_V2/",
@@ -427,6 +429,7 @@
     "/cn/SenseCAP_Indicator_Application_ChatGPT/",
     "/cn/SenseCAP_Indicator_Application_Home_Assistant/",
     "/cn/SenseCAP_Indicator_Application_Matter/",
+    "/cn/SenseCAP_Indicator_ChatGPT/",
     "/cn/SenseCAP_Indicator_ESP32_BLE/",
     "/cn/SenseCAP_Indicator_ESP32_LoRa/",
     "/cn/SenseCAP_Indicator_ESP32_Wi-Fi/",
@@ -536,6 +539,7 @@
     "/cn/get_started_with_meshtastic_solar_node/",
     "/cn/get_started_with_meshtastic_wio_tracker_l1/",
     "/cn/get_started_with_meshtastic_wio_tracker_l2/",
+    "/cn/get_started_with_other_mesh_firmware/",
     "/cn/getting_started_1.14_inch_display_nrf52840/",
     "/cn/getting_started_with_rs485_vision_ai_cam/",
     "/cn/getting_started_with_seeedstudio_beaglebone_green_eco/",
@@ -582,6 +586,7 @@
     "/cn/meshtastic_node_monitor_l2/",
     "/cn/meshtastic_source_code_practical_tutorial_solar_node/",
     "/cn/meshtastic_source_code_practical_tutorial_t1000_e/",
+    "/cn/meshtracker_x1_lr2021_esphome_meshtastic/",
     "/cn/mmwave_for_xiao/",
     "/cn/orbbec_gemini2/",
     "/cn/pt-br/",
@@ -634,27 +639,15 @@
     "/cn/sensecraft-data-platform/tutorials/dashboard/",
     "/cn/t1000e_for_lorawan_introduction/",
     "/cn/tags/",
-    "/cn/tags/agents/",
     "/cn/tags/agx-thor/",
-    "/cn/tags/ai-model-optimize/",
-    "/cn/tags/ai-model-train/",
     "/cn/tags/ai/",
     "/cn/tags/bsp/",
-    "/cn/tags/carrier-board/",
-    "/cn/tags/cloud/",
-    "/cn/tags/data-label/",
     "/cn/tags/deepseek/",
-    "/cn/tags/device-tree/",
-    "/cn/tags/device/",
     "/cn/tags/dtb/",
     "/cn/tags/dtbo/",
     "/cn/tags/dts/",
     "/cn/tags/dtsi/",
-    "/cn/tags/embedded-computer/",
-    "/cn/tags/embodied-ai/",
-    "/cn/tags/flash-jetpack/",
     "/cn/tags/home-assistant/",
-    "/cn/tags/interface/",
     "/cn/tags/j-501/",
     "/cn/tags/jet-pack/",
     "/cn/tags/jetson-agx-orin/",
@@ -662,7 +655,6 @@
     "/cn/tags/llm/",
     "/cn/tags/mcp/",
     "/cn/tags/micro-bit/",
-    "/cn/tags/mini-pc-jetpack-flash/",
     "/cn/tags/nvidia-jetson-h-01/",
     "/cn/tags/re-bot-arm/",
     "/cn/tags/re-computer-classic-j-501/",
@@ -673,14 +665,11 @@
     "/cn/tags/re-computer-robotics/",
     "/cn/tags/re-computer-super/",
     "/cn/tags/re-computer/",
-    "/cn/tags/remote-manage/",
     "/cn/tags/roboflow/",
-    "/cn/tags/robots/",
     "/cn/tags/seeed-agx-orin-dev-kit/",
     "/cn/tags/sense-craft-app/",
     "/cn/tags/sense-craft-data-platform/",
     "/cn/tags/sense-craft/",
-    "/cn/tags/smart-retail/",
     "/cn/tags/super/",
     "/cn/tags/tensor-rt/",
     "/cn/tags/vlm/",
@@ -705,6 +694,7 @@
     "/cn/xiao_075inch_epaper_panel_arduino/",
     "/cn/xiao_075inch_epaper_panel_esphome/",
     "/cn/xiao_ble_microblocks/",
+    "/cn/xiao_console_for_can_hardware_experiments/",
     "/cn/xiao_esp32c5_bluetooth_usage/",
     "/cn/xiao_esp32c5_wifi_usage/",
     "/cn/xiao_esp32c6_espnow/",
@@ -1260,6 +1250,7 @@
     "/es/xiao_075inch_epaper_panel_arduino/",
     "/es/xiao_075inch_epaper_panel_esphome/",
     "/es/xiao_ble_microblocks/",
+    "/es/xiao_console_for_can_hardware_experiments/",
     "/es/xiao_esp32c5_bluetooth_usage/",
     "/es/xiao_esp32c5_esp-mesh_audio/",
     "/es/xiao_esp32c5_wifi_usage/",
@@ -1298,6 +1289,7 @@
     "/ja/",
     "/ja/315MHz_Simple_RF_Link_Kit/",
     "/ja/4WD_Driver_Platform_V1.0/",
+    "/ja/7inch09_epaper_kit_with_esp_idf/",
     "/ja/Arch_BLE/",
     "/ja/Arch_GPRS/",
     "/ja/Arch_GPRS_V2/",
@@ -1650,6 +1642,7 @@
     "/ja/Wio-Lite-MG126/",
     "/ja/Wio-Lite-W600/",
     "/ja/Wio-RP2040-with-Arduino-WIFI/",
+    "/ja/Wio-Terminal-Battery-Chassis/",
     "/ja/Wio-Terminal-FS-Overview/",
     "/ja/Wio-Terminal-IO-I2C/",
     "/ja/Wio-Terminal-IO-Overview/",
@@ -1801,6 +1794,7 @@
     "/ja/meshtastic_source_code_practical_tutorial_meshtracker_x1/",
     "/ja/meshtastic_source_code_practical_tutorial_solar_node/",
     "/ja/meshtastic_source_code_practical_tutorial_t1000_e/",
+    "/ja/meshtracker_x1_lr2021_esphome_meshtastic/",
     "/ja/microbit_wiki_page/",
     "/ja/mid360/",
     "/ja/mission_pack_intro_v3/",
@@ -1891,6 +1885,7 @@
     "/ja/sensecap_app_introduction/",
     "/ja/sensecap_combo_introduction/",
     "/ja/sensecap_indicator_meshtastic_main_page/",
+    "/ja/sensecap_meshtracker_x1_meshcore/",
     "/ja/sensecap_t1000_tracker/",
     "/ja/sensecap_t2000_tracker_helium/",
     "/ja/sensecraft-ai/overview/",
@@ -1936,6 +1931,7 @@
     "/ja/xiao_075inch_epaper_panel_arduino/",
     "/ja/xiao_075inch_epaper_panel_esphome/",
     "/ja/xiao_ble_microblocks/",
+    "/ja/xiao_console_for_can_hardware_experiments/",
     "/ja/xiao_debug_mate_power/",
     "/ja/xiao_esp32c3_nuttx/",
     "/ja/xiao_esp32c6_espnow/",
@@ -2168,6 +2164,7 @@
     "/xiao_075inch_epaper_panel_arduino/",
     "/xiao_075inch_epaper_panel_esphome/",
     "/xiao_ble_microblocks/",
+    "/xiao_console_for_can_hardware_experiments/",
     "/xiao_esp32c5_bluetooth_usage/",
     "/xiao_esp32c5_wifi_usage/",
     "/xiao_esp32c6_bluetooth/",
@@ -2307,19 +2304,6 @@
       ]
     },
     {
-      "title": "One doc tagged with \"agents\" | Seeed Studio Wiki",
-      "keepPathname": "/tags/agents/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/tags/agents/",
-        "/tags/agents/"
-      ],
-      "others": [
-        "/cn/tags/agents/"
-      ]
-    },
-    {
       "title": "One doc tagged with \"AGX Thor\" | Seeed Studio Wiki",
       "keepPathname": "/tags/agx-thor/",
       "keepDiscussionUrl": null,
@@ -2333,19 +2317,6 @@
       ]
     },
     {
-      "title": "One doc tagged with \"Cloud\" | Seeed Studio Wiki",
-      "keepPathname": "/tags/cloud/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/tags/cloud/",
-        "/tags/cloud/"
-      ],
-      "others": [
-        "/cn/tags/cloud/"
-      ]
-    },
-    {
       "title": "One doc tagged with \"deepseek\" | Seeed Studio Wiki",
       "keepPathname": "/tags/deepseek/",
       "keepDiscussionUrl": null,
@@ -2356,58 +2327,6 @@
       ],
       "others": [
         "/cn/tags/deepseek/"
-      ]
-    },
-    {
-      "title": "One doc tagged with \"device\" | Seeed Studio Wiki",
-      "keepPathname": "/tags/device/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/tags/device/",
-        "/tags/device/"
-      ],
-      "others": [
-        "/cn/tags/device/"
-      ]
-    },
-    {
-      "title": "One doc tagged with \"embedded computer\" | Seeed Studio Wiki",
-      "keepPathname": "/tags/embedded-computer/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/tags/embedded-computer/",
-        "/tags/embedded-computer/"
-      ],
-      "others": [
-        "/cn/tags/embedded-computer/"
-      ]
-    },
-    {
-      "title": "One doc tagged with \"Flash Jetpack\" | Seeed Studio Wiki",
-      "keepPathname": "/tags/flash-jetpack/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/tags/flash-jetpack/",
-        "/tags/flash-jetpack/"
-      ],
-      "others": [
-        "/cn/tags/flash-jetpack/"
-      ]
-    },
-    {
-      "title": "One doc tagged with \"Interface\" | Seeed Studio Wiki",
-      "keepPathname": "/tags/interface/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/tags/interface/",
-        "/tags/interface/"
-      ],
-      "others": [
-        "/cn/tags/interface/"
       ]
     },
     {
@@ -2528,32 +2447,6 @@
       ]
     },
     {
-      "title": "One doc tagged with \"Remote Manage\" | Seeed Studio Wiki",
-      "keepPathname": "/tags/remote-manage/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/tags/remote-manage/",
-        "/tags/remote-manage/"
-      ],
-      "others": [
-        "/cn/tags/remote-manage/"
-      ]
-    },
-    {
-      "title": "One doc tagged with \"robots\" | Seeed Studio Wiki",
-      "keepPathname": "/tags/robots/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/tags/robots/",
-        "/tags/robots/"
-      ],
-      "others": [
-        "/cn/tags/robots/"
-      ]
-    },
-    {
       "title": "One doc tagged with \"SenseCraft App\" | Seeed Studio Wiki",
       "keepPathname": "/tags/sense-craft-app/",
       "keepDiscussionUrl": null,
@@ -2590,19 +2483,6 @@
       ],
       "others": [
         "/cn/tags/sense-craft/"
-      ]
-    },
-    {
-      "title": "One doc tagged with \"smart-retail\" | Seeed Studio Wiki",
-      "keepPathname": "/tags/smart-retail/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/tags/smart-retail/",
-        "/tags/smart-retail/"
-      ],
-      "others": [
-        "/cn/tags/smart-retail/"
       ]
     },
     {
@@ -10416,11 +10296,13 @@
       "pages": [
         "/es/SenseCAP_Indicator_ChatGPT/",
         "/ja/SenseCAP_Indicator_ChatGPT/",
-        "/SenseCAP_Indicator_ChatGPT/"
+        "/SenseCAP_Indicator_ChatGPT/",
+        "/cn/SenseCAP_Indicator_ChatGPT/"
       ],
       "others": [
         "/es/SenseCAP_Indicator_ChatGPT/",
-        "/ja/SenseCAP_Indicator_ChatGPT/"
+        "/ja/SenseCAP_Indicator_ChatGPT/",
+        "/cn/SenseCAP_Indicator_ChatGPT/"
       ]
     },
     {
@@ -15316,7 +15198,8 @@
         "/Seeed_Elderly/weekly_wiki/2026/wiki261116/",
         "/Seeed_Elderly/weekly_wiki/2026/wiki261123/",
         "/Seeed_Elderly/weekly_wiki/2026/wiki261130/",
-        "/Seeed_Elderly/weekly_wiki/2026/wiki261207/"
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261207/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261214/"
       ],
       "others": [
         "/Seeed_Elderly/weekly_wiki/2023/wiki1030/",
@@ -15483,7 +15366,8 @@
         "/Seeed_Elderly/weekly_wiki/2026/wiki261116/",
         "/Seeed_Elderly/weekly_wiki/2026/wiki261123/",
         "/Seeed_Elderly/weekly_wiki/2026/wiki261130/",
-        "/Seeed_Elderly/weekly_wiki/2026/wiki261207/"
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261207/",
+        "/Seeed_Elderly/weekly_wiki/2026/wiki261214/"
       ]
     },
     {
@@ -15648,32 +15532,6 @@
       ]
     },
     {
-      "title": "2 docs tagged with \"AI model optimize\" | Seeed Studio Wiki",
-      "keepPathname": "/tags/ai-model-optimize/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/tags/ai-model-optimize/",
-        "/tags/ai-model-optimize/"
-      ],
-      "others": [
-        "/cn/tags/ai-model-optimize/"
-      ]
-    },
-    {
-      "title": "5 docs tagged with \"AI model train\" | Seeed Studio Wiki",
-      "keepPathname": "/tags/ai-model-train/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/tags/ai-model-train/",
-        "/tags/ai-model-train/"
-      ],
-      "others": [
-        "/cn/tags/ai-model-train/"
-      ]
-    },
-    {
       "title": "2 docs tagged with \"AI\" | Seeed Studio Wiki",
       "keepPathname": "/tags/ai/",
       "keepDiscussionUrl": null,
@@ -15697,45 +15555,6 @@
       ],
       "others": [
         "/cn/tags/bsp/"
-      ]
-    },
-    {
-      "title": "One doc tagged with \"carrier board\" | Seeed Studio Wiki",
-      "keepPathname": "/tags/carrier-board/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/tags/carrier-board/",
-        "/tags/carrier-board/"
-      ],
-      "others": [
-        "/cn/tags/carrier-board/"
-      ]
-    },
-    {
-      "title": "6 docs tagged with \"Data Label\" | Seeed Studio Wiki",
-      "keepPathname": "/tags/data-label/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/tags/data-label/",
-        "/tags/data-label/"
-      ],
-      "others": [
-        "/cn/tags/data-label/"
-      ]
-    },
-    {
-      "title": "One doc tagged with \"device tree\" | Seeed Studio Wiki",
-      "keepPathname": "/tags/device-tree/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/tags/device-tree/",
-        "/tags/device-tree/"
-      ],
-      "others": [
-        "/cn/tags/device-tree/"
       ]
     },
     {
@@ -15791,19 +15610,6 @@
       ]
     },
     {
-      "title": "One doc tagged with \"Embodied AI\" | Seeed Studio Wiki",
-      "keepPathname": "/tags/embodied-ai/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/tags/embodied-ai/",
-        "/tags/embodied-ai/"
-      ],
-      "others": [
-        "/cn/tags/embodied-ai/"
-      ]
-    },
-    {
       "title": "3 docs tagged with \"Home Assistant\" | Seeed Studio Wiki",
       "keepPathname": "/tags/home-assistant/",
       "keepDiscussionUrl": null,
@@ -15853,19 +15659,6 @@
       ],
       "others": [
         "/cn/tags/micro-bit/"
-      ]
-    },
-    {
-      "title": "3 docs tagged with \"Mini PC Jetpack Flash\" | Seeed Studio Wiki",
-      "keepPathname": "/tags/mini-pc-jetpack-flash/",
-      "keepDiscussionUrl": null,
-      "keepDiscussionNumber": null,
-      "pages": [
-        "/cn/tags/mini-pc-jetpack-flash/",
-        "/tags/mini-pc-jetpack-flash/"
-      ],
-      "others": [
-        "/cn/tags/mini-pc-jetpack-flash/"
       ]
     },
     {
@@ -17714,6 +17507,136 @@
       ],
       "others": [
         "/pt-br/easyskymesh_wio_tracker_l1/"
+      ]
+    },
+    {
+      "title": "ESP-IDF Cookbook | Seeed Studio Wiki",
+      "keepPathname": "/7inch09_epaper_kit_with_esp_idf/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/7inch09_epaper_kit_with_esp_idf/",
+        "/ja/7inch09_epaper_kit_with_esp_idf/",
+        "/7inch09_epaper_kit_with_esp_idf/"
+      ],
+      "others": [
+        "/cn/7inch09_epaper_kit_with_esp_idf/",
+        "/ja/7inch09_epaper_kit_with_esp_idf/"
+      ]
+    },
+    {
+      "title": "MeshCore 入门指南 | Seeed Studio Wiki",
+      "keepPathname": null,
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/get_started_with_other_mesh_firmware/"
+      ],
+      "others": [
+        "/cn/get_started_with_other_mesh_firmware/"
+      ]
+    },
+    {
+      "title": "使用 ESPHome 在 MeshTracker X1 上开发 LR2021 | Seeed Studio Wiki",
+      "keepPathname": "/cn/meshtracker_x1_lr2021_esphome_meshcore/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/meshtracker_x1_lr2021_esphome_meshcore/",
+        "/cn/meshtracker_x1_lr2021_esphome_meshtastic/"
+      ],
+      "others": [
+        "/cn/meshtracker_x1_lr2021_esphome_meshtastic/"
+      ]
+    },
+    {
+      "title": "硬件实验 | Seeed Studio Wiki",
+      "keepPathname": "/cn/xiao_robot_kit_hardware_experiments/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/cn/xiao_console_for_can_hardware_experiments/",
+        "/cn/xiao_robot_kit_hardware_experiments/"
+      ],
+      "others": [
+        "/cn/xiao_console_for_can_hardware_experiments/"
+      ]
+    },
+    {
+      "title": "Experimentos de hardware | Seeed Studio Wiki",
+      "keepPathname": "/es/xiao_robot_kit_hardware_experiments/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/es/xiao_console_for_can_hardware_experiments/",
+        "/es/xiao_robot_kit_hardware_experiments/"
+      ],
+      "others": [
+        "/es/xiao_console_for_can_hardware_experiments/"
+      ]
+    },
+    {
+      "title": "ESPHome を使用した MeshTracker X1 の LR2021 開発 | Seeed Studio Wiki",
+      "keepPathname": "/ja/meshtracker_x1_lr2021_esphome_meshcore/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/meshtracker_x1_lr2021_esphome_meshcore/",
+        "/ja/meshtracker_x1_lr2021_esphome_meshtastic/"
+      ],
+      "others": [
+        "/ja/meshtracker_x1_lr2021_esphome_meshtastic/"
+      ]
+    },
+    {
+      "title": "MeshCore 入門 | Seeed Studio Wiki",
+      "keepPathname": null,
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/sensecap_meshtracker_x1_meshcore/"
+      ],
+      "others": [
+        "/ja/sensecap_meshtracker_x1_meshcore/"
+      ]
+    },
+    {
+      "title": "Wio Terminal Battery Chassis | Seeed Studio Wiki",
+      "keepPathname": "/Wio-Terminal-Battery-Chassis/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/Wio-Terminal-Battery-Chassis/",
+        "/Wio-Terminal-Battery-Chassis/"
+      ],
+      "others": [
+        "/ja/Wio-Terminal-Battery-Chassis/"
+      ]
+    },
+    {
+      "title": "ハードウェア実験 | Seeed Studio Wiki",
+      "keepPathname": "/ja/xiao_robot_kit_hardware_experiments/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/ja/xiao_console_for_can_hardware_experiments/",
+        "/ja/xiao_robot_kit_hardware_experiments/"
+      ],
+      "others": [
+        "/ja/xiao_console_for_can_hardware_experiments/"
+      ]
+    },
+    {
+      "title": "Hardware Experiments | Seeed Studio Wiki",
+      "keepPathname": "/xiao_robot_kit_hardware_experiments/",
+      "keepDiscussionUrl": null,
+      "keepDiscussionNumber": null,
+      "pages": [
+        "/xiao_console_for_can_hardware_experiments/",
+        "/xiao_robot_kit_hardware_experiments/"
+      ],
+      "others": [
+        "/xiao_console_for_can_hardware_experiments/"
       ]
     }
   ]
