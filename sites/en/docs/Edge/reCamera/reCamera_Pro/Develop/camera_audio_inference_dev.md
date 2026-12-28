@@ -13,9 +13,10 @@ keywords:
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_media_dev
 sku: 10003420
-sidebar_position: 5
+sidebar_position: 4
+sidebar_label: 'Work with Camera, Audio, and Inference'
 last_update:
-  date: '2026-12-22'
+  date: '2026-12-28'
   author: yylin
 url: https://wiki.seeedstudio.com/recamera_pro_media_dev/
 createdAt: '2026-09-21'

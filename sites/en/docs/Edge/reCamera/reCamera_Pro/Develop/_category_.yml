@@ -1,5 +1,5 @@
 position: 4 # float position is supported
-label: '4. Develop Your Own App'
+label: '4. Develop Applications'
 collapsible: true # make the category collapsible
 collapsed: true # keep the category collapsed by default
 className: recamera_pro_develop
