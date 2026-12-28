@@ -1,5 +1,5 @@
 ---
-description: reSpeaker Flex は XMOS XVF3800 を搭載した強力なモジュラー音声システムで、交換可能な円形および直線型の 4 マイクアレイにより、ロボット工学やスマートデバイスに最適な、正確な 360° または指向性オーディオキャプチャを実現します。
+description: reSpeaker Flex は XMOS XVF3800 を搭載した高性能なモジュール式音声システムです。交換可能な円形および直線型の4マイクアレイにより、360°全方向または指向性のある正確な音声収録が可能で、ロボットやスマートデバイスに最適です。
 title: reSpeaker Flex と XIAO ESP32S3 の I2S テスト
 keywords:
   - reSpeaker Flex
@@ -16,13 +16,13 @@ updatedAt: '2026-04-17'
 url: https://wiki.seeedstudio.com/ja/respeaker_flex_xiao_i2s/
 ---
 
-このプロジェクトは、**XIAO ESP32S3** と **ReSpeaker Flex** 間の I2S インターフェースの機能を検証するためのテストスケッチです。目的は、I2S バスを介したデータの送受信が正しく動作していることを確認することです。そのために、このスケッチは合成の矩形波オーディオ信号を生成し、それを I2S インターフェースへ書き込みます。続いて、ReSpeaker Flex のマイクアレイからオーディオデータを読み取り、受信したサンプルの整合性を検証します。
+このプロジェクトは、**XIAO ESP32S3** と **ReSpeaker Flex** 間の I2S インターフェースの動作を検証するためのテストスケッチです。I2S バスを介したデータの送受信が正常に動作することを確認します。そのために、スケッチは合成された矩形波の音声信号を生成し、I2S インターフェースに書き込みます。次に、ReSpeaker Flex のマイクアレイから音声データを読み取り、受信したサンプルの整合性を検証します。
 
 
 
 <table align="center">
   <tr>
-    <th>reSpeaker Flex XVF3800 Linear と XIAO ESP32S3</th>
+    <th>reSpeaker Flex XVF3800 Linear と XIAO ESP32S3 </th>
     <th>reSpeaker Flex XVF3800 Circular と XIAO ESP32S3</th>
 
   </tr>
@@ -49,9 +49,9 @@ url: https://wiki.seeedstudio.com/ja/respeaker_flex_xiao_i2s/
 </table>
 
 
-## 動作概要
+## 動作の仕組み
 
-このスケッチは、XIAO ESP32S3 と ReSpeaker Flex 間のフルデュプレックス I2S 通信をテストします。440 Hz の矩形波信号を生成し、それを I2S 送信ラインへ連続的に書き込みながら、同時にマイクアレイから入力されるオーディオサンプルを読み取ります。受信データは、基本的な整合性チェックとして有効（ゼロ以外）のサンプル数をカウントするために解析されます。有効サンプル数に基づいて、プログラムは I2S 受信経路が正しく機能しているかどうかを判定します。
+このスケッチは、XIAO ESP32S3 と ReSpeaker Flex 間の全二重 I2S 通信をテストします。440 Hz の矩形波信号を生成して I2S 送信ラインに連続的に書き込むと同時に、マイクアレイから入力される音声サンプルを読み取ります。受信データを分析し、基本的な整合性チェックとして有効な（ゼロ以外の）サンプルを数えます。プログラムは有効なサンプル数に基づいて、I2S 受信経路が正常に動作しているかどうかを判断します。
 
 ```c
 #include "AudioTools.h"
@@ -101,7 +101,8 @@ void setup() {
   cfg.pin_ws = 7;
   cfg.pin_data = 44;     // TX data pin
   cfg.pin_data_rx = 43;  // RX data pin
-  cfg.is_master = true;
+  // XVF3800 is the I2S master
+  cfg.is_master = false;
   i2s.begin(cfg);
 
   Serial.println("I2S full-duplex test start");
@@ -147,9 +148,9 @@ void loop() {
 ```
 
 
-## 技術サポート & 製品ディスカッション
+## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。私たちは、製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートを提供しています。お好みやニーズに応じてお選びいただける、複数のコミュニケーションチャネルをご用意しています。
+弊社製品をお選びいただきありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

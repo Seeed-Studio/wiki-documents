@@ -1,5 +1,5 @@
 ---
-description: reSpeaker Flex é um poderoso sistema de voz modular com XMOS XVF3800, com arrays de 4 microfones circulares e lineares intercambiáveis para captura de áudio precisa em 360° ou direcional — perfeito para robótica e dispositivos inteligentes.
+description: O reSpeaker Flex é um poderoso sistema de voz modular com XMOS XVF3800 e conjuntos intercambiáveis de 4 microfones, circulares e lineares, para captura precisa de áudio em 360° ou direcional — ideal para robótica e dispositivos inteligentes.
 title: Teste I2S do reSpeaker Flex com XIAO ESP32S3
 keywords:
   - reSpeaker Flex
@@ -16,7 +16,7 @@ updatedAt: '2026-04-17'
 url: https://wiki.seeedstudio.com/pt-br/respeaker_flex_xiao_i2s/
 ---
 
-Este projeto serve como um sketch de teste para verificar a funcionalidade da interface I2S entre o **XIAO ESP32S3** e o **ReSpeaker Flex**. O objetivo é confirmar que a transmissão e recepção de dados pelo barramento I2S estão funcionando corretamente. Para isso, o sketch gera um sinal de áudio sintético em onda quadrada e o escreve na interface I2S. Em seguida, ele lê os dados de áudio do array de microfones do ReSpeaker Flex e verifica a integridade das amostras recebidas.
+Este projeto serve como um sketch de teste para verificar o funcionamento da interface I2S entre o **XIAO ESP32S3** e o **ReSpeaker Flex**. O objetivo é confirmar que a transmissão e a recepção de dados pelo barramento I2S estão funcionando corretamente. Para isso, o sketch gera um sinal de áudio sintético de onda quadrada e o grava na interface I2S. Em seguida, lê os dados de áudio do conjunto de microfones do ReSpeaker Flex e verifica a integridade das amostras recebidas.
 
 
 
@@ -51,7 +51,7 @@ Este projeto serve como um sketch de teste para verificar a funcionalidade da in
 
 ## Como funciona
 
-Este sketch testa a comunicação I2S full-duplex entre o XIAO ESP32S3 e o ReSpeaker Flex. Ele gera um sinal de onda quadrada de 440 Hz e o escreve continuamente na linha de transmissão I2S enquanto, simultaneamente, lê as amostras de áudio recebidas do array de microfones. Os dados recebidos são analisados para contar amostras válidas (diferentes de zero) como uma verificação básica de integridade. Com base no número de amostras válidas, o programa determina se o caminho de recepção I2S está funcionando corretamente.
+Este sketch testa a comunicação I2S full-duplex entre o XIAO ESP32S3 e o ReSpeaker Flex. Ele gera um sinal de onda quadrada de 440 Hz e o grava continuamente na linha de transmissão I2S, enquanto lê simultaneamente as amostras de áudio recebidas do conjunto de microfones. Os dados recebidos são analisados para contar as amostras válidas (diferentes de zero) como uma verificação básica de integridade. Com base no número de amostras válidas, o programa determina se o caminho de recepção I2S está funcionando corretamente.
 
 ```c
 #include "AudioTools.h"
@@ -101,7 +101,8 @@ void setup() {
   cfg.pin_ws = 7;
   cfg.pin_data = 44;     // TX data pin
   cfg.pin_data_rx = 43;  // RX data pin
-  cfg.is_master = true;
+  // XVF3800 is the I2S master
+  cfg.is_master = false;
   i2s.begin(cfg);
 
   Serial.println("I2S full-duplex test start");
@@ -147,9 +148,9 @@ void loop() {
 ```
 
 
-## Suporte Técnico e Discussão de Produtos
+## Suporte técnico e discussão sobre produtos
 
-Obrigado por escolher nossos produtos! Estamos aqui para oferecer diferentes tipos de suporte para garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+Obrigado por escolher nossos produtos! Estamos aqui para oferecer diferentes tipos de suporte e garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

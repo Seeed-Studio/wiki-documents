@@ -1,6 +1,6 @@
 ---
-description: reSpeaker Flex es un potente sistema de voz modular con XMOS XVF3800, con matrices de 4 micrófonos circulares y lineales intercambiables para una captura de audio precisa de 360° o direccional, perfecto para robótica y dispositivos inteligentes.
-title: Prueba I2S de reSpeaker Flex con XIAO ESP32S3
+description: reSpeaker Flex es un potente sistema de voz modular con XMOS XVF3800 y conjuntos intercambiables de 4 micrófonos, circulares y lineales, para una captura de audio precisa de 360° o direccional, ideal para robótica y dispositivos inteligentes.
+title: Prueba de I2S de reSpeaker Flex con XIAO ESP32S3
 keywords:
   - reSpeaker Flex
   - XIAO
@@ -16,14 +16,14 @@ updatedAt: '2026-04-17'
 url: https://wiki.seeedstudio.com/es/respeaker_flex_xiao_i2s/
 ---
 
-Este proyecto sirve como un boceto de prueba para verificar la funcionalidad de la interfaz I2S entre el **XIAO ESP32S3** y el **ReSpeaker Flex**. El objetivo es confirmar que la transmisión y recepción de datos a través del bus I2S funcionan correctamente. Para lograrlo, el boceto genera una señal de audio de onda cuadrada sintética y la escribe en la interfaz I2S. Luego lee los datos de audio de la matriz de micrófonos de ReSpeaker Flex y verifica la integridad de las muestras recibidas.
+Este proyecto sirve como sketch de prueba para verificar el funcionamiento de la interfaz I2S entre el **XIAO ESP32S3** y el **ReSpeaker Flex**. El objetivo es confirmar que la transmisión y recepción de datos a través del bus I2S funcionan correctamente. Para ello, el sketch genera una señal de audio sintética de onda cuadrada y la escribe en la interfaz I2S. A continuación, lee los datos de audio del conjunto de micrófonos de ReSpeaker Flex y verifica la integridad de las muestras recibidas.
 
 
 
 <table align="center">
   <tr>
-    <th>reSpeaker Flex XVF3800 Lineal con XIAO ESP32S3 </th>
-    <th>reSpeaker Flex XVF3800 Circular con XIAO ESP32S3</th>
+    <th>reSpeaker Flex XVF3800 lineal con XIAO ESP32S3 </th>
+    <th>reSpeaker Flex XVF3800 circular con XIAO ESP32S3</th>
 
   </tr>
   <tr>
@@ -51,7 +51,7 @@ Este proyecto sirve como un boceto de prueba para verificar la funcionalidad de 
 
 ## Cómo funciona
 
-Este boceto prueba la comunicación I2S full-dúplex entre el XIAO ESP32S3 y el ReSpeaker Flex. Genera una señal de onda cuadrada de 440 Hz y la escribe continuamente en la línea de transmisión I2S mientras lee simultáneamente las muestras de audio entrantes de la matriz de micrófonos. Los datos recibidos se analizan para contar las muestras válidas (distintas de cero) como una comprobación básica de integridad. En función del número de muestras válidas, el programa determina si la ruta de recepción I2S está funcionando correctamente.
+Este sketch prueba la comunicación I2S bidireccional simultánea entre el XIAO ESP32S3 y el ReSpeaker Flex. Genera una señal de onda cuadrada de 440 Hz y la escribe continuamente en la línea de transmisión I2S mientras lee simultáneamente las muestras de audio entrantes del conjunto de micrófonos. Los datos recibidos se analizan para contar las muestras válidas (distintas de cero) como comprobación básica de integridad. En función del número de muestras válidas, el programa determina si la ruta de recepción I2S funciona correctamente.
 
 ```c
 #include "AudioTools.h"
@@ -101,7 +101,8 @@ void setup() {
   cfg.pin_ws = 7;
   cfg.pin_data = 44;     // TX data pin
   cfg.pin_data_rx = 43;  // RX data pin
-  cfg.is_master = true;
+  // XVF3800 is the I2S master
+  cfg.is_master = false;
   i2s.begin(cfg);
 
   Serial.println("I2S full-duplex test start");
@@ -147,9 +148,9 @@ void loop() {
 ```
 
 
-## Soporte técnico y debate sobre el producto
+## Soporte técnico y debate sobre productos
 
-Gracias por elegir nuestros productos. Estamos aquí para ofrecerte diferentes tipos de soporte y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para adaptarnos a diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diferentes tipos de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para atender distintas preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
