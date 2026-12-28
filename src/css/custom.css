@@ -431,6 +431,16 @@
 	text-decoration: none;
 }
 
+/* Fix CTA buttons with long text labels */
+.get_one_now_item,
+.github_item {
+    height: auto;
+    min-height: 28px;
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-align: center;
+}
+
 .table-center {
 	display: table;
 	margin: 0 auto;

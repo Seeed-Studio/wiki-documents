@@ -191,7 +191,7 @@ Las cinco configuraciones predefinidas (Jetson en un solo equipo, RK3588 en un s
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeed.cc/solutions/reference-designs/edge_security" target="_blank">
-        <strong>Ver la selección completa y los pasos de despliegue en la página del diseño de referencia</strong>
+        <strong>Guía de implementación</strong>
     </a>
 </div>
 
@@ -277,7 +277,7 @@ Todo excepto `/api/health` y la ruta de inicio de sesión requiere una sesión m
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/suharvest/edge-security-kit" target="_blank">
-        <strong>Ver el código fuente y los archivos Compose en GitHub</strong>
+        <strong>Ver código fuente en GitHub</strong>
     </a>
 </div>
 

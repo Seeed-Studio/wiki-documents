@@ -139,7 +139,7 @@ El formulario de implementación configura hasta dos cámaras RTSP en directo ju
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeed.cc/solutions/reference-designs/gun_detection_frigate" target="_blank">
-        <strong>Consulta la selección completa y los pasos de implementación en la página del diseño de referencia</strong>
+        <strong>Guía de implementación</strong>
     </a>
 </div>
 
@@ -170,7 +170,7 @@ Ejemplos de campos de la carga útil de `frigate/events` utilizados por los sist
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/frigate-on-jetson" target="_blank">
-        <strong>Ver el código fuente y los scripts del modelo en GitHub</strong>
+        <strong>Ver código fuente en GitHub</strong>
     </a>
 </div>
 

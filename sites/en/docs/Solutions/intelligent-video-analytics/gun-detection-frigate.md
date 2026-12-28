@@ -139,7 +139,7 @@ The deploy form configures up to two live RTSP cameras alongside the bundled dem
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeed.cc/solutions/reference-designs/gun_detection_frigate" target="_blank">
-        <strong>View Full Selection and Deployment Steps on Reference Design Page</strong>
+        <strong>Deployment Guide</strong>
     </a>
 </div>
 
@@ -170,7 +170,7 @@ Example `frigate/events` payload fields used by downstream alarm systems: `after
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/frigate-on-jetson" target="_blank">
-        <strong>View Source Code and Model Scripts on GitHub</strong>
+        <strong>View Source on GitHub</strong>
     </a>
 </div>
 
