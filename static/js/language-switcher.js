@@ -1,6 +1,6 @@
 // 语言切换器 - 生产环境优化版本
-// 生成时间: 2026-12-23 18:04:50 (北京时间)
-// 多语言页面: 2818 个
+// 生成时间: 2026-12-28 15:04:26 (北京时间)
+// 多语言页面: 2834 个
 
 (function() {
   'use strict';
@@ -1962,6 +1962,13 @@
     "ja",
     "pt"
   ],
+  "/jetson_mobile_robot_m_fundamentals_of_vision_systems_overview": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/jetson_mobile_robot_lidar_integration_point_cloud_preprocessing": [
     "cn",
     "en",
@@ -1984,6 +1991,13 @@
     "pt"
   ],
   "/jetson_mobile_robot_ekf_state_estimation": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson_mobile_robot_m_lidar_and_multi_sensor_fusion_overview": [
     "cn",
     "en",
     "es",
@@ -2145,6 +2159,41 @@
     "pt"
   ],
   "/jetson_mobile_robot_m_ptz_and_active_vision_overview": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson_mobile_robot_so101_pick_and_place": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson_mobile_robot_m_robot_arms_overview": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson_mobile_robot_mobile_manipulation_so101": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson_mobile_robot_vision_guided_reverse_parking": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/jetson_mobile_robot_m_integrated_projects_overview": [
     "cn",
     "en",
     "es",
@@ -4867,6 +4916,13 @@
     "ja",
     "pt"
   ],
+  "/recamera_pro_api_storage-files-capture": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/recamera_pro_downloads": [
     "cn",
     "en",
@@ -5868,6 +5924,13 @@
     "ja",
     "pt"
   ],
+  "/meshtastic_x1_adsb": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/meshtastic_source_code_practical_tutorial_meshtracker_x1": [
     "cn",
     "en",
@@ -5897,6 +5960,13 @@
     "pt"
   ],
   "/sensecap_indicator_meshtastic": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/gdfu_firmware_update_p1": [
     "cn",
     "en",
     "es",
@@ -6247,6 +6317,13 @@
     "pt"
   ],
   "/reticulum_l2_pro_reticulous": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/gdfu_long_range_firmware_update": [
     "cn",
     "en",
     "es",
@@ -10711,6 +10788,13 @@
     "ja",
     "pt"
   ],
+  "/7inch09_epaper_kit_with_esp_idf": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/getting_started_with_7inch09_high_resolution_color_epaper_diy_kit": [
     "cn",
     "en",
@@ -13853,6 +13937,13 @@
     "ja",
     "pt"
   ],
+  "/respeaker_44mm_ha_ma": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
   "/respeaker_44mm_introduction": [
     "cn",
     "en",
@@ -15898,6 +15989,20 @@
     "pt"
   ],
   "/xiao_bus_servo_adapter": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/xiao_console_for_can_hardware_experiments": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/xiao_console_for_can_getting_started": [
     "cn",
     "en",
     "es",
@@ -18256,6 +18361,13 @@
     "pt"
   ],
   "/solutions/edge-waste-sorting": [
+    "cn",
+    "en",
+    "es",
+    "ja",
+    "pt"
+  ],
+  "/solutions/fire-smoke-detection": [
     "cn",
     "en",
     "es",

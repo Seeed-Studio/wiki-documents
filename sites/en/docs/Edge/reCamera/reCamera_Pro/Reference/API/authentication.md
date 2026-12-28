@@ -10,7 +10,7 @@ slug: /recamera_pro_api_authentication
 sku: 10003420
 sidebar_position: 2
 last_update:
-  date: 09/21/2026
+  date: 12/25/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -25,8 +25,9 @@ reCamera uses JWT Token authentication. After a successful login, the device ret
 
 | Method | Path | Purpose | Requires Login |
 |---|---|---|---|
-| GET | `/system/key` | Get RSA public key (for password change) | No |
+| GET | `/system/key` | Get RSA public key (used to encrypt the login password and for password change) | No |
 | POST | `/system/login` | Log in and obtain a Token | No |
+| POST | `/system/logout` | Log out and invalidate the current session | Yes |
 | GET | `/system/check` | Check if first-time login | No |
 | PUT | `/system/password` | Change admin password | Yes |
 
@@ -51,7 +52,11 @@ Request body:
 | Field | Description |
 |---|---|
 | `sUserName` | Login username, default is `admin` |
-| `sPassword` | Login password, transmitted in plaintext |
+| `sPassword` | Login password |
+
+:::note
+The RSA public key returned by `/system/key` is used to encrypt the login password and the passwords submitted during password change. Use HTTPS whenever possible so credentials are also protected by TLS in transit.
+:::
 
 ### Response
 
@@ -59,7 +64,8 @@ Request body:
 {
   "iStatus": 0,
   "iAuth": 1,
-  "sWaittime": 0
+  "sWaittime": 0,
+  "iLoginAttempts": 1
 }
 ```
 
@@ -68,6 +74,7 @@ Request body:
 | `iStatus` | `0` = correct password, `-1` = wrong password, `-3` = temporarily locked |
 | `iAuth` | `1` = login successful, `0` = login failed, `2` = password change required |
 | `sWaittime` | Wait time in seconds when locked |
+| `iLoginAttempts` | Current consecutive failed login attempts; login is restricted after 5 failed attempts |
 
 ### Obtaining the Token
 
@@ -105,7 +112,25 @@ If the Token is missing or expired, the device returns:
 
 ### Login Lockout
 
-The device enforces an IP-based failed attempt limit. After repeated wrong passwords, `iLoginAttempts` increments. When the limit is reached, the device returns `iStatus=-3` with a `sWaittime` value. You must wait for the lockout to expire before trying again.
+The device enforces an IP-based failed attempt limit. After repeated wrong passwords, `iLoginAttempts` increments. When the limit (5 attempts) is reached, the device returns `iStatus=-3` with a `sWaittime` value. You must wait for the lockout to expire before trying again.
+
+## Logout
+
+```text
+POST /cgi-bin/entry.cgi/system/logout
+Cookie: token=<JWT_TOKEN>
+```
+
+Response:
+
+```json
+{
+  "code": 0,
+  "message": "success"
+}
+```
+
+`code=0` means success; any other value indicates failure. After logging out, the current Token should no longer be used; log in again to obtain a new one.
 
 ## Check First-Time Login
 
@@ -189,6 +214,40 @@ Error codes:
 | `10002` | Token expired, log in again |
 
 After changing the password, the current Token may become invalid. Log in again to obtain a new Token.
+
+## Q&A
+
+### Login returns iStatus=-3, what should I do?
+
+Repeated failed logins triggered an IP-based lockout (5 failed attempts). Wait for `sWaittime` seconds, then try again with the correct password.
+
+### Do I need to log out explicitly?
+
+For shared or temporary clients, call `POST /system/logout` when finished so the session Token is invalidated. The Token also expires automatically after its `Max-Age` (24 hours by default).
+
+### How to export logs for support
+
+If an authentication problem persists, collect the device logs and send them to technical support:
+
+1. Make sure SSH is enabled on the device (Web UI connection settings, or `POST /system/ssh` with `{"bRunning": true}`), then pack the logs on the device:
+
+```bash
+ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
+```
+
+2. Pull the archive back to your computer:
+
+```bash
+scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
+```
+
+3. Record the firmware version and device model:
+
+```bash
+curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
+```
+
+Send the log archive, a problem description (what you did / what happened / what you expected), and the hardware model and firmware version to **techsupport@seeed.io**. See [Collect Logs for Support](/recamera_pro_collect_logs/) for more ways to gather logs.
 
 ## Technical Support and Product Discussion
 

@@ -12,20 +12,21 @@ image: https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/image1_2.j
 slug: /gdfu_firmware_update_p1
 sku: 114993633,114993643
 sidebar_position: 2
-draft: true
 last_update:
-  date: 12/24/2026
+  date: 12/25/2026
   author: Advent Jiang
 createdAt: '2026-12-24'
-updatedAt: '2026-12-24'
+updatedAt: '2026-12-25'
 url: https://wiki.seeedstudio.com/pt-br/gdfu_firmware_update_p1/
 ---
 
 :::warning[Projeto da comunidade, leia isto primeiro]
 
-**GDFU (atualização de firmware de dispositivo por GFSK)** é um projeto da comunidade [MeshCore Portugal](https://www.meshcore.pt/en/projects/gdfu). Não é um recurso oficial da Seeed Studio e não vem pré-instalado no P1 Pro. A atualização substitui o bootloader do nó por um bootloader de terceiros.
+**GDFU (atualização de firmware de dispositivo por GFSK)** é um projeto da comunidade [MeshCore Portugal](https://www.meshcore.pt/en/projects/gdfu). Não é um recurso oficial da Seeed Studio e não vem pré-instalado no P1 Pro.
 
-Uma atualização interrompida pode deixar o nó sem um aplicativo funcional. A substituição do bootloader pode desativar o USB DFU, que é o método de recuperação do nó por cabo. Leia [Antes de começar](#antes-de-começar) antes de apagar ou sobrescrever qualquer coisa.
+A configuração inicial requer um bootloader GDFU compatível. O P1 Pro não vem com esse bootloader de fábrica. Depois de instalado, as atualizações rotineiras do firmware da aplicação não exigem a reinstalação do bootloader.
+
+Uma atualização interrompida pode deixar o nó sem uma aplicação funcional. Uma falha na instalação do bootloader pode deixá-lo sem um bootloader funcional. Leia [Antes de começar](#antes-de-começar) antes de apagar ou sobrescrever qualquer coisa.
 
 :::
 
@@ -70,17 +71,17 @@ Uma atualização interrompida pode deixar o nó sem um aplicativo funcional. A 
 
 Os dois itens têm funções diferentes:
 
-- **Kit XIAO ESP32S3 & Wio-SX1262**: o proxy GDFU. Ele recebe o firmware do seu celular por Bluetooth e o envia ao bootloader do P1 Pro por GFSK sub-GHz.
-- **SenseCAP Solar Node P1 Pro**: o dispositivo de destino. Ele executa o aplicativo repetidor MeshCore que você atualiza.
+- **Kit XIAO ESP32S3 e Wio-SX1262**: o proxy GDFU. Ele recebe o firmware do seu celular por Bluetooth e o envia ao bootloader do P1 Pro por GFSK em frequência abaixo de 1 GHz.
+- **SenseCAP Solar Node P1 Pro**: o dispositivo de destino. Ele executa a aplicação de repetidor MeshCore que você atualiza.
 
 ## Visão geral
 
-Este guia mostra como atualizar o aplicativo MeshCore em um **SenseCAP Solar Node P1 Pro** com GDFU, sem conectar um cabo USB ao nó. O P1 Pro costuma ser instalado em locais altos, por exemplo, em um poste ou telhado, onde funciona como repetidor MeshCore. Nesse caso, uma atualização por USB exige que você retire o nó do local.
+Este guia mostra como atualizar a aplicação MeshCore em um **SenseCAP Solar Node P1 Pro** com GDFU, sem conectar um cabo USB ao nó. O P1 Pro costuma ser instalado em locais altos, por exemplo, em um poste ou telhado, onde funciona como repetidor MeshCore. Nesse caso, uma atualização por USB exige que você retire o nó do local.
 
 O GDFU envia o firmware de um proxy XIAO ESP32S3 e Wio-SX1262 para o bootloader do P1 Pro. O guia aborda as etapas específicas do P1 Pro:
 
-- Instalar o bootloader GDFU por USB.
-- Verificar o aplicativo em execução.
+- Instalar o bootloader GDFU por USB. Isso é feito uma única vez.
+- Verificar a aplicação no nó.
 - Solicitar que o nó entre no modo de atualização pelo Repeater Admin.
 - Confirmar o dispositivo de destino no aplicativo GDFU.
 - Verificar o nó após a atualização e recuperá-lo, se necessário.
@@ -91,31 +92,37 @@ As etapas gerais, como configurar o proxy e iniciar a transferência, estão em 
 
 :::danger[Mantenha uma forma de recuperação por cabo]
 
-A substituição do bootloader pode desativar o USB DFU no P1 Pro. Sem o USB DFU, uma atualização malsucedida pode exigir reparo na placa. Antes de substituir o bootloader:
+Antes de começar:
 
-- Salve um backup privado da identidade, das chaves e das configurações do nó. Mantenha esse backup em seu próprio armazenamento e não o compartilhe.
-- Mantenha uma imagem de aplicativo comprovadamente funcional para a mesma placa, para que você possa restaurá-la por USB.
-- Confirme que o nó consegue entrar no modo USB DFU com o bootloader atual e que um cabo de dados USB funciona com ele.
+- Salve uma cópia de segurança privada da identidade, das chaves e das configurações do nó. Mantenha essa cópia em seu próprio armazenamento e não a compartilhe.
+- Mantenha uma imagem da aplicação comprovadamente funcional para a mesma placa, para que você possa restaurá-la por USB.
+- Confirme que o nó pode entrar no modo USB DFU e que um cabo USB de dados funciona com ele.
 
-Pare se houver dúvidas sobre a revisão do hardware, a versão instalada do SoftDevice ou a forma de entrar no modo USB DFU.
+A primeira instalação do bootloader GDFU requer acesso físico ao nó e uma conexão USB. Uma falha na instalação pode deixar o P1 Pro sem um bootloader funcional, o que pode exigir reparo na placa. Pare se houver dúvidas sobre a revisão do hardware, a versão instalada do SoftDevice ou a forma de entrar no modo USB DFU.
 
 :::
 
-Se o seu P1 Pro já tiver um bootloader GDFU compatível, você pode pular [Instalar o bootloader GDFU](#instalar-o-bootloader-GDFU). Não é necessário reinstalar o bootloader para uma atualização rotineira do aplicativo.
+Se o seu P1 Pro já tiver um bootloader GDFU compatível, pule a seção [Instalar o bootloader GDFU](#instalar-o-bootloader-gdfu). Para verificar se o bootloader está instalado, envie `get bootloader.ver` no Repeater Admin. Uma resposta que começa com `gdfu-` significa que ele está instalado.
 
 ### O que você precisa
 
 | Item | Observação |
 | --- | --- |
-| SenseCAP Solar Node P1 Pro com um aplicativo repetidor MeshCore | Verifique se a revisão do hardware e a variante de rádio correspondem ao pacote do bootloader. |
+| SenseCAP Solar Node P1 Pro com uma aplicação de repetidor MeshCore | Verifique se a revisão do hardware e a variante de rádio correspondem ao pacote do bootloader. |
 | Kit XIAO ESP32S3 e Wio-SX1262 | Funciona como proxy GDFU. Consulte [Atualização de firmware de longo alcance com GDFU](/pt-br/gdfu_long_range_firmware_update). |
-| Computador com cabo de dados USB | Para a instalação do bootloader por cabo e para recuperação. |
-| Celular Android | Para o aplicativo GDFU e o Repeater Admin. |
-| Acesso de administrador ao nó | Necessário para enviar comandos pelo Repeater Admin. |
+| Computador com cabo USB de dados | Para a primeira instalação do bootloader e para recuperação. |
+| Celular Android ou iOS | Para o aplicativo GDFU e para o Repeater Admin. |
+| Dispositivo complementar MeshCore ou uma conexão de gerenciamento existente com o nó | Este guia usa o Repeater Admin para enviar comandos ao nó. Você precisa de uma conexão de gerenciamento MeshCore existente e de acesso de administrador ao nó. Com um celular, isso geralmente requer um dispositivo complementar MeshCore separado. |
+
+:::note[O proxy XIAO não substitui sua conexão MeshCore]
+
+O kit XIAO transfere o firmware neste guia. Ele não substitui o dispositivo complementar MeshCore nem a conexão de gerenciamento que você usa para enviar comandos ao nó.
+
+:::
 
 :::warning[As conexões não são protegidas]
 
-A conexão Bluetooth entre o celular e o proxy e a conexão de rádio entre o proxy e o nó não têm autenticação nem criptografia. Qualquer cliente dentro do alcance pode operar o proxy. O bootloader não consegue verificar quem forneceu uma imagem nem impedir a instalação de uma versão anterior. Use firmware de uma fonte confiável.
+A conexão Bluetooth entre o celular e o proxy e a conexão de rádio entre o proxy e o nó não têm autenticação nem criptografia. Qualquer cliente dentro do alcance pode operar o proxy. O bootloader não consegue verificar quem forneceu uma imagem nem impedir a instalação de uma versão anterior. Baixe firmware somente de uma fonte em que você confie.
 
 O ID de destino é derivado do endereço Bluetooth do nó. Remova IDs, endereços, credenciais e detalhes de localização antes de compartilhar registros ou capturas de tela.
 
@@ -123,7 +130,7 @@ O ID de destino é derivado do endereço Bluetooth do nó. Remova IDs, endereço
 
 :::caution[Verifique as regras de rádio antes de transmitir]
 
-O bootloader envia sinais de anúncio assim que o nó entra no modo de atualização. Verifique as regras locais de frequência, largura de banda, ganho da antena, potência irradiada e ciclo de trabalho em ambas as extremidades. Os valores neste guia (915 MHz, 10 dBm) descrevem uma configuração de bancada. Eles não constituem orientação sobre conformidade.
+O bootloader envia sinais de anúncio assim que o nó entra no modo de atualização. Verifique as regras locais de frequência, largura de banda, ganho da antena, potência irradiada e ciclo de trabalho em ambas as extremidades. Os valores neste guia (915 MHz, 10 dBm) são exemplos. Eles não constituem orientação sobre conformidade.
 
 :::
 
@@ -131,56 +138,79 @@ O bootloader envia sinais de anúncio assim que o nó entra no modo de atualiza�
 
 ### Conheça os três pacotes
 
-São usados três pacotes de firmware diferentes. Não os confunda.
+Há três pacotes de firmware diferentes envolvidos. Não os confunda.
 
 | Pacote | Executado em | Finalidade |
 | --- | --- | --- |
-| Pacote do bootloader para o P1 Pro | P1 Pro | Adiciona o GDFU ao nó. Instalado uma vez por USB. |
-| ZIP do aplicativo para o repetidor | P1 Pro | O aplicativo repetidor MeshCore que o GDFU transfere. |
+| Pacote do bootloader para o P1 Pro | P1 Pro | Adiciona o GDFU ao nó. Instalado uma única vez por USB. |
+| ZIP da aplicação para o repetidor | P1 Pro | A aplicação de repetidor MeshCore que o GDFU transfere. |
 | Imagem do proxy | XIAO ESP32S3 | Faz o kit funcionar como proxy GDFU. |
 
 Para o P1 Pro, a versão original do bootloader fornece dois pacotes para cada perfil de rádio:
 
-- `sensecap_solar_p1_repeater-2026.12.3_<profile>_nosd.zip` contém apenas o bootloader. É usado por DFU serial via USB e pode manter o firmware e as configurações que já estão no nó.
-- `sensecap_solar_p1_repeater-2026.12.3_<profile>_s140_7.3.0.zip` também contém o Nordic SoftDevice S140 7.3.0.
+- `sensecap_solar_p1_repeater-2026.12.3_<profile>_nosd.zip` contém apenas o bootloader. Ele é instalado por DFU serial via USB. Com esse pacote, a aplicação e as configurações que já estão no nó são mantidas.
+- `sensecap_solar_p1_repeater-2026.12.3_<profile>_s140_7.3.0.zip` também contém o Nordic SoftDevice S140 7.3.0. Ele apaga a aplicação no nó, portanto, você deve instalá-la novamente após o bootloader.
 
 O perfil é `433`, `868` ou `915` no nome do pacote. Ele determina a frequência na qual o bootloader escuta. O pacote `868` usa 864,1 MHz. Escolha o perfil que você selecionará no aplicativo GDFU. A configuração de região do MeshCore não o altera.
 
-[PENDENTE: Confirme o nome e o hash do pacote que você usa.]
-
 ### Instalar por USB
 
-:::danger[Este procedimento não foi verificado]
+:::danger[Leia isto antes de substituir o bootloader]
 
-As etapas para instalar o bootloader no P1 Pro não foram confirmadas para este guia. A sequência exata de botões, a ferramenta de DFU serial via USB, o comando e sua saída esperada não foram registrados. Não siga o resumo abaixo como se fosse um procedimento testado. Uma etapa incorreta pode deixar o nó sem USB DFU.
+O bootloader GDFU substitui o bootloader que a Seeed instalou no nó. Uma falha na instalação, por exemplo, devido à desconexão do cabo USB, pode deixar o nó sem um bootloader funcional. Isso pode exigir reparo na placa. Mantenha o nó conectado a uma fonte de alimentação estável e não desconecte o cabo USB durante a instalação.
 
 :::
 
-A instalação testada é conhecida apenas em linhas gerais:
+O bootloader é instalado por DFU serial via USB com a ferramenta `adafruit-nrfutil`. As etapas abaixo seguem a [instalação do bootloader no guia de introdução ao MeshCore](https://wiki.seeedstudio.com/pt-br/get_started_with_meshcore_solar_node/#gravar-o-bootloader) para esta placa, usando o pacote do bootloader GDFU no lugar do pacote do bootloader da Seeed.
 
-1. Registre a versão atual do firmware e a identificação da placa do nó.
-2. Baixe o pacote do bootloader na [versão v2026.12.3 do bootloader GDFU](https://github.com/jbrazio/gdfu-bootloader/releases/tag/v2026.12.3).
-3. Coloque o nó no modo USB DFU.
-4. Instale o bootloader com a ferramenta de DFU serial via USB.
-5. Verifique a versão instalada, conforme descrito na próxima seção.
+:::caution[Estas etapas não foram testadas no P1 Pro]
 
-Os seguintes detalhes ainda estão pendentes:
+As etapas abaixo vêm da documentação original do GDFU, do código-fonte do bootloader GDFU e do guia de introdução da Seeed. Elas não foram executadas passo a passo em um P1 Pro para este guia. Experimente-as primeiro em um nó que você ainda possa recuperar por USB.
 
-- [PENDENTE: Confirme a sequência para entrar no modo USB DFU com o bootloader original na sua revisão de hardware.]
-- [PENDENTE: Confirme a ferramenta de DFU serial via USB, sua versão e a porta.]
-- [PENDENTE: Adicione o comando exato testado, a saída esperada e o comportamento de reinicialização.]
+:::
 
-Um ZIP de DFU serial exige a ferramenta apropriada. Não arraste o ZIP para uma unidade UF2.
+1. Registre a versão atual do firmware e a identificação da placa do nó. Envie também `get bootloader.ver` no Repeater Admin e salve a resposta.
+2. Baixe o pacote do bootloader na [versão v2026.12.3 do bootloader GDFU](https://github.com/jbrazio/gdfu-bootloader/releases/tag/v2026.12.3). Para um nó que já executa uma aplicação MeshCore, use o pacote `_nosd.zip`. Ele mantém a aplicação no nó. A página da versão não fornece somas de verificação para esses arquivos. Baixe o pacote somente dessa página e confirme se o nome e o tamanho do arquivo correspondem aos informados nela.
+3. Conecte o nó ao computador com um cabo USB de dados.
+4. Coloque o nó no modo USB DFU. O procedimento depende do bootloader instalado no nó:
 
-:::warning[Não substitua o bootloader com base em suposições]
+   - **Bootloader instalado pela Seeed**: use o método descrito no [guia de introdução da Seeed](https://wiki.seeedstudio.com/pt-br/get_started_with_meshcore_solar_node/#gravar-o-bootloader).
+   - **Bootloader GDFU**: pressione o botão **Reset** duas vezes em rápida sucessão.
 
-A instalação testada usou `sensecap_solar_p1_repeater-2026.12.3_915_nosd.zip` por DFU serial via USB, com um S140 7.3.0 compatível já instalado no nó. O projeto original também fornece uma variante UF2. As etapas para a variante UF2 não foram testadas para este guia.
+5. Verifique novamente a porta serial do nó. O número da porta pode mudar quando o nó entra no modo USB DFU.
+6. Em um terminal, acesse a pasta que contém o pacote baixado. Em seguida, execute o comando abaixo. Antes de executá-lo, substitua `<package>` pelo nome do arquivo do pacote baixado e `COMXX` pela porta serial do nó.
+
+```bash
+adafruit-nrfutil --verbose dfu serial --package <package> -p COMXX -b 115200 --singlebank
+```
+
+No macOS ou Linux, use o nome da porta do nó no lugar de `COMXX`, por exemplo, `/dev/tty.SLAB_USBtoUART`.
+
+7. Mantenha o cabo USB conectado até que a ferramenta informe que a instalação foi concluída. Em seguida, verifique a versão instalada, conforme descrito na próxima seção.
+
+:::danger[Se a instalação falhar]
+
+Mantenha a alimentação e a conexão USB estáveis. Salve a mensagem de erro e pare. Não inicie outra instalação imediatamente. Verifique a revisão do hardware, o pacote de firmware e o procedimento de recuperação antes de tentar novamente.
+
+:::
+
+:::warning[Use um pacote somente para esta placa]
+
+Use somente um pacote para a placa `sensecap_solar_p1`. Um pacote para outra placa pode deixar o nó sem um bootloader funcional. O projeto original também fornece um arquivo UF2 para esta placa, mas suas etapas não foram verificadas para este guia. Use o pacote USB serial DFU indicado acima.
 
 :::
 
 ### Verificar a versão do bootloader
 
-Após a instalação, conecte o nó ao computador por USB. Na unidade de teste, o volume UF2 `SENSECAP` apresentou o arquivo `INFO_UF2.TXT` com as seguintes linhas:
+A maneira mais fácil de verificar o bootloader é pelo Repeater Admin. Na aba **Command Line**, envie:
+
+```text
+get bootloader.ver
+```
+
+Se a resposta começar com `gdfu-`, o bootloader GDFU está instalado. Salve a resposta completa. Você a comparará com a resposta após uma atualização.
+
+Você também pode verificar a versão por USB. Pressione **Reset** duas vezes em rápida sucessão para entrar no modo USB DFU. Uma unidade chamada `SENSECAP` aparecerá, e seu arquivo `INFO_UF2.TXT` conterá as versões do bootloader e do SoftDevice. Esta é a saída do nó testado:
 
 ```text
 gdfu-2026.12.3
@@ -189,25 +219,58 @@ S140 7.3.0
 
 Esse arquivo não mostra o perfil GFSK.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_02_bootloader.png" style={{width:390, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_02_bootloader.png" alt="INFO_UF2.TXT file on the SENSECAP drive with the bootloader version gdfu-2026.12.3 and S140 7.3.0" style={{width:'100%', maxWidth:390, height:'auto'}}/></div>
 
-<div style={{textAlign:'center'}}><i>O nome da placa UF2 é mais curto que o nome do produto. Confirme a revisão física do hardware separadamente.</i></div>
+<div style={{textAlign:'center'}}><i>O nome da placa no UF2 é mais curto que o nome do produto. Confirme a revisão física do hardware separadamente.</i></div>
 
-:::note[ID e perfil da placa]
+:::note[ID da placa e perfil]
 
-O protocolo GDFU atribui o **ID de placa 3** a `sensecap_solar_p1`. O aplicativo exibe a placa como **SenseCAP Solar P1**. O perfil do bootloader deve corresponder ao perfil selecionado no aplicativo GDFU.
+O protocolo GDFU atribui o **ID de placa 3** à `sensecap_solar_p1`. O aplicativo mostra a placa pelo nome abreviado, que pode ser diferente do nome do produto neste guia. O perfil do bootloader deve corresponder ao perfil selecionado no aplicativo GDFU.
 
 :::
 
 ### Restaurar a aplicação
 
-Se o nó não tiver uma aplicação MeshCore após a instalação do bootloader, restaure-a via USB. Para uma atualização normal da aplicação por cabo, siga [Apagar a memória flash](https://wiki.seeedstudio.com/pt-br/get_started_with_meshcore_solar_node/#apagar-a-memória-flash) e [Gravar o firmware](https://wiki.seeedstudio.com/pt-br/get_started_with_meshcore_solar_node/#gravar-o-firmware) no guia de introdução ao MeshCore.
+Se o nó não tiver uma aplicação após a instalação do bootloader, por exemplo, porque você usou o pacote `_s140_7.3.0.zip`, instale uma aplicação novamente.
 
-[A FAZER: Confirmar as etapas de restauração por cabo e a origem da compilação de entrada direta.]
+Use um pacote que contenha apenas a aplicação e seja compatível com a placa `sensecap_solar_p1` e instale-o por USB serial DFU seguindo as etapas em [Recuperação por USB](#recuperação-por-usb). Verifique a aplicação em [Verificar a aplicação em execução](#verificar-a-aplicação-em-execução) antes de usar o GDFU.
+
+:::caution[Uma limpeza completa remove mais do que a aplicação]
+
+A etapa **Flash Erase** no [guia de introdução ao MeshCore](https://wiki.seeedstudio.com/pt-br/get_started_with_meshcore_solar_node/) apaga toda a área da aplicação, incluindo a identidade MeshCore e as configurações do nó. Este guia não verificou se uma limpeza completa preserva o bootloader GDFU. Não use uma limpeza completa para restaurar a aplicação.
+
+:::
+
+## Firmware público e o comando de atualização
+
+Nem toda aplicação entra no bootloader GDFU ao receber `start ota`. A tabela lista as versões verificadas para este guia. Uma versão posterior pode se comportar de maneira diferente, portanto, consulte as notas de versão antes de instalar uma aplicação.
+
+| Aplicação | Reação a `start ota` | Verificação de hardware no P1 Pro | Onde obter |
+| --- | --- | --- | --- |
+| Versões públicas do MeshCore, até `repeater-v1.19.0` | Inicia um serviço de atualização por Bluetooth | Não se aplica ao GDFU | Gravador web do MeshCore e [versões no GitHub](https://github.com/meshcore-dev/MeshCore/releases/tag/repeater-v1.19.0) |
+| Ramificação de desenvolvimento do MeshCore | Entrada direta no GDFU, adicionada pela [solicitação de alteração 3938 do MeshCore](https://github.com/meshcore-dev/MeshCore/pull/3938) | Uma compilação personalizada dessa alteração foi usada na [configuração testada](#configuração-testada). Não há compilação pública disponível. | Compile você mesmo a partir do código-fonte |
+| LusoFW `v2026.9.2` (estável) | Inicia um serviço de atualização por Bluetooth | Não se aplica ao GDFU | [Versões do LusoFW](https://github.com/Meshcore-Portugal/lusofw/releases) e o aplicativo GDFU |
+| Pré-lançamento do LusoFW `v2026.11.1-rc3` | Entrada direta no GDFU compatível no código-fonte. Aplica-se quando um bootloader GDFU é detectado. | Verificação de hardware pendente | [Pré-lançamento v2026.11.1-rc3 do LusoFW](https://github.com/Meshcore-Portugal/lusofw/releases/tag/v2026.11.1-rc3-95d8d94) e o aplicativo GDFU |
+
+:::note[O que significa a resposta do Bluetooth]
+
+Uma resposta `OK - mac: …` a `start ota` significa que a aplicação iniciou um serviço de atualização por Bluetooth. Isso não inicia o GDFU, e o nó não aparece em **Targets** no aplicativo GDFU.
+
+Iniciar o serviço não garante que uma atualização por Bluetooth possa ser concluída. O bootloader GDFU GFSK usado neste guia não tem função de atualização por Bluetooth. Um bootloader com suporte a atualização por Bluetooth, como o instalado pela Seeed, é um bootloader diferente.
+
+Para atualizar o nó sem o GDFU, use uma conexão USB. A possibilidade de atualização por USB depende do estado do bootloader no nó.
+
+:::
+
+:::caution[O pré-lançamento do LusoFW não foi verificado no P1 Pro]
+
+O LusoFW é um firmware da comunidade MeshCore Portugal e não é um firmware oficial da Seeed Studio. `v2026.11.1-rc3` é um pré-lançamento. Seu código-fonte contém a entrada direta no GDFU, mas isso não foi verificado no P1 Pro como parte deste guia. Teste a atualização completa em bancada antes de instalar o nó fora de alcance.
+
+:::
 
 ## Verificar a aplicação em execução
 
-Retorne o nó à operação normal. Duas partes cuidam da atualização: a aplicação processa o comando que ativa o modo de atualização, e o bootloader cuida da transferência. Verifique ambas antes de começar.
+Retorne o nó à operação normal. Duas partes cuidam da atualização: a aplicação processa o comando que entra no modo de atualização, e o bootloader cuida da transferência. Verifique ambas antes de começar.
 
 No Repeater Admin, abra a aba **Command Line**, envie cada comando separadamente e salve as respostas:
 
@@ -216,14 +279,12 @@ ver
 get bootloader.ver
 ```
 
-Na unidade de teste, as respostas foram:
+Confira as duas respostas com base nesta tabela:
 
-| Comando | Resposta na unidade de teste |
+| Comando | O que verificar |
 | --- | --- |
-| `ver` | `v1.19.0-a292187-gdfu-test1 (Build: 23-Dec-2026)` |
-| `get bootloader.ver` | `gdfu-2026.12.3` |
-
-As versões na tabela identificam uma configuração de bancada. Ambas são compilações locais com um sufixo. Uma versão pública com a mesma versão base pode se comportar de maneira diferente.
+| `ver` | A versão da aplicação no nó. Confira-a em [Firmware público e o comando de atualização](#firmware-público-e-o-comando-de-atualização). |
+| `get bootloader.ver` | A resposta deve começar com `gdfu-`. A aplicação usa esse prefixo para reconhecer o bootloader GDFU. |
 
 <details>
 <summary>Como o bootloader instalado escolhe um modo</summary>
@@ -245,128 +306,144 @@ As versões na tabela identificam uma configuração de bancada. Ambas são comp
     <path d="M175 62V100l-5 -6m5 6 5 -6M175 151V189l-5 -6m5 6 5 -6"/>
   </g>
   <g fontSize="15" textAnchor="middle" fill="#203f48" fontWeight="600">
-    <text x="175" y="45">DFU USB solicitado?</text>
+    <text x="175" y="45">USB DFU solicitado?</text>
     <text x="175" y="124">Sem aplicação válida ou</text>
     <text x="175" y="142">DFU por rádio solicitado?</text>
     <text x="371" y="32">Sim</text>
     <text x="371" y="121">Sim</text>
     <text x="197" y="86">Não</text>
     <text x="197" y="175">Não</text>
-    <text x="504" y="45" fill="#fff">Entrar em DFU USB</text>
-    <text x="504" y="134" fill="#fff">Enviar beacons GFSK</text>
+    <text x="504" y="45" fill="#fff">Entrar em USB DFU</text>
+    <text x="504" y="134" fill="#fff">Enviar sinais GFSK</text>
     <text x="175" y="223" fill="#fff">Executar a aplicação</text>
   </g>
 </svg>
 </div>
 
-O bootloader GDFU dá prioridade ao DFU USB após uma reinicialização dupla ou com os sinalizadores USB `0x4E` e `0x57`. Uma entrada DFU detectada ou um valor `GPREGRET` de `0xA8` ou `0xB1` pode solicitar DFU por rádio. Essas regras, por si só, não identificam uma sequência de botões funcional para uma revisão específica do P1 Pro.
+O bootloader GDFU dá prioridade ao USB DFU. Ele entra no modo USB DFU após uma reinicialização dupla. Sem uma solicitação de USB DFU, o bootloader executa a aplicação. Em vez disso, ele envia sinais GFSK quando a aplicação está ausente ou solicita uma atualização por rádio.
 
-Com uma aplicação válida no nó, o bootloader retorna à aplicação se nenhuma transferência começar em até 10 minutos. Sem uma aplicação válida, ele continua enviando beacons. A espera não pode desfazer um apagamento.
+Com uma aplicação válida no nó, o bootloader retorna à aplicação se nenhuma transferência começar em até 10 minutos. Sem uma aplicação válida, ele continua enviando sinais. Aguardar não desfaz uma limpeza.
 
 </details>
 
 ## Entrar no modo de atualização
 
-Primeiro, configure o proxy conforme descrito em [Configurar o proxy](/pt-br/gdfu_long_range_firmware_update#configurar-o-proxy). O proxy deve estar conectado no aplicativo GDFU antes de o nó entrar no modo de atualização.
+Primeiro, configure o proxy, conforme descrito em [Configurar o proxy](/pt-br/gdfu_long_range_firmware_update#configurar-o-proxy). O proxy deve estar conectado no aplicativo GDFU antes de o nó entrar no modo de atualização.
 
-No Repeater Admin, abra a aba **Command Line** e verifique as duas versões que você registrou acima. Em seguida, envie este comando uma vez:
+No Repeater Admin, abra a aba **Command Line** e confira as duas versões que você registrou acima. Em seguida, envie este comando uma vez:
 
 ```text
 start ota
 ```
 
-Na aplicação testada `v1.19.0-a292187-gdfu-test1`, a resposta foi:
+Se o aplicativo no nó entrar diretamente no GDFU, a resposta terá este formato:
 
 ```text
 OK: 0xXXXXXXXX
 ```
 
-Cada `X` substitui um dígito hexadecimal do ID do alvo. Guarde o valor real em local privado. Você precisa dele para identificar o nó no aplicativo GDFU.
+Cada `X` substitui um dígito hexadecimal do ID do alvo. Guarde o valor real em local privado. Você precisará dele para identificar o nó no aplicativo GDFU. Cerca de dois segundos após a resposta, o nó reinicia no bootloader GDFU e envia sinais de rádio.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_05_trigger.png" style={{width:520, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_05_trigger.png" alt="Repeater Admin command line with the start ota command and the reply that contains the Target ID" style={{width:'100%', maxWidth:520, height:'auto'}}/></div>
 
 <div style={{textAlign:'center'}}><i>A resposta contém o ID do nó. Use-o para identificar a entrada correta no aplicativo GDFU.</i></div>
 
 :::tip[E se a resposta começar com "OK - mac"?]
 
-Uma compilação anterior, `v1.19.0-a292187`, respondia com `OK - mac: …` e iniciava um serviço de atualização Bluetooth. O proxy GDFU escuta um beacon de rádio, portanto o nó não aparece no aplicativo GDFU. Nesse caso, verifique `ver` no Repeater Admin antes de alterar qualquer configuração de rádio. Para voltar ao GDFU, consulte [Restaurar a aplicação](#restaurar-a-aplicação). Consulte a [alteração do MeshCore para entrada direta no GDFU](https://github.com/meshcore-dev/MeshCore/pull/3938) para entender a diferença.
+Uma resposta `OK - mac: …`, seguida de um endereço Bluetooth, significa que o aplicativo iniciou um serviço de atualização Bluetooth em vez do bootloader GDFU. O proxy GDFU aguarda um sinal de rádio, portanto o nó não aparece no aplicativo GDFU. As versões públicas do MeshCore se comportam dessa maneira. Consulte [Firmware público e o comando de atualização](#firmware-público-e-o-comando-de-atualização) para conhecer os aplicativos que entram diretamente no GDFU.
 
 :::
 
 :::note[O que comprova que o nó foi encontrado]
 
-A resposta `OK: 0x…` mostra apenas que a aplicação aceitou o comando. Um padrão de LED ou o estado da conexão do telefone não comprova que o nó entrou no modo de atualização. O nó só está pronto quando seu ID aparece em **Targets** no aplicativo GDFU.
+A resposta `OK: 0x…` mostra apenas que o aplicativo aceitou o comando. Um padrão de LED ou o estado da conexão do telefone não comprova que o nó entrou no modo de atualização. O nó só está pronto quando seu ID aparece em **Targets** no aplicativo GDFU.
 
 :::
 
-## Verificar o alvo
+## Verifique o alvo
 
-Abra **Targets** no aplicativo GDFU. Toque em **Scan again** se a lista estiver vazia. Compare o ID completo com a resposta na sua tela.
+Abra **Targets** no aplicativo GDFU. Toque em **Scan again** se a lista estiver vazia. Compare o ID completo com a resposta exibida na sua tela.
 
-Na configuração de bancada, a entrada mostrava o nome **SenseCAP Solar P1**, o perfil **915 MHz** e uma leitura de RSSI de **−56 dBm**. O ID correspondia à resposta do nó.
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_06_target.png" alt="Targets list in the GDFU app" style={{width:'100%', maxWidth:400, height:'auto'}}/></div>
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_06_target.png" style={{width:400, height:'auto'}}/></div>
-
-<div style={{textAlign:'center'}}><i>O ID está oculto nesta captura de tela. Compare o ID na sua tela com a resposta do nó.</i></div>
+<div style={{textAlign:'center'}}><i>Compare o ID, o nome e o perfil da entrada com a resposta do nó e com o perfil do proxy.</i></div>
 
 Verifique estes valores antes de continuar:
 
 - **ID**: deve corresponder à resposta do nó caractere por caractere.
-- **Nome**: o aplicativo exibe **SenseCAP Solar P1**. O nome é mais curto que o nome do produto.
+- **Nome**: o nome abreviado da placa do alvo. Ele pode ser diferente do nome do produto usado neste guia.
 - **Perfil**: deve corresponder ao perfil do bootloader e ao perfil do proxy.
-- **RSSI**: uma única leitura de beacon no proxy. Ela não permite determinar a distância até o nó.
+- **RSSI**: uma única leitura de sinal no proxy. Ela não permite determinar a distância até o nó.
 
-Pare se o ID for diferente, se a entrada estiver desatualizada ou se o mapeamento da placa for incerto. O teste de bancada abrange uma unidade P1 Pro. Ele não demonstra que o SenseCAP Solar Node P1 (sem Pro) ou todas as revisões de hardware do P1 Pro sejam compatíveis.
+Pare se o ID for diferente, se a entrada estiver desatualizada ou se o mapeamento da placa for incerto. Este guia aborda apenas o SenseCAP Solar Node P1 Pro. Ele não comprova que o SenseCAP Solar Node P1 (sem Pro) ou todas as revisões de hardware do P1 Pro sejam compatíveis.
 
-Quando a entrada corresponder, continue com [Atualizar o firmware](/pt-br/gdfu_long_range_firmware_update#atualizar-o-firmware) no guia geral. O guia descreve como escolher o pacote da aplicação, iniciar a transferência e acompanhar o progresso. A aplicação instalada pode alterar o comportamento de `start ota`, portanto leia o aviso na Etapa 2 desse guia antes de montar o nó fora de alcance.
+Quando a entrada corresponder, continue com a [Etapa 2. Escolha o firmware](/pt-br/gdfu_long_range_firmware_update#etapa-2-escolha-o-firmware) no guia geral. O guia descreve como escolher o pacote do aplicativo, iniciar a transferência e acompanhar o progresso. Você já enviou `start ota`, portanto não repita a Etapa 1 desse guia.
 
-## Verificar e recuperar
+## Verificação e recuperação
 
-### Verificar o nó após a atualização
+### Verifique o nó após a atualização
 
-A atualização só estará concluída quando o nó executar a nova aplicação. Faça estas verificações após a reinicialização do nó:
+A atualização só estará concluída quando o nó executar o novo aplicativo. Faça estas verificações após o nó reiniciar:
 
-1. **Versão completa da aplicação.** Conecte-se ao nó no Repeater Admin e execute `ver`. Compare a string de versão completa, incluindo qualquer sufixo, com a imagem selecionada.
-2. **Versão do bootloader.** Execute `get bootloader.ver`. O bootloader não muda em uma atualização apenas da aplicação, portanto a resposta ainda deve ser `gdfu-2026.12.3`.
+1. **Versão completa do aplicativo.** Conecte-se ao nó no Repeater Admin e execute `ver`. Compare a versão completa, incluindo qualquer sufixo, com a imagem selecionada.
+2. **Versão do bootloader.** Execute `get bootloader.ver`. Compare a resposta com a versão registrada antes da atualização. Esta atualização altera apenas o aplicativo, portanto a versão do bootloader deve permanecer a mesma.
 3. **Identidade.** Compare a identidade e as chaves do nó com seu backup privado.
 4. **Configurações.** Compare a região de rádio e as demais configurações com seu backup.
 5. **Anúncio.** Verifique se outros nós MeshCore recebem um novo anúncio do mesmo nó.
 6. **Ping.** Envie um ping de um dispositivo complementar MeshCore e aguarde a resposta.
 
-[A FAZER: Registrar as respostas de versão e os resultados das verificações de anúncio e ping após a reinicialização. As capturas de tela deste guia não abrangem esta etapa.]
+Se a versão não for a esperada ou se o nó não responder, acesse [Recupere o nó](#recupere-o-nó).
 
-### Recuperar o nó
+### Recupere o nó
 
-Se o nó não voltar a funcionar após a atualização, descubra em que estado ele está.
+Se o nó não voltar a funcionar após a atualização, aguarde até que a sessão de transferência anterior termine. Em seguida, descubra em que estado o nó se encontra.
 
 | Estado do nó | O que fazer |
 | --- | --- |
-| O nó envia beacons e aparece em **Targets** | Corrija o problema original, verifique o ID e o pacote e inicie uma nova transferência do zero. |
-| O nó executa a aplicação, mas não está acessível | Conecte-se via USB e verifique a versão e as configurações. |
-| O nó não executa uma aplicação e não aparece em **Targets** | Restaure uma aplicação comprovadamente funcional via USB. Siga [Dispositivo inutilizado](https://wiki.seeedstudio.com/pt-br/get_started_with_meshcore_solar_node/#dispositivo-inutilizado) no guia de introdução ao MeshCore. |
-| O DFU USB também não está disponível | Pare e solicite um reparo específico para a placa. O GDFU não pode garantir uma recuperação remota. |
+| O nó aparece em **Targets** | Toque em **Scan again** e confirme que a entrada está atualizada e que seu ID e perfil correspondem ao seu nó. O bootloader do nó está respondendo, portanto você pode corrigir o problema original, verificar o pacote e iniciar uma nova transferência do zero. |
+| O nó executa o aplicativo, mas não está acessível | Conecte-se por USB e verifique a versão e as configurações. |
+| O nó não executa um aplicativo e não aparece em **Targets** | Tente restaurar um aplicativo por USB. Consulte [Recuperação por USB](#recuperação-por-USB) abaixo. A recuperação por USB não é garantida. |
+| O modo USB DFU também não está disponível | Pare e solicite um reparo específico para a placa. O GDFU não garante uma recuperação remota. |
 
 :::danger[Sem reversão e sem retomada]
 
-O GDFU grava a nova aplicação sobre a aplicação em execução. Uma atualização interrompida deixa o nó sem uma aplicação válida, e o bootloader não consegue restaurar a anterior. Depois de encontrar a causa da falha, inicie uma nova transferência do zero.
+O GDFU grava o novo aplicativo sobre o aplicativo em execução. Se uma atualização for interrompida, o nó poderá ficar sem um aplicativo válido, e o bootloader não poderá restaurar o anterior. Aguarde o fim da sessão e descubra a causa da falha antes de iniciar uma nova transferência do zero.
 
 :::
 
-[A FAZER: Adicionar as instruções testadas de recuperação via USB e os hashes de imagens comprovadamente funcionais.]
+#### Recuperação por USB
 
-### O que o teste de bancada mostrou
+A recuperação por USB depende do estado do bootloader no nó. Ela não é garantida e não foi testada no P1 Pro para este guia.
 
-O operador relatou uma atualização de aplicação bem-sucedida. As capturas de tela disponíveis mostram a resposta ao comando de acionamento, a entrada em **Targets**, a seleção do firmware e o início do apagamento da memória flash. Nenhuma captura mostra a tela de conclusão, o registro completo da transferência ou a versão após a reinicialização.
+1. Conecte o nó ao computador com um cabo USB de dados.
+2. Pressione o botão **Reset** duas vezes em rápida sucessão. O bootloader GDFU foi projetado para entrar no modo USB DFU dessa maneira.
+3. Verifique a porta serial do nó. O número da porta pode mudar quando o nó entra no modo USB DFU.
+4. Instale um aplicativo comprovadamente funcional para esta placa por DFU serial via USB. Use um pacote de uma fonte confiável.
 
-| Item | Valor na configuração de bancada |
+Se o nó não entrar no modo USB DFU ou se a instalação falhar, mantenha a alimentação e a conexão USB estáveis, salve a mensagem de erro e pare. Não tente outros pacotes aleatoriamente. Solicite um reparo específico para a placa.
+
+:::warning[A recuperação no guia de introdução substitui o bootloader GDFU]
+
+A seção **Device bricked** do guia de introdução ao MeshCore instala o bootloader original da Seeed. Ela não reinstala o bootloader GDFU. Se você seguir essa seção, o nó deixará de aceitar atualizações GDFU. Para manter o GDFU disponível, recupere o nó com as etapas acima. Para reinstalar o bootloader GDFU posteriormente, repita [Instalação por USB](#instalar-por-USB).
+
+:::
+
+### Configuração testada
+
+Um P1 Pro concluiu uma atualização de aplicativo com a configuração abaixo. O operador relatou que a atualização foi bem-sucedida.
+
+| Item | Versão usada no teste |
 | --- | --- |
-| Aplicação antes da atualização | `v1.19.0-a292187-gdfu-test1`, compilada em 23 de dezembro de 2026 |
-| Bootloader | `gdfu-2026.12.3` com S140 7.3.0 |
-| Proxy | `2026.12.3-diag3` |
-| Perfil de rádio | Perfil 3, 915 MHz, 10 dBm selecionado no aplicativo |
-| Pacote selecionado | Comunidade `repeater-v1.19.0 (stable)`, placa `SenseCap Solar repeater` |
+| Proxy GDFU | `2026.12.3-diag3` (compilação personalizada) |
+| Aplicativo MeshCore antes da atualização | `v1.19.0-a292187-gdfu-test1` (compilação personalizada) |
+| Bootloader GDFU | `gdfu-2026.12.3` |
+| SoftDevice | S140 7.3.0 |
+| Perfil de rádio | 915 MHz |
+| Potência de transmissão | 10 dBm |
 
-As duas versões com sufixo são compilações locais. Não há evidências de que as mesmas etapas funcionem com a versão pública do proxy e uma versão padrão do aplicativo.
+As capturas de tela neste guia mostram a resposta ao comando de acionamento, a entrada em **Targets**, a seleção do firmware e o início do apagamento da memória flash. Não há captura de tela da atualização concluída nem leitura da versão após a reinicialização. O aplicativo e o proxy na tabela são compilações personalizadas. Eles não são versões públicas.
+
+A primeira instalação do bootloader não foi verificada passo a passo no hardware para este guia. Uma atualização completa usando apenas versões públicas também não foi verificada. O projeto original lista o P1 Pro como testado apenas quanto à compilação, o que significa que o bootloader compila para esta placa, mas não foi verificado no hardware. Teste a atualização completa em bancada com suas próprias unidades antes de instalar o nó fora de alcance.
 
 ## Licenças e fontes
 
@@ -392,14 +469,14 @@ O bootloader é baseado no Adafruit nRF52 Bootloader e no OTAFIX. Ele é licenci
   </a>
 </p>
 
-<div class="button_tech_support_container">
-<a href="https://forum.seeedstudio.com/" class="button_forum"></a>
-<a href="https://www.seeedstudio.com/contacts" class="button_email"></a>
+<div className="button_tech_support_container">
+<a href="https://forum.seeedstudio.com/" className="button_forum"></a>
+<a href="https://www.seeedstudio.com/contacts" className="button_email"></a>
 </div>
 
-<div class="button_tech_support_container">
-<a href="https://discord.gg/eWkprNDMU7" class="button_discord"></a>
-<a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" class="button_discussion"></a>
+<div className="button_tech_support_container">
+<a href="https://discord.gg/eWkprNDMU7" className="button_discord"></a>
+<a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" className="button_discussion"></a>
 </div>
 
-Para dúvidas sobre o hardware do P1 Pro, compartilhe a revisão da placa e os sintomas sem informações sensíveis no [fórum da Seeed](https://forum.seeedstudio.com/). Para questões sobre o comportamento do GDFU, informe as versões do aplicativo, do proxy e do bootloader ao projeto de origem correspondente. Mantenha privados os backups de identidade, as chaves privadas, os endereços e os registros sem informações ocultadas.
+Para dúvidas sobre o hardware do P1 Pro, compartilhe a revisão da placa e os sintomas com informações sensíveis omitidas no [fórum da Seeed](https://forum.seeedstudio.com/). Para questões sobre o comportamento do GDFU, informe as versões do aplicativo, do proxy e do bootloader ao projeto original correspondente. Mantenha privados os backups de identidade, as chaves privadas, os endereços e os registros sem informações omitidas.

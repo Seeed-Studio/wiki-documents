@@ -421,6 +421,17 @@ const sidebars = {
                 'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M08-PTZ-and-Active-Vision/8.1_Gimbal_Motor_Control_and_Active_Target_Tracking',
               ],
             },
+            {
+              type: 'category', label: 'M09 Robot Arms', items: [
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M09-Robot-Arms/9.1_SO101_Pick_and_Place',
+              ],
+            },
+            {
+              type: 'category', label: 'M10 Capstone Projects', items: [
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M10-Integrated-Projects/10.1_Mobile_Manipulation',
+                'Edge/NVIDIA_Jetson/Mobile_Robot_Full_Stack_Course/M10-Integrated-Projects/10.2_Vision_Based_Parking',
+              ],
+            },
           ],
         },
         {

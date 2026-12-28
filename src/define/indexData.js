@@ -87,7 +87,7 @@ const BASE_STARTED_LIST = [
     children: [
       {
         title: 'reComputer Jetson Series',
-        link: '/reComputer_Intro/',
+        link: '/NVIDIA_Jetson/',
       },
       {
         title: 'reComputer Jetson Industrial Series',
