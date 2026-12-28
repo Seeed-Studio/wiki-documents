@@ -40,10 +40,6 @@ This sketch verifies the I2S link between the XIAO ESP32-S3 Plus and the XVF3800
 
 
 
-:::note
-This test configures the XIAO as the I2S **master** (`cfg.is_master = true`). The record and playback examples run the XIAO as **slave**, because the XVF3800 drives the clocks. If you switch between sketches, keep this difference in mind.
-:::
-
 ## How It Works
 
 1. The sketch sets up a full-duplex I2S stream (`RXTX_MODE`) at 48 kHz, stereo, 32-bit.
@@ -148,7 +144,8 @@ void setup() {
   cfg.pin_data = 44;     // TX
   cfg.pin_data_rx = 43;  // RX
 
-  cfg.is_master = true;
+  // XVF3800 is the I2S master
+  cfg.is_master = false;
 
   i2s.begin(cfg);
 
