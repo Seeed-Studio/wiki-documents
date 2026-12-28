@@ -1,8 +1,8 @@
 ﻿---
-description: Esta página ofrece una visión general de la API, informándote sobre la dirección base, el protocolo y el método de autenticación. Comienza consultando esta página para obtener una comprensión completa.
+description: Esta página ofrece una descripción general de la API e información sobre la dirección base, el protocolo y el método de autenticación. Comienza por esta página para obtener una comprensión completa.
 title: Introducción
 keywords:
-  - Edge AI
+  - IA en el borde
   - reCamera Pro
   - API
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
@@ -10,30 +10,30 @@ slug: /recamera_pro_api_introduction
 sku: 10003420
 sidebar_position: 1
 last_update:
-  date: 09/21/2026
+  date: 12/25/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
-updatedAt: '2026-09-23'
+updatedAt: '2026-09-21'
 url: https://wiki.seeedstudio.com/es/recamera_pro_api_introduction/
 ---
 
 # Introducción
 
-reCamera RV1126B proporciona un conjunto de Web APIs basadas en HTTP que te permiten obtener información del dispositivo, configurar parámetros del sistema, gestionar redes, controlar audio y vídeo, ejecutar inferencia de IA, gestionar archivos y realizar actualizaciones de firmware.
+reCamera RV1126B proporciona un conjunto de API web basadas en HTTP que permiten obtener información del dispositivo, configurar parámetros del sistema, gestionar redes, controlar audio y vídeo, ejecutar inferencias de IA, gestionar archivos y actualizar el firmware.
 
 ## Información básica
 
 | Elemento | Descripción |
 |---|---|
-| IP del dispositivo | `192.168.42.1` por defecto; la dirección real depende de tu red |
+| IP del dispositivo | Por defecto, `192.168.42.1`; la dirección real depende de tu red |
 | Protocolo | HTTP o HTTPS |
 | Ruta base | `/cgi-bin/entry.cgi` |
 | Tipo de contenido | `application/json` |
-| Autenticación | Token JWT vía Cookie |
+| Autenticación | Token JWT mediante cookie |
 
-## Estructura de la URL
+## Estructura de URL
 
-Todos los endpoints de la API CGI siguen esta estructura:
+Todos los puntos de acceso de la API CGI siguen esta estructura:
 
 ```text
 http://<DEVICE_IP>/cgi-bin/entry.cgi/<api_category>/<resource>/<sub_resource>
@@ -45,28 +45,62 @@ Por ejemplo, para obtener información del dispositivo:
 http://192.168.42.1/cgi-bin/entry.cgi/system/device-info
 ```
 
-Algunos endpoints no pasan por la ruta base CGI y se accede a ellos directamente, como las APIs de puerto serie y de archivos:
+Algunos puntos de acceso no utilizan la ruta base CGI y se accede a ellos directamente, como las API de puerto serie, archivos y retransmisión de almacenamiento:
 
 ```text
 http://<DEVICE_IP>/api/v1/device/serial-port
 http://<DEVICE_IP>/api/v1/file?path=/mnt/sdcard/test.mp4
+http://<DEVICE_IP>/storage/relay/<relay_uuid>
 ```
 
 ## Descripción general de la documentación
 
 | Documento | Contenido |
 |---|---|
-| Inicio rápido | Inicia sesión y llama a tu primera API desde cero |
-| Autenticación | Flujo de inicio de sesión, uso de Token y cambio de contraseña |
-| Convenciones comunes | Formato de respuesta, nomenclatura de campos, códigos de error |
-| Referencia de la API | Descripciones detalladas de endpoints organizadas por función |
+| Inicio rápido | Inicia sesión y realiza tu primera llamada a la API desde cero |
+| Autenticación | Proceso de inicio de sesión, uso del token y cambio de contraseña |
+| Convenciones comunes | Formato de respuesta, nomenclatura de campos y códigos de error |
+| Referencia de la API | Descripciones detalladas de los puntos de acceso organizadas por función |
 | Códigos de error | Referencia de códigos de error |
-| FAQ | Preguntas frecuentes |
+| Preguntas frecuentes | Preguntas frecuentes |
 
+## Preguntas y respuestas
 
-## Soporte técnico y debate sobre el producto
+### ¿Qué puntos de acceso necesitan la ruta base CGI?
 
-Gracias por elegir nuestros productos. Estamos aquí para ofrecerte diversos tipos de soporte y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos múltiples canales de comunicación para adaptarnos a diferentes preferencias y necesidades.
+La mayoría de los puntos de acceso utilizan `http://<DEVICE_IP>/cgi-bin/entry.cgi/<api_category>/<resource>`. Los puntos de acceso de puerto serie (`/api/v1/device/serial-port`), archivos básicos (`/api/v1/file`) y retransmisión de almacenamiento (`/storage/relay/...`) son rutas directas sin el prefijo CGI. Todos ellos siguen requiriendo la cookie del token, salvo que se indique explícitamente que no requieren autenticación.
+
+### ¿Por dónde empiezo si nunca he llamado a la API?
+
+Sigue [Tu primera llamada a la API](/es/recamera_pro_api_quick_start/) para iniciar sesión y realizar tu primera solicitud; después, lee [Autenticación](/es/recamera_pro_api_authentication) y [Convenciones comunes](/es/recamera_pro_api_common_conventions).
+
+### Cómo exportar registros para soporte técnico
+
+Si una llamada a la API falla y no puedes determinar la causa, recopila los registros del dispositivo y envíalos al soporte técnico:
+
+1. Asegúrate de que SSH esté habilitado en el dispositivo (en la configuración de conexión de la interfaz web o mediante `POST /system/ssh` con `{"bRunning": true}`) y, a continuación, empaqueta los registros en el dispositivo:
+
+```bash
+ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
+```
+
+2. Descarga el archivo comprimido en tu ordenador:
+
+```bash
+scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
+```
+
+3. Anota la versión del firmware y el modelo del dispositivo:
+
+```bash
+curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
+```
+
+Envía el archivo comprimido de registros, una descripción del problema (qué hiciste / qué ocurrió / qué esperabas), el modelo de hardware y la versión del firmware a **techsupport@seeed.io**. Consulta [Recopilar registros para soporte técnico](/es/recamera_pro_collect_logs/) para conocer más formas de recopilar registros.
+
+## Soporte técnico y debate sobre productos
+
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diversas opciones de soporte y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para satisfacer diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
