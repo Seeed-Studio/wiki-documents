@@ -2335,6 +2335,7 @@ const sidebars = {
                 'Sensor/Sound_event_sensor/cn_sound_event_sensor_intro_ha',
                 'Sensor/reSpeaker_XVF3800_USB_4_Mic_Array/cn_respeaker_xvf_3800_ha',
                 'Sensor/ReSpeaker_Lite/Application/cn_respeaker_lite_ha',
+                'Sensor/reSpeaker_44mm/cn_respeaker_44mm_ha_ma',
               ],
             },
             {
