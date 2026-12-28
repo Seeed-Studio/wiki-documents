@@ -25,38 +25,33 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 3 · Capítulo 11 · Prática</span>
-    <h2>11. Calibração de Líder e Seguidor e Teleoperação</h2>
-    <p>
-      Capítulo 11 do Curso para Iniciantes em IA Física da Seeed — configuração do ambiente, calibração dos braços seguidor e líder, mapeamento de juntas, segurança na teleoperação, início da teleoperação mestre‑escravo, frequência de controle e latência, e prática guiada.
-    </p>
+    <span className="eyebrow">Estágio 3 · Capítulo 11</span>
+    <h1>Calibração líder-seguidor e teleoperação</h1>
+    <p>Faça a fiação e a calibração dos dois braços, inicie a teleoperação e confira o mapeamento das juntas, a latência e os limites de segurança.</p>
     <div className="hero-actions">
-      <a href="#environment">Ambiente</a>
+      <a href="#overview">Visão geral do capítulo</a>
       <a href="#calibrate-follower">Calibração</a>
-      <a href="#teleoperate">Teleoperação</a>
     </div>
   </div>
 </section>
 
+<a id="overview"></a>
+<a id="unboxing"></a>
+
 ## 11.1 Desembalar, Conectar e Montar o Braço
 
-<section id="unboxing" className="section-card">
-  <div className="section-title">
-    <span>Configuração</span>
-    <h2>11.1 Desembalar, Conectar e Montar o Braço</h2>
-  </div>
-
 - **reBot DM**
-<iframe width="600" height="400" src="https://www.youtube.com/embed/llSa6qn3yrY?si=D3ZUoBbih8_qtcFD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<div className="video-container">
+  <iframe width="600" height="400" src="https://www.youtube.com/embed/vVxCOfu5ZCE" title="B601-DM wiring" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
 - **reBot RS**
-<iframe width="600" height="400" src="https://www.youtube.com/embed/llSa6qn3yrY?si=Ejc4Q97tFzURuh1u" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-
-</section>
+<div className="video-container">
+  <iframe width="600" height="400" src="https://www.youtube.com/embed/llSa6qn3yrY?si=Ejc4Q97tFzURuh1u" title="B601-RS wiring" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
 
 <div className="sensecraft-banner">
   <div className="sensecraft-banner__copy">
@@ -76,13 +71,9 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-## 11.2 Configuração do Ambiente
+<a id="environment"></a>
 
-<section id="environment" className="section-card">
-  <div className="section-title">
-    <span>Ambiente</span>
-    <h2>11.2 Configuração do Ambiente</h2>
-  </div>
+## 11.2 Configuração do Ambiente
 
 Supondo que você já tenha criado um ambiente virtual no Estágio 2, em seguida só precisamos clonar o repositório e instalar o ambiente no ambiente conda que você criou. NÃO use máquina virtual ou WSL; o ideal é instalar o Ubuntu 22.04 diretamente.
 
@@ -90,7 +81,7 @@ Supondo que você já tenha criado um ambiente virtual no Estágio 2, em seguida
 Lembre-se: todas as etapas subsequentes devem ser executadas dentro do ambiente virtual e do ambiente `lerobot`.
 :::
 
-**Etapa 1:** Clonar o repositório Seeed LeRobot
+### Etapa 1: Clonar o repositório Seeed LeRobot
 
 ```bash
 mkdir ~/rebot_lerobot
@@ -98,7 +89,7 @@ cd ~/rebot_lerobot
 git clone https://github.com/Seeed-Projects/lerobot.git
 ```
 
-**Etapa 2:** Entrar no ambiente virtual e instalar LeRobot e plugins do reBot
+### Etapa 2: Entrar no ambiente virtual e instalar LeRobot e plugins do reBot
 
 ```bash
 conda create -y -n rebot_arm python=3.12
@@ -111,7 +102,7 @@ pip install lerobot-robot-seeed-b601
 pip install motorbridge
 ```
 
-**Etapa 3:** Instalar ffmpeg (dependência de codec de vídeo)
+### Etapa 3: Instalar ffmpeg (dependência de codec de vídeo)
 
 ```bash
 conda install ffmpeg -c conda-forge
@@ -128,7 +119,7 @@ conda install ffmpeg=7.1.1 -c conda-forge
 
 - Você pode verificar via `ffmpeg -encoders | grep svtav1` se o codificador libsvtav1 é suportado.
 
-**Etapa 4:** Configuração especial para dispositivos NVIDIA Jetson (ignore esta etapa em um PC comum)
+### Etapa 4: Configuração especial para dispositivos NVIDIA Jetson (ignore esta etapa em um PC comum)
 
 Para dispositivos Jetson JetPack 6.0+ (certifique-se de ter instalado PyTorch-gpu e Torchvision compatíveis com Jetson antes desta etapa):
 
@@ -145,7 +136,7 @@ conda uninstall numpy
 pip3 install numpy==1.26.0
 ```
 
-**Etapa 5:** Verificar se o PyTorch GPU está disponível
+### Etapa 5: Verificar se o PyTorch GPU está disponível
 
 ```bash
 python3
@@ -160,15 +151,7 @@ Digite `exit()` para sair.
 Se a saída for `False`, você instalou a versão para CPU — é necessário reinstalar o PyTorch.
 :::
 
-</section>
-
 ## 11.3 Calibrando o Braço Seguidor
-
-<section id="calibrate-follower" className="section-card">
-  <div className="section-title">
-    <span>Calibração</span>
-    <h2>11.3 Calibrando o Braço Seguidor</h2>
-  </div>
 
 - Em seguida, antes de calibrar, certifique-se de que o robô reBot B601-RS esteja conectado à alimentação e ao cabo de dados.
 - Os arquivos de calibração de Líder e Seguidor são armazenados, respectivamente, em `~/.cache/huggingface/lerobot/calibration/robots` e `~/.cache/huggingface/lerobot/calibration/teleoperators`. Para recalibrar, exclua os arquivos correspondentes ou simplesmente execute o comando de calibração — o terminal exibirá: pressione <kbd>C</kbd> para recalibrar, pressione <kbd>Enter</kbd> para usar o arquivo de calibração existente.
@@ -228,15 +211,7 @@ O número da porta usado em todos os comandos subsequentes do seguidor deve corr
 Se o seu Jetson não tiver o [PCAN driver installed](https://wiki.seeedstudio.com/pt-br/rebot_b601_rs_getting_started/#software-setup-and-calibration-workflow), a comunicação ficará persistentemente anormal.
 :::
 
-</section>
-
 ## 11.4 Calibrando o Braço Líder
-
-<section id="calibrate-leader" className="section-card">
-  <div className="section-title">
-    <span>Calibração</span>
-    <h2>11.4 Calibrando o Braço Líder</h2>
-  </div>
 
 **Notas de calibração do Líder reBot 102:**
 
@@ -271,43 +246,19 @@ lerobot-calibrate \
 
 Mantenha-o parado e pressione <kbd>Enter</kbd> até que a calibração seja concluída.
 
-</section>
-
 ## 11.5 Mapeamento de Juntas: Direção, Alcance e Gripper
-
-<section id="joint-mapping" className="section-card">
-  <div className="section-title">
-    <span>Mapeamento</span>
-    <h2>11.5 Mapeamento de Juntas: Direção, Alcance e Gripper</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-03.png" alt="Mapeamento de juntas" />
 </div>
 
-</section>
-
 ## 11.6 Diretrizes de Segurança para Teleoperação
-
-<section id="safety" className="section-card">
-  <div className="section-title">
-    <span>Segurança</span>
-    <h2>11.6 Diretrizes de Segurança para Teleoperação</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-04.png" alt="Teleoperation safety guidelines" />
 </div>
 
-</section>
-
 ## 11.7 Iniciando a Teleoperação Mestre-Escravo
-
-<section id="teleoperate" className="section-card">
-  <div className="section-title">
-    <span>Teleoperação</span>
-    <h2>11.7 Iniciando a Teleoperação Mestre-Escravo</h2>
-  </div>
 
 :::danger As mesmas regras de segurança se aplicam a todos os cenários de movimento do braço!
 Durante a teleoperação, se cabos de alimentação se soltarem, a conexão de energia estiver ruim ou cabos de sinal se desconectarem, você deve primeiro parar o código, retornar o braço à sua posição inicial zero, então reconectar a alimentação e reiniciar o programa — para evitar que corrupção de dados faça o braço sair de controle e crie perigo.
@@ -359,15 +310,7 @@ lerobot-teleoperate \
     --teleop.id=rebot_arm_102_leader
 ```
 
-</section>
-
 ## 11.8 Frequência de Controle e Latência
-
-<section id="frequency-latency" className="section-card">
-  <div className="section-title">
-    <span>Desempenho</span>
-    <h2>11.8 Frequência de Controle e Latência</h2>
-  </div>
 
 Se a teleoperação parece "responsiva" depende de duas coisas: quantos loops o circuito de encaminhamento executa por segundo (frequência) e quanto atraso existe entre a sua mão e o braço (latência).
 
@@ -384,22 +327,16 @@ O loop de teleoperação é, por padrão, **60 Hz** — completando 60 loops por
 - **O limite superior é determinado pelo tempo do circuito de hardware, não pelo software.** A cadeia acima por si só leva mais de dez milissegundos por loop, então o limite superior prático para este hardware é em torno de 60–100 Hz. Configurar acima disso é inútil: a frequência real não aumentará, e você só verá avisos de estouro de período.
 - **60 Hz já está muito acima do necessário.** Os movimentos conscientes humanos mais rápidos são apenas 5–10 Hz; 60 Hz é como tirar dez instantâneos de cada pequeno movimento, então a densidade de amostragem cobre totalmente a largura de banda da mão.
 
-</section>
-
 ## 11.9 Prática Hands-On
 
-<section id="practice" className="section-card">
-  <div className="section-title">
-    <span>Prática</span>
-    <h2>11.9 Prática Hands-On: Agarrar, Transportar e Posicionar</h2>
-  </div>
+<a id="practice"></a>
+
+## 11.9 Prática Hands-On: Agarrar, Transportar e Posicionar
 
 A teleoperação é estável, mas "conseguir se mover" e "conseguir trabalhar" ainda exigem prática deliberada. A qualidade dos dados no Capítulo 13 depende da sua proficiência atual. Pratique em três níveis:
 
 - **Exercício 1: Transferência de objetos sem carga (familiarizar-se com a sensação).** Coloque alguns blocos leves na área de trabalho. Prática: mover acima do alvo → descer → fechar o gripper → erguer. Objetivo: 10 repetições sem colisões ou quedas no meio da execução, com cada execução fluindo suavemente, sem hesitação.
 - **Exercício 2: Transporte e posicionamento (cadeia completa de tarefas).** Complete todo o fluxo de trabalho "agarrar → transportar → colocar no recipiente designado". Objetivo: 10 repetições consecutivas com poses iniciais e finais quase idênticas a cada vez.
 - **Padrão de aprovação:** você consegue completar 20 tarefas completas seguidas em um ritmo constante sem se sentir sobrecarregado — então você está pronto para o próximo capítulo.
-
-</section>
 
 </div>

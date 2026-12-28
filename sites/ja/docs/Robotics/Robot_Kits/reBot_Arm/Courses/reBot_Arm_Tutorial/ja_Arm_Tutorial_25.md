@@ -27,22 +27,21 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 5 · 第25章 · 理論</span>
-    <h2>25. 軌道計画とロボットアーム制御</h2>
-    <p>
-      Seeed Physical AI Beginner's Course 第25章 — パスとトラジェクトリ、関節空間とデカルト空間での補間、線形・3次・5次多項式、およびフィードフォワード（モデルと重力）とフィードバック誤差補正から構成されるトルク指令。
-    </p>
+    <span className="eyebrow">ステージ 5 · 第25章</span>
+    <h1>軌道計画とロボットアーム制御</h1>
+    <p>経路と軌道を比較し、線形補間と多項式補間を練習し、フィードバックと補償がアームの動きをどう滑らかにするかを確認します。</p>
     <div className="hero-actions">
-      <a href="#パス-トラジェクトリ">パス vs トラジェクトリ</a>
-      <a href="#補間">補間</a>
-      <a href="#制御">フィードフォワードとフィードバック</a>
+      <a href="#overview">章の概要</a>
+      <a href="#interpolation">補間</a>
     </div>
   </div>
 </section>
+
+<a id="overview"></a>
 
 ## 25.1 学習目標
 
@@ -63,7 +62,7 @@ import 'katex/dist/katex.min.css';
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-25/ch25-02.png" alt="ロボットアームにおけるパスとトラジェクトリ (2/2)" />
 </div>
 
-<a id="パス-トラジェクトリ"></a>
+<a id="path-trajectory"></a>
 
 ## 25.2 パス vs. トラジェクトリ
 
@@ -183,7 +182,7 @@ resulting joint trajectory respects the joint limits and stays away from singula
 the path in Cartesian space and the timing in joint space.
 :::
 
-## 25.4 線形補間
+### 25.4 線形補間
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-25/ch25-04.png" alt="なぜ線形補間はガクッとするのか" />
@@ -227,9 +226,8 @@ $$
 
 開始／停止時の「ガクッ」が本質的な問題です — そのため、より精密なトラジェクトリでは 3 次／5 次多項式が使われます。
 
-<a id="補間"></a>
-
-## 25.5 多項式補間
+<a id="interpolation"></a>
+### 25.5 多項式補間
 
 **なぜ多項式が必要なのか**
 
@@ -276,7 +274,7 @@ $$
 
 6 つの条件と 6 つの未知数 $a_0, a_1, \ldots, a_5$ — 解は一意に定まります。
 
-<a id="制御"></a>
+<a id="control"></a>
 
 ## 25.6 フィードフォワード、フィードバック、重力補償
 

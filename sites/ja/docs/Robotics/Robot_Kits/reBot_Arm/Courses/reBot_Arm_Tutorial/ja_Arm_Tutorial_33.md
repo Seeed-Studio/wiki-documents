@@ -26,30 +26,30 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_3
 ---
 
 import '/src/css/rebot-wiki-style.css';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import 'katex/dist/katex.min.css';
 
 #
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 7 · 第33章 · 実践</span>
-    <h2>33. reBot Arm ROS2 統合</h2>
-    <p>
-      Seeed Physical AI Beginner's Course の第33章では、reBot Arm の ROS2 統合をハンズオンで学びます：ROS2 ワークスペースの構築、Python SDK をドライバノードとしてラップ、RViz でのアームの起動と可視化、Topic / Service / Action インターフェースを通した駆動、および安全な停止とトラブルシューティングを行います。
-    </p>
+    <span className="eyebrow">ステージ 7 · 第33章</span>
+    <h1>reBot Arm の ROS 2 統合</h1>
+    <p>reBot Arm の ROS 2 ワークスペースを構築し、ドライバと可視化を確認して、利用可能な制御インターフェースを試します。</p>
     <div className="hero-actions">
       <a href="#overview">章の概要</a>
-      <a href="#workspace">ワークスペースを構築</a>
       <a href="#launch">起動と可視化</a>
-      <a href="#control">Topic・Service・Action</a>
     </div>
   </div>
 </section>
 
 {/* TODO: この章の元ドキュメント末尾にはスクリーン録画（`file_v3_0014l_8f7e605c-e0f9-4176-be18-997f8682e72g.mp4`, `18446744073566823104.mp4`, `1126939039.mp4`, `video_20260817_142623.mp4`）があります。これらのファイルはまだ 图片和附件/ にありません — コース CDN にアップロードし、利用可能になったらここにリンクしてください。 */}
+
 <a id="overview"></a>
+<a id="workspace"></a>
 
 ## 33.1 reBot ROS2 ワークスペースの構築
 
@@ -60,7 +60,16 @@ import 'katex/dist/katex.min.css';
 - **ハードウェア配線**：`USB2CAN` / シリアルポートをアームの CAN バスアダプタボードにブリッジします。通電後、`USB2CAN` をホストに接続し、システムが CAN / シリアルデバイスを認識していることを確認します。
 - **オペレーティングシステム**：**Ubuntu 24.04** と **ROS2 Jazzy**、または **Ubuntu 22.04** と **ROS2 Humble** の組み合わせを推奨します。
 
-RS：
+<Tabs groupId="rebot-course-arm-version">
+<TabItem value="dm" label="B601-DM">
+
+```bash
+sudo chmod 666 /dev/ttyACM*
+```
+
+</TabItem>
+
+<TabItem value="rs" label="B601-RS">
 
 ```bash
 sudo ip link set can0 down 2>/dev/null || true
@@ -68,11 +77,8 @@ sudo ip link set can0 type can bitrate 1000000
 sudo ip link set can0 up
 ```
 
-DM：
-
-```bash
-sudo chmod 666 /dev/ttyACM*
-```
+</TabItem>
+</Tabs>
 
 ### コアワークスペース
 

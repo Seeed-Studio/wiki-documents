@@ -25,38 +25,33 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 3 · 第11章 · 実践</span>
-    <h2>11. リーダーとフォロワーのキャリブレーションとテレオペレーション</h2>
-    <p>
-      Seeed Physical AI Beginner's Course 第11章 — 環境構築、フォロワーアームとリーダーアームのキャリブレーション、関節マッピング、テレオペレーションの安全性、マスタースレーブテレオペレーションの開始、制御周波数とレイテンシ、ハンズオン演習。
-    </p>
+    <span className="eyebrow">ステージ 3 · 第11章</span>
+    <h1>リーダー／フォロワーのキャリブレーションと遠隔操作</h1>
+    <p>両方のアームを配線してキャリブレーションし、遠隔操作を開始して関節マッピング、遅延、安全制限を確認します。</p>
     <div className="hero-actions">
-      <a href="#environment">環境構築</a>
+      <a href="#overview">章の概要</a>
       <a href="#calibrate-follower">キャリブレーション</a>
-      <a href="#teleoperate">テレオペレーション</a>
     </div>
   </div>
 </section>
 
+<a id="overview"></a>
+<a id="unboxing"></a>
+
 ## 11.1 開封、配線、アームの固定
 
-<section id="unboxing" className="section-card">
-  <div className="section-title">
-    <span>セットアップ</span>
-    <h2>11.1 開封、配線、アームの固定</h2>
-  </div>
-
 - **reBot DM**
-<iframe width="600" height="400" src="https://www.youtube.com/embed/llSa6qn3yrY?si=D3ZUoBbih8_qtcFD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<div className="video-container">
+  <iframe width="600" height="400" src="https://www.youtube.com/embed/vVxCOfu5ZCE" title="B601-DM wiring" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
 - **reBot RS**
-<iframe width="600" height="400" src="https://www.youtube.com/embed/llSa6qn3yrY?si=Ejc4Q97tFzURuh1u" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-
-</section>
+<div className="video-container">
+  <iframe width="600" height="400" src="https://www.youtube.com/embed/llSa6qn3yrY?si=Ejc4Q97tFzURuh1u" title="B601-RS wiring" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
 
 <div className="sensecraft-banner">
   <div className="sensecraft-banner__copy">
@@ -76,13 +71,9 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-## 11.2 環境構築
+<a id="environment"></a>
 
-<section id="environment" className="section-card">
-  <div className="section-title">
-    <span>環境</span>
-    <h2>11.2 環境構築</h2>
-  </div>
+## 11.2 環境構築
 
 ステージ 2 ですでに仮想環境を作成していることを前提として、次に行うのはリポジトリをクローンし、作成した conda 環境に環境をインストールすることだけです。仮想マシンや WSL は使用しないでください。Ubuntu 22.04 を直接インストールするのが最適です。
 
@@ -90,7 +81,7 @@ import '/src/css/rebot-wiki-style.css';
 忘れないでください：以降のすべての手順は、仮想環境および `lerobot` 環境内で実行する必要があります。
 :::
 
-**ステップ 1：** Seeed LeRobot リポジトリをクローンする
+### ステップ 1： Seeed LeRobot リポジトリをクローンする
 
 ```bash
 mkdir ~/rebot_lerobot
@@ -98,7 +89,7 @@ cd ~/rebot_lerobot
 git clone https://github.com/Seeed-Projects/lerobot.git
 ```
 
-**ステップ 2：** 仮想環境に入って LeRobot と reBot プラグインをインストールする
+### ステップ 2： 仮想環境に入って LeRobot と reBot プラグインをインストールする
 
 ```bash
 conda create -y -n rebot_arm python=3.12
@@ -111,7 +102,7 @@ pip install lerobot-robot-seeed-b601
 pip install motorbridge
 ```
 
-**ステップ 3：** ffmpeg（動画コーデック依存関係）をインストールする
+### ステップ 3： ffmpeg（動画コーデック依存関係）をインストールする
 
 ```bash
 conda install ffmpeg -c conda-forge
@@ -128,7 +119,7 @@ conda install ffmpeg=7.1.1 -c conda-forge
 
 - `ffmpeg -encoders | grep svtav1` によって、libsvtav1 エンコーダーがサポートされているかどうかを確認できます。
 
-**ステップ 4：** NVIDIA Jetson デバイス向けの特別な設定（通常の PC ではこのステップをスキップ）
+### ステップ 4： NVIDIA Jetson デバイス向けの特別な設定（通常の PC ではこのステップをスキップ）
 
 Jetson JetPack 6.0+ デバイスの場合（このステップの前に、Jetson 対応の PyTorch-gpu と Torchvision をインストールしていることを確認してください）：
 
@@ -145,7 +136,7 @@ conda uninstall numpy
 pip3 install numpy==1.26.0
 ```
 
-**ステップ 5：** PyTorch GPU が利用可能かどうかを確認する
+### ステップ 5： PyTorch GPU が利用可能かどうかを確認する
 
 ```bash
 python3
@@ -160,15 +151,9 @@ print(torch.cuda.is_available())   # Should output True
 もし `False` と出力された場合は、CPU 版をインストールしているため、PyTorch を再インストールする必要があります。
 :::
 
-</section>
+<a id="calibrate-follower"></a>
 
 ## 11.3 フォロワーアームのキャリブレーション
-
-<section id="calibrate-follower" className="section-card">
-  <div className="section-title">
-    <span>キャリブレーション</span>
-    <h2>11.3 フォロワーアームのキャリブレーション</h2>
-  </div>
 
 - 次に、キャリブレーションを行う前に、reBot B601-RS ロボットが電源およびデータケーブルに接続されていることを確認してください。
 - リーダーとフォロワーのキャリブレーションファイルは、それぞれ `~/.cache/huggingface/lerobot/calibration/robots` と `~/.cache/huggingface/lerobot/calibration/teleoperators` に保存されます。再キャリブレーションするには、対応するファイルを削除するか、単にキャリブレーションコマンドを実行してください — ターミナルに「<kbd>C</kbd> を押して再キャリブレーション、<kbd>Enter</kbd> を押して既存のキャリブレーションファイルを使用」と表示されます。
@@ -228,15 +213,9 @@ can2  # Could also be can0, can1, or other CAN number
 Jetson に [PCAN driver installed](https://wiki.seeedstudio.com/ja/rebot_b601_rs_getting_started/#software-setup-and-キャリブレーション-workflow) がない場合、通信は常に異常になります。
 :::
 
-</section>
+<a id="calibrate-leader"></a>
 
 ## 11.4 リーダーアームのキャリブレーション
-
-<section id="calibrate-leader" className="section-card">
-  <div className="section-title">
-    <span>キャリブレーション</span>
-    <h2>11.4 リーダーアームのキャリブレーション</h2>
-  </div>
 
 **reBot 102 リーダーのキャリブレーションに関する注意事項：**
 
@@ -271,43 +250,25 @@ lerobot-calibrate \
 
 そのまま静止させ、キャリブレーションが完了するまで <kbd>Enter</kbd> を押し続けてください。
 
-</section>
+<a id="joint-mapping"></a>
 
 ## 11.5 関節マッピング：方向、範囲、グリッパー
-
-<section id="joint-mapping" className="section-card">
-  <div className="section-title">
-    <span>マッピング</span>
-    <h2>11.5 関節マッピング：方向、範囲、グリッパー</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-03.png" alt="関節マッピング" />
 </div>
 
-</section>
+<a id="safety"></a>
 
 ## 11.6 遠隔操作の安全ガイドライン
-
-<section id="safety" className="section-card">
-  <div className="section-title">
-    <span>安全</span>
-    <h2>11.6 遠隔操作の安全ガイドライン</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-04.png" alt="Teleoperation safety guidelines" />
 </div>
 
-</section>
+<a id="teleoperate"></a>
 
 ## 11.7 マスタ・スレーブ遠隔操作の開始
-
-<section id="teleoperate" className="section-card">
-  <div className="section-title">
-    <span>遠隔操作</span>
-    <h2>11.7 マスタ・スレーブ遠隔操作の開始</h2>
-  </div>
 
 :::danger すべてのアーム動作シナリオに同じ安全ルールが適用されます！
 遠隔操作中に、電源ケーブルが緩んだり、電源接続が不安定になったり、信号ケーブルが外れたりした場合は、まずコードを停止し、アームを初期のゼロ位置に戻してから、電源を再接続してプログラムを再起動してください。そうしないと、データ破損によってアームが制御不能になり、危険を招くおそれがあります。
@@ -359,15 +320,9 @@ lerobot-teleoperate \
     --teleop.id=rebot_arm_102_leader
 ```
 
-</section>
+<a id="frequency-latency"></a>
 
 ## 11.8 制御周波数とレイテンシ
-
-<section id="frequency-latency" className="section-card">
-  <div className="section-title">
-    <span>性能</span>
-    <h2>11.8 制御周波数とレイテンシ</h2>
-  </div>
 
 遠隔操作が「反応が良い」と感じられるかどうかは、2 つの要素に依存します。転送回路が 1 秒間に何ループ実行されるか（周波数）、そして手の動きからアームまでにどれだけの遅延があるか（レイテンシ）です。
 
@@ -384,22 +339,16 @@ lerobot-teleoperate \
 - **上限はソフトウェアではなくハードウェア回路の処理時間で決まります。** 上記のチェーン自体が 1 ループあたり 10 ミリ秒以上かかるため、このハードウェアでの実用的な上限はおよそ 60〜100 Hz です。これ以上高く設定しても意味はありません。実際の周波数は上がらず、周期タイムアウトの警告が表示されるだけです。
 - **60 Hz であれば必要十分な水準を大きく上回っています。** 人間の意識的な最速の動きは 5〜10 Hz 程度にすぎません。60 Hz は、あらゆる細かな動きに対して 10 枚のスナップショットを撮るようなものであり、サンプリング密度は手の動きの帯域を完全にカバーしています。
 
-</section>
-
 ## 11.9 実践演習
 
-<section id="practice" className="section-card">
-  <div className="section-title">
-    <span>実践</span>
-    <h2>11.9 実践演習：把持・搬送・配置</h2>
-  </div>
+<a id="practice"></a>
+
+## 11.9 実践演習：把持・搬送・配置
 
 遠隔操作は安定していますが、「動かせる」ことと「作業できる」ことは別であり、意図的な練習が必要です。第 13 章のデータ品質は、現在のあなたの熟練度に依存します。次の 3 段階で練習しましょう：
 
 - **演習 1：無負荷での物体移動（感覚に慣れる）。** 作業空間に軽量なブロックをいくつか置きます。練習内容：目標の上に移動 → 降下 → グリッパーを閉じる → 持ち上げる。目標：衝突や動作途中での落下なしに 10 回連続で成功し、各試行がためらいなくスムーズに行えること。
 - **演習 2：搬送と配置（タスク全体のチェーン）。** 「把持 → 搬送 → 指定された容器への配置」という一連のワークフローを完了します。目標：開始姿勢と終了姿勢が毎回ほぼ同じになるように、10 回連続で繰り返すこと。
 - **合格基準：** 一定のリズムで 20 回連続してタスク全体をこなしても、負担感なく実行できる状態になったら、次の章に進む準備ができています。
-
-</section>
 
 </div>

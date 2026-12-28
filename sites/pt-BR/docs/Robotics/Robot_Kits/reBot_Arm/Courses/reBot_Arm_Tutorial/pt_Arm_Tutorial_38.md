@@ -30,20 +30,16 @@ import 'katex/dist/katex.min.css';
 
 #
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 8 · Capítulo 38 · Prática</span>
-    <h2>38. Executando o reBot Arm no Isaac Sim</h2>
-    <p>
-      Capítulo 38 do Curso para Iniciantes em IA Física da Seeed — executando o reBot Arm no Isaac Sim: instalação e inicialização do Isaac Sim, estrutura da cena, noções básicas de USD, importação do braço com o URDF Importer, verificação de links, juntas, visuais e colisões, configuração da raiz de articulação e dos acionamentos das juntas, rigidez e amortecimento, o mecanismo do gripper, o chão e a bancada, controle em Python e quatro demonstrações práticas.
-    </p>
+    <span className="eyebrow">Estágio 8 · Capítulo 38</span>
+    <h1>Executar o reBot Arm no Isaac Sim</h1>
+    <p>Importe o reBot Arm para o Isaac Sim, configure juntas e garra e verifique o movimento básico com Python.</p>
     <div className="hero-actions">
-      <a href="#visão-geral">Visão geral do capítulo</a>
-      <a href="#usd">Noções básicas de USD</a>
-      <a href="#importar">Importar o braço</a>
-      <a href="#demos">Demonstrações práticas</a>
+      <a href="#overview">Visão geral do capítulo</a>
+      <a href="#import">Importar o braço</a>
     </div>
   </div>
 </section>
@@ -54,7 +50,7 @@ Este capítulo explica a importação do modelo e o controle básico do braço r
 >
 >
 
-<a id="visão-geral"></a>
+<a id="overview"></a>
 
 ## 38.1 Instalando e Iniciando o Isaac Sim
 
@@ -143,7 +139,7 @@ base_link
 
 Seis juntas revolutas mais uma junta fixa conectam o efetuador final, e duas juntas prismáticas acionam os dedos esquerdo e direito do gripper.
 
-<a id="importar"></a>
+<a id="import"></a>
 
 ## 38.4 Importando o USD do reBot Arm
 

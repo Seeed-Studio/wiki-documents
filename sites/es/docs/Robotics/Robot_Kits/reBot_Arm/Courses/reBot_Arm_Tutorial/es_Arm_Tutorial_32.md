@@ -30,20 +30,16 @@ import 'katex/dist/katex.min.css';
 
 #
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 7 · Capítulo 32 · Teoría</span>
-    <h2>32. URDF, TF y modelos de robot</h2>
-    <p>
-      Capítulo 32 del Curso de Introducción a la IA Física de Seeed: el modelo del robot en ROS2: URDF y Xacro, enlaces y articulaciones, los atributos visual / de colisión / inerciales, el árbol de transformaciones TF, robot_state_publisher, los marcos de la cámara y del efector final, y cómo el modelo digital sigue al brazo real.
-    </p>
+    <span className="eyebrow">Etapa 7 · Capítulo 32</span>
+    <h1>URDF, TF y modelos de robot</h1>
+    <p>Use URDF, articulaciones y el árbol TF para entender cómo el modelo del robot representa el brazo real.</p>
     <div className="hero-actions">
-      <a href="#overview">Resumen del capítulo</a>
-      <a href="#links">Enlaces y articulaciones</a>
-      <a href="#tf">El árbol de transformaciones TF</a>
-      <a href="#frames">Marcos de la cámara y del efector final</a>
+      <a href="#overview">Descripción del capítulo</a>
+      <a href="#tf">El árbol de transformadas TF</a>
     </div>
   </div>
 </section>

@@ -24,41 +24,30 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 4 · 第19章 · 理論</span>
-    <h2>19. ロボットのエンボディメントと GR00T システムアーキテクチャ</h2>
-    <p>
-      Seeed Physical AI Beginner's Course の第19章では、エンボディメントとは何か、
-      関節／状態／アクションの定義、カメラと言語のモダリティ、観測ウィンドウとアクション
-      ウィンドウ、ファウンデーションモデルのファインチューニング、LeRobot スタック、そして GR00T における
-      reBot Arm の位置付けについて説明します。
-    </p>
+    <span className="eyebrow">ステージ 4 · 第19章</span>
+    <h1>ロボットのエンボディメントと GR00T システムアーキテクチャ</h1>
+    <p>ロボットのエンボディメント、入力モダリティ、制御インターフェースが LeRobot と Isaac GR00T をどうつなぐかを確認します。</p>
     <div className="hero-actions">
-      <a href="#embodiment">エンボディメント</a>
+      <a href="#overview">章の概要</a>
       <a href="#architecture">アーキテクチャ</a>
-      <a href="#rebot-position">GR00T における reBot</a>
     </div>
   </div>
 </section>
 
-<section className="section-card">
-  <p>GR00T は<strong>クロスエンボディメント</strong>なファウンデーションモデルであり、複数のロボットデータセットで事前学習され、<strong>Embodiment Tags</strong> と <strong>Modality configuration</strong> を通じて異なるハードウェアを区別します。本章では、LeRobot + GR00T スタックの中で reBot Arm がどこに位置し、推論時に各コンポーネントがどのように連携するかを説明します。</p>
+<p>GR00T は<strong>クロスエンボディメント</strong>なファウンデーションモデルであり、複数のロボットデータセットで事前学習され、<strong>Embodiment Tags</strong> と <strong>Modality configuration</strong> を通じて異なるハードウェアを区別します。本章では、LeRobot + GR00T スタックの中で reBot Arm がどこに位置し、推論時に各コンポーネントがどのように連携するかを説明します。</p>
 
   <div className="image-frame">
     <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-01.png" alt="GR00T overview" />
   </div>
-</section>
+
+<a id="overview"></a>
+<a id="embodiment"></a>
 
 ## 19.1 ロボットのエンボディメントとは？
-
-<section id="embodiment" className="section-card">
-  <div className="section-title">
-    <span>エンボディメント</span>
-    <h2>19.1 ロボットのエンボディメントとは？</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-02.png" alt="What is a robot embodiment" />
@@ -89,15 +78,9 @@ LeRobot / GR00T では、エンボディメントは **`embodiment_tag`** によ
 
 これは GR00T に対して、「現在のデータは学習時に見たことのない新しいロボットから来ているので、ファインチューニングには new-embodiment の射影層を使用すること」と伝えます。
 
-</section>
+<a id="joints-state-action"></a>
 
 ## 19.2 ロボットの関節・状態・アクションの定義
-
-<section id="joints-state-action" className="section-card">
-  <div className="section-title">
-    <span>状態とアクション</span>
-    <h2>19.2 ロボットの関節・状態・アクションの定義</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-03.png" alt="Robot joints, state, and action definitions" />
@@ -136,15 +119,9 @@ action_chunk.shape = (40, 7)   # 40 steps x 7 dimensions
 
 制御ループは通常、チャンクから 1 行を取り出し、**毎ステップまたは k ステップごと**にモーターへ送信します。LeRobot の rollout では、`n_action_steps` によって 1 回の推論で実行するステップ数を制御します。
 
-</section>
+<a id="camera-modality"></a>
 
 ## 19.3 カメラモダリティ
-
-<section id="camera-modality" className="section-card">
-  <div className="section-title">
-    <span>カメラ</span>
-    <h2>19.3 カメラモダリティ</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-04.png" alt="Camera modality" />
@@ -168,15 +145,9 @@ LeRobot のデータセットでは、動画は `observation.images.<camera_name
 3. ファインチューニング時には、ロバスト性向上のために `dataset.image_transforms`（明るさ・コントラストのジッタ）を有効にしてください。
 4. `lerobot-find-cameras opencv` を使ってローカルのカメラインデックスを確認します。
 
-</section>
+<a id="language-modality"></a>
 
 ## 19.4 言語モダリティ
-
-<section id="language-modality" className="section-card">
-  <div className="section-title">
-    <span>言語</span>
-    <h2>19.4 言語モダリティ</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-05.png" alt="Language modality" />
@@ -213,15 +184,9 @@ GR00T パイプラインにおいて、言語は**条件付け入力**として�
 
 この文字列はエンコードされ、現在の画像と状態とともにモデルへ入力されます。**学習データと似た言語スタイルと文型を使用してください。**
 
-</section>
+<a id="windows"></a>
 
 ## 19.5 観測ウィンドウとアクションウィンドウ
-
-<section id="windows" className="section-card">
-  <div className="section-title">
-    <span>ウィンドウ</span>
-    <h2>19.5 観測ウィンドウとアクションウィンドウ</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-06.png" alt="Observation window and action window" />
@@ -247,21 +212,15 @@ Action prediction window:    [A_t, A_{t+1}, ... A_{t+H-1}]
 
 **RTC（Real-Time Chunking）：** 推論時間が制御周期に近づく場合、LeRobot は RTC ポリシーをサポートしており、現在のチャンクを実行しながら非同期に次のチャンクを計算することで、一時停止を減らします。rollout では `--inference.type=rtc` を指定して有効化します。`queue_threshold` は、アクションキューに残っているステップ数がどれくらい少なくなったら新しい推論をトリガーするかを示し、2〜5 を推奨します。0 に設定すると毎回再推論となり、ジッタが増えがちです。
 
-</section>
+<a id="foundation-model"></a>
 
 ## 19.6 ファウンデーションモデルとファインチューニング
-
-<section id="foundation-model" className="section-card">
-  <div className="section-title">
-    <span>モデル</span>
-    <h2>19.6 ファウンデーションモデルとファインチューニング</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-07.png" alt="Foundation model and fine-tuning" />
 </div>
 
-### ファウンデーションモデル
+### ファウンデーションモデル {#foundation-model-definition}
 
 **NVIDIA GR00T N1.7-3B** は、大規模なマルチエンボディメントデータで事前学習されており、汎用的な視覚・言語・アクション能力を備えています。Hugging Face から入手できます：
 
@@ -302,15 +261,9 @@ reBot Arm における典型的なワークフロー：
 | ゼロショット | `GR00T-N1.7-3B` をそのまま使用する。タスクが事前学習済みエンボディメントと極めて類似している場合にのみ動作する可能性がある |
 | ファインチューニング | reBot Arm の**推奨ルート**。少量のデスクトップ操作データでも成功率を大きく向上できる |
 
-</section>
+<a id="architecture"></a>
 
 ## 19.7 GR00T システムアーキテクチャ（LeRobot スタック）
-
-<section id="architecture" className="section-card">
-  <div className="section-title">
-    <span>アーキテクチャ</span>
-    <h2>19.7 GR00T システムアーキテクチャ（LeRobot スタック）</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-08.png" alt="GR00T system architecture" />
@@ -357,15 +310,9 @@ LeRobot をベースとした reBot GR00T システムは、4 つのレイヤに
 4. マルチモーダルトークンの融合 -> **DiT** による反復的ノイズ除去 -> アクション潜在変数
 5. **エンボディメントデコーディング MLP** -> `action_chunk (H x action_dim)`
 
-</section>
+<a id="inference-server"></a>
 
 ## 19.8 GR00T 推論サーバーとロボット制御クライアント
-
-<section id="inference-server" className="section-card">
-  <div className="section-title">
-    <span>デプロイ</span>
-    <h2>19.8 GR00T 推論サーバーとロボット制御クライアント</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-09.png" alt="GR00T inference server and robot control client" />
@@ -406,15 +353,9 @@ LeRobot はデフォルトでは推論とロールアウトを **同一プロセ
 | `base_model_path` | 推論時には、通常 `nvidia/GR00T-N1.7-3B` を設定ベースとして引き続き必要 |
 | チャンクと RTC | `n_action_steps` ≤ `chunk_size`；RTC キューしきい値 ≤ 5 |
 
-</section>
+<a id="rebot-position"></a>
 
 ## 19.9 GR00T における reBot Arm の位置づけ
-
-<section id="rebot-position" className="section-card">
-  <div className="section-title">
-    <span>GR00T における reBot</span>
-    <h2>19.9 GR00T における reBot Arm の位置づけ</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-10.png" alt="The reBot Arm's position in GR00T" />
@@ -442,15 +383,9 @@ LeRobot はデフォルトでは推論とロールアウトを **同一プロセ
 
 第 20 章では、既存の模倣学習データを上記フォーマットに整理する手順をステップバイステップで説明します。第 21 章では、これを基に `lerobot-train` ファインチューニングを完了します。
 
-</section>
+<a id="summary"></a>
 
 ## 19.10 章のまとめ
-
-<section id="summary" className="section-card">
-  <div className="section-title">
-    <span>まとめ</span>
-    <h2>19.10 章のまとめ</h2>
-  </div>
 
 - **エンボディメント** はロボットの物理的および制御インターフェースを定義します。reBot Arm は `new_embodiment` として GR00T に参加します（`LIBERO_PANDA` や `DROID` のような事前学習タグは使用しないでください）。
 - **State / Action** は、データセット、モダリティ設定、および推論クライアント間で厳密に一貫していなければなりません。
@@ -459,7 +394,5 @@ LeRobot はデフォルトでは推論とロールアウトを **同一プロセ
 - **モデルバリアント:** B601-RS（SocketCAN）と B601-DM（Damiao シリアル）は、`type` / `port` / `can_adapter` のみが異なります。
 - **LeRobot** はデータ、トレーニング、およびロールアウトのための統一ツールチェーンを提供し、**GR00T** は事前学習済み VLA 機能を提供します。
 - 次の章では実践に入り、**reBot VLA データセットの準備**を行います。
-
-</section>
 
 </div>

@@ -30,20 +30,16 @@ import 'katex/dist/katex.min.css';
 
 #
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 8 · 第38章 · 実践</span>
-    <h2>38. Isaac Sim で reBot Arm を動かす</h2>
-    <p>
-      Seeed Physical AI Beginner's Course 第38章 — Isaac Sim で reBot Arm を動かす：Isaac Sim のインストールと起動、シーン構造、USD の基礎、URDF Importer によるアームのインポート、リンク・ジョイント・ビジュアル・コリジョンの確認、Articulation Root と Joint Drive の設定、剛性と減衰、グリッパのリンク構造、床と作業台、Python 制御、そして 4 つの練習デモ。
-    </p>
+    <span className="eyebrow">ステージ 8 · 第38章</span>
+    <h1>Isaac Sim での reBot Arm の実行</h1>
+    <p>reBot Arm を Isaac Sim にインポートし、関節とグリッパを設定して、Python で基本動作を確認します。</p>
     <div className="hero-actions">
       <a href="#overview">章の概要</a>
-      <a href="#usd">USD の基礎</a>
-      <a href="#import">アームをインポート</a>
-      <a href="#demos">練習デモ</a>
+      <a href="#import">アームのインポート</a>
     </div>
   </div>
 </section>

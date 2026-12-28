@@ -30,20 +30,16 @@ import 'katex/dist/katex.min.css';
 
 #
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 8 · Capítulo 38 · Práctica</span>
-    <h2>38. Ejecución del brazo reBot en Isaac Sim</h2>
-    <p>
-      Capítulo 38 del Curso de Introducción a la IA Física de Seeed — ejecución del brazo reBot en Isaac Sim: instalación e inicio de Isaac Sim, estructura de la escena, fundamentos de USD, importación del brazo con el URDF Importer, comprobación de eslabones, articulaciones, visuales y colisiones, configuración de la raíz de articulación y de los accionamientos de las articulaciones, rigidez y amortiguamiento, el mecanismo de la pinza, el suelo y el banco de trabajo, control en Python y cuatro demos de práctica.
-    </p>
+    <span className="eyebrow">Etapa 8 · Capítulo 38</span>
+    <h1>Ejecutar reBot Arm en Isaac Sim</h1>
+    <p>Importe el reBot Arm a Isaac Sim, configure sus articulaciones y pinza, y verifique el movimiento básico con Python.</p>
     <div className="hero-actions">
-      <a href="#overview">Resumen del capítulo</a>
-      <a href="#usd">Fundamentos de USD</a>
+      <a href="#overview">Descripción del capítulo</a>
       <a href="#import">Importar el brazo</a>
-      <a href="#demos">Demos de práctica</a>
     </div>
   </div>
 </section>

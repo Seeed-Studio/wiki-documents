@@ -24,78 +24,44 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 4 · Capítulo 18 · Teoría</span>
-    <h2>18. Aprendizaje multimodal y fundamentos de VLA</h2>
-    <p>
-      Capítulo 18 del Curso de Introducción a la IA Física de Seeed — visión/lenguaje/acción,
-      VLM vs VLA, ACT vs VLA, tareas condicionadas por lenguaje, tarea única vs multitarea vs
-      generalización, acciones continuas vs tokens de acción, y capacidades y limitaciones de VLA.
-    </p>
+    <span className="eyebrow">Etapa 4 · Capítulo 18</span>
+    <h1>Aprendizaje multimodal y fundamentos de VLA</h1>
+    <p>Parta de ACT para entender cómo VLA combina visión, lenguaje y acción, y qué exigen las distintas tareas a una política.</p>
     <div className="hero-actions">
-      <a href="#vlm-vla">VLM vs VLA</a>
-      <a href="#act-vla">ACT vs VLA</a>
-      <a href="#capabilities">Capacidades</a>
+      <a href="#hardware-needed-for-this-stage">Hardware de esta etapa</a>
+      <a href="#vision-language-action">Visión, lenguaje y acción</a>
     </div>
   </div>
 </section>
 
-### Hardware necesario para esta etapa
-
-Qué preparar para esta etapa. La lista completa para cada etapa está en el [Capítulo 3](/es/robotics/rebot_physical_ai_course_chapter_3/).
-
-**Unidad de control principal**
-
-| Ítem | Comprar | Cant. |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
-
-También se requiere un ordenador de sobremesa o portátil: Ubuntu 22.04, GTX 4080 o superior con 12GB+ de VRAM, 16GB+ de RAM.
-
-**Para esta etapa**
-
-| Ítem | Comprar | Cant. |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-| [reBot Arm 102 Leader Arm](https://www.seeedstudio.com/Star-Arm-102-p-6765.html) | 🛒 | 1 |
-| [Cámara de muñeca monocular 720P](https://www.seeedstudio.com/ET-S231-90-USB-Camera-p-6684.html) | 🛒 | 2 |
-| [Soporte para cámara de muñeca](https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/camera-mounts/b601-camera-mounts/UVC32_mount.step) | 🛒 | 1 |
-| [Soporte cenital para cámara Hikvision](https://item.taobao.com/item.htm?spm=tbpc.boughtlist.suborder_itemtitle.1.49cb2e8dt6KH1K&id=797067194359&mi_id=0000qWvzUV0CAietxWIGsLRo68nEdNUwWmvnKFhXbqbu1Ac) | 🛒 | 1 |
-
+<a id="overview"></a>
 
 <section className="section-card">
-  <p>En los capítulos anteriores, has utilizado políticas como <strong>ACT (Action Chunking with Transformers)</strong> en el reBot Arm para completar aprendizaje por imitación que "mira una imagen y produce acciones articulares". Estos métodos suelen entrenarse para una <strong>tarea única</strong>: el modelo solo aprende el comportamiento de "poner el cubo rojo en la caja", y cambiar de tarea requiere volver a recopilar datos y reentrenar.</p>
 
-  <p>Este capítulo presenta la idea central de <strong>VLA (Vision-Language-Action)</strong>: permitir que el robot no solo "vea", sino que también "entienda" instrucciones en lenguaje natural, y que comparta una única red de política entre múltiples tareas.</p>
+## Hardware de esta etapa {#hardware-needed-for-this-stage}
 
-  <div className="image-frame">
-    <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-01.png" alt="Visión general de VLA" />
-  </div>
+Puede reutilizar el host, los brazos, las cámaras y los soportes de la etapa 3. Si usa un Jetson, compruebe qué modelos cubren la etapa 4.
+
+[Consultar los requisitos del host en el capítulo 3](/es/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [Ver la lista de hardware y los enlaces de compra de la etapa 4](/es/robotics/rebot_physical_ai_course_chapter_3/#stage-4)
+
 </section>
 
 ## 18.1 Modelos multimodales
 
-<section id="multimodal" className="section-card">
-  <div className="section-title">
-    <span>Multimodal</span>
-    <h2>18.1 ¿Qué es un modelo multimodal?</h2>
-  </div>
+<a id="multimodal"></a>
+
+## 18.1 ¿Qué es un modelo multimodal?
 
 Un modelo multimodal fusiona más de un tipo de información — imágenes, texto y estado del robot — en una única decisión unificada. En el contexto de VLA, las tres modalidades siguientes se combinan y se decodifican en acciones del robot.
 
-</section>
+<a id="vla-modalities"></a>
+<a id="vision-language-action"></a>
 
 ## 18.2 Visión, lenguaje y acción
-
-<section id="vla-modalities" className="section-card">
-  <div className="section-title">
-    <span>Modalidades</span>
-    <h2>18.2 Visión, lenguaje y acción</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-02.png" alt="Visión, lenguaje y acción" />
@@ -113,15 +79,9 @@ El **estado** suele aparecer emparejado con la Acción: el Estado describe "dón
 
 La diferencia clave entre VLA y las políticas puramente visuales: **el lenguaje se convierte en una variable de condicionamiento**. Durante el entrenamiento, cada trayectoria de demostración se vincula a una descripción de tarea; en la inferencia, el usuario solo necesita cambiar el texto de la instrucción, sin cambiar los pesos del modelo (dentro de la cobertura de datos).
 
-</section>
+<a id="vlm-vla"></a>
 
 ## 18.3 Diferencia entre VLM y VLA
-
-<section id="vlm-vla" className="section-card">
-  <div className="section-title">
-    <span>VLM vs VLA</span>
-    <h2>18.3 Diferencia entre VLM y VLA</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-03.png" alt="VLM vs VLA" />
@@ -138,15 +98,9 @@ Se puede entender de forma sencilla como: **VLM se encarga de "entender el mundo
 
 Isaac GR00T N1.7 reutiliza arquitectónicamente las capacidades de VLM: su backbone es **Cosmos-Reason2-2B** (basado en la arquitectura Qwen3-VL, sustituyendo al backbone Eagle de N1.6), responsable de codificar imágenes y lenguaje, seguido de una **cabeza de acción Diffusion Transformer (DiT)** que decodifica representaciones semánticas en fragmentos de acción continuos. Por lo tanto, GR00T es tanto un VLA como un modelo que incorpora fuertes capacidades de representación VLM.
 
-</section>
+<a id="act-vla"></a>
 
 ## 18.4 Diferencia entre ACT y VLA
-
-<section id="act-vla" className="section-card">
-  <div className="section-title">
-    <span>ACT vs VLA</span>
-    <h2>18.4 Diferencia entre ACT y VLA</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-04.png" alt="ACT vs VLA" />
@@ -173,15 +127,9 @@ Este tutorial sigue el ejemplo oficial de fine-tuning de N1.7, usando **`chunk_s
 
 **Ruta de migración:** si ya tienes un conjunto de datos ACT para el reBot Arm (formato LeRobot v2), el Capítulo 20 solo requiere añadir anotaciones de lenguaje y configuración de Modalidad antes de que pueda usarse para el fine-tuning de GR00T, sin volver a recopilar todas las demostraciones.
 
-</section>
+<a id="language-conditioned"></a>
 
 ## 18.5 Tareas de robot condicionadas por lenguaje
-
-<section id="language-conditioned" className="section-card">
-  <div className="section-title">
-    <span>Lenguaje</span>
-    <h2>18.5 Tareas de robot condicionadas por lenguaje</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-05.png" alt="Tareas de robot condicionadas por lenguaje" />
@@ -215,15 +163,9 @@ Ambas claves son válidas, pero deben coincidir con los campos reales del datase
 2. Mantén la redacción coherente para tareas similares, por ejemplo usa de forma uniforme "put X on Y".
 3. Evita que un único dato corresponda a múltiples redacciones; cuanto más coherente, mejor durante las primeras fases de fine-tuning.
 
-</section>
+<a id="generalization-levels"></a>
 
 ## 18.6 Tarea Única, Multitarea y Generalización
-
-<section id="generalization-levels" className="section-card">
-  <div className="section-title">
-    <span>Generalización</span>
-    <h2>18.6 Tarea Única, Multitarea y Generalización</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-06.png" alt="Tarea única, multitarea y generalización" />
@@ -244,15 +186,9 @@ Ambas claves son válidas, pero deben coincidir con los campos reales del datase
 
 Para los usuarios de reBot Arm, la expectativa realista es: **después del fine-tuning, puedes cambiar entre las múltiples tareas en lenguaje ya recopiladas**; para objetos totalmente nuevos o patrones de frases totalmente nuevos, aún se necesitan datos de demostración adicionales.
 
-</section>
+<a id="action-representations"></a>
 
 ## 18.7 Acciones Continuas y Tokens de Acción
-
-<section id="action-representations" className="section-card">
-  <div className="section-title">
-    <span>Espacio de acción</span>
-    <h2>18.7 Acciones Continuas y Tokens de Acción</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-07.png" alt="Acciones continuas y tokens de acción" />
@@ -289,21 +225,15 @@ action_tokens = [tok_42, tok_17, tok_89, ...]
 2. **`--policy.use_relative_actions=true` de LeRobot** es un interruptor a nivel de framework: aplica una transformación relativa de `action - state` a las dimensiones articulares. Esto **no es lo mismo que** el Relative EEF del artículo, ni es "la recomendación predeterminada de N1.7". Cuando el reBot Arm se ejecuta en espacio articular (`NON_EEF`), este interruptor es solo un paso de preprocesamiento opcional de LeRobot; no lo describas como "coherente con el diseño de preentrenamiento de GR00T".
 3. Cantidades no articulares como la pinza suelen usar `relative_exclude_joints` para mantener el control absoluto. Las trayectorias relativas de las articulaciones son más suaves, pero la ejecución a largo plazo puede derivar.
 
-</section>
+<a id="capabilities"></a>
 
 ## 18.8 Capacidades y Limitaciones de la VLA
-
-<section id="capabilities" className="section-card">
-  <div className="section-title">
-    <span>Capacidades</span>
-    <h2>18.8 Capacidades y Limitaciones de la VLA</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-08.png" alt="Capacidades y limitaciones de la VLA" />
 </div>
 
-### Capacidades
+### Capacidades {#vla-capabilities}
 
 - **Impulsada por lenguaje:** un modelo, muchas tareas; cambia el comportamiento cambiando la instrucción.
 - **Robustez visual:** el preentrenamiento a gran escala aporta mejor comprensión de escenas que un ACT pequeño.
@@ -326,22 +256,14 @@ action_tokens = [tok_42, tok_17, tok_89, ...]
 | Multitarea, interacción por lenguaje, dispuesto a invertir en GPU y anotación | VLA / GR00T |
 | Ya tienes datos de ACT y quieres ampliar a multitarea | Añade lenguaje a los datos existentes de LeRobot -> fine-tuning con GR00T |
 
-</section>
+<a id="summary"></a>
 
 ## 18.9 Resumen del Capítulo
-
-<section id="summary" className="section-card">
-  <div className="section-title">
-    <span>Resumen</span>
-    <h2>18.9 Resumen del Capítulo</h2>
-  </div>
 
 - Los modelos multimodales fusionan visión, lenguaje y estado en decisiones unificadas.
 - La VLA añade salida de acción sobre la VLM, soportando manipulación condicionada por lenguaje.
 - ACT es una solución ligera de tarea única; GR00T es una solución VLA de preentrenamiento a gran escala + fine-tuning.
 - El preentrenamiento N1.7 usa Relative EEF y `action_horizon=40`; las acciones relativas articulares en LeRobot son un paso de preprocesamiento opcional separado — no confundas ambos.
 - El siguiente capítulo presenta cómo aterrizar la VLA general **en este embodiment específico, el reBot Arm**.
-
-</section>
 
 </div>

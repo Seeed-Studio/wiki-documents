@@ -25,22 +25,16 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_2
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 4 · Capítulo 20 · Práctica</span>
-    <h2>20. Preparación del conjunto de datos reBot VLA</h2>
-    <p>
-      Capítulo 20 del Curso de Introducción a la IA Física de Seeed: requisitos previos, comprobación del
-      conjunto de datos de LeRobot, añadido de descripciones de tareas en lenguaje natural, configuración de las claves de estado/acción/cámara,
-      creación de meta/modality.json, establecimiento de la etiqueta de embodiment, verificación del orden de las articulaciones y las dimensiones,
-      y organización multi‑tarea.
-    </p>
+    <span className="eyebrow">Etapa 4 · Capítulo 20</span>
+    <h1>Preparar el conjunto de datos VLA de reBot</h1>
+    <p>Prepare los datos LeRobot grabados para GR00T añadiendo anotaciones de lenguaje y revisando las definiciones y dimensiones de modalidad.</p>
     <div className="hero-actions">
-      <a href="#comprobar-conjunto-de-datos">Comprobar conjunto de datos</a>
+      <a href="#overview">Descripción del capítulo</a>
       <a href="#modality-json">modality.json</a>
-      <a href="#lista-de-comprobación">Lista de comprobación</a>
     </div>
   </div>
 </section>
@@ -63,21 +57,16 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-<section className="section-card">
-  <p>GR00T utiliza el <strong>formato LeRobotDataset v2/v3</strong> en LeRobot y, además, requiere <code>meta/modality.json</code> para describir la división semántica de estado, acción, vídeo y anotación. Este capítulo asume que ya has recopilado datos ACT en el reBot Arm mediante <code>lerobot-record</code>; a continuación lo actualizaremos a datos de entrenamiento VLA.</p>
+<p>GR00T utiliza el <strong>formato LeRobotDataset v2/v3</strong> en LeRobot y, además, requiere <code>meta/modality.json</code> para describir la división semántica de estado, acción, vídeo y anotación. Este capítulo asume que ya has recopilado datos ACT en el reBot Arm mediante <code>lerobot-record</code>; a continuación lo actualizaremos a datos de entrenamiento VLA.</p>
 
   <div className="image-frame">
     <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-01.png" alt="Preparación del conjunto de datos reBot VLA" />
   </div>
-</section>
+
+<a id="overview"></a>
+<a id="prerequisites"></a>
 
 ## 20.1 Requisitos previos
-
-<section id="prerequisites" className="section-card">
-  <div className="section-title">
-    <span>Requisitos previos</span>
-    <h2>20.1 Requisitos previos</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-02.png" alt="Requisitos previos" />
@@ -106,15 +95,9 @@ Documentos de referencia:
 - [Tutorial de LeRobot para reBot B601-DM](https://wiki.seeedstudio.com/es/rebot_arm_b601_dm_lerobot/)
 - [Preparación de datos de GR00T](https://nvidia-isaac-gr00t.mintlify.app/guides/data-preparation)
 
-</section>
+<a id="check-dataset"></a>
 
 ## 20.2 Comprobación del conjunto de datos de LeRobot
-
-<section id="check-dataset" className="section-card">
-  <div className="section-title">
-    <span>Comprobar conjunto de datos</span>
-    <h2>20.2 Comprobación del conjunto de datos de LeRobot</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-03.png" alt="Comprobación del conjunto de datos de LeRobot" />
@@ -167,15 +150,9 @@ print("Frame 0 action shape:", dataset[0]["action"].shape)
 Si el estado/acción no es de 7 dimensiones, la configuración del robot durante la grabación era incorrecta; vuelve a `lerobot-record` para depurar. **No fuerces la edición de `modality.json` para rellenar dimensiones.**
 :::
 
-</section>
+<a id="language"></a>
 
 ## 20.3 Añadir descripciones de tareas en lenguaje natural
-
-<section id="language" className="section-card">
-  <div className="section-title">
-    <span>Lenguaje</span>
-    <h2>20.3 Añadir descripciones de tareas en lenguaje natural</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-04.png" alt="Añadir descripciones de tareas en lenguaje natural" />
@@ -230,15 +207,9 @@ En un conjunto de datos multi‑tarea, distintos episodios se asocian a diferent
 4. **Tanto chino como inglés funcionan**, pero el idioma debe ser coherente entre entrenamiento e inferencia.
 5. Evita múltiples formulaciones para un mismo punto de datos (especialmente en las primeras fases de fine‑tuning).
 
-</section>
+<a id="state-action-keys"></a>
 
 ## 20.4 Configuración de claves de estado y de acción
-
-<section id="state-action-keys" className="section-card">
-  <div className="section-title">
-    <span>Estado y Acción</span>
-    <h2>20.4 Configuración de claves de estado y de acción</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-05.png" alt="Configuración de claves de estado y de acción" />
@@ -265,15 +236,9 @@ En el `modality.json` de GR00T, las 7 dimensiones anteriores se dividen en dos c
 El corte (slicing) en Python es semiabierto: `"end": 6` significa hasta el índice 5, y `"start": 6, "end": 7` significa el índice 6.
 :::
 
-</section>
+<a id="camera-keys"></a>
 
 ## 20.5 Configuración de claves de cámara
-
-<section id="camera-keys" className="section-card">
-  <div className="section-title">
-    <span>Cámara</span>
-    <h2>20.5 Configuración de claves de cámara</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-06.png" alt="Configuración de claves de cámara" />
@@ -314,15 +279,9 @@ Encuentra el índice de la cámara local:
 lerobot-find-cameras opencv
 ```
 
-</section>
+<a id="modality-json"></a>
 
 ## 20.6 Creación de meta/modality.json
-
-<section id="modality-json" className="section-card">
-  <div className="section-title">
-    <span>modality.json</span>
-    <h2>20.6 Creación de meta/modality.json</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-07.png" alt="Creación de meta/modality.json" />
@@ -380,15 +339,9 @@ Crea `modality.json` en el directorio `meta/` del conjunto de datos. A continuac
 Si el conjunto de datos solo tiene una tarea y no tiene el campo `task_index`, primero asegúrate de que `lerobot-record` haya escrito `tasks.jsonl`, de lo contrario GR00T no puede leer la condición de lenguaje.
 :::
 
-</section>
+<a id="embodiment-tag"></a>
 
 ## 20.7 Configuración de la etiqueta de embodiment
-
-<section id="embodiment-tag" className="section-card">
-  <div className="section-title">
-    <span>Etiqueta de embodiment</span>
-    <h2>20.7 Configuración de la etiqueta de embodiment</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-08.png" alt="Configuración de la etiqueta de embodiment" />
@@ -410,15 +363,9 @@ Significado:
 No uses etiquetas de preentrenamiento como `LIBERO_PANDA`, `DROID`, `SIMPLER_ENV_GOOGLE` en datos de reBot: sus dimensiones y semántica de estado/acción no coinciden con reBot. Tampoco existe una etiqueta oficial llamada `libero_sim`.
 :::
 
-</section>
+<a id="verify"></a>
 
 ## 20.8 Comprobación del orden de las articulaciones y dimensiones de datos
-
-<section id="verify" className="section-card">
-  <div className="section-title">
-    <span>Verificar</span>
-    <h2>20.8 Comprobación del orden de las articulaciones y dimensiones de datos</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-09.png" alt="Comprobación del orden de las articulaciones y dimensiones de datos" />
@@ -474,15 +421,9 @@ print(ds.meta.stats["action"])
 
 Si alguna dimensión tiene `min == max` (sin variación), esa articulación no se movió en los datos; considera excluirla del entrenamiento o volver a recolectar.
 
-</section>
+<a id="multi-task"></a>
 
 ## 20.9 Organización de conjuntos de datos multi-tarea
-
-<section id="multi-task" className="section-card">
-  <div className="section-title">
-    <span>Multi-tarea</span>
-    <h2>20.9 Organización de conjuntos de datos multi-tarea</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-10.png" alt="Organización de conjuntos de datos multi-tarea" />
@@ -513,15 +454,9 @@ LeRobot admite entrenamiento con múltiples conjuntos de datos (dependiendo de l
 | Multi-tarea (3 tareas) | ≥ 30 episodios cada una |
 | Generalización de posición | ≥ 10 episodios por variante de posición |
 
-</section>
+<a id="quality"></a>
 
 ## 20.10 Lista de comprobación de calidad de datos
-
-<section id="quality" className="section-card">
-  <div className="section-title">
-    <span>Lista de comprobación</span>
-    <h2>20.10 Lista de comprobación de calidad de datos</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-11.png" alt="Lista de comprobación de calidad de datos" />
@@ -547,22 +482,14 @@ lerobot-record ... --dataset.push_to_hub=true
 huggingface-cli upload ${HF_USER}/rebot_vla_pick_cube ~/.cache/huggingface/lerobot/seeed_rebot_b601_rs/pick_cube
 ```
 
-</section>
+<a id="summary"></a>
 
 ## 20.11 Resumen del capítulo
-
-<section id="summary" className="section-card">
-  <div className="section-title">
-    <span>Resumen</span>
-    <h2>20.11 Resumen del capítulo</h2>
-  </div>
 
 - GR00T necesita datos estándar de LeRobot + **`meta/modality.json`**.
 - El vector de 7 dimensiones de reBot se divide en `single_arm`(6) + `gripper`(1); RS / DM tienen las mismas dimensiones, solo difieren los parámetros del driver.
 - El lenguaje se conecta mediante `tasks.jsonl` + `annotation.human.task_description`.
 - Los nombres de las claves de cámara deben alinearse entre grabación, modalidad e inferencia.
 - El siguiente capítulo usa los datos preparados para iniciar `lerobot-train --policy.type=groot`.
-
-</section>
 
 </div>

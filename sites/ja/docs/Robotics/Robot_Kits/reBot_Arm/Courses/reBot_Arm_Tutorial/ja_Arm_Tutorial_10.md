@@ -24,32 +24,24 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 3 · 第10章 · 理論</span>
-    <h2>10. LeRobot と reBot アームのシステムアーキテクチャ</h2>
-    <p>
-      Seeed Physical AI Beginner's Course の第10章では、LeRobot とは何か、
-      リーダー／フォロワーアームの役割分担、Robot と Teleoperator のプラグインアーキテクチャ、
-      カメラ／CAN／アームのデータフロー、そして DM と RS の設定差分について学びます。
-    </p>
+    <span className="eyebrow">ステージ 3 · 第10章</span>
+    <h1>LeRobot と reBot Arm のシステムアーキテクチャ</h1>
+    <p>リーダー／フォロワーアーム、LeRobot プラグイン、カメラデータを、遠隔操作、収集、学習、デプロイの流れで追います。</p>
     <div className="hero-actions">
-      <a href="#なぜ-lerobot-なのか">Why LeRobot</a>
-      <a href="#リーダーとフォロワー">Arms</a>
-      <a href="#プラグイン">Plugins</a>
+      <a href="#overview">章の概要</a>
+      <a href="#data-flow">データフロー</a>
     </div>
   </div>
 </section>
 
-## 10.1 LeRobot とは何か、なぜ必要なのか
+<a id="overview"></a>
+<a id="why-lerobot"></a>
 
-<section id="why-lerobot" className="section-card">
-  <div className="section-title">
-    <span>モチベーション</span>
-    <h2>10.1 LeRobot とは何か、なぜ必要なのか</h2>
-  </div>
+## 10.1 LeRobot とは何か、なぜ必要なのか
 
 第9章では、模倣学習の概念的なフレームワーク（デモンストレーション、データ、モデル、クローズドループ）を整理しました。しかし実際にこのパイプラインを動かそうとすると、すぐに些細だが具体的な多くの問題に直面します：
 
@@ -64,15 +56,9 @@ import '/src/css/rebot-wiki-style.css';
 
 もし皆が毎回「車輪の再発明」をしていたら、ロボット学習はごく少数の研究室だけの遊びのままでしょう。LeRobot は、これを解決するために Hugging Face が構築したオープンソースフレームワークです。PyTorch で実績のある模倣学習アルゴリズム（ACT、smolVLA、GR00T など）を実装し、標準的なロボットデータセット形式を定義し、テレオペレーションとデータ収集から学習、実機デプロイまでをカバーする完全なコマンドラインツールチェーンを提供します。
 
-</section>
+<a id="leader-follower"></a>
 
 ## 10.2 リーダーアームとフォロワーアーム
-
-<section id="leader-follower" className="section-card">
-  <div className="section-title">
-    <span>アーム</span>
-    <h2>10.2 リーダーアームとフォロワーアーム</h2>
-  </div>
 
 - 模倣学習の第一歩は「人間がロボットにお手本を見せる」ことです。では、人間はどうやってリーチ 750 mm のアームに、精密な把持動作を「教える」のでしょうか？ 実機を手で直接動かすのは危険なうえ、滑らかでないデータになってしまいます。
 - その答えがマスタースレーブ型テレオペレーションです。構造が似た軽量で柔軟なデモ用アームを「入力デバイス」として使い、人間がリーダーを動かすと、フォロワーがリアルタイムで追従します。
@@ -86,15 +72,11 @@ import '/src/css/rebot-wiki-style.css';
 
 これは、クレーン運転席の操作レバーとクレーンアーム本体の関係に似ています。オペレータは軽いレバー（リーダー）を動かし、重い荷物を持ち上げるのは外のアーム（フォロワー）です。レバーのあらゆる動きが、リアルタイムでクレーンアームの動きに「翻訳」されます。
 
-</section>
-
 ## 10.3 プラグインアーキテクチャ
 
-<section id="plugins" className="section-card">
-  <div className="section-title">
-    <span>プラグイン</span>
-    <h2>10.3 プラグインアーキテクチャ：Robot プラグインと Teleoperator プラグイン</h2>
-  </div>
+<a id="plugins"></a>
+
+## 10.3 プラグインアーキテクチャ：Robot プラグインと Teleoperator プラグイン
 
 LeRobot の第一の設計原則は、「フレームワークは特定のハードウェアを知らず、インターフェースだけを定義する」ということです。ハードウェアはプラグインとして接続されます。
 
@@ -111,15 +93,9 @@ LeRobot の第一の設計原則は、「フレームワークは特定のハー
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-10/ch10-03.png" alt="Plugin architecture" />
 </div>
 
-</section>
+<a id="data-flow"></a>
 
 ## 10.4 データフロー概要：カメラ、CAN、アーム
-
-<section id="data-flow" className="section-card">
-  <div className="section-title">
-    <span>データフロー</span>
-    <h2>10.4 データフロー概要：カメラ、CAN、アーム</h2>
-  </div>
 
 1 回の制御サイクルの中で、どのようなデータが、どのフォーマットで、どの経路を通って流れるのでしょうか？ 1 台のコンピュータに 3 種類の周辺機器が接続されており、それぞれ 3 本のデータパスに対応します：
 
@@ -127,15 +103,9 @@ LeRobot の第一の設計原則は、「フレームワークは特定のハー
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-10/ch10-04.png" alt="Data flow overview" />
 </div>
 
-</section>
+<a id="workflows"></a>
 
 ## 10.5 4 つのワークフロー：同じシステムの 4 通りの使い方
-
-<section id="workflows" className="section-card">
-  <div className="section-title">
-    <span>ワークフロー</span>
-    <h2>10.5 4 つのワークフロー：同じシステムの 4 通りの使い方</h2>
-  </div>
 
 ハードウェアとデータフローを理解したうえで、このステージの後半の章に出てくる 4 つのワークフローを見ると、**同じプラグインと同じ設定を使い、呼び出す LeRobot ツールだけが異なる**ことが分かります：
 
@@ -150,15 +120,9 @@ LeRobot の第一の設計原則は、「フレームワークは特定のハー
 - **推論デプロイとデータ収集は、構造的には鏡像関係です。** 収集時にはアクションはリーダー（人間）から来ますが、推論時にはアクションはモデル（チェックポイント）から来ます。それ以外（カメラの読み取り、状態フィードバック、CAN コマンド、安全制限）はすべて同一です。これがプラグインアーキテクチャの利点であり、「意思決定者」を変えてもシステムを変える必要がありません。
 - **テレオペレーションと推論デプロイ**はいずれも全ハードウェアが動作し、オンラインでアームを制御しますが、「誰が意思決定するか」が異なります。テレオペレーションでは意思決定者は人間であり、推論ではモデルです。
 
-</section>
+<a id="dm-vs-rs"></a>
 
 ## 10.6 DM と RS の設定差分
-
-<section id="dm-vs-rs" className="section-card">
-  <div className="section-title">
-    <span>設定</span>
-    <h2>10.6 DM と RS の設定差分</h2>
-  </div>
 
 |  **比較項目**  |                    **B601-DM**                   |                **B601-RS**               |
 | :-------------------: | :----------------------------------------------: | :--------------------------------------: |
@@ -168,11 +132,8 @@ LeRobot の第一の設計原則は、「フレームワークは特定のハー
 |     `--robot.port`    | `/dev/ttyACM0`（実際の列挙結果に依存） | `can0`（実際の列挙結果に依存） |
 | `--robot.can_adapter` |                     `damiao`                     |                `socketcan`               |
 
-
 2 つのバージョンの関係を一言でまとめると、**同じ骨格に、2 組の「心臓と神経」が載っている**ということです。機械構造、関節の命名、上位ソフトウェアのワークフローは同一で、違いはすべてモータと CAN 通信チェーンにあります — そしてここが、すべての LeRobot コマンドの中で最も設定ミスが起こりやすいパラメータでもあります。
 
 これはつまり、後に出てくるテレオペレーション、データ収集、学習、評価の各コマンドは、どちらのアームでもまったく同じであり、対応するアーム名だけを置き換えればよいということです。
-
-</section>
 
 </div>

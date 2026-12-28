@@ -27,48 +27,31 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 6 · 第27章 · 理論</span>
-    <h2>27. ロボットビジョンと3D認識</h2>
-    <p>
-      Seeed Physical AI Beginner's Course の第27章 — ロボットがピクセルから3Dを得る方法：ロボットビジョンパイプライン、RGB-Dセンシング、深度マップ、ステレオ / 構造化光 / TOF深度カメラ、内部パラメータと外部パラメータを持つピンホールカメラモデル、ピクセルから3Dへの変換と点群。
-    </p>
+    <span className="eyebrow">ステージ 6 · 第27章</span>
+    <h1>ロボットビジョンと 3D 知覚</h1>
+    <p>RGB と深度データを、カメラキャリブレーション、3D 座標、点群へと追い、ビジュアルグラスピングをどう支えるかを確認します。</p>
     <div className="hero-actions">
-      <a href="#overview">章の概要</a>
-      <a href="#robot-vision">ロボットビジョンシステム</a>
-      <a href="#depth">深度 &amp; RGB-D</a>
+      <a href="#hardware-needed-for-this-stage">このステージのハードウェア</a>
       <a href="#coordinates">カメラモデル</a>
     </div>
   </div>
 </section>
 
-### このステージで必要なハードウェア
-
-このステージのために準備するもの。すべてのステージの完全な一覧は[第3章](/ja/robotics/rebot_physical_ai_course_chapter_3/)にあります。
-
-**メイン制御ユニット**
-
-| 項目 | 購入 | 数量 |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
-
-デスクトップまたはノートPCも必要です：Ubuntu 22.04、GTX 4080 以上で 12GB 以上のVRAM、16GB以上のRAM。
-
-**このステージ用**
-
-| 項目 | 購入 | 数量 |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-| [Realsense 435i または Orbbec Gemini2 深度カメラ または Realsense 405 ステレオカメラ](https://www.seeedstudio.com/Intel-RealSense-Depth-Camera-D435i-p-4423.html) | 🛒 | 1 |
-| [カメラリストマウント](https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/camera-mounts/b601-camera-mounts/D435_Gemini2_Mount.step) | 🛒 | 1 |
-
-
-{/* TODO: 元のドキュメントでは第27章の冒頭にウォークスルー動画（《理论》.mp4 / 【理论】.mp4）がありました。このファイルはまだ 图片和附件/ にありません — コースCDNにアップロードされ利用可能になったら、ここにリンクを追加してください。 */}
 <a id="overview"></a>
+
+<section className="section-card">
+
+## このステージのハードウェア {#hardware-needed-for-this-stage}
+
+ホスト、B601 を 1 台、演習でサポートされる深度カメラ 1 台と対応する手首マウントを用意します。
+
+[第 3 章でホスト要件を確認する](/ja/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [ステージ 6 のハードウェア一覧と購入リンクを見る](/ja/robotics/rebot_physical_ai_course_chapter_3/#stage-6)
+
+</section>
 
 ## 27.1 章の概要
 
@@ -92,7 +75,6 @@ import 'katex/dist/katex.min.css';
 <div className="image-frame">
   <img width={600} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-01-1.png" alt="6段階のRGBから把持までのロボットビジョンパイプラインフローチャート" />
 </div>
-
 
 <a id="robot-vision"></a>
 
@@ -346,7 +328,6 @@ $$
     - RGB 画像：ロボットに「これは何か？」を教える
     - Depth：ロボットに各ピクセルがカメラからどれくらい離れているかを教える
 - 点群は、RGB-D を変換することで得られます：
-
 
 ### 点群の用途
 

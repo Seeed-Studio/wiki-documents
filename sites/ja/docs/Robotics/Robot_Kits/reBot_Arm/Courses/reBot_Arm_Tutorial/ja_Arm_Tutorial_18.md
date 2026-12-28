@@ -24,78 +24,44 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 4 · 第18章 · 理論</span>
-    <h2>18. マルチモーダル学習と VLA の基礎</h2>
-    <p>
-      Seeed Physical AI Beginner's Course の第18章 — vision/language/action、
-      VLM と VLA の違い、ACT と VLA の違い、言語条件付きタスク、単一タスク vs マルチタスク vs
-      汎化、連続アクション vs アクショントークン、そして VLA の能力と限界について解説します。
-    </p>
+    <span className="eyebrow">ステージ 4 · 第18章</span>
+    <h1>マルチモーダル学習と VLA の基礎</h1>
+    <p>ACT を踏まえて、VLA が視覚・言語・行動をどう組み合わせるか、タスクごとにポリシーへ何が求められるかを理解します。</p>
     <div className="hero-actions">
-      <a href="#vlm-vla">VLM vs VLA</a>
-      <a href="#act-vla">ACT vs VLA</a>
-      <a href="#能力">Capabilities</a>
+      <a href="#hardware-needed-for-this-stage">このステージのハードウェア</a>
+      <a href="#vision-language-action">視覚・言語・行動</a>
     </div>
   </div>
 </section>
 
-### このステージで必要なハードウェア
-
-このステージのために準備するものです。各ステージの完全な一覧は [第3章](/ja/robotics/rebot_physical_ai_course_chapter_3/) にあります。
-
-**メイン制御ユニット**
-
-| 品目 | 購入 | 数量 |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
-
-デスクトップまたはノート PC も必要です：Ubuntu 22.04、GTX 4080 以上で 12GB 以上の VRAM、16GB 以上の RAM。
-
-**このステージ用**
-
-| 品目 | 購入 | 数量 |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-| [reBot Arm 102 Leader Arm](https://www.seeedstudio.com/Star-Arm-102-p-6765.html) | 🛒 | 1 |
-| [720P Monocular Wrist Camera](https://www.seeedstudio.com/ET-S231-90-USB-Camera-p-6684.html) | 🛒 | 2 |
-| [Wrist Camera Mount](https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/camera-mounts/b601-camera-mounts/UVC32_mount.step) | 🛒 | 1 |
-| [Hikvision Camera Overhead Mount](https://item.taobao.com/item.htm?spm=tbpc.boughtlist.suborder_itemtitle.1.49cb2e8dt6KH1K&id=797067194359&mi_id=0000qWvzUV0CAietxWIGsLRo68nEdNUwWmvnKFhXbqbu1Ac) | 🛒 | 1 |
-
+<a id="overview"></a>
 
 <section className="section-card">
-  <p>前の章では、reBot Arm 上で <strong>ACT (Action Chunking with Transformers)</strong> のようなポリシーを使い、「画像を見て関節アクションを出力する」模倣学習を行いました。このような手法は通常、<strong>単一タスク</strong> 用に学習されます。つまり、モデルは「赤いキューブを箱に入れる」という 1 つの行動だけを学習し、タスクを切り替えるにはデータを取り直して再学習する必要があります。</p>
 
-  <p>本章では、<strong>VLA (Vision-Language-Action)</strong> の中核となる考え方を紹介します。ロボットが単に「見る」だけでなく、自然言語の指示を「理解」し、複数のタスク間で 1 つのポリシーネットワークを共有できるようにするというものです。</p>
+## このステージのハードウェア {#hardware-needed-for-this-stage}
 
-  <div className="image-frame">
-    <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-01.png" alt="VLA の概要" />
-  </div>
+ステージ 3 のホスト、アーム、カメラ、マウントを再利用できます。Jetson を使う場合は、ステージ 4 に対応するモデルを確認してください。
+
+[第 3 章でホスト要件を確認する](/ja/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [ステージ 4 のハードウェア一覧と購入リンクを見る](/ja/robotics/rebot_physical_ai_course_chapter_3/#stage-4)
+
 </section>
 
 ## 18.1 マルチモーダルモデル
 
-<section id="multimodal" className="section-card">
-  <div className="section-title">
-    <span>マルチモーダル</span>
-    <h2>18.1 マルチモーダルモデルとは？</h2>
-  </div>
+<a id="multimodal"></a>
+
+## 18.1 マルチモーダルモデルとは？
 
 マルチモーダルモデルは、画像、テキスト、ロボットの状態といった複数種類の情報を 1 つの統一された判断に融合します。VLA の文脈では、以下の 3 つのモダリティを組み合わせてロボットアクションへとデコードします。
 
-</section>
+<a id="vla-modalities"></a>
+<a id="vision-language-action"></a>
 
 ## 18.2 Vision、Language、Action
-
-<section id="vla-modalities" className="section-card">
-  <div className="section-title">
-    <span>モダリティ</span>
-    <h2>18.2 Vision、Language、Action</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-02.png" alt="Vision、Language、Action" />
@@ -113,15 +79,9 @@ VLA フレームワークでは、3 つのモダリティにはそれぞれ明�
 
 VLA と純粋な Vision ポリシーとの大きな違いは、**言語が条件変数になる** ことです。学習時には、各デモ軌道がタスク記述と結び付けられます。推論時には、（データのカバー範囲内であれば）ユーザーはモデルの重みを変えずに、指示テキストを変えるだけで動作を切り替えられます。
 
-</section>
+<a id="vlm-vla"></a>
 
 ## 18.3 VLM と VLA の違い
-
-<section id="vlm-vla" className="section-card">
-  <div className="section-title">
-    <span>VLM vs VLA</span>
-    <h2>18.3 VLM と VLA の違い</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-03.png" alt="VLM と VLA の比較" />
@@ -138,15 +98,9 @@ VLA と純粋な Vision ポリシーとの大きな違いは、**言語が条件
 
 Isaac GR00T N1.7 はアーキテクチャ的に VLM の能力を再利用しています。バックボーンは **Cosmos-Reason2-2B**（Qwen3-VL アーキテクチャに基づき、N1.6 の Eagle バックボーンを置き換えたもの）で、画像と言語のエンコードを担当し、その後段に **Diffusion Transformer (DiT) アクションヘッド** を接続して、意味表現を連続アクションチャンクへとデコードします。したがって GR00T は VLA であると同時に、強力な VLM 表現能力も内包しています。
 
-</section>
+<a id="act-vla"></a>
 
 ## 18.4 ACT と VLA の違い
-
-<section id="act-vla" className="section-card">
-  <div className="section-title">
-    <span>ACT vs VLA</span>
-    <h2>18.4 ACT と VLA の違い</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-04.png" alt="ACT と VLA の比較" />
@@ -173,15 +127,9 @@ ACT の中核技術は **Action Chunking** です。複数ステップ先のア�
 
 **移行パス：** すでに reBot Arm 用の ACT データセット（LeRobot v2 形式）を持っている場合、第20章では言語アノテーションとモダリティ設定を追加するだけで GR00T のファインチューニングに利用でき、すべてのデモを取り直す必要はありません。
 
-</section>
+<a id="language-conditioned"></a>
 
 ## 18.5 言語条件付きロボットタスク
-
-<section id="language-conditioned" className="section-card">
-  <div className="section-title">
-    <span>Language</span>
-    <h2>18.5 言語条件付きロボットタスク</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-05.png" alt="言語条件付きロボットタスク" />
@@ -215,15 +163,9 @@ LeRobot のデータセットでは、言語は通常 `meta/tasks.jsonl` また�
 2. 類似タスクでは表現を統一して保ちます。例えば一貫して「put X on Y」を使う、など。
 3. 1 つのデータポイントに複数の言い回しが対応しないようにします。特に初期のファインチューニング段階では、一貫性が高いほど望ましいです。
 
-</section>
+<a id="generalization-levels"></a>
 
 ## 18.6 単一タスク、マルチタスク、および汎化
-
-<section id="generalization-levels" className="section-card">
-  <div className="section-title">
-    <span>汎化</span>
-    <h2>18.6 単一タスク、マルチタスク、および汎化</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-06.png" alt="単一タスク、マルチタスク、および汎化" />
@@ -244,15 +186,9 @@ VLA における「汎化」にはいくつかのレベルがあります — �
 
 reBot Arm ユーザーにとって現実的な期待値は：**ファインチューニング後、すでに収集した複数の言語タスクの間を切り替えられる**というものです。まったく新しい物体や、まったく新しい文パターンに対しては、追加のデモデータが依然として必要です。
 
-</section>
+<a id="action-representations"></a>
 
 ## 18.7 連続アクションとアクショントークン
-
-<section id="action-representations" className="section-card">
-  <div className="section-title">
-    <span>アクション空間</span>
-    <h2>18.7 連続アクションとアクショントークン</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-07.png" alt="連続アクションとアクショントークン" />
@@ -289,21 +225,15 @@ action_tokens = [tok_42, tok_17, tok_89, ...]
 2. **LeRobot の `--policy.use_relative_actions=true`** はフレームワークレベルのスイッチであり、関節次元に対して `action - state` の相対変換を適用します。これは論文中の Relative EEF と**同じではなく**、また「N1.7 のデフォルト推奨」でもありません。reBot Arm が関節空間（`NON_EEF`）で動作する場合、このスイッチはあくまで任意の LeRobot 前処理ステップに過ぎません。「GR00T の事前学習設計と一貫している」と説明しないでください。
 3. グリッパーなどの非関節量は、一般に `relative_exclude_joints` を用いて絶対制御を維持します。相対関節軌道はより滑らかになりますが、長時間の実行ではドリフトする可能性があります。
 
-</section>
+<a id="capabilities"></a>
 
 ## 18.8 VLA の能力と限界
-
-<section id="capabilities" className="section-card">
-  <div className="section-title">
-    <span>能力</span>
-    <h2>18.8 VLA の能力と限界</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-08.png" alt="VLA の能力と限界" />
 </div>
 
-### 能力
+### 能力 {#vla-capabilities}
 
 - **言語駆動：** 1 つのモデルで多くのタスクを扱い、指示を変えることで挙動を切り替えられます。
 - **視覚ロバスト性：** 大規模事前学習により、小規模な ACT より優れたシーン理解を実現します。
@@ -326,22 +256,14 @@ action_tokens = [tok_42, tok_17, tok_89, ...]
 | マルチタスク、言語インタラクション、GPU とアノテーションに投資する意思がある | VLA / GR00T |
 | すでに ACT データがあり、マルチタスクへ拡張したい | 既存の LeRobot データに言語を追加 -> GR00T ファインチューニング |
 
-</section>
+<a id="summary"></a>
 
 ## 18.9 本章のまとめ
-
-<section id="summary" className="section-card">
-  <div className="section-title">
-    <span>まとめ</span>
-    <h2>18.9 本章のまとめ</h2>
-  </div>
 
 - マルチモーダルモデルは、視覚・言語・状態を統合して意思決定を行います。
 - VLA は VLM の上にアクション出力を追加し、言語条件付きマニピュレーションを実現します。
 - ACT は軽量な単一タスク向けソリューションであり、GR00T は大規模事前学習 + ファインチューニングによる VLA ソリューションです。
 - N1.7 の事前学習は Relative EEF と `action_horizon=40` を使用しており、LeRobot における関節相対アクションは別個の任意の前処理ステップです — この 2 つを混同しないでください。
 - 次章では、一般的な VLA を**この特定のエンボディメントである reBot Arm にどのように適用するか**を紹介します。
-
-</section>
 
 </div>

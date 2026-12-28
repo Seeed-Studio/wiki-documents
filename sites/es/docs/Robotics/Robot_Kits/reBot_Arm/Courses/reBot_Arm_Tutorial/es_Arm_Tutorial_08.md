@@ -23,26 +23,25 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_8
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 2 · Capítulo 8 · Teoría y práctica</span>
-    <h2>8. Control del reBot Arm usando el SDK de Python</h2>
-    <p>
-      Capítulo 8 del Curso de Introducción a la IA Física de Seeed: controla el reBot Arm con
-      el SDK de Python: parámetros, conexión con administrador de contexto, movimiento, punto cero y estado de las articulaciones.
-    </p>
+    <span className="eyebrow">Etapa 2 · Capítulo 8</span>
+    <h1>Controlar reBot Arm con el SDK de Python</h1>
+    <p>Use el SDK de Python para conectar el brazo, ordenar movimientos, establecer posiciones cero y leer el estado de las articulaciones.</p>
     <div className="hero-actions">
-      <a href="#parameters">Parámetros</a>
-      <a href="#connect">Conexión</a>
-      <a href="#motion">Movimiento</a>
+      <a href="#overview">Descripción del capítulo</a>
+      <a href="#motion">Motion</a>
     </div>
   </div>
 </section>
 
-<section className="section-card">
-  <p>1. Si el entorno no está instalado, consulta la sección 7.2 para la instalación del entorno.</p>
+<a id="overview"></a>
+
+## Antes de empezar
+
+<p>1. Si el entorno no está instalado, consulta la sección 7.2 para la instalación del entorno.</p>
 
   <p>2. Los parámetros de cada controlador de articulación del brazo robótico del SDK de Python deben ajustarse según los requisitos reales de uso. Los parámetros actuales solo pueden satisfacer escenarios con requisitos de baja precisión.</p>
 
@@ -63,15 +62,9 @@ git clone https://github.com/hopcan/rebotArm_ctrl.git
 - Los ejemplos de Python para controlar reBot RS están en `rebotArm_ctrl/example/rebotRS`.
 - El archivo de configuración para el brazo robótico reBot RS está en `rebotArm_ctrl/config`.
 
-</section>
+<a id="parameters"></a>
 
 ## 8.1 Modificar parámetros y cambiar modos
-
-<section id="parameters" className="section-card">
-  <div className="section-title">
-    <span>Parámetros</span>
-    <h2>8.1 Modificar parámetros y cambiar modos</h2>
-  </div>
 
 El modo de control recomendado para reBot DM es `POS_VEL`. Cambiar el modo de control de las articulaciones del brazo robótico y configurar los parámetros se puede lograr modificando los parámetros correspondientes en `rebotDM.yaml` bajo `rebotArm_ctrl/config`.
 
@@ -96,15 +89,9 @@ Por ejemplo:
 
 Los `kp` y `kd` de MIT, y los `vel_kp`, `vel_ki`, `pos_kp`, `pos_ki` y `vlim` de POS_VEL son los parámetros del modo correspondiente, que se pueden cambiar según el efecto de control del brazo robótico. `use_mode` puede cambiar el modo de control de la articulación correspondiente y se puede cambiar a `MIT` o `POS_VEL`.
 
-</section>
+<a id="connect"></a>
 
 ## 8.2 Conectar/desconectar el brazo robótico (usando administrador de contexto)
-
-<section id="connect" className="section-card">
-  <div className="section-title">
-    <span>Conexión</span>
-    <h2>8.2 Conectar/desconectar el brazo robótico (usando administrador de contexto)</h2>
-  </div>
 
 Consulta `example/rebotDM/1_rebotDM_connect.py` o `example/rebotRS/1_rebotRS_connect.py`.
 
@@ -158,15 +145,9 @@ Después de usar Ctrl+C para salir del programa, espera unos segundos. No sigas 
 
 Si no quieres usar el administrador de contexto, puedes llamar directamente a la función `connect` y a la función `disconnect` para conectar/desconectar el brazo robótico.
 
-</section>
+<a id="motion"></a>
 
 ## 8.3 Controlar el movimiento del brazo robótico
-
-<section id="motion" className="section-card">
-  <div className="section-title">
-    <span>Movimiento</span>
-    <h2>8.3 Controlar el movimiento del brazo robótico</h2>
-  </div>
 
 Consulta `example/rebotDM/3_rebotDM_move_joint.py` o `example/rebotRS/3_rebotRS_move_joint.py`.
 
@@ -183,15 +164,9 @@ while True:
 
 `handle.motor_state` es un diccionario que contiene la información de estado de todas las articulaciones. El método de lectura es como se muestra arriba.
 
-</section>
+<a id="zero-point"></a>
 
 ## 8.4 Establecer el punto cero del brazo robótico
-
-<section id="zero-point" className="section-card">
-  <div className="section-title">
-    <span>Punto cero</span>
-    <h2>8.4 Establecer el punto cero del brazo robótico</h2>
-  </div>
 
 Consulta `example/rebotDM/2_rebotDM_set_zero.py` o `example/rebotRS/2_rebotRS_set_zero.py`.
 
@@ -205,15 +180,9 @@ with reBotArm_handle(ctrl, "rebotDM") as handle:
 
 Llamar a la función `set_zero_position` a través de la clase de control del brazo robótico puede establecer el ID de articulación correspondiente para todas las articulaciones del brazo robótico.
 
-</section>
+<a id="joint-state"></a>
 
 ## 8.5 Actualizar el estado de las articulaciones del brazo robótico
-
-<section id="joint-state" className="section-card">
-  <div className="section-title">
-    <span>Estado de las articulaciones</span>
-    <h2>8.5 Actualizar el estado de las articulaciones del brazo robótico</h2>
-  </div>
 
 Consulta `example/rebotDM/5_rebotDM_request_joints_data.py` o `example/rebotRS/5_rebotRS_request_joints_data.py`.
 
@@ -229,7 +198,6 @@ with reBotArm_handle(ctrl, "rebotDM") as handle:
         print(handle.get_joints_state())
         time.sleep(0.002)
 
-
 with reBotArm_handle(ctrl, "rebotRS") as handle:
     if handle.is_connected:
         print("Controller is connected and ready.")
@@ -243,7 +211,5 @@ with reBotArm_handle(ctrl, "rebotRS") as handle:
 ```
 
 `get_joints_state()`: Actualiza de forma activa el estado de cada articulación del brazo robótico y devuelve los ángulos actuales de las articulaciones.
-
-</section>
 
 </div>

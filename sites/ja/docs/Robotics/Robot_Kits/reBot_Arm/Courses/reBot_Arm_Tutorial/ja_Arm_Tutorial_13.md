@@ -24,21 +24,16 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 3 · 第13章 · 実践</span>
-    <h2>13. カメラ設定と LeRobot データ収集</h2>
-    <p>
-      Seeed Physical AI Beginner's Course 第13章 — 単眼／デュアルカメラ構成、
-      カメラデバイス名の確認、画像とアクションの同期、データセットの作成、録画と
-      再録画、可視化、データの追加・削除について説明します。
-    </p>
+    <span className="eyebrow">ステージ 3 · 第13章</span>
+    <h1>カメラ設定と LeRobot データ収集</h1>
+    <p>カメラ配置を選び、デバイスを特定し、エピソードを記録して再生結果を確認します。</p>
     <div className="hero-actions">
-      <a href="#カメラ-セットアップ">Cameras</a>
-      <a href="#画像とアクションの同期">Sync</a>
-      <a href="#LeRobot-データセットの作成">Dataset</a>
+      <a href="#overview">章の概要</a>
+      <a href="#create-dataset">データセット</a>
     </div>
   </div>
 </section>
@@ -61,13 +56,10 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-## 13.1 単眼カメラ vs デュアルカメラ構成
+<a id="overview"></a>
+<a id="camera-setup"></a>
 
-<section id="camera-setup" className="section-card">
-  <div className="section-title">
-    <span>セットアップ</span>
-    <h2>13.1 単眼カメラ vs デュアルカメラ構成</h2>
-  </div>
+## 13.1 単眼カメラ vs デュアルカメラ構成
 
 - **単眼カメラ構成：** オーバーヘッドカメラのみを接続します。最初のパイプライン実行や環境確認に適しています。カメラが 1 台少ないということは、デバッグ時の変数が 1 つ減るということです。
 - **デュアルカメラ構成**（本コースのメインパス、正式な収集用）：オーバーヘッド + リスト。ACT モデルもデフォルトで 2 本の入力ストリームを想定しています。オーバーヘッド + サイドビューという構成も選べます。
@@ -76,15 +68,9 @@ import '/src/css/rebot-wiki-style.css';
 
 - **コスト：** カメラを 1 台追加するごとに、VRAM と計算量はほぼ線形に増加し、データ要求も増えます（視点が増えるほど学習すべきことが増える）。各ストリームは同期と固定された位置関係を維持する必要があります。
 
-</section>
+<a id="camera-roles"></a>
 
 ## 13.2 オーバーヘッドカメラとリストカメラ
-
-<section id="camera-roles" className="section-card">
-  <div className="section-title">
-    <span>カメラ</span>
-    <h2>13.2 オーバーヘッドカメラとリストカメラ</h2>
-  </div>
 
 - **オーバーヘッドカメラ（正面）：** 作業空間全体を見下ろすようにマウントに固定します。モデルに「ターゲットがどこにあり、アーム全体がどのような状態か」を伝えます。
 - **リストカメラ（手首）：** アーム先端に取り付けられ、グリッパーに追従します。モデルに「グリッパーとターゲットの相対位置、および閉じるべきかどうか」を伝えます。
@@ -93,15 +79,9 @@ import '/src/css/rebot-wiki-style.css';
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-13/ch13-01.png" alt="オーバーヘッドカメラとリストカメラ" />
 </div>
 
-</section>
+<a id="camera-names"></a>
 
 ## 13.3 カメラデバイス名の確認
-
-<section id="camera-names" className="section-card">
-  <div className="section-title">
-    <span>デバイス</span>
-    <h2>13.3 カメラデバイス名の確認</h2>
-  </div>
 
 カメラインデックスを確認するには、まず次を実行します：
 
@@ -134,15 +114,9 @@ Camera #0:
 - **接続順によってインデックスは変わります。** 今日はオーバーヘッドが 0 でも、明日差し直すと変わるかもしれません。録画セッションの前に毎回 10 秒かけて `lerobot-find-cameras` を再実行し、確認してください。
 - **USB カメラはドック経由ではなく、必ず PC 本体に直接接続してください。** パッシブハブでの帯域競合は、そのまま画像が読めない・フレーム落ちといった形で現れます。理想的には、2 台のカメラを別々の USB コントローラに接続してください。
 
-</section>
+<a id="sync"></a>
 
 ## 13.4 画像とアクションの同期
-
-<section id="sync" className="section-card">
-  <div className="section-title">
-    <span>同期</span>
-    <h2>13.4 画像とアクションの同期</h2>
-  </div>
 
 ### 単眼カメラ
 
@@ -222,15 +196,9 @@ lerobot-teleoperate \
 - **FPS 30：** 収集 FPS と一致させます。カメラの FPS が低いと、録画時に古いフレームが繰り返し再利用されます。
 - **`fourcc: "MJPG"`：** 送信前に画像を圧縮することで、USB 帯域の負荷を桁違いに減らします。もちろん `YUYV` 形式の画像を試すこともできますが、その場合は解像度と FPS が下がり、アームの動きがカクつきます。現在、`MJPG` 形式であれば 1920×1080 解像度のカメラ 3 台でも 30 FPS を維持できます。
 
-</section>
+<a id="create-dataset"></a>
 
 ## 13.5 LeRobot データセットの作成
-
-<section id="create-dataset" className="section-card">
-  <div className="section-title">
-    <span>データセット</span>
-    <h2>13.5 LeRobot データセットの作成</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-13/ch13-03.png" alt="LeRobot データセットの作成" />
@@ -294,17 +262,11 @@ lerobot-record \
 
 その後、データセットはホームディレクトリ内の `~/.cache/huggingface/lerobot` に保存されます。上記のフォルダは `seeed_rebot_b601_rs/test` の下に作成されます。
 
-</section>
+<a id="recording"></a>
 
 ## 13.6 エピソードの記録、一時停止、再記録
 
-<section id="recording" className="section-card">
-  <div className="section-title">
-    <span>記録</span>
-    <h2>13.6 エピソードの記録、一時停止、再記録</h2>
-  </div>
-
-### 記録
+### 記録 {#start-recording}
 
 記録中のキーボード操作：
 
@@ -328,15 +290,9 @@ lerobot-record \
 記録を一時停止するのに Ctrl+C を押さないでください — <kbd>Esc</kbd> を押してください。そうしないと異常終了します。
 :::
 
-</section>
+<a id="viz-replay"></a>
 
 ## 13.7 データセットの可視化と再生
-
-<section id="viz-replay" className="section-card">
-  <div className="section-title">
-    <span>再生</span>
-    <h2>13.7 データセットの可視化と再生</h2>
-  </div>
 
 ### データセットの可視化
 
@@ -405,15 +361,9 @@ lerobot-replay \
 
 これで、ロボットはテレオペレーション中に記録したのと同じ動作を実行するはずです。
 
-</section>
+<a id="edit-dataset"></a>
 
 ## 13.8 データの追加と削除
-
-<section id="edit-dataset" className="section-card">
-  <div className="section-title">
-    <span>編集</span>
-    <h2>13.8 データの追加と削除</h2>
-  </div>
 
 - 記録中にチェックポイントが自動的に作成されます。
 - 元のコマンドに `--resume=true` を追加して、データの追加収集を続行します。
@@ -428,7 +378,5 @@ lerobot-edit-dataset \
   --operation.type delete_episodes \
   --operation.episode_indices "[0]"
 ```
-
-</section>
 
 </div>

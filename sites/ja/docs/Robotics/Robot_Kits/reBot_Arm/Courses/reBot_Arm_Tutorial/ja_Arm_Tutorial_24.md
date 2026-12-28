@@ -26,23 +26,21 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ5 · 第24章 · 理論</span>
-    <h2>24. 順運動学、逆運動学、ヤコビアン</h2>
-    <p>
-      Seeed Physical AI Beginner's Course 第24章 — 関節空間とデカルト空間、DHパラメータとURDFからの順運動学、逆運動学とその複数解／解なし、ヤコビアンと速度運動学、特異姿勢とダンピング付き最小二乗法、解析的IKと数値的IK。
-    </p>
+    <span className="eyebrow">ステージ 5 · 第24章</span>
+    <h1>順運動学、逆運動学、ヤコビアン</h1>
+    <p>関節空間とデカルト空間を使い、順運動学、逆運動学、ヤコビアン、特異姿勢を理解します。</p>
     <div className="hero-actions">
-      <a href="#ジョイント-デカルト">Joint vs Cartesian</a>
-      <a href="#順運動学">Forward kinematics</a>
-      <a href="#逆運動学">Inverse kinematics</a>
-      <a href="#ヤコビアン">Jacobian</a>
+      <a href="#overview">章の概要</a>
+      <a href="#fk">順運動学</a>
     </div>
   </div>
 </section>
+
+<a id="overview"></a>
 
 ## 24.1 主なトピック
 
@@ -257,7 +255,6 @@ FK = **DH記述 + 同次行列 + 連鎖乗算** により、「関節角度」�
 
 **一文で言うと：** 数値的IK = **誤差を見ながら少しずつ目標に近づく** — 汎用的で、有効かつ安定。
 
-
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-24/ch24-06.png" alt="解析的IKと数値的IK" />
 </div>
@@ -291,7 +288,7 @@ $$
 
 **一文で言うと：** ヤコビ行列は非線形な IK 方程式を局所的に「平坦化」して線形化し，その速度を解いて積分することで目標姿勢に収束させる。
 
-## 24.8 特異姿勢
+### 24.8 特異姿勢
 
 **特異姿勢**では，アームはエンドエフェクタをある方向（または複数方向）に動かす能力を失う — 関節をどう動かしても，その方向には動かせない。
 

@@ -24,21 +24,16 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 3 · Capítulo 16 · Práctica</span>
-    <h2>16. Entrenar tu primera política ACT</h2>
-    <p>
-      Capítulo 16 del Curso de Introducción a la IA Física de Seeed: tamaño de lote, tasa de aprendizaje y
-      pasos, gestión de checkpoints, inicio del entrenamiento, monitorización de la pérdida y del estado de la GPU, y reanudación de
-      entrenamientos interrumpidos.
-    </p>
+    <span className="eyebrow">Etapa 3 · Capítulo 16</span>
+    <h1>Entrenar su primera política ACT</h1>
+    <p>Configure su primer entrenamiento ACT, supervise la pérdida y el uso de GPU, y gestione los checkpoints.</p>
     <div className="hero-actions">
-      <a href="#configs">Configs</a>
-      <a href="#start-training">Iniciar entrenamiento</a>
-      <a href="#monitoring">Monitorización</a>
+      <a href="#overview">Descripción del capítulo</a>
+      <a href="#start-training">Iniciar el entrenamiento</a>
     </div>
   </div>
 </section>
@@ -61,13 +56,10 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-## 16.1 Tres configuraciones clave: tamaño de lote, tasa de aprendizaje, pasos
+<a id="overview"></a>
+<a id="configs"></a>
 
-<section id="configs" className="section-card">
-  <div className="section-title">
-    <span>Configs</span>
-    <h2>16.1 Tres configuraciones clave: tamaño de lote, tasa de aprendizaje, pasos</h2>
-  </div>
+## 16.1 Tres configuraciones clave: tamaño de lote, tasa de aprendizaje, pasos
 
 En la terminal, ejecuta `nvidia-smi` para comprobar tu GPU y VRAM; las GPU de consumo (p. ej., 3050) también pueden entrenar.
 
@@ -112,15 +104,9 @@ También puedes fijar más pasos: durante el entrenamiento puedes pulsar Ctrl+C 
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-16/ch16-01.png" alt="Pasos de entrenamiento" />
 </div>
 
-</section>
+<a id="checkpoints"></a>
 
 ## 16.2 Guardar y gestionar checkpoints
-
-<section id="checkpoints" className="section-card">
-  <div className="section-title">
-    <span>Checkpoints</span>
-    <h2>16.2 Guardar y gestionar checkpoints</h2>
-  </div>
 
 No hace falta guardar manualmente: se guarda un checkpoint cada 20.000 pasos (`save_freq`), más uno final al terminar. Así que está bien fijar un número grande de pasos: puedes elegir el modelo de pasos más bajos y descartar los que estén poco entrenados o sobreajustados.
 
@@ -137,15 +123,9 @@ outputs/train/act_grab_cube_v1/
 - **Uso de disco:** cada checkpoint es un archivo completo de pesos del modelo; unas cuantas docenas se acumulan. Una vez que el entrenamiento se estabiliza, se pueden borrar los checkpoints tempranos/medios, dejando solo `last`.
 - Durante la inferencia, `--policy.path` apunta a `checkpoints/last/pretrained_model`.
 
-</section>
+<a id="start-training"></a>
 
 ## 16.3 Iniciar el entrenamiento
-
-<section id="start-training" className="section-card">
-  <div className="section-title">
-    <span>Training</span>
-    <h2>16.3 Iniciar el entrenamiento</h2>
-  </div>
 
 Todas las comprobaciones superadas: inicia (en el entorno conda `lerobot`):
 
@@ -183,15 +163,9 @@ Notas sobre los parámetros:
 
 Estimación de tiempo: 100k pasos en una GPU de consumo suelen llevar unas pocas horas, dependiendo de la GPU y del tamaño de lote.
 
-</section>
+<a id="monitoring"></a>
 
 ## 16.4 Monitorizar la pérdida y el estado de la GPU
-
-<section id="monitoring" className="section-card">
-  <div className="section-title">
-    <span>Monitoring</span>
-    <h2>16.4 Monitorizar la pérdida y el estado de la GPU</h2>
-  </div>
 
 Tras pulsar Enter, la terminal empieza a mostrar los logs de entrenamiento. LeRobot imprime una línea de resumen cada 200 pasos (controlado por `--log_freq`), como esta:
 
@@ -225,15 +199,9 @@ Campo por campo (los nombres de campo pueden variar ligeramente entre versiones)
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-16/ch16-03.png" alt="Utilización de la GPU" />
 </div>
 
-</section>
+<a id="resume"></a>
 
 ## 16.5 Reanudar un entrenamiento interrumpido
-
-<section id="resume" className="section-card">
-  <div className="section-title">
-    <span>Resume</span>
-    <h2>16.5 Reanudar un entrenamiento interrumpido</h2>
-  </div>
 
 Si el entrenamiento pierde alimentación, red o terminal a mitad de ejecución, no hace falta empezar de cero: mientras se haya guardado al menos un checkpoint (es decir, el entrenamiento haya pasado de 20.000 pasos):
 
@@ -245,7 +213,5 @@ lerobot-train \
 
 - **La reanudación usa la configuración guardada:** el entrenamiento reanudado usa la configuración guardada en `train_config.json`; se ignoran los parámetros de línea de comandos. Para cambiar parámetros (p. ej., pasos, tamaño de lote), inicia una nueva ejecución; no uses resume.
 - **Continúa desde el último checkpoint:** se restauran el estado del optimizador y el contador de pasos; la curva de pérdida continúa sin saltos.
-
-</section>
 
 </div>

@@ -24,22 +24,20 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 ---
 
 import '/src/css/rebot-wiki-style.css';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 6 · Capítulo 29 · Prática</span>
-    <h2>29. Preensão Visual Autônoma com o reBot Arm</h2>
-    <p>
-      Capítulo 29 do Curso para Iniciantes em IA Física da Seeed — prática de preensão visual autônoma com o reBot Arm: instalação do SDK da câmera RGB-D e do repositório de preensão, execução dos programas de preensão e de preensão‑e‑colocação, compensação de posição e uma trilha opcional de preensão em nuvem de pontos com GraspNet.
-    </p>
+    <span className="eyebrow">Estágio 6 · Capítulo 29</span>
+    <h1>Preensão visual autônoma do reBot Arm</h1>
+    <p>Configure uma câmera de profundidade e execute os exemplos de preensão visual; depois experimente a preensão por nuvem de pontos se a tarefa precisar.</p>
     <div className="hero-actions">
       <a href="#overview">Visão geral do capítulo</a>
       <a href="#setup">Configuração do ambiente</a>
-      <a href="#grasping">Preensão visual</a>
-      <a href="#graspnet">GraspNet</a>
     </div>
   </div>
 </section>
@@ -61,7 +59,6 @@ Esta prática abrange:
 - Cálculo da pose de preensão;
 - Controle de preensão do braço.
 
-
 ## 29.2 Configuração de Hardware
 
 | Componente | Modelo / Requisitos |
@@ -71,6 +68,7 @@ Esta prática abrange:
 | Interface de Comunicação | Ponte serial USB2CAN (para o braço robótico); USB 3.0 (para a câmera) |
 | PC Host | Ubuntu 22.04+, Python 3.10+, x86_64 |
 
+[Ver o hardware e os links de compra do estágio 6](/pt-br/robotics/rebot_physical_ai_course_chapter_3/#stage-6) · [Comparar suportes de câmera de pulso](/pt-br/robotics/rebot_physical_ai_course_chapter_3/#wrist-camera-mounts)
 
 ### Fiação
 
@@ -145,6 +143,9 @@ cd ../..
 ### Etapa 5. Instalar o SDK da câmera de profundidade
 
 - Este projeto oferece suporte a câmeras RGB-D como Orbbec Gemini 2 e RealSense D435i / D405. Instale o SDK correspondente à sua câmera; pule esta etapa se o driver da câmera já for importado corretamente no ambiente atual.
+<Tabs groupId="rebot-course-depth-camera">
+<TabItem value="orbbec" label="Orbbec Gemini 2">
+
 - **Orbbec Gemini 2**
     - A Orbbec Gemini 2 requer **pyorbbecsdk** (a versão Python do Orbbec SDK v2). Dê preferência à instalação do pacote Python pré‑compilado:
         - **Opção 1: instalar via pip (recomendado)**
@@ -183,6 +184,11 @@ cd ../..
             - Baixe o pacote pré‑compilado e execute `OrbbecViewer` para confirmar a conexão da câmera e o fluxo de profundidade antes de rodar o demo.
             - GitHub: [https://github.com/orbbec/OrbbecSDK_v2/releases](https://github.com/orbbec/OrbbecSDK_v2/releases)
             - Gitee: [https://gitee.com/orbbecdeveloper/OrbbecSDK_v2/releases](https://gitee.com/orbbecdeveloper/OrbbecSDK_v2/releases)
+
+</TabItem>
+
+<TabItem value="realsense" label="RealSense D435i / D405">
+
 - **RealSense D435i / D405**
     - As câmeras RealSense requerem `pyrealsense2`, geralmente instalado diretamente via pip:
 
@@ -191,6 +197,8 @@ cd ../..
         python -c "import pyrealsense2; print('pyrealsense2 OK')"
         ```
 
+</TabItem>
+</Tabs>
 
 ## 29.4 Instalação da Câmera RGB-D
 
@@ -201,7 +209,6 @@ cd ../..
 <div className="image-frame">
   <img width={600} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-29/ch29-02.png" alt="Montagem de câmera no efetuador final olho‑na‑mão e painéis de calibração" />
 </div>
-
 
 <a id="grasping"></a>
 

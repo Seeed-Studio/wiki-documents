@@ -25,22 +25,16 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_2
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 4 · Capítulo 22 · Teoría y Práctica</span>
-    <h2>22. Inferencia de GR00T y Despliegue en Robots Reales</h2>
-    <p>
-      Capítulo 22 del Curso de Introducción a la IA Física de Seeed — el bucle de extremo a extremo,
-      el desacoplamiento entre inferencia y control, máquina única vs distribuido, entradas de cámara/estado/lenguaje,
-      salida de fragmentos de acción, latencia, almacenamiento en búfer de acciones y RTC, límites de seguridad, evaluación y el
-      proyecto de etapa.
-    </p>
+    <span className="eyebrow">Etapa 4 · Capítulo 22</span>
+    <h1>Inferencia GR00T y despliegue en robot real</h1>
+    <p>Conecte la inferencia GR00T al control del brazo y verifique las entradas, las salidas de acción, la latencia y los límites de seguridad antes de evaluar la tarea.</p>
     <div className="hero-actions">
-      <a href="#bucle">Bucle de extremo a extremo</a>
-      <a href="#seguridad">Seguridad</a>
-      <a href="#proyecto">Proyecto de etapa</a>
+      <a href="#overview">Descripción del capítulo</a>
+      <a href="#safety">Seguridad</a>
     </div>
   </div>
 </section>
@@ -63,21 +57,16 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-<section className="section-card">
-  <p>El Capítulo 21 cubrió el fine-tuning y los comandos básicos para robots reales; este capítulo se centra en el <strong>despliegue de inferencia</strong>: cómo se desacoplan el lado de inferencia y el lado de control, cómo elegir entre máquina única y distribuido, cómo se alinean las entradas/salidas, y la latencia, el almacenamiento asíncrono en búfer, los límites de seguridad y la evaluación de tareas. Finalmente, el proyecto de etapa "colocar el tubo de ensayo en el estante izquierdo" recorre toda la canalización.</p>
+<p>El Capítulo 21 cubrió el fine-tuning y los comandos básicos para robots reales; este capítulo se centra en el <strong>despliegue de inferencia</strong>: cómo se desacoplan el lado de inferencia y el lado de control, cómo elegir entre máquina única y distribuido, cómo se alinean las entradas/salidas, y la latencia, el almacenamiento asíncrono en búfer, los límites de seguridad y la evaluación de tareas. Finalmente, el proyecto de etapa "colocar el tubo de ensayo en el estante izquierdo" recorre toda la canalización.</p>
 
   <div className="image-frame">
     <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-01.png" alt="Inferencia de GR00T y despliegue en robots reales" />
   </div>
-</section>
+
+<a id="overview"></a>
+<a id="loop"></a>
 
 ## 22.1 ¿Cómo es el Bucle de Extremo a Extremo?
-
-<section id="bucle" className="section-card">
-  <div className="section-title">
-    <span>Bucle de extremo a extremo</span>
-    <h2>22.1 ¿Cómo es el Bucle de Extremo a Extremo?</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-02.png" alt="Bucle de extremo a extremo" />
@@ -117,15 +106,9 @@ User language instruction L (e.g. place the test tube into the left rack)
 | Lenguaje | El patrón de la frase de `--task` es cercano a las anotaciones de entrenamiento |
 | Acción | `n_action_steps` ≤ `chunk_size` de entrenamiento (N1.7 comúnmente 40) |
 
-</section>
+<a id="decoupling"></a>
 
 ## 22.2 Desacoplar el Lado de Inferencia y el Lado de Control
-
-<section id="decoupling" className="section-card">
-  <div className="section-title">
-    <span>Desacoplamiento</span>
-    <h2>22.2 Desacoplar el Lado de Inferencia y el Lado de Control</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-03.png" alt="Desacoplar el lado de inferencia y el lado de control" />
@@ -152,15 +135,9 @@ Forma correspondiente: por defecto la política `groot` en proceso; para uso ava
 
 **Principio de desacoplamiento:** el lado de control no conoce la estructura interna del modelo; el lado de inferencia no opera directamente los motores. El contrato de la interfaz es solo "observación de entrada, fragmento de acción de salida".
 
-</section>
+<a id="deployment"></a>
 
 ## 22.3 Despliegue en Máquina Única vs Distribuido
-
-<section id="deployment" className="section-card">
-  <div className="section-title">
-    <span>Despliegue</span>
-    <h2>22.3 Despliegue en Máquina Única vs Distribuido</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-04.png" alt="Despliegue en máquina única vs distribuido" />
@@ -199,15 +176,9 @@ Escenarios adecuados: GPU de laboratorio separada del brazo en producción, múl
 
 **Consejo de selección:** primero haz que el proyecto de etapa funcione en una sola máquina; tras confirmar la tasa de éxito, divídelo a distribuido.
 
-</section>
+<a id="inputs"></a>
 
 ## 22.4 Entradas de Cámara, Estado y Lenguaje
-
-<section id="inputs" className="section-card">
-  <div className="section-title">
-    <span>Entradas</span>
-    <h2>22.4 Entradas de Cámara, Estado y Lenguaje</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-05.png" alt="Entradas de cámara, estado y lenguaje" />
@@ -242,15 +213,9 @@ Requisitos:
 - Referencia de objeto clara ("estante izquierdo" debe ser visualmente distinguible).
 - No cambies de repente a una instrucción compuesta compleja nunca vista en el entrenamiento.
 
-</section>
+<a id="action-chunk"></a>
 
 ## 22.5 Salida de Fragmentos de Acción
-
-<section id="action-chunk" className="section-card">
-  <div className="section-title">
-    <span>Salida</span>
-    <h2>22.5 Salida de Fragmentos de Acción</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-06.png" alt="Salida de fragmentos de acción" />
@@ -274,15 +239,9 @@ Estrategia de ejecución en el lado de control:
 
 Si se habilitan acciones relativas (`use_relative_actions`), el lado de control debe restaurarlas a comandos articulares absolutos usando las mismas reglas que en el entrenamiento; normalmente se excluye el gripper de las relativas.
 
-</section>
+<a id="latency"></a>
 
 ## 22.6 Latencia de Red e Inferencia
-
-<section id="latency" className="section-card">
-  <div className="section-title">
-    <span>Latencia</span>
-    <h2>22.6 Latencia de Red e Inferencia</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-07.png" alt="Latencia de red e inferencia" />
@@ -307,15 +266,9 @@ Reglas generales:
 - **Distribuido:** si el RTT es inestable, primero desactiva RTC para depuración sincrónica y luego habilita gradualmente el modo asíncrono.
 - No resuelvas la latencia "aumentando `chunk_size`": la ventana está fijada por el entrenamiento.
 
-</section>
+<a id="buffering"></a>
 
 ## 22.7 Almacenamiento en búfer de acciones e inferencia asíncrona
-
-<section id="buffering" className="section-card">
-  <div className="section-title">
-    <span>Almacenamiento en búfer</span>
-    <h2>22.7 Almacenamiento en búfer de acciones e inferencia asíncrona</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-08.png" alt="Action buffering and asynchronous inference" />
@@ -346,15 +299,9 @@ lerobot-rollout \
 
 Si aparece jitter/temblor, primero establece `--inference.rtc.enabled=false`, confirma que la ruta sincrónica está sana y luego habilita RTC.
 
-</section>
+<a id="safety"></a>
 
 ## 22.8 Límites de seguridad en robots reales
-
-<section id="safety" className="section-card">
-  <div className="section-title">
-    <span>Seguridad</span>
-    <h2>22.8 Límites de seguridad en robots reales</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-09.png" alt="Real-robot safety limits" />
@@ -375,15 +322,9 @@ Lista de comprobación de depuración:
 2. Al desplegar la política, primero usa un `--duration` corto para confirmar que no hay descontrol.
 3. Ante un movimiento anómalo, pulsa la parada de emergencia inmediatamente, registra la `task` actual, los fotogramas de la cámara y el estado, y luego revisa los datos y la modalidad.
 
-</section>
+<a id="evaluation"></a>
 
 ## 22.9 Evaluación de tareas VLA
-
-<section id="evaluation" className="section-card">
-  <div className="section-title">
-    <span>Evaluación</span>
-    <h2>22.9 Evaluación de tareas VLA</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-10.png" alt="VLA task evaluation" />
@@ -413,15 +354,9 @@ Lista de comprobación de depuración:
 4. `embodiment_tag`, conmutador de acción relativa.
 5. Cobertura de datos insuficiente -> vuelve al Capítulo 20 para recopilar más.
 
-</section>
+<a id="project"></a>
 
 ## 22.10 Proyecto de etapa: coloca el tubo de ensayo en el estante izquierdo
-
-<section id="project" className="section-card">
-  <div className="section-title">
-    <span>Proyecto de etapa</span>
-    <h2>22.10 Proyecto de etapa: coloca el tubo de ensayo en el estante izquierdo</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-11.png" alt="Stage project" />
@@ -487,15 +422,9 @@ lerobot-rollout \
 - [ ] La parada de emergencia y los límites suaves funcionan; el movimiento puede interrumpirse manualmente ante un comportamiento anómalo.
 - [ ] Registra la tasa de éxito y decide si el siguiente paso es más datos o ajustar `n_action_steps` / RTC.
 
-</section>
+<a id="summary"></a>
 
 ## 22.11 Resumen del capítulo
-
-<section id="summary" className="section-card">
-  <div className="section-title">
-    <span>Resumen</span>
-    <h2>22.11 Resumen del capítulo</h2>
-  </div>
 
 - **Desacoplamiento:** el lado de control se encarga de la captura y la ejecución, el lado de inferencia se encarga del paso hacia delante de VLA; la interfaz es observación -> Action Chunk.
 - **Despliegue:** comienza en máquina única y luego pasa a distribuido según sea necesario; el modo distribuido requiere especial atención a la latencia de red.
@@ -505,7 +434,5 @@ lerobot-rollout \
 - **Evaluación:** tasa de éxito + atribución de fallos; el proyecto de etapa valida el bucle cerrado "lenguaje -> acción de robot real".
 
 Ahora has completado todo el recorrido desde la teoría de VLA, datos y ajuste fino hasta el **despliegue de GR00T en robot real**. Para futuras iteraciones, prioriza recopilar datos de escenarios de fallo en lugar de alargar ciegamente los pasos de entrenamiento.
-
-</section>
 
 </div>

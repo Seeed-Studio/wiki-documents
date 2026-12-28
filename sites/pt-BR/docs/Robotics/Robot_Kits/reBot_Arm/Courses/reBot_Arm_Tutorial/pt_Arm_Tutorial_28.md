@@ -28,20 +28,16 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 6 · Capítulo 28 · Teoria</span>
-    <h2>28. Detecção de Objetos e Calibração Mão-Olho</h2>
-    <p>
-      Capítulo 28 do Curso para Iniciantes em IA Física da Seeed — detecção de objetos e calibração mão‑olho: taxonomia de tarefas de visão, YOLO e detecção de vocabulário aberto, caixas delimitadoras orientadas, NMS e mAP, marcadores ArUco com solvePnP, calibração mão‑olho AX = XB e estimação de pose de preensão 6‑DoF com GraspNet.
-    </p>
+    <span className="eyebrow">Estágio 6 · Capítulo 28</span>
+    <h1>Detecção de objetos e calibração mão-olho</h1>
+    <p>Combine detecção de objetos, estimativa de pose com ArUco e calibração mão-olho para estimar poses de preensão utilizáveis.</p>
     <div className="hero-actions">
       <a href="#overview">Visão geral do capítulo</a>
-      <a href="#detection">Algoritmos de detecção</a>
-      <a href="#hand-eye">Calibração mão‑olho</a>
-      <a href="#grasp">Preensão 6‑DoF</a>
+      <a href="#hand-eye">Calibração mão-olho</a>
     </div>
   </div>
 </section>
@@ -163,7 +159,6 @@ A direção da aresta curta do OBB fornece diretamente a direção de abrir/fech
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-05.png" alt="Cinco parâmetros do OBB e periodicidade do ângulo" />
 </div>
 
-
 ### Pós-processamento: NMS
 
 <div className="image-frame">
@@ -220,7 +215,6 @@ NMS é a etapa padrão pós‑detecção. Depois que o YOLO detecta uma imagem, 
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-10.png" alt="Caixa de detecção versus ponto de preensão" />
 </div>
 
-
 ## 28.4 ArUco e Calibração de Câmera
 
 ### Dedução Completa: Pixels para Coordenadas 3D
@@ -228,7 +222,6 @@ NMS é a etapa padrão pós‑detecção. Depois que o YOLO detecta uma imagem, 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-11.png" alt="Modelo de câmera pinhole, pixel para 3D" />
 </div>
-
 
 #### Dedução por triângulos semelhantes
 

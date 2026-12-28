@@ -30,46 +30,31 @@ import 'katex/dist/katex.min.css';
 
 #
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 8 · Capítulo 35 · Teoría</span>
-    <h2>35. Fundamentos de la simulación de robots e introducción a plataformas</h2>
-    <p>
-      Capítulo 35 del Curso de Introducción a la IA Física de Seeed — simulación de robots desde cero: por qué la simulación es un simulador de vuelo para robots, los tres elementos clave (modelo, entorno, controlador), los avatares visual / de colisión / inercial del modelo del robot, articulaciones, actuadores y sensores, tamaño de paso de simulación frente a frecuencia de control, los formatos URDF / MJCF / USD, MuJoCo frente a Isaac Sim y el gemelo digital.
-    </p>
+    <span className="eyebrow">Etapa 8 · Capítulo 35</span>
+    <h1>Fundamentos de simulación robótica e introducción a las plataformas</h1>
+    <p>Compare los modelos, entornos y controladores usados en simulación, y vea cómo MuJoCo e Isaac Sim se relacionan con el brazo real.</p>
     <div className="hero-actions">
-      <a href="#overview">Resumen del capítulo</a>
-      <a href="#elements">Elementos clave</a>
-      <a href="#formats">URDF, MJCF, USD</a>
+      <a href="#hardware-needed-for-this-stage">Hardware de esta etapa</a>
       <a href="#choose">Elegir un simulador</a>
     </div>
   </div>
 </section>
 
-### Hardware necesario para esta etapa
-
-Qué preparar para esta etapa. La lista completa para cada etapa está en el [Capítulo 3](/es/robotics/rebot_physical_ai_course_chapter_3/).
-
-**Unidad de control principal**
-
-| Elemento | Comprar | Cant. |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
-
-También se requiere un ordenador de sobremesa o portátil: Ubuntu 22.04, GTX 4080 o superior con 12GB+ de VRAM, 16GB+ de RAM.
-
-**Para esta etapa**
-
-| Elemento | Comprar | Cant. |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-
-
-{/* TODO: the original document shows a figure here (image 1.png) that was not exported - the file is not in 图片和附件/ and there is nothing to upload, so the figure has to be re-created before the page is complete. */}
 <a id="overview"></a>
+
+<section className="section-card">
+
+## Hardware de esta etapa {#hardware-needed-for-this-stage}
+
+Revise los requisitos de host de la etapa 8. También necesita un B601 para los ejercicios que sincronizan un brazo real con un simulador.
+
+[Consultar los requisitos del host en el capítulo 3](/es/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [Ver la lista de hardware y los enlaces de compra de la etapa 8](/es/robotics/rebot_physical_ai_course_chapter_3/#stage-8)
+
+</section>
 
 ## 35.1 ¿Por qué usar simulación? — La lógica del "simulador de vuelo"
 

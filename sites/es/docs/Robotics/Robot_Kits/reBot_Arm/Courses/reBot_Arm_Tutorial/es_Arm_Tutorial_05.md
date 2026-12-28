@@ -25,26 +25,25 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_5
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 2 · Capítulo 5 · Teoría</span>
-    <h2>5. Bus CAN y Comunicación con Motores</h2>
-    <p>
-      Capítulo 5 del Curso de Introducción a la IA Física de Seeed: conceptos básicos del bus CAN,
-      tramas de datos estándar frente a extendidas, la capa de enlace de datos CAN y SocketCAN.
-    </p>
+    <span className="eyebrow">Etapa 2 · Capítulo 5</span>
+    <h1>Bus CAN y comunicación del motor</h1>
+    <p>Empiece por los fundamentos del bus CAN, compare las tramas de datos DM y RS, y vea dónde encaja SocketCAN.</p>
     <div className="hero-actions">
-      <a href="#principles">Principios de CAN</a>
-      <a href="#protocol">Protocolo CAN</a>
+      <a href="#overview">Descripción del capítulo</a>
       <a href="#socketcan">SocketCAN</a>
     </div>
   </div>
 </section>
 
-<section className="section-card">
-  <p>Después de completar esta sección, deberías ser capaz de comprender las siguientes cuestiones:</p>
+<a id="overview"></a>
+
+## Objetivos de aprendizaje
+
+<p>Después de completar esta sección, deberías ser capaz de comprender las siguientes cuestiones:</p>
 
 - Cómo se envía un dato en el bus CAN;
 - De qué partes se compone una trama de datos CAN;
@@ -58,15 +57,9 @@ Para el desarrollo práctico, no es necesario memorizar desde el principio cada 
 Lo más importante en la etapa inicial es entender primero: **ID, DLC, Data**.
 :::
 
-</section>
+<a id="principles"></a>
 
 ## 5.1 Principios Básicos de CAN
-
-<section id="principles" className="section-card">
-  <div className="section-title">
-    <span>Principios</span>
-    <h2>5.1 Principios Básicos de CAN</h2>
-  </div>
 
 CAN es la abreviatura de Controller Area Network y es un protocolo de comunicación serie estandarizado internacionalmente por ISO. La estructura de red del bus CAN tiene dos formas: lazo cerrado y lazo abierto.
 
@@ -78,15 +71,9 @@ Generalmente, la estructura de red de bus CAN utilizada por brazos robóticos o 
 
 El bus consta de dos líneas de señal, CAN_L y CAN_H. CAN transmite señales diferenciales, representando el nivel del bus mediante la diferencia de voltaje entre las dos líneas de señal, es decir, CAN_H - CAN_L. Al nivel correspondiente al 1 lógico se le llama nivel recesivo, y al correspondiente al 0 lógico se le llama nivel dominante. En ISO 11898, el nivel recesivo está cerca de una diferencia de voltaje de 0, y el nivel dominante está principalmente cerca de una diferencia de voltaje de 2 V.
 
-</section>
+<a id="protocol"></a>
 
 ## 5.2 Protocolo CAN
-
-<section id="protocol" className="section-card">
-  <div className="section-title">
-    <span>Protocolo</span>
-    <h2>5.2 Protocolo CAN</h2>
-  </div>
 
 | Tipo de trama | Propósito de la trama |
 | :--- | :--- |
@@ -115,7 +102,6 @@ Dado que los motores DM usan tramas de datos estándar CAN 2.0 y los motores RS 
 | Byte 9   | Dato 6            | DATA6                                                    |
 | Byte 10  | Dato 7            | DATA7                                                    |
 | Byte 11  | Dato 8            | DATA8                                                    |
-
 
 **Parte de descripción de la trama (primeros 3 bytes):**
 
@@ -202,20 +188,12 @@ Consulta la siguiente tabla para una explicación detallada:
   <img width={600} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-5/ch5-03.png" alt="Capa de enlace de datos CAN" />
 </div>
 
-</section>
+<a id="socketcan"></a>
 
 ## 5.3 SocketCAN
 
-<section id="socketcan" className="section-card">
-  <div className="section-title">
-    <span>Herramientas</span>
-    <h2>5.3 SocketCAN</h2>
-  </div>
-
 SocketCAN es una implementación principal del protocolo CAN en sistemas Linux. SocketCAN utiliza la API de sockets y la tecnología de la pila de red de Linux para implementar los controladores de dispositivos CAN como interfaces de red, lo que lo hace fácil de usar y altamente compatible.
 
-Documentación de referencia para un uso detallado: <a href="https://docs.linuxkernel.org.cn/networking/can.html" target="_blank" rel="noopener noreferrer">https://docs.linuxkernel.org.cn/networking/can.html</a>
-
-</section>
+Documentación de referencia para un uso detallado: [documentación de SocketCAN](https://docs.linuxkernel.org.cn/networking/can.html)
 
 </div>

@@ -32,45 +32,31 @@ import 'katex/dist/katex.min.css';
 
 #
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 7 · Capítulo 31 · Teoría</span>
-    <h2>31. Comunicación ROS2 y Arquitectura de Software de Robots</h2>
-    <p>
-      Capítulo 31 del Curso de Introducción a la IA Física de Seeed — Comunicación ROS2 y arquitectura de software de robots: por qué un robot necesita ROS2, nodos, los mecanismos Topic / Service / Action, interfaces de mensajes, QoS, el servidor de parámetros, archivos launch, la herramienta rosbag y por qué el software modular de robots se construye de esta manera.
-    </p>
+    <span className="eyebrow">Etapa 7 · Capítulo 31</span>
+    <h1>Comunicación ROS 2 y arquitectura de software robótico</h1>
+    <p>Aprenda cómo trabajan juntos los nodos de ROS 2, las interfaces de comunicación, QoS, los parámetros y rosbag.</p>
     <div className="hero-actions">
-      <a href="#overview">Resumen del capítulo</a>
+      <a href="#hardware-needed-for-this-stage">Hardware de esta etapa</a>
       <a href="#nodes">Nodos y comunicación</a>
-      <a href="#interfaces">Mensajes y QoS</a>
-      <a href="#launch">Launch, parámetros y rosbag</a>
     </div>
   </div>
 </section>
 
-### Hardware necesario para esta etapa
-
-Qué preparar para esta etapa. La lista completa para cada etapa está en el [Capítulo 3](/es/robotics/rebot_physical_ai_course_chapter_3/).
-
-**Unidad de control principal**
-
-| Artículo | Comprar | Cant. |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
-
-También se requiere un ordenador de sobremesa o portátil: Ubuntu 22.04, GTX 4080 o superior con más de 12 GB de VRAM, más de 16 GB de RAM.
-
-**Para esta etapa**
-
-| Artículo | Comprar | Cant. |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-
-
 <a id="overview"></a>
+
+<section className="section-card">
+
+## Hardware de esta etapa {#hardware-needed-for-this-stage}
+
+Prepare un host compatible con el entorno ROS 2 de esta etapa y un reBot Arm B601.
+
+[Consultar los requisitos del host en el capítulo 3](/es/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [Ver la lista de hardware y los enlaces de compra de la etapa 7](/es/robotics/rebot_physical_ai_course_chapter_3/#stage-7)
+
+</section>
 
 ## 31.1 ¿Por Qué los Robots Necesitan ROS2?
 

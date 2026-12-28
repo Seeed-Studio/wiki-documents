@@ -29,20 +29,16 @@ import 'katex/dist/katex.min.css';
 
 #
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 8 · 第36章 · 実践</span>
-    <h2>36. MuJoCo で reBot Arm を動かす</h2>
-    <p>
-      Seeed Physical AI Beginner's Course 第36章 — MuJoCo で reBot Arm を動かす：MuJoCo 開発環境のインストール、MJCF モデル構造の読み取り、ROS2 パッケージを通じた reBot Arm モデルのインポート、フルシミュレーションの起動と ROS2 スライダー GUI からの関節駆動。
-    </p>
+    <span className="eyebrow">ステージ 8 · 第36章</span>
+    <h1>MuJoCo での reBot Arm の実行</h1>
+    <p>MuJoCo をインストールし、MJCF モデルを読み、シミュレーション上で reBot Arm をインポートして制御します。</p>
     <div className="hero-actions">
-      <a href="#overview">本章の概要</a>
-      <a href="#install">MuJoCo をインストール</a>
-      <a href="#mjcf">MJCF モデル</a>
-      <a href="#import">アームをインポート</a>
+      <a href="#overview">章の概要</a>
+      <a href="#import">アームのインポート</a>
     </div>
   </div>
 </section>

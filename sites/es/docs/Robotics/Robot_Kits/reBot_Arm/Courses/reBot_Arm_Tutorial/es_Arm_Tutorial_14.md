@@ -24,32 +24,24 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 3 · Capítulo 14 · Teoría y Práctica</span>
-    <h2>14. Estructura del Dataset e Inspección de Calidad</h2>
-    <p>
-      Capítulo 14 del Curso de Introducción a la IA Física de Seeed: qué se almacena realmente en
-      disco, los cuatro estándares de calidad, reproducción e inspección de imágenes, y qué hacer cuando se
-      encuentran problemas.
-    </p>
+    <span className="eyebrow">Etapa 3 · Capítulo 14</span>
+    <h1>Estructura del conjunto de datos e inspección de calidad</h1>
+    <p>Inspeccione los archivos del conjunto de datos y reproduzca imágenes y acciones para decidir cuándo eliminar, complementar o volver a grabar los datos.</p>
     <div className="hero-actions">
-      <a href="#structure">Estructura</a>
-      <a href="#quality">Calidad</a>
-      <a href="#fix">Correcciones</a>
+      <a href="#overview">Descripción del capítulo</a>
+      <a href="#inspection">Reproducción e inspección</a>
     </div>
   </div>
 </section>
 
-## 14.1 Estructura del Dataset: Qué se Almacena Realmente en Disco
+<a id="overview"></a>
+<a id="structure"></a>
 
-<section id="structure" className="section-card">
-  <div className="section-title">
-    <span>Estructura</span>
-    <h2>14.1 Estructura del Dataset: Qué se Almacena Realmente en Disco</h2>
-  </div>
+## 14.1 Estructura del Dataset: Qué se Almacena Realmente en Disco
 
 El dataset grabado en el Capítulo 13, `seeed_rebot_b601_rs/test`, se ve así en disco:
 
@@ -82,15 +74,9 @@ El dataset grabado en el Capítulo 13, `seeed_rebot_b601_rs/test`, se ve así en
 | Tabla Parquet | Valores numéricos por fotograma: estado, acción, marcas de tiempo, índices | Almacenamiento columnar; leer "todos los valores de la articulación 3" no requiere cargar el archivo completo. |
 | Metainformación | Definiciones de estructura, estadísticas, tareas, índice de episodios | Los cargadores y programas de entrenamiento leen esto primero para saber cómo interpretar los otros dos. |
 
-</section>
+<a id="quality"></a>
 
 ## 14.2 Qué se Considera Datos "Buenos": Cuatro Estándares de Calidad
-
-<section id="quality" className="section-card">
-  <div className="section-title">
-    <span>Calidad</span>
-    <h2>14.2 Qué se Considera Datos "Buenos": Cuatro Estándares de Calidad</h2>
-  </div>
 
 Para juzgar si un dataset está listo para el entrenamiento, observa cuatro dimensiones:
 
@@ -98,15 +84,9 @@ Para juzgar si un dataset está listo para el entrenamiento, observa cuatro dime
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-14/ch14-01.png" alt="Cuatro estándares de calidad" />
 </div>
 
-</section>
+<a id="inspection"></a>
 
 ## 14.3 Reproducción e Inspección de Imágenes
-
-<section id="inspection" className="section-card">
-  <div className="section-title">
-    <span>Inspección</span>
-    <h2>14.3 Reproducción e Inspección de Imágenes</h2>
-  </div>
 
 Para la reproducción de visualización usa `lerobot-dataset-viz`; para la reproducción en robot real usa `lerobot-replay`. Para la reproducción en robot real, utiliza **el Episodio 0, uno en medio y el último**: el primero comprueba la corrección del flujo de trabajo, el del medio comprueba la deriva de estado, el último revela más fácilmente la disminución de calidad relacionada con la fatiga.
 
@@ -117,15 +97,11 @@ Durante la reproducción, comprueba según estos criterios:
 - Acciones sincronizadas con las imágenes: en el momento en que la garra se cierra, debe estar tocando el bloque.
 - Comienza en la postura inicial estándar y termina cumpliendo las condiciones finales.
 
-</section>
-
 ## 14.4 Qué Hacer Cuando se Encuentran Problemas
 
-<section id="fix" className="section-card">
-  <div className="section-title">
-    <span>Correcciones</span>
-    <h2>14.4 Qué Hacer Cuando se Encuentran Problemas: Borrar, Complementar o Volver a Grabar Todo el Conjunto</h2>
-  </div>
+<a id="fix"></a>
+
+## 14.4 Qué Hacer Cuando se Encuentran Problemas: Borrar, Complementar o Volver a Grabar Todo el Conjunto
 
 Tres caminos cuando se encuentran problemas:
 
@@ -133,7 +109,5 @@ Tres caminos cuando se encuentran problemas:
 - **Problemas en todo el lote** (por ejemplo, la mitad tiene iluminación cambiada, todo el lote tiene desincronización de audio y vídeo) → no lo remiendes, vuelve a grabar todo el conjunto. Un dataset parcheado perjudica más al modelo que tener menos datos.
 
 Dos hechos sobre el borrado: después de borrar, la herramienta **reconstruye** automáticamente el dataset: los episodios se renumeran de forma consecutiva, `stats.json` se recalcula; no necesitas corregir nada manualmente. Tanto si borras como si complementas, la herramienta regenera la metainformación.
-
-</section>
 
 </div>

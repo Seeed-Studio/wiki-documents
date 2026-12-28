@@ -27,48 +27,31 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 6 · Capítulo 27 · Teoria</span>
-    <h2>27. Visão Robótica e Percepção 3D</h2>
-    <p>
-      Capítulo 27 do Curso para Iniciantes em IA Física da Seeed — como um robô transforma pixels em 3D: o pipeline de visão robótica, sensoriamento RGB-D, mapas de profundidade, câmeras de profundidade estéreo / luz estruturada / TOF, o modelo de câmera pinhole com parâmetros intrínsecos e extrínsecos, conversão de pixel para 3D e nuvens de pontos.
-    </p>
+    <span className="eyebrow">Estágio 6 · Capítulo 27</span>
+    <h1>Visão robótica e percepção 3D</h1>
+    <p>Acompanhe os dados RGB e de profundidade pela calibração da câmera, coordenadas 3D e nuvens de pontos para ver como eles sustentam a preensão visual.</p>
     <div className="hero-actions">
-      <a href="#visão-geral">Visão geral do capítulo</a>
-      <a href="#visão-robótica">Sistemas de visão robótica</a>
-      <a href="#profundidade">Profundidade &amp; RGB-D</a>
-      <a href="#modelo-de-câmera">Modelo de câmera</a>
+      <a href="#hardware-needed-for-this-stage">Hardware deste estágio</a>
+      <a href="#coordinates">Modelo da câmera</a>
     </div>
   </div>
 </section>
 
-### Hardware necessário para este estágio
+<a id="overview"></a>
 
-O que preparar para este estágio. A lista completa para cada estágio está no [Capítulo 3](/pt-br/robotics/rebot_physical_ai_course_chapter_3/).
+<section className="section-card">
 
-**Unidade de controle principal**
+## Hardware deste estágio {#hardware-needed-for-this-stage}
 
-| Item | Comprar | Qtde |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
+Prepare um host, um B601 e uma câmera de profundidade compatível com o exercício, além do suporte de pulso correspondente.
 
-Também é necessário um desktop ou laptop: Ubuntu 22.04, GTX 4080 ou superior com 12GB+ de VRAM, 16GB+ de RAM.
+[Ver os requisitos do host no capítulo 3](/pt-br/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [Ver a lista de hardware e os links de compra do estágio 6](/pt-br/robotics/rebot_physical_ai_course_chapter_3/#stage-6)
 
-**Para este estágio**
-
-| Item | Comprar | Qtde |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-| [Realsense 435i ou Orbbec Gemini2 Depth Camera ou Realsense 405 Stereo Camera](https://www.seeedstudio.com/Intel-RealSense-Depth-Camera-D435i-p-4423.html) | 🛒 | 1 |
-| [Suporte de Câmera para o Pulso](https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/camera-mounts/b601-camera-mounts/D435_Gemini2_Mount.step) | 🛒 | 1 |
-
-
-{/* TODO: the original document opened Chapter 27 with a walkthrough video (《理论》.mp4 / 【理论】.mp4). The file is not in 图片和附件/ yet — upload it to the course CDN and link it here once it is available. */}
-<a id="visão-geral"></a>
+</section>
 
 ## 27.1 Visão Geral do Capítulo
 
@@ -93,8 +76,7 @@ Portanto, a visão robótica deve completar um processo completo:
   <img width={600} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-01-1.png" alt="Fluxograma de seis estágios do pipeline de visão robótica de RGB até a preensão" />
 </div>
 
-
-<a id="visão-robótica"></a>
+<a id="robot-vision"></a>
 
 ## 27.2 Introdução a Sistemas de Visão Robótica
 
@@ -181,7 +163,7 @@ $$
 
 Resultado: (u,v). Esse ponto é a posição 2D do alvo na imagem. Mas ainda não pode controlar diretamente o braço.
 
-<a id="profundidade"></a>
+<a id="depth"></a>
 
 ## 27.3 Por que Robôs Precisam de Informação de Profundidade
 
@@ -240,7 +222,7 @@ As três câmeras de profundidade mais comuns em visão robótica são câmeras 
 | **Luz estruturada** | Projeta ativamente um padrão conhecido (matriz de pontos, listras, grade) e lê como o padrão se deforma sobre o objeto | Alta precisão a curta distância | Facilmente perturbada por luz forte e condições externas |
 | **TOF (Time Of Flight)** | Emite luz, espera pela reflexão e mede o tempo de ida e volta | Alto desempenho em tempo real | Afetada por superfícies reflexivas, objetos transparentes e reflexão multipercurso |
 
-<a id="modelo-de-câmera"></a>
+<a id="coordinates"></a>
 
 ## 27.6 Modelo de Coordenadas da Câmera e Parâmetros Intrínsecos
 
@@ -346,7 +328,6 @@ Erro de calibração e ponto de preensão, transformação homogênea X
     - Imagem RGB: diz ao robô o que é esse objeto?
     - Profundidade: diz ao robô a que distância cada pixel está da câmera?
 - Uma nuvem de pontos é obtida convertendo RGB-D:
-
 
 ### Usos das nuvens de pontos
 

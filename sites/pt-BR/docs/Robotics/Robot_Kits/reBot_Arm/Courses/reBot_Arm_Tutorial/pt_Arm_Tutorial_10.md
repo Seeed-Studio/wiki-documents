@@ -24,32 +24,24 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 3 · Capítulo 10 · Teoria</span>
-    <h2>10. LeRobot e Arquitetura de Sistema do Braço reBot</h2>
-    <p>
-      Capítulo 10 do Curso para Iniciantes em IA Física da Seeed — o que é o LeRobot,
-      divisão de trabalho entre braço líder/seguidor, a arquitetura de plugins Robot e Teleoperator, o
-      fluxo de dados câmera/CAN/braço e as diferenças de configuração entre DM e RS.
-    </p>
+    <span className="eyebrow">Estágio 3 · Capítulo 10</span>
+    <h1>Arquitetura do sistema LeRobot e reBot Arm</h1>
+    <p>Acompanhe os braços líder e seguidor, os plugins do LeRobot e os dados da câmera na teleoperação, coleta, treinamento e implantação.</p>
     <div className="hero-actions">
-      <a href="#por-que-lerobot">Por que LeRobot</a>
-      <a href="#bracos-lider-seguidor">Braços</a>
-      <a href="#plugins">Plugins</a>
+      <a href="#overview">Visão geral do capítulo</a>
+      <a href="#data-flow">Fluxo de dados</a>
     </div>
   </div>
 </section>
 
-## 10.1 O Que é LeRobot e Por Que Precisamos Dele?
+<a id="overview"></a>
+<a id="why-lerobot"></a>
 
-<section id="por-que-lerobot" className="section-card">
-  <div className="section-title">
-    <span>Motivação</span>
-    <h2>10.1 O Que é LeRobot e Por Que Precisamos Dele?</h2>
-  </div>
+## 10.1 O Que é LeRobot e Por Que Precisamos Dele?
 
 No Capítulo 9 estabelecemos o framework conceitual de aprendizado por imitação: demonstração, dados, modelo, laço fechado. Mas, para realmente executar esse pipeline, você imediatamente se depara com uma série de problemas triviais porém específicos:
 
@@ -64,15 +56,9 @@ No Capítulo 9 estabelecemos o framework conceitual de aprendizado por imitaçã
 
 Se todo mundo reinventasse a roda, aprendizado de robôs continuaria sendo um jogo para poucos laboratórios. LeRobot é o framework open source que a Hugging Face construiu para resolver isso — ele implementa algoritmos comprovados de aprendizado por imitação (ACT, smolVLA, GR00T, etc.) em PyTorch, define um formato padrão de dataset de robótica e fornece uma cadeia completa de ferramentas de linha de comando, desde teleoperação e coleta de dados até treinamento e implantação em robôs reais.
 
-</section>
+<a id="leader-follower"></a>
 
 ## 10.2 Braço Líder e Braço Seguidor
-
-<section id="bracos-lider-seguidor" className="section-card">
-  <div className="section-title">
-    <span>Braços</span>
-    <h2>10.2 Braço Líder e Braço Seguidor</h2>
-  </div>
 
 - A primeira etapa do aprendizado por imitação é "o humano demonstra para o robô". A questão é: como um humano "ensina" um braço com alcance de 750 mm a fazer movimentos de preensão precisos? Guiá-lo fisicamente com a mão é ao mesmo tempo perigoso e produz dados não suaves.
 - A resposta é teleoperação mestre-escravo: usar um braço de demonstração estruturalmente semelhante, leve e flexível como "dispositivo de entrada" — o humano move o líder, e o seguidor segue em tempo real.
@@ -86,15 +72,11 @@ Se todo mundo reinventasse a roda, aprendizado de robôs continuaria sendo um jo
 
 Isso é como a relação entre a alavanca de controle na cabine de um guindaste e o próprio braço do guindaste. O operador move a alavanca leve (Líder), enquanto o trabalho pesado é feito pelo braço externo (Seguidor). Cada movimento da alavanca é "traduzido" em tempo real em movimentos do braço do guindaste.
 
-</section>
-
 ## 10.3 Arquitetura de Plugins
 
-<section id="plugins" className="section-card">
-  <div className="section-title">
-    <span>Plugins</span>
-    <h2>10.3 Arquitetura de Plugins: Plugin Robot e Plugin Teleoperator</h2>
-  </div>
+<a id="plugins"></a>
+
+## 10.3 Arquitetura de Plugins: Plugin Robot e Plugin Teleoperator
 
 Primeiro princípio de design do LeRobot: o framework não conhece nenhum hardware específico; ele apenas define interfaces. O hardware se conecta como plugins.
 
@@ -111,15 +93,9 @@ Distinção em uma frase: **o Robot cuida do "fazer", o Teleoperator cuida do "l
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-10/ch10-03.png" alt="Arquitetura de plugins" />
 </div>
 
-</section>
+<a id="data-flow"></a>
 
 ## 10.4 Visão Geral do Fluxo de Dados: Câmeras, CAN e o Braço
-
-<section id="data-flow" className="section-card">
-  <div className="section-title">
-    <span>Fluxo de dados</span>
-    <h2>10.4 Visão Geral do Fluxo de Dados: Câmeras, CAN e o Braço</h2>
-  </div>
 
 Em um ciclo de controle, que dados fluem, em qual formato e por qual caminho? Um computador conecta três tipos de periféricos, correspondendo a três caminhos de dados:
 
@@ -127,15 +103,9 @@ Em um ciclo de controle, que dados fluem, em qual formato e por qual caminho? Um
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-10/ch10-04.png" alt="Visão geral do fluxo de dados" />
 </div>
 
-</section>
+<a id="workflows"></a>
 
 ## 10.5 Quatro Fluxos de Trabalho: Quatro Usos do Mesmo Sistema
-
-<section id="workflows" className="section-card">
-  <div className="section-title">
-    <span>Fluxos de trabalho</span>
-    <h2>10.5 Quatro Fluxos de Trabalho: Quatro Usos do Mesmo Sistema</h2>
-  </div>
 
 Entendendo o hardware e o fluxo de dados, quando você olhar para os quatro fluxos de trabalho nos capítulos posteriores deste estágio, verá que eles **usam os mesmos plugins e a mesma configuração; apenas as ferramentas LeRobot chamadas são diferentes**:
 
@@ -150,15 +120,9 @@ Entendendo o hardware e o fluxo de dados, quando você olhar para os quatro flux
 - **Implantação de inferência e coleta de dados são imagens espelhadas estruturais:** durante a coleta, as ações vêm do Líder (humano); durante a inferência, as ações vêm do modelo (checkpoint). Todo o resto (leitura da câmera, feedback de State, comandos CAN, limites de segurança) é idêntico. Esse é o benefício de uma arquitetura de plugins — mudar o tomador de decisão não exige mudar o sistema.
 - **Teleoperação e implantação de inferência:** ambas têm todo o hardware ativo e controlam o braço online; a diferença é "quem toma as decisões" — na teleoperação, o tomador de decisão é o humano; na inferência, é o modelo.
 
-</section>
+<a id="dm-vs-rs"></a>
 
 ## 10.6 Diferenças de Configuração entre DM e RS
-
-<section id="dm-vs-rs" className="section-card">
-  <div className="section-title">
-    <span>Config</span>
-    <h2>10.6 Diferenças de Configuração entre DM e RS</h2>
-  </div>
 
 |  **Item de Comparação**  |                    **B601-DM**                   |                **B601-RS**               |
 | :-------------------: | :----------------------------------------------: | :--------------------------------------: |
@@ -168,11 +132,8 @@ Entendendo o hardware e o fluxo de dados, quando você olhar para os quatro flux
 |     `--robot.port`    | `/dev/ttyACM0` (dependendo da enumeração real) | `can0` (dependendo da enumeração real) |
 | `--robot.can_adapter` |                     `damiao`                     |                `socketcan`               |
 
-
 Uma frase resumindo a relação entre as duas versões: **mesmo esqueleto, dois conjuntos de "coração e nervos".** A estrutura mecânica, a nomeação das juntas e os fluxos de trabalho de software de alto nível são idênticos; todas as diferenças estão nos motores e na cadeia de comunicação CAN — que também é o parâmetro mais comumente configurado de forma incorreta em todos os comandos LeRobot.
 
 Isso significa que todos os comandos subsequentes de teleoperação, coleta de dados, treinamento e avaliação são idênticos para ambos os braços — você só precisa substituir o nome do braço correspondente.
-
-</section>
 
 </div>

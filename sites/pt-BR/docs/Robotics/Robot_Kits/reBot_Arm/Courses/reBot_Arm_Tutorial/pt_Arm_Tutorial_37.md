@@ -30,19 +30,15 @@ import 'katex/dist/katex.min.css';
 
 #
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 8 · Capítulo 37 · Teoria &amp; Prática</span>
-    <h2>37. Cinemática e Controle de Trajetória no MuJoCo</h2>
-    <p>
-      Capítulo 37 do Curso para Iniciantes em IA Física da Seeed — cinemática e controle de trajetória no MuJoCo: espaço de juntas versus espaço cartesiano, leitura da pose do efetuador final, cinemática direta e inversa com o algoritmo DLS, posição e orientação alvo, interpolação de juntas, trajetórias lineares e de mínimo tranco, frequência de controle, limites de junta e quatro demos executáveis.
-    </p>
+    <span className="eyebrow">Estágio 8 · Capítulo 37</span>
+    <h1>Cinemática e controle de trajetória no MuJoCo</h1>
+    <p>Leia a pose do efetuador final no MuJoCo e pratique cinemática direta e inversa, interpolação de trajetória e limites das juntas.</p>
     <div className="hero-actions">
       <a href="#overview">Visão geral do capítulo</a>
-      <a href="#kinematics">Cinemática direta e inversa</a>
-      <a href="#trajectory">Trajetórias</a>
       <a href="#demos">As quatro demos</a>
     </div>
   </div>
@@ -359,7 +355,9 @@ Se o `duration` especificado for menor que o tempo mínimo, o braço se move na 
 
 <a id="demos"></a>
 
-## 37.11 Demo 1: Cinemática Direta
+## Demos práticas
+
+### 37.11 Demo 1: Cinemática Direta
 
 Objetivo: inserir um conjunto de ângulos de junta, calcular e exibir a pose do efetuador final (TCP). Este Demo não precisa iniciar o ROS2 —
 
@@ -409,7 +407,7 @@ TCP rotation matrix:
 
 O Demo 1 é puramente computacional: carregar o modelo MJCF -> definir ângulos de junta -> calcular a cinemática direta com `mj_forward` -> imprimir a pose do TCP. Todo o processo acontece em memória: sem viewer, sem tópicos ROS2, sem driver falso, portanto o braço não se move. Apenas chamadas Python do MuJoCo. Ele verifica se o mapeamento de ângulo de junta para pose final está correto — se você medir manualmente a posição final do braço na pose zero, ela deve coincidir com o resultado de FK.
 
-## 37.12 Demo 2: Cinemática Inversa
+### 37.12 Demo 2: Cinemática Inversa
 
 **Objetivo**: dado uma posição alvo, resolver os ângulos de junta e mover o braço até lá. Use a interface de Service do ROS2 `/rebotarm/move_to_pose_ik`:
 
@@ -440,7 +438,7 @@ Observação: move_to_pose_ik apenas retorna a solução de juntas; ele não exe
 
 error indica a distância (em mm) entre a posição final resolvida pelo IK e o alvo. O script de launch define ik_tolerance como 0,020 (20 mm); um erro dentro de 20 mm é considerado sucesso.
 
-## 37.13 Demo 3: Controle de Trajetória
+### 37.13 Demo 3: Controle de Trajetória
 
 **Objetivo**: mover o efetuador final até o ponto alvo do objeto e observar o efeito de transição suave.
 
@@ -472,7 +470,7 @@ eased = 10 * ratio**3 - 15 * ratio**4 + 6 * ratio**5
 
 Execute cada uma e observe o movimento do efetuador final: a interpolação linear tem trepidações óbvias nas trocas de waypoints, smoothstep inicia e para suavemente, e Jerk Mínimo é extremamente suave em todo o percurso.
 
-## 37.14 Demo 4: Uma Ação Simples de Grasping
+### 37.14 Demo 4: Uma Ação Simples de Grasping
 
 **Objetivo**: colocar um bloco na cena e completar o fluxo de pick-and-place.
 

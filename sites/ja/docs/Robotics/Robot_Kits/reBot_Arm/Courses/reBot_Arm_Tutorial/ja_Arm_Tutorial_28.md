@@ -28,20 +28,16 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 6 · 第28章 · 理論</span>
-    <h2>28. 物体検出とハンドアイキャリブレーション</h2>
-    <p>
-      Seeed Physical AI Beginner's Course 第28章 — 物体検出とハンドアイキャリブレーション：ビジョンタスクの分類、YOLO とオープンボキャブラリ検出、回転バウンディングボックス、NMS と mAP、solvePnP を用いた ArUco マーカー、AX = XB ハンドアイキャリブレーション、そして GraspNet による 6-DoF 把持姿勢推定。
-    </p>
+    <span className="eyebrow">ステージ 6 · 第28章</span>
+    <h1>物体検出とハンドアイキャリブレーション</h1>
+    <p>物体検出、ArUco 姿勢推定、ハンドアイキャリブレーションを組み合わせ、使える把持姿勢を推定します。</p>
     <div className="hero-actions">
       <a href="#overview">章の概要</a>
-      <a href="#detection">検出アルゴリズム</a>
       <a href="#hand-eye">ハンドアイキャリブレーション</a>
-      <a href="#grasp">6-DoF 把持</a>
     </div>
   </div>
 </section>
@@ -98,8 +94,6 @@ import 'katex/dist/katex.min.css';
 | **回転バウンディングボックス (OBB)** | 回転角を持つバウンディングボックス | 画像全体 | `(cx, cy, w, h, theta)` | YOLOv8-OBB, Oriented R-CNN |
 
 覚えておくべき点が 3 つあります。分類は「何があるか」には答えられますが「どこにあるか」には答えられないこと。セグメンテーションには 3 つの種類があり、セマンティック（同じクラスは 1 つのラベルを共有）、インスタンス（同じクラスでも異なる物体は別ラベル）、パノプティック（セマンティック + インスタンス）であること。そして OBB は、水平ボックスが背景まで巻き込んでしまうのに対し、回転した物体にぴったり沿う形で囲むという点です。
-
-<a id="detection"></a>
 
 ## 28.3 検出アルゴリズムの深掘り
 
@@ -163,7 +157,6 @@ OBB の短辺方向は、そのままグリッパの開閉方向を与えてく�
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-05.png" alt="OBB の 5 つのパラメータと角度の周期性" />
 </div>
 
-
 ### 後処理：NMS
 
 <div className="image-frame">
@@ -220,7 +213,6 @@ NMS は検出後の標準的な後処理ステップです。YOLO が画像を�
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-10.png" alt="検出ボックスと把持点の関係" />
 </div>
 
-
 ## 28.4 ArUco とカメラキャリブレーション
 
 ### 完全な導出：ピクセルから 3D 座標へ
@@ -228,7 +220,6 @@ NMS は検出後の標準的な後処理ステップです。YOLO が画像を�
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-11.png" alt="ピンホールカメラモデル：ピクセルから 3D へ" />
 </div>
-
 
 #### 相似三角形による導出
 
@@ -310,8 +301,6 @@ NMS は検出後の標準的な後処理ステップです。YOLO が画像を�
 #### solvePnP の物理的意味
 
 - 3D ワールド座標（実空間における「マーカーのコーナーがどこにあるか」を 3 つの数 (X, Y, Z) で表す固定 3D 座標系、単位は cm/m）、対応する 2D 画素座標（画像上で「そのコーナーがどこに写ったか」を 2 つの数 (u, v) で表す 2D 画像座標系）、およびカメラ内部パラメータ K が与えられると、solvePnP はカメラの回転 R と並進 t を逆算します。内部的には最小二乗最適化を用いて射影誤差を最小化し、その出力はカメラに対するマーカーの姿勢となります。
-
-<a id="hand-eye"></a>
 
 ## 28.5 深掘り：ハンドアイキャリブレーション
 
@@ -655,8 +644,6 @@ calibration error -> pixel error -> grasp deviation
 
 - **再投影誤差**：1 ピクセル未満（直接的な検証）
 - **実際の把持成功率**：ワークスペース内の既知位置に物体を配置し、ロボットが安定して把持できるかを確認する（統合的な検証）
-
-<a id="grasp"></a>
 
 ## 28.6 6-DoF 把持姿勢推定
 

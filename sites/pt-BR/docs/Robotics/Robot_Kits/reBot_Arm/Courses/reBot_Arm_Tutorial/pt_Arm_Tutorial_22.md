@@ -25,22 +25,16 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 4 · Capítulo 22 · Teoria &amp; Prática</span>
-    <h2>22. Inferência GR00T e Implantação em Robô Real</h2>
-    <p>
-      Capítulo 22 do Curso para Iniciantes em IA Física da Seeed — o loop ponta a ponta,
-      o desacoplamento entre inferência e controle, máquina única vs distribuída, entradas de câmera/estado/linguagem,
-      saída em blocos de ações, latência, buffer de ações e RTC, limites de segurança, avaliação e o
-      projeto de estágio.
-    </p>
+    <span className="eyebrow">Estágio 4 · Capítulo 22</span>
+    <h1>Inferência GR00T e implantação no robô real</h1>
+    <p>Conecte a inferência GR00T ao controle do braço e verifique entradas, saídas de ação, latência e limites de segurança antes de avaliar a tarefa.</p>
     <div className="hero-actions">
-      <a href="#loop">Loop ponta a ponta</a>
+      <a href="#overview">Visão geral do capítulo</a>
       <a href="#safety">Segurança</a>
-      <a href="#project">Projeto de estágio</a>
     </div>
   </div>
 </section>
@@ -63,21 +57,16 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-<section className="section-card">
-  <p>O Capítulo 21 abordou o fine-tuning e os comandos básicos de robô real; este capítulo aprofunda em <strong>implantação de inferência</strong>: como o lado de inferência e o lado de controle são desacoplados, como escolher entre máquina única e distribuída, como alinhar entradas/saídas, além de latência, buffer assíncrono, limites de segurança e avaliação de tarefas. Por fim, o projeto de estágio “colocar o tubo de ensaio no suporte esquerdo” percorre todo o pipeline.</p>
+<p>O Capítulo 21 abordou o fine-tuning e os comandos básicos de robô real; este capítulo aprofunda em <strong>implantação de inferência</strong>: como o lado de inferência e o lado de controle são desacoplados, como escolher entre máquina única e distribuída, como alinhar entradas/saídas, além de latência, buffer assíncrono, limites de segurança e avaliação de tarefas. Por fim, o projeto de estágio “colocar o tubo de ensaio no suporte esquerdo” percorre todo o pipeline.</p>
 
   <div className="image-frame">
     <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-01.png" alt="Inferência GR00T e implantação em robô real" />
   </div>
-</section>
+
+<a id="overview"></a>
+<a id="loop"></a>
 
 ## 22.1 Como é o Loop Ponta a Ponta?
-
-<section id="loop" className="section-card">
-  <div className="section-title">
-    <span>Loop ponta a ponta</span>
-    <h2>22.1 Como é o Loop Ponta a Ponta?</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-02.png" alt="Loop ponta a ponta" />
@@ -117,15 +106,9 @@ User language instruction L (e.g. place the test tube into the left rack)
 | Linguagem | Padrão de frase de `--task` próximo às anotações de treinamento |
 | Ação | `n_action_steps` ≤ `chunk_size` de treinamento (N1.7 comumente 40) |
 
-</section>
+<a id="decoupling"></a>
 
 ## 22.2 Desacoplando o Lado de Inferência e o Lado de Controle
-
-<section id="decoupling" className="section-card">
-  <div className="section-title">
-    <span>Desacoplamento</span>
-    <h2>22.2 Desacoplando o Lado de Inferência e o Lado de Controle</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-03.png" alt="Desacoplando o lado de inferência e o lado de controle" />
@@ -152,15 +135,9 @@ Forma correspondente: por padrão a policy `groot` em processo; uso avançado po
 
 **Princípio de desacoplamento:** o lado de controle não conhece a estrutura interna do modelo; o lado de inferência não opera motores diretamente. O contrato de interface é apenas “observação entra, bloco de ações sai”.
 
-</section>
+<a id="deployment"></a>
 
 ## 22.3 Implantação em Máquina Única vs. Distribuída
-
-<section id="deployment" className="section-card">
-  <div className="section-title">
-    <span>Implantação</span>
-    <h2>22.3 Implantação em Máquina Única vs. Distribuída</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-04.png" alt="Implantação em máquina única vs distribuída" />
@@ -199,15 +176,9 @@ Cenários adequados: GPU de laboratório separada do braço em produção, múlt
 
 **Conselho de escolha:** primeiro faça o projeto de estágio rodar em uma única máquina; após confirmar a taxa de sucesso, divida para distribuída.
 
-</section>
+<a id="inputs"></a>
 
 ## 22.4 Entradas de Câmera, Estado e Linguagem
-
-<section id="inputs" className="section-card">
-  <div className="section-title">
-    <span>Entradas</span>
-    <h2>22.4 Entradas de Câmera, Estado e Linguagem</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-05.png" alt="Entradas de câmera, estado e linguagem" />
@@ -242,15 +213,9 @@ Requisitos:
 - Referência de objeto clara (“suporte esquerdo” deve ser visualmente distinguível).
 - Não mude de repente para uma instrução composta complexa nunca vista no treinamento.
 
-</section>
+<a id="action-chunk"></a>
 
 ## 22.5 Saída em Bloco de Ações
-
-<section id="action-chunk" className="section-card">
-  <div className="section-title">
-    <span>Saída</span>
-    <h2>22.5 Saída em Bloco de Ações</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-06.png" alt="Saída em bloco de ações" />
@@ -274,15 +239,9 @@ Estratégia de execução do lado de controle:
 
 Se ações relativas estiverem habilitadas (`use_relative_actions`), o lado de controle deve restaurá-las para comandos absolutos de junta usando as mesmas regras do treinamento; o gripper geralmente é excluído de relativo.
 
-</section>
+<a id="latency"></a>
 
 ## 22.6 Latência de Rede e de Inferência
-
-<section id="latency" className="section-card">
-  <div className="section-title">
-    <span>Latência</span>
-    <h2>22.6 Latência de Rede e de Inferência</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-07.png" alt="Latência de rede e de inferência" />
@@ -307,15 +266,9 @@ Regras práticas:
 - **Distribuído:** se o RTT for instável, primeiro desative o RTC para depuração síncrona, depois ative o assíncrono gradualmente.
 - Não resolva latência "aumentando `chunk_size`" — a janela é fixa pelo treinamento.
 
-</section>
+<a id="buffering"></a>
 
 ## 22.7 Bufferização de Ações e Inferência Assíncrona
-
-<section id="buffering" className="section-card">
-  <div className="section-title">
-    <span>Bufferização</span>
-    <h2>22.7 Bufferização de Ações e Inferência Assíncrona</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-08.png" alt="Bufferização de ações e inferência assíncrona" />
@@ -346,15 +299,9 @@ lerobot-rollout \
 
 Se aparecer jitter/soluços, primeiro defina `--inference.rtc.enabled=false`, confirme que o caminho síncrono está saudável e então ative o RTC.
 
-</section>
+<a id="safety"></a>
 
 ## 22.8 Limites de Segurança em Robôs Reais
-
-<section id="safety" className="section-card">
-  <div className="section-title">
-    <span>Segurança</span>
-    <h2>22.8 Limites de Segurança em Robôs Reais</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-09.png" alt="Limites de segurança em robôs reais" />
@@ -375,15 +322,9 @@ Checklist de depuração:
 2. No rollout da política, primeiro use um `--duration` curto para confirmar que não há fuga descontrolada.
 3. Em movimento anormal, acione o E-stop imediatamente, registre o `task` atual, quadros da câmera e estado, depois revise os dados e a modalidade.
 
-</section>
+<a id="evaluation"></a>
 
 ## 22.9 Avaliação de Tarefas VLA
-
-<section id="evaluation" className="section-card">
-  <div className="section-title">
-    <span>Avaliação</span>
-    <h2>22.9 Avaliação de Tarefas VLA</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-10.png" alt="Avaliação de tarefas VLA" />
@@ -413,15 +354,9 @@ Checklist de depuração:
 4. `embodiment_tag`, chave de ação relativa.
 5. Cobertura de dados insuficiente -> volte ao Capítulo 20 para coletar mais.
 
-</section>
+<a id="project"></a>
 
 ## 22.10 Projeto de Etapa: Colocar o Tubo de Ensaio no Suporte Esquerdo
-
-<section id="project" className="section-card">
-  <div className="section-title">
-    <span>Projeto de etapa</span>
-    <h2>22.10 Projeto de Etapa: Colocar o Tubo de Ensaio no Suporte Esquerdo</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-11.png" alt="Projeto de etapa" />
@@ -487,15 +422,9 @@ lerobot-rollout \
 - [ ] E-stop e limites suaves funcionam; o movimento pode ser interrompido manualmente em comportamento anormal.
 - [ ] Registrar a taxa de sucesso e decidir se o próximo passo é mais dados ou ajuste de `n_action_steps` / RTC.
 
-</section>
+<a id="summary"></a>
 
 ## 22.11 Resumo do Capítulo
-
-<section id="summary" className="section-card">
-  <div className="section-title">
-    <span>Resumo</span>
-    <h2>22.11 Resumo do Capítulo</h2>
-  </div>
 
 - **Desacoplamento:** o lado de controle lida com captura e execução, o lado de inferência lida com o forward pass do VLA; a interface é observação -> Action Chunk.
 - **Implantação:** comece em máquina única, depois vá para distribuído conforme necessário; distribuído exige atenção extra à latência de rede.
@@ -505,7 +434,5 @@ lerobot-rollout \
 - **Avaliação:** taxa de sucesso + atribuição de falhas; o projeto de etapa valida o loop fechado "linguagem -> ação em robô real".
 
 Você agora completou todo o caminho desde teoria de VLA, dados, fine-tuning, até **implantação em robô real GR00T**. Para iterações futuras, priorize coletar dados para cenários de falha em vez de aumentar cegamente os passos de treinamento.
-
-</section>
 
 </div>

@@ -29,19 +29,15 @@ import 'katex/dist/katex.min.css';
 
 #
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 8 · Capítulo 36 · Prática</span>
-    <h2>36. Executando o reBot Arm no MuJoCo</h2>
-    <p>
-      Capítulo 36 do Curso para Iniciantes em IA Física da Seeed — executando o reBot Arm no MuJoCo: instalando o ambiente de desenvolvimento MuJoCo, lendo a estrutura do modelo MJCF, importando o modelo do reBot Arm por meio dos pacotes ROS2, iniciando a simulação completa e acionando as juntas a partir da interface gráfica de controle deslizante do ROS2.
-    </p>
+    <span className="eyebrow">Estágio 8 · Capítulo 36</span>
+    <h1>Executar o reBot Arm no MuJoCo</h1>
+    <p>Instale o MuJoCo, leia o modelo MJCF e importe e controle o reBot Arm na simulação.</p>
     <div className="hero-actions">
       <a href="#overview">Visão geral do capítulo</a>
-      <a href="#install">Instalar o MuJoCo</a>
-      <a href="#mjcf">O modelo MJCF</a>
       <a href="#import">Importar o braço</a>
     </div>
   </div>

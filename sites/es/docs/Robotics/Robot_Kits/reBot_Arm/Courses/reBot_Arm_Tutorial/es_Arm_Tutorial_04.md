@@ -28,51 +28,35 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_4
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 2 · Capítulo 4 · Teoría</span>
-    <h2>4. Fundamentos de los brazos robóticos y los actuadores articulares</h2>
-    <p>
-      Capítulo 4 del Curso de Introducción a la IA Física de Seeed: fundamentos de los brazos robóticos
-      y de los actuadores articulares, incluidos rangos de seguridad, estructura, reductores, codificadores y modos de control de motores DM/RS.
-      control modes.
-    </p>
+    <span className="eyebrow">Etapa 2 · Capítulo 4</span>
+    <h1>Fundamentos de brazos robóticos y actuadores articulares</h1>
+    <p>Aprenda cómo los límites del espacio de trabajo, los actuadores articulares y los modos de control del motor afectan la operación segura.</p>
     <div className="hero-actions">
-      <a href="#rango-de-seguridad">Safety range</a>
-      <a href="#dm-control-modes">Control modes</a>
+      <a href="#hardware-needed-for-this-stage">Hardware de esta etapa</a>
+      <a href="#dm-control-modes">Modos de control</a>
     </div>
   </div>
 </section>
 
-### Hardware necesario para esta etapa
+<a id="overview"></a>
 
-Qué preparar para esta etapa. La lista completa para cada etapa está en el [Capítulo 3](/es/robotics/rebot_physical_ai_course_chapter_3/).
+<section className="section-card">
 
-**Unidad de control principal**
+## Hardware de esta etapa {#hardware-needed-for-this-stage}
 
-| Elemento | Comprar | Cant. |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
+Prepare un ordenador host y un reBot Arm B601. Elija la versión DM o la RS.
 
-También se requiere un ordenador de sobremesa o portátil: Ubuntu 22.04, GTX 4080 o superior con 12GB+ de VRAM, 16GB+ de RAM.
+[Consultar los requisitos del host en el capítulo 3](/es/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [Ver la lista de hardware y los enlaces de compra de la etapa 2](/es/robotics/rebot_physical_ai_course_chapter_3/#stage-2)
 
-**Para esta etapa**
+</section>
 
-| Elemento | Comprar | Cant. |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-
+<a id="safety-range"></a>
 
 ## 4.1 Rango de seguridad y espacio de trabajo del brazo robótico
-
-<section id="rango-de-seguridad" className="section-card">
-  <div className="section-title">
-    <span>Seguridad</span>
-    <h2>4.1 Rango de seguridad y espacio de trabajo del brazo robótico</h2>
-  </div>
 
 Comprender los parámetros de la siguiente tabla es la base para utilizar un brazo robótico de forma segura:
 
@@ -107,15 +91,9 @@ Los límites mecánicos son fronteras físicas rígidas determinadas por la prop
 Aunque todas las articulaciones del brazo robótico tienen límites mecánicos, aún debes prestar atención al rango de movimiento de las diferentes articulaciones para evitar que los motores de las articulaciones se bloqueen durante períodos prolongados por exceder el rango de movimiento.
 :::
 
-</section>
+<a id="structure"></a>
 
 ## 4.2 Introducción a la estructura básica de un brazo robótico
-
-<section id="structure" className="section-card">
-  <div className="section-title">
-    <span>Estructura</span>
-    <h2>4.2 Introducción a la estructura básica de un brazo robótico</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-03.jpg" alt="Estructura básica de un brazo robótico" />
@@ -131,15 +109,9 @@ Aunque todas las articulaciones del brazo robótico tienen límites mecánicos, 
 | Muñeca | La parte que contiene los motores 4, 5 y 6, situada entre la pinza final y el antebrazo | Gira alrededor del eje central de la muñeca (eje X) | Permite que el extremo de la muñeca gire alrededor de su propio eje central |
 | Pinza | La parte que contiene el motor 7, montada en la muñeca | Apertura/cierre traslacional | Permite que el brazo robótico agarre objetos |
 
-</section>
+<a id="joint-actuator"></a>
 
 ## 4.3 Actuador articular
-
-<section id="joint-actuator" className="section-card">
-  <div className="section-title">
-    <span>Actuador</span>
-    <h2>4.3 Actuador articular</h2>
-  </div>
 
 Un actuador articular consta de **controlador → motor → reductor → cojinete/brida de salida → eslabón del robot**, mientras que al mismo tiempo **codificador/sensor de par → controlador → controlador de potencia** forma un control en lazo cerrado.
 
@@ -147,15 +119,9 @@ Un actuador articular consta de **controlador → motor → reductor → cojinet
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-04.jpg" alt="Actuador articular" />
 </div>
 
-</section>
+<a id="reducer"></a>
 
 ## 4.4 Reductor
-
-<section id="reducer" className="section-card">
-  <div className="section-title">
-    <span>Reductor</span>
-    <h2>4.4 Reductor</h2>
-  </div>
 
 El par original que entrega un motor suele ser muy pequeño, pero mediante engranajes con una relación de reducción `i`, el par de salida se amplifica en un factor de `i`.
 
@@ -309,7 +275,6 @@ Las dos soluciones pueden entenderse como dos filosofías de diseño completamen
 |    **Ventajas típicas**    |  Alta capacidad de par y carga útil  |         Respuesta dinámica, backdrivability y control de fuerza         |
 |       **Elevación térmica**       |               Más lenta               |                                Más rápida                                |
 
-
 La alta transparencia de fuerza, la fuerte backdrivability y la baja impedancia mecánica aportadas por la baja relación de reducción de QDD son sus ventajas centrales frente a las soluciones de transmisión de alta relación de reducción; al mismo tiempo, una baja relación de reducción también significa que el motor necesita soportar un mayor par, por lo que impone mayores exigencias sobre la densidad de par del motor y la gestión térmica.
 
 :::tip Summary
@@ -325,15 +290,9 @@ No existe en sentido absoluto un "cuál es más avanzado" entre las dos. Para un
 Y para brazos robóticos orientados a la interacción hombre-robot, el aprendizaje por imitación y el aprendizaje por refuerzo, la baja impedancia mecánica y la alta backdrivability de QDD son particularmente atractivas, porque las características dinámicas del brazo robótico están más cerca del estado de "el motor impulsa directamente la carga", lo que es propicio para el movimiento de alta dinámica y el control de interacción de fuerza.
 :::
 
-</section>
+<a id="encoder"></a>
 
 ## 4.5 Codificador
-
-<section id="encoder" className="section-card">
-  <div className="section-title">
-    <span>Codificador</span>
-    <h2>4.5 Codificador</h2>
-  </div>
 
 Un codificador se utiliza para medir el ángulo de rotación. Los tipos comunes incluyen codificadores incrementales, codificadores absolutos multiturno y codificadores absolutos de una vuelta. Tanto los motores Damiao (DM) como los motores Lingzu (RS) contienen 2 codificadores magnéticos absolutos de una vuelta. La resolución del codificador es de 14 bits para ambos.
 
@@ -366,15 +325,9 @@ Si el volante gira 10 vueltas pero las ruedas solo giran 9,8 vueltas, el sistema
 
 El motor no pierde la posición después de apagarse porque el codificador absoluto guarda la posición actual. Al volver a encender, lee los ángulos en el lado del motor y en el lado de salida, y luego recupera la posición mediante la verificación de la relación de reducción.
 
-</section>
+<a id="interfaces"></a>
 
 ## 4.6 Interfaz y cableado del motor
-
-<section id="interfaces" className="section-card">
-  <div className="section-title">
-    <span>Interfaces</span>
-    <h2>4.6 Interfaz y cableado del motor</h2>
-  </div>
 
 ### Interfaz y cableado del motor DM
 
@@ -389,15 +342,9 @@ El motor no pierde la posición después de apagarse porque el codificador absol
 | :--- | :--- | :--- |
 | XT30 (2+2) | ![XT30 2+2](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-09.png) | 1. Conecta la fuente de alimentación a través del cable de alimentación con conector XT30(2+2)-F, con un voltaje nominal de 24 V, para alimentar el motor. <br/>2. Conecta dispositivos de control externos a través del terminal de comunicación CAN, que puede recibir comandos de control CAN y devolver información sobre el estado del motor. <br/>3. El motor contiene dos interfaces de alimentación; cualquiera de las interfaces (incluido el terminal de comunicación CAN) puede utilizarse de forma independiente, o se pueden conectar varios motores en serie para un cableado conveniente. |
 
-</section>
+<a id="dm-control-modes"></a>
 
 ## 4.7 Modos de control del motor DM
-
-<section id="dm-control-modes" className="section-card">
-  <div className="section-title">
-    <span>Modos de control DM</span>
-    <h2>4.7 Modos de control del motor DM</h2>
-  </div>
 
 El controlador electrónico de velocidad convierte los datos CAN recibidos en variables de control para el cálculo, obteniendo un valor de par como referencia de corriente para el lazo de corriente. El lazo de corriente finalmente alcanza la corriente de par indicada según su ley de ajuste.
 
@@ -500,15 +447,9 @@ El par de salida final del motor está determinado principalmente en conjunto po
 - **kp_vel**: Determina directamente el par de aceleración dinámica.
 - **ki_vel**: Determina la capacidad de rechazo de perturbaciones de carga durante el tramo de velocidad constante.
 
-</section>
+<a id="rs-control-modes"></a>
 
 ## 4.8 Diferentes modos de los motores RS
-
-<section id="rs-control-modes" className="section-card">
-  <div className="section-title">
-    <span>Modos de control RS</span>
-    <h2>4.8 Diferentes modos de los motores RS</h2>
-  </div>
 
 ### Modo de control de movimiento
 
@@ -622,15 +563,9 @@ El par de salida final del motor está determinado principalmente en conjunto po
 - **ki_vel**: Determina la capacidad de anti-perturbación de carga durante el segmento de velocidad constante.
 - **Protección de par**: Limita el par de salida deseado.
 
-</section>
+<a id="emergency-stop"></a>
 
 ## 4.9 Principios de parada de emergencia y apagado anómalo
-
-<section id="emergency-stop" className="section-card">
-  <div className="section-title">
-    <span>Seguridad</span>
-    <h2>4.9 Principios de parada de emergencia y apagado anómalo</h2>
-  </div>
 
 :::danger Reglas de parada de emergencia
 1. **Ante sacudidas anómalas se debe cortar la alimentación inmediatamente.** Las sacudidas de alta frecuencia significan que el motor está entregando pares de avance y retroceso de alta frecuencia, y si no se corta la alimentación de inmediato, puede provocar daños en el motor.
@@ -639,7 +574,5 @@ El par de salida final del motor está determinado principalmente en conjunto po
 
 3. **En situaciones anómalas como la caída repentina del brazo robótico se debe cortar la alimentación inmediatamente** para evitar otras situaciones inesperadas.
 :::
-
-</section>
 
 </div>

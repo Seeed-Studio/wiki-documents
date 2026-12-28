@@ -30,19 +30,15 @@ import 'katex/dist/katex.min.css';
 
 #
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 8 · 第37章 · 理論と実践</span>
-    <h2>37. MuJoCo における運動学と軌道制御</h2>
-    <p>
-      Seeed Physical AI Beginner's Course 第37章 — MuJoCo における運動学と軌道制御：関節空間とデカルト空間、エンドエフェクタ姿勢の読み取り、DLS アルゴリズムによる順運動学と逆運動学、目標位置と目標姿勢、関節補間、線形および最小ジャーク軌道、制御周波数、関節リミット、そして 4 つの実行可能デモ。
-    </p>
+    <span className="eyebrow">ステージ 8 · 第37章</span>
+    <h1>MuJoCo における運動学と軌道制御</h1>
+    <p>MuJoCo でエンドエフェクタ姿勢を読み取り、順運動学、逆運動学、軌道補間、関節制限を練習します。</p>
     <div className="hero-actions">
       <a href="#overview">章の概要</a>
-      <a href="#kinematics">順運動学と逆運動学</a>
-      <a href="#trajectory">軌道</a>
       <a href="#demos">4 つのデモ</a>
     </div>
   </div>
@@ -359,7 +355,9 @@ Minimum time = max(|q1[i] - q0[i]| / max_joint_speed)   for each joint i
 
 <a id="demos"></a>
 
-## 37.11 デモ1：順運動学
+## 実践デモ
+
+### 37.11 デモ1：順運動学
 
 目的：一組の関節角度を入力し、エンドエフェクタ（TCP）の姿勢を計算して表示します。このデモでは ROS2 を起動する必要はありません—
 
@@ -409,7 +407,7 @@ TCP rotation matrix:
 
 デモ1は純粋な計算です：MJCF モデルを読み込む -> 関節角度を設定する -> `mj_forward` で順運動学を計算する -> TCP 姿勢を出力する。全プロセスはメモリ内で完結し、ビューアも ROS2 トピックも疑似ドライバもなく、アームは動きません。純粋な MuJoCo Python 呼び出しです。関節角度からエンド姿勢へのマッピングが正しいかどうかを検証するもので、ゼロ姿勢でアームのエンド位置を手動で測定すると、FK の結果と一致するはずです。
 
-## 37.12 デモ2：逆運動学
+### 37.12 デモ2：逆運動学
 
 **目的**：目標位置が与えられたときに関節角度を解き、アームをそこへ動かします。ROS2 Service インターフェース `/rebotarm/move_to_pose_ik` を使用します：
 
@@ -440,7 +438,7 @@ Joint solution: [-0.3425787656649655, -1.5209255751808715, -0.707446304651899, -
 
 error は、IK で求めたエンド位置と目標との距離（mm 単位）を示します。起動スクリプトでは ik_tolerance を 0.020（20 mm）に設定しており、20 mm 以内の誤差であれば成功と判定されます。
 
-## 37.13 デモ3：軌道制御
+### 37.13 デモ3：軌道制御
 
 **目的**：エンドエフェクタを物体の目標点まで動かし、滑らかな遷移効果を観察します。
 
@@ -472,7 +470,7 @@ eased = 10 * ratio**3 - 15 * ratio**4 + 6 * ratio**5
 
 それぞれを実行し、エンドエフェクタの動きを観察してください：線形補間ではウェイポイント切り替え時に明らかなぎくしゃく感があり、smoothstep は開始と停止が滑らかで、Minimum Jerk は全区間を通してシルクのように滑らかです。
 
-## 37.14 デモ4：簡単な把持動作
+### 37.14 デモ4：簡単な把持動作
 
 **目的**：シーンにブロックを配置し、ピック・アンド・プレースの一連の流れを完了させます。
 

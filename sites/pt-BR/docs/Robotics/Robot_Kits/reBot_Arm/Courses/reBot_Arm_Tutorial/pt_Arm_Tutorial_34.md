@@ -30,20 +30,16 @@ import 'katex/dist/katex.min.css';
 
 #
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 7 · Capítulo 34 · Teoria &amp; Prática</span>
-    <h2>34. Planejamento de Movimento com MoveIt2</h2>
-    <p>
-      Capítulo 34 do Curso para Iniciantes em IA Física da Seeed — Planejamento de movimento com MoveIt 2 no reBot Arm: a arquitetura do move_group, grupos de planejamento no SRDF, limites de juntas, o modelo de colisão e a matriz de autocolisão, a cena de planejamento, caminhos cartesianos, planejamento com obstáculos, execução de trajetórias e os demos draw_square / pick_place.
-    </p>
+    <span className="eyebrow">Estágio 7 · Capítulo 34</span>
+    <h1>Planejamento de movimento com MoveIt 2</h1>
+    <p>Use grupos de planejamento, modelos de colisão e cenas de planejamento do MoveIt 2 para planejar e executar trajetórias do braço.</p>
     <div className="hero-actions">
       <a href="#overview">Visão geral do capítulo</a>
-      <a href="#srdf">SRDF e grupos de planejamento</a>
-      <a href="#planning">Cena de planejamento e caminhos</a>
-      <a href="#demos">Executando os demos</a>
+      <a href="#demos">Executar as demos</a>
     </div>
   </div>
 </section>

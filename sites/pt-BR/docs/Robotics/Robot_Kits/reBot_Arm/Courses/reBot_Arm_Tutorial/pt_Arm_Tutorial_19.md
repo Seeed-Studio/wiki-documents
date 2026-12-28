@@ -24,41 +24,30 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 4 · Capítulo 19 · Teoria</span>
-    <h2>19. Corporificação de Robôs e Arquitetura do Sistema GR00T</h2>
-    <p>
-      Capítulo 19 do Curso para Iniciantes em IA Física da Seeed — o que é uma corporificação,
-      definições de juntas/estado/ação, modalidades de câmera e linguagem, as janelas de observação e ação,
-      ajuste fino do modelo base, a pilha LeRobot e a posição do reBot Arm
-      no GR00T.
-    </p>
+    <span className="eyebrow">Estágio 4 · Capítulo 19</span>
+    <h1>Embodiment robótico e arquitetura do sistema GR00T</h1>
+    <p>Veja como o embodiment do robô, as modalidades de entrada e as interfaces de controle conectam o LeRobot e o Isaac GR00T.</p>
     <div className="hero-actions">
-      <a href="#embodiment">Corporificação</a>
+      <a href="#overview">Visão geral do capítulo</a>
       <a href="#architecture">Arquitetura</a>
-      <a href="#rebot-position">reBot no GR00T</a>
     </div>
   </div>
 </section>
 
-<section className="section-card">
-  <p>GR00T é um modelo base <strong>multi‑corpos</strong>: ele é pré-treinado em múltiplos conjuntos de dados de robôs e distingue diferentes hardwares por meio de <strong>Embodiment Tags</strong> e <strong>configuração de modalidades</strong>. Este capítulo explica onde o reBot Arm se encaixa na pilha LeRobot + GR00T e como os componentes colaboram no momento da inferência.</p>
+<p>GR00T é um modelo base <strong>multi‑corpos</strong>: ele é pré-treinado em múltiplos conjuntos de dados de robôs e distingue diferentes hardwares por meio de <strong>Embodiment Tags</strong> e <strong>configuração de modalidades</strong>. Este capítulo explica onde o reBot Arm se encaixa na pilha LeRobot + GR00T e como os componentes colaboram no momento da inferência.</p>
 
   <div className="image-frame">
     <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-01.png" alt="Visão geral do GR00T" />
   </div>
-</section>
+
+<a id="overview"></a>
+<a id="embodiment"></a>
 
 ## 19.1 O que é a Corporificação de um Robô?
-
-<section id="embodiment" className="section-card">
-  <div className="section-title">
-    <span>Corporificação</span>
-    <h2>19.1 O que é a Corporificação de um Robô?</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-02.png" alt="O que é a corporificação de um robô" />
@@ -89,15 +78,9 @@ Não existe uma tag oficial chamada `libero_sim`. Não aplique tags de pré-trei
 
 Isso informa ao GR00T: os dados atuais vêm de um novo robô não visto durante o treinamento; use a camada de projeção de nova corporificação para o ajuste fino.
 
-</section>
+<a id="joints-state-action"></a>
 
 ## 19.2 Definições de Juntas, Estado e Ação do Robô
-
-<section id="joints-state-action" className="section-card">
-  <div className="section-title">
-    <span>Estado &amp; Ação</span>
-    <h2>19.2 Definições de Juntas, Estado e Ação do Robô</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-03.png" alt="Definições de juntas, estado e ação do robô" />
@@ -136,15 +119,9 @@ action_chunk.shape = (40, 7)   # 40 steps x 7 dimensions
 
 O laço de controle geralmente pega uma linha do bloco e a envia para o motor **a cada passo ou a cada k passos**; o rollout do LeRobot usa `n_action_steps` para controlar quantos passos são executados por inferência.
 
-</section>
+<a id="camera-modality"></a>
 
 ## 19.3 Modalidade de Câmera
-
-<section id="camera-modality" className="section-card">
-  <div className="section-title">
-    <span>Câmera</span>
-    <h2>19.3 Modalidade de Câmera</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-04.png" alt="Modalidade de câmera" />
@@ -168,15 +145,9 @@ Em conjuntos de dados LeRobot, os vídeos são armazenados como `observation.ima
 3. Durante o ajuste fino, ative `dataset.image_transforms` (variação de brilho, contraste) para melhorar a robustez.
 4. Encontre o índice local da câmera com `lerobot-find-cameras opencv`.
 
-</section>
+<a id="language-modality"></a>
 
 ## 19.4 Modalidade de Linguagem
-
-<section id="language-modality" className="section-card">
-  <div className="section-title">
-    <span>Linguagem</span>
-    <h2>19.4 Modalidade de Linguagem</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-05.png" alt="Modalidade de linguagem" />
@@ -213,15 +184,9 @@ Ao executar `lerobot-rollout`, passe via `--task`:
 
 Essa string é codificada e alimentada no modelo junto com a imagem e o estado atuais. **Use um estilo de linguagem e padrão de frase semelhantes aos dos dados de treinamento.**
 
-</section>
+<a id="windows"></a>
 
 ## 19.5 Janela de Observação e Janela de Ação
-
-<section id="windows" className="section-card">
-  <div className="section-title">
-    <span>Janelas</span>
-    <h2>19.5 Janela de Observação e Janela de Ação</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-06.png" alt="Janela de observação e janela de ação" />
@@ -247,21 +212,15 @@ Action prediction window:    [A_t, A_{t+1}, ... A_{t+H-1}]
 
 **RTC (Real-Time Chunking):** quando o tempo de inferência se aproxima do período de controle, o LeRobot oferece suporte à política RTC, que calcula de forma assíncrona o próximo bloco enquanto executa o atual, reduzindo pausas. No rollout, ative via `--inference.type=rtc`; `queue_threshold` indica quantos passos restam na fila de ações antes de disparar uma nova inferência, recomendado entre 2-5; defini-lo como 0 faz com que a reinferência ocorra toda vez, o que tende a aumentar o tremor.
 
-</section>
+<a id="foundation-model"></a>
 
 ## 19.6 Modelo Base e Ajuste Fino
-
-<section id="foundation-model" className="section-card">
-  <div className="section-title">
-    <span>Modelo</span>
-    <h2>19.6 Modelo Base e Ajuste Fino</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-07.png" alt="Modelo base e ajuste fino" />
 </div>
 
-### Modelo Base
+### Modelo Base {#foundation-model-definition}
 
 **NVIDIA GR00T N1.7-3B** é pré-treinado em dados de múltiplas corporificações em larga escala e possui capacidades gerais de visão-linguagem-ação. Ele pode ser obtido via Hugging Face:
 
@@ -302,15 +261,9 @@ Durante o fine-tuning:
 | Zero-shot | Use `GR00T-N1.7-3B` diretamente; pode funcionar apenas quando a tarefa é extremamente semelhante a um embodiment pré-treinado |
 | Fine-tuning | O **caminho recomendado** para o reBot Arm; uma pequena quantidade de dados de manipulação em desktop melhora significativamente a taxa de sucesso |
 
-</section>
+<a id="architecture"></a>
 
 ## 19.7 Arquitetura do Sistema GR00T (Pilha LeRobot)
-
-<section id="architecture" className="section-card">
-  <div className="section-title">
-    <span>Arquitetura</span>
-    <h2>19.7 Arquitetura do Sistema GR00T (Pilha LeRobot)</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-08.png" alt="GR00T system architecture" />
@@ -357,15 +310,9 @@ O sistema reBot GR00T baseado em LeRobot pode ser dividido em quatro camadas:
 4. Fusão de tokens multimodais -> **DiT** denoising iterativo -> variáveis latentes de ação
 5. **MLP de decodificação de embodiment** -> `action_chunk (H x action_dim)`
 
-</section>
+<a id="inference-server"></a>
 
 ## 19.8 Servidor de Inferência GR00T e Cliente de Controle do Robô
-
-<section id="inference-server" className="section-card">
-  <div className="section-title">
-    <span>Deployment</span>
-    <h2>19.8 Servidor de Inferência GR00T e Cliente de Controle do Robô</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-09.png" alt="GR00T inference server and robot control client" />
@@ -406,15 +353,9 @@ O LeRobot coloca inferência e rollout **no mesmo processo** por padrão (`--dev
 | `base_model_path` | Na inferência, geralmente ainda é necessário `nvidia/GR00T-N1.7-3B` como base de configuração |
 | Chunk e RTC | `n_action_steps` ≤ `chunk_size`; limite da fila RTC ≤ 5 |
 
-</section>
+<a id="rebot-position"></a>
 
 ## 19.9 A Posição do reBot Arm no GR00T
-
-<section id="rebot-position" className="section-card">
-  <div className="section-title">
-    <span>reBot no GR00T</span>
-    <h2>19.9 A Posição do reBot Arm no GR00T</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-10.png" alt="The reBot Arm's position in GR00T" />
@@ -442,15 +383,9 @@ Ambos são 6 eixos + gripper, estado/ação de 7 dimensões; o lado de teleop é
 
 O Capítulo 20 irá percorrer passo a passo a organização de dados existentes de aprendizado por imitação no formato acima; o Capítulo 21 se baseia nisso para concluir o fine-tuning com `lerobot-train`.
 
-</section>
+<a id="summary"></a>
 
 ## 19.10 Resumo do Capítulo
-
-<section id="summary" className="section-card">
-  <div className="section-title">
-    <span>Resumo</span>
-    <h2>19.10 Resumo do Capítulo</h2>
-  </div>
 
 - **Embodiment** define a interface física e de controle do robô; o reBot Arm entra no GR00T como `new_embodiment` (não use tags de pré-treinamento como `LIBERO_PANDA` / `DROID`).
 - **Estado / Ação** devem ser estritamente consistentes em todo o dataset, configuração de modalidade e cliente de inferência.
@@ -459,7 +394,5 @@ O Capítulo 20 irá percorrer passo a passo a organização de dados existentes 
 - **Variante de modelo:** B601-RS (SocketCAN) e B601-DM (serial Damiao) diferem apenas em `type` / `port` / `can_adapter`.
 - **LeRobot** fornece uma cadeia de ferramentas unificada para dados, treinamento e rollout; **GR00T** fornece capacidades VLA pré-treinadas.
 - O próximo capítulo entra na prática: **preparando o conjunto de dados VLA do reBot**.
-
-</section>
 
 </div>

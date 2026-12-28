@@ -27,20 +27,16 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_3
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 6 · 第30章 · 選択科目</span>
-    <h2>30. 音声とマルチモーダルインタラクション</h2>
-    <p>
-      Seeed Physical AI Beginner's Course の第30章 — 選択科目の音声・マルチモーダルインタラクションプロジェクトです。DOA 音源追跡付き reSpeaker マイクアレイに、Groq Whisper 音声認識と Llama インテント理解を組み合わせて、音声で reBot Arm を制御します。ハードウェア配線からコマンドラインリファレンスまでを順に解説します。
-    </p>
+    <span className="eyebrow">ステージ 6 · 第30章</span>
+    <h1>音声とマルチモーダルインタラクション</h1>
+    <p>reSpeaker を reBot Arm に接続し、音源追跡と音声制御の両方を実行します。</p>
     <div className="hero-actions">
       <a href="#overview">章の概要</a>
-      <a href="#hardware">ハードウェア</a>
       <a href="#setup">環境構築</a>
-      <a href="#modes">インタラクションモード</a>
     </div>
   </div>
 </section>
@@ -77,7 +73,6 @@ reSpeaker を使って音声で reBot Arm を制御します。本ドキュメ�
 | ---- | ---- | ---- | ---- | ---- |
 | Mode 1 | DOA 音源追跡 | 音源の方向を自動検出してそちらを向く | 展示デモ、インタラクティブインスタレーション | No |
 | Mode 2 | 音声コマンド制御 | Enter キーを押しながら制御 | 音声アシスタント、授業デモ | Yes (Groq API) |
-
 
 ### システムアーキテクチャ
 
@@ -120,15 +115,16 @@ You speak / make a sound
 ## 30.2 ハードウェアの準備
 
 ### 準備するもの
-| コンポーネント | 型番 | 数量 | 主な役割 | 購入先の推奨 |
-| ---- | ---- | ---- | ---- | ---- |
-| ロボットアーム | reBot Arm B601-DM | 1 | 動作を実行する「本体」 | [Official Seeed Studio](https://www.seeedstudio.com/reBot-Arm-B601-DM-Bundle.html) |
-| マイクアレイ | reSpeaker XVF3800 | 1 | 音を収集し方向を検出 | [Official Seeed Studio](https://www.seeedstudio.com/ReSpeaker-XVF3800-4-Mic-Array-With-XIAO-ESP32S3-p-6489.html) |
-| ホスト PC | Ubuntu 22.04 PC | 1 | プログラムを実行する「頭脳」 | x86_64 アーキテクチャ |
-| USB ケーブル | USB-A to USB-C | 2 | デバイス接続 | 通常はデバイスに同梱 |
-| 木工用クランプ | 3インチ以上 | 2 | ロボットアームのベース固定 | [Official Seeed Studio](https://www.seeedstudio.com/6-Inch-G-Clamp-p-6912.html)   |
-| 電源 | 24V 15A (XT30 コネクタ) | 1 | ロボットアームへの給電 |  [Official Seeed Studio](https://www.seeedstudio.com/reBot-Arm-B601-DM-Bundle.html)  |
+| 部品 | 型番または要件 | 数量 | 用途 |
+| --- | --- | :---: | --- |
+| ロボットアーム | reBot Arm B601-DM | 1 | 動作を実行する |
+| マイクアレイ | reSpeaker XVF3800 | 1 | 音声を取得し、音の方向を検出する |
+| ホスト PC | Ubuntu 22.04 を実行する x86_64 コンピュータ | 1 | プロジェクトを実行する |
+| USB ケーブル | USB-A to USB-C | 2 | アームとマイクアレイを接続する |
+| 木工用クランプ | 3 インチ以上 | 2 | アームのベースを固定する |
+| 電源 | 24 V DC、定格 14.6 A、XT30 コネクタ | 1 | アームに給電する |
 
+[第 3 章で B601-DM バンドルを見る](/ja/robotics/rebot_physical_ai_course_chapter_3/#stage-2) · [音声インタラクション用アクセサリを見る](/ja/robotics/rebot_physical_ai_course_chapter_3/#voice-accessories)
 
 #### このハードウェアを選ぶ理由
 
@@ -177,7 +173,6 @@ Windows ユーザーの選択肢：
 <div className="image-frame">
   <img width={600} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-30/ch30-01.png" alt="音声システム接続トポロジ：PC、Groq API、reSpeaker、reBot アーム" />
 </div>
-
 
 配線手順：
 
@@ -378,7 +373,6 @@ VOICE_CFG = {
 - 公開リポジトリで API キーを共有しないでください
 - ソーシャルメディアにスクリーンショットを投稿しないでください
 - 漏えいした場合は、すぐに Groq コンソールで削除して再生成してください
-
 
 ## 30.4 ハードウェア接続と組み立て
 

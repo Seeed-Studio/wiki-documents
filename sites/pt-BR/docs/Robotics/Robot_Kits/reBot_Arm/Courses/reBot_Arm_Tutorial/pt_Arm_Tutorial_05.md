@@ -25,26 +25,25 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 2 · Capítulo 5 · Teoria</span>
-    <h2>5. Barramento CAN e Comunicação com Motor</h2>
-    <p>
-      Capítulo 5 do Curso para Iniciantes em IA Física da Seeed — fundamentos do barramento CAN,
-      quadros de dados padrão vs estendidos, a camada de enlace de dados CAN e SocketCAN.
-    </p>
+    <span className="eyebrow">Estágio 2 · Capítulo 5</span>
+    <h1>Barramento CAN e comunicação do motor</h1>
+    <p>Comece pelos fundamentos do barramento CAN, compare os quadros de dados DM e RS e veja onde o SocketCAN se encaixa.</p>
     <div className="hero-actions">
-      <a href="#principles">Princípios do CAN</a>
-      <a href="#protocol">Protocolo CAN</a>
+      <a href="#overview">Visão geral do capítulo</a>
       <a href="#socketcan">SocketCAN</a>
     </div>
   </div>
 </section>
 
-<section className="section-card">
-  <p>Após concluir esta seção, você deverá ser capaz de entender as seguintes questões:</p>
+<a id="overview"></a>
+
+## Objetivos de aprendizagem
+
+<p>Após concluir esta seção, você deverá ser capaz de entender as seguintes questões:</p>
 
 - Como um dado é enviado no barramento CAN;
 - De quais partes é composto um quadro de dados CAN;
@@ -58,15 +57,9 @@ Para o desenvolvimento prático, não é necessário memorizar desde o início t
 A coisa mais importante na fase iniciante é primeiro entender: **ID, DLC, Data**.
 :::
 
-</section>
+<a id="principles"></a>
 
 ## 5.1 Princípios Básicos do CAN
-
-<section id="principles" className="section-card">
-  <div className="section-title">
-    <span>Princípios</span>
-    <h2>5.1 Princípios Básicos do CAN</h2>
-  </div>
 
 CAN é a abreviação de Controller Area Network e é um protocolo de comunicação serial padronizado internacionalmente pela ISO. A estrutura de rede do barramento CAN possui duas formas: malha fechada e malha aberta.
 
@@ -78,15 +71,9 @@ Em geral, a estrutura de rede de barramento CAN usada por braços robóticos ou 
 
 O barramento é composto por duas linhas de sinal, CAN_L e CAN_H. O CAN transmite sinais diferenciais, representando o nível do barramento por meio da diferença de tensão entre as duas linhas de sinal, isto é, CAN_H - CAN_L. O nível correspondente ao valor lógico 1 é chamado de nível recessivo, e o correspondente ao valor lógico 0 é chamado de nível dominante. Na ISO 11898, o nível recessivo está próximo de uma diferença de tensão de 0, e o nível dominante está principalmente próximo de uma diferença de tensão de 2 V.
 
-</section>
+<a id="protocol"></a>
 
 ## 5.2 Protocolo CAN
-
-<section id="protocol" className="section-card">
-  <div className="section-title">
-    <span>Protocolo</span>
-    <h2>5.2 Protocolo CAN</h2>
-  </div>
 
 | Tipo de quadro | Finalidade do quadro |
 | :--- | :--- |
@@ -115,7 +102,6 @@ Como os motores DM usam quadros de dados padrão CAN 2.0 e os motores RS usam o 
 | Byte 9   | Dado 6             | DATA6                                                    |
 | Byte 10  | Dado 7             | DATA7                                                    |
 | Byte 11  | Dado 8             | DATA8                                                    |
-
 
 **Parte de descrição do quadro (primeiros 3 bytes):**
 
@@ -202,20 +188,12 @@ Veja a tabela abaixo para uma explicação detalhada:
   <img width={600} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-5/ch5-03.png" alt="Camada de enlace de dados CAN" />
 </div>
 
-</section>
+<a id="socketcan"></a>
 
 ## 5.3 SocketCAN
 
-<section id="socketcan" className="section-card">
-  <div className="section-title">
-    <span>Ferramentas</span>
-    <h2>5.3 SocketCAN</h2>
-  </div>
-
 SocketCAN é uma implementação amplamente utilizada do protocolo CAN em sistemas Linux. O SocketCAN usa a API de socket e a tecnologia de pilha de rede do Linux para implementar drivers de dispositivos CAN como interfaces de rede, tornando-o fácil de usar e altamente compatível.
 
-Documentação de referência para uso detalhado: <a href="https://docs.linuxkernel.org.cn/networking/can.html" target="_blank" rel="noopener noreferrer">https://docs.linuxkernel.org.cn/networking/can.html</a>
-
-</section>
+Documentação de referência para uso detalhado: [documentação do SocketCAN](https://docs.linuxkernel.org.cn/networking/can.html)
 
 </div>
