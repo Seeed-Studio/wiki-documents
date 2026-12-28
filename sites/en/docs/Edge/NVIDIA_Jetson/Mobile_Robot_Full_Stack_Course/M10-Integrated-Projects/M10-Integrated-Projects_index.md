@@ -24,14 +24,14 @@ The camera can see a toy banana beyond the fence long before the gripper can rea
 
 In the first project you decide how far the base should move before an arm takes over. In the second you decide when there is too little visual evidence to keep reversing.
 
-| [10.1 Mobile Manipulation](10.1_Mobile_Manipulation.md) | [10.2 Vision-Guided Reverse Parking](10.2_Vision_Based_Parking.md) |
+| [10.1 Mobile Manipulation](/jetson_mobile_robot_mobile_manipulation_so101) | [10.2 Vision-Guided Reverse Parking](/jetson_mobile_robot_vision_guided_reverse_parking) |
 | :---: | :---: |
 | <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/docs/M10-Integrated-Projects/10.1_Mobile_Manipulation/approach.gif" alt="The base approaches the fence before the arm reaches out" /> | <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/docs/M10-Integrated-Projects/08-visual-parking.gif" alt="Supervised reversing and a BEV replay from a separate run" /> |
 | [Grasping code and example](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main/projects/mobile_manipulation) | [Parking code and example](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main/projects/visual_parking) |
 
 ## How to Study This Module
 
-Choose either project. Start with 10.1 after [9.1 Pick and place](../M09-Robot-Arms/9.1_SO101_Pick_and_Place.md), or 10.2 if you have stitched a four-camera surround view. Both offline exercises run on a computer with Python 3.10.
+Choose either project. Start with 10.1 after [9.1 Pick and place](/jetson_mobile_robot_so101_pick_and_place), or 10.2 if you have stitched a four-camera surround view. Both offline exercises run on a computer with Python 3.10.
 
 | Lab | On your computer | On the robot |
 | --- | --- | --- |
