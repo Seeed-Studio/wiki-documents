@@ -1,7 +1,6 @@
 ---
 title: Seeed Studio XIAO RP2350 と MicroPython
-description: |
-  XIAO RP2350 は Seeed Studio の最先端マイコンです。デュアルコアプロセッサ、増量された SRAM とフラッシュメモリ、強化された接続機能を備えています。
+description: "XIAO RP2350（Raspberry Pi RP2350 デュアルコア Cortex-M33、150 MHz、520 KB SRAM、2 MB フラッシュ）の MicroPython 入門ガイド。Thonny のセットアップと GPIO の使用例を紹介します。"
 image: https://files.seeedstudio.com/wiki/XIAO-RP2350/img/RP2350-thumbnail.webp
 slug: /getting-started-xiao-rp2350
 sku: 102010550,102010637
@@ -12,8 +11,8 @@ sidebar_position: 0
 last_update:
   author: Spencer
   date: 2024-11-22
-createdAt: '2026-02-27'
-updatedAt: '2026-02-27'
+createdAt: '2024-08-06'
+updatedAt: '2026-02-10'
 url: https://wiki.seeedstudio.com/ja/getting-started-xiao-rp2350/
 ---
 

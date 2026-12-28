@@ -15,11 +15,11 @@ slug: /recamera_pro_media_dev
 sku: 10003420
 sidebar_position: 5
 last_update:
-  date: 09/21/2026
+  date: '2026-12-22'
   author: yylin
 url: https://wiki.seeedstudio.com/es/recamera_pro_media_dev/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-22'
 ---
 
 # Desarrollo de cámara, audio e inferencia
@@ -96,7 +96,7 @@ El control de volumen y el listado de dispositivos (`aplay -l`, `amixer`) se des
 - Enlaza contra un RKNN Runtime compatible con la placa y usa el runtime ya instalado en el dispositivo; tu aplicación no debe reemplazarlo
 - Una conversión de modelo exitosa no garantiza una inferencia correcta: compara la salida numérica de RKNN con el modelo ONNX de origen y mantén el preprocesamiento explícito
 
-La conversión de modelos desde ONNX (incluida la cuantización FP16 e INT8 con imágenes de calibración) se trata en [Desarrollar con agentes de programación de IA](/es/recamera_pro_development_cpp_skill/) y en la sección de despliegue de modelos de este wiki.
+La conversión de modelos desde ONNX (incluida la cuantización FP16 e INT8 con imágenes de calibración) se trata en [Usar la Skill (Python SDK)](/es/recamera_pro_python_sdk_skill/) y en la sección de despliegue de modelos de este wiki.
 
 ## Salida de video RTSP
 

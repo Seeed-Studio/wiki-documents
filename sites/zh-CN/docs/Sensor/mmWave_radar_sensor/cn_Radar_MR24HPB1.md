@@ -1,15 +1,15 @@
 ---
-description: 24GHz mmWave 人体静态存在
-title: 24GHz mmWave 人体静态存在
+description: "MR24HPB1 24 GHz Infineon 多普勒毫米波 UART 雷达模块，用于检测静止和运动的人体存在。"
+title: 24GHz 毫米波人体静态存在检测
 keywords:
-  - mmWave_radar_sensor
+  - 毫米波雷达传感器
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR24HPB1
 last_update:
   date: 1/12/2023
   author: jianjing Huang
-createdAt: '2024-07-18'
-updatedAt: '2026-02-09'
+createdAt: '2023-01-12'
+updatedAt: '2026-02-06'
 url: https://wiki.seeedstudio.com/cn/Radar_MR24HPB1/
 ---
 

@@ -399,6 +399,14 @@ This screen shows the RadioLib return code from LoRa radio initialization. `0` m
 
 - `Scan Local` only lists nodes that respond to discovery requests; it does not replace identity advertisements from all devices.
 
+### Why can I receive another node's adverts when it can't receive mine?
+
+If you regularly receive another node's adverts but it rarely receives yours, you may have an **asymmetric link**. Differences in transmit power or interference near one receiver can make one direction less reliable. One missed advert alone does not indicate a hardware fault.
+
+1. Match the frequency, bandwidth, spreading factor and coding rate on both radios.
+2. At short range in an open area, take turns sending a **zero-hop advert**. In Ripple, select **Discover → Send ID Local**. Check for a new advert at each end. A flood advert can travel through repeaters and cannot confirm a direct link.
+3. Repeat at the original distance. If only one radio misses adverts, raise the antennas or move that radio away from sources of interference and try again.
+
 ### Why is the map blank
 
 Check the SD card format, tile paths, and whether tiles exist for the displayed area. On a locked device, also check that the zoom level is within 1–9. A valid GPS position does not mean map tiles have been downloaded.

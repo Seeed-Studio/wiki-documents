@@ -1,10 +1,10 @@
 ---
-description: XIAO 1.47'' IPS Display (ESP32-S3) 入门指南。
-title: XIAO 1.47'' IPS Display (ESP32-S3) 入门指南
+description: "搭载 XIAO ESP32-S3 Plus 的 XIAO 1.47 英寸 172x320 电容触摸 IPS LCD 显示板，配备 PDM 麦克风、6 轴 IMU、microSD 卡槽和锂聚合物电池充电功能。"
+title: XIAO 1.47 英寸 IPS 显示屏（ESP32-S3）入门指南
 keywords:
   - XIAO
   - ESP32-S3
-  - IPS Display
+  - IPS 显示屏
   - LCD
 image: https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/logo_esp32s3.webp
 slug: /getting_started_1.47_inch_touch_display_esp32s3

@@ -1,5 +1,5 @@
 ---
-description: Getting Started with ePaper Breakout Board
+description: "Compact 24-pin FPC ePaper Breakout Board compatible with all Seeed Studio XIAO boards for driving SPI E Ink panels."
 title: Getting Started with ePaper Breakout Board
 keywords:
   - XIAO eInk Expansion

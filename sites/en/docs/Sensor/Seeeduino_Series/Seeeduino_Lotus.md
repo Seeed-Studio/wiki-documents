@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Lotus
+description: "Seeeduino Lotus ATmega328P-MU + CH340 Arduino-compatible board integrating 12 onboard Grove Digital, Analog, I2C, and UART connectors."
 title: Seeeduino Lotus
 keywords:
   - Seeeduino

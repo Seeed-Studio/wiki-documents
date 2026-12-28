@@ -1,7 +1,6 @@
 ---
-title: Seeed Studio XIAO RA4M1 入門ガイド
-description: |
-  XIAO RA4M1 - 32-bit Renesas RA4M1 搭載の最小開発ボード、Arduino IDE 対応、19 GPIO、RGB LED、CAN BUS、USB 2.0
+title: Seeed Studio XIAO RA4M1 入門
+description: "Renesas RA4M1 32ビット Arm Cortex-M4（48 MHz、256 KB フラッシュ、32 KB SRAM）を搭載し、19本の GPIO、14ビット ADC、12ビット DAC、CAN バス、USB 2.0、RGB LED、バッテリー充電機能を備えたボード。"
 image: https://files.seeedstudio.com/wiki/XIAO-R4AM1/img/1-102010551-Seeed-Studio-XIAO-RA4M1.jpg
 slug: /getting_started_xiao_ra4m1
 sku: 102010551,102010638
@@ -13,7 +12,7 @@ last_update:
   author: Carla
 sidebar_position: 0
 createdAt: '2024-08-06'
-updatedAt: '2026-07-13'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/getting_started_xiao_ra4m1/
 ---
 import Tabs from '@theme/Tabs';

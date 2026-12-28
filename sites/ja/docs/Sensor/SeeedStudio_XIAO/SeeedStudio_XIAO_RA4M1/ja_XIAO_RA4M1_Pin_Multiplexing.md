@@ -1,10 +1,10 @@
 ---
-description: Seeed Studio XIAO RA4M1 を使用したピン多重化。
-title: Seeed Studio XIAO RA4M1 を使用したピン多重化
+description: "XIAO RA4M1（Renesas RA4M1 Cortex-M4）のピン多重化ガイド。19個のデジタルIO、6個のアナログ入力、PWM、2系統のUART、2系統のI2C、2系統のSPI、CANバスの配線について説明します。"
+title: Seeed Studio XIAO RA4M1のピン多重化
 keywords:
   - ra4m1
   - xiao
-  - pin multiple
+  - ピン多重化
 image: https://files.seeedstudio.com/wiki/XIAO-R4AM1/img/1-102010551-Seeed-Studio-XIAO-RA4M1.jpg
 sidebar_position: 1
 slug: /xiao_ra4m1_pin_multiplexing
@@ -12,7 +12,7 @@ last_update:
   date: 08/15/2024
   author: Jason
 createdAt: '2024-08-21'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/xiao_ra4m1_pin_multiplexing/
 ---
 

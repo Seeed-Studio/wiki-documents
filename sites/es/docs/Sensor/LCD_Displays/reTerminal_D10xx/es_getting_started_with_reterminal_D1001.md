@@ -1,5 +1,5 @@
 ---
-description: Este artículo te guiará para comenzar rápidamente con reTerminal D1001.
+description: "Terminal multimedia reTerminal D1001 con ESP32-P4 (32 MB de PSRAM/Flash) + ESP32-C6 SDIO Wi-Fi 6/BLE, pantalla táctil MIPI-DSI de 8 pulgadas y 800x1280, cámara SC2356 y audio ES8311/ES7210."
 title: Primeros pasos con reTerminal D1001
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp
 slug: /getting_started_with_reterminal_d1001
@@ -9,7 +9,7 @@ last_update:
   date: 7/17/2026
   author: Jackson.Li
 createdAt: '2026-03-06'
-updatedAt: '2026-07-17'
+updatedAt: '2026-12-18'
 url: https://wiki.seeedstudio.com/es/getting_started_with_reterminal_d1001/
 ---
 

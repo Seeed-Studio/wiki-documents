@@ -1,5 +1,5 @@
 ---
-description: Getting Started with XIAO ePaper Display Board(nRF52840) - EN05
+description: "XIAO ePaper Display Board EN05 powered by XIAO nRF52840 Plus (BLE 5.0) for 24-pin ePaper panels with sensor expansion I/O, Li-Po charging IC, and 3 user buttons."
 sku: 100085486
 title: Getting Started with EN05
 sidebar_position: 1

@@ -1,16 +1,16 @@
 ---
-description: Seeed Studio 24GHz mmWave for XIAO 入门指南
-title: 24GHz mmWave for XIAO
+description: "适用于 Seeed Studio XIAO 的 24 GHz FMCW 毫米波人体静态存在检测扩展模块，通过 UART 通信，支持蓝牙参数调节。"
+title: 适用于 XIAO 的 24GHz 毫米波模块
 keywords:
-  - mmwave
-  - radar
+  - 毫米波
+  - 雷达
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /mmwave_for_xiao
 sku: 101010001
 last_update:
   date: 11/09/2023
   author: Citric
-createdAt: '2024-07-18'
+createdAt: '2023-10-10'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/mmwave_for_xiao/
 ---

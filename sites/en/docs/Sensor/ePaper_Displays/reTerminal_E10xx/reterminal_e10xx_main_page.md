@@ -1,5 +1,5 @@
 ---
-description: This article is a collection page for the reTerminal E Series.
+description: "reTerminal E Series ESP32-S3 ePaper terminals overview comparing E1001 (7.5\" mono), E1002 (7.3\" Spectra 6 color), E1003 (10.3\" 16-gray touch), and E1004 (13.3\" Spectra 6 color)."
 title: reTerminal E Series
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /reterminal_e10xx_main_page

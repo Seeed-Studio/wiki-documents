@@ -1,8 +1,8 @@
 ---
-description: Introdução à placa controladora de E-ink EE03 de 10,3 polegadas
-title: Introdução ao EE03
+description: "Placa de exibição ePaper XIAO EE03 equipada com XIAO ESP32-S3 Plus para controlar telas ePaper monocromáticas de 10,3 polegadas, com CI de carregamento Li-Po e 3 botões de usuário."
+title: Primeiros passos com a EE03
 keywords:
-  - E-ink
+  - Tinta eletrônica
   - Placa controladora
   - 10,3 polegadas
   - ESP32

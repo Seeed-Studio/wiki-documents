@@ -1,8 +1,8 @@
 ---
-description: Respiração estática e batimentos cardíacos em mmWave de 60GHz
-title: Respiração estática e batimentos cardíacos em mmWave de 60GHz
+description: "Módulo de radar UART mmWave FMCW de 60 GHz MR60BHA1 para detecção sem contato e em tempo real da frequência respiratória e dos batimentos cardíacos humanos."
+title: Detecção estática de respiração e batimentos cardíacos por mmWave de 60 GHz
 keywords:
-  - mmWave_radar_sensor
+  - sensor_de_radar_mmWave
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR60BHA1
 sku: 101990886
@@ -10,7 +10,7 @@ last_update:
   date: 03/03/2023
   author: Citric
 createdAt: '2023-01-12'
-updatedAt: '2026-03-20'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/Radar_MR60BHA1/
 ---
 

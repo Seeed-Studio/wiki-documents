@@ -311,14 +311,14 @@ Grove コネクタは、スイッチ制御式の昇圧回路を通じて約 5 V 
 | 機能 | 回路図の信号 | nRF52840 GPIO |
 | --- | --- | --- |
 | LoRa SPI クロック | `LoRa_SCK` | P0.30 |
-| LoRa SPI データ出力 | `LoRa_MOSI` | P0.29 |
-| LoRa SPI データ入力 | `LoRa_MISO` | P0.02 |
-| LoRa チップセレクト | `LoRa_CS` | P1.15 |
+| LoRa SPI データ出力 | `LoRa_MOSI` | P0.28 |
+| LoRa SPI データ入力 | `LoRa_MISO` | P0.03 |
+| LoRa チップセレクト | `LoRa_CS` | P1.14 |
 | LoRa 割り込み | `LoRa_DIO1` | P0.07 |
 | LoRa ビジー | `LoRa_BUSY` | P1.10 |
 | LoRa リセット | `LoRa_RST` | P1.07 |
 | LoRa 電源有効化 | `Lora_PWR_EN` | P0.14 |
-| LoRa 検出器入力 | `LoRa_VDET` | P0.31 |
+| LoRa 検出器入力 | `LoRa_VDET` | P0.29 |
 | GNSS UART 受信 | `nRF_GNSS_RX` | P0.26 |
 | GNSS UART 送信 | `nRF_GNSS_TX` | P0.27 |
 | GNSS ウェイクアップ | `nRF_GNSS_WAKEUP` | P1.09 |
@@ -326,12 +326,12 @@ Grove コネクタは、スイッチ制御式の昇圧回路を通じて約 5 V 
 | OLED I2C クロック | `OLED_I2C_SCL` | P0.05 |
 | OLED I2C データ | `OLED_I2C_SDA` | P0.06 |
 | Grove 信号 0 | `Grove_D0` | P1.11 |
-| Grove 信号 1 | `Grove_D1` | P1.14 |
+| Grove 信号 1 | `Grove_D1` | P1.12 |
 | Grove 昇圧有効化 | `Boost EN` | P0.13 |
 | ブザー | `BUZ_PWM` | P1.00 |
-| バッテリー電圧 | `BAT_ADC` | P0.03 |
+| バッテリー電圧 | `BAT_ADC` | P0.31 |
 | バッテリー測定有効化 | `BAT_ADC_CTR` | P0.04 |
-| 充電状態入力 | `nRF_Sig_Charge_State` | P1.13 |
+| 充電状態入力 | `nRF_Sig_Charge_State` | P1.15 |
 | メッシュ LED | `Mesh_LED` | P1.01 |
 
 ### ボタンと外部フラッシュ
@@ -342,9 +342,9 @@ Grove コネクタは、スイッチ制御式の昇圧回路を通じて約 5 V 
 | リセット | P0.18 |
 | ジョイスティック左 / 下 | P0.11 / P0.12 |
 | ジョイスティック上 / 右 / 押下 | P1.04 / P1.03 / P1.05 |
-| QSPI クロック / チップセレクト | P0.20 / P0.25 |
-| QSPI IO0 / IO1 | P0.19 / P0.23 |
-| QSPI IO2 / IO3 | P0.21 / P0.22 |
+| QSPI クロック / チップセレクト | P0.21 / P0.25 |
+| QSPI IO0 / IO1 | P0.20 / P0.24 |
+| QSPI IO2 / IO3 | P0.22 / P0.23 |
 
 ## ファームウェアの互換性
 

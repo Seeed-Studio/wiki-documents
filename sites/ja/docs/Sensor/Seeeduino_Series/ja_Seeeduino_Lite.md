@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Lite
+description: "Seeeduino Lite は、ネイティブ USB HID 対応、3.3 V/5 V のロジック電圧切り替え、2 つの Grove コネクタを搭載した Arduino Leonardo 互換の ATmega32U4 ボードです。"
 title: Seeeduino Lite
 keywords:
   - Seeeduino
@@ -7,9 +7,9 @@ image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Seeeduino_Lite
 sku: 102010008
 last_update:
-  date: 05/15/2025
+  date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-05-27'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Seeeduino_Lite/
 ---

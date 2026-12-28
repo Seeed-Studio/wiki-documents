@@ -1,5 +1,5 @@
 ---
-description: Getting Started with Seeeduino
+description: "Quick-start Arduino IDE setup, USB driver installation, and Blink sketch tutorial for Seeeduino ATmega328P and SAMD21 boards."
 title: Getting Started with Seeeduino
 keywords:
   - Seeeduino_Series

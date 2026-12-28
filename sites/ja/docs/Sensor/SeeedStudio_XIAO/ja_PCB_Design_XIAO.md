@@ -1,12 +1,12 @@
 ---
-description: XIAO用PCB設計
-title: XIAO用PCB設計
+description: "Flux.ai で検証済みの Seeed Studio XIAO フットプリントと 3D モデルを使用して、カスタムキャリア PCB と回路図を作成します。"
+title: XIAO 向け PCB 設計
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /PCB_Design_XIAO
 last_update:
   date: 11/07/2023
   author: Matthew
-createdAt: '2025-05-27'
+createdAt: '2023-11-20'
 updatedAt: '2025-09-30'
 url: https://wiki.seeedstudio.com/ja/PCB_Design_XIAO/
 ---

@@ -1,6 +1,6 @@
 ---
-description: SeeedStudio XIAO 系列介绍
-title: XIAO 介绍
+description: "拇指大小的 Seeed Studio XIAO MCU 系列概览及规格对比，涵盖 ESP32、nRF52/nRF54、RP2040/RP2350、SAMD21、RA4M1、MG24、STM32C5 和 CH32X035。"
+title: XIAO 简介
 keywords:
   - xiao
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
@@ -10,7 +10,7 @@ last_update:
   date: 11/24/2026
   author: Citric
 createdAt: '2023-07-10'
-updatedAt: '2026-08-27'
+updatedAt: '2026-11-24'
 url: https://wiki.seeedstudio.com/cn/SeeedStudio_XIAO_Series_Introduction/
 ---
 

@@ -1,16 +1,16 @@
 ---
-description: XIAO 总线舵机适配器入门指南
+description: "UART 串行总线舵机驱动板和 XIAO ESP32-C3 总线舵机适配器，用于控制机械臂和六足机器人中的 ST/SC 系列智能舵机。"
 title: XIAO 总线舵机适配器入门指南
 keywords:
-  - servo
+  - 舵机
 image: https://files.seeedstudio.com/wiki/bus_servo_driver_board/10.webp
 sidebar_position: 8
 slug: /xiao_bus_servo_adapter
 last_update:
   date: 05/26/2025
   author: Citric
-createdAt: '2025-08-07'
-updatedAt: '2025-09-17'
+createdAt: '2025-05-30'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/cn/xiao_bus_servo_adapter/
 ---
 

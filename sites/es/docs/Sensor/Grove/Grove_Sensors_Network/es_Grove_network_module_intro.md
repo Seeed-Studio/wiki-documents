@@ -1,6 +1,6 @@
 ---
-description: Guía de Módulos de Red Grove
-title: Guía de Módulos de Red Grove
+description: "Descripción general de los módulos Grove de Seeed Studio para comunicación inalámbrica y por bus, que abarca LoRa/LoRaWAN, BLE, Wi-Fi, NFC/RFID, GPS/GNSS, RF sub-GHz, RS485 y CAN."
+title: Guía de módulos de red Grove
 keywords:
   - Grove
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -9,7 +9,7 @@ last_update:
   date: 07/19/2023
   author: Matthew
 createdAt: '2023-07-20'
-updatedAt: '2025-09-03'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/es/Grove_network_module_intro/
 ---
 

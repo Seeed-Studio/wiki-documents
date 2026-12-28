@@ -1,9 +1,9 @@
 ---
-description: Introdução ao XIAO Soil Moisture Sensor
-title: Introdução ao XIAO Soil Moisture Sensor
+description: "Sensor capacitivo de umidade e temperatura do solo Zigbee/Thread/Wi-Fi, alimentado por bateria e baseado no XIAO ESP32-C6, para Home Assistant e ESPHome."
+title: Primeiros passos com o sensor de umidade do solo XIAO
 keywords:
   - XIAO
-  - Soil Moisture Sensor
+  - Sensor de umidade do solo
   - ESP32-C6
   - Umidade
 image: https://files.seeedstudio.com/wiki/XIAO_Soil_Moisture_Sensor/img/1.webp
@@ -12,7 +12,7 @@ last_update:
   date: 05/26/2025
   author: Robben
 createdAt: '2025-05-26'
-updatedAt: '2026-02-24'
+updatedAt: '2026-11-14'
 url: https://wiki.seeedstudio.com/pt-br/xiao_soil_moisture_sensor/
 ---
 

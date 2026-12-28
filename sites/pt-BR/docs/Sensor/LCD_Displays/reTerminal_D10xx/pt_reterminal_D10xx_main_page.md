@@ -1,6 +1,6 @@
 ---
-description: Este artigo é uma página de coleção da série reTerminal D.
-title: Série reTerminal D
+description: "Visão geral dos terminais HMI multimídia da série reTerminal D, liderada pelo reTerminal D1001 (ESP32-P4 + ESP32-C6, tela sensível ao toque MIPI-DSI de 8 polegadas e 800x1280, câmera e áudio com dois microfones)."
+title: reTerminal D Série
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/6-reTeriminal-D1001.webp
 slug: /reterminal_d10xx_main_page
 sidebar_position: 1
@@ -8,7 +8,7 @@ last_update:
   date: 03/06/2026
   author: Jackson.Li
 createdAt: '2026-03-06'
-updatedAt: '2026-03-11'
+updatedAt: '2026-12-18'
 url: https://wiki.seeedstudio.com/pt-br/reterminal_d10xx_main_page/
 ---
 

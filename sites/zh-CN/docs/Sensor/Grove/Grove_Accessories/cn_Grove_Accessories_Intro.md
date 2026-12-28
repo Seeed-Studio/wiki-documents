@@ -1,5 +1,5 @@
 ---
-description: Grove 配件指南
+description: "Seeed Studio Grove 执行器、继电器、电机驱动器、实时时钟、电流传感器、RGB LED、显示屏、开关和 I/O 配件选型指南。"
 title: Grove 配件指南
 keywords:
   - Grove
@@ -9,7 +9,7 @@ last_update:
   date: 07/19/2023
   author: Matthew
 createdAt: '2023-07-20'
-updatedAt: '2025-08-18'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/cn/Grove_Accessories_Intro/
 ---
 

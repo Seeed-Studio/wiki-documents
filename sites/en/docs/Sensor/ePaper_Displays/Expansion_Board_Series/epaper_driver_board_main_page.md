@@ -1,5 +1,5 @@
 ---
-description: This article is a collection page for the ePaper Driver Boards.
+description: "Overview of Seeed Studio XIAO ePaper driver boards comparing ESP32-S3 (EE02, EE03, EE04, EE05), nRF52840 BLE (EN04, EN05), and 24-pin/50-pin FPC ePaper breakout boards."
 title: ePaper Driver Board Overview
 image: https://files.seeedstudio.com/wiki/Epaper/EE02/ee02head.webp
 slug: /xiao_epaper_display_board_overview

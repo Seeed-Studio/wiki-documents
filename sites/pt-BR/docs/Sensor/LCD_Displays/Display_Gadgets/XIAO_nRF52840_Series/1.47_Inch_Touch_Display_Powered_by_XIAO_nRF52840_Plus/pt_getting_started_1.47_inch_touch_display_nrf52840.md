@@ -1,11 +1,11 @@
 ---
-description: Introdução ao XIAO 1,47'' IPS Display (nRF52840).
-title: Introdução ao XIAO 1.47'' IPS Display (nRF52840)
-sidebar_label: Introdução
+description: "Placa XIAO com tela LCD IPS de 1,47 polegada, resolução de 172x320 e toque capacitivo, equipada com XIAO nRF52840 Plus (BLE 5.0), microfone PDM, IMU de 6 eixos, slot para microSD e carregamento de bateria Li-Po."
+title: Primeiros passos com a tela IPS XIAO de 1,47'' (nRF52840)
+sidebar_label: Primeiros passos
 keywords:
   - XIAO
   - nRF52840
-  - IPS Display
+  - Tela IPS
   - LCD
 image: https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/logo_nrf52840.webp
 slug: /getting_started_1.47_inch_touch_display_nrf52840
@@ -16,7 +16,7 @@ last_update:
   date: 09/07/2026
   author: FaiyuetCik
 createdAt: '2026-08-11'
-updatedAt: '2026-09-09'
+updatedAt: '2026-09-08'
 url: https://wiki.seeedstudio.com/pt-br/getting_started_1.47_inch_touch_display_nrf52840/
 ---
 

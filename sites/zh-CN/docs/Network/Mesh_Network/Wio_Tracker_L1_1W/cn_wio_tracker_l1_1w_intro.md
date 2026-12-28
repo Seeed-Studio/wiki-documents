@@ -311,14 +311,14 @@ Grove 连接器通过可开关的升压电路提供约 5 V 电压。请检查外
 | 功能 | 原理图信号 | nRF52840 GPIO |
 | --- | --- | --- |
 | LoRa SPI 时钟 | `LoRa_SCK` | P0.30 |
-| LoRa SPI 数据输出 | `LoRa_MOSI` | P0.29 |
-| LoRa SPI 数据输入 | `LoRa_MISO` | P0.02 |
-| LoRa 片选 | `LoRa_CS` | P1.15 |
+| LoRa SPI 数据输出 | `LoRa_MOSI` | P0.28 |
+| LoRa SPI 数据输入 | `LoRa_MISO` | P0.03 |
+| LoRa 片选 | `LoRa_CS` | P1.14 |
 | LoRa 中断 | `LoRa_DIO1` | P0.07 |
 | LoRa 忙状态 | `LoRa_BUSY` | P1.10 |
 | LoRa 复位 | `LoRa_RST` | P1.07 |
 | LoRa 电源使能 | `Lora_PWR_EN` | P0.14 |
-| LoRa 检测器输入 | `LoRa_VDET` | P0.31 |
+| LoRa 检测器输入 | `LoRa_VDET` | P0.29 |
 | GNSS UART 接收 | `nRF_GNSS_RX` | P0.26 |
 | GNSS UART 发送 | `nRF_GNSS_TX` | P0.27 |
 | GNSS 唤醒 | `nRF_GNSS_WAKEUP` | P1.09 |
@@ -326,12 +326,12 @@ Grove 连接器通过可开关的升压电路提供约 5 V 电压。请检查外
 | OLED I2C 时钟 | `OLED_I2C_SCL` | P0.05 |
 | OLED I2C 数据 | `OLED_I2C_SDA` | P0.06 |
 | Grove 信号 0 | `Grove_D0` | P1.11 |
-| Grove 信号 1 | `Grove_D1` | P1.14 |
+| Grove 信号 1 | `Grove_D1` | P1.12 |
 | Grove 升压使能 | `Boost EN` | P0.13 |
 | 蜂鸣器 | `BUZ_PWM` | P1.00 |
-| 电池电压 | `BAT_ADC` | P0.03 |
+| 电池电压 | `BAT_ADC` | P0.31 |
 | 电池测量使能 | `BAT_ADC_CTR` | P0.04 |
-| 充电状态输入 | `nRF_Sig_Charge_State` | P1.13 |
+| 充电状态输入 | `nRF_Sig_Charge_State` | P1.15 |
 | 网状网络 LED | `Mesh_LED` | P1.01 |
 
 ### 按钮和外部闪存
@@ -342,9 +342,9 @@ Grove 连接器通过可开关的升压电路提供约 5 V 电压。请检查外
 | 复位 | P0.18 |
 | 摇杆左 / 下 | P0.11 / P0.12 |
 | 摇杆上 / 右 / 按压 | P1.04 / P1.03 / P1.05 |
-| QSPI 时钟 / 片选 | P0.20 / P0.25 |
-| QSPI IO0 / IO1 | P0.19 / P0.23 |
-| QSPI IO2 / IO3 | P0.21 / P0.22 |
+| QSPI 时钟 / 片选 | P0.21 / P0.25 |
+| QSPI IO0 / IO1 | P0.20 / P0.24 |
+| QSPI IO2 / IO3 | P0.22 / P0.23 |
 
 ## 固件兼容性
 

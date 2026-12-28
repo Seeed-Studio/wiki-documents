@@ -1,11 +1,11 @@
 ---
-description: XIAO 1.14'' IPS Display (nRF52840) のはじめに。
-title: XIAO 1.14'' IPS Display (nRF52840) のはじめに
-sidebar_label: Getting Started
+description: "XIAO nRF52840 Plus（BLE 5.0）を搭載した XIAO 1.14 インチ 135x240 IPS LCD 拡張ボード。PDM マイク、6 軸 IMU、Grove I2C コネクタ、Li-Po 充電機能を備えています。"
+title: XIAO 1.14'' IPS ディスプレイ（nRF52840）入門
+sidebar_label: 入門ガイド
 keywords:
   - XIAO
   - nRF52840
-  - Display
+  - ディスプレイ
   - LCD
   - 1.14
 image: https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/logo_nrf52840.webp

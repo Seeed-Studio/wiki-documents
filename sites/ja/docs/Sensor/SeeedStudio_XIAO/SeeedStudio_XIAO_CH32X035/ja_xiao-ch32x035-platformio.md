@@ -7,7 +7,7 @@ keywords:
   - PlatformIO
   - Arduino
   - TinyUF2
-  - Round Display
+  - ラウンドディスプレイ
   - PCF8563
   - microSD
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
@@ -15,6 +15,9 @@ slug: /xiao_ch32x035_platformio
 last_update:
   date: 12/02/2026
   author: Seraphina
+createdAt: '2026-12-10'
+url: https://wiki.seeedstudio.com/ja/xiao_ch32x035_platformio/
+updatedAt: '2026-12-10'
 ---
 
 import Tabs from '@theme/Tabs';
@@ -24,11 +27,11 @@ import TabItem from '@theme/TabItem';
 
 ## PlatformIO の紹介
 
-PlatformIO は、多くの開発ボードに対応し、カスタムボード設定を追加できる組み込み開発プラットフォームです。Arduino フレームワークを使用すると、既存の Arduino スケッチを再利用し、必要なライブラリをプロジェクトに追加できます。
+PlatformIO は、多くの開発ボードをサポートし、カスタムボード設定を追加できる組み込み開発プラットフォームです。Arduino フレームワークを使用すると、既存の Arduino スケッチを再利用し、必要なライブラリをプロジェクトに追加できます。
 
 このガイドでは、XIAO CH32X035 用に PlatformIO を設定し、サンプルをビルド、アップロード、実行する方法を説明します。
 
-## PlatformIO の使用を始める
+## PlatformIO の使用開始
 
 ### ハードウェアの準備
 
@@ -42,13 +45,13 @@ Blink には XIAO CH32X035 を使用します。時計プロジェクトには�
       <th>32 GB microSD カード</th>
     </tr>
     <tr>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product.png" alt="Seeed Studio XIAO CH32X035" style={{width:180, maxWidth:'100%', height:'auto'}}/></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-card.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:180, maxWidth:'100%', height:'auto'}}/></div></td>
       <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/round_display_for_xiao/rounddisplay.jpg" alt="Round Display for XIAO" style={{width:250, height:'auto'}}/></div></td>
       <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-01-microsd-tool-kit.png" alt="Seeed Studio 32 GB Micro SD Card Tool Kit" style={{width:250, height:'auto'}}/></div></td>
     </tr>
     <tr>
       <td><div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank">
         <strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong>
         </a>
       </div></td>
@@ -80,7 +83,7 @@ VS Code で **Extensions** を開き、**PlatformIO IDE** を検索して **Inst
 
 ### platform-seeedboards プラットフォームパッケージのインストール
 
-Seeed Studio XIAO シリーズは、カスタム PlatformIO プラットフォームを使用します。Git をインストールし、**PlatformIO > Quick Access > Miscellaneous > PlatformIO Core CLI** を開いて、プラットフォームパッケージをインストールします。
+Seeed Studio XIAO シリーズは、カスタム PlatformIO プラットフォームを使用します。Git をインストールし、**PlatformIO > Quick Access > Miscellaneous > PlatformIO Core CLI** を開いてプラットフォームパッケージをインストールします。
 
 - 新規インストールの場合は、次のコマンドを実行します。
 
@@ -104,7 +107,7 @@ pio pkg uninstall -g -p "SeeedStudio" && pio pkg install -g -p "SeeedStudio=http
 
 :::tip
 
-既存の PlatformIO プロジェクトを使用している場合は、以下の設定で `platformio.ini` を更新してください。
+既存の PlatformIO プロジェクトを使用している場合は、以下の設定で `platformio.ini` を更新します。
 
 ```ini
 [env:seeed-xiao-ch32x035]
@@ -125,11 +128,11 @@ board = seeed-xiao-ch32x035
 
    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-07-xiao-ch32x035-project-wizard.png" alt="PlatformIO Project Wizard with the XIAO CH32X035 board and Arduino framework selected" style={{width:800, height:'auto'}}/></div>
 
-3. VS Code でワークスペースを開くよう求められたら、**OK** をクリックします。
+3. VS Code にワークスペースを開くよう求められたら、**OK** をクリックします。
 
    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-08-project-creation-confirmation.png" alt="PlatformIO confirmation dialog after creating a project" style={{width:800, height:'auto'}}/></div>
 
-4. プロジェクトフォルダーを開きます。既定の保存場所を使用した場合は、次のディレクトリを確認してください。
+4. プロジェクトフォルダーを開きます。既定の保存場所を変更していない場合は、次のディレクトリを確認します。
 
 - Windows の既定のパス
 
@@ -143,7 +146,7 @@ C:\Users\your_name\Documents\PlatformIO\Projects
 ~/Documents/PlatformIO/Projects
 ```
 
-{/* Insert the CH32X035 project tree screenshot here. */}
+{/* CH32X035 プロジェクトツリーのスクリーンショットをここに挿入します。 */}
 
 ### Blink プログラムの追加
 
@@ -183,7 +186,7 @@ void loop() {
 初回のアップロードでは、手動で UF2 アップロードモードに入ります。
 
 - USB-C を取り外し、**R (RESET)** を押したまま USB-C を再接続して電源を入れます。
-- ボードに電源が入り、この機能に対応したスケッチが実行されている場合は、**R** を約 2 秒間押し続けます。
+- ボードの電源が入っており、この機能に対応したスケッチが実行されている場合は、**R** を約 2 秒間押し続けます。
 
 `XIAO035BOOT` ドライブが表示されたら **R** を離し、以下のいずれかの方法を選択します。
 
@@ -194,7 +197,7 @@ void loop() {
 
 **ステップ 2.** ビルド結果に `SUCCESS` と表示されたら、**Upload**（→）をクリックします。
 
-{/* Insert the toolbar Build and Upload screenshot here. */}
+{/* ツールバーの Build と Upload のスクリーンショットをここに挿入します。 */}
 
   </TabItem>
   <TabItem value="cli" label="コマンドライン">
@@ -211,7 +214,7 @@ pio run
 pio run -t upload
 ```
 
-{/* Insert the CH32X035 CLI upload screenshot here. */}
+{/* CH32X035 の CLI アップロードのスクリーンショットをここに挿入します。 */}
 
   </TabItem>
 </Tabs>
@@ -222,31 +225,31 @@ pio run -t upload
 
 **UF2 アップロードモードへの自動移行**
 
-以下の条件を満たしている場合、**Upload** をクリックすると、PlatformIO は USB シリアルポートを使用してボードを自動的に UF2 アップロードモードに移行できます。
+**Upload** をクリックすると、以下の条件が満たされている場合、PlatformIO は USB シリアルポートを使用してボードを自動的に UF2 アップロードモードに移行できます。
 
 - **自動移行が機能する場合。** アップロード時に PlatformIO が自動的に UF2 モードに移行するには、ボードで現在実行中のスケッチが `Serial.begin(...)` を呼び出す必要があります。**Upload** をクリックする前にシリアルモニターを閉じてください。
-- **手動で移行する場合。** 初回のアップロード時、または実行中のスケッチがこれらの条件を満たさない場合は、上記の R ボタンの手順に従って手動で UF2 モードに移行します。`XIAO035BOOT` が表示されたら、**Upload** をクリックします。
+- **手動で移行する場合。** 初回のアップロード時、または実行中のスケッチがこれらの条件を満たさない場合は、上記の R ボタンの手順に従って手動で UF2 モードに入ります。`XIAO035BOOT` が表示されたら、**Upload** をクリックします。
 
 :::
 
 ### 結果の確認
 
-ボードの再起動後、緑色の LED が 0.5 秒間点灯し、0.5 秒間消灯する動作を繰り返します。以下のターミナルのスクリーンショットは、USB CDC と TinyUF2 を使用したアップロードの完了を示しています。
+ボードの再起動後、緑色の LED が 0.5 秒間点灯し、0.5 秒間消灯する動作を繰り返します。以下のターミナルのスクリーンショットは、USB CDC と TinyUF2 を介したアップロードの完了を示しています。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-09-blink-uf2-upload-success.png" alt="The PlatformIO Upload task detects USB CDC, writes the UF2 firmware and reports success" style={{width:800, height:'auto'}}/></div>
 
-{/* Insert the GIF of the blinking XIAO CH32X035 onboard LED here. */}
+{/* XIAO CH32X035 のオンボード LED が点滅する GIF をここに挿入します。 */}
 
 ## Round Display for XIAO を使用したアナログ時計の製作
 
-このサンプルでは、XIAO CH32X035 と Round Display for XIAO を使用してアナログ時計を製作します。時計はディスプレイボードのリアルタイムクロックを読み取り、起動するたびに microSD カードにファイルを書き込みます。書き込みが成功すると、文字盤の下部にファイル名が表示されます。
+この例では、XIAO CH32X035 と Round Display for XIAO を使用してアナログ時計を作ります。時計はディスプレイボードのリアルタイムクロックを読み取り、起動するたびに microSD カードにファイルを書き込みます。書き込みが成功すると、文字盤の下部にファイル名が表示されます。
 
 ### ハードウェアの接続
 
 1. USB を取り外します。USB-C ポートが開口部に向くように、XIAO CH32X035 を Round Display for XIAO の背面にあるソケットに挿入します。
 2. FAT32 形式でフォーマットされた microSD カードを挿入し、USB を再接続します。
 
-### 時計プロジェクトを開いてアップロードする
+### 時計プロジェクトを開いてアップロード
 
 1. プロジェクトをダウンロードして展開します。VS Code で `platformio.ini` を含むフォルダーを開きます。
 
@@ -1303,7 +1306,7 @@ board_build.usb_cdc = false
 - USB-C を取り外し、**R（RESET）** を押したまま USB-C を再接続して電源を入れます。
 - ボードの電源が入っており、この機能に対応したスケッチが実行されている場合は、**R** を約2秒間押し続けます。
 
-ファイルマネージャーに `XIAO035BOOT` が表示されたら、**R** を離して **Upload** をもう一度クリックします。
+ファイルマネージャーに `XIAO035BOOT` が表示されたら、**R** を離して、もう一度 **Upload** をクリックします。
 
 ### TF ERROR は何を意味しますか？
 
@@ -1315,7 +1318,7 @@ board_build.usb_cdc = false
 
 ## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
+弊社製品をお選びいただき、ありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

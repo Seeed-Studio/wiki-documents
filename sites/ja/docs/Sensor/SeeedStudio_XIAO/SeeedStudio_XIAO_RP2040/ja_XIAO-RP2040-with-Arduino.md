@@ -1,5 +1,5 @@
 ---
-description: Arduino で Seeed Studio XIAO RP2040 を使う
+description: "XIAO RP2040（デュアルコア Cortex-M0+）の Arduino セットアップとピン多重化のガイド。デジタル I/O、4 本の ADC ピン、UART、I2C、SPI、オンボード RGB LED を解説します。"
 title: Arduino
 keywords:
   - xiao
@@ -9,7 +9,7 @@ last_update:
   date: 1/24/2023
   author: Spencer
 createdAt: '2023-01-16'
-updatedAt: '2026-08-06'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/XIAO-RP2040-with-Arduino/
 ---
 

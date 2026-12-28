@@ -1,5 +1,5 @@
 ---
-description: 24GHz mmWave Human Static Presence Lite
+description: "MR24HPC1 24 GHz FMCW mmWave Human Static Presence Module Lite outputting presence, motion energy, and distance over UART."
 title: 24GHz mmWave Human Static Presence Lite
 keywords:
   - mmWave_radar_sensor

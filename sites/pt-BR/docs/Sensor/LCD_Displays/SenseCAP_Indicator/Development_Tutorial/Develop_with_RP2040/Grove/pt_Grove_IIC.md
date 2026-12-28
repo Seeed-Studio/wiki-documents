@@ -1,15 +1,15 @@
 ---
-description: Grove IIC
+description: "Conecte sensores I2C externos à porta de expansão Grove I2C traseira, gerenciada pelo coprocessador RP2040 do SenseCAP Indicator."
 title: Grove IIC
 keywords:
-  - Tutorial de Desenvolvimento
+  - Tutorial de desenvolvimento
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_RP2040_Grove_IIC
 last_update:
   date: 5/23/2023
   author: Thomas
 createdAt: '2023-05-17'
-updatedAt: '2026-03-16'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/pt-br/SenseCAP_Indicator_RP2040_Grove_IIC/
 ---
 # **Visão Geral**

@@ -44,6 +44,28 @@
   width: 100% !important;
 }
 
+.clipHubMain {
+  flex: 1 1 100%;
+  max-width: 100%;
+  min-width: 0;
+  width: 100%;
+}
+
+.clipHubMain > :global(.row) {
+  margin: 0;
+}
+
+.clipHubMain > :global(.row) > :global(.col) {
+  min-width: 0;
+  padding: 0;
+}
+
+.clipHubPage :global(.theme-doc-breadcrumbs),
+.clipHubPage :global(.theme-doc-footer),
+.clipHubPage :global(.pagination-nav) {
+  display: none;
+}
+
 @media (max-width: 960px) {
   .fullWidthPage > main > div,
   .fullWidthPage :global(.container) {

@@ -13,11 +13,11 @@ slug: /recamera_pro_downloads
 sku: 10003420
 sidebar_position: 5
 last_update:
-  date: 09/21/2026
+  date: '2026-12-22'
   author: Rick
 url: https://wiki.seeedstudio.com/recamera_pro_downloads/
 createdAt: '2026-09-21'
-updatedAt: '2026-12-03'
+updatedAt: '2026-12-22'
 ---
 
 # Downloads and Release Notes
@@ -57,7 +57,7 @@ Version alignment rule: the Toolkit version must match the RKNN Runtime shipped 
 
 | Item | Download | Guide |
 | --- | --- | --- |
-| reCamera Pro Development Skill (for AI coding agents) | [Seeed-Projects/recamera-pro-development-skill](https://github.com/Seeed-Projects/recamera-pro-development-skill) | [Develop with AI Coding Agents](/recamera_pro_development_cpp_skill/) |
+| reCamera Pro Python SDK Skill (for AI coding agents) | [Seeed-Studio/recamera-pro-ext-api](https://github.com/Seeed-Studio/recamera-pro-ext-api) | [Use the Skill](/recamera_pro_python_sdk_skill/) |
 | Ultralytics (direct YOLO→RKNN export) | `pip install ultralytics` in the Toolkit environment | [Convert and Quantize Models](/recamera_pro_rknn_model_conversion/) |
 | Product page | [reCamera Pro (2GB)](https://www.seeedstudio.com/reCamera-Pro-2GB.html) | — |
 

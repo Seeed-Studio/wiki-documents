@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Cloud
+description: "Placa IoT Seeeduino Cloud que combina um MCU ATmega32U4 com um SoC Dragino HE OpenWrt Linux Wi-Fi de 2,4 GHz (compatível com Arduino Yun) e 2 portas Grove."
 title: Seeeduino Cloud
 keywords:
   - Seeeduino
@@ -10,7 +10,7 @@ last_update:
   date: 1/31/2023
   author: shuxu hu
 createdAt: '2023-02-01'
-updatedAt: '2026-03-13'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/Seeeduino_Cloud/
 ---
 

@@ -1,15 +1,15 @@
 ---
-description: 24GHz 毫米波睡眠呼吸监测
+description: "MR24BSD1 24 GHz 多普勒毫米波 UART 雷达传感器模块，用于非接触式人体睡眠呼吸和睡眠质量监测。"
 title: 24GHz 毫米波睡眠呼吸监测
 keywords:
-  - mmWave_radar_sensor
+  - 毫米波雷达传感器
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR24BSD1
 sku: 101990885
 last_update:
   date: 1/12/2023
   author: jianjing Huang
-createdAt: '2024-07-18'
+createdAt: '2023-01-12'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/Radar_MR24BSD1/
 ---

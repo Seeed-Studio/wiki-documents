@@ -741,6 +741,14 @@ After key regeneration, refresh the affected node's entry on the other devices a
 
 Compare packet delivery, SNR, and RSSI using the same modem preset rather than treating a single threshold as a pass/fail test. For better reception, use a correctly matched antenna in an open location away from obstructions and interference.
 
+### Why can other nodes hear my 1 W radio when I can’t hear them?
+
+A lower-power node may receive your 1 W transmission even when its reply is too weak for your radio to decode. This is an **asymmetric link**. Higher transmit power can extend your outgoing range without improving your receiver's sensitivity. Interference near your receiver can also mask the reply.
+
+1. Check that both radios use the same region, modem preset and frequency slot. For a channel test, match the channel name and key.
+2. In an open area at short range, take turns sending a few numbered messages on that channel. Check which numbers actually arrived at each end. A broadcast acknowledgment may just mean another node relayed the message.
+3. Repeat at the original distance. If only one direction becomes unreliable, raise the antennas or move the receiving node away from nearby transmitters and try again.
+
 ### Compatible Antenna
 
 Use a LoRa antenna that matches the operating frequency and supports at least 1 W RF input power.

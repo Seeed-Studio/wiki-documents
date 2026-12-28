@@ -1,6 +1,6 @@
 ---
-description: Introdução ao Seeed Studio XIAO SAMD21
-title: Introdução ao Seeed Studio XIAO SAMD21 Series
+description: "Placa Microchip ATSAMD21G18A Arm Cortex-M0+ (48 MHz, 256 KB de Flash, 32 KB de SRAM) com 11 pinos analógicos/digitais, DAC em D0 e variante Plus com 30 GPIOs e PMIC para bateria de íons de lítio."
+title: Primeiros passos com a série Seeed Studio XIAO SAMD21
 keywords:
   - xiao
 image: https://files.seeedstudio.com/wiki/Seeeduino-XIAO/img/get_sarted.webp
@@ -10,7 +10,7 @@ last_update:
   date: 10/12/2026
   author: shuxu hu
 createdAt: '2023-01-16'
-updatedAt: '2026-10-12'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/pt-br/Seeeduino-XIAO/
 ---
 

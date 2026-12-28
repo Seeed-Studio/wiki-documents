@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Lite
+description: "Seeeduino Lite Arduino Leonardo-compatible ATmega32U4 board with native USB HID support, selectable 3.3 V/5 V logic, and 2 onboard Grove connectors."
 title: Seeeduino Lite
 keywords:
   - Seeeduino

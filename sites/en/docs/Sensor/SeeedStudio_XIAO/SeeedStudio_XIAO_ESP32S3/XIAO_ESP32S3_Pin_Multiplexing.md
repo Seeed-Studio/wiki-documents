@@ -1,5 +1,5 @@
 ---
-description: Pin multiplexing with Seeed Studio XIAO ESP32-S3.
+description: "Pin multiplexing guide for XIAO ESP32-S3, Sense, and Plus covering digital I/O, PWM, 9 ADC pins (A11/GPIO41 and A12/GPIO42 lack ADC), UART, I2C, SPI, touch, and JTAG."
 title: Pin Multiplexing with Seeed Studio XIAO ESP32-S3 (Sense)
 keywords:
   - esp32s3

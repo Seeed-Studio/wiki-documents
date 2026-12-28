@@ -1,6 +1,6 @@
 ---
-description: Seeeduino Crypto (ATmega4809 ECC608)
-title: Seeeduino Crypto (ATmega4809 ECC608)
+description: "Seeeduino Crypto 开发板搭载 ATmega4809 MCU 和 Microchip ECC608 硬件 I2C 加密协处理器，配备 USB-C 接口和 2 个 Grove 接口。"
+title: Seeeduino Crypto（ATmega4809 ECC608）
 keywords:
   - Seeeduino
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -9,7 +9,7 @@ sku: 102010288
 last_update:
   date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-08-07'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/Seeeduino-Crypto-ATmega4809-ECC608/
 ---

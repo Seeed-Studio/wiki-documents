@@ -1,8 +1,8 @@
 ---
-description: EE03 10.3 英寸电子墨水驱动板快速上手
-title: EE03 快速上手
+description: "XIAO ePaper 显示驱动板 EE03 由 XIAO ESP32-S3 Plus 驱动，用于驱动 10.3 英寸单色电子纸显示屏，配备锂聚合物电池充电芯片和 3 个用户按钮。"
+title: EE03 入门指南
 keywords:
-  - 电子墨水
+  - 电子墨水屏
   - 驱动板
   - 10.3 英寸
   - ESP32

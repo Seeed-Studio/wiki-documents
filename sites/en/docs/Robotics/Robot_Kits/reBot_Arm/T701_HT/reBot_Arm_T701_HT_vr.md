@@ -78,13 +78,45 @@ Run the commands below from the SDK root. In each new terminal, return to that d
 conda activate t701-ht
 ```
 
+### Check the Connection
+
+Choose USB or WiFi and complete the checks for that mode before starting the stream UI.
+
+<Tabs defaultValue="usb" groupId="t701-vr-connection">
+<TabItem value="usb" label="USB (Wired)">
+
+On Ubuntu, install ADB with `sudo apt install adb` if needed. Enable developer mode and USB debugging on the headset, connect it to the computer with a USB data cable, then run the following command.
+
+```bash
+adb devices
+```
+
+If the status is `unauthorized`, allow USB debugging in the headset and run `adb devices` again. Continue once the status is `device`.
+
+</TabItem>
+<TabItem value="wifi" label="WiFi (Wireless)">
+
+Connect the headset and computer to the same LAN. WiFi mode requires no USB cable or ADB.
+
+On Ubuntu, install OpenSSL with `sudo apt install openssl` if needed. Then check the computer's LAN IP address and OpenSSL version.
+
+```bash
+hostname -I
+openssl version
+```
+
+Note the computer's IP address on the LAN shared with the headset. Ignore addresses for virtual adapters such as Docker or VPN interfaces.
+
+</TabItem>
+</Tabs>
+
 </section>
 
 <section className="section-card">
 
 ## Start Streaming
 
-In the first terminal, start the stream UI:
+Start the stream UI in the same terminal.
 
 ```bash
 python Quest_controller_stream/quest_stream_tui.py
@@ -95,17 +127,7 @@ Use Up/Down to select a field, Left/Right to adjust it, `E` to edit addresses or
 <Tabs defaultValue="usb" groupId="t701-vr-connection">
 <TabItem value="usb" label="USB (Wired)">
 
-#### Connection and Settings
-
-Enable developer mode on the headset, connect it to the computer running the SDK with a USB data cable, and authorize USB debugging in the headset. Check the connection in another terminal:
-
-```bash
-adb devices
-```
-
-The device must show status `device`. If it shows `unauthorized`, confirm authorization in the headset. On Ubuntu, install a missing `adb` with `sudo apt install adb`.
-
-Set the stream UI as follows:
+#### Stream Settings
 
 | Setting | Value |
 | --- | --- |
@@ -137,20 +159,7 @@ python Quest_controller_stream/start_stream_server.py --http-host 0.0.0.0 --http
 </TabItem>
 <TabItem value="wifi" label="WiFi (Wireless)">
 
-#### Connection and Settings
-
-Connect the headset and computer running the SDK to the same LAN. This mode does not require a USB cable, ADB, or USB debugging authorization.
-
-On the computer, find its LAN IP and check OpenSSL:
-
-```bash
-hostname -I
-openssl version
-```
-
-Use the computer's actual IP on that LAN, not a Docker or VPN adapter address. On Ubuntu, install a missing OpenSSL with `sudo apt install openssl`.
-
-Set the stream UI as follows:
+#### Stream Settings
 
 | Setting | Value |
 | --- | --- |

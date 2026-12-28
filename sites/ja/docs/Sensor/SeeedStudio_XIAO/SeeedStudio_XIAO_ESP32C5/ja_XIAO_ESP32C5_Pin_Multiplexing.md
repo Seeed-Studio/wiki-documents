@@ -1,17 +1,17 @@
 ---
 title: Seeed Studio XIAO ESP32-C5 のピン多重化
-description: ''
+description: "XIAO ESP32-C5（ESP32-C5 RISC-V）のピン多重化ガイド。PWM 対応 GPIO 11 本、ADC 5 チャンネル、UART 2 系統、I2C、SPI、裏面の JTAG パッドについて説明します。"
 keywords:
   - xiao
   - esp32c5
-  - pin_multiplexing
+  - ピン多重化
 image: https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/Seeed-Studio-XIAO-ESP32C5_1.webp
 slug: /xiao_esp32c5_pin_multiplexing
 last_update:
   date: 12/30/2025
   author: Zeller
 createdAt: '2025-12-30'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/xiao_esp32c5_pin_multiplexing/
 ---
 

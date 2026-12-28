@@ -1,6 +1,6 @@
 ---
 title: Multiplexación de pines con XIAO STM32C5
-description: ''
+description: "Guía de multiplexación de pines para XIAO STM32C5 (STM32C5A3CG Cortex-M33) que abarca E/S digital, PWM, ADC analógico y el uso de UART, I2C, SPI y RTC."
 keywords:
   - xiao
   - stm32
@@ -13,7 +13,7 @@ last_update:
   date: 08/26/2026
   author: Zeller
 createdAt: '2026-08-26'
-updatedAt: '2026-10-12'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/es/xiao_stm32c5_pin_multiplexing/
 ---
 import Tabs from '@theme/Tabs';

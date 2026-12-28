@@ -1,16 +1,16 @@
 ---
-description: XIAO CAN总线扩展板入门指南
-title: XIAO CAN总线扩展板
+description: "XIAO CAN 总线扩展板采用 MCP2515 SPI CAN 控制器和 SN65HVD230 收发器，适用于汽车和工业 CAN 2.0B 通信。"
+title: XIAO CAN 总线扩展板
 keywords:
   - Grove
-  - can bus
+  - CAN 总线
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /xiao-can-bus-expansion
 sku: 105100001
 last_update:
   date: 6/6/2023
   author: Stephen Lo
-createdAt: '2023-11-27'
+createdAt: '2023-06-06'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/xiao-can-bus-expansion/
 ---

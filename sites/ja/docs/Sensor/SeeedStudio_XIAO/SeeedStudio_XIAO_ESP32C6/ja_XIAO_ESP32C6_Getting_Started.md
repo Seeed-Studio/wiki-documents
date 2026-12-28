@@ -1,5 +1,5 @@
 ---
-description: Seeed Studio XIAO ESP32C6 の使用を開始する。
+description: "Espressif ESP32-C6 デュアル RISC-V（160 MHz、4 MB フラッシュ、512 KB SRAM）を搭載し、2.4 GHz Wi-Fi 6、BLE 5.0、Zigbee、Thread に対応したボード。11 個の PWM GPIO、7 個の ADC ピン、バッテリー充電機能を備えています。"
 title: Seeed Studio XIAO ESP32C6 入門ガイド
 image: https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/2/-/2-113991254-seeedxiao-esp32c6-font.jpg
 keywords:
@@ -14,7 +14,7 @@ last_update:
   date: 08/05/2024
   author: Spencer
 createdAt: '2024-03-29'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/xiao_esp32c6_getting_started/
 ---
 import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';

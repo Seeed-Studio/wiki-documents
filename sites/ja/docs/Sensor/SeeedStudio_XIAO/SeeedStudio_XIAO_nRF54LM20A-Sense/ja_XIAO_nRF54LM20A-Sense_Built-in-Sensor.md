@@ -1,10 +1,10 @@
 ---
-title: XIAO nRF54LM20A Sense 内蔵センサーの使用方法
+title: XIAO nRF54LM20A Sense の内蔵センサーの使い方
 description: ''
 keywords:
   - xiao
   - nrf54lm20a
-  - pin_multiplexing
+  - ピン多重化
 image: https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/XIAO_nRF54LM20A_IMU_MIC.webp
 slug: /xiao_nrf54lm20a_with_onboard
 sku: 100018440
@@ -12,11 +12,11 @@ last_update:
   date: 05/13/2026
   author: Zeller
 createdAt: '2025-05-15'
-updatedAt: '2026-09-02'
+updatedAt: '2026-09-01'
 url: https://wiki.seeedstudio.com/ja/xiao_nrf54lm20a_with_onboard/
 ---
 
-# XIAO nRF54LM20A Sense 内蔵センサーの使用方法
+# XIAO nRF54LM20A Sense の内蔵センサーの使い方
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/getting_start/8.IMU_MIC.png" style={{width:400, height:'auto'}}/></div>
 
@@ -41,23 +41,23 @@ url: https://wiki.seeedstudio.com/ja/xiao_nrf54lm20a_with_onboard/
   </table>
 </div>
 
-XIAO nRF54LM20A Sense には、マルチシナリオのアプリケーションをサポートする豊富なオンボードセンサーが搭載されています。姿勢認識用の 6 軸センサー LSM6DS3TR-C、PDM デジタル出力と無指向性集音に対応し、インテリジェントボイスシナリオに適したデジタル MEMS マイク MSM261DGT006 を備えています。本記事では、XIAO nRF54LM20A の豊富なオンボード周辺機能に基づく開発および使用方法を紹介します。
+XIAO nRF54LM20A Sense には、さまざまな用途に対応する豊富なオンボードセンサーが搭載されています。姿勢認識用の LSM6DS3TR-C 6軸センサーと、PDM デジタル出力および全指向性集音に対応し、インテリジェント音声用途に適した MSM261DGT006 デジタル MEMS マイクを備えています。この記事では、XIAO nRF54LM20A の豊富なオンボード周辺機器を使用した開発方法と使い方を紹介します。
 
 :::tip
 
-- 本記事は PlatformIO ビルドシステムと Zephyr RTOS をベースに開発されています。これらの使用経験がない場合は、[Getting Started With SeeedStudio XIAO nRF54LM20A](https://wiki.seeedstudio.com/ja/xiao_nrf54lm20a_sense_getting_started/) を参照してください。
+- この記事は PlatformIO ビルドシステムと Zephyr RTOS を使用して作成されています。これらを初めて使用する場合は、[SeeedStudio XIAO nRF54LM20A 入門ガイド](https://wiki.seeedstudio.com/ja/xiao_nrf54lm20a_sense_getting_started/)を参照してください。
 
 :::
 
 ## ハードウェアの準備
 
-本記事は XIAO nRF54LM20A Sense をベースに開発されており、事前に関連ハードウェアを準備する必要があります。
+この記事では XIAO nRF54LM20A Sense を使用します。必要なハードウェアを事前に準備してください。
 
 <div className="table-center">
 <table align="center">
  <tr>
    <th>Seeed Studio XIAO nRF54LM20A Sense</th>
-   <th>6x10 RGB WS2812 Matrix for Seeed Studio XIAO</th>
+   <th>Seeed Studio XIAO 用 6x10 RGB WS2812 マトリックス</th>
  </tr>
  <tr>
     <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/1X1A9197.jpg" style={{width:400, height:'auto'}}/></div></td>
@@ -80,20 +80,20 @@ XIAO nRF54LM20A Sense には、マルチシナリオのアプリケーション�
 
 ## IMU
 
-LSM6DS3TR-C は、3 軸デジタル加速度センサーと 3 軸デジタルジャイロスコープを統合した 6 軸センサーで、STMicroelectronics が提供する iNEMO 慣性計測ユニット (IMU) に属します。XIAO nRF54LM20A Sense では、このセンサーは割り込みトリガによるデータ出力をサポートします。加速度のフルスケールレンジは ±2/±4/±8/±16 g、角速度レンジは ±125/±250/±500/±1000/±2000 dps を備え、持続的な低消費電力モードをサポートしているため、さまざまな動作検知シナリオに適しています。オンボードチップは I2C プロトコルを介してこのセンサーと通信し、データを取得します。
+LSM6DS3TR-C は、3軸デジタル加速度センサーと3軸デジタルジャイロスコープを統合した6軸センサーで、STMicroelectronics が提供する iNEMO 慣性計測ユニット（IMU）の一つです。XIAO nRF54LM20A Sense では、このセンサーは割り込みをトリガーとするデータ出力に対応しています。加速度のフルスケール範囲は ±2/±4/±8/±16 g、角速度の範囲は ±125/±250/±500/±1000/±2000 dps で、常時低消費電力モードにも対応しているため、さまざまな動作検出用途に適しています。オンボードチップは I2C プロトコルを介してセンサーと通信し、データを取得します。
 :::tip
 
-- LSM6DS3TR-C の詳細については、[Product overview for LSM6DS3TR-C](https://www.st.com/en/mems-and-sensors/lsm6ds3tr-c.html) および [LSM6DS3TR-C Datasheet](https://www.st.com/resource/en/datasheet/lsm6ds3tr-c.pdf) を参照してください。
+- LSM6DS3TR-C の詳細については、[LSM6DS3TR-C 製品概要](https://www.st.com/en/mems-and-sensors/lsm6ds3tr-c.html)および [LSM6DS3TR-C データシート](https://www.st.com/resource/en/datasheet/lsm6ds3tr-c.pdf)を参照してください。
 
 :::
 
-### 6 軸データの取得
+### 6軸データの取得
 
-1. デバイスツリーファイル `app.overlay` を編集し、LSM6DS3TR-C が使用するハードウェアピンをデバイスツリーにバインドします。IMU_SDA と IMU_SCL を i2c30 ノードにバインドし、XIAO nRF54LM20A Sense 上の P0.08 および P0.07 に対応させます。割り込みトリガピン IMU_INT1 を P0.06 にバインドします。
+1. デバイスツリーファイル `app.overlay` を変更し、LSM6DS3TR-C が使用するハードウェアピンをデバイスツリーにバインドします。IMU_SDA と IMU_SCL を i2c30 ノードにバインドします。これらは XIAO nRF54LM20A Sense の P0.08 と P0.07 にそれぞれ対応します。割り込みトリガーピン IMU_INT1 を P0.06 にバインドします。
 
 :::tip
 
-- XIAO nRF54LM20A のピン配置については、[XIAO nRF54LM20A Sense Pin List](https://wiki.seeedstudio.com/ja/xiao_nrf54lm20a_getting_started/#ハードウェア概要) をクリックして詳細を確認してください。
+- XIAO nRF54LM20A のピン配置の詳細は、[XIAO nRF54LM20A Sense ピン一覧](https://wiki.seeedstudio.com/ja/xiao_nrf54lm20a_getting_started/#ハードウェア概要)をクリックして確認してください。
 
 :::
 
@@ -129,7 +129,7 @@ LSM6DS3TR-C は、3 軸デジタル加速度センサーと 3 軸デジタルジ
 
 ```
 
-2. prj.conf ファイルを編集し、I2C と割り込みトリガの設定を有効にします。
+2. prj.conf ファイルを変更し、I2C と割り込みトリガーの設定を有効にします。
 
 ```prj
 CONFIG_STDOUT_CONSOLE=y
@@ -152,7 +152,7 @@ CONFIG_CBPRINTF_COMPLETE=y
 
 ```
 
-3. 取得した 3 軸デジタル加速度データと 3 軸デジタルジャイロスコープデータを USB シリアルポート経由で出力するプログラムを書きます。
+3. 取得した3軸デジタル加速度センサーのデータと3軸デジタルジャイロスコープのデータを USB シリアルポート経由で出力するプログラムを作成します。
 
 <details>
 
@@ -369,10 +369,10 @@ int main(void)
 <br/>
 
 :::tip
-IMU の性能を直接検証したい場合は、Platform-seeedboards リポジトリをクローンし、examples ディレクトリ内の zephyr-imu サンプルを見つけてコンパイルし、プログラムを書き込んでテストを開始してください。
+IMU の性能を直接確認するには、Platform-seeedboards リポジトリをクローンし、examples ディレクトリ内の zephyr-imu サンプルを見つけて、プログラムをコンパイルして書き込むとテストを開始できます。
 
 <div class="github_container" style={{textAlign: 'center'}}>
-    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/boards" target="_blank" rel="noopener noreferrer">
+    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54lm20a/zephyr-imu" target="_blank" rel="noopener noreferrer">
     <strong><span><font color={'FFFFFF'} size={"4"}> ライブラリをダウンロード</font></span></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
@@ -381,15 +381,15 @@ IMU の性能を直接検証したい場合は、Platform-seeedboards リポジ�
 
 #### 結果
 
-ファームウェアを書き込んだ後、PC 上でシリアルポートアシスタントを開いてデータを確認できます。トリガー周波数は 12.5 Hz、間隔は 80 ミリ秒です。
+ファームウェアを書き込んだ後、PC でシリアルポートツールを開いてデータを確認できます。トリガー周波数は 12.5 Hz、間隔は 80 ミリ秒です。
 
-- 3 軸デジタル加速度センサ：X、Y、Z 各軸方向の加速度を測定します。
-- 3 軸デジタルジャイロスコープ：X、Y、Z 各軸周りの角速度を測定します。
+- 3 軸デジタル加速度センサー：X、Y、Z 軸方向の加速度を測定します。
+- 3 軸デジタルジャイロスコープ：X、Y、Z 軸周りの角速度を測定します。
 
 :::tip
 
-1. シリアルモニタでデータを確認する際は、ボーレートを 115200 に設定してください。
-2. PlatformIO IDE のシリアルモニタ用に、**platformio.ini** 設定ファイル内でもボーレートを 115200 に指定してください。
+1. シリアルモニターでデータを確認する際は、ボーレートを 115200 に設定してください。
+2. PlatformIO IDE のシリアルモニターを使用するには、**platformio.ini** 設定ファイルでボーレートを 115200 に指定してください。
 
 ```ini
 [env:seeed-xiao-nrf54lm20a]
@@ -403,21 +403,21 @@ monitor_speed = 115200
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboar_imu_1.png" style={{width:800, height:'auto'}}/></div>
 
-### 応用
+### 応用例
 
-IMU は 3 軸加速度データを融合して、姿勢認識のためのピッチ、ヨー、ロールの姿勢角を算出できます。また、対応するコントローラと連携してモーションコントロールを実現したり、姿勢トリガによるウェイクアップなどの低消費電力シナリオに適用することもできます。
+IMU は 3 軸の加速度データを融合してピッチ、ヨー、ロールの姿勢角を算出し、姿勢を認識できます。また、対応するコントローラーと連携してモーション制御を実現したり、姿勢をトリガーとするウェイクアップなどの低消費電力用途に使用したりできます。
 
-#### Electronic Ocean
+#### 電子の海
 
-これは XIAO nRF54LM20A Sense のオンボード IMU をベースにしたサンプルです。姿勢データを収集し、加速度情報を融合して、動作状態を RGB ライトパネル上にマッピングし、視覚的な海のリズム効果を実現します。
+これは XIAO nRF54LM20A Sense のオンボード IMU を使用したサンプルです。姿勢データを収集し、加速度情報を融合して動きの状態を RGB ライトパネルに反映することで、海のリズムを視覚的に表現します。
 
-- **傾きによる水位制御** — 左右のロール傾きで水位の高さを調整
-- **波アニメーション** — 3 層の周波数を重ね合わせた波面、2D 波の伝播と端での反射効果
-- **流体慣性** — 慣性を持つ水面；急激な傾きでオーバーシュートが発生し、その後の揺り戻しが生じる
-- **反転検出** — ボードを反転させると表示が自動的にミラー反転
-- **ダイナミックカラー** — 各列ごとにランダムなグラデーションの海の色調に切り替え
+- **傾きによる水位制御** — 左右のロール方向の傾きで水位の高さを調整
+- **波のアニメーション** — 3 層の周波数を重ね合わせた波面、2 次元の波の伝播と端での反射効果
+- **流体の慣性** — 運動量を持つ水面。急に傾けると行き過ぎが生じ、その後水面が揺り戻されます
+- **反転検出** — ボードを裏返すと表示が自動的に反転
+- **動的な色** — 各列の海の色調をランダムなグラデーションで切り替え
 
-さらに、main.c 内のマクロ定義を通じて、ボードの RGB 配列設定を変更することもできます。
+また、main.c のマクロ定義を通じて、ボードの RGB 配列の設定を変更できます。
 
 ```cpp
 #define COLS 10          // Number of matrix columns
@@ -432,7 +432,7 @@ IMU は 3 軸加速度データを融合して、姿勢認識のためのピッ�
 
 1. 対応するプログラム [imu_ocean-main.c](https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/RES/imu_ocean_main.c) の内容をコピーし、main.c に貼り付けます。<br/>
 
-2. デバイスツリーファイル `app.overlay` を修正します。
+2. デバイスツリーファイル `app.overlay` を変更します。
 
 ```dts
 &lsm6ds3tr_c {
@@ -512,7 +512,7 @@ IMU は 3 軸加速度データを融合して、姿勢認識のためのピッ�
 };
 ```
 
-3. IMU 使用に関連する設定を有効にします
+3. IMU の使用に関連する設定を有効にします
 
 ```prj
 CONFIG_STDOUT_CONSOLE=y
@@ -536,25 +536,25 @@ CONFIG_FAULT_DUMP=2
 CONFIG_LOG_MODE_IMMEDIATE=y
 ```
 
-- デバイスを振ると、海の波のビジュアルエフェクトがトリガーされます。
+- デバイスを振ると、海の波の視覚効果が表示されます。
 
 <div class="video-container">
 <iframe width="560" height="315" src="https://www.youtube.com/embed/WHPSAryN-W4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div><br/>
 
-- 同時に、シリアルポートからも対応する IMU データと現在の波の水位高さが出力されます。
+- 同時に、対応する IMU データと現在の波の水位もシリアルポートに出力されます。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_imu_2.png" style={{width:800, height:'auto'}}/></div>
 
 #### IMU ウェイクアップ
 
-このルーチンでは、電源投入後に RGB のグリーンチャネルが点灯して消灯し、その後システムは超低消費電力スリープモードに入ります。ボードがタップを検出すると、割り込みによって XIAO nRF54LM20A Sense がウェイクアップします。タップイベントは記録され、シリアルポート経由で出力されます。
+このプログラムでは、電源投入後に RGB の緑色チャンネルが点灯してから消灯し、システムが超低消費電力のスリープモードに入ります。ボードがタップを検出すると、割り込みによって XIAO nRF54LM20A Sense がウェイクアップします。タップイベントは記録され、シリアルポートに出力されます。
 
-IMU ウェイクアップ機能を実装するには、このルーチンをダウンロードしてください。
+IMU ウェイクアップ機能を実装するためのプログラムをダウンロードします。
 
-1. [imu-click-main.c](https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/RES/imu_click_main.c) プログラムをダウンロードし、その内容で main.c を置き換えます。
+1. [imu-click-main.c](https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/RES/imu_click_main.c) プログラムをダウンロードし、main.c の内容を置き換えます。
 
-2. デバイスツリーファイル `app.overlay` を修正し、必要なノード設定を追加します。
+2. デバイスツリーファイル `app.overlay` を変更し、必要なノード設定を追加します。
 
 ```dts
 /*
@@ -624,7 +624,7 @@ IMU ウェイクアップ機能を実装するには、このルーチンをダ�
 };
 ```
 
-3. prj.conf で IMU に関連する設定を有効にします
+3. prj.conf で関連する IMU の設定を有効にします
 
 ```prj
 CONFIG_STDOUT_CONSOLE=y
@@ -650,29 +650,29 @@ CONFIG_LOG_MODE_IMMEDIATE=y
 ```
 
 <br/>
-- 書き込みと電源投入後、RGB-G LED が短時間点滅します。ボード上の任意の場所をタップすると RGB-G LED が点灯します。
+- 書き込み後に電源を入れると、RGB-G LED が短く点灯します。ボード上の任意の場所をタップすると、RGB-G LED が点灯します。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_imu_3_1.gif" style={{width:800, height:'auto'}}/></div>
 
-- 同時に、タップイベント情報もシリアルポート経由で出力されます。
+- 同時に、タップイベントの情報もシリアルポートに出力されます。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_imu_3.png" style={{width:800, height:'auto'}}/></div>
 <br/>
 :::tip
 
-検知位置はあくまで参考値です。正確なタップ位置の認識は、IMU フュージョン制御アルゴリズムに依存します。
+検出位置は参考情報です。タップ位置を正確に認識できるかどうかは、IMU のセンサーフュージョン制御アルゴリズムに依存します。
 
 :::
 
 ## RTC
 
-XIAO nRF54LM20A Sense に採用されているチップには GRTC ハードウェアリソースが内蔵されており、追加の RTC モジュールなしで RTC 機能を実現できます。
+XIAO nRF54LM20A Sense に採用されているチップには GRTC ハードウェアリソースが内蔵されており、追加の RTC モジュールなしで RTC 機能を利用できます。
 
-RTC はタイムスタンプカウントをサポートしており、電源断後も動作時間を記録できるため、ログ記録や時間追跡が容易になります。
+RTC はタイムスタンプのカウントに対応し、電源が切れた後も稼働時間を記録できるため、ログの記録や時間の追跡に役立ちます。
 
-このセクションでは、XIAO nRF54LM20A Sense 上で実装されたサンプルプログラムを紹介します。電源投入後、RTC を介してコンパイル時刻からのタイムスタンプを取得し、1 秒ごとにデータを出力します。System OFF モードに入った後は、RTC アラームによってシステムがウェイクアップし、カウントを継続します。
+このセクションでは、XIAO nRF54LM20A Sense で実装されたサンプルプログラムを紹介します。電源投入後、RTC を介してコンパイル時刻からのタイムスタンプを取得し、1 秒ごとにデータを出力します。システムオフモードに入った後は、RTC アラームによってシステムが復帰し、カウントを続行します。
 
-1. [rtc-main.c](https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/RES/rtc-main.c) を main.c ファイルにコピーします。RTC 関数を使用してタイムスタンプを出力します。
+1. [rtc-main.c](https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/RES/rtc-main.c) を main.c ファイルにコピーします。RTC 機能を使用してタイムスタンプを出力します。
 
 2. デバイスツリー `app.overlay` を変更して、RTC ノードを有効にします。
 
@@ -734,31 +734,31 @@ CONFIG_NEWLIB_LIBC=y
 
 ### 結果
 
-- プログラムはコンパイルおよび書き込み時刻からカウントを開始します。シリアルポートツールを開いて動作状況を確認すると、期待されるすべての機能が実装されていることがわかります。
+- プログラムはコンパイルと書き込みの時刻からカウントを開始します。シリアルポートツールを開いて動作を確認すると、想定されたすべての機能が実装されています。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_rtc_1.png" style={{width:800, height:'auto'}}/></div>
 <br/>
 
-## MIC 
+## マイク 
 
-XIAO nRF54LM20A Sense には、音声入力用に MSM261DGT006 デジタル MEMS マイクロフォンが搭載されています。PDM インターフェースを介して直接接続され、ADC を必要としません。ウェアラブルデバイス、スマートデバイス、音声認識、音声録音など、音響センシング機能を必要とするアプリケーションシナリオに適しています。
+XIAO nRF54LM20A Sense には、音声入力用の MSM261DGT006 デジタル MEMS マイクが搭載されています。ADC を必要とせず、PDM インターフェースを介して直接接続されます。ウェアラブルデバイス、スマートデバイス、音声認識、録音など、音響センシング機能を必要とする用途に適しています。
 
 :::tip
 
-XIAO nRF54LM20A シリーズの中で、マイクロフォンを搭載しているのは XIAO nRF54M20A Sense のみであり、開発ボードの左下に配置されています。
+XIAO nRF54LM20A シリーズのうち、マイクを搭載しているのは XIAO nRF54M20A Sense のみで、マイクは開発ボードの左下隅にあります。
 
 :::
 
-### 音声録音と BLE アップロード
+### 録音と BLE アップロード
 
-このセクションでは、音声サンプルを通してマイクロフォン機能をデモします。具体的な手順は次のとおりです。
+このセクションでは、音声のサンプルを通じてマイク機能を紹介します。具体的な手順は次のとおりです。
 
-- BOOT ボタンを押すと RGB-G LED が点灯し、録音を開始します。もう一度押すと録音を停止します（最大 10 秒）。
-- 録音後、音声ファイルは Bluetooth 経由でホストコンピュータに送信されます。送信中は RGB-G LED が点滅します。
-- Windows 上で受信用スクリプトを実行し、音声ファイルを `./recordings` ディレクトリに保存します。
-- 送信が完了すると RGB-G LED は消灯します。
+- BOOT ボタンを押すと、RGB-G LED が点灯したままになり、録音が始まります。もう一度押すと録音が停止します（最大 10 秒）。
+- 録音後、音声ファイルが Bluetooth 経由でホストコンピューターに送信されます。送信中は RGB-G LED が点滅します。
+- Windows で受信スクリプトを実行し、音声ファイルを `./recordings` ディレクトリに保存します。
+- 送信が完了すると、RGB-G LED が消灯します。
 
-1. <a href="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/main.c" download>mic-main.c</a> のプログラムを `main.c` にコピーします。
+1. <a href="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/main.c" download>mic-main.c</a> からプログラムを `main.c` にコピーします。
 
 2. デバイスツリーファイル `app.overlay` を変更して、BLE ノードをバインドします。
 
@@ -799,7 +799,7 @@ XIAO nRF54LM20A シリーズの中で、マイクロフォンを搭載してい�
 };
 ```
 
-2. `prj.conf` ファイルを変更して、Bluetooth とマイクロフォン用の設定を有効にし、Bluetooth デバイス名を **XIAO-MIC** に設定します。
+2. `prj.conf` ファイルを変更して Bluetooth とマイクの設定を有効にし、Bluetooth デバイス名を **XIAO-MIC** に設定します。
 
 ```prj
 # ===== Audio / DMIC =====
@@ -868,9 +868,9 @@ CONFIG_BT_CTLR_ASSERT_OPTIMIZE_FOR_SIZE=n
 
 ### 結果
 
-プログラムをコンパイルして書き込み、その後 Windows コンピュータ上でスクリプトを使用して Bluetooth 経由で録音音声を受信します。
+プログラムをコンパイルして書き込み、Windows コンピューターでスクリプトを使用して、録音した音声を Bluetooth 経由で受信します。
 
-1. Python スクリプトを実行します
+1. Python スクリプトを実行する
 
 実行前に必要な依存ライブラリをインストールします。
 
@@ -1053,29 +1053,29 @@ python ble_recorder_receiver.py
 ```
 
 :::tip
-BLE UUID はすでに Python プログラム内で設定されているため、スクリプトを実行すると自動的に接続されます。
+BLE UUID は Python プログラムに設定済みのため、スクリプトを実行すると自動的に接続されます。
 :::
 
 2. 結果を確認する
 
-- BOOT キーを押して録音を開始します。緑色の RGB LED が点灯している場合は、録音中であることを示します。マイクに向かって大きな声で話し、再度 BOOT キーを押して録音を停止します。緑色の RGB LED が点滅している場合は、オーディオファイルを送信中であることを意味します。
+- BOOT キーを押して録音を開始します。RGB LED が緑色に点灯している間は録音中です。マイクに向かって大きな声で話し、もう一度 BOOT キーを押して録音を停止します。RGB LED が緑色に点滅している間は音声ファイルを送信中です。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_mic_1.gif" style={{width:800, height:'auto'}}/></div>
 <br/>
 
-- シリアルポートを開くとログが出力されます。ボーレートを 921600 に設定してください。
+- シリアルポートを開くと、ログが出力されます。ボーレートを 921600 に設定してください。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_mic_2.png" style={{width:800, height:'auto'}}/></div>
 <br/>
 
-- 受信したオーディオファイルとそのバイトサイズが表示されます。
+- 受信した音声ファイルとそのバイトサイズが表示されます。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54LM20A/getting_start/onboard_mic_3.png" style={{width:800, height:'auto'}}/></div>
 <br/>
 
-## 技術サポートと製品ディスカッション
+## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。私たちは、製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートを提供しています。お好みやニーズに応じてお選びいただける、複数のコミュニケーションチャネルをご用意しています。
+弊社製品をお選びいただき、ありがとうございます。製品をできるだけ快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

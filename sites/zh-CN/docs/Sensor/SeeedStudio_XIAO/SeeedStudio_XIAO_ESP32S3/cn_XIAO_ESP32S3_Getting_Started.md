@@ -1,6 +1,6 @@
 ---
-description: Seeed Studio XIAO ESP32-S3 系列快速上手。
-title: Seeed Studio XIAO ESP32-S3 系列快速上手
+description: "搭载 Espressif ESP32-S3R8 双核 Xtensa LX7（240 MHz、8 MB OPI PSRAM、8/16 MB 闪存）的 Wi-Fi/BLE 5.0 系列；Sense 增加了 OV5640 摄像头、PDM 麦克风和 microSD，Plus 增加了 9 个 GPIO。"
+title: Seeed Studio XIAO ESP32-S3 系列入门指南
 keywords:
   - esp32s3
   - xiao
@@ -12,7 +12,7 @@ last_update:
   date: 11/24/2026
   author: Luki
 createdAt: '2023-03-22'
-updatedAt: '2026-11-24'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/xiao_esp32s3_getting_started/
 ---
 import Tabs from '@theme/Tabs';

@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Lotus Cortex-M0+
+description: "Seeeduino Lotus Cortex-M0+ 32-bit ATSAMD21G18 (48 MHz, 256 KB Flash, 3.3 V logic) development board with 12 onboard Grove connectors."
 title: Seeeduino Lotus Cortex-M0+
 keywords:
   - Seeeduino

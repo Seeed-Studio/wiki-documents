@@ -1,13 +1,13 @@
 ---
-description: Design de PCB para XIAO
-title: Design de PCB para XIAO
+description: "Crie PCBs de suporte e esquemas personalizados com footprints e modelos 3D verificados do Seeed Studio XIAO no Flux.ai."
+title: Projeto de PCB para XIAO
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /PCB_Design_XIAO
 last_update:
   date: 11/07/2023
   author: Matthew
 createdAt: '2023-11-20'
-updatedAt: '2026-03-12'
+updatedAt: '2025-09-30'
 url: https://wiki.seeedstudio.com/pt-br/PCB_Design_XIAO/
 ---
 

@@ -1,15 +1,15 @@
 ---
-description: OpenAI X SenseCAP Indicator 概要
+description: "OpenAI ChatGPTの音声・テキストアシスタントとDALL-Eの画像生成を、SenseCAP Indicatorの4インチESP32-S3タッチディスプレイに統合します。"
 title: SenseCAP Indicator X OpenAI 概要
 keywords:
-  - Get Started with SenseCAP Indicator
+  - SenseCAP Indicatorの入門ガイド
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_OpenAI_X_Overview
 sidebar_position: 1
 last_update:
   date: 11/16/2023
   author: Spencer
-createdAt: '2025-05-27'
+createdAt: '2023-05-17'
 updatedAt: '2025-12-10'
 url: https://wiki.seeedstudio.com/ja/SenseCAP_Indicator_OpenAI_X_Overview/
 ---

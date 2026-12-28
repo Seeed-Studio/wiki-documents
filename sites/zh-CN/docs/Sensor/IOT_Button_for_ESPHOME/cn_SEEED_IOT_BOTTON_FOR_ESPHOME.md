@@ -1,6 +1,6 @@
 ---
-description: 将 Seeed Studio IoT 按钮连接到 ESPHome
-title: 将 Seeed Studio IoT 按钮连接到 ESPHome
+description: "使用 ESPHome 和 Home Assistant 为基于 ESP32-C6 的 Seeed Studio IoT Button 配置单击、双击和长按 Wi-Fi 自动化触发器。"
+title: 将 Seeed Studio IoT Button 连接到 ESPHome
 keywords:
   - ESPHOME
   - IoT Button
@@ -10,8 +10,8 @@ slug: /iot_button_for_esphome
 last_update:
   date: 03/14/2025
   author: qiuyu wei, Citric
-createdAt: '2025-08-07'
-updatedAt: '2025-08-18'
+createdAt: '2024-11-11'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/cn/iot_button_for_esphome/
 ---
 

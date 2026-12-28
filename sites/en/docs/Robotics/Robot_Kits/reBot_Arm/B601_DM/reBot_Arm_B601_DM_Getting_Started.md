@@ -57,9 +57,9 @@ import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
   <strong>6-DOF Robotic Arm · Multi-Motor Support · Kinematics Solver · Trajectory Planning · Fully Open Source</strong>
 </p>
 
-<p align="center">
+<div align="center">
   The reBot Arm project is open source on [GitHub](https://github.com/Seeed-Projects/reBot-DevArm)—please visit the repository and give it a Star! The repository contains the complete BOM. This guide will help you get started with the B601-DM, from assembly to operation.
-</p>
+</div>
 
 <GitHubStarButton owner="Seeed-Projects" repo="reBot-DevArm" />
 
@@ -227,7 +227,9 @@ Use G-clamps to secure the B601 DM to a stable, flat tabletop. After securing it
       <h4>Connect the Cables</h4>
       <p className="rebot-step-label">Step 4</p>
 
-Make sure the power is disconnected before starting. The connections consist of two paths:
+If you are installing a discharge module, skip to [Connect the discharge module](#discharge-module) for the follower arm wiring.
+
+For standard wiring without a discharge module, disconnect the power supply and follow the signal and power paths below.
 
 * **Signal path (arm -> signal/power separation board -> USB-CAN driver board -> computer)**
   1. Use an XT30 2+2 cable to connect the first motor at the bottom to the signal/power separation board.
@@ -249,6 +251,150 @@ Make sure the power is disconnected before starting. The connections consist of 
 </section>
 
 </div>
+
+### Connect the discharge module (optional) {#discharge-module}
+
+When the arm slows down, the motors feed energy back into the power supply. The [B601-DM discharge module](https://www.seeedstudio.com/Rebotic-Power-Discharge-Module-for-reBot-Arm-B601-DM-p-6988.html) dissipates this energy through a braking resistor to reduce the risk of an overvoltage shutdown.
+
+:::warning
+Disconnect power before connecting or removing any cables. Use a **24 V supply and a 24 V discharge module** for the B601-DM. The 48 V components used with the B601-RS are incompatible with the B601-DM.
+:::
+
+Unpack the module and locate the power input (**PWR IN**), arm output (**PWR OUT**) and **CAN IN** terminals. Leave the two white braking resistor wires connected to **R−** and **R+**.
+
+<div align="center">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/ports.webp" alt="Power and signal input, arm output and CAN IN terminals on the discharge module" width={1440} height={1080} loading="lazy" style={{width: "100%", maxWidth: 560, height: "auto"}} />
+</div>
+
+Choose one wiring method. Connect directly if your PCAN adapter has **H** and **L** terminals. To keep the signal/power separation board, check that the module input is marked **SIG IN** and accepts an **XT30 (2+2)** connector. You will need one extra straight-to-straight cable.
+
+<Tabs>
+
+<TabItem value="pcan" label="Direct to PCAN">
+
+<div className="rebot-step-flow">
+<section className="rebot-step-item">
+  <span className="rebot-step-number">1</span>
+  <div className="rebot-step-content">
+    <h4>Insert the CAN wires</h4>
+    <p className="rebot-step-label">Step 1</p>
+
+Take the two black insulated wires from the cable kit. Loosen the **H** and **L** screws on **CAN IN** with a screwdriver. Insert one wire into each terminal. Label the free ends H and L so you can tell them apart.
+
+<div className="rebot-power-gallery">
+  <figure className="rebot-power-gallery-item">
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/loosen-can.webp" alt="Loosening the CAN IN terminal screws" width={1440} height={1080} loading="lazy" />
+  </figure>
+  <figure className="rebot-power-gallery-item">
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/can-wires.webp" alt="Black wires inserted into the H and L terminals" width={1440} height={1080} loading="lazy" />
+  </figure>
+</div>
+
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">2</span>
+  <div className="rebot-step-content">
+    <h4>Secure the wires and connect the PCAN adapter</h4>
+    <p className="rebot-step-label">Step 2</p>
+
+Tighten both screws and gently tug each wire to check that it is secure. Connect the free ends to the PCAN adapter, matching **H to H** and **L to L**.
+
+<div className="rebot-power-gallery">
+  <figure className="rebot-power-gallery-item">
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/secure-can.webp" alt="Tightening the H and L terminal screws" width={1440} height={1080} loading="lazy" />
+  </figure>
+  <figure className="rebot-power-gallery-item">
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/pcan.webp" alt="Two black signal wires between CAN IN and the PCAN adapter" width={1440} height={1080} loading="lazy" />
+  </figure>
+</div>
+
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">3</span>
+  <div className="rebot-step-content">
+    <h4>Connect the power and arm cables</h4>
+    <p className="rebot-step-label">Step 3</p>
+
+With power still disconnected, plug the **XT30** power cable into **PWR IN**. Connect **PWR OUT** to Motor 1 at the base of the arm with an **XT30 (2+2)** power and signal cable.
+
+<div className="rebot-power-gallery">
+  <figure className="rebot-power-gallery-item">
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/xt30-input.webp" alt="XT30 power plug entering PWR IN" width={1440} height={1080} loading="lazy" />
+  </figure>
+  <figure className="rebot-power-gallery-item">
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/direct-wiring.webp" alt="Completed direct connections from the PCAN adapter, supply and arm to the module" width={1440} height={1080} loading="lazy" />
+  </figure>
+</div>
+
+  </div>
+</section>
+</div>
+
+</TabItem>
+
+<TabItem value="splitter" label="With splitter board">
+
+<div className="rebot-step-flow">
+<section className="rebot-step-item">
+  <span className="rebot-step-number">1</span>
+  <div className="rebot-step-content">
+    <h4>Prepare two power and signal cables</h4>
+    <p className="rebot-step-label">Step 1</p>
+
+Use two **XT30 (2+2)** cables with straight connectors at both ends. With power off, connect the power supply and USB-CAN adapter to the board as shown in the standard wiring instructions above. If a cable already connects the board to the arm, unplug it at the arm and reuse it in the next step.
+
+<div align="center">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/straight-cables.webp" alt="Two XT30 (2+2) cables with straight connectors at both ends" width={1440} height={1080} loading="lazy" style={{width: "100%", maxWidth: 560, height: "auto"}} />
+</div>
+
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">2</span>
+  <div className="rebot-step-content">
+    <h4>Connect the board to the module input</h4>
+    <p className="rebot-step-label">Step 2</p>
+
+Connect the first cable from the **XT30 (2+2)** output on the board to **PWR IN / SIG IN** on the module. This cable carries both power and CAN signals. Leave the **CAN IN** screw terminals unused.
+
+<div className="rebot-power-gallery">
+  <figure className="rebot-power-gallery-item">
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/board-input.webp" alt="First cable plugged into PWR IN / SIG IN on the module" width={750} height={563} loading="lazy" />
+  </figure>
+  <figure className="rebot-power-gallery-item">
+    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/splitter.webp" alt="Other end of the first cable connected to the splitter board output" width={750} height={563} loading="lazy" />
+  </figure>
+</div>
+
+  </div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number">3</span>
+  <div className="rebot-step-content">
+    <h4>Connect the module output to the arm</h4>
+    <p className="rebot-step-label">Step 3</p>
+
+Connect the second cable from **PWR OUT** to Motor 1 at the base of the arm. Trace the cables to confirm the order **splitter board → discharge module → arm**.
+
+<div align="center">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/board-wiring.webp" alt="Discharge module wired between the splitter board and the arm base" width={750} height={563} loading="lazy" style={{width: "100%", maxWidth: 560, height: "auto"}} />
+</div>
+
+  </div>
+</section>
+</div>
+
+</TabItem>
+
+</Tabs>
+
+**Before power-on**, check that the supply voltage matches both the module and the arm. Verify the input and output connections and check that all plugs and terminals are secure. Power on only after securing the arm and clearing its workspace. Leave the computer end of the USB cable unplugged until serial-port binding.
 
 ## Step 2: Reset Motors ID
 

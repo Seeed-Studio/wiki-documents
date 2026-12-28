@@ -630,6 +630,14 @@ Um sinal forte pode sobrecarregar o receptor do P1, fazendo com que ele perca me
 
 **Teste com o transmissor próximo em modo ocioso.** Se a recepção voltar, aumente a distância entre as antenas e passe os cabos separadamente.
 
+### Por que consigo ver o repetidor, mas não recebo resposta?
+
+Receber um anúncio indica que um pacote do repetidor chegou ao seu Companion, possivelmente por meio de outro repetidor. O repetidor pode transmitir com potência mais alta ou ter mais interferência em sua localização, por isso pode não receber sua solicitação. Isso é um **enlace assimétrico**.
+
+1. Faça corresponder a frequência, a largura de banda, o fator de espalhamento e a taxa de codificação nos dois rádios.
+2. Com o Companion próximo e em linha de visada desobstruída, abra o contato do repetidor e use o **Ping**, se disponível. Uma resposta confirma a comunicação de ida e volta. Um tempo limite esgotado, por si só, não indica em qual direção houve falha.
+3. Repita o teste a partir do local original. Se o Ping funcionar apenas a curta distância, melhore o posicionamento da antena e verifique se há interferência perto do repetidor.
+
 ### Corrente de carregamento
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/solar_node_diagram.png" alt="pir" width={800} height="auto" /></p>

@@ -1,5 +1,5 @@
 ---
-description: Get Started with SenseCAP Indicator Native Firmware
+description: "Use SenseCAP Indicator D1, D1S, D1Pro, and D1L factory firmware for real-time SCD41 CO2, SGP40 tVOC, Grove temperature-humidity display, and LoRaWAN data uplink."
 title: Native Firmware
 keywords:
   - SenseCAP Indicator

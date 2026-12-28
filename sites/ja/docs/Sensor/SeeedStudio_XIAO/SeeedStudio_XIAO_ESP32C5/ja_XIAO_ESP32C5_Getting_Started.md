@@ -1,6 +1,6 @@
 ---
 title: Seeed Studio XIAO ESP32-C5 入門
-description: ''
+description: "Espressif ESP32-C5 32ビット RISC-V（240 MHz、8 MB PSRAM、8 MB Flash）を搭載した、2.4/5 GHz デュアルバンド Wi-Fi 6 および BLE 5 対応ボード。GPIO6 でバッテリー電圧を検出できます（GPIO26 で有効化）。"
 keywords:
   - xiao
   - esp32c5
@@ -11,7 +11,7 @@ last_update:
   author: Zeller
   sidebar_position: 0
 createdAt: '2025-12-15'
-updatedAt: '2026-09-11'
+updatedAt: '2026-12-01'
 url: https://wiki.seeedstudio.com/ja/xiao_esp32c5_getting_started/
 ---
 ## はじめに

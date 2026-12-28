@@ -1,5 +1,5 @@
 ---
-description: Seeed Studio XIAO nRF52840（Sense）上的引脚复用
+description: "XIAO nRF52840 和 nRF52840 Sense 的引脚复用指南，涵盖两个 Arduino 核心中的 11 个数字/PWM 引脚、6 个 ADC 通道（AIN0-AIN5）、UART、I2C 和 SPI。"
 title: 两个版本的引脚复用
 keywords:
   - xiao
@@ -9,7 +9,7 @@ last_update:
   date: 1/11/2023
   author: shuxu hu
 createdAt: '2023-01-16'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/XIAO-BLE-Sense-Pin-Multiplexing/
 ---
 

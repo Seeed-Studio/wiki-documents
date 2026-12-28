@@ -1,5 +1,5 @@
 ---
-description: Introducción a la Serie SeeedStudio XIAO
+description: "Descripción general y comparación de especificaciones de la familia de MCU Seeed Studio XIAO, del tamaño de un pulgar, con ESP32, nRF52/nRF54, RP2040/RP2350, SAMD21, RA4M1, MG24, STM32C5 y CH32X035."
 title: INTRODUCCIÓN A XIAO
 keywords:
   - xiao
@@ -10,7 +10,7 @@ last_update:
   date: 11/24/2026
   author: Citric
 createdAt: '2023-07-10'
-updatedAt: '2026-08-27'
+updatedAt: '2026-11-24'
 url: https://wiki.seeedstudio.com/es/SeeedStudio_XIAO_Series_Introduction/
 ---
 

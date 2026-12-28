@@ -1,15 +1,15 @@
 ---
-description: Seeeduino の使い方ガイド
-title: Seeeduino の使い方ガイド
+description: "Seeeduino ATmega328P および SAMD21 ボード向けの Arduino IDE のクイックスタート設定、USB ドライバーのインストール、Blink スケッチのチュートリアル。"
+title: Seeeduino 入門
 keywords:
   - Seeeduino_Series
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Getting_Started_with_Seeeduino
 last_update:
-  date: 05/15/2025
+  date: 1/12/2022
   author: hushuxu
-createdAt: '2025-05-27'
-updatedAt: '2025-09-17'
+createdAt: '2023-01-30'
+updatedAt: '2023-05-26'
 url: https://wiki.seeedstudio.com/ja/Getting_Started_with_Seeeduino/
 ---
 

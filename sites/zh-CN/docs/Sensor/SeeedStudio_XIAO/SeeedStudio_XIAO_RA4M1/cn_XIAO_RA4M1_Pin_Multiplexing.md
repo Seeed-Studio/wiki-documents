@@ -1,10 +1,10 @@
 ---
-description: 使用 Seeed Studio XIAO RA4M1 进行引脚复用。
-title: 使用 Seeed Studio XIAO RA4M1 进行引脚复用
+description: "XIAO RA4M1（Renesas RA4M1 Cortex-M4）引脚复用指南，涵盖 19 个数字 IO、6 个模拟输入、PWM、2 路 UART、2 路 I2C、2 路 SPI 和 CAN 总线接线。"
+title: Seeed Studio XIAO RA4M1 引脚复用
 keywords:
   - ra4m1
   - xiao
-  - pin multiple
+  - 引脚复用
 image: https://files.seeedstudio.com/wiki/XIAO-R4AM1/img/1-102010551-Seeed-Studio-XIAO-RA4M1.jpg
 sidebar_position: 1
 slug: /xiao_ra4m1_pin_multiplexing
@@ -12,7 +12,7 @@ last_update:
   date: 08/15/2024
   author: Jason
 createdAt: '2024-08-21'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/xiao_ra4m1_pin_multiplexing/
 ---
 

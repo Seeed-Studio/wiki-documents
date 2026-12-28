@@ -1,17 +1,17 @@
 ---
 title: Multiplexación de pines con Seeed Studio XIAO ESP32-C5
-description: ''
+description: "Guía de multiplexación de pines para XIAO ESP32-C5 (ESP32-C5 RISC-V), que abarca 11 GPIO compatibles con PWM, 5 canales ADC, 2 UART, I2C, SPI y contactos JTAG en la parte posterior."
 keywords:
   - xiao
   - esp32c5
-  - pin_multiplexing
+  - multiplexación_de_pines
 image: https://files.seeedstudio.com/wiki/XIAO_ESP32C5/Getting_started/Seeed-Studio-XIAO-ESP32C5_1.webp
 slug: /xiao_esp32c5_pin_multiplexing
 last_update:
   date: 12/30/2025
   author: Zeller
 createdAt: '2025-12-30'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/es/xiao_esp32c5_pin_multiplexing/
 ---
 

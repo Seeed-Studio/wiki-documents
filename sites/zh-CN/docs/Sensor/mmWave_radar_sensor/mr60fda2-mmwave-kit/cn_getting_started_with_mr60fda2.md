@@ -1,9 +1,9 @@
 ---
-description: 开始使用 60GHz 毫米波跌倒检测传感器套件与 XIAO ESP32C6 (MR60FDA2)
+description: "MR60FDA2 60 GHz FMCW 毫米波跌倒检测传感器套件，由 XIAO ESP32-C6（Wi-Fi 6/BLE/Zigbee/Thread）驱动，配备 BH1750 光照传感器和 RGB LED，适用于 Home Assistant。"
 title: MR60FDA2 入门指南
 keywords:
-  - mmwave
-  - radar
+  - 毫米波
+  - 雷达
   - MR60FDA2
 image: https://files.seeedstudio.com/wiki/mmwave-for-xiao/mr60/2-mmWave-45font.webp
 slug: /getting_started_with_mr60fda2_mmwave_kit
@@ -12,7 +12,7 @@ sidebar_position: 0
 last_update:
   date: 08/19/2024
   author: Spencer
-createdAt: '2025-08-07'
+createdAt: '2024-08-07'
 updatedAt: '2026-05-12'
 url: https://wiki.seeedstudio.com/cn/getting_started_with_mr60fda2_mmwave_kit/
 ---

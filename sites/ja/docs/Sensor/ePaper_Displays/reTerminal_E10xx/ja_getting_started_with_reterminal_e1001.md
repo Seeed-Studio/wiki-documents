@@ -1,5 +1,5 @@
 ---
-description: この記事では、reTerminal E1001 をすぐに使い始めるための手順を説明します。
+description: "reTerminal E1001は、ESP32-S3（8 MB OPI PSRAM）を搭載した7.5インチ800x480モノクロ電子ペーパー端末です。2000 mAhバッテリー、SHT4xセンサー、ブザー、マイク、microSDを備え、Seeedash/ESPHome/Arduinoに対応しています。"
 title: reTerminal E1001 入門ガイド
 image: https://files.seeedstudio.com/wiki/reterminal_e10xx/img/132.webp
 slug: /getting_started_with_reterminal_e1001
@@ -9,7 +9,7 @@ last_update:
   date: 09/10/2026
   author: Luki
 createdAt: '2025-07-25'
-updatedAt: '2026-11-12'
+updatedAt: '2026-12-11'
 url: https://wiki.seeedstudio.com/ja/getting_started_with_reterminal_e1001/
 ---
 import Tabs from '@theme/Tabs';

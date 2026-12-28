@@ -1,15 +1,15 @@
 ---
-description: 毫米波雷达传感器介绍
-title: 毫米波雷达传感器介绍
+description: "Seeed Studio 24 GHz 和 60 GHz FMCW/多普勒毫米波雷达模块及 XIAO ESP32 传感器套件的概述与选型指南，涵盖存在检测、跌倒检测和生命体征检测。"
+title: 毫米波雷达传感器简介
 keywords:
   - Grove
-  - mmWave Radar Sensor
+  - 毫米波雷达传感器
 image: https://files.seeedstudio.com/wiki/mmwave-for-xiao/mr60/2-mmWave-45font.webp
 slug: /mmwave_radar_Intro
 last_update:
   date: 03/28/2025
   author: Hugo
-createdAt: '2024-07-18'
+createdAt: '2023-07-20'
 updatedAt: '2026-05-12'
 url: https://wiki.seeedstudio.com/cn/mmwave_radar_Intro/
 ---

@@ -1,5 +1,5 @@
 ---
-description: Uso de demostración de LoRa
+description: "Crea aplicaciones de comunicación LoRa SX1262 entre pares y paneles LVGL en SenseCAP Indicator D1L y D1Pro con ESP-IDF."
 title: Comunicación LoRa - SenseCAP Indicator
 keywords:
   - SenseCAP Indicator

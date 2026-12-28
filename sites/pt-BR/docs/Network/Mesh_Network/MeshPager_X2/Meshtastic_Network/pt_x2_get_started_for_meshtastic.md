@@ -1014,6 +1014,14 @@ A chave pública do nó muda, portanto, os outros nós precisam obter suas novas
 
 Verifique ambos os valores juntamente com a entrega efetiva das mensagens. Uma única leitura de SNR ou RSSI não comprova que um dispositivo esteja com defeito. Para melhorar a conexão, use uma antena adequada à faixa de operação, verifique sua conexão e vá para um local mais alto e aberto, longe de obstruções e interferências.
 
+### Por que as mensagens chegam em apenas uma direção?
+
+Se você recebe regularmente mensagens de outro nó, mas suas respostas raramente chegam até ele, pode haver um **enlace assimétrico**. Por exemplo, um nó de alta potência pode alcançá-lo mesmo quando sua resposta é fraca demais para ele captar. A interferência perto desse nó também pode mascarar sua resposta. Uma única mensagem perdida, por si só, não indica uma falha de hardware.
+
+1. Verifique se os dois rádios usam a mesma região, a mesma predefinição do modem e o mesmo slot de frequência. Para um teste de canal, faça corresponder o nome e a chave do canal.
+2. Em uma área aberta e a curta distância, revezem-se no envio de algumas mensagens numeradas nesse canal. Verifique quais números realmente chegaram a cada extremidade. Uma confirmação de transmissão pode significar apenas que outro nó retransmitiu a mensagem.
+3. Repita o teste na distância original. Se apenas uma direção se tornar pouco confiável, eleve as antenas ou afaste o nó receptor de transmissores próximos e tente novamente.
+
 ### O computador não encontra o X2 ou não consegue se conectar à sua porta serial
 
 1. Use um cabo USB de **dados** e verifique a lista de portas do computador antes e depois de conectar o X2. Uma tela de carregamento, por si só, não confirma uma conexão USB de dados.

@@ -1,5 +1,5 @@
 ---
-description: 概要
+description: "Raspberry Pi RP2040 デュアルコア Arm Cortex-M0+（133 MHz、2 MB フラッシュ、264 KB SRAM）を搭載し、11 本の PWM／デジタルピン、4 つのアナログ入力、RGB LED を備えたボード。Plus モデルには PMIC を搭載。"
 title: Seeed Studio XIAO RP2040 シリーズ入門
 keywords:
   - xiao
@@ -10,7 +10,7 @@ last_update:
   date: 10/12/2026
   author: shuxu hu
 createdAt: '2023-01-16'
-updatedAt: '2026-10-12'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/XIAO-RP2040/
 ---
 

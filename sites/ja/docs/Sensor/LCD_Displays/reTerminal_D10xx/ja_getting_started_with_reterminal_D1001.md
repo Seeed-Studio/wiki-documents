@@ -1,5 +1,5 @@
 ---
-description: この記事では、reTerminal D1001 をすぐに使い始めるための手順を説明します。
+description: "ESP32-P4（32 MB PSRAM/フラッシュ）と ESP32-C6 SDIO Wi-Fi 6/BLE、8インチ 800x1280 MIPI-DSI タッチスクリーン、SC2356 カメラ、ES8311/ES7210 オーディオを搭載した reTerminal D1001 マルチメディア端末。"
 title: reTerminal D1001 入門ガイド
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp
 slug: /getting_started_with_reterminal_d1001
@@ -9,7 +9,7 @@ last_update:
   date: 7/17/2026
   author: Jackson.Li
 createdAt: '2026-03-06'
-updatedAt: '2026-07-17'
+updatedAt: '2026-12-18'
 url: https://wiki.seeedstudio.com/ja/getting_started_with_reterminal_d1001/
 ---
 

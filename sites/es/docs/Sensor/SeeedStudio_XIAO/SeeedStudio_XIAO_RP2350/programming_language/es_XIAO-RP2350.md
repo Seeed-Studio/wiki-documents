@@ -1,7 +1,6 @@
 ---
 title: Seeed Studio XIAO RP2350 con MicroPython
-description: |
-  XIAO RP2350, un microcontrolador de vanguardia de Seeed Studio. Incorpora un procesador de doble núcleo, mayor memoria SRAM y flash, y conectividad mejorada.
+description: "Guía de introducción a MicroPython para XIAO RP2350 (Raspberry Pi RP2350 de doble núcleo Cortex-M33 a 150 MHz, 520 KB de SRAM, 2 MB de memoria Flash), con configuración de Thonny y ejemplos de GPIO."
 image: https://files.seeedstudio.com/wiki/XIAO-RP2350/img/RP2350-thumbnail.webp
 slug: /getting-started-xiao-rp2350
 sku: 102010550,102010637
@@ -13,7 +12,7 @@ last_update:
   author: Spencer
   date: 2024-11-22
 createdAt: '2024-08-06'
-updatedAt: '2026-02-27'
+updatedAt: '2026-02-10'
 url: https://wiki.seeedstudio.com/es/getting-started-xiao-rp2350/
 ---
 

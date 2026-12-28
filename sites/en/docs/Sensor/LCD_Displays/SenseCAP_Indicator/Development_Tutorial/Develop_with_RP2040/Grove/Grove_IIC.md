@@ -1,5 +1,5 @@
 ---
-description: Grove IIC
+description: "Connect external I2C sensors to the rear Grove I2C expansion port managed by the SenseCAP Indicator RP2040 co-processor."
 title: Grove IIC
 keywords:
   - Development Tutorial

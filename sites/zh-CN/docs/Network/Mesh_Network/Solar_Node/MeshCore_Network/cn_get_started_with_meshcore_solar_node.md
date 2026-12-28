@@ -630,6 +630,14 @@ adafruit-nrfutil --verbose dfu serial --package xiao_nrf52840_ble_bootloader.zip
 
 **在附近发射机空闲时进行测试。** 如果接收恢复，请增大两根天线之间的距离，并将它们的线缆分开走线。
 
+### 为什么能看到中继器却收不到回复？
+
+收到 Advert 只能说明中继器发出的数据包到达了你的 Companion，途中也可能经过了另一个中继器。该中继器可能以更高功率发射，或其位置存在更多干扰，因此可能收不到你的请求。这就是**非对称链路**。
+
+1. 使两台无线电的频率、带宽、扩频因子和编码率保持一致。
+2. 让 Companion 靠近中继器并保持清晰视距，打开该中继器联系人，并在可用时使用 **Ping**。收到回复即表示完成了一次往返通信。仅凭超时无法判断是哪个方向失败。
+3. 从原来的位置重复测试。如果 Ping 只在短距离有效，请改善天线摆放，并检查中继器附近是否存在干扰。
+
 ### 充电电流
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/solar_node_diagram.png" alt="pir" width={800} height="auto" /></p>

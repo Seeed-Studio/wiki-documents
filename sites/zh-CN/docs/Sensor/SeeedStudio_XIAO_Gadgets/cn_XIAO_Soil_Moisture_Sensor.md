@@ -1,18 +1,18 @@
 ---
-description: XIAO 土壤湿度传感器入门指南
+description: "基于 XIAO ESP32-C6 的电池供电 Zigbee/Thread/Wi-Fi 电容式土壤湿度和温度传感器，适用于 Home Assistant 和 ESPHome。"
 title: XIAO 土壤湿度传感器入门指南
 keywords:
   - XIAO
-  - Soil Moisture Sensor
+  - 土壤湿度传感器
   - ESP32-C6
-  - Moisture
+  - 湿度
 image: https://files.seeedstudio.com/wiki/XIAO_Soil_Moisture_Sensor/img/1.webp
 slug: /xiao_soil_moisture_sensor
 last_update:
   date: 05/26/2025
   author: Robben
 createdAt: '2025-05-26'
-updatedAt: '2026-02-25'
+updatedAt: '2026-11-14'
 url: https://wiki.seeedstudio.com/cn/xiao_soil_moisture_sensor/
 ---
 

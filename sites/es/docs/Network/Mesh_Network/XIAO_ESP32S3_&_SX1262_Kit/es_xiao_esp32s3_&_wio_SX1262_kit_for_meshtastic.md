@@ -339,6 +339,14 @@ Cuando está conectado por USB, la aplicación muestra "Plugged in". El ESP32-S3
 
 Configura primero la región LoRa; usa el mismo canal y ajuste preestablecido del módem que los demás nodos; mantén conectada la antena LoRa.
 
+### ¿Por qué los mensajes llegan solo en una dirección?
+
+Si recibes con regularidad mensajes de otro nodo, pero tus respuestas rara vez le llegan, es posible que tengas un **enlace asimétrico**. Por ejemplo, un nodo de alta potencia puede alcanzarte aunque tu respuesta sea demasiado débil para que él la reciba. La interferencia cerca de ese nodo también puede enmascarar tu respuesta. Un solo mensaje perdido no indica por sí solo un fallo de hardware.
+
+1. Comprueba que ambas radios usen la misma región, la misma configuración predefinida del módem y la misma ranura de frecuencia. Para una prueba de canal, haz coincidir el nombre y la clave del canal.
+2. En un área abierta y a corta distancia, envía por turnos unos cuantos mensajes numerados por ese canal. Comprueba qué números llegaron realmente a cada extremo. Un acuse de recibo de difusión puede significar simplemente que otro nodo retransmitió el mensaje.
+3. Repite la prueba a la distancia original. Si solo una dirección se vuelve poco fiable, eleva las antenas o aleja el nodo receptor de los transmisores cercanos e inténtalo de nuevo.
+
 ### ¿Desaparecieron los ajustes o canales después del flasheo?
 
 "Full Erase and Install" borra toda la configuración del nodo; expórtala antes del flasheo y vuelve a importarla después.

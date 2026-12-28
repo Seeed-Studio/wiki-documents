@@ -1,5 +1,5 @@
 ---
-description: mmWave Radar Sensor Introduction
+description: "Overview and selection guide comparing Seeed Studio 24 GHz and 60 GHz FMCW/Doppler mmWave radar modules and XIAO ESP32 sensor kits for presence, fall, and vital-sign detection."
 title: mmWave Radar Sensor Introduction
 keywords:
   - Grove

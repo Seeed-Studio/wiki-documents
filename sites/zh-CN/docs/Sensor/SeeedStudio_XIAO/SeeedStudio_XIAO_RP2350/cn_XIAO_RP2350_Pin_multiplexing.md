@@ -1,5 +1,5 @@
 ---
-description: Seeed Studio XIAO RP2350 上的引脚复用
+description: "XIAO RP2350（Raspberry Pi RP2350）在 Arduino 中的引脚复用指南，涵盖 19 个支持 PWM 的数字 I/O、3 个 ADC 输入以及 UART、I2C 和 SPI。"
 title: 引脚复用（Arduino）
 keywords:
   - xiao
@@ -10,7 +10,7 @@ last_update:
   date: 11/02/2024
   author: Allen
 createdAt: '2024-11-13'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/XIAO_RP2350_Pin_Multiplexing/
 ---
 

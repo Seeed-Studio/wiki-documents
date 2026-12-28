@@ -1,5 +1,5 @@
 ---
-description: Guía para flashear el firmware MeshCore en el Wio Tracker L1 Pro mediante USB web o arrastrando y soltando archivos, y para configurar la región LoRa, el GPS y el envío de mensajes en la aplicación.
+description: Guía para flashear el firmware MeshCore en el Wio Tracker L1 Pro mediante USB web o arrastrando y soltando, y configurar la aplicación para la región LoRa, el GPS y el envío de mensajes.
 title: Primeros pasos con MeshCore
 keywords:
   - Meshcore
@@ -30,7 +30,7 @@ import TabItem from '@theme/TabItem';
 
 ## Flasheo del firmware
 
-### Método 1: mediante la herramienta de flasheo web
+### Método 1: mediante la herramienta web de flasheo
 
 Conecta el dispositivo al ordenador con un cable USB. Asegúrate de que el cable admita la transmisión de datos.
 
@@ -38,7 +38,7 @@ Conecta el dispositivo al ordenador con un cable USB. Asegúrate de que el cable
 Mantén el cable USB conectado durante la transmisión de datos; de lo contrario, el dispositivo podría dañarse.
 :::
 
-Accede a la [herramienta de flasheo web de Meshcore](https://meshcore.io/flasher).
+Ve a la [herramienta web de flasheo de Meshcore](https://meshcore.io/flasher).
 
 Selecciona `Seeed Studio Wio Tracker L1 Pro` en el grupo `Community Firmware`.
 
@@ -48,25 +48,25 @@ Selecciona `Companion Bluetooth`. Los dispositivos flasheados con el firmware co
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/BluetoothCompanion.png" alt="pir" width={800} height="auto" /></p>
 
-#### Borrar la memoria flash
+#### Borrado de la memoria flash
 
 Haz clic en `Enter DFU Mode` y selecciona el puerto serie llamado "L1 Pro" o "TinyUSB serial". Después, haz clic en `Erase Flash` y selecciona el puerto serie.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/FlashEraseSe.png" alt="pir" width={800} height="auto" /></p>
 
-Si has hecho clic en `Erase Flash` pero no hay respuesta, vuelve a hacer clic en `Enter DFU` y después en `Erase Flash` para asegurarte de que has entrado correctamente en el modo DFU.
+Si has hecho clic en `Erase Flash` pero no hay respuesta, vuelve a hacer clic en `Enter DFU` y después en `Erase Flash` para asegurarte de haber entrado correctamente en DFU.
 
-Si aparece "Flashing erase firmware:100%", el dispositivo se ha borrado correctamente.
+Si ves "Flashing erase firmware:100%", el dispositivo se ha borrado correctamente.
 
 <p style={{textAlign: 'center'}}><img src=" https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/FlashEraseSuccess.png" alt="pir" width={800} height="auto" /></p>
 
-#### Flashear el firmware
+#### Flasheo del firmware
 
-Haz clic en `Enter DFU Mode` y selecciona el puerto serie llamado "L1 Pro" o "TinyUSB". Después, haz clic en `Flash` y selecciona el puerto serie.
+Haz clic en `Enter DFU Mode` y selecciona el puerto serie llamado "L1 Pro" o "TinyUSB" serial. Después, haz clic en `Flash` y selecciona el puerto serie.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/FlashEraseSe.png" alt="pir" width={800} height="auto" /></p>
 
-Si has hecho clic en `Flash` pero no hay respuesta, vuelve a hacer clic en `Enter DFU` y después en `Flash` para asegurarte de que has entrado correctamente en el modo DFU.
+Si has hecho clic en `Flash` pero no hay respuesta, vuelve a hacer clic en `Enter DFU` y después en `Flash` para asegurarte de haber entrado correctamente en DFU.
 
 Cuando la barra de progreso esté completamente llena, el flasheo habrá finalizado. El dispositivo se reiniciará automáticamente.
 
@@ -80,7 +80,7 @@ Conecta el dispositivo al ordenador con un cable USB. Asegúrate de que el cable
 Mantén el cable USB conectado durante la transmisión de datos; de lo contrario, el dispositivo podría dañarse.
 :::
 
-Accede a la [herramienta de flasheo web de Meshcore](https://meshcore.io/flasher).
+Ve a la [herramienta web de flasheo de Meshcore](https://meshcore.io/flasher).
 
 Selecciona `Seeed Studio Wio Tracker L1 Pro` en el grupo `Community Firmware`.
 
@@ -90,23 +90,23 @@ Selecciona `Companion Bluetooth`. Los dispositivos flasheados con el firmware co
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/BluetoothCompanion.png" alt="pir" width={800} height="auto" /></p>
 
-#### Borrar la memoria flash
+#### Borrado de la memoria flash
 
 Descarga el archivo UF2.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/EraseUF2.png" alt="pir" width={800} height="auto" /></p>
 
-Pulsa dos veces el botón RST para entrar manualmente en el modo DFU. Después de 10~15 s aparecerá una unidad llamada `TRACKER L1`.
+Pulsa dos veces el botón RST para entrar manualmente en modo DFU. Después de 10~15 s aparecerá un disco llamado `TRACKER L1`.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/ManualDFU.png" alt="pir" width={800} height="auto" /></p>
 
-Arrastra el archivo UF2 descargado a la unidad que aparece.
+Arrastra el archivo UF2 descargado al disco que aparece.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/DragDrop.png" alt="pir" width={800} height="auto" /></p>
 
-La unidad desaparecerá cuando el firmware se haya flasheado correctamente. En este momento no hay firmware en el dispositivo, por lo que `NOT` se reiniciará automáticamente.
+El disco desaparecerá cuando el firmware se haya flasheado correctamente. En este momento no hay firmware en el dispositivo, por lo que `NOT` se reiniciará automáticamente.
 
-#### Flashear el firmware
+#### Flasheo del firmware
 
 Selecciona la versión más reciente del firmware.
 
@@ -116,15 +116,15 @@ Descarga el archivo UF2.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/CompanionUF2Download.png" alt="pir" width={800} height="auto" /></p>
 
-Pulsa dos veces el botón RST para entrar manualmente en el modo DFU. Después de 10~15 s aparecerá una unidad llamada `TRACKER L1`.
+Pulsa dos veces el botón RST para entrar manualmente en modo DFU. Después de 10~15 s aparecerá un disco llamado `TRACKER L1`.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/ManualDFU.png" alt="pir" width={800} height="auto" /></p>
 
-Arrastra el archivo UF2 descargado a la unidad que aparece.
+Arrastra el archivo UF2 descargado al disco que aparece.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/L1FlashDragDrop.png" alt="pir" width={800} height="auto" /></p>
 
-La unidad desaparecerá cuando el firmware se haya flasheado correctamente. En este momento no hay firmware en el dispositivo, por lo que NO se reiniciará automáticamente.
+El disco desaparecerá cuando el firmware se haya flasheado correctamente. En este momento no hay firmware en el dispositivo, por lo que NO se reiniciará automáticamente.
 
 ## Configuración
 
@@ -157,7 +157,7 @@ Si la conexión falla, abre la lista de dispositivos Bluetooth de tu teléfono y
 
 ### Conectar mediante la interfaz web（BLE）
 
-1. Abre la [aplicación web de MeshCore](https://app.meshcore.nz/) y haz clic en el icono **Settings**.
+1. Abre la [aplicación web MeshCore](https://app.meshcore.nz/) y haz clic en el icono **Settings**.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/meshcorewebblue1.png" alt="pir" width={600} height="auto" /></p>
 
@@ -169,16 +169,16 @@ Si la conexión falla, abre la lista de dispositivos Bluetooth de tu teléfono y
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/meshcorewebblue3.png" alt="pir" width={600} height="auto" /></p>
 
-4. Cuando se te solicite, introduce la clave de acceso Bluetooth que aparece en la pantalla del dispositivo y haz clic en **OK**. Esta clave no es `123456`.
+4. Cuando se te solicite, introduce la clave Bluetooth que aparece en la pantalla del dispositivo y haz clic en **OK**. Esta clave no es `123456`.
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/meshcorewebblue4.png" alt="pir" width={600} height="auto" /></p>
 
-5. Espera hasta que el estado cambie a conectado y tu nodo aparezca en la interfaz de MeshCore.
+5. Espera hasta que el estado indique que está conectado y tu nodo aparezca en la interfaz de MeshCore.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/meshcorewebblue5.png" alt="pir" width={600} height="auto" /></p>
 
 ### Configurar LoRa
 
-Para empezar a comunicarte a través de la red de malla, debes establecer tu región. Esta configuración determina el rango de frecuencias que utiliza el dispositivo y debe ajustarse según tu ubicación regional.
+Para empezar a comunicarte a través de la red de malla, debes establecer tu región. Este ajuste controla el rango de frecuencias que utiliza el dispositivo y debe configurarse según tu ubicación regional.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/SetRegion.png" alt="pir" width={600} height="auto" /></p>
 
@@ -198,7 +198,7 @@ Ahora que has establecido la región LoRa en tu dispositivo, puedes continuar co
 
 Si deseas utilizar el GPS, actívalo.
 
-Puedes acceder a `Position Settings` en la aplicación para activar el GPS. También puedes acceder a la página de GPS del dispositivo y pulsar el joystick de cuatro direcciones para activar o desactivar el GPS.
+Puedes ir a `Position Settings` en la aplicación para activar el GPS. También puedes ir a la página de GPS del dispositivo y pulsar el joystick de cuatro direcciones para activar o desactivar el GPS.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/GPSSetting.png" alt="pir" width={500} height="auto" /></p>
 
@@ -220,13 +220,13 @@ A partir de la versión `1.13`, esto permite integrar fácilmente sensores ambie
 
 ## Transmisión de mensajes
 
-Si tienes dos dispositivos compatibles y no hay muchos usuarios de MeshCore cerca de ti, instala el firmware BLE Companion en ambos para poder comunicarte con tus amigos y familiares cercanos.
+Si tienes dos dispositivos compatibles y no hay muchos usuarios de MeshCore cerca de ti, flashea ambos con el firmware BLE Companion para poder comunicarte con tus amigos y familiares cercanos.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/Frame.png" alt="pir" width={900} height="auto" /></p>
 
 ### Anuncio
 
-MeshCore te permite difundir manualmente tu nombre, posición y clave pública de cifrado, que también está firmada para evitar la suplantación. Al pulsar el botón de anuncio, estos datos se difunden por LoRa. MeshCore llama a esto un anuncio. Hay dos formas de anunciarse: «sin saltos» y «por inundación».
+MeshCore te permite difundir manualmente tu nombre, posición y clave pública de cifrado, que también está firmada para evitar la suplantación. Al pulsar el botón de anuncio, estos datos se difunden a través de LoRa. MeshCore llama a esto un anuncio. Hay dos formas de anunciarse: «sin saltos» y «por inundación».
 
 - **Sin saltos** significa que tu anuncio se difunde a cualquiera que pueda recibirlo, y eso es todo.
 - **Por inundación** significa que se difunde y luego lo repiten todos los repetidores que lo reciben.
@@ -237,7 +237,7 @@ Puedes enviar un anuncio desde la aplicación. También puedes enviarlo directam
 
 ### Mensaje público
 
-Después de configurar LoRa, puedes enviar mensajes en el canal principal. Todas las personas cercanas en la misma banda de frecuencia los recibirán.
+Después de configurar LoRa, puedes enviar mensajes en el canal principal. Todas las personas cercanas que utilicen la misma banda de frecuencia los recibirán.
 
 ### Mensaje privado
 
@@ -245,21 +245,41 @@ Los dos dispositivos solo establecen una conexión cuando ambos han recibido el 
 
 ## Preguntas frecuentes
 
+### Bloqueado en la pantalla de carga
+
+Si el dispositivo permanece en la pantalla `Loading...` después de reiniciarse y no puede conectarse a la aplicación, la causa puede ser un problema conocido de MeshCore v1.18.0. El dispositivo no se inicia cuando la lista de contactos supera su capacidad y `Overwrite Oldest` está activado. Este problema se ha corregido en la [v1.19.0](https://github.com/meshcore-dev/MeshCore/pull/3782).
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/l1_meshcore_stuck_loading.jpg" alt="Wio Tracker L1 Pro stuck on the Loading screen" width={300} height="auto" /></p>
+
+**Método 1: Actualizar el firmware**
+
+Conecta el dispositivo al ordenador con un cable USB de datos y pulsa dos veces el botón `RST` para entrar en modo DFU. En [MeshCore Web Flasher](https://flasher.meshcore.io/), selecciona `Seeed Studio Wio Tracker L1 Pro` y actualiza el firmware `Companion Bluetooth` a la versión v1.19.0 o posterior. Omite `Erase Flash` para conservar los datos existentes siempre que sea posible.
+
+**Método 2: Borrar y volver a flashear**
+
+Si el dispositivo sigue bloqueado en la pantalla `Loading...`, vuelve a entrar en modo DFU y haz clic en `Erase Flash` en Web Flasher. Una vez completado el borrado, vuelve a entrar en modo DFU e instala el firmware `Companion Bluetooth` (v1.19.0 o posterior).
+
+:::warning
+Borrar la memoria flash puede eliminar la identidad, los contactos y la configuración del dispositivo.
+:::
+
+Si aún no puedes recuperar el dispositivo, ponte en contacto con el [soporte técnico](#soporte-técnico-discusión-del-producto).
+
 ### Error de actualización del firmware / Recuperación OTA
 
-Si tu Wio Tracker L1 deja de responder después de una actualización de firmware, prueba lo siguiente:
+Si tu Wio Tracker L1 deja de responder después de una actualización del firmware, prueba lo siguiente:
 
-1. Conecta el dispositivo a tu ordenador mediante un cable USB de datos y pulsa dos veces el botón Reset para [entrar manualmente en modo DFU](#no-se-puede-entrar-en-DFU--entrada-en-modo-DFU-manualmente).
+1. Conecta el dispositivo al ordenador mediante un cable USB de datos y pulsa dos veces el botón Reset para [entrar manualmente en modo DFU](#no-se-puede-entrar-en-DFU-entrar-en-modo-DFU-manualmente).
 2. Si aparece la unidad UF2, sigue la guía de [Flasheo del firmware](#flasheo-del-firmware) para reinstalar el firmware de aplicación adecuado.
-3. Si aún no se puede recuperar el dispositivo y hay un puerto serie DFU disponible, sigue [Dispositivo inutilizado y recuperación del gestor de arranque](#dispositivo-inutilizado--instalación-del-gestor-de-arranque) y, a continuación, reinstala el firmware de aplicación.
+3. Si aún no puedes recuperar el dispositivo y hay un puerto serie DFU disponible, sigue [Dispositivo inutilizado y recuperación del gestor de arranque](#dispositivo-inutilizado-instalación-del-gestor-de-arranque) y, a continuación, reinstala el firmware de aplicación.
 
-Si el dispositivo no puede entrar en modo DFU o tu ordenador no lo detecta, ponte en contacto con el soporte técnico.
+Si el dispositivo no puede entrar en modo DFU o el ordenador no lo detecta, ponte en contacto con el soporte técnico.
 
 ### Dispositivo inutilizado y recuperación del gestor de arranque {#device-bricked--bootloader-installation}
 
 **Descripción:**
 
-El dispositivo no responde, no se enciende ningún LED y no se puede emparejar con la aplicación. Si el dispositivo queda completamente inactivo después de flashear tu propio firmware, también puedes intentar reinstalar el gestor de arranque.
+El dispositivo no responde, no se enciende ningún LED y no puedes emparejarlo con la aplicación. Si el dispositivo deja de funcionar por completo después de flashear tu propio firmware, también puedes intentar reinstalar el gestor de arranque.
 
 El gestor de arranque se restaura a través del puerto serie USB (DFU serie) con `adafruit-nrfutil`.
 
@@ -269,7 +289,7 @@ Durante el flasheo, mantén estable la conexión del cable y **NO** lo desconect
 
 **Paso 1: Preparación**
 
-- Un dispositivo de la Wio Tracker L1 Serie (L1 / L1 Pro)
+- Un dispositivo de la Serie Wio Tracker L1 (L1 / L1 Pro)
 - Un cable USB de datos que funcione correctamente (no un cable solo de carga)
 - Un ordenador con Windows, macOS o Linux, Python 3 y pip
 - El paquete del gestor de arranque: [Haz clic aquí para descargar el gestor de arranque](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/wio_tracker_l1_bootloader-0.10.0_s140_7.3.0.zip) — NO extraigas el ZIP; `adafruit-nrfutil` lo utiliza tal cual
@@ -321,7 +341,7 @@ pipx install adafruit-nrfutil
 pipx ensurepath
 ```
 
-En Fedora, usa `sudo dnf install pipx` en lugar de apt. Vuelve a abrir la terminal y verifica:
+En Fedora, utiliza `sudo dnf install pipx` en lugar de apt. Vuelve a abrir la terminal y, a continuación, verifica:
 
 ```
 adafruit-nrfutil version
@@ -331,7 +351,7 @@ adafruit-nrfutil version
 </Tabs>
 
 :::note
-Comprueba siempre la versión con `adafruit-nrfutil version`. NO uses `adafruit-nrfutil --version`.
+Comprueba siempre la versión con `adafruit-nrfutil version`. NO utilices `adafruit-nrfutil --version`.
 :::
 
 **Paso 3: Comprobar el puerto serie**
@@ -414,7 +434,7 @@ Touched serial port COM43
 FileNotFoundError: could not open port 'COM43'
 ```
 
-Esto NO es un fallo: el dispositivo ya ha entrado en modo DFU en un puerto NUEVO. Por ejemplo, en el ordenador con Windows utilizado para la prueba, cambió de `COM43` a `COM45`:
+Esto NO es un fallo: el dispositivo ya ha entrado en modo DFU en un puerto NUEVO. En el ordenador con Windows utilizado para la prueba, por ejemplo, cambió de `COM43` a `COM45`:
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/03_dfu_com_port.png" alt="DFU serial port after re-enumeration in Windows Device Manager" width={600} height="auto" /></p>
 
@@ -446,40 +466,40 @@ adafruit-nrfutil --verbose dfu serial --package "wio_tracker_l1_bootloader-0.10.
 </TabItem>
 </Tabs>
 
-**Paso 6: Confirmar el resultado**
+**Paso 6: Confirma el resultado**
 
-El flasheo se ha realizado correctamente cuando la salida termina con `Device programmed.`:
+El flasheo se realizó correctamente cuando la salida termina con `Device programmed.`:
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/04_flash_success.png" alt="adafruit-nrfutil output ending with Device programmed" width={600} height="auto" /></p>
 
-Después, aparece una unidad UF2 en tu ordenador (la captura de pantalla corresponde al ordenador con Windows utilizado para la prueba). Su etiqueta de volumen varía según la compilación del gestor de arranque —la unidad probada mostraba `XIAO-BOOT`— y NO es un criterio de éxito o fallo; no juzgues el resultado por el nombre de la unidad ni por `INFO_UF2.TXT`:
+Después, aparece una unidad UF2 en tu PC (captura de pantalla del PC con Windows utilizado en la prueba). Su etiqueta de volumen varía según la compilación del gestor de arranque: la unidad probada mostraba `XIAO-BOOT`. Esta etiqueta NO es un criterio para determinar si el proceso se realizó correctamente; no juzgues el resultado por el nombre de la unidad ni por `INFO_UF2.TXT`:
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/05_uf2_drive.png" alt="UF2 drive appears after bootloader flashing" width={600} height="auto" /></p>
 
-**Paso 7: Reinstalar el firmware de aplicación**
+**Paso 7: Reinstala el firmware de la aplicación**
 
 :::warning
-Restaurar el gestor de arranque NO reinstala el firmware de aplicación: el dispositivo seguirá sin un firmware funcional hasta que vuelvas a flashearlo.
+Restaurar el gestor de arranque NO reinstala el firmware de la aplicación: el dispositivo seguirá sin tener un firmware funcional hasta que lo flashees de nuevo.
 :::
 
-Cuando hayas completado los pasos anteriores, sigue [Flasheo del firmware](https://wiki.seeedstudio.com/es/get_started_with_other_mesh_firmware/#flasheo-del-firmware) para flashear el firmware de aplicación.
+Cuando hayas completado los pasos anteriores, sigue las instrucciones de [Flasheo del firmware](https://wiki.seeedstudio.com/es/get_started_with_other_mesh_firmware/#flasheo-del-firmware) para flashear el firmware de la aplicación.
 
 **Solución de problemas**
 
-- `adafruit-nrfutil` no se reconoce después de la instalación: añade el directorio de scripts de usuario de Python a tu PATH (`Scripts` en Windows, `bin` en tu directorio personal en macOS); en Linux, vuelve a abrir la terminal después de ejecutar `pipx ensurepath`.
-- Puerto ocupado / acceso denegado: cierra los monitores serie, las pestañas del flasheador web, Arduino IDE o cualquier otra aplicación que esté usando el puerto.
+- `adafruit-nrfutil` no se reconoce después de la instalación: añade el directorio de scripts de usuario de Python a tu PATH (`Scripts` en Windows, `bin` dentro de tu directorio personal en macOS); en Linux, vuelve a abrir la terminal después de ejecutar `pipx ensurepath`.
+- Puerto ocupado / acceso denegado: cierra los monitores serie, las pestañas de herramientas de flasheo web, Arduino IDE o cualquier otra aplicación que esté utilizando el puerto.
 - `FileNotFoundError: could not open port ...` después de `Touched serial port ...`: el dispositivo entró en modo DFU en un puerto nuevo; sigue el paso 5.
 - No se puede entrar en modo DFU: consulta [No se puede entrar en DFU y entrada manual en modo DFU](https://wiki.seeedstudio.com/es/get_started_with_other_mesh_firmware/#no-se-puede-entrar-en-DFU--entrada-en-modo-DFU-manualmente).
 
 **Recuperación manual mediante DFU**
 
-Si `--touch 1200` no puede poner el dispositivo en modo DFU (por ejemplo, si el firmware no responde en absoluto), actívalo manualmente: conecta el dispositivo, pulsa dos veces `Reset` (el LED amarillo permanece encendido), busca el puerto serie DFU como en el paso 3 y ejecuta el comando del paso 5 en ese puerto SIN `--touch 1200`. Si se realiza correctamente, el resultado será el mismo que en el paso 6.
+Si `--touch 1200` no puede poner el dispositivo en modo DFU (por ejemplo, si el firmware no responde en absoluto), entra manualmente: conecta el dispositivo, pulsa `Reset` dos veces (el LED amarillo permanece encendido), busca el puerto serie DFU como se indica en el paso 3 y ejecuta el comando del paso 5 en ese puerto SIN `--touch 1200`. El resultado correcto es el mismo que en el paso 6.
 
 ### No se puede entrar en DFU y entrada manual en modo DFU
 
-Conecta el dispositivo a tu PC y pulsa dos veces el botón `Reset`: el LED amarillo permanece encendido y aparece un puerto serie DFU en tu PC.
+Conecta el dispositivo a tu PC y pulsa el botón `Reset` dos veces: el LED amarillo permanece encendido y aparece un puerto serie DFU en tu PC.
 
-Para flashear el gestor de arranque en este modo, sigue [Dispositivo bloqueado y recuperación del gestor de arranque](https://wiki.seeedstudio.com/es/get_started_with_other_mesh_firmware/#dispositivo-bloqueado--instalación-del-gestor-de-arranque), pero omite `--touch 1200`: el dispositivo ya está en modo DFU.
+Para flashear el gestor de arranque en este modo, sigue las instrucciones de [Dispositivo inutilizado y recuperación del gestor de arranque](https://wiki.seeedstudio.com/es/get_started_with_other_mesh_firmware/#dispositivo-inutilizado--instalación-del-gestor-de-arranque), pero omite `--touch 1200`: el dispositivo ya está en modo DFU.
 
 ### Salir del modo DFU
 
@@ -492,7 +512,7 @@ Pulsa el botón `Reset` una vez para salir del modo DFU.
 - Después de encenderse, el dispositivo se apaga o reinicia automáticamente al cabo de un tiempo.
 - El registro del puerto serie funcionó durante un tiempo y luego se detuvo.
 
- Esto puede deberse a que el dispositivo se reinició o apagó manualmente de forma forzada mientras se encontraba en alguno de los siguientes estados: sin haber terminado el proceso de transmisión de mensajes, durante la configuración......
+ Esto puede deberse a que se reinició o apagó el dispositivo manualmente y de forma forzada mientras se encontraba en alguno de los siguientes estados: sin haber terminado el proceso de transmisión de mensajes, durante la configuración......
 
 #### Solución de problemas
 
@@ -517,11 +537,12 @@ Si deseas restaurar la configuración predeterminada, puedes realizar un restabl
 
 ### ¿Por qué un nodo no puede recibir mis mensajes?
 
-Un resultado en una sola dirección no demuestra por sí solo un fallo de hardware. Comprueba lo siguiente:
+Si recibes con regularidad los anuncios de otro nodo, pero él rara vez recibe los tuyos, es posible que tengas un **enlace asimétrico**. Las diferencias de potencia de transmisión o la interferencia cerca de un receptor pueden hacer que una dirección sea menos fiable. Un solo anuncio perdido no indica por sí solo un fallo de hardware.
 
-- **Misma configuración**: ambos dispositivos utilizan la misma región LoRa y la misma configuración de radio.
-- **Ambas direcciones**: los mensajes privados requieren que cada dispositivo reciba el anuncio del otro. Envía un anuncio desde cada dispositivo.
-- **Ping**: si **Ping** está disponible, un ping correcto confirma la comunicación de ida y vuelta.
+1. Haz coincidir la frecuencia, el ancho de banda, el factor de dispersión y la tasa de codificación en ambas radios.
+2. A corta distancia y en un área abierta, envía por turnos un **anuncio de cero saltos**. Comprueba si aparece un anuncio nuevo en cada extremo. Un anuncio de inundación puede viajar a través de repetidores y no puede confirmar un enlace directo.
+3. Repite la prueba a la distancia original. Si solo una radio deja de recibir anuncios, eleva las antenas o aleja esa radio de las fuentes de interferencia e inténtalo de nuevo.
+4. Antes de probar un mensaje privado, confirma que ambas radios recibieron los anuncios de la otra. Si **Ping** está disponible, una respuesta confirma un recorrido de ida y vuelta.
 
 ### Antena compatible
 
@@ -532,12 +553,12 @@ Si necesitas una antena de repuesto para el L1 Pro, [haz clic aquí](https://www
 - [Gestor de arranque (paquete DFU serie)](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/adafruit/wio_tracker_l1_bootloader-0.10.0_s140_7.3.0.zip)
 - [(V1) Archivo de referencia para impresión 3D](https://www.printables.com/model/1355571-wio-tracker-l1-pro-for-meshtastic-enclosure-casing)
 - [(V2 Nuevo joystick de cuatro direcciones) Archivo de referencia para impresión 3D](https://files.seeedstudio.com/wiki/SenseCAP/wio_tracker/L1pro%203D%20Enclosure.zip)
-- [Desafío de diseño de carcasa L1](https://www.hackster.io/contests/SeeedMeshtasticDeviceDesign2025/hardware_applications#challengeNav)
+- [Concurso de diseño de carcasas para L1](https://www.hackster.io/contests/SeeedMeshtasticDeviceDesign2025/hardware_applications#challengeNav)
 - [Archivo de contorno](https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/Wio%20Tracker%20L1%20outline.dxf)
 - [Certificación TELEC](https://files.seeedstudio.com/Seeed_Certificate/documents_certificate/WioL1series-TELEC.pdf)
 - [Certificación FCC](https://files.seeedstudio.com/products/SenseCAP/Wio-Tracker/Wio%20Tracker%20L1%20FCC%20Certification.pdf)
 - [Certificación CE](http://files.seeedstudio.com/products/SenseCAP/Wio-Tracker/Wio%20Tracker%20L1%20CE%20Certification.pdf)
-- [Prueba de consumo de energía y cálculo de duración de la batería](http://files.seeedstudio.com/products/SenseCAP/Wio-Tracker/Wio%20Tracker%20L1%20Power%20Consumption%20Test%20and%20Battery%20Life%20Calculation.xlsx)
+- [Prueba de consumo de energía y cálculo de la duración de la batería](http://files.seeedstudio.com/products/SenseCAP/Wio-Tracker/Wio%20Tracker%20L1%20Power%20Consumption%20Test%20and%20Battery%20Life%20Calculation.xlsx)
 
 ## Soporte técnico y debate sobre productos
 

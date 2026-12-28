@@ -1,5 +1,5 @@
 ---
-description: Multiplexação de pinos no Seeed Studio XIAO nRF52840 (Sense)
+description: "Guia de multiplexação de pinos para XIAO nRF52840 e nRF52840 Sense, abrangendo 11 pinos digitais/PWM, 6 canais ADC (AIN0-AIN5), UART, I2C e SPI em ambos os núcleos Arduino."
 title: Multiplexação de pinos para ambas as versões
 keywords:
   - xiao
@@ -9,7 +9,7 @@ last_update:
   date: 1/11/2023
   author: shuxu hu
 createdAt: '2023-01-16'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/pt-br/XIAO-BLE-Sense-Pin-Multiplexing/
 ---
 

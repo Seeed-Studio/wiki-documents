@@ -1,8 +1,8 @@
 ---
-description: SenseCAP Indicator を使い始める
+description: "SenseCAP Indicator は、ESP32-S3 と RP2040 のデュアル MCU を搭載した 4 インチ 480x480 タッチ端末です。Wi-Fi、BLE、オプションの SX1262 LoRa、内蔵空気質センサー、2 つの Grove ポートを備えています。"
 title: SenseCAP Indicator を使い始める
 keywords:
-  - Get Started SenseCAP Indicator
+  - SenseCAP Indicator を使い始める
 image: https://files.seeedstudio.com/wiki/SenseCAP/SenseCAP_Indicator/SenseCAP_Indicator_1.png
 slug: /Sensor/SenseCAP/SenseCAP_Indicator/Get_started_with_SenseCAP_Indicator
 sku: 114993068,114993071,114993069,114993070
@@ -11,7 +11,7 @@ last_update:
   date: 09/20/2026
   author: Twelve
 createdAt: '2023-05-17'
-updatedAt: '2026-09-21'
+updatedAt: '2026-09-20'
 url: https://wiki.seeedstudio.com/ja/Sensor/SenseCAP/SenseCAP_Indicator/Get_started_with_SenseCAP_Indicator/
 ---
 

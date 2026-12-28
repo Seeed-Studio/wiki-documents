@@ -1,6 +1,6 @@
 ---
-description: Guía de Sensores Grove de Nivel Básico
-title: Guía de Sensores Grove de Nivel Básico
+description: "Guía de selección de módulos de sensores Grove de Seeed Studio para mediciones ambientales, gases, luz, movimiento, biometría, distancia e IA, con conectores estandarizados de 4 pines."
+title: Guía de sensores Grove para principiantes
 keywords:
   - Grove
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

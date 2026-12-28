@@ -17,6 +17,8 @@ keywords:
   - MQTT
 image: https://files.seeedstudio.com/wiki/reference-design/edge_plate_recognition/panel-plate-1-jetson-blue-oblique-20261009-2e5b3792.jpg
 slug: /solutions/edge-license-plate-recognition
+aliases:
+  - /solutions/edge-anpr-plate-recognition
 sidebar_position: 20
 last_update:
   date: 10/09/2026

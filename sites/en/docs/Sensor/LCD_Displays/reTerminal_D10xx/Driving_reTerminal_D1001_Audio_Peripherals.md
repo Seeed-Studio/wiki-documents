@@ -1,5 +1,5 @@
 ---
-description: This article will guide you to drive the I2S Speaker on reTerminal D1001.
+description: "Drive the reTerminal D1001 onboard speaker in ESP-IDF using ESP32-P4 I2S, ES8311 mono audio codec, PCA9535 I2C IO expander, and NS4150B power amplifier."
 sku: 100058144
 title: Driving reTerminal D1001 Speaker
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp

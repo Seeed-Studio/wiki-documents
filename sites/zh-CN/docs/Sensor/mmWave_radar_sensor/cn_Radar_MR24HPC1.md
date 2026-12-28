@@ -1,15 +1,15 @@
 ---
-description: 24GHz 毫米波人体静态存在检测传感器 Lite
-title: 24GHz 毫米波人体静态存在检测传感器 Lite
+description: "MR24HPC1 24 GHz FMCW 毫米波人体静态存在感应模块精简版，通过 UART 输出存在状态、运动能量和距离。"
+title: 24GHz 毫米波人体静态存在感应模块精简版
 keywords:
-  - mmWave_radar_sensor
+  - 毫米波雷达传感器
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR24HPC1
 sku: 101991030
 last_update:
   date: 03/03/2023
   author: Citric
-createdAt: '2024-07-18'
+createdAt: '2023-01-12'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/Radar_MR24HPC1/
 ---

@@ -1,8 +1,8 @@
 ---
-description: Placa de extensão Ethernet
+description: "Adicione Ethernet cabeada 10BASE-T ao Wio Terminal por meio de seu conector de 40 pinos compatível com Raspberry Pi, usando um HAT Ethernet SPI ENC28J60."
 title: Placa de extensão Ethernet
 keywords:
-  - Wio_terminal Extension_Board
+  - Wio_terminal Placa_de_Extensão
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Wio-Terminal-Ethernet
 sku: 103990283, A1716470
@@ -10,7 +10,7 @@ last_update:
   date: 1/30/2023
   author: jianjing Huang
 createdAt: '2023-01-18'
-updatedAt: '2026-03-16'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/Wio-Terminal-Ethernet/
 ---
 

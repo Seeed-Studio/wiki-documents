@@ -1,5 +1,5 @@
 ---
-description: LoRa デモンストレーション使用方法
+description: "ESP-IDF を使用して、SenseCAP Indicator D1L および D1Pro 上にピアツーピアの SX1262 LoRa 通信アプリケーションと LVGL ダッシュボードを構築します。"
 title: LoRa 通信 - SenseCAP Indicator
 keywords:
   - SenseCAP Indicator
@@ -13,7 +13,7 @@ last_update:
   date: 11/17/2023
   author: Spencer
 createdAt: '2023-08-15'
-updatedAt: '2025-09-24'
+updatedAt: '2025-09-10'
 url: https://wiki.seeedstudio.com/ja/SenseCAP_Indicator_LoRa/
 ---
 import Tabs from '@theme/Tabs';

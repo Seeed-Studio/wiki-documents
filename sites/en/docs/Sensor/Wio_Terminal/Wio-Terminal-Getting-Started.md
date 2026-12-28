@@ -1,5 +1,6 @@
 ---
 title: Get Started with Wio Terminal
+description: "Get started with Wio Terminal (ATSAMD51P19 + Realtek RTL8720DN Wi-Fi/BLE, 2.4-inch ILI9341 LCD, 3.3 V 40-pin GPIO & dual Grove ports) in Arduino IDE."
 nointro: null
 keywords:
   - docs

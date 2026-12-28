@@ -1,15 +1,15 @@
 ---
-description: Reproduzir e Gravar
-title: Reproduzir e Gravar
+description: "Reproduza e grave áudio estéreo entre o microSD e o WM8960 ReSpeaker 2-Mics HAT no Wio Terminal via I2S."
+title: Reproduzir e gravar
 keywords:
-  - Wio_terminal Audio
+  - Áudio do Wio_terminal
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Wio-Terminal-Audio-Play-Record
 last_update:
   date: 1/16/2023
   author: jianjing Huang
 createdAt: '2023-01-16'
-updatedAt: '2026-03-16'
+updatedAt: '2023-03-06'
 url: https://wiki.seeedstudio.com/pt-br/Wio-Terminal-Audio-Play-Record/
 ---
 

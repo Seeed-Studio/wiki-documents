@@ -404,6 +404,14 @@ Copia el archivo UF2 en la unidad DFU. El firmware debería flashearse después 
 
  Mantén pulsado el botón y luego conecta el cable de carga.
 
+### ¿Por qué los mensajes llegan solo en una dirección?
+
+Si recibes con regularidad mensajes de otro nodo, pero tus respuestas rara vez le llegan, es posible que tengas un **enlace asimétrico**. Por ejemplo, un nodo de alta potencia puede alcanzarte aunque tu respuesta sea demasiado débil para que él la reciba. La interferencia cerca de ese nodo también puede enmascarar tu respuesta. Un solo mensaje perdido no indica por sí solo un fallo de hardware.
+
+1. Comprueba que ambas radios usen la misma región, la misma configuración predefinida del módem y la misma ranura de frecuencia. Para una prueba de canal, haz coincidir el nombre y la clave del canal.
+2. En un área abierta y a corta distancia, envía por turnos unos cuantos mensajes numerados por ese canal. Comprueba qué números llegaron realmente a cada extremo. Un acuse de recibo de difusión puede significar simplemente que otro nodo retransmitió el mensaje.
+3. Repite la prueba a la distancia original. Si solo una dirección se vuelve poco fiable, eleva las antenas o aleja el nodo receptor de los transmisores cercanos e inténtalo de nuevo.
+
 ### ¿Por qué mi posición aparece desplazada en otros nodos?
 
 Este es el comportamiento esperado, no un fallo de GPS ni de hardware. Cada canal tiene un ajuste de **Position precision**, que por defecto es de **13 bits**. Eso redondea cada posición que transmites a una cuadrícula de ~±2,9 km (un valor predeterminado de privacidad para canales compartidos), mientras que tu propio dispositivo muestra su posición con toda la precisión a través de Bluetooth; por eso tu propia posición parece precisa, pero otros nodos ven un desplazamiento.

@@ -1,6 +1,6 @@
 ---
-description: Wio Terminal 与 CircuitPython
-title: Wio Terminal 与 CircuitPython
+description: "通过 UF2 引导加载程序，在搭载 ATSAMD51 的 Wio Terminal 上烧录并运行 Adafruit CircuitPython。"
+title: 在 Wio Terminal 上使用 CircuitPython
 keywords:
   - Wio_terminal
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -8,8 +8,8 @@ slug: /Wio-Terminal-CircuitPython
 last_update:
   date: 1/31/2023
   author: jianjing Huang
-createdAt: '2024-07-23'
-updatedAt: '2025-08-07'
+createdAt: '2023-01-31'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/cn/Wio-Terminal-CircuitPython/
 ---
 # Wio Terminal 上的 CircuitPython

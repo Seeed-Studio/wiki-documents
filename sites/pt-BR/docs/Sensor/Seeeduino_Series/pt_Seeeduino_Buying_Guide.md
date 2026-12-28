@@ -1,6 +1,6 @@
 ---
-description: Guia de Compra Seeeduino
-title: Guia de Compra Seeeduino
+description: "Guia de comparação e seleção de placas Seeeduino, abordando arquitetura de MCU, nível lógico de 3,3 V/5 V, conectores Grove integrados e interfaces sem fio."
+title: Guia de compra do Seeeduino
 keywords:
   - Seeeduino_Series
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -9,7 +9,7 @@ last_update:
   date: 1/12/2022
   author: hushuxu
 createdAt: '2023-01-30'
-updatedAt: '2026-03-13'
+updatedAt: '2023-05-26'
 url: https://wiki.seeedstudio.com/pt-br/Seeeduino_Buying_Guide/
 ---
 

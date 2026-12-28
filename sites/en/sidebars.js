@@ -2272,10 +2272,14 @@ const sidebars = {
           collapsible: true,
           link: {
             type: 'doc',
-            id: 'Sensor/reSpeaker_clip/respeaker_clip_getting_started',
+            id: 'Sensor/reSpeaker_clip/respeaker_clip_hub',
           },
           items: [
-            'Sensor/reSpeaker_clip/respeaker_clip_getting_started',
+            {
+              type: 'doc',
+              id: 'Sensor/reSpeaker_clip/respeaker_clip_getting_started',
+              label: 'Getting Started',
+            },
             'Sensor/reSpeaker_clip/respeaker_clip_basic_sdk_guide',
             'Sensor/reSpeaker_clip/respeaker_clip_rtc_streaming',
             'Sensor/reSpeaker_clip/respeaker_clip_service_integration',

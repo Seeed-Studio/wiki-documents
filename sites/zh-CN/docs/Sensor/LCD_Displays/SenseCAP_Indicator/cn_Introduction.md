@@ -1,8 +1,8 @@
 ---
-description: SenseCAP Indicator 入门指南
+description: "SenseCAP Indicator 是一款 4 英寸 480x480 触控终端，搭载 ESP32-S3 和 RP2040 双 MCU，支持 Wi-Fi、BLE 和可选的 SX1262 LoRa，内置空气质量传感器和两个 Grove 接口。"
 title: SenseCAP Indicator 入门指南
 keywords:
-  - Get Started SenseCAP Indicator
+  - SenseCAP Indicator 入门指南
 image: https://files.seeedstudio.com/wiki/SenseCAP/SenseCAP_Indicator/SenseCAP_Indicator_1.png
 slug: /Sensor/SenseCAP/SenseCAP_Indicator/Get_started_with_SenseCAP_Indicator
 sku: 114993068,114993071,114993069,114993070
@@ -11,7 +11,7 @@ last_update:
   date: 09/20/2026
   author: Twelve
 createdAt: '2023-05-17'
-updatedAt: '2026-09-21'
+updatedAt: '2026-09-20'
 url: https://wiki.seeedstudio.com/cn/Sensor/SenseCAP/SenseCAP_Indicator/Get_started_with_SenseCAP_Indicator/
 ---
 

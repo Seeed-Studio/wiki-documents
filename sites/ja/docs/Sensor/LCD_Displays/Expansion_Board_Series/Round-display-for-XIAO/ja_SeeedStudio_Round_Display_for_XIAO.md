@@ -1,9 +1,9 @@
 ---
-description: XIAO ラウンドディスプレイ 基本チュートリアル
+description: "Seeed Studio XIAO用1.28インチ240x240静電容量式タッチ対応円形ディスプレイ拡張ボード（GC9A01 + CHSC6X）。PCF8563 RTC、microSDスロット、Li-Po充電機能を搭載。"
 title: Seeed Studio Round Display for XIAO 入門ガイド
 keywords:
   - XIAO
-  - Round Dislay
+  - 円形ディスプレイ
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /get_start_round_display
 sidebar_position: 1

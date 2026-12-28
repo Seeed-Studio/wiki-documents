@@ -1,5 +1,5 @@
 ---
-description: Buzzer
+description: "Drive the SenseCAP Indicator passive buzzer on RP2040 GPIO19 using Arduino PWM tone generation for alerts and UI feedback."
 title: Buzzer
 keywords:
   - SenseCAP Indicator RP2040 Development Tutorial

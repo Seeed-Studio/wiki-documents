@@ -1,5 +1,5 @@
 ---
-description: Play and Record
+description: "Play and record stereo audio between microSD and the WM8960 ReSpeaker 2-Mics HAT on Wio Terminal over I2S."
 title: Play and Record
 keywords:
   - Wio_terminal Audio

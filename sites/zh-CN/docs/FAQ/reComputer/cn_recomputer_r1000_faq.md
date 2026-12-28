@@ -73,13 +73,13 @@ reComputer R1125-10 目前不支持 mini-PCIe Zigbee 模块。该模块仍处于
 - [Sonoff Zigbee 3.0 USB Dongle Plus（ZBDongle-E）](https://www.seeedstudio.com/sonoff-zigbee-usb-dongle-plus-p-5510.html)
 - [reComputer R1100 入门指南](https://wiki.seeedstudio.com/cn/recomputer_r1100_intro/)
 
-### reComputer ER1124-10 是否可以直接更换为 Laird/Ezurio BL654（Nordic nRF52840）模块并连接外置天线？ {#er1124-10-laird-bl654-replacement}
+### reComputer R1124-10 是否可以直接更换为 Laird/Ezurio BL654（Nordic nRF52840）模块并连接外置天线？ {#r1124-10-laird-bl654-replacement}
 
-**适用范围：** reComputer R11xx 系列（以 reComputer ER1124-10 为例），用于需要将板载 Bluetooth 更换为 Laird/Ezurio BL654 或使用外置天线的场景
+**适用范围：** reComputer R11xx 系列（以 reComputer R1124-10 为例），用于需要将板载 Bluetooth 更换为 Laird/Ezurio BL654 或使用外置天线的场景
 
 **最近验证时间：** 2026-11-01
 
-Laird/Ezurio BL654 不能直接替换 reComputer ER1124-10 的板载 Bluetooth。该板上使用的 Raspberry Pi CM4 已经原生集成了 Bluetooth，而 BL654 无法接管 CM4 的板载 Bluetooth。如果必须使用 BL654 和外置天线，只能将 BL654 设计为独立的外部模块。目前 Seeed 尚未针对 ER1124-10 验证过 BL654 外部模块或外置天线的兼容性方案，因此不能将其视为 Seeed 提供或保证兼容的升级选项。在实施之前，你必须确认可用的板级接口、模块连接方式、驱动支持、电源供给以及天线布局，并完成完整的通信和射频验证。
+Laird/Ezurio BL654 不能直接替换 reComputer R1124-10 的板载 Bluetooth。该板上使用的 Raspberry Pi CM4 已经原生集成了 Bluetooth，而 BL654 无法接管 CM4 的板载 Bluetooth。如果必须使用 BL654 和外置天线，只能将 BL654 设计为独立的外部模块。目前 Seeed 尚未针对 R1124-10 验证过 BL654 外部模块或外置天线的兼容性方案，因此不能将其视为 Seeed 提供或保证兼容的升级选项。在实施之前，你必须确认可用的板级接口、模块连接方式、驱动支持、电源供给以及天线布局，并完成完整的通信和射频验证。
 
 **参考资料：**
 
@@ -136,13 +136,13 @@ reComputer-R1024 / R1025 随机附带三个 3 针连接器，供客户在自己�
 
 - [reComputer R1000 入门指南](https://wiki.seeedstudio.com/cn/recomputer_r/)
 
-### R1025-10 机内是否有空间同时安装 Seeed PoE 扩展板和 Seeed SuperCAP UPS 模块（LTC3350）？ {#r1025-10-poe-ups-fit}
+### R1025-10 机内是否有空间同时安装 Seeed PoE 扩展板和 UPS 模块？ {#r1025-10-poe-ups-fit}
 
-**适用范围：** reComputer R10xx 系列（以 reComputer R1025-10 为例），用于需要同时安装 Seeed PoE 扩展板和 Seeed SuperCAP UPS 模块（LTC3350）的场景
+**适用范围：** reComputer R10xx 系列（以 reComputer R1025-10 为例），用于需要同时安装 Seeed PoE 扩展板和 UPS 模块的场景
 
 **最近验证时间：** 2026-11-01
 
-可以，R1025-10 可以同时安装 Seeed PoE 扩展板和 Seeed SuperCAP UPS 模块（LTC3350）。具体安装方式请参考 reComputer R1000 装配指南中的 “assemble-ups-and-poe-module” 章节：https://wiki.seeedstudio.com/cn/recomputer_r1000_assembly_guide/ 。
+可以，R1025-10 可以同时安装 Seeed PoE 扩展板和 UPS 模块。具体安装方式请参考 reComputer R1000 装配指南中的 “assemble-ups-and-poe-module” 章节：https://wiki.seeedstudio.com/cn/recomputer_r1000_assembly_guide/ 。
 
 **参考资料：**
 

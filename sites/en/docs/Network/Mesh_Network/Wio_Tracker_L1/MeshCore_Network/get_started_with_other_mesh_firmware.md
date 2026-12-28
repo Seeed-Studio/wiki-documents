@@ -245,6 +245,26 @@ The two devices only establish a connection when they have both received each ot
 
 ## FAQ
 
+### Stuck on Loading screen
+
+If the device stays on the `Loading...` screen after a reboot and cannot connect to the app, the cause may be a known issue in MeshCore v1.18.0. The device fails to start when the contact list exceeds its capacity and `Overwrite Oldest` is enabled. This issue has been fixed in [v1.19.0](https://github.com/meshcore-dev/MeshCore/pull/3782).
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/Wio_Tracker_L1/l1_meshcore_stuck_loading.jpg" alt="Wio Tracker L1 Pro stuck on the Loading screen" width={300} height="auto" /></p>
+
+**Method 1: Update the firmware**
+
+Connect the device to your computer with a USB data cable and double-press the `RST` button to enter DFU mode. In the [MeshCore Web Flasher](https://flasher.meshcore.io/), choose `Seeed Studio Wio Tracker L1 Pro` and update the `Companion Bluetooth` firmware to v1.19.0 or later. Skip `Erase Flash` so that your existing data is kept where possible.
+
+**Method 2: Erase and reflash**
+
+If the device is still stuck on the `Loading...` screen, enter DFU mode again, then click `Erase Flash` in the Web Flasher. After the erase is complete, enter DFU mode again and install the `Companion Bluetooth` firmware (v1.19.0 or later).
+
+:::warning
+Erasing the flash may delete your device identity, contacts, and settings.
+:::
+
+If the device still cannot be recovered, please contact [technical support](#tech-support--product-discussion).
+
 ### Firmware Update Failed / OTA Recovery
 
 If your Wio Tracker L1 becomes unresponsive after a firmware update, try the following:
@@ -517,11 +537,12 @@ If you want to restore to the default settings, you can do the factory reset. Th
 
 ### Why can't a node receive my messages?
 
-A one-way result alone does not prove a hardware fault. Check the following:
+If you regularly receive another node's adverts but it rarely receives yours, you may have an **asymmetric link**. Differences in transmit power or interference near one receiver can make one direction less reliable. One missed advert alone does not indicate a hardware fault.
 
-- **Same settings**: both devices use the same LoRa region and radio settings.
-- **Both directions**: private messages require each device to receive the other's Advert. Send an Advert from each device.
-- **Ping**: if **Ping** is available, a successful Ping confirms a round trip.
+1. Match the frequency, bandwidth, spreading factor and coding rate on both radios.
+2. At short range in an open area, take turns sending a **zero-hop advert**. Check for a new advert at each end. A flood advert can travel through repeaters and cannot confirm a direct link.
+3. Repeat at the original distance. If only one radio misses adverts, raise the antennas or move that radio away from sources of interference and try again.
+4. Before trying a private message, confirm that both radios received each other’s adverts. If **Ping** is available, a reply confirms a round trip.
 
 ### Compatible Antenna
 

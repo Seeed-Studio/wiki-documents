@@ -191,7 +191,7 @@ Sim, ele pode ser usado para implantação de IA local. O reComputer RK3588-40 o
 
 **Última verificação:** 2026-11-01
 
-O módulo PoE-PD para o reComputer RK3588 ainda não foi lançado, portanto não há um SKU confirmado nem uma declaração sobre se ele será vendido separadamente. Em segundo lugar, o acelerador Hailo-8 M.2: a Seeed afirma que existe um módulo Hailo-8 M.2 compatível com o reComputer RK3588-40, mas ele atualmente é fornecido apenas como um pacote personalizado com um host RK3588-40 e o módulo não pode ser comprado separadamente;
+A Seeed fornece um módulo PoE desenvolvido internamente para o reComputer RK3576/RK3588; após a instalação, o dispositivo já pode usar as funções relacionadas a PoE. Seu SKU é: 100006642. Em seguida, o acelerador Hailo-8 M.2: a Seeed afirma que existe de fato um módulo Hailo-8 M.2 compatível com o reComputer RK3588-40; se desejar comprá-lo ou pré-instalá-lo, entre em contato com o atendimento ao cliente da Seeed;
 
 **Notas:**
 

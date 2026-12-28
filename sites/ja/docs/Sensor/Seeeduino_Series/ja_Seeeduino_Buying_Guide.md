@@ -1,15 +1,15 @@
 ---
-description: Seeeduino購入ガイド
-title: Seeeduino購入ガイド
+description: "MCU アーキテクチャ、3.3 V/5 V ロジックレベル、オンボード Grove コネクタ、無線インターフェースを網羅した Seeeduino ボードの比較・選定ガイド。"
+title: Seeeduino 購入ガイド
 keywords:
   - Seeeduino_Series
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Seeeduino_Buying_Guide
 last_update:
-  date: 05/15/2025
+  date: 1/12/2022
   author: hushuxu
-createdAt: '2025-05-27'
-updatedAt: '2025-09-17'
+createdAt: '2023-01-30'
+updatedAt: '2023-05-26'
 url: https://wiki.seeedstudio.com/ja/Seeeduino_Buying_Guide/
 ---
 

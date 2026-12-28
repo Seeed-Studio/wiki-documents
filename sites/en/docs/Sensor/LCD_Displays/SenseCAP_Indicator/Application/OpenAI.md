@@ -1,5 +1,5 @@
 ---
-description: ChatGPT & DALL·E with Indicator
+description: "Customize and build the ESP-IDF OpenAI ChatGPT and DALL-E firmware project using the SenseCAP Indicator Board Support Package (BSP)."
 title: ChatGPT - DALL·E - SenseCAP Indicator
 keywords:
   - SenseCAP Indicator ChatGPT DALL·E Application Development

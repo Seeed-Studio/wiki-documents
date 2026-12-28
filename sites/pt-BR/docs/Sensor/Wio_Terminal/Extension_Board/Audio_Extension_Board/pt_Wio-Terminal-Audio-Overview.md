@@ -1,8 +1,8 @@
 ---
-description: Visão geral
+description: "Visão geral das conexões de hardware e da biblioteca Seeed Arduino Audio para conectar o I2S do Wio Terminal ao ReSpeaker 2-Mics Pi HAT baseado no WM8960."
 title: Visão geral da biblioteca de áudio para Wio Terminal
 keywords:
-  - Wio_terminal Audio
+  - Áudio do Wio_terminal
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Wio-Terminal-Audio-Overview
 sku: A1716470
@@ -10,7 +10,7 @@ last_update:
   date: 1/16/2023
   author: jianjing Huang
 createdAt: '2023-01-16'
-updatedAt: '2026-03-16'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/Wio-Terminal-Audio-Overview/
 ---
 

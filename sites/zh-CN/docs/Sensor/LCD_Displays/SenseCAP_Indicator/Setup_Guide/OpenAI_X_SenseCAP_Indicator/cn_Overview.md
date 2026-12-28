@@ -1,15 +1,15 @@
 ---
-description: OpenAI X SenseCAP Indicator 概述
+description: "将 OpenAI ChatGPT 语音/文本助手和 DALL-E 图像生成功能集成到 SenseCAP Indicator 4 英寸 ESP32-S3 触摸显示屏上。"
 title: SenseCAP Indicator X OpenAI 概述
 keywords:
-  - Get Started with SenseCAP Indicator
+  - SenseCAP Indicator 入门
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /SenseCAP_Indicator_OpenAI_X_Overview
 sidebar_position: 1
 last_update:
   date: 11/16/2023
   author: Spencer
-createdAt: '2025-05-30'
+createdAt: '2023-05-17'
 updatedAt: '2025-12-10'
 url: https://wiki.seeedstudio.com/cn/SenseCAP_Indicator_OpenAI_X_Overview/
 ---

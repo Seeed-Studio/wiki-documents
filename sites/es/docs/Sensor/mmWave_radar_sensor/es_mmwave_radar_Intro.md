@@ -1,15 +1,15 @@
 ---
-description: Introducción al Sensor de Radar mmWave
-title: Introducción al Sensor de Radar mmWave
+description: "Descripción general y guía de selección que compara los módulos de radar mmWave FMCW/Doppler de 24 GHz y 60 GHz de Seeed Studio y los kits de sensores XIAO ESP32 para la detección de presencia, caídas y signos vitales."
+title: Introducción a los sensores de radar mmWave
 keywords:
   - Grove
-  - mmWave Radar Sensor
+  - Sensor de radar mmWave
 image: https://files.seeedstudio.com/wiki/mmwave-for-xiao/mr60/2-mmWave-45font.webp
 slug: /mmwave_radar_Intro
 last_update:
   date: 03/28/2025
   author: Hugo
-createdAt: '2025-09-03'
+createdAt: '2023-07-20'
 updatedAt: '2026-05-12'
 url: https://wiki.seeedstudio.com/es/mmwave_radar_Intro/
 ---

@@ -1,9 +1,9 @@
 ---
-description: Primeros pasos con XIAO Soil Moisture Sensor
-title: Primeros pasos con XIAO Soil Moisture Sensor
+description: "Sensor capacitivo de humedad y temperatura del suelo con Zigbee/Thread/Wi-Fi, alimentado por batería y basado en XIAO ESP32-C6 para Home Assistant y ESPHome."
+title: Primeros pasos con el sensor de humedad del suelo XIAO
 keywords:
   - XIAO
-  - Soil Moisture Sensor
+  - Sensor de humedad del suelo
   - ESP32-C6
   - Humedad
 image: https://files.seeedstudio.com/wiki/XIAO_Soil_Moisture_Sensor/img/1.webp
@@ -12,7 +12,7 @@ last_update:
   date: 05/26/2025
   author: Robben
 createdAt: '2025-05-26'
-updatedAt: '2026-02-24'
+updatedAt: '2026-11-14'
 url: https://wiki.seeedstudio.com/es/xiao_soil_moisture_sensor/
 ---
 

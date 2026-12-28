@@ -14,14 +14,14 @@ keywords:
   - RK3576
   - YOLOX
   - MQTT
-image: https://files.seeedstudio.com/wiki/reference-design/edge_parking_counting/panel-counting-2-after-20261009-fd76361b.jpg
+image: https://files.seeedstudio.com/wiki/reference-design/edge_parking_counting/panel-counting-2-totals-20261222-b42343b1.jpg
 slug: /solutions/edge-parking-counting
 sidebar_position: 21
 last_update:
-  date: 10/09/2026
+  date: 12/24/2026
   author: seeed-solutions-hub
 createdAt: '2026-10-09'
-updatedAt: '2026-10-30'
+updatedAt: '2026-12-24'
 url: https://wiki.seeedstudio.com/cn/solutions/edge-parking-counting/
 generated_from: sensecraft-solutions@76f6c0f
 ---
@@ -34,7 +34,7 @@ generated_from: sensecraft-solutions@76f6c0f
 
 停车场想知道场内还剩几个车位，不用在每个车道埋地感线圈或装道闸计数器。部署后在网页画面上拖出一条计数线，车辆越线时记一次进或出，场内车辆数和剩余车位实时发到你的 MQTT 服务器，可直接驱动余位屏或停车系统。用在商场、写字楼停车场和园区、工厂大门。
 
-- 部署包（Docker Compose 与配置）：[github.com/suharvest/sensecraft-solutions](https://github.com/suharvest/sensecraft-solutions/tree/main/solutions/edge_parking_counting)
+- 部署包（Docker Compose 与配置）：[github.com/suharvest/sensecraft-solutions](https://github.com/suharvest/sensecraft-solutions/tree/main/solutions/parking-entry-exit-counting)
 - 选型与部署：[可部署方案页](https://www.seeedstudio.com.cn/solutions/reference-designs/parking-entry-exit-counting)
 
 <div class="info-section">
@@ -80,25 +80,28 @@ generated_from: sensecraft-solutions@76f6c0f
 
 ### 真机演示
 
-计数主机自带的浏览器预览页：黄色竖线是计数线，车辆带跟踪编号和置信度，右侧是在场车辆、剩余车位和今日进出总数。
+计数主机自带浏览器计数线编辑页（`/counting/editor`，默认英文并提供中/英切换按钮）与实时画面：黄色线条是计数线，车辆带跟踪编号和置信度，右侧是在场车辆、剩余车位和今日进出总数。
 
 <div align="center">
-  <img class='img-responsive' width={680} src="https://files.seeedstudio.com/wiki/reference-design/edge_parking_counting/panel-counting-1-before-20261009-e25d0080.jpg" alt="reComputer J30 系列上的出入口计数：车辆 #48 越线前，在场 1/120，今日驶入 24、驶出 23"/>
+  <img class='img-responsive' width={680} src="https://files.seeedstudio.com/wiki/reference-design/edge_parking_counting/panel-counting-1-crossing-20261222-4b2c7038.jpg" alt="出入口计数：面包车 #114 正在越线驶入，在场 5/120，空余 115，今日驶入 7、驶出 2"/>
 </div>
 
 <div align="center">
-  <img class='img-responsive' width={680} src="https://files.seeedstudio.com/wiki/reference-design/edge_parking_counting/panel-counting-2-after-20261009-fd76361b.jpg" alt="同一车辆越线后，今日驶出变为 24，在场 0/120"/>
+  <img class='img-responsive' width={680} src="https://files.seeedstudio.com/wiki/reference-design/edge_parking_counting/panel-counting-2-totals-20261222-b42343b1.jpg" alt="同一段视频稍后：红色轿车 #174 正在驶出，在场 7/120，空余 113，今日驶入 11、驶出 4"/>
 </div>
 
-两张截图相隔 3 秒。输入是合成测试视频（一辆车的图像在灰色背景上往返），不是现场录像。
+两张截图的输入均为公开停车场录像（Pixabay 视频 29947，Pixabay Content License），非客户现场录像。
 
 ## 需要哪些硬件
 
-现场需要三样东西：出入口摄像头、一台计数主机、一台 MQTT 服务器（现场已有的，或自行安装 Mosquitto）。
+方案提供两种部署套餐：
 
-**① 出入口摄像头**：现有网络摄像头，RTSP 输出 H.264 或 H.265，固定拍摄车道。
+- **IP 摄像头 + 边缘算力盒子（`ip_camera_box`）**：沿用现场出入口 RTSP 网络摄像头，搭配一台边缘计数主机与一台 MQTT 服务器（现场已有或自行安装 Mosquitto）。
+- **边缘 AI 摄像头（`ai_camera`）**：直接在 **reCamera Pro**（`vision-generic` 0.1.1，RV1126B NPU）或 **reCamera 2002**（`vision-edge` 0.2.0，SG2002 TPU）机内运行车辆越线计数，无需外接算力盒子，按一致的 `parking.crossing/1` 与 `parking.occupancy/1` MQTT 契约上报（端到端实机验证待补充）。
 
-**② 计数主机**：四选一，一台接一路摄像头。
+**① 出入口摄像头（`ip_camera_box`）**：现有网络摄像头，RTSP 输出 H.264 或 H.265（建议关键帧/GOP 间隔 ≤ 2 秒），固定拍摄车道。
+
+**② 计数主机（`ip_camera_box`）**：四选一，一台接一路摄像头。
 
 | | 计数主机 | 实测处理速度 | 什么时候选它 |
 |---|---|---:|---|
@@ -129,13 +132,39 @@ J30 与 RK3576 的速度是 640×360、30 帧/秒输入下测得；RK3588 是 12
     </a>
 </div><br />
 
-1. **部署计数主机**：填摄像头 RTSP 地址、MQTT 服务器、车位总数，部署时自动检查板上的运行库。
-2. **画计数线**：在预览页上拖出计数线，选定哪一侧是「驶入」，保存即生效。
-3. **验证**：车辆越线后，预览页的驶入或驶出数加 1，MQTT 上收到一条进出记录。
+1. **部署计数主机**：填摄像头 RTSP 地址（建议关键帧/GOP 间隔 ≤ 2 秒）、MQTT 服务器、车位总数，部署时自动检查板上的运行库；对于缺少 `nf_tables` 支持的 RK3576 / RK3588 Debian 12 内核，具备 `sudo` 权限时前置检查会自动切换至 `iptables-legacy`。
+2. **画计数线**：浏览器打开 `http://<设备IP>:8080/counting/editor`（默认英文，右上角支持中/英切换），在画面上拖出计数线、确认「IN / 驶入」方向并点 **保存**（持久化到 `data/app-options.override.json`），随后设置「场内现有车辆数」。
+3. **验证**：车辆越线后，`/counting/editor` 的驶入或驶出数加 1，MQTT 上收到成对的 `.../crossing` 与 `.../occupancy` 消息。
+
+### 三、无实体摄像头或无 MQTT 服务器时的快速自测（可选）
+
+- **临时匿名 MQTT 服务器**：
+
+```bash
+printf 'listener 1883 0.0.0.0\nallow_anonymous true\n' > /tmp/mosquitto.conf
+docker run -d --rm --name mosquitto -p 1883:1883 \
+  -v /tmp/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro eclipse-mosquitto:2
+```
+
+- **用本地 MP4 录像模拟 RTSP 摄像头**：在局域网主机启动本地 RTSP 服务（如监听 `8554` 端口的 MediaMTX），再用 FFmpeg 按短关键帧间隔循环推流（避免长 GOP 触发 `open_timeout_s = 8.0 s` 超时）：
+
+```bash
+ffmpeg -re -stream_loop -1 -i <video.mp4> \
+  -c:v libx264 -preset veryfast -g 15 -bf 0 -an \
+  -f rtsp -rtsp_transport tcp rtsp://<主机IP>:8554/gate
+```
+
+### 常见部署与排错说明
+
+- **`/healthz` 返回 `HTTP 503` 或容器日志出现 `add timed out after 8.0s`**：检查 RTSP 连通性与 H.264/H.265 编码是否匹配，并将摄像头关键帧/GOP 间隔设为 ≤ 2 秒（MP4 自测推流请使用 `-g 15 -bf 0`）。
+- **RK3576 / RK3588 上 Docker 报 `iptables: Failed to initialize nft`**：切换至 legacy 模式并重启 Docker（`sudo update-alternatives --set iptables /usr/sbin/iptables-legacy && sudo update-alternatives --set ip6tables /usr/sbin/ip6tables-legacy && sudo systemctl restart docker`）。
+- **`8080` 或 `8099` 端口冲突**：在步骤 1 中修改「计数服务端口」（`http_port`）或「状态检查端口」（`health_port`，Jetson、RK3588 与 RK3576 均支持）。
+- **访问或清理 `data/` 目录提示 `Permission denied`**：容器以 `root` 运行并将 `data/`（`state_dir`）权限设为 `0700`，查看 `data/app-options.override.json` 或清理部署目录时请加 `sudo`。
+- **浏览器控制台提示 `/preview.jpg` 返回 `HTTP 429`**：单路每秒最多 1 张快照的正常限流，1 秒内快速刷新时触发，等待 1 秒即恢复正常。
 
 ## 有哪些接口
 
-计数结果经 MQTT 发到你的服务器，状态走 HTTP。
+计数结果经 MQTT 发到你的服务器，计数线配置与运行状态走 HTTP。
 
 - **余位屏 / 停车系统**：订阅场内概况主题，读剩余车位；降到 0 时切换「车位已满」。
 - **流量统计**：订阅进出记录主题，按方向和车型统计。
@@ -145,8 +174,9 @@ J30 与 RK3576 的速度是 640×360、30 帧/秒输入下测得；RK3588 是 12
 |---|---|
 | MQTT `<site>/parking/<entrance>/crossing` | 每辆车越线一条：方向（驶入 / 驶出）、车型、置信度、越线后的场内车辆数和剩余车位 |
 | MQTT `<site>/parking/<entrance>/occupancy` | 场内车辆数、车位总数、剩余车位、今日驶入数、今日驶出数，每次越线后发送 |
-| HTTP 8080 `/preview` | 浏览器预览页：画面、计数线、在场与余位 |
-| HTTP 8099 `/healthz` | 是否收到摄像头画面、每秒处理多少帧 |
+| HTTP `8080`（可配）`/counting/editor` | 双语计数线编辑页（默认英文并带中/英切换）：画线保存、交换进出、设置场内车辆数、实时计数 |
+| HTTP `8080`（可配）`/preview` | 旧版只读浏览器预览页（画面、检测框与计数） |
+| HTTP `8099`（可通过 `health_port` 配置）`/healthz` | 服务就绪状态、解码后端与每秒处理帧率 |
 
 ## 性能与实测数据
 
@@ -160,14 +190,16 @@ J30 与 RK3576 的速度是 640×360、30 帧/秒输入下测得；RK3588 是 12
 
 输入均为合成测试视频：一辆车的图像在灰色背景上往返越线。RK3588 每秒处理约 3 帧，低于 5 帧/秒的输入，车辆需在计数线附近停留约 1 秒以上。
 
-复现：`sensecraft-solutions/solutions/edge_parking_counting`（部署包）+ 合成视频 `count-synthetic-120s.mp4`
+复现：`sensecraft-solutions/solutions/parking-entry-exit-counting`（部署包）+ 合成视频 `count-synthetic-120s.mp4`
 
 ### 模型与运行时
 
 | 设备 | 车辆检测 | 运行时 |
 |---|---|---|
-| reComputer J30 / J40 系列 | YOLOX，416×416，FP16 | TensorRT |
+| reComputer J30 / J40 系列 | YOLOX，416×416，FP16 | TensorRT，NVDEC 硬件解码 |
 | reComputer RK3588 / RK3576 系列 | YOLOX，416×416，INT8（w8a8） | RKNN，MPP 硬件解码 |
+| reCamera Pro（`ai_camera` 套餐） | YOLOv8n（`yolo8n_rawhead_int8.rknn`） | `vision-generic` 0.1.1，RV1126B NPU |
+| reCamera 2002（`ai_camera` 套餐） | YOLO11n（`yolo11n_detection_cv181x_int8.cvimodel`） | `vision-edge` 0.2.0，SG2002 TPU |
 
 影响计数效果的参数（部署包 `config/counting*.json`）：
 
@@ -183,5 +215,6 @@ J30 与 RK3576 的速度是 640×360、30 帧/秒输入下测得；RK3588 是 12
 
 ## 数据与素材出处
 
-- 截图与计数结果的输入为合成测试视频，车辆图像的原始来源待确认。
+- 预览截图来自公开停车场录像（Pixabay 视频 29947，Pixabay Content License）。
+- 性能实测表使用合成测试视频（`count-synthetic-120s.mp4`），其中车辆图像的原始来源待确认。
 - 检测模型代码 YOLOX：Apache-2.0。

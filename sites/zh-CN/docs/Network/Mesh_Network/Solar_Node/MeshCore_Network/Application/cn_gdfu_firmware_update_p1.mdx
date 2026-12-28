@@ -1,0 +1,405 @@
+---
+description: 为 SenseCAP Solar Node P1 Pro 安装 GDFU 引导加载程序，从 Repeater Admin 触发无线固件更新，并在更新后检查节点。
+title: SenseCAP Solar Node P1 Pro 的 GDFU 固件更新
+keywords:
+  - GDFU
+  - SenseCAP Solar Node P1 Pro
+  - MeshCore
+  - XIAO ESP32S3
+  - Wio-SX1262
+  - 固件更新
+image: https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/image1_2.jpeg
+slug: /gdfu_firmware_update_p1
+sku: 114993633,114993643
+sidebar_position: 2
+draft: true
+last_update:
+  date: 12/24/2026
+  author: Advent Jiang
+createdAt: '2026-12-24'
+updatedAt: '2026-12-24'
+url: https://wiki.seeedstudio.com/cn/gdfu_firmware_update_p1/
+---
+
+:::warning[社区项目，请先阅读]
+
+**GDFU（GFSK 设备固件更新）**是 [MeshCore Portugal](https://www.meshcore.pt/en/projects/gdfu) 的社区项目。它不是 Seeed Studio 的官方功能，也未预装在 P1 Pro 上。此更新会将节点上的引导加载程序替换为第三方引导加载程序。
+
+更新中断可能导致节点没有可正常运行的应用程序。替换引导加载程序可能会禁用 USB DFU，而 USB DFU 是节点的有线恢复途径。在擦除或覆盖任何内容之前，请阅读[开始之前](#开始之前)。
+
+:::
+
+<div className="table-center" style={{width:'100%', maxWidth:688, margin:'1.5rem auto'}}>
+  <table style={{display:'table', width:'100%', tableLayout:'fixed', textAlign:'center', margin:0}}>
+    <thead>
+      <tr>
+        <th scope="col" style={{width:'50%', padding:'0.8rem 0.35rem', overflowWrap:'anywhere'}}>XIAO ESP32S3 &amp; Wio-SX1262 套件</th>
+        <th scope="col" style={{width:'50%', padding:'0.8rem 0.35rem', overflowWrap:'anywhere'}}>SenseCAP Solar Node P1 Pro</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style={{padding:'0.7rem'}}>
+          <img src="https://files.seeedstudio.com/wiki/reCamera/Applications/Meshtastic/t2.jpg" alt="XIAO ESP32S3 and Wio-SX1262 kit" width={300} style={{display:'block', margin:'0 auto', width:'100%', maxWidth:300, aspectRatio:'4 / 3', objectFit:'contain', backgroundColor:'#fff'}} />
+        </td>
+        <td style={{padding:'0.7rem'}}>
+          <div style={{position:'relative', width:'100%', maxWidth:300, margin:'0 auto', aspectRatio:'4 / 3', overflow:'hidden', backgroundColor:'#fff'}}>
+            <img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/image1_2.jpeg" alt="Solar panel and mounting hardware on the SenseCAP Solar Node P1 Pro" style={{position:'absolute', maxWidth:'none', width:'166.6667%', height:'auto', top:'-62%', left:'-62%'}} />
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td style={{padding:'0.6rem 0.25rem'}}>
+          <div className="get_one_now_container">
+            <a className="get_one_now_item" href="https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html" target="_blank" rel="noopener noreferrer" aria-label="Get the XIAO ESP32S3 and Wio-SX1262 kit from Seeed Studio" style={{boxSizing:'border-box', width:'100%', maxWidth:219, height:'auto', minHeight:52, padding:'8px 4px', display:'inline-flex', alignItems:'center', justifyContent:'center', textAlign:'center', fontSize:'clamp(14px, 2.4vw, 18px)'}}>
+              <strong>立即获取 <span aria-hidden="true">🖱️</span></strong>
+            </a>
+          </div>
+        </td>
+        <td style={{padding:'0.6rem 0.25rem'}}>
+          <div className="get_one_now_container">
+            <a className="get_one_now_item" href="https://www.seeedstudio.com/SenseCAP-Solar-Node-P1-Pro-for-Meshcore-p-6741.html" target="_blank" rel="noopener noreferrer" aria-label="Get the SenseCAP Solar Node P1 Pro for MeshCore from Seeed Studio" style={{boxSizing:'border-box', width:'100%', maxWidth:219, height:'auto', minHeight:52, padding:'8px 4px', display:'inline-flex', alignItems:'center', justifyContent:'center', textAlign:'center', fontSize:'clamp(14px, 2.4vw, 18px)'}}>
+              <strong>立即获取 <span aria-hidden="true">🖱️</span></strong>
+            </a>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+这两种设备的作用不同：
+
+- **XIAO ESP32S3 & Wio-SX1262 套件**：GDFU 代理。它通过蓝牙从手机接收固件，并通过 Sub-GHz GFSK 将固件发送到 P1 Pro 的引导加载程序。
+- **SenseCAP Solar Node P1 Pro**：目标设备。它运行需要更新的 MeshCore 中继器应用程序。
+
+## 概述
+
+本指南介绍如何使用 GDFU 更新 **SenseCAP Solar Node P1 Pro** 上的 MeshCore 应用程序，而无需将 USB 线缆连接到节点。P1 Pro 通常安装在高处，例如杆塔或屋顶，作为 MeshCore 中继器运行。使用 USB 更新时，需要将节点取下。
+
+GDFU 通过 XIAO ESP32S3 和 Wio-SX1262 代理将固件发送到 P1 Pro 的引导加载程序。本指南涵盖 P1 Pro 特有的步骤：
+
+- 通过 USB 安装 GDFU 引导加载程序。
+- 检查正在运行的应用程序。
+- 通过 Repeater Admin 让节点进入更新模式。
+- 在 GDFU 应用中确认目标设备。
+- 更新后检查节点，并在必要时进行恢复。
+
+设置代理和启动传输等通用步骤，请参阅[使用 GDFU 进行远距离固件更新](/cn/gdfu_long_range_firmware_update)。
+
+## 开始之前
+
+:::danger[保留有线恢复途径]
+
+替换引导加载程序可能会禁用 P1 Pro 上的 USB DFU。没有 USB DFU 时，更新失败可能需要进行板级维修。替换引导加载程序之前：
+
+- 私下备份节点身份信息、密钥和设置。将备份保存在自己的存储设备上，不要与他人分享。
+- 保留适用于同一开发板且已确认可用的应用程序镜像，以便通过 USB 恢复。
+- 确认节点使用当前引导加载程序可以进入 USB DFU 模式，并确认 USB 数据线可正常使用。
+
+如果不确定硬件版本、已安装的 SoftDevice 版本或进入 USB DFU 模式的方法，请停止操作。
+
+:::
+
+如果 P1 Pro 已安装兼容的 GDFU 引导加载程序，可以跳过[安装 GDFU 引导加载程序](#安装-GDFU-引导加载程序)。常规应用程序更新无需重新安装引导加载程序。
+
+### 所需物品
+
+| 物品 | 说明 |
+| --- | --- |
+| 安装了 MeshCore 中继器应用程序的 SenseCAP Solar Node P1 Pro | 对照引导加载程序包检查硬件版本和无线电型号。 |
+| XIAO ESP32S3 和 Wio-SX1262 套件 | 用作 GDFU 代理。请参阅[使用 GDFU 进行远距离固件更新](/cn/gdfu_long_range_firmware_update)。 |
+| 配备 USB 数据线的计算机 | 用于通过有线方式安装引导加载程序和进行恢复。 |
+| Android 手机 | 用于运行 GDFU 应用和 Repeater Admin。 |
+| 节点的管理员权限 | 从 Repeater Admin 发送命令时需要。 |
+
+:::warning[链路未受保护]
+
+手机与代理之间的蓝牙链路，以及代理与节点之间的无线电链路，均未进行身份验证或加密。通信范围内的任何客户端都可以操作代理。引导加载程序无法验证镜像的提供者，也无法阻止降级。请使用来自可信来源的固件。
+
+目标 ID 根据节点的蓝牙地址生成。分享日志或截图之前，请移除 ID、地址、凭据和位置信息。
+
+:::
+
+:::caution[发射前检查无线电规定]
+
+节点进入更新模式后，引导加载程序会立即发送信标。请检查通信两端当地有关频率、带宽、天线增益、辐射功率和占空比的规定。本指南中的数值（915 MHz、10 dBm）仅描述一种台架测试配置，不构成合规建议。
+
+:::
+
+## 安装 GDFU 引导加载程序
+
+### 了解三种固件包
+
+此过程涉及三种不同的固件包，请勿混淆。
+
+| 固件包 | 运行设备 | 用途 |
+| --- | --- | --- |
+| P1 Pro 引导加载程序包 | P1 Pro | 为节点添加 GDFU 功能。通过 USB 安装一次即可。 |
+| 中继器应用程序 ZIP 包 | P1 Pro | GDFU 传输的 MeshCore 中继器应用程序。 |
+| 代理镜像 | XIAO ESP32S3 | 使套件作为 GDFU 代理运行。 |
+
+对于 P1 Pro，上游发布的引导加载程序为每种无线电配置提供两个固件包：
+
+- `sensecap_solar_p1_repeater-2026.12.3_<profile>_nosd.zip` 仅包含引导加载程序。它通过 USB 串行 DFU 使用，并可保留节点上已有的固件和设置。
+- `sensecap_solar_p1_repeater-2026.12.3_<profile>_s140_7.3.0.zip` 还包含 Nordic SoftDevice S140 7.3.0。
+
+固件包名称中的配置为 `433`、`868` 或 `915`。它决定引导加载程序监听的频率。`868` 固件包使用 864.1 MHz。请选择与 GDFU 应用中所选配置一致的配置。MeshCore 区域设置不会改变该频率。
+
+[待办：确认所用固件包的名称和哈希值。]
+
+### 通过 USB 安装
+
+:::danger[此过程未经验证]
+
+本指南尚未确认在 P1 Pro 上安装引导加载程序的步骤。具体的按键顺序、USB 串行 DFU 工具、命令及其预期输出均未记录。请勿将以下概要当作经过测试的操作流程。错误的步骤可能导致节点无法使用 USB DFU。
+
+:::
+
+已测试的安装过程目前仅有概要：
+
+1. 记录节点当前的固件版本和开发板标签。
+2. 从 [GDFU 引导加载程序 v2026.12.3 发布页面](https://github.com/jbrazio/gdfu-bootloader/releases/tag/v2026.12.3)下载引导加载程序包。
+3. 使节点进入 USB DFU 模式。
+4. 使用 USB 串行 DFU 工具安装引导加载程序。
+5. 按照下一节的说明检查已安装的版本。
+
+以下细节尚待确认：
+
+- [待办：确认适用于当前硬件版本的原始引导加载程序进入 USB DFU 模式的操作顺序。]
+- [待办：确认 USB 串行 DFU 工具、其版本和端口。]
+- [待办：添加经过测试的确切命令、预期输出和重启行为。]
+
+串行 DFU ZIP 包需要使用相应的工具。请勿将 ZIP 包拖放到 UF2 驱动器上。
+
+:::warning[不要凭猜测替换引导加载程序]
+
+已测试的安装通过 USB 串行 DFU 使用了 `sensecap_solar_p1_repeater-2026.12.3_915_nosd.zip`，且节点上已安装兼容的 S140 7.3.0。上游还提供 UF2 版本。本指南尚未测试 UF2 版本的操作步骤。
+
+:::
+
+### 检查引导加载程序版本
+
+安装完成后，通过 USB 将节点连接到计算机。在测试设备上，`SENSECAP` UF2 卷中的 `INFO_UF2.TXT` 显示了以下内容：
+
+```text
+gdfu-2026.12.3
+S140 7.3.0
+```
+
+此文件不显示 GFSK 配置。
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_02_bootloader.png" style={{width:390, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>UF2 开发板名称比产品名称短。请另行确认实际硬件版本。</i></div>
+
+:::note[开发板 ID 和配置]
+
+GDFU 协议为 `sensecap_solar_p1` 分配了**开发板 ID 3**。应用中显示的开发板名称为 **SenseCAP Solar P1**。引导加载程序的配置必须与您在 GDFU 应用中选择的配置一致。
+
+:::
+
+### 恢复应用程序
+
+如果安装引导加载程序后节点上没有 MeshCore 应用程序，请通过 USB 恢复。要通过有线连接正常更新应用程序，请按照 MeshCore 入门指南中的[擦除闪存](https://wiki.seeedstudio.com/cn/get_started_with_meshcore_solar_node/#擦除闪存)和[烧录固件](https://wiki.seeedstudio.com/cn/get_started_with_meshcore_solar_node/#烧录固件)操作。
+
+[待办：确认有线恢复步骤和直接进入模式构建版本的来源。]
+
+## 检查正在运行的应用程序
+
+让节点恢复正常运行。更新由两个部分处理：应用程序处理进入更新模式的命令，引导加载程序处理传输。开始前请检查两者。
+
+在 Repeater Admin 中，打开 **Command Line** 选项卡，分别发送每条命令并保存回复：
+
+```text
+ver
+get bootloader.ver
+```
+
+测试设备上的回复如下：
+
+| 命令 | 测试设备上的回复 |
+| --- | --- |
+| `ver` | `v1.19.0-a292187-gdfu-test1 (Build: 23-Dec-2026)` |
+| `get bootloader.ver` | `gdfu-2026.12.3` |
+
+表中的版本对应一套台架测试配置。两个构建版本都是带有后缀的本地构建版本。具有相同基础版本号的公开发行版可能表现不同。
+
+<details>
+<summary>已安装的引导加载程序如何选择模式</summary>
+
+<div style={{overflowX:'auto', margin:'1em 0'}}>
+<svg width="100%" viewBox="0 0 612 258" style={{minWidth:465, display:'block', fontFamily:'system-ui, sans-serif'}} role="img" aria-label="At boot, a USB DFU request takes priority. Otherwise, a missing valid application or a radio DFU request leads to GFSK beacons. In all other cases the bootloader runs the application.">
+  <rect width="612" height="258" fill="#f2f7f6" rx="12"/>
+  <g fill="#dce9ed">
+    <rect x="16" y="16" width="318" height="46" rx="8"/>
+    <rect x="16" y="105" width="318" height="46" rx="8"/>
+  </g>
+  <g fill="#076a55">
+    <rect x="412" y="16" width="184" height="46" rx="8"/>
+    <rect x="412" y="105" width="184" height="46" rx="8"/>
+    <rect x="16" y="194" width="318" height="46" rx="8"/>
+  </g>
+  <g stroke="#54797e" strokeWidth="2" fill="none">
+    <path d="M334 39H407l-6 -5m6 5 -6 5M334 128H407l-6 -5m6 5 -6 5"/>
+    <path d="M175 62V100l-5 -6m5 6 5 -6M175 151V189l-5 -6m5 6 5 -6"/>
+  </g>
+  <g fontSize="15" textAnchor="middle" fill="#203f48" fontWeight="600">
+    <text x="175" y="45">是否请求 USB DFU？</text>
+    <text x="175" y="124">没有有效的应用程序，或</text>
+    <text x="175" y="142">是否请求无线 DFU？</text>
+    <text x="371" y="32">是</text>
+    <text x="371" y="121">是</text>
+    <text x="197" y="86">否</text>
+    <text x="197" y="175">否</text>
+    <text x="504" y="45" fill="#fff">进入 USB DFU</text>
+    <text x="504" y="134" fill="#fff">发送 GFSK 信标</text>
+    <text x="175" y="223" fill="#fff">运行应用程序</text>
+  </g>
+</svg>
+</div>
+
+双击复位或出现 USB 标志 `0x4E` 和 `0x57` 时，GDFU 引导加载程序会优先进入 USB DFU。检测到 DFU 输入，或 `GPREGRET` 的值为 `0xA8` 或 `0xB1` 时，可以请求无线 DFU。仅凭这些规则无法确定适用于特定 P1 Pro 硬件版本的有效按键操作顺序。
+
+如果节点上有有效的应用程序，且 10 分钟内没有开始传输，引导加载程序会返回应用程序。如果没有有效的应用程序，它会持续发送信标。等待无法撤销擦除操作。
+
+</details>
+
+## 进入更新模式
+
+首先按照[配置代理](/cn/gdfu_long_range_firmware_update#配置代理)中的说明设置代理。节点进入更新模式之前，必须在 GDFU 应用中连接代理。
+
+在 Repeater Admin 中，打开 **Command Line** 选项卡，检查上面记录的两个版本。然后发送一次以下命令：
+
+```text
+start ota
+```
+
+在测试的应用程序 `v1.19.0-a292187-gdfu-test1` 上，回复如下：
+
+```text
+OK: 0xXXXXXXXX
+```
+
+每个 `X` 代表目标 ID 中的一位十六进制数字。请妥善保管实际值。您需要使用它在 GDFU 应用中识别节点。
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_05_trigger.png" style={{width:520, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>回复中包含节点的 ID。请使用它在 GDFU 应用中识别正确的条目。</i></div>
+
+:::tip[如果回复以 "OK - mac" 开头怎么办？]
+
+较早的构建版本 `v1.19.0-a292187` 会回复 `OK - mac: …`，并启动蓝牙更新服务。GDFU 代理监听的是无线信标，因此节点不会出现在 GDFU 应用中。遇到这种情况时，请先在 Repeater Admin 中检查 `ver`，再更改任何无线设置。要恢复使用 GDFU，请参阅[恢复应用程序](#恢复应用程序)。有关区别，请参阅 [MeshCore 中直接进入 GDFU 的更改](https://github.com/meshcore-dev/MeshCore/pull/3938)。
+
+:::
+
+:::note[如何确认已找到节点]
+
+回复 `OK: 0x…` 只能表明应用程序接受了命令。LED 灯的闪烁模式或手机的连接状态都不能证明节点已进入更新模式。只有当节点的 ID 出现在 GDFU 应用的 **Targets** 中时，节点才算准备就绪。
+
+:::
+
+## 检查目标
+
+在 GDFU 应用中打开 **Targets**。如果列表为空，请点击 **Scan again**。将完整 ID 与您屏幕上的回复进行比较。
+
+在台架测试配置中，条目显示的名称为 **SenseCAP Solar P1**，配置为 **915 MHz**，其中一次 RSSI 读数为 **−56 dBm**。该 ID 与节点的回复一致。
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/SolarNode/gdfu_06_target.png" style={{width:400, height:'auto'}}/></div>
+
+<div style={{textAlign:'center'}}><i>此截图中的 ID 已隐藏。请将您屏幕上的 ID 与节点的回复进行比较。</i></div>
+
+继续之前，请检查以下值：
+
+- **ID**：必须与节点回复中的 ID 逐字符一致。
+- **名称**：应用中显示为 **SenseCAP Solar P1**。该名称比产品名称短。
+- **配置**：必须与引导加载程序和代理的配置一致。
+- **RSSI**：代理接收到的单次信标读数。它无法确定与节点之间的距离。
+
+如果 ID 不一致、条目已过期或无法确定开发板映射，请停止操作。台架测试仅涵盖一台 P1 Pro 设备。测试结果不能证明 SenseCAP Solar Node P1（不带 Pro）或 P1 Pro 的所有硬件版本均兼容。
+
+确认条目匹配后，请继续按照通用指南中的[更新固件](/cn/gdfu_long_range_firmware_update#更新固件)操作。该指南介绍了如何选择应用程序包、启动传输以及查看进度。您安装的应用程序可能会改变 `start ota` 的行为，因此在将节点安装到难以触及的位置之前，请阅读该指南第 2 步中的警告。
+
+## 验证与恢复
+
+### 更新后验证节点
+
+只有当节点运行新的应用程序时，更新才算完成。节点重启后，请执行以下检查：
+
+1. **完整的应用程序版本。** 在 Repeater Admin 中连接节点并运行 `ver`。将完整的版本字符串（包括任何后缀）与您选择的镜像进行比较。
+2. **引导加载程序版本。** 运行 `get bootloader.ver`。仅更新应用程序时，引导加载程序不会改变，因此回复仍应为 `gdfu-2026.12.3`。
+3. **身份信息。** 将节点身份信息和密钥与您的私有备份进行比较。
+4. **设置。** 将无线区域和其他设置与您的备份进行比较。
+5. **通告。** 检查其他 MeshCore 节点是否收到来自同一节点的新通告。
+6. **连通性测试。** 从 MeshCore 配套设备发送连通性测试请求并等待回复。
+
+[待办：记录重启后的版本回复以及通告和连通性测试的检查结果。本指南的截图未涵盖此步骤。]
+
+### 恢复节点
+
+如果节点在更新后未恢复运行，请确定其所处状态。
+
+| 节点状态 | 处理方法 |
+| --- | --- |
+| 节点发送信标并出现在 **Targets** 中 | 解决原有问题，检查 ID 和软件包，然后从头开始新的传输。 |
+| 节点运行应用程序但无法访问 | 通过 USB 连接并检查版本和设置。 |
+| 节点未运行应用程序且未出现在 **Targets** 中 | 通过 USB 恢复已知可正常运行的应用程序。请按照 MeshCore 入门指南中的[设备变砖](https://wiki.seeedstudio.com/cn/get_started_with_meshcore_solar_node/#设备变砖)操作。 |
+| USB DFU 也不可用 | 停止操作并寻求针对该开发板的维修。GDFU 无法保证远程恢复。 |
+
+:::danger[无法回滚或续传]
+
+GDFU 会用新应用程序覆盖正在运行的应用程序。更新中断会导致节点没有有效的应用程序，引导加载程序也无法恢复旧应用程序。找到故障原因后，请从头开始新的传输。
+
+:::
+
+[待办：添加经过测试的 USB 恢复说明和已知可正常运行的镜像的哈希值。]
+
+### 台架测试结果
+
+操作人员报告称成功完成了一次应用程序更新。现有截图显示了触发命令的回复、**Targets** 中的条目、固件选择以及闪存擦除的开始过程。没有截图显示完成界面、完整传输日志或重启后的版本。
+
+| 项目 | 台架测试配置中的值 |
+| --- | --- |
+| 更新前的应用程序 | `v1.19.0-a292187-gdfu-test1`，构建于 2026 年 12 月 23 日 |
+| 引导加载程序 | `gdfu-2026.12.3`，搭配 S140 7.3.0 |
+| 代理 | `2026.12.3-diag3` |
+| 无线配置 | 在应用中选择配置 3、915 MHz、10 dBm |
+| 选择的软件包 | 社区版 `repeater-v1.19.0 (stable)`，开发板 `SenseCap Solar repeater` |
+
+带有后缀的两个版本是本地构建版本。没有证据表明相同的步骤适用于公开发布的代理版本和应用程序的标准发布版本。
+
+## 许可证和来源
+
+GDFU 是 MeshCore Portugal 社区的开源项目。Seeed Studio 提供本指南作为参考，不分发任何 GDFU 固件。
+
+- [GDFU 项目页面](https://www.meshcore.pt/en/projects/gdfu)
+- [GDFU 引导加载程序发布版本 v2026.12.3](https://github.com/jbrazio/gdfu-bootloader/releases/tag/v2026.12.3)
+- [GDFU 代理发布版本 v2026.12.3](https://github.com/jbrazio/gdfu-proxy/releases/tag/v2026.12.3)
+- [GDFU 应用程序](https://github.com/jbrazio/gdfu)
+- [用于直接进入 GDFU 的 MeshCore 更改](https://github.com/meshcore-dev/MeshCore/pull/3938)
+
+引导加载程序基于 Adafruit nRF52 Bootloader 和 OTAFIX。项目根目录采用 MIT 许可证，Nordic SDK、SoftDevice 和其他包含的库则有各自的许可条款。完整的许可证表请参阅通用指南中的[许可证和来源](/cn/gdfu_long_range_firmware_update#许可证和来源)。
+
+## 技术支持与产品讨论
+
+<p style={{textAlign: 'center'}}>
+  <a href="https://www.facebook.com/groups/1755190828846458" target="_blank">
+    <img
+      src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/BannerQRCode_FBNew.jpg"
+      border="0"
+      style={{width: '90%', maxWidth: '800px', height: 'auto'}}
+    />
+  </a>
+</p>
+
+<div class="button_tech_support_container">
+<a href="https://forum.seeedstudio.com/" class="button_forum"></a>
+<a href="https://www.seeedstudio.com/contacts" class="button_email"></a>
+</div>
+
+<div class="button_tech_support_container">
+<a href="https://discord.gg/eWkprNDMU7" class="button_discord"></a>
+<a href="https://github.com/Seeed-Studio/wiki-documents/discussions/69" class="button_discussion"></a>
+</div>
+
+如有关于 P1 Pro 硬件的问题，请在 [Seeed 论坛](https://forum.seeedstudio.com/)分享电路板版本和经过脱敏的故障现象。对于 GDFU 的运行问题，请向相应的上游项目报告应用程序、代理和引导加载程序的版本。请勿公开身份备份、私钥、地址和未经脱敏的日志。

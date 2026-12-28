@@ -1,5 +1,5 @@
 ---
-description: SeeedStudio GD32 RISC-V 开发板
+description: "SeeedStudio GD32 RISC-V 开发板基于 GigaDevice GD32VF103VBT6（108 MHz 32 位 RISC-V、128 KB Flash、32 KB SRAM），配备 LCD 接口、USB-C 和 microSD。"
 title: SeeedStudio GD32 RISC-V 开发板
 keywords:
   - Seeeduino
@@ -9,7 +9,7 @@ sku: 102991315,102060105
 last_update:
   date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-08-07'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/SeeedStudio-GD32-RISC-V-Dev-Board/
 ---

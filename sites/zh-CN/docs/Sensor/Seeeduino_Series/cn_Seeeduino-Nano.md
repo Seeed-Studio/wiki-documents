@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Nano
+description: "Seeeduino Nano 紧凑型 ATmega328P 开发板（采用 Arduino Nano 引脚布局），配备 USB Type-C、1 个板载 Grove I2C 接口，使用 5 V 逻辑电平。"
 title: Seeeduino Nano
 keywords:
   - Seeeduino
@@ -9,7 +9,7 @@ sku: 102010268
 last_update:
   date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-08-07'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/cn/Seeeduino-Nano/
 ---

@@ -1,5 +1,5 @@
 ---
-description: Seeeduino LoRaWAN
+description: "Placa LoRaWAN Seeeduino LoRaWAN ATSAMD21G18 + RHF76-052AM de banda dupla (434/868/915 MHz), com 4 portas Grove integradas, carregador Li-Po e GPS opcional."
 title: Seeeduino LoRaWAN
 keywords:
   - Seeeduino
@@ -10,7 +10,7 @@ last_update:
   date: 1/31/2023
   author: shuxu hu
 createdAt: '2023-02-01'
-updatedAt: '2026-03-13'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/Seeeduino_LoRAWAN/
 ---
 

@@ -25,13 +25,13 @@ last_update:
   date: 09/17/2026
   author: seeed-solutions-hub
 createdAt: '2026-09-17'
-updatedAt: '2026-10-30'
+updatedAt: '2026-12-25'
 url: https://wiki.seeedstudio.com/es/solutions/retail-heatmap-grafana/
 generated_from: sensecraft-solutions@recamera_heatmap_grafana
 ---
 
 :::caution[Aviso de uso]
-El mapa de calor solo registra **dónde están las personas**. No identifica a nadie ni realiza emparejamiento de rostros. La precisión de la detección no se ha evaluado; consulta [Rendimiento y datos medidos](#appendix-measured-data).
+El mapa de calor solo registra **dónde están las personas**. No identifica a nadie ni realiza emparejamiento de rostros. Para los conteos de entradas y salidas medidos y sus límites, consulta [Rendimiento y datos medidos](#appendix-measured-data).
 :::
 
 ## Qué hace esta solución
@@ -156,7 +156,7 @@ Las instrucciones por dispositivo se encuentran en la página del diseño de ref
 3. **Calibra el plano de planta (opcional)**: abre el mapa de calor en el puerto 8080, sube una captura de la cámara y el plano de la tienda, y haz clic en cuatro puntos coincidentes en cada uno. Elige puntos de referencia bien separados, como pilares, puertas y esquinas de paredes. La calibración se guarda en el servidor y varias cámaras pueden compartir un mismo plano. Omite esto si la vista de la cámara es todo lo que necesitas.
 4. **Abre el panel**: Grafana en el puerto 3000, el mapa de calor en vivo en 8080, la pasarela de vídeo en 1984.
 
-La documentación upstream indica **15 minutos** de extremo a extremo. La ruta Jetson es la excepción: el primer despliegue construye un motor TensorRT en el dispositivo, lo que lleva de 2 a 5 minutos y se reutiliza después.
+La documentación upstream indica **15 minutos** de extremo a extremo. La ruta Jetson es la excepción: el primer despliegue construye un motor TensorRT en el dispositivo, lo que lleva de 2 a 10 minutos y se reutiliza después.
 
 ## Interfaces que expone
 
@@ -228,9 +228,25 @@ La entrada es metraje RTSP real. La medición cubre **toda la ruta desde el foto
 | Host de detección | Modelo | Por inferencia | Fuente |
 |---|---|---:|---|
 | reComputer J40 / J50 Serie | YOLO11n FP16 (TensorRT) | 9.7 ms | Cifra de inferencia autónoma proporcionada upstream |
-| reCamera 2002 | YOLO11n INT8 | alrededor de 10 FPS | Frecuencia en cámara indicada en las notas de la app upstream |
+| reCamera 2002, Privacy Blur activado (por defecto) | YOLO11n INT8 | 8.9 FPS | Medido, `retail-vision` 1.5.3, con una persona siempre en la imagen |
+| reCamera 2002, Privacy Blur desactivado | YOLO11n INT8 | 15.0 FPS | Medido, `retail-vision` 1.5.3, con una persona siempre en la imagen |
 
-Estas dos filas no se comparan directamente con la tabla de extremo a extremo anterior: 9.7 ms excluye decodificación, seguimiento y publicación, y alrededor de 10 FPS es la frecuencia de procesamiento en cámara, no la frecuencia a la que los resultados llegan al backend.
+Estas filas no se comparan directamente con la tabla de extremo a extremo anterior: 9.7 ms excluye decodificación, seguimiento y publicación, y las cifras de reCamera son la frecuencia de procesamiento en cámara, no la frecuencia a la que los resultados llegan al backend.
+
+**Privacy Blur en reCamera 2002** difumina a las personas en el vídeo y está activado por defecto; puedes desactivarlo en el formulario de despliegue o en la consola de la cámara. Sin nadie en la imagen, la cámara procesa 15 FPS en ambos casos. Los conteos de entradas se mantuvieron en el mismo rango con y sin difuminado, en varias ejecuciones sobre dos escenas grabadas. Ambas filas se midieron en una sola cámara con OS 0.2.2, con vídeo grabado como entrada de la app y no con una persona real.
+
+#### Conteo de entradas y salidas
+
+| Configuración | Vídeo de prueba | Resultado |
+|---|---|---|
+| Con línea de entrada | 26 clips de un pasillo de centro comercial, 24 minutos, 112 cruces reales, 25 fotogramas por segundo | 108 contados, 4 omitidos, 23 de más |
+| Con línea de entrada | 26 clips de la fachada de una tienda, 24 minutos, 100 cruces reales, 25 fotogramas por segundo | 86 contados, 14 omitidos, 16 de más |
+| Sin línea | 65 segundos de un pasillo de tienda, 6 personas que se tapan entre sí | de 8 a 11 contadas |
+
+- Las dos primeras filas usan el conjunto de datos público CAVIAR (2004, 384 × 288 píxeles); la tercera, un vídeo público de Intel. Todas se ejecutaron en una estación de trabajo con YOLO11n.
+- **Dibuja una línea de entrada si te importa el número de entradas.** Sin ella, las personas que se tapan entre sí se cuentan más de una vez.
+- `speed_m_s` se estima a partir del movimiento en la imagen y da valores demasiado bajos para quienes caminan hacia la cámara o se alejan de ella. El panel no lo usa.
+- Esto se aplica a los detectores actualizados en diciembre de 2026 o después. **No compares conteos, velocidades ni datos de permanencia de antes y después de la actualización.** La actualización para reCamera Pro llegará más adelante.
 
 #### Multitransmisión
 
@@ -240,11 +256,11 @@ Cada cifra anterior proviene de un host viendo una cámara. "Varias cámaras en 
 
 | Host de detección | Modelo de detección | Precisión | Runtime | Cómo se entrega el modelo |
 |---|---|---|---|---|
-| reCamera 2002 | YOLO11n (`yolo11n_detection_cv181x_int8.cvimodel`) | INT8 | NPU de la cámara SG2002 | Incluido con `retail-vision_1.5.1_riscv64.deb`, verificado por sha256 |
+| reCamera 2002 | YOLO11n (`yolo11n_detection_cv181x_int8.cvimodel`) | INT8 | NPU de la cámara SG2002 | Incluido con `retail-vision_1.5.3_riscv64.deb`, verificado por sha256 |
 | reCamera Pro | Incluido con la app `retail-vision` del App Center | Definida por la app | NPU de la cámara | **No incluido en el paquete**; instálalo primero desde el App Center del dispositivo |
 | reComputer RK3576 / RK3588 Serie | `yolo11n_pose_rawhead_fp16.<board>.rknn` | FP16 | RKNN | Entregado por placa y verificado por sha256; el modelo de placa incorrecto no se cargará |
 | reComputer R2000 Serie (R2135-12, Hailo-8) | YOLOv8n (`yolov8n.hef`) | INT8 | HailoRT 4.21 + GStreamer | Obtenido del Hailo Model Zoo v2.15.0, directorio hailo8, fijado por sha256 |
-| reComputer J40 / J50 Serie | YOLO11n (`yolo11n.engine`) | FP16 | TensorRT | El motor se **construye en el dispositivo** (export de `ultralytics`, `half=True`, `imgsz=640`): de 2 a 5 minutos la primera vez, reutilizado después |
+| reComputer J40 / J50 Serie | YOLO11n (`yolo11n.engine`) | FP16 | TensorRT | El motor se **construye en el dispositivo** (export de `ultralytics`, `half=True`, `imgsz=640`): de 2 a 10 minutos la primera vez, reutilizado después |
 
 - **Hailo está bloqueado a HailoRT 4.21.** El despliegue comprueba las bibliotecas en la placa y se detiene, imprimiendo la versión instalada, si no coinciden. Un Hailo-8 ejecuta una aplicación a la vez; si otra app de Hailo ocupa el acelerador, el detector no se iniciará.
 - **Las placas RK necesitan que el controlador NPU esté presente** (`/usr/lib/librknnrt.so`).
@@ -254,7 +270,7 @@ Parámetros que cambian el comportamiento del despliegue (valores enviados en la
 
 - `dwell_min_duration` (1.5 s): una persona cuenta como en permanencia solo después de moverse más despacio que `dwell_speed_threshold` (10.0) durante este tiempo, de modo que darse la vuelta frente a un estante no cuenta.
 - `dwell_assistance_threshold` (20.0 s): el tiempo de permanencia más allá de este valor entra en el estado de necesita asistencia.
-- `avg_person_height_m` (1.7): convierte el umbral de velocidad de píxeles a distancia real. Cuando la altura media de las personas en cámara difiere sustancialmente de 1.7 m, la detección de permanencia se vuelve más laxa o más estricta en general.
+- `avg_person_height_m` (1.7): solo se usa para estimar `speed_m_s` a partir de la velocidad en la imagen. No afecta a la detección de permanencia.
 
 ### Degradación conocida
 

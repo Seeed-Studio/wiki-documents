@@ -13,10 +13,10 @@ image: https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp
 slug: /recamera_2002_development_cpp_skill
 sidebar_position: 6
 last_update:
-  date: '2026-12-04'
+  date: '2026-12-22'
   author: Go
 createdAt: '2026-11-20'
-updatedAt: '2026-12-04'
+updatedAt: '2026-12-22'
 url: https://wiki.seeedstudio.com/es/recamera_2002_development_cpp_skill/
 ---
 
@@ -33,7 +33,7 @@ El [kit de desarrollo en C++ para reCamera 2002](https://github.com/Seeed-Projec
 La habilidad se basa en la configuración: `demo.json` describe lo que debe hacer la demostración, cada etapa es un comando y las etapas sin conexión deben superarse antes de utilizar un dispositivo.
 
 :::note
-Esta habilidad está destinada a **reCamera 2002 con el SoC SG200X** (SO >= 0.2.4). **No** es para reCamera Pro / RV1126B / RKNN. Para reCamera Pro, utiliza la [habilidad para reCamera Pro](/es/recamera_pro_development_cpp_skill/).
+Esta habilidad está destinada a **reCamera 2002 con el SoC SG200X** (SO >= 0.2.4). **No** es para reCamera Pro / RV1126B / RKNN. Para reCamera Pro, utiliza la [Skill de Python SDK para reCamera Pro](/es/recamera_pro_python_sdk_skill/).
 :::
 
 ## Qué puede hacer la habilidad
@@ -157,13 +157,13 @@ De forma predeterminada, la habilidad compila e inspecciona los artefactos local
 - [Repositorio del kit de desarrollo en C++ para reCamera 2002](https://github.com/Seeed-Projects/recamera-2002-cpp-dev)
 - [Desarrollo en reCamera con C/C++](https://wiki.seeedstudio.com/es/recamera_develop_with_c_cpp/)
 - [Especificaciones de hardware de reCamera 2002](https://wiki.seeedstudio.com/es/recamera_2002_series_hardware_and_specs/)
-- [Habilidad de desarrollo para reCamera Pro](https://wiki.seeedstudio.com/es/recamera_pro_development_cpp_skill/)
+- [Skill de Python SDK para reCamera Pro](https://wiki.seeedstudio.com/es/recamera_pro_python_sdk_skill/)
 
 ## Preguntas y respuestas
 
 ### ¿Puedo usar esta habilidad con reCamera Pro?
 
-No. Esta habilidad está destinada únicamente a **reCamera 2002 (SG200X)**. Para reCamera Pro (RV1126B / RKNN), utiliza la [habilidad de desarrollo para reCamera Pro](/es/recamera_pro_development_cpp_skill/).
+No. Esta habilidad está destinada únicamente a **reCamera 2002 (SG200X)**. Para reCamera Pro (RV1126B / RKNN), utiliza la [Skill de Python SDK para reCamera Pro](/es/recamera_pro_python_sdk_skill/).
 
 ### ¿Cómo exporto los registros para solucionar problemas?
 

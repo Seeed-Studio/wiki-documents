@@ -1,6 +1,6 @@
 ---
 title: Seeed Studio XIAO nRF54L15(Sense)
-description: ''
+description: "Nordic nRF54L15（128 MHz Arm Cortex-M33 + RISC-V コプロセッサ、1.5 MB NVM、256 KB RAM）を搭載し、BLE 6.0、Matter、Thread、Zigbee、NFC に対応するボード。Sense には6軸 IMU と PDM マイクを追加。"
 image: https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/1-101991422-XIAO-nRF54L15-Sense.webp
 slug: /xiao_nrf54l15_sense_getting_started
 sku: 101991421, 101991422, 114993696, 114993697, 100039813
@@ -12,7 +12,7 @@ last_update:
   author: Jason
 sidebar_position: 0
 createdAt: '2025-07-28'
-updatedAt: '2026-11-25'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_getting_started/
 ---
 import Tabs from '@theme/Tabs';
@@ -22,7 +22,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/1-101991422-XIAO-nRF54L15-Sense.jpg" style={{width:600, height:'auto'}}/></div>
 
-# Seeed Studio XIAO nRF54L15(Sense) クイックスタート
+# Seeed Studio XIAO nRF54L15(Sense) 入門ガイド
 
 <div class="table-center">
  <table align="center">
@@ -51,7 +51,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 ## はじめに
 
-**Seeed Studio XIAO nRF54L15** は、最先端の Nordic nRF54L15 チップを搭載した、コンパクトで高性能な開発ボードです。この次世代 SoC は、超低消費電力のマルチプロトコル 2.4 GHz 無線と、**128 MHz Arm® Cortex®-M33 プロセッサ** および **128 MHz RISC-V コプロセッサ** を備えた MCU を統合しています。メモリは最大 **1.5 MB の NVM と 256 KB の RAM** まで拡張可能で、内部の超低消費電力設計によりバッテリー寿命を大幅に延長します。強力な無線機能により、**Bluetooth® 6.0（Channel Sounding を含む）、Matter、Thread、Zigbee**、および最大 **4 Mbps** の高スループット 2.4 GHz 独自モードをサポートします。ボードには充実したペリフェラルセット、統合された **128 MHz RISC-V コプロセッサ**、さらに **TrustZone®** 分離や暗号エンジン保護といった高度なセキュリティ機能が搭載されています。**リチウムイオンバッテリー管理機能を内蔵**しており、XIAO nRF54L15 はスマートウェアラブル、産業用センサー、高度な HMI など、コンパクトで安全かつ省電力な IoT ソリューションに最適です。
+**Seeed Studio XIAO nRF54L15** は、最先端の Nordic nRF54L15 チップを搭載した、コンパクトで高性能な開発ボードです。この次世代 SoC は、超低消費電力のマルチプロトコル対応 2.4 GHz 無線機能と、**128 MHz Arm® Cortex®-M33 プロセッサ**および **128 MHz RISC-V コプロセッサ**を備えた MCU を統合しています。最大 **1.5 MB の NVM と 256 KB の RAM** を搭載でき、内部の超低消費電力設計によりバッテリー寿命を大幅に延ばします。高性能な無線機能は、**Bluetooth® 6.0（チャネルサウンディングを含む）、Matter、Thread、Zigbee**、および最大 **4 Mbps** の高スループットな 2.4 GHz 独自モードに対応しています。このボードは、豊富な周辺機能、内蔵の **128 MHz RISC-V コプロセッサ**、**TrustZone®** による分離や暗号エンジンの保護などの高度なセキュリティ機能を備えています。**リチウムイオンバッテリー管理機能を内蔵**した XIAO nRF54L15 は、スマートウェアラブル、産業用センサー、高度な HMI など、コンパクトで安全かつ省電力な IoT ソリューションに最適です。
 
 
 ### 仕様
@@ -64,28 +64,28 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
   </tr>
   <tr>
       <th>MCU</th>
-      <td align="center">Arm Cortex-M33 128 MHz<br/>RISC-V coprocessor 128 MHz FLPR</td>
-      <td align="center">Arm Cortex-M33 128 MHz<br/>RISC-V coprocessor 128 MHz FLPR</td>
+      <td align="center">Arm Cortex-M33 128 MHz<br/>RISC-V コプロセッサ 128 MHz FLPR</td>
+      <td align="center">Arm Cortex-M33 128 MHz<br/>RISC-V コプロセッサ 128 MHz FLPR</td>
   </tr>
   <tr>
       <th>無線接続</th>
       <td align="center">
-        Bluetooth LE 6.0（Channel Sounding を含む）<br/>
+        Bluetooth LE 6.0（チャネルサウンディングを含む）<br/>
         NFC<br/>
         Thread<br/>
         Zigbee<br/>
         Matter<br/>
         Amazon Sidewalk<br/>
-        独自 2.4 GHz プロトコル<br/>
+        独自の 2.4 GHz プロトコル<br/>
       </td>
       <td align="center">
-        Bluetooth LE 6.0（Channel Sounding を含む）<br/>
+        Bluetooth LE 6.0（チャネルサウンディングを含む）<br/>
         NFC<br/>
         Thread<br/>
         Zigbee<br/>
         Matter<br/>
         Amazon Sidewalk<br/>
-        独自 2.4 GHz プロトコル<br/>
+        独自の 2.4 GHz プロトコル<br/>
       </td>
   </tr>
   <tr>
@@ -95,46 +95,46 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
   </tr>
   <tr>
       <th>内蔵センサー</th>
-      <td align="center">N/A</td>
-      <td align="center">6 DOF IMU(LSM6DS3TR-C)<br/>マイク (MSM261DGT006)</td>
+      <td align="center">なし</td>
+      <td align="center">6自由度 IMU（LSM6DS3TR-C）<br/>マイク（MSM261DGT006）</td>
   </tr>
   <tr>
-      <th>送信電力 (TX power)</th>
+      <th>送信電力</th>
       <td align="center">+8 dBm</td>
       <td align="center">+8 dBm</td>
   </tr>
   <tr>
-      <th>受信感度 (RX sensitivity)</th>
+      <th>受信感度</th>
       <td align="center">-96 dBm</td>
       <td align="center">-96 dBm</td>
   </tr>
   <tr>
-      <th>主なペリフェラル</th>
-      <td align="center">14-bit ADC, Global RTC</td>
-      <td align="center">14-bit ADC, Global RTC</td>
+      <th>主な周辺機能</th>
+      <td align="center">14ビット ADC、グローバル RTC</td>
+      <td align="center">14ビット ADC、グローバル RTC</td>
   </tr>
   <tr>
       <th>電源</th>
       <td align="center">
-        USB Type-C インターフェース給電<br/>
-        内蔵 PMIC によるリチウムバッテリー給電対応<br/>
-        リチウムバッテリー電力の取得をサポート
+        USB Type-C インターフェースからの給電<br/>
+        内蔵 PMIC がリチウムバッテリーからの給電に対応<br/>
+        リチウムバッテリーの電力収集に対応
       </td>
       <td align="center">
-        USB Type-C インターフェース給電<br/>
-        内蔵 PMIC によるリチウムバッテリー給電対応<br/>
-        リチウムバッテリー電力の取得をサポート
+        USB Type-C インターフェースからの給電<br/>
+        内蔵 PMIC がリチウムバッテリーからの給電に対応<br/>
+        リチウムバッテリーの電力収集に対応
       </td>
   </tr>
   <tr>
       <th>動作温度</th>
-      <td align="center">-40 ～ 105°C</td>
-      <td align="center">-40 ～ 105°C</td>
+      <td align="center">-40～105°C</td>
+      <td align="center">-40～105°C</td>
   </tr>
   <tr>
       <th>電源電圧範囲</th>
-      <td align="center">3.7 ～ 5 V</td>
-      <td align="center">3.7 ～ 5 V</td>
+      <td align="center">3.7～5 V</td>
+      <td align="center">3.7～5 V</td>
   </tr>
   <tr>
       <th>ESB および 2.4 GHz 独自プロトコル</th>
@@ -142,25 +142,25 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
       <td align="center">最大 4 Mbps</td>
   </tr>
   <tr>
-      <th>タンパ検出</th>
-      <td align="center">YES</td>
-      <td align="center">YES</td>
+      <th>タンパー検出器</th>
+      <td align="center">あり</td>
+      <td align="center">あり</td>
   </tr>
   <tr>
       <th>Bluetooth チャネルサウンディング</th>
-      <td align="center">YES</td>
-      <td align="center">YES</td>
+      <td align="center">あり</td>
+      <td align="center">あり</td>
   </tr>
 </table>
 
 ### 特長
 
-- **高性能 CPU**：DSP 命令および FPU 浮動小数点演算をサポートする 128 MHz Arm® Cortex®-M33 プロセッサ、32 ビット RISC アーキテクチャ、統合 128 MHz RISC-V コプロセッサを搭載。
-- **超低消費電力**：優れた超低消費電力動作を実現する設計によりバッテリー寿命を大幅に延長し、高度な電源管理機能を備えています。
-- **マルチモード無線伝送**：統合 2.4 GHz マルチプロトコル無線トランシーバにより、Bluetooth Low Energy（Channel Sounding を含む）、802.15.4-2020、Matter、Thread、Zigbee、および最大 4 Mbps の 2.4 GHz 独自モードをサポートします。
-- **堅牢なセキュリティ**：TrustZone® 分離、タンパ検出、暗号エンジン側のチャネルリーク保護などの高度なセキュリティ機能を搭載。
-- **豊富なオンチップリソース**：最大 1.5 MB の NVM と 256 KB の RAM まで拡張可能なメモリ構成により、十分なストレージ容量を提供します。
-- **豊富なインターフェース**：新しい Global RTC（System OFF モードでも利用可能）、14-bit ADC、高速シリアルインターフェースなど、充実したペリフェラルセットを搭載。リチウムバッテリー管理機能を内蔵。
+- **高性能 CPU**：DSP 命令と FPU 浮動小数点演算に対応した 128 MHz Arm® Cortex®-M33 プロセッサ、32ビット RISC アーキテクチャ、内蔵の 128 MHz RISC-V コプロセッサを搭載。
+- **超低消費電力**：優れた超低消費電力を実現する設計により、バッテリー寿命を大幅に延長し、高度な電力管理機能を搭載。
+- **マルチモード無線通信**：内蔵の 2.4 GHz マルチプロトコル無線トランシーバーは、Bluetooth Low Energy（チャネルサウンディングを含む）、802.15.4-2020、Matter、Thread、Zigbee、および 2.4 GHz 独自モード（最大 4 Mbps）に対応。
+- **堅牢なセキュリティ**：TrustZone® による分離、タンパー検出、暗号化エンジン側のチャネル漏えい保護など、高度なセキュリティ機能を搭載。
+- **豊富なオンチップリソース**：最大 1.5 MB の NVM と 256 KB の RAM まで拡張可能なメモリ構成により、十分なストレージ容量を確保。
+- **豊富なインターフェース**：新しいグローバル RTC（システムオフモードで使用可能）、14ビット ADC、高速シリアルインターフェースなど、豊富な周辺機能を搭載。リチウムバッテリー管理機能を内蔵。
 
 ## ハードウェア概要
 
@@ -168,16 +168,16 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 <TabItem  value="XIAO nRF54L15" label="XIAO nRF54L15" default>
 
 <div className="interactive_pinout_container">
-  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf54l15" target="_blank" rel="noopener noreferrer">インタラクティブなピン配置を確認</a>
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf54l15" target="_blank" rel="noopener noreferrer">インタラクティブなピン配置を見る</a>
 </div>
 
-### XIAO nRF54L15 V1.2（現行）
+### XIAO nRF54L15 V1.2（現行版）
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_Pinout_Back_20261112.png" alt="XIAO nRF54L15 V1.2 back pinout" style={{width:1000, height:'auto'}}/></div>
 
-V1.2 は、PCB 裏面に印刷された <code>v1.2</code> シルク印刷で判別してください — 購入日には頼らないでください。サイドヘッダはリビジョン間で変更されていません。裏面では、<strong>3V3</strong>、<strong>RST2</strong>、<strong>SWCLK2</strong>、<strong>SWDIO2</strong> パッドの位置が変更されているため、治具、ポゴピン、および裏面パッド給電の設計は、バージョン固有の画像と照らし合わせて確認する必要があります。V1.2 専用の表面ピン配置画像は承認待ちであり、以下のサイドヘッダのラベルは両方のリビジョンに適用されます。
+V1.2 は PCB 裏面に印刷された <code>v1.2</code> のシルク印刷で識別してください。購入日を基準にしないでください。側面のヘッダーはリビジョン間で変更されていません。裏面では <strong>3V3</strong>、<strong>RST2</strong>、<strong>SWCLK2</strong>、<strong>SWDIO2</strong> のパッドが移動しているため、治具、ポゴピン、裏面パッドを使用する電源設計は、各バージョンに対応する画像で確認する必要があります。V1.2 専用の表面ピン配置画像は承認待ちです。以下の側面ヘッダーのラベルは両方のリビジョンに適用されます。
 
-### XIAO nRF54L15 旧ハードウェアリビジョン
+### XIAO nRF54L15 以前のハードウェアリビジョン
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_front_pinout.png" alt="XIAO nRF54L15 earlier hardware revision front pinout" style={{width:1000, height:'auto'}}/></div>
 
@@ -187,16 +187,16 @@ V1.2 は、PCB 裏面に印刷された <code>v1.2</code> シルク印刷で判�
 <TabItem value="XIAO nRF54L15 Sense" label="XIAO nRF54L15 Sense">
 
 <div className="interactive_pinout_container">
-  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf54l15sense" target="_blank" rel="noopener noreferrer">インタラクティブなピン配置を確認</a>
+  <a className="interactive_pinout_btn" href="https://www.seeedstudio.com/xiao-series-page/playground/pinout/?board=nrf54l15sense" target="_blank" rel="noopener noreferrer">インタラクティブなピン配置を見る</a>
 </div>
 
-### XIAO nRF54L15 Sense V1.2（現行）
+### XIAO nRF54L15 Sense V1.2（現行版）
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_Pinout_Back_20261112.png" alt="XIAO nRF54L15 Sense V1.2 back pinout" style={{width:1000, height:'auto'}}/></div>
 
-V1.2 は、PCB 裏面に印刷された <code>v1.2</code> シルク印刷で判別してください — 購入日には頼らないでください。サイドヘッダはリビジョン間で変更されていません。裏面では、<strong>3V3</strong>、<strong>RST2</strong>、<strong>SWCLK2</strong>、<strong>SWDIO2</strong> パッドの位置が変更されているため、治具、ポゴピン、および裏面パッド給電の設計は、バージョン固有の画像と照らし合わせて確認する必要があります。V1.2 専用の表面ピン配置画像は承認待ちであり、以下のサイドヘッダのラベルは両方のリビジョンに適用されます。
+V1.2 は PCB 裏面に印刷された <code>v1.2</code> のシルク印刷で識別してください。購入日を基準にしないでください。側面のヘッダーはリビジョン間で変更されていません。裏面では <strong>3V3</strong>、<strong>RST2</strong>、<strong>SWCLK2</strong>、<strong>SWDIO2</strong> のパッドが移動しているため、治具、ポゴピン、裏面パッドを使用する電源設計は、各バージョンに対応する画像で確認する必要があります。V1.2 専用の表面ピン配置画像は承認待ちです。以下の側面ヘッダーのラベルは両方のリビジョンに適用されます。
 
-### XIAO nRF54L15 Sense 旧ハードウェアリビジョン
+### XIAO nRF54L15 Sense 以前のハードウェアリビジョン
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15_Sense_front_pinout.png" alt="XIAO nRF54L15 Sense earlier hardware revision front pinout" style={{width:1000, height:'auto'}}/></div>
 
@@ -207,24 +207,24 @@ V1.2 は、PCB 裏面に印刷された <code>v1.2</code> シルク印刷で判�
 
 ## ピンマップ
 
-| XIAO ピン              | 機能       | チップピン | 説明                         |
+| XIAO ピン                | 機能   | チップピン   | 説明                  |
 | :--------------------: | :-------: | :-------:| :-------------------------- |
-| 5V                     | VBUS       |                               | 電源入力/出力                |
+| 5V                     | VBUS       |                               | 電源入力／出力           |
 | GND                    |            |                               |                              |
-| 3V3                    | 3V3_OUT    |                              | 電源出力                     |
-| D0                     | Analog     | P1.04                        | GPIO, ADC                    |
-| D1                     | Analog     | P1.05                        | GPIO, ADC                    |
-| D2                     | Analog     | P1.06                         | GPIO, ADC                    |
-| D3                     | Analog     | P1.07                         | GPIO, ADC                    |
-| D4                     | SDA-0      | P1.10                         | GPIO, I2C データ             |
-| D5                     | SCL-0      | P1.11                         | GPIO, I2C クロック           |
-| D6                     | TX         | P2.08                         | GPIO, UART 送信              |
-| D7                     | RX         | P2.07                         | GPIO, UART 受信              |
-| D8                     | SPI_SCK    | P2.01                         | GPIO, SPI クロック           |
-| D9                     | SPI_MISO   | P2.04                         | GPIO, SPI データ             |
-| D10                    | SPI_MOSI   | P2.02                         | GPIO, SPI データ             |
-| D11                    | SCL-1      | P0.03                         | GPIO, I2C                    |
-| D12                    | SDA-1      | P0.04                         | GPIO,I2C                     |
+| 3V3                    | 3V3_OUT    |                              | 電源出力                 |
+| D0                     | アナログ     | P1.04                        | GPIO、ADC                    |
+| D1                     | アナログ     | P1.05                        | GPIO、ADC                    |
+| D2                     | アナログ     | P1.06                         | GPIO、ADC                    |
+| D3                     | アナログ     | P1.07                         | GPIO、ADC                    |
+| D4                     | SDA-0      | P1.10                         | GPIO、I2C データ               |
+| D5                     | SCL-0      | P1.11                         | GPIO、I2C クロック              |
+| D6                     | TX         | P2.08                         | GPIO、UART 送信          |
+| D7                     | RX         | P2.07                         | GPIO、UART 受信           |
+| D8                     | SPI_SCK    | P2.01                         | GPIO、SPI クロック              |
+| D9                     | SPI_MISO   | P2.04                         | GPIO、SPI データ               |
+| D10                    | SPI_MOSI   | P2.02                         | GPIO、SPI データ               |
+| D11                    | SCL-1      | P0.03                         | GPIO、I2C                    |
+| D12                    | SDA-1      | P0.04                         | GPIO、I2C                     |
 | D13                    | GPIO       | P2.10                         | GPIO                         |
 | D14                    | GPIO       | P2.09                         | GPIO                         |
 | D15                    | GPIO       | P2.06                         | GPIO                         |
@@ -236,32 +236,32 @@ V1.2 は、PCB 裏面に印刷された <code>v1.2</code> シルク印刷で判�
 | SAMD11_RST             |            | RST2                          | JTAG                         |
 | NFC1                   |            | P1.02                         | NRF                          |
 | NFC2                   |            | P1.03                         | NRF                          |
-| Reset                  |            | nRF54_RESET                    | EN                           |
-| USER KEY               |            | P0.00                         | ユーザーキー                 |
-| RF Switch Port Select  |            | P2.05                         | オンボードアンテナ切り替え   |
-| RF Switch Power        |            | P2.03                         | 電源                         |
-| AIN7_VBAT              |            | P1.14                         | バッテリー電圧値の読み取り   |
-| CHARGE_LED             |            | charge_LED                    | CHG-LED_Red                  |
-| USER_LED               |            | P2.00                         | ユーザー LED                 |
+| リセット                  |            | nRF54_RESET                    | EN                           |
+| ユーザーキー               |            | P0.00                         | ユーザーキー                     |
+| RF スイッチポート選択  |            | P2.05                         | オンボードアンテナの切り替え       |
+| RF スイッチ電源        |            | P2.03                         | 電源                        |
+| AIN7_VBAT              |            | P1.14                         | BAT 電圧値の読み取り   |
+| CHARGE_LED             |            | charge_LED                    | CHG-LED（赤）                  |
+| USER_LED               |            | P2.00                         | ユーザーライト                   |
 
 
-## nRFConnect SDK の使用
+## nRFConnect SDK の使い方
 
-nRF Connect SDK (NCS) は、Nordic Semiconductor が提供する拡張性の高い統合ソフトウェア開発キットで、Nordic の nRF52、nRF53、nRF54、nRF70、nRF91 シリーズをベースとしたワイヤレスデバイス向けに、低消費電力ワイヤレスアプリケーションを構築するために特別に設計されています。
+nRF Connect SDK（NCS）は、Nordic Semiconductor が提供する拡張可能な統合ソフトウェア開発キットで、Nordic nRF52、nRF53、nRF54、nRF70、nRF91 シリーズをベースとするワイヤレスデバイス向けの低消費電力ワイヤレスアプリケーションの構築に特化して設計されています。
 
-NCS は、市販のサンプルアプリケーション、プロトコルスタック、ライブラリ、ハードウェアドライバなどの豊富なエコシステムを提供し、開発プロセスを簡素化し、製品化までの時間を短縮します。そのモジュール式で構成可能な特性により、メモリ制約のあるデバイス向けにサイズ最適化されたソフトウェアを構築できる柔軟性と、より高度で複雑なアプリケーション向けの強力な機能性の両方を開発者に提供します。NCS は GitHub 上でホストされているオープンソースプロジェクトであり、Visual Studio Code などの統合開発環境に対して優れたサポートを提供します。
+NCS は、開発プロセスを簡素化し、市場投入までの時間を短縮するために設計された、すぐに使えるサンプルアプリケーション、プロトコルスタック、ライブラリ、ハードウェアドライバーの豊富なエコシステムを提供します。モジュール式で設定可能な構造により、開発者はメモリに制約のあるデバイス向けにサイズを最適化したソフトウェアや、より高度で複雑なアプリケーション向けの強力な機能を柔軟に構築できます。NCS は GitHub でホストされているオープンソースプロジェクトであり、Visual Studio Code などの統合開発環境を優れた形でサポートしています。
 
-### VSCode 上で nRF Connect SDK を使用する
+### VSCode で nRF Connect SDK を使用する
 
 <details>
 
-<summary>事前に nRF Connect SDK の知識をインストールする</summary>
+<summary>nRF Connect SDK の事前準備</summary>
 
-このドキュメントでは、Windows 11 コンピュータに nRF Connect SDK 開発環境をインストールする方法を詳しく説明します。以下はインストールが必要なツールの概要です。
+このドキュメントでは、Windows 11 コンピューターに nRF Connect SDK 開発環境をインストールする方法を詳しく説明します。以下は、インストールが必要なツールの概要です。
 
 - VS Studio Code をインストール
 
-  [Visual Studio Code - Code Editing .Redefined](https://code.visualstudio.com/ )
+  [Visual Studio Code - 再定義されたコード編集](https://code.visualstudio.com/ )
 
 - nRF Command Line Tools
 - nRF Connect for Desktop
@@ -288,115 +288,115 @@ west --version
 - nRF Connect SDK
 - VSCode nRF Connect プラグイン
 
-***すでにコンピュータにインストール済みの場合は、以下のコマンドに従ってツールのバージョン番号を確認できます。***
+***コンピューターに事前にインストールされている場合は、以下のコマンドでツールのバージョン番号を確認できます***
 
 </details>
 
 <Steppers>
 
-<!-- #### Installation of SEGGER J-Link v8.18
-Download the installer for your platform from https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack. Run the installer; when the “Select Optional Components” window appears during the installation process, be sure to check “Install legacy USB driver for J-Link”, which is a required component for some supported development kits.
+<!-- #### SEGGER J-Link v8.18 のインストール
+お使いのプラットフォーム用のインストーラーを https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack からダウンロードします。インストーラーを実行し、インストール中に「Select Optional Components」ウィンドウが表示されたら、必ず「Install legacy USB driver for J-Link」にチェックを入れてください。これは一部の対応開発キットに必要なコンポーネントです。
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/jlink2.png" style={{width:600, height:'auto'}}/></div>
-#### Install the nrfutil and nrfutil device commands.
+#### nrfutil と nrfutil device コマンドをインストールする
 
-- 2.1. Download a binary file compatible with your operating system from https://www.nordicsemi.com/Products/Development-tools/nRF-Util/Download?lang=en#infotabs and save it to your disk drive (e.g. Windows). For Windows, save it as C:\nordic_tools\nrfutil.exe. 
-If you are using macOS or Linux, save it in a directory that has been added to your system's PATH (e.g., /usr/bin/), and you can skip step 2.2.
+- 2.1. お使いのオペレーティングシステムに対応するバイナリファイルを https://www.nordicsemi.com/Products/Development-tools/nRF-Util/Download?lang=en#infotabs からダウンロードし、ディスクドライブに保存します（例：Windows）。Windows の場合は、C:\nordic_tools\nrfutil.exe として保存します。 
+macOS または Linux を使用している場合は、システムの PATH に追加されているディレクトリ（例：/usr/bin/）に保存してください。手順 2.2 はスキップできます。
 
-- 2.2. (Windows) Update your system's PATH to include where nrfutil is stored. Open “Edit account environment variables” and add the path where the nrfutil binaries are stored (C:\nordic_tools\). 
+- 2.2. （Windows）システムの PATH を更新し、nrfutil の保存先を含めます。「Edit account environment variables」を開き、nrfutil のバイナリが保存されているパス（C:\nordic_tools\）を追加します。 
 
-- 2.3. The nrfutil binaries you just downloaded do not contain any pre-installed commands. In this step, we will upgrade the core nrfutil and download the device commands.
+- 2.3. ダウンロードしたばかりの nrfutil バイナリには、コマンドが事前にインストールされていません。この手順では、nrfutil のコアをアップグレードし、device コマンドをダウンロードします。
 
-- 2.3.1 To make sure we have the latest version of nrfutil, run the following command in a terminal (command prompt or PowerShell). It does not matter which terminal you use, as nrfutil was set globally in step 2.2.
+- 2.3.1 nrfutil が最新バージョンであることを確認するため、ターミナル（コマンドプロンプトまたは PowerShell）で以下のコマンドを実行します。nrfutil は手順 2.2 でグローバルに設定されているため、どのターミナルを使用してもかまいません。
 ```cpp
 nrfutil self-upgrade
 ```
 
-- 2.3.2 Installing the nrfutil device Command 
-We need to burn the binary to the development kit using the device command.
-In your currently active terminal, type: nrfutil install device 
-You should see the following output:
+- 2.3.2 nrfutil device コマンドのインストール 
+device コマンドを使用して、バイナリを開発キットに書き込む必要があります。
+現在使用中のターミナルで、次のように入力します：nrfutil install device 
+以下の出力が表示されます：
 ```cpp
 [00:00:02] ###### 100% [Install packages] Install packages
 ```
 -->
 
-#### VScode でボードを設定し、書き込み用ファイルをビルドする
+#### VSCode でボードを設定し、書き込み用ファイルをビルドする
 
 VS Code を開き、プラグインセンターで nRF Connect for VS Code Extension Pack を検索します。このプラグインパックは、nRF Connect に必要な他の VS Code プラグインを自動的にインストールします。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/Learn8.png" style={{width:600, height:'auto'}}/></div>
 <br />
-nRF Connect for VS Code 拡張機能により、開発者は一般的な Visual Studio Code 統合開発環境 (VS Code IDE) を利用して、Nordic の nRF Connect SDK (Software Development Kit) に基づく組み込みアプリケーションを開発、ビルド、デバッグ、およびデプロイできます。この拡張機能には、コンパイラインターフェース、リンカ、完全なビルドシステム、RTOS 対応デバッガー、nRF Connect SDK とのシームレスな連携、DeviceTree 可視化エディタ、統合シリアルターミナルなどの便利な開発ツールが含まれています。
+nRF Connect for VS Code 拡張機能を使用すると、開発者は広く利用されている Visual Studio Code 統合開発環境（VS Code IDE）を使って、Nordic の nRF Connect SDK（ソフトウェア開発キット）に基づく組み込みアプリケーションの開発、ビルド、デバッグ、デプロイを行えます。この拡張機能には、コンパイラーインターフェース、リンカー、完全なビルドシステム、RTOS 対応デバッガー、nRF Connect SDK とのシームレスな連携、デバイスツリーのビジュアルエディター、統合シリアルターミナルなど、便利な開発ツールが含まれています。
 
-VS Code 用 nRF Connect 拡張パッケージには、次のコンポーネントが含まれます。
+VS Code 用の nRF Connect 拡張機能パッケージには、以下のコンポーネントが含まれています：
 
-- nRF Connect for VS Code: メイン拡張機能であり、ビルドシステムと nRF Connect SDK 間のインターフェース、および nRF Connect SDK のバージョンとツールチェーンを管理するためのインターフェースを含みます。
-- nRF DeviceTree: DeviceTree 言語サポートと DeviceTree 可視化エディタを提供します。
-- nRF Kconfig: Kconfig 言語サポートを提供します。
-- nRF Terminal: シリアルおよび RTT ターミナル。
-- Microsoft C/C++: IntelliSense の機能を含む C/C++ の言語サポートを追加します。
-- CMake: CMake 言語サポート。
-- GNU Linker Mapping Files: リンカマッピングファイルのサポート。
-拡張機能を通じて、任意のバージョンの nRF Connect SDK とそのツールチェーンをダウンロードできます。VS Code 用 nRF Connect の完全なドキュメントは https://docs.nordicsemi.com/bundle/nrf-connect-vscode/page/index.html で参照できます。
+- nRF Connect for VS Code：メインの拡張機能には、ビルドシステムと nRF Connect SDK の間のインターフェース、および nRF Connect SDK のバージョンとツールチェーンを管理するためのインターフェースが含まれています。
+- nRF DeviceTree：デバイスツリー言語のサポートとデバイスツリーのビジュアルエディターを提供します。
+- nRF Kconfig：Kconfig 言語のサポートを提供します。
+- nRF Terminal：シリアルターミナルと RTT ターミナルを提供します。
+- Microsoft C/C++：IntelliSense の機能を含む C/C++ の言語サポートを追加します。
+- CMake：CMake 言語のサポートを提供します。
+- GNU Linker Mapping Files：リンカーマッピングファイルのサポートを提供します。
+拡張機能を通じて、任意のバージョンの nRF Connect SDK とそのツールチェーンをダウンロードできます。nRF Connect for VS Code の完全なドキュメントは https://docs.nordicsemi.com/bundle/nrf-connect-vscode/page/index.html で参照できます。
 
 #### ツールチェーンのインストール
 
-ツールチェーンは、アセンブラ、コンパイラ、リンカ、CMake コンポーネントなど、nRF Connect SDK アプリケーションをビルドするために連携して動作するツールの集合です。
-VS Code 用 nRF Connect を初めて開くと、ツールチェーンのインストールを促すメッセージが表示されます。これは通常、拡張機能がコンピュータ上にインストールされたツールチェーンを検出できない場合に発生します。
-「Install Toolchain」をクリックすると、コンピュータにダウンロードしてインストールできるツールチェーンバージョンの一覧が表示されます。使用する予定の nRF Connect SDK のバージョンに一致するツールチェーンのバージョンを選択してください。常に最新のタグ付きバージョンの nRF Connect SDK を使用することを推奨します。
+ツールチェーンは、アセンブラー、コンパイラー、リンカー、CMake コンポーネントなど、nRF Connect SDK アプリケーションのビルドに連携して使用されるツールの集合です。
+nRF Connect for VS Code を初めて開くと、ツールチェーンのインストールを求められます。これは通常、拡張機能がコンピューター上にインストール済みのツールチェーンを検出できない場合に表示されます。
+Install Toolchain をクリックすると、コンピューターにダウンロードしてインストールできるツールチェーンのバージョンが一覧表示されます。使用予定の nRF Connect SDK のバージョンに一致するツールチェーンのバージョンを選択してください。nRF Connect SDK の最新のタグ付きバージョンを使用することを常に推奨します。
 
-デフォルトでは、VS Code 用 nRF Connect はツールチェーンの Released タブ（つまり安定版）だけを表示します。新機能を評価しており、Preview タブや別の種類のタブ（例：Customer Sampling -cs）を使用したい場合は、以下に示すように「Show all toolchain versions」をクリックします。
+デフォルトでは、nRF Connect for VS Code はツールチェーンの Released タブ（安定版）のみを表示します。新機能を評価するために Preview タブや別の種類のタブ（Customer Sampling -cs など）を使用したい場合は、以下に示すように「Show all toolchain versions」をクリックします：
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/toolchain2.png" style={{width:800, height:'auto'}}/></div>
 
 :::note
-**ここでの ToolChain は 3.0.1 以上です**
+**ここで使用するツールチェーンは 3.0.1 以上です**
 :::
 
 #### nRF Connect SDK のインストール
 
-VS Code 用 nRF Connect 拡張機能で、Manage SDK をクリックします。Manage SDK メニューから、nRF Connect SDK バージョンをインストールまたはアンインストールできます。今回が拡張機能を初めて使用する場合、インターフェースには 2 つのオプションのみが表示されます。
+VS Code の nRF Connect 拡張機能で、Manage SDK をクリックします。Manage SDK メニューから、nRF Connect SDK のバージョンをインストールまたはアンインストールできます。拡張機能を初めて使用するため、画面には 2 つの選択肢のみが表示されます。
 
-Install SDK をクリックすると、ローカルにダウンロードしてインストールできるすべての利用可能な nRF Connect SDK バージョンが一覧表示されます。プロジェクトの開発に必要な nRF Connect SDK のバージョンを選択してください。
+Install SDK をクリックすると、ローカルにダウンロードしてインストールできるすべての nRF Connect SDK バージョンが一覧表示されます。プロジェクトの開発に必要な nRF Connect SDK のバージョンを選択してください。
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/install_sdk.png" style={{width:800, height:'auto'}}/></div>
 
-VS Code で SDK フォルダを開いている場合、Manage SDK メニューオプションの代わりに Manage west workspace が表示されます。この問題を解決するには、VS Code で別のウィンドウまたはフォルダを開いてください。
+VS Code で SDK フォルダーを開いている場合、Manage SDK メニューの代わりに Manage west workspace が表示されます。この問題を解決するには、VS Code で別のウィンドウまたはフォルダーを開いてください。
 
 :::note
-**ここでの nRF Connect SDK は 3.0.1 以上です**
+**ここで使用する nRF Connect SDK は 3.0.1 以上です**
 :::
 
 :::tip
-これらのオプションのいずれも表示されない場合は、VS Code 用 nRF Connect 拡張パッケージの最新バージョンがインストールされていることを確認してください。
-重要な点として、nRF Connect SDK は IDE に依存しないため、任意の IDE を使用することも、まったく使用しないことも選択できます。nRF Connect SDK は https://www.nordicsemi.com/Products/Development-tools/nRF-Util (nrfutil) コマンドラインインターフェース (CLI) を通じて入手可能であり、この (nrfutil) コマンドラインインターフェース (CLI) によって nRF Connect をダウンロードおよびインストールします。しかし、VS Code と組み合わせた nRF Connect for VS Code 拡張機能の使用を強く推奨します。これは、便利なグラフィカルユーザーインターフェース (GUI) と効率的なコマンドラインインターフェース (CLI) を統合しているだけでなく、ファームウェア開発を大幅に簡素化する多くの機能も含んでいるためです。nRF Connect SDK を他の IDE で動作させるには、ここで扱う範囲を超える追加の手動手順が必要になります。
+これらの選択肢がどちらも表示されない場合は、最新バージョンの nRF Connect for VS Code 拡張機能パッケージがインストールされていることを確認してください。
+nRF Connect SDK は IDE に依存しないため、任意の IDE を使用することも、IDE を使用しないこともできます。nRF Connect SDK は https://www.nordicsemi.com/Products/Development-tools/nRF-Util のコマンドライン（nrfutil）から利用できます。コマンドラインインターフェース（CLI）（nrfutil）は nRF Connect をダウンロードしてインストールします。ただし、nRF Connect for VS Code 拡張機能を VS Code と併用することを強く推奨します。便利なグラフィカルユーザーインターフェース（GUI）と効率的なコマンドラインインターフェース（CLI）を統合しているだけでなく、ファームウェア開発を大幅に簡素化する多くの機能が含まれているためです。他の IDE を nRF Connect SDK で動作するように設定するには、このコースの範囲を超える追加の手動手順が必要です。
 :::
 
 #### ユーザープログラムの作成
 
-この演習では、blinky サンプルに基づいたシンプルなアプリケーションを書き、開発ボード上の LED の点滅を制御します。同じ手順は、すべての対応 Nordic Semiconductor 開発ボード（nRF54、nRF53、nRF52、nRF70、nRF91 シリーズ）に適用できます。目的は、サンプルをビルドして書き込むために必要なすべてのツールが正しくセットアップされていることを確認することです。ここでは、「Copy Example」テンプレートを使用してアプリケーションを作成し、ビルドし、Nordic チップ開発ボードに書き込む方法を学ぶことに重点を置きます。
+この演習では、blinky のサンプルを基に、開発ボード上の LED の点滅を制御するシンプルなアプリケーションを作成します。同じ手順は、対応するすべての Nordic Semiconductor 開発ボード（nRF54、nRF53、nRF52、nRF70、nRF91 シリーズ）に適用できます。目的は、サンプルのビルドと書き込みに必要なすべてのツールが正しく設定されていることを確認することです。「Copy Example」テンプレートを使用して、アプリケーションを作成、ビルドし、Nordic チップ搭載の開発ボードに書き込む方法を学びます！
 
-- VS Code で nRF Connect 拡張機能アイコンをクリックします。Welcome ビューで、Create New Application をクリックします。
+- VS Code で nRF Connect 拡張機能のアイコンをクリックします。Welcome ビューで Create New Application をクリックします。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/create_project1.png" style={{width:800, height:'auto'}}/></div>
 
-- 検索バーに blinky と入力し、下図のように 2 番目の Blinky サンプル（パス zephyr/samples/basic/blinky）を選択します。
+- 検索バーに blinky と入力し、以下に示すように 2 番目の Blinky サンプル（パス：zephyr/samples/basic/blinky）を選択します。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/create_project2.png" style={{width:800, height:'auto'}}/></div>
 
-Blinky サンプルは、開発ボード上の LED1 を連続的に点滅させます。
-最初のアプリケーションは Blinky サンプルをベースにします。Blinky サンプルは nRF Connect SDK 内の Zephyr モジュールブロックから派生しているため、サンプルパスに zephyr という名前が表示されます：zephyr\samples\basic\blinky。
+Blinky サンプルを実行すると、開発ボード上の LED1 が連続して点滅します。
+最初のアプリケーションは Blinky サンプルを基にします。Blinky サンプルは nRF Connect SDK の Zephyr モジュールに由来するため、サンプルのパスに zephyr という名前が含まれています：zephyr\samples\basic\blinky。
 
-#### XIAO nRF54L15 ボードの追加
+#### XIAO nRF54L15 ボードを追加する
 
 <div class="github_container" style={{textAlign: 'center'}}>
-    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/boards" target="_blank" rel="noopener noreferrer">
+    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/zephyr/nrf" target="_blank" rel="noopener noreferrer">
     <strong><font color={'FFFFFF'} size={"4"}> ライブラリをダウンロード</font></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
 
-開始するには、**GitHub リンクからリポジトリをクローン**`git clone https://github.com/Seeed-Studio/platform-seeedboards.git` して、任意のローカルフォルダに保存します。クローンが完了したら、`platform-seeedboards/zephyr/` ディレクトリに移動します。**この `zephyr` フォルダのパスを覚えておいてください**。
+まず、**GitHub リンクからリポジトリをクローンし**、`git clone https://github.com/Seeed-Studio/platform-seeedboards.git` を使用して任意のローカルフォルダーに保存します。クローン後、`platform-seeedboards/zephyr/` ディレクトリに移動します。**この `zephyr` フォルダーのパスを覚えておいてください**。
 
-VS Code で nRF Connect 用にボードを設定するには、次の手順に従います：
+VS Code で nRF Connect 用にボードを設定するには、次の手順に従います。
 
 - VS Code を開き、Settings に移動します。
 
@@ -410,16 +410,16 @@ VS Code で nRF Connect 用にボードを設定するには、次の手順に�
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/add_board1.png" style={{width:800, height:'auto'}}/></div>
 
-- application ビューで、アプリケーション名の下にある Add Build Configuration をクリックします。
+- アプリケーションビューで、アプリケーション名の下にある Add Build Configuration をクリックします。
 
-- Board target で XIAO nRF54L15 のモデルを選択し、Base configuration files でデフォルトの prj.config ファイルを選択し、最後に `Generate and Build` をクリックしてファイルをビルドします。
+- Board target で XIAO nRF54L15 のモデルを選択し、Base configuration files でデフォルトの prj.config ファイルを選択します。最後に `Generate and Build` をクリックしてファイルをビルドします。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/add_board2.png" style={{width:800, height:'auto'}}/></div>
 
-#### バーンイン用プラグインのダウンロード
+#### 書き込み用プラグインのダウンロード
 
 <Tabs>
-<TabItem  value="window" label="Window" default>
+<TabItem  value="window" label="Windows" default>
 
 **追加プラグイン：**
 
@@ -428,36 +428,36 @@ Windows では、Chocolatey パッケージマネージャーを使用して Ope
 **1.PowerShell を開く（管理者として実行）：**
 
 - Windows の検索バーに「PowerShell」と入力します。
-- 「Windows PowerShell」を右クリックし、「管理者として実行」を選択します。
+- 「Windows PowerShell」を右クリックし、「Run as administrator」を選択します。
 
-**2.PowerShell の実行ポリシーを確認：**
+**2.PowerShell の実行ポリシーを確認する：**
 
-- `Get-ExecutionPolicy` と入力して Enter を押します。
-- `Get-ExecutionPolicy -List` と入力して Enter を押します。
+- `Get-ExecutionPolicy` と入力し、Enter キーを押します。
+- `Get-ExecutionPolicy -List` と入力し、Enter キーを押します。
 
-**3.Chocolatey をインストール：**
+**3.Chocolatey をインストールする：**
 
-- 次のコマンドを貼り付けて実行します：
+- 次のコマンドを貼り付けて実行します。
 
 ```cpp
 Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
 ```
 
-このコマンドは、現在の PowerShell セッションの実行ポリシーを一時的に無視して Chocolatey をインストールします。インストール後、PowerShell ウィンドウを閉じて再度開きます（引き続き管理者として実行）。
+このコマンドは、現在の PowerShell セッションの実行ポリシーを一時的に回避し、Chocolatey をインストールします。インストール後、PowerShell ウィンドウを閉じ、再び管理者として開きます。
 
-**4.OpenOCD をインストール：**
+**4.OpenOCD をインストールする：**
 
-- 新しい PowerShell ウィンドウ（管理者として）で次を入力します：
+- 新しい PowerShell ウィンドウで、管理者として次のコマンドを入力します。
 
 ```cpp
 choco install openocd
 ```
 
-**5.OpenOCD インストールの確認：**
+**5.OpenOCD のインストールを確認する：**
 
-- `Get-Command openocd` と入力して Enter を押します。
+- `Get-Command openocd` と入力し、Enter キーを押します。
 
-- インストールが成功していれば、このコマンドは openocd.exe へのパスを表示します。
+- インストールが成功していれば、このコマンドによって openocd.exe のパスが表示されます。
 
 </TabItem>
 
@@ -467,62 +467,62 @@ choco install openocd
 
 macOS では、Homebrew パッケージマネージャーを使用して必要なツールをインストールします。
 
-**1.Homebrew をインストール（未インストールの場合）：**
+**1.Homebrew をインストールする（未インストールの場合）：**
 
 - Terminal.app を開きます。
 
-- 次のコマンドを実行します：
+- 次のコマンドを実行します。
 
 ```cpp
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-- 画面の指示に従います。macOS のユーザーパスワードを入力する必要がある場合があります。インストール後、ターミナルに表示されるコマンドを実行して、Homebrew を PATH 環境変数に追加します（例：`(e.g., eval "$(/opt/homebrew/bin/brew shellenv)")`）。その後、ターミナルを閉じて再度開きます。
+- 画面の指示に従います。macOS のユーザーパスワードの入力が必要になる場合があります。インストール後、ターミナルに表示されるコマンドを実行して、Homebrew を PATH 環境変数に追加します `(e.g., eval "$(/opt/homebrew/bin/brew shellenv)")`。その後、ターミナルを閉じて再度開きます。
 
-**2.Ccache をインストール：**
+**2.Ccache をインストールする：**
 
-ターミナルで次を入力します：
+ターミナルで次のコマンドを入力します。
 
 ```cpp
 brew install ccache
 ```
 
-**3.OpenOCD をインストール：**
+**3.OpenOCD をインストールする：**
 
-ターミナルで次を入力します：
+ターミナルで次のコマンドを入力します。
 
 ```cpp
 brew install openocd
 ```
 
-**4.OpenOCD インストールの確認：**
+**4.OpenOCD のインストールを確認する：：**
 
-- `which openocd` と入力して Enter を押します。
+- `which openocd` と入力し、Enter キーを押します。
 
-- インストールが成功していれば、このコマンドは `openocd` 実行ファイルへのパスを表示します。
+- インストールが成功していれば、このコマンドによって `openocd` 実行ファイルのパスが表示されます。
 
 </TabItem>
 
 </Tabs>
 
-#### West Flash バーンインプログラム
+#### West Flash によるプログラムの書き込み
 
-- nRF ターミナルを開きます
+- nRF ターミナルを開きます。
 
-- `west flash` コマンドを入力するだけで、デバイスを書き込みできます。デバイスを書き込むには、単に west flash コマンドを入力します。赤でハイライトされているパスは、コンパイルされた .elf ファイルの場所を示しています。同じパスを使用して、J-Link デバッガでの書き込みに適した対応する .hex ファイルを見つけることができます。
+- デバイスに書き込むには、`west flash` コマンドを入力するだけです。赤色で強調表示されたパスは、コンパイル済みの .elf ファイルの場所を示しています。同じパスから、J-Link デバッガーでの書き込みに適した対応する .hex ファイルも見つけることができます。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/west_flash_1.png" style={{width:800, height:'auto'}}/></div>
 
 :::tip
-west flash エラーが発生する場合、VS Code の CMake プラグインと競合していることを意味するため、CMake プラグインを削除する必要があります。
+west flash エラーが発生した場合は、VS Code の CMake プラグインと競合しているため、CMake プラグインを削除する必要があります。
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/error.jpg" style={{width:800, height:'auto'}}/></div>
 :::
 
-Seeed Studio XIAO nRF54L15 Sense にプログラムの書き込みが正常に完了すると、ボード上のユーザーインジケータの緑色の LED が絶えず点滅しているのが確認できます。あなたのボードも同じように点滅していれば、書き込みが成功したことを意味します！🎊
+Seeed Studio XIAO nRF54L15 Sense にプログラムが正常に書き込まれると、ボード上のユーザーインジケーターが緑色に点滅し続けます。お手元のボードでも同じように点滅していれば、書き込みは成功です！🎊
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/light3.gif" style={{width:400, height:'auto'}}/></div>
 
-#### Blinky プログラムの説明
+#### 点滅プログラムの説明
 
 ```cpp
 /*
@@ -575,73 +575,73 @@ return 0;
 }
 ```
 
-**LED デバイス定義**：
+**LED デバイスの定義**：
 
-- `#define LED0_NODE DT_ALIAS(led0)`: 「led0」エイリアスのデバイスツリーノード識別子を取得し、ハードウェア非依存で LED を参照できるようにします。
-- `static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED0_NODE, gpios)`: デバイスツリーノードを使用して GPIO 仕様構造体（`led`）を作成し、LED のハードウェア詳細（ピン、ポート）を保持します。ここでビルドエラーが発生する場合は、ハードウェアがサポートされていないことを示します。
+- `#define LED0_NODE DT_ALIAS(led0)`：「led0」エイリアスのデバイスツリーノード識別子を取得し、ハードウェアに依存せずに LED を参照できるようにします。
+- `static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED0_NODE, gpios)`：デバイスツリーノードを使用して、LED のハードウェア情報（ピン、ポート）を含む GPIO 仕様構造体（`led`）を作成します。ここでビルドエラーが発生した場合は、ハードウェアがサポートされていません。
 
 **main() 関数の初期化**：
 
 - **変数の設定**：
-  - `int ret`: 関数の戻り値を格納し、処理の成功可否を確認します。
-  - `bool led_state = true`: LED の状態を追跡します（初期値は「ON」）。
+  - `int ret`：関数の戻り値を格納し、処理が成功したかどうかを確認します。
+  - `bool led_state = true`：LED の状態を追跡します（「オン」に初期化）。
 
-- **GPIO 準備状態の確認**：
-  - `if (!gpio_is_ready_dt(&led)) { return 0; }`: LED の GPIO ハードウェア（ドライバがロードされているかなど）が準備完了かを確認します。準備ができていない場合は終了します。
+- **GPIO の準備状態の確認**：
+  - `if (!gpio_is_ready_dt(&led)) { return 0; }`：LED の GPIO ハードウェアの準備ができているかどうかを確認します（ドライバーが読み込まれているかなど）。準備ができていない場合は終了します。
 
-- **GPIO 設定**：
-  - `ret = gpio_pin_configure_dt(&led, GPIO_OUTPUT_ACTIVE)`: LED の GPIO ピンをアクティブ High の出力として設定します。
-  - 失敗した場合（`ret < 0`）は、不正な操作を防ぐために終了します。
+- **GPIO の設定**：
+  - `ret = gpio_pin_configure_dt(&led, GPIO_OUTPUT_ACTIVE)`：LED の GPIO ピンをアクティブハイ出力として設定します。
+  - 無効な操作を防ぐため、失敗した場合（`ret < 0`）は終了します。
 
 **メインループ**：
-LED を一定周期でトグルするために、無限ループ `while (1)` で動作します：
+無限の `while (1)` ループで実行され、LED を定期的に切り替えます。
 
-- **LED 状態のトグル**：
-  - `ret = gpio_pin_toggle_dt(&led)`: LED の GPIO 出力を反転します（ON ↔ OFF）。失敗した場合は終了します。
+- **LED 状態の切り替え**：
+  - `ret = gpio_pin_toggle_dt(&led)`：LED の GPIO 出力を切り替えます（オン ↔ オフ）。失敗した場合は終了します。
 
-- **状態トラッキングの更新**：
-  - `led_state = !led_state`: ソフトウェア上の状態フラグをハードウェアの状態と同期させます。
+- **状態追跡の更新**：
+  - `led_state = !led_state`：ソフトウェアの状態フラグをハードウェアの状態と同期します。
 
-- **ログ出力とディレイ**：
-  - `printf("LED state: %s\n", led_state ? "ON" : "OFF")`: 現在の LED 状態をシリアル出力に表示します。
-  - `k_msleep(SLEEP_TIME_MS)`: Zephyr の RTOS ディレイ関数を使用して 1000ms（1 秒）待機し、点滅周期を制御します。
+- **ログ出力と待機**：
+  - `printf("LED state: %s\n", led_state ? "ON" : "OFF")`：現在の LED 状態をシリアル出力に表示します。
+  - `k_msleep(SLEEP_TIME_MS)`：Zephyr の RTOS 遅延関数を使用して 1000 ミリ秒（1 秒）待機し、点滅頻度を制御します。
 
-#### nRF Connect SDK 内部の詳細解説
+#### nRF Connect SDK の内部構造を詳しく学ぶ
 
-nRF Connect SDK の内部原理をより深く理解したい場合は、次のコースを参照してください：
+nRF Connect SDK の内部原理をより深く理解したい場合は、次のコースを参照してください。
 
-- [**nRF Connect SDK Fundamentals**](https://academy.nordicsemi.com/courses/nrf-connect-sdk-fundamentals/)
+- [**nRF Connect SDK の基礎**](https://academy.nordicsemi.com/courses/nrf-connect-sdk-fundamentals/)
 
-- [**nRF Connect SDK Intermediate**](https://academy.nordicsemi.com/courses/nrf-connect-sdk-intermediate/)
+- [**nRF Connect SDK の中級編**](https://academy.nordicsemi.com/courses/nrf-connect-sdk-intermediate/)
 
 - [**nRF Connect Vscode**](https://docs.nordicsemi.com/bundle/nrf-connect-vscode/page/index.html)
 
 </Steppers>
 
-## 工場出荷時設定に戻す
+## 工場出荷時の設定に戻す
 
-XIAO nRF54L15 ボードには、ボードが不安定な状態（例：内部 NVM の書き込み保護によりアップロードできない場合）から復旧するためのファクトリリセットスクリプトが用意されています。このスクリプトはフラッシュの全消去（mass erase）を実行し、工場出荷時ファームウェアを書き込みます。
+XIAO nRF54L15 ボードには、ボードが正常に動作しない状態（内部 NVM の書き込み保護によってアップロードできない場合など）から復旧するための工場出荷時リセットスクリプトが用意されています。このスクリプトはフラッシュを一括消去し、工場出荷時のファームウェアを書き込みます。
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/scripts/factory_reset" target="_blank" rel="noopener noreferrer">
-    <strong><font color={'FFFFFF'} size={"4"}> Factory Reset</font></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+    <strong><font color={'FFFFFF'} size={"4"}> 工場出荷時リセット</font></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div><br />
 
 **場所**
 スクリプトは scripts/factory_reset/ ディレクトリにあります。
 **使用方法**
-このスクリプトは、必要なツールをインストールするためのローカル Python 仮想環境を自動的に作成および管理するため、すぐに実行できます。
+スクリプトは、必要なツールをインストールするためのローカル Python 仮想環境を自動的に作成・管理するため、そのまま実行できます。
 
-### Window
+### Windows
 
-- Windows の場合：scripts/factory_reset ディレクトリに移動して、次を実行します：
+- Windows の場合：scripts/factory_reset ディレクトリに移動し、次のコマンドを実行します。
 
 ```cpp
 .\factory_reset.bat
 ```
 
 ### Linux-MacOS
-- Linux および macOS の場合：scripts/factory_reset ディレクトリに移動して、次を実行します：
+- Linux および macOS の場合：scripts/factory_reset ディレクトリに移動し、次のコマンドを実行します。
 
 ```cpp
 bash factory_reset.sh
@@ -649,10 +649,10 @@ bash factory_reset.sh
 
 ## ワイヤレス切り替えモード
 
-このサンプルでは、Seeed Studio XIAO nRF54L15 上の RF スイッチを制御して、オンボードの間で切り替える方法を示します 
+この例では、Seeed Studio XIAO nRF54L15 の RF スイッチを制御して、オンボードの
 
 :::
-次のサンプルは PlatformIO と nRF Connect SDK の両方で動作します。PlatformIO ではそのまま使用できますが、SDK では手動でファイルを追加する必要があります。この[リンク](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_getting_started/#バッテリー駆動ボード)を参照してください
+以下の例は PlatformIO と nRF Connect SDK の両方で動作します。PlatformIO ではそのまま使用できますが、SDK ではファイルを手動で追加する必要があります。この[リンク](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_sense_getting_started/#バッテリー駆動ボード)を参照してください。
 :::
 
 <div style={{textAlign:'center'}}>
@@ -661,16 +661,16 @@ bash factory_reset.sh
 </div>
 
 <div class="github_container" style={{textAlign: 'center'}}>
-    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-rfsw" target="_blank" rel="noopener noreferrer">
+    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-rfsw" target="_blank" rel="noopener noreferrer">
     <strong><font color={'FFFFFF'} size={"4"}> ライブラリをダウンロード</font></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div>
 
-- セラミックアンテナと外部アンテナ。
+- セラミックアンテナと外部アンテナを切り替える方法を示します。
 
-- ユーザーボタン（SW0）を押すと、セラミックアンテナと外部アンテナを切り替えます。
+- ユーザーボタン（SW0）を押すと、セラミックアンテナと外部アンテナが切り替わります。
 
-- ユーザー LED は現在選択されているアンテナを示します（LED ON は外部、LED OFF はセラミック）。
+- ユーザー LED は現在選択されているアンテナを示します（外部アンテナでは LED が点灯し、セラミックアンテナでは消灯します）。
 
 - 起動時のデフォルトアンテナは prj.conf で設定できます。
 
@@ -847,8 +847,8 @@ int main(void)
 ```
 
 :::tip
-外部アンテナまたは内部アンテナを切り替えたい場合は、zephyr/prj.conf ファイルを変更する必要があります。
-外部アンテナを有効にするには、# CONFIG_DEFAULT_ANTENNA_EXTERNAL=y のコメントを外します。内部アンテナを使用する場合は、その行をコメントアウトしてください。
+外部アンテナと内部アンテナを切り替えるには、zephyr/prj.conf ファイルを変更する必要があります。
+外部アンテナを有効にするには、# CONFIG_DEFAULT_ANTENNA_EXTERNAL=y のコメントを解除します。内部アンテナを使用する場合は、この行をコメントアウトします。
 :::
 
 ```cpp
@@ -873,9 +873,9 @@ CONFIG_BT_DEVICE_NAME="zephyr-ble"
 
 
 
-## プログラム書き込み用に J-Link ピンへアクセスする
+## プログラムを書き込むための J-Link ピンへのアクセス
 
-JLink を使用してプログラミングしたい場合は、以下の手順に従ってください。ただし、プログラミングには Seeed Stduio XIAO nRF54L15 ボードに内蔵されているシリアルポートを使用することをお勧めします。その方がはるかに便利です。
+プログラムの書き込みに JLink を使用する場合は、以下の手順に従ってください。ただし、Seeed Studio XIAO nRF54L15 ボードに内蔵されたシリアルポートを使用する方がはるかに便利なため、そちらをお勧めします。
 
 **必要なハードウェア**
 
@@ -883,18 +883,18 @@ JLink を使用してプログラミングしたい場合は、以下の手順�
 - [Jlink](https://www.segger.com/downloads/jlink/)
 
 :::tip
-nRF54L15 モデルボードをサポートするには、最新バージョンの J-Link をダウンロードする必要があります。
+nRF54L15 モデルのボードをサポートするには、最新版の J-Link をダウンロードする必要があります。
 :::
 
 **必要なソフトウェア**
 
-Web サイトから [Segger](https://www.segger.com/downloads/jlink/) ソフトウェアをダウンロードする必要があります。
+ウェブサイトから [Segger](https://www.segger.com/downloads/jlink/) ソフトウェアをダウンロードする必要があります。
 
-- **ステップ 1.** 以下のピンに Jlink を接続します：
+- **ステップ 1.** Jlink を使用して、以下のピンを接続します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/j_link.png" alt="pir" width={250} height="auto" /></p>
 
-- **ステップ 2.** J-Flash を起動し、nRF54L15_M33 を検索して新しいプロジェクトを作成します：
+- **ステップ 2.** J-Flash を起動し、nRF54L15_M33 を検索して、新しいプロジェクトを作成します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/j_link4.jpg" alt="pir" width={700} height="auto" /></p>
 
@@ -902,69 +902,69 @@ Web サイトから [Segger](https://www.segger.com/downloads/jlink/) ソフト�
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/j_link3.jpg" alt="pir" width={700} height="auto" /></p>
 
-- **ステップ 4.** bin または[hex ファイル](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/zephyr.hex)をソフトウェアにドラッグします。その後、F4 と F5 をこの順番で押します。これで書き込みは完了です。
+- **ステップ 4.** bin ファイルまたは [hex ファイル](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/zephyr.hex)をソフトウェアにドラッグします。次に F4、F5 の順に押すと、再書き込みが完了します。
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/j_link2.jpg" alt="pir" width={700} height="auto" /></p>
 
 ## バッテリー駆動ボード
 
-XIAO nRF54L15 には電源管理チップが内蔵されており、バッテリーを使用して XIAO nRF54L15 を単独で給電したり、XIAO nRF54L15 の USB ポートを介してバッテリーを充電したりすることができます。
+XIAO nRF54L15 には電源管理チップが内蔵されており、バッテリーを使用して XIAO nRF54L15 を単独で駆動したり、XIAO nRF54L15 の USB ポートを通じてバッテリーを充電したりできます。
 
-XIAO にバッテリーを接続したい場合は、認定済みの充電式 3.7V リチウムバッテリーの購入をお勧めします。バッテリーをはんだ付けする際は、正極と負極を間違えないよう十分注意してください。
+XIAO にバッテリーを接続する場合は、適切な品質の充電式 3.7V リチウムバッテリーの購入をお勧めします。バッテリーをはんだ付けする際は、プラス端子とマイナス端子を間違えないように注意してください。
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/battery_connect.jpg" alt="XIAO nRF54L15 BLE Advertising Power Consumption" style={{width:500, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
     <p style={{fontSize:'0.9em', color:'#555', marginTop:10}}><em>バッテリー接続回路図</em></p>
 </div>
 
-**バッテリー使用時の注意事項：**
+**バッテリー使用上の注意：**
 
-1. 規格を満たした認証済みバッテリーを使用してください。
-2. バッテリー使用中でも、XIAO はデータケーブルを介してコンピュータデバイスに接続できます。XIAO には回路保護チップが内蔵されており、安全に使用できます。
-3. XIAO nRF54L15 はバッテリー駆動時には（特定のプログラムを書き込んでいない限り）LED が点灯しません。LED の状態だけで XIAO nRF54L15 が動作しているかどうかを判断しないでください。必ずご自身のプログラムの挙動から適切に判断してください。
+1. 仕様を満たす適切なバッテリーを使用してください。
+2. バッテリー使用中も、XIAO をデータケーブルでコンピューターに接続できます。XIAO には回路保護チップが内蔵されているため、安全に使用できます。
+3. XIAO nRF54L15 はバッテリー駆動時、特定のプログラムを書き込まない限り LED が点灯しません。LED の状態で動作を判断せず、プログラムに基づいて適切に判断してください。
 
-同時に、バッテリー充電用の赤色インジケーターライトを設計しており、このインジケーターの表示によって、充電中のバッテリーの現在の状態をユーザーに知らせます。
+また、バッテリー充電用の赤いインジケーターを設けており、その表示によって現在の充電状態を確認できます。
 
-<!-- 1. When XIAO nRF54L15 is not connected to the battery, the red light comes on when the Type-C cable is connected and goes off after 30 seconds.
-2. The red light flashes when the battery is connected and the Type-C cable is connected for charging.
-3. When connecting Type-C to charge the battery fully, the red light turns off. -->
+<!-- 1. XIAO nRF54L15 にバッテリーが接続されていない場合、Type-C ケーブルを接続すると赤いランプが点灯し、30 秒後に消灯します。
+2. バッテリーを接続し、充電用の Type-C ケーブルを接続すると、赤いランプが点滅します。
+3. Type-C を接続してバッテリーが満充電になると、赤いランプが消灯します。 -->
 
 :::caution
-はんだ付けの際には、プラス端子とマイナス端子を短絡させてバッテリーや機器を損傷しないよう、十分注意してください。
+はんだ付けの際は、プラス端子とマイナス端子をショートさせ、バッテリーや機器を焼損しないよう十分に注意してください。
 :::
 
 ### 電源供給ガイド
 
-下表は、旧ハードウェアリビジョンおよび V1.2 において、どの電源入力でオンボードの SAMD11 デバッグ/UART コプロセッサがアクティブのままになるかをまとめたものです。
+以下の表は、旧ハードウェアリビジョンと V1.2 において、どの電源入力でオンボードの SAMD11 デバッグ／UART コプロセッサーが動作するかをまとめたものです。
 
-| 電源ソース | 旧リビジョン SAMD11 | V1.2 SAMD11 | ガイダンス |
+| 電源 | 旧リビジョンの SAMD11 | V1.2 の SAMD11 | ガイド |
 | --- | --- | --- | --- |
-| USB-C 5 V | 給電される | 給電される | プログラミング、USB シリアル、および接続されたバッテリーの充電に使用します。 |
-| サイド <code>5V</code> / <code>VBUS</code> ピン | 積極的には給電されない | 給電される | 安定化された 5 V 入力を受け付けます。V1.2 ではこの経路が充電器にも給電するため、接続されたバッテリーを充電できます。 |
-| 裏面 <code>BAT</code> パッド | 積極的には給電されない | 積極的には給電されない | 極性が正しい、充電可能な単セル 3.7 V Li-ion/LiPo バッテリーを接続します。この入力はスタンドアロンのバッテリー動作および低消費電力測定に使用します。 |
+| USB-C 5 V | 給電される | 給電される | プログラムの書き込み、USB シリアル通信、接続されたバッテリーの充電に使用します。 |
+| 側面の <code>5V</code> / <code>VBUS</code> ピン | 通常の給電はされない | 給電される | 安定化された 5 V 入力に対応します。V1.2 ではこの経路から充電回路にも給電されるため、接続されたバッテリーを充電できます。 |
+| 背面の <code>BAT</code> パッド | 通常の給電はされない | 通常の給電はされない | 極性を正しく合わせて、充電可能な単セル 3.7 V Li-ion/LiPo バッテリーを接続します。単独でのバッテリー駆動や低消費電力の測定には、この入力を使用します。 |
 
-- V1.2 では、基板が BAT パッドのみで給電されている場合、サイドの <code>5V</code> / <code>VBUS</code> ピンは有効な 5 V 出力を提供しません。
-- 旧ハードウェアリビジョンでは、基板がバッテリーのみで給電されているとき、サイドの 5 V ピンはバッテリー電圧に近い値を示すことがありますが、安定した 5 V 出力ではありません。
-- V1.2 で低消費電力測定を行う場合は、名目 3.7 V ソースで裏面 BAT パッドから基板に給電し、USB-C、サイドの 5V/VBUS ピン、およびバッテリー充電経路上のその他すべての外部接続を切り離してください。
+- V1.2 では、BAT パッドのみからボードに給電している場合、側面の <code>5V</code> / <code>VBUS</code> ピンから使用可能な 5 V は出力されません。
+- 旧ハードウェアリビジョンでは、バッテリーのみでボードに給電している場合、側面の 5 V ピンでバッテリー電圧に近い値が測定されることがありますが、安定した 5 V 出力ではありません。
+- V1.2 の低消費電力を測定する場合は、背面の BAT パッドから公称 3.7 V の電源でボードに給電し、USB-C、側面の 5V/VBUS ピン、およびバッテリー充電経路上のその他すべての外部接続を取り外してください。
 
-V1.2 の回路図における充電電流設定は 200 mA です。実際の充電電流は充電状態によって異なります。
+V1.2 の回路図上の充電電流設定は 200 mA です。実際の充電電流は充電状態によって異なります。
 
-### バッテリー電圧検出
+### バッテリー電圧の検出
 :::tip
 
-V1.2 では、オンボードの UM3204H が nRF54L15 と SAMD11 間の信号を絶縁し、以下で対処している UART の逆給電経路を取り除いています。バッテリー運用の V1.2 ファームウェアでは、この過去のコールドスタート問題だけを理由に UART を無効化する必要はありません。基板が BAT のみで給電されている場合、オンボードの SAMD11 は積極的には給電されません。ログが必要な場合は、RTT をサポートする外部 SWD デバッガを使用してください。
+V1.2 では、オンボードの UM3204H が nRF54L15 と SAMD11 間の信号を絶縁し、以下の回避策が対象とする UART 経由の逆給電経路を解消しています。バッテリーで運用する V1.2 のファームウェアでは、この旧来のコールドスタート問題だけを理由に UART を無効にする必要はありません。BAT のみからボードに給電している場合、オンボードの SAMD11 には通常の給電がされません。ログが必要な場合は、RTT 対応の外部 SWD デバッガーを使用してください。
 
 :::
 
-<strong>旧ハードウェアリビジョン — 過去の UART 回避策</strong>
+<strong>旧ハードウェアリビジョン — 旧来の UART 回避策</strong>
 
-旧基板が USB-C からの起動では問題ないものの、完全に電源を切った後にバッテリーのみを再接続した状態で起動しない場合は、ファームウェアがオンボードの USB-シリアル UART を有効にしているかどうかを確認してください。旧ハードウェアでは、nRF54L15 と SAMD11 の UART 信号が直接接続されています。BAT のみの給電時には、電源が入っていない SAMD11 がこれらの信号を介して逆給電され、コールドスタートを妨げる可能性があります。これはオンボードの USB-シリアル/デバッグ UART のみに影響し、サイドの <code>D6/TX</code> および <code>D7/RX</code> ユーザー UART ピンには影響しません。
+旧リビジョンのボードが USB-C からは起動するものの、電源を完全に取り外した後にバッテリーだけを再接続すると起動しない場合は、ファームウェアでオンボードの USB-シリアル変換用 UART が有効になっているか確認してください。旧ハードウェアでは、nRF54L15 と SAMD11 の UART 信号が直接接続されています。BAT のみで給電すると、電源が供給されていない SAMD11 にこれらの信号を通じて逆給電され、コールドスタートが妨げられることがあります。影響を受けるのはオンボードの USB-シリアル変換／デバッグ用 UART のみで、側面のユーザー用 UART ピン <code>D6/TX</code> と <code>D7/RX</code> には影響しません。
 
-USB ベンチデバッグ中にログを保持しつつ、旧ハードウェア向けのバッテリービルドも生成するには、2 つのビルド構成を管理します：
+USB を使ったベンチデバッグ中にログを保持しつつ、旧ハードウェア向けのバッテリー用ビルドも作成するには、2 つのビルド構成を管理します。
 
-<strong>シナリオ A: USB ベンチデバッグ（旧ハードウェアリビジョン）</strong>
+<strong>シナリオ A：USB を使ったベンチデバッグ（旧ハードウェアリビジョン）</strong>
 
-デバッグ用に一時的に UART を有効化するため、プロジェクトディレクトリに <code>prj_uart.conf</code> という名前のファイルを作成します。
+プロジェクトディレクトリに <code>prj_uart.conf</code> という名前のファイルを作成し、デバッグ用に UART を一時的に有効にします。
 
 ```ini
 # Enable UART for USB debugging (earlier hardware revision)
@@ -972,15 +972,15 @@ CONFIG_SERIAL=y
 CONFIG_UART_CONSOLE=y
 ```
 
-オーバーレイを指定してビルドします：
+オーバーレイを指定してビルドします。
 
 ```bash
 west build -p always -d build_uart -b xiao_nrf54l15/nrf54l15/cpuapp . -DOVERLAY_CONFIG="prj_uart.conf"
 ```
 
-<strong>シナリオ B: バッテリー運用（旧ハードウェアリビジョン）</strong>
+<strong>シナリオ B：バッテリーでの運用（旧ハードウェアリビジョン）</strong>
 
-バッテリービルド用に UART を無効化するため、メインの <code>prj.conf</code> を変更します。
+メインの <code>prj.conf</code> を変更し、バッテリー用ビルドでは UART を無効にします。
 
 ```ini
 CONFIG_SERIAL=n
@@ -993,17 +993,17 @@ CONFIG_LOG=y
 CONFIG_LOG_BACKEND_RTT=y
 ```
 
-オーバーレイなしで通常どおりビルドします：
+オーバーレイを指定せずに通常どおりビルドします。
 
 ```bash
 west build -p always -d build_batt -b xiao_nrf54l15/nrf54l15/cpuapp .
 ```
 
 :::caution
-<code>CONFIG_SERIAL=n</code> は、アプリケーションで使用している他の UART ペリフェラルも無効化します。この設定は、旧ハードウェアリビジョン向けのバッテリー運用ビルドにのみ適用してください。過去の SAMD11 逆給電問題へ対処するという理由だけでは、V1.2 では必要ありません。
+<code>CONFIG_SERIAL=n</code> は、アプリケーションが使用する他の UART ペリフェラルも無効にします。この設定は、旧ハードウェアリビジョンのバッテリー運用向けビルドにのみ適用してください。V1.2 では、旧来の SAMD11 への逆給電問題に対処するためだけにこの設定を適用する必要はありません。
 :::
 
-XIAO nRF54L15 には、TPS22916CYFPR ロードスイッチを用いてバッテリー電力測定を効率的に管理することを中心としたバッテリー電圧検出機能が統合されています。本ガイドでは、バッテリー検出のソフトウェア実装 **（特に main.c コード）** の解析に焦点を当て、Zephyr NCS SDK の複雑さを避けつつ、PlatformIO 環境でこの機能を簡単にデプロイして使用する方法を案内します。
+XIAO nRF54L15 には、TPS22916CYFPR ロードスイッチを使用してバッテリー電力の測定を効率的に管理する、バッテリー電圧検出機能が搭載されています。このガイドでは、バッテリー検出のソフトウェア実装、**特に main.c のコード**の分析に焦点を当て、Zephyr NCS SDK の複雑さを避けながら、PlatformIO 環境でこの機能を簡単に導入して使用する方法を説明します。
 
 <div style={{textAlign:'center'}}>
     <img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/battery_A.png" alt="XIAO nRF54L15 BLE Advertising Power Consumption" style={{width:600, height:'auto', border:'1px solid #ccc', borderRadius:5, boxShadow:'2px 2px 8px rgba(0,0,0,0.2)'}}/>
@@ -1012,35 +1012,35 @@ XIAO nRF54L15 には、TPS22916CYFPR ロードスイッチを用いてバッテ�
 
 TPS22916CYFPR チップの役割：
 
-- 必要に応じてバッテリー電圧のオン・オフを制御するインテリジェント電源スイッチです。バッテリー電圧を測定する必要があるときにはオンになり、バッテリーを分圧回路に接続します。測定する必要がないときにはオフになり、その接続を切り離します。
+- 必要に応じてバッテリー電圧のオン・オフを制御するインテリジェントな電源スイッチです。バッテリー電圧を測定する必要があるときはオンになり、バッテリーを分圧回路に接続します。測定する必要がないときはオフになり、接続を切断します。
 
-- この機能によって何ができるようになるのでしょうか？
-このオンデマンドのスイッチング機構により、チップは不要な電流消費を大幅に削減し、バッテリー寿命を効果的に延長します。後段の分圧回路および nRF54L15 の ADC（アナログ-デジタルコンバータ）と組み合わせることで、XIAO nRF54L15 はバッテリーの残量を正確に監視でき、IoT デバイスなどのバッテリー駆動・低消費電力アプリケーションにおいて、重要な稼働時間最適化を実現します。
+- この機能は何に役立ちますか？
+この必要に応じた切り替え機構により、チップは不要な電流消費を大幅に削減し、バッテリー寿命を効果的に延ばします。後段の分圧回路と nRF54L15 の ADC（アナログ・デジタル変換器）を組み合わせることで、XIAO nRF54L15 はバッテリー残量を正確に監視でき、IoT デバイスなどのバッテリー駆動の低消費電力アプリケーションにおいて、稼働時間の最適化に役立ちます。
 
 :::note
 以下のサンプルコードは PlatformIO 向けに設計されていますが、nRF Connect SDK とも互換性があります。
 
 PlatformIO で XIAO nRF54L15 を使用する
-PlatformIO で XIAO nRF54L15 を使用したい場合は、こちらのチュートリアルを参照して設定してください： [XIAO nRF54L15 PlatformIO Configuration](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_with_platform_io/)。
+PlatformIO で XIAO nRF54L15 を使用する場合は、こちらのチュートリアルを参照して設定してください：[XIAO nRF54L15 の PlatformIO 設定](https://wiki.seeedstudio.com/ja/xiao_nrf54l15_with_platform_io/)。
 
 :::
 <div class="github_container" style={{textAlign: 'center'}}>
-    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/zephyr-battery" target="_blank" rel="noopener noreferrer">
+    <a class="github_item" href="https://github.com/Seeed-Studio/platform-seeedboards/tree/main/examples/seeed-xiao-nrf54l15/zephyr-battery" target="_blank" rel="noopener noreferrer">
     <strong><font color={'FFFFFF'} size={"4"}> ライブラリをダウンロード</font></strong> <svg aria-hidden="true" focusable="false" role="img" className="mr-2" viewBox="-3 10 9 1" width={16} height={16} fill="currentColor" style={{textAlign: 'center', display: 'inline-block', userSelect: 'none', verticalAlign: 'text-bottom', overflow: 'visible'}}><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
     </a>
 </div><br />
 
 ### オーバーレイの追加と conf ファイルの変更
 
-このバッテリールーチンを nRF Connect SDK で使用したい場合は、app.overlay を追加し、prj.conf ファイルを変更する必要があります。
+nRF Connect SDK でこのバッテリー用ルーチンを使用するには、app.overlay を追加し、prj.conf ファイルを変更する必要があります。
 
-- プロジェクトディレクトリ直下に `app.overlay` という名前の新しいファイルを作成します。その後、以下のコードを貼り付け、最後に Ctrl + S を押して保存します。
+- プロジェクトディレクトリ内に `app.overlay` という名前の新しいファイルを作成します。次に、以下のコードを貼り付け、最後に Ctrl + S を押して保存します。
 
-  - overlay ファイルはハードウェア記述レイヤーを拡張し、デバイスツリーを通じて物理ハードウェア接続をカスタマイズします。コードロジックを変更するのではなく、実際のハードウェアの詳細を宣言することで、ドライバが物理デバイスを正しく初期化できるようにします。
+  - オーバーレイファイルはハードウェア記述レイヤーを拡張し、デバイスツリーを通じて物理的なハードウェア接続をカスタマイズします。コードのロジックは変更せず、実際のハードウェアの詳細を宣言することで、ドライバーが物理デバイスを正しく初期化できるようにします。
 <br />
   <details>
 
-  <summary>app.overlay コード</summary>
+  <summary>app.overlay のコード</summary>
 
   ```cpp
   / {
@@ -1222,13 +1222,13 @@ PlatformIO で XIAO nRF54L15 を使用したい場合は、こちらのチュー
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/add_overlay1.png" style={{width:800, height:'auto'}}/></div>
 
-- prj.conf ファイルの下に次の内容を追加します
+- prj.conf ファイルに以下の内容を追加します
 
-  - prj.conf は Zephyr プロジェクトの中核となる設定ファイルです。これはコンパイル時のソフトウェア機能の選択のために Kconfig システムによって管理されます。どのドライバ（ADC、ディスプレイ、Bluetooth など）、ミドルウェア（LVGL など）、およびシステムサービス（ロギング、メモリ管理など）をファームウェアに含めるかを決定し、それらの動作パラメータ（ログレベル、ヒープサイズなど）を設定します。最後に Ctrl + S を押して保存します。
+  - prj.conf は Zephyr プロジェクトの中核となる設定ファイルです。Kconfig システムによって管理され、コンパイル時にソフトウェア機能を選択します。ファームウェアに含めるドライバー（ADC、ディスプレイ、Bluetooth など）、ミドルウェア（LVGL など）、システムサービス（ログ記録、メモリ管理など）を決定し、それらの動作パラメーター（ログレベル、ヒープサイズなど）を設定します。最後に Ctrl + S を押して保存します。
 <br />
   <details>
 
-  <summary>prj.conf コード</summary>
+  <summary>prj.conf のコード</summary>
 
     ```python
     # =========================================================
@@ -1327,7 +1327,7 @@ PlatformIO で XIAO nRF54L15 を使用したい場合は、こちらのチュー
 
   <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/add_prj1.png" style={{width:800, height:'auto'}}/></div>
 
-### コアコード
+### 中核となるコード
 
 ```cpp
 #include <inttypes.h>
@@ -1422,69 +1422,69 @@ int main(void)
 }
 ```
 
-## ハードウェアリビジョン FAQ
+## ハードウェアリビジョンに関するよくある質問
 
-<p><strong>Q1: V1.2 はどのように見分ければよいですか？</strong></p>
-<p>PCB の裏面に印刷されている <code>v1.2</code> シルク印刷を確認してください。購入日からバージョンを判断しないでください。</p>
+<p><strong>Q1: V1.2 はどのように見分けますか？</strong></p>
+<p>PCB 裏面に印刷された <code>v1.2</code> のシルク印刷を確認してください。購入日からバージョンを判断しないでください。</p>
 
 
 
 <p><strong>Q2: V1.2 では何が変更されましたか？</strong></p>
-<p>V1.2 では、nRF54L15 ↔ SAMD11 UART 信号にアイソレーションを追加し、USB/VBUS/BAT 電源切り替えを再設計し、NFC マッチングコンデンサ C21/C26 を追加し、充電インジケータおよびバッテリサンプリング回路を調整し、背面の <code>3V3</code>、<code>RST2</code>、<code>SWCLK2</code>、<code>SWDIO2</code> パッドを移動しました。</p>
+<p>V1.2 では、nRF54L15 ↔ SAMD11 間の UART 信号にアイソレーションが追加され、USB/VBUS/BAT の電源切り替えが再設計されました。また、NFC 整合用コンデンサー C21/C26 が追加され、充電表示回路とバッテリー電圧測定回路が調整され、裏面の <code>3V3</code>、<code>RST2</code>、<code>SWCLK2</code>、<code>SWDIO2</code> パッドが移動されました。</p>
 
 
 
-<p><strong>Q3: なぜ UART を有効にした状態で、旧バージョンのボードがバッテリからのコールドスタートに失敗することがあるのですか？</strong></p>
-<p>旧ハードウェアでは、オンボードの USB-シリアル UART 信号が直接接続されており、BAT のみでのコールドスタート時に、電源が入っていない SAMD11 がそれらを介して逆給電される可能性があります。上記の旧ハードウェアリビジョン向けワークアラウンドを参照してください。これはオンボードの USB-シリアル/デバッグ UART のみに影響し、側面のユーザー UART ピン <code>D6/TX</code> および <code>D7/RX</code> には影響しません。</p>
+<p><strong>Q3: 以前のボードでは、UART が有効な場合にバッテリーからのコールドスタートに失敗することがあるのはなぜですか？</strong></p>
+<p>以前のハードウェアでは、オンボードの USB-シリアル変換用 UART 信号が直接接続されており、BAT のみでのコールドスタート時に、電源が供給されていない SAMD11 にこれらの信号を通じて逆給電されることがあります。上記の以前のハードウェアリビジョン向けの回避策を参照してください。この問題はオンボードの USB-シリアル変換／デバッグ用 UART のみに影響し、側面のユーザー用 UART ピン <code>D6/TX</code> および <code>D7/RX</code> には影響しません。</p>
 
 
 
-<p><strong>Q4: 低消費電力測定のために V1.2 はどのように給電すべきですか？</strong></p>
-<p>名目 3.7 V の電源で背面の BAT パッドからボードに給電し、USB-C と側面の 5V/VBUS ピンを切り離してください。Sense バリアントでは、IMU とマイクが有効かどうかを記録してください。</p>
+<p><strong>Q4: 低消費電力の測定時には、V1.2 にどのように給電すればよいですか？</strong></p>
+<p>裏面の BAT パッドから公称 3.7 V の電源でボードに給電し、USB-C と側面の 5V/VBUS ピンを切り離してください。Sense モデルでは、IMU とマイクが有効かどうかを記録してください。</p>
 
 
 
-<p><strong>Q5: 旧バージョンのピン配置やアプリケーションを再利用できますか？</strong></p>
-<p>側面ヘッダの信号定義は変更されていないため、旧バージョンの側面ヘッダ向けアプリケーションは通常そのまま引き継ぐことができます。背面プローブ、治具、デバッグパッド、および電源経路については、対応するリビジョンの図と照らし合わせて確認する必要があります。</p>
+<p><strong>Q5: 以前のピン配置やアプリケーションを再利用できますか？</strong></p>
+<p>側面ヘッダーの信号定義は変更されていないため、以前の側面ヘッダー用アプリケーションは通常そのまま使用できます。裏面のプローブ、治具、デバッグパッド、電源経路については、該当するリビジョンの図面と照合する必要があります。</p>
 
 
 
-<p><strong>Q6: 側面の 5V/VBUS ピンで V1.2 ボードに給電し、バッテリを充電できますか？</strong></p>
-<p>はい、このピンは安定化された 5 V 入力を受け付けます。V1.2 ではチャージャも VBUS から給電されるため、接続されたバッテリを充電できます。バッテリのみの動作時には 5 V 出力にはなりません。</p>
+<p><strong>Q6: 側面の 5V/VBUS ピンから V1.2 ボードへの給電と充電はできますか？</strong></p>
+<p>はい。このピンには安定化された 5 V を入力できます。V1.2 では充電回路にも VBUS から電力が供給されるため、接続されたバッテリーを充電できます。バッテリーのみで動作している場合、このピンは 5 V 出力にはなりません。</p>
 
 ## リソース
 
 ### Seeed Studio XIAO nRF54L15
 
 **ハードウェア設計**
-- **📄[Datasheet]** [Nordic nRF54L15 データシート](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/Nordic_nRF54L15_Datasheet_v1.0.pdf )
-- **📄[Schematic]** [XIAO nRF54L15 回路図 (V1.2)](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004629_XIAO_nRF54L15_V1.2_SCH_260605.pdf.pdf )
-- 📄 [Schematic] [XIAO nRF54L15 回路図 (V0.9, 旧版)](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15_Schematic.pdf)
-- **🗃️[PCB Design Files]** [XIAO nRF54L15 KiCad プロジェクト](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004629_XIAO_nRF54L15_V1.2_SCH_&PCB_260605.zip )
-- **🗃️[PCB Design Libraries]** 
+- **📄[データシート]** [Nordic nRF54L15 データシート](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/Nordic_nRF54L15_Datasheet_v1.0.pdf )
+- **📄[回路図]** [XIAO nRF54L15 回路図（V1.2）](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004629_XIAO_nRF54L15_V1.2_SCH_260605.pdf.pdf )
+- 📄 [回路図] [XIAO nRF54L15 回路図（V0.9、旧版）](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15_Schematic.pdf)
+- **🗃️[PCB 設計ファイル]** [XIAO nRF54L15 KiCad プロジェクト](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004629_XIAO_nRF54L15_V1.2_SCH_&PCB_260605.zip )
+- **🗃️[PCB 設計ライブラリ]** 
   - [XIAO シリーズ KiCad フットプリント](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
-  - [XIAO シリーズ KiCad SCH シンボル](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
-- **📄[Pinout Diagram]** [XIAO nRF54L15 ピン配置シート](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15datasheet.xlsx )
+  - [XIAO シリーズ KiCad 回路図シンボル](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
+- **📄[ピン配置図]** [XIAO nRF54L15 ピン配置シート](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15datasheet.xlsx )
 
-**メカニカル**
-- **🗃️[2D Dimensions]** [DXF 形式の XIAO nRF54L15 寸法](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15(Sense)_DXF.zip )
+**機械設計**
+- **🗃️[2D 寸法図]** [XIAO nRF54L15 DXF 寸法図](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15(Sense)_DXF.zip )
 
 ### Seeed Studio XIAO nRF54L15 Sense
 
 **ハードウェア設計**
-- **📄[Datasheet]** [Nordic nRF54L15 データシート](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/Nordic_nRF54L15_Datasheet_v1.0.pdf )
-- **📄[Schematic]** [XIAO nRF54L15 Sense 回路図 (V1.2)](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004618_XIAO_nRF54L15_Sense_V1.2_SCH_260605.pdf.pdf )
-- 📄 [Schematic] [XIAO nRF54L15 Sense 回路図 (V0.9, 旧版)](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15_Sense_Schematic.pdf)
-- **🗃️[PCB Design Files]** 
+- **📄[データシート]** [Nordic nRF54L15 データシート](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/Nordic_nRF54L15_Datasheet_v1.0.pdf )
+- **📄[回路図]** [XIAO nRF54L15 Sense 回路図（V1.2）](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004618_XIAO_nRF54L15_Sense_V1.2_SCH_260605.pdf.pdf )
+- 📄 [回路図] [XIAO nRF54L15 Sense 回路図（V0.9、旧版）](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15_Sense_Schematic.pdf)
+- **🗃️[PCB 設計ファイル]** 
   - [XIAO nRF54L15 Sense KiCad プロジェクト](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/res/202004618_XIAO%20nRF54L15_Sense_V1.2_SCH_&_PCB_260605.zip )
   - [XIAO nRF54L15 Sense Flux.ai プロジェクト](https://www.flux.ai/seeedstudio/seeed-studio-xiao-nrf54l15-sense )
-- **🗃️[PCB Design Libraries]** 
+- **🗃️[PCB 設計ライブラリ]** 
   - [XIAO シリーズ KiCad フットプリント](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip )
-  - [XIAO シリーズ KiCad SCH シンボル](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
+  - [XIAO シリーズ KiCad 回路図シンボル](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip )
 - **🗃️[ピン配置図]** [XIAO nRF54L15 Sense ピン配置シート](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/XIAO_nRF54L15datasheet.xlsx )
 
-**メカニカル**
-- **📄[2D 寸法]** [DXF 形式の XIAO nRF54L15 Sense 寸法図](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15(Sense)_DXF.zip )
+**機械設計**
+- **📄[2D 寸法]** [XIAO nRF54L15 Sense 寸法図（DXF）](https://files.seeedstudio.com/wiki/XIAO_nRF54L15/Getting_Start/nRF54L15(Sense)_DXF.zip )
 - **🗃️[3D 寸法]** [XIAO nRF54L15 Sense 3D 寸法](https://grabcad.com/library/seeed-studio-xiao-nrf54l15-sense-1 )
 
 <JetsonLeadQuote
@@ -1494,9 +1494,9 @@ int main(void)
   triggerValue={typeof window !== 'undefined' ? window.location.href : ''}
 />
 
-## 技術サポート & 製品ディスカッション
+## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。弊社は、お客様が弊社製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートを提供しています。お好みやニーズに応じてお選びいただけるよう、複数のコミュニケーションチャネルをご用意しています。
+弊社製品をお選びいただき、ありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

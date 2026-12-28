@@ -1,5 +1,5 @@
 ---
-description: Este artigo ajudará você a começar a usar rapidamente o reTerminal E1002.
+description: "Terminal ePaper colorido reTerminal E1002 de 7,3 polegadas e 800x480 com E Ink Spectra 6, equipado com ESP32-S3 (8 MB de PSRAM OPI), bateria de 2000 mAh, sensor SHT4x, microfone, microSD e suporte a Seeedash/ESPHome/Arduino."
 title: Primeiros passos com o reTerminal E1002
 image: https://files.seeedstudio.com/wiki/seeed_logo/logo_2023.png
 slug: /getting_started_with_reterminal_e1002
@@ -8,7 +8,7 @@ last_update:
   date: 09/10/2026
   author: Luki
 createdAt: '2025-07-25'
-updatedAt: '2026-11-12'
+updatedAt: '2026-12-11'
 url: https://wiki.seeedstudio.com/pt-br/getting_started_with_reterminal_e1002/
 ---
 import Tabs from '@theme/Tabs';

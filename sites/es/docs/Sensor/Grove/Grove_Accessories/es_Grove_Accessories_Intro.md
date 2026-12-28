@@ -1,6 +1,6 @@
 ---
-description: Guía de Accesorios Grove
-title: Guía de Accesorios Grove
+description: "Guía de selección de actuadores, relés, controladores de motores, RTC, sensores de corriente, LED RGB, pantallas, interruptores y accesorios de E/S Grove de Seeed Studio."
+title: Guía de accesorios Grove
 keywords:
   - Grove
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -9,7 +9,7 @@ last_update:
   date: 07/19/2023
   author: Matthew
 createdAt: '2023-07-20'
-updatedAt: '2025-09-03'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/es/Grove_Accessories_Intro/
 ---
 

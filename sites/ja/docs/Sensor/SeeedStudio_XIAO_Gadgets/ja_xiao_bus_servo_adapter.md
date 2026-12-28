@@ -1,16 +1,16 @@
 ---
-description: XIAO Bus Servo Adapter の使用開始
-title: XIAO Bus Servo Adapter の使用開始
+description: "ロボットアームや六脚ロボットで ST/SC シリーズのスマートサーボを制御するための UART シリアルバスサーボドライバーボードと XIAO ESP32-C3 バスサーボアダプター。"
+title: XIAO バスサーボアダプター入門
 keywords:
-  - servo
+  - サーボ
 image: https://files.seeedstudio.com/wiki/bus_servo_driver_board/10.webp
 sidebar_position: 8
 slug: /xiao_bus_servo_adapter
 last_update:
   date: 05/26/2025
   author: Citric
-createdAt: '2025-09-11'
-updatedAt: '2025-09-29'
+createdAt: '2025-05-30'
+updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/ja/xiao_bus_servo_adapter/
 ---
 

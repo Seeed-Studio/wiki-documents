@@ -1,5 +1,5 @@
 ---
-description: This article provides a comprehensive introduction and usage guide for the Seeed Studio XIAO Debug Mate.
+description: "ESP32-S3-powered all-in-one DAPLink/OpenOCD SWD debugger, UART monitor, and power profiler for XIAO boards with a 2.01-inch 240x296 TFT LCD and 36-LED status matrix."
 title: Getting Started with XIAO Debug Mate
 image: https://files.seeedstudio.com/wiki/xiao_debug_mate/main_1.webp
 slug: /getting_started_with_xiao_debug_mate

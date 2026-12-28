@@ -1,10 +1,10 @@
 ---
-description: Multiplexación de pines con Seeed Studio XIAO ESP32C6.
+description: "Guía de multiplexación de pines y Arduino para XIAO ESP32C6 (ESP32-C6 RISC-V) que abarca UART0 por hardware en D6/D7, E/S digital, 7 canales ADC, PWM, I2C y SPI."
 title: Multiplexación de pines con Seeed Studio XIAO ESP32C6
 keywords:
   - esp32c6
   - xiao
-  - pin multiple
+  - multiplexación de pines
 image: https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32C6/img/xiaoc6.jpg
 slug: /xiao_pin_multiplexing_esp32c6
 sidebar_position: 2
@@ -12,7 +12,7 @@ last_update:
   date: 04/10/2024
   author: Spencer
 createdAt: '2024-04-11'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/es/xiao_pin_multiplexing_esp32c6/
 ---
 

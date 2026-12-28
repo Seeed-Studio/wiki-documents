@@ -1,5 +1,5 @@
 ---
-description: Multiplexación de pines en Seeed Studio XIAO ESP32C3
+description: "Guía de multiplexación de pines para XIAO ESP32C3 (ESP32-C3 RISC-V) que abarca 11 E/S digitales PWM, 4 entradas ADC, UART por hardware, I2C, SPI y notas sobre pines de configuración y asignación de E/S."
 title: Multiplexación de pines
 keywords:
   - xiao
@@ -9,7 +9,7 @@ last_update:
   date: 07/25/2024
   author: Spencer
 createdAt: '2023-01-16'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/es/XIAO_ESP32C3_Pin_Multiplexing/
 ---
 

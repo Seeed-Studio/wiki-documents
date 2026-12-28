@@ -1,5 +1,5 @@
 ---
-description: Getting started with 60GHz mmWave Breathing and Heartbeat Detection Sensor Kit with XIAO ESP32C6 (MR60BHA2)
+description: "MR60BHA2 60 GHz FMCW mmWave Breathing and Heartbeat Sensor Kit powered by XIAO ESP32-C6 (Wi-Fi 6/BLE/Zigbee/Thread) with BH1750 light sensor and RGB LED for Home Assistant."
 title: Getting started with MR60BHA2
 keywords:
   - mmwave

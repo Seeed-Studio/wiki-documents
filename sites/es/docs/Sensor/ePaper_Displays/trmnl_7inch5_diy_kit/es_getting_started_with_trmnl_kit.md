@@ -1,6 +1,6 @@
 ---
-description: Esta página es la página de navegación para el TRMNL 7inch5(OG) DIY Kit.
-title: Introducción al TRMNL 7.5inch(OG) DIY Kit
+description: "Kit DIY TRMNL de 7,5 pulgadas (OG) que combina una pantalla ePaper monocromática de 800x480, una placa controladora XIAO ESP32-S3 Plus y una batería recargable para paneles de TRMNL, ESPHome y Arduino."
+title: Primeros pasos con el kit DIY TRMNL de 7,5 pulgadas (OG)
 image: https://files.seeedstudio.com/wiki/XIAO_Gadget/TRMNL_Kit_Pic/head.webp
 slug: /trmnl_7inch5_diy_kit_main_page
 sidebar_position: 1

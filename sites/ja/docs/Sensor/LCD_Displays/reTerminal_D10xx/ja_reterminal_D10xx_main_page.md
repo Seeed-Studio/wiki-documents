@@ -1,5 +1,5 @@
 ---
-description: この記事は reTerminal D シリーズのまとめページです。
+description: "reTerminal D1001（ESP32-P4 + ESP32-C6、8インチ 800x1280 MIPI-DSI タッチディスプレイ、カメラ、デュアルマイクオーディオ）を中心とした reTerminal D シリーズのマルチメディア HMI 端末の概要。"
 title: reTerminal D シリーズ
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/6-reTeriminal-D1001.webp
 slug: /reterminal_d10xx_main_page
@@ -8,7 +8,7 @@ last_update:
   date: 03/06/2026
   author: Jackson.Li
 createdAt: '2026-03-06'
-updatedAt: '2026-03-11'
+updatedAt: '2026-12-18'
 url: https://wiki.seeedstudio.com/ja/reterminal_d10xx_main_page/
 ---
 

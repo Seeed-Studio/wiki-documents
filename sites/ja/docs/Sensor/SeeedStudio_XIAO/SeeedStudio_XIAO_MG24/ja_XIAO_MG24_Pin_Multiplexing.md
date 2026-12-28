@@ -1,6 +1,6 @@
 ---
-title: Seeed Studio XIAO MG24 によるピン多重化
-description: Seeed Studio XIAO MG24(Sense) を用いたピン多重化。
+title: Seeed Studio XIAO MG24のピン多重化
+description: "XIAO MG24およびMG24 Sense（EFR32MG24）のピン多重化ガイド。最大22本のPWM対応ピン、アナログ入力、2系統のUART、I2C、2系統のSPIインターフェースについて説明します。"
 image: https://files.seeedstudio.com/wiki/XIAO_MG24/Pin/2.webp
 slug: /xiao_mg24_pin_multiplexing
 keywords:
@@ -11,7 +11,7 @@ last_update:
   author: Jason
 sidebar_position: 1
 createdAt: '2024-11-08'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/ja/xiao_mg24_pin_multiplexing/
 ---
 

@@ -1,5 +1,5 @@
 ---
-description: Seeeduino Cortex M0
+description: "Seeeduino Cortex-M0+ は、USB Type-C と 3 つの Grove ポートを搭載した Arduino Zero 互換の ATSAMD21G18（48 MHz ARM Cortex-M0+、3.3 V I/O）ボードです。"
 title: Seeeduino Cortex M0
 keywords:
   - Seeeduino
@@ -7,9 +7,9 @@ image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Seeeduino-Cortex-M0
 sku: 102010248
 last_update:
-  date: 05/15/2025
+  date: 1/31/2023
   author: shuxu hu
-createdAt: '2025-05-27'
+createdAt: '2023-02-01'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/ja/Seeeduino-Cortex-M0/
 ---

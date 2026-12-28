@@ -1,5 +1,5 @@
 ---
-description: Grove ADC
+description: "Sample analog sensors and output PWM signals through the rear configurable Grove Digital/ADC port managed by the SenseCAP Indicator RP2040 MCU."
 title: Grove ADC
 keywords:
   - Development Tutorial

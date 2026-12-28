@@ -1,8 +1,8 @@
 ---
-description: Sensor mmWave de 60GHz - Fall Detection Pro
-title: Sensor mmWave de 60GHz - Fall Detection Pro
+description: "Módulo de radar UART MR60FDA1 de ondas milimétricas FMCW de 60 GHz para detecção de quedas Pro, com detecção de alta precisão de quedas, movimentos e posturas estacionárias de pessoas."
+title: Detecção de Quedas Pro por Ondas Milimétricas de 60 GHz
 keywords:
-  - mmWave_radar_sensor
+  - sensor_de_radar_de_ondas_milimétricas
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Radar_MR60FDA1
 sku: 101990981
@@ -10,7 +10,7 @@ last_update:
   date: 03/03/2023
   author: Citric
 createdAt: '2023-01-12'
-updatedAt: '2026-03-13'
+updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/pt-br/Radar_MR60FDA1/
 ---
 # Sensor mmWave de 60GHz - Módulo de Detecção de Queda Pro (MR60FDA1)

@@ -1,5 +1,5 @@
 ---
-description: This article explains how to drive the I2S microphone on reTerminal D1001 and implement a 10-second record and 10-second playback loop with the speaker.
+description: "Capture dual-microphone PCM audio via the ES7210 ADC and build an ESP-IDF record-and-playback loop with the ES8311 speaker path on reTerminal D1001."
 sku: 100058144
 title: Driving reTerminal D1001 Microphone
 image: https://files.seeedstudio.com/wiki/reTerminal_d10xx/1-reTeriminal-D1001.webp

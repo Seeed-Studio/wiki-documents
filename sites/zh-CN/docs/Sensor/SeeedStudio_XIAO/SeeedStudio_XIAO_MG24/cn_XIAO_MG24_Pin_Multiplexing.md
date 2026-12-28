@@ -1,6 +1,6 @@
 ---
-title: 使用 Seeed Studio XIAO MG24 进行引脚复用
-description: 使用 Seeed Studio XIAO MG24（Sense）进行引脚复用。
+title: Seeed Studio XIAO MG24 引脚复用
+description: "XIAO MG24 和 MG24 Sense (EFR32MG24) 的引脚复用指南，涵盖多达 22 个支持 PWM 的引脚、模拟输入、2 个 UART、I2C 和 2 个 SPI 接口。"
 image: https://files.seeedstudio.com/wiki/XIAO_MG24/Pin/2.webp
 slug: /xiao_mg24_pin_multiplexing
 keywords:
@@ -11,7 +11,7 @@ last_update:
   author: Jason
 sidebar_position: 1
 createdAt: '2024-11-08'
-updatedAt: '2026-05-27'
+updatedAt: '2026-11-27'
 url: https://wiki.seeedstudio.com/cn/xiao_mg24_pin_multiplexing/
 ---
 
