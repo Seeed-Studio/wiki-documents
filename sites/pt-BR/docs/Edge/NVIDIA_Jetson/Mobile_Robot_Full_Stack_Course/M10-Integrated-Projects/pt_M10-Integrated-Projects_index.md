@@ -24,14 +24,14 @@ A câmera consegue ver uma banana de brinquedo além da cerca muito antes de a g
 
 No primeiro projeto, você decide até onde a base deve se mover antes de o braço assumir a tarefa. No segundo, você decide quando há evidências visuais insuficientes para continuar dando ré.
 
-| [10.1 Manipulação móvel](10.1_Mobile_Manipulation.md) | [10.2 Estacionamento em ré guiado por visão](10.2_Vision_Based_Parking.md) |
+| [10.1 Manipulação móvel](/jetson_mobile_robot_mobile_manipulation_so101) | [10.2 Estacionamento em ré guiado por visão](/jetson_mobile_robot_vision_guided_reverse_parking) |
 | :---: | :---: |
 | <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/docs/M10-Integrated-Projects/10.1_Mobile_Manipulation/approach.gif" alt="The base approaches the fence before the arm reaches out" /> | <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/docs/M10-Integrated-Projects/08-visual-parking.gif" alt="Supervised reversing and a BEV replay from a separate run" /> |
 | [Código e exemplo de preensão](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main/projects/mobile_manipulation) | [Código e exemplo de estacionamento](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main/projects/visual_parking) |
 
 ## Como estudar este módulo
 
-Escolha um dos projetos. Comece pelo 10.1 após [9.1 Pegar e posicionar](../M09-Robot-Arms/9.1_SO101_Pick_and_Place.md), ou pelo 10.2 se você já tiver composto uma visão panorâmica com quatro câmeras. Ambos os exercícios offline podem ser executados em um computador com Python 3.10.
+Escolha um dos projetos. Comece pelo 10.1 após [9.1 Pegar e posicionar](/jetson_mobile_robot_so101_pick_and_place), ou pelo 10.2 se você já tiver composto uma visão panorâmica com quatro câmeras. Ambos os exercícios offline podem ser executados em um computador com Python 3.10.
 
 | Laboratório | No seu computador | No robô |
 | --- | --- | --- |

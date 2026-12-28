@@ -24,14 +24,14 @@ La cámara puede ver un plátano de juguete al otro lado de la valla mucho antes
 
 En el primer proyecto decides cuánto debe desplazarse la base antes de que el brazo tome el relevo. En el segundo decides cuándo hay demasiado poca información visual para seguir retrocediendo.
 
-| [10.1 Manipulación móvil](10.1_Mobile_Manipulation.md) | [10.2 Aparcamiento marcha atrás guiado por visión](10.2_Vision_Based_Parking.md) |
+| [10.1 Manipulación móvil](/jetson_mobile_robot_mobile_manipulation_so101) | [10.2 Aparcamiento marcha atrás guiado por visión](/jetson_mobile_robot_vision_guided_reverse_parking) |
 | :---: | :---: |
 | <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/docs/M10-Integrated-Projects/10.1_Mobile_Manipulation/approach.gif" alt="The base approaches the fence before the arm reaches out" /> | <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/docs/M10-Integrated-Projects/08-visual-parking.gif" alt="Supervised reversing and a BEV replay from a separate run" /> |
 | [Código y ejemplo de agarre](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main/projects/mobile_manipulation) | [Código y ejemplo de aparcamiento](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main/projects/visual_parking) |
 
 ## Cómo estudiar este módulo
 
-Elige cualquiera de los dos proyectos. Comienza con el 10.1 después de [9.1 Recogida y colocación](../M09-Robot-Arms/9.1_SO101_Pick_and_Place.md), o con el 10.2 si has combinado las imágenes de cuatro cámaras para crear una vista envolvente. Ambos ejercicios sin conexión se ejecutan en un ordenador con Python 3.10.
+Elige cualquiera de los dos proyectos. Comienza con el 10.1 después de [9.1 Recogida y colocación](/jetson_mobile_robot_so101_pick_and_place), o con el 10.2 si has combinado las imágenes de cuatro cámaras para crear una vista envolvente. Ambos ejercicios sin conexión se ejecutan en un ordenador con Python 3.10.
 
 | Práctica | En tu ordenador | En el robot |
 | --- | --- | --- |

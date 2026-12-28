@@ -16,7 +16,7 @@ last_update:
 
 # 9.1 SO-101 によるピックアンドプレース
 
-[M9 ロボットアーム](M09-Robot-Arms_index.md) · [10.1 移動マニピュレーション](../M10-Integrated-Projects/10.1_Mobile_Manipulation.md)
+[M9 ロボットアーム](/jetson_mobile_robot_m_robot_arms_overview) · [10.1 移動マニピュレーション](/jetson_mobile_robot_mobile_manipulation_so101)
 
 グリッパーが下降するときの指先に注目してください。指先はおもちゃのバナナの両側に着地する必要があります。指を閉じたら、アームはバナナをフェンスに当たらない高さまで持ち上げなければなりません。
 
@@ -30,7 +30,7 @@ last_update:
 - グリッパーが上方で待機し、下降して持ち上げられるかを確認する。
 - 録画を使って、把持が失敗する可能性のある箇所を見つける。
 
-[カメラキャリブレーション](../M02-Fundamentals-of-Vision-Systems/2.3_Camera_Calibration.md)と [M4 物体検出](../M04-AI-Vision-And-Edge-Acceleration/M04-AI-Vision-And-Edge-Acceleration_index.md)は、役立つ基礎知識を提供します。セクション 3 はロボットなしで実行できます。
+[カメラキャリブレーション](/jetson_mobile_robot_camera_calibration)と [M4 物体検出](/jetson_mobile_robot_m_ai_vision_and_edge_acceleration_overview)は、役立つ基礎知識を提供します。セクション 3 はロボットなしで実行できます。
 
 ## 1. 把持点を特定する
 
@@ -110,7 +110,7 @@ python scripts/arm_only.py --xyz 0.90 0.14 0.05
 | 同じ方向に繰り返し外れる | カメラの座標変換、関節のゼロ位置、各アームのオフセットを確認します。 |
 | グリッパーが空振りする | 横から下降時の高さを確認し、手首の向きと指の間隔も確認します。 |
 
-[次へ · 10.1 移動マニピュレーション](../M10-Integrated-Projects/10.1_Mobile_Manipulation.md)
+[次へ · 10.1 移動マニピュレーション](/jetson_mobile_robot_mobile_manipulation_so101)
 
 ---
 

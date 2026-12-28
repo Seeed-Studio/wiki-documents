@@ -24,14 +24,14 @@ last_update:
 
 在第一个项目中，你需要决定底盘移动多远后由机械臂接手。在第二个项目中，你需要判断何时视觉信息不足以继续倒车。
 
-| [10.1 移动操作](10.1_Mobile_Manipulation.md) | [10.2 视觉引导倒车入位](10.2_Vision_Based_Parking.md) |
+| [10.1 移动操作](/jetson_mobile_robot_mobile_manipulation_so101) | [10.2 视觉引导倒车入位](/jetson_mobile_robot_vision_guided_reverse_parking) |
 | :---: | :---: |
 | <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/docs/M10-Integrated-Projects/10.1_Mobile_Manipulation/approach.gif" alt="The base approaches the fence before the arm reaches out" /> | <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/docs/M10-Integrated-Projects/08-visual-parking.gif" alt="Supervised reversing and a BEV replay from a separate run" /> |
 | [抓取代码和示例](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main/projects/mobile_manipulation) | [停车代码和示例](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main/projects/visual_parking) |
 
 ## 如何学习本模块
 
-任选一个项目。完成 [9.1 抓取与放置](../M09-Robot-Arms/9.1_SO101_Pick_and_Place.md)后，可以从 10.1 开始；如果你已经拼接了四摄像头环视图，则可以选择 10.2。两个离线练习都可在安装了 Python 3.10 的计算机上运行。
+任选一个项目。完成 [9.1 抓取与放置](/jetson_mobile_robot_so101_pick_and_place)后，可以从 10.1 开始；如果你已经拼接了四摄像头环视图，则可以选择 10.2。两个离线练习都可在安装了 Python 3.10 的计算机上运行。
 
 | 实验 | 在计算机上 | 在机器人上 |
 | --- | --- | --- |

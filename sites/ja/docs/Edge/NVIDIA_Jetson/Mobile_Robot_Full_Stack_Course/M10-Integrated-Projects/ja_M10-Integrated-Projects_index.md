@@ -24,14 +24,14 @@ last_update:
 
 最初のプロジェクトでは、アームに動作を引き継ぐ前に、移動台車をどこまで動かすかを決めます。2つ目のプロジェクトでは、後退を続けるための視覚情報が不足するタイミングを判断します。
 
-| [10.1 移動マニピュレーション](10.1_Mobile_Manipulation.md) | [10.2 視覚誘導による後退駐車](10.2_Vision_Based_Parking.md) |
+| [10.1 移動マニピュレーション](/jetson_mobile_robot_mobile_manipulation_so101) | [10.2 視覚誘導による後退駐車](/jetson_mobile_robot_vision_guided_reverse_parking) |
 | :---: | :---: |
 | <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/docs/M10-Integrated-Projects/10.1_Mobile_Manipulation/approach.gif" alt="The base approaches the fence before the arm reaches out" /> | <img width="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/docs/M10-Integrated-Projects/08-visual-parking.gif" alt="Supervised reversing and a BEV replay from a separate run" /> |
 | [把持用コードと実行例](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main/projects/mobile_manipulation) | [駐車用コードと実行例](https://github.com/Seeed-Projects/mobile-robot-full-stack-course/tree/main/projects/visual_parking) |
 
 ## このモジュールの学習方法
 
-どちらかのプロジェクトを選んでください。[9.1 ピックアンドプレース](../M09-Robot-Arms/9.1_SO101_Pick_and_Place.md)を終えたら10.1から、4台のカメラによる周囲画像を合成済みであれば10.2から始めます。どちらのオフライン演習も、Python 3.10を搭載したコンピューターで実行できます。
+どちらかのプロジェクトを選んでください。[9.1 ピックアンドプレース](/jetson_mobile_robot_so101_pick_and_place)を終えたら10.1から、4台のカメラによる周囲画像を合成済みであれば10.2から始めます。どちらのオフライン演習も、Python 3.10を搭載したコンピューターで実行できます。
 
 | 演習 | コンピューター上 | ロボット上 |
 | --- | --- | --- |

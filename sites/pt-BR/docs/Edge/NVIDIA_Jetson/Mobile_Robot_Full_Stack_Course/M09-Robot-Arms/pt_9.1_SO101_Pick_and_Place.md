@@ -16,7 +16,7 @@ last_update:
 
 # 9.1 Coleta e posicionamento com SO-101
 
-[M9 Braços robóticos](M09-Robot-Arms_index.md) · [10.1 Manipulação móvel](../M10-Integrated-Projects/10.1_Mobile_Manipulation.md)
+[M9 Braços robóticos](/jetson_mobile_robot_m_robot_arms_overview) · [10.1 Manipulação móvel](/jetson_mobile_robot_mobile_manipulation_so101)
 
 Observe os dedos enquanto a garra desce. Eles precisam chegar aos dois lados da banana de brinquedo. Depois que se fecham, o braço precisa levantar a banana o suficiente para passar por cima da cerca.
 
@@ -30,7 +30,7 @@ Observe os dedos enquanto a garra desce. Eles precisam chegar aos dois lados da 
 - Verificar se a garra consegue pairar, descer e levantar.
 - Usar a gravação para identificar onde uma coleta pode falhar.
 
-[Calibração de câmera](../M02-Fundamentals-of-Vision-Systems/2.3_Camera_Calibration.md) e [detecção de objetos do M4](../M04-AI-Vision-And-Edge-Acceleration/M04-AI-Vision-And-Edge-Acceleration_index.md) fornecem conhecimentos úteis. A seção 3 pode ser executada sem um robô.
+[Calibração de câmera](/jetson_mobile_robot_camera_calibration) e [detecção de objetos do M4](/jetson_mobile_robot_m_ai_vision_and_edge_acceleration_overview) fornecem conhecimentos úteis. A seção 3 pode ser executada sem um robô.
 
 ## 1. Localizar um ponto de preensão
 
@@ -110,7 +110,7 @@ Depois de levantar o objeto, o braço se move para uma posição predefinida aci
 | Erros repetidos em uma direção | Verifique a transformação da câmera, os pontos zero das articulações e os deslocamentos de cada braço. |
 | A garra se fecha no ar | Verifique a altura de descida pela lateral, a orientação do punho e o espaçamento entre os dedos. |
 
-[Próximo · 10.1 Manipulação móvel](../M10-Integrated-Projects/10.1_Mobile_Manipulation.md)
+[Próximo · 10.1 Manipulação móvel](/jetson_mobile_robot_mobile_manipulation_so101)
 
 ---
 

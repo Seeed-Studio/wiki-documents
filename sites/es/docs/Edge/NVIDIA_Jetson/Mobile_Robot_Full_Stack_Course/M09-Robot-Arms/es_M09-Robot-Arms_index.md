@@ -18,7 +18,7 @@ last_update:
 
 > Los dedos se cierran, pero el plátano de juguete permanece sobre la paja.
 
-## [9.1 Recogida y colocación con SO-101](9.1_SO101_Pick_and_Place.md)
+## [9.1 Recogida y colocación con SO-101](/jetson_mobile_robot_so101_pick_and_place)
 
 Los dedos se cierran, pero el plátano de juguete permanece sobre la paja. ¿Era incorrecta la lectura de profundidad o se detuvo la pinza demasiado arriba? Compara las imágenes de color y profundidad y, después, comprueba cada posición durante la recogida.
 

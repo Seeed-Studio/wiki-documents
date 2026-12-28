@@ -20,10 +20,10 @@ last_update:
 
 ## 章
 
-1. [3.1 LiDAR の統合と点群の前処理](3.1_LiDAR_Integration_and_Point_Cloud_Preprocessing.md)
-2. [3.2 IMU、GPS、CAN-FD センサーの統合](3.2_IMU_GNSS_and_CAN-FD_Integration.md)
-3. [3.3 複数センサーの時刻同期と空間位置合わせ](3.3_Multi-Sensor_Time_Synchronization_and_Spatial_Alignment.md)
-4. [3.4 センサーフュージョン：EKF と状態推定の概要](3.4_EKF_and_State_Estimation.md)
+1. [3.1 LiDAR の統合と点群の前処理](/jetson_mobile_robot_lidar_integration_point_cloud_preprocessing)
+2. [3.2 IMU、GPS、CAN-FD センサーの統合](/jetson_mobile_robot_imu_gnss_can_fd_integration)
+3. [3.3 複数センサーの時刻同期と空間位置合わせ](/jetson_mobile_robot_multi_sensor_time_synchronization_spatial)
+4. [3.4 センサーフュージョン：EKF と状態推定の概要](/jetson_mobile_robot_ekf_state_estimation)
 
 ## 学習成果
 

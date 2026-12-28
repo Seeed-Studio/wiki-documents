@@ -18,7 +18,7 @@ last_update:
 
 > Os dedos se fecham, mas a banana de brinquedo permanece sobre a palha.
 
-## [9.1 Pegar e posicionar com o SO-101](9.1_SO101_Pick_and_Place.md)
+## [9.1 Pegar e posicionar com o SO-101](/jetson_mobile_robot_so101_pick_and_place)
 
 Os dedos se fecham, mas a banana de brinquedo permanece sobre a palha. A leitura de profundidade estava errada ou a garra parou alto demais? Compare as imagens colorida e de profundidade e, em seguida, verifique cada posição durante a tentativa de pegar a banana.
 

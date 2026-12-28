@@ -16,7 +16,7 @@ last_update:
 
 # 9.1 Recogida y colocación con SO-101
 
-[M9 Brazos robóticos](M09-Robot-Arms_index.md) · [10.1 Manipulación móvil](../M10-Integrated-Projects/10.1_Mobile_Manipulation.md)
+[M9 Brazos robóticos](/jetson_mobile_robot_m_robot_arms_overview) · [10.1 Manipulación móvil](/jetson_mobile_robot_mobile_manipulation_so101)
 
 Observa los dedos mientras desciende la pinza. Deben quedar a ambos lados del plátano de juguete. Una vez que se cierren, el brazo debe levantar el plátano lo suficiente para superar la valla.
 
@@ -30,7 +30,7 @@ Observa los dedos mientras desciende la pinza. Deben quedar a ambos lados del pl
 - Comprobar si la pinza puede mantenerse sobre el objeto, descender y levantarlo.
 - Utilizar la grabación para identificar dónde puede fallar una recogida.
 
-La [calibración de la cámara](../M02-Fundamentals-of-Vision-Systems/2.3_Camera_Calibration.md) y la [detección de objetos de M4](../M04-AI-Vision-And-Edge-Acceleration/M04-AI-Vision-And-Edge-Acceleration_index.md) proporcionan conocimientos previos útiles. La sección 3 se puede realizar sin un robot.
+La [calibración de la cámara](/jetson_mobile_robot_camera_calibration) y la [detección de objetos de M4](/jetson_mobile_robot_m_ai_vision_and_edge_acceleration_overview) proporcionan conocimientos previos útiles. La sección 3 se puede realizar sin un robot.
 
 ## 1. Localizar un punto de agarre
 
@@ -110,7 +110,7 @@ Después de levantar el objeto, el brazo se mueve a una posición predefinida so
 | Fallos repetidos en una dirección | Comprueba la transformación de la cámara, los ceros de las articulaciones y los desplazamientos de cada brazo. |
 | La pinza se cierra sin agarrar nada | Comprueba desde un lado la altura de descenso, la orientación de la muñeca y la separación de los dedos. |
 
-[Siguiente · 10.1 Manipulación móvil](../M10-Integrated-Projects/10.1_Mobile_Manipulation.md)
+[Siguiente · 10.1 Manipulación móvil](/jetson_mobile_robot_mobile_manipulation_so101)
 
 ---
 

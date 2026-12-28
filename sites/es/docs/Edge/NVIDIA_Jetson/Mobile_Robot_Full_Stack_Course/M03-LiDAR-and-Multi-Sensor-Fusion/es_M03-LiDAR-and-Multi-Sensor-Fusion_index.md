@@ -20,10 +20,10 @@ Este módulo está dirigido a reComputer Robotics J501 con Ubuntu 22.04 y ROS 2 
 
 ## Capítulos
 
-1. [3.1 Integración de LiDAR y preprocesamiento de nubes de puntos](3.1_LiDAR_Integration_and_Point_Cloud_Preprocessing.md)
-2. [3.2 Integración de sensores IMU, GPS y CAN-FD](3.2_IMU_GNSS_and_CAN-FD_Integration.md)
-3. [3.3 Sincronización temporal y alineación espacial multisensor](3.3_Multi-Sensor_Time_Synchronization_and_Spatial_Alignment.md)
-4. [3.4 Fusión de sensores: introducción al EKF y a la estimación de estado](3.4_EKF_and_State_Estimation.md)
+1. [3.1 Integración de LiDAR y preprocesamiento de nubes de puntos](/jetson_mobile_robot_lidar_integration_point_cloud_preprocessing)
+2. [3.2 Integración de sensores IMU, GPS y CAN-FD](/jetson_mobile_robot_imu_gnss_can_fd_integration)
+3. [3.3 Sincronización temporal y alineación espacial multisensor](/jetson_mobile_robot_multi_sensor_time_synchronization_spatial)
+4. [3.4 Fusión de sensores: introducción al EKF y a la estimación de estado](/jetson_mobile_robot_ekf_state_estimation)
 
 ## Resultados de aprendizaje
 

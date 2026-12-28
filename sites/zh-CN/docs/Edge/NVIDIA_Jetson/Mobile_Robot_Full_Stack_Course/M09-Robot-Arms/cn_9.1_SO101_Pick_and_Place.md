@@ -16,7 +16,7 @@ last_update:
 
 # 9.1 使用 SO-101 抓取和放置
 
-[M9 机械臂](M09-Robot-Arms_index.md) · [10.1 移动操作](../M10-Integrated-Projects/10.1_Mobile_Manipulation.md)
+[M9 机械臂](/jetson_mobile_robot_m_robot_arms_overview) · [10.1 移动操作](/jetson_mobile_robot_mobile_manipulation_so101)
 
 观察夹爪下降时的爪指。它们需要落在玩具香蕉的两侧。闭合后，机械臂必须将香蕉抬得足够高，以越过围栏。
 
@@ -30,7 +30,7 @@ last_update:
 - 检查夹爪能否悬停、下降和抬升。
 - 利用录像找出抓取可能失败的环节。
 
-[相机标定](../M02-Fundamentals-of-Vision-Systems/2.3_Camera_Calibration.md)和 [M4 物体检测](../M04-AI-Vision-And-Edge-Acceleration/M04-AI-Vision-And-Edge-Acceleration_index.md)提供了有用的背景知识。第 3 节无需机器人即可运行。
+[相机标定](/jetson_mobile_robot_camera_calibration)和 [M4 物体检测](/jetson_mobile_robot_m_ai_vision_and_edge_acceleration_overview)提供了有用的背景知识。第 3 节无需机器人即可运行。
 
 ## 1. 定位抓取点
 
@@ -110,7 +110,7 @@ python scripts/arm_only.py --xyz 0.90 0.14 0.05
 | 反复向同一方向抓偏 | 检查相机变换、关节零位和各机械臂的偏移量。 |
 | 夹爪闭合时没有抓住物体 | 从侧面检查下降高度、腕部朝向和爪指间距。 |
 
-[下一节 · 10.1 移动操作](../M10-Integrated-Projects/10.1_Mobile_Manipulation.md)
+[下一节 · 10.1 移动操作](/jetson_mobile_robot_mobile_manipulation_so101)
 
 ---
 
