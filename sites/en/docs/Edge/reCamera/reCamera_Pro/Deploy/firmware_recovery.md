@@ -74,7 +74,7 @@ Settings are wiped — plan to re-import your [configuration backup](/recamera_p
 
 - Check power first: green LED off means the core process is not running; a short green blink means a dirty-filesystem SD card was detected — reseat or reformat the SD card.
 - A breathing LED that never turns solid means boot is stuck — power-cycle the device, then try the button factory reset.
-- LED state reference: [quick start, status indicator](/recamera_pro_getting_started/#status-indicator-reference). Further symptoms: [Troubleshoot by symptom](/recamera_pro_faqs/).
+- LED state reference: [quick start, status indicator](/recamera_pro_getting_started/#status-indicator-reference). Further symptoms: [Troubleshoot by symptom](/recamera_pro_qa/#troubleshoot-by-symptom).
 
 {/* TODO(verify): confirm the last-resort recovery path (e.g. re-flashing factory system image over USB/SD) for a device that does not respond to button reset, and link the official recovery material once identified. */}
 

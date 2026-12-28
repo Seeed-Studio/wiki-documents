@@ -43,7 +43,7 @@ Username: root
 Password: recamera
 ```
 
-The same Web UI page also provides a system log view for real-time log inspection, filtering, and download — see [Collect Logs](/recamera_pro_collect_logs/).
+The same Web UI page also provides a system log view for real-time log inspection, filtering, and download — see [Collect Logs](/recamera_pro_qa/#collect-logs-for-support).
 
 ## SSH
 
@@ -79,7 +79,7 @@ Set your serial tool to a baud rate of 1500000. A mismatched baud rate produces 
 ## Related Pages
 
 - [UART Usage](/recamera_pro_uart_usage/) — the second serial port on the expansion interface, used for WebUI triggering and AI inference output
-- [Collect Logs](/recamera_pro_collect_logs/) — gather logs for troubleshooting and support
+- [Collect Logs](/recamera_pro_qa/#collect-logs-for-support) — gather logs for troubleshooting and support
 
 ## Technical Support and Product Discussion
 

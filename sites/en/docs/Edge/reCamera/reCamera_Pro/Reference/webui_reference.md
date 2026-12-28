@@ -145,7 +145,7 @@ Details: [Network, Time and Access](/recamera_pro_device_info/), [Firmware Updat
 - **System Log** — real-time operation logs; filter by level or keywords, clear, or download log files for analysis and support
 - **Terminal console** — log in to the device shell from the browser without an SSH tool (default `root` / `recamera`)
 
-Details: [Terminal, SSH and Debug UART](/recamera_pro_terminal/); log collection for support: [Collect Logs](/recamera_pro_collect_logs/).
+Details: [Terminal, SSH and Debug UART](/recamera_pro_terminal/); log collection for support: [Collect Logs](/recamera_pro_qa/#collect-logs-for-support).
 
 <!-- TODO(verify): confirm default Web UI login credentials and firmware-shipped defaults against the current release; confirm exact module labels in the shipping firmware UI. -->
 

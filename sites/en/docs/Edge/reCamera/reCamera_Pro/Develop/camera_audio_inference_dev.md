@@ -138,7 +138,7 @@ Working applications expose status through multiple channels; adopt whichever fi
 | Audio capture fails | `ai_asr` unavailable or format differs | Run the `arecord` test command above on the device |
 | RTSP cannot be played | Network, port, or GStreamer plugin issue | Use TCP playback and verify the required firmware GStreamer elements |
 
-For device-wide issues, see [Troubleshooting](/recamera_pro_faqs/).
+For device-wide issues, see [Troubleshooting](/recamera_pro_qa/#troubleshoot-by-symptom).
 
 ## Technical Support and Product Discussion
 

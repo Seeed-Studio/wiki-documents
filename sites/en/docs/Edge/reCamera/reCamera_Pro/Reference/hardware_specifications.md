@@ -57,7 +57,7 @@ The reCamera Pro is rated for an operating temperature of **-20°C to 50°C**, s
 
 ### Q2: How do I export logs when something goes wrong?
 
-The recommended way is the Web UI: open **Terminal → System Log** and download the log files right after the problem occurs — see [Collect Logs for Support](/recamera_pro_collect_logs/) for the full procedure.
+The recommended way is the Web UI: open **Terminal → System Log** and download the log files right after the problem occurs — see [Collect Logs for Support](/recamera_pro_qa/#collect-logs-for-support) for the full procedure.
 
 If you prefer SSH, replace `<device-ip>` with your device's IP address:
 

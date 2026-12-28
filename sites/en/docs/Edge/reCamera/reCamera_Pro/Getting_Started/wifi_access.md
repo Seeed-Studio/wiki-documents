@@ -60,7 +60,7 @@ Removing the USB cable does **not** remove power: reCamera Pro must stay connect
 
 - If the computer and the device are on different networks (e.g. 2.4 GHz vs 5 GHz SSIDs that isolate clients, or a guest network), the LAN IP may be unreachable — put both on the same network.
 - The Wi-Fi address may change when the device reconnects. For a permanent installation, reserve a fixed address for the device's MAC on your router, and finish the rest of the network setup in [Network, time and access control](/recamera_pro_device_info/).
-- Connection failures during this step: see [Troubleshoot by symptom](/recamera_pro_faqs/).
+- Connection failures during this step: see [Troubleshoot by symptom](/recamera_pro_qa/#troubleshoot-by-symptom).
 
 ## Tech Support & Product Discussion
 

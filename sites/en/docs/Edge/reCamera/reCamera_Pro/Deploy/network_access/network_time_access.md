@@ -81,7 +81,7 @@ The admin password is changed in **Device Info → System Settings**. The Web UI
 
 <img width={800} src="https://files.seeedstudio.com/wiki/reCamera-Pro/web_ui_wiki/msedge_aWZqM1cZvA.png" />
 
-Quote the firmware version from this page when [updating firmware](/recamera_pro_firmware_update/) or [collecting logs for support](/recamera_pro_collect_logs/).
+Quote the firmware version from this page when [updating firmware](/recamera_pro_firmware_update/) or [collecting logs for support](/recamera_pro_qa/#collect-logs-for-support).
 
 ## Tech Support & Product Discussion
 
