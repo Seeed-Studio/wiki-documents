@@ -18,7 +18,7 @@ last_update:
 
 > The fingers close, but the toy banana stays on the straw.
 
-## [9.1 Pick and Place with SO-101](9.1_SO101_Pick_and_Place.md)
+## [9.1 Pick and Place with SO-101](/jetson_mobile_robot_so101_pick_and_place)
 
 The fingers close, but the toy banana stays on the straw. Was the depth reading wrong, or did the gripper stop too high? Compare the color and depth images, then check each position along the pick.
 

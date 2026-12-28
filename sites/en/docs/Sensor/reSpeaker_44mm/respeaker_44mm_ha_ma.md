@@ -12,7 +12,7 @@ keywords:
   - voice satellite
   - wake word
   - ESP32S3
-image: https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_pcb_xiao.png
+image: https://files.seeedstudio.com/wiki/reSpeaker_44mm/HA/music_assistant_interface.jpg
 slug: /respeaker_44mm_ha_ma
 sku: 100066841,100065276
 last_update:

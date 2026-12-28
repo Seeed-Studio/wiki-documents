@@ -101,7 +101,8 @@ void setup() {
   cfg.pin_ws = 7;
   cfg.pin_data = 44;     // TX data pin
   cfg.pin_data_rx = 43;  // RX data pin
-  cfg.is_master = true;
+  // XVF3800 is the I2S master
+  cfg.is_master = false;
   i2s.begin(cfg);
 
   Serial.println("I2S full-duplex test start");

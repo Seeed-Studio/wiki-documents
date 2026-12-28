@@ -2,7 +2,7 @@
 description: Apresenta como fazer login no dispositivo via API.
 title: Autenticação
 keywords:
-  - Edge AI
+  - IA na borda
   - reCamera Pro
   - API
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
@@ -10,36 +10,37 @@ slug: /recamera_pro_api_authentication
 sku: 10003420
 sidebar_position: 2
 last_update:
-  date: 09/21/2026
+  date: 12/25/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
-updatedAt: '2026-09-23'
+updatedAt: '2026-09-21'
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_api_authentication/
 ---
 
 # Autenticação
 
-A reCamera usa autenticação por Token JWT. Após um login bem-sucedido, o dispositivo retorna um Token por meio do cabeçalho de resposta `Set-Cookie`. As requisições subsequentes devem carregar esse Token.
+A reCamera usa autenticação por token JWT. Após um login bem-sucedido, o dispositivo retorna um token no cabeçalho de resposta `Set-Cookie`. As solicitações subsequentes devem incluir esse token.
 
 ## Visão geral dos endpoints
 
 | Método | Caminho | Finalidade | Requer login |
 |---|---|---|---|
-| GET | `/system/key` | Obter chave pública RSA (para alteração de senha) | Não |
-| POST | `/system/login` | Fazer login e obter um Token | Não |
+| GET | `/system/key` | Obter a chave pública RSA (usada para criptografar a senha de login e para alterar a senha) | Não |
+| POST | `/system/login` | Fazer login e obter um token | Não |
+| POST | `/system/logout` | Sair e invalidar a sessão atual | Sim |
 | GET | `/system/check` | Verificar se é o primeiro login | Não |
-| PUT | `/system/password` | Alterar senha de administrador | Sim |
+| PUT | `/system/password` | Alterar a senha de administrador | Sim |
 
 ## Login
 
-### Requisição
+### Solicitação
 
 ```text
 POST /cgi-bin/entry.cgi/system/login
 Content-Type: application/json
 ```
 
-Corpo da requisição:
+Corpo da solicitação:
 
 ```json
 {
@@ -50,8 +51,12 @@ Corpo da requisição:
 
 | Campo | Descrição |
 |---|---|
-| `sUserName` | Nome de usuário de login, o padrão é `admin` |
-| `sPassword` | Senha de login, transmitida em texto simples |
+| `sUserName` | Nome de usuário para login; o padrão é `admin` |
+| `sPassword` | Senha de login |
+
+:::note
+A chave pública RSA retornada por `/system/key` é usada para criptografar a senha de login e as senhas enviadas durante a alteração de senha. Use HTTPS sempre que possível para que as credenciais também sejam protegidas por TLS durante a transmissão.
+:::
 
 ### Resposta
 
@@ -59,29 +64,31 @@ Corpo da requisição:
 {
   "iStatus": 0,
   "iAuth": 1,
-  "sWaittime": 0
+  "sWaittime": 0,
+  "iLoginAttempts": 1
 }
 ```
 
 | Campo | Descrição |
 |---|---|
 | `iStatus` | `0` = senha correta, `-1` = senha incorreta, `-3` = bloqueado temporariamente |
-| `iAuth` | `1` = login bem-sucedido, `0` = login falhou, `2` = é necessário alterar a senha |
+| `iAuth` | `1` = login bem-sucedido, `0` = falha no login, `2` = alteração de senha necessária |
 | `sWaittime` | Tempo de espera em segundos quando bloqueado |
+| `iLoginAttempts` | Número atual de tentativas consecutivas de login malsucedidas; o login é restringido após 5 tentativas malsucedidas |
 
-### Obtendo o Token
+### Obtenção do token
 
-Em caso de login bem-sucedido, os cabeçalhos de resposta contêm `Set-Cookie`:
+Após um login bem-sucedido, os cabeçalhos de resposta contêm `Set-Cookie`:
 
 ```text
 Set-Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXUyJ9...; Max-Age=86400; Path=/
 ```
 
-O tempo de vida do Token é determinado por `Max-Age`, com valor padrão de 86400 segundos (24 horas).
+O tempo de validade do token é determinado por `Max-Age`, cujo valor padrão é 86400 segundos (24 horas).
 
-### Usando o Token
+### Uso do token
 
-Todas as requisições autenticadas devem incluir o Token no cabeçalho Cookie:
+Todas as solicitações autenticadas devem incluir o token no cabeçalho Cookie:
 
 ```text
 Cookie: token=<JWT_TOKEN>
@@ -94,7 +101,7 @@ GET /cgi-bin/entry.cgi/system/device-info
 Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXUyJ9...
 ```
 
-Se o Token estiver ausente ou expirado, o dispositivo retorna:
+Se o token estiver ausente ou expirado, o dispositivo retornará:
 
 ```json
 {
@@ -105,9 +112,27 @@ Se o Token estiver ausente ou expirado, o dispositivo retorna:
 
 ### Bloqueio de login
 
-O dispositivo aplica um limite de tentativas falhas baseado em IP. Após repetidas senhas incorretas, `iLoginAttempts` é incrementado. Quando o limite é atingido, o dispositivo retorna `iStatus=-3` com um valor `sWaittime`. Você deve aguardar o fim do bloqueio antes de tentar novamente.
+O dispositivo impõe um limite de tentativas malsucedidas por IP. Após senhas incorretas repetidas, `iLoginAttempts` é incrementado. Quando o limite (5 tentativas) é atingido, o dispositivo retorna `iStatus=-3` com um valor de `sWaittime`. É necessário aguardar o fim do bloqueio antes de tentar novamente.
 
-## Verificar primeiro login
+## Sair
+
+```text
+POST /cgi-bin/entry.cgi/system/logout
+Cookie: token=<JWT_TOKEN>
+```
+
+Resposta:
+
+```json
+{
+  "code": 0,
+  "message": "success"
+}
+```
+
+`code=0` indica sucesso; qualquer outro valor indica falha. Após sair, o token atual não deve mais ser usado; faça login novamente para obter um novo.
+
+## Verificar o primeiro login
 
 ```text
 GET /cgi-bin/entry.cgi/system/check
@@ -125,7 +150,7 @@ Resposta:
 
 ## Alterar senha
 
-Alterar a senha requer obter primeiro uma chave pública RSA, depois criptografar as senhas antiga e nova antes de enviar.
+Para alterar a senha, é necessário primeiro obter uma chave pública RSA e, em seguida, criptografar as senhas antiga e nova antes de enviá-las.
 
 ### Obter chave pública
 
@@ -143,11 +168,11 @@ Resposta:
 
 | Campo | Descrição |
 |---|---|
-| `sPublicKey` | Chave pública RSA, usada para criptografia de senha durante a alteração de senha |
+| `sPublicKey` | Chave pública RSA, usada para criptografar senhas durante a alteração de senha |
 
 ### Criptografia de senha
 
-Calcule o hash SHA256 da senha como uma string hexadecimal, depois criptografe-o com a chave pública usando preenchimento RSA PKCS1v15 e, por fim, codifique o resultado em Base64.
+Calcule o hash SHA256 da senha como uma string hexadecimal, criptografe-o com a chave pública usando preenchimento RSA PKCS1v15 e, por fim, codifique o resultado em Base64.
 
 ### Enviar alteração
 
@@ -156,7 +181,7 @@ PUT /cgi-bin/entry.cgi/system/password
 Content-Type: application/json
 ```
 
-Corpo da requisição:
+Corpo da solicitação:
 
 ```json
 {
@@ -185,14 +210,48 @@ Códigos de erro:
 
 | Código | Descrição |
 |---:|---|
-| `10001` | Nova senha é muito fraca |
+| `10001` | A nova senha é muito fraca |
 | `10002` | Token expirado, faça login novamente |
 
-Após alterar a senha, o Token atual pode se tornar inválido. Faça login novamente para obter um novo Token.
+Após alterar a senha, o token atual pode se tornar inválido. Faça login novamente para obter um novo token.
 
-## Suporte técnico e discussão sobre o produto
+## Perguntas e respostas
 
-Obrigado por escolher nossos produtos! Estamos aqui para oferecer diversos tipos de suporte para garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+### O login retorna iStatus=-3, o que devo fazer?
+
+Tentativas repetidas de login malsucedidas acionaram um bloqueio por IP (5 tentativas malsucedidas). Aguarde `sWaittime` segundos e tente novamente com a senha correta.
+
+### Preciso sair explicitamente?
+
+Para clientes compartilhados ou temporários, chame `POST /system/logout` ao terminar para invalidar o token da sessão. O token também expira automaticamente após seu `Max-Age` (24 horas por padrão).
+
+### Como exportar logs para o suporte
+
+Se um problema de autenticação persistir, colete os logs do dispositivo e envie-os ao suporte técnico:
+
+1. Certifique-se de que o SSH esteja habilitado no dispositivo (nas configurações de conexão da interface web ou por meio de `POST /system/ssh` com `{"bRunning": true}`) e, em seguida, compacte os logs no dispositivo:
+
+```bash
+ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
+```
+
+2. Transfira o arquivo compactado para o seu computador:
+
+```bash
+scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
+```
+
+3. Registre a versão do firmware e o modelo do dispositivo:
+
+```bash
+curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
+```
+
+Envie o arquivo compactado de logs, uma descrição do problema (o que você fez / o que aconteceu / o que você esperava), o modelo do hardware e a versão do firmware para **techsupport@seeed.io**. Consulte [Coletar logs para o suporte](/pt-br/recamera_pro_collect_logs/) para conhecer outras maneiras de coletar logs.
+
+## Suporte técnico e discussão sobre produtos
+
+Obrigado por escolher nossos produtos! Estamos aqui para oferecer diversas formas de suporte e garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

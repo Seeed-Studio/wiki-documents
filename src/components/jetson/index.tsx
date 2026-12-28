@@ -414,7 +414,7 @@ export const translations = {
       subtitle: 'NVIDIA Jetson シリーズ',
       desc: 'NVIDIA® Jetson™ は、エネルギー効率に優れたモジュールを使用し、エッジで高性能な AI を実現します。Seeed は正規代理店およびエリートパートナーとして、15 年以上のハードウェア経験を活かし、エッジ AI ソリューションを提供します。',
       cta: 'デバイスを探索',
-      ctaShop: 'Jetson Main Page'
+      ctaShop: 'Jetson メインページ'
     },
     usage1: {
       title: 'JetPack フラッシュとハードウェア使用法',
@@ -559,7 +559,7 @@ export const translations = {
       subtitle: 'NVIDIA Jetson 系列',
       desc: 'NVIDIA® Jetson™ 通过搭载 NVIDIA CUDA-X™ 软件的高能效模块，在边缘提供高性能 AI。作为授权经销商和精英合作伙伴，Seeed 凭借 15 年以上的硬件经验，提供全面的边缘 AI 开发解决方案。',
       cta: '探索设备',
-      ctaShop: 'Jetson Main Page'
+      ctaShop: 'Jetson 主页'
     },
     usage1: {
       title: 'JetPack 刷机和硬件使用',
@@ -704,7 +704,7 @@ export const translations = {
       subtitle: 'Serie NVIDIA Jetson',
       desc: 'NVIDIA® Jetson™ ofrece inteligencia artificial de alto rendimiento en el borde mediante módulos energéticamente eficientes y el software NVIDIA CUDA-X™. Como distribuidor autorizado y socio Elite, Seeed proporciona una solución integral de desarrollo de IA en el borde con más de 15 años de experiencia en hardware.',
       cta: 'Explorar Dispositivos',
-      ctaShop: 'Jetson Main Page'
+      ctaShop: 'Página principal de Jetson'
     },
     usage1: {
       title: 'Flasheo JetPack y Uso de Hardware',
@@ -849,7 +849,7 @@ export const translations = {
       subtitle: 'Série NVIDIA Jetson',
       desc: 'O NVIDIA® Jetson™ oferece IA de alto desempenho na borda com módulos energeticamente eficientes que utilizam o software NVIDIA CUDA-X™. Como revendedor autorizado e parceiro Elite, a Seeed fornece uma solução abrangente de desenvolvimento de IA na borda, aproveitando mais de 15 anos de experiência em hardware.',
       cta: 'Explorar Dispositivos',
-      ctaShop: 'Jetson Main Page'
+      ctaShop: 'Página principal do Jetson'
     },
     usage1: {
       title: 'Gravação do JetPack e Uso do Hardware',

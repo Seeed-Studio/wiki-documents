@@ -5,10 +5,10 @@ keywords:
   - weekly wiki
 image: https://files.seeedstudio.com/wiki/IndexWiki/logo_image.jpg
 last_update:
-  date: 12/21/2026
+  date: 12/28/2026
   author: Frank
 createdAt: '2022-12-20'
-updatedAt: '2026-12-21'
+updatedAt: '2026-12-28'
 ---
 <div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/IndexWiki/logo.png" /></div>
 
@@ -18,129 +18,131 @@ This is Frank in Seeed Studio and welcome to the Seeed Studio weekly wiki! Each 
 
 ✨ For each week, when a collaborator contributes a project or fixes something important, we put the stars at the end of title of "Weekly Wiki" for more people be able to see their efforts👍.
 
-Today is December 21st, and a brand new week has begun! Check out what Seeed Studio did last week!
+Today is December 28th, and a brand new week has begun! Check out what Seeed Studio did last week!
 
 ## Latest Wiki Launched
 
-### [reBot-RS Ping-Pong](https://wiki.seeedstudio.com/rebot_arm_b601_rs_ping_pong/)
+### [Getting Started with XIAO Console for CAN](https://wiki.seeedstudio.com/xiao_console_for_can_getting_started/)
 
-<p style={{textAlign: 'center'}}><img src="https://raw.githubusercontent.com/Yakamoz-27/rebot-b601-pingpong/d52aa43e73bc6508ad958b45ccb4dba98395eecc/docs/images/banner.png" alt="reBot Arm B601-RS ping-pong project" width={800} height="auto" /></p>
-
-<div style={{ textAlign: "justify" }}>
-
-This guide presents a reBot Arm B601-RS ping-pong project with ball-balancing, bouncing, and lob-return demos. It walks through MuJoCo simulation, optional Isaac Lab training, camera setup, and running the demos on the real robot.
-
-</div>
-
-### [Multi-Camera Security with reCamera Pro and Frigate Link](https://wiki.seeedstudio.com/recamera_pro_frigate_link/)
-
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp" alt="reCamera Pro multi-camera security setup" width={800} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO_Console_for_CAN/img/XIAO-Console-for-CAN.webp" alt="XIAO Console for CAN" width={800} height="auto" /></p>
 
 <div style={{ textAlign: "justify" }}>
 
-This guide shows how to build a multi-camera security setup by combining reCamera Pro's on-device detection with Frigate NVR and the Frigate Link app. It covers RTSP setup, camera-linkage rules, custom-label search, and forensic export.
+Built around the XIAO ESP32-C5, this handheld CAN development platform provides two independently configurable CAN FD channels, a 2.8-inch touchscreen, and physical controls. The companion [Hardware Experiments](https://wiki.seeedstudio.com/xiao_console_for_can_hardware_experiments/) guide demonstrates PWM servo control, UART and I2C peripherals, DM4310 motor control over CAN, and a Wi-Fi web interface.
 
 </div>
 
-### SenseCAP MeshTracker X1: ESPHome, MeshCore and Meshtastic Guides
-
-<p style={{textAlign: 'center'}}><img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/0/100093876._._.png" alt="SenseCAP MeshTracker X1 LR2021 hardware diagram" width={800} height="auto" /></p>
-
-<div style={{ textAlign: "justify" }}>
-
-Five new guides expand development and field applications for the SenseCAP MeshTracker X1 across ESPHome, MeshCore, and Meshtastic. They cover LR2021 packet demonstrations, Morse-code audio messaging, and passive reception of ADS-B aircraft broadcasts.
-
-**New guides:**
-
-- [Develop with the LR2021 on MeshTracker X1 using ESPHome — MeshCore](https://wiki.seeedstudio.com/meshtracker_x1_lr2021_esphome_meshcore/)
-- [Develop with the LR2021 on MeshTracker X1 using ESPHome — Meshtastic](https://wiki.seeedstudio.com/meshtracker_x1_lr2021_esphome_meshtastic/)
-- [MorseCode Messaging with SenseCAP MeshTracker X1](https://wiki.seeedstudio.com/morsecode_transmission_x1/)
-- [ADS-B Aircraft Tracking with SenseCAP MeshTracker X1](https://wiki.seeedstudio.com/lr2021_x_adsb_x1/)
-- [Morse Code Playback with Meshtastic on SenseCAP MeshTracker X1](https://wiki.seeedstudio.com/meshtastic_morse_code_x1/).
-
-</div>
-
-### [Getting Started with 7.09" High-Resolution Color ePaper DIY Kit](https://wiki.seeedstudio.com/getting_started_with_7inch09_high_resolution_color_epaper_diy_kit/)
+### [ESP-IDF Cookbook: 7.09" High-Resolution Color ePaper DIY Kit](https://wiki.seeedstudio.com/7inch09_epaper_kit_with_esp_idf/)
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/1.webp" alt="7.09-inch High-Resolution Color ePaper DIY Kit" width={800} height="auto" /></p>
 
 <div style={{ textAlign: "justify" }}>
 
-This guide introduces the EE02 (XIAO ESP32-S3 Plus) driver board paired with a 7.09-inch Spectra™ 6 six-color ePaper panel at 1200 × 1600 resolution and 282 PPI. It covers the kit hardware and the SenseCraft Seeedash workflow for connecting, binding, and updating the display.
+This hardware-specific cookbook shows how to drive the GDEB0709E01 Spectra 6 panel from the EE02/XIAO ESP32-S3 Plus with native ESP-IDF. It covers the dual-controller SPI setup, PSRAM frame buffer, power and refresh sequence, and display/page-flip examples. The [EE02 Getting Started guide](https://wiki.seeedstudio.com/getting_started_with_ee02/) also now documents 7.09-inch panel support and V1.11 hardware resources.
 
 </div>
 
-### reCamera FAQs for the 2002 Series and Pro
+### [reBot-RS Inverse Kinematics with PolicyIK](https://wiki.seeedstudio.com/rebot_arm_b601_rs_policyik/)
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp" alt="Seeed Studio reCamera series" width={800} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/policyik/b601-rs-policyik-cover.png" alt="reBot Arm B601-RS PolicyIK simulation" width={800} height="auto" /></p>
 
 <div style={{ textAlign: "justify" }}>
 
-Two new FAQ pages collect common setup and support questions for the reCamera 2002 series and reCamera Pro. Topics include firmware, USB networking, Wi-Fi, static IP, SDK and model resources, lenses, RTSP, and support logs.
+New PolicyIK guides are available for both the B601-RS and B601-DM. They compare inverse-kinematics controllers in MuJoCo and cover collision-aware path planning, automatic calibration, pose and trajectory control, and PPO-based end-effector correction. See the [B601-DM PolicyIK guide](https://wiki.seeedstudio.com/rebot_arm_b601_dm_policyik/) and the related [reBot-DM Ping-Pong project](https://wiki.seeedstudio.com/rebot_arm_b601_dm_ping_pong/) for another simulation-to-hardware example.
 
-**New FAQ pages:** [reCamera 2002 Series FAQ](https://wiki.seeedstudio.com/recamera_basic_qa/) · [reCamera Pro FAQ](https://wiki.seeedstudio.com/recamera_pro_qa/).
+</div>
+
+### [Long-Range Firmware Update with GDFU](https://wiki.seeedstudio.com/gdfu_long_range_firmware_update/)
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reCamera/Applications/Meshtastic/t2.jpg" alt="XIAO ESP32S3 and Wio-SX1262 kit" width={500} height="auto" /></p>
+
+<div style={{ textAlign: "justify" }}>
+
+These guides show how to use a XIAO ESP32S3 and Wio-SX1262 kit as a proxy for long-range MeshCore firmware updates, and how to prepare a [SenseCAP Solar Node P1 Pro](https://wiki.seeedstudio.com/gdfu_firmware_update_p1/) for GDFU. GDFU is a community project from MeshCore Portugal, not an official or preinstalled Seeed Studio feature; the guides explain the bootloader prerequisites and update risks.
+
+</div>
+
+### [Edge AI Fire & Smoke Detection](https://wiki.seeedstudio.com/solutions/fire-smoke-detection/)
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/ReferenceDesign/landpage_asset/fire_smoke_detection/fire_smoke_detection_cover-01de30ce.webp" alt="Edge AI fire and smoke detection reference design" width={800} height="auto" /></p>
+
+<div style={{ textAlign: "justify" }}>
+
+Two new reference designs extend local video analytics to fire/smoke and Frigate-based firearm event detection. They connect existing RTSP cameras to edge platforms and expose alerts through MQTT; both pages clearly state that detections are assistive alerts only, not certified life-safety or security systems. See also [Gun Detection with Frigate NVR](https://wiki.seeedstudio.com/solutions/gun-detection-frigate/).
+
+</div>
+
+### [Mobile Robot Full-Stack Development in Practice](https://wiki.seeedstudio.com/jetson_mobile_robot_course_overview/)
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Mobile_Robot_Full_Stack_Course/images/assets/showcase/course/banner-en.png" alt="Mobile Robot Full-Stack Development in Practice" width={800} height="auto" /></p>
+
+<div style={{ textAlign: "justify" }}>
+
+The course has expanded with new SO-101 pick-and-place and mobile-manipulation lessons, plus a vision-guided reverse-parking capstone. The new chapters connect perception, depth-based grasp positioning, base-to-arm handoff, and supervised parking workflows: [9.1 Pick and Place with SO-101](https://wiki.seeedstudio.com/jetson_mobile_robot_so101_pick_and_place/), [10.1 Mobile Manipulation with SO-101](https://wiki.seeedstudio.com/jetson_mobile_robot_mobile_manipulation_so101/), and [10.2 Vision-Guided Reverse Parking](https://wiki.seeedstudio.com/jetson_mobile_robot_vision_guided_reverse_parking/).
+
+</div>
+
+### [reSpeaker Clip Developer Hub](https://wiki.seeedstudio.com/respeaker_clip_hub/)
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_Clip/clip_hub/home_thumbnail.webp" alt="reSpeaker Clip Developer Hub" width={600} height="auto" /></p>
+
+<div style={{ textAlign: "justify" }}>
+
+The new interactive hub organizes reSpeaker Clip development resources around SDK and firmware tutorials, community projects, and AI-agent workflows. Start with the [Tutorials](https://wiki.seeedstudio.com/respeaker_clip_hub/tutorials/), browse [Community Projects](https://wiki.seeedstudio.com/respeaker_clip_hub/projects/), or explore [Use AI Agents with reSpeaker Clip](https://wiki.seeedstudio.com/respeaker_clip_hub/agents/).
+
+</div>
+
+### [Home Assistant + Music Assistant with reSpeaker XVF3800 44mm (XIAO ESP32-S3 Plus)](https://wiki.seeedstudio.com/respeaker_44mm_ha_ma/)
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_pcb_xiao.png" alt="reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus" width={300} height="auto" /></p>
+
+<div style={{ textAlign: "justify" }}>
+
+This guide turns the reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus into a Home Assistant voice satellite and Music Assistant speaker using ESPHome. It covers the local "Okay Nabu" wake word and Assist voice control, plus synchronized multi-room playback through Sendspin.
 
 </div>
 
 ## Existing Wiki Updated
 
-### [reBot-RS Parameter Identification & Dynamics Control](https://wiki.seeedstudio.com/rebot_arm_b601_rs_parameter_identification/)
-
-<div style={{ textAlign: "justify" }}>
-
-The B601-RS and B601-DM guides have been aligned with the updated Parameter-Identification repository and extended with physically realizable URDF export. The update also clarifies workspace-safety requirements and refreshes the two-stage identification and real-robot verification workflow.
-
-**Related guide:** [reBot-DM Parameter Identification & Dynamics Control](https://wiki.seeedstudio.com/rebot_arm_b601_dm_parameter_identification/).
-
-</div>
-
-### [reBot-RS Wrist Camera Palm Following](https://wiki.seeedstudio.com/rebot_arm_b601_rs_camera_follow/)
-
-<div style={{ textAlign: "justify" }}>
-
-The guide now includes a comparison of five depth cameras and selection guidance for wrist-mounted palm tracking. It recommends Gemini 305 for typical 7–50 cm hand-to-camera distances and clarifies that Gemini 335Lg is included for comparison but is not currently selectable in the web interface.
-
-</div>
-
 ### [reBot Arm T701 HT Quick Start](https://wiki.seeedstudio.com/rebot_t701_ht_getting_started/)
 
 <div style={{ textAlign: "justify" }}>
 
-The Quick Start, Pinocchio, and VR teleoperation guides have been updated for the current SDK and communication-board requirements, with refreshed driver installation, offline environment checks, control examples, and clearer startup and shutdown safety guidance.
+The T701-HT Quick Start, Pinocchio, and VR guides have been aligned with SDK 2.0, adding clearer communication-board checks, control examples, and VR connection preflight guidance. The [ROS 2 SDK guide](https://wiki.seeedstudio.com/rebot_t701_ht_ros2/) now takes users from Ubuntu 22.04 and ROS 2 Humble setup through RViz2 simulation to hardware feedback, joint control, and gripper operation.
 
-**Related guides:** [reBot Arm T701 HT with Pinocchio](https://wiki.seeedstudio.com/rebot_t701_ht_pinocchio/) · [reBot Arm T701 HT VR Teleoperation](https://wiki.seeedstudio.com/rebot_t701_ht_vr/).
-
-</div>
-
-### [Getting Started with reTerminal D1001](https://wiki.seeedstudio.com/getting_started_with_reterminal_d1001/)
-
-<div style={{ textAlign: "justify" }}>
-
-The getting-started and product overview pages now document hardware revision V2.0, including the ESP32-P4NRW32X (chip revision v3.2) and a BQ27220 battery fuel gauge. They also distinguish the updated power-monitoring hardware from the otherwise unchanged display, wireless, and audio architecture.
+**Related guides:** [reBot Arm T701 HT with Pinocchio](https://wiki.seeedstudio.com/rebot_t701_ht_pinocchio/) · [reBot Arm T701 HT VR Teleoperation](https://wiki.seeedstudio.com/rebot_t701_ht_vr/) · [ROS 2 SDK](https://wiki.seeedstudio.com/rebot_t701_ht_ros2/).
 
 </div>
 
-### [reSpeaker Clip Getting Started](https://wiki.seeedstudio.com/respeaker_clip/)
+### [B601-DM with Pinocchio](https://wiki.seeedstudio.com/rebot_arm_b601_dm_pinocchio_meshcat/)
 
 <div style={{ textAlign: "justify" }}>
 
-The application SDK availability table now links to native iOS and Android SDKs and the Flutter SDK, alongside the existing Python integration path. This gives developers clearer entry points for building mobile applications around the reSpeaker Clip.
+The guide adds two new demos for hand-guided damping and Cartesian impedance control, extending the existing kinematics and visualization workflow with additional motion experiments and clearer startup and on/off checks.
 
 </div>
 
-### [Troubleshoot by Symptom](https://wiki.seeedstudio.com/recamera_pro_faqs/)
+### [Storage, Files and Capture](https://wiki.seeedstudio.com/recamera_pro_api_storage-files-capture/)
 
 <div style={{ textAlign: "justify" }}>
 
-The reCamera Pro symptom-based FAQ now includes a dedicated macOS USB connection section, covering the network-service setup needed when the camera cannot be reached through its USB address. The page also updates its issue index and troubleshooting video.
+The Web API reference has been synchronized with the latest specification, adding a new [Storage, Files and Capture](https://wiki.seeedstudio.com/recamera_pro_api_storage-files-capture/) page and expanding device/system, firmware update, serial-port, ADB, and network coverage. The [Python SDK Skill guide](https://wiki.seeedstudio.com/recamera_pro_python_sdk_skill/) now includes an in-page installer for supported coding agents, while the Pro-versus-2002 skill boundaries and native C++ SDK path have been clarified.
 
 </div>
 
-### [Get Started with Meshtastic](https://wiki.seeedstudio.com/get_started_with_meshtastic_solar_node/)
+### [Edge Security Alerting](https://wiki.seeedstudio.com/solutions/edge-security/)
 
 <div style={{ textAlign: "justify" }}>
 
-A new reference section explains how to read the Solar Node's `numPacketsTx` and `numTxRelay` counters and query Local Stats over USB with the Meshtastic Python CLI. It clarifies that the transmission total already includes relayed packets.
+The edge video analytics guides now include updated deployment and measurement notes. [Parking Entry/Exit Vehicle Counting](https://wiki.seeedstudio.com/solutions/edge-parking-counting/) was revised after a blind run, while the [Retail People-Flow Heatmap](https://wiki.seeedstudio.com/solutions/retail-heatmap-grafana/) adds measured performance and privacy-blur details. Edge Security Alerting now documents RK3576 and Uniview RTSP deployment considerations; full multi-stream validation on RK3576 remains in staging.
+
+</div>
+
+### [Get Started with MeshCore](https://wiki.seeedstudio.com/sensecap_meshtracker_x1_meshcore/)
+
+<div style={{ textAlign: "justify" }}>
+
+The MeshTracker X1, T1000-E, and Wio Tracker L1 Pro MeshCore guides now document the v1.18.0 startup issue associated with contact-list overflow when "Overwrite Oldest" is enabled, and describe the v1.19.0 recovery path. See the related guides for [SenseCAP T1000-E](https://wiki.seeedstudio.com/sensecap_t1000_e_meshcore/) and [Wio Tracker L1 Pro](https://wiki.seeedstudio.com/get_started_with_other_mesh_firmware/).
 
 </div>
 
@@ -305,5 +307,6 @@ By combining **Speech-to-Text (STT)**, **Text-to-Speech (TTS)**, and **Local Lar
 - [weekly wiki on 2026.11.30th](/Seeed_Elderly/weekly_wiki/2026/wiki261130)
 - [weekly wiki on 2026.12.07th](/Seeed_Elderly/weekly_wiki/2026/wiki261207)
 - [weekly wiki on 2026.12.14th](/Seeed_Elderly/weekly_wiki/2026/wiki261214)
+- [weekly wiki on 2026.12.21st](/Seeed_Elderly/weekly_wiki/2026/wiki261221)
 
 </details>

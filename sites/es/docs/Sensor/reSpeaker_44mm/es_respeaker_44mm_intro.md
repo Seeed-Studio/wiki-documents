@@ -95,9 +95,9 @@ El módulo ejecuta toda la canalización de voz del XVF3800: Cancelación de Eco
     </td>
     <td align="center" width="320" valign="top">
       <div style={{height: 300, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-        <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Sound Base" style={{maxWidth: 300, maxHeight: 300}} />
+        <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Speaker Expansion" style={{maxWidth: 300, maxHeight: 300}} />
       </div>
-      <p><strong>reSpeaker Sound Base</strong><br />
+      <p><strong>reSpeaker Speaker Expansion</strong><br />
       <code>SKU 100052499</code><br />
       Altavoz de 5 W 4 Ω, batería de 1200 mAh, carga por USB-C, interruptor de encendido</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -183,7 +183,7 @@ El XIAO ESP32-S3 Plus se puede soldar directamente en la parte posterior de la p
 
 {/* TODO(image): xiao_soldered.jpg — XIAO ESP32-S3 Plus soldered on the board */}
 
-### reSpeaker Sound Base (Expansión de altavoz)
+### reSpeaker Speaker Expansion (Expansión de altavoz)
 
 La expansión de altavoz convierte la matriz de micrófonos en un terminal de voz independiente. Combina un **altavoz de 5 W, 4 Ω**, una **batería recargable de 1200 mAh**, circuitería de carga y gestión de energía, un puerto de carga USB-C y un interruptor físico de encendido en una carcasa modular que se engancha o desliza en la parte inferior de la carcasa de la matriz.
 
@@ -192,9 +192,9 @@ La expansión de altavoz convierte la matriz de micrófonos en un terminal de vo
 - Un anillo LED de carga muestra el porcentaje de batería mientras se carga y permanece apagado cuando no hay batería conectada.
 - El interruptor solo controla la salida; la carga continúa con el interruptor apagado.
 
-{/* TODO(image): replace with a photo of the Sound Base attached to the array */}
+{/* TODO(image): replace with a photo of the Speaker Expansion attached to the array */}
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="Expansión de altavoz reSpeaker Sound Base" width={300} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="Expansión de altavoz reSpeaker Speaker Expansion" width={300} height="auto" /></p>
 
 ### Distribución de pines
 
