@@ -313,7 +313,7 @@ For the full list of response status codes, see [API Error Codes](/recamera_pro_
 
 ## Collect Logs for Support
 
-When [troubleshooting by symptom](#troubleshoot-by-symptom) does not resolve an issue, the next step is to collect logs and device information. Support will ask for:
+When [Troubleshoot by symptom](#troubleshoot-by-symptom) does not resolve an issue, the next step is to collect logs and device information. Support will ask for:
 
 1. **Firmware version and basic device info** — what the device is running.
 2. **System logs** — what the device was doing when the problem occurred.
