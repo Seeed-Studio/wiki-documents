@@ -6,10 +6,10 @@ slug: /getting_started_with_reterminal_d1001
 sku: 100058144
 sidebar_position: 2
 last_update:
-  date: 7/17/2026
-  author: Jackson.Li
+  date: 12/29/2026
+  author: Nemo
 createdAt: '2026-03-06'
-updatedAt: '2026-12-18'
+updatedAt: '2026-12-29'
 url: https://wiki.seeedstudio.com/getting_started_with_reterminal_d1001/
 ---
 
@@ -139,9 +139,20 @@ Firmware-side details such as fuel-gauge driver initialization, battery paramete
 
 ## Getting Started with ESP-IDF
 
-This section guides you through setting up the development environment and running the factory demo firmware to experience the powerful features of reTerminal D1001.
+This section guides you through setting up the development environment and running the factory demo firmware. The V1.0 and V2.0 hardware revisions are **not firmware-compatible** — they use different ESP-IDF versions, different firmware branches, and separate builds. Identify your hardware revision first (see [Identify Your Hardware Revision](#identify-your-hardware-revision-v10-vs-v20)), then follow the section for your revision.
 
-### Configure the ESP-IDF development environment
+<div class="table-center">
+
+| Hardware revision | ESP32-P4 chip revision | ESP-IDF version | Firmware branch | Prebuilt ESP32-P4 firmware |
+| :--- | :--- | :--- | :--- | :--- |
+| V1.0 | Earlier than v3.2 | v5.4.2+ | `main` | `firmware/reTerminal_D1001_esp32p4_factory_firmware_2025_12_17_01.bin` (image targets v0.1–v1.99) |
+| V2.0 | v3.2 | v6.1 | `feat/idf-v6.1` | Not usable (image targets v0.1–v1.99 only) — build from source |
+
+</div>
+
+### Install ESP-IDF Installation Manager and VS Code Extension
+
+This step is the same for V1.0 and V2.0. Choose the ESP-IDF version listed for your hardware revision in the table above.
 
 **Step 1. Install ESP-IDF**
 
@@ -149,22 +160,15 @@ Use Espressif's latest cross-platform installation tool, **ESP-IDF Installation 
 
 1.  **Download ESP-IDF**: Visit the [ESP-IDF Installation Manager Download Page](https://dl.espressif.cn/dl/eim/), select the **Offline Installer** tab, choose the **Windows** version, and click **Download** to get both the `.zst` and `.exe` files.
 
-    :::warning Check your hardware revision first
-    V1.0 and V2.0 require **different ESP-IDF versions and separate firmware builds**, and their firmware is not interchangeable. Identify your revision via the SN label or `esptool chip_id` before selecting an SDK.
-    :::
+    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/1.png" alt="ESP-IDF Installation Manager download page" style={{width:600, height:'auto'}}/></div>
+    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/2.png" alt="ESP-IDF Installation Manager offline installer download" style={{width:600, height:'auto'}}/></div>
 
-    - **V1.0**: ESP-IDF **v5.4.2+** (recommended for V1.0).
-    - **V2.0**: use a supported ESP-IDF version (**v5.5.3+** or **v6.0+**) with the matching **esptool**. Use separate, validated firmware builds for V1.0 and V2.0.
+2.  **Install from Archive**: Run the installer (`eim-gui-windows-x64.exe`), select **Install from Archive** (the offline package will be automatically detected), choose an installation path (default recommended; avoid Chinese characters or spaces), and click **Start Installation**.
 
-    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/1.png" style={{width:600, height:'auto'}}/></div>
-    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/2.png" style={{width:600, height:'auto'}}/></div>
-
-2.  **Install from Archive**: Run the installer (`eim-gui-windows-x64.exe`), select **Install from archive** (the offline package will be automatically detected), choose an installation path (default recommended; avoid Chinese characters or spaces), and click **Start Installation**.
-
-    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/3.png" style={{width:800, height:'auto'}}/></div>
-    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/4.png" style={{width:800, height:'auto'}}/></div>
+    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/3.png" alt="Select Install from Archive in the installer" style={{width:800, height:'auto'}}/></div>
+    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/4.png" alt="Choose the installation path and start installation" style={{width:800, height:'auto'}}/></div>
 3.  **Complete Installation**: Once finished, click **Install Driver** to complete the setup.
-    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/0_5.png" style={{width:800, height:'auto'}}/></div>
+    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/0_5.png" alt="Install the driver after ESP-IDF installation" style={{width:800, height:'auto'}}/></div>
 
 **Step 2. Install Visual Studio Code & ESP-IDF Extension**
 
@@ -172,12 +176,15 @@ Use Espressif's latest cross-platform installation tool, **ESP-IDF Installation 
     *   During installation, it is recommended to check **"Add 'Open with Code' action to Windows Explorer file context menu"** to quickly open project folders.
 2.  Open VS Code, click the **Extensions** icon in the sidebar (or use `Ctrl + Shift + X`) to open the Extensions view.
 3.  Type `ESP-IDF` in the search box, find the **ESP-IDF** extension, and click **Install**.
-    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/5.png" style={{width:600, height:'auto'}}/></div>
+    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/5.png" alt="Install the ESP-IDF extension in VS Code" style={{width:600, height:'auto'}}/></div>
 
-### Get the Firmware Repository
-Download the official reTerminal D1001 repository from GitHub.
+### V1.0 Hardware (ESP-IDF v5.4.2)
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/6.png" style={{width:800, height:'auto'}}/></div>
+#### V1.0: Get the Firmware Repository
+
+Download the official reTerminal D1001 repository from GitHub. V1.0 hardware uses ESP-IDF **v5.4.2+** and the **`main`** branch.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/6.png" alt="Download the reTerminal-D1001 repository" style={{width:800, height:'auto'}}/></div>
 
 <div align="center">
 <a href="https://github.com/Seeed-Studio/reTerminal-D1001" target="_blank">
@@ -185,30 +192,170 @@ Download the official reTerminal D1001 repository from GitHub.
 </a>
 </div>
 
-### Build and Flash Demo Firmware
-
-:::warning
-Confirm your hardware revision (V1.0 or V2.0) before building. Use the matching build configuration and ESP-IDF version for your revision — do not flash V1.0 firmware onto V2.0 hardware or vice versa.
+:::note
+The `main` branch also ships a prebuilt ESP32-P4 factory firmware binary, [firmware/reTerminal_D1001_esp32p4_factory_firmware_2025_12_17_01.bin](https://github.com/Seeed-Studio/reTerminal-D1001/blob/main/firmware/reTerminal_D1001_esp32p4_factory_firmware_2025_12_17_01.bin) (image header: ESP32-P4 chip revisions v0.1–v1.99; partition table at `0x8000`). The steps below build the firmware from source.
 :::
 
+#### V1.0: Build and Flash Demo Firmware
+
 1.  **Open Project**: Use VS Code to open the cloned `reTerminal-D1001` folder.
-    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/7.png" style={{width:600, height:'auto'}}/></div>
-    
+    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/7.png" alt="Open the reTerminal-D1001 folder in VS Code" style={{width:600, height:'auto'}}/></div>
+
     :::tip
     Please make sure to open the `examples/factory_firmware` directory within the project. Opening the root directory may cause compilation failures.
     :::
 
-    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/8.png" style={{width:800, height:'auto'}}/></div>
+    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/8.png" alt="Select the examples/factory_firmware folder" style={{width:800, height:'auto'}}/></div>
 2.  **Set Target Chip**:
     *   In the VS Code status bar at the bottom, select the target chip as `esp32p4`.
     *   Or run in the terminal: `idf.py set-target esp32p4`.
 3.  **Select Flashing Mode**:
     *   Select the correct flashing mode before flashing.
-    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/uart.jpg" style={{width:800, height:'auto'}}/></div>
+    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/uart.jpg" alt="ESP-IDF flashing mode selection in VS Code" style={{width:800, height:'auto'}}/></div>
 4.  **Build, Flash and Monitor**:
     *   Connect the device to your computer via USB Type-C.
     *   Click the **"Flash" (flame icon)** button in the VS Code status bar to build, flash, and start the monitor in one step.
-    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/9.jpg" style={{width:800, height:'auto'}}/></div>
+    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/9.jpg" alt="ESP-IDF Flash button in the VS Code status bar" style={{width:800, height:'auto'}}/></div>
+
+### V2.0 Hardware (ESP-IDF v6.1)
+
+:::warning
+Use ESP-IDF **v6.1** with the **`feat/idf-v6.1`** branch for V2.0 hardware (ESP32-P4 chip revision v3.2). Do not flash V1.0 firmware onto V2.0 hardware.
+:::
+
+#### V2.0: Get the Firmware Repository
+
+The [main branch](https://github.com/Seeed-Studio/reTerminal-D1001/tree/main) (README: ESP-IDF `v5.4.2`) does not include ESP32-P4 rev 3.x support. For V2.0 hardware, check out the **[feat/idf-v6.1 branch](https://github.com/Seeed-Studio/reTerminal-D1001/tree/feat/idf-v6.1)** (38 commits ahead of `main`; includes ESP32-P4 rev 3.x support and moves the partition table to `0x9000` for the larger rev 3.x bootloader) and build [examples/factory_firmware](https://github.com/Seeed-Studio/reTerminal-D1001/tree/feat/idf-v6.1/examples/factory_firmware) from source.
+
+:::note
+The prebuilt [firmware/reTerminal_D1001_esp32p4_factory_firmware_2025_12_17_01.bin](https://github.com/Seeed-Studio/reTerminal-D1001/blob/feat/idf-v6.1/firmware/reTerminal_D1001_esp32p4_factory_firmware_2025_12_17_01.bin) present in both branches is the same file, and its image header targets ESP32-P4 chip revisions **v0.1–v1.99** only (partition table at `0x8000`). It is **not usable on V2.0 (chip revision v3.2)** hardware.
+:::
+
+<div align="center">
+<a href="https://github.com/Seeed-Studio/reTerminal-D1001/tree/feat/idf-v6.1" target="_blank">
+<p style={{textAlign: 'center'}}><button type="button" className="download" style={{backgroundColor: '#00A418', borderRadius: '8px', border: 'none', color: '#fff', padding: '12px 24px', textAlign: 'center', textDecoration: 'none', display: 'inline-block', fontSize: '16px', margin: '4px 2px', cursor: 'pointer'}}>Click here to download</button></p>
+</a>
+</div>
+
+#### V2.0: Build and Flash Demo Firmware
+
+<Tabs>
+<TabItem value="gui" label="VS Code / ESP-IDF Extension" default>
+
+1.  **Open Project**: Use VS Code to open the cloned `reTerminal-D1001` folder (on the `feat/idf-v6.1` branch).
+    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/7.png" alt="Open the reTerminal-D1001 folder in VS Code" style={{width:600, height:'auto'}}/></div>
+
+    :::tip
+    Please make sure to open the `examples/factory_firmware` directory within the project. Opening the root directory may cause compilation failures.
+    :::
+
+    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/8.png" alt="Select the examples/factory_firmware folder" style={{width:800, height:'auto'}}/></div>
+2.  **Set Target Chip**:
+    *   In the VS Code status bar at the bottom, select the target chip as `esp32p4`.
+    *   Or run in the terminal: `idf.py set-target esp32p4`.
+3.  **Select Flashing Mode**:
+    *   Select the correct flashing mode before flashing.
+    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/uart.jpg" alt="ESP-IDF flashing mode selection in VS Code" style={{width:800, height:'auto'}}/></div>
+4.  **Build, Flash and Monitor**:
+    *   Connect the device to your computer via USB Type-C.
+    *   Click the **"Flash" (flame icon)** button in the VS Code status bar to build, flash, and start the monitor in one step.
+    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_d10xx/9.jpg" alt="ESP-IDF Flash button in the VS Code status bar" style={{width:800, height:'auto'}}/></div>
+
+</TabItem>
+<TabItem value="cli" label="CLI">
+
+**Step 1.** Install the ESP-IDF v6.1 toolchain for `esp32p4`, then export the environment in every new terminal:
+
+```powershell
+<IDF_PATH>\install.ps1 esp32p4
+<IDF_PATH>\export.ps1
+```
+
+:::tip
+If the toolchain download from GitHub is interrupted, download the `riscv32-esp-elf` archive from the Espressif mirror (`https://dl.espressif.cn`) instead.
+:::
+
+**Step 2.** Clone the `feat/idf-v6.1` branch and go to the factory firmware example:
+
+```powershell
+git clone -b feat/idf-v6.1 https://github.com/Seeed-Studio/reTerminal-D1001.git
+cd reTerminal-D1001\examples\factory_firmware
+```
+
+**Step 3.** Set the target and build:
+
+```powershell
+idf.py set-target esp32p4
+idf.py build
+```
+
+If the build fails with `ninja: fatal: CreateProcess: The parameter is incorrect. (is the command line too long?)`, reconfigure with response files and build again:
+
+```powershell
+idf.py -DCMAKE_NINJA_FORCE_RESPONSE_FILE=ON reconfigure
+idf.py build
+```
+
+If the build intermittently fails with `Unable to parse section info file` or `Expected 'In archive'`, run `idf.py build` again.
+
+**Step 4.** Confirm the connected board is detected and reports the expected chip revision:
+
+```powershell
+python -m esptool --port <PORT> flash-id
+```
+
+V2.0 hardware reports `ESP32-P4 (revision v3.2)`.
+
+**Step 5.** Flash the build output from the `build` folder:
+
+```powershell
+cd build
+python -m esptool --chip esp32p4 --port <PORT> -b 460800 --before default_reset --after hard_reset write-flash --flash-mode dio --flash-size 16MB --flash-freq 80m "@flash_args"
+```
+
+:::note
+On Windows PowerShell 5.1, keep the quotes around `@flash_args`; without them PowerShell treats it as a splat variable.
+:::
+
+The `flash_args` file in the `build` folder lists the images and offsets:
+
+<div class="table-center">
+
+| File | Flash offset | Description |
+| :--- | :--- | :--- |
+| `bootloader/bootloader.bin` | `0x2000` | Second-stage bootloader |
+| `partition_table/partition-table.bin` | `0x9000` | Partition table |
+| `esp_brookesia_demo.bin` | `0x10000` | Factory demo application |
+| `storage.bin` | `0x910000` | 4 MB SPIFFS storage partition |
+
+</div>
+
+- Over USB-Serial/JTAG, `--before default_reset` enters the download mode automatically; no BOOT button or power sequence is needed.
+- The command erases and rewrites only the four regions listed above. It does not erase the whole flash (no `--erase-all` is used) and does not update the ESP32-C6 co-processor firmware.
+- Flashing at 460800 baud takes about 1–2 minutes.
+
+**Step 6.** After the board resets, open a serial terminal at 115200 baud to see the boot log.
+
+</TabItem>
+</Tabs>
+
+#### V2.0: Expected Output
+
+```text title="Expected serial output"
+I (3703) ESP32_P4_EV: Install JD9365 LCD control panel
+I (3725) ESP32_P4_EV: LCD panel hw reset
+I (3860) jd9365_8: LCD ID: 93 65 04
+I (4410) ESP32_P4_EV: Display initialized
+I (5452) gsl3670: load fw success
+I (5563) main: Touch input poll and display refresh set to 10 ms
+I (5563) ESP32_P4_EV: Setting RGB led: r, 0%
+```
+
+The following boot warnings were observed on V2.0 hardware and do not affect startup:
+
+- `ledc: GPIO 14/22/36/23 is not usable, maybe conflict with others`
+- `jd9365_8: swap_xy is not supported` / `jd9365_8: mirror is not supported`
+- `gsl3670: startup_chip failed read 0xb0 = 5a,5a,5a,5a` (followed by `gsl3670: load fw success`)
 
 ### Experience Demo Features
 After the firmware is successfully flashed, the device will automatically restart. You can interact with the device as follows:
