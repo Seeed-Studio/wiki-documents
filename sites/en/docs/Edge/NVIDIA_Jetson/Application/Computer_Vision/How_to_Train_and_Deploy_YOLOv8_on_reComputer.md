@@ -23,7 +23,7 @@ In the face of increasingly complex and dynamic challenges, the application of a
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="reComputer J4012 edge AI computer shown in introduction to YOLOv8 workflow" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -114,7 +114,7 @@ to annotate the images.
 **Step 1.** Collect raw data:
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/raw_datas.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/raw_datas.png" alt="Raw dataset images for YOLOv8 object detection training on reComputer" />
 </div>
 
 **Step 2.** Install and run the annotation tool:
@@ -134,7 +134,7 @@ docker run -it -p 8080:8080 -v $(pwd)/label_studio_data:/label-studio/data heart
 [Label Studio Reference Documentation](https://labelstud.io/blog/quickly-create-datasets-for-training-yolo-object-detection-with-label-studio/#output-the-dataset-in-yolo-format)
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/labeling.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/labeling.png" alt="Labeling interface showing annotated bounding boxes for YOLOv8 dataset" />
 </div>
 
 After completing the annotation, you can export the dataset in YOLO format and organize the annotated data along with the downloaded data. The simplest approach is to copy all the images to the train/images folder of the public dataset and the generated annotation text files to the train/labels folder of the public dataset.
@@ -237,13 +237,13 @@ Then comes the lengthy waiting process. Considering the possibility of closing t
 terminal multiplexer. Thus, the interface I see during the process looks like this:
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/training.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/training.png" alt="YOLOv8 training progress on reComputer with loss and accuracy metrics" />
 </div>
 
 Tmux is optional; as long as the model is training normally. After the training program finishes, you can find the model weight files saved during the training process in the designated folder:
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/models.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/models.png" alt="Saved YOLOv8 model weights and training artifacts after model training" />
 </div>
 
 ## Validation
@@ -260,7 +260,7 @@ yolo detect predict \
 ```
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_cmd.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_cmd.png" alt="Terminal command running YOLOv8 inference on validation dataset" />
 </div>
 
 **Step 2.** Examine the inference results.
@@ -268,7 +268,7 @@ yolo detect predict \
 From the detection results, it can be observed that the trained model achieves the expected detection performance.
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference.jpeg" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference.jpeg" alt="YOLOv8 inference results with detected objects on validation images" />
 </div>
 
 ## Deployment
@@ -326,7 +326,7 @@ python3 inference.py
 ```
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_pt.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_pt.png" alt="Running YOLOv8 inference using a .pt model file before deployment" />
 </div>
 
 The result indicates that the inference speed of the model before quantization is 21.9 FPS
@@ -341,7 +341,7 @@ yolo export model=/home/nvidia/Everything_Happens_Locally/runs/detect/train2/wei
 After the program to complete(about 10-20 minutes), a `.engine` file will be generated in the same directory as the input model. This file is the quantized model.
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/model_engine.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/model_engine.png" alt="YOLOv8 model exported to TensorRT engine file for reComputer deployment" />
 </div>
 
 **Step 4.** Test the inference speed using the quantized model.
@@ -359,7 +359,7 @@ python3 inference.py
 ```
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_engine.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_engine.png" alt="YOLOv8 inference using TensorRT engine file on reComputer J4012" />
 </div>
 
 From the perspective of inference efficiency, the quantized model shows a significant improvement in inference speed.

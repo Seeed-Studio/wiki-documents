@@ -28,7 +28,7 @@ tags:
 In this wiki, we will show you how to flash Jetpack OS to the A203E Mini PC which supports NVIDIA Jetson Xavier NX module. We here will introduce you two ways to flash the system, and because the  A203E Mini PC is different from the official NVIDIA Jetson Carrier Board, the corresponding dirver should be installed as well.
 
 <div align="center">
-  <p className="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"><a href="https://www.seeedstudio.com/A203-Mini-PC-with-128GB-SSD-p-5494.html" target="_blank" rel="noopener"><img width={600} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/a/2/a203_mini_pc_-1.png" alt /></a></p>
+  <p className="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"><a href="https://www.seeedstudio.com/A203-Mini-PC-with-128GB-SSD-p-5494.html" target="_blank" rel="noopener"><img width={600} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/a/2/a203_mini_pc_-1.png" alt alt="A203E Mini PC unit with NVIDIA Jetson Xavier NX for JetPack OS flashing" /></a></p>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -63,7 +63,7 @@ Before we can move on to the installation steps, we need to make sure that the b
 
 TO put the A203E in Force Recovery Mode, please make sure A203E is powered off.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/A203E/a203E_interface.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/A203E/a203E_interface.png" alt="A203E Mini PC interface ports used for force recovery mode preparation" /></div>
 
 **Step 2.** Conenct the A203E and the host computer with the Micro-USB cable.
 
@@ -77,23 +77,23 @@ The ID depends on the modules on the carrier board and the information show as b
 
 - For Jetson Xavier NX: **0955:7e19 NVidia Corp**
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" alt="lsusb terminal output showing NVIDIA Jetson NX in recovery mode" /></div>
 
 ## Flashing JetPack OS via Command Line
 
 Here is the workflow of using Command Line scrpit to flash Jetpack OS:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" alt="Command-line output during JetPack OS flashing on A203E Mini PC" /></div>
 
 ### Step 1. Download the proper NVIDIA Linux Driver Package
 
 On the **Linux host PC**, we need to open a browser and go the <a href="https://developer.nvidia.com/embedded/jetson-linux-archive" target="_blank"><span>Jetson Linux Archive</span></a>. First we should check if the version of Jetson Linux is supported. In this case we are using the NVIDIA L4T 35.1.0(equivalent of Jetpack 5.0.2)
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/select_35_1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/select_35_1.png" alt="NVIDIA Linux driver package selection for JetPack OS download" /></div>
 
 Once you find the proper version, click to go to the downloaded page. Find and click the "L4T Driver Package (BSP)" and "Sample Root Filesystem" to download the driver files. The names of the files are like `Tegra_Linux_Sample-Root-Filesystem_Rxx.x.x_aarch64.tbz2` and `Jetson-210_Linux_Rxx.x.x_aarch64.tbz2`.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/download_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/download_files.png" alt="Download page listing NVIDIA Linux driver package files" /></div>
 
 As the example, we choose the NVIDIA L4T 35.1.0 version, The names of the files should be:
 
@@ -151,7 +151,7 @@ cd ~/Downlands/Jetpack_502/Linux_for_Tegra
 sudo ./flash.sh -r jetson-xavier-nx-devkit-emmc mmcblk0p1
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" alt="Terminal output flashing JetPack OS to the A203E board" /></div>
 
 ## Tech Support & Product Discussion
 

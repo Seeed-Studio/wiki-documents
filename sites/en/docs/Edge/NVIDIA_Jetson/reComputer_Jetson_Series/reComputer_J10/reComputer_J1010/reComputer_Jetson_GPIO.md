@@ -54,13 +54,13 @@ Here we have chosen the datasheet of [reComputer J4012](https://files.seeedstudi
 
 **Step 2:** Navigate to the section **40 Pin Expansion Header - J10**
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/1.png" alt="reComputer Jetson 40-pin GPIO header pinout diagram" /></div>
 
 **Step 3:** Find the name of the **Header Pin #** making sure it's default usage is **GPIO** under the **Default Usage / Description** column
 
 For example, check **Header Pin 15**. It's **Default Usage** is **GPIO**
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/2.jpg" alt="GPIO name mapping table for reComputer Jetson 40-pin header" /></div>
 
 **Step 4:** For the same pin, find the name under **Module Pin Name** column. In our example, it is **GPIO12**
 
@@ -81,7 +81,7 @@ cat /sys/kernel/debug/gpio
 
 **Step 2:** Find the **GPIO number** corresponding to the **Module Pin Name** that we got before
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/3.png" alt="Terminal commands to find GPIO names using Method 1" /></div>
 
 In this case, it is **gpio-268** corresponding to **GPIO12**
 
@@ -127,7 +127,7 @@ In this method, the dts file for GPIO is in not included inside the JetPack vers
 
 **Step 2:** Find the GPIO label (under Customer Usage column) corresponding to the Module Pin Name that we got before. For example, for **GPIO12**, it is **GPIO3_PN.01** and here we refer to **PN.01**
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/4.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/4.png" alt="GPIO chip name output for reComputer Jetson Method 2" /></div>
 
 **Step 3:** Enter the terminal of the Jetson device and execute this command
 
@@ -138,7 +138,7 @@ cat /sys/kernel/debug/gpio
 
 **Step 4:** Find the **GPIO number** corresponding to the **GPIO label** that we got before
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/5.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/5.png" alt="GPIO line list output for reComputer Jetson Method 2" /></div>
 
 In this case, it is **gpio-433** corresponding to **PN.01** which is also equal to **GPIO12**
 
@@ -183,7 +183,7 @@ Similar to method 2, we need to refer to another document (pinmux) and obtain th
 
 **Step 2:** Find the GPIO label (under Customer Usage column) corresponding to the Module Pin Name that we got before. For example, for **GPIO12**, it is **GPIO3_PN.01** and here we refer to **PN.01**
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/4.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-GPIO/4.png" alt="Jetpack 6 GPIO chip name output for reComputer Jetson" /></div>
 
 **Step 3:** Enter the terminal of the Jetson device and execute this command
 
@@ -197,8 +197,8 @@ gpioinfo
 **Step 4:** Find the **GPIO number** corresponding to the **GPIO label** that we got before
 
 <div align="center">
-  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpio/gpioinfo1.png" />
-  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpio/gpioinfo2.png" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpio/gpioinfo1.png" alt="gpioinfo output listing GPIO chips on Jetpack 6" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpio/gpioinfo2.png" alt="gpioinfo output showing GPIO line details on Jetpack 6" />
 </div>
 
 In this case, it is **gpiochip0 line85** corresponding to **PN.01** which is also equal to **GPIO12**

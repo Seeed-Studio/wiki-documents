@@ -17,7 +17,7 @@ url: https://wiki.seeedstudio.com/reComputer_A607_Flash_System/
 
 # Flash JetPack OS to A607 Carrier Board (NVIDIA Jetson Orin NX/Nano supported)
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/1.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/1.png" alt="A607 carrier board with Jetson Orin NX/Nano ready for JetPack OS flashing" /></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/A607-Carrier-Board-for-Jetson-Orin-NX-Nano-p-5634.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong></a>
@@ -37,11 +37,11 @@ Before we can move on to the installation steps, we need to make sure that the b
 
 **Step 1.** Connect a USB cable between the Type-C connector on the board and the Linux host PC
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/3.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/3.png" alt="A607 carrier board FC REC jumper cap for force recovery mode" /></div>
 
 **Step 2.** Press the RECOVERY button and while holding down that button, connect power adapter to the DC JACK on the board to power on the board
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/2.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/2.png" alt="A607 carrier board force recovery mode FC REC jumper location" /></div>
 
 **Step 3.** On the Linux host PC, open a Terminal window and enter the command `lsusb`. If the returned content has one of the following outputs according to the Jetson SoM you use, then the board is in force recovery mode.
 
@@ -52,7 +52,7 @@ Before we can move on to the installation steps, we need to make sure that the b
 
 The below image is for Orin NX 16GB
 
-<div align="center"><img width="{700}" src="https://files.seeedstudio.com/wiki/A607/4.png" /></div>
+<div align="center"><img width="{700}" src="https://files.seeedstudio.com/wiki/A607/4.png" alt="A607 carrier board force recovery mode FC REC jumper and USB-C connection" /></div>
 
 **Step 4.** Remove the jumper wire
 
@@ -148,11 +148,11 @@ Here we will use NVIDIA L4T **35.3.1** to install **Jetpack 5.1.1** on the A607 
 
 **Step 1:** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3531) the NVIDIA drivers on the host PC. The required drivers are shown below:
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Jetson Orin NX module mounted on A607 carrier board" /></div>
 
 **Step 2:** Move the downloaded peripheral drivers from before into the same folder with NVIDIA drivers. Now you will see three compressed files in the same folder.
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/A607/5.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/A607/5.png" alt="Jetson Orin NX A607 carrier board connectors and recovery pins" /></div>
 
 **Step 3:** Extract **Jetson_Linux_R35.3.1_aarch64.tbz2** and **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2** by navigating to the folder containing these files, apply the changes and install the necessary prerequisites
 
@@ -174,7 +174,7 @@ unzip A607-Orin-NX-JP5.1.1.zip
 
 Here it will ask whether to replace the files. Type **A** and press **ENTER** to replace the necessary files
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A607/7.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A607/7.jpg" alt="Jetson Orin NX A607 carrier board with USB-C and FC REC jumper" /></div>
 
 **Step 5:** Configure your username, password & hostname so that you do not need to enter the Ubuntu installation wizard after the device finishes booting
 
@@ -210,7 +210,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device sda1 \
 
 You will see the following output if the flashing process is successful
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="USB flash drive connected to A607 carrier board for JetPack flashing" /></div>
 
 ### Jetson Orin Nano
 
@@ -218,11 +218,11 @@ Here we will use NVIDIA L4T **35.3.1** to install **Jetpack 5.1.1** on the A607 
 
 **Step 1:** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3531) the NVIDIA drivers on the host PC. The required drivers are shown below:
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Jetson Orin Nano module mounted on A607 carrier board" /></div>
 
 **Step 2:** Move the downloaded peripheral drivers from before into the same folder with NVIDIA drivers. Now you will see three compressed files in the same folder.
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/A607/8.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/A607/8.png" alt="Jetson Orin Nano A607 carrier board connectors and recovery pins" /></div>
 
 **Step 3:** Extract **Jetson_Linux_R35.3.1_aarch64.tbz2** and **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2** by navigating to the folder containing these files, apply the changes and install the necessary prerequisites
 
@@ -247,7 +247,7 @@ unzip A607-Orin-Nano-4GB-JP5.1.1.zip
 
 Here it will ask whether to replace the files. Type **A** and press **ENTER** to replace the necessary files
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A607/10.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A607/10.jpg" alt="4GB Jetson Orin Nano A607 carrier board USB flash drive setup" /></div>
 
 **Step 5:** Configure your username, password & hostname so that you do not need to enter the Ubuntu installation wizard after the device finishes booting
 
@@ -283,7 +283,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device sda1 \
 
 You will see the following output if the flashing process is successful
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="USB flash drive inserted into A607 carrier board USB port" /></div>
 </TabItem>
 
 <TabItem value="JP6.0" label="JP6.0">
@@ -292,11 +292,11 @@ Here we will use NVIDIA L4T **36.3** to install **Jetpack 6.0** on the A607 Carr
 
 **Step 1:** [Download](https://developer.nvidia.com/embedded/jetson-linux-r363) the NVIDIA drivers on the host PC. The required drivers are shown below:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="USB flash drive connected to A607 carrier board during flashing" /></div>
 
 **Step 2:** Move the downloaded peripheral drivers from before into the same folder with NVIDIA drivers. Now you will see three compressed files in the same folder.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/compressed_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/compressed_files.png" alt="Compressed JetPack OS files copied to USB flash drive" /></div>
 
 **Step 3:** Extract **Jetson_Linux_R36.3.0_aarch64.tbz2** and **Tegra_Linux_Sample-Root-Filesystem_R36.3.0_aarch64.tbz2** by navigating to the folder containing these files, apply the changes and install the necessary prerequisites
 
@@ -318,7 +318,7 @@ sudo unzip A607-JP6.0.zip
 
 Here it will ask whether to replace the files. Type **A** and press **ENTER** to replace the necessary files:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/replace_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/replace_files.png" alt="Replacing JetPack OS files on USB flash drive" /></div>
 
 **Step 5:** Flash the system to either NVMe SSD:
 
@@ -329,7 +329,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 You will see the following output if the flashing process is successful:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="USB flash drive connected to A607 carrier board for recovery flashing" /></div>
 
 </TabItem>
 
@@ -339,17 +339,17 @@ Here we will use NVIDIA L4T **36.4** to install **Jetpack 6.1** on the A607 Carr
 
 **Step 1:** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3640) the NVIDIA drivers on the host PC. The required drivers are shown below:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="USB flash drive inserted into A607 carrier board for JetPack OS installation" /></div>
 
 **Step 2:** Move the downloaded peripheral drivers from before into the same folder with NVIDIA drivers. Now you will see three compressed files in the same folder.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/a607_jp6.1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/a607_jp6.1.png" alt="A607 JetPack 6.1 flashing files on USB flash drive" /></div>
 
 :::note
 You can use the following command to verify that the downloaded file is complete.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/verify_download_file.webp"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/verify_download_file.webp" alt="Verifying downloaded JetPack OS file on USB flash drive" />
 </div>
 :::
 
@@ -381,7 +381,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 You will see the following output if the flashing process is successful:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="USB flash drive connected to A607 carrier board for OS flashing" /></div>
 
 </TabItem>
 

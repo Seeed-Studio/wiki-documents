@@ -45,7 +45,7 @@ In this project the required devices are shown as below:
 
 Two Raspberry Pi and reComputer should be powered on and all of them should be under the **same internet**. In this project, we use two Raspberry pi to simulate security machine's work since the security inspection machines are used by multiple devices in most instances. Hence, both
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_23.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_23.png" alt="X-ray scanner hardware setup with Raspberry Pi, camera, and knife detection components" /></div>
 
 Just one Raspberry Pi could be also applied to this project. However, simultaneous knife detection on two devices demonstration could offer better dynamic batching capabilities of the Triton Inference Server. In the next instruction, we will introduce you how to set up the software on Raspberry Pi and reComputer J1010.
 
@@ -59,7 +59,7 @@ We here will show you how to set up required softwares on Raspberry Pi, includin
 
 **Step 1.**  Install the Raspbian Buster system and basic configuration from the [official website](https://www.raspberrypi.com/documentation/computers/getting-started.html#using-network-installation). In this project, we use RASPBERRY PI OS(64 bit) as our operated system.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_1.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_1.png" alt="Raspberry Pi OS installation on SD card for Security Xray Scan Knife Detection" /></div>
 
 **Step 2.** Configure the Raspberry Pi SSH port (optional).
 
@@ -67,7 +67,7 @@ Before deploying the environment, we can open the Raspberry Pi SSH port and call
 
 > Notice: make sure the PC and Raspberry Pi are under the same LAN.
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_7.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_7.png" alt="Raspberry Pi connected to monitor, keyboard, mouse, and camera during setup" /></div>
 
 **Step 3.** Configure the Python environment.
 
@@ -83,7 +83,7 @@ If the Python version is correct. We can now install Pytorch.
 
 >Notice: Before we install Pytorch, we have to check out Raspbian version.
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_10.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_10.png" alt="Raspberry Pi terminal commands for Security Xray Scan Knife Detection setup" /></div>
 
 Execute the command below to install Pytorch:
 
@@ -118,7 +118,7 @@ import torch as tr
 print(tr.__version__)
 ```
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_11.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_11.png" alt="Cleaning Raspberry Pi SD card and removing temporary setup files" /></div>
 
 >Notice: PyTorch wheels for Raspberry Pi 4 can be find in [https://github.com/Qengineering/PyTorch-Raspberry-Pi-64-OS](https://github.com/Qengineering/PyTorch-Raspberry-Pi-64-OS)
 
@@ -126,7 +126,7 @@ print(tr.__version__)
 
 We can execute `pip3 install tritonclient[all]` to download Tritonclient.
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_9.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_9.png" alt="Removing Raspberry Pi packages and cache after Security Xray Scan setup" /></div>
 
 **TorchVision**
 
@@ -141,13 +141,13 @@ sudo -H pip3 install torchvision-0.12.0a0+9b5a3fe-cp39-cp39-linux_aarch64.whl
 rm torchvision-0.12.0a0+9b5a3fe-cp39-cp39-linux_aarch64.whl
 ```
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_12.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_12.png" alt="Deleting old Security Xray Scan model files and logs during cleanup" /></div>
 
 **OpenCV**
 
 We can directly execute `pip3 install opencv-python` to install OpenCV:
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_13.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_13.png" alt="Final cleanup of Raspberry Pi workspace before reComputer deployment" /></div>
 
 ### Set up reComputer J1010
 
@@ -157,7 +157,7 @@ In this project, we will deploy Triton Inference Server to the reComputer J1010.
 
 **Step 2.** Create a new folder “opi/1” in “home/server/docs/examples/model_repository ”. and then download trained and converted [model.onnx](https://drive.google.com/file/d/1RcHK_gthCXHsJLeDOUQ6c3r0RlAUgRfV/view?usp=sharing) and put it into the “1” folder.
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_15.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_15.jpg" alt="reComputer J1010 power, network, and USB connections for Security Xray Scan" /></div>
 
 >If you need another general server, you can execute the following steps.
 
@@ -171,7 +171,7 @@ sh fetch_models.sh
 
 **Step 3.** Install the release of Triton for JetPack 4.6.1 and is provided in the attached tar file: [tritonserver2.21.0-jetpack5.0.tgz](https://github.com/triton-inference-server/server/releases/download/v2.19.0/tritonserver2.19.0-jetpack4.6.1.tgz).
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_16.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_16.png" alt="reComputer J1010 port layout with HDMI, USB, Ethernet, and camera" /></div>
 
 The tar file here contains the Triton server executable and shared libraries including the C++ and Python client libraries and examples. For more information about how to install and use Triton on JetPack you can refer to [here](https://github.com/triton-inference-server/server/blob/r22.04/docs/jetson.md).
 
@@ -184,7 +184,7 @@ cd ~/TritonServer/bin
 ./tritonserver --model-repository=/home/seeed/server/docs/examples/model_repository --backend-directory=/home/seeed/TritonServer/backends --strict-model-config=false --min-supported-compute-capability=5.3
 ```
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_17.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_17.png" alt="reComputer J1010 terminal setup for Security Xray Scan Knife Detection" /></div>
 
 Now, we have set up all the preparations.
 
@@ -209,21 +209,21 @@ git clone https://github.com/LemonCANDY42/OPIXray.git
 - `cd OPIXray/DOAM`
 - `mkdir weights`
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_19.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_19.png" alt="Security Xray Scan program interface detecting knife on conveyor" /></div>
 
 3. Create a new “Dataset” folder to store the [Xray images dataset](https://drive.google.com/file/d/12moaa-ylpVu0KmUCZj_XXeA5TxZuCQ3o/view?usp=sharing).
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_20.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_20.png" alt="Live camera feed showing knife detection bounding boxes in Security Xray Scan" /></div>
 
 **Step 2.** Running inference model.
 
 Execute `python OPIXray_grpc_image_client.py -u 192.168.8.230:8001 -m opi Dataset`
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_21.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_21.png" alt="Security Xray Scan alert screen when knife is detected" /></div>
 
 The result will be shown as the figure below:
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan22.jpg" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan22.jpg" alt="Security Xray Scan program log output during knife detection operation" /></div>
 
 ## Troubleshooting
 

@@ -27,7 +27,7 @@ url: https://wiki.seeedstudio.com/j501_mini_starai_viola_fruit_sorting/
 This wiki demonstrates how to use the **J501 Mini (Jetson AGX Orin)** with the **StarAI Viola robotic arm** to perform fruit sorting tasks using the **LeRobot framework**. The project showcases an end-to-end workflow from data collection to deployment, enabling the robot to intelligently grasp and organize fruits.
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/other/j501mini-startai-front.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/other/j501mini-startai-front.png" alt="Front view of reComputer J501 Mini with StarAI Viola arm" />
 </div>
 
 <div class="table-center">
@@ -38,8 +38,8 @@ This wiki demonstrates how to use the **J501 Mini (Jetson AGX Orin)** with the *
     </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
-      <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg" style={{width:300, height:'auto'}}/></div></td>
-      <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/viola.jpg" style={{width:300, height:'auto'}}/></div></td>
+      <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg" style={{width:300, height:'auto'}} alt="reComputer Mini J501 carrier board for Jetson AGX Orin" /></div></td>
+      <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/robotics/projects/lerobot/starai/viola.jpg" style={{width:300, height:'auto'}} alt="StarAI Viola robotic arm used in fruit sorting setup" /></div></td>
     </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
@@ -60,7 +60,7 @@ This wiki demonstrates how to use the **J501 Mini (Jetson AGX Orin)** with the *
 - 🚀 Deploying the trained model for autonomous fruit sorting
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/other/catch-fruit.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/other/catch-fruit.png" alt="Fruit being caught by StarAI Viola arm during sorting demo" />
 </div>
 
 <p></p>

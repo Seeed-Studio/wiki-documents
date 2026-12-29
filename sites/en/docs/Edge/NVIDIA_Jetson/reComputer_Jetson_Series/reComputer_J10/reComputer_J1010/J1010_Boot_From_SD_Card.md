@@ -34,17 +34,17 @@ Second , We need to make sure the sd card is in ext4 format, which can be seen v
 
 Click blue are and then click on green area to select "Format Partiton"
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_fix_1.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_fix_1.jpg" alt="Terminal output running disk fix command for SD card after flashing J101" /></div>
 
 
 Click on green area to select "Internal disk for use with Linux systems only (Ext4)"
 Fill the name want you wannt in "Volume Name" in the yellow area.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_fix_2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_fix_2.jpg" alt="Second terminal output verifying SD card disk fix after flashing J101" /></div>
 
 So we can find the format of the sd card has been changed to ext4.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_view_1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_view_1.png" alt="Disk view showing SD card partitions after flashing J101 system" /></div>
 
 
 And then , go to the script directory , execute the following command like this
@@ -70,7 +70,7 @@ We are supposed to change the configuration in "/boot/extlinux/extlinux.conf".
 
     **Before reboot Modify "/boot/extlinux/extlinux.conf" After reboot view "/media/seeed/\{xxx-xxx\}/boot/extlinux/extlinux.conf"**
 
-    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_3.png" /></div>
+    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_3.png" alt="BIOS configuration screen changing boot device to SD card" /></div>
 
     :::note
     Our configuration file after booting the system from the sd card is "/media/seeed/\{xxx-xxx\}/boot/extlinux/extlinux.conf" and the configuration file after booting the system from the onboard emmc is in "/boot/extlinux/extlinux.conf" . They are the same files from which the device reads the configuration and chooses where to boot the system after power-up, and the relative paths change when the system has finished booting.
@@ -82,18 +82,18 @@ We are supposed to change the configuration in "/boot/extlinux/extlinux.conf".
 
     **Before reboot Modify "/media/seeed/\{xxx-xxx\}/boot/extlinux/extlinux.conf" After reboot view "/boot/extlinux/extlinux.conf"**
 
-    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_4.png" /></div>
+    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_4.png" alt="Boot order submenu selecting SD card as primary boot device" /></div>
 
 
 Finally, we find it really works well.
 
 - Boot from emmc
 
-    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_emmc.png" /></div>
+    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_emmc.png" alt="lsblk output listing eMMC storage devices before boot change" /></div>
 
 - Boot from sd card
 
-    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_sd.png" /></div>
+    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_sd.png" alt="lsblk output listing SD card storage devices after boot change" /></div>
 
 
 ## Tech Support & Product Discussion

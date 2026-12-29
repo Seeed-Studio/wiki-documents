@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/reServer_Industrial_Getting_Started/
 
 # Getting Started with reServer Industrial
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reServer-Industrial/1.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reServer-Industrial/1.png" alt="reServer Industrial edge server front panel with ports and status LEDs" /></div>
 
 reServer Industrial series offers fanless, compact, AI-enabled NVR (Network Video Recorder) servers including NVIDIA Jetson™ Orin Nano/Orin NX modules, ranging from 20 TOPS to 100 TOPS AI performance. reServer Industrial is preinstalled with Jetpack 5.1.1, simplifies development, ideal for bulding VMS (Video Management System) together with powerful AI capabilities, which brings digital transformantion across industries of smart cities, security, industrial automation, smart factories.
 
@@ -237,11 +237,11 @@ Available customization options: logo branding, packaging, and firmware flashing
 
 ### Full System
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/2.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/2.jpg" alt="reServer Industrial full system in rugged enclosure with cooling fan and I/O panel" /></div>
 
 ### Carrier Board
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/3.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/3.jpg" alt="reServer Industrial carrier board port layout with HDMI, USB, GbE, M.2, and power" /></div>
 
 ## Flash JetPack
 
@@ -314,7 +314,7 @@ Please refer to the table below to prepare the host machine.
 
 Now you need to enter recovery mode on the reServer Industrial board in order to flash the device. Connect a USB Type-C cable between **DEVICE** port and your PC. Use a pin and insert into the **REC** hole to press the recovery button and while holding this, connect the included **2-Pin Terminal block power connector** to the power connector on the board (make sure to use the 2 screws to screw the terminal in place) and connect the included power adapter with a power cord to turn on the board
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reServer-Industrial/4.jpg"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reServer-Industrial/4.jpg" alt="reServer Industrial FCU force recovery button on carrier board" /></div>
 
 :::note
 Make sure you power on the device while holding the RECOVERY button or otherwise it will not enter recovery mode
@@ -677,17 +677,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Now it will start to flash the system image to the board. If the flashing is successful, you will see the below output
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Terminal screenshot showing cd into mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0" /></div>
 
 - **Step 2:** Connect the board to a display using the HDMI connector on the board and finish the initial configuration setup
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="Terminal output listing files inside mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0" /></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="Terminal window displaying flash command for mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0" /></div>
 
 After that, the board will reboot and will be ready to use!
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="Terminal progress bar flashing Jetson with mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0" /></div>
 
 ---
 
@@ -741,7 +741,7 @@ sudo ./tools/l4t_flash_prerequisites.sh
 
 - **Step 2:** Move the downloaded peripheral drivers into the same folder with **Linux_For_Tegra** directory
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/29.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/29.jpg" alt="Download page for reServer Industrial Jetson drivers and dependencies" /></div>
 
 - **Step 3:** Extract the downloaded driver .zip file. Here we additionally install the **unzip** package which is needed to decompress the .zip file
 
@@ -752,7 +752,7 @@ sudo unzip xxxx.zip # Replace xxxx with the driver file name
 
 Here it will ask whether to replace the files. Type A and press ENTER to replace the necessary files
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/30.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/30.png" alt="Terminal commands downloading and extracting driver packages for reServer Industrial" /></div>
 
 #### Flash to Jetson
 
@@ -765,17 +765,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 Now it will start to flash the system image to the board. If the flashing is successful, you will see the below output
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Flash terminal screenshot after cd into mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0" /></div>
 
 - **Step 2:** Connect the board to a display using the HDMI connector on the board and finish the initial configuration setup
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="Terminal listing files in mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0" /></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="Terminal running flash.sh command for mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0" /></div>
 
 After that, the board will reboot and you will see the following
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="Terminal flash progress output for mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0" /></div>
 
 - **Step 3:** Open a terminal window inside the device, execute the following, the device will reboot and ready to use!
 
@@ -819,5 +819,5 @@ sudo apt install nvidia-jetpack -y
 Please do not hesitate to submit issues into our [forum](https://forum.seeedstudio.com/).
 
 <div>
-  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" /></a></p>
+  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" alt="New reServer Industrial product tech support contact card with QR code" /></a></p>
 </div>

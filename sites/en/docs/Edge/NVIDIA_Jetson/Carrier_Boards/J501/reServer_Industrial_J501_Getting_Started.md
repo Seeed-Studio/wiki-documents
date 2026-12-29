@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/reserver_j501_getting_started/
 # Getting Started with reServer J501
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/reServer_J501.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/reServer_J501.png" alt="reServer J501 edge AI server product photo" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -133,7 +133,7 @@ The J501 carrier board is a powerful extension board that supports NVIDIA Jetson
 ## Hardware Overview
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/hardware_overview.jpeg"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/hardware_overview.jpeg" alt="reServer J501 hardware overview diagram with ports and connectors" />
 </div>
 
 ## Flash JetPack OS to J501 Carrier Board
@@ -322,7 +322,7 @@ Before we can move on to the installation steps, we need to make sure that the b
 **Step 1.** Press and hold the force recovery button without releasing it.
 
 <div align="center">
-  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/button.jpg" />
+  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/button.jpg" alt="Close-up of recovery button location for entering Force Recovery Mode" />
 </div>
 
 **Step 2.** Power up the carrier board by connecting the power cable.
@@ -339,7 +339,7 @@ Before we can move on to the installation steps, we need to make sure that the b
 The below image is for AGX Orin 32GB
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png" alt="Terminal output of lsusb listing NVIDIA recovery device during Force Recovery Mode" />
 </div>
 
 </details>
@@ -364,7 +364,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 You will see the following output if the flashing process is successful
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Step 4 screenshot showing cd mfi_recomputer-orin-j401 command in terminal" /></div>
 
 :::note
 The flash command may run for 2-10 minutes.
@@ -373,7 +373,7 @@ The flash command may run for 2-10 minutes.
 **Step 3:** Connect the J501 to a display using the HDMI connector on the board and finish the initial configuration setup:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="JetPack 6 configuration file after entering mfi_recomputer-orin-j401" />
 </div>
 
 :::info

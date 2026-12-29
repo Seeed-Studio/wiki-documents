@@ -25,7 +25,7 @@ DeepSeek is a cutting-edge AI model suite optimized for efficiency, accuracy, an
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/deepseek.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/deepseek.png" alt="DeepSeek logo for deploying models on reComputer Jetson" />
 </div>
 
 This wiki provides a step-by-step guide to deploying [DeepSeek](https://www.deepseek.com/) models on reComputer Jetson devices for efficient AI inference on the edge.
@@ -41,7 +41,7 @@ In this wiki, we will accomplish the following tasks using the [reComputer J4012
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" alt="reComputer J4012 Jetson AI module product view" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -71,7 +71,7 @@ curl -fsSL https://ollama.com/install.sh | sh
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/install_ollama.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/install_ollama.png" alt="Terminal commands installing Ollama inference engine" />
 </div>
 
 This script will automatically download and set up Ollama on your system, enabling seamless local inference for AI applications.
@@ -82,7 +82,7 @@ Ollama now supports various versions of the DeepSeek models, allowing us to depl
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/ollama_deepseek.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/ollama_deepseek.png" alt="Ollama terminal session pulling or running DeepSeek model" />
 </div>
 
 ```bash
@@ -93,7 +93,7 @@ Once the model has finished loading, you can enter your query in the terminal wi
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/load_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/load_model.png" alt="Terminal output loading DeepSeek model in Ollama" />
 </div>
 
 ## Effect Demonstration

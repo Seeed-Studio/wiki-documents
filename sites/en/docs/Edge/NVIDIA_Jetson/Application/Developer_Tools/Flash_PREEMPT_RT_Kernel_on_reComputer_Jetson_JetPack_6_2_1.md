@@ -49,7 +49,7 @@ cd ~/RT_ws
 
 Go to [NVIDIA Jetson Linux R36.4.4](https://developer.nvidia.com/embedded/jetson-linux-r3644), download the four files highlighted in the image below, and place them in the `~/RT_ws` workspace.
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/1.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/1.png" alt="Terminal commands creating workspace and downloading JetPack 6.2.1 system files" /></div>
 
 Download the source code ZIP package from [Seeed-Studio/Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra), or clone the repository:
 
@@ -59,7 +59,7 @@ git clone https://github.com/Seeed-Studio/Linux_for_Tegra.git
 
 Because this directory name may conflict with the official NVIDIA directory name, it is recommended to download the ZIP package and extract it according to the steps in this guide.
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/2.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/2.png" alt="Downloaded JetPack 6.2.1 BSP and kernel sources arranged in the workspace directory" /></div>
 
 Check that the following files exist under `~/RT_ws`:
 
@@ -72,7 +72,7 @@ ls -lh \
   Linux_for_Tegra-r36.4.4.zip
 ```
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/3.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/3.png" alt="Workspace listing showing downloaded system files and build scripts for reComputer Jetson" /></div>
 
 ## Install Host Dependencies
 
@@ -244,7 +244,7 @@ kernel/dtb/tegra234-j401-p3768-0000+p3767-0004-recomputer.dtb
 
 Set the `REC` switch on the device to `ON`, and connect the x86 host PC to the `Debug/Device` port next to it with a USB cable.
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/4.jpg"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/4.jpg" alt="lsusb output showing NVIDIA APX device while reComputer Jetson is in recovery mode" /></div>
 
 On the host PC, run:
 
@@ -406,7 +406,7 @@ T: 0 (  1290) P:99 I:1000 C:100000 Min: 5  Act:10 Avg: 7  Max: 18
 T: 1 (  1291) P:99 I:1000 C:100000 Min: 4  Act: 9 Avg: 7  Max: 20
 ```
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/5.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/5.png" alt="Terminal output confirming PREEMPT_RT kernel version and loaded DTB path" /></div>
 
 If the checks above pass, the PREEMPT_RT real-time kernel has been installed successfully.
 

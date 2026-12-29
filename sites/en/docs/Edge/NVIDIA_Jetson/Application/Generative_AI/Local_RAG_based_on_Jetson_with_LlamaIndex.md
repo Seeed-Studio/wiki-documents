@@ -37,7 +37,7 @@ And here we introduce you [RAG based on Jetson](https://github.com/Seeed-Project
 			<th>reComputer (based on Jetson with RAM >= 16GB)</th>
 		</tr>
     <tr>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" style={{width:800, height:'auto'}}/></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" style={{width:800, height:'auto'}} alt="reComputer J4012 hardware components overview with ports and connectors" /></div></td>
     </tr>
 		<tr>
 			<td><div class="get_one_now_container" style={{textAlign: 'center'}}>

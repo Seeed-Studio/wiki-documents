@@ -17,7 +17,7 @@ url: https://wiki.seeedstudio.com/Traffic-Management-DeepStream-SDK/
 
 # Intelligent Traffic Management System using DeepStream SDK
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" alt="Optimized intelligent traffic management demo showing detected vehicles and tracking overlays" /></div>
 
 ## Overview
 
@@ -29,7 +29,7 @@ For this AI vision application, we will use DeepStream SDK by NVIDIA and perform
 
 NVIDIA’s [DeepStream SDK](https://developer.nvidia.com/deepstream-sdk) delivers a complete streaming analytics toolkit for AI-based multi-sensor processing, video, audio and image understanding. DeepStream brings development flexibility by giving developers the option to develop in C/C++,Python, or use low-code graphical programming with Graph Composer. DeepStream ships with various hardware accelerated plugins and extensions.
 
-<div align="center"><img width={1000} src="https://developer.nvidia.com/sites/default/files/akamai/ds-workflow.png" /></div>
+<div align="center"><img width={1000} src="https://developer.nvidia.com/sites/default/files/akamai/ds-workflow.png" alt="DeepStream SDK workflow diagram showing ingest, decode, inference, tracking, and output stages" /></div>
 
 DeepStream is built for both developers and enterprises and offers extensive AI model support for popular object detection and segmentation models such as state of the art SSD, YOLO, FasterRCNN, and MaskRCNN. You can also integrate custom functions and libraries in DeepStream.
 
@@ -177,7 +177,7 @@ sudo deepstream-app -c deepstream_app_source1_dashcamnet_vehiclemakenet_vehiclet
 
 Now you can visualize the demo on the connected HDMI display as follows
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" alt="Optimized traffic management demo output after configuration changes" /></div>
 
 If you want to try other demos available under **/opt/nvidia/deepstream/deepstream/samples/configs/tao_pretrained_models/**, you can simply run them as follows
 

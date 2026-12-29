@@ -25,7 +25,7 @@ This guide builds a Seeed Yocto image for **reComputer Super J401 with a Jetson 
 The example uses `seeed-image-jetson-development`. This image provides a target-side development environment with CUDA Toolkit and `nvcc`, CUDA/cuDNN/TensorRT/VPI/OpenCV development files, build and debug tools, NVIDIA samples, and test packages.
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png" alt="reComputer Super Yocto build and flash overview" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -129,7 +129,7 @@ Module SKU: 0000
 ```
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/current.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/current.png" alt="Terminal output showing current build directory location" />
 </div>
 
 :::warning
@@ -152,7 +152,7 @@ The first build downloads and compiles a large number of components and can take
 When all four stages complete successfully, the terminal output is similar to the following:
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/build-full-complete.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/build-full-complete.png" alt="Terminal output of full Yocto build completion for reComputer Super" />
 </div>
 
 After a successful build, the deploy directory is:
@@ -172,7 +172,7 @@ seeed-image-jetson-development-recomputer-orin-super-j401.rootfs.tegraflash-tar.
 ```
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/filename.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/filename.png" alt="Generated Yocto image filename shown in build output" />
 </div>
 
 The `.tegraflash-tar.zst` file is the self-contained archive used for flashing.
@@ -257,7 +257,7 @@ After the flash command finishes successfully:
 The Yocto desktop should boot from the flashed NVMe drive:
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/yocto-bootup.jpg" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/yocto-bootup.jpg" alt="reComputer Super booting a Yocto image on first boot" />
 </div>
 
 The development image permits local login as `root` with an empty initial password. Set a password immediately:

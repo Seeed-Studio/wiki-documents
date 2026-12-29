@@ -34,17 +34,17 @@ This wiki introduces the various hardware and interfaces of reComputer Rugged J4
 ## Hardware Overview
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw1.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw1.png" alt="reComputer Rugged J401 hardware overview view 1" />
   <p>Side View 1</p>
 </div>
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw2.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw2.png" alt="reComputer Rugged J401 hardware overview view 2" />
   <p>Side View 2</p>
 </div>
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw3.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw3.png" alt="reComputer Rugged J401 hardware overview view 3" />
   <p>Bottom View</p>
 </div>
 
@@ -338,7 +338,7 @@ done
 
 ### Hardware Connection
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged/poe_connect.png" alt="" />
+  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged/poe_connect.png" alt="reComputer Rugged J401 PoE cable connection setup" />
 </div>
 
 ### Enabling the PoE Output
@@ -489,7 +489,7 @@ timeout 20 gst-launch-1.0 -v rtspsrc location="rtsp://<user>:<password>@192.168.
 ```
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged/rugged_poe.png" alt="" />
+  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged/rugged_poe.png" alt="reComputer Rugged J401 PoE rugged connector for X11/Xv path" />
 </div>
 
 For an H.264 camera use `rtph264depay ! h264parse` instead of `rtph265depay ! h265parse`; the rest of the pipeline is unchanged.

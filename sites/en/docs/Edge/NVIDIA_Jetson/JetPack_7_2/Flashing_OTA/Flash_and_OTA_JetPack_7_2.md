@@ -87,7 +87,7 @@ See [DevelopTool Installation](/jetson_developtool_installation/) for the comple
 Open **Flash Center** in Seeed Jetson DevelopTool.
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}} alt="Flash Center UI screen after opening the application" />
 </div>
 
 ### Step 3: Select the Exact Device and JetPack 7.2 Image
@@ -95,7 +95,7 @@ Open **Flash Center** in Seeed Jetson DevelopTool.
 Select the exact Seeed product or carrier-board configuration, then select **L4T 39.2 / JetPack 7.2** when it is available for that target.
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}} alt="Flash Center screen for selecting device and JetPack 7.2 image" />
 </div>
 
 :::caution
@@ -113,7 +113,7 @@ If L4T 39.2 is not offered for the selected product, stop and check:
 Click **Download / Extract BSP**. DevelopTool downloads the firmware package, supports resumed downloads, verifies the checksum when provided, and extracts the BSP.
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}} alt="Flash Center screen showing BSP download, verification, and extraction" />
 </div>
 
 Do not continue if download verification or extraction fails. Delete an incomplete package only after confirming that DevelopTool cannot resume it.

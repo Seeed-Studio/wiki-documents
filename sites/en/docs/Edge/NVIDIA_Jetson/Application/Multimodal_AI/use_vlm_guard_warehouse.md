@@ -26,7 +26,7 @@ This wiki describes deploying a VLM (Visual Learning Model) on the [reComputer I
 
 <div align="center">
     <img width={800}
-     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110191.jpg" />
+     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110191.jpg" alt="Prerequisites for deploying Llava warehouse guard" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>

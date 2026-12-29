@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/recomputer_j401b_interfaces_usage/
 ## Introduction
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401B/j401b_interfaces.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401B/j401b_interfaces.png" alt="J401B interfaces overview showing ports and connectors on the carrier board" />
 </div>
 
 This wiki introduces the various different hardware and interfaces on the reComputer J401B and how to use them to expand your project ideas.
@@ -66,7 +66,7 @@ The main function of 260 pin SODIMM is to connect your carrier board with **[NVI
 
 ### Connection Overview
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Jetson-connect-J401.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Jetson-connect-J401.gif" alt="Jetson module connected to J401 carrier board in connection overview" /></div>
 
 :::note
 If the connection is correct, when you connect your power adapter, you will see the power indicator light up.
@@ -88,7 +88,7 @@ M.2 Key M is a specification for the physical and electrical layout of an M.2 co
 
 If you want to remove the included SSD and install a new one, you can follow the steps below.
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-Install-new-ssd.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-Install-new-ssd.gif" alt="Installing a new SSD into the J401 carrier board slot" /></div>
 
 ### Usage
 
@@ -113,13 +113,13 @@ M.2 Key E is a specification for the physical and electrical layout of an M.2 co
 
 ### Connection Overview
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-wifi-model.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-wifi-model.gif" alt="Connecting a Wi-Fi module to the J401 board" /></div>
 
 ### Usage
 
 After installing wifi/bluetooth module, you can see the wifi/bluetooth icon in the top right corner.
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif" alt="J401 Wi-Fi and Bluetooth testing usage setup" /></div>
 
 #### Wi-Fi test
 
@@ -127,7 +127,7 @@ After installing wifi/bluetooth module, you can see the wifi/bluetooth icon in t
 ifconfig
 ```
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-test.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-test.png" alt="J401 Wi-Fi test with wireless connection results" /></div>
 
 #### Bluetooth test
 
@@ -140,7 +140,7 @@ connect xx:xx:xx:xx #connect target bluetooth
 paired-devices #show all paired devices
 ```
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png" alt="J401 Bluetooth test with pairing and device scan results" /></div>
 
 ## CSI Cameras
 
@@ -172,7 +172,7 @@ CSI stands for Camera Serial Interface. It is a specification that describes a s
 
 Here the 2 CSI camera connectors are marked as **CAM0 and CAM1**. You can either connect one camera to any connector out of the 2 or connect 2 cameras to both the connectors at the same time.
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera-connect-J401.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera-connect-J401.gif" alt="Camera connected to J401 carrier board via CSI interface" /></div>
 
 ### Usage
 
@@ -182,7 +182,7 @@ Open your terminal(Ctrl+Alt+T) and input command like below:
 sudo /opt/nvidia/jetson-io/jetson-io.py
 ```
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-cameral.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-cameral.gif" alt="J401 camera usage example with live video capture" /></div>
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -238,7 +238,7 @@ RTC stands for Real-Time Clock. It is a clock that keeps track of the current ti
 
 Connect a **3V CR1220 coin cell battery** to the RTC socket on the board as shown below. Make sure the **positive (+)** end of the battery is facing upwards.
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell-back.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell-back.gif" alt="Connecting a coin cell battery to the J401 board backside" /></div>
 
 </TabItem>
 
@@ -246,7 +246,7 @@ Connect a **3V CR1220 coin cell battery** to the RTC socket on the board as show
 
 Connect a **3V CR2302 coin cell battery with JST connector** to the 2-pin 1.25mm JST socket on the board as shown below:
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell.gif" alt="Connecting a coin cell battery to the J401 RTC header" /></div>
 
 </TabItem>
 </Tabs>
@@ -259,7 +259,7 @@ Connect a **3V CR2302 coin cell battery with JST connector** to the 2-pin 1.25mm
 
 - **Step 3:** On the Ubuntu Desktop, click the drop-down menu at the top right corner, navigate to `Settings > Date & Time`, connect to a network via an Ethernet cable and select **Automatic Date & Time** to obtain the date/ time automatically.
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png" alt="J401 usage example labeled step 13" /></div>
 
 :::note
 If you have not connected to internet via Ethernet, you can manually set the date/time here.
@@ -273,7 +273,7 @@ sudo hwclock
 
 You will see the output something like below which is not the correct date/time.
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-RTC.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-RTC.png" alt="J401 RTC battery and real-time clock usage setup" /></div>
 
 - **Step 5:** Change the hardware clock time to the current system clock time by entering the below command.
 
@@ -851,13 +851,13 @@ Connect the J401 with TTL with UART as below:
 </table>
 </div>
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-UART-connect.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-UART-connect.gif" alt="J401 UART connection using serial pins and adapter" /></div>
 
 #### Usage
 
 - **Step 1:** Install [PuTTy](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) on your windows laptop, and set PuTTy as below:
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-windows-uart-set.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-windows-uart-set.png" alt="Windows UART serial settings for J401 usage" /></div>
 
 - **Step 2:** Install PuTTy on Jetson, open your terminal(ALT+Ctrl+T) and type the following command.
 
@@ -873,7 +873,7 @@ Make sure your baudrate have be set 115200.
 
 The result is as below:
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-uart-result.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-uart-result.gif" alt="J401 UART test result showing serial terminal output" /></div>
 
 ### I2C
 
@@ -969,7 +969,7 @@ Connect the J401 to [Grove-3-Axis Digital Accelerometer](https://www.seeedstudio
 </table>
 </div>
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-connect.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-connect.gif" alt="J401 I2C connection with SDA and SCL wiring" /></div>
 
 #### Test
 
@@ -985,7 +985,7 @@ Your channel may be different from mine in the commmand: ```i2cdetect -y -r x```
 
 You will see the result as below, before connecting to the I2C, no I2C device was detected on channel 7, but afterwards an I2C device with the address 0x19 was detected.:
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-test.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-test.png" alt="J401 I2C test with device scan output" /></div>
 
 :::info
 If you want to use general IO pins for logic control, please refer to [this wiki](/reComputer_Jetson_GPIO).

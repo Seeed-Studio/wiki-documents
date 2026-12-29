@@ -30,7 +30,7 @@ This guide combines the JetPack 7.2 material already available in this collectio
 - the [TensorRT Edge-LLM guide](/deploy_tensorrt_edge_llm_on_jetpack7.2/) for FP16, INT8, and INT4 inference on JetPack 7.2.
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/nv_skills/memory-opt.PNG" style={{width:900, height:'auto'}} />
+  <img src="https://files.seeedstudio.com/wiki/nv_skills/memory-opt.PNG" style={{width:900, height:'auto'}} alt="JetPack 7.2 memory optimization workflow overview" />
 </div>
 
 :::warning
@@ -102,7 +102,7 @@ that consume memory before the inference application starts.
 ```
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/nv_skills/jetson-diagnostic.PNG" style={{width:900, height:'auto'}} />
+  <img src="https://files.seeedstudio.com/wiki/nv_skills/jetson-diagnostic.PNG" style={{width:900, height:'auto'}} alt="Jetson diagnostic tool output for device health checks" />
 </div>
 
 ### Audit Memory Pressure
@@ -116,7 +116,7 @@ desktop services, and reserved platform memory where possible.
 ```
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/nv_skills/memory-opt.PNG" style={{width:900, height:'auto'}} />
+  <img src="https://files.seeedstudio.com/wiki/nv_skills/memory-opt.PNG" style={{width:900, height:'auto'}} alt="Memory pressure audit metrics during JetPack 7.2 optimization" />
 </div>
 
 The audit should produce evidence before recommending a change. Do not disable a service only because it appears near the top of a process list.
@@ -133,7 +133,7 @@ sudo reboot
 ```
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/nv_skills/headless-mode.PNG" style={{width:900, height:'auto'}} />
+  <img src="https://files.seeedstudio.com/wiki/nv_skills/headless-mode.PNG" style={{width:900, height:'auto'}} alt="Headless mode deployment steps for Jetson appliance" />
 </div>
 
 Confirm SSH access before rebooting. This service-level change is separate from reclaiming display firmware carveouts in the BSP.

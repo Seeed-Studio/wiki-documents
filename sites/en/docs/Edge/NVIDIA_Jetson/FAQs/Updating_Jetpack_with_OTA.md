@@ -45,7 +45,7 @@ Where `<root_dir>` is the root directory of the project.
 :::
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/bsp_jp5.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/bsp_jp5.png" alt="Terminal commands preparing JetPack 5.1.3 BSP for OTA update" />
 </div>
 
 ### 1.2 Build System Image of JP5.1.3
@@ -115,7 +115,7 @@ Please replace the corresponding variables based on the specific Jetson module y
 Upon successful compilation, a system image package will be generated in the `Linux_for_Tegra` directory.
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/build_jp5.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/build_jp5.png" alt="System image build log for JetPack 5.1.3" />
 </div>
 
 ### 1.3 Flash the JP5.1.3 to Device (Optional)
@@ -143,7 +143,7 @@ wget https://developer.nvidia.com/downloads/embedded/l4t/r36_release_v3.0/releas
 ```
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/bsp_jp6.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/bsp_jp6.png" alt="Terminal commands preparing JetPack 6 BSP for OTA update" />
 </div>
 
 ### 2.2 Build System Image of JP6
@@ -159,7 +159,7 @@ sudo BOARDID=<BOARDID> BOARDSKU=<BOARDSKU> FAB=<FAB> BOARDREV=<BOARDREV> CHIP_SK
 ```
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/build_jp6.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/build_jp6.png" alt="System image build log for JetPack 6" />
 </div>
 
 ### 2.3 Generate OTA Payload Package

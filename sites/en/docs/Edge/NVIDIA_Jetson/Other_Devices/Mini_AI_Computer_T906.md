@@ -351,21 +351,21 @@ Covered by super strong and lightweight aluminum alloy, it is designed as IP55 f
 
 ## Dimensions
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/dimensions.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/dimensions.png" alt="T906 Mini PC dimensions diagram with length, width, and height measurements" /></div>
 
 ## Hardware Description
 
 ### Serial Port
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/serial.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/serial.png" alt="T906 Mini PC serial port location and connector on the board" /></div>
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/serial_pin.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/serial_pin.png" alt="T906 serial port pinout diagram showing TX, RX, GND, and voltage pins" /></div>
 
 ### Multifunctional Interface
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/multifunc.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/multifunc.png" alt="T906 Mini PC multifunctional interface connector and port layout" /></div>
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/multifunc_pin.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/multifunc_pin.png" alt="T906 multifunctional interface pinout with GPIO, UART, I2C, and SPI signals" /></div>
 
 ## Flash Operating System
 
@@ -417,7 +417,7 @@ sudo . /flash.sh jetson-agx-orin-devkit mmcblk0p1
 
 You should see similar message at `Terminal` ouput.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/flash_success.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/flash_success.png" alt="T906 OS flashing success screen in flashing tool after writing image" /></div>
 
 ## Peripherals
 
@@ -428,19 +428,19 @@ You should see similar message at `Terminal` ouput.
 
 - **Step 1.** After Boot into the system, please n the network icon shown by the arrow, the network settings will appear.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/settings.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/settings.png" alt="T906 desktop settings window opened to Wi-Fi connection panel" /></div>
 
 - **Step 2.** Under Wi-Fi section please select and click `Select Network`.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/wifi.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/wifi.png" alt="T906 Wi-Fi network list showing available wireless access points" /></div>
 
 - **Step 3.** Select your Wi-Fi network at the prompt window and click `connect`.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/wifi_select.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/wifi_select.png" alt="T906 Wi-Fi network selection with target SSID highlighted" /></div>
 
 - **Step 4.** Please Enter the Wi-Fi Password at the `Authentication required` window.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/wifi_pass.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/wifi_pass.png" alt="T906 Wi-Fi password dialog prompting for network security key" /></div>
 
 ### 4G Dial-up Networking
 
@@ -625,11 +625,11 @@ sudo cat /sys/kernel/debug/gpio| grep '326'
 
 - **Step 1.** please Mount the GPS module and attach the GPS antenna to the GPS port.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_antenna.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_antenna.png" alt="T906 GPS antenna connector and attached antenna on the Mini PC" /></div>
 
 - **Step 2.** After bootup the system, you can find the twork folderat the home location, double click into it and right click mouse button and select `Open in Terminal`.
   
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_folder.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_folder.png" alt="T906 file manager showing GPS demo or script folder contents" /></div>
 
 - **Step 3.** At the `Terminal` window, please Enter following command:
 
@@ -639,15 +639,15 @@ sudo ./bd.gps_serialport
 
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_script.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_script.png" alt="T906 terminal running GPS test script or command" /></div>
 
 the correct result should be as similar:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_info.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_info.png" alt="T906 terminal output displaying GPS location, time, or satellite info" /></div>
 
 if you see following output it means that the location is not successful, which might be the signal is weak to lock the location, please go to an open area to expose the unit to gain more signals to get posititon locked.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_error.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_error.png" alt="T906 terminal GPS script error message indicating missing device or permission" /></div>
 
 ## Using NVMe SSD as a System Rootfs Drive
 
@@ -662,27 +662,27 @@ if you see following output it means that the location is not successful, which 
 
   Use the shortcut `Ctrl+F` or click the Ubuntu icon in the upper left corner to search for  **Disks** and open the Disks tool that comes with Ubuntu 18.04.
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/1.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/1.png" alt="T906 NVMe rootfs setup step showing disk partition or mount status" /></div>
 
   Select your SSD on the left side and then select **Format Disk** in the upper right corner under the menu bar.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd1.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd1.jpg" alt="T906 NVMe SSD rootfs preparation showing device listing or partitioning" /></div>
 
   Format your SSD to GPT format. A pop-up window will appear asking you to confirm and enter your user password.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd3.png" alt="T906 NVMe SSD rootfs step showing filesystem formatting or copy progress" /></div>
 
   Then, we click on the middle **+** to add a disk character.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd6.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd6.png" alt="T906 NVMe SSD rootfs step showing fstab or boot configuration edit" /></div>
 
   Click on "Next".
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd7.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd7.png" alt="T906 NVMe SSD rootfs step showing reboot or boot verification output" /></div>
 
   Please give your SSD a name and select **Ext4** in the type and click "Create". At this point we have completed the SSD prep according to the expansion requirements.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd8.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd8.png" alt="T906 NVMe SSD rootfs step showing successful boot from SSD" /></div>
 
 - **Step 3.** Build the root directory to the SSD
 
@@ -714,16 +714,16 @@ cd rootOnNVMe/
 
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/9.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/9.png" alt="T906 NVMe rootfs setup screenshot showing command output or configuration" /></div>
 
   When you restart reComputer, you will see that the eMMC has become an external storage device on the main interface, and you will see that the system footprint has been reduced, so the expansion was successful.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/11.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/11.png" alt="T906 NVMe rootfs setup screenshot showing verification command output" /></div>
 
 !!!Attention
     The default SSD path in the script file is `/dev/nvme0n1p1`, which is also the path assigned by default by reComputer. If you find that your SSD path does not match this with the command `sudo fdisk -l`, change the path of all `/dev/nvme0n1p1` in the files **copy-rootfs-ssd.sh**, **data/setssdroot.service**, and **data/setssdroot.sh** in rootOnNVMe to the path where your SSD is located.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/21.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/21.png" alt="T906 NVMe rootfs setup screenshot showing final system status" /></div>
 
 The above expansion will not remove the original root directory contents from the eMMC. If you do not want to boot from the SSD, you can remove the SSD and the system will still boot from the eMMC.
 

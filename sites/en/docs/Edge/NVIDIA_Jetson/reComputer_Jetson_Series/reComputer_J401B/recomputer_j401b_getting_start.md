@@ -21,7 +21,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 ## Introduction
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401B/recomputer-j401b_1.jpg"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401B/recomputer-j401b_1.jpg" alt="reComputer J401B edge AI computer product view" />
 </div>
 
 The reComputer J401B series is an iteration on reComputer Classic series. The reComputer J4011B with NVIDIA Jetson Orin NX 8GB modules is a powerful and compact edge AI device with rich interfaces: 2x USB 3.2, HDMI, Ethernet, M.2 Key E for Wi-Fi module, M.2 Key M for SSD, mini-PCIe for LTE module, CAN, 40-pin and more.
@@ -262,7 +262,7 @@ Before we can move on to the installation steps, we need to make sure that the j
 
 Please refer to the following steps to set the jetson device into forced recovery mode.
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/j401_set_recovery.gif" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/j401_set_recovery.gif" alt="J401 force recovery mode setting or button" /></div>
 
 :::note
 The carrier board in the animated GIF is the J401, but don't worry — the steps to enter forced recovery mode are the same for both the J401 and J401B carrier boards.
@@ -286,7 +286,7 @@ The carrier board in the animated GIF is the J401, but don't worry — the steps
 </thead>
 <tbody>
   <tr>
-    <td rowspan="6"><div align="center"><img width ="200" src="https://files.seeedstudio.com/wiki/reComputer-J4012/1.png"/></div></td>
+    <td rowspan="6"><div align="center"><img width ="200" src="https://files.seeedstudio.com/wiki/reComputer-J4012/1.png" alt="reComputer J401B force recovery mode step 1" /></div></td>
     <td>1</td>
     <td>PWR BTN</td>
     <td>7</td>
@@ -327,7 +327,7 @@ The carrier board in the animated GIF is the J401, but don't worry — the steps
 
 **Step 2.** Power up the reComputer by connecting the included cable from the power adapter and connect the board with the Ubuntu host PC with a USB Type-C data transmission cable
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/2.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/2.png" alt="reComputer J401B force recovery mode step 2" /></div>
 
 **Step 3.** On the Linux host PC, open a Terminal window and enter the command `lsusb`. If the returned content has one of the following outputs according to the Jetson SoM you use, then the board is in force recovery mode.
 
@@ -338,7 +338,7 @@ The carrier board in the animated GIF is the J401, but don't worry — the steps
 
 The below image is for Orin NX 16GB
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png" alt="reComputer J401B force recovery mode step 3" /></div>
 
 **Step 4.** Remove the jumper wire
 
@@ -368,7 +368,7 @@ Here we will use NVIDIA L4T 35.3.1 to install Jetpack 5.1.1 on the reComputer
 
 **Step 1:** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3531) the NVIDIA drivers on the host PC. The required drivers are shown below:
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Flash JetPack OS step 2 terminal command" /></div>
 
 **Step 2:** Extract **Jetson_Linux_R35.3.1_aarch64** and **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64** by navigating to the folder containing these files, apply the changes and install the necessary prerequisites
 
@@ -402,7 +402,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 You will see the following output if the flashing process is successful
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Flash JetPack OS step 4 flashing progress" /></div>
 
 Now, you can connect the mouse, keyboard, and monitor to the Jetson device. It will be ready to use!
 
@@ -426,7 +426,7 @@ Here we will use NVIDIA L4T 35.4.1 to install Jetpack 5.1.2 on the reComputer
 
 **Step 1:** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3541) the NVIDIA drivers on the host PC. The required drivers are shown below:
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Flash JetPack OS step 2 configuration command" /></div>
 
 **Step 2:** Extract **Jetson_Linux_R35.4.1_aarch64** and **Tegra_Linux_Sample-Root-Filesystem_R35.4.1_aarch64** by navigating to the folder containing these files, apply the changes and install the necessary prerequisites
 
@@ -480,7 +480,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1   -c t
 
 You will see the following output if the flashing process is successful
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Flash JetPack OS step 4 device flashing status" /></div>
 
 Now, you can connect the mouse, keyboard, and monitor to the Jetson device. It will be ready to use!
 
@@ -570,7 +570,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 You will see the following output if the flashing process is successful
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Terminal cd mfi_recomputer-orin-j401 command" /></div>
 
 :::note
 The flash command may run for 2-10 minutes.
@@ -668,7 +668,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 You will see the following output if the flashing process is successful
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Terminal output after cd mfi_recomputer-orin-j401" /></div>
 
 :::note
 The flash command may run for 2-10 minutes.
@@ -676,7 +676,7 @@ The flash command may run for 2-10 minutes.
 
 **Step 4:** Connect the J401 to a display using the HDMI connector on the board and finish the initial configuration setup:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="JetPack 6 configuration options for reComputer J401B" /></div>
 
 :::info
 Please complete the **System Configuration** according to your needs.
@@ -763,7 +763,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 You will see the following output if the flashing process is successful
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Terminal listing in mfi_recomputer-orin-j401 directory" /></div>
 
 :::note
 The flash command may run for 2-10 minutes.
@@ -771,7 +771,7 @@ The flash command may run for 2-10 minutes.
 
 **Step 4:** Connect the J401 to a display using the HDMI connector on the board and finish the initial configuration setup:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="JetPack 6 configuration menu for reComputer J401B" /></div>
 
 :::info
 Please complete the **System Configuration** according to your needs.
@@ -855,7 +855,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 You will see the following output if the flashing process is successful
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Terminal command output for reComputer J401B flashing" /></div>
 
 :::note
 The flash command may run for 2-10 minutes.
@@ -863,7 +863,7 @@ The flash command may run for 2-10 minutes.
 
 **Step 4:** Connect the J401 to a display using the HDMI connector on the board and finish the initial configuration setup:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="JetPack 6 configuration screen for reComputer J401B" /></div>
 
 :::info
 Please complete the **System Configuration** according to your needs.

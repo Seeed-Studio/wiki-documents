@@ -19,7 +19,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 # Flash JetPack OS to A608 Carrier Board (NVIDIA Jetson Orin NX/Nano supported)
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/A608CB.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/A608CB.jpg" alt="A608 carrier board overview for JetPack OS flashing on Jetson Orin NX/Nano" /></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/Jetson-A608-Carrier-Board-for-Orin-NX-Orin-Nano-Series-p-5853.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong></a>
@@ -75,7 +75,7 @@ Before we can move on to the installation steps, we need to make sure that the b
 
 **Step 3.** Use the GH1.25MM locking terminal wire to short-circuit pin1 and pin2 at Recovery to make it enter recovery mode.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/hardware_connection.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/hardware_connection.png" alt="Hardware connection diagram for putting A608 carrier board into Force Recovery Mode" /></div>
 
 **Step 4.** Power up the device.
 
@@ -88,7 +88,7 @@ Before we can move on to the installation steps, we need to make sure that the b
 
 The below image is for Orin NX 8GB
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/lsusb.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/lsusb.png" alt="Terminal lsusb output confirming A608 carrier board in Force Recovery Mode" /></div>
 
 **Step 6.** Remove the short-circuit wire
 
@@ -102,13 +102,13 @@ Here we will use NVIDIA L4T 35.3.1 to install Jetpack 5.1.1 on the A608 Carrier 
 
 **Step 1.** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3531) the NVIDIA drivers on the host PC. The required drivers are shown below:
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/nvidia_driver.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/nvidia_driver.png" alt="NVIDIA driver installation screen for A608 Force Recovery Mode workflow" /></div>
 
 **Step 2.** [Download](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZ5nv2iWBQlIvPq7_aTQiucBp_HUwDmFNgkBMR04SI_teg?e=wseTuy) peripheral drivers and put all the drivers in same folder.
 
 Now you will see three compressed files in the same folder:
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/drivers.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/drivers.png" alt="Driver selection list for A608 carrier board Force Recovery Mode" /></div>
 
 **Step 3.** Prepare system image.
 
@@ -153,7 +153,7 @@ cp -r ./608_jp511/Linux_for_Tegra/* ./Linux_for_Tegra/
 
 You will see the following output if the flashing process is successful.
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/flash.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/flash.png" alt="Flash command terminal output for A608 carrier board Force Recovery Mode" /></div>
 
 After flashing, power on Jetson Device again and log into the system.
 </TabItem>
@@ -162,13 +162,13 @@ After flashing, power on Jetson Device again and log into the system.
 Here we will use NVIDIA L4T 35.4.1 to install Jetpack 5.1.2 on the A608 Carrier Board with Jetson Orin NX module.
 
 **Step 1.** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3541) the NVIDIA drivers on the host PC. The required drivers are shown below:
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" alt="Step 5.1.2 P1 hardware connection for A608 Force Recovery Mode" /></div>
 
 **Step 2.** [Download](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZcvwwGTgLBBq_M_pAa2tmEB-pZmFQraF9v9JcdiqcRbLA?e=Px98MO) peripheral drivers and put all the drivers in same folder.
 
 Now you will see three compressed files in the same folder:
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P2.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P2.png" alt="Step 5.1.2 P2 hardware connection for A608 Force Recovery Mode" /></div>
 
 **Step 3.** Prepare system image.
 
@@ -212,7 +212,7 @@ cp -r ./608_jp512/Linux_for_Tegra/* ./Linux_for_Tegra/
 
 You will see the following output if the flashing process is successful.
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" alt="Step 5.1.2 P3 hardware connection for A608 Force Recovery Mode" /></div>
 
 After flashing, power on Jetson Device again and log into the system.
 
@@ -223,13 +223,13 @@ After flashing, power on Jetson Device again and log into the system.
 Here we will use NVIDIA L4T 36.3 to install Jetpack 6.0 on the A608 Carrier Board with Jetson Orin NX module.
 
 **Step 1.** [Download](https://developer.nvidia.com/embedded/jetson-linux-r363) the NVIDIA drivers on the host PC. The required drivers are shown below:
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" alt="Step 5.1.2 P1 recovery mode setup screen for A608 carrier board" /></div>
 
 **Step 2.** [Download](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZdUUKln2yBKhPS8yegaLzMBWZm2MtIaFnHbFYkwazArzA?e=blzKtI) peripheral drivers and put all the drivers in same folder.
 
 Now you will see three compressed files in the same folder:
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/6.0.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/6.0.png" alt="JetPack 6.0 recovery mode configuration screen for A608 carrier board" /></div>
 
 **Step 3.** Prepare system image.
 
@@ -257,7 +257,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 You will see the following output if the flashing process is successful.
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" alt="Step 5.1.2 P3 recovery mode setup screen for A608 carrier board" /></div>
 
 After flashing, power on Jetson Device again and log into the system.
 
@@ -268,13 +268,13 @@ After flashing, power on Jetson Device again and log into the system.
 Here we will use NVIDIA L4T 36.4 to install Jetpack 6.1 on the A608 Carrier Board with Jetson Orin NX module.
 
 **Step 1.** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3640) the NVIDIA drivers on the host PC. The required drivers are shown below:
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" alt="Step 5.1.2 P1 recovery mode setup screen for A608 carrier board" /></div>
 
 **Step 2.** [Download](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EVrGntfS1wxHhrgnwGeHQmQBtQ0gvHj4udkREIDIACvFDw?e=5B07Za) peripheral drivers and put all the drivers in same folder.
 
 Now you will see three compressed files in the same folder:
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/a608_jp6.1.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/a608_jp6.1.png" alt="A608 JetPack 6.1 Force Recovery Mode flashing screen" /></div>
 
 **Step 3.** Prepare system image.
 
@@ -301,7 +301,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 You will see the following output if the flashing process is successful.
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" alt="Step 5.1.2 P3 recovery mode setup screen for A608 carrier board" /></div>
 
 After flashing, power on Jetson Device again and log into the system.
 
@@ -312,13 +312,13 @@ After flashing, power on Jetson Device again and log into the system.
 Here we will use NVIDIA L4T 36.4.3 to install Jetpack 6.2 on the A608 Carrier Board with Jetson Orin NX module.
 
 **Step 1.** [Download](https://developer.nvidia.com/embedded/jetson-linux-r3643) the NVIDIA drivers on the host PC. The required drivers are shown below:
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/jp6.2.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/jp6.2.png" alt="JetPack 6.2 Force Recovery Mode configuration screen for A608" /></div>
 
 **Step 2.** [Download](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EYGdRLSx_oxDjagkG2J6GTYBB9TDLvTKagnRfQcbz6gplA?e=sswKna) peripheral drivers and put all the drivers in same folder.
 
 Now you will see three compressed files in the same folder:
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/jp62_files.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/jp62_files.png" alt="JP6.2 files list for A608 carrier board Force Recovery Mode" /></div>
 
 **Step 3.** Prepare system image.
 
@@ -343,7 +343,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 You will see the following output if the flashing process is successful.
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" alt="Step 5.1.2 P3 recovery mode setup screen for A608 carrier board" /></div>
 
 After flashing, power on Jetson Device again and log into the system.
 

@@ -24,7 +24,7 @@ As artificial intelligence technology rapidly evolves, voice interaction has bec
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/workflow.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/workflow.png" alt="Local voice chatbot workflow diagram from microphone input to TTS output" />
 </div>
 
 This project aims to address these issues by building a locally-operated voice chatbot. Utilizing [Nvidia Riva](https://docs.nvidia.com/deeplearning/riva/user-guide/docs/quick-start-guide.html) and [Meta Llama2](https://huggingface.co/meta-llama), we have developed a secure, private, and fast-responding voice interaction system.
@@ -39,7 +39,7 @@ This project aims to address these issues by building a locally-operated voice c
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/jetson_agx_orin.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/jetson_agx_orin.jpg" alt="Jetson AGX Orin developer kit for local voice chatbot hardware prerequisites" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -63,7 +63,7 @@ Please refer [here](https://docs.nvidia.com/deeplearning/riva/user-guide/docs/qu
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_1.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_1.png" alt="Terminal commands for installing Riva Server on Jetson AGX Orin" />
 </div>
 
 **Step2.** Obtain the NGC API Key.
@@ -72,7 +72,7 @@ Please refer [here](https://docs.nvidia.com/deeplearning/riva/user-guide/docs/qu
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_2.png" alt="Riva Server install script output configuring Docker containers and services" />
 </div>
 
 :::info
@@ -95,7 +95,7 @@ Enter the relevant information in the terminal interactive interface.
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_3.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_3.png" alt="Riva Server setup logs downloading speech models and starting services" />
 </div>
 
 **Step4.** Install and run the Riva server on reComputer.
@@ -565,7 +565,7 @@ sudo bash riva_start.sh
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_4.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_4.png" alt="Vim editing Riva Server config, showing ESC and Shift+Z Z save steps" />
 </div>
 
 :::info
@@ -592,7 +592,7 @@ You can obtain the hugging face token [here](https://huggingface.co/docs/hub/sec
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/install_run_llm.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/install_run_llm.png" alt="Terminal installing and launching local LLM server on Jetson AGX Orin" />
 </div>
 
 :::info

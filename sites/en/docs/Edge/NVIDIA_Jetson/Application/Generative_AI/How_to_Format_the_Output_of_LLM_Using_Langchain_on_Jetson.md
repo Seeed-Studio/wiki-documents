@@ -22,7 +22,7 @@ In modern families, the trend towards smart homes is becoming increasingly commo
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/ai_assistant.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/ai_assistant.png" alt="AI assistant chat interface for LangChain output formatting intro" />
 </div>
 
 In this wiki, you will learn how to use Langchain to format the output of large language models and deploy it on edge computing devices. Specifically, use the powerful understanding capability of large language models to build a local chatbot, and then utilize Langchain tools to fix the output format of the large model.
@@ -161,7 +161,7 @@ if __name__ == '__main__':
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/format_llm_opt.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/format_llm_opt.gif" alt="Format LLM output options for deploying on edge devices" />
 </div>
 
 ## Next Steps Plan?

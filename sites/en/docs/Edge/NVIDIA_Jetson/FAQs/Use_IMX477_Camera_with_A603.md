@@ -37,7 +37,7 @@ After the system flashing is completed, connect the CSI camera and use the follo
 nvgstcapture-1.0 --sensor-id=0
 ```
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera.png" alt="IMX477 camera module connected to A603 Jetson carrier board on Jetpack 6.0" /></div>
 
 
 ## Jetpack 6.2

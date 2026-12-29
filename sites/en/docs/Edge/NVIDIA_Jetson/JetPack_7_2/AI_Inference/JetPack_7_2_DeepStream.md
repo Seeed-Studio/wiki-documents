@@ -24,7 +24,7 @@ NVIDIA DeepStream is the accelerated streaming analytics framework in the Jetson
 As of **July 31, 2026**, **DeepStream 9.1** is the current release and the first DeepStream release whose Jetson platform table explicitly targets **JetPack 7.2 GA / Jetson Linux 39.2**. It supports both **Jetson Orin** and **Jetson Thor**.
 
 <div align="center">
-  <img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" />
+  <img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" alt="Optimized DeepStream demo results on JetPack 7.2" />
 </div>
 
 :::info

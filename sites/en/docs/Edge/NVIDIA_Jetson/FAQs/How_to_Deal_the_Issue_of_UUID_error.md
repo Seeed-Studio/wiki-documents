@@ -25,13 +25,13 @@ Even without modifying any Jetson kernel-related content, the Jetson device enco
 
 Initially, the system mysteriously fails to mount the user partition, resulting in continuous boot failures as shown in the image below:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/UUID-error.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/UUID-error.jpg" alt="Terminal output showing a UUID error message during symptoms" /></div>
 
 **System Enters Recovery Mode**
 
 The system then abnormally enters Recovery mode (rescue terminal):
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/rc-terminal.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/rc-terminal.png" alt="reComputer terminal window displaying UUID-related error output" /></div>
 
 This issue typically occurs when the boot process encounters corrupted system files or incorrect partition flags, causing the system to fail normal startup and drop into a recovery shell environment. The UUID error indicates that the system cannot properly identify or mount the root filesystem, which is essential for normal operation.
 

@@ -101,12 +101,12 @@ The final you will chose is the supply voltage while the reComputer operating.
 
 :::note
 The following table shows NVIDIA predefined power modes and associated module resource usage caps.
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/21.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/21.jpg" alt="Supply voltage selection setting for reComputer Jetson" /></div>
 :::
 
 After completing the above instructions, we need to wait 1~2 minutes for the reComputer to do the final configuration.
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/46.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/46.jpg" alt="Power supply voltage configuration option for reComputer" /></div>
 
 ## 4. Get Started
 
@@ -150,7 +150,7 @@ If you haven't started a project with reComputer, you might consider using this 
 
 If you are on a **reComputer J2011** or **reComputer J2012**, in **step 12** of [Flashing to eMMC with SDK Manager](/reComputer_J2021_J202_Flash_Jetpack#flashing-to-emmc-with-command-line), you can expand the capacity by changing the location of the system burn-in.
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/52.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/52.png" alt="eMMC storage usage screenshot showing remaining capacity" /></div>
 
 :::tip
 This method is not applicable to the Jetson Nano module.
@@ -249,7 +249,7 @@ We can view information about the JetPack installed in reComputer Jetson with th
 sudo apt-cache show nvidia-jetpack
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/50.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/50.png" alt="df -h command output displaying eMMC available space" /></div>
 
 With this command, you can quickly learn the content of the installed components in JetPack, such as CUDA, openCV, etc.
 
@@ -275,7 +275,7 @@ sudo apt autoremove cuda*
 
 After releasing the contents of the CUDA component, you can see that the remaining capacity of the eMMC will also become larger.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/51.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/51.png" alt="Disk usage analyzer showing eMMC partitions and free space" /></div>
 
 The same applies to other JetPack components.
 

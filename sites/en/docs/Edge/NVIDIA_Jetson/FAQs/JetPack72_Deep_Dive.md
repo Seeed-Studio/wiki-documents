@@ -25,7 +25,7 @@ This FAQ summarizes why JetPack 7.2 matters for Jetson AGX Orin users, what Seee
 The test platform used by Seeed is the reComputer Jetson AGX Orin Developer Kit GMSL Bundle.
 
 <div align="center">
-  <img width={800} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/1/-/1-e26020301-recomputer-jetson-agx-orin_-developer-kit-gmsl-bundle.jpg" />
+  <img width={800} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/1/-/1-e26020301-recomputer-jetson-agx-orin_-developer-kit-gmsl-bundle.jpg" alt="e26020301 reComputer Jetson AGX Orin developer kit with GMSL bundle" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -102,7 +102,7 @@ Higher performance modes increase power and thermal requirements. Before enablin
 Seeed Jetson DevelopTool provides a guided workflow for Jetson firmware download, flashing, device connection, and OTA operations.
 
 <div align="center">
-  <img width={800} src="https://files.seeedstudio.com/wiki/flash-page.png" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/flash-page.png" alt="Seeed Jetson DevelopTool flash page for upgrading to JetPack 7.2" />
 </div>
 
 For a major-version migration such as JetPack 6.x to JetPack 7.x, a full flash is recommended unless Seeed explicitly provides a validated OTA path for your exact product and source image.

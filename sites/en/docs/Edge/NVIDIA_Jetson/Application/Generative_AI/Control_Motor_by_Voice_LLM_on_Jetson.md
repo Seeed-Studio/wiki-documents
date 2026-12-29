@@ -39,17 +39,17 @@ This wiki builds an end-to-end voice-controlled motor system based on the Jetson
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110310-recomputer-robotics_2.jpg" style={{width:250, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110310-recomputer-robotics_2.jpg" style={{width:250, height:'auto'}} alt="reComputer Robotics 2 hardware kit for Jetson voice motor control" />
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-respeaker-xvf3800-4-mic-array-with-xiao-esp32s3.jpg" style={{width:250, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-respeaker-xvf3800-4-mic-array-with-xiao-esp32s3.jpg" style={{width:250, height:'auto'}} alt="Respeaker XMOS XVF3800 4-mic array with Seeed XIAO ESP32S3" />
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-motor.png" style={{width:250, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-motor.png" style={{width:250, height:'auto'}} alt="DC motor and driver module for Jetson voice control project" />
             </div>
         </td>
     </tr>
@@ -82,7 +82,7 @@ This wiki builds an end-to-end voice-controlled motor system based on the Jetson
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_control/hardware_connect.jfif" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_control/hardware_connect.jfif" alt="Wiring diagram connecting Jetson, microphone, motor driver and power" />
 </div>
 
 ## Getting Started
@@ -111,7 +111,7 @@ If everything goes well, you will see the following logs in the terminal window.
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_control/whisper.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_control/whisper.png" alt="Whisper speech-to-text server setup screen on Jetson" />
 </div>
 
 Then we launch the Whisper inference service:
@@ -122,7 +122,7 @@ Then we launch the Whisper inference service:
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_control/launch_whisper.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_control/launch_whisper.png" alt="Terminal command launching Whisper speech recognition server" />
 </div>
 
 ### Install Ollama
@@ -152,7 +152,7 @@ python app.py
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_control/motor_control.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_control/motor_control.png" alt="Motor control script terminal output controlling robot motor" />
 </div>
 
 

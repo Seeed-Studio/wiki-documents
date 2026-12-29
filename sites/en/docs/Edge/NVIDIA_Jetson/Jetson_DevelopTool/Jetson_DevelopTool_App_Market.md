@@ -21,7 +21,7 @@ url: https://wiki.seeedstudio.com/jetson_developtool_app_market/
 
 The **App Market** module lets you browse and install popular AI applications directly onto your Jetson device — no manual Docker commands or dependency management required.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-app-market.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-app-market.png" style={{width:800, height:'auto'}} alt="App Market UI showing available applications and navigation" /></div>
 
 ## Available Applications
 
@@ -40,11 +40,11 @@ The **App Market** module lets you browse and install popular AI applications di
 2. Open the **App Market** tab.
 3. Browse the available apps or use the search bar to filter by category.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/appmarket-categories.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/appmarket-categories.png" style={{width:800, height:'auto'}} alt="App Market category tiles for selecting app types" /></div>
 
 4. Click **Install** on the desired app.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/appmarket-app-cards.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/appmarket-app-cards.png" style={{width:800, height:'auto'}} alt="App Market app cards with icons, names, and install buttons" /></div>
 
 5. The tool will pull the appropriate Docker image and configure it for your Jetson's JetPack version automatically.
 6. Once installed, click **Launch** to start the app and get the access URL (for web-based apps) or connection info.

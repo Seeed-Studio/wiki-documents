@@ -22,7 +22,7 @@ url: https://wiki.seeedstudio.com/ai_robotics_distributed_llama_cpp_rpc_jetson/
 
 <div align="center">
     <img width={600}
-    src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" />
+    src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" alt="reComputer Jetson hardware overview diagram" />
 </div>
 
 <div style={{ textAlign: "justify" }}>
@@ -92,7 +92,7 @@ https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0
 Download these files and place them in a self-created TinyLlama-1.1B-Chat-v1.0 folder.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/tinyllama_file.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/tinyllama_file.png" alt="tinyllama model file listing during download and conversion" />
 </div>
 
 **Step 1.** Convert the Hugging Face model to GGUF format:
@@ -118,7 +118,7 @@ python3 convert_hf_to_gguf.py \
 If you receive a response, the model is working correctly.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/tinylla_test.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/tinylla_test.png" alt="tinyllama inference test output on single Jetson" />
 </div>
 
 ## 7. Distributed RPC Operation
@@ -143,7 +143,7 @@ CUDA_VISIBLE_DEVICES=0 ./build/bin/rpc-server --host 192.168.100.1
 The server defaults to port `50052`. To customize, add `-p <port>`.
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/worker1_server.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/worker1_server.png" alt="worker1 RPC server terminal output on Machine B" />
 </div>
 
 ### 7.3 Start Local RPC Server (Machine A)
@@ -156,7 +156,7 @@ CUDA_VISIBLE_DEVICES=0 ./build/bin/rpc-server -p 50052
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/worker2_server.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/worker2_server.png" alt="worker2 local RPC server terminal output on Machine A" />
 </div>
 
 
@@ -181,13 +181,13 @@ If you want to run locally only, remove the remote address from `--rpc`:
 :::
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/worker2_client.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/worker2_client.png" alt="worker2 client performing joint multi-node inference" />
 </div>
 
 ## 8. Performance Comparison
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/rpc_test.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/rpc_test.png" alt="RPC inference performance test results" />
 </div>
 
 *Left: GPU utilization on 192.168.100.1; Right: GPU utilization on 192.168.100.2*
@@ -196,10 +196,10 @@ If you want to run locally only, remove the remote address from `--rpc`:
 *When running locally only, GPU pressure is concentrated on a single card*
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/no_rpc_client.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/no_rpc_client.png" alt="client output without RPC for performance comparison" />
 </div>
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/no_rpc_test.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/no_rpc_test.png" alt="non-RPC inference performance test results" />
 </div>
 
 ## 9. Troubleshooting

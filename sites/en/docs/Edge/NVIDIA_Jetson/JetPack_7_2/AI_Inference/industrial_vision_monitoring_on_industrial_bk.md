@@ -41,12 +41,12 @@ This wiki deploys a reference **industrial safety monitoring demo** on Seeed Ind
   <tr>
     <td>
       <div style={{textAlign:'center'}}>
-        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110191.jpg" style={{width:400, height:'auto'}}/>
+        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110191.jpg" style={{width:400, height:'auto'}} alt="Industrial vision monitoring overview diagram" />
       </div>
     </td>
     <td>
       <div style={{textAlign:'center'}}>
-        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110248-reserver-industrial-j4011-first.jpg" style={{width:400, height:'auto'}}/>
+        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110248-reserver-industrial-j4011-first.jpg" style={{width:400, height:'auto'}} alt="reComputer J4011 reservation and initial setup overview" />
       </div>
     </td>
   </tr>
@@ -106,7 +106,7 @@ cd industrial-inspection
 
 `./run.sh` copies `.env` if missing, downloads models, builds the Docker image (first run **15–30 min**), and starts the containers.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_run.png" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_run.png" style={{width:1000, height:'auto'}} alt="Industrial vision monitoring service startup on reComputer" /></div>
 
 Then open:
 
@@ -146,17 +146,17 @@ CAMERA_PIPELINE=sw    # sw (default) or hw
 
 ## Demo Results
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_ui_cn.png" style={{width:900, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_ui_cn.png" style={{width:900, height:'auto'}} alt="Industrial vision monitoring dashboard in Chinese interface" /></div>
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_ui_en.png" style={{width:900, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_ui_en.png" style={{width:900, height:'auto'}} alt="Industrial vision monitoring dashboard in English interface" /></div>
 
 Idle UI before the camera stream starts.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_phone.png" style={{width:900, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_phone.png" style={{width:900, height:'auto'}} alt="Mobile phone view of industrial vision monitoring dashboard" /></div>
 
 VLM behavior alert — phone use in the work area.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_no_helmet.png" style={{width:900, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/industrial/industrial_vision_monitoring_no_helmet.png" style={{width:900, height:'auto'}} alt="Vision monitoring alert for worker without helmet" /></div>
 
 YOLO PPE alert — missing safety helmet.
 

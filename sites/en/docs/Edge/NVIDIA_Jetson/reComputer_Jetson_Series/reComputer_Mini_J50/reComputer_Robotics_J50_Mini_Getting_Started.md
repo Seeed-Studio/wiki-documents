@@ -241,7 +241,7 @@ Before we can move on to the installation steps, we need to make sure that the b
 **Step 1.** Press and hold the **REC** button.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/other/recomputer-mini-j501-flash-Interface2.png" />
+  <img width="600" src="https://files.seeedstudio.com/wiki/other/recomputer-mini-j501-flash-Interface2.png" alt="reComputer Mini J501 flash Interface 2 for entering Force Recovery Mode" />
 </div>
 
 **Step 2.** Power up the carrier board by connecting the power cable, then release **REC** button .
@@ -249,7 +249,7 @@ Before we can move on to the installation steps, we need to make sure that the b
 **Step 3.** Connect the board to the Ubuntu host PC with a USB Type-C data transmission cable.
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/other/recomputer-mini-j501-flash-Interface1.png" />
+  <img width="600" src="https://files.seeedstudio.com/wiki/other/recomputer-mini-j501-flash-Interface1.png" alt="reComputer Mini J501 flash Interface 1 for entering Force Recovery Mode" />
 </div>
 
 **Step 4.** On the Linux host PC, open a Terminal window and enter the command `lsusb`. If the returned content has one of the following outputs according to the Jetson SoM you use, then the board is in force recovery mode.
@@ -260,7 +260,7 @@ Before we can move on to the installation steps, we need to make sure that the b
 The below image is for AGX Orin 32GB:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png" alt="lsusb output confirming reComputer J501 in Force Recovery Mode" />
 </div>
 
 </details>
@@ -286,7 +286,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 You will see the following output if the flashing process is successful
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Terminal cd command for mfi_recomputer-mini-agx-orin-32g-j501 build directory" /></div>
 
 :::note
 The flash command may run for 2-10 minutes.
@@ -295,7 +295,7 @@ The flash command may run for 2-10 minutes.
 **Step 3:** Connect reComputer Robotics J50 Mini to a display through HDMI, then complete the initial system configuration:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="JetPack 6 configuration file for reComputer Mini J501 AGX Orin 32G" />
 </div>
 
 :::info

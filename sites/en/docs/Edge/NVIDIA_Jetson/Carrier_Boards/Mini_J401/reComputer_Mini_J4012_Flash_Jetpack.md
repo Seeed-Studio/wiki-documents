@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/recomputer_mini_j401_getting_started/
 reComputer Mini is a tiny AI computer powered by NVIDIA Jetson Orin Nano/Orin NX module,delivering up to 100 TOPS AI performance. It‘s equipped with PCIe port at the bottom to provide rich expansion capabilities, which also can be customized flexibly. The whole system is designed for embedding into autonomous machines such as drones, patrol robots, delivering robots, etc. It can directly occupy 54V DC input, able to be widely used in battery powered systems.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/recomputer-mini-1.jpg"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/recomputer-mini-1.jpg" alt="reComputer J401-Mini carrier board setup for JetPack flashing" />  
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -214,19 +214,19 @@ reComputer Mini is a tiny AI computer powered by NVIDIA Jetson Orin Nano/Orin NX
 ## Hardware Overview
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B1.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B1.png" alt="reComputer J401-Mini hardware overview, B1 connector and component layout" />  
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B2.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B2.png" alt="reComputer J401-Mini hardware overview, B2 connector and component layout" />  
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B3.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B3.png" alt="reComputer J401-Mini hardware overview, B3 connector and component layout" />  
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B4.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B4.png" alt="reComputer J401-Mini hardware overview, B4 connector and component layout" />  
 </div>
 
 ## Flash JetPack OS
@@ -386,7 +386,7 @@ Before we can move on to the installation steps, we need to make sure that the b
 <summary> Step-by-Step </summary>
 
 <div align="center">
-  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/reComputer_mini_rec.png" />
+  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/reComputer_mini_rec.png" alt="reComputer J401-Mini in force recovery mode with USB connection" />
 </div>
 
 - **Step 1.**  Connect a USB Micro-B cable between USB2.0 DEVICE port and the ubuntu host PC.
@@ -406,7 +406,7 @@ On the Linux host PC, open a Terminal window and enter the command `lsusb`. If t
 The below image is for Orin Nx 16GB:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png" alt="Force recovery step 3: FC REC button on reComputer J401-Mini" />
 </div>
 <!-- 
 ### Flash to Jetson with Single Command
@@ -451,7 +451,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 You will see the following output if the flashing process is successful
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Terminal command changing directory to mfi_recomputer-orin-j401" /></div>
 
 :::note
 The flash command may run for 2-10 minutes.
@@ -460,7 +460,7 @@ The flash command may run for 2-10 minutes.
 **Step 3:** Connect the J501 to a display using the HDMI connector on the board and finish the initial configuration setup:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="JetPack 6 configuration for reComputer Orin J401 flashing" />
 </div>
 
 :::info

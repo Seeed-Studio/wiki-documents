@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/j401_mini_carrierboard_hardware_interfaces_usa
 # reComputer Mini Hardware and Interfaces Usage
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/recomputer-mini-1.jpg"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/recomputer-mini-1.jpg" alt="reComputer Mini hardware overview with ports and interfaces usage" />  
 </div>
 
 This wiki introduces the various different hardware and interfaces on the reComputer J401-Mini carried board and how to use them to expand your project ideas.

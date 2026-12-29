@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/Lumeo-Jetson-Getting-Started/
 
 # Getting Started with Lumeo on NVIDIA® Jetson Devices
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/thumb.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/thumb.gif" alt="Lumeo getting started thumbnail with Jetson device and dashboard" /></div>
 
 [Lumeo](https://lumeo.com) is a no-code video analytics platform that enables you to rapidly design, deploy, and monitor custom video analytics and other vision-AI enabled applications.
 
@@ -43,17 +43,17 @@ However, we will only focus on how to deploy Lumeo on the NVIDIA Jetson platform
 
 **Step 1:** Visit [this page](https://console.lumeo.com/register), enter email, password, click the checkbox to agree to the terms and click **Sign up**
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/9.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/9.jpg" alt="Lumeo sign-up page asking for email and password" /></div>
 
 **Step 2:** After signing up for a new account, you can sign in to your account with the email and the password created before by visiting [this page](https://console.lumeo.com/login)
 
 **Step 3:** Emter an **organization name** and **workspace name** and click **Start using Lumeo**
 
-<div align="center"><img width={350} src="https://files.seeedstudio.com/wiki/Lumeo/10.png" /></div>
+<div align="center"><img width={350} src="https://files.seeedstudio.com/wiki/Lumeo/10.png" alt="Lumeo account creation form with workspace details" /></div>
 
 Now you will see the Lumeo console as follows
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/11.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/11.jpg" alt="Lumeo dashboard after account created showing devices" /></div>
 
 ## Install Lumeo Gateway on NVIDIA Jetson
 
@@ -65,11 +65,11 @@ bash <(wget -qO- https://link.lumeo.com/setup)
 
 Respond to the prompts in the installer script according to your needs. You can keep everything to default here
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/1.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/1.png" alt="Terminal command installing Lumeo gateway on Jetson" /></div>
 
 If you see the below output, that means the installer has successfully completed
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/Lumeo/2.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/Lumeo/2.png" alt="Lumeo gateway installer output on Jetson terminal" /></div>
 
 **Step 2:** Type **Install** next to the prompt **Enter the command:** to install a new container which includes the gateway
 
@@ -82,23 +82,23 @@ install
 
 **Step 3:** Enter a name for the container when prompted and login with your Lumeo account credentials when prompted
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/4.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/4.png" alt="Lumeo gateway configuration file edited on Jetson" /></div>
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/12.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/12.jpg" alt="Lumeo gateway service status after installation" /></div>
 
 **Step 4:** After the container installation is finished, type **list** to list the container that you just installed
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/5.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/5.png" alt="Jetson terminal running Lumeo gateway startup command" /></div>
 
 **Step 5:** Type **exit** to quit the running script
 
 Now you have successfully installed Lumeo Gateway on the NVIDIA Jetson. If you go to Lumeo console and navigate to **Gateways**, you will see the newly deployed Jetson-powered gateway.
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/13.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/13.png" alt="Lumeo dashboard showing gateway online" /></div>
 
 **Step 3:** Click on the Gateway to view additional information about the gateway
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/Lumeo/14.jpg" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/Lumeo/14.jpg" alt="Lumeo gateway details with Jetson device information" /></div>
 
 ## Add cameras to the gateway
 
@@ -108,31 +108,31 @@ Now we will add cameras to gateway that we have already setup on the Jetson devi
 
 **Step 2:** Under the Gateway that we setup before, click **Add Camera**
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/Lumeo/15.jpg" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/Lumeo/15.jpg" alt="Lumeo add camera screen with camera connection fields" /></div>
 
 **Step 3:** It will try to auto discover all the connected USB cameras and the ONVIF cameras on the same network. Click on **Link** next to a camera to add the camera to the gateway
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/Lumeo/16.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/Lumeo/16.png" alt="Camera list in Lumeo dashboard with add camera button" /></div>
 
 If none of the connected cameras are detected, click Discover to start the auto detect process again. If that also fails, click on **+ Manually add cameras** and confgure all your cameras
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/Lumeo/17.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/Lumeo/17.png" alt="Camera settings form for RTSP or USB camera" /></div>
 
 **Step 4:** Enter a **Camera name**, provide camera credentials if it is needed by the camera and finally click **Connect camera**
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/Lumeo/18.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/Lumeo/18.png" alt="Lumeo camera preview stream from connected device" /></div>
 
 Now you will see the camera successfully linked
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/Lumeo/19.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/Lumeo/19.png" alt="Camera calibration screen with bounding box options" /></div>
 
 **Step 5:** Click on the linked camera to output a preview snapshot as follows
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/Lumeo/20.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/Lumeo/20.png" alt="Lumeo pipeline canvas with camera node selected" /></div>
 
 **Step 6:** If you want to add RTSP or HTTP streams, you can navigate to **Deploy > Streams**, click **Add input stream** and configure the stream
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/21.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/21.jpg" alt="Saved camera view in Lumeo device list" /></div>
 
 ## Build a people detection pipeline
 
@@ -140,29 +140,29 @@ Lumeo offers many different solutions out-of-the-box with pre-configured pipelin
 
 **Step 1:** Select **Basics - Detect Objects** inside **Design > Solutions** section
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/22.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/22.jpg" alt="Lumeo pipeline builder with people detection nodes" /></div>
 
 Now you will see the template created for you in a block-based style which allows you to add more customizations and features to the solution. Here you can add, modify or remove blocks according to your preference
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/23.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/23.jpg" alt="People detection model node added to pipeline" /></div>
 
 **Step 2:** This template by default loads a **people detection** model, tracks the objects, enclode the video and stream via WebRTC. We will keep all the configured blocks to default and click **Deploy**
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/Lumeo/24.jpg" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/Lumeo/24.jpg" alt="Pipeline parameters for person detection confidence" /></div>
 
 **Step 3:** Under **Select Gateway**, choose the gateway that you have deployed on the Jetson, select the camera that you have configured before and click **Deploy** to start deploying the application to the Jetson device
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/Lumeo/25.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/Lumeo/25.png" alt="Lumeo pipeline running on Jetson with live detections" /></div>
 
 If the deployment is successful, you will see a green icon named **running** as follows
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/26.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/26.png" alt="Dashboard showing detected people count over time" /></div>
 
 **Step 4:** Click on the **play button** to view the output stream via WebRTC
 
-<div align="center"><img width={550} src="https://files.seeedstudio.com/wiki/Lumeo/27.png" /></div>
+<div align="center"><img width={550} src="https://files.seeedstudio.com/wiki/Lumeo/27.png" alt="Pipeline deployment confirmation in Lumeo" /></div>
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/28.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Lumeo/28.png" alt="Lumeo people detection results with bounding boxes" /></div>
 
 ## Learn more
 

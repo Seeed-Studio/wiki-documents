@@ -24,7 +24,7 @@ In this article, let's talk about a very common and easy-to-get-wrong problem on
 
 For example, you plug in a USB 3.0 Camera, but after running `lsusb -t`, you find the speed is only `480M`. In other words, this device that natively supports USB 3.0 is actually only running at USB 2.0 on the Jetson. At this point, many people's first reaction is: is the USB 3.0 Driver not working? But things are often not that simple. Because from the Jetson SoC to the USB device in your hand, there are actually quite a few things in between.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/usb_data_path.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/usb_data_path.png" alt="Jetson USB data path diagram showing host, controller, and device connections" /></div>
 
 A problem in any of these layers can cause a USB 3.x device to end up working at USB 2.0 only.
 
@@ -43,7 +43,7 @@ Please enjoy.
 
 Let's start with the NVIDIA Jetson module specifications. Each module has fixed resources, which we usually call native interfaces.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/jetson_modules.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/jetson_modules.png" alt="Jetson Orin NX modules with USB port counts and connector locations" /></div>
 
 Image source: https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/
 
@@ -65,13 +65,13 @@ In other words, the Jetson Module provides USB resources; the Carrier Board deci
 
 On the J401 Datasheet, the board ultimately provides users with 4x USB 3.2 Type-A and 1x USB 2.0 Type-C. The Type-C port works in Device Mode and is mainly used for flashing the system; the four Type-A ports work in Host Mode for connecting peripheral devices.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/j401_ports.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/j401_ports.png" alt="reComputer Classic J401 USB port layout with front and rear connectors" /></div>
 
 But here is a very interesting question: the Orin NX only has 3 native USB3 ports, so why does the J401 have 4 USB3 Type-A ports?
 
 The answer is already given in the board's open-source [schematic](https://files.seeedstudio.com/wiki/J401/reComputer_J401_SCH_V1.0.pdf): **a USB Hub.**
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/j401_blockdiagram.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/j401_blockdiagram.png" alt="reComputer J401 block diagram showing USB port routing and controllers" /></div>
 
 The carrier board expands one USB3.2 channel into four USB 3.2 Type-A ports. Looking further into the schematic, you can see that this Hub is a `VL822-Q7`.
 
@@ -114,7 +114,7 @@ This also explains a very important phenomenon: **even if the SuperSpeed link of
 
 Let's go back to the carrier board schematic. The VL822-Q7 has both HSD0+/HSD0- and SSTX0+/SSTX0- and SSRX0+/SSRX0-. Here, HSD corresponds to the USB2 High-Speed channel, while SSTX / SSRX correspond to the USB SuperSpeed channel.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/vl822_schematic.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/vl822_schematic.png" alt="VL822 schematic showing USB3 port wiring with embedded USB2 pairs" /></div>
 
 So the real USB architecture of the J401 is actually closer to:
 
@@ -176,7 +176,7 @@ For example, `5000M` means this USB Link is working in 5 Gbps SuperSpeed mode; i
 
 On my reComputer Classic J4012, I connected an Orbbec Camera that supports USB 3.0 and ran the `lsusb -t` command, which returned the information shown in the figure below.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/lsusb_camera.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/lsusb_camera.png" alt="Linux lsusb output listing a connected USB camera device" /></div>
 
 Here you can clearly see two buses, corresponding to the two logical topologies of the USB2 Root Hub and the SuperSpeed Root Hub.
 
@@ -253,7 +253,7 @@ In the log, `Dev 3` appears many times. This does not mean 8 USB devices are con
 
 ## Now Let's Look at the 480M Bus
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/lsusb_480m.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/lsusb_480m.png" alt="lsusb output showing 480 Mbps USB2 devices on the bus" /></div>
 
 Note that there is more below:
 

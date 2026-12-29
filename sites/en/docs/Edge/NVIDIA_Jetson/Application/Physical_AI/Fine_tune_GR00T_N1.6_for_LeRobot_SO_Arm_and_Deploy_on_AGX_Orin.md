@@ -37,8 +37,7 @@ This wiki explains how to **fine-tune NVIDIA Isaac GR00T N1.6** for the **LeRobo
   <div style={{ textAlign: 'center' }}>
     <img
       width="350"
-      src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg"
-    />
+      src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg" alt="reComputer Mini J501 carrier board for Jetson AGX Orin" />
 
     <div class="get_one_now_container" style={{ textAlign: 'center', marginTop: '12px' }}>
       <a
@@ -58,8 +57,7 @@ This wiki explains how to **fine-tune NVIDIA Isaac GR00T N1.6** for the **LeRobo
   <div style={{ textAlign: 'center' }}>
     <img
       width="350"
-      src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114993668-so-arm101-low-cost-ai-arm-3d-printed-parts-for-lerobot_1.jpg"
-    />
+      src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114993668-so-arm101-low-cost-ai-arm-3d-printed-parts-for-lerobot_1.jpg" alt="SO-101 low-cost AI arm 3D printed parts for LeRobot" />
 
     <div class="get_one_now_container" style={{ textAlign: 'center', marginTop: '12px' }}>
       <a
@@ -87,7 +85,7 @@ This wiki explains how to **fine-tune NVIDIA Isaac GR00T N1.6** for the **LeRobo
 - 🛠️ Troubleshooting tips and common pitfalls  
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/other/form.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/other/form.png" alt="Sign-up form for Isaac GR00T N1.6 LeRobot guide" />
 </div>
 
 <p></p>
@@ -372,7 +370,7 @@ You can download the pre-trained model weights (
 
 Select the content shown in the image below and click download. Place the downloaded files in the same folder.
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/dl-1.6.png" width="800"/>
+  <img src="https://files.seeedstudio.com/wiki/other/dl-1.6.png" width="800" alt="Download page for Isaac GR00T N1.6 pre-trained model" />
 </div>
 
 
@@ -390,7 +388,7 @@ python gr00t/experiment/launch_finetune.py --help
 
 If you're using a single GPU for fine-tuning, you need to modify `/Isaac-GR00T/gr00t/data/dataset/factory.py` according to the red highlighted section in the image below:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/modify-gr00t.png" width="800"/>
+  <img src="https://files.seeedstudio.com/wiki/other/modify-gr00t.png" width="800" alt="Terminal output listing GR00T training arguments" />
 </div>
 
 ```python
@@ -476,7 +474,7 @@ Where `--robot.port` parameter should be modified according to your actual seria
 
 After launching the inference request, you can see the action sequence output by GR00T N1.6 in the terminal. Each inference produces eight actions:
 
-<div align="center"> <img src="https://files.seeedstudio.com/wiki/other/gr00t-infer.jpg" width="800"/> </div>
+<div align="center"> <img src="https://files.seeedstudio.com/wiki/other/gr00t-infer.jpg" width="800" alt="GR00T inference terminal on Jetson AGX Orin 64G" /> </div>
 
 The author's inference results of GR00T N1.6 on AGX Orin 64G are shown in the video below. **The first half shows** the inference output in the terminal after starting the GR00T N1.6 program—you can see that eight actions are output per inference. **The second half** demonstrates the real-world result: the robot arm successfully grasping fruit and placing it onto a plate.
 <div class="video-container">

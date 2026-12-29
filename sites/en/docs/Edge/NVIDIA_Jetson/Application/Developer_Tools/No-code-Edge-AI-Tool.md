@@ -36,7 +36,7 @@ With just a few simple commands, the environment can be downloaded and deployed,
 
 In this example, we'll go over how to download and install what we need under a fresh NVIDIA Jetson system, then open the Edge AI Tool and perform object detection with a live camera. Below is an overview of the steps.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/node-red/step.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/node-red/step.png" alt="Initial preparation step for connecting reComputer Jetson Nano" /></div>
 
 1. Download and deploy
 2. Place blocks
@@ -55,11 +55,11 @@ Before you start, you will need to have the following hardware ready.
   </thead>
   <tbody>
     <tr>
-      <td><img src="https://files.seeedstudio.com/wiki/node-red/reComputer-Jetson-Nano.jpg" width={210} /></td>
+      <td><img src="https://files.seeedstudio.com/wiki/node-red/reComputer-Jetson-Nano.jpg" width={210} alt="reComputer Jetson Nano edge AI hardware overview" /></td>
       <td><a href="https://www.seeedstudio.com/Jetson-10-1-A0-p-5336.html">reComputer J1010 with Jetson Nano module</a><br />or <br /><a href="https://www.seeedstudio.com/Jetson-10-1-H0-p-5335.html">reComputer J1020 with Jetson Nano module</a></td>
     </tr>
     <tr>
-      <td><img src="https://files.seeedstudio.com/wiki/node-red/3.png" width={210} /></td>
+      <td><img src="https://files.seeedstudio.com/wiki/node-red/3.png" width={210} alt="Hardware requirements checklist for Jetson Nano edge AI setup" /></td>
       <td>Logitech C270 HD Webcam<br />or<br /><a href="https://developer.nvidia.com/embedded/jetson-partner-supported-cameras?t1_camera-interface=USB&t1_max-resolution=4K&t1_supported-jetson-products=Nano" target="_blank" rel="noopener noreferrer">other V4L2 USB Camera supported by Jetson</a></td>
     </tr>
   </tbody>
@@ -80,7 +80,7 @@ cat /etc/nv_tegra_release
 
 And the output should look like this
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/node-red/check-jp-version.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/node-red/check-jp-version.png" alt="Terminal command checking JetPack version on Jetson Nano" /></div>
 
 **Note:** R32.7.1 corresponds to JetPack 4.6.1
 
@@ -115,11 +115,11 @@ Once the installation is complete, use the Google Chrome browser that comes with
 
 You can also enter the IP address plus the port number (1880) in the address bar to access the action page.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/6.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/6.png" alt="Node-RED palette with no-code Edge AI blocks ready to place" /></div>
 
 We can see the distribution of Edge AI Tool operations in the diagram below.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/8.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/8.png" alt="Dragging an AI block from palette onto Node-RED canvas" /></div>
 
 - **Block Area:** This area is home to a number of blocks that can be manipulated by the user.
 
@@ -129,7 +129,7 @@ We can see the distribution of Edge AI Tool operations in the diagram below.
 
 In the Block Area, there is a section called **seeed recomputer** where we will focus on the use of these three blocks.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/7.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/7.png" alt="Node-RED block properties panel for Edge AI configuration" /></div>
 
 - **video input:** This lock is used to get the video stream from the camera input. This block can be set up to select a webcam or a local V4L2 USB camera etc.
 
@@ -139,27 +139,27 @@ In the Block Area, there is a section called **seeed recomputer** where we will 
 
 Next we can take a look at the composition of the blocks. Take the building block **video input** as an example.
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/12.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/12.png" alt="Multiple Edge AI blocks placed and wired on canvas" /></div>
 
 To the left of this block there is a square blue area. When this area is hidden, it means that the video streaming input is turned off.
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/11.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/11.png" alt="Camera block placed for Edge AI image input" /></div>
 
 When this area is displayed, it means that the video streaming input is switched on.
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/13.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/13.png" alt="Model block selected for object detection workflow" /></div>
 
 Similarly, the video view block has a square block like this on the right side. Hide turns off the display of the video stream output, the opposite is true.
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/14.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/14.png" alt="Output block configured to display detection results" /></div>
 
 If there is a blue dot in the top right of the block, this is a reminder that the block has been edited, but not deployed. By the way, the whole project runs and needs to be programmed with blocks and deployed before the results are shown.
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/15.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/15.png" alt="Deploy button for running no-code Edge AI workflow" /></div>
 
 The grey square to the right of the block is where the blocks are connected. Left mouse click here and drag it to the next block to the left of the connection, then you can connect the two blocks to form a program flow.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/16.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/16.png" alt="Node-RED debug output from Edge AI workflow run" /></div>
 
 It should be noted that the program flow is executed from **left to right** in this order, and that the left-hand join can only be connected to the right-hand join.
 
@@ -167,15 +167,15 @@ If there is no join to the left of the block, it should be used as the start nod
 
 A block with two joints, like **object detection**, means that several different contents can be output to the block. It is then possible to output both video streams and logs.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/17.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/17.png" alt="Dashboard UI showing Edge AI detection status" /></div>
 
 The blocks are also very easy and quick to use. You can drag the block you want to use by long pressing the left mouse button and then drag it to the Programming Area of the main screen.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/9.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/9.png" alt="Block library categories for no-code Edge AI tools" /></div>
 
 Based on the above description of the blocks, we can design a simple block procedure as follows.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/18.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/18.png" alt="Completed no-code Edge AI workflow with connected blocks" /></div>
 
 The program shown above is the one that takes the input video stream from the camera and then uses model detection to input the result of recognising the object.
 
@@ -185,7 +185,7 @@ Once the blocks have been placed, we still need to make a simple configuration o
 
 Let's start by setting up the **video input** block.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/19.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/19.png" alt="Live video feed with object detection bounding boxes" /></div>
 
 - **Device type:** Here you can set the type of camera you have, currently two types of camera are supported, webcam and local camera.
 
@@ -193,13 +193,13 @@ Let's start by setting up the **video input** block.
 
 - **URL:** If you have selected a webcam, the Video field will become a URL. Here please fill in the input source of the webcam.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/20.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/20.png" alt="Results panel listing detected objects and scores" /></div>
 
 - **Resolution:** Select your camera resolution here. Selecting the wrong resolution may result in a runtime error.
 
 For **object detection** block, the settings are as follows.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/21.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/21.png" alt="Annotated image frame from Edge AI object detection" /></div>
 
 - **Model name:** Here you select the model name for object recognition, currently only the COCO dataset is supported.
 
@@ -215,15 +215,15 @@ For **object detection** block, the settings are as follows.
     - 5 captions per image
     - 250,000 people with keypoints
 
-    <div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/node-red/22.png"/></div>
+    <div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/node-red/22.png" alt="Performance metrics panel showing FPS and latency" /></div>
 
 Once you have done so, click on the **deploy** button in the top right hand corner of the interface and the program stream will start running.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/23.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/23.png" alt="Alert panel triggered by detected target objects" /></div>
 
 If everything is OK, you can see that the objects identified by the video stream are circled by boxes and given confidence values.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/24.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/24.png" alt="Saved detection outputs from Edge AI workflow" /></div>
 
 ## In-depth Operation
 
@@ -237,15 +237,15 @@ In addition to the blocks in the blocks section, we can download as many blocks 
 
 In the Setup Area on the right, there is a button for more options, we select **Manage palette**.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/25.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/25.png" alt="Blocks download interface for Edge AI tool" /></div>
 
 On the pop-up page, you can see the installed blocks and select **Install** to download more blocks. Here, we take the example of the mailbox block.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/27.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/27.png" alt="Downloading additional blocks into Node-RED palette" /></div>
 
 After installation, the newly installed blocks can be seen at the bottom of the blocks section.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/30.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/30.png" alt="Installed Edge AI blocks visible in Node-RED palette" /></div>
 
 ### Importing others projects
 
@@ -253,11 +253,11 @@ There are times when perhaps you would like to share your interesting projects f
 
 In the Setup Area on the right, there is a button for more options, we select **Import**.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/33.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/33.png" alt="Import project dialog for Edge AI workflow file" /></div>
 
 Next we can paste the code we have shared or obtained in the pop-up window.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/34.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/34.png" alt="Selecting JSON file to import Edge AI project" /></div>
 
 In this example, we will share with you a wonderful project that focuses on the ability to detect, in real time, whether someone has entered the environment through a camera and send an email notification if a person is detected.
 
@@ -408,17 +408,17 @@ Note that the code is not directly usable, you will need to fill in `"rtsp": "",
 
 When everything is ready, the block program works and pushes you an email when it detects activity.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/36.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/36.png" alt="Imported Edge AI project displayed on Node-RED canvas" /></div>
 
 In this project, two new blocks are used, **switch** and **email**.
 
 The switch building block is where you feel the program is going based on the judgement information you set. For example, in this program I have named the switch block **person intrusion detected** and filled in the property **payload.labels**. **payload.labels** is the key value of the previous block **object detection**. When the value of the property is equal to **person**, the block connected after switch is executed.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/31.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/31.png" alt="Project list used to import existing Edge AI workflows" /></div>
 
 The email block is a little easier to set up, you just need to fill in the email address and server address that you want to receive messages from, depending on the protocol your mailbox supports.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/32.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/32.png" alt="Confirmation message after importing Edge AI project" /></div>
 
 Of course, if you copy the code directly and complete the code changes, you can make no further changes to the blocks. If you are more comfortable using the graphical interface, you can also complete the configuration of these elements in the block settings.
 
@@ -442,7 +442,7 @@ Please use the following command to see if the docker installation is correct. Y
 sudo docker image ls
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/37.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/37.png" alt="No-code Edge AI debug screen for missing results or error troubleshooting" /></div>
 
 If the installation matches the image, then check the running status of the launched docker using the following command.
 
@@ -450,7 +450,7 @@ If the installation matches the image, then check the running status of the laun
 sudo docker ps
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/38.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/38.png" alt="No-code Edge AI tool debug log or error view when results cannot be observed" /></div>
 
 If there is no docker started as in the picture above, try restarting the docker or check if the model and system version of the device match the requirements.
 

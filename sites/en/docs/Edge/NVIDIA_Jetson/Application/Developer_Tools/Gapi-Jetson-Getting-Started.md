@@ -19,7 +19,7 @@ url: https://wiki.seeedstudio.com/gapi_getting_started-with_jetson/
 
 The project's goal is to accelerate the speed of creating pilots and demos of Jetson AI Lab achievements into real world environments. "On Device" generative AI doesn't mean it has to live on an island!
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/GapiGIF.gif"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/GapiGIF.gif" alt="Animated Gapi workflow demo on NVIDIA Jetson devices" /></div>
 
 - Workflow engine with low code UI with dozens of open integrations and customizable clients for mobile web and desktop.
 - Micro service framework for wrapping Jetson containers (Ollama, Whisper, Piper TTS, etc. are done, with more coming). Or wrap your own models/code and integrate it into Workflows.
@@ -30,7 +30,7 @@ The project's goal is to accelerate the speed of creating pilots and demos of Je
 
 Embeddable API gateway software that runs in the background with a low code workflow UI for testing. The server is a message hub and state machine for workflow 'nodes' that talk to Micro Services. Think of it as connective-tissue for applications.
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/GapiDiagram3.png"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/GapiDiagram3.png" alt="Gapi server architecture diagram showing components and connections" /></div>
 
 :::note
 A Micro Service is a process that runs some wrapper python scripts that integrates custom code/models into Workflows using a streaming API.
@@ -71,15 +71,15 @@ echo "You may need to hit Enter now. Afterwards the Docker container 'gapi' s
 
 Workflows visually connect the execution and flow of data between Nodes.
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/gapi-diagram-pic.png"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/gapi-diagram-pic.png" alt="Gapi workflow diagram showing stages and interactions" /></div>
 
 A Transaction (or single firing) has "Rolling Input" data it accumulates as Node to Node steps each talk to Micro Services and APIs. All Nodes enjoy variables and flow control using familiar json and javascript concepts.
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/switchproperties.png"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/switchproperties.png" alt="Workflow switch properties panel with configurable options" /></div>
 
 Each Node can append or reference the rolling data in the Transaction while making decisions along the way.
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/visualfeedback.png"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/visualfeedback.png" alt="Workflow visual feedback screen showing status and results" /></div>
 
 Watch live Transactions as they start from clients, webhooks and published messages from Micro Services with visual feedback and debugging.
 
@@ -87,21 +87,21 @@ Watch live Transactions as they start from clients, webhooks and published messa
 
 A Micro Service is a process that runs a wrapper python script that integrates your custom code/models so they can integrate into Gapi Workflows.
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/MicroServices2.png"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/MicroServices2.png" alt="Microservices architecture diagram with service interactions" /></div>
 
 You can run a Micro Service wherever you like and connect it to a Gapi Server via the streaming, hybrid binary+json message protocol.
 
 There are some out-of-the-box “Community Micro Services" that we integrate, test and pack into Docker images. When you run them, they auto integrate, load NVIDIA layers correctly and offer logging to the host system.
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/MicroServices3.png"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/MicroServices3.png" alt="Microservices deployment diagram showing containers and services" /></div>
 
 Even better, create your own! Just implement an on_message Python handler to process requests and respond. The rest is handled for you.
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/MicroServices4.png"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/MicroServices4.png" alt="Microservices management interface listing services and status" /></div>
 
 Think of a Micro Service as a simple wrapper to some code or model you have. It works the same as any other Node inside a Workflow. When it's your Micro Service Node's turn your on_message function will be called. Your script gets the rolling Transaction data for context and you then publish your data directly back into the flow.
 
-<div align="center"><img width ="800" src="https://genainerds.com/assets/img/MicroServices1.png"/></div>
+<div align="center"><img width ="800" src="https://genainerds.com/assets/img/MicroServices1.png" alt="Microservices overview diagram with independent services" /></div>
 
 ## Running the Community Micro Services
 
@@ -120,7 +120,7 @@ Think of a Micro Service as a simple wrapper to some code or model you have. It 
 
 ## Congrats! You Can Go Through the Workflow Tips Now
 
-<div align="center"><img width ="1000" src="https://genainerds.com/assets/img/WorkflowsHome.png"/></div>
+<div align="center"><img width ="1000" src="https://genainerds.com/assets/img/WorkflowsHome.png" alt="Workflows home page with tips and completed onboarding status" /></div>
 
 ## Tech Support & Product Discussion
 

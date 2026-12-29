@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/Jetson-Mate/
 
 # Jetson Mate Getting Started
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/banner-2.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/banner-2.png" alt="Jetson Mate getting started banner with product branding" /></div>
 
 **Jetson Mate** is a carrier board which can install up to **4 Nvidia Jetson Nano/NX SoMs**. There is an on board **5-port gigabit switch enabling the 4 SoMs to communicate with each other**. All the 3 peripheral SoMs can be powered on or off separately. With a 65W 2-Port PD charger, for Jetson Nano SoMs or a 90W 2-Port PD charger for Jetson NX SoMs, and one ethernet cable, developers can easily build their own Jetson Cluster.
 
@@ -38,9 +38,9 @@ url: https://wiki.seeedstudio.com/Jetson-Mate/
 
 ## Hardware Overview
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/JetsonMate.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/JetsonMate.png" alt="Jetson Mate hardware overview product photo" /></div>
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/JetsonMate-2.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/JetsonMate-2.png" alt="Jetson Mate hardware overview showing device exterior and ports" /></div>
 
 ## Getting Started
 
@@ -368,7 +368,7 @@ kubectl get nodes
 
 Here’s the sample output:
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture1.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture1.png" alt="Terminal screenshot configuring Kubernetes on Jetson Mate" /></div>
 
 tag as node for the worker.
 
@@ -378,7 +378,7 @@ kubectl label node se3 node-role.kubernetes.io/worker=worker
 kubectl label node se4 node-role.kubernetes.io/worker=worker
 ```
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture2.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture2.png" alt="Terminal output confirming Kubernetes configuration status" /></div>
 
 ## Validating a successful EGX 2.0 installation
 
@@ -517,11 +517,11 @@ Create a jupyter GPU pod:
  kubectl expose deployment cluster-deployment --port=8888 --type=LoadBalancer 
  ```
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture3.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture3.png" alt="Jupyter notebook interface running on Kubernetes" /></div>
 
  Here you can see that the jupyter cluster has external access on port 31262. So we use `http://se1.local:31262` to visit the jupyter.
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture4.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture4.png" alt="Terminal output configuring Jupyter service on Kubernetes" /></div>
 
 We can use the following code to check the number of GPUs available, we only have 3 workers, and the number of GPUs available is 3.
 

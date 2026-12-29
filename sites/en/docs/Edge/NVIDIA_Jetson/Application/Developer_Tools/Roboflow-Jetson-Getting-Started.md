@@ -29,7 +29,7 @@ This wiki guide explains how to easily deploy AI models using [Roboflow](https:/
 and foundation models like CLIP and SAM.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/9.gif
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="NVIDIA Jetson hardware setup for Roboflow Inference" /></div>
 
 ## Prerequisites
 
@@ -72,7 +72,7 @@ Roboflow offers 50,000+ ready-to-use AI models for everyone to get started with 
 - **Step 2:** Here the model name will follow the format "model_name/version". In this case, it is **people-detection-general/7**. We will use this model name later in this wiki when we start inferencing.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/1.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Roboflow Universe page showing available computer vision models" /></div>
 
 ## Obtain Roboflow API Key
 
@@ -83,7 +83,7 @@ Now we need to obtain a Roboflow API key for the Roboflow inference server to wo
 - **Step 2:** Sign in to the account, navigate to `Projects > Workspaces > <your_workspace_name> > Roboflow API`, and click **Copy** next to "Private API Key" section
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/2.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Roboflow dashboard displaying API key generation settings" /></div>
 
 Keep this private key because we will be needing it later.
 
@@ -168,7 +168,7 @@ inference.Stream(
 Finally, you will see the result as follows
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/11.gif
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Terminal installing Roboflow package using pip command" /></div>
 
 ---
 
@@ -190,7 +190,7 @@ sudo docker run --network=host --runtime=nvidia roboflow/roboflow-inference-serv
 If you see the following output, the inference server has started successfully
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/3.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Jetson server configuration for Roboflow Inference" /></div>
 
 #### Client Setup - Jetson/ PC
 
@@ -247,7 +247,7 @@ sudo docker ps
 ```
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/5.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Terminal commands setting up Roboflow server on Jetson" /></div>
 
 - **Step 4:** Start a Docker container based on the Docker image that you just built
 
@@ -258,7 +258,7 @@ docker run --privileged --net=host --runtime=nvidia roboflow/roboflow-inference-
 If you see the following output, the inference server has started successfully
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/6.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Roboflow server running on Jetson with inference endpoint" /></div>
 
 #### Client Setup - Jetson/ PC
 
