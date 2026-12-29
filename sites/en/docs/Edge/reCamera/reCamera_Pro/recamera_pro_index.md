@@ -9,7 +9,7 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro
 sku: 10003420
 last_update:
-  date: '2026-12-22'
+  date: '2026-12-28'
   author: Seeed Studio
 url: https://wiki.seeedstudio.com/recamera_pro/
 createdAt: '2026-09-21'
@@ -90,9 +90,9 @@ New to reCamera Pro? Follow these three steps in order:
 
 ### 7. Troubleshooting
 
-- [Troubleshoot by symptom](/recamera_pro_faqs/)
-- [Collect logs for support](/recamera_pro_collect_logs/)
-- [API call troubleshooting](/recamera_pro_api_faq/)
+- [Troubleshoot by symptom](/recamera_pro_qa/#troubleshoot-by-symptom)
+- [Collect logs for support](/recamera_pro_qa/#collect-logs-for-support)
+- [API call troubleshooting](/recamera_pro_qa/#troubleshoot-api-calls)
 
 ## Capabilities at a glance
 
@@ -110,4 +110,4 @@ New to reCamera Pro? Follow these three steps in order:
 - First time here? Start with the [default getting-started route](#default-getting-started-route) above.
 - Bringing your own model? Go to [Use Your Own Model](/recamera_pro_model_path/).
 - Writing code? Go to [Develop Your Own App](/recamera_pro_dev_path/).
-- Something not working? See [Troubleshooting](/recamera_pro_faqs/).
+- Something not working? See [Troubleshooting](/recamera_pro_qa/).
