@@ -8,9 +8,10 @@ keywords:
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_hardware_specifications
 sku: 10003420
-sidebar_position: 2
+sidebar_position: 1
+sidebar_label: 'Hardware Specifications and Pinout'
 last_update:
-  date: 12/18/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-06-01'
 updatedAt: '2026-12-18'
@@ -56,7 +57,7 @@ The reCamera Pro is rated for an operating temperature of **-20°C to 50°C**, s
 
 ### Q2: How do I export logs when something goes wrong?
 
-The recommended way is the Web UI: open **Terminal → System Log** and download the log files right after the problem occurs — see [Collect Logs for Support](/recamera_pro_collect_logs/) for the full procedure.
+The recommended way is the Web UI: open **Terminal → System Log** and download the log files right after the problem occurs — see [Collect Logs for Support](/recamera_pro_qa/#collect-logs-for-support) for the full procedure.
 
 If you prefer SSH, replace `<device-ip>` with your device's IP address:
 

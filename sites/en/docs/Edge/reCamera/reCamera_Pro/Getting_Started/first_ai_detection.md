@@ -11,7 +11,7 @@ slug: /recamera_pro_getting_started
 sku: 10003420
 sidebar_position: 1
 last_update:
-  date: 10/15/2026
+  date: 12/28/2026
   author: Sizhao zhou
 url: https://wiki.seeedstudio.com/recamera_pro_getting_started/
 createdAt: '2026-09-21'
@@ -82,7 +82,7 @@ Make sure the USB Type-C cable is properly connected and the green LED is solid 
 ![Web login and main interface diagram](https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/web_login.png)
 
 :::tip Cannot reach 192.168.42.1 on Windows?
-If the page fails to load, the Windows virtual network adapter usually did not obtain an IP address automatically. See [Troubleshoot by symptom](/recamera_pro_faqs/) for the step-by-step adapter fix.
+If the page fails to load, the Windows virtual network adapter usually did not obtain an IP address automatically. See [Troubleshoot by symptom](/recamera_pro_qa/#troubleshoot-by-symptom) for the step-by-step adapter fix.
 :::
 
 :::info Want to go wireless?
