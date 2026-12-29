@@ -27,22 +27,21 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 5 · Capítulo 25 · Teoría</span>
-    <h2>25. Planificación de Trayectorias y Control del Brazo Robótico</h2>
-    <p>
-      Capítulo 25 del Curso de Introducción a la IA Física de Seeed: trayectoria frente a recorrido, interpolación en espacio articular y en espacio cartesiano, polinomios lineales, cúbicos y quínticos, y la orden de par construida a partir de feedforward (modelo y gravedad) más corrección de error por feedback.
-    </p>
+    <span className="eyebrow">Etapa 5 · Capítulo 25</span>
+    <h1>Planificación de trayectorias y control del brazo robótico</h1>
+    <p>Compare trayectorias y caminos, practique interpolación lineal y polinómica, y vea cómo la realimentación y la compensación suavizan el movimiento del brazo.</p>
     <div className="hero-actions">
-      <a href="#path-trajectory">Recorrido vs trayectoria</a>
+      <a href="#overview">Descripción del capítulo</a>
       <a href="#interpolation">Interpolación</a>
-      <a href="#control">Feedforward y feedback</a>
     </div>
   </div>
 </section>
+
+<a id="overview"></a>
 
 ## 25.1 Objetivos de Aprendizaje
 
@@ -183,7 +182,7 @@ trayectoria articular resultante respeta los límites articulares y se mantiene 
 el recorrido en espacio cartesiano y la temporización en espacio articular.
 :::
 
-## 25.4 Interpolación Lineal
+### 25.4 Interpolación Lineal
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-25/ch25-04.png" alt="Por qué la interpolación lineal provoca sacudidas" />
@@ -228,8 +227,7 @@ $$
 El "tirón" de arranque/parada es el problema central — por eso las trayectorias más finas usan polinomios cúbicos/quínticos.
 
 <a id="interpolation"></a>
-
-## 25.5 Interpolación Polinómica
+### 25.5 Interpolación Polinómica
 
 **Por qué se necesitan polinomios**
 

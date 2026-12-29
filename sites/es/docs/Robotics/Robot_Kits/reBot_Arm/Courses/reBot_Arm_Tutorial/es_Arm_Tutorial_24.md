@@ -26,23 +26,21 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 5 · Capítulo 24 · Teoría</span>
-    <h2>24. Cinemática directa, cinemática inversa y el Jacobiano</h2>
-    <p>
-      Capítulo 24 del Curso de Introducción a la IA Física de Seeed: espacio articular frente a espacio cartesiano, cinemática directa a partir de parámetros DH y URDF, cinemática inversa y sus soluciones múltiples o inexistentes, el Jacobiano y la cinemática de velocidades, singularidades y mínimos cuadrados amortiguados, y CI analítica frente a numérica.
-    </p>
+    <span className="eyebrow">Etapa 5 · Capítulo 24</span>
+    <h1>Cinemática directa, cinemática inversa y el jacobiano</h1>
+    <p>Use el espacio articular y el cartesiano para entender la cinemática directa e inversa, los jacobianos y las singularidades.</p>
     <div className="hero-actions">
-      <a href="#espacio-articular-cartesiano">Articular vs cartesiano</a>
+      <a href="#overview">Descripción del capítulo</a>
       <a href="#fk">Cinemática directa</a>
-      <a href="#ik">Cinemática inversa</a>
-      <a href="#jacobiano">Jacobiano</a>
     </div>
   </div>
 </section>
+
+<a id="overview"></a>
 
 ## 24.1 Temas principales
 
@@ -257,7 +255,6 @@ En la industria el lazo se cierra alrededor de las posiciones articulares medida
 
 **En una frase:** CI numérica = **vigilar el error y acercarse al objetivo poco a poco** — universal, efectiva y estable.
 
-
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-24/ch24-06.png" alt="CI analítica frente a CI numérica" />
 </div>
@@ -291,7 +288,7 @@ $$
 
 **En una frase:** el Jacobiano "aplana localmente" la ecuación de IK no lineal en una lineal; resolver la velocidad e integrarla converge a la pose objetivo.
 
-## 24.8 Singularidades
+### 24.8 Singularidades
 
 En una **singularidad** el brazo pierde la capacidad de mover el efector final en una o más direcciones: sin importar cómo se muevan las articulaciones, el extremo no puede moverse en esa dirección.
 

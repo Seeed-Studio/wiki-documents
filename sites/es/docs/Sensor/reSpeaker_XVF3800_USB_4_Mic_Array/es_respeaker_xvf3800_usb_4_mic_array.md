@@ -10,7 +10,7 @@ last_update:
   date: 11/16/2026
   author: Kasun Thushara
 createdAt: '2025-08-20'
-updatedAt: '2026-11-16'
+updatedAt: '2026-12-18'
 url: https://wiki.seeedstudio.com/es/respeaker_xvf3800_introduction/
 ---
 
@@ -32,19 +32,25 @@ El reSpeaker XVF3800 USB 4-Mic Array es una matriz circular profesional de 4 mic
 
 - **Actualización del chip** :De XVF3000 a XVF3800
 
-- **Matriz de cuatro micrófonos** :4 micrófonos de alto rendimiento en disposición circular para capturar voz de campo lejano en 360° hasta 5 metros
+- **Matriz de cuatro micrófonos** :4 micrófonos de alto rendimiento en disposición circular para captura de voz de campo lejano de 360° hasta 5 metros
 
 - **Procesamiento de audio avanzado** :Impulsado por XVF3800 con AEC, formación de múltiples haces, eliminación de reverberación, detección de DoA, supresión dinámica de ruido y rango de AGC de 60 dB
 
-- **Número de serie único del dispositivo** :El número de serie integrado permite implementaciones con múltiples dispositivos y una gestión avanzada de estos
+- **Número de serie único del dispositivo** :El SN integrado permite implementaciones con múltiples dispositivos y una gestión avanzada de dispositivos
 
-- **Dos modos de funcionamiento** :Modo USB de conexión inmediata para conectarse al instante a un PC y modo INT-Device (I2S) para integrarse con sistemas embebidos, configurables mediante comandos USB o I2C al cambiar el firmware correspondiente
+- **Dos modos de funcionamiento** :Modo USB de conexión inmediata para conectividad instantánea con PC y modo INT-Device (I2S) para integración con sistemas embebidos, configurables mediante comandos USB o I2C al cambiar el firmware correspondiente
 
 - **Compatible con código abierto** :Funciona con dispositivos anfitriones USB (Windows, macOS, Raspberry Pi OS) y dispositivos anfitriones I2S (XIAO Serie, ESP32, Arduino).
 
 - **Indicadores visuales** :Los LED RGB programables y los indicadores de estado muestran los estados del dispositivo y la actividad de voz
 
 - **Calidad de audio igual o superior** :en comparación con el modelo anterior
+
+- **Amplificador de altavoz integrado**: Permite conectar un altavoz de 5 W y 4 Ω mediante el conector JST y proporciona una salida AUX de 3,5 mm para auriculares.
+
+:::note
+Cuando tanto el conector de audio de 3,5 mm como el altavoz JST están conectados, el audio se reproduce únicamente a través del conector de audio de 3,5 mm y el altavoz JST se silencia automáticamente.
+:::
 
 ## Descripción general del hardware
 
@@ -55,10 +61,10 @@ El reSpeaker XVF3800 USB 4-Mic Array es una matriz circular profesional de 4 mic
 | **Componente / Característica**       | **Descripción**                                                                                      |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------- |
 | **Procesador de audio principal**      | **XMOS XVF3800**, gestiona el procesamiento de audio, incluidos AEC, formación de haces, supresión de ruido, etc.       |
-| **Matriz de micrófonos**          | **Cuatro micrófonos MEMS PDM** en disposición circular, compatibles con la **captura de voz de campo lejano en 360° (5 m)**. |
+| **Matriz de micrófonos**          | **Cuatro micrófonos MEMS PDM** en disposición circular, compatibles con **captura de voz de campo lejano de 360° (5 m)**. |
 | **Códec de audio**               | **TLV320AIC3104**, gestiona la conversión y salida de audio.                                              |
 | **Amplificador**               | **LM48511**, amplificador de clase D                                              |
-| **LED RGB**                  | **12 LED RGB WS2812** direccionables individualmente para indicadores visuales (p. ej., estado, actividad de voz). |
+| **LED RGB**                  | **12 LED RGB WS2812** direccionables individualmente para indicaciones visuales (p. ej., estado, actividad de voz). |
 | **Botón de silencio**               | Púlsalo para **silenciar o activar** la entrada del micrófono.                                                       |
 | **LED indicador de silencio**        | Se enciende (normalmente en rojo) para indicar que el audio está silenciado.                                               |
 | **Botón de reinicio**              | Reinicio por hardware de la placa o el sistema.                                                                 |
@@ -66,23 +72,23 @@ El reSpeaker XVF3800 USB 4-Mic Array es una matriz circular profesional de 4 mic
 | **Conector AUX de 3,5 mm para auriculares**  | Salida de audio para auriculares o altavoces activos.                                                      |
 | **Conector de altavoz**         | **Interfaz JST para altavoz**, compatible con **altavoces amplificados de 5 W**.                                       |
 | **Contactos de depuración**                | Acceso de depuración para **XTAG4** u otros programadores.                                                     |
-| **Conectores I2C e I2S**         | Conectores accesibles para la **comunicación I2C e I2S** con dispositivos externos.                             |
+| **Conectores I2C e I2S**         | Conectores accesibles para **comunicación I2C e I2S** con dispositivos externos.                             |
 | **Contactos de E/S sin usar (XIAO)**     | Contactos de soldadura de E/S adicionales conectados al módulo XIAO.                                                 |
 | **Comunicación I2S e I2C**   | Permite la conexión a dispositivos anfitriones externos como Raspberry Pi, PC, etc., mediante estos protocolos.             |
 | **Modos USB e INT-Device**    | Funcionamiento en dos modos: USB de conexión inmediata o modo de dispositivo interno INT mediante I2S.                          |
-| **Número de serie único**      | **Número de serie del dispositivo** integrado para identificación y gestión de múltiples dispositivos.                               |
+| **Número de serie único**      | **SN del dispositivo** integrado para identificación y gestión de múltiples dispositivos.                               |
 | **Compatibilidad con código abierto** | Funciona con **Arduino, Raspberry Pi, PC/Mac** y es compatible con **XIAO Serie**.                   |
-| **Funciones de audio avanzadas**   | AEC, formación de haces, eliminación de reverberación, **detección de DoA**, supresión de ruido basada en DNN, AGC de 60 dB.         |
+| **Funciones de audio avanzadas**   | AEC, formación de haces, eliminación de reverberación, **detección de DoA**, supresión de ruido basada en DNN y AGC de 60 dB.         |
 | **Indicadores visuales**           | El estado del dispositivo y la actividad de audio se muestran mediante **patrones de LED RGB** e **indicadores de estado**.            |
 | **Calidad de audio**             | Igual o superior a la de los **diseños anteriores basados en XVF3000**.                                         |
 
 :::note
-El reSpeaker XVF3800 se ofrece en dos variantes: una sin XIAO y otra con XIAO ESP32S3 integrado. La versión sin XIAO funciona con el firmware USB predeterminado. Para usar la versión con XIAO integrado, debes flashear el firmware compilado para el **modo INT-Device (I2S)**. Para obtener instrucciones detalladas de configuración, consulta la [guía oficial de la wiki](/es/respeaker_xvf3800_xiao_getting_started).
+El reSpeaker XVF3800 se ofrece en dos variantes: una sin XIAO y otra con el XIAO ESP32S3 integrado. La versión sin XIAO funciona con el firmware USB predeterminado. Para usar la versión con XIAO integrado, debes flashear el firmware creado para el **modo INT-Device (I2S)**. Para obtener instrucciones detalladas de configuración, consulta la [guía oficial de la wiki](/es/respeaker_xvf3800_xiao_getting_started).
 :::
 
 ### Compatibilidad con XIAO ESP32S3
 
-- Entrada/salida I2S estéreo con múltiples opciones de salida; interfaz I2C para configurar y gestionar los parámetros del XVF3800.
+- Entrada y salida I2S estéreo con múltiples opciones de salida; interfaz I2C para configurar y gestionar los parámetros del XVF3800.
 - Reinicio de XIAO mediante un pin de E/S
 - Interfaz y contactos de soldadura
 
@@ -94,17 +100,17 @@ El reSpeaker XVF3800 se ofrece en dos variantes: una sin XIAO y otra con XIAO ES
 
 ### Descripción general de GPIO
 
-El reSpeaker XVF3800 ofrece 3 pines de entrada (GPI) y 5 pines de salida (GPO) para control externo. Puedes usarlos para leer el estado de los botones o controlar hardware como el LED de silencio, el amplificador o los LED.
+El reSpeaker XVF3800 ofrece 3 pines de entrada (GPI) y 5 pines de salida (GPO) para control externo. Puedes utilizarlos para leer el estado de los botones o controlar componentes de hardware como el LED de silencio, el amplificador o los LED.
 
 | **Nombre del pin** | **Dirección** | **Función**                                         |
 |--------------|---------------|------------------------------------------------------|
-| X1D09        | Entrada (RO)    | Estado del botón de silencio (alto cuando está suelto)              |
+| X1D09        | Entrada (RO)    | Estado del botón de silencio (nivel alto al soltarlo)              |
 | X1D13        | Entrada (RO)    | Flotante                                             |
 | X1D34        | Entrada (RO)    | Flotante                                             |
 | X0D11        | Salida (RW)   | Flotante                                             |
-| X0D30        | Salida (RW)   | Control del LED de silencio y del silencio del micrófono (alto = silenciado)            |
-| X0D31        | Salida (RW)   | Activación del amplificador (bajo = activado)                     |
-| X0D33        | Salida (RW)   | Control de alimentación de los LED WS2812 (alto = encendido)                 |
+| X0D30        | Salida (RW)   | Control del LED de silencio y del silencio del micrófono (nivel alto = silencio)            |
+| X0D31        | Salida (RW)   | Activación del amplificador (nivel bajo = activado)                     |
+| X0D33        | Salida (RW)   | Control de alimentación de los LED WS2812 (nivel alto = encendido)                 |
 | X0D39        | Salida (RW)   | Flotante                                             |
 
 ## Primeros pasos
@@ -120,7 +126,7 @@ El reSpeaker XVF3800 ofrece 3 pines de entrada (GPI) y 5 pines de salida (GPO) p
 
 :::note
 
-Para garantizar una captación de voz óptima y el correcto funcionamiento de los algoritmos de audio, asegúrate de que el puerto del micrófono (entrada del micrófono / orificio de sonido) situado en la parte posterior del dispositivo esté orientado hacia la fuente de sonido. El puerto del micrófono se encuentra en el lado que lleva impreso el logotipo de Seeed Studio.
+Para garantizar una captación de voz óptima y el correcto funcionamiento de los algoritmos de audio, asegúrate de que el puerto del micrófono (entrada de micrófono / orificio de sonido) situado en la parte posterior del dispositivo esté orientado hacia la fuente de sonido. El puerto del micrófono se encuentra en el lado donde está impreso el logotipo de Seeed Studio.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/mic-outlet.png" alt="pir" width={800} height="auto"/></p>
 :::
@@ -145,9 +151,9 @@ Puedes observar cómo la matriz de LED sigue la dirección de la voz entrante.
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/mute.jpg" alt="pir" width={600} height="auto"/></p>
 
 El **botón de silencio** de tu reSpeaker se utiliza para **desactivar temporalmente la captura de voz** de la matriz de micrófonos.
-¿Qué ocurre cuando pulsas el botón de silencio?
+¿Qué sucede cuando pulsas el botón de silencio?
 
-- Los **micrófonos se silencian**: las voces externas dejan de capturarse o procesarse.
+- Los **micrófonos se silencian**: las voces externas dejan de captarse o procesarse.
 - Se **enciende un LED rojo** para indicar que el **modo de silencio está activo**.
 - Esto significa que el reSpeaker **no enviará ninguna entrada de audio** a tu ordenador o dispositivo anfitrión.
 
@@ -171,16 +177,16 @@ Aquí puedes ver cómo conectar altavoces mediante el conector AUX de 3,5 mm par
 
 #### Modo seguro
 
-El modo seguro es un modo especial de recuperación del reSpeaker XVF3800 que permite flashear firmware mediante USB DFU o I2C para dispositivos como Raspberry Pi y ESP32. Si has flasheado previamente el firmware I2S y quieres volver al firmware USB, puedes entrar en el modo seguro y volver a flashear el firmware USB mediante USB DFU.
+El modo seguro es un modo de recuperación especial del reSpeaker XVF3800 que permite flashear firmware mediante USB DFU o I2C para dispositivos como Raspberry Pi y ESP32. Si anteriormente flasheaste el firmware I2S y quieres volver al firmware USB, puedes entrar en modo seguro y volver a flashear el firmware USB mediante USB DFU.
 
 :::note
 Cada tipo de firmware del reSpeaker XVF3800 admite diferentes métodos de actualización:
 
 - El **firmware USB** solo admite **USB DFU**, lo que significa que puedes actualizar el dispositivo mediante una conexión USB. Sin embargo, **no admite I2C DFU**.
 
-- El **firmware I2S** funciona a la inversa: admite **I2C DFU**, lo que permite actualizar el firmware mediante una interfaz I2C, pero **no admite USB DFU**.
+- El **firmware I2S** es lo contrario: admite **I2C DFU**, lo que permite actualizar el firmware mediante una interfaz I2C, pero **no admite USB DFU**.
 
-- El **firmware de modo seguro**, almacenado en la partición de fábrica, es el más flexible. Admite **tanto USB DFU como I2C DFU**.
+- El **firmware del modo seguro**, almacenado en la partición de fábrica, es el más flexible. Admite **tanto USB DFU como I2C DFU**.
 
 :::
 
@@ -196,7 +202,7 @@ Cada tipo de firmware del reSpeaker XVF3800 admite diferentes métodos de actual
 - Mantén pulsado el botón de silencio.
 - Mientras mantienes pulsado el botón de silencio, vuelve a conectar la alimentación.
 - El LED rojo comenzará a parpadear, lo que confirma que el dispositivo está en modo seguro.
-- Ahora el dispositivo ejecuta el firmware de modo seguro almacenado en la partición de fábrica.
+- Ahora el dispositivo ejecuta el firmware del modo seguro almacenado en la partición de fábrica.
 
 ### Actualizar el firmware
 
@@ -214,7 +220,7 @@ import TabItem from '@theme/TabItem';
 
 ### Firmware USB
 
-El firmware USB está destinado a sistemas anfitriones como Windows, Linux y macOS. El registro oficial de cambios del firmware USB indica que v2.1.0 es la versión actual, y el directorio actual de firmware contiene estas imágenes v2.1.0:
+El firmware USB está destinado a sistemas anfitriones como Windows, Linux y macOS. El registro oficial de cambios del firmware USB indica que la versión v2.1.0 es la versión actual, y el directorio de firmware actual contiene estas imágenes v2.1.0:
 
 | Imagen de firmware | Perfil USB indicado en el repositorio |
 | --- | --- |
@@ -222,16 +228,16 @@ El firmware USB está destinado a sistemas anfitriones como Windows, Linux y mac
 | `respeaker_xvf3800_usb_dfu_firmware_v2.1.0_16k6ch.bin` | Imagen USB de 16 kHz y 6 canales. |
 | `respeaker_xvf3800_usb_dfu_firmware_v2.1.0_48k2ch.bin` | Imagen USB de 48 kHz y 2 canales. |
 
-Elige la imagen cuyo perfil indicado coincida con tu aplicación. Para la captura USB de dos canales a 48 kHz, usa exactamente la imagen `_48k2ch`; no deduzcas que se admiten 48 kHz a partir del nombre de archivo genérico v2.1.0.
+Elige la imagen cuyo perfil indicado coincida con tu aplicación. Para la captura USB de 48 kHz y dos canales, usa exactamente la imagen `_48k2ch`; no deduzcas que admite 48 kHz a partir del nombre de archivo genérico v2.1.0.
 
-El directorio de firmware y el registro de cambios no publican un volcado de descriptores de clase de audio USB para estos archivos binarios. Después de flashear, verifica los formatos que comunica el sistema anfitrión antes de configurar la aplicación de grabación. No afirmes que se admite una profundidad de bits USB ni ninguna combinación adicional de frecuencia de muestreo y canales sin pruebas en los descriptores del dispositivo.
+El directorio de firmware y el registro de cambios no publican un volcado de descriptores de clase de audio USB para estos archivos binarios. Después de flashear, verifica los formatos que indica el sistema anfitrión antes de configurar la aplicación de grabación. No afirmes que se admite una profundidad de bits USB ni combinaciones adicionales de frecuencia de muestreo y canales sin pruebas en los descriptores del dispositivo.
 </TabItem>
 
  <TabItem value="I2S" label="I2S / HA">
 
 ### Firmware I2S e integración con Home Assistant
 
-El firmware I2S está destinado a usarse cuando el dispositivo está conectado a un microcontrolador anfitrión como el **XIAO ESP32S3**. Elige el firmware XMOS cuya frecuencia de muestreo y función de reloj I2S coincidan con las de tu ESP32 u otro dispositivo conectado.
+El firmware I2S está destinado a utilizarse cuando el dispositivo está conectado a un microcontrolador anfitrión como el **XIAO ESP32S3**. Elige el firmware XMOS cuya frecuencia de muestreo y función de reloj I2S coincidan con tu ESP32 u otro dispositivo conectado.
 
 | Firmware | Frecuencia de muestreo | Función del XVF3800 | Función requerida del dispositivo conectado |
 | --- | --- | --- | --- |
@@ -244,7 +250,7 @@ Para configuraciones de Home Assistant / ESPHome que requieren que el XVF3800 pr
 
 Estas imágenes se ejecutan en el XMOS XVF3800. El ESP32 requiere su propio firmware de aplicación compatible.
 
-Consulta el [directorio y registro de cambios del firmware I2S](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/tree/master/xmos_firmwares/i2s) para conocer los archivos actuales y los cambios específicos de cada versión. Las imágenes anteriores se almacenan en `old_firmwares`.
+Consulta el [directorio de firmware I2S y el registro de cambios](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/tree/master/xmos_firmwares/i2s) para conocer los archivos actuales y los cambios específicos de cada versión. Las imágenes anteriores se almacenan en `old_firmwares`.
 
 </TabItem>
 </Tabs>
@@ -403,7 +409,7 @@ sudo dfu-util -R -e -a 1 -D /path/to/dfu_firmware.bin
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/windw2.png" alt="pir" width={600} height="auto"/></p>
 
 1. Haz clic en **OK**
-2. ¡Ya puedes empezar a grabar!
+2. ¡Todo listo: empieza a grabar!
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/windw3.png" alt="pir" width={600} height="auto"/></p>
 
@@ -496,11 +502,11 @@ Abre una terminal en tu Raspberry Pi. Ejecuta el siguiente comando para instalar
 wget -qO- https://raw.githubusercontent.com/Botspot/pi-apps/master/install | bash
 ```
 
-Espera a que finalice la instalación. Aparecerá un nuevo icono de Pi-Apps en tu menú.
+Espera a que finalice la instalación. Aparecerá un nuevo icono de Pi-Apps en el menú.
 
 2. **Instala Audacity mediante Pi-Apps**
 
-3. **Configura la entrada y la salida de audio**
+3. **Configura la entrada y salida de audio**
 
 - Haz clic en "Audio Setup" en la barra de herramientas.
 - Selecciona "Audio Settings" en el menú desplegable.
@@ -508,8 +514,8 @@ Espera a que finalice la instalación. Aparecerá un nuevo icono de Pi-Apps en t
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/raspberry-audiopy-1.PNG" alt="pir" width={600} height="auto"/></p>
 
 - En la ventana Audio Settings:
-  - Elige el Recording Device correcto (por ejemplo, reSpeaker XVF3800).
-  - Elige el Playback Device adecuado (por ejemplo, reSpeaker XVF3800).
+  - Elige el dispositivo correcto en Recording Device (por ejemplo, reSpeaker XVF3800).
+  - Elige el dispositivo adecuado en Playback Device (por ejemplo, reSpeaker XVF3800).
   - Asegúrate de que Host esté configurado como ALSA para obtener la mejor compatibilidad con Raspberry Pi.
 - Haz clic en OK para aplicar la configuración.
 
@@ -578,7 +584,7 @@ python xvf_host.py [options] command [value(s)...]
 
 **Enumerar los comandos disponibles**
 
-Muestra todos los comandos de firmware compatibles.
+Muestra todos los comandos compatibles del firmware.
 
 ```bash
 python xvf_host.py --list
@@ -648,7 +654,7 @@ AEC_MIC_ARRAY_GEO:
 
 ## Aplicación reSpeaker XVF_HOST
 
-La aplicación `xvf_host` es una utilidad del equipo anfitrión que se utiliza para comunicarse con reSpeaker XVF3800 a través de USB. Puede utilizarse para leer o modificar los parámetros de control del XVF3800, comprobar la versión del firmware, leer valores GPIO y acceder a funciones como la dirección de llegada (DoA).
+La aplicación `xvf_host` es una utilidad del equipo anfitrión que se utiliza para comunicarse con el reSpeaker XVF3800 a través de USB. Permite leer o modificar los parámetros de control del XVF3800, comprobar la versión del firmware, leer valores GPIO y acceder a funciones como la dirección de llegada (DoA).
 
 
 La aplicación de control del equipo anfitrión se encuentra [aquí](https://github.com/respeaker/reSpeaker_XVF3800_USB_4MIC_ARRAY/tree/master/host_control)
@@ -710,7 +716,7 @@ Conecta el reSpeaker XVF3800 al PC con Windows mediante USB.
 
 **2. Abre el símbolo del sistema o PowerShell**
 
-Accede al directorio de la aplicación del equipo anfitrión para Windows:
+Ve al directorio de la aplicación del equipo anfitrión para Windows:
 
 ```powershell
 cd C:\path\to\reSpeaker_XVF3800_USB_4MIC_ARRAY\host_control\win32
@@ -771,11 +777,11 @@ xvf_host.exe GPO_READ_VALUES
 xvf_host.exe AEC_AZIMUTH_VALUES
 ```
 
-El valor de azimut devuelto puede utilizarse para determinar la dirección detectada de la fuente de sonido.
+El valor de azimut devuelto se puede utilizar para determinar la dirección detectada de la fuente de sonido.
 
 **8. Enumera los comandos disponibles**
 
-Para ver todos los comandos disponibles del equipo anfitrión para XVF3800:
+Para ver todos los comandos disponibles del equipo anfitrión para el XVF3800:
 
 ```powershell
 xvf_host.exe --list-commands
@@ -801,7 +807,7 @@ xvf_host.exe VERSION
 
 Conecta el reSpeaker XVF3800 al ordenador con Linux mediante USB.
 
-**2. Accede al directorio de la aplicación del equipo anfitrión para Linux**
+**2. Ve al directorio de la aplicación del equipo anfitrión para Linux**
 
 Para un sistema Linux x86-64:
 
@@ -858,15 +864,15 @@ Si la aplicación no puede acceder al dispositivo USB debido a los permisos USB 
 sudo ./xvf_host VERSION
 ```
 
-Si el comando funciona con `sudo` pero no sin él, es probable que el problema esté relacionado con los permisos del dispositivo USB de Linux o las reglas de udev.
+Si el comando funciona con `sudo` pero no sin él, es probable que el problema esté relacionado con los permisos del dispositivo USB en Linux o con las reglas de udev.
 
-**7. Lee los valores GPI**
+**7. Leer los valores de GPI**
 
 ```bash
 ./xvf_host GPI_READ_VALUES
 ```
 
-**8. Lee los valores GPO**
+**8. Leer los valores de GPO**
 
 ```bash
 ./xvf_host GPO_READ_VALUES
@@ -904,7 +910,7 @@ Por ejemplo:
 
 Conecta el reSpeaker XVF3800 al Mac mediante USB.
 
-**2. Acceder al directorio de la aplicación host para macOS**
+**2. Acceder al directorio de la aplicación anfitriona para macOS**
 
 Para un Mac con Apple Silicon:
 
@@ -920,7 +926,7 @@ Ejecuta:
 chmod +x xvf_host
 ```
 
-**4. Comprobar la aplicación host**
+**4. Comprobar la aplicación anfitriona**
 
 Ejecuta:
 
@@ -942,7 +948,7 @@ Ejecuta:
 ./xvf_host VERSION
 ```
 
-Si la conexión se establece correctamente, debería aparecer una salida similar a esta:
+Si la conexión se establece correctamente, debería aparecer una salida similar a:
 
 ```text
 Device (USB)::device_init() -- Found device VID: 10374 PID: 26 interface: 3
@@ -951,13 +957,13 @@ VERSION 2 0 10
 
 La versión del firmware dependerá del firmware instalado en el XVF3800.
 
-**6. Leer los valores GPI**
+**6. Leer los valores de GPI**
 
 ```bash
 ./xvf_host GPI_READ_VALUES
 ```
 
-**7. Leer los valores GPO**
+**7. Leer los valores de GPO**
 
 ```bash
 ./xvf_host GPO_READ_VALUES
@@ -984,11 +990,11 @@ Los siguientes comandos son útiles para realizar pruebas básicas del XVF3800:
 
 | Comando              | Descripción                        |
 | -------------------- | ---------------------------------- |
-| `--help`             | Mostrar la ayuda de la aplicación host      |
+| `--help`             | Mostrar la ayuda de la aplicación anfitriona |
 | `--list-commands`    | Mostrar los comandos disponibles del XVF3800 |
-| `VERSION`            | Leer la versión del firmware del XVF3800  |
-| `GPI_READ_VALUES`    | Leer los valores GPI                    |
-| `GPO_READ_VALUES`    | Leer los valores GPO                    |
+| `VERSION`            | Leer la versión del firmware del XVF3800 |
+| `GPI_READ_VALUES`    | Leer los valores de GPI            |
+| `GPO_READ_VALUES`    | Leer los valores de GPO            |
 | `AEC_AZIMUTH_VALUES` | Leer el valor actual de DoA/azimut |
 
 
@@ -1013,7 +1019,7 @@ Descarga la versión más reciente desde:
 
 https://github.com/respeaker/respeaker-console/releases
 
-| Plataforma | Arquitectura  | Tipo de paquete         |
+| Plataforma | Arquitectura  | Tipo de paquete      |
 | -------- | ------------- | -------------------- |
 | Windows  | x64           | `.msi` / `.exe`      |
 | macOS    | Apple Silicon | `.dmg` (aarch64)     |
@@ -1086,7 +1092,7 @@ brew install dfu-util
 
 ### Uso de la aplicación
 
-Después de instalar la aplicación, ejecútala para acceder a **reSpeaker Console**.
+Después de instalar la aplicación, ábrela para acceder a **reSpeaker Console**.
 
 Veamos cada sección de la barra lateral.
 
@@ -1117,9 +1123,9 @@ Aquí puedes configurar:
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/app/audio.jpg" alt="Audio Tab" width={800} height="auto"/></p>
 
-#### Monitor
+#### Monitorización
 
-La pestaña **Monitor** ofrece una visualización en tiempo real del procesamiento del micrófono.
+La pestaña **Monitor** proporciona una visualización en tiempo real del procesamiento del micrófono.
 
 Puedes supervisar:
 
@@ -1160,15 +1166,15 @@ Los ajustes se organizan en categorías como:
 
 Desde esta interfaz, puedes actualizar directamente los valores de los parámetros.
 
-Cada parámetro incluye una descripción que te ayuda a comprender su propósito y el intervalo de valores recomendado.
+Cada parámetro incluye una descripción para ayudarte a comprender su propósito y el intervalo de valores recomendado.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/app/parameters.jpg" alt="Parameters Tab" width={800} height="auto"/></p>
 
 ## Solución de problemas
 
-### ¿El volumen de reproducción del altavoz es insuficiente?
+### ¿El sonido de reproducción del altavoz no es lo suficientemente alto?
 
-Si el volumen de salida del altavoz del **reSpeaker XVF3800** es demasiado bajo en Linux, es posible que debas ajustar los **niveles del mezclador ALSA** de la tarjeta de sonido XVF3800. Sigue los pasos siguientes para aumentar el volumen de salida.
+Si el volumen de salida del altavoz del **reSpeaker XVF3800** es demasiado bajo en Linux, es posible que debas ajustar los **niveles del mezclador ALSA** de la tarjeta de sonido XVF3800. Sigue los pasos a continuación para aumentar el volumen de salida.
 
 **Paso 1: Abrir el mezclador ALSA**
 
@@ -1201,7 +1207,7 @@ Si el volumen de salida del altavoz del **reSpeaker XVF3800** es demasiado bajo 
    sudo alsactl store
    ```
 
-**Paso 5: Opción adicional (uso de PulseAudio)**
+**Paso 5: Opción adicional (mediante PulseAudio)**
 
 Si sigues sin escuchar el sonido con claridad después de ajustar los niveles de ALSA, prueba a instalar **PulseAudio Volume Control** para realizar ajustes de volumen más detallados:
 
@@ -1217,13 +1223,13 @@ Desinstala todos los controladores asociados con el reSpeaker en el Administrado
 
 ### ¿No puedes usarlo como dispositivo de sonido en Windows después de flashear el firmware?
 
-Abre el menú de inicio y escribe Device manager. Busca los dispositivos relacionados con reSpeaker XVF 3800, haz clic derecho en ellos y selecciona Uninstall devices. Después, reinicia el dispositivo (desconecta y vuelve a conectar el USB) y Windows reinstalará el controlador de sonido adecuado.
+Abre el menú de inicio y escribe Device manager. Busca los dispositivos reSpeaker XVF 3800 relacionados, haz clic derecho en ellos y selecciona Uninstall devices. Después, reinicia el dispositivo (desconecta y vuelve a conectar el USB) y Windows reinstalará el controlador de tarjeta de sonido adecuado.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker_xvf_3800_dfu.png" alt="pir" width={600} height="auto"/></p>
 
 ### ¿Cómo puedo abrir la carcasa sin dañarla?
 
-Puedes usar las uñas para levantar suavemente los bordes de la carcasa. Hay tres pestañas de cierre que sujetan la tapa. Una vez que liberes una de ellas, podrás abrir la carcasa con relativa facilidad. Manipula la carcasa con cuidado para evitar dañar las pestañas o la cubierta.
+Puedes usar las uñas para levantar suavemente los bordes de la carcasa. Hay tres pestañas de cierre que sujetan la cubierta. Una vez que liberes una de las pestañas, la carcasa se puede abrir con relativa facilidad. Manipula la carcasa con cuidado para evitar dañar las pestañas o la cubierta.
 
 ### ¿Por qué no se detecta mi reSpeaker XVF3800 como dispositivo de sonido?
 
@@ -1231,17 +1237,17 @@ La versión ESP32 del reSpeaker XVF3800 se suministra con firmware I2S de forma 
 
 Si quieres usar el dispositivo como **dispositivo de audio USB**, debes volver a flashearlo con el firmware USB. Sigue estos pasos:
 
-1. **Entra primero en modo seguro:**
-   [Instrucciones del modo seguro](https://wiki.seeedstudio.com/es/respeaker_xvf3800_introduction/#modo-seguro)
+1. **Primero, entra en modo seguro:**
+   [Instrucciones para el modo seguro](https://wiki.seeedstudio.com/es/respeaker_xvf3800_introduction/#modo-seguro)
 
 2. **Flashea el firmware USB:**
-   [Instrucciones de actualización del firmware](https://wiki.seeedstudio.com/es/respeaker_xvf3800_introduction/#actualizar-firmware)
+   [Instrucciones para actualizar el firmware](https://wiki.seeedstudio.com/es/respeaker_xvf3800_introduction/#actualizar-firmware)
 
 ### ¿Por qué algunos canales no emiten sonido con el firmware de 6 canales del XVF3800?
 
-Es posible que sea necesario habilitar los canales de micrófono sin procesar mediante los controles del mezclador de audio del sistema después de flashear el firmware de 6 canales.
+Es posible que debas habilitar los canales de micrófono sin procesar mediante los controles del mezclador de audio del sistema después de flashear el firmware de 6 canales.
 
-En Linux, primero comprueba el ID de la tarjeta de audio:
+En Linux, comprueba primero el identificador de la tarjeta de audio:
 
 ```bash
 arecord -l
@@ -1264,9 +1270,9 @@ Después de aplicar esta configuración, los seis canales deberían capturar aud
 
 **Windows:** Si algunos canales siguen sin emitir sonido, prueba a desinstalar el controlador del dispositivo XVF3800 desde **Device Manager** y, a continuación, desconecta y vuelve a conectar el dispositivo. Esto permite que Windows vuelva a configurar el dispositivo y el controlador.
 
-## ¿Cómo usar comandos I2C para controlar reSpeaker XVF3800 USB Mic Array con XIAO ESP32S3?
+## ¿Cómo usar comandos I2C para controlar la matriz de micrófonos USB reSpeaker XVF3800 con XIAO ESP32S3?
 
-Proporcionamos una lista detallada de comandos I2C y ejemplos de código. Consulta la sección [Uso de comandos I2C para controlar reSpeaker XVF3800 USB Mic Array con XIAO ESP32S3](/es/respeaker_xvf_3800_i2c_list).
+Proporcionamos una lista detallada de comandos I2C y ejemplos de código. Consulta la sección [Uso de comandos I2C para controlar la matriz de micrófonos USB reSpeaker XVF3800 con XIAO ESP32S3](/es/respeaker_xvf_3800_i2c_list).
 
 ## Recursos
 

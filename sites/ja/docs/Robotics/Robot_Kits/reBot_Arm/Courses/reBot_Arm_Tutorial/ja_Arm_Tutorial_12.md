@@ -24,60 +24,40 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 3 · 第12章 · 理論</span>
-    <h2>12. ロボットのデータセットとタスク設計</h2>
-    <p>
-      Seeed Physical AI Beginner's Course の第12章 — Episode とは何か、1つのデータレコードに何が
-      入っているか、タイムスタンプと同期、開始／終了条件、一貫性と多様性、データ量とデータ品質、
-      そしてデータ作成の具体例について説明します。
-    </p>
+    <span className="eyebrow">ステージ 3 · 第12章</span>
+    <h1>ロボットデータセットとタスク設計</h1>
+    <p>デモをエピソードに分解し、タスクの開始、終了、成功の条件を定義します。</p>
     <div className="hero-actions">
-      <a href="#episode">Episode</a>
-      <a href="#一貫性-多様性">データ設計</a>
-      <a href="#example">例</a>
+      <a href="#overview">章の概要</a>
+      <a href="#task-design">タスク設計</a>
     </div>
   </div>
 </section>
 
-## 12.1 Episode とは？
+<a id="overview"></a>
+<a id="episode"></a>
 
-<section id="episode" className="section-card">
-  <div className="section-title">
-    <span>Episode</span>
-    <h2>12.1 Episode とは？</h2>
-  </div>
+## 12.1 Episode とは？
 
 この章から、あなたが行うすべての操作は役割の切り替えを意味します — **あなたはもはや「ドライバー」ではなく、「教師」です。** あなたが取るあらゆる行動が記録され、モデルの教科書になります。この教科書の基本単位が Episode です。
 
 **Episode とは、1回分のタスクの完全なデモンストレーションです。** アームが開始姿勢にありタスクが始まってから、タスクが完了するまで、システムによって連続的に記録されたすべてのデータが1つの Episode を構成します。
 
-</section>
+<a id="data-record"></a>
 
 ## 12.2 1つのデータレコードには具体的に何が入っている？
-
-<section id="data-record" className="section-card">
-  <div className="section-title">
-    <span>Data</span>
-    <h2>12.2 1つのデータレコードには具体的に何が入っている？</h2>
-  </div>
 
 第9章を思い出してください — 見覚えがありますね。そう、以前学んだ **Observation、State、Action** です。
 
 Action の出どころに注意してください：これは（Leader を通じて）与えられた目標アクションを記録しており、その後 Follower が実際に到達した位置ではありません。これは行動クローンの定義と完全に一致しています — モデルは「この Observation と State のもとで、人間がその瞬間に何をしようとしていたか」を学習します。
 
-</section>
+<a id="timestamps"></a>
 
 ## 12.3 タイムスタンプとデータ同期
-
-<section id="timestamps" className="section-card">
-  <div className="section-title">
-    <span>Sync</span>
-    <h2>12.3 タイムスタンプとデータ同期</h2>
-  </div>
 
 画像は USB 経由、関節データは CAN 経由で送られるため、2つのデータストリームは当然コンピュータに到着するタイミングが異なります。LeRobot は各フレームのデータにタイムスタンプを付与し、「同じ瞬間」の画像・状態・アクションを1行に揃えます。
 
@@ -85,15 +65,9 @@ Action の出どころに注意してください：これは（Leader を通じ
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-12/ch12-01.png" alt="Timestamps and synchronization" />
 </div>
 
-</section>
+<a id="task-design"></a>
 
 ## 12.4 タスク設計：開始条件と終了条件
-
-<section id="task-design" className="section-card">
-  <div className="section-title">
-    <span>Task design</span>
-    <h2>12.4 タスク設計：開始条件と終了条件</h2>
-  </div>
 
 データ収集の前に、タスク定義を文章で明確に書き出しておきましょう。良いタスク定義は次の2つの問いに答えます：**どこから始まるか？ いつ終わるか？**
 
@@ -106,15 +80,11 @@ Action の出どころに注意してください：これは（Leader を通じ
 - **成功による終了：** タスク目標が達成されたとき（例：「ブロックが完全に箱の中に入り、グリッパーが開放され、アームが持ち上がって離れている」）。
 - **失敗による打ち切り：** 取り返しのつかない状況が発生したとき（物体を落とした、容器を倒した、アームが危険な姿勢に入ったなど）— その Episode の記録を直ちに停止します。
 
-</section>
-
 ## 12.5 タスクの一貫性と多様性
 
-<section id="consistency-diversity" className="section-card">
-  <div className="section-title">
-    <span>Data design</span>
-    <h2>12.5 タスクの一貫性と多様性：データ設計における核心的なトレードオフ</h2>
-  </div>
+<a id="consistency-diversity"></a>
+
+## 12.5 タスクの一貫性と多様性：データ設計における核心的なトレードオフ
 
 これは本章で最も重要なセクションです。高品質なデモンストレーションデータは、一見矛盾している2つの要件を同時に満たさなければなりません。
 
@@ -131,36 +101,23 @@ Action の出どころに注意してください：これは（Leader を通じ
 - **多様なターゲット位置：** ブロックが作業空間内のさまざまな位置に現れるようにします（ランダムなばらまきではなく、グリッドを埋めるイメージ）。
 - **多様な初期姿勢：** ブロックの向きや障害物との相対位置を変化させます。
 
-</section>
+<a id="success-criteria"></a>
 
 ## 12.6 成功と失敗の基準
 
-<section id="success-criteria" className="section-card">
-  <div className="section-title">
-    <span>Criteria</span>
-    <h2>12.6 成功と失敗の基準</h2>
-  </div>
-
-  | **不適切な基準（あいまい）**              | **適切な基準（測定可能）**                                                                                  |
+| **不適切な基準（あいまい）**              | **適切な基準（測定可能）**                                                                                  |
 | :------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------- |
 | 「物体がおおよそつかめていればよい。」       | 「グリッパーが完全に閉じており、ブロックの中心を把持している。」                                                    |
 | 「ブロックが箱の中に入っていればよい。」  | 「ブロックは箱の縁付近ではなく、箱の中央付近に配置されている。」                                 |
 | 「ブロックをつかんで箱に入れればよい。」 | 「全体の動きは滑らかであり、各 Episode の記録時間はおおむね一定に保たれている。」 |
 
-
 記録中の失敗した区間については、原則はシンプルです：**その Episode を録り直すこと。** 「もしかしたらモデルがそこから学んでくれるかも」と期待して失敗データを残してはいけません — モデルは確かに学習しますが、失敗も含めて学習してしまいます。
 
 「タスク完了」は「なんとなく良さそう」ではなく、**客観的に判定可能な** 状態でなければなりません。良い成功基準は次のようなものです：
 
-</section>
+<a id="data-quantity"></a>
 
 ## 12.7 データ量 vs. データ品質
-
-<section id="data-quantity" className="section-card">
-  <div className="section-title">
-    <span>Data volume</span>
-    <h2>12.7 データ量 vs. データ品質</h2>
-  </div>
 
 経験的な目安（データ収集ボックスのようなクリーンな環境での単一テーブルトップタスクの場合。データ収集ボックスがない場合は、データセット規模を増やしてください）：
 
@@ -178,40 +135,22 @@ Action の出どころに注意してください：これは（Leader を通じ
 - **データ収集中に問題があれば、ためらわずに — その Episode をすぐに録り直してください。**
 - **強い汎化性能が欲しいなら、何百、何千という Episode が必要になります。**
 
-</section>
+<a id="single-multi-task"></a>
 
 ## 12.8 単一タスクデータセット vs. マルチタスクデータセット
-
-<section id="single-multi-task" className="section-card">
-  <div className="section-title">
-    <span>Datasets</span>
-    <h2>12.8 単一タスクデータセット vs. マルチタスクデータセット</h2>
-  </div>
 
 - **単一タスクデータセット：** 1つのデータセットに1つのタスクだけが含まれます（例：「ブロックを箱に入れる」）。モデルの目標は1つだけで、必要なデータ量は少なく、成功率も達成しやすくなります。最初のモデルは必ず単一タスクから始めてください。
 - **マルチタスクデータセット：** 1つのデータセットに複数のタスク（ブロックの把持、引き出しを開ける、ブロックを引き出しに入れる）が含まれます。各 Episode には、それがどのタスクに属するかを示す `task_index` がラベル付けされます。データの利用効率が高く、汎用ポリシーに向かう方向ですが、タスク同士がモデルの容量を奪い合うため、各タスクが十分に学習されるにはより多くのデータが必要になります。
 
-</section>
+<a id="iteration"></a>
 
 ## 12.9 データ収集の反復
 
-<section id="iteration" className="section-card">
-  <div className="section-title">
-    <span>Iteration</span>
-    <h2>12.9 データ収集の反復</h2>
-  </div>
-
 バッチごとに収集し、反復的に検証します：50 Episode 収集 → 学習 → 実機ロボットで評価 → 失敗シナリオに対して追加収集 → 再学習。モデルの全体的な方向性は正しいが精度が低い場合は、データを追加することで改善できます。一方、モデルの挙動がまったくおかしい場合は、タスクやデータ設計に問題があり、どれだけデータを追加しても改善されません。
 
-</section>
+<a id="example"></a>
 
 ## 12.10 データ作成の例
-
-<section id="example" className="section-card">
-  <div className="section-title">
-    <span>Example</span>
-    <h2>12.10 データ作成の例</h2>
-  </div>
 
 ### シーン設計
 
@@ -290,7 +229,5 @@ Action の出どころに注意してください：これは（Leader を通じ
 - **誤解を解く：** 「何でも自由に動かす」ことで生まれるのは多様性ではなくノイズです。
 - **汎化バジェット理論：** データが限られている場合、ある次元に変化を費やすと、その次元についてモデルが学習します。ターゲット位置の変化に費やせば、モデルは異なる位置の試験管をつかむことを学びます。カメラ位置の変化に費やすと、モデルは把持だけでなく視点の違いも同時に学習しなければならず、はるかに多くのデータが必要になり、結果も悪くなります。
 - **どうしてもバリエーションが必要な場合：** 記録中に「固定しない」ことが目的ではなく、その後の追加データの反復で、意図的に境界を広げて、求める汎化性能を達成することが重要です。
-
-</section>
 
 </div>

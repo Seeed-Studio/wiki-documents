@@ -26,30 +26,28 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 ---
 
 import '/src/css/rebot-wiki-style.css';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 7 · Capítulo 33 · Prática</span>
-    <h2>33. Integração do reBot Arm com ROS2</h2>
-    <p>
-      Capítulo 33 do Curso para Iniciantes em IA Física da Seeed — integração prática do reBot Arm com ROS2: criação do workspace ROS2, encapsulamento do SDK em Python em um nó driver, inicialização e visualização do braço no RViz, controle via interfaces de Tópico / Serviço / Ação e parada segura com solução de problemas.
-    </p>
+    <span className="eyebrow">Estágio 7 · Capítulo 33</span>
+    <h1>Integração ROS 2 do reBot Arm</h1>
+    <p>Monte o workspace ROS 2 do reBot Arm, verifique o driver e a visualização e experimente as interfaces de controle disponíveis.</p>
     <div className="hero-actions">
       <a href="#overview">Visão geral do capítulo</a>
-      <a href="#workspace">Criar o workspace</a>
-      <a href="#launch">Inicializar e visualizar</a>
-      <a href="#control">Tópico, Serviço e Ação</a>
+      <a href="#launch">Iniciar e visualizar</a>
     </div>
   </div>
 </section>
 
 {/* TODO: this section of the original document ends with a screen recording (`file_v3_0014l_8f7e605c-e0f9-4176-be18-997f8682e72g.mp4`, `18446744073566823104.mp4`, `1126939039.mp4`, `video_20260817_142623.mp4`). The file(s) are not in 图片和附件/ yet — upload them to the course CDN and link them here once they are available. */}
+
 <a id="overview"></a>
+<a id="workspace"></a>
 
 ## 33.1 Criando o Workspace ROS2 do reBot
 
@@ -60,7 +58,16 @@ Antes de começar oficialmente, certifique-se de que o hardware está corretamen
 - **Fiação de hardware**: faça a ponte entre a porta `USB2CAN` / serial e a placa adaptadora de barramento CAN do braço. Após ligar a alimentação, conecte o `USB2CAN` ao host e confirme que o sistema reconhece o dispositivo CAN/serial.
 - **Sistema operacional**: recomenda-se usar **Ubuntu 24.04** com **ROS2 Jazzy**, ou **Ubuntu 22.04** com **ROS2 Humble**.
 
-RS:
+<Tabs groupId="rebot-course-arm-version">
+<TabItem value="dm" label="B601-DM">
+
+```bash
+sudo chmod 666 /dev/ttyACM*
+```
+
+</TabItem>
+
+<TabItem value="rs" label="B601-RS">
 
 ```bash
 sudo ip link set can0 down 2>/dev/null || true
@@ -68,11 +75,8 @@ sudo ip link set can0 type can bitrate 1000000
 sudo ip link set can0 up
 ```
 
-DM:
-
-```bash
-sudo chmod 666 /dev/ttyACM*
-```
+</TabItem>
+</Tabs>
 
 ### Workspace principal
 

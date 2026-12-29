@@ -23,26 +23,25 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_8
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 2 · 第 8 章 · 理論 &amp; 実践</span>
-    <h2>8. Python SDK を使用した reBot Arm の制御</h2>
-    <p>
-      Seeed Physical AI Beginner's Course の第 8 章では、
-      Python SDK を使って reBot Arm を制御します：パラメータ、コンテキストマネージャによる接続、モーション、ゼロ点、関節状態。
-    </p>
+    <span className="eyebrow">ステージ 2 · 第8章</span>
+    <h1>Python SDK を使用した reBot Arm の制御</h1>
+    <p>Python SDK でアームに接続し、動作指令、ゼロ点設定、関節状態の読み取りを行います。</p>
     <div className="hero-actions">
-      <a href="#パラメータ">パラメータ</a>
-      <a href="#接続">接続</a>
-      <a href="#モーション">モーション</a>
+      <a href="#overview">章の概要</a>
+      <a href="#motion">動作</a>
     </div>
   </div>
 </section>
 
-<section className="section-card">
-  <p>1. まだ環境をインストールしていない場合は、7.2 節を参照して環境をインストールしてください。</p>
+<a id="overview"></a>
+
+## 始める前に
+
+<p>1. まだ環境をインストールしていない場合は、7.2 節を参照して環境をインストールしてください。</p>
 
   <p>2. Python SDK ロボットアームの各関節コントローラのパラメータは、実際の使用要件に応じて調整する必要があります。現在のパラメータは、精度要件が低いシナリオにしか対応できません。</p>
 
@@ -63,15 +62,9 @@ git clone https://github.com/hopcan/rebotArm_ctrl.git
 - reBot RS を制御するための Python サンプルは `rebotArm_ctrl/example/rebotRS` にあります。
 - reBot RS ロボットアームの設定ファイルは `rebotArm_ctrl/config` にあります。
 
-</section>
+<a id="parameters"></a>
 
 ## 8.1 パラメータの変更とモードの切り替え
-
-<section id="パラメータ" className="section-card">
-  <div className="section-title">
-    <span>パラメータ</span>
-    <h2>8.1 パラメータの変更とモードの切り替え</h2>
-  </div>
 
 reBot DM に推奨される制御モードは `POS_VEL` です。ロボットアームの関節制御モードの切り替えとパラメータの設定は、`rebotArm_ctrl/config` 配下の `rebotDM.yaml` 内の対応するパラメータを変更することで、どちらも実現できます。
 
@@ -96,15 +89,9 @@ reBot DM に推奨される制御モードは `POS_VEL` です。ロボットア
 
 MIT の `kp` と `kd`、POS_VEL の `vel_kp`、`vel_ki`、`pos_kp`、`pos_ki`、`vlim` は、それぞれのモードのパラメータであり、ロボットアームの制御結果に応じて変更できます。`use_mode` は対応する関節の制御モードを切り替えることができ、`MIT` または `POS_VEL` に変更できます。
 
-</section>
+<a id="connect"></a>
 
 ## 8.2 ロボットアームの接続/切断（コンテキストマネージャの使用）
-
-<section id="接続" className="section-card">
-  <div className="section-title">
-    <span>接続</span>
-    <h2>8.2 ロボットアームの接続/切断（コンテキストマネージャの使用）</h2>
-  </div>
 
 `example/rebotDM/1_rebotDM_connect.py` または `example/rebotRS/1_rebotRS_connect.py` を参照してください。
 
@@ -158,15 +145,9 @@ Ctrl+C を使用してプログラムを終了した後は、数秒待ってく�
 
 コンテキストマネージャを使用したくない場合は、`connect` 関数と `disconnect` 関数を直接呼び出してロボットアームを接続/切断できます。
 
-</section>
+<a id="motion"></a>
 
 ## 8.3 ロボットアームのモーション制御
-
-<section id="モーション" className="section-card">
-  <div className="section-title">
-    <span>モーション</span>
-    <h2>8.3 ロボットアームのモーション制御</h2>
-  </div>
 
 `example/rebotDM/3_rebotDM_move_joint.py` または `example/rebotRS/3_rebotRS_move_joint.py` を参照してください。
 
@@ -183,15 +164,9 @@ while True:
 
 `handle.motor_state` は、すべての関節の状態情報を含む辞書です。読み取り方法は上記のとおりです。
 
-</section>
+<a id="zero-point"></a>
 
 ## 8.4 ロボットアームのゼロ点設定
-
-<section id="zero-point" className="section-card">
-  <div className="section-title">
-    <span>ゼロ点</span>
-    <h2>8.4 ロボットアームのゼロ点設定</h2>
-  </div>
 
 `example/rebotDM/2_rebotDM_set_zero.py` または `example/rebotRS/2_rebotRS_set_zero.py` を参照してください。
 
@@ -205,15 +180,9 @@ with reBotArm_handle(ctrl, "rebotDM") as handle:
 
 ロボットアーム制御クラスを通じて `set_zero_position` 関数を呼び出すことで、ロボットアームのすべての関節に対応する関節 ID を設定できます。
 
-</section>
+<a id="joint-state"></a>
 
 ## 8.5 ロボットアームの関節状態の更新
-
-<section id="joint-state" className="section-card">
-  <div className="section-title">
-    <span>関節状態</span>
-    <h2>8.5 ロボットアームの関節状態の更新</h2>
-  </div>
 
 `example/rebotDM/5_rebotDM_request_joints_data.py` または `example/rebotRS/5_rebotRS_request_joints_data.py` を参照してください。
 
@@ -229,7 +198,6 @@ with reBotArm_handle(ctrl, "rebotDM") as handle:
         print(handle.get_joints_state())
         time.sleep(0.002)
 
-
 with reBotArm_handle(ctrl, "rebotRS") as handle:
     if handle.is_connected:
         print("Controller is connected and ready.")
@@ -243,7 +211,5 @@ with reBotArm_handle(ctrl, "rebotRS") as handle:
 ```
 
 `get_joints_state()`: ロボットアームの各関節の状態を能動的に更新し、現在の関節角度を返します。
-
-</section>
 
 </div>

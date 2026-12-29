@@ -28,8 +28,6 @@ The reSpeaker XVF3800 USB 44mm with XIAO ESP32-S3 Plus is a professional circula
 
 The board keeps the compact **44 mm microphone pitch** of the standard 44 mm array, so it fits the same enclosures, while the XIAO module is soldered directly onto the back and wired to the XVF3800 over I2S and I2C.
 
-{/* TODO: replace the href="#" values with the Seeed Studio product page URLs once they are published. */}
-
 <div class="table-center">
 <table>
   <tr>
@@ -51,7 +49,7 @@ The board keeps the compact **44 mm microphone pitch** of the standard 44 mm arr
       <code>SKU 100066841</code><br />
       PCBA with pre-soldered XIAO ESP32-S3 Plus, I2S firmware</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong>
         </a>
       </div>
@@ -61,7 +59,7 @@ The board keeps the compact **44 mm microphone pitch** of the standard 44 mm arr
       <code>SKU 100065276</code><br />
       PCBA + enclosure + pre-soldered XIAO ESP32-S3 Plus</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-Case-XIAO-ESP32S3-Plus-p-7089.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong>
         </a>
       </div>

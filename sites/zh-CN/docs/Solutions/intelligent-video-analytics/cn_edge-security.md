@@ -193,7 +193,7 @@ hub 不需要单独的服务器：在一块同时跑着检测器的 RK3588 板�
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com.cn/solutions/reference-designs/edge_security" target="_blank">
-        <strong>在可部署方案页查看完整选型与部署步骤</strong>
+        <strong>部署指南</strong>
     </a>
 </div>
 
@@ -279,7 +279,7 @@ hub 不需要单独的服务器：在一块同时跑着检测器的 RK3588 板�
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/suharvest/edge-security-kit" target="_blank">
-        <strong>在 GitHub 查看源代码与部署 Compose</strong>
+        <strong>在 GitHub 查看源代码</strong>
     </a>
 </div>
 

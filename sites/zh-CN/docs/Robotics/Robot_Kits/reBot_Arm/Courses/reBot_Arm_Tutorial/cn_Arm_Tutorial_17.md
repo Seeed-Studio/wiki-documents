@@ -23,26 +23,23 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_1
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 3 阶段 · 第 17 章 · 理论与实践</span>
-    <h2>17. 真机推理、评估与数据迭代</h2>
-    <p>
-      训练时模型吃的是归一化数据，推理时就必须按同一套规则处理进出：
-    </p>
+    <span className="eyebrow">第 3 阶段 · 第 17 章</span>
+    <h1>真机推理、评估与数据迭代</h1>
+    <p>把训练好的策略部署到真机，通过安全检查、成功率和失败分类指导下一轮采集。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">启动真机推理</a>
     </div>
   </div>
 </section>
 
 <a id="overview"></a>
 
-## 真机推理、评估与数据迭代
+<a id="真机推理评估与数据迭代"></a>
 
 ## 推理数据流：一张图看懂
 
@@ -50,7 +47,6 @@ import 'katex/dist/katex.min.css';
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-17cn/ch17-01cn.jpg" alt="" />
 </div>
 
----
 
 ## 预处理与反归一化
 
@@ -65,7 +61,8 @@ import 'katex/dist/katex.min.css';
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-17cn/ch17-02cn.jpg" alt="" />
 </div>
 
----
+
+<a id="course-topic"></a>
 
 ## 启动真机推理
 
@@ -73,7 +70,7 @@ import 'katex/dist/katex.min.css';
 
 **RS版本：**
 
-```Bash
+```bash
 lerobot-record \
   --robot.type=seeed_b601_rs_follower \
   --robot.port=can0 \
@@ -92,7 +89,7 @@ lerobot-record \
 
  **DM版本：**
 
-```Bash
+```bash
 lerobot-record \
   --robot.type=seeed_b601_dm_follower \
   --robot.port=/dev/ttyACM0 \
@@ -117,7 +114,6 @@ lerobot-record \
 
 ---
 
----
 
 ## Action Chunk 的执行
 
@@ -125,14 +121,12 @@ lerobot-record \
 - 开启时间集成（`temporal_ensemble_coeff`）时，每个时间步的动作是多次预测的加权平均，曲线几乎无毛刺；
 - 真机看起来"一顿一顿"，多半是每次重新推理的计算停顿—— chunk 执行完、新一块还没算出来的间隙。适当增大 `n_action_steps` 能缓解，代价是抗干扰变弱。
 
----
 
 ## 安全保护：限位、限速、急停
 
 - **结束用 ESC**，切记不要用Ctrl\\+C进行结束，停之前先让机械臂完成当前动作块或手动回安全位，避免停在半空受力姿态
 - 随时准备断电，机械臂运行异常需要进行紧急断电。
 
----
 
 ## 评估：成功率与完成时间
 
@@ -142,7 +136,6 @@ lerobot-record \
 - **完成时间**看稳定性：成功的那几次用时是否接近，忽快忽慢说明策略在"犹豫"；
 - 失败的那几次**不要只记一个 ✗**——记下失败方式。
 
----
 
 ## 泛化能力测试
 
@@ -156,7 +149,6 @@ lerobot-record \
 
 泛化测试的意义不是证明模型多强，而是**画出它的能力边界**——边界之内放心用，边界之外补数据集慢慢扩。
 
----
 
 ## 失败类型分析
 
@@ -168,7 +160,6 @@ lerobot-record \
 
 **先排除配置问题，再怀疑数据问题**——乱动是配置病，够不到才是数据病。
 
----
 
 ## 数据迭代：失败驱动补数据
 

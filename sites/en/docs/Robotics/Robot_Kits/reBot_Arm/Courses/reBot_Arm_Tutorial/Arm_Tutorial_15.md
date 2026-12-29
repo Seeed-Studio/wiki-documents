@@ -25,32 +25,27 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_15/
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 3 · Chapter 15 · Theory</span>
-    <h2>15. ACT Model and Action Chunking</h2>
-    <p>
-      Chapter 15 of the Seeed Physical AI Beginner's Course — ACT input and output, the
-      ResNet and Transformer structure, attention intuition, CVAE, action chunk vs action horizon,
-      error accumulation defenses, and ACT's capability boundaries.
-    </p>
+    <span className="eyebrow">Stage 3 · Chapter 15</span>
+    <h1>ACT Model and Action Chunking</h1>
+    <p>Follow ACT from observations to action chunks and learn when it works well and where it falls short.</p>
     <div className="hero-actions">
-      <a href="#input-output">Interface</a>
-      <a href="#transformer">Transformer</a>
-      <a href="#chunk-horizon">Chunk vs horizon</a>
+      <a href="#overview">Chapter overview</a>
+      <a href="#architecture">ACT architecture</a>
     </div>
   </div>
 </section>
 
+<a id="overview"></a>
+
 ## 15.1 From Behavioral Cloning to ACT
 
-<section id="why-act" className="section-card">
-  <div className="section-title">
-    <span>ACT</span>
-    <h2>15.1 From Behavioral Cloning to ACT: Just Need a "Good Model"</h2>
-  </div>
+<a id="why-act"></a>
+
+## 15.1 From Behavioral Cloning to ACT: Just Need a "Good Model"
 
 Chapter 9 covered behavioral cloning: record teleoperation demos as a dataset, let the model learn "do what you see." That left a question — what model deserves this data? A deployable policy model must cross at least three hurdles:
 
@@ -66,15 +61,11 @@ ACT's name IS its entire design philosophy: **Action Chunking + Transformer (seq
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-15/ch15-01.png" alt="ACT" />
 </div>
 
-</section>
-
 ## 15.2 ACT Input and Output
 
-<section id="input-output" className="section-card">
-  <div className="section-title">
-    <span>Interface</span>
-    <h2>15.2 ACT Input and Output: See Both Ends First</h2>
-  </div>
+<a id="input-output"></a>
+
+## 15.2 ACT Input and Output: See Both Ends First
 
 The most reliable way to understand any model is to look at its "interface" first — what it takes in, what it puts out.
 
@@ -105,15 +96,11 @@ In LeRobot's ACT default config, k (chunk size) is typically 100 — one inferen
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-15/ch15-02.png" alt="ACT input and output" />
 </div>
 
-</section>
-
 ## 15.3 ACT Internal Structure
 
-<section id="architecture" className="section-card">
-  <div className="section-title">
-    <span>Architecture</span>
-    <h2>15.3 ACT Internal Structure: Three Workshops on One Assembly Line</h2>
-  </div>
+<a id="architecture"></a>
+
+## 15.3 ACT Internal Structure: Three Workshops on One Assembly Line
 
 ### Workshop 1: Visual Backbone (ResNet) — Pixels to Features
 
@@ -131,15 +118,11 @@ The decoder takes the encoder's understanding and **generates the action sequenc
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-15/ch15-03.png" alt="ACT internal structure" />
 </div>
 
-</section>
-
 ## 15.4 What Is a Transformer
 
-<section id="transformer" className="section-card">
-  <div className="section-title">
-    <span>Transformer</span>
-    <h2>15.4 What Is a Transformer: Intuition Behind Attention</h2>
-  </div>
+<a id="transformer"></a>
+
+## 15.4 What Is a Transformer: Intuition Behind Attention
 
 ACT's workshops 2 and 3 are both Transformers, but what IS a Transformer?
 
@@ -153,15 +136,9 @@ It was proposed by Google in 2017 for machine translation; the paper is titled "
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-15/ch15-04.png" alt="Transformer" />
 </div>
 
-</section>
+<a id="transformer-in-act"></a>
 
 ## 15.5 How Transformer Is Used in ACT
-
-<section id="transformer-in-act" className="section-card">
-  <div className="section-title">
-    <span>Attention</span>
-    <h2>15.5 How Transformer Is Used in ACT</h2>
-  </div>
 
 - **In the encoder: fusing multiple observations.** Visual feature patches from both images (via ResNet) plus the joint state vector all become tokens fed into the encoder. Self-attention aligns them — "the gripper's current position" and "that red block in the image" are linked into a unified understanding: where's the target, where am I, how far along is the task.
 - **In the decoder: planning the whole action sequence at once.** The decoder uses k query vectors corresponding to k future action steps; these queries draw information from the encoder's understanding while also coordinating with each other via self-attention — the action at step 37 "knows" what step 36 intends to do. The whole action block is therefore a coherent whole, not 100 isolated decisions.
@@ -173,15 +150,9 @@ One-sentence summary: **ResNet "sees clearly," the Transformer encoder "understa
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-15/ch15-05.png" alt="Attention in ACT" />
 </div>
 
-</section>
+<a id="cvae"></a>
 
 ## 15.6 What Is CVAE
-
-<section id="cvae" className="section-card">
-  <div className="section-title">
-    <span>CVAE</span>
-    <h2>15.6 What Is CVAE</h2>
-  </div>
 
 CVAE (Conditional Variational Autoencoder). LeRobot's ACT actually trains with this, you just don't see it in the `lerobot-train --policy.type=act` command line.
 
@@ -198,15 +169,9 @@ So CVAE isn't to make formulas look fancier; it's to let the model handle data w
 
 "Conditional" means: generated actions must be grounded in what's currently seen — whether it's a crayfish or a block on the table, it can't make things up. CVAE is "given what you see, compose how to move next."
 
-</section>
+<a id="chunk-horizon"></a>
 
 ## 15.7 Action Chunk vs. Action Horizon
-
-<section id="chunk-horizon" className="section-card">
-  <div className="section-title">
-    <span>Chunk vs horizon</span>
-    <h2>15.7 Action Chunk vs. Action Horizon</h2>
-  </div>
 
 These are the two concepts most precisely distinguished in this chapter; they are two independently tunable parameters:
 
@@ -225,15 +190,11 @@ Why not execute all 100 steps? Because predictions get less reliable further out
 It's like using phone navigation while driving. Navigation (the model) computes the whole route (chunk) in one pass, but you don't lock the steering wheel — every few miles you glance at real-time traffic (re-observe) and navigation re-plans accordingly (re-predict). The distance you "trust the old route and keep driving" is the Horizon.
 :::
 
-</section>
-
 ## 15.8 Action Continuity and Error Accumulation
 
-<section id="defenses" className="section-card">
-  <div className="section-title">
-    <span>Defenses</span>
-    <h2>15.8 Action Continuity and Error Accumulation: ACT's Two Lines of Defense</h2>
-  </div>
+<a id="defenses"></a>
+
+## 15.8 Action Continuity and Error Accumulation: ACT's Two Lines of Defense
 
 Chapter 9 left two threats to real-robot stability: action jitter and error accumulation. Now let's see how ACT addresses them with structured methods.
 
@@ -244,15 +205,9 @@ Chapter 9 left two threats to real-robot stability: action jitter and error accu
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-15/ch15-07.png" alt="ACT defenses" />
 </div>
 
-</section>
+<a id="fit"></a>
 
 ## 15.9 What Tasks Is ACT Suited For?
-
-<section id="fit" className="section-card">
-  <div className="section-title">
-    <span>Fit</span>
-    <h2>15.9 What Tasks Is ACT Suited For?</h2>
-  </div>
 
 Given ACT's design characteristics, its "comfort zone" is quite clear:
 
@@ -264,22 +219,14 @@ Given ACT's design characteristics, its "comfort zone" is quite clear:
 | Tasks with sufficient visual info | Scenes where overhead + wrist dual cameras cover key info |
 | Resource-limited hardware | ACT has relatively few parameters; consumer GPUs can train and infer; CPU can also infer |
 
-</section>
+<a id="boundaries"></a>
 
 ## 15.10 ACT's Capability Boundaries
-
-<section id="boundaries" className="section-card">
-  <div className="section-title">
-    <span>Boundaries</span>
-    <h2>15.10 ACT's Capability Boundaries</h2>
-  </div>
 
 Equally important is knowing what it can't do:
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-15/ch15-08.png" alt="ACT capability boundaries" />
 </div>
-
-</section>
 
 </div>

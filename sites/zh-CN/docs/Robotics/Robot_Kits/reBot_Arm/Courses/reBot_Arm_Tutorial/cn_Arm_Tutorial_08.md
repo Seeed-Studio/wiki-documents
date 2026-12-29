@@ -23,31 +23,32 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_8
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 2 阶段 · 第 8 章 · 理论与实践</span>
-    <h2>8. 使用 Python SDK 控制 reBot Arm</h2>
-    <p>
-      1、如果没有安装环境的参考7 .1 安装环境
-    </p>
+    <span className="eyebrow">第 2 阶段 · 第 8 章</span>
+    <h1>使用 Python SDK 控制 reBot Arm</h1>
+    <p>使用 Python SDK 连接机械臂、发送动作、设置零点并读取关节状态。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">控制机械臂</a>
     </div>
   </div>
 </section>
 
 <a id="overview"></a>
 
-## 使用 Python SDK 控制 reBot Arm
+<a id="使用-python-sdk-控制-rebot-arm"></a>
 
-<callout emoji="🚧">
+## 开始前
+
+:::warning
+
 1、如果没有安装环境的参考7 .1 安装环境
 2、python sdk的机械臂各个关节控制器的参数需要根据实际的使用需求调节，目前的参数只能满足精度不高的场景。
-</callout>
+
+:::
 
 安装所需依赖
 
@@ -61,12 +62,14 @@ python3 -m pip install pyyaml motorbridge
 git clone https://github.com/hopcan/rebotArm_ctrl.git
 ```
 
-<callout emoji="🚧">
+:::warning
+
 控制 rebotDM的 python 例子在 rebotArm_ctrl/example/rebotDM
 rebotDM机械臂的配置文件在 rebotArm_ctrl/config
 控制rebotRS的 python 例子在rebotArm_ctrl/example/rebotRS
 rebotRS机械臂的配置文件在 rebotArm_ctrl/config
-</callout>
+
+:::
 
 ## 修改参数和切换模式
 
@@ -74,7 +77,7 @@ rebotRS机械臂的配置文件在 rebotArm_ctrl/config
 
 举例说明：
 
-```YAML
+```yaml
   - name: Shoulder Pan
     motor_can_id: 1   
     MIT:
@@ -99,11 +102,13 @@ MIT 的 kp 和 kd ，POS_VEL 的 vel_kp、vel_ki、pos_kp、pos_ki和vlim是对�
 
 1. 先创建总线控制器
 
-<callout emoji="🚧">
+:::warning
+
 注意：
 1、检查端口是否存在。
 2、端口权限要在程序运行前赋予。
-</callout>
+
+:::
 
 rebotDM使用串口，创建方式如下
 
@@ -121,7 +126,7 @@ ctrl =Controller(channel)
 
 1. 通过安全上下文管理器实现
 
-```Python
+```python
 with reBotArm_handle(ctrl,"rebotDM") as handle:
 
 with reBotArm_handle(ctrl,"rebotRS") as handle:
@@ -129,28 +134,32 @@ with reBotArm_handle(ctrl,"rebotRS") as handle:
 
 其中 reBotArm_handle 还支持 config_path 参数。这个参数可以指定导入的配置文件，不会再导入默认的机械臂配置文件。可以参考config中的配置文件编写自己的配置文件。
 
-```Python
+```python
 with reBotArm_handle(ctrl,"rebotDM",config_path = "yaml 的绝对地址") as handle:
 
 with reBotArm_handle(ctrl,"rebotRS",config_path = "yaml 的绝对地址") as handle:
 ```
 
-<callout emoji="📣">
+:::note
+
 核心实现：
 1、\_\_enter\_\_  函数会调用 connect 函数实现自动连接机械臂，连接失败会输出对应的日志。
 2、\_\_exit\_\_ 函数会调用 disconnect 函数实现程序退出自动断开连接机械臂
 3、连接机械臂会添加电机到总线控制器、上电检查电机通信、电机can id 和 master id是否有效、配置文件是否有效、将电机的控制模式改为目标控制模式
 4、断开连接机械臂会会先自动恢复初始状态，然后失能。
 5、使用ctrl c退出程序后等待几秒，不要一直输入ctrl c，需要等待机械臂自动归位后失能。
-</callout>
+
+:::
 
 如果不想用上下文管理，可以直接调用 connect 函数 和 disconnect 函数来实现机械臂的连接/断开连接
+
+<a id="course-topic"></a>
 
 ## 控制机械臂运动
 
 参考 example/rebotDM/3_rebotDM_move_joint.py 或者 example/rebotRS/3_rebotRS_move_joint.py 
 
-```Python
+```python
  while True:
             handle.move_to_joint_positions([0,0,0,0.5,0.5,0, -1])
             for motor_id in list(range(1,8)):
@@ -161,9 +170,11 @@ with reBotArm_handle(ctrl,"rebotRS",config_path = "yaml 的绝对地址") as han
             time.sleep(0.002)
 ```
 
-<callout emoji="📣">
+:::note
+
 handle.motor_state 是一个字典，包含了所有关节的状态信息，读取方法如上。
-</callout>
+
+:::
 
 ## 给机械臂设置零点
 
@@ -177,15 +188,17 @@ with reBotArm_handle(ctrl,"rebotDM") as handle:
     handle.set_zero_position()
 ```
 
-<callout emoji="📣">
+:::note
+
 通过机械臂控制类调用 set_zero_position 函数即可给机械臂所有关节设置对应的关节id
-</callout>
+
+:::
 
 ## 更新机械臂关节状态
 
 参考 example/rebotDM/5_rebotDM_request_joints_data.py 或者 example/rebotRS/5_rebotRS_request_joints_data.py
 
-```Python
+```python
     with reBotArm_handle(ctrl,"rebotDM") as handle:
         if handle.is_connected:
             print("Controller is connected and ready.")
@@ -210,8 +223,10 @@ with reBotArm_handle(ctrl,"rebotDM") as handle:
 
 ```
 
-<callout emoji="📣">
+:::note
+
 `get_joints_state()`：主动更新机械臂各关节状态，并返回当前关节角度
-</callout>
+
+:::
 
 </div>

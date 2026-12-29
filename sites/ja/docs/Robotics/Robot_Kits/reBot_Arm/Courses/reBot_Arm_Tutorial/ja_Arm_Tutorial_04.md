@@ -28,51 +28,35 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_4
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 2 · 第4章 · 理論</span>
-    <h2>4. ロボットアームと関節アクチュエータの基礎</h2>
-    <p>
-      Seeed Physical AI ビギナーコース第4章 — ロボットアームおよび関節アクチュエータの基礎。
-      安全範囲、構造、減速機、エンコーダ、DM/RS モーターの制御モードを含みます。
-      。
-    </p>
+    <span className="eyebrow">ステージ 2 · 第4章</span>
+    <h1>ロボットアームと関節アクチュエータの基礎</h1>
+    <p>作業空間の制限、関節アクチュエータ、モーター制御モードが安全な操作にどう影響するかを学びます。</p>
     <div className="hero-actions">
-      <a href="#safety-range">安全範囲</a>
+      <a href="#hardware-needed-for-this-stage">このステージのハードウェア</a>
       <a href="#dm-control-modes">制御モード</a>
     </div>
   </div>
 </section>
 
-### このステージで必要なハードウェア
+<a id="overview"></a>
 
-このステージで準備するものです。各ステージの完全な一覧は[第3章](/ja/robotics/rebot_physical_ai_course_chapter_3/)にあります。
+<section className="section-card">
 
-**メイン制御ユニット**
+## このステージのハードウェア {#hardware-needed-for-this-stage}
 
-| 項目 | 購入 | 数量 |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
+このステージ用にホストコンピュータと reBot Arm B601 を 1 台用意します。DM 版または RS 版のいずれかを選んでください。
 
-デスクトップまたはノート PC も必要です：Ubuntu 22.04、GTX 4080 以上（12GB 以上の VRAM）、RAM 16GB 以上。
+[第 3 章でホスト要件を確認する](/ja/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [ステージ 2 のハードウェア一覧と購入リンクを見る](/ja/robotics/rebot_physical_ai_course_chapter_3/#stage-2)
 
-**このステージ用**
+</section>
 
-| 項目 | 購入 | 数量 |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-
+<a id="safety-range"></a>
 
 ## 4.1 ロボットアームの安全範囲と作業空間
-
-<section id="safety-range" className="section-card">
-  <div className="section-title">
-    <span>安全</span>
-    <h2>4.1 ロボットアームの安全範囲と作業空間</h2>
-  </div>
 
 以下の表に示すパラメータを理解することは、ロボットアームを安全に使用するための基礎です。
 
@@ -107,18 +91,12 @@ import 'katex/dist/katex.min.css';
 ロボットアームの各関節には機械的リミットがあるとはいえ、依然として各関節の動作範囲に注意を払い、動作範囲を超えることで関節モーターが長時間スタールすることを防ぐ必要があります。
 :::
 
-</section>
+<a id="structure"></a>
 
 ## 4.2 ロボットアームの基本構造の紹介
 
-<section id="structure" className="section-card">
-  <div className="section-title">
-    <span>構造</span>
-    <h2>4.2 ロボットアームの基本構造の紹介</h2>
-  </div>
-
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-03.jpg" alt="Basic structure of a robotic arm" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-03.jpg" alt="ロボットアームの基本構造" />
 </div>
 
 | 名称 | 位置 | 運動軸 | 機能 |
@@ -131,31 +109,19 @@ import 'katex/dist/katex.min.css';
 | 手首 | 先端グリッパーと前腕の間に位置し、モーター4、5、6を含む部分 | 手首中心軸（X 軸）まわりに回転 | 手首先端を自身の中心軸まわりに回転させることを可能にする |
 | グリッパー | 手首に取り付けられ、モーター7を含む部分 | 並進的な開閉 | ロボットアームが物体を把持できるようにする |
 
-</section>
+<a id="joint-actuator"></a>
 
 ## 4.3 関節アクチュエータ
-
-<section id="joint-actuator" className="section-card">
-  <div className="section-title">
-    <span>アクチュエータ</span>
-    <h2>4.3 関節アクチュエータ</h2>
-  </div>
 
 関節アクチュエータは、**ドライバ → モーター → 減速機 → ベアリング／出力フランジ → ロボットリンク**で構成される一方で、同時に**エンコーダ／トルクセンサ → コントローラ → ドライバ**が閉ループ制御を構成します。
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-04.jpg" alt="Joint actuator" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-04.jpg" alt="関節アクチュエータ" />
 </div>
 
-</section>
+<a id="reducer"></a>
 
 ## 4.4 減速機
-
-<section id="reducer" className="section-card">
-  <div className="section-title">
-    <span>減速機</span>
-    <h2>4.4 減速機</h2>
-  </div>
 
 モーターが元々出力するトルクは通常非常に小さいですが、減速比 `i` を持つギアを介することで、出力トルクは `i` 倍に増幅されます。
 
@@ -177,7 +143,7 @@ reBot ロボットアームは現在、2 つの異なる関節駆動技術ソリ
 DM モーターと RS モーターの両方で使用されている減速機は遊星減速機です。したがって、ここでは遊星減速機の原理のみを紹介します。
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-05.png" alt="Planetary reducer" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-05.png" alt="遊星減速機" />
 </div>
 
 遊星減速機では一般に、リングギアを固定し、サンギアを入力、プラネタキャリアを出力とします。このとき、モーターの伝達比は最大になります。伝達比を `i` と仮定します。伝達比 `i` は、リングギアの歯数 `Zr` とサンギアの歯数 `Zs` のみに関係します。伝達比の式は次のとおりです。
@@ -309,7 +275,6 @@ QDD の最大の価値は、単に「減速比が小さい」ことではなく�
 |    **代表的な利点**    |  高トルクかつ高ペイロード容量  |         動的応答性、バックドライバビリティ、および力制御         |
 |       **温度上昇**       |               緩やか               |                                速い                                |
 
-
 QDD の低減速比がもたらす高い力の透明性、強いバックドライバビリティ、低い機械インピーダンスは、高減速比の伝達ソリューションに対する中核的な優位性です。同時に、低減速比はモーターがより大きなトルクを負担することも意味するため、モーターのトルク密度と熱マネジメントに対する要求は高くなります。
 
 :::tip まとめ
@@ -325,15 +290,9 @@ QDD の低減速比がもたらす高い力の透明性、強いバックドラ�
 そして、人とロボットのインタラクション、模倣学習、強化学習を志向したロボットアームにとって、QDD の低機械インピーダンスと高いバックドライバビリティは特に魅力的です。なぜなら、ロボットアームの動特性が「モーターが直接負荷を駆動している」状態により近くなり、高ダイナミクスな動作や力インタラクション制御に適しているからです。
 :::
 
-</section>
+<a id="encoder"></a>
 
 ## 4.5 エンコーダ
-
-<section id="encoder" className="section-card">
-  <div className="section-title">
-    <span>エンコーダ</span>
-    <h2>4.5 エンコーダ</h2>
-  </div>
 
 エンコーダは回転角度を測定するために使用されます。一般的な種類には、インクリメンタルエンコーダ、多回転絶対位置エンコーダ、単回転絶対位置エンコーダがあります。Damiao（DM）モーターと Lingzu（RS）モーターの両方には、単回転絶対位置磁気エンコーダが 2 基含まれています。エンコーダの分解能はいずれも 14 ビットです。
 
@@ -349,7 +308,7 @@ QDD の低減速比がもたらす高い力の透明性、強いバックドラ�
 :::
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-06.png" alt="Absolute position magnetic encoder" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-06.png" alt="絶対位置磁気エンコーダ" />
 </div>
 
 ### なぜ関節モーターは 2 つのエンコーダを使用するのか
@@ -366,45 +325,33 @@ QDD の低減速比がもたらす高い力の透明性、強いバックドラ�
 
 モーターは、アブソリュートエンコーダが現在位置を保存するため、電源オフ後も位置を失いません。再度給電されると、モーター側と出力側の角度を読み取り、減速比の検証によって位置を復元します。
 
-</section>
+<a id="interfaces"></a>
 
 ## 4.6 モーターインターフェースと配線
-
-<section id="interfaces" className="section-card">
-  <div className="section-title">
-    <span>インターフェース</span>
-    <h2>4.6 モーターインターフェースと配線</h2>
-  </div>
 
 ### DM モーターインターフェースと配線
 
 | 名称 | 画像 | 機能 |
 | :--- | :--- | :--- |
-| XT30 (2+2) | ![XT30 2+2](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-07.png) | 1. XT30(2+2)-F プラグ電源ケーブルを介して電源を接続し、定格電圧 24V でモーターに給電します。<br/>2. CAN 通信端子を介して外部制御デバイスを接続し、CAN 制御コマンドを受信し、モーターの状態情報をフィードバックできます。<br/>3. モーターには 2 つの電源インターフェースが含まれており、いずれのインターフェース（CAN 通信端子を含む）も単独で使用でき、複数のモーターを直列接続して配線を容易にすることもできます。 |
+| XT30 (2+2) | ![XT30 2+2](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-07.png) | 1. XT30(2+2)-F プラグ電源ケーブルを介して電源を接続し、モーターに給電します。[第 6 章の B601-RS 電源要件](/ja/robotics/rebot_physical_ai_course_chapter_6/#power-requirements)を確認してください。<br/>2. CAN 通信端子を介して外部制御デバイスを接続し、CAN 制御コマンドを受信し、モーターの状態情報をフィードバックできます。<br/>3. モーターには 2 つの電源インターフェースが含まれており、いずれのインターフェース（CAN 通信端子を含む）も単独で使用でき、複数のモーターを直列接続して配線を容易にすることもできます。 |
 | GH1.25 3-pin | ![GH1.25 3pin](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-08.png) | GH1.25 ケーブル-3pin を介して USB2CAN デバッグツールを PC に接続し、Damiao Technology デバッグアシスタントを使用してモーターのパラメータ設定およびファームウェアのアップグレードを行います。 |
 
 ### RS モーターインターフェースと配線
 
 | 名称 | 画像 | 機能 |
 | :--- | :--- | :--- |
-| XT30 (2+2) | ![XT30 2+2](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-09.png) | 1. XT30(2+2)-F プラグ電源ケーブルを介して電源を接続し、定格電圧 24V でモーターに給電します。<br/>2. CAN 通信端子を介して外部制御デバイスを接続し、CAN 制御コマンドを受信し、モーターの状態情報をフィードバックできます。<br/>3. モーターには 2 つの電源インターフェースが含まれており、いずれのインターフェース（CAN 通信端子を含む）も単独で使用でき、複数のモーターを直列接続して配線を容易にすることもできます。 |
+| XT30 (2+2) | ![XT30 2+2](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-09.png) | 1. XT30(2+2)-F プラグ電源ケーブルを介して電源を接続し、モーターに給電します。[第 6 章の B601-RS 電源要件](/ja/robotics/rebot_physical_ai_course_chapter_6/#power-requirements)を確認してください。<br/>2. CAN 通信端子を介して外部制御デバイスを接続し、CAN 制御コマンドを受信し、モーターの状態情報をフィードバックできます。<br/>3. モーターには 2 つの電源インターフェースが含まれており、いずれのインターフェース（CAN 通信端子を含む）も単独で使用でき、複数のモーターを直列接続して配線を容易にすることもできます。 |
 
-</section>
+<a id="dm-control-modes"></a>
 
 ## 4.7 DM モーター制御モード
-
-<section id="dm-control-modes" className="section-card">
-  <div className="section-title">
-    <span>DM 制御モード</span>
-    <h2>4.7 DM モーター制御モード</h2>
-  </div>
 
 電子スピードコントローラは、受信した CAN データを制御変数に変換して計算を行い、トルク値を電流ループの電流指令として取得します。電流ループは、その調整則に従って最終的に所定のトルク電流に到達します。
 
 ### MIT プロトコル
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-10.jpg" alt="MIT protocol" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-10.jpg" alt="MIT 制御プロトコル" />
 </div>
 
 MIT モードでは、**位置、速度、トルク** の 3 つのパラメータでモーターを制御できます。
@@ -445,7 +392,7 @@ MIT モードは、異なるパラメータの組み合わせに応じて、さ�
 ### 位置-速度モード
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-11.jpg" alt="Position-velocity mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-11.jpg" alt="位置・速度制御モード" />
 </div>
 
 位置カスケードモードは 3 ループのカスケード制御方式を採用しており、位置ループを最外周ループとし、その出力を速度ループの基準とし、速度ループの出力を内側の電流ループの基準として、実際の電流出力を制御します。
@@ -468,7 +415,7 @@ p_des と v_des の単位はそれぞれ rad および rad/s で、データ型�
 ### 速度モード
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-12.jpg" alt="Velocity mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-12.jpg" alt="速度制御モード" />
 </div>
 
 速度モードの外側ループは速度ループであり、その出力が内側の電流ループの基準となります。
@@ -486,7 +433,7 @@ v_des の単位は rad/s で、データ型は float です。デバッグアシ
 ### PVT モード（力・位置ハイブリッド制御）
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-13.jpg" alt="PVT mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-13.jpg" alt="PVT 制御モード" />
 </div>
 
 PVT（力・位置ハイブリッド制御）モードは、位置-速度モード制御に基づいて出力トルクの大きさを動的に制御します。速度ループの出力指令の後段に電流指令の飽和リンクを追加し、電流ループの基準が所定の範囲内に制限されるようにします。
@@ -500,20 +447,14 @@ PVT（力・位置ハイブリッド制御）モードは、位置-速度モー�
 - **kp_vel**: 動的な加速度トルクを直接決定します。
 - **ki_vel**: 等速区間における負荷外乱に対する抑制能力を決定します。
 
-</section>
+<a id="rs-control-modes"></a>
 
 ## 4.8 RS モーターの各種モード
-
-<section id="rs-control-modes" className="section-card">
-  <div className="section-title">
-    <span>RS 制御モード</span>
-    <h2>4.8 RS モーターの各種モード</h2>
-  </div>
 
 ### モーションコントロールモード
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-14.png" alt="RS motion control mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-14.png" alt="RS モーション制御モード" />
 </div>
 
 RS のモーションコントロールモードは、DM の MIT モードと類似しています。モーションコントロールモードの制御ロジックは次のとおりです：
@@ -556,7 +497,7 @@ $$
 ### 電流モード
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-15.png" alt="RS current mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-15.png" alt="RS 電流制御モード" />
 </div>
 
 これはモーターの電流ループをユーザーへの制御インターフェースとして提供します。このモードは一般的には使用されません。このインターフェースの使い方は FOC アルゴリズムを参照してください。
@@ -564,7 +505,7 @@ $$
 ### 速度モード
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-16.png" alt="RS velocity mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-16.png" alt="RS 速度制御モード" />
 </div>
 
 速度モードでは、設定速度と現在速度の差を PI コントローラへの入力とし、PI コントローラの出力トルクはある範囲に制限されます。トルクは内部式によって所望の iq 電流に変換され、電流ループを通じて出力されます。
@@ -579,7 +520,7 @@ $$
 ### 位置・速度モード（CSP）
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-17.png" alt="RS position-velocity mode CSP" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-17.png" alt="RS 位置・速度制御モード（CSP）" />
 </div>
 
 位置モード CSP は位置・速度モードとも呼ばれます。設定角度と現在角度の差を位置ループへの入力とし、位置ループは純比例コントローラです。位置ループの出力は速度制限を通過した後、速度ループへの入力となります。速度ループは PI コントローラであり、その出力トルクはトルク保護による制限を通過した後、所望の iq 電流に変換され、電流ループを通じて出力されます。
@@ -597,7 +538,7 @@ $$
 ### 位置・速度モード（PP）
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-18.png" alt="RS position-velocity mode PP" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-18.png" alt="RS 位置・速度制御モード（PP）" />
 </div>
 
 このモードは、motorbridge が提供する位置・速度モードインターフェースでもあります。
@@ -622,15 +563,9 @@ $$
 - **ki_vel**: 等速区間における負荷外乱抑制能力を決定します。
 - **Torque protection**: 所望の出力トルクを制限します。
 
-</section>
+<a id="emergency-stop"></a>
 
 ## 4.9 非常停止および異常電源遮断の原則
-
-<section id="emergency-stop" className="section-card">
-  <div className="section-title">
-    <span>安全</span>
-    <h2>4.9 非常停止および異常電源遮断の原則</h2>
-  </div>
 
 :::danger 非常停止ルール
 1. **異常な振動が発生した場合は、直ちに電源を切ってください。** 高周波の振動は、モーターが高周波で正転・逆転トルクを出力していることを意味し、すぐに電源を遮断しないとモーター損傷につながる可能性があります。
@@ -639,7 +574,5 @@ $$
 
 3. **ロボットアームの急な落下などの異常が発生した場合も、直ちに電源を切ってください。** そうすることで、その他の予期せぬ事態を防止します。
 :::
-
-</section>
 
 </div>

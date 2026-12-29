@@ -28,48 +28,31 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_3
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 8 · 第35章 · 理論</span>
-    <h2>35. ロボットシミュレーションの基礎とプラットフォーム入門</h2>
-    <p>
-      Seeed Physical AI Beginner's Course 第35章 — ロボットシミュレーションをゼロから理解する：なぜシミュレーションはロボットにとってのフライトシミュレータなのか、3つのコア要素（モデル・環境・コントローラ）、ロボットモデルの Visual / Collision / Inertial 表現、関節・アクチュエータ・センサ、シミュレーションステップサイズと制御周波数の関係、URDF / MJCF / USD フォーマット、MuJoCo と Isaac Sim の比較、そしてデジタルツインまで。
-    </p>
+    <span className="eyebrow">ステージ 8 · 第35章</span>
+    <h1>ロボットシミュレーションの基礎とプラットフォーム紹介</h1>
+    <p>シミュレーションで使うモデル、環境、コントローラを比較し、MuJoCo と Isaac Sim が実機アームとどう関係するかを確認します。</p>
     <div className="hero-actions">
-      <a href="#overview">本章の概要</a>
-      <a href="#elements">コア要素</a>
-      <a href="#formats">URDF, MJCF, USD</a>
-      <a href="#choose">シミュレータの選び方</a>
+      <a href="#hardware-needed-for-this-stage">このステージのハードウェア</a>
+      <a href="#choose">シミュレータの選択</a>
     </div>
   </div>
 </section>
 
-### このステージで必要なハードウェア
-
-このステージで準備するものです。全ステージの完全な一覧は [第3章](/ja/robotics/rebot_physical_ai_course_chapter_3/) にあります。
-
-**メイン制御ユニット**
-
-| 項目 | 購入 | 数量 |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
-
-デスクトップまたはノート PC も必要です：Ubuntu 22.04、GTX 4080 以上で 12GB 以上の VRAM、16GB 以上の RAM。
-
-**このステージ用**
-
-| 項目 | 購入 | 数量 |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-
-
-{/* TODO: 元のドキュメントではここに図（image 1.png）が表示されていますが、エクスポートされておらず、画像と添付ファイル/ フォルダにも存在しないため、ページを完成させるには図を再作成する必要があります。 */}
 <a id="overview"></a>
+
+<section className="section-card">
+
+## このステージのハードウェア {#hardware-needed-for-this-stage}
+
+ステージ 8 のホスト要件を確認してください。実機アームとシミュレータを同期する演習では、B601 も 1 台必要です。
+
+[第 3 章でホスト要件を確認する](/ja/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [ステージ 8 のハードウェア一覧と購入リンクを見る](/ja/robotics/rebot_physical_ai_course_chapter_3/#stage-8)
+
+</section>
 
 ## 35.1 なぜシミュレーションを使うのか？ — 「フライトシミュレータ」的な発想
 

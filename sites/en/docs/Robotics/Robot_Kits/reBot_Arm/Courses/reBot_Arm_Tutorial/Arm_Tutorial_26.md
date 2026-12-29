@@ -26,23 +26,21 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_26/
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 5 · Chapter 26 · Practice</span>
-    <h2>26. Pinocchio and MeshCat</h2>
-    <p>
-      Chapter 26 of the Seeed Physical AI Beginner's Course — hands-on Pinocchio and MeshCat on the reBot Arm: installing uv, loading the URDF, and running the forward kinematics, inverse kinematics (damped least squares with line search) and trajectory planning (SE(3) geodesic plus CLIK) demos.
-    </p>
+    <span className="eyebrow">Stage 5 · Chapter 26</span>
+    <h1>Pinocchio and MeshCat</h1>
+    <p>Calculate kinematics and trajectories with Pinocchio and visualize forward kinematics, inverse kinematics, and motion in MeshCat.</p>
     <div className="hero-actions">
+      <a href="#overview">Chapter overview</a>
       <a href="#setup">Environment</a>
-      <a href="#fk-demo">FK demo</a>
-      <a href="#ik-demo">IK demo</a>
-      <a href="#traj-demo">Trajectory demo</a>
     </div>
   </div>
 </section>
+
+<a id="overview"></a>
 
 ## 26.1 Learning Objectives
 
@@ -77,13 +75,13 @@ Next, use the reBot control repository to try it out.
 
 Following the tutorial, first complete the arm initialization.
 
-## 26.4 Install uv (if not installed)
+### 26.4 Install uv (if not installed)
 
 ```Bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-## 26.5 Sync the Environment (install all dependencies)
+### 26.5 Sync the Environment (install all dependencies)
 
 ```Bash
 git clone https://github.com/Seeed-Projects/reBotArm_control_py.git
@@ -117,7 +115,11 @@ find the model, check this chain first.
 ## 26.6 Forward Kinematics MeshCat Visualization Demo
 
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/wVBwBnDO6X8?si=HSc4UqpDKHEg5Y43" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<div className="video-container">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/wVBwBnDO6X8?si=HSc4UqpDKHEg5Y43" title="MeshCat forward kinematics demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
+
 
 ```Plain Text
 uv run ./example/sim/fk_sim.py
@@ -130,7 +132,7 @@ uv run ./example/sim/fk_sim.py
 #The arm model moves accordingly
 ```
 
-## 26.7 Walkthrough of the Forward Kinematics Demo
+### 26.7 Walkthrough of the Forward Kinematics Demo
 
 fk_sim.py is a **straight-through forward kinematics pipeline**: joint angles -> Pinocchio FK -> end-effector pose + MeshCat rendering.
 
@@ -145,7 +147,11 @@ The reason this demo is a good starting point: it is the shortest possible path 
 
 ## 26.8 Inverse Kinematics MeshCat Visualization Demo
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/4B9ngX8e7x4?si=Ork_DT-A9zlxfEmU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<div className="video-container">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/4B9ngX8e7x4?si=Ork_DT-A9zlxfEmU" title="MeshCat inverse kinematics demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
+
 
 ```Plain Text
 uv run ./example/sim/ik_sim.py
@@ -160,7 +166,7 @@ uv run ./example/sim/ik_sim.py
 
 ```
 
-## 26.9 Walkthrough of the Inverse Kinematics Demo
+### 26.9 Walkthrough of the Inverse Kinematics Demo
 
 1. **Input target** — the user gives the desired end-effector position (xyz) and orientation (roll/pitch/yaw); the program builds them into an SE3 pose object.
 
@@ -185,7 +191,11 @@ uv run ./example/sim/ik_sim.py
 
 ## 26.10 Trajectory Planning MeshCat Visualization Demo
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/B5gz1Me78nQ?si=HDzRq-WhDX6N78V5" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<div className="video-container">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/B5gz1Me78nQ?si=HDzRq-WhDX6N78V5" title="MeshCat trajectory planning demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
+
 
 ```Plain Text
 uv run python example/sim/traj_sim.py
@@ -200,7 +210,7 @@ uv run python example/sim/traj_sim.py
 
 ```
 
-## 26.11 Walkthrough of the Trajectory Planning Demo
+### 26.11 Walkthrough of the Trajectory Planning Demo
 
 #### SE(3) Pose
 

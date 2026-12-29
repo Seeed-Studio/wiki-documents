@@ -1,6 +1,94 @@
 const docList = [
   [
     {
+      "path": "/meshtastic_x1_adsb",
+      "image": "https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/lr2021/adsb/meshtastic/reports.png",
+      "title": "Track aircraft with SenseCAP MeshTracker X1",
+      "date": "2026-12-24T00:00:00.000Z",
+      "title_cn": "使用 SenseCAP MeshTracker X1 追踪飞机",
+      "title_ja": "SenseCAP MeshTracker X1 で航空機を追跡する",
+      "title_es": "Rastrea aeronaves con SenseCAP MeshTracker X1",
+      "title_pt": "Rastreie aeronaves com o SenseCAP MeshTracker X1"
+    },
+    {
+      "path": "/solutions/fire-smoke-detection",
+      "image": "https://files.seeedstudio.com/ReferenceDesign/landpage_asset/fire_smoke_detection/fire_smoke_detection_cover-01de30ce.webp",
+      "title": "Edge AI Fire & Smoke Detection: Selection, Interfaces, Deployment and Measured Data",
+      "date": "2026-12-24",
+      "title_cn": "户外与园区明火烟雾边缘检测方案：选型、接口、部署与实测数据",
+      "title_ja": "エッジ AI による火災・煙検出：選定、インターフェース、デプロイ、実測データ",
+      "title_es": "Detección de fuego y humo con IA en el borde: selección, interfaces, implementación y datos medidos",
+      "title_pt": "Detecção de fogo e fumaça com IA na borda: seleção, interfaces, implantação e dados medidos"
+    }
+  ],
+  [
+    {
+      "path": "/rebot_arm_b601_dm_ping_pong",
+      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png",
+      "title": "reBot-DM Ping-Pong",
+      "date": "2026-12-23",
+      "title_cn": "reBot-DM 乒乓球",
+      "title_ja": "reBot-DM 卓球",
+      "title_es": "Ping-pong con reBot-DM",
+      "title_pt": "Pingue-pongue com reBot-DM"
+    },
+    {
+      "path": "/solutions/gun-detection-frigate",
+      "image": "https://files.seeedstudio.com/ReferenceDesign/landpage_asset/gun_detection_frigate/gun_detection_frigate_cover-7ecde134.webp",
+      "title": "Edge AI Gun Detection with Frigate NVR: Selection, Interfaces and Measured Data",
+      "date": "2026-12-23",
+      "title_cn": "边缘 AI 枪支检测方案（Frigate NVR）：选型、接口与实测数据",
+      "title_ja": "Frigate NVR によるエッジ AI 銃器検知：選定・インターフェース・実測データ",
+      "title_es": "Detección de armas con IA en el borde y Frigate NVR: selección, interfaces y datos medidos",
+      "title_pt": "Detecção de armas com IA na borda e Frigate NVR: seleção, interfaces e dados medidos"
+    }
+  ],
+  [
+    {
+      "path": "/rebot_arm_b601_dm_policyik",
+      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/policyik_dm/b601-dm-policyik-cover.png",
+      "title": "reBot-DM Inverse Kinematics with PolicyIK",
+      "date": "2026-12-22T00:00:00.000Z",
+      "title_cn": "reBot-DM 与 PolicyIK 逆运动学控制",
+      "title_ja": "PolicyIK を使用した reBot-DM の逆運動学",
+      "title_es": "Cinemática inversa de reBot-DM con PolicyIK",
+      "title_pt": "Cinemática inversa do reBot-DM com PolicyIK"
+    },
+    {
+      "path": "/rebot_arm_b601_rs_policyik",
+      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/policyik/b601-rs-policyik-cover.png",
+      "title": "reBot-RS Inverse Kinematics with PolicyIK",
+      "date": "2026-12-22T00:00:00.000Z",
+      "title_cn": "reBot-RS 与 PolicyIK 逆运动学控制",
+      "title_ja": "PolicyIK を使用した reBot-RS の逆運動学",
+      "title_es": "Cinemática inversa de reBot-RS con PolicyIK",
+      "title_pt": "Cinemática inversa do reBot-RS com PolicyIK"
+    }
+  ],
+  [
+    {
+      "path": "/7inch09_epaper_kit_with_esp_idf",
+      "image": "https://files.seeedstudio.com/wiki/7_09_epaper_DIY_Kit/img/1.webp",
+      "title": "ESP-IDF Cookbook: 7.09\" High-Resolution Color ePaper DIY Kit",
+      "date": "2026-12-22",
+      "title_cn": "ESP-IDF Cookbook：7.09 英寸高分辨率彩色电子纸 DIY 套件",
+      "title_ja": "ESP-IDF Cookbook：7.09インチ高解像度カラー電子ペーパーDIYキット",
+      "title_es": "Cookbook de ESP-IDF: kit DIY de ePaper a color de alta resolución de 7,09\"",
+      "title_pt": "Cookbook do ESP-IDF: kit DIY de ePaper colorido de alta resolução de 7,09\""
+    },
+    {
+      "path": "/respeaker_44mm_ha_ma",
+      "image": "https://files.seeedstudio.com/wiki/reSpeaker_44mm/HA/music_assistant_interface.jpg",
+      "title": "Home Assistant + Music Assistant with reSpeaker XVF3800 44mm (XIAO ESP32-S3 Plus)",
+      "date": "2026-12-22",
+      "title_cn": "使用 reSpeaker XVF3800 44mm（XIAO ESP32-S3 Plus）搭建 Home Assistant + Music Assistant",
+      "title_ja": "reSpeaker XVF3800 44mm（XIAO ESP32-S3 Plus）で使う Home Assistant + Music Assistant",
+      "title_es": "Home Assistant + Music Assistant con reSpeaker XVF3800 de 44 mm (XIAO ESP32-S3 Plus)",
+      "title_pt": "Home Assistant + Music Assistant com reSpeaker XVF3800 44mm (XIAO ESP32-S3 Plus)"
+    }
+  ],
+  [
+    {
       "path": "/recamera_basic_qa",
       "image": "https://files.seeedstudio.com/wiki/reCamera/recamera_banner.webp",
       "title": "reCamera 2002 Series FAQ",
@@ -16,7 +104,7 @@ const docList = [
       "title": "Morse Code Playback with Meshtastic on SenseCAP MeshTracker X1",
       "date": "2026-12-18T00:00:00.000Z",
       "title_cn": "在 SenseCAP MeshTracker X1 上使用 Meshtastic 播放摩尔斯电码",
-      "title_ja": "SenseCAP MeshTracker X1 で Meshtastic を使ってモールス信号を再生する",
+      "title_ja": "SenseCAP MeshTracker X1 で Meshtastic を使ったモールス信号の再生",
       "title_es": "Reproducción de código Morse con Meshtastic en SenseCAP MeshTracker X1",
       "title_pt": "Reprodução de código Morse com Meshtastic no SenseCAP MeshTracker X1"
     }
@@ -41,90 +129,6 @@ const docList = [
       "title_ja": "ESPHome を使用した MeshTracker X1 の LR2021 開発",
       "title_es": "Desarrolla con el LR2021 en MeshTracker X1 usando ESPHome",
       "title_pt": "Desenvolva com o LR2021 no MeshTracker X1 usando ESPHome"
-    }
-  ],
-  [
-    {
-      "path": "/rebot_arm_b601_rs_ping_pong",
-      "image": "https://raw.githubusercontent.com/Yakamoz-27/rebot-b601-pingpong/d52aa43e73bc6508ad958b45ccb4dba98395eecc/docs/images/banner.png",
-      "title": "reBot-RS Ping-Pong",
-      "date": "2026-12-15",
-      "title_cn": "reBot-RS 乒乓球",
-      "title_ja": "reBot-RS 卓球",
-      "title_es": "reBot-RS Ping-Pong",
-      "title_pt": "reBot-RS Pingue-pongue"
-    },
-    {
-      "path": "/accelerate_pi05_flashrt_recomputer_j501",
-      "image": "https://files.seeedstudio.com/wiki/other/faster-pi-0.5-cover.png",
-      "title": "Accelerate π0.5 with FlashRT on reComputer J501",
-      "date": "2026-12-12",
-      "title_cn": "在 reComputer J501 上使用 FlashRT 加速 π0.5",
-      "title_ja": "reComputer J501 で FlashRT を使用して π0.5 を高速化",
-      "title_es": "Acelera π0.5 con FlashRT en reComputer J501",
-      "title_pt": "Acelere o π0.5 com FlashRT no reComputer J501"
-    }
-  ],
-  [
-    {
-      "path": "/rebot_arm_b601_dm_parameter_identification",
-      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_dm.png",
-      "title": "reBot-DM Parameter Identification & Dynamics Control",
-      "date": "2026-12-12",
-      "title_cn": "reBot-DM 参数辨识与动力学控制",
-      "title_ja": "reBot-DM パラメータ同定と動力学制御",
-      "title_es": "Identificación de parámetros y control dinámico de reBot-DM",
-      "title_pt": "Identificação de parâmetros e controle dinâmico do reBot-DM"
-    },
-    {
-      "path": "/rebot_arm_b601_rs_parameter_identification",
-      "image": "https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.webp",
-      "title": "reBot-RS Parameter Identification & Dynamics Control",
-      "date": "2026-12-12",
-      "title_cn": "reBot-RS 参数辨识与动力学控制",
-      "title_ja": "reBot-RS パラメータ同定と動力学制御",
-      "title_es": "Identificación de parámetros y control dinámico de reBot-RS",
-      "title_pt": "Identificação de parâmetros e controle dinâmico do reBot-RS"
-    }
-  ],
-  [
-    {
-      "path": "/jetson/industrial-screw-inspection",
-      "image": "https://files.seeedstudio.com/wiki/reComputer-Jetson/soarm-screw-inspection-20261209/assembly-inspection-cover.gif",
-      "title": "Missing Screw Detection on Jetson Orin for Robotic Arm Assembly",
-      "date": "2026-12-08",
-      "title_cn": "基于 Jetson Orin 的机械臂装配螺丝缺失检测",
-      "title_ja": "Jetson Orin によるロボットアーム組み立て時のネジ欠落検出",
-      "title_es": "Detección de tornillos faltantes en Jetson Orin para el ensamblaje de brazos robóticos",
-      "title_pt": "Detecção de parafusos ausentes no Jetson Orin para montagem de braços robóticos"
-    },
-    {
-      "path": "/seeed_jetson_bsp_changelog",
-      "image": "https://files.seeedstudio.com/wiki/other/Seeed-Studio-summary.png",
-      "title": "Seeed Jetson BSP Changelog",
-      "date": "2026-12-08",
-      "title_cn": "Seeed Jetson BSP 更新日志",
-      "title_ja": "Seeed Jetson BSP 変更履歴",
-      "title_es": "Registro de cambios del BSP de Jetson de Seeed",
-      "title_pt": "Histórico de alterações do BSP Jetson da Seeed"
-    }
-  ],
-  [
-    {
-      "path": "/147_inch_touch_display_for_muse",
-      "image": "https://files.seeedstudio.com/wiki/Display_Gadgets/imgs/147esp32_for_muse/muse_147_scene.webp",
-      "title": "1.47'' IPS Touch Display for Muse",
-      "date": "2026-12-07"
-    },
-    {
-      "path": "/sensecap_indicator_for_muse",
-      "image": "https://files.seeedstudio.com/wiki/SenseCAP/SenseCAP_Indicator/muse/indicator_muse_scene.webp",
-      "title": "SenseCAP Indicator for Muse",
-      "date": "2026-12-04",
-      "title_cn": "适用于 Muse 的 SenseCAP Indicator",
-      "title_ja": "Muse 向け SenseCAP Indicator",
-      "title_es": "SenseCAP Indicator para Muse",
-      "title_pt": "SenseCAP Indicator para Muse"
     }
   ]
 ];

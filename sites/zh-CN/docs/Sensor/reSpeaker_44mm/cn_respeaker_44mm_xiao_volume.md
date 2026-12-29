@@ -22,14 +22,12 @@ url: https://wiki.seeedstudio.com/cn/respeaker_44mm_xiao_volume_control/
 
 该示例让 XIAO ESP32-S3 Plus 通过 I2S 使用板载 **AIC3104** 编解码器播放生成的 **440 Hz** 音调，然后通过在串口监视器中输入 `+` 或 `-` 来调节音量。输入 `m` 可以在耳机输出（`HPLOUT`/`HPROUT`）和线路输出（`LOP`）之间切换，且编解码器完全通过 I2C 配置。该音调在代码中合成，因此不需要音频文件。
 
-{/* TODO: replace the href="#" value with the Seeed Studio product page URL once it is published. */}
-
 <p style={{textAlign: 'center'}}>
   <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_pcb_xiao.png" alt="reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus" width={300} height="auto" />
 </p>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
-    <a class="get_one_now_item" href="#" target="_blank">
+    <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
         <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
     </a>
 </div>

@@ -26,23 +26,21 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 5 · Capítulo 24 · Teoria</span>
-    <h2>24. Cinemática Direta, Cinemática Inversa e o Jacobiano</h2>
-    <p>
-      Capítulo 24 do Curso para Iniciantes em IA Física da Seeed — espaço de juntas versus espaço cartesiano, cinemática direta a partir de parâmetros DH e URDF, cinemática inversa e suas múltiplas ou inexistentes soluções, o Jacobiano e a cinemática de velocidade, singularidades e mínimos quadrados amortecidos, e CI analítica versus numérica.
-    </p>
+    <span className="eyebrow">Estágio 5 · Capítulo 24</span>
+    <h1>Cinemática direta, cinemática inversa e o jacobiano</h1>
+    <p>Use o espaço das juntas e o cartesiano para entender cinemática direta e inversa, jacobianos e singularidades.</p>
     <div className="hero-actions">
-      <a href="#espaço-de-juntas-cartesiano">Juntas vs cartesiano</a>
-      <a href="#cinemática-direta">Cinemática direta</a>
-      <a href="#cinemática-inversa">Cinemática inversa</a>
-      <a href="#jacobiano">Jacobiano</a>
+      <a href="#overview">Visão geral do capítulo</a>
+      <a href="#fk">Cinemática direta</a>
     </div>
   </div>
 </section>
+
+<a id="overview"></a>
 
 ## 24.1 Tópicos principais
 
@@ -60,7 +58,7 @@ import 'katex/dist/katex.min.css';
 
 Explicar como o braço calcula a pose do efetuador final a partir dos ângulos das juntas e como resolver os ângulos das juntas dado uma pose alvo.
 
-<a id="espaço-de-juntas-cartesiano"></a>
+<a id="joint-cartesian"></a>
 
 ## 24.3 Espaço de Juntas vs. Espaço Cartesiano
 
@@ -131,7 +129,7 @@ Explicar como o braço calcula a pose do efetuador final a partir dos ângulos d
 - Humanoide: os pés devem pousar em pontos específicos no chão
 - Qualquer cenário de "ir até um lugar"
 
-<a id="cinemática-direta"></a>
+<a id="fk"></a>
 
 ## 24.5 Cinemática Direta
 
@@ -227,7 +225,7 @@ FK = **descrição DH + matrizes homogêneas + multiplicação em cadeia**, trad
 
 É essencial saber ao longo do caminho: DH, transformações 4x4, multiplicação de matrizes, representações de rotação (Euler/quaternion), URDF.
 
-<a id="cinemática-inversa"></a>
+<a id="ik"></a>
 
 ## 24.6 Cinemática Inversa
 
@@ -257,12 +255,11 @@ Na indústria, o laço é fechado em torno das posições medidas das juntas, en
 
 **Em uma frase:** CI numérica = **observar o erro e se aproximar do alvo pouco a pouco** — universal, eficaz e estável.
 
-
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-24/ch24-06.png" alt="CI analítica versus CI numérica" />
 </div>
 
-<a id="jacobiano"></a>
+<a id="jacobian"></a>
 
 ## 24.7 Matriz Jacobiana
 
@@ -291,7 +288,7 @@ $$
 
 **Em uma frase:** o Jacobiano "achata localmente" a equação de IK não linear em uma equação linear; resolver para a velocidade e integrá-la converge para a pose alvo.
 
-## 24.8 Singularidades
+### 24.8 Singularidades
 
 Em uma **singularidade** o braço perde a capacidade de mover o efetuador final em uma ou mais direções — não importa como as juntas se movam, a extremidade não consegue se mover daquela forma.
 

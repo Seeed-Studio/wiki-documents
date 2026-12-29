@@ -139,7 +139,7 @@ O formulário de implantação configura até duas câmeras RTSP ao vivo junto c
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeed.cc/solutions/reference-designs/gun_detection_frigate" target="_blank">
-        <strong>Veja a seleção completa e as etapas de implantação na página do projeto de referência</strong>
+        <strong>Guia de implantação</strong>
     </a>
 </div>
 
@@ -170,7 +170,7 @@ Exemplos de campos da carga útil de `frigate/events` usados por sistemas de ala
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/frigate-on-jetson" target="_blank">
-        <strong>Veja o código-fonte e os scripts do modelo no GitHub</strong>
+        <strong>Ver código-fonte no GitHub</strong>
     </a>
 </div>
 

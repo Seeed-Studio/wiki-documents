@@ -10,72 +10,112 @@ slug: /recamera_pro_api_faq
 sku: 10003420
 sidebar_position: 3
 last_update:
-  date: 09/21/2026
+  date: 12/25/2026
   author: Sizhao zhou
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_api_faq/
 createdAt: '2026-07-15'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
-# Solucionar Problemas de Chamadas de API
+# Solução de problemas em chamadas de API
 
 ## Login
 
-### O login retorna iStatus=-1, o que devo fazer?
+### O login retorna iStatus=-1. O que devo fazer?
 
 A senha está incorreta. Verifique se o nome de usuário e a senha estão corretos. O nome de usuário padrão é `admin`.
 
-### O login retorna iStatus=-3, o que devo fazer?
+### O login retorna iStatus=-3. O que devo fazer?
 
-Várias tentativas de login com falha acionaram um bloqueio baseado em IP. Aguarde `sWaittime` segundos para o bloqueio expirar e tente novamente.
+Tentativas de login malsucedidas repetidas acionaram um bloqueio baseado em IP. Aguarde `sWaittime` segundos para que o bloqueio expire e tente novamente.
 
-### O login é bem-sucedido, mas as APIs subsequentes retornam 401, o que devo fazer?
+### O login é bem-sucedido, mas as chamadas de API subsequentes retornam 401. O que devo fazer?
 
-O Token está ausente ou expirado. Certifique-se de que o cabeçalho da requisição inclua `Cookie: token=<JWT_TOKEN>` e de que o Token não tenha excedido seu tempo de vida de 24 horas. Se estiver expirado, faça login novamente.
+O token está ausente ou expirou. Certifique-se de que o cabeçalho da solicitação inclua `Cookie: token=<JWT_TOKEN>` e de que o token não tenha excedido seu prazo de validade de 24 horas. Se tiver expirado, faça login novamente.
 
-### Por quanto tempo o Token é válido?
+### Por quanto tempo o token é válido?
 
-O Token é válido por 24 horas por padrão (`Max-Age=86400`). Após expirar, faça login novamente para obter um novo.
+Por padrão, o token é válido por 24 horas (`Max-Age=86400`). Após a expiração, faça login novamente para obter um novo.
 
 ## Rede
 
-### O dispositivo fica inacessível após alterar as configurações de rede, o que devo fazer?
+### O dispositivo fica inacessível após a alteração das configurações de rede. O que devo fazer?
 
-Alterar o endereço IP, gateway ou parâmetros de Wi-Fi pode fazer com que o endereço do dispositivo mude. Acesse o dispositivo por meio do novo endereço ou recupere-o por meio de uma conexão de rede direta.
+Alterar o endereço IP, o gateway ou os parâmetros de Wi-Fi pode fazer com que o endereço do dispositivo mude. Acesse o dispositivo pelo novo endereço ou recupere o acesso por meio de uma conexão de rede direta.
 
 ### Qual é a diferença entre /network/wlan e /network/wifi?
 
-`/network/wlan` é para configuração de IPv4 sem fio (endereço, gateway, máscara, DNS). `/network/wifi` é para informações da conexão Wi-Fi atual, conexão e desconexão.
+`/network/wlan` é usado para a configuração IPv4 sem fio (endereço, gateway, máscara, DNS). `/network/wifi` é usado para informações sobre a conexão Wi-Fi atual, conexão e desconexão.
 
-### O que devo colocar em sSsid ao conectar ao Wi-Fi?
+### O que devo inserir em sSsid ao me conectar ao Wi-Fi?
 
-`sSsid` é o identificador exclusivo da rede Wi-Fi. Chame `/network/wifi-list` primeiro e, em seguida, use o valor `sBssid` da lista para se conectar.
+`sSsid` é o identificador exclusivo da rede Wi-Fi. Primeiro, chame `/network/wifi-list` e, em seguida, use o valor de `sBssid` da lista para se conectar.
 
 ## HTTPS
 
-### O navegador avisa sobre um certificado não confiável ao acessar via HTTPS, o que devo fazer?
+### O navegador avisa sobre um certificado não confiável ao acessar via HTTPS. O que devo fazer?
 
-O dispositivo usa um certificado autoassinado. Para testes locais, você pode prosseguir ignorando o aviso. Para implantação em produção, instale um certificado confiável.
+O dispositivo usa um certificado autoassinado. Para testes locais, você pode prosseguir apesar do aviso. Para implantação em produção, instale um certificado confiável.
 
-### Não é possível acessar o dispositivo via HTTP após habilitar HTTPS, o que devo fazer?
+### Não consigo acessar o dispositivo via HTTP após ativar o HTTPS. O que devo fazer?
 
-Após habilitar HTTPS, use `https://<DEVICE_IP>` para todos os acessos subsequentes.
+Após ativar o HTTPS, use `https://<DEVICE_IP>` para todos os acessos subsequentes.
 
-## Caminhos de API
+## Caminhos da API
 
 ### Por que alguns caminhos começam com /api/v1/ e outros com /cgi-bin/?
 
-A maioria dos endpoints requer o caminho base CGI `/cgi-bin/entry.cgi`. Endpoints de porta serial e de arquivos são caminhos diretos que ignoram a camada CGI e são acessados em `/api/v1/...`.
+A maioria dos endpoints exige o caminho base CGI `/cgi-bin/entry.cgi`. Os endpoints de porta serial (`/api/v1/device/serial-port`), arquivo básico (`/api/v1/file`) e retransmissão de armazenamento (`/storage/relay/...`) são caminhos diretos que ignoram a camada CGI.
 
 ### Por que um endpoint retorna 404?
 
 A versão atual do firmware pode não implementar esse endpoint, ou o caminho pode ter sido construído incorretamente. Verifique se o caminho precisa de `/cgi-bin/entry.cgi` e confira a versão do firmware.
 
-Para a lista completa de códigos de status de resposta, consulte [Códigos de Erro da API](/pt-br/recamera_pro_api_error_codes/). Para uso geral da API, comece com a [Introdução à API](/pt-br/recamera_pro_api_introduction/).
+## Armazenamento e captura
 
-## Suporte Técnico e Discussão de Produtos
+### Minha URL /storage/relay/... parou de funcionar. Por quê?
 
-Obrigado por escolher nossos produtos! Estamos aqui para fornecer a você diversos tipos de suporte para garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+Os diretórios de retransmissão são temporários e expiram após um período de inatividade (300 segundos por padrão). Solicite `RELAY` novamente via `POST /record/storage/control` para renovar o tempo limite e verifique `iRelayTimeoutRemain` em `dRelayStatus`. O slot deve estar no estado `CONFIGURED` ou superior.
+
+### O início da captura retornou sucesso, mas o arquivo está ausente. O que devo verificar?
+
+A captura é assíncrona. Consulte `GET /record/capture/status` periodicamente e acompanhe `dLastCapture.sStatus` (`PENDING` → `WRITING` → `COMPLETED`). Certifique-se de que `sOutput` seja um caminho absoluto dentro de `/mnt` e que o slot de armazenamento esteja em `READY`.
+
+### A atualização de firmware retorna o código 10003. O que devo fazer?
+
+Um download de firmware já está em andamento. Consulte `GET /system/firmware-download-progress`, aguarde a conclusão ou cancele-o com `POST /system/firmware-download-cancel`.
+
+## Exportação de logs
+
+### Como exportar logs para o suporte
+
+Se as etapas acima não resolverem o problema, colete os logs do dispositivo e envie-os ao suporte técnico:
+
+1. Certifique-se de que o SSH esteja ativado no dispositivo (nas configurações de conexão da interface Web ou por meio de `POST /system/ssh` com `{"bRunning": true}`) e, em seguida, compacte os logs no dispositivo:
+
+```bash
+ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
+```
+
+2. Transfira o arquivo compactado para o computador:
+
+```bash
+scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
+```
+
+3. Registre a versão do firmware e o modelo do dispositivo:
+
+```bash
+curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
+```
+
+Envie o arquivo compactado de logs, uma descrição do problema (o que você fez / o que aconteceu / o que esperava) e o modelo do hardware e a versão do firmware para **techsupport@seeed.io**. Consulte [Coletar logs para o suporte](/pt-br/recamera_pro_collect_logs/) para conhecer outras maneiras de coletar logs, incluindo o download do log do sistema pela interface Web.
+
+Para obter a lista completa de códigos de status de resposta, consulte [Códigos de erro da API](/pt-br/recamera_pro_api_error_codes/). Para informações gerais sobre o uso da API, comece pela [Introdução à API](/pt-br/recamera_pro_api_introduction/).
+
+## Suporte técnico e discussão sobre produtos
+
+Agradecemos por escolher nossos produtos! Estamos aqui para oferecer diversas formas de suporte e garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

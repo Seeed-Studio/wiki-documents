@@ -46,6 +46,12 @@ The reSpeaker XVF3800 USB 4-Mic Array is a professional 4-mic circular array wit
 
 - **Equal or better audio quality** :compared to previous model
 
+- **On-board Speaker Amplifier**: Supports driving a 5W 4Ω speaker via the JST connector and provides a 3.5mm AUX headphone output.
+
+:::note
+When both the 3.5mm audio jack and the JST speaker are connected, audio is played only through the 3.5mm audio jack, and the JST speaker is automatically muted.
+:::
+
 ## Hardware Overview
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/no-xiao-xvf.jpg" alt="pir" width={900} height="auto" /></p>

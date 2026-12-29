@@ -1,6 +1,6 @@
 ---
-description: reSpeaker Flex 是一款强大的模块化语音系统，采用 XMOS XVF3800，配备可互换的环形和线性 4 麦克风阵列，可实现精确的 360° 或定向音频采集——非常适合机器人和智能设备。
-title: 使用 XIAO ESP32S3 进行 reSpeaker Flex I2S 测试
+description: reSpeaker Flex 是一款功能强大的模块化语音系统，搭载 XMOS XVF3800，配备可互换的环形和线性四麦克风阵列，可实现精准的 360° 或定向音频采集，非常适合机器人和智能设备。
+title: reSpeaker Flex 与 XIAO ESP32S3 的 I2S 测试
 keywords:
   - reSpeaker Flex
   - XIAO
@@ -16,14 +16,14 @@ updatedAt: '2026-04-17'
 url: https://wiki.seeedstudio.com/cn/respeaker_flex_xiao_i2s/
 ---
 
-本项目作为一个测试示例，用于验证 **XIAO ESP32S3** 与 **ReSpeaker Flex** 之间 I2S 接口的功能。目标是确认通过 I2S 总线进行的数据发送和接收是否正常工作。为此，示例会生成一个合成的方波音频信号并将其写入 I2S 接口，然后从 ReSpeaker Flex 麦克风阵列读取音频数据，并验证接收样本的完整性。
+本项目是一个测试程序，用于验证 **XIAO ESP32S3** 与 **ReSpeaker Flex** 之间的 I2S 接口功能。其目的是确认通过 I2S 总线进行的数据发送和接收是否正常。为此，该程序会生成合成方波音频信号并将其写入 I2S 接口，然后从 ReSpeaker Flex 麦克风阵列读取音频数据，并验证接收样本的完整性。
 
 
 
 <table align="center">
   <tr>
-    <th>reSpeaker Flex XVF3800 线性阵列搭配 XIAO ESP32S3</th>
-    <th>reSpeaker Flex XVF3800 环形阵列搭配 XIAO ESP32S3</th>
+    <th>reSpeaker Flex XVF3800 线性版，搭配 XIAO ESP32S3 </th>
+    <th>reSpeaker Flex XVF3800 环形版，搭配 XIAO ESP32S3</th>
 
   </tr>
   <tr>
@@ -51,7 +51,7 @@ url: https://wiki.seeedstudio.com/cn/respeaker_flex_xiao_i2s/
 
 ## 工作原理
 
-该示例测试 XIAO ESP32S3 与 ReSpeaker Flex 之间的全双工 I2S 通信。它会生成一个 440 Hz 的方波信号，并持续将其写入 I2S 发送端，同时从麦克风阵列读取输入音频样本。对接收到的数据进行分析，统计有效（非零）样本数量，作为基本的完整性检查。根据有效样本的数量，程序判断 I2S 接收通路是否正常工作。
+该程序测试 XIAO ESP32S3 与 ReSpeaker Flex 之间的全双工 I2S 通信。它生成一个 440 Hz 的方波信号，并持续将其写入 I2S 发送线路，同时读取来自麦克风阵列的音频样本。程序会分析接收到的数据，统计有效（非零）样本的数量，作为基本的完整性检查。根据有效样本的数量，程序判断 I2S 接收通路是否正常工作。
 
 ```c
 #include "AudioTools.h"
@@ -101,7 +101,8 @@ void setup() {
   cfg.pin_ws = 7;
   cfg.pin_data = 44;     // TX data pin
   cfg.pin_data_rx = 43;  // RX data pin
-  cfg.is_master = true;
+  // XVF3800 is the I2S master
+  cfg.is_master = false;
   i2s.begin(cfg);
 
   Serial.println("I2S full-duplex test start");
@@ -149,7 +150,7 @@ void loop() {
 
 ## 技术支持与产品讨论
 
-感谢您选择我们的产品！我们将通过多种方式为您提供支持，确保您在使用我们产品的过程中尽可能顺利。我们提供多种沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们致力于为您提供多种支持，确保您尽可能顺畅地使用我们的产品。我们提供多个沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

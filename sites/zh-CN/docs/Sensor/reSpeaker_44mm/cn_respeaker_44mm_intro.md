@@ -30,8 +30,6 @@ reSpeaker XVF3800 4-Mic Array 44mm 是一款紧凑的圆形语音处理模块，
 
 ## 产品阵容
 
-{/* TODO: replace the five href="#" values with the Seeed Studio product page URLs once they are published. */}
-
 <div class="table-center">
 <table>
   <tr>
@@ -43,7 +41,7 @@ reSpeaker XVF3800 4-Mic Array 44mm 是一款紧凑的圆形语音处理模块，
       <code>SKU 100040880</code><br />
       单块 PCBA，预烧录 USB 固件</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-p-7086.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
         </a>
       </div>
@@ -56,7 +54,7 @@ reSpeaker XVF3800 4-Mic Array 44mm 是一款紧凑的圆形语音处理模块，
       <code>SKU 100020767</code><br />
       PCBA + 外壳</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-Case-p-7087.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
         </a>
       </div>
@@ -69,7 +67,7 @@ reSpeaker XVF3800 4-Mic Array 44mm 是一款紧凑的圆形语音处理模块，
       <code>SKU 100066841</code><br />
       PCBA + XIAO ESP32-S3 Plus</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
         </a>
       </div>
@@ -90,20 +88,20 @@ reSpeaker XVF3800 4-Mic Array 44mm 是一款紧凑的圆形语音处理模块，
       <code>SKU 100065276</code><br />
       PCBA + 外壳 + XIAO ESP32-S3 Plus</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-Case-XIAO-ESP32S3-Plus-p-7089.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
         </a>
       </div>
     </td>
     <td align="center" width="320" valign="top">
       <div style={{height: 300, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-        <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Sound Base" style={{maxWidth: 300, maxHeight: 300}} />
+        <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Speaker Expansion" style={{maxWidth: 300, maxHeight: 300}} />
       </div>
-      <p><strong>reSpeaker Sound Base</strong><br />
+      <p><strong>reSpeaker Speaker Expansion</strong><br />
       <code>SKU 100052499</code><br />
       5 W 4 Ω 扬声器、1200 mAh 电池、USB-C 充电、电源开关</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XVF3800-44mm-Speaker-Expansion.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong>
         </a>
       </div>
@@ -185,7 +183,7 @@ XIAO ESP32-S3 Plus 可以直接焊接在板子的背面。安装后，它会与 
 
 {/* TODO(image): xiao_soldered.jpg — XIAO ESP32-S3 Plus soldered on the board */}
 
-### reSpeaker Sound Base（扬声器扩展）
+### reSpeaker Speaker Expansion（扬声器扩展）
 
 扬声器扩展可将麦克风阵列变成一个独立的语音终端。它集成了一个 **5 W、4 Ω 扬声器**、一块 **1200 mAh 可充电电池**、充电与电源管理电路、一个 USB-C 充电口以及一个物理电源开关，全部封装在一个模块化外壳中，可卡扣或滑动安装在阵列外壳的底部。
 
@@ -194,9 +192,9 @@ XIAO ESP32-S3 Plus 可以直接焊接在板子的背面。安装后，它会与 
 - 充电指示 LED 灯环在充电时显示电池电量百分比，在未连接电池时保持熄灭。
 - 开关仅控制输出；在开关关闭的情况下仍会继续充电。
 
-{/* TODO(image): replace with a photo of the Sound Base attached to the array */}
+{/* TODO(image): replace with a photo of the Speaker Expansion attached to the array */}
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Sound Base speaker expansion" width={300} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Speaker Expansion" width={300} height="auto" /></p>
 
 ### 引脚分布
 

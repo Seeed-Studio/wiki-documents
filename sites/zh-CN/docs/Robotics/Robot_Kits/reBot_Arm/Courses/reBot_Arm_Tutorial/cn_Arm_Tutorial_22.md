@@ -23,19 +23,16 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 4 阶段 · 第 22 章 · 理论与实践</span>
-    <h2>22. GR00T 推理与真机部署</h2>
-    <p>
-      第 21 章完成了微调与基础真机命令；本章把推理部署单独拆开：讲清推理端与控制端如何解耦、同机/分布式怎么选、输入输出如何对齐，以及延迟、异步缓存、安全限位和任务评估。最后用阶段项目「将试管放入左侧试管架」把整条链路跑通。
-    </p>
+    <span className="eyebrow">第 4 阶段 · 第 22 章</span>
+    <h1>GR00T 推理与真机部署</h1>
+    <p>从输入和动作输出到真机评估，串起 GR00T 的推理服务、机械臂控制与安全限制。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">真机安全限制</a>
     </div>
   </div>
 </section>
@@ -66,7 +63,6 @@ import 'katex/dist/katex.min.css';
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-22cn/ch22-01cn.jpg" alt="" />
 </div>
 
----
 
 ##  端到端闭环长什么样
 
@@ -108,7 +104,6 @@ import 'katex/dist/katex.min.css';
 | 语言 | `--task` 句式尽量接近训练标注 |
 | 动作 | `n_action_steps` ≤ 训练 `chunk_size`（N1.7 常用 40） |
 
----
 
 ##  推理端和控制端解耦
 
@@ -118,7 +113,7 @@ import 'katex/dist/katex.min.css';
 
 把系统拆成两端，是为了**实时控制**与**重计算**互不拖累：
 
-## 控制端职责
+### 控制端职责
 
 - 固定频率采集图像与关节状态（如 30 Hz）
 - 组装观测包 `{images, state, task}`
@@ -127,7 +122,7 @@ import 'katex/dist/katex.min.css';
 
 对应工具：`lerobot-rollout` / `lerobot-record`（带 `--policy.path`）。
 
-## 推理端职责
+### 推理端职责
 
 - 加载 `policy.path`（微调 checkpoint）与 `base_model_path=nvidia/GR00T-N1.7-3B`
 - 以 `embodiment_tag=new_embodiment` 解码 reBot 动作空间
@@ -137,7 +132,6 @@ import 'katex/dist/katex.min.css';
 
 **解耦原则**：控制端不感知模型内部结构；推理端不直接操作电机。接口契约只有「观测进、动作块出」。
 
----
 
 ## 同机部署和分布式部署
 
@@ -145,7 +139,7 @@ import 'katex/dist/katex.min.css';
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-22cn/ch22-04cn.jpg" alt="" />
 </div>
 
-## 同机部署（推荐入门）
+### 同机部署（推荐入门）
 
 GPU 工作站同时接相机、CAN/串口与机械臂：
 
@@ -161,7 +155,7 @@ lerobot-rollout \
 
 优点：无网络往返、联调简单。缺点：现场必须有 GPU 主机。
 
-## 分布式部署（进阶）
+### 分布式部署（进阶）
 
 | 节点 | 放置内容 |
 |-|-|
@@ -178,7 +172,6 @@ lerobot-rollout \
 
 **选型建议**：先同机跑通阶段项目；确认成功率后再拆分布式。
 
----
 
 ## 相机、状态和语言输入
 
@@ -188,7 +181,7 @@ lerobot-rollout \
 
 推理端每次调用需要三类条件输入，缺一不可（或与训练时声明一致）：
 
-## 1. 相机（Vision）
+### 1. 相机（Vision）
 
 | 键名 | 安装 | 作用 |
 |-|-|-|
@@ -197,11 +190,11 @@ lerobot-rollout \
 
 分辨率建议 `640×480`，训练与推理必须一致。
 
-## 2. 状态（State）
+### 2. 状态（State）
 
 reBot Arm：`single_arm` 6 维 + `gripper` 1 维 = **7 维**，顺序与第 19/20 章一致。控制端每个控制周期读取最新关节角再送推理。
 
-## 3. 语言（Language）
+### 3. 语言（Language）
 
 通过 `--task` / `dataset.single_task` 注入。例：
 
@@ -215,7 +208,6 @@ reBot Arm：`single_arm` 6 维 + `gripper` 1 维 = **7 维**，顺序与第 19/2
 - 物体指称清晰（「左侧试管架」需在画面中可区分）
 - 不要临时换成训练从未出现过的复杂复合指令
 
----
 
 ## Action Chunk 输出
 
@@ -241,7 +233,6 @@ H = chunk_size / action_horizon   # N1.7 微调常用 40
 
 若开启相对动作（`use_relative_actions`），控制端需按训练时同样规则还原为绝对关节指令；夹爪通常排除在相对之外。
 
----
 
 ## 网络延迟和推理延迟
 
@@ -268,7 +259,6 @@ T_e2e ≈ T_capture + T_pack + T_net + T_infer + T_unpack + T_actuate
 - **分布式**：若 RTT 不稳定，先关 RTC 做同步调试，再逐步打开异步
 - 不要用「加大 `chunk_size`」解决延迟——窗口是训练定死的
 
----
 
 ## 动作缓存和异步推理
 
@@ -276,11 +266,11 @@ T_e2e ≈ T_capture + T_pack + T_net + T_infer + T_unpack + T_actuate
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-22cn/ch22-08cn.jpg" alt="" />
 </div>
 
-## 动作缓存（Action Queue）
+### 动作缓存（Action Queue）
 
 控制端把收到的 `action_chunk` 写入队列，按控制周期弹出执行。队列变空前若还没拿到下一块，机械臂会停顿或复用末动作——这正是异步推理要避免的。
 
-## RTC（Real-Time Chunking）
+### RTC（Real-Time Chunking）
 
 在执行当前块的同时，后台用最新观测请求下一块：
 
@@ -301,7 +291,8 @@ lerobot-rollout \
 
 若出现抖动、抽搐：先设 `--inference.rtc.enabled=false`，确认同步路径正常后再开 RTC。
 
----
+
+<a id="course-topic"></a>
 
 ## 真机安全限制
 
@@ -324,7 +315,6 @@ VLA 输出未经物理约束保证，**安全必须由控制层兜底**：
 2. 策略上线先短时 `--duration`，确认无飞车
 3. 异常动作立即急停，记录当时 `task`、相机画面与 state，再回查数据与 modality
 
----
 
 ##  VLA 任务评估
 
@@ -332,14 +322,14 @@ VLA 输出未经物理约束保证，**安全必须由控制层兜底**：
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-22cn/ch22-10cn.jpg" alt="" />
 </div>
 
-## 评估方式
+### 评估方式
 
 | 方式 | 工具 | 用途 |
 |-|-|-|
 | 在线评估录制 | `lerobot-record` + `--policy.path` | 保存失败/成功 episode，便于回放 |
 | 实时部署 | `lerobot-rollout` | 测延迟、RTC、长时稳定性 |
 
-## 建议指标
+### 建议指标
 
 | 指标 | 说明 |
 |-|-|
@@ -348,7 +338,7 @@ VLA 输出未经物理约束保证，**安全必须由控制层兜底**：
 | 碰撞 / 急停率 | 非任务性碰撞或人工干预比例 |
 | 指令鲁棒性 | 同任务轻微改写指令是否仍成功（仅在训练分布内） |
 
-## 失败归因顺序
+### 失败归因顺序
 
 1. 相机键名 / 分辨率是否与训练一致  
 2. 语言句式是否偏离标注  
@@ -356,7 +346,6 @@ VLA 输出未经物理约束保证，**安全必须由控制层兜底**：
 4. `embodiment_tag`、相对动作开关  
 5. 数据覆盖不足 → 回到第 20 章补采  
 
----
 
 ##  阶段项目：将试管放入左侧试管架
 
@@ -364,7 +353,7 @@ VLA 输出未经物理约束保证，**安全必须由控制层兜底**：
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-22cn/ch22-11cn.jpg" alt="" />
 </div>
 
-## 项目目标
+### 项目目标
 
 | 项 | 内容 |
 |-|-|
@@ -372,7 +361,7 @@ VLA 输出未经物理约束保证，**安全必须由控制层兜底**：
 | 系统输入 | 全视角 `front` + 腕部 `side` + 当前 7 维 state |
 | 期望输出 | 机械臂完成取试管 → 移到左侧架 → 放入 → 松爪 |
 
-## 实施步骤
+### 实施步骤
 
 1. **数据**（若尚未覆盖该任务）  
 
@@ -418,7 +407,7 @@ lerobot-rollout \
    - 固定桌面布局，重复 ≥ 20 次，统计成功率  
    - 失败 episode 用 `lerobot-record` 存档，分析是定位、抓取还是放置环节出错  
 
-## 验收标准
+### 验收标准
 
 - [ ] 给定指令「将试管放入左侧试管架。」可端到端执行  
 
@@ -428,7 +417,6 @@ lerobot-rollout \
 
 - [ ] 记录成功率，并明确下一步是补数据还是调 `n_action_steps` / RTC  
 
----
 
 ## 本章小结
 

@@ -23,26 +23,25 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_8/
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 2 · Chapter 8 · Theory &amp; Practice</span>
-    <h2>8. Controlling reBot Arm Using Python SDK</h2>
-    <p>
-      Chapter 8 of the Seeed Physical AI Beginner's Course — control the reBot Arm with
-      the Python SDK: parameters, context manager connection, motion, zero point, and joint state.
-    </p>
+    <span className="eyebrow">Stage 2 · Chapter 8</span>
+    <h1>Controlling reBot Arm Using Python SDK</h1>
+    <p>Use the Python SDK to connect to the arm, command motion, set zero positions, and read joint state.</p>
     <div className="hero-actions">
-      <a href="#parameters">Parameters</a>
-      <a href="#connect">Connect</a>
+      <a href="#overview">Chapter overview</a>
       <a href="#motion">Motion</a>
     </div>
   </div>
 </section>
 
-<section className="section-card">
-  <p>1. If the environment is not installed, refer to section 7.2 for the installation environment.</p>
+<a id="overview"></a>
+
+## Before You Begin
+
+<p>1. If the environment is not installed, refer to section 7.2 for the installation environment.</p>
 
   <p>2. The parameters of each joint controller of the Python SDK robotic arm need to be adjusted according to actual usage requirements. The current parameters can only satisfy scenarios with low precision requirements.</p>
 
@@ -63,15 +62,9 @@ git clone https://github.com/hopcan/rebotArm_ctrl.git
 - The Python examples for controlling reBot RS are in `rebotArm_ctrl/example/rebotRS`.
 - The configuration file for the reBot RS robotic arm is in `rebotArm_ctrl/config`.
 
-</section>
+<a id="parameters"></a>
 
 ## 8.1 Modify Parameters and Switch Modes
-
-<section id="parameters" className="section-card">
-  <div className="section-title">
-    <span>Parameters</span>
-    <h2>8.1 Modify Parameters and Switch Modes</h2>
-  </div>
 
 The recommended control mode for reBot DM is `POS_VEL`. Switching the robotic arm joint control mode and configuring parameters can both be achieved by modifying the corresponding parameters in `rebotDM.yaml` under `rebotArm_ctrl/config`.
 
@@ -96,15 +89,9 @@ For example:
 
 MIT's `kp` and `kd`, POS_VEL's `vel_kp`, `vel_ki`, `pos_kp`, `pos_ki`, and `vlim` are the parameters of the corresponding mode, which can be changed according to the control effect of the robotic arm. `use_mode` can switch the control mode of the corresponding joint, and can be changed to `MIT` or `POS_VEL`.
 
-</section>
+<a id="connect"></a>
 
 ## 8.2 Connect/Disconnect the Robotic Arm (Using Context Manager)
-
-<section id="connect" className="section-card">
-  <div className="section-title">
-    <span>Connection</span>
-    <h2>8.2 Connect/Disconnect the Robotic Arm (Using Context Manager)</h2>
-  </div>
 
 Refer to `example/rebotDM/1_rebotDM_connect.py` or `example/rebotRS/1_rebotRS_connect.py`.
 
@@ -158,15 +145,9 @@ After using Ctrl+C to exit the program, wait a few seconds. Do not keep entering
 
 If you do not want to use the context manager, you can directly call the `connect` function and `disconnect` function to connect/disconnect the robotic arm.
 
-</section>
+<a id="motion"></a>
 
 ## 8.3 Control Robotic Arm Motion
-
-<section id="motion" className="section-card">
-  <div className="section-title">
-    <span>Motion</span>
-    <h2>8.3 Control Robotic Arm Motion</h2>
-  </div>
 
 Refer to `example/rebotDM/3_rebotDM_move_joint.py` or `example/rebotRS/3_rebotRS_move_joint.py`.
 
@@ -183,15 +164,9 @@ while True:
 
 `handle.motor_state` is a dictionary containing the state information of all joints. The reading method is as above.
 
-</section>
+<a id="zero-point"></a>
 
 ## 8.4 Set Zero Point for the Robotic Arm
-
-<section id="zero-point" className="section-card">
-  <div className="section-title">
-    <span>Zero Point</span>
-    <h2>8.4 Set Zero Point for the Robotic Arm</h2>
-  </div>
 
 Refer to `example/rebotDM/2_rebotDM_set_zero.py` or `example/rebotRS/2_rebotRS_set_zero.py`.
 
@@ -205,15 +180,9 @@ with reBotArm_handle(ctrl, "rebotDM") as handle:
 
 Calling the `set_zero_position` function through the robotic arm control class can set the corresponding joint ID for all joints of the robotic arm.
 
-</section>
+<a id="joint-state"></a>
 
 ## 8.5 Update Robotic Arm Joint State
-
-<section id="joint-state" className="section-card">
-  <div className="section-title">
-    <span>Joint State</span>
-    <h2>8.5 Update Robotic Arm Joint State</h2>
-  </div>
 
 Refer to `example/rebotDM/5_rebotDM_request_joints_data.py` or `example/rebotRS/5_rebotRS_request_joints_data.py`.
 
@@ -243,7 +212,5 @@ with reBotArm_handle(ctrl, "rebotRS") as handle:
 ```
 
 `get_joints_state()`: Actively updates the state of each joint of the robotic arm and returns the current joint angles.
-
-</section>
 
 </div>

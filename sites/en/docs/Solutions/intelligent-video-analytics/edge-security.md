@@ -191,7 +191,7 @@ All five presets (Jetson single box, RK3588 single box, RK3576 single box, Hailo
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeed.cc/solutions/reference-designs/edge_security" target="_blank">
-        <strong>View Full Selection and Deployment Steps on Reference Design Page</strong>
+        <strong>Deployment Guide</strong>
     </a>
 </div>
 
@@ -277,7 +277,7 @@ Everything but `/api/health` and the login route requires a cookie session. The 
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/suharvest/edge-security-kit" target="_blank">
-        <strong>View Source Code and Compose Files on GitHub</strong>
+        <strong>View Source on GitHub</strong>
     </a>
 </div>
 

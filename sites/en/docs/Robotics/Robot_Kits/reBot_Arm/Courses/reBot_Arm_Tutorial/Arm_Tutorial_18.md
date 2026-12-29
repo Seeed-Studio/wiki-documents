@@ -24,78 +24,53 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_18/
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 4 · Chapter 18 · Theory</span>
-    <h2>18. Multimodal Learning and VLA Basics</h2>
-    <p>
-      Chapter 18 of the Seeed Physical AI Beginner's Course — vision/language/action,
-      VLM vs VLA, ACT vs VLA, language-conditioned tasks, single-task vs multi-task vs
-      generalization, continuous actions vs action tokens, and VLA capabilities and limitations.
-    </p>
+    <span className="eyebrow">Stage 4 · Chapter 18</span>
+    <h1>Multimodal Learning and VLA Basics</h1>
+    <p>Build on ACT to understand how VLA combines vision, language, and action and what different tasks require of a policy.</p>
     <div className="hero-actions">
-      <a href="#vlm-vla">VLM vs VLA</a>
-      <a href="#act-vla">ACT vs VLA</a>
-      <a href="#capabilities">Capabilities</a>
+      <a href="#hardware-needed-for-this-stage">Hardware for this stage</a>
+      <a href="#vision-language-action">Vision, language, and action</a>
     </div>
   </div>
 </section>
 
-### Hardware needed for this stage
-
-What to prepare for this stage. The complete list for every stage is in [Chapter 3](/robotics/rebot_physical_ai_course_chapter_3/).
-
-**Main control unit**
-
-| Item | Buy | Qty |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
-
-A desktop or laptop is also required: Ubuntu 22.04, GTX 4080 or better with 12GB+ VRAM, 16GB+ RAM.
-
-**For this stage**
-
-| Item | Buy | Qty |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-| [reBot Arm 102 Leader Arm](https://www.seeedstudio.com/Star-Arm-102-p-6765.html) | 🛒 | 1 |
-| [720P Monocular Wrist Camera](https://www.seeedstudio.com/ET-S231-90-USB-Camera-p-6684.html) | 🛒 | 2 |
-| [Wrist Camera Mount](https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/camera-mounts/b601-camera-mounts/UVC32_mount.step) | 🛒 | 1 |
-| [Hikvision Camera Overhead Mount](https://item.taobao.com/item.htm?spm=tbpc.boughtlist.suborder_itemtitle.1.49cb2e8dt6KH1K&id=797067194359&mi_id=0000qWvzUV0CAietxWIGsLRo68nEdNUwWmvnKFhXbqbu1Ac) | 🛒 | 1 |
-
+<a id="overview"></a>
 
 <section className="section-card">
-  <p>In the previous chapters, you have used policies such as <strong>ACT (Action Chunking with Transformers)</strong> on the reBot Arm to complete imitation learning that "looks at an image and outputs joint actions." Such methods are usually trained for a <strong>single task</strong>: the model only learns the single behavior of "putting the red cube into the box," and switching tasks requires recollecting data and retraining.</p>
+
+## Hardware for This Stage {#hardware-needed-for-this-stage}
+
+Reuse the host, arms, cameras, and mounts from Stage 3. If you are using a Jetson, check which models cover Stage 4.
+
+[Check host requirements in Chapter 3](/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [View the Stage 4 hardware list and purchase links](/robotics/rebot_physical_ai_course_chapter_3/#stage-4)
+
+</section>
+
+<p>In the previous chapters, you have used policies such as <strong>ACT (Action Chunking with Transformers)</strong> on the reBot Arm to complete imitation learning that "looks at an image and outputs joint actions." Such methods are usually trained for a <strong>single task</strong>: the model only learns the single behavior of "putting the red cube into the box," and switching tasks requires recollecting data and retraining.</p>
 
   <p>This chapter introduces the core idea of <strong>VLA (Vision-Language-Action)</strong>: enabling the robot not only to "see" but also to "understand" natural language instructions, and to share one single policy network across multiple tasks.</p>
 
   <div className="image-frame">
     <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-01.png" alt="VLA overview" />
   </div>
-</section>
 
 ## 18.1 Multimodal Models
 
-<section id="multimodal" className="section-card">
-  <div className="section-title">
-    <span>Multimodal</span>
-    <h2>18.1 What Is a Multimodal Model?</h2>
-  </div>
+<a id="multimodal"></a>
+
+## 18.1 What Is a Multimodal Model?
 
 A multimodal model fuses more than one kind of information — images, text, and robot state — into a single unified decision. In the VLA context, the three modalities below are combined and decoded into robot actions.
 
-</section>
+<a id="vla-modalities"></a>
+
+<a id="vision-language-action"></a>
 
 ## 18.2 Vision, Language, and Action
-
-<section id="vla-modalities" className="section-card">
-  <div className="section-title">
-    <span>Modalities</span>
-    <h2>18.2 Vision, Language, and Action</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-02.png" alt="Vision, language, and action" />
@@ -113,15 +88,9 @@ In the VLA framework, the three modalities each have a clear division of labor:
 
 The key difference between VLA and pure-vision policies: **language becomes a conditioning variable**. During training, every demonstration trajectory is bound to a task description; at inference time, the user only needs to change the instruction text, without changing the model weights (within data coverage).
 
-</section>
+<a id="vlm-vla"></a>
 
 ## 18.3 Difference Between VLM and VLA
-
-<section id="vlm-vla" className="section-card">
-  <div className="section-title">
-    <span>VLM vs VLA</span>
-    <h2>18.3 Difference Between VLM and VLA</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-03.png" alt="VLM vs VLA" />
@@ -138,15 +107,9 @@ It can be understood simply as: **VLM is responsible for "understanding the worl
 
 Isaac GR00T N1.7 reuses VLM capabilities architecturally: its backbone is **Cosmos-Reason2-2B** (based on the Qwen3-VL architecture, replacing the N1.6 Eagle backbone), responsible for encoding images and language, followed by a **Diffusion Transformer (DiT) action head** that decodes semantic representations into continuous action chunks. Therefore GR00T is both a VLA and embeds strong VLM representation capabilities.
 
-</section>
+<a id="act-vla"></a>
 
 ## 18.4 Difference Between ACT and VLA
-
-<section id="act-vla" className="section-card">
-  <div className="section-title">
-    <span>ACT vs VLA</span>
-    <h2>18.4 Difference Between ACT and VLA</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-04.png" alt="ACT vs VLA" />
@@ -173,15 +136,9 @@ This tutorial follows the official N1.7 fine-tuning example, using **`chunk_size
 
 **Migration path:** if you already have an ACT dataset for the reBot Arm (LeRobot v2 format), Chapter 20 only requires adding language annotations and Modality configuration before it can be used for GR00T fine-tuning, without recollecting all demonstrations.
 
-</section>
+<a id="language-conditioned"></a>
 
 ## 18.5 Language-Conditioned Robot Tasks
-
-<section id="language-conditioned" className="section-card">
-  <div className="section-title">
-    <span>Language</span>
-    <h2>18.5 Language-Conditioned Robot Tasks</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-05.png" alt="Language-conditioned robot tasks" />
@@ -215,15 +172,9 @@ Both keys are valid, but they must match the actual fields in the dataset; do no
 2. Keep the phrasing consistent for similar tasks, e.g. uniformly use "put X on Y."
 3. Avoid having one data point correspond to multiple phrasings; the more consistent the better during early fine-tuning.
 
-</section>
+<a id="generalization-levels"></a>
 
 ## 18.6 Single-Task, Multi-Task, and Generalization
-
-<section id="generalization-levels" className="section-card">
-  <div className="section-title">
-    <span>Generalization</span>
-    <h2>18.6 Single-Task, Multi-Task, and Generalization</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-06.png" alt="Single-task, multi-task, and generalization" />
@@ -244,15 +195,9 @@ Both keys are valid, but they must match the actual fields in the dataset; do no
 
 For reBot Arm users, the realistic expectation is: **after fine-tuning, you can switch among the multiple language tasks already collected**; for entirely new objects or entirely new sentence patterns, additional demonstration data is still needed.
 
-</section>
+<a id="action-representations"></a>
 
 ## 18.7 Continuous Actions and Action Tokens
-
-<section id="action-representations" className="section-card">
-  <div className="section-title">
-    <span>Action space</span>
-    <h2>18.7 Continuous Actions and Action Tokens</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-07.png" alt="Continuous actions and action tokens" />
@@ -289,21 +234,15 @@ action_tokens = [tok_42, tok_17, tok_89, ...]
 2. **LeRobot's `--policy.use_relative_actions=true`** is a framework-level switch: it applies a relative transform of `action - state` to the joint dimensions. This **is not the same as** the Relative EEF in the paper, nor is it "the default recommendation of N1.7." When the reBot Arm runs in joint space (`NON_EEF`), this switch is only an optional LeRobot preprocessing step; do not describe it as "consistent with the GR00T pretraining design."
 3. Non-joint quantities such as the gripper commonly use `relative_exclude_joints` to maintain absolute control. Relative joint trajectories are smoother, but long-term execution may drift.
 
-</section>
+<a id="capabilities"></a>
 
 ## 18.8 Capabilities and Limitations of VLA
-
-<section id="capabilities" className="section-card">
-  <div className="section-title">
-    <span>Capabilities</span>
-    <h2>18.8 Capabilities and Limitations of VLA</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-08.png" alt="Capabilities and limitations of VLA" />
 </div>
 
-### Capabilities
+### Capabilities {#vla-capabilities}
 
 - **Language-driven:** one model, many tasks; switch behavior by changing the instruction.
 - **Visual robustness:** large-scale pretraining brings better scene understanding than small ACT.
@@ -326,22 +265,14 @@ action_tokens = [tok_42, tok_17, tok_89, ...]
 | Multi-task, language interaction, willing to invest in GPU and annotation | VLA / GR00T |
 | Already have ACT data, want to expand to multi-task | Add language to existing LeRobot data -> GR00T fine-tuning |
 
-</section>
+<a id="summary"></a>
 
 ## 18.9 Chapter Summary
-
-<section id="summary" className="section-card">
-  <div className="section-title">
-    <span>Summary</span>
-    <h2>18.9 Chapter Summary</h2>
-  </div>
 
 - Multimodal models fuse vision, language, and state into unified decisions.
 - VLA adds action output on top of VLM, supporting language-conditioned manipulation.
 - ACT is a lightweight single-task solution; GR00T is a large-scale pretraining + fine-tuning VLA solution.
 - N1.7 pretraining uses Relative EEF and `action_horizon=40`; joint relative actions in LeRobot are a separate optional preprocessing step — do not conflate the two.
 - The next chapter introduces how to land the general VLA **onto this specific embodiment, the reBot Arm**.
-
-</section>
 
 </div>

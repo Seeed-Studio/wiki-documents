@@ -30,8 +30,6 @@ reSpeaker XVF3800 4-Mic Array 44mm は、XMOS XVF3800 オーディオプロセ�
 
 ## 製品ラインアップ
 
-{/* TODO: replace the five href="#" values with the Seeed Studio product page URLs once they are published. */}
-
 <div class="table-center">
 <table>
   <tr>
@@ -43,7 +41,7 @@ reSpeaker XVF3800 4-Mic Array 44mm は、XMOS XVF3800 オーディオプロセ�
       <code>SKU 100040880</code><br />
       単体 PCBA、USB ファームウェア書き込み済み</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-p-7086.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong>
         </a>
       </div>
@@ -56,7 +54,7 @@ reSpeaker XVF3800 4-Mic Array 44mm は、XMOS XVF3800 オーディオプロセ�
       <code>SKU 100020767</code><br />
       PCBA + エンクロージャ</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-Case-p-7087.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong>
         </a>
       </div>
@@ -69,7 +67,7 @@ reSpeaker XVF3800 4-Mic Array 44mm は、XMOS XVF3800 オーディオプロセ�
       <code>SKU 100066841</code><br />
       PCBA + XIAO ESP32-S3 Plus</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong>
         </a>
       </div>
@@ -90,20 +88,20 @@ reSpeaker XVF3800 4-Mic Array 44mm は、XMOS XVF3800 オーディオプロセ�
       <code>SKU 100065276</code><br />
       PCBA + エンクロージャ + XIAO ESP32-S3 Plus</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-Case-XIAO-ESP32S3-Plus-p-7089.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong>
         </a>
       </div>
     </td>
     <td align="center" width="320" valign="top">
       <div style={{height: 300, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-        <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Sound Base" style={{maxWidth: 300, maxHeight: 300}} />
+        <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Speaker Expansion" style={{maxWidth: 300, maxHeight: 300}} />
       </div>
-      <p><strong>reSpeaker Sound Base</strong><br />
+      <p><strong>reSpeaker Speaker Expansion</strong><br />
       <code>SKU 100052499</code><br />
       5 W 4 Ω スピーカー、1200 mAh バッテリー、USB-C 充電、電源スイッチ</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XVF3800-44mm-Speaker-Expansion.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong>
         </a>
       </div>
@@ -185,7 +183,7 @@ XIAO ESP32-S3 Plus は、ボード背面に直接はんだ付けすることが�
 
 {/* TODO(image): xiao_soldered.jpg — XIAO ESP32-S3 Plus soldered on the board */}
 
-### reSpeaker Sound Base（スピーカー拡張）
+### reSpeaker Speaker Expansion（スピーカー拡張）
 
 スピーカー拡張は、マイクアレイをスタンドアロンの音声端末に変えます。**5 W、4 Ω スピーカー**、**1200 mAh 充電式バッテリー**、充電および電源管理回路、USB-C 充電ポート、物理電源スイッチを組み合わせ、アレイ筐体の底面にクリップまたはスライドして取り付けられるモジュラーエンクロージャに収めています。
 
@@ -194,9 +192,9 @@ XIAO ESP32-S3 Plus は、ボード背面に直接はんだ付けすることが�
 - 充電用 LED リングは、充電中にバッテリー残量を表示し、バッテリーが接続されていない場合は消灯したままです。
 - スイッチは出力のみを制御し、スイッチがオフでも充電は継続されます。
 
-{/* TODO(image): replace with a photo of the Sound Base attached to the array */}
+{/* TODO(image): replace with a photo of the Speaker Expansion attached to the array */}
 
-<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Sound Base speaker expansion" width={300} height="auto" /></p>
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_sound_base.png" alt="reSpeaker Speaker Expansion" width={300} height="auto" /></p>
 
 ### ピン配置
 

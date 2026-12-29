@@ -24,14 +24,12 @@ url: https://wiki.seeedstudio.com/ja/respeaker_44mm_xiao_udp_streaming/
 
 このプロジェクトでは、reSpeaker XVF3800 44mm アレイからのリアルタイムオーディオを Wi-Fi 経由でストリーミングします。XIAO ESP32-S3 Plus は I2S 経由で処理済みステレオ出力を取得し、それを番号付き UDP パケットに分割して PC 上の Python 受信プログラムに送信します。Python 側でストリームを再構成し、WAV ファイルとして保存します。
 
-{/* TODO: replace the href="#" value with the Seeed Studio product page URL once it is published. */}
-
 <p style={{textAlign: 'center'}}>
   <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_pcb_xiao.png" alt="reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus" width={300} height="auto" />
 </p>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
-    <a class="get_one_now_item" href="#" target="_blank">
+    <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
         <strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong>
     </a>
 </div>

@@ -25,31 +25,24 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_7
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 2 · 第 7 章 · 実践</span>
-    <h2>7. MotorBridge モーター制御ライブラリ</h2>
-    <p>
-      Seeed Physical AI ビギナーコース第 7 章 — MotorBridge、ベンダー横断
-      CAN モーター制御ライブラリ、および Web と Python から DM モーターと RS モーターを制御する方法。
-    </p>
+    <span className="eyebrow">ステージ 2 · 第7章</span>
+    <h1>MotorBridge モーター制御ライブラリ</h1>
+    <p>MotorBridge をセットアップし、Web インターフェースまたは Python で DM と RS のモーターを制御します。</p>
     <div className="hero-actions">
+      <a href="#overview">章の概要</a>
       <a href="#install">インストール</a>
-      <a href="#dm-motors">DM モーター</a>
-      <a href="#rs-motors">RS モーター</a>
     </div>
   </div>
 </section>
 
-## 7.1 MotorBridge とは？
+<a id="overview"></a>
+<a id="what-is-motorbridge"></a>
 
-<section id="what-is-motorbridge" className="section-card">
-  <div className="section-title">
-    <span>概要</span>
-    <h2>7.1 MotorBridge とは？</h2>
-  </div>
+## 7.1 MotorBridge とは？
 
 MotorBridge は、ロボットアーム／ヒューマノイドロボット向けの一体型関節モーターを対象とした、**ベンダー横断の統一 CAN モーター制御ソフトウェアスタック**であり、**Seeed Studio** によってオープンソース化されています。下位層には高性能な Rust コアを採用し、標準的な C ABI インターフェースを提供し、Python/C++/ROS2 の言語バインディングを備えています。1 セットの API で、市場にある主流の一体型関節モーターを駆動できます。
 
@@ -96,15 +89,9 @@ Python、C++（開発中）、ROS2 ノードをサポートします。開発者
 | プロトコルのカプセル化 | 開発者が CAN メッセージを手動でパースする必要がある | 下位の CAN プロトコル詳細を完全に隠蔽 |
 | クロスプラットフォーム | 対応状況がバラバラ | Windows/macOS/Linux をフルサポート |
 
-</section>
+<a id="install"></a>
 
 ## 7.2 インストール環境
-
-<section id="install" className="section-card">
-  <div className="section-title">
-    <span>セットアップ</span>
-    <h2>7.2 インストール環境</h2>
-  </div>
 
 ### 7.2.1 Miniforge のインストール
 
@@ -176,15 +163,9 @@ conda activate rebot_motorbridge
 pip install motorbridge
 ```
 
-</section>
+<a id="dm-motors"></a>
 
 ## 7.3 MotorBridge による DM モーターの制御
-
-<section id="dm-motors" className="section-card">
-  <div className="section-title">
-    <span>DM モーター</span>
-    <h2>7.3 MotorBridge による DM モーターの制御</h2>
-  </div>
 
 ### Web 制御
 
@@ -444,7 +425,6 @@ python 4_mit_ctrl.py
 from motorbridge import Controller, Mode
 import time
 
-
 motor_can_id = 0x01
 motor_master_id = 0x11
 channel = "/dev/ttyACM0"
@@ -493,7 +473,6 @@ pos と vlim の単位はそれぞれ rad および rad/s で、データ型は 
 from motorbridge import Controller, Mode
 import time
 
-
 motor_can_id = 0x01
 motor_master_id = 0x11
 channel = "/dev/ttyACM0"
@@ -532,7 +511,6 @@ python 6_vel_ctrl.py
 ```python
 from motorbridge import Controller, Mode
 import time
-
 
 motor_can_id = 0x01
 motor_master_id = 0x11
@@ -575,7 +553,6 @@ python 7_force_pos.py
 ```python
 from motorbridge import Controller, Mode
 import time
-
 
 motor_can_id = 0x01
 motor_master_id = 0x11
@@ -620,7 +597,6 @@ python 8_get_state.py
 ```python
 from motorbridge import Controller, Mode
 import time
-
 
 motor_can_id = 0x01
 motor_master_id = 0x11
@@ -680,7 +656,6 @@ python 9_set_zero.py
 from motorbridge import Controller, Mode
 import time
 
-
 motor_can_id = 0x01
 motor_master_id = 0x11
 channel = "/dev/ttyACM0"
@@ -721,17 +696,13 @@ ctrl.close()
 
 現象：ゼロ点の設定に成功すると、モーターの現在の状態が読み取られ、ゼロ点設定が成功したかどうかを確認します。
 
-</section>
-
 ## 7.4 MotorBridge による RS モーターの制御
 
 お使いのシステムにまだ PCAN ドライバーがインストールされていない場合は、こちらのページを参照してください：[PCAN driver installed](https://wiki.seeedstudio.com/ja/rebot_b601_rs_getting_started/#ソフトウェアセットアップとキャリブレーションワークフロー)
 
-<section id="rs-motors" className="section-card">
-  <div className="section-title">
-    <span>RS モーター</span>
-    <h2>7.4 MotorBridge による RS モーターの制御</h2>
-  </div>
+<a id="rs-motors"></a>
+
+## 7.4 MotorBridge による RS モーターの制御
 
 ### Web 制御
 
@@ -873,7 +844,6 @@ python 2_scan_RSmotor.py
 from motorbridge import Controller, Mode
 import time
 
-
 def scan_robstride_motors(start_can_id, end_can_id, channel="can0"):
     found_motors = []
     for motor_can_id in range(start_can_id, end_can_id + 1):
@@ -961,7 +931,6 @@ python 4_mit_ctrl.py
 from motorbridge import Controller, Mode
 import time
 
-
 motor_can_id = 0x01
 motor_master_id = 0xfd
 channel = "can0"
@@ -1012,7 +981,6 @@ python 5_pos_vel_ctrl.py
 from motorbridge import Controller, Mode
 import time
 
-
 motor_can_id = 0x01
 motor_master_id = 0xfd
 channel = "can0"
@@ -1058,7 +1026,6 @@ python 6_vel_ctrl.py
 ```python
 from motorbridge import Controller, Mode
 import time
-
 
 motor_can_id = 0x01
 motor_master_id = 0xfd
@@ -1106,7 +1073,6 @@ python 7_get_state.py
 ```python
 from motorbridge import Controller, Mode
 import time
-
 
 motor_can_id = 0x01
 motor_master_id = 0xfd
@@ -1166,7 +1132,6 @@ python 8_set_zero.py
 from motorbridge import Controller, Mode
 import time
 
-
 motor_can_id = 0x01
 motor_master_id = 0xfd
 channel = "can0"
@@ -1205,7 +1170,5 @@ ctrl.close()
 ```
 
 現象：ゼロ点の設定に成功すると、現在のモーター状態が読み取られ、ゼロ点設定が成功したかどうかを確認します。
-
-</section>
 
 </div>

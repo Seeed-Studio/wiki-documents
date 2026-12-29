@@ -24,47 +24,35 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_17/
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 3 · Chapter 17 · Theory & Practice</span>
-    <h2>17. Real-Robot Inference, Evaluation, and Data Iteration</h2>
-    <p>
-      Chapter 17 of the Seeed Physical AI Beginner's Course — inference data flow,
-      preprocessing and de-normalization, starting inference, action chunk execution, safety,
-      success-rate evaluation, generalization testing, failure analysis, and failure-driven data
-      collection.
-    </p>
+    <span className="eyebrow">Stage 3 · Chapter 17</span>
+    <h1>Real-Robot Inference, Evaluation, and Data Iteration</h1>
+    <p>Run a trained policy on the arm, check safety limits, and use success rates and failure cases to guide your next data collection run.</p>
     <div className="hero-actions">
+      <a href="#overview">Chapter overview</a>
       <a href="#start-inference">Inference</a>
-      <a href="#evaluation">Evaluation</a>
-      <a href="#data-iteration">Iteration</a>
     </div>
   </div>
 </section>
 
+<a id="overview"></a>
+
 ## 17.1 Inference Data Flow
 
-<section id="inference-flow" className="section-card">
-  <div className="section-title">
-    <span>Flow</span>
-    <h2>17.1 Inference Data Flow: Understand in One Diagram</h2>
-  </div>
+<a id="inference-flow"></a>
+
+## 17.1 Inference Data Flow: Understand in One Diagram
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-17/ch17-01.png" alt="Inference data flow" />
 </div>
 
-</section>
+<a id="preprocessing"></a>
 
 ## 17.2 Preprocessing and De-normalization
-
-<section id="preprocessing" className="section-card">
-  <div className="section-title">
-    <span>Preprocessing</span>
-    <h2>17.2 Preprocessing and De-normalization</h2>
-  </div>
 
 During training the model eats normalized data; during inference you must follow **the same rules** for both input and output:
 
@@ -77,15 +65,9 @@ During training the model eats normalized data; during inference you must follow
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-17/ch17-02.png" alt="Preprocessing and de-normalization" />
 </div>
 
-</section>
+<a id="start-inference"></a>
 
 ## 17.3 Starting Real-Robot Inference
-
-<section id="start-inference" className="section-card">
-  <div className="section-title">
-    <span>Inference</span>
-    <h2>17.3 Starting Real-Robot Inference</h2>
-  </div>
 
 Use `lerobot-record` to load the policy; robot and camera parameters are identical to collection:
 
@@ -131,42 +113,24 @@ lerobot-record \
 - `--dataset.episode_time_s=60`: max 60 seconds per episode. Set it based on task duration — e.g., grasping a crayfish into a box takes ~20-30 seconds, so set 30-40 to leave margin. If you want to test the model without waiting, set it very long (e.g., 300), since there's a gap between episodes.
 - `--dataset.reset_time_s=10`: 10 seconds between episodes for you to reset objects (during evaluation, keep initial state as consistent as possible).
 
-</section>
+<a id="chunk-execution"></a>
 
 ## 17.4 Action Chunk Execution
-
-<section id="chunk-execution" className="section-card">
-  <div className="section-title">
-    <span>Execution</span>
-    <h2>17.4 Action Chunk Execution</h2>
-  </div>
 
 - One inference outputs a 100-step action chunk; **only the first n steps are executed open-loop** (`n_action_steps`), then re-observe — predictions further out are less reliable.
 - When temporal ensembling is enabled (`temporal_ensemble_coeff`), the action at each timestep is a weighted average of multiple predictions, with near-zero jitter.
 - If the real robot looks "stuttery," it's likely the computation gap between chunks — old chunk finished, new one not yet computed. Increasing `n_action_steps` can help, at the cost of weaker disturbance resistance.
 
-</section>
+<a id="safety"></a>
 
 ## 17.5 Safety: Limits, Speed Limits, E-Stop
-
-<section id="safety" className="section-card">
-  <div className="section-title">
-    <span>Safety</span>
-    <h2>17.5 Safety: Limits, Speed Limits, E-Stop</h2>
-  </div>
 
 - **Always use ESC to stop**; don't use Ctrl+C. Before stopping, let the arm finish the current action chunk or manually return it to a safe pose to avoid stopping mid-air in a loaded position.
 - Always be ready to cut power; if the arm behaves abnormally, emergency power-off is needed.
 
-</section>
+<a id="evaluation"></a>
 
 ## 17.6 Evaluation: Success Rate and Completion Time
-
-<section id="evaluation" className="section-card">
-  <div className="section-title">
-    <span>Evaluation</span>
-    <h2>17.6 Evaluation: Success Rate and Completion Time</h2>
-  </div>
 
 Fix starting conditions, run 20 consecutive tests, record each one.
 
@@ -174,15 +138,9 @@ Fix starting conditions, run 20 consecutive tests, record each one.
 - **Completion time:** check stability — are the successful runs similar in duration? Inconsistent speed means the policy is "hesitating."
 - Failed runs — **don't just record a ✗** — note the failure mode.
 
-</section>
+<a id="generalization"></a>
 
 ## 17.7 Generalization Testing
-
-<section id="generalization" className="section-card">
-  <div className="section-title">
-    <span>Generalization</span>
-    <h2>17.7 Generalization Testing</h2>
-  </div>
 
 After testing under standard conditions, vary conditions one by one and see how much success rate drops (ACT with 50 Episodes won't have great generalization; we recommend adding data).
 
@@ -194,15 +152,9 @@ After testing under standard conditions, vary conditions one by one and see how 
 
 The point of generalization testing isn't to prove how strong the model is, but to **map out its capability boundary** — use freely within the boundary; supplement data and gradually expand it beyond.
 
-</section>
+<a id="failure-analysis"></a>
 
 ## 17.8 Failure Type Analysis
-
-<section id="failure-analysis" className="section-card">
-  <div className="section-title">
-    <span>Failures</span>
-    <h2>17.8 Failure Type Analysis</h2>
-  </div>
 
 | Failure Type | Most Likely Cause | Countermeasure |
 | :--- | :--- | :--- |
@@ -214,15 +166,9 @@ The point of generalization testing isn't to prove how strong the model is, but 
 **Rule out config issues first, then suspect data issues** — random motion is a config disease; can't-reach is a data disease.
 :::
 
-</section>
+<a id="data-iteration"></a>
 
 ## 17.9 Data Iteration: Failure-Driven Data Collection
-
-<section id="data-iteration" className="section-card">
-  <div className="section-title">
-    <span>Iteration</span>
-    <h2>17.9 Data Iteration: Failure-Driven Data Collection</h2>
-  </div>
 
 The final step of the loop — turn failures into data:
 
@@ -235,7 +181,5 @@ The final step of the loop — turn failures into data:
 </div>
 
 With this, the closed loop from the start of the chapter is fully complete: teleoperation, collection, inspection, training, inference, evaluation, iteration — this pipeline is reused as-is for any new task. That is the core deliverable of Stage 3.
-
-</section>
 
 </div>

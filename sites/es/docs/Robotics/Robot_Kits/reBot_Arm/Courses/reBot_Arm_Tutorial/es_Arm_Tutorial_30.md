@@ -27,20 +27,16 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_3
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 6 · Capítulo 30 · Optativo</span>
-    <h2>30. Interacción por voz y multimodal</h2>
-    <p>
-      Capítulo 30 del Curso de Introducción a la IA Física de Seeed: un proyecto optativo de interacción por voz y multimodal: una matriz de micrófonos reSpeaker con seguimiento DOA de la fuente de sonido más reconocimiento de voz Whisper de Groq y comprensión de intención con Llama para controlar por voz el reBot Arm, desde el cableado de hardware hasta la referencia de línea de comandos.
-    </p>
+    <span className="eyebrow">Etapa 6 · Capítulo 30</span>
+    <h1>Interacción por voz y multimodal</h1>
+    <p>Conecte reSpeaker al reBot Arm y ejecute tanto el seguimiento de la fuente de sonido como el control por voz.</p>
     <div className="hero-actions">
-      <a href="#overview">Resumen del capítulo</a>
-      <a href="#hardware">Hardware</a>
+      <a href="#overview">Descripción del capítulo</a>
       <a href="#setup">Configuración del entorno</a>
-      <a href="#modes">Modos de interacción</a>
     </div>
   </div>
 </section>
@@ -77,7 +73,6 @@ Ventajas de esta arquitectura:
 | ---- | ---- | ---- | ---- | ---- |
 | Modo 1 | Seguimiento de fuente de sonido DOA | Detecta automáticamente la dirección de la fuente de sonido y gira hacia ella | Demostraciones en exposiciones, instalaciones interactivas | No |
 | Modo 2 | Control por comandos de voz | Mantén pulsada la tecla Enter para controlar | Asistente de voz, demostraciones didácticas | Sí (Groq API) |
-
 
 ### Arquitectura del sistema
 
@@ -120,15 +115,16 @@ You speak / make a sound
 ## 30.2 Preparación de hardware
 
 ### Qué preparar
-| Componente | Modelo | Cant. | Función general | Recomendación de compra |
-| ---- | ---- | ---- | ---- | ---- |
-| Brazo robótico | reBot Arm B601-DM | 1 | El "cuerpo" que ejecuta los movimientos | [Official Seeed Studio](https://www.seeedstudio.com/reBot-Arm-B601-DM-Bundle.html) |
-| Matriz de micrófonos | reSpeaker XVF3800 | 1 | Captura sonido y detecta la dirección | [Official Seeed Studio](https://www.seeedstudio.com/ReSpeaker-XVF3800-4-Mic-Array-With-XIAO-ESP32S3-p-6489.html) |
-| PC host | PC con Ubuntu 22.04 | 1 | El "cerebro" que ejecuta los programas | Arquitectura x86_64 |
-| Cable USB | USB-A a USB-C | 2 | Conexión de dispositivos | Normalmente incluido con el dispositivo |
-| Sargento de carpintería | 3 pulgadas o mayor | 2 | Fijar la base del brazo robótico | [Official Seeed Studio](https://www.seeedstudio.com/6-Inch-G-Clamp-p-6912.html)   |
-| Fuente de alimentación | 24V 15A (conector XT30) | 1 | Alimentar el brazo robótico |  [Official Seeed Studio](https://www.seeedstudio.com/reBot-Arm-B601-DM-Bundle.html)  |
+| Componente | Modelo o requisito | Cant. | Propósito |
+| --- | --- | :---: | --- |
+| Brazo robótico | reBot Arm B601-DM | 1 | Realizar los movimientos |
+| Matriz de micrófonos | reSpeaker XVF3800 | 1 | Capturar voz y detectar la dirección del sonido |
+| PC host | Ordenador x86_64 con Ubuntu 22.04 | 1 | Ejecutar el proyecto |
+| Cables USB | USB-A a USB-C | 2 | Conectar el brazo y la matriz de micrófonos |
+| Sargentos de carpintería | 3 pulgadas o más | 2 | Fijar la base del brazo |
+| Fuente de alimentación | 24 V DC, 14,6 A nominal, conector XT30 | 1 | Alimentar el brazo |
 
+[Ver el kit B601-DM en el capítulo 3](/es/robotics/rebot_physical_ai_course_chapter_3/#stage-2) · [Ver los accesorios de interacción por voz](/es/robotics/rebot_physical_ai_course_chapter_3/#voice-accessories)
 
 #### Por qué este hardware
 
@@ -177,7 +173,6 @@ Opciones para usuarios de Windows:
 <div className="image-frame">
   <img width={600} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-30/ch30-01.png" alt="Voice system connection topology: PC, Groq API, reSpeaker, reBot arm" />
 </div>
-
 
 Pasos de cableado:
 
@@ -378,7 +373,6 @@ Recordatorio de seguridad:
 - No compartas la clave de API en repositorios públicos
 - No publiques capturas de pantalla en redes sociales
 - Si se filtra, elimínala inmediatamente y regénérala en la consola de Groq
-
 
 ## 30.4 Conexión y montaje del hardware
 

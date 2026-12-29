@@ -23,19 +23,16 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 4 阶段 · 第 21 章 · 实践</span>
-    <h2>21. 使用 Isaac GR00T 微调 reBot Arm</h2>
-    <p>
-      本章基于 LeRobot + GR00T N1.7（nvidia/GR00T-N1.7-3B）。请确保第 20 章数据集已就绪。
-    </p>
+    <span className="eyebrow">第 4 阶段 · 第 21 章</span>
+    <h1>使用 Isaac GR00T 微调 reBot Arm</h1>
+    <p>在准备好的数据集上微调 Isaac GR00T，检查训练日志并选择可用于推理的 Checkpoint。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">启动模型微调</a>
     </div>
   </div>
 </section>
@@ -66,7 +63,6 @@ import 'katex/dist/katex.min.css';
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-21cn/ch21-01cn.jpg" alt="" />
 </div>
 
----
 
 ## 环境准备
 
@@ -74,7 +70,7 @@ import 'katex/dist/katex.min.css';
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-21cn/ch21-02cn.jpg" alt="" />
 </div>
 
-## 推荐硬件
+### 推荐硬件
 
 | 配置 | 推理最低 | 微调推荐 |
 |-|-|-|
@@ -84,7 +80,7 @@ import 'katex/dist/katex.min.css';
 
 GR00T 需要 **CUDA GPU**，不支持 CPU-only 训练。默认微调（projector + DiT head）峰值约 **35 GB**。**RTX 4090 / 24 GB 不能做全量微调**，只适合推理；若必须在 24 GB 上训，请用 LoRA / PEFT（`pip install "lerobot[peft]"`），效果与官方全量微调不可等同。
 
-## 安装 LeRobot 与 GR00T 依赖
+### 安装 LeRobot 与 GR00T 依赖
 
 按 [LeRobot 安装文档](https://huggingface.co/docs/lerobot/main/en/installation) 创建 Python 3.12 环境后：
 
@@ -99,7 +95,7 @@ conda install ffmpeg -c conda-forge
 pip install "lerobot[groot,training]"
 ```
 
-## Flash Attention（重要）
+### Flash Attention（重要）
 
 GR00T N1.7 依赖 Flash Attention 加速。建议先安装匹配 CUDA 的 PyTorch，再装 flash-attn：
 
@@ -119,14 +115,13 @@ python -c "import flash_attn; print(f'Flash Attention {flash_attn.__version__} O
 2. 缺少编译工具 → `sudo apt install build-essential`
 3. 显存/内存不足 → 关闭其他 GPU 进程后重试
 
-## 登录 Hugging Face 与 W&B
+### 登录 Hugging Face 与 W&B
 
 ```Plain Text
 huggingface-cli login
 wandb login   # 可选，用于训练曲线可视化
 ```
 
----
 
 ## 下载基础模型
 
@@ -155,7 +150,6 @@ huggingface-cli download nvidia/Cosmos-Reason2-2B
 
 > **版本注意**：当前 LeRobot 仅支持 GR00T **N1.7**。N1.5 需固定旧版 `lerobot==0.5.1`，本教程不覆盖。
 
----
 
 ##  配置数据集路径
 
@@ -163,7 +157,7 @@ huggingface-cli download nvidia/Cosmos-Reason2-2B
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-21cn/ch21-04cn.jpg" alt="" />
 </div>
 
-## 本地数据集
+### 本地数据集
 
 若数据在本地缓存（未上传 Hub），`repo_id` 须与录制时一致：
 
@@ -173,7 +167,7 @@ export DATASET_REPO_ID="seeed_rebot_b601_rs/pick_cube"   # DM：seeed_rebot_b601
 
 LeRobot 自动从 `－/.cache/huggingface/lerobot/` 加载。
 
-## Hub 数据集
+### Hub 数据集
 
 ```Plain Text
 export HF_USER="your_hf_username"
@@ -182,7 +176,8 @@ export DATASET_REPO_ID="${HF_USER}/rebot_vla_pick_cube"
 
 确保 Hub 上的数据集包含 `meta/modality.json`（第 20 章已创建）。
 
----
+
+<a id="course-topic"></a>
 
 ## 启动单 GPU 微调
 
@@ -227,7 +222,7 @@ lerobot-train \
   --wandb.disable_artifact=true
 ```
 
-## 关键参数说明
+### 关键参数说明
 
 | 参数 | 值 | 说明 |
 |-|-|-|
@@ -248,7 +243,6 @@ lerobot-train \
 --policy.push_to_hub=false
 ```
 
----
 
 ##  启动多 GPU 微调
 
@@ -297,7 +291,6 @@ accelerate launch \
   --job_name=rebot_groot_multi_gpu
 ```
 
----
 
 ## 查看显存、Loss 和训练日志
 
@@ -305,7 +298,7 @@ accelerate launch \
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-21cn/ch21-07cn.jpg" alt="" />
 </div>
 
-## 显存监
+### 显存监
 
 另开终端：
 
@@ -319,7 +312,7 @@ watch -n 1 nvidia-smi
 | 显存有余量 | 适当增大 batch_size 加速训练 |
 | 利用率低 | 检查 `num_workers`；确认数据在 SSD 本地 |
 
-## Loss 曲线
+### Loss 曲线
 
 启用 W&B 后，在网页端查看 `train/loss` 下降趋势。正常微调：
 
@@ -327,7 +320,7 @@ watch -n 1 nvidia-smi
 - 5000 步后趋于平稳
 - 若 loss 不下降：检查 `modality.json`、数据维度、语言标注
 
-## 本地日志
+### 本地日志
 
 ```Plain Text
 tail -f ${OUTPUT_DIR}/logs/*.log
@@ -335,7 +328,6 @@ tail -f ${OUTPUT_DIR}/logs/*.log
 
 或查看 W&B 离线/在线面板。
 
----
 
 ## 保存 Checkpoint
 
@@ -358,13 +350,13 @@ outputs/train/<REPO_ID>/
 └── logs/
 ```
 
-## 使用指定 checkpoint 推理
+### 使用指定 checkpoint 推理
 
 ```Plain Text
 --policy.path=outputs/train/${REPO_ID}/checkpoints/010000/pretrained_model
 ```
 
-## 上传到 Hub
+### 上传到 Hub
 
 若 `--policy.push_to_hub=true`，训练结束自动上传。手动上传：
 
@@ -373,7 +365,6 @@ huggingface-cli upload ${REPO_ID} \
   outputs/train/${REPO_ID}/checkpoints/last/pretrained_model
 ```
 
----
 
 ## 真机推理与评估
 
@@ -381,7 +372,7 @@ huggingface-cli upload ${REPO_ID} \
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-21cn/ch21-09cn.jpg" alt="" />
 </div>
 
-## 方式 A：`lerobot-record` 带策略录制（推荐入门）
+### 方式 A：`lerobot-record` 带策略录制（推荐入门）
 
 与 ACT 评估流程相同，换成 GR00T checkpoint。下面以 **B601-RS** 为例；DM 替换 `type` / `port` / `can_adapter`。
 
@@ -413,7 +404,7 @@ lerobot-record \
 
 **注意**：`--robot.cameras` 中的 `front`、`side` 必须与训练数据集键名一致。
 
-## 方式 B：`lerobot-rollout` 实时部署（进阶）
+### 方式 B：`lerobot-rollout` 实时部署（进阶）
 
 适合低延迟闭环控制，支持 RTC（Real-Time Chunking）：
 
@@ -446,7 +437,6 @@ lerobot-rollout \
 
 若 RTC 导致抖动，设 `--inference.rtc.enabled=false`。queue_threshold 建议设为 2–5（设为 0 会频繁触发重推理，易抖动）。
 
----
 
 ## 常见问题排查
 
@@ -454,7 +444,7 @@ lerobot-rollout \
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-21cn/ch21-10cn.jpg" alt="" />
 </div>
 
-## 模型下载失败
+### 模型下载失败
 
 ```Plain Text
 # 设置镜像或代理后重试
@@ -463,7 +453,7 @@ huggingface-cli download nvidia/GR00T-N1.7-3B
 huggingface-cli download nvidia/Cosmos-Reason2-2B   # gated，需先在 HF 接受条款
 ```
 
-## CUDA / PyTorch 版本不匹配
+### CUDA / PyTorch 版本不匹配
 
 ```Plain Text
 python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.version.cuda)"
@@ -472,14 +462,14 @@ nvidia-smi
 
 确保驱动版本满足 PyTorch CUDA 要求。
 
-## Flash Attention 安装失败
+### Flash Attention 安装失败
 
 1. 确认 `nvcc --version` 与 PyTorch CUDA 一致
 2. 尝试预编译 wheel：`pip install flash-attn --no-build-isolation`
 3. RTX 50 系列可试：`pip install flash_attn==2.8.0.post2 torch==2.7.1 --no-build-isolation`
 4. 仍失败时查阅 [Isaac GR00T 官方文档](https://github.com/NVIDIA/Isaac-GR00T)
 
-## 训练 loss 正常但真机乱动
+### 训练 loss 正常但真机乱动
 
 | 可能原因 | 排查 |
 |-|-|
@@ -490,13 +480,13 @@ nvidia-smi
 | 语言指令不匹配 | `--task` 句式与训练数据一致 |
 | 相对动作未正确还原 | 确认 `use_relative_actions` 训练与推理一致；这是关节相对，不是 Relative EEF |
 
-## `mean is infinity` 报错
+### `mean is infinity` 报错
 
 通常因评估时相机键名与训练不一致。检查 `--robot.cameras` 键名。
 
 ---
 
-## 训练效果优化建议
+### 训练效果优化建议
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-21cn/ch21-11cn.jpg" alt="" />
@@ -511,7 +501,6 @@ nvidia-smi
 | 推理 | 先试 `n_action_steps=20`（须 ≤ 训练时的 `chunk_size=40`），再调 RTC |
 | 迭代 | 失败 case 补采数据 → 合并数据集 → 继续微调 |
 
----
 
 ## 本章小结
 

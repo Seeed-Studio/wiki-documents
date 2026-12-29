@@ -23,19 +23,16 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_3
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 7 阶段 · 第 32 章 · 理论</span>
-    <h2>32. URDF、TF 与机器人模型</h2>
-    <p>
-      就像盖楼需要施工图一样，在 ROS2 中，如果要让计算机控制机械臂，首先得告诉计算机这个机械臂长什么样。
-    </p>
+    <span className="eyebrow">第 7 阶段 · 第 32 章</span>
+    <h1>URDF、TF 与机器人模型</h1>
+    <p>通过 URDF、关节和 TF 坐标树理解机器人模型如何对应真实机械臂的位置和姿态。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">TF 坐标树</a>
     </div>
   </div>
 </section>
@@ -91,6 +88,8 @@ import 'katex/dist/katex.min.css';
 </div>
 
 > 现在机器人的数字模型已经建好了，但在它运动起来时，各个关节的相对位置每时每刻都在变。计算机怎么知道机器人的“手”现在到底伸到了哪里？这就引出了 ROS2 中极其重要的概念：TF 坐标树。
+
+<a id="course-topic"></a>
 
 ## 32.4 TF 坐标树 (Transform Tree)：机器人的“本体感受器”
 

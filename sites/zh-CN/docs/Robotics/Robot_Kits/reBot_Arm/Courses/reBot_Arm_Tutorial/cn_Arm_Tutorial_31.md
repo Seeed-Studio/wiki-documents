@@ -19,48 +19,35 @@ createdAt: '2026-10-09'
 updatedAt: '2026-10-09'
 url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_31/
 ---
-import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 7 阶段 · 第 31 章 · 理论</span>
-    <h2>31. ROS2 通信与机器人软件架构</h2>
-    <p>
-      一个现代机器人通常由各种复杂的硬件组成：有负责“看”的相机，有负责“想”的计算机，还有负责“动”的电机。如果让这些硬件各自为战，机器人将寸步难行。 ROS2（Robot Operating System 2）其实不是一个像 Windows 或 Linux 那样的传统操作系统，而是机器人的“神经系统”或“沟通桥梁”。它提供了一套标准的通信规则，让感知（眼睛）、规划（大脑）和控制（四肢）模块能够高效、顺畅地交换信息。
-    </p>
+    <span className="eyebrow">第 7 阶段 · 第 31 章</span>
+    <h1>ROS 2 通信与机器人软件架构</h1>
+    <p>认识 ROS 2 的节点、通信接口、QoS、参数和 rosbag，理解机器人软件如何协作。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#本阶段需要的硬件">硬件准备</a>
+      <a href="#course-topic">节点通信</a>
     </div>
   </div>
 </section>
 
-### 本阶段需要的硬件
+<a id="本阶段需要的硬件"></a>
 
-本阶段需要准备的硬件如下。全部阶段的完整清单见 [第 3 章](/cn/robotics/rebot_physical_ai_course_chapter_3/)。
+<section className="section-card">
 
-**主控单元**
+## 本阶段硬件
 
-| 硬件 | 购买 | 数量 |
-| :--- | :---: | :---: |
-| [Jetson Orin Nano Super 8G](https://detail.tmall.com/item.htm?abbucket=14&id=712054933688&mi_id=0000b4o7-mmwtJhlvCEhSP4viA7xIJPisw8IuibhHvzfMNs&rn=79312731d60820183c59a45a12571cae&skuId=6114111210073&spm=a1z10.5-b.w4011-22390330418.113.43ae1734XfPvdN) | 🛒 | 1 |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://detail.tmall.com/item.htm?abbucket=14&id=957845742837&mi_id=0000pv-h8DvXhmbEW2jrasWWe-BhFP2E5HGxD4KpP2RKKpE&rn=79312731d60820183c59a45a12571cae&skuId=6281653119238&spm=a1z10.5-b.w4011-22390330418.169.43ae1734XfPvdN) | 🛒 | 1 |
+准备可运行本阶段 ROS 2 环境的主控与 1 台 reBot Arm B601。
 
-另外还需要一台台式机或笔记本:Ubuntu 22.04、GTX 4080 以上(12G 显存以上)、16GB 以上内存。
+[查看第 3 章的主控配置](/cn/robotics/rebot_physical_ai_course_chapter_3/#overview) · [查看本阶段清单与购买入口](/cn/robotics/rebot_physical_ai_course_chapter_3/#stage-7)
 
-**本阶段**
-
-| 硬件 | 购买 | 数量 |
-| :--- | :---: | :---: |
-| reBot Arm B601 DM/RS | <ArmPurchaseButtons compact product="B601-DM/RS" tmallUrl="https://detail.tmall.com/item.htm?abbucket=14&amp;id=1042412233386&amp;pisk=hfB-eJgryJp7dpE0kCCZSVvHso4GO9xBAMSEAU9WrvHdSNMoK34UpwLAfQqP-wfvJZ_vPTVy-v3dlMmkO9YhpLJedubwHPmyhH-INJYBNKN2IpvYSR2GDjMMkoI3zPDG0hK6d3TWPIZvjHmWdBTCcoKBx4TBPwsbDH8XVetBREsXqHcSRwO5cntpf3tBOUTXl3-Mde_BdoIXuHpBRw9QDi_myQZrrVRZdRLqSbSWkAIVHCgMWgLjdP622R86OGGp7T_cATXygfN9LifOJ6_UsjJRA_9Wjgy-Hds5iHzFKoGQT151j1D_OTU1eOCdg4MFLWfcFtAZPkXzI61P7swqa_WdAisVljZYIJfhiTdZ3PBfZ_JwUKesDz1vPsAhnW4zLlPW0_z8BPiDyhp2DFqJ2XleOn-vSoExTXRW0nLg2blETBtV.&amp;rn=b08f608734893daceae119d7e15a5f39&amp;skuId=6279331210830&amp;spm=a1z10.5-b.w4011-22390330418.66.1f361734SN96R4" /> | 1 |
-
+</section>
 
 <a id="overview"></a>
 
@@ -85,6 +72,8 @@ import 'katex/dist/katex.min.css';
 - **例子：** “相机节点”只负责采集图像，“电机节点”只负责驱动轮子。它们各自独立运行，即使相机节点崩溃了，电机节点依然能正常工作。
 
 > **既然节点都是独立的，它们之间怎么配合呢？这就引出了节点间的三大通信方式。**
+
+<a id="course-topic"></a>
 
 ## 31.3 节点间的通信方式（通信机制）：节点间交流的“接口类型”
 
@@ -196,7 +185,9 @@ import 'katex/dist/katex.min.css';
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-31cn/ch31-05cn.jpg" alt="" />
 </div>
 
-## 37.8 模块化机器人系统
+<a id="378-模块化机器人系统"></a>
+
+## 31.8 模块化机器人系统
 
 通过上述机制，ROS2 让机器人软件变得高度**模块化**。你可以随时把“激光雷达节点”替换成另一个品牌的雷达节点，只要它们发布的 Message 格式一致，下游的大脑（规划节点）完全不需要修改代码。这就是现代机器人软件架构的核心魅力。**总结：** 独立的 Node 搭配标准化的 Topic/Service/Action 通信，外加 Launch 的统一调度，构成了 ROS2 极度**模块化**的软件架构，让机器人的开发像搭乐高积木一样灵活。
 

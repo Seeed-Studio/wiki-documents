@@ -19,52 +19,39 @@ createdAt: '2026-10-09'
 updatedAt: '2026-10-09'
 url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_4/
 ---
-import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 2 阶段 · 第 4 章 · 理论</span>
-    <h2>4. 机械臂与关节执行器的基础</h2>
-    <p>
-      理解上面表格相关参数是安全使用机械臂的基础：
-    </p>
+    <span className="eyebrow">第 2 阶段 · 第 4 章</span>
+    <h1>机械臂与关节执行器的基础</h1>
+    <p>认识机械臂的工作空间、关节执行器和电机控制模式，理解安全范围与急停要求。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#本阶段需要的硬件">硬件准备</a>
+      <a href="#course-topic">电机接线与控制</a>
     </div>
   </div>
 </section>
 
-### 本阶段需要的硬件
+<a id="本阶段需要的硬件"></a>
 
-本阶段需要准备的硬件如下。全部阶段的完整清单见 [第 3 章](/cn/robotics/rebot_physical_ai_course_chapter_3/)。
+<section className="section-card">
 
-**主控单元**
+## 本阶段硬件
 
-| 硬件 | 购买 | 数量 |
-| :--- | :---: | :---: |
-| [Jetson Orin Nano Super 8G](https://detail.tmall.com/item.htm?abbucket=14&id=712054933688&mi_id=0000b4o7-mmwtJhlvCEhSP4viA7xIJPisw8IuibhHvzfMNs&rn=79312731d60820183c59a45a12571cae&skuId=6114111210073&spm=a1z10.5-b.w4011-22390330418.113.43ae1734XfPvdN) | 🛒 | 1 |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://detail.tmall.com/item.htm?abbucket=14&id=957845742837&mi_id=0000pv-h8DvXhmbEW2jrasWWe-BhFP2E5HGxD4KpP2RKKpE&rn=79312731d60820183c59a45a12571cae&skuId=6281653119238&spm=a1z10.5-b.w4011-22390330418.169.43ae1734XfPvdN) | 🛒 | 1 |
+准备 1 台主控和 1 台 reBot Arm B601。机械臂请选择 DM 或 RS 版本。
 
-另外还需要一台台式机或笔记本:Ubuntu 22.04、GTX 4080 以上(12G 显存以上)、16GB 以上内存。
+[查看第 3 章的主控配置](/cn/robotics/rebot_physical_ai_course_chapter_3/#overview) · [查看本阶段清单与购买入口](/cn/robotics/rebot_physical_ai_course_chapter_3/#stage-2)
 
-**本阶段**
-
-| 硬件 | 购买 | 数量 |
-| :--- | :---: | :---: |
-| reBot Arm B601 DM/RS | <ArmPurchaseButtons compact product="B601-DM/RS" tmallUrl="https://detail.tmall.com/item.htm?abbucket=14&amp;id=1042412233386&amp;pisk=hfB-eJgryJp7dpE0kCCZSVvHso4GO9xBAMSEAU9WrvHdSNMoK34UpwLAfQqP-wfvJZ_vPTVy-v3dlMmkO9YhpLJedubwHPmyhH-INJYBNKN2IpvYSR2GDjMMkoI3zPDG0hK6d3TWPIZvjHmWdBTCcoKBx4TBPwsbDH8XVetBREsXqHcSRwO5cntpf3tBOUTXl3-Mde_BdoIXuHpBRw9QDi_myQZrrVRZdRLqSbSWkAIVHCgMWgLjdP622R86OGGp7T_cATXygfN9LifOJ6_UsjJRA_9Wjgy-Hds5iHzFKoGQT151j1D_OTU1eOCdg4MFLWfcFtAZPkXzI61P7swqa_WdAisVljZYIJfhiTdZ3PBfZ_JwUKesDz1vPsAhnW4zLlPW0_z8BPiDyhp2DFqJ2XleOn-vSoExTXRW0nLg2blETBtV.&amp;rn=b08f608734893daceae119d7e15a5f39&amp;skuId=6279331210830&amp;spm=a1z10.5-b.w4011-22390330418.66.1f361734SN96R4" /> | 1 |
-
+</section>
 
 <a id="overview"></a>
 
-## 机械臂与关节执行器的基础
+<a id="机械臂与关节执行器的基础"></a>
 
 ## 机械臂安全范围与工作空间
 
@@ -74,7 +61,16 @@ import 'katex/dist/katex.min.css';
 - **额定负载**划定了安全、高效运行的基准线，不能长期超越。忽视额定负载是极其危险的。超过额定负载运行，会直接导致：电机力矩不足、电机过热与寿命缩短和突发机械故障。
 - **最大负载**则标明了绝对不能触碰的物理红线，是一次性的强度极限。将最大负载当作日常使用标准是极其危险的。这意味着机械臂的每个部件都工作在结构强度的边缘，任何微小的冲击或姿态变化都可能导致灾难性的结构失效，如关节断裂、机械臂坍塌。
 
-<table><colgroup><col/><col/><col/></colgroup><tbody><tr><td vertical-align="top">名称</td><td vertical-align="top">reBot Arm Dm</td><td vertical-align="top">reBot Arm Rs</td></tr><tr><td vertical-align="top">零位姿态</td><td vertical-align="top"><img name="img_v3_0213t_353ba040-8a7a-4a60-92f1-bfdce988552g.jpg" mime="image/jpeg" scale="1.000000" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-14cn.jpg"/></td><td vertical-align="top"><img name="img_v3_0213t_994c7e4e-2f48-45cd-96ab-90f3ae16b13g.jpg" mime="image/jpeg" scale="1.000000" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-15cn.jpg"/></td></tr><tr><td vertical-align="top">J1关节运动范围</td><td vertical-align="top">-150°－+150°</td><td vertical-align="top">-150°－+150°</td></tr><tr><td vertical-align="top">J2关节运动范围</td><td vertical-align="top">-220°－0°</td><td vertical-align="top">-220°－0°</td></tr><tr><td vertical-align="top">J3关节运动范围</td><td vertical-align="top">-220°－0°</td><td vertical-align="top">-220°－0°</td></tr><tr><td vertical-align="top">J4关节运动范围</td><td vertical-align="top">-90°－+90°</td><td vertical-align="top">-90°－+90°</td></tr><tr><td vertical-align="top">J5关节运动范围</td><td vertical-align="top">-90°－+90°</td><td vertical-align="top">-90°－+90°</td></tr><tr><td vertical-align="top">J6关节运动范围</td><td vertical-align="top">-180°－+180°</td><td vertical-align="top">-180°－+180°</td></tr><tr><td vertical-align="top">夹爪运动范围</td><td vertical-align="top">-325°－0°</td><td vertical-align="top">-345°－0°</td></tr></tbody></table>
+| 名称 | reBot Arm B601 DM | reBot Arm B601 RS |
+| --- | --- | --- |
+| 零位姿态 | ![B601-DM 零位姿态](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-14cn.jpg) | ![B601-RS 零位姿态](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-15cn.jpg) |
+| J1关节运动范围 | -150°－+150° | -150°－+150° |
+| J2关节运动范围 | -220°－0° | -220°－0° |
+| J3关节运动范围 | -220°－0° | -220°－0° |
+| J4关节运动范围 | -90°－+90° | -90°－+90° |
+| J5关节运动范围 | -90°－+90° | -90°－+90° |
+| J6关节运动范围 | -180°－+180° | -180°－+180° |
+| 夹爪运动范围 | -325°－0° | -345°－0° |
 
 机械臂的零位姿态是所有运动规划和位置计算的绝对基准。机械臂要移动到某个点，本质上就是计算每个关节需要从零位这个起点旋转多少角度。因此每个关节电机设置零点和机械臂初始的时候都应该保持这个姿态。
 
@@ -86,9 +82,9 @@ import 'katex/dist/katex.min.css';
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-01cn.jpg" alt="" />
 </div>
 
-###### 中文讲解视频链接
+### 中文讲解视频链接
 
-<bookmark name="www.bilibili.com" href="https://www.bilibili.com/video/BV1kFMi6tEQR/?share_source=copy_web&amp;vd_source=96b4288dcfb678f16b78a8ec6b3b7297"></bookmark>
+[观看机械臂基本结构讲解（哔哩哔哩）](https://www.bilibili.com/video/BV1kFMi6tEQR/?share_source=copy_web&vd_source=96b4288dcfb678f16b78a8ec6b3b7297)
 
 | 名称 | 位置 | 运动轴 | 作用 |
 |-|-|-|-|
@@ -123,7 +119,7 @@ reBot 机械臂目前采用了两种不同的关节驱动技术方案：**达妙
 
 因此，两种方案在**输出扭矩、运动速度、反驱性能、力控制、机械阻抗、抗冲击能力以及结构重量**等方面都会产生明显差异。
 
-## 行星减速器
+### 行星减速器
 
 DM 和 RS 电机用的减速器都是行星减速器。因此这里只介绍行星减速器的原理。
 
@@ -137,7 +133,7 @@ $$i=1+\frac{Z_r}{Z_s}$$
 
 太阳轮一转，会推动行星轮自转。但因为齿圈被固定住了，行星轮不能简单地绕着固定轴转，而是会带动行星架慢慢转。此时电机转子转 $i $ 圈，行星架大约转 1 圈。输出端行星架的速度减少了 $i $倍，但是输出扭矩增大了  $i $倍。因此行星减速器把电机的高速和小扭矩变成关节需要的低速和大扭矩。
 
-## DM方案：行星减速关节电机
+### DM方案：行星减速关节电机
 
 reBot DM版本使用达妙科技的行星减速关节电机，例如：
 
@@ -233,7 +229,7 @@ $$40:1\Rightarrow100\ rpm$$
 
 ---
 
-## RS方案：QDD准直驱关节电机
+### RS方案：QDD准直驱关节电机
 
 reBot RS版本采用灵足时代的 **QDD（Quasi-Direct Drive，准直驱）关节电机**。QDD的核心思想与传统高减速比关节恰好相反：
 
@@ -267,11 +263,22 @@ $$T_{motor}\approx\frac{40}{8}=5N\cdot m$$
 
 QDD最大的价值并不是简单的“减速比更小”，而是：**让关节更接近电机本身的动态特性。**由于减速比低，减速器对系统运动的影响相对较小，因此关节具有更好的反驱性能
 
-## 两种方案的核心区别
+### 两种方案的核心区别
 
 可以把两种方案理解成两种完全不同的设计哲学。
 
-<sheet sheet-id="p3U167" token="PbFfsou5GhxpKGtKMSico5LYnqg"></sheet>
+| 对比项 | DM 行星减速驱动 | RS QDD 准直驱 |
+| --- | --- | --- |
+| 输出方式 | 通过减速器放大电机转矩 | 更依赖电机本身的转矩密度 |
+| 典型减速比 | 10:1、40:1 | 约 7.75:1–10:1 |
+| 输出转矩与速度 | 转矩较高，输出速度较低 | 转矩取决于电机，输出速度较高 |
+| 反驱与机械阻抗 | 反驱性较低，机械阻抗较高 | 反驱性较高，机械阻抗较低 |
+| 力反馈与柔顺控制 | 力透明度较低，柔顺控制更难 | 力透明度较高，更适合柔顺控制 |
+| 抗冲击能力 | 取决于减速器结构 | 较低减速比通常更有利 |
+| 位置保持 | 保持能力较强 | 更多依赖电机主动控制 |
+| 电机要求 | 电机转矩要求相对较低 | 需要较高转矩密度和峰值电流能力 |
+| 典型优势 | 高转矩和负载能力 | 动态响应、反驱与力控 |
+| 温升 | 相对较慢 | 相对较快 |
 
 QDD低减速比带来的高力透明度、强反驱性能和较低机械阻抗，是其相对于高减速比传动方案的核心优势；与此同时，低减速比也意味着电机需要承担更大的扭矩，因此对电机的转矩密度和热管理提出更高要求。
 
@@ -317,21 +324,28 @@ QDD低减速比带来的高力透明度、强反驱性能和较低机械阻抗�
 
 电机断电不丢位置是靠绝对编码器保存当前位置，重新上电读取电机侧和输出侧角度，再通过减速比校验恢复位置。
 
+<a id="course-topic"></a>
+
 ## 电机接口和线序
 
-## DM电机接口和线序
+### DM电机接口和线序
 
-<table><colgroup><col/><col/><col/></colgroup><tbody><tr><td vertical-align="top">名称</td><td vertical-align="top">图片</td><td vertical-align="top">作用</td></tr><tr><td vertical-align="top">XT30(2+2)</td><td vertical-align="top"><img name="image.png" mime="image/png" scale="1.000000" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-16cn.jpg"/></td><td vertical-align="top">1、通过XT30(2+2)-F 插头的电源连 接线连接电源，额定电压为24V， 为电机供电。  电源接口-2 <br/> 2、通过CAN通信端子连接外部控 制设备，可接收CAN控制命令，反 馈电机状态信息。<br/>  3、电机包含两个电源接口，任一接 （含CAN通信端子）  口可单独连接使用，也可多机串联 使用，方便走线。</td></tr><tr><td vertical-align="top">gh1.25 3pin</td><td vertical-align="top"><img name="image.png" mime="image/png" scale="0.741935" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-17cn.jpg"/></td><td vertical-align="top">通过 GH1.25 连接线-3pin，使用 USB2CAN 调试工具连接到PC， 通过达妙科技调试助手对电机进行参数设置，以及固件升级等</td></tr></tbody></table>
+| 名称 | 图片 | 作用 |
+| --- | --- | --- |
+| XT30(2+2) | ![DM 电机 XT30 接口](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-16cn.jpg) | 通过 XT30(2+2)-F 接头连接电源。DM 电机使用 24 V 电源。<br />CAN 端子用于接收控制命令和反馈电机状态。两个接口可任选一个连接，也可用于多机串联。 |
+| gh1.25 3pin | ![DM 电机 GH1.25 3-pin 调试接口](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-17cn.jpg) | 通过 GH1.25 连接线-3pin，使用 USB2CAN 调试工具连接到PC， 通过达妙科技调试助手对电机进行参数设置，以及固件升级等 |
 
-## RS电机接口和线序
+### RS电机接口和线序
 
-<table><colgroup><col/><col/><col/></colgroup><tbody><tr><td vertical-align="top">名称</td><td vertical-align="top">图片</td><td vertical-align="top">作用</td></tr><tr><td vertical-align="top">XT30(2+2)</td><td vertical-align="top"><img name="image.png" mime="image/png" scale="1.000000" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-18cn.jpg"/></td><td vertical-align="top">1、通过XT30(2+2)-F 插头的电源连 接线连接电源，额定电压为24V， 为电机供电。  电源接口-2 <br/> 2、通过CAN通信端子连接外部控 制设备，可接收CAN控制命令，反 馈电机状态信息。<br/>  3、电机包含两个电源接口，任一接 （含CAN通信端子）  口可单独连接使用，也可多机串联 使用，方便走线。</td></tr></tbody></table>
+| 名称 | 图片 | 作用 |
+| --- | --- | --- |
+| XT30(2+2) | ![RS 电机 XT30 接口](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-18cn.jpg) | 通过 XT30(2+2)-F 接头连接电源。供电要求见[第 6 章](/cn/robotics/rebot_physical_ai_course_chapter_6/#机械臂供电要求)。<br />CAN 端子用于接收控制命令和反馈电机状态。两个接口可任选一个连接，也可用于多机串联。 |
 
 ## DM电机的运控模式
 
 电调将接收到的CAN数据转化成控制变量进行运算得到扭矩值作为电流环的电流给定，电流环根据其调节规律最终达到给定的扭矩电流。
 
-## MIT协议
+### MIT协议
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-05cn.jpg" alt="" />
@@ -369,11 +383,13 @@ MIT模式可以根据不同参数组合实现不同的控制方式：
 
 然后直接设置 T_ff，即可控制电机输出指定力矩。
 
-<callout emoji="🚧">
-注意：对位置进行控制时，kd不能赋0，否则会造成电机震荡，甚至失控。
-</callout>
+:::warning
 
-## 位置速度模式
+注意：对位置进行控制时，kd不能赋0，否则会造成电机震荡，甚至失控。
+
+:::
+
+### 位置速度模式
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-06cn.jpg" alt="" />
@@ -392,11 +408,13 @@ MIT模式可以根据不同参数组合实现不同的控制方式：
 
 位置串级模式如使用调试助手推荐的控制参数控制，可以达到较好的控制精度，控制过程相对柔顺，但响应时间相对较长。可配置的相关参数除 v_des 外，另有加/减速度进行设 定，如控制过程中产生额外的震荡可提高加/减速度。
 
-<callout emoji="🚧">
-注意：p_des，v_des 单位分别为rad和rad/s，数据类型为float，阻尼因子必须设置为非 0 的正数，可参考速度模式的注意事项
-</callout>
+:::warning
 
-## 速度模式
+注意：p_des，v_des 单位分别为rad和rad/s，数据类型为float，阻尼因子必须设置为非 0 的正数，可参考速度模式的注意事项
+
+:::
+
+### 速度模式
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-07cn.jpg" alt="" />
@@ -412,7 +430,7 @@ MIT模式可以根据不同参数组合实现不同的控制方式：
 
 v_des单位为rad/s，数据类型为float，如需使用调试助手自动计算参数，则需要设置阻尼因子为非0正数，通常情况下取值在2.0\－10.0，过小的阻尼因子会带来速度的震荡以及较大的过冲，过大的阻尼因子则会带来较长的上升时间，推荐的设定值为4.0。
 
-## PVT模式（力位混控）
+### PVT模式（力位混控）
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-08cn.jpg" alt="" />
@@ -431,7 +449,7 @@ PVT（力位混控）模式为在位置速度模式控制的基础上动态控�
 
 ## RS 电机的不同模式
 
-## 运控模式
+### 运控模式
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-09cn.jpg" alt="" />
@@ -473,7 +491,7 @@ MIT模式可以根据不同参数组合实现不同的控制方式：
 
 然后直接设置 T_ff，即可控制电机输出指定力矩。
 
-## 电流模式
+### 电流模式
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-10cn.jpg" alt="" />
@@ -481,7 +499,7 @@ MIT模式可以根据不同参数组合实现不同的控制方式：
 
 这个是将电机的电流环作为控制接口给到用户，这个模式一般不会用到。这个接口的用法可以参考 FOC 算法。
 
-## 速度模式
+### 速度模式
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-11cn.jpg" alt="" />
@@ -496,7 +514,7 @@ MIT模式可以根据不同参数组合实现不同的控制方式：
 - **ki_vel：**决定匀速段抗负载扰动能力。
 - **力矩保护**：限制输出力矩。
 
-## **位置速度模式 （CSP）**
+### **位置速度模式 （CSP）**
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-12cn.jpg" alt="" />
@@ -514,7 +532,7 @@ MIT模式可以根据不同参数组合实现不同的控制方式：
 - **ki_vel：**决定匀速段抗负载扰动能力。
 - **力矩保护** ：对期望输出力矩进行限幅
 
-## **位置速度模式 （PP)**
+### **位置速度模式 （PP)**
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-4cn/ch04-13cn.jpg" alt="" />

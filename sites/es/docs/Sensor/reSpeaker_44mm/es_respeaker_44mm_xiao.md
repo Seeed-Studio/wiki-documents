@@ -28,8 +28,6 @@ El reSpeaker XVF3800 USB 44mm con XIAO ESP32-S3 Plus es una matriz circular prof
 
 La placa mantiene el **paso de micrófono de 44 mm** compacto de la matriz estándar de 44 mm, por lo que encaja en las mismas carcasas, mientras que el módulo XIAO está soldado directamente en la parte posterior y conectado al XVF3800 mediante I2S e I2C.
 
-{/* TODO: replace the href="#" values with the Seeed Studio product page URLs once they are published. */}
-
 <div class="table-center">
 <table>
   <tr>
@@ -51,7 +49,7 @@ La placa mantiene el **paso de micrófono de 44 mm** compacto de la matriz está
       <code>SKU 100066841</code><br />
       PCBA con XIAO ESP32-S3 Plus pre-soldado, firmware I2S</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong>
         </a>
       </div>
@@ -61,7 +59,7 @@ La placa mantiene el **paso de micrófono de 44 mm** compacto de la matriz está
       <code>SKU 100065276</code><br />
       PCBA + carcasa + XIAO ESP32-S3 Plus pre-soldado</p>
       <div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="#" target="_blank">
+        <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-Case-XIAO-ESP32S3-Plus-p-7089.html" target="_blank">
           <strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong>
         </a>
       </div>

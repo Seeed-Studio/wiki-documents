@@ -23,28 +23,25 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 6 阶段 · 第 28 章 · 理论</span>
-    <h2>28. 目标检测与手眼标定</h2>
-    <p>
-      上一章我们学习了机器人视觉的基础流程：环境  ->  相机采集  ->  二维图像  ->  深度信息  ->  三维空间坐标  ->  机器人坐标，但对于每一环的算法原理和实现细节着墨不多。本章要把每一环"下沉一层"，让读者理解算法背后的数学与工程取舍。
-    </p>
+    <span className="eyebrow">第 6 阶段 · 第 28 章</span>
+    <h1>目标检测与手眼标定</h1>
+    <p>把目标检测、ArUco 位姿估计与手眼标定连起来，理解如何获得机械臂可用的抓取位姿。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">手眼标定</a>
     </div>
   </div>
 </section>
 
 <a id="overview"></a>
 
-## 目标检测与手眼标定
+<a id="目标检测与手眼标定"></a>
 
-<figure view-type="Card"><source name="28章上.mp4" mime="video/mp4" size="153925344" token="Sbscb2dfIob0gVxVbqHc6yiynZb"/></figure>
+{/* 视频公开地址待补充。原始附件记录：<figure view-type="Card"><source name="28章上.mp4" mime="video/mp4" size="153925344" token="Sbscb2dfIob0gVxVbqHc6yiynZb"/></figure> */}
 
 ## 章节概述
 
@@ -70,7 +67,7 @@ import 'katex/dist/katex.min.css';
 
 ## 视觉任务体系
 
-## 机器人视觉中的任务链
+### 机器人视觉中的任务链
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-01cn.jpg" alt="" />
@@ -83,7 +80,7 @@ import 'katex/dist/katex.min.css';
 - OBB：YOLO-OBB 或 Oriented R-CNN
 - 抓取：几何法（OBB+深度）或 GraspNet（神经网络）
 
-## 四种视觉任务对比
+### 四种视觉任务对比
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-02cn.jpg" alt="" />
@@ -122,14 +119,14 @@ import 'katex/dist/katex.min.css';
 
 ## 检测算法深入
 
-## 为什么实时机器人视觉选 YOLO
+### 为什么实时机器人视觉选 YOLO
 
 机器人应用对视觉算法的核心要求是**实时性**。考虑一个典型场景：
 
 - 物体在传送带上以 0.1 m/s 移动，视野宽度 0.5 m，物体穿越视野时间：5 秒，假设需要 20 Hz 控制频率，每帧间隔 50 ms，如果检测算法每帧耗时 200 ms（5 Hz），机器人无法跟上物体移动，会频繁抓空。
 - **YOLO 的"看一眼"思想，**一步完成图片划分成 S×S 网格、每个网格直接预测 B 个边界框 + 类别、一次前向传播出结果
 
-## 开放词汇检测（YOLOE / YOLO-World）
+### 开放词汇检测（YOLOE / YOLO-World）
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-03cn.jpg" alt="" />
@@ -149,7 +146,7 @@ YOLO-World 类似思路
 
 核心 API
 
-```Python
+```python
 from ultralytics import YOLO
 
 # 加载预训练 YOLOE 模型
@@ -168,7 +165,7 @@ results = model.predict(image)
 - Demo 阶段快速验证（无需训练即可测试）
 - 小批量定制（10-20 类，无需重新训练）
 
-## 为什么机器人视觉多用 OBB
+### 为什么机器人视觉多用 OBB
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-04cn.jpg" alt="" />
@@ -176,13 +173,13 @@ results = model.predict(image)
 
 OBB 的短边方向直接给出夹爪开合方向，这是后续 6-DoF 抓取估计的关键输入。
 
-## 定向框（OBB）原理
+### 定向框（OBB）原理
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-05cn.jpg" alt="" />
 </div>
 
-## 后处理 NMS
+### 后处理 NMS
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-06cn.jpg" alt="" />
@@ -192,7 +189,7 @@ NMS 是检测后处理的标准步骤，YOLO检测完一张图后，同一个物
 
 - 实例代码
 
-  ```Python
+  ```python
   def nms(boxes, scores, iou_threshold):
       """
       boxes: [(x1, y1, x2, y2), ...]
@@ -217,7 +214,7 @@ NMS 是检测后处理的标准步骤，YOLO检测完一张图后，同一个物
       return keep
   ```
 
-## mAP（评价指标）
+### mAP（评价指标）
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-07cn.jpg" alt="" />
@@ -231,7 +228,7 @@ NMS 是检测后处理的标准步骤，YOLO检测完一张图后，同一个物
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-09cn.jpg" alt="" />
 </div>
 
-## 从检测结果到抓取方向
+### 从检测结果到抓取方向
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-10cn.jpg" alt="" />
@@ -239,7 +236,7 @@ NMS 是检测后处理的标准步骤，YOLO检测完一张图后，同一个物
 
 ## ArUco 与相机标定
 
-## 像素→三维坐标的完整推导
+### 像素→三维坐标的完整推导
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-11cn.jpg" alt="" />
@@ -268,7 +265,7 @@ NMS 是检测后处理的标准步骤，YOLO检测完一张图后，同一个物
 - 物体在相机坐标系下的位置：(0.217, 0, 0.65) m
 - 实现参考：
 
-  ```Python
+  ```python
   # ordinary_grasp.py L398-403 实现参考def _backproject(u, v, z_m, K):
       fx, fy = float(K[0, 0]), float(K[1, 1])
       cx, cy = float(K[0, 2]), float(K[1, 2])
@@ -277,13 +274,13 @@ NMS 是检测后处理的标准步骤，YOLO检测完一张图后，同一个物
       return np.array([x, y, z_m], dtype=np.float32)
   ```
 
-## ArUco 标记原理
+### ArUco 标记原理
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-12cn.jpg" alt="" />
 </div>
 
-## ArUco 位姿估计（solvePnP）
+### ArUco 位姿估计（solvePnP）
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-13cn.jpg" alt="" />
@@ -307,9 +304,11 @@ solvePnP 要解决什么问题
 
 - 已知 3D 世界坐标（固定在真实世界里的三维坐标系，用 3 个数 (X, Y, Z) 描述 "标记的角点在真实空间里位于哪里"，单位是真实长度（cm/m））、对应的 2D 像素坐标（图片上的二维坐标系，用 2 个数 (u, v) 描述 "同一个角点被拍到了图像的哪个位置（第几列、第几行）"）和相机内参 K，反推出相机的旋转 R 和平移 t。它内部用最小二乘优化，把投影误差最小作为目标，输出就是标记相对相机的位姿。
 
+<a id="course-topic"></a>
+
 ## 手眼标定深入
 
-## AX = XB 的几何意义
+### AX = XB 的几何意义
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-15cn.jpg" alt="" />
@@ -351,7 +350,7 @@ X 是相机与末端的固定变换（相机装在末端上）:
 - **Eye-to-Hand**：求 X = T_cam2base（相机相对基座的固定位姿）
 - 工程实现上，就是把每次采样到的 (A, B) 存进样本列表，攒够一组后交给标定求解器统一求解。
 
-## 刚体变换数学基础
+### 刚体变换数学基础
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-16cn.jpg" alt="" />
@@ -402,7 +401,7 @@ T = [ R   t ]    R: 3×3 旋转矩阵
 
   - **实现参考**：绕 Z 轴转 yaw → 绕新 Y 轴转 pitch → 绕新 X 轴转 roll：$R=R_z(yaw)⋅R_y(pitch)⋅R_x(roll)$
   
-    ```Python
+    ```python
     # transforms.py L32-72 实现参考def pose6d_to_mat4(x, y, z, rx, ry, rz, degrees=False):
         if degrees:
             rx, ry, rz = np.radians(rx), np.radians(ry), np.radians(rz)
@@ -438,7 +437,7 @@ T = [ R   t ]    R: 3×3 旋转矩阵
 
   - 但欧拉角有个著名的坑叫“万向锁”：当 pitch 等于正负 90 度时，X 轴与 Z 轴重合，roll 和 yaw 退化，自由度从 3 掉到 2，姿态表示不再唯一。所以代码里在奇异点附近要用备选公式处理，这也是为什么工程中欧拉角常与旋转矩阵或四元数配合使用。
   
-    ```Python
+    ```python
     # transforms.py L110-122 实现参考（处理奇异点）def rotation_matrix_to_euler_zyx(R):
         R = _nearest_rotation_matrix(R)
         sy = np.sqrt(R[0, 0] ** 2 + R[1, 0] ** 2)
@@ -453,7 +452,7 @@ T = [ R   t ]    R: 3×3 旋转矩阵
             rz = 0.0return np.array([rx, ry, rz], dtype=np.float64)
     ```
 
-## Eye-in-Hand 与 Eye-to-Hand 的差异
+### Eye-in-Hand 与 Eye-to-Hand 的差异
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-20cn.jpg" alt="" />
@@ -471,7 +470,10 @@ Eye-to-Hand：
   相机固定，不随末端运动
 ```
 
-<sheet sheet-id="gphRf2" token="BXyssJZNMhqOL7tsLspcVbBan1I"></sheet>
+| 安装方式 | 相机位置 | 标定结果 |
+| --- | --- | --- |
+| Eye-in-Hand | 安装在机械臂末端，随末端运动 | 相机到末端的固定变换 |
+| Eye-to-Hand | 固定在工作区外，例如从上方俯视 | 相机到基座的固定变换 |
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-21cn.jpg" alt="" />
@@ -481,7 +483,7 @@ Eye-to-Hand：
 
 **实现参考**：
 
-```Python
+```python
 # hand_eye.py L110-114 实现参考（ETH 模式把 A 取逆）if self._mode == CalibMode.EYE_TO_HAND:
 # OpenCV calibrateHandEye 内部解 AX=XB; ETH 模式下需要把# T_gripper2base 取逆后作为 first 参数传入,函数直接返回 T_cam2base。
     R_g2b = [np.linalg.inv(s.T_gripper2base)[:3, :3] for s in self._samples]
@@ -494,7 +496,7 @@ Eye-to-Hand：
 - **EIH 模式**：A 是 T_gripper2base（末端运动），X 是 T_cam2gripper（相机-末端固定），B 是 T_marker2cam。方程直接成立。
 - **ETH 模式**：A 仍然是 T_gripper2base（末端运动），但 X 是 T_cam2base（相机-基座固定）。此时 AX ≠ XB 直接成立，需要把 A 取逆再传入。
 
-## **"取逆"指的是什么**
+### **"取逆"指的是什么**
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-22cn.jpg" alt="" />
@@ -502,7 +504,7 @@ Eye-to-Hand：
 
 - **"取逆" = 取矩阵的逆（matrix inverse）。** 在 ETH 模式下，OpenCV 不接受 `T_gripper2base`（末端到基座），而是要求 `T_base2gripper`（基座到末端），所以要把它**取矩阵逆**。
 
-  ```Python
+  ```python
   # 手头有的（机械臂 FK 输出）
   T_gripper2base = [R  t]    # 末端位姿（基座坐标系下）
                        [0  1]
@@ -515,7 +517,7 @@ Eye-to-Hand：
 - **平移部分**：-R^T · t（先反旋转，再反向平移）
 - 几何含义："末端在基座下的位姿"取逆后变成"基座在末端下的位姿"。
 
-## 标定姿态设计原则
+### 标定姿态设计原则
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-23cn.jpg" alt="" />
@@ -540,7 +542,7 @@ Eye-to-Hand：
   ```
 - 如果只在一个角度范围内（如全在 roll ≈ 0 的姿态），AX=XB 的约束不够，X 解不唯一，因此在标定过程中机械臂的姿态变化需要涉及到Roll、Pitch、Yaw三个角度的变化
 
-## 标定后坐标变换链
+### 标定后坐标变换链
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-24cn.jpg" alt="" />
@@ -548,7 +550,7 @@ Eye-to-Hand：
 
 **实现参考**：
 
-```Python
+```python
     """把相机观测位姿变换到机械臂基坐标系"""
     T_compensation = hand_eye_compensation_matrix(cfg)
     T_he = np.asarray(T_hand_eye, dtype=np.float64)
@@ -581,7 +583,7 @@ Eye-to-Hand：
 
 - **实现参考**：
 
-  ```Python
+  ```python
       """从配置读取补偿矩阵"""
       calibration = cfg.get("calibration") or {}
       compensation = calibration.get("hand_eye_compensation_m") or {}
@@ -598,7 +600,7 @@ Eye-to-Hand：
 
 - 由于相机固定，基座和相机之间是固定变换，T_tcp2base 不参与合成。
 
-## 标定误差与重投影分析
+### 标定误差与重投影分析
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-25cn.jpg" alt="" />
@@ -644,7 +646,7 @@ Eye-to-Hand：
 
 ## 6-DoF 抓取姿态估计
 
-## 6-DoF 抓取的坐标系约定
+### 6-DoF 抓取的坐标系约定
 
 **视觉抓取系（GraspNet 约定）**
 
@@ -696,7 +698,7 @@ Z
 
 - **实现参考**：
 
-  ```Python
+  ```python
   # transforms.py L141-182 实现参考def grasp_axes_to_rebot_tcp_rotation(grip_axis, open_axis, approach_axis):
       """Map grasp-frame axes to the reBotArm TCP frame."""
       grip = grip_axis / norm(grip_axis)
@@ -739,7 +741,7 @@ Z
 
   - **实现参考**：
   
-    ```Python
+    ```python
     # transforms.py L125-138 实现参考def canonicalize_parallel_gripper_tcp_rotation(R):
         """选稳定的等价姿态"""
         alt = R @ Rx(π)  # 绕 X 轴转 180°
@@ -750,13 +752,13 @@ Z
     # 选 |roll| 更小的分支（通常 roll≈0 更稳定）return alt if abs(alt_roll) < abs(roll) else R
     ```
 
-## 基于 OBB + 深度分位数的几何抓取估计
+### 基于 OBB + 深度分位数的几何抓取估计
 
 **完整流程**
 
 - **实现参考**：
 
-  ```Python
+  ```python
   # ordinary_grasp.py L98-219 实现参考（核心伪代码）def estimate_grasp(result, index, depth_mm, K, depth_quantile=0.75):
   # 1. 获取 OBB
       rect_points = _rect_points(result, index, depth_mm.shape, bbox_xyxy)
@@ -822,7 +824,7 @@ Z
 
   - 数值计算中，由于像素向量和深度都存在误差，`open_axis` 和 `approach` 可能不正交。Gram-Schmidt 正交化保证三轴严格正交，构成有效的旋转矩阵。
   
-    ```Python
+    ```python
     # 关键步骤
     approach = -position / norm(position)           # 物体指向相机
     open_3d = pixel_to_3d(short_dir_uv, z_m, K)     # 短边方向 3D 化
@@ -851,7 +853,7 @@ Z
   ```
 - **实现参考**：
 
-  ```Python
+  ```python
   # ordinary_grasp.py L398-403 实现参考def _backproject(u, v, z_m, K):
       fx, fy = float(K[0, 0]), float(K[1, 1])
       cx, cy = float(K[0, 2]), float(K[1, 2])
@@ -879,7 +881,7 @@ Z
   ```
 - **实现参考**：
 
-  ```Python
+  ```python
   # ordinary_grasp.py L406-408 实现参考def _pixel_vec_to_3d(vec_uv, z_m, K):
       fx, fy = max(float(K[0, 0]), 1e-6), max(float(K[1, 1]), 1e-6)
       return np.array([
@@ -896,7 +898,7 @@ Z
   - OBB 中心是物体的几何中心，但对于香蕉等弯曲物体，最佳抓取点是长轴上某个特定位置（通常是中点附近）。精化算法用 mask 的实际宽度信息调整抓取点位置。
   - **实现参考**：`utils/ordinary_grasp.py_refine_grasp_line_from_mask()` (L233-275)
   
-    ```Python
+    ```python
     # ordinary_grasp.py L233-275 实现参考def _refine_grasp_line_from_mask(mask, center, short_dir_uv, long_len_px):
         """使用 mask 中心横截面精化短轴抓取点"""
         ys, xs = np.nonzero(mask > 0)
@@ -935,9 +937,14 @@ Z
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-32cn.jpg" alt="" />
 </div>
 
-<sheet sheet-id="cKfbS5" token="BXyssJZNMhqOL7tsLspcVbBan1I"></sheet>
+| 阶段 | 输入或结果 |
+| --- | --- |
+| 目标定位 | 从 OBB 取得目标的像素范围与方向 |
+| 深度与反投影 | 从深度图估计目标距离，并结合相机内参投影到三维空间 |
+| 抓取位姿 | 根据目标位置与方向构造夹爪位姿 |
+| 坐标转换 | 将位姿变换到机械臂基座坐标系 |
 
-## 基于点云网络的 6-DoF 抓取估计（GraspNet）
+### 基于点云网络的 6-DoF 抓取估计（GraspNet）
 
 **实现参考**：
 
@@ -981,7 +988,7 @@ RGB + 深度
 
 - **实现参考**：
 
-  ```Python
+  ```python
   # graspnet_utils.py L21-25 实现参考
   PROJECT_ROOT = Path(__file__).resolve().parents[1]
   GRASPNET_ROOT = PROJECT_ROOT / "sdk" / "graspnet-baseline"
@@ -1026,7 +1033,7 @@ Grasp {
 
 - **实现参考**：
 
-  ```Python
+  ```python
   # graspnet_utils.py L45 实现参考
   from collision_detector import ModelFreeCollisionDetector  # noqa
   ```
@@ -1038,7 +1045,7 @@ Grasp {
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-36cn.jpg" alt="" />
 </div>
 
-## 抓取位姿到基坐标系的转换
+### 抓取位姿到基坐标系的转换
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-28cn/ch28-37cn.jpg" alt="" />
@@ -1046,7 +1053,7 @@ Grasp {
 
 - **实现参考**：
 
-  ```Python
+  ```python
   # transforms.py L227-240 实现参考def transform_grasp_pose_to_base_with_retreat(
       position_cam,           # 抓取点 (相机系)
       tcp_rotation_cam,       # TCP 旋转 (相机系)

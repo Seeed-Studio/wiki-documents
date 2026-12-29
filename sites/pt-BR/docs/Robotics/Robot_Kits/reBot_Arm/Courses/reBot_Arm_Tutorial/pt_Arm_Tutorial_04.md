@@ -28,51 +28,35 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 2 · Capítulo 4 · Teoria</span>
-    <h2>4. Fundamentos de Braços Robóticos e Atuadores de Junta</h2>
-    <p>
-      Capítulo 4 do Curso para Iniciantes em IA Física da Seeed — fundamentos de braços robóticos
-      e atuadores de junta, incluindo faixas de segurança, estrutura, redutores, encoders e modos de
-      controle de motores DM/RS.
-    </p>
+    <span className="eyebrow">Estágio 2 · Capítulo 4</span>
+    <h1>Fundamentos de braços robóticos e atuadores de junta</h1>
+    <p>Aprenda como os limites do espaço de trabalho, os atuadores de junta e os modos de controle do motor afetam a operação segura.</p>
     <div className="hero-actions">
-      <a href="#faixa-de-seguranca">Faixa de segurança</a>
+      <a href="#hardware-needed-for-this-stage">Hardware deste estágio</a>
       <a href="#dm-control-modes">Modos de controle</a>
     </div>
   </div>
 </section>
 
-### Hardware necessário para este estágio
+<a id="overview"></a>
 
-O que preparar para este estágio. A lista completa para cada estágio está no [Capítulo 3](/pt-br/robotics/rebot_physical_ai_course_chapter_3/).
+<section className="section-card">
 
-**Unidade de controle principal**
+## Hardware deste estágio {#hardware-needed-for-this-stage}
 
-| Item | Comprar | Qtde |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
+Prepare um computador host e um reBot Arm B601. Escolha a versão DM ou a RS.
 
-Também é necessário um desktop ou laptop: Ubuntu 22.04, GTX 4080 ou superior com 12GB+ de VRAM, 16GB+ de RAM.
+[Ver os requisitos do host no capítulo 3](/pt-br/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [Ver a lista de hardware e os links de compra do estágio 2](/pt-br/robotics/rebot_physical_ai_course_chapter_3/#stage-2)
 
-**Para este estágio**
+</section>
 
-| Item | Comprar | Qtde |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-
+<a id="safety-range"></a>
 
 ## 4.1 Faixa de Segurança e Espaço de Trabalho do Braço Robótico
-
-<section id="faixa-de-seguranca" className="section-card">
-  <div className="section-title">
-    <span>Segurança</span>
-    <h2>4.1 Faixa de Segurança e Espaço de Trabalho do Braço Robótico</h2>
-  </div>
 
 Compreender os parâmetros na tabela abaixo é a base para usar um braço robótico com segurança:
 
@@ -107,15 +91,9 @@ Os limites mecânicos são fronteiras físicas rígidas determinadas pela própr
 Embora as juntas do braço robótico todas tenham limites mecânicos, você ainda deve prestar atenção à faixa de movimento das diferentes juntas para evitar que os motores das juntas fiquem travados por longos períodos devido à ultrapassagem da faixa de movimento.
 :::
 
-</section>
+<a id="structure"></a>
 
 ## 4.2 Introdução à Estrutura Básica de um Braço Robótico
-
-<section id="structure" className="section-card">
-  <div className="section-title">
-    <span>Estrutura</span>
-    <h2>4.2 Introdução à Estrutura Básica de um Braço Robótico</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-03.jpg" alt="Estrutura básica de um braço robótico" />
@@ -131,15 +109,9 @@ Embora as juntas do braço robótico todas tenham limites mecânicos, você aind
 | Punho | A parte que contém os motores 4, 5 e 6, localizada entre o gripper de extremidade e o antebraço | Gira em torno do eixo central do punho (eixo X) | Permite que a extremidade do punho gire em torno de seu próprio eixo central |
 | Gripper | A parte que contém o motor 7, montada no punho | Abertura/fechamento translacional | Permite que o braço robótico agarre objetos |
 
-</section>
+<a id="joint-actuator"></a>
 
 ## 4.3 Atuador de Junta
-
-<section id="joint-actuator" className="section-card">
-  <div className="section-title">
-    <span>Atuador</span>
-    <h2>4.3 Atuador de Junta</h2>
-  </div>
 
 Um atuador de junta é composto por **driver → motor → redutor → rolamento/flange de saída → elo do robô**, enquanto ao mesmo tempo **encoder/sensor de torque → controlador → driver** forma o controle em malha fechada.
 
@@ -147,15 +119,9 @@ Um atuador de junta é composto por **driver → motor → redutor → rolamento
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-04.jpg" alt="Atuador de junta" />
 </div>
 
-</section>
+<a id="reducer"></a>
 
 ## 4.4 Redutor
-
-<section id="reducer" className="section-card">
-  <div className="section-title">
-    <span>Redutor</span>
-    <h2>4.4 Redutor</h2>
-  </div>
 
 O torque original fornecido por um motor geralmente é muito pequeno, mas por meio de engrenagens com uma relação de redução `i`, o torque de saída é amplificado por um fator de `i`.
 
@@ -309,7 +275,6 @@ As duas soluções podem ser entendidas como duas filosofias de projeto completa
 |    **Vantagens típicas**    |  Alta capacidade de torque e carga útil  |         Resposta dinâmica, backdrivability e controle de força         |
 |       **Elevação de temperatura**       |               Mais lenta               |                                Mais rápida                                |
 
-
 A alta transparência de força, forte backdrivability e baixa impedância mecânica trazidas pela baixa taxa de redução do QDD são suas principais vantagens em relação às soluções de transmissão com alta taxa de redução; ao mesmo tempo, uma baixa taxa de redução também significa que o motor precisa suportar um torque maior, impondo, portanto, maiores exigências à densidade de torque e ao gerenciamento térmico do motor.
 
 :::tip Resumo
@@ -325,15 +290,9 @@ Não existe, em sentido absoluto, "qual é mais avançada" entre as duas. Para u
 E para braços robóticos voltados à interação homem-robô, aprendizado por imitação e aprendizado por reforço, a baixa impedância mecânica e a alta backdrivability do QDD são particularmente atraentes, porque as características dinâmicas do braço robótico estão mais próximas do estado de "o motor acionando diretamente a carga", o que é propício ao movimento de alta dinâmica e ao controle de interação de força.
 :::
 
-</section>
+<a id="encoder"></a>
 
 ## 4.5 Encoder
-
-<section id="encoder" className="section-card">
-  <div className="section-title">
-    <span>Encoder</span>
-    <h2>4.5 Encoder</h2>
-  </div>
 
 Um encoder é usado para medir o ângulo de rotação. Tipos comuns incluem encoders incrementais, encoders absolutos multivoltas e encoders absolutos de volta única. Tanto os motores Damiao (DM) quanto os motores Lingzu (RS) contêm 2 encoders magnéticos absolutos de volta única. A resolução do encoder é de 14 bits para ambos.
 
@@ -349,7 +308,7 @@ Imagine o encoder magnético como uma bússola inteligente com seu próprio "map
 :::
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-06.png" alt="Absolute position magnetic encoder" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-06.png" alt="Encoder magnético de posição absoluta" />
 </div>
 
 ### Por que motores de junta usam dois encoders
@@ -366,15 +325,9 @@ Se o volante girar 10 vezes, mas as rodas girarem apenas 9,8 vezes, o sistema sa
 
 O motor não perde a posição após o desligamento porque o encoder absoluto salva a posição atual. Ao religar, ele lê os ângulos do lado do motor e do lado de saída e então recupera a posição por meio da verificação da relação de redução.
 
-</section>
+<a id="interfaces"></a>
 
 ## 4.6 Interface e Fiação do Motor
-
-<section id="interfaces" className="section-card">
-  <div className="section-title">
-    <span>Interfaces</span>
-    <h2>4.6 Interface e Fiação do Motor</h2>
-  </div>
 
 ### Interface e Fiação do Motor DM
 
@@ -389,22 +342,16 @@ O motor não perde a posição após o desligamento porque o encoder absoluto sa
 | :--- | :--- | :--- |
 | XT30 (2+2) | ![XT30 2+2](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-09.png) | 1. Conecte a fonte de alimentação através do cabo de alimentação com conector XT30(2+2)-F, com tensão nominal de 24 V, para alimentar o motor. <br/>2. Conecte dispositivos de controle externos através do terminal de comunicação CAN, que pode receber comandos de controle CAN e retornar informações de status do motor. <br/>3. O motor contém duas interfaces de alimentação; qualquer interface (incluindo o terminal de comunicação CAN) pode ser usada de forma independente, ou vários motores podem ser conectados em série para facilitar a fiação. |
 
-</section>
+<a id="dm-control-modes"></a>
 
 ## 4.7 Modos de Controle do Motor DM
-
-<section id="dm-control-modes" className="section-card">
-  <div className="section-title">
-    <span>Modos de Controle DM</span>
-    <h2>4.7 Modos de Controle do Motor DM</h2>
-  </div>
 
 O controlador eletrônico de velocidade converte os dados CAN recebidos em variáveis de controle para cálculo, obtendo um valor de torque como referência de corrente para o loop de corrente. O loop de corrente finalmente atinge a corrente de torque especificada de acordo com sua lei de ajuste.
 
 ### Protocolo MIT
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-10.jpg" alt="MIT protocol" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-10.jpg" alt="Protocolo MIT" />
 </div>
 
 O modo MIT pode controlar o motor por meio de três parâmetros: **posição, velocidade e torque**.
@@ -445,7 +392,7 @@ Ao controlar a posição, kd não pode ser definido como 0, caso contrário caus
 ### Modo Posição-Velocidade
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-11.jpg" alt="Position-velocity mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-11.jpg" alt="Modo de controle de posição e velocidade" />
 </div>
 
 O modo em cascata de posição adota um modo de controle em cascata de três loops, com o loop de posição como o loop mais externo, sua saída como referência para o loop de velocidade, e a saída do loop de velocidade como referência para o loop de corrente interno, usado para controlar a corrente real de saída.
@@ -468,7 +415,7 @@ As unidades de p_des e v_des são rad e rad/s, respectivamente, o tipo de dado �
 ### Modo de Velocidade
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-12.jpg" alt="Velocity mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-12.jpg" alt="Modo de controle de velocidade" />
 </div>
 
 O loop externo do modo de velocidade é o loop de velocidade, e a saída do loop de velocidade serve como referência para o loop de corrente interno.
@@ -486,7 +433,7 @@ A unidade de v_des é rad/s, e o tipo de dado é float. Se você precisar usar o
 ### Modo PVT (Controle Híbrido Força-Posição)
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-13.jpg" alt="PVT mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-13.jpg" alt="Modo de controle PVT" />
 </div>
 
 O modo PVT (controle híbrido força-posição) controla dinamicamente a magnitude do torque de saída com base no controle do modo posição-velocidade. Um elo de saturação de comando de corrente é adicionado após o comando de saída do loop de velocidade, de modo que a referência do loop de corrente seja limitada dentro de uma faixa determinada.
@@ -500,20 +447,14 @@ O torque final de saída do motor é determinado principalmente em conjunto pelo
 - **kp_vel**: Determina diretamente o torque dinâmico de aceleração.
 - **ki_vel**: Determina a capacidade de rejeição de perturbações de carga durante o trecho de velocidade constante.
 
-</section>
+<a id="rs-control-modes"></a>
 
 ## 4.8 Diferentes Modos dos Motores RS
-
-<section id="rs-control-modes" className="section-card">
-  <div className="section-title">
-    <span>Modos de Controle RS</span>
-    <h2>4.8 Diferentes Modos dos Motores RS</h2>
-  </div>
 
 ### Modo de Controle de Movimento
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-14.png" alt="RS motion control mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-14.png" alt="Modo de controle de movimento RS" />
 </div>
 
 O modo de controle de movimento do RS é semelhante ao modo MIT do DM. A lógica de controle do modo de controle de movimento é a seguinte:
@@ -556,7 +497,7 @@ O modo de controle de movimento pode alcançar diferentes métodos de controle d
 ### Modo de corrente
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-15.png" alt="RS current mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-15.png" alt="Modo de controle de corrente RS" />
 </div>
 
 Isso fornece o loop de corrente do motor como interface de controle para o usuário. Esse modo geralmente não é utilizado. O uso dessa interface pode se basear no algoritmo FOC.
@@ -564,7 +505,7 @@ Isso fornece o loop de corrente do motor como interface de controle para o usuá
 ### Modo de velocidade
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-16.png" alt="RS velocity mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-16.png" alt="Modo de controle de velocidade RS" />
 </div>
 
 O modo de velocidade usa a diferença entre a velocidade definida e a velocidade atual como entrada para o controlador PI, e o torque de saída do controlador PI é limitado a um intervalo. O torque é convertido na corrente iq desejada por meio de uma fórmula interna e é fornecido pelo loop de corrente.
@@ -579,7 +520,7 @@ O torque final de saída do motor é determinado principalmente em conjunto pelo
 ### Modo posição-velocidade (CSP)
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-17.png" alt="RS position-velocity mode CSP" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-17.png" alt="Modo de controle posição-velocidade RS (CSP)" />
 </div>
 
 O modo de posição CSP também pode ser chamado de modo posição-velocidade. A diferença entre o ângulo definido e o ângulo atual é usada como entrada para o loop de posição, em que o loop de posição é um controlador puramente proporcional. A saída do loop de posição passa por limitação de velocidade e então serve como entrada para o loop de velocidade. O loop de velocidade é um controlador PI, e o torque de saída passa por limitação de proteção de torque e então é convertido na corrente iq desejada, sendo fornecido pelo loop de corrente.
@@ -597,7 +538,7 @@ O torque final de saída do motor é determinado principalmente em conjunto pelo
 ### Modo posição-velocidade (PP)
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-18.png" alt="RS position-velocity mode PP" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-18.png" alt="Modo de controle posição-velocidade RS (PP)" />
 </div>
 
 Esse modo também é a interface de modo posição-velocidade fornecida pelo motorbridge.
@@ -622,15 +563,9 @@ O torque final de saída do motor é determinado principalmente em conjunto pelo
 - **ki_vel**: Determina a capacidade de rejeição de perturbações de carga durante o trecho de velocidade constante.
 - **Proteção de torque**: Limita o torque de saída desejado.
 
-</section>
+<a id="emergency-stop"></a>
 
 ## 4.9 Princípios de parada de emergência e desligamento anormal
-
-<section id="emergency-stop" className="section-card">
-  <div className="section-title">
-    <span>Segurança</span>
-    <h2>4.9 Princípios de parada de emergência e desligamento anormal</h2>
-  </div>
 
 :::danger Regras de parada de emergência
 1. **Tremores anormais devem ser desligados imediatamente.** Tremores de alta frequência significam que o motor está fornecendo torques de avanço e reversão em alta frequência e, se a alimentação não for cortada imediatamente, isso pode levar a danos ao motor.
@@ -639,7 +574,5 @@ O torque final de saída do motor é determinado principalmente em conjunto pelo
 
 3. **Situações anormais, como a queda repentina do braço robótico, devem ser desligadas imediatamente** para evitar outras situações inesperadas.
 :::
-
-</section>
 
 </div>

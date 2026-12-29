@@ -26,50 +26,35 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 5 · 第23章 · 理論</span>
-    <h2>23. ロボットアームの数学的基礎と座標系</h2>
-    <p>
-      Seeed Physical AI ビギナーコース第23章 — 座標フレームと同次変換：ワールド、ベース、関節、エンドエフェクタおよびカメラフレーム、ベクトルと行列、並進行列と回転行列、変換の連鎖、オイラー角とクォータニオンの比較。
-    </p>
+    <span className="eyebrow">ステージ 5 · 第23章</span>
+    <h1>ロボットアームの数学的基礎と座標系</h1>
+    <p>ベクトル、行列、座標変換を使い、運動学、ハンドアイキャリブレーション、把持の基礎を築きます。</p>
     <div className="hero-actions">
-      <a href="#objectives">Learning objectives</a>
-      <a href="#frames">Coordinate frames</a>
-      <a href="#transforms">Homogeneous transforms</a>
+      <a href="#hardware-needed-for-this-stage">このステージのハードウェア</a>
+      <a href="#transforms">同次変換</a>
     </div>
   </div>
 </section>
 
-### このステージで必要なハードウェア
-
-このステージのために準備するものです。各ステージを通した完全な一覧は [第3章](/ja/robotics/rebot_physical_ai_course_chapter_3/) にあります。
-
-**メイン制御ユニット**
-
-| 項目 | 購入 | 数量 |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
-
-デスクトップまたはノート PC も必要です：Ubuntu 22.04、GTX 4080 以上で 12GB 以上の VRAM、16GB 以上の RAM。
-
-**このステージ用**
-
-| 項目 | 購入 | 数量 |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-
+<a id="overview"></a>
 
 <section className="section-card">
-  <div className="section-title">
-    <span>概要</span>
-    <h2>このステージのコース内での位置づけ</h2>
-  </div>
 
-  これらの章で紹介する内容は**従来型制御**に属します。つまり、ハードコードされたプログラミングによってロボットアームを制御する方法です。従来型制御は、実際に稼働しているプロジェクトの大多数で使われています。その利点は安定性と信頼性であり、とくに産業生産の現場では非常に重要です。欠点は、新しい環境では安定して動作させる前に再チューニングが必要になることです。
+## このステージのハードウェア {#hardware-needed-for-this-stage}
+
+ホストと reBot Arm B601 を 1 台用意します。以前に組み立ててキャリブレーションしたアームを再利用できます。
+
+[第 3 章でホスト要件を確認する](/ja/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [ステージ 5 のハードウェア一覧と購入リンクを見る](/ja/robotics/rebot_physical_ai_course_chapter_3/#stage-5)
+
+</section>
+
+## このステージのコース内での位置づけ
+
+これらの章で紹介する内容は**従来型制御**に属します。つまり、ハードコードされたプログラミングによってロボットアームを制御する方法です。従来型制御は、実際に稼働しているプロジェクトの大多数で使われています。その利点は安定性と信頼性であり、とくに産業生産の現場では非常に重要です。欠点は、新しい環境では安定して動作させる前に再チューニングが必要になることです。
 
   | 章 | タイトル | 種類 | フォーカス |
   | :--- | :--- | :--- | :--- |
@@ -94,7 +79,6 @@ import 'katex/dist/katex.min.css';
   | 目的 | 理解して記述する | 理解して行動する |
   | 代表的なモデル | LLaVA, Qwen-VL | GR00T, pi0 |
   | 使用場面 | 認識、アノテーション、デバッグ | 実ロボット制御（ステージ 4） |
-</section>
 
 <a id="objectives"></a>
 

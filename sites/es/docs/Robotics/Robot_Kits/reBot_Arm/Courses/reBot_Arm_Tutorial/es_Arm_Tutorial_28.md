@@ -28,20 +28,16 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 6 · Capítulo 28 · Teoría</span>
-    <h2>28. Detección de Objetos y Calibración Mano-Ojo</h2>
-    <p>
-      Capítulo 28 del Curso de Introducción a la IA Física de Seeed — detección de objetos y calibración mano-ojo: taxonomía de tareas de visión, YOLO y detección de vocabulario abierto, cajas delimitadoras orientadas, NMS y mAP, marcadores ArUco con solvePnP, calibración mano-ojo AX = XB y estimación de pose de agarre 6-DoF con GraspNet.
-    </p>
+    <span className="eyebrow">Etapa 6 · Capítulo 28</span>
+    <h1>Detección de objetos y calibración mano-ojo</h1>
+    <p>Combine detección de objetos, estimación de pose con ArUco y calibración mano-ojo para estimar poses de agarre utilizables.</p>
     <div className="hero-actions">
-      <a href="#overview">Resumen del capítulo</a>
-      <a href="#detection">Algoritmos de detección</a>
+      <a href="#overview">Descripción del capítulo</a>
       <a href="#hand-eye">Calibración mano-ojo</a>
-      <a href="#grasp">Agarre 6-DoF</a>
     </div>
   </div>
 </section>
@@ -163,7 +159,6 @@ La dirección del lado corto de la OBB proporciona directamente la dirección de
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-05.png" alt="Cinco parámetros de la OBB y periodicidad del ángulo" />
 </div>
 
-
 ### Postprocesado: NMS
 
 <div className="image-frame">
@@ -220,7 +215,6 @@ NMS es el paso estándar posterior a la detección. Después de que YOLO detecta
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-10.png" alt="Caja de detección frente a punto de agarre" />
 </div>
 
-
 ## 28.4 ArUco y Calibración de Cámara
 
 ### Derivación Completa: de Píxeles a Coordenadas 3D
@@ -228,7 +222,6 @@ NMS es el paso estándar posterior a la detección. Después de que YOLO detecta
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-11.png" alt="Modelo de cámara estenopeica, de píxel a 3D" />
 </div>
-
 
 #### Deducción por triángulos similares
 

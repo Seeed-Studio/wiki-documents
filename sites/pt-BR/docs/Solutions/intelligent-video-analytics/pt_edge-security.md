@@ -191,7 +191,7 @@ As cinco configurações predefinidas (Jetson em dispositivo único, RK3588 em d
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeed.cc/solutions/reference-designs/edge_security" target="_blank">
-        <strong>Veja todas as opções e etapas de implantação na página do projeto de referência</strong>
+        <strong>Guia de implantação</strong>
     </a>
 </div>
 
@@ -277,7 +277,7 @@ Tudo, exceto `/api/health` e a rota de login, exige uma sessão baseada em cooki
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/suharvest/edge-security-kit" target="_blank">
-        <strong>Veja o código-fonte e os arquivos Compose no GitHub</strong>
+        <strong>Ver código-fonte no GitHub</strong>
     </a>
 </div>
 

@@ -23,26 +23,23 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_3
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 6 阶段 · 第 30 章 · 选修</span>
-    <h2>30. 语音与多模态交互</h2>
-    <p>
-      使用 reSpeaker 通过语音控制 reBot Arm，本文档将手把手地从零开始，带你搭建一个"能听会动"的智能机械臂系统。
-    </p>
+    <span className="eyebrow">第 6 阶段 · 第 30 章</span>
+    <h1>语音与多模态交互</h1>
+    <p>连接 reSpeaker 和 reBot Arm，运行声源跟踪与语音指令两种交互模式。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">配置运行环境</a>
     </div>
   </div>
 </section>
 
 <a id="overview"></a>
 
-## 语音与多模态交互
+<a id="语音与多模态交互"></a>
 
 ## 章节概述
 
@@ -71,7 +68,10 @@ import 'katex/dist/katex.min.css';
 
 **两种交互模式**
 
-<sheet sheet-id="bT22l1" token="BXyssJZNMhqOL7tsLspcVbBan1I"></sheet>
+| 模式 | 使用方式 | 网络要求 |
+| --- | --- | --- |
+| DOA 声源跟踪 | 自动检测声源方向并转向 | 可离线运行 |
+| 语音指令控制 | 按住 Enter 录音，松开后识别指令 | 需要连接 Groq API |
 
 **系统架构**
 
@@ -116,9 +116,18 @@ You speak / make a sound
 
 ## 硬件准备
 
-## 需要准备什么
+### 需要准备什么
 
-<sheet sheet-id="Ipy05C" token="BXyssJZNMhqOL7tsLspcVbBan1I"></sheet>
+| 部件 | 型号或要求 | 数量 |
+| --- | --- | :---: |
+| 机械臂 | reBot Arm B601-DM | 1 |
+| 麦克风阵列 | reSpeaker XVF3800 | 1 |
+| 主机 | x86_64，Ubuntu 22.04 | 1 |
+| USB 数据线 | USB-A 转 USB-C | 2 |
+| 木工夹 | 3 英寸或更大 | 2 |
+| 电源 | 24 V / 15 A，XT30 接头 | 1 |
+
+[查看第 3 章的 B601-DM 套装](/cn/robotics/rebot_physical_ai_course_chapter_3/#stage-2) · [查看语音交互配件清单](/cn/robotics/rebot_physical_ai_course_chapter_3/#voice-accessories)
 
 **为什么选这套硬件**
 
@@ -133,7 +142,7 @@ You speak / make a sound
 - B601-DM 是 DM 电机版本（另一种是 RS 舵机版本），DM 电机精度更高
 - 自带 Pinocchio 运动学库支持
 
-## 硬件介绍
+### 硬件介绍
 
 reSpeaker 麦克风阵列
 
@@ -147,7 +156,11 @@ reSpeaker 麦克风阵列
   - **内置功放**：可直接驱动 10W 扬声器（通过 JST 接口）
   - **核心元件**
   
-    <sheet sheet-id="jrmYYw" token="BXyssJZNMhqOL7tsLspcVbBan1I"></sheet>
+    | 元件 | 作用 |
+    | --- | --- |
+    | 4 麦克风阵列 | 采集多通道音频 |
+    | XMOS XVF3800 | 处理音频并估计声源方向 |
+    | XIAO ESP32S3 | 参与模块控制 |
   - **类比理解**：这是一个"顺风耳"——不仅有 4 个"耳朵"听到各个方向的声音，还能分析方向、过滤噪音。
 
 Ubuntu 22.04 电脑
@@ -161,7 +174,7 @@ Windows 用户选择：
 - 安装双系统（推荐）
 - 使用虚拟机（VMware，性能有损失，本项目不推荐）
 
-## 硬件连接示意图
+### 硬件连接示意图
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-30cn/ch30-01cn.jpg" alt="" />
@@ -174,11 +187,13 @@ Windows 用户选择：
 - （可选）连接音箱或耳机到 reSpeaker 音频输出
 - 确保电脑已连接互联网
 
+<a id="course-topic"></a>
+
 ## 环境准备
 
-## 安装 Miniforge
+### 安装 Miniforge
 
-```Bash
+```bash
 wget "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
 bash Miniforge3-$(uname)-$(uname -m).sh
 ```
@@ -198,23 +213,23 @@ bash Miniforge3-$(uname)-$(uname -m).sh
 
 完成后关闭并重开终端：
 
-```Bash
+```bash
 conda --version
 # 预期：conda 24.x.x
 ```
 
-## 克隆项目代码
+### 克隆项目代码
 
-```Bash
+```bash
 git clone https://github.com/xr686/reBot-Arm-reSpeaker-Flex.git
 cd reBot-Arm-reSpeaker-Flex
 ```
 
 网络慢可换镜像：`git clone https://ghproxy.com/https://github.com/xr686/reBot-Arm-reSpeaker-Flex.git`
 
-## 创建 Conda 环境
+### 创建 Conda 环境
 
-```Bash
+```bash
 conda env create -f environment.yml
 ```
 
@@ -237,23 +252,23 @@ Executing transaction: ... done
 - 提供正向运动学（FK）、逆向运动学（IK）、动力学计算
 - 是本项目机械臂运动控制的核心依赖
 
-## 激活 Conda 环境
+### 激活 Conda 环境
 
-```Bash
+```bash
 conda activate flex
 ```
 
 激活成功：终端提示符前出现 `(flex)`
 
-```Bash
+```bash
 (flex) user@computer:~/reBot-Arm-reSpeaker-Flex$
 ```
 
 每次打开新终端都要重新激活。
 
-## 安装系统依赖
+### 安装系统依赖
 
-```Bash
+```bash
 sudo apt-get update && sudo apt-get install -y ffmpeg
 ```
 
@@ -261,9 +276,9 @@ ffmpeg 的作用
 
 - ffmpeg 是一个音视频处理工具，本项目使用它在语音合成（TTS）后处理音频文件：转换音频格式、调整采样率、合并/剪辑音频
 
-## 安装 uv
+### 安装 uv
 
-```Bash
+```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
@@ -275,9 +290,9 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 安装后关闭并重开终端。
 
-## 克隆机械臂控制库
+### 克隆机械臂控制库
 
-```Bash
+```bash
 git clone https://github.com/vectorBH6/reBotArm_control_py.git
 cd reBotArm_control_py
 uv sync
@@ -285,9 +300,9 @@ uv sync
 
 预期输出：显示安装进度且不报错。
 
-## 设置 PYTHONPATH
+### 设置 PYTHONPATH
 
-```Bash
+```bash
 export PYTHONPATH="$PWD:$PYTHONPATH"
 ```
 
@@ -296,7 +311,7 @@ export PYTHONPATH="$PWD:$PYTHONPATH"
 - 当 Python 导入库时，会在 `sys.path` 指定的路径中查找。该命令告诉 Python"在默认搜索路径之外，再在这个目录中查找"。
 - ⚠ 此设置每次关终端会失效。永久方案：
 
-  ```Bash
+  ```bash
   echo 'export PYTHONPATH="'$PWD':$PYTHONPATH"' >> ~/.bashrc
   source ~/.bashrc
   ```
@@ -307,9 +322,9 @@ export PYTHONPATH="$PWD:$PYTHONPATH"
 - 设为 editable install 更灵活
 - 用 PYTHONPATH 直接指向源码目录也可行
 
-## 设置串口权限
+### 设置串口权限
 
-```Bash
+```bash
 sudo chmod 666 /dev/ttyACM*
 ```
 
@@ -319,13 +334,13 @@ sudo chmod 666 /dev/ttyACM*
 
 此设置在重启后会失效。永久方案：
 
-```Bash
+```bash
 sudo usermod -a -G dialout $USER# 注销并重新登录生效
 ```
 
 - **原理**：`dialout` 是 Linux 中拥有串口设备访问权限的组。加入这个组后，用户对该组拥有的设备有读写权限。
 
-## 配置 Groq API Key
+### 配置 Groq API Key
 
 获取 API Key：
 
@@ -336,14 +351,14 @@ sudo usermod -a -G dialout $USER# 注销并重新登录生效
 
 配置到代码：
 
-```Bash
+```bash
 cd ~/reBot-Arm-reSpeaker-Flex
 nano sound_tracking_arm.py
 ```
 
 找到 `VOICE_CFG`：
 
-```Python
+```python
 VOICE_CFG = {
     "api_key": "12345678",   # ← 替换为你的 API Key
     ...
@@ -352,7 +367,7 @@ VOICE_CFG = {
 
 改为：
 
-```Python
+```python
 "api_key": "gsk_aBcDeFgHiJkLmNoPqRsTuVwXyZ",
 ```
 
@@ -366,7 +381,7 @@ VOICE_CFG = {
 
 ## 硬件连接与组装
 
-## 硬件连接
+### 硬件连接
 
 - 步骤 1：连接 reSpeaker
 
@@ -391,15 +406,15 @@ VOICE_CFG = {
   - 机械臂发出轻微电机上电声
   - `ls /dev/ttyUSB*` 应能看到 `/dev/ttyUSB0`
 
-## 验证硬件连接
+### 验证硬件连接
 
-```Bash
+```bash
 arecord -l
 ```
 
 预期：`card 2: XVF3800 [reSpeaker XVF3800], device 0: USB Audio [USB Audio]`
 
-```Bash
+```bash
 ls -la /dev/ttyUSB0
 ```
 
@@ -407,11 +422,11 @@ ls -la /dev/ttyUSB0
 
 ## 初次运行
 
-## 运行前验证
+### 运行前验证
 
 验证 1：Python 依赖
 
-```Bash
+```bash
 conda activate flex
 cd ~/reBot-Arm-reSpeaker-Flex
 python -c "import usb.core; import numpy; print('pyusb + numpy OK')"
@@ -421,7 +436,7 @@ python -c "import usb.core; import numpy; print('pyusb + numpy OK')"
 
 验证 2：机械臂库
 
-```Bash
+```bash
 export PYTHONPATH="$HOME/reBotArm_control_py:$PYTHONPATH"
 python -c "from reBotArm_control_py.actuator import RobotArm; print('Robot Arm Library OK')"
 ```
@@ -430,16 +445,16 @@ python -c "from reBotArm_control_py.actuator import RobotArm; print('Robot Arm L
 
 验证 3：麦克风
 
-```Bash
+```bash
 arecord -D plughw:2,0 -c 6 -r 16000 -f S16_LE -d 3 /tmp/test.wav
 aplay -D plughw:2,0 /tmp/test.wav
 ```
 
 - 能听到录制的声音 = 麦克风工作正常。
 
-## 启动流程
+### 启动流程
 
-```Bash
+```bash
 cd ~/reBot-Arm-reSpeaker-Flex
 python sound_tracking_arm.py
 ```
@@ -462,12 +477,12 @@ Please enter the mode number (1 or 2):
 
 直接指定模式启动：
 
-```Bash
+```bash
 python sound_tracking_arm.py --mode doa    # DOA 模式
 python sound_tracking_arm.py --mode voice  # 语音模式
 ```
 
-## 初次运行测试
+### 初次运行测试
 
 DOA 模式测试
 
@@ -482,11 +497,10 @@ DOA 模式测试
 - 等待约 5 秒
 - 观察是否：识别语音、机械臂执行动作、语音播报回复
 
----
 
 ## 功能详细说明
 
-## 模式 1：DOA 声源跟踪
+### 模式 1：DOA 声源跟踪
 
 DOA 是什么
 
@@ -546,7 +560,7 @@ Exit (Press Ctrl+C)
 - **问题**：麦克风可能误判方向（突然噪声、反射声）。
 - **解决方案**：检查最近几帧的角度一致性，差异过大视为噪声。
 
-  ```Python
+  ```python
   import numpy as np
   
   def is_consistent(angles, threshold_deg=30):
@@ -570,20 +584,20 @@ Exit (Press Ctrl+C)
     - 阈值过大 → 反应迟钝
     - 阈值过小 → 频繁误触
 
-## **冷却时间，默认值 3 秒 的设计依据：**
+#### **冷却时间，默认值 3 秒 的设计依据：**
 
 - 机械臂转向 + 点头约需 2-3 秒
 - 冷却期内不响应新声源，避免动作未完成被打断
 - 冷却时间应略大于单次动作时长
 
-## **呼吸待机动画**
+#### **呼吸待机动画**
 
 - 周期约 4 秒
 - 关节角度缓慢正弦摆动 ±5°
 - 视觉效果：像人在呼吸
 - 表明系统运行中，给用户信心
 
-## 模式 2：语音指令控制
+### 模式 2：语音指令控制
 
 完整交互闭环
 
@@ -621,7 +635,7 @@ Analysis results
 
 音频处理详解
 
-```Python
+```python
 # 6 通道采集
 audio_data = arecord(... -c 6 -r 16000 ...)  # 6 通道，16kHz# 取第 1 通道（XVF3800 已做波束形成）
 single_channel = audio_data[:, 0]
@@ -634,7 +648,13 @@ scipy.io.wavfile.write("output.wav", 16000, (amplified * 32767).astype(np.int16)
 
 支持的语音指令
 
-<sheet sheet-id="aVTKVh" token="BXyssJZNMhqOL7tsLspcVbBan1I"></sheet>
+| 动作名 | 含义 |
+| --- | --- |
+| `turn_left` / `turn_right` | 向左或向右转，`angle` 默认 45° |
+| `say_hello` | 连续点头两次 |
+| `wave` | 左右摆动两次 |
+| `reset` | 回到初始位置 |
+| `stop` | 立即停止 |
 
 AI 如何理解你的话
 
@@ -646,7 +666,7 @@ AI 如何理解你的话
 
 - 例如 "help me turn my head to the left" 会被解析为：
 
-  ```JSON
+  ```json
   {"action": "turn_left", "params": {"angle": 45}, "reply": "Okay, turning left."}
   ```
 
@@ -654,7 +674,7 @@ AI 如何理解你的话
 
 - Prompt 设计示例
 
-  ```Python
+  ```python
   SYSTEM_PROMPT = """
   你是一个机械臂语音控制助手。用户会说出他们想让机械臂做什么。
   请从以下动作中选择一个最匹配的，并以 JSON 格式输出：
@@ -676,26 +696,34 @@ AI 如何理解你的话
 
 ## 命令行参数
 
-## 完整参数表
+### 完整参数表
 
-```Bash
+```bash
 python sound_tracking_arm.py [参数]
 ```
 
-<sheet sheet-id="LiajL3" token="BXyssJZNMhqOL7tsLspcVbBan1I"></sheet>
+| 参数 | 用途 |
+| --- | --- |
+| `--mode voice` | 切换到语音控制模式 |
+| `--threshold` | 调整 DOA 的角度触发阈值 |
+| `--cooldown` | 调整触发后的冷却时间 |
+| `--port` | 指定机械臂串口 |
+| `--groq-key` | 从命令行提供 Groq API Key |
+| `--tts-voice` | 选择语音播报音色 |
+| `--debug` | 启用调试输出 |
 
-## 使用示例
+### 使用示例
 
 基本用法
 
-```Bash
+```bash
 python sound_tracking_arm.py                    # DOA 跟踪模式（默认）
 python sound_tracking_arm.py --mode voice       # 语音控制模式
 ```
 
 调整 DOA 灵敏度
 
-```Bash
+```bash
 # 提高触发阈值（更大角度变化才响应，减少误触）
 python sound_tracking_arm.py --threshold 25
 
@@ -711,7 +739,7 @@ python sound_tracking_arm.py --threshold 20 --cooldown 5
 
 指定硬件设备
 
-```Bash
+```bash
 # 机械臂在不同串口
 python sound_tracking_arm.py --port /dev/ttyACM0
 
@@ -721,7 +749,7 @@ python sound_tracking_arm.py --mode voice --groq-key gsk_xxxxxxxxxxx
 
 切换语音音色
 
-```Bash
+```bash
 # 中文男声（云健）
 python sound_tracking_arm.py --mode voice --tts-voice zh-CN-YunjianNeural
 
@@ -734,7 +762,7 @@ python sound_tracking_arm.py --mode voice --tts-voice zh-CN-XiaoxiaoMultilingual
 
 - 启用调试
 
-  ```Bash
+  ```bash
   python sound_tracking_arm.py --debug
   ```
 

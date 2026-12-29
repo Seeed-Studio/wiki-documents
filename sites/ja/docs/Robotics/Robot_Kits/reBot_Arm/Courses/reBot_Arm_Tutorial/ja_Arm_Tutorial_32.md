@@ -28,22 +28,16 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_3
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 7 · 第 32 章 · 理論</span>
-    <h2>32. URDF、TF、ロボットモデル</h2>
-    <p>
-      Seeed Physical AI ビギナーコース第 32 章 — ROS2 におけるロボットモデル：URDF と Xacro、リンクとジョイント、visual / collision / inertial 属性、TF 変換ツリー、robot_state_publisher、カメラとエンドエフェクタのフレーム、そしてデジタルモデルが実機アームをどのように追従するか。
-    </p>
+    <span className="eyebrow">ステージ 7 · 第32章</span>
+    <h1>URDF、TF、ロボットモデル</h1>
+    <p>URDF、関節、TF ツリーを使い、ロボットモデルが実機アームをどう表現するかを理解します。</p>
     <div className="hero-actions">
-      <a href="#overview">本章の概要</a>
-      <a href="#links">リンクとジョイント</a>
+      <a href="#overview">章の概要</a>
       <a href="#tf">TF 変換ツリー</a>
-      <a href="#frames">カメラとエンドエフェクタのフレーム</a>
     </div>
   </div>
 </section>

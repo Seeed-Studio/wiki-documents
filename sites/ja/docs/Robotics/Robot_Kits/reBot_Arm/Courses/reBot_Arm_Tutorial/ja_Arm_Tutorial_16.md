@@ -24,21 +24,16 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 3 · 第16章 · 実践</span>
-    <h2>16. 最初の ACT ポリシーを学習する</h2>
-    <p>
-      Seeed Physical AI Beginner's Course の第16章 — バッチサイズ、学習率と
-      ステップ数、チェックポイント管理、学習の開始、loss と GPU 状態のモニタリング、中断した
-      学習の再開について説明します。
-    </p>
+    <span className="eyebrow">ステージ 3 · 第16章</span>
+    <h1>初めての ACT ポリシーの学習</h1>
+    <p>初めての ACT 学習を設定し、損失と GPU 使用状況を監視し、チェックポイントを管理します。</p>
     <div className="hero-actions">
-      <a href="#configs">設定</a>
-      <a href="#start-training">学習を開始</a>
-      <a href="#monitoring">モニタリング</a>
+      <a href="#overview">章の概要</a>
+      <a href="#start-training">学習の開始</a>
     </div>
   </div>
 </section>
@@ -61,13 +56,10 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-## 16.1 3つの重要な設定：バッチサイズ、学習率、ステップ数
+<a id="overview"></a>
+<a id="configs"></a>
 
-<section id="configs" className="section-card">
-  <div className="section-title">
-    <span>設定</span>
-    <h2>16.1 3つの重要な設定：バッチサイズ、学習率、ステップ数</h2>
-  </div>
+## 16.1 3つの重要な設定：バッチサイズ、学習率、ステップ数
 
 ターミナルで `nvidia-smi` を実行して GPU と VRAM を確認します。コンシューマ向け GPU（例：3050）でも学習は可能です。
 
@@ -112,15 +104,9 @@ VRAM に余裕があれば、収束を速めるためにバッチサイズを増
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-16/ch16-01.png" alt="Training steps" />
 </div>
 
-</section>
+<a id="checkpoints"></a>
 
 ## 16.2 チェックポイントの保存と管理
-
-<section id="checkpoints" className="section-card">
-  <div className="section-title">
-    <span>チェックポイント</span>
-    <h2>16.2 チェックポイントの保存と管理</h2>
-  </div>
 
 手動で保存する必要はありません：20,000 ステップごとに（`save_freq`）チェックポイントが保存され、最後に最終チェックポイントも保存されます。そのため、ステップ数を大きく設定しても問題ありません。途中のステップ数のモデルを選び、学習不足または過学習のものは捨てることができます。
 
@@ -137,15 +123,9 @@ outputs/train/act_grab_cube_v1/
 - **ディスク使用量：** 各チェックポイントは完全なモデル重みファイルであり、数十個たまると容量を消費します。学習が安定してきたら、初期／中期のチェックポイントは削除し、`last` だけ残して構いません。
 - 推論時には、`--policy.path` を `checkpoints/last/pretrained_model` に指定します。
 
-</section>
+<a id="start-training"></a>
 
 ## 16.3 学習を開始する
-
-<section id="start-training" className="section-card">
-  <div className="section-title">
-    <span>学習</span>
-    <h2>16.3 学習を開始する</h2>
-  </div>
 
 すべてのチェックが完了したら、学習を開始します（conda の `lerobot` 環境内）：
 
@@ -183,15 +163,9 @@ VRAM が不足している場合や、一度により多く設定したい場合
 
 時間の目安：コンシューマ向け GPU で 100k ステップの場合、GPU やバッチサイズにもよりますが、通常は数時間程度かかります。
 
-</section>
+<a id="monitoring"></a>
 
 ## 16.4 Loss と GPU 状態のモニタリング
-
-<section id="monitoring" className="section-card">
-  <div className="section-title">
-    <span>モニタリング</span>
-    <h2>16.4 Loss と GPU 状態のモニタリング</h2>
-  </div>
 
 Enter キーを押すと、ターミナルに学習ログが流れ始めます。LeRobot は 200 ステップごとに（`--log_freq` で制御）サマリー行を出力し、次のような形式になります：
 
@@ -225,15 +199,9 @@ step: 10000  smpl: 80K  ep: 35.6  loss: 1.832  grdn: 12.4  lr: 1.0e-05  updt_s: 
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-16/ch16-03.png" alt="GPU utilization" />
 </div>
 
-</section>
+<a id="resume"></a>
 
 ## 16.5 中断した学習を再開する
-
-<section id="resume" className="section-card">
-  <div className="section-title">
-    <span>再開</span>
-    <h2>16.5 中断した学習を再開する</h2>
-  </div>
 
 学習中に電源やネットワーク、ターミナルが途中で切れても、最初からやり直す必要はありません。少なくとも 1 つチェックポイントが保存されていれば（つまり 20,000 ステップを超えて学習が進んでいれば）再開できます：
 
@@ -245,7 +213,5 @@ lerobot-train \
 
 - **再開時は保存済み設定を使用：** 再開学習では `train_config.json` に保存された設定が使われ、コマンドラインパラメータは無視されます。パラメータ（ステップ数やバッチサイズなど）を変更したい場合は、新しい実行を開始し、resume は使わないでください。
 - **最新のチェックポイントから継続：** オプティマイザの状態とステップ数が復元され、loss カーブは途切れずに続きます。
-
-</section>
 
 </div>

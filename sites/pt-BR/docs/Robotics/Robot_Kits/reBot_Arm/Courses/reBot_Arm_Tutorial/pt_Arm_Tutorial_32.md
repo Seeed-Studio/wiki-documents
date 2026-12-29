@@ -28,22 +28,16 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 7 · Capítulo 32 · Teoria</span>
-    <h2>32. URDF, TF e Modelos de Robô</h2>
-    <p>
-      Capítulo 32 do Curso de Iniciação em IA Física da Seeed — o modelo do robô no ROS2: URDF e Xacro, links e juntas, os atributos visual / colisão / inercial, a árvore de transformadas TF, o robot_state_publisher, frames da câmera e do efetuador final, e como o modelo digital acompanha o braço real.
-    </p>
+    <span className="eyebrow">Estágio 7 · Capítulo 32</span>
+    <h1>URDF, TF e modelos de robô</h1>
+    <p>Use URDF, juntas e a árvore TF para entender como o modelo do robô representa o braço real.</p>
     <div className="hero-actions">
       <a href="#overview">Visão geral do capítulo</a>
-      <a href="#links">Links e juntas</a>
       <a href="#tf">A árvore de transformadas TF</a>
-      <a href="#frames">Frames da câmera e do efetuador final</a>
     </div>
   </div>
 </section>

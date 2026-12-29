@@ -23,19 +23,16 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_1
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 3 阶段 · 第 16 章 · 实践</span>
-    <h2>16. 训练第一个 ACT 策略</h2>
-    <p>
-      在终端上输入nvidia-smi可以查看自己的显卡和显存，消费级显卡（如3050）也能训
-    </p>
+    <span className="eyebrow">第 3 阶段 · 第 16 章</span>
+    <h1>训练第一个 ACT 策略</h1>
+    <p>配置 ACT 训练参数、管理 Checkpoint，并用 Loss 和 GPU 状态判断训练进展。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">启动训练</a>
     </div>
   </div>
 </section>
@@ -60,7 +57,7 @@ import 'katex/dist/katex.min.css';
 
 <a id="overview"></a>
 
-## 训练第一个 ACT 策略
+<a id="训练第一个-act-策略"></a>
 
 ## 三个关键配置：Batch Size、Learning Rate、Steps
 
@@ -105,7 +102,6 @@ import 'katex/dist/katex.min.css';
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-16cn/ch16-01cn.jpg" alt="" />
 </div>
 
----
 
 ## 保存和管理 Checkpoint
 
@@ -124,11 +120,13 @@ outputs/train/act_grab_cube_v1/
 - **磁盘占用**：每个 checkpoint 是一份完整模型权重，几十个 checkpoint 累积下来很可观。训练稳定后，早中期的小存档可以删，留 `last` 和最近一两个即可；
 - 推理时 `--policy.path` 指向的就是 `checkpoints/last/pretrained_model` 这个目录。
 
+<a id="course-topic"></a>
+
 ## 启动训练
 
 检查全部通过，启动（在 conda 的 `lerobot` 环境里）：
 
-```Bash
+```bash
 lerobot-train \
     --dataset.repo_id=seeed_rebot_b601_rs/test \
     --policy.type=act \
@@ -160,7 +158,6 @@ lerobot-train \
 
 时间预期：10 万步在消费级显卡上通常是几个小时的量级，具体看显卡和 batch size。
 
----
 
 ## 查看 Loss 和 GPU 状态
 
@@ -196,13 +193,12 @@ step: 10000  smpl: 80K  ep: 35.6  loss: 1.832  grdn: 12.4  lr: 1.0e-05  updt_s: 
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-16cn/ch16-03cn.jpg" alt="" />
 </div>
 
----
 
 ## 恢复中断的训练
 
 训练跑到一半断电、断网、手滑关了终端，不必从头再来——只要已经存过至少一个 checkpoint，也就是训练过已经训练过20000步了：
 
-```Bash
+```bash
 lerobot-train \
     --config_path=outputs/train/act_rebot_test/train_config.json \
     --resume=true

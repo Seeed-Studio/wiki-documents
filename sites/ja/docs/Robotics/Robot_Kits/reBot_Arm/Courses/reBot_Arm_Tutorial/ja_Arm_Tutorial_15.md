@@ -25,32 +25,27 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ3 · 第15章 · 理論</span>
-    <h2>15. ACTモデルとアクションチャンク</h2>
-    <p>
-      Seeed Physical AI Beginner's Course 第15章 — ACTの入力と出力、
-      ResNetとTransformerの構造、Attentionの直感、CVAE、アクションチャンクとアクションホライズンの比較、
-      誤差蓄積への防御策、そしてACTの能力の境界について扱います。
-    </p>
+    <span className="eyebrow">ステージ 3 · 第15章</span>
+    <h1>ACT モデルとアクションチャンク</h1>
+    <p>観測からアクションチャンクまでの ACT の流れを追い、得意な場面と限界を学びます。</p>
     <div className="hero-actions">
-      <a href="#入力と出力">インターフェース</a>
-      <a href="#Transformer">Transformer</a>
-      <a href="#アクションチャンクとアクションホライズン">チャンク vs ホライズン</a>
+      <a href="#overview">章の概要</a>
+      <a href="#architecture">ACT アーキテクチャ</a>
     </div>
   </div>
 </section>
 
+<a id="overview"></a>
+
 ## 15.1 ビヘイビアクローンからACTへ
 
-<section id="why-act" className="section-card">
-  <div className="section-title">
-    <span>ACT</span>
-    <h2>15.1 ビヘイビアクローンからACTへ：「良いモデル」さえあればよい</h2>
-  </div>
+<a id="why-act"></a>
+
+## 15.1 ビヘイビアクローンからACTへ：「良いモデル」さえあればよい
 
 第9章ではビヘイビアクローンを扱いました：テレオペレーションのデモをデータセットとして記録し、モデルに「見たとおりにやる」ことを学習させる手法です。そこで残った疑問は——このデータを与えるに値するモデルとは何か？ということです。実運用可能なポリシーモデルは、少なくとも次の3つのハードルを越えなければなりません：
 
@@ -66,15 +61,11 @@ ACTという名前自体が、その設計思想のすべてを表していま�
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-15/ch15-01.png" alt="ACT" />
 </div>
 
-</section>
-
 ## 15.2 ACTの入力と出力
 
-<section id="input-output" className="section-card">
-  <div className="section-title">
-    <span>Interface</span>
-    <h2>15.2 ACTの入力と出力：まず両端を見る</h2>
-  </div>
+<a id="input-output"></a>
+
+## 15.2 ACTの入力と出力：まず両端を見る
 
 どんなモデルでも、最も確実な理解の仕方は、まずその「インターフェース」を見ることです——何を入力として受け取り、何を出力として返すのか。
 
@@ -105,15 +96,11 @@ LeRobotのACTデフォルト設定では、k（チャンクサイズ）は典型
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-15/ch15-02.png" alt="ACT input and output" />
 </div>
 
-</section>
-
 ## 15.3 ACTの内部構造
 
-<section id="architecture" className="section-card">
-  <div className="section-title">
-    <span>Architecture</span>
-    <h2>15.3 ACTの内部構造：1本のライン上にある3つの作業場</h2>
-  </div>
+<a id="architecture"></a>
+
+## 15.3 ACTの内部構造：1本のライン上にある3つの作業場
 
 ### 作業場1：ビジュアルバックボーン（ResNet）——ピクセルから特徴へ
 
@@ -131,15 +118,11 @@ LeRobotのACTデフォルト設定では、k（チャンクサイズ）は典型
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-15/ch15-03.png" alt="ACT internal structure" />
 </div>
 
-</section>
-
 ## 15.4 Transformerとは何か
 
-<section id="transformer" className="section-card">
-  <div className="section-title">
-    <span>Transformer</span>
-    <h2>15.4 Transformerとは何か：Attentionの直感</h2>
-  </div>
+<a id="transformer"></a>
+
+## 15.4 Transformerとは何か：Attentionの直感
 
 ACTの作業場2と3はいずれもTransformerですが、Transformerとはそもそも何でしょうか？
 
@@ -153,15 +136,9 @@ Transformerは2017年にGoogleが機械翻訳のために提案したもので�
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-15/ch15-04.png" alt="Transformer" />
 </div>
 
-</section>
+<a id="transformer-in-act"></a>
 
 ## 15.5 ACTにおけるTransformerの使われ方
-
-<section id="transformer-in-act" className="section-card">
-  <div className="section-title">
-    <span>Attention</span>
-    <h2>15.5 ACTにおけるTransformerの使われ方</h2>
-  </div>
 
 - **エンコーダ内：複数の観測の統合。** 2つの画像（ResNet経由）からの視覚特徴パッチと関節状態ベクトルはすべてトークンとなり、エンコーダに入力されます。自己Attentionによってそれらが整列され、「グリッパーの現在位置」と「画像中の赤いブロック」が結び付けられ、「ターゲットはどこか、自分はどこか、タスクはどこまで進んでいるか」という統一的な理解が形成されます。
 - **デコーダ内：アクション系列全体を一度に計画。** デコーダは、k個の未来アクションステップに対応するk個のクエリベクトルを使います。これらのクエリはエンコーダの理解から情報を引き出すと同時に、自己Attentionを通じて互いに調整し合います——ステップ37のアクションは、ステップ36が何をしようとしているかを「知っている」のです。その結果、アクションブロック全体は100個の孤立した決定ではなく、一貫したまとまりになります。
@@ -173,15 +150,9 @@ Transformerは2017年にGoogleが機械翻訳のために提案したもので�
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-15/ch15-05.png" alt="Attention in ACT" />
 </div>
 
-</section>
+<a id="cvae"></a>
 
 ## 15.6 CVAEとは何か
-
-<section id="cvae" className="section-card">
-  <div className="section-title">
-    <span>CVAE</span>
-    <h2>15.6 CVAEとは何か</h2>
-  </div>
 
 CVAE（Conditional Variational Autoencoder、条件付き変分オートエンコーダ）。LeRobotのACTは実際にはこれを用いて学習されていますが、`lerobot-train --policy.type=act` というコマンドライン上にはその姿は見えません。
 
@@ -198,15 +169,9 @@ CVAEの役割は、「人間を1つの正解に押し込める」ことではな
 
 「Conditional（条件付き）」とは、生成されるアクションが現在見えているものにきちんと基づいていなければならない、という意味です——ザリガニであれテーブル上のブロックであれ、勝手に存在しないものを作り出してはいけません。CVAEは「見えているものを前提に、次にどう動くかを構成する」仕組みです。
 
-</section>
+<a id="chunk-horizon"></a>
 
 ## 15.7 アクションチャンク vs. アクションホライズン
-
-<section id="chunk-horizon" className="section-card">
-  <div className="section-title">
-    <span>Chunk vs horizon</span>
-    <h2>15.7 アクションチャンク vs. アクションホライズン</h2>
-  </div>
 
 本章で最も厳密に区別される 2 つの概念は、互いに独立に調整可能な 2 つのパラメータです：
 
@@ -225,15 +190,11 @@ CVAEの役割は、「人間を1つの正解に押し込める」ことではな
 車の運転中にスマホのナビを使うようなものです。ナビ（モデル）は一度にルート全体（チャンク）を計算しますが、ハンドルを固定してしまうわけではありません — 数マイルごとにリアルタイムの交通状況を確認し（再観測）、それに応じてナビがルートを再計画します（再予測）。「古いルートを信じてそのまま走り続ける」距離が Horizon です。
 :::
 
-</section>
-
 ## 15.8 アクションの連続性と誤差蓄積
 
-<section id="defenses" className="section-card">
-  <div className="section-title">
-    <span>防御策</span>
-    <h2>15.8 アクションの連続性と誤差蓄積：ACT の 2 本の防御線</h2>
-  </div>
+<a id="defenses"></a>
+
+## 15.8 アクションの連続性と誤差蓄積：ACT の 2 本の防御線
 
 第 9 章では、実ロボットの安定性に対する 2 つの脅威、すなわちアクションのジッタと誤差の蓄積が残されていました。ここでは、ACT がそれらにどのように構造的な手法で対処するかを見ていきます。
 
@@ -244,15 +205,9 @@ CVAEの役割は、「人間を1つの正解に押し込める」ことではな
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-15/ch15-07.png" alt="ACT defenses" />
 </div>
 
-</section>
+<a id="fit"></a>
 
 ## 15.9 ACT に適したタスクは？
-
-<section id="fit" className="section-card">
-  <div className="section-title">
-    <span>適合範囲</span>
-    <h2>15.9 ACT に適したタスクは？</h2>
-  </div>
 
 ACT の設計上の特徴から、その「得意分野」はかなり明確です：
 
@@ -264,22 +219,14 @@ ACT の設計上の特徴から、その「得意分野」はかなり明確で�
 | 十分な視覚情報があるタスク | 俯瞰カメラ + 手首カメラの 2 つで重要情報をカバーできるシーン |
 | リソース制約のあるハードウェア | ACT はパラメータ数が比較的少なく、一般的な GPU で学習・推論が可能で、CPU でも推論できる |
 
-</section>
+<a id="boundaries"></a>
 
 ## 15.10 ACT の能力の境界
-
-<section id="boundaries" className="section-card">
-  <div className="section-title">
-    <span>限界</span>
-    <h2>15.10 ACT の能力の境界</h2>
-  </div>
 
 同様に重要なのは、ACT に「できないこと」を知ることです：
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-15/ch15-08.png" alt="ACT capability boundaries" />
 </div>
-
-</section>
 
 </div>

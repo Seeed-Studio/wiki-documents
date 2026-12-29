@@ -21,14 +21,12 @@ url: https://wiki.seeedstudio.com/es/respeaker_44mm_xiao_record_playback/
 
 Este ejemplo captura cinco segundos de audio estéreo desde el XVF3800 por I2S hacia la PSRAM del XIAO y luego reproduce el mismo búfer a través de la ruta de transmisión I2S. Es la forma más rápida de demostrar que el recorrido completo del audio funciona sin un PC y un buen punto de partida para aplicaciones de grabación de voz.
 
-{/* TODO: replace the href="#" value with the Seeed Studio product page URL once it is published. */}
-
 <p style={{textAlign: 'center'}}>
   <img src="https://files.seeedstudio.com/wiki/reSpeaker_44mm/respeaker_44mm_pcb_xiao.png" alt="reSpeaker XVF3800 44mm with XIAO ESP32-S3 Plus" width={300} height="auto" />
 </p>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
-    <a class="get_one_now_item" href="#" target="_blank">
+    <a class="get_one_now_item" href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html" target="_blank">
         <strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong>
     </a>
 </div>
