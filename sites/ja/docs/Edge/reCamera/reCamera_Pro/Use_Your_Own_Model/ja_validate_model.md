@@ -1,23 +1,24 @@
 ---
 description: カスタムモデルが reCamera Pro で正しく動作することを確認します。推論ステータス、FPS、検出結果、リソース使用量を確認します。
-title: モデルの性能を検証する
+title: モデルのパフォーマンスを検証する
 keywords:
   - reCamera
   - reCamera Pro
   - モデル検証
   - 推論
   - FPS
-  - 性能
+  - パフォーマンス
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_model_validate
 sku: 10003420
 sidebar_position: 5
+sidebar_label: '精度とパフォーマンスの検証'
 last_update:
-  date: 09/21/2026
+  date: 12/28/2026
   author: yylin
 url: https://wiki.seeedstudio.com/ja/recamera_pro_model_validate/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # モデル性能の検証

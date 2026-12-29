@@ -1,5 +1,5 @@
 ﻿---
-description: このページでは、レスポンス形式、フィールドの命名規則、URLの連結方法など、すべてのインターフェースに共通する規則を説明します。最初にこのページを読むことをお勧めします。後で個別のインターフェースを確認する際に、このページを頻繁に参照する必要がなくなります。
+description: このページでは、レスポンス形式、フィールドの命名規則、URLの連結方法など、すべてのインターフェースに適用される共通ルールを説明します。最初にこのページを読むことをお勧めします。そうすることで、後から個別のインターフェースを確認する際に、このページを頻繁に参照する必要がなくなります。
 title: 共通規則
 keywords:
   - エッジAI
@@ -10,7 +10,7 @@ slug: /recamera_pro_api_common_conventions
 sku: 10003420
 sidebar_position: 3
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -23,7 +23,7 @@ url: https://wiki.seeedstudio.com/ja/recamera_pro_api_common_conventions/
 
 ### 読み取りエンドポイント
 
-読み取りエンドポイント（GET）は通常、`code`フィールドを含まず、業務データオブジェクトを直接返します。例：
+読み取りエンドポイント（GET）は通常、`code` フィールドを含まず、業務データオブジェクトを直接返します。例：
 
 ```json
 {
@@ -34,7 +34,7 @@ url: https://wiki.seeedstudio.com/ja/recamera_pro_api_common_conventions/
 
 ### 操作エンドポイント
 
-操作エンドポイント（POST、PUT、DELETE）は、`code`と`message`を含むオブジェクトを返します：
+操作エンドポイント（POST、PUT、DELETE）は、`code` と `message` を含むオブジェクトを返します：
 
 ```json
 {
@@ -43,11 +43,11 @@ url: https://wiki.seeedstudio.com/ja/recamera_pro_api_common_conventions/
 }
 ```
 
-`code=0`は成功を意味します。`code`がゼロ以外の場合はエラーを示し、`message`に説明が記載されます。
+`code=0` は成功を意味します。`code` がゼロ以外の場合はエラーを示し、`message` に説明が記載されます。
 
 ### Nginxが処理するエンドポイント
 
-ファイルおよびストレージ中継エンドポイント（`/api/v1/file`、`/storage/relay/...`）は、内部的にNginxによって処理されます。これらは`code`/`message`の規則や型付きフィールドの命名規則に**従いません**。これらのエンドポイントでは、代わりにHTTPステータスコードを確認してください。エラーレスポンスの本文は空で、詳細は`X-Error`レスポンスヘッダーに記載されます。
+ファイルおよびストレージ中継エンドポイント（`/api/v1/file`、`/storage/relay/...`）は、内部的にNginxによって処理されます。これらは `code`/`message` の規則や型を示すフィールドの命名規則に**従いません**。これらのエンドポイントでは、代わりにHTTPステータスコードを確認してください。エラーレスポンスの本文は空で、詳細は `X-Error` レスポンスヘッダーに記載されます。
 
 ### エラーレスポンス
 
@@ -85,7 +85,7 @@ http://<DEVICE_IP>/cgi-bin/entry.cgi/<API_PATH>
 
 ### 直接パスのエンドポイント
 
-一部のエンドポイントはCGI層を経由せず、直接アクセスします：
+一部のエンドポイントはCGIレイヤーを経由せず、直接アクセスします：
 
 ```text
 http://<DEVICE_IP>/api/v1/device/serial-port
@@ -125,23 +125,23 @@ Cookie: token=<JWT_TOKEN>
 | `10004` | ポート番号が範囲外です |
 | `10005` | ポート番号はすでに使用されています |
 
-完全な一覧については、[エラーコード](https://wiki.seeedstudio.com/ja/recamera_pro_api_error_codes)を参照してください。
+一覧については、[エラーコード](https://wiki.seeedstudio.com/ja/recamera_pro_api_error_codes)を参照してください。
 
-## よくある質問
+## 質問と回答
 
 ### ファイルエンドポイントがcodeフィールドを返さないのはなぜですか？
 
-ファイルおよびストレージ中継エンドポイントはNginxによって処理され、`code`/`message`の規則ではなくHTTPステータスコードを使用します。エラーの詳細については、HTTPステータスと`X-Error`レスポンスヘッダーを確認してください。
+ファイルおよびストレージ中継エンドポイントはNginxによって処理され、`code`/`message` の規則の代わりにHTTPステータスコードを使用します。エラーの詳細については、HTTPステータスと `X-Error` レスポンスヘッダーを確認してください。
 
 ### フィールド名の先頭の文字は何を意味しますか？
 
-値の型を示します：`i`は整数、`f`は浮動小数点数、`s`は文字列、`b`は真偽値、`l`はリスト、`d`はオブジェクト（辞書）です。フィールド名にはキャメルケースを使用します。例：`iCpuUsage`、`sSerialNumber`、`dIpv4`。
+値の型を示します：`i` は整数、`f` は浮動小数点数、`s` は文字列、`b` は真偽値、`l` はリスト、`d` はオブジェクト（辞書）です。フィールド名にはキャメルケースを使用します。例：`iCpuUsage`、`sSerialNumber`、`dIpv4`。
 
 ### サポート用にログをエクスポートする方法
 
 APIが予期しない動作をする場合は、デバイスのログを収集してテクニカルサポートに送信してください：
 
-1. デバイスでSSHが有効になっていることを確認し（Web UIの接続設定、または`{"bRunning": true}`を指定した`POST /system/ssh`）、デバイス上でログをまとめます：
+1. デバイスでSSHが有効になっていることを確認し（Web UIの接続設定、または `{"bRunning": true}` を指定した `POST /system/ssh`）、デバイス上でログをアーカイブします：
 
 ```bash
 ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
@@ -159,7 +159,7 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-ログアーカイブ、問題の説明（実行した操作／発生した事象／期待した結果）、ハードウェアモデル、ファームウェアのバージョンを**techsupport@seeed.io**に送信してください。ログを収集するその他の方法については、[サポート用ログの収集](/ja/recamera_pro_collect_logs/)を参照してください。
+ログアーカイブ、問題の説明（実行した操作／発生した事象／期待した結果）、ハードウェアのモデルとファームウェアのバージョンを **techsupport@seeed.io** に送信してください。ログを収集するその他の方法については、[サポート用のログ収集](/ja/recamera_pro_qa/#サポート用のログを収集)を参照してください。
 
 ## テクニカルサポートと製品に関するディスカッション
 

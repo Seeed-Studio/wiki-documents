@@ -10,12 +10,13 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro_first_recording
 sku: 10003420
 sidebar_position: 2
+sidebar_label: 'Graba tu primer evento de IA'
 last_update:
-  date: 09/21/2026
+  date: 12/28/2026
   author: Rick
 url: https://wiki.seeedstudio.com/es/recamera_pro_first_recording/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # Primera tarea: detectar y grabar

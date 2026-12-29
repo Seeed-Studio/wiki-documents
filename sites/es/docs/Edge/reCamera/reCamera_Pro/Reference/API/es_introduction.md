@@ -1,5 +1,5 @@
 ﻿---
-description: Esta página ofrece una descripción general de la API e información sobre la dirección base, el protocolo y el método de autenticación. Comienza por esta página para obtener una comprensión completa.
+description: Esta página ofrece una descripción general de la API e informa sobre la dirección base, el protocolo y el método de autenticación. Comienza por esta página para obtener una comprensión completa.
 title: Introducción
 keywords:
   - IA en el borde
@@ -10,7 +10,7 @@ slug: /recamera_pro_api_introduction
 sku: 10003420
 sidebar_position: 1
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -25,7 +25,7 @@ reCamera RV1126B proporciona un conjunto de API web basadas en HTTP que permiten
 
 | Elemento | Descripción |
 |---|---|
-| IP del dispositivo | Por defecto, `192.168.42.1`; la dirección real depende de tu red |
+| IP del dispositivo | Predeterminada: `192.168.42.1`; la dirección real depende de tu red |
 | Protocolo | HTTP o HTTPS |
 | Ruta base | `/cgi-bin/entry.cgi` |
 | Tipo de contenido | `application/json` |
@@ -45,7 +45,7 @@ Por ejemplo, para obtener información del dispositivo:
 http://192.168.42.1/cgi-bin/entry.cgi/system/device-info
 ```
 
-Algunos puntos de acceso no utilizan la ruta base CGI y se accede a ellos directamente, como las API de puerto serie, archivos y retransmisión de almacenamiento:
+Algunos puntos de acceso no pasan por la ruta base CGI y se accede a ellos directamente, como las API de puerto serie, archivos y retransmisión de almacenamiento:
 
 ```text
 http://<DEVICE_IP>/api/v1/device/serial-port
@@ -58,7 +58,7 @@ http://<DEVICE_IP>/storage/relay/<relay_uuid>
 | Documento | Contenido |
 |---|---|
 | Inicio rápido | Inicia sesión y realiza tu primera llamada a la API desde cero |
-| Autenticación | Proceso de inicio de sesión, uso del token y cambio de contraseña |
+| Autenticación | Flujo de inicio de sesión, uso del token y cambio de contraseña |
 | Convenciones comunes | Formato de respuesta, nomenclatura de campos y códigos de error |
 | Referencia de la API | Descripciones detalladas de los puntos de acceso organizadas por función |
 | Códigos de error | Referencia de códigos de error |
@@ -96,7 +96,7 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-Envía el archivo comprimido de registros, una descripción del problema (qué hiciste / qué ocurrió / qué esperabas), el modelo de hardware y la versión del firmware a **techsupport@seeed.io**. Consulta [Recopilar registros para soporte técnico](/es/recamera_pro_collect_logs/) para conocer más formas de recopilar registros.
+Envía el archivo comprimido de registros, una descripción del problema (qué hiciste / qué ocurrió / qué esperabas), el modelo de hardware y la versión del firmware a **techsupport@seeed.io**. Consulta [Recopilar registros para soporte técnico](/es/recamera_pro_qa/#recopilar-registros-para-soporte-técnico) para conocer otras formas de recopilar registros.
 
 ## Soporte técnico y debate sobre productos
 

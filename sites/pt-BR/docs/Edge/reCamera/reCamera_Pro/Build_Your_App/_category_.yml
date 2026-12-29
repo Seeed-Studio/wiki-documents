@@ -1,5 +1,5 @@
 position: 2 # float position is supported
-label: '2. Crie seu aplicativo'
+label: '2. Desenvolva com reCamera Pro'
 collapsible: true # make the category collapsible
 collapsed: true # keep the category collapsed by default
 className: recamera_pro_build_your_app

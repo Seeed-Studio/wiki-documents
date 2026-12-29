@@ -1,0 +1,5 @@
+position: 2
+label: 'ネットワーク、時刻、アクセスの設定'
+collapsible: true
+collapsed: true
+className: recamera_pro_network_access

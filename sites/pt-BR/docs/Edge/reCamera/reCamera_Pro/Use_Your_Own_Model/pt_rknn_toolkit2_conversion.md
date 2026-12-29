@@ -12,12 +12,13 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro_rknn_model_conversion
 sku: 10003420
 sidebar_position: 4
+sidebar_label: 'Converter e quantizar com RKNN-Toolkit2'
 last_update:
-  date: 09/21/2026
+  date: 12/28/2026
   author: yylin
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_rknn_model_conversion/
 createdAt: '2026-08-28'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # Converter e Quantizar Modelos para reCamera Pro com RKNN-Toolkit2

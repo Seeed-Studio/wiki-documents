@@ -10,7 +10,7 @@ slug: /recamera_pro_api_introduction
 sku: 10003420
 sidebar_position: 1
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -45,7 +45,7 @@ http://<DEVICE_IP>/cgi-bin/entry.cgi/<api_category>/<resource>/<sub_resource>
 http://192.168.42.1/cgi-bin/entry.cgi/system/device-info
 ```
 
-某些端点不经过 CGI 基础路径，而是直接访问，例如串口、文件和存储中继 API：
+部分端点不经过 CGI 基础路径，而是直接访问，例如串口、文件和存储中继 API：
 
 ```text
 http://<DEVICE_IP>/api/v1/device/serial-port
@@ -60,7 +60,7 @@ http://<DEVICE_IP>/storage/relay/<relay_uuid>
 | 快速入门 | 从零开始登录并调用您的第一个 API |
 | 身份验证 | 登录流程、令牌使用和密码修改 |
 | 通用约定 | 响应格式、字段命名、错误代码 |
-| API 参考 | 按功能分类的详细端点说明 |
+| API 参考 | 按功能组织的端点详细说明 |
 | 错误代码 | 错误代码参考 |
 | 常见问题 | 常见问题解答 |
 
@@ -96,11 +96,11 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-将日志压缩包、问题描述（您的操作 / 实际发生的情况 / 您期望的结果）以及硬件型号和固件版本发送至 **techsupport@seeed.io**。有关收集日志的更多方法，请参阅[收集日志以获取支持](/cn/recamera_pro_collect_logs/)。
+将日志压缩包、问题描述（您的操作 / 实际发生的情况 / 您期望的结果）以及硬件型号和固件版本发送至 **techsupport@seeed.io**。有关收集日志的更多方法，请参阅[收集日志以获取支持](/cn/recamera_pro_qa/#收集日志以获取支持)。
 
 ## 技术支持与产品讨论
 
-感谢您选择我们的产品！我们致力于为您提供各种支持，确保您顺畅地使用我们的产品。我们提供多种沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们致力于为您提供各种支持，确保您尽可能顺畅地使用我们的产品。我们提供多种沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

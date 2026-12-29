@@ -1,0 +1,5 @@
+position: 1
+label: '视频采集与流传输'
+collapsible: true
+collapsed: true
+className: recamera_pro_capture_stream

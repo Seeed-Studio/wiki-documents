@@ -10,7 +10,7 @@ slug: /recamera_pro_api_device-and-system
 sku: 10003420
 sidebar_position: 5
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -392,7 +392,7 @@ Content-Type: application/json
 
 ### 网络固件更新
 
-步骤 1 — 请求检查或下载网络固件：
+步骤 1 — 请求通过网络检查或下载固件：
 
 ```text
 POST /system/firmware-upgrade?upload-type=network
@@ -452,7 +452,7 @@ Content-Type: application/json
 }
 ```
 
-如果已有下载正在进行，设备将返回错误代码 `10003`。
+如果已有下载任务正在进行，设备将返回错误代码 `10003`。
 
 ### 下载进度
 
@@ -473,7 +473,7 @@ GET /system/firmware-download-progress
 
 | 字段 | 说明 |
 |---|---|
-| `iCurrent` | 已下载的字节数 |
+| `iCurrent` | 当前已下载的字节数 |
 | `iPercent` | 下载进度百分比 |
 | `sStatus` | `downloading` 或 `idle` |
 | `iTotal` | 待下载的总字节数 |
@@ -515,7 +515,7 @@ GET /system/update-status
 
 ### 本地固件上传（支持断点续传）
 
-本地上传使用 `upload-type=resumable` 和三步分块上传流程。
+本地上传使用 `upload-type=resumable`，并采用三步分块上传流程。
 
 步骤 1 — 创建上传会话：
 
@@ -525,9 +525,9 @@ Content-Type: text/plain
 Content-Length: 0
 ```
 
-响应包含 `File-Id` 响应头，例如 `File-Id: 123`。
+响应中包含 `File-Id` 请求头，例如 `File-Id: 123`。
 
-步骤 2 — 分块上传固件内容（不断推进上传范围，直至整个文件发送完毕）：
+步骤 2 — 分块上传固件内容（依次推进上传范围，直至整个文件发送完毕）：
 
 ```text
 POST /system/firmware-upgrade?id=123
@@ -581,7 +581,7 @@ GET /config/export
 | 字段 | 说明 |
 |---|---|
 | `size` | 配置文件大小 |
-| `url` | 下载路径；在前面加上设备 IP 即可得到完整 URL |
+| `url` | 下载路径；在前面添加设备 IP 可构成完整 URL |
 
 下载 URL：
 
@@ -656,33 +656,33 @@ POST /system/factory-reset
 }
 ```
 
-恢复出厂设置会清除所有设备配置。继续操作前请确保已备份。
+恢复出厂设置会清除所有设备配置。继续之前请确保已备份。
 
 ## 常见问题
 
 ### 固件更新返回代码 10003，该怎么办？
 
-已有固件下载正在进行。请通过 `GET /system/firmware-download-progress` 检查进度；等待下载完成，或通过 `POST /system/firmware-download-cancel` 取消下载后再开始新的更新。
+固件下载已在进行中。请检查 `GET /system/firmware-download-progress`；等待下载完成，或使用 `POST /system/firmware-download-cancel` 取消下载后再开始新的更新。
 
 ### 如何验证固件更新是否成功？
 
-设备重启后，调用 `GET /system/update-status` 并检查 `sStatus` 和 `sCurrentVersion`。也可以比较 `GET /system/device-info` 返回的 `sFirmwareVersion`。
+设备重启后，调用 `GET /system/update-status` 并检查 `sStatus` 和 `sCurrentVersion`。您也可以比较 `GET /system/device-info` 返回的 `sFirmwareVersion`。
 
 ### 为什么在 /cgi-bin/entry.cgi 下访问 /api/v1/device/serial-port 会返回 404？
 
-串口端点使用直接路径，不得添加 `/cgi-bin/entry.cgi` 前缀。请携带令牌 Cookie 调用 `http://<DEVICE_IP>/api/v1/device/serial-port`。
+串口端点使用直接路径，不得添加 `/cgi-bin/entry.cgi` 前缀。请携带 Token Cookie 调用 `http://<DEVICE_IP>/api/v1/device/serial-port`。
 
 ### 如何导出日志以获取支持
 
 如果系统操作意外失败，请收集设备日志并发送给技术支持：
 
-1. 确保已启用 SSH（通过 `POST /system/ssh` 发送 `{"bRunning": true}`，或通过网页界面启用），然后在设备上打包日志：
+1. 确保已启用 SSH（使用 `POST /system/ssh` 并传入 `{"bRunning": true}`，或通过 Web 界面启用），然后在设备上打包日志：
 
 ```bash
 ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
 ```
 
-2. 将归档文件拉取到计算机：
+2. 将压缩包下载到您的计算机：
 
 ```bash
 scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
@@ -694,11 +694,11 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-请将日志归档文件、问题描述（您的操作 / 实际发生的情况 / 预期结果）以及硬件型号和固件版本发送至 **techsupport@seeed.io**。有关收集日志的更多方法，请参阅[收集日志以获取支持](/cn/recamera_pro_collect_logs/)。
+请将日志压缩包、问题描述（您执行了什么操作 / 发生了什么 / 您期望的结果）以及硬件型号和固件版本发送至 **techsupport@seeed.io**。有关收集日志的更多方法，请参阅[收集日志以获取支持](/cn/recamera_pro_qa/#收集日志以获取支持)。
 
 ## 技术支持与产品讨论
 
-感谢您选择我们的产品！我们致力于为您提供各种支持，确保您尽可能顺畅地使用我们的产品。我们提供多种沟通渠道，以满足不同的偏好和需求。
+感谢您选择我们的产品！我们将为您提供各种支持，确保您尽可能顺畅地使用我们的产品。我们提供多种沟通渠道，以满足不同的偏好和需求。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

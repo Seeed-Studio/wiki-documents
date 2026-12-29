@@ -10,7 +10,7 @@ slug: /recamera_pro_api_common_conventions
 sku: 10003420
 sidebar_position: 3
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -47,7 +47,7 @@ Los puntos de acceso de operación (POST, PUT, DELETE) devuelven un objeto que c
 
 ### Puntos de acceso atendidos por Nginx
 
-Los puntos de acceso de retransmisión de archivos y almacenamiento (`/api/v1/file`, `/storage/relay/...`) son atendidos internamente por Nginx. **No** siguen la convención `code`/`message` ni las reglas de nomenclatura de campos según su tipo. Para estos puntos de acceso, comprueba el código de estado HTTP; las respuestas de error tienen un cuerpo vacío y los detalles se encuentran en el encabezado de respuesta `X-Error`.
+Los puntos de acceso de archivos y retransmisión de almacenamiento (`/api/v1/file`, `/storage/relay/...`) son atendidos internamente por Nginx. **No** siguen la convención `code`/`message` ni las reglas de nomenclatura de campos según su tipo. Para estos puntos de acceso, comprueba el código de estado HTTP; las respuestas de error tienen un cuerpo vacío y los detalles se encuentran en el encabezado de respuesta `X-Error`.
 
 ### Respuesta de error
 
@@ -62,12 +62,12 @@ Cuando una solicitud falla, el dispositivo devuelve:
 
 ## Nomenclatura de campos
 
-Los nombres de los campos JSON usan camelCase. La primera letra indica el tipo de datos:
+Los nombres de los campos JSON usan el formato de mayúsculas y minúsculas camelCase. La primera letra indica el tipo de dato:
 
 | Prefijo | Tipo | Ejemplo |
 |---|---|---|
 | `i` | Entero | `iCpuUsage` |
-| `f` | Número de coma flotante | `fTemperature` |
+| `f` | Coma flotante | `fTemperature` |
 | `s` | Cadena | `sSerialNumber` |
 | `b` | Booleano | `bRunning` |
 | `l` | Lista | `lDetection` |
@@ -129,13 +129,13 @@ Consulta [Códigos de error](https://wiki.seeedstudio.com/es/recamera_pro_api_er
 
 ## Preguntas y respuestas
 
-### ¿Por qué un punto de acceso de archivos no devuelve un campo code?
+### ¿Por qué un punto de acceso de archivos no devuelve un campo de código?
 
-Los puntos de acceso de retransmisión de archivos y almacenamiento son atendidos por Nginx y usan códigos de estado HTTP en lugar de la convención `code`/`message`. Comprueba el estado HTTP y el encabezado de respuesta `X-Error` para obtener detalles del error.
+Los puntos de acceso de archivos y retransmisión de almacenamiento son atendidos por Nginx y usan códigos de estado HTTP en lugar de la convención `code`/`message`. Comprueba el estado HTTP y el encabezado de respuesta `X-Error` para obtener detalles del error.
 
 ### ¿Qué significa la primera letra del nombre de un campo?
 
-Indica el tipo de valor: `i` entero, `f` número de coma flotante, `s` cadena, `b` booleano, `l` lista, `d` objeto (diccionario). Los nombres de los campos usan camelCase, por ejemplo, `iCpuUsage`, `sSerialNumber`, `dIpv4`.
+Indica el tipo de valor: `i` entero, `f` coma flotante, `s` cadena, `b` booleano, `l` lista, `d` objeto (diccionario). Los nombres de los campos usan el formato camelCase, por ejemplo, `iCpuUsage`, `sSerialNumber`, `dIpv4`.
 
 ### Cómo exportar registros para soporte técnico
 
@@ -159,11 +159,11 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-Envía el archivo comprimido de registros, una descripción del problema (qué hiciste / qué ocurrió / qué esperabas), el modelo de hardware y la versión del firmware a **techsupport@seeed.io**. Consulta [Recopilar registros para soporte técnico](/es/recamera_pro_collect_logs/) para conocer otras formas de recopilar registros.
+Envía el archivo comprimido de registros, una descripción del problema (qué hiciste / qué ocurrió / qué esperabas), el modelo de hardware y la versión del firmware a **techsupport@seeed.io**. Consulta [Recopilar registros para soporte técnico](/es/recamera_pro_qa/#recopilar-registros-para-soporte-técnico) para conocer más formas de recopilar registros.
 
 ## Soporte técnico y debate sobre productos
 
-¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diversas formas de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para satisfacer diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diversas formas de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos múltiples canales de comunicación para satisfacer diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
