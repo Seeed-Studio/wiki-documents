@@ -19,6 +19,7 @@ import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons
 import '/src/css/rebot-wiki-style.css';
 import '/src/css/soarm101-pinocchio-style.css';
 import CodeBlock from '@theme/CodeBlock';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
@@ -508,6 +509,17 @@ exit()   #  退出python`}
 </TabItem>
 
 </Tabs>
+
+如果重新打开终端或退出了虚拟环境，请先重新激活 LeRobot。按本节的 Conda 方式安装时，运行 `conda activate lerobot`。如果你在 LeRobot 源码目录用 uv 或 venv 创建了 `.venv`，改用下面的命令。目录不同的情况下，替换 `$HOME/lerobot` 为实际路径。
+
+<CodeBlock language="bash">
+{`cd "$HOME/lerobot" && source .venv/bin/activate`}
+</CodeBlock>
+
+激活后，确认终端提示符前出现 `(lerobot)`（或创建环境时设置的名称），再执行后续 LeRobot 命令。
+
+长命令下方提供了「直接粘贴到终端（单行）」版本。使用代码块右上角的复制按钮，避免选中文本时带入多余换行、行内注释或提示符。运行前按实际设备替换端口、相机和数据集参数。
+
 </section>
 
 ## 校准舵机并组装机械臂
@@ -636,6 +648,10 @@ sudo chmod 666 /dev/ttyACM1`}
     --robot.port=/dev/ttyACM0`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-setup-motors --robot.type=so101_follower --robot.port=/dev/ttyACM0`}
+</CodeBlock>
+
 您会看到以下输出。
 
 <CodeBlock language="bash">
@@ -674,6 +690,10 @@ sudo chmod 666 /dev/ttyACM1`}
 {`lerobot-setup-motors \\
     --teleop.type=so101_leader \\
     --teleop.port=/dev/ttyACM0`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-setup-motors --teleop.type=so101_leader --teleop.port=/dev/ttyACM0`}
 </CodeBlock>
 
 **组装教程**
@@ -797,9 +817,13 @@ Linux PC 和 Jetson 通常将先后插入的设备映射到 `ttyACM0` 和 `ttyAC
     --robot.id=my_awesome_follower_arm`}
 </CodeBlock>
 
-先将所有关节移至活动范围中间，按下回车后，再将各关节移动到其完整活动范围。
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-calibrate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm`}
+</CodeBlock>
 
-由于 LeRobot 仓库更新，主从臂校准时终端未收到 5 号舵机的信号属于正常现象，可继续操作。
+先将所有关节摆到行程中位，包括腕部旋转关节 `wrist_roll`（5 号舵机），然后按 Enter。校准主从臂时，让两条臂的腕部相对于各自前臂保持相同朝向。
+
+接下来，按终端提示依次将列出的五个关节移至各自行程的两端，再按 Enter。LeRobot 会自动设置 `wrist_roll` 的范围，这一步无需转动它。如果终端明确报告 5 号舵机通信失败，请停止校准，断电检查接线，并确认舵机 ID 后再继续。
 
 </div>
 </section>
@@ -820,6 +844,12 @@ Linux PC 和 Jetson 通常将先后插入的设备映射到 `ttyACM0` 和 `ttyAC
     --teleop.port=/dev/ttyACM1 \\
     --teleop.id=my_awesome_leader_arm`}
 </CodeBlock>
+
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-calibrate --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm`}
+</CodeBlock>
+
+使用同样的中位和行程步骤。摆好领导臂中位时，使其腕部相对于前臂的朝向与从动臂一致。
 
 如果无法连接串口，请确认端口映射并查看文末 FAQ 的串口权限说明。如需重新校准，请查看 FAQ 中的“如何重新校准机械臂？”。
 
@@ -900,6 +930,10 @@ Linux PC 和 Jetson 通常将先后插入的设备映射到 `ttyACM0` 和 `ttyAC
     --teleop.id=my_awesome_leader_arm`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm`}
+</CodeBlock>
+
 遥控操作命令将自动执行以下步骤：
 
 1. 识别任何缺失的校准文件并启动校准程序。
@@ -915,6 +949,35 @@ Linux PC 和 Jetson 通常将先后插入的设备映射到 `ttyACM0` 和 `ttyAC
     <h2>添加摄像头</h2>
     <p>接入 OpenCV、RealSense 或 Orbbec 相机，为数据采集准备视觉输入。</p>
   </div>
+
+<details className="rebot-demo-details" id="camera-settings">
+<summary>相机参数说明</summary>
+
+在 Ubuntu 上配置 OpenCV 相机时，像素格式（<code>fourcc</code>）、宽度（<code>width</code>）、高度（<code>height</code>）和帧率（<code>fps</code>）要选用相机支持的同一组档位。先列出相机及设备节点，再查询对应采集节点的档位。将示例中的 <code>/dev/video6</code> 替换为实际节点。
+
+<CodeBlock language="bash">
+{`v4l2-ctl --list-devices`}
+</CodeBlock>
+
+<CodeBlock language="bash">
+{`v4l2-ctl -d /dev/video6 --list-formats-ext`}
+</CodeBlock>
+
+如果终端提示 <code>v4l2-ctl: command not found</code>，安装 Ubuntu 的 <code>v4l-utils</code> 软件包。
+
+<CodeBlock language="bash">
+{`sudo apt install v4l-utils`}
+</CodeBlock>
+
+<div className="image-frame">
+  <a href={useBaseUrl('/img/robotics/lerobot/so101-v4l2-camera-modes.png')} target="_blank" rel="noopener noreferrer">
+    <img src={useBaseUrl('/img/robotics/lerobot/so101-v4l2-camera-modes.png')} alt="Ubuntu 终端列出相机设备节点和 /dev/video6 支持的 MJPG、YUYV 分辨率及帧率" loading="lazy" decoding="async" width={4096} height={2560} style={{ maxWidth: '100%', height: 'auto' }} />
+  </a>
+</div>
+
+截图中的同一台相机在 640×480 下，MJPG 支持约 120 fps，YUYV 支持 30 fps。点击截图可查看原图。遇到帧率不匹配、多个设备节点或录制断连时，参见 [FAQ 中的相机排错](#camera-faq)。
+
+</details>
 
 <details className="rebot-demo-details">
 
@@ -1058,6 +1121,10 @@ cd "$HOME/lerobot-depth" && git pull --ff-only`}
   --teleop.port=/dev/ttyACM1 \\
   --teleop.id=my_awesome_leader_arm \\
   --display_data=true`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --robot.cameras='{ d435i_color: { type: realsense_d435i_color, serial_number_or_name: "419522072950", width: 640, height: 480, fps: 30, color_mode: rgb, color_stream_format: rgb8, rotation: 0, warmup_s: 1 }, d435i_depth: { type: realsense_d435i_depth, serial_number_or_name: "419522072950", width: 640, height: 480, fps: 30, max_depth_m: 2.0, depth_alpha: 0.2, rotation: 0, warmup_s: 5 }, d405_color: { type: realsense_d405_color, serial_number_or_name: "409122273421", width: 640, height: 480, fps: 30, color_mode: rgb, color_stream_format: rgb8, rotation: 0, warmup_s: 1 }, d405_depth: { type: realsense_d405_depth, serial_number_or_name: "409122273421", width: 640, height: 480, fps: 30, depth_alpha: 0.03, rotation: 0, warmup_s: 5 } }' --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm --display_data=true`}
 </CodeBlock>
 
 **6. 参数建议**
@@ -1208,6 +1275,10 @@ Orbbec 相机相关异常说明已统一整理到文末 FAQ。
   --display_data=true`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --robot.cameras='{ orbbec_color: { type: orbbec_color, serial_number_or_name: "CP9JA530003A", width: 640, height: 480, fps: 30, color_mode: rgb, rotation: 0, warmup_s: 1 }, orbbec_depth: { type: orbbec_depth, serial_number_or_name: "CP9JA530003A", width: 640, height: 400, fps: 30, depth_alpha: 0.2, rotation: 0, warmup_s: 5 } }' --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm --display_data=true`}
+</CodeBlock>
+
 单 Orbbec 测试 + 普通相机测试：
 
 <CodeBlock language="bash">
@@ -1248,6 +1319,10 @@ Orbbec 相机相关异常说明已统一整理到文末 FAQ。
   --teleop.port=/dev/ttyACM1 \\
   --teleop.id=my_awesome_leader_arm \\
   --display_data=true`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --robot.cameras='{ orbbec_color: { type: orbbec_color, serial_number_or_name: "CP9JA530003A", width: 640, height: 480, fps: 30, color_mode: rgb, rotation: 0, warmup_s: 1 }, orbbec_depth: { type: orbbec_depth, serial_number_or_name: "CP9JA530003A", width: 640, height: 400, fps: 30, depth_alpha: 0.2, rotation: 0, warmup_s: 5 }, side: { type: opencv, index_or_path: 8, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm --display_data=true`}
 </CodeBlock>
 
 :::tip
@@ -1311,6 +1386,10 @@ Camera #0:
     --display_data=true`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm --display_data=true`}
+</CodeBlock>
+
 :::tip
 `fourcc: "MJPG"`格式图像是经过压缩后的图像，你可以尝试更高分辨率，当然你可以尝试`YUYV`格式图像，但是这会导致图像的分辨率和FPS降低导致机械臂运行卡顿。目前`MJPG`格式下可支持`3`个摄像头`1920*1080`分辨率并且保持`30FPS`, 但是依然不推荐2 个摄像头通过同一个USB Hub接入电脑。同时，如果摄像头接在 USB 2.0 的接口，也可能会出现无法读取的问题，建议优先使用 USB 3.0 接口并尽量直连设备。
 :::
@@ -1329,6 +1408,10 @@ Camera #0:
     --teleop.port=/dev/ttyACM1 \\
     --teleop.id=my_awesome_leader_arm \\
     --display_data=true`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm --display_data=true`}
 </CodeBlock>
 
 :::tip
@@ -1421,6 +1504,10 @@ lerobot-record \\
     --dataset.episode_time_s=30 \\
     --dataset.reset_time_s=30`}
 </CodeBlock>
+
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`conda activate lerobot && lerobot-record --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm --display_data=true --dataset.no_stamp=true --dataset.repo_id=seeedstudio123/test --dataset.num_episodes=5 --dataset.single_task="Grab the black cube" --dataset.push_to_hub=false --dataset.episode_time_s=30 --dataset.reset_time_s=30`}
+</CodeBlock>
   </details>
 
 <details className="rebot-demo-details">
@@ -1458,11 +1545,17 @@ lerobot-record \\
     --dataset.reset_time_s=30`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`conda activate lerobot && lerobot-record --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm --display_data=true --dataset.no_stamp=true --dataset.repo_id=\${HF_USER}/record-test --dataset.num_episodes=5 --dataset.single_task="Grab the black cube" --dataset.push_to_hub=true --dataset.episode_time_s=30 --dataset.reset_time_s=30`}
+</CodeBlock>
+
 运行过程中会看到类似如下日志：
 <CodeBlock language="text">
 {`INFO 2024-08-10 15:02:58 ol_robot.py:219 dt:33.34 (30.0hz) dtRlead: 5.06 (197.5hz) dtWfoll: 0.25 (3963.7hz) dtRfoll: 6.22 (160.7hz) dtRlaptop: 32.57 (30.7hz) dtRphone: 33.84 (29.5hz)`}
 </CodeBlock>
   </details>
+
+如果上次录制失败后提示数据集目录已存在，请参见 [录制失败后从头录制](#record-file-exists)。
 
 <h3>记录功能说明</h3>
 
@@ -1586,8 +1679,12 @@ lerobot-record \\
   --robot.port=/dev/ttyACM0 \\
   --robot.id=my_awesome_follower_arm \\
   --dataset.repo_id=seeedstudio123/test \\
-  --dataset.root=~/.cache/huggingface/lerobot/seeedstudio123/test \\
+  --dataset.root="$HOME/.cache/huggingface/lerobot/seeedstudio123/test" \\
   --dataset.episode=0`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-replay --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --dataset.repo_id=seeedstudio123/test --dataset.root="$HOME/.cache/huggingface/lerobot/seeedstudio123/test" --dataset.episode=0`}
 </CodeBlock>
 
 此时，机器人应该做出与你遥操记录时一样的动作。
@@ -1640,6 +1737,10 @@ lerobot-record \\
   --steps=300000`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-train --dataset.repo_id=\${HF_USER}/record-test --policy.type=act --policy.repo_id=\${HF_USER}/act_so101_test --output_dir=outputs/train/act_so101_test --job_name=act_so101_test --policy.device=cuda --trackio.enable=false --steps=300000`}
+</CodeBlock>
+
 **如果您想在本地数据集上进行训练，请确保 `repo_id` 与数据收集时使用的名称匹配，并添加 `--policy.push_to_hub=false`。**
 
 <CodeBlock language="bash">
@@ -1652,6 +1753,10 @@ lerobot-record \\
   --trackio.enable=false \\
   --policy.push_to_hub=false \\
   --steps=300000`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-train --dataset.repo_id=seeedstudio123/test --policy.type=act --output_dir=outputs/train/act_so101_test --job_name=act_so101_test --policy.device=cuda --trackio.enable=false --policy.push_to_hub=false --steps=300000`}
 </CodeBlock>
 
 :::tip
@@ -1668,6 +1773,10 @@ lerobot-record \\
   --trackio.enable=false \\
   --policy.push_to_hub=false \\
   --steps=300000`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-train --dataset.repo_id=seeedstudio123/test --dataset.video_backend=pyav --policy.type=act --output_dir=outputs/train/act_so101_test --policy.device=cuda --trackio.enable=false --policy.push_to_hub=false --steps=300000`}
 </CodeBlock>
 
 :::
@@ -1703,6 +1812,10 @@ lerobot-record \\
   --dataset.repo_id=\${HF_USER}/rollout_so101 \\
   --dataset.num_episodes=10 \\
   --dataset.episode_time_s=60`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-rollout --strategy.type=episodic --policy.path=\${HF_USER}/act_so101_test --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --display_data=true --dataset.single_task="Grab the black cube" --dataset.repo_id=\${HF_USER}/rollout_so101 --dataset.num_episodes=10 --dataset.episode_time_s=60`}
 </CodeBlock>
 
 1. `--policy.path` 参数，指示您的策略训练结果权重文件的路径（例如 `outputs/train/act_so101_test/checkpoints/last/pretrained_model`）。如果您将模型训练结果权重文件上传到 Hub，也可以使用模型仓库（例如 `\${HF_USER}/act_so100_test`）。
@@ -1758,6 +1871,10 @@ SmolVLA 是“底座模型”，要在你的桌面、你的相机、你的夹爪
   --trackio.enable=true`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-train --policy.path=lerobot/smolvla_base --dataset.repo_id=\${HF_USER}/record-test --policy.repo_id=\${HF_USER}/so101_smolvla --rename_map='{"observation.images.front": "observation.images.camera1", "observation.images.side": "observation.images.camera2"}' --batch_size=64 --steps=20000 --output_dir=outputs/train/my_smolvla --job_name=my_smolvla_training --policy.device=cuda --trackio.enable=true`}
+</CodeBlock>
+
 提示：
 
 - 显存不够就先把 `--batch_size` 调小；能跑通后再慢慢加大。
@@ -1781,6 +1898,10 @@ SmolVLA 是“底座模型”，要在你的桌面、你的相机、你的夹爪
   --dataset.episode_time_s=50 \\
   --dataset.num_episodes=10 \\
   --policy.path=\${HF_USER}/so101_smolvla`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-rollout --strategy.type=episodic --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --rename_map='{"observation.images.front": "observation.images.camera1", "observation.images.side": "observation.images.camera2"}' --dataset.single_task="Grab the black cube" --dataset.no_stamp=true --dataset.repo_id=\${HF_USER}/rollout_so101_smolvla --dataset.episode_time_s=50 --dataset.num_episodes=10 --policy.path=\${HF_USER}/so101_smolvla`}
 </CodeBlock>
 
 参数怎么填：
@@ -1848,6 +1969,10 @@ python -m pip install "lerobot[feetech,core_scripts,training,pi] @ git+https://g
     --batch_size=32`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-train --dataset.repo_id=your_dataset --policy.type=pi0 --output_dir=./outputs/pi0_training --job_name=pi0_training --policy.pretrained_path=lerobot/pi0_base --policy.repo_id=your_repo_id --policy.compile_model=true --policy.gradient_checkpointing=true --policy.dtype=bfloat16 --policy.freeze_vision_encoder=false --policy.train_expert_only=false --steps=3000 --policy.device=cuda --batch_size=32`}
+</CodeBlock>
+
 常用参数（只挑 Pi0 特有/最常调的）：
 
 - `--policy.pretrained_path=lerobot/pi0_base`：基础模型。官方也提供 `lerobot/pi0_libero`（更偏 Libero 数据集的版本），你可以按任务尝试切换。
@@ -1872,6 +1997,10 @@ python -m pip install "lerobot[feetech,core_scripts,training,pi] @ git+https://g
   --dataset.episode_time_s=50 \\
   --dataset.num_episodes=10 \\
   --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-rollout --strategy.type=episodic --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --robot.id=my_awesome_follower_arm --display_data=false --dataset.no_stamp=true --dataset.repo_id=\${HF_USER}/rollout_my_pi0_test --dataset.single_task="Put lego brick into the transparent box" --dataset.episode_time_s=50 --dataset.num_episodes=10 --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model`}
 </CodeBlock>
 
 </details>
@@ -1933,6 +2062,10 @@ python -m pip install "lerobot[feetech,core_scripts,training,pi] @ git+https://g
     --batch_size=32`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-train --dataset.repo_id=your_dataset --policy.type=pi05 --output_dir=./outputs/pi05_training --job_name=pi05_training --policy.repo_id=your_repo_id --policy.pretrained_path=lerobot/pi05_base --policy.compile_model=true --policy.gradient_checkpointing=true --trackio.enable=true --policy.dtype=bfloat16 --policy.freeze_vision_encoder=false --policy.train_expert_only=false --steps=3000 --policy.device=cuda --batch_size=32`}
+</CodeBlock>
+
 常用参数（Pi0.5 相关）：
 
 - `--policy.pretrained_path=lerobot/pi05_base`：基础模型。官方也提供 `lerobot/pi05_libero`（更偏 Libero 数据集的版本），你可以按任务尝试切换。
@@ -1957,6 +2090,10 @@ python -m pip install "lerobot[feetech,core_scripts,training,pi] @ git+https://g
   --dataset.episode_time_s=50 \\
   --dataset.num_episodes=10 \\
   --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-rollout --strategy.type=episodic --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --robot.id=my_awesome_follower_arm --display_data=false --dataset.no_stamp=true --dataset.repo_id=\${HF_USER}/rollout_my_pi05_test --dataset.single_task="Put lego brick into the transparent box" --dataset.episode_time_s=50 --dataset.num_episodes=10 --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model`}
 </CodeBlock>
 
 </details>
@@ -2091,6 +2228,10 @@ lerobot-record \\
   --dataset.reset_time_s=10`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`conda activate lerobot-groot-n15 && lerobot-record --robot.type=bi_so_follower --robot.left_arm_config.port=/dev/ttyACM1 --robot.right_arm_config.port=/dev/ttyACM0 --robot.id=bimanual_follower --robot.cameras='{ right: {"type": "opencv", "index_or_path": 0, "width": 640, "height": 480, "fps": 30}, left: {"type": "opencv", "index_or_path": 2, "width": 640, "height": 480, "fps": 30}, top: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30} }' --display_data=true --dataset.repo_id=\${HF_USER}/eval_groot_bimanual --dataset.num_episodes=10 --dataset.single_task="Grab and handover the red cube to the other arm" --policy.path=\${HF_USER}/groot-bimanual --dataset.episode_time_s=30 --dataset.reset_time_s=10`}
+</CodeBlock>
+
 License：该模型遵循 Apache 2.0 许可证（与原始 GR00T 仓库一致）。
 
 </details>
@@ -2138,6 +2279,10 @@ python -m pip install "lerobot[feetech,core_scripts,training,peft] @ git+https:/
   --optimizer.lr=1e-3 \\
   --peft.method_type=LORA \\
   --peft.r=64`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-train --policy.path=lerobot/smolvla_base --policy.repo_id=\${HF_USER}/my_libero_smolvla_peft --dataset.repo_id=HuggingFaceVLA/libero --env.type=libero --env.task=libero_spatial --output_dir=outputs/train/my_libero_smolvla_peft --job_name=my_libero_smolvla_peft --policy.device=cuda --steps=10000 --batch_size=32 --optimizer.lr=1e-3 --peft.method_type=LORA --peft.r=64`}
 </CodeBlock>
 
 **PEFT 关键参数说明**
@@ -2610,6 +2755,10 @@ macOS：
   --config_path=outputs/train/act_so101_test/checkpoints/last/pretrained_model/train_config.json \\
   --resume=true`}
 </CodeBlock>
+
+<CodeBlock language="bash" title="直接粘贴到终端（单行）">
+{`lerobot-train --config_path=outputs/train/act_so101_test/checkpoints/last/pretrained_model/train_config.json --resume=true`}
+</CodeBlock>
 </section>
 
 <section className="section-card" aria-labelledby="community-showcase">
@@ -2688,6 +2837,13 @@ macOS：
 </CodeBlock>
 
 请检查对应端口号的机械臂是否接通电源，并检查总线舵机数据线是否松动或脱落。通常哪个舵机灯不亮，就需要优先检查它前面的连接线。
+</details>
+
+<details className="rebot-demo-details" id="feetech-timeout-led">
+<summary>飞特舵机通信超时，如何看指示灯？</summary>
+
+先观察舵机红色指示灯。常亮通常表示舵机已上电，再检查总线连接和舵机 ID。闪烁时，对照该型号手册检查是否过载或供电电压异常。不亮时，优先检查供电和接线。灯态因型号而异，按舵机铭牌或手册核对额定电压，5 V、7.4 V 和 12 V 版本的电源不可混用。断电后再插拔舵机线。
+
 </details>
 
 <details className="rebot-demo-details">
@@ -2845,6 +3001,50 @@ macOS：
 </CodeBlock>
   </details>
 
+
+### 相机排错 {#camera-faq}
+
+<details className="rebot-demo-details" id="camera-fps">
+<summary>为什么配置 30 fps，却报实际帧率为 120.1 fps？</summary>
+
+如果出现 <code>RuntimeError: failed to set fps=30 (actual_fps=120.1)</code>，先检查当前格式和分辨率是否支持 30 fps。上方截图中的相机在 MJPG 640×480 下只提供约 120 fps。要保持 640×480，可改用该相机支持的 YUYV 30 fps；要保留 MJPG，可改成支持 30 fps 的 1024×768。
+
+低分辨率（如 640×480）且带宽足够时，可以先试未压缩的 YUYV。高分辨率（如 1280×720 或更高）或多台相机共享 USB 带宽时，可以先试压缩的 MJPG。实际档位以该相机的 <code>--list-formats-ext</code> 输出为准。
+
+</details>
+
+<details className="rebot-demo-details" id="camera-device">
+<summary>同一台相机为什么有多个 /dev/video 节点？</summary>
+
+一台相机可能创建多个设备节点，其中有的只提供元数据。用 <code>v4l2-ctl -d /dev/video6 --all</code> 查看 <code>Device Caps</code>，选择支持 <code>Video Capture</code> 或 <code>Video Capture Multiplanar</code> 的节点，再用 <code>--list-formats-ext</code> 核对图像档位。
+
+拔插后 <code>/dev/videoN</code> 的编号可能变化。相机接在固定 USB 端口时，可以运行下面的命令查找该采集节点的稳定路径，并将完整路径填到 <code>index_or_path</code>。换 USB 口后重新确认路径。
+
+<CodeBlock language="bash">
+{`ls -l /dev/v4l/by-path/`}
+</CodeBlock>
+
+</details>
+
+<details className="rebot-demo-details" id="camera-disconnect">
+<summary>录制中出现 errno=19，怎么排查相机掉线？</summary>
+
+出现 <code>VIDIOC_REQBUFS: errno=19 (No such device)</code> 时，运行下面的命令，对照内核日志中的 USB 断连时间和录制报错时间。
+
+<CodeBlock language="bash">
+{`journalctl -k | grep -i "USB disconnect"`}
+</CodeBlock>
+
+先检查线材和接头，再试主板直连的 USB 3.0 端口。多相机持续录制时避免使用无源 USB Hub。重新连接后，[再次确认采集节点](#camera-device)，再开始录制。
+
+</details>
+
+<details className="rebot-demo-details" id="camera-feature-keys">
+<summary>推理时相机报 KeyError，要检查什么？</summary>
+
+将 <code>--robot.cameras</code> 中的键名与模型 <code>config.json</code> 的输入特征对齐。例如，模型要求 <code>observation.images.top</code> 和 <code>observation.images.wrist</code>，配置的键就要分别写为 <code>top</code> 和 <code>wrist</code>。把顶视和腕部相机映射到各自的键，保持与训练时相同的视角。
+
+</details>
 
 ### 购买与选型
 
@@ -3016,7 +3216,7 @@ SO-ARM101 只有 5+1 自由度且无腕部俯仰，很多位姿在运动学上�
 <details className="rebot-demo-details">
 <summary>舵机校准中位怎么操作？校准后数值回绕到 0 怎么办？</summary>
 
-断电后手动把每个关节掰到**行程中位**（组装教程图示位置），再上电执行中位校准；数值在 4095→0 之间回绕属正常现象，重新做中位校准即可消除异常。新版 LeRobot 已取消腕部（wrist_roll）校准显示，只显示 5 个电机属正常。
+断电后手动把每个关节掰到**行程中位**（组装教程图示位置），再上电执行中位校准；数值在 4095→0 之间回绕属正常现象，重新做中位校准即可消除异常。按[校准步骤](#校准从动臂)设置腕部中位。记录行程时，终端只会列出另外五个关节。
 
 </details>
 
@@ -3097,6 +3297,24 @@ SO-ARM 使用舵机，不适合做真正的重力补偿/力矩控制（子豪兄
 
 
 ### 遥操作与数据采集
+
+<details className="rebot-demo-details" id="record-file-exists">
+<summary>录制失败后提示 FileExistsError，如何重新录制？</summary>
+
+如果 <code>lerobot-record</code> 中断后留下本地数据集目录，使用同一目录重新开始可能触发 <code>FileExistsError</code>。目录里可能只有 <code>meta/info.json</code> 等初始化文件。先停止录制，再根据报错路径核对目录。指定过 <code>--dataset.root</code> 时，以实际保存路径为准。
+
+若要从头录制，确认没有需要保留的 episode，或先备份，再删除该数据集的整个本地目录后重跑。以下是默认缓存下 <code>green_cube</code> 的示例，先替换 <code>your-user</code>，再核对 <code>ls</code> 的输出。<code>rm -rf</code> 会永久删除该目录；有有效录制时可以改用新目录。
+
+<CodeBlock language="bash">
+{`dataset_dir="$HOME/.cache/huggingface/lerobot/your-user/green_cube"
+ls -ld -- "$dataset_dir"`}
+</CodeBlock>
+
+<CodeBlock language="bash">
+{`rm -rf -- "$dataset_dir"`}
+</CodeBlock>
+
+</details>
 
 <details className="rebot-demo-details">
 <summary>一个 episode 怎么录？按键怎么操作？</summary>

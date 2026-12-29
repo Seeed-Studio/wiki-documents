@@ -27,6 +27,7 @@ import '/src/css/rebot-wiki-style.css';
 import So101CommunityShowcase from '@site/src/components/robotics/So101CommunityShowcase';
 import '/src/css/soarm101-pinocchio-style.css';
 import CodeBlock from '@theme/CodeBlock';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import GitHubStarButton from '@site/src/components/robotics/GitHubStarButton';
@@ -509,6 +510,17 @@ The download command is as follows:
 
 </Tabs>
 
+
+If you reopen the terminal or leave the virtual environment, activate LeRobot again. For the Conda setup above, run `conda activate lerobot`. If you created a `.venv` with uv or venv in your LeRobot checkout, use the command below. Replace `$HOME/lerobot` with the actual checkout path if needed.
+
+<CodeBlock language="bash">
+{`cd "$HOME/lerobot" && source .venv/bin/activate`}
+</CodeBlock>
+
+Before running other LeRobot commands, check that the prompt starts with `(lerobot)` or the name you set when creating the environment.
+
+To paste a long command directly into a terminal, copy the single-line version under the example using its copy button. This avoids pulling in extra line breaks, inline comments, or shell prompts. Replace the port, camera, and dataset values for your setup before running a command.
+
 </section>
 
 ## Configure Motors and Assemble the Arm
@@ -632,7 +644,11 @@ Connect the usb cable from your computer and the power supply to the follower ar
 <CodeBlock language="bash">
 {`lerobot-setup-motors \\
     --robot.type=so101_follower \\
-    --robot.port=/dev/ttyACM0  # <- paste here the port found at previous step`}
+    --robot.port=/dev/ttyACM0`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-setup-motors --robot.type=so101_follower --robot.port=/dev/ttyACM0`}
 </CodeBlock>
 
 You should see the following instruction.
@@ -674,7 +690,11 @@ Do the same steps for the leader arm.
 <CodeBlock language="bash">
 {`lerobot-setup-motors \\
     --teleop.type=so101_leader \\
-    --teleop.port=/dev/ttyACM0  # <- paste here the port found at previous step`}
+    --teleop.port=/dev/ttyACM0`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-setup-motors --teleop.type=so101_leader --teleop.port=/dev/ttyACM0`}
 </CodeBlock>
 
 **Assembly**
@@ -784,13 +804,17 @@ Run the following command to calibrate the follower arm:
 <CodeBlock language="bash">
 {`lerobot-calibrate \\
     --robot.type=so101_follower \\
-    --robot.port=/dev/ttyACM0 # <- The port of your robot
-    --robot.id=my_awesome_follower_arm  # <- Give the robot a unique name`}
+    --robot.port=/dev/ttyACM0 \\
+    --robot.id=my_awesome_follower_arm`}
 </CodeBlock>
 
-Move all joints to the middle of their ranges. After pressing Enter, move each joint through its full range of motion.
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-calibrate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm`}
+</CodeBlock>
 
-Due to a LeRobot repository update, the terminal may not receive a signal from servo 5 during leader and follower calibration; this is described as normal in this guide.
+Move all joints to the middle of their ranges, including `wrist_roll` (servo 5), then press Enter. When setting the midpoint on each arm, orient both wrists the same way relative to their own forearms.
+
+Move each of the five joints listed in the terminal to both ends of its travel, then press Enter. LeRobot sets the `wrist_roll` range automatically, so leave it still during this step. If the terminal explicitly reports a communication failure for servo 5, stop calibration, power off to check the wiring, and verify the servo ID before continuing.
 
 </div>
 </section>
@@ -808,9 +832,15 @@ Repeat the same procedure for the leader arm using the following command:
 <CodeBlock language="bash">
 {`lerobot-calibrate \\
     --teleop.type=so101_leader \\
-    --teleop.port=/dev/ttyACM1 # <- The port of your robot
-    --teleop.id=my_awesome_leader_arm  # <- Give the robot a unique name`}
+    --teleop.port=/dev/ttyACM1 \\
+    --teleop.id=my_awesome_leader_arm`}
 </CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-calibrate --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm`}
+</CodeBlock>
+
+Use the same midpoint and range procedure. When setting the leader arm midpoint, match its wrist orientation relative to the forearm to the follower arm.
 
 If a serial connection fails, check the port mapping and permissions. See the FAQ for troubleshooting.
 
@@ -946,6 +976,10 @@ Note that the id associated with a robot is used to store the calibration file. 
     --teleop.id=my_awesome_leader_arm`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm`}
+</CodeBlock>
+
 The teleoperate command will automatically:
 
 1. Identify any missing calibrations and initiate the calibration procedure.
@@ -966,6 +1000,35 @@ The teleoperate command will automatically:
     <h2>Add Cameras</h2>
     <p>Add OpenCV, RealSense, or Orbbec cameras and verify image streams before recording datasets.</p>
   </div>
+
+<details className="rebot-demo-details" id="camera-settings">
+<summary>Camera settings</summary>
+
+On Ubuntu, choose a combination of pixel format (<code>fourcc</code>), <code>width</code>, <code>height</code>, and <code>fps</code> that the OpenCV camera supports together. List the cameras and device nodes first, then query the modes of the capture node. Replace <code>/dev/video6</code> with your actual node.
+
+<CodeBlock language="bash">
+{`v4l2-ctl --list-devices`}
+</CodeBlock>
+
+<CodeBlock language="bash">
+{`v4l2-ctl -d /dev/video6 --list-formats-ext`}
+</CodeBlock>
+
+If the terminal reports <code>v4l2-ctl: command not found</code>, install the Ubuntu <code>v4l-utils</code> package.
+
+<CodeBlock language="bash">
+{`sudo apt install v4l-utils`}
+</CodeBlock>
+
+<div className="image-frame">
+  <a href={useBaseUrl('/img/robotics/lerobot/so101-v4l2-camera-modes.png')} target="_blank" rel="noopener noreferrer">
+    <img src={useBaseUrl('/img/robotics/lerobot/so101-v4l2-camera-modes.png')} alt="Ubuntu terminal displaying camera device nodes and the MJPG and YUYV modes for /dev/video6" loading="lazy" decoding="async" width={4096} height={2560} style={{ maxWidth: '100%', height: 'auto' }} />
+  </a>
+</div>
+
+At 640×480, the camera in the screenshot supports about 120 fps with MJPG and 30 fps with YUYV. Select the screenshot to view it at full size. See [Camera troubleshooting](#camera-faq) for frame-rate mismatches, multiple device nodes, or disconnects during recording.
+
+</details>
 
 <details className="rebot-demo-details">
 <summary> If using RealSense D435i/D405 </summary>
@@ -1104,6 +1167,10 @@ Dual RealSense test:
   --teleop.port=/dev/ttyACM1 \\
   --teleop.id=my_awesome_leader_arm \\
   --display_data=true`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --robot.cameras='{ d435i_color: { type: realsense_d435i_color, serial_number_or_name: "419522072950", width: 640, height: 480, fps: 30, color_mode: rgb, color_stream_format: rgb8, rotation: 0, warmup_s: 1 }, d435i_depth: { type: realsense_d435i_depth, serial_number_or_name: "419522072950", width: 640, height: 480, fps: 30, max_depth_m: 2.0, depth_alpha: 0.2, rotation: 0, warmup_s: 5 }, d405_color: { type: realsense_d405_color, serial_number_or_name: "409122273421", width: 640, height: 480, fps: 30, color_mode: rgb, color_stream_format: rgb8, rotation: 0, warmup_s: 1 }, d405_depth: { type: realsense_d405_depth, serial_number_or_name: "409122273421", width: 640, height: 480, fps: 30, depth_alpha: 0.03, rotation: 0, warmup_s: 5 } }' --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm --display_data=true`}
 </CodeBlock>
 
 **6. Parameter Notes**
@@ -1255,10 +1322,14 @@ Single Orbbec test:
   --display_data=true`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --robot.cameras='{ orbbec_color: { type: orbbec_color, serial_number_or_name: "CP9JA530003A", width: 640, height: 480, fps: 30, color_mode: rgb, rotation: 0, warmup_s: 1 }, orbbec_depth: { type: orbbec_depth, serial_number_or_name: "CP9JA530003A", width: 640, height: 400, fps: 30, depth_alpha: 0.2, rotation: 0, warmup_s: 5 } }' --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm --display_data=true`}
+</CodeBlock>
+
 Single Orbbec Camera Test + Standard Camera Test:
 
 <CodeBlock language="bash">
-{`  lerobot-teleoperate \\
+{`lerobot-teleoperate \\
     --robot.type=so101_follower \\
     --robot.port=/dev/ttyACM0 \\
     --robot.id=my_awesome_follower_arm \\
@@ -1295,6 +1366,10 @@ Single Orbbec Camera Test + Standard Camera Test:
     --teleop.port=/dev/ttyACM1 \\
     --teleop.id=my_awesome_leader_arm \\
     --display_data=true`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --robot.cameras='{ orbbec_color: { type: orbbec_color, serial_number_or_name: "CP9JA530003A", width: 640, height: 480, fps: 30, color_mode: rgb, rotation: 0, warmup_s: 1 }, orbbec_depth: { type: orbbec_depth, serial_number_or_name: "CP9JA530003A", width: 640, height: 400, fps: 30, depth_alpha: 0.2, rotation: 0, warmup_s: 5 }, side: { type: opencv, index_or_path: 8, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm --display_data=true`}
 </CodeBlock>
 
 :::tip
@@ -1361,11 +1436,15 @@ Then you will be able to display the cameras on your computer while you are tele
     --robot.type=so101_follower \\
     --robot.port=/dev/ttyACM0 \\
     --robot.id=my_awesome_follower_arm \\
-    --robot.cameras="{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}" \\
+    --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}' \\
     --teleop.type=so101_leader \\
     --teleop.port=/dev/ttyACM1 \\
     --teleop.id=my_awesome_leader_arm \\
     --display_data=true`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}' --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm --display_data=true`}
 </CodeBlock>
 
 If you have more cameras, you can change `--robot.cameras` to add cameras. You should note the format of the index_or_path, which is determined by the last digit of the camera ID output by `lerobot-find-cameras opencv`.
@@ -1381,11 +1460,15 @@ For example, you want to add a side camera:
     --robot.type=so101_follower \\
     --robot.port=/dev/ttyACM0 \\
     --robot.id=my_awesome_follower_arm \\
-    --robot.cameras="{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}" \\
+    --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}' \\
     --teleop.type=so101_leader \\
     --teleop.port=/dev/ttyACM1 \\
     --teleop.id=my_awesome_leader_arm \\
     --display_data=true`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-teleoperate --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}' --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm --display_data=true`}
 </CodeBlock>
 
 :::tip
@@ -1460,7 +1543,7 @@ lerobot-record \\
     --robot.type=so101_follower \\
     --robot.port=/dev/ttyACM0 \\
     --robot.id=my_awesome_follower_arm \\
-    --robot.cameras="{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}" \\
+    --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}' \\
     --teleop.type=so101_leader \\
     --teleop.port=/dev/ttyACM1 \\
     --teleop.id=my_awesome_leader_arm \\
@@ -1472,6 +1555,10 @@ lerobot-record \\
     --dataset.push_to_hub=false \\
     --dataset.episode_time_s=30 \\
     --dataset.reset_time_s=30`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`conda activate lerobot && lerobot-record --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}' --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm --display_data=true --dataset.no_stamp=true --dataset.repo_id=seeedstudio123/test --dataset.num_episodes=5 --dataset.single_task="Grab the black cube" --dataset.push_to_hub=false --dataset.episode_time_s=30 --dataset.reset_time_s=30`}
 </CodeBlock>
 
 Among them, `repo_id` can be modified customarily, and `push_to_hub=false`. Finally, the dataset will be saved in the `~/.cache/huggingface/lerobot` directory in the home folder, where the aforementioned `seeedstudio123/test` folder will be created.
@@ -1497,7 +1584,7 @@ lerobot-record \\
     --robot.type=so101_follower \\
     --robot.port=/dev/ttyACM0 \\
     --robot.id=my_awesome_follower_arm \\
-    --robot.cameras="{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}" \\
+    --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}' \\
     --teleop.type=so101_leader \\
     --teleop.port=/dev/ttyACM1 \\
     --teleop.id=my_awesome_leader_arm \\
@@ -1511,11 +1598,17 @@ lerobot-record \\
     --dataset.reset_time_s=30`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`conda activate lerobot && lerobot-record --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}' --teleop.type=so101_leader --teleop.port=/dev/ttyACM1 --teleop.id=my_awesome_leader_arm --display_data=true --dataset.no_stamp=true --dataset.repo_id=\${HF_USER}/record-test --dataset.num_episodes=5 --dataset.single_task="Grab the black cube" --dataset.push_to_hub=true --dataset.episode_time_s=30 --dataset.reset_time_s=30`}
+</CodeBlock>
+
 You will see a lot of lines appearing like this one:
 
 <CodeBlock language="bash">
 {`INFO 2024-08-10 15:02:58 ol_robot.py:219 dt:33.34 (30.0hz) dtRlead: 5.06 (197.5hz) dtWfoll: 0.25 (3963.7hz) dtRfoll: 6.22 (160.7hz) dtRlaptop: 32.57 (30.7hz) dtRphone: 33.84 (29.5hz)`}
 </CodeBlock>
+
+If the local dataset directory already exists after a failed recording, see [Restart recording after a FileExistsError](#record-file-exists).
 
 **Record function**
 
@@ -1663,8 +1756,12 @@ You can replay the first episode on your robot with either the command below or 
     --robot.port=/dev/ttyACM0 \\
     --robot.id=my_awesome_follower_arm \\
     --dataset.repo_id=seeedstudio123/test \\
-    --dataset.root=~/.cache/huggingface/lerobot/seeedstudio123/test \\
+    --dataset.root="$HOME/.cache/huggingface/lerobot/seeedstudio123/test" \\
     --dataset.episode=0`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-replay --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --dataset.repo_id=seeedstudio123/test --dataset.root="$HOME/.cache/huggingface/lerobot/seeedstudio123/test" --dataset.episode=0`}
 </CodeBlock>
 
 Your robot should replicate movements similar to those you recorded.
@@ -1704,6 +1801,10 @@ To train a policy to control your robot, use the [lerobot-train](https://github.
   --steps=300000`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-train --dataset.repo_id=\${HF_USER}/record-test --policy.type=act --policy.repo_id=\${HF_USER}/act_so101_test --output_dir=outputs/train/act_so101_test --job_name=act_so101_test --policy.device=cuda --trackio.enable=false --steps=300000`}
+</CodeBlock>
+
 
 **If you want to train on a local dataset, make sure the `repo_id` matches the one used during data collection and add `--policy.push_to_hub=False`.**
 
@@ -1717,6 +1818,10 @@ To train a policy to control your robot, use the [lerobot-train](https://github.
   --trackio.enable=false \\
   --policy.push_to_hub=false \\
   --steps=300000`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-train --dataset.repo_id=seeedstudio123/test --policy.type=act --output_dir=outputs/train/act_so101_test --job_name=act_so101_test --policy.device=cuda --trackio.enable=false --policy.push_to_hub=false --steps=300000`}
 </CodeBlock>
 
 :::tip
@@ -1733,6 +1838,10 @@ If you are using an RTX 50-series GPU, you must append --dataset.video_backend=p
   --trackio.enable=false \\
   --policy.push_to_hub=false \\
   --steps=300000`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-train --dataset.repo_id=seeedstudio123/test --dataset.video_backend=pyav --policy.type=act --output_dir=outputs/train/act_so101_test --policy.device=cuda --trackio.enable=false --policy.push_to_hub=false --steps=300000`}
 </CodeBlock>
 
 :::
@@ -1764,13 +1873,17 @@ Use `lerobot-rollout --strategy.type=episodic` with a trained policy checkpoint.
   --strategy.type=episodic \\
   --robot.type=so100_follower \\
   --robot.port=/dev/ttyACM0 \\
-  --robot.cameras="{ up: {type: opencv, index_or_path: /dev/video10, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: intelrealsense, serial_number_or_name: 233522074606, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}" \\
+  --robot.cameras='{ up: {type: opencv, index_or_path: /dev/video10, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: intelrealsense, serial_number_or_name: 233522074606, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}' \\
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
   --dataset.no_stamp=true \\
   --dataset.repo_id=\${HF_USER}/rollout_so100 \\
   --dataset.single_task="Put lego brick into the transparent box" \\
   --policy.path=\${HF_USER}/my_policy`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-rollout --strategy.type=episodic --robot.type=so100_follower --robot.port=/dev/ttyACM0 --robot.cameras='{ up: {type: opencv, index_or_path: /dev/video10, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: intelrealsense, serial_number_or_name: 233522074606, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}' --robot.id=my_awesome_follower_arm --display_data=false --dataset.no_stamp=true --dataset.repo_id=\${HF_USER}/rollout_so100 --dataset.single_task="Put lego brick into the transparent box" --policy.path=\${HF_USER}/my_policy`}
 </CodeBlock>
 
 such as:
@@ -1780,7 +1893,7 @@ such as:
   --strategy.type=episodic \\
   --robot.type=so101_follower \\
   --robot.port=/dev/ttyACM0 \\
-  --robot.cameras="{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"},   side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}" \\
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"},   side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}' \\
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
   --dataset.no_stamp=true \\
@@ -1789,6 +1902,10 @@ such as:
   --dataset.push_to_hub=false \\
   --dataset.single_task="Grab the black cube" \\
   --policy.path=outputs/train/act_so101_test/checkpoints/last/pretrained_model`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-rollout --strategy.type=episodic --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"},   side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}' --robot.id=my_awesome_follower_arm --display_data=false --dataset.no_stamp=true --dataset.repo_id=seeed/rollout_so101_act --dataset.num_episodes=10 --dataset.push_to_hub=false --dataset.single_task="Grab the black cube" --policy.path=outputs/train/act_so101_test/checkpoints/last/pretrained_model`}
 </CodeBlock>
 
 1. The `--policy.path` parameter indicates the path to the weight file of your policy training results (e.g., `outputs/train/act_so101_test/checkpoints/last/pretrained_model`). If you upload the model training result weight file to Hub, you can also use the model repository (e.g., `\${HF_USER}/act_so100_test`).
@@ -1842,6 +1959,10 @@ Use the dataset you recorded earlier. Map its `front` and `side` cameras to the 
   --trackio.enable=true`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-train --policy.path=lerobot/smolvla_base --dataset.repo_id=\${HF_USER}/record-test --policy.repo_id=\${HF_USER}/so101_smolvla --rename_map='{"observation.images.front": "observation.images.camera1", "observation.images.side": "observation.images.camera2"}' --batch_size=64 --steps=20000 --output_dir=outputs/train/my_smolvla --job_name=my_smolvla_training --policy.device=cuda --trackio.enable=true`}
+</CodeBlock>
+
 :::tip
 You can start with a small batch size and increase it incrementally, if the GPU allows it, as long as loading times remain short.
 :::
@@ -1870,6 +1991,10 @@ Similarly for when recording an episode, it is recommended that you are logged i
   --dataset.repo_id=\${HF_USER}/rollout_so101_smolvla \\
   --dataset.num_episodes=10 \\
   --dataset.episode_time_s=60`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-rollout --strategy.type=episodic --policy.path=\${HF_USER}/so101_smolvla --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.id=my_awesome_follower_arm --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"}, side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"} }' --rename_map='{"observation.images.front": "observation.images.camera1", "observation.images.side": "observation.images.camera2"}' --display_data=true --dataset.single_task="Grab the black cube" --dataset.repo_id=\${HF_USER}/rollout_so101_smolvla --dataset.num_episodes=10 --dataset.episode_time_s=60`}
 </CodeBlock>
 
 
@@ -1906,6 +2031,10 @@ Evaluate a policy on one LIBERO suite:
   --eval.n_episodes=3`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-eval --policy.path="your-policy-id" --env.type=libero --env.task=libero_object --eval.batch_size=2 --eval.n_episodes=3`}
+</CodeBlock>
+
 <div className="wiki-responsive-table" role="group" aria-label="Option or field, Description" tabIndex={0}>
 
 | Option or field | Description |
@@ -1929,6 +2058,10 @@ Benchmark a policy across multiple suites at once:
   --eval.n_episodes=2`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-eval --policy.path="your-policy-id" --env.type=libero --env.task=libero_object,libero_spatial --eval.batch_size=1 --eval.n_episodes=2`}
+</CodeBlock>
+
 - Pass a comma-separated list to `--env.task` for multi-suite evaluation.
 
 **Example training command**
@@ -1945,7 +2078,11 @@ Benchmark a policy across multiple suites at once:
   --batch_size=4 \\
   --eval.batch_size=1 \\
   --eval.n_episodes=1 \\
-  --eval_freq=1000 \\`}
+  --eval_freq=1000`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-train --policy.type=smolvla --policy.repo_id=\${HF_USER}/libero-test --dataset.repo_id=HuggingFaceVLA/libero --env.type=libero --env.task=libero_10 --output_dir=./outputs/ --steps=100000 --batch_size=4 --eval.batch_size=1 --eval.n_episodes=1 --eval_freq=1000`}
 </CodeBlock>
 
 -----
@@ -1988,6 +2125,10 @@ python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,pi]"`}
     --batch_size=32`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-train --dataset.repo_id=your_dataset --policy.type=pi0 --output_dir=./outputs/pi0_training --job_name=pi0_training --policy.pretrained_path=lerobot/pi0_base --policy.repo_id=your_repo_id --policy.compile_model=true --policy.gradient_checkpointing=true --policy.dtype=bfloat16 --policy.freeze_vision_encoder=false --policy.train_expert_only=false --steps=3000 --policy.device=cuda --batch_size=32`}
+</CodeBlock>
+
 **Evaluate**
 
 <CodeBlock language="bash">
@@ -1995,13 +2136,17 @@ python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,pi]"`}
   --strategy.type=episodic \\
   --robot.type=so101_follower \\
   --robot.port=/dev/ttyACM0 \\
-  --robot.cameras="{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"},   side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30,fourcc: "MJPG"}}" \\
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"},   side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30,fourcc: "MJPG"}}' \\
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
   --dataset.no_stamp=true \\
   --dataset.repo_id=seeed/rollout_so101_pi0 \\
   --dataset.single_task="Put lego brick into the transparent box" \\
   --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-rollout --strategy.type=episodic --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"},   side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30,fourcc: "MJPG"}}' --robot.id=my_awesome_follower_arm --display_data=false --dataset.no_stamp=true --dataset.repo_id=seeed/rollout_so101_pi0 --dataset.single_task="Put lego brick into the transparent box" --policy.path=outputs/pi0_training/checkpoints/last/pretrained_model`}
 </CodeBlock>
 
 </details>
@@ -2037,6 +2182,10 @@ python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,pi]"`}
     --batch_size=32`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-train --dataset.repo_id=your_dataset --policy.type=pi05 --output_dir=./outputs/pi05_training --job_name=pi05_training --policy.repo_id=your_repo_id --policy.pretrained_path=lerobot/pi05_base --policy.compile_model=true --policy.gradient_checkpointing=true --trackio.enable=true --policy.dtype=bfloat16 --policy.freeze_vision_encoder=false --policy.train_expert_only=false --steps=3000 --policy.device=cuda --batch_size=32`}
+</CodeBlock>
+
 **Evaluate**
 
 <CodeBlock language="bash">
@@ -2044,13 +2193,17 @@ python -m pip install -e "$HOME/lerobot[feetech,core_scripts,training,pi]"`}
   --strategy.type=episodic \\
   --robot.type=so101_follower \\
   --robot.port=/dev/ttyACM0 \\
-  --robot.cameras="{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"},   side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30,fourcc: "MJPG"}}" \\
+  --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"},   side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30,fourcc: "MJPG"}}' \\
   --robot.id=my_awesome_follower_arm \\
   --display_data=false \\
   --dataset.no_stamp=true \\
   --dataset.repo_id=seeed/rollout_so101_pi05 \\
   --dataset.single_task="Put lego brick into the transparent box" \\
   --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-rollout --strategy.type=episodic --robot.type=so101_follower --robot.port=/dev/ttyACM0 --robot.cameras='{ front: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: "MJPG"},   side: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30,fourcc: "MJPG"}}' --robot.id=my_awesome_follower_arm --display_data=false --dataset.no_stamp=true --dataset.repo_id=seeed/rollout_so101_pi05 --dataset.single_task="Put lego brick into the transparent box" --policy.path=outputs/pi05_training/checkpoints/last/pretrained_model`}
 </CodeBlock>
 
 </details>
@@ -2171,6 +2324,10 @@ lerobot-record \\
   --dataset.reset_time_s=10`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`conda activate lerobot-groot-n15 && lerobot-record --robot.type=bi_so_follower --robot.left_arm_config.port=/dev/ttyACM1 --robot.right_arm_config.port=/dev/ttyACM0 --robot.id=bimanual_follower --robot.cameras='{ right: {"type": "opencv", "index_or_path": 0, "width": 640, "height": 480, "fps": 30}, left: {"type": "opencv", "index_or_path": 2, "width": 640, "height": 480, "fps": 30}, top: {"type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30} }' --display_data=true --dataset.repo_id=\${HF_USER}/eval_groot_bimanual --dataset.num_episodes=10 --dataset.single_task="Grab and handover the red cube to the other arm" --policy.path=\${HF_USER}/groot-bimanual --dataset.episode_time_s=30 --dataset.reset_time_s=10`}
+</CodeBlock>
+
 License: Apache 2.0 (same as the original GR00T repository).
 
 </details>
@@ -2215,6 +2372,10 @@ This example fine-tunes `lerobot/smolvla_base` with LoRA on the `HuggingFaceVLA/
   --optimizer.lr=1e-3 \\
   --peft.method_type=LORA \\
   --peft.r=64`}
+</CodeBlock>
+
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-train --policy.path=lerobot/smolvla_base --policy.repo_id=\${HF_USER}/my_libero_smolvla_peft --dataset.repo_id=HuggingFaceVLA/libero --env.type=libero --env.task=libero_spatial --output_dir=outputs/train/my_libero_smolvla_peft --job_name=my_libero_smolvla_peft --policy.device=cuda --steps=10000 --batch_size=32 --optimizer.lr=1e-3 --peft.method_type=LORA --peft.r=64`}
 </CodeBlock>
 
 **Key PEFT arguments**
@@ -2725,6 +2886,10 @@ To resume training from a checkpoint, below is an example command to resume from
   --resume=true`}
 </CodeBlock>
 
+<CodeBlock language="bash" title="Paste directly into a terminal (single line)">
+{`lerobot-train --config_path=outputs/train/act_so101_test/checkpoints/last/pretrained_model/train_config.json --resume=true`}
+</CodeBlock>
+
 **Upload policy checkpoints**
 
 Once training is done, upload the latest checkpoint with:
@@ -2834,6 +2999,13 @@ check whether the corresponding arm is powered on and whether the bus-servo data
 
 </details>
 
+<details className="rebot-demo-details" id="feetech-timeout-led">
+<summary>What can the Feetech servo LED tell me about a timeout?</summary>
+
+Check the red servo LED first. A steady LED usually indicates power, so check the bus connection and servo ID next. A blinking LED calls for checking load and supply voltage against the model's manual. If the LED is off, check power and wiring first. LED meanings vary by model. Check the rated voltage and use the correct supply for the 5 V, 7.4 V, or 12 V model. Power off before reconnecting servo wiring.
+
+</details>
+
 <details className="rebot-demo-details">
 <summary>`Magnitude 30841 exceeds 2047` during calibration</summary>
 
@@ -2876,6 +3048,24 @@ If the right arrow, left arrow, or ESC key does not respond during dataset recor
 <summary>How should I handle failed episodes during recording?</summary>
 
 If the object falls, the gripper misses, or the episode quality is poor, move the arm back to a safe rest pose and press the left arrow key to discard and re-record the episode. If the task finishes early and the robot has returned to rest, press the right arrow key to move to the next episode without waiting for the full remaining time.
+
+</details>
+
+<details className="rebot-demo-details" id="record-file-exists">
+<summary>How do I restart recording after a FileExistsError?</summary>
+
+An interrupted <code>lerobot-record</code> run can leave a local dataset directory containing files such as <code>meta/info.json</code>. Starting again with that same directory may raise <code>FileExistsError</code>. Stop recording first, then verify the path in the error. If you set <code>--dataset.root</code>, use the actual output path.
+
+To record from scratch, confirm there are no episodes you need, or back them up first. Then delete the entire local dataset directory and rerun the recording command. This example uses the default cache and a dataset called <code>green_cube</code>. Replace <code>your-user</code> and verify the <code>ls</code> output before deleting. <code>rm -rf</code> permanently deletes the directory. To keep valid recordings, use a new directory.
+
+<CodeBlock language="bash">
+{`dataset_dir="$HOME/.cache/huggingface/lerobot/your-user/green_cube"
+ls -ld -- "$dataset_dir"`}
+</CodeBlock>
+
+<CodeBlock language="bash">
+{`rm -rf -- "$dataset_dir"`}
+</CodeBlock>
 
 </details>
 
@@ -2992,6 +3182,50 @@ If you encounter unresolved software or dependency issues after checking this FA
 
 </section>
 
+
+### Camera troubleshooting {#camera-faq}
+
+<details className="rebot-demo-details" id="camera-fps">
+<summary>Why does requesting 30 fps return 120.1 fps?</summary>
+
+If you see <code>RuntimeError: failed to set fps=30 (actual_fps=120.1)</code>, check whether the selected format and resolution support 30 fps. The example camera lists only about 120 fps for MJPG at 640×480. It supports 30 fps with YUYV at 640×480 or with MJPG at 1024×768.
+
+Try uncompressed YUYV at low resolutions, such as 640×480, when bandwidth permits. Try compressed MJPG for higher resolutions, such as 1280×720 or above, or when cameras share USB bandwidth. Use the modes reported by <code>--list-formats-ext</code> for your camera.
+
+</details>
+
+<details className="rebot-demo-details" id="camera-device">
+<summary>Why does one camera have multiple /dev/video nodes?</summary>
+
+A camera can expose multiple nodes, including a metadata-only node. Run <code>v4l2-ctl -d /dev/video6 --all</code> and check <code>Device Caps</code> for <code>Video Capture</code> or <code>Video Capture Multiplanar</code>. Then run <code>--list-formats-ext</code> on that node to verify the stream modes.
+
+Linux may reassign <code>/dev/videoN</code> after reconnection. If you keep the camera on the same USB port, find the stable path for the capture node and use the full path for <code>index_or_path</code>. Check the path again if you change ports.
+
+<CodeBlock language="bash">
+{`ls -l /dev/v4l/by-path/`}
+</CodeBlock>
+
+</details>
+
+<details className="rebot-demo-details" id="camera-disconnect">
+<summary>How do I troubleshoot errno=19 during recording?</summary>
+
+If recording fails with <code>VIDIOC_REQBUFS: errno=19 (No such device)</code>, compare the USB disconnect timestamps in the kernel log with the recording error.
+
+<CodeBlock language="bash">
+{`journalctl -k | grep -i "USB disconnect"`}
+</CodeBlock>
+
+Check the cable and connectors, then try a direct USB 3.0 port. Avoid unpowered USB hubs when recording continuously from multiple cameras. After reconnecting, [check the capture node again](#camera-device) before restarting recording.
+
+</details>
+
+<details className="rebot-demo-details" id="camera-feature-keys">
+<summary>How do I troubleshoot camera KeyError during inference?</summary>
+
+Match the keys in <code>--robot.cameras</code> to the input features in the model's <code>config.json</code>. For example, if the model expects <code>observation.images.top</code> and <code>observation.images.wrist</code>, use <code>top</code> and <code>wrist</code> as the keys. Map the physical overhead and wrist cameras to those keys so the views match training.
+
+</details>
 
 ## Citation
 
