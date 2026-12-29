@@ -1,5 +1,5 @@
 ---
-description: use IMX477 camera with A603 Jetson carrier board
+description: "Use the IMX477 12.3MP camera with the A603 Jetson carrier board by downloading the driver package and reflashing JetPack to enable camera input."
 title: Use IMX477 Camera with A603 Jetson Carrier Board
 keywords:
   - reComputer

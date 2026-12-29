@@ -1,5 +1,5 @@
 ---
-description: Complete YOLOv8 Model Training on reComputer
+description: "NVIDIA Jetson reComputer supports training and deploying YOLOv8 for edge computer vision using datasets, exported models, and real-time inference on compact devices."
 title: How to train and deploy YOLOv8 on reComputer
 keywords:
   - reComputer

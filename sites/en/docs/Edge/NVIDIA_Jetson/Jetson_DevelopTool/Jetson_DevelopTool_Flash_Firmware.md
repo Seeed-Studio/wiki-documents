@@ -1,6 +1,6 @@
 ---
 description: Step-by-step guide to flash JetPack firmware to Seeed Studio Jetson devices using the Flash Center in Seeed Jetson DevelopTool.
-title: Flash Firmware
+title: "Jetson Flash Firmware with Seeed Flash Center"
 keywords:
   - reComputer
   - Jetson

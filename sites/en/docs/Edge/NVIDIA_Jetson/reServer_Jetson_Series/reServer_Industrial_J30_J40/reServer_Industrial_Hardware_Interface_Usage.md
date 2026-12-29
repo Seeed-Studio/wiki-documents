@@ -1,5 +1,5 @@
 ---
-description: reServer Industrial Hardware Interface Usage
+description: "reServer Industrial J30/J40 Jetson systems use 2x 2.5-inch SATA bays, five Ethernet ports, RS232/422/485, CAN, USB3.1, and isolated DI/DO for fanless video analytics."
 title: reServer Industrial Hardware Interface Usage
 keywords:
   - reServer

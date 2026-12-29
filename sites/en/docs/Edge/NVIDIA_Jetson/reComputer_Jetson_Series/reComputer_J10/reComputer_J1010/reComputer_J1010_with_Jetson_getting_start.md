@@ -1,5 +1,5 @@
 ---
-description: Flash JetPack to reComputer J4012 (J401 carrier board)
+description: "reComputer J1010 is a compact NVIDIA Jetson Nano 4GB edge computer with 128 CUDA cores, 16GB eMMC, microSD, USB 3.0, HDMI, and M.2 Key E for Wi-Fi and LTE."
 title: Getting start with reComputer J1010
 keywords:
   - reComputer

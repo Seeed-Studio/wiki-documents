@@ -1,6 +1,6 @@
 ---
-description: Quantized Llama2-7B with MLC LLM on Jetson
-title: Faster Inference with MLC
+description: "Quantized Llama2-7B inference on Jetson with MLC LLM delivers faster edge generative AI, lower memory usage, and practical deployment."
+title: "Quantized Llama2-7B Inference with MLC LLM on Jetson"
 keywords:
   - Edge
   - reComputer

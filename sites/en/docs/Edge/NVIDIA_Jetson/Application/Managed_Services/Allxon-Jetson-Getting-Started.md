@@ -1,6 +1,6 @@
 ---
-description: Remote Manage with Allxon on NVIDIA Jetson Devices
-title: Getting Started with Allxon
+description: "Allxon edge device management enables remote monitoring, OTA updates, and secure connectivity for NVIDIA Jetson AI and IoT deployments."
+title: "Getting Started with Allxon on NVIDIA Jetson Devices"
 tags:
   - Remote Manage
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

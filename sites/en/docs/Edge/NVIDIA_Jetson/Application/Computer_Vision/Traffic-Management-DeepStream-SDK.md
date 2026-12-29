@@ -1,6 +1,6 @@
 ---
-description: Traffic Management DeepStream SDK
-title: Traffic Management DeepStream SDK
+description: "Jetson DeepStream SDK enables intelligent traffic management by detecting vehicles and pedestrians from CCTV streams and controlling traffic lights based on congestion."
+title: "Jetson DeepStream SDK for Intelligent Traffic Management"
 keywords:
   - Edge
   - reComputer Application

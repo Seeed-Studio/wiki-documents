@@ -1,6 +1,6 @@
 ---
 description: Data Upload and Label with alwaysAI on NVIDIA Jetson devices
-title: Getting Started with alwaysAI
+title: "alwaysAI Getting Started on NVIDIA Jetson Devices"
 tags:
   - Data Label
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

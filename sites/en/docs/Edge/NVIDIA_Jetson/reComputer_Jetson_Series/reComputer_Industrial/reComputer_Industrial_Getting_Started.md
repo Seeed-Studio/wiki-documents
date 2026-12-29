@@ -1,5 +1,5 @@
 ---
-description: reComputer Industrial Getting Started
+description: "reComputer Industrial Jetson systems deliver 20 to 100 TOPS AI performance with Jetpack 5.1.3 for video analytics, object detection, NLP, medical imaging, and robotics."
 title: Getting Started with reComputer Industrial
 keywords:
   - reComputer

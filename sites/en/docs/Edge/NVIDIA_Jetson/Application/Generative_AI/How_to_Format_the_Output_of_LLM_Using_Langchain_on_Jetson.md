@@ -1,6 +1,6 @@
 ---
-description: How to Format the Output of LLM Using Langchain on Jetson
-title: Format Output with Langchain
+description: "Jetson edge AI devices use Langchain to format large language model outputs into structured control signals for smart home assistants and local chatbots."
+title: "Format LLM Output with Langchain on NVIDIA Jetson"
 keywords:
   - reComputer
   - LLM

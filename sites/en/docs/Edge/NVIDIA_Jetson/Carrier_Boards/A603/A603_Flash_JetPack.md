@@ -1,6 +1,6 @@
 ---
-description: A603 Carrier Board
-title: A603 Carrier Board
+description: "A603 Jetson Orin carrier board supports Orin Nano and NX modules, with 1GbE, M.2 SSD, HDMI, USB, and lets you install JetPack OS on NVMe or USB storage."
+title: "Flash JetPack OS to A603 Jetson Orin Carrier Board"
 keywords:
   - Edge
   - Jetson Orin

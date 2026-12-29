@@ -1,5 +1,5 @@
 ---
-description: Flash JetPack to reComputer J4012 (J401 carrier board)
+description: "reComputer J1020v2 is a compact Jetson Nano edge AI box with rich expansion, industrial peripherals, and thermal management for deploying DNN models at the edge."
 title: Getting start with reComputer J1020v2
 keywords:
   - reComputer

@@ -1,6 +1,6 @@
 ---
-description: Deploy AI model with Lumeo on NVIDIA Jetson Devices
-title: Getting Started with Lumeo
+description: "Lumeo is a no-code video analytics platform that lets you design, deploy, and monitor vision-AI applications on NVIDIA Jetson devices."
+title: "Getting Started with Lumeo on NVIDIA Jetson Devices"
 tags:
   - AI model deploy
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

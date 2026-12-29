@@ -1,6 +1,6 @@
 ---
 description: Hard Hat Decetection - Data Label, AI Model Train, AI Model Deploy with Edge Impulse on NVIDIA Jetson
-title: Getting Started with Edge Impulse
+title: "Jetson Hard Hat Detection with Edge Impulse"
 tags:
   - Data Label
   - AI model train

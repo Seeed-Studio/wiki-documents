@@ -1,6 +1,6 @@
 ---
-description: reComputer J1010 | J101
-title: J101 Carrier Board
+description: "reComputer J1010 uses a J101 carrier board compatible with NVIDIA Jetson Nano, enabling JetPack OS flashing through SDK Manager or Linux driver package commands."
+title: "Flash JetPack OS on reComputer J1010 Jetson Carrier Board"
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_J1010_J101_Flash_Jetpack
 sku: 110061362,102991694,110061441,110061481

@@ -1,6 +1,6 @@
 ---
 description: Intermittent Weston cold-boot EGL_NOT_INITIALIZED on Seeed Jetson (confirmed on reComputer Super J401 with R36.4.4). Describes the dual-DRM card-order symptoms, a GNOME recommendation, and links for follow-up.
-title: Weston Cold Boot Fails with EGL_NOT_INITIALIZED
+title: "Fix Weston EGL_NOT_INITIALIZED on Jetson Cold Boot"
 tags:
   - JetPack
   - Display

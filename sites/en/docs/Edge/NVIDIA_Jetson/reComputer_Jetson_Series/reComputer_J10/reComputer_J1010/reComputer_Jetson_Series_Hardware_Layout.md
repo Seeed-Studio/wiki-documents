@@ -1,5 +1,5 @@
 ---
-description: reComputer for Jetson Series
+description: "reComputer J1010 Jetson Series hardware layout shows carrier-board interfaces, core-board removal, and installation options for cameras, M.2 Wi-Fi modules, and storage."
 title: Hardware Layout for reComputer Series
 keywords:
   - Edge

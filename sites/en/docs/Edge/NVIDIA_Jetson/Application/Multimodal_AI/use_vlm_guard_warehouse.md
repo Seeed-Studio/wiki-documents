@@ -1,6 +1,6 @@
 ---
 description: This wiki provides a tutorial on how to use Llava on the reComputer Industrial J4012 to monitor your warehouse and control the warning light colors via RS485, helping to ensure warehouse safety.
-title: Use Llava to guard your warehouse
+title: "Use LLaVa on reComputer J4012 for warehouse safety monitoring"
 keywords:
   - Multimodal
   - LLava

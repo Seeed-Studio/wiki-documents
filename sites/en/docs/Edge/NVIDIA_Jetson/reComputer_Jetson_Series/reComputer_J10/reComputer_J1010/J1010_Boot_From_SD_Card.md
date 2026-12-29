@@ -1,6 +1,6 @@
 ---
-description: J1010 Boot From SD Card
-title: J1010 Boot From SD Card
+description: "reComputer J1010 Jetson SD card boot setup requires Jetpack flashing and SD driver installation, enabling boot from an SD card for external storage or system startup."
+title: "reComputer J1010 Jetson Boot From SD Card"
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /J1010_Boot_From_SD_Card
 sku: 102991694

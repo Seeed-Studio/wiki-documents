@@ -1,6 +1,6 @@
 ---
-description: Deploy AI model with Scailable on NVIDIA Jetson Devices
-title: Getting Started with Scailable
+description: "Scailable turns supported Jetson-based edge devices, such as routers, gateways, or IPCs, into smart systems that run AI and ML models on video streams."
+title: "Getting Started with Scailable on NVIDIA Jetson Devices"
 tags:
   - AI model deploy
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

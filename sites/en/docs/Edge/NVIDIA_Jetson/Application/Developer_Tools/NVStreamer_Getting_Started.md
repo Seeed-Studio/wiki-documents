@@ -1,6 +1,6 @@
 ---
 description: This wiki provides a tutorial on how to use NVStreamer for RTSP video streaming on reComputer Jetson.
-title: Getting Started with NVStreamer
+title: "Use NVStreamer for RTSP Streaming on Jetson"
 keywords:
   - reComputer
   - NVStreamer

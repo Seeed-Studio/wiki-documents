@@ -1,6 +1,6 @@
 ---
-description: Hardware and Interfaces Usage for J501 carrier board
-title: Interfaces Usage
+description: "reServer Industrial J501 carrier board for NVIDIA Jetson AGX Orin covers hardware interfaces and GMSL expansion with MAX96724, enabling up to 8 cameras."
+title: "Jetson J501 Carrier Board Hardware Interfaces Usage"
 tags:
   - J501
   - Jetson

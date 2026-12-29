@@ -1,6 +1,6 @@
 ---
 description: Access VS Code Server, Jupyter Lab, VNC remote desktop, SSH terminal, and AI agent tools on your Jetson device — plus PC Network Sharing and first-boot Jetson Init — using Seeed Jetson DevelopTool.
-title: Remote Development
+title: "Jetson Remote Development with Browser-Based code-server"
 keywords:
   - reComputer
   - Jetson

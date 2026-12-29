@@ -1,6 +1,6 @@
 ---
 description: Deploy YOLOv8 on NVIDIA Jetson using TensorRT - Data Label, AI Model Train, AI Model Deploy
-title: Deploy YOLOv8 with TensorRT
+title: "Deploy YOLOv8 on NVIDIA Jetson with TensorRT"
 tags:
   - Data Label
   - AI model train

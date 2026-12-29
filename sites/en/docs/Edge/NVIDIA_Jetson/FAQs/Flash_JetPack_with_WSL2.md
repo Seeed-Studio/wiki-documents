@@ -1,6 +1,6 @@
 ---
 description: This tutorial shows how to flash JetPack on Windows using WSL2.
-title: Flash JetPack with WSL2
+title: "Flash JetPack on Jetson Using WSL2 on Windows"
 tags:
   - JetPack
   - WSL2

@@ -1,6 +1,6 @@
 ---
-title: "M9 Robot Arms"
-description: "Mobile robot full-stack course: M9 Robot Arms"
+title: "Jetson Robot Arms: M09 Mobile Robot Full Stack Course"
+description: "Jetson robot arm module provides GitHub code and configurations for servo-driven grasping, banana pickup, and mobile manipulation tasks in M09."
 keywords:
   - reComputer
   - Jetson

@@ -1,5 +1,5 @@
 ---
-description: Flash JetPack to NVIDIA® Jetson AGX Orin 32GB H01 Kit
+description: "Jetson AGX Orin 32GB H01 Kit supports JetPack flashing with a 5V power supply, optimized fan slot, and BL-M8822CP1 Wi-Fi module for stable accessory use."
 title: NVIDIA® Jetson AGX Orin 32GB H01 Kit
 tags:
   - NVIDIA Jetson H01

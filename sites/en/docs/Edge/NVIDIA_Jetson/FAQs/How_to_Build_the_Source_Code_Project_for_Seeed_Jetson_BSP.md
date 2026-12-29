@@ -1,5 +1,5 @@
 ---
-description: How to Build the Source Code Project for Seeed's Jetson BSP
+description: "Seeed Jetson BSP source code workflow lets you obtain, organize, compile, and flash L4T 36.4.3 or other Jetson versions onto compatible devices."
 title: How to Build the Source Code Project for Seeed's Jetson BSP
 keywords:
   - jetson

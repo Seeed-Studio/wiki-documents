@@ -1,5 +1,5 @@
 ---
-description: Jetson Mate
+description: "Jetson Mate is a carrier board for up to four Jetson Nano or NX modules, with a 5-port gigabit switch, independent power, and 65W/90W PD charging for compact clusters."
 title: Jetson Mate
 keywords:
   - Edge

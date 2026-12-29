@@ -1,6 +1,6 @@
 ---
 description: Install and use NVIDIA DeepStream 9.1 on JetPack 7.2, including agentic skills, natural-language pipeline development, video analytics, memory planning, and migration guidance.
-title: DeepStream on JetPack 7.2
+title: "DeepStream on Jetson JetPack 7.2 for Edge AI Pipelines"
 keywords:
   - JetPack 7.2
   - DeepStream

@@ -1,5 +1,5 @@
 ---
-description: Getting started of NEQTO Engine for Linux on reComputer J30
+description: "NEQTO Engine is a lightweight, secure Linux package for remote installation, configuration, and lifecycle management of software on Jetson-based reComputer J30 edge devices."
 title: Getting started of NEQTO Engine for Linux on reComputer J30
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /neqto_engine_for_linux_recomputer

@@ -1,5 +1,5 @@
 ---
-description: Jetson AI Developer Tools
+description: "Jetson AI Developer Tools connect Seeed hardware, software partners, and community resources to deploy edge ML applications for educators, developers, and enterprises."
 title: Jetson AI Developer Tools
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Jetson-AI-developer-tools

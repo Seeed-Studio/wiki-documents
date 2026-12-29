@@ -1,5 +1,5 @@
 ---
-description: Use Infineon Wi-Fi Module on reComputer
+description: "reComputer J4012 with Jetson Orin NX 16GB enables Infineon Wi-Fi 6/6E connectivity for edge AI workloads, delivering up to 100 TOPS performance."
 title: Use Infineon Wi-Fi Module on reComputer
 keywords:
   - reComputer

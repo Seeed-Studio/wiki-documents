@@ -1,6 +1,6 @@
 ---
-description: Deploy AI model with CVEDIA-RT on NVIDIA Jetson Devices
-title: Getting Started with CVEDIA-RT
+description: "CVEDIA-RT is a modular, cross-platform AI inference engine for NVIDIA Jetson, providing high and low-level interfaces to build decision support systems."
+title: "Getting Started with CVEDIA-RT on NVIDIA Jetson Devices"
 tags:
   - AI model deploy
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

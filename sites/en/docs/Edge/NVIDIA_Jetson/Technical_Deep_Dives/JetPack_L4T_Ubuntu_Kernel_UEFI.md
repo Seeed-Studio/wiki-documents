@@ -1,6 +1,6 @@
 ---
 description: Use a software stack map to clarify the layered relationship among JetPack, Jetson Linux / L4T, Ubuntu, Linux Kernel, and UEFI in the Jetson software ecosystem.
-title: What Is the Relationship Between JetPack, L4T, Ubuntu, Kernel, and UEFI?
+title: "Jetson JetPack L4T Ubuntu Kernel and UEFI Relationship"
 keywords:
   - jetson
   - jetpack

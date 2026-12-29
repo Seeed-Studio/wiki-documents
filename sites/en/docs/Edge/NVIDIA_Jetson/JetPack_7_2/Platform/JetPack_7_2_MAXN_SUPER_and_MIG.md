@@ -1,6 +1,6 @@
 ---
 description: Reserved guide for JetPack 7.2 MAXN_SUPER on Jetson AGX Orin 32GB and Multi-Instance GPU on Jetson Thor.
-title: JetPack 7.2 MAXN_SUPER and MIG
+title: "Jetson JetPack 7.2 MAXN_SUPER and MIG Setup"
 keywords:
   - JetPack 7.2
   - MAXN_SUPER

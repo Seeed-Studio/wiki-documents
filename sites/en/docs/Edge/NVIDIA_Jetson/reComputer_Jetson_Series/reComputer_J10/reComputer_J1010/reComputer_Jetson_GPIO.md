@@ -1,5 +1,5 @@
 ---
-description: How to use 40-Pin GPIO on reComputer Jetson Boards
+description: "reComputer Jetson boards expose a 40-pin GPIO header for digital I/O, PWM, I2C, SPI, and UART control, enabling sensors, LEDs, buttons, and custom hardware integration."
 title: How to use 40-Pin GPIO on reComputer Jetson Boards
 keywords:
   - Edge

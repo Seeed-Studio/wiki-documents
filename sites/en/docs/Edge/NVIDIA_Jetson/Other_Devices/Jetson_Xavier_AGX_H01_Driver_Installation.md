@@ -1,5 +1,5 @@
 ---
-description: Flash Jetpack on Jetson Xavier AGX H01
+description: "Install drivers for Jetson Xavier AGX H01 Kit using supported methods to enable cameras, displays, and peripherals on NVIDIA Jetson AGX Xavier edge AI hardware."
 title: Jetson Xavier AGX H01
 tags:
   - NVIDIA Jetson H01

@@ -1,5 +1,5 @@
 ---
-description: Enable SPI interface on Jetson-Nano
+description: "Jetson Nano features two SPI interfaces multiplexed with GPIOs, but SPI is disabled by default, so enable SPI1 before flashing the image for SPI peripherals."
 title: Enable SPI interface on Jetson-Nano
 keywords:
   - SPI

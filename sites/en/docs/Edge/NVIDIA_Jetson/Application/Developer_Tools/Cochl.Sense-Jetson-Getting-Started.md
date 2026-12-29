@@ -1,6 +1,6 @@
 ---
-description: Deploy AI model with Cochl.Sense on NVIDIA Jetson Devices
-title: Getting Started with Cochl.Sense
+description: "Cochl.Sense is a machine listening platform for NVIDIA Jetson devices that enables building and deploying sound recognition and deep learning applications on edge hardware."
+title: "Getting Started with Cochl.Sense on NVIDIA Jetson"
 tags:
   - AI model deploy
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

@@ -1,5 +1,5 @@
 ---
-description: How to Encrypt the Disk for Jetson
+description: "Encrypt Jetson disk storage using L4T 36.4.3 and reComputer J401, requiring flashing with a properly built image source and full system reconfiguration."
 title: How to Encrypt the Disk for Jetson
 keywords:
   - jetson

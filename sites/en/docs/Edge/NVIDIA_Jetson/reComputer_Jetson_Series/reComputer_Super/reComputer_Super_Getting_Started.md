@@ -1,5 +1,5 @@
 ---
-description: Getting Started for reComputer Super
+description: "reComputer Super Jetson edge AI computers use Jetson Orin Nano or NX modules, deliver up to 157 TOPS, and support LLMs, robotics, and Jetpack 6.2."
 title: Getting Started with reComputer Super
 keywords:
   - reComputer Super

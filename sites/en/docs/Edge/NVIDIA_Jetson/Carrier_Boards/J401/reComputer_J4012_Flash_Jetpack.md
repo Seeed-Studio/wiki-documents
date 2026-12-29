@@ -1,6 +1,6 @@
 ---
-description: Flash JetPack to reComputer J4012 (J401 carrier board)
-title: Flash Jetpack
+description: "reComputer J4012 carrier board lets you flash JetPack OS for Jetson Orin NX/Nano modules with 1GbE, 4x USB 3.2, M.2 Key M/E, 2 CSI, HDMI, CAN, fan, RTC, and 9-19V power."
+title: "Flash JetPack OS to reComputer J4012 Jetson Orin Carrier Board"
 keywords:
   - reComputer
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

@@ -1,6 +1,6 @@
 ---
 description: This wiki provides a tutorial on how to run a visual language model with speech interaction on the reComputer AGX Orin 64G.
-title: Run VLM with speech interaction
+title: "Run VLM with Speech Interaction on reComputer Jetson"
 keywords:
   - Multimodal
   - NanoVLM

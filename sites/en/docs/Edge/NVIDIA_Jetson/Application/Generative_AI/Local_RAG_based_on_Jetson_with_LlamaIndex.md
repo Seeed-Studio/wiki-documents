@@ -1,6 +1,6 @@
 ---
-description: Local RAG based on Jetson with LlamaIndex
-title: RAG with LlamaIndex
+description: "Jetson enables local RAG with LlamaIndex to ground LLM answers in private documents and reduce hallucinations in offline AI workflows."
+title: "Local RAG on Jetson with LlamaIndex for LLM Apps"
 keywords:
   - Edge
   - reComputer

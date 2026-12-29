@@ -1,6 +1,6 @@
 ---
 description: How to connect your Seeed Jetson device to the host PC using Seeed Jetson DevelopTool via USB or Ethernet.
-title: Connect Device
+title: "Connect a Jetson Device with Seeed Jetson DevelopTool"
 keywords:
   - reComputer
   - Jetson

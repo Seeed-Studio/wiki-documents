@@ -1,6 +1,6 @@
 ---
 description: List the possible causes of timeout issues during the Jetson flashing process.
-title: Resolve the Issue of UUID Error
+title: "Fix Jetson UUID Error During Boot and Recovery Terminal"
 keywords:
   - reComputer
   - jetpack

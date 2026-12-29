@@ -1,6 +1,6 @@
 ---
 description: Resolve the issue of JetPack5 failing to boot from certain SSDs
-title: Resolve the issue of JetPack5 failing to boot from certain SSDs
+title: "Fix Jetson JetPack 5 Boot Failures from Certain SSDs"
 keywords:
   - jetson
   - jetpack

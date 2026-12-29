@@ -1,6 +1,6 @@
 ---
 description: This wiki provides a comprehensive guide to the hardware interfaces and functionalities of the reComputer J401B carrier board, including 4G module installation, SSD/Wi-Fi expansion, camera connections, GPIO usage, and fan control.
-title: J401B Interfaces Usage
+title: "reComputer J401B Jetson Interfaces Usage Guide"
 tags:
   - J401 carrier board
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/J401B/j401b_interfaces.webp

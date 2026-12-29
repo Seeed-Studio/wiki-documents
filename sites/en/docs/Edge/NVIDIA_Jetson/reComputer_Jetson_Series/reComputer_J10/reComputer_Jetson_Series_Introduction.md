@@ -1,5 +1,5 @@
 ---
-description: reComputer for Jetson Series
+description: "Seeed reComputer for NVIDIA Jetson is a compact AI edge computer family for computer vision, robotics, and real-time inference workloads in industrial deployments."
 title: reComputer for Jetson Series Introduction
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_Jetson_Series_Introduction

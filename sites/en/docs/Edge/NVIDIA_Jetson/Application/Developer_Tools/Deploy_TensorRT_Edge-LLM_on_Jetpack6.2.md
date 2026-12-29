@@ -1,6 +1,6 @@
 ---
 description: This wiki explains how to deploy NVIDIA TensorRT Edge-LLM on JetPack 6.2, including model preparation on an x86 Linux host, ONNX export, TensorRT engine generation on Jetson, and LLM inference validation.
-title: Deploy TensorRT Edge-LLM on Jetpack6.2
+title: "Deploy TensorRT Edge-LLM on Jetson with JetPack 6.2"
 keywords:
   - Jetson
   - TensorRT

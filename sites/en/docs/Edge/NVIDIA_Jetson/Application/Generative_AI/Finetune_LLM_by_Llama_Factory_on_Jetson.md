@@ -1,6 +1,6 @@
 ---
-description: Deploy Riva and Llama2 on reComputer
-title: Finetune with Llama-Factory
+description: "Fine-tune local large language models on NVIDIA Jetson using Llama Factory, enabling custom private AI workflows for embedded development and edge inference."
+title: "Fine-Tune LLMs with Llama Factory on NVIDIA Jetson"
 keywords:
   - reComputer
   - LLM

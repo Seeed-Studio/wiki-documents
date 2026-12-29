@@ -1,6 +1,6 @@
 ---
-description: Getting Started with Docker
-title: Getting Started with Docker
+description: "reComputer J1020 uses a Jetson Nano module to run Docker containers for edge AI workloads such as image classification, object detection, segmentation, and speech processing."
+title: "Jetson Docker Getting Started on reComputer J1020"
 keywords:
   - Edge
   - reComputer Application

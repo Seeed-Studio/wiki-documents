@@ -1,6 +1,6 @@
 ---
 draft: true
-description: Applications for reComputer Mini J401 v2
+description: "Jetson reComputer Mini J401 v2 applications show edge AI, robotics, and industrial automation using the compact NVIDIA Jetson Orin Nano platform."
 title: reComputer Mini J401 v2 Applications
 keywords:
   - reComputer Mini

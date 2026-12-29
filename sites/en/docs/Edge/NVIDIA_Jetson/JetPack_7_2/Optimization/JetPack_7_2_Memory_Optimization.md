@@ -1,6 +1,6 @@
 ---
 description: Optimize memory on JetPack 7.2 through measurement, NVIDIA Jetson skills, headless or no-camera BSP tuning, and memory-efficient LLM inference settings.
-title: JetPack 7.2 Memory Optimization
+title: "Jetson JetPack 7.2 Memory Optimization Guide"
 keywords:
   - JetPack 7.2
   - memory optimization

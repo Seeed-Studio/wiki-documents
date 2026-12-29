@@ -1,6 +1,6 @@
 ---
 description: Deploy YOLOv8 on NVIDIA Jetson using TensorRT and DeepStream SDK - Data Label, AI Model Train, AI Model Deploy
-title: Deploy YOLOv8 with TensorRT and DeepStream SDK
+title: "Deploy YOLOv8 on NVIDIA Jetson with TensorRT and DeepStream"
 tags:
   - Data Label
   - AI model train

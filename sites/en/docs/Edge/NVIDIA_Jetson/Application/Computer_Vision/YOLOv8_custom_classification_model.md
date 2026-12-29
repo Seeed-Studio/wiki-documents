@@ -1,6 +1,6 @@
 ---
-description: Train and deploy a custom classification model with YOLOv8
-title: Train and deploy a custom classification model with YOLOv8
+description: "Jetson boards can train and deploy custom YOLOv8 image classification models using Python, PyTorch, and NVIDIA CUDA for computer vision applications."
+title: "Train and Deploy YOLOv8 Custom Classification on Jetson"
 keywords:
   - yolov8
   - custom classification model

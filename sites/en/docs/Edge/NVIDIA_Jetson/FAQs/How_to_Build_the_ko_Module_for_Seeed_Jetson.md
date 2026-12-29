@@ -1,5 +1,5 @@
 ---
-description: How to Build the Driver Module for Seeed's Jetson BSP
+description: "Build a .ko driver module on Seeed Jetson BSP using JetPack 6.2, with compilation steps, loading notes, and a PL2303 USB-to-serial example."
 title: How to Build the Driver Module for Seeed's Jetson BSP
 keywords:
   - jetson

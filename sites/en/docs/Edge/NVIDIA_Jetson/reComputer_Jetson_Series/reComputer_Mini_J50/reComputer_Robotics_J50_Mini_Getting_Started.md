@@ -1,5 +1,5 @@
 ---
-description: Getting Started with reComputer Robotics J50 Mini
+description: "reComputer Robotics J50 Mini uses NVIDIA Jetson AGX Orin 32GB or 64GB, a 128GB NVMe SSD, and an eight-channel GMSL board for compact edge AI robotics development."
 title: Getting Started with reComputer Robotics J50 Mini
 keywords:
   - reComputer Robotics

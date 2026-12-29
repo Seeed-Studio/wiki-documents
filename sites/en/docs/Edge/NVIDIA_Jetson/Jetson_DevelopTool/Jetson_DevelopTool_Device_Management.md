@@ -1,6 +1,6 @@
 ---
 description: Use the Device Management module in Seeed Jetson DevelopTool to run diagnostics, detect peripherals, and monitor real-time device status.
-title: Device Management
+title: "Jetson Device Management Dashboard for Hardware Diagnostics"
 keywords:
   - reComputer
   - Jetson

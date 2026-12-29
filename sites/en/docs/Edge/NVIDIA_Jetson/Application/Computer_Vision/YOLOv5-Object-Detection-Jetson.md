@@ -1,6 +1,6 @@
 ---
 description: Few-shot Object Detection - Data Label, AI Model Train, AI Model Deploy with Yolov5 and roboflow on NVIDIA Jetson
-title: Getting started with Yolov5 and roboflow
+title: "Jetson Few-Shot Object Detection with YOLOv5 and Roboflow"
 tags:
   - Data Label
   - AI model train

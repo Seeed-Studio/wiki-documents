@@ -1,6 +1,6 @@
 ---
-description: Getting Started with Roboflow on NVIDIA Jetson Devices
-title: Getting Started with Roboflow
+description: "Roboflow Inference on NVIDIA Jetson deploys trained AI models and performs live webcam inference on Jetson edge AI devices."
+title: "Getting Started with Roboflow Inference on NVIDIA Jetson"
 tags:
   - Data Label
   - AI model train

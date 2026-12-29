@@ -1,5 +1,5 @@
 ---
-description: reServer Industrial Getting Started
+description: "reServer Industrial J30/J40 fanless Jetson Orin Nano/NX AI NVR servers deliver 20-100 TOPS with Jetpack 5.1.1, enabling VMS and industrial AI deployments"
 title: reServer Industrial Getting Started
 keywords:
   - reServer

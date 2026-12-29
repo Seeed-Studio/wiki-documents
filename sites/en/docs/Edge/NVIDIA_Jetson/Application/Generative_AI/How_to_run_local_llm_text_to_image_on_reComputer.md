@@ -1,6 +1,6 @@
 ---
-description: How to Run a Local LLM Text-to-Image on reComputer
-title: Text2Image with Stable Diffusion
+description: "Jetson reComputer runs local Stable Diffusion text-to-image generation, turning prompts into images on NVIDIA Jetson hardware without relying on cloud APIs."
+title: "Jetson reComputer Local LLM Text-to-Image with Stable Diffusion"
 keywords:
   - Contributor
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

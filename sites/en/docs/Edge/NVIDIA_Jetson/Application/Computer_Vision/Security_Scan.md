@@ -1,6 +1,6 @@
 ---
-description: Security Xray Scan Knife Detection
-title: Security Xray Scan Knife Detection
+description: "Deploy a reComputer Jetson knife detection model with Triton Inference Server to scan X-ray security images and flag dangerous objects for airport or transit checkpoints."
+title: "reComputer Jetson Knife Detection Security Scan with Triton Server"
 keywords:
   - Edge
   - reComputer Application

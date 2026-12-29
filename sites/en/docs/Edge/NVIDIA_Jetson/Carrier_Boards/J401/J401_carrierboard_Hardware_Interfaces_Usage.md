@@ -1,6 +1,6 @@
 ---
-description: Hardware and Interfaces Usage for J401 carrier board
-title: Interfaces Usage
+description: "The reComputer J401 exposes Jetson Orin Nano/NX interfaces including Gigabit Ethernet, four USB 3.2 Type-A ports, USB 2.0 Type-C, CAN, and M.2 slots for SSD and Wi-Fi."
+title: "Jetson reComputer J401 Hardware Interfaces Usage Guide"
 tags:
   - J401 carrier board
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

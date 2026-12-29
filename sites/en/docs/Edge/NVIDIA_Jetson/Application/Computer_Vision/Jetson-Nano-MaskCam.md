@@ -1,6 +1,6 @@
 ---
-description: MaskCam
-title: MaskCam
+description: "MaskCam uses a Jetson Nano and edge AI to monitor crowd face mask usage, capturing graphics and detecting masks for public health applications."
+title: "Jetson Nano MaskCam Crowd Face Mask Usage Monitoring"
 keywords:
   - Edge
   - reComputer Application

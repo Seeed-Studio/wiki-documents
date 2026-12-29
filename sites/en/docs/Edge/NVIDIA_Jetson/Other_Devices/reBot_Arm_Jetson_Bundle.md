@@ -1,5 +1,5 @@
 ---
-description: ....
+description: "reBot Arm B601 and NVIDIA Jetson bundle provides an open-source embodied AI robotics development platform for Physical AI prototyping, manipulation, and research."
 title: reBot Arm Jetson Bundle
 tags:
   - reBot Arm

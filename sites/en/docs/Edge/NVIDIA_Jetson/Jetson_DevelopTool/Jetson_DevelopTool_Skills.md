@@ -1,6 +1,6 @@
 ---
 description: Use the Skills module in Seeed Jetson DevelopTool to run 50+ built-in automation scripts for drivers, AI frameworks, and system tuning on your Jetson device.
-title: Skills
+title: "Jetson Skills: 50+ One-Click Setup and Configuration Scripts"
 keywords:
   - reComputer
   - Jetson

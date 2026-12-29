@@ -1,5 +1,5 @@
 ---
-description: reComputer for Jetson Initiation
+description: "reComputer J1010 Jetson initiation shows how to power up the 16 GB eMMC board with Ubuntu 18.04 LTS and JetPack 4.6, then connect keyboard, mouse, and HDMI or DP display."
 title: reComputer for Jetson Initiation
 keywords:
   - Edge

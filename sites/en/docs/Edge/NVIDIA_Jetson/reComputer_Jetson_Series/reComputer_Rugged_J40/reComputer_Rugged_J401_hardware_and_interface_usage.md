@@ -1,5 +1,5 @@
 ---
-description: Hardware and interface usage for reComputer Rugged J401
+description: "reComputer Rugged J401 Jetson hardware and interface usage covers M12 connectors, IP66 protection, vibration resistance, and expansion for harsh outdoor projects."
 title: reComputer Rugged J401 Hardware and Interface Usage
 keywords:
   - reComputer Rugged

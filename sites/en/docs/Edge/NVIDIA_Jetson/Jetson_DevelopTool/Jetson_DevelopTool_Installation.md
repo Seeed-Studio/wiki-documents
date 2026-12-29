@@ -1,6 +1,6 @@
 ---
 description: How to install and launch Seeed Jetson DevelopTool on Ubuntu or Windows using pip or from source.
-title: Installation
+title: "Jetson DevelopTool Installation for NVIDIA Jetson Devices"
 keywords:
   - reComputer
   - Jetson

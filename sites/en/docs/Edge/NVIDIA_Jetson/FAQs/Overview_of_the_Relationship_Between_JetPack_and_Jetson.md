@@ -1,5 +1,5 @@
 ---
-description: overview of the relationship between jetpack and jetson
+description: "JetPack components clarify the relationship between NVIDIA Jetson modules and JetPack software packages like BSP, CUDA, TensorRT for AI and robotics deployment."
 title: Overview of the Relationship Between Jetpack and Jetson
 keywords:
   - jetson

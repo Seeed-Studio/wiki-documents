@@ -1,6 +1,6 @@
 ---
 description: This FAQ explains the key JetPack 7.2 changes for Jetson AGX Orin, summarizes Seeed's JetPack 7.2 and JetPack 6.2 inference comparison, and shows how to upgrade with Seeed Jetson DevelopTool.
-title: JetPack 7.2 Deep Dive
+title: "JetPack 7.2 Jetson AGX Orin Inference Upgrade FAQ"
 keywords:
   - Jetson
   - JetPack 7.2

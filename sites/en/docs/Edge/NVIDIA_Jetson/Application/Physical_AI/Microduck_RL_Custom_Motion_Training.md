@@ -1,6 +1,6 @@
 ---
 description: Create a custom Microduck motion task by selecting a template, defining phases and rewards, registering the task, training it, and exporting ONNX.
-title: Create a Custom Microduck Motion
+title: "Custom Microduck Motion Training for Jetson Robots"
 image: https://files.seeedstudio.com/wiki/micro_duck-jetson/microduck_jetson_rl_cover.png
 slug: /ai_robotics_microduck_rl_custom_motion_training
 sku: 114110312, 100006184

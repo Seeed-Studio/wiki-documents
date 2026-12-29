@@ -1,5 +1,5 @@
 ---
-description: reServer J2032
+description: "Flash NVIDIA JetPack OS onto a Jetson Xavier NX module using the reServer J2032 carrier board for Jetson-based edge AI and robotics development."
 title: reServer J2032 Flash NVIDIA JetPack™ OS
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reServer_J2032_Flash_Jetpack

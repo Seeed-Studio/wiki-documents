@@ -1,6 +1,6 @@
 ---
-description: Flash Jetpack on A205E Mini PC
-title: A205E Mini PC
+description: "A205E Mini PC and Carrier Board enable JetPack OS flashing for NVIDIA Jetson Xavier NX modules through two methods and require Seeed drivers for custom hardware."
+title: "Flash JetPack OS to A205E Mini PC or Carrier Board for Jetson Xavier NX"
 tags:
   - Mini PC Jetpack Flash
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

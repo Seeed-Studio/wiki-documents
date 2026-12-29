@@ -1,6 +1,6 @@
 ---
-description: reComputerJ2021 | J202
-title: J202 Carrier Board
+description: "reComputer J202 is a Jetson carrier board for Nano, Xavier NX, and TX2 NX modules, with USB 3.2, M.2 Key E and Key M slots, RTC, CAN, and 40-pin GPIO for JetPack setup."
+title: "Getting Started with reComputer J202 Jetson Carrier Board"
 keywords:
   - Edge
   - Jetson

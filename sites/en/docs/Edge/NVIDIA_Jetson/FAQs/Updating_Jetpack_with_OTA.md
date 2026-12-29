@@ -1,5 +1,5 @@
 ---
-description: ...
+description: "Image-based OTA updates let you upgrade Jetson Linux from JetPack 5.1.3 to JetPack 6.0 on reComputer J3010 or J3011 devices."
 title: Updating Jetson Linux with Image-Based Over-the-Air Update
 keywords:
   - reComputer

@@ -1,6 +1,6 @@
 ---
-description: J101 Enable SD Card
-title: J101 Enable SD Card
+description: "Enable SD card boot on the NVIDIA Jetson reComputer J1010 by flashing JetPack OS to an SD card, allowing the carrier board to run from removable storage."
+title: "Enable SD Card on NVIDIA Jetson reComputer J1010"
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /J101_Enable_SD_Card
 last_update:

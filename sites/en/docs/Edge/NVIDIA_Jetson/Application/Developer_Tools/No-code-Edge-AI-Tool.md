@@ -1,6 +1,6 @@
 ---
-description: No code Edge AI Tool
-title: No code Edge AI Tool
+description: "Deploy a no-code Edge AI object recognition workflow on a reComputer Jetson Nano, using simple commands to monitor live video and output results in three blocks."
+title: "No-Code Edge AI Object Recognition on reComputer Jetson Nano"
 keywords:
   - Edge
   - reComputer Application

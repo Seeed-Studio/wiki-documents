@@ -1,5 +1,5 @@
 ---
-title: "Mobile Robot Full-Stack Development in Practice"
+title: "NVIDIA Jetson Mobile Robot Full-Stack Development Course"
 description: "Mobile robot full-stack course: build a mobile robot from sensors and AI perception to SLAM, Nav2, vision-language navigation and manipulation on reComputer J501"
 keywords:
   - reComputer

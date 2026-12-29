@@ -1,5 +1,5 @@
 ---
-description: reComputer-Jetson® Guide
+description: "reComputer Jetson series support covers installation troubleshooting, eMMC storage limitations, VEYE camera compatibility, and channels for technical assistance."
 title: reComputer-Jetson® Guide
 keywords:
   - Edge

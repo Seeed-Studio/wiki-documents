@@ -1,6 +1,6 @@
 ---
 description: This article provides a detailed guide on how to flash the JetPack operating system onto the A608 carrier board, which supports NVIDIA Jetson Orin NX/Nano modules. It covers everything from the prerequisites and entering force recovery mode, to downloading the system image and drivers, and finally flashing the operating system onto an NVMe SSD, USB flash drive, or SD card, ensuring that users can successfully complete the system installation and startup.
-title: A608 Carrier Board
+title: "Flash JetPack OS to A608 Jetson Carrier Board"
 keywords:
   - Edge
   - reComputer

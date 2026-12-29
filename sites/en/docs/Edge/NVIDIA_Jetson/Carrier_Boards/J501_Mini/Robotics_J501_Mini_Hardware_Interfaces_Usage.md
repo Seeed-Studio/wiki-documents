@@ -1,6 +1,6 @@
 ---
 description: This wiki provides a comprehensive introduction to the hardware features and interface usage of the Jetson Mini J501 carrier board. Designed for edge AI and robotics scenarios, it covers detailed specifications, supported modules, setup instructions, and practical guides for using interfaces such as M.2, Ethernet, USB, CAN, UART, DI/DO, I2S, and GMSL2 camera expansion.
-title: Mini J501 Flash JetPack and Interfaces Usage
+title: "Jetson Mini J501 Hardware, JetPack Flash, and Interfaces"
 tags:
   - Mini J501 carrier board
   - Flash JetPack

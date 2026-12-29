@@ -1,6 +1,6 @@
 ---
 description: Flash or migrate a supported Seeed Studio Jetson device to JetPack 7.2, using Seeed Jetson DevelopTool for the recommended full-flash workflow and a validated image-based OTA payload for managed deployments.
-title: Flash and OTA Upgrade to JetPack 7.2
+title: "Jetson Flash and OTA Upgrade to JetPack 7.2"
 keywords:
   - JetPack 7.2
   - Jetson Linux 39.2

@@ -1,6 +1,6 @@
 ---
-description: Flash Jetpack on T906 Mini PC
-title: T906 Mini PC
+description: "Mini AI Computer T906 uses a Jetson AGX Orin 32GB module with up to 200 TOPS AI performance and JetPack 5.0.2 for edge AI, vision, and robotics deployment."
+title: "Getting Started with Jetson AGX Orin Mini AI Computer T906"
 tags:
   - Mini PC Jetpack Flash
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

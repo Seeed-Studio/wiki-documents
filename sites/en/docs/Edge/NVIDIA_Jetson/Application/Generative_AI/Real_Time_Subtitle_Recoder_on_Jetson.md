@@ -1,6 +1,6 @@
 ---
-description: Real Time Subtitle Recoder on Nvidia Jetson
-title: Real Time Subtitle Recoder
+description: "NVIDIA Jetson generates real-time speech subtitles locally for meetings, improving privacy and avoiding reliance on cloud recording or stable internet."
+title: "Real-Time Speech Subtitle Generation on NVIDIA Jetson"
 keywords:
   - Edge
   - reComputer

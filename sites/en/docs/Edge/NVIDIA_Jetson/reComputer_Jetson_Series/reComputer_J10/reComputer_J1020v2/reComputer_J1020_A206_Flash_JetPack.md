@@ -1,5 +1,5 @@
 ---
-description: reComputer J1020 v1 | A206
+description: "reComputer J1020v1 with A206 carrier board lets you flash JetPack OS to NVIDIA Jetson Nano modules using SDK Manager or command-line methods."
 title: reComputer J1020v1 | A206
 keywords:
   - Edge

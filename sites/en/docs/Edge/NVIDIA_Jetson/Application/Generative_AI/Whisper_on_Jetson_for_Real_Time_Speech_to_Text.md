@@ -1,6 +1,6 @@
 ---
 description: Deploy Whisper on NVIDIA Jetson Orin for Real time Speech to Text
-title: Speech2Text with Whisper
+title: "Deploy Whisper on NVIDIA Jetson Orin for Real-Time Speech-to-Text"
 keywords:
   - Edge
   - reComputer

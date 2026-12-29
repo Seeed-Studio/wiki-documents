@@ -1,6 +1,6 @@
 ---
-description: Common Jetson flashing errors and how to troubleshoot them.
-title: Common Flashing Errors and How to Fix Them
+description: "Jetson flashing troubleshooting helps resolve USB timeout, NFS mount, host environment, missing tools, and first boot OEM setup errors during recovery."
+title: "Jetson USB Flashing Timeout and Common Error Fixes"
 keywords:
   - reComputer
   - Jetson

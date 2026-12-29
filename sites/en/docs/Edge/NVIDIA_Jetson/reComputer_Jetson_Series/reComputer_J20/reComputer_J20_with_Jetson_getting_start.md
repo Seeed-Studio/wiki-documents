@@ -1,5 +1,5 @@
 ---
-description: Getting start with reComputer J20
+description: "reComputer J20 is a compact NVIDIA Jetson Xavier NX edge AI box delivering up to 21 TOPS performance for computer vision, robotics, and intelligent edge deployments."
 title: Getting start with reComputer J20
 keywords:
   - reComputer

@@ -1,5 +1,5 @@
 ---
-description: reComputer for Jetson Tutorials and Exercise
+description: "reComputer Jetson tutorials and exercises teach computer vision basics, edge AI development, and practical projects on NVIDIA Jetson-powered reComputer devices."
 title: reComputer for Jetson Tutorials and Exercise
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_Jetson_Series_Tutorials_Exercise

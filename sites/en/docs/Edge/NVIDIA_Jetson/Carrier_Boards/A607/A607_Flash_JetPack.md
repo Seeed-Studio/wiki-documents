@@ -1,6 +1,6 @@
 ---
-description: A607 Carrier Board
-title: A607 Carrier Board
+description: "A607 carrier board enables flashing JetPack OS to an NVMe SSD for NVIDIA Jetson Orin NX and Orin Nano modules."
+title: "Flash JetPack OS to A607 Jetson Orin NX/Nano Carrier Board"
 keywords:
   - Edge
   - reComputer
