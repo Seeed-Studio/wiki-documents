@@ -1,6 +1,6 @@
 ---
-description: Flash Jetpack on A203E Mini PC
-title: A203E Mini PC
+description: "A203E Mini PC with NVIDIA Jetson Xavier NX module supports flashing JetPack OS via two methods and installing custom drivers for Seeed carrier board compatibility."
+title: "Flash JetPack OS to A203E Mini PC with Jetson Xavier NX"
 tags:
   - Mini PC Jetpack Flash
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -12,6 +12,7 @@ no_comments: false
 createdAt: '2023-01-05'
 updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/reComputer_A203E_Flash_System/
+sidebar_label: "A203E Mini PC"
 ---
 <!-- ---
 name: 

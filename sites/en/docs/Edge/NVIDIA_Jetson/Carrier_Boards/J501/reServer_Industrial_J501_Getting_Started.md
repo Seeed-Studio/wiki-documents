@@ -1,6 +1,6 @@
 ---
 description: This wiki introduces the features of the J501 carrier board and explains how to flash the Jetpack system onto the J501 carrier board.
-title: Flash Jetpack
+title: "Getting Started with reServer Industrial J501 (Jetson AGX Orin)"
 keywords:
   - reServer
   - Jetson
@@ -13,6 +13,7 @@ last_update:
 createdAt: '2024-08-19'
 updatedAt: '2026-09-22'
 url: https://wiki.seeedstudio.com/reserver_j501_getting_started/
+sidebar_label: "Flash Jetpack"
 ---
 
 # Getting Started with reServer J501

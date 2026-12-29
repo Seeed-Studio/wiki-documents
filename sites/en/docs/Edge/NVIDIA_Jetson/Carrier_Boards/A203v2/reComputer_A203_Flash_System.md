@@ -1,6 +1,6 @@
 ---
-description: A203 Carrier Board
-title: A203 Carrier Board
+description: "Flash JetPack OS to the A203 carrier board for NVIDIA Jetson Nano and Jetson Xavier NX, including two flashing methods and required Seeed drivers."
+title: "Flash JetPack OS to the A203 Jetson Carrier Board"
 keywords:
   - Edge
   - reComputer Carrier_Board_for_Jetson_Moudule
@@ -14,6 +14,7 @@ no_comments: false
 createdAt: '2023-01-05'
 updatedAt: '2026-01-07'
 url: https://wiki.seeedstudio.com/reComputer_A203_Flash_System/
+sidebar_label: "A203 Carrier Board"
 ---
 <!-- ---
 name: 

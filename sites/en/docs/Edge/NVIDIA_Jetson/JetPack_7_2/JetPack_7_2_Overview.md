@@ -1,6 +1,6 @@
 ---
 description: A categorized JetPack 7.2 resource hub for Seeed Studio NVIDIA Jetson devices, covering new platform features, migration guidance, flashing, drivers, developer tools, inference, and applications.
-title: JetPack 7.2 Resource Hub
+title: "JetPack 7.2 Resource Hub for NVIDIA Jetson Orin"
 keywords:
   - NVIDIA Jetson
   - JetPack 7.2
@@ -16,6 +16,7 @@ last_update:
 createdAt: '2026-07-31'
 updatedAt: '2026-09-01'
 url: https://wiki.seeedstudio.com/jetpack_7_2_resource_hub/
+sidebar_label: "JetPack 7.2 Resource Hub"
 ---
 
 # JetPack 7.2 Resource Hub

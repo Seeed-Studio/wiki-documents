@@ -1,6 +1,6 @@
 ---
-description: Deploy Riva and Llama2 on reComputer
-title: Local Voice Chatbot
+description: "Jetson reComputer runs a local voice chatbot using Riva ASR and Llama2 for offline speech recognition, natural responses, and privacy-focused AI conversations."
+title: "Deploy Riva and Llama2 on Jetson for Local Voice Chatbot"
 keywords:
   - reComputer
   - LLM
@@ -13,6 +13,7 @@ last_update:
 createdAt: '2024-01-14'
 updatedAt: '2025-09-02'
 url: https://wiki.seeedstudio.com/Local_Voice_Chatbot/
+sidebar_label: "Local Voice Chatbot"
 ---
 
 

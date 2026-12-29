@@ -1,6 +1,6 @@
 ---
-description: A205 Carrier Board
-title: A205 Carrier Board
+description: "A205 carrier board supports JetPack OS flashing for NVIDIA Jetson Nano and Xavier NX modules, with Seeed driver setup for custom hardware interfaces."
+title: "Flash JetPack OS to A205 Carrier Board for Jetson Nano and Xavier NX"
 keywords:
   - Edge
   - reComputer Carrier_Board_for_Jetson_Moudule
@@ -13,6 +13,7 @@ no_comments: false
 createdAt: '2023-01-05'
 updatedAt: '2025-08-18'
 url: https://wiki.seeedstudio.com/reComputer_A205_Flash_System/
+sidebar_label: "A205 Carrier Board"
 ---
 <!-- ---
 name: 

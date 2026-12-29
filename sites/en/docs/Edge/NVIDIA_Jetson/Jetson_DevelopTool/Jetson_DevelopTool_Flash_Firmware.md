@@ -1,6 +1,6 @@
 ---
 description: Step-by-step guide to flash JetPack firmware to Seeed Studio Jetson devices using the Flash Center in Seeed Jetson DevelopTool.
-title: Flash Firmware
+title: "Jetson Flash Firmware with Seeed Flash Center"
 keywords:
   - reComputer
   - Jetson
@@ -16,6 +16,7 @@ last_update:
 createdAt: '2026-05-26'
 updatedAt: '2026-05-26'
 url: https://wiki.seeedstudio.com/jetson_developtool_flash_firmware/
+sidebar_label: "Flash Firmware"
 ---
 
 The **Flash Center** module lets you download and flash official JetPack firmware to any supported Seeed Studio Jetson device with a single workflow — no command-line BSP scripts required.

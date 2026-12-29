@@ -1,6 +1,6 @@
 ---
-description: Memory Expansion
-title: Memory Expansion
+description: "reComputer J10 Jetson memory expansion uses external NVMe or USB storage to increase available space beyond the 16 GB eMMC for JetPack training and deployment."
+title: "reComputer J10 Jetson Memory Expansion Guide"
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_Jetson_Memory_Expansion
 last_update:
@@ -10,6 +10,7 @@ no_comments: false
 createdAt: '2023-01-05'
 updatedAt: '2025-09-15'
 url: https://wiki.seeedstudio.com/reComputer_Jetson_Memory_Expansion/
+sidebar_label: "Memory Expansion"
 ---
 
 # reComputer for Jetson Memory Expansion

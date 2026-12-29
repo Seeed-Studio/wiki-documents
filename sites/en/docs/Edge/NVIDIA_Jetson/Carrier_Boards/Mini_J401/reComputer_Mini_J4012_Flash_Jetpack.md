@@ -1,6 +1,6 @@
 ---
 description: This article explains how to flash JetPack 6.0 on the J401-Mini Carrier Board, covering device overview, preparation, entering Force Recovery mode, and using a one-click script for flashing, helping users quickly deploy NVIDIA Jetson Orin devices.
-title: Flash Jetpack
+title: "Flash JetPack on reComputer Mini J4012 Jetson Carrier Board"
 keywords:
   - reComputer Mini
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/recomputer-mini-1.webp
@@ -11,6 +11,7 @@ last_update:
 createdAt: '2023-02-16'
 updatedAt: '2026-09-22'
 url: https://wiki.seeedstudio.com/recomputer_mini_j401_getting_started/
+sidebar_label: "Flash Jetpack"
 ---
 
 # Flash JetPack to J401-Mini Carrier Board

@@ -1,6 +1,6 @@
 ---
 description: Browse and install AI applications on your Jetson device using the App Market in Seeed Jetson DevelopTool — including YOLOv8, Ollama, DeepSeek, and Node-RED.
-title: App Market
+title: "Jetson App Market for Installing AI Applications"
 keywords:
   - reComputer
   - Jetson
@@ -17,6 +17,7 @@ last_update:
 createdAt: '2026-05-26'
 updatedAt: '2026-05-26'
 url: https://wiki.seeedstudio.com/jetson_developtool_app_market/
+sidebar_label: "App Market"
 ---
 
 The **App Market** module lets you browse and install popular AI applications directly onto your Jetson device — no manual Docker commands or dependency management required.

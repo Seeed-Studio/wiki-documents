@@ -1,6 +1,6 @@
 ---
 description: This wiki will demonstrate how to set up a local knowledge base on Jetson devices with ollama and AnythingLLM. By leveraging the powerful capabilities of large language models, we aim to enhance our work efficiency.
-title: Local AI Assistant
+title: "Deploy Ollama and AnythingLLM on Jetson for Local AI"
 keywords:
   - reComputer
   - LLM
@@ -16,6 +16,7 @@ last_update:
 createdAt: '2024-07-30'
 updatedAt: '2025-10-11'
 url: https://wiki.seeedstudio.com/local_ai_ssistant/
+sidebar_label: "Local AI Assistant"
 ---
 
 

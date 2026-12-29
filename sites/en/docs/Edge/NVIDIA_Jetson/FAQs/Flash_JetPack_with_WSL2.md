@@ -1,6 +1,6 @@
 ---
 description: This tutorial shows how to flash JetPack on Windows using WSL2.
-title: Flash JetPack with WSL2
+title: "Flash JetPack on Jetson Using WSL2 on Windows"
 tags:
   - JetPack
   - WSL2
@@ -14,6 +14,7 @@ last_update:
 createdAt: '2026-02-24'
 updatedAt: '2026-04-14'
 url: https://wiki.seeedstudio.com/ai_robotics_flash_jetpack_with_wsl2/
+sidebar_label: "Flash JetPack with WSL2"
 ---
 
 # Flash JetPack with WSL2
