@@ -1,5 +1,5 @@
 ---
-description: Turn a reTerminal E1001, E1002, E1003, E1004 or XIAO ePaper kit into a private photo frame with ESP32 PhotoFrame, an open source firmware with a phone app, a web interface and an optional self-hosted photo server.
+description: Turn ESP32-S3 reTerminal E1001-E1004 or XIAO EE02-EE05 ePaper kits into a private photo frame with ESP32 PhotoFrame, featuring web flashing, a phone app, and deep sleep.
 title: Work with ESP32 PhotoFrame
 keywords:
   - ePaper display
@@ -13,15 +13,15 @@ keywords:
   - reTerminal E1003
   - reTerminal E1004
   - XIAO EE02
-image: https://raw.githubusercontent.com/aitjcize/wiki-documents/add-esp32-photoframe/sites/en/docs/Sensor/ePaper_Displays/Application/work_with_esp32_photoframe_images/cover.jpg
+image: https://files.seeedstudio.com/wiki/reTerminal_ESP32_PhotoFrame/img/cover.webp
 slug: /reterminal_e10xx_esp32_photoframe
 sidebar_position: 14
 last_update:
-  date: 12/28/2026
+  date: 12/29/2026
   author: Wei-Ning Huang
 createdAt: '2026-12-28'
 url: https://wiki.seeedstudio.com/reterminal_e10xx_esp32_photoframe/
-updatedAt: '2026-12-28'
+updatedAt: '2026-12-29'
 ---
 
 import Tabs from '@theme/Tabs';
@@ -29,7 +29,7 @@ import TabItem from '@theme/TabItem';
 
 # Work with ESP32 PhotoFrame
 
-<div style={{textAlign:'center'}}><img src="https://raw.githubusercontent.com/aitjcize/wiki-documents/add-esp32-photoframe/sites/en/docs/Sensor/ePaper_Displays/Application/work_with_esp32_photoframe_images/cover.jpg" style={{width:600, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_ESP32_PhotoFrame/img/cover.jpg" alt="reTerminal E Series running ESP32 PhotoFrame" style={{width:600, height:'auto'}}/></div>
 
 This guide turns a reTerminal E Series device into a photo frame with **ESP32 PhotoFrame**. You install the firmware from your browser, connect the frame to Wi-Fi with your phone, and send it your first photo. You don't need a server or an account.
 
@@ -52,65 +52,37 @@ If your photos are already in Immich, Google Photos, Synology Photos or Nextclou
 ## Compatible Hardware
 
 <div class="table-center">
-  <table align="center">
-    <tr>
-      <th>reTerminal E1001</th>
-      <th>reTerminal E1002</th>
-    </tr>
-    <tr>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/145.jpg" style={{width:200, height:'auto'}}/></div></td>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/146.jpg" style={{width:200, height:'auto'}}/></div></td>
-    </tr>
-    <tr>
-      <td align="center">7.5" Monochrome<br/>4-level grayscale, 800 × 480</td>
-      <td align="center">7.3" Spectra™ 6 (Color)<br/>800 × 480</td>
-    </tr>
-    <tr>
-      <td><div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="https://www.seeedstudio.com/reTerminal-E1001-p-6534.html" target="_blank" rel="noopener noreferrer">
-        <strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong>
-        </a>
-      </div></td>
-      <td><div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="https://www.seeedstudio.com/reTerminal-E1002-p-6533.html" target="_blank" rel="noopener noreferrer">
-        <strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong>
-        </a>
-      </div></td>
-    </tr>
-  </table>
+
+| reTerminal E1001 | reTerminal E1002 |
+| :---: | :---: |
+| <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/145.jpg" alt="reTerminal E1001" style={{width:200, height:'auto'}}/></div> | <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/146.jpg" alt="reTerminal E1002" style={{width:200, height:'auto'}}/></div> |
+| 7.5" Monochrome<br/>4-level grayscale, 800 × 480 | 7.3" Spectra™ 6 (Color)<br/>800 × 480 |
+| <div class="get_one_now_container" style={{textAlign: 'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/reTerminal-E1001-p-6534.html" target="_blank" rel="noopener noreferrer"><strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong></a></div> | <div class="get_one_now_container" style={{textAlign: 'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/reTerminal-E1002-p-6533.html" target="_blank" rel="noopener noreferrer"><strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong></a></div> |
+
 </div>
 
 <div class="table-center">
-  <table align="center">
-    <tr>
-      <th>reTerminal E1003</th>
-      <th>reTerminal E1004</th>
-    </tr>
-    <tr>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/e1003/2-reTerminal-E1003-Epaper-Display.jpg" style={{width:200, height:'auto'}}/></div></td>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/e1004/2-reterminal-e1004-epaper-display.jpg" style={{width:200, height:'auto'}}/></div></td>
-    </tr>
-    <tr>
-      <td align="center">10.3" Monochrome<br/>16-level grayscale, 1872 × 1404</td>
-      <td align="center">13.3" Spectra™ 6 (Color)<br/>1200 × 1600</td>
-    </tr>
-    <tr>
-      <td><div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="https://www.seeedstudio.com/reTerminal-E1003-p-6731.html" target="_blank" rel="noopener noreferrer">
-        <strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong>
-        </a>
-      </div></td>
-      <td><div class="get_one_now_container" style={{textAlign: 'center'}}>
-        <a class="get_one_now_item" href="https://www.seeedstudio.com/reTerminal-E1004-p-6692.html" target="_blank" rel="noopener noreferrer">
-        <strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong>
-        </a>
-      </div></td>
-    </tr>
-  </table>
+
+| reTerminal E1003 | reTerminal E1004 |
+| :---: | :---: |
+| <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/e1003/2-reTerminal-E1003-Epaper-Display.jpg" alt="reTerminal E1003" style={{width:200, height:'auto'}}/></div> | <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reterminal_e10xx/img/e1004/2-reterminal-e1004-epaper-display.jpg" alt="reTerminal E1004" style={{width:200, height:'auto'}}/></div> |
+| 10.3" Monochrome<br/>16-level grayscale, 1872 × 1404 | 13.3" Spectra™ 6 (Color)<br/>1200 × 1600 |
+| <div class="get_one_now_container" style={{textAlign: 'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/reTerminal-E1003-p-6731.html" target="_blank" rel="noopener noreferrer"><strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong></a></div> | <div class="get_one_now_container" style={{textAlign: 'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/reTerminal-E1004-p-6692.html" target="_blank" rel="noopener noreferrer"><strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong></a></div> |
+
 </div>
 
 :::note
 The firmware also runs on the XIAO ePaper driver boards **EE02**, **EE03**, **EE04** and **EE05**. The [supported hardware list](https://github.com/aitjcize/esp32-photoframe#supported-hardware) shows which panels work with each board and how well each one is tested.
+:::
+
+## Hardware Guardrails
+
+:::danger Key Hardware & Driver Constraints
+- **USB-C data cable & CH34x driver**: Use a USB-C data cable. reTerminal E1001–E1004 use a CH34x USB-to-serial bridge—install the WCH CH34x driver on macOS (and Windows 10 or earlier if no serial port appears).
+- **2.4 GHz Wi-Fi only**: reTerminal E1001–E1004 and XIAO EE02–EE05 (ESP32-S3) only connect to 2.4 GHz Wi-Fi networks.
+- **Flashing overwrites stock firmware**: Tick **Erase device** when switching from another firmware, or back up the original firmware first with [Back up my frame](https://aitjcize.github.io/esp32-photoframe/#backup).
+- **Firmware Hub device scope**: Seeed Firmware Hub lists only **reTerminal E1002, E1003, and E1004**; use the project's web flasher or `esptool.py` for **reTerminal E1001** and **XIAO EE02–EE05**.
+- **Deep sleep & Spectra™ 6 refresh**: The frame is unreachable while in deep sleep—press its wake button first before changing settings or uploading photos. Color Spectra™ 6 panels (E1002, E1004) take ~30 s and flicker during refresh.
 :::
 
 ## What You Need
@@ -136,7 +108,7 @@ The project's own installer has every supported board and always offers the late
 4. Follow the steps shown. When you come from another firmware, tick **Erase device**.
 5. Wait about a minute, until the installer says it is done.
 
-<div style={{textAlign:'center'}}><img src="https://raw.githubusercontent.com/aitjcize/wiki-documents/add-esp32-photoframe/sites/en/docs/Sensor/ePaper_Displays/Application/work_with_esp32_photoframe_images/web-flasher.png" style={{width:500, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_ESP32_PhotoFrame/img/web-flasher.png" alt="ESP32 PhotoFrame web flasher interface" style={{width:500, height:'auto'}}/></div>
 
 </TabItem>
 <TabItem value="firmware-hub" label="Seeed Firmware Hub">
@@ -148,7 +120,16 @@ The Firmware Hub offers ESP32 PhotoFrame for the reTerminal E1002, E1003 and E10
 3. Under **Flash to device**, select **Erase flash + flash**.
 4. Click **Connect & flash** and select the device's serial port.
 
-<div style={{textAlign:'center'}}><img src="https://raw.githubusercontent.com/aitjcize/wiki-documents/add-esp32-photoframe/sites/en/docs/Sensor/ePaper_Displays/Application/work_with_esp32_photoframe_images/firmware-hub.png" style={{width:600, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_ESP32_PhotoFrame/img/firmware-hub.png" alt="reTerminal E-Series Firmware Hub showing ESP32 PhotoFrame" style={{width:600, height:'auto'}}/></div>
+
+</TabItem>
+<TabItem value="cli" label="Command line (esptool)">
+
+Download the merged release binary `photoframe-firmware-<board>-merged.bin` for your board from [GitHub Releases](https://github.com/aitjcize/esp32-photoframe/releases) (for example `seeedstudio_reterminal_e1002` or `seeedstudio_xiao_ee02`), then flash it at `0x0` with `esptool.py` (writing at `0x0` resets Wi-Fi and settings; stored photos are kept):
+
+```bash
+esptool.py --chip esp32s3 --port <PORT> --baud 921600 write_flash 0x0 photoframe-firmware-<board>-merged.bin
+```
 
 </TabItem>
 </Tabs>
@@ -190,7 +171,7 @@ The frame tests the network before it saves it. If you have no Wi-Fi where the f
 2. Choose how the photo fills the screen, and adjust its colors if you like. The preview shows how it will look on ePaper.
 3. Tap **Show now**, or save it to an album on the frame.
 
-<div style={{textAlign:'center'}}><img src="https://raw.githubusercontent.com/aitjcize/wiki-documents/add-esp32-photoframe/sites/en/docs/Sensor/ePaper_Displays/Application/work_with_esp32_photoframe_images/app-edit.jpg" style={{width:260, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_ESP32_PhotoFrame/img/app-edit.jpg" alt="ESP Frame mobile app photo editing screen" style={{width:300, height:'auto'}}/></div>
 
 </TabItem>
 <TabItem value="no-app" label="Without the app">
@@ -199,7 +180,7 @@ The frame tests the network before it saves it. If you have no Wi-Fi where the f
 2. Drop a photo on the page. Drag the handle to compare the original with how it will look on ePaper.
 3. Click **Show now** (**Display** in firmware 2.27.0 and older), or **Upload** to save it on the frame.
 
-<div style={{textAlign:'center'}}><img src="https://raw.githubusercontent.com/aitjcize/wiki-documents/add-esp32-photoframe/sites/en/docs/Sensor/ePaper_Displays/Application/work_with_esp32_photoframe_images/web-interface.jpg" style={{width:700, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_ESP32_PhotoFrame/img/web-interface.jpg" alt="ESP32 PhotoFrame web interface photo preview" style={{width:700, height:'auto'}}/></div>
 
 </TabItem>
 </Tabs>
@@ -234,17 +215,21 @@ docker run -d \
 3. Wake the frame. In **Frames**, click **Add frame** and enter its address.
 4. In the frame's settings, turn on **Auto rotate**, edit a schedule, and choose **This server** as its source.
 
-<div style={{textAlign:'center'}}><img src="https://raw.githubusercontent.com/aitjcize/wiki-documents/add-esp32-photoframe/sites/en/docs/Sensor/ePaper_Displays/Application/work_with_esp32_photoframe_images/server-picture-style.jpg" style={{width:700, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reTerminal_ESP32_PhotoFrame/img/server-picture-style.jpg" alt="ESP32 PhotoFrame companion server picture style settings" style={{width:700, height:'auto'}}/></div>
 
 To use the frame in Home Assistant, install the [ESP32 PhotoFrame integration](https://github.com/aitjcize/ha-esp32-photoframe).
 
 ## Buttons
+
+<div class="table-center">
 
 | Device | Wake | Next picture | Clear the screen |
 | --- | --- | --- | --- |
 | reTerminal E1001, E1002, E1003 | Green button | Left button | Right button |
 | reTerminal E1004 | Refresh button | Right button | Left button |
 | XIAO EE02, EE03, EE04, EE05 | Button 3 | Button 1 | Button 2 |
+
+</div>
 
 To change the Wi-Fi network, hold the wake button for 5 seconds while the frame is awake, then repeat Step 2. All other settings are kept.
 
