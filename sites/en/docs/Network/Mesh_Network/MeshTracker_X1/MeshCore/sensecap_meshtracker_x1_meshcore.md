@@ -27,6 +27,9 @@ url: https://wiki.seeedstudio.com/sensecap_meshtracker_x1_meshcore/
 
 ## Firmware Flashing
 
+<Tabs defaultValue="usb">
+<TabItem value="usb" label="USB">
+
 <Tabs>
 <TabItem value="111" label="Via Web Flasher">
 
@@ -142,7 +145,76 @@ Drag the downloaded UF2 file to the pop-out disk.
 The disk will disappear after the firmware is successfully flashed. At this point there is no firmware in the device, so the device will automatically reboot.
 
 </TabItem>
+</Tabs>
 
+</TabItem>
+
+<TabItem value="ota" label="OTA">
+
+Use **nRF Device Firmware Update** to install the MeshCore **Companion Bluetooth** firmware over the air. Start with a charged X1 that is visible over Bluetooth.
+
+1. Open [MeshCore releases](https://github.com/meshcore-dev/MeshCore/releases) and choose a **Companion** release. Expand **Assets** and select **Show all assets** if needed.
+
+   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/OTA/meshcore-assets.png" alt="Expand Assets on the GitHub release page" width={940} height="auto" /></p>
+
+2. Save the X1 Bluetooth package to your phone. Look for `MeshTracker_X1_companion_radio_ble-` followed by the build number and `.zip`, for example `MeshTracker_X1_companion_radio_ble-v1.17.1-d929643.zip`. **Keep the ZIP intact.** Skip the USB, repeater and room server builds.
+
+   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/OTA/meshcore-zip.png" alt="The underlined ZIP is the firmware download for this example" width={940} height="auto" /></p>
+
+3. Note your X1’s Bluetooth name, then disconnect it from the companion app. Follow the steps for your phone below.
+
+<Tabs defaultValue="android">
+<TabItem value="android" label="Android">
+
+Install **nRF Device Firmware Update** by Nordic Semiconductor from [Google Play](https://play.google.com/store/apps/details?id=no.nordicsemi.android.dfu). Turn on Bluetooth and allow the app to scan for nearby devices.
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/OTA/DFU_OTA_APP.png" alt="nRF Device Firmware Update by Nordic Semiconductor in the App Store" width={420} height="auto" /></p>
+
+1. Open **nRF Device Firmware Update**. Tap **Select** next to **File** and choose the MeshCore Bluetooth ZIP.
+2. Tap **Select** next to **Device** and choose your X1 by its current Bluetooth name.
+3. Tap **Upload**. Leave the app open as the X1 enters DFU mode and the upload begins. Keep the phone nearby until **Completed** appears.
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/OTA/DFU_Android_MeshCore.jpg" alt="Android showing Completed for the MeshCore Bluetooth ZIP" width={320} height="auto" /></p>
+
+</TabItem>
+
+<TabItem value="ios" label="iOS">
+
+Install **nRF Device Firmware Update** by Nordic Semiconductor from the [App Store](https://apps.apple.com/us/app/nrf-device-firmware-update/id1624454660). Turn on Bluetooth and allow the app to scan for nearby devices.
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/OTA/DFU_OTA_APP.png" alt="nRF Device Firmware Update by Nordic Semiconductor in the App Store" width={420} height="auto" /></p>
+
+On iPhone, refresh the Bluetooth pairing **after the X1 enters DFU mode and before the firmware starts uploading**.
+
+1. Open **nRF Device Firmware Update**. Tap **File → Select** and choose the MeshCore Bluetooth ZIP. Tap **Device → Select** and choose your X1 by its current name, such as `MeshCore-2`.
+2. Tap **Upload**. Wait for a green check next to **Bootloader enabled** and the message **Initializing DFU…**. At this point, open the iOS app switcher and swipe the **nRF Device Firmware Update** card up to force quit the app. Leave the X1 powered on.
+
+   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/OTA/DFU_IOS_Enter_DFU_then_clear_the_app.png" alt="Bootloader enabled and Initializing DFU before closing the iOS app" width={320} height="auto" /></p>
+
+:::warning
+If **Uploading firmware…** or a transfer percentage is already visible, let the transfer finish. Do not force quit the app, forget the device or switch off the X1 during an active transfer.
+:::
+
+3. Open **Settings → Bluetooth**. Tap the information button **ⓘ** next to the X1, select **Forget This Device**, then confirm **Forget Device**. This clears the saved pairing so iOS can connect to the bootloader.
+
+   <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/OTA/DFU_OTA_IOS_Forget_Device.png" alt="Forget This Device and confirm Forget Device for MTX1_DFU" width={320} height="auto" /></p>
+
+4. Reopen **nRF Device Firmware Update**. Select the same ZIP again if needed. Tap **Device → Select** and choose **`X1DFU`**. The X1 in the example appears as **`MTX1_DFU`**. Use the DFU entry for your tracker.
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/OTA/DFU_OTA_ING.png" alt="Firmware uploading to MTX1_DFU on iPhone" width={320} height="auto" /></p>
+
+5. Tap **Upload** again. Wait for **DFU initialized**, then **Uploading firmware…**. Keep the phone awake and the app open until **Completed** appears.
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/OTA/DFU_OTA_IOS_Succeed.png" alt="All four progress indicators checked on iPhone" width={320} height="auto" /></p>
+
+</TabItem>
+</Tabs>
+
+**Verify the update**
+
+After **Completed** appears, wait for the X1 to restart. Open MeshCore, reconnect to the tracker, pair again if prompted and check the firmware version. If the X1 fails to restart, follow [Firmware Update Failed / OTA Recovery](#troubleshooting).
+
+</TabItem>
 </Tabs>
 
 ## Configuration
@@ -412,7 +484,7 @@ To successfully enter the DFU mode, you need to perform this operation quickly. 
 ### Bootloader Installation
 
 
-- [Bootloader download](https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/Bootloader.zip)
+- [Bootloader download](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/BootloaderX1.zip)
 
 :::danger note
 When you are flashing the bootloader, please make sure the cable connection is stable and **DO NOT** disconnect it during the flash process.
@@ -480,19 +552,19 @@ In the terminal or command prompt, navigate to the directory where you downloade
 - **For Windows**:
 
 ```
-adafruit-nrfutil --verbose dfu serial --package Bootloader.zip -p COMxx -b 115200 --singlebank --touch 1200
+adafruit-nrfutil --verbose dfu serial --package BootloaderX1.zip -p COMxx -b 115200 --singlebank --touch 1200
 ```
 
 Please change COMXX to your COM number. For example, if your device is on com6, change the command to be:
 
-`adafruit-nrfutil --verbose dfu serial --package Bootloader.zip -p **COM6** -b 115200 --singlebank --touch 1200`
+`adafruit-nrfutil --verbose dfu serial --package BootloaderX1.zip -p **COM6** -b 115200 --singlebank --touch 1200`
 
  Some of the devices will change their port number after you enter this command. So if the installation fails, check the port number again.
 
 - **For others**:
 
 ```
-adafruit-nrfutil --verbose dfu serial --package Bootloader.zip -p /dev/tty.SLAB_USBtoUART -b 115200 --singlebank --touch 1200
+adafruit-nrfutil --verbose dfu serial --package BootloaderX1.zip -p /dev/tty.SLAB_USBtoUART -b 115200 --singlebank --touch 1200
 ```
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/flash-success.png" alt="pir" width={800} height="auto" /></p>
