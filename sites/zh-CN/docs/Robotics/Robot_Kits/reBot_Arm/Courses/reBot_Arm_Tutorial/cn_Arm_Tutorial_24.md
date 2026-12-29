@@ -23,19 +23,16 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 5 阶段 · 第 24 章 · 理论</span>
-    <h2>24. 正运动学、逆运动学与雅可比矩阵</h2>
-    <p>
-      解释机械臂如何从关节角计算末端位置，以及如何根据目标位置求解关节角。
-    </p>
+    <span className="eyebrow">第 5 阶段 · 第 24 章</span>
+    <h1>正运动学、逆运动学与雅可比矩阵</h1>
+    <p>从关节空间与笛卡尔空间出发，理解正运动学、逆运动学、雅可比矩阵和奇异点。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">正运动学</a>
     </div>
   </div>
 </section>
@@ -77,30 +74,41 @@ import 'katex/dist/katex.min.css';
 | 控制难度 | 直接（发给电机） | 间接（要先 IK 算关节角，再发给电机） |
 | 典型用途 | 自由运动、避障、回原位 | 抓取、焊接、喷涂、跟踪轨迹 |
 
-<grid>
-<column width-ratio="0.333333">
+<div className="course-comparison">
+
+<div>
+
 **例子 1：写字机器人**
 | 任务 | 用哪个空间 |
 |-|-|
 | 让电机 1 转 30°、电机 2 转 45° | 关节空间（直接发角度） |
 | 让笔尖沿"福"字笔画走直线 | 笛卡尔空间（要算每点对应的关节角） |
-</column>
-<column width-ratio="0.333333">
+
+</div>
+
+<div>
+
 **例子 2：抓取杯子（不考虑路径）**
 | 阶段 | 用哪个空间 |
 |-|-|
 | 从 home 位移到杯子附近 | 关节空间（简单匀速，安全） |
 | 最后几厘米精确对位杯口 | 笛卡尔空间（要 XYZ 一致接近） |
 | 抬起来放到架子 | 关节空间（不要求末端走直线） |
-</column>
-<column width-ratio="0.333333">
+
+</div>
+
+<div>
+
 **例子 3：焊接汽车**
 | 任务 | 用哪个空间 |
 |-|-|
 | 焊枪沿焊缝走直线 | 笛卡尔空间（直线 = 焊缝） |
 | 抬起焊枪换位置 | 关节空间（快就行） |
-</column>
-</grid>
+
+</div>
+
+
+</div>
 
 ## **正运动学 vs 逆运动学**
 
@@ -116,22 +124,32 @@ import 'katex/dist/katex.min.css';
 | 解 | ✅ 唯一 | ❌ 多解/无解 |
 | 计算 | 简单（直接套公式） | 复杂（要解方程/迭代） |
 
-<grid>
-<column width-ratio="0.500000">
+<div className="course-comparison">
+
+<div>
+
 **正运动学干啥用**
 - 显示：把关节角实时画成 3D 模型（ROS RViz、游戏角色）
 - 验证：算出来的末端位姿对不对
 - 标定：对比理论位姿和实际位姿
 - 简单控制：按预设角度序列走
-</column>
-<column width-ratio="0.500000">
+
+</div>
+
+<div>
+
 **逆运动学干啥用**
 - 抓取：相机看到物体 → 算关节角 → 控制机械臂
 - 焊接/喷涂：末端必须沿指定轨迹走
 - 人形机器人：脚要踩在指定地面点
 - 任何"想去某地"的场景
-</column>
-</grid>
+
+</div>
+
+
+</div>
+
+<a id="course-topic"></a>
 
 ## 正运动学
 
@@ -308,7 +326,7 @@ $$\dot{q} = J^{-1} \cdot v_{end}$$
 
 雅可比把 IK 的非线性方程"局部拍平"成线性方程，反解速度积分就能逼到目标位姿。
 
-## **奇异点**
+### **奇异点**
 
 某个姿态下，**关节怎么动，末端都不动**——或者**末端怎么动都做不到**。
 
@@ -340,24 +358,38 @@ $$\dot{q} = J^{-1} \cdot v_{end}$$
 
 **怎么应对**
 
-<grid>
-<column width-ratio="0.250000">
+<div className="course-comparison">
+
+<div>
+
 **阻尼伪逆 DLS**
 给手册加点"摩擦"，不让它爆炸
-</column>
-<column width-ratio="0.250000">
+
+</div>
+
+<div>
+
 **改路径**
 提前规划好，绕开奇异区
-</column>
-<column width-ratio="0.250000">
+
+</div>
+
+<div>
+
 **降速**
 接近奇异时减速，给自己反应时间
-</column>
-<column width-ratio="0.250000">
+
+</div>
+
+<div>
+
 **换姿态**
 同一个目标位姿，挑不奇异的解
-</column>
-</grid>
+
+</div>
+
+
+</div>
 
 **奇异点的两种**
 
@@ -372,14 +404,19 @@ $$\dot{q} = J^{-1} \cdot v_{end}$$
 
 想象你要算 25 × 4。
 
-<grid>
-<column width-ratio="0.500000">
+<div className="course-comparison">
+
+<div>
+
 **方法 A（解析）**：
 > 记住"任何数 × 4 = × 2 再 × 2"——算出 50 再 × 2 = 100
 > 
 > 一步到位，精确
-</column>
-<column width-ratio="0.500000">
+
+</div>
+
+<div>
+
 **方法 B（数值）**：
 > 猜一个答案（比如 90）
 > 
@@ -390,8 +427,11 @@ $$\dot{q} = J^{-1} \cdot v_{end}$$
 > 再调（猜 100），正好
 > 
 > 迭代几次凑对
-</column>
-</grid>
+
+</div>
+
+
+</div>
 
 **两种都能算出来，思路完全不同**。
 
@@ -413,20 +453,28 @@ $$\theta_1 = \text{atan2}(...)$$
 
 $$\theta_2 = \text{acos}(...)$$
 
-<grid>
-<column width-ratio="0.500000">
+<div className="course-comparison">
+
+<div>
+
 **好处**：
 - 一行代码算出来
 - 没有迭代误差
 - 可以列出所有解
-</column>
-<column width-ratio="0.500000">
+
+</div>
+
+<div>
+
 **坏处**：
 - 不是所有机器人都有解
 - 关节多、结构复杂时方程解不出
 - 一旦机器人改了，公式全得重写
-</column>
-</grid>
+
+</div>
+
+
+</div>
 
 **数值 IK 是什么**
 
@@ -437,20 +485,28 @@ $$\theta_2 = \text{acos}(...)$$
 > 3. 没近就再弯
 > 4. 重复到够近
 
-<grid>
-<column width-ratio="0.500000">
+<div className="course-comparison">
+
+<div>
+
 **好处**：
 - 任何机器人都能用
 - 不用想方程
 - 加约束容易
-</column>
-<column width-ratio="0.500000">
+
+</div>
+
+<div>
+
 **坏处**：
 - 慢（要迭代）
 - 可能卡在错的解
 - 奇异点会爆
-</column>
-</grid>
+
+</div>
+
+
+</div>
 
 **适用场景**
 

@@ -28,22 +28,16 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_39/
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 8 · Chapter 39 · Practice</span>
-    <h2>39. Synchronizing the Real and Simulated Arms</h2>
-    <p>
-      Chapter 39 of the Seeed Physical AI Beginner's Course — Real-to-Sim synchronization: mapping the real arm's joint states into MuJoCo in real time, DM and RS unit conversion, communication frequencies, UDP versus ROS2, state refresh and latency, gripper state synchronization, the safety design of the sync program, and two demo workflows.
-    </p>
+    <span className="eyebrow">Stage 8 · Chapter 39</span>
+    <h1>Synchronizing the Real and Simulated Arms</h1>
+    <p>Synchronize real joint states with simulation and check joint mappings, feedback latency, and safety interlocks.</p>
     <div className="hero-actions">
       <a href="#overview">Chapter overview</a>
-      <a href="#units">Units and frequencies</a>
-      <a href="#transport">UDP, Socket or ROS2</a>
-      <a href="#safety">Safety design</a>
+      <a href="#demos">Synchronization demos</a>
     </div>
   </div>
 </section>
@@ -337,6 +331,8 @@ Before disabling, if the arm is not near the zero pose (any joint's absolute ang
 ---
 
 ## 39.8 Practice Demos
+
+<a id="demos"></a>
 
 ### Demo 1: Synchronizing the Real Arm to MuJoCo
 

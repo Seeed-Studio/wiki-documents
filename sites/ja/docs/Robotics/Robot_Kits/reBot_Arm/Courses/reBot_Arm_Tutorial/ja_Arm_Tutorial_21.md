@@ -24,22 +24,16 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_2
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 4 · 第21章 · 実践</span>
-    <h2>21. Isaac GR00T を用いた reBot Arm のファインチューニング</h2>
-    <p>
-      Seeed Physical AI ビギナーコース第21章では、環境構築、
-      ファウンデーションモデルのダウンロード、データセットパスの設定、単一 GPU / 複数 GPU でのファインチューニング、
-      VRAM と loss の監視、チェックポイント保存、実機での推論、トラブルシューティング、
-      そして学習のコツについて解説します。
-    </p>
+    <span className="eyebrow">ステージ 4 · 第21章</span>
+    <h1>Isaac GR00T による reBot Arm のファインチューニング</h1>
+    <p>自分のデータセットで Isaac GR00T をファインチューニングし、学習ログを確認して推論用チェックポイントを選びます。</p>
     <div className="hero-actions">
-      <a href="#環境">Environment</a>
-      <a href="#single-gpu">Fine-tuning</a>
-      <a href="#inference">Inference</a>
+      <a href="#overview">章の概要</a>
+      <a href="#single-gpu">ファインチューニング</a>
     </div>
   </div>
 </section>
@@ -62,21 +56,16 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-<section className="section-card">
-  <p>この章は <strong>LeRobot + GR00T N1.7</strong>（<code>nvidia/GR00T-N1.7-3B</code>）を前提としています。第20章で作成したデータセットが準備できていることを確認してください。</p>
+<p>この章は <strong>LeRobot + GR00T N1.7</strong>（<code>nvidia/GR00T-N1.7-3B</code>）を前提としています。第20章で作成したデータセットが準備できていることを確認してください。</p>
 
   <div className="image-frame">
     <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-01.png" alt="Isaac GR00T によるファインチューニング" />
   </div>
-</section>
+
+<a id="overview"></a>
+<a id="environment"></a>
 
 ## 21.1 環境構築
-
-<section id="環境" className="section-card">
-  <div className="section-title">
-    <span>Environment</span>
-    <h2>21.1 環境構築</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-02.png" alt="環境構築" />
@@ -136,15 +125,9 @@ huggingface-cli login
 wandb login   # optional, for training curve visualization
 ```
 
-</section>
+<a id="foundation-model"></a>
 
 ## 21.2 ファウンデーションモデルのダウンロード
-
-<section id="foundation-model" className="section-card">
-  <div className="section-title">
-    <span>Model</span>
-    <h2>21.2 ファウンデーションモデルのダウンロード</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-03.png" alt="ファウンデーションモデルのダウンロード" />
@@ -173,15 +156,9 @@ huggingface-cli download nvidia/Cosmos-Reason2-2B
 現時点の LeRobot がサポートしている GR00T は **N1.7** のみです。N1.5 を使うには旧バージョン `lerobot==0.5.1` を固定する必要があり、本チュートリアルでは扱いません。
 :::
 
-</section>
+<a id="dataset-path"></a>
 
 ## 21.3 データセットパスの設定
-
-<section id="dataset-path" className="section-card">
-  <div className="section-title">
-    <span>Dataset path</span>
-    <h2>21.3 データセットパスの設定</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-04.png" alt="データセットパスの設定" />
@@ -206,15 +183,9 @@ export DATASET_REPO_ID="${HF_USER}/rebot_vla_pick_cube"
 
 Hub 上のデータセットに、第20章で作成した `meta/modality.json` が含まれていることを確認してください。
 
-</section>
+<a id="single-gpu"></a>
 
 ## 21.4 単一 GPU でのファインチューニング開始
-
-<section id="single-gpu" className="section-card">
-  <div className="section-title">
-    <span>Fine-tuning</span>
-    <h2>21.4 単一 GPU でのファインチューニング開始</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-05.png" alt="単一 GPU でのファインチューニング" />
@@ -278,15 +249,9 @@ Hub にアップロードせずローカルのみに保存したい場合：
 --policy.push_to_hub=false
 ```
 
-</section>
+<a id="multi-gpu"></a>
 
 ## 21.5 複数 GPU でのファインチューニング開始
-
-<section id="multi-gpu" className="section-card">
-  <div className="section-title">
-    <span>Multi-GPU</span>
-    <h2>21.5 複数 GPU でのファインチューニング開始</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-06.png" alt="複数 GPU でのファインチューニング" />
@@ -333,15 +298,9 @@ accelerate launch \
   --job_name=rebot_groot_multi_gpu
 ```
 
-</section>
+<a id="monitoring"></a>
 
 ## 21.6 VRAM、損失、およびトレーニングログのモニタリング
-
-<section id="monitoring" className="section-card">
-  <div className="section-title">
-    <span>モニタリング</span>
-    <h2>21.6 VRAM、損失、およびトレーニングログのモニタリング</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-07.png" alt="VRAM、損失、およびトレーニングログのモニタリング" />
@@ -377,15 +336,9 @@ tail -f ${OUTPUT_DIR}/logs/*.log
 
 または W&B のオフライン／オンラインダッシュボードを参照します。
 
-</section>
+<a id="checkpoints"></a>
 
 ## 21.7 チェックポイントの保存
-
-<section id="checkpoints" className="section-card">
-  <div className="section-title">
-    <span>チェックポイント</span>
-    <h2>21.7 チェックポイントの保存</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-08.png" alt="チェックポイントの保存" />
@@ -421,15 +374,9 @@ huggingface-cli upload ${REPO_ID} \
   outputs/train/${REPO_ID}/checkpoints/last/pretrained_model
 ```
 
-</section>
+<a id="inference"></a>
 
 ## 21.8 実機ロボットでの推論と評価
-
-<section id="inference" className="section-card">
-  <div className="section-title">
-    <span>推論</span>
-    <h2>21.8 実機ロボットでの推論と評価</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-09.png" alt="実機ロボットでの推論と評価" />
@@ -502,15 +449,9 @@ lerobot-rollout \
 
 RTC によってジッタが発生する場合は、`--inference.rtc.enabled=false` を設定します。`queue_threshold` は 2〜5 を推奨します（0 に設定すると再推論が頻発し、ジッタが発生しやすくなります）。
 
-</section>
+<a id="troubleshooting"></a>
 
 ## 21.9 トラブルシューティング FAQ
-
-<section id="troubleshooting" className="section-card">
-  <div className="section-title">
-    <span>トラブルシューティング</span>
-    <h2>21.9 トラブルシューティング FAQ</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-10.png" alt="トラブルシューティング FAQ" />
@@ -556,15 +497,9 @@ nvidia-smi
 
 通常、評価時のカメラキー名がトレーニング時と一致していないことが原因です。`--robot.cameras` のキー名を確認してください。
 
-</section>
+<a id="improvements"></a>
 
 ## 21.10 トレーニング改善の提案
-
-<section id="improvements" className="section-card">
-  <div className="section-title">
-    <span>改善</span>
-    <h2>21.10 トレーニング改善の提案</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-11.png" alt="トレーニング改善の提案" />
@@ -579,15 +514,9 @@ nvidia-smi
 | 推論 | まず `n_action_steps=20` を試します（トレーニング時の `chunk_size=40` 以下である必要があります）、その後 RTC をチューニングします |
 | イテレーション | 失敗ケースのデータを収集 -> データセットをマージ -> 継続してファインチューニング |
 
-</section>
+<a id="summary"></a>
 
 ## 21.11 章のまとめ
-
-<section id="summary" className="section-card">
-  <div className="section-title">
-    <span>まとめ</span>
-    <h2>21.11 章のまとめ</h2>
-  </div>
 
 - 環境：`pip install "lerobot[groot,training]"` + Flash Attention + **ファインチューニングには 40 GB 以上の GPU**（推論のみなら 16 GB）。
 - 基盤モデル：`nvidia/GR00T-N1.7-3B`（バックボーンは `Cosmos-Reason2-2B`）。
@@ -598,7 +527,5 @@ nvidia-smi
 - チェックポイントは `outputs/train/<REPO_ID>/checkpoints/last/pretrained_model` にあります。
 
 この章を完了すると、自然言語の指示で reBot Arm 上の VLA ポリシーを動作させられるようになっているはずです。結果が思わしくない場合は、まず第 20 章に戻ってデータ品質を確認し、その後デモンストレーション数を増やしてファインチューニングを繰り返してください。
-
-</section>
 
 </div>

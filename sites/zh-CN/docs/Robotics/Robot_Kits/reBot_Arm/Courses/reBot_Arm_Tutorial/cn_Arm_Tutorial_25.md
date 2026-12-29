@@ -23,19 +23,16 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 5 阶段 · 第 25 章 · 理论</span>
-    <h2>25. 轨迹规划与机械臂控制</h2>
-    <p>
-      让用户理解机械臂如何从目标姿态生成平稳、安全的连续运动。
-    </p>
+    <span className="eyebrow">第 5 阶段 · 第 25 章</span>
+    <h1>轨迹规划与机械臂控制</h1>
+    <p>比较路径与轨迹、线性与多项式插值，理解平滑运动所需的控制与补偿。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">轨迹插值</a>
     </div>
   </div>
 </section>
@@ -154,45 +151,63 @@ import 'katex/dist/katex.min.css';
 | 自由搬运 | 关节空间 | 不用关心末端走啥 |
 | 抓取后放下 | 关节空间 | 不需要走直线 |
 
-## 线性插值
+<a id="course-topic"></a>
+
+### 线性插值
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-25cn/ch25-04cn.jpg" alt="" />
 </div>
 
-<grid>
-<column width-ratio="0.500000">
+<div className="course-comparison">
+
+<div>
+
 关节空间轨迹：
 `θ(t) = θ_start + (θ_end - θ_start) × t`
 关节从 0° 平滑变到 90°，中间每 10% 取一个值。
-</column>
-<column width-ratio="0.500000">
+
+</div>
+
+<div>
+
 位置空间轨迹：
 `p(t) = p_start + (p_end - p_start) × t`
 末端从 (0, 0, 0) 直线走到 (1, 0, 0)，中间位置 = 起点 + 比例 × 方向。
-</column>
-</grid>
+
+</div>
+
+
+</div>
 
 优点 & 缺点
 
-<grid>
-<column width-ratio="0.500000">
+<div className="course-comparison">
+
+<div>
+
 优点：
 - 简单、好算
 - 一行代码搞定
 - 实时性高
-</column>
-<column width-ratio="0.500000">
+
+</div>
+
+<div>
+
 缺点：
 - 速度突变（起点/终点速度 ≠ 中间）
 - 启停时机械臂会"顿一下"
 - 不适合高精度任务
-</column>
-</grid>
+
+</div>
+
+
+</div>
 
 启停的"顿"是核心问题——所以更精细的轨迹用三次/五次多项式。
 
-## **多项式插值**
+### **多项式插值**
 
 **为什么需要多项式**
 

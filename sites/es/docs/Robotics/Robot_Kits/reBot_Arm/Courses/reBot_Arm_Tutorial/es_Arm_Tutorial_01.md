@@ -26,17 +26,13 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 1 · Capítulo 1 · Teoría</span>
-    <h2>1. Conociendo los robots y la IA Física</h2>
-    <p>
-      Capítulo 1 del Curso para Principiantes de Seeed Physical AI: comprende qué son los robots y
-      los brazos robóticos, los grados de libertad y la diferencia entre el control tradicional, el aprendizaje por imitación
-      y VLA.
-    </p>
+    <span className="eyebrow">Etapa 1 · Capítulo 1</span>
+    <h1>Conociendo los robots y la IA física</h1>
+    <p>Aprenda cómo los robots perciben, deciden y actúan, y compare el control tradicional, el aprendizaje por imitación y VLA en un brazo robótico.</p>
     <div className="hero-actions">
       <a href="#objectives">Objetivos de aprendizaje</a>
       <a href="#paradigms">Paradigmas de control</a>
@@ -44,13 +40,10 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </section>
 
-## 1.1 Objetivos de aprendizaje
+<a id="overview"></a>
+<a id="objectives"></a>
 
-<section id="objectives" className="section-card">
-  <div className="section-title">
-    <span>Objetivos</span>
-    <h2>1.1 Objetivos de aprendizaje</h2>
-  </div>
+## 1.1 Objetivos de aprendizaje
 
 Después de completar este capítulo, deberías ser capaz de:
 
@@ -62,15 +55,9 @@ Después de completar este capítulo, deberías ser capaz de:
 6. Describir la composición de un sistema completo de brazo robótico de inteligencia encarnada.
 7. Comprender el papel de reBot Arm en todo el sistema de inteligencia encarnada.
 
-</section>
+<a id="robot"></a>
 
 ## 1.2 ¿Qué es un robot?
-
-<section id="robot" className="section-card">
-  <div className="section-title">
-    <span>Fundamentos</span>
-    <h2>1.2 ¿Qué es un robot?</h2>
-  </div>
 
 Un robot no es simplemente una máquina que se parece a un humano. Desde una perspectiva funcional, un robot es un sistema que puede:
 
@@ -102,15 +89,9 @@ Las máquinas ordinarias suelen trabajar de una manera fija. Por ejemplo:
 
 Los robots, en cambio, suelen tener capacidades más fuertes de percepción de estado, control por programa y ejecución de tareas. Por ejemplo, un brazo robótico puede controlar múltiples articulaciones para moverse a diferentes posturas según distintas posiciones objetivo.
 
-</section>
+<a id="arm"></a>
 
 ## 1.3 ¿Qué es un brazo robótico?
-
-<section id="arm" className="section-card">
-  <div className="section-title">
-    <span>Fundamentos</span>
-    <h2>1.3 ¿Qué es un brazo robótico?</h2>
-  </div>
 
 Un brazo robótico es un mecanismo robótico compuesto por múltiples articulaciones y eslabones. Mediante el movimiento coordinado de múltiples articulaciones, lleva el efector final a una posición y postura especificadas, y completa tareas como agarre, manipulación, montaje, pulido y soldadura.
 
@@ -147,15 +128,9 @@ Seis grados de libertad no significa que el brazo robótico tenga solo seis moto
 
 Un brazo robótico también se ve afectado por factores como las longitudes de los eslabones, los límites de las articulaciones, las singularidades y las colisiones.
 
-</section>
+<a id="paradigms"></a>
 
 ## 1.4 Control tradicional, aprendizaje por imitación y VLA
-
-<section id="paradigms" className="section-card">
-  <div className="section-title">
-    <span>Paradigmas</span>
-    <h2>1.4 Control tradicional, aprendizaje por imitación y VLA</h2>
-  </div>
 
 Un brazo robótico puede obtener acciones mediante diferentes métodos.
 
@@ -191,22 +166,14 @@ Por ejemplo:
 Pon el bloque rojo de la izquierda dentro de la caja.
 :::
 
-</section>
+<a id="role"></a>
 
 ## 1.5 El papel de reBot Arm en el curso
-
-<section id="role" className="section-card">
-  <div className="section-title">
-    <span>Plataforma práctica</span>
-    <h2>1.5 El papel de reBot Arm en el curso</h2>
-  </div>
 
 reBot Arm es la plataforma práctica unificada para todo el curso. Más adelante, lo utilizaremos para completar:
 
 <div className="image-frame" style={{margin: '0.5rem 0'}}>
   <img width={560} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-1/ch1-08.png" alt="El papel de reBot Arm" />
 </div>
-
-</section>
 
 </div>

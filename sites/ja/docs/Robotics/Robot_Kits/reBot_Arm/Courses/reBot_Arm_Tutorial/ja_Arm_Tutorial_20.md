@@ -25,22 +25,16 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_2
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 4 · 第20章 · 実践</span>
-    <h2>20. reBot VLA データセットの準備</h2>
-    <p>
-      Seeed Physical AI Beginner's Course 第20章 — 前提条件、LeRobot データセットの確認、
-      言語タスク記述の追加、state/action/camera キーの設定、
-      meta/modality.json の作成、embodiment タグの設定、関節順序と次元の検証、
-      およびマルチタスク構成について説明します。
-    </p>
+    <span className="eyebrow">ステージ 4 · 第20章</span>
+    <h1>reBot VLA データセットの準備</h1>
+    <p>記録済みの LeRobot データに言語注釈を加え、モダリティ定義と次元を確認して GR00T 用に準備します。</p>
     <div className="hero-actions">
-      <a href="#データセットを確認">データセットを確認</a>
+      <a href="#overview">章の概要</a>
       <a href="#modality-json">modality.json</a>
-      <a href="#品質チェックリスト">チェックリスト</a>
     </div>
   </div>
 </section>
@@ -63,21 +57,16 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-<section className="section-card">
-  <p>GR00T は LeRobot 上で <strong>LeRobotDataset v2/v3 形式</strong> を使用し、さらに state、action、video、annotation の意味的な分割を記述するために <code>meta/modality.json</code> を必要とします。本章では、すでに reBot Arm 上で <code>lerobot-record</code> を用いて ACT データを収集済みであることを前提とし、次にそれを VLA 学習用データへとアップグレードしていきます。</p>
+<p>GR00T は LeRobot 上で <strong>LeRobotDataset v2/v3 形式</strong> を使用し、さらに state、action、video、annotation の意味的な分割を記述するために <code>meta/modality.json</code> を必要とします。本章では、すでに reBot Arm 上で <code>lerobot-record</code> を用いて ACT データを収集済みであることを前提とし、次にそれを VLA 学習用データへとアップグレードしていきます。</p>
 
   <div className="image-frame">
     <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-01.png" alt="reBot VLA データセットの準備" />
   </div>
-</section>
+
+<a id="overview"></a>
+<a id="prerequisites"></a>
 
 ## 20.1 前提条件
-
-<section id="prerequisites" className="section-card">
-  <div className="section-title">
-    <span>前提条件</span>
-    <h2>20.1 前提条件</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-02.png" alt="前提条件" />
@@ -106,15 +95,9 @@ RS を使用する前に、CAN を設定します：`sudo ip link set can0 type 
 - [reBot B601-DM LeRobot チュートリアル](https://wiki.seeedstudio.com/ja/rebot_arm_b601_dm_lerobot/)
 - [GR00T データ準備](https://nvidia-isaac-gr00t.mintlify.app/guides/data-preparation)
 
-</section>
+<a id="check-dataset"></a>
 
 ## 20.2 LeRobot データセットの確認
-
-<section id="check-dataset" className="section-card">
-  <div className="section-title">
-    <span>データセットを確認</span>
-    <h2>20.2 LeRobot データセットの確認</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-03.png" alt="LeRobot データセットの確認" />
@@ -167,15 +150,9 @@ print("Frame 0 action shape:", dataset[0]["action"].shape)
 state/action が 7 次元でない場合、記録時のロボット設定が誤っていたことを意味します；`lerobot-record` に戻ってトラブルシュートしてください。**次元を埋めるために `modality.json` を無理に編集しないでください。**
 :::
 
-</section>
+<a id="language"></a>
 
 ## 20.3 言語タスク記述の追加
-
-<section id="language" className="section-card">
-  <div className="section-title">
-    <span>言語</span>
-    <h2>20.3 言語タスク記述の追加</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-04.png" alt="言語タスク記述の追加" />
@@ -230,15 +207,9 @@ lerobot-record \
 4. **中国語でも英語でも構いません** が、学習と推論の間で言語は一貫させてください。
 5. 1 つのデータポイントに対して複数の言い回しを避ける（特に初期のファインチューニング段階）。
 
-</section>
+<a id="state-action-keys"></a>
 
 ## 20.4 State キーと Action キーの設定
-
-<section id="state-action-keys" className="section-card">
-  <div className="section-title">
-    <span>State &amp; Action</span>
-    <h2>20.4 State キーと Action キーの設定</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-05.png" alt="State キーと Action キーの設定" />
@@ -265,15 +236,9 @@ GR00T の `modality.json` では、上記 7 次元を 2 つの意味的キーに
 Python のスライスは半開区間です：`"end": 6` はインデックス 5 までを意味し、`"start": 6, "end": 7` はインデックス 6 を意味します。
 :::
 
-</section>
+<a id="camera-keys"></a>
 
 ## 20.5 カメラキーの設定
-
-<section id="camera-keys" className="section-card">
-  <div className="section-title">
-    <span>Camera</span>
-    <h2>20.5 カメラキーの設定</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-06.png" alt="カメラキーの設定" />
@@ -314,15 +279,9 @@ GR00T は、`modality.json` の `video` フィールドを通じて、データ�
 lerobot-find-cameras opencv
 ```
 
-</section>
+<a id="modality-json"></a>
 
 ## 20.6 meta/modality.json の作成
-
-<section id="modality-json" className="section-card">
-  <div className="section-title">
-    <span>modality.json</span>
-    <h2>20.6 meta/modality.json の作成</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-07.png" alt="meta/modality.json の作成" />
@@ -380,15 +339,9 @@ lerobot-find-cameras opencv
 データセットにタスクが 1 つしかなく、`task_index` フィールドがない場合は、まず `lerobot-record` が `tasks.jsonl` を書き出していることを確認してください。そうでないと GR00T は言語条件を読み取れません。
 :::
 
-</section>
+<a id="embodiment-tag"></a>
 
 ## 20.7 Embodiment タグの設定
-
-<section id="embodiment-tag" className="section-card">
-  <div className="section-title">
-    <span>Embodiment tag</span>
-    <h2>20.7 Embodiment タグの設定</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-08.png" alt="Embodiment タグの設定" />
@@ -410,15 +363,9 @@ embodiment_tag = new_embodiment
 reBot のデータに対して `LIBERO_PANDA`、`DROID`、`SIMPLER_ENV_GOOGLE` などの事前学習タグを使用しないでください。これらの state/action の次元と意味は reBot と一致しません。また、`libero_sim` という公式タグも存在しません。
 :::
 
-</section>
+<a id="verify"></a>
 
 ## 20.8 関節順序とデータ次元の確認
-
-<section id="verify" className="section-card">
-  <div className="section-title">
-    <span>Verify</span>
-    <h2>20.8 関節順序とデータ次元の確認</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-09.png" alt="関節順序とデータ次元の確認" />
@@ -474,15 +421,9 @@ print(ds.meta.stats["action"])
 
 ある次元で `min == max`（変動なし）となっている場合、その関節はデータ中で動いていません。学習から除外するか、データを取り直すことを検討してください。
 
-</section>
+<a id="multi-task"></a>
 
 ## 20.9 マルチタスクデータセットの構成
-
-<section id="multi-task" className="section-card">
-  <div className="section-title">
-    <span>Multi-task</span>
-    <h2>20.9 マルチタスクデータセットの構成</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-10.png" alt="マルチタスクデータセットの構成" />
@@ -513,15 +454,9 @@ LeRobot は（バージョンに依存しますが）マルチデータセット
 | マルチタスク（3 タスク） | 各タスク 30 エピソード以上 |
 | 位置の汎化 | 位置バリアントごとに 10 エピソード以上 |
 
-</section>
+<a id="quality"></a>
 
 ## 20.10 データ品質チェックリスト
-
-<section id="quality" className="section-card">
-  <div className="section-title">
-    <span>Checklist</span>
-    <h2>20.10 データ品質チェックリスト</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-20/ch20-11.png" alt="データ品質チェックリスト" />
@@ -547,22 +482,14 @@ lerobot-record ... --dataset.push_to_hub=true
 huggingface-cli upload ${HF_USER}/rebot_vla_pick_cube ~/.cache/huggingface/lerobot/seeed_rebot_b601_rs/pick_cube
 ```
 
-</section>
+<a id="summary"></a>
 
 ## 20.11 この章のまとめ
-
-<section id="summary" className="section-card">
-  <div className="section-title">
-    <span>Summary</span>
-    <h2>20.11 この章のまとめ</h2>
-  </div>
 
 - GR00T には標準的な LeRobot データ + **`meta/modality.json`** が必要です。
 - reBot の 7 次元ベクトルは `single_arm`（6）+ `gripper`（1）に分割されます。RS / DM も次元は同じで、異なるのはドライバパラメータだけです。
 - 言語は `tasks.jsonl` + `annotation.human.task_description` を通じて接続されます。
 - カメラキー名は、記録・モダリティ・推論の間で整合している必要があります。
 - 次の章では、準備したデータを使って `lerobot-train --policy.type=groot` を開始します。
-
-</section>
 
 </div>

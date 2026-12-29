@@ -28,22 +28,16 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_3
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 8 · 第39章 · 実践</span>
-    <h2>39. 実機アームとシミュレーションアームの同期</h2>
-    <p>
-      Seeed Physical AI Beginner's Course 第39章 — Real-to-Sim 同期：実機アームの関節状態をリアルタイムで MuJoCo にマッピングする方法、DM と RS の単位変換、通信周波数、UDP と ROS2 の比較、状態更新とレイテンシ、グリッパ状態の同期、同期プログラムの安全設計、そして 2 つのデモワークフローについて解説します。
-    </p>
+    <span className="eyebrow">ステージ 8 · 第39章</span>
+    <h1>実機アームとシミュレーションアームの同期</h1>
+    <p>実機の関節状態をシミュレーションと同期し、関節マッピング、フィードバック遅延、安全インターロックを確認します。</p>
     <div className="hero-actions">
-      <a href="#overview">本章の概要</a>
-      <a href="#units">単位と周波数</a>
-      <a href="#transport">UDP・Socket・ROS2 の比較</a>
-      <a href="#safety">安全設計</a>
+      <a href="#overview">章の概要</a>
+      <a href="#demos">同期デモ</a>
     </div>
   </div>
 </section>
@@ -338,6 +332,7 @@ def _begin_lowlevel_streaming(self, required_mode: str) -> None:
 
 ## 39.8 実践デモ
 
+<a id="demos"></a>
 ### デモ 1：実機アームを MuJoCo に同期
 
 #### 全体チェーン

@@ -27,21 +27,15 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_3
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 8 · Capítulo 36 · Práctica</span>
-    <h2>36. Ejecución del reBot Arm en MuJoCo</h2>
-    <p>
-      Capítulo 36 del Curso de iniciación a la IA Física de Seeed — ejecución del reBot Arm en MuJoCo: instalación del entorno de desarrollo de MuJoCo, lectura de la estructura del modelo MJCF, importación del modelo del reBot Arm a través de los paquetes de ROS2, lanzamiento de la simulación completa y accionamiento de las articulaciones desde la interfaz gráfica de deslizadores de ROS2.
-    </p>
+    <span className="eyebrow">Etapa 8 · Capítulo 36</span>
+    <h1>Ejecutar reBot Arm en MuJoCo</h1>
+    <p>Instale MuJoCo, lea el modelo MJCF e importe y controle el reBot Arm en simulación.</p>
     <div className="hero-actions">
-      <a href="#overview">Resumen del capítulo</a>
-      <a href="#install">Instalar MuJoCo</a>
-      <a href="#mjcf">El modelo MJCF</a>
+      <a href="#overview">Descripción del capítulo</a>
       <a href="#import">Importar el brazo</a>
     </div>
   </div>

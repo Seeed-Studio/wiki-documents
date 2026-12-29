@@ -26,15 +26,13 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_1/
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 1 · Chapter 1 · Theory</span>
-    <h2>1. Getting to Know Robots and Physical AI</h2>
-    <p>
-      Chapter 1 of the Seeed Physical AI Beginner's Course — understand what robots and robotic arms are, degrees of freedom, and the difference between traditional control, imitation learning, and VLA.
-    </p>
+    <span className="eyebrow">Stage 1 · Chapter 1</span>
+    <h1>Getting to Know Robots and Physical AI</h1>
+    <p>Learn how robots sense, decide, and act, then compare traditional control, imitation learning, and VLA on a robotic arm.</p>
     <div className="hero-actions">
       <a href="#objectives">Learning objectives</a>
       <a href="#paradigms">Control paradigms</a>
@@ -42,13 +40,11 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </section>
 
-## 1.1 Learning Objectives
+<a id="overview"></a>
 
-<section id="objectives" className="section-card">
-  <div className="section-title">
-    <span>Objectives</span>
-    <h2>1.1 Learning Objectives</h2>
-  </div>
+<a id="objectives"></a>
+
+## 1.1 Learning Objectives
 
 After completing this chapter, you should be able to:
 
@@ -60,15 +56,9 @@ After completing this chapter, you should be able to:
 6. Describe the composition of a complete embodied intelligence robotic arm system.
 7. Understand the role of reBot Arm in the entire embodied intelligence system.
 
-</section>
+<a id="robot"></a>
 
 ## 1.2 What Is a Robot?
-
-<section id="robot" className="section-card">
-  <div className="section-title">
-    <span>Foundations</span>
-    <h2>1.2 What Is a Robot?</h2>
-  </div>
 
 A robot is not merely a machine that looks like a human. From a functional perspective, a robot is a system that can:
 
@@ -100,15 +90,9 @@ Ordinary machines often work in a fixed manner. For example:
 
 Robots, on the other hand, typically have stronger state perception, program control, and task execution capabilities. For example, a robotic arm can control multiple joints to move to different postures based on different target positions.
 
-</section>
+<a id="arm"></a>
 
 ## 1.3 What Is a Robotic Arm?
-
-<section id="arm" className="section-card">
-  <div className="section-title">
-    <span>Foundations</span>
-    <h2>1.3 What Is a Robotic Arm?</h2>
-  </div>
 
 A robotic arm is a robot mechanism composed of multiple joints and links. Through the coordinated motion of multiple joints, it brings the end effector to a specified position and posture, and completes tasks such as grasping, handling, assembly, polishing, and welding.
 
@@ -145,15 +129,9 @@ Six degrees of freedom does not mean the robotic arm has only six motors, nor do
 
 A robotic arm is also affected by factors such as link lengths, joint limits, singularities, and collisions.
 
-</section>
+<a id="paradigms"></a>
 
 ## 1.4 Traditional Control, Imitation Learning, and VLA
-
-<section id="paradigms" className="section-card">
-  <div className="section-title">
-    <span>Paradigms</span>
-    <h2>1.4 Traditional Control, Imitation Learning, and VLA</h2>
-  </div>
 
 A robotic arm can obtain actions through different methods.
 
@@ -189,22 +167,14 @@ For example:
 Put the red block on the left into the box.
 :::
 
-</section>
+<a id="role"></a>
 
 ## 1.5 The Role of reBot Arm in the Course
-
-<section id="role" className="section-card">
-  <div className="section-title">
-    <span>Hands-on Platform</span>
-    <h2>1.5 The Role of reBot Arm in the Course</h2>
-  </div>
 
 reBot Arm is the unified practical platform for the entire course. Later, we will use it to complete:
 
 <div className="image-frame" style={{margin: '0.5rem 0'}}>
   <img width={560} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-1/ch1-08.png" alt="The role of reBot Arm" />
 </div>
-
-</section>
 
 </div>

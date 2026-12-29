@@ -25,31 +25,24 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_7
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 2 · Capítulo 7 · Práctica</span>
-    <h2>7. Biblioteca de Control de Motores MotorBridge</h2>
-    <p>
-      Capítulo 7 del Curso de Introducción a la IA Física de Seeed — MotorBridge, la biblioteca de control de motores CAN entre proveedores,
-      y cómo controlar motores DM y RS vía web y Python.
-    </p>
+    <span className="eyebrow">Etapa 2 · Capítulo 7</span>
+    <h1>Biblioteca de control de motores MotorBridge</h1>
+    <p>Configure MotorBridge y use la interfaz web o Python para controlar motores DM y RS.</p>
     <div className="hero-actions">
+      <a href="#overview">Descripción del capítulo</a>
       <a href="#install">Instalación</a>
-      <a href="#dm-motors">Motores DM</a>
-      <a href="#rs-motors">Motores RS</a>
     </div>
   </div>
 </section>
 
-## 7.1 ¿Qué es MotorBridge?
+<a id="overview"></a>
+<a id="what-is-motorbridge"></a>
 
-<section id="what-is-motorbridge" className="section-card">
-  <div className="section-title">
-    <span>Visión general</span>
-    <h2>7.1 ¿Qué es MotorBridge?</h2>
-  </div>
+## 7.1 ¿Qué es MotorBridge?
 
 MotorBridge es una **pila de software de control de motores CAN unificada entre proveedores** de código abierto por **Seeed Studio**, orientada a motores de articulación integrados para brazos robóticos/robots humanoides. Utiliza un núcleo Rust de alto rendimiento en la capa inferior, proporciona una interfaz estándar C ABI y viene con enlaces de lenguaje para Python/C++/ROS2. Un solo conjunto de APIs puede controlar los principales motores de articulación integrados del mercado.
 
@@ -96,15 +89,9 @@ Admite Python, C++ (en desarrollo), nodos ROS2. Los desarrolladores llaman direc
 | Encapsulación de protocolo | Requiere que los desarrolladores analicen manualmente los mensajes CAN | Oculta completamente los detalles del protocolo CAN subyacente |
 | Multiplataforma | Adaptación inconsistente | Soporte completo para Windows/macOS/Linux |
 
-</section>
+<a id="install"></a>
 
 ## 7.2 Entorno de instalación
-
-<section id="install" className="section-card">
-  <div className="section-title">
-    <span>Configuración</span>
-    <h2>7.2 Entorno de instalación</h2>
-  </div>
 
 ### 7.2.1 Instalar Miniforge
 
@@ -176,15 +163,9 @@ Después de activar el entorno virtual `rebot_motorbridge`, ejecuta el siguiente
 pip install motorbridge
 ```
 
-</section>
+<a id="dm-motors"></a>
 
 ## 7.3 MotorBridge controla motores DM
-
-<section id="dm-motors" className="section-card">
-  <div className="section-title">
-    <span>Motores DM</span>
-    <h2>7.3 MotorBridge controla motores DM</h2>
-  </div>
 
 ### Control web
 
@@ -444,7 +425,6 @@ Fenómeno: El ejemplo solo da tau, por lo que el motor seguirá girando. Según 
 from motorbridge import Controller, Mode
 import time
 
-
 motor_can_id = 0x01
 motor_master_id = 0x11
 channel = "/dev/ttyACM0"
@@ -493,7 +473,6 @@ Las unidades de pos y vlim son rad y rad/s respectivamente, y el tipo de datos e
 from motorbridge import Controller, Mode
 import time
 
-
 motor_can_id = 0x01
 motor_master_id = 0x11
 channel = "/dev/ttyACM0"
@@ -532,7 +511,6 @@ python 6_vel_ctrl.py
 ```python
 from motorbridge import Controller, Mode
 import time
-
 
 motor_can_id = 0x01
 motor_master_id = 0x11
@@ -575,7 +553,6 @@ python 7_force_pos.py
 ```python
 from motorbridge import Controller, Mode
 import time
-
 
 motor_can_id = 0x01
 motor_master_id = 0x11
@@ -620,7 +597,6 @@ python 8_get_state.py
 ```python
 from motorbridge import Controller, Mode
 import time
-
 
 motor_can_id = 0x01
 motor_master_id = 0x11
@@ -680,7 +656,6 @@ python 9_set_zero.py
 from motorbridge import Controller, Mode
 import time
 
-
 motor_can_id = 0x01
 motor_master_id = 0x11
 channel = "/dev/ttyACM0"
@@ -721,17 +696,13 @@ ctrl.close()
 
 Fenómeno: Después de establecer correctamente el punto cero, se leerá el estado actual del motor para confirmar si la configuración del punto cero fue exitosa.
 
-</section>
-
 ## 7.4 MotorBridge controla motores RS
 
 Si tu sistema aún no tiene instalado el controlador PCAN, consulta esta página: [PCAN driver installed](https://wiki.seeedstudio.com/es/rebot_b601_rs_getting_started/#software-setup-and-calibration-workflow)
 
-<section id="rs-motors" className="section-card">
-  <div className="section-title">
-    <span>Motores RS</span>
-    <h2>7.4 MotorBridge controla motores RS</h2>
-  </div>
+<a id="rs-motors"></a>
+
+## 7.4 MotorBridge controla motores RS
 
 ### Control web
 
@@ -873,7 +844,6 @@ python 2_scan_RSmotor.py
 from motorbridge import Controller, Mode
 import time
 
-
 def scan_robstride_motors(start_can_id, end_can_id, channel="can0"):
     found_motors = []
     for motor_can_id in range(start_can_id, end_can_id + 1):
@@ -961,7 +931,6 @@ python 4_mit_ctrl.py
 from motorbridge import Controller, Mode
 import time
 
-
 motor_can_id = 0x01
 motor_master_id = 0xfd
 channel = "can0"
@@ -1012,7 +981,6 @@ python 5_pos_vel_ctrl.py
 from motorbridge import Controller, Mode
 import time
 
-
 motor_can_id = 0x01
 motor_master_id = 0xfd
 channel = "can0"
@@ -1058,7 +1026,6 @@ python 6_vel_ctrl.py
 ```python
 from motorbridge import Controller, Mode
 import time
-
 
 motor_can_id = 0x01
 motor_master_id = 0xfd
@@ -1106,7 +1073,6 @@ python 7_get_state.py
 ```python
 from motorbridge import Controller, Mode
 import time
-
 
 motor_can_id = 0x01
 motor_master_id = 0xfd
@@ -1166,7 +1132,6 @@ python 8_set_zero.py
 from motorbridge import Controller, Mode
 import time
 
-
 motor_can_id = 0x01
 motor_master_id = 0xfd
 channel = "can0"
@@ -1205,7 +1170,5 @@ ctrl.close()
 ```
 
 Fenómeno: Después de establecer correctamente el punto cero, se leerá el estado actual del motor para confirmar si la configuración del punto cero fue exitosa.
-
-</section>
 
 </div>

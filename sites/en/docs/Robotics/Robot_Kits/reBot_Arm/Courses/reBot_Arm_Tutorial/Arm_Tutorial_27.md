@@ -27,45 +27,29 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_27/
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 6 · Chapter 27 · Theory</span>
-    <h2>27. Robot Vision and 3D Perception</h2>
-    <p>
-      Chapter 27 of the Seeed Physical AI Beginner's Course — how a robot turns pixels into 3D: the robot vision pipeline, RGB-D sensing, depth maps, stereo / structured-light / TOF depth cameras, the pinhole camera model with intrinsics and extrinsics, pixel-to-3D conversion and point clouds.
-    </p>
+    <span className="eyebrow">Stage 6 · Chapter 27</span>
+    <h1>Robot Vision and 3D Perception</h1>
+    <p>Follow RGB and depth data through camera calibration, 3D coordinates, and point clouds to see how they support visual grasping.</p>
     <div className="hero-actions">
-      <a href="#overview">Chapter overview</a>
-      <a href="#robot-vision">Robot vision systems</a>
-      <a href="#depth">Depth &amp; RGB-D</a>
+      <a href="#hardware-needed-for-this-stage">Hardware for this stage</a>
       <a href="#coordinates">Camera model</a>
     </div>
   </div>
 </section>
 
-### Hardware needed for this stage
+<section className="section-card">
 
-What to prepare for this stage. The complete list for every stage is in [Chapter 3](/robotics/rebot_physical_ai_course_chapter_3/).
+## Hardware for This Stage {#hardware-needed-for-this-stage}
 
-**Main control unit**
+Prepare a host, one B601, and one depth camera supported by your exercise with its matching wrist mount.
 
-| Item | Buy | Qty |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
+[Check host requirements in Chapter 3](/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [View the Stage 6 hardware list and purchase links](/robotics/rebot_physical_ai_course_chapter_3/#stage-6)
 
-A desktop or laptop is also required: Ubuntu 22.04, GTX 4080 or better with 12GB+ VRAM, 16GB+ RAM.
-
-**For this stage**
-
-| Item | Buy | Qty |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-| [Realsense 435i or Orbbec Gemini2 Depth Camera or Realsense 405 Stereo Camera](https://www.seeedstudio.com/Intel-RealSense-Depth-Camera-D435i-p-4423.html) | 🛒 | 1 |
-| [Camera Wrist Mount](https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/camera-mounts/b601-camera-mounts/D435_Gemini2_Mount.step) | 🛒 | 1 |
-
+</section>
 
 {/* TODO: the original document opened Chapter 27 with a walkthrough video (《理论》.mp4 / 【理论】.mp4). The file is not in 图片和附件/ yet — upload it to the course CDN and link it here once it is available. */}
 <a id="overview"></a>

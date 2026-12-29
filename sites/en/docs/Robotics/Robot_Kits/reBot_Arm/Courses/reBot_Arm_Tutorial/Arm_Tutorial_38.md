@@ -28,22 +28,16 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_38/
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 8 · Chapter 38 · Practice</span>
-    <h2>38. Running the reBot Arm in Isaac Sim</h2>
-    <p>
-      Chapter 38 of the Seeed Physical AI Beginner's Course — running the reBot Arm in Isaac Sim: installing and starting Isaac Sim, the scene structure, USD basics, importing the arm with the URDF Importer, checking links, joints, visuals and collisions, configuring the articulation root and joint drives, stiffness and damping, the gripper linkage, the ground and workbench, Python control, and four practice demos.
-    </p>
+    <span className="eyebrow">Stage 8 · Chapter 38</span>
+    <h1>Running the reBot Arm in Isaac Sim</h1>
+    <p>Import the reBot Arm into Isaac Sim, configure its joints and gripper, and verify basic motion with Python.</p>
     <div className="hero-actions">
       <a href="#overview">Chapter overview</a>
-      <a href="#usd">USD basics</a>
       <a href="#import">Import the arm</a>
-      <a href="#demos">Practice demos</a>
     </div>
   </div>
 </section>

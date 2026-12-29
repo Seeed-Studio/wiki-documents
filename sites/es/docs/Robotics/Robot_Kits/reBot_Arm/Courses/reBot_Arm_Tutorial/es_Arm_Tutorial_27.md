@@ -27,48 +27,31 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 6 · Capítulo 27 · Teoría</span>
-    <h2>27. Visión robótica y percepción 3D</h2>
-    <p>
-      Capítulo 27 del Curso de Introducción a la IA Física de Seeed: cómo un robot convierte píxeles en 3D: la canalización de visión robótica, sensado RGB-D, mapas de profundidad, cámaras de profundidad estéreo / de luz estructurada / TOF, el modelo de cámara de orificio con parámetros intrínsecos y extrínsecos, conversión de píxeles a 3D y nubes de puntos.
-    </p>
+    <span className="eyebrow">Etapa 6 · Capítulo 27</span>
+    <h1>Visión robótica y percepción 3D</h1>
+    <p>Siga los datos RGB y de profundidad a través de la calibración de cámara, las coordenadas 3D y las nubes de puntos para ver cómo sostienen el agarre visual.</p>
     <div className="hero-actions">
-      <a href="#visión-general">Resumen del capítulo</a>
-      <a href="#visión-robótica">Sistemas de visión robótica</a>
-      <a href="#profundidad">Profundidad y RGB-D</a>
-      <a href="#modelo-de-cámara">Modelo de cámara</a>
+      <a href="#hardware-needed-for-this-stage">Hardware de esta etapa</a>
+      <a href="#coordinates">Modelo de cámara</a>
     </div>
   </div>
 </section>
 
-### Hardware necesario para esta etapa
+<a id="overview"></a>
 
-Qué preparar para esta etapa. La lista completa para cada etapa está en el [Capítulo 3](/es/robotics/rebot_physical_ai_course_chapter_3/).
+<section className="section-card">
 
-**Unidad de control principal**
+## Hardware de esta etapa {#hardware-needed-for-this-stage}
 
-| Ítem | Comprar | Cant. |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
+Prepare un host, un B601 y una cámara de profundidad compatible con su ejercicio, junto con el soporte de muñeca correspondiente.
 
-También se requiere un ordenador de sobremesa o portátil: Ubuntu 22.04, GTX 4080 o superior con 12GB+ de VRAM, 16GB+ de RAM.
+[Consultar los requisitos del host en el capítulo 3](/es/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [Ver la lista de hardware y los enlaces de compra de la etapa 6](/es/robotics/rebot_physical_ai_course_chapter_3/#stage-6)
 
-**Para esta etapa**
-
-| Ítem | Comprar | Cant. |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-| [Realsense 435i o Orbbec Gemini2 Depth Camera o Realsense 405 Stereo Camera](https://www.seeedstudio.com/Intel-RealSense-Depth-Camera-D435i-p-4423.html) | 🛒 | 1 |
-| [Camera Wrist Mount](https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/camera-mounts/b601-camera-mounts/D435_Gemini2_Mount.step) | 🛒 | 1 |
-
-
-{/* TODO: the original document opened Chapter 27 with a walkthrough video (《理论》.mp4 / 【理论】.mp4). The file is not in 图片和附件/ yet — upload it to the course CDN and link it here once it is available. */}
-<a id="visión-general"></a>
+</section>
 
 ## 27.1 Resumen del capítulo
 
@@ -93,8 +76,7 @@ Por lo tanto, la visión robótica debe completar un proceso completo:
   <img width={600} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-01-1.png" alt="Diagrama de flujo de seis etapas de la canalización de visión robótica de RGB a agarre" />
 </div>
 
-
-<a id="visión-robótica"></a>
+<a id="robot-vision"></a>
 
 ## 27.2 Introducción a los sistemas de visión robótica
 
@@ -181,7 +163,7 @@ $$
 
 Resultado: (u,v). Este punto es la posición 2D del objetivo en la imagen. Pero aún no puede controlar directamente el brazo.
 
-<a id="profundidad"></a>
+<a id="depth"></a>
 
 ## 27.3 Por qué los robots necesitan información de profundidad
 
@@ -240,7 +222,7 @@ Las tres cámaras de profundidad comunes en visión robótica son cámaras esté
 | **Luz estructurada** | Proyecta activamente un patrón conocido (matriz de puntos, franjas, rejilla) y lee cómo se deforma el patrón sobre el objeto | Alta precisión a corta distancia | Se ve afectada fácilmente por luz intensa y condiciones en exteriores |
 | **TOF (Time Of Flight)** | Emite luz, espera la reflexión y mide el tiempo de ida y vuelta | Alto rendimiento en tiempo real | Afectada por superficies reflectantes, objetos transparentes y reflexión multitrayectoria |
 
-<a id="modelo-de-cámara"></a>
+<a id="coordinates"></a>
 
 ## 27.6 Modelo de coordenadas de cámara y parámetros intrínsecos
 
@@ -280,7 +262,7 @@ La visión robótica implica cuatro marcos de coordenadas:
 ## 27.7 Conversión de píxeles a coordenadas 3D
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-09.png" alt="Converting pixel coordinates to 3D coordinates" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-09.png" alt="Conversión de coordenadas de píxeles a coordenadas 3D" />
 </div>
 
 Dada la siguiente información sobre el objeto:
@@ -311,7 +293,7 @@ Significado: convertir un punto en la imagen en un punto en el espacio real, par
 ## 27.8 Parámetros extrínsecos de la cámara y transformación de coordenadas
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-10.png" alt="Camera extrinsics and hand-eye calibration" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-10.png" alt="Parámetros extrínsecos de la cámara y calibración mano-ojo" />
 </div>
 
 ¿Por qué se necesitan los parámetros extrínsecos?
@@ -337,7 +319,7 @@ Error de calibración y punto de sujeción, transformación homogénea X
 ## 27.9 Nubes de puntos
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-11.png" alt="From RGB-D to a point cloud" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-11.png" alt="De RGB-D a una nube de puntos" />
 </div>
 
 ### ¿Qué es una nube de puntos?
@@ -346,7 +328,6 @@ Error de calibración y punto de sujeción, transformación homogénea X
     - Imagen RGB: le dice al robot qué es este objeto
     - Profundidad: le dice al robot a qué distancia está cada píxel de la cámara
 - Se obtiene una nube de puntos convirtiendo RGB-D:
-
 
 ### Usos de las nubes de puntos
 

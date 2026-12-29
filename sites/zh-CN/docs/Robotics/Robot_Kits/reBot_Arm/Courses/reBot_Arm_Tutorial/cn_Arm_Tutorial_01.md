@@ -23,19 +23,16 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_1
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 1 阶段 · 第 1 章 · 理论</span>
-    <h2>1. 认识机器人与具身智能</h2>
-    <p>
-      机器人并不只是外形像人类的机器。从功能角度来看，机器人是一种能够：
-    </p>
+    <span className="eyebrow">第 1 阶段 · 第 1 章</span>
+    <h1>认识机器人与具身智能</h1>
+    <p>从感知、决策与执行理解机器人，再比较传统控制、模仿学习和 VLA 在机械臂任务中的用法。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">学习目标</a>
+      <a href="#course-topic">控制与学习</a>
     </div>
   </div>
 </section>
@@ -54,7 +51,6 @@ import 'katex/dist/katex.min.css';
 6. 描述一套完整具身智能机械臂系统的组成。
 7. 理解 reBot Arm 在整个具身智能系统中的作用。
 
----
 
 ## 1.2 什么是机器人？
 
@@ -88,7 +84,6 @@ import 'katex/dist/katex.min.css';
 
 而机器人通常具有更强的状态感知、程序控制和任务执行能力。例如，机械臂可以根据不同目标位置，控制多个关节运动到不同姿态。
 
----
 
 ## 1.3 什么是机械臂？
 
@@ -127,7 +122,8 @@ import 'katex/dist/katex.min.css';
 
 机械臂还会受到连杆长度、关节限制、奇异点和碰撞等因素影响。
 
----
+
+<a id="course-topic"></a>
 
 ## 1.4 传统控制、模仿学习与 VLA
 

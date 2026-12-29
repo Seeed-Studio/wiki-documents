@@ -28,45 +28,29 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_35/
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 8 · Chapter 35 · Theory</span>
-    <h2>35. Robot Simulation Basics and Platform Introduction</h2>
-    <p>
-      Chapter 35 of the Seeed Physical AI Beginner's Course — robot simulation from the ground up: why simulation is a flight simulator for robots, the three core elements (model, environment, controller), the robot model's visual / collision / inertial avatars, joints, actuators and sensors, simulation step size versus control frequency, the URDF / MJCF / USD formats, MuJoCo versus Isaac Sim, and the digital twin.
-    </p>
+    <span className="eyebrow">Stage 8 · Chapter 35</span>
+    <h1>Robot Simulation Basics and Platform Introduction</h1>
+    <p>Compare the models, environments, and controllers used in simulation, then see how MuJoCo and Isaac Sim relate to the real arm.</p>
     <div className="hero-actions">
-      <a href="#overview">Chapter overview</a>
-      <a href="#elements">Core elements</a>
-      <a href="#formats">URDF, MJCF, USD</a>
+      <a href="#hardware-needed-for-this-stage">Hardware for this stage</a>
       <a href="#choose">Choosing a simulator</a>
     </div>
   </div>
 </section>
 
-### Hardware needed for this stage
+<section className="section-card">
 
-What to prepare for this stage. The complete list for every stage is in [Chapter 3](/robotics/rebot_physical_ai_course_chapter_3/).
+## Hardware for This Stage {#hardware-needed-for-this-stage}
 
-**Main control unit**
+Check the Stage 8 host requirements. You also need one B601 for exercises that synchronize a real arm with a simulator.
 
-| Item | Buy | Qty |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
+[Check host requirements in Chapter 3](/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [View the Stage 8 hardware list and purchase links](/robotics/rebot_physical_ai_course_chapter_3/#stage-8)
 
-A desktop or laptop is also required: Ubuntu 22.04, GTX 4080 or better with 12GB+ VRAM, 16GB+ RAM.
-
-**For this stage**
-
-| Item | Buy | Qty |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-
+</section>
 
 {/* TODO: the original document shows a figure here (image 1.png) that was not exported - the file is not in 图片和附件/ and there is nothing to upload, so the figure has to be re-created before the page is complete. */}
 <a id="overview"></a>

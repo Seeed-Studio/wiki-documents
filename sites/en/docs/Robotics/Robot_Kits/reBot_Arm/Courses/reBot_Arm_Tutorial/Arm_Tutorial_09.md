@@ -23,56 +23,35 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_9/
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 3 · Chapter 9 · Theory & Practice</span>
-    <h2>9. Foundations of Robot Learning and Imitation Learning</h2>
-    <p>
-      Chapter 9 of the Seeed Physical AI Beginner's Course — why the arm needs learning,
-      rule-based vs learning-based control, observation/state/action, action chunks, data
-      distribution, and the three phases of training, inference, and evaluation.
-    </p>
+    <span className="eyebrow">Stage 3 · Chapter 9</span>
+    <h1>Foundations of Robot Learning and Imitation Learning</h1>
+    <p>See how an arm learns from demonstrations and how observations, states, actions, and evaluation fit into the process.</p>
     <div className="hero-actions">
-      <a href="#why-learning">Why learning</a>
-      <a href="#data-distribution">Data distribution</a>
-      <a href="#pipeline">Pipeline</a>
+      <a href="#hardware-needed-for-this-stage">Hardware for this stage</a>
+      <a href="#observations">Observations and actions</a>
     </div>
   </div>
 </section>
 
-### Hardware needed for this stage
+<a id="overview"></a>
 
-What to prepare for this stage. The complete list for every stage is in [Chapter 3](/robotics/rebot_physical_ai_course_chapter_3/).
+<section className="section-card">
 
-**Main control unit**
+## Hardware for This Stage {#hardware-needed-for-this-stage}
 
-| Item | Buy | Qty |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
+Prepare a host computer, a B601 follower arm, a reBot Arm 102 leader arm, and the wrist and overhead cameras and mounts.
 
-A desktop or laptop is also required: Ubuntu 22.04, GTX 4080 or better with 12GB+ VRAM, 16GB+ RAM.
+[Check host requirements in Chapter 3](/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [View the Stage 3 hardware list and purchase links](/robotics/rebot_physical_ai_course_chapter_3/#stage-3)
 
-**For this stage**
+</section>
 
-| Item | Buy | Qty |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-| [reBot Arm 102 Leader Arm](https://www.seeedstudio.com/Star-Arm-102-p-6765.html) | 🛒 | 1 |
-| [720P Monocular Wrist Camera](https://www.seeedstudio.com/ET-S231-90-USB-Camera-p-6684.html) | 🛒 | 2 |
-| [Wrist Camera Mount](https://github.com/Seeed-Projects/reBot-DevArm/blob/main/hardware/camera-mounts/b601-camera-mounts/UVC32_mount.step) | 🛒 | 1 |
-| [Hikvision Camera Overhead Mount](https://item.taobao.com/item.htm?spm=tbpc.boughtlist.suborder_itemtitle.1.49cb2e8dt6KH1K&id=797067194359&mi_id=0000qWvzUV0CAietxWIGsLRo68nEdNUwWmvnKFhXbqbu1Ac) | 🛒 | 1 |
-
+<a id="why-learning"></a>
 
 ## 9.1 Why Do Robot Arms Need Learning?
-
-<section id="why-learning" className="section-card">
-  <div className="section-title">
-    <span>Motivation</span>
-    <h2>9.1 Why Do Robot Arms Need Learning?</h2>
-  </div>
 
 In Stage 2, you can already control the robot arm with the Python SDK: read joint angles, send target positions, open and close the gripper. So it's natural to think — just write a program that makes the arm automatically pick up blocks on the table, right?
 
@@ -86,15 +65,9 @@ So you write such a program. During the first demo in the lab, the program worke
 
 **Enabling robot arms to acquire skills this way is what Robot Learning sets out to solve.** And the imitation learning covered in this stage is the most mature and easiest-to-deploy-on-real-hardware approach.
 
-</section>
+<a id="control-paradigms"></a>
 
 ## 9.2 Rule-Based Control vs. Learning-Based Control
-
-<section id="control-paradigms" className="section-card">
-  <div className="section-title">
-    <span>Paradigms</span>
-    <h2>9.2 Rule-Based Control vs. Learning-Based Control</h2>
-  </div>
 
 Before continuing, let's put the two control approaches side by side and see them clearly.
 
@@ -106,15 +79,9 @@ Before continuing, let's put the two control approaches side by side and see the
 Stages 3 and 4 of this course follow the "learning-based control" path. But remember: even in the future, your learning systems will still retain a large number of rules — such as joint limits and safe speed constraints. Learning and rules are complementary.
 :::
 
-</section>
+<a id="imitation-learning"></a>
 
 ## 9.3 Imitation Learning and Behavioral Cloning
-
-<section id="imitation-learning" className="section-card">
-  <div className="section-title">
-    <span>Imitation</span>
-    <h2>9.3 Imitation Learning and Behavioral Cloning</h2>
-  </div>
 
 ### What Is Imitation Learning
 
@@ -128,15 +95,11 @@ Stages 3 and 4 of this course follow the "learning-based control" path. But reme
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-9/ch9-04.png" alt="Behavioral cloning" />
 </div>
 
-</section>
+<a id="observation-state-action"></a>
+
+<a id="observations"></a>
 
 ## 9.4 Observation, State, and Action
-
-<section id="observation-state-action" className="section-card">
-  <div className="section-title">
-    <span>Data concepts</span>
-    <h2>9.4 Observation, State, and Action</h2>
-  </div>
 
 All data in imitation learning can be categorized into three concepts. These three terms will appear repeatedly in every chapter that follows, so build accurate intuition here.
 
@@ -148,15 +111,9 @@ All data in imitation learning can be categorized into three concepts. These thr
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-9/ch9-05.png" alt="Observation, state, and action" />
 </div>
 
-</section>
+<a id="action-chunks"></a>
 
 ## 9.5 Single-Step Actions vs. Action Chunks
-
-<section id="action-chunks" className="section-card">
-  <div className="section-title">
-    <span>Actions</span>
-    <h2>9.5 Single-Step Actions vs. Action Chunks</h2>
-  </div>
 
 - **Single-step action:** one decision per frame.
 - **Action chunk:** predict a sequence of actions at once.
@@ -167,15 +124,9 @@ All data in imitation learning can be categorized into three concepts. These thr
 
 Of course, longer action chunks aren't always better. Predicting too far ahead means the environment may change mid-execution (e.g., an object gets bumped), while the arm is still executing "outdated" actions. Real systems use a compromise: execute open-loop for a short segment, then re-observe and re-predict.
 
-</section>
+<a id="data-distribution"></a>
 
 ## 9.6 Data Distribution and Model Generalization
-
-<section id="data-distribution" className="section-card">
-  <div className="section-title">
-    <span>Distribution</span>
-    <h2>9.6 Data Distribution and Model Generalization</h2>
-  </div>
 
 This is the most important section of this chapter, and the one beginners most easily overlook, yet it determines success or failure in practice. Remember this one sentence first:
 
@@ -199,15 +150,9 @@ And **generalization** is the model's ability to apply patterns learned from dat
 The upper limit of imitation learning is essentially determined at the moment data is collected. Training merely realizes that upper limit.
 :::
 
-</section>
+<a id="pipeline"></a>
 
 ## 9.7 Training, Inference, and Evaluation
-
-<section id="pipeline" className="section-card">
-  <div className="section-title">
-    <span>Pipeline</span>
-    <h2>9.7 Training, Inference, and Evaluation</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-9/ch9-08.png" alt="The three phases of imitation learning" />
@@ -239,20 +184,12 @@ The model is trained, Loss is low — can it actually do the job? Not necessaril
 
 Failure cases found during evaluation are not endpoints; they are input for the next round of data collection — wherever failures occur, collect additional data there, then retrain. This is the data iteration loop, and it's the daily routine of real robot learning projects.
 
-</section>
+<a id="advantages"></a>
 
 ## 9.8 Advantages and Limitations of Imitation Learning
-
-<section id="advantages" className="section-card">
-  <div className="section-title">
-    <span>Trade-offs</span>
-    <h2>9.8 Advantages and Limitations of Imitation Learning</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-9/ch9-09.png" alt="Advantages and limitations of imitation learning" />
 </div>
-
-</section>
 
 </div>

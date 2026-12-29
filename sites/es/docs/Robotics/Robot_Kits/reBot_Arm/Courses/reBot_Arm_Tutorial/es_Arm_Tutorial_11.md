@@ -25,38 +25,33 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 3 · Capítulo 11 · Práctica</span>
-    <h2>11. Calibración de Líder y Seguidor y Teleoperación</h2>
-    <p>
-      Capítulo 11 del Curso de Introducción a la IA Física de Seeed: configuración del entorno, calibración del brazo seguidor y líder, mapeo de articulaciones, seguridad en teleoperación, inicio de la teleoperación maestro-esclavo, frecuencia de control y latencia, y práctica guiada.
-    </p>
+    <span className="eyebrow">Etapa 3 · Capítulo 11</span>
+    <h1>Calibración líder-seguidor y teleoperación</h1>
+    <p>Cablee y calibre ambos brazos, inicie la teleoperación y revise el mapeo de articulaciones, la latencia y los límites de seguridad.</p>
     <div className="hero-actions">
-      <a href="#environment">Entorno</a>
+      <a href="#overview">Descripción del capítulo</a>
       <a href="#calibrate-follower">Calibración</a>
-      <a href="#teleoperate">Teleoperación</a>
     </div>
   </div>
 </section>
 
+<a id="overview"></a>
+<a id="unboxing"></a>
+
 ## 11.1 Desempaquetado, Cableado y Montaje del Brazo
 
-<section id="unboxing" className="section-card">
-  <div className="section-title">
-    <span>Configuración</span>
-    <h2>11.1 Desempaquetado, Cableado y Montaje del Brazo</h2>
-  </div>
-
 - **reBot DM**
-<iframe width="600" height="400" src="https://www.youtube.com/embed/llSa6qn3yrY?si=D3ZUoBbih8_qtcFD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<div className="video-container">
+  <iframe width="600" height="400" src="https://www.youtube.com/embed/vVxCOfu5ZCE" title="B601-DM wiring" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
 - **reBot RS**
-<iframe width="600" height="400" src="https://www.youtube.com/embed/llSa6qn3yrY?si=Ejc4Q97tFzURuh1u" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-
-</section>
+<div className="video-container">
+  <iframe width="600" height="400" src="https://www.youtube.com/embed/llSa6qn3yrY?si=Ejc4Q97tFzURuh1u" title="B601-RS wiring" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
 
 <div className="sensecraft-banner">
   <div className="sensecraft-banner__copy">
@@ -76,13 +71,9 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-## 11.2 Configuración del Entorno
+<a id="environment"></a>
 
-<section id="environment" className="section-card">
-  <div className="section-title">
-    <span>Entorno</span>
-    <h2>11.2 Configuración del Entorno</h2>
-  </div>
+## 11.2 Configuración del Entorno
 
 Suponiendo que ya has creado un entorno virtual en la Etapa 2, a continuación solo necesitamos clonar el repositorio e instalar el entorno en el entorno conda que creaste. NO uses una máquina virtual ni WSL; lo mejor es instalar Ubuntu 22.04 directamente.
 
@@ -90,7 +81,7 @@ Suponiendo que ya has creado un entorno virtual en la Etapa 2, a continuación s
 Recuerda: todos los pasos posteriores deben realizarse dentro del entorno virtual y del entorno `lerobot`.
 :::
 
-**Paso 1:** Clonar el repositorio Seeed LeRobot
+### Paso 1: Clonar el repositorio Seeed LeRobot
 
 ```bash
 mkdir ~/rebot_lerobot
@@ -98,7 +89,7 @@ cd ~/rebot_lerobot
 git clone https://github.com/Seeed-Projects/lerobot.git
 ```
 
-**Paso 2:** Entrar en el entorno virtual e instalar LeRobot y los plugins de reBot
+### Paso 2: Entrar en el entorno virtual e instalar LeRobot y los plugins de reBot
 
 ```bash
 conda create -y -n rebot_arm python=3.12
@@ -111,7 +102,7 @@ pip install lerobot-robot-seeed-b601
 pip install motorbridge
 ```
 
-**Paso 3:** Instalar ffmpeg (dependencia de códec de vídeo)
+### Paso 3: Instalar ffmpeg (dependencia de códec de vídeo)
 
 ```bash
 conda install ffmpeg -c conda-forge
@@ -128,7 +119,7 @@ conda install ffmpeg=7.1.1 -c conda-forge
 
 - Puedes comprobar mediante `ffmpeg -encoders | grep svtav1` si el codificador libsvtav1 es compatible.
 
-**Paso 4:** Configuración especial para dispositivos NVIDIA Jetson (omite este paso en un PC normal)
+### Paso 4: Configuración especial para dispositivos NVIDIA Jetson (omite este paso en un PC normal)
 
 Para dispositivos Jetson JetPack 6.0+ (asegúrate de haber instalado PyTorch-gpu y Torchvision compatibles con Jetson antes de este paso):
 
@@ -145,7 +136,7 @@ conda uninstall numpy
 pip3 install numpy==1.26.0
 ```
 
-**Paso 5:** Comprobar si la GPU de PyTorch está disponible
+### Paso 5: Comprobar si la GPU de PyTorch está disponible
 
 ```bash
 python3
@@ -160,15 +151,9 @@ Escribe `exit()` para salir.
 Si muestra `False`, instalaste la versión para CPU: necesitas reinstalar PyTorch.
 :::
 
-</section>
+<a id="calibrate-follower"></a>
 
 ## 11.3 Calibración del Brazo Seguidor
-
-<section id="calibrate-follower" className="section-card">
-  <div className="section-title">
-    <span>Calibración</span>
-    <h2>11.3 Calibración del Brazo Seguidor</h2>
-  </div>
 
 - A continuación, asegúrate de que el robot reBot B601-RS esté conectado a la alimentación y al cable de datos antes de calibrar.
 - Los archivos de calibración de Líder y Seguidor se almacenan respectivamente en `~/.cache/huggingface/lerobot/calibration/robots` y `~/.cache/huggingface/lerobot/calibration/teleoperators`. Para recalibrar, elimina los archivos correspondientes o simplemente ejecuta el comando de calibración: la terminal mostrará un mensaje indicando que presiones <kbd>C</kbd> para recalibrar o presiones <kbd>Enter</kbd> para usar el archivo de calibración existente.
@@ -228,15 +213,9 @@ El número de puerto usado en todos los comandos posteriores del seguidor debe c
 Si tu Jetson no tiene el [PCAN driver installed](https://wiki.seeedstudio.com/es/rebot_b601_rs_getting_started/#software-setup-and-calibration-workflow), la comunicación será persistentemente anómala.
 :::
 
-</section>
+<a id="calibrate-leader"></a>
 
 ## 11.4 Calibración del Brazo Líder
-
-<section id="calibrate-leader" className="section-card">
-  <div className="section-title">
-    <span>Calibración</span>
-    <h2>11.4 Calibración del Brazo Líder</h2>
-  </div>
 
 **Notas de calibración del Líder reBot 102:**
 
@@ -271,43 +250,25 @@ lerobot-calibrate \
 
 Mantenlo quieto y luego presiona <kbd>Enter</kbd> hasta que la calibración se complete.
 
-</section>
+<a id="joint-mapping"></a>
 
 ## 11.5 Mapeo de Articulaciones: Dirección, Rango y Pinza
-
-<section id="joint-mapping" className="section-card">
-  <div className="section-title">
-    <span>Mapeo</span>
-    <h2>11.5 Mapeo de Articulaciones: Dirección, Rango y Pinza</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-03.png" alt="Mapeo de articulaciones" />
 </div>
 
-</section>
+<a id="safety"></a>
 
 ## 11.6 Directrices de seguridad para la teleoperación
 
-<section id="safety" className="section-card">
-  <div className="section-title">
-    <span>Seguridad</span>
-    <h2>11.6 Directrices de seguridad para la teleoperación</h2>
-  </div>
-
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-04.png" alt="Teleoperation safety guidelines" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-04.png" alt="Directrices de seguridad para la teleoperación" />
 </div>
 
-</section>
+<a id="teleoperate"></a>
 
 ## 11.7 Inicio de la teleoperación maestro-esclavo
-
-<section id="teleoperate" className="section-card">
-  <div className="section-title">
-    <span>Teleoperación</span>
-    <h2>11.7 Inicio de la teleoperación maestro-esclavo</h2>
-  </div>
 
 :::danger ¡Las mismas reglas de seguridad se aplican a todos los escenarios de movimiento del brazo!
 Durante la teleoperación, si los cables de alimentación se aflojan, la conexión de alimentación es deficiente o los cables de señal se desconectan, primero debes detener el código, devolver el brazo a su posición inicial cero, luego reconectar la alimentación y reiniciar el programa, para evitar que la corrupción de datos haga que el brazo se salga de control y genere peligro.
@@ -359,22 +320,16 @@ lerobot-teleoperate \
     --teleop.id=rebot_arm_102_leader
 ```
 
-</section>
+<a id="frequency-latency"></a>
 
 ## 11.8 Frecuencia de control y latencia
-
-<section id="frequency-latency" className="section-card">
-  <div className="section-title">
-    <span>Rendimiento</span>
-    <h2>11.8 Frecuencia de control y latencia</h2>
-  </div>
 
 Que la teleoperación se sienta "sensible" depende de dos cosas: cuántos bucles ejecuta por segundo el circuito de reenvío (frecuencia) y cuánta demora hay entre tu mano y el brazo (latencia).
 
 ### ¿De dónde viene la latencia? ¿Por qué es inevitable?
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-05.png" alt="Latency sources" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-05.png" alt="Fuentes de latencia" />
 </div>
 
 ### ¿Qué es la frecuencia de control? ¿Se puede configurar?
@@ -384,22 +339,16 @@ El bucle de teleoperación tiene por defecto **60 Hz** — completa 60 bucles po
 - **El límite superior está determinado por el tiempo del circuito de hardware, no por el software.** La cadena anterior en sí misma tarda más de diez milisegundos por bucle, por lo que el límite superior práctico para este hardware está alrededor de 60–100 Hz. Configurarlo más alto no tiene sentido: la frecuencia real no aumentará y solo verás advertencias de tiempo de periodo excedido.
 - **60 Hz ya supera con creces lo necesario.** Los movimientos humanos conscientes más rápidos son solo de 5–10 Hz; 60 Hz es como tomar diez instantáneas de cada pequeño movimiento, por lo que la densidad de muestreo cubre completamente el ancho de banda de la mano.
 
-</section>
+## 11.9 Ejercicio práctico
 
-## 11.9 Práctica práctica
+<a id="practice"></a>
 
-<section id="practice" className="section-card">
-  <div className="section-title">
-    <span>Práctica</span>
-    <h2>11.9 Práctica práctica: agarre, transporte y colocación</h2>
-  </div>
+## 11.9 Ejercicio práctico: agarre, transporte y colocación
 
 La teleoperación es estable, pero "puede moverse" y "puede trabajar" aún requieren práctica deliberada. La calidad de los datos en el Capítulo 13 depende de tu nivel de destreza actual. Practica en tres niveles:
 
 - **Ejercicio 1: Transferencia de objetos sin carga (familiarizarse con la sensación).** Coloca algunos bloques ligeros en el espacio de trabajo. Practica: moverte sobre el objetivo → descender → cerrar la garra → levantar. Objetivo: 10 repeticiones sin colisiones ni caídas a mitad de ejecución, y que cada ejecución fluya con suavidad sin vacilaciones.
 - **Ejercicio 2: Transporte y colocación (cadena completa de tareas).** Completa todo el flujo de trabajo de "agarrar → transportar → colocar en el contenedor designado". Objetivo: 10 repeticiones consecutivas con poses de inicio y fin casi idénticas cada vez.
 - **Estándar de aprobación:** puedes completar 20 tareas completas seguidas a un ritmo constante sin sentirte forzado; entonces estarás listo para el siguiente capítulo.
-
-</section>
 
 </div>

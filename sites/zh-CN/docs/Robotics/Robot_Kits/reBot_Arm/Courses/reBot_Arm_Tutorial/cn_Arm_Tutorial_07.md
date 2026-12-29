@@ -23,26 +23,23 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_7
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 2 阶段 · 第 7 章 · 实践</span>
-    <h2>7. MotorBridge 电机控制库</h2>
-    <p>
-      MotorBridge 是 Seeed Studio（矽递科技） 开源推出、面向机械臂/人形机器人一体化关节电机的跨厂商统一CAN电机控制软件栈，底层采用Rust高性能核心，提供标准C ABI接口，配套Python/C++/ROS2语言绑定，一套API即可驱动市面上主流一体化关节电机。
-    </p>
+    <span className="eyebrow">第 2 阶段 · 第 7 章</span>
+    <h1>MotorBridge 电机控制库</h1>
+    <p>搭建 MotorBridge 环境，并通过网页或 Python 分别控制 DM 和 RS 电机。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">安装环境</a>
     </div>
   </div>
 </section>
 
 <a id="overview"></a>
 
-## MotorBridge 与机械臂校准
+<a id="motorbridge-与机械臂校准"></a>
 
 ## 什么是Motorbridge？
 
@@ -85,11 +82,13 @@ MotorBridge 是 **Seeed Studio（矽递科技）** 开源推出、面向机械�
 | 协议封装 | 需要开发者手动解析CAN报文 | 完全屏蔽底层CAN协议细节 |
 | 跨平台 | 适配参差不齐 | Windows/macOS/Linux全平台支持 |
 
+<a id="course-topic"></a>
+
 ## 安装环境
 
-## 安装Miniforge
+### 安装Miniforge
 
-###### ubuntu安装
+#### ubuntu安装
 
 ```Plain Text
 wget https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
@@ -107,7 +106,7 @@ source ~/.bashrc
 
 用户名称前出现（base）即安装成功。
 
-###### 其他平台可参考下面
+#### 其他平台可参考下面
 
 Jetson\树莓派:
 
@@ -139,7 +138,7 @@ windows:
 https://github.com/conda-forge/miniforge/releases
 ```
 
-## 创建环境
+### 创建环境
 
 Python 3.10或以上版本虚拟环境，motorbridge所需 python 版本 >=3.10
 
@@ -153,7 +152,7 @@ conda create -y -n rebot_motorbridge python=3.12
 conda activate rebot_motorbridge
 ```
 
-###### 安装motorbridge
+#### 安装motorbridge
 
 激活 reBot_motorbridge 虚拟环境后，执行以下命令安装 motorbridge
 
@@ -163,7 +162,7 @@ pip install motorbridge
 
 ## Motorbridge 控制 DM 电机
 
-## Web端控制
+### Web端控制
 
 1、 在浏览器中打开下面地址
 
@@ -202,9 +201,11 @@ motorbridge-gateway -- \
   motorbridge-gateway -- --bind 127.0.0.1:9002 --vendor damiao --transport dm-serial --serial-port COM3 --serial-baud 921600 --dt-ms 20
   ```
 
-<callout emoji="🚧">
+:::warning
+
 注意：端口号一定要选择正确的端口，绑定之前要先赋予权限。
-</callout>
+
+:::
 
 4、输入上面命令后，回到网页，点击连接后，连接成功后右上角会出现绿色的已连接的文字。
 
@@ -236,19 +237,23 @@ motorbridge-gateway -- \
 
 10、设置电机id，如果电机是用在rebot上，can_id应设置为对应关节的编号，master_id应设置为 0x10+can_id，
 
-<callout emoji="🚧">
-比如 can_id为 1 ，那 master_id 应为0x11，也就是 16+1 =17 。然后点击 Set CAN_ID 
-</callout>
+:::warning
+
+比如 can_id为 1 ，那 master_id 应为0x11，也就是 16+1 =17 。然后点击 Set CAN_ID
+
+:::
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-7cn/ch07-06cn.jpg" alt="" />
 </div>
 
-## Python 代码控制
+### Python 代码控制
 
-<callout emoji="🚧">
+:::warning
+
 如果没有安装环境，请先参照 7.1 章节的安装环境，dm电机相关的例子都是通过达妙的串口实现的。
-</callout>
+
+:::
 
 先拉取示例代码
 
@@ -275,7 +280,7 @@ python 1_enable_dm.py
 
 现象：DM电机使能后，电机灯变绿。3秒后失能DM电机。
 
-```Python
+```python
 #Enable specified motor, disable motor after 3 seconds
 from motorbridge import Controller, Mode
 import time
@@ -315,7 +320,7 @@ python 2_scan_DMmotor.py
 
 主要实现函数 scan_damiao_motors 的输入是can id的范围和端口。运行后会将扫描到的 can id及其 master id 显示出来。可以利用这个脚本检查can id 和对应的 master id 是否正确。
 
-```Python
+```python
 from motorbridge import Controller
 
 def scan_damiao_motors(start_can_id, end_can_id,channel="/dev/ttyACM0"):
@@ -374,7 +379,7 @@ python 3_set_id.py
 
 主要实现函数 set_DMmotor_ID 的输入是 旧的 can id 、 要设置的新can id 和 要设置的新master id 以及端口。
 
-```Python
+```python
 from motorbridge import Controller
 from motorbridge import Controller, RID_MST_ID, RID_ESC_ID
 import time
@@ -418,14 +423,16 @@ python 4_mit_ctrl.py
 
 现象：例子只给了tau，因此电机会一直旋转。根据MIT模式可以衍生出多种控制模式，如kp=0,kd不为0时，给定 vel即可实现匀速转动;kp=0,kd=0，给定 tau 即可实现给定扭矩输出。  
 
-<callout emoji="🚧">
+:::warning
+
 注意：
 1、只给 tau 的时候不要给太大的 tau ，如果 tau 太大的话，电机会越转越快来达到 期望的 tau。
 2、对位置进行控制时，kd不能赋0，否则会造成电机震荡，甚至失控。  
 3、pos，vlim 单位分别为rad和rad/s，数据类型为float
-</callout>
 
-```Python
+:::
+
+```python
 from motorbridge import Controller, Mode
 import time 
 
@@ -474,12 +481,14 @@ python 5_pos_vel_ctrl.py
 
 pos为控制的目标位置，vlim是用来限定运动过程中的最大绝对速度值。
 
-<callout emoji="🚧">
+:::warning
+
 注意：
 pos，vlim 单位分别为rad和rad/s，数据类型为float
-</callout>
 
-```Python
+:::
+
+```python
 from motorbridge import Controller, Mode
 import time 
 
@@ -524,7 +533,7 @@ ctrl.close()
 python 6_vel_ctrl.py
 ```
 
-```Python
+```python
 from motorbridge import Controller, Mode
 import time 
 
@@ -562,10 +571,12 @@ ctrl.close()
 
 其中 vel 为控制的目标速度
 
-<callout emoji="🚧">
+:::warning
+
 注意：
 pos单位分别为rad/s，数据类型为float
-</callout>
+
+:::
 
 7_force_pos.py force_pos 模式的控制例子。
 
@@ -573,7 +584,7 @@ pos单位分别为rad/s，数据类型为float
 python 7_force_pos.py
 ```
 
-```Python
+```python
 from motorbridge import Controller, Mode
 import time 
 
@@ -623,7 +634,7 @@ ctrl.close()
 python 8_get_state.py 
 ```
 
-```Python
+```python
 from motorbridge import Controller, Mode
 import time 
 
@@ -684,7 +695,7 @@ ctrl.close()
 python  9_set_zero.py 
 ```
 
-```Python
+```python
 from motorbridge import Controller, Mode
 import time 
 
@@ -733,13 +744,13 @@ ctrl.close()
 
 ## Motorbridge 控制 RS 电机
 
-## web 端控制
+### web 端控制
 
 如果你的系统还没有安装PCAN驱动，请看这里[reBot Arm B601-RS Quick Start | Seeed Studio Wiki](https://wiki.seeedstudio.com/rebot_b601_rs_getting_started/#software-setup-and-calibration-workflow)
 
 1、加载 `peak_usb` 内核模块、检查端口、设置波特率和启动端口
 
-```Bash
+```bash
 #套件里是 PCAN-USB，通常应该直接出现 can0 或 can1
 sudo modprobe peak_usb
 ip -br link
@@ -812,7 +823,7 @@ motorbridge-gateway -- --bind 127.0.0.1:9002 --transport socketcan --channel can
 
 11、设置电机id，如果电机是用在rebot上，can_id应设置为对应关节的编号，master_id是固定的。
 
-## Python 代码控制
+### Python 代码控制
 
 - 使能/失能 RS电机
 
@@ -822,7 +833,7 @@ motorbridge-gateway -- --bind 127.0.0.1:9002 --transport socketcan --channel can
 python 1_enable_rs.py
 ```
 
-```Python
+```python
 
 #使能指定电机,3s后失能电机
 #Enable specified motor, disable motor after 3 seconds
@@ -879,7 +890,7 @@ ctrl.disable_all()
 python 2_scan_RSmotor.py
 ```
 
-```Python
+```python
 from motorbridge import Controller, Mode
 import time
 
@@ -931,7 +942,7 @@ if __name__ == "__main__" :
 python 3_set_id.py
 ```
 
-```Python
+```python
 from motorbridge import Controller
 from motorbridge import Controller, RID_MST_ID, RID_ESC_ID
 import time
@@ -968,7 +979,7 @@ if __name__== "__main__" :
 python 4_mit_ctrl.py 
 ```
 
-```Python
+```python
 from motorbridge import Controller, Mode
 import time 
 
@@ -1011,12 +1022,14 @@ ctrl.close()
 
 现象：例子只给了tau，因此电机会一直旋转。根据MIT模式可以衍生出多种控制模式，如kp=0,kd不为0时，给定 vel即可实现匀速转动;kp=0,kd=0，给定 tau 即可实现给定扭矩输出。  
 
-<callout emoji="🚧">
+:::warning
+
 注意：
 1、只给 tau 的时候不要给太大的 tau ，如果 tau 太大的话，电机会越转越快来达到 期望的 tau。
 2、对位置进行控制时，kd不能赋0，否则会造成电机震荡，甚至失控。  
 3、pos，vlim 单位分别为rad和rad/s，数据类型为float。
-</callout>
+
+:::
 
 5_pos_vel_ctrl.py 是pos_vel 模式的控制例子。
 
@@ -1024,7 +1037,7 @@ ctrl.close()
 python 5_pos_vel_ctrl.py
 ```
 
-```Python
+```python
 from motorbridge import Controller, Mode
 import time 
 
@@ -1068,11 +1081,13 @@ ctrl.close()
 
 pos为控制的目标位置，vlim是用来限定运动过程中的最大绝对速度值。
 
-<callout emoji="🚧">
+:::warning
+
 注意：
 1、pos，vlim 单位分别为rad和rad/s，数据类型为float。
 2、这里用的pos_vel 模式是位置速度模式（PP）。
-</callout>
+
+:::
 
 6_vel_ctrl.py 是 vel 模式的控制例子。
 
@@ -1080,7 +1095,7 @@ pos为控制的目标位置，vlim是用来限定运动过程中的最大绝对�
 python 6_vel_ctrl.py
 ```
 
-```Python
+```python
 from motorbridge import Controller, Mode
 import time 
 
@@ -1123,10 +1138,12 @@ ctrl.close()
 
 其中 vel 为控制的目标速度
 
-<callout emoji="🚧">
+:::warning
+
 注意：
 pos单位分别为rad/s，数据类型为float。
-</callout>
+
+:::
 
 - 获取电机状态
 
@@ -1136,7 +1153,7 @@ pos单位分别为rad/s，数据类型为float。
 python 7_get_state.py
 ```
 
-```Python
+```python
 from motorbridge import Controller, Mode
 import time 
 
@@ -1200,7 +1217,7 @@ ctrl.close()
 python  8_set_zero.py 
 ```
 
-```Python
+```python
 from motorbridge import Controller, Mode
 motor_can_id = 0x01 
 import time 

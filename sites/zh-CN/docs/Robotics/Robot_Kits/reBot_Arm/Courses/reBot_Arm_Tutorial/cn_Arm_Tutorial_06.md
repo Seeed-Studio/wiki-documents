@@ -21,156 +21,170 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_6
 ---
 
 import '/src/css/rebot-wiki-style.css';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 2 阶段 · 第 6 章 · 实践</span>
-    <h2>6. 组装、供电与首次上电</h2>
-    <p>
-      rebotDM的供电要求是24v，rebotRS的供电要求是48v。
-    </p>
+    <span className="eyebrow">第 2 阶段 · 第 6 章</span>
+    <h1>组装、供电与首次上电</h1>
+    <p>按 DM 或 RS 版本查看组装和接线步骤，核对电源要求后再进行首次上电。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">接线步骤</a>
     </div>
   </div>
 </section>
 
 <a id="overview"></a>
 
-## 组装、供电与首次上电
+<a id="组装供电与首次上电"></a>
 
 ## 机械臂组装
 
-- reBotDM机械臂组装
-
-**reBot DM 机械臂组装**
+<Tabs groupId="rebot-course-arm-version">
+<TabItem value="dm" label="B601-DM">
 
 <div className="video-container">
   <iframe src="https://www.youtube.com/embed/rfTQoFCfnMc" title="reBot DM 机械臂组装"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 </div>
-- reBotRS机械臂组装
 
-**reBot RS 机械臂组装**
+</TabItem>
+
+<TabItem value="rs" label="B601-RS">
 
 <div className="video-container">
   <iframe src="https://www.youtube.com/embed/Bv60NPO0TRo" title="reBot RS 机械臂组装"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 </div>
+
+</TabItem>
+</Tabs>
+
 ## 电源组装
 
-- reBotDM电源组装
-
-**reBot DM 电源组装**
+<Tabs groupId="rebot-course-arm-version">
+<TabItem value="dm" label="B601-DM">
 
 <div className="video-container">
   <iframe src="https://www.youtube.com/embed/DHFA2UfQzUo" title="reBot DM 电源组装"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 </div>
-- reBotRS电源组装
 
-**reBot RS 电源组装**
+</TabItem>
+
+<TabItem value="rs" label="B601-RS">
 
 <div className="video-container">
   <iframe src="https://www.youtube.com/embed/5GitUWT9gx0" title="reBot RS 电源组装"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 </div>
+<a id="course-topic"></a>
+
+</TabItem>
+</Tabs>
+
 ## 机械臂接线
 
-- rebotDM机械臂接线
-
-**reBot DM 机械臂接线**
+<Tabs groupId="rebot-course-arm-version">
+<TabItem value="dm" label="B601-DM">
 
 <div className="video-container">
   <iframe src="https://www.youtube.com/embed/vVxCOfu5ZCE" title="reBot DM 机械臂接线"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 </div>
-1. 机械臂连接转接板
+**1. 机械臂连接转接板**
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-6cn/ch06-01cn.jpg" alt="" />
 </div>
 
-1. 电源连接 xt60转xt30线
+**2. 电源连接 xt60转xt30线**
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-6cn/ch06-02cn.jpg" alt="" />
 </div>
 
-1. xt60转xt30线连接转接板
+**3. xt60转xt30线连接转接板**
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-6cn/ch06-03cn.jpg" alt="" />
 </div>
 
-1. usb2can连接gh1.25 2pin
+**4. usb2can连接gh1.25 2pin**
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-6cn/ch06-04cn.jpg" alt="" />
 </div>
 
-1. gh1.25 2pin另一端连接转接版
+**5. gh1.25 2pin另一端连接转接版**
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-6cn/ch06-05cn.jpg" alt="" />
 </div>
 
-1. usb2can通过typec数据线连接电脑即可
+**6. usb2can通过typec数据线连接电脑即可**
 
-<callout emoji="📣">
+:::warning
+
 注意：
 1、1号电机和2号电机之间要连接
-</callout>
 
-- rebotRS机械臂接线
+:::
 
-**reBot RS 机械臂接线**
+</TabItem>
+
+<TabItem value="rs" label="B601-RS">
 
 <div className="video-container">
   <iframe src="https://www.youtube.com/embed/llSa6qn3yrY" title="reBot RS 机械臂接线"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 </div>
-1. 机械臂连接转接板
+**1. 机械臂连接转接板**
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-6cn/ch06-06cn.jpg" alt="" />
 </div>
 
-1. 电源连接 xt60转xt30线
+**2. 电源连接 xt60转xt30线**
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-6cn/ch06-07cn.jpg" alt="" />
 </div>
 
-1. xt60转xt30线连接转接板
+**3. xt60转xt30线连接转接板**
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-6cn/ch06-08cn.jpg" alt="" />
 </div>
 
-1. canable连接gh1.25 2pin线
+**4. canable连接gh1.25 2pin线**
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-6cn/ch06-09cn.jpg" alt="" />
 </div>
 
-1. gh1.25 2pin线另一端连接转接版
+**5. gh1.25 2pin线另一端连接转接版**
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-6cn/ch06-10cn.jpg" alt="" />
 </div>
 
-1. canable连接电脑即可
+**6. canable连接电脑即可**
 
-<callout emoji="📣">
+:::warning
+
 注意：
 1、1号电机和2号电机之间要连接
-</callout>
+
+:::
+
+</TabItem>
+</Tabs>
 
 ## 机械臂供电要求
 
@@ -178,7 +192,17 @@ rebotDM的供电要求是24v，rebotRS的供电要求是48v。
 
 下面是我们推荐的电源使用说明。如果你的家庭电压是220V，请把电源侧面拨码调至230V，如果你的家庭电压是110V，请把你电源的拨码调至115V。
 
-<table><colgroup><col/><col/></colgroup><tbody><tr><td vertical-align="top"><img name="image.png" mime="image/png" scale="1.000000" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-6cn/ch06-11cn.jpg"/></td><td vertical-align="top"><img name="image.png" mime="image/png" scale="1.000000" src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-6cn/ch06-12cn.jpg"/></td></tr></tbody></table>
+<div className="course-comparison">
+
+<div className="image-frame">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-6cn/ch06-11cn.jpg" alt="电源输入电压拨码示例 1" />
+</div>
+
+<div className="image-frame">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-6cn/ch06-12cn.jpg" alt="电源输入电压拨码示例 2" />
+</div>
+
+</div>
 
 ## 机械臂上电
 

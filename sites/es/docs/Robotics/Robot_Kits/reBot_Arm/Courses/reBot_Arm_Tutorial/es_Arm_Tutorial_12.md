@@ -24,60 +24,40 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 3 · Capítulo 12 · Teoría</span>
-    <h2>12. Conjuntos de Datos de Robots y Diseño de Tareas</h2>
-    <p>
-      Capítulo 12 del Curso de Introducción a la IA Física de Seeed: qué es un Episodio, qué hay
-      en un registro de datos, marcas de tiempo y sincronización, condiciones de inicio/fin, consistencia
-      vs diversidad, cantidad de datos vs calidad y un ejemplo práctico de creación de datos.
-    </p>
+    <span className="eyebrow">Etapa 3 · Capítulo 12</span>
+    <h1>Conjuntos de datos robóticos y diseño de tareas</h1>
+    <p>Divida una demostración en un episodio y defina cuándo una tarea empieza, termina y tiene éxito.</p>
     <div className="hero-actions">
-      <a href="#episodio">Episodio</a>
-      <a href="#consistencia-diversidad">Diseño de datos</a>
-      <a href="#ejemplo">Ejemplo</a>
+      <a href="#overview">Descripción del capítulo</a>
+      <a href="#task-design">Diseño de tareas</a>
     </div>
   </div>
 </section>
 
-## 12.1 ¿Qué es un Episodio?
+<a id="overview"></a>
+<a id="episode"></a>
 
-<section id="episode" className="section-card">
-  <div className="section-title">
-    <span>Episodio</span>
-    <h2>12.1 ¿Qué es un Episodio?</h2>
-  </div>
+## 12.1 ¿Qué es un Episodio?
 
 A partir de este capítulo, cada operación que hagas significa que has cambiado de rol: **ya no eres el "conductor", eres el "profesor".** Cada acción que realices se registrará y se convertirá en el libro de texto del modelo. La unidad básica de este libro de texto es el Episodio.
 
 **Un Episodio es una demostración completa de una tarea.** Desde que el brazo está en su postura inicial y comienza la tarea, hasta la finalización de la tarea, todos los datos registrados continuamente por el sistema constituyen un Episodio.
 
-</section>
+<a id="data-record"></a>
 
 ## 12.2 ¿Qué hay exactamente en un registro de datos?
-
-<section id="data-record" className="section-card">
-  <div className="section-title">
-    <span>Datos</span>
-    <h2>12.2 ¿Qué hay exactamente en un registro de datos?</h2>
-  </div>
 
 Recuerda el Capítulo 9: esto debería resultarte familiar. Sí, es lo que aprendimos antes: **Observación, Estado, Acción**.
 
 Ten en cuenta el origen de la Acción: registra la acción objetivo dada (a través del Leader), no la posición a la que el Follower realmente llegó después. Esto coincide exactamente con la definición de clonación de comportamiento: el modelo aprende "bajo esta observación y estado, qué pretendía hacer el humano en ese momento".
 
-</section>
+<a id="timestamps"></a>
 
 ## 12.3 Marcas de tiempo y sincronización de datos
-
-<section id="timestamps" className="section-card">
-  <div className="section-title">
-    <span>Sincronización</span>
-    <h2>12.3 Marcas de tiempo y sincronización de datos</h2>
-  </div>
 
 Las imágenes van por USB, los datos de las articulaciones van por CAN: los dos flujos de datos naturalmente llegan al ordenador en momentos diferentes. LeRobot añade una marca de tiempo a cada fotograma de datos, alineando así imágenes, estados y acciones del "mismo momento" en una sola fila.
 
@@ -85,15 +65,9 @@ Las imágenes van por USB, los datos de las articulaciones van por CAN: los dos 
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-12/ch12-01.png" alt="Timestamps and synchronization" />
 </div>
 
-</section>
+<a id="task-design"></a>
 
 ## 12.4 Diseño de tareas: condiciones de inicio y fin
-
-<section id="task-design" className="section-card">
-  <div className="section-title">
-    <span>Diseño de tareas</span>
-    <h2>12.4 Diseño de tareas: condiciones de inicio y fin</h2>
-  </div>
 
 Antes de recopilar datos, escribe claramente la definición de la tarea en texto. Una buena definición de tarea responde a dos preguntas: **¿Dónde empieza? ¿Cuándo termina?**
 
@@ -106,15 +80,11 @@ Antes de recopilar datos, escribe claramente la definición de la tarea en texto
 - **Final exitoso:** objetivo de la tarea alcanzado (por ejemplo, "bloque completamente dentro de la caja, pinza abierta y brazo levantado").
 - **Terminación por fallo:** se produce una situación irrecuperable (objeto caído, contenedor volcado, brazo entra en una postura peligrosa): detén inmediatamente la grabación de este Episodio.
 
-</section>
-
 ## 12.5 Consistencia vs. diversidad de la tarea
 
-<section id="consistency-diversity" className="section-card">
-  <div className="section-title">
-    <span>Diseño de datos</span>
-    <h2>12.5 Consistencia vs. diversidad de la tarea: la tensión central en el diseño de datos</h2>
-  </div>
+<a id="consistency-diversity"></a>
+
+## 12.5 Consistencia vs. diversidad de la tarea: la tensión central en el diseño de datos
 
 Esta es la sección más crítica del capítulo. Los datos de demostración de alta calidad deben satisfacer simultáneamente dos requisitos que parecen contradictorios.
 
@@ -131,36 +101,23 @@ Esta es la sección más crítica del capítulo. Los datos de demostración de a
 - **Posiciones objetivo diversas:** los bloques aparecen en varias posiciones dentro del espacio de trabajo (cobertura en cuadrícula, no dispersión aleatoria).
 - **Posturas iniciales diversas:** la orientación del bloque y su posición relativa a los obstáculos deben variar.
 
-</section>
+<a id="success-criteria"></a>
 
 ## 12.6 Criterios de éxito y fallo
 
-<section id="success-criteria" className="section-card">
-  <div className="section-title">
-    <span>Criterios</span>
-    <h2>12.6 Criterios de éxito y fallo</h2>
-  </div>
-
-  | **Estándar no calificado (ambiguo)**              | **Estándar calificado (medible)**                                                                                     |
+| **Estándar no calificado (ambiguo)**              | **Estándar calificado (medible)**                                                                                     |
 | :------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------- |
 | "Mientras el objeto esté más o menos agarrado."   | "La pinza está completamente cerrada y agarra el centro del bloque."                                                 |
 | "Mientras el bloque esté dentro de la caja."      | "El bloque se coloca cerca del centro de la caja en lugar de al azar cerca del borde."                               |
 | "Solo recoge el bloque y ponlo en la caja."       | "Todo el movimiento debe ser fluido y la duración de cada episodio grabado debe mantenerse razonablemente constante." |
 
-
 Para los segmentos fallidos durante la grabación, el principio es sencillo: **vuelve a grabar este Episodio.** No conserves datos fallidos esperando que "quizás el modelo aprenda de ellos"; el modelo sí aprenderá, incluidos los fallos.
 
 "Tarea completada" debe ser un estado **objetivamente determinable**, no "parece que está bien". Buenos criterios de éxito se ven así:
 
-</section>
+<a id="data-quantity"></a>
 
 ## 12.7 Cantidad de datos vs. calidad de datos
-
-<section id="data-quantity" className="section-card">
-  <div className="section-title">
-    <span>Volumen de datos</span>
-    <h2>12.7 Cantidad de datos vs. calidad de datos</h2>
-  </div>
 
 Referencia empírica (para una sola tarea de sobremesa en un entorno limpio, como una caja de recopilación de datos; si no hay caja de recopilación de datos, aumenta el tamaño del conjunto de datos):
 
@@ -178,40 +135,22 @@ Pero pon esta frase antes de los números:
 - **Si hay un problema con la recopilación de datos, no lo dudes: vuelve a grabar este Episodio inmediatamente.**
 - **Si quieres una fuerte capacidad de generalización, necesitarás cientos o miles de Episodios.**
 
-</section>
+<a id="single-multi-task"></a>
 
 ## 12.8 Conjuntos de datos de una sola tarea vs. de múltiples tareas
-
-<section id="single-multi-task" className="section-card">
-  <div className="section-title">
-    <span>Conjuntos de datos</span>
-    <h2>12.8 Conjuntos de datos de una sola tarea vs. de múltiples tareas</h2>
-  </div>
 
 - **Conjunto de datos de una sola tarea:** un conjunto de datos contiene solo una tarea (por ejemplo, "bloque en la caja"). El modelo tiene un único objetivo, los requisitos de datos son pequeños y es más fácil lograr una alta tasa de éxito. Tu primer modelo debe comenzar con una sola tarea.
 - **Conjunto de datos de múltiples tareas:** un conjunto de datos contiene varias tareas (agarrar bloque, abrir cajón, poner bloque en el cajón); cada Episodio está etiquetado con `task_index` para indicar a qué tarea pertenece. El aprovechamiento de los datos es alto y es la dirección hacia políticas generales, pero las tareas compiten por la capacidad del modelo, lo que requiere más datos por tarea para aprender bien.
 
-</section>
+<a id="iteration"></a>
 
 ## 12.9 Iteración de la recopilación de datos
 
-<section id="iteration" className="section-card">
-  <div className="section-title">
-    <span>Iteración</span>
-    <h2>12.9 Iteración de la recopilación de datos</h2>
-  </div>
-
 Recopila en lotes con validación iterativa: recopila 50 → entrena → evalúa en el robot real → recopila más para los escenarios de fallo → vuelve a entrenar. Si la dirección general del modelo es correcta pero la precisión es baja, añadir datos ayuda; si el comportamiento del modelo es completamente erróneo, hay un problema con el diseño de la tarea o de los datos, y ninguna cantidad adicional de datos ayudará.
 
-</section>
+<a id="example"></a>
 
 ## 12.10 Ejemplo de creación de datos
-
-<section id="example" className="section-card">
-  <div className="section-title">
-    <span>Ejemplo</span>
-    <h2>12.10 Ejemplo de creación de datos</h2>
-  </div>
 
 ### Diseño de la escena
 
@@ -290,7 +229,5 @@ Eso es todo: un Episodio perfecto está completo. Ahora solo tienes que repetirl
 - **Despejando el malentendido:** "Mover todo libremente" genera ruido, no diversidad.
 - **Teoría del presupuesto de generalización:** con datos limitados, las variaciones que gastas en una dimensión enseñan al modelo esa dimensión: gastarlas en la posición del objetivo le enseña a agarrar tubos en diferentes posiciones; gastarlas en variaciones de la posición de la cámara hace que el modelo tenga que aprender tanto el agarre como las diferencias de punto de vista, lo que requiere muchos más datos y produce peores resultados.
 - **Qué hacer si realmente necesito variaciones:** no se trata de "no fijar" nada durante la grabación, sino de la iteración posterior con datos suplementarios: ampliar conscientemente los límites para lograr la generalización que buscamos.
-
-</section>
 
 </div>

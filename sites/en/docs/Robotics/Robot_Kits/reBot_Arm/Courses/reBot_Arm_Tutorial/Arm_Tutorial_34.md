@@ -28,21 +28,15 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_34/
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 7 · Chapter 34 · Theory &amp; Practice</span>
-    <h2>34. MoveIt2 Motion Planning</h2>
-    <p>
-      Chapter 34 of the Seeed Physical AI Beginner's Course — MoveIt 2 motion planning on the reBot Arm: the move_group architecture, SRDF planning groups, joint limits, the collision model and self-collision matrix, the planning scene, Cartesian paths, obstacle planning, trajectory execution and the draw_square / pick_place demos.
-    </p>
+    <span className="eyebrow">Stage 7 · Chapter 34</span>
+    <h1>MoveIt 2 Motion Planning</h1>
+    <p>Use MoveIt 2 planning groups, collision models, and planning scenes to plan and execute arm trajectories.</p>
     <div className="hero-actions">
       <a href="#overview">Chapter overview</a>
-      <a href="#srdf">SRDF and planning groups</a>
-      <a href="#planning">Planning scene and paths</a>
       <a href="#demos">Running the demos</a>
     </div>
   </div>

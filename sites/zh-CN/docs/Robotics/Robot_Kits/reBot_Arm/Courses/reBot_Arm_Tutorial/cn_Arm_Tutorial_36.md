@@ -23,19 +23,16 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_3
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 8 阶段 · 第 36 章 · 实践</span>
-    <h2>36. 在 MuJoCo 中运行 reBot Arm</h2>
-    <p>
-      第 35 章讲了仿真理论，这一章动手。目标很简单：让 reBot Arm 在 MuJoCo 里跑起来，看到它动，理解模型、关节和控制命令之间的关系。
-    </p>
+    <span className="eyebrow">第 8 阶段 · 第 36 章</span>
+    <h1>在 MuJoCo 中运行 reBot Arm</h1>
+    <p>安装 MuJoCo、认识 MJCF，并将 reBot Arm 模型导入仿真环境进行首次控制。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">导入 reBot Arm</a>
     </div>
   </div>
 </section>
@@ -56,7 +53,7 @@ MuJoCo 的 Python 绑定通过 pip 安装，不需要编译 C 库。reBot Arm �
 
 **方式一：使用工作空间自带虚拟环境（推荐）**
 
-```Bash
+```bash
 #RS:
 cd ~/ReBot_Arm_DigitalTwin_RS
 source scripts/rs_env.sh
@@ -74,14 +71,14 @@ python3 -c "import mujoco; print(mujoco.__version__)"
 
 如果你不在工作空间的虚拟环境中，可以直接 pip 安装：
 
-```Bash
+```bash
 pip3 install mujoco
 #MuJoCo 3.x 是纯 pip 包，自带二进制库，不需要额外安装系统依赖。安装后即可使用`import mujoco` 和 `mujoco.viewer`。
 ```
 
-## 验证mujoco安装
+### 验证mujoco安装
 
-```Bash
+```bash
 python3 -c "
 import mujoco
 print('MuJoCo version:', mujoco.version)
@@ -89,11 +86,11 @@ print('GPU rendering:', mujoco.GL_CONTEXT_BACKENDS if hasattr(mujoco, 'GL_CONTEX
 "
 ```
 
-## 预期结果
+#### 预期结果
 
 - **成功**：若环境配置正确，你将看到类似以下输出（版本号可能不同）：
 
-```Bash
+```bash
 MuJoCo version: 3.2.0
 GPU rendering: ['egl', 'glfw']
 ```
@@ -116,7 +113,7 @@ MJCF（MuJoCo XML）是 MuJoCo 的原生模型格式。一个 MJCF 文件由以�
 
 reBot Arm 的 MJCF 文件位于：
 
-```Bash
+```bash
 RS 版本（rebotarm_mujoco_rs 包）：
 src/rebotarm_mujoco_rs/models/
   rs_arm.xml                   # 物理模型（STL mesh + 完整惯性 + 7 个执行器）
@@ -142,11 +139,13 @@ src/rebotarm_mujoco/models/
 
 本章使用 STL 模型，因为它视觉效果好且支持物理仿真。
 
+<a id="course-topic"></a>
+
 ## **36.3 将 reBot Arm 模型导入 MuJoCo**
 
-## **编译 ROS2 包**
+### **编译 ROS2 包**
 
-```Bash
+```bash
 #RS：
 cd ~/ReBot_Arm_DigitalTwin_RS/rebotarm_ros2
 source /opt/ros/jazzy/setup.bash
@@ -162,7 +161,7 @@ source install/setup.bash
 
 编译后，MuJoCo 包的 share 目录会包含模型文件和 STL mesh：
 
-```Bash
+```bash
 # 验证 share 目录（RS）
 ros2 pkg prefix rebotarm_mujoco_rs
 # 输出: ~/ReBot_Arm_DigitalTwin_RS/rebotarm_ros2/install/rebotarm_mujoco_rs
@@ -177,7 +176,7 @@ ls $(ros2 pkg prefix rebotarm_mujoco)/share/rebotarm_mujoco/models/
 
 **通过 launch 启动**
 
-```Bash
+```bash
 #RS：
 ros2 launch rebotarm_mujoco_rs mujoco_rs.launch.py use_viewer:=true
 #DM：
@@ -188,9 +187,9 @@ ros2 launch rebotarm_mujoco real2sim.launch.py
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-36cn/ch36-01cn.jpg" alt="" />
 </div>
 
-## **通过 ROS2 launch 启动（带完整环境）**
+### **通过 ROS2 launch 启动（带完整环境）**
 
-```Bash
+```bash
 #RS：
 ./scripts/start_rs_sim.sh
 #DM：
@@ -199,13 +198,13 @@ ros2 launch rebotarm_mujoco real2sim.launch.py
 ~/ReBot_Arm_DigitalTwin_DM/reBotArmController_ROS2-main/scripts/start_rebot_mujoco_all.sh
 ```
 
-## **通过 ROS2 关节滑块 GUI 控制**
+### **通过 ROS2 关节滑块 GUI 控制**
 
 reBot Arm 提供了一个 Tkinter 关节滑块 GUI（joint_slider_gui.py），可以用图形界面控制每个关节：
 
-## 1. 先启动 sim
+#### 1. 先启动 sim
 
-```Bash
+```bash
 #1. 先启动 sim(完整物理仿真)
 #RS：
 cd ~/ReBot_Arm_DigitalTwin_RS
@@ -215,9 +214,9 @@ cd ~/ReBot_Arm_DigitalTwin_DM
 ./rebotarm start sim
 ```
 
-## 2. 另开终端
+#### 2. 另开终端
 
-```Bash
+```bash
 #滑块 GUI 定义了 7 个关节控制：
 #RS：
 source /opt/ros/jazzy/setup.bash
@@ -240,7 +239,7 @@ ros2 launch rebotarm_mujoco joint_slider_gui.launch.py
 
 通常是 GPU 渲染问题。尝试设置渲染后端：
 
-```Bash
+```bash
 export MUJOCO_GL=egl    # 使用 EGL（推荐，无需显示器）
 export MUJOCO_GL=glfw    # 使用 GLFW（需要桌面环境）
 export MUJOCO_GL=osmesa  # 使用软件渲染（最慢但最兼容）
@@ -268,7 +267,7 @@ MJCF 中 `meshdir="../meshes"` 是相对路径。如果你从其他目录运行�
 
 如果话题名不匹配，用参数指定：
 
-```Bash
+```bash
 RS: REAL2SIM_JOINT_STATE_TOPIC=/rebotarm_rs/joint_states ./scripts/start_rs_sim.sh
 DM: REAL2SIM_JOINT_STATE_TOPIC=/rebotarm/joint_states ./rebotarm start sim
 ```
@@ -283,7 +282,7 @@ DM: 检查 `finger_left` 和 `finger_right` 是否都收到了命令。如果只
 
 PD 参数可能太激进。尝试降低 `arm_kp` 和 `arm_kd`：
 
-```Bash
+```bash
 RS: ros2 launch rebotarm_mujoco_rs mujoco_rs.launch.py simulation_mode:=physics arm_torque_limit:=10.0
 DM: ros2 launch rebotarm_mujoco mujoco_physics_grasp.launch.py arm_torque_limit:=10.0
 ```

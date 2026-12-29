@@ -24,24 +24,21 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_16/
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 3 · Chapter 16 · Practice</span>
-    <h2>16. Training Your First ACT Policy</h2>
-    <p>
-      Chapter 16 of the Seeed Physical AI Beginner's Course — batch size, learning rate and
-      steps, checkpoint management, starting training, monitoring loss and GPU status, and resuming
-      interrupted training.
-    </p>
+    <span className="eyebrow">Stage 3 · Chapter 16</span>
+    <h1>Training Your First ACT Policy</h1>
+    <p>Configure your first ACT training run, monitor loss and GPU usage, and manage checkpoints.</p>
     <div className="hero-actions">
-      <a href="#configs">Configs</a>
+      <a href="#overview">Chapter overview</a>
       <a href="#start-training">Start training</a>
-      <a href="#monitoring">Monitoring</a>
     </div>
   </div>
 </section>
+
+<a id="overview"></a>
 
 <div className="sensecraft-banner">
   <div className="sensecraft-banner__copy">
@@ -61,13 +58,9 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-## 16.1 Three Key Configs: Batch Size, Learning Rate, Steps
+<a id="configs"></a>
 
-<section id="configs" className="section-card">
-  <div className="section-title">
-    <span>Configs</span>
-    <h2>16.1 Three Key Configs: Batch Size, Learning Rate, Steps</h2>
-  </div>
+## 16.1 Three Key Configs: Batch Size, Learning Rate, Steps
 
 In the terminal, run `nvidia-smi` to check your GPU and VRAM; consumer GPUs (e.g., 3050) can also train.
 
@@ -112,15 +105,9 @@ You can also set more steps — during training you can press Ctrl+C to stop at 
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-16/ch16-01.png" alt="Training steps" />
 </div>
 
-</section>
+<a id="checkpoints"></a>
 
 ## 16.2 Saving and Managing Checkpoints
-
-<section id="checkpoints" className="section-card">
-  <div className="section-title">
-    <span>Checkpoints</span>
-    <h2>16.2 Saving and Managing Checkpoints</h2>
-  </div>
 
 No manual saving needed: a checkpoint is saved every 20,000 steps (`save_freq`), plus a final one at the end. So it's fine to set a large step count — you can pick the model from lower steps and discard under-trained or over-fitted ones.
 
@@ -137,15 +124,9 @@ outputs/train/act_grab_cube_v1/
 - **Disk usage:** each checkpoint is a complete model weight file; dozens of them add up. Once training stabilizes, early/mid checkpoints can be deleted, keeping only `last`.
 - During inference, `--policy.path` points to `checkpoints/last/pretrained_model`.
 
-</section>
+<a id="start-training"></a>
 
 ## 16.3 Starting Training
-
-<section id="start-training" className="section-card">
-  <div className="section-title">
-    <span>Training</span>
-    <h2>16.3 Starting Training</h2>
-  </div>
 
 All checks passed — start (in the conda `lerobot` environment):
 
@@ -183,15 +164,9 @@ Parameter notes:
 
 Time estimate: 100k steps on a consumer GPU typically takes a few hours, depending on GPU and batch size.
 
-</section>
+<a id="monitoring"></a>
 
 ## 16.4 Monitoring Loss and GPU Status
-
-<section id="monitoring" className="section-card">
-  <div className="section-title">
-    <span>Monitoring</span>
-    <h2>16.4 Monitoring Loss and GPU Status</h2>
-  </div>
 
 After pressing Enter, the terminal starts scrolling training logs. LeRobot prints a summary line every 200 steps (controlled by `--log_freq`), like this:
 
@@ -225,15 +200,9 @@ Field by field (field names may vary slightly between versions):
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-16/ch16-03.png" alt="GPU utilization" />
 </div>
 
-</section>
+<a id="resume"></a>
 
 ## 16.5 Resuming Interrupted Training
-
-<section id="resume" className="section-card">
-  <div className="section-title">
-    <span>Resume</span>
-    <h2>16.5 Resuming Interrupted Training</h2>
-  </div>
 
 If training loses power, network, or terminal mid-run, no need to start over — as long as at least one checkpoint has been saved (i.e., training has run past 20,000 steps):
 
@@ -245,7 +214,5 @@ lerobot-train \
 
 - **Resume uses the saved config:** resumed training uses the config saved in `train_config.json`; command-line parameters are ignored. To change parameters (e.g., steps, batch size), start a new run; don't use resume.
 - **Continue from latest checkpoint:** optimizer state and step count are restored; the loss curve continues seamlessly.
-
-</section>
 
 </div>

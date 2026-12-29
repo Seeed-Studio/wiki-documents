@@ -27,20 +27,16 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 6 · Capítulo 30 · Eletiva</span>
-    <h2>30. Interação por Voz e Multimodal</h2>
-    <p>
-      Capítulo 30 do Curso para Iniciantes em IA Física da Seeed — um projeto eletivo de interação por voz e multimodal: uma matriz de microfones reSpeaker com rastreamento DOA da fonte sonora, mais reconhecimento de fala Whisper da Groq e compreensão de intenção com Llama para controlar por voz o reBot Arm, desde a fiação de hardware até a referência de linha de comando.
-    </p>
+    <span className="eyebrow">Estágio 6 · Capítulo 30</span>
+    <h1>Interação por voz e multimodal</h1>
+    <p>Conecte o reSpeaker ao reBot Arm e execute o rastreamento da fonte sonora e o controle por voz.</p>
     <div className="hero-actions">
       <a href="#overview">Visão geral do capítulo</a>
-      <a href="#hardware">Hardware</a>
       <a href="#setup">Configuração do ambiente</a>
-      <a href="#modes">Modos de interação</a>
     </div>
   </div>
 </section>
@@ -77,7 +73,6 @@ Vantagens desta arquitetura:
 | ---- | ---- | ---- | ---- | ---- |
 | Modo 1 | Rastreamento de Fonte Sonora DOA | Detecta automaticamente a direção da fonte sonora e gira em sua direção | Demonstrações em exposições, instalações interativas | Não |
 | Modo 2 | Controle por Comando de Voz | Segure a tecla Enter para controlar | Assistente de voz, demonstrações em aulas | Sim (Groq API) |
-
 
 ### Arquitetura do sistema
 
@@ -129,7 +124,6 @@ You speak / make a sound
 | Sargento de Marcenaria | 3 polegadas ou maior | 2 | Fixar a base do braço robótico | [Official Seeed Studio](https://www.seeedstudio.com/6-Inch-G-Clamp-p-6912.html)   |
 | Fonte de Alimentação | 24V 15A (conector XT30) | 1 | Alimentar o braço robótico |  [Official Seeed Studio](https://www.seeedstudio.com/reBot-Arm-B601-DM-Bundle.html)  |
 
-
 #### Por que este hardware
 
 - O **reSpeaker XVF3800** é uma matriz de 4 microfones da Seeed Studio e XMOS:
@@ -177,7 +171,6 @@ Opções para usuários de Windows:
 <div className="image-frame">
   <img width={600} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-30/ch30-01.png" alt="Topologia de conexão do sistema de voz: PC, Groq API, reSpeaker, braço reBot" />
 </div>
-
 
 Passos de fiação:
 
@@ -378,7 +371,6 @@ Lembrete de segurança:
 - Não compartilhe a chave de API em repositórios públicos
 - Não publique capturas de tela nas redes sociais
 - Se vazar, exclua-a imediatamente e gere outra no console da Groq
-
 
 ## 30.4 Conexão e Montagem de Hardware
 

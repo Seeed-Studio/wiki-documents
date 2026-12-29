@@ -24,22 +24,20 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_2
 ---
 
 import '/src/css/rebot-wiki-style.css';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 6 · 第29章 · 実践</span>
-    <h2>29. reBot Arm 自律ビジュアル把持</h2>
-    <p>
-      Seeed Physical AI Beginner's Course 第29章では、reBot Arm を用いた自律ビジュアル把持をハンズオン形式で学びます：RGB-D カメラ SDK と把持リポジトリのインストール、把持および把持・配置プログラムの実行、位置補正、さらにオプションとして GraspNet による点群把持トラックを扱います。
-    </p>
+    <span className="eyebrow">ステージ 6 · 第29章</span>
+    <h1>reBot Arm の自律ビジュアルグラスピング</h1>
+    <p>深度カメラをセットアップしてビジュアルグラスピング例を実行し、必要なら点群把持も試します。</p>
     <div className="hero-actions">
-      <a href="#overview">本章の概要</a>
+      <a href="#overview">章の概要</a>
       <a href="#setup">環境構築</a>
-      <a href="#grasping">ビジュアル把持</a>
-      <a href="#graspnet">GraspNet</a>
     </div>
   </div>
 </section>
@@ -61,7 +59,6 @@ import 'katex/dist/katex.min.css';
 - 把持姿勢の計算；
 - アーム把持制御。
 
-
 ## 29.2 ハードウェア構成
 
 | コンポーネント | 型番 / 要件 |
@@ -71,6 +68,7 @@ import 'katex/dist/katex.min.css';
 | 通信インターフェース | USB2CAN シリアルブリッジ（ロボットアーム用）；USB 3.0（カメラ用） |
 | ホスト PC | Ubuntu 22.04+、Python 3.10+、x86_64 |
 
+[ステージ 6 のハードウェアと購入リンクを見る](/ja/robotics/rebot_physical_ai_course_chapter_3/#stage-6) · [手首カメラマウントを比較する](/ja/robotics/rebot_physical_ai_course_chapter_3/#wrist-camera-mounts)
 
 ### 配線
 
@@ -145,6 +143,9 @@ cd ../..
 ### ステップ 5. 深度カメラ SDK をインストールする
 
 - 本プロジェクトは Orbbec Gemini 2 や RealSense D435i / D405 などの RGB-D カメラをサポートします。使用するカメラに対応した SDK をインストールしてください。すでにカメラドライバが現在の環境で正しく import できている場合は、このステップはスキップできます。
+<Tabs groupId="rebot-course-depth-camera">
+<TabItem value="orbbec" label="Orbbec Gemini 2">
+
 - **Orbbec Gemini 2**
     - Orbbec Gemini 2 には **pyorbbecsdk**（Orbbec SDK v2 の Python 版）が必要です。事前ビルド済みの Python パッケージをインストールする方法を推奨します：
         - **オプション 1: pip でインストール（推奨）**
@@ -183,6 +184,11 @@ cd ../..
             - 事前ビルド済みパッケージをダウンロードし、`OrbbecViewer` を実行して、デモを動かす前にカメラ接続と深度ストリームを確認します。
             - GitHub: [https://github.com/orbbec/OrbbecSDK_v2/releases](https://github.com/orbbec/OrbbecSDK_v2/releases)
             - Gitee: [https://gitee.com/orbbecdeveloper/OrbbecSDK_v2/releases](https://gitee.com/orbbecdeveloper/OrbbecSDK_v2/releases)
+
+</TabItem>
+
+<TabItem value="realsense" label="RealSense D435i / D405">
+
 - **RealSense D435i / D405**
     - RealSense カメラには通常 `pyrealsense2` が必要で、一般的には pip から直接インストールします：
 
@@ -191,6 +197,8 @@ cd ../..
         python -c "import pyrealsense2; print('pyrealsense2 OK')"
         ```
 
+</TabItem>
+</Tabs>
 
 ## 29.4 RGB-D カメラの設置
 
@@ -201,7 +209,6 @@ cd ../..
 <div className="image-frame">
   <img width={600} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-29/ch29-02.png" alt="アイ・イン・ハンド方式のエンドエフェクタカメラの取り付けとキャリブレーションパネル" />
 </div>
-
 
 <a id="grasping"></a>
 

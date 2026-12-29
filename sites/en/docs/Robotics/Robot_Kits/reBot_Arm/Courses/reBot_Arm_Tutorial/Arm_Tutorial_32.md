@@ -28,22 +28,16 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_32/
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 7 · Chapter 32 · Theory</span>
-    <h2>32. URDF, TF, and Robot Models</h2>
-    <p>
-      Chapter 32 of the Seeed Physical AI Beginner's Course — the robot model in ROS2: URDF and Xacro, links and joints, the visual / collision / inertial attributes, the TF transform tree, robot_state_publisher, camera and end-effector frames, and how the digital model tracks the real arm.
-    </p>
+    <span className="eyebrow">Stage 7 · Chapter 32</span>
+    <h1>URDF, TF, and Robot Models</h1>
+    <p>Use URDF, joints, and the TF tree to understand how the robot model represents the real arm.</p>
     <div className="hero-actions">
       <a href="#overview">Chapter overview</a>
-      <a href="#links">Links and joints</a>
       <a href="#tf">The TF transform tree</a>
-      <a href="#frames">Camera and end-effector frames</a>
     </div>
   </div>
 </section>

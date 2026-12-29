@@ -23,19 +23,16 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_3
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 8 阶段 · 第 39 章 · 实践</span>
-    <h2>39. 真实机械臂与仿真机械臂同步</h2>
-    <p>
-      本章以 reBotArm-RS 工程的实际源码为例，讲解如何把真实机械臂的关节状态实时同步到MuJoCo 仿真环境。所有代码引用均指向本仓库中的真实文件，可对照阅读。
-    </p>
+    <span className="eyebrow">第 8 阶段 · 第 39 章</span>
+    <h1>真实机械臂与仿真机械臂同步</h1>
+    <p>把真机关节状态同步到仿真端，核对关节映射、反馈延迟与安全门控。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">同步演示</a>
     </div>
   </div>
 </section>
@@ -137,7 +134,7 @@ rosbridge WebSocket → 浏览器
 
 MuJoCo 同步节点的订阅和发布在 `mujoco_sync.py` 中定义：
 
-```Python
+```python
 self.subscription = self.create_subscription(
     JointState, input_topic, self._joint_state_callback, qos_profile_sensor_data,
 )
@@ -164,7 +161,7 @@ Real-to-Sim 场景下，MuJoCo 同步节点订阅真机的 `/rebotarm/joint_stat
 
 `rs_env.sh` 将 DDS 发现范围限制为本地主机，避免 Wi-Fi 漫游后节点互相找不到：
 
-```Bash
+```bash
 export ROS_AUTOMATIC_DISCOVERY_RANGE="${REBOTARM_ROS_DISCOVERY_RANGE:-LOCALHOST}"
 ```
 
@@ -238,7 +235,7 @@ def _update(self) -> None:
 
 `rs_arm.xml` 中夹爪由三个关节组成：
 
-```XML
+```xml
 <joint name="joint7" type="slide" axis="0 1 0" range="0 0.05"/>
 <joint name="joint_left" type="slide" .../>
 <joint name="joint_right" type="slide" .../>
@@ -255,7 +252,7 @@ def _update(self) -> None:
 
 MuJoCo 同步节点在收到 JointState 消息时，先转换夹爪单位，再在更新时设置三个关节的 qpos：
 
-```Python
+```python
 def _joint_state_callback(self, msg: JointState) -> None:
     if "gripper_joint1" in values:
         self.target_gripper = self._visual_to_mujoco_gripper(
@@ -276,7 +273,7 @@ def _update_kinematic(self) -> None:
 
 `start_rs_hardware.sh` 在启动真机控制器前要求显式确认，防止误操作导致机械臂运动：
 
-```Bash
+```bash
 if [[ "${REBOTARM_RS_HARDWARE_CONFIRM:-}" != "I_UNDERSTAND_RS_WILL_MOVE" ]]; then
   echo "Hardware launch blocked." >&2
   exit 2
@@ -289,7 +286,7 @@ fi
 
 `start_rs_hardware.sh` 使用 flock实现硬件启动的进程互斥，防止两个控制器同时竞争电机：
 
-```Bash
+```bash
 exec 9>"${REBOTARM_HARDWARE_LOCK}"
 if ! flock -n 9; then
   # 识别并安全终止上一次启动
@@ -303,7 +300,7 @@ fi
 
 `hardware_manager.py` 使用状态机拒绝不安全的命令：
 
-```Python
+```python
 def _begin_lowlevel_streaming(self, required_mode: str) -> None:
     if not self._enabled:
         raise RuntimeError("rejecting low-level command while arm is disabled")
@@ -319,13 +316,14 @@ def _begin_lowlevel_streaming(self, required_mode: str) -> None:
 
 失能前如果机械臂不在零位附近（各关节绝对角度超过 2 度、速度超过 0.15 rad/s），控制器会先进入 `SAFE_HOMING` 状态，清除旧目标、关闭夹爪、执行回零、验证到位后才失能电机。详细流程见 `DATA_FLOW_RS_ZH.md` 第 5 节。
 
----
 
-### 实践 Demo
+<a id="course-topic"></a>
+
+## 实践 Demo
 
 ### Demo 1：真实机械臂同步到 MuJoCo
 
-### 整体链路：
+#### 整体链路：
 
 ```Plain Text
 真实 reBot Arm (RobStride 电机)
@@ -339,7 +337,7 @@ MuJoCo 同步节点 (mujoco_sync.py)
 MuJoCo 虚拟机械臂
 ```
 
-### DEMO启动
+#### DEMO启动
 
 机械臂上的 6 个 RobStride 电机（关节 1–6）和 1 个夹爪电机持续通过 SocketCAN `can0` 总线以 1 Mbps 报告自己的编码器状态（位置、速度、力矩、状态码）。这一层是纯硬件，不涉及任何软件。
 
@@ -366,7 +364,7 @@ REBOTARM_RS_HARDWARE_CONFIRM=I_UNDERSTAND_RS_WILL_MOVE ./rebotarm start rs
 
 ### Demo 2：重力补偿手动示教同步
 
-### 整体链路
+#### 整体链路
 
 ```Plain Text
 网页点击"启动重补"
@@ -383,9 +381,9 @@ MuJoCo 跟随节点订阅 → 虚拟臂实时复现
 
 与 Demo 1 的关键区别：真机不再是被动的位置目标驱动，而是进入**重力补偿模式**——用户用手拖动真臂，编码器反馈不断变化，JointState 照常发布，MuJoCo 和网页都跟着动。MuJoCo 跟随部分完全复用 Demo 1 的脚本，不需要额外配置。
 
-### 第一步：网页操作 —— 启动重力补偿
+#### 第一步：网页操作 —— 启动重力补偿
 
-###### 前置准备
+##### 前置准备
 
 三个终端，分别启动真机、MuJoCo 跟随和网页：
 
@@ -408,7 +406,7 @@ REBOTARM_RS_HARDWARE_CONFIRM=I_UNDERSTAND_RS_WILL_MOVE ./rebotarm start rs
 4. **使能**：点击"使能"按钮，等待状态显示已使能；
 5. **启动重补**：点击"启动重补"按钮。
 
-### 第二步：真机控制器进入重力补偿
+#### 第二步：真机控制器进入重力补偿
 
 几个关键设计：
 
@@ -417,13 +415,13 @@ REBOTARM_RS_HARDWARE_CONFIRM=I_UNDERSTAND_RS_WILL_MOVE ./rebotarm start rs
 - **重力前馈**：每周期用缓存角度（不做 CAN 读）重算 `compute_generalized_gravity`，叠加到 MIT 力矩上。电机只需输出极小位置误差力，主要靠 `tau` 抵消重力。
 - **缓存而非实时读 CAN**：`_read_gravity_comp_positions(request=False)` 从 20 Hz 刷新的缓存取角度，125 Hz 循环不做同步 CAN 参数查询，避免阻塞。
 
-###### 重力补偿期间的安全规则
+##### 重力补偿期间的安全规则
 
 状态机为 `GRAVITY_COMP` 期间，控制器拒绝所有网页关节命令、TCP 拖拽、轨迹回放和夹爪命令。只有"停止重补"按钮和失能请求能打断。
 
 ---
 
-### 完整数据流
+#### 完整数据流
 
 ```Plain Text
 用户点击网页"重力补偿启动"
@@ -439,11 +437,11 @@ REBOTARM_RS_HARDWARE_CONFIRM=I_UNDERSTAND_RS_WILL_MOVE ./rebotarm start rs
   → MuJoCo Sync（虚拟机械臂跟随）
 ```
 
-###### MuJoCo 虚拟臂 + 网页 3D 模型+真实机械臂实时复现
+##### MuJoCo 虚拟臂 + 网页 3D 模型+真实机械臂实时复现
 
-<figure view-type="Preview"><source name="重力补偿.mp4" mime="video/mp4" origin-height="720.000000" origin-width="1280.000000" size="994529" token="VznpbiYk1oMqfkxtTkNcYMjYnag"/></figure>
+{/* 视频公开地址待补充。原始附件记录：<figure view-type="Preview"><source name="重力补偿.mp4" mime="video/mp4" origin-height="720.000000" origin-width="1280.000000" size="994529" token="VznpbiYk1oMqfkxtTkNcYMjYnag"/></figure> */}
 
-### 小结
+## 小结
 
 Real-to-Sim 同步的核心是把真机关节状态以合适的频率和格式传给仿真环境。本工程
 

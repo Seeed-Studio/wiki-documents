@@ -24,31 +24,24 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 1 · Capítulo 2 · Teoria &amp; Prática</span>
-    <h2>2. Conhecendo o Hardware do reBot Arm e o Projeto Open-Source</h2>
-    <p>
-      Capítulo 2 do Curso para Iniciantes em IA Física da Seeed — conheça o reBot Arm,
-      o projeto open-source, a diferença entre as versões DM e RS e seu hardware e software
-      open-source.
-    </p>
+    <span className="eyebrow">Estágio 1 · Capítulo 2</span>
+    <h1>Conhecendo o hardware do reBot Arm e o projeto de código aberto</h1>
+    <p>Explore o reBot Arm B601, compare as versões DM e RS e encontre os recursos de código aberto para montar e desenvolver com o braço.</p>
     <div className="hero-actions">
-      <a href="#what-is-rebot-arm">O que é o reBot Arm</a>
-      <a href="#open-source">Open source</a>
+      <a href="#overview">Visão geral do capítulo</a>
+      <a href="#open-source">Código aberto</a>
     </div>
   </div>
 </section>
 
-## 2.1 O Que é o reBot Arm
+<a id="overview"></a>
+<a id="what-is-rebot-arm"></a>
 
-<section id="what-is-rebot-arm" className="section-card">
-  <div className="section-title">
-    <span>Visão geral</span>
-    <h2>2.1 O Que é o reBot Arm</h2>
-  </div>
+## 2.1 O Que é o reBot Arm
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-2/ch2-01.png" alt="reBot Arm" />
@@ -71,15 +64,9 @@ O reBot Arm não é apenas hardware de braço robótico; ele também fornece mat
 
 Seu principal objetivo é permitir que os usuários aprendam e validem algoritmos de braço robótico e de inteligência incorporada usando hardware relativamente de baixo custo, aberto e modificável.
 
-</section>
+<a id="two-versions"></a>
 
 ## 2.2 Por Que Projetar Duas Versões: DM e RS
-
-<section id="two-versions" className="section-card">
-  <div className="section-title">
-    <span>Versões de hardware</span>
-    <h2>2.2 Por Que Projetar Duas Versões: DM e RS</h2>
-  </div>
 
 O reBot Arm B601 oferece duas versões:
 
@@ -92,48 +79,34 @@ Ambas as versões usam uma estrutura mecânica semelhante e um sistema de softwa
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-2/ch2-02.png" alt="DM and RS comparison" />
 </div>
 
-</section>
+<a id="parameter-comparison"></a>
 
 ## 2.3 Comparação de Parâmetros Entre reBot Arm DM e reBot Arm RS
-
-<section id="parameter-comparison" className="section-card">
-  <div className="section-title">
-    <span>Comparação</span>
-    <h2>2.3 Comparação de Parâmetros Entre reBot Arm DM e reBot Arm RS</h2>
-  </div>
 
 | Produto                | reBot Arm DM                                                                     | reBot Arm RS                                                                     |
 | ---------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | **SKU**                | 100065783                                                                        | 100019336                                                                        |
-| **Purchase Link**      | [Bazaar](https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html) | [Bazaar](https://www.seeedstudio.com/reBot-Arm-B601-RS-Bundle-p-6898.html) |
 | **Degrees of Freedom** | 6+1                                                                              | 6+1                                                                              |
 | **Rated Payload**      | **1.5 kg**                                                                       | **2.5 kg**                                                                       |
 | **Maximum Payload**    | **2.5 kg**                                                                       | **5 kg**                                                                         |
 | **Repeatability**      | **0.2 mm**                                                                       | **0.1 mm**                                                                       |
 | **Reach**              | 767 mm                                                                           | 754.7 mm                                                                         |
-| **Communication**      | Barramento CAN via Adaptador USB-CAN                                            | Barramento CAN via Adaptador USB-CAN                                            |
-| **Power Supply**       | 24V CC, 15A                                                                      | 48V CC, 12.5A                                                                    |
-| **Actuator Type**      | [Damiao DM Planetary Gear Joint Actuators](https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html)    | [RoboStride Quasi-Direct-Drive Joint Actuators](https://www.seeedstudio.com/Robostride-00-Actuator-p-6664.html)  |
+| **Comunicação**      | Barramento CAN via Adaptador USB-CAN                                            | Barramento CAN via Adaptador USB-CAN                                            |
+| **Fonte de alimentação**       | 24V CC, 15A                                                                      | 48V CC, 12.5A                                                                    |
+| **Tipo de atuador**      | Atuadores articulares com engrenagens planetárias Damiao DM    | Atuadores articulares de acionamento quase direto RoboStride  |
 
+[Comprar um kit B601](/pt-br/robotics/rebot_physical_ai_course_chapter_3/#stage-2) · [Ver modelos de atuadores de junta e links de compra](/pt-br/robotics/rebot_physical_ai_course_chapter_3/#joint-actuators)
 
-</section>
+<a id="open-source"></a>
 
 ## 2.4 Hardware Open-Source e Software Open-Source
 
-<section id="open-source" className="section-card">
-  <div className="section-title">
-    <span>Open Source</span>
-    <h2>2.4 Hardware Open-Source e Software Open-Source</h2>
-  </div>
-
 Tanto o hardware quanto os materiais de software do reBot Arm são abertos ao público.
 
-Repositório GitHub: <a href="https://github.com/Seeed-Projects/reBot-DevArm/" target="_blank" rel="noopener noreferrer">https://github.com/Seeed-Projects/reBot-DevArm/</a>
+Repositório do GitHub: [reBot-DevArm no GitHub](https://github.com/Seeed-Projects/reBot-DevArm/)
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-2/ch2-03.png" alt="Open-source hardware and software" />
 </div>
-
-</section>
 
 </div>

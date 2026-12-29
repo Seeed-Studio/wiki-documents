@@ -28,22 +28,16 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_3
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 8 · Capítulo 39 · Práctica</span>
-    <h2>39. Sincronización de los Brazos Real y Simulado</h2>
-    <p>
-      Capítulo 39 del Curso de Introducción a la IA Física de Seeed — Sincronización Real-a-Sim: mapeo en tiempo real de los estados articulares del brazo real en MuJoCo, conversión de unidades entre DM y RS, frecuencias de comunicación, UDP frente a ROS2, actualización de estados y latencia, sincronización del estado de la pinza, el diseño de seguridad del programa de sincronización y dos flujos de trabajo de demostración.
-    </p>
+    <span className="eyebrow">Etapa 8 · Capítulo 39</span>
+    <h1>Sincronizar el brazo real y el simulado</h1>
+    <p>Sincronice los estados articulares reales con la simulación y revise el mapeo de articulaciones, la latencia de realimentación y los interbloqueos de seguridad.</p>
     <div className="hero-actions">
-      <a href="#overview">Resumen del capítulo</a>
-      <a href="#units">Unidades y frecuencias</a>
-      <a href="#transport">UDP, Socket o ROS2</a>
-      <a href="#safety">Diseño de seguridad</a>
+      <a href="#overview">Descripción del capítulo</a>
+      <a href="#demos">Demos de sincronización</a>
     </div>
   </div>
 </section>
@@ -338,6 +332,7 @@ Antes de deshabilitar, si el brazo no está cerca de la pose cero (el ángulo ab
 
 ## 39.8 Demos de práctica
 
+<a id="demos"></a>
 ### Demo 1: Sincronizar el brazo real con MuJoCo
 
 #### Cadena completa

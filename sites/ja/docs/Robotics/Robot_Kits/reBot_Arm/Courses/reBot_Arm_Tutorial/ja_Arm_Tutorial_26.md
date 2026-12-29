@@ -26,23 +26,21 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 5 · 第26章 · 実践</span>
-    <h2>26. Pinocchio と MeshCat</h2>
-    <p>
-      Seeed Physical AI Beginner's Course の第26章 — reBot Arm 上で Pinocchio と MeshCat を実践：uv のインストール、URDF の読み込み、順運動学、逆運動学（ラインサーチ付きダンピング付き最小二乗法）および軌道計画（SE(3)測地線＋CLIK）デモの実行。
-    </p>
+    <span className="eyebrow">ステージ 5 · 第26章</span>
+    <h1>Pinocchio と MeshCat</h1>
+    <p>Pinocchio で運動学と軌道を計算し、MeshCat で順運動学、逆運動学、動作を可視化します。</p>
     <div className="hero-actions">
-      <a href="#setup">環境構築</a>
-      <a href="#fk-demo">FK デモ</a>
-      <a href="#ik-demo">IK デモ</a>
-      <a href="#traj-demo">軌道デモ</a>
+      <a href="#overview">章の概要</a>
+      <a href="#setup">環境</a>
     </div>
   </div>
 </section>
+
+<a id="overview"></a>
 
 ## 26.1 学習目標
 
@@ -77,13 +75,13 @@ $$
 
 チュートリアルに従って、まずアームの初期化を完了します。
 
-## 26.4 uv のインストール（未インストールの場合）
+### 26.4 uv のインストール（未インストールの場合）
 
 ```Bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-## 26.5 環境の同期（すべての依存関係をインストール）
+### 26.5 環境の同期（すべての依存関係をインストール）
 
 ```Bash
 git clone https://github.com/Seeed-Projects/reBotArm_control_py.git
@@ -116,8 +114,7 @@ uv run python -c "import pinocchio, meshcat; print(pinocchio.__version__)"
 
 ## 26.6 順運動学 MeshCat 可視化デモ
 
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/wVBwBnDO6X8?si=HSc4UqpDKHEg5Y43" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/wVBwBnDO6X8?si=HSc4UqpDKHEg5Y43" title="MeshCat forward kinematics demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 
 ```Plain Text
 uv run ./example/sim/fk_sim.py
@@ -130,7 +127,7 @@ uv run ./example/sim/fk_sim.py
 #The arm model moves accordingly
 ```
 
-## 26.7 順運動学デモの解説
+### 26.7 順運動学デモの解説
 
 fk_sim.py は **ストレートスルーの順運動学パイプライン** です：関節角度 -> Pinocchio の FK -> エンドエフェクタ姿勢＋MeshCat レンダリング。
 
@@ -138,14 +135,13 @@ fk_sim.py は **ストレートスルーの順運動学パイプライン** で�
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-26/ch26-02.png" alt="" />
 </div>
 
-
 このデモが良い出発点である理由：これは「6 個の数値」から「動く 3D モデル」までの最短経路であり、その間に IK も動力学もハードウェアも存在しません。
 
 <a id="ik-demo"></a>
 
 ## 26.8 逆運動学 MeshCat 可視化デモ
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/4B9ngX8e7x4?si=Ork_DT-A9zlxfEmU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/4B9ngX8e7x4?si=Ork_DT-A9zlxfEmU" title="MeshCat inverse kinematics demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 
 ```Plain Text
 uv run ./example/sim/ik_sim.py
@@ -160,7 +156,7 @@ uv run ./example/sim/ik_sim.py
 
 ```
 
-## 26.9 逆運動学デモの解説
+### 26.9 逆運動学デモの解説
 
 1. **目標入力** — ユーザーが望むエンドエフェクタの位置（xyz）と姿勢（ロール／ピッチ／ヨー）を与え、プログラムはそれらを SE3 姿勢オブジェクトに組み立てます。
 
@@ -180,12 +176,11 @@ uv run ./example/sim/ik_sim.py
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-26/ch26-01.png" alt="" />
 </div>
 
-
 <a id="traj-demo"></a>
 
 ## 26.10 軌道計画 MeshCat 可視化デモ
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/B5gz1Me78nQ?si=HDzRq-WhDX6N78V5" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/B5gz1Me78nQ?si=HDzRq-WhDX6N78V5" title="MeshCat trajectory planning demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 
 ```Plain Text
 uv run python example/sim/traj_sim.py
@@ -200,7 +195,7 @@ uv run python example/sim/traj_sim.py
 
 ```
 
-## 26.11 軌道計画デモの解説
+### 26.11 軌道計画デモの解説
 
 #### SE(3) 姿勢
 
@@ -345,6 +340,5 @@ uv run python example/8_arm_traj_control.py
 - **MeshCat** は、コントローラが使用しているのと同じ数値をブラウザ上で可視化してくれるため、デバッグに非常に有用です。
 - これら 3 つのデモは、第 23〜25 章の理論を実行可能な形にしたものです：**FK（角度から姿勢）**、**IK（姿勢から角度、DLS + ラインサーチ）**、**軌道計画（測地線 + 時間プロファイル + CLIK）**。
 - 実機アームでは、`8_arm_traj_control.py` が、同じパイプラインで MIT モードの IK を通じて実際のモータを駆動する様子を示します。
-
 
 </div>

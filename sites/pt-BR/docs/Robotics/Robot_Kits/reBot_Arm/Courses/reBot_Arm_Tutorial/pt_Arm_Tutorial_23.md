@@ -26,50 +26,35 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 5 · Capítulo 23 · Teoria</span>
-    <h2>23. Fundamentos Matemáticos do Braço Robótico e Sistemas de Coordenadas</h2>
-    <p>
-      Capítulo 23 do Curso de Iniciação em IA Física da Seeed — referenciais de coordenadas e transformadas homogêneas: referenciais de mundo, base, junta, efetuador final e câmera, vetores e matrizes, matrizes de translação e rotação, encadeamento de transformadas e ângulos de Euler versus quaternions.
-    </p>
+    <span className="eyebrow">Estágio 5 · Capítulo 23</span>
+    <h1>Fundamentos matemáticos do braço robótico e sistemas de coordenadas</h1>
+    <p>Use vetores, matrizes e transformações de coordenadas para construir a base de cinemática, calibração mão-olho e preensão.</p>
     <div className="hero-actions">
-      <a href="#objectives">Objetivos de aprendizagem</a>
-      <a href="#frames">Referenciais de coordenadas</a>
-      <a href="#transforms">Transformadas homogêneas</a>
+      <a href="#hardware-needed-for-this-stage">Hardware deste estágio</a>
+      <a href="#transforms">Transformações homogêneas</a>
     </div>
   </div>
 </section>
 
-### Hardware necessário para este estágio
-
-O que preparar para este estágio. A lista completa para cada estágio está no [Capítulo 3](/pt-br/robotics/rebot_physical_ai_course_chapter_3/).
-
-**Unidade de controle principal**
-
-| Item | Comprar | Qtde |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
-
-Também é necessário um desktop ou laptop: Ubuntu 22.04, GTX 4080 ou superior com 12GB+ de VRAM, 16GB+ de RAM.
-
-**Para este estágio**
-
-| Item | Comprar | Qtde |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-
+<a id="overview"></a>
 
 <section className="section-card">
-  <div className="section-title">
-    <span>Visão geral</span>
-    <h2>Onde este estágio se encaixa no curso</h2>
-  </div>
 
-  O conteúdo apresentado nestes capítulos pertence ao **controle tradicional**, ou seja, controlar o braço robótico por meio de programação fixa. O controle tradicional é usado na grande maioria dos projetos em produção. Sua vantagem é a estabilidade e a confiabilidade, o que é especialmente valioso em cenários de produção industrial. Sua desvantagem é que, em um novo ambiente, ele exige um novo ajuste antes de poder operar de forma estável.
+## Hardware deste estágio {#hardware-needed-for-this-stage}
+
+Prepare um host e um reBot Arm B601. Você pode reutilizar o braço que montou e calibrou anteriormente.
+
+[Ver os requisitos do host no capítulo 3](/pt-br/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [Ver a lista de hardware e os links de compra do estágio 5](/pt-br/robotics/rebot_physical_ai_course_chapter_3/#stage-5)
+
+</section>
+
+## Onde este estágio se encaixa no curso
+
+O conteúdo apresentado nestes capítulos pertence ao **controle tradicional**, ou seja, controlar o braço robótico por meio de programação fixa. O controle tradicional é usado na grande maioria dos projetos em produção. Sua vantagem é a estabilidade e a confiabilidade, o que é especialmente valioso em cenários de produção industrial. Sua desvantagem é que, em um novo ambiente, ele exige um novo ajuste antes de poder operar de forma estável.
 
   | Capítulo | Título | Tipo | Foco |
   | :--- | :--- | :--- | :--- |
@@ -94,7 +79,6 @@ Também é necessário um desktop ou laptop: Ubuntu 22.04, GTX 4080 ou superior 
   | Propósito | Entender e descrever | Entender e agir |
   | Modelos típicos | LLaVA, Qwen-VL | GR00T, pi0 |
   | Usado em | Percepção, anotação, depuração | Controle de robô real (Estágio 4) |
-</section>
 
 <a id="objectives"></a>
 

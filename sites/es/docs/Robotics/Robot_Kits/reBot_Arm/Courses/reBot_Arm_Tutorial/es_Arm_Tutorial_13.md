@@ -24,21 +24,16 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 3 · Capítulo 13 · Práctica</span>
-    <h2>13. Configuración de Cámara y Recopilación de Datos con LeRobot</h2>
-    <p>
-      Capítulo 13 del Curso de Introducción a la IA Física de Seeed — configuración con una o dos cámaras,
-      búsqueda de nombres de dispositivos de cámara, sincronización de imagen/acción, creación de un dataset, grabación y
-      regrabación, visualización y ampliación o eliminación de datos.
-    </p>
+    <span className="eyebrow">Etapa 3 · Capítulo 13</span>
+    <h1>Configuración de cámaras y recolección de datos con LeRobot</h1>
+    <p>Elija una disposición de cámaras, identifique los dispositivos, grabe episodios y revise los resultados en la reproducción.</p>
     <div className="hero-actions">
-      <a href="#configuración-de-cámara">Cámaras</a>
-      <a href="#sincronización">Sync</a>
-      <a href="#crear-dataset">Dataset</a>
+      <a href="#overview">Descripción del capítulo</a>
+      <a href="#create-dataset">Conjunto de datos</a>
     </div>
   </div>
 </section>
@@ -61,13 +56,10 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-## 13.1 Configuración con una sola cámara vs. con dos cámaras
+<a id="overview"></a>
+<a id="camera-setup"></a>
 
-<section id="camera-setup" className="section-card">
-  <div className="section-title">
-    <span>Configuración</span>
-    <h2>13.1 Configuración con una sola cámara vs. con dos cámaras</h2>
-  </div>
+## 13.1 Configuración con una sola cámara vs. con dos cámaras
 
 - **Configuración con una sola cámara:** solo la cámara cenital conectada. Adecuada para una primera ejecución del pipeline y verificación del entorno: una cámara menos significa una variable menos al depurar.
 - **Configuración con dos cámaras** (ruta principal del curso, para recopilación formal): cenital + muñeca; el modelo ACT también usa por defecto dos flujos de entrada. También puedes elegir cenital + vista lateral.
@@ -76,15 +68,9 @@ También se pueden usar tres o cuatro cámaras para entrenamiento y recopilació
 
 - **Coste:** cada cámara adicional incrementa aproximadamente de forma lineal la VRAM y el cómputo, y también aumenta los requisitos de datos (más puntos de vista implican más que aprender); cada flujo debe mantener sincronización y posición fija.
 
-</section>
+<a id="camera-roles"></a>
 
 ## 13.2 Cámaras Cenital y de Muñeca
-
-<section id="camera-roles" className="section-card">
-  <div className="section-title">
-    <span>Cámaras</span>
-    <h2>13.2 Cámaras Cenital y de Muñeca</h2>
-  </div>
 
 - **Cámara cenital (frontal):** fijada en un soporte que mira todo el espacio de trabajo; le indica al modelo "dónde está el objetivo y el estado general del brazo".
 - **Cámara de muñeca (muñeca):** montada en el extremo del brazo, sigue al efector final; le indica al modelo "la posición relativa entre el efector y el objetivo, y si debe cerrarse".
@@ -93,15 +79,9 @@ También se pueden usar tres o cuatro cámaras para entrenamiento y recopilació
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-13/ch13-01.png" alt="Cámaras cenital y de muñeca" />
 </div>
 
-</section>
+<a id="camera-names"></a>
 
 ## 13.3 Búsqueda de Nombres de Dispositivos de Cámara
-
-<section id="camera-names" className="section-card">
-  <div className="section-title">
-    <span>Dispositivos</span>
-    <h2>13.3 Búsqueda de Nombres de Dispositivos de Cámara</h2>
-  </div>
 
 Para comprobar los índices de las cámaras, primero ejecuta:
 
@@ -134,15 +114,9 @@ Ten en cuenta también: si usas un portátil, se escaneará la cámara integrada
 - **El orden de conexión cambia los índices.** Hoy la cenital es 0; mañana, tras volver a conectar, puede cambiar. Dedica 10 segundos a volver a ejecutar `lerobot-find-cameras` antes de cada sesión de grabación para confirmarlo.
 - **Las cámaras USB deben conectarse directamente al ordenador, no a través de una base.** La contención de ancho de banda en hubs pasivos se manifiesta directamente como imágenes ilegibles o fotogramas perdidos; idealmente, las dos cámaras deberían conectarse a diferentes controladores USB.
 
-</section>
+<a id="sync"></a>
 
 ## 13.4 Sincronización de Imagen y Acción
-
-<section id="sync" className="section-card">
-  <div className="section-title">
-    <span>Sync</span>
-    <h2>13.4 Sincronización de Imagen y Acción</h2>
-  </div>
 
 ### Una sola cámara
 
@@ -222,15 +196,9 @@ Parámetros recomendados: **640 × 480 @ 30 fps, `fourcc: "MJPG"`**. Cada uno de
 - **FPS 30:** coincide con los FPS de recopilación. Si los FPS de la cámara son menores, la grabación reutilizará repetidamente fotogramas antiguos.
 - **`fourcc: "MJPG"`:** la imagen se comprime antes de la transmisión, reduciendo la presión sobre el ancho de banda USB en un orden de magnitud. Por supuesto, puedes probar imágenes en formato `YUYV`, pero esto reducirá la resolución y los FPS, provocando tirones en el movimiento del brazo. Actualmente el formato `MJPG` admite 3 cámaras a resolución 1920×1080 manteniendo 30 FPS.
 
-</section>
+<a id="create-dataset"></a>
 
 ## 13.5 Crear Dataset de LeRobot
-
-<section id="create-dataset" className="section-card">
-  <div className="section-title">
-    <span>Dataset</span>
-    <h2>13.5 Crear Dataset de LeRobot</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-13/ch13-03.png" alt="Crear dataset de LeRobot" />
@@ -294,17 +262,11 @@ Hay varios parámetros relacionados con el propio dataset:
 
 Después, el conjunto de datos se guardará en el directorio home bajo `~/.cache/huggingface/lerobot`. La carpeta anterior se creará bajo `seeed_rebot_b601_rs/test`.
 
-</section>
+<a id="recording"></a>
 
 ## 13.6 Grabación, pausa y regrabación de episodios
 
-<section id="recording" className="section-card">
-  <div className="section-title">
-    <span>Grabación</span>
-    <h2>13.6 Grabación, pausa y regrabación de episodios</h2>
-  </div>
-
-### Grabación
+### Grabación {#start-recording}
 
 Controles del teclado durante la grabación:
 
@@ -328,15 +290,9 @@ Después de grabar 5 episodios y verificar la reproducción, para la recopilaci�
 No pulses Ctrl+C para pausar la grabación: pulsa <kbd>Esc</kbd>, de lo contrario saldrá de forma anómala.
 :::
 
-</section>
+<a id="viz-replay"></a>
 
 ## 13.7 Visualización y reproducción de un conjunto de datos
-
-<section id="viz-replay" className="section-card">
-  <div className="section-title">
-    <span>Reproducción</span>
-    <h2>13.7 Visualización y reproducción de un conjunto de datos</h2>
-  </div>
 
 ### Visualizar un conjunto de datos
 
@@ -405,15 +361,9 @@ lerobot-replay \
 
 El robot ahora debería realizar las mismas acciones que grabaste durante la teleoperación.
 
-</section>
+<a id="edit-dataset"></a>
 
 ## 13.8 Ampliar y eliminar datos
-
-<section id="edit-dataset" className="section-card">
-  <div className="section-title">
-    <span>Edición</span>
-    <h2>13.8 Ampliar y eliminar datos</h2>
-  </div>
 
 - Los checkpoints se crean automáticamente durante la grabación.
 - Añade `--resume=true` al comando original para seguir ampliando los datos.
@@ -428,7 +378,5 @@ lerobot-edit-dataset \
   --operation.type delete_episodes \
   --operation.episode_indices "[0]"
 ```
-
-</section>
 
 </div>

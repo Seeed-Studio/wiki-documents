@@ -27,22 +27,21 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 5 · Capítulo 25 · Teoria</span>
-    <h2>25. Planejamento de Trajetória e Controle de Braço Robótico</h2>
-    <p>
-      Capítulo 25 do Curso para Iniciantes em IA Física da Seeed — caminho versus trajetória, interpolação em espaço de juntas e em espaço cartesiano, polinômios lineares, cúbicos e quínticos, e o comando de torque construído a partir de feedforward (modelo e gravidade) mais correção de erro por feedback.
-    </p>
+    <span className="eyebrow">Estágio 5 · Capítulo 25</span>
+    <h1>Planejamento de trajetória e controle do braço robótico</h1>
+    <p>Compare caminhos e trajetórias, pratique interpolação linear e polinomial e veja como realimentação e compensação suavizam o movimento do braço.</p>
     <div className="hero-actions">
-      <a href="#caminho-trajetória">Caminho vs trajetória</a>
-      <a href="#interpolação">Interpolação</a>
-      <a href="#controle">Feedforward e feedback</a>
+      <a href="#overview">Visão geral do capítulo</a>
+      <a href="#interpolation">Interpolação</a>
     </div>
   </div>
 </section>
+
+<a id="overview"></a>
 
 ## 25.1 Objetivos de Aprendizagem
 
@@ -63,7 +62,7 @@ Depois deste capítulo você deverá ser capaz de:
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-25/ch25-02.png" alt="Caminho e trajetória em um braço robótico (2/2)" />
 </div>
 
-<a id="caminho-trajetória"></a>
+<a id="path-trajectory"></a>
 
 ## 25.2 Caminho vs. Trajetória
 
@@ -183,7 +182,7 @@ trajetória resultante em espaço de juntas respeita os limites das juntas e se 
 o caminho em espaço cartesiano e a temporização em espaço de juntas.
 :::
 
-## 25.4 Interpolação Linear
+### 25.4 Interpolação Linear
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-25/ch25-04.png" alt="Por que a interpolação linear causa trancos" />
@@ -227,9 +226,8 @@ $$
 
 O "tranco" de início/parada é o problema central — por isso trajetórias mais refinadas usam polinômios cúbicos/quintícos.
 
-<a id="interpolação"></a>
-
-## 25.5 Interpolação Polinomial
+<a id="interpolation"></a>
+### 25.5 Interpolação Polinomial
 
 **Por que polinômios são necessários**
 
@@ -276,7 +274,7 @@ $$
 
 Seis condições, seis incógnitas $a_0, a_1, \ldots, a_5$ — uma solução única.
 
-<a id="controle"></a>
+<a id="control"></a>
 
 ## 25.6 Feedforward, Feedback e Compensação de Gravidade
 
