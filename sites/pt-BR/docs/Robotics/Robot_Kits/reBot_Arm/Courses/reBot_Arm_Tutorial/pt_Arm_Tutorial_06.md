@@ -101,31 +101,31 @@ import TabItem from '@theme/TabItem';
 **1. Conecte o braço robótico à placa adaptadora.**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-01.jpg" alt="Connect the robotic arm to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-01.jpg" alt="Conectar o braço robótico à placa adaptadora" />
 </div>
 
 **2. Conexão da fonte de alimentação: cabo XT60 para XT30.**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-02.jpg" alt="Power supply connection: XT60 to XT30 cable" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-02.jpg" alt="Conexão da fonte de alimentação: cabo XT60 para XT30" />
 </div>
 
 **3. Conecte o cabo XT60 para XT30 à placa adaptadora.**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-03.jpg" alt="Connect the XT60 to XT30 cable to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-03.jpg" alt="Conectar o cabo XT60 para XT30 à placa adaptadora" />
 </div>
 
 **4. Conecte o USB2CAN ao GH1.25 de 2 pinos.**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-04.jpg" alt="Connect USB2CAN to GH1.25 2-pin" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-04.jpg" alt="Conectar o USB2CAN ao cabo GH1.25 de 2 pinos" />
 </div>
 
 **5. Conecte a outra extremidade do cabo GH1.25 de 2 pinos à placa adaptadora.**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-05.jpg" alt="Connect the other end of the GH1.25 2-pin cable to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-05.jpg" alt="Conectar a outra extremidade do cabo GH1.25 de 2 pinos à placa adaptadora" />
 </div>
 
 **6. Conecte o USB2CAN ao computador por meio de um cabo de dados Type-C.**
@@ -145,31 +145,31 @@ O motor 1 e o motor 2 devem estar conectados um ao outro.
 **1. Conecte o braço robótico à placa adaptadora.**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-06.jpg" alt="Connect the robotic arm to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-06.jpg" alt="Conectar o braço robótico à placa adaptadora" />
 </div>
 
 **2. Conexão da fonte de alimentação: cabo XT60 para XT30.**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-07.jpg" alt="Power supply connection: XT60 to XT30 cable" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-07.jpg" alt="Conexão da fonte de alimentação: cabo XT60 para XT30" />
 </div>
 
 **3. Conecte o cabo XT60 para XT30 à placa adaptadora.**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-08.jpg" alt="Connect the XT60 to XT30 cable to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-08.jpg" alt="Conectar o cabo XT60 para XT30 à placa adaptadora" />
 </div>
 
 **4. Conecte o CANable ao cabo GH1.25 de 2 pinos.**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-09.jpg" alt="Connect CANable to GH1.25 2-pin cable" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-09.jpg" alt="Conectar o CANable ao cabo GH1.25 de 2 pinos" />
 </div>
 
 **5. Conecte a outra extremidade do cabo GH1.25 de 2 pinos à placa adaptadora.**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-10.jpg" alt="Connect the other end of the GH1.25 2-pin cable to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-10.jpg" alt="Conectar a outra extremidade do cabo GH1.25 de 2 pinos à placa adaptadora" />
 </div>
 
 **6. Conecte o CANable ao computador.**
@@ -195,12 +195,12 @@ Se a tensão da sua residência for 220V, ajuste a chave DIP na lateral da fonte
 <div className="course-comparison">
 
 <div className="image-frame">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-11.png" alt="Power supply DIP switch 220V" />
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-11.png" alt="Chave DIP da fonte de alimentação: 220 V" />
   <p>Entrada de 220 V · ajuste em 230 V</p>
 </div>
 
 <div className="image-frame">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-12.png" alt="Power supply DIP switch 110V" />
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-12.png" alt="Chave DIP da fonte de alimentação: 110 V" />
   <p>Entrada de 110 V · ajuste em 115 V</p>
 </div>
 

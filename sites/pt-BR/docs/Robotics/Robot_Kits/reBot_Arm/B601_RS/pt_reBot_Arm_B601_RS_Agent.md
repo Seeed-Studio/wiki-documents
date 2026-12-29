@@ -47,12 +47,12 @@ import TabItem from '@theme/TabItem';
 
 <p align="center">
   <a href="https://github.com/TheMoonAstronaut/wrc/blob/main/LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
+    <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="Licença: MIT" />
   </a>
-  <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python version" />
-  <img src="https://img.shields.io/badge/Platform-Ubuntu%2022.04+-orange.svg" alt="Supported platform" />
-  <img src="https://img.shields.io/badge/Camera-RGB--D-green.svg" alt="RGB-D camera" />
-  <img src="https://img.shields.io/badge/Brain-VLM-purple.svg" alt="Vision-language model" />
+  <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Versão do Python" />
+  <img src="https://img.shields.io/badge/Platform-Ubuntu%2022.04+-orange.svg" alt="Plataforma compatível" />
+  <img src="https://img.shields.io/badge/Camera-RGB--D-green.svg" alt="Câmera RGB-D" />
+  <img src="https://img.shields.io/badge/Brain-VLM-purple.svg" alt="Modelo visão-linguagem" />
 </p>
 
 <p align="center">
@@ -62,7 +62,7 @@ import TabItem from '@theme/TabItem';
 Este guia mostra como executar o [wrc_demo](https://github.com/TheMoonAstronaut/wrc) no reBot Arm B601-RS. O projeto traduz comandos em linguagem natural em habilidades do robô, localiza objetos com uma câmera de profundidade e usa o Pinocchio para resolver as poses do braço. Verifique o software no modo Mock antes de conectar o braço para a calibração e o pick-and-place.
 
 <p align="center">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent3.PNG" alt="wrc_demo visual grasping demonstration on the reBot Arm B601-RS" />
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent3.PNG" alt="Demonstração de preensão visual com o wrc_demo no reBot Arm B601-RS" />
 </p>
 
 ## Recursos do projeto
@@ -416,7 +416,7 @@ Gemini 2, D435i e D405 usam o mesmo procedimento de calibração. A calibração
 Imprima a [placa de calibração ArUco de 100 mm](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/aruco100x100.pdf) em tamanho real. Use o dicionário `4x4_50` e o ID de marcador 0. Meça o comprimento do lado do marcador impresso em metros e passe-o para `--marker-size`.
 
 <p align="center">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent4.PNG" alt="ArUco calibration board positioned in the overhead camera's field of view" />
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent4.PNG" alt="Tabuleiro de calibração ArUco posicionado no campo de visão da câmera superior" />
 </p>
 
 Confirme que o host reconhece a interface CAN. Se ele não reconhecer o adaptador PCAN-USB do kit, execute `sudo modprobe peak_usb`. Se a interface se chamar `can1`, atualize tanto os comandos quanto `channel` em `sdk/config/rebotarm_rs.yaml`.

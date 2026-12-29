@@ -50,6 +50,14 @@ Puede reutilizar el host, los brazos, las cámaras y los soportes de la etapa 3.
 
 </section>
 
+En los capítulos anteriores, has utilizado políticas como ACT (Action Chunking with Transformers) en el reBot Arm para realizar aprendizaje por imitación que «observa una imagen y genera acciones articulares». Estos métodos suelen entrenarse para una **única tarea**: el modelo solo aprende un comportamiento, como «poner el cubo rojo en la caja», y cambiar de tarea requiere recopilar datos de nuevo y volver a entrenarlo.
+
+Este capítulo presenta la idea central de VLA (Vision-Language-Action): permitir que el robot no solo «vea», sino que también «comprenda» instrucciones en lenguaje natural, y que comparta una única red de políticas entre múltiples tareas.
+
+<div className="image-frame">
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-01.png" alt="Descripción general de VLA" />
+</div>
+
 ## 18.1 Modelos multimodales
 
 <a id="multimodal"></a>

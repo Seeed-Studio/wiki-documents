@@ -262,7 +262,7 @@ Por que os parâmetros intrínsecos são necessários?
 ## 27.7 Convertendo pixels em coordenadas 3D
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-09.png" alt="Converting pixel coordinates to 3D coordinates" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-09.png" alt="Conversão de coordenadas de pixels para coordenadas 3D" />
 </div>
 
 Dadas as seguintes informações sobre o objeto:
@@ -293,7 +293,7 @@ O significado: transformar um ponto na imagem em um ponto no espaço real, para 
 ## 27.8 Parâmetros extrínsecos da câmera e transformação de coordenadas
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-10.png" alt="Camera extrinsics and hand-eye calibration" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-10.png" alt="Parâmetros extrínsecos da câmera e calibração mão-olho" />
 </div>
 
 Por que os parâmetros extrínsecos são necessários?
@@ -319,7 +319,7 @@ Erro de calibração e ponto de preensão, transformação homogênea X
 ## 27.9 Nuvens de pontos
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-11.png" alt="From RGB-D to a point cloud" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-11.png" alt="De RGB-D para uma nuvem de pontos" />
 </div>
 
 ### O que é uma nuvem de pontos?

@@ -308,7 +308,7 @@ Imagine o encoder magnético como uma bússola inteligente com seu próprio "map
 :::
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-06.png" alt="Absolute position magnetic encoder" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-06.png" alt="Encoder magnético de posição absoluta" />
 </div>
 
 ### Por que motores de junta usam dois encoders
@@ -351,7 +351,7 @@ O controlador eletrônico de velocidade converte os dados CAN recebidos em vari�
 ### Protocolo MIT
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-10.jpg" alt="MIT protocol" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-10.jpg" alt="Protocolo MIT" />
 </div>
 
 O modo MIT pode controlar o motor por meio de três parâmetros: **posição, velocidade e torque**.
@@ -392,7 +392,7 @@ Ao controlar a posição, kd não pode ser definido como 0, caso contrário caus
 ### Modo Posição-Velocidade
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-11.jpg" alt="Position-velocity mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-11.jpg" alt="Modo de controle de posição e velocidade" />
 </div>
 
 O modo em cascata de posição adota um modo de controle em cascata de três loops, com o loop de posição como o loop mais externo, sua saída como referência para o loop de velocidade, e a saída do loop de velocidade como referência para o loop de corrente interno, usado para controlar a corrente real de saída.
@@ -415,7 +415,7 @@ As unidades de p_des e v_des são rad e rad/s, respectivamente, o tipo de dado �
 ### Modo de Velocidade
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-12.jpg" alt="Velocity mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-12.jpg" alt="Modo de controle de velocidade" />
 </div>
 
 O loop externo do modo de velocidade é o loop de velocidade, e a saída do loop de velocidade serve como referência para o loop de corrente interno.
@@ -433,7 +433,7 @@ A unidade de v_des é rad/s, e o tipo de dado é float. Se você precisar usar o
 ### Modo PVT (Controle Híbrido Força-Posição)
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-13.jpg" alt="PVT mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-13.jpg" alt="Modo de controle PVT" />
 </div>
 
 O modo PVT (controle híbrido força-posição) controla dinamicamente a magnitude do torque de saída com base no controle do modo posição-velocidade. Um elo de saturação de comando de corrente é adicionado após o comando de saída do loop de velocidade, de modo que a referência do loop de corrente seja limitada dentro de uma faixa determinada.
@@ -454,7 +454,7 @@ O torque final de saída do motor é determinado principalmente em conjunto pelo
 ### Modo de Controle de Movimento
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-14.png" alt="RS motion control mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-14.png" alt="Modo de controle de movimento RS" />
 </div>
 
 O modo de controle de movimento do RS é semelhante ao modo MIT do DM. A lógica de controle do modo de controle de movimento é a seguinte:
@@ -497,7 +497,7 @@ O modo de controle de movimento pode alcançar diferentes métodos de controle d
 ### Modo de corrente
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-15.png" alt="RS current mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-15.png" alt="Modo de controle de corrente RS" />
 </div>
 
 Isso fornece o loop de corrente do motor como interface de controle para o usuário. Esse modo geralmente não é utilizado. O uso dessa interface pode se basear no algoritmo FOC.
@@ -505,7 +505,7 @@ Isso fornece o loop de corrente do motor como interface de controle para o usuá
 ### Modo de velocidade
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-16.png" alt="RS velocity mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-16.png" alt="Modo de controle de velocidade RS" />
 </div>
 
 O modo de velocidade usa a diferença entre a velocidade definida e a velocidade atual como entrada para o controlador PI, e o torque de saída do controlador PI é limitado a um intervalo. O torque é convertido na corrente iq desejada por meio de uma fórmula interna e é fornecido pelo loop de corrente.
@@ -520,7 +520,7 @@ O torque final de saída do motor é determinado principalmente em conjunto pelo
 ### Modo posição-velocidade (CSP)
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-17.png" alt="RS position-velocity mode CSP" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-17.png" alt="Modo de controle posição-velocidade RS (CSP)" />
 </div>
 
 O modo de posição CSP também pode ser chamado de modo posição-velocidade. A diferença entre o ângulo definido e o ângulo atual é usada como entrada para o loop de posição, em que o loop de posição é um controlador puramente proporcional. A saída do loop de posição passa por limitação de velocidade e então serve como entrada para o loop de velocidade. O loop de velocidade é um controlador PI, e o torque de saída passa por limitação de proteção de torque e então é convertido na corrente iq desejada, sendo fornecido pelo loop de corrente.
@@ -538,7 +538,7 @@ O torque final de saída do motor é determinado principalmente em conjunto pelo
 ### Modo posição-velocidade (PP)
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-18.png" alt="RS position-velocity mode PP" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-18.png" alt="Modo de controle posição-velocidade RS (PP)" />
 </div>
 
 Esse modo também é a interface de modo posição-velocidade fornecida pelo motorbridge.

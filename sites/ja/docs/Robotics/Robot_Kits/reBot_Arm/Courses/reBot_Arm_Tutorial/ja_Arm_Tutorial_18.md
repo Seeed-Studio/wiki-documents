@@ -50,6 +50,14 @@ import '/src/css/rebot-wiki-style.css';
 
 </section>
 
+前の章では、ACT（Action Chunking with Transformers）などのポリシーを reBot Arm で使用し、「画像を見て関節アクションを出力する」模倣学習を行いました。このような手法は通常、**単一タスク**向けに学習されます。たとえば、モデルは「赤い立方体を箱に入れる」という 1 つの動作だけを学習し、タスクを切り替えるにはデータを再収集して再学習する必要があります。
+
+本章では、VLA（Vision-Language-Action）の中核となる考え方を紹介します。ロボットが「見る」だけでなく、自然言語の指示を「理解」し、1 つのポリシーネットワークを複数のタスクで共有できるようにします。
+
+<div className="image-frame">
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-18/ch18-01.png" alt="VLA の概要" />
+</div>
+
 ## 18.1 マルチモーダルモデル
 
 <a id="multimodal"></a>

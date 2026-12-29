@@ -262,7 +262,7 @@ La visión robótica implica cuatro marcos de coordenadas:
 ## 27.7 Conversión de píxeles a coordenadas 3D
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-09.png" alt="Converting pixel coordinates to 3D coordinates" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-09.png" alt="Conversión de coordenadas de píxeles a coordenadas 3D" />
 </div>
 
 Dada la siguiente información sobre el objeto:
@@ -293,7 +293,7 @@ Significado: convertir un punto en la imagen en un punto en el espacio real, par
 ## 27.8 Parámetros extrínsecos de la cámara y transformación de coordenadas
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-10.png" alt="Camera extrinsics and hand-eye calibration" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-10.png" alt="Parámetros extrínsecos de la cámara y calibración mano-ojo" />
 </div>
 
 ¿Por qué se necesitan los parámetros extrínsecos?
@@ -319,7 +319,7 @@ Error de calibración y punto de sujeción, transformación homogénea X
 ## 27.9 Nubes de puntos
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-11.png" alt="From RGB-D to a point cloud" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-11.png" alt="De RGB-D a una nube de puntos" />
 </div>
 
 ### ¿Qué es una nube de puntos?

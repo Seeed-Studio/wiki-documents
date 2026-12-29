@@ -101,31 +101,31 @@ import TabItem from '@theme/TabItem';
 **1. ロボットアームをアダプタボードに接続します。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-01.jpg" alt="Connect the robotic arm to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-01.jpg" alt="ロボットアームをアダプターボードに接続する" />
 </div>
 
 **2. 電源接続：XT60 から XT30 ケーブル。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-02.jpg" alt="Power supply connection: XT60 to XT30 cable" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-02.jpg" alt="XT60 - XT30 ケーブルによる電源接続" />
 </div>
 
 **3. XT60 から XT30 ケーブルをアダプタボードに接続します。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-03.jpg" alt="Connect the XT60 to XT30 cable to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-03.jpg" alt="XT60 - XT30 ケーブルをアダプターボードに接続する" />
 </div>
 
 **4. USB2CAN を GH1.25 2 ピンに接続します。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-04.jpg" alt="Connect USB2CAN to GH1.25 2-pin" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-04.jpg" alt="USB2CAN を GH1.25 2 ピンケーブルに接続する" />
 </div>
 
 **5. GH1.25 2 ピンケーブルのもう一方の端をアダプタボードに接続します。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-05.jpg" alt="Connect the other end of the GH1.25 2-pin cable to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-05.jpg" alt="GH1.25 2 ピンケーブルのもう一方の端をアダプターボードに接続する" />
 </div>
 
 **6. USB2CAN を Type-C データケーブルでコンピュータに接続します。**
@@ -145,31 +145,31 @@ import TabItem from '@theme/TabItem';
 **1. ロボットアームをアダプタボードに接続します。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-06.jpg" alt="Connect the robotic arm to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-06.jpg" alt="ロボットアームをアダプターボードに接続する" />
 </div>
 
 **2. 電源接続：XT60 から XT30 ケーブル。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-07.jpg" alt="Power supply connection: XT60 to XT30 cable" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-07.jpg" alt="XT60 - XT30 ケーブルによる電源接続" />
 </div>
 
 **3. XT60 から XT30 ケーブルをアダプタボードに接続します。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-08.jpg" alt="Connect the XT60 to XT30 cable to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-08.jpg" alt="XT60 - XT30 ケーブルをアダプターボードに接続する" />
 </div>
 
 **4. CANable を GH1.25 2 ピンケーブルに接続します。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-09.jpg" alt="Connect CANable to GH1.25 2-pin cable" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-09.jpg" alt="CANable を GH1.25 2 ピンケーブルに接続する" />
 </div>
 
 **5. GH1.25 2 ピンケーブルのもう一方の端をアダプタボードに接続します。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-10.jpg" alt="Connect the other end of the GH1.25 2-pin cable to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-10.jpg" alt="GH1.25 2 ピンケーブルのもう一方の端をアダプターボードに接続する" />
 </div>
 
 **6. CANable をコンピュータに接続します。**
@@ -195,12 +195,12 @@ reBot DM の電源要件は 24V、reBot RS の電源要件は 48V です。
 <div className="course-comparison">
 
 <div className="image-frame">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-11.png" alt="Power supply DIP switch 220V" />
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-11.png" alt="電源の DIP スイッチ（220 V）" />
   <p>220 V 入力 · 230 V 設定</p>
 </div>
 
 <div className="image-frame">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-12.png" alt="Power supply DIP switch 110V" />
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-12.png" alt="電源の DIP スイッチ（110 V）" />
   <p>110 V 入力 · 115 V 設定</p>
 </div>
 

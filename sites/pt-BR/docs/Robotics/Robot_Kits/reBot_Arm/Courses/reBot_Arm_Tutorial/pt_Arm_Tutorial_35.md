@@ -28,8 +28,6 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-#
-
 <div className="rebot-page rebot-course">
 
 <section className="doc-hero doc-hero--single">

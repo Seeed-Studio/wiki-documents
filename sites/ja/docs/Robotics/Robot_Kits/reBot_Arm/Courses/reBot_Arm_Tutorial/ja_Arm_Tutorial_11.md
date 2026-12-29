@@ -263,7 +263,7 @@ lerobot-calibrate \
 ## 11.6 遠隔操作の安全ガイドライン
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-04.png" alt="Teleoperation safety guidelines" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-04.png" alt="テレオペレーションの安全ガイドライン" />
 </div>
 
 <a id="teleoperate"></a>
@@ -329,7 +329,7 @@ lerobot-teleoperate \
 ### レイテンシはどこから来るのか？なぜ避けられないのか？
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-05.png" alt="Latency sources" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-05.png" alt="遅延の発生要因" />
 </div>
 
 ### 制御周波数とは何か？設定は可能か？

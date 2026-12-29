@@ -116,7 +116,7 @@ Aunque todas las articulaciones del brazo robótico tienen límites mecánicos, 
 Un actuador articular consta de **controlador → motor → reductor → cojinete/brida de salida → eslabón del robot**, mientras que al mismo tiempo **codificador/sensor de par → controlador → controlador de potencia** forma un control en lazo cerrado.
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-04.jpg" alt="Actuador articular" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-04.jpg" alt="Actuador de articulación" />
 </div>
 
 <a id="reducer"></a>
@@ -308,7 +308,7 @@ Imagina el codificador magnético como una brújula inteligente con su propio "m
 :::
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-06.png" alt="Absolute position magnetic encoder" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-06.png" alt="Encoder magnético de posición absoluta" />
 </div>
 
 ### Por qué los motores de articulación utilizan dos codificadores
@@ -351,7 +351,7 @@ El controlador electrónico de velocidad convierte los datos CAN recibidos en va
 ### Protocolo MIT
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-10.jpg" alt="MIT protocol" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-10.jpg" alt="Protocolo MIT" />
 </div>
 
 El modo MIT puede controlar el motor mediante tres parámetros: **posición, velocidad y par**.
@@ -392,7 +392,7 @@ Al controlar la posición, kd no puede configurarse en 0, de lo contrario provoc
 ### Modo posición-velocidad
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-11.jpg" alt="Position-velocity mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-11.jpg" alt="Modo de control de posición y velocidad" />
 </div>
 
 El modo en cascada de posición adopta un modo de control en cascada de tres lazos, con el lazo de posición como el lazo más externo, cuya salida sirve como referencia para el lazo de velocidad, y la salida del lazo de velocidad sirve como referencia para el lazo de corriente interno, utilizado para controlar la corriente de salida real.
@@ -415,7 +415,7 @@ Las unidades de p_des y v_des son rad y rad/s respectivamente, el tipo de datos 
 ### Modo de velocidad
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-12.jpg" alt="Velocity mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-12.jpg" alt="Modo de control de velocidad" />
 </div>
 
 El lazo externo del modo de velocidad es el lazo de velocidad, y la salida del lazo de velocidad sirve como referencia para el lazo de corriente interno.
@@ -433,7 +433,7 @@ La unidad de v_des es rad/s y el tipo de datos es float. Si necesitas utilizar e
 ### Modo PVT (control híbrido fuerza-posición)
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-13.jpg" alt="PVT mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-13.jpg" alt="Modo de control PVT" />
 </div>
 
 El modo PVT (control híbrido fuerza-posición) controla dinámicamente la magnitud del par de salida sobre la base del control en modo posición-velocidad. Se añade un eslabón de saturación de la orden de corriente después de la orden de salida del lazo de velocidad, de modo que la referencia del lazo de corriente quede limitada dentro de un rango dado.
@@ -454,7 +454,7 @@ El par de salida final del motor está determinado principalmente en conjunto po
 ### Modo de control de movimiento
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-14.png" alt="RS motion control mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-14.png" alt="Modo de control de movimiento RS" />
 </div>
 
 El modo de control de movimiento de RS es similar al modo MIT de DM. La lógica de control del modo de control de movimiento es la siguiente:
@@ -497,7 +497,7 @@ El modo de control de movimiento puede lograr diferentes métodos de control seg
 ### Modo de corriente
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-15.png" alt="RS current mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-15.png" alt="Modo de control de corriente RS" />
 </div>
 
 Esto proporciona el lazo de corriente del motor como interfaz de control para el usuario. Este modo generalmente no se utiliza. El uso de esta interfaz puede consultarse en el algoritmo FOC.
@@ -505,7 +505,7 @@ Esto proporciona el lazo de corriente del motor como interfaz de control para el
 ### Modo de velocidad
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-16.png" alt="RS velocity mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-16.png" alt="Modo de control de velocidad RS" />
 </div>
 
 El modo de velocidad utiliza la diferencia entre la velocidad establecida y la velocidad actual como entrada al controlador PI, y el par de salida del controlador PI se limita a un rango. El par se convierte en la corriente iq deseada mediante una fórmula interna y se entrega a través del lazo de corriente.
@@ -520,7 +520,7 @@ El par de salida final del motor está determinado principalmente en conjunto po
 ### Modo posición-velocidad (CSP)
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-17.png" alt="RS position-velocity mode CSP" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-17.png" alt="Modo de control de posición-velocidad RS (CSP)" />
 </div>
 
 El modo de posición CSP también puede llamarse modo posición-velocidad. La diferencia entre el ángulo establecido y el ángulo actual se utiliza como entrada al lazo de posición, donde el lazo de posición es un controlador puramente proporcional. La salida del lazo de posición pasa por una limitación de velocidad y luego sirve como entrada al lazo de velocidad. El lazo de velocidad es un controlador PI, y el par de salida pasa por la limitación de protección de par y luego se convierte en la corriente iq deseada, que se entrega a través del lazo de corriente.
@@ -538,7 +538,7 @@ El par de salida final del motor está determinado principalmente en conjunto po
 ### Modo posición-velocidad (PP)
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-18.png" alt="RS position-velocity mode PP" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-18.png" alt="Modo de control de posición-velocidad RS (PP)" />
 </div>
 
 Este modo también es la interfaz de modo posición-velocidad proporcionada por motorbridge.

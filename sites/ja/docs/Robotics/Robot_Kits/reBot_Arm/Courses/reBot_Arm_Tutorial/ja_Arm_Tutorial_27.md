@@ -262,7 +262,7 @@ RGB画像とDepth画像を融合してRGB-Dデータを得ます。RGB-Dには�
 ## 27.7 ピクセルから3D座標への変換
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-09.png" alt="Converting pixel coordinates to 3D coordinates" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-09.png" alt="ピクセル座標を3D座標に変換する" />
 </div>
 
 対象物について、次の情報が与えられているとします：
@@ -293,7 +293,7 @@ $$
 ## 27.8 カメラ外部パラメータと座標変換
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-10.png" alt="Camera extrinsics and hand-eye calibration" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-10.png" alt="カメラ外部パラメータとハンドアイキャリブレーション" />
 </div>
 
 なぜ外部パラメータが必要なのでしょうか？
@@ -319,7 +319,7 @@ $$
 ## 27.9 点群
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-11.png" alt="From RGB-D to a point cloud" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-27/ch27-11.png" alt="RGB-Dから点群へ" />
 </div>
 
 ### 点群とは？

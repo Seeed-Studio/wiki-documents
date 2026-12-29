@@ -30,8 +30,6 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import 'katex/dist/katex.min.css';
 
-#
-
 <div className="rebot-page rebot-course">
 
 <section className="doc-hero doc-hero--single">

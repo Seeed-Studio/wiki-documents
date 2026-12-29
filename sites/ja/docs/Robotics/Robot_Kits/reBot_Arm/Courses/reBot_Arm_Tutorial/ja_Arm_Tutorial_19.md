@@ -41,7 +41,7 @@ import '/src/css/rebot-wiki-style.css';
 <p>GR00T は<strong>クロスエンボディメント</strong>なファウンデーションモデルであり、複数のロボットデータセットで事前学習され、<strong>Embodiment Tags</strong> と <strong>Modality configuration</strong> を通じて異なるハードウェアを区別します。本章では、LeRobot + GR00T スタックの中で reBot Arm がどこに位置し、推論時に各コンポーネントがどのように連携するかを説明します。</p>
 
   <div className="image-frame">
-    <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-01.png" alt="GR00T overview" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-01.png" alt="GR00T の概要" />
   </div>
 
 <a id="overview"></a>
@@ -50,7 +50,7 @@ import '/src/css/rebot-wiki-style.css';
 ## 19.1 ロボットのエンボディメントとは？
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-02.png" alt="What is a robot embodiment" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-02.png" alt="ロボットの物理的・制御上の構成とは" />
 </div>
 
 **Embodiment** は、ロボットの「物理的および制御上のアイデンティティ」を表し、次の内容を含みます：
@@ -83,7 +83,7 @@ LeRobot / GR00T では、エンボディメントは **`embodiment_tag`** によ
 ## 19.2 ロボットの関節・状態・アクションの定義
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-03.png" alt="Robot joints, state, and action definitions" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-03.png" alt="ロボットの関節、状態、アクションの定義" />
 </div>
 
 reBot Arm B601（6 軸 + グリッパー）を例にとります：
@@ -124,7 +124,7 @@ action_chunk.shape = (40, 7)   # 40 steps x 7 dimensions
 ## 19.3 カメラモダリティ
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-04.png" alt="Camera modality" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-04.png" alt="カメラモダリティ" />
 </div>
 
 GR00T は、**視覚を主、言語を補助、状態を補完**として利用します。カメラ構成は学習データと厳密に一致していなければなりません。
@@ -150,7 +150,7 @@ LeRobot のデータセットでは、動画は `observation.images.<camera_name
 ## 19.4 言語モダリティ
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-05.png" alt="Language modality" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-05.png" alt="言語モダリティ" />
 </div>
 
 GR00T パイプラインにおいて、言語は**条件付け入力**として機能し、画像トークンとともに VLM バックボーンへ入力されます。
@@ -189,7 +189,7 @@ GR00T パイプラインにおいて、言語は**条件付け入力**として�
 ## 19.5 観測ウィンドウとアクションウィンドウ
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-06.png" alt="Observation window and action window" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-06.png" alt="観測ウィンドウとアクションウィンドウ" />
 </div>
 
 VLA の推論は「1 フレームを見て 1 アクションを出力する」というものではなく、**時間次元のサンプリング設計**を伴います：
@@ -217,7 +217,7 @@ Action prediction window:    [A_t, A_{t+1}, ... A_{t+H-1}]
 ## 19.6 ファウンデーションモデルとファインチューニング
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-07.png" alt="Foundation model and fine-tuning" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-07.png" alt="ファウンデーションモデルとファインチューニング" />
 </div>
 
 ### ファウンデーションモデル {#foundation-model-definition}
@@ -266,7 +266,7 @@ reBot Arm における典型的なワークフロー：
 ## 19.7 GR00T システムアーキテクチャ（LeRobot スタック）
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-08.png" alt="GR00T system architecture" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-08.png" alt="GR00T システムアーキテクチャ" />
 </div>
 
 LeRobot をベースとした reBot GR00T システムは、4 つのレイヤに分けることができます：
@@ -315,7 +315,7 @@ LeRobot をベースとした reBot GR00T システムは、4 つのレイヤに
 ## 19.8 GR00T 推論サーバーとロボット制御クライアント
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-09.png" alt="GR00T inference server and robot control client" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-09.png" alt="GR00T 推論サーバーとロボット制御クライアント" />
 </div>
 
 開発ボード上でシステムを動かす際には、**重い計算処理** と **リアルタイム制御** を分離するのが一般的です：
@@ -358,7 +358,7 @@ LeRobot はデフォルトでは推論とロールアウトを **同一プロセ
 ## 19.9 GR00T における reBot Arm の位置づけ
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-10.png" alt="The reBot Arm's position in GR00T" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-10.png" alt="GR00T における reBot Arm の位置づけ" />
 </div>
 
 | 項目 | reBot Arm B601 推奨構成 |

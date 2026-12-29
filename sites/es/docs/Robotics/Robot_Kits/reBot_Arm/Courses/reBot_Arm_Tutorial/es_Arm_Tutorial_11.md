@@ -263,7 +263,7 @@ Mantenlo quieto y luego presiona <kbd>Enter</kbd> hasta que la calibración se c
 ## 11.6 Directrices de seguridad para la teleoperación
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-04.png" alt="Teleoperation safety guidelines" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-04.png" alt="Directrices de seguridad para la teleoperación" />
 </div>
 
 <a id="teleoperate"></a>
@@ -329,7 +329,7 @@ Que la teleoperación se sienta "sensible" depende de dos cosas: cuántos bucles
 ### ¿De dónde viene la latencia? ¿Por qué es inevitable?
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-05.png" alt="Latency sources" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-05.png" alt="Fuentes de latencia" />
 </div>
 
 ### ¿Qué es la frecuencia de control? ¿Se puede configurar?

@@ -41,7 +41,7 @@ import '/src/css/rebot-wiki-style.css';
 <p>GR00T es un modelo fundacional compatible con distintas configuraciones robóticas: se preentrena con múltiples conjuntos de datos de robots y distingue diferentes tipos de hardware mediante <strong>Embodiment Tags</strong> y la configuración de modalidades. Este capítulo explica dónde se sitúa el reBot Arm en la pila LeRobot + GR00T y cómo colaboran los componentes durante la inferencia.</p>
 
   <div className="image-frame">
-    <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-01.png" alt="GR00T overview" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-01.png" alt="Descripción general de GR00T" />
   </div>
 
 <a id="overview"></a>
@@ -50,7 +50,7 @@ import '/src/css/rebot-wiki-style.css';
 ## 19.1 ¿Qué define la configuración física y de control de un robot?
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-02.png" alt="What is a robot embodiment" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-02.png" alt="¿Qué es la configuración física y de control de un robot?" />
 </div>
 
 **La configuración del robot** describe su "identidad física y de control" e incluye:
@@ -61,7 +61,7 @@ import '/src/css/rebot-wiki-style.css';
 - Definición del espacio de acción (espacio articular vs. espacio cartesiano del efector final)
 - Tipo de pinza y rango de apertura/cierre
 
-El mismo modelo fundacional GR00T **no puede** aplicar directamente el vector articular de 6 dimensiones del SO-101 al reBot Arm. Internamente, el modelo utiliza un **MLP específico por categoría (capa de proyección específica para cada configuración robótica)** para mapear estados/acciones de diferentes dimensiones a un espacio latente compartido y luego volver a mapear a las dimensiones de acción de cada encarnación.
+El mismo modelo fundacional GR00T **no puede** aplicar directamente el vector articular de 6 dimensiones del SO-101 al reBot Arm. Internamente, el modelo utiliza un **MLP específico por categoría (capa de proyección específica para cada configuración robótica)** para mapear estados/acciones de diferentes dimensiones a un espacio latente compartido y luego volver a mapear a las dimensiones de acción de cada configuración robótica.
 
 En LeRobot / GR00T, la configuración del robot se especifica mediante **`embodiment_tag`**. Las etiquetas oficiales de preentrenamiento (`EmbodimentTag`) incluyen:
 
@@ -83,7 +83,7 @@ Esto le indica a GR00T: los datos actuales provienen de un nuevo robot no visto 
 ## 19.2 Definiciones de Articulaciones, Estado y Acción del Robot
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-03.png" alt="Robot joints, state, and action definitions" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-03.png" alt="Definiciones de articulaciones, estado y acción del robot" />
 </div>
 
 Tomando como ejemplo el reBot Arm B601 (6 ejes + pinza):
@@ -124,7 +124,7 @@ El bucle de control normalmente toma una fila del bloque y la envía al motor **
 ## 19.3 Modalidad de Cámara
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-04.png" alt="Camera modality" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-04.png" alt="Modalidad de cámara" />
 </div>
 
 GR00T usa **visión como principal, lenguaje como auxiliar y estado como complementario**. La configuración de la cámara debe estar estrictamente alineada con los datos de entrenamiento.
@@ -150,7 +150,7 @@ En los conjuntos de datos de LeRobot, los vídeos se almacenan como `observation
 ## 19.4 Modalidad de Lenguaje
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-05.png" alt="Language modality" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-05.png" alt="Modalidad de lenguaje" />
 </div>
 
 En la canalización de GR00T, el lenguaje actúa como una **entrada de condicionamiento**, que se introduce en el backbone VLM junto con los tokens de imagen.
@@ -189,7 +189,7 @@ Esta cadena se codifica y se introduce en el modelo junto con la imagen y el est
 ## 19.5 Ventana de Observación y Ventana de Acción
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-06.png" alt="Observation window and action window" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-06.png" alt="Ventana de observación y ventana de acción" />
 </div>
 
 La inferencia VLA no es “mirar un fotograma y generar una acción”; implica un **diseño de muestreo en la dimensión temporal**:
@@ -217,7 +217,7 @@ Action prediction window:    [A_t, A_{t+1}, ... A_{t+H-1}]
 ## 19.6 Modelo Fundacional y Ajuste Fino
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-07.png" alt="Foundation model and fine-tuning" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-07.png" alt="Modelo fundacional y ajuste fino" />
 </div>
 
 ### Modelo Fundacional {#foundation-model-definition}
@@ -266,7 +266,7 @@ Durante el fine-tuning:
 ## 19.7 Arquitectura del sistema GR00T (pila LeRobot)
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-08.png" alt="GR00T system architecture" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-08.png" alt="Arquitectura del sistema GR00T" />
 </div>
 
 El sistema reBot GR00T basado en LeRobot se puede dividir en cuatro capas:
@@ -315,7 +315,7 @@ El sistema reBot GR00T basado en LeRobot se puede dividir en cuatro capas:
 ## 19.8 Servidor de inferencia GR00T y cliente de control del robot
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-09.png" alt="GR00T inference server and robot control client" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-09.png" alt="Servidor de inferencia GR00T y cliente de control del robot" />
 </div>
 
 Al poner todo en marcha en una placa de desarrollo, es común separar el **cálculo pesado** del **control en tiempo real**:
@@ -358,7 +358,7 @@ LeRobot coloca la inferencia y el rollout **en el mismo proceso** por defecto (`
 ## 19.9 La posición del reBot Arm en GR00T
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-10.png" alt="The reBot Arm's position in GR00T" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-10.png" alt="La posición del reBot Arm en GR00T" />
 </div>
 
 | Elemento | Configuración recomendada del reBot Arm B601 |

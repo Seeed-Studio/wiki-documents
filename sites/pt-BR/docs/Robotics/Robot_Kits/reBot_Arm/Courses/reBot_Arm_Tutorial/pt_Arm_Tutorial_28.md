@@ -457,7 +457,7 @@ Vantagens das transformações homogêneas:
 ### Eye-in-Hand vs Eye-to-Hand
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-20.png" alt="Eye-in-hand versus eye-to-hand" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-20.png" alt="Comparação entre Eye-in-Hand e Eye-to-Hand" />
 </div>
 
 ```text

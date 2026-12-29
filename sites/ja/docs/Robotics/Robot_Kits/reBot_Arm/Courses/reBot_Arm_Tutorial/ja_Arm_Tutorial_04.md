@@ -96,7 +96,7 @@ import 'katex/dist/katex.min.css';
 ## 4.2 ロボットアームの基本構造の紹介
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-03.jpg" alt="Basic structure of a robotic arm" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-03.jpg" alt="ロボットアームの基本構造" />
 </div>
 
 | 名称 | 位置 | 運動軸 | 機能 |
@@ -116,7 +116,7 @@ import 'katex/dist/katex.min.css';
 関節アクチュエータは、**ドライバ → モーター → 減速機 → ベアリング／出力フランジ → ロボットリンク**で構成される一方で、同時に**エンコーダ／トルクセンサ → コントローラ → ドライバ**が閉ループ制御を構成します。
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-04.jpg" alt="Joint actuator" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-04.jpg" alt="関節アクチュエータ" />
 </div>
 
 <a id="reducer"></a>
@@ -143,7 +143,7 @@ reBot ロボットアームは現在、2 つの異なる関節駆動技術ソリ
 DM モーターと RS モーターの両方で使用されている減速機は遊星減速機です。したがって、ここでは遊星減速機の原理のみを紹介します。
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-05.png" alt="Planetary reducer" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-05.png" alt="遊星減速機" />
 </div>
 
 遊星減速機では一般に、リングギアを固定し、サンギアを入力、プラネタキャリアを出力とします。このとき、モーターの伝達比は最大になります。伝達比を `i` と仮定します。伝達比 `i` は、リングギアの歯数 `Zr` とサンギアの歯数 `Zs` のみに関係します。伝達比の式は次のとおりです。
@@ -308,7 +308,7 @@ QDD の低減速比がもたらす高い力の透明性、強いバックドラ�
 :::
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-06.png" alt="Absolute position magnetic encoder" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-06.png" alt="絶対位置磁気エンコーダ" />
 </div>
 
 ### なぜ関節モーターは 2 つのエンコーダを使用するのか
@@ -351,7 +351,7 @@ QDD の低減速比がもたらす高い力の透明性、強いバックドラ�
 ### MIT プロトコル
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-10.jpg" alt="MIT protocol" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-10.jpg" alt="MIT 制御プロトコル" />
 </div>
 
 MIT モードでは、**位置、速度、トルク** の 3 つのパラメータでモーターを制御できます。
@@ -392,7 +392,7 @@ MIT モードは、異なるパラメータの組み合わせに応じて、さ�
 ### 位置-速度モード
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-11.jpg" alt="Position-velocity mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-11.jpg" alt="位置・速度制御モード" />
 </div>
 
 位置カスケードモードは 3 ループのカスケード制御方式を採用しており、位置ループを最外周ループとし、その出力を速度ループの基準とし、速度ループの出力を内側の電流ループの基準として、実際の電流出力を制御します。
@@ -415,7 +415,7 @@ p_des と v_des の単位はそれぞれ rad および rad/s で、データ型�
 ### 速度モード
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-12.jpg" alt="Velocity mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-12.jpg" alt="速度制御モード" />
 </div>
 
 速度モードの外側ループは速度ループであり、その出力が内側の電流ループの基準となります。
@@ -433,7 +433,7 @@ v_des の単位は rad/s で、データ型は float です。デバッグアシ
 ### PVT モード（力・位置ハイブリッド制御）
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-13.jpg" alt="PVT mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-13.jpg" alt="PVT 制御モード" />
 </div>
 
 PVT（力・位置ハイブリッド制御）モードは、位置-速度モード制御に基づいて出力トルクの大きさを動的に制御します。速度ループの出力指令の後段に電流指令の飽和リンクを追加し、電流ループの基準が所定の範囲内に制限されるようにします。
@@ -454,7 +454,7 @@ PVT（力・位置ハイブリッド制御）モードは、位置-速度モー�
 ### モーションコントロールモード
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-14.png" alt="RS motion control mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-14.png" alt="RS モーション制御モード" />
 </div>
 
 RS のモーションコントロールモードは、DM の MIT モードと類似しています。モーションコントロールモードの制御ロジックは次のとおりです：
@@ -497,7 +497,7 @@ $$
 ### 電流モード
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-15.png" alt="RS current mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-15.png" alt="RS 電流制御モード" />
 </div>
 
 これはモーターの電流ループをユーザーへの制御インターフェースとして提供します。このモードは一般的には使用されません。このインターフェースの使い方は FOC アルゴリズムを参照してください。
@@ -505,7 +505,7 @@ $$
 ### 速度モード
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-16.png" alt="RS velocity mode" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-16.png" alt="RS 速度制御モード" />
 </div>
 
 速度モードでは、設定速度と現在速度の差を PI コントローラへの入力とし、PI コントローラの出力トルクはある範囲に制限されます。トルクは内部式によって所望の iq 電流に変換され、電流ループを通じて出力されます。
@@ -520,7 +520,7 @@ $$
 ### 位置・速度モード（CSP）
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-17.png" alt="RS position-velocity mode CSP" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-17.png" alt="RS 位置・速度制御モード（CSP）" />
 </div>
 
 位置モード CSP は位置・速度モードとも呼ばれます。設定角度と現在角度の差を位置ループへの入力とし、位置ループは純比例コントローラです。位置ループの出力は速度制限を通過した後、速度ループへの入力となります。速度ループは PI コントローラであり、その出力トルクはトルク保護による制限を通過した後、所望の iq 電流に変換され、電流ループを通じて出力されます。
@@ -538,7 +538,7 @@ $$
 ### 位置・速度モード（PP）
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-18.png" alt="RS position-velocity mode PP" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-18.png" alt="RS 位置・速度制御モード（PP）" />
 </div>
 
 このモードは、motorbridge が提供する位置・速度モードインターフェースでもあります。

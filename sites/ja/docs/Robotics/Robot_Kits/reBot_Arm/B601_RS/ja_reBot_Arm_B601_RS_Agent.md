@@ -47,12 +47,12 @@ import TabItem from '@theme/TabItem';
 
 <p align="center">
   <a href="https://github.com/TheMoonAstronaut/wrc/blob/main/LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
+    <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="ライセンス: MIT" />
   </a>
-  <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python version" />
-  <img src="https://img.shields.io/badge/Platform-Ubuntu%2022.04+-orange.svg" alt="Supported platform" />
-  <img src="https://img.shields.io/badge/Camera-RGB--D-green.svg" alt="RGB-D camera" />
-  <img src="https://img.shields.io/badge/Brain-VLM-purple.svg" alt="Vision-language model" />
+  <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python のバージョン" />
+  <img src="https://img.shields.io/badge/Platform-Ubuntu%2022.04+-orange.svg" alt="対応プラットフォーム" />
+  <img src="https://img.shields.io/badge/Camera-RGB--D-green.svg" alt="RGB-D カメラ" />
+  <img src="https://img.shields.io/badge/Brain-VLM-purple.svg" alt="視覚言語モデル" />
 </p>
 
 <p align="center">
@@ -62,7 +62,7 @@ import TabItem from '@theme/TabItem';
 このガイドでは、reBot Arm B601-RS 上で [wrc_demo](https://github.com/TheMoonAstronaut/wrc) を実行する方法を説明します。プロジェクトは自然言語コマンドをロボットスキルに変換し、深度カメラで物体を位置特定し、Pinocchio でアーム姿勢を解きます。キャリブレーションとピックアンドプレースのためにアームを接続する前に、Mock モードでソフトウェアを検証してください。
 
 <p align="center">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent3.PNG" alt="wrc_demo visual grasping demonstration on the reBot Arm B601-RS" />
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent3.PNG" alt="reBot Arm B601-RS での wrc_demo によるビジュアル把持のデモ" />
 </p>
 
 ## プロジェクトの特徴
@@ -73,7 +73,7 @@ import TabItem from '@theme/TabItem';
 - スキルランタイム、MCP ゲートウェイ、Mock バックエンドにより、ハードウェアを接続する前にタスクオーケストレーションをテストできます。
 
 <p align="center">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent2.PNG" alt="reBot Arm B601-RS embodied agent demonstration" />
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent2.PNG" alt="reBot Arm B601-RS を用いた身体性を持つ AI エージェントのデモ" />
 </p>
 
 ## 仕様
@@ -416,7 +416,7 @@ Gemini 2、D435i、D405 は同じキャリブレーション手順を使いま�
 [100 mm の ArUco キャリブレーションボード](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/aruco100x100.pdf)を実寸で印刷します。辞書は `4x4_50`、マーカー ID は 0 を使います。印刷したマーカーの辺の長さをメートル単位で測定し、`--marker-size` に渡します。
 
 <p align="center">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent4.PNG" alt="ArUco calibration board positioned in the overhead camera's field of view" />
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent4.PNG" alt="オーバーヘッドカメラの視野内に配置された ArUco キャリブレーションボード" />
 </p>
 
 ホストが CAN インターフェースを認識していることを確認します。キットの PCAN-USB アダプタを認識しない場合は、`sudo modprobe peak_usb` を実行します。インターフェース名が `can1` の場合は、コマンドと `sdk/config/rebotarm_rs.yaml` の `channel` の両方を更新します。

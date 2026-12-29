@@ -50,7 +50,7 @@ import '/src/css/rebot-wiki-style.css';
 ## 19.1 O que define a configuração física e de controle de um robô?
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-02.png" alt="O que é a corporificação de um robô" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-02.png" alt="O que é a configuração física e de controle de um robô?" />
 </div>
 
 **A configuração do robô** descreve sua "identidade física e de controle" e inclui:
@@ -61,7 +61,7 @@ import '/src/css/rebot-wiki-style.css';
 - Definição do espaço de ação (espaço de juntas vs. espaço cartesiano do efetuador final)
 - Tipo de garra e faixa de abertura/fechamento
 
-O mesmo modelo fundacional GR00T **não pode** aplicar diretamente o vetor de juntas de 6 dimensões do SO-101 ao reBot Arm. Internamente, o modelo usa um **MLP específico por categoria (camada de projeção específica para cada configuração robótica)** para mapear estado/ação de diferentes dimensões para um espaço latente compartilhado e, em seguida, mapear de volta para as dimensões de ação de cada corporificação.
+O mesmo modelo fundacional GR00T **não pode** aplicar diretamente o vetor de juntas de 6 dimensões do SO-101 ao reBot Arm. Internamente, o modelo usa um **MLP específico por categoria (camada de projeção específica para cada configuração robótica)** para mapear estado/ação de diferentes dimensões para um espaço latente compartilhado e, em seguida, mapear de volta para as dimensões de ação de cada configuração robótica.
 
 No LeRobot / GR00T, a configuração do robô é especificada por meio de **`embodiment_tag`**. As tags oficiais de pré-treinamento (`EmbodimentTag`) incluem:
 
@@ -222,7 +222,7 @@ Action prediction window:    [A_t, A_{t+1}, ... A_{t+H-1}]
 
 ### Modelo Fundacional {#foundation-model-definition}
 
-**NVIDIA GR00T N1.7-3B** é pré-treinado em dados de múltiplas corporificações em larga escala e possui capacidades gerais de visão-linguagem-ação. Ele pode ser obtido via Hugging Face:
+**NVIDIA GR00T N1.7-3B** é pré-treinado em dados de múltiplas configurações robóticas em larga escala e possui capacidades gerais de visão-linguagem-ação. Ele pode ser obtido via Hugging Face:
 
 ```text
 nvidia/GR00T-N1.7-3B
@@ -266,7 +266,7 @@ Durante o fine-tuning:
 ## 19.7 Arquitetura do Sistema GR00T (Pilha LeRobot)
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-08.png" alt="GR00T system architecture" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-08.png" alt="Arquitetura do sistema GR00T" />
 </div>
 
 O sistema reBot GR00T baseado em LeRobot pode ser dividido em quatro camadas:
@@ -315,7 +315,7 @@ O sistema reBot GR00T baseado em LeRobot pode ser dividido em quatro camadas:
 ## 19.8 Servidor de Inferência GR00T e Cliente de Controle do Robô
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-09.png" alt="GR00T inference server and robot control client" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-09.png" alt="Servidor de inferência GR00T e cliente de controle do robô" />
 </div>
 
 Ao colocar as coisas para rodar em uma placa de desenvolvimento, é comum separar a **computação pesada** do **controle em tempo real**:
@@ -358,7 +358,7 @@ O LeRobot coloca inferência e rollout **no mesmo processo** por padrão (`--dev
 ## 19.9 A Posição do reBot Arm no GR00T
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-10.png" alt="The reBot Arm's position in GR00T" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-10.png" alt="A posição do reBot Arm no GR00T" />
 </div>
 
 | Item | Configuração recomendada do reBot Arm B601 |

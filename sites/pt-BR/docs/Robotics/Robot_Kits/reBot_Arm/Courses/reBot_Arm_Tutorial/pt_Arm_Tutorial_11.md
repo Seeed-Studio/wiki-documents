@@ -151,6 +151,8 @@ Digite `exit()` para sair.
 Se a saída for `False`, você instalou a versão para CPU — é necessário reinstalar o PyTorch.
 :::
 
+<a id="calibrate-follower"></a>
+
 ## 11.3 Calibrando o Braço Seguidor
 
 - Em seguida, antes de calibrar, certifique-se de que o robô reBot B601-RS esteja conectado à alimentação e ao cabo de dados.
@@ -211,6 +213,8 @@ O número da porta usado em todos os comandos subsequentes do seguidor deve corr
 Se o seu Jetson não tiver o [PCAN driver installed](https://wiki.seeedstudio.com/pt-br/rebot_b601_rs_getting_started/#software-setup-and-calibration-workflow), a comunicação ficará persistentemente anormal.
 :::
 
+<a id="calibrate-leader"></a>
+
 ## 11.4 Calibrando o Braço Líder
 
 **Notas de calibração do Líder reBot 102:**
@@ -246,17 +250,23 @@ lerobot-calibrate \
 
 Mantenha-o parado e pressione <kbd>Enter</kbd> até que a calibração seja concluída.
 
+<a id="joint-mapping"></a>
+
 ## 11.5 Mapeamento de Juntas: Direção, Alcance e Gripper
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-03.png" alt="Mapeamento de juntas" />
 </div>
 
+<a id="safety"></a>
+
 ## 11.6 Diretrizes de Segurança para Teleoperação
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-04.png" alt="Teleoperation safety guidelines" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-04.png" alt="Diretrizes de segurança para teleoperação" />
 </div>
+
+<a id="teleoperate"></a>
 
 ## 11.7 Iniciando a Teleoperação Mestre-Escravo
 
@@ -310,6 +320,8 @@ lerobot-teleoperate \
     --teleop.id=rebot_arm_102_leader
 ```
 
+<a id="frequency-latency"></a>
+
 ## 11.8 Frequência de Controle e Latência
 
 Se a teleoperação parece "responsiva" depende de duas coisas: quantos loops o circuito de encaminhamento executa por segundo (frequência) e quanto atraso existe entre a sua mão e o braço (latência).
@@ -317,7 +329,7 @@ Se a teleoperação parece "responsiva" depende de duas coisas: quantos loops o 
 ### De Onde Vem a Latência? Por Que Ela é Inevitável?
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-05.png" alt="Latency sources" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-05.png" alt="Fontes de latência" />
 </div>
 
 ### O Que é a Frequência de Controle? Ela Pode Ser Configurada?

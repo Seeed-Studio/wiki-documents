@@ -95,6 +95,8 @@ import 'katex/dist/katex.min.css';
 
 覚えておくべき点が 3 つあります。分類は「何があるか」には答えられますが「どこにあるか」には答えられないこと。セグメンテーションには 3 つの種類があり、セマンティック（同じクラスは 1 つのラベルを共有）、インスタンス（同じクラスでも異なる物体は別ラベル）、パノプティック（セマンティック + インスタンス）であること。そして OBB は、水平ボックスが背景まで巻き込んでしまうのに対し、回転した物体にぴったり沿う形で囲むという点です。
 
+<a id="detection"></a>
+
 ## 28.3 検出アルゴリズムの深掘り
 
 ### なぜリアルタイムロボットビジョンに YOLO を使うのか
@@ -276,13 +278,13 @@ NMS は検出後の標準的な後処理ステップです。YOLO が画像を�
 #### ArUco マーカーの構造
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-12.png" alt="ArUco marker structure and dictionaries" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-12.png" alt="ArUco マーカーの構造と辞書" />
 </div>
 
 ### ArUco の姿勢推定（solvePnP）
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-13.png" alt="solvePnP recovers 3D pose from 2D corners" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-13.png" alt="solvePnP による 2D コーナーからの 3D 姿勢推定" />
 </div>
 
 #### solvePnP が解く問題
@@ -295,19 +297,21 @@ NMS は検出後の標準的な後処理ステップです。YOLO が画像を�
     - ハンドアイキャリブレーションを思い出してください。その方程式は AX = XB で、B はマーカーからカメラへの変換 T_marker2cam です。そして B はまさに ArUco コーナー検出の後に solvePnP によって得られます。**solvePnP がなければ B は得られず、B がなければ X を解くことはできず、ハンドアイキャリブレーションは進められません。**
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-14.png" alt="solvePnP projection equation and workflow" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-14.png" alt="solvePnP の投影方程式と処理フロー" />
 </div>
 
 #### solvePnP の物理的意味
 
 - 3D ワールド座標（実空間における「マーカーのコーナーがどこにあるか」を 3 つの数 (X, Y, Z) で表す固定 3D 座標系、単位は cm/m）、対応する 2D 画素座標（画像上で「そのコーナーがどこに写ったか」を 2 つの数 (u, v) で表す 2D 画像座標系）、およびカメラ内部パラメータ K が与えられると、solvePnP はカメラの回転 R と並進 t を逆算します。内部的には最小二乗最適化を用いて射影誤差を最小化し、その出力はカメラに対するマーカーの姿勢となります。
 
+<a id="hand-eye"></a>
+
 ## 28.5 深掘り：ハンドアイキャリブレーション
 
 ### AX = XB の幾何学的意味
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-15.png" alt="Hand-eye calibration AX = XB" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-15.png" alt="ハンドアイキャリブレーション AX = XB" />
 </div>
 
 #### 問題の定義
@@ -347,11 +351,11 @@ $$
 ### 剛体変換の数学基礎
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-16.png" alt="The 4x4 homogeneous transformation matrix" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-16.png" alt="4×4 同次変換行列" />
 </div>
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-17.png" alt="Chained transforms and matrix order" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-17.png" alt="連鎖変換と行列の順序" />
 </div>
 
 #### 4x4 同次変換行列
@@ -369,7 +373,7 @@ T = [ R   t ]    R: 3x3 rotation matrix
 #### 3 つの回転表現
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-18.png" alt="Geometric meaning of the rotation matrix" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-18.png" alt="回転行列の幾何学的意味" />
 </div>
 
 - 回転行列 R
@@ -386,7 +390,7 @@ T = [ R   t ]    R: 3x3 rotation matrix
         ```
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-19.png" alt="Euler angles ZYX and gimbal lock" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-19.png" alt="オイラー角 ZYX とジンバルロック" />
 </div>
 
 - オイラー角（ZYX 内部回転）
@@ -453,7 +457,7 @@ T = [ R   t ]    R: 3x3 rotation matrix
 ### アイインハンド vs アイトゥハンド
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-20.png" alt="Eye-in-hand versus eye-to-hand" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-28/ch28-20.png" alt="Eye-in-Hand と Eye-to-Hand の比較" />
 </div>
 
 ```text
@@ -644,6 +648,8 @@ calibration error -> pixel error -> grasp deviation
 
 - **再投影誤差**：1 ピクセル未満（直接的な検証）
 - **実際の把持成功率**：ワークスペース内の既知位置に物体を配置し、ロボットが安定して把持できるかを確認する（統合的な検証）
+
+<a id="grasp"></a>
 
 ## 28.6 6-DoF 把持姿勢推定
 
