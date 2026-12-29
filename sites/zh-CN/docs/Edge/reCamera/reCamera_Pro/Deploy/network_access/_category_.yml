@@ -1,0 +1,5 @@
+position: 2
+label: '配置网络、时间和访问权限'
+collapsible: true
+collapsed: true
+className: recamera_pro_network_access

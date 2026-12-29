@@ -1,5 +1,5 @@
 ---
-description: Referencia para la gestión de ranuras de almacenamiento de reCamera Pro, el acceso a archivos mediante el mecanismo de retransmisión y la API básica de archivos, y los puntos de conexión HTTP para la captura manual de fotos y vídeos.
+description: Referencia para la gestión de ranuras de almacenamiento de reCamera Pro, el acceso a archivos mediante el mecanismo de retransmisión y la API básica de archivos, y los puntos de acceso HTTP para captura manual (foto/vídeo).
 title: Almacenamiento, archivos y captura
 keywords:
   - IA en el borde
@@ -12,7 +12,7 @@ slug: /recamera_pro_api_storage-files-capture
 sku: 10003420
 sidebar_position: 7
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Rick
 createdAt: '2026-12-25'
 updatedAt: '2026-12-25'
@@ -21,15 +21,15 @@ url: https://wiki.seeedstudio.com/es/recamera_pro_api_storage-files-capture/
 
 # Almacenamiento, archivos y captura
 
-Esta página abarca tres grupos relacionados de puntos de conexión:
+Esta página abarca tres grupos relacionados de puntos de acceso:
 
-- **API de almacenamiento** — seleccionan y configuran la ranura de almacenamiento (tarjeta SD / partición interna), consultan los estados de las ranuras y ejecutan operaciones de almacenamiento como formatear, liberar espacio, expulsar, eliminar archivos y retransmitir.
-- **API de archivos** — enumeran y descargan archivos de grabación mediante el directorio temporal de retransmisión, o recuperan y eliminan archivos individuales mediante la API básica de archivos.
-- **Captura HTTP** — captura manualmente clips de vídeo o fotos, independientemente del sistema de grabación basado en reglas.
+- **API de almacenamiento**: permiten seleccionar y configurar la ranura de almacenamiento (tarjeta SD / partición interna), consultar los estados de las ranuras y ejecutar operaciones de almacenamiento como formatear, liberar espacio, expulsar, eliminar archivos y retransmitir.
+- **API de archivos**: permiten enumerar y descargar archivos de grabación a través del directorio temporal de retransmisión, u obtener y eliminar archivos individuales mediante la API básica de archivos.
+- **Captura HTTP**: permite capturar manualmente clips de vídeo o fotos, independientemente del sistema de grabación basado en reglas.
 
-Salvo que se indique lo contrario, los puntos de conexión utilizan la ruta base CGI `http://<DEVICE_IP>/cgi-bin/entry.cgi` y requieren la cookie de token (consulta [Autenticación](/es/recamera_pro_api_authentication/)).
+Salvo que se indique lo contrario, los puntos de acceso utilizan la ruta base CGI `http://<DEVICE_IP>/cgi-bin/entry.cgi` y requieren la cookie Token (consulta [Autenticación](/es/recamera_pro_api_authentication/)).
 
-## Resumen de puntos de conexión
+## Resumen de puntos de acceso
 
 | Método | Ruta | Propósito |
 |---|---|---|
@@ -37,15 +37,15 @@ Salvo que se indique lo contrario, los puntos de conexión utilizan la ruta base
 | POST | `/record/storage/config` | Seleccionar y configurar la ranura de almacenamiento que se habilitará |
 | GET | `/record/storage/status` | Consultar el estado de todas las ranuras de almacenamiento |
 | POST | `/record/storage/control` | Ejecutar operaciones de almacenamiento (formatear, liberar espacio, expulsar, eliminar archivos, configurar, retransmitir) |
-| GET | `/storage/relay/<relay_uuid>` | Enumerar archivos en un directorio de retransmisión (ruta directa, índice automático de Nginx) |
+| GET | `/storage/relay/<relay_uuid>` | Enumerar archivos en un directorio de retransmisión (ruta directa, autoindex de Nginx) |
 | GET | `/storage/relay/<relay_uuid>/<file_path>` | Descargar un archivo mediante retransmisión (ruta directa) |
-| GET | `/api/v1/file?path=...` | Recuperar un archivo individual (ruta directa) |
+| GET | `/api/v1/file?path=...` | Obtener un archivo individual (ruta directa) |
 | DELETE | `/api/v1/file?path=...` | Eliminar un archivo individual (ruta directa) |
 | GET | `/record/capture/status` | Consultar el estado de la captura manual |
 | POST | `/record/capture/start` | Iniciar una captura manual (MP4 / JPG / RAW) |
 | POST | `/record/capture/stop` | Detener la captura de vídeo activa |
 
-## Configuración del almacenamiento
+## Configuración de almacenamiento
 
 ### Consultar la configuración
 
@@ -79,9 +79,9 @@ Cuerpo de la solicitud (misma estructura que la respuesta GET). Establece `dSele
 | `sByUUID` | Filtro UUID para la ranura que se habilitará; una cadena vacía omite este filtro |
 
 :::note
-- `sByDevPath` y `sByUUID` no deben estar vacíos al mismo tiempo. Para las particiones internas (`bInternal=true` en el estado del almacenamiento), es preferible filtrar por ruta del dispositivo, ya que el UUID puede cambiar después de una actualización de la partición del sistema. Para el almacenamiento extraíble, es preferible filtrar por UUID.
-- Puedes configurar una ranura que no esté presente actualmente; cuando se inserta un dispositivo coincidente, el sistema lo inicializa automáticamente.
-- Esta es una operación de **configuración asíncrona**: el éxito solo significa que la configuración se validó y guardó. El campo `bEnabled` del estado del almacenamiento determina si la ranura está realmente habilitada. Consulta periódicamente `/record/storage/status` para seguir el cambio (normalmente se completa en 30 segundos). Si el cambio falla, no se revierte automáticamente.
+- `sByDevPath` y `sByUUID` no deben estar vacíos al mismo tiempo. Para particiones internas (`bInternal=true` en el estado de almacenamiento), es preferible filtrar por ruta del dispositivo, ya que el UUID puede cambiar después de una actualización de la partición del sistema. Para almacenamiento extraíble, es preferible filtrar por UUID.
+- Puedes configurar una ranura que no esté presente actualmente; cuando se inserta un dispositivo coincidente, el backend lo inicializa automáticamente.
+- Esta es una operación de **configuración asíncrona**: el éxito solo significa que la configuración se validó y guardó. El valor de `bEnabled` en el estado de almacenamiento determina si la ranura está realmente habilitada. Consulta periódicamente `/record/storage/status` para seguir el cambio (normalmente se completa en 30 segundos). Si el cambio falla, no se revierte automáticamente.
 - Habilitar una ranura no formatea el dispositivo. Si la ranura no está formateada o utiliza un sistema de archivos no compatible, ejecuta primero la operación de formateo (con la confirmación del usuario).
 :::
 
@@ -127,7 +127,7 @@ Respuesta (abreviada; una entrada por ranura en `lSlots`):
 
 | Campo | Descripción |
 |---|---|
-| `sDevPath` | Ruta del dispositivo de la partición o volumen (utilizada como `sSlotDevPath` en las operaciones de control) |
+| `sDevPath` | Ruta del dispositivo de la partición o volumen (se utiliza como `sSlotDevPath` en las operaciones de control) |
 | `sMountPath` | Ruta de montaje; nunca está vacía, pero el punto de montaje puede no existir mientras `eState < MOUNTED` |
 | `bRemovable` | Indica si el medio puede separarse del lector o unidad |
 | `bInternal` | Indica si se trata de una partición interna |
@@ -140,7 +140,7 @@ Respuesta (abreviada; una entrada por ranura en `lSlots`):
 | `bRotating` | Recuperación de espacio (rotación) en curso |
 | `eState` / `sState` | Enumeración / cadena del estado de la ranura; consulta la tabla siguiente |
 | `iStatsSizeBytes` / `iStatsFreeBytes` | Bytes totales / libres de la partición (imprecisos mientras `eState < MOUNTED`) |
-| `iQuotaMinimumRecommendBytes` | Cuota mínima recomendada; los valores inferiores pueden reducir la funcionalidad |
+| `iQuotaMinimumRecommendBytes` | Cuota mínima recomendada; los valores inferiores pueden degradar la funcionalidad |
 | `iQuotaPreservedBytes` | Espacio reservado para el sistema; es posible que la cuota que supere `size - preserved` no pueda utilizarse por completo |
 | `iQuotaUsedBytes` | Bytes utilizados dentro de la cuota (`null` mientras `eState < CONFIGURED`) |
 | `iQuotaLimitBytes` | Límite de cuota configurado en bytes; `0` = ilimitado |
@@ -165,12 +165,12 @@ Estados de la ranura (`eState` / `sState`):
 :::note
 - El estado del almacenamiento es dinámico; consúltalo periódicamente.
 - Solo se puede habilitar una ranura a la vez; al habilitar una nueva ranura, la anterior se deshabilita automáticamente.
-- El límite de cuota y los ajustes de rotación se guardan por ranura y solo surten efecto en `CONFIGURED` o en un estado superior.
+- Los ajustes de límite de cuota y rotación se almacenan por ranura y solo surten efecto en `CONFIGURED` o un estado superior.
 - Evita modificar archivos directamente en el directorio de datos de grabación de una ranura habilitada (especialmente de forma masiva); utiliza en su lugar la API de control de almacenamiento para eliminarlos.
 - En el firmware actual, las tarjetas SD exFAT se notifican como no formateadas o no compatibles debido a una limitación del núcleo; al formatearlas se convierten a FAT32 (vFAT).
 :::
 
-## Control del almacenamiento
+## Control de almacenamiento
 
 ```text
 POST /record/storage/control
@@ -208,8 +208,8 @@ Reglas del modo de tarea:
 - Los modos `ASYNC_*` solo son compatibles con `FORMAT`, `FREE_UP`, `EJECT` y `REMOVE_FILES_OR_DIRECTORIES`.
 - `CONFIG`, `RELAY`, `RELAY_STATUS` y `UNRELAY` solo son síncronos.
 - `RELAY` requiere que el estado de la ranura sea `CONFIGURED` o superior.
-- Solo se ejecuta una tarea asíncrona a nivel global; la cola admite hasta 6 tareas pendientes y se conservan 3 tareas finalizadas por cada `{sAction, sSlotDevPath}`.
-- `FORMAT` y `EJECT` solo se pueden cancelar mientras están en cola; `FREE_UP` y `REMOVE_FILES_OR_DIRECTORIES` también se pueden cancelar durante su ejecución. Una cancelación aceptada informa primero de `CANCEL_REQUESTED`; el estado final `CANCELED` aparece en una consulta posterior de `ASYNC_STATUS`.
+- Solo se ejecuta una tarea asíncrona globalmente; la cola admite hasta 6 tareas pendientes y se conservan 3 tareas finalizadas por cada `{sAction, sSlotDevPath}`.
+- `FORMAT` y `EJECT` solo pueden cancelarse mientras están en cola; `FREE_UP` y `REMOVE_FILES_OR_DIRECTORIES` también pueden cancelarse durante su ejecución. Una cancelación aceptada primero informa `CANCEL_REQUESTED`; el estado final `CANCELED` aparece en una consulta posterior de `ASYNC_STATUS`.
 
 ### Respuesta síncrona (RELAY / RELAY_STATUS)
 
@@ -225,11 +225,11 @@ Reglas del modo de tarea:
 
 | Campo | Descripción |
 |---|---|
-| `iRelayTimeoutRemain` | Segundos restantes antes de que caduque la retransmisión |
+| `iRelayTimeoutRemain` | Segundos restantes antes de que expire la retransmisión |
 | `iRelayTimeout` | Tiempo total de espera de la retransmisión en segundos (300 por defecto) |
-| `sRelayDirectory` | Nombre del directorio de retransmisión (el `<relay_uuid>` utilizado en las URL de los archivos) |
+| `sRelayDirectory` | Nombre del directorio de retransmisión (el `<relay_uuid>` utilizado en las URL de archivos) |
 
-### Respuesta al envío asíncrono
+### Respuesta de envío asíncrono
 
 ```json
 {
@@ -254,7 +254,7 @@ Valores de `sStatus`: `QUEUED`, `RUNNING`, `SUCCEEDED`, `FAILED`, `CANCEL_REQUES
 
 | Campo | Descripción |
 |---|---|
-| `dResult` | Detalles específicos de la acción, por ejemplo, para operaciones con archivos: `sFileOpsType` (`FREE_UP`/`REMOVE`), `iRequestedCount`, `iProcessedCount`, `iSuccessCount`, `iFailedCount`, `iCode`, `sMessage` |
+| `dResult` | Detalles específicos de la acción, por ejemplo, para operaciones de archivos: `sFileOpsType` (`FREE_UP`/`REMOVE`), `iRequestedCount`, `iProcessedCount`, `iSuccessCount`, `iFailedCount`, `iCode`, `sMessage` |
 | `iQueuePosition` | `0` = en ejecución, `1..N` = en cola, `null` = finalizada |
 
 Si ninguna tarea coincide, se omite `lTasks` y la respuesta puede ser simplemente `{ "code": 0 }`. De forma similar, `ASYNC_CANCEL` devuelve `lCancelledTasks`.
@@ -265,7 +265,7 @@ El mecanismo de retransmisión expone a través de Nginx un directorio temporal 
 
 1. Solicita `RELAY` mediante el control de almacenamiento; el UUID se devuelve en `dRelayStatus.sRelayDirectory` (también visible en `RelayStatus` del estado de almacenamiento).
 2. Accede a los archivos en `/storage/relay/<relay_uuid>`.
-3. La retransmisión caduca tras un periodo de inactividad (300 segundos de forma predeterminada; el tiempo restante y total se indica en `dRelayStatus`). Solicitar `RELAY` de nuevo reinicia el tiempo de espera; `UNRELAY` la cierra explícitamente.
+3. La retransmisión caduca tras un periodo de inactividad (300 segundos de forma predeterminada; el tiempo restante y total se indica en `dRelayStatus`). Solicitar `RELAY` de nuevo renueva el tiempo de espera; `UNRELAY` la cierra explícitamente.
 
 ### Listar archivos
 
@@ -299,7 +299,7 @@ Respuesta (JSON del índice automático de Nginx):
 GET /storage/relay/<relay_uuid>/<file_path>
 ```
 
-La respuesta es el flujo binario del archivo con `Content-Type: video/mp4` (o `image/jpeg` para imágenes). El estado es `200`, o `206` para solicitudes de rango. Puedes enviar `Range: bytes=0-1023` para obtener solo el comienzo de un vídeo (útil para miniaturas); consulta la documentación de `ngx_http_mp4_module` para obtener más detalles.
+La respuesta es el flujo binario del archivo con `Content-Type: video/mp4` (o `image/jpeg` para imágenes). El estado es `200`, o `206` para solicitudes de rango. Puedes enviar `Range: bytes=0-1023` para obtener solo el comienzo de un vídeo (útil para miniaturas); consulta la documentación de `ngx_http_mp4_module` para obtener más información.
 
 :::tip Miniaturas de vídeo
 Las miniaturas generadas previamente siguen la correspondencia `/path/to/video.mp4` → `/path/to/.thumb/video.mp4.thumb.jpg`. Solicitar primero la miniatura reduce considerablemente el tiempo de carga. Es posible que no exista una miniatura, por lo que siempre debes implementar una alternativa que utilice el propio vídeo.
@@ -334,7 +334,7 @@ DELETE /api/v1/file?path=/mnt/sdcard/test.mp4
 Cookie: token=<JWT_TOKEN>
 ```
 
-Devuelve HTTP `204` o `200` si la operación se realiza correctamente. `path` tiene la misma restricción de `/mnt`.
+Devuelve HTTP `204` o `200` si se realiza correctamente. `path` tiene la misma restricción de `/mnt`.
 
 :::caution
 Para los archivos dentro del directorio de datos de grabación de una ranura de almacenamiento habilitada, utiliza preferentemente `REMOVE_FILES_OR_DIRECTORIES` mediante la API de control de almacenamiento para mantener la coherencia del índice de almacenamiento.
@@ -342,7 +342,7 @@ Para los archivos dentro del directorio de datos de grabación de una ranura de 
 
 ## Captura HTTP
 
-Los puntos de acceso de captura manual pasan por CGI y están implementados en el IPC. Permiten capturar fotos y vídeos independientemente del sistema de grabación basado en reglas. Todas las operaciones de captura son **asíncronas**: una respuesta satisfactoria solo significa que se creó el evento de captura (o que se aceptó la solicitud de detención); consulta el progreso mediante el punto de acceso de estado.
+Los puntos de acceso de captura manual pasan por CGI y están implementados en la IPC. Permiten capturar fotos y vídeos independientemente del sistema de grabación basado en reglas. Todas las operaciones de captura son **asíncronas**: una respuesta satisfactoria solo significa que se creó el evento de captura (o que se aceptó la solicitud de detención); sigue el progreso mediante el punto de acceso de estado.
 
 ### Consultar el estado de captura
 
@@ -371,10 +371,10 @@ Respuesta:
 | Campo | Descripción |
 |---|---|
 | `dLastCapture` | Captura activa si hay una en curso; de lo contrario, la última captura completada; `null` si no hay ninguna |
-| `dLastCapture.sID` | ID único del evento de captura |
+| `dLastCapture.sID` | Identificador único del evento de captura |
 | `dLastCapture.sOutputDirectory` | Ruta del directorio de salida |
 | `dLastCapture.sFormat` | Formato de captura: `MP4`, `JPG` o `RAW` |
-| `dLastCapture.iVideoLengthSeconds` | Presente solo para capturas de vídeo con una duración limitada |
+| `dLastCapture.iVideoLengthSeconds` | Solo está presente para capturas de vídeo con una duración limitada |
 | `dLastCapture.sStatus` | Estado del evento de escritura: `PENDING`, `WRITING`, `COMPLETED`, `FAILED`, `INTERRUPTED`, `CANCELED`, `UNKNOWN` |
 | `dLastCapture.iTimestamp` | Marca de tiempo Unix en milisegundos |
 | `dLastCapture.sFileName` | Nombre del archivo generado |
@@ -400,9 +400,9 @@ Cuerpo de la solicitud:
 
 | Campo | Descripción |
 |---|---|
-| `sOutput` | Obligatorio: ruta absoluta no vacía dentro de `/mnt`. Un directorio o una ruta completa de archivo |
+| `sOutput` | Ruta absoluta obligatoria y no vacía dentro de `/mnt`. Un directorio o una ruta completa de archivo |
 | `sFormat` | `MP4` (vídeo), `JPG` (imagen) o `RAW` (imagen) |
-| `iVideoLengthSeconds` | Duración opcional del vídeo en segundos; omítela para una grabación continua (detención manual) |
+| `iVideoLengthSeconds` | Duración opcional del vídeo en segundos; omítela para grabación continua (detención manual) |
 
 Respuesta:
 
@@ -422,8 +422,8 @@ Respuesta:
 
 Reglas de la ruta de salida:
 
-- Si `sOutput` es un directorio, el archivo recibe automáticamente el nombre `Capture YYYY-MM-DD HH.MM.SS XXXX.XXX`. Se crean los directorios que falten y se sobrescriben los archivos existentes.
-- Si `sOutput` termina con una extensión que coincide con el formato de captura (por ejemplo, `.mp4` para `MP4`), se trata como una ruta de archivo; los directorios principales se crean si es necesario y se sobrescribe cualquier archivo existente. De lo contrario, la ruta se trata como un directorio.
+- Si `sOutput` es un directorio, el archivo se nombra automáticamente como `Capture YYYY-MM-DD HH.MM.SS XXXX.XXX`. Se crean los directorios que falten y se sobrescriben los archivos existentes.
+- Si `sOutput` termina con una extensión que coincide con el formato de captura (por ejemplo, `.mp4` para `MP4`), se trata como una ruta de archivo; se crean los directorios superiores si es necesario y se sobrescribe cualquier archivo existente. De lo contrario, la ruta se trata como un directorio.
 - Se desaconseja encarecidamente almacenar capturas dentro del directorio de datos de grabación basada en reglas.
 - Si se establece `iVideoLengthSeconds`, la grabación se detiene automáticamente al alcanzar esa duración (la espera del siguiente fotograma I cuenta para la duración). Las duraciones muy cortas pueden producir vídeos en blanco.
 
@@ -433,7 +433,7 @@ Reglas de la ruta de salida:
 POST /record/capture/stop
 ```
 
-- Solo es válido para capturas de vídeo (`MP4`); también permite finalizar antes de tiempo una captura de duración limitada.
+- Solo es válido para capturas de vídeo (`MP4`); también finaliza anticipadamente una captura de duración limitada.
 - Solo se realiza correctamente cuando hay una captura activa y no hay ninguna solicitud de detención pendiente.
 - Asíncrono: consulta periódicamente `/record/capture/status` hasta que la captura indique un estado final.
 
@@ -445,17 +445,17 @@ El directorio de retransmisión es temporal y caduca tras un periodo de inactivi
 
 ### El inicio de la captura se realizó correctamente, pero no aparece ningún archivo. ¿Qué debo comprobar?
 
-La captura es asíncrona. Consulta periódicamente `GET /record/capture/status` y revisa `dLastCapture.sStatus` (`PENDING` → `WRITING` → `COMPLETED`). Verifica que `sOutput` sea una ruta absoluta dentro de `/mnt` y que la ranura de almacenamiento esté en estado `READY` y tenga cuota disponible. Los valores muy bajos de `iVideoLengthSeconds` pueden producir vídeos en blanco.
+La captura es asíncrona. Consulta periódicamente `GET /record/capture/status` y revisa `dLastCapture.sStatus` (`PENDING` → `WRITING` → `COMPLETED`). Verifica que `sOutput` sea una ruta absoluta dentro de `/mnt` y que la ranura de almacenamiento esté en estado `READY` y tenga espacio disponible. Los valores muy bajos de `iVideoLengthSeconds` pueden producir vídeos en blanco.
 
 ### ¿Por qué /api/v1/file devuelve un cuerpo de error vacío?
 
-La API básica de archivos es gestionada por Nginx: los errores tienen un cuerpo vacío con detalles en la cabecera de respuesta `X-Error`. Comprueba el código de estado HTTP y esa cabecera. `path` debe ser una ruta absoluta que comience por `/mnt`.
+La API básica de archivos es atendida por Nginx: los errores tienen un cuerpo vacío con detalles en la cabecera de respuesta `X-Error`. Comprueba el código de estado HTTP y esa cabecera. `path` debe ser una ruta absoluta que comience por `/mnt`.
 
 ### Cómo exportar registros para soporte
 
 Si las operaciones de almacenamiento o captura siguen fallando, recopila los registros del dispositivo y envíalos al soporte técnico:
 
-1. Asegúrate de que SSH esté habilitado en el dispositivo (en la configuración de conexión de la interfaz web o mediante `POST /system/ssh` con `{"bRunning": true}`) y, a continuación, empaqueta los registros en el dispositivo:
+1. Asegúrate de que SSH esté habilitado en el dispositivo (configuración de conexión de la interfaz web o `POST /system/ssh` con `{"bRunning": true}`) y, a continuación, empaqueta los registros en el dispositivo:
 
 ```bash
 ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
@@ -473,11 +473,11 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-Envía el archivo comprimido de registros, una descripción del problema (qué hiciste / qué ocurrió / qué esperabas), el modelo de hardware y la versión del firmware a **techsupport@seeed.io**. Consulta [Recopilar registros para soporte](/es/recamera_pro_collect_logs/) para conocer otras formas de recopilar registros.
+Envía el archivo comprimido de registros, una descripción del problema (qué hiciste / qué ocurrió / qué esperabas), el modelo de hardware y la versión del firmware a **techsupport@seeed.io**. Consulta [Recopilar registros para soporte](/es/recamera_pro_qa/#recopilar-registros-para-soporte) para conocer otras formas de recopilar registros.
 
 ## Soporte técnico y debate sobre productos
 
-¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diversas formas de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos múltiples canales de comunicación para satisfacer diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diversos tipos de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos múltiples canales de comunicación para satisfacer diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

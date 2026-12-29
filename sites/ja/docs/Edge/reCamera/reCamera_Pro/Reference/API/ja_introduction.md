@@ -10,7 +10,7 @@ slug: /recamera_pro_api_introduction
 sku: 10003420
 sidebar_position: 1
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -29,7 +29,7 @@ reCamera RV1126B は、デバイス情報の取得、システムパラメータ
 | プロトコル | HTTP または HTTPS |
 | ベースパス | `/cgi-bin/entry.cgi` |
 | コンテンツタイプ | `application/json` |
-| 認証 | Cookie を介した JWT トークン |
+| 認証 | Cookie による JWT トークン |
 
 ## URL の構造
 
@@ -57,18 +57,18 @@ http://<DEVICE_IP>/storage/relay/<relay_uuid>
 
 | ドキュメント | 内容 |
 |---|---|
-| クイックスタート | ログインして初めての API 呼び出しを行うまでの手順 |
+| クイックスタート | ログインから最初の API 呼び出しまでの手順 |
 | 認証 | ログインの流れ、トークンの使用方法、パスワードの変更 |
 | 共通規約 | レスポンス形式、フィールドの命名、エラーコード |
 | API リファレンス | 機能別に整理されたエンドポイントの詳細な説明 |
 | エラーコード | エラーコードのリファレンス |
-| よくある質問 | よくある質問とその回答 |
+| よくある質問 | よくある質問と回答 |
 
 ## 質問と回答
 
 ### CGI ベースパスが必要なエンドポイントはどれですか？
 
-ほとんどのエンドポイントは `http://<DEVICE_IP>/cgi-bin/entry.cgi/<api_category>/<resource>` を使用します。シリアルポート（`/api/v1/device/serial-port`）、基本ファイル（`/api/v1/file`）、ストレージリレー（`/storage/relay/...`）のエンドポイントは、CGI プレフィックスのない直接パスです。認証不要と明記されていない限り、これらすべてにトークン Cookie が必要です。
+ほとんどのエンドポイントは `http://<DEVICE_IP>/cgi-bin/entry.cgi/<api_category>/<resource>` を使用します。シリアルポート（`/api/v1/device/serial-port`）、基本ファイル（`/api/v1/file`）、ストレージリレー（`/storage/relay/...`）のエンドポイントは、CGI プレフィックスのない直接パスです。認証不要と明記されていない限り、いずれもトークンの Cookie が必要です。
 
 ### API を呼び出したことがない場合は、どこから始めればよいですか？
 
@@ -96,11 +96,11 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-ログのアーカイブ、問題の説明（実行した操作／発生した事象／期待した結果）、ハードウェアのモデルとファームウェアのバージョンを **techsupport@seeed.io** に送信してください。ログを収集するその他の方法については、[サポート用のログ収集](/ja/recamera_pro_collect_logs/)を参照してください。
+ログのアーカイブ、問題の説明（実行した操作／発生した事象／期待した結果）、ハードウェアのモデルとファームウェアのバージョンを **techsupport@seeed.io** に送信してください。ログを収集するその他の方法については、[サポート用のログ収集](/ja/recamera_pro_qa/#サポート用のログ収集)を参照してください。
 
 ## テクニカルサポートと製品に関するディスカッション
 
-弊社製品をお選びいただき、ありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数の連絡手段をご用意しています。
+弊社製品をお選びいただき、ありがとうございます。製品をできるだけ快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数の連絡窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

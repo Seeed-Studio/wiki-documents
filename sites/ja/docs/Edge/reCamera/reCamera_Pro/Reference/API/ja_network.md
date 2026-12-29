@@ -10,7 +10,7 @@ slug: /recamera_pro_api_network
 sku: 10003420
 sidebar_position: 6
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -24,20 +24,20 @@ url: https://wiki.seeedstudio.com/ja/recamera_pro_api_network/
 | メソッド | パス | 用途 |
 |---|---|---|
 | GET | `/network/lan` | 有線ネットワーク設定を取得 |
-| PUT | `/network/lan` | 有線ネットワーク設定を変更 |
+| PUT | `/network/lan` | 有線ネットワーク設定を設定 |
 | GET | `/network/wlan` | 無線 IPv4 設定を取得 |
-| PUT | `/network/wlan` | 無線 IPv4 設定を変更 |
+| PUT | `/network/wlan` | 無線 IPv4 設定を設定 |
 | GET | `/network/wifi` | 現在の Wi-Fi 接続情報を取得 |
 | GET | `/network/wifi-status` | Wi-Fi の電源状態を照会 |
 | POST | `/network/wifi-status?power=on/off` | Wi-Fi の電源を切り替え |
 | GET | `/network/wifi-list` | 近くの Wi-Fi ネットワークをスキャン |
 | POST | `/network/wifi` | Wi-Fi に接続 |
 | DELETE | `/network/wifi` | Wi-Fi を切断または登録解除 |
-| POST | `/network/wifi-internet` | Wi-Fi 経由でインターネットに到達できるか確認 |
+| POST | `/network/wifi-internet` | Wi-Fi 経由のインターネット接続を確認 |
 | GET | `/web/setting` | HTTP API 設定を照会 |
-| POST | `/web/setting` | HTTP API 設定を変更 |
+| POST | `/web/setting` | HTTP API 設定を設定 |
 | GET | `/ftp/setting` | FTP サービス設定を照会 |
-| POST | `/ftp/setting` | FTP サービス設定を変更 |
+| POST | `/ftp/setting` | FTP サービス設定を設定 |
 
 ## LAN と WLAN の設定
 
@@ -90,7 +90,7 @@ PUT /network/lan
 PUT /network/wlan
 ```
 
-これらのエンドポイントでは POST も使用できます。
+これらのエンドポイントでは POST も受け付けます。
 
 リクエスト本文：
 
@@ -124,7 +124,7 @@ PUT /network/wlan
 | フィールド | 説明 |
 |---|---|
 | `sExpectedIp` | DHCP への切り替え時に想定される IP アドレス。手動（静的）設定では含まれません |
-| `sDnsPending` | `true` は DNS がまだ割り当てられていないことを示します。しばらく待ってから再度照会してください |
+| `sDnsPending` | `true` は DNS がまだ割り当てられていないことを示します。待ってから再度照会してください |
 
 ## 現在の Wi-Fi 情報
 
@@ -258,11 +258,11 @@ DELETE /network/wifi?Ignore=<ssid>
 |---:|---|
 | `0` | 成功 |
 | `-1` | タイムアウト |
-| `-2` | パスワードが間違っている |
+| `-2` | パスワードが間違っています |
 
 ## Wi-Fi のインターネット接続
 
-現在の Wi-Fi 接続を通じてデバイスがインターネットに到達できるか確認します：
+現在の Wi-Fi 接続を通じてデバイスがインターネットに接続できるか確認します：
 
 ```text
 POST /network/wifi-internet
@@ -281,8 +281,8 @@ POST /network/wifi-internet
 
 | フィールド | 説明 |
 |---|---|
-| `iAgeSec` | 接続確認結果の取得からの経過時間（秒） |
-| `sDetail` | 確認の詳細。例：確認に使用した DNS サーバー |
+| `iAgeSec` | 接続確認結果の経過時間（秒） |
+| `sDetail` | 接続確認の詳細。例：確認に使用した DNS サーバー |
 | `sState` | 接続状態。例：`reachable` |
 
 ## HTTP API 設定
@@ -380,17 +380,17 @@ GET /network/muticast
 
 | コード | 説明 |
 |---:|---|
-| `10001` | FTP パスワードが脆弱すぎる |
-| `10004` | FTP ポートが範囲外 |
-| `10005` | FTP ポートがすでに使用されている |
+| `10001` | FTP パスワードが脆弱すぎます |
+| `10004` | FTP ポートが範囲外です |
+| `10005` | FTP ポートは既に使用されています |
 
-## よくある質問
+## 質問と回答
 
 ### ネットワーク設定を変更した後、デバイスに接続できなくなった場合はどうすればよいですか？
 
-IP アドレスが変更された可能性があります。DHCP に切り替える場合は、レスポンスの `sExpectedIp` を確認し、`sDnsPending` が解除されるまで待ってから、新しいアドレスで `GET /network/lan` または `GET /network/wifi` を照会してください。デバイスを見失った場合は、直接ネットワーク接続するか、デフォルトの AP アドレス `192.168.42.1` を使用して復旧してください。
+IP アドレスが変更された可能性があります。DHCP に切り替える場合は、レスポンスの `sExpectedIp` を確認し、`sDnsPending` が解除されるまで待ってから、新しいアドレスで `GET /network/lan` または `GET /network/wifi` を照会してください。デバイスを見つけられない場合は、直接ネットワーク接続するか、デフォルトの AP アドレス `192.168.42.1` を使用して復旧してください。
 
-### Wi-Fi には接続できるもののインターネットにアクセスできない場合、どのように確認すればよいですか？
+### Wi-Fi に接続できてもインターネットにアクセスできない場合は、どう確認すればよいですか？
 
 `POST /network/wifi-internet` を呼び出し、`sState` を確認してください。`reachable` でない場合は、上流のルーター、DNS 設定（`dLink.sDNS1` / `sDNS2`）、信号強度（`/network/wifi-list` の `iRssi`）を確認してください。
 
@@ -416,11 +416,11 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-ログのアーカイブ、問題の説明（実行した操作／発生した事象／期待した結果）、ハードウェアのモデルとファームウェアのバージョンを **techsupport@seeed.io** に送信してください。ログを収集するその他の方法については、[サポート用ログの収集](/ja/recamera_pro_collect_logs/)を参照してください。
+ログのアーカイブ、問題の説明（実行した操作 / 発生した事象 / 期待した結果）、ハードウェアのモデルとファームウェアのバージョンを **techsupport@seeed.io** に送信してください。ログを収集するその他の方法については、[サポート用のログ収集](/ja/recamera_pro_qa/#サポート用のログを収集)を参照してください。
 
 ## テクニカルサポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
+弊社製品をお選びいただきありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数の連絡手段をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

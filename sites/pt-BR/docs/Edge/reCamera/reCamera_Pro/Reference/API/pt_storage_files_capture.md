@@ -12,7 +12,7 @@ slug: /recamera_pro_api_storage-files-capture
 sku: 10003420
 sidebar_position: 7
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Rick
 createdAt: '2026-12-25'
 updatedAt: '2026-12-25'
@@ -23,11 +23,11 @@ url: https://wiki.seeedstudio.com/pt-br/recamera_pro_api_storage-files-capture/
 
 Esta página aborda três grupos relacionados de endpoints:
 
-- **APIs de armazenamento** — selecione e configure o slot de armazenamento (cartão SD / partição interna), consulte os estados dos slots e execute operações de armazenamento, como formatação, liberação de espaço, ejeção, remoção de arquivos e retransmissão.
-- **APIs de arquivos** — liste e baixe arquivos de gravação pelo diretório temporário de retransmissão ou obtenha/exclua arquivos individuais pela API básica de arquivos.
-- **Captura HTTP** — capture manualmente clipes de vídeo ou fotos, independentemente do sistema de gravação baseado em regras.
+- **APIs de armazenamento** — selecionam e configuram o slot de armazenamento (cartão SD / partição interna), consultam os estados dos slots e executam operações de armazenamento, como formatação, liberação de espaço, ejeção, remoção de arquivos e retransmissão.
+- **APIs de arquivos** — listam e baixam arquivos de gravação pelo diretório temporário de retransmissão ou obtêm/excluem arquivos individuais pela API básica de arquivos.
+- **Captura HTTP** — captura manualmente clipes de vídeo ou fotos, independentemente do sistema de gravação baseado em regras.
 
-Salvo indicação em contrário, os endpoints usam o caminho base CGI `http://<DEVICE_IP>/cgi-bin/entry.cgi` e exigem o cookie de token (consulte [Autenticação](/pt-br/recamera_pro_api_authentication/)).
+Salvo indicação em contrário, os endpoints usam o caminho base CGI `http://<DEVICE_IP>/cgi-bin/entry.cgi` e exigem o cookie Token (consulte [Autenticação](/pt-br/recamera_pro_api_authentication/)).
 
 ## Visão geral dos endpoints
 
@@ -71,7 +71,7 @@ POST /record/storage/config
 Content-Type: application/json
 ```
 
-Corpo da solicitação (mesma estrutura da resposta GET). Defina `dSelectSlotToEnable` como `null` para desabilitar o slot atualmente habilitado.
+Corpo da requisição (mesma estrutura da resposta GET). Defina `dSelectSlotToEnable` como `null` para desabilitar o slot atualmente habilitado.
 
 | Campo | Descrição |
 |---|---|
@@ -81,8 +81,8 @@ Corpo da solicitação (mesma estrutura da resposta GET). Defina `dSelectSlotToE
 :::note
 - `sByDevPath` e `sByUUID` não podem estar ambos vazios. Para partições internas (`bInternal=true` no status de armazenamento), prefira filtrar pelo caminho do dispositivo, pois o UUID pode mudar após uma atualização da partição do sistema. Para armazenamento removível, prefira filtrar pelo UUID.
 - Você pode configurar um slot que não esteja presente no momento; quando um dispositivo correspondente for inserido, o backend o inicializará automaticamente.
-- Esta é uma operação de **configuração assíncrona**: o sucesso significa apenas que a configuração foi validada e salva. A habilitação efetiva do slot é determinada por `bEnabled` no status de armazenamento. Consulte `/record/storage/status` periodicamente para acompanhar a mudança (geralmente em até 30 segundos). Uma mudança malsucedida não é revertida automaticamente.
-- Habilitar um slot não formata o dispositivo. Se o slot não estiver formatado ou usar um sistema de arquivos não compatível, execute primeiro a operação de formatação (com confirmação do usuário).
+- Esta é uma operação de **configuração assíncrona**: o sucesso significa apenas que a configuração foi validada e salva. Se o slot está realmente habilitado é determinado por `bEnabled` no status de armazenamento. Consulte `/record/storage/status` periodicamente para acompanhar a mudança (geralmente em até 30 segundos). Uma mudança malsucedida não é revertida automaticamente.
+- Habilitar um slot não formata o dispositivo. Se o slot não estiver formatado ou usar um sistema de arquivos incompatível, chame primeiro a operação de formatação (com confirmação do usuário).
 :::
 
 ## Status de armazenamento
@@ -139,20 +139,20 @@ Resposta (resumida; uma entrada por slot em `lSlots`):
 | `bWriting` | Tarefas de gravação ativas (gravação de vídeo, gravação de imagens) |
 | `bRotating` | Recuperação de espaço (rotação) em andamento |
 | `eState` / `sState` | Enumeração / string do estado do slot, consulte a tabela abaixo |
-| `iStatsSizeBytes` / `iStatsFreeBytes` | Total de bytes / bytes livres da partição (impreciso enquanto `eState < MOUNTED`) |
+| `iStatsSizeBytes` / `iStatsFreeBytes` | Total de bytes / bytes livres da partição (imprecisos enquanto `eState < MOUNTED`) |
 | `iQuotaMinimumRecommendBytes` | Cota mínima recomendada; valores menores podem prejudicar a funcionalidade |
 | `iQuotaPreservedBytes` | Espaço reservado para o sistema; a cota além de `size - preserved` pode não ser totalmente utilizável |
 | `iQuotaUsedBytes` | Bytes usados dentro da cota (`null` enquanto `eState < CONFIGURED`) |
 | `iQuotaLimitBytes` | Limite de cota configurado em bytes; `0` = ilimitado |
 | `bQuotaRotate` | Indica se a sobrescrita circular (exclusão dos arquivos mais antigos quando cheio) está habilitada |
-| `sDataDirPath` | Diretório de dados de gravação relativo ao caminho de montagem (por exemplo, `/mnt/sda1/DCIM/100RECAM`); avise aos usuários que esse diretório pode ser sobrescrito ou excluído ao habilitar um slot |
+| `sDataDirPath` | Diretório de dados de gravação relativo ao caminho de montagem (por exemplo, `/mnt/sda1/DCIM/100RECAM`); avise aos usuários que este diretório pode ser sobrescrito ou excluído ao habilitar um slot |
 
 Estados do slot (`eState` / `sState`):
 
 | Valor | Estado | Significado |
 |---:|---|---|
 | `-1` | `ERROR` | Erro |
-| `1` | `NOT_FORMATTED_OR_FORMAT_UNSUPPORTED` | Não formatado ou sistema de arquivos não compatível |
+| `1` | `NOT_FORMATTED_OR_FORMAT_UNSUPPORTED` | Não formatado ou sistema de arquivos incompatível |
 | `2` | `FORMATTING` | Formatação em andamento |
 | `3` | `NOT_MOUNTED` | Formatado, mas não montado |
 | `4` | `FILESYSTEM_CHECKING` | Verificação do sistema de arquivos em andamento |
@@ -167,7 +167,7 @@ Estados do slot (`eState` / `sState`):
 - Apenas um slot pode ser habilitado por vez; habilitar um novo slot desabilita automaticamente o anterior.
 - As configurações de limite de cota e rotação são armazenadas por slot e só entram em vigor em `CONFIGURED` ou em estados posteriores.
 - Evite modificar arquivos diretamente no diretório de dados de gravação de um slot habilitado (especialmente em massa); use a API de controle de armazenamento para exclusões.
-- No firmware atual, cartões SD exFAT são informados como não formatados/não compatíveis devido a uma limitação do kernel; a formatação os converte para FAT32 (vFAT).
+- No firmware atual, cartões SD exFAT são informados como não formatados/incompatíveis devido a uma limitação do kernel; a formatação os converte para FAT32 (vFAT).
 :::
 
 ## Controle de armazenamento
@@ -177,7 +177,7 @@ POST /record/storage/control
 Content-Type: application/json
 ```
 
-Corpo da solicitação:
+Corpo da requisição:
 
 ```json
 {
@@ -265,7 +265,7 @@ O mecanismo de retransmissão expõe um diretório temporário (link simbólico)
 
 1. Solicite `RELAY` pelo controle de armazenamento; o UUID é retornado em `dRelayStatus.sRelayDirectory` (também visível em `RelayStatus` no status do armazenamento).
 2. Acesse os arquivos em `/storage/relay/<relay_uuid>`.
-3. A retransmissão expira após um período de inatividade (300 segundos por padrão; o tempo restante/total é informado em `dRelayStatus`). Solicitar `RELAY` novamente reinicia o prazo; `UNRELAY` encerra a retransmissão explicitamente.
+3. A retransmissão expira após um período de inatividade (300 segundos por padrão; o tempo restante/total é informado em `dRelayStatus`). Solicitar `RELAY` novamente renova o prazo; `UNRELAY` encerra a retransmissão explicitamente.
 
 ### Listar arquivos
 
@@ -274,7 +274,7 @@ GET /storage/relay/<relay_uuid>
 GET /storage/relay/<relay_uuid>/<subdirectory>
 ```
 
-Resposta (JSON de indexação automática do Nginx):
+Resposta (JSON do índice automático do Nginx):
 
 ```json
 [
@@ -291,7 +291,7 @@ Resposta (JSON de indexação automática do Nginx):
 ]
 ```
 
-`type` é um dos seguintes valores: `directory`, `file`, `other` (consulte a documentação do módulo de indexação automática do Nginx).
+`type` é um dos seguintes valores: `directory`, `file`, `other` (consulte a documentação do módulo de índice automático do Nginx).
 
 ### Baixar um arquivo
 
@@ -299,10 +299,10 @@ Resposta (JSON de indexação automática do Nginx):
 GET /storage/relay/<relay_uuid>/<file_path>
 ```
 
-A resposta é o fluxo binário do arquivo com `Content-Type: video/mp4` (ou `image/jpeg` para imagens). O status é `200`, ou `206` para solicitações de intervalo. Você pode enviar `Range: bytes=0-1023` para obter apenas o início de um vídeo (útil para miniaturas); consulte a documentação de `ngx_http_mp4_module` para obter detalhes.
+A resposta é o fluxo binário do arquivo com `Content-Type: video/mp4` (ou `image/jpeg` para imagens). O status é `200` ou `206` para solicitações de intervalo. Você pode enviar `Range: bytes=0-1023` para obter apenas o início de um vídeo (útil para miniaturas); consulte a documentação de `ngx_http_mp4_module` para obter detalhes.
 
 :::tip Miniaturas de vídeo
-As miniaturas geradas previamente seguem o mapeamento `/path/to/video.mp4` → `/path/to/.thumb/video.mp4.thumb.jpg`. Solicitar a miniatura primeiro reduz significativamente o tempo de carregamento. Uma miniatura pode não existir, portanto, sempre implemente uma alternativa que use o próprio vídeo.
+As miniaturas pré-geradas seguem o mapeamento `/path/to/video.mp4` → `/path/to/.thumb/video.mp4.thumb.jpg`. Solicitar a miniatura primeiro reduz bastante o tempo de carregamento. Uma miniatura pode não existir, portanto, implemente sempre uma alternativa que use o próprio vídeo.
 :::
 
 ## API básica de arquivos
@@ -376,7 +376,7 @@ Resposta:
 | `dLastCapture.sFormat` | Formato de captura: `MP4`, `JPG` ou `RAW` |
 | `dLastCapture.iVideoLengthSeconds` | Presente apenas para capturas de vídeo com duração finita |
 | `dLastCapture.sStatus` | Status do evento de gravação: `PENDING`, `WRITING`, `COMPLETED`, `FAILED`, `INTERRUPTED`, `CANCELED`, `UNKNOWN` |
-| `dLastCapture.iTimestamp` | Timestamp Unix em milissegundos |
+| `dLastCapture.iTimestamp` | Carimbo de data e hora Unix em milissegundos |
 | `dLastCapture.sFileName` | Nome do arquivo gerado |
 | `bReadyToStartNew` | Indica se uma nova captura pode ser iniciada (`false` enquanto uma captura estiver ativa) |
 | `bStopRequested` | Indica se há uma solicitação de parada pendente |
@@ -422,7 +422,7 @@ Resposta:
 
 Regras para o caminho de saída:
 
-- Se `sOutput` for um diretório, o arquivo será nomeado automaticamente como `Capture YYYY-MM-DD HH.MM.SS XXXX.XXX`. Os diretórios ausentes são criados; os arquivos existentes são sobrescritos.
+- Se `sOutput` for um diretório, o arquivo será nomeado automaticamente como `Capture YYYY-MM-DD HH.MM.SS XXXX.XXX`. Diretórios inexistentes são criados; arquivos existentes são sobrescritos.
 - Se `sOutput` terminar com uma extensão correspondente ao formato de captura (por exemplo, `.mp4` para `MP4`), ele será tratado como um caminho de arquivo; os diretórios superiores serão criados se necessário, e um arquivo existente será sobrescrito. Caso contrário, o caminho será tratado como um diretório.
 - É altamente desaconselhável armazenar capturas dentro do diretório de dados de gravação baseada em regras.
 - Com `iVideoLengthSeconds` definido, a gravação para automaticamente ao atingir essa duração (a espera pelo próximo quadro I conta para a duração). Durações muito curtas podem produzir vídeos em branco.
@@ -443,9 +443,9 @@ POST /record/capture/stop
 
 O diretório de retransmissão é temporário e expira após um período de inatividade (300 segundos por padrão). Solicite `RELAY` novamente por `/record/storage/control` para renovar o prazo e verifique `iRelayTimeoutRemain` em `dRelayStatus`. Verifique também se o estado do slot é `CONFIGURED` ou superior.
 
-### A captura foi iniciada com sucesso, mas nenhum arquivo aparece. O que devo verificar?
+### O início da captura foi bem-sucedido, mas nenhum arquivo aparece. O que devo verificar?
 
-A captura é assíncrona. Consulte `GET /record/capture/status` periodicamente e verifique `dLastCapture.sStatus` (`PENDING` → `WRITING` → `COMPLETED`). Verifique se `sOutput` é um caminho absoluto dentro de `/mnt` e se o slot de armazenamento está em `READY` com cota disponível. Valores muito baixos de `iVideoLengthSeconds` podem produzir vídeos em branco.
+A captura é assíncrona. Consulte `GET /record/capture/status` periodicamente e examine `dLastCapture.sStatus` (`PENDING` → `WRITING` → `COMPLETED`). Verifique se `sOutput` é um caminho absoluto dentro de `/mnt` e se o slot de armazenamento está em `READY` com cota disponível. Valores muito baixos de `iVideoLengthSeconds` podem produzir vídeos em branco.
 
 ### Por que /api/v1/file retorna um corpo de erro vazio?
 
@@ -461,19 +461,19 @@ Se as operações de armazenamento ou captura continuarem falhando, colete os lo
 ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
 ```
 
-2. Transfira o arquivo compactado para o seu computador:
+2. Transfira o arquivo compactado para o computador:
 
 ```bash
 scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 ```
 
-3. Anote a versão do firmware e o modelo do dispositivo:
+3. Registre a versão do firmware e o modelo do dispositivo:
 
 ```bash
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-Envie o arquivo compactado de logs, uma descrição do problema (o que você fez / o que aconteceu / o que você esperava), o modelo do hardware e a versão do firmware para **techsupport@seeed.io**. Consulte [Coletar logs para o suporte](/pt-br/recamera_pro_collect_logs/) para conhecer outras maneiras de coletar logs.
+Envie o arquivo compactado de logs, uma descrição do problema (o que você fez / o que aconteceu / o que esperava), o modelo do hardware e a versão do firmware para **techsupport@seeed.io**. Consulte [Coletar logs para o suporte](/pt-br/recamera_pro_qa/#coletar-logs-para-o-suporte) para conhecer outras maneiras de coletar logs.
 
 ## Suporte técnico e discussão sobre produtos
 

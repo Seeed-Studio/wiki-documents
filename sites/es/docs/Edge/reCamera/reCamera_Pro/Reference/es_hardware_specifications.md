@@ -8,9 +8,10 @@ keywords:
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_hardware_specifications
 sku: 10003420
-sidebar_position: 2
+sidebar_position: 1
+sidebar_label: 'Especificaciones de hardware y distribución de pines'
 last_update:
-  date: 12/18/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-06-01'
 updatedAt: '2026-12-18'
@@ -56,9 +57,9 @@ La reCamera Pro está diseñada para funcionar a temperaturas de **-20 °C a 50 
 
 ### P2: ¿Cómo exporto los registros cuando algo falla?
 
-El método recomendado es la interfaz web: abre **Terminal → System Log** y descarga los archivos de registro justo después de que ocurra el problema; consulta [Recopilar registros para soporte](/es/recamera_pro_collect_logs/) para conocer el procedimiento completo.
+El método recomendado es usar la interfaz web: abre **Terminal → System Log** y descarga los archivos de registro justo después de que ocurra el problema. Consulta [Recopilar registros para soporte](/es/recamera_pro_qa/#recopilar-registros-para-soporte) para conocer el procedimiento completo.
 
-Si prefieres SSH, sustituye `<device-ip>` por la dirección IP de tu dispositivo:
+Si prefieres usar SSH, sustituye `<device-ip>` por la dirección IP de tu dispositivo:
 
 ```bash
 # Pack device logs (falls back to /var/log + dmesg if /userdata/log is absent)
@@ -69,11 +70,11 @@ scp root@<device-ip>:/tmp/recamera-pro-logs.tar.gz .
 scp root@<device-ip>:/tmp/recamera-pro-dmesg.log .
 ```
 
-Envía los archivos de registro, una breve descripción del problema (qué hiciste / qué ocurrió / qué esperabas), el modelo de hardware y la versión de firmware a **techsupport@seeed.io**.
+Envía por correo electrónico los archivos de registro, una breve descripción del problema (qué hiciste / qué ocurrió / qué esperabas), el modelo de hardware y la versión del firmware a **techsupport@seeed.io**.
 
 ## Soporte técnico y debate sobre productos
 
-¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para satisfacer diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diversas formas de asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos múltiples canales de comunicación para satisfacer diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

@@ -1,0 +1,5 @@
+position: 1
+label: 'Captura y transmisión de vídeo'
+collapsible: true
+collapsed: true
+className: recamera_pro_capture_stream

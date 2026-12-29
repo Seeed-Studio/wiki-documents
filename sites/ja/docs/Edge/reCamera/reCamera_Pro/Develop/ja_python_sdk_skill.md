@@ -1,11 +1,11 @@
 ---
-description: reCamera Pro Python SDK Skill を AI コーディングエージェントと一緒にインストールして使用し、recamera_ext や Kit アプリの構築、RKNN モデル変換、パッケージング、App Center へのデプロイを行います。
-title: Skill を使う
+description: reCamera Pro Python SDK Skill を AI コーディングエージェントとともにインストールして使用し、recamera_ext および Kit アプリの構築、RKNN モデルの変換、パッケージ化、App Center へのデプロイを行います。
+title: Skill を使用する
 keywords:
   - reCamera
   - reCamera Pro
   - Python SDK
-  - AI coding agent
+  - AI コーディングエージェント
   - Agent Skills
   - recamera_ext
   - Kit
@@ -16,9 +16,10 @@ slug: /recamera_pro_python_sdk_skill
 aliases:
   - /recamera_pro_development_cpp_skill
 sku: 10003420
-sidebar_position: 4.5
+sidebar_position: 3
+sidebar_label: 'AI コーディングエージェントを使った開発'
 last_update:
-  date: '2026-12-22'
+  date: '2026-12-28'
   author: Go
 url: https://wiki.seeedstudio.com/ja/recamera_pro_python_sdk_skill/
 createdAt: '2026-11-23'

@@ -1,5 +1,5 @@
 ---
-description: Flashear la imagen de Debian 13 en reCamera Pro
+description: Flashea la imagen de Debian 13 en reCamera Pro
 title: Imagen experimental de Debian 13
 keywords:
   - reCamera
@@ -9,13 +9,14 @@ keywords:
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_debian
 sku: 10003420
-sidebar_position: 12
+sidebar_position: 8
+sidebar_label: 'Experimental: Debian 13'
 last_update:
-  date: 09/21/2026
+  date: 12/28/2026
   author: yylin
 url: https://wiki.seeedstudio.com/es/recamera_pro_debian/
 createdAt: '2026-09-04'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 ## Introducción

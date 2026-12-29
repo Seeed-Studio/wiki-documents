@@ -1,67 +1,67 @@
 ---
-description: Um índice detalhado dos campos da interface web integrada da reCamera Pro — todas as páginas, suas principais configurações e onde encontrar o guia completo.
-title: Referência da interface web
+description: Um índice detalhado dos campos da interface Web integrada da reCamera Pro — cada página, suas principais configurações e onde encontrar o guia completo.
+title: Referência da interface Web
 keywords:
   - reCamera
   - reCamera Pro
-  - interface web
+  - interface Web
   - visualização ao vivo
   - inferência de IA
   - configurações de gravação
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_webui_reference
 sku: 10003420
-sidebar_position: 3
+sidebar_position: 2
 last_update:
-  date: 09/21/2026
+  date: 12/28/2026
   author: yylin
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_webui_reference/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
-# Referência da Web UI
+# Referência da interface Web
 
-A reCamera Pro vem com uma Web UI integrada. Conecte o dispositivo à sua rede, abra o endereço IP em um navegador e faça login (credenciais padrão: `root` / `recamera` — altere-as antes da implantação, consulte [Rede, Hora e Acesso](/pt-br/recamera_pro_device_info/)).
+A reCamera Pro vem com uma interface Web integrada. Conecte o dispositivo à sua rede, abra seu endereço IP em um navegador e faça login (credenciais padrão: `root` / `recamera` — altere-as antes da implantação; consulte [Rede, horário e acesso](/pt-br/recamera_pro_device_info/)).
 
-Esta página é um índice em nível de campo: para cada módulo da Web UI, ela lista as principais configurações que você pode ajustar e aponta para o guia de tarefas que explica quando e como usá-las.
+Esta página é um índice detalhado dos campos: para cada módulo da interface Web, ela lista as principais configurações disponíveis e fornece links para o guia de tarefas que explica quando e como usá-las.
 
-## Mapa de módulos
+## Mapa dos módulos
 
-| Módulo da Web UI | O que faz | Guia completo |
+| Módulo da interface Web | Função | Guia completo |
 | --- | --- | --- |
-| Live Preview | Vídeo em tempo real, tirar foto, gravar vídeo, alternância entre fluxo principal/secundário | [Visualizar, Capturar e Gravar](/pt-br/recamera_pro_live_preview/) |
-| Basic / Display Settings | Resolução, codificação, FPS, GOP, taxa de bits; espelhar/girar, alternância dia-noite, ajuste de imagem | [Qualidade de Imagem e Baixa Luminosidade](/pt-br/recamera_pro_image_quality/) |
-| OSD Settings | Sobreposições de nome do canal, data/hora, número de série | [OSD e Máscaras de Privacidade](/pt-br/recamera_pro_osd_masks/) |
-| Image Masking | Mascaramento de privacidade de áreas sensíveis | [OSD e Máscaras de Privacidade](/pt-br/recamera_pro_osd_masks/) |
-| Streaming Settings | Streaming RTSP para plataformas de terceiros e NVRs | [Transmitir Vídeo via RTSP](/pt-br/recamera_pro_rtsp/) |
-| AI Inference | Gerenciamento de modelos, upload, configuração, controle de inferência, monitoramento, saída | [Configurar Detecção](/pt-br/recamera_pro_ai_inference/) |
-| Record Settings | Regras de disparo (IA / agendado / GPIO / serial / HTTPS / loop / som), armazenamento, visualização de arquivos | [Configurar Gravação de Eventos](/pt-br/recamera_pro_record_settings/) |
-| Device Info | Informações do sistema, hora, rede (WiFi), configurações de conexão (SSH/HTTP/baud), firmware, exportação/importação de configuração | [Rede, Hora e Acesso](/pt-br/recamera_pro_device_info/) |
-| Terminal | Logs de sistema em tempo real e um console de terminal no navegador | [Terminal, SSH e UART de Depuração](/pt-br/recamera_pro_terminal/) |
+| Live Preview | Vídeo em tempo real, captura de fotos, gravação de vídeo, alternância entre fluxo principal e secundário | [Visualização, captura e gravação](/pt-br/recamera_pro_live_preview/) |
+| Basic / Display Settings | Resolução, codificação, FPS, GOP, taxa de bits; inversão/rotação, alternância entre dia e noite, ajuste de imagem | [Qualidade de imagem e pouca luz](/pt-br/recamera_pro_image_quality/) |
+| OSD Settings | Sobreposições de nome do canal, data/hora e número de série | [OSD e máscaras de privacidade](/pt-br/recamera_pro_osd_masks/) |
+| Image Masking | Mascaramento de privacidade de áreas sensíveis | [OSD e máscaras de privacidade](/pt-br/recamera_pro_osd_masks/) |
+| Streaming Settings | Transmissão RTSP para plataformas de terceiros e NVRs | [Transmitir vídeo via RTSP](/pt-br/recamera_pro_rtsp/) |
+| AI Inference | Gerenciamento, envio e configuração de modelos, controle de inferência, monitoramento e saída | [Configurar detecção](/pt-br/recamera_pro_ai_inference/) |
+| Record Settings | Regras de acionamento (IA / agendado / GPIO / serial / HTTPS / loop / som), armazenamento, visualização de arquivos | [Configurar gravação de eventos](/pt-br/recamera_pro_record_settings/) |
+| Device Info | Informações do sistema, horário, rede (WiFi), configurações de conexão (SSH/HTTP/taxa de transmissão), firmware, exportação/importação de configurações | [Rede, horário e acesso](/pt-br/recamera_pro_device_info/) |
+| Terminal | Registros do sistema em tempo real e console de terminal no navegador | [Terminal, SSH e UART de depuração](/pt-br/recamera_pro_terminal/) |
 
 ## Live Preview
 
 O lado esquerdo da página mostra a visualização de vídeo em tempo real; o lado direito mostra os painéis de configuração.
 
-- **Start/Stop Playback** — reproduz o fluxo atual da câmera no navegador
-- **Main Stream / Sub-Stream** — fluxo principal para visualização em alta definição, armazenamento e análise de IA; fluxo secundário para baixa largura de banda ou visualização multicanal
+- **Start/Stop Playback** — reproduz o vídeo atual da câmera no navegador
+- **Main Stream / Sub-Stream** — fluxo principal para visualização em alta definição, armazenamento e análise de IA; fluxo secundário para visualização com baixa largura de banda ou em vários canais
 - **Take Photo / Record Video** — captura uma imagem estática ou um clipe de vídeo do fluxo atual
-- **Volume / Connection status** — volume da reprodução e estado da conexão ao vivo; um aviso de falha aparece quando o dispositivo é desconectado ou o fluxo está anormal
+- **Volume / Connection status** — volume de reprodução e estado da conexão em tempo real; um aviso de falha aparece quando o dispositivo é desconectado ou o fluxo apresenta anormalidades
 
 ## Basic Settings (codificação de vídeo)
 
-Configurado separadamente para fluxo principal e secundário; clique em **Save Video Settings** para aplicar, **Reset** para restaurar.
+Configurado separadamente para o fluxo principal e o secundário; clique em **Save Video Settings** para aplicar e em **Reset** para restaurar.
 
 | Parâmetro | Descrição |
 | --- | --- |
-| Resolution | Resolução de saída de vídeo, por exemplo, 1920×1080 (1080P) |
+| Resolution | Resolução de saída do vídeo, por exemplo, 1920×1080 (1080P) |
 | Encoding Format | Codec de vídeo, por exemplo, H.264 |
-| Frame Rate (FPS) | Taxa de quadros de vídeo, por exemplo, 30 FPS |
+| Frame Rate (FPS) | Taxa de quadros do vídeo, por exemplo, 30 FPS |
 | GOP | Intervalo entre quadros-chave |
-| Bitrate Control Mode | por exemplo, VBR (Variable Bitrate) |
+| Bitrate Control Mode | Por exemplo, VBR (taxa de bits variável) |
 | Max Bitrate | Taxa de bits máxima em Kbps |
-| Bitrate Quality | Nível de qualidade de codificação |
+| Bitrate Quality | Nível de qualidade da codificação |
 
 A captura e o armazenamento de áudio podem ser ativados ou desativados aqui (**Audio Settings** / **Audio Storage Settings**).
 
@@ -69,24 +69,24 @@ A captura e o armazenamento de áudio podem ser ativados ou desativados aqui (**
 
 | Grupo | Parâmetros |
 | --- | --- |
-| Orientation | Espelhar, Girar (por exemplo, 0°), Padrão de Vídeo (por exemplo, PAL 50Hz) |
-| Day/Night | Modo de Comutação (por exemplo, automático), Sensibilidade do Limite de Comutação, Tempo de Histerese de Comutação |
-| Image tuning | Brilho, Contraste, Saturação, Nitidez, Matiz, Modo de Exposição, Modo de Ganho (baseado em perfil) |
+| Orientation | Flip, Rotate (por exemplo, 0°), Video Standard (por exemplo, PAL 50Hz) |
+| Day/Night | Switch Mode (por exemplo, automático), Switch Threshold Sensitivity, Switch Hysteresis Time |
+| Ajuste de imagem | Brightness, Contrast, Saturation, Sharpness, Hue, Exposure Mode, Gain Mode (baseado em perfil) |
 
 ## OSD Settings
 
-Sobreposições renderizadas sobre o fluxo de vídeo. As coordenadas são posições relativas e também podem ser arrastadas diretamente.
+Sobreposições exibidas no fluxo de vídeo. As coordenadas são posições relativas e também podem ser ajustadas arrastando os elementos diretamente.
 
 | Item de configuração | Descrição |
 | --- | --- |
 | Font Size / Font Color / Color Mode | Aparência do texto OSD, com opção de cor personalizada |
-| Channel Name Overlay / Name / Coordinates | por exemplo, "Camera 01", posicionada na tela |
-| Date and Time Overlay / Date Format / Time Format / Show Weekday / Coordinates | Opções de sobreposição de hora |
-| Serial Number Overlay | Mostrar ou ocultar o número de série do dispositivo |
+| Channel Name Overlay / Name / Coordinates | Por exemplo, "Câmera 01", posicionado na tela |
+| Date and Time Overlay / Date Format / Time Format / Show Weekday / Coordinates | Opções de sobreposição de horário |
+| Serial Number Overlay | Exibe ou oculta o número de série do dispositivo |
 
 ## Image Masking
 
-Desenhe máscaras de privacidade manual ou automaticamente para ocultar áreas sensíveis (escritórios, residências, números de porta, telas) na visualização, gravação e fluxos. As máscaras entram em vigor imediatamente após salvar.
+Desenhe máscaras de privacidade manual ou automaticamente para ocultar áreas sensíveis (escritórios, residências, números de portas, telas) na visualização, na gravação e nos fluxos. As máscaras entram em vigor imediatamente após serem salvas.
 
 ## Streaming Settings
 
@@ -94,65 +94,65 @@ Configurado por fluxo (principal/secundário):
 
 | Parâmetro | Descrição |
 | --- | --- |
-| Stream Setting Switch | Ativa ou desativa o streaming para o fluxo atual |
-| Streaming Protocol | por exemplo, RTSP |
-| Authentication Type | por exemplo, sem autenticação |
+| Stream Setting Switch | Ativa ou desativa a transmissão do fluxo atual |
+| Streaming Protocol | Por exemplo, RTSP |
+| Authentication Type | Por exemplo, sem autenticação |
 | Apply Settings | Salva e aplica a configuração |
 
-Após a configuração, clientes, plataformas ou NVRs de terceiros podem puxar o fluxo de vídeo a partir do endereço do stream.
+Após a configuração, clientes, plataformas ou NVRs de terceiros podem obter o vídeo pelo endereço do fluxo.
 
 ## AI Inference
 
 | Submódulo | Campos principais |
 | --- | --- |
-| Model Management | Arquivo de Modelo, Nome do Modelo, Framework (por exemplo, RKNN), Algoritmo (por exemplo, YOLO, nanodet), Tipo (por exemplo, Detecção), Versão, Tamanho, Operações (Configure / Delete) |
-| Upload Model | Arrastar e soltar ou seletor de arquivos; arquivos de modelo RKNN |
-| SenseCraft Model Conversion | Ponto de entrada **View SenseCraft Models**; converte ONNX para RKNN (conjunto de dados de quantização opcional) |
-| Model Configuration | Nome do Modelo, Framework, Versão, Tipo, Algoritmo, Autor, Descrição, Categorias de Detecção (manual ou importação de TXT), Pós-processamento (IOU, Confidence, max_obj) |
+| Model Management | Model File, Model Name, Framework (por exemplo, RKNN), Algorithm (por exemplo, YOLO, nanodet), Type (por exemplo, detecção), Version, Size, Operations (Configure / Delete) |
+| Upload Model | Arrastar e soltar ou selecionar arquivo; arquivos de modelo RKNN |
+| SenseCraft Model Conversion | Ponto de acesso **View SenseCraft Models**; converte ONNX em RKNN (conjunto de dados de quantização opcional) |
+| Model Configuration | Model Name, Framework, Version, Type, Algorithm, Author, Description, Detection Categories (manual ou importação de TXT), Post-processing (IOU, Confidence, max_obj) |
 | Inference Configuration | Inference Enable, Running Model, Inference Frequency (FPS), Inference Status, Real-time Inference FPS |
-| Real-time Monitoring | Campos de log: timestamp, task_type, class_id, class_name, score, bbox, detection_count; controles para desativar, pausar ou limpar |
+| Real-time Monitoring | Campos de registro: timestamp, task_type, class_id, class_name, score, bbox, detection_count; controles para desativar, pausar ou limpar |
 | Inference Output | Modelo de saída, tipo de tarefa e método: HTTP, MQTT ou UART |
 
-Detalhes de campos e fluxo de trabalho: [Configurar Detecção](/pt-br/recamera_pro_ai_inference/). Integração de saída: [HTTP/UART](/pt-br/recamera_pro_http_uart/), [MQTT](/pt-br/recamera_pro_mqtt/).
+Detalhes dos campos e fluxo de trabalho: [Configurar detecção](/pt-br/recamera_pro_ai_inference/). Integração de saída: [HTTP/UART](/pt-br/recamera_pro_http_uart/), [MQTT](/pt-br/recamera_pro_mqtt/).
 
 ## Record Settings
 
 | Submódulo | Campos principais |
 | --- | --- |
-| Recording Configuration | Formato de gravação, regras de disparo, agendamentos |
-| Trigger Methods | AI Inference Trigger (categorias, faixa de confiança, áreas de disparo), Scheduled Trigger (intervalo), GPIO Trigger (pino, estado, sinal, debounce), Serial Trigger (porta, comando), HTTPS Trigger (URL de disparo), Loop Trigger (contínuo), Sound Event Trigger (modelos Sound Lab e categorias de som) |
-| Schedule Management | Períodos de tempo efetivos para regras de gravação |
-| Storage Management | Visualizar e gerenciar o espaço de armazenamento do dispositivo |
-| File Preview | Navegar pelos arquivos de vídeo gravados |
+| Recording Configuration | Formato de gravação, regras de acionamento, agendamentos |
+| Trigger Methods | AI Inference Trigger (categorias, intervalo de confiança, áreas de acionamento), Scheduled Trigger (intervalo), GPIO Trigger (pino, estado, sinal, eliminação de ruído), Serial Trigger (porta, comando), HTTPS Trigger (URL de acionamento), Loop Trigger (contínuo), Sound Event Trigger (modelos do Sound Lab e categorias de som) |
+| Schedule Management | Períodos de vigência das regras de gravação |
+| Storage Management | Visualização e gerenciamento do espaço de armazenamento do dispositivo |
+| File Preview | Navegação pelos arquivos de vídeo gravados |
 
-Passo a passo: [Configurar Gravação de Eventos](/pt-br/recamera_pro_record_settings/) e [Encontrar Gravações e Armazenamento](/pt-br/recamera_pro_storage/).
+Passo a passo: [Configurar gravação de eventos](/pt-br/recamera_pro_record_settings/) e [Encontrar gravações e armazenamento](/pt-br/recamera_pro_storage/).
 
 ## Device Info
 
 | Submódulo | Campos principais |
 | --- | --- |
 | Basic Information | Versões de hardware/software, uso de recursos do sistema |
-| Time Settings | Hora do sistema |
-| Network Settings | Status do WiFi; informações detalhadas de rede por rede conectada |
-| Connection Settings | Ativação de conexão remota SSH, configurações HTTP, taxa de baud da porta serial |
-| System Settings | Versão e atualização de firmware, reinicialização, alteração de senha, restauração de fábrica |
-| Export/Import Configuration | Exportar baixa um arquivo de configurações (tar); importar o carrega e aplica após a reinicialização |
+| Time Settings | Horário do sistema |
+| Network Settings | Status do WiFi; informações detalhadas de cada rede conectada |
+| Connection Settings | Ativação da conexão remota SSH, configurações HTTP, taxa de transmissão da porta serial |
+| System Settings | Versão e atualização do firmware, reinicialização, alteração de senha, restauração de fábrica |
+| Export/Import Configuration | A exportação baixa um arquivo de configurações (tar); a importação o carrega e aplica após a reinicialização |
 
-Detalhes: [Rede, Hora e Acesso](/pt-br/recamera_pro_device_info/), [Atualização e Recuperação de Firmware](/pt-br/recamera_pro_firmware_update/), [Backup e Restauração](/pt-br/recamera_pro_backup_restore/).
+Detalhes: [Rede, horário e acesso](/pt-br/recamera_pro_device_info/), [Atualização e recuperação de firmware](/pt-br/recamera_pro_firmware_update/), [Backup e restauração](/pt-br/recamera_pro_backup_restore/).
 
 ## Terminal
 
-- **System Log** — logs de operação em tempo real; filtre por nível ou palavras-chave, limpe ou baixe arquivos de log para análise e suporte
-- **Terminal console** — faça login no shell do dispositivo a partir do navegador sem uma ferramenta SSH (padrão `root` / `recamera`)
+- **System Log** — registros de operação em tempo real; filtre por nível ou palavras-chave, limpe ou baixe arquivos de registro para análise e suporte
+- **Terminal console** — acesse o shell do dispositivo pelo navegador sem uma ferramenta SSH (padrão `root` / `recamera`)
 
-Detalhes: [Terminal, SSH e UART de Depuração](/pt-br/recamera_pro_terminal/); coleta de logs para suporte: [Coletar Logs](/pt-br/recamera_pro_collect_logs/).
+Detalhes: [Terminal, SSH e UART de depuração](/pt-br/recamera_pro_terminal/); coleta de registros para suporte: [Coletar registros](/pt-br/recamera_pro_qa/#coletar-registros-para-suporte).
 
-<!-- TODO(verify): confirm default Web UI login credentials and firmware-shipped defaults against the current release; confirm exact module labels in the shipping firmware UI. -->
+<!-- TODO(verify): confirmar as credenciais padrão de login da interface Web e os padrões do firmware fornecido com a versão atual; confirmar os nomes exatos dos módulos na interface do firmware fornecido. -->
 
 
-## Suporte Técnico e Discussão sobre o Produto
+## Suporte técnico e discussão sobre produtos
 
-Obrigado por escolher nossos produtos! Estamos aqui para oferecer diferentes formas de suporte para garantir que sua experiência com nossos produtos seja a mais tranquila possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
+Agradecemos por escolher nossos produtos! Estamos aqui para oferecer diferentes tipos de suporte e garantir que sua experiência com nossos produtos seja a melhor possível. Oferecemos vários canais de comunicação para atender a diferentes preferências e necessidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

@@ -1,0 +1,5 @@
+position: 2
+label: 'Detectar y registrar eventos'
+collapsible: true
+collapsed: true
+className: recamera_pro_detect_events

@@ -1,20 +1,21 @@
 ---
-description: Compare os quatro caminhos de desenvolvimento para a reCamera Pro — API Web, desenvolvimento com SDK nativo, agentes de programação com IA e a imagem experimental do Debian 13 — e escolha o mais adequado para seu projeto.
+description: Compare os quatro caminhos de desenvolvimento para a reCamera Pro — Web API, desenvolvimento com SDK nativo, agentes de programação com IA e a imagem experimental do Debian 13 — e escolha o mais adequado para seu projeto.
 title: Escolha um caminho de desenvolvimento
 keywords:
   - reCamera
   - reCamera Pro
   - RV1126B
   - SDK
-  - API Web
+  - Web API
   - RKNN
   - IA na borda
 image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_Pro_LOG.png
 slug: /recamera_pro_dev_path
 sku: 10003420
 sidebar_position: 1
+sidebar_label: 'Escolha seu caminho de desenvolvimento'
 last_update:
-  date: '2026-12-22'
+  date: '2026-12-28'
   author: Seeed Studio
 url: https://wiki.seeedstudio.com/pt-br/recamera_pro_dev_path/
 createdAt: '2026-09-21'

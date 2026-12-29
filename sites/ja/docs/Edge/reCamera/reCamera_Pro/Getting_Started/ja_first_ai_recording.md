@@ -1,5 +1,5 @@
 ---
-description: reCamera Pro で初めて取り組む一連のタスクです。AI をトリガーとする録画ルールを設定し、対象の検出時に自動で録画を開始して、動画ファイルを探して再生します。
+description: reCamera Pro で初めての一連のタスクに取り組みます。AI をトリガーとする録画ルールを設定し、対象の検出時に自動で録画を開始して、動画ファイルを探して再生します。
 title: '最初のタスク：検出と録画'
 keywords:
   - reCamera
@@ -10,12 +10,13 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro_first_recording
 sku: 10003420
 sidebar_position: 2
+sidebar_label: '初めての AI イベントを録画'
 last_update:
-  date: 09/21/2026
+  date: 12/28/2026
   author: Rick
 url: https://wiki.seeedstudio.com/ja/recamera_pro_first_recording/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # 最初のタスク：検出して録画する

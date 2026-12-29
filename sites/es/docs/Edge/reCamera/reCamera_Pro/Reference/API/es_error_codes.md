@@ -10,7 +10,7 @@ slug: /recamera_pro_api_error_codes
 sku: 10003420
 sidebar_position: 4
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -46,7 +46,7 @@ Los códigos de error se dividen por módulo funcional:
 | Estado HTTP | Descripción |
 |---:|---|
 | `200` | Solicitud correcta |
-| `401` | Sin autenticar o token no válido |
+| `401` | No autenticado o token no válido |
 | `404` | Punto de conexión no encontrado |
 | `405` | Método no permitido |
 | `500` | Error interno del servidor |
@@ -66,13 +66,13 @@ Solución: Inicia sesión de nuevo para obtener un token nuevo e incluye `Cookie
 
 ## Puntos de conexión atendidos por Nginx
 
-Los puntos de conexión de archivos y retransmisión de almacenamiento (`/api/v1/file`, `/storage/relay/...`) son atendidos internamente por Nginx y no utilizan los códigos de error de la aplicación indicados anteriormente. Para estos puntos de conexión, comprueba el código de estado HTTP; las respuestas de error tienen un cuerpo vacío y los detalles se encuentran en la cabecera de respuesta `X-Error`.
+Los puntos de conexión de retransmisión de archivos y almacenamiento (`/api/v1/file`, `/storage/relay/...`) son atendidos internamente por Nginx y no utilizan los códigos de error de la aplicación indicados anteriormente. Para estos puntos de conexión, comprueba el código de estado HTTP; las respuestas de error tienen un cuerpo vacío y los detalles se encuentran en la cabecera de respuesta `X-Error`.
 
 ## Preguntas y respuestas
 
 ### Un punto de conexión devolvió un código que no aparece aquí, ¿qué debo hacer?
 
-Los módulos del servidor pueden definir códigos adicionales específicos de cada módulo dentro de su segmento (por ejemplo, `200xx` para la vista en directo). Lee el campo `message` para obtener una descripción y asegúrate de que el firmware esté actualizado: se añaden nuevos puntos de conexión y códigos con las versiones de firmware.
+Los módulos del servidor pueden definir códigos adicionales específicos de cada módulo dentro de su segmento (por ejemplo, `200xx` para la vista en directo). Consulta el campo `message` para obtener una descripción y asegúrate de que el firmware esté actualizado: se añaden nuevos puntos de conexión y códigos con las versiones de firmware.
 
 ### Cómo exportar registros para soporte técnico
 
@@ -96,11 +96,11 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-Envía el archivo comprimido de registros, una descripción del problema (qué hiciste / qué ocurrió / qué esperabas, incluidos la solicitud y el código o mensaje de error exacto), y el modelo de hardware y la versión del firmware a **techsupport@seeed.io**. Consulta [Recopilar registros para soporte técnico](/es/recamera_pro_collect_logs/) para conocer más formas de recopilar registros.
+Envía el archivo comprimido de registros, una descripción del problema (qué hiciste / qué ocurrió / qué esperabas, incluidos la solicitud y el código o mensaje de error exacto), y el modelo de hardware y la versión del firmware a **techsupport@seeed.io**. Consulta [Recopilar registros para soporte técnico](/es/recamera_pro_qa/#recopilar-registros-para-soporte) para conocer más formas de recopilar registros.
 
 ## Soporte técnico y debate sobre productos
 
-¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte asistencia y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos varios canales de comunicación para satisfacer diferentes preferencias y necesidades.
+¡Gracias por elegir nuestros productos! Estamos aquí para ofrecerte diversas opciones de soporte y garantizar que tu experiencia con nuestros productos sea lo más fluida posible. Ofrecemos múltiples canales de comunicación para satisfacer diferentes preferencias y necesidades.
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

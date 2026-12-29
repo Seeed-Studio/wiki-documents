@@ -1,0 +1,5 @@
+position: 4
+label: '他のシステムへの接続'
+collapsible: true
+collapsed: true
+className: recamera_pro_connect_systems

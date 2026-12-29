@@ -1,5 +1,5 @@
 ---
-description: reCamera Pro の導入前チェックリストです。現場に設置する前に、電源、ネットワーク、時刻、ストレージ、AI モデル、再起動時の動作を確認します。
+description: reCamera Pro の導入前チェックリスト — デバイスを現場に設置する前に、電源、ネットワーク、時刻、ストレージ、AI モデル、再起動時の動作を確認します。
 title: 導入前チェックリスト
 keywords:
   - reCamera
@@ -10,12 +10,13 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro_deploy_checklist
 sku: 10003420
 sidebar_position: 1
+sidebar_label: 'デバイスの導入準備'
 last_update:
-  date: 12/10/2026
+  date: 12/28/2026
   author: Rick
 url: https://wiki.seeedstudio.com/ja/recamera_pro_deploy_checklist/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-10'
 ---
 
 # 導入前チェックリスト

@@ -1,0 +1,5 @@
+position: 2
+label: 'イベントの検出と記録'
+collapsible: true
+collapsed: true
+className: recamera_pro_detect_events

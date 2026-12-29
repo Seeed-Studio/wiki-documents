@@ -1,5 +1,5 @@
 ﻿---
-description: 機器とシステムの基本的な API を紹介します。
+description: デバイスとシステムの基本的な API を紹介します。
 title: デバイスとシステム
 keywords:
   - エッジ AI
@@ -10,7 +10,7 @@ slug: /recamera_pro_api_device-and-system
 sku: 10003420
 sidebar_position: 5
 last_update:
-  date: 12/25/2026
+  date: 12/28/2026
   author: Sizhao zhou
 createdAt: '2026-07-15'
 updatedAt: '2026-09-21'
@@ -23,20 +23,20 @@ url: https://wiki.seeedstudio.com/ja/recamera_pro_api_device-and-system/
 
 | メソッド | パス | 用途 |
 |---|---|---|
-| GET | `/system/device-info` | デバイスのシリアル番号、ファームウェアバージョン、センサーボードとベースボードのモデルを取得 |
+| GET | `/system/device-info` | デバイスのシリアル番号、ファームウェアバージョン、センサーおよびベースボードのモデルを取得 |
 | GET | `/system/resource-info` | CPU、NPU、メモリ、ストレージの使用状況を取得 |
 | GET | `/system/time` | システム時刻、タイムゾーン、NTP 設定を取得 |
 | PUT | `/system/time` | システム時刻を設定 |
 | GET | `/system/battery` | バッテリーの状態を取得 |
 | GET | `/system/check` | 初回ログインかどうかを確認 |
-| GET | `/system/ssh` | SSH の稼働状態を照会 |
+| GET | `/system/ssh` | SSH の実行状態を照会 |
 | POST | `/system/ssh` | SSH を開始または停止 |
 | GET | `/system/secure` | HTTPS の状態を照会 |
 | POST | `/system/secure` | HTTPS を有効または無効にする |
 | GET | `/system/adb` | ADB の状態を照会 |
 | POST | `/system/adb` | ADB を有効または無効にする |
 | POST | `/system/firmware-upgrade` | ファームウェアの更新を開始（ローカルアップロードまたはネットワークダウンロード） |
-| GET | `/system/firmware-download-progress` | ネットワーク経由のファームウェアダウンロードの進行状況を照会 |
+| GET | `/system/firmware-download-progress` | ネットワーク経由のファームウェアダウンロードの進捗を照会 |
 | POST | `/system/firmware-download-cancel` | 進行中のファームウェアダウンロードをキャンセル |
 | GET | `/system/update-status` | ファームウェアの更新が成功したかどうかを照会 |
 | POST | `/system/recovery` | リカバリーモードで再起動（OTA アップグレード専用） |
@@ -71,7 +71,7 @@ GET /system/device-info
 | `sSensorModel` | センサーボードのモデル |
 | `sBasePlateModel` | ベースボードのモデル |
 
-## システムリソースの状態の取得
+## システムリソースの状態を取得
 
 ```text
 GET /system/resource-info
@@ -220,11 +220,11 @@ GET /system/check
 }
 ```
 
-`bFirst=true` は、デバイスが初回ログインの手順中であり、初期パスワードを変更する必要があることを示します。
+`bFirst=true` は、デバイスが初回ログインの手順中であり、デフォルトのパスワードを変更する必要があることを示します。
 
 ## SSH
 
-### SSH の状態の照会
+### SSH の状態を照会
 
 ```text
 GET /system/ssh
@@ -254,11 +254,11 @@ POST /system/ssh
 
 | フィールド | 説明 |
 |---|---|
-| `bRunning` | `true` で SSH を開始、`false` で停止 |
+| `bRunning` | SSH を開始するには `true`、停止するには `false` |
 
 ## HTTPS
 
-### HTTPS の状態の照会
+### HTTPS の状態を照会
 
 ```text
 GET /system/secure
@@ -299,7 +299,7 @@ HTTPS を有効にした後は、以降のアクセスに `https://<DEVICE_IP>` 
 
 ## ADB
 
-### ADB の状態の照会
+### ADB の状態を照会
 
 ```text
 GET /system/adb
@@ -338,7 +338,7 @@ POST /system/adb
 
 ## シリアルポートの設定
 
-シリアルポートのエンドポイントは CGI のベースパスを**経由しません**。直接アクセスしますが、Cookie ヘッダーに JWT トークンが必要です。
+シリアルポートのエンドポイントは CGI のベースパスを**経由しません**。直接アクセスしますが、Cookie ヘッダーには引き続き JWT トークンが必要です。
 
 ### シリアルポート設定の取得
 
@@ -385,14 +385,14 @@ Content-Type: application/json
 ```
 
 :::note
-設定時（POST）に対応するボーレートは `115200`、`500000`、`1000000`、`1500000` です。
+設定時（POST）にサポートされるボーレートは `115200`、`500000`、`1000000`、`1500000` です。
 :::
 
 ## ファームウェア管理
 
 ### ネットワーク経由のファームウェア更新
 
-ステップ 1 — ネットワーク経由のファームウェア確認・ダウンロードをリクエストします：
+ステップ 1 — ネットワーク経由でファームウェアの確認とダウンロードをリクエストします：
 
 ```text
 POST /system/firmware-upgrade?upload-type=network
@@ -454,7 +454,7 @@ Content-Type: application/json
 
 ダウンロードがすでに進行中の場合、デバイスはエラーコード `10003` を返します。
 
-### ダウンロードの進行状況
+### ダウンロードの進捗
 
 ```text
 GET /system/firmware-download-progress
@@ -474,7 +474,7 @@ GET /system/firmware-download-progress
 | フィールド | 説明 |
 |---|---|
 | `iCurrent` | これまでにダウンロードしたバイト数 |
-| `iPercent` | ダウンロードの進行率 |
+| `iPercent` | ダウンロードの進捗率 |
 | `sStatus` | `downloading` または `idle` |
 | `iTotal` | ダウンロードする総バイト数 |
 
@@ -515,7 +515,7 @@ GET /system/update-status
 
 ### ローカルファームウェアのアップロード（再開可能）
 
-ローカルアップロードでは `upload-type=resumable` を使用し、3 ステップで分割アップロードを行います。
+ローカルアップロードでは `upload-type=resumable` を使用し、3 段階のチャンク分割手順で行います。
 
 ステップ 1 — アップロードセッションを作成します：
 
@@ -527,7 +527,7 @@ Content-Length: 0
 
 レスポンスには `File-Id` ヘッダーが含まれます。例：`File-Id: 123`。
 
-ステップ 2 — ファームウェアの内容を分割してアップロードします（ファイル全体を送信するまで範囲を進めながら繰り返します）：
+ステップ 2 — ファームウェアの内容をチャンク単位でアップロードします（ファイル全体を送信するまで範囲を進めながら繰り返します）：
 
 ```text
 POST /system/firmware-upgrade?id=123
@@ -612,7 +612,7 @@ POST /system/reboot
 }
 ```
 
-デバイスが再起動し、現在の接続が切断されます。デバイスが再びオンラインになるまで待ってから続行してください。
+デバイスが再起動し、現在の接続が切断されます。続行する前に、デバイスが再びオンラインになるまで待ってください。
 
 ## 工場出荷時設定へのリセット
 
@@ -656,7 +656,7 @@ POST /system/factory-reset
 }
 ```
 
-工場出荷時設定へのリセットを行うと、デバイスのすべての設定が消去されます。続行する前にバックアップがあることを確認してください。
+工場出荷時設定へのリセットを行うと、デバイスのすべての設定が消去されます。続行する前に、バックアップがあることを確認してください。
 
 ## よくある質問
 
@@ -676,7 +676,7 @@ POST /system/factory-reset
 
 システム操作が予期せず失敗した場合は、デバイスのログを収集してテクニカルサポートに送信してください。
 
-1. SSH が有効になっていることを確認し（`{"bRunning": true}` を指定して `POST /system/ssh` を実行するか、Web UI から有効化）、デバイス上でログをまとめます。
+1. SSH が有効になっていることを確認し（`POST /system/ssh` に `{"bRunning": true}` を指定するか、Web UI から有効化）、デバイス上でログをアーカイブします。
 
 ```bash
 ssh root@<DEVICE_IP> "tar -czf /tmp/recamera-pro-logs.tar.gz /var/log"
@@ -694,11 +694,11 @@ scp root@<DEVICE_IP>:/tmp/recamera-pro-logs.tar.gz .
 curl -s -H "Cookie: token=<JWT_TOKEN>" http://<DEVICE_IP>/cgi-bin/entry.cgi/system/device-info
 ```
 
-ログアーカイブ、問題の説明（実行した操作／発生した事象／期待した結果）、ハードウェアモデル、ファームウェアのバージョンを **techsupport@seeed.io** に送信してください。ログを収集するその他の方法については、[サポート用のログ収集](/ja/recamera_pro_collect_logs/)を参照してください。
+ログのアーカイブ、問題の説明（実行した操作／発生した事象／期待した結果）、ハードウェアのモデルとファームウェアのバージョンを **techsupport@seeed.io** に送信してください。ログを収集するその他の方法については、[サポート用のログ収集](/ja/recamera_pro_qa/#サポート用のログ収集)を参照してください。
 
 ## テクニカルサポートと製品に関するディスカッション
 
-弊社製品をお選びいただき、ありがとうございます。製品をできるだけ快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
+弊社製品をお選びいただきありがとうございます。製品をできるだけ快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

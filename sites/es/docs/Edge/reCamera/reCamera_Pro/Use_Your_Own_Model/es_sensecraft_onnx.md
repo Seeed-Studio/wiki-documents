@@ -1,5 +1,5 @@
 ---
-description: Convierte modelos ONNX al formato RKNN mediante la plataforma SenseCraft y después despliégalos en reCamera Pro sin herramientas locales.
+description: Convierte modelos ONNX al formato RKNN mediante la plataforma SenseCraft y, después, despliégalos en reCamera Pro sin herramientas locales.
 title: Conversión de ONNX a RKNN con SenseCraft
 keywords:
   - reCamera
@@ -12,12 +12,13 @@ image: https://files.seeedstudio.com/wiki/reCamera-Pro/getting_started/reCamera_
 slug: /recamera_pro_sensecraft
 sku: 10003420
 sidebar_position: 3
+sidebar_label: 'Convertir un modelo ONNX con SenseCraft'
 last_update:
-  date: 09/21/2026
+  date: 12/28/2026
   author: yylin
 url: https://wiki.seeedstudio.com/es/recamera_pro_sensecraft/
 createdAt: '2026-09-21'
-updatedAt: '2026-09-21'
+updatedAt: '2026-12-03'
 ---
 
 # Conversión de SenseCraft de ONNX a RKNN
