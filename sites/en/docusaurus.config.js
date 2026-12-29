@@ -265,6 +265,8 @@ module.exports = (async () => {
         '@site/docs/Sensor/Seeeduino_Series/',
         '@site/docs/Sensor/mmWave_radar_sensor/',
         '@site/docs/Sensor/IOT_Button_for_ESPHOME/',
+        '@site/docs/Edge/NVIDIA_Jetson/',
+        '@site/docs/FAQ/Jetson/',
       ],
     },
     themes: ['docusaurus-theme-search-typesense'],
