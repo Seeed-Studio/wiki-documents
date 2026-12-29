@@ -188,9 +188,10 @@ Now that you have set the LoRa region on your device, you can continue by config
 
 ## Flash Firmware
 
-:::caution note
-Please `don't use OTA` to update the firmware, it may cause the device to be completely dead. For detailed information, please [click here](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/ota/)
-:::
+<Tabs defaultValue="usb">
+<TabItem value="usb" label="USB">
+
+### Flash Meshtastic over USB
 
 **Factory Firmware**
 
@@ -258,6 +259,73 @@ Select the latest firmware, and download the `UF2` file.
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/FlashClick.png" alt="pir" width={800} height="auto" /></p>
 
 Copy the UF2 file to the DFU drive. Firmware should be flashed after the file is downloaded and the device reboots.
+
+</TabItem>
+
+<TabItem value="ota" label="OTA">
+
+### Update Meshtastic over Bluetooth (OTA)
+
+Use this method if your X1 starts normally and its bootloader supports Bluetooth Device Firmware Update (DFU). For a factory restore or a device that cannot connect over Bluetooth, select the **USB** tab.
+
+:::caution
+Charge the X1 before starting. An interrupted [nRF52 OTA update](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/ota/) may require [USB recovery](#troubleshooting). Keep the phone awake and close to the X1 throughout the transfer.
+:::
+
+#### Download the X1 OTA package from GitHub
+
+1. Open [Meshtastic firmware releases](https://github.com/meshtastic/firmware/releases) and choose a release that includes the X1. Skip v2.7.26, which has no X1 build.
+
+2. Expand **Assets** and tap **Show all assets** if needed. Download `firmware-nrf52840-<version>.zip`. Skip the debug files and source code archives.
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/OTA/meshtastic-assets.png" alt="Expand Assets on the GitHub release page" width={940} height="auto" /></p>
+
+3. Extract the downloaded archive once. Search the extracted folder for `seeed_mesh_tracker_X1` and find the file ending in `-ota.zip`. For example, the X1 package for build 2.8.4.518d1da is `firmware-seeed_mesh_tracker_X1-2.8.4.518d1da-ota.zip`.
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/OTA/meshtastic-zip.png" alt="The underlined ZIP is the firmware download for this example" width={940} height="auto" /></p>
+
+4. **Keep the inner OTA ZIP intact.** If you downloaded it on a computer, copy that ZIP to your phone. If the archive has no matching X1 OTA ZIP, choose another release. The outer archive and the USB `.uf2` file cannot be used in the nRF app.
+
+#### Upload with nRF Device Firmware Update
+
+<Tabs defaultValue="android">
+<TabItem value="android" label="Android">
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/OTA/DFU_OTA_APP.png" alt="nRF Device Firmware Update by Nordic Semiconductor in the App Store" width={420} height="auto" /></p>
+
+Install **nRF Device Firmware Update** by Nordic Semiconductor from [Google Play](https://play.google.com/store/apps/details?id=no.nordicsemi.android.dfu). Turn on Bluetooth and allow the app to scan for nearby devices.
+
+1. Note the Bluetooth name of your X1 and disconnect it from the Meshtastic app.
+2. Open **nRF Device Firmware Update**. Under **File**, tap **Select** and choose the X1 `-ota.zip` saved above.
+3. Under **Device**, tap **Select** and choose your X1 by its Bluetooth name. If the X1 is already in DFU mode, choose its DFU entry.
+4. Tap **Upload**. Once **Uploading** appears, keep the app open and leave the X1 powered on until **Completed** appears.
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/OTA/DFU_Android_OTA_ING_meshtastic.jpg" alt="Meshtastic X1 firmware uploading at 3 percent" width={320} height="auto" /></p>
+
+5. Wait for the X1 to restart. Reconnect in Meshtastic and check that the firmware version matches the release you downloaded.
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/OTA/DFU_Android_OTA_Finished_meshtastic.jpg" alt="Meshtastic OTA update completed on Android" width={320} height="auto" /></p>
+
+</TabItem>
+
+<TabItem value="ios" label="iOS">
+
+Install **nRF Device Firmware Update** by Nordic Semiconductor from the [App Store](https://apps.apple.com/us/app/nrf-device-firmware-update/id1624454660). Turn on Bluetooth and allow the app to scan for nearby devices.
+
+<p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/OTA/DFU_OTA_APP.png" alt="nRF Device Firmware Update by Nordic Semiconductor in the App Store" width={420} height="auto" /></p>
+
+1. Save the X1 `-ota.zip` in **Files** on your iPhone. Keep this ZIP intact.
+2. Note the Bluetooth name of your X1 and disconnect it from the Meshtastic app.
+3. Open **nRF Device Firmware Update**. Tap **File → Select** and choose the X1 OTA ZIP in **Files**.
+4. Tap **Device → Select** and choose your X1 by its Bluetooth name. If it is already in DFU mode, select its DFU entry.
+5. Tap **Upload**. Keep the app open and the screen awake until **Completed** appears.
+6. Wait for the X1 to restart, then reconnect in Meshtastic and verify the firmware version.
+
+</TabItem>
+</Tabs>
+
+</TabItem>
+</Tabs>
 
 ## Advanced Tutorial
 
@@ -574,7 +642,7 @@ The device is in DFU mode if the white LED is solid on.
 ### Bootloader Installation
 
 
-- [Bootloader download](https://files.seeedstudio.com/wiki/SenseCAP/Meshcore/MeshTrackerX1/Bootloader.zip)
+- [Bootloader download](https://files.seeedstudio.com/wiki/SenseCAP/MeshTrackerX1/BootloaderX1.zip)
 
 :::danger note
 When you are flashing the bootloader, please make sure the cable connection is stable and **DO NOT** disconnect it during the flash process.
@@ -642,19 +710,19 @@ In the terminal or command prompt, navigate to the directory where you downloade
 - **For Windows**:
 
 ```
-adafruit-nrfutil --verbose dfu serial --package mesh_tracker_x1_bootloader-0.10.0-13.zip -p COMxx -b 115200 --singlebank --touch 1200
+adafruit-nrfutil --verbose dfu serial --package BootloaderX1.zip -p COMxx -b 115200 --singlebank --touch 1200
 ```
 
 Please change COMXX to your COM number. For example, if your device is on com6, change the command to be:
 
-`adafruit-nrfutil --verbose dfu serial --package mesh_tracker_x1_bootloader-0.10.0-13.zip -p **COM6** -b 115200 --singlebank --touch 1200`
+`adafruit-nrfutil --verbose dfu serial --package BootloaderX1.zip -p **COM6** -b 115200 --singlebank --touch 1200`
 
  Some of the devices will change their port number after you enter this command. So if the installation fails, check the port number again.
 
 - **For others**:
 
 ```
-adafruit-nrfutil --verbose dfu serial --package mesh_tracker_x1_bootloader-0.10.0-13.zip -p /dev/tty.SLAB_USBtoUART -b 115200 --singlebank --touch 1200
+adafruit-nrfutil --verbose dfu serial --package BootloaderX1.zip -p /dev/tty.SLAB_USBtoUART -b 115200 --singlebank --touch 1200
 ```
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Meshtastic/flash-success.png" alt="pir" width={800} height="auto" /></p>
