@@ -296,11 +296,7 @@ Unpack the module and locate the power input (**PWR IN**), arm output (**PWR OUT
   <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/ports.webp" alt="Power and signal input, arm output and CAN IN terminals on the discharge module" width={1440} height={1080} loading="lazy" style={{width: "100%", maxWidth: 560, height: "auto"}} />
 </div>
 
-Choose one wiring method. Connect directly if your PCAN adapter has **H** and **L** terminals. To keep the signal/power separation board, check that the module input is marked **SIG IN** and accepts an **XT30 (2+2)** connector. You will need one extra straight-to-straight cable.
-
-<Tabs>
-
-<TabItem value="pcan" label="Direct to PCAN">
+Before connecting the module directly to the PCAN adapter, check that the adapter has **H** and **L** terminals.
 
 <div className="rebot-step-flow">
 <section className="rebot-step-item">
@@ -363,66 +359,6 @@ With power still disconnected, plug the **XT30** power cable into **PWR IN**. Co
   </div>
 </section>
 </div>
-
-</TabItem>
-
-<TabItem value="splitter" label="With splitter board">
-
-<div className="rebot-step-flow">
-<section className="rebot-step-item">
-  <span className="rebot-step-number">1</span>
-  <div className="rebot-step-content">
-    <h4>Prepare two power and signal cables</h4>
-    <p className="rebot-step-label">Step 1</p>
-
-Use two **XT30 (2+2)** cables with straight connectors at both ends. With power off, connect the power supply and USB-CAN adapter to the board as shown in the standard wiring instructions above. If a cable already connects the board to the arm, unplug it at the arm and reuse it in the next step.
-
-<div align="center">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/straight-cables.webp" alt="Two XT30 (2+2) cables with straight connectors at both ends" width={1440} height={1080} loading="lazy" style={{width: "100%", maxWidth: 560, height: "auto"}} />
-</div>
-
-  </div>
-</section>
-
-<section className="rebot-step-item">
-  <span className="rebot-step-number">2</span>
-  <div className="rebot-step-content">
-    <h4>Connect the board to the module input</h4>
-    <p className="rebot-step-label">Step 2</p>
-
-Connect the first cable from the **XT30 (2+2)** output on the board to **PWR IN / SIG IN** on the module. This cable carries both power and CAN signals. Leave the **CAN IN** screw terminals unused.
-
-<div className="rebot-power-gallery">
-  <figure className="rebot-power-gallery-item">
-    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/board-input.webp" alt="First cable plugged into PWR IN / SIG IN on the module" width={750} height={563} loading="lazy" />
-  </figure>
-  <figure className="rebot-power-gallery-item">
-    <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/splitter.webp" alt="Other end of the first cable connected to the splitter board output" width={750} height={563} loading="lazy" />
-  </figure>
-</div>
-
-  </div>
-</section>
-
-<section className="rebot-step-item">
-  <span className="rebot-step-number">3</span>
-  <div className="rebot-step-content">
-    <h4>Connect the module output to the arm</h4>
-    <p className="rebot-step-label">Step 3</p>
-
-Connect the second cable from **PWR OUT** to Motor 1 at the base of the arm. Trace the cables to confirm the order **splitter board → discharge module → arm**.
-
-<div align="center">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_discharge/board-wiring.webp" alt="Discharge module wired between the splitter board and the arm base" width={750} height={563} loading="lazy" style={{width: "100%", maxWidth: 560, height: "auto"}} />
-</div>
-
-  </div>
-</section>
-</div>
-
-</TabItem>
-
-</Tabs>
 
 **Before power-on**, check that the supply voltage matches both the module and the arm. Verify the input and output connections and check that all plugs and terminals are secure. Power on only after securing the arm and clearing its workspace. Leave the computer end of the USB cable unplugged until serial-port binding.
 
