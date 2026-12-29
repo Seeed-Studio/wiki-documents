@@ -37,7 +37,7 @@ Status notes on a card reflect the current state of that solution — please rea
     </div>
   </a>
   <a href="https://www.seeed.cc/solutions/industrial-visual-inspection" target="_blank" rel="noopener noreferrer" style={{display: 'block', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '8px', overflow: 'hidden', textDecoration: 'none', color: 'inherit'}}>
-    <img src="/img/recamera-pro-demos/banner-hero-84435629.jpg" alt="Industrial visual inspection solution" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
+    <img src="https://files.seeedstudio.com/Solution/landpage_asset/industrial-visual-inspection/banner-hero-84435629.jpg" alt="Industrial visual inspection solution" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
     <div style={{padding: '12px'}}>
       <strong>Industrial Visual Inspection</strong>
       <p style={{margin: '6px 0 0', fontSize: '0.9rem'}}>Solution overview: run PCB defect inspection on a single reCamera Pro all-in-one — no host PC required.</p>
@@ -45,7 +45,7 @@ Status notes on a card reflect the current state of that solution — please rea
     </div>
   </a>
   <a href="https://www.seeed.cc/solutions/reference-designs/edge_inspection_assembly" target="_blank" rel="noopener noreferrer" style={{display: 'block', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '8px', overflow: 'hidden', textDecoration: 'none', color: 'inherit'}}>
-    <img src="/img/recamera-pro-demos/edge_inspection_assembly_cover-59dff491.webp" alt="Assembly completeness inspection" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
+    <img src="https://files.seeedstudio.com/ReferenceDesign/landpage_asset/edge_inspection_assembly/edge_inspection_assembly_cover-59dff491.webp" alt="Assembly completeness inspection" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
     <div style={{padding: '12px'}}>
       <strong>Assembly Completeness Inspection</strong>
       <p style={{margin: '6px 0 0', fontSize: '0.9rem'}}>Check that every expected component is present on a board or assembly; verdicts go out over Modbus TCP and MQTT. reCamera Pro all-in-one or reComputer J3011 path.</p>
@@ -53,7 +53,7 @@ Status notes on a card reflect the current state of that solution — please rea
     </div>
   </a>
   <a href="https://www.seeed.cc/solutions/reference-designs/edge_inspection_surface" target="_blank" rel="noopener noreferrer" style={{display: 'block', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '8px', overflow: 'hidden', textDecoration: 'none', color: 'inherit'}}>
-    <img src="/img/recamera-pro-demos/edge_inspection_surface_cover-f66bad1c.webp" alt="Surface defect detection" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
+    <img src="https://files.seeedstudio.com/ReferenceDesign/landpage_asset/edge_inspection_surface/edge_inspection_surface_cover-f66bad1c.webp" alt="Surface defect detection" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
     <div style={{padding: '12px'}}>
       <strong>Surface Defect Detection</strong>
       <p style={{margin: '6px 0 0', fontSize: '0.9rem'}}>Detect surface defects with the reCamera Pro preset (YOLOX-Tiny INT8 on the RV1126B NPU); results on Modbus TCP and optional MQTT.</p>
@@ -66,7 +66,7 @@ Status notes on a card reflect the current state of that solution — please rea
 
 <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '16px', margin: '16px 0'}}>
   <a href="https://www.seeed.cc/solutions/elderly-care-monitoring" target="_blank" rel="noopener noreferrer" style={{display: 'block', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '8px', overflow: 'hidden', textDecoration: 'none', color: 'inherit'}}>
-    <img src="/img/recamera-pro-demos/banner-hero-45636774.jpg" alt="Elderly care monitoring solution" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
+    <img src="https://files.seeedstudio.com/Solution/landpage_asset/elderly-care-monitoring/banner-hero-45636774.jpg" alt="Elderly care monitoring solution" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
     <div style={{padding: '12px'}}>
       <strong>Elderly Care Monitoring</strong>
       <p style={{margin: '6px 0 0', fontSize: '0.9rem'}}>Solution overview: one reCamera Pro handles fall detection and voice call-for-help locally and offline, covering privacy-sensitive areas without a cloud dependency.</p>
@@ -74,7 +74,7 @@ Status notes on a card reflect the current state of that solution — please rea
     </div>
   </a>
   <a href="https://www.seeed.cc/solutions/reference-designs/fall_detection" target="_blank" rel="noopener noreferrer" style={{display: 'block', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '8px', overflow: 'hidden', textDecoration: 'none', color: 'inherit'}}>
-    <img src="/img/recamera-pro-demos/fall_detection_cover-a73fd501.webp" alt="Fall detection" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
+    <img src="https://files.seeedstudio.com/ReferenceDesign/landpage_asset/fall_detection/fall_detection_cover-a73fd501.webp" alt="Fall detection" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
     <div style={{padding: '12px'}}>
       <strong>Fall Detection</strong>
       <p style={{margin: '6px 0 0', fontSize: '0.9rem'}}>On-device pose-based fall alerts over MQTT (reCamera Pro App Center preview path). Assistive alert only — not a certified medical or life-safety system.</p>
@@ -82,7 +82,7 @@ Status notes on a card reflect the current state of that solution — please rea
     </div>
   </a>
   <a href="https://www.seeed.cc/solutions/reference-designs/edge_security" target="_blank" rel="noopener noreferrer" style={{display: 'block', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '8px', overflow: 'hidden', textDecoration: 'none', color: 'inherit'}}>
-    <img src="/img/recamera-pro-demos/edge_security_cover-8ed11923.webp" alt="Edge security intrusion detection" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
+    <img src="https://files.seeedstudio.com/ReferenceDesign/landpage_asset/edge_security/edge_security_cover-8ed11923.webp" alt="Edge security intrusion detection" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
     <div style={{padding: '12px'}}>
       <strong>Edge Security Intrusion Detection</strong>
       <p style={{margin: '6px 0 0', fontSize: '0.9rem'}}>Person-detection intrusion alerts with a local alert workbench; reCamera Pro (vision-generic) or 2002 (vision-edge) modes, aggregated over a shared MQTT hub.</p>
@@ -95,7 +95,7 @@ Status notes on a card reflect the current state of that solution — please rea
 
 <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '16px', margin: '16px 0'}}>
   <a href="https://www.seeed.cc/solutions/reference-designs/parking-entry-exit-counting" target="_blank" rel="noopener noreferrer" style={{display: 'block', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '8px', overflow: 'hidden', textDecoration: 'none', color: 'inherit'}}>
-    <img src="/img/recamera-pro-demos/parking_entry_exit_counting_cover-d0353e52.webp" alt="Parking entry and exit counting" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
+    <img src="https://files.seeedstudio.com/ReferenceDesign/landpage_asset/parking-entry-exit-counting/parking_entry_exit_counting_cover-d0353e52.webp" alt="Parking entry and exit counting" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
     <div style={{padding: '12px'}}>
       <strong>Parking Entry/Exit Counting</strong>
       <p style={{margin: '6px 0 0', fontSize: '0.9rem'}}>Count vehicles crossing a line at car-park entrances on the Pro RV1126B NPU — no external host; vehicles inside and free spaces stream to your system.</p>
@@ -103,7 +103,7 @@ Status notes on a card reflect the current state of that solution — please rea
     </div>
   </a>
   <a href="https://www.seeed.cc/solutions/reference-designs/parking-space-occupancy-detection" target="_blank" rel="noopener noreferrer" style={{display: 'block', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '8px', overflow: 'hidden', textDecoration: 'none', color: 'inherit'}}>
-    <img src="/img/recamera-pro-demos/parking_space_occupancy_detection_cover-17db5541.webp" alt="Parking space occupancy detection" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
+    <img src="https://files.seeedstudio.com/ReferenceDesign/landpage_asset/parking-space-occupancy-detection/parking_space_occupancy_detection_cover-17db5541.webp" alt="Parking space occupancy detection" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
     <div style={{padding: '12px'}}>
       <strong>Parking Space Occupancy Detection</strong>
       <p style={{margin: '6px 0 0', fontSize: '0.9rem'}}>Draw a box per bay on a web page; each bay's occupied/free state is reported over MQTT for guidance signs, wayfinding or billing — no per-bay sensors.</p>
@@ -117,7 +117,7 @@ Status notes on a card reflect the current state of that solution — please rea
 
 <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '16px', margin: '16px 0'}}>
   <a href="https://www.seeed.cc/solutions/smart-retail-store" target="_blank" rel="noopener noreferrer" style={{display: 'block', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '8px', overflow: 'hidden', textDecoration: 'none', color: 'inherit'}}>
-    <img src="/img/recamera-pro-demos/banner-hero-51dfb299.jpg" alt="Smart retail store solution" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
+    <img src="https://files.seeedstudio.com/Solution/landpage_asset/smart-retail-store/banner-hero-51dfb299.jpg" alt="Smart retail store solution" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
     <div style={{padding: '12px'}}>
       <strong>Smart Retail Store</strong>
       <p style={{margin: '6px 0 0', fontSize: '0.9rem'}}>Solution overview: one reCamera Pro per door for access recognition with GPIO-driven relays, plus in-store footfall and heatmap analytics.</p>
@@ -125,7 +125,7 @@ Status notes on a card reflect the current state of that solution — please rea
     </div>
   </a>
   <a href="https://www.seeed.cc/solutions/reference-designs/unmanned_store_access" target="_blank" rel="noopener noreferrer" style={{display: 'block', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '8px', overflow: 'hidden', textDecoration: 'none', color: 'inherit'}}>
-    <img src="/img/recamera-pro-demos/unmanned_store_access_cover-940b1181.webp" alt="Unmanned store access control" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
+    <img src="https://files.seeedstudio.com/ReferenceDesign/landpage_asset/unmanned_store_access/unmanned_store_access_cover-940b1181.webp" alt="Unmanned store access control" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
     <div style={{padding: '12px'}}>
       <strong>Unmanned Store Access</strong>
       <p style={{margin: '6px 0 0', fontSize: '0.9rem'}}>Face-library door unlock: the Pro drives the relay from its GPIO and syncs signed face-library versions from the server.</p>
@@ -142,7 +142,7 @@ Status notes on a card reflect the current state of that solution — please rea
     </div>
   </a>
   <a href="https://www.seeed.cc/solutions/reference-designs/recamera_heatmap_grafana" target="_blank" rel="noopener noreferrer" style={{display: 'block', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '8px', overflow: 'hidden', textDecoration: 'none', color: 'inherit'}}>
-    <img src="/img/recamera-pro-demos/grafana-dashboard-e374aff6.png" alt="Retail heatmap Grafana dashboard" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
+    <img src="https://files.seeedstudio.com/ReferenceDesign/landpage_asset/recamera_heatmap_grafana/grafana-dashboard-e374aff6.png" alt="Retail heatmap Grafana dashboard" style={{width: '100%', height: '150px', objectFit: 'cover', display: 'block'}} />
     <div style={{padding: '12px'}}>
       <strong>Retail Heatmap with Grafana</strong>
       <p style={{margin: '6px 0 0', fontSize: '0.9rem'}}>reCamera Pro 4K people counting, dwell states and entry/exit events over MQTT into a Grafana + InfluxDB heatmap dashboard on a computer or reComputer R1100.</p>
