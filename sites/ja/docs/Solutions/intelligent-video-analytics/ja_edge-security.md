@@ -191,7 +191,7 @@ H.265 および Uniview の **Ultra 265** には対応していません。導�
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeed.co.jp/solutions/reference-designs/edge_security" target="_blank">
-        <strong>参考設計ページで機器選定と構築手順を確認する</strong>
+        <strong>デプロイガイド</strong>
     </a>
 </div>
 
@@ -277,7 +277,7 @@ H.265 および Uniview の **Ultra 265** には対応していません。導�
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/suharvest/edge-security-kit" target="_blank">
-        <strong>GitHub でソースコードと Compose 設定を確認する</strong>
+        <strong>GitHub でソースコードを見る</strong>
     </a>
 </div>
 

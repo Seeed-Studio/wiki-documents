@@ -139,7 +139,7 @@ Uniview カメラは既定で **Ultra 265 / H.265** が有効な場合があり�
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeed.co.jp/solutions/reference-designs/gun_detection_frigate" target="_blank">
-        <strong>リファレンス設計ページで機器選定と導入手順を確認する</strong>
+        <strong>デプロイガイド</strong>
     </a>
 </div>
 
@@ -170,7 +170,7 @@ Uniview カメラは既定で **Ultra 265 / H.265** が有効な場合があり�
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/frigate-on-jetson" target="_blank">
-        <strong>GitHub でソースコードとモデルスクリプトを確認する</strong>
+        <strong>GitHub でソースコードを見る</strong>
     </a>
 </div>
 

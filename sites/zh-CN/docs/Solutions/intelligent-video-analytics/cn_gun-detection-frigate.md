@@ -139,7 +139,7 @@ generated_from: sensecraft-solutions@gun_detection_frigate
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com.cn/solutions/reference-designs/gun_detection_frigate" target="_blank">
-        <strong>在可部署方案页查看完整选型与部署步骤</strong>
+        <strong>部署指南</strong>
     </a>
 </div>
 
@@ -170,7 +170,7 @@ generated_from: sensecraft-solutions@gun_detection_frigate
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/Seeed-Studio/frigate-on-jetson" target="_blank">
-        <strong>在 GitHub 查看源代码与模型脚本</strong>
+        <strong>在 GitHub 查看源代码</strong>
     </a>
 </div>
 
