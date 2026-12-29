@@ -27,7 +27,7 @@ import '/src/css/rebot-wiki-style.css';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Estrutura de design do agente embodied do reBot Arm B601-RS
+# Estrutura de projeto de um agente de IA com corpo físico para o reBot Arm B601-RS
 
 <div align="center">
     <img width={800}
@@ -73,7 +73,7 @@ Este guia mostra como executar o [wrc_demo](https://github.com/TheMoonAstronaut/
 - O runtime de habilidades, o gateway MCP e os backends Mock permitem testar a orquestração de tarefas antes de conectar o hardware.
 
 <p align="center">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent2.PNG" alt="reBot Arm B601-RS embodied agent demonstration" />
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent2.PNG" alt="Demonstração de um agente de IA com corpo físico no reBot Arm B601-RS" />
 </p>
 
 ## Especificações

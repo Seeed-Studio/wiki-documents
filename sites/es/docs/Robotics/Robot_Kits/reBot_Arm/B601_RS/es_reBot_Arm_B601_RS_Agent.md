@@ -27,7 +27,7 @@ import '/src/css/rebot-wiki-style.css';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Marco de diseño del agente embodied del reBot Arm B601-RS
+# Marco de diseño de un agente de IA con cuerpo físico para el reBot Arm B601-RS
 
 <div align="center">
     <img width={800}
@@ -73,7 +73,7 @@ Esta guía muestra cómo ejecutar [wrc_demo](https://github.com/TheMoonAstronaut
 - El runtime de habilidades, la pasarela MCP y los backends Mock permiten probar la orquestación de tareas antes de conectar el hardware.
 
 <p align="center">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent2.PNG" alt="reBot Arm B601-RS embodied agent demonstration" />
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent2.PNG" alt="Demostración de un agente de IA con cuerpo físico en el reBot Arm B601-RS" />
 </p>
 
 ## Especificaciones

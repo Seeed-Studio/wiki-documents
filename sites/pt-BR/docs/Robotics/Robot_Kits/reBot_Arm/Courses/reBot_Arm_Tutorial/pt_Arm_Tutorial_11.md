@@ -327,11 +327,11 @@ O loop de teleoperação é, por padrão, **60 Hz** — completando 60 loops por
 - **O limite superior é determinado pelo tempo do circuito de hardware, não pelo software.** A cadeia acima por si só leva mais de dez milissegundos por loop, então o limite superior prático para este hardware é em torno de 60–100 Hz. Configurar acima disso é inútil: a frequência real não aumentará, e você só verá avisos de estouro de período.
 - **60 Hz já está muito acima do necessário.** Os movimentos conscientes humanos mais rápidos são apenas 5–10 Hz; 60 Hz é como tirar dez instantâneos de cada pequeno movimento, então a densidade de amostragem cobre totalmente a largura de banda da mão.
 
-## 11.9 Prática Hands-On
+## 11.9 Exercício prático
 
 <a id="practice"></a>
 
-## 11.9 Prática Hands-On: Agarrar, Transportar e Posicionar
+## 11.9 Exercício prático: agarrar, transportar e posicionar
 
 A teleoperação é estável, mas "conseguir se mover" e "conseguir trabalhar" ainda exigem prática deliberada. A qualidade dos dados no Capítulo 13 depende da sua proficiência atual. Pratique em três níveis:
 

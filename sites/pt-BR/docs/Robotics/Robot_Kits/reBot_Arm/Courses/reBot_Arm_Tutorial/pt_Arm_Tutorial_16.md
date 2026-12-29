@@ -59,7 +59,7 @@ import '/src/css/rebot-wiki-style.css';
 <a id="overview"></a>
 <a id="configs"></a>
 
-## 16.1 Três Configs-Chave: Tamanho do Batch, Taxa de Aprendizado, Steps
+## 16.1 Três configurações principais: tamanho do lote, taxa de aprendizado e número de etapas
 
 No terminal, execute `nvidia-smi` para verificar sua GPU e VRAM; GPUs de consumo (por exemplo, 3050) também conseguem treinar.
 

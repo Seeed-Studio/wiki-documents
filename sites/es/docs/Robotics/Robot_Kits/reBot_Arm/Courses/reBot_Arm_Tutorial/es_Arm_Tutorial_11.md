@@ -339,11 +339,11 @@ El bucle de teleoperación tiene por defecto **60 Hz** — completa 60 bucles po
 - **El límite superior está determinado por el tiempo del circuito de hardware, no por el software.** La cadena anterior en sí misma tarda más de diez milisegundos por bucle, por lo que el límite superior práctico para este hardware está alrededor de 60–100 Hz. Configurarlo más alto no tiene sentido: la frecuencia real no aumentará y solo verás advertencias de tiempo de periodo excedido.
 - **60 Hz ya supera con creces lo necesario.** Los movimientos humanos conscientes más rápidos son solo de 5–10 Hz; 60 Hz es como tomar diez instantáneas de cada pequeño movimiento, por lo que la densidad de muestreo cubre completamente el ancho de banda de la mano.
 
-## 11.9 Práctica práctica
+## 11.9 Ejercicio práctico
 
 <a id="practice"></a>
 
-## 11.9 Práctica práctica: agarre, transporte y colocación
+## 11.9 Ejercicio práctico: agarre, transporte y colocación
 
 La teleoperación es estable, pero "puede moverse" y "puede trabajar" aún requieren práctica deliberada. La calidad de los datos en el Capítulo 13 depende de tu nivel de destreza actual. Practica en tres niveles:
 

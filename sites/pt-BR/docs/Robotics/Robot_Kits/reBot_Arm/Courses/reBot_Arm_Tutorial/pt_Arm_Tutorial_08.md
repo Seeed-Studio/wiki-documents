@@ -32,7 +32,7 @@ import '/src/css/rebot-wiki-style.css';
     <p>Use o SDK Python para conectar o braço, comandar movimentos, definir posições zero e ler o estado das juntas.</p>
     <div className="hero-actions">
       <a href="#overview">Visão geral do capítulo</a>
-      <a href="#motion">Motion</a>
+      <a href="#motion">Movimento</a>
     </div>
   </div>
 </section>

@@ -91,9 +91,9 @@ Ambas versiones utilizan una estructura mecánica similar y un sistema de softwa
 | **Maximum Payload**    | **2.5 kg**                                                                       | **5 kg**                                                                         |
 | **Repeatability**      | **0.2 mm**                                                                       | **0.1 mm**                                                                       |
 | **Reach**              | 767 mm                                                                           | 754.7 mm                                                                         |
-| **Communication**      | Bus CAN mediante adaptador USB-CAN                                              | Bus CAN mediante adaptador USB-CAN                                              |
-| **Power Supply**       | 24V CC, 15A                                                                      | 48V CC, 12.5A                                                                    |
-| **Actuator Type**      | Damiao DM Planetary Gear Joint Actuators    | RoboStride Quasi-Direct-Drive Joint Actuators  |
+| **Comunicación**      | Bus CAN mediante adaptador USB-CAN                                              | Bus CAN mediante adaptador USB-CAN                                              |
+| **Alimentación**       | 24V CC, 15A                                                                      | 48V CC, 12.5A                                                                    |
+| **Tipo de actuador**      | Actuadores articulares de engranajes planetarios Damiao DM    | Actuadores articulares de accionamiento cuasi directo RoboStride  |
 
 [Comprar un kit B601](/es/robotics/rebot_physical_ai_course_chapter_3/#stage-2) · [Ver modelos de actuadores articulares y enlaces de compra](/es/robotics/rebot_physical_ai_course_chapter_3/#joint-actuators)
 

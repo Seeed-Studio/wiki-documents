@@ -91,9 +91,9 @@ reBot Arm B601 には、次の 2 つのバージョンがあります：
 | **Maximum Payload**    | **2.5 kg**                                                                       | **5 kg**                                                                         |
 | **Repeatability**      | **0.2 mm**                                                                       | **0.1 mm**                                                                       |
 | **Reach**              | 767 mm                                                                           | 754.7 mm                                                                         |
-| **Communication**      | CAN バス（USB-CAN アダプタ経由）                                                | CAN バス（USB-CAN アダプタ経由）                                                |
-| **Power Supply**       | 24V DC, 15A                                                                      | 48V DC, 12.5A                                                                    |
-| **Actuator Type**      | Damiao DM Planetary Gear Joint Actuators    | RoboStride Quasi-Direct-Drive Joint Actuators  |
+| **通信方式**      | CAN バス（USB-CAN アダプタ経由）                                                | CAN バス（USB-CAN アダプタ経由）                                                |
+| **電源**       | 24V DC, 15A                                                                      | 48V DC, 12.5A                                                                    |
+| **アクチュエータの種類**      | Damiao DM 遊星歯車式関節アクチュエータ    | RoboStride 準ダイレクトドライブ式関節アクチュエータ  |
 
 [B601 バンドルを購入する](/ja/robotics/rebot_physical_ai_course_chapter_3/#stage-2) · [関節アクチュエータの型番と購入リンクを見る](/ja/robotics/rebot_physical_ai_course_chapter_3/#joint-actuators)
 

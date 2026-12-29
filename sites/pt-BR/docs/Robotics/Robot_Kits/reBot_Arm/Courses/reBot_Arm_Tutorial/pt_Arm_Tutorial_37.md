@@ -470,7 +470,7 @@ eased = 10 * ratio**3 - 15 * ratio**4 + 6 * ratio**5
 
 Execute cada uma e observe o movimento do efetuador final: a interpolação linear tem trepidações óbvias nas trocas de waypoints, smoothstep inicia e para suavemente, e Jerk Mínimo é extremamente suave em todo o percurso.
 
-### 37.14 Demo 4: Uma Ação Simples de Grasping
+### 37.14 Demonstração 4: uma ação simples de preensão
 
 **Objetivo**: colocar um bloco na cena e completar o fluxo de pick-and-place.
 

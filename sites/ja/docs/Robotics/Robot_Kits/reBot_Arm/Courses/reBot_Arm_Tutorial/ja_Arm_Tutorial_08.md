@@ -32,7 +32,7 @@ import '/src/css/rebot-wiki-style.css';
     <p>Python SDK でアームに接続し、動作指令、ゼロ点設定、関節状態の読み取りを行います。</p>
     <div className="hero-actions">
       <a href="#overview">章の概要</a>
-      <a href="#motion">Motion</a>
+      <a href="#motion">動作</a>
     </div>
   </div>
 </section>

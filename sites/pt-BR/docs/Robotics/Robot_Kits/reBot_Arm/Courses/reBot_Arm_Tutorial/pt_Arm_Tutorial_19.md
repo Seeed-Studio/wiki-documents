@@ -1,6 +1,6 @@
 ---
-description: 'Capítulo 19 do Curso para Iniciantes em IA Física da Seeed — corporificação de robôs e a arquitetura do sistema GR00T: o que é uma corporificação, definições de juntas/estado/ação, modalidades de câmera e linguagem, as janelas de observação e ação, ajuste fino do modelo base, a pilha LeRobot e a posição do reBot Arm no GR00T.'
-title: Capítulo 19 - Corporificação de Robôs e Arquitetura do Sistema GR00T
+description: 'Capítulo 19 do Curso para Iniciantes em IA Física da Seeed: configuração física e de controle do robô e arquitetura do sistema GR00T; o que define a configuração de um robô, definições de juntas/estado/ação, modalidades de câmera e linguagem, janelas de observação e ação, ajuste fino do modelo fundacional, pilha LeRobot e o papel do reBot Arm no GR00T.'
+title: Capítulo 19 - Configuração Física e de Controle do Robô e Arquitetura do Sistema GR00T
 hide_title: true
 keywords:
   - reBot
@@ -29,8 +29,8 @@ import '/src/css/rebot-wiki-style.css';
 <section className="doc-hero doc-hero--single">
   <div>
     <span className="eyebrow">Estágio 4 · Capítulo 19</span>
-    <h1>Embodiment robótico e arquitetura do sistema GR00T</h1>
-    <p>Veja como o embodiment do robô, as modalidades de entrada e as interfaces de controle conectam o LeRobot e o Isaac GR00T.</p>
+    <h1>Configuração física e de controle do robô e arquitetura do sistema GR00T</h1>
+    <p>Veja como a configuração física e de controle do robô, as modalidades de entrada e as interfaces de controle conectam o LeRobot e o Isaac GR00T.</p>
     <div className="hero-actions">
       <a href="#overview">Visão geral do capítulo</a>
       <a href="#architecture">Arquitetura</a>
@@ -38,7 +38,7 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </section>
 
-<p>GR00T é um modelo base <strong>multi‑corpos</strong>: ele é pré-treinado em múltiplos conjuntos de dados de robôs e distingue diferentes hardwares por meio de <strong>Embodiment Tags</strong> e <strong>configuração de modalidades</strong>. Este capítulo explica onde o reBot Arm se encaixa na pilha LeRobot + GR00T e como os componentes colaboram no momento da inferência.</p>
+<p>GR00T é um modelo fundacional compatível com diferentes configurações robóticas: ele é pré-treinado com múltiplos conjuntos de dados de robôs e distingue diferentes tipos de hardware por meio de <strong>Embodiment Tags</strong> e da configuração de modalidades. Este capítulo explica onde o reBot Arm se encaixa na pilha LeRobot + GR00T e como os componentes colaboram durante a inferência.</p>
 
   <div className="image-frame">
     <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-01.png" alt="Visão geral do GR00T" />
@@ -47,13 +47,13 @@ import '/src/css/rebot-wiki-style.css';
 <a id="overview"></a>
 <a id="embodiment"></a>
 
-## 19.1 O que é a Corporificação de um Robô?
+## 19.1 O que define a configuração física e de controle de um robô?
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-02.png" alt="O que é a corporificação de um robô" />
 </div>
 
-**Corporificação** descreve a "identidade física e de controle" de um robô, incluindo:
+**A configuração do robô** descreve sua "identidade física e de controle" e inclui:
 
 - Número de graus de liberdade (DoF) e ordenação das juntas
 - Limites das juntas, relações de engrenagem, modo de controle (posição/torque)
@@ -61,9 +61,9 @@ import '/src/css/rebot-wiki-style.css';
 - Definição do espaço de ação (espaço de juntas vs. espaço cartesiano do efetuador final)
 - Tipo de garra e faixa de abertura/fechamento
 
-O mesmo modelo base GR00T **não pode** aplicar diretamente o vetor de juntas de 6 dimensões do SO-101 ao reBot Arm. Internamente, o modelo usa um **MLP específico por categoria (camada de projeção por corporificação)** para mapear estado/ação de diferentes dimensões para um espaço latente compartilhado e, em seguida, mapear de volta para as dimensões de ação de cada corporificação.
+O mesmo modelo fundacional GR00T **não pode** aplicar diretamente o vetor de juntas de 6 dimensões do SO-101 ao reBot Arm. Internamente, o modelo usa um **MLP específico por categoria (camada de projeção específica para cada configuração robótica)** para mapear estado/ação de diferentes dimensões para um espaço latente compartilhado e, em seguida, mapear de volta para as dimensões de ação de cada corporificação.
 
-No LeRobot / GR00T, a corporificação é especificada via **`embodiment_tag`**. As tags oficiais de pré-treinamento (`EmbodimentTag`) incluem:
+No LeRobot / GR00T, a configuração do robô é especificada por meio de **`embodiment_tag`**. As tags oficiais de pré-treinamento (`EmbodimentTag`) incluem:
 
 - `LIBERO_PANDA`, `DROID`, `SIMPLER_ENV_GOOGLE`, `UNITREE_G1`, `OXE_WIDOWX`, etc.
 - **Novo hardware:** `new_embodiment` / `NEW_EMBODIMENT` (usado ao ajustar finamente o reBot Arm).
@@ -76,7 +76,7 @@ Não existe uma tag oficial chamada `libero_sim`. Não aplique tags de pré-trei
 --policy.embodiment_tag=new_embodiment
 ```
 
-Isso informa ao GR00T: os dados atuais vêm de um novo robô não visto durante o treinamento; use a camada de projeção de nova corporificação para o ajuste fino.
+Isso informa ao GR00T: os dados atuais vêm de um novo robô não visto durante o treinamento; use a camada de projeção para uma nova configuração robótica para o ajuste fino.
 
 <a id="joints-state-action"></a>
 
@@ -214,13 +214,13 @@ Action prediction window:    [A_t, A_{t+1}, ... A_{t+H-1}]
 
 <a id="foundation-model"></a>
 
-## 19.6 Modelo Base e Ajuste Fino
+## 19.6 Modelo Fundacional e Ajuste Fino
 
 <div className="image-frame">
-  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-07.png" alt="Modelo base e ajuste fino" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-07.png" alt="Modelo fundacional e ajuste fino" />
 </div>
 
-### Modelo Base {#foundation-model-definition}
+### Modelo Fundacional {#foundation-model-definition}
 
 **NVIDIA GR00T N1.7-3B** é pré-treinado em dados de múltiplas corporificações em larga escala e possui capacidades gerais de visão-linguagem-ação. Ele pode ser obtido via Hugging Face:
 
@@ -250,7 +250,7 @@ O fluxo de trabalho típico no reBot Arm:
 Durante o fine-tuning:
 
 - O **backbone VLM** é o Cosmos-Reason2-2B; o fine-tuning padrão geralmente congela o LLM e foca em treinar o projetor + cabeça DiT (pico em torno de 35 GB).
-- A **cabeça de ação DiT** e a **camada de projeção de embodiment** se adaptam às dimensões de estado/ação do reBot.
+- A **cabeça de ação DiT** e a **camada de projeção específica para cada configuração robótica** se adaptam às dimensões de estado/ação do reBot.
 - Recomendação de volume de dados: **pelo menos 50 demonstrações bem-sucedidas por tarefa**, e mais para multi-tarefa.
 - VRAM: **40 GB+** para fine-tuning; para placas de 24 GB use LoRA/PEFT, ou execute apenas inferência.
 
@@ -258,7 +258,7 @@ Durante o fine-tuning:
 
 | Método | Descrição |
 | :--- | :--- |
-| Zero-shot | Use `GR00T-N1.7-3B` diretamente; pode funcionar apenas quando a tarefa é extremamente semelhante a um embodiment pré-treinado |
+| Zero-shot | Use `GR00T-N1.7-3B` diretamente; pode funcionar apenas quando a tarefa é extremamente semelhante a uma configuração robótica usada no pré-treinamento |
 | Fine-tuning | O **caminho recomendado** para o reBot Arm; uma pequena quantidade de dados de manipulação em desktop melhora significativamente a taxa de sucesso |
 
 <a id="architecture"></a>
@@ -306,9 +306,9 @@ O sistema reBot GR00T baseado em LeRobot pode ser dividido em quatro camadas:
 
 1. **Imagem** -> codificador visual VLM -> tokens visuais
 2. **Instrução em linguagem** -> tokenizador de texto -> tokens de linguagem
-3. **Estado** -> MLP de codificação de embodiment -> tokens de estado
+3. **Estado** -> MLP de codificação da configuração robótica -> tokens de estado
 4. Fusão de tokens multimodais -> **DiT** denoising iterativo -> variáveis latentes de ação
-5. **MLP de decodificação de embodiment** -> `action_chunk (H x action_dim)`
+5. **MLP de decodificação da configuração robótica** -> `action_chunk (H x action_dim)`
 
 <a id="inference-server"></a>
 
@@ -387,7 +387,7 @@ O Capítulo 20 irá percorrer passo a passo a organização de dados existentes 
 
 ## 19.10 Resumo do Capítulo
 
-- **Embodiment** define a interface física e de controle do robô; o reBot Arm entra no GR00T como `new_embodiment` (não use tags de pré-treinamento como `LIBERO_PANDA` / `DROID`).
+- **A configuração física e de controle** define a interface do robô; o reBot Arm entra no GR00T como `new_embodiment` (não use tags de pré-treinamento como `LIBERO_PANDA` / `DROID`).
 - **Estado / Ação** devem ser estritamente consistentes em todo o dataset, configuração de modalidade e cliente de inferência.
 - **Visão e linguagem** são as duas modalidades de condicionamento de um VLA; a anotação do reBot usa `human.task_description`.
 - **Janela de ação:** `action_horizon=40` do N1.7, juntamente com o RTC, determina o desempenho em tempo real.

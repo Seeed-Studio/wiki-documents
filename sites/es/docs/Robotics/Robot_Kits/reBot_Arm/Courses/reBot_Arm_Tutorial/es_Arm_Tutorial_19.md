@@ -1,6 +1,6 @@
 ---
-description: 'Capítulo 19 del Curso de Introducción a la IA Física de Seeed — encarnación del robot y la arquitectura del sistema GR00T: qué es una encarnación, definiciones de articulaciones/estado/acción, modalidades de cámara y lenguaje, las ventanas de observación y acción, el ajuste fino del modelo fundacional, la pila de LeRobot y la posición del reBot Arm en GR00T.'
-title: Capítulo 19 - Encarnación del Robot y Arquitectura del Sistema GR00T
+description: 'Capítulo 19 del Curso de Introducción a la IA Física de Seeed: configuración física y de control del robot y arquitectura del sistema GR00T; qué define la configuración de un robot, definiciones de articulaciones/estado/acción, modalidades de cámara y lenguaje, ventanas de observación y acción, ajuste fino del modelo fundacional, pila de LeRobot y papel del reBot Arm en GR00T.'
+title: Capítulo 19 - Configuración Física y de Control del Robot y Arquitectura del Sistema GR00T
 hide_title: true
 keywords:
   - reBot
@@ -29,8 +29,8 @@ import '/src/css/rebot-wiki-style.css';
 <section className="doc-hero doc-hero--single">
   <div>
     <span className="eyebrow">Etapa 4 · Capítulo 19</span>
-    <h1>Embodiment robótico y arquitectura del sistema GR00T</h1>
-    <p>Vea cómo el embodiment del robot, las modalidades de entrada y las interfaces de control conectan LeRobot e Isaac GR00T.</p>
+    <h1>Configuración física y de control del robot y arquitectura del sistema GR00T</h1>
+    <p>Vea cómo la configuración física y de control del robot, las modalidades de entrada y las interfaces de control conectan LeRobot e Isaac GR00T.</p>
     <div className="hero-actions">
       <a href="#overview">Descripción del capítulo</a>
       <a href="#architecture">Arquitectura</a>
@@ -38,7 +38,7 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </section>
 
-<p>GR00T es un modelo fundacional <strong>multi-encarnación</strong>: se preentrena con múltiples conjuntos de datos de robots y distingue diferentes hardware mediante <strong>Etiquetas de Encarnación</strong> y <strong>configuración de Modalidad</strong>. Este capítulo explica dónde se sitúa el reBot Arm en la pila LeRobot + GR00T y cómo colaboran los componentes en tiempo de inferencia.</p>
+<p>GR00T es un modelo fundacional compatible con distintas configuraciones robóticas: se preentrena con múltiples conjuntos de datos de robots y distingue diferentes tipos de hardware mediante <strong>Embodiment Tags</strong> y la configuración de modalidades. Este capítulo explica dónde se sitúa el reBot Arm en la pila LeRobot + GR00T y cómo colaboran los componentes durante la inferencia.</p>
 
   <div className="image-frame">
     <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-01.png" alt="GR00T overview" />
@@ -47,13 +47,13 @@ import '/src/css/rebot-wiki-style.css';
 <a id="overview"></a>
 <a id="embodiment"></a>
 
-## 19.1 ¿Qué es la Encarnación de un Robot?
+## 19.1 ¿Qué define la configuración física y de control de un robot?
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-19/ch19-02.png" alt="What is a robot embodiment" />
 </div>
 
-**Encarnación** describe la "identidad física y de control" de un robot, incluyendo:
+**La configuración del robot** describe su "identidad física y de control" e incluye:
 
 - Número de grados de libertad (DoF) y orden de las articulaciones
 - Límites de las articulaciones, relaciones de engranajes, modo de control (posición/par)
@@ -61,9 +61,9 @@ import '/src/css/rebot-wiki-style.css';
 - Definición del espacio de acción (espacio articular vs. espacio cartesiano del efector final)
 - Tipo de pinza y rango de apertura/cierre
 
-El mismo modelo fundacional GR00T **no puede** aplicar directamente el vector articular de 6 dimensiones del SO-101 al reBot Arm. Internamente, el modelo utiliza un **MLP específico por categoría (capa de proyección por encarnación)** para mapear estados/acciones de diferentes dimensiones a un espacio latente compartido y luego volver a mapear a las dimensiones de acción de cada encarnación.
+El mismo modelo fundacional GR00T **no puede** aplicar directamente el vector articular de 6 dimensiones del SO-101 al reBot Arm. Internamente, el modelo utiliza un **MLP específico por categoría (capa de proyección específica para cada configuración robótica)** para mapear estados/acciones de diferentes dimensiones a un espacio latente compartido y luego volver a mapear a las dimensiones de acción de cada encarnación.
 
-En LeRobot / GR00T, la encarnación se especifica mediante **`embodiment_tag`**. Las etiquetas oficiales de preentrenamiento (`EmbodimentTag`) incluyen:
+En LeRobot / GR00T, la configuración del robot se especifica mediante **`embodiment_tag`**. Las etiquetas oficiales de preentrenamiento (`EmbodimentTag`) incluyen:
 
 - `LIBERO_PANDA`, `DROID`, `SIMPLER_ENV_GOOGLE`, `UNITREE_G1`, `OXE_WIDOWX`, etc.
 - **Nuevo hardware:** `new_embodiment` / `NEW_EMBODIMENT` (usado al ajustar finamente el reBot Arm).
@@ -76,7 +76,7 @@ No existe una etiqueta oficial llamada `libero_sim`. No apliques etiquetas de pr
 --policy.embodiment_tag=new_embodiment
 ```
 
-Esto le indica a GR00T: los datos actuales provienen de un nuevo robot no visto durante el entrenamiento; por favor, usa la capa de proyección de nueva encarnación para el ajuste fino.
+Esto le indica a GR00T: los datos actuales provienen de un nuevo robot no visto durante el entrenamiento; por favor, usa la capa de proyección para una nueva configuración robótica para el ajuste fino.
 
 <a id="joints-state-action"></a>
 
@@ -222,7 +222,7 @@ Action prediction window:    [A_t, A_{t+1}, ... A_{t+H-1}]
 
 ### Modelo Fundacional {#foundation-model-definition}
 
-**NVIDIA GR00T N1.7-3B** está preentrenado con datos multi-encarnación a gran escala y posee capacidades generales de visión-lenguaje-acción. Se puede obtener a través de Hugging Face:
+**NVIDIA GR00T N1.7-3B** está preentrenado con datos de múltiples configuraciones robóticas a gran escala y posee capacidades generales de visión-lenguaje-acción. Se puede obtener a través de Hugging Face:
 
 ```text
 nvidia/GR00T-N1.7-3B
@@ -250,7 +250,7 @@ El flujo de trabajo típico en el reBot Arm:
 Durante el fine-tuning:
 
 - El **backbone VLM** es Cosmos-Reason2-2B; el fine-tuning por defecto a menudo congela el LLM y se centra en entrenar el proyector + la cabeza DiT (pico alrededor de 35 GB).
-- La **cabeza de acción DiT** y la **capa de proyección de embodiment** se adaptan a las dimensiones de estado/acción de reBot.
+- La **cabeza de acción DiT** y la **capa de proyección específica para cada configuración robótica** se adaptan a las dimensiones de estado/acción de reBot.
 - Recomendación de volumen de datos: **al menos 50 demostraciones exitosas por tarea**, y más para multi-tarea.
 - VRAM: **40 GB o más** para fine-tuning; para tarjetas de 24 GB usa LoRA/PEFT, o ejecuta solo inferencia.
 
@@ -258,7 +258,7 @@ Durante el fine-tuning:
 
 | Método | Descripción |
 | :--- | :--- |
-| Zero-shot | Usa `GR00T-N1.7-3B` directamente; puede funcionar solo cuando la tarea es extremadamente similar a un embodiment preentrenado |
+| Zero-shot | Usa `GR00T-N1.7-3B` directamente; puede funcionar solo cuando la tarea es extremadamente similar a una configuración robótica incluida en el preentrenamiento |
 | Fine-tuning | La **ruta recomendada** para el reBot Arm; una pequeña cantidad de datos de manipulación de escritorio mejora significativamente la tasa de éxito |
 
 <a id="architecture"></a>
@@ -306,9 +306,9 @@ El sistema reBot GR00T basado en LeRobot se puede dividir en cuatro capas:
 
 1. **Imagen** -> codificador visual VLM -> tokens visuales
 2. **Instrucción en lenguaje** -> tokenizador de texto -> tokens de lenguaje
-3. **Estado** -> MLP de codificación de embodiment -> tokens de estado
+3. **Estado** -> MLP de codificación de la configuración robótica -> tokens de estado
 4. Fusión de tokens multimodales -> **DiT** des-ruido iterativo -> variables latentes de acción
-5. **MLP de decodificación de embodiment** -> `action_chunk (H x action_dim)`
+5. **MLP de decodificación de la configuración robótica** -> `action_chunk (H x action_dim)`
 
 <a id="inference-server"></a>
 
@@ -387,7 +387,7 @@ El Capítulo 20 explicará paso a paso cómo organizar los datos existentes de a
 
 ## 19.10 Resumen del capítulo
 
-- **Embodiment** define la interfaz física y de control del robot; el reBot Arm se une a GR00T como `new_embodiment` (no uses etiquetas de preentrenamiento como `LIBERO_PANDA` / `DROID`).
+- **La configuración física y de control** define la interfaz del robot; el reBot Arm se une a GR00T como `new_embodiment` (no uses etiquetas de preentrenamiento como `LIBERO_PANDA` / `DROID`).
 - **Estado / Acción** deben ser estrictamente coherentes en todo el dataset, la configuración de modalidades y el cliente de inferencia.
 - **Visión y lenguaje** son las dos modalidades de condicionamiento de un VLA; la anotación de reBot usa `human.task_description`.
 - **Ventana de acción:** `action_horizon=40` de N1.7, junto con el RTC, determina el rendimiento en tiempo real.
