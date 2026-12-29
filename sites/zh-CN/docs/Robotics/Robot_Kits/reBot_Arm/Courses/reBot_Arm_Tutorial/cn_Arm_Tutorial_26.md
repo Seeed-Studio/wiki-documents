@@ -23,19 +23,16 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 5 阶段 · 第 26 章 · 实践</span>
-    <h2>26. Pinocchio 与 MeshCat</h2>
-    <p>
-      把坐标变换、运动学和轨迹规划理论应用到真实机器人开发框架。
-    </p>
+    <span className="eyebrow">第 5 阶段 · 第 26 章</span>
+    <h1>Pinocchio 与 MeshCat</h1>
+    <p>用 Pinocchio 计算运动学和轨迹，再通过 MeshCat 查看正解、逆解与轨迹演示。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">安装演示环境</a>
     </div>
   </div>
 </section>
@@ -56,35 +53,50 @@ URDF  ─→  Pinocchio  ─→  结果
 
 Pinocchio 通过读取机器人 URDF 模型，可以完成以下的事情。
 
-<sheet sheet-id="Atqk7d" token="FagLsnhSvhAzRftOoX9cLPsKnTf"></sheet>
+| 能力 | Pinocchio 接口 | 本章用途 |
+| --- | --- | --- |
+| 根据 URDF 构建模型 | `pin.buildModelFromUrdf()` | 加载机械臂模型 |
+| 正运动学 | `pin.forwardKinematics()` | 计算关节配置对应的连杆位姿 |
+| 更新坐标帧 | `pin.updateFramePlacements()` | 读取 `end_link` 位姿 |
+| 坐标帧雅可比 | `pin.getFrameJacobian()` | 用于阻尼最小二乘逆运动学 |
+| SE(3) 指数与对数映射 | `pin.exp6()`、`pin.log6()` | 位姿误差与轨迹插值 |
+| 旋转转换 | `pin.rpy.rpyToMatrix()`、`matrixToRpy()` | 读取和显示姿态 |
 
 接下来使用 rebot-dm 的 pinocchio demo 来进行体验。
+
+<a id="course-topic"></a>
 
 ## 下载安装 demo ，配置环境
 
 按照教程，先完成机械臂的初始化
 
-## **安装 uv（如未安装）**
+### **安装 uv（如未安装）**
 
-```Bash
+```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-## **同步环境（安装所有依赖）**
+### **同步环境（安装所有依赖）**
 
-```Bash
+```bash
 git clone https://github.com/Seeed-Projects/reBotArm_control_py.git
 cd reBotArm_control_py
 uv sync
 ```
 
-<callout emoji="🤖">
+:::tip
+
 **如何切换 Damiao 和 Robostride 电机配置**  
  修改 `config/rebotarm_dm.yaml`（达妙）或 `config/rebotarm_rs.yaml`（Robostride）配置文件，并在代码中加载对应的配置。
-</callout>
+
+:::
 
 ## 正运动学 meshCat 可视化 demo
-<iframe width="560" height="315" src="https://www.youtube.com/embed/wVBwBnDO6X8?si=HSc4UqpDKHEg5Y43" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<div className="video-container">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/wVBwBnDO6X8?si=HSc4UqpDKHEg5Y43" title="MeshCat 正运动学演示" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
+
 ```Plain Text
 uv run ./example/sim/fk_sim.py
 
@@ -96,7 +108,7 @@ uv run ./example/sim/fk_sim.py
 #机械臂模型随之运动
 ```
 
-## 正运动学计算demo解析
+### 正运动学计算demo解析
 
 对于正运动学fk_sim.py，是一条 **直通式正运动学链路**：关节角 → Pinocchio FK → 末端位姿 + MeshCat 渲染
 
@@ -105,7 +117,11 @@ uv run ./example/sim/fk_sim.py
 </div>
 
 ## 逆运动学 meshCat 可视化 demo
-<iframe width="560" height="315" src="https://www.youtube.com/embed/4B9ngX8e7x4?si=Ork_DT-A9zlxfEmU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<div className="video-container">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/4B9ngX8e7x4?si=Ork_DT-A9zlxfEmU" title="MeshCat 逆运动学演示" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
+
 ```Plain Text
 uv run ./example/sim/ik_sim.py
 
@@ -119,7 +135,7 @@ uv run ./example/sim/ik_sim.py
 
 ```
 
-## 逆运动学计算demo解析
+### 逆运动学计算demo解析
 
 1. **输入目标** — 用户给出末端期望的位置（xyz）和姿态（roll/pitch/yaw），程序将其构建成一个 SE3 位姿对象。
 2. **加载模型** — 从配置文件读取 URDF，构建机器人的运动学模型，确定末端执行器在哪个帧上。
@@ -135,7 +151,11 @@ uv run ./example/sim/ik_sim.py
 </div>
 
 ## 轨迹规划 meshCat 可视化 demo
-<iframe width="560" height="315" src="https://www.youtube.com/embed/B5gz1Me78nQ?si=HDzRq-WhDX6N78V5" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<div className="video-container">
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/B5gz1Me78nQ?si=HDzRq-WhDX6N78V5" title="MeshCat 轨迹规划演示" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
+
 ```Plain Text
 uv run python example/sim/traj_sim.py
 
@@ -149,32 +169,43 @@ uv run python example/sim/traj_sim.py
 
 ```
 
-## 轨迹规划 meshCat 可视化 demo 解析
+### 轨迹规划 meshCat 可视化 demo 解析
 
-## SE(3) 位姿
+#### SE(3) 位姿
 
-<grid>
-<column width-ratio="0.333333">
+<div className="course-comparison">
+
+<div>
+
 **是什么**
 SE(3) = **位置 + 朝向**，三维刚体"现在是什么状态"的完整描述。
 - `S` 行列式 = 1
 - `E` 保欧氏距离
 - `3` 三维空间
-</column>
-<column width-ratio="0.333333">
+
+</div>
+
+<div>
+
 **类比**
 停车场里一辆车：
 - **位置** = 在 P3 车位
 - **朝向** = 车头朝外
 - 这两个合起来，就是车当前的 SE(3) 位姿
-</column>
-<column width-ratio="0.333333">
+
+</div>
+
+<div>
+
 **自由度**
 - 位置 3 个数（上下、左右、前后）
 - 朝向 3 个数（怎么转的）
 - 一共 **6 DOF**
-</column>
-</grid>
+
+</div>
+
+
+</div>
 
 **矩阵写法（4×4 齐次矩阵）**
 
@@ -189,7 +220,7 @@ T = [ R  t ]
 
 **例子:位置变了 → `t` 变；朝向变了 → `R` 变。**
 
-## **轨迹生成**
+#### **轨迹生成**
 
  **sampler 生成稠密 SE(3) 位姿时刻表**。
 
@@ -201,8 +232,10 @@ T = [ R  t ]
 
 **核心思想**：几何（路径）与时间（节奏）解耦，输出全是 SE(3)，不含关节信息，留给 CLIK 反解。
 
-<grid>
-<column width-ratio="0.500000">
+<div className="course-comparison">
+
+<div>
+
 **车在 P3（位置 5,0,0），车头朝东（不转）**
 ```Plain Text
 [ 1  0  0 | 5 ]
@@ -211,8 +244,11 @@ T = [ R  t ]
 [---------+---]
 [ 0  0  0 | 1 ]
 ```
-</column>
-<column width-ratio="0.500000">
+
+</div>
+
+<div>
+
 **车挪到 P3 不变，车头改朝北（绕 z 轴转 90°）**
 ```Plain Text
 [ 0 -1  0 | 5 ]
@@ -221,10 +257,13 @@ T = [ R  t ]
 [---------+---]
 [ 0  0  0 | 1 ]
 ```
-</column>
-</grid>
 
-## CLIK
+</div>
+
+
+</div>
+
+#### CLIK
 
 第 4 步：log6 误差 → 反馈信号
 
@@ -260,7 +299,7 @@ T = [ R  t ]
 
 **运行方式**：
 
-```Bash
+```bash
 uv run python example/8_arm_traj_control.py
 
 #用法A

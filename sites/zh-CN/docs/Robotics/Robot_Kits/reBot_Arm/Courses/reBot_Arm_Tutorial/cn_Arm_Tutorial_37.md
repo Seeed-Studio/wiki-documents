@@ -23,19 +23,16 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_3
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 8 阶段 · 第 37 章 · 理论与实践</span>
-    <h2>37. MuJoCo 中的运动学与轨迹控制</h2>
-    <p>
-      机器人控制有两大坐标系，理解它们的区别是一切运动规划的起点。
-    </p>
+    <span className="eyebrow">第 8 阶段 · 第 37 章</span>
+    <h1>MuJoCo 中的运动学与轨迹控制</h1>
+    <p>在 MuJoCo 中读取末端位姿，练习正逆运动学、轨迹插值和关节限制。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">实践演示</a>
     </div>
   </div>
 </section>
@@ -90,13 +87,13 @@ import 'katex/dist/katex.min.css';
 
 定义了一个名为 `tcp` 的 site，固定在夹爪末端：
 
-```XML
+```xml
 <site name="tcp" pos="-0.105 0 0" size="0.008" rgba="1 0.34 0.16 1"/>
 ```
 
 `tcp` 是 Tool Center Point 的缩写——工具中心点，即夹爪抓取物体的那个点。`pos="-0.105 0 0"` 表示它沿 X 轴向前 10.5cm，`size="0.008"` 是显示半径。MuJoCo 在每次 `mj_forward` 或 `mj_step` 后，会把所有 site 的世界坐标写入 `data.site_xpos` 和 `data.site_xmat`：
 
-```Python
+```python
 import mujoco
 import numpy as np
 
@@ -194,7 +191,7 @@ q(t) = q0 + (q1 - q0) * ratio       # ratio 在 [0, 1] 之间
 
 reBot Arm 使用的是 smoothstep 插值（三次 Hermite），在`_execute_joint_path` 方法中：
 
-```Python
+```python
 ratio = self._clamp((now - t0) / (t1 - t0), 0.0, 1.0)
 eased = ratio * ratio * (3.0 - 2.0 * ratio)
 q = q0 + (q1 - q0) * eased
@@ -222,7 +219,7 @@ q = q0 + (q1 - q0) * eased
 
 在笛卡尔空间中线性插值末端位姿，每一步用 IK 转回关节角：
 
-```Python
+```python
 for t in np.linspace(0, 1, n_steps):
     target_pos = start_pos + (end_pos - start_pos) * t
     q = solve_ik(target_pos, current_q)
@@ -254,7 +251,7 @@ s(t) = 10*t^3 - 15*t^4 + 6*t^5       # t 在 [0, 1] 之间
 
 reBot Arm 当前使用 smoothstep（三次 Hermite），它在平滑度和计算量之间取得了很好的平衡。如果需要更高精度，可以替换为 Minimum Jerk：
 
-```Python
+```python
 def minimum_jerk(ratio):
     return 10 * ratio**3 - 15 * ratio**4 + 6 * ratio**5
 
@@ -276,7 +273,7 @@ reBot Arm 的默认配置：
 
 `_execute_joint_path` 的核心循环：
 
-```Python
+```python
 period = 1.0 / self.command_hz  # 1/60 = 0.0167s
 
 while True:
@@ -307,7 +304,7 @@ while True:
 
 reBot Arm 的 6 个关节和夹爪的限位定义在 MJCF 中 IK 求解时，每步更新都会通过 `clamp_ros` 方法将关节角限制在范围内：
 
-```Python
+```python
 def ros_to_mujoco_position(self, value: float) -> float:
     mapped = float(value) * self.scale + self.offset
     if self.lower is not None:
@@ -321,7 +318,7 @@ def ros_to_mujoco_position(self, value: float) -> float:
 
 轨迹执行时，每个关节指令都附带速度上限 `vlim`：
 
-```Python
+```python
 msg = JointMotorCmd()
 msg.use_pos = True
 msg.use_vlim = True
@@ -340,13 +337,17 @@ msg.vlim = float(self.max_joint_speed)  # 1.4 rad/s
 
 如果指定的 `duration` 小于最短时间，机械臂会以 `max_joint_speed` 全速运动，可能在终点前还没到位就结束了——所以 `duration` 要留足余量。
 
+<a id="course-topic"></a>
+
+## 实践 Demo
+
 ### Demo 1：正运动学
 
 目标：输入一组关节角，计算并显示末端（TCP）位姿。这个 Demo 不需要启动 ROS2，
 
 纯 MuJoCo Python 调用，验证关节角到末端位置的映射对不对。
 
-```Python
+```python
 DM：
 cd ~/ReBot_Arm_DigitalTwin_DM/reBotArmController_ROS2-main
 source scripts/source_rebotarm_env.sh
@@ -396,7 +397,7 @@ Demo 1 是纯计算：加载 MJCF 模型 -> 设置关节角 -> `mj_forward` 算�
 
 运行前需要先启动仿真栈：
 
-```Bash
+```bash
 RS：
 cd ~/ReBot_Arm_DigitalTwin_RS
 ./scripts/start_rs_sim.sh
@@ -430,19 +431,19 @@ error 表示 IK 求解末端位置与目标相差的距离（毫米）。启动�
 1. 确保仿真栈正在运行
 2. 运行脚本
 
-```Bash
+```bash
 ./rebotarm start web
 ```
 
 1. 观察 MuJoCo viewer 中机械臂的运动
 
-   <figure view-type="Preview"><source name="2026-08-19 17-21-02.mkv" mime="video/x-matroska" origin-height="1080.000000" origin-width="1920.000000" size="1083127" token="QrcgbsSEoozgaTxDaiQcaYo5n94"/></figure>
+   {/* 视频公开地址待补充。原始附件记录：<figure view-type="Preview"><source name="2026-08-19 17-21-02.mkv" mime="video/x-matroska" origin-height="1080.000000" origin-width="1920.000000" size="1083127" token="QrcgbsSEoozgaTxDaiQcaYo5n94"/></figure> */}
 
 **对比实验**：如果想对比线性插值和 smoothstep 的差异，可以修改
 
 `sim_task_server.py` 中 `_execute_joint_path` 的插值函数：
 
-```Python
+```python
 # 线性插值（会有抖动）
 eased = ratio
 
@@ -475,7 +476,7 @@ eased = 10 * ratio**3 - 15 * ratio**4 + 6 * ratio**5
 
 运行：
 
-```Bash
+```bash
 # 终端 1：启动物理仿真（需要 physics grasp 模式才能抓取物体）
 ./scripts/start_rebot_mujoco_all.sh
 
@@ -483,9 +484,9 @@ eased = 10 * ratio**3 - 15 * ratio**4 + 6 * ratio**5
 ./rebotarm start web
 ```
 
-<figure view-type="Preview"><source name="2026-08-19 17-03-15.mkv" mime="video/x-matroska" origin-height="1080.000000" origin-width="1920.000000" size="1943371" token="QkLSbjmFjonhknxoQcUcF40inqf"/></figure>
+{/* 视频公开地址待补充。原始附件记录：<figure view-type="Preview"><source name="2026-08-19 17-03-15.mkv" mime="video/x-matroska" origin-height="1080.000000" origin-width="1920.000000" size="1943371" token="QkLSbjmFjonhknxoQcUcF40inqf"/></figure> */}
 
-### FAQ
+## FAQ
 
 **Q1: IK 求解失败（error > 20mm）怎么办？**
 
@@ -497,7 +498,7 @@ eased = 10 * ratio**3 - 15 * ratio**4 + 6 * ratio**5
 
 解决方法：调整目标位置，或增大 `ik_tolerance` 和 `ik_damping`：
 
-```Bash
+```bash
 ros2 launch rebotarm_mujoco mujoco_sim_task_server.launch.py \
   ik_tolerance:=0.010 ik_damping:=0.05
 ```
@@ -512,7 +513,7 @@ ros2 launch rebotarm_mujoco mujoco_sim_task_server.launch.py \
 
 物理模式下 PD 力矩过大。降低 `arm_torque_limit`：
 
-```Bash
+```bash
 ros2 launch rebotarm_mujoco mujoco_physics_grasp.launch.py \
   arm_torque_limit:=10.0
 ```
@@ -528,7 +529,7 @@ ros2 launch rebotarm_mujoco mujoco_physics_grasp.launch.py \
 
 **Q5: 如何在运动学模式和物理模式之间切换？**
 
-```Bash
+```bash
 # 运动学模式（直接写 qpos，无物理交互）
 MUJOCO_GRASP_MODE=kinematic ./scripts/start_rebot_mujoco_all.sh
 

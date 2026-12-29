@@ -28,51 +28,35 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_4/
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 2 · Chapter 4 · Theory</span>
-    <h2>4. Fundamentals of Robotic Arms and Joint Actuators</h2>
-    <p>
-      Chapter 4 of the Seeed Physical AI Beginner's Course — fundamentals of robotic arms
-      and joint actuators, including safety ranges, structure, reducers, encoders, and DM/RS motor
-      control modes.
-    </p>
+    <span className="eyebrow">Stage 2 · Chapter 4</span>
+    <h1>Fundamentals of Robotic Arms and Joint Actuators</h1>
+    <p>Learn how workspace limits, joint actuators, and motor control modes affect safe operation.</p>
     <div className="hero-actions">
-      <a href="#safety-range">Safety range</a>
+      <a href="#hardware-needed-for-this-stage">Hardware for this stage</a>
       <a href="#dm-control-modes">Control modes</a>
     </div>
   </div>
 </section>
 
-### Hardware needed for this stage
+<a id="overview"></a>
 
-What to prepare for this stage. The complete list for every stage is in [Chapter 3](/robotics/rebot_physical_ai_course_chapter_3/).
+<section className="section-card">
 
-**Main control unit**
+## Hardware for This Stage {#hardware-needed-for-this-stage}
 
-| Item | Buy | Qty |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
+Prepare one host computer and one reBot Arm B601. Choose either the DM or the RS version.
 
-A desktop or laptop is also required: Ubuntu 22.04, GTX 4080 or better with 12GB+ VRAM, 16GB+ RAM.
+[Check host requirements in Chapter 3](/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [View the Stage 2 hardware list and purchase links](/robotics/rebot_physical_ai_course_chapter_3/#stage-2)
 
-**For this stage**
+</section>
 
-| Item | Buy | Qty |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-
+<a id="safety-range"></a>
 
 ## 4.1 Robotic Arm Safety Range and Workspace
-
-<section id="safety-range" className="section-card">
-  <div className="section-title">
-    <span>Safety</span>
-    <h2>4.1 Robotic Arm Safety Range and Workspace</h2>
-  </div>
 
 Understanding the parameters in the table below is the foundation for safely using a robotic arm:
 
@@ -107,15 +91,9 @@ Mechanical limits are physical hard boundaries determined by the mechanical stru
 Even though the joints of the robotic arm all have mechanical limits, you should still pay attention to the motion range of different joints to prevent joint motors from stalling for extended periods due to exceeding the motion range.
 :::
 
-</section>
+<a id="structure"></a>
 
 ## 4.2 Introduction to the Basic Structure of a Robotic Arm
-
-<section id="structure" className="section-card">
-  <div className="section-title">
-    <span>Structure</span>
-    <h2>4.2 Introduction to the Basic Structure of a Robotic Arm</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-03.jpg" alt="Basic structure of a robotic arm" />
@@ -131,15 +109,9 @@ Even though the joints of the robotic arm all have mechanical limits, you should
 | Wrist | The part containing motors 4, 5, and 6, located between the end gripper and forearm | Rotates about the wrist center axis (X-axis) | Enables the wrist end to rotate about its own central axis |
 | Gripper | The part containing motor 7, mounted on the wrist | Translational opening/closing | Enables the robotic arm to grasp objects |
 
-</section>
+<a id="joint-actuator"></a>
 
 ## 4.3 Joint Actuator
-
-<section id="joint-actuator" className="section-card">
-  <div className="section-title">
-    <span>Actuator</span>
-    <h2>4.3 Joint Actuator</h2>
-  </div>
 
 A joint actuator consists of **driver → motor → reducer → bearing/output flange → robot link**, while at the same time **encoder/torque sensor → controller → driver** forms closed-loop control.
 
@@ -147,15 +119,9 @@ A joint actuator consists of **driver → motor → reducer → bearing/output f
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-04.jpg" alt="Joint actuator" />
 </div>
 
-</section>
+<a id="reducer"></a>
 
 ## 4.4 Reducer
-
-<section id="reducer" className="section-card">
-  <div className="section-title">
-    <span>Reducer</span>
-    <h2>4.4 Reducer</h2>
-  </div>
 
 The original torque output by a motor is usually very small, but through gears with a reduction ratio `i`, the output torque is amplified by a factor of `i`.
 
@@ -325,15 +291,9 @@ There is no absolute sense of "which is more advanced" between the two. For a ro
 And for robotic arms oriented toward human-robot interaction, imitation learning, and reinforcement learning, QDD's low mechanical impedance and high backdrivability are particularly attractive, because the dynamic characteristics of the robotic arm are closer to the state of "the motor directly driving the load," which is conducive to high-dynamic motion and force interaction control.
 :::
 
-</section>
+<a id="encoder"></a>
 
 ## 4.5 Encoder
-
-<section id="encoder" className="section-card">
-  <div className="section-title">
-    <span>Encoder</span>
-    <h2>4.5 Encoder</h2>
-  </div>
 
 An encoder is used to measure rotation angle. Common types include incremental encoders, multi-turn absolute position encoders, and single-turn absolute position encoders. Both Damiao (DM) motors and Lingzu (RS) motors contain 2 single-turn absolute position magnetic encoders. The encoder resolution is 14 bits for both.
 
@@ -366,15 +326,9 @@ If the steering wheel turns 10 times but the wheels only turn 9.8 times, the sys
 
 The motor does not lose position after power-off because the absolute encoder saves the current position. Upon re-powering, it reads the angles on the motor side and output side, then recovers the position through reduction ratio verification.
 
-</section>
+<a id="interfaces"></a>
 
 ## 4.6 Motor Interface and Wiring
-
-<section id="interfaces" className="section-card">
-  <div className="section-title">
-    <span>Interfaces</span>
-    <h2>4.6 Motor Interface and Wiring</h2>
-  </div>
 
 ### DM Motor Interface and Wiring
 
@@ -387,17 +341,11 @@ The motor does not lose position after power-off because the absolute encoder sa
 
 | Name | Image | Function |
 | :--- | :--- | :--- |
-| XT30 (2+2) | ![XT30 2+2](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-09.png) | 1. Connect the power supply through the XT30(2+2)-F plug power cable, with a rated voltage of 24V, to power the motor. <br/>2. Connect external control devices through the CAN communication terminal, which can receive CAN control commands and feed back motor status information. <br/>3. The motor contains two power interfaces, either interface (including the CAN communication terminal) can be used independently, or multiple motors can be connected in series for convenient wiring. |
+| XT30 (2+2) | ![XT30 2+2](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-4/ch4-09.png) | 1. Connect the power supply through the XT30(2+2)-F plug power cable, to power the motor. Check the [B601-RS power requirements in Chapter 6](/robotics/rebot_physical_ai_course_chapter_6/#power-requirements). <br/>2. Connect external control devices through the CAN communication terminal, which can receive CAN control commands and feed back motor status information. <br/>3. The motor contains two power interfaces, either interface (including the CAN communication terminal) can be used independently, or multiple motors can be connected in series for convenient wiring. |
 
-</section>
+<a id="dm-control-modes"></a>
 
 ## 4.7 DM Motor Control Modes
-
-<section id="dm-control-modes" className="section-card">
-  <div className="section-title">
-    <span>DM Control Modes</span>
-    <h2>4.7 DM Motor Control Modes</h2>
-  </div>
 
 The electronic speed controller converts the received CAN data into control variables for calculation, obtaining a torque value as the current reference for the current loop. The current loop ultimately reaches the given torque current according to its adjustment law.
 
@@ -500,15 +448,9 @@ The final output torque of the motor is mainly determined jointly by the followi
 - **kp_vel**: Directly determines the dynamic acceleration torque.
 - **ki_vel**: Determines the anti-load-disturbance capability during the constant velocity segment.
 
-</section>
+<a id="rs-control-modes"></a>
 
 ## 4.8 Different Modes of RS Motors
-
-<section id="rs-control-modes" className="section-card">
-  <div className="section-title">
-    <span>RS Control Modes</span>
-    <h2>4.8 Different Modes of RS Motors</h2>
-  </div>
 
 ### Motion Control Mode
 
@@ -622,15 +564,9 @@ The final output torque of the motor is mainly determined jointly by the followi
 - **ki_vel**: Determines the anti-load-disturbance capability during the constant velocity segment.
 - **Torque protection**: Limits the desired output torque.
 
-</section>
+<a id="emergency-stop"></a>
 
 ## 4.9 Emergency Stop and Abnormal Power-Off Principles
-
-<section id="emergency-stop" className="section-card">
-  <div className="section-title">
-    <span>Safety</span>
-    <h2>4.9 Emergency Stop and Abnormal Power-Off Principles</h2>
-  </div>
 
 :::danger Emergency stop rules
 1. **Abnormal shaking must be immediately powered off.** High-frequency shaking means the motor is outputting high-frequency forward and reverse torques, and if the power is not immediately cut off, it may lead to motor damage.
@@ -639,7 +575,5 @@ The final output torque of the motor is mainly determined jointly by the followi
 
 3. **Abnormal situations such as sudden falling of the robotic arm must be immediately powered off** to prevent other unexpected situations.
 :::
-
-</section>
 
 </div>

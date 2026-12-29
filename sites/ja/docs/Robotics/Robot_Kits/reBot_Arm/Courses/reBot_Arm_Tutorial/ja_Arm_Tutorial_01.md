@@ -26,29 +26,24 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 1 · 第 1 章 · 理論</span>
-    <h2>1. ロボットと Physical AI を知る</h2>
-    <p>
-      Seeed Physical AI ビギナーコース第 1 章 — ロボットとロボットアームとは何か、自由度、そして従来型制御・模倣学習・VLA の違いを理解します。
-      </p>
+    <span className="eyebrow">ステージ 1 · 第1章</span>
+    <h1>ロボットと Physical AI を知る</h1>
+    <p>ロボットがどのように知覚し、判断し、行動するかを学び、ロボットアーム上で従来型制御、模倣学習、VLA を比較します。</p>
     <div className="hero-actions">
-    <a href="#objectives">学習目標</a>
+      <a href="#objectives">学習目標</a>
       <a href="#paradigms">制御パラダイム</a>
-      </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<a id="overview"></a>
+<a id="objectives"></a>
 
 ## 1.1 学習目標
-
-<section id="objectives" className="section-card">
-  <div className="section-title">
-    <span>目標</span>
-    <h2>1.1 学習目標</h2>
-  </div>
 
 この章を学び終えると、次のことができるようになります：
 
@@ -60,15 +55,9 @@ import '/src/css/rebot-wiki-style.css';
 6. 完全なエンボディドインテリジェンスロボットアームシステムの構成を説明できる。
 7. エンボディドインテリジェンスシステム全体における reBot Arm の役割を理解できる。
 
-</section>
+<a id="robot"></a>
 
 ## 1.2 ロボットとは？
-
-<section id="robot" className="section-card">
-  <div className="section-title">
-    <span>基礎</span>
-    <h2>1.2 ロボットとは？</h2>
-  </div>
 
 ロボットは、人間のような見た目をした機械であるとは限りません。機能の観点から見ると、ロボットとは次のことができるシステムです：
 
@@ -100,15 +89,9 @@ import '/src/css/rebot-wiki-style.css';
 
 一方ロボットは、通常、より強力な状態認識、プログラム制御、タスク実行能力を備えています。例えばロボットアームは、異なる目標位置に応じて複数の関節を制御し、さまざまな姿勢に動かすことができます。
 
-</section>
+<a id="arm"></a>
 
 ## 1.3 ロボットアームとは？
-
-<section id="arm" className="section-card">
-  <div className="section-title">
-    <span>基礎</span>
-    <h2>1.3 ロボットアームとは？</h2>
-  </div>
 
 ロボットアームは、複数の関節とリンクから構成されるロボット機構です。複数の関節の協調運動によってエンドエフェクタを所定の位置と姿勢に導き、把持、搬送、組み立て、研磨、溶接などのタスクを完了します。
 
@@ -145,15 +128,9 @@ import '/src/css/rebot-wiki-style.css';
 
 ロボットアームは、リンク長、関節の可動範囲、特異姿勢、干渉などの要因の影響も受けます。
 
-</section>
+<a id="paradigms"></a>
 
 ## 1.4 従来型制御・模倣学習・VLA
-
-<section id="paradigms" className="section-card">
-  <div className="section-title">
-  <span>パラダイム</span>
-    <h2>1.4 従来型制御・模倣学習・VLA</h2>
-    </div>
 
 ロボットアームは、さまざまな方法で動作（アクション）を得ることができます。
 
@@ -189,22 +166,14 @@ import '/src/css/rebot-wiki-style.css';
 左側の赤いブロックを箱の中に入れてください。
 :::
 
-</section>
+<a id="role"></a>
 
 ## 1.5 本コースにおける reBot Arm の役割
-
-<section id="role" className="section-card">
-  <div className="section-title">
-    <span>実習プラットフォーム</span>
-    <h2>1.5 本コースにおける reBot Arm の役割</h2>
-  </div>
 
 reBot Arm は、本コース全体を通した共通の実習プラットフォームです。今後はこれを用いて次のことを行います：
 
 <div className="image-frame" style={{margin: '0.5rem 0'}}>
   <img width={560} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-1/ch1-08.png" alt="The role of reBot Arm" />
 </div>
-
-</section>
 
 </div>

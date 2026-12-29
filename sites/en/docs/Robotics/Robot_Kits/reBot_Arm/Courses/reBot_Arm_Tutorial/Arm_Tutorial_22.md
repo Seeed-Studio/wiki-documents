@@ -25,25 +25,21 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_22/
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 4 · Chapter 22 · Theory &amp; Practice</span>
-    <h2>22. GR00T Inference and Real-Robot Deployment</h2>
-    <p>
-      Chapter 22 of the Seeed Physical AI Beginner's Course — the end-to-end loop,
-      decoupling inference and control, single-machine vs distributed, camera/state/language inputs,
-      action chunk output, latency, action buffering and RTC, safety limits, evaluation, and the
-      stage project.
-    </p>
+    <span className="eyebrow">Stage 4 · Chapter 22</span>
+    <h1>GR00T Inference and Real-Robot Deployment</h1>
+    <p>Connect GR00T inference to arm control and verify the inputs, action outputs, latency, and safety limits before evaluating the task.</p>
     <div className="hero-actions">
-      <a href="#loop">End-to-end loop</a>
+      <a href="#overview">Chapter overview</a>
       <a href="#safety">Safety</a>
-      <a href="#project">Stage project</a>
     </div>
   </div>
 </section>
+
+<a id="overview"></a>
 
 <div className="sensecraft-banner">
   <div className="sensecraft-banner__copy">
@@ -63,21 +59,15 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-<section className="section-card">
-  <p>Chapter 21 covered fine-tuning and the basic real-robot commands; this chapter zooms in on <strong>inference deployment</strong>: how the inference side and control side are decoupled, how to choose between single-machine and distributed, how inputs/outputs are aligned, and latency, async buffering, safety limits, and task evaluation. Finally, the stage project "place the test tube into the left rack" runs through the entire pipeline.</p>
+<p>Chapter 21 covered fine-tuning and the basic real-robot commands; this chapter zooms in on <strong>inference deployment</strong>: how the inference side and control side are decoupled, how to choose between single-machine and distributed, how inputs/outputs are aligned, and latency, async buffering, safety limits, and task evaluation. Finally, the stage project "place the test tube into the left rack" runs through the entire pipeline.</p>
 
   <div className="image-frame">
     <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-01.png" alt="GR00T inference and real-robot deployment" />
   </div>
-</section>
+
+<a id="loop"></a>
 
 ## 22.1 What Does the End-to-End Loop Look Like?
-
-<section id="loop" className="section-card">
-  <div className="section-title">
-    <span>End-to-end loop</span>
-    <h2>22.1 What Does the End-to-End Loop Look Like?</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-02.png" alt="End-to-end loop" />
@@ -117,15 +107,9 @@ User language instruction L (e.g. place the test tube into the left rack)
 | Language | `--task` sentence pattern close to training annotations |
 | Action | `n_action_steps` ≤ training `chunk_size` (N1.7 commonly 40) |
 
-</section>
+<a id="decoupling"></a>
 
 ## 22.2 Decoupling the Inference Side and Control Side
-
-<section id="decoupling" className="section-card">
-  <div className="section-title">
-    <span>Decoupling</span>
-    <h2>22.2 Decoupling the Inference Side and Control Side</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-03.png" alt="Decoupling the inference side and control side" />
@@ -152,15 +136,9 @@ Corresponding form: by default the in-process `groot` policy; advanced use can b
 
 **Decoupling principle:** the control side is unaware of the model's internal structure; the inference side does not directly operate motors. The interface contract is only "observation in, action chunk out."
 
-</section>
+<a id="deployment"></a>
 
 ## 22.3 Single-Machine vs. Distributed Deployment
-
-<section id="deployment" className="section-card">
-  <div className="section-title">
-    <span>Deployment</span>
-    <h2>22.3 Single-Machine vs. Distributed Deployment</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-04.png" alt="Single-machine vs distributed deployment" />
@@ -199,15 +177,9 @@ Suitable scenarios: lab GPU separated from production arm, multiple arms sharing
 
 **Selection advice:** first get the stage project running on a single machine; after confirming success rate, split to distributed.
 
-</section>
+<a id="inputs"></a>
 
 ## 22.4 Camera, State, and Language Inputs
-
-<section id="inputs" className="section-card">
-  <div className="section-title">
-    <span>Inputs</span>
-    <h2>22.4 Camera, State, and Language Inputs</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-05.png" alt="Camera, state, and language inputs" />
@@ -242,15 +214,9 @@ Requirements:
 - Clear object reference ("left rack" must be visually distinguishable).
 - Do not suddenly switch to a complex composite instruction never seen in training.
 
-</section>
+<a id="action-chunk"></a>
 
 ## 22.5 Action Chunk Output
-
-<section id="action-chunk" className="section-card">
-  <div className="section-title">
-    <span>Output</span>
-    <h2>22.5 Action Chunk Output</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-06.png" alt="Action chunk output" />
@@ -274,15 +240,9 @@ Control-side execution strategy:
 
 If relative actions are enabled (`use_relative_actions`), the control side must restore them to absolute joint commands using the same rules as training; the gripper is usually excluded from relative.
 
-</section>
+<a id="latency"></a>
 
 ## 22.6 Network and Inference Latency
-
-<section id="latency" className="section-card">
-  <div className="section-title">
-    <span>Latency</span>
-    <h2>22.6 Network and Inference Latency</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-07.png" alt="Network and inference latency" />
@@ -307,15 +267,9 @@ Rules of thumb:
 - **Distributed:** if RTT is unstable, first turn off RTC for synchronous debugging, then gradually enable async.
 - Do not solve latency by "enlarging `chunk_size`" — the window is fixed by training.
 
-</section>
+<a id="buffering"></a>
 
 ## 22.7 Action Buffering and Asynchronous Inference
-
-<section id="buffering" className="section-card">
-  <div className="section-title">
-    <span>Buffering</span>
-    <h2>22.7 Action Buffering and Asynchronous Inference</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-08.png" alt="Action buffering and asynchronous inference" />
@@ -346,15 +300,9 @@ lerobot-rollout \
 
 If jitter/twitch appears, first set `--inference.rtc.enabled=false`, confirm the synchronous path is healthy, then enable RTC.
 
-</section>
+<a id="safety"></a>
 
 ## 22.8 Real-Robot Safety Limits
-
-<section id="safety" className="section-card">
-  <div className="section-title">
-    <span>Safety</span>
-    <h2>22.8 Real-Robot Safety Limits</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-09.png" alt="Real-robot safety limits" />
@@ -375,15 +323,9 @@ Debug checklist:
 2. On policy rollout, first use a short `--duration` to confirm no runaway.
 3. On abnormal motion, e-stop immediately, record the current `task`, camera frames, and state, then review data and modality.
 
-</section>
+<a id="evaluation"></a>
 
 ## 22.9 VLA Task Evaluation
-
-<section id="evaluation" className="section-card">
-  <div className="section-title">
-    <span>Evaluation</span>
-    <h2>22.9 VLA Task Evaluation</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-10.png" alt="VLA task evaluation" />
@@ -413,15 +355,9 @@ Debug checklist:
 4. `embodiment_tag`, relative-action switch.
 5. Insufficient data coverage -> return to Chapter 20 to collect more.
 
-</section>
+<a id="project"></a>
 
 ## 22.10 Stage Project: Place the Test Tube into the Left Rack
-
-<section id="project" className="section-card">
-  <div className="section-title">
-    <span>Stage project</span>
-    <h2>22.10 Stage Project: Place the Test Tube into the Left Rack</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-11.png" alt="Stage project" />
@@ -487,15 +423,9 @@ lerobot-rollout \
 - [ ] E-stop and soft limits work; motion can be cut off manually on abnormal behavior.
 - [ ] Record success rate and decide the next step is more data or tuning `n_action_steps` / RTC.
 
-</section>
+<a id="summary"></a>
 
 ## 22.11 Chapter Summary
-
-<section id="summary" className="section-card">
-  <div className="section-title">
-    <span>Summary</span>
-    <h2>22.11 Chapter Summary</h2>
-  </div>
 
 - **Decoupling:** the control side handles capture and execution, the inference side handles VLA forward pass; the interface is observation -> Action Chunk.
 - **Deployment:** start single-machine, then go distributed as needed; distributed needs extra attention to network latency.
@@ -505,7 +435,5 @@ lerobot-rollout \
 - **Evaluation:** success rate + failure attribution; the stage project validates the "language -> real-robot action" closed loop.
 
 You have now completed the full path from VLA theory, data, fine-tuning, to **GR00T real-robot deployment**. For future iteration, prioritize collecting data for failure scenarios rather than blindly lengthening training steps.
-
-</section>
 
 </div>

@@ -24,47 +24,35 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 3 · Capítulo 17 · Teoría y práctica</span>
-    <h2>17. Inferencia en Robot Real, Evaluación e Iteración de Datos</h2>
-    <p>
-      Capítulo 17 del Curso de Introducción a la IA Física de Seeed: flujo de datos de inferencia,
-      preprocesamiento y desnormalización, inicio de la inferencia, ejecución de fragmentos de acción, seguridad,
-      evaluación de la tasa de éxito, pruebas de generalización, análisis de fallos y recopilación de datos impulsada por fallos.
-      collection.
-    </p>
+    <span className="eyebrow">Etapa 3 · Capítulo 17</span>
+    <h1>Inferencia en robot real, evaluación e iteración de datos</h1>
+    <p>Ejecute una política entrenada en el brazo, revise los límites de seguridad y use las tasas de éxito y los fallos para orientar la siguiente recolección de datos.</p>
     <div className="hero-actions">
+      <a href="#overview">Descripción del capítulo</a>
       <a href="#start-inference">Inferencia</a>
-      <a href="#evaluation">Evaluación</a>
-      <a href="#data-iteration">Iteración</a>
     </div>
   </div>
 </section>
 
+<a id="overview"></a>
+
 ## 17.1 Flujo de Datos de Inferencia
 
-<section id="inference-flow" className="section-card">
-  <div className="section-title">
-    <span>Flujo</span>
-    <h2>17.1 Flujo de Datos de Inferencia: Entenderlo en un Solo Diagrama</h2>
-  </div>
+<a id="inference-flow"></a>
+
+## 17.1 Flujo de Datos de Inferencia: Entenderlo en un Solo Diagrama
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-17/ch17-01.png" alt="Inference data flow" />
 </div>
 
-</section>
+<a id="preprocessing"></a>
 
 ## 17.2 Preprocesamiento y Desnormalización
-
-<section id="preprocessing" className="section-card">
-  <div className="section-title">
-    <span>Preprocesamiento</span>
-    <h2>17.2 Preprocesamiento y Desnormalización</h2>
-  </div>
 
 Durante el entrenamiento el modelo consume datos normalizados; durante la inferencia debes seguir **las mismas reglas** tanto para la entrada como para la salida:
 
@@ -77,15 +65,9 @@ Durante el entrenamiento el modelo consume datos normalizados; durante la infere
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-17/ch17-02.png" alt="Preprocessing and de-normalization" />
 </div>
 
-</section>
+<a id="start-inference"></a>
 
 ## 17.3 Inicio de la Inferencia en Robot Real
-
-<section id="start-inference" className="section-card">
-  <div className="section-title">
-    <span>Inferencia</span>
-    <h2>17.3 Inicio de la Inferencia en Robot Real</h2>
-  </div>
 
 Usa `lerobot-record` para cargar la política; los parámetros del robot y de la cámara son idénticos a los de la recopilación:
 
@@ -131,42 +113,24 @@ lerobot-record \
 - `--dataset.episode_time_s=60`: máximo 60 segundos por episodio. Ajústalo según la duración de la tarea; por ejemplo, agarrar un cangrejo de río y meterlo en una caja lleva ~20-30 segundos, así que pon 30-40 para dejar margen. Si quieres probar el modelo sin tener que esperar, ponlo muy largo (por ejemplo, 300), ya que hay un intervalo entre episodios.
 - `--dataset.reset_time_s=10`: 10 segundos entre episodios para que puedas recolocar los objetos (durante la evaluación, mantén el estado inicial lo más consistente posible).
 
-</section>
+<a id="chunk-execution"></a>
 
 ## 17.4 Ejecución de Fragmentos de Acción
-
-<section id="chunk-execution" className="section-card">
-  <div className="section-title">
-    <span>Ejecución</span>
-    <h2>17.4 Ejecución de Fragmentos de Acción</h2>
-  </div>
 
 - Una inferencia produce un fragmento de acción de 100 pasos; **solo se ejecutan en lazo abierto los primeros n pasos** (`n_action_steps`), luego se vuelve a observar: las predicciones más lejanas son menos fiables.
 - Cuando el ensamblado temporal está activado (`temporal_ensemble_coeff`), la acción en cada instante es un promedio ponderado de múltiples predicciones, con casi cero vibración.
 - Si el robot real parece "entrecortado", probablemente se deba al hueco de cómputo entre fragmentos: el fragmento antiguo termina y el nuevo aún no se ha calculado. Aumentar `n_action_steps` puede ayudar, a costa de una menor resistencia a perturbaciones.
 
-</section>
+<a id="safety"></a>
 
 ## 17.5 Seguridad: Límites, Límites de Velocidad y Parada de Emergencia
-
-<section id="safety" className="section-card">
-  <div className="section-title">
-    <span>Seguridad</span>
-    <h2>17.5 Seguridad: Límites, Límites de Velocidad y Parada de Emergencia</h2>
-  </div>
 
 - **Usa siempre ESC para detener**; no uses Ctrl+C. Antes de detener, deja que el brazo termine el fragmento de acción actual o devuélvelo manualmente a una postura segura para evitar que se detenga en el aire en una posición cargada.
 - Está siempre listo para cortar la alimentación; si el brazo se comporta de forma anómala, es necesaria una desconexión de emergencia.
 
-</section>
+<a id="evaluation"></a>
 
 ## 17.6 Evaluación: Tasa de Éxito y Tiempo de Finalización
-
-<section id="evaluation" className="section-card">
-  <div className="section-title">
-    <span>Evaluación</span>
-    <h2>17.6 Evaluación: Tasa de Éxito y Tiempo de Finalización</h2>
-  </div>
 
 Fija las condiciones iniciales, ejecuta 20 pruebas consecutivas y registra cada una.
 
@@ -174,15 +138,9 @@ Fija las condiciones iniciales, ejecuta 20 pruebas consecutivas y registra cada 
 - **Tiempo de finalización:** comprueba la estabilidad: ¿las ejecuciones exitosas tienen duraciones similares? Una velocidad inconsistente significa que la política "duda".
 - En las ejecuciones fallidas — **no te limites a anotar una ✗** — registra el tipo de fallo.
 
-</section>
+<a id="generalization"></a>
 
 ## 17.7 Pruebas de Generalización
-
-<section id="generalization" className="section-card">
-  <div className="section-title">
-    <span>Generalización</span>
-    <h2>17.7 Pruebas de Generalización</h2>
-  </div>
 
 Después de probar bajo condiciones estándar, varía las condiciones una por una y observa cuánto cae la tasa de éxito (ACT con 50 episodios no tendrá una gran generalización; recomendamos añadir datos).
 
@@ -194,15 +152,9 @@ Después de probar bajo condiciones estándar, varía las condiciones una por un
 
 El objetivo de las pruebas de generalización no es demostrar lo fuerte que es el modelo, sino **delimitar su frontera de capacidad**: úsalo libremente dentro de esa frontera; complementa datos y expándela gradualmente más allá.
 
-</section>
+<a id="failure-analysis"></a>
 
 ## 17.8 Análisis de Tipos de Fallo
-
-<section id="failure-analysis" className="section-card">
-  <div className="section-title">
-    <span>Fallos</span>
-    <h2>17.8 Análisis de Tipos de Fallo</h2>
-  </div>
 
 | Tipo de fallo | Causa más probable | Contramedida |
 | :--- | :--- | :--- |
@@ -214,15 +166,9 @@ El objetivo de las pruebas de generalización no es demostrar lo fuerte que es e
 **Descarta primero problemas de configuración y luego sospecha de problemas de datos**: el movimiento aleatorio es una enfermedad de configuración; el no-puede-alcanzar es una enfermedad de datos.
 :::
 
-</section>
+<a id="data-iteration"></a>
 
 ## 17.9 Iteración de Datos: Recopilación de Datos Impulsada por Fallos
-
-<section id="data-iteration" className="section-card">
-  <div className="section-title">
-    <span>Iteración</span>
-    <h2>17.9 Iteración de Datos: Recopilación de Datos Impulsada por Fallos</h2>
-  </div>
 
 El paso final del bucle: convertir los fallos en datos:
 
@@ -235,7 +181,5 @@ El paso final del bucle: convertir los fallos en datos:
 </div>
 
 Con esto, el bucle cerrado desde el inicio del capítulo queda completamente completo: teleoperación, recopilación, inspección, entrenamiento, inferencia, evaluación, iteración; esta canalización se reutiliza tal cual para cualquier tarea nueva. Ese es el resultado principal de la Etapa 3.
-
-</section>
 
 </div>

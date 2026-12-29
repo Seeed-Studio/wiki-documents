@@ -27,20 +27,16 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_30/
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 6 · Chapter 30 · Elective</span>
-    <h2>30. Voice and Multimodal Interaction</h2>
-    <p>
-      Chapter 30 of the Seeed Physical AI Beginner's Course — an elective voice and multimodal interaction project: a reSpeaker microphone array with DOA sound-source tracking plus Groq Whisper speech recognition and Llama intent understanding to voice-control the reBot Arm, from hardware wiring to the command-line reference.
-    </p>
+    <span className="eyebrow">Stage 6 · Chapter 30</span>
+    <h1>Voice and Multimodal Interaction</h1>
+    <p>Connect reSpeaker to the reBot Arm and run both sound-source tracking and voice control.</p>
     <div className="hero-actions">
       <a href="#overview">Chapter overview</a>
-      <a href="#hardware">Hardware</a>
       <a href="#setup">Environment setup</a>
-      <a href="#modes">Interaction modes</a>
     </div>
   </div>
 </section>
@@ -120,15 +116,17 @@ You speak / make a sound
 ## 30.2 Hardware Preparation
 
 ### What to Prepare
-| Component | Model | Qty | General Function | Purchase Recommendation |
-| ---- | ---- | ---- | ---- | ---- |
-| Robotic Arm | reBot Arm B601-DM | 1 | The "body" to execute motions | [Official Seeed Studio](https://www.seeedstudio.com/reBot-Arm-B601-DM-Bundle.html) |
-| Microphone Array | reSpeaker XVF3800 | 1 | Capture sound and detect direction | [Official Seeed Studio](https://www.seeedstudio.com/ReSpeaker-XVF3800-4-Mic-Array-With-XIAO-ESP32S3-p-6489.html) |
-| Host PC | Ubuntu 22.04 PC | 1 | The "brain" running programs | x86_64 architecture |
-| USB Cable | USB-A to USB-C | 2 | Device connection | Usually included with device |
-| Woodworking Clamp | 3 inch or larger | 2 | Fix the base of robotic arm | [Official Seeed Studio](https://www.seeedstudio.com/6-Inch-G-Clamp-p-6912.html)   |
-| Power Supply | 24V 15A (XT30 connector) | 1 | Power the robotic arm |  [Official Seeed Studio](https://www.seeedstudio.com/reBot-Arm-B601-DM-Bundle.html)  |
 
+| Component | Model or requirement | Qty. | Purpose |
+| --- | --- | :---: | --- |
+| Robotic arm | reBot Arm B601-DM | 1 | Perform the motions |
+| Microphone array | reSpeaker XVF3800 | 1 | Capture speech and detect sound direction |
+| Host PC | x86_64 computer running Ubuntu 22.04 | 1 | Run the project |
+| USB cables | USB-A to USB-C | 2 | Connect the arm and the microphone array |
+| Woodworking clamps | 3 inches or larger | 2 | Secure the arm base |
+| Power supply | 24 V DC, 14.6 A rated, XT30 connector | 1 | Power the arm |
+
+[View the B601-DM bundle in Chapter 3](/robotics/rebot_physical_ai_course_chapter_3/#stage-2) · [View the voice interaction accessories](/robotics/rebot_physical_ai_course_chapter_3/#voice-accessories)
 
 #### Why this hardware
 

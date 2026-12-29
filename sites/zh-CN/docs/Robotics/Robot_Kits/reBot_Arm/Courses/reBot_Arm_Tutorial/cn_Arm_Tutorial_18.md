@@ -19,53 +19,35 @@ createdAt: '2026-10-09'
 updatedAt: '2026-10-09'
 url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_18/
 ---
-import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 4 阶段 · 第 18 章 · 理论</span>
-    <h2>18. 多模态学习与 VLA 基础</h2>
-    <p>
-      在前面的章节中，你已经用 ACT（Action Chunking with Transformers） 等策略，在 reBot Arm 上完成了「看图像 → 输出关节动作」的模仿学习。这类方法通常针对单一任务训练：模型只学会「把红色方块放进盒子」这一种行为，换任务就要重新采集数据、重新训练。
-    </p>
+    <span className="eyebrow">第 4 阶段 · 第 18 章</span>
+    <h1>多模态学习与 VLA 基础</h1>
+    <p>从 ACT 过渡到融合视觉、语言与动作的 VLA，理解不同任务对策略的要求。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#本阶段需要的硬件">硬件准备</a>
+      <a href="#course-topic">视觉、语言与动作</a>
     </div>
   </div>
 </section>
 
-### 本阶段需要的硬件
+<a id="本阶段需要的硬件"></a>
 
-本阶段需要准备的硬件如下。全部阶段的完整清单见 [第 3 章](/cn/robotics/rebot_physical_ai_course_chapter_3/)。
+<section className="section-card">
 
-**主控单元**
+## 本阶段硬件
 
-| 硬件 | 购买 | 数量 |
-| :--- | :---: | :---: |
-| [Jetson Orin Nano Super 8G](https://detail.tmall.com/item.htm?abbucket=14&id=712054933688&mi_id=0000b4o7-mmwtJhlvCEhSP4viA7xIJPisw8IuibhHvzfMNs&rn=79312731d60820183c59a45a12571cae&skuId=6114111210073&spm=a1z10.5-b.w4011-22390330418.113.43ae1734XfPvdN) | 🛒 | 1 |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://detail.tmall.com/item.htm?abbucket=14&id=957845742837&mi_id=0000pv-h8DvXhmbEW2jrasWWe-BhFP2E5HGxD4KpP2RKKpE&rn=79312731d60820183c59a45a12571cae&skuId=6281653119238&spm=a1z10.5-b.w4011-22390330418.169.43ae1734XfPvdN) | 🛒 | 1 |
+可沿用第三阶段的主控、主从臂、相机与支架。使用 Jetson 时，请按第 3 章核对第四阶段的支持范围。
 
-另外还需要一台台式机或笔记本:Ubuntu 22.04、GTX 4080 以上(12G 显存以上)、16GB 以上内存。
+[查看第 3 章的主控配置](/cn/robotics/rebot_physical_ai_course_chapter_3/#overview) · [查看本阶段清单与购买入口](/cn/robotics/rebot_physical_ai_course_chapter_3/#stage-4)
 
-**本阶段**
-
-| 硬件 | 购买 | 数量 |
-| :--- | :---: | :---: |
-| reBot Arm B601 DM/RS | <ArmPurchaseButtons compact product="B601-DM/RS" tmallUrl="https://detail.tmall.com/item.htm?abbucket=14&amp;id=1042412233386&amp;pisk=hfB-eJgryJp7dpE0kCCZSVvHso4GO9xBAMSEAU9WrvHdSNMoK34UpwLAfQqP-wfvJZ_vPTVy-v3dlMmkO9YhpLJedubwHPmyhH-INJYBNKN2IpvYSR2GDjMMkoI3zPDG0hK6d3TWPIZvjHmWdBTCcoKBx4TBPwsbDH8XVetBREsXqHcSRwO5cntpf3tBOUTXl3-Mde_BdoIXuHpBRw9QDi_myQZrrVRZdRLqSbSWkAIVHCgMWgLjdP622R86OGGp7T_cATXygfN9LifOJ6_UsjJRA_9Wjgy-Hds5iHzFKoGQT151j1D_OTU1eOCdg4MFLWfcFtAZPkXzI61P7swqa_WdAisVljZYIJfhiTdZ3PBfZ_JwUKesDz1vPsAhnW4zLlPW0_z8BPiDyhp2DFqJ2XleOn-vSoExTXRW0nLg2blETBtV.&amp;rn=b08f608734893daceae119d7e15a5f39&amp;skuId=6279331210830&amp;spm=a1z10.5-b.w4011-22390330418.66.1f361734SN96R4" /> | 1 |
-| [reBot Arm 102 Leader臂](https://detail.tmall.com/item.htm?id=1049936833505&mi_id=0000deS0kaEXxZ9O6WXy0cSAEHEHfnKrWbWirotbP9Xhjxs&skuId=6284021463060&spm=a21xtw.29978516.0.0&xxc=shop) | 🛒 | 1 |
-| [720P单目腕部相机](https://item.taobao.com/item.htm?spm=tbpc.boughtlist.suborder_itemtitle.1.7f132e8dPCwpJg&id=617129515352&mi_id=0000k7qsnCECCU2kXKj6V7MgFsw_44nBLwqzX8T-u3ohAIo) | 🛒 | 1 |
-| [1080P海康](https://item.taobao.com/item.htm?spm=tbpc.boughtlist.suborder_itemtitle.1.597c2e8dP8ScuS&id=644467575802&mi_id=0000E7DNQZM7JtHvCuXtvuUvf3q78cE2O2k0nvBTzlWbND4) | 🛒 | 1 |
-| 腕部相机支架 | — | 1 |
-| [海康相机俯拍支架](https://item.taobao.com/item.htm?spm=tbpc.boughtlist.suborder_itemtitle.1.49cb2e8dt6KH1K&id=797067194359&mi_id=0000qWvzUV0CAietxWIGsLRo68nEdNUwWmvnKFhXbqbu1Ac) | 🛒 | 1 |
-
+</section>
 
 <a id="overview"></a>
 
@@ -77,7 +59,6 @@ import 'katex/dist/katex.min.css';
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-18cn/ch18-01cn.jpg" alt="" />
 </div>
 
----
 
 ## 什么是多模态模型
 
@@ -112,7 +93,8 @@ import 'katex/dist/katex.min.css';
               └─────────────────────┘
 ```
 
----
+
+<a id="course-topic"></a>
 
 ## Vision、Language 和 Action
 
@@ -132,7 +114,6 @@ import 'katex/dist/katex.min.css';
 
 VLA 与纯视觉策略的关键区别：**语言成为条件变量**。训练时，每条演示轨迹都绑定一段任务描述；推理时，用户只需更换指令文本，无需更换模型权重（在数据覆盖范围内）。
 
----
 
 ##  VLM 与 VLA 的区别
 
@@ -151,7 +132,6 @@ VLA 与纯视觉策略的关键区别：**语言成为条件变量**。训练时
 
 Isaac GR00T N1.7 在架构上复用了 VLM 的能力：其骨干网络是 **Cosmos-Reason2-2B**（基于 Qwen3-VL 架构，取代 N1.6 的 Eagle 骨干），负责编码图像与语言，再接一个 **Diffusion Transformer（DiT）动作头**，把语义表示解码为连续动作块（action chunk）。因此 GR00T 既是 VLA，也内嵌了强大的 VLM 表征能力。
 
----
 
 ## ACT 与 VLA 的区别
 
@@ -180,7 +160,6 @@ ACT 的核心技巧是 **Action Chunking**：一次预测未来若干步动作�
 
 **迁移路径**：如果你已有 reBot Arm 的 ACT 数据集（LeRobot v2 格式），第 20 章只需补充语言标注和 Modality 配置，即可用于 GR00T 微调，无需重新采集全部演示。
 
----
 
 ## 语言条件机器人任务
 
@@ -216,7 +195,6 @@ ACT 的核心技巧是 **Action Chunking**：一次预测未来若干步动作�
 2. 同类任务保持句式一致，例如统一用「把 X 放到 Y」
 3. 避免一条数据对应多种说法，微调初期越一致越好
 
----
 
 ##  单任务、多任务和泛化
 
@@ -239,7 +217,6 @@ VLA 的「泛化」分几个层次，不要混为一谈：
 
 对 reBot Arm 用户，现实预期是：**微调后可在已采集的多种语言任务间切换**；对全新物体或全新句式，仍需补充演示数据。
 
----
 
 ## 连续动作与动作 Token
 
@@ -249,7 +226,7 @@ VLA 的「泛化」分几个层次，不要混为一谈：
 
 机器人控制量有两种主流表示：
 
-## 连续动作（Continuous Actions）
+### 连续动作（Continuous Actions）
 
 直接输出浮点数向量，例如 6 个关节角 + 1 个夹爪开合度：
 
@@ -261,7 +238,7 @@ action = [q1, q2, q3, q4, q5, q6, gripper]   # shape: (7,)
 - **缺点**：高维空间回归难度大
 - **GR00T 采用**：DiT + Flow Matching 在连续空间去噪，输出动作块
 
-## 动作 Token（Discretized Actions）
+### 动作 Token（Discretized Actions）
 
 把连续值量化成离散符号，像语言模型预测下一个 token：
 
@@ -278,7 +255,6 @@ action_tokens = [tok_42, tok_17, tok_89, ...]
 2. **LeRobot 的 `--policy.use_relative_actions=true`** 是框架层开关：对关节维做 `action − state` 的相对变换。这**不等于**论文里的 Relative EEF，也不是「N1.7 默认推荐」。reBot Arm 走关节空间（`NON_EEF`）时，该开关只是 LeRobot 的可选预处理，不要写成「与 GR00T 预训练设计一致」。
 3. 夹爪等非关节量常用 `relative_exclude_joints` 保持绝对控制。相对关节轨迹更平滑，但长期执行可能漂移。
 
----
 
 ##  VLA 的能力与局限
 
@@ -286,14 +262,14 @@ action_tokens = [tok_42, tok_17, tok_89, ...]
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-18cn/ch18-09cn.jpg" alt="" />
 </div>
 
-## 能力
+### 能力
 
 - **语言驱动**：一条模型、多种任务，换指令即可切换行为
 - **视觉鲁棒性**：大规模预训练带来比小型 ACT 更好的场景理解
 - **跨任务迁移**：相似句式、相似物体之间可共享表征
 - **动作块预测**：一次推理输出多步，适合实时控制（配合 RTC 推理策略）
 
-## 局限
+### 局限
 
 - **算力需求高**：N1.7-3B **微调推荐 40 GB+ 显存**（H100 / L40；默认只训 projector + DiT head 峰值约 35 GB；官方仿真微调教程要求 ≥ 48 GB）。**推理**才是 16 GB+（RTX 4090 可推理）。24 GB 卡做全量微调基本不可行，除非 LoRA / PEFT 等高效微调。
 - **数据格式更复杂**：除 LeRobot 标准字段外，需 `modality.json`、embodiment tag
@@ -309,7 +285,6 @@ action_tokens = [tok_42, tok_17, tok_89, ...]
 | 多任务、语言交互、愿意投入 GPU 与标注 | VLA / GR00T |
 | 已有 ACT 数据、想扩展多任务 | 在现有 LeRobot 数据上补语言 → GR00T 微调 |
 
----
 
 ## 本章小结
 

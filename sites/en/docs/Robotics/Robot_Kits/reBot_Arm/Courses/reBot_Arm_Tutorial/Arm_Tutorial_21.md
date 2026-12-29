@@ -24,25 +24,21 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_21/
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 4 · Chapter 21 · Practice</span>
-    <h2>21. Fine-tuning the reBot Arm with Isaac GR00T</h2>
-    <p>
-      Chapter 21 of the Seeed Physical AI Beginner's Course — environment setup,
-      downloading the foundation model, dataset path, single-GPU and multi-GPU fine-tuning,
-      monitoring VRAM and loss, saving checkpoints, real-robot inference, troubleshooting, and
-      training tips.
-    </p>
+    <span className="eyebrow">Stage 4 · Chapter 21</span>
+    <h1>Fine-tuning the reBot Arm with Isaac GR00T</h1>
+    <p>Fine-tune Isaac GR00T on your dataset, inspect the training logs, and select a checkpoint for inference.</p>
     <div className="hero-actions">
-      <a href="#environment">Environment</a>
+      <a href="#overview">Chapter overview</a>
       <a href="#single-gpu">Fine-tuning</a>
-      <a href="#inference">Inference</a>
     </div>
   </div>
 </section>
+
+<a id="overview"></a>
 
 <div className="sensecraft-banner">
   <div className="sensecraft-banner__copy">
@@ -62,21 +58,15 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-<section className="section-card">
-  <p>This chapter is based on <strong>LeRobot + GR00T N1.7</strong> (<code>nvidia/GR00T-N1.7-3B</code>). Please ensure the dataset from Chapter 20 is ready.</p>
+<p>This chapter is based on <strong>LeRobot + GR00T N1.7</strong> (<code>nvidia/GR00T-N1.7-3B</code>). Please ensure the dataset from Chapter 20 is ready.</p>
 
   <div className="image-frame">
     <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-01.png" alt="Fine-tuning with Isaac GR00T" />
   </div>
-</section>
+
+<a id="environment"></a>
 
 ## 21.1 Environment Setup
-
-<section id="environment" className="section-card">
-  <div className="section-title">
-    <span>Environment</span>
-    <h2>21.1 Environment Setup</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-02.png" alt="Environment setup" />
@@ -136,15 +126,9 @@ huggingface-cli login
 wandb login   # optional, for training curve visualization
 ```
 
-</section>
+<a id="foundation-model"></a>
 
 ## 21.2 Downloading the Foundation Model
-
-<section id="foundation-model" className="section-card">
-  <div className="section-title">
-    <span>Model</span>
-    <h2>21.2 Downloading the Foundation Model</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-03.png" alt="Downloading the foundation model" />
@@ -173,15 +157,9 @@ Specify in training arguments:
 The current LeRobot only supports GR00T **N1.7**. N1.5 requires pinning the old version `lerobot==0.5.1`, which is not covered in this tutorial.
 :::
 
-</section>
+<a id="dataset-path"></a>
 
 ## 21.3 Configuring the Dataset Path
-
-<section id="dataset-path" className="section-card">
-  <div className="section-title">
-    <span>Dataset path</span>
-    <h2>21.3 Configuring the Dataset Path</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-04.png" alt="Configuring the dataset path" />
@@ -206,15 +184,9 @@ export DATASET_REPO_ID="${HF_USER}/rebot_vla_pick_cube"
 
 Ensure the dataset on Hub includes `meta/modality.json` (created in Chapter 20).
 
-</section>
+<a id="single-gpu"></a>
 
 ## 21.4 Starting Single-GPU Fine-tuning
-
-<section id="single-gpu" className="section-card">
-  <div className="section-title">
-    <span>Fine-tuning</span>
-    <h2>21.4 Starting Single-GPU Fine-tuning</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-05.png" alt="Single-GPU fine-tuning" />
@@ -278,15 +250,9 @@ To save locally only without uploading to Hub:
 --policy.push_to_hub=false
 ```
 
-</section>
+<a id="multi-gpu"></a>
 
 ## 21.5 Starting Multi-GPU Fine-tuning
-
-<section id="multi-gpu" className="section-card">
-  <div className="section-title">
-    <span>Multi-GPU</span>
-    <h2>21.5 Starting Multi-GPU Fine-tuning</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-06.png" alt="Multi-GPU fine-tuning" />
@@ -333,15 +299,9 @@ accelerate launch \
   --job_name=rebot_groot_multi_gpu
 ```
 
-</section>
+<a id="monitoring"></a>
 
 ## 21.6 Monitoring VRAM, Loss, and Training Logs
-
-<section id="monitoring" className="section-card">
-  <div className="section-title">
-    <span>Monitoring</span>
-    <h2>21.6 Monitoring VRAM, Loss, and Training Logs</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-07.png" alt="Monitoring VRAM, loss, and training logs" />
@@ -377,15 +337,9 @@ tail -f ${OUTPUT_DIR}/logs/*.log
 
 Or view the W&B offline/online dashboard.
 
-</section>
+<a id="checkpoints"></a>
 
 ## 21.7 Saving Checkpoints
-
-<section id="checkpoints" className="section-card">
-  <div className="section-title">
-    <span>Checkpoints</span>
-    <h2>21.7 Saving Checkpoints</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-08.png" alt="Saving checkpoints" />
@@ -421,15 +375,9 @@ huggingface-cli upload ${REPO_ID} \
   outputs/train/${REPO_ID}/checkpoints/last/pretrained_model
 ```
 
-</section>
+<a id="inference"></a>
 
 ## 21.8 Real-robot Inference and Evaluation
-
-<section id="inference" className="section-card">
-  <div className="section-title">
-    <span>Inference</span>
-    <h2>21.8 Real-robot Inference and Evaluation</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-09.png" alt="Real-robot inference and evaluation" />
@@ -502,15 +450,9 @@ lerobot-rollout \
 
 If RTC causes jitter, set `--inference.rtc.enabled=false`. `queue_threshold` is recommended at 2-5 (setting it to 0 triggers re-inference too often and tends to jitter).
 
-</section>
+<a id="troubleshooting"></a>
 
 ## 21.9 Troubleshooting FAQ
-
-<section id="troubleshooting" className="section-card">
-  <div className="section-title">
-    <span>Troubleshooting</span>
-    <h2>21.9 Troubleshooting FAQ</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-10.png" alt="Troubleshooting FAQ" />
@@ -556,15 +498,9 @@ Ensure the driver version meets PyTorch CUDA requirements.
 
 Usually caused by camera key names at evaluation time not matching training. Check `--robot.cameras` key names.
 
-</section>
+<a id="improvements"></a>
 
 ## 21.10 Training Improvement Suggestions
-
-<section id="improvements" className="section-card">
-  <div className="section-title">
-    <span>Improvements</span>
-    <h2>21.10 Training Improvement Suggestions</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-21/ch21-11.png" alt="Training improvement suggestions" />
@@ -579,15 +515,9 @@ Usually caused by camera key names at evaluation time not matching training. Che
 | Inference | First try `n_action_steps=20` (must be ≤ training `chunk_size=40`), then tune RTC |
 | Iteration | Collect data for failure cases -> merge datasets -> continue fine-tuning |
 
-</section>
+<a id="summary"></a>
 
 ## 21.11 Chapter Summary
-
-<section id="summary" className="section-card">
-  <div className="section-title">
-    <span>Summary</span>
-    <h2>21.11 Chapter Summary</h2>
-  </div>
 
 - Environment: `pip install "lerobot[groot,training]"` + Flash Attention + **40 GB+ GPU for fine-tuning** (16 GB for inference only).
 - Foundation model: `nvidia/GR00T-N1.7-3B` (backbone `Cosmos-Reason2-2B`).
@@ -598,7 +528,5 @@ Usually caused by camera key names at evaluation time not matching training. Che
 - Checkpoint is at `outputs/train/<REPO_ID>/checkpoints/last/pretrained_model`.
 
 After completing this chapter, you should be able to drive the VLA policy on the reBot Arm with natural language instructions. If results are unsatisfactory, first go back to Chapter 20 to check data quality, then increase demonstration count and iterate fine-tuning.
-
-</section>
 
 </div>

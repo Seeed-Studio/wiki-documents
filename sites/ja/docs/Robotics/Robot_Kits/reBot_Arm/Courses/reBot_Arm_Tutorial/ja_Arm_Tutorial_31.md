@@ -30,47 +30,31 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_3
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ7 · 第31章 · 理論</span>
-    <h2>31. ROS2通信とロボットソフトウェアアーキテクチャ</h2>
-    <p>
-      Seeed Physical AI Beginner's Course 第31章 — ROS2通信とロボットソフトウェアアーキテクチャ：なぜロボットにROS2が必要なのか、ノード、Topic / Service / Action のメカニズム、メッセージインターフェース、QoS、パラメータサーバ、Launchファイル、rosbagツール、そしてロボットソフトウェアがなぜこのようなモジュール構造で作られるのかを学びます。
-    </p>
+    <span className="eyebrow">ステージ 7 · 第31章</span>
+    <h1>ROS 2 通信とロボットソフトウェアアーキテクチャ</h1>
+    <p>ROS 2 のノード、通信インターフェース、QoS、パラメータ、rosbag がどのように連携するかを学びます。</p>
     <div className="hero-actions">
-      <a href="#overview">本章の概要</a>
+      <a href="#hardware-needed-for-this-stage">このステージのハードウェア</a>
       <a href="#nodes">ノードと通信</a>
-      <a href="#interfaces">メッセージとQoS</a>
-      <a href="#launch">Launch・パラメータ・rosbag</a>
     </div>
   </div>
 </section>
 
-### このステージで必要なハードウェア
-
-このステージのために準備するものです。各ステージの完全な一覧は[第3章](/ja/robotics/rebot_physical_ai_course_chapter_3/)にあります。
-
-**メイン制御ユニット**
-
-| 項目 | 購入 | 数量 |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
-
-デスクトップまたはノートPCも必要です：Ubuntu 22.04、GTX 4080 以上で12GB以上のVRAM、16GB以上のRAM。
-
-**このステージ用**
-
-| 項目 | 購入 | 数量 |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-
-
 <a id="overview"></a>
+
+<section className="section-card">
+
+## このステージのハードウェア {#hardware-needed-for-this-stage}
+
+このステージの ROS 2 環境に対応するホストと、reBot Arm B601 を 1 台用意します。
+
+[第 3 章でホスト要件を確認する](/ja/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [ステージ 7 のハードウェア一覧と購入リンクを見る](/ja/robotics/rebot_physical_ai_course_chapter_3/#stage-7)
+
+</section>
 
 ## 31.1 なぜロボットにROS2が必要なのか？
 

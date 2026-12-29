@@ -26,23 +26,21 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 5 · Capítulo 26 · Práctica</span>
-    <h2>26. Pinocchio y MeshCat</h2>
-    <p>
-      Capítulo 26 del Curso de Introducción a la IA Física de Seeed — práctica con Pinocchio y MeshCat en el reBot Arm: instalación de uv, carga del URDF y ejecución de las demos de cinemática directa, cinemática inversa (mínimos cuadrados amortiguados con búsqueda en línea) y planificación de trayectorias (geodésica en SE(3) más CLIK).
-    </p>
+    <span className="eyebrow">Etapa 5 · Capítulo 26</span>
+    <h1>Pinocchio y MeshCat</h1>
+    <p>Calcule cinemática y trayectorias con Pinocchio y visualice cinemática directa, cinemática inversa y movimiento en MeshCat.</p>
     <div className="hero-actions">
+      <a href="#overview">Descripción del capítulo</a>
       <a href="#setup">Entorno</a>
-      <a href="#fk-demo">Demo de FK</a>
-      <a href="#ik-demo">Demo de IK</a>
-      <a href="#traj-demo">Demo de trayectoria</a>
     </div>
   </div>
 </section>
+
+<a id="overview"></a>
 
 ## 26.1 Objetivos de aprendizaje
 
@@ -77,13 +75,13 @@ A continuación, usa el repositorio de control de reBot para probarlo.
 
 Siguiendo el tutorial, primero completa la inicialización del brazo.
 
-## 26.4 Instalar uv (si no está instalado)
+### 26.4 Instalar uv (si no está instalado)
 
 ```Bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-## 26.5 Sincronizar el entorno (instalar todas las dependencias)
+### 26.5 Sincronizar el entorno (instalar todas las dependencias)
 
 ```Bash
 git clone https://github.com/Seeed-Projects/reBotArm_control_py.git
@@ -116,8 +114,7 @@ encontrar el modelo, revisa primero esta cadena.
 
 ## 26.6 Demo de visualización de cinemática directa en MeshCat
 
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/wVBwBnDO6X8?si=HSc4UqpDKHEg5Y43" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/wVBwBnDO6X8?si=HSc4UqpDKHEg5Y43" title="MeshCat forward kinematics demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 
 ```Plain Text
 uv run ./example/sim/fk_sim.py
@@ -130,7 +127,7 @@ uv run ./example/sim/fk_sim.py
 #The arm model moves accordingly
 ```
 
-## 26.7 Explicación paso a paso de la demo de cinemática directa
+### 26.7 Explicación paso a paso de la demo de cinemática directa
 
 fk_sim.py es una **tubería de cinemática directa de paso directo**: ángulos articulares -> FK de Pinocchio -> pose del efector final + renderizado en MeshCat.
 
@@ -138,14 +135,13 @@ fk_sim.py es una **tubería de cinemática directa de paso directo**: ángulos a
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-26/ch26-02.png" alt="" />
 </div>
 
-
 La razón por la que esta demo es un buen punto de partida: es el camino más corto posible desde "seis números" hasta "un modelo 3D que se mueve", sin IK, sin dinámica y sin hardware de por medio.
 
 <a id="ik-demo"></a>
 
 ## 26.8 Demo de visualización de cinemática inversa en MeshCat
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/4B9ngX8e7x4?si=Ork_DT-A9zlxfEmU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/4B9ngX8e7x4?si=Ork_DT-A9zlxfEmU" title="MeshCat inverse kinematics demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 
 ```Plain Text
 uv run ./example/sim/ik_sim.py
@@ -160,7 +156,7 @@ uv run ./example/sim/ik_sim.py
 
 ```
 
-## 26.9 Explicación paso a paso de la demo de cinemática inversa
+### 26.9 Explicación paso a paso de la demo de cinemática inversa
 
 1. **Objetivo de entrada**: el usuario da la posición (xyz) y orientación (roll/pitch/yaw) deseadas del efector final; el programa las construye en un objeto de pose SE3.
 
@@ -180,12 +176,11 @@ uv run ./example/sim/ik_sim.py
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-26/ch26-01.png" alt="" />
 </div>
 
-
 <a id="traj-demo"></a>
 
 ## 26.10 Demo de visualización de planificación de trayectorias en MeshCat
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/B5gz1Me78nQ?si=HDzRq-WhDX6N78V5" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/B5gz1Me78nQ?si=HDzRq-WhDX6N78V5" title="MeshCat trajectory planning demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 
 ```Plain Text
 uv run python example/sim/traj_sim.py
@@ -200,7 +195,7 @@ uv run python example/sim/traj_sim.py
 
 ```
 
-## 26.11 Explicación paso a paso de la demo de planificación de trayectorias
+### 26.11 Explicación paso a paso de la demo de planificación de trayectorias
 
 #### Pose en SE(3)
 
@@ -345,6 +340,5 @@ uv run python example/8_arm_traj_control.py
 - **MeshCat** te da una vista en el navegador de los mismos números que usa el controlador — inestimable para depurar.
 - Las tres demostraciones son la teoría de los Capítulos 23–25 hecha ejecutable: **FK (pose a partir de ángulos)**, **IK (ángulos a partir de la pose, DLS + búsqueda en línea)**, **planificación de trayectoria (geodésica + perfil temporal + CLIK)**.
 - En el brazo real, `8_arm_traj_control.py` muestra el mismo flujo impulsando motores reales mediante IK en modo MIT.
-
 
 </div>

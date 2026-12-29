@@ -24,31 +24,24 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_2
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 1 · 第 2 章 · 理論と実践</span>
-    <h2>2. reBot Arm のハードウェアとオープンソースプロジェクトを知る</h2>
-    <p>
-      Seeed Physical AI ビギナーコース第 2 章では、reBot Arm の
-      オープンソースプロジェクト、DM 版と RS 版の違い、およびそのオープンソース
-      ハードウェアとソフトウェアについて学びます。
-    </p>
+    <span className="eyebrow">ステージ 1 · 第2章</span>
+    <h1>reBot Arm のハードウェアとオープンソースプロジェクトを知る</h1>
+    <p>reBot Arm B601 を確認し、DM 版と RS 版を比較して、組み立てと開発に使えるオープンソース資料を見つけます。</p>
     <div className="hero-actions">
-      <a href="#what-is-rebot-arm">reBot Arm とは</a>
+      <a href="#overview">章の概要</a>
       <a href="#open-source">オープンソース</a>
     </div>
   </div>
 </section>
 
-## 2.1 reBot Arm とは
+<a id="overview"></a>
+<a id="what-is-rebot-arm"></a>
 
-<section id="what-is-rebot-arm" className="section-card">
-  <div className="section-title">
-    <span>概要</span>
-    <h2>2.1 reBot Arm とは</h2>
-  </div>
+## 2.1 reBot Arm とは
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-2/ch2-01.png" alt="reBot Arm" />
@@ -71,15 +64,9 @@ reBot Arm は単なるロボットアームのハードウェアではなく、�
 
 その主な目的は、比較的低コストでオープンかつ改変可能なハードウェアを用いて、ユーザーがロボットアームおよびエンボディドインテリジェンスのアルゴリズムを学習・検証できるようにすることです。
 
-</section>
+<a id="two-versions"></a>
 
 ## 2.2 なぜ 2 つのバージョン DM と RS を設計したのか
-
-<section id="two-versions" className="section-card">
-  <div className="section-title">
-    <span>ハードウェアバージョン</span>
-    <h2>2.2 なぜ 2 つのバージョン DM と RS を設計したのか</h2>
-  </div>
 
 reBot Arm B601 には、次の 2 つのバージョンがあります：
 
@@ -92,48 +79,34 @@ reBot Arm B601 には、次の 2 つのバージョンがあります：
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-2/ch2-02.png" alt="DM and RS comparison" />
 </div>
 
-</section>
+<a id="parameter-comparison"></a>
 
 ## 2.3 reBot Arm DM と reBot Arm RS のパラメータ比較
-
-<section id="parameter-comparison" className="section-card">
-  <div className="section-title">
-    <span>比較</span>
-    <h2>2.3 reBot Arm DM と reBot Arm RS のパラメータ比較</h2>
-  </div>
 
 | Product                | reBot Arm DM                                                                     | reBot Arm RS                                                                     |
 | ---------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | **SKU**                | 100065783                                                                        | 100019336                                                                        |
-| **Purchase Link**      | [Bazaar](https://www.seeedstudio.com/reBot-Arm-B601-DM-p-6740.html) | [Bazaar](https://www.seeedstudio.com/reBot-Arm-B601-RS-Bundle-p-6898.html) |
 | **Degrees of Freedom** | 6+1                                                                              | 6+1                                                                              |
 | **Rated Payload**      | **1.5 kg**                                                                       | **2.5 kg**                                                                       |
 | **Maximum Payload**    | **2.5 kg**                                                                       | **5 kg**                                                                         |
 | **Repeatability**      | **0.2 mm**                                                                       | **0.1 mm**                                                                       |
 | **Reach**              | 767 mm                                                                           | 754.7 mm                                                                         |
-| **Communication**      | CAN バス（USB-CAN アダプタ経由）                                                | CAN バス（USB-CAN アダプタ経由）                                                |
-| **Power Supply**       | 24V DC, 15A                                                                      | 48V DC, 12.5A                                                                    |
-| **Actuator Type**      | [Damiao DM Planetary Gear Joint Actuators](https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html)    | [RoboStride Quasi-Direct-Drive Joint Actuators](https://www.seeedstudio.com/Robostride-00-Actuator-p-6664.html)  |
+| **通信方式**      | CAN バス（USB-CAN アダプタ経由）                                                | CAN バス（USB-CAN アダプタ経由）                                                |
+| **電源**       | 24V DC, 15A                                                                      | 48V DC, 12.5A                                                                    |
+| **アクチュエータの種類**      | Damiao DM 遊星歯車式関節アクチュエータ    | RoboStride 準ダイレクトドライブ式関節アクチュエータ  |
 
+[B601 バンドルを購入する](/ja/robotics/rebot_physical_ai_course_chapter_3/#stage-2) · [関節アクチュエータの型番と購入リンクを見る](/ja/robotics/rebot_physical_ai_course_chapter_3/#joint-actuators)
 
-</section>
+<a id="open-source"></a>
 
 ## 2.4 オープンソースハードウェアとオープンソースソフトウェア
 
-<section id="open-source" className="section-card">
-  <div className="section-title">
-    <span>オープンソース</span>
-    <h2>2.4 オープンソースハードウェアとオープンソースソフトウェア</h2>
-  </div>
-
 reBot Arm のハードウェアおよびソフトウェアの資料は、いずれも一般に公開されています。
 
-GitHub リポジトリ: <a href="https://github.com/Seeed-Projects/reBot-DevArm/" target="_blank" rel="noopener noreferrer">https://github.com/Seeed-Projects/reBot-DevArm/</a>
+GitHub リポジトリ: [GitHub の reBot-DevArm](https://github.com/Seeed-Projects/reBot-DevArm/)
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-2/ch2-03.png" alt="Open-source hardware and software" />
 </div>
-
-</section>
 
 </div>

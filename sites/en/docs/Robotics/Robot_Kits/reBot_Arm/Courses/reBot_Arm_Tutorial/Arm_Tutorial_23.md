@@ -26,50 +26,35 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_23/
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 5 · Chapter 23 · Theory</span>
-    <h2>23. Robot Arm Mathematical Foundations and Coordinate Systems</h2>
-    <p>
-      Chapter 23 of the Seeed Physical AI Beginner's Course — coordinate frames and homogeneous transforms: world, base, joint, end-effector and camera frames, vectors and matrices, translation and rotation matrices, chaining transforms, and Euler angles versus quaternions.
-    </p>
+    <span className="eyebrow">Stage 5 · Chapter 23</span>
+    <h1>Robot Arm Mathematical Foundations and Coordinate Systems</h1>
+    <p>Use vectors, matrices, and coordinate transforms to build the foundations for kinematics, hand-eye calibration, and grasping.</p>
     <div className="hero-actions">
-      <a href="#objectives">Learning objectives</a>
-      <a href="#frames">Coordinate frames</a>
+      <a href="#hardware-needed-for-this-stage">Hardware for this stage</a>
       <a href="#transforms">Homogeneous transforms</a>
     </div>
   </div>
 </section>
 
-### Hardware needed for this stage
-
-What to prepare for this stage. The complete list for every stage is in [Chapter 3](/robotics/rebot_physical_ai_course_chapter_3/).
-
-**Main control unit**
-
-| Item | Buy | Qty |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
-
-A desktop or laptop is also required: Ubuntu 22.04, GTX 4080 or better with 12GB+ VRAM, 16GB+ RAM.
-
-**For this stage**
-
-| Item | Buy | Qty |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-
+<a id="overview"></a>
 
 <section className="section-card">
-  <div className="section-title">
-    <span>Overview</span>
-    <h2>Where this stage sits in the course</h2>
-  </div>
 
-  The content introduced in these chapters belongs to **traditional control**, i.e. controlling the robot arm through hard-coded programming. Traditional control is used in the vast majority of deployed projects. Its advantage is stability and reliability, which is especially valuable in industrial production scenarios. Its drawback is that in a new environment it requires re-tuning before it can run stably.
+## Hardware for This Stage {#hardware-needed-for-this-stage}
+
+Prepare a host and one reBot Arm B601. You can reuse the arm you assembled and calibrated earlier.
+
+[Check host requirements in Chapter 3](/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [View the Stage 5 hardware list and purchase links](/robotics/rebot_physical_ai_course_chapter_3/#stage-5)
+
+</section>
+
+## Where this stage sits in the course
+
+The content introduced in these chapters belongs to **traditional control**, i.e. controlling the robot arm through hard-coded programming. Traditional control is used in the vast majority of deployed projects. Its advantage is stability and reliability, which is especially valuable in industrial production scenarios. Its drawback is that in a new environment it requires re-tuning before it can run stably.
 
   | Chapter | Title | Type | Focus |
   | :--- | :--- | :--- | :--- |
@@ -94,7 +79,6 @@ A desktop or laptop is also required: Ubuntu 22.04, GTX 4080 or better with 12GB
   | Purpose | Understand and describe | Understand and act |
   | Typical models | LLaVA, Qwen-VL | GR00T, pi0 |
   | Used in | Perception, annotation, debugging | Real-robot control (Stage 4) |
-</section>
 
 <a id="objectives"></a>
 

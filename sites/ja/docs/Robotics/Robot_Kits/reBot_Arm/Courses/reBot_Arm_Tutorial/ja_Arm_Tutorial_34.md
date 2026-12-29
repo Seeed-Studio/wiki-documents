@@ -28,21 +28,15 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_3
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 7 · 第34章 · 理論と実践</span>
-    <h2>34. MoveIt2 モーションプランニング</h2>
-    <p>
-      Seeed Physical AI Beginner's Course の第34章 — reBot Arm 上での MoveIt 2 モーションプランニング：`move_group` アーキテクチャ、SRDF プランニンググループ、関節リミット、衝突モデルと自己衝突マトリクス、プランニングシーン、デカルト経路、障害物を考慮したプランニング、軌道実行、および draw_square / pick_place デモ。
-    </p>
+    <span className="eyebrow">ステージ 7 · 第34章</span>
+    <h1>MoveIt 2 による動作計画</h1>
+    <p>MoveIt 2 の計画グループ、衝突モデル、プランニングシーンを使い、アーム軌道を計画して実行します。</p>
     <div className="hero-actions">
       <a href="#overview">章の概要</a>
-      <a href="#srdf">SRDF とプランニンググループ</a>
-      <a href="#planning">プランニングシーンと経路</a>
       <a href="#demos">デモの実行</a>
     </div>
   </div>

@@ -30,45 +30,29 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_31/
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 7 · Chapter 31 · Theory</span>
-    <h2>31. ROS2 Communication and Robot Software Architecture</h2>
-    <p>
-      Chapter 31 of the Seeed Physical AI Beginner's Course — ROS2 communication and robot software architecture: why a robot needs ROS2, nodes, the Topic / Service / Action mechanisms, message interfaces, QoS, the parameter server, launch files, the rosbag tool and why modular robot software is built this way.
-    </p>
+    <span className="eyebrow">Stage 7 · Chapter 31</span>
+    <h1>ROS 2 Communication and Robot Software Architecture</h1>
+    <p>Learn how ROS 2 nodes, communication interfaces, QoS, parameters, and rosbag work together.</p>
     <div className="hero-actions">
-      <a href="#overview">Chapter overview</a>
+      <a href="#hardware-needed-for-this-stage">Hardware for this stage</a>
       <a href="#nodes">Nodes and communication</a>
-      <a href="#interfaces">Messages and QoS</a>
-      <a href="#launch">Launch, parameters and rosbag</a>
     </div>
   </div>
 </section>
 
-### Hardware needed for this stage
+<section className="section-card">
 
-What to prepare for this stage. The complete list for every stage is in [Chapter 3](/robotics/rebot_physical_ai_course_chapter_3/).
+## Hardware for This Stage {#hardware-needed-for-this-stage}
 
-**Main control unit**
+Prepare a host that supports the ROS 2 environment for this stage and one reBot Arm B601.
 
-| Item | Buy | Qty |
-| :--- | :---: | :---: |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J3011-with-GMSL-extension-board-p-6538.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html) | 🛒 | 1 |
+[Check host requirements in Chapter 3](/robotics/rebot_physical_ai_course_chapter_3/#main-control-unit) · [View the Stage 7 hardware list and purchase links](/robotics/rebot_physical_ai_course_chapter_3/#stage-7)
 
-A desktop or laptop is also required: Ubuntu 22.04, GTX 4080 or better with 12GB+ VRAM, 16GB+ RAM.
-
-**For this stage**
-
-| Item | Buy | Qty |
-| :--- | :---: | :---: |
-| [reBot Arm B601 DM/RS](https://www.seeedstudio.com/reBot-Arm-B601-DM-Assembled-Kit-with-Power-Supply-Bundle.html) | 🛒 | 1 |
-
+</section>
 
 <a id="overview"></a>
 

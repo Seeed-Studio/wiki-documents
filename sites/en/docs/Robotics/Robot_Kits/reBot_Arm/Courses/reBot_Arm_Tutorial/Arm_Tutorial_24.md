@@ -26,23 +26,21 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_24/
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 5 · Chapter 24 · Theory</span>
-    <h2>24. Forward Kinematics, Inverse Kinematics, and the Jacobian</h2>
-    <p>
-      Chapter 24 of the Seeed Physical AI Beginner's Course — joint space versus Cartesian space, forward kinematics from DH parameters and URDF, inverse kinematics and its multiple or missing solutions, the Jacobian and velocity kinematics, singularities and damped least squares, and analytic versus numerical IK.
-    </p>
+    <span className="eyebrow">Stage 5 · Chapter 24</span>
+    <h1>Forward Kinematics, Inverse Kinematics, and the Jacobian</h1>
+    <p>Use joint and Cartesian space to understand forward and inverse kinematics, Jacobians, and singularities.</p>
     <div className="hero-actions">
-      <a href="#joint-cartesian">Joint vs Cartesian</a>
+      <a href="#overview">Chapter overview</a>
       <a href="#fk">Forward kinematics</a>
-      <a href="#ik">Inverse kinematics</a>
-      <a href="#jacobian">Jacobian</a>
     </div>
   </div>
 </section>
+
+<a id="overview"></a>
 
 ## 24.1 Main Topics
 
@@ -81,12 +79,20 @@ Explain how the arm computes the end-effector pose from joint angles, and how to
 |Control difficulty|Direct (send to motors)|Indirect (must solve IK for joint angles first, then send to motors)|
 |Typical uses|Free motion, obstacle avoidance, homing|Grasping, welding, painting, path following|
 
+<div className="course-comparison">
+
+<div>
+
 **Example 1: writing robot**
 
 |Task|Which space|
 |:---|:---|
 |Turn motor 1 by 30 deg, motor 2 by 45 deg|Joint space (send angles directly)|
 |Make the pen tip trace the strokes of a character in straight lines|Cartesian space (compute joint angles for each point)|
+
+</div>
+
+<div>
 
 **Example 2: picking up a cup (ignoring the path)**
 
@@ -96,12 +102,20 @@ Explain how the arm computes the end-effector pose from joint angles, and how to
 |Final few centimeters to precisely align with the cup rim|Cartesian space (must approach in XYZ)|
 |Lift and place on the shelf|Joint space (no straight-line requirement)|
 
+</div>
+
+<div>
+
 **Example 3: welding a car**
 
 |Task|Which space|
 |:---|:---|
 |Welding torch follows the seam in a straight line|Cartesian space (straight line = weld seam)|
 |Lift the torch and move to the next spot|Joint space (fast is what matters)|
+
+</div>
+
+</div>
 
 ## 24.4 Forward vs. Inverse Kinematics
 
@@ -291,7 +305,7 @@ $$
 
 **In one sentence:** the Jacobian "locally flattens" the nonlinear IK equation into a linear one; solving for the velocity and integrating it converges to the target pose.
 
-## 24.8 Singularities
+### 24.8 Singularities
 
 At a **singularity** the arm loses the ability to move the end-effector in one or more directions — no matter how the joints move, the end cannot move that way.
 

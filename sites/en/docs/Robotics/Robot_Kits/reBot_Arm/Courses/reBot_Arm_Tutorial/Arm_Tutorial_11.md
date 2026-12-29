@@ -25,38 +25,38 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_11/
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 3 · Chapter 11 · Practice</span>
-    <h2>11. Leader and Follower Calibration and Teleoperation</h2>
-    <p>
-      Chapter 11 of the Seeed Physical AI Beginner's Course — environment setup, follower and leader arm calibration, joint mapping, teleoperation safety, starting master-slave teleoperation, control frequency and latency, and hands-on practice.
-    </p>
+    <span className="eyebrow">Stage 3 · Chapter 11</span>
+    <h1>Leader and Follower Calibration and Teleoperation</h1>
+    <p>Wire and calibrate both arms, then start teleoperation and check joint mapping, latency, and safety limits.</p>
     <div className="hero-actions">
-      <a href="#environment">Environment</a>
+      <a href="#overview">Chapter overview</a>
       <a href="#calibrate-follower">Calibration</a>
-      <a href="#teleoperate">Teleoperation</a>
     </div>
   </div>
 </section>
 
+<a id="overview"></a>
+
+<a id="unboxing"></a>
+
 ## 11.1 Unboxing, Wiring, and Mounting the Arm
 
-<section id="unboxing" className="section-card">
-  <div className="section-title">
-    <span>Setup</span>
-    <h2>11.1 Unboxing, Wiring, and Mounting the Arm</h2>
-  </div>
-
 - **reBot DM**
-<iframe width="600" height="400" src="https://www.youtube.com/embed/llSa6qn3yrY?si=D3ZUoBbih8_qtcFD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<div className="video-container">
+  <iframe width="600" height="400" src="https://www.youtube.com/embed/vVxCOfu5ZCE" title="B601-DM wiring" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
+
 - **reBot RS**
-<iframe width="600" height="400" src="https://www.youtube.com/embed/llSa6qn3yrY?si=Ejc4Q97tFzURuh1u" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
+<div className="video-container">
+  <iframe width="600" height="400" src="https://www.youtube.com/embed/llSa6qn3yrY?si=Ejc4Q97tFzURuh1u" title="B601-RS wiring" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+</div>
 
-</section>
 
 <div className="sensecraft-banner">
   <div className="sensecraft-banner__copy">
@@ -76,13 +76,9 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-## 11.2 Environment Setup
+<a id="environment"></a>
 
-<section id="environment" className="section-card">
-  <div className="section-title">
-    <span>Environment</span>
-    <h2>11.2 Environment Setup</h2>
-  </div>
+## 11.2 Environment Setup
 
 Assuming you've already created a virtual environment in Stage 2, next we just need to clone the repository and install the environment in the conda environment you created. Do NOT use a virtual machine or WSL; it's best to install Ubuntu 22.04 directly.
 
@@ -90,7 +86,13 @@ Assuming you've already created a virtual environment in Stage 2, next we just n
 Remember: all subsequent steps must be performed within the virtual environment and the `lerobot` environment.
 :::
 
-**Step 1:** Clone the Seeed LeRobot repository
+<div className="rebot-step-flow">
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
+
+### Step 1: Clone the Seeed LeRobot repository
 
 ```bash
 mkdir ~/rebot_lerobot
@@ -98,7 +100,14 @@ cd ~/rebot_lerobot
 git clone https://github.com/Seeed-Projects/lerobot.git
 ```
 
-**Step 2:** Enter the virtual environment and install LeRobot and reBot plugins
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
+
+### Step 2: Enter the virtual environment and install LeRobot and reBot plugins
 
 ```bash
 conda create -y -n rebot_arm python=3.12
@@ -111,7 +120,14 @@ pip install lerobot-robot-seeed-b601
 pip install motorbridge
 ```
 
-**Step 3:** Install ffmpeg (video codec dependency)
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+<div className="rebot-step-content">
+
+### Step 3: Install ffmpeg (video codec dependency)
 
 ```bash
 conda install ffmpeg -c conda-forge
@@ -128,7 +144,14 @@ conda install ffmpeg=7.1.1 -c conda-forge
 
 - You can check via `ffmpeg -encoders | grep svtav1` whether the libsvtav1 encoder is supported.
 
-**Step 4:** Special configuration for NVIDIA Jetson devices (skip this step on a regular PC)
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">4</span>
+<div className="rebot-step-content">
+
+### Step 4: Special configuration for NVIDIA Jetson devices (skip this step on a regular PC)
 
 For Jetson JetPack 6.0+ devices (make sure you have installed Jetson-compatible PyTorch-gpu and Torchvision before this step):
 
@@ -145,7 +168,14 @@ conda uninstall numpy
 pip3 install numpy==1.26.0
 ```
 
-**Step 5:** Check whether PyTorch GPU is available
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">5</span>
+<div className="rebot-step-content">
+
+### Step 5: Check whether PyTorch GPU is available
 
 ```bash
 python3
@@ -160,15 +190,14 @@ Type `exit()` to quit.
 If it outputs `False`, you installed the CPU version — you need to reinstall PyTorch.
 :::
 
+</div>
 </section>
 
-## 11.3 Calibrating the Follower Arm
+</div>
 
-<section id="calibrate-follower" className="section-card">
-  <div className="section-title">
-    <span>Calibration</span>
-    <h2>11.3 Calibrating the Follower Arm</h2>
-  </div>
+<a id="calibrate-follower"></a>
+
+## 11.3 Calibrating the Follower Arm
 
 - Next, make sure the reBot B601-RS robot is connected to power and data cable before calibrating.
 - Leader and Follower calibration files are stored at `~/.cache/huggingface/lerobot/calibration/robots` and `~/.cache/huggingface/lerobot/calibration/teleoperators` respectively. To recalibrate, delete the corresponding files, or just run the calibration command — the terminal will prompt: press <kbd>C</kbd> to recalibrate, press <kbd>Enter</kbd> to use the existing calibration file.
@@ -228,15 +257,9 @@ The port number used in all subsequent follower commands must match the output h
 If your Jetson doesn't have the [PCAN driver installed](https://wiki.seeedstudio.com/rebot_b601_rs_getting_started/#software-setup-and-calibration-workflow), communication will be persistently abnormal.
 :::
 
-</section>
+<a id="calibrate-leader"></a>
 
 ## 11.4 Calibrating the Leader Arm
-
-<section id="calibrate-leader" className="section-card">
-  <div className="section-title">
-    <span>Calibration</span>
-    <h2>11.4 Calibrating the Leader Arm</h2>
-  </div>
 
 **reBot 102 Leader calibration notes:**
 
@@ -271,43 +294,25 @@ lerobot-calibrate \
 
 Keep it still, then press <kbd>Enter</kbd> until calibration is complete.
 
-</section>
+<a id="joint-mapping"></a>
 
 ## 11.5 Joint Mapping: Direction, Range, and Gripper
-
-<section id="joint-mapping" className="section-card">
-  <div className="section-title">
-    <span>Mapping</span>
-    <h2>11.5 Joint Mapping: Direction, Range, and Gripper</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-03.png" alt="Joint mapping" />
 </div>
 
-</section>
+<a id="safety"></a>
 
 ## 11.6 Teleoperation Safety Guidelines
-
-<section id="safety" className="section-card">
-  <div className="section-title">
-    <span>Safety</span>
-    <h2>11.6 Teleoperation Safety Guidelines</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-11/ch11-04.png" alt="Teleoperation safety guidelines" />
 </div>
 
-</section>
+<a id="teleoperate"></a>
 
 ## 11.7 Starting Master-Slave Teleoperation
-
-<section id="teleoperate" className="section-card">
-  <div className="section-title">
-    <span>Teleoperation</span>
-    <h2>11.7 Starting Master-Slave Teleoperation</h2>
-  </div>
 
 :::danger The same safety rules apply to all arm motion scenarios!
 During teleoperation, if power cables come loose, power connection is poor, or signal cables detach, you must first stop the code, return the arm to its initial zero position, then reconnect power and restart the program — to avoid data corruption causing the arm to go out of control and create danger.
@@ -359,15 +364,9 @@ lerobot-teleoperate \
     --teleop.id=rebot_arm_102_leader
 ```
 
-</section>
+<a id="frequency-latency"></a>
 
 ## 11.8 Control Frequency and Latency
-
-<section id="frequency-latency" className="section-card">
-  <div className="section-title">
-    <span>Performance</span>
-    <h2>11.8 Control Frequency and Latency</h2>
-  </div>
 
 Whether teleoperation feels "responsive" depends on two things: how many loops the forwarding circuit runs per second (frequency), and how much delay there is between your hand and the arm (latency).
 
@@ -384,22 +383,16 @@ The teleoperation loop defaults to **60 Hz** — completing 60 loops per second 
 - **The upper limit is determined by hardware circuit time, not software.** The chain above itself takes over ten milliseconds per loop, so the practical upper limit for this hardware is around 60–100 Hz. Setting it higher is pointless: the actual frequency won't increase, and you'll only see period-timeout warnings.
 - **60 Hz already far exceeds what's needed.** The fastest conscious human movements are only 5–10 Hz; 60 Hz is like taking ten snapshots of every tiny movement, so the sampling density fully covers the hand's bandwidth.
 
-</section>
-
 ## 11.9 Hands-On Practice
 
-<section id="practice" className="section-card">
-  <div className="section-title">
-    <span>Practice</span>
-    <h2>11.9 Hands-On Practice: Grasping, Transporting, and Placing</h2>
-  </div>
+<a id="practice"></a>
+
+## 11.9 Hands-On Practice: Grasping, Transporting, and Placing
 
 Teleoperation is stable, but "can move" and "can work" still require deliberate practice. The data quality in Chapter 13 depends on your current proficiency. Practice at three levels:
 
 - **Exercise 1: Empty-load object transfer (get familiar with the feel).** Place a few lightweight blocks in the workspace. Practice: move above target → descend → close gripper → lift. Goal: 10 repetitions without collisions or mid-execution drops, with each run flowing smoothly without hesitation.
 - **Exercise 2: Transport and placement (full task chain).** Complete the full "grasp → transport → place into designated container" workflow. Goal: 10 consecutive repetitions with nearly identical start and end poses each time.
 - **Passing standard:** you can complete 20 full tasks in a row at a steady rhythm without feeling strained — then you're ready for the next chapter.
-
-</section>
 
 </div>

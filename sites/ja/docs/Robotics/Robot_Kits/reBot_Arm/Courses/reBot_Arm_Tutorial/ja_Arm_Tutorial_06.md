@@ -23,246 +23,166 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_6
 ---
 
 import '/src/css/rebot-wiki-style.css';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 2 · 第 6 章 · 実践</span>
-    <h2>6. 組み立て、電源、および初回の電源投入</h2>
-    <p>
-      Seeed Physical AI 初級コース第 6 章 — reBot Arm の組み立て、
-      電源の組み立て、アームの配線、そして初めての電源投入を行います。
-    </p>
+    <span className="eyebrow">ステージ 2 · 第6章</span>
+    <h1>組み立て、電源、および初回の電源投入</h1>
+    <p>使用する B601 の版に合わせて組み立てと配線を行い、初回電源投入の前に電源要件を確認します。</p>
     <div className="hero-actions">
-      <a href="#assembly">組み立て</a>
+      <a href="#overview">章の概要</a>
       <a href="#wiring">配線</a>
-      <a href="#power">電源投入</a>
     </div>
   </div>
 </section>
 
+<a id="overview"></a>
+<a id="assembly"></a>
+
 ## 6.1 ロボットアームの組み立て
 
-<section id="assembly" className="section-card">
-  <div className="section-title">
-    <span>ステップ 1</span>
-    <h2>6.1 ロボットアームの組み立て</h2>
-  </div>
-
-**reBot DM ロボットアームの組み立て**
+<Tabs groupId="rebot-course-arm-version">
+<TabItem value="dm" label="B601-DM">
 
 <div className="video-container">
-  <iframe src="https://www.youtube.com/embed/rfTQoFCfnMc" title="reBot DM Robotic Arm Assembly" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/rfTQoFCfnMc" title="reBot DM Robotic Arm Assembly" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 </div>
 
-**reBot RS ロボットアームの組み立て**
+</TabItem>
+
+<TabItem value="rs" label="B601-RS">
 
 <div className="video-container">
-  <iframe src="https://www.youtube.com/embed/Bv60NPO0TRo" title="reBot RS Robotic Arm Assembly" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/Bv60NPO0TRo" title="reBot RS Robotic Arm Assembly" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 </div>
 
-</section>
+</TabItem>
+</Tabs>
+
+<a id="power-supply-assembly"></a>
 
 ## 6.2 電源の組み立て
 
-<section id="power-supply-assembly" className="section-card">
-  <div className="section-title">
-    <span>ステップ 2</span>
-    <h2>6.2 電源の組み立て</h2>
-  </div>
-
-**reBot DM 電源の組み立て**
+<Tabs groupId="rebot-course-arm-version">
+<TabItem value="dm" label="B601-DM">
 
 <div className="video-container">
-  <iframe src="https://www.youtube.com/embed/DHFA2UfQzUo" title="reBot DM Power Supply Assembly" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/DHFA2UfQzUo" title="reBot DM Power Supply Assembly" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 </div>
 
-**reBot RS 電源の組み立て**
+</TabItem>
+
+<TabItem value="rs" label="B601-RS">
 
 <div className="video-container">
-  <iframe src="https://www.youtube.com/embed/5GitUWT9gx0" title="reBot RS Power Supply Assembly" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/5GitUWT9gx0" title="reBot RS Power Supply Assembly" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 </div>
 
-</section>
+</TabItem>
+</Tabs>
+
+<a id="wiring"></a>
+<a id="rebot-dm-wiring"></a>
+<a id="rebot-rs-wiring"></a>
 
 ## 6.3 ロボットアームの配線
 
-<section id="wiring" className="section-card">
-  <div className="section-title">
-    <span>ステップ 3</span>
-    <h2>6.3 ロボットアームの配線</h2>
-  </div>
-
-### reBot DM の配線
+<Tabs groupId="rebot-course-arm-version">
+<TabItem value="dm" label="B601-DM">
 
 <div className="video-container">
-  <iframe src="https://www.youtube.com/embed/vVxCOfu5ZCE" title="reBot DM Robotic Arm Wiring" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/vVxCOfu5ZCE" title="reBot DM Robotic Arm Wiring" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 </div>
 
-<div className="rebot-step-flow">
-<section className="rebot-step-item">
-<span className="rebot-step-number">1</span>
-<div className="rebot-step-content">
-<h4>ロボットアームをアダプタボードに接続します。</h4>
+**1. ロボットアームをアダプタボードに接続します。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-01.jpg" alt="Connect the robotic arm to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-01.jpg" alt="ロボットアームをアダプターボードに接続する" />
 </div>
 
-</div>
-</section>
-
-<section className="rebot-step-item">
-<span className="rebot-step-number">2</span>
-<div className="rebot-step-content">
-<h4>電源接続：XT60 から XT30 ケーブル。</h4>
+**2. 電源接続：XT60 から XT30 ケーブル。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-02.jpg" alt="Power supply connection: XT60 to XT30 cable" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-02.jpg" alt="XT60 - XT30 ケーブルによる電源接続" />
 </div>
 
-</div>
-</section>
-
-<section className="rebot-step-item">
-<span className="rebot-step-number">3</span>
-<div className="rebot-step-content">
-<h4>XT60 から XT30 ケーブルをアダプタボードに接続します。</h4>
+**3. XT60 から XT30 ケーブルをアダプタボードに接続します。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-03.jpg" alt="Connect the XT60 to XT30 cable to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-03.jpg" alt="XT60 - XT30 ケーブルをアダプターボードに接続する" />
 </div>
 
-</div>
-</section>
-
-<section className="rebot-step-item">
-<span className="rebot-step-number">4</span>
-<div className="rebot-step-content">
-<h4>USB2CAN を GH1.25 2 ピンに接続します。</h4>
+**4. USB2CAN を GH1.25 2 ピンに接続します。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-04.jpg" alt="Connect USB2CAN to GH1.25 2-pin" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-04.jpg" alt="USB2CAN を GH1.25 2 ピンケーブルに接続する" />
 </div>
 
-</div>
-</section>
-
-<section className="rebot-step-item">
-<span className="rebot-step-number">5</span>
-<div className="rebot-step-content">
-<h4>GH1.25 2 ピンケーブルのもう一方の端をアダプタボードに接続します。</h4>
+**5. GH1.25 2 ピンケーブルのもう一方の端をアダプタボードに接続します。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-05.jpg" alt="Connect the other end of the GH1.25 2-pin cable to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-05.jpg" alt="GH1.25 2 ピンケーブルのもう一方の端をアダプターボードに接続する" />
 </div>
 
-</div>
-</section>
-
-<section className="rebot-step-item">
-<span className="rebot-step-number">6</span>
-<div className="rebot-step-content">
-<h4>USB2CAN を Type-C データケーブルでコンピュータに接続します。</h4>
+**6. USB2CAN を Type-C データケーブルでコンピュータに接続します。**
 
 :::warning
 モーター 1 とモーター 2 は必ず相互に接続されている必要があります。
 :::
 
-</div>
-</section>
-</div>
+</TabItem>
 
-### reBot RS の配線
+<TabItem value="rs" label="B601-RS">
 
 <div className="video-container">
-  <iframe src="https://www.youtube.com/embed/llSa6qn3yrY" title="reBot RS Robotic Arm Wiring" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/llSa6qn3yrY" title="reBot RS Robotic Arm Wiring" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
 </div>
 
-<div className="rebot-step-flow">
-<section className="rebot-step-item">
-<span className="rebot-step-number">1</span>
-<div className="rebot-step-content">
-<h4>ロボットアームをアダプタボードに接続します。</h4>
+**1. ロボットアームをアダプタボードに接続します。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-06.jpg" alt="Connect the robotic arm to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-06.jpg" alt="ロボットアームをアダプターボードに接続する" />
 </div>
 
-</div>
-</section>
-
-<section className="rebot-step-item">
-<span className="rebot-step-number">2</span>
-<div className="rebot-step-content">
-<h4>電源接続：XT60 から XT30 ケーブル。</h4>
+**2. 電源接続：XT60 から XT30 ケーブル。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-07.jpg" alt="Power supply connection: XT60 to XT30 cable" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-07.jpg" alt="XT60 - XT30 ケーブルによる電源接続" />
 </div>
 
-</div>
-</section>
-
-<section className="rebot-step-item">
-<span className="rebot-step-number">3</span>
-<div className="rebot-step-content">
-<h4>XT60 から XT30 ケーブルをアダプタボードに接続します。</h4>
+**3. XT60 から XT30 ケーブルをアダプタボードに接続します。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-08.jpg" alt="Connect the XT60 to XT30 cable to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-08.jpg" alt="XT60 - XT30 ケーブルをアダプターボードに接続する" />
 </div>
 
-</div>
-</section>
-
-<section className="rebot-step-item">
-<span className="rebot-step-number">4</span>
-<div className="rebot-step-content">
-<h4>CANable を GH1.25 2 ピンケーブルに接続します。</h4>
+**4. CANable を GH1.25 2 ピンケーブルに接続します。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-09.jpg" alt="Connect CANable to GH1.25 2-pin cable" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-09.jpg" alt="CANable を GH1.25 2 ピンケーブルに接続する" />
 </div>
 
-</div>
-</section>
-
-<section className="rebot-step-item">
-<span className="rebot-step-number">5</span>
-<div className="rebot-step-content">
-<h4>GH1.25 2 ピンケーブルのもう一方の端をアダプタボードに接続します。</h4>
+**5. GH1.25 2 ピンケーブルのもう一方の端をアダプタボードに接続します。**
 
 <div className="image-frame">
-  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-10.jpg" alt="Connect the other end of the GH1.25 2-pin cable to the adapter board" />
+  <img width={700} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-10.jpg" alt="GH1.25 2 ピンケーブルのもう一方の端をアダプターボードに接続する" />
 </div>
 
-</div>
-</section>
-
-<section className="rebot-step-item">
-<span className="rebot-step-number">6</span>
-<div className="rebot-step-content">
-<h4>CANable をコンピュータに接続します。</h4>
+**6. CANable をコンピュータに接続します。**
 
 :::warning
 モーター 1 とモーター 2 は必ず相互に接続されている必要があります。
 :::
 
-</div>
-</section>
-</div>
-
-</section>
+</TabItem>
+</Tabs>
+<a id="power-requirements"></a>
 
 ## 6.4 ロボットアームの電源要件
-
-<section id="power-requirements" className="section-card">
-  <div className="section-title">
-    <span>電源</span>
-    <h2>6.4 ロボットアームの電源要件</h2>
-  </div>
 
 reBot DM の電源要件は 24V、reBot RS の電源要件は 48V です。
 
@@ -272,24 +192,26 @@ reBot DM の電源要件は 24V、reBot RS の電源要件は 48V です。
 家庭用電源電圧が 220V の場合は、電源側面の DIP スイッチを 230V に設定してください。家庭用電源電圧が 110V の場合は、電源の DIP スイッチを 115V に設定してください。
 :::
 
-| 220V → 230V | 110V → 115V |
-| :---: | :---: |
-| ![Power supply DIP switch 220V](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-11.png) | ![Power supply DIP switch 110V](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-12.png) |
+<div className="course-comparison">
 
-</section>
+<div className="image-frame">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-11.png" alt="電源の DIP スイッチ（220 V）" />
+  <p>220 V 入力 · 230 V 設定</p>
+</div>
+
+<div className="image-frame">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-6/ch6-12.png" alt="電源の DIP スイッチ（110 V）" />
+  <p>110 V 入力 · 115 V 設定</p>
+</div>
+
+</div>
+
+<a id="power"></a>
 
 ## 6.5 ロボットアームの電源投入
-
-<section id="power" className="section-card">
-  <div className="section-title">
-    <span>電源投入</span>
-    <h2>6.5 ロボットアームの電源投入</h2>
-  </div>
 
 reBot DM ロボットアームでは、すべての関節のランプが点灯して赤色になり、この時点でロボットアームは無効状態になっています。
 
 reBot RS ロボットアームは、電源が入っていないときと見た目は変わらず、モーターとの通信によってのみ状態を判別できます。
-
-</section>
 
 </div>

@@ -24,30 +24,24 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 3 · 第14章 · 理論と実践</span>
-    <h2>14. データセット構造と品質検査</h2>
-    <p>
-      Seeed Physical AI Beginner's Course 第14章 — ディスク上に実際に保存されているもの、4つの品質基準、再生と画像チェック、そして問題が見つかったときにどうするかについて説明します。
-    </p>
+    <span className="eyebrow">ステージ 3 · 第14章</span>
+    <h1>データセット構造と品質検査</h1>
+    <p>データセットファイルを確認し、画像と行動を再生して、削除、追加、再記録の判断を行います。</p>
     <div className="hero-actions">
-      <a href="#structure">構造</a>
-      <a href="#quality">品質</a>
-      <a href="#fix">対処</a>
+      <a href="#overview">章の概要</a>
+      <a href="#inspection">再生と検査</a>
     </div>
   </div>
 </section>
 
-## 14.1 データセット構造：ディスク上に実際に保存されているもの
+<a id="overview"></a>
+<a id="structure"></a>
 
-<section id="structure" className="section-card">
-  <div className="section-title">
-    <span>構造</span>
-    <h2>14.1 データセット構造：ディスク上に実際に保存されているもの</h2>
-  </div>
+## 14.1 データセット構造：ディスク上に実際に保存されているもの
 
 第13章で記録したデータセット `seeed_rebot_b601_rs/test` は、ディスク上では次のような構造になっています：
 
@@ -80,15 +74,9 @@ import '/src/css/rebot-wiki-style.css';
 | Parquet テーブル | フレームごとの数値：状態、行動、タイムスタンプ、インデックス | カラム指向ストレージのため、「関節3のすべての値」を読むときにファイル全体を読み込む必要がない。 |
 | メタ情報 | 構造定義、統計情報、タスク、エピソードインデックス | ローダーや学習プログラムは、他の2つをどう解釈するかを知るために、まずこれを読み込む。 |
 
-</section>
+<a id="quality"></a>
 
 ## 14.2 「良い」データとは何か：4つの品質基準
-
-<section id="quality" className="section-card">
-  <div className="section-title">
-    <span>品質</span>
-    <h2>14.2 「良い」データとは何か：4つの品質基準</h2>
-  </div>
 
 データセットが学習に使える状態かどうかを判断するには、次の4つの観点から確認します：
 
@@ -96,15 +84,9 @@ import '/src/css/rebot-wiki-style.css';
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-14/ch14-01.png" alt="4つの品質基準" />
 </div>
 
-</section>
+<a id="inspection"></a>
 
 ## 14.3 再生と画像チェック
-
-<section id="inspection" className="section-card">
-  <div className="section-title">
-    <span>検査</span>
-    <h2>14.3 再生と画像チェック</h2>
-  </div>
 
 可視化再生には `lerobot-dataset-viz` を使用し、実機ロボットでの再生には `lerobot-replay` を使用します。実機ロボットでの再生では、**エピソード0、途中の1つ、最後の1つ** を使います：最初のエピソードでワークフローの正しさを確認し、途中のエピソードで状態ドリフトを確認し、最後のエピソードは疲労による品質低下が最も現れやすくなります。
 
@@ -115,15 +97,11 @@ import '/src/css/rebot-wiki-style.css';
 - 行動が画像と同期していること：グリッパーが閉じる瞬間には、ブロックに触れているべきです。
 - 標準的な開始姿勢から始まり、終了条件を満たした状態で終わっていること。
 
-</section>
-
 ## 14.4 問題が見つかったときにどうするか
 
-<section id="fix" className="section-card">
-  <div className="section-title">
-    <span>対処</span>
-    <h2>14.4 問題が見つかったときにどうするか：削除、追加収録、または全体の再収録</h2>
-  </div>
+<a id="fix"></a>
+
+## 14.4 問題が見つかったときにどうするか：削除、追加収録、または全体の再収録
 
 問題が見つかったときの選択肢は3つあります：
 
@@ -131,7 +109,5 @@ import '/src/css/rebot-wiki-style.css';
 - **バッチ全体に問題がある**（例：半分が照明変更されている、バッチ全体で音声と映像がずれている）→ つぎはぎで修正せず、セット全体を録り直す。つぎはぎのデータセットは、データ量が少ないことよりもモデルに悪影響を与えます。
 
 削除に関する2つの事実：削除後、ツールは自動的にデータセットを**再構築**します — エピソード番号は連番に振り直され、`stats.json` も再計算されます。手動で何かを修正する必要はありません。削除でも追加収録でも、ツールがメタ情報を再生成します。
-
-</section>
 
 </div>

@@ -25,26 +25,25 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_5
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 2 · 第5章 · 理論</span>
-    <h2>5. CAN バスとモーター通信</h2>
-    <p>
-      Seeed Physical AI Beginner's Course の第5章では、CAN バスの基礎、標準データフレームと拡張データフレームの違い、
-      CAN データリンク層、および SocketCAN について学びます。
-    </p>
+    <span className="eyebrow">ステージ 2 · 第5章</span>
+    <h1>CAN バスとモーター通信</h1>
+    <p>CAN バスの基礎から始め、DM と RS のデータフレームを比較し、SocketCAN の位置づけを確認します。</p>
     <div className="hero-actions">
-      <a href="#CAN-の原理">CAN の原理</a>
-      <a href="#CAN-プロトコル">CAN プロトコル</a>
-      <a href="#SocketCAN">SocketCAN</a>
+      <a href="#overview">章の概要</a>
+      <a href="#socketcan">SocketCAN</a>
     </div>
   </div>
 </section>
 
-<section className="section-card">
-  <p>このセクションを学習した後、次のような疑問を理解できるようになります。</p>
+<a id="overview"></a>
+
+## 学習目標
+
+<p>このセクションを学習した後、次のような疑問を理解できるようになります。</p>
 
 - 1つのデータが CAN バス上でどのように送信されるか
 - CAN データフレームがどのような部分から構成されているか
@@ -58,15 +57,9 @@ import '/src/css/rebot-wiki-style.css';
 初心者段階で最も重要なのは、まず **ID、DLC、Data** を理解することです。
 :::
 
-</section>
+<a id="principles"></a>
 
 ## 5.1 CAN の基本原理
-
-<section id="principles" className="section-card">
-  <div className="section-title">
-    <span>原理</span>
-    <h2>5.1 CAN の基本原理</h2>
-  </div>
 
 CAN は Controller Area Network の略であり、ISO によって国際標準化されたシリアル通信プロトコルです。CAN バスのネットワーク構成には、クローズドループとオープンループの2種類があります。
 
@@ -78,15 +71,9 @@ CAN は Controller Area Network の略であり、ISO によって国際標準�
 
 バスは CAN_L と CAN_H の2本の信号線で構成されます。CAN は差動信号を伝送し、2本の信号線間の電圧差、すなわち CAN_H - CAN_L によってバスレベルを表します。論理 1 に対応するものをリセッシブレベル、論理 0 に対応するものをドミナントレベルと呼びます。ISO 11898 では、リセッシブレベルは電圧差 0 付近、ドミナントレベルは主に電圧差 2V 付近です。
 
-</section>
+<a id="protocol"></a>
 
 ## 5.2 CAN プロトコル
-
-<section id="protocol" className="section-card">
-  <div className="section-title">
-    <span>プロトコル</span>
-    <h2>5.2 CAN プロトコル</h2>
-  </div>
 
 | フレーム種別 | フレームの目的 |
 | :--- | :--- |
@@ -115,7 +102,6 @@ DM モーターは CAN 2.0 標準データフレームを使用し、RS モー�
 | Byte 9   | データ 6           | DATA6                                                    |
 | Byte 10  | データ 7           | DATA7                                                    |
 | Byte 11  | データ 8           | DATA8                                                    |
-
 
 **フレーム記述部（先頭 3 バイト）：**
 
@@ -202,20 +188,12 @@ CAN フレームは、次のように単純化して理解できます。
   <img width={600} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-5/ch5-03.png" alt="CAN データリンク層" />
 </div>
 
-</section>
+<a id="socketcan"></a>
 
 ## 5.3 SocketCAN
 
-<section id="socketcan" className="section-card">
-  <div className="section-title">
-    <span>ツール</span>
-    <h2>5.3 SocketCAN</h2>
-  </div>
-
 SocketCAN は、Linux システムにおける CAN プロトコルの主流な実装です。SocketCAN は socket API と Linux ネットワークスタック技術を使用して、CAN デバイスドライバをネットワークインターフェースとして実装しており、使いやすく高い互換性を備えています。
 
-詳細な使用方法については、参考ドキュメントをご覧ください：<a href="https://docs.linuxkernel.org.cn/networking/can.html" target="_blank" rel="noopener noreferrer">https://docs.linuxkernel.org.cn/networking/can.html</a>
-
-</section>
+詳細な使用方法については、参考ドキュメントをご覧ください：[SocketCAN ドキュメント](https://docs.linuxkernel.org.cn/networking/can.html)
 
 </div>

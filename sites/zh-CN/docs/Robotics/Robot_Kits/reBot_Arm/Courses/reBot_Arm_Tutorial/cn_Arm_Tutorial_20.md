@@ -23,19 +23,16 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_2
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 4 阶段 · 第 20 章 · 实践</span>
-    <h2>20. 准备 reBot VLA 数据集</h2>
-    <p>
-      GR00T 在 LeRobot 上使用 LeRobotDataset v2/v3 格式，并额外要求 meta/modality.json 描述 state、action、video、annotation 的语义拆分。本章假设你已通过 lerobot-record 在 reBot Arm 上采集了 ACT 数据，接下来将其升级为 VLA 训练数据。
-    </p>
+    <span className="eyebrow">第 4 阶段 · 第 20 章</span>
+    <h1>准备 reBot VLA 数据集</h1>
+    <p>把已录制的 LeRobot 数据整理为 GR00T 可读的 VLA 数据，补齐语言、模态和维度检查。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">配置模态文件</a>
     </div>
   </div>
 </section>
@@ -66,7 +63,6 @@ GR00T 在 LeRobot 上使用 **LeRobotDataset v2/v3 格式**，并额外要求 `m
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-20cn/ch20-01cn.jpg" alt="" />
 </div>
 
----
 
 ## 前置条件
 
@@ -97,7 +93,6 @@ RS 使用前配置 CAN：`sudo ip link set can0 type can bitrate 1000000 && sudo
 - [reBot B601-DM LeRobot 教程](https://wiki.seeedstudio.com/cn/rebot_arm_b601_dm_lerobot/)
 - [GR00T 数据准备](https://nvidia-isaac-gr00t.mintlify.app/guides/data-preparation)
 
----
 
 ## 检查 LeRobot 数据集
 
@@ -105,7 +100,7 @@ RS 使用前配置 CAN：`sudo ip link set can0 type can bitrate 1000000 && sudo
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-20cn/ch20-03cn.jpg" alt="" />
 </div>
 
-## 数据集目录结构
+### 数据集目录结构
 
 本地数据集默认位于：
 
@@ -125,7 +120,7 @@ RS 使用前配置 CAN：`sudo ip link set can0 type can bitrate 1000000 && sudo
 │   └── modality.json        ← GR00T 必需，需手动创建或校验
 ```
 
-## 用 Python 快速检查
+### 用 Python 快速检查
 
 ```Plain Text
 from lerobot.datasets.lerobot_dataset import LeRobotDataset
@@ -137,7 +132,7 @@ print("第 0 帧 state shape:", dataset[0]["observation.state"].shape)
 print("第 0 帧 action shape:", dataset[0]["action"].shape)
 ```
 
-## 必查项清单
+### 必查项清单
 
 | 检查项 | 期望值（reBot B601-RS / B601-DM 单臂） |
 |-|-|
@@ -150,7 +145,6 @@ print("第 0 帧 action shape:", dataset[0]["action"].shape)
 
 若 state/action 不是 7 维，说明录制时机器人配置有误，需回到 `lerobot-record` 排查，**不要强行改 modality.json 凑维度**。
 
----
 
 ## 添加语言任务描述
 
@@ -160,7 +154,7 @@ print("第 0 帧 action shape:", dataset[0]["action"].shape)
 
 VLA 训练**必须**有语言条件。有两种方式：
 
-## 方式 A：录制时直接写入（推荐）
+### 方式 A：录制时直接写入（推荐）
 
 每条 episode 录制时通过 `--dataset.single_task` 指定。下面以 **B601-RS** 为例（[Wiki](https://wiki.seeedstudio.com/cn/rebot_arm_b601_rs_lerobot/)）；DM 用户把 `type` / `port` / `can_adapter` 换成 `seeed_b601_dm_follower`、`/dev/ttyACM0`、`damiao`。
 
@@ -188,7 +182,7 @@ lerobot-record \
   --dataset.reset_time_s=20
 ```
 
-## 方式 B：事后补写 `meta/tasks.jsonl`
+### 方式 B：事后补写 `meta/tasks.jsonl`
 
 若已有 ACT 数据缺少语言，编辑 `meta/tasks.jsonl`：
 
@@ -199,7 +193,7 @@ lerobot-record \
 
 多任务数据集中，不同 episode 通过 `task_index` 字段关联到不同描述。同一任务的所有 episode 应共用同一个 `task_index`。
 
-## 语言标注规范
+### 语言标注规范
 
 1. **动词开头**，描述目标行为：「抓取…」「放置…」「推开…」
 2. **物体名具体**：「黑色方块」优于「物体」
@@ -207,7 +201,6 @@ lerobot-record \
 4. **中英皆可**，但训练与推理语言应一致
 5. 避免一条数据多种说法（微调初期）
 
----
 
 ##  配置 State Keys 与 Action Keys
 
@@ -234,7 +227,6 @@ reBot Arm B601-RS / B601-DM 的 7 维向量按以下关节顺序拼接（与 LeR
 
 > **注意**：Python 切片规则为左闭右开，`"end": 6` 表示取到索引 5，`"start": 6, "end": 7` 表示取索引 6。
 
----
 
 ## 配置 Camera Keys
 
@@ -244,7 +236,7 @@ reBot Arm B601-RS / B601-DM 的 7 维向量按以下关节顺序拼接（与 LeR
 
 GR00T 通过 `modality.json` 的 `video` 字段，把数据集中的原始相机键映射为标准键名。
 
-## reBot 常见相机布局
+### reBot 常见相机布局
 
 | 数据集键（original_key） | modality 标准键 | 建议用途 |
 |-|-|-|
@@ -277,7 +269,8 @@ GR00T 通过 `modality.json` 的 `video` 字段，把数据集中的原始相机
 lerobot-find-cameras opencv
 ```
 
----
+
+<a id="course-topic"></a>
 
 ## 创建 `meta/modality.json`
 
@@ -325,7 +318,7 @@ lerobot-find-cameras opencv
 }
 ```
 
-## 字段说明
+### 字段说明
 
 | 字段 | 作用 |
 |-|-|
@@ -335,7 +328,6 @@ lerobot-find-cameras opencv
 
 若数据集只有一种任务、没有 `task_index` 字段，需先确保 `lerobot-record` 写入了 `tasks.jsonl`，否则 GR00T 无法读取语言条件。
 
----
 
 ## 设置 Embodiment Tag
 
@@ -357,7 +349,6 @@ embodiment_tag = new_embodiment
 
 不要在 reBot 数据上使用 `LIBERO_PANDA`、`DROID`、`SIMPLER_ENV_GOOGLE` 等预训练标签——它们的 state/action 维度和语义与 reBot 不匹配。也不存在 `libero_sim` 这一官方标签。
 
----
 
 ##  检查关节顺序和数据维度
 
@@ -367,7 +358,13 @@ embodiment_tag = new_embodiment
 
 这是最容易导致「训练 loss 下降但真机完全不动」的问题。请逐项核对：
 
-## 步骤 1：打印数据集 meta
+<div className="rebot-step-flow">
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
+
+### 步骤 1：打印数据集 meta
 
 ```Plain Text
 import json
@@ -378,7 +375,14 @@ print(json.dumps(json.loads((meta_dir / "info.json").read_text()), indent=2))
 print((meta_dir / "modality.json").read_text())
 ```
 
-## 步骤 2：验证 modality 切片
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
+
+### 步骤 2：验证 modality 切片
 
 ```Plain Text
 import numpy as np
@@ -394,7 +398,14 @@ print("single_arm:", arm.shape)  # 期望 (6,)
 print("gripper:", grip.shape)    # 期望 (1,)
 ```
 
-## 步骤 3：可视化数据
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+<div className="rebot-step-content">
+
+### 步骤 3：可视化数据
 
 ```Plain Text
 lerobot-dataset-viz --repo_id=seeed_rebot_b601_rs/pick_cube --episode-index=0
@@ -406,7 +417,14 @@ lerobot-dataset-viz --repo_id=seeed_rebot_b601_rs/pick_cube --episode-index=0
 - 夹爪开合时 `gripper` 维度是否变化
 - 语言描述是否与画面内容一致
 
-## 步骤 4：统计检查
+</div>
+</section>
+
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">4</span>
+<div className="rebot-step-content">
+
+### 步骤 4：统计检查
 
 ```Plain Text
 print(ds.meta.stats["observation.state"])
@@ -417,6 +435,11 @@ print(ds.meta.stats["action"])
 
 ---
 
+</div>
+</section>
+
+</div>
+
 ##  多任务数据集组织
 
 <div className="image-frame">
@@ -425,7 +448,7 @@ print(ds.meta.stats["action"])
 
 若要训练「一个模型、多种语言任务」，推荐两种方式：
 
-## 方式 A：同一 repo_id，多 task_index（推荐）
+### 方式 A：同一 repo_id，多 task_index（推荐）
 
 ```Plain Text
 {"task_index": 0, "task": "把黑色方块放到蓝色托盘里"}
@@ -435,11 +458,11 @@ print(ds.meta.stats["action"])
 
 录制时轮换 `--dataset.single_task`，或分批次录制后合并到同一数据集。
 
-## 方式 B：多个数据集合并
+### 方式 B：多个数据集合并
 
 LeRobot 支持多数据集训练（视版本而定）；更简单的方式是录制时统一 `repo_id`，用 `task_index` 区分。
 
-## 数据量建议
+### 数据量建议
 
 | 场景 | 建议 |
 |-|-|
@@ -448,7 +471,6 @@ LeRobot 支持多数据集训练（视版本而定）；更简单的方式是录
 | 多任务（3 种） | 每种 ≥ 30 episodes |
 | 位置泛化 | 每种位置变体 ≥ 10 episodes |
 
----
 
 ## 数据质量检查清单
 
@@ -483,7 +505,6 @@ lerobot-record ... --dataset.push_to_hub=true
 huggingface-cli upload ${HF_USER}/rebot_vla_pick_cube ~/.cache/huggingface/lerobot/seeed_rebot_b601_rs/pick_cube
 ```
 
----
 
 ## 本章小结
 

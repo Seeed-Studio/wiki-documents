@@ -25,22 +25,16 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_2
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 4 · 第22章 · 理論と実践</span>
-    <h2>22. GR00T 推論と実ロボットデプロイ</h2>
-    <p>
-      Seeed Physical AI Beginner's Course の第22章では、エンドツーエンドループ、
-      推論と制御の分離、単一マシン vs 分散構成、カメラ／状態／言語入力、
-      アクションチャンク出力、レイテンシ、アクションバッファリングと RTC、安全制限、評価、
-      そしてステージプロジェクトについて扱います。
-    </p>
+    <span className="eyebrow">ステージ 4 · 第22章</span>
+    <h1>GR00T 推論と実機デプロイ</h1>
+    <p>GR00T 推論をアーム制御に接続し、タスク評価の前に入力、行動出力、遅延、安全制限を確認します。</p>
     <div className="hero-actions">
-      <a href="#エンドツーエンドループ">エンドツーエンドループ</a>
-      <a href="#安全性">安全性</a>
-      <a href="#ステージプロジェクト">ステージプロジェクト</a>
+      <a href="#overview">章の概要</a>
+      <a href="#safety">安全</a>
     </div>
   </div>
 </section>
@@ -63,21 +57,16 @@ import '/src/css/rebot-wiki-style.css';
   </div>
 </div>
 
-<section className="section-card">
-  <p>第21章ではファインチューニングと基本的な実ロボットコマンドを扱いました。本章では<strong>推論デプロイ</strong>にフォーカスします。推論側と制御側をどのように分離するか、単一マシンと分散構成のどちらを選ぶか、入力／出力をどう整合させるか、さらにレイテンシ、非同期バッファリング、安全制限、タスク評価について解説します。最後に、ステージプロジェクト「試験管を左側のラックに置く」を通してパイプライン全体を一通り実行します。</p>
+<p>第21章ではファインチューニングと基本的な実ロボットコマンドを扱いました。本章では<strong>推論デプロイ</strong>にフォーカスします。推論側と制御側をどのように分離するか、単一マシンと分散構成のどちらを選ぶか、入力／出力をどう整合させるか、さらにレイテンシ、非同期バッファリング、安全制限、タスク評価について解説します。最後に、ステージプロジェクト「試験管を左側のラックに置く」を通してパイプライン全体を一通り実行します。</p>
 
   <div className="image-frame">
     <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-01.png" alt="GR00T 推論と実ロボットデプロイ" />
   </div>
-</section>
+
+<a id="overview"></a>
+<a id="loop"></a>
 
 ## 22.1 エンドツーエンドループはどのような形か？
-
-<section id="loop" className="section-card">
-  <div className="section-title">
-    <span>エンドツーエンドループ</span>
-    <h2>22.1 エンドツーエンドループはどのような形か？</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-02.png" alt="エンドツーエンドループ" />
@@ -117,15 +106,9 @@ User language instruction L (e.g. place the test tube into the left rack)
 | 言語 | `--task` 文のパターンが学習アノテーションに近い |
 | アクション | `n_action_steps` ≤ 学習時の `chunk_size`（N1.7 では一般的に 40） |
 
-</section>
+<a id="decoupling"></a>
 
 ## 22.2 推論側と制御側の分離
-
-<section id="decoupling" className="section-card">
-  <div className="section-title">
-    <span>分離</span>
-    <h2>22.2 推論側と制御側の分離</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-03.png" alt="推論側と制御側の分離" />
@@ -152,15 +135,9 @@ User language instruction L (e.g. place the test tube into the left rack)
 
 **分離の原則：** 制御側はモデル内部構造を意識せず、推論側はモータを直接操作しません。インターフェースの契約は「観測を入力し、アクションチャンクを出力する」だけです。
 
-</section>
+<a id="deployment"></a>
 
 ## 22.3 単一マシン vs 分散デプロイ
-
-<section id="deployment" className="section-card">
-  <div className="section-title">
-    <span>デプロイ</span>
-    <h2>22.3 単一マシン vs 分散デプロイ</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-04.png" alt="単一マシン vs 分散デプロイ" />
@@ -199,15 +176,9 @@ lerobot-rollout \
 
 **選択のアドバイス：** まず単一マシンでステージプロジェクトを動かし、成功率を確認してから分散構成に分割しましょう。
 
-</section>
+<a id="inputs"></a>
 
 ## 22.4 カメラ、状態、言語入力
-
-<section id="inputs" className="section-card">
-  <div className="section-title">
-    <span>入力</span>
-    <h2>22.4 カメラ、状態、言語入力</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-05.png" alt="カメラ、状態、言語入力" />
@@ -242,15 +213,9 @@ Place the test tube into the left rack.
 - オブジェクト参照が明確であること（「左側のラック」が視覚的に区別できる必要がある）。
 - 学習で一度も見ていないような複雑な複合指示に、いきなり切り替えないこと。
 
-</section>
+<a id="action-chunk"></a>
 
 ## 22.5 アクションチャンク出力
-
-<section id="action-chunk" className="section-card">
-  <div className="section-title">
-    <span>出力</span>
-    <h2>22.5 アクションチャンク出力</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-06.png" alt="アクションチャンク出力" />
@@ -274,15 +239,9 @@ each row 7-dim = 6 joints + gripper
 
 相対アクション（`use_relative_actions`）を有効にしている場合、制御側は学習時と同じルールで絶対関節コマンドに復元する必要があります。グリッパーは通常、相対から除外されます。
 
-</section>
+<a id="latency"></a>
 
 ## 22.6 ネットワークと推論レイテンシ
-
-<section id="latency" className="section-card">
-  <div className="section-title">
-    <span>レイテンシ</span>
-    <h2>22.6 ネットワークと推論レイテンシ</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-07.png" alt="ネットワークと推論レイテンシ" />
@@ -307,15 +266,9 @@ T_e2e ~= T_capture + T_pack + T_net + T_infer + T_unpack + T_actuate
 - **分散：** RTT が不安定な場合は、まず同期デバッグのために RTC をオフにし、その後徐々に非同期を有効にします。
 - レイテンシを「`chunk_size` を大きくする」ことで解決しないでください — ウィンドウは学習時に固定されています。
 
-</section>
+<a id="buffering"></a>
 
 ## 22.7 アクションバッファリングと非同期推論
-
-<section id="buffering" className="section-card">
-  <div className="section-title">
-    <span>バッファリング</span>
-    <h2>22.7 アクションバッファリングと非同期推論</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-08.png" alt="Action buffering and asynchronous inference" />
@@ -346,15 +299,9 @@ lerobot-rollout \
 
 ジッタ／ビクつきが現れた場合は、まず `--inference.rtc.enabled=false` を設定して同期パスが健全か確認し、その後 RTC を有効にします。
 
-</section>
+<a id="safety"></a>
 
 ## 22.8 実機ロボットの安全リミット
-
-<section id="safety" className="section-card">
-  <div className="section-title">
-    <span>安全性</span>
-    <h2>22.8 実機ロボットの安全リミット</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-09.png" alt="Real-robot safety limits" />
@@ -375,15 +322,9 @@ VLA の出力には物理的な保証が一切ないため、**安全性は必�
 2. ポリシーロールアウト時は、まず短い `--duration` を使って暴走がないことを確認する。
 3. 異常な動きがあれば即座に非常停止し、現在の `task`、カメラフレーム、状態を記録し、その後データとモダリティを確認する。
 
-</section>
+<a id="evaluation"></a>
 
 ## 22.9 VLA タスク評価
-
-<section id="evaluation" className="section-card">
-  <div className="section-title">
-    <span>評価</span>
-    <h2>22.9 VLA タスク評価</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-10.png" alt="VLA task evaluation" />
@@ -413,15 +354,9 @@ VLA の出力には物理的な保証が一切ないため、**安全性は必�
 4. `embodiment_tag`、相対アクションスイッチ。
 5. データカバレッジ不足 -> 第 20 章に戻ってデータを追加収集。
 
-</section>
+<a id="project"></a>
 
 ## 22.10 ステージプロジェクト：試験管を左側ラックに置く
-
-<section id="project" className="section-card">
-  <div className="section-title">
-    <span>ステージプロジェクト</span>
-    <h2>22.10 ステージプロジェクト：試験管を左側ラックに置く</h2>
-  </div>
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-22/ch22-11.png" alt="Stage project" />
@@ -487,15 +422,9 @@ lerobot-rollout \
 - [ ] 非常停止とソフトリミットが機能し、異常動作時に手動で動きを遮断できる。
 - [ ] 成功率を記録し、次のステップがデータ追加か `n_action_steps` / RTC の調整かを判断する。
 
-</section>
+<a id="summary"></a>
 
 ## 22.11 章のまとめ
-
-<section id="summary" className="section-card">
-  <div className="section-title">
-    <span>まとめ</span>
-    <h2>22.11 章のまとめ</h2>
-  </div>
 
 - **デカップリング：** 制御側は取得と実行を担当し、推論側は VLA のフォワードパスを担当します；インターフェースは観測 -> Action Chunk です。
 - **デプロイ：** まず単一マシンから始め、必要に応じて分散に移行します；分散ではネットワークレイテンシに特別な注意が必要です。
@@ -505,7 +434,5 @@ lerobot-rollout \
 - **評価：** 成功率 + 失敗要因の切り分け；ステージプロジェクトは「言語 -> 実機ロボットアクション」のクローズドループを検証します。
 
 これで、VLA の理論、データ、ファインチューニングから **GR00T 実機ロボットデプロイ** までのフルパスを完了しました。今後の反復では、学習ステップを闇雲に増やすのではなく、失敗シナリオのデータ収集を優先してください。
-
-</section>
 
 </div>

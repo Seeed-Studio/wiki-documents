@@ -1,7 +1,7 @@
 ---
-description: 'Guia de Operação do wrc_demo: etapas completas para o demo de preensão visual do reBot Arm B601-RS — configuração do ambiente, download do modelo, troca de LLM, calibração mão-olho, execução do demo e solução de problemas.'
+description: Configure o wrc_demo no reBot Arm B601-RS, verifique-o no modo Mock, configure os modelos de visão e de tarefa, calibre a câmera superior e execute um demo de pick-and-place.
 image: https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.png
-title: B601-RS com Agent Claw
+title: B601-RS Agent Claw
 keywords:
   - wrc_demo
   - reBot Arm B601-RS
@@ -14,31 +14,24 @@ keywords:
   - tutorial
 slug: /wrc_demo_tutorial
 last_update:
-  date: 2026-08-28
+  date: 2026-11-11
   author: Seeed Studio
 translation:
   skip: [zh-CN]
 createdAt: '2026-06-15'
-updatedAt: '2026-09-22'
+updatedAt: '2026-11-11'
 url: https://wiki.seeedstudio.com/pt-br/wrc_demo_tutorial/
 ---
 
+import '/src/css/rebot-wiki-style.css';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
-# Framework de Design de Agente Incorporado do reBot Arm B601-RS
-
-<p align="center">
-  <a href="./LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
-  </a>
-  <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python Version" />
-  <img src="https://img.shields.io/badge/Platform-Ubuntu%2022.04+-orange.svg" alt="Platform" />
-  <img src="https://img.shields.io/badge/Camera-RGB--D-green.svg" alt="Camera" />
-  <img src="https://img.shields.io/badge/Brain-VLM-purple.svg" alt="VLM Brain" />
-</p>
+# Estrutura de projeto de um agente de IA com corpo físico para o reBot Arm B601-RS
 
 <div align="center">
     <img width={800}
-    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.png" />
+    src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/RS5_56.png" alt="reBot Arm B601-RS" />
 </div>
 
 <div className="rebot-buy-button-group">
@@ -53,1010 +46,618 @@ url: https://wiki.seeedstudio.com/pt-br/wrc_demo_tutorial/
 </div>
 
 <p align="center">
-  <strong>Configuração do ambiente → Download de modelo → Troca de LLM → Calibração mão-olho → Execução do demo → Solução de problemas</strong>
+  <a href="https://github.com/TheMoonAstronaut/wrc/blob/main/LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="Licença: MIT" />
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Versão do Python" />
+  <img src="https://img.shields.io/badge/Platform-Ubuntu%2022.04+-orange.svg" alt="Plataforma compatível" />
+  <img src="https://img.shields.io/badge/Camera-RGB--D-green.svg" alt="Câmera RGB-D" />
+  <img src="https://img.shields.io/badge/Brain-VLM-purple.svg" alt="Modelo visão-linguagem" />
 </p>
-
-Este tutorial é o **guia de operação** para o projeto [wrc_demo](https://github.com/TheMoonAstronaut/wrc). Siga as etapas deste guia para ir do clone inicial até um demo em execução em **1–2 horas**.
-
-wrc_demo é um demo de preensão visual para o [reBot Arm B601-RS](https://wiki.seeedstudio.com/cn/rebot_b601_rs_getting_started/) (barramento RobStride), rodando em Ubuntu 22.04 + Python 3.10 + ambiente conda `wrc-demo`. O demo recebe instruções em linguagem natural (por exemplo, "pegue o bloco vermelho"), planeja automaticamente a preensão e a executa.
 
 <p align="center">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent3.PNG" alt="Demonstração de preensão visual do wrc_demo no reBot Arm" />
+  <strong>Comandos em linguagem natural · Preensão visual · Calibração mão-olho · Modelos locais e na nuvem · Extensões MCP</strong>
 </p>
 
-## 0. Resumo Rápido
-
-### Requisitos do Sistema
-
-| Item | Requisito |
-|------|------|
-| Sistema Operacional | Ubuntu 22.04+ / Debian 12+ / WSL2 |
-| Python | 3.10 (dentro do ambiente conda) |
-| Memória | ≥ 16 GB (mock inicia em 8 GB) |
-| Disco | ≥ 10 GB |
-| GPU (Opcional) | NVIDIA RTX 5070 / 4090 / H100, etc. |
-| VRAM | ≥ 8 GB |
-
----
-
-## 1. Objetivos do Projeto e Público-Alvo
-
-- **Objetivos do Projeto**: Conectar um Modelo de Visão e Linguagem (VLM) ao reBot Arm B601-RS, de modo que instruções em linguagem natural sejam automaticamente convertidas em ações de preensão — o VLM seleciona objetos, o Pinocchio resolve a cinemática inversa (IK), `SafetyHarness` realiza verificação fail-closed em cada waypoint de 50 Hz.
-- **Público-Alvo**: Desenvolvedores com GPU NVIDIA + Ubuntu 22.04 + conhecimentos básicos de Python 3.10, que queiram rodar o demo / modificar o detector / adicionar habilidades.
+Este guia mostra como executar o [wrc_demo](https://github.com/TheMoonAstronaut/wrc) no reBot Arm B601-RS. O projeto traduz comandos em linguagem natural em habilidades do robô, localiza objetos com uma câmera de profundidade e usa o Pinocchio para resolver as poses do braço. Verifique o software no modo Mock antes de conectar o braço para a calibração e o pick-and-place.
 
 <p align="center">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent2.PNG" alt="Demonstração de preensão visual do wrc_demo no reBot Arm" />
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent3.PNG" alt="Demonstração de preensão visual com o wrc_demo no reBot Arm B601-RS" />
 </p>
 
----
+## Recursos do projeto
 
-## 2. Visão Geral do Projeto
+- Comandos comuns usam modelos Reflex. Comandos que coincidem com experiência anterior usam Habit. O modelo configurado planeja as tarefas restantes.
+- O YOLOE oferece detecção de vocabulário aberto e segmentação de instâncias. Os dados de profundidade e os extrínsecos mão-olho localizam os objetos no referencial da base do braço.
+- O `SafetyHarness` verifica os waypoints transmitidos. O diretório de execução armazena chamadas de habilidades e quadros-chave para diagnosticar detecção, planejamento e execução.
+- O runtime de habilidades, o gateway MCP e os backends Mock permitem testar a orquestração de tarefas antes de conectar o hardware.
 
-### 2.1 Funcionalidades do Projeto
+<p align="center">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent2.PNG" alt="Demonstração de um agente de IA com corpo físico no reBot Arm B601-RS" />
+</p>
 
-1. **Modelo de Visão e Linguagem como Motor, Tomada de Decisão em Três Níveis**  
-   Qwen3-VL-2B-Instruct-AWQ-4bit é usado como cérebro padrão de planejamento de tarefas, podendo rodar nativamente em dispositivos com 8 GB de VRAM. A análise de comandos segue o caminho rápido-lento de três níveis **Reflex → Hábito → LLM** — instruções comuns (por exemplo, "pegue o bloco vermelho") passam diretamente pela sintaxe de template Reflex sem chamar o LLM; apenas novas tarefas envolverão o VLM.
+## Especificações
 
-2. **Calibração Mão-Olho + Planejamento de Preensão em 6 DoF (fail-closed)**  
-   Script de calibração mão-olho embutido (tabuleiro ArUco + Pinocchio FK + otimização conjunta SE(3) via LM), com suporte ao layout de câmera superior (ETH). Cada ponto de trajetória em streaming é verificado por `SafetyHarness` — se qualquer verificação falhar, o braço robótico para imediatamente no meio do movimento.
+| Item | Configuração |
+| --- | --- |
+| Braço | reBot Arm B601-RS, 6 graus de liberdade mais garra, barramento RobStride |
+| Comunicação | SocketCAN, interface padrão `can0`, 1 Mbps |
+| Câmera superior | Orbbec Gemini 2, RealSense D435i ou RealSense D405, montagem fixa eye-to-hand |
+| Detector | YOLOE-26s-seg por padrão, com o codificador de texto MobileCLIP2-B |
+| Backends de modelo | Qwen3-VL local, Anthropic, APIs compatíveis com OpenAI, MiniMax e Mock |
+| Ambiente recomendado | Ubuntu 22.04, Python 3.10 e o ambiente Conda `wrc-demo` |
+| Recursos do host | Recomendam-se pelo menos 16 GB de RAM e 10 GB de disco livre. O exemplo local do Qwen3-VL usa 8 GB de VRAM como referência. Os requisitos reais dependem do modelo e da configuração de inferência. |
 
-3. **6 TOOL_SPECS + 5 Gateways MCP**  
-   A camada superior expõe 6 ferramentas com segurança: `pick_and_place` / `grasp_object` / `place_at/on` / `move_t` / `teach_record/replay` + `task_done`; o gateway MCP expõe adicionalmente 5 ferramentas: `camera_snapshot` / `world_state` / `live_view_url` / `emergency_stop` / `reset_stop`. Não é necessário nenhum trabalho de adaptação de protocolo para adicionar novas habilidades.
+## Lista de materiais
 
-4. **Rastreamento Completo + Memória Episódica**  
-   Cada chamada de habilidade é gravada em um trace multimodal estilo ASPIRE (`trace.jsonl` + quadros-chave JPEG antes e depois), com uma janela de eventos de 15 segundos + crença de persistência de objetos, de modo que o "copo visto há 10 segundos" ainda possa ser manipulado após a oclusão.
+| Peça | Quantidade | Finalidade |
+| --- | --- | --- |
+| reBot Arm B601-RS com garra | 1 | Pegar e colocar objetos |
+| Adaptador CAN e cabo | 1 conjunto | Conectar o braço ao host |
+| Adaptador de alimentação de 48 V | 1 | Alimentar o braço |
+| Orbbec Gemini 2, RealSense D435i ou RealSense D405, com cabo USB 3.0 e suporte fixo | 1 conjunto | Capturar dados RGB-D superiores |
+| Placa de calibração ArUco | 1 | Coletar amostras de calibração mão-olho |
+| Host Ubuntu | 1 | Executar detecção, planejamento e controle |
 
-5. **Experiência de Desenvolvimento Mock-First**  
-   Mock full-stack (`--camera mock --arm mock --llm mock`) permite executar o pipeline completo de decisão sem qualquer hardware. Testes mock e hardware real rodam **o mesmo código de segurança**.
+A verificação Mock exige um host e o Conda. Antes de operar o braço real, siga o [guia de primeiros passos do B601-RS](https://wiki.seeedstudio.com/pt-br/rebot_b601_rs_getting_started/) para montar o braço, configurar os IDs dos motores e definir a posição zero. Conecte a alimentação ao braço e, em seguida, conecte o adaptador CAN e a câmera ao host.
 
-### 2.2 Especificações
+## Escolher um caminho de inferência
 
-| Categoria | Parâmetro | Especificação |
-|------|------|------|
-| **Hardware** | Braço Robótico | reBot Arm B601-RS (barramento RobStride, 6-DOF + garra) |
-| | Câmera | Orbbec Gemini 2 / Intel RealSense D435i / D405 |
-| | Comunicação | Barramento CAN via USB2CAN; câmera USB 3.0 |
-| | Host de Controle | PC com Ubuntu 22.04+ / DGX Spark |
-| **LLM Local** | Perfil padrão | `local_qwen3_vl` (Qwen3-VL-2B-Instruct-AWQ-4bit) |
-| | Framework de Inferência | vLLM 0.6+ (inferência multimodal) |
-| | Requisito de VRAM | ≥ 8 GB (aproximadamente 30 tokens/s) |
-| | Tamanho dos Pesos | ~2.4 GB |
-| **LLM em Nuvem** | Anthropic | Claude (visão + ferramentas; variável de ambiente `ANTHROPIC_API_KEY`) |
-| | Compatível com OpenAI | Qualquer endpoint compatível com OpenAI (`OPENAI_API_KEY` env) |
-| | MiniMax | `api.minimax.com` (`MINIMAX_API_KEY` env; apenas texto) |
-| **Detector** | Padrão | YOLOE-11s-seg (detecção de vocabulário aberto + segmentação de instâncias) |
-| | Opcional | YOLOE-26l-seg (mais preciso, porém 2× mais lento) |
-| | Codificação de Texto | MobileCLIP2-B torchscript (Apple `apple/MobileCLIP2-B` → gere o trace você mesmo) |
-| **Pilha de Software** | Cinemática | Pinocchio 3.x (FK/IK, DLS + reinício aleatório) |
-| | Driver RobStride | motorbridge (SocketCAN) + SDK incorporado |
-| | Backend de Preensão | camera-camera / GraspGen-X (ZMQ) / OBB analítico (três camadas) |
-| | Python | 3.10 |
-| **Sistema de Habilidades** | Total de TOOL_SPECS | 6 (incluindo 1 terminador `task_done` + 5 habilidades reais) |
-| | Habilidades de Movimento do Braço | 18 literais de string em `_MOTION_SKILLS` |
-| | Conjunto de Ferramentas MCP | `TOOL_SPECS - _EXCLUDED_TOOLS + _EXTRA_TOOLS` = 6 - 1 + 5 = 10 |
-| **Segurança** | Verificação de Trajetória | Cada waypoint em streaming de 50 Hz passa por `SafetyHarness.approve()` |
-| | Modo de Falha | fail-closed (qualquer violação → abortar no meio do movimento) |
-| | Reserva de Junta | IK `limit_margin=0.025` > harness `joint_margin=0.02` (invariante) |
+O caminho de inferência determina onde o modelo de planejamento de tarefas é executado. Os dois caminhos executam o YOLOE, leem dados de profundidade e controlam o braço no host.
 
-### 2.3 Lista de Materiais (BOM)
+| Caminho | Requisitos do host | Detecção de objetos no dispositivo | Planejamento de tarefas |
+| --- | --- | --- | --- |
+| 1. Inferência local | GPU NVIDIA compatível e driver | Build CUDA do PyTorch com `detector.device: cuda:0` | Servidor vLLM local executando Qwen3-VL |
+| 2. Inferência na nuvem | CPU Intel e acesso a uma API na nuvem | Build CPU do PyTorch com `detector.device: cpu` | Modelo selecionado por meio da API na nuvem |
 
-| Componente | Quantidade | Incluído |
-|------|------|----------|
-| Braço Robótico reBot Arm B601-RS | 1 | ✅ |
-| Garra (pré-instalada) | 1 | ✅ |
-| Ponte Serial USB2CAN | 1 | ✅ |
-| Fonte de Alimentação 48V | 1 | ✅ |
-| Cabo USB-C / Comunicação | 1 | ✅ |
-| Câmera de Profundidade RGB-D (Orbbec Gemini 2 recomendada) | 1 | ✅ |
-| Conector / Suporte de Montagem da Câmera | 1 | ✅ |
-| Host de Controle com Ubuntu 22.04+ (GPU NVIDIA ≥ 8 GB) | 1 | ❌ Fornecido pelo usuário |
+Use a mesma aba ao instalar o PyTorch, configurar o modelo de tarefa e iniciar o demo. Os dois caminhos compartilham o SDK da câmera, os pesos do YOLOE e as etapas de calibração mão-olho.
 
-#### Instruções de Fiação
+## Configurar o ambiente
 
-1. **Braço Robótico**: fonte de 48V → braço robótico; USB2CAN → porta USB do host (no primeiro uso é necessário `sudo ip link set can0 up type can bitrate 1000000`)
-2. **Câmera**: Orbbec USB 3.0 → porta USB 3.0 do host
-3. **Configuração de Permissões**:
+### Instalação e verificação
 
-```bash
-# One-time read/write permission for USB devices
-sudo chmod a+rw /dev/bus/usb/*/*
+<div className="rebot-step-flow">
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
 
-# Orbbec udev rules (recommended for first installation)
-sudo bash scripts/install_udev_rules.sh
-sudo udevadm control --reload-rules
-sudo udevadm trigger
-```
+#### Etapa 1. Clonar o repositório e criar o ambiente Conda
 
-```bash
-# The kit includes PCAN-USB, usually can0 or can1 should appear directly
-sudo modprobe peak_usb
-ip -br link
-
-# If can0 appears, set the bitrate
-sudo ip link set can0 down 2>/dev/null
-sudo ip link set can0 type can bitrate 1000000
-sudo ip link set can0 up
-```
-
-### 2.4 Requisitos de Ambiente
-
-#### Hardware
-
-| Item | Requisito |
-|------|------|
-| CPU | x86_64 (aarch64 não coberto pelos testes) |
-| Memória | ≥ 16 GB (mock inicia em 8 GB, 16 GB recomendados para LLM local) |
-| Disco | ≥ 10 GB (pesos de modelo + ambiente conda + acúmulo de traces) |
-| GPU (para inferência de LLM local) | NVIDIA RTX 5070 / 4090 / H100 |
-
-#### Software
-
-| Item | Requisito |
-|------|------|
-| Python | 3.10 (dentro do ambiente conda) |
-| Conda | miniforge3 / miniconda / anaconda |
-| Pacotes de Sistema | `libusb-1.0-0-dev`, `ffmpeg`, `git`, `can-utils` |
-
-#### Rede
-
-| Recurso | Descrição |
-|------|------|
-| GitHub | Clonar `github.com/TheMoonAstronaut/wrc` |
-| HuggingFace | Baixar pesos de YOLOE / MobileCLIP2 / Qwen3-VL |
-| PyPI | Instalar ultralytics / openai / anthropic / pin / motorbridge |
-
----
-
-## 3. Configuração do Ambiente
-
-### 3.0 Caminho Mínimo: Rodar o Mock em 5 Minutos
-
-Se você só quer rodar o mock para verificar a instalação (sem ler o restante do conteúdo), três comandos são suficientes:
+Instale o Git e o [Miniforge](https://conda-forge.org/miniforge/) ou outra distribuição Conda. Depois de clonar, execute os demais comandos a partir da raiz do repositório `wrc`. Ao abrir um terminal novo, volte a este diretório e ative o ambiente.
 
 ```bash
 git clone https://github.com/TheMoonAstronaut/wrc.git
 cd wrc
-conda env create -f environment.yml && conda activate wrc-demo
-
-# Run mock test (17 passed, 1 skipped ≈ 30 seconds)
-pytest tests/test_extrinsics_loader.py \
-        tests/test_hand_eye_compensation_per_camera.py \
-        tests/test_demo_yaml_llm_profile.py -q
+conda env create -f environment.yml
+conda activate wrc-demo
+python --version
+command -v wrc-demo
 ```
 
-:::tip
-O nome do ambiente é fixo como `wrc-demo`. Se você precisar personalizar o nome (por exemplo, convenção de nomenclatura da equipe), modifique o campo `name:` em `environment.yml` e substitua os comandos subsequentes de acordo.
+Confirme que o Python informa a versão 3.10 e que `wrc-demo` é resolvido dentro do ambiente Conda ativo. O `environment.yml` do repositório instala o projeto e suas dependências. Em seguida, instale e verifique o build do PyTorch para o seu caminho de inferência.
+
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
+
+#### Etapa 2. Instalar o PyTorch para o seu caminho de inferência
+
+Com o ambiente `wrc-demo` ativo, selecione uma aba abaixo. Os comandos usam as versões do tutorial de preensão visual e podem substituir outro build da mesma versão.
+
+<Tabs groupId="rebot-agent-inference" defaultValue="local">
+<TabItem value="local" label="1. Inferência local (GPU NVIDIA)">
+
+Execute `nvidia-smi` para confirmar que o driver reconhece a GPU. O exemplo usa o build CUDA 12.8. Escolha uma versão compatível com a GPU e o driver. [Versões de lançamento do PyTorch](https://pytorch.org/get-started/previous-versions/)
+
+```bash
+nvidia-smi
+PYTHONNOUSERSITE=1 python -m pip install \
+  'torch==2.9.1+cu128' 'torchvision==0.24.1+cu128' 'torchaudio==2.9.1+cu128' \
+  --index-url https://download.pytorch.org/whl/cu128
+python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available()); print(torch.rand(2, 3, device='cuda'))"
+```
+
+Confirme que a versão termina em `+cu128`, que a disponibilidade de CUDA é `True` e que o comando imprime um tensor CUDA. Em `configs/demo.yaml`, defina `device` sob a seção `detector` existente como `cuda:0`. Isso verifica a instalação do PyTorch usada pelo YOLOE. Configure o vLLM para o planejamento de tarefas na etapa posterior de configuração do modelo.
+
+:::tip A biblioteca CUDA falha ao carregar
+Se a importação do PyTorch informar que falta `libcudart.so`, confirme que o driver corresponde ao wheel. Em seguida, instale o hook de ativação do Conda do repositório, se necessário.
+
+```bash
+bash scripts/install_nvidia_libs_hook.sh
+conda deactivate
+conda activate wrc-demo
+python -c "import torch; print(torch.cuda.is_available())"
+```
 :::
 
-:::tip
-`pyorbbecsdk2` não está incluído em environment.yml ** — sua cadeia de dependências `pyorbbecsdk2 → open3d==0.18.0 → dash → plotly → ipywidgets → ...` frequentemente faz o pip disparar `resolution-too-deep`. Instale o Orbbec SDK separadamente.
-:::
-:::tip
- `torch` também não está incluído em environment.yml ** — ultralytics marca torch como opcional, mas `import ultralytics` acionará `import torch`.
-:::
+</TabItem>
+<TabItem value="cloud" label="2. Inferência na nuvem (CPU + API)">
 
-### 3.1 Pré-requisitos
+Em um host que só tem CPU Intel, instale o PyTorch a partir do índice de wheels de CPU. Nessa configuração, o YOLOE é executado na CPU.
 
-- Conclusão do [Guia Rápido do reBot Arm B601-RS](https://wiki.seeedstudio.com/cn/rebot_b601_rs_getting_started/) (montagem do braço robótico, inicialização do ponto zero, configuração de ID dos motores) — **necessário apenas para hardware real**
-- GPU NVIDIA + driver CUDA instalado (**necessário apenas para inferência de LLM local**) |
-- [miniforge3](https://conda-forge.org/miniforge/) ou ferramenta conda similar instalada
-- Ubuntu 22.04+ / Debian 12+ / WSL2
+```bash
+PYTHONNOUSERSITE=1 python -m pip install \
+  'torch==2.9.1+cpu' 'torchvision==0.24.1+cpu' 'torchaudio==2.9.1+cpu' \
+  --index-url https://download.pytorch.org/whl/cpu
+python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available()); print(torch.rand(2, 3))"
+```
 
-### 3.2 Dependências de Sistema (necessárias para hardware real)
+Confirme que a versão termina em `+cpu`, que o build CUDA é `None`, que a disponibilidade de CUDA é `False` e que o comando imprime um tensor CPU. Em `configs/demo.yaml`, defina `device` sob `detector` como `cpu`.
+
+</TabItem>
+</Tabs>
+
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+<div className="rebot-step-content">
+
+#### Etapa 3. Verificar no modo Mock
+
+```bash
+wrc-demo --camera mock --arm mock --llm mock \
+  --task "go home" --no-view --no-serve
+```
+
+Confirme que o relatório da tarefa mostra `success: True`. Este comando usa câmera, braço e modelo simulados para verificar o ponto de entrada e o fluxo da tarefa. Você também pode executar os testes de calibração e configuração do repositório.
+
+```bash
+cd ~/wrc
+pytest tests/test_extrinsics_loader.py \
+       tests/test_hand_eye_compensation_per_camera.py \
+       tests/test_demo_yaml_llm_profile.py -q
+```
+
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">4</span>
+<div className="rebot-step-content">
+
+#### Etapa 4. Instalar as dependências de sistema e de câmera para o braço real
+
+Execute esta etapa a partir da raiz do repositório `wrc`. Selecione a aba da câmera que você conectou.
+
+<div className="rebot-step-flow rebot-step-flow--substeps">
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">4.1</span>
+<div className="rebot-step-content">
+
+##### 4.1 Instalar as dependências comuns do sistema
 
 ```bash
 sudo apt update
 sudo apt install -y libusb-1.0-0-dev ffmpeg git can-utils
 ```
 
-- `libusb-1.0-0-dev`: câmera de profundidade Orbbec
-- `ffmpeg`: stream RGB UVC4K / RealSense
-- `can-utils`: inicialização SocketCAN (braço robótico)
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">4.2</span>
+<div className="rebot-step-content">
 
-### 3.3 pós-instalação: Instalar o PyTorch separadamente (versão CUDA)
+##### 4.2 Instalar o SDK e configurar a câmera
 
- **Diretório de trabalho**: A partir desta seção, todos os comandos assumem que você está no diretório raiz do repositório `wrc`. Se você abrir um novo shell, primeiro execute `cd wrc`.
+Defina `camera.profile` em `configs/demo.yaml`. A calibração mão-olho e o demo com hardware real leem essa configuração.
 
-```bash
-# You should have already cd wrc now; if not:
-cd /path/to/wrc
+```yaml
+camera:
+  profile: orbbec_overhead
 ```
 
+| Câmera conectada | `camera.profile` | Arquivo de configuração da câmera |
+| --- | --- | --- |
+| Orbbec Gemini 2 | `orbbec_overhead` | `configs/cameras/orbbec_overhead.yaml` |
+| RealSense D435i | `d435i` | `configs/cameras/d435i.yaml` |
+| RealSense D405 | `d405` | `configs/cameras/d405.yaml` |
+
+<Tabs groupId="rebot-agent-camera-sdk" defaultValue="orbbec">
+<TabItem value="orbbec" label="Orbbec Gemini 2">
+
+Instale o SDK da câmera separadamente no ambiente `wrc-demo`. Em seguida, siga as [instruções do SDK Orbbec para Linux](https://github.com/orbbec/pyorbbecsdk) para configurar as regras udev.
+
 ```bash
-conda activate wrc-demo
+PYTHONNOUSERSITE=1 python -m pip install "pyorbbecsdk2>=2.1.1"
 ```
 
-#### 3.3.1 Instalar Pytorch e Torchvision
+Desconecte e reconecte a câmera depois de configurar as regras.
 
-De acordo com a versão CUDA do seu dispositivo, instale Pytorch e Torchvision seguindo o [tutorial oficial](https://pytorch.org/index.html)
-
-:::tip
-Se você precisar instalar `stable CUDA 12.8`, execute o seguinte comando
-
-```bash
-PYTHONNOUSERSITE=1 pip install --force-reinstall \
-  torch torchvision torchaudio \
-  --index-url https://download.pytorch.org/whl/cu128
-```
+:::tip A instalação do SDK Orbbec falha
+Se o pip informar `resolution-too-deep`, confirme que você está instalando o SDK separadamente no ambiente Conda ativo. Consulte o [SDK Python da Orbbec](https://github.com/orbbec/pyorbbecsdk) para instalar a partir do código-fonte.
 :::
 
-#### 3.3.2 Carregar PyTorch no ambiente conda
+</TabItem>
+<TabItem value="realsense" label="RealSense D435i / D405">
 
-O PyTorch coloca pacotes da nvidia em site-packages/nvidia/lib/, mas o conda não adiciona automaticamente esses caminhos ao LD_LIBRARY_PATH. Sem esse hook, `import torch` em qualquer novo shell irá gerar `OSError: libcudart.so.13: cannot open shared object file`
-
-Execute o seguinte comando para instalar o `nvidia LD_LIBRARY_PATH conda hook`
-```bash
-bash scripts/install_nvidia_libs_hook.sh
-```
-
-Verifique se o hook está efetivo (funciona em novos shells)
-```bash
-source /home/seeed/miniforge3/envs/wrc-demo/etc/conda/activate.d/nvidia_libs.sh
-python -c "import torch; print('torch:', torch.__version__, 'cuda:', torch.cuda.is_available())"
-# Expected: torch: 2.13.0+cu130 cuda: True
-```
-
-### 3.4 Instalar o SDK da Câmera de Profundidade
-
-Este projeto oferece suporte às câmeras de profundidade RGB-D Orbbec Gemini 2, RealSense D435i / D405 e outras.
-
-#### Orbbec Gemini 2
-
-A Orbbec Gemini 2 depende de pyorbbecsdk (versão Python do Orbbec SDK v2). **O Método 1** é recomendado:
-
-**Método 1: Instalar via pip (recomendado)**
+Instale `pyrealsense2` no ambiente `wrc-demo` e conecte a câmera por USB 3. [SDK Python da RealSense](https://pypi.org/project/pyrealsense2/)
 
 ```bash
-conda activate wrc-demo
-PYTHONNOUSERSITE=1 pip install pyorbbecsdk2
+PYTHONNOUSERSITE=1 python -m pip install pyrealsense2
 ```
 
-:::tip
-Você deve adicionar `PYTHONNOUSERSITE=1`, caso contrário o pip instalará o pacote em `~/.local/lib/python3.10/site-packages/` (site-packages em nível de usuário), e o ambiente conda continuará vazio.
+A faixa de profundidade ideal é de 7–50 cm para a D405 e de 0.3–3 m para a D435i. Ao mudar para uma D405, confirme que a placa de calibração e os alvos de preensão ficam dentro da faixa depois de montar a câmera. O perfil da D405 usa por padrão fluxos de cor e profundidade de 848 × 480 a 15 FPS. [Especificações das câmeras RealSense](https://www.realsenseai.com/compare-depth-cameras/)
+
+</TabItem>
+</Tabs>
+
+Depois de salvar o perfil e instalar o SDK correspondente, execute `wrc-calib-top --list`. Confirme que a lista inclui o número de série da câmera antes de continuar para a calibração mão-olho.
+
+</div>
+</section>
+</div>
+
+</div>
+</section>
+</div>
+
+## Preparar o modelo de visão
+
+Os dois caminhos de inferência usam o YOLOE para detecção no dispositivo. O projeto usa por padrão `models/yoloe-26s-seg.pt` e o MobileCLIP2-B para codificar os nomes das classes. Com o ambiente `wrc-demo` ativo, execute o comando abaixo a partir da raiz do repositório. Na primeira vez que você definir classes de texto, o Ultralytics tenta instalar o tokenizador CLIP e baixar `mobileclip2_b.ts` para o diretório atual. [Instruções de instalação do Ultralytics](https://docs.ultralytics.com/models/yoloe#installation-and-requirements)
+
+```bash
+PYTHONNOUSERSITE=1 python -c "from ultralytics import YOLOE; model = YOLOE('models/yoloe-26s-seg.pt'); model.set_classes(['cube', 'box']); print('YOLOE weights and text encoder OK')"
+```
+
+Continue quando vir `YOLOE weights and text encoder OK`. Você pode executar essa verificação sem conectar a câmera ou o braço.
+
+:::tip O download ou a instalação automática falha
+Se `mobileclip2_b.ts` não estiver na raiz do repositório, baixe-o da release oficial com o comando a seguir.
+
+```bash
+wget -c https://github.com/ultralytics/assets/releases/download/v8.4.0/mobileclip2_b.ts
+```
+
+Se o arquivo já existir em `models/`, use `ln -sf models/mobileclip2_b.ts mobileclip2_b.ts` para criar um link simbólico. Se o erro informar que falta o módulo `clip`, execute `PYTHONNOUSERSITE=1 python -m pip install git+https://github.com/ultralytics/CLIP.git`. Em seguida, execute o comando de verificação novamente.
 :::
 
-**Método 2: Instalar a partir do código-fonte do GitHub** (quando houver problemas de rede ou se você quiser a versão mais recente)
+## Configurar o modelo de planejamento de tarefas
 
-```bash
-sudo apt-get install -y cmake build-essential libusb-1.0-0-dev
+Defina `llm.profile` em `configs/demo.yaml` para selecionar o backend padrão. Use um nome de arquivo de `configs/llm/` sem a extensão `.yaml`.
 
-# Switch to ~/sdk directory (not the wrc directory)
-mkdir -p ~/sdk && cd ~/sdk
-git clone https://github.com/orbbec/pyorbbecsdk.git
-cd pyorbbecsdk
-PYTHONNOUSERSITE=1 pip install -e .
+O perfil `local_qwen3_vl` aponta `base_url` para o servidor vLLM local em `http://127.0.0.1:8080/v1`.
 
-# Return to the wrc directory after installation
-cd -
+O perfil padrão `kimi_code` aponta `base_url` para `https://api.kimi.com/coding/v1`.
+
+```yaml
+llm:
+  profile: kimi_code
 ```
 
-:::tip
-**Usuários na China continental** podem usar o espelho do gitee para acelerar: `git clone https://gitee.com/orbbecdeveloper/pyorbbecsdk.git`
-:::
+- Para trocar o backend em uma única execução, passe `--llm` para `wrc-demo`, por exemplo `--llm local_qwen3_vl`. A flag da CLI substitui `llm.profile` em `demo.yaml`.
+- Para usar outro modelo com o mesmo backend, atualize `model` no perfil em `configs/llm/`. Para um serviço na nuvem, informe o ID de modelo do provedor. Para o vLLM, use o nome de modelo retornado pelo comando `/v1/models` abaixo.
 
-#### RealSense D435i / D405
+Siga a aba do seu backend. O script de inicialização pode iniciar o vLLM para o caminho local. No caminho da nuvem, defina a chave de API antes de executar `wrc-demo`. Os dois caminhos executam o YOLOE localmente no dispositivo selecionado por `detector.device` em `configs/demo.yaml`.
 
-O SDK RealSense (`pyrealsense2`) geralmente precisa ser compilado a partir do código-fonte, é recomendável consultar a documentação oficial da Intel.
+<Tabs groupId="rebot-agent-inference" defaultValue="local">
+<TabItem value="local" label="1. Inferência local (GPU NVIDIA)">
 
----
+Com o ambiente `wrc-demo` ativo, baixe os pesos do Qwen3-VL a partir da raiz do repositório para o servidor vLLM local.
 
-## 4. Aquisição de Pesos de Modelo
-
-### 4.1 Instalar o Codificador de Texto MobileCLIP2
-
-A Apple lançou pesos de PyTorch no HuggingFace `apple/MobileCLIP2-B`, e a detecção de prompt de texto do YOLOE requer a versão `.ts`.
-
-```bash
-conda activate wrc-demo
-
-# Download MobileCLIP2 .pt
-PYTHONNOUSERSITE=1 python scripts/setup_models.py --fetch
-```
-Converter o formato trace `.pt → .ts` (manual) **
-
-```bash
-PYTHONNOUSERSITE=1 pip install "open_clip_torch>=2.30"
-
-PYTHONNOUSERSITE=1 python <<'PY'
-import torch, open_clip
-full = open_clip.create_model_from_pretrained("MobileCLIP2-B", pretrained="models/mobileclip2_b.pt", return_transform=False)
-class Wrap(torch.nn.Module):
-    def __init__(self, m): super().__init__(); self.m = m
-    def forward(self, t):
-        f = self.m(t); return f / f.norm(dim=-1, keepdim=True)
-torch.jit.trace(Wrap(full.text).eval(), torch.zeros(2, 77, dtype=torch.long), strict=False).save("models/mobileclip2_b.ts")
-PY
-```
-Verificação manual
-
-```bash
-PYTHONNOUSERSITE=1 python -c "import torch; m=torch.jit.load('models/mobileclip2_b.ts'); o=m(torch.zeros(2,77,dtype=torch.long)); print(o.shape, o.norm(dim=-1).tolist())"
-# Expected: torch.Size([2, 512]) [1.0, 1.0]
-```
-
-#### 4.1.1 Sobre o caminho de busca do codificador de texto YOLOE
-
-ultralytics carrega `mobileclip*.ts` **apenas olhando para o diretório de trabalho atual (CWD), não procura em `models/`**.
-
-Se você executar `python -m wrc_demo.apps.demo ...` diretamente, se o CWD não estiver sob `models/`, será exibido o erro "Download failure for ... mobileclip_*.ts".
-
-Você pode executar o seguinte comando para resolver o problema de erro acima
-
-```bash
-# Two processing methods when running python directly (choose one)
-ln -sf models/mobileclip2_b.ts mobileclip2_b.ts     # Project root symlink
-```
-
-
-### 4.2 Baixar Pesos Locais de LLM Qwen3-VL
-
-Se você planeja usar API em nuvem, pode pular esta etapa:
-
-Este tutorial define por padrão llm.profile=local_qwen3_vl correspondente à versão quantizada AWQ-4bit (roda com 8GB de VRAM).
 ```bash
 hf download cyankiwi/Qwen3-VL-2B-Instruct-AWQ-4bit \
   --local-dir models/qwen3-vl-2b-awq-4bit
-# → https://huggingface.co/cyankiwi/Qwen3-VL-2B-Instruct-AWQ-4bit
 ```
-:::tip
-Se você tiver problemas de rede ao usar hf download, pode usar o repositório do github para baixar
+
+Abra outro terminal e vá para a raiz do repositório. Instale o `uv`, crie um ambiente separado para o vLLM e instale as dependências. Se o ambiente já existir, você pode reutilizá-lo.
+
 ```bash
-git clone https://huggingface.co/cyankiwi/Qwen3-VL-2B-Instruct-AWQ-4bit models/qwen3-vl-2b-awq-4bit
-# If it gets stuck for too long, just press ctrl + c to stop
-cd models/qwen3-vl-2b-awq-4bit && git lfs pull
+uv venv ~/cosmos3-venv --python 3.13
+source ~/cosmos3-venv/bin/activate
+uv pip install --torch-backend=auto "vllm>=0.23.0" "transformers>=5.11.0"
 ```
+
+Quando os pesos e o ambiente estiverem prontos, continue para a etapa de inicialização com hardware real.
+
+:::tip Iniciar e verificar o vLLM separadamente (opcional)
+Execute os comandos abaixo para verificar o serviço do modelo com antecedência ou para iniciar o demo diretamente com `wrc-demo --llm local_qwen3_vl`. A opção `--bg` inicia o vLLM em segundo plano.
+
+```bash
+bash scripts/start_cosmos3_server.sh --bg
+bash scripts/start_cosmos3_server.sh --status
+curl --fail --silent --show-error http://127.0.0.1:8080/v1/models
+```
+
+Aguarde o último comando retornar a lista de modelos antes de executar o demo. Se o vLLM estiver instalado em outro local, defina `VLLM_VENV_BIN` como o diretório `bin` do ambiente. O log de serviço padrão é `/tmp/vllm_cosmos3.log`.
 :::
 
-### 4.3 Tabela de Referência Rápida
+</TabItem>
+<TabItem value="cloud" label="2. Inferência na nuvem (CPU + API)">
 
-| Recurso | Tamanho | Necessidade | Método de Aquisição |
-|------|------|--------|----------|
-| `qwen3-vl-2b-awq-4bit/` | ~2.| 4 GB | Necessário para implantação local de LLM (8 GB VRAM) | Obtido automaticamente via `hf download cyankiwi/Qwen3-VL-2B-Instruct-AWQ-4bit` ou `scripts/start_cosmos3_server.sh --bg` |
-| `yoloe-26s-seg.pt` | ~31 MB | **Detecção de vocabulário aberto (recomendado para 2026-09+)** | Extraído via `cp` após clonar Seeed-Projects/reBot-DevArm-Grasp; usa o `mobileclip2_b.ts` existente, não requer `blt.ts` |
-| `yoloe-26l-seg.pt` | ~75 MB | Opcional (maior precisão, ~2x mais lento) | Igual ao acima; também usa `mobileclip2_b.ts` |
-| `yoloe-11s-seg.pt` | ~28 MB | **Não recomendado** — requer `mobileclip_blt.ts` (572 MB, ~1,5 h de download no primeiro uso) | Use apenas quando pesos de modelo legados forem necessários; para voltar, modifique o campo `model:` em `configs/demo.yaml` |
-| `mobileclip2_b.pt` | ~571 MB | Fonte de codificação de texto YOLOE 26s/l (versão PyTorch bruta) | Obtido automaticamente de `apple/MobileCLIP2-B` via `python scripts/setup_models.py --fetch` |
-| `mobileclip2_b.ts` | ~253 MB | Codificação de texto YOLOE 26s/l (efetivamente carregada em tempo de execução) | Rastreado manualmente (veja §4.1); após o download **deve ser colocado em `models/` ou no CWD** — veja §4.1.1 |
-| `mobileclip_blt.ts` | ~572 MB | Codificação de texto YOLOE 11s (**não recomendado**, fonte é difícil de baixar) | Rastreado manualmente, fonte `apple/MobileCLIP-B-LT`; necessário apenas ao usar o modelo 11s |
-| `pyrealsense2` | Artefato compilado | Apenas para usuários de RealSense | Compile conforme a documentação oficial da Intel |
----
+O caminho da nuvem usa uma API para o planejamento de tarefas. Ele ainda usa os pesos do YOLOE e o MobileCLIP2-B da seção anterior para a detecção local. Os pesos locais do Qwen3-VL e o vLLM são opcionais nesse caminho.
 
-## 5. Calibração Mão-Olho
+1. **Escolha um perfil.** Selecione o provedor e confira qual variável de ambiente ele usa.
 
-O objetivo da calibração é permitir que o demo conheça a transformação entre **coordenadas de pixel** ↔ **sistema de coordenadas da base do robô**. `data/clip/hand_eye_top.json` é uma matriz de referência dessensibilizada, **sua câmera deve ser recalibrada**.
+   | Perfil | Arquivo de configuração | Variável de ambiente da chave de API |
+   | --- | --- | --- |
+   | `anthropic` | `configs/llm/anthropic.yaml` | `ANTHROPIC_API_KEY` |
+   | `openai` | `configs/llm/openai.yaml` | `OPENAI_API_KEY` |
+   | `minimax` | `configs/llm/minimax.yaml` | `MINIMAX_API_KEY` |
+   | `kimi_code` (padrão) | `configs/llm/kimi_code.yaml` | `KIMI_CODE_API_KEY` |
+   | `kimi` (Kimi Open Platform) | `configs/llm/kimi.yaml` | `MOONSHOT_API_KEY` |
 
-### 5.1 Preparação
+   O perfil Kimi Code usa o endpoint da China `https://api.kimi.com/coding/v1` e o modelo `kimi-for-coding` para planejar tarefas a partir das detecções locais do YOLOE. Use uma chave emitida pelo console do Kimi Code. [Configuração da API do Kimi Code](https://www.kimi.com/code/docs/)
 
-#### 1. Imprimir o Tabuleiro ArUco
-Imprima um tabuleiro de xadrez do dicionário ArUco 4x4, ID = 0, comprimento do lado = 0,10 m (10 cm). Fonte recomendada: [`~/wrc/aruco100x100.pdf`](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/aruco100x100.pdf)
+2. **Defina a chave de API.** Execute o comando a seguir a partir da raiz do repositório WRC. Digite a chave de API do Kimi Code no prompt oculto e pressione Enter.
 
-Após a impressão, **meça com precisão** o comprimento do lado (impressoras podem redimensionar a imagem), use o valor medido como o parâmetro `--marker-size`.
+   ```bash
+   bash scripts/setup_kimi_code_key.sh
+   ```
 
-#### 2. Conexão da Câmera + barramento CAN
+   O script salva a chave em `.kimi-code-api-key` na raiz do repositório. O Git ignora o arquivo, que tem o modo de permissão `600`. O WRC carrega a chave salva quando você inicia o mesmo checkout a partir de um terminal novo. Execute o mesmo comando novamente para substituir a chave. Para os outros provedores da tabela, exporte a variável de ambiente correspondente no terminal em que você inicia o demo.
+
+3. **Verifique no modo Mock.** Ative o `wrc-demo` e execute o comando abaixo. Para outro provedor, substitua o perfil em `--llm kimi_code` por um nome da tabela.
+
+   ```bash
+   wrc-demo --camera mock --arm mock --llm kimi_code \
+     --task "Survey the workspace and report the objects you find." --no-view --no-serve
+   ```
+
+   Confirme que o relatório da tarefa mostra `path: llm` e `success: True`. Comandos comuns como `go home` usam Reflex e podem verificar o fluxo de inicialização.
+
+</TabItem>
+</Tabs>
+
+## Calibração mão-olho
+
+Gemini 2, D435i e D405 usam o mesmo procedimento de calibração. A calibração mão-olho estabelece a transformação da câmera para o referencial da base do braço. Recalibre depois de substituir ou mover a câmera. Se o SciPy estiver ausente no ambiente `wrc-demo`, instale-o com `python -m pip install scipy`.
+
+### Procedimento de calibração
+
+<div className="rebot-step-flow">
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
+
+#### Etapa 1. Preparar a placa de calibração e conectar os dispositivos
+
+Imprima a [placa de calibração ArUco de 100 mm](https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/aruco100x100.pdf) em tamanho real. Use o dicionário `4x4_50` e o ID de marcador 0. Meça o comprimento do lado do marcador impresso em metros e passe-o para `--marker-size`.
+
+<p align="center">
+  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent4.PNG" alt="Tabuleiro de calibração ArUco posicionado no campo de visão da câmera superior" />
+</p>
+
+Confirme que o host reconhece a interface CAN. Se ele não reconhecer o adaptador PCAN-USB do kit, execute `sudo modprobe peak_usb`. Se a interface se chamar `can1`, atualize tanto os comandos quanto `channel` em `sdk/config/rebotarm_rs.yaml`.
+
 ```bash
-# Plug Orbbec into USB 3.0, grant camera permissions
-sudo chmod a+rw /dev/bus/usb/*/*
-
-# CAN bus (robotic arm)
 sudo ip link set can0 down 2>/dev/null
 sudo ip link set can0 type can bitrate 1000000
 sudo ip link set can0 up
 ```
 
-#### 3. Listar Dispositivos
+Liste os modelos e números de série das câmeras.
+
 ```bash
 wrc-calib-top --list
-# Expected: lists Orbbec device index + serial number
-
-# Write camera serial number
-wrc-calib-top --bind top --serial `xxxx`
-# Replace the content in `xxxx` with the listed camera serial number
 ```
 
-### 5.2 Calibração ETH da Câmera Superior
-**ETH = Eye-To-Hand**: A câmera é montada em uma posição fixa fora do braço robótico. Coloque o tabuleiro de calibração como mostrado na figura.
-
-<p align="center">
-  <img src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/rebot_agent/agent4.PNG" alt="Demonstração de preensão visual do wrc_demo no reBot Arm" />
-</p>
+Substitua o placeholder abaixo pelo número de série da câmera superior. O comando bind grava esse valor no perfil de câmera selecionado.
 
 ```bash
-# Automatic mode (automatically runs 25+ sampling points with preset poses)
-wrc-calib-top --marker-size 0.10 --n 30 \
-  --out data/calibration/hand_eye_top.local.json
-
-# Manual mode (press ENTER to sample each time)
-wrc-calib-top --marker-size 0.10 --manual --n 30 \
-  --out data/calibration/hand_eye_top.local.json
+wrc-calib-top --bind top --serial YOUR_CAMERA_SERIAL
 ```
 
-O arquivo `hand_eye_top.local.json` é **automaticamente ignorado pelo .gitignore** (não polui o repositório) e é o resultado real de calibração do dispositivo.
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
 
-:::tip
-Este demo possui uma área de trabalho segura predefinida para o braço robótico. Se a resolução de IK falhar durante operações de preensão e posicionamento em uma área grande, você precisa ajustar a posição fixa da câmera e recalibrar (uma posição estável da câmera fica aproximadamente a 36 cm * 36 cm da base do braço robótico).
+#### Etapa 2. Coletar amostras e salvar a calibração
+
+Por padrão, `wrc-calib-top` grava em `extrinsics.source` no perfil de câmera selecionado. O demo de preensão lê a partir do mesmo caminho. Os arquivos padrão são `data/calibration/hand_eye_top.local.json` para Gemini 2, `data/calibration/hand_eye_d435i.local.json` para D435i e `data/calibration/hand_eye_d405.local.json` para D405. Para usar uma calibração existente, aponte `extrinsics.source` no arquivo YAML da câmera correspondente para ela.
+
+:::warning Movimento do braço
+A calibração automática move o braço. Antes de começar, verifique a posição zero, fixe o suporte da câmera e a placa de calibração, libere o alcance de movimento do braço e esteja pronto para pará-lo. Antes de amostrar manualmente, confirme que você consegue guiar o braço com segurança.
 :::
 
-#### Princípio de Calibração
-A ferramenta executa `joint_solve` internamente (SE(3) LM + Huber + rejeição de outliers 3*MAD):
-- FK de `wrc_demo.control.kinematics.Kinematics` (Pinocchio em RS URDF, `joint_signs=[-1]*6`, `ee_frame='gripper_end'`)
-- PnP de cv2.aruco + intrínsecos do SDK
+<Tabs groupId="rebot-agent-calibration-mode" defaultValue="auto">
+<TabItem value="auto" label="Amostragem automática">
 
-Saída:
-- `data/calibration/hand_eye_top.json` — Matriz de referência dessensibilizada (**não usar**, serial=REDACTED)
-- `data/calibration/hand_eye_top.local.json` — **Seu resultado real de calibração do dispositivo**
-
-### 5.3 Verificar o RMSE da Calibração
-Não recalibre, apenas verifique diretamente com pontos conhecidos do sistema de coordenadas da base:
+Colete amostras automaticamente em poses predefinidas. Substitua `0.10` pelo comprimento medido do lado do marcador.
 
 ```bash
-wrc-calib-top --verify \
-  --json data/calibration/hand_eye_top.local.json \
-  --known-points "0.30,0.00,0.02;0.25,-0.05,0.02;0.35,0.05,0.02"
-# Expected: RMSE < 10 mm (reference set.py:320)
+wrc-calib-top --marker-size 0.10 --n 30
 ```
 
----
+</TabItem>
+<TabItem value="manual" label="Amostragem manual">
 
-## 6. Configuração do LLM
+Mova o braço por uma série de poses. Pressione Enter para capturar uma amostra sempre que o marcador estiver claramente visível e estável. Substitua `0.10` pelo comprimento medido do lado do marcador.
 
-### 6.1 Árvore de decisão
-```
-What is your VRAM size?
-├─ ≥ 8 GB  → Option A: Local model (local_qwen3_vl)
-├─ Have API key → Option B: Cloud API (anthropic / openai / minimax)
-└─ Neither → Option C: mock (test only)
-```
-
-### 6.2 Opção A: Modelo local (recomendado, 8 GB+ de VRAM)
-Inicie o serviço vLLM (**em outro terminal**):
 ```bash
-conda activate wrc-demo
-bash scripts/start_cosmos3_server.sh --bg    # Start in background
-sleep 60                                    # Wait for vLLM to load the model (~60s for first run)
-
-# Health check
-bash scripts/start_cosmos3_server.sh --status
-# Expected: [status] vllm running, PID <xxx>
-```
-vLLM 0.6+ oferece suporte à inferência multimodal para Qwen3-VL. A versão quantizada AWQ-4bit pode rodar a ~30 tokens/s em 8 GB de VRAM.
-
-### 6.3 Opção B: API em nuvem (sem necessidade de GPU)
-**Configuração em duas camadas** — arquivo de perfil YAML + chave em variável de ambiente:
-
-#### a. Arquivo de perfil YAML (`configs/llm/*.yaml`)
-| Arquivo | Finalidade | Campos principais |
-|------|---------|------------|
-| `anthropic.yaml` | Claude | `type: anthropic`, `model: claude-sonnet-5` |
-| `openai.yaml` | OpenAI / compatível com OpenAI | `type: openai_compat`, `base_url`, `model` |
-| `minimax.yaml` | MiniMax | `type: openai_compat` + `base_url: https://api.minimax.chat/v1` fixo + `env_key: MINIMAX_API_KEY` |
-| `local_qwen3_vl.yaml` | vLLM local (padrão) | Nenhuma chave necessária |
-| `mock.yaml` | mock roteirizado | Para testes |
-
-#### b. Selecione qual perfil usar (`configs/demo.yaml`)
-```yaml
-llm:
-  profile: local_qwen3_vl    # ← Modify this line (mock / anthropic / openai / minimax / local_qwen3_vl)
-```
-Troca temporária via CLI: `wrc-demo --llm anthropic --task "..."`
-
-#### c. Chave de API (variável de ambiente)
-| perfil | Qual variável de ambiente é lida |
-|---------|-----------------------|
-| `anthropic` | `ANTHROPIC_API_KEY` |
-| `openai` | `OPENAI_API_KEY` (modifique o endpoint via `OPENAI_BASE_URL`) |
-| `minimax` | `MINIMAX_API_KEY` (lida do campo `env_key:` no YAML) |
-| `local_qwen3_vl` | Não é necessário |
-
-#### Executar
-```bash
-conda activate wrc-demo
-
-# ⚠ Important: `PUT_KEY_HERE` below is a **placeholder**, must be replaced with your real key
-
-# Claude (Anthropic key format: sk-ant-api03-...)
-export ANTHROPIC_API_KEY=PUT_KEY_HERE
-
-# OpenAI (or any OpenAI compatible endpoint; key format: sk-...)
-export OPENAI_API_KEY=PUT_KEY_HERE
-
-# MiniMax (key format: sk-cp-...)
-export MINIMAX_API_KEY=PUT_KEY_HERE
-
-# Verify env var is set correctly
-echo "ANTHROPIC_API_KEY prefix: ${ANTHROPIC_API_KEY:0:10}..."
-echo "MINIMAX_API_KEY prefix: ${MINIMAX_API_KEY:0:10}..."
-```
-A `API_KEY` da nuvem configurada com `export` só é válida no terminal atual. Se quiser persistir a `key` em `~/.bashrc` (export só funciona para o shell atual, novos shells precisam ser reconfigurados):
-```bash
-# Replace PUT_KEY_HERE with your real key (one full line)
-echo 'export ANTHROPIC_API_KEY=PUT_KEY_HERE' >> ~/.bashrc
-
-# Immediately reload and verify bashrc syntax is correct (will not expose key content)
-bash -n ~/.bashrc && echo "✓ bashrc syntax OK"
-
-source ~/.bashrc
-# Verify env var is actually set
-echo "ANTHROPIC_API_KEY prefix: ${ANTHROPIC_API_KEY:0:10}..."
+wrc-calib-top --marker-size 0.10 --manual --n 30
 ```
 
-**Como alternativa, você pode escrever a chave diretamente no YAML (não recomendado):**
-```yaml
-# configs/llm/minimax.yaml has two writing methods:
+</TabItem>
+</Tabs>
 
-# Method A (recommended, key is in env var)
-type: openai_compat
-base_url: https://api.minimax.chat/v1
-model: MiniMax-M3
-env_key: MINIMAX_API_KEY          # ← This is the "name of the env var", not the value
+</div>
+</section>
+</div>
 
-# Method B (key written directly in YAML, but will be tracked by git)
-type: openai_compat
-base_url: https://api.minimax.chat/v1
-model: MiniMax-M3
-api_key: PUT_KEY_HERE             # ← Write real key here (**not recommended**, will be tracked by git)
-```
+## Executar o demo de preensão visual
 
-### 6.4 Dois métodos para alternar o LLM
-#### Método 1: Sobrescrever temporariamente via CLI
-```bash
-# Single run with cloud model, tip: minimax can be replaced with the actual cloud model you use
-wrc-demo --llm minimax --task "go to home" --no-view --no-serve
+O vídeo abaixo mostra o demo de preensão visual no Bilibili.
 
-# Single run with local model (overrides default in demo.yaml)
-wrc-demo --llm local_qwen3_vl --task "go to home" --no-view --no-serve
-```
+<div className="video-container">
+  <iframe
+    width="900"
+    height="600"
+    src="https://player.bilibili.com/player.html?bvid=BV1aWtz6MEKf&page=1&autoplay=0"
+    title="From VLM inference to real-time control on the reBot Arm B601-RS"
+    frameBorder="0"
+    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerPolicy="strict-origin-when-cross-origin"
+    allowFullScreen
+  />
+</div>
 
-:::tip
-Os dois scripts de teste acima são usados apenas para verificar se o link do modelo está conectado e não irão realmente controlar o braço robótico.
+### Iniciar e interagir
+
+<div className="rebot-step-flow">
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
+
+#### Etapa 1. Iniciar o demo com hardware real
+
+:::warning Inicialização e operação do braço real
+Antes de iniciar, confira a interface CAN, a câmera e a configuração de calibração. Mantenha pessoas e obstáculos fora do espaço de trabalho. Com o braço em uma pose segura, confira a visão da câmera e as detecções de objetos antes de enviar um comando de pick-and-place.
 :::
 
----
+Execute os comandos a partir da raiz do repositório. Os dois métodos de inicialização usam o `camera.profile` configurado na etapa 4.2.
 
-## 7. Execução do demo
+<Tabs groupId="rebot-agent-inference" defaultValue="local">
+<TabItem value="local" label="1. Inferência local (GPU NVIDIA)">
 
-### 7.1 Iniciar o demo
+Depois de baixar os pesos e configurar o vLLM, execute os comandos abaixo. `WRC_LLM=local_qwen3_vl` seleciona o perfil local. O script verifica a API do modelo na porta `8080`. Ele reutiliza um servidor que responde ou inicia o vLLM em segundo plano e espera a API antes de iniciar o demo.
 
 ```bash
-# Start the project
-bash /home/seeed/wrc/scripts/start_all.sh --repl --real
-```
-
-Exemplo de saída do terminal após execução bem-sucedida:
-```
-# Output example:
-(wrc-demo) seeed@seeed-KUANGSHI-Series:~/wrc$ bash /home/seeed/wrc/scripts/start_all.sh --repl --real
-============================================================
-  wrc_demo + Qwen3-VL-AWQ-4bit one-shot launcher
-============================================================
-  mode:    real hardware
-  camera:  orbbec_overhead
-  arm:     rebot_rs
-  task:    <interactive>
-
-[1/3] check vLLM...
-  vLLM already running (skipped)
-
-[2/3] start wrc_demo...
-[wrc-demo] cameras=['orbbec_overhead'] arm=rebot_rs llm=local_qwen3_vl view=False
-[wrc-demo] traces -> /home/seeed/wrc/runs/20260903_153216
-load extensions from /home/seeed/miniforge3/envs/wrc-demo/lib/python3.10/site-packages/pyorbbecsdk/extensions
-[stream] live view on http://192.168.3.175:8090/
-[wrc-demo] LIVESTREAM dashboard: http://192.168.3.175:8090/
-Type a task (empty line to quit).
-task> 
-```
-
-Abra a página da web, clique no link `[wrc-demo] LIVESTREAM dashboard: http:xxxx` exibido no terminal e você poderá controlar o braço robótico por meio de diálogo.
-
-Exemplo de saída do terminal após enviar um comando de diálogo:
-```
-=== task report ===
-task:    go to home
-success: True
-path:    reflex (3.08s)
-steps:   1
-summary: done via reflex path in 3.08s: move_home()
-
-[✓ done] task complete — arm parked at home. Enter a new task or press Enter to quit.
-
-=== task report ===
-task:    Wave and say hello
-success: True
-path:    llm (14.66s)
-steps:   3
-summary: Robot waved hello three times as requested.
-```
-
-:::tip
-Este demo possui uma área de trabalho segura predefinida para o braço robótico. Se a resolução de IK falhar durante operações de agarrar e posicionar em uma área grande, você precisa ajustar a posição fixa da câmera e recalibrar (uma posição estável da câmera fica aproximadamente a 36cm * 36cm da base do braço robótico).
-:::
-
-### 7.2 Tarefas executáveis
-Existem dois caminhos para controle por diálogo de texto, `path: llm & path: reflex`
-
-`reflex` refere-se a texto pré-carregado (modo mock), que garante que as operações correspondentes sejam executadas sem o LLM rodando, usando texto fixo pré-escrito para controlar o rebot para concluir diferentes tarefas.
-
-Comandos de reflexo estáveis são os seguintes:
-```
-pick up X and put in Y  # Complete pick+place
-
-open the gripper        # Open the gripper
-
-look around             # List objects recognized by the camera
-
-go home                 # Return to origin
-```
-
-`llm` refere-se à análise por um modelo real conectado na nuvem ou modelo implantado localmente, que pode entender o texto em linguagem de forma mais flexível e chamar habilidades correspondentes.
-
-As habilidades e funções correspondentes são as seguintes:
-```
-skill_get_observation	 # Take photo + recognize
-skill_localize_object	 # Single object localization
-skill_grasp_object	     # Grasp only
-skill_place_at	         # Place to coordinates
-skill_place_on_object	 # Place on object
-skill_open_gripper	     # Open gripper
-skill_close_gripper	     # Close gripper
-```
-
----
-
-## 8. Configuração personalizada
-
-### 8.1 Adicionar novo perfil de LLM
-O backend de LLM do wrc-demo é **modular**. Se você precisar adicionar um novo perfil de LLM, um arquivo `configs/llm/<name>.yaml` é um perfil.
-
-Modifique uma linha `profile: <name>` em `demo.yaml` para alternar.
-
-**Atualmente há 5 perfis embutidos**:
-| perfil | Finalidade | Variável de ambiente necessária |
-|---|---|---|
-| `local_qwen3_vl` | **Padrão**, Qwen3-VL-2B-AWQ-4bit local (vLLM 8080) | Não é necessário |
-| `mock` | Script offline, teste puro (usado na §7.4 de solução de problemas) | Não é necessário |
-| `anthropic` | Anthropic Claude | `ANTHROPIC_API_KEY` |
-| `openai` | Protocolo OpenAI / compatível com OpenAI | `OPENAI_API_KEY` |
-| `minimax` | MiniMax em nuvem (migrado para variável de ambiente) | `MINIMAX_API_KEY` |
-
-Se você precisar adicionar um novo perfil, siga as etapas abaixo:
-
-#### Etapa 1: Copiar yaml como modelo
-(1) A maioria dos LLMs domésticos (DeepSeek / Moonshot Kimi / DashScope Qwen / Zhipu / SiliconFlow) segue o protocolo OpenAI Chat Completions.
-Copie de openai.yaml:
-```bash
-cp configs/llm/openai.yaml configs/llm/kimi.yaml
-```
-
-(2) Para o protocolo Anthropic, copie de anthropic.yaml.
-
-#### Etapa 2: Modificar 4 campos no yaml
-Abra configs/llm/kimi.yaml, é necessário modificar apenas 4 campos:
-```
-type: openai                # Protocol type (see "How to choose type" below)
-model: moonshot-v1-8k       # Model name (check vendor documentation)
-base_url: https://api.moonshot.cn/v1   # API endpoint, **do not miss the trailing /v1**
-env_key: MOONSHOT_API_KEY   # Which env var to read
-supports_vision: false      # Whether it supports images (critical, see below)
-temperature: 0.0            # Generally no need to modify
-max_tokens: 1024            # Generally no need to modify
-timeout_s: 30               # Can be adjusted to 60 for slow networks
-```
-
-#### Etapa 3: Alternar perfil em demo.yaml
-Abra `configs/demo.yaml`, encontre o bloco llm: e modifique apenas uma linha:
-```
-llm:
-  profile: kimi    # ← Change to new profile name (remove .yaml suffix)
-```
-
-#### Etapa 4: Definir variável de ambiente + verificar
-(1) Export temporário (válido para o shell atual)
-```
-export MOONSHOT_API_KEY=sk-...
-```
-(2) Verificar se a variável de ambiente entrou em vigor
-```
-echo "${MOONSHOT_API_KEY:0:8}"
-```
-(3) Testar execução com a flag --llm, **sem modificar demo.yaml**
-```
 conda activate wrc-demo
-python -m wrc_demo.apps.demo --llm kimi --task "list the objects" --no-view --no-serve
+sudo -v
+WRC_LLM=local_qwen3_vl bash scripts/start_all.sh --repl --real
 ```
 
-(4) Verifique se o stdout imprime "[wrc-demo] llm=kimi". Uma mensagem de resposta do LLM conta como sucesso (cena vazia também é OK).
+</TabItem>
+<TabItem value="cloud" label="2. Inferência na nuvem (CPU + API)">
 
-### 8.2 Modificar a precisão de agarrar
-Edite o bloco `grasp.*` em `configs/demo.yaml`:
-```yaml
-grasp:
-  backend: obb                          # obb (default fallback) / graspgenx (learning-based)
-  pregrasp_offset_m: 0.08              # Hover height (along -approach direction)
-  insertion_depth_m: 0.0              # TCP offset along +tool-x
-  depth_fraction: 0.35                 # How deep to grasp from the top of the object
-  exempt_radius_m: 0.15                # Grasp safety cylinder radius
-  move_duration_s: 2.5
-  descend_duration_s: 2.0
-  release_height_m: 0.05
-  air_grasp_frac: 0.04                # Gripper opening below this = empty grasp
-  approach_pitch_rad: 1.2             # Angle between approach direction and +z (~69°)
+Execute `wrc-demo` a partir da raiz do repositório. O Kimi Code carrega automaticamente a chave de projeto salva. Para outro provedor, exporte a chave de API no terminal de inicialização e substitua `kimi_code` pelo perfil que você verificou no modo Mock.
+
+```bash
+conda activate wrc-demo
+wrc-demo --arm rebot_rs \
+  --llm kimi_code --interactive --no-view
 ```
 
-Mais conservador (mais preciso, mais lento) → aumente `n_samples` (mais tempo de raciocínio do vLLM); mais agressivo (mais rápido) → diminua.
+</TabItem>
+</Tabs>
 
-Compensação mão-olho (`hand_eye_compensation_m`), edite `extrinsics` em `configs/cameras/orbbec_overhead.yaml`.
+**Ajustar a profundidade de inserção da garra**
 
-A pose de preensão é convertida das coordenadas da câmera para o sistema de coordenadas da base via `T_cam2base` — desvios nesta etapa serão transmitidos diretamente para o ponto de aterrissagem da preensão. O ajuste fino do desvio neste elo pode ser feito ajustando o valor de `hand_eye_compensation_m`.
-```yaml
-# configs/cameras/orbbec_overhead.yaml
-extrinsics:
-  source: "${repo}/data/calibration/hand_eye_top.json"
-  mode: eye_to_hand
-  hand_eye_compensation_m:    # Meters; default [0, 0, 0] = identity (no effect)
-    x: 0.00
-    y: 0.
-```00
-    z: 0.00
-```
-The three values X, Y, and Z are used to add a manual translation offset on top of the calibrated `T_hand_eye` to ensure stable grasping of objects.
+Se as garras só tocarem a superfície superior do objeto ao fechar, aumente o valor atual de `insertion_depth_m` sob `grasp` em `configs/demo.yaml` em `0.005` (5 mm). Por exemplo, se o valor atual for `0.02`, tente `0.025`. Essa configuração move o ponto de preensão ao longo da direção de aproximação e usa metros.
 
-### 8.3 Modify detector configuration
-```yaml
-# configs/demo.yaml
-detector:
-  type: yoloe                          # yoloe / yolo-world
-  model: ${repo}/models/yoloe-11s-seg.pt
-  conf: 0.20                           # Limite de confiança (menor = mais detecções, mas mais falsos positivos)
+Salve o arquivo e reinicie o demo. Confira onde as garras tocam o objeto e quanto espaço livre elas têm acima da mesa. Se a preensão ainda estiver alta demais, aumente o valor em 2–3 mm (`0.002`–`0.003` m) de cada vez e teste após cada alteração.
 
-detect_classes: ["banana", "cracker box", "soup can", "cube", "box", "pen", "toy"]
-# ↑ Esta lista diz ao YOLOE quais rótulos procurar no modo de vocabulário aberto
-```
+`insertion_depth_m` se aplica a preensões planejadas a partir de uma máscara de segmentação e de uma imagem de profundidade. `pregrasp_offset_m` define a distância entre as poses de pré-preensão e de preensão. Se a execução usar o fallback de oriented bounding box (OBB), aumente `grasp.depth_fraction` para mover o ponto de preensão mais para dentro.
 
-### 8.4 Modify safety thresholds
-**Invariant**: The `limit_margin=0.025` parameter of `Kinematics.ik` (in `src/wrc_demo/control/kinematics.py`) **must be strictly greater than** the harness's `joint_margin=0.02`. Adjusting only one of these values will break the boundary between IK and safety verification. **Adjust both together**!
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
 
-```yaml
-# configs/demo.yaml
-safety:
-  workspace:                          # AABB da área de trabalho do TCP (metros)
-    min: [0.10, -0.30, -0.01]
-    max: [0.50, 0.30, 0.55]
-  table_z: 0.0                        # Altura da mesa (sistema de coordenadas da base)
-  table_clearance: 0.02              # Folga do TCP em relação à mesa
-  max_joint_vel: 1.2                  # rad/s (aplicado por ponto de passagem)
-  joint_margin: 0.02                  # rad (reserva dentro dos limites do URDF)
-  watchdog_s: 5.0                     # Tempo de parada por expiração da percepção
-  keep_out: []                        # Lista de AABBs de parada de emergência
-```
+#### Etapa 2. Observar a cena e enviar uma tarefa
 
----
+Digite um comando quando o terminal mostrar o prompt `task>`. Se o terminal imprimir uma URL de `LIVESTREAM dashboard`, abra-a em um navegador para ver a visão da câmera e o status da tarefa.
 
-## 9. Add new skills
-**Prerequisites**: Familiarity with Python + Pinocchio + ultralytics. This section is a 30-minute quick start; to understand the underlying design, refer to `src/wrc_demo/skills/runtime.py`.
+| Comando de exemplo | Ação |
+| --- | --- |
+| `look around` | Listar os objetos detectados |
+| `open the gripper` | Abrir a garra |
+| `pick up X and put in Y` | Pegar X e colocá-lo em Y. Use nomes que o detector consiga reconhecer na cena. |
+| `go home` | Retornar o braço à pose inicial |
 
-### 9.1 5 steps to add a new skill
-All skills are added to the `SkillRuntime` class in `src/wrc_demo/skills/runtime.py` (no need to create a new `.py` file).
+Confira `success`, `path` e `summary` no relatório da tarefa. Para inspecionar chamadas individuais de habilidades e quadros de execução, abra `trace.jsonl` e os quadros-chave no diretório `runs/` correspondente.
 
-#### Step 1: Write the `skill_<name>()` method
-```python
-# src/wrc_demo/skills/runtime.py
-from ..types import SkillError, SafetyViolation
+</div>
+</section>
+</div>
 
-class SkillRuntime:
-    # ... existing methods ...
+## Solução de problemas
 
-    def skill_my_skill(self, foo: str, bar: int = 0) -> dict:
-        """Descrição em uma linha. Retorna: {...}"""
-        if not foo:
-            raise SkillError("foo must be non-empty")
-        # ... sua lógica (deve usar self.arm (SafeArm), não acesse diretamente self.arm.raw) ...
-        return {"ok": True, "result": "..."}
+| Sintoma | O que verificar |
+| --- | --- |
+| O comando `wrc-demo` está ausente | Ative o ambiente `wrc-demo` e execute `command -v wrc-demo`. Se ele não retornar um caminho, confira o log de instalação do pip da configuração do ambiente. |
+| A câmera está ausente ou o número de série não coincide | Reconecte a câmera e confira a conexão USB e as regras udev. Execute `wrc-calib-top --list` e compare os números de série da câmera no resultado da calibração e no perfil da câmera. |
+| A detecção de ArUco está instável ou o residual está alto | Confira o tamanho da impressão, a iluminação e a nitidez do marcador. Certifique-se de que o marcador esteja visível nas poses de amostragem e colete mais amostras válidas. |
+| O detector encontra o objeto, mas o ponto de preensão está deslocado ou o IK falha | Confira os extrínsecos mão-olho, o suporte da câmera, a imagem de profundidade e se o objeto está ao alcance. Recalibre depois de mover o suporte. |
+| O YOLOE falha ao carregar o codificador de texto | Inicie a partir da raiz do repositório e confira o arquivo ou link simbólico `mobileclip2_b.ts`. Repita a verificação de classes de texto em Preparar o modelo de visão. |
+| O modelo na nuvem falha ao inicializar | Confira o modelo, a URL do serviço e a chave de API do perfil. Para o Kimi Code, execute novamente `bash scripts/setup_kimi_code_key.sh` para atualizar a chave. Para outro provedor, confira a variável de ambiente correspondente no terminal de inicialização. |
+| A GPU fica sem memória durante a inferência local | Defina `detector.device` do YOLOE como `cpu` para liberar VRAM para o vLLM e, em seguida, confira os logs do vLLM e a configuração de contexto. |
+| O fluxo da nuvem informa um erro de inicialização do vLLM | Execute o comando `wrc-demo --llm` da aba da nuvem e configure a chave de API do perfil selecionado. |
+
+## Personalizar a configuração
+
+### Adicionar um perfil de modelo
+
+Para outro serviço compatível com OpenAI Chat Completions, copie `configs/llm/openai.yaml` para um arquivo novo e mantenha `type: openai_compat`. Defina `base_url`, `model` e `env_key` usando a URL da API, o ID do modelo e a variável de ambiente da chave de API do provedor. Escolha um modelo que suporte tool calling. Defina `supports_vision` como `false` se o modelo só precisar dos resultados locais de detecção do YOLOE. O perfil nativo da Anthropic, `configs/llm/anthropic.yaml`, usa `type: anthropic` e lê `ANTHROPIC_API_KEY`.
+
+Verifique o novo perfil com a câmera e o braço Mock. Substitua `custom` pelo nome do arquivo YAML sem a extensão. Use um comando que exija o modelo e confira o caminho de execução no relatório da tarefa.
+
+```bash
+wrc-demo --camera mock --arm mock --llm custom \
+  --task "Survey the workspace and report the objects you find." --no-view --no-serve
 ```
 
-#### Step 2: Add an entry to `TOOL_SPECS`
-```python
-# src/wrc_demo/skills/runtime.py
-TOOL_SPECS.append({
-    "name": "my_skill",
-    "description": "...",
-    "parameters": {
-        "type": "object",
-        "properties": {
-            "foo": {"type": "string"},
-            "bar": {"type": "integer", "default": 0},
-        },
-        "required": ["foo"],
-    },
-})
-```
+### Ajustar a detecção e o pick-and-place
 
-#### Step 3: Add motion skills to `_MOTION_SKILLS`
-```python
-_MOTION_SKILLS = {
-    # ... 18 existing entries ...
-    "my_skill",
-}
-```
-**This is the only location where WorldWatcher belief fusion is paused** — if fusion is not paused during arm movement, held objects will be incorrectly re-fused to their in-air position.
+- Adicione os nomes dos objetos da sua cena a `detect_classes` em `configs/demo.yaml`. Ajuste `detector.conf` e confira tanto detecções perdidas quanto falsos positivos.
+- Sob `grasp`, ajuste o deslocamento de pré-preensão (`pregrasp_offset_m`), a profundidade de inserção (`insertion_depth_m`) ou a altura de liberação (`release_height_m`). Altere um valor de cada vez e confira a trajetória e a colocação.
+- Se a calibração estiver correta e você vir um deslocamento de translação consistente, ajuste `x`, `y` e `z` em `extrinsics.hand_eye_compensation_m` do perfil da câmera. Os valores estão em metros.
+- `safety` define o espaço de trabalho do TCP, a folga em relação à mesa, as margens das juntas e o tempo limite de percepção. Ao ajustar os limites das juntas, mantenha `limit_margin` do IK maior que `joint_margin` da verificação de segurança e valide a alteração primeiro no modo Mock.
 
-#### Step 4: Automatic tracing and MCP exposure
-`SkillRuntime.execute()` is the single scheduling entry point; `mcp_server.py` serves `TOOL_SPECS` minus `_EXCLUDED_TOOLS` plus `_EXTRA_TOOLS` — once added, the skill can be called by LLM/MCP.
+## Estender o projeto
 
-#### Step 5: (Optional) Add regex to `_RULES`
-Enable common commands to use the fast reflex path (no LLM call):
-```python
-# src/wrc_demo/agent/reflex.py
-_RULES.append((
-    re.compile(r"^my command pattern\s+(\w+)", re.IGNORECASE),
-    "my_skill",
-))
-```
+### Adicionar uma habilidade
 
-### 9.2 Add a new detector
-Implement the new detector class in `src/wrc_demo/perception/detector.py`:
-```python
-from .detector import Detector
+<div className="rebot-step-flow">
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">1</span>
+<div className="rebot-step-content">
 
-class MyDetector:
-    def __init__(self, model_path: str, **kwargs):
-        # Load model
-        ...
+#### Etapa 1. Implementar o método da habilidade
 
-    def detect(self, frame) -> list[Detection]:
-        # Return list of Detection objects
-        ...
-```
+Implemente `skill_<name>()` em `SkillRuntime` em `src/wrc_demo/skills/runtime.py`. Valide as entradas antes de executar a habilidade e use `self.arm` para acessar a interface do braço com verificações de segurança.
 
-Add a branch in `apps/demo.py::_make_detector()`:
-```python
-if dcfg.type == "my_detector":
-    from wrc_demo.perception.my_detector import MyDetector
-    return MyDetector(dcfg.model)
-```
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">2</span>
+<div className="rebot-step-content">
 
-### 9.3 Add a new grasp planner
-`src/wrc_demo/grasping/my_planner.py`:
-```python
-from .selector import Grasp
+#### Etapa 2. Registrar a especificação da ferramenta
 
-def plan_my_grasps(fix, cloud, cfg) -> list[Grasp]:
-    # Return list of Grasp objects
-    ...
-```
+Defina o nome da ferramenta, a descrição, os tipos de parâmetro e os parâmetros obrigatórios em `TOOL_SPECS`. O rastreamento registra as chamadas despachadas por `SkillRuntime.execute()`. O gateway MCP expõe ferramentas com base na especificação e em suas regras de filtragem.
 
-Add a layer in `SkillRuntime._plan_grasps()` (stacked by default on top of the camera-frame, graspgenx, and obb layers).
+</div>
+</section>
+<section className="rebot-step-item">
+  <span className="rebot-step-number" aria-hidden="true">3</span>
+<div className="rebot-step-content">
 
----
+#### Etapa 3. Registrar habilidades que movem o braço
 
-## 10. Architecture Overview
-> **This chapter is reference material** — a guide to understanding how `wrc_demo` organizes code. Read the process in §9.1 before writing code; to understand the design rationale, refer to §10.3 Key Design Decisions.
+Adicione as habilidades que movem o braço a `_MOTION_SKILLS` para que o runtime pause as atualizações das crenças do modelo do mundo durante o movimento. Você também pode registrar comandos de texto comuns em `src/wrc_demo/agent/reflex.py` para despachá-los diretamente a uma habilidade.
 
-### 10.1 Three-tier decision making (Reflex → Habit → LLM)
-`wrc_demo` splits decision making into a **three-tier fast/slow path system**, similar to human fast/slow thinking:
-```
-N câmeras ──CameraStream (uma thread cada, slot de último quadro, descarta obsoletos)
-   │
-   ├── WorldWatcher (thread, ~3 Hz): detector + tag de cor HSV
-   │     └─> BeliefStore (thread-safe): rótulo+cor+3D+atualidade
-   └── StreamServer (dashboard MJPEG): grade de câmeras + narração + tabela de objetos
+</div>
+</section>
+</div>
 
-comando de chat ("pick and place pink object")
-   ├─ nível 1 REFLEX    Sintaxe de template → chamadas de skill                          (~µs)
-   ├─ nível 2 HABIT     Memória de experiência (cosseno BoW-hash ≥ 0.9)              (~ms)
-   └─ nível 3 LLM       Loop de orquestração bruto (2-15 s/turno)
-        Todos os níveis usam o mesmo SkillRuntime com segurança em camadas
-```
+### Estender a percepção e o planejamento de preensão
 
-**Key mechanisms**:
-- **Latest-slot streaming**: Consumers always receive the most recent frame; sensors never fall behind (`perception/stream.py`)
-- **Always-hot world model**: WorldWatcher continuously fuses depth and extrinsic parameters from each camera into BeliefStore, turning command parsing into a dictionary lookup instead of an observe→detect round trip. Fusion is paused during movement (to avoid in-air re-fusion) and sends heartbeats to the safety watchdog.
-- **Color matching without CLIP**: Detection results map the median HSV value of masks to color names, which are stored in the belief store and matched against color terms in queries — "pink object" works even with a closed-set COCO detector. VLMs can still be consulted (tier 3/advisor), but are **never** used in the hot path.
-- **One-call pick-and-place**: `skill_pick_and_place` = resolve → grasp → place → home, total execution time = robot arm movement time.
-- **LazyArm**: The MCP gateway preheats cameras, detectors, and the world model on startup, but motors are **not** enabled until the first motion command is received — starting the chat server does not power on the robot.
+- Para adicionar um detector, implemente a interface em `src/wrc_demo/perception/detector.py` e retorne uma lista de instâncias `Detection`. Registre-o em `_make_detector()` em `apps/demo.py`.
+- Para adicionar um planejador de preensão, gere candidatos `Grasp` em `src/wrc_demo/grasping/` e conecte-os à filtragem de candidatos, ao IK e às verificações de segurança existentes por meio de `SkillRuntime._plan_grasps()`.
 
-### 10.2 Module diagram (simplified)
-```
-src/wrc_demo/
-├── types.py            Frame / Detection / ObjectFix / Grasp / RobotState
-├── config.py           Perfis YAML (cameras/, arms/, llm/) mesclados em Cfg
-│
-├── perception/         # 4 backends de câmera + detector YOLOE + alinhamento de profundidade
-├── calibration/        # Calibração mão-olho (ArUco + Pinocchio FK + LM)
-├── memory/             # episódica + crença + resultado de preensão
-├── control/            # Pinocchio FK/IK + mock + lazy + RS real + SafeArm
-├── safety/             # verificação de ponto de passagem com falha segura
-├── grasping/           # planejamento de preensão em 3 camadas
-├── agent/              # orquestrador + reflexo + advisor + clientes LLM + trace
-├── skills/              # SkillRuntime + TOOL_SPECS + lógica de negócio (teach, master_arm, etc.)
-└── apps/                # demo / record / viewer / stream_server / mcp_server
-```
+## Visão geral da arquitetura
 
-### 10.3 Key design decisions
-| Decision | Rationale |
-|----------|-----------|
-| **`Frame.rgb` is BGR, `depth_m` is metric float32** | Unit differences between L515 (0.25 mm/unit) and D4xx (1 mm/unit) caused bugs in the baseline; conversion at the camera boundary ensures unit safety for all downstream consumers. |
-| **Grasp planning in base coordinate system, not camera coordinate system** | The baseline derived approach vectors from camera ray direction, making grasp quality dependent on camera pose. Here, mask points are lifted to 3D, transformed to the base coordinate system, and the OBB in the base frame provides yaw, width, and height — camera pose only affects visibility, not grasp geometry. |
-| **Learned grasping as default, analytical grasping always available** | `grasp.backend: graspgenx` sends the object's base-frame point cloud to the GraspGen-X ZMQ service (`scripts/serve_graspgenx.sh`, port :5556), prioritizing ranked 6-DoF grasps before analytical OBB candidates. Any server error silently falls back to OBB — the demo will never freeze due to a dead model server. |
-| **Custom kinematics wrapper** | The ReBotArm SDK's kinematics silently reads its own global config file (ignoring the passed `hw_yaml`), causing the DM installation URDF to be loaded for RS arms (incorrect tool coordinate system). We explicitly load the RS URDF from `assets/`. |
-| **Feedback, no sleep** | The baseline used `sleep(duration + 0.6)`; the RS motor's motorbridge `get_state()` never decodes type-0x18 report frames, so actual position is obtained from `mechPos` (0x7019) parameter reads — verified on this rig. |
-| **Fail-closed safety** | The SDK does not execute anything outside of IK. Our harness gates every streaming waypoint; grasp descent only occurs within an explicit exemption cylinder around the target, allowing "do not touch the table" and "grasp objects on the table" to coexist. |
+| Módulo | Responsabilidade |
+| --- | --- |
+| `apps/` | Pontos de entrada de CLI, pré-visualização ao vivo e servidor MCP |
+| `agent/` | Reflex, Habit, orquestração de LLM e rastreamento |
+| `perception/`, `memory/` | Fluxos da câmera, detecção, localização de objetos e memória da cena |
+| `calibration/` | Estimar extrínsecos mão-olho usando ArUco, intrínsecos da câmera e cinemática direta do Pinocchio |
+| `grasping/` | Gerar e filtrar candidatos de preensão |
+| `skills/`, `control/`, `safety/` | Despachar habilidades, resolver cinemática e verificar waypoints da trajetória |
 
-### 10.4 Module dependency graph
-```
-            ┌──────────────────────────────────────────────────────────────┐
-            │                apps/  (pontos de entrada)                    │
-            │   demo.py (build_runtime)   mcp_server.py   dashboard_runner │
-            └────────────┬──────────────────────┬────────────────┬─────────┘
-                         │                      │                │
-        ┌────────────────▼─────────┐   ┌────────▼────────┐  ┌────▼─────────┐
-        │   agent/  (orquestrador) │   │  skills/        │  │  perception/ │
-        │   orchestrator.py        │◄──│  runtime.py     │  │  camera_base │
-        │   reflex.py (tier1)      │   │   6 skills      │  │  + cameras/  │
-        │   advisor.py  (tier3)    │   │  TOOL_SPECS     │  │  detector    │
-        │   llm.py                 │   │  trace auto     │  │  depth_prov  │
-        └────────┬─────────────────┘   └────────┬─────────┘  └────┬─────────┘
-                 │                            │                │
-                 ▼                            ▼                ▼
-        ┌─────────────────────────────────────────────────────────────────┐
-        │              memory/  +  grasping/  +  control/                 │
-        │   BeliefStore   GraspMemory   camera_grasp + obb_grasp + graspgenx│
-        │   EpisodicMem   (3 camadas)      Kinematics + MockArm + SafeArm  │
-        └────────────────────────────┬────────────────────────────────────┘
-                                     │
-                                     ▼
-        ┌─────────────────────────────────────────────────────────────────┐
-        │                       safety/  (fail-closed)                    │
-        │   SafetyHarness.approve(waypoint)  vet_pose()  estop latch   │
-        └─────────────────────────────────────────────────────────────────┘
-                                     │
-                                     ▼
-              SDK incorporado + pyorbbecsdk + ultralytics + pin + motorbridge
-```
+O detector usa o quadro mais recente da câmera. O modelo do mundo rastreia as posições dos objetos usando profundidade e extrínsecos. O planejador pode gerar candidatos a partir de máscaras de imagem no referencial da câmera ou de oriented bounding boxes no referencial da base. Quando o GraspGen-X está habilitado e o serviço está disponível, o planejador também inclui candidatos aprendidos. Cada caminho produz o mesmo tipo de dados `Grasp`. Os candidatos passam pela filtragem de largura da garra, pelo IK e pelas verificações de segurança antes da execução.
 
-### 10.5 Trace sequence diagram (one `pick_and_place` call)
-```
-t=0.0s  usuário  ──→  build_runtime()
-                   ├─ Kinematics(urdf, joint_signs)
-                   ├─ make_arm(cfg) ── RebotArm.connect()
-                   ├─ CameraRig(N) ── Open + warm_up
-                   ├─ LockedDetector(YOLOE weights)
-                   ├─ EpisodicMemory / BeliefStore / TraceLogger
-                   └─ SkillRuntime(...)
+Cada tarefa de pick-and-place registra o caminho de decisão, as chamadas de habilidades e os quadros-chave. Use o rastreamento em `runs/` para identificar se uma falha ocorreu durante a localização, a filtragem de candidatos ou a execução do movimento.
 
-t=0.5s  thread WorldWatcher inicia (passagem do detector 3 Hz → crenças)
+## Referências
 
-t=1.0s  usuário --task "pick up red block"
-        AgentOrchestrator.run_task()
-        ├─ tier1 REFLEX: correspondência regex ──→ acerto de pick_and_place?  ──→ executar
-        └─ (fallback) tier2 HABIT ──→ tier3 LLM ──→ tool_calls
-
-t=1.1s  SkillRuntime.execute("pick_and_place")
-        ├─ tracer.start()
-        ├─ belief.find("red block")  ── aguardar prazo 5s
-        ├─ _plan_grasps() ── camera + graspgenx + obb ── reclassificar
-        ├─ select_grasps() ── IK ── pré-avaliação do arnês
-        ├─ safe_arm.move_joints() ── cada waypoint 50Hz ── SafetyHarness.approve
-        ├─ garra fecha em duas etapas ── detecção de estol
-        ├─ levantar + posicionar + home
-        └─ tracer.finish()  ── trace.jsonl + quadros-chave + narração
-
-t=N.5s  report.success ── print "✓ done — arm parked at home"
-```
-
-### 10.6 Comparison of the three grasp planning layers
-| Layer | Trigger condition | Data source | Output | Failure behavior |
-|-------|-------------------|-------------|--------|------------------|
-| **1. camera-frame planner** (`camera_grasp.py::plan_grasp_from_mask`) | Always — as long as detection has mask + depth | segmentation mask + depth → `cv2.minAreaRect` → depth-quantile back-project → camera-frame Grasp | `Grasp(approach, position, width, height)` | Fall back to layer 2 |
-| **2. GraspGen-X ZMQ** (`graspgenx_backend.py`) | `grasp.backend == "graspgenx"` and server at :5556 is reachable | base-frame point cloud → learned 6-DoF grasp | List of `Grasp` (top-k=32) | Server timeout / disconnect → silent fallthrough |
-| **3. analytic OBB** (`obb_grasp.py::plan_grasps_from`) | Always | base-frame OBB (yaw, width, height) | List of `Grasp` | No failure — always returns |
-
-All layers output the same `Grasp` dataclass; `GraspOutcomeMemory` re-ranks across layers; `select_grasp()` performs jaw-width filtering + IK walk + harness pre-vet (including 7 samples along the descent path).
-
-### 10.7 Verification status (as of 2026-08-28)
-- **17 unit + integration tests** passed, 1 skipped (mock stack, ~30s)
-- **Full suite**: ~290 unit + integration tests passed (hardware-tagged tests deselected by default)
-- **2 adversarial multi-view reviews**: 2026-07-16 (4 reviewers × skeptic verification, 29 confirmed defects) + 2026-07-18 livestreaming redesign (45-agent workflow, 33 confirmed findings)
-- **Real robot verification**: L515 streaming, RobStride `mechPos` parameter reads (can0 read-only), YOLO inference (CUDA, GB10), GraspGen-X backend (first-light verification)
-- **Not verified**: Real robot motion (requires on-site gripper re-verification + hand-eye calibration)
-
----
+- [Código-fonte e documentação do wrc_demo](https://github.com/TheMoonAstronaut/wrc)
+- [Primeiros passos do reBot Arm B601-RS](https://wiki.seeedstudio.com/pt-br/rebot_b601_rs_getting_started/)
+- [Demo de preensão visual do reBot Arm B601-RS](https://wiki.seeedstudio.com/pt-br/rebot_arm_b601_rs_grasping_demo/)

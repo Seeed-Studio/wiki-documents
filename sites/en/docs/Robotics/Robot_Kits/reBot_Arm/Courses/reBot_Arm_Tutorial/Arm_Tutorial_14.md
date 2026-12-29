@@ -24,30 +24,25 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_14/
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 3 · Chapter 14 · Theory & Practice</span>
-    <h2>14. Dataset Structure and Quality Inspection</h2>
-    <p>
-      Chapter 14 of the Seeed Physical AI Beginner's Course — what is actually stored on disk, the four quality standards, playback and image inspection, and what to do when problems are found.
-    </p>
+    <span className="eyebrow">Stage 3 · Chapter 14</span>
+    <h1>Dataset Structure and Quality Inspection</h1>
+    <p>Inspect dataset files and replay images and actions to decide when to delete, supplement, or re-record data.</p>
     <div className="hero-actions">
-      <a href="#structure">Structure</a>
-      <a href="#quality">Quality</a>
-      <a href="#fix">Fixes</a>
+      <a href="#overview">Chapter overview</a>
+      <a href="#inspection">Playback and inspection</a>
     </div>
   </div>
 </section>
 
-## 14.1 Dataset Structure: What's Actually Stored on Disk
+<a id="overview"></a>
 
-<section id="structure" className="section-card">
-  <div className="section-title">
-    <span>Structure</span>
-    <h2>14.1 Dataset Structure: What's Actually Stored on Disk</h2>
-  </div>
+<a id="structure"></a>
+
+## 14.1 Dataset Structure: What's Actually Stored on Disk
 
 The dataset recorded in Chapter 13, `seeed_rebot_b601_rs/test`, looks like this on disk:
 
@@ -80,15 +75,9 @@ The dataset recorded in Chapter 13, `seeed_rebot_b601_rs/test`, looks like this 
 | Parquet table | Per-frame numeric values: state, action, timestamps, indices | Columnar storage; reading "all values of joint 3" doesn't require loading the whole file. |
 | Meta info | Structure definitions, statistics, tasks, episode index | Loaders and training programs read this first to know how to interpret the other two. |
 
-</section>
+<a id="quality"></a>
 
 ## 14.2 What Counts as "Good" Data: Four Quality Standards
-
-<section id="quality" className="section-card">
-  <div className="section-title">
-    <span>Quality</span>
-    <h2>14.2 What Counts as "Good" Data: Four Quality Standards</h2>
-  </div>
 
 To judge whether a dataset is ready for training, look at four dimensions:
 
@@ -96,15 +85,9 @@ To judge whether a dataset is ready for training, look at four dimensions:
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-14/ch14-01.png" alt="Four quality standards" />
 </div>
 
-</section>
+<a id="inspection"></a>
 
 ## 14.3 Playback and Image Inspection
-
-<section id="inspection" className="section-card">
-  <div className="section-title">
-    <span>Inspection</span>
-    <h2>14.3 Playback and Image Inspection</h2>
-  </div>
 
 For visualization playback use `lerobot-dataset-viz`; for real-robot playback use `lerobot-replay`. For real-robot playback, use **Episode 0, one in the middle, and the last one**: the first checks workflow correctness, the middle checks state drift, the last most easily reveals fatigue-related quality decline.
 
@@ -115,15 +98,11 @@ During playback, check against these criteria:
 - Actions synchronized with images: at the moment the gripper closes, it should be touching the block.
 - Starts in standard starting pose, ends satisfying end conditions.
 
-</section>
-
 ## 14.4 What to Do When Problems Are Found
 
-<section id="fix" className="section-card">
-  <div className="section-title">
-    <span>Fixes</span>
-    <h2>14.4 What to Do When Problems Are Found: Delete, Supplement, or Re-record the Whole Set</h2>
-  </div>
+<a id="fix"></a>
+
+## 14.4 What to Do When Problems Are Found: Delete, Supplement, or Re-record the Whole Set
 
 Three paths when issues are found:
 
@@ -131,7 +110,5 @@ Three paths when issues are found:
 - **Batch-wide problems** (e.g., half have changed lighting, entire batch has audio-video desync) → don't patch, re-record the whole set. A patched-together dataset hurts the model more than having less data.
 
 Two facts about deletion: after deletion, the tool automatically **rebuilds** the dataset — episodes are renumbered consecutively, `stats.json` recalculated; you don't need to manually fix anything. Whether deleting or supplementing, the tool regenerates the meta.
-
-</section>
 
 </div>

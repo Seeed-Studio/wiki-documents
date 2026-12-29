@@ -19,48 +19,35 @@ createdAt: '2026-10-09'
 updatedAt: '2026-10-09'
 url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_35/
 ---
-import ArmPurchaseButtons from '@site/src/components/robotics/ArmPurchaseButtons';
 
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 8 阶段 · 第 35 章 · 理论</span>
-    <h2>35. 机器人仿真基础与平台介绍</h2>
-    <p>
-      机器人仿真不是"花架子"，而是现代机器人学的安全试验场。
-    </p>
+    <span className="eyebrow">第 8 阶段 · 第 35 章</span>
+    <h1>机器人仿真基础与平台介绍</h1>
+    <p>比较仿真所需的模型、环境和控制器，再了解 MuJoCo、Isaac Sim 与真机之间的差异。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#本阶段需要的硬件">硬件准备</a>
+      <a href="#course-topic">选择仿真平台</a>
     </div>
   </div>
 </section>
 
-### 本阶段需要的硬件
+<a id="本阶段需要的硬件"></a>
 
-本阶段需要准备的硬件如下。全部阶段的完整清单见 [第 3 章](/cn/robotics/rebot_physical_ai_course_chapter_3/)。
+<section className="section-card">
 
-**主控单元**
+## 本阶段硬件
 
-| 硬件 | 购买 | 数量 |
-| :--- | :---: | :---: |
-| [Jetson Orin Nano Super 8G](https://detail.tmall.com/item.htm?abbucket=14&id=712054933688&mi_id=0000b4o7-mmwtJhlvCEhSP4viA7xIJPisw8IuibhHvzfMNs&rn=79312731d60820183c59a45a12571cae&skuId=6114111210073&spm=a1z10.5-b.w4011-22390330418.113.43ae1734XfPvdN) | 🛒 | 1 |
-| [reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html) | 🛒 | 1 |
-| [NVIDIA Jetson AGX Thor 128G](https://detail.tmall.com/item.htm?abbucket=14&id=957845742837&mi_id=0000pv-h8DvXhmbEW2jrasWWe-BhFP2E5HGxD4KpP2RKKpE&rn=79312731d60820183c59a45a12571cae&skuId=6281653119238&spm=a1z10.5-b.w4011-22390330418.169.43ae1734XfPvdN) | 🛒 | 1 |
+请按第 3 章核对仿真主机配置。需要进行真机与仿真同步时，还要准备 1 台 B601。
 
-另外还需要一台台式机或笔记本:Ubuntu 22.04、GTX 4080 以上(12G 显存以上)、16GB 以上内存。
+[查看第 3 章的主控配置](/cn/robotics/rebot_physical_ai_course_chapter_3/#overview) · [查看本阶段清单与购买入口](/cn/robotics/rebot_physical_ai_course_chapter_3/#stage-8)
 
-**本阶段**
-
-| 硬件 | 购买 | 数量 |
-| :--- | :---: | :---: |
-| reBot Arm B601 DM/RS | <ArmPurchaseButtons compact product="B601-DM/RS" tmallUrl="https://detail.tmall.com/item.htm?abbucket=14&amp;id=1042412233386&amp;pisk=hfB-eJgryJp7dpE0kCCZSVvHso4GO9xBAMSEAU9WrvHdSNMoK34UpwLAfQqP-wfvJZ_vPTVy-v3dlMmkO9YhpLJedubwHPmyhH-INJYBNKN2IpvYSR2GDjMMkoI3zPDG0hK6d3TWPIZvjHmWdBTCcoKBx4TBPwsbDH8XVetBREsXqHcSRwO5cntpf3tBOUTXl3-Mde_BdoIXuHpBRw9QDi_myQZrrVRZdRLqSbSWkAIVHCgMWgLjdP622R86OGGp7T_cATXygfN9LifOJ6_UsjJRA_9Wjgy-Hds5iHzFKoGQT151j1D_OTU1eOCdg4MFLWfcFtAZPkXzI61P7swqa_WdAisVljZYIJfhiTdZ3PBfZ_JwUKesDz1vPsAhnW4zLlPW0_z8BPiDyhp2DFqJ2XleOn-vSoExTXRW0nLg2blETBtV.&amp;rn=b08f608734893daceae119d7e15a5f39&amp;skuId=6279331210830&amp;spm=a1z10.5-b.w4011-22390330418.66.1f361734SN96R4" /> | 1 |
-
+</section>
 
 <a id="overview"></a>
 
@@ -104,7 +91,7 @@ import 'katex/dist/katex.min.css';
 
 在 reBot Arm 的 MJCF 模型中，这三部分都有具体体现：机器人模型——从 `base_link` 开始，通过嵌套的 `<body>` 元素构建完整运动链：
 
-```Bash
+```bash
 base_link -> link1 -> link2 -> link3 -> link4 -> link5 -> link6 -> end_link
                                                               |- finger_left_link
                                                                `- finger_right_link
@@ -112,7 +99,7 @@ base_link -> link1 -> link2 -> link3 -> link4 -> link5 -> link6 -> end_link
 
 环境——MJCF 中定义了一个完整的抓取场景：
 
-```XML
+```xml
 <geom name="floor" type="plane" size="1.0 1.0 0.02" material="floor_mat"/>
 
 <body name="task_table" pos="0.42 0 0.015">
@@ -155,7 +142,7 @@ base_link -> link1 -> link2 -> link3 -> link4 -> link5 -> link6 -> end_link
 
 reBot Arm 的 MJCF 模型正是这么做的——visual 用 STL mesh，collision 用 box：
 
-```XML
+```xml
 <!-- Visual: 精细 STL mesh，只管好看 -->
 <geom name="gripper_base_visual" type="mesh" mesh="gripper_base_mesh" material="gripper_mat"/>
 
@@ -168,7 +155,7 @@ reBot Arm 的 MJCF 模型正是这么做的——visual 用 STL mesh，collision
 
 MuJoCo 层面只处理夹爪与物体之间的碰撞。Inertial 模型方面，reBot Arm 的 MJCF STL 模型为每个 body 定义了完整的惯性参数：
 
-```XML
+```xml
 <inertial pos="-0.000007849 -0.0000011531 0.029841"
           mass="0.8366"
           diaginertia="0.00133040 0.00213119 0.00275877"/>
@@ -201,7 +188,7 @@ MuJoCo 层面只处理夹爪与物体之间的碰撞。Inertial 模型方面，r
 
 reBot Arm 使用 `hinge`（joint1-joint6）和 `slide`（finger_left、finger_right）：
 
-```XML
+```xml
 <joint name="joint1" type="hinge" axis="0 0 1" range="-2.8 2.8"/>
 <joint name="joint2" type="hinge" axis="0 0 -1" range="-3.14 0"/>
 <joint name="finger_left" type="slide" axis="0 1 0" range="0 0.0285"/>
@@ -209,7 +196,7 @@ reBot Arm 使用 `hinge`（joint1-joint6）和 `slide`（finger_left、finger_ri
 
 每个关节在 MJCF 中都有阻尼（damping）和转子惯量（armature）参数：
 
-```XML
+```xml
 <default>
   <joint damping="0.8" armature="0.01" limited="true"/>
 </default>
@@ -241,7 +228,7 @@ reBot Arm 使用 `hinge`（joint1-joint6）和 `slide`（finger_left、finger_ri
 
 reBot Arm 的 MJCF 模型没有定义 `<sensor>` 元素，传感器数据通过 Python API 直接读取：
 
-```Python
+```python
 # 读取关节位置
 qpos = self.data.qpos[joint.qpos_addr]
 
@@ -272,7 +259,7 @@ reBot Arm 的两个 MJCF 模型使用了不同的时间步长：
 
 物理模型使用更小的时间步长（1 ms），因为动力学仿真需要足够的分辨率来保证数值稳定性。运动学模型不需要求解运动方程，2 ms 足够。
 
-```XML
+```xml
 <option timestep="0.001" gravity="0 0 -9.81" iterations="100" noslip_iterations="20"/>
 ```
 
@@ -280,7 +267,7 @@ reBot Arm 的两个 MJCF 模型使用了不同的时间步长：
 
 在 `mujoco_torque_control.py` 中，控制频率和发布频率是分离的：
 
-```Python
+```python
 self.declare_parameter("control_hz", 500.0)   # 控制环 500 Hz
 self.declare_parameter("publish_hz", 60.0)     # 状态发布 60 Hz
 ```
@@ -289,7 +276,7 @@ self.declare_parameter("publish_hz", 60.0)     # 状态发布 60 Hz
 
 `real2sim_sync.py` 的同步频率则低得多：
 
-```Python
+```python
 self.declare_parameter("sync_hz", 60.0)  # 同步渲染 60 Hz
 ```
 
@@ -311,7 +298,7 @@ URDF——由 SolidWorks 导出，每个 link 包含 `<inertial>`、`<visual>`�
 
 `<collision>` 三个子元素，用于 RViz 显示和 MoveIt2 规划：
 
-```XML
+```xml
 <link name="base_link">
   <inertial>
     <mass value="0.79874480798149"/>
@@ -336,7 +323,7 @@ URDF——由 SolidWorks 导出，每个 link 包含 `<inertial>`、`<visual>`�
 
 MJCF——reBot Arm 的 MJCF 还支持 URDF 无法表达的场景元素（桌面、物体、相机）：
 
-```XML
+```xml
 <camera name="overhead_rgb" mode="fixed" pos="0.42 0 0.86" fovy="50"/>
 <body name="red_cube" pos="0.34 -0.13 0.061">
   <freejoint/>
@@ -345,6 +332,8 @@ MJCF——reBot Arm 的 MJCF 还支持 URDF 无法表达的场景元素（桌面
 ```
 
 USD——reBot Arm 目前没有使用，但如果未来需要迁移到 Isaac Sim，可以通过`urdf_to_usd` 或 `mjcf_to_usd` 工具进行转换。
+
+<a id="course-topic"></a>
 
 ## 35.8 仿真器双雄：MuJoCo VS Isaac Sim（解决"我该选哪个"）
 
@@ -392,7 +381,7 @@ reBot Arm 的六个关节在 MJCF 和 URDF 中的限位完全一致：
 
 真实有摩擦、齿隙（Backlash）、柔性形变；仿真往往是完美刚体或带有简化摩擦模型。reBot Arm 的 MJCF 中 `damping="0.8"` 和 `armature="0.01"`是估计值，真实的关节摩擦和电机转子惯量需要通过系统辨识获得。`mujoco_torque_control.py` 的扭矩对比功能正是为了量化这种误差——它同时计算 MuJoCo 的重力补偿扭矩和 SDK 的重力补偿扭矩，并发布差值：
 
-```Python
+```python
 tau_mujoco = self._compute_mujoco_tau_g(q)  # MuJoCo 计算
 tau_sdk = self._sdk_gravity(q=q)              # SDK 计算
 diff = tau_mujoco - tau_sdk                    # 差值
@@ -412,7 +401,7 @@ diff = tau_mujoco - tau_sdk                    # 差值
 
 仿真控制指令几乎零延迟瞬间执行；真实需要经历"通信延迟 -> 电机加速 -> 建立力矩"的过程。`real2sim_sync.py` 通过`stale_timeout` 参数处理这个问题：
 
-```Python
+```python
 self.declare_parameter("stale_timeout", 1.0)  # 1 秒无数据则停止同步
 ```
 
@@ -422,7 +411,7 @@ self.declare_parameter("stale_timeout", 1.0)  # 1 秒无数据则停止同步
 
 仿真相机输出的是完美 RGB 且无运动模糊；真实相机有曝光延迟、白平衡漂移、动态模糊。reBot Arm 的 MJCF 中定义了一个固定相机：
 
-```XML
+```xml
 <camera name="overhead_rgb" mode="fixed" pos="0.42 0 0.86" fovy="50"/>
 ```
 

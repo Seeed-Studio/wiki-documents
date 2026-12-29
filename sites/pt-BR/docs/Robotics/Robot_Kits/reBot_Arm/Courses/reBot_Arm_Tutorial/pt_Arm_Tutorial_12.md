@@ -24,60 +24,40 @@ url: https://wiki.seeedstudio.com/pt-br/robotics/rebot_physical_ai_course_chapte
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Estágio 3 · Capítulo 12 · Teoria</span>
-    <h2>12. Conjuntos de Dados de Robôs e Design de Tarefas</h2>
-    <p>
-      Capítulo 12 do Curso para Iniciantes em IA Física da Seeed — o que é um Episódio, o que
-      há em um registro de dados, carimbos de tempo e sincronização, condições de início/fim,
-      consistência vs diversidade, quantidade vs qualidade de dados e um exemplo prático de criação de dados.
-    </p>
+    <span className="eyebrow">Estágio 3 · Capítulo 12</span>
+    <h1>Conjuntos de dados robóticos e design de tarefas</h1>
+    <p>Divida uma demonstração em um episódio e defina quando uma tarefa começa, termina e é bem-sucedida.</p>
     <div className="hero-actions">
-      <a href="#episode">Episódio</a>
-      <a href="#consistency-diversity">Design de dados</a>
-      <a href="#example">Exemplo</a>
+      <a href="#overview">Visão geral do capítulo</a>
+      <a href="#task-design">Design da tarefa</a>
     </div>
   </div>
 </section>
 
-## 12.1 O Que é um Episódio?
+<a id="overview"></a>
+<a id="episode"></a>
 
-<section id="episode" className="section-card">
-  <div className="section-title">
-    <span>Episódio</span>
-    <h2>12.1 O Que é um Episódio?</h2>
-  </div>
+## 12.1 O Que é um Episódio?
 
 A partir deste capítulo, cada operação que você faz significa que você mudou de papel — **você não é mais o "motorista", você é o "professor".** Cada ação que você realiza será registrada e se tornará o livro didático do modelo. A unidade básica desse livro didático é o Episódio.
 
 **Um Episódio é uma demonstração completa de uma tarefa.** Desde o momento em que o braço está em sua pose inicial e a tarefa começa, até a conclusão da tarefa, todos os dados continuamente registrados pelo sistema constituem um Episódio.
 
-</section>
+<a id="data-record"></a>
 
 ## 12.2 O Que Exatamente Há em um Registro de Dados?
-
-<section id="data-record" className="section-card">
-  <div className="section-title">
-    <span>Dados</span>
-    <h2>12.2 O Que Exatamente Há em um Registro de Dados?</h2>
-  </div>
 
 Lembre-se do Capítulo 9 — isso deve parecer familiar. Sim, é o que aprendemos antes: **Observação, Estado, Ação**.
 
 Observe a origem da Ação: ela registra a ação alvo dada (via o Leader), não a posição que o Follower realmente alcançou depois. Isso corresponde exatamente à definição de clonagem comportamental — o modelo aprende "diante desta observação e estado, o que o humano pretendia fazer naquele momento".
 
-</section>
+<a id="timestamps"></a>
 
 ## 12.3 Carimbos de Tempo e Sincronização de Dados
-
-<section id="timestamps" className="section-card">
-  <div className="section-title">
-    <span>Sincronização</span>
-    <h2>12.3 Carimbos de Tempo e Sincronização de Dados</h2>
-  </div>
 
 Imagens vão via USB, dados das juntas vão via CAN — os dois fluxos de dados naturalmente chegam ao computador em momentos diferentes. O LeRobot adiciona carimbos de tempo a cada quadro de dados, alinhando assim imagens, estados e ações do "mesmo momento" em uma única linha.
 
@@ -85,15 +65,9 @@ Imagens vão via USB, dados das juntas vão via CAN — os dois fluxos de dados 
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-12/ch12-01.png" alt="Carimbos de tempo e sincronização" />
 </div>
 
-</section>
+<a id="task-design"></a>
 
 ## 12.4 Design de Tarefas: Condições de Início e Fim
-
-<section id="task-design" className="section-card">
-  <div className="section-title">
-    <span>Design de tarefas</span>
-    <h2>12.4 Design de Tarefas: Condições de Início e Fim</h2>
-  </div>
 
 Antes de coletar dados, escreva claramente a definição da tarefa em texto. Uma boa definição de tarefa responde a duas perguntas: **Onde começa? Quando termina?**
 
@@ -106,15 +80,11 @@ Antes de coletar dados, escreva claramente a definição da tarefa em texto. Uma
 - **Fim bem-sucedido:** objetivo da tarefa alcançado (por exemplo, "bloco totalmente dentro da caixa, garra solta, braço levantado para longe").
 - **Término por falha:** ocorre uma situação irrecuperável (objeto derrubado, recipiente tombado, braço entra em uma pose perigosa) — pare de gravar este Episódio imediatamente.
 
-</section>
-
 ## 12.5 Consistência vs. Diversidade da Tarefa
 
-<section id="consistency-diversity" className="section-card">
-  <div className="section-title">
-    <span>Design de dados</span>
-    <h2>12.5 Consistência vs. Diversidade da Tarefa: A Tensão Central no Design de Dados</h2>
-  </div>
+<a id="consistency-diversity"></a>
+
+## 12.5 Consistência vs. Diversidade da Tarefa: A Tensão Central no Design de Dados
 
 Esta é a seção mais crítica do capítulo. Dados de demonstração de alta qualidade devem satisfazer simultaneamente dois requisitos aparentemente contraditórios.
 
@@ -131,36 +101,23 @@ Esta é a seção mais crítica do capítulo. Dados de demonstração de alta qu
 - **Posições-alvo diversas:** blocos aparecem em várias posições na área de trabalho (cobertura em grade, não dispersão aleatória).
 - **Poses iniciais diversas:** a orientação do bloco e a posição relativa a obstáculos devem variar.
 
-</section>
+<a id="success-criteria"></a>
 
 ## 12.6 Critérios de Sucesso e Falha
 
-<section id="success-criteria" className="section-card">
-  <div className="section-title">
-    <span>Critérios</span>
-    <h2>12.6 Critérios de Sucesso e Falha</h2>
-  </div>
-
-  | **Padrão Não Qualificado (Ambíguo)**              | **Padrão Qualificado (Mensurável)**                                                                                  |
+| **Padrão Não Qualificado (Ambíguo)**              | **Padrão Qualificado (Mensurável)**                                                                                  |
 | :------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------- |
 | "Contanto que o objeto seja mais ou menos agarrado."       | "A garra está totalmente fechada e agarra o centro do bloco."                                                    |
 | "Contanto que o bloco seja colocado dentro da caixa."  | "O bloco é colocado próximo ao centro da caixa em vez de aleatoriamente perto da borda."                                 |
 | "Basta pegar o bloco e colocá-lo na caixa." | "Todo o movimento deve ser suave, e a duração de cada episódio gravado deve permanecer razoavelmente consistente." |
 
-
 Para trechos com falha durante a gravação, o princípio é simples: **grave novamente este Episódio.** Não se apegue a dados com falha esperando que "talvez o modelo aprenda com isso" — o modelo de fato aprenderá, inclusive com as falhas.
 
 "Tarefa concluída" deve ser um estado **objetivamente determinável**, não "parece bom o suficiente". Bons critérios de sucesso se parecem com isto:
 
-</section>
+<a id="data-quantity"></a>
 
 ## 12.7 Quantidade de Dados vs. Qualidade de Dados
-
-<section id="data-quantity" className="section-card">
-  <div className="section-title">
-    <span>Volume de dados</span>
-    <h2>12.7 Quantidade de Dados vs. Qualidade de Dados</h2>
-  </div>
 
 Referência empírica (para uma única tarefa de mesa em um ambiente limpo, como uma caixa de coleta de dados; se não houver caixa de coleta de dados, aumente o tamanho do conjunto de dados):
 
@@ -178,40 +135,22 @@ Mas coloque esta frase antes dos números:
 - **Se houver um problema na coleta de dados, não hesite — grave novamente este Episódio imediatamente.**
 - **Se você quiser forte capacidade de generalização, precisará de centenas ou milhares de Episódios.**
 
-</section>
+<a id="single-multi-task"></a>
 
 ## 12.8 Conjuntos de Dados de Tarefa Única vs. Multitarefas
-
-<section id="single-multi-task" className="section-card">
-  <div className="section-title">
-    <span>Conjuntos de dados</span>
-    <h2>12.8 Conjuntos de Dados de Tarefa Única vs. Multitarefas</h2>
-  </div>
 
 - **Conjunto de dados de tarefa única:** um conjunto de dados contém apenas uma tarefa (por exemplo, "bloco na caixa"). O modelo tem um único objetivo, os requisitos de dados são pequenos e a taxa de sucesso é mais fácil de alcançar. Seu primeiro modelo deve começar com uma única tarefa.
 - **Conjunto de dados multitarefas:** um conjunto de dados contém várias tarefas (agarrar bloco, abrir gaveta, colocar bloco na gaveta); cada Episódio é rotulado com `task_index` para indicar a qual tarefa ele pertence. O aproveitamento de dados é alto e é a direção em rumo a políticas gerais, mas as tarefas competem pela capacidade do modelo, exigindo mais dados por tarefa para aprender bem.
 
-</section>
+<a id="iteration"></a>
 
 ## 12.9 Iteração de Coleta de Dados
 
-<section id="iteration" className="section-card">
-  <div className="section-title">
-    <span>Iteração</span>
-    <h2>12.9 Iteração de Coleta de Dados</h2>
-  </div>
-
 Colete em lotes com validação iterativa: colete 50 → treine → avalie no robô real → colete mais para cenários de falha → treine novamente. Se a direção geral do modelo estiver correta, mas a precisão for ruim, adicionar dados ajuda; se o comportamento do modelo estiver completamente errado, há um problema com o design da tarefa ou dos dados, e nenhuma quantidade adicional de dados irá ajudar.
 
-</section>
+<a id="example"></a>
 
 ## 12.10 Exemplo de Criação de Dados
-
-<section id="example" className="section-card">
-  <div className="section-title">
-    <span>Exemplo</span>
-    <h2>12.10 Exemplo de Criação de Dados</h2>
-  </div>
 
 ### Design de Cena
 
@@ -290,7 +229,5 @@ Por que não posso mover o suporte de tubos de ensaio, as câmeras, as posiçõe
 - **Desfazendo o equívoco:** "Mover tudo livremente" gera ruído, não diversidade.
 - **Teoria do orçamento de generalização:** com dados limitados, variações gastas em uma dimensão ensinam ao modelo essa dimensão — gastar em posição do alvo o ensina a agarrar tubos em diferentes posições; gastar em variações de posição da câmera faz o modelo aprender tanto a pegada quanto as diferenças de ponto de vista, exigindo muito mais dados e produzindo resultados piores.
 - **E se eu realmente precisar de variações:** não se trata de "não fixar" durante a gravação, mas sim da iteração de dados suplementares depois — expandir conscientemente os limites para alcançar a generalização que buscamos.
-
-</section>
 
 </div>

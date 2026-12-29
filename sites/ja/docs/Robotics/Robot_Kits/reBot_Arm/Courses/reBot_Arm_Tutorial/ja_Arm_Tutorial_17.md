@@ -24,47 +24,35 @@ url: https://wiki.seeedstudio.com/ja/robotics/rebot_physical_ai_course_chapter_1
 
 import '/src/css/rebot-wiki-style.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">ステージ 3 · 第17章 · 理論と実践</span>
-    <h2>17. 実機ロボットでの推論・評価・データ反復</h2>
-    <p>
-      Seeed Physical AI Beginner's Course 第17章 — 推論データフロー、
-      前処理と逆正規化、推論の開始、アクションチャンクの実行、安全性、
-      成功率評価、汎化テスト、失敗分析、および失敗駆動のデータ
-      収集について説明します。
-    </p>
+    <span className="eyebrow">ステージ 3 · 第17章</span>
+    <h1>実機推論、評価、データ反復</h1>
+    <p>学習済みポリシーをアームで実行し、安全制限を確認し、成功率と失敗事例を次のデータ収集に活かします。</p>
     <div className="hero-actions">
+      <a href="#overview">章の概要</a>
       <a href="#start-inference">推論</a>
-      <a href="#evaluation">評価</a>
-      <a href="#data-iteration">反復</a>
     </div>
   </div>
 </section>
 
+<a id="overview"></a>
+
 ## 17.1 推論データフロー
 
-<section id="inference-flow" className="section-card">
-  <div className="section-title">
-    <span>フロー</span>
-    <h2>17.1 推論データフロー：1枚の図で理解する</h2>
-  </div>
+<a id="inference-flow"></a>
+
+## 17.1 推論データフロー：1枚の図で理解する
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-17/ch17-01.png" alt="Inference data flow" />
 </div>
 
-</section>
+<a id="preprocessing"></a>
 
 ## 17.2 前処理と逆正規化
-
-<section id="preprocessing" className="section-card">
-  <div className="section-title">
-    <span>前処理</span>
-    <h2>17.2 前処理と逆正規化</h2>
-  </div>
 
 学習時にはモデルは正規化されたデータを入力として受け取ります。推論時も、入力と出力の両方について**同じルール**に従う必要があります：
 
@@ -77,15 +65,9 @@ import '/src/css/rebot-wiki-style.css';
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-17/ch17-02.png" alt="Preprocessing and de-normalization" />
 </div>
 
-</section>
+<a id="start-inference"></a>
 
 ## 17.3 実機ロボットでの推論開始
-
-<section id="start-inference" className="section-card">
-  <div className="section-title">
-    <span>推論</span>
-    <h2>17.3 実機ロボットでの推論開始</h2>
-  </div>
 
 `lerobot-record` を使ってポリシーを読み込みます。ロボットとカメラのパラメータは収集時と同一です：
 
@@ -131,42 +113,24 @@ lerobot-record \
 - `--dataset.episode_time_s=60`: 1エピソードあたり最大60秒。タスクの所要時間に基づいて設定します。例：ザリガニを箱に掴んで入れるタスクは約20〜30秒なので、余裕を見て30〜40秒に設定します。待たずにモデルをテストしたい場合は、エピソード間にギャップがあるため、300のように非常に長く設定しておきます。
 - `--dataset.reset_time_s=10`: エピソード間に10秒取り、物体をリセットします（評価時は初期状態をできるだけ一定に保ちます）。
 
-</section>
+<a id="chunk-execution"></a>
 
 ## 17.4 アクションチャンクの実行
-
-<section id="chunk-execution" className="section-card">
-  <div className="section-title">
-    <span>実行</span>
-    <h2>17.4 アクションチャンクの実行</h2>
-  </div>
 
 - 1回の推論で100ステップ分のアクションチャンクを出力しますが、**実際にオープンループで実行するのは最初の n ステップのみ**です（`n_action_steps`）。その後、再観測します。先のステップほど予測の信頼性は低くなります。
 - 時間的アンサンブル（`temporal_ensemble_coeff`）を有効にすると、各タイムステップのアクションは複数予測の重み付き平均となり、ジッタはほぼゼロになります。
 - 実機ロボットの動きが「カクカク」して見える場合、多くはチャンク間の計算ギャップが原因です — 古いチャンクが終わったのに新しいチャンクがまだ計算中という状態です。`n_action_steps` を増やすと改善しますが、その分外乱への強さは弱くなります。
 
-</section>
+<a id="safety"></a>
 
 ## 17.5 安全性：リミット・速度制限・非常停止
-
-<section id="safety" className="section-card">
-  <div className="section-title">
-    <span>安全性</span>
-    <h2>17.5 安全性：リミット・速度制限・非常停止</h2>
-  </div>
 
 - **停止には常に ESC を使用し**、Ctrl+C は使わないでください。停止する前に、アームが現在のアクションチャンクを完了するか、手動で安全な姿勢に戻してから止めてください。荷重がかかった中空姿勢のまま停止するのを避けるためです。
 - いつでも電源を切れるように準備しておき、アームが異常な動きをした場合は緊急電源オフが必要です。
 
-</section>
+<a id="evaluation"></a>
 
 ## 17.6 評価：成功率と完了時間
-
-<section id="evaluation" className="section-card">
-  <div className="section-title">
-    <span>評価</span>
-    <h2>17.6 評価：成功率と完了時間</h2>
-  </div>
 
 開始条件を固定し、連続して20回テストを行い、それぞれを記録します。
 
@@ -174,15 +138,9 @@ lerobot-record \
 - **完了時間：** 安定性を確認します — 成功した試行の所要時間は似通っていますか？速度がバラバラなら、そのポリシーは「ためらっている」状態です。
 - 失敗した試行では、**単に ✗ を付けるだけでなく**、失敗モードをメモしておきます。
 
-</section>
+<a id="generalization"></a>
 
 ## 17.7 汎化テスト
-
-<section id="generalization" className="section-card">
-  <div className="section-title">
-    <span>汎化</span>
-    <h2>17.7 汎化テスト</h2>
-  </div>
 
 標準条件でのテストが終わったら、条件を1つずつ変化させて成功率がどれだけ落ちるかを確認します（50エピソードの ACT では汎化性能はそれほど高くないので、データ追加を推奨します）。
 
@@ -194,15 +152,9 @@ lerobot-record \
 
 汎化テストの目的は、モデルの強さを証明することではなく、**能力の境界をマッピングすること**です — その境界内では自由に使い、境界の外側はデータを追加して徐々に広げていきます。
 
-</section>
+<a id="failure-analysis"></a>
 
 ## 17.8 失敗タイプの分析
-
-<section id="failure-analysis" className="section-card">
-  <div className="section-title">
-    <span>失敗</span>
-    <h2>17.8 失敗タイプの分析</h2>
-  </div>
 
 | 失敗タイプ | 最もありそうな原因 | 対策 |
 | :--- | :--- | :--- |
@@ -214,15 +166,9 @@ lerobot-record \
 **まず設定ミスを疑い、その次にデータ問題を疑う** — ランダムな動きは設定の病気、到達不能はデータの病気です。
 :::
 
-</section>
+<a id="data-iteration"></a>
 
 ## 17.9 データ反復：失敗駆動のデータ収集
-
-<section id="data-iteration" className="section-card">
-  <div className="section-title">
-    <span>反復</span>
-    <h2>17.9 データ反復：失敗駆動のデータ収集</h2>
-  </div>
 
 ループの最終ステップは、失敗をデータに変換することです：
 
@@ -235,7 +181,5 @@ lerobot-record \
 </div>
 
 これで、本章の冒頭からのクローズドループが完全に一周しました。テレオペレーション、収集、確認、学習、推論、評価、反復 — このパイプラインは、新しいタスクごとにそのまま再利用できます。これこそがステージ3の中核的な成果物です。
-
-</section>
 
 </div>

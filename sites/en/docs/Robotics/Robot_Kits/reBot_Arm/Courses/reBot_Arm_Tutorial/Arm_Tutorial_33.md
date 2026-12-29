@@ -26,30 +26,28 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_33/
 ---
 
 import '/src/css/rebot-wiki-style.css';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 7 · Chapter 33 · Practice</span>
-    <h2>33. reBot Arm ROS2 Integration</h2>
-    <p>
-      Chapter 33 of the Seeed Physical AI Beginner's Course — hands-on ROS2 integration of the reBot Arm: building the ROS2 workspace, wrapping the Python SDK in a driver node, launching and visualizing the arm in RViz, driving it through Topic / Service / Action interfaces, and safe stopping with troubleshooting.
-    </p>
+    <span className="eyebrow">Stage 7 · Chapter 33</span>
+    <h1>reBot Arm ROS 2 Integration</h1>
+    <p>Build the reBot Arm ROS 2 workspace, verify the driver and visualization, and try the available control interfaces.</p>
     <div className="hero-actions">
       <a href="#overview">Chapter overview</a>
-      <a href="#workspace">Build the workspace</a>
       <a href="#launch">Launch and visualize</a>
-      <a href="#control">Topic, Service and Action</a>
     </div>
   </div>
 </section>
 
 {/* TODO: this section of the original document ends with a screen recording (`file_v3_0014l_8f7e605c-e0f9-4176-be18-997f8682e72g.mp4`, `18446744073566823104.mp4`, `1126939039.mp4`, `video_20260817_142623.mp4`). The file(s) are not in 图片和附件/ yet — upload them to the course CDN and link them here once they are available. */}
 <a id="overview"></a>
+
+<a id="workspace"></a>
 
 ## 33.1 Building the reBot ROS2 Workspace
 
@@ -60,7 +58,16 @@ Before officially starting, make sure the hardware is correctly connected and th
 - **Hardware wiring**: Bridge the `USB2CAN` / serial port to the arm's CAN bus adapter board. After powering on, plug the `USB2CAN` into the host and confirm the system recognizes the CAN/serial device.
 - **Operating system**: It is recommended to use **Ubuntu 24.04** with **ROS2 Jazzy**, or **Ubuntu 22.04** with **ROS2 Humble**.
 
-RS:
+<Tabs groupId="rebot-course-arm-version">
+<TabItem value="dm" label="B601-DM">
+
+```bash
+sudo chmod 666 /dev/ttyACM*
+```
+
+</TabItem>
+
+<TabItem value="rs" label="B601-RS">
 
 ```bash
 sudo ip link set can0 down 2>/dev/null || true
@@ -68,11 +75,8 @@ sudo ip link set can0 type can bitrate 1000000
 sudo ip link set can0 up
 ```
 
-DM:
-
-```bash
-sudo chmod 666 /dev/ttyACM*
-```
+</TabItem>
+</Tabs>
 
 ### Core Workspace
 

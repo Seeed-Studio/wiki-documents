@@ -23,19 +23,16 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_3
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 7 阶段 · 第 34 章 · 理论与实践</span>
-    <h2>34. MoveIt2 运动规划</h2>
-    <p>
-      MoveIt 2 是 ROS2 生态中最主流的机械臂运动规划框架，负责逆运动学求解、碰撞检测、轨迹规划和轨迹执行。对于 reBot Arm B601-DM，MoveIt 2 将上层规划与底层驱动隔离开：规划在 move_group 节点中完成，执行通过 follow_joint_trajectory action 下发给reBotArmController。本章从系统架构到真机执行，逐层拆解 MoveIt 2 的理论与实践。教学目的：让机械臂在复杂环境中自动规划安全运动。
-    </p>
+    <span className="eyebrow">第 7 阶段 · 第 34 章</span>
+    <h1>MoveIt 2 运动规划</h1>
+    <p>从 Planning Group、碰撞模型和场景出发，用 MoveIt 2 规划并执行机械臂轨迹。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">运行演示</a>
     </div>
   </div>
 </section>
@@ -61,7 +58,7 @@ MoveIt 2 的核心是 `move_group` 节点，它充当运动规划的总调度器
 
 ### 仿真环境下的启动链路：
 
-```Bash
+```bash
 ros2 launch rebotarm_moveit_config demo.launch.py
 ```
 
@@ -73,7 +70,7 @@ ros2 launch rebotarm_moveit_config demo.launch.py
 
 ### 真机环境下的启动链路：
 
-```Bash
+```bash
 #RS：
 # 终端 1：启动硬件驱动
 ros2 launch rebotarm_bringup bringup.launch.py model:=rs channel:=can0
@@ -112,7 +109,7 @@ SRDF 还定义了命名状态（`group_state`），方便快速复位：
 
 末端执行器声明：
 
-```XML
+```xml
 <end_effector name="gripper" parent_link="gripper_link"
               group="gripper" parent_group="arm"/>
 ```
@@ -127,7 +124,7 @@ SRDF 还定义了命名状态（`group_state`），方便快速复位：
 
 虚拟关节将机械臂固定到世界坐标系：
 
-```XML
+```xml
 <virtual_joint name="FixedBase" type="fixed"
                parent_frame="world" child_link="base_link"/>
 ```
@@ -140,7 +137,7 @@ URDF 层定义每个关节的角度范围（min/max position），是硬件级�
 
 MoveIt 层在 `joint_limits.yaml` 中定义速度和加速度限制，用于轨迹时间参数化：
 
-```YAML
+```yaml
 joint_limits:
   joint1:
     has_velocity_limits: true
@@ -157,7 +154,7 @@ joint_limits:
 
 全局缩放因子：
 
-```YAML
+```yaml
 default_velocity_scaling_factor: 0.2
 default_acceleration_scaling_factor: 0.2
 ```
@@ -215,7 +212,7 @@ Planning Scene 的核心操作通过三个 service 完成：
 
 1. 对每个角点，用 IK 求解对应的关节角：
 
-```Python
+```python
 target = self.compute_ik_joint_target(
     pose_stamped, seed_values, ik_link_name,
     timeout_sec, avoid_collisions=True, label=label
@@ -224,7 +221,7 @@ target = self.compute_ik_joint_target(
 
 1. 用 OMPL 规划从当前关节角到目标关节角的轨迹：
 
-```Python
+```python
 request = GetMotionPlan.Request()
 request.motion_plan_request.group_name = self.group_name
 request.motion_plan_request.pipeline_id = "ompl"
@@ -251,7 +248,7 @@ request.motion_plan_request.allowed_planning_time = 5.0
 
 当 Planning Scene 中存在障碍物时，OMPL 会在规划过程中自动避开它们。reBot Arm 的OMPL 配置如下：
 
-```YAML
+```yaml
 planning_plugin配置s:
   - ompl_interface/OMPLPlanner
 
@@ -301,7 +298,7 @@ MoveIt 2 规划出的轨迹需要通过 controller 下发给硬件执行。仿�
 
 **仿真环境**（`moveit_controllers.yaml`）：
 
-```YAML
+```yaml
 moveit_simple_controller_manager:
   controller_names:
     - rebotarm_controller
@@ -324,7 +321,7 @@ moveit_simple_controller_manager:
 
 **真机环境**（`moveit_hardware_controllers.yaml`）：
 
-```YAML
+```yaml
 moveit_simple_controller_manager:
   controller_names:
     - rebotarm
@@ -340,7 +337,7 @@ moveit_simple_controller_manager:
 
 轨迹执行容差：
 
-```YAML
+```yaml
 trajectory_execution:
   allowed_execution_duration_scaling: 1.2   # 允许执行时间放大 20%
   allowed_goal_duration_margin: 0.5          # 到位后额外等待 0.5s
@@ -361,13 +358,15 @@ trajectory_execution:
 
 如果执行失败（超时、到位偏差过大），`move_group` 会返回错误码，demo 脚本据此决定是否中止。
 
+<a id="course-topic"></a>
+
 ## 34.9 运行 Demo
 
 ### **画矩形 demo**
 
 先启动 MoveIt 仿真环境，再另开终端运行：
 
-```Bash
+```bash
 
 #RS 真机
 #终端 1：
@@ -382,7 +381,7 @@ ros2 launch rebotarm_moveit_demos draw_square.launch.py model:=rs
 #真机前确认机械臂周围空旷、急停可用。demo.launch.py 是仿真，别和真机 bringup 同时开。
 ```
 
-```Bash
+```bash
 #DM 真机
 #终端 1：
 cd /home/robot/reBotArmController_ROS2
@@ -400,25 +399,27 @@ ros2 launch rebotarm_moveit_demos draw_square.launch.py model:=dm
 
 链路是否正常。默认参数在 `src/rebotarm_moveit_demos/config/draw_square.yaml`。
 
-<figure view-type="Preview"><source name="409527786.mp4" mime="video/mp4" origin-height="360.000000" origin-width="640.000000" size="6127139" token="PMFUbKMb0o3gWlxmOp6cQxfDnbg"/></figure>
+{/* 视频公开地址待补充。原始附件记录：<figure view-type="Preview"><source name="409527786.mp4" mime="video/mp4" origin-height="360.000000" origin-width="640.000000" size="6127139" token="PMFUbKMb0o3gWlxmOp6cQxfDnbg"/></figure> */}
 
 ### **抓取放置 demo**
 
 `pick_place` 会在规划场景中添加一个待抓取物体，控制夹爪打开 → 移动到抓取位 →闭合夹爪 → 附加物体 → 移动到放置位 → 释放物体。默认参数在`src/rebotarm_moveit_demos/config/pick_place.yaml`。
 
-<callout emoji="🦄">
+:::warning
+
 真机运行前，请先确认夹爪开闭方向和限位。仿真夹爪关节位置和真实硬件夹爪电机位置
 是两套不同参数：
-</callout>
+
+:::
 
 | 参数 | 仿真值 | 硬件值 |
 |-|-|-|
 | 夹爪全开 | `0.045`（单侧 rad） | `-5.0`（电机位置） |
 | 夹爪全闭 | `0.0`（单侧 rad） | `0.0`（电机位置） |
 
-<figure view-type="Preview"><source name="18446744072629597584.mp4" mime="video/mp4" origin-height="360.000000" origin-width="640.000000" size="4209331" token="QvAWbxrpGoynKuxwDhTcizpNnlh"/></figure>
+{/* 视频公开地址待补充。原始附件记录：<figure view-type="Preview"><source name="18446744072629597584.mp4" mime="video/mp4" origin-height="360.000000" origin-width="640.000000" size="4209331" token="QvAWbxrpGoynKuxwDhTcizpNnlh"/></figure> */}
 
-```Bash
+```bash
 #RS 真机
 #终端 1：
 cd /home/robot/reBotArmController_ROS2
@@ -431,7 +432,7 @@ ros2 launch rebotarm_moveit_config demo.launch.py model:=rs
 ros2 launch rebotarm_moveit_demos pick_place.launch.py
 ```
 
-```Bash
+```bash
 #DM 真机
 #终端 1：
 cd /home/robot/reBotArmController_ROS2

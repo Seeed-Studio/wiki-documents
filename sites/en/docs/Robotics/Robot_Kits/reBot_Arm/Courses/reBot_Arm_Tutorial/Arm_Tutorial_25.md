@@ -27,22 +27,21 @@ url: https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_25/
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-<div className="rebot-page">
+<div className="rebot-page rebot-course">
 
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Stage 5 · Chapter 25 · Theory</span>
-    <h2>25. Trajectory Planning and Robot Arm Control</h2>
-    <p>
-      Chapter 25 of the Seeed Physical AI Beginner's Course — path versus trajectory, joint-space and Cartesian-space interpolation, linear, cubic and quintic polynomials, and the torque command built from feedforward (model and gravity) plus feedback error correction.
-    </p>
+    <span className="eyebrow">Stage 5 · Chapter 25</span>
+    <h1>Trajectory Planning and Robot Arm Control</h1>
+    <p>Compare paths and trajectories, practice linear and polynomial interpolation, and see how feedback and compensation smooth arm motion.</p>
     <div className="hero-actions">
-      <a href="#path-trajectory">Path vs trajectory</a>
+      <a href="#overview">Chapter overview</a>
       <a href="#interpolation">Interpolation</a>
-      <a href="#control">Feedforward & feedback</a>
     </div>
   </div>
 </section>
+
+<a id="overview"></a>
 
 ## 25.1 Learning Objectives
 
@@ -183,7 +182,7 @@ resulting joint trajectory respects the joint limits and stays away from singula
 the path in Cartesian space and the timing in joint space.
 :::
 
-## 25.4 Linear Interpolation
+### 25.4 Linear Interpolation
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1/chapter-25/ch25-04.png" alt="Why linear interpolation jolts" />
@@ -213,11 +212,19 @@ $$
 \dot{\theta}(t) = \frac{\theta_{end} - \theta_{start}}{T} \ne 0, \qquad \ddot{\theta}(t) = 0
 $$
 
+<div className="course-comparison">
+
+<div>
+
 **Pros:**
 
 - Simple and easy to compute
 - Done in one line of code
 - High real-time performance
+
+</div>
+
+<div>
 
 **Cons:**
 
@@ -225,11 +232,15 @@ $$
 - The arm "jolts" at start/stop
 - Not suitable for high-precision tasks
 
+</div>
+
+</div>
+
 The start/stop "jolt" is the core problem — so finer trajectories use cubic/quintic polynomials.
 
 <a id="interpolation"></a>
 
-## 25.5 Polynomial Interpolation
+### 25.5 Polynomial Interpolation
 
 **Why polynomials are needed**
 

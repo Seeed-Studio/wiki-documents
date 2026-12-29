@@ -21,21 +21,20 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_3
 ---
 
 import '/src/css/rebot-wiki-style.css';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 7 阶段 · 第 33 章 · 实践</span>
-    <h2>33. reBot Arm ROS2 集成</h2>
-    <p>
-      在正式开始之前，需要确保硬件正确连接，并准备好软件环境。这是所有后续步骤的基础。
-    </p>
+    <span className="eyebrow">第 7 阶段 · 第 33 章</span>
+    <h1>reBot Arm ROS 2 集成</h1>
+    <p>搭建 reBot Arm 的 ROS 2 工作空间，验证驱动与可视化，再尝试各类控制接口。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">启动与可视化</a>
     </div>
   </div>
 </section>
@@ -51,22 +50,24 @@ import 'katex/dist/katex.min.css';
 - **硬件接线**：将 `USB2CAN` **/** 串口桥接到机械臂的 CAN 总线转接板上。接通电源后，将 `USB2CAN` 插入主机，确认系统识别到CAN/串口设备。
 - **操作系统**：推荐使用 **Ubuntu 24.04** 搭配 **ROS2 Jazzy** 或者 **Ubuntu 22.04** 搭配 **ROS2 Humble**。
 
-<grid>
-<column width-ratio="0.500000">
-RS：
-```Bash
+<Tabs groupId="rebot-course-arm-version">
+<TabItem value="dm" label="B601-DM">
+
+```bash
+sudo chmod 666 /dev/ttyACM*
+```
+
+</TabItem>
+<TabItem value="rs" label="B601-RS">
+
+```bash
 sudo ip link set can0 down 2>/dev/null || true
 sudo ip link set can0 type can bitrate 1000000
 sudo ip link set can0 up
 ```
-</column>
-<column width-ratio="0.500000">
-DM：
-```Bash
-sudo chmod 666 /dev/ttyACM*
-```
-</column>
-</grid>
+
+</TabItem>
+</Tabs>
 
 ### 核心工作空间
 
@@ -74,16 +75,15 @@ sudo chmod 666 /dev/ttyACM*
 
 - **获取代码**：从官方仓库克隆工作空间：
 
-```Bash
+```bash
 #RS：
 git clone https://github.com/Yang-Ci/ReBot_Arm_DigitalTwin_RS.git ~/ReBot_Arm_DigitalTwin_RS
 
 #DM：
 git clone https://github.com/Yang-Ci/ReBot_Arm_DigitalTwin_DM.git ~/ReBot_Arm_DigitalTwin_DM
-
-工作空间结构：RS 和 DM 两个版本的工作空间目录名不同
-（RS 为 rebotarm_ros2_RS，DM 为 rebotarm_ros2_DM）
 ```
+
+RS 与 DM 的工作空间目录分别为 `rebotarm_ros2_RS` 和 `rebotarm_ros2_DM`。
 
 **工作空间结构**：它包含了七个主要的 ROS2 包：
 
@@ -95,7 +95,9 @@ git clone https://github.com/Yang-Ci/ReBot_Arm_DigitalTwin_DM.git ~/ReBot_Arm_Di
 - `rebotarm_mujoco`：DM 版本的 MuJoCo 仿真同步节点（包名为 `rebotarm_mujoco`，RS 版本为 `rebotarm_mujoco_rs`）。
 - `rebotarm_agent`：DM 版本的上层 Agent 节点。
 
-## 32.1 Python SDK 与 ROS2 驱动的桥梁
+<a id="321-python-sdk-与-ros2-驱动的桥梁"></a>
+
+## 33.2 Python SDK 与 ROS 2 驱动的桥梁
 
 `reBotArm_control_py` 是底层的 Python 控制库，而 `rebotarm_ros2` 工作空间的作用就是将它“封装”成 ROS2 的标准接口。
 
@@ -103,7 +105,7 @@ git clone https://github.com/Yang-Ci/ReBot_Arm_DigitalTwin_DM.git ~/ReBot_Arm_Di
 
 在工作空间的 third_party 目录下，获取这个底层库（RS 在 rebotarm_ros2/third_party，DM 自动匹配setup.sh 会依次检查 reBotArmController_ROS2-main/third_party、reBotArmController_ROS2-main/sdk、\－/reBotArm_control_py 三个候选路）：
 
-```Bash
+```bash
 git clone https://github.com/Seeed-Projects/reBotArm_control_py.git third_party/reBotArm_control_py。
 
 #reBotArm_control_py 默认yaml文件配置为dm 需将/reBotArm_control_py/config中的改成适配选项
@@ -117,7 +119,7 @@ hardware_yaml: "rebotarm_dm.yaml"
 
 - **安装 motorbridge**：这是连接电机和上层软件的关键中间件，通过 pip 安装：
 
-```Bash
+```bash
 python3 -m pip install motorbridge。
 
 #验证
@@ -126,13 +128,17 @@ motorbridge -v
 motorbridge 0.5.0
 ```
 
-## 32.2 启动与可视化
+<a id="course-topic"></a>
+
+<a id="322-启动与可视化"></a>
+
+## 33.3 启动与可视化
 
 - 验证可执行入口：
 
 RS：
 
-```Bash
+```bash
 cd ~/ReBot_Arm_DigitalTwin_RS/rebotarm_ros2
 source install/setup.bash
 ros2 pkg executables rebotarmcontroller
@@ -140,7 +146,7 @@ ros2 pkg executables rebotarmcontroller
 
 DM：
 
-```Bash
+```bash
 cd ~/ReBot_Arm_DigitalTwin_DM/rebotarm_ros2
 source install/setup.bash
 ros2 pkg executables rebotarmcontroller
@@ -148,7 +154,7 @@ ros2 pkg executables rebotarmcontroller
 
 - 期望至少看到：
 
-```Bash
+```bash
 rebotarmcontroller GravityCompensation
 rebotarmcontroller GripperControl
 rebotarmcontroller MoveTo
@@ -164,7 +170,7 @@ rebotarmcontroller FakeReBotArmDriver # DM 专属：MuJoCo 仿真假驱动（文
 
 - 编译工作空间后，可以通过一条命令启动完整的系统，将机械臂的控制、状态发布和可视化全部串联起来。
 
-```Bash
+```bash
 # 编译工作空间
 source /opt/ros/${ROS_DISTRO}/setup.bash
 colcon build --symlink-install
@@ -181,7 +187,7 @@ cd ~/ReBot_Arm_DigitalTwin_DM
 
 - **状态发布**：启动后，`reBotArmController` 节点会持续发布机械臂状态，例如关节状态（`/rebotarm/joint_states`）和整体状态（`/rebotarm/arm_status`）。
 
-```Bash
+```bash
 #显示活跃的话题名
 ros2 topic list
 #列出话题及其消息类型，通过添加 -t 参数，可以同时查看每个话题的消息类型：
@@ -246,7 +252,7 @@ ros2 topic list -t
 
 `ArmStatus` 消息使用 `TRANSIENT_LOCAL` durability（latched QoS），这意味着晚加入的订阅者也能立即收到最近一次状态快照，适合 UI 和健康监控组件做状态同步：
 
-```Bash
+```bash
 # 查看关节状态
 ros2 topic echo /rebotarm/joint_states --once
 
@@ -270,17 +276,21 @@ uint8[] per_joint_status_code  # 每个关节电机的状态码
 string[] error_codes     # 错误码列表
 ```
 
-## 32.3Topic、Service 和 Action 控制
+<a id="323topicservice-和-action-控制"></a>
+
+## 33.4 Topic、Service 和 Action 控制
 
 rebotarm_ros2 提供了多种符合 ROS2 标准的控制接口，方便根据不同应用场景进行选择。所有接口默认挂在 `/rebotarm` 命名空间下，可通过 launch 参数 `arm_namespace` 覆盖。
 
-<callout emoji="🎉">
+:::note
+
 控制前统一单位：角度是弧度 rad；时间单位秒。
-</callout>
+
+:::
 
 ### Topic、Service 和 Action 控制时的流程示例：
 
-```Bash
+```bash
 #1 电机上电使能
 ros2 service call /rebotarm/enable std_srvs/srv/Trigger
 #2 回安全原点（验证零点是否正常）
@@ -302,14 +312,14 @@ ros2 service call /rebotarm/disable std_srvs/srv/Trigger
 
 `JointMotorCmd` 采用 sparse-flag 设计：只有 `use_pos`、`use_vel`、`use_kp`、`use_kd`、`use_tau`、`use_vlim` 为 `true` 的字段才覆盖默认值。`mode` 可选 `0`（MIT）、`1`（POS_VEL）、`2`（VEL）。
 
-```Bash
+```bash
 # 单关节 MIT 模式指令
 ros2 topic pub --once /rebotarm/joints/joint1/cmd/mit \
   rebotarm_msgs/msg/JointMitCmd \
   "{pos: 0.2, vel: 0.0, kp: 80.0, kd: 4.0, tau: 0.0}"
 ```
 
-<figure view-type="Preview"><source name="file_v3_0014l_8f7e605c-e0f9-4176-be18-997f8682e72g.mp4" mime="video/mp4" origin-height="720.000000" origin-width="1280.000000" size="1215680" token="MizAbqP9Jo8cWVxhQKHcAXUWnif"/></figure>
+{/* 视频公开地址待补充。原始附件记录：<figure view-type="Preview"><source name="file_v3_0014l_8f7e605c-e0f9-4176-be18-997f8682e72g.mp4" mime="video/mp4" origin-height="720.000000" origin-width="1280.000000" size="1215680" token="MizAbqP9Jo8cWVxhQKHcAXUWnif"/></figure> */}
 
 轨迹运行期间，低层 cmd 默认被拒绝（`cmd_arbitration:=reject`）。如需抢占式覆盖，可在 launch 时传 `cmd_arbitration:=preempt`。
 
@@ -331,7 +341,7 @@ Service 适用于使能/失能、安全回零、模式切换等触发式操作�
 
 常用命令示例：
 
-```Bash
+```bash
 # 使能
 ros2 service call /rebotarm/enable std_srvs/srv/Trigger
 
@@ -367,17 +377,17 @@ Action 适用于需要反馈和取消的长时间运动，如轨迹执行。定�
 
 `move_to_pose` 示例：向 reBot Arm 机械臂 的 Action 服务发送一个运动目标：让机械臂运动到指定位姿，运动总耗时控制在 3 秒，并且打印运动过程的实时反馈。
 
-```Bash
+```bash
 ros2 action send_goal /rebotarm/move_to_pose rebotarm_msgs/action/MoveToPose \
   "{target_pose: {position: {x: 0.30, y: 0.0, z: 0.30}, orientation: {w: 1.0}}, duration: 3.0}" \
   --feedback
 ```
 
-<figure view-type="Preview"><source name="18446744073566823104.mp4" mime="video/mp4" origin-height="360.000000" origin-width="640.000000" size="2957005" token="FtVBb6Mh8oVL3axtAumc6xVqnYc"/></figure>
+{/* 视频公开地址待补充。原始附件记录：<figure view-type="Preview"><source name="18446744073566823104.mp4" mime="video/mp4" origin-height="360.000000" origin-width="640.000000" size="2957005" token="FtVBb6Mh8oVL3axtAumc6xVqnYc"/></figure> */}
 
 查看 Action 的消息定义
 
-```Bash
+```bash
 ros2 interface show rebotarm_msgs/action/MoveToPose
 #可以看到完整的 Goal / Feedback / Result 字段。
 ```
@@ -386,7 +396,7 @@ ros2 interface show rebotarm_msgs/action/MoveToPose
 
 所有示例都假设已经启动 `reBotArmController`：
 
-```Bash
+```bash
 cd ~/seeed/rebotarm_ros2
 source /opt/ros/jazzy/setup.bash
 source install/setup.bash
@@ -403,11 +413,11 @@ ros2 launch rebotarm_bringup bringup.launch.py channel:=/dev/ttyACM0
 
 `ArmEndPos.move_to_traj()` 能力链路。单次动作 demo，不会自动 `safe_home` 或 `disable`。
 
-```Bash
+```bash
 ros2 run rebotarmcontroller MoveToPose -- --x 0.30 --y 0.0 --z 0.30 --qw 1.0 --duration 2.0
 ```
 
-<figure view-type="Preview"><source name="1126939039.mp4" mime="video/mp4" origin-height="360.000000" origin-width="640.000000" size="2563535" token="AoFKbWbOiozLpFxRvOacav7Gn7g"/></figure>
+{/* 视频公开地址待补充。原始附件记录：<figure view-type="Preview"><source name="1126939039.mp4" mime="video/mp4" origin-height="360.000000" origin-width="640.000000" size="2563535" token="AoFKbWbOiozLpFxRvOacav7Gn7g"/></figure> */}
 
 ### 重力补偿示例
 
@@ -417,11 +427,11 @@ ros2 run rebotarmcontroller MoveToPose -- --x 0.30 --y 0.0 --z 0.30 --qw 1.0 --d
 
 使用 SDK 的 `RobotArm.get_positions/get_velocities/mit` 完成。
 
-```Bash
+```bash
 ros2 run rebotarmcontroller GravityCompensation
 ```
 
-<figure view-type="Preview"><source name="video_20260817_142623.mp4" mime="video/mp4" origin-height="360.000000" origin-width="640.000000" size="7539106" token="R7BAbbGHLo6OlvxXp9fcGtiYnGb"/></figure>
+{/* 视频公开地址待补充。原始附件记录：<figure view-type="Preview"><source name="video_20260817_142623.mp4" mime="video/mp4" origin-height="360.000000" origin-width="640.000000" size="7539106" token="R7BAbbGHLo6OlvxXp9fcGtiYnGb"/></figure> */}
 
 脚本启动时会先调用 `/rebotarm/enable`，再启动重力补偿。按 `Ctrl+C` 退出时，脚本会依次
 
@@ -429,23 +439,27 @@ ros2 run rebotarmcontroller GravityCompensation
 
 让机械臂先停止重力补偿，再回到安全零位并失能。
 
-## 32.5 安全停车和故障排查
+<a id="325-安全停车和故障排查"></a>
 
-<callout emoji="🥖">
+## 33.5 安全停车和故障排查
+
+:::warning
+
 安全是机器人操作的第一要务。rebotarm_ros2 在多个层面提供了安全机制。
-</callout>
+
+:::
 
 ### **safe_home 服务**：通过 `/rebotarm/safe_home` 服务可以让机械臂以安全速度回到预设零位。
 
 该服务内部会先停止重力补偿，再切入 `pos_vel` 模式，然后执行回零：
 
-```Bash
+```bash
 ros2 service call /rebotarm/safe_home std_srvs/srv/Trigger
 ```
 
 ### **disable 服务**：停止控制循环并失能机械臂，是紧急停车的首选：
 
-```Bash
+```bash
 ros2 service call /rebotarm/disable std_srvs/srv/Trigger
 ```
 
@@ -464,7 +478,7 @@ ros2 service call /rebotarm/disable std_srvs/srv/Trigger
 | `LOWLEVEL_STREAMING` | 低层单电机指令流式下发中 |
 | `GRAVITY_COMP` | 重力补偿闭环运行中 |
 
-```Bash
+```bash
 # 持续监控状态机
 ros2 topic echo /rebotarm/arm_status --field state_machine
 ```
@@ -477,7 +491,7 @@ ros2 topic echo /rebotarm/arm_status --field state_machine
 
 `motor.get_state().status_code`，非零值表示电机异常。`error_codes`：控制器级别的错误码字符串
 
-```Bash
+```bash
 # 查看完整状态（含故障码）
 ros2 topic echo /rebotarm/arm_status --once
 ```

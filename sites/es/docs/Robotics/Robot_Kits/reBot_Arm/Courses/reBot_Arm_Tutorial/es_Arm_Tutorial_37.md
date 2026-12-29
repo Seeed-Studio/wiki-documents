@@ -28,22 +28,16 @@ url: https://wiki.seeedstudio.com/es/robotics/rebot_physical_ai_course_chapter_3
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-#
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">Etapa 8 · Capítulo 37 · Teoría y práctica</span>
-    <h2>37. Cinemática y control de trayectoria en MuJoCo</h2>
-    <p>
-      Capítulo 37 del Curso de Introducción a la IA Física de Seeed: cinemática y control de trayectoria en MuJoCo: espacio articular frente a espacio cartesiano, lectura de la pose del efector final, cinemática directa e inversa con el algoritmo DLS, posición y orientación objetivo, interpolación articular, trayectorias lineales y de mínimo tirón, frecuencia de control, límites articulares y cuatro demostraciones ejecutables.
-    </p>
+    <span className="eyebrow">Etapa 8 · Capítulo 37</span>
+    <h1>Cinemática y control de trayectoria en MuJoCo</h1>
+    <p>Lea la pose del efector final en MuJoCo y practique cinemática directa e inversa, interpolación de trayectorias y límites articulares.</p>
     <div className="hero-actions">
-      <a href="#overview">Resumen del capítulo</a>
-      <a href="#kinematics">Cinemática directa e inversa</a>
-      <a href="#trajectory">Trayectorias</a>
-      <a href="#demos">Las cuatro demostraciones</a>
+      <a href="#overview">Descripción del capítulo</a>
+      <a href="#demos">Las cuatro demos</a>
     </div>
   </div>
 </section>
@@ -359,7 +353,9 @@ Si la `duration` especificada es menor que el tiempo mínimo, el brazo se mueve 
 
 <a id="demos"></a>
 
-## 37.11 Demo 1: Cinemática Directa
+## Demos prácticas
+
+### 37.11 Demo 1: Cinemática Directa
 
 Objetivo: introducir un conjunto de ángulos articulares, calcular y mostrar la pose del efector final (TCP). Este Demo no necesita iniciar ROS2—
 
@@ -409,7 +405,7 @@ TCP rotation matrix:
 
 El Demo 1 es cálculo puro: cargar el modelo MJCF -> establecer ángulos articulares -> calcular la cinemática directa con `mj_forward` -> imprimir la pose del TCP. Todo el proceso ocurre en memoria: sin visor, sin tópicos ROS2, sin driver falso, por lo que el brazo no se mueve. Llamadas puras de MuJoCo en Python. Verifica si el mapeo de ángulo articular a pose final es correcto—si mides manualmente la posición final del brazo en la pose cero, debería coincidir con el resultado de la CD.
 
-## 37.12 Demo 2: Cinemática Inversa
+### 37.12 Demo 2: Cinemática Inversa
 
 **Objetivo**: dada una posición objetivo, resolver los ángulos articulares y mover el brazo allí. Usa la interfaz de Servicio de ROS2 `/rebotarm/move_to_pose_ik`:
 
@@ -440,7 +436,7 @@ Nota: move_to_pose_ik solo devuelve la solución articular; no ejecuta el movimi
 
 error indica la distancia (en mm) entre la posición final resuelta por IK y el objetivo. El script de lanzamiento establece ik_tolerance en 0,020 (20 mm); un error dentro de 20 mm se considera éxito.
 
-## 37.13 Demo 3: Control de Trayectoria
+### 37.13 Demo 3: Control de Trayectoria
 
 **Objetivo**: mover el efector final al punto objetivo del objeto y observar el efecto de transición suave.
 
@@ -472,7 +468,7 @@ eased = 10 * ratio**3 - 15 * ratio**4 + 6 * ratio**5
 
 Ejecuta cada una y observa el movimiento del efector final: la interpolación lineal tiene sacudidas evidentes en los cambios de puntos de paso, smoothstep inicia y se detiene suavemente, y Jerk Mínimo es sedosamente suave en todo el recorrido.
 
-## 37.14 Demo 4: Una Acción de Agarre Sencilla
+### 37.14 Demo 4: Una Acción de Agarre Sencilla
 
 **Objetivo**: colocar un bloque en la escena y completar el flujo de pick-and-place.
 

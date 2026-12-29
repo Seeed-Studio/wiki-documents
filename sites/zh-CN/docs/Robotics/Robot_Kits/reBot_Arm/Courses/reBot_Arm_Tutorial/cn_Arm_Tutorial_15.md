@@ -23,26 +23,23 @@ url: https://wiki.seeedstudio.com/cn/robotics/rebot_physical_ai_course_chapter_1
 import '/src/css/rebot-wiki-style.css';
 import 'katex/dist/katex.min.css';
 
-# 
+<div className="rebot-page rebot-course">
 
-<div className="rebot-page">
-
-<section className="doc-hero">
+<section className="doc-hero doc-hero--single">
   <div>
-    <span className="eyebrow">第 3 阶段 · 第 15 章 · 理论</span>
-    <h2>15. ACT 模型与 Action Chunking</h2>
-    <p>
-      第 9 章讲过行为克隆：把遥操作示范录成数据集，让模型学着"看到什么就做什么"。那里留了一个问题——什么模型配得上这份数据？ 一个能上真机的策略模型，至少要跨三道坎：
-    </p>
+    <span className="eyebrow">第 3 阶段 · 第 15 章</span>
+    <h1>ACT 模型与 Action Chunking</h1>
+    <p>跟踪 ACT 从观测到动作块的推理过程，理解模型的输入、输出及适用边界。</p>
     <div className="hero-actions">
-      <a href="#overview">本章概览</a>
+      <a href="#overview">本章内容</a>
+      <a href="#course-topic">ACT 模型结构</a>
     </div>
   </div>
 </section>
 
 <a id="overview"></a>
 
-## ACT 模型与 Action Chunking
+<a id="act-模型与-action-chunking"></a>
 
 ## 从行为克隆到 ACT：只差一个"好模型"
 
@@ -60,13 +57,12 @@ ACT 的名字本身就是它的全部设计思想：**Action Chunking（动作�
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-15cn/ch15-01cn.jpg" alt="" />
 </div>
 
----
 
 ## ACT 的输入与输出：先看清两头
 
 理解任何模型，最稳妥的办法是先看它的"接口"——吃什么、吐什么。
 
-## 输入：当前这一时刻的观测
+### 输入：当前这一时刻的观测
 
 ACT 在推理时每接收一帧观测，包含两类信息：
 
@@ -75,11 +71,13 @@ ACT 在推理时每接收一帧观测，包含两类信息：
 | 图像（Observation） | 前置相机 + 腕部相机两路 RGB 画面 | 2 × 图像 |
 | 关节状态（State） | 6 个关节角度 + 夹爪开合 | 7 维向量 |
 
-<callout emoji="❗">
-注意 ACT 是**只看当前帧**的：它不记忆过去的画面，每次都根据"现在看到什么 + 现在关节在哪"做决策。
-</callout>
+:::note
 
-## 输出：未来一小段的动作块
+注意 ACT 是**只看当前帧**的：它不记忆过去的画面，每次都根据"现在看到什么 + 现在关节在哪"做决策。
+
+:::
+
+### 输出：未来一小段的动作块
 
 ACT 的输出**不是**下一步动作，而是一整块动作序列（Action Chunk）：
 
@@ -95,19 +93,20 @@ ACT 的输出**不是**下一步动作，而是一整块动作序列（Action Ch
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-15cn/ch15-02cn.jpg" alt="" />
 </div>
 
----
+
+<a id="course-topic"></a>
 
 ## ACT 的内部结构：三个车间一条流水线
 
-## 第一车间：视觉骨干网络（ResNet）——把像素变成特征
+### 第一车间：视觉骨干网络（ResNet）——把像素变成特征
 
 - 俯视相机和腕部相机两路相机图像先各自进入一个 ResNet18（在 ImageNet 上预训练过的卷积神经网络），被压缩成一组**视觉特征**。你可以把 ResNet 理解为模型的"视觉皮层"：原始像素对它没有意义，它提取的是"桌面左侧有个红色物体""夹爪正下方有个开口"这类结构化信息。
 
-## 第二车间：Transformer 编码器（Encoder）——理解"现在"
+### 第二车间：Transformer 编码器（Encoder）——理解"现在"
 
 - 视觉特征 + 关节状态向量汇合后，进入 Transformer 编码器。编码器的任务是把多路信息融合成对当前局势的统一理解："目标在哪、我在哪、任务进行到哪一步了"。
 
-## 第三车间：Transformer 解码器（Decoder）——规划"未来"
+### 第三车间：Transformer 解码器（Decoder）——规划"未来"
 
 - 解码器拿着编码器的理解，**一次性生成未来 k 步的动作序列**。它不是一步一步往外蹦动作，而是像写乐谱一样，把整段"未来乐章"一口气写出来——这正是动作块内部高度连贯的根本原因。
 
@@ -115,7 +114,6 @@ ACT 的输出**不是**下一步动作，而是一整块动作序列（Action Ch
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-15cn/ch15-03cn.jpg" alt="" />
 </div>
 
----
 
 ## Transformer 是什么：注意力机制的直觉
 
@@ -131,7 +129,7 @@ ACT 的输出**不是**下一步动作，而是一整块动作序列（Action Ch
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-15cn/ch15-04cn.jpg" alt="" />
 </div>
 
-## Transformer 在 ACT 里是怎么用的
+### Transformer 在 ACT 里是怎么用的
 
 - **在编码器里：融合多路观测。** 两路图像被 ResNet 切出的视觉特征块、加上关节状态向量，统统变成 token 送进编码器。自注意力让它们互相对齐——"夹爪现在的位置"和"画面里那个红色方块"被关联成对当前局势的统一理解：目标在哪、我在哪、任务进行到哪一步了；
 - **在解码器里：一口气规划整段动作。** 解码器用 k 个查询向量对应未来 k 个动作步，这些查询一方面从编码器的理解里取信息，另一方面通过自注意力相互协调——第 37 步的动作在生成时"知道"第 36 步打算做什么。整块动作因此是连贯的一个整体，而不是 100 个孤立的决定；
@@ -143,7 +141,6 @@ ACT 的输出**不是**下一步动作，而是一整块动作序列（Action Ch
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-15cn/ch15-05cn.jpg" alt="" />
 </div>
 
----
 
 ## CVAE是什么
 
@@ -151,7 +148,7 @@ ACT 的输出**不是**下一步动作，而是一整块动作序列（Action Ch
 
 ---
 
-## 它要挡住什么坑：平均值会抓空
+### 它要挡住什么坑：平均值会抓空
 
 CVAE 的工作不是「把人变成唯一标准答案」，而是承认：在当前观测这个条件下，动作可以有好几种风格；训练时先认出这回是哪一种，再去复述那一串动作。
 
@@ -181,21 +178,19 @@ CVAE 的工作不是「把人变成唯一标准答案」，而是承认：在当
 
 **举个栗子：** 这就像用手机导航开车。导航（模型）一次算好了全程路线（chunk），但你不会锁死方向盘照着开——每过一段路你都会看一眼实时路况（重新观测），导航也会据此重新规划（重新预测）。你"信任旧路线继续开"的那段距离，就是 Horizon。
 
----
 
 ## 动作连续性与误差累积：ACT 的两道防线
 
 第 9 章我们留下过两个威胁真机稳定性的问题：动作抖动和误差累积。现在看 ACT 如何用结构化的手段应对它们。
 
-## 防线一：块内连贯，治抖动
+### 防线一：块内连贯，治抖动
 
-## 防线二：时间集成，治跳变
+### 防线二：时间集成，治跳变
 
 <div className="image-frame">
   <img width={800} src="https://files.seeedstudio.com/wiki/robotics/projects/rebot_arm/tutorial_1cn/chapter-15cn/ch15-07cn.jpg" alt="" />
 </div>
 
----
 
 ## ACT 适合什么样的任务？
 
@@ -209,7 +204,6 @@ CVAE 的工作不是「把人变成唯一标准答案」，而是承认：在当
 | 视觉信息足够的任务 | 俯视+ 腕部双相机能覆盖关键信息的场景 |
 | 算力有限的设备 | ACT 参数量相对小，消费级显卡可训练可推理，CPU也能推理 |
 
----
 
 ## ACT 的能力边界
 
