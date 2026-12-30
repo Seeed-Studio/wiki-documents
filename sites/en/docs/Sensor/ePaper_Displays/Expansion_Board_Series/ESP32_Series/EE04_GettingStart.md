@@ -99,7 +99,7 @@ Powered by **XIAO ESP32-S3** Plus, the display board EE04 supports both **24-pin
 3. **User buttons**: KEY0 = GPIO2, KEY1 = GPIO3, KEY2 = GPIO5. All are active low with an external 10K pull-up and a 100 nF debounce capacitor; configure them as `INPUT_PULLUP` and queue presses while the panel refreshes.
 4. **Battery ADC**: read `A0` (**GPIO1**) only while `ADC_EN` (**A5 / GPIO6**) is HIGH; GPIO6 drives a TPS22916 load switch into a 10K/10K divider (ratio 2.0). On the 12-bit ADC use `(adcValue / 4095.0) * 3.3 * 2.0`.
 5. **Jumper cap**: place the jumper on the side matching the panel connector (24-pin or 50-pin). A wrong jumper setting can give a blank display or damage the panel.
-6. **Reserved onboard SPI pins**: GPIO39 (`SPI1_CS0`) selects the onboard font chip and GPIO40 (`SPI1_CS1`) selects the onboard SPI flash U5. Do not reuse them, and do not assign GPIO40/GPIO41 to I2C — the SY6974B control pins are not shown on any XIAO GPIO in the schematic.
+6. **Reserved onboard SPI1 bus**: the onboard SPI flash U5 (ZB25VQ32DSJG) and font chip U6 (GT30L32S4W) share the SPI1 bus on GPIO13 (`SPI1_CLK`), GPIO12 (`SPI1_MISO`), GPIO11 (`SPI1_MOSI`), GPIO39 (`SPI1_CS0`, font chip) and GPIO40 (`SPI1_CS1`, flash). Do not reuse these pins. Do not assign GPIO40/GPIO41 to I2C — the SY6974B control pins (SY_SCL/SY_SDA/SY_INT) are not connected to any XIAO GPIO in the schematic (V1.2 and V1.4).
 7. **Color refresh time**: a 7.3-inch Spectra 6 panel takes about 30–40 s per refresh (measured about 36.5 s). This is normal and not a hang.
 :::
 
@@ -136,9 +136,12 @@ Compile with arduino-cli before giving me the final code.
 | D9 | GPIO8 | Not connected to the panel | No MISO on EE04 |
 | D10 | GPIO9 | Panel SPI data out (SPI0_MOSI) | |
 | D11 | GPIO38 | Panel reset (EDP_RES) | |
-| D12 | GPIO39 | Onboard font chip select (SPI1_CS0) | Reserved; do not reuse |
-| D13 | GPIO40 | Onboard SPI flash select (SPI1_CS1) | Reserved; do not reuse |
+| D12 | GPIO39 | Onboard font chip select (SPI1_CS0) | Reserved onboard SPI1; do not reuse |
+| D13 | GPIO40 | Onboard SPI flash select (SPI1_CS1) | Reserved onboard SPI1; do not reuse |
 | D16 | GPIO10 | Panel data/command (EDP_DC) | |
+| D17 | GPIO13 | Onboard SPI1 clock (SPI1_CLK) | Shared by U5 flash and U6 font chip; do not reuse |
+| D18 | GPIO12 | Onboard SPI1 MISO (SPI1_MISO) | Shared by U5 flash and U6 font chip; do not reuse |
+| D19 | GPIO11 | Onboard SPI1 MOSI (SPI1_MOSI) | Shared by U5 flash and U6 font chip; do not reuse |
 | EN | EN | Reset button (SW2) | Wired to the XIAO EN pin |
 
 </div>
@@ -226,7 +229,7 @@ Make sure the jumper cap is correctly positioned according to your ePaper displa
 The board features a JST 2.0mm battery connector with a power switch, allowing you to power the device with a 3.7V lithium battery for portable applications. The built-in charging IC enables battery charging via USB Type-C.
 
 :::note
-The onboard charger is the SY6974B (U12). The schematic does not show its control signals (SY_SCL/SY_SDA/SY_INT) connected to any XIAO GPIO, and GPIO40 is wired to the onboard SPI flash (SPI1_CS1), so do not reuse GPIO40 or GPIO41 for I2C.
+The onboard charger is the SY6974B (U12). In both the V1.2 and V1.4 schematics, its control signals (SY_SCL/SY_SDA/SY_INT, pulled up to +3.3 V via R113/R137/R61) are not connected to any XIAO GPIO, and GPIO40 is wired to the onboard SPI flash (SPI1_CS1), so do not reuse GPIO40 or GPIO41 for I2C.
 :::
 
 When the device is powered by battery, the following phenomena are inherent normal behaviors of the SenseCraft Seeedash firmware itself.
@@ -350,9 +353,10 @@ arduino-cli core update-index
 arduino-cli core install esp32:esp32
 ```
 
-**Step 2.** Install Seeed_GFX2 from GitHub. It is not in the Arduino Library Manager index; the repository has release tag `v1.0.0`:
+**Step 2.** Install Seeed_GFX2 from GitHub. It is not in the Arduino Library Manager index; the repository has release tag `v1.0.0`. `--git-url` installs are disabled by default in `arduino-cli`, so enable them first:
 
 ```bash
+arduino-cli config set library.enable_unsafe_install true
 arduino-cli lib install --git-url https://github.com/Seeed-Studio/Seeed_GFX2.git#v1.0.0
 ```
 
@@ -591,8 +595,8 @@ void loop() {
 #### Expected Output
 
 ```text title="Expected serial output"
-ADC Value: 2048 Voltage: 3.300 V
-ADC Value: 2050 Voltage: 3.303 V
+ADC Value: 2048 Voltage: 3.301 V
+ADC Value: 2050 Voltage: 3.304 V
 ```
 
 The printed values follow `(adcValue / 4095.0) * 3.3 * 2.0` and change with the battery voltage.
@@ -659,8 +663,8 @@ Identify the likely cause and give a minimal fix to test.
 - **[PDF]** [Seeed Studio XIAO ePaper Display EE04 Schematic](https://files.seeedstudio.com/wiki/Epaper/EE04/XIAO_ePaper_Display_Board_EE04_SCH_V1.2.pdf)
 - **[PDF]** [Seeed Studio XIAO ePaper Display EE04 Grabcad 3D File](https://grabcad.com/library/xiao-epaper-display-board-esp32-s3-ee04-1)
 - **[ZIP]** [Seeed Studio XIAO ePaper Display EE04 SCH&PCB](https://files.seeedstudio.com/wiki/Epaper/EE04/XIAO_ePaper_Display_Board_EE04_V1.2_SCH&PCB.zip)
-- **[PDF]** [Seeed Studio XIAO ePaper Display EE04 Schematic V1.4](https://files.seeedstudio.com/wiki/Epaper/EE04/XIAO%20ePaper%20Display%20Board%20EN04_V1.4.pdf)
-- **[ZIP]** [Seeed Studio XIAO ePaper Display EE04 SCH&PCB V1.4](https://files.seeedstudio.com/wiki/Epaper/EE04/XIAO%20ePaper%20Display%20Board%20EN04_V1.4.zip)
+- **[PDF]** [Seeed Studio XIAO ePaper Display EE04 Schematic V1.4](https://files.seeedstudio.com/wiki/Epaper/EE04/XIAO%20ePaper%20Display%20Board%20EN04_V1.4.pdf) (shared EE04/EN04 V1.4 carrier board; the schematic is titled EN04)
+- **[ZIP]** [Seeed Studio XIAO ePaper Display EE04 SCH&PCB V1.4](https://files.seeedstudio.com/wiki/Epaper/EE04/XIAO%20ePaper%20Display%20Board%20EN04_V1.4.zip) (shared EE04/EN04 V1.4 carrier board)
 - **[GitHub]** [Seeed_GFX2 Library](https://github.com/Seeed-Studio/Seeed_GFX2)
 
 
