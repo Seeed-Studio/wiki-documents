@@ -30,6 +30,7 @@ const {
   isAvailabilityConfirmed,
   isWelcomeInviteAvailabilityReady,
   isWelcomeInviteSuppressed,
+  isWelcomeInviteRemoteRestrictionActive,
   markWelcomeInviteDismissed,
   markWelcomeInviteOpened,
   markWelcomeInviteShown,
@@ -607,5 +608,53 @@ describe('welcome invite copy and presentation', () => {
     assert.equal(resumeWelcomeInviteDisplay(9000), 12000);
     assert.equal(resumeWelcomeInviteDisplay(10000), 11000);
     assert.equal(remainingWelcomeInviteHideMs(10000), 11000);
+  });
+
+  it('ends a visible or paused bubble when another tab writes open or dismiss limits', () => {
+    const storage = memoryStorage();
+    const t0 = 50_000;
+    markWelcomeInviteShown(t0, storage);
+    assert.equal(pauseWelcomeInviteDisplay(t0 + 3000), 12000);
+    assert.equal(remainingWelcomeInviteHideMs(t0 + 33000), 12000);
+    assert.equal(resumeWelcomeInviteDisplay(t0 + 33000), 12000);
+    assert.equal(canRestoreWelcomeInviteDisplay(), true);
+    assert.equal(isWelcomeInviteRemoteRestrictionActive(readWelcomeInviteRecord(storage), t0 + 33000), false);
+
+    storage.setItem(
+      WELCOME_INVITE_STORAGE_KEY,
+      JSON.stringify({v: 1, shownAt: t0, dismissedAt: 0, openedAt: t0 + 4000}),
+    );
+    const opened = readWelcomeInviteRecord(storage);
+    assert.equal(opened.openedAt, t0 + 4000);
+    assert.equal(isWelcomeInviteRemoteRestrictionActive(opened, t0 + 33000), true);
+    assert.equal(
+      isWelcomeInviteSuppressed({
+        record: {...opened, shownAt: 0},
+        now: t0 + 33000,
+        page: {shown: false, dismissed: false, opened: false},
+      }),
+      true,
+    );
+    endWelcomeInviteDisplay();
+    assert.equal(canRestoreWelcomeInviteDisplay(), false);
+    assert.equal(remainingWelcomeInviteHideMs(t0 + 33000), 0);
+
+    resetWelcomeInviteRuntime();
+    markWelcomeInviteShown(t0, storage);
+    pauseWelcomeInviteDisplay(t0 + 3000);
+    storage.setItem(
+      WELCOME_INVITE_STORAGE_KEY,
+      JSON.stringify({v: 1, shownAt: t0, dismissedAt: t0 + 5000, openedAt: 0}),
+    );
+    const dismissed = readWelcomeInviteRecord(storage);
+    assert.equal(isWelcomeInviteRemoteRestrictionActive(dismissed, t0 + 8000), true);
+    assert.equal(isWelcomeInviteRemoteRestrictionActive({v: 1, shownAt: t0, dismissedAt: 0, openedAt: 0}, t0 + 1000), false);
+
+    const invite = readFileSync(new URL('../../../src/components/WikiAI/components/WelcomeInvite.jsx', import.meta.url), 'utf8');
+    assert.match(invite, /isWelcomeInviteRemoteRestrictionActive/);
+    assert.match(invite, /canRestoreWelcomeInviteDisplay/);
+    const remoteIndex = invite.indexOf('isWelcomeInviteRemoteRestrictionActive');
+    const restoreIndex = invite.indexOf('if (canRestoreWelcomeInviteDisplay())');
+    assert.equal(remoteIndex > -1 && restoreIndex > remoteIndex, true);
   });
 });

@@ -33,9 +33,9 @@ const PRODUCT = 'https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html';
 const GITHUB = 'https://github.com/Seeed-Studio/wiki-documents';
 const FILES = 'https://files.seeedstudio.com/wiki/XIAO-ESP32S3-Datasheet.pdf';
 
-function renderCited(source, sources) {
+function renderCitedState(source, sources) {
   const runtime = createCitationRuntime(sources);
-  return renderToStaticMarkup(
+  const html = renderToStaticMarkup(
     React.createElement(
       CiteBlocksContext.Provider,
       {value: runtime},
@@ -47,6 +47,18 @@ function renderCited(source, sources) {
       }),
     ),
   );
+  return {html, runtime};
+}
+
+function renderCited(source, sources) {
+  return renderCitedState(source, sources).html;
+}
+
+function knowledgePillIds(runtime) {
+  return [...runtime.blocks.values()]
+    .flat()
+    .filter((pill) => pill && pill.kind === 'knowledge-base')
+    .map((pill) => pill.sources.map((source) => source.id));
 }
 
 describe('citation confirmation and site labels', () => {
@@ -349,5 +361,57 @@ describe('end-of-block citation pills', () => {
     const unknown = renderCited('Unknown [E9] stays.', [{id: 'E2', kind: 'knowledge-base', url: null}]);
     assert.match(unknown, /\[E9\]/);
     assert.equal(unknown.includes('citePill'), false);
+  });
+
+  it('keeps consecutive confirmed knowledge citations in one pill', () => {
+    const knowledge = [
+      {id: 'E14', kind: 'knowledge-base', url: null},
+      {id: 'E15', kind: 'knowledge-base', url: null},
+      {id: 'E16', kind: 'knowledge-base', url: null},
+    ];
+
+    function assertKnowledgeGroup(source, expectedText) {
+      const {html, runtime} = renderCitedState(source, knowledge);
+      assert.equal(proseText(html).trim(), expectedText);
+      assert.equal(html.includes('[E14]'), false);
+      assert.equal(html.includes('[E15]'), false);
+      assert.equal(html.includes('[E16]'), false);
+      assert.equal((html.match(/citePillStatic/g) || []).length, 1);
+      assert.deepEqual(knowledgePillIds(runtime), [['E14', 'E15', 'E16'].filter((id) => source.includes(`[${id}]`))]);
+      return html;
+    }
+
+    const pair = renderCitedState('[E14][E15]', knowledge);
+    assert.equal(proseText(pair.html), '');
+    assert.equal(pair.html.includes('[E14]'), false);
+    assert.equal(pair.html.includes('[E15]'), false);
+    assert.equal((pair.html.match(/citePillStatic/g) || []).length, 1);
+    assert.deepEqual(knowledgePillIds(pair.runtime), [['E14', 'E15']]);
+
+    assertKnowledgeGroup('- 知识库 [E14][E15][E16]', '知识库');
+    assertKnowledgeGroup('[E14][E15][E16]', '');
+    assertKnowledgeGroup('[E14] [E15] [E16]', '');
+    assertKnowledgeGroup('[E14]、[E15]、[E16]', '');
+
+    const referenced = renderCitedState('See [E14][kb] later.\n\n[kb]: https://wiki.seeedstudio.com/x/', knowledge);
+    assert.match(referenced.html, />E14</);
+    assert.equal(referenced.html.includes('citePill'), false);
+    assert.deepEqual(knowledgePillIds(referenced.runtime), []);
+
+    const escaped = renderCitedState('See \\[E14] for more.', knowledge);
+    assert.equal(proseText(escaped.html), 'See [E14] for more.');
+    assert.equal(escaped.html.includes('citePill'), false);
+
+    const unknown = renderCitedState('Unknown [E14][E99] stays.', knowledge);
+    assert.equal(unknown.html.includes('[E14][E99]'), true);
+    assert.equal(unknown.html.includes('citePill'), false);
+
+    const inline = renderCitedState('Inline `[E14][E15][E16]` stays.', knowledge);
+    assert.match(inline.html, /<code>\[E14\]\[E15\]\[E16\]<\/code>/);
+    assert.equal(inline.html.includes('citePill'), false);
+
+    const fence = renderCitedState('```text\n[E14][E15][E16]\n```', knowledge);
+    assert.match(fence.html, /\[E14\]\[E15\]\[E16\]/);
+    assert.equal(fence.html.includes('citePill'), false);
   });
 });

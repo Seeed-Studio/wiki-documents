@@ -12,6 +12,7 @@ import {
   endWelcomeInviteDisplay,
   hasRecentWelcomeInviteChat,
   isAvailabilityConfirmed,
+  isWelcomeInviteRemoteRestrictionActive,
   isWelcomeInviteSuppressed,
   markWelcomeInviteDismissed,
   markWelcomeInviteShown,
@@ -113,6 +114,13 @@ export default function WelcomeInvite({availability, chatOpen = false, christmas
     const sync = () => {
       const page = readWelcomeInvitePageMemory();
       if (chatOpenRef.current || page.opened || page.dismissed) {
+        hideBubble(true);
+        return;
+      }
+      if (
+        (visibleRef.current || canRestoreWelcomeInviteDisplay()) &&
+        isWelcomeInviteRemoteRestrictionActive(readWelcomeInviteRecord())
+      ) {
         hideBubble(true);
         return;
       }

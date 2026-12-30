@@ -73,6 +73,28 @@ function citationOpenEscaped(node, source, value, index) {
   return slice[cursor] === '\\' && slice[cursor + 1] === '[';
 }
 
+function isIndependentKnowledgeCite(value, open, byId, node, source) {
+  if (typeof value !== 'string' || value[open] !== '[') {
+    return false;
+  }
+  const close = value.indexOf(']', open + 1);
+  if (close === -1) {
+    return false;
+  }
+  const label = value.slice(open + 1, close);
+  if (!confirmedKnowledgeCitation(label, byId) || citationOpenEscaped(node, source, value, open)) {
+    return false;
+  }
+  const next = value[close + 1];
+  if (next === '(') {
+    return false;
+  }
+  if (next === '[') {
+    return isIndependentKnowledgeCite(value, close + 1, byId, node, source);
+  }
+  return true;
+}
+
 function splitKnowledgeText(value, byId, node, source) {
   if (typeof value !== 'string' || value.indexOf('[') === -1) {
     return null;
@@ -91,12 +113,7 @@ function splitKnowledgeText(value, byId, node, source) {
       break;
     }
     const label = value.slice(index + 1, close);
-    if (
-      !confirmedKnowledgeCitation(label, byId) ||
-      value[close + 1] === '(' ||
-      value[close + 1] === '[' ||
-      citationOpenEscaped(node, source, value, index)
-    ) {
+    if (!isIndependentKnowledgeCite(value, index, byId, node, source)) {
       index += 1;
       continue;
     }

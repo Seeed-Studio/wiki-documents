@@ -266,6 +266,20 @@ export function hasRecentWelcomeInviteChat(now = Date.now(), storage = defaultWe
   return now - updatedAt < WELCOME_INVITE_RECENT_CHAT_MS;
 }
 
+export function isWelcomeInviteRemoteRestrictionActive(record = emptyRecord(), now = Date.now()) {
+  return isWelcomeInviteSuppressed({
+    record: {
+      v: RECORD_VERSION,
+      shownAt: 0,
+      dismissedAt: record && record.dismissedAt,
+      openedAt: record && record.openedAt,
+    },
+    now,
+    recentChat: false,
+    page: {shown: false, dismissed: false, opened: false},
+  });
+}
+
 export function isWelcomeInviteSuppressed({
   record = emptyRecord(),
   now = Date.now(),
