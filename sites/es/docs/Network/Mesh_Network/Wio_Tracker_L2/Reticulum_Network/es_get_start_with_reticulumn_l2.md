@@ -1,15 +1,15 @@
 ---
-description: Esta guía explica la instalación de Reticulous para conectarse a la red mallada Reticulum utilizando el Seeed Studio L2 Pro.
+description: Esta guía explica cómo instalar Reticulous para conectarse a la red de malla Reticulum mediante el Seeed Studio L2 Pro.
 title: Primeros pasos con Reticulous
 keywords:
-    - reticulum
-    - L2 Pro
-    - reticulous
-    - red mallada
-    - pila de red
-    - malla LoRa
-    - independiente del transporte
-image: https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/L2First.png
+  - reticulum
+  - L2 Pro
+  - reticulous
+  - red de malla
+  - pila de red
+  - malla LoRa
+  - independiente del transporte
+image: https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/reticulum-nodes.png
 slug: /reticulum_l2_pro_reticulous
 sku: 100029766
 sidebar_position: 1
@@ -25,25 +25,27 @@ url: https://wiki.seeedstudio.com/es/reticulum_l2_pro_reticulous/
 
 ## ¿Qué es Reticulum?
 
-[Reticulum](ihttps://reticulum.network/) es una pila de _red_ mallada independiente del transporte, que permite redes malladas que van mucho más allá del mero uso de LoRa: con Reticulum, los nodos se interconectan mediante LoRa, Wifi, bluetooth BLE, cualquier otro tipo de radio disponible (FM, AM, UHF, etc.), pero también a través de internet, o cualquier cosa que pueda aparecer en el futuro, _todo al mismo tiempo_. 
+[Reticulum](https://reticulum.network/) es una _pila de red_ de malla independiente del transporte: con Reticulum, los nodos se interconectan mediante LoRa, wifi, Bluetooth BLE o cualquier otro tipo de radio disponible (FM, AM, UHF, etc.).
+
+El L2 Pro y un portátil que ejecuta Reticulum pueden enviarse mensajes directamente. Cada dispositivo es un nodo de Reticulum. Un nodo de transporte es opcional. Se trata de un nodo de Reticulum que también reenvía el tráfico de otros.
 
 <div style={{textAlign:'center'}}>
-<img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/reticulumdescription.png" style={{width:900, height:'auto'}}/>
+<img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/reticulum-nodes.png" alt="An L2 Pro and a laptop communicate directly. An optional transport node forwards traffic to another Reticulum node." style={{width:900, height:'auto'}}/>
 </div>
 
-Reticulum también es diferente de intentos anteriores de redes malladas solo LoRa, ya que es una _pila de red_ completa, no solo un protocolo de mensajería. Se pueden crear y utilizar protocolos y aplicaciones sin límites _encima_ del propio Reticulum. Reticulum es realmente una nueva [filosofía](https://reticulum.network/manual/zen.html) para redes malladas y comunicaciones, para redes _posinternet_.
+Reticulum también se diferencia de los intentos anteriores de crear redes de malla basadas únicamente en LoRa, ya que es una _pila de red_ completa, no solo un protocolo de mensajería. Se pueden crear y utilizar protocolos y aplicaciones sin límites _sobre_ Reticulum. Reticulum es realmente una nueva [filosofía](https://reticulum.network/manual/zen.html) para las redes de malla y las comunicaciones, para las redes _posteriores a Internet_.
 
-La pila de red Reticulum (RNS) tiene un inmenso conjunto de posibilidades que ahora apenas empieza a explorarse. Su [documentación](https://reticulum.network/manual/index.html) es extensa, y es el lugar donde empezar para cualquiera que quiera comprenderla en profundidad y construir sobre ella. 
+Reticulum Network Stack (RNS) ofrece un inmenso conjunto de posibilidades que apenas comienza a explorarse. Su [documentación](https://reticulum.network/manual/index.html) es extensa y constituye el punto de partida para quienes deseen comprenderlo en profundidad y desarrollar soluciones sobre él. 
 
-Cualquiera que desee explorar Reticulum puede hacerlo utilizando cualquier ordenador que ejecute cualquier sistema operativo. Usar un gestor de paquetes (apt, pip, pipx) para instalar fácilmente el paquete base _reticulum_ y su aplicación de terminal complementaria _nomadnet_ o el programa gráfico _sideband_ es un buen comienzo. Algunos pueden preferir formas más modernas e integradas de conectarse a Reticulum, como [ratspeak](https://ratspeak.org/) o [meshchatX](https://meshchatx.com/). Existen muchas de estas aplicaciones para permitir que teléfonos y ordenadores se conecten a la red Reticulum, por ejemplo mediante wifi local o internet.
+Cualquier persona que desee explorar Reticulum puede hacerlo con cualquier ordenador y sistema operativo. Un buen comienzo es utilizar un gestor de paquetes (apt, pip, pipx) para instalar fácilmente el paquete base _reticulum_ y su aplicación complementaria de terminal _nomadnet_ o el programa gráfico _sideband_. Algunas personas pueden preferir formas más modernas e integradas de conectarse a Reticulum, como [ratspeak](https://ratspeak.org/) o [meshchatX](https://meshchatx.com/). Existen muchas aplicaciones de este tipo que permiten conectar teléfonos y ordenadores a la red Reticulum, por ejemplo, mediante wifi local o Internet.
 
 ## Reticulous.
 
-Una forma sencilla e integrada de conectarse a Reticulum que requiere pocos o ningún conocimiento técnico previo es [Reticulous](https://reticulous.net/), que es el objeto de este breve tutorial. 
+Una forma sencilla e integrada de conectarse a Reticulum que requiere pocos o ningún conocimiento técnico previo es [Reticulous](https://reticulous.net/).
 
-Reticulous es una suite totalmente integrada para la serie de microcontroladores ESP32, que ejecuta una pila completa de Reticulum, un sistema operativo gráfico (incluida una interfaz web) y numerosas aplicaciones fáciles de usar para enviar mensajes, navegar por páginas de nomadnet, realizar llamadas de voz, participar en conferencias de voz y mucho, mucho más, utilizando lora, bluetooth y wifi.
+Reticulous es un conjunto de herramientas totalmente integrado para la serie de microcontroladores ESP32, que ejecuta una pila completa de Reticulum, un sistema operativo gráfico (incluida una interfaz web) y numerosas aplicaciones fáciles de usar para enviar mensajes, navegar por páginas de nomadnet, realizar llamadas de voz, participar en conferencias de voz y mucho más, mediante LoRa, Bluetooth y wifi.
 
-Reticulous es desarrollado principalmente por Rop Gonggrijp, un pionero holandés de internet. Ha sido cuidadosamente diseñado y programado exclusivamente mediante el uso de LLM.
+Reticulous está desarrollado principalmente por Rop Gonggrijp, un pionero neerlandés de Internet. Se ha diseñado cuidadosamente y programado exclusivamente mediante el uso de LLM.
 
 <div style={{textAlign:'center'}}>
 <img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/1_reticulous-website.png" style={{width:900, height:'auto'}}/>
@@ -52,33 +54,43 @@ Reticulous es desarrollado principalmente por Rop Gonggrijp, un pionero holandé
 ### Instalación de Reticulous en el L2 Pro
 
 
-1. Utiliza un navegador web compatible con el protocolo _WebSerial_. Es decir, FireFox con una versión posterior a la v.151 (las versiones anteriores requieren la instalación de un [complemento Webserial](https://addons.mozilla.org/en-US/firefox/addon/webserial-for-firefox/).), o cualquier navegador basado en Chrome.
+1. Utiliza un navegador compatible con _WebSerial_, como uno basado en Chrome o una versión de Firefox posterior a la v.151. Las versiones anteriores de Firefox requieren el [complemento WebSerial](https://addons.mozilla.org/en-US/firefox/addon/webserial-for-firefox/).
 
-2. Conecta tu navegador al [sitio web de reticulous](https://reticulous.net), haz clic en _"flashing"_ y en el enlace [open flashmon](https://reticulous.net/flashmon/), o conéctate directamente a [flashmon](https://reticulous.net/flashmon/), la aplicación de flasheo para Reticulous.
+2. Accede con tu navegador al [sitio web de Reticulous](https://reticulous.net), haz clic en _"flashing"_ y en el enlace [open flashmon](https://reticulous.net/flashmon/), o accede directamente a [flashmon](https://reticulous.net/flashmon/), la aplicación de flasheo de Reticulous.
 
 <div style={{textAlign:'center'}}>
 <img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/2_reticulous-flashing.png" style={{width:600, height:'auto'}}/>
 </div>
 
-3. Asegúrate de que tu dispositivo esté conectado por USB. Es posible que tengas que autorizar al navegador a _acceder al puerto serie_ de diferentes maneras, dependiendo del navegador y de tu sistema operativo. 
+En Flashmon, abre _"Settings"_ (el icono de engranaje) y establece _"Build"_ en _"dev"_. Es posible que todavía no haya una compilación estable disponible para el L2 Pro.
 
-Para usuarios de sistemas operativos basados en linux, tu usuario debe añadirse al grupo _dialout_, ejecutando el comando:
+<div style={{textAlign:'center'}}>
+<img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/flashmon-settings-dev.png" alt="Flashmon Settings with Build set to dev" style={{width:300, height:'auto'}}/>
+</div>
+
+Utiliza siempre la compilación _dev_ más reciente de Reticulous. Es compatible con Reticulum 1.6.2, que introdujo cambios incompatibles. Es posible que las compilaciones anteriores de Reticulous no puedan conectarse temporalmente al resto de la red Reticulum.
+
+3. Asegúrate de que tu dispositivo esté conectado mediante USB. Es posible que debas autorizar al navegador para _acceder al puerto serie_ de distintas maneras, según el navegador y tu sistema operativo. 
+
+Si utilizas un sistema operativo basado en Linux, debes añadir tu usuario al grupo _dialout_ mediante el comando:
 
 ```
 sudo adduser [name-of-your-user] dialout
 ``` 
 
+CONSEJO: Si el flasheo falla, comprueba que el L2 Pro esté en modo DFU (la pantalla debe estar negra) y prueba con Firefox para comparar. Flasheamos correctamente el L2 Pro con Edge después de cambiar a un ordenador con una compatibilidad más completa con controladores de puerto serie.
+
 <div style={{textAlign:'center'}}>
 <img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/2_L2-usb-connect.jpg" style={{width:600, height:'auto'}}/>
 </div>
 
-4. El dispositivo debe ponerse en modo DFU para que el flasheo sea posible. Pulsa el botón _user_ ("U/B"), situado en el centro a la derecha del dispositivo y mantenlo pulsado mientras enciendes el dispositivo, o mientras pulsas el botón de _reset_ si ya estaba encendido. La pantalla se quedará en negro; el dispositivo está ahora en modo DFU, listo para el flasheo.
+4. El dispositivo debe ponerse en modo DFU para poder flashearlo. Pulsa el botón de _usuario_ ("U/B"), situado en el centro del lateral derecho del dispositivo, y mantenlo pulsado mientras enciendes el dispositivo o mientras pulsas el botón de _reinicio_ si ya estaba encendido. La pantalla estará negra y el dispositivo estará en modo DFU, listo para el flasheo.
 
 <div style={{textAlign:'center'}}>
 <img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/3_reticulous-flashing-detecting.png" style={{width:600, height:'auto'}}/>
 </div>
 
-5. Reticulous Flashmon debería detectar el modelo correcto de dispositivo y mostrarte un cuadro de diálogo. Pulsa _"Flash Reticulous to seeed-l2pro"_.
+5. Reticulous Flashmon debería detectar el modelo correcto del dispositivo y mostrar un cuadro de diálogo. Pulsa _"Flash Reticulous to seeed-l2pro"_.
 
 <div style={{textAlign:'center'}}>
 <img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/4_reticulous-flashing-in-progress.png" style={{width:600, height:'auto'}}/>
@@ -89,57 +101,57 @@ sudo adduser [name-of-your-user] dialout
 
 ### Configuración de Reticulous
 
-Tras el flasheo correcto, hay varias formas de configurar Reticulous:
+Una vez completado el flasheo, hay varias formas de configurar Reticulous:
 
-#### A través de la app de incorporación en pantalla
+#### Mediante la aplicación de configuración inicial en pantalla
 
-La pantalla del dispositivo te invitará a configurar parámetros básicos: conectarte a una red wifi, elegir una contraseña maestra para el dispositivo, introducir algunos parámetros de LoRa.
+La pantalla del dispositivo te invitará a configurar parámetros básicos: conectarte a una red wifi, elegir una contraseña maestra para el dispositivo e introducir algunos parámetros de LoRa.
 
-#### A través de la WebUI
+#### Mediante la interfaz web
 
-Una característica útil de Reticulous es su WebUI. Desde un navegador web se pueden controlar todas las funciones de reticulous, con más facilidad y más espacio que en la propia pantalla del dispositivo. Esto también puede utilizarse de forma remota (en el caso de dispositivos integrados como un Xiao colocado en una caja en una azotea o un balcón) y para dispositivos (como el Xiao) que ni siquiera tienen pantalla o interfaz.
+Una función útil de Reticulous es su interfaz web. Desde un navegador web se pueden controlar todas las funciones de Reticulous con mayor facilidad y más espacio que en la propia pantalla del dispositivo. También se puede utilizar de forma remota (en el caso de dispositivos integrados como un Xiao dentro de una carcasa en una azotea o un balcón) y con dispositivos (como un Xiao) que ni siquiera tienen pantalla o interfaz.
 
 <div style={{textAlign:'center'}}>
 <img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/5_reticulous-webui-LXMF.png" style={{width:900, height:'auto'}}/>
 </div>
 
-Durante los primeros 10 minutos tras el arranque, reticulous creará una red wifi con un nombre que empieza por _"reticulous_". Conéctate a ella y abre tu navegador web en https://reticulous.local (puede que se queje del certificado, esto es normal, simplemente conéctate de todos modos).
+Durante los primeros 10 minutos después del arranque, Reticulous creará una red wifi cuyo nombre comienza por _"reticulous"_. Conéctate a ella y abre https://reticulous.local en tu navegador web (puede aparecer una advertencia sobre el certificado; es normal, conéctate de todos modos).
 
-Aquí se te presentarán las mismas opciones de incorporación que si estuvieras en el propio dispositivo: contraseña maestra, configuración de wifi, parámetros de LoRa, etc. 
+Aquí se te presentarán las mismas opciones de configuración inicial que en el propio dispositivo: contraseña maestra, configuración wifi, parámetros de LoRa, etc. 
 
 
 #### Interfaces
 
-Una noción clave en Reticulum es la noción de _interfaces_. Como Reticulum es independiente del transporte, significa que puede conectarse mediante cualquier medio posible. Cada _interface_ es un medio de conexión. Debe configurarse correctamente y entonces Reticulum enrutará la información sin problemas a través de todas las interfaces, dependiendo de dónde se encuentre un destino. Cuando una interfaz cae, el tráfico continuará a través de las interfaces restantes.
+Una noción clave en Reticulum es la de las _interfaces_. Como Reticulum es independiente del transporte, puede conectarse por cualquier medio disponible. Cada _interfaz_ es un medio de conexión. Debe configurarse correctamente y, después, Reticulum enrutará la información sin interrupciones a través de todas las interfaces, según la ubicación del destino. Cuando una interfaz deja de funcionar, el tráfico continúa a través de las interfaces restantes.
 
-Las interfaces pueden configurarse en el menú "settings" / "reticulum mesh" / "interfaces", y pueden ser de muchos tipos diferentes:
+Las interfaces se pueden configurar en el menú "settings" / "reticulum mesh" / "interfaces" y pueden ser de muchos tipos diferentes:
 
-- _TCP_: un tipo de interfaz que se conecta a Reticulum a través de Internet. Es un buen punto de partida si quieres conectarte a una parte más amplia de la red Reticulum. Encuentra direcciones que usar como interfaces TCP en el [directorio de recetas de RNS](https://directory.rns.recipes/)
+- _TCP_: un tipo de interfaz que se conecta a Reticulum a través de Internet. Es un buen punto de partida si deseas conectarte a una parte más amplia de la red Reticulum. Encuentra direcciones para usar como interfaces TCP en el [directorio de RNS recipes](https://directory.rns.recipes/)
 
-- _auto_: la interfaz "auto" utiliza la conectividad disponible (wifi, bluetooth BLE) para conectarse automáticamente a otros dispositivos dentro del alcance que tengan una interfaz "auto" conectada. Es la forma más sencilla de conectar dos dispositivos en una red local.
+- _auto_: la interfaz "auto" utiliza la conectividad disponible (wifi, Bluetooth BLE) para conectarse automáticamente a otros dispositivos dentro del alcance que tengan una interfaz "auto" conectada. Es la forma más sencilla de conectar dos dispositivos en una red local.
 
-- _LoRa_: configurar ajustes compartidos para LoRa como una frecuencia base, un ancho de banda y un factor de dispersión (SF) permite que varios dispositivos se conecten entre sí a largas distancias. Estos ajustes deben ser objeto de un consenso local, dependiendo de las normativas locales, la ocupación de frecuencia y tus necesidades específicas.
+- _LoRa_: configurar parámetros compartidos para LoRa, como una frecuencia base, un ancho de banda y un factor de dispersión (SF), permite que varios dispositivos se conecten entre sí a largas distancias. Estos parámetros deben acordarse localmente, en función de la normativa local, la ocupación de frecuencias y tus necesidades específicas.
 
-- _Bluetooth_: si se activa, el dispositivo puede conectarse a otros dispositivos con interfaces bluetooth activadas. Es bastante limitado en comparación con wifi o LoRa, pero puede ser útil en algunos casos (los dispositivos basados en nRF52, por ejemplo, no tienen conexión bluetooth...)
+- _Bluetooth_: si está activado, el dispositivo puede conectarse a otros dispositivos con interfaces Bluetooth activadas. Es bastante limitado en comparación con wifi o LoRa, pero puede ser útil en algunos casos (los dispositivos basados en nRF52 no tienen conexión Bluetooth, por ejemplo...).
 
-- _rnode_: un tipo especial de interfaz que conecta un dispositivo con capacidad LoRa a otro dispositivo que NO tiene capacidad LoRa, para proporcionarle capacidad LoRa (como una especie de "módem LoRa"). Reticulous permite esta función, por lo que tu dispositivo L2 Pro puede utilizarse para proporcionar una interfaz _rnode_ a un portátil o a un teléfono, permitiéndole conectarse a Reticulum mediante LoRa, a través de un cable USB o mediante una conexión Bluetooth. Puedes proporcionar conectividad a un dispositivo (portátil, teléfono) usando una interfaz rnode, mientras utilizas al mismo tiempo todas las demás funcionalidades de Reticulous. 
+- _rnode_: un tipo especial de interfaz que conecta un dispositivo compatible con LoRa a otro que NO es compatible con LoRa, para proporcionarle esa capacidad (de algún modo, como un "módem LoRa"). Reticulous permite esta función, por lo que tu dispositivo L2 Pro puede utilizarse para proporcionar una interfaz _rnode_ a un portátil o un teléfono, permitiéndole conectarse a Reticulum mediante LoRa, a través de un cable USB o una conexión Bluetooth. Puedes proporcionar conectividad a un dispositivo (portátil o teléfono) mediante una interfaz rnode y, al mismo tiempo, utilizar todas las demás funciones de Reticulous. 
 
 
 ### Uso de Reticulous
 
-#### A través de la webUI
+#### Mediante la interfaz web
 
-Una vez que se haya configurado tu red wifi, puedes volver a la pantalla de configuración de wifi (yendo al menú _"settings"_, luego al submenú _"wifi"_) para comprobar la dirección IP del L2 Pro, y escribir su dirección IP en tu navegador web desde un ordenador conectado a la misma red, para acceder a la WebUI.
+Una vez configurada tu red wifi, puedes volver a la pantalla de configuración wifi (accediendo al menú _"settings"_ y después al submenú _"wifi"_) para comprobar la dirección IP del L2 Pro e introducirla en el navegador web de un ordenador conectado a la misma red para acceder a la interfaz web.
 
 <div style={{textAlign:'center'}}>
 <img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/5_reticulous-touchscreenUI-wifi-settings.png" style={{width:300, height:'auto'}}/>
 </div>
 
-Después de introducir tu _contraseña maestra_ podrás acceder a todas las funcionalidades de Reticulous en tu navegador, en un entorno con ventanas.
+Después de introducir tu _contraseña maestra_, puedes acceder a todas las funciones de Reticulous en tu navegador, en un entorno de ventanas.
 
-#### En el dispositivo usando la pantalla táctil
+#### En el dispositivo mediante la pantalla táctil
 
-Reticulous presenta una interfaz "similar a un teléfono", con un conjunto de aplicaciones dedicadas para utilizar diferentes protocolos sobre la red Reticulum. Pulsa cada app para usarla y utiliza el botón _user_ (en el centro a la derecha del dispositivo) para volver al _cajón de aplicaciones_ en cualquier momento. Aquí tienes algunos ejemplos de aplicaciones:
+Reticulous presenta una interfaz similar a la de un teléfono, con varias aplicaciones dedicadas a utilizar diferentes protocolos a través de la red Reticulum. Pulsa cada aplicación para usarla y utiliza el botón _user_ (en el centro del lado derecho del dispositivo) para volver al _cajón de aplicaciones_ en cualquier momento. Estos son algunos ejemplos de aplicaciones:
 
 
 <div style={{textAlign:'center'}}>
@@ -149,7 +161,7 @@ Reticulous presenta una interfaz "similar a un teléfono", con un conjunto de ap
 
 ##### LXMF
 
-LXMF (el Lightweight Extensible Message Format) es el protocolo utilizado para enviar mensajes cifrados mediante Reticulum. Introduce la dirección LXMF de alguien, o espera a que su destino sea anunciado y mostrado en la sección _"on the mesh"_ de la app LXMF, ¡y empieza a chatear!
+LXMF (formato de mensajes extensible y ligero) es el protocolo utilizado para enviar mensajes cifrados a través de Reticulum. Introduce la dirección LXMF de alguien, o espera a que su destino se anuncie y aparezca en la sección _"on the mesh"_ de la aplicación LXMF, ¡y empieza a chatear!
 
 <div style={{textAlign:'center'}}>
 <img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/5_reticulous-touchscreenUI-LXMF.png" style={{width:300, height:'auto'}}/>
@@ -158,39 +170,39 @@ LXMF (el Lightweight Extensible Message Format) es el protocolo utilizado para e
 
 ##### Nomadnet
 
-Algunos nodos en Reticulum son Nodos Nomadnet, que sirven páginas muy simples basadas en texto, usando el marcado _Micron_. Usa la app Nomadnet para introducir manualmente el _destination_ de una de esas páginas (por ejemplo, la página Aleph Rngit es donde el código fuente principal de Reticulum está siendo distribuido por su autor, Mark Qvist, en el siguiente destino: "a8d24177d946de4f1f0a0fe1af9a1338"), o espera a que algunos destinos aparezcan como _announces_ en la sección _on the mesh_ de la app Nomadnet.
+Algunos nodos de Reticulum son nodos Nomadnet, que ofrecen páginas de texto muy sencillas mediante el lenguaje de marcado _Micron_. Utiliza la aplicación Nomadnet para introducir manualmente el _destino_ de una de esas páginas (por ejemplo, la página Aleph Rngit es donde su autor, Mark Qvist, distribuye el código fuente principal de Reticulum, en el siguiente destino: "a8d24177d946de4f1f0a0fe1af9a1338"), o espera a que algunos destinos aparezcan como _anuncios_ en la sección _on the mesh_ de la aplicación Nomadnet.
 
 <div style={{textAlign:'center'}}>
-<img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/6_reticulous-webui-Nomadnet.png" alt="Navegador Nomad mostrando una sala de chat en la interfaz web de Reticulous" style={{width:900, height:'auto'}} />
+<img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/6_reticulous-webui-Nomadnet.png" alt="Nomad Browser displaying a chat room in the Reticulous web UI" style={{width:900, height:'auto'}} />
 </div>
 
 ##### RRC
 
-RRC es el Reticulum Relay Chat, un protocolo similar al antiguo protocolo IRC usado en Internet, que permite chats de grupo en salas. 
+RRC es Reticulum Relay Chat, un protocolo similar al antiguo protocolo IRC utilizado en Internet, que permite mantener conversaciones grupales en salas. 
 
-Añade el destino de un _hub_ conocido (por ejemplo, el destino del popular hub _rnscommunity_ es "28c7c1a68c735693aa8e6b8193ed44b2"), o espera a que uno aparezca anunciado en la sección _on the mesh_ de la app, luego conéctate a él y selecciona una sala a la que unirte, o crea la tuya propia.
-
-
-##### ¡El único límite es el cielo!
-
-Explora muchas otras aplicaciones dentro del conjunto Reticulous, aprende más sobre Reticulum y sus infinitas posibilidades, únete a una comunidad de miles de usuarios, convoca encuentros locales públicos con tus amigos y sé testigo del nacimiento de la red post‑internet. Puede que quieras desarrollar tus propios protocolos y aplicaciones para Reticulum... pero eso estaría fuera del alcance de este tutorial.
+Añade el destino de un _concentrador_ conocido (por ejemplo, el destino del popular concentrador _rnscommunity_ es "28c7c1a68c735693aa8e6b8193ed44b2"), o espera a que aparezca uno anunciado en la sección _on the mesh_ de la aplicación; después, conéctate a él y selecciona una sala a la que unirte o crea la tuya propia.
 
 
-### Conectar con otros dispositivos
+##### ¡El cielo es el límite!
 
-Para conectarte localmente a otros dispositivos, o para construir una red mallada (esté conectada o no al resto de la red Reticulum), debes asegurarte de lo siguiente:
+Explora muchas otras aplicaciones del conjunto Reticulous, descubre más sobre Reticulum y sus infinitas posibilidades, únete a una comunidad de miles de usuarios, organiza encuentros públicos locales con tus amigos y sé testigo del nacimiento de la red posterior a Internet. Quizá quieras desarrollar tus propios protocolos y aplicaciones para Reticulum... pero eso queda fuera del alcance de este tutorial.
 
-1. El software original de Reticulum es tan mínimo y frugal que puede ejecutarse en cualquier ordenador de menos de 20 años. Usa cualquier portátil viejo o una Raspberry Pi antigua o cualquier otra SBC como nodo. Cualquier teléfono serviría. Cualquier otro dispositivo basado en microcontrolador, como otro L2 Pro o un Xiao, también sería un nodo Reticulum perfecto...
+
+### Conectarse a otros dispositivos
+
+Para conectarte localmente a otros dispositivos o crear una red de malla (esté conectada o no al resto de la red Reticulum), debes asegurarte de lo siguiente:
+
+1. El software original de Reticulum es tan minimalista y eficiente que puede ejecutarse en cualquier ordenador de menos de 20 años. Utiliza cualquier portátil antiguo, una Raspberry Pi antigua o cualquier otro ordenador de placa única como nodo. Cualquier teléfono también sirve. Cualquier otro dispositivo basado en un microcontrolador, como otro L2 Pro o un Xiao, también sería un nodo Reticulum perfecto...
 
 2. Instala Reticulum en el otro dispositivo (o Reticulous si es un dispositivo basado en ESP32);
 
-3. Asegúrate de que ambos dispositivos tienen parámetros LoRa similares si quieres usar LoRa, o de que ambos están usando Wifi en redes que estén interconectadas, o de que ambos están usando la interfaz _"auto"_ y tienen su wifi o bluetooth activados, o de que ambos tienen una interfaz TCP que los conecte a Internet;
+3. Intenta conectar los dos dispositivos localmente antes de unirte a la red Reticulum más amplia. Activa la interfaz _"auto"_ en ambos dispositivos con wifi o Bluetooth activado, o utiliza los mismos parámetros LoRa en ambos. También puedes conectar los dispositivos a través de redes wifi interconectadas o utilizar una interfaz TCP en cada dispositivo para conectarlos a Internet.
 
-4. Espera hasta que ambos dispositivos hayan _announced_ su _destination_ mutuamente, y usa la aplicación LXMF en un dispositivo para hacer clic en el destino del otro dispositivo, una vez que haya aparecido en la lista "on the mesh", para iniciar un chat;
+4. Espera hasta que ambos dispositivos hayan _anunciado_ su _destino_ entre sí y, en la aplicación LXMF de uno de ellos, pulsa el destino del otro dispositivo cuando aparezca en la lista "on the mesh" para iniciar una conversación;
 
-CONSEJO: La pila de red Reticulum se basa para su enrutamiento en _announces_ de los nodos de su _destination_, y en _path requests_ enviadas por un nodo a sus vecinos para intentar encontrar una _path_ hacia un destino específico. Para conectarte a otro dispositivo que ejecute Reticulum, asegúrate de que ambos dispositivos han _announced_ su destino a sus vecinos. Normalmente se hace automáticamente cuando Reticulous arranca, y luego cada 30 minutos.
+CONSEJO: La pila de red Reticulum basa su enrutamiento en los _anuncios_ que hacen los nodos de su _destino_ y en las _solicitudes de ruta_ que un nodo envía a sus vecinos para intentar encontrar una _ruta_ hacia un destino específico. Para conectarte a otro dispositivo que ejecute Reticulum, asegúrate de que ambos dispositivos hayan _anunciado_ su destino a sus vecinos. Normalmente, esto se hace automáticamente cuando se inicia Reticulous y, después, cada 30 minutos.
 
-## Soporte técnico y debate sobre el producto
+## Soporte técnico y debate sobre productos
 
 <p style={{textAlign: 'center'}}>
   <a href="https://www.facebook.com/groups/1755190828846458" target="_blank">
