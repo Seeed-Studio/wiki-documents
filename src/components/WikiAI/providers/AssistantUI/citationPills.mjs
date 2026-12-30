@@ -1,4 +1,4 @@
-import {evidenceMarker} from '../../api/linkify.mjs';
+import {evidenceMarker, isEscaped} from '../../api/linkify.mjs';
 import {
   citationIndex,
   confirmedKnowledgeCitation,
@@ -11,7 +11,6 @@ const BLOCKS = new Set(['paragraph', 'heading', 'tableCell']);
 const PHRASING_PARENTS = new Set(['paragraph', 'heading', 'tableCell', 'emphasis', 'strong', 'delete', 'link']);
 const SEPARATOR_TEXT = /^[\s,;:，；、]*$/;
 const TRAIL_PUNCTUATION = /^[。．.，,；;：:！!？?、）】」]/;
-const MARKDOWN_ESCAPABLE = /[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]/;
 
 function nodeLabel(node) {
   if (!node) {
@@ -54,26 +53,36 @@ function sourceSlice(node, source) {
   return source.slice(start, typeof end === 'number' ? end : source.length);
 }
 
-function citationOpenEscaped(node, source, value, index) {
-  const slice = sourceSlice(node, source);
-  if (slice == null || typeof value !== 'string' || value[index] !== '[') {
-    return false;
+// Literal "[" or a Markdown character reference for U+005B.
+const OPEN_BRACKET = /\[|&(?:lbrack|lsqb|#0{0,5}91|#[xX]0{0,4}5[bB]);/g;
+
+function escapedCitationOpens(node, source, value) {
+  const raw = sourceSlice(node, source);
+  const escaped = new Set();
+  if (!raw || raw === value) {
+    return escaped;
   }
-  let cursor = 0;
-  let decoded = 0;
-  while (decoded < index && cursor < slice.length) {
-    if (slice[cursor] === '\\' && cursor + 1 < slice.length && MARKDOWN_ESCAPABLE.test(slice[cursor + 1])) {
-      cursor += 2;
-      decoded += 1;
+  // Entity decoding changes character offsets. Pair opening brackets in
+  // source order and check backslashes only in the original Markdown.
+  let open = -1;
+  for (const match of raw.matchAll(OPEN_BRACKET)) {
+    const encoded = match[0] !== '[';
+    const quoted = isEscaped(raw, match.index);
+    if (encoded && quoted) {
       continue;
     }
-    cursor += 1;
-    decoded += 1;
+    open = value.indexOf('[', open + 1);
+    if (open === -1) {
+      return null;
+    }
+    if (encoded || quoted) {
+      escaped.add(open);
+    }
   }
-  return slice[cursor] === '\\' && slice[cursor + 1] === '[';
+  return value.indexOf('[', open + 1) === -1 ? escaped : null;
 }
 
-function isIndependentKnowledgeCite(value, open, byId, node, source) {
+function isIndependentKnowledgeCite(value, open, byId, escaped) {
   if (typeof value !== 'string' || value[open] !== '[') {
     return false;
   }
@@ -82,7 +91,7 @@ function isIndependentKnowledgeCite(value, open, byId, node, source) {
     return false;
   }
   const label = value.slice(open + 1, close);
-  if (!confirmedKnowledgeCitation(label, byId) || citationOpenEscaped(node, source, value, open)) {
+  if (!confirmedKnowledgeCitation(label, byId) || escaped.has(open)) {
     return false;
   }
   const next = value[close + 1];
@@ -90,13 +99,18 @@ function isIndependentKnowledgeCite(value, open, byId, node, source) {
     return false;
   }
   if (next === '[') {
-    return isIndependentKnowledgeCite(value, close + 1, byId, node, source);
+    return isIndependentKnowledgeCite(value, close + 1, byId, escaped);
   }
   return true;
 }
 
 function splitKnowledgeText(value, byId, node, source) {
   if (typeof value !== 'string' || value.indexOf('[') === -1) {
+    return null;
+  }
+  const escaped = escapedCitationOpens(node, source, value);
+  // Keep the text intact if encoded brackets make the mapping ambiguous.
+  if (!escaped) {
     return null;
   }
   const parts = [];
@@ -113,7 +127,7 @@ function splitKnowledgeText(value, byId, node, source) {
       break;
     }
     const label = value.slice(index + 1, close);
-    if (!isIndependentKnowledgeCite(value, index, byId, node, source)) {
+    if (!isIndependentKnowledgeCite(value, index, byId, escaped)) {
       index += 1;
       continue;
     }

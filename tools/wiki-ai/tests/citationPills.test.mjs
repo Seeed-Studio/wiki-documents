@@ -363,6 +363,25 @@ describe('end-of-block citation pills', () => {
     assert.equal(unknown.includes('citePill'), false);
   });
 
+  it('distinguishes escaped and real knowledge markers after Markdown entity decoding', () => {
+    const knowledge = [{id: 'E2', kind: 'knowledge-base', url: null}];
+    const literal = renderCitedState('A &amp; B \\[E2] sample.', knowledge);
+    assert.equal(proseText(literal.html), 'A & B [E2] sample.');
+    assert.deepEqual(knowledgePillIds(literal.runtime), []);
+
+    const mixed = renderCitedState('A &#38; B \\[E2] then &#x1F600; [E2] here.', knowledge);
+    assert.equal(proseText(mixed.html), 'A & B [E2] then 😀 here.');
+    assert.deepEqual(knowledgePillIds(mixed.runtime), [['E2']]);
+
+    const encoded = renderCitedState('X &#91;E2] and [E2].', knowledge);
+    assert.equal(proseText(encoded.html), 'X [E2] and.');
+    assert.deepEqual(knowledgePillIds(encoded.runtime), [['E2']]);
+
+    const even = renderCitedState('A &amp; B \\\\[E2] sample.', knowledge);
+    assert.equal(proseText(even.html), 'A & B \\ sample.');
+    assert.deepEqual(knowledgePillIds(even.runtime), [['E2']]);
+  });
+
   it('keeps consecutive confirmed knowledge citations in one pill', () => {
     const knowledge = [
       {id: 'E14', kind: 'knowledge-base', url: null},

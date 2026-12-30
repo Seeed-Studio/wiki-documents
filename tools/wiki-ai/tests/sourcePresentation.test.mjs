@@ -178,6 +178,17 @@ describe('copy without confirmed citations', () => {
     });
   }
 
+  it('preserves word boundaries on both sides of inline code when copying', () => {
+    assert.equal(copied('Use `GPIO`[E2] for output.'), 'Use `GPIO` for output.');
+    assert.equal(copied('Use [E2]`GPIO` now.'), 'Use `GPIO` now.');
+    assert.equal(copied('`A`[E1][E2] `B`'), '`A` `B`');
+    assert.equal(copied('Use ``a`b``[E17](<' + GROVE + '>) as input.'), 'Use ``a`b`` as input.');
+    assert.equal(copied('Use `GPIO` [E2].'), 'Use `GPIO`.');
+    assert.equal(copied('使用`GPIO`[E2]输出。'), '使用`GPIO`输出。');
+    assert.equal(copied('`[E2]`\r\n[E2] Next line.'), '`[E2]`\r\nNext line.');
+    assert.equal(copied('A &amp; B \\[E2] sample.'), 'A &amp; B \\[E2] sample.');
+  });
+
   it('keeps markdown and ordinary links while removing confirmed citations', () => {
     const before = [
       '推荐使用 **Grove Beginner Kit** [E17](<https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/>)[E21](<https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/#start-the-arduino-ide>)。',
