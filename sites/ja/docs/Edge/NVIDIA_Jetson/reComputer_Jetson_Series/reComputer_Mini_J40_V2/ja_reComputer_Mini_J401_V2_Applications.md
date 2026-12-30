@@ -1,6 +1,6 @@
 ---
 draft: true
-description: reComputer Mini J401 v2 のアプリケーション
+description: Jetson reComputer Mini J401 v2 のアプリケーションは、コンパクトな NVIDIA Jetson Orin Nano プラットフォームを使ったエッジ AI、ロボティクス、産業オートメーションを示します。
 title: reComputer Mini J401 v2 のアプリケーション
 keywords:
   - reComputer Mini

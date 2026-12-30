@@ -1,6 +1,6 @@
 ---
 description: このwikiでは、reComputer JetsonでRTSPビデオストリーミング用のNVStreamerの使用方法についてのチュートリアルを提供します。
-title: NVStreamerの使用開始
+title: Jetson 上で NVStreamer を使って RTSP ストリーミングを行う
 keywords:
   - reComputer
   - NVStreamer
@@ -24,7 +24,7 @@ url: https://wiki.seeedstudio.com/ja/getting_started_with_nvstreamer/
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" alt="reComputer J4012 エッジ AI コンピューター概要" />
 </div>
 
 ## 前提条件
@@ -32,7 +32,7 @@ url: https://wiki.seeedstudio.com/ja/getting_started_with_nvstreamer/
 セットアップ手順を進める前に、システムが以下の前提条件を満たしていることを確認してください：
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="NVStreamer 用の reComputer J4012 ハードウェアセットアップ" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -92,20 +92,20 @@ http://[reComputer-IP]:31000
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig1.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig1.png" alt="NVStreamer の動画アップロード画面のスクリーンショット" />
 </div>
 
 **ステップ 2**: **`File Upload`** を選択し、カメラとしてテストしたいビデオディスクファイルを選択します（サポートされているコーデック：h264/h265、コンテナ：mp4/mkv）。指定された領域にドラッグアンドドロップします。ビデオファイルにBフレームが含まれている場合、NVStreamerは自動的にファイルをトランスコードします。これはファイルサイズによって数分かかる場合があります。
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig2.png" alt="NVStreamer の動画ファイル選択ダイアログ" />
 </div>
 
 **ステップ 3** ファイルが正常にアップロードされると、左下角の緑色のプログレスバーが完了し、アップロードプロセスの終了を示します。その後、トランスコーディングプロセスが開始されます。完了後、ファイル名がグレーで表示され、ファイル名を持つRTSPストリームが自動的に作成されます。
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig3.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig3.png" alt="NVStreamer のアップロード済み動画リスト表示" />
 </div>
 
 RTSPストリーミングチュートリアルはこのステップで終了します。RTSPアドレス（「rtsp://」を含む；前にスペースがないことを確認してください）をコピーまたはメモしてください。次のステップで説明する別のユーザーインターフェースにこのアドレスを入力する必要があります。
@@ -117,7 +117,7 @@ RTSPストリーミングチュートリアルはこのステップで終了し�
  次のような UI が表示されます：
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig4.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig4.png" alt="VST の RTSP ストリーム追加設定ダイアログ" />
 </div>
 
 - 起動に失敗した場合は、ターミナルで以下を入力してください：
@@ -134,13 +134,13 @@ RTSPストリーミングチュートリアルはこのステップで終了し�
 **ステップ 2**: **`Camera Management`** タブをクリックし、**`RTSP`** をクリックして、NVStreamer UI からコピーした RTSP アドレスを **`rtsp url`** ボックスに貼り付けます。**`location`** と **`name`** フィールドに同じ文字列を入力し（これがカメラ名になります）、**`Submit`** をクリックします。
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig5.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig5.png" alt="VST RTSP ストリーム URL 入力欄" />
 </div>
 
 **ステップ 3**: **`Streams tab`** をクリックしてファイルを確認できます。
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig6.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/nvstreamer/fig6.png" alt="ストリーム一覧に追加された VST の RTSP ストリーム" />
 </div>
 
 ## 詳細情報

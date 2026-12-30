@@ -1,5 +1,5 @@
 ---
-title: "5.3 Mapeamento geométrico 3D: da nuvem de pontos à reconstrução densa"
+title: "Mapeamento geométrico 3D no Jetson: da nuvem de pontos à reconstrução densa"
 description: "Curso full-stack de robótica móvel: 5.3 Mapeamento geométrico 3D: da nuvem de pontos à reconstrução densa"
 keywords:
   - reComputer

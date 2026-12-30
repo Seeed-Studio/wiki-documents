@@ -1,5 +1,5 @@
 ---
-title: "2.4 マルチカメラ BEV スティッチングと全周囲認識の基礎"
+title: "Jetson のマルチカメラ BEV スティッチングとサラウンドビューの基礎"
 description: "移動ロボットのフルスタック講座：2.4 マルチカメラ BEV スティッチングと全周囲認識の基礎"
 keywords:
   - reComputer

@@ -1,6 +1,6 @@
 ---
 description: Seeed Studio Jetson デバイス向けの JetPack 7.2 用カメラ、GMSL、CSI、マルチメディア、およびアクセラレーテッドビデオの互換性ガイド（予約ページ）。
-title: JetPack 7.2 カメラおよびマルチメディア互換性
+title: Jetson JetPack 7.2 のカメラおよびマルチメディア互換性
 keywords:
   - JetPack 7.2
   - カメラ

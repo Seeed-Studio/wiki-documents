@@ -1,6 +1,6 @@
 ---
 description: この FAQ では、Jetson AGX Orin 向け JetPack 7.2 の主な変更点を説明し、Seeed による JetPack 7.2 と JetPack 6.2 の推論比較結果をまとめ、Seeed Jetson DevelopTool を使ったアップグレード方法を示します。
-title: JetPack 7.2 徹底解説
+title: Jetson AGX Orin JetPack 7.2 推論の詳細解説
 keywords:
   - Jetson
   - JetPack 7.2
@@ -25,7 +25,7 @@ url: https://wiki.seeedstudio.com/ja/jetpack72_deep_dive/
 Seeed が使用したテストプラットフォームは、reComputer Jetson AGX Orin Developer Kit GMSL Bundle です。
 
 <div align="center">
-  <img width={800} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/1/-/1-e26020301-recomputer-jetson-agx-orin_-developer-kit-gmsl-bundle.jpg" />
+  <img width={800} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/1/-/1-e26020301-recomputer-jetson-agx-orin_-developer-kit-gmsl-bundle.jpg" alt="e26020301 reComputer Jetson AGX Orin 開発キットと GMSL バンドル" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -102,7 +102,7 @@ Seeed の比較では、JetPack 7.2 によってモデル読み込み後のメ�
 Seeed Jetson DevelopTool は、Jetson のファームウェアダウンロード、フラッシュ、デバイス接続、および OTA 操作のためのガイド付きワークフローを提供します。
 
 <div align="center">
-  <img width={800} src="https://files.seeedstudio.com/wiki/flash-page.png" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/flash-page.png" alt="JetPack 7.2 へアップグレードするための Seeed Jetson DevelopTool フラッシュページ" />
 </div>
 
 JetPack 6.x から JetPack 7.x へのようなメジャーバージョン移行では、Seeed が特定の製品および元のイメージ向けに検証済み OTA パスを明示的に提供していない限り、フルフラッシュを推奨します。

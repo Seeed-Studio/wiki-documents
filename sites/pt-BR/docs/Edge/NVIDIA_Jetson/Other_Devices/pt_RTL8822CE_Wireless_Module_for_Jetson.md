@@ -19,7 +19,7 @@ url: https://wiki.seeedstudio.com/pt-br/rtl8822ce_wireless_module_for_jetson/
 ---
 
 <div align="center">
-  <img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/RTL8822CE_Wireless_NIC_for_Jetson.png"/>
+  <img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/RTL8822CE_Wireless_NIC_for_Jetson.png" alt="Módulo NIC sem fio RTL8822CE para placas carrier Jetson"/>
 </div>
 
 
@@ -108,7 +108,7 @@ Passo 1. Prepare todos os materiais que serão usados.
 Passo 2. Insira o módulo sem fio na porta M.2 Key E.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/rtl8822ce.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/rtl8822ce.jpg" alt="Módulo sem fio RTL8822CE conectado ao hardware Jetson"/>
 </div>
 
 ## Configurar o Módulo Sem Fio
@@ -116,7 +116,7 @@ Passo 2. Insira o módulo sem fio na porta M.2 Key E.
 Podemos acessar diretamente o desktop do Jetson e conectar à rede Wi-Fi através de `Settings` --> `WiFi`.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/Hard_ware/Infineon_wifi_module/connect_to_wifi.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/Hard_ware/Infineon_wifi_module/connect_to_wifi.png" alt="Tela de conexão WiFi da área de trabalho do Jetson selecionando a rede RTL8822CE"/>
 </div>
 
 Também podemos configurar o Bluetooth através de `Settings` --> `Bluetooth`.
@@ -125,7 +125,7 @@ Também podemos configurar o Bluetooth através de `Settings` --> `Bluetooth`.
 Além disso, podemos configurar o módulo sem fio via linha de comando, como usar o comando `bluetoothctl` para configurar dispositivos Bluetooth.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png" alt="Interface de teste Bluetooth no reComputer J401 com RTL8822CE"/>
 </div>
 
 :::

@@ -1,6 +1,6 @@
 ---
 description: 計測、NVIDIA Jetson スキル、ヘッドレスまたはカメラ非搭載 BSP のチューニング、そしてメモリ効率の高い LLM 推論設定を通じて、JetPack 7.2 のメモリを最適化します。
-title: JetPack 7.2 メモリ最適化
+title: Jetson JetPack 7.2 メモリ最適化ガイド
 keywords:
   - JetPack 7.2
   - メモリ最適化
@@ -30,7 +30,7 @@ Jetson はユニファイドメモリを使用しているため、OS、GPU ワ�
 - JetPack 7.2 上で FP16、INT8、INT4 推論を行うための [TensorRT Edge-LLM ガイド](/ja/deploy_tensorrt_edge_llm_on_jetpack7.2/)
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/nv_skills/memory-opt.PNG" style={{width:900, height:'auto'}} />
+  <img src="https://files.seeedstudio.com/wiki/nv_skills/memory-opt.PNG" style={{width:900, height:'auto'}} alt="JetPack 7.2 メモリ最適化ワークフローの概要" />
 </div>
 
 :::warning
@@ -102,7 +102,7 @@ that consume memory before the inference application starts.
 ```
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/nv_skills/jetson-diagnostic.PNG" style={{width:900, height:'auto'}} />
+  <img src="https://files.seeedstudio.com/wiki/nv_skills/jetson-diagnostic.PNG" style={{width:900, height:'auto'}} alt="デバイスのヘルスチェック用の Jetson 診断ツール出力" />
 </div>
 
 ### メモリプレッシャーを監査する
@@ -116,7 +116,7 @@ desktop services, and reserved platform memory where possible.
 ```
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/nv_skills/memory-opt.PNG" style={{width:900, height:'auto'}} />
+  <img src="https://files.seeedstudio.com/wiki/nv_skills/memory-opt.PNG" style={{width:900, height:'auto'}} alt="JetPack 7.2 最適化中のメモリ圧力監査メトリクス" />
 </div>
 
 監査は、変更を推奨する前に証拠を提示する必要があります。プロセスリストの上位にあるという理由だけでサービスを無効化しないでください。
@@ -133,7 +133,7 @@ sudo reboot
 ```
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/nv_skills/headless-mode.PNG" style={{width:900, height:'auto'}} />
+  <img src="https://files.seeedstudio.com/wiki/nv_skills/headless-mode.PNG" style={{width:900, height:'auto'}} alt="Jetson アプライアンスのヘッドレスモード展開手順" />
 </div>
 
 再起動する前に SSH アクセスを確認してください。このサービスレベルの変更は、BSP 内でディスプレイファームウェアの carveout を回収することとは別物です。

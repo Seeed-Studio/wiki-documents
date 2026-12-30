@@ -29,7 +29,7 @@ url: https://wiki.seeedstudio.com/cn/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and
 - 故障排除技巧和常见陷阱
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/other/cover1.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/other/cover1.png" alt="使用 SO-101 机械臂在 Jetson Thor 上微调 Isaac GR00T N1.5 的封面"/>
 </div>
 
 <p></p>
@@ -44,12 +44,12 @@ url: https://wiki.seeedstudio.com/cn/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and
 
 您可以从 Seeed Studio 获取 Jetson AGX Thor 开发者套件：[Seeed – NVIDIA Jetson AGX Thor™ 开发者套件](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Thor-Developer-Kit-p-9965.html)
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/other/thor-post.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/other/thor-post.png" alt="工作台上展示的 Jetson Thor 开发套件"/>
 </div>
 
 包装盒中包含的硬件物品是一个 Thor 单元和一个电源适配器：
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/other/physical.jpeg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/other/physical.jpeg" alt="Jetson Thor 模块与载板的实物组件"/>
 </div>
 
 ### 刷写 Thor 系统镜像
@@ -66,12 +66,12 @@ url: https://wiki.seeedstudio.com/cn/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and
 首先，从 NVIDIA 官方网站下载 Thor 的 ISO 格式系统镜像。点击[这里](https://developer.nvidia.com/embedded/jetpack/downloads)访问下载页面：
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/other/38.2-iso.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/other/38.2-iso.png" alt="Jetson Thor 38.2 系统镜像下载页面"/>
 </div>
 
 在主机上安装 Balena Etcher。要下载安装程序，请点击[这里](https://etcher.balena.io/#:~:text=DOWNLOAD-,Download%20Etcher,-ASSET)并根据您的主机操作系统选择合适的版本：
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/other/balena.jpg"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/other/balena.jpg" alt="用于刷写 Jetson Thor 系统镜像的 Balena Etcher"/>
 </div>
 
 下载 ISO 镜像文件并成功安装 **Balena Etcher** 后，将 USB 驱动器插入主机。然后，启动 **Balena Etcher** 创建用于刷写 Thor 的可启动 USB 驱动器：
@@ -82,25 +82,25 @@ url: https://wiki.seeedstudio.com/cn/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and
 从本地存储中选择下载的 ISO 镜像文件，然后选择目标设备——即您的 USB 驱动器。
 <mark>请务必仔细验证目标设备名称和挂载目录！</mark> 点击 `Flash!` 并等待过程完成。完成后，用于将系统刷写到 Thor 的 USB 驱动器就准备好了：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/step1.png" width="300"/>
-  <img src="https://files.seeedstudio.com/wiki/other/target.png" width="300"/>
-  <img src="https://files.seeedstudio.com/wiki/other/flash-U.png" width="300"/>
+  <img src="https://files.seeedstudio.com/wiki/other/step1.png" width="300" alt="Balena Etcher 步骤 1：选择 Thor 系统镜像文件"/>
+  <img src="https://files.seeedstudio.com/wiki/other/target.png" width="300" alt="为 Thor 模块选择 Balena Etcher 目标驱动器"/>
+  <img src="https://files.seeedstudio.com/wiki/other/flash-U.png" width="300" alt="用于系统烧录、处于 USB 恢复模式的 Thor 板"/>
 </div>
 
 <p></p>
 
 接下来，将准备好的 USB 驱动器、键盘、显示线缆（DP/HDMI）和电源（Type-C）插入 Thor 板以开始刷写过程。
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/other/flash-insert.jpg"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/other/flash-insert.jpg" alt="将 USB 驱动器插入 Jetson Thor 以进行烧录"/>
 </div>
 
 <p></p>
 
 打开 Thor 电源并进入启动界面。选择 `Boot Manager`，然后选择插入 Thor 的 USB 驱动器（根据您的 USB 驱动器名称）。按 Esc 返回上一个菜单，然后选择 `Continue`：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/BootM.png" width="300"/>
-  <img src="https://files.seeedstudio.com/wiki/other/selectU.png" width="300"/>
-  <img src="https://files.seeedstudio.com/wiki/other/continue.png" width="300"/>
+  <img src="https://files.seeedstudio.com/wiki/other/BootM.png" width="300" alt="用于烧录模式的 Jetson Thor 启动菜单"/>
+  <img src="https://files.seeedstudio.com/wiki/other/selectU.png" width="300" alt="在 Thor 启动菜单中选择 USB 启动设备"/>
+  <img src="https://files.seeedstudio.com/wiki/other/continue.png" width="300" alt="Thor 系统镜像的安装程序继续提示"/>
 </div>
 
 <p></p>
@@ -108,19 +108,19 @@ url: https://wiki.seeedstudio.com/cn/fine_tune_gr00t_n1.5_for_lerobot_so_arm_and
 经过短暂的黑屏后，将出现以下界面。选择 `Jetson Thor options` 并按 Enter。然后，选择选项
 `Flash Jetson AGX Thor Developer Kit on NVMe 0.2.0-r38.2` 将系统镜像刷写到 Thor 的 NVMe 固态硬盘：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/option.png" width="450"/>
-  <img src="https://files.seeedstudio.com/wiki/other/flash-M2.png" width="450"/>
+  <img src="https://files.seeedstudio.com/wiki/other/option.png" width="450" alt="Thor 安装选项界面"/>
+  <img src="https://files.seeedstudio.com/wiki/other/flash-M2.png" width="450" alt="将 Jetson Thor 系统镜像刷写到 M.2 SSD"/>
 </div>
 
 屏幕上将显示大量日志信息。等待大约 **15 分钟**。此阶段完成后，设备将自动重启并进入下一个界面。等待 **Update Progress** 进度条达到 100%，这表示刷写过程已成功完成：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/option.png" width="450"/>
-  <img src="https://files.seeedstudio.com/wiki/other/flash-M2.png" width="450"/>
+  <img src="https://files.seeedstudio.com/wiki/other/option.png" width="450" alt="Thor 安装选项菜单"/>
+  <img src="https://files.seeedstudio.com/wiki/other/flash-M2.png" width="450" alt="用于 Thor 系统刷写的 M.2 SSD 选择"/>
 </div>
 
 刷写完成后，您可以继续进行初始系统配置：
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/other/ubuntu24.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/other/ubuntu24.png" alt="烧录 Jetson Thor 后的 Ubuntu 24 桌面"/>
 </div>
 
 :::warning
@@ -559,13 +559,13 @@ lerobot 机械臂的数据收集可以在 PC 上执行，也可以直接在 Jets
 要在 Thor 上同时流式传输两个 USB 摄像头，在将一个摄像头连接到 USB-A 端口后，您还需要使用**通过 USB Type-C 端口连接的外部 USB 集线器**。这确保第二个 USB 摄像头挂载到 Thor 内的不同 USB 集线器控制器。
  兼容的 USB Type-C 集线器示例如下所示：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/hub.png" height="400"/>
+  <img src="https://files.seeedstudio.com/wiki/other/hub.png" height="400" alt="已连接用于数据采集的 SO-101 机械臂 hub"/>
 </div>
 
 
 USB Type-C 扩展坞必须连接到 Thor 上的特定端口，以确保外设正常工作，如下所示：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/thor-typec.png" height="400"/>
+  <img src="https://files.seeedstudio.com/wiki/other/thor-typec.png" height="400" alt="连接到 SO-101 机械臂的 Jetson Thor USB Type-C 端口"/>
 </div>
 
 ### Lerobot 环境设置（可选）
@@ -660,27 +660,27 @@ NVIDIA Brev 提供对流行云平台上 NVIDIA GPU 实例的简化访问、自�
 - 创建云服务器实例 - 步骤 1
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train0.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train0.png" width="600" alt="云端训练平台登录界面"/>
 </div>
 
 - 创建云服务器实例 - 步骤 2
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train1.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train1.png" width="600" alt="云端训练平台仪表板"/>
 </div>
 
 - 创建云服务器实例 - 步骤 3
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train2.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train2.png" width="600" alt="云训练平台中的数据集上传页面"/>
 </div>
 
 **启动基于 Web 的 Jupyter Notebook**：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/jnote0.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/jnote0.png" width="600" alt="用于云端训练设置的 Jupyter notebook"/>
 </div>
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/jnote1.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/jnote1.png" width="600" alt="用于训练配置的 Jupyter notebook 单元格"/>
 </div>
 
 ### 训练模型并从服务器导出
@@ -738,7 +738,7 @@ python scripts/gr00t_finetune.py \
 :::
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train4.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train4.png" width="600" alt="云平台上的训练任务进度"/>
 </div>
 
 :::note
@@ -749,7 +749,7 @@ python scripts/gr00t_finetune.py \
 
 解决方案是：首先将目标文件夹压缩为 `.zip` 或 `.tar.gz` 归档文件，然后通过 notebook 界面下载归档文件。参考下图示例。
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train5.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train5.png" width="600" alt="GR00T N1.5 检查点的模型导出界面"/>
 </div>
 
 ## 在 Thor 上进行 Isaac GR00T N1.5 推理
@@ -765,7 +765,7 @@ GR00T N1.5 的预训练模型可通过 **Hugging Faces** 获取。您可以从�
 [https://huggingface.co/nvidia/GR00T-N1.5-3B/tree/main](https://huggingface.co/nvidia/GR00T-N1.5-3B/tree/main)
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/gr00tD.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/gr00tD.png" width="600" alt="终端中的 GR00T 数据集目录结构"/>
 </div>
 
 GR00T 推理所需的所有依赖项都已在专用 Docker 镜像中预配置。
@@ -841,7 +841,7 @@ python scripts/gr00t_finetune.py \
 
 为了获得最佳性能，建议在部署微调后的 GR00T 模型时尽可能复制数据收集期间使用的真实世界设置。这是因为模型的泛化能力有限。
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/deploy.jpg" width="400"/>
+  <img src="https://files.seeedstudio.com/wiki/other/deploy.jpg" width="400" alt="在 Jetson Thor 上搭配 SO-101 部署 GR00T N1.5"/>
 </div>
 
 在 Docker 容器内，打开终端并启动 GR00T 推理服务：
@@ -856,7 +856,7 @@ python scripts/inference_service.py --server \
 
 成功启动后，终端应显示类似以下的日志：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/deploy1.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/deploy1.png" width="600" alt="启动 GR00T N1.5 推理的终端命令"/>
 </div>
 
 打开另一个终端，使用以下命令从不同的 shell 进入同一个容器：
@@ -881,7 +881,7 @@ sudo docker exec -it <container id> /bin/bahs
 
 当客户端进程成功启动时，应出现以下输出：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/deploy2.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/deploy2.png" width="600" alt="正在执行 GR00T N1.5 推理任务的 SO-101 机械臂"/>
 </div>
 
 :::tip
@@ -892,7 +892,7 @@ sudo docker exec -it <container id> /bin/bahs
 
 一旦一切设置完成，GR00T N1.5 就可以成功部署在 Jetson AGX Thor 上。系统和硬件环境现已验证支持完整推理：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/123.gif" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/123.gif" width="600" alt="SO-101 机械臂部署的 GR00T N1.5 推理输出截图"/>
 </div>
 
 ## 常见问题
@@ -927,7 +927,7 @@ https://github.com/juliagoda/CH341SER
 
 **Q9：Thor 上的 Type-C 端口无法识别外部集线器**  
 要通过 Thor 的 Type-C 使用外部集线器，请将其插入最靠近 QSFP28 连接器的 Type-C 端口。（两个 Type-C 端口都提供电源，但只有指定的端口能可靠支持集线器。）
-<div align="center"> <img src="https://files.seeedstudio.com/wiki/other/thor-typec.png" height="200"/> </div>
+<div align="center"> <img src="https://files.seeedstudio.com/wiki/other/thor-typec.png" height="200" alt="FAQ 中引用的 Jetson Thor USB Type-C 端口示意图"/> </div>
 
 **Q10：使用采集卡刷写时，系统后来说用户密码不正确**  
 在刷写期间使用采集卡桌面时，可能会出现键盘输入错误（输入与键入的内容不匹配）。请在设置时仔细检查用户密码。

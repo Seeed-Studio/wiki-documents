@@ -1,6 +1,6 @@
 ---
 description: Instale e use o NVIDIA DeepStream 9.1 no JetPack 7.2, incluindo habilidades agentic, desenvolvimento de pipelines em linguagem natural, análise de vídeo, planejamento de memória e orientação de migração.
-title: DeepStream no JetPack 7.2
+title: DeepStream no Jetson JetPack 7.2 para pipelines de IA na borda
 keywords:
   - JetPack 7.2
   - DeepStream
@@ -24,7 +24,7 @@ NVIDIA DeepStream é o framework acelerado de análise de streams no ecossistema
 Em **31 de julho de 2026**, o **DeepStream 9.1** é a versão atual e a primeira versão do DeepStream cuja tabela de plataformas Jetson aponta explicitamente para **JetPack 7.2 GA / Jetson Linux 39.2**. Ele oferece suporte tanto ao **Jetson Orin** quanto ao **Jetson Thor**.
 
 <div align="center">
-  <img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" />
+  <img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" alt="Resultados da demo DeepStream otimizada no JetPack 7.2" />
 </div>
 
 :::info

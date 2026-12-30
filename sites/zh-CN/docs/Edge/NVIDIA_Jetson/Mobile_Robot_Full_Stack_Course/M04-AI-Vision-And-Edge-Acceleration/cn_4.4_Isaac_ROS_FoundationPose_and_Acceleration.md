@@ -1,5 +1,5 @@
 ---
-title: "4.4 Isaac ROS FoundationPose：从 RGB-D 到 6D 位姿"
+title: "Jetson Isaac ROS FoundationPose：从 RGB-D 到 6D 位姿"
 description: "移动机器人全栈课程：4.4 Isaac ROS FoundationPose：从 RGB-D 到 6D 位姿"
 keywords:
   - reComputer

@@ -1,5 +1,5 @@
 ---
-description: 如何为 Seeed 的 Jetson BSP 编译驱动模块
+description: 在 Seeed Jetson BSP 上使用 JetPack 6.2 构建 .ko 驱动模块，包含编译步骤、加载说明以及 PL2303 USB 转串口示例。
 title: 如何为 Seeed 的 Jetson BSP 编译驱动模块
 keywords:
   - jetson
@@ -38,17 +38,17 @@ url: https://wiki.seeedstudio.com/cn/how_to_build_the_ko_module_for_seeed_jetson
 如果不确定 L4T 版本与 JetPack 版本之间的对应关系，可以参考以下链接：
 https://developer.nvidia.com/embedded/jetpack-archive.
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/L4T-jetpack.png
-"/></div>
+" alt="Jetson BSP 工作区准备中的 L4T 和 JetPack 版本信息"/></div>
 
 搜索你想要编译的具体 **L4T（Linux for Tegra）** 版本，例如：
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg" alt="L4T Jetson BSP 源码下载的 Google 搜索结果"/></div>
 
 <!-- 进入网页后，下载并准备示例根文件系统、NVIDIA 官方 BSP 以及用于交叉编译的工具链，如下所示。
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png"/></div> -->
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png" alt="Jetson 工作区中 BSP、rootfs 和 toolchain 的下载链接"/></div> -->
 
 从 NVIDIA 网站下载对应的 BSP 源代码：
 <div align="center">
-<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-src.png"/>
+<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-src.png" alt="Seeed Jetson BSP 驱动模块的源码下载页面"/>
 </div>
 
 将下载的 BSP 源代码压缩包放入工作目录，然后在终端中运行以下命令，将其完全解压：
@@ -84,7 +84,7 @@ sudo find . -type f -name "*<keyword>*"
 sudo find . -type f -name "*pl2303*"
 ```
 <div align="center">
-<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/path-pl2303.png"/>
+<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/path-pl2303.png" alt="列出 pl2303 内核模块目录路径的终端"/>
 </div>
 
 创建一个新的工作空间用于编译。根据终端中输出的源代码路径，将驱动源代码复制到该工作空间。
@@ -101,7 +101,7 @@ clean:
 
 工作空间应与下图类似，同时包含源文件和 `Makefile`：
 <div align="center">
-<img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/wkspace-ko.png"/>
+<img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/wkspace-ko.png" alt="包含已编译 .ko 内核模块的工作区目录列表"/>
 </div>
 
 编译前，需要创建一个符号链接：
@@ -120,7 +120,7 @@ make
 
 编译完成后，`.ko` 文件将生成在当前目录中：
 <div align="center">
-<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/compiled-ko.png"/>
+<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/compiled-ko.png" alt="显示已编译 .ko 内核模块文件的终端输出"/>
 </div>
 
 
@@ -131,7 +131,7 @@ sudo cp pl2303.ko /lib/modules/$(uname -r)/kernel/drivers/usb/serial/
 
 对于编译后的 `.ko` 驱动模块，目标路径前缀始终为 `/lib/modules/$(uname -r)/kernel/`。后缀取决于驱动模块的类型，可以根据源代码的相对路径推断，从而得到完整的目标路径：
 <div align="center">
-<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/mark_path.png"/>
+<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/mark_path.png" alt="为创建符号链接而高亮显示的内核模块路径"/>
 </div>
 
 
@@ -143,7 +143,7 @@ sudo modprobe pl2303
 
 成功加载后，可以运行 `modinfo <driver_name>` 进行验证：
 <div align="center">
-<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/modinfo-pl.png"/>
+<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/modinfo-pl.png" alt="pl2303 内核模块的 modinfo 命令输出"/>
 </div>
 
 

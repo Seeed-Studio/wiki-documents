@@ -24,7 +24,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 <!-- change image -->
 
 <div align="center">
-  <img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/1-reComputer-Mini-bundle.jpg"/>  
+  <img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/1-reComputer-Mini-bundle.jpg" alt="ボード、アクセサリ、パッケージを含む reComputer Mini バンドル"/>
 </div>
 
 reComputer Mini は NVIDIA Jetson Orin Nano/Orin NX モジュールを搭載した小型 AI コンピュータで、最大 100 TOPS の AI 性能を発揮します。底面には PCIe ポートを備え、豊富な拡張性を提供するとともに、柔軟なカスタマイズも可能です。本システムはドローン、パトロールロボット、配送ロボットなどの自律型マシンへの組み込みを想定して設計されています。54V DC 入力に直接対応しており、バッテリー駆動システムで幅広く利用できます。
@@ -226,23 +226,23 @@ reComputer Mini は NVIDIA Jetson Orin Nano/Orin NX モジュールを搭載し�
 ## ハードウェア概要
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/hardware_overview.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/hardware_overview.png" alt="ポートとコネクタを示す reComputer Mini ハードウェア概要"/>
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B1.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B1.png" alt="reComputer Mini のコネクタを示すハードウェア概要ビュー B1"/>
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B2.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B2.png" alt="reComputer Mini のポートを強調表示するハードウェア概要ビュー B2"/>
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B3.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B3.png" alt="reComputer Mini のインターフェースを示すハードウェア概要ビュー B3"/>
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B4.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B4.png" alt="reComputer Mini の部品を詳述するハードウェア概要ビュー B4"/>
 </div>
 
 ## JetPack OS のフラッシュ
@@ -392,7 +392,7 @@ Ubuntu ホストマシンでターミナルを開き、コマンド `sha256sum <
 <summary> 手順 </summary>
 
 <div align="center">
-  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/reComputer_mini_rec.png" />
+  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/reComputer_mini_rec.png" alt="USB-C による reComputer Mini 強制リカバリーモード接続" />
 </div>
 
 - **ステップ 1.**  USB2.0 DEVICE ポートと Ubuntu ホスト PC の間を USB Micro-B ケーブルで接続します。
@@ -412,7 +412,7 @@ Linux ホスト PC でターミナルウィンドウを開き、コマンド `ls
 以下の画像は Orin Nx 16GB の例です：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png" alt="ステップ 3 reComputer Mini を Force Recovery モードに入れる図"/>
 </div>
 <!-- 
 ### Flash to Jetson with Single Command
@@ -457,7 +457,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 書き込みプロセスが正常に完了すると、次のような出力が表示されます
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="ターミナルコマンド例 cd mfi_recomputer-orin-j401"/></div>
 
 :::note
 フラッシュコマンドの実行には 2〜10 分かかる場合があります。
@@ -466,7 +466,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 **ステップ 3:** ボード上の **DisplayPort 対応 USB Type-C** を使用して J401 をディスプレイに接続し、初期設定を完了します：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="reComputer Orin J401 用の JetPack 6 設定インターフェース"/>
 </div>
 
 :::info

@@ -1,6 +1,6 @@
 ---
-description: reComputer 上で Riva と Llama2 をデプロイ
-title: ローカル音声チャットボット
+description: Jetson reComputer は Riva ASR と Llama2 を使ってローカル音声チャットボットを実行し、オフライン音声認識、自然な応答、プライバシー重視の AI 会話を実現します。
+title: ローカル音声チャットボット向けに Jetson へ Riva と Llama2 をデプロイする
 keywords:
   - reComputer
   - LLM
@@ -23,7 +23,7 @@ AI 技術の急速な進化にともない、音声インタラクションは�
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/workflow.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/workflow.png" alt="マイク入力から TTS 出力までのローカル音声チャットボットのワークフロー図" />
 </div>
 
 本プロジェクトは、ローカルで動作する音声チャットボットを構築することで、こうした課題に対処することを目的としています。[Nvidia Riva](https://docs.nvidia.com/deeplearning/riva/user-guide/docs/quick-start-guide.html) と [Meta Llama2](https://huggingface.co/meta-llama) を活用し、安全・プライベートかつ高速応答の音声対話システムを実現します。
@@ -38,7 +38,7 @@ AI 技術の急速な進化にともない、音声インタラクションは�
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/jetson_agx_orin.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/jetson_agx_orin.jpg" alt="ローカル音声チャットボット用 Jetson AGX Orin 開発キットのハードウェア前提条件" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -62,7 +62,7 @@ AI 技術の急速な進化にともない、音声インタラクションは�
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_1.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_1.png" alt="Jetson AGX Orin に Riva Server をインストールするターミナルコマンド" />
 </div>
 
 **ステップ2.** NGC の API キーを取得します。
@@ -71,7 +71,7 @@ AI 技術の急速な進化にともない、音声インタラクションは�
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_2.png" alt="Docker コンテナとサービスを設定する Riva Server インストールスクリプトの出力" />
 </div>
 
 :::info
@@ -94,7 +94,7 @@ ngc config set
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_3.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_3.png" alt="音声モデルをダウンロードしサービスを起動する Riva Server セットアップログ" />
 </div>
 
 **ステップ4.** reComputer に Riva サーバーをインストールして起動します。
@@ -564,7 +564,7 @@ sudo bash riva_start.sh
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_4.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_4.png" alt="Riva Server 設定を Vim で編集し、ESC と Shift+Z Z の保存手順を表示" />
 </div>
 
 :::info
@@ -591,7 +591,7 @@ hugging face トークンは[こちら](https://huggingface.co/docs/hub/security
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/install_run_llm.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/install_run_llm.png" alt="Jetson AGX Orin でローカル LLM サーバーをインストールして起動するターミナル" />
 </div>
 
 :::info

@@ -1,6 +1,6 @@
 ---
-description: ノーコードエッジAIツール
-title: ノーコードエッジAIツール
+description: reComputer Jetson Nano 上にノーコードのエッジ AI 物体認識ワークフローをデプロイし、簡単なコマンドでライブ映像を監視して 3 つのブロックで結果を出力します。
+title: reComputer Jetson Nano でのノーコードエッジ AI 物体認識
 keywords:
   - Edge
   - reComputer Application
@@ -36,7 +36,7 @@ Jetson Nanoを搭載したreComputerで、迅速かつ簡単な物体認識を�
 
 この例では、新しいNVIDIA Jetsonシステムで必要なものをダウンロードしてインストールする方法を説明し、その後Edge AI Toolを開いてライブカメラで物体検出を実行します。以下は手順の概要です。
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/node-red/step.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/node-red/step.png" alt="reComputer Jetson Nano を接続するための初期準備ステップ" /></div>
 
 1. ダウンロードと展開
 2. ブロックの配置
@@ -55,11 +55,11 @@ Jetson Nanoを搭載したreComputerで、迅速かつ簡単な物体認識を�
   </thead>
   <tbody>
     <tr>
-      <td><img src="https://files.seeedstudio.com/wiki/node-red/reComputer-Jetson-Nano.jpg" width={210} /></td>
+      <td><img src="https://files.seeedstudio.com/wiki/node-red/reComputer-Jetson-Nano.jpg" width={210} alt="reComputer Jetson Nano エッジ AI ハードウェア概要" /></td>
       <td><a href="https://www.seeedstudio.com/Jetson-10-1-A0-p-5336.html">Jetson Nanoモジュール搭載reComputer J1010</a><br />または <br /><a href="https://www.seeedstudio.com/Jetson-10-1-H0-p-5335.html">Jetson Nanoモジュール搭載reComputer J1020</a></td>
     </tr>
     <tr>
-      <td><img src="https://files.seeedstudio.com/wiki/node-red/3.png" width={210} /></td>
+      <td><img src="https://files.seeedstudio.com/wiki/node-red/3.png" width={210} alt="Jetson Nano エッジ AI セットアップのハードウェア要件チェックリスト" /></td>
       <td>Logitech C270 HD Webcam<br />または<br /><a href="https://developer.nvidia.com/embedded/jetson-partner-supported-cameras?t1_camera-interface=USB&t1_max-resolution=4K&t1_supported-jetson-products=Nano" target="_blank" rel="noopener noreferrer">Jetsonでサポートされているその他のV4L2 USBカメラ</a></td>
     </tr>
   </tbody>
@@ -80,7 +80,7 @@ cat /etc/nv_tegra_release
 
 そして出力は次のようになります
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/node-red/check-jp-version.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/node-red/check-jp-version.png" alt="Jetson Nano で JetPack バージョンを確認するターミナルコマンド" /></div>
 
 **注意:** R32.7.1はJetPack 4.6.1に対応しています
 
@@ -115,11 +115,11 @@ sudo ./docker-ubuntu.sh
 
 IPアドレスにポート番号（1880）を加えてアドレスバーに入力することで、アクションページにアクセスすることもできます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/6.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/6.png" alt="配置可能なノーコード Edge AI ブロックがある Node-RED パレット" /></div>
 
 下図でEdge AI Toolの操作の配置を確認できます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/8.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/8.png" alt="パレットから AI ブロックを Node-RED キャンバスへドラッグしている様子" /></div>
 
 - **ブロックエリア：** このエリアには、ユーザーが操作できる多数のブロックが配置されています。
 
@@ -129,7 +129,7 @@ IPアドレスにポート番号（1880）を加えてアドレスバーに入�
 
 ブロックエリアには**seeed recomputer**というセクションがあり、これら3つのブロックの使用に焦点を当てます。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/7.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/7.png" alt="Edge AI 設定用の Node-RED ブロックプロパティパネル" /></div>
 
 - **video input：** このブロックはカメラ入力からビデオストリームを取得するために使用されます。このブロックはWebカメラやローカルV4L2 USBカメラなどを選択するように設定できます。
 
@@ -139,27 +139,27 @@ IPアドレスにポート番号（1880）を加えてアドレスバーに入�
 
 次に、ブロックの構成を見てみましょう。**video input**ブロックを例に取ります。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/12.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/12.png" alt="キャンバス上に配置して配線した複数の Edge AI ブロック" /></div>
 
 このブロックの左側には青い四角いエリアがあります。このエリアが隠れている場合、ビデオストリーミング入力がオフになっていることを意味します。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/11.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/11.png" alt="Edge AI 画像入力用に配置されたカメラブロック" /></div>
 
 このエリアが表示されている場合、ビデオストリーミング入力がオンになっていることを意味します。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/13.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/13.png" alt="物体検出ワークフロー用に選択されたモデルブロック" /></div>
 
 同様に、video viewブロックの右側にもこのような四角いブロックがあります。隠すとビデオストリーム出力の表示がオフになり、その逆も同様です。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/14.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/14.png" alt="検出結果を表示するよう設定された出力ブロック" /></div>
 
 ブロックの右上に青い点がある場合、これはブロックが編集されたがデプロイされていないことを示すリマインダーです。ちなみに、プロジェクト全体が実行され、ブロックでプログラムしてデプロイしてから結果が表示される必要があります。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/15.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/node-red/15.png" alt="ノーコード Edge AI ワークフローを実行するためのデプロイボタン" /></div>
 
 ブロックの右側にある灰色の四角は、ブロックが接続される場所です。ここで左マウスボタンをクリックして、次のブロックの左側の接続部分にドラッグすると、2つのブロックを接続してプログラムフローを形成できます。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/16.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/16.png" alt="Edge AI ワークフロー実行による Node-RED デバッグ出力" /></div>
 
 プログラムフローは**左から右**の順序で実行され、左側の接続部は右側の接続部にのみ接続できることに注意してください。
 
@@ -167,15 +167,15 @@ IPアドレスにポート番号（1880）を加えてアドレスバーに入�
 
 **object detection**のような2つの接続部を持つブロックは、ブロックに複数の異なる内容を出力できることを意味します。その後、ビデオストリームとログの両方を出力することが可能です。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/17.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/17.png" alt="Edge AI の検出ステータスを示すダッシュボード UI" /></div>
 
 ブロックの使用も非常に簡単で迅速です。左マウスボタンを長押しして使用したいブロックをドラッグし、メイン画面のプログラミングエリアにドラッグできます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/9.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/9.png" alt="ノーコード Edge AI ツールのブロックライブラリカテゴリ" /></div>
 
 上記のブロックの説明に基づいて、以下のような簡単なブロック手順を設計できます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/18.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/18.png" alt="ブロックが接続された完成済みのノーコード Edge AI ワークフロー" /></div>
 
 上記のプログラムは、カメラから入力ビデオストリームを取得し、モデル検出を使用してオブジェクトを認識した結果を入力するものです。
 
@@ -185,7 +185,7 @@ IPアドレスにポート番号（1880）を加えてアドレスバーに入�
 
 まず**video input**ブロックの設定から始めましょう。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/19.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/19.png" alt="物体検出のバウンディングボックス付きライブ映像" /></div>
 
 - **Device type：** ここでお持ちのカメラのタイプを設定できます。現在、webcamとlocal cameraの2種類のカメラがサポートされています。
 
@@ -193,13 +193,13 @@ IPアドレスにポート番号（1880）を加えてアドレスバーに入�
 
 - **URL：** Webカメラを選択した場合、VideoフィールドはURLになります。ここにWebカメラの入力ソースを入力してください。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/20.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/20.png" alt="検出された物体とスコアを一覧表示する結果パネル" /></div>
 
 - **Resolution：** ここでカメラの解像度を選択します。間違った解像度を選択すると、ランタイムエラーが発生する可能性があります。
 
 **object detection**ブロックの設定は以下の通りです。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/21.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/21.png" alt="Edge AI 物体検出の注釈付き画像フレーム" /></div>
 
 - **Model name：** ここでオブジェクト認識のモデル名を選択します。現在はCOCOデータセットのみがサポートされています。
 
@@ -215,15 +215,15 @@ IPアドレスにポート番号（1880）を加えてアドレスバーに入�
     - 画像あたり5キャプション
     - キーポイント付き250,000人
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/node-red/22.png"/></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/node-red/22.png" alt="FPS とレイテンシを表示する性能指標パネル"/></div>
 
 完了したら、インターフェースの右上角にある**deploy**ボタンをクリックすると、プログラムストリームが実行を開始します。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/23.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/23.png" alt="検出された対象物体によってトリガーされたアラートパネル" /></div>
 
 すべてが正常であれば、ビデオストリームによって識別されたオブジェクトがボックスで囲まれ、信頼度の値が与えられているのを確認できます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/24.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/24.png" alt="Edge AI ワークフローから保存された検出出力" /></div>
 
 ## 詳細な操作
 
@@ -237,15 +237,15 @@ IPアドレスにポート番号（1880）を加えてアドレスバーに入�
 
 右側のSetup Areaには、その他のオプション用のボタンがあり、**Manage palette**を選択します。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/25.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/25.png" alt="Edge AI ツールの Blocks ダウンロードインターフェース" /></div>
 
 ポップアップページでは、インストールされたブロックを確認でき、**Install**を選択してより多くのブロックをダウンロードできます。ここでは、メールボックスブロックを例に取ります。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/27.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/27.png" alt="追加ブロックを Node-RED パレットにダウンロードしている様子" /></div>
 
 インストール後、新しくインストールされたブロックはブロックセクションの下部で確認できます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/30.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/30.png" alt="Node-RED パレットに表示されたインストール済み Edge AI ブロック" /></div>
 
 ### 他のプロジェクトのインポート
 
@@ -253,11 +253,11 @@ IPアドレスにポート番号（1880）を加えてアドレスバーに入�
 
 右側のSetup Areaには、その他のオプション用のボタンがあり、**Import**を選択します。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/33.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/node-red/33.png" alt="エッジ AI ワークフローファイルのプロジェクトインポートダイアログ" /></div>
 
 次に、ポップアップウィンドウで共有または取得したコードを貼り付けることができます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/34.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/34.png" alt="Edge AI プロジェクトをインポートするための JSON ファイル選択" /></div>
 
 この例では、カメラを通じて誰かが環境に入ったかどうかをリアルタイムで検出し、人が検出された場合にメール通知を送信する機能に焦点を当てた素晴らしいプロジェクトを共有します。
 
@@ -408,17 +408,17 @@ IPアドレスにポート番号（1880）を加えてアドレスバーに入�
 
 すべての準備が整うと、ブロックプログラムが動作し、アクティビティを検出したときにメールを送信します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/36.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/36.png" alt="Node-RED キャンバスに表示されたインポート済みエッジ AI プロジェクト" /></div>
 
 このプロジェクトでは、**switch** と **email** という2つの新しいブロックが使用されています。
 
 switchビルディングブロックは、設定した判定情報に基づいてプログラムの進行を制御する場所です。例えば、このプログラムではswitchブロックに **person intrusion detected** という名前を付け、プロパティ **payload.labels** を記入しています。**payload.labels** は前のブロック **object detection** のキー値です。プロパティの値が **person** と等しい場合、switch後に接続されたブロックが実行されます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/31.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/31.png" alt="既存の Edge AI ワークフローをインポートするために使うプロジェクト一覧" /></div>
 
 emailブロックの設定はもう少し簡単で、メールボックスがサポートするプロトコルに応じて、メッセージを受信したいメールアドレスとサーバーアドレスを記入するだけです。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/32.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/32.png" alt="Edge AI プロジェクトをインポートした後の確認メッセージ" /></div>
 
 もちろん、コードを直接コピーしてコードの変更を完了すれば、ブロックにさらなる変更を加える必要はありません。グラフィカルインターフェースの使用に慣れている場合は、ブロック設定でこれらの要素の設定を完了することもできます。
 
@@ -442,7 +442,7 @@ sudo docker-compose --file docker-compose.yaml up
 sudo docker image ls
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/37.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/37.png" alt="結果欠落やエラーのトラブルシューティング用ノーコード Edge AI デバッグ画面" /></div>
 
 インストールが画像と一致している場合は、以下のコマンドを使用して起動したdockerの実行状態を確認してください。
 
@@ -450,7 +450,7 @@ sudo docker image ls
 sudo docker ps
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/38.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/node-red/38.png" alt="結果を確認できないときのノーコード Edge AI ツールのデバッグログまたはエラー表示" /></div>
 
 上記の画像のようにdockerが開始されていない場合は、dockerを再起動するか、デバイスのモデルとシステムバージョンが要件に一致しているかを確認してください。
 

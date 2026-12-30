@@ -1,5 +1,5 @@
 ---
-title: "M05 三维重建与 SLAM"
+title: "面向移动机器人的 Jetson M05 三维重建与 SLAM"
 description: "移动机器人全栈课程：M05 三维重建与 SLAM"
 keywords:
   - reComputer

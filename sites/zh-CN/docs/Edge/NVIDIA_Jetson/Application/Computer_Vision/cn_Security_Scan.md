@@ -1,6 +1,6 @@
 ---
-description: 安全X光扫描刀具检测
-title: 安全X光扫描刀具检测
+description: 使用 Triton Inference Server 在 reComputer Jetson 上部署刀具检测模型，扫描 X 光安检图像，并为机场或交通检查站标记危险物品。
+title: 使用 Triton Server 的 reComputer Jetson 刀具检测安检扫描
 keywords:
   - Edge
   - reComputer Application
@@ -45,7 +45,7 @@ url: https://wiki.seeedstudio.com/cn/Security_Scan/
 
 两个Raspberry Pi和reComputer应该通电，并且它们都应该在**同一个网络**下。在这个项目中，我们使用两个Raspberry Pi来模拟安检设备的工作，因为在大多数情况下，安检设备是由多个设备使用的。因此，两个
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_23.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_23.png" alt="包含 Raspberry Pi、摄像头和刀具检测组件的 X 射线扫描仪硬件设置" /></div>
 
 只使用一个Raspberry Pi也可以应用于这个项目。然而，在两个设备上同时进行刀具检测演示可以更好地展示Triton推理服务器的动态批处理能力。在接下来的说明中，我们将介绍如何在Raspberry Pi和reComputer J1010上设置软件。
 
@@ -59,7 +59,7 @@ url: https://wiki.seeedstudio.com/cn/Security_Scan/
 
 **步骤1.** 从[官方网站](https://www.raspberrypi.com/documentation/computers/getting-started.html#using-network-installation)安装Raspbian Buster系统并进行基本配置。在这个项目中，我们使用RASPBERRY PI OS（64位）作为我们的操作系统。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_1.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_1.png" alt="用于安全 X 光扫描刀具检测的 SD 卡 Raspberry Pi OS 安装" /></div>
 
 **步骤2.** 配置Raspberry Pi SSH端口（可选）。
 
@@ -67,7 +67,7 @@ url: https://wiki.seeedstudio.com/cn/Security_Scan/
 
 > 注意：确保PC和Raspberry Pi在同一个局域网下。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_7.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_7.png" alt="设置过程中已连接显示器、键盘、鼠标和摄像头的 Raspberry Pi" /></div>
 
 **步骤3.** 配置Python环境。
 
@@ -83,7 +83,7 @@ url: https://wiki.seeedstudio.com/cn/Security_Scan/
 
 >注意：在安装Pytorch之前，我们必须检查Raspbian版本。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_10.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_10.png" alt="用于安全X光扫描刀具检测设置的 Raspberry Pi 终端命令" /></div>
 
 执行以下命令安装Pytorch：
 
@@ -118,7 +118,7 @@ import torch as tr
 print(tr.__version__)
 ```
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_11.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_11.png" alt="清理 Raspberry Pi SD 卡并删除临时安装文件" /></div>
 
 >注意：适用于树莓派 4 的 PyTorch 轮子可以在 [https://github.com/Qengineering/PyTorch-Raspberry-Pi-64-OS](https://github.com/Qengineering/PyTorch-Raspberry-Pi-64-OS) 找到
 
@@ -126,7 +126,7 @@ print(tr.__version__)
 
 我们可以执行 `pip3 install tritonclient[all]` 来下载 Tritonclient。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_9.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_9.png" alt="安全X光扫描设置完成后移除 Raspberry Pi 软件包和缓存" /></div>
 
 **TorchVision**
 
@@ -141,13 +141,13 @@ sudo -H pip3 install torchvision-0.12.0a0+9b5a3fe-cp39-cp39-linux_aarch64.whl
 rm torchvision-0.12.0a0+9b5a3fe-cp39-cp39-linux_aarch64.whl
 ```
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_12.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_12.png" alt="清理过程中删除旧的 Security Xray Scan 模型文件和日志" /></div>
 
 **OpenCV**
 
 我们可以直接执行 `pip3 install opencv-python` 来安装 OpenCV：
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_13.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_13.png" alt="部署 reComputer 前对 Raspberry Pi 工作区的最终清理" /></div>
 
 ### 设置 reComputer J1010
 
@@ -157,7 +157,7 @@ rm torchvision-0.12.0a0+9b5a3fe-cp39-cp39-linux_aarch64.whl
 
 **步骤 2.** 在 "home/server/docs/examples/model_repository" 中创建一个新文件夹 "opi/1"，然后下载训练好并转换的 [model.onnx](https://drive.google.com/file/d/1RcHK_gthCXHsJLeDOUQ6c3r0RlAUgRfV/view?usp=sharing) 并将其放入 "1" 文件夹中。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_15.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_15.jpg" alt="reComputer J1010 用于 Security Xray Scan 的电源、网络和 USB 连接" /></div>
 
 >如果您需要另一个通用服务器，可以执行以下步骤。
 
@@ -171,7 +171,7 @@ sh fetch_models.sh
 
 **步骤 3.** 安装适用于 JetPack 4.6.1 的 Triton 发行版，该版本在附加的 tar 文件中提供：[tritonserver2.21.0-jetpack5.0.tgz](https://github.com/triton-inference-server/server/releases/download/v2.19.0/tritonserver2.19.0-jetpack4.6.1.tgz)。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_16.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_16.png" alt="reComputer J1010 端口布局，含 HDMI、USB、Ethernet 和摄像头" /></div>
 
 这里的 tar 文件包含 Triton 服务器可执行文件和共享库，包括 C++ 和 Python 客户端库以及示例。有关如何在 JetPack 上安装和使用 Triton 的更多信息，您可以参考[这里](https://github.com/triton-inference-server/server/blob/r22.04/docs/jetson.md)。
 
@@ -184,7 +184,7 @@ cd ~/TritonServer/bin
 ./tritonserver --model-repository=/home/seeed/server/docs/examples/model_repository --backend-directory=/home/seeed/TritonServer/backends --strict-model-config=false --min-supported-compute-capability=5.3
 ```
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_17.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_17.png" alt="reComputer J1010 用于 Security Xray Scan Knife Detection 的终端设置" /></div>
 
 现在，我们已经完成了所有的准备工作。
 
@@ -209,21 +209,21 @@ git clone https://github.com/LemonCANDY42/OPIXray.git
 - `cd OPIXray/DOAM`
 - `mkdir weights`
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_19.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_19.png" alt="Security Xray Scan 程序界面正在检测传送带上的刀具" /></div>
 
 3. 创建一个新的"Dataset"文件夹来存储[X射线图像数据集](https://drive.google.com/file/d/12moaa-ylpVu0KmUCZj_XXeA5TxZuCQ3o/view?usp=sharing)。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_20.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_20.png" alt="Security Xray Scan 中显示刀具检测边界框的实时摄像头画面" /></div>
 
 **步骤 2.** 运行推理模型。
 
 执行 `python OPIXray_grpc_image_client.py -u 192.168.8.230:8001 -m opi Dataset`
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_21.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan_21.png" alt="检测到刀具时 Security Xray Scan 的警报界面" /></div>
 
 结果将如下图所示：
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan22.jpg" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan22.jpg" alt="刀具检测操作期间 Security Xray Scan 程序的日志输出" /></div>
 
 ## 故障排除
 

@@ -24,7 +24,7 @@ url: https://wiki.seeedstudio.com/cn/run_zero_shot_detection_on_recomputer/
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig1.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig1.gif" alt="reComputer 介绍用的零样本检测概览图" />
 </div>
 
 ## 要求
@@ -33,7 +33,7 @@ url: https://wiki.seeedstudio.com/cn/run_zero_shot_detection_on_recomputer/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="用于系统要求展示的 reComputer J4012 硬件设备" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -102,7 +102,7 @@ sudo docker ps
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig2.png" alt="在 reComputer 上运行零样本检测的入门设置流程" />
 </div>
 
 ## 添加 RTSP 流输入

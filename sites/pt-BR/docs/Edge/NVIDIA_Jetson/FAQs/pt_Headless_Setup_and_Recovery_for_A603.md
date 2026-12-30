@@ -1,6 +1,6 @@
 ---
 description: executar a placa carrier Jetson A603 totalmente sem cabeça via USB, compartilhar a internet do host com ela e recuperar de configurações de boot com falha sem um teclado
-title: Configuração Headless, Compartilhamento de Internet e Recuperação de Boot para a A603
+title: Configuração headless, compartilhamento de internet e recuperação de inicialização do Jetson A603
 keywords:
   - reComputer
   - A603

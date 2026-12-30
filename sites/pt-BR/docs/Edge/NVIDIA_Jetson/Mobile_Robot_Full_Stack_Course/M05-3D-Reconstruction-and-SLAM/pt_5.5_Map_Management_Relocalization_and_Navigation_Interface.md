@@ -1,5 +1,5 @@
 ---
-title: "5.5 Gerenciamento de mapas, relocalização e interfaces de mapas de navegação"
+title: "Gerenciamento de mapas, relocalização e interfaces de mapas de navegação no Jetson"
 description: "Curso completo de robótica móvel: 5.5 Gerenciamento de mapas, relocalização e interfaces de mapas de navegação"
 keywords:
   - reComputer

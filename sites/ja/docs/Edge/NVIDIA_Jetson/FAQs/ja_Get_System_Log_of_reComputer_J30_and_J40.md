@@ -34,10 +34,10 @@ url: https://wiki.seeedstudio.com/ja/get_the_system_log_of_recomputer_j30_and_j4
 2. USB2TTLモジュールをシリアルポートデバッグツールがインストールされたコンピュータに接続します。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/hardware_connection.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/hardware_connection.png" alt="システムログ取得用の reComputer J30/J40 ハードウェア接続図"/>
 </div>
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/pin.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/pin.png" alt="シリアルシステムログ接続用の reComputer J30/J40 デバッグ UART ピン配置"/>
 </div>
 
 ## システムログの取得
@@ -49,13 +49,13 @@ url: https://wiki.seeedstudio.com/ja/get_the_system_log_of_recomputer_j30_and_j4
 :::
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/com.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/com.png" alt="システムログ用の reComputer シリアル COM ポートを表示する Windows デバイスマネージャー"/>
 </div>
 
 **Setp2.** シリアルポートデバッグツールを開き、シリアルポート番号を設定し、ボーレートを`115200`に設定します。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/config_serial.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/config_serial.png" alt="システムログを取得するための reComputer COM ポート向け PuTTY シリアル設定"/>
 </div>
 
 **Setp3.** Jetsonの電源を入れます。すべてが正常に動作している場合、シリアルポートデバッグツールウィンドウにシステムブートログが表示されます。

@@ -1,6 +1,6 @@
 ---
 description: 本常见问题解答说明了 JetPack 7.2 对 Jetson AGX Orin 的关键变更，总结了 Seeed 对 JetPack 7.2 与 JetPack 6.2 推理性能的对比结果，并展示了如何使用 Seeed Jetson DevelopTool 进行升级。
-title: JetPack 7.2 深度解析
+title: JetPack 7.2 Jetson AGX Orin 推理升级常见问题
 keywords:
   - Jetson
   - JetPack 7.2
@@ -32,7 +32,7 @@ import Head from '@docusaurus/Head';
 Seeed 使用的测试平台是 reComputer Jetson AGX Orin Developer Kit GMSL Bundle。
 
 <div align="center">
-  <img width={800} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/1/-/1-e26020301-recomputer-jetson-agx-orin_-developer-kit-gmsl-bundle.jpg" />
+  <img width={800} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/7f7f32ef807b8c2c2215b49801c56084/1/-/1-e26020301-recomputer-jetson-agx-orin_-developer-kit-gmsl-bundle.jpg" alt="用于 JetPack 推理的 reComputer Jetson AGX Orin 开发者套件 GMSL 套装" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -109,7 +109,7 @@ Seeed 使用 JetPack 6.2 和 JetPack 7.2 软件环境以及相同的大语言模
 Seeed Jetson DevelopTool 为 Jetson 固件下载、烧录、设备连接和 OTA 操作提供了引导式工作流。
 
 <div align="center">
-  <img width={800} src="https://files.seeedstudio.com/wiki/flash-page.png" />
+  <img width={800} src="https://files.seeedstudio.com/wiki/flash-page.png" alt="Seeed Jetson DevelopTool 中的 JetPack 7.2 烧录进度页面" />
 </div>
 
 对于 JetPack 6.x 到 JetPack 7.x 这类大版本迁移，除非 Seeed 明确为你的具体产品和源镜像提供了经过验证的 OTA 路径，否则建议执行完整烧录。

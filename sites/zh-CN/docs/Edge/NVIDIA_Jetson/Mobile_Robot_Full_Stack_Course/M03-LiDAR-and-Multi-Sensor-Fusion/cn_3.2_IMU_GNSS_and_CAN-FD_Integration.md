@@ -1,5 +1,5 @@
 ---
-title: "3.2 集成 IMU、GPS 和 CAN-FD 传感器"
+title: "Jetson IMU、GPS 与 CAN-FD 传感器集成"
 description: "移动机器人全栈课程：3.2 集成 IMU、GPS 和 CAN-FD 传感器"
 keywords:
   - reComputer

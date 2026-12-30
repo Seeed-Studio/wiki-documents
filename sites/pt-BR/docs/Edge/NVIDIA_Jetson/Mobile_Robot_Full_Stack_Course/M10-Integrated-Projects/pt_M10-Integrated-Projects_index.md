@@ -1,6 +1,6 @@
 ---
-title: "M10 Projetos finais"
-description: "Curso completo de robótica móvel: M10 Projetos finais"
+title: "Projetos finais integrados M10 de robô móvel Jetson"
+description: "Os projetos finais M10 do robô móvel Jetson fornecem código e configurações do GitHub para detecção de bananas baseada em câmera, navegação que considera cercas e tarefas de pick-and-place limitadas pela garra."
 keywords:
   - reComputer
   - Jetson

@@ -1,5 +1,5 @@
 ---
-title: "M05 Reconstrução 3D e SLAM"
+title: "Reconstrução 3D e SLAM M05 no Jetson para robôs móveis"
 description: "Curso completo de robótica móvel: M05 Reconstrução 3D e SLAM"
 keywords:
   - reComputer

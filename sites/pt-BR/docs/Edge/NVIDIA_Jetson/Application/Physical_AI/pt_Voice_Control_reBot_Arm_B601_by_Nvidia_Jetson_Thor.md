@@ -20,7 +20,7 @@ updatedAt: '2026-08-11'
 Os Large Language Models (LLMs) estão tornando os sistemas robóticos mais intuitivos ao permitir interação em linguagem natural. Combinados com visão robótica e planejamento de preensão, os usuários podem controlar robôs usando comandos de voz simples.
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_controlled_rebot_arm/cover_page.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_controlled_rebot_arm/cover_page.png" alt="Capa de Voice Control reBot Arm B601 usando Nvidia Jetson Thor" />
 </div>
 Neste tutorial, vamos implantar um sistema completo de preensão robótica controlado por voz na plataforma NVIDIA Jetson Thor. 
 
@@ -36,7 +36,7 @@ Neste tutorial, vamos implantar um sistema completo de preensão robótica contr
 ## Fluxo de trabalho
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_controlled_rebot_arm/workflow.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/voice_controlled_rebot_arm/workflow.png" alt="Diagrama de fluxo de trabalho para controlar por voz o reBot Arm B601 com Jetson Thor" />
 </div>
 
 ## Preparação de hardware
@@ -62,22 +62,22 @@ Neste tutorial, vamos implantar um sistema completo de preensão robótica contr
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/img_v3_0210p_67d75fe6-a1fe-40a9-b025-ac92efb1bbbg_1.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/img_v3_0210p_67d75fe6-a1fe-40a9-b025-ac92efb1bbbg_1.jpg" style={{width:400, height:'auto'}} alt="Hardware necessário: conjunto do braço robótico reBot Arm B601"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}} alt="Hardware necessário: componentes do kit reBot Arm B601 dispostos"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-101090144--orbbec-gemini-2-3d-camera.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-101090144--orbbec-gemini-2-3d-camera.jpg" style={{width:400, height:'auto'}} alt="Câmera 3D Orbbec Gemini 2 listada no hardware necessário"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/img_v3_0210h_1e029c0a-706b-4f38-a34b-0255801987bg.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/img_v3_0210h_1e029c0a-706b-4f38-a34b-0255801987bg.jpg" style={{width:400, height:'auto'}} alt="Módulo Nvidia Jetson Thor como hardware necessário para reBot Arm B601"/>
             </div>
         </td>
     </tr>

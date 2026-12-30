@@ -1,6 +1,6 @@
 ---
 description: Seeed Jetson DevelopTool の Flash Center を使用して、Seeed Studio Jetson デバイスに JetPack ファームウェアを書き込むためのステップバイステップガイドです。
-title: ファームウェアのフラッシュ
+title: Seeed Flash Center で Jetson ファームウェアを書き込む
 keywords:
   - reComputer
   - Jetson
@@ -20,7 +20,7 @@ url: https://wiki.seeedstudio.com/ja/jetson_developtool_flash_firmware/
 
 **Flash Center** モジュールを使うと、公式 JetPack ファームウェアを、サポートされている任意の Seeed Studio Jetson デバイスに対して 1 つのワークフローでダウンロードおよびフラッシュできます — コマンドラインの BSP スクリプトは不要です。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}} alt="ファームウェアフラッシュタスクを管理する Flash Center インターフェース"/></div>
 
 ## デモ：フルフラッシュチュートリアル
 
@@ -41,7 +41,7 @@ url: https://wiki.seeedstudio.com/ja/jetson_developtool_flash_firmware/
 
 **Flash Center** タブで、デバイスモデル（例：`J4012s`）と、ドロップダウンから対象の L4T バージョンを選択します。完全な互換性リストについては [Supported Devices](/ja/jetson_developtool_supported_devices) を参照してください。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}} alt="フラッシュワークフロー ステップ 1：対象デバイスの選択"/></div>
 
 **ステップ 2. ファームウェアをダウンロードして検証します。**
 
@@ -51,7 +51,7 @@ url: https://wiki.seeedstudio.com/ja/jetson_developtool_flash_firmware/
 - SHA256 チェックサムでダウンロードの完全性を検証します
 - BSP を自動的に展開します
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}} alt="フラッシュワークフロー ステップ 1：ボードサポートパッケージの準備"/></div>
 
 **ステップ 3. デバイスをリカバリーモードにします。**
 

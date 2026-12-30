@@ -19,7 +19,7 @@ url: https://wiki.seeedstudio.com/es/rtl8822ce_wireless_module_for_jetson/
 ---
 
 <div align="center">
-  <img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/RTL8822CE_Wireless_NIC_for_Jetson.png"/>
+  <img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/RTL8822CE_Wireless_NIC_for_Jetson.png" alt="Módulo NIC inalámbrico RTL8822CE para placas portadoras Jetson"/>
 </div>
 
 
@@ -108,7 +108,7 @@ Paso 1. Prepara todos los materiales que se utilizarán.
 Paso 2. Inserta el módulo inalámbrico en el puerto M.2 Key E.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/rtl8822ce.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/wifi/rtl8822ce.jpg" alt="Módulo inalámbrico RTL8822CE conectado al hardware Jetson"/>
 </div>
 
 ## Configurar el Módulo Inalámbrico
@@ -116,7 +116,7 @@ Paso 2. Inserta el módulo inalámbrico en el puerto M.2 Key E.
 Podemos acceder directamente al escritorio de Jetson y conectarnos a la red wifi a través de `Settings` --> `WiFi`.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/Hard_ware/Infineon_wifi_module/connect_to_wifi.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/Hard_ware/Infineon_wifi_module/connect_to_wifi.png" alt="Pantalla de conexión WiFi del escritorio de Jetson seleccionando la red RTL8822CE"/>
 </div>
 
 También podemos configurar Bluetooth a través de `Settings` --> `Bluetooth`.
@@ -125,7 +125,7 @@ También podemos configurar Bluetooth a través de `Settings` --> `Bluetooth`.
 Adicionalmente, podemos configurar el módulo inalámbrico a través de la línea de comandos, como usar el comando `bluetoothctl` para configurar dispositivos Bluetooth.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png" alt="Interfaz de prueba Bluetooth en reComputer J401 con RTL8822CE"/>
 </div>
 
 :::

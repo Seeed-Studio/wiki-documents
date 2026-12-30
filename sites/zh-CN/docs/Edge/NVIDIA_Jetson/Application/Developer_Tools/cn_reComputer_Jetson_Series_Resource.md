@@ -1,5 +1,5 @@
 ---
-description: Jetson 资源
+description: NVIDIA Jetson 模块和开发者套件共用同一套软件栈，包含用于边缘 AI 开发的 JetPack SDK、CUDA-X 库和 Jetson Linux 驱动。
 title: Jetson 资源
 keywords:
   - Edge

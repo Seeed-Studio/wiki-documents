@@ -1,6 +1,6 @@
 ---
-description: Descreve as diferenças no L4T entre a Seeed e a NVIDIA
-title: Diferenças no L4T entre a Seeed e a NVIDIA
+description: As diferenças do BSP L4T do Jetson comparam os drivers e recursos da Seeed com as versões oficiais do NVIDIA Linux for Tegra 35.3.1, 35.5, 36.3, 36.4 e 36.4.3.
+title: Diferenças do BSP L4T do Jetson entre Seeed e NVIDIA
 keywords:
   - jetson
   - BSP

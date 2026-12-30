@@ -1,6 +1,6 @@
 ---
 description: NVIDIA Jetsonデバイス上でのalwaysAIを使用したデータアップロードとラベル付け
-title: alwaysAIの始め方
+title: NVIDIA Jetson デバイスでの alwaysAI 入門
 tags:
   - データラベリング
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/ja/alwaysAI-Jetson-Getting-Started/
 
 # NVIDIA® JetsonデバイスでのalwaysAIの始め方
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/thumb-5.gif"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/thumb-5.gif" alt="ダッシュボードとデバイスを含む alwaysAI Jetson 入門サムネイル"/></div>
 
 [alwaysAI](https://alwaysai.co)は、NVIDIA® Jetsonデバイスなどのエッジデバイス上で機械学習アプリケーションを作成・デプロイするための重要なコンピュータビジョン開発プラットフォームです。これらのアプリケーションの開発とデプロイは非常に複雑で時間がかかり、一般的な開発者よりも専門家により関連性があり、アクセスしやすい膨大なコンピュータビジョン技術と手法の深い知識が必要です。alwaysAIはこれらの障壁を取り除き、コンピュータビジョンアプリの作成を簡単、高速、効果的にします。
 
@@ -123,7 +123,7 @@ su - $USER
 docker run hello-world
 ```
 
-<div align="center"><img width= "{630}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/2.png"/></div>
+<div align="center"><img width= "{630}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/2.png" alt="Jetson デバイスで alwaysAI 環境をセットアップしているターミナルのスクリーンショット"/></div>
 
 ### alwaysAIアカウントにサインアップ
 
@@ -137,17 +137,17 @@ docker run hello-world
 
 **ステップ1.** [alwaysAIダッシュボード](https://console.alwaysai.co/dashboard)にアクセスし、**New Project**ボタンをクリックして新しいプロジェクトを作成します
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/4.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/4.png" alt="名前とテンプレート欄を備えた alwaysAI ダッシュボードの Create Project フォーム"/></div>
 
 **ステップ2.** 開始テンプレートとして**Object Detection**を選択し、プロジェクト名を入力して**Create Project**をクリックします
 
-<div align="center"><img width="{550}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/5.png"/></div>
+<div align="center"><img width="{550}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/5.png" alt="alwaysAI ダッシュボードのプロジェクトテンプレート選択リスト"/></div>
 
 **ステップ3.** **Click Here To View Your Project**をクリックして、新しく作成されたプロジェクトに入ります
 
 これで、使用されているモデルやその他の有用な詳細など、新しく作成されたプロジェクトに関する情報が表示されます
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/6.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/6.png" alt="alwaysAI ダッシュボードでの作成後のプロジェクト概要"/></div>
 
 デフォルトの**Object Detection Project**では、**Pascal VOCデータセット**で訓練された**mobilenet_ssd**がモデルとして使用されています。これは、このアプリケーションが人、鳥、猫、牛、犬、馬、羊、飛行機、自転車、ボート、バス、車、オートバイ、電車、ボトル、椅子、ダイニングテーブル、鉢植え植物、ソファ、テレビ/モニターなどの**20のオブジェクトクラス**を認識できることを意味します。
 
@@ -155,21 +155,21 @@ docker run hello-world
 
 **ステップ4.** モデルの横にある3つの点をクリックし、**Delete**をクリックします
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/32.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/32.png" alt="alwaysAI ダッシュボードのプロジェクトエディターとワークフローブロック"/></div>
 
 **ステップ5.** **Add New Model**をクリックし、**Go to Model Catalog**をクリックしてalwaysAI Model Catalogに入ります
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/33.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/33.png" alt="alwaysAI ダッシュボードのブロック設定パネル"/></div>
 
 **ステップ6.** 検索ボックスに**ssd_mobilenet_v1_coco_2018_01_28_xavier_nx**と入力し、**+ Use this Model**をクリックします
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/34.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/34.png" alt="alwaysAI ダッシュボードのモデル選択ドロップダウン"/></div>
 
 このモデルは**COCOデータセット**で訓練されており、人、自転車、車、オートバイ、飛行機、バス、電車、トラック、ボート、信号機、消火栓、停止標識、パーキングメーター、ベンチ、鳥、猫、犬、馬、羊、牛、象、熊、シマウマ、キリン、バックパック、傘、ハンドバッグ、ネクタイ、スーツケース、フリスビー、スキー、スノーボード、スポーツボール、凧、野球バット、野球グローブ、スケートボード、サーフボード、テニスラケット、ボトル、ワイングラス、カップ、フォーク、ナイフ、スプーン、ボウル、バナナ、りんご、サンドイッチ、オレンジ、ブロッコリー、にんじん、ホットドッグ、ピザ、ドーナツ、ケーキ、椅子、ソファ、鉢植え植物、ベッド、ダイニングテーブル、トイレ、テレビ、ラップトップ、マウス、リモコン、キーボード、携帯電話、電子レンジ、オーブン、トースター、シンク、冷蔵庫、本、時計、花瓶、はさみ、テディベア、ヘアドライヤー、歯ブラシなどの**80のオブジェクトクラス**を認識できます
 
 **ステップ7.** 以前に作成したプロジェクト（この場合はMy First Project）を選択し、**Add To Project**をクリックします
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/35.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/35.png" alt="alwaysAI ダッシュボードのプロジェクト公開ボタン"/></div>
 
 これで、プロジェクトにモデルを正常に追加できました！
 
@@ -189,27 +189,27 @@ aai app configure
 
 **ステップ 2.** alwaysAIダッシュボードで以前作成したプロジェクトを選択します
 
-<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/7.png"/></div>
+<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/7.png" alt="alwaysAI の deploy コマンドを実行する開発用コンピューター上のターミナル"/></div>
 
 **ステップ 3.** **宛先**として**リモートデバイス**を選択します
 
-<div align="center"><img width= "{600}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/8.png"/></div>
+<div align="center"><img width= "{600}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/8.png" alt="alwaysAI ダッシュボードでのデプロイ用デバイス選択"/></div>
 
 **ステップ 4.** **Y**を押してプライベートキーファイルを作成します
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/9.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/9.png" alt="alwaysAI ダッシュボードの Jetson デバイス接続状態"/></div>
 
 **ステップ 5.** **新しいデバイスを追加**をクリックして、Jetsonデバイスをリモートデバイスとして追加します
 
-<div align="center"><img width="{570}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/10.png"/></div>
+<div align="center"><img width="{570}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/10.png" alt="Jetson デバイスのデプロイ進捗ダイアログ"/></div>
 
 **ステップ 6.** **デバイスモード**として**開発**を選択します
 
-<div align="center"><img width="{570}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/11.png"/></div>
+<div align="center"><img width="{570}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/11.png" alt="Jetson での alwaysAI デプロイ中のターミナルログ"/></div>
 
 **ステップ 7.** **デバイス名**を入力します
 
-<div align="center"><img width="{500}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/36.png"/></div>
+<div align="center"><img width="{500}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/36.png" alt="alwaysAI ダッシュボードのデプロイページとプロジェクト状態"/></div>
 
 **ステップ 8.** 以下のようにJetsonデバイスの**ユーザー名**と**ホスト名/IPアドレス**を入力します
 
@@ -217,7 +217,7 @@ aai app configure
 lakshanthad@192.168.2.156
 ```
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/37.png"/></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/37.png" alt="alwaysAI ダッシュボードの Jetson デバイス詳細パネル"/></div>
 
 :::note
 ここでJetsonデバイスのユーザー名は**lakshanthad**で、IPアドレスは**192.168.2.156**です
@@ -225,15 +225,15 @@ lakshanthad@192.168.2.156
 
 **ステップ 9.** プロンプトが表示されたら、Jetsonデバイスの**パスワード**を入力します
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/38.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/38.png" alt="alwaysAI ダッシュボードのプロジェクト実行ボタン"/></div>
 
 **ステップ 10.** アプリを実行する**場所**を尋ねられたら、デフォルトの場所のままにして**ENTER**を押します。ここではデフォルトの場所が**alwaysai/test**に設定されています。これはJetsonデバイス内のプロジェクトディレクトリです
 
-<div align="center"><img width="{750}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/39.png"/></div>
+<div align="center"><img width="{750}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/39.png" alt="デプロイ済みプロジェクトのライブビデオプレビューパネル"/></div>
 
 これで、開発用コンピューターからSSH経由でJetsonデバイス上のプロジェクトを正常に初期化できました
 
-<div align="center"><img width="{750}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/17.png"/></div>
+<div align="center"><img width="{750}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/17.png" alt="ライブカメラ映像上の物体検出オーバーレイ"/></div>
 
 Jetsonデバイスにアプリをインストールする前に、メインコードでモデル名と推論エンジンタイプを変更するために小さな変更を行う必要があります。
 
@@ -253,7 +253,7 @@ aai app install
 
 正常にインストールされた場合、以下の出力が表示されます
 
-<div align="center"><img width= "{600}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/40.png"/></div>
+<div align="center"><img width= "{600}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/40.png" alt="alwaysAI ダッシュボードのデプロイ成功通知"/></div>
 
 :::note
 この段階でエラーが発生した場合は、まず `aai app install --clean` メソッドを使用して再デプロイを試すことができます。jetpackバージョンが**要求されたバージョン4.6**であることを再確認してください。これは `sudo apt-cache show nvidia-jetpack` コマンドを入力することで確認できます。バージョン番号が正しい場合は、**Jetson SDKコンポーネント**と共にJetsonシステムのインストールを完了したことを確認してください。これにより、ほとんどの問題を解決できます。
@@ -273,7 +273,7 @@ aai app start
 
 コマンドラインで以下の出力が表示されます
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/41.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/41.png" alt="検出された物体の周囲にバウンディングボックスを表示するライブカメラ映像"/></div>
 
 **ステップ 3.** Webブラウザを開き、**http://localhost:5000** と入力してビデオストリームを開きます
 
@@ -281,11 +281,11 @@ aai app start
 http://localhost:5000
 ```
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/person-small.gif"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/person-small.gif" alt="バウンディングボックス付きの小さな人物検出サムネイル"/></div>
 
 ご覧のように、人物がリアルタイムで検出され、各ラベルの信頼度パーセンテージがインターフェースに表示されています。また、**Jetson Xavier**での推論時間は**0.009秒で、約111 fps**です。
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/car-small.gif"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/car-small.gif" alt="バウンディングボックス付きの小型車検出サムネイル"/></div>
 
 上記は同じモデルを使用した別のデモです。
 
@@ -381,13 +381,13 @@ aai app configure
 
 **ステップ 6.** **Create new project** を選択します
 
-<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/21.jpg"/></div>
+<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/21.jpg" alt="alwaysAI ダッシュボードの License Plate Detector プロジェクト"/></div>
 
 **ステップ 7.** **Project Name** を入力します
 
 **ステップ 8.** プロジェクトを **As an empty app** として初期化することを選択します
 
-<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/26.jpg"/></div>
+<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/26.jpg" alt="ナンバープレートのバウンディングボックス付きのナンバープレート検出プレビュー"/></div>
 
 **ステップ 9.** **開発用コンピューターを使用してJetsonデバイスにプロジェクトをデプロイする** セクションと同じ手順を、**ステップ 3** から **ステップ 11** まで繰り返します
 
@@ -399,7 +399,7 @@ aai app start
 
 コマンドラインで以下の出力が表示されます
 
-<div align="center"><img width="{700}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/23.jpg"/></div>
+<div align="center"><img width="{700}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/23.jpg" alt="License Plate Detector の構成設定"/></div>
 
 ご覧のように、**vehicle_license_mobilenet_ssd model** を使用しており、このモデルは車両とナンバープレートを識別することができます。
 
@@ -409,7 +409,7 @@ aai app start
 http://localhost:5000
 ```
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/25.gif"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/25.gif" alt="検出器からのナンバープレートテキスト出力"/></div>
 
 このデモでは、[こちら](https://github.com/alwaysai/license-plate-detector/tree/main/video)の2つの動画で推論が実行されており、ご覧のように、動画ストリーム上の車両とナンバープレートが検出され、各ラベルの信頼度パーセンテージがインターフェースに表示されています。
 
@@ -449,31 +449,31 @@ alwaysAI Enterprise Editionの詳細については、こちらで確認でき�
 
 **ステップ1.** 訓練用のデータセットを準備します。データセットが**PascalVOC形式**であることを確認し、すべての画像とラベルを2つのディレクトリに配置して、以下のようにファイルをzipします
 
-<div align="center"><img width="{350}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/27.jpg"/></div>
+<div align="center"><img width="{350}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/27.jpg" alt="alwaysAI のカスタムモデル学習用データセットアップロード画面"/></div>
 
 **ステップ2.** [alwaysAIダッシュボード](https://console.alwaysai.co/dashboard)に移動し、左側のナビゲーションペインで**Datasets**をクリックし、**Upload a Dataset**をクリックします
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/28.jpg"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/28.jpg" alt="カスタムモデル学習の進捗ダッシュボード"/></div>
 
 **ステップ3.** データセットのアップロードが完了したら、**Train**をクリックします
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/29.jpg"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/29.jpg" alt="学習済みカスタムモデルを Jetson デバイスにデプロイ"/></div>
 
 **ステップ4.** ここで、お好みに応じて訓練設定を変更し、**Start training**をクリックします
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/30.jpg"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/30.jpg" alt="alwaysAI カスタムモデルの学習とデプロイのワークフロースクリーンショット"/></div>
 
 訓練が完了すると、以下の出力が表示されます
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/31.jpg"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/31.jpg" alt="alwaysAI のカスタムデプロイ用モデル学習設定画面"/></div>
 
 これで、訓練されたモデルがアカウントで利用可能になりました。このモデルを以下のようにオブジェクト検出プロジェクトで使用できます
 
 **ステップ5.** `Models > My Models`に移動し、先ほど訓練したモデルをクリックします
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/42.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/42.png" alt="alwaysAI の学習済みカスタムモデルのデプロイオプション画面"/></div>
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/43.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/43.png" alt="alwaysAI のデプロイ済みカスタムモデルの監視または推論画面"/></div>
 
 **ステップ6.** ご覧のとおり、オブジェクト検出アプリのルートディレクトリで以下のコマンドを使用できます
 

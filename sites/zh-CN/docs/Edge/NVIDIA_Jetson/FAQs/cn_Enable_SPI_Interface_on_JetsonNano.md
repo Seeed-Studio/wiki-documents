@@ -1,5 +1,5 @@
 ---
-description: 在 Jetson-Nano 上启用 SPI 接口
+description: Jetson Nano 提供两个与 GPIO 复用的 SPI 接口，但 SPI 默认关闭，因此在为 SPI 外设刷写镜像前需要先启用 SPI1。
 title: 在 Jetson-Nano 上启用 SPI 接口
 keywords:
   - SPI
@@ -33,7 +33,7 @@ Jetson Nano 具有两个与 GPIO 复用的 SPI 接口，但默认情况下 SPI �
 从 [NIVIDIA DEVELOPER](https://developer.nvidia.com/embedded/jetson-linux-archive#:~:text=Previous%20Jetson%20Linux%20Versions) 下载您选择的版本，包括 **BSP** 和 **Simple Root Filesystem**。
 在本指南中，我们以 **L4T 32.7.2** 为例。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer_J2021/source_nvidia_jetson-nao.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer_J2021/source_nvidia_jetson-nao.png" alt="用于 SPI 修改和烧录的 Jetson Nano 源文件" /></div>
 
 将 **BSP** 和 **Simple Root Filesystem** 放在同一目录中，然后按照以下说明提取它们并运行 `apply_binaries.sh`：
 
@@ -144,7 +144,7 @@ sudo bash modify_spi.sh
 sudo ./flash.sh jetson-nano-emmc mmcblk0p1
 ```
 
-<div align="center"><img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer_J2021/flashing_over_jetson-nano.png" /></div>
+<div align="center"><img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer_J2021/flashing_over_jetson-nano.png" alt="SPI 修改后刷写 Jetson Nano 的终端输出" /></div>
 
 重启后，**40针**接头上的 `SPI0_MOSI`、`SPI0_MISO`、`SPI0_CS0` 和 `SPI0_CS1` 引脚将可供使用。
 
@@ -153,11 +153,11 @@ sudo ./flash.sh jetson-nano-emmc mmcblk0p1
 短接引脚 19 和引脚 21，它们分别对应 `SPI0_MOSI` 和 `SPI0_MISO`，使用 **SPI1** 控制器执行环回测试。
 Jetson-Nano 数据手册可以在[这里](https://developer.download.nvidia.com/assets/embedded/secure/jetson/Nano/docs/DA-09753-001_v1.0.pdf?__token__=exp=1751957680~hmac=6683559201b449f5191cbe0069e9299b1c3b373e82307d09a6a92d596bee4745&t=eyJscyI6ImdzZW8iLCJsc2QiOiJodHRwczovL3d3dy5nb29nbGUuY29tLyJ9
 )下载和查看，特别是**第 6 页**。
-<div align="center"><img width="{200}" src="https://files.seeedstudio.com/wiki/reComputer_J2021/40-pin_jetson-nano.jpg" /></div>
+<div align="center"><img width="{200}" src="https://files.seeedstudio.com/wiki/reComputer_J2021/40-pin_jetson-nano.jpg" alt="带 SPI1 引脚的 Jetson Nano 40 针排针" /></div>
 
 物理连接图如下所示：
 <div align="center"><img width="{400}" src="https://files.seeedstudio.com/wiki/reComputer_J2021/real-connecr-spi.png
-" /></div>
+" alt="Jetson Nano 40 针接头上的 SPI1 实物接线" /></div>
 
 加载 SPI 驱动模块，然后下载并编译测试程序：
 
@@ -176,7 +176,7 @@ gcc spidev_test.c -o spidev_test
 
 测试结果如下所示，表明 **SPI1** 已成功完成环回传输。您也可以运行 `ls /dev/spidev*` 来检查可用的 SPI 控制器。
 <div align="center"><img width="{400}" src="https://files.seeedstudio.com/wiki/reComputer_J2021/spi_res_jetson-nano.png
-" /></div>
+" alt="Jetson Nano SPI1 测试结果输出" /></div>
 
 ## 技术支持与产品讨论
 

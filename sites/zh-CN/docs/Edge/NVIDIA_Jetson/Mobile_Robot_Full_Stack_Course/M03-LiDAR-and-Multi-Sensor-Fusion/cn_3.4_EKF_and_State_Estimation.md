@@ -1,5 +1,5 @@
 ---
-title: "3.4 传感器融合：EKF 与状态估计简介"
+title: "用于移动机器人状态估计的 Jetson EKF 传感器融合"
 description: "移动机器人全栈课程：3.4 传感器融合：EKF 与状态估计简介"
 keywords:
   - reComputer

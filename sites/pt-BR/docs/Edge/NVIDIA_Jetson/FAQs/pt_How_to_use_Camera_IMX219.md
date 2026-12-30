@@ -21,7 +21,7 @@ A IMX219 é um sensor de imagem CMOS de 8 megapixels amplamente utilizado que ut
 
 ## Instalação de Hardware
 A câmera CSI não suporta hot-swapping. Todas as operações de fiação devem ser realizadas com a placa de desenvolvimento completamente desligada.
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/imx219/IMG_20260602_165135.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/imx219/IMG_20260602_165135.jpg" alt="Módulo de câmera IMX219 conectado à instalação de hardware do Jetson"/></div>
 Levante a trava no conector CSI da placa Jetson.
 Insira o cabo flat CSI, certificando-se de que os contatos metálicos do cabo estejam alinhados com os da placa carrier do Jetson.
 Pressione a trava firmemente para baixo para travar o cabo no lugar.
@@ -34,20 +34,20 @@ Inicie a ferramenta de configuração da NVIDIA:
 Navegue até Configure Jetson Nano CSI Connector.
 <div style={{display: 'flex', justifyContent: 'center', gap: '15px', flexWrap: 'nowrap'}}>
     <div style={{flex: 1, textAlign: 'center'}}>
-        <img width="800" src="https://files.seeedstudio.com/wiki/imx219/Screenshot from 1970-01-01 08-16-40.png"/>
+        <img width="800" src="https://files.seeedstudio.com/wiki/imx219/Screenshot from 1970-01-01 08-16-40.png" alt="Captura de tela do terminal da configuração do driver de software IMX219 no Jetson"/>
     </div>
     <div style={{flex: 1, textAlign: 'center'}}>
-        <img width="800" src="https://files.seeedstudio.com/wiki/imx219/Screenshot from 1970-01-01 08-17-20.png"/>
+        <img width="800" src="https://files.seeedstudio.com/wiki/imx219/Screenshot from 1970-01-01 08-17-20.png" alt="Comandos de terminal para configurar o driver IMX219 no Jetson"/>
     </div>
 </div>
 Selecione Configure for compatible hardware.
 Escolha Camera IMX219 Dual na lista.
 <div style={{display: 'flex', justifyContent: 'center', gap: '15px', flexWrap: 'nowrap'}}>
     <div style={{flex: 1, textAlign: 'center'}}>
-        <img width="800" src="https://files.seeedstudio.com/wiki/imx219/Screenshot from 1970-01-01 08-17-41.png"/>
+        <img width="800" src="https://files.seeedstudio.com/wiki/imx219/Screenshot from 1970-01-01 08-17-41.png" alt="Configuração do overlay da device tree para o driver IMX219 do Jetson"/>
     </div>
     <div style={{flex: 1, textAlign: 'center'}}>
-        <img width="800" src="https://files.seeedstudio.com/wiki/imx219/Screenshot from 1970-01-01 08-18-07.png"/>
+        <img width="800" src="https://files.seeedstudio.com/wiki/imx219/Screenshot from 1970-01-01 08-18-07.png" alt="Saída do log do kernel verificando a inicialização do driver IMX219"/>
     </div>
 </div>
 Selecione Save pin changes.
@@ -55,7 +55,7 @@ Selecione Save and reboot para reconfigurar os pinos e aplicar as alterações n
 
 ***💡 Dica: Se estiver conectando uma única câmera, você deve selecionar o modo "Camera IMX219 Dual" para que ela funcione corretamente. Por outro lado, se estiver conectando uma configuração de câmera dupla, você deve selecionar o modo "Single".***
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/imx219/Screenshot from 1970-01-01 08-18-36.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/imx219/Screenshot from 1970-01-01 08-18-36.png" alt="Teste de câmera GStreamer após a configuração do driver IMX219 do Jetson"/></div>
 Verificação do Nó de Dispositivo
 Após a reinicialização do sistema, abra um terminal e execute o seguinte comando para verificar se o hardware foi reconhecido:
 
@@ -67,7 +67,7 @@ Se a saída incluir um nó de dispositivo como `/dev/video0`, a conexão de hard
 ```bash
 nvgstcapture
 ```
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/imx219/Screenshot from 1970-01-01 08-21-00.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/imx219/Screenshot from 1970-01-01 08-21-00.png" alt="Listagem de dispositivos V4L2 da câmera IMX219 no Jetson"/></div>
 Você pode notar um tom avermelhado nas bordas do vídeo da câmera. Isso é causado pela ausência de um arquivo de configuração de ISP (Image Signal Processing).
 
 ## Configuração do Arquivo ISP
@@ -87,7 +87,7 @@ sudo chown root:root /var/nvidia/nvcam/settings/camera_overrides.isp
 ```
 
 Após substituir o arquivo ISP, reinicie o aplicativo de visualização da câmera. O tom avermelhado nas bordas deve ser corrigido.
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/imx219/Screenshot from 1970-01-01 08-32-48.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/imx219/Screenshot from 1970-01-01 08-32-48.png" alt="Edição do arquivo de configuração ISP do IMX219 no Jetson"/></div>
 
 ***⚠️ Nota: Aplicar este arquivo de substituição de ISP pode causar um tom azulado ao redor da imagem se você voltar a usar uma câmera padrão Raspberry Pi V2. Recomenda-se fazer backup ou restaurar as configurações originais de ISP ao alternar entre diferentes módulos de câmera.***
 

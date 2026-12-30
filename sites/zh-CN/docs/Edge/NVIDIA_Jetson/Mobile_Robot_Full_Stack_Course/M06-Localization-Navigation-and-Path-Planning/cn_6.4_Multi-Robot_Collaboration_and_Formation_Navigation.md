@@ -1,5 +1,5 @@
 ---
-title: "6.4 多机器人协作与编队导航"
+title: "Jetson 多机器人协作与编队导航"
 description: "移动机器人全栈课程：6.4 多机器人协作与编队导航"
 keywords:
   - reComputer

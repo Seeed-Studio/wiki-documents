@@ -89,7 +89,7 @@ enable-active-high
 
 这样我们就可以建立起一个非常重要的对应关系：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_device_tree/devicetree_flow2.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_device_tree/devicetree_flow2.png" alt="说明 PCIe/NVMe 配置示例的设备树流程图"/></div>
 
 也就是说，**启动日志展示的是结果，而 Device Tree 是产生这个结果的重要配置来源之一。**
 
@@ -253,7 +253,7 @@ grep -n "pcie" running.dts
 grep -n "usb" running.dts
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_device_tree/running_devicetree.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_device_tree/running_devicetree.png" alt="验证当前活动设备树的命令行输出"/></div>
 
 在调试 Device Tree 时，你真正需要确认的，不仅是你修改了哪个 DTS，更重要的是系统是否真的加载了你修改后的版本。
 

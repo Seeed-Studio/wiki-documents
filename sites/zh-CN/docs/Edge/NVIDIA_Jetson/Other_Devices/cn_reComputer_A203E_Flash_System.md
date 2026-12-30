@@ -1,6 +1,6 @@
 ---
-description: 在 A203E 迷你电脑上刷写 Jetpack
-title: A203E 迷你电脑
+description: 搭载 NVIDIA Jetson Xavier NX 模块的 A203E Mini PC 支持通过两种方式刷写 JetPack 系统，并可安装自定义驱动以兼容 Seeed 载板。
+title: 为搭载 Jetson Xavier NX 的 A203E Mini PC 刷写 JetPack 系统
 tags:
   - Mini PC 刷写 JetPack
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -28,7 +28,7 @@ tags:
 在本教程中，我们将向您展示如何将 Jetpack 操作系统刷写到支持 NVIDIA Jetson Xavier NX 模块的 A203E 迷你电脑。我们将介绍两种刷写系统的方法，由于 A203E 迷你电脑与官方 NVIDIA Jetson 载板不同，因此还需要安装相应的驱动程序。
 
 <div align="center">
-  <p className="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"><a href="https://www.seeedstudio.com/A203-Mini-PC-with-128GB-SSD-p-5494.html" target="_blank" rel="noopener"><img width={600} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/a/2/a203_mini_pc_-1.png" alt /></a></p>
+  <p className="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"><a href="https://www.seeedstudio.com/A203-Mini-PC-with-128GB-SSD-p-5494.html" target="_blank" rel="noopener"><img width={600} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/a/2/a203_mini_pc_-1.png" alt alt="用于刷写 JetPack OS 的配备 NVIDIA Jetson Xavier NX 的 A203E Mini PC 整机" /></a></p>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -63,7 +63,7 @@ tags:
 
 要将 A203E 置于强制恢复模式，请确保 A203E 已关机。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/A203E/a203E_interface.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/A203E/a203E_interface.png" alt="用于强制恢复模式准备的 A203E Mini PC 接口" /></div>
 
 **步骤 2.** 使用 Micro-USB 线缆连接 A203E 和主机电脑。
 
@@ -77,23 +77,23 @@ ID 取决于载板上的模块，信息显示如下：
 
 - 对于 Jetson Xavier NX：**0955:7e19 NVidia Corp**
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" alt="显示处于恢复模式的 NVIDIA Jetson NX 的 lsusb 终端输出" /></div>
 
 ## 通过命令行刷写 JetPack 操作系统
 
 以下是使用命令行脚本刷写 Jetpack 操作系统的工作流程：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" alt="在 A203E Mini PC 上刷写 JetPack OS 期间的命令行输出" /></div>
 
 ### 步骤 1. 下载合适的 NVIDIA Linux 驱动包
 
 在 **Linux 主机 PC** 上，我们需要打开浏览器并访问 <a href="https://developer.nvidia.com/embedded/jetson-linux-archive" target="_blank"><span>Jetson Linux Archive</span></a>。首先我们应该检查 Jetson Linux 的版本是否受支持。在这种情况下，我们使用 NVIDIA L4T 35.1.0（相当于 Jetpack 5.0.2）
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/select_35_1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/select_35_1.png" alt="用于 JetPack OS 下载的 NVIDIA Linux driver package 选择" /></div>
 
 找到合适的版本后，点击进入下载页面。找到并点击 "L4T Driver Package (BSP)" 和 "Sample Root Filesystem" 来下载驱动文件。文件名类似于 `Tegra_Linux_Sample-Root-Filesystem_Rxx.x.x_aarch64.tbz2` 和 `Jetson-210_Linux_Rxx.x.x_aarch64.tbz2`。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/download_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/download_files.png" alt="列出 NVIDIA Linux 驱动软件包文件的下载页面" /></div>
 
 以此为例，我们选择 NVIDIA L4T 35.1.0 版本，文件名应该是：
 
@@ -151,7 +151,7 @@ cd ~/Downlands/Jetpack_502/Linux_for_Tegra
 sudo ./flash.sh -r jetson-xavier-nx-devkit-emmc mmcblk0p1
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" alt="向 A203E 开发板刷写 JetPack OS 的终端输出" /></div>
 
 ## 技术支持与产品讨论
 

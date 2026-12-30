@@ -1,6 +1,6 @@
 ---
-description: MaskCam
-title: MaskCam
+description: MaskCam 使用 Jetson Nano 和边缘 AI 监测人群口罩佩戴情况，采集画面并检测口罩，用于公共卫生应用。
+title: Jetson Nano MaskCam 人群口罩佩戴监测
 keywords:
   - Edge
   - reComputer Application
@@ -66,7 +66,7 @@ MaskCam 由 Berkeley Design Technology, Inc. (BDTI) 和 Tryolabs S.A. 开发，�
 sudo docker pull maskcam/maskcam-beta
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu12.png)
+![Jetson Nano 设置步骤 tu12：在 Nano 上安装 MaskCam 依赖的终端命令。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu12.png)
 
 - #### **步骤 2.** 使用命令 ```ifconfig``` 查找 Jetson Nano IP 地址
 
@@ -74,7 +74,7 @@ sudo docker pull maskcam/maskcam-beta
 sudo ifconfig
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu5.png)
+![Jetson Nano 设置步骤 tu5：将摄像头和网络连接到 Jetson Nano 板。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu5.png)
 
 - #### **步骤 3.** 使用 docker 启动 MaskCam
 
@@ -84,7 +84,7 @@ sudo ifconfig
 sudo docker run --runtime nvidia --privileged --rm -it --env MASKCAM_DEVICE_ADDRESS=<your-jetson-ip> -p 1883:1883 -p 8080:8080 -p 8554:8554 maskcam/maskcam-beta
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu1.png)
+![Jetson Nano 设置步骤 tu1：初始硬件布局，含电源、HDMI 和 USB 端口。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu1.png)
 
 **注意：** 在此命令中，请将 ```<your-jetson-ip>``` 替换为您自己的 Jetson Nano 的 IP 地址。
 
@@ -110,7 +110,7 @@ sudo docker run --runtime nvidia --privileged --rm -it --env MASKCAM_INPUT=v4l2:
 Streaming at rtsp://aaa.bbb.ccc.ddd:8554/maskcam
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu3.png)
+![Jetson Nano 设置步骤 tu3：为 MaskCam 设置启动或烧录 Jetson Nano。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu3.png)
 
 **注意：** ```aaa.bbb.ccc.ddd``` 是您之前在 ```MASKCAM_DEVICE_ADDRESS``` 中提供的地址。
 
@@ -151,7 +151,7 @@ Invoke-WebRequest https://github.com/bdtinc/maskcam/archive/refs/heads/main.zip 
 Expand-Archive e:\maskcam.zip -DestinationPath e:\maskcam
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu14.png)
+![MQTT 服务器设置步骤 tu14：用于 MaskCam MQTT 消息的 Broker 配置文件。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu14.png)
 
 移动到 maskcam 服务器文件夹，该文件夹包含四个容器：Mosquitto 代理、后端 API、数据库和 Streamlit 前端。
 
@@ -175,7 +175,7 @@ notepad database.env
 
 将 ```<DATABASE_USER>```、```<DATABASE_PASSWORD>``` 和 ```<DATABASE_NAME>``` 字段替换为您自己的值
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu15.png)
+![MQTT 服务器设置步骤 tu15：测试 MaskCam 的 MQTT 发布和订阅主题。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu15.png)
 
 - #### **步骤3.** 构建并运行本地服务器
 
@@ -185,19 +185,19 @@ notepad database.env
 sudo docker-compose up -d
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu6.png)
+![MQTT 服务器设置步骤 tu6：在服务器上安装 MQTT Broker 软件。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu6.png)
 
 接下来，打开网页浏览器并输入服务器IP地址来访问前端网页：
 
 ```http://<server IP>:8501/```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu8.png)
+![MQTT 服务器设置步骤 tu8：配置 MQTT 身份验证或访问设置。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu8.png)
 
 **Note:** Replace ```<server IP>``` with your own IP address.
 
 If you see a ```ConnectionError``` in the frontend, wait a couple more seconds and reload the page. The backend container can take some time to finish the database setup.
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu7.png)
+![MQTT 服务器设置步骤 tu7：开放 MQTT 服务器端口或防火墙规则。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu7.png)
 
 If you wait a couple more seconds and reload the page but it is still a ```ConnectionError``` in the frontend, please make sure the ports: `5432` and `80` are not being occupied or listened up.
 
@@ -211,17 +211,17 @@ Return to your Jetson Nano's terminal, and then run the maskcam container with t
 sudo docker run --runtime nvidia --privileged --rm -it --env MQTT_BROKER_IP=<server IP> --env MQTT_DEVICE_NAME=my-jetson-1 --env MASKCAM_DEVICE_ADDRESS=<your-jetson-ip> -p 1883:1883 -p 8080:8080 -p 8554:8554 maskcam/maskcam-beta
 ```
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu9.png)
+![MQTT 服务器设置步骤 tu9：运行 MQTT Broker 服务并检查状态。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu9.png)
 
 **注意：** 将 ```<server IP>``` 和 ```<your-jetson-ip>``` 替换为您自己的服务器和 Jetson Nano 的 IP 地址。
 
 之后，您可以在网页上选择您的设备，如下所示：
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu10.png)
+![MQTT 服务器设置步骤 tu10：将 MaskCam 客户端连接到 MQTT 服务器。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu10.png)
 
 最后，您可以看到 Jetson Nano 收集的数据传输到服务器。
 
-![](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu11.png)
+![MQTT 服务器设置步骤 tu11：监控 MaskCam 的 MQTT 日志或仪表板。](https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu11.png)
 
 ## 技术支持与产品讨论
 

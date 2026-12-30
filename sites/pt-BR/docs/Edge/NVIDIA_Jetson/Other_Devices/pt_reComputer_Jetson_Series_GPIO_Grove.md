@@ -1,5 +1,5 @@
 ---
-description: Crie uma página de documentação com conteúdo rico.
+description: Os headers GPIO do reComputer Jetson expõem 40 pinos para conectar LEDs, interruptores, sensores e módulos Grove por meio da placa carrier Jetson-10-1-A.
 title: GPIO e Grove para reComputer Série
 keywords:
   - Edge

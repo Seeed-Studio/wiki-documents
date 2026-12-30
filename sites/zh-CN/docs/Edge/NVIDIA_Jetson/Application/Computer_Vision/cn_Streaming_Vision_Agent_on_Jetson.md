@@ -33,7 +33,7 @@ url: https://wiki.seeedstudio.com/cn/streaming_vision_agent_on_jetson/
 
 <div align="center">
     <img width={700}
-     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/5/-/5-100020039-recomputer-mini-j501---carrier-board-for-jetson-agx-orin.jpg" />
+     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/5/-/5-100020039-recomputer-mini-j501---carrier-board-for-jetson-agx-orin.jpg" alt="适用于 Jetson AGX Orin 的 reComputer Mini J501 载板" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>

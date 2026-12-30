@@ -39,7 +39,7 @@ Neste wiki, realizaremos as seguintes tarefas usando o [reComputer J4012 - Edge 
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" alt="Hardware reComputer J4012 necessário para a implantação do DeepSeek MLC" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -119,7 +119,7 @@ Antes de copiarmos os comandos de instalação, podemos modificar os parâmetros
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/deploy_deepseek.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/deploy_deepseek.png" alt="Comando de implantação do DeepSeek no reComputer Jetson usando MLC" />
 </div>
 
 Abra a janela do terminal no dispositivo Jetson, cole o comando de instalação que acabamos de copiar no terminal e pressione a tecla `Enter` no teclado para executar o comando.
@@ -127,7 +127,7 @@ Quando virmos o seguinte conteúdo na janela do terminal, isso significa que o m
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/success_install_deepseek.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/success_install_deepseek.png" alt="Saída do terminal confirmando a instalação bem-sucedida do DeepSeek" />
 </div>
 
 Neste ponto, podemos abrir uma nova janela de terminal e inserir o seguinte comando para testar se o modelo consegue realizar a inferência corretamente.
@@ -152,7 +152,7 @@ curl http://0.0.0.0:9000/v1/chat/completions \
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/get_response.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/get_response.png" alt="Resposta de chat do DeepSeek gerada no reComputer Jetson" />
 </div>
 
 ### Instalar o Open WebUI
@@ -170,7 +170,7 @@ Após o instalador terminar de executar, você pode inserir `http://<ip_of_jetso
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/install_webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/install_webui.png" alt="Comando de instalação do Open WebUI para implantação do DeepSeek" />
 </div>
 
 Em seguida, precisamos configurar o mecanismo de inferência de modelo grande para o OpenWebUI.
@@ -183,14 +183,14 @@ Por exemplo, se o endereço IP do meu dispositivo Jetson for `192.168.49.241`, m
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/cfg_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/cfg_model.png" alt="Configurações de modelo do Open WebUI para DeepSeek" />
 </div>
 
 Após salvar a configuração, podemos criar uma nova janela de chat para experimentar a velocidade de inferência extremamente rápida do modelo DeepSeek local!
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/chat.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/chat.png" alt="Interface de chat do Open WebUI com a resposta do DeepSeek" />
 </div>
 
 ### Testar a Velocidade de Inferência
@@ -247,7 +247,7 @@ print(f"Tokens per second: {tokens_per_second:.2f} tokens/second")
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/test_infer_speed.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/test_infer_speed.png" alt="Saída do benchmark de velocidade de inferência do DeepSeek no Jetson" />
 </div>
 
 Os resultados do cálculo mostram que a velocidade de inferência do modelo deepseek1.5B compilado com MLC implantado no dispositivo Jetson Orin NX é de aproximadamente **60 tokens/s**.

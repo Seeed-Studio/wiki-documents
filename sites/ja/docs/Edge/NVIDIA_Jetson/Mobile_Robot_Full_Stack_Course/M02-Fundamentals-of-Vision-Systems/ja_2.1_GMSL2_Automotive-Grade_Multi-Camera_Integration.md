@@ -1,5 +1,5 @@
 ---
-title: "2.1 GMSL2：車載グレードのマルチカメラ統合"
+title: "Jetson の GMSL2 車載グレードマルチカメラ統合"
 description: "移動ロボットのフルスタック講座：2.1 GMSL2：車載グレードのマルチカメラ統合"
 keywords:
   - reComputer

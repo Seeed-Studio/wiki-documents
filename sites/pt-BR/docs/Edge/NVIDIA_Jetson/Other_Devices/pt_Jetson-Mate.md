@@ -1,5 +1,5 @@
 ---
-description: Jetson Mate
+description: O Jetson Mate é uma placa carrier para até quatro módulos Jetson Nano ou NX, com switch gigabit de 5 portas, alimentação independente e carregamento PD de 65W/90W para clusters compactos.
 title: Jetson Mate
 keywords:
   - Edge
@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/pt-br/Jetson-Mate/
 
 # Primeiros passos com o Jetson Mate
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/banner-2.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/banner-2.png" alt="Banner de primeiros passos do Jetson Mate com a identidade visual do produto" /></div>
 
 **Jetson Mate** é uma placa carrier que pode instalar até **4 SoMs Nvidia Jetson Nano/NX**. Há um **switch gigabit de 5 portas na placa que permite que os 4 SoMs se comuniquem entre si**. Todos os 3 SoMs periféricos podem ser ligados ou desligados separadamente. Com um carregador PD de 65W com 2 portas para SoMs Jetson Nano ou um carregador PD de 90W com 2 portas para SoMs Jetson NX, e um cabo Ethernet, os desenvolvedores podem facilmente construir o seu próprio Cluster Jetson.
 
@@ -38,9 +38,9 @@ url: https://wiki.seeedstudio.com/pt-br/Jetson-Mate/
 
 ## Visão geral do hardware
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/JetsonMate.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/JetsonMate.png" alt="Foto do produto da visão geral do hardware do Jetson Mate" /></div>
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/JetsonMate-2.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/JetsonMate-2.png" alt="Visão geral do hardware do Jetson Mate mostrando o exterior do dispositivo e as portas" /></div>
 
 ## Primeiros passos
 
@@ -368,7 +368,7 @@ kubectl get nodes
 
 Aqui está um exemplo de saída:
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture1.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture1.png" alt="Captura de tela do terminal ao configurar o Kubernetes no Jetson Mate" /></div>
 
 marque como node para o worker.
 
@@ -378,7 +378,7 @@ kubectl label node se3 node-role.kubernetes.io/worker=worker
 kubectl label node se4 node-role.kubernetes.io/worker=worker
 ```
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture2.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture2.png" alt="Saída do terminal confirmando o status da configuração do Kubernetes" /></div>
 
 ## Validando uma instalação EGX 2.0 bem-sucedida
 
@@ -517,11 +517,11 @@ Crie um pod de GPU para o jupyter:
  kubectl expose deployment cluster-deployment --port=8888 --type=LoadBalancer 
  ```
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture3.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture3.png" alt="Interface do Jupyter notebook em execução no Kubernetes" /></div>
 
  Aqui você pode ver que o cluster jupyter tem acesso externo na porta 31262. Portanto, usamos `http://se1.local:31262` para acessar o jupyter.
 
-<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture4.png" /></div>
+<div align="center"><img src="https://files.seeedstudio.com/wiki/Jetson-Mate/Picture4.png" alt="Saída do terminal configurando o serviço Jupyter no Kubernetes" /></div>
 
 Podemos usar o código a seguir para verificar o número de GPUs disponíveis; temos apenas 3 workers, e o número de GPUs disponíveis é 3.
 

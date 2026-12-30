@@ -1,6 +1,6 @@
 ---
-description: メモリ拡張
-title: メモリ拡張
+description: reComputer J10 Jetson のメモリ拡張は外部 NVMe または USB ストレージを使い、16 GB eMMC を超えて利用可能な容量を増やし、JetPack の学習とデプロイに対応します。
+title: reComputer J10 Jetson メモリ拡張ガイド
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_Jetson_Memory_Expansion
 last_update:
@@ -27,7 +27,7 @@ reComputer for Jetsonは16GBのeMMCを搭載して販売されており、**ubun
 1. 上記の2つの段階において、カーネルがramfsで機能モジュールをロードする部分（段階1）を変更する必要はないため、reComputerが拡張されても、依然としてeMMCを使用する必要があります。
 2. 変更が必要なのは第2段階で、ルートファイルシステムを外部メモリにマウントすることで、拡張を実現します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/2.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/2.png" alt="メモリ増設のための容量拡張の基本図" /></div>
 
 ## 容量拡張に関する注意事項
 
@@ -58,10 +58,10 @@ SSD（Solid State Drive）は、ラップトップやデスクトップなどの
     </tr>
     <tr>
       <th align="center">側面図</th>
-      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" /></div></td>
-      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" /></div></td>
-      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" /></div></td>
-      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" /></div></td>
+      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" alt="SSD 拡張用 M.2 スロットを示すキャリアボードの正面図" /></div></td>
+      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" alt="SSD 拡張用 M.2 スロットを示すキャリアボードの正面図" /></div></td>
+      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" alt="SSD 拡張用 M.2 スロットを示すキャリアボードの正面図" /></div></td>
+      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" alt="SSD 拡張用 M.2 スロットを示すキャリアボードの正面図" /></div></td>
     </tr>
     <tr>
       <th align="center">搭載モジュール</th>
@@ -107,7 +107,7 @@ SSDを使用した拡張ソリューションでは、以下の条件を満た�
     更新されたJetPackバージョンは拡張についてテストされていないため、拡張の安定性や成功は保証できません。このチュートリアルに慎重に従ってください。
 
     SSDはM.2 M-Keyである必要があります。そうでなければキャリアボード上のインターフェースと一致しません。
-    <div align="center"><img width="300" src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/3.jpeg"/></div>
+    <div align="center"><img width="300" src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/3.jpeg" alt="メモリ拡張のソフトウェアおよびハードウェア要件"/></div>
 
     拡張第4世代ファイルシステム（Ext4）以外のストレージデバイスでは拡張操作を完了できません。
 
@@ -121,27 +121,27 @@ SSDを使用した拡張ソリューションでは、以下の条件を満た�
 
 ショートカット`Ctrl+F`を使用するか、左上のUbuntuアイコンをクリックして**Disks**を検索し、Ubuntu 18.04に付属のDisksツールを開きます。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/1.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/1.png" alt="SSD メモリ拡張手順の最初のステップ" /></div>
 
 左側でSSDを選択し、メニューバーの右上にある**Format Disk**を選択します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd1.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd1.jpg" alt="ステップ 1 キャリアボードへの SSD 取り付け" /></div>
 
 SSDをGPT形式にフォーマットします。確認を求めるポップアップウィンドウが表示され、ユーザーパスワードの入力が求められます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd3.png" alt="ステップ 3 M.2 スロットへの SSD 固定" /></div>
 
 次に、中央の**+**をクリックしてディスク文字を追加します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd6.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd6.png" alt="ステップ 6 SSD をキャリアボードに接続" /></div>
 
 「Next」をクリックします。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd7.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd7.png" alt="ステップ 7 SSD 取り付けの仕上げ" /></div>
 
 SSDに名前を付け、タイプで**Ext4**を選択して「Create」をクリックしてください。この時点で拡張要件に従ってSSDの準備が完了しました。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd8.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd8.png" alt="ステップ 8 取り付けた SSD 容量の確認" /></div>
 
 **ステップ3.** ルートディレクトリをSSDに構築する
 
@@ -166,15 +166,15 @@ cd rootOnNVMe/
 ./setup-service.sh
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/9.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/9.png" alt="ステップ 9 メモリ容量の拡張" /></div>
 
 reComputerを再起動すると、メインインターフェースでeMMCが外部ストレージデバイスになっていることがわかり、システムのフットプリントが削減されていることが確認できるため、拡張が成功したことがわかります。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/11.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/11.png" alt="ステップ 11 拡張ストレージの設定" /></div>
 
 !!!Attention
     スクリプトファイル内のデフォルトのSSDパスは `/dev/nvme0n1p1` で、これはreComputerによってデフォルトで割り当てられるパスでもあります。`sudo fdisk -l` コマンドでSSDパスがこれと一致しないことがわかった場合は、rootOnNVMe内のファイル **copy-rootfs-ssd.sh**、**data/setssdroot.service**、および **data/setssdroot.sh** 内のすべての `/dev/nvme0n1p1` のパスを、SSDが配置されているパスに変更してください。
-   <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/21.png" /></div>
+   <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/21.png" alt="ステップ 21 SSD 拡張ワークフローの完了" /></div>
 
     上記の拡張では、eMMCから元のルートディレクトリの内容は削除されません。SSDからブートしたくない場合は、SSDを取り外すことができ、システムは依然としてeMMCからブートします。
 
@@ -193,7 +193,7 @@ USBフラッシュドライブやモバイルハードドライブなどのUSB�
     </tr>
     <tr>
       <th align="center">側面図</th>
-      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview3_1.png" /></div></td>
+      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview3_1.png" alt="ストレージ拡張用 USB ポートを示す reComputer の正面図" /></div></td>
     </tr>
     <tr>
       <th align="center">搭載モジュール</th>
@@ -255,27 +255,27 @@ cd bootFromUSB
 
 USBストレージデバイスをreComputerに接続し、ショートカット`Ctrl+F`を使用するか、左上角のUbuntuアイコンをクリックして**Disks**を検索することで、Ubuntu 18.04に付属のDisksツールを開きます。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/1.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/1.png" alt="USB ストレージ拡張手順の最初のステップ" /></div>
 
 左側でUSBストレージデバイスを選択し、メニューバーの右上角にある**Format Disk**を選択します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd1.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd1.jpg" alt="ステップ 1 USB ストレージデバイスの挿入" /></div>
 
 USBストレージデバイスをGPT形式にフォーマットします。確認を求めるポップアップウィンドウが表示され、ユーザーパスワードの入力が必要になります。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd2.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd2.png" alt="ステップ 2 USB ドライブをポートに接続" /></div>
 
 次に、中央の**+**をクリックしてディスク文字を追加します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd4.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd4.png" alt="ステップ 4 USB ストレージの設定" /></div>
 
 「Next」をクリックします。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd5.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd5.png" alt="ステップ 5 USB ストレージデバイスのマウント" /></div>
 
 USBストレージデバイスに名前を付け、タイプで**Ext4**を選択して「Create」をクリックしてください。この時点で、拡張要件に従ったUSBストレージデバイスの準備が完了しました。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd6.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd6.png" alt="ステップ 6 USB 容量拡張の確認" /></div>
 
 **ステップ 3.** USBストレージデバイスのマウント
 
@@ -284,7 +284,7 @@ USBストレージデバイスに名前を付け、タイプで**Ext4**を選択
 !!!Note
  フォーマット後にUSBデバイスが自動的にマウントされていることがわかった場合は、このステップをスキップしてください。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/60.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/60.png" alt="ステップ 60 拡張後のストレージ容量の確認" /></div>
 
 以下のコマンドを使用してUSBデバイスをマウントします。
 
@@ -416,7 +416,7 @@ LABEL primary
 
 ファイルを保存してreComputerを再起動すると、システムルートがUSBストレージデバイスに切り替わり、拡張が完了します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/62.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/62.png" alt="起動設定のため APPEND $cbootargs を編集するターミナル" /></div>
 
 ## シリアルコンソール経由でのシステムバックアップの復元
 
@@ -430,19 +430,19 @@ LABEL primary
       <th align="center">説明</th>  
     </tr>
     <tr>
-      <th align="center"><div align="center"><img width={100} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/7.jpeg" /></div></th>
+      <th align="center"><div align="center"><img width={100} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/7.jpeg" alt="メモリ拡張のために用意した工具と材料" /></div></th>
       <td align="left">Ubuntuホスト x1</td>
     </tr>
     <tr>
-      <th align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/reComputerheadline.png" /></div></th>
+      <th align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/reComputerheadline.png" alt="メモリ拡張向け reComputer 見出しグラフィック" /></div></th>
       <td align="left">システムにアクセスできないreComputer Jetson x1</td>
     </tr>
     <tr>
-      <th align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/5.png" /></div></th>
+      <th align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/5.png" alt="メモリ拡張用の材料リスト" /></div></th>
       <td align="left"><a href="https://www.seeedstudio.com/USB-To-Uart-5V-3V3-p-1832.html?queryID=cb30ad1a9d75c9ef437912535186b130&objectID=1112&indexName=bazaar_retailer_products">UART to USBモジュール x1</a></td>
     </tr>
     <tr>
-      <th align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/6.png" /></div></th>
+      <th align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/6.png" alt="メモリ拡張用のハードウェア部品" /></div></th>
       <td align="left"><a href="https://www.seeedstudio.com/1-pin-dual-female-jumper-wire-100mm-50pcs-pack-p-260.html?queryID=a51c4491cb6b462a1e844c832c98c52a&objectID=2042&indexName=bazaar_retailer_products">メス-メス デュポンワイヤー x3</a></td>
     </tr>
   </tbody>
@@ -456,7 +456,7 @@ LABEL primary
 
 <table align="center">
   <tbody><tr>
-      <td colSpan={3}><div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/8.jpeg" /></div></td>
+      <td colSpan={3}><div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/8.jpeg" alt="ステップ 8 USB 経由でのシリアルコンソールへのアクセス" /></div></td>
     </tr>
     <tr>
       <td align="center">reComputer</td>
@@ -502,13 +502,13 @@ sudo apt-get install minicom
 sudo minicom
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/40.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/40.png" alt="ステップ 40 シリアルコンソール出力の確認" /></div>
 
 **ステップ 3.** minicomの設定準備
 
 minicomのメニューバーで、シリアルポートを開いて設定し、minicomを通じてreComputerの起動情報を取得できるようにします。メニューバーで、キーボードの**o**キーを押して設定画面にアクセスします。キーボードの上下矢印キーを使用してカーソルを**Serial port setup**に移動させます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/41.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/41.png" alt="ステップ 41: シリアルコンソールセッションを開始するターミナルコマンド" /></div>
 
 **ステップ 4.** reComputerをUbuntuホストに接続
 
@@ -520,21 +520,21 @@ dmesg --follow
 
 この時点で、reComputerの電源を入れ、UART to USBモジュールをUSBポート経由でUbuntuホストに接続されたreComputerと接続します。コマンドラインウィンドウには新しく接続されたデバイスの名前が表示されるので、**tty**で始まる部分を見つけて書き留める必要があります。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/44.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/44.png" alt="ステップ 44: 接続後のシリアルコンソールログインプロンプト" /></div>
 
 **ステップ 5.** U-boot操作
 
 minicomに戻り、**ステップ4**で取得したデバイス名を**Serial Device**に入力します。また、ボーレートが**115200**に設定されているかどうかも確認してください。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/42.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/42.png" alt="ステップ 42: コンソールアクセス用にデバイスのシリアルポートケーブルを接続" /></div>
 
 変更後、Enterキーを押して保存します。**Save setup as dfl**を選択し、minicomインターフェースを終了します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/43.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/43.png" alt="ステップ 43: コンソールアクセス用の PuTTY シリアル設定" /></div>
 
 再度`sudo minicom`コマンドを入力し、minicomに入ると、ウィンドウにreComputerの起動情報が表示されます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/45.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/45.png" alt="ステップ 45: シリアルコンソール接続を確認するコマンド出力" /></div>
 
 返された情報を使用してreComputerが起動に失敗する理由をトラブルシューティングでき、helpコマンドを使用してU-bootシステムで利用可能なすべてのコマンドを確認できます。これらのコマンドの使用方法を知ることは問題を解決するために必要ですが、もちろん難しい場合もあります。
 

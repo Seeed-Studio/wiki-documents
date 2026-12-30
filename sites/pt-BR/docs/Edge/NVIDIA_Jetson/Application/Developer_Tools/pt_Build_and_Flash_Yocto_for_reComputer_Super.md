@@ -25,7 +25,7 @@ Este guia compila uma imagem Yocto da Seeed para o **reComputer Super J401 com u
 O exemplo usa `seeed-image-jetson-development`. Esta imagem fornece um ambiente de desenvolvimento no lado do alvo com CUDA Toolkit e `nvcc`, arquivos de desenvolvimento CUDA/cuDNN/TensorRT/VPI/OpenCV, ferramentas de compilação e depuração, exemplos da NVIDIA e pacotes de teste.
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png" alt="Visão geral da compilação e da gravação do Yocto no reComputer Super" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -129,7 +129,7 @@ Module SKU: 0000
 ```
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/current.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/current.png" alt="Saída do terminal mostrando o local atual do diretório de compilação" />
 </div>
 
 :::warning
@@ -152,7 +152,7 @@ A primeira compilação faz o download e compila um grande número de componente
 Quando as quatro etapas forem concluídas com sucesso, a saída do terminal será semelhante ao seguinte:
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/build-full-complete.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/build-full-complete.png" alt="Saída do terminal da conclusão da compilação completa do Yocto para reComputer Super" />
 </div>
 
 Após uma compilação bem-sucedida, o diretório de deploy é:
@@ -172,7 +172,7 @@ seeed-image-jetson-development-recomputer-orin-super-j401.rootfs.tegraflash-tar.
 ```
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/filename.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/filename.png" alt="Nome do arquivo da imagem Yocto gerada mostrado na saída da compilação" />
 </div>
 
 O arquivo `.tegraflash-tar.zst` é o pacote autocontido usado para a gravação.
@@ -257,7 +257,7 @@ Após o comando de gravação terminar com sucesso:
 O desktop Yocto deve inicializar a partir da unidade NVMe gravada:
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/yocto-bootup.jpg" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/yocto-bootup.jpg" alt="reComputer Super inicializando uma imagem Yocto na primeira inicialização" />
 </div>
 
 A imagem de desenvolvimento permite login local como `root` com senha inicial vazia. Defina uma senha imediatamente:

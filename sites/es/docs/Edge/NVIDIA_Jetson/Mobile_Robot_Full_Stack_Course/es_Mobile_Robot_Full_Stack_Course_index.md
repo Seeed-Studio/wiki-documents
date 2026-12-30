@@ -1,5 +1,5 @@
 ---
-title: "Desarrollo integral de robots móviles en la práctica"
+title: "Curso de desarrollo full-stack de robots móviles NVIDIA Jetson"
 description: "Curso de desarrollo integral de robots móviles: construye un robot móvil, desde sensores y percepción con IA hasta SLAM, Nav2, navegación visión-lenguaje y manipulación con reComputer J501"
 keywords:
   - reComputer

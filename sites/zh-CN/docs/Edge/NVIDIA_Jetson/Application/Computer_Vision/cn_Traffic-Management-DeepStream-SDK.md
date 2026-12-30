@@ -1,6 +1,6 @@
 ---
-description: 交通管理 DeepStream SDK
-title: 交通管理 DeepStream SDK
+description: Jetson DeepStream SDK 可通过 CCTV 视频流检测车辆和行人，并根据拥堵情况控制交通灯，从而实现智能交通管理。
+title: 用于智能交通管理的 Jetson DeepStream SDK
 keywords:
   - Edge
   - reComputer Application
@@ -17,7 +17,7 @@ url: https://wiki.seeedstudio.com/cn/Traffic-Management-DeepStream-SDK/
 
 # 使用 DeepStream SDK 的智能交通管理系统
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" alt="优化后的智能交通管理演示，显示检测到的车辆与跟踪叠加层" /></div>
 
 ## 概述
 
@@ -29,7 +29,7 @@ url: https://wiki.seeedstudio.com/cn/Traffic-Management-DeepStream-SDK/
 
 NVIDIA 的 [DeepStream SDK](https://developer.nvidia.com/deepstream-sdk) 提供了一个完整的流分析工具包，用于基于 AI 的多传感器处理、视频、音频和图像理解。DeepStream 通过为开发者提供使用 C/C++、Python 开发的选项，或使用 Graph Composer 进行低代码图形化编程的选项，带来了开发灵活性。DeepStream 附带各种硬件加速插件和扩展。
 
-<div align="center"><img width={1000} src="https://developer.nvidia.com/sites/default/files/akamai/ds-workflow.png" /></div>
+<div align="center"><img width={1000} src="https://developer.nvidia.com/sites/default/files/akamai/ds-workflow.png" alt="DeepStream SDK 工作流程图，展示接入、解码、推理、跟踪和输出阶段" /></div>
 
 DeepStream 专为开发者和企业构建，为流行的目标检测和分割模型（如最先进的 SSD、YOLO、FasterRCNN 和 MaskRCNN）提供广泛的 AI 模型支持。您还可以在 DeepStream 中集成自定义函数和库。
 
@@ -177,7 +177,7 @@ sudo deepstream-app -c deepstream_app_source1_dashcamnet_vehiclemakenet_vehiclet
 
 现在您可以在连接的 HDMI 显示器上看到演示效果，如下所示
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" alt="配置更改后优化的交通管理演示输出" /></div>
 
 如果您想尝试 **/opt/nvidia/deepstream/deepstream/samples/configs/tao_pretrained_models/** 目录下的其他可用演示，您可以按如下方式简单运行它们
 

@@ -1,6 +1,6 @@
 ---
 description: テンプレートを選択し、フェーズと報酬を定義し、タスクを登録して学習し、ONNX をエクスポートすることで、カスタム Microduck モーションを作成します。
-title: カスタム Microduck モーションを作成する
+title: Jetson ロボット向けカスタム Microduck モーション学習
 image: https://files.seeedstudio.com/wiki/micro_duck-jetson/microduck_jetson_rl_cover.png
 slug: /ai_robotics_microduck_rl_custom_motion_training
 sku: 114110312, 100006184

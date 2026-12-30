@@ -1,6 +1,6 @@
 ---
-description: A205E Mini PC に Jetpack をフラッシュする
-title: A205E Mini PC
+description: A205E Mini PC とキャリアボードは、2 つの方法で NVIDIA Jetson Xavier NX モジュールに JetPack OS を書き込めます。カスタムハードウェアには Seeed ドライバーが必要です。
+title: Jetson Xavier NX 向け A205E Mini PC またはキャリアボードに JetPack OS を書き込む
 tags:
   - Mini PCへのJetPackの書き込み
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -36,10 +36,10 @@ tags:
       </tr>
       <tr>
         <td align="center">
-          <a href="https://www.seeedstudio.com/A205E-Carrier-Board-for-Jetson-Nano-Xavier-NX-p-5496.html" target="_blank" rel="noopener"><img width={350} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/5/_/5_7_1.png" alt /></a>
+          <a href="https://www.seeedstudio.com/A205E-Carrier-Board-for-Jetson-Nano-Xavier-NX-p-5496.html" target="_blank" rel="noopener"><img width={350} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/5/_/5_7_1.png" alt alt="Jetson Xavier NX 搭載 A205E の JetPack 書き込みガイド、ステップ 5.7.1" /></a>
         </td>
         <td align="center">
-          <a href="https://www.seeedstudio.com/A205E-Mini-PC-with-128GB-SSD-p-5495.html" target="_blank" rel="noopener"><img width={380} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/1/_/1_9_2.png" alt /></a>
+          <a href="https://www.seeedstudio.com/A205E-Mini-PC-with-128GB-SSD-p-5495.html" target="_blank" rel="noopener"><img width={380} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/1/_/1_9_2.png" alt alt="Jetson Xavier NX 搭載 A205E の JetPack 書き込みガイド、ステップ 1.9.2" /></a>
         </td>
       </tr>
     </tbody></table>
@@ -77,10 +77,10 @@ tags:
       </tr>
       <tr>
         <td align="center">
-          <a href="https://www.seeedstudio.com/A205E-Carrier-Board-for-Jetson-Nano-Xavier-NX-p-5496.html" target="_blank" rel="noopener"><img width={350} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/a/n/antenna_dc_jack_io_controller_20_pin_1_.png" alt /></a>
+          <a href="https://www.seeedstudio.com/A205E-Carrier-Board-for-Jetson-Nano-Xavier-NX-p-5496.html" target="_blank" rel="noopener"><img width={350} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/a/n/antenna_dc_jack_io_controller_20_pin_1_.png" alt alt="A205E のアンテナ、DC ジャック、IO コントローラ、および 20 ピンヘッダーコネクタ" /></a>
         </td>
         <td align="center">
-          <a href="https://www.seeedstudio.com/A205E-Mini-PC-with-128GB-SSD-p-5495.html" target="_blank" rel="noopener"><img width={380} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/2/_/2_8_3.png" alt /></a>
+          <a href="https://www.seeedstudio.com/A205E-Mini-PC-with-128GB-SSD-p-5495.html" target="_blank" rel="noopener"><img width={380} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/2/_/2_8_3.png" alt alt="A205E 強制リカバリーのハードウェア準備、手順 2.8.3" /></a>
         </td>
       </tr>
     </tbody></table>
@@ -104,23 +104,23 @@ IDはキャリアボード上のモジュールによって異なり、以下の
 
 - Jetson Xavier NXの場合：**0955:7e19 NVidia Corp**
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" alt="リカバリーモードの Jetson NX を示す lsusb の出力" /></div>
 
 ## コマンドライン経由でのJetPack OSのフラッシュ
 
 コマンドラインスクリプトを使用してJetpack OSをフラッシュするワークフローは以下の通りです：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" alt="A205E コマンドライン JetPack フラッシュ、手順 17.3" /></div>
 
 ### ステップ 1. 適切なNVIDIA Linux Driver Packageをダウンロード
 
 **Linux ホストPC**で、ブラウザを開いて<a href="https://developer.nvidia.com/embedded/jetson-linux-archive" target="_blank"><span>Jetson Linux Archive</span></a>にアクセスする必要があります。まず、Jetson Linuxのバージョンがサポートされているかを確認する必要があります。この場合、NVIDIA L4T 35.1.0（Jetpack 5.0.2相当）を使用しています。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/select_35_1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/select_35_1.png" alt="A205E 向け NVIDIA Linux ドライバーパッケージ 35.1 の選択" /></div>
 
 適切なバージョンを見つけたら、クリックしてダウンロードページに移動します。「L4T Driver Package (BSP)」と「Sample Root Filesystem」を見つけてクリックし、ドライバファイルをダウンロードします。ファイル名は`Tegra_Linux_Sample-Root-Filesystem_Rxx.x.x_aarch64.tbz2`と`Jetson-210_Linux_Rxx.x.x_aarch64.tbz2`のようになります。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/download_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/download_files.png" alt="A205E 向け NVIDIA Linux driver package ダウンロードファイル" /></div>
 
 例として、NVIDIA L4T 35.1.0バージョンを選択した場合、ファイル名は以下のようになります：
 
@@ -166,7 +166,7 @@ cd ~/Downlands/Jetpack_502/Linux_for_Tegra
 sudo ./flash.sh -r jetson-xavier-nx-devkit-emmc mmcblk0p1
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" alt="A205E ボードへの JetPack システムフラッシュ、ステップ 19" /></div>
 
 ## 技術サポート & 製品ディスカッション
 

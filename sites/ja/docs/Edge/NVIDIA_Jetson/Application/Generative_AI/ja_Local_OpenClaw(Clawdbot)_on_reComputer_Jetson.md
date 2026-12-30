@@ -48,7 +48,7 @@ Jetsonデバイスが少なくとも16GBのメモリを持っていることを�
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" />
+     src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" alt="ポートと主要コンポーネントを示す reComputer Jetson ハードウェア概要" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -86,7 +86,7 @@ curl http://localhost:11434/api/tags
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/install_ollama.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/install_ollama.png" alt="reComputer Jetson に Ollama をインストールしているターミナル出力" />
 </div>
 
 ## ステップ2：ローカルモデルのプル
@@ -105,7 +105,7 @@ ollama list
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/ollama_list.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/ollama_list.png" alt="ローカルに取得したモデルを示す Ollama list の出力" />
 </div>
 
 ## ステップ3：OpenClaw（Clawdbot）のインストール
@@ -126,7 +126,7 @@ OpenClawのダウンロードが完了すると、自動的に設定ページに
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/config.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/config.png" alt="ローカル Ollama モデル向けに編集した OpenClaw 設定ファイル" />
 </div>
 
 上記のページが表示された場合、OpenClawが正常にインストールおよび設定されたことを意味します。次に、ローカルモデルの設定に進みます。
@@ -343,7 +343,7 @@ http://127.0.0.1:18789/
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/web_ui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/web_ui.png" alt="ローカルモデルの応答を確認する OpenClaw WebUI チャット画面" />
 </div>
 
 ページが読み込まれない場合は、Gatewayが実行されていることを確認してください。

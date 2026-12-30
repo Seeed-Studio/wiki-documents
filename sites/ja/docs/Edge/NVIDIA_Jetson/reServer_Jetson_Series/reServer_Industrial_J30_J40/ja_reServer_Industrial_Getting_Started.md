@@ -1,5 +1,5 @@
 ---
-description: reServer Industrial 入門ガイド
+description: reServer Industrial J30/J40 のファンレス Jetson Orin Nano/NX AI NVR サーバーは Jetpack 5.1.1 により 20-100 TOPS を提供し、VMS および産業 AI デプロイを可能にします
 title: reServer Industrial 入門ガイド
 keywords:
   - reServer
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/ja/reServer_Industrial_Getting_Started/
 
 # reServer Industrial を使い始める
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reServer-Industrial/1.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reServer-Industrial/1.png" alt="ポートとステータス LED を備えた reServer Industrial エッジサーバーのフロントパネル"/></div>
 
 reServer Industrial シリーズは、NVIDIA Jetson™ Orin Nano/Orin NX モジュールを搭載したファンレスでコンパクトな AI 対応 NVR（Network Video Recorder）サーバーを提供し、20 TOPS から 100 TOPS までの AI 性能を実現します。reServer Industrial は Jetpack 5.1.1 をプリインストールしており、開発を簡素化し、強力な AI 機能と組み合わせて VMS（Video Management System）を構築するのに最適で、スマートシティ、防犯、産業オートメーション、スマートファクトリーなどの産業分野におけるデジタルトランスフォーメーションを実現します。
 
@@ -237,11 +237,11 @@ reServer Industrial には 5 つの RJ45 GbE ポートがあり、そのうち 4
 
 ### システム全体
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/2.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/2.jpg" alt="冷却ファンと I/O パネルを備えた堅牢筐体に収められた reServer Industrial フルシステム"/></div>
 
 ### キャリアボード
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/3.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/3.jpg" alt="HDMI、USB、GbE、M.2、電源を含む reServer Industrial キャリアボードのポートレイアウト"/></div>
 
 ## JetPack をフラッシュする
 
@@ -314,7 +314,7 @@ reServer Industrial を使い始める前に、以下のハードウェアを準
 
 次に、デバイスを書き込むために reServer Industrial ボードをリカバリーモードにする必要があります。USB Type-C ケーブルを **DEVICE** ポートと PC の間に接続します。ピンを使用して **REC** ホールに差し込み、リカバリーボタンを押し続けたまま、付属の **2-Pin Terminal block power connector** をボード上の電源コネクタに接続します（端子を固定するために 2 本のネジを必ず使用してください）。その後、付属の電源アダプタと電源コードを接続してボードの電源を入れます
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reServer-Industrial/4.jpg"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reServer-Industrial/4.jpg" alt="reServer Industrial キャリアボード上の FCU 強制リカバリーボタン"/></div>
 
 :::note
 RECOVERY ボタンを押し続けた状態で電源を入れていることを必ず確認してください。そうしないとリカバリーモードに入ることができません
@@ -677,17 +677,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 これでボードへのシステムイメージのフラッシュが開始されます。フラッシュが成功すると、次のような出力が表示されます
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0 へ cd している様子を示すターミナルのスクリーンショット"/></div>
 
 - **Step 2:** ボードを HDMI コネクタ経由でディスプレイに接続し、初期設定を完了します
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0 内のファイルを一覧表示するターミナル出力"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0 の書き込みコマンドを表示するターミナルウィンドウ"/></div>
 
 その後、ボードは再起動し、使用可能な状態になります！
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0 で Jetson を書き込んでいるターミナルの進行状況バー"/></div>
 
 ---
 
@@ -741,7 +741,7 @@ sudo ./tools/l4t_flash_prerequisites.sh
 
 - **Step 2:** ダウンロードした周辺機器ドライバを **Linux_For_Tegra** ディレクトリと同じフォルダに移動します
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/29.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/29.jpg" alt="reServer Industrial Jetson のドライバーと依存関係のダウンロードページ"/></div>
 
 - **Step 3:** ダウンロードしたドライバの .zip ファイルを展開します。ここでは、.zip ファイルの解凍に必要な **unzip** パッケージも追加でインストールします
 
@@ -752,7 +752,7 @@ sudo unzip xxxx.zip # Replace xxxx with the driver file name
 
 ここでファイルを置き換えるかどうかを尋ねられます。必要なファイルを置き換えるために A と入力し、ENTER キーを押します
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/30.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/30.png" alt="reServer Industrial 向けドライバーパッケージをダウンロードして展開するターミナルコマンド"/></div>
 
 #### Jetson へフラッシュ
 
@@ -765,17 +765,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 これでボードへのシステムイメージの書き込みが開始されます。書き込みが成功すると、次のような出力が表示されます
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0 へ cd した後のフラッシュターミナルのスクリーンショット"/></div>
 
 - **Step 2:** ボード上の HDMI コネクタを使用してボードをディスプレイに接続し、初期設定を完了します
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0 内のファイルを一覧表示するターミナル"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0 向けに flash.sh コマンドを実行しているターミナル"/></div>
 
 その後、ボードは再起動し、次の画面が表示されます
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0 のターミナルフラッシュ進捗出力"/></div>
 
 - **Step 3:** デバイス上でターミナルウィンドウを開き、以下を実行します。デバイスが再起動し、使用可能な状態になります！
 
@@ -819,5 +819,5 @@ sudo apt install nvidia-jetpack -y
 ご不明な点がありましたら、遠慮なく私たちの[フォーラム](https://forum.seeedstudio.com/)に issue を投稿してください。
 
 <div>
-  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" /></a></p>
+  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" alt="QR コード付きの新しい reServer Industrial 製品テクニカルサポート連絡カード" /></a></p>
 </div>

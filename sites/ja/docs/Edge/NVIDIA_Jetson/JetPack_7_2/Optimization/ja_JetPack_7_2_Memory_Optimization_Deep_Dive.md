@@ -1,6 +1,6 @@
 ---
 description: "JetPack 7.2 における予算志向の LLM メモリ: 起動時フットプリントの削減、TensorRT Edge-LLM ランタイムの境界、KV キャッシュ再利用と Orin の実測ヘッドルーム。"
-title: 'JetPack 7.2 メモリ最適化：ソフトウェアの進歩と LLM デプロイメント予算'
+title: "Jetson JetPack 7.2 のメモリ最適化と LLM デプロイ予算"
 keywords:
   - JetPack 7.2
   - メモリ最適化

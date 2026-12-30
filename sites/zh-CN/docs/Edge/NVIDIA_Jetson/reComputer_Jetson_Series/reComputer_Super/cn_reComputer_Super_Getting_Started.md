@@ -1,5 +1,5 @@
 ---
-description: reComputer Super 入门指南
+description: reComputer Super Jetson 边缘 AI 计算机采用 Jetson Orin Nano 或 NX 模块，最高提供 157 TOPS，并支持 LLM、机器人和 Jetpack 6.2。
 title: reComputer Super 入门指南
 keywords:
   - reComputer Super
@@ -21,7 +21,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 # reComputer Super 入门指南
 
 <div align="center">
-  <img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png"/>  
+  <img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png" alt="reComputer Super 产品概览"/>
 </div>
 
 reComputer Super 系列在 reComputer Classic 的基础上大幅提升性能，AI 算力最高提升至 1.7 倍，达到 157 TOPS。该系列提供搭载 Jetson Orin Nano（11410311、11410312）和 Jetson Orin NX（11410313、11410314）的型号。
@@ -450,7 +450,7 @@ JetPack 镜像文件较大，下载可能需要约 60 分钟。请耐心等待�
 **步骤 1.** 将开关拨至复位模式。
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/flash.jpg"/>  
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/flash.jpg" alt="强制恢复模式刷写流程"/>
 </div>
 
 **步骤 2.** 连接电源线，为 reComputer Super 供电。
@@ -467,7 +467,7 @@ JetPack 镜像文件较大，下载可能需要约 60 分钟。请耐心等待�
 下图以 Orin Nano 8GB 为例
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/lsusb_f.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/lsusb_f.png" alt="显示 NVIDIA 恢复设备的 lsusb 终端输出"/>
 </div>
 
 </details>
@@ -493,7 +493,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 如果烧录成功，您将看到以下输出
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="终端命令 cd mfi_recomputer-orin-super-j401"/></div>
 
 :::note
 烧录命令可能需要运行 2–10 分钟。
@@ -502,7 +502,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 **步骤 3：** 使用 HDMI 线连接显示器，并完成 reComputer Super 系统的初始化配置：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="reComputer Orin Super J401 的 JetPack 6 配置"/>
 </div>
 
 :::info

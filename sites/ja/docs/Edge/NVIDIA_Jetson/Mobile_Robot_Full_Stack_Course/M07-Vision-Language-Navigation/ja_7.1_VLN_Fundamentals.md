@@ -1,5 +1,5 @@
 ---
-title: "7.1 視覚言語ナビゲーション入門"
+title: "Jetson の視覚言語ナビゲーション基礎"
 description: "移動ロボットのフルスタックコース：7.1 視覚言語ナビゲーション入門"
 keywords:
   - reComputer

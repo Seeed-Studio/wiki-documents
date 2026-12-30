@@ -1,6 +1,6 @@
 ---
 description: Seeed Jetson DevelopTool を使用して、Jetson デバイス上の VS Code Server、Jupyter Lab、VNC リモートデスクトップ、SSH ターミナル、AI エージェントツールにブラウザからアクセスし、さらに PC ネットワーク共有と初回起動用 Jetson Init を利用できます。
-title: リモート開発
+title: ブラウザベースの code-server を使った Jetson リモート開発
 keywords:
   - reComputer
   - Jetson
@@ -23,7 +23,7 @@ url: https://wiki.seeedstudio.com/ja/jetson_developtool_remote_development/
 
 **Remote Dev** モジュールを使うと、Jetson にモニタやキーボードを接続することなく、Jetson 上で直接動作する完全な開発環境にブラウザ経由でアクセスできます。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-remote-dev.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-remote-dev.png" style={{width:800, height:'auto'}} alt="デバイス接続オプション付きのリモート開発 UI"/></div>
 
 ## 利用可能なツール
 
@@ -77,7 +77,7 @@ Jetson のファイルシステム上の任意のフォルダを開き、拡張�
 
 **PC Network Sharing** モジュールを使うと、ホスト PC と Jetson デバイスを直接 Ethernet ケーブルで接続し、ホスト PC のインターネット接続を Jetson と共有できます。Jetson に Wi-Fi カードが搭載されていない場合や、ローカルルーターのない実験室環境で作業する場合に便利です。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-network-share.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-network-share.png" style={{width:800, height:'auto'}} alt="共有フォルダー設定を表示している PC のネットワーク共有 UI"/></div>
 
 ### 動作概要
 
@@ -115,7 +115,7 @@ PC はルーターとして動作し、アクティブなインターネット�
 
 **Jetson Init** モジュールは、Jetson にモニタやキーボードを接続することなく、NVIDIA の初回起動セットアップ（OEM 設定）を進められるガイド付きシリアルターミナルウィザードを提供します。新しくフラッシュした Jetson デバイスを初期化する推奨方法です。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-jetson-init.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-jetson-init.png" style={{width:800, height:'auto'}} alt="セットアップ状態コントロール付きの Jetson 初期化 UI"/></div>
 
 ### Jetson Init を使うタイミング
 
@@ -138,7 +138,7 @@ PC はルーターとして動作し、アクティブなインターネット�
 4. 正しい **serial port**（例：Windows では `COM3`、Linux では `/dev/ttyUSB0`）を選択し、ボーレートを **115200** に設定します。
 5. **Connect** をクリックします。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/connect-jetson-init.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/connect-jetson-init.png" style={{width:800, height:'auto'}} alt="初期化セットアップのためにホストに接続された Jetson"/></div>
 
 6. ウィザードが初回起動プロンプトを検出し、次の項目について案内します：
    - NVIDIA ライセンス契約への同意

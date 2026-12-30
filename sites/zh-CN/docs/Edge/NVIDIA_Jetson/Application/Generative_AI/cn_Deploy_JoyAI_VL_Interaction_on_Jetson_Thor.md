@@ -28,7 +28,7 @@ url: https://wiki.seeedstudio.com/cn/deploy_joyai_vl_interaction_on_jetson_thor/
 
 <div align="center">
     <img width={900}
-     src="https://raw.githubusercontent.com/jd-opensource/JoyAI-VL-Interaction/main/img/joyvl-system-architecture.png" />
+     src="https://raw.githubusercontent.com/jd-opensource/JoyAI-VL-Interaction/main/img/joyvl-system-architecture.png" alt="用于 Jetson Thor 部署的 JoyAI-VL 系统架构图" />
 </div>
 
 ## 前置条件
@@ -51,12 +51,12 @@ url: https://wiki.seeedstudio.com/cn/deploy_joyai_vl_interaction_on_jetson_thor/
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}} alt="Jetson Thor 上 JoyAI-VL 前置条件所需的 Kit 3 硬件套装"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}} alt="用于 Jetson Thor 上 JoyAI-VL 前提条件的 x10 USB 摄像头"/>
             </div>
         </td>
     </tr>
@@ -139,7 +139,7 @@ cd JoyAI-VL-Interaction
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/install_runtime_env.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/install_runtime_env.jpg" alt="在 Jetson Thor 上安装 JoyAI-VL 运行环境的终端截图" />
 </div>
 
 :::note
@@ -196,7 +196,7 @@ Jetson Thor 是一个 **单 GPU** 平台，因此我们需要将主模型和总�
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/lunch.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/lunch.jpg" alt="在 Jetson Thor 上启动最小 JoyAI 栈的终端输出" />
 </div>
 
 - 终端 3：
@@ -233,7 +233,7 @@ https://<jetson-thor-ip>:8099
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/joyai_vl_interaction/webui.png" alt="在 Jetson Thor 浏览器中打开的 JoyAI-VL WebUI 界面" />
 </div>
 
 WebUI 默认使用自签名证书，因此浏览器在首次访问时可能会显示证书警告。接受该警告并继续访问即可。

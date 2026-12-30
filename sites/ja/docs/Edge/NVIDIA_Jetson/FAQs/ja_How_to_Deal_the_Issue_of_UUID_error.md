@@ -1,6 +1,6 @@
 ---
 description: Jetsonフラッシュプロセス中のタイムアウト問題の可能な原因を一覧表示します。
-title: UUID エラーの問題を解決する
+title: 起動時およびリカバリ端末での Jetson UUID エラーを修正する
 keywords:
   - reComputer
   - jetpack
@@ -25,13 +25,13 @@ Jetsonカーネル関連のコンテンツを一切変更していないにも�
 
 最初に、システムが謎めいた形でユーザーパーティションのマウントに失敗し、以下の画像に示すように継続的な起動失敗が発生します：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/UUID-error.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/UUID-error.jpg" alt="症状の発生時に UUID エラーメッセージを表示するターミナル出力"/></div>
 
 **システムがリカバリモードに入る**
 
 その後、システムは異常にリカバリモード（レスキューターミナル）に入ります：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/rc-terminal.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/rc-terminal.png" alt="UUID 関連のエラー出力を表示する reComputer ターミナルウィンドウ"/></div>
 
 この問題は通常、起動プロセスが破損したシステムファイルや不正なパーティションフラグに遭遇した際に発生し、システムが正常な起動に失敗してリカバリシェル環境に落ちる原因となります。UUIDエラーは、システムが正常な動作に不可欠なルートファイルシステムを適切に識別またはマウントできないことを示しています。
 

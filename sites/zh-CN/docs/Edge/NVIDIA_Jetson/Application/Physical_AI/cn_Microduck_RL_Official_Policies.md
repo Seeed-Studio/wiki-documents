@@ -1,6 +1,6 @@
 ---
 description: 训练官方 Microduck 任务、可视化 PT 检查点，并在 Jetson 上的 MuJoCo 中运行键盘控制的多策略 ONNX 推理。
-title: 训练并运行官方 Microduck 动作
+title: 在 Jetson 上训练并运行官方 Microduck 策略
 image: https://files.seeedstudio.com/wiki/micro_duck-jetson/microduck_jetson_rl_cover.png
 slug: /ai_robotics_microduck_rl_official_policies
 sku: 114110312, 100006184

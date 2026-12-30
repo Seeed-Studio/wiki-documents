@@ -1,6 +1,6 @@
 ---
-description: J1010 Boot From SD Card
-title: J1010 Boot From SD Card
+description: reComputer J1010 Jetson の SD カード起動設定には Jetpack の書き込みと SD ドライバーのインストールが必要で、外部ストレージまたはシステム起動のために SD カードから起動できます。
+title: reComputer J1010 Jetson を SD カードから起動する
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /J1010_Boot_From_SD_Card
 sku: 102991694
@@ -34,16 +34,16 @@ git clone https://github.com/limengdu/bootFromUSB
 
 青い部分をクリックし、次に緑の部分をクリックして「Format Partiton」を選択します
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_fix_1.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_fix_1.jpg" alt="J101 の書き込み後に SD カードのディスク修復コマンドを実行しているターミナル出力" /></div>
 
 緑の部分をクリックして「Internal disk for use with Linux systems only (Ext4)」を選択します
 黄色の部分の「Volume Name」に希望する名前を入力します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_fix_2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_fix_2.jpg" alt="J101 のフラッシュ後に SD カードのディスク修正を確認する 2 回目のターミナル出力" /></div>
 
 これで、SDカードの形式がext4に変更されたことが確認できます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_view_1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/disk_view_1.png" alt="J101 システムをフラッシュした後の SD カードパーティションを表示するディスクビュー" /></div>
 
 次に、スクリプトディレクトリに移動し、以下のコマンドを実行します
 
@@ -68,7 +68,7 @@ cd bootFromUSB
 
     **再起動前に「/boot/extlinux/extlinux.conf」を変更 再起動後は「/media/seeed/\{xxx-xxx\}/boot/extlinux/extlinux.conf」を確認**
 
-    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_3.png" /></div>
+    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_3.png" alt="起動デバイスを SD カードに変更する BIOS 設定画面" /></div>
 
     :::note
     SDカードからシステムをブートした後の設定ファイルは「/media/seeed/\{xxx-xxx\}/boot/extlinux/extlinux.conf」にあり、オンボードeMMCからシステムをブートした後の設定ファイルは「/boot/extlinux/extlinux.conf」にあります。これらは同じファイルで、デバイスが設定を読み取り、電源投入後にシステムをどこからブートするかを選択するためのものです。システムのブートが完了すると相対パスが変わります。
@@ -80,17 +80,17 @@ cd bootFromUSB
 
     **再起動前に「/media/seeed/\{xxx-xxx\}/boot/extlinux/extlinux.conf」を変更 再起動後は「/boot/extlinux/extlinux.conf」を確認**
 
-    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_4.png" /></div>
+    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/config_4.png" alt="SD カードを第一起動デバイスとして選択する起動順序サブメニュー" /></div>
 
 最終的に、正常に動作することが確認できます。
 
 - eMMCからブート
 
-    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_emmc.png" /></div>
+    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_emmc.png" alt="起動変更前に eMMC ストレージデバイスを一覧表示する lsblk の出力" /></div>
 
 - SDカードからブート
 
-    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_sd.png" /></div>
+    <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Boot_NVIDIA_System_from_SD_card_for_Jetson101/lsblk_sd.png" alt="起動変更後に SD カードストレージデバイスを一覧表示する lsblk の出力" /></div>
 
 ## 技術サポートと製品ディスカッション
 

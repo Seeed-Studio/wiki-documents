@@ -1,6 +1,6 @@
 ---
 description: 本文全面介绍 reComputer Jetson Robotics J501 载板的硬件特性和接口使用方法，涵盖详细规格、支持的模块、设置说明，以及双 M.2 Key M 插槽、10GbE + 4 个 1GbE 以太网接口、USB 3.0、四个 CAN 接口（2 个原生接口 + 2 个 SPI 转 CAN 接口）、UART、DI/DO、I2S 和 GMSL2 摄像头扩展等接口的实用指南，帮助用户快速上手 J501 平台的机器人开发。
-title: 烧录 Jetpack && 接口使用
+title: reComputer Robotics J501 Jetson 硬件与入门指南
 tags:
   - reComputer Robotics J501
   - 刷写 JetPack
@@ -28,7 +28,7 @@ reComputer Robotics J501 是一款专为先进机器人和工业应用设计的�
 设备预装 JetPack 6.2.1 和 Linux BSP，确保顺畅部署。J501 支持 NVIDIA Isaac ROS、Hugging Face、PyTorch 和 ROS 2/1 等框架，将大语言模型驱动的决策与实体机器人控制相结合，通过开箱即用的接口和优化的 AI 框架加速自主机器人开发。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" alt="带主板和接口的 Robotics J501 硬件概览"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -214,15 +214,15 @@ reComputer Robotics J501 是一款专为先进机器人和工业应用设计的�
 ## 硬件概览
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hw_overview_1.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hw_overview_1.png" alt="带连接器的 Robotics J501 硬件概览正面视图"/>
 </div>
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hw_overview_2.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hw_overview_2.png" alt="带端口的 Robotics J501 硬件概览背面视图"/>
 </div>
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hw_overview_3.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hw_overview_3.png" alt="带散热的 Robotics J501 硬件概览侧面视图"/>
 </div>
 
 ## 📦 烧录 JetPack 操作系统
@@ -347,7 +347,7 @@ JetPack 镜像文件较大，下载可能需要约 60 分钟。请等待下载�
 **步骤 1.** 使用 USB Type-C 数据传输线连接 USB2.0 设备端口和 Ubuntu 主机。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/flash_1.png" />
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/flash_1.png" alt="通过 USB-C 以强制恢复模式连接以便烧录的设备" />
 </div>
 
 **步骤 2.** 将细针插入 RECOVERY 孔，按住恢复按钮。
@@ -364,7 +364,7 @@ JetPack 镜像文件较大，下载可能需要约 60 分钟。请等待下载�
 下图以 AGX Orin 32GB 为例：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png" alt="列出处于 force mode 的 NVIDIA 恢复设备的 lsusb 输出"/>
 </div>
 
 </details>
@@ -390,7 +390,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 如果烧录成功，您将看到以下输出
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="切换到 mfi_recomputer-robo-agx-orin-j501x 后的终端提示符"/></div>
 
 :::note
 烧录命令可能需要运行 2–10 分钟。
@@ -399,7 +399,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 **步骤 3：** 使用 PD 转 HDMI 适配器将 Robotics J501 连接到支持 HDMI 输入的显示器，或使用 PD 线缆直接连接到支持 PD 输入的显示器，然后完成初始配置：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="用于 Robotics J501 烧录的 JetPack 6 配置界面"/>
 </div>
 
 :::info
@@ -425,7 +425,7 @@ J501 配备两个 M.2 Key M 插槽，支持 PCIe Gen4x4 NVMe SSD，可实现高�
 ### 硬件连接
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_m_1.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_m_1.png" alt="Robotics J501 板上的 M.2 Key M 连接器"/>
 </div>
 
 ### 使用说明
@@ -446,7 +446,7 @@ dd if=/dev/zero of=/home/$USER/ssd/test bs=1024M count=5 conv=fdatasync
 ```
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_m2.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_m2.png" alt="已安装在 Robotics J501 插槽中的 M.2 Key M 模块"/>
 </div>
 
 **步骤 3.** 查看 SSD 信息：
@@ -456,7 +456,7 @@ nvme list
 ```
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/nvme-t2.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/nvme-t2.png" alt="Robotics J501 的 M.2 插槽中已安装的 NVMe 驱动器"/>
 </div>
 
 :::danger
@@ -471,14 +471,14 @@ M.2 Key E 插槽支持 Wi-Fi 6 和蓝牙 5.x 模块，可实现无线连接。
 ### 硬件连接
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_e_1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_e_1.png" alt="Robotics J501 上用于无线模块的 M.2 Key E 连接器"/>
 </div>
 
 :::tip
 
 **注意：使用该接口前，必须拆下外壳螺丝，并按照下图安装相应模块。**
 <div align="center">
-  <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/open-board.png"/>
+  <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/open-board.png" alt="打开的机箱，显示 Robotics J501 内部 M.2 Key E 插槽"/>
 </div>
 :::
 
@@ -494,13 +494,13 @@ iperf3 -c 192.168.7.157
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_e_2.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_e_2.png" alt="已安装在 Robotics J501 上的 M.2 Key E 无线模块"/>
 </div>
 
 可通过 M.2 Key E 插槽使用蓝牙功能。
 **蓝牙测试：**
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_e_3.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_e_3.png" alt="Robotics J501 上的 M.2 Key E 天线连接"/>
 </div>
 
 ## M.2 Key B（4G/5G 模块）
@@ -510,14 +510,14 @@ M.2 Key B 插槽支持 4G/5G 蜂窝通信模块，并配有 Nano SIM 卡座。
 ### 硬件连接
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/keyb-keye.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/keyb-keye.png" alt="突出显示 M.2 Key B 和 Key E 插槽的电路板布局"/>
 </div>
 
 :::tip
 
 **注意：使用该接口前，必须拆下外壳螺丝，并按照下图安装相应模块。**
 <div align="center">
-  <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/open-board.png"/>
+  <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/open-board.png" alt="打开的 Robotics J501 机箱，显示 M.2 插槽与散热"/>
 </div>
 :::
 
@@ -532,7 +532,7 @@ lsusb
 此命令显示连接到系统的所有 USB 设备列表，以及其制造商标识（ID）、类型和其他信息。例如，输出中可能显示 Quectel Wireless Solutions Co., Ltd. 的 EM12-G 设备，表明 5G 模块已连接。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_1.png" alt="与 Robotics J501 插槽对齐的 M.2 Key B 模块"/>
 </div>
 
 **步骤 2.** 确认驱动程序已加载
@@ -545,7 +545,7 @@ lsmod | grep option
 如果 option 驱动程序加载成功，输出中将显示该驱动程序的相关信息。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_2.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_2.png" alt="已插入 Robotics J501 插槽的 M.2 Key B 模块"/>
 </div>
 
 **步骤 3.** 配置 ModemManager
@@ -567,7 +567,7 @@ mmcli -L
 
 如果 5G 模块被识别，将显示类似 /org/freedesktop/ModemManager1/Modem/0 的输出，表示检测到的调制解调器设备路径。
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_3.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_3.png" alt="在 Robotics J501 上用螺丝固定的 M.2 Key B 模块"/>
 </div>
 
 **步骤 5.** 设置 APN
@@ -588,7 +588,7 @@ sudo nmcli con up "gsm"
 
 此命令用于激活 GSM 连接，成功后将显示确认消息。
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_4.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_4.png" alt="已连接到天线的 M.2 Key B 无线模块"/>
 </div>
 
 **步骤 7.** 再次验证模块识别情况
@@ -607,7 +607,7 @@ mmcli -m 0
 
 此命令提供 5G 模块的全面信息，包括制造商、型号、支持的网络技术和当前网络技术、设备状态以及已连接的网络运营商。
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_5.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/key_b_5.png" alt="安装在 Robotics J501 散热片下方的 M.2 Key B 模块"/>
 </div>
 
 ## 以太网
@@ -615,7 +615,7 @@ mmcli -m 0
 Robotics J501 提供 1 个 10GbE（原生）和 4 个 1GbE（通过 PCIe 交换芯片）RJ45 端口。10GbE 端口采用 TI TQSPH-10G PHY，支持 10/5/2.5/1/0.1 GbE 五种速率。1GbE 端口支持 10/100/1000M 速率。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/eth_1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/eth_1.png" alt="已用 RJ45 线缆连接的 Robotics J501 Ethernet 端口"/>
 </div>
 
 **每个端口的 LED 指示灯：**
@@ -635,7 +635,7 @@ iperf3 -c <server_ip> -B <bind_ip>
 :::
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/eth_speed.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/eth_speed.png" alt="显示 Robotics J501 以太网链路速度的终端输出"/>
 </div>
 
 ## LED 指示灯
@@ -647,7 +647,7 @@ J501 配备多个状态 LED 指示灯：
 - **USR LED：** 通过 GPIO 控制
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/led_1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/led_1.png" alt="板上亮起的 Robotics J501 状态 LED 指示灯"/>
 </div>
 
 ### 使用说明
@@ -671,7 +671,7 @@ echo 0 | sudo tee /sys/class/leds/on-board:blue/brightness
 LED 控制效果如下图所示：
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/led_test.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/led_test.png" alt="测试 Robotics J501 LED 指示灯的终端命令"/>
 </div>
 
 ## USB
@@ -740,7 +740,7 @@ sudo chmod +x test_usb.sh
 ```
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/USB-A_Speed_Test.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/USB-A_Speed_Test.png" alt="Robotics J501 的 USB-A 端口速度测试结果"/>
 </div>
 
 :::note
@@ -752,31 +752,31 @@ sudo chmod +x test_usb.sh
 通过 USB-C 数据线连接此串口，可以在电脑端监控输入和输出的调试信息。
 
 <div align="center">
-  <img width="300" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/usb_debug.png"/>
+  <img width="300" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/usb_debug.png" alt="USB-C 调试控制台线缆已连接到 Robotics J501"/>
 </div>
 
 **步骤 1.** 打开串口工具（此处以 MobaXterm 工具为例），创建一个新会话。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/1.png" alt="Robotics J501 边缘连接器上的 USB 2.0 Type-C 端口"/>
 </div>
 
 **步骤 2.** 选择 Serial 工具。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/2.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/reComputer-super/2.png" alt="USB-C 线缆已连接到 Robotics J501 Type-C 端口"/>
 </div>
 
 **步骤 3.** 选择对应的串口，将波特率设置为 115200，然后点击 "OK"。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/usb_debug_1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/usb_debug_1.png" alt="USB 2.0 Type-C 端口调试连接图"/>
 </div>
 
 **步骤 4.** 使用用户名和密码登录 reComputer Super。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/usb_debug_2.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/usb_debug_2.png" alt="带终端输出的 USB 2.0 Type-C 端口调试设置"/>
 </div>
 
 ## 风扇
@@ -793,7 +793,7 @@ PWM 控制可根据系统温度动态、精确地调节转速，实现高效散�
 12V 风扇连接器（2.54 mm）的引脚定义如下：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/fan_12v_pinout.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/fan_12v_pinout.png" alt="12V 风扇连接器引脚图"/>
 </div>
 
 ### 使用说明
@@ -807,7 +807,7 @@ echo 200 > /sys/bus/platform/devices/pwm-fan/hwmon/hwmon1/pwm1
 ```
 
 <div align="center">
-  <img width ="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/fan.png"/>
+  <img width ="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/fan.png" alt="风扇转速控制命令输出"/>
 </div>
 
 :::note
@@ -837,7 +837,7 @@ jtop
 ```
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/jtop.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/jtop.png" alt="显示风扇转速的 jtop 系统监视器"/>
 </div>
 
 ## CAN
@@ -847,7 +847,7 @@ reComputer Robotics J501 配备 4 个独立的 CAN 接口（CAN 0、CAN 1、CAN 
 ### 使用说明
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_hw_1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_hw_1.png" alt="CAN 硬件连接接线图"/>
 </div>
 这是 CAN 接口的原理图。
 
@@ -893,7 +893,7 @@ sudo gpioset --mode=wait gpiochip2 12=1 # CAN3
 以下脚本实现 CAN0/CAN1 和 CAN2/CAN3 之间的回环通信测试，包括启用终端电阻、配置比特率和双向数据传输。
 
 <div align="center">
-  <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_hw_2.png"/>
+  <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_hw_2.png" alt="带终端的经典 CAN 硬件设置"/>
 </div>
 
 接线图如下所示：
@@ -908,7 +908,7 @@ sudo gpioset --mode=wait gpiochip2 12=1 # CAN3
 接线图如下：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/CAN-connect.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/CAN-connect.png" alt="两台设备之间的 CAN 总线连接"/>
 </div>
 
 创建 `test_can.sh`，以测试标准模式下 CAN0↔CAN1 和 CAN2↔CAN3 之间的数据收发：
@@ -1016,7 +1016,7 @@ wait
 将完成 **CAN0** 和 **CAN1** 之间的数据收发：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_test.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_test.png" alt="接收 CAN 帧的 candump 终端输出"/>
 </div>
 
 #### CAN-FD 模式
@@ -1131,7 +1131,7 @@ wait
 将完成 **CAN0↔CAN1** 和 **CAN2↔CAN3** 之间的数据收发：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_test_2.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/can_test_2.png" alt="cansend 命令与 candump 的 CAN 测试结果"/>
 </div>
 
 ## DI/DO
@@ -1139,7 +1139,7 @@ wait
 reComputer Robotics J501 的 DI/DO 接口集成在 J25 2x10P 连接器上，与 CAN 接口共用该连接器。它们支持 4 路数字输入和 4 路数字输出，具有稳定的信号传输和工业级电压适配能力，适合连接数字传感器、继电器等外围设备。
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/di_do_test.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/di_do_test.png" alt="DI/DO 接口测试接线与终端输出"/>
 </div>
 
 ### 硬件连接
@@ -1206,13 +1206,13 @@ sudo gpioset --mode=wait 1 8=1
 DO 拉高前：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/di_do_before.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/di_do_before.png" alt="启用 DO_40V_4 之前的 GPIO 状态"/>
 </div>
 
 DO 拉高后：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/do_after.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/do_after.png" alt="启用 DO_40V_4 输出后的 GPIO 状态"/>
 </div>
 
 运行以下命令以禁用 DO 通道（输出约 0V）：
@@ -1252,7 +1252,7 @@ gpioget gpiochip0 83
 ```
 
 <div align="center">
-  <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/di_do_set.png"/>
+  <img width="400" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/di_do_set.png" alt="读取 DI_12V_4 GPIO 输入状态"/>
 </div>
 
 ## SPI
@@ -1260,7 +1260,7 @@ gpioget gpiochip0 83
 ### 硬件连接
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/spi.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/spi.png" alt="SPI 硬件连接引脚图"/>
 </div>
 
 ### 使用说明
@@ -1270,7 +1270,7 @@ gpioget gpiochip0 83
 
 接线图如下：
 <div align="center">
-  <img width ="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/spi_conn_2.png"/>
+  <img width ="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/spi_conn_2.png" alt="SPI 设备连接接线示例"/>
 </div>
 
 :::note
@@ -1316,7 +1316,7 @@ sudo ./spidev_test -v -D /dev/spidev2.0 -s 100000
 **步骤 5：验证测试结果**
 运行测试命令后，可以在终端中观察 SPI2.0 接口的数据收发状态。主要输出如下：
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/spi_out.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/spi_out.png" alt="SPI 传输的终端输出"/>
 </div>
 
 > 关键判断标准：TX（发送）数据与 RX（接收）数据一致，表明 SPI 环回测试成功，SPI 接口功能正常。
@@ -1356,7 +1356,7 @@ reComputer Robotics J501 配备 2 个独立的 UART 接口（UART1 和 UART2）�
 
 接口如下图所示：
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/Switch.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/Switch.png" alt="UART 通道开关配置示意图"/>
 </div>
 
 **配置规则**
@@ -1390,13 +1390,13 @@ sudo gpioset --mode=wait gpiochip2 15=0
 这里可以使用 USB 转 RS232 适配器测试接口。我们使用了 [UGREEN USB 转 RS232 适配器](https://www.amazon.com/UGREEN-Converter-Adapter-Chipset-Windows/dp/B00QUZY4UG?th=1)进行测试。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_1.png" alt="用于模式测试的 RS232 串口接线"/>
 </div>
 
 接线图如下所示：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/232-PC.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/232-PC.png" alt="RS232 连接到 PC 串口终端"/>
 </div>
 
 **步骤 1：启动 CuteCom**
@@ -1416,10 +1416,10 @@ sudo gpioset --mode=wait gpiochip2 15=0
 发送测试数据（例如“来自 Jetson 的 232 测试”），并验证外围设备是否收到数据。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_2.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_2.png" alt="RS232 回环测试的终端输出"/>
 </div>
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_3.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs232_3.png" alt="RS232 模式测试命令结果"/>
 </div>
 
 #### RS485 模式测试
@@ -1429,7 +1429,7 @@ sudo gpioset --mode=wait gpiochip2 15=0
 接线图如下所示：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/422-485.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/422-485.png" alt="RS485 差分接线图"/>
 </div>
 
 **步骤 1：启动 CuteCom**
@@ -1449,7 +1449,7 @@ sudo gpioset --mode=wait gpiochip2 15=0
 发送测试数据（例如“来自 Jetson 的 485 测试”），并验证外围设备是否收到数据。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs485_1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs485_1.png" alt="RS485 设备连接与终端输出"/>
 </div>
 
 #### RS422 模式测试
@@ -1459,7 +1459,7 @@ sudo gpioset --mode=wait gpiochip2 15=0
 接线图如下所示：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/422-485.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/422-485.png" alt="RS422 差分接线图"/>
 </div>
 
 **步骤 1：启动 CuteCom**
@@ -1479,7 +1479,7 @@ sudo gpioset --mode=wait gpiochip2 15=0
 发送测试数据（例如“来自 Jetson 的 422 测试”），并验证是否收到来自外设的数据。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs422.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rs422.png" alt="RS422 模式测试的串口终端输出"/>
 </div>
 
 ## RTC
@@ -1496,7 +1496,7 @@ reComputer Robotics J501 配备带电池备份的硬件 RTC，可实现精确计
 如下所示，将一枚 3V CR1220 纽扣电池安装到板上的 RTC 电池座中。确保电池正极（+）朝上。
 
 <div align="center">
-  <img width="300" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_0.png"/>
+  <img width="300" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_0.png" alt="RTC 模块硬件连接图"/>
 </div>
 
 **方法 2：使用 RTC 2 针排针**
@@ -1504,7 +1504,7 @@ reComputer Robotics J501 配备带电池备份的硬件 RTC，可实现精确计
 RTC 2 针排针提供了另一种为 RTC 连接外部电源的方式。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_2pin_pinout.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_2pin_pinout.png" alt="RTC 2 针电池连接器引脚图"/>
 </div>
 
 ### 使用说明
@@ -1516,7 +1516,7 @@ RTC 2 针排针提供了另一种为 RTC 连接外部电源的方式。
 **步骤 3.** 在 Ubuntu 桌面上，点击右上角的下拉菜单，进入 `Settings > Date & Time`，通过以太网线连接网络，然后选择 **Automatic Date & Time** 以自动获取日期和时间。
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_1.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_1.png" alt="RTC 日期和时间命令输出"/>
 </div>
 
 :::note
@@ -1531,7 +1531,7 @@ cat /sys/devices/platform/bpmp/bpmp\:i2c/i2c-4/4-003c/nvvrs-pseq-rtc/rtc/rtc0/ti
 
 **步骤 5.** 断开网络连接并重启设备。您会发现系统时间在断电后仍能正常运行。
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_2.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/rtc_2.png" alt="RTC 硬件时钟同步结果"/>
 </div>
 
 ## 显示
@@ -1548,10 +1548,10 @@ Robotics J501 载板配备了用于连接 GMSL 扩展板的摄像头扩展接口
 
 <div style={{display: 'flex', justifyContent: 'center', gap: '20px'}}>
   <div>
-    <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_conn_1.png"/>
+    <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_conn_1.png" alt="用于 Jetson 硬件连接的 GMSL 连接器 1 线缆布局"/>
   </div>
   <div>
-    <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_conn_2.png"/>
+    <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_conn_2.png" alt="用于 Jetson 硬件连接的 GMSL 连接器 2 线缆布局"/>
   </div>
 </div>
 
@@ -1576,19 +1576,19 @@ sudo /opt/nvidia/jetson-io/jetson-io.py
 ```
 
 <div align="center">
-  <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_1.png"/>
+  <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_1.png" alt="GMSL 摄像头 1 的 Jetson IO 文件配置片段"/>
 </div>
 
 <div align="center">
-  <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_2.png"/>
+  <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_2.png" alt="GMSL 摄像头 2 的 Jetson IO 文件配置片段"/>
 </div>
 
 <div align="center">
-  <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_3.png"/>
+  <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_3.png" alt="GMSL 摄像头 3 的 Jetson IO 文件配置片段"/>
 </div>
 
 <div align="center">
-  <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_4.png"/>
+  <img width="500" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_4.png" alt="GMSL 摄像头 4 的 Jetson IO 文件配置片段"/>
 </div>
 
 :::note
@@ -1606,12 +1606,12 @@ sudo apt install v4l-utils wmctrl
 
 首次启动时，可能需要更新固件。
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/update.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/update.png" alt="更新 Gemini 335Lg 相机固件的终端输出"/>
 </div>
 
 打开数据流后，即可查看摄像头的视频。
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/g_camera.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/g_camera.png" alt="ROS 中 Gemini 335Lg 摄像头的话题或设备列表"/>
 </div> -->
 
 ### 使用 SGxxx 系列摄像头
@@ -1675,7 +1675,7 @@ gst-launch-1.0 \
 ```
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_preview.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/gmsl_preview.png" alt="SGxxx 系列 GMSL 摄像头实时预览窗口"/>
 </div>
 
 ## 资源

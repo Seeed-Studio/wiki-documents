@@ -1,6 +1,6 @@
 ---
-description: Placa Carrier A603
-title: Placa Carrier A603
+description: La placa portadora A603 Jetson Orin admite módulos Orin Nano y NX, con 1GbE, SSD M.2, HDMI y USB, y permite instalar el sistema JetPack en almacenamiento NVMe o USB.
+title: Flashear el sistema JetPack en la placa portadora A603 Jetson Orin
 keywords:
   - Edge
   - Jetson Orin
@@ -20,7 +20,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 # Flashear JetPack OS en la placa Carrier A603
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/A603_Carrier_Board.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/A603_Carrier_Board.png" alt="Vista de producto de A603 Carrier Board para flasheo del OS JetPack" /></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/A603-Carrier-Board-for-Jetson-Orin-NX-Nano-p-5635.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Consigue uno ahora 🖱️</font></span></strong></a>
@@ -48,7 +48,7 @@ La placa Carrier A603 es una potente placa de expansión que admite módulos Jet
 Antes de continuar con los pasos de instalación, debemos asegurarnos de que la placa esté en modo de recuperación forzada.
 :::
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/recovery.gif" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/recovery.gif" alt="Ubicación del botón o jumper del modo de recuperación forzada en la placa portadora A603" /></div>
 
 <details>
 
@@ -56,15 +56,15 @@ Antes de continuar con los pasos de instalación, debemos asegurarnos de que la 
 
 **Paso 1.** Conecta un cable USB entre el conector micro‑USB de la placa y el PC host con Linux
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A603/2.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A603/2.jpg" alt="Paso 2 del modo de recuperación forzada A603: conexión USB al host" /></div>
 
 **Paso 2.** Conecta un cable puente entre el pin 3 y el pin 4 del conector de 14 pines
 
-<div align="center"><img width={250} src="https://files.seeedstudio.com/wiki/A603/3.jpg" /></div>
+<div align="center"><img width={250} src="https://files.seeedstudio.com/wiki/A603/3.jpg" alt="Paso 3 del modo de recuperación forzada A603: botón de recuperación pulsado" /></div>
 
 **Paso 3.** Conecta el adaptador de corriente al conector DC JACK de la placa para encenderla
 
-<div align="center"><img width={250} src="https://files.seeedstudio.com/wiki/A603/4.jpg" /></div>
+<div align="center"><img width={250} src="https://files.seeedstudio.com/wiki/A603/4.jpg" alt="Paso 4 del modo de recuperación forzada A603: dispositivo detectado en el terminal del host" /></div>
 
 **Paso 4.** En el PC host con Linux, abre una ventana de Terminal e introduce el comando `lsusb`. Si el contenido devuelto incluye una de las siguientes salidas según el Jetson SoM que utilices, entonces la placa está en modo de recuperación forzada.
 
@@ -75,7 +75,7 @@ Antes de continuar con los pasos de instalación, debemos asegurarnos de que la 
 
 La imagen siguiente corresponde a Orin NX 16GB.
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/A607/4.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/A607/4.png" alt="Paso 4 del modo de recuperación forzada A603: salida del estado del modo de recuperación" /></div>
 
 **Paso 5.** Retira el cable puente.
 
@@ -190,11 +190,11 @@ Aquí instalaremos **Jetpack 5.1.1** en la placa Carrier A603 con el módulo Jet
 
 **Paso 1:** [Descarga](https://developer.nvidia.com/embedded/jetson-linux-r3531) los controladores de NVIDIA en el PC host. Los controladores necesarios se muestran a continuación:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Paso 2 de flasheo de Jetson A603: ejecución de comandos en el terminal" /></div>
 
 **Paso 2:** Mueve los controladores de periféricos descargados anteriormente a la misma carpeta que los controladores de NVIDIA. Ahora verás tres archivos comprimidos en la misma carpeta.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/6.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/6.png" alt="Paso 6 de flasheo de Jetson A603: salida del progreso de flasheo" /></div>
 
 **Paso 3:** Extrae **Jetson_Linux_R35.3.1_aarch64.tbz2** y **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2** navegando hasta la carpeta que contiene estos archivos, aplica los cambios e instala los prerrequisitos necesarios
 
@@ -216,7 +216,7 @@ unzip A603-Orin-NX-JP5.1.1.zip
 
 Aquí se te preguntará si deseas reemplazar los archivos. Escribe **A** y pulsa **ENTER** para reemplazar los archivos necesarios
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/7.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/7.jpg" alt="Paso 7 de flasheo de Jetson A603: salida de finalización del flasheo" /></div>
 
 **Paso 5:** Configura tu nombre de usuario, contraseña y nombre de host para que no tengas que pasar por el asistente de instalación de Ubuntu después de que el dispositivo termine de arrancar.
 
@@ -242,7 +242,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 Verás la siguiente salida si el proceso de flasheo se realiza correctamente
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="Paso 10 de flasheo de Jetson A603: salida del comando en el terminal" /></div>
 
 </TabItem>
 <TabItem value="JP5.1.1 for Jetson Orin Nano" label="JP5.1.1 para Jetson Orin Nano">
@@ -251,11 +251,11 @@ Aquí usaremos NVIDIA L4T **35.3.1** para instalar **Jetpack 5.1.1** en la placa
 
 **Paso 1:** [Descarga](https://developer.nvidia.com/embedded/jetson-linux-r3531) los controladores de NVIDIA en el PC host. Los controladores necesarios se muestran a continuación:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Paso 2 de flasheo de Jetson A603: verificación del modo de recuperación" /></div>
 
 **Paso 2:** Mueve los controladores periféricos descargados anteriormente a la misma carpeta que los controladores de NVIDIA. Ahora verás tres archivos comprimidos en la misma carpeta.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/8.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/8.png" alt="Paso 8 de flasheo de Jetson A603: salida del registro de flasheo" /></div>
 
 **Paso 3:** Extrae **Jetson_Linux_R35.3.1_aarch64.tbz2** y **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2** navegando a la carpeta que contiene estos archivos, aplica los cambios e instala los prerrequisitos necesarios
 
@@ -277,7 +277,7 @@ unzip A603-Orin-NX-JP5.1.1.zip
 
 Aquí se te preguntará si deseas reemplazar los archivos. Escribe **A** y presiona **ENTER** para reemplazar los archivos necesarios
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/9.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/9.png" alt="Paso 9 de flasheo de Jetson A603: barra de progreso del flasheo" /></div>
 
 **Paso 5:** Configura tu nombre de usuario, contraseña y nombre de host para que no necesites entrar en el asistente de instalación de Ubuntu después de que el dispositivo termine de arrancar
 
@@ -302,7 +302,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 Verás la siguiente salida si el proceso de flasheo se realiza correctamente.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="Paso 10 de flasheo de Jetson A603: estado final del flasheo" /></div>
 
 </TabItem>
 
@@ -312,11 +312,11 @@ Aquí instalaremos **Jetpack 5.1.2** en la placa carrier A603 con el módulo Jet
 
 **Paso 1:** [Descarga](https://developer.nvidia.com/embedded/jetson-linux-r3541) los controladores de NVIDIA en el PC host. Los controladores necesarios se muestran a continuación:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Paso 2 de flasheo de Jetson A603: instrucciones de línea de comandos" /></div>
 
 **Paso 2:** Mueve los controladores periféricos descargados anteriormente a la misma carpeta que los controladores de NVIDIA. Ahora verás tres archivos comprimidos en la misma carpeta.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/jp512_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/jp512_files.png" alt="Listado del directorio de archivos de flasheo de JetPack 5.1.2" /></div>
 
 **Paso 3:** Extrae **Jetson_Linux_R35.4.1_aarch64.tbz2** y **Tegra_Linux_Sample-Root-Filesystem_R35.4.1_aarch64.tbz2** navegando a la carpeta que contiene estos archivos, aplica los cambios e instala los prerrequisitos necesarios.
 
@@ -357,7 +357,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 Verás la siguiente salida si el proceso de flasheo se realiza correctamente.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/flash_successful.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/flash_successful.png" alt="Salida de terminal de flasheo correcto de Jetson" /></div>
 
 </TabItem>
 
@@ -427,11 +427,11 @@ Aquí instalaremos **Jetpack 6.0** en la placa carrier A603 con el módulo Jetso
 
 **Paso 1:** [Descarga](https://developer.nvidia.com/embedded/jetson-linux-r363) los controladores de NVIDIA en el PC host. Los controladores necesarios se muestran a continuación:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Paso 2 de flasheo de Jetson A603: ejecución del script de flasheo" /></div>
 
 **Paso 2:** Mueve los controladores periféricos descargados anteriormente a la misma carpeta que los controladores de NVIDIA. Ahora verás tres archivos comprimidos en la misma carpeta.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/jp6.0_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/jp6.0_files.png" alt="Listado del directorio de archivos de flasheo de JetPack 6.0" /></div>
 
 **Paso 3:** Extrae **Jetson_Linux_R36.3.0_aarch64.tbz2** y **Tegra_Linux_Sample-Root-Filesystem_R36.3.0_aarch64.tbz2** navegando a la carpeta que contiene estos archivos.
 
@@ -479,7 +479,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 Verás la siguiente salida si el proceso de flasheo se realiza correctamente.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/flash_successful.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/flash_successful.png" alt="Salida de flasheo correcto de Jetson para JetPack 6.0" /></div>
 
 </TabItem>
 
@@ -561,7 +561,7 @@ wget https://developer.nvidia.com/downloads/embedded/l4t/r36_release_v4.3/releas
 
 Ten en cuenta que necesitamos colocar el controlador de Nvidia y los controladores periféricos en el mismo directorio, y luego abrir la terminal en ese directorio y ejecutar el siguiente código:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/driver_files_directory_layout.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/driver_files_directory_layout.png" alt="Estructura de directorios de los archivos de controladores A603" /></div>
 
 ```bash
 tar xf Jetson_Linux_r36.4.3_aarch64.tbz2
@@ -813,8 +813,8 @@ sudo devmem2 0x0c303018 w 0xc458
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/send1.png"/>
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/send2.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/send1.png" alt="Salida del comando send1 de la interfaz CAN"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/send2.png" alt="Salida del comando send2 de la interfaz CAN"/>
 </div>
 
 **Paso3.** Cargar los módulos del kernel:
@@ -827,7 +827,7 @@ sudo modprobe mttcan
 
 Después de cargar estos módulos, deberías poder ver estos registros en `sudo dmesg`:
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/check_can.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/check_can.png" alt="Salida de comprobación del estado de la interfaz CAN"/>
 </div>
 
 **Paso4.** Levantar la interfaz can0:
@@ -845,26 +845,26 @@ sudo ip link set can0 up
 Comprueba la interfaz con `ifconfig`:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/ifconfig.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/ifconfig.png" alt="salida de ifconfig que muestra las interfaces CAN"/>
 </div>
 
 **Paso5.** Enviar datos (requiere tener instalado can-utils). En el otro lado, usamos un MCU con una placa de expansión CAN para recibir datos.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/hardware.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/hardware.png" alt="Salida de configuración de la interfaz de hardware CAN"/>
 </div>
 
 Ejecuta `cansend can0 123#11.22.33.50` en la terminal de Jetson:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/cansend.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/cansend.png" alt="comando cansend enviando una trama CAN"/>
 </div>
 
 **Paso 6.** Recepción de datos. En el otro lado, utilizamos un MCU con una placa de expansión CAN para enviar datos.
 
 Ejecuta `candump can0` en la terminal de Jetson:
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/candump.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A603/candump.png" alt="comando candump recibiendo tramas CAN"/>
 </div>
 
 

@@ -1,5 +1,5 @@
 ---
-description: Primeros pasos con reComputer Rugged J40
+description: reComputer Rugged J40 combina una carcasa industrial robusta con módulos NVIDIA Jetson seleccionables para IA en el borde, robótica, visión e implementaciones en entornos exigentes.
 title: Primeros pasos con reComputer Rugged Serie 
 keywords:
   - reComputer Rugged

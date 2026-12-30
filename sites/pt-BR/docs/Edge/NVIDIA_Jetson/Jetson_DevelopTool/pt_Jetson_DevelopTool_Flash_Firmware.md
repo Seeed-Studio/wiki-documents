@@ -1,6 +1,6 @@
 ---
 description: Guia passo a passo para gravar o firmware JetPack em dispositivos Jetson da Seeed Studio usando o Flash Center no Seeed Jetson DevelopTool.
-title: Gravar firmware
+title: Gravar o firmware do Jetson com o Seeed Flash Center
 keywords:
   - reComputer
   - Jetson
@@ -20,7 +20,7 @@ url: https://wiki.seeedstudio.com/pt-br/jetson_developtool_flash_firmware/
 
 O módulo **Flash Center** permite baixar e gravar o firmware JetPack oficial em qualquer dispositivo Jetson da Seeed Studio compatível com um único fluxo de trabalho — sem necessidade de scripts BSP na linha de comando.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}} alt="Interface do Flash Center para gerenciar tarefas de gravação de firmware"/></div>
 
 ## Demo: Tutorial completo de gravação
 
@@ -41,7 +41,7 @@ O módulo **Flash Center** permite baixar e gravar o firmware JetPack oficial em
 
 Na aba **Flash Center**, escolha o modelo do seu dispositivo (por exemplo, `J4012s`) e a versão L4T de destino no menu suspenso. Consulte [Supported Devices](/pt-br/jetson_developtool_supported_devices) para a lista completa de compatibilidade.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}} alt="Etapa 1 do fluxo de gravação: selecionar o dispositivo de destino"/></div>
 
 **Etapa 2. Baixe e verifique o firmware.**
 
@@ -51,7 +51,7 @@ Clique em **Download / Extract BSP**. A ferramenta irá:
 - Verificar a integridade do download via checksum SHA256
 - Extrair o BSP automaticamente
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}} alt="Etapa 1 do fluxo de gravação: preparar o pacote de suporte da placa"/></div>
 
 **Etapa 3. Coloque o dispositivo em modo Recovery.**
 

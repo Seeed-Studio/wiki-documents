@@ -1,5 +1,5 @@
 ---
-description: Introducción a reServer Industrial
+description: Los servidores AI NVR sin ventilador reServer Industrial J30/J40 con Jetson Orin Nano/NX ofrecen 20-100 TOPS con Jetpack 5.1.1, lo que permite implementaciones de VMS e IA industrial
 title: Introducción a reServer Industrial
 keywords:
   - reServer
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/es/reServer_Industrial_Getting_Started/
 
 # Introducción a reServer Industrial
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reServer-Industrial/1.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reServer-Industrial/1.png" alt="Panel frontal del servidor de borde reServer Industrial con puertos y LED de estado"/></div>
 
 La serie reServer Industrial ofrece servidores NVR (Network Video Recorder) compactos, sin ventilador y habilitados para IA, que incluyen módulos NVIDIA Jetson™ Orin Nano/Orin NX, con un rendimiento de IA que va de 20 TOPS a 100 TOPS. reServer Industrial viene preinstalado con Jetpack 5.1.1, lo que simplifica el desarrollo; es ideal para construir un VMS (Video Management System) junto con potentes capacidades de IA, lo que aporta transformación digital a industrias como ciudades inteligentes, seguridad, automatización industrial y fábricas inteligentes.
 
@@ -237,11 +237,11 @@ Opciones de personalización disponibles: branding del logotipo, embalaje y flas
 
 ### Sistema completo
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/2.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/2.jpg" alt="Sistema completo reServer Industrial en carcasa robusta con ventilador de refrigeración y panel I/O"/></div>
 
 ### Placa portadora
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/3.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/3.jpg" alt="Disposición de puertos de la placa portadora de reServer Industrial con HDMI, USB, GbE, M.2 y alimentación"/></div>
 
 ## Flashear JetPack
 
@@ -314,7 +314,7 @@ Consulta la siguiente tabla para preparar la máquina host.
 
 Ahora debes entrar en modo de recuperación en la placa reServer Industrial para poder flashear el dispositivo. Conecta un cable USB tipo C entre el puerto **DEVICE** y tu PC. Usa un pin e insértalo en el orificio **REC** para pulsar el botón de recuperación y, mientras lo mantienes presionado, conecta el **conector de alimentación de bloque de terminales de 2 pines** incluido al conector de alimentación de la placa (asegúrate de usar los 2 tornillos para fijar el terminal en su lugar) y conecta el adaptador de corriente incluido con un cable de alimentación para encender la placa
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reServer-Industrial/4.jpg"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reServer-Industrial/4.jpg" alt="Botón de recuperación forzada FCU de reServer Industrial en la placa portadora"/></div>
 
 :::note
 Asegúrate de encender el dispositivo mientras mantienes presionado el botón RECOVERY; de lo contrario, no entrará en modo de recuperación
@@ -677,17 +677,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Ahora comenzará a flashear la imagen del sistema a la placa. Si el flasheo es exitoso, verás la siguiente salida
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Captura de terminal que muestra cd hacia mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0"/></div>
 
 - **Paso 2:** Conecta la placa a una pantalla usando el conector HDMI de la placa y completa la configuración inicial
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="Salida de terminal que lista los archivos dentro de mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="Ventana de terminal que muestra el comando de flasheo para mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0"/></div>
 
 Después de eso, la placa se reiniciará y estará lista para usar.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="Barra de progreso de terminal al flashear Jetson con mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0"/></div>
 
 ---
 
@@ -741,7 +741,7 @@ sudo ./tools/l4t_flash_prerequisites.sh
 
 - **Paso 2:** Mueve los controladores periféricos descargados a la misma carpeta que el directorio **Linux_For_Tegra**
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/29.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/29.jpg" alt="Página de descarga de controladores y dependencias de reServer Industrial Jetson"/></div>
 
 - **Paso 3:** Extrae el archivo .zip del controlador descargado. Aquí instalamos adicionalmente el paquete **unzip** que es necesario para descomprimir el archivo .zip
 
@@ -752,7 +752,7 @@ sudo unzip xxxx.zip # Replace xxxx with the driver file name
 
 Aquí se te preguntará si deseas reemplazar los archivos. Escribe A y presiona ENTER para reemplazar los archivos necesarios
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/30.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/30.png" alt="Comandos de terminal que descargan y extraen paquetes de controladores para reServer Industrial"/></div>
 
 #### Flashear a Jetson
 
@@ -765,17 +765,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 Ahora comenzará a flashear la imagen del sistema en la placa. Si el flasheo es exitoso, verás la siguiente salida
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Captura de la terminal de flasheo después de hacer cd a mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0"/></div>
 
 - **Paso 2:** Conecta la placa a una pantalla usando el conector HDMI de la placa y completa la configuración inicial
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="Terminal que lista los archivos en mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="Terminal ejecutando el comando flash.sh para mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0"/></div>
 
 Después de eso, la placa se reiniciará y verás lo siguiente
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="Salida de progreso de flasheo en terminal para mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0"/></div>
 
 - **Paso 3:** Abre una ventana de terminal dentro del dispositivo, ejecuta lo siguiente, ¡el dispositivo se reiniciará y estará listo para usar!
 
@@ -819,5 +819,5 @@ sudo apt install nvidia-jetpack -y
 No dudes en enviar incidencias en nuestro [foro](https://forum.seeedstudio.com/).
 
 <div>
-  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" /></a></p>
+  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" alt="Tarjeta de contacto de soporte técnico del nuevo producto reServer Industrial con código QR" /></a></p>
 </div>

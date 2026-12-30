@@ -1,6 +1,6 @@
 ---
 description: Guía paso a paso para flashear firmware JetPack en dispositivos Jetson de Seeed Studio usando el módulo Flash Center en Seeed Jetson DevelopTool.
-title: Flashear firmware
+title: Flashear el firmware de Jetson con Seeed Flash Center
 keywords:
   - reComputer
   - Jetson
@@ -20,7 +20,7 @@ url: https://wiki.seeedstudio.com/es/jetson_developtool_flash_firmware/
 
 El módulo **Flash Center** te permite descargar y flashear firmware oficial JetPack a cualquier dispositivo Jetson de Seeed Studio compatible con un único flujo de trabajo, sin necesidad de scripts BSP por línea de comandos.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}} alt="Interfaz de Flash Center para gestionar tareas de flasheo de firmware"/></div>
 
 ## Demo: Tutorial completo de flasheo
 
@@ -41,7 +41,7 @@ El módulo **Flash Center** te permite descargar y flashear firmware oficial Jet
 
 En la pestaña **Flash Center**, elige el modelo de tu dispositivo (por ejemplo, `J4012s`) y la versión de L4T de destino en la lista desplegable. Consulta [Supported Devices](/es/jetson_developtool_supported_devices) para ver la lista completa de compatibilidad.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}} alt="Paso 1 del flujo de flasheo: seleccionar el dispositivo de destino"/></div>
 
 **Paso 2. Descarga y verifica el firmware.**
 
@@ -51,7 +51,7 @@ Haz clic en **Download / Extract BSP**. La herramienta:
 - Verificará la integridad de la descarga mediante checksum SHA256
 - Extraerá el BSP automáticamente
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}} alt="Paso 1 del flujo de flasheo: preparar el paquete de soporte de placa"/></div>
 
 **Paso 3. Pon el dispositivo en modo Recovery.**
 

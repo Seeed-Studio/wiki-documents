@@ -1,6 +1,6 @@
 ---
-description: 常见 Jetson 刷机错误及其排查方法。
-title: 常见刷机错误及解决方法
+description: Jetson 刷写故障排除可帮助解决恢复过程中的 USB 超时、NFS 挂载、主机环境、缺少工具以及首次启动 OEM 设置错误。
+title: Jetson USB 刷写超时与常见错误修复
 keywords:
   - reComputer
   - Jetson
@@ -34,7 +34,7 @@ url: https://wiki.seeedstudio.com/cn/usb_timeout_during_flash/
 ## 错误：刷机过程中 USB 超时
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/timeout_issue.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/timeout_issue.png" alt="USB 烧录失败超时问题的终端输出"/>
 </div>
 
 典型症状包括如下信息：
@@ -69,7 +69,7 @@ ERROR: might be timeout in usb write
 ## 错误：刷机过程中 NFS 挂载失败
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/nfs_error.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/nfs_error.png" alt="显示烧录过程中 NFS 挂载失败的终端输出"/>
 </div>
 
 典型日志可能包含：
@@ -135,7 +135,7 @@ Stat for blob_boot0.imgimg failed Error: Return value 19
 ## 错误：`could not find tegrarcm_v2`
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/tegrarcm_v2_failed.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/tegrarcm_v2_failed.jpg" alt="刷写过程中终端出现 could not find tegrarcm_v2 错误"/>
 </div>
 
 典型日志：
@@ -155,7 +155,7 @@ Error: could not find tegrarcm_v2
 ## 错误：首次启动后卡在 OEM 配置界面
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/oem_failed.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/oem_failed.png" alt="首次启动后卡在 OEM 配置的设备"/>
 </div>
 
 典型提示信息：

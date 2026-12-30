@@ -39,7 +39,7 @@ DeepSeek是一个前沿的AI模型套件，针对效率、准确性和实时处�
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" alt="部署 DeepSeek MLC 所需的 reComputer J4012 硬件" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -118,7 +118,7 @@ sudo systemctl daemon-reload && sudo systemctl restart docker
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/deploy_deepseek.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/deploy_deepseek.png" alt="使用 MLC 在 reComputer Jetson 上部署 DeepSeek 的命令" />
 </div>
 
 在 Jetson 设备上打开终端窗口，将我们刚才复制的安装命令粘贴到终端中，然后按键盘上的 `Enter` 键运行命令。
@@ -126,7 +126,7 @@ sudo systemctl daemon-reload && sudo systemctl restart docker
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/success_install_deepseek.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/success_install_deepseek.png" alt="确认 DeepSeek 安装成功的终端输出" />
 </div>
 
 此时，我们可以打开一个新的终端窗口并输入以下命令来测试模型是否能够正确执行推理。
@@ -151,7 +151,7 @@ curl http://0.0.0.0:9000/v1/chat/completions \
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/get_response.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/get_response.png" alt="在 reComputer Jetson 上生成的 DeepSeek 聊天回复" />
 </div>
 
 ### 安装 Open WebUI
@@ -169,7 +169,7 @@ sudo docker run -d --network=host \
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/install_webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/install_webui.png" alt="用于 DeepSeek 部署的 Open WebUI 安装命令" />
 </div>
 
 然后，我们需要为OpenWebUI配置大模型推理引擎。
@@ -182,14 +182,14 @@ sudo docker run -d --network=host \
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/cfg_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/cfg_model.png" alt="DeepSeek 的 Open WebUI 模型配置设置" />
 </div>
 
 保存配置后，我们可以创建一个新的聊天窗口来体验本地DeepSeek模型极快的推理速度！
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/chat.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/chat.png" alt="显示 DeepSeek 回复的 Open WebUI 聊天界面" />
 </div>
 
 ### 测试推理速度
@@ -246,7 +246,7 @@ print(f"Tokens per second: {tokens_per_second:.2f} tokens/second")
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/test_infer_speed.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/test_infer_speed.png" alt="Jetson 上的 DeepSeek 推理速度基准测试输出" />
 </div>
 
 计算结果显示，在 Jetson Orin NX 设备上部署的 MLC 编译的 deepseek1.5B 模型的推理速度约为 **60 tokens/s**。

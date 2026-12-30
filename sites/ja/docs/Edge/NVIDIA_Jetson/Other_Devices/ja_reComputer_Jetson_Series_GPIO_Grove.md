@@ -1,5 +1,5 @@
 ---
-description: リッチコンテンツを含むドキュメントページを作成します。
+description: reComputer Jetson の GPIO ヘッダーは 40 ピンを備え、Jetson-10-1-A キャリアボードを通じて LED、スイッチ、センサー、Grove モジュールを接続できます。
 title: reComputerシリーズ用GPIOとGrove
 keywords:
   - Edge

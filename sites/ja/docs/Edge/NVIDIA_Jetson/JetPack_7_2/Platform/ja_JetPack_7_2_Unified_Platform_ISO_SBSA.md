@@ -1,6 +1,6 @@
 ---
 description: JetPack 7.2 の統合 Orin / Thor プラットフォーム、ISO インストールワークフロー、および SBSA アーキテクチャに関する考慮事項向けの予約ガイドです。
-title: JetPack 7.2 統合プラットフォーム、ISO、および SBSA
+title: Jetson JetPack 7.2 の統合 ISO と SBSA 設定
 keywords:
   - JetPack 7.2
   - unified ISO

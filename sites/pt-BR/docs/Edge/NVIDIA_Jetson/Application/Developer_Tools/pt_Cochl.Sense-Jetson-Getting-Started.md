@@ -1,6 +1,6 @@
 ---
-description: Fazer deploy de modelo de IA com Cochl.Sense em dispositivos NVIDIA Jetson
-title: Primeiros passos com Cochl.Sense
+description: O Cochl.Sense é uma plataforma de escuta automática para dispositivos NVIDIA Jetson que permite criar e implantar aplicações de reconhecimento de som e aprendizado profundo em hardware de borda.
+title: Primeiros passos com Cochl.Sense no NVIDIA Jetson
 tags:
   - Implantação de modelo de IA
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -15,7 +15,7 @@ url: https://wiki.seeedstudio.com/pt-br/Cochl.Sense-Jetson-Getting-Started/
 
 # Primeiros passos com Cochl.Sense em dispositivos NVIDIA® Jetson
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Cochl.Sense/1.gif" style={{width:700, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Cochl.Sense/1.gif" style={{width:700, height:'auto'}} alt="Capa do guia de primeiros passos do Cochl.Sense para dispositivos NVIDIA Jetson"/></div>
 
 Neste tutorial, você vai construir um sistema de reconhecimento de som que roda na placa NVIDIA Jetson usando Cochl.Sense. O [Cochl.Sense](https://www.cochl.ai) é uma plataforma de desenvolvimento de Machine Listening para fazer deploy de aplicações de deep learning em dispositivos de borda, como os dispositivos NVIDIA® Jetson. 
 
@@ -82,57 +82,57 @@ Implantar seu primeiro projeto de machine listening leva apenas alguns minutos! 
 
 **Passo 1:** Abra um navegador na sua Jetson. Para criar um novo projeto, faça o [cadastro](https://dashboard.cochl.ai) para obter uma conta Cochl gratuita e entre na sua conta do Dashboard. 
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/2.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/2.png" alt="Formulário de criação de projeto do Cochl Dashboard com campos de nome e dispositivo" /></div>
 
 **Passo 2:** Depois que você entrar, clique no botão **+ New project**. Dê um nome ao seu projeto, selecione **Edge SDK** em Product type e **select tags** para adicionar os sons-alvo que você deseja detectar. 
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/3.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/3.png" alt="Cochl Dashboard mostrando os detalhes do projeto recém-criado e as chaves de API" /></div>
 
 ### 2. Baixar o SDK e o código-fonte para a aplicação de exemplo
 
 **Passo 1:** Clique no projeto que você acabou de criar e clique em **Cochl.Sense SDK** para visitar o link externo e baixar o arquivo do SDK em [Cochl Docs](https://docs.cochl.ai).
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/4.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/4.png" alt="Página de download do SDK com links para o Cochl.Sense SDK e o aplicativo de exemplo" /></div>
 
 **Passo 2:** Na página **Cochl Docs**, clique em **Resources** na aba da esquerda.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/5.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/5.png" alt="Comandos de terminal baixando o SDK Cochl.Sense para Jetson" /></div>
 
 **Passo 3:** Role para baixo para encontrar o **Download Link** para o C++ SDK e o Python SDK. Neste tutorial, estamos baixando o SDK `AArch64` porque estamos usando a plataforma Jetson.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/6.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/6.png" alt="Conteúdo da pasta do SDK descompactada com bibliotecas e código-fonte de exemplo" /></div>
 
 **Passo 4:** Abra uma nova aba, vá para [este repositório](https://github.com/cochlearai/sense-sdk-cpp-tutorials) para os tutoriais do Sense-sdk em C++ e baixe o código-fonte.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/7.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/7.png" alt="Árvore de código-fonte do aplicativo de exemplo com arquivos principais e de configuração" /></div>
 
 **Passo 5:** Extraia o que você acabou de baixar.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/8.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/8.png" alt="Instruções do README para compilar o aplicativo de exemplo no Jetson" /></div>
 
 **Passo 6:** Mova a pasta sense para a pasta `sense-sdk-cpp-tutorials-main`. Abaixo está como a pasta `sense-sdk-cpp-tutorials-main` fica.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/9.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/9.png" alt="Editor de código mostrando a inicialização do aplicativo de exemplo e a importação do SDK" /></div>
 
 ### 3. Autenticar sua aplicação de exemplo
 
 **Passo 1:** Vá para a pasta `example`, encontre o arquivo `sense-stream.cc` e abra-o com qualquer editor de texto.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/10.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/10.png" alt="Terminal configurando a chave de API e o ID do projeto do Cochl.Sense para autenticação" /></div>
 
 **Passo 2:** Volte para o navegador, abra a página do projeto, navegue até a página **Settings** e copie a `Project key`. 
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/11.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/11.png" alt="Exemplo de solicitação de autenticação usando credenciais do SDK Cochl.Sense" /></div>
 
 **Passo 3:** Vá para o arquivo `sense-stream.cc` que você abriu com o editor de texto. Cole a `Project Key` que você acabou de copiar para substituir a linha `"Your project key"` e **salve** o arquivo.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/12.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/12.png" alt="Saída do log de autenticação bem-sucedida do aplicativo de exemplo" /></div>
 
 ### 4. Executar sua aplicação de detecção de som
 
 **Passo 1:** Abra o Terminal na sua Jetson.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/13.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/13.png" alt="Terminal executando o aplicativo de detecção de som no NVIDIA Jetson" /></div>
 
 **Passo 2:** Execute os seguintes comandos para instalar as dependências
 
@@ -154,7 +154,7 @@ g++ -fopenmp examples/sense-stream.cc -I./sense/include/ -lsense-core -L./sense/
 ./sense-stream 
 ```
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/14.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/14.png" alt="Interface de seleção de entrada de microfone e configuração de detecção de som" /></div>
 
 :::note
 Observe que a detecção de tiro não funciona bem quando você reproduz o som em alto-falantes, pois o modelo foi treinado para funcionar melhor com tiros reais.
@@ -164,7 +164,7 @@ Observe que a detecção de tiro não funciona bem quando você reproduz o som e
 
 **Passo 6:** Se você quiser visualizar seus resultados de detecção pela web, vá para o seu **Dashboard** e clique na aba Analytics e defina o intervalo de tempo ao lado do botão **Filter**.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/15.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/15.png" alt="Painel de resultados de detecção de som ao vivo com eventos de áudio detectados" /></div>
 
 Parabéns! Você implementou com sucesso uma aplicação de Machine Listening em tempo real. Você pode ir além e criar suas próprias aplicações para Cidades Inteligentes ou Casas Inteligentes ou integrar com outras aplicações. Se você tem interesse em outras tecnologias de Machine Listening, pode visitar [esta página](https://labs.cochl.ai) e experimentar outras soluções Cochl, como identificação de música, análise de conteúdo musical ou verificação de locutor. 
 

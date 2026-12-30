@@ -1,5 +1,5 @@
 ---
-title: "4.4 Isaac ROS FoundationPose：RGB-D から 6D 姿勢へ"
+title: "Jetson Isaac ROS FoundationPose：RGB-D から 6D 姿勢へ"
 description: "移動ロボットのフルスタックコース：4.4 Isaac ROS FoundationPose：RGB-D から 6D 姿勢へ"
 keywords:
   - reComputer

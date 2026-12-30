@@ -1,6 +1,6 @@
 ---
-description: Desplegar modelo de IA con CVEDIA-RT en dispositivos NVIDIA Jetson
-title: Comenzando con CVEDIA-RT
+description: CVEDIA-RT es un motor de inferencia de IA modular y multiplataforma para NVIDIA Jetson, que ofrece interfaces de alto y bajo nivel para crear sistemas de apoyo a la decisión.
+title: Primeros pasos con CVEDIA-RT en dispositivos NVIDIA Jetson
 tags:
   - Despliegue de modelos de IA
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/es/CVEDIA-Jetson-Getting-Started/
 
 # Comenzando con CVEDIA-RT en dispositivos NVIDIA® Jetson
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/CVEDIA/thumb.gif" style={{width:1000, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/CVEDIA/thumb.gif" style={{width:1000, height:'auto'}} alt="Miniatura del dispositivo NVIDIA Jetson para empezar con CVEDIA-RT"/></div>
 
 [CVEDIA-RT](https://www.cvedia.com/cvedia-rt) es un motor de inferencia de IA modular y multiplataforma que proporciona las bases sólidas para construir sistemas de soporte de decisiones. Está diseñado desde cero pensando en desarrolladores e integradores, proporcionando interfaces tanto de alto como de bajo nivel.
 
@@ -44,19 +44,19 @@ Sin embargo, en este wiki solo nos enfocaremos en cómo desplegar CVEDIA-RT en l
 
 **Paso 1:** Visita [esta página](https://rt.cvedia.com/) y haz clic en **Sign in** 
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/CVEDIA/10.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/CVEDIA/10.png" alt="Pantalla de descarga del instalador de CVEDIA-RT para NVIDIA Jetson, paso 10" /></div>
 
 **Paso 2:** Regístrate para una nueva cuenta CVEDIA o inicia sesión con tu cuenta de Google
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/CVEDIA/14.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/CVEDIA/14.png" alt="Pantalla de descarga del instalador de CVEDIA-RT para NVIDIA Jetson, paso 14" /></div>
 
 **Paso 3:** Haz clic en **Download** bajo **NVIDIA Jetson**
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/CVEDIA/12.jpg" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/CVEDIA/12.jpg" alt="Pantalla de descarga del instalador de CVEDIA-RT para NVIDIA Jetson, paso 12" /></div>
 
 **Paso 4:** Haz clic en **Docker(Recommended)** para descargar el archivo tar.gz que incluye el instalador de CVEDIA-RT 
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/CVEDIA/13.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/CVEDIA/13.png" alt="Pantalla de descarga del instalador de CVEDIA-RT para NVIDIA Jetson, paso 13" /></div>
 
 ## Instalar CVEDIA-RT en NVIDIA Jetson
 
@@ -91,7 +91,7 @@ Ahora verás la aplicación CVEDIA-RT abierta como se muestra a continuación y 
 - Contador de tipos de vehículos
 - Detección de paquetes ¡y más! 
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/CVEDIA/15.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/CVEDIA/15.png" alt="CVEDIA-RT ejecutándose en NVIDIA Jetson, paso 15" /></div>
 
 Si quieres ejecutar CVEDIA-RT localmente sin conexión a internet, ejecuta como sigue
 
@@ -107,41 +107,41 @@ Ahora exploraremos un par de aplicaciones que vienen listas para usar y cómo pu
 
 **Paso 1:**  Haz clic en **intelligent-transportation-systems** y haz clic en el botón de ejecutar junto a la solución **lane-occupancy**
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/CVEDIA/2.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/CVEDIA/2.jpg" alt="Captura de pantalla de la aplicación precargada de CVEDIA-RT, paso 2" /></div>
 
 Ahora descargará los archivos necesarios como el archivo del modelo, archivo de configuración, archivo de video de ejemplo y comenzará la demostración. Aquí verás zonas dibujadas según los carriles y cada zona indicando cuántos vehículos están dentro de esa zona particular. 
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/CVEDIA/lane-GIF.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/CVEDIA/lane-GIF.gif" alt="GIF de detección de carriles de las aplicaciones precargadas de CVEDIA-RT" /></div>
 
 **Paso 2:** Cambia la configuración según tu preferencia dentro de la aplicación como activar/desactivar cajas delimitadoras y etiquetas, cambiar zonas, colores de zona y más
 
-<div align="center"><img width={350} src="https://files.seeedstudio.com/wiki/CVEDIA/3.jpg" /></div>
+<div align="center"><img width={350} src="https://files.seeedstudio.com/wiki/CVEDIA/3.jpg" alt="Captura de pantalla de la aplicación precargada de CVEDIA-RT, paso 3" /></div>
 
 **Paso 3:** DETÉN o PAUSA la demostración usando los dos iconos junto a **lane-occupancy**
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/CVEDIA/4.jpg" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/CVEDIA/4.jpg" alt="Captura de pantalla de la aplicación precargada de CVEDIA-RT, paso 4" /></div>
 
 **Paso 4:** Haz clic en el icono de engranaje junto a **lane-occupancy**, haz clic en **Edit Source** para cambiar el flujo de video según tu preferencia
 
-<div align="center"><img width={550} src="https://files.seeedstudio.com/wiki/CVEDIA/5.jpg" /></div>
+<div align="center"><img width={550} src="https://files.seeedstudio.com/wiki/CVEDIA/5.jpg" alt="Captura de pantalla de la aplicación precargada de CVEDIA-RT, paso 5" /></div>
 
 Aquí tienes múltiples opciones para elegir
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/CVEDIA/6.jpg" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/CVEDIA/6.jpg" alt="Captura de pantalla de la aplicación precargada de CVEDIA-RT, paso 6" /></div>
 
 **Paso 5:** Una vez que selecciones tu fuente de video deseada, puedes hacer clic en **Save Instance** para ejecutar la aplicación con la fuente de video que has seleccionado
 
-<div align="center"><img width={350} src="https://files.seeedstudio.com/wiki/CVEDIA/7.jpg" /></div>
+<div align="center"><img width={350} src="https://files.seeedstudio.com/wiki/CVEDIA/7.jpg" alt="Captura de pantalla de la aplicación precargada de CVEDIA-RT, paso 7" /></div>
 
 **Nota:** Asegúrate de detener la aplicación y ejecutar nuevamente para que los cambios surtan efecto
 
 **Paso 6:** De manera similar, puedes navegar a otra solución como **people_walking** bajo **crowd-estimation** y hacer clic en el botón de reproducir para ejecutar la solución
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/CVEDIA/Crowd-GIF-small.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/CVEDIA/Crowd-GIF-small.gif" alt="GIF de conteo de multitudes de las aplicaciones precargadas de CVEDIA-RT" /></div>
 
 Aquí puedes configurar ajustes adicionales y cambiar el flujo de video igual que la solución anterior mencionada
 
-<div align="center"><img width={180} src="https://files.seeedstudio.com/wiki/CVEDIA/9.jpg" /></div>
+<div align="center"><img width={180} src="https://files.seeedstudio.com/wiki/CVEDIA/9.jpg" alt="Captura de pantalla de la aplicación precargada de CVEDIA-RT, paso 9" /></div>
 
 ## Aprende más
 

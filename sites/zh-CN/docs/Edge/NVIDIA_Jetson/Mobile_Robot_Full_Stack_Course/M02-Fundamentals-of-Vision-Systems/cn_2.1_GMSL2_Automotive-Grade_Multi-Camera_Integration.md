@@ -1,5 +1,5 @@
 ---
-title: "2.1 GMSL2：车规级多摄像头集成"
+title: "Jetson GMSL2 车规级多相机集成"
 description: "移动机器人全栈课程：2.1 GMSL2：车规级多摄像头集成"
 keywords:
   - reComputer

@@ -22,7 +22,7 @@ url: https://wiki.seeedstudio.com/ja/ai_robotics_distributed_llama_cpp_rpc_jetso
 
 <div align="center">
     <img width={600}
-    src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" />
+    src="https://files.seeedstudio.com/wiki/recomputer_robotic_j501/hardware_overview.png.jpg" alt="reComputer Jetson ハードウェア概要図" />
 </div>
 
 <div style={{ textAlign: "justify" }}>
@@ -92,7 +92,7 @@ https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0
 これらのファイルをダウンロードし、自作の TinyLlama-1.1B-Chat-v1.0 フォルダに配置してください。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/tinyllama_file.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/tinyllama_file.png" alt="ダウンロードおよび変換中の tinyllama モデルファイル一覧"/>
 </div>
 
 **ステップ 1.** Hugging Face モデルを GGUF 形式に変換します：
@@ -118,7 +118,7 @@ python3 convert_hf_to_gguf.py \
 応答を受信した場合、モデルは正常に動作しています。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/tinylla_test.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/tinylla_test.png" alt="単一の Jetson での tinyllama 推論テスト出力"/>
 </div>
 
 ## 7. 分散 RPC 操作
@@ -143,7 +143,7 @@ CUDA_VISIBLE_DEVICES=0 ./build/bin/rpc-server --host 192.168.100.1
 サーバーはデフォルトでポート `50052` を使用します。カスタマイズするには、`-p <port>` を追加してください。
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/worker1_server.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/worker1_server.png" alt="Machine B 上の worker1 RPC サーバーターミナル出力"/>
 </div>
 
 ### 7.3 ローカル RPC サーバーの開始（マシン A）
@@ -156,7 +156,7 @@ CUDA_VISIBLE_DEVICES=0 ./build/bin/rpc-server -p 50052
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/worker2_server.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/worker2_server.png" alt="Machine A 上の worker2 ローカル RPC サーバーターミナル出力"/>
 </div>
 
 
@@ -181,13 +181,13 @@ CUDA_VISIBLE_DEVICES=0 ./build/bin/rpc-server -p 50052
 :::
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/worker2_client.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/worker2_client.png" alt="共同マルチノード推論を実行する worker2 クライアント"/>
 </div>
 
 ## 8. パフォーマンス比較
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/rpc_test.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/rpc_test.png" alt="RPC 推論性能テスト結果"/>
 </div>
 
 *左：192.168.100.1 の GPU 使用率；右：192.168.100.2 の GPU 使用率*
@@ -196,10 +196,10 @@ CUDA_VISIBLE_DEVICES=0 ./build/bin/rpc-server -p 50052
 *ローカルのみで実行する場合、GPU の負荷は単一のカードに集中します*
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/no_rpc_client.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/no_rpc_client.png" alt="性能比較用の RPC なしクライアント出力"/>
 </div>
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/no_rpc_test.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/RPC_on_jetson/no_rpc_test.png" alt="非 RPC 推論性能テスト結果"/>
 </div>
 
 ## 9. トラブルシューティング

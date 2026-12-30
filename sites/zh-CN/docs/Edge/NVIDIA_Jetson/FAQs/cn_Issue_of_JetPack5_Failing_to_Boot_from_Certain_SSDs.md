@@ -1,6 +1,6 @@
 ---
 description: 解决 JetPack5 无法从某些 SSD 启动的问题
-title: 解决 JetPack5 无法从某些 SSD 启动的问题
+title: 修复部分 SSD 导致的 Jetson JetPack 5 启动失败
 keywords:
   - jetson
   - jetpack
@@ -20,7 +20,7 @@ url: https://wiki.seeedstudio.com/cn/issue_of_jetpack5_failing_to_boot_from_cert
 ## 1. 问题
 
 如果将 JetPack 5 刷写到 Jetson 的 SSD 上，即使刷写过程成功完成，系统仍有一定概率无法启动。启动过程中可能出现以下错误：
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/other/jetpack_boot_failure.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/other/jetpack_boot_failure.jpg" alt="启动期间的 JetPack5 SSD 启动失败错误日志"/></div>
 
 这个问题在 NVIDIA 官方论坛上也有记录。可能是由于文件系统不兼容或刷写过程中擦除不完整导致的启动失败。
 到目前为止，**在 Jetson 设备上刷写和使用 JetPack 6 时，尚未观察到类似问题。**
@@ -31,7 +31,7 @@ url: https://wiki.seeedstudio.com/cn/issue_of_jetpack5_failing_to_boot_from_cert
 ###  方案 A
 
 首先，从 Jetson 设备中取出无法正常启动的 SSD，使用 SSD 硬盘盒（任何类似下图所示的兼容硬盘盒）将其连接到您的 PC。然后对驱动器进行格式化。
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/Jetson/nvme-faslhing.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/Jetson/nvme-faslhing.jpg" alt="用于 JetPack 启动恢复的 NVMe 烧录终端输出"/></div>
 
 然后，在终端中输入以下命令来定位挂载到 PC 的 SSD，它可能被命名为 `sda`、`sdb` 等：
 ```bash
@@ -40,7 +40,7 @@ lsblk
 
 如果您不确定哪个名称对应您插入的 SSD，可以检查挂载目录的内容：
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/ssd-mount.jpg
-"/></div>
+" alt="JetPack 启动修复后终端中已挂载 SSD 的文件系统列表"/></div>
 
 以图中的挂载目录为例，检查是否存在 **Jetson 特定的设备树**：
 ```bash
@@ -50,7 +50,7 @@ ls /your_path/boot
 
 如果这是来自 Jetson 的 SSD，您将看到类似下图的结果：
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/device-tree-example.png
-"/></div>
+" alt="终端 ls 输出，显示已挂载 SSD 启动分区上的设备树文件"/></div>
 
 **您可以继续检查 SSD 挂载目录中其他文件的内容，以进一步确认它属于 Jetson。**
 

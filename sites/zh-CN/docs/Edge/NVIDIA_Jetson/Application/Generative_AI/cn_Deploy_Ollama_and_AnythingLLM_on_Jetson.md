@@ -1,6 +1,6 @@
 ---
 description: 本wiki将演示如何在Jetson设备上使用ollama和AnythingLLM搭建本地知识库。通过利用大型语言模型的强大功能，我们旨在提高工作效率。
-title: 本地AI助手
+title: 在 Jetson 上部署 Ollama 和 AnythingLLM 以实现本地 AI
 keywords:
   - reComputer
   - LLM
@@ -27,7 +27,7 @@ url: https://wiki.seeedstudio.com/cn/local_ai_ssistant/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" alt="简介部分中的本地 AI 助手概览" />
 </div>
 
 在本wiki中，我们将演示如何在Jetson设备上使用[ollama](https://ollama.com/)和[AnythingLLM](https://anythingllm.com/)搭建本地知识库。通过利用大型语言模型的强大功能，我们旨在提高工作效率。
@@ -43,7 +43,7 @@ url: https://wiki.seeedstudio.com/cn/local_ai_ssistant/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/AGX-Orin.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/AGX-Orin.png" alt="作为前置条件展示的 NVIDIA AGX Orin 模块" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -120,7 +120,7 @@ docker run -d -p 3001:3001 --cap-add SYS_ADMIN \
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/anythingllm-init.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/anythingllm-init.png" alt="安装过程中的 AnythingLLM 初始化界面" />
 </div>
 
 按照屏幕提示完成 AnythingLLM 的配置。
@@ -131,7 +131,7 @@ docker run -d -p 3001:3001 --cap-add SYS_ADMIN \
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/select-ollama.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/select-ollama.png" alt="已选择 Ollama 的 AnythingLLM 后端选择界面" />
 </div>
 
 最后，导入必要的文档。大语言模型将基于导入的文档回答问题。
@@ -140,7 +140,7 @@ docker run -d -p 3001:3001 --cap-add SYS_ADMIN \
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/inport-doc.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/inport-doc.png" alt="设置过程中的 AnythingLLM 文档导入对话框" />
 </div>
 
 至此，您已成功设置了自己的本地知识库。
@@ -155,7 +155,7 @@ docker run -d -p 3001:3001 --cap-add SYS_ADMIN \
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/test.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/test.png" alt="运行助手后的测试对话交互" />
 </div>
 
 <details>

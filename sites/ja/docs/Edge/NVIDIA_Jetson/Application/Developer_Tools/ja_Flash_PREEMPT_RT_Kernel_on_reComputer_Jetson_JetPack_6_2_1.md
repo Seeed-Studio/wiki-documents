@@ -49,7 +49,7 @@ cd ~/RT_ws
 
 [NVIDIA Jetson Linux R36.4.4](https://developer.nvidia.com/embedded/jetson-linux-r3644) にアクセスし、下図でハイライトされている 4 つのファイルをダウンロードして、`~/RT_ws` ワークスペースに配置します。
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/1.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/1.png" alt="ワークスペースを作成し JetPack 6.2.1 システムファイルをダウンロードするターミナルコマンド"/></div>
 
 [Seeed-Studio/Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra) からソースコードの ZIP パッケージをダウンロードするか、リポジトリをクローンします：
 
@@ -59,7 +59,7 @@ git clone https://github.com/Seeed-Studio/Linux_for_Tegra.git
 
 このディレクトリ名は公式 NVIDIA ディレクトリ名と競合する可能性があるため、本ガイドの手順に従って ZIP パッケージをダウンロードし、展開することを推奨します。
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/2.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/2.png" alt="ワークスペースディレクトリに配置されたダウンロード済み JetPack 6.2.1 BSP とカーネルソース"/></div>
 
 `~/RT_ws` 配下に次のファイルが存在することを確認します：
 
@@ -72,7 +72,7 @@ ls -lh \
   Linux_for_Tegra-r36.4.4.zip
 ```
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/3.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/3.png" alt="reComputer Jetson 向けにダウンロードしたシステムファイルとビルドスクリプトを示すワークスペース一覧"/></div>
 
 ## ホスト依存パッケージをインストールする
 
@@ -244,7 +244,7 @@ kernel/dtb/tegra234-j401-p3768-0000+p3767-0004-recomputer.dtb
 
 デバイス上の `REC` スイッチを `ON` に設定し、その隣の `Debug/Device` ポートと x86 ホスト PC を USB ケーブルで接続します。
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/4.jpg"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/4.jpg" alt="reComputer Jetson がリカバリーモードのときに NVIDIA APX デバイスを示す lsusb の出力"/></div>
 
 ホスト PC で次を実行します：
 
@@ -406,7 +406,7 @@ T: 0 (  1290) P:99 I:1000 C:100000 Min: 5  Act:10 Avg: 7  Max: 18
 T: 1 (  1291) P:99 I:1000 C:100000 Min: 4  Act: 9 Avg: 7  Max: 20
 ```
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/5.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/5.png" alt="PREEMPT_RT カーネルバージョンと読み込まれた DTB パスを確認するターミナル出力"/></div>
 
 上記のチェックをすべてパスした場合、PREEMPT_RT リアルタイムカーネルは正常にインストールされています。
 

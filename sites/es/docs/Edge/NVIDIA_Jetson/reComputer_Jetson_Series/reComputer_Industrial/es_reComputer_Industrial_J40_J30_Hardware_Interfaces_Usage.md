@@ -17,7 +17,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 Este wiki presenta los diversos hardware e interfaces diferentes en el reComputer Industrial J4012, J4011, J3011, J3010 y cómo usarlos para expandir las ideas de tu proyecto.
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/2.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/2.png" alt="Diagrama general de hardware de reComputer Industrial J40/J30"/></div>
 
 ## Cámaras CSI
 
@@ -49,15 +49,15 @@ Aquí los 2 conectores de cámara CSI están marcados como **CAM0 y CAM1**. Pued
 
 **Paso 1:** Tira suavemente del bloqueo de color negro en el conector CSI
 
-<div align="center"><img width ="200" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/5.png"/></div>
+<div align="center"><img width ="200" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/5.png" alt="Vista general de conexión de reComputer J40/J30 con puertos e interfaces"/></div>
 
 **Paso 2:** Inserta el cable de cinta de 15 pines en el conector asegurándote de que los contactos dorados estén mirando hacia abajo
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/6.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/6.png" alt="Diagrama de disposición de puertos de reComputer J40/J30 para HDMI, USB y Ethernet"/></div>
 
 **Paso 3:** Empuja el bloqueo de color negro para fijar el cable de cinta en su lugar
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/10.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/10.png" alt="Vista general de conexión de interfaces de reComputer J40/J30 con alimentación e I/O"/></div>
 
 ### Uso
 
@@ -71,27 +71,27 @@ sudo /opt/nvidia/jetson-io/jetson-io.py
 
 **Paso 2:** Selecciona **Configure Jetson Nano CSI Connector**
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/119.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/119.jpg" alt="Diagrama de uso de reComputer J40/J30 para periféricos conectados"/></div>
 
 **Paso 3:** Selecciona **Configure for compatible hardware**
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/120.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/120.jpg" alt="Configuración de uso de hardware de reComputer J40/J30 con cables y dispositivos"/></div>
 
 **Paso 4:** Selecciona la cámara que deseas usar
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/121.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/121.jpg" alt="Ejemplo de uso de interfaces de reComputer J40/J30 en carcasa industrial"/></div>
 
 **Paso 5:** Selecciona **Save pin changes**
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/122.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/122.jpg" alt="Ilustración de uso de puertos HDMI y USB de reComputer J40/J30"/></div>
 
 **Paso 6:** Selecciona **Save and reboot to reconfigure pins**
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/123.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/123.jpg" alt="Diagrama de uso de interfaces de red y serie de reComputer J40/J30"/></div>
 
 **Paso 7:** Presiona cualquier tecla en el teclado y el dispositivo se reiniciará con la configuración de cámara aplicada
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/124.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/124.jpg" alt="Diagrama de uso de conexión de alimentación e I/O de reComputer J40/J30"/></div>
 
 Puedes usar cámaras CSI de 2 métodos diferentes. Sigue los comandos a continuación según el conector de la cámara.
 
@@ -150,13 +150,13 @@ reComputer Industrial está equipado con 2 formas diferentes de conectar a una b
 
 Conecta una **batería de celda tipo moneda CR1220 de 3V** al socket RTC en la placa como se muestra a continuación. Asegúrate de que el extremo **positivo (+)** de la batería esté mirando hacia arriba
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/11.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/11.jpg" alt="Vista general de conexión de puertos frontales y traseros de reComputer J40/J30"/></div>
 
 - Método 2:
 
 Conecta una **batería de celda tipo moneda CR2302 de 3V con conector JST** al socket JST de 2 pines de 1.25mm en la placa como se muestra a continuación
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/12.jpg"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/12.jpg" alt="Vista general de asignación de pines y conectores de interfaces de reComputer J40/J30"/></div>
 
 ### Uso
 
@@ -170,7 +170,7 @@ Ten en cuenta que si tu dispositivo reComputer ya ha sido actualizado a JetPack 
 
 **Paso 3:** En el Escritorio de Ubuntu, haz clic en el menú desplegable en la esquina superior derecha, navega a `Configuración > Fecha y Hora`, conéctate a una red mediante un cable Ethernet y selecciona **Fecha y Hora Automáticas** para obtener la fecha/hora automáticamente
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png" alt="Diagrama de cableado de uso de GPIO o I/O de reComputer J40/J30"/></div>
 
 :::note
 Si no te has conectado a internet mediante Ethernet, puedes configurar manualmente la fecha y la hora aquí.
@@ -184,7 +184,7 @@ sudo hwclock
 
 Verás una salida similar a la siguiente que no es la fecha/hora correcta
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/14.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/14.png" alt="Diagrama de conexión de uso de USB y Ethernet de reComputer J40/J30"/></div>
 
 **Paso 5:** Cambia la hora del reloj de hardware a la hora actual del reloj del sistema ingresando el siguiente comando
 
@@ -272,11 +272,11 @@ Si deseas remover el SSD incluido e instalar uno nuevo, puedes seguir los pasos 
 
 - **Paso 1:** Remueve el tornillo del SSD preinstalado
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/15.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/15.png" alt="Vista general de la conexión de cables para puertos industriales de reComputer J40/J30"/></div>
 
 - **Paso 2:** Remueve el SSD deslizándolo alejándolo del conector SSD
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/16.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/16.png" alt="Diagrama de conexión de fuente de alimentación e interfaces de reComputer J40/J30"/></div>
 
 - **Paso 3:** Inserta un nuevo SSD y aprieta de nuevo el tornillo
 
@@ -309,19 +309,19 @@ Actualmente esta placa soporta los módulos EC25EUXGA y EC20CEHCLG.
 
 - **Paso 2:** Retira el separador incluido. Este separador solo es necesario si estás usando la interfaz M.2 Key B
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/110.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/110.jpg" alt="Vista general de la conexión del módulo 4G de reComputer J40/J30 con antenas"/></div>
 
 - **Paso 3:** Desliza el módulo 4G en la ranura mini PCIe, usa los tornillos preinstalados y atorníllelos en los 2 agujeros para asegurar el módulo 4G en su lugar
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/17.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/17.png" alt="Diagrama del conector del módulo 4G M.2 y la ranura SIM de reComputer J40/J30"/></div>
 
 - **Paso 4:** Conecta una antena al conector de antena etiquetado como **MAIN**. Aquí necesitas usar un conector IPEX
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/18.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/18.png" alt="Diagrama de conexión del cable de antena del módulo 4G de reComputer J40/J30"/></div>
 
 - **Paso 5:** Inserta una tarjeta nano SIM habilitada para 4G en la ranura de tarjeta SIM en la placa asegurándote de que la superficie dorada de la tarjeta SIM esté mirando hacia abajo. Aquí inserta la tarjeta completamente para que rebote después de golpear el resorte interno y se bloquee en su lugar.
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/19.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/19.png" alt="Vista general de la instalación e interfaces del módulo 4G de reComputer J40/J30"/></div>
 
 :::note
 Si deseas retirar la tarjeta SIM, presiónala hacia adentro para activar el resorte interno de modo que la SIM salga de la ranura.
@@ -329,7 +329,7 @@ Si deseas retirar la tarjeta SIM, presiónala hacia adentro para activar el reso
 
 - **Paso 6:** Añade un puente entre los pines **SIM_MUX_SEL** y **GND** en el **Conector J8 (Control y UART)**
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/20.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/20.png" alt="Diagrama de conexión de alimentación y SIM del módulo 4G de reComputer J40/J30"/></div>
 
 - **Paso 6:** Enciende la placa
 
@@ -364,7 +364,7 @@ sudo gpioset --mode=wait gpiochip2 9=1
 
 Para el módulo EC25, LED2 se encenderá en verde tan pronto como la placa se inicie. Para el módulo EC20, LED2 se encenderá en verde después de reiniciar el módulo como se explicó anteriormente
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/118.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/118.jpg" alt="Captura de pantalla del comando de terminal para la prueba de marcado 4G de reComputer J40/J30"/></div>
 
 **Paso 2:** Instalar minicom
 
@@ -383,11 +383,11 @@ sudo minicom -D /dev/ttyUSB2 -b 115200
 
 **Paso 5:** Ingresa el comando **"AT"** y presiona enter. Si ves la respuesta como "OK", el módulo 4G está funcionando correctamente
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/22.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/22.jpg" alt="Captura de pantalla de la salida de la prueba de marcado con comandos AT de reComputer J40/J30"/></div>
 
 **Paso 6:** Ingresa el comando **"ATI"** para verificar la información del módulo
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/23.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/23.png" alt="Captura de pantalla de la prueba de registro de red del módulo 4G de reComputer J40/J30"/></div>
 
 **Paso 7:** Para probar el módulo, ingresa el siguiente comando para llamar a otro número de teléfono
 
@@ -397,7 +397,7 @@ ATD<phone_number>;
 
 Y verás la siguiente salida
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/24.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/24.jpg" alt="Captura de pantalla del marcado 4G correcto y la asignación de IP de reComputer J40/J30"/></div>
 
 Si el número de teléfono ingresado puede recibir la llamada, el módulo está funcionando como se esperaba
 
@@ -413,7 +413,7 @@ Si estás usando el módulo EC25, sigue los siguientes pasos
 AT+CGDCONT=1,"IP","YOUR_APN"
 ```
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/89.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/89.jpg" alt="Distribución de pines del módulo 4G Quectel EC25 para reComputer J40/J30"/></div>
 
 En una conexión exitosa, debería mostrar **OK** como puedes ver en la imagen anterior
 
@@ -429,7 +429,7 @@ Ahora perderás la conexión al módulo 4G en las terminales serie
 
 - **Paso 4:** Escribe **ifconfig** y verás una dirección IP en la interfaz **usb0**
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/93.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/93.png" alt="Diagrama de conexión del módulo Quectel EC25 para reComputer J40/J30"/></div>
 
 - **Paso 5:** Puedes intentar hacer ping a un sitio web como se muestra a continuación para verificar si hay conectividad a internet
 
@@ -437,7 +437,7 @@ Ahora perderás la conexión al módulo 4G en las terminales serie
 ping -I usb0 www.bing.com -c 5
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/94.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/94.png" alt="Disposición de antena y SIM del módulo Quectel EC25 para reComputer"/></div>
 
 #### Módulo EC20
 
@@ -461,11 +461,11 @@ AT+CGDCONT=1,"IP","YOUR_APN"
 
 - **Paso 6:** Escribe **ifconfig** y verás una dirección IP en la interfaz **usb1**
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/90.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/90.jpg" alt="Distribución de pines del módulo 4G Quectel EC20 para reComputer J40/J30"/></div>
 
 - **Paso 7:** Puedes intentar hacer ping a una URL como se muestra a continuación para verificar si hay conectividad a internet
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/92.png"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/92.png" alt="Diagrama de conexión del módulo Quectel EC20 para reComputer J40/J30"/></div>
 
 ### Descripción General de la Conexión del Módulo LoRa
 
@@ -475,11 +475,11 @@ Actualmente esta placa soporta el módulo WM1302 SPI. Puedes usar ya sea la [ver
 
 - **Paso 2:** Desliza el módulo LoRa en la ranura mini PCIe y usa los tornillos preinstalados y atorníllelos en los 2 orificios para asegurar el módulo 4G en su lugar
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/25.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/25.png" alt="Módulo LoRa conectado a reComputer J40/J30 mediante USB o UART"/></div>
 
 - **Paso 3:** Conecta una antena al conector de antena. Aquí necesitas usar un conector IPEX
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/26.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/26.png" alt="Diagrama de conexión del módulo LoRa con antena y pines serie"/></div>
 
 :::note
 Asegúrate de que no haya un puente entre los pines **SIM_MUX_SEL** y **GND** en el **encabezado J8 (Control y UART)**. Este puente solo es necesario cuando se usan módulos 4G.
@@ -491,7 +491,7 @@ Asegúrate de que no haya un puente entre los pines **SIM_MUX_SEL** y **GND** en
 
 Cuando el módulo LoRa esté conectado, verás que los LEDs verde y azul del módulo se encienden
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/27.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/27.png" alt="Configuración de prueba RF LoRa con antena conectada a reComputer"/></div>
 
 - **Paso 1:** Ingresa el siguiente comando para verificar si el módulo LoRa es detectado por el sistema
 
@@ -501,7 +501,7 @@ i2cdetect -r -y 7
 
 Si ves la siguiente salida, el módulo es detectado por el sistema
 
-<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/29.png"/></div>
+<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/29.png" alt="Salida del terminal de prueba RF LoRa que muestra los paquetes recibidos"/></div>
 
 - **Paso 2:** Ingresa los siguientes comandos para compilar y construir la herramienta de transmisión de señales LoRa
 
@@ -520,9 +520,9 @@ sudo ./test_loragw_hal_tx -r 1250 -m LORA -f 867.1 -s 12 -b 125 -n 1000 -z 100 -
 
 Si ves el resultado de abajo y el LED en el módulo LoRa se vuelve ROJO, eso significa que el módulo está transmitiendo señales RF exitosamente
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/78.jpg"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/78.jpg" alt="Captura de pantalla de la prueba de espectro o intensidad de señal RF LoRa"/></div>
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/28.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/28.png" alt="Prueba de comunicación RF LoRa entre dos módulos"/></div>
 
 Para detener la transmisión, puedes presionar **CTRL + C** en el teclado.
 
@@ -559,31 +559,31 @@ sudo ./lora_pkt_fwd -c global_conf.json.sx1250.EU868.USB
 
 Después de ejecutar el comando anterior, verás la siguiente salida con la última línea mostrando la información del **EUI del concentrador**. Por favor, conserva esta información porque la usaremos más tarde al configurar la puerta de enlace con TTN
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/79.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/79.jpg" alt="Módulo LoRaWAN USB EU868 conectado al puerto USB de reComputer"/></div>
 
 - **Paso 3:** Visita [esta URL](https://console.cloud.thethings.network) para ingresar a la consola de TTN y selecciona una región de tu elección
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/80.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/80.png" alt="Módulo USB LoRaWAN EU868 reconocido como dispositivo serie"/></div>
 
 - **Paso 4:** Inicia sesión si ya tienes una cuenta, o regístrate para una nueva cuenta si no tienes una
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/81.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/81.png" alt="Conexión de antena del módulo USB EU868 para pruebas LoRaWAN"/></div>
 
 - **Paso 5:** Haz clic en **Go to gateways**
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/82.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/82.png" alt="Ventana de configuración LoRaWAN EU868 con ajustes de región"/></div>
 
 - **Paso 6:** Haz clic en **+ Register gateway**
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/83.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/83.png" alt="Terminal de comandos AT para el módulo LoRaWAN USB EU868"/></div>
 
 - **Paso 7:** Ingresa el **EUI del Concentrador** que obtuviste anteriormente dentro de la sección **Gateway EUI** y haz clic en **Confirm**
 
-<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/84.jpg"/></div>
+<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/84.jpg" alt="Salida de unión a la red y estado del módulo USB EU868"/></div>
 
 - **Paso 8:** Ingresa el **plan de frecuencia** según el módulo LoRa que estés usando. Aquí estamos usando la versión US915 del módulo y por lo tanto hemos seleccionado **United Stated 902-928 MHz, FSB 2 (used by TTN)**. Después de eso haz clic en **Register gateway**
 
-<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/85.jpg"/></div>
+<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/85.jpg" alt="Datos de prueba de enlace ascendente LoRaWAN mostrados para el módulo USB EU868"/></div>
 
 :::note
 El **ID de Gateway** se ha completado automáticamente por ti. Sin embargo, puedes cambiarlo a lo que prefieras. El **nombre del Gateway** no es obligatorio de llenar. No obstante, también puedes completarlo según tu preferencia.
@@ -591,7 +591,7 @@ El **ID de Gateway** se ha completado automáticamente por ti. Sin embargo, pued
 
 - **Paso 9:** Toma nota de la **Dirección del Servidor de Gateway** en la página principal del gateway
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/86.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/86.jpg" alt="Prueba de recepción de enlace descendente LoRaWAN en el módulo EU868"/></div>
 
 - **Paso 9:** En el reTerminal Industrial, edita el archivo **global_conf_json** que usamos junto con el comando **lora_pkt_fwd**. Aquí necesitas cambiar las opciones **gateway_ID**, **server_address**, **serv_port_up** y **serv_port_down** como sigue
 
@@ -600,7 +600,7 @@ El **ID de Gateway** se ha completado automáticamente por ti. Sin embargo, pued
   - serv_port_up: 1700
   - serv_port_down: 1700
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/87.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/87.png" alt="Resultados de la prueba de señal o RSSI del módulo USB EU868"/></div>
 
 - **Paso 10:** Vuelve a ejecutar el reenviador de paquetes
 
@@ -610,7 +610,7 @@ sudo ./lora_pkt_fwd -c global_conf.json.sx1250.US915
 
 Si ves la siguiente salida, eso significa que el dispositivo se ha conectado exitosamente con TTN
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/88.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/88.jpg" alt="Conexión USB LoRaWAN EU868 establecida en el software"/></div>
 
 ## M.2 Key B
 
@@ -622,19 +622,19 @@ reComputer Industrial viene con un conector M.2 Key B que soporta módulos 4G y 
 
 - **Paso 2:** Asegúrate de que el separador esté en su lugar y luego retira el tornillo superior del separador
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/111.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/111.jpg" alt="Módulo 5G conectado a la interfaz USB de reComputer J40/J30"/></div>
 
 - **Paso 2:** Desliza el módulo 5G en la ranura M.2 Key B y atornilla el tornillo del separador para asegurar el módulo 5G en su lugar (hablar sobre el separador)
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/112.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/112.jpg" alt="Diagrama de conectores de antena y tendido de cables del módulo 5G"/></div>
 
 - **Paso 3:** Conecta 4 antenas a los conectores de antena en el módulo. Aquí necesitas usar un conector IPEX 4
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/113.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/113.jpg" alt="Módulo 5G instalado en la carcasa industrial de reComputer"/></div>
 
 - **Paso 4:** Inserta una tarjeta nano SIM habilitada para 5G en la ranura de tarjeta SIM en la placa asegurándote de que la superficie dorada de la tarjeta SIM esté mirando hacia abajo. Aquí inserta la tarjeta completamente para que rebote después de golpear el resorte interno y se bloquee en su lugar.
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/19.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/19.png" alt="Vista general de la conexión del módulo 5G con SIM y USB"/></div>
 
 :::note
 Si deseas retirar la tarjeta SIM, presiónala hacia adentro para activar el resorte interno de modo que la SIM salga de la ranura.
@@ -691,7 +691,7 @@ Por favor, abre múltiples terminales para ejecutar estos comandos y asegúrate 
 
 Una vez ejecutado lo anterior, el LED2 se encenderá en verde como se muestra a continuación
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/117.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/117.jpg" alt="Prueba de marcado del módulo 5G mediante línea de comandos"/></div>
 
 **Paso 2:** Instalar minicom
 
@@ -708,11 +708,11 @@ sudo minicom -D /dev/ttyUSB2 -b 115200
 
 **Paso 4:** Ingresa el comando **"AT"** y presiona enter. Si ves la respuesta como "OK", el módulo 5G está funcionando correctamente
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/107.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/107.png" alt="Salida de registro de red 5G y estado de señal"/></div>
 
 **Paso 5:** Ingresa el comando **"ATI"** para verificar la información del módulo
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/108.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/108.png" alt="Ventana de conexión de acceso telefónico 5G con dirección IP"/></div>
 
 **Paso 6:** Para probar el módulo, ingresa el siguiente comando para llamar a otro número de teléfono
 
@@ -722,13 +722,13 @@ ATD<phone_number>;
 
 Y verás la siguiente salida
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/109.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/109.png" alt="Prueba de conectividad a Internet 5G después del marcado"/></div>
 
 ## DI/ DO
 
 reComputer Industrial soporta 4 canales de entrada digital y 4 canales de salida digital, todos los cuales están ópticamente aislados para proteger efectivamente la placa principal de picos de voltaje u otras perturbaciones eléctricas. También hay una interfaz CAN en este mismo conector que discutiremos más adelante en esta wiki
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/37.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/37.png" alt="Conector de bloque de terminales DI/DO de reComputer J40/J30"/></div>
 
 ### Tabla de Asignación de Pines DI/ DO
 
@@ -849,7 +849,7 @@ Ten en cuenta que los números de pines en la tabla anterior solo son válidos p
 
 Puedes realizar la conexión para DI siguiendo el diagrama a continuación. Es mejor agregar una resistencia en serie para la línea DI. Aquí hemos probado con una resistencia de 4.7kΩ conectada al pin DI1.
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/38.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/38.png" alt="Diagrama de cableado de entrada DI para el bloque de terminales de reComputer"/></div>
 
 ### Uso para DI
 
@@ -892,7 +892,7 @@ Si devuelve 0, significa que hay entrada de 12V. Si devuelve 1, significa que no
 
 Puedes realizar la conexión para DO siguiendo el diagrama a continuación. Es mejor añadir una resistencia en serie para la línea DO. Aquí hemos probado con una resistencia de 4.7kΩ
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/39.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/39.png" alt="Diagrama de cableado de salida DO para el bloque de terminales de reComputer"/></div>
 
 ### Uso para DO
 
@@ -942,7 +942,7 @@ Nota: La interfaz CAN usa una fuente de alimentación aislada, lo que significa 
 
 Para probar e interfaz con el bus CAN, conecta un adaptador USB a CAN a los conectores CAN en la placa como se muestra a continuación
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/40.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/40.png" alt="Adaptador USB a CAN conectado al puerto CAN de reComputer"/></div>
 
 Aquí hemos usado [Adaptador Analizador USB a CAN con Cable USB](https://www.seeedstudio.com/USB-CAN-Analyzer-p-2888.html) disponible en nuestro Bazaar.
 
@@ -962,23 +962,23 @@ sudo ip link set can0 up
 
 - **Paso 4:** Escribe **ifconfig** en la terminal y verás la interfaz CAN habilitada
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/41.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/41.png" alt="Software de prueba de bus CAN con adaptador USB a CAN"/></div>
 
 - **Paso 5:** Abre el software CAN que instalaste anteriormente. En este caso, abriremos el software que instalamos según el adaptador CAN que estamos usando
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/42.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/42.jpg" alt="Pantalla de configuración o registro de datos del adaptador USB a CAN"/></div>
 
 - **Paso 6:** Conecta el adaptador USB a CAN a la PC y abre el **Administrador de dispositivos** buscándolo en la barra de búsqueda de Windows. Ahora verás el adaptador conectado bajo **Puertos (COM y LPT)**. Anota el puerto serie que aparece aquí. Según la imagen de abajo, el puerto serie es **COM9**
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/43.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/43.png" alt="Adaptador USB a CAN conectado al puerto USB de reComputer J40/J30"/></div>
 
 - **Paso 7:** Abre el software CAN, haz clic en **Refresh** junto a la sección **COM**, haz clic en el menú desplegable y selecciona el puerto serie según el adaptador conectado. Mantén el **COM bps** en el valor predeterminado y haz clic en **Open**
 
-<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/44.jpg"/></div>
+<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/44.jpg" alt="Cableado de los terminales CANH, CANL y GND del adaptador USB a CAN"/></div>
 
 - **Paso 8:** Mantén el **Mode** y **CAN bps** en los valores predeterminados, cambia el **Type** a **Standard frame** y haz clic en **Set and Start**
 
-<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/45.png"/></div>
+<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/45.png" alt="Adaptador USB a CAN conectado a reComputer y al dispositivo CAN"/></div>
 
 - **Paso 9:** En reComputer Industrial, ejecuta el siguiente comando para enviar una señal CAN a la PC
 
@@ -988,7 +988,7 @@ cansend can0 123#abcdabcd
 
 Ahora verás la señal anterior recibida por el software como se muestra a continuación
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/46.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/46.png" alt="Diagrama de cableado del bus CAN del adaptador USB a CAN"/></div>
 
 - **Paso 10:** En reComputer Industrial, ejecuta el siguiente comando para esperar a recibir señales CAN desde la PC
 
@@ -998,11 +998,11 @@ candump can0 &
 
 - **Paso 11:** En el software CAN, haz clic en **Send a single frame**
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/47.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/47.png" alt="Terminal de configuración del adaptador USB a CAN en reComputer"/></div>
 
 Ahora verás que es recibido por reComputer Industrial como se muestra a continuación
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png" alt="Resultado de la prueba de comunicación CAN del adaptador USB a CAN"/></div>
 
 ### Descripción general de la conexión con reTerminal DM
 
@@ -1010,7 +1010,7 @@ Si tienes acceso a un [reTerminal DM](https://www.seeedstudio.com/reTerminal-DM-
 
 Consulta la imagen a continuación para conectar reComputer Industrial y reTerminal DM a través de CAN
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/49.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/49.png" alt="Descripción general de reTerminal DM conectado a reComputer J40/J30"/></div>
 
 ### Uso con reTerminal DM
 
@@ -1042,7 +1042,7 @@ sudo ip link set can0 up
 
 - **Paso 5:** Si escribes **ifconfig** en ambos dispositivos, verás que las interfaces CAN están habilitadas
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/41.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/41.png" alt="Pantalla reTerminal DM conectada a reComputer J40/J30"/></div>
 
 - **Paso 6:** En el reTerminal DM, ejecuta lo siguiente para esperar a recibir señales CAN del reComputer Industrial
 
@@ -1058,7 +1058,7 @@ cansend can0 123#abcdabcd
 
 Ahora lo verás recibido por reTerminal DM como sigue
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png" alt="Uso de reTerminal DM con reComputer J40/J30"/></div>
 
 - **Paso 8:** Repite el **paso 6 y paso 7** pero intercambiando los dispositivos. Usa reTerminal DM para enviar señales CAN y usa reComputer Industrial para recibirlas
 
@@ -1068,7 +1068,7 @@ reComputer Industrial tiene un conector DB9 que soporta los protocolos de comuni
 
 Puedes ver el panel de interruptores DIP como se muestra a continuación:
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/51.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/51.png" alt="Asignación de pines de las interfaces RS232, RS422 y RS485 de reComputer J40/J30"/></div>
 
 :::note
 Asegúrate de retirar la cubierta de plástico amarilla antes de usar el panel de interruptores DIP.
@@ -1199,7 +1199,7 @@ Aquí usaremos adaptadores USB a RS232, RS485 y RS422 para probar las interfaces
 
 - **Paso 1:** Visita [este sitio web](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) y descarga Putty según la arquitectura de tu PC
 
-<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/60.png"/></div>
+<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/60.png" alt="Diagrama de asignación de pines del conector RS232/RS422/RS485"/></div>
 
 Aquí hemos seleccionado Putty según el PC que usamos que es una máquina X86 windows de 64 bits
 
@@ -1209,7 +1209,7 @@ Aquí hemos seleccionado Putty según el PC que usamos que es una máquina X86 w
 
 Puedes referirte a la numeración de pines del conector DB9 y la tabla para hacer las conexiones
 
-<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/61.png"/></div>
+<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/61.png" alt="Descripción general de la conexión serie de reComputer J40/J30"/></div>
 
 <table>
   <thead>
@@ -1292,11 +1292,11 @@ Aquí puedes usar un adaptador USB a RS232 para probar la interfaz. Hemos usado 
 
 **Paso 2:** Aquí tenemos 2 opciones para configurar los interruptores DIP. Ya sea en modo 001 o modo 101. Las posiciones del interruptor para cada modo se muestran a continuación
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/64.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/64.png" alt="Descripción general de la conexión RS232 para reComputer J40/J30"/></div>
 
 **Paso 3:** Conecta el adaptador USB a RS232 al conector DB9. Aquí hemos conectado el adaptador que mencionamos anteriormente
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/68.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/68.jpg" alt="Diagrama de distribución de pines y conexión de cable RS232"/></div>
 
 **Paso 4:** Conecta el otro extremo a uno de los puertos USB de tu PC
 
@@ -1306,7 +1306,7 @@ Aquí puedes usar un adaptador USB a RS232 para probar la interfaz. Hemos usado 
 
 **Paso 1:** Puede que necesites instalar un controlador para el adaptador que estás usando o Windows instalará automáticamente el controlador por ti. Ve al Administrador de Dispositivos escribiendo **Administrador de Dispositivos** en la búsqueda de Windows y verifica si puedes ver el adaptador conectado como un dispositivo COM.
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/67.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/67.jpg" alt="Configuración de uso de RS232 con reComputer J40/J30"/></div>
 
 **Paso 2:** Si no puedes ver el adaptador, necesitas instalar el controlador según el adaptador que estés usando. Generalmente puedes encontrar estos controladores en el sitio web del fabricante. Para el adaptador que estamos usando, puedes [esta página](https://www.ugreen.com/pages/download), buscar **20201** como el número de modelo y descargar el controlador correspondiente
 
@@ -1315,11 +1315,11 @@ Aquí puedes usar un adaptador USB a RS232 para probar la interfaz. Hemos usado 
 - Local echo: Force on
 - Local line editing: Force on
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png" alt="Configuración del terminal RS232 en reComputer J40/J30"/></div>
 
 **Paso 4:** Selecciona **Session**, bajo **Connection type**, selecciona **Serial**, configura el número de puerto serie según lo que veas en **Administrador de Dispositivos**, mantén la Velocidad como predeterminada (9600) y haz clic en **Open**
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/71.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/71.jpg" alt="Prueba de loopback RS232 con reComputer J40/J30"/></div>
 
 **Paso 5:** En la ventana del terminal reTerminal Industrial, escribe lo siguiente para enviar una señal desde el reComputer al PC
 
@@ -1345,7 +1345,7 @@ sudo echo "RS232 message from reComputer Industrial" > /dev/ttyTHS1
 
 Ahora verás este mensaje mostrado en Putty
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/72.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/72.jpg" alt="Prueba de transmisión de datos RS232 en reComputer J40/J30"/></div>
 
 **Paso 6:** En la ventana del terminal de reTerminal Industrial, escribe lo siguiente para esperar a recibir señales desde la PC
 
@@ -1369,7 +1369,7 @@ sudo cat /dev/ttyTHS1
 
 En Putty, escribe cualquier cosa, presiona **ENTER** y se mostrará en la ventana del terminal de reComputer Industrial
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/73.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/73.png" alt="Comandos de conexión RS232 en reComputer J40/J30"/></div>
 
 ### Descripción General de la Conexión RS422
 
@@ -1379,11 +1379,11 @@ Aquí puedes usar un adaptador USB a RS422 para probar la interfaz. Hemos usado 
 
 **Paso 2:** Aquí tenemos 2 opciones para configurar los interruptores DIP. Ya sea en modo 000 o modo 100. Las posiciones del interruptor para cada modo se muestran a continuación
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/65.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/65.png" alt="Descripción general de la conexión RS422 para reComputer J40/J30"/></div>
 
 **Paso 3:** Conecta el adaptador USB a RS422 al conector DB9 usando cables jumper como se muestra a continuación. Aquí hemos conectado el adaptador que mencionamos anteriormente
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/74.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/74.png" alt="Diagrama de distribución de pines y conexión de cable RS422"/></div>
 
 **Paso 4:** Conecta el otro extremo a uno de los puertos USB de tu PC
 
@@ -1393,7 +1393,7 @@ Aquí puedes usar un adaptador USB a RS422 para probar la interfaz. Hemos usado 
 
 **Paso 1:** Es posible que necesites instalar un controlador para el adaptador que estás usando o Windows instalará automáticamente el controlador por ti. Ve al Administrador de dispositivos escribiendo **Administrador de dispositivos** en la búsqueda de Windows y verifica si puedes ver el adaptador conectado como un dispositivo COM.
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/75.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/75.png" alt="Configuración de uso de RS422 con reComputer J40/J30"/></div>
 
 **Paso 2:** Si no puedes ver el adaptador, necesitas instalar el controlador según el adaptador que estés usando. Generalmente puedes encontrar estos controladores en el sitio web del fabricante. Para el adaptador que estamos usando, puedes [esta página](https://www.dtechelectronics.com/front/downloads/downloadssearch/user_downloadscat_id/0/search_value/rs485)
 
@@ -1402,11 +1402,11 @@ Aquí puedes usar un adaptador USB a RS422 para probar la interfaz. Hemos usado 
 - Local echo: Force on
 - Local line editing: Force on
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png" alt="Configuración del terminal RS422 en reComputer J40/J30"/></div>
 
 **Paso 4:** Selecciona **Session**, bajo **Connection type**, selecciona **Serial**, configura el número de puerto serie según lo que veas en el **Administrador de dispositivos**, mantén la velocidad como predeterminada (9600) y haz clic en **Open**
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/76.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/76.png" alt="Prueba de transmisión de datos RS422 en reComputer J40/J30"/></div>
 
 **Paso 5:** En la ventana del terminal de reTerminal Industrial, escribe lo siguiente para enviar una señal desde el reComputer a la PC
 
@@ -1462,11 +1462,11 @@ Aquí puedes usar un adaptador USB a RS422 para probar la interfaz. Hemos usado 
 
 **Paso 2:** Aquí tenemos 3 opciones para configurar los interruptores DIP. Ya sea en modo 010, modo 011 o modo 110. Las posiciones del interruptor para cada modo se muestran a continuación
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/66.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/66.png" alt="Descripción general de la conexión RS485 para reComputer J40/J30"/></div>
 
 **Paso 3:** Conecta el adaptador USB a RS422 al conector DB9 usando cables puente como se muestra a continuación. Aquí hemos conectado el adaptador que mencionamos anteriormente
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/77.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/77.png" alt="Diagrama de distribución de pines y conexión de cable RS485"/></div>
 
 **Paso 4:** Conecta el otro extremo a uno de los puertos USB de tu PC
 
@@ -1476,7 +1476,7 @@ Aquí puedes usar un adaptador USB a RS422 para probar la interfaz. Hemos usado 
 
 **Paso 1:** Es posible que necesites instalar un controlador para el adaptador que estás usando o Windows instalará automáticamente el controlador por ti. Ve al Administrador de dispositivos escribiendo **Administrador de dispositivos** en la búsqueda de Windows y verifica si puedes ver el adaptador conectado como un dispositivo COM.
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/75.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/75.png" alt="Configuración de uso de RS485 con reComputer J40/J30"/></div>
 
 **Paso 2:** Si no puedes ver el adaptador, necesitas instalar el controlador según el adaptador que estés usando. Generalmente puedes encontrar estos controladores en el sitio web del fabricante. Para el adaptador que estamos usando, puedes [esta página](https://www.dtechelectronics.com/front/downloads/downloadssearch/user_downloadscat_id/0/search_value/rs485)
 
@@ -1485,11 +1485,11 @@ Aquí puedes usar un adaptador USB a RS422 para probar la interfaz. Hemos usado 
 - Local echo: Force on
 - Local line editing: Force on
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png" alt="Configuración del terminal RS485 en reComputer J40/J30"/></div>
 
 **Paso 4:** Selecciona **Session**, bajo **Connection type**, selecciona **Serial**, configura el número de puerto serie según lo que veas en el **Administrador de dispositivos**, mantén la velocidad como predeterminada (9600) y haz clic en **Open**
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/76.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/76.png" alt="Prueba de transmisión de datos RS485 en reComputer J40/J30"/></div>
 
 **Paso 5:** En la ventana del terminal de reTerminal Industrial, escribe lo siguiente para enviar una señal desde el reComputer a la PC
 
@@ -1558,7 +1558,7 @@ Hay dos conectores Gigabit Ethernet (10/100/1000M) en el reComputer Industrial y
 - El conector del extremo izquierdo está conectado directamente al módulo Jetson y puede proporcionar funcionalidad PoE con especificación **PSE 802.3 af, 15W**. Esto significa que puedes conectar una cámara IP PoE o cualquier otro dispositivo PoE a este puerto para proporcionar energía al dispositivo conectado.
 - El otro conector está conectado a través de un módulo PCIe a Ethernet (LAN7430-I/Y9X)
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/36.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/36.png" alt="Disposición de puertos RJ45 Gigabit Ethernet de reComputer J40/J30"/></div>
 
 Hay 2 LEDs (verde y amarillo) en cada puerto Ethernet que indican lo siguiente
 
@@ -1597,7 +1597,7 @@ sudo dd if=/dev/$1 of=/dev/null bs=100M count=10
 
 Hay un LED de color verde ubicado en la placa como se muestra a continuación. Por defecto actúa como el LED que muestra que el dispositivo está funcionando correctamente. Sin embargo, también puedes programar este LED para que se ENCIENDA y APAGUE mediante el sistema
 
-<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/21.png"/></div>
+<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/21.png" alt="Figura 21: indicadores LED configurables de reComputer Industrial J40/J30"/></div>
 
 ### Uso
 
@@ -1683,7 +1683,7 @@ jtop
 
 Ahora la aplicación **jtop** se abrirá de la siguiente manera
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/30.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/30.png" alt="Figura 30: vista de monitoreo del rendimiento del sistema de reComputer Industrial"/></div>
 
 - **Paso 4:** ¡Aquí puedes navegar por las diferentes páginas de las aplicaciones y explorar todas las características!
 
@@ -1695,33 +1695,33 @@ reComputer Industrial no viene con WiFi y Bluetooth incluidos de fábrica. Pero 
 
 - **Paso 1:** Si quieres soldar el módulo **BL-M8723DU1** por ti mismo, puedes hacerlo. Pero no lo recomendamos porque si dañas la placa en el proceso, la garantía quedará anulada. Lo que recomendamos es usar nuestro servicio profesional para ayudarte a soldar este módulo en la placa y puedes enviar un correo electrónico a order@seeed.cc con tu solicitud.
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/31.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/31.jpg" alt="Figura 31: diagrama de descripción general de la conexión de reComputer Industrial J40/J30"/></div>
 
 - **Paso 2:** Conecta dos antenas a los dos conectores de antena en la placa para WiFi y Bluetooth. Aquí necesitas usar un conector IPEX
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/32.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/32.png" alt="Figura 32: disposición de descripción general de la conexión de interfaces de reComputer J40/J30"/></div>
 
 ### Uso
 
 - **Paso 1:** Enciende la placa y una vez que el dispositivo arranque en Ubuntu Desktop, haz clic en el menú desplegable en la esquina superior derecha, navega a `Settings > Wi-Fi` y activa el botón en la barra de título para habilitar WiFi. Después de eso selecciona una red WiFi, ingresa la contraseña requerida y conéctate a ella
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/33.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/33.png" alt="Figura 33: ejemplo de uso de la interfaz de hardware de reComputer Industrial"/></div>
 
 - **Paso 2:** En la misma ventana, elige **Bluetooth** y activa el botón en la barra de título para habilitar Bluetooth. Después de eso selecciona un dispositivo Bluetooth para conectarte a él
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/34.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/34.png" alt="Figura 34: guía de uso de puertos y conectores de reComputer J40/J30"/></div>
 
 ## TPM
 
 reComputer Industrial viene con una interfaz TPM para conectar un módulo TPM externo. Aquí hemos probado con un Módulo TPM2.0 basado en Infineon SLB9670.
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/114.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/114.jpg" alt="Figura 114: descripción general de la conexión del módulo TPM de reComputer Industrial"/></div>
 
 ### Descripción de la Conexión
 
 Conecta el módulo TPM al conector TPM como se muestra a continuación
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/115.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/115.jpg" alt="Figura 115: diagrama de descripción general de la conexión TPM de reComputer J40/J30"/></div>
 
 ### Uso
 
@@ -1734,7 +1734,7 @@ ls /dev/tpm* -l
 
 Y verás la salida como sigue
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/116.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/116.png" alt="Figura 116: configuración de uso del módulo TPM de reComputer Industrial"/></div>
 
 ## Máximo Rendimiento en reComputer Industrial
 
@@ -1746,7 +1746,7 @@ Si quieres habilitar el máximo rendimiento en el reComputer Industrial, por fav
 sudo nvpmodel -m 0
 ```
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/35.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/35.jpg" alt="Figura 35: resultados de benchmark de rendimiento máximo de reComputer Industrial"/></div>
 
 Aquí pedirá escribir **YES** para reiniciar la placa
 

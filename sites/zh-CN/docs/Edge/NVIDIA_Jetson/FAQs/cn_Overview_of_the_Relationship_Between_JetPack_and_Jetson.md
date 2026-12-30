@@ -1,5 +1,5 @@
 ---
-description: jetpack和jetson之间关系的概述
+description: JetPack 组件说明了 NVIDIA Jetson 模块与 BSP、CUDA、TensorRT 等 JetPack 软件包之间的关系，便于 AI 和机器人部署。
 title: JetPack与Jetson关系概述
 keywords:
   - jetson
@@ -44,7 +44,7 @@ JetPack是一个软件包集合，包含两个主要组件：
 
 - 等等
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer/nvidia-jetpack-6-0-stack.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer/nvidia-jetpack-6-0-stack.png" alt="JetPack 6.0 软件栈示意图，显示 BSP、CUDA、TensorRT 和 Jetson Linux 层"/></div>
 
 ## 2. JetPack与Ubuntu之间是什么关系？
 

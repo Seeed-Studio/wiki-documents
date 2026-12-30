@@ -33,7 +33,7 @@ url: https://wiki.seeedstudio.com/ja/develop_recomputer_jetson_using_clawdbot/
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/chatops.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/chatops.png" alt="reComputer Jetson 開発向け Clawdbot ChatOps インターフェイス" />
 </div>
 
 ## 前提条件
@@ -49,12 +49,12 @@ url: https://wiki.seeedstudio.com/ja/develop_recomputer_jetson_using_clawdbot/
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110311-recomputer-super-j3010_1.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110311-recomputer-super-j3010_1.jpg" style={{width:400, height:'auto'}} alt="前提条件として示された reComputer Super J3010 Jetson デバイス"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}} alt="reComputer Jetson の入力デバイスとして使用する USB カメラモジュール"/>
             </div>
         </td>
     </tr>
@@ -101,7 +101,7 @@ curl -fsSL https://molt.bot/install.sh | bash
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/clawdbot/webui.png" alt="reComputer Jetson の入門用 Clawdbot Web UI" />
 </div>
 
 これで、スマートフォンでWhatsAppを開き、自分自身にメッセージを送信してreComputer Jetsonを制御できます。

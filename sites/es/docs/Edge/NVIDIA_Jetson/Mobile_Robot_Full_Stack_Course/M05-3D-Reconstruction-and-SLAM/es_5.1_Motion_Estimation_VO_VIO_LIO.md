@@ -1,5 +1,5 @@
 ---
-title: "5.1 Estimación del movimiento del robot: odometría visual e inercial con LiDAR"
+title: "Estimación de movimiento de robots en Jetson: odometría visual y LiDAR-inercial"
 description: "Curso integral de robótica móvil: 5.1 Estimación del movimiento del robot: odometría visual e inercial con LiDAR"
 keywords:
   - reComputer

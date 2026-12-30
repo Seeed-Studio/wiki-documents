@@ -1,5 +1,5 @@
 ---
-description: ...
+description: As atualizações OTA baseadas em imagem permitem atualizar o Jetson Linux do JetPack 5.1.3 para o JetPack 6.0 em dispositivos reComputer J3010 ou J3011.
 title: Atualizando o Jetson Linux com Atualização Over-the-Air Baseada em Imagem
 keywords:
   - reComputer
@@ -45,7 +45,7 @@ Onde `<root_dir>` é o diretório raiz do projeto.
 :::
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/bsp_jp5.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/bsp_jp5.png" alt="Comandos de terminal preparando o BSP do JetPack 5.1.3 para atualização OTA"/>
 </div>
 
 ### 1.2 Construir a Imagem de Sistema do JP5.1.3
@@ -115,7 +115,7 @@ Substitua as variáveis correspondentes com base no módulo Jetson específico q
 Após a compilação bem-sucedida, um pacote de imagem de sistema será gerado no diretório `Linux_for_Tegra`.
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/build_jp5.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/build_jp5.png" alt="Log de compilação da imagem do sistema para JetPack 5.1.3"/>
 </div>
 
 ### 1.3 Gravar o JP5.1.3 no Dispositivo (Opcional)
@@ -143,7 +143,7 @@ wget https://developer.nvidia.com/downloads/embedded/l4t/r36_release_v3.0/releas
 ```
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/bsp_jp6.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/bsp_jp6.png" alt="Comandos de terminal preparando o BSP do JetPack 6 para atualização OTA"/>
 </div>
 
 ### 2.2 Construir a Imagem de Sistema do JP6
@@ -159,7 +159,7 @@ sudo BOARDID=<BOARDID> BOARDSKU=<BOARDSKU> FAB=<FAB> BOARDREV=<BOARDREV> CHIP_SK
 ```
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/build_jp6.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/build_jp6.png" alt="Log de compilação da imagem do sistema para JetPack 6"/>
 </div>
 
 ### 2.3 Gerar o Pacote de Payload OTA

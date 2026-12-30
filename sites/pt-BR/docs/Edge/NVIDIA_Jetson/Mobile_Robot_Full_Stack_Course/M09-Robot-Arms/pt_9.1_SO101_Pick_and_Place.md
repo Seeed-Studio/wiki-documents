@@ -1,5 +1,5 @@
 ---
-title: "9.1 Coleta e posicionamento com SO-101"
+title: "Experimento de pick and place com o braço robótico SO-101 no Jetson"
 description: "Curso completo de robótica móvel: 9.1 Coleta e posicionamento com SO-101"
 keywords:
   - reComputer

@@ -1,5 +1,5 @@
 ---
-description: Como criptografar o disco para Jetson
+description: Criptografe o armazenamento em disco do Jetson usando L4T 36.4.3 e reComputer J401; é necessário gravar com uma fonte de imagem compilada corretamente e reconfigurar o sistema por completo.
 title: Como criptografar o disco para Jetson
 keywords:
   - jetson
@@ -29,13 +29,13 @@ Antes de começar, você precisa preparar um **host PC com Ubuntu 20.04/22.04**.
 Se você não tiver certeza sobre a relação entre as versões do L4T e as versões do JetPack, pode consultar este link:
 https://developer.nvidia.com/embedded/jetpack-archive.
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/L4T-jetpack.png
-"/></div>
+" alt="Página de download do SDK JetPack L4T para preparar o espaço de trabalho do Jetson"/></div>
 
 Procure pelo lançamento específico do **L4T (Linux for Tegra)** que você deseja compilar, por exemplo:
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg" alt="Resultados da pesquisa do Google para Jetson L4T na configuração do espaço de trabalho"/></div>
 
 <!-- After clicking on the web, download and prepare the sample root file system, NVIDIA's official BSP and the toolchain used for cross-compilation, as shown below.
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png"/></div> -->
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png" alt="Página de download de BSP, rootfs e toolchain para o workspace Jetson L4T"/></div> -->
 
 Extraia o BSP oficial da NVIDIA e você obterá um diretório chamado `Linux_for_Tegra`. Em seguida, extraia o arquivo do sistema de arquivos raiz para dentro do diretório oficial `Linux_for_Tegra`:
 
@@ -64,7 +64,7 @@ git clone https://github.com/Seeed-Studio/Linux_for_Tegra.git -b r36.4.3 --depth
 
 O código-fonte do BSP para os Jetson da Seeed está disponível **neste [repositório GitHub](https://github.com/Seeed-Studio/Linux_for_Tegra/tree/main).**
 Você pode verificar os diferentes branches para encontrar a versão L4T desejada, pois cada branch corresponde a um lançamento diferente do L4T.
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/github_L4T.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/github_L4T.jpg" alt="Página do repositório do GitHub para o código-fonte L4T do Jetson"/></div>
 
 Em seguida, sobrescreva o código-fonte original:
 
@@ -151,7 +151,7 @@ openssl rand -hex 32 > oem_k1.key
 ./example.sh
 ```
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/optee-output.png
-"/></div>
+" alt="Saída de compilação do OP-TEE no terminal durante a preparação do disco criptografado"/></div>
 
 Copie `eks_t234.img` e `sym2_t234.key` para os diretórios especificados na sua pasta de código-fonte: 
 ```python
@@ -171,7 +171,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh \
 ```
 Substitua `recomputer-orin-j401` pelo nome do dispositivo que você está usando. Você precisa fornecer um `device name` válido como parâmetro, o qual pode ser encontrado verificando os nomes dos arquivos .conf no diretório raiz de `Linux_for_Tegra`. O prefixo desses nomes de arquivo corresponde aos parâmetros válidos de `device name`.
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/device_name.png
-"/></div>
+" alt="Saída do comando de terminal mostrando o nome do dispositivo Jetson"/></div>
 
 :::tip
 Para o JetPack 5, como os caminhos dos arquivos são diferentes, você precisa modificar o parâmetro `-p` para:
@@ -242,12 +242,12 @@ Localize o arquivo de log correspondente com base no carimbo de data e hora da s
 
 | BR CID | UUID |
 |:--:|:--:|
-| <img width="400" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/BR CID.png"/> | <img width="340" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/UUID.png"/> |
+| <img width="400" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/BR CID.png" alt="Informações de revisão da placa e CID do dispositivo Jetson"/> | <img width="340" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/UUID.png" alt="Saída de UUID da partição de disco do Jetson"/> |
 
 `gen_luks_passphrase.py` irá exibir brevemente a senha de descriptografia no terminal — certifique-se de anotá-la imediatamente antes que desapareça.
 
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/password.png
-"/></div>
+" alt="Solicitação de senha para configurar o disco criptografado"/></div>
 
 ## Recursos
 

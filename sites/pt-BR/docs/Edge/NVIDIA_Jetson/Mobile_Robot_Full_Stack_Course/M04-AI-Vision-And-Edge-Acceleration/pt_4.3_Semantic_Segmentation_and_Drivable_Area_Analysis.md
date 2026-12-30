@@ -1,5 +1,5 @@
 ---
-title: "4.3 Segmentação semântica: das classes de pixels aos candidatos a solo"
+title: "Segmentação semântica no Jetson para análise da área dirigível"
 description: "Curso completo de robótica móvel: 4.3 Segmentação semântica: das classes de pixels aos candidatos a solo"
 keywords:
   - reComputer

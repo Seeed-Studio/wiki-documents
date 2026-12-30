@@ -1,5 +1,5 @@
 ---
-description: 将 JetPack 刷写到 reComputer J4012（J401 载板）
+description: 搭载 Jetson Orin 的 reComputer J30/40 最高提供 100 TOPS AI 性能，包含量产模块、散热器、电源适配器，并预装 Jetpack 5.1.3。
 title: reComputer J30/40 入门指南
 keywords:
   - reComputer

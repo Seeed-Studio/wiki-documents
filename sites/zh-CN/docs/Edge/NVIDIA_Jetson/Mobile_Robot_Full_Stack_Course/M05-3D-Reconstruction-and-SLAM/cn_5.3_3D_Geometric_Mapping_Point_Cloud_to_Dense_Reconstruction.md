@@ -1,5 +1,5 @@
 ---
-title: "5.3 三维几何建图：从点云到稠密重建"
+title: "Jetson 三维几何建图：从点云到稠密重建"
 description: "移动机器人全栈课程：5.3 三维几何建图：从点云到稠密重建"
 keywords:
   - reComputer

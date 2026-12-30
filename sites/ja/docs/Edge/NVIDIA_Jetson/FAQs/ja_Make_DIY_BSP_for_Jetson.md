@@ -131,7 +131,7 @@ sudo ./tools/backup_restore/l4t_backup_restore.sh -e nvme0n1 -b -c recomputer-or
 
 `<board-name>` をデバイス名に置き換えてください。パラメータとして有効な `device name` を提供する必要があります。これは `Linux_for_Tegra` のルートディレクトリにある .conf ファイル名を確認することで見つけることができます。これらのファイル名のプレフィックスが有効な `device name` パラメータに対応します。
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/device_name.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/device_name.png" alt="BSP 作成時のターミナル出力に表示されるデバイス名の例"/></div>
 
 **L4T 36.4.3** で利用可能なデバイス名パラメータは以下の通りです。**j40** と **j30** シリーズは同じ設定ファイルを使用することに注意してください：
 
@@ -157,7 +157,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --use-backup-image --no-flash --ne
 
 この処理にはかなりの時間がかかります。完了後、`Linux_for_Tegra/` ディレクトリに `mfi_` プレフィックスを持つファイルと `tar.gz` 圧縮パッケージが生成されます。
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/generate-bsp.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/generate-bsp.png" alt="カスタム BSP パッケージを生成するターミナルコマンドの例"/></div>
 
 `mfi_xxxxx.tar.gz` ファイルがフラッシュ可能な BSP です。展開すると `mfi_xxxxx` ディレクトリが作成されます。
 

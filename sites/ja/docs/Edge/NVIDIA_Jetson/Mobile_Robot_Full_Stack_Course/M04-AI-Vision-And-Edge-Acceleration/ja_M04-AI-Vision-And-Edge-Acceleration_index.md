@@ -1,5 +1,5 @@
 ---
-title: "M04 AI ビジョンとエッジアクセラレーション"
+title: "Jetson モバイルロボット向け AI ビジョンとエッジ加速モジュール"
 description: "移動ロボットのフルスタックコース：M04 AI ビジョンとエッジアクセラレーション"
 keywords:
   - reComputer

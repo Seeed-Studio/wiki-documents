@@ -1,5 +1,5 @@
 ---
-description: reServer Industrial 入门指南
+description: reServer Industrial J30/J40 无风扇 Jetson Orin Nano/NX AI NVR 服务器搭载 Jetpack 5.1.1，提供 20-100 TOPS，支持 VMS 和工业 AI 部署
 title: reServer Industrial 入门指南
 keywords:
   - reServer
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/cn/reServer_Industrial_Getting_Started/
 
 # reServer Industrial 入门指南
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reServer-Industrial/1.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reServer-Industrial/1.png" alt="带接口和状态 LED 的 reServer Industrial 边缘服务器前面板"/></div>
 
 reServer Industrial 系列提供无风扇、紧凑型、支持 AI 的 NVR（网络视频录像机）服务器，内置 NVIDIA Jetson™ Orin Nano/Orin NX 模组，AI 性能范围从 20 TOPS 到 100 TOPS。reServer Industrial 预装 Jetpack 5.1.1，简化开发，非常适合构建具备强大 AI 能力的 VMS（视频管理系统），为智慧城市、安全、工业自动化、智能工厂等行业带来数字化转型。
 
@@ -237,11 +237,11 @@ reServer Industrial 具有 5 个 RJ45 GbE 接口，其中 4 个为 PoE PSE 接�
 
 ### 整机系统
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/2.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/2.jpg" alt="带散热风扇和 I/O 面板的加固机箱中的 reServer Industrial 完整系统"/></div>
 
 ### 载板
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/3.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/3.jpg" alt="带 HDMI、USB、GbE、M.2 和电源的 reServer Industrial 载板接口布局"/></div>
 
 ## 刷写 JetPack
 
@@ -314,7 +314,7 @@ reServer Industrial 在 128GB SSD 上预装了 JetPack 5.1.1 以及必要的驱�
 
 现在你需要让 reServer Industrial 板进入恢复模式以便刷写设备。使用 USB Type-C 线连接 **DEVICE** 端口和你的电脑。使用一根针插入 **REC** 孔按下恢复按钮，并在按住该按钮的同时，将随附的 **2-Pin Terminal block power connector** 连接到板上的电源接口（确保使用 2 颗螺丝将端子固定到位），然后连接随附的带电源线电源适配器以开启主板
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reServer-Industrial/4.jpg"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reServer-Industrial/4.jpg" alt="reServer Industrial 载板上的 FCU 强制恢复按钮"/></div>
 
 :::note
 确保在按住 RECOVERY 按钮的同时给设备上电，否则它不会进入恢复模式
@@ -677,17 +677,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 现在将开始把系统镜像刷写到板子上。如果刷写成功，你会看到如下输出
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="显示 cd 进入 mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0 的终端截图"/></div>
 
 - **步骤 2：** 使用板载 HDMI 接口将板子连接到显示器，并完成初始配置设置
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="列出 mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0 内文件的终端输出"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="显示 mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0 烧录命令的终端窗口"/></div>
 
 之后，板子会重启并准备就绪，可以开始使用了！
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="使用 mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0 烧录 Jetson 的终端进度条"/></div>
 
 ---
 
@@ -741,7 +741,7 @@ sudo ./tools/l4t_flash_prerequisites.sh
 
 - **步骤 2：** 将下载的外设驱动移动到与 **Linux_For_Tegra** 目录相同的文件夹中
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/29.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/29.jpg" alt="reServer Industrial Jetson 驱动和依赖项的下载页面"/></div>
 
 - **步骤 3：** 解压下载的驱动 .zip 文件。这里我们另外安装用于解压 .zip 文件所需的 **unzip** 软件包
 
@@ -752,7 +752,7 @@ sudo unzip xxxx.zip # Replace xxxx with the driver file name
 
 此时会询问是否替换文件。输入 A 并按 ENTER 键以替换必要的文件
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/30.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/30.png" alt="为 reServer Industrial 下载并解压驱动包的终端命令"/></div>
 
 #### 刷写到 Jetson
 
@@ -765,17 +765,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 现在它将开始将系统镜像烧录到板卡上。如果烧录成功，你会看到如下输出
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="执行 cd 进入 mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0 后的刷写终端截图"/></div>
 
 - **步骤 2：** 使用板载 HDMI 接口将板卡连接到显示器，并完成初始配置设置
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="终端列出 mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0 中的文件"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="为 mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0 运行 flash.sh 命令的终端"/></div>
 
 之后，板卡会重启，你将看到如下界面
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="mfi_reserver-industrial-orin-nx-16g-7.2.0-39.2.0 的终端刷写进度输出"/></div>
 
 - **步骤 3：** 在设备中打开一个终端窗口，执行以下命令，设备将重启并准备就绪！
 
@@ -819,5 +819,5 @@ sudo apt install nvidia-jetpack -y
 如有问题，欢迎在我们的[论坛](https://forum.seeedstudio.com/)中提交。
 
 <div>
-  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" /></a></p>
+  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" alt="带二维码的新 reServer Industrial 产品技术支持联系卡片" /></a></p>
 </div>

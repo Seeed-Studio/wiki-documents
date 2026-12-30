@@ -1,5 +1,5 @@
 ---
-title: "移动机器人全栈开发实战"
+title: "NVIDIA Jetson 移动机器人全栈开发课程"
 description: "移动机器人全栈课程：基于 reComputer J501 构建移动机器人，涵盖传感器、AI 感知、SLAM、Nav2、视觉语言导航和操作"
 keywords:
   - reComputer

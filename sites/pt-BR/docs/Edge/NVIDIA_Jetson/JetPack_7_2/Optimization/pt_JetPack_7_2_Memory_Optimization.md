@@ -1,6 +1,6 @@
 ---
 description: Otimize a memória no JetPack 7.2 por meio de medição, habilidades NVIDIA Jetson, ajustes de BSP sem tela ou sem câmera e configurações de inferência de LLM eficientes em memória.
-title: Otimização de Memória no JetPack 7.2
+title: Guia de otimização de memória do Jetson JetPack 7.2
 keywords:
   - JetPack 7.2
   - otimização de memória
@@ -30,7 +30,7 @@ Este guia combina o material do JetPack 7.2 já disponível nesta coleção:
 - o [guia TensorRT Edge-LLM](/pt-br/deploy_tensorrt_edge_llm_on_jetpack7.2/) para inferência FP16, INT8 e INT4 no JetPack 7.2.
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/nv_skills/memory-opt.PNG" style={{width:900, height:'auto'}} />
+  <img src="https://files.seeedstudio.com/wiki/nv_skills/memory-opt.PNG" style={{width:900, height:'auto'}} alt="Visão geral do fluxo de trabalho de otimização de memória do JetPack 7.2" />
 </div>
 
 :::warning
@@ -102,7 +102,7 @@ that consume memory before the inference application starts.
 ```
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/nv_skills/jetson-diagnostic.PNG" style={{width:900, height:'auto'}} />
+  <img src="https://files.seeedstudio.com/wiki/nv_skills/jetson-diagnostic.PNG" style={{width:900, height:'auto'}} alt="Saída da ferramenta de diagnóstico do Jetson para verificações de integridade do dispositivo" />
 </div>
 
 ### Auditar Pressão de Memória
@@ -116,7 +116,7 @@ desktop services, and reserved platform memory where possible.
 ```
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/nv_skills/memory-opt.PNG" style={{width:900, height:'auto'}} />
+  <img src="https://files.seeedstudio.com/wiki/nv_skills/memory-opt.PNG" style={{width:900, height:'auto'}} alt="Métricas de auditoria de pressão de memória durante a otimização do JetPack 7.2" />
 </div>
 
 A auditoria deve produzir evidências antes de recomendar uma alteração. Não desabilite um serviço apenas porque ele aparece perto do topo de uma lista de processos.
@@ -133,7 +133,7 @@ sudo reboot
 ```
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/nv_skills/headless-mode.PNG" style={{width:900, height:'auto'}} />
+  <img src="https://files.seeedstudio.com/wiki/nv_skills/headless-mode.PNG" style={{width:900, height:'auto'}} alt="Etapas de implantação em modo headless para o appliance Jetson" />
 </div>
 
 Confirme o acesso por SSH antes de reiniciar. Essa alteração em nível de serviço é separada da recuperação de áreas de firmware de display no BSP.

@@ -1,5 +1,5 @@
 ---
-title: "1.2 Flasheo de JetPack y configuración básica"
+title: "Flasheo del sistema Jetson JetPack 6.2 y configuración básica"
 description: "Curso integral de robótica móvil: 1.2 Flasheo de JetPack y configuración básica"
 keywords:
   - reComputer

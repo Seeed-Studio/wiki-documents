@@ -1,5 +1,5 @@
 ---
-description: Jetson AI 开发者工具
+description: Jetson AI 开发工具连接 Seeed 硬件、软件合作伙伴和社区资源，帮助教育工作者、开发者和企业部署边缘机器学习应用。
 title: Jetson AI 开发者工具
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Jetson-AI-developer-tools

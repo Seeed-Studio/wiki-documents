@@ -1,6 +1,6 @@
 ---
 description: Seeed Jetson での Weston コールドブート時に断続的に発生する EGL_NOT_INITIALIZED（R36.4.4 を搭載した reComputer Super J401 で確認済み）。2 つの DRM カード順序に関する症状、GNOME の推奨事項、およびフォローアップ用リンクについて説明します。
-title: Weston のコールドブートが EGL_NOT_INITIALIZED で失敗する
+title: Jetson のコールドブート時に発生する Weston の EGL_NOT_INITIALIZED を修正する
 tags:
   - JetPack
   - ディスプレイ

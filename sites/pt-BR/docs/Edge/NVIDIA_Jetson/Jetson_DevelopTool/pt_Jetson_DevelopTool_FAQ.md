@@ -1,6 +1,6 @@
 ---
 description: Perguntas frequentes e dicas de solução de problemas para o Seeed Jetson DevelopTool — cobrindo gravação, SSH, VNC, compartilhamento de rede e mais.
-title: FAQ
+title: "Perguntas frequentes da ferramenta de desenvolvimento Jetson: detecção e recuperação de dispositivos"
 keywords:
   - reComputer
   - Jetson

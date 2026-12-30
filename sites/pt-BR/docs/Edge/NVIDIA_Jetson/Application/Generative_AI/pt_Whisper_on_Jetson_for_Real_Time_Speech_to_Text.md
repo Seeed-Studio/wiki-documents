@@ -1,6 +1,6 @@
 ---
 description: Implementar o Whisper no NVIDIA Jetson Orin para conversão de fala em texto em tempo real
-title: Speech2Text com Whisper
+title: Implantar Whisper no NVIDIA Jetson Orin para conversão de fala em texto em tempo real
 keywords:
   - Edge
   - reComputer
@@ -25,7 +25,7 @@ Sistemas de conversão de fala em texto (STT) em tempo real desempenham um papel
 
 [Whisper](https://github.com/openai/whisper), um sistema STT avançado que aproveita o aprendizado profundo, se destaca em precisão e eficiência. [Riva](https://github.com/nvidia-riva) é um framework abrangente e multimodal de IA conversacional desenvolvido pela NVIDIA. Ao implementar Whisper ou Riva no Jetson Orin, os desenvolvedores podem aproveitar sua poderosa GPU e núcleos de CPU, juntamente com tecnologias de aceleração de hardware como Tensor Cores, para alcançar STT em tempo real com baixa latência.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Real-Time-Whisper.gif" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Real-Time-Whisper.gif" alt="Interface de transcrição Whisper em tempo real com saída de fala em texto ao vivo" /></div>
 
 Neste wiki apresentamos para você o projeto [Real Time Whisper on Jetson](https://github.com/LJ-Hao/Deploy-Whisper-on-NVIDIA-Jetson-Orin-for-Real-time-Speech-to-Text.git); essa integração permite o processamento de fala diretamente no dispositivo, eliminando a necessidade de conectividade de rede constante e aumentando a privacidade e a segurança. Além disso, vamos comparar a velocidade de inferência do Whisper e do Riva quando implementados no mesmo dispositivo Jetson Orin. Em última análise, implementar o Whisper no Jetson Orin permite que desenvolvedores construam aplicações STT robustas e eficientes que oferecem alta precisão e baixa latência em vários domínios, de casas inteligentes à automação industrial.
 
@@ -40,8 +40,8 @@ Neste wiki apresentamos para você o projeto [Real Time Whisper on Jetson](https
       <th>reSpeaker (Ou outros microfones com interface USB)</th>
   </tr>
     <tr>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputer_industrial_j3011_orin_nano_8gb.jpg" style={{width:250, height:'auto'}}/></div></td>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/ReSpeaker_Mic_Array_v2.0.png" style={{width:250, height:'auto'}}/></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputer_industrial_j3011_orin_nano_8gb.jpg" style={{width:250, height:'auto'}} alt="Módulo Orin Nano 8GB do reComputer Industrial J3011 com layout de portas e conectores"/></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/ReSpeaker_Mic_Array_v2.0.png" style={{width:250, height:'auto'}} alt="Placa de matriz de microfones circular ReSpeaker Mic Array v2.0 com conector USB"/></div></td>
     </tr>
   <tr>
    <td><div class="get_one_now_container" style={{textAlign: 'center'}}>

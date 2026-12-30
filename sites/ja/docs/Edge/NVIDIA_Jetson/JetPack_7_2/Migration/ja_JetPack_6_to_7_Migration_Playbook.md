@@ -1,6 +1,6 @@
 ---
 description: JetPack 6.x から JetPack 7.2 への Seeed Studio Jetson デプロイメント移行用に予約されたガイドです。
-title: JetPack 6.x から JetPack 7.2 への移行プレイブック
+title: Jetson の JetPack 6.x から 7.2 への移行プレイブック
 keywords:
   - JetPack 7.2
   - 移行

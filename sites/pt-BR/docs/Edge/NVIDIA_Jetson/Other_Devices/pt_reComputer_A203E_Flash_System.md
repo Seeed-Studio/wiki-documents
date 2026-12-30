@@ -1,6 +1,6 @@
 ---
-description: Gravar o Jetpack no Mini PC A203E
-title: Mini PC A203E
+description: O Mini PC A203E com o módulo NVIDIA Jetson Xavier NX permite gravar o sistema JetPack por dois métodos e instalar drivers personalizados para compatibilidade com a placa carrier da Seeed.
+title: Gravar o sistema JetPack no Mini PC A203E com Jetson Xavier NX
 tags:
   - Gravação do Jetpack no Mini PC
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -28,7 +28,7 @@ tags:
 Neste wiki, mostraremos como gravar o Jetpack OS no Mini PC A203E, que é compatível com o módulo NVIDIA Jetson Xavier NX. Aqui apresentaremos duas maneiras de gravar o sistema e, como o Mini PC A203E é diferente da Placa Carrier oficial NVIDIA Jetson, o driver correspondente também deve ser instalado.
 
 <div align="center">
-  <p className="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"><a href="https://www.seeedstudio.com/A203-Mini-PC-with-128GB-SSD-p-5494.html" target="_blank" rel="noopener"><img width={600} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/a/2/a203_mini_pc_-1.png" alt /></a></p>
+  <p className="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"><a href="https://www.seeedstudio.com/A203-Mini-PC-with-128GB-SSD-p-5494.html" target="_blank" rel="noopener"><img width={600} src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/b5e839932a12c6938f4f9ff16fa3726a/a/2/a203_mini_pc_-1.png" alt alt="Unidade Mini PC A203E com NVIDIA Jetson Xavier NX para gravação do OS JetPack" /></a></p>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -63,7 +63,7 @@ Antes de prosseguirmos para as etapas de instalação, precisamos garantir que a
 
 Para colocar o A203E em Modo de Recuperação Forçada, certifique-se de que o A203E esteja desligado.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/A203E/a203E_interface.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/A203E/a203E_interface.png" alt="Portas de interface do Mini PC A203E usadas na preparação do modo de recuperação forçada" /></div>
 
 **Passo 2.** Conecte o A203E e o computador host com o cabo Micro-USB.
 
@@ -77,23 +77,23 @@ O ID depende dos módulos na placa carrier e as informações são mostradas aba
 
 - Para Jetson Xavier NX: **0955:7e19 NVidia Corp**
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/A203E/NX_lsusb.png" alt="saída de terminal do lsusb mostrando NVIDIA Jetson NX em modo de recuperação" /></div>
 
 ## Gravando o JetPack OS via Command Line
 
 Aqui está o fluxo de trabalho usando um script de Command Line para gravar o Jetpack OS:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/17_3.png" alt="Saída da linha de comando durante a gravação do JetPack OS no A203E Mini PC" /></div>
 
 ### Passo 1. Baixar o pacote de driver NVIDIA Linux adequado
 
 No **PC host com Linux**, precisamos abrir um navegador e acessar o <a href="https://developer.nvidia.com/embedded/jetson-linux-archive" target="_blank"><span>Jetson Linux Archive</span></a>. Primeiro devemos verificar se a versão do Jetson Linux é suportada. Neste caso, estamos usando o NVIDIA L4T 35.1.0 (equivalente ao Jetpack 5.0.2)
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/select_35_1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/select_35_1.png" alt="Seleção do NVIDIA Linux driver package para o download do JetPack OS" /></div>
 
 Depois de encontrar a versão adequada, clique para ir para a página de download. Encontre e clique em "L4T Driver Package (BSP)" e "Sample Root Filesystem" para baixar os arquivos de driver. Os nomes dos arquivos são como `Tegra_Linux_Sample-Root-Filesystem_Rxx.x.x_aarch64.tbz2` e `Jetson-210_Linux_Rxx.x.x_aarch64.tbz2`.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/download_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A203E/download_files.png" alt="Página de download listando os arquivos do pacote de drivers NVIDIA Linux" /></div>
 
 Como exemplo, escolhemos a versão NVIDIA L4T 35.1.0. Os nomes dos arquivos devem ser:
 
@@ -151,7 +151,7 @@ cd ~/Downlands/Jetpack_502/Linux_for_Tegra
 sudo ./flash.sh -r jetson-xavier-nx-devkit-emmc mmcblk0p1
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson-Nano/19.png" alt="Saída do terminal fazendo flash do JetPack OS na placa A203E" /></div>
 
 ## Suporte Técnico e Discussão sobre o Produto
 

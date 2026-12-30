@@ -25,7 +25,7 @@ url: https://wiki.seeedstudio.com/ja/build_and_flash_yocto_for_recomputer_super/
 この例では `seeed-image-jetson-development` を使用します。このイメージは、CUDA Toolkit と `nvcc`、CUDA/cuDNN/TensorRT/VPI/OpenCV の開発ファイル、ビルドおよびデバッグツール、NVIDIA サンプル、テストパッケージを備えたターゲット側開発環境を提供します。
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png" alt="reComputer Super Yocto のビルドと書き込みの概要" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -129,7 +129,7 @@ Module SKU: 0000
 ```
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/current.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/current.png" alt="現在のビルドディレクトリの場所を表示するターミナル出力" />
 </div>
 
 :::warning
@@ -152,7 +152,7 @@ Module SKU: 0000
 4 つのステージすべてが正常に完了すると、ターミナル出力は次のようになります：
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/build-full-complete.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/build-full-complete.png" alt="reComputer Super の Yocto フルビルド完了時のターミナル出力" />
 </div>
 
 ビルドが成功した後、deploy ディレクトリは次のとおりです：
@@ -172,7 +172,7 @@ seeed-image-jetson-development-recomputer-orin-super-j401.rootfs.tegraflash-tar.
 ```
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/filename.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/filename.png" alt="ビルド出力に表示された生成済み Yocto イメージのファイル名" />
 </div>
 
 `.tegraflash-tar.zst` ファイルは、フラッシュに使用される自己完結型アーカイブです。
@@ -257,7 +257,7 @@ Successfully finished
 Yocto デスクトップが、フラッシュした NVMe ドライブから起動するはずです：
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/yocto-bootup.jpg" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/yocto-bootup.jpg" alt="初回起動時に Yocto イメージを起動する reComputer Super" />
 </div>
 
 development イメージでは、初期パスワードが空の `root` としてローカルログインできます。すぐにパスワードを設定してください：

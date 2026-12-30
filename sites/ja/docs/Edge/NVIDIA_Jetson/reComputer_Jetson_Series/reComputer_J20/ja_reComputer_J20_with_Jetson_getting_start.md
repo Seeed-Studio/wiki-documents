@@ -1,5 +1,5 @@
 ---
-description: reComputer J20 の使用を開始する
+description: reComputer J20 はコンパクトな NVIDIA Jetson Xavier NX エッジ AI ボックスで、コンピュータビジョン、ロボティクス、インテリジェントなエッジデプロイ向けに最大 21 TOPS の性能を提供します。
 title: reComputer J20 の使用を開始する
 keywords:
   - reComputer
@@ -15,7 +15,7 @@ url: https://wiki.seeedstudio.com/ja/recomputer_j20_with_jetson_getting_start/
 ---
 
 # reComputer J20 の使用を開始する
-<div align="center"><img width ="800" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110061363_preview-07_1.jpg"/></div>
+<div align="center"><img width ="800" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110061363_preview-07_1.jpg" alt="reComputer J20 入門プレビューサムネイル 07 1"/></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
 <a class="get_one_now_item" href="https://www.seeedstudio.com/Jetson-20-1-H2-p-5329.html" target="_blank">

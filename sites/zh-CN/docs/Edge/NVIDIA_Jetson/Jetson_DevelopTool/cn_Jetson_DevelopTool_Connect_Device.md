@@ -1,6 +1,6 @@
 ---
 description: 如何通过 USB 或以太网使用 Seeed Jetson DevelopTool 将 Seeed Jetson 设备连接到主机电脑。
-title: 连接设备
+title: 使用 Seeed Jetson DevelopTool 连接 Jetson 设备
 keywords:
   - reComputer
   - Jetson
@@ -53,7 +53,7 @@ lsusb | grep NVIDIA
 
 对于所有非固件烧录的功能，DevelopTool 会通过以太网（或已配置的 Wi-Fi）使用 SSH 连接到 Jetson。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-device-connection.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-device-connection.png" style={{width:800, height:'auto'}} alt="用于 Ethernet 和 SSH 设置的设备连接界面"/></div>
 
 **步骤：**
 
@@ -62,7 +62,7 @@ lsusb | grep NVIDIA
 3. 在 **Device Connection** 面板中输入 Jetson 的 IP 地址、SSH 用户名和密码。
 4. 点击 **Connect**。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/connect-device-connection.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/connect-device-connection.png" style={{width:800, height:'auto'}} alt="应用中的 Ethernet 和 SSH 设备连接面板"/></div>
 
 连接成功后，设备状态面板会显示实时的 CPU、GPU、内存和温度信息。
 

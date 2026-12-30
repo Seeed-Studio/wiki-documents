@@ -1,6 +1,6 @@
 ---
 description: Hard Hat Detection - データラベル、AIモデル訓練、NVIDIA Jetson上でのEdge ImpulseによるAIモデルデプロイ
-title: Edge Impulseを始める
+title: Edge Impulse を用いた Jetson のヘルメット検出
 tags:
   - データラベリング
   - AIモデルのトレーニング
@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/ja/HardHat/
 
 そこで、Louis MoreauとMihajlo Raljicのおかげで、ハードハットを検出する組み込み機械学習モデルを訓練し、**Jetson Nano**にデプロイするこの基本的なプロジェクトを提供します。**Jetson NX**と**Jetson AGX**の両方もサポートされています。
 
-<div align="center"><img width="auto" src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonedge.png" /></div>
+<div align="center"><img width="auto" src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonedge.png" alt="Jetson Edge Impulse はじめにのカバー画像" /></div>
 
 ## 始める
 
@@ -47,7 +47,7 @@ Edge Impulseは、開発者が組み込み機械学習を使用して次世代�
 
 PCとNVIDIA Jetson Nanoの両方を電源に接続し、インターネットに接続する必要があります。NVIDIA Jetson NanoはPCとしてセットアップすることを推奨します。
 
-<div align="center"><img width={650} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/Jetsongsa.jpg" /></div>
+<div align="center"><img width={650} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/Jetsongsa.jpg" alt="カメラと電源接続を含む Jetson Nano ハードウェアキット" /></div>
 
 ### ソフトウェア
 
@@ -62,27 +62,27 @@ PCとNVIDIA Jetson Nanoの両方を電源に接続し、インターネットに
 
 - **ステップ 1**. [Edge Impulse website](https://studio.edgeimpulse.com/login?next=%2Fstudio%2Fselect-project%3Fautoredirect%3D1)を開き、アカウントを登録します。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsongs.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsongs.png" alt="Jetson Nano 向け Edge Impulse 準備チェックリスト" /></div>
 
 - **ステップ 2**. "Create new project"をクリックし、プロジェクトの名前を入力します。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/Alots/Alots2.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/Alots/Alots2.png" alt="Edge Impulse 用に準備された多数のサンプル画像またはデータポイント" /></div>
 
 ここでは"Hard hat detection"と入力します。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsongs1.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsongs1.png" alt="Edge Impulse CLI ターミナルに接続された Jetson Nano" /></div>
 
 - **ステップ 3**. ハードハットを検出する組み込みMLモデルを訓練するため、ここでは"image"オプションを選択する必要があります。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsongs2.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsongs2.png" alt="Jetson Nano 向け Edge Impulse プロジェクト作成画面" /></div>
 
 - **ステップ 4**. 設定を"Classify multiple objects (object detection)"に設定します。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsongs3.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsongs3.png" alt="Edge Impulse のデータ取得設定" /></div>
 
 これでプロジェクトを開始できます。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsongs4.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsongs4.png" alt="Jetson Nano の Edge Impulse サンプルキャプチャセットアップ" /></div>
 
 ## ハードハット検出MLモデルトレーニング
 
@@ -92,51 +92,51 @@ Edge Impulseはデータ収集のためのいくつかの方法を提供して�
 
 - **ステップ1**. 左側の列の「Data acauistion」ページを選択し、データを収集します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup.png" alt="Edge Impulse 公開データセットのインポート画面" /></div>
 
 - **ステップ2**. [Flickr-Faces-HQ Dataset Github](https://github.com/NVlabs/ffhq-dataset)からデータセットを選択してダウンロードします。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup1.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup1.png" alt="Jetson Nano モデル向け公開データセットの選択" /></div>
 
 「Data acquisition」ページの「upload data」ボタンをクリックし、ダウンロードしたデータセットをアップロードします。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup2.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup2.png" alt="Edge Impulse での公開データセットのアップロード進捗" /></div>
 
 Data Acquisition Format（CBOR、JSON、CSV）、WAV、JPG、またはPNGファイルとして既存のデータをプロジェクトにアップロードすることは任意です。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsongs2b.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsongs2b.png" alt="Edge Impulse に一覧表示された公開データセットのサンプル" /></div>
 
 - **ステップ3**. アップロードが完了すると、収集されたデータはラベル付きの画像で満たされます。ページの左側の「Impulse desigh」をクリックして続行します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup3.png" alt="公開データセット向け信号処理設定" /></div>
 
 - **ステップ4**. 適切な処理画像ブロックと画像学習ブロックを選択し、インパルスを保存します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup5.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup5.png" alt="公開データセット向けのモデルアーキテクチャ設定" /></div>
 
 - **ステップ5**. ページの左側の「image」をクリックします。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup6.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup6.png" alt="公開データセットモデルの学習進捗" /></div>
 
 「GRB」として設定し、「Save Parameters」をクリックすると、ページは自動的に「Generate features」サイトに移動します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup7a.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup7a.png" alt="公開データセットモデルの精度と損失の曲線" /></div>
 
 その後、特徴量を生成することができます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup8a.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup8a.png" alt="公開データセットモデルの性能指標" /></div>
 
 - **ステップ6**. 「Job completed」が表示されたら、ページの左側の「Object detection」をクリックします。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup9.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup9.png" alt="公開データセット向け Edge Impulse 最適化レポート" /></div>
 
 「start training」をクリックし、Edge Impulseに生成された特徴量に基づいてモデルをトレーニングさせます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup10.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup10.png" alt="公開データセットモデルのデプロイオプション" /></div>
 
 - **ステップ7**. 「job done」が表示されたら、「Model testing」をクリックしてモデルの動作を確認します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup11.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup11.png" alt="Jetson Nano デプロイパッケージのダウンロード" /></div>
 
 ### カスタマイズされたPCカメラデータセットに基づくMLモデルトレーニング
 
@@ -144,67 +144,67 @@ Edge Impulseはデータ収集のためのいくつかの方法を提供して�
 
 - **ステップ1**. 「Dashboard」ページに留まり、「LET'S COLLECT SOME DATA」をクリックします。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc.png" alt="Edge Impulse カスタム PC カメラデータセットのセットアップ" /></div>
 
 データ収集のために選択できる複数のオプションがあります。ここではコンピューターを使用して進めます。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc1.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc1.png" alt="Edge Impulse のデータ収集用に接続された PC カメラ" /></div>
 
 - **ステップ2**. しばらくすると、ページにコンピューターに接続されたことが表示されます。「Collecting images?」をクリックし、次に「Give access to the camera」をクリックします。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc2.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc2.png" alt="PC カメラでカスタム画像を撮影" /></div>
 
 - **ステップ3**. 「Capture」をクリックして自分や他の人の写真を撮影します。画像データはセクションで「Hard Hat」と「Head」としてラベル付けする必要があります。写真を素早くラベル付けするために、次のカテゴリに移る前に1つのカテゴリのデータ取得を完了することを強く推奨します。つまり、「Hard Hat」の写真の撮影を完了してから「Head」の写真の撮影に移ることを推奨します。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc3a.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc3a.png" alt="カスタム PC カメラデータセットのアップロード概要" /></div>
 
 撮影された写真は自動的に「Data acquistion」に保存されます。トレーニングモデルのより良いパフォーマンスのために、できるだけ多くの写真を収集し、異なるカテゴリで同じ量のデータを収集することを強く推奨します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc4.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc4.png" alt="カスタム PC カメラ画像のラベリング" /></div>
 
 - **ステップ4**. 「Labeling queue」をクリックして、写真上で頭部を四角で囲むことでデータにラベルを付けます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc5.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc5.png" alt="カスタム PC カメラデータセットの信号処理" /></div>
 
 マウスを使用してオブジェクトの周りにボックスをドラッグしてラベルを追加します。次に、Save labelsをクリックして次のアイテムに進みます。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc6.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc6.png" alt="カスタム PC カメラデータセットモデルの学習" /></div>
 
 ラベルを「Head」と「Hard Hat」として設定し、ダイアログを入力します。四角が人の頭部の領域を囲んでいることを確認してください。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc7.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc7.png" alt="カスタム PC カメラモデルの性能指標" /></div>
 
 - **ステップ5**. データにラベルが付けられたら、「Save labels」をクリックして「Impulse design」に移動します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc8a.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc8a.png" alt="カスタム PC カメラモデルの最適化レポート" /></div>
 
 - **ステップ6**. 適切な処理画像ブロックと画像学習ブロックを選択し、インパルスを保存します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup5.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup5.png" alt="カスタム PC カメラモデルのデプロイ画面" /></div>
 
 - **ステップ7**. ページの左側の「image」をクリックします。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup6.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup6.png" alt="カスタムデータセット用の Edge Impulse PC カメラデータセットアップロード画面" /></div>
 
 "GRB"として設定し、"Save Parameters"をクリックすると、ページは自動的に"Generate features"サイトに移動します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup7a.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup7a.png" alt="カスタム PC カメラデータセット向け Edge Impulse の impulse 設計ページ" /></div>
 
 その後、特徴量を生成することができます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup8a.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup8a.png" alt="PC カメラデータセット向け Edge Impulse 特徴抽出設定" /></div>
 
 - **ステップ 8**. "Job completed"が表示されたら、ページの左側にある"Object detection"をクリックします。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup9.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup9.png" alt="カスタム PC カメラデータセット向け Edge Impulse モデル学習ページ" /></div>
 
 "start training"をクリックし、Edge Impulseに生成された特徴量に基づいてモデルを訓練させます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup10.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup10.png" alt="カスタム PC カメラデータセット向け Edge Impulse 学習進捗" /></div>
 
 - **ステップ 9**. "job done"が表示されたら、"Model testing"をクリックしてモデルの動作を確認します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup11.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup11.png" alt="PC カメラデータセット向け Edge Impulse モデル性能指標" /></div>
 
 ### カスタマイズされたNVIDIA Jetsonカメラデータセットに基づくMLモデル訓練
 
@@ -212,7 +212,7 @@ Edge Impulseはデータ収集のためのいくつかの方法を提供して�
 
 - **ステップ 1**. ハードウェアに応じて、外部モニターとキーボードの接続のために[NVIDIA Jetson Nano Developer Kit](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit#write)または[NVIDIA Jetson Nano 2GB Developer Kit](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-2gb-devkit#write)をセットアップします。Jetson Nanoにスクリーンディスプレイを接続します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/Jetsonnano.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/Jetsonnano.png" alt="データ取得ページ上の Edge Impulse Jetson カメラのライブプレビュー" /></div>
 
 - **ステップ 2**. Jetson Nanoがインターネットに接続されていることを確認し、Edge Impulseでデバイスをセットアップします。
 
@@ -236,31 +236,31 @@ edge-impulse-linux
 
 その後、ウェブサイトはEdge Impulseアカウントを要求します。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnanoa.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnanoa.png" alt="データセット用の Edge Impulse Jetson カメラ設定ダイアログ" /></div>
 
 以下のように表示される内容は、接続が完了したことを意味します。Edge Impulseに保存したすべてのプロジェクトが選択可能です。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano1a.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano1a.png" alt="データ収集後の Edge Impulse Jetson カメラサンプル一覧" /></div>
 
 写真を撮影するため、ここではウェブサイトで使用するUSB-Cameraを選択する必要があります。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano2a.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano2a.png" alt="NVIDIA Jetson カメラデータセット用の Edge Impulse アップロードダイアログ" /></div>
 
 ウェブサイトに接続したいデバイスに名前を付けます。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano3a.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano3a.png" alt="Jetson カメラデータセット向け Edge Impulse の impulse 設計ページ" /></div>
 
 Device Jetson Nanoがプロジェクトに接続されたことが明確に確認できます。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano4a.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano4a.png" alt="Jetson カメラデータセット向け Edge Impulse モデル学習設定" /></div>
 
 - **ステップ 3**. Edge Impulseページに戻り、「Devices」列を選択します。接続されたJetson Nanoは以下のように表示されます：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano5.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano5.png" alt="Jetson カメラデータセット向け Edge Impulse モデル学習の進捗" /></div>
 
 - **ステップ 4**. Edge Impulseに接続したデバイスを選択し、「Data acquisition」ページに移動します。「Capture」をクリックして、自分自身や他の人の写真を撮影します。画像データは、このセクションで「Hard Hat」と「Head」としてラベル付けする必要があります。写真を素早くラベル付けするために、次のカテゴリに移る前に1つのカテゴリのデータ収集を完了することを強く推奨します。つまり、「Hard Hat」の写真の撮影を完了してから「Head」の写真の撮影に移ることを推奨します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc4.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonpc4.png" alt="Jetson 学習に使用する Edge Impulse PC カメラデータセットページ" /></div>
 
 撮影された写真は「Data acquisition」に自動的に保存されます。トレーニングモデルのより良いパフォーマンスのために、可能な限り多くの写真を収集し、異なるカテゴリで同じ量のデータを収集することを強く推奨します。
 
@@ -268,31 +268,31 @@ Device Jetson Nanoがプロジェクトに接続されたことが明確に確�
 
 - **ステップ 6**. 適切な処理画像ブロックと画像学習ブロックを選択し、インパルスを保存します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup5.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup5.png" alt="Edge Impulse Jetson カメラデータセットのアップロード手順 5" /></div>
 
 - **ステップ 7**. ページの左側にある「image」をクリックします。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup6.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup6.png" alt="Edge Impulse Jetson カメラデータセットのアップロード手順 6" /></div>
 
 「GRB」として設定し、「Save Parameters」をクリックすると、ページは自動的に「Generate features」サイトに移動します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup7a.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup7a.png" alt="Edge Impulse Jetson カメラデータセットのアップロード手順 7" /></div>
 
 その後、特徴量を生成することができます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup8a.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup8a.png" alt="Edge Impulse Jetson カメラデータセットのアップロード手順 8" /></div>
 
 - **ステップ 8**. 「Job completed」が表示されたら、ページの左側にある「Object detection」をクリックします。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup9.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup9.png" alt="Edge Impulse Jetson カメラデータセットのアップロード手順 9" /></div>
 
 「start training」をクリックし、Edge Impulseに生成された特徴量に基づいてモデルをトレーニングさせます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup10.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup10.png" alt="Edge Impulse Jetson カメラデータセットのアップロード手順 10" /></div>
 
 - **ステップ 9**. 「job done」が表示されたら、「Model testing」をクリックしてモデルの動作を確認します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup11.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonup11.png" alt="Edge Impulse Jetson カメラデータセットのアップロード手順 11" /></div>
 
 上記で提供した方法を組み合わせて使用し、各モデルのパフォーマンスを確認してどちらが優れているかを確認することを推奨します。
 
@@ -304,7 +304,7 @@ Device Jetson Nanoがプロジェクトに接続されたことが明確に確�
 
 - **ステップ1**. ハードウェアに応じて、外部モニターとキーボードの接続のために[NVIDIA Jetson Nano Developer Kit](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit#write)または[NVIDIA Jetson Nano 2GB Developer Kit](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-2gb-devkit#write)をセットアップします。Jetson Nanoにスクリーンディスプレイを接続します。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/Jetsonnano.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/Jetsonnano.png" alt="Jetson 向け Linux CLI オプションがある Edge Impulse デプロイページ" /></div>
 
 - **ステップ2**. Jetson Nanoがインターネットに接続されていることを確認し、Edge Impulseでデバイスをセットアップします。
 
@@ -330,23 +330,23 @@ edge-impulse-linux
 
 ウェブサイトはEdge Impulseアカウントを要求します。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnanoa.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnanoa.png" alt="Jetson ターミナルに表示された Edge Impulse Linux CLI インストールコマンド" /></div>
 
 以下のように表示される内容は、接続が完了したことを意味します。Edge Impulseに保存したすべてのプロジェクトが選択可能です。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano1a.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano1a.png" alt="Jetson ターミナルに表示された Edge Impulse CLI プロジェクトダウンロードコマンド" /></div>
 
 写真を撮影するため、ここではウェブサイトで使用するUSB-Cameraを選択する必要があります。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano2a.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano2a.png" alt="Jetson モデル用の Edge Impulse Linux CLI ビルドオプションダイアログ" /></div>
 
 ウェブサイトに接続したいデバイスに名前を付けます
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano3a.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano3a.png" alt="Jetson に Edge Impulse CLI をインストールしているターミナル出力" /></div>
 
 Device Jetson Nanoがプロジェクトに接続されたことが明確に確認できます。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano4a.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonnano4a.png" alt="Jetson で Edge Impulse モデルをビルドするターミナル出力" /></div>
 
 - **ステップ 3**. 以下のコードに従って、MLモデルをJetson Nanoにダウンロードします。
 
@@ -354,23 +354,23 @@ Device Jetson Nanoがプロジェクトに接続されたことが明確に確�
 edge-impulse-linux-runner
 ```
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsondeploy.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsondeploy.png" alt="Jetson ターミナル上の Edge Impulse Linux CLI デプロイコマンド" /></div>
 
 接続が成功すると以下のように表示され、モデルが自動的にアクティベートされます。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsondeploy1.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsondeploy1.png" alt="Jetson で Edge Impulse 推論コマンドを実行しているターミナル" /></div>
 
 - **ステップ 4**. 表示されたアドレスをコピーし、ブラウザで開きます。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsondeploy2.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsondeploy2.png" alt="Jetson 上の Edge Impulse 分類結果を表示するターミナル出力" /></div>
 
 検出結果がブラウザに表示されます。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsondeploy3a.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsondeploy3a.png" alt="Linux CLI 経由で Jetson に Edge Impulse モデルをデプロイするターミナルコマンド" /></div>
 
 データの出力結果は以下のように表示されます：
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsondeploy4.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsondeploy4.png" alt="Jetson への Edge Impulse モデルのデプロイ成功を示す CLI 出力" /></div>
 
 ### Linux Python SDK を使用したMLモデルのデプロイ
 
@@ -384,13 +384,13 @@ edge-impulse-linux-runner
 sudo apt-get install libatlas-base-dev libportaudio2 libportaudiocpp0 portaudio19-dev
 ```
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonsdk.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonsdk.png" alt="Jetson 上の Edge Impulse モデル用 Linux Python SDK セットアップコマンド" /></div>
 
 ```cpp
 pip3 install edge_impulse_linux
 ```
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonsdk1.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonsdk1.png" alt="Jetson デプロイ用の Edge Impulse Python SDK パッケージをインストールするターミナル" /></div>
 
 - **ステップ 3**. 以下のコマンドで [Edge Impulse for Linux CLI](https://docs.edgeimpulse.com/docs/edge-impulse-for-linux) をインストールします：
 
@@ -398,13 +398,13 @@ pip3 install edge_impulse_linux
 sudo apt install python3.7-dev
 ```
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonsdk2.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonsdk2.png" alt="Linux SDK 経由で Edge Impulse モデルを読み込む Python コードスニペット" /></div>
 
 ```cpp
 wget -q -0 - https://cdn.edgeimpulse.com/firmware/linux/jetson.sh | bash
 ```
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonsdk3.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonsdk3.png" alt="Edge Impulse SDK を使って Python 推論スクリプトを実行しているターミナル" /></div>
 
 - **ステップ 4**. 以下のコマンドでMLモデルをJetson Nanoにダウンロードします：
 
@@ -412,11 +412,11 @@ wget -q -0 - https://cdn.edgeimpulse.com/firmware/linux/jetson.sh | bash
 edge-impulse-linux-runner --download modelfile.eim
 ```
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonsdk5.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonsdk5.png" alt="モデル推論結果を示す Edge Impulse Linux SDK のサンプル出力" /></div>
 
 Jetson NanoとEdge Impulseの間で初回接続の場合、ウェブサイトはログインのためにEdge Impulseアカウント情報を要求します。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonsdk4.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonsdk4.png" alt="Edge Impulse モデルで入力を分類する Python SDK API の例" /></div>
 
 !!!Note これによりファイルがmodelfile.eimにダウンロードされます。プロジェクトを切り替えたい場合は、'--clean'を追加することで実行できます。
 
@@ -426,13 +426,13 @@ Jetson NanoとEdge Impulseの間で初回接続の場合、ウェブサイトは
 python3 hardhat_detectation.py /home/jetson-nano/modelfile.eim
 ```
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonsdk8.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/jetsonsdk8.png" alt="Jetson 上の Edge Impulse Python SDK 推論のターミナル出力" /></div>
 
 - **ステップ 6**. 結果は以下のようになるはずです：
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/nvresult.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/nvresult.png" alt="Edge Impulse Python SDK による NVIDIA Jetson 推論結果の出力" /></div>
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/nvresult1.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/2.23jetsonedge/nvresult1.png" alt="Jetson のターミナルに表示された詳細な Edge Impulse 推論結果" /></div>
 
 または画像でも可能です。PPE検出パイプライン用のMLアプリケーションを5分でデプロイしませんか？ご期待ください！
 

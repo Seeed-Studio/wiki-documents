@@ -1,5 +1,5 @@
 ---
-title: "2.4 多摄像头 BEV 拼接与环视感知基础"
+title: "Jetson 多相机 BEV 拼接与环视基础"
 description: "移动机器人全栈课程：2.4 多摄像头 BEV 拼接与环视感知基础"
 keywords:
   - reComputer

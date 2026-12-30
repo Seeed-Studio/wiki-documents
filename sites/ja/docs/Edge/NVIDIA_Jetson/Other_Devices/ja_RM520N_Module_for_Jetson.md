@@ -34,7 +34,7 @@ RM520Nは産業用および商用アプリケーション専用の産業グレ�
 
 ## 仕様
 <div align="center">
-  <img width ="950" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/specification.png"/>
+  <img width ="950" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/specification.png" alt="Quectel RM520N モジュールの仕様表"/>
 </div>
 
 ## サポート対象デバイス
@@ -51,7 +51,7 @@ RM520Nは産業用および商用アプリケーション専用の産業グレ�
 ## ハードウェア接続
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/hardware_connection.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/hardware_connection.png" alt="Jetson キャリアボード向け RM520N ハードウェア接続図"/>
 </div>
 
 :::danger
@@ -66,7 +66,7 @@ RM520Nは産業用および商用アプリケーション専用の産業グレ�
 ステップ2. サポートネジの位置を調整します。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/support_screw.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/support_screw.png" alt="RM520N モジュール取り付け用の支持ねじ位置"/>
 </div>
 
 ステップ3. 5GモジュールをM.2 Key Bポートに挿入します。
@@ -76,7 +76,7 @@ RM520Nは産業用および商用アプリケーション専用の産業グレ�
 ステップ5. フロントパネルに5G SIMカードを取り付けます。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/sim.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/sim.jpg" alt="RM520N モジュールの SIM カードスロットと挿入"/>
 </div>
 
 ## 5Gモジュールの設定
@@ -102,14 +102,14 @@ AT+QNWPREFCFG="mode_pref",LTE
 ネットワーク品質を確認するには、速度テストツールを使用してネットワーク速度をテストできます。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/speed_test.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/speed_test.png" alt="RM520N モジュールの 5G 速度テスト結果"/>
 </div>
 
 
 既知の問題：この設定方法により5Gモジュールは正常にネットワークに接続できますが、mmcli情報に異常が表示されることがわかっています。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/mmcli.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/mmcli.png" alt="RM520N モジュールの状態を示す mmcli コマンドの出力"/>
 </div>
 
 ## 技術サポートと製品ディスカッション

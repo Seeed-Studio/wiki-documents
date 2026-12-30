@@ -1,5 +1,5 @@
 ---
-title: "1.2 JetPack の書き込みと基本設定"
+title: "Jetson JetPack 6.2 のシステム書き込みと基本設定"
 description: "移動ロボットのフルスタックコース：1.2 JetPack の書き込みと基本設定"
 keywords:
   - reComputer

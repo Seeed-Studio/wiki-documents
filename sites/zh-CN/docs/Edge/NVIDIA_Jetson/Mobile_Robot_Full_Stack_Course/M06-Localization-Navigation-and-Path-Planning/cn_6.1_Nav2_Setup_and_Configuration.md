@@ -1,5 +1,5 @@
 ---
-title: "6.1 ROS 2 Nav2 安装与配置"
+title: "面向移动机器人的 Jetson ROS 2 Nav2 安装与配置"
 description: "移动机器人全栈课程：6.1 ROS 2 Nav2 安装与配置"
 keywords:
   - reComputer

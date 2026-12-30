@@ -1,5 +1,5 @@
 ---
-title: "3.1 激光雷达集成与点云预处理"
+title: "Jetson LiDAR 集成与点云预处理"
 description: "移动机器人全栈课程：3.1 激光雷达集成与点云预处理"
 keywords:
   - reComputer

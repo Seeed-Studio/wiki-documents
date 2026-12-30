@@ -1,6 +1,6 @@
 ---
 description: Este artigo fornece um guia detalhado sobre como gravar o sistema operacional JetPack na placa carrier A608, que é compatível com os módulos NVIDIA Jetson Orin NX/Nano. Ele cobre tudo, desde os pré-requisitos e a entrada no modo de recuperação forçada, até o download da imagem do sistema e dos drivers e, por fim, a gravação do sistema operacional em um SSD NVMe, unidade flash USB ou cartão SD, garantindo que os usuários possam concluir com êxito a instalação e a inicialização do sistema.
-title: Placa Carrier A608
+title: Gravar o sistema JetPack na placa carrier A608 Jetson
 keywords:
   - Edge
   - reComputer
@@ -19,7 +19,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 # Gravar o JetPack OS na Placa Carrier A608 (compatível com NVIDIA Jetson Orin NX/Nano)
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/A608CB.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/A608CB.jpg" alt="Visão geral da placa carrier A608 para gravação do OS JetPack no Jetson Orin NX/Nano" /></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/Jetson-A608-Carrier-Board-for-Orin-NX-Orin-Nano-Series-p-5853.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Adquira agora 🖱️</font></span></strong></a>
@@ -75,7 +75,7 @@ Antes de prosseguirmos para as etapas de instalação, precisamos garantir que a
 
 **Passo 3.** Use o fio de terminal de travamento GH1.25MM para fazer um curto-circuito entre o pino 1 e o pino 2 em Recovery para colocá-la em modo de recuperação.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/hardware_connection.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/hardware_connection.png" alt="Diagrama de conexão de hardware para colocar a placa de suporte A608 no modo de recuperação forçada" /></div>
 
 **Passo 4.** Ligue o dispositivo.
 
@@ -88,7 +88,7 @@ Antes de prosseguirmos para as etapas de instalação, precisamos garantir que a
 
 A imagem abaixo é para Orin NX 8GB
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/lsusb.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/lsusb.png" alt="Saída de lsusb no terminal confirmando a placa carrier A608 em Force Recovery Mode" /></div>
 
 **Passo 6.** Remova o fio de curto-circuito
 
@@ -102,13 +102,13 @@ Aqui usaremos o NVIDIA L4T 35.3.1 para instalar o Jetpack 5.1.1 na Placa Carrier
 
 **Passo 1.** [Baixe](https://developer.nvidia.com/embedded/jetson-linux-r3531) os drivers NVIDIA no PC host. Os drivers necessários são mostrados abaixo:
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/nvidia_driver.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/nvidia_driver.png" alt="Tela de instalação do driver NVIDIA para o fluxo Force Recovery Mode do A608" /></div>
 
 **Passo 2.** [Baixe](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZ5nv2iWBQlIvPq7_aTQiucBp_HUwDmFNgkBMR04SI_teg?e=wseTuy) os drivers periféricos e coloque todos os drivers na mesma pasta.
 
 Agora você verá três arquivos compactados na mesma pasta:
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/drivers.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/drivers.png" alt="Lista de seleção de drivers para o modo de recuperação forçada da placa carrier A608" /></div>
 
 **Passo 3.** Prepare a imagem do sistema.
 
@@ -153,7 +153,7 @@ cp -r ./608_jp511/Linux_for_Tegra/* ./Linux_for_Tegra/
 
 Você verá a seguinte saída se o processo de gravação for bem-sucedido.
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/flash.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/flash.png" alt="Saída de terminal do comando de gravação para o modo de recuperação forçada da placa portadora A608" /></div>
 
 Após a gravação, ligue novamente o dispositivo Jetson e faça login no sistema.
 </TabItem>
@@ -162,13 +162,13 @@ Após a gravação, ligue novamente o dispositivo Jetson e faça login no sistem
 Aqui usaremos o NVIDIA L4T 35.4.1 para instalar o Jetpack 5.1.2 na Placa Carrier A608 com módulo Jetson Orin NX.
 
 **Passo 1.** [Baixe](https://developer.nvidia.com/embedded/jetson-linux-r3541) os drivers NVIDIA no PC host. Os drivers necessários são mostrados abaixo:
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" alt="Etapa 5.1.2 P1 conexão de hardware para o modo Force Recovery do A608" /></div>
 
 **Passo 2.** [Baixe](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZcvwwGTgLBBq_M_pAa2tmEB-pZmFQraF9v9JcdiqcRbLA?e=Px98MO) os drivers periféricos e coloque todos os drivers na mesma pasta.
 
 Agora você verá três arquivos compactados na mesma pasta:
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P2.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P2.png" alt="Etapa 5.1.2 P2 conexão de hardware para o modo Force Recovery do A608" /></div>
 
 **Passo 3.** Prepare a imagem do sistema.
 
@@ -212,7 +212,7 @@ cp -r ./608_jp512/Linux_for_Tegra/* ./Linux_for_Tegra/
 
 Você verá a seguinte saída se o processo de gravação for bem-sucedido.
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" alt="Etapa 5.1.2 P3 conexão de hardware para o modo Force Recovery do A608" /></div>
 
 Após a gravação, ligue novamente o dispositivo Jetson e faça login no sistema.
 
@@ -223,13 +223,13 @@ Após a gravação, ligue novamente o dispositivo Jetson e faça login no sistem
 Aqui usaremos o NVIDIA L4T 36.3 para instalar o Jetpack 6.0 na Placa Carrier A608 com módulo Jetson Orin NX.
 
 **Passo 1.** [Baixe](https://developer.nvidia.com/embedded/jetson-linux-r363) os drivers NVIDIA no PC host. Os drivers necessários são mostrados abaixo:
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" alt="Etapa 5.1.2 P1 tela de configuração do modo de recuperação para a placa carrier A608" /></div>
 
 **Passo 2.** [Baixe](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZdUUKln2yBKhPS8yegaLzMBWZm2MtIaFnHbFYkwazArzA?e=blzKtI) os drivers periféricos e coloque todos os drivers na mesma pasta.
 
 Agora você verá três arquivos compactados na mesma pasta:
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/6.0.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/6.0.png" alt="Tela de configuração do modo de recuperação do JetPack 6.0 para a placa carrier A608" /></div>
 
 **Passo 3.** Prepare a imagem do sistema.
 
@@ -257,7 +257,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 Você verá a seguinte saída se o processo de gravação for bem-sucedido.
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" alt="Etapa 5.1.2 P3 tela de configuração do modo de recuperação para a placa carrier A608" /></div>
 
 Após a gravação, ligue novamente o dispositivo Jetson e faça login no sistema.
 
@@ -268,13 +268,13 @@ Após a gravação, ligue novamente o dispositivo Jetson e faça login no sistem
 Aqui usaremos o NVIDIA L4T 36.4 para instalar o Jetpack 6.1 na Placa Carrier A608 com módulo Jetson Orin NX.
 
 **Passo 1.** [Baixe](https://developer.nvidia.com/embedded/jetson-linux-r3640) os drivers NVIDIA no PC host. Os drivers necessários são mostrados abaixo:
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" alt="Etapa 5.1.2 P1 tela de configuração do modo de recuperação para a placa carrier A608" /></div>
 
 **Passo 2.** [Baixe](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EVrGntfS1wxHhrgnwGeHQmQBtQ0gvHj4udkREIDIACvFDw?e=5B07Za) os drivers periféricos e coloque todos os drivers na mesma pasta.
 
 Agora você verá três arquivos compactados na mesma pasta:
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/a608_jp6.1.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/a608_jp6.1.png" alt="Tela de gravação no modo de recuperação forçada do JetPack 6.1 para A608" /></div>
 
 **Passo 3.** Prepare a imagem do sistema.
 
@@ -301,7 +301,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 Você verá a seguinte saída se o processo de gravação for bem-sucedido.
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" alt="Etapa 5.1.2 P3 tela de configuração do modo de recuperação para a placa carrier A608" /></div>
 
 Após a gravação, ligue o dispositivo Jetson novamente e faça login no sistema.
 
@@ -312,13 +312,13 @@ Após a gravação, ligue o dispositivo Jetson novamente e faça login no sistem
 Aqui usaremos o NVIDIA L4T 36.4.3 para instalar o Jetpack 6.2 na Placa Carrier A608 com módulo Jetson Orin NX.
 
 **Passo 1.** [Baixe](https://developer.nvidia.com/embedded/jetson-linux-r3643) os drivers NVIDIA no PC host. Os drivers necessários são mostrados abaixo:
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/jp6.2.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/jp6.2.png" alt="Tela de configuração do modo de recuperação forçada do JetPack 6.2 para A608" /></div>
 
 **Passo 2.** [Baixe](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EYGdRLSx_oxDjagkG2J6GTYBB9TDLvTKagnRfQcbz6gplA?e=sswKna) os drivers periféricos e coloque todos os drivers na mesma pasta.
 
 Agora você verá três arquivos compactados na mesma pasta:
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/jp62_files.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/jp62_files.png" alt="Lista de arquivos JP6.2 para o modo de recuperação forçada da placa carrier A608" /></div>
 
 **Passo 3.** Prepare a imagem do sistema.
 
@@ -343,7 +343,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 Você verá a seguinte saída se o processo de gravação for bem-sucedido.
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" alt="Etapa 5.1.2 P3 tela de configuração do modo de recuperação para a placa carrier A608" /></div>
 
 Após a gravação, ligue o dispositivo Jetson novamente e faça login no sistema.
 

@@ -1,6 +1,6 @@
 ---
-description: Llama2-7B quantizado com MLC LLM no Jetson
-title: Inferência Mais Rápida com MLC
+description: A inferência quantizada do Llama2-7B no Jetson com MLC LLM oferece IA generativa na borda mais rápida, menor uso de memória e implantação prática.
+title: Inferência quantizada do Llama2-7B com MLC LLM no Jetson
 keywords:
   - Borda
   - reComputer
@@ -26,7 +26,7 @@ Nos últimos anos, grandes modelos de linguagem como o GPT-3 revolucionaram as t
 
 Neste projeto, apresentamos uma versão quantizada do [Llama2-7B](https://huggingface.co/meta-llama/Llama-2-7b-hf), um grande modelo de linguagem treinado em 1,5 TB de dados, e o implantamos no Jetson Orin. Também aproveitamos o [Machine Learning Compiler Large Language Modle](https://llm.mlc.ai)(MLC LLM) para acelerar a velocidade de inferência do modelo. Ao implantar o Llama2-7B quantizado com MLC LLM no [Jetson Orin NX](https://www.seeedstudio.com/reComputer-J4012-p-5586.html), os desenvolvedores podem criar aplicações poderosas de processamento de linguagem natural que oferecem alta precisão e baixa latência em dispositivos de borda.
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/MLC_LLM.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/MLC_LLM.gif" alt="Logotipo ou identidade do projeto MLC LLM apresentando o fluxo de trabalho de inferência MLC" /></div>
 
 ## Componentes de hardware
 
@@ -36,7 +36,7 @@ Neste projeto, apresentamos uma versão quantizada do [Llama2-7B](https://huggin
    <th>reComputer (ou outros dispositivos baseados em Jetson)</th>
   </tr>
     <tr>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" style={{width:1000, height:'auto'}}/></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" style={{width:1000, height:'auto'}} alt="Diagrama de componentes de hardware do reComputer J4012 mostrando portas e conectores"/></div></td>
     </tr>
   <tr>
    <td><div class="get_one_now_container" style={{textAlign: 'center'}}>

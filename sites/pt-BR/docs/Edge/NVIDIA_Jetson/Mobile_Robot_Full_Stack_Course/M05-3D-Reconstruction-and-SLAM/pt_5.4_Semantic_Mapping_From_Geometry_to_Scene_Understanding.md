@@ -1,5 +1,5 @@
 ---
-title: "5.4 Mapeamento semântico: do espaço geométrico à compreensão da cena"
+title: "Mapeamento semântico no Jetson para compreensão de cenas de robôs móveis"
 description: "Curso completo de robótica móvel: 5.4 Mapeamento semântico: do espaço geométrico à compreensão da cena"
 keywords:
   - reComputer

@@ -1,5 +1,5 @@
 ---
-title: "4.3 语义分割：从像素类别到地面候选区域"
+title: "用于可行驶区域分析的 Jetson 语义分割"
 description: "移动机器人全栈课程：4.3 语义分割：从像素类别到地面候选区域"
 keywords:
   - reComputer

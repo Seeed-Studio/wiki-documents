@@ -25,7 +25,7 @@ Esta guía compila una imagen Yocto de Seeed para **reComputer Super J401 con un
 El ejemplo utiliza `seeed-image-jetson-development`. Esta imagen proporciona un entorno de desarrollo en el lado del objetivo con CUDA Toolkit y `nvcc`, archivos de desarrollo CUDA/cuDNN/TensorRT/VPI/OpenCV, herramientas de compilación y depuración, ejemplos de NVIDIA y paquetes de prueba.
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/super/1.png" alt="Descripción general de la compilación y el flasheo de Yocto en reComputer Super" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -129,7 +129,7 @@ Module SKU: 0000
 ```
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/current.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/current.png" alt="Salida de terminal que muestra la ubicación actual del directorio de compilación" />
 </div>
 
 :::warning
@@ -152,7 +152,7 @@ La primera compilación descarga y compila un gran número de componentes y pued
 Cuando las cuatro etapas se completan correctamente, la salida del terminal es similar a la siguiente:
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/build-full-complete.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/build-full-complete.png" alt="Salida de terminal de la finalización de la compilación completa de Yocto para reComputer Super" />
 </div>
 
 Después de una compilación correcta, el directorio de despliegue es:
@@ -172,7 +172,7 @@ seeed-image-jetson-development-recomputer-orin-super-j401.rootfs.tegraflash-tar.
 ```
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/filename.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/filename.png" alt="Nombre de archivo de la imagen Yocto generada mostrado en la salida de compilación" />
 </div>
 
 El archivo `.tegraflash-tar.zst` es el archivo autocontenido que se utiliza para flashear.
@@ -257,7 +257,7 @@ Después de que el comando de flasheo termine correctamente:
 El escritorio Yocto debería arrancar desde la unidad NVMe flasheada:
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/yocto-bootup.jpg" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/yocto/yocto-bootup.jpg" alt="reComputer Super arrancando una imagen Yocto en el primer inicio" />
 </div>
 
 La imagen de desarrollo permite el inicio de sesión local como `root` con una contraseña inicial vacía. Establece una contraseña inmediatamente:

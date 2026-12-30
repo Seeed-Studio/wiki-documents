@@ -1,6 +1,6 @@
 ---
-description: Implementar Riva e Llama2 no reComputer
-title: Chatbot de Voz Local
+description: O Jetson reComputer executa um chatbot de voz local usando Riva ASR e Llama2 para reconhecimento de fala offline, respostas naturais e conversas de IA com foco em privacidade.
+title: Implantar Riva e Llama2 no Jetson para um chatbot de voz local
 keywords:
   - reComputer
   - LLM
@@ -24,7 +24,7 @@ url: https://wiki.seeedstudio.com/pt-br/Local_Voice_Chatbot/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/workflow.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/workflow.png" alt="Diagrama de fluxo de trabalho do chatbot de voz local da entrada do microfone até a saída TTS" />
 </div>
 
 Este projeto visa resolver esses problemas construindo um chatbot de voz operado localmente. Utilizando o [Nvidia Riva](https://docs.nvidia.com/deeplearning/riva/user-guide/docs/quick-start-guide.html) e o [Meta Llama2](https://huggingface.co/meta-llama), desenvolvemos um sistema de interação por voz seguro, privado e com resposta rápida.
@@ -39,7 +39,7 @@ Este projeto visa resolver esses problemas construindo um chatbot de voz operado
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/jetson_agx_orin.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/jetson_agx_orin.jpg" alt="Pré-requisitos de hardware do kit de desenvolvimento Jetson AGX Orin para o chatbot de voz local" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -63,7 +63,7 @@ Consulte [aqui](https://docs.nvidia.com/deeplearning/riva/user-guide/docs/quick-
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_1.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_1.png" alt="Comandos de terminal para instalar o Riva Server no Jetson AGX Orin" />
 </div>
 
 **Passo 2.** Obtenha a NGC API Key.
@@ -72,7 +72,7 @@ Consulte [aqui](https://docs.nvidia.com/deeplearning/riva/user-guide/docs/quick-
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_2.png" alt="Saída do script de instalação do Riva Server configurando contêineres e serviços do Docker" />
 </div>
 
 :::info
@@ -95,7 +95,7 @@ Insira as informações relevantes na interface interativa do terminal.
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_3.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_3.png" alt="Logs de configuração do Riva Server baixando modelos de fala e iniciando serviços" />
 </div>
 
 **Passo 4.** Instale e execute o servidor Riva no reComputer.
@@ -565,7 +565,7 @@ sudo bash riva_start.sh
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_4.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/setup_riva_4.png" alt="Edição da configuração do Riva Server no Vim, mostrando as etapas de salvamento ESC e Shift+Z Z" />
 </div>
 
 :::info
@@ -592,7 +592,7 @@ Você pode obter o token do hugging face [aqui](https://huggingface.co/docs/hub/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/install_run_llm.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/install_run_llm.png" alt="Terminal instalando e iniciando um servidor LLM local no Jetson AGX Orin" />
 </div>
 
 :::info

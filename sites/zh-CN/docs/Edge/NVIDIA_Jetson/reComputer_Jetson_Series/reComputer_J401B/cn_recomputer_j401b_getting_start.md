@@ -21,7 +21,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 ## 介绍
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401B/recomputer-j401b_1.jpg"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401B/recomputer-j401b_1.jpg" alt="reComputer J401B 边缘 AI 计算机产品视图"/>
 </div>
 
 reComputer J401B 系列是 reComputer Classic 系列的迭代产品。搭载 NVIDIA Jetson Orin NX 8GB 模组的 reComputer J4011B 是一款功能强大且紧凑的边缘 AI 设备，具备丰富的接口：2 路 USB 3.2、HDMI、以太网、用于 Wi-Fi 模组的 M.2 Key E、用于 SSD 的 M.2 Key M、用于 LTE 模组的 mini-PCIe、CAN、40 针接口等。
@@ -262,7 +262,7 @@ reComputer J401B 系列在随机附带的 NVMe SSD 上已预装 JetPack 5.1.3，
 
 请参考以下步骤将 Jetson 设备设置为强制恢复模式。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/j401_set_recovery.gif" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/j401_set_recovery.gif" alt="J401 强制恢复模式设置或按钮" /></div>
 
 :::note
 动画 GIF 中的载板是 J401，但不用担心——进入强制恢复模式的步骤对于 J401 和 J401B 载板是相同的。
@@ -286,7 +286,7 @@ reComputer J401B 系列在随机附带的 NVMe SSD 上已预装 JetPack 5.1.3，
 </thead>
 <tbody>
   <tr>
-    <td rowspan="6"><div align="center"><img width ="200" src="https://files.seeedstudio.com/wiki/reComputer-J4012/1.png"/></div></td>
+    <td rowspan="6"><div align="center"><img width ="200" src="https://files.seeedstudio.com/wiki/reComputer-J4012/1.png" alt="reComputer J401B 强制恢复模式步骤 1"/></div></td>
     <td>1</td>
     <td>PWR BTN</td>
     <td>7</td>
@@ -327,7 +327,7 @@ reComputer J401B 系列在随机附带的 NVMe SSD 上已预装 JetPack 5.1.3，
 
 **步骤 2.** 将电源适配器附带的电源线连接到 reComputer 以其上电，并使用 USB Type-C 数据传输线将该板连接到 Ubuntu 主机 PC
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/2.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/2.png" alt="reComputer J401B 强制恢复模式步骤 2"/></div>
 
 **步骤 3.** 在 Linux 主机 PC 上打开一个终端窗口并输入命令 `lsusb`。如果返回的内容中根据你使用的 Jetson SoM 出现以下输出之一，则说明该板已进入强制恢复模式。
 
@@ -338,7 +338,7 @@ reComputer J401B 系列在随机附带的 NVMe SSD 上已预装 JetPack 5.1.3，
 
 下图为 Orin NX 16GB 的示例
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png" alt="reComputer J401B 强制恢复模式步骤 3"/></div>
 
 **步骤 4.** 移除跳线
 
@@ -368,7 +368,7 @@ import TabItem from '@theme/TabItem';
 
 **步骤 1：** 在主机 PC 上[下载](https://developer.nvidia.com/embedded/jetson-linux-r3531) NVIDIA 驱动程序。所需驱动如下所示：
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="刷写 JetPack OS 步骤 2 终端命令"/></div>
 
 **步骤 2：** 通过导航到包含这些文件的文件夹来解压 **Jetson_Linux_R35.3.1_aarch64** 和 **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64**，应用更改并安装必要的前置依赖
 
@@ -402,7 +402,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 
 如果刷写过程成功，你将看到如下输出
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="刷写 JetPack OS 步骤 4 刷写进度"/></div>
 
 现在，你可以将鼠标、键盘和显示器连接到 Jetson 设备。它已经可以使用了！
 
@@ -426,7 +426,7 @@ sudo apt install nvidia-jetpack
 
 **步骤 1：** 在主机 PC 上[下载](https://developer.nvidia.com/embedded/jetson-linux-r3541) NVIDIA 驱动程序。所需驱动如下所示：
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="刷写 JetPack OS 步骤 2 配置命令"/></div>
 
 **步骤 2：** 通过导航到包含这些文件的文件夹来解压 **Jetson_Linux_R35.4.1_aarch64** 和 **Tegra_Linux_Sample-Root-Filesystem_R35.4.1_aarch64**，应用更改并安装必要的前置依赖
 
@@ -480,7 +480,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1   -c t
 
 如果刷写过程成功，你将看到如下输出
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="刷写 JetPack OS 步骤 4 设备刷写状态"/></div>
 
 现在，你可以将鼠标、键盘和显示器连接到 Jetson 设备。它已经可以使用了！
 
@@ -570,7 +570,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 如果刷写过程成功，你将看到如下输出
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="终端 cd mfi_recomputer-orin-j401 命令"/></div>
 
 :::note
 刷写命令可能会运行 2-10 分钟。
@@ -668,7 +668,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 如果烧录过程成功，你将看到如下输出
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="执行 cd mfi_recomputer-orin-j401 后的终端输出"/></div>
 
 :::note
 烧录命令可能需要运行 2-10 分钟。
@@ -676,7 +676,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 **步骤 4：** 使用板载 HDMI 接口将 J401 连接到显示器，并完成初始配置设置：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="reComputer J401B 的 JetPack 6 配置选项"/></div>
 
 :::info
 请根据你的需求完成 **System Configuration**。
@@ -763,7 +763,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 如果烧录过程成功，你将看到如下输出
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="终端列出 mfi_recomputer-orin-j401 目录内容"/></div>
 
 :::note
 烧录命令可能需要运行 2-10 分钟。
@@ -771,7 +771,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 **步骤 4：** 使用板载 HDMI 接口将 J401 连接到显示器，并完成初始配置设置：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="reComputer J401B 的 JetPack 6 配置菜单"/></div>
 
 :::info
 请根据你的需求完成 **System Configuration**。
@@ -855,7 +855,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 如果烧录过程成功，您将看到如下输出
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="reComputer J401B 刷写的终端命令输出"/></div>
 
 :::note
 烧录命令可能需要运行 2-10 分钟。
@@ -863,7 +863,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 **步骤 4：** 使用板载 HDMI 接口将 J401 连接到显示器，并完成初始配置设置：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="reComputer J401B 的 JetPack 6 配置界面"/></div>
 
 :::info
 请根据您的需求完成 **System Configuration**。

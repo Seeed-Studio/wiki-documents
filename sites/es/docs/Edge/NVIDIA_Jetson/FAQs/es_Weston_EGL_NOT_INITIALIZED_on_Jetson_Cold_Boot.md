@@ -1,6 +1,6 @@
 ---
 description: Fallo intermitente de arranque en frío de Weston con EGL_NOT_INITIALIZED en Seeed Jetson (confirmado en reComputer Super J401 con R36.4.4). Describe los síntomas de doble DRM por orden de tarjeta, una recomendación de GNOME y enlaces para seguimiento.
-title: El arranque en frío de Weston falla con EGL_NOT_INITIALIZED
+title: Corregir EGL_NOT_INITIALIZED de Weston en el arranque en frío de Jetson
 tags:
   - JetPack
   - Pantalla

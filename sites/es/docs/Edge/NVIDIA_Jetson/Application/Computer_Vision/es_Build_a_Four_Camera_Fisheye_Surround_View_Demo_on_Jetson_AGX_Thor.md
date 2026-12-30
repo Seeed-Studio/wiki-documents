@@ -31,7 +31,7 @@ Esta demo ejecuta una canalización de **vista envolvente con ojo de pez y cuatr
 
 {/* <div align="center">
   <img width={900}
-   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_01.gif" />
+   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_01.gif" alt="Descripción general de la demostración de vista envolvente de ojo de pez con cuatro cámaras en Jetson AGX Thor" />
 </div> */}
 
 <div class="video-container">
@@ -59,12 +59,12 @@ Esta demo está verificada en **reComputer Robotics J601**.
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_01.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_01.jpg" style={{width:400, height:'auto'}} alt="Descripción general de inicio de la placa portadora Robotics J601"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-101090101-3mp-gmsl2-camera-module-190-degree.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-101090101-3mp-gmsl2-camera-module-190-degree.jpg" style={{width:400, height:'auto'}} alt="Módulo de cámara ojo de pez GMSL2 de 3MP y 190 grados"/>
             </div>
         </td>
     </tr>
@@ -131,7 +131,7 @@ Para la puesta en marcha de GMSL en J601, consulta [Uso de interfaces de hardwar
 
 <div align="center">
   <img width={900}
-   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_03.png" />
+   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_03.png" alt="Diagrama de conexión de hardware para cuatro cámaras de ojo de pez en Jetson AGX Thor" />
 </div>
 
 :::tip
@@ -220,7 +220,7 @@ http://<board-ip>:8787/
 
 <div align="center">
   <img width={900}
-   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_02.png" />
+   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_02.png" alt="Interfaz web de calibración para la demo de vista envolvente ojo de pez en Jetson" />
 </div>
 
 La interfaz de calibración se usa para:

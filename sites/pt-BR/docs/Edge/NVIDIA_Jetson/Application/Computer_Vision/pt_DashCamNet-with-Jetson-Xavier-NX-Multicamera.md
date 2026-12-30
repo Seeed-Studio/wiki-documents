@@ -1,5 +1,5 @@
 ---
-description: DashCamNet com Jetson Xavier NX Multicâmera
+description: DashCamNet e PeopleNet no Jetson Xavier NX Multicamera usam modelos pré-treinados da NVIDIA NGC para detectar veículos, placas e pessoas a partir de vários feeds de câmera.
 title: DashCamNet com Jetson Xavier NX Multicâmera
 keywords:
   - Edge

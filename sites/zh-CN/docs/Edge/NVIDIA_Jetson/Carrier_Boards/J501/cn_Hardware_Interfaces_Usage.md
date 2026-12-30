@@ -1,6 +1,6 @@
 ---
-description: J501载板的硬件和接口使用说明
-title: 接口使用说明
+description: 面向 NVIDIA Jetson AGX Orin 的 reServer Industrial J501 载板介绍了硬件接口，以及通过 MAX96724 实现的 GMSL 扩展，最多可连接 8 路相机。
+title: Jetson J501 载板硬件接口使用说明
 tags:
   - J501
   - Jetson
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/cn/j501_carrier_board_interfaces_usage/
 ---
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/j501.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/j501.png" alt="J501 接口端口布局概览"/>
 </div>
 
 本wiki介绍了J501载板上各种不同的硬件和接口，以及如何使用它们来扩展您的项目想法。
@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/cn/j501_carrier_board_interfaces_usage/
 我们需要将J501载板与[GMSL扩展板](https://www.seeedstudio.com/reServer-Industrial-J501-GMSL-extension-board-p-5949.html)结合使用来激活GMSL功能。J501 GMSL扩展板专为与reServer Industrial J501载板连接多达8个GMSL摄像头而设计，兼容NVIDIA® Jetson AGX Orin™。该扩展板使用反序列化器'MAX96724'。
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl.png" alt="GMSL 摄像头接口连接器布局"/>
 </div>
 
 ### 兼容摄像头
@@ -36,7 +36,7 @@ url: https://wiki.seeedstudio.com/cn/j501_carrier_board_interfaces_usage/
 ### 硬件连接
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl_connectoin.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl_connectoin.png" alt="GMSL 摄像头硬件连接示意图"/>
 </div>
 
 - **步骤1.** 在J501载板上安装铜柱。
@@ -56,7 +56,7 @@ ls /dev/video*
 ```
 
 <div align="center">
-  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/ls_cam.png"/>
+  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/ls_cam.png" alt="列出相机设备的终端输出"/>
 </div>
 
 **步骤2.** 安装视频接口配置工具。
@@ -104,7 +104,7 @@ gst-launch-1.0 v4l2src device=/dev/video7  ! xvimagesink -ev
 ```
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl_result.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl_result.png" alt="GMSL 摄像头测试结果输出"/>
 </div>
 
 ## 千兆以太网连接器
@@ -115,7 +115,7 @@ J501 上有 2 个以太网端口。
 - eth1：万兆以太网端口。
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/internet.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/internet.png" alt="带有互联网状态的千兆以太网连接器"/>
 </div>
 
 每个以太网端口上有 2 个 LED 指示灯（绿色和黄色）：
@@ -128,7 +128,7 @@ J501 上有 2 个以太网端口。
 reServer J501 载板支持 2x SATA 2.5" HDD/SSD，并配有 SATA 数据和电源连接器。您可以按如下方式连接 HDD/SSD：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/sata_connection.jpeg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/sata_connection.jpeg" alt="SATA 连接器与线缆连接"/>
 </div>
 
 ### 使用说明
@@ -136,7 +136,7 @@ reServer J501 载板支持 2x SATA 2.5" HDD/SSD，并配有 SATA 数据和电源
 Jetson 设备系统启动后，您可以通过 `lsblk` 验证已连接的 SATA 驱动器。
 
 <div align="center">
-  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsblk.png"/>
+  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsblk.png" alt="显示 SATA 存储设备的 lsblk 输出"/>
 </div>
 
 ## M.2 Key M
@@ -159,7 +159,7 @@ sudo dd if=/dev/zero of=tempfile bs=1M count=1024 conv=fdatasync
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/test_nvme.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/test_nvme.png" alt="NVMe 测试命令输出"/>
 </div>
 
 :::danger
@@ -175,7 +175,7 @@ J501载板配备了M.2 Key E接口，通过该接口您可以扩展设备的蓝�
 ### 硬件连接
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/wifi_connection.jpeg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/wifi_connection.jpeg" alt="Wi-Fi 天线硬件连接"/>
 </div>
 
 ### 使用说明
@@ -183,7 +183,7 @@ J501载板配备了M.2 Key E接口，通过该接口您可以扩展设备的蓝�
 安装Wi-Fi模块并给设备上电后，我们可以配置设备的Wi-Fi和蓝牙设置。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif" alt="J401 Wi-Fi 和蓝牙测试输出"/>
 </div>
 
 当然，我们也可以使用以下命令检查设备的运行状态。
@@ -193,7 +193,7 @@ ifconfig
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/wifi_ifconfig.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/wifi_ifconfig.png" alt="显示 Wi-Fi 接口的 ifconfig 输出"/>
 </div>
 
 ```bash
@@ -201,7 +201,7 @@ bluetoothctl
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/bluetoothctl.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/bluetoothctl.png" alt="扫描 Bluetooth 设备的 bluetoothctl 输出"/>
 </div>
 
 ## M.2 Key B
@@ -211,7 +211,7 @@ J501载板配备了一个M.2 Key B连接器，支持4G和5G模块。目前我们
 ### 硬件连接
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/5G_connection.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/5G_connection.png" alt="5G 模块硬件连接"/>
 </div>
   
 ## Mini PCIe
@@ -223,7 +223,7 @@ J501载板配备了一个mini PCIe连接器，支持4G和LoRa模块。但是，�
 #### 硬件连接
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/minipcie_4g.jpeg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/minipcie_4g.jpeg" alt="Mini PCIe 4G 模块安装"/>
 </div>
 
 - **步骤1.** 在20Pin接头上的**SIM_MUX_SEL**和**GND**引脚之间添加跳线。
@@ -256,13 +256,13 @@ sudo minicom -D /dev/ttyUSB2 -b 115200
 **步骤4.** 输入命令"AT"并按回车。如果看到响应为"OK"，则4G模块工作正常。
 
 <div align="center">
-  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/22.jpg"/>
+  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/22.jpg" alt="使用说明终端输出步骤 22"/>
 </div>
 
 **步骤5.** 输入命令"ATI"检查模块信息。
 
 <div align="center">
-  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/23.png"/>
+  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/23.png" alt="使用说明终端输出步骤 23"/>
 </div>
 
 ## DI/DO/CAN
@@ -270,7 +270,7 @@ sudo minicom -D /dev/ttyUSB2 -b 115200
 J501载板支持4个数字输入和4个数字输出通道，所有通道都采用光电隔离，有效保护主板免受电压尖峰或其他电气干扰。在同一个连接器上还有两个CAN接口，我们将在本wiki的后续部分讨论。
 
 <div align="center">
-  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido.jpeg"/>
+  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido.jpeg" alt="DI/DO/CAN 连接器引脚定义概览"/>
 </div>
 
 <table>
@@ -364,7 +364,7 @@ J501载板支持4个数字输入和4个数字输出通道，所有通道都采�
 我们可以按照下图进行 DI 连接。最好在 DI 线路上串联一个电阻。这里我们测试时在 DI1 引脚上连接了一个 4.7kΩ 电阻。
 
 <div align="center">
-  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_di.png"/>
+  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_di.png" alt="数字输入 DI 连接概览"/>
 </div>
 
 ### DI 使用说明
@@ -399,7 +399,7 @@ cat value
 我们可以按照下图进行DO连接。最好在DO线路中串联一个电阻。这里我们使用4.7kΩ电阻进行了测试。
 
 <div align="center">
-  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_do.png"/>
+  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_do.png" alt="数字输出 DO 连接概览"/>
 </div>
 
 ### DO使用说明
@@ -438,7 +438,7 @@ CAN接口使用隔离电源，这意味着连接到CAN接口的外部设备的�
 要测试和与CAN总线接口，请将USB转CAN适配器连接到板上的CAN连接器，如下所示：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_can.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_can.png" alt="USB 转 CAN 适配器连接概览"/>
 </div>
 
 这里我们使用了我们商城中提供的[USB转CAN分析仪适配器](https://www.seeedstudio.com/USB-CAN-Analyzer-p-2888.html)和USB电缆。
@@ -490,31 +490,31 @@ sudo chmod +x can_init.sh
 **步骤4.** 在终端中输入 ifconfig，您将看到 CAN 接口已启用。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/can.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/can.png" alt="USB 转 CAN 适配器使用命令输出"/>
 </div>
 
 **步骤5.** 打开您之前安装的 CAN 软件。在这种情况下，我们将根据所使用的 CAN 适配器打开相应的软件。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/42.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/42.jpg" alt="USB 转 CAN 使用输出步骤 42"/>
 </div>
 
 **步骤6.** 将 USB 转 CAN 适配器连接到 PC，并通过在 Windows 搜索栏中搜索来打开**设备管理器**。现在您将在**端口 (COM 和 LPT)** 下看到已连接的适配器。记下此处列出的串行端口。根据下图，串行端口是 **COM9**。
 
 <div align="center">
-  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/43.png"/>
+  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/43.png" alt="USB 转 CAN 使用输出步骤 43"/>
 </div>
 
 **步骤7.** 打开 CAN 软件，点击 **COM** 部分旁边的**刷新**，点击下拉菜单并根据连接的适配器选择串行端口。保持 **COM bps** 为默认值，然后点击**打开**。
 
 <div align="center">
-  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/44.jpg"/>
+  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/44.jpg" alt="USB 转 CAN 使用输出步骤 44"/>
 </div>
 
 **步骤8.** 保持**模式**和 **CAN bps** 为默认值，将**类型**更改为**标准帧**，然后点击**设置并启动**。
 
 <div align="center">
-  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/45.png"/>
+  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/45.png" alt="USB 转 CAN 使用输出步骤 45"/>
 </div>
 
 **步骤9.** 在 reComputer Industrial 上，执行以下命令向 PC 发送 CAN 信号：
@@ -526,7 +526,7 @@ cansend can0 123#abcdabcd
 现在您将看到软件接收到的上述信号，如下所示
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/46.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/46.png" alt="USB 转 CAN 使用输出步骤 46"/>
 </div>
 
 **步骤10.** 在reComputer Industrial上，执行以下命令等待接收来自PC的CAN信号：
@@ -538,13 +538,13 @@ candump can0 &
 **步骤11.** 在CAN软件上，点击 **发送单帧**：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/47.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/47.png" alt="USB 转 CAN 使用输出步骤 47"/>
 </div>
 
 现在您将看到reComputer Industrial接收到的信息如下：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png" alt="USB 转 CAN 使用输出步骤 50"/>
 </div>
 
 :::info
@@ -560,7 +560,7 @@ reServer J501载板总共有5个USB端口：3个USB 3.1 Type-A端口，1个USB 3
 我们可以在Jetson终端中输入`watch -n 1 lsusb -tv`来探测USB端口。一旦连接USB设备，该端口的详细信息将显示在这里。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/usb_lsusb.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/usb_lsusb.png" alt="列出已连接 USB 设备的 lsusb 输出"/>
 </div>
 
 此外，您可以参考[M.2 Key M](#m2-key-m)来测试USB存储设备的读写速度。
@@ -586,7 +586,7 @@ import TabItem from '@theme/TabItem';
 将3V CR1220纽扣电池连接到板上的RTC插座，如下所示。确保电池的**正极（+）**端朝上。
 
 <div align="center">
-  <img width ="220" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/11.jpg"/>
+  <img width ="220" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/11.jpg" alt="显示线缆插入设备的 Ethernet 端口连接示意图"/>
 </div>
 
 </TabItem>
@@ -596,7 +596,7 @@ import TabItem from '@theme/TabItem';
 将带有JST连接器的3V CR2302纽扣电池连接到板上的**2针1.25mm** JST插座，如下所示
 
 <div align="center">
-  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/12.jpg"/>
+  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/12.jpg" alt="显示适配器已插入设备的 USB-C 供电连接示意图"/>
 </div>
 
 </TabItem>
@@ -611,7 +611,7 @@ import TabItem from '@theme/TabItem';
 **步骤3.** 在Ubuntu桌面上，点击右上角的下拉菜单，导航到`设置 > 日期和时间`，通过以太网线连接到网络并选择**自动日期和时间**来自动获取日期/时间。
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png" alt="将设备连接到显示器和外设的使用步骤"/>
 </div>
 
 :::note
@@ -627,7 +627,7 @@ sudo hwclock
 您将看到类似下面的输出，这不是正确的日期/时间：
 
 <div align="center">
-  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/14.png"/>
+  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/14.png" alt="检查网络接口的终端命令截图"/>
 </div>
 
 **步骤5.** 通过输入以下命令将硬件时钟时间更改为当前系统时钟时间：
@@ -715,7 +715,7 @@ J501 开发板的板载风扇接口由 nvfancontrol 守护进程管理，该进�
 此外，我们可以使用 jtop 工具手动设置风扇转速。
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/jtop.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/jtop.png" alt="显示风扇转速和系统资源使用情况的 jtop 工具截图"/>
 </div>
 
 ## HDMI

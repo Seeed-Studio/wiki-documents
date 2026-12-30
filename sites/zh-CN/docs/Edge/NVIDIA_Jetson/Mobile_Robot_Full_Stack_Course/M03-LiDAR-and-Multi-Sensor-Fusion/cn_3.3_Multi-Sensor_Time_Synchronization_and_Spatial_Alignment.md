@@ -1,5 +1,5 @@
 ---
-title: "3.3 多传感器时间同步与空间对齐"
+title: "Jetson 多传感器时间同步与空间对齐"
 description: "移动机器人全栈课程：3.3 多传感器时间同步与空间对齐"
 keywords:
   - reComputer

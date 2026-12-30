@@ -1,6 +1,6 @@
 ---
 description: Detección de Objetos Few-shot - Etiquetado de Datos, Entrenamiento de Modelo de IA, Despliegue de Modelo de IA con Yolov5 y roboflow en NVIDIA Jetson
-title: Comenzando con Yolov5 y roboflow
+title: Detección de objetos few-shot en Jetson con YOLOv5 y Roboflow
 tags:
   - Etiquetado de datos
   - Entrenamiento de modelos de IA
@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/es/YOLOv5-Object-Detection-Jetson/
 
 YOLO es una abreviatura del término 'You Only Look Once'. Es un algoritmo que detecta y reconoce varios objetos en una imagen en tiempo real. Ultralytics [YOLOv5](https://ultralytics.com/yolov5) es la última versión de YOLO y ahora está basada en el framework PyTorch.
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/YOLOv5_banner.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/YOLOv5_banner.jpg" alt="Banner de YOLOv5 con el logotipo y el título del proyecto" /></div>
 
 ## ¿Qué es la detección de objetos few-shot?
 
@@ -97,7 +97,7 @@ El primer paso de un proyecto de detección de objetos es obtener datos para el 
 Se recomienda que primero grabes un video del objeto que quieres reconocer. Tienes que asegurarte de cubrir todos los ángulos (360 grados) del objeto, colocar el objeto en diferentes entornos, diferentes condiciones de iluminación y diferentes condiciones climáticas.
 El video total que grabamos tiene 9 minutos de duración donde 4.5 minutos son para flores y los 4.5 minutos restantes son para hojas. La grabación se puede desglosar de la siguiente manera:
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/pink-flowers-2.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/pink-flowers-2.gif" alt="Imagen de muestra de flores rosas para la recopilación manual del conjunto de datos" /></div>
 
 1. mañana clima normal
 2. mañana clima ventoso
@@ -125,43 +125,43 @@ A continuación procederemos a anotar el conjunto de datos que tenemos. Anotar s
 
 - **Paso 2.** Haz clic en **Create New Project** para iniciar nuestro proyecto
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/2.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/2.jpg" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 2" /></div>
 
 - **Paso 3.** Completa **Project Name**, mantén la **License (CC BY 4.0)** y **Project type (Object Detection (Bounding Box))** como predeterminados. Bajo la columna **What will your model predict?**, completa un nombre de grupo de anotación. Por ejemplo, en nuestro caso elegimos **plants**. Este nombre debe resaltar todas las clases de tu conjunto de datos. Finalmente, haz clic en **Create Public Project**.
 
-<div align="center"><img width={360} src="https://files.seeedstudio.com/wiki/YOLOV5/20.jpg" /></div>
+<div align="center"><img width={360} src="https://files.seeedstudio.com/wiki/YOLOV5/20.jpg" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 20" /></div>
 
 - **Paso 4.** Arrastra y suelta el video que grabaste antes
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/4.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/4.jpg" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 4" /></div>
 
 - **Paso 5.** Elige una velocidad de fotogramas para que el video sea dividido en una serie de imágenes. Aquí usaremos la velocidad de fotogramas predeterminada que es **1 fotograma/segundo** y esto generará 542 imágenes en total. Una vez que selecciones una velocidad de fotogramas deslizando el control deslizante, haz clic en **Choose Frame Rate**. Tomará unos segundos a unos minutos (dependiendo de la duración del video) terminar este proceso.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/5.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/5.png" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 5" /></div>
 
 - **Paso 6.** Después de que las imágenes sean procesadas, haz clic en **Finish Uploading**. Espera pacientemente hasta que las imágenes sean subidas.
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/6.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/6.jpg" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 6" /></div>
 
 - **Paso 7.** Después de que las imágenes sean subidas, haz clic en **Assign Images**
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/YOLOV5/7.jpg" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/YOLOV5/7.jpg" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 7" /></div>
 
 - **Paso 8.** Selecciona una imagen, dibuja una caja rectangular alrededor de una flor, elige la etiqueta como **pink flower** y presiona **ENTER**
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/21.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/21.jpg" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 21" /></div>
 
 - **Paso 9.** Repite lo mismo para las flores restantes
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/22.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/22.jpg" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 22" /></div>
 
 - **Paso 10.** Dibuja una caja rectangular alrededor de una hoja, elige la etiqueta como **leaf** y presiona **ENTER**
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/23.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/23.jpg" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 23" /></div>
 
 - **Paso 11.** Repite lo mismo para las hojas restantes
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/24.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/24.jpg" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 24" /></div>
 
 **Nota:** Trata de etiquetar todos los objetos que veas dentro de la imagen. Si solo una parte del objeto es visible, trata de etiquetarla también.
 
@@ -169,41 +169,41 @@ A continuación procederemos a anotar el conjunto de datos que tenemos. Anotar s
 
 Roboflow tiene una característica llamada **Label Assist** donde puede predecir las etiquetas de antemano para que tu etiquetado sea mucho más rápido. Sin embargo, no funcionará con todos los tipos de objetos, sino con un tipo seleccionado de objetos. Para activar esta característica, simplemente necesitas presionar el botón **Label Assist**, **seleccionar un modelo**, **seleccionar las clases** y navegar a través de las imágenes para ver las etiquetas predichas con cajas delimitadoras
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/YOLOV5/41.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/YOLOV5/41.png" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 41" /></div>
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/39.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/39.png" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 39" /></div>
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/40.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/40.png" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 40" /></div>
 
 Como puedes ver arriba, solo puede ayudar a predecir anotaciones para las 80 clases mencionadas. Si tus imágenes no contienen las clases de objetos de arriba, no puedes usar la función de asistencia de etiquetado.
 
 - **Paso 13.** Una vez que el etiquetado esté terminado, haz clic en **Add images to Dataset**
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/25.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/25.jpg" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 25" /></div>
 
 - **Paso 14.** A continuación dividiremos las imágenes entre "Train, Valid y Test". Mantén los porcentajes predeterminados para la distribución y haz clic en **Add Images**
 
-<div align="center"><img width={330} src="https://files.seeedstudio.com/wiki/YOLOV5/26.png" /></div>
+<div align="center"><img width={330} src="https://files.seeedstudio.com/wiki/YOLOV5/26.png" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 26" /></div>
 
 - **Paso 15.** Haz clic en **Generate New Version**
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/27.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/27.jpg" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 27" /></div>
 
 - **Paso 16.** Ahora puedes agregar **Preprocessing** y **Augmentation** si lo prefieres. Aquí **eliminaremos** la opción **Resize** y mantendremos los tamaños de imagen originales
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/28.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/28.jpg" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 28" /></div>
 
 - **Paso 17.** A continuación, procede con los valores predeterminados restantes y haz clic en **Generate**
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/29.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/29.jpg" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 29" /></div>
 
 - **Paso 18.** Haz clic en **Export**
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/17.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/17.jpg" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 17" /></div>
 
 - **Paso 19.** Selecciona **download zip to computer**, bajo "Select a Format" elige **YOLO v5 PyTorch** y haz clic en **Continue**
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/18.jpg" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/18.jpg" alt="Captura de pantalla de anotación del conjunto de datos de Roboflow, paso 18" /></div>
 
 - **Paso 20.** Después de eso, se descargará un **archivo .zip** a tu computadora. Necesitaremos este archivo .zip más tarde para nuestro entrenamiento.
 
@@ -221,11 +221,11 @@ Para el entrenamiento en Google Colab, usaremos dos métodos. En el primer méto
 
 - **Paso 2.** Ingresa tus credenciales y **regístrate con email** o regístrate directamente con una **cuenta de Google, GitHub o Apple**
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/1.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/1.png" alt="Captura de pantalla de Google Colab Ultralytics HUB, paso 1" /></div>
 
 Después de iniciar sesión en Ultralytics HUB, verás el panel de control como sigue
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/2.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/2.png" alt="Captura de pantalla de Google Colab Ultralytics HUB, paso 2" /></div>
 
 - **Paso 3.** Extrae el archivo zip que descargamos antes de Roboflow y pon todos los archivos incluidos dentro de una nueva carpeta
 
@@ -244,73 +244,73 @@ Ahora hemos preparado el conjunto de datos que está listo para ser subido a Ult
 
 - **Paso 7.** Haz clic en la pestaña **Datasets** y haz clic en **Upload Dataset**
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/6.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/6.jpg" alt="Captura de pantalla de Google Colab Ultralytics HUB, paso 6" /></div>
 
 - **Paso 8.** Ingresa un **Name** para el conjunto de datos, ingresa una **Description** si es necesario, arrastra y suelta el archivo .zip que creamos antes bajo el campo **Dataset** y haz clic en **Upload Dataset**
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOv5-2/24.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOv5-2/24.png" alt="Captura de pantalla de Google Colab Ultralytics HUB, paso 24" /></div>
 
 - **Paso 9.** Después de que el conjunto de datos sea subido, haz clic en el conjunto de datos para ver más información sobre el conjunto de datos
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/25.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/25.png" alt="Captura de pantalla de Google Colab Ultralytics HUB, paso 25" /></div>
 
 - **Paso 10.** Haz clic en la pestaña **Projects** y haz clic en **Create Project**
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/5.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/5.jpg" alt="Captura de pantalla de Google Colab Ultralytics HUB, paso 5" /></div>
 
 - **Paso 11.** Ingresa un **Name** para el proyecto, ingresa una **Description** si es necesario, agrega una **cover image** si es necesario, y haz clic en **Create Project**
 
-<div align="center"><img width={350} src="https://files.seeedstudio.com/wiki/YOLOv5-2/26.png" /></div>
+<div align="center"><img width={350} src="https://files.seeedstudio.com/wiki/YOLOv5-2/26.png" alt="Captura de pantalla de Google Colab Ultralytics HUB, paso 26" /></div>
 
 - **Paso 12.** Ingresa al proyecto recién creado y haz clic en **Create Model**
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/27.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/27.png" alt="Captura de pantalla de Google Colab Ultralytics HUB, paso 27" /></div>
 
 - **Paso 13.** Ingresa un **Model name**, elige **YOLOv5n** como el modelo preentrenado, y haz clic en **Next**
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/28.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/28.png" alt="Página del proyecto de Ultralytics HUB abierta en Google Colab para la configuración de YOLOv5" /></div>
 
 **Nota:** Usualmente **YOLOv5n6** es preferido como el modelo preentrenado porque es adecuado para ser usado en dispositivos edge como la plataforma Jetson. Sin embargo, Ultralytics HUB aún no tiene soporte para él. Así que usamos **YOLOv5n** que es un modelo ligeramente similar.
 
 - **Paso 14.** Elige el conjunto de datos que subimos antes y haz clic en **Next**
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/29.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/29.png" alt="Celda del notebook de Google Colab que instala las dependencias de Ultralytics HUB" /></div>
 
 - **Paso 15.** Elige **Google Colab** como plataforma de entrenamiento y haz clic en el menú desplegable **Advanced Options**. Aquí podemos cambiar algunas configuraciones para el entrenamiento. Por ejemplo, cambiaremos el número de épocas de 300 a 100 y mantendremos las otras configuraciones como están. Haz clic en **Save**
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/30.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/30.png" alt="Inicio de sesión de Ultralytics HUB e introducción de la clave API en Google Colab" /></div>
 
 **Nota:** También puedes elegir **Bring your own agent** si planeas realizar entrenamiento local
 
 - **Paso 16.** Copia la **API key** y haz clic en **Open Colab**
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/31.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/31.png" alt="Pantalla de selección de modelo YOLOv5 en Ultralytics HUB" /></div>
 
 - **Paso 17.** Reemplaza **MODEL_KEY** con la **API key** que copiamos antes
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/YOLOv5-2/16.jpg" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/YOLOv5-2/16.jpg" alt="Código del notebook de Google Colab para importar el modelo de Ultralytics HUB" /></div>
 
 - **Paso 18.** Haz clic en `Runtime > Rull All` para ejecutar todas las celdas de código e iniciar el proceso de entrenamiento
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/YOLOv5-2/17.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/YOLOv5-2/17.jpg" alt="Enlace del conjunto de datos de Ultralytics HUB configurado en Google Colab" /></div>
 
 - **Paso 19.** Regresa a Ultralytics HUB y haz clic en **Done** cuando se vuelva azul. También verás que Colab se muestra como **Connected**.
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/32.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/32.png" alt="Celda de Google Colab que inicia el entrenamiento de YOLOv5 mediante Ultralytics HUB" /></div>
 
 Ahora verás el progreso del entrenamiento en el HUB
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/33.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/33.png" alt="Estado de entrenamiento de Ultralytics HUB mostrado en Google Colab" /></div>
 
 - **Paso 20.** Después de que termine el entrenamiento, haz clic en PyTorch para descargar el modelo entrenado en formato PyTorch. PyTorch es el formato que necesitamos para realizar inferencia en el dispositivo Jetson
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/37.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/37.png" alt="Registro de salida de Google Colab para el entrenamiento de YOLOv5 con Ultralytics HUB" /></div>
 
 **Nota:** También puedes exportar a otros formatos que se muestran bajo **Formats**
 
 Si regresas a Google Colab, puedes ver más detalles como sigue:
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/36.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/36.png" alt="Resumen del modelo entrenado de Ultralytics HUB en Google Colab" /></div>
 
 Aquí la precisión `mAP@.5` es aproximadamente 90% y 99.4% para hoja y flor respectivamente, mientras que la precisión total `mAP@.5` es aproximadamente 94.7%.
 
@@ -320,17 +320,17 @@ Aquí usamos un entorno de Google Colaboratory para realizar entrenamiento en la
 
 - **Paso 1.** Haz clic [aquí](https://colab.research.google.com/gist/lakshanthad/645de50b7cc5870f4070b720be770f8b/yolov5-training-for-jetson.ipynb) para abrir un espacio de trabajo de Google Colab ya preparado y sigue los pasos mencionados en el espacio de trabajo
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/82.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/82.png" alt="Celda de entrada de la clave de API de Roboflow en el notebook de Google Colab" /></div>
 
 Después de que termine el entrenamiento, verás una salida como sigue:
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/37.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/37.png" alt="Notebook de Google Colab que carga el conjunto de datos de Roboflow con la API" /></div>
 
 Aquí la precisión `mAP@.5` es aproximadamente 91.6% y 99.4% para hoja y flor respectivamente, mientras que la precisión total `mAP@.5` es aproximadamente 95.5%.
 
 - **Paso 2.** Bajo la pestaña **Files**, si navegas a `runs/train/exp/weights`, verás un archivo llamado **best.pt**. Este es el modelo generado del entrenamiento. Descarga este archivo y cópialo a tu dispositivo Jetson porque este es el modelo que vamos a usar más tarde para inferencia en el dispositivo Jetson.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/52.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/52.png" alt="Progreso de descarga del conjunto de datos de Roboflow en Google Colab" /></div>
 
 ### Usar PC local
 
@@ -369,13 +369,13 @@ Dado que nuestro conjunto de datos es relativamente pequeño (~500 imágenes), s
 
 Después de que termine el entrenamiento, verás una salida como sigue:
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/65.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/65.png" alt="Ejemplo de salida de inferencia de YOLOv5 a partir del conjunto de datos de Roboflow" /></div>
 
 Aquí la precisión `mAP@.5` es aproximadamente 90.6% y 99.4% para hoja y flor respectivamente, mientras que la precisión total `mAP@.5` es aproximadamente 95%.
 
 - **Paso 5.** Si navegas a `runs/train/exp/weights`, verás un archivo llamado **best.pt**. Este es el modelo generado del entrenamiento. Copia y pega este archivo a tu dispositivo Jetson porque este es el modelo que vamos a usar más tarde para inferencia en el dispositivo Jetson.
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/YOLOV5/33.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/YOLOV5/33.jpg" alt="Ejemplo de métricas de entrenamiento del flujo de trabajo de YOLOv5 y Roboflow" /></div>
 
 ## Inferencia en dispositivo Jetson
 
@@ -530,7 +530,7 @@ A continuación se muestra una comparación del tiempo de inferencia ejecutándo
 
 Aquí la cuantización está configurada a FP16
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/58.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/58.png" alt="Configuración de la placa Jetson Nano para inferencia YOLOv5" /></div>
 
 De los resultados anteriores, podemos tomar el promedio como aproximadamente **47ms**. Convirtiendo este valor a fotogramas por segundo: 1000/47 = 21.2766 = **21fps**.
 
@@ -538,15 +538,15 @@ De los resultados anteriores, podemos tomar el promedio como aproximadamente **4
 
 Aquí la cuantización está configurada a FP16
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/59.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/59.jpg" alt="Dispositivo Jetson Xavier NX conectado para el despliegue de YOLOv5" /></div>
 
 De los resultados anteriores, podemos tomar el promedio como aproximadamente **20ms**. Convirtiendo este valor a fotogramas por segundo: 1000/20 = **50fps**.
 
 Además, las imágenes de salida serán como sigue con los objetos detectados:
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/55.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/55.jpg" alt="Terminal de Jetson Xavier NX mostrando comandos de configuración de YOLOv5" /></div>
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/56.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/56.jpg" alt="Pantalla de resultados de inferencia YOLOv5 en Jetson Xavier NX" /></div>
 
 ### Usando TensorRT y DeepStream SDK
 
@@ -700,7 +700,7 @@ config-file=config_infer_primary_yoloV5.txt
 deepstream-app -c deepstream_app_config.txt
 ```
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/FP32-yolov5s.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/FP32-yolov5s.gif" alt="Resultados de benchmark FP32 de YOLOv5s para DeepStream 6.0" /></div>
 
 El resultado anterior se ejecuta en **Jetson Xavier NX** con **FP32** y **YOLOv5s 640x640**. Podemos ver que los **FPS** están alrededor de **30**.
 
@@ -785,7 +785,7 @@ network-mode=1
 deepstream-app -c deepstream_app_config.txt
 ```
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/INT8-yolov5s.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/INT8-yolov5s.gif" alt="Resultados de referencia INT8 YOLOv5s para DeepStream 6.0" /></div>
 
 El resultado anterior se ejecuta en **Jetson Xavier NX** con **INT8** y **YOLOv5s 640x640**. Podemos ver que los **FPS** están alrededor de **60**.
 
@@ -843,7 +843,7 @@ Ahora compararemos la diferencia entre el número de muestras de entrenamiento y
 
 En este wiki, recopilamos nuestro conjunto de datos de plantas como un video primero y luego convertimos el video en una serie de imágenes usando Roboflow. Aquí obtuvimos 542 imágenes, lo cual es un conjunto de datos muy pequeño cuando se compara con conjuntos de datos públicos.
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/62.jpg" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/YOLOV5/62.jpg" alt="Pantalla de importación de conjunto de datos personalizado de Roboflow para YOLOv5" /></div>
 
 #### Conjunto de datos público
 
@@ -851,11 +851,11 @@ Los conjuntos de datos públicos como **Pascal VOC 2012** y **Microsoft COCO 201
 
 ##### Conjunto de datos Pascal VOC 2012
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/63.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/63.png" alt="Resultados de búsqueda del conjunto de datos público de Roboflow para YOLOv5" /></div>
 
 ##### Conjunto de datos Microsoft COCO 2017
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/64.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/64.png" alt="Ajustes de exportación del conjunto de datos público de Roboflow para YOLOv5" /></div>
 
 ### Tiempo de entrenamiento
 
@@ -869,7 +869,7 @@ El entrenamiento se realizó en una tarjeta gráfica NVIDIA GeForce GTX 1660 Sup
 
 Según el entrenamiento local que realizamos antes para las plantas, obtuvimos los siguientes resultados
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/65.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/65.png" alt="Ejemplo de salida del terminal de entrenamiento local de YOLOv5" /></div>
 
 Aquí tomó solo **2.2 horas** ejecutar 100 épocas. Esto es comparativamente más rápido que entrenar usando conjuntos de datos públicos.
 
@@ -877,7 +877,7 @@ Aquí tomó solo **2.2 horas** ejecutar 100 épocas. Esto es comparativamente m�
 
 Redujimos el conjunto de datos a 240 imágenes y realizamos el entrenamiento nuevamente y obtuvimos los siguientes resultados
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/83.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/83.png" alt="Configuración del conjunto de datos de entrenamiento local en el notebook de YOLOv5" /></div>
 
 Aquí tomó solo aproximadamente **1 hora** ejecutar 100 épocas. Esto es comparativamente más rápido que entrenar usando conjuntos de datos públicos.
 
@@ -885,7 +885,7 @@ Aquí tomó solo aproximadamente **1 hora** ejecutar 100 épocas. Esto es compar
 
 Usamos un conjunto de datos Pascal VOC 2012 para el entrenamiento en este escenario mientras manteníamos los mismos parámetros de entrenamiento. Encontramos que estaba tomando aproximadamente **50 minutos (0.846 horas * 60)** ejecutar 1 época, y por lo tanto detuvimos el entrenamiento en 1 época.
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/66.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/66.png" alt="Barra de progreso del entrenamiento local de YOLOv5 en la terminal" /></div>
 
 Si calculamos el tiempo de entrenamiento para 100 épocas, tomaría aproximadamente **50 * 100 minutos = 5000 minutos = 83 horas**, lo cual es mucho más largo que el tiempo de entrenamiento para el conjunto de datos personalizado.
 
@@ -893,7 +893,7 @@ Si calculamos el tiempo de entrenamiento para 100 épocas, tomaría aproximadame
 
 Usamos un conjunto de datos Microsoft COCO 2017 para el entrenamiento en este escenario mientras manteníamos los mismos parámetros de entrenamiento. Encontramos que se estimaba que tomaría aproximadamente **7.5 horas** ejecutar 1 época, y por lo tanto detuvimos el entrenamiento antes de que terminara 1 época.
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/68.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/68.png" alt="Resultados de entrenamiento local de YOLOv5 y salida de métricas" /></div>
 
 Si calculamos el tiempo de entrenamiento para 100 épocas, tomaría aproximadamente **7.5 horas * 100 = 750 horas**, lo cual es mucho más largo que el tiempo de entrenamiento para el conjunto de datos personalizado.
 
@@ -907,7 +907,7 @@ El entrenamiento se realizó en una tarjeta gráfica NVIDIA Tesla K80 con 12GB d
 
 Según el entrenamiento en Google Colab que realizamos antes para las plantas con 540 imágenes, obtuvimos los siguientes resultados
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/37.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/37.png" alt="Progreso del entrenamiento de YOLOv5 en Google Colab" /></div>
 
 Aquí tomó solo aproximadamente **1.3 horas** ejecutar 100 épocas. Esto también es comparativamente más rápido que entrenar usando conjuntos de datos públicos.
 
@@ -915,7 +915,7 @@ Aquí tomó solo aproximadamente **1.3 horas** ejecutar 100 épocas. Esto tambi�
 
 Redujimos el conjunto de datos a 240 imágenes y realizamos el entrenamiento nuevamente y obtuvimos los siguientes resultados
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/79.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/79.png" alt="Resumen de métricas de entrenamiento de YOLOv5 en Google Colab" /></div>
 
 Aquí tomó solo aproximadamente **42 minutos (0.697 horas * 60)** ejecutar 100 épocas. Esto es comparativamente más rápido que entrenar usando conjuntos de datos públicos.
 
@@ -923,7 +923,7 @@ Aquí tomó solo aproximadamente **42 minutos (0.697 horas * 60)** ejecutar 100 
 
 Usamos un conjunto de datos Pascal VOC 2012 para el entrenamiento en este escenario mientras manteníamos los mismos parámetros de entrenamiento. Encontramos que estaba tomando aproximadamente **9 minutos (0.148 horas * 60)** ejecutar 1 época, y por lo tanto detuvimos el entrenamiento en 1 época.
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/67.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/67.png" alt="Celda de cuaderno de Colab ejecutando el comando de entrenamiento de YOLOv5" /></div>
 
 Si calculamos el tiempo de entrenamiento para 100 épocas, tomaría aproximadamente **9 * 100 minutos = 900 minutos = 15 horas**, lo cual es mucho más largo que el tiempo de entrenamiento para el conjunto de datos personalizado.
 
@@ -931,7 +931,7 @@ Si calculamos el tiempo de entrenamiento para 100 épocas, tomaría aproximadame
 
 Usamos un conjunto de datos Microsoft COCO 2017 para el entrenamiento en este escenario mientras manteníamos los mismos parámetros de entrenamiento. Encontramos que se estimaba que tomaría aproximadamente **1.25 horas** ejecutar 1 época, y por lo tanto detuvimos el entrenamiento antes de que terminara 1 época.
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/69.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOV5/69.png" alt="Pérdida y métricas de entrenamiento de YOLOv5 mostradas en Colab" /></div>
 
 Si calculamos el tiempo de entrenamiento para 100 épocas, tomaría aproximadamente **1.25 horas * 100 = 125 horas**, lo cual es mucho más largo que el tiempo de entrenamiento para el conjunto de datos personalizado.
 
@@ -971,13 +971,13 @@ Dado que todos los pasos que explicamos anteriormente son comunes para cualquier
 
 Aquí usamos el [conjunto de datos de señales de tráfico](https://universe.roboflow.com/usmanchaudhry622-gmail-com/traffic-and-road-signs/1) de Roboflow y realizamos inferencia en NVIDIA Jetson!
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/thumb-2.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/YOLOv5-2/thumb-2.png" alt="Miniatura de detección de señales de tráfico con cuadros delimitadores en las señales" /></div>
 
 ### Detección de humo de incendios forestales
 
 Aquí usamos el [conjunto de datos de humo de incendios forestales](https://public.roboflow.com/object-detection/wildfire-smoke) de Roboflow y realizamos inferencia en NVIDIA Jetson!
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Roboflow/20.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/Roboflow/20.jpg" alt="Resultado de detección de humo de incendio forestal con recuadro delimitador alrededor del humo" /></div>
 
 ## Recursos
 

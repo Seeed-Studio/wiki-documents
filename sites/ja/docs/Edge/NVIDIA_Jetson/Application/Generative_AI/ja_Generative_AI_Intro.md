@@ -17,7 +17,7 @@ url: https://wiki.seeedstudio.com/ja/Generative_AI_Intro/
 
 <div style={{textAlign:'center'}}>
     <a href="https://github.com/Seeed-Projects/jetson-examples">
-        <img src="https://files.seeedstudio.com/wiki/reComputer/deploy-genai-on-jetson.png" style={{width:800, height:'auto'}}/>
+        <img src="https://files.seeedstudio.com/wiki/reComputer/deploy-genai-on-jetson.png" style={{width:800, height:'auto'}} alt="ワークフロー図とともに示す reComputer Jetson での生成 AI のデプロイ"/>
     </a>
 </div>
 
@@ -37,12 +37,12 @@ url: https://wiki.seeedstudio.com/ja/Generative_AI_Intro/
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" style={{width:300, height:'auto'}} alt="reComputer Jetson 上でテキストを生成する AI アシスタントチャットインターフェース"/>
                 </div>
             </td>
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/workflow.png" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/workflow.png" style={{width:300, height:'auto'}} alt="プロンプトから AI アシスタント応答までのテキスト生成ワークフローパイプライン"/>
                 </div>
             </td>
         </tr>
@@ -72,7 +72,7 @@ url: https://wiki.seeedstudio.com/ja/Generative_AI_Intro/
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/28_dreamshaperxl_image_result.png" style={{width:300, height:'300'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/28_dreamshaperxl_image_result.png" style={{width:300, height:'300'}} alt="Jetson 上で DreamShaper XL モデルを使用して生成した画像"/>
                 </div>
             </td>
         </tr>
@@ -105,12 +105,12 @@ url: https://wiki.seeedstudio.com/ja/Generative_AI_Intro/
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recoder.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recoder.gif" style={{width:300, height:'auto'}} alt="生成 AI ワークフロー用に音声を録音するオーディオレコーダーインターフェース"/>
                 </div>
             </td>
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Real-Time-Whisper.gif" style={{width:300, height:'300'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Real-Time-Whisper.gif" style={{width:300, height:'300'}} alt="reComputer Jetson で実行中のリアルタイム Whisper 文字起こしデモ"/>
                 </div>
             </td>
         </tr>
@@ -146,7 +146,7 @@ url: https://wiki.seeedstudio.com/ja/Generative_AI_Intro/
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmgif.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmgif.gif" style={{width:300, height:'auto'}} alt="Jetson 上の視覚言語マルチモーダル生成のアニメーションデモ"/>
                 </div>
             </td>
         </tr>
@@ -191,12 +191,12 @@ RAG（Retrieval-Augmented Generation）は、検索メカニズムと生成モ�
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" style={{width:300, height:'auto'}} alt="検索拡張生成を使用する AI アシスタントチャットインターフェース"/>
                 </div>
             </td>
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/RAG-MLC-Jetson.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/RAG-MLC-Jetson.gif" style={{width:300, height:'auto'}} alt="reComputer Jetson 上で MLC LLM を使う RAG パイプライン"/>
                 </div>
             </td>
         </tr>
@@ -256,17 +256,17 @@ RAG（Retrieval-Augmented Generation）は、検索メカニズムと生成モ�
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run.gif" style={{width:300, height:'auto'}} alt="reComputer Jetson ターミナルでの生成 AI デモコマンドの実行"/>
                 </div>
             </td>
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/MLC_LLM.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/MLC_LLM.gif" style={{width:300, height:'auto'}} alt="Jetson 上の MLC LLM モデルデプロイインターフェース"/>
                 </div>
             </td>
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig1.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig1.gif" style={{width:300, height:'auto'}} alt="図 1 reComputer Jetson 上の生成 AI ツールの概要"/>
                 </div>
             </td>
         </tr>
@@ -328,7 +328,7 @@ RAG（Retrieval-Augmented Generation）は、検索メカニズムと生成モ�
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/format_llm_opt.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/format_llm_opt.gif" style={{width:300, height:'auto'}} alt="生成 AI デプロイ用の LLM フォーマット最適化ワークフロー"/>
                 </div>
             </td>
         </tr>

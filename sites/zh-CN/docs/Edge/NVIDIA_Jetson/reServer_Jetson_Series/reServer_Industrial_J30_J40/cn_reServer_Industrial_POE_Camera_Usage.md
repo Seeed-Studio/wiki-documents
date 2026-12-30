@@ -25,7 +25,7 @@ import TabItem from '@theme/TabItem';
 
 reServer Industrial 被设计为一款边缘 AI NVR，配备 **4 个 PoE PSE 以太网端口（LAN1–LAN4）** 和 **1 个上行端口（LAN0）**。你可以通过一根以太网线同时为 **网络 IP 摄像机**（RTSP/ONVIF）和 **工业 PoE 摄像头** 供电并建立连接——无需单独的电源适配器。
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reServer-Industrial/5.jpg"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reServer-Industrial/5.jpg" alt="连接 PoE 摄像头用于视频监控的 reServer Industrial"/></div>
 
 :::info
 关于所有以太网端口和 PoE 规格的完整概览，请参阅 [reServer Industrial 硬件接口使用——千兆以太网连接器](https://wiki.seeedstudio.com/cn/reserver_industrial_hardware_interface_usage/#gigabit-ethernet-connectors)。

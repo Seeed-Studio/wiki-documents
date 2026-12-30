@@ -1,6 +1,6 @@
 ---
 description: 本 Wiki 全面介绍 Jetson Mini J501 载板的硬件特性和接口使用方法。该载板专为边缘 AI 和机器人场景设计，本文涵盖详细规格、支持的模块、设置说明，以及 M.2、以太网、USB、CAN、UART、DI/DO、I2S 和 GMSL2 摄像头扩展等接口的实用指南。
-title: Mini J501 烧录 JetPack 和接口使用
+title: Jetson Mini J501 硬件、JetPack 刷写与接口
 tags:
   - Mini J501 载板
   - 刷写 JetPack
@@ -25,7 +25,7 @@ Mini J501 是一款紧凑型高性能边缘 AI 载板，适用于 NVIDIA Jetson 
 Mini J501 也可用于机器人场景。它支持 NVIDIA Isaac ROS、Hugging Face、PyTorch 和 ROS 2/1 等框架，能够将模型驱动的决策与实体机器人控制相结合，包括运动规划、传感器融合和多摄像头感知。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/2-100020039-reComputer-Mini-J501---Carrier-Board-for-Jetson-AGX-Orin.jpg" alt="适用于 Jetson AGX Orin 的 reComputer Mini J501 载板概览"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -316,7 +316,7 @@ JetPack 镜像文件较大，下载可能需要约 60 分钟。请等待下载�
 **步骤 1.** 按住 **REC** 按钮。
 
 <div align="center">
-  <img width="{600}" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/reset.png" />
+  <img width="{600}" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/reset.png" alt="Mini J501 上用于强制恢复模式的复位按钮位置" />
 </div>
 
 **步骤 2.** 连接电源线为载板供电，然后松开 **REC** 按钮。
@@ -324,7 +324,7 @@ JetPack 镜像文件较大，下载可能需要约 60 分钟。请等待下载�
 **步骤 3.** 使用 USB Type-C 数据传输线将开发板连接到 Ubuntu 主机。
 
 <div align="center">
-  <img width="{600}" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/flash-port.png" />
+  <img width="{600}" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/flash-port.png" alt="Mini J501 上的 USB-C 烧录/恢复端口" />
 </div>
 
 **步骤 4.** 在 Linux 主机上打开终端窗口并输入命令 `lsusb`。如果返回内容中包含与所用 Jetson SoM 对应的以下输出之一，则开发板已进入强制恢复模式。
@@ -335,7 +335,7 @@ JetPack 镜像文件较大，下载可能需要约 60 分钟。请等待下载�
 下图以 AGX Orin 32GB 为例：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png" alt="显示 NVIDIA 恢复设备的 lsusb 输出"/>
 </div>
 
 </details>
@@ -361,7 +361,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 如果烧录成功，您将看到以下输出
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="显示进入 J501 烧录目录的 cd 命令的终端截图"/></div>
 
 :::note
 烧录命令可能需要运行 2-10 分钟。
@@ -370,7 +370,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 **步骤 3：** 使用 PD 转 HDMI 适配器将 Mini J501 连接到显示器，或使用 PD 线缆直接连接支持 PD 输入的显示器，然后完成初始配置：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Mini J501 的 JetPack 6 配置界面"/>
 </div>
 
 :::info
@@ -396,7 +396,7 @@ M.2 Key M 专为高速 NVMe SSD 设计，可为机器人应用提供超高速数
 ### 硬件连接
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/nvme-real.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/nvme-real.png" alt="Mini J501 已安装 SSD 的 M.2 NVMe 连接器"/>
 </div>
 
 ### 使用说明
@@ -409,7 +409,7 @@ sudo apt install smartmontools
 sudo smartctl -i /dev/nvme0n1
 ```
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/nvme-t.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/nvme-t.png" alt="列出 Mini J501 中 NVMe 设备的终端输出"/>
 </div>
 
 
@@ -438,7 +438,7 @@ sudo chmod +x test_nvme.sh
 ```
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/nvme-t2.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/nvme-t2.png" alt="Mini J501 上使用 NVMe 存储的终端命令"/>
 </div>
 
 
@@ -450,7 +450,7 @@ M.2 Key E 接口是一种标准 M.2 连接器，主要用于连接 Wi-Fi 和蓝�
 ### 硬件连接
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/KEY-E.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/KEY-E.png" alt="Mini J501 载板上的 M.2 Key E 连接器"/>
 </div>
 
 ### 使用说明
@@ -462,13 +462,13 @@ iperf3 -c 192.168.6.191
 ```
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/wifi_speed.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/wifi_speed.png" alt="Mini J501 上的 WiFi 速度测试结果"/>
 </div>
 
 可通过 M.2 Key E 插槽使用蓝牙功能。
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/bluetooth.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/bluetooth.png" alt="Mini J501 上的蓝牙扫描或配对输出"/>
 </div>
 
 ## 以太网
@@ -476,7 +476,7 @@ iperf3 -c 192.168.6.191
 Mini J501 载板配备一个 1Gbps 和一个 10Gbps RJ45 以太网端口，可提供高速有线网络连接。
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethernet-real.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethernet-real.png" alt="Mini J501 以太网口已连接到网络"/>
 </div>
 
 要测试以太网端口速度，请按如下方式使用 `iperf3`：
@@ -491,7 +491,7 @@ iperf3 -c <server_ip> -B <bind_ip>
 :::
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethernet-speed.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethernet-speed.png" alt="Mini J501 上的 Ethernet 速度测试结果"/>
 </div>
 
 ## LED
@@ -499,7 +499,7 @@ iperf3 -c <server_ip> -B <bind_ip>
 Mini J501 有两个可控制的 LED。下面演示如何控制 LED 显示**绿色**、**红色**或**蓝色**。
 
 <!-- <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/led.jpg"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/led.jpg" alt="Mini J501 载板上的 LED 指示灯"/>
 </div> -->
 
 ### 使用说明
@@ -523,9 +523,9 @@ echo 0 | sudo tee /sys/class/leds/on-board:blue/brightness
 LED 控制效果如下图所示：
 
 <div align="center">
-  <img width="300" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/led-rg.jpg"/>
-  <img width="300" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/led-gg.jpg"/>
-  <img width="300" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/led-bg.jpg"/>
+  <img width="300" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/led-rg.jpg" alt="Mini J501 上的红色和绿色 LED 状态"/>
+  <img width="300" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/led-gg.jpg" alt="Mini J501 上的绿色 LED 状态"/>
+  <img width="300" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/led-bg.jpg" alt="Mini J501 上的蓝色和绿色 LED 指示灯"/>
 </div>
 
 ## USB
@@ -560,7 +560,7 @@ sudo chmod +x test_usb
 ./test_usb
 ```
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/usba-test.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/usba-test.png" alt="Mini J501 上的 USB-A 速度测试输出"/>
 </div>
 
 
@@ -570,7 +570,7 @@ sudo chmod +x test_usb
 通过 USB-C 数据线使用此串口，您可以在 PC 端监控输入和输出的调试信息。
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/debug-port-real.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/debug-port-real.png" alt="Mini J501 USB 2.0 Type-C 调试口"/>
 </div>
 
 
@@ -585,7 +585,7 @@ screen /dev/ttyUSB0 115200
 随后，您可以通过另一台 Linux 主机上的串口控制 Jetson 的终端，如下所示：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/login-usb.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/login-usb.png" alt="Mini J501 的 USB 串口控制台登录提示"/>
 </div>
 
 
@@ -600,19 +600,19 @@ reComputer Jetson Mini J501 配备：
 Mini J501 提供一个用于风扇的标准 4 针排针。
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/fan0.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/fan0.png" alt="Mini J501 载板上的 FAN0 连接器"/>
 </div>
 
 **风扇**数据手册中的原理图如下所示：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/fan1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/fan1.png" alt="Mini J501 载板上的 FAN1 连接器"/>
 </div>
 
 **J1** 的引脚定义如下：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/fan2.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/fan2.png" alt="Mini J501 载板上的 FAN2 连接器"/>
 </div>
 
 :::note
@@ -648,32 +648,32 @@ CAN（控制器局域网）是一种可靠的车载总线标准，使微控制�
 Mini J501 提供两个集成在 JST 4 针（GH1.25）接口中的 CAN 接口。此外，两个 CAN 接口均**支持 CAN-FD**，CAN0 和 CAN1 如下所示：
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can-real.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can-real.png" alt="Mini J501 CAN 连接器与接线引脚"/>
 </div>
 
 **CAN0** 和 **CAN1** 的引脚定义类似，接口示意图如下：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can-jst.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can-jst.png" alt="Mini J501 上的 CAN JST 连接器"/>
 </div>
 
 **CAN0** 对应 **J6**，引脚定义如下：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can0-ds.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can0-ds.png" alt="CAN0 接口配置或状态输出"/>
 </div>
 
 **CAN1** 对应 **J7**，引脚定义如下：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can1-ds.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can1-ds.png" alt="CAN1 接口配置或状态输出"/>
 </div>
 
 ### CAN 通信
 本节将 Jetson 上的 CAN0 和 CAN1 连接起来，演示如何在 `Classic CAN mode` 和 `CAN-FD mode` 下在 CAN0 和 CAN1 之间发送和接收数据。
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/CAN-connect.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/CAN-connect.png" alt="Mini J501 两台设备之间的 CAN 接线连接"/>
 </div>
 
 CAN0 和 CAN1 的终端电阻可通过两个引脚控制：位于 gpiochip1 line4 的 PAA.04 和位于 gpiochip1 line7 的 PAA.07。  
@@ -693,7 +693,7 @@ gpioinfo gpiochip1
 ```
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/gpiochip1-can.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/gpiochip1-can.png" alt="Mini J501 上 gpiochip1 CAN 设置命令输出"/>
 </div>
 
 
@@ -762,7 +762,7 @@ candump can0
 **CAN0** 和 **CAN1** 之间的数据收发将会完成：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can_normal.jpg"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can_normal.jpg" alt="Mini J501 CAN 普通模式缓冲区大小设置"/>
 </div>
 
 
@@ -772,7 +772,7 @@ candump can0
 
 
 <!-- <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/can1_datasheet.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/can1_datasheet.png" alt="Mini J501 CAN1 数据手册中 CAN-FD 模式的引脚定义"/>
 </div> -->
 
 <!-- 这里将演示如何使用 [USB 转 CAN 分析仪适配器](https://www.seeedstudio.com/USB-CAN-Analyzer-p-2888.html)通过 CAN1 接口进行数据通信。 -->
@@ -834,7 +834,7 @@ cangen can1 -f
 CAN0 和 CAN1 之间的数据收发将会完成：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can-fd.jpg"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/can-fd.jpg" alt="Mini J501 CAN FD 状态检查输出"/>
 </div>
 
 
@@ -845,19 +845,19 @@ CAN0 和 CAN1 之间的数据收发将会完成：
 Mini J501 提供一个用于 GPI 的标准 6 针 JST 接口。
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPI-real.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPI-real.png" alt="Mini J501 GPI 实物硬件连接"/>
 </div>
 
 数据手册中的 **GPI** 原理图如下：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPI-jst.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPI-jst.png" alt="Mini J501 GPI JST 连接器接线"/>
 </div>
 
 **J12** 的引脚定义如下：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPI-ds.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPI-ds.png" alt="Mini J501 GPI 数据手册引脚分配"/>
 </div>
 
 
@@ -882,20 +882,20 @@ sudo gpioget 0 83  #read the input of GPI 4
 Mini J501 提供一个用于 GPO 的标准 6 针 JST 接口。
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPO-real.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPO-real.png" alt="Mini J501 GPO 实物硬件连接"/>
 </div>
 
 
 数据手册中的 **GPO** 原理图如下：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPO-jst.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPO-jst.png" alt="Mini J501 GPO JST 连接器接线"/>
 </div>
 
 **J14** 的引脚定义如下：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPO-ds.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPO-ds.png" alt="Mini J501 GPO 数据手册引脚分配"/>
 </div>
 
 启用 **GPO 1** 至 **GPO 4** 以输出状态：
@@ -929,19 +929,19 @@ UART 和 GPO 使用同一个 JST 接口。该接口默认为 GPO 功能。**如�
 进行 **UART** 通信时，请按照以下方式接线。这里以 USB 转 TTL 工具为例。
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/uart-real.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/uart-real.png" alt="Mini J501 UART 实物硬件连接"/>
 </div>
 
 数据手册中的 **UART** 原理图如下：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPO-jst.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPO-jst.png" alt="Mini J501 UART JST 连接器接线"/>
 </div>
 
 **J14** 的引脚定义如下：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPO-ds.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/GPO-ds.png" alt="Mini J501 UART 数据手册引脚分配"/>
 </div>
 
 
@@ -984,7 +984,7 @@ LABEL primary
       FDT=/boot/tegra234-j501x-0000+p3701-0004-recomputer-mini.dtb
 ```
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/uart-edit.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/uart-edit.png" alt="AGX Orin 64G 的 UART 配置编辑"/>
 </div>
 
 
@@ -1005,19 +1005,19 @@ RS485 接口提供稳定且抗干扰的差分通信通道，常用于工业环�
 Mini J501 提供一个用于 RS485 的 JST 4 针（GH 1.25）接口。
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/485-real.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/485-real.png" alt="Mini J501 RS-485 实物硬件连接"/>
 </div>
 
 **RS485** 数据手册中的原理图如下所示：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/485-jst.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/485-jst.png" alt="Mini J501 RS-485 JST 连接器接线"/>
 </div>
 
 **J8** 的引脚定义如下：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/485-ds.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/485-ds.png" alt="Mini J501 RS-485 数据手册引脚分配"/>
 </div>
 
 
@@ -1055,21 +1055,21 @@ I2S 接口提供数字音频通信总线，用于在设备之间传输立体声�
 Mini J501 提供一个用于 **I2S** 的 JST 5 针连接器（GH 1.25）。
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/I2S-real.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/I2S-real.png" alt="Mini J501 I2S 实物硬件连接"/>
 </div>
 
 
 **I2S** 数据手册中的原理图如下所示：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/i2s-jst.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/i2s-jst.png" alt="Mini J501 I2S JST 连接器接线"/>
 </div>
 
 
 **J9** 的引脚定义如下：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/i2s-ds.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/i2s-ds.png" alt="Mini J501 I2S 数据手册引脚分配"/>
 </div>
 
 
@@ -1195,7 +1195,7 @@ speaker-test -t sine -f 440 -c 2
 扬声器正常工作时，可以在终端中看到输出，如下图所示。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/i2s-speaker.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/i2s-speaker.png" alt="Mini J501 I2S 扬声器连接用法"/>
 </div>
 
 ## RTC
@@ -1204,19 +1204,19 @@ speaker-test -t sine -f 440 -c 2
 Mini J501 提供一个用于 **RTC**（3V）的标准 2 针接口。
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/rtc0.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/rtc0.png" alt="Mini J501 RTC0 命令输出截图"/>
 </div>
 
 **RTC** 数据手册中的原理图如下所示：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/rtc1.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/rtc1.png" alt="Mini J501 RTC1 命令输出截图"/>
 </div>
 
 **J15** 的引脚定义如下：
 
 <div align="center">
-  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/rtc2.png"/>
+  <img width="600" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/rtc2.png" alt="Mini J501 RTC2 命令输出截图"/>
 </div>
 
 
@@ -1237,8 +1237,8 @@ Mini J501 载板配有用于 GMSL 扩展板的摄像头扩展接口，可同时�
 以下是 Mini J501 载板上的 GMSL 摄像头扩展板连接插槽（需要提前准备扩展板）：
 
 <div align="center">
-  <img width="450" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/gmsl-real1.png"/>
-  <img width="450" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/gmsl-real2.png"/>
+  <img width="450" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/gmsl-real1.png" alt="Mini J501 GMSL 实物硬件连接 1"/>
+  <img width="450" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/gmsl-real2.png" alt="Mini J501 GMSL 实物硬件连接 2"/>
 </div>
 
 以下是目前已支持的 GMSL 摄像头型号：
@@ -1261,11 +1261,11 @@ sudo /opt/nvidia/jetson-io/jetson-io.py
 ```
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/io_p1.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/io_p1.png" alt="Mini J501 Jetson IO 配置文件第 1 页"/>
 </div>
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/io_p2.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/io_p2.png" alt="Mini J501 Jetson IO 配置文件第 2 页"/>
 </div>
 
 :::note
@@ -1292,12 +1292,12 @@ cd OrbbecViewer_v2.4.8_202507031357_a1355db_linux_aarch64
 
 首次开机时，您可能需要更新固件。
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/update.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/update.png" alt="Mini J501 Jetson IO 文件更新截图"/>
 </div>
 
 打开数据流后，您可以查看摄像头的视频。
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/g_camera.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/g_camera.png" alt="Mini J501 GMSL 摄像头 Jetson IO 配置"/>
 </div> -->
 
 ### 使用 SGxxx 系列摄像头
@@ -1305,7 +1305,7 @@ cd OrbbecViewer_v2.4.8_202507031357_a1355db_linux_aarch64
 **步骤 1.** 设置串行器和解串器的通道格式。图中的接口编号与串行器/解串器编号相对应。
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/gmsl-Interface.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/gmsl-Interface.png" alt="Mini J501 用于 SGxxx 摄像头的 GMSL 接口"/>
 </div>
 
 ```bash
@@ -1376,7 +1376,7 @@ videoconvert ! autovideosink -ev
 ```
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/camera1.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/camera1.png" alt="SGxxx 系列摄像头接口使用，显示 camera1 的连接与配置"/>
 </div>
 
 ## 显示

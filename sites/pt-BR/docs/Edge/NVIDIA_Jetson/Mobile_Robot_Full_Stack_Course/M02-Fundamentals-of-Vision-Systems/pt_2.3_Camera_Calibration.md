@@ -1,5 +1,5 @@
 ---
-title: "2.3 Calibração de câmeras: da compreensão dos parâmetros intrínsecos e extrínsecos à conclusão da calibração estéreo"
+title: "Calibração de câmera no Jetson: intrínsecos, extrínsecos e configuração estéreo"
 description: "Curso completo de robótica móvel: 2.3 Calibração de câmeras: da compreensão dos parâmetros intrínsecos e extrínsecos à conclusão da calibração estéreo"
 keywords:
   - reComputer

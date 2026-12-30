@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/pt-br/update_orin_nano_developer_kit_to_super_
 ## O que é o Jetson Orin Nano Super Developer Kit
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-Nano-Developer-Kit/jetson-orin-nano-dev-kit.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-Nano-Developer-Kit/jetson-orin-nano-dev-kit.png" alt="Placa do kit de desenvolvimento Jetson Orin Nano com portas e conectores"/>
 </div>
 
 O NVIDIA Jetson Orin Nano™ Super Developer Kit é um computador compacto, porém poderoso, que redefine a IA generativa para pequenos dispositivos de borda. Ele oferece até 67 TOPS de desempenho de IA — uma melhoria de 1,7X em relação ao seu antecessor — para executar perfeitamente os modelos de IA generativa mais populares, como transformadores de visão, grandes modelos de linguagem, modelos visão-linguagem e muito mais. Custando apenas US$ 249, ele fornece a desenvolvedores, estudantes e makers a plataforma mais acessível, com o suporte do software de IA da NVIDIA e de um amplo ecossistema de software de IA. Usuários atuais do Jetson Orin Nano Developer Kit podem experimentar esse aumento de desempenho apenas com uma atualização de software, para que todos possam agora desbloquear novas possibilidades com IA generativa.

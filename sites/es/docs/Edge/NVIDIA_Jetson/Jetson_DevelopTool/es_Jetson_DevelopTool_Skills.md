@@ -1,6 +1,6 @@
 ---
 description: Utiliza el módulo Skills en Seeed Jetson DevelopTool para ejecutar más de 50 scripts de automatización integrados para controladores, frameworks de IA y ajuste del sistema en tu dispositivo Jetson.
-title: Skills
+title: "Jetson Skills: más de 50 scripts de instalación y configuración con un clic"
 keywords:
   - reComputer
   - Jetson
@@ -20,7 +20,7 @@ url: https://wiki.seeedstudio.com/es/jetson_developtool_skills/
 
 El módulo **Skills** proporciona más de 50 scripts de automatización integrados que se encargan de tareas comunes de configuración y ajuste de Jetson — desde la instalación de controladores hasta el despliegue de frameworks de IA — con un solo clic.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-skills.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-skills.png" style={{width:800, height:'auto'}} alt="Pantalla de la interfaz de usuario de Skills"/></div>
 
 ## Categorías de Skills
 
@@ -73,11 +73,11 @@ El módulo **Skills** proporciona más de 50 scripts de automatización integrad
 2. Abre la pestaña **Skills**.
 3. Navega por categoría o busca por palabra clave.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-header.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-header.png" style={{width:800, height:'auto'}} alt="Encabezado de la sección Ejecución de un Skill"/></div>
 
 4. Haz clic en **Run** en el skill deseado.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-cards.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-cards.png" style={{width:800, height:'auto'}} alt="Tarjetas de habilidades en Running a Skill"/></div>
 
 5. Una ventana de registro muestra la salida de la ejecución en tiempo real.
 

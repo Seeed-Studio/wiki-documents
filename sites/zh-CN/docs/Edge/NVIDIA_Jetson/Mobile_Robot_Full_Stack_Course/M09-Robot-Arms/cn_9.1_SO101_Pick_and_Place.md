@@ -1,5 +1,5 @@
 ---
-title: "9.1 使用 SO-101 抓取和放置"
+title: "Jetson SO-101 机械臂拾取与放置实验"
 description: "移动机器人全栈课程：9.1 使用 SO-101 抓取和放置"
 keywords:
   - reComputer

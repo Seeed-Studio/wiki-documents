@@ -1,5 +1,5 @@
 ---
-description: Como compilar o módulo de driver para o BSP Jetson da Seeed
+description: Compile um módulo de driver .ko no BSP Seeed Jetson usando o JetPack 6.2, com etapas de compilação, notas de carregamento e um exemplo de USB para serial PL2303.
 title: Como compilar o módulo de driver para o BSP Jetson da Seeed
 keywords:
   - jetson
@@ -38,17 +38,17 @@ Primeiro, baixe o código-fonte do BSP no site oficial da NVIDIA de acordo com s
 Se você não tiver certeza sobre a relação entre as versões do L4T e do JetPack, consulte este link:
 https://developer.nvidia.com/embedded/jetpack-archive.
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/L4T-jetpack.png
-"/></div>
+" alt="Informações de versão do L4T e JetPack na preparação do espaço de trabalho BSP do Jetson"/></div>
 
 Pesquise a versão específica do **L4T (Linux for Tegra)** que deseja compilar, por exemplo:
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg" alt="Resultados da pesquisa do Google para o download do código-fonte BSP L4T do Jetson"/></div>
 
 <!-- Após acessar a página, baixe e prepare o sistema de arquivos raiz de exemplo, o BSP oficial da NVIDIA e o conjunto de ferramentas usado para compilação cruzada, conforme mostrado abaixo.
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png"/></div> -->
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png" alt="Links de download de BSP, rootfs e toolchain no workspace do Jetson"/></div> -->
 
 Baixe o código-fonte do BSP correspondente no site da NVIDIA:
 <div align="center">
-<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-src.png"/>
+<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-src.png" alt="Página de download do código-fonte do módulo de driver Seeed Jetson BSP"/>
 </div>
 
 Coloque o arquivo compactado do código-fonte do BSP baixado no seu diretório de trabalho e execute os seguintes comandos no terminal para extraí-lo completamente:
@@ -84,7 +84,7 @@ sudo find . -type f -name "*<keyword>*"
 sudo find . -type f -name "*pl2303*"
 ```
 <div align="center">
-<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/path-pl2303.png"/>
+<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/path-pl2303.png" alt="Caminho do terminal listando o diretório do módulo de kernel pl2303"/>
 </div>
 
 Crie um novo espaço de trabalho para compilação. De acordo com o caminho do código-fonte exibido no terminal, copie o código-fonte do driver para esse espaço de trabalho.
@@ -101,7 +101,7 @@ Aqui, `pl2303.o` deve ser substituído pelo nome correspondente do driver que vo
 
 O espaço de trabalho será semelhante à figura abaixo, contendo o arquivo-fonte e o `Makefile`:
 <div align="center">
-<img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/wkspace-ko.png"/>
+<img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/wkspace-ko.png" alt="Listagem do diretório do espaço de trabalho com módulos de kernel .ko compilados"/>
 </div>
 
 Antes de compilar, você precisa criar um link simbólico:
@@ -120,7 +120,7 @@ make
 
 Após a compilação, o arquivo `.ko` será gerado no diretório atual:
 <div align="center">
-<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/compiled-ko.png"/>
+<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/compiled-ko.png" alt="Saída do terminal mostrando o arquivo do módulo de kernel .ko compilado"/>
 </div>
 
 
@@ -131,7 +131,7 @@ sudo cp pl2303.ko /lib/modules/$(uname -r)/kernel/drivers/usb/serial/
 
 Para módulos de driver `.ko` compilados, o prefixo do caminho de destino é sempre `/lib/modules/$(uname -r)/kernel/`. O sufixo depende do tipo de módulo de driver e pode ser deduzido do caminho relativo do código-fonte, fornecendo o caminho de destino completo: 
 <div align="center">
-<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/mark_path.png"/>
+<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/mark_path.png" alt="Caminho do módulo do kernel destacado para criação de link simbólico"/>
 </div>
 
 
@@ -143,7 +143,7 @@ sudo modprobe pl2303
 
 Após o carregamento bem-sucedido, você pode executar `modinfo <driver_name>` para verificar:
 <div align="center">
-<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/modinfo-pl.png"/>
+<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/modinfo-pl.png" alt="saída do comando modinfo para o módulo de kernel pl2303"/>
 </div>
 
 

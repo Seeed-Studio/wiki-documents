@@ -1,6 +1,6 @@
 ---
 description: Este artigo explica como gravar o JetPack 6.0 na Placa Carrier J401-Mini, cobrindo a visão geral do dispositivo, preparação, entrada no modo Force Recovery e uso de um script de gravação com um clique, ajudando os usuários a implantar rapidamente dispositivos NVIDIA Jetson Orin.
-title: Gravar Jetpack
+title: Gravar o JetPack na placa carrier Jetson reComputer Mini J4012
 keywords:
   - reComputer Mini
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/recomputer-mini-1.webp
@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/pt-br/recomputer_mini_j401_getting_started/
 reComputer Mini é um minicomputador de IA alimentado pelo módulo NVIDIA Jetson Orin Nano/Orin NX, oferecendo até 100 TOPS de desempenho de IA. Ele é equipado com uma porta PCIe na parte inferior para fornecer ricas capacidades de expansão, que também podem ser personalizadas de forma flexível. Todo o sistema é projetado para ser incorporado em máquinas autônomas, como drones, robôs de patrulha, robôs de entrega, etc. Ele pode receber diretamente entrada DC de 54V, podendo ser amplamente utilizado em sistemas alimentados por bateria.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/recomputer-mini-1.jpg"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/recomputer-mini-1.jpg" alt="Configuração da placa carrier reComputer J401-Mini para flash do JetPack"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -214,19 +214,19 @@ reComputer Mini é um minicomputador de IA alimentado pelo módulo NVIDIA Jetson
 ## Visão geral do hardware
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B1.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B1.png" alt="Visão geral do hardware do reComputer J401-Mini, conector B1 e layout de componentes"/>
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B2.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B2.png" alt="Visão geral do hardware do reComputer J401-Mini, conector B2 e layout de componentes"/>
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B3.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B3.png" alt="Visão geral do hardware do reComputer J401-Mini, conector B3 e layout de componentes"/>
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B4.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B4.png" alt="Visão geral do hardware do reComputer J401-Mini, conector B4 e layout de componentes"/>
 </div>
 
 ## Gravar o sistema JetPack
@@ -386,7 +386,7 @@ Antes de prosseguirmos para as etapas de instalação, precisamos garantir que a
 <summary> Passo a passo </summary>
 
 <div align="center">
-  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/reComputer_mini_rec.png" />
+  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/reComputer_mini_rec.png" alt="reComputer J401-Mini no modo de recuperação forçada com conexão USB" />
 </div>
 
 - **Passo 1.**  Conecte um cabo USB Micro-B entre a porta USB2.0 DEVICE e o PC host com Ubuntu.
@@ -406,7 +406,7 @@ No PC host Linux, abra uma janela do Terminal e insira o comando `lsusb`. Se o c
 A imagem abaixo é para Orin Nx 16GB:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png" alt="Etapa 3 de recuperação forçada: botão FC REC no reComputer J401-Mini"/>
 </div>
 <!-- 
 ### Flash to Jetson with Single Command
@@ -451,7 +451,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Você verá a seguinte saída se o processo de gravação for bem-sucedido
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Comando de terminal alterando o diretório para mfi_recomputer-orin-j401"/></div>
 
 :::note
 O comando de gravação pode levar de 2 a 10 minutos.
@@ -460,7 +460,7 @@ O comando de gravação pode levar de 2 a 10 minutos.
 **Passo 3:** Conecte o J501 a um monitor usando o conector HDMI na placa e conclua a configuração inicial:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Configuração do JetPack 6 para gravação do reComputer Orin J401"/>
 </div>
 
 :::info

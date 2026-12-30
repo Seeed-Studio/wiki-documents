@@ -1,6 +1,6 @@
 ---
-description: 一般的な Jetson のフラッシュエラーと、そのトラブルシューティング方法。
-title: 一般的なフラッシュエラーとその解決方法
+description: Jetson の書き込みトラブルシューティングは、リカバリ中の USB タイムアウト、NFS マウント、ホスト環境、不足ツール、初回起動時の OEM セットアップエラーの解決に役立ちます。
+title: Jetson の USB 書き込みタイムアウトと一般的なエラー修正
 keywords:
   - reComputer
   - Jetson
@@ -34,7 +34,7 @@ url: https://wiki.seeedstudio.com/ja/usb_timeout_during_flash/
 ## エラー: フラッシュ中の USB タイムアウト
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/timeout_issue.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/timeout_issue.png" alt="USB 書き込み失敗のタイムアウト問題のターミナル出力"/>
 </div>
 
 典型的な症状として、次のようなメッセージが表示されます。
@@ -69,7 +69,7 @@ ERROR: might be timeout in usb write
 ## エラー: フラッシュ中の NFS マウント失敗
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/nfs_error.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/nfs_error.png" alt="書き込み中の NFS マウント失敗を示すターミナル出力"/>
 </div>
 
 典型的なログには次のようなものが含まれます。
@@ -135,7 +135,7 @@ Stat for blob_boot0.imgimg failed Error: Return value 19
 ## エラー: `could not find tegrarcm_v2`
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/tegrarcm_v2_failed.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/tegrarcm_v2_failed.jpg" alt="フラッシュ中に could not find tegrarcm_v2 となったターミナルエラー"/>
 </div>
 
 典型的なログ:
@@ -155,7 +155,7 @@ Error: could not find tegrarcm_v2
 ## エラー: 初回起動後に OEM 設定画面から進まない
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/oem_failed.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/oem_failed.png" alt="初回起動後に OEM 設定で停止したデバイス"/>
 </div>
 
 典型的なメッセージ:

@@ -49,7 +49,7 @@ cd ~/RT_ws
 
 前往 [NVIDIA Jetson Linux R36.4.4](https://developer.nvidia.com/embedded/jetson-linux-r3644)，下载下图中高亮的四个文件，并将它们放到 `~/RT_ws` 工作空间中。
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/1.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/1.png" alt="创建工作区并下载 JetPack 6.2.1 系统文件的终端命令"/></div>
 
 从 [Seeed-Studio/Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra) 下载源码 ZIP 包，或克隆该仓库：
 
@@ -59,7 +59,7 @@ git clone https://github.com/Seeed-Studio/Linux_for_Tegra.git
 
 由于该目录名可能与 NVIDIA 官方目录名冲突，建议按照本指南的步骤下载 ZIP 包并解压。
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/2.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/2.png" alt="已下载并整理到工作区目录中的 JetPack 6.2.1 BSP 和内核源码"/></div>
 
 检查 `~/RT_ws` 下是否存在以下文件：
 
@@ -72,7 +72,7 @@ ls -lh \
   Linux_for_Tegra-r36.4.4.zip
 ```
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/3.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/3.png" alt="显示为 reComputer Jetson 下载的系统文件和构建脚本的工作区列表"/></div>
 
 ## 安装主机依赖
 
@@ -244,7 +244,7 @@ kernel/dtb/tegra234-j401-p3768-0000+p3767-0004-recomputer.dtb
 
 将设备上的 `REC` 拨码开关拨到 `ON`，并使用 USB 线将 x86 主机电脑连接到旁边的 `Debug/Device` 接口。
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/4.jpg"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/4.jpg" alt="在 reComputer Jetson 处于恢复模式时显示 NVIDIA APX 设备的 lsusb 输出"/></div>
 
 在主机电脑上运行：
 
@@ -406,7 +406,7 @@ T: 0 (  1290) P:99 I:1000 C:100000 Min: 5  Act:10 Avg: 7  Max: 18
 T: 1 (  1291) P:99 I:1000 C:100000 Min: 4  Act: 9 Avg: 7  Max: 20
 ```
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/5.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/5.png" alt="确认 PREEMPT_RT 内核版本和已加载 DTB 路径的终端输出"/></div>
 
 如果上述检查均通过，则说明 PREEMPT_RT 实时内核已成功安装。
 

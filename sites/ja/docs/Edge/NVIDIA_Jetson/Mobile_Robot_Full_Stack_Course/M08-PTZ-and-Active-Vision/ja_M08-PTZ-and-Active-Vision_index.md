@@ -1,5 +1,5 @@
 ---
-title: "M8 実行レイヤー：ジンバルとアクティブビジョン"
+title: "NVIDIA Jetson モバイルロボット M08：PTZ ジンバルとアクティブビジョン"
 description: "移動ロボットのフルスタックコース：M8 実行レイヤー：ジンバルとアクティブビジョン"
 keywords:
   - reComputer

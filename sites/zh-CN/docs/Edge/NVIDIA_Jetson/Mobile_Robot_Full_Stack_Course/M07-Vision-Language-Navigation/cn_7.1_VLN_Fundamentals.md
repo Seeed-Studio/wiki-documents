@@ -1,5 +1,5 @@
 ---
-title: "7.1 视觉语言导航简介"
+title: "Jetson 视觉语言导航基础"
 description: "移动机器人全栈课程：7.1 视觉语言导航简介"
 keywords:
   - reComputer

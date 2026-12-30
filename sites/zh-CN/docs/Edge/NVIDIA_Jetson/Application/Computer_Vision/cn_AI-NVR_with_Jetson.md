@@ -23,7 +23,7 @@ url: https://wiki.seeedstudio.com/cn/ai_nvr_with_jetson/
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/vst.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/vst.png" alt="Jetson Orin 上 AI NVR 的 VST 服务介绍" />
 </div>
 
 在本 wiki 中，我们将使用 [Nvidia VST](https://docs.nvidia.com/mms/text/media-service/VST_Overview.html) 和来自 [Jetson Platform Service](https://developer.nvidia.com/embedded/jetpack/jetson-platform-services-get-started) 的其他微服务，在 Jetson 设备上快速部署本地 AI NVR。
@@ -54,7 +54,7 @@ reServer 是基于 Nvidia Jetson 平台的边缘计算设备。它具有紧凑�
 
 <div align="center">
     <img width={1000} 
-     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/114110247.jpg" />
+     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/114110247.jpg" alt="在 Jetson Orin 上部署 AI NVR 的前提条件" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -84,7 +84,7 @@ sudo apt install nvidia-jetson-services
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/jps.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/jps.png" alt="Jetson Orin 上的 nvidia-jetson-services 安装步骤" />
 </div>
 
 ### 步骤2. 修改入口配置
@@ -139,7 +139,7 @@ sudo systemctl start jetson-vst
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/dockers.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/dockers.png" alt="正在运行 VST 服务的 Docker 容器" />
 </div>
 
 :::info
@@ -150,7 +150,7 @@ sudo systemctl start jetson-vst
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/webui.png" alt="启动服务后的 VST Web UI 仪表板" />
 </div>
 
 ### 步骤5. 下载 AI NVR 配置文件
@@ -161,7 +161,7 @@ sudo systemctl start jetson-vst
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/download_ai_nvr.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/download_ai_nvr.png" alt="AI NVR 配置文件下载界面" />
 </div>
 
 ```bash
@@ -341,7 +341,7 @@ sudo docker compose -f compose_nx16.yaml up -d --force-recreate
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/all_containers.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/all_containers.png" alt="显示所有 AI NVR 容器的 Docker Compose 输出" />
 </div>
 
 ### 步骤8. 通过 Web UI 配置本地 AI NVR
@@ -357,7 +357,7 @@ sudo docker compose -f compose_nx16.yaml up -d --force-recreate
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/confing_camera.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/confing_camera.png" alt="本地 AI NVR Web UI 中的摄像头配置页面" />
 </div>
 
 :::info
@@ -381,7 +381,7 @@ DeepStream 输出流是 rtsp://192.168.49.161:8555/ds-test。
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/result.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ai-nvr/result.png" alt="摄像头配置后的 AI NVR Web UI 结果" />
 </div>
 
 ### 关闭 ai-nvr 应用程序

@@ -27,7 +27,7 @@ Este wiki te mostrará cómo implementar Live VLM WebUI en el reComputer Super J
 
 <!-- <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/live_vlm_webui/webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/live_vlm_webui/webui.png" alt="Interfaz WebUI de Live VLM para el despliegue de reComputer Jetson" />
 </div> -->
 
 
@@ -44,12 +44,12 @@ Este wiki te mostrará cómo implementar Live VLM WebUI en el reComputer Super J
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110311-recomputer-super-j3010_1.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110311-recomputer-super-j3010_1.jpg" style={{width:400, height:'auto'}} alt="Hardware reComputer Super J3010 Jetson para los requisitos previos de VLM WebUI"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}} alt="Cámara USB X10 usada como entrada para los requisitos previos de la WebUI de VLM en vivo"/>
             </div>
         </td>
     </tr>
@@ -125,7 +125,7 @@ Si la aplicación se ejecuta exitosamente, puedes abrir la WebUI ingresando `htt
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/live_vlm_webui/config.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/live_vlm_webui/config.png" alt="Archivo de configuración para ejecutar VLM WebUI en reComputer Jetson" />
 </div>
 
 ## Demostración de Efectos
