@@ -7,11 +7,12 @@ image: https://files.seeedstudio.com/wiki/Epaper/EE04/EE04_2.webp
 slug: /epaper_ee04
 sidebar_position: 3
 sku: 104990861,100075670,100064541,E25102101
+type: gettingstarted
 last_update:
-  date: 09/16/2026
+  date: 12/30/2026
   author: Nemo
 createdAt: '2025-09-25'
-updatedAt: '2026-09-23'
+updatedAt: '2026-12-30'
 url: https://wiki.seeedstudio.com/epaper_ee04/
 ---
 
@@ -41,9 +42,9 @@ import Steppers from '@site/src/components/utils/Stepper';
 
 Powered by **XIAO ESP32-S3** Plus, the display board EE04 supports both **24-pin** and **50-pin** ePaper displays. It features a JST 2.0 mm battery connector with power switch, built-in charging IC, and comes with one reset and three user buttons. Well-suited for low-power ePaper projects such as digital signage, electronic labels, and portable information boards.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/EE04_1.jpg" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/EE04_1.jpg" alt="XIAO ePaper Display Board EE04 with 24-pin and 50-pin ePaper connectors" style={{width:800, height:'auto'}}/></div>
 
-### Featrue
+### Features
 
 - **Powered by XIAO ESP32-S3 Plus:** Works immediately when connected to a compatible ePaper display.
 - **Versatile Display Support:** Compatible with a wide range of ePaper screens, supporting both 24-Pin and 50-Pin interfaces with easy switching via jumper caps.
@@ -51,7 +52,9 @@ Powered by **XIAO ESP32-S3** Plus, the display board EE04 supports both **24-pin
 - **User-Friendly Buttons:** Includes 1 reset button and 3 user-programmable buttons, offering flexibility for project acceleration and customizable functions.
 - **Low Power Design**: Suitable for battery-powered ePaper applications with typically 3-month on a full charge under default settings.
 
-### Specification
+### Specifications of XIAO ePaper Display Board EE04
+
+<div class="table-center">
 
 | Parameter | Description |
 |-----------|-------------|
@@ -62,7 +65,11 @@ Powered by **XIAO ESP32-S3** Plus, the display board EE04 supports both **24-pin
 | Power Supply | - 3.7V Li-Battery<br />- USB Type-C |
 | Button | - 1x Reset button<br />- 3x User button |
 
-### ePaper Board Selection Guide
+</div>
+
+### ePaper Board Selection Guide for EE04
+
+<div class="table-center">
 
 | Product | ePaper Display Board EE04 | [ePaper Breakout](https://wiki.seeedstudio.com/XIAO-eInk-Expansion-Board/) | [ePaper Driver Board](https://wiki.seeedstudio.com/xiao_eink_expansion_board_v2/) |
 |---------|---------------------------|---------------|-----------------|
@@ -74,6 +81,8 @@ Powered by **XIAO ESP32-S3** Plus, the display board EE04 supports both **24-pin
 | Button | 1x Reset button<br />3x User button | / | / |
 | Extension IO Port | / | connection of others controller | connection of additional sensors |
 
+</div>
+
 ### Application
 
 - **Smart Home Dashboard**: Display real-time information such as weather updates, calendar events, and notifications from various smart home devices.
@@ -82,9 +91,57 @@ Powered by **XIAO ESP32-S3** Plus, the display board EE04 supports both **24-pin
 - **Smart Thermostat Display**: Show temperature and humidity levels, as well as control settings for your smart thermostat.
 - **Digital Photo Frame**: Create a WiFi-enabled digital photo frame that can display images from your smart home network.
 
+## Hardware Guardrails
+
+:::danger Read before writing firmware or wiring XIAO ePaper Display Board EE04
+1. **Logic level and panel power**: The XIAO ESP32-S3 Plus GPIOs are 3.3 V logic. The panel 3.3 V rail is switched by `PWR_EN` (**GPIO43**, active high, 100K pull-down). Seeed_GFX2 drives GPIO43 high in `display.begin()`; raw-SPI sketches must set GPIO43 HIGH themselves before talking to the panel.
+2. **Required Arduino board option**: select **Tools > Board > XIAO ESP32S3 Plus** and **Tools > PSRAM > OPI PSRAM** (FQBN option `PSRAM=opi`). Building without OPI PSRAM gives a blank display.
+3. **User buttons**: KEY0 = GPIO2, KEY1 = GPIO3, KEY2 = GPIO5. All are active low with an external 10K pull-up and a 100 nF debounce capacitor; configure them as `INPUT_PULLUP` and queue presses while the panel refreshes.
+4. **Battery ADC**: read `A0` (**GPIO1**) only while `ADC_EN` (**A5 / GPIO6**) is HIGH; GPIO6 drives a TPS22916 load switch into a 10K/10K divider (ratio 2.0). On the 12-bit ADC use `(adcValue / 4095.0) * 3.3 * 2.0`.
+5. **Jumper cap**: place the jumper on the side matching the panel connector (24-pin or 50-pin). A wrong jumper setting can give a blank display or damage the panel.
+6. **Reserved onboard SPI pins**: GPIO39 (`SPI1_CS0`) selects the onboard font chip and GPIO40 (`SPI1_CS1`) selects the onboard SPI flash U5. Do not reuse them, and do not assign GPIO40/GPIO41 to I2C — the SY6974B control pins are not shown on any XIAO GPIO in the schematic.
+7. **Color refresh time**: a 7.3-inch Spectra 6 panel takes about 30–40 s per refresh (measured about 36.5 s). This is normal and not a hang.
+:::
+
+```text title="AI Prompt: Board context for XIAO ePaper Display Board EE04"
+You are helping me develop firmware for Seeed Studio XIAO ePaper Display Board EE04.
+Key hardware facts:
+- MCU / FQBN: XIAO ESP32-S3 Plus; esp32:esp32:XIAO_ESP32S3_Plus:PSRAM=opi
+- Logic level: 3.3 V; panel power enable GPIO43 (PWR_EN) is active high
+- Battery ADC: drive GPIO6 (ADC_EN) HIGH, read GPIO1 (A0); formula (adcValue / 4095.0) * 3.3 * 2.0
+- User buttons KEY0/KEY1/KEY2 = GPIO2/GPIO3/GPIO5, active low (INPUT_PULLUP)
+- Jumper cap must match the 24-pin or 50-pin panel; required library: Seeed_GFX2 1.0.0
+Reference doc: https://wiki.seeedstudio.com/epaper_ee04.md
+Follow these constraints in all wiring advice and code.
+Compile with arduino-cli before giving me the final code.
+```
+
 ## Hardware Overview
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/hardwareoview.png" style={{width:900, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/hardwareoview.png" alt="XIAO ePaper Display Board EE04 hardware overview and pinout" style={{width:900, height:'auto'}}/></div>
+
+<div class="table-center">
+
+| Pin label | GPIO | Functions | Notes |
+| :--- | :--- | :--- | :--- |
+| A0 / D0 | GPIO1 | Battery ADC (BAT_ADC) | Read only while ADC_EN (GPIO6) is HIGH; divider 10K/10K, ratio 2.0 |
+| D1 / A1 | GPIO2 | User button KEY0 | Active low, 10K pull-up |
+| D2 / A2 | GPIO3 | User button KEY1 | Active low, 10K pull-up |
+| D3 | GPIO4 | Panel busy (EDP_BUSY) | Panel busy signal |
+| D4 / A4 | GPIO5 | User button KEY2 | Active low, 10K pull-up |
+| D5 / A5 | GPIO6 | Battery ADC enable (ADC_EN) | Active high; drives the U17 TPS22916 load switch |
+| D6 | GPIO43 | Panel power enable (PWR_EN) | Active high, 100K pull-down; drives the 3.3 V panel rail |
+| D7 | GPIO44 | Panel SPI chip select (SPI0_CS) | |
+| D8 | GPIO7 | Panel SPI clock (SPI0_CLK) | |
+| D9 | GPIO8 | Not connected to the panel | No MISO on EE04 |
+| D10 | GPIO9 | Panel SPI data out (SPI0_MOSI) | |
+| D11 | GPIO38 | Panel reset (EDP_RES) | |
+| D12 | GPIO39 | Onboard font chip select (SPI1_CS0) | Reserved; do not reuse |
+| D13 | GPIO40 | Onboard SPI flash select (SPI1_CS1) | Reserved; do not reuse |
+| D16 | GPIO10 | Panel data/command (EDP_DC) | |
+| EN | EN | Reset button (SW2) | Wired to the XIAO EN pin |
+
+</div>
 
 :::tip
 
@@ -92,9 +149,9 @@ This version XIAO ePaper Display Board(ESP32-S3) - EE04 does not support NFC fun
 
 :::
 
-### Supported ePaper
+### Supported ePaper Displays for EE04
 
-#### 24-Pin Connector
+#### 24-Pin Connector for EE04
 
 - [1.54-inch ePaper - Monochrome 200x200](https://www.seeedstudio.com/1-54-Monochrome-ePaper-Display-with-200x200-Pixels-p-5776.html)
 - [2.13-inch ePaper - Monochrome 122x250](https://www.seeedstudio.com/2-13-Monochrome-ePaper-Display-with-122x250-Pixels-p-5778.html)
@@ -108,7 +165,7 @@ This version XIAO ePaper Display Board(ESP32-S3) - EE04 does not support NFC fun
 - [7.5-inch ePaper - Monochrome 800x480](https://www.seeedstudio.com/7-5-Monochrome-ePaper-Display-with-800x480-Pixels-p-5788.html)
 - [7.5-inch ePaper - Tri-Color 800x480](https://www.seeedstudio.com/7-5-3-Color-SPI-ePaper-Display-p-6399.html)
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/37.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/37.png" alt="XIAO ePaper Display Board EE04 24-pin FPC connector and jumper position" style={{width:800, height:'auto'}}/></div>
 
 :::tip
 When using the XIAO ePaper Display Board, make sure to set the jumper according to the ePaper display type:
@@ -119,11 +176,11 @@ When using the XIAO ePaper Display Board, make sure to set the jumper according 
 
 :::
 
-#### 50-Pin Connector
+#### 50-Pin Connector for EE04
 
 - [7.3-inch Spectra6 ePaper](https://www.seeedstudio.com/7-3inch-Six-Color-eInk-ePaper-Display-with-800x480-Pixels-p-6567.html)
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/36.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/36.png" alt="XIAO ePaper Display Board EE04 50-pin FPC connector and jumper position" style={{width:800, height:'auto'}}/></div>
 :::tip
 When using the XIAO ePaper Display Board, make sure to set the jumper according to the ePaper display type:
 - For 50 Pin ePaper displays → set the jumper to 50 Pin
@@ -132,24 +189,28 @@ When using the XIAO ePaper Display Board, make sure to set the jumper according 
 
 :::
 
-### Buttons
+### Buttons on XIAO ePaper Display Board EE04
 
 The EE04 is equipped with 1 reset button and 3 user-programmable buttons, providing flexibility for user interaction and project customization.
 
-| Button | GPIO | Function |
-|--------|------|----------|
-| KEY0 | GPIO2_D1/A1 | User button (Programmable) |
-| KEY1 | GPIO3_D2/A2 | User button (Programmable) |
-| KEY2 | GPIO5_D4/A4 | User button (Programmable) |
-| RESET | - | Reset button |
+<div class="table-center">
+
+| Button | Pin label | GPIO | Function | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| KEY0 | D1 / A1 | GPIO2 | User button (Programmable) | Active low, 10K pull-up, 100 nF debounce |
+| KEY1 | D2 / A2 | GPIO3 | User button (Programmable) | Active low, 10K pull-up, 100 nF debounce |
+| KEY2 | D4 / A4 | GPIO5 | User button (Programmable) | Active low, 10K pull-up, 100 nF debounce |
+| RESET | EN | EN | Reset button (SW2) | Wired to the XIAO EN pin |
+
+</div>
 
 :::note
 The user buttons are programmable and can be configured for various functions such as page switching, mode selection, or triggering specific actions in your ePaper project.
 :::
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/39.jpg" style={{width:700, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/39.jpg" alt="XIAO ePaper Display Board EE04 user buttons and reset button" style={{width:700, height:'auto'}}/></div>
 
-### Jumper Cap Selection
+### Jumper Cap Selection for EE04
 
 The EE04 supports both 24-pin and 50-pin ePaper displays. Use the jumper cap to select the correct pin configuration for your display:
 
@@ -160,9 +221,13 @@ The EE04 supports both 24-pin and 50-pin ePaper displays. Use the jumper cap to 
 Make sure the jumper cap is correctly positioned according to your ePaper display pin count. Incorrect jumper cap placement may cause display issues or damage the screen.
 :::
 
-### Battery Connector
+### Battery Connector on EE04
 
 The board features a JST 2.0mm battery connector with a power switch, allowing you to power the device with a 3.7V lithium battery for portable applications. The built-in charging IC enables battery charging via USB Type-C.
+
+:::note
+The onboard charger is the SY6974B (U12). The schematic does not show its control signals (SY_SCL/SY_SDA/SY_INT) connected to any XIAO GPIO, and GPIO40 is wired to the onboard SPI flash (SPI1_CS1), so do not reuse GPIO40 or GPIO41 for I2C.
+:::
 
 When the device is powered by battery, the following phenomena are inherent normal behaviors of the SenseCraft Seeedash firmware itself.
 
@@ -170,7 +235,7 @@ When the device is powered by battery, the following phenomena are inherent norm
 - Battery life depends on refresh frequency (typically 3-month on a full charge with default settings)
 - The device will display a low battery icon in the top-right corner when the battery level is below 20%
 
-## Getting Started with SenseCraft Seeedash 
+## Getting Started with SenseCraft Seeedash
 
 This section will guide you through connecting your EE04 to the SenseCraft Seeedash platform, allowing you to easily update the screen content wirelessly.
 
@@ -181,12 +246,12 @@ This section will guide you through connecting your EE04 to the SenseCraft Seeed
 :::caution
 **No welcome screen on first power-up? That is normal.** Because the EE04 supports multiple ePaper panels, the factory firmware is not pre-flashed for any specific screen. When you connect a screen and power on a brand-new board, the display will most likely stay blank — this does **not** mean the board or screen is broken. You need to flash the SenseCraft Seeedash firmware matching your screen model first (Step 2 below); the welcome and Network Configuration interfaces will appear after flashing.
 :::
-### Equipment Installation
+### Equipment Installation for EE04
 
 **Step 1. Connect the Screen and Board**
 Carefully connect the FPC cable of your ePaper screen to the connector on the EE04 driver board. Ensure the locking mechanism is secure.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/Connect.gif" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/Connect.gif" alt="Connecting the ePaper FPC cable to the XIAO ePaper Display Board EE04" style={{width:800, height:'auto'}}/></div>
 
 **Step 2. Flash the HMI Firmware for Your Screen**
 
@@ -202,63 +267,66 @@ Keep the EE04 board connected to your computer with a USB Type-C **data** cable 
 If no serial port appears, press the **RESET** button on the board and try again. Also make sure your USB-C cable supports data transfer, not charging only.
 :::
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/HMI_7.png" style={{width:800,height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/HMI_7.png" alt="Selecting XIAO EE04 DIY Kit in the SenseCraft Seeedash Firmware Flasher" style={{width:800,height:'auto'}}/></div>
 
 **Step 3. Enter Network Configuration Mode**
 Once the firmware flashing is complete, the board reboots automatically. The screen first shows the welcome image, then refreshes to the Network Configuration interface. This indicates the device is ready to connect to Wi-Fi.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/HMI_1.png" style={{width:300,height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/HMI_1.png" alt="EE04 network configuration screen" style={{width:300,height:'auto'}}/></div>
 
 
-### Network Configuration
+### Network Configuration for EE04
 
 **Step 4. Configure Wi-Fi via Mobile Phone**
 Use your mobile phone to scan the QR code displayed on the screen. Follow the prompts on your phone to enter your local Wi-Fi SSID and password to connect the EE04 to the internet.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/Step_4.png" style={{width:600,height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/Step_4.png" alt="Scanning the QR code to configure Wi-Fi" style={{width:600,height:'auto'}}/></div>
 
 **Step 5. Obtain Pair Code**
 Once the network configuration is successful, the screen will refresh again and display a unique **Pair Code**. You will need this code for the next step.
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/HMI_2.png" style={{width:300,height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/HMI_2.png" alt="EE04 pair code screen" style={{width:300,height:'auto'}}/></div>
 
-### Platform Binding & Update
+### Platform Binding & Update on EE04
 
 **Step 6. Bind Device on SenseCraft Seeedash**
 Go to the [SenseCraft Seeedash Platform](https://sensecraft.seeed.cc/hmi/device). Log in to your account. Navigate to the device management section and select "New Device". Enter the Pair Code displayed on your E-ink screen.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/9.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/9.png" alt="Adding a new device on SenseCraft Seeedash" style={{width:800, height:'auto'}}/></div>
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/8.png" style={{width:500, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/8.png" alt="Entering the pair code on SenseCraft Seeedash" style={{width:500, height:'auto'}}/></div>
 
 **Step 7. Create and Push New Interface**     
 On the SenseCraft Seeedash platform, select the template suitable for the 7.5-inch screen to create a new interface or upload an image.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/10.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/10.png" alt="Creating a new UI on SenseCraft Seeedash" style={{width:800, height:'auto'}}/></div>
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/HMI_5.png" style={{width:500, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/HMI_5.png" alt="Selecting the 7.5-inch screen template on SenseCraft Seeedash" style={{width:500, height:'auto'}}/></div>
 
 **Step 8. Apply your images**
 Once finished, click the "Apply" button and select your EE04 device.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/HMI_6.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/HMI_6.png" alt="Applying the image to the EE04 device" style={{width:800, height:'auto'}}/></div>
 
 **Step 9. Display on the screen**
 Finally the EE04 will receive the data and refresh the 7.5-inch screen with your new content.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/HMI_4.png" style={{width:300, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/HMI_4.png" alt="EE04 displaying the new image" style={{width:300, height:'auto'}}/></div>
 
 
 ## Getting Started with Arduino
 
-### Install Seeed GFX2 Library
+### Install Seeed_GFX2 Library for EE04
+
+<Tabs>
+<TabItem value="gui" label="Arduino IDE" default>
 
 :::tip
 This library has the same function as the TFT library and is **not** compatible with it. If you have installed the TFT library or other similar display libraries, please uninstall them first.
 :::
 
-Download and install the Seeed GFX2 library from GitHub.
+**Step 1.** Download the Seeed_GFX2 library from GitHub.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/14.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/14.png" alt="Downloading Seeed_GFX2 from GitHub" style={{width:800, height:'auto'}}/></div>
 
 <div align="center">
 <a href="https://github.com/Seeed-Studio/Seeed_GFX2" target="_blank">
@@ -266,32 +334,84 @@ Download and install the Seeed GFX2 library from GitHub.
 </a>
 </div>
 
-After downloading the library, go to **Sketch** -> **Include Library** -> **Add .ZIP Library** and select the downloaded library.
+**Step 2.** Go to **Sketch > Include Library > Add .ZIP Library** and select the downloaded library.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/15.png" style={{width:500, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/15.png" alt="Arduino IDE Add .ZIP Library dialog" style={{width:500, height:'auto'}}/></div>
 
+</TabItem>
+<TabItem value="cli" label="CLI">
 
-### Configure and burn the program
+**Step 1.** Install the ESP32 board package (compile-verified with `esp32:esp32` 3.3.10):
 
-As shown in the image, navigate to the example through this menu:
+```bash
+arduino-cli config init
+arduino-cli config add board_manager.additional_urls https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+arduino-cli core update-index
+arduino-cli core install esp32:esp32
+```
+
+**Step 2.** Install Seeed_GFX2 from GitHub. It is not in the Arduino Library Manager index; the repository has release tag `v1.0.0`:
+
+```bash
+arduino-cli lib install --git-url https://github.com/Seeed-Studio/Seeed_GFX2.git#v1.0.0
+```
+
+</TabItem>
+</Tabs>
+
+### Configure and Upload the EE04 HelloWorld Example
+
+<Tabs>
+<TabItem value="gui" label="Arduino IDE" default>
+
+**Step 1.** Open the example through this menu:
 File → Examples → Seeed_GFX2 → ePaper Displays → Expansion Board Series → ESP32 Series → XIAO ePaper Display Board - EE04 → 7.5-inch ePaper - Monochrome 800x480 → 7_5_inch_Monochrome_HelloWorld
 
 :::note
 This guide uses the **7.5-inch Monochrome ePaper (800 x 480)** as the example. If you have a different screen, open the example folder that matches your own panel model under `EE04` instead.
 :::
 
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/GFX2_EE04_demo_1.png" alt="Seeed_GFX2 EE04 examples in the Arduino IDE Examples menu" style={{width:800, height:'auto'}}/></div>
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/GFX2_EE04_demo_1.png" style={{width:800, height:'auto'}}/></div>
+**Step 2.** Select the board under **Tools > Board > XIAO ESP32S3 Plus** and your serial port under **Tools > Port**.
 
-After that, go to **Tools** -> **Board** -> **XIAO ESP32S3 Plus** and **Tools** -> **Port** -> **Select the port your board is connected to**. 
+**Step 3.** Enable PSRAM under **Tools > PSRAM > OPI PSRAM**.
 
-Note that PSRAM must be enabled.
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/17.png" style={{width:400, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE02/17.png" alt="Selecting OPI PSRAM in the Arduino IDE Tools menu" style={{width:400, height:'auto'}}/></div>
 
-Then click **Upload** to upload the code.
-Now you will see the feedback in your epaper screen! Following is the result of the HelloWorld example.
+**Step 4.** Click **Upload**.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/GFX2_EE04_demo.png" style={{width:300, height:'auto'}}/></div>
+</TabItem>
+<TabItem value="cli" label="CLI">
+
+**Step 1.** Open a terminal in the example folder inside the Seeed_GFX2 library and compile the sketch:
+
+```bash
+arduino-cli compile --fqbn "esp32:esp32:XIAO_ESP32S3_Plus:PSRAM=opi" .
+```
+
+**Step 2.** Upload the sketch to the board:
+
+```bash
+arduino-cli upload -p <PORT> --fqbn "esp32:esp32:XIAO_ESP32S3_Plus:PSRAM=opi" .
+```
+
+**Step 3.** Open the serial monitor at 115200 baud:
+
+```bash
+arduino-cli monitor -p <PORT> -c baudrate=115200
+```
+
+:::note
+`PSRAM=opi` in the FQBN is equivalent to selecting **Tools > PSRAM > OPI PSRAM** in the Arduino IDE.
+:::
+
+</TabItem>
+</Tabs>
+
+Now you will see the feedback on the ePaper screen. The following is the result of the HelloWorld example.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/GFX2_EE04_demo.png" alt="HelloWorld example output on the 7.5-inch ePaper display" style={{width:300, height:'auto'}}/></div>
 
 ## Software Overview
 
@@ -303,6 +423,12 @@ Basic Button Reading Example
 This example demonstrates how to detect button presses and print messages to the serial monitor.
 
 ```cpp
+/*
+ * Board     : Seeed Studio XIAO ePaper Display Board EE04
+ * FQBN      : esp32:esp32:XIAO_ESP32S3_Plus:PSRAM=opi
+ * Libraries : Arduino ESP32 core only
+ * Baud      : 115200
+ */
 // reTerminal E Series - Button Test
 // Based on hardware schematic
 
@@ -384,6 +510,32 @@ void loop() {
 }
 ```
 
+#### Expected Output
+
+```text title="Expected serial output"
+=================================
+Press any button to see output
+
+Setup complete. Ready to detect button presses...
+KEY0 (GPIO2) pressed!
+KEY0 (GPIO2) released!
+KEY1 (GPIO3) pressed!
+KEY1 (GPIO3) released!
+KEY2 (GPIO5) pressed!
+KEY2 (GPIO5) released!
+```
+
+```text title="AI Prompt: Adapt this demo"
+You are helping me modify Arduino firmware for Seeed Studio XIAO ePaper Display Board EE04.
+Board facts:
+- FQBN: esp32:esp32:XIAO_ESP32S3_Plus:PSRAM=opi
+- Key constraints: user buttons KEY0/KEY1/KEY2 = GPIO2/GPIO3/GPIO5, active low (INPUT_PULLUP); panel power enable GPIO43 is active high
+- Serial baud rate: 115200
+Start from "### User Buttons on XIAO ePaper Display Board(ESP32-S3) - EE04" on https://wiki.seeedstudio.com/epaper_ee04.md
+My change: [describe what you want to build]
+Compile with arduino-cli before giving me the final code.
+```
+
 ### User Battery on XIAO ePaper Display Board(ESP32-S3) - EE04
 
 When operating on battery power:
@@ -399,9 +551,15 @@ If you want to write some code by yourself to read battery voltage, it will be m
 :::
 
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/ee04battery.jpg" style={{width:700, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Epaper/EE04/ee04battery.jpg" alt="XIAO ePaper Display Board EE04 battery connector and power switch" style={{width:700, height:'auto'}}/></div>
 
 ```cpp
+/*
+ * Board     : Seeed Studio XIAO ePaper Display Board EE04
+ * FQBN      : esp32:esp32:XIAO_ESP32S3_Plus:PSRAM=opi
+ * Libraries : Arduino ESP32 core only
+ * Baud      : 115200
+ */
 #define VOLTAGE_PIN A0 //GPIO1
 #define ADC_ENABLE_PIN A5 //GPIO6
 
@@ -418,7 +576,9 @@ void setup() {
 void loop() {
   analogReadResolution(12); 
   int adcValue = analogRead(VOLTAGE_PIN);
-  float voltage = (adcValue / 4096.0) *7.16;
+  // A0/GPIO1 sees VBAT through a 10K/10K divider (ratio 2.0);
+  // 12-bit ADC full scale is 3.3 V: (adcValue / 4095.0) * 3.3 * 2.0
+  float voltage = (adcValue / 4095.0) * 3.3 * 2.0;
   Serial.print("ADC Value: ");
   Serial.print(adcValue);
   Serial.print(" Voltage: ");
@@ -428,11 +588,80 @@ void loop() {
 }
 ```
 
+#### Expected Output
+
+```text title="Expected serial output"
+ADC Value: 2048 Voltage: 3.300 V
+ADC Value: 2050 Voltage: 3.303 V
+```
+
+The printed values follow `(adcValue / 4095.0) * 3.3 * 2.0` and change with the battery voltage.
+
+```text title="AI Prompt: Adapt this demo"
+You are helping me modify Arduino firmware for Seeed Studio XIAO ePaper Display Board EE04.
+Board facts:
+- FQBN: esp32:esp32:XIAO_ESP32S3_Plus:PSRAM=opi
+- Key constraints: battery ADC on A0/GPIO1 with enable A5/GPIO6 HIGH while sampling; formula (adcValue / 4095.0) * 3.3 * 2.0
+- Serial baud rate: 115200
+Start from "### User Battery on XIAO ePaper Display Board(ESP32-S3) - EE04" on https://wiki.seeedstudio.com/epaper_ee04.md
+My change: [describe what you want to build]
+Compile with arduino-cli before giving me the final code.
+```
+
+## Troubleshooting
+
+### Q1: Why is the display blank on a brand-new XIAO ePaper Display Board EE04?
+
+The EE04 supports many panels, so the factory firmware is not pre-flashed for a specific screen. When you connect a screen and power on a brand-new board, the display will most likely stay blank — this does not mean the board or screen is broken.
+
+- Flash the SenseCraft Seeedash firmware that matches your screen model first: open **Tools > Firmware Flasher** on the SenseCraft Seeedash platform, select **XIAO EE04 DIY Kit**, and choose the entry for your panel.
+- Check that the jumper cap matches the panel connector (24-pin or 50-pin).
+
+### Q2: Why does the sketch upload fail in Arduino IDE?
+
+The most common cause is a wrong board, port, or cable setting.
+
+- Select **Tools > Board > XIAO ESP32S3 Plus** and the correct port under **Tools > Port**.
+- Use a USB-C cable that supports data transfer, not charging only.
+- Press the **RESET** button on the board and try again.
+- Enable **Tools > PSRAM > OPI PSRAM** before uploading.
+
+### Q3: Why is the panel still blank after uploading a Seeed_GFX2 example?
+
+- Check the FPC cable is inserted in the correct orientation and locked in the connector.
+- Verify the jumper cap matches the panel connector (24-pin or 50-pin); a wrong jumper setting can give a blank display or damage the panel.
+- Open the Seeed_GFX2 example that matches your exact panel model under `XIAO ePaper Display Board - EE04`.
+- Enable **Tools > PSRAM > OPI PSRAM**.
+- For custom raw-SPI sketches without Seeed_GFX2, drive GPIO43 (PWR_EN) HIGH before talking to the panel; Seeed_GFX2 does this for you.
+
+### Q4: Why does the battery voltage reading look wrong?
+
+- Use the 12-bit formula `(adcValue / 4095.0) * 3.3 * 2.0`; A0/GPIO1 sees the battery through a 10K/10K divider (ratio 2.0).
+- Drive A5/GPIO6 (ADC_EN) HIGH while sampling; it enables the TPS22916 load switch that feeds the divider.
+
+### Q5: Why does a 7.3-inch Spectra 6 panel take 30–40 s to refresh?
+
+This is normal for Spectra 6 color panels (measured about 36.5 s per refresh), not a hang. Allow for this time in timeouts and UI design.
+
+```text title="AI Prompt: Debug XIAO ePaper Display Board EE04 issues"
+You are helping me troubleshoot Seeed Studio XIAO ePaper Display Board EE04.
+Board facts:
+- FQBN: esp32:esp32:XIAO_ESP32S3_Plus:PSRAM=opi
+- Key constraints: OPI PSRAM must be enabled; jumper cap must match the 24-pin or 50-pin panel; panel power enable GPIO43 is active high
+Reference doc: https://wiki.seeedstudio.com/epaper_ee04.md
+What I ran: [command or sketch name]
+What happened: [paste the full serial log here]
+Identify the likely cause and give a minimal fix to test.
+```
+
 ## Resources
 
 - **[PDF]** [Seeed Studio XIAO ePaper Display EE04 Schematic](https://files.seeedstudio.com/wiki/Epaper/EE04/XIAO_ePaper_Display_Board_EE04_SCH_V1.2.pdf)
 - **[PDF]** [Seeed Studio XIAO ePaper Display EE04 Grabcad 3D File](https://grabcad.com/library/xiao-epaper-display-board-esp32-s3-ee04-1)
 - **[ZIP]** [Seeed Studio XIAO ePaper Display EE04 SCH&PCB](https://files.seeedstudio.com/wiki/Epaper/EE04/XIAO_ePaper_Display_Board_EE04_V1.2_SCH&PCB.zip)
+- **[PDF]** [Seeed Studio XIAO ePaper Display EE04 Schematic V1.4](https://files.seeedstudio.com/wiki/Epaper/EE04/XIAO%20ePaper%20Display%20Board%20EN04_V1.4.pdf)
+- **[ZIP]** [Seeed Studio XIAO ePaper Display EE04 SCH&PCB V1.4](https://files.seeedstudio.com/wiki/Epaper/EE04/XIAO%20ePaper%20Display%20Board%20EN04_V1.4.zip)
+- **[GitHub]** [Seeed_GFX2 Library](https://github.com/Seeed-Studio/Seeed_GFX2)
 
 
 
