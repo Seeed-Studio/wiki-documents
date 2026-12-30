@@ -961,7 +961,7 @@ function generateJetsonIndex({ siteUrl, baseUrl, outDir, docsById, emittedByPerm
     const rel = String(doc.id || '')
       .replace(/^Edge\/NVIDIA_Jetson\//, '')
       .replace(/^FAQ\/Jetson\//, 'FAQ/');
-    const top = rel.includes('/') ? rel.split('/')[0] : 'FAQ';
+    const top = rel.includes('/') ? rel.split('/')[0] : '';
     const match = JETSON_SECTIONS.find(([dir]) => dir === top);
     if (match) {
       buckets.get(match[1]).push(entry);
@@ -981,7 +981,7 @@ function generateJetsonIndex({ siteUrl, baseUrl, outDir, docsById, emittedByPerm
     '',
     '- Jetson Orin Nano / Orin NX ship as either a Developer Kit (module + carrier board + NVMe support) or a module-only part that needs a third-party carrier; confirm which one the page describes before following a flashing guide.',
     '- JetPack pins the L4T kernel, CUDA, TensorRT and DeepStream versions together. Match the JetPack/L4T pair stated on the product page before installing any SDK; mixing a 5.x package into a 6.x image breaks the driver stack.',
-    '- reComputer J4012 (Orin NX 16GB) and J3011 (Orin NX 8GB) share a carrier but not a power budget; check the DC jack rating and barrel-plug polarity on the getting-started page before powering an NVMe plus GMSL camera build.',
+    '- reComputer J4012 (Orin NX 16GB) and J4011 (Orin NX 8GB) share a carrier but not a power budget; check the DC jack rating and barrel-plug polarity on the getting-started page before powering an NVMe plus GMSL camera build.',
     '- GMSL cameras need a matching deserializer board and the `argus` / `nvarguscamerasrc` pipeline; USB or MIPI CSI examples do not transfer directly.',
   ];
   appendGuardrailLines(lines, pageGuardrails);
