@@ -53,7 +53,6 @@ The Seeed Studio XIAO CH32X035 provides digital I/O on D0 through D10. These exa
 - Seat the Seeed Studio XIAO CH32X035 on the Grove Base for XIAO.
 - Connect the Grove LED to **A0/D0**.
 
-<div style={{textAlign:'center'}}>{/* Image: grove-led-wiring.png. Grove LED connected to the A0/D0 Grove socket. */}</div>
 
 ### Software Implementation
 
@@ -76,7 +75,6 @@ void loop() {
 
 **Step 2.** Hold **R** while connecting USB-C to power on, or hold **R** for about 2 seconds while a sketch that supports this feature is running. When **XIAO035BOOT** appears, click **Upload** in Arduino IDE. See [Enter upload mode with R](/xiao-ch32x035-getting-started#upload-with-r-button).
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
 The external LED lights for about 500 ms and turns off for about 500 ms.
 
@@ -94,7 +92,6 @@ The external LED lights for about 500 ms and turns off for about 500 ms.
 
 Seat the Seeed Studio XIAO CH32X035 on the Seeed Studio Expansion Base for XIAO. Its active-low **USER** button connects to D1.
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-user-button.png. XIAO mounted on the Expansion Base for XIAO with the USER button and XIAO green LED labeled. */}</div>
 
 ### Software Implementation
 
@@ -135,11 +132,10 @@ void loop() {
 
 **Step 2.** Hold **R** while connecting USB-C to power on, or hold **R** for about 2 seconds while a sketch that supports this feature is running. When **XIAO035BOOT** appears, click **Upload** in Arduino IDE. See [Enter upload mode with R](/xiao-ch32x035-getting-started#upload-with-r-button).
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
 Hold the Expansion Base for XIAO **USER** button to light the XIAO green user LED. Release it to turn the LED off.
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-user-button-result.png. Green user LED lit while the Expansion Base for XIAO USER button is held. */}</div> -->
+-->
 
 ## Digital as PWM
 
@@ -157,7 +153,6 @@ The Seeed Studio Expansion Base for XIAO has a buzzer on D3. Press its USER butt
 
 Mount the Seeed Studio XIAO CH32X035 on the Seeed Studio Expansion Base for XIAO. The **USER** button uses D1 and the passive buzzer uses D3.
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-buzzer-location.png. Expansion Base for XIAO USER button and onboard buzzer locations. */}</div>
 
 ### Software Implementation
 
@@ -211,11 +206,9 @@ void loop() {
 
 **Step 2.** Hold **R** while connecting USB-C to power on, or hold **R** for about 2 seconds while a sketch that supports this feature is running. When **XIAO035BOOT** appears, click **Upload** in Arduino IDE. See [Enter upload mode with R](/xiao-ch32x035-getting-started#upload-with-r-button).
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
 Repeatedly press and release **USER**. The buzzer sounds while you hold the button and stops when you release it.
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-buzzer-result.gif. Show the USER button being pressed and released. */}</div>
 
 ## Analog
 
@@ -234,7 +227,6 @@ The Seeed Studio XIAO CH32X035 provides A0 through A3 for external analog input.
 - Mount the Seeed Studio XIAO CH32X035 on the Grove Base for XIAO.
 - Connect the rotary angle sensor to **A0/D0**.
 
-<div style={{textAlign:'center'}}>{/* Image: rotary-a0-wiring.png. Rotary angle sensor plugged into the A0/D0 Grove socket. */}</div>
 
 ### Software Implementation
 
@@ -255,7 +247,6 @@ void loop() {
 
 **Step 2.** Hold **R** while connecting USB-C to power on, or hold **R** for about 2 seconds while a sketch that supports this feature is running. When **XIAO035BOOT** appears, click **Upload** in Arduino IDE. See [Enter upload mode with R](/xiao-ch32x035-getting-started#upload-with-r-button).
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
 **Next,** open Serial Monitor at **115200**.
 
@@ -281,9 +272,7 @@ Use a USB-to-UART adapter with **3.3 V logic**.
   </table>
 </div>
 
-<div style={{textAlign:'center'}}>{/* Image: uart-receive-connections.png. Center a pin-to-pin diagram showing adapter TX to D7/RX, adapter RX to D6/TX, and GND to GND. */}</div>
 
-<div style={{textAlign:'center'}}>{/* Image: uart-receive-wiring.png. Adapter TX to D7/RX, adapter RX to D6/TX, and GND to GND, with VCC disconnected and the XIAO powered over USB-C. */}</div>
 
 ### Software Implementation
 
@@ -323,7 +312,6 @@ void loop() {
 
 **Step 2.** Hold **R** while connecting USB-C to power on, or hold **R** for about 2 seconds while a sketch that supports this feature is running. When **XIAO035BOOT** appears, click **Upload** in Arduino IDE. See [Enter upload mode with R](/xiao-ch32x035-getting-started#upload-with-r-button).
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
 **Step 3.** Power the XIAO via USB-C first, then plug the USB-to-UART adapter into your computer.
 
@@ -339,7 +327,6 @@ With USB CDC enabled, the XIAO appears as a USB serial port (a COM port on Windo
 
 :::
 
-<div style={{textAlign:'center'}}>{/* Image: uart-receive-result.png. Adapter terminal sending CH32 hello and XIAO Serial Monitor showing the received line. */}</div>
 
 ## I²C
 
@@ -357,7 +344,6 @@ The default I²C bus uses D4 for SDA and D5 for SCL. The Expansion Base for XIAO
 
 Mount the Seeed Studio XIAO CH32X035 on the Seeed Studio Expansion Base for XIAO. The OLED and PCF8563 share the same I²C bus.
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-rtc-wiring.png. Center a photo of the Seeed Studio XIAO CH32X035 mounted on the expansion base. */}</div>
 
 ### Software Implementation
 
@@ -367,7 +353,6 @@ Mount the Seeed Studio XIAO CH32X035 on the Seeed Studio Expansion Base for XIAO
 
 - **U8g2**
 
-<div style={{textAlign:'center'}}>{/* Image: arduino-library-manager-u8g2.png. Show the U8g2 entry in Arduino IDE Library Manager. */}</div>
 
 You can also download the ZIP for the latest release from the links below. In Arduino IDE, select **Sketch > Include Library > Add .ZIP Library...** and choose the downloaded ZIP.
 
@@ -397,11 +382,11 @@ void loop() {}
 
 **Step 3.** Hold **R** while connecting USB-C to power on, or hold **R** for about 2 seconds while a sketch that supports this feature is running. When **XIAO035BOOT** appears, click **Upload** in Arduino IDE. See [Enter upload mode with R](/xiao-ch32x035-getting-started#upload-with-r-button).
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
 The screen displays `CH32 hello world` on one line with the correct orientation.
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-oled-result.png. OLED showing CH32 hello world in the correct orientation. */}</div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/pin-multiplexing/pm-03-oled-hello-world.jpg" alt="OLED displaying CH32 hello world on one line" style={{width:380, maxWidth:'100%', height:'auto'}}/></div>
+
 
 #### Display RTC time on the OLED
 
@@ -459,16 +444,16 @@ void loop() {
 
 **Step 3.** Hold **R** while connecting USB-C to power on, or hold **R** for about 2 seconds while a sketch that supports this feature is running. When **XIAO035BOOT** appears, click **Upload** in Arduino IDE. See [Enter upload mode with R](/xiao-ch32x035-getting-started#upload-with-r-button).
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
 - **First line:** `CH32 hello world`.
 - **Second line:** The RTC time starts at `12:00:00` and advances once per second.
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/pin-multiplexing/pm-04-oled-rtc-time.jpg" alt="OLED showing CH32 hello world and the RTC time" style={{width:380, maxWidth:'100%', height:'auto'}}/></div>
 
 :::note Starting time
 To change the starting time, edit `setHour()`, `setMinut()`, and `setSecond()`. The sketch sets the starting time on every boot.
 :::
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-rtc-result.png. OLED retaining CH32 hello world with HH:MM:SS underneath. */}</div>
 
 ## SPI
 
@@ -488,15 +473,12 @@ The Expansion Base for XIAO microSD slot uses the XIAO SPI bus and D2 as its chi
 - Insert a FAT16 or FAT32 microSD card. This example was tested with an **8 GB FAT32** card.
 - The slot uses **D2/CS**, **D8/SCK**, **D9/MISO**, and **D10/MOSI**.
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-microsd-slot.png. Back of the Expansion Base for XIAO with the microSD slot and insertion orientation visible. */}</div>
 
 ### Software Implementation
 
 **Step 1.** In Arduino IDE's **Library Manager**, install the latest **SdFat** by Bill Greiman and **U8g2**.
 
-<div style={{textAlign:'center'}}>{/* Image: arduino-library-manager-sdfat.png. Show the SdFat entry by Bill Greiman. */}</div>
 
-<div style={{textAlign:'center'}}>{/* Image: arduino-library-manager-u8g2.png. Show the U8g2 entry. */}</div>
 
 You can also download the ZIP files below and install them using **Sketch > Include Library > Add .ZIP Library...** in Arduino IDE.
 
@@ -583,7 +565,6 @@ void loop() {
 
 **Step 3.** Hold **R** while connecting USB-C to power on, or hold **R** for about 2 seconds while a sketch that supports this feature is running. When **XIAO035BOOT** appears, click **Upload** in Arduino IDE. See [Enter upload mode with R](/xiao-ch32x035-getting-started#upload-with-r-button).
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
 **Next,** open Serial Monitor at **115200**.
 
@@ -591,7 +572,8 @@ void loop() {
 - **Serial Monitor:** microSD read/write: PASS.
 - **If the file exists:** The sketch displays File exists and preserves the existing file.
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-microsd-result.png. OLED showing microSD R/W, CH32-01.TXT, and PASS. */}</div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/pin-multiplexing/pm-05-microsd-result.jpg" alt="Successful microSD read/write test showing PASS" style={{width:380, maxWidth:'100%', height:'auto'}}/></div>
+
 
 ## Tech Support & Product Discussion
 
