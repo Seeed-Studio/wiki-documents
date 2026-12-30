@@ -9,7 +9,7 @@ keywords:
   - network stack
   - LoRa mesh
   - transport-agnostic
-image: https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/L2First.png
+image: https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/reticulum-nodes.png
 slug: /reticulum_l2_pro_reticulous
 sku: 100029766
 sidebar_position: 1
@@ -25,10 +25,12 @@ url: https://wiki.seeedstudio.com/reticulum_l2_pro_reticulous/
 
 ## What is Reticulum?
 
-[Reticulum](ihttps://reticulum.network/) is a transport-agnostic mesh _network stack_, allowing for mesh networks going way beyond the sole use of LoRa: With Reticulum, nodes interconnect over LoRa, Wifi, bluetooth BLE, any other available type of radio (FM, AM, UHF, etc.), but also via the internet, or anything that will come in the future, _all at the same time_. 
+[Reticulum](https://reticulum.network/) is a transport-agnostic mesh _network stack_: With Reticulum, nodes interconnect over LoRa, Wifi, bluetooth BLE, any other available type of radio (FM, AM, UHF, etc.).
+
+The L2 Pro and a laptop running Reticulum can send messages directly to each other. Each device is a Reticulum node. A transport node is optional. It’s a Reticulum node that also forwards traffic for others.
 
 <div style={{textAlign:'center'}}>
-<img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/reticulumdescription.png" style={{width:900, height:'auto'}}/>
+<img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/reticulum-nodes.png" alt="An L2 Pro and a laptop communicate directly. An optional transport node forwards traffic to another Reticulum node." style={{width:900, height:'auto'}}/>
 </div>
 
 Reticulum is also different from previous attempts at LoRa-only mesh networks as it is a full _network stack_, not just a messaging protocol. Protocols and applications can be built and used with no limits _on top of_ Reticulum itself. Reticulum is truly a new [philosophy](https://reticulum.network/manual/zen.html) for mesh networks and communications, for _post-internet_ networking.
@@ -39,7 +41,7 @@ Anyone willing to explore Reticulum can do so using any computer running any OS.
 
 ## Reticulous.
 
-One simple, integrated way of connecting to Reticulum that require little-to-no prior technical knowledge is [Reticulous](https://reticulous.net/), that is the object of this quick tutorial. 
+One simple, integrated way of connecting to Reticulum that require little-to-no prior technical knowledge is [Reticulous](https://reticulous.net/).
 
 Reticulous is a fully-integrated suite for the ESP32 series of microcontrollers, running a full Reticulum stack, a graphical OS (including a web UI) and numerous easy-to-use apps to send messages, browse nomadnet pages, place voice calls, participate to voice conferences, and much much more, using lora, bluetooth and wifi.
 
@@ -52,13 +54,21 @@ Reticulous is mainly developped by Rop Gonggrijp, a Dutch pioneer of the interne
 ### Installing Reticulous on the L2 Pro
 
 
-1. Use a web browser compatible with _WebSerial_ protocol. That is FireFox with a version more recent than v.151 (previous versions require the installation of a [Webserial addon](https://addons.mozilla.org/en-US/firefox/addon/webserial-for-firefox/).), or any Chrome-based browser.
+1. Use a browser that supports _WebSerial_, such as a Chrome-based browser or a version of Firefox newer than v.151. Earlier versions of Firefox require the [WebSerial add-on](https://addons.mozilla.org/en-US/firefox/addon/webserial-for-firefox/).
 
 2. Connect your browser to the [reticulous website](https://reticulous.net), click _"flashing"_ and the link [open flashmon](https://reticulous.net/flashmon/), or connect directly to [flashmon](https://reticulous.net/flashmon/), the flashing application for Reticulous.
 
 <div style={{textAlign:'center'}}>
 <img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/2_reticulous-flashing.png" style={{width:600, height:'auto'}}/>
 </div>
+
+In Flashmon, open _"Settings"_ (the gear icon) and set _"Build"_ to _"dev"_. A stable build may not yet be available for the L2 Pro.
+
+<div style={{textAlign:'center'}}>
+<img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/flashmon-settings-dev.png" alt="Flashmon Settings with Build set to dev" style={{width:300, height:'auto'}}/>
+</div>
+
+Always use the latest _dev_ build of Reticulous. It supports Reticulum 1.6.2, which introduced breaking changes. Older builds of Reticulous may temporarily be unable to connect to the wider Reticulum network.
 
 3. Make sure your device is connected via USB. you may have to authorize the browser to _access the serial port_ in different ways, depending on the browser and your OS. 
 
@@ -67,6 +77,8 @@ For users of linux-based OS, your user must be added to the _dialout_ group, by 
 ```
 sudo adduser [name-of-your-user] dialout
 ``` 
+
+TIP: If flashing fails, check that the L2 Pro is in DFU mode (the screen should be black) and try Firefox for comparison. We successfully flashed the L2 Pro with Edge after switching to a computer with more complete serial driver support.
 
 <div style={{textAlign:'center'}}>
 <img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/2_L2-usb-connect.jpg" style={{width:600, height:'auto'}}/>
@@ -103,7 +115,7 @@ A useful feature of Reticulous is its webUI. One can from a web browser control 
 <img src="https://files.seeedstudio.com/wiki/SenseCAP/Reticulumn/5_reticulous-webui-LXMF.png" style={{width:900, height:'auto'}}/>
 </div>
 
-During the first 10 minutes after booting, reticulous will create a wifi network with a name starting with _"reticulous_". Connect to it, and open your web browser to https://reticulous.local (It may complain about the certificate, this is normal, just connect anyways).
+During the first 10 minutes after booting, reticulous will create a wifi network with a name starting with _"reticulous"_. Connect to it, and open your web browser to https://reticulous.local (It may complain about the certificate, this is normal, just connect anyways).
 
 Here you will be presented with the same onboarding options as if you were on the device itself: master password, wifi configuration, LoRa parameters, etc. 
 
@@ -184,7 +196,7 @@ In order to connect locally to other devices, or to build a mesh network (whethe
 
 2. Install Reticulum on the other device (or Reticulous if it's an ESP32-based device);
 
-3. Make sure both devices have either similar LoRa parameters if you want to use LoRa, or that both are using Wifi on networks that are interconnected, or that both are using the _"auto"_ interface and have their wifi or bluetooth activated, or that both have a TCP interface connecting them to the internet;
+3. Try connecting the two devices locally before joining the wider Reticulum network. Enable the _"auto"_ interface on both devices with wifi or Bluetooth turned on, or use the same LoRa parameters on both. You can also connect the devices over interconnected wifi networks or use a TCP interface on each device to connect to the internet.
 
 4. Wait until both devices have _announced_ their _destination_ to each other, and use the LXMF application on one device to click the destination of the other device, once it appeared in the "on the mesh" list, to start a chat;
 
