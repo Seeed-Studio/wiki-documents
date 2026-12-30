@@ -149,6 +149,10 @@ html[data-theme='dark'] .soarm-guide .safety-alert-content ul {
 }
 
 /* Disclosure headers respond without moving expanded content. */
+.soarm-guide :is(#record-dataset, #faq) > .notice-grid + .rebot-demo-details {
+  margin-block-start: 1rem;
+}
+
 .soarm-guide .rebot-demo-details > summary {
   border-radius: 13px;
   transition: color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
