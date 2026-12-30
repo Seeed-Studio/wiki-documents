@@ -1,7 +1,9 @@
 import React, {useEffect, useState} from 'react';
 import {useWikiT} from '../uiContext.jsx';
+import {markWelcomeInviteOpened} from '../welcomeInvite.mjs';
 import capacity from '../capacity.module.css';
 import styles from '../styles.module.css';
+import WelcomeInvite from './WelcomeInvite';
 
 const CHRISTMAS_HAT_START_MS = Date.parse('2026-12-23T00:00:00+08:00');
 const CHRISTMAS_HAT_END_MS = Date.parse('2027-01-01T00:00:00+08:00');
@@ -85,14 +87,26 @@ export default function ChatLauncher({onOpen, availability}) {
   const busy = availability?.state === 'busy';
   const slower = availability?.state === 'open' && availability.waitSeconds > 0;
   const showChristmasHat = useChristmasHat();
+  const openChat = () => {
+    if (busy) {
+      return;
+    }
+    markWelcomeInviteOpened();
+    if (typeof onOpen === 'function') {
+      onOpen();
+    }
+  };
   return (
     <>
       {busy ? <p className={capacity.note}>{t('availability.highDemand')}</p> : null}
       {slower ? <p className={capacity.note}>{t('availability.longer')}</p> : null}
+      {busy || slower ? null : (
+        <WelcomeInvite availability={availability} christmasHat={showChristmasHat} onOpenChat={openChat} />
+      )}
       <button
         type="button"
         className={[styles.launcher, busy ? capacity.launcherBusy : ''].filter(Boolean).join(' ')}
-        onClick={busy ? undefined : onOpen}
+        onClick={busy ? undefined : openChat}
         disabled={busy}
         aria-label={t('launcher.open')}>
         <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.launcherIcon}>

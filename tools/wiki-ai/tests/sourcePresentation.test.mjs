@@ -1,12 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {register} from 'node:module';
 import {describe, it} from 'node:test';
 
-await register(new URL('./jsx-loader.mjs', import.meta.url), import.meta.url);
-
-const React = (await import('react')).default;
-const {renderToStaticMarkup} = await import('react-dom/server');
 const {copyableAnswerText} = await import('../../../src/components/WikiAI/api/messageActions.mjs');
 const {
   compactSourceUrl,
@@ -15,9 +10,6 @@ const {
   readableSourceName,
   sourceDisplayName,
 } = await import('../../../src/components/WikiAI/api/sourceLabel.mjs');
-const {LOCALES, translate} = await import('../../../src/components/WikiAI/i18n.mjs');
-const {WikiUiProvider} = await import('../../../src/components/WikiAI/uiContext.jsx');
-const SourceList = (await import('../../../src/components/WikiAI/components/SourceCard.jsx')).SourceList;
 
 const GROVE = 'https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/';
 const GROVE_START = `${GROVE}#start-the-arduino-ide`;
@@ -25,14 +17,6 @@ const GROVE_QUERY = `${GROVE}?sku=110061077`;
 const PRODUCT = 'https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html';
 const PRODUCT_C3 = 'https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C3-p-5431.html';
 const PRODUCT_KIT = 'https://www.seeedstudio.com/Grove-Beginner-Kit-for-Arduino-p-110061077.html';
-
-function renderList(sources, props, locale) {
-  const list = React.createElement(SourceList, {sources, ...props});
-  const tree = locale
-    ? React.createElement(WikiUiProvider, {value: {t: (key, vars) => translate(locale, key, vars)}}, list)
-    : list;
-  return renderToStaticMarkup(tree);
-}
 
 function twentySources() {
   const sources = ['', '#start-the-arduino-ide', '#grove-beginner-kit', '#pin', '#faq'].map((hash, index) => ({
@@ -129,112 +113,49 @@ describe('source labels and groups', () => {
   });
 });
 
-describe('collapsed source list', () => {
-  it('stays collapsed for one source and opens only for that answer', () => {
-    const closed = renderList([{id: 'E1', url: GROVE}]);
-    assert.match(closed, /<button[^>]*type="button"/);
-    assert.match(closed, /aria-expanded="false"/);
-    assert.match(closed, /aria-controls="([^"]+)"/);
-    const controls = closed.match(/aria-controls="([^"]+)"/)[1];
-    assert.match(closed, new RegExp(`id="${controls.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
-    assert.match(closed, />Sources</);
-    assert.match(closed, />1</);
-    assert.equal(closed.includes(GROVE), false);
-    assert.equal(closed.includes('Grove Beginner Kit'), false);
-    const open = renderList([{id: 'E1', url: GROVE}], {defaultOpen: true});
-    assert.match(open, /aria-expanded="true"/);
-    assert.match(open, /href="https:\/\/wiki\.seeedstudio\.com\/Grove-Beginner-Kit-For-Arduino\/"/);
-    assert.match(open, />E1</);
-    assert.match(open, /Grove Beginner Kit For Arduino/);
-    assert.match(open, /class="sourceHost"/);
-    assert.match(open, /wiki\.seeedstudio\.com/);
-    const pair = renderToStaticMarkup(
-      React.createElement(
-        React.Fragment,
-        null,
-        React.createElement(SourceList, {sources: [{id: 'E1', url: GROVE}]}),
-        React.createElement(SourceList, {sources: [{id: 'E2', url: PRODUCT}], defaultOpen: true}),
-      ),
+describe('bottom sources ui removed', () => {
+  it('does not render a collapsed sources list in the answer panel', () => {
+    const panel = readFileSync(new URL('../../../src/components/WikiAI/providers/AssistantUI/index.jsx', import.meta.url), 'utf8');
+    assert.equal(panel.includes('SourceList'), false);
+    assert.equal(panel.includes('SourceCard'), false);
+    assert.match(panel, /Source: SourcePart/);
+    assert.match(panel, /'wiki-agent-sources': AgentSources/);
+    assert.match(panel, /function SourcePart\(\) \{\s*return null;/);
+    assert.match(panel, /function AgentSources\(\) \{\s*return null;/);
+    assert.match(panel, /wiki-agent-sources/);
+    const snapshot = readFileSync(new URL('../../../src/components/WikiAI/api/snapshot.mjs', import.meta.url), 'utf8');
+    assert.match(snapshot, /name: 'wiki-agent-sources'/);
+    const markdown = readFileSync(
+      new URL('../../../src/components/WikiAI/providers/AssistantUI/markdown.jsx', import.meta.url),
+      'utf8',
     );
-    assert.equal((pair.match(/aria-expanded="false"/g) || []).length, 1);
-    assert.equal((pair.match(/aria-expanded="true"/g) || []).length, 1);
-    assert.equal(renderList([]), '');
-    assert.equal(renderList(undefined), '');
+    assert.match(markdown, /messageCitationSources/);
   });
 
-  it('shows group counts for 5 and 20 sources and keeps original citation targets', () => {
-    const five = [GROVE, GROVE_START, GROVE_QUERY, PRODUCT, 'https://wiki.seeedstudio.com/Page-9/'].map((url, index) => ({
-      id: `E${index + 1}`,
-      url,
-    }));
-    const fiveHtml = renderList(five);
-    assert.equal(five.length, 5);
-    assert.match(fiveHtml, /class="sourceCount">4</);
-    assert.equal(fiveHtml.includes(GROVE_START), false);
-    const fiveOpen = renderList(five, {defaultOpen: true});
-    assert.match(fiveOpen, new RegExp(`href="${GROVE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
-    assert.match(fiveOpen, new RegExp(`href="${GROVE_START.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
-    assert.match(fiveOpen, new RegExp(`href="${GROVE_QUERY.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
-    assert.match(fiveOpen, />E1</);
-    assert.match(fiveOpen, />E2</);
-    const sources = twentySources();
-    const closed = renderList(sources);
-    assert.match(closed, />15</);
-    assert.equal(closed.includes('>20<'), false);
-    assert.equal(closed.includes('secret.pdf'), false);
-    const open = renderList(sources, {defaultOpen: true});
-    for (const source of sources) {
-      assert.match(open, new RegExp(`>E${source.id.slice(1)}<`));
-    }
-    assert.match(open, /Seeed Knowledge Base/);
-    assert.match(open, /No public link/);
-    assert.equal(open.includes('secret.pdf'), false);
-    assert.equal(open.includes('Should Not Show'), false);
-    const knowledgeOnly = renderList(sources.filter((source) => source.kind === 'knowledge-base'), {defaultOpen: true});
-    assert.equal(knowledgeOnly.includes('<a'), false);
-    assert.match(knowledgeOnly, />E19</);
-    assert.match(knowledgeOnly, />E20</);
-  });
-
-  it('shows a trusted product title and hides rejected titles', () => {
-    const html = renderList(
-      [
-        {id: 'E1', url: PRODUCT, publicTitle: 'Seeed Studio XIAO ESP32S3', title: '102010388'},
-        {id: 'E2', url: PRODUCT_C3, publicTitle: '102010388', title: 'notes.pdf'},
-        {id: 'E3', url: PRODUCT_KIT, publicTitle: 'buyer@example.com'},
-        {id: 'E4', url: 'https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/', publicTitle: 'Nice Wiki', title: 'internal-notes.pdf'},
-        {id: 'E5', kind: 'knowledge-base', url: null, publicTitle: 'Nice Catalog Name', title: 'secret.pdf'},
-      ],
-      {defaultOpen: true},
+  it('keeps trusted titles available for citation previews without a sources footer', () => {
+    const groups = groupSources([
+      {id: 'E1', url: PRODUCT, publicTitle: 'Seeed Studio XIAO ESP32S3', title: '102010388'},
+      {id: 'E2', url: PRODUCT_C3, publicTitle: '102010388', title: 'notes.pdf'},
+      {id: 'E3', url: PRODUCT_KIT, publicTitle: 'buyer@example.com'},
+      {id: 'E4', url: 'https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/', publicTitle: 'Nice Wiki', title: 'internal-notes.pdf'},
+      {id: 'E5', kind: 'knowledge-base', url: null, publicTitle: 'Nice Catalog Name', title: 'secret.pdf'},
+    ]);
+    assert.equal(groups[0].label, 'Seeed Studio XIAO ESP32S3');
+    assert.equal(sourceDisplayName({id: 'E2', url: PRODUCT_C3, publicTitle: '102010388', title: 'notes.pdf'}), 'Seeed Studio XIAO ESP32C3');
+    assert.equal(sourceDisplayName({id: 'E3', url: PRODUCT_KIT, publicTitle: 'buyer@example.com'}), 'Grove Beginner Kit for Arduino');
+    assert.equal(
+      sourceDisplayName({
+        id: 'E4',
+        url: 'https://wiki.seeedstudio.com/Wio-Terminal-Getting-Started/',
+        publicTitle: 'Nice Wiki',
+        title: 'internal-notes.pdf',
+      }),
+      'Wio Terminal Getting Started',
     );
-    assert.match(html, /Seeed Studio XIAO ESP32S3/);
-    assert.match(html, /Seeed Studio XIAO ESP32C3/);
-    assert.match(html, /Grove Beginner Kit for Arduino/);
-    assert.match(html, /Wio Terminal Getting Started/);
-    assert.equal(html.includes('102010388'), false);
-    assert.equal(html.includes('notes.pdf'), false);
-    assert.equal(html.includes('buyer@example.com'), false);
-    assert.equal(html.includes('Nice Wiki'), false);
-    assert.equal(html.includes('internal-notes.pdf'), false);
-    assert.equal(html.includes('Nice Catalog Name'), false);
-    assert.equal(html.includes('secret.pdf'), false);
-    assert.match(html, /href="https:\/\/www\.seeedstudio\.com\/XIAO-ESP32S3-p-5627\.html"/);
-  });
-
-  it('uses the five locales for the collapsed control', () => {
-    const sources = [{id: 'E1', url: GROVE}];
-    assert.equal(translate('en', 'sources.show', {count: 1}), 'Show 1 sources');
-    assert.equal(translate('zh-CN', 'sources.hide', {count: 4}), '收起 4 条参考来源');
-    for (const locale of LOCALES) {
-      const html = renderList(sources, {}, locale);
-      assert.match(html, /aria-expanded="false"/);
-      assert.equal(html.includes(translate(locale, 'sources.show', {count: 1})), true, locale);
-      assert.notEqual(translate(locale, 'sources.show', {count: 2}), 'sources.show');
-      assert.notEqual(translate(locale, 'sources.hide', {count: 2}), 'sources.hide');
-    }
-    const chinese = renderList(sources, {}, 'zh-CN');
-    assert.match(chinese, /参考来源/);
-    assert.match(chinese, /展开 1 条参考来源/);
+    assert.equal(groups.find((group) => group.kind === 'knowledge-base').sources[0].url, null);
+    assert.equal(groups.map((group) => group.label).includes('102010388'), false);
+    assert.equal(groups.map((group) => group.label).includes('notes.pdf'), false);
+    assert.equal(groups.map((group) => group.label).includes('Nice Wiki'), false);
   });
 });
 
@@ -355,11 +276,10 @@ describe('copy without confirmed citations', () => {
     assert.equal(result.includes('Seeed Knowledge Base'), false);
     assert.equal(result.trimEnd().endsWith('```'), true);
     const css = readFileSync(new URL('../../../src/components/WikiAI/styles.module.css', import.meta.url), 'utf8');
-    assert.match(css, /html\[data-theme='dark'\]\) \.sourceHost/);
-    assert.match(css, /@media \(max-width: 720px\)[\s\S]*\.sourceLine/);
+    assert.equal(css.includes('.sourceList'), false);
+    assert.equal(css.includes('.sourceToggle'), false);
     const panel = readFileSync(new URL('../../../src/components/WikiAI/providers/AssistantUI/index.jsx', import.meta.url), 'utf8');
-    assert.match(panel, /<SourceList sources=\{listed\} \/>/);
-    assert.match(panel, /<SourceList sources=\{safeSources\(data && data\.sources\)\} \/>/);
+    assert.equal(panel.includes('SourceList'), false);
     assert.equal(panel.includes('localStorage'), false);
   });
 });

@@ -3,7 +3,7 @@ import {readTurn} from './sessionState.mjs';
 import {projectedPublicTitle, safeSources} from './snapshot.mjs';
 import {readConversation} from '../storage/conversation.mjs';
 
-export const WIKI_AI_VERSION = '0.4.7-wiki-ai-chat-poc';
+export const WIKI_AI_VERSION = '0.4.8-wiki-ai-chat-poc';
 
 const INCOMPLETE_REASONS = new Set(['cancelled', 'tool-calls', 'length', 'content-filter', 'other', 'error']);
 const API_MODES = new Set(['mock', 'real', 'agent']);
