@@ -178,11 +178,23 @@ The reSpeaker XVF3800 provides two audio output interfaces:
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/speaker.jpg" alt="pir" width={600} height="auto"/></p>
 
+**Speaker Connection with the Enclosure**
+
+For the reSpeaker XVF3800 with the enclosure, we recommend using the 3.5mm audio output to connect active speakers or wired headphones without opening the enclosure.
+
+To connect a passive speaker, [open the enclosure](#how-can-i-open-the-casing-without-damaging-it) and plug the speaker into the onboard JST speaker connector. The speaker cable can be routed through the mounting hole in the bottom cover, as shown below.
+
+<p style={{textAlign: 'center'}}>
+  <img src="https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/respeaker_xvf3800_speaker_connection.jpg" alt="Passive speaker connection and cable routing with the XVF3800 enclosure" width={600} />
+</p>
+
+Routing the cable this way may prevent the device from sitting flat on a surface.
+
 :::note
 
 **How to Use Acoustic Echo Cancellation (AEC)**
 
-To use AEC, we recommend connecting your speaker to either the onboard JST speaker connector or the 3.5mm audio output. Send the playback audio to the XVF3800 via USB or I2S.
+To use AEC, we recommend connecting your speaker to either the onboard JST speaker connector or the 3.5mm audio output. Send the playback audio to the XVF3800 via USB or I2S, depending on the firmware in use.
 
 With this setup, the XVF3800 uses the playback audio as the AEC reference signal to reduce acoustic echoes picked up by the microphones. **No additional reference signal connection is required.**
 

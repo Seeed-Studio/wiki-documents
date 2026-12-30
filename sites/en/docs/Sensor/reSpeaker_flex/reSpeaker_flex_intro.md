@@ -241,7 +241,7 @@ The reSpeaker Flex provides two audio output interfaces:
 
 **How to Use Acoustic Echo Cancellation (AEC)**
 
-To use AEC, we recommend connecting your speaker to either the onboard JST speaker connector or the 3.5mm audio output. Send the playback audio to the reSpeaker Flex via USB or I2S.
+To use AEC, we recommend connecting your speaker to either the onboard JST speaker connector or the 3.5mm audio output. Send the playback audio to the reSpeaker Flex via USB or I2S, depending on the firmware in use.
 
 With this setup, the reSpeaker Flex uses the playback audio as the AEC reference signal to reduce acoustic echoes picked up by the microphones. **No additional reference signal connection is required.**
 
