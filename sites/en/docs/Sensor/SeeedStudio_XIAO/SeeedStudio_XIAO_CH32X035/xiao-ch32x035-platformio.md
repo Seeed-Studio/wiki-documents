@@ -146,7 +146,6 @@ C:\Users\your_name\Documents\PlatformIO\Projects
 ~/Documents/PlatformIO/Projects
 ```
 
-{/* Insert the CH32X035 project tree screenshot here. */}
 
 ### Add the Blink program
 
@@ -197,7 +196,6 @@ Release **R** when the `XIAO035BOOT` drive appears, then choose either method be
 
 **Step 2.** When the build reports `SUCCESS`, click **Upload** (→).
 
-{/* Insert the toolbar Build and Upload screenshot here. */}
 
   </TabItem>
   <TabItem value="cli" label="Command line">
@@ -214,7 +212,6 @@ pio run
 pio run -t upload
 ```
 
-{/* Insert the CH32X035 CLI upload screenshot here. */}
 
   </TabItem>
 </Tabs>
@@ -238,7 +235,6 @@ After the board restarts, the green LED should light for half a second and turn 
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/platformio/pio-09-blink-uf2-upload-success.png" alt="The PlatformIO Upload task detects USB CDC, writes the UF2 firmware and reports success" style={{width:800, height:'auto'}}/></div>
 
-{/* Insert the GIF of the blinking XIAO CH32X035 onboard LED here. */}
 
 ## Build an Analog Watch with Round Display for XIAO
 

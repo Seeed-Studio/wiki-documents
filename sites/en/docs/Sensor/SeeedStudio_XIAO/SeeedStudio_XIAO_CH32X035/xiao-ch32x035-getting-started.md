@@ -736,7 +736,6 @@ void loop() {
 Follow the steps in [Enter upload mode with R](#upload-with-r-button). Once the green LED is blinking slowly, keep USB connected and briefly press **R**. If the LED flashes three times quickly and then resumes blinking slowly, the sketch has restarted.
 */}
 
-{/* Image or GIF: slow green LED blink → brief R press → three quick flashes → slow blink resumes. */}
 
 ## Restore the Onboard TinyUF2 Bootloader {#restore-tinyuf2}
 
@@ -797,6 +796,8 @@ When prompted, hold **B (BOOT)** while reconnecting USB-C. Release B after one t
 </TabItem>
 </Tabs>
 
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-bootloader-flashed-successfully.png" alt="Terminal log showing the bootloader flash verification and success message" style={{width:1000, maxWidth:'100%', aspectRatio:'1680 / 480', objectFit:'cover', objectPosition:'bottom'}}/></div>
+
 When `Bootloader flashed successfully.` appears, continue to Step 2.
 
 ### Step 2. Upload the Blink UF2
@@ -821,6 +822,10 @@ If `XIAO035BOOT` does not appear in your file manager, check that the USB cable 
 - **📄[Schematic]** [XIAO CH32X035 Schematic](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XIAO_CH32X035_V1.00_SCH_261202.pdf)
 - **🗃️[PCB Design Files]**
   - [XIAO CH32X035 KiCad Project](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XIAO_CH32X035_V1.00_SCH%26PCB_261202.zip)
+- **🗃️[PCB Design Libraries]**
+  - [XIAO Series KiCad Footprints](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip)
+  - [XIAO Series KiCad SCH Symbols](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip)
+- **🗃️[3D Model]** [XIAO CH32X035 3D Model](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XIAO_CH32X035_3D.zip)
 
 <!-- - **[GitHub]** [WCH CH32X035 SDK and reference examples](https://github.com/openwch/ch32x035)
 - **[GitHub]** [WCH Arduino core](https://github.com/openwch/arduino_core_ch32) -->
