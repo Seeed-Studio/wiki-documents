@@ -93,7 +93,16 @@ Confirm the repository ID of the dataset on the Hugging Face Hub in the form `<H
     <h4>Run the migration command</h4>
     <p className="rebot-step-label">Step 2</p>
 
-Run the following command in an environment with LeRobot installed to convert the v2.1 dataset hosted on the Hub to v3.0:
+The [migration script in this version](https://github.com/Seeed-Projects/lerobot/blob/d490e472a5d1a207cfe0255caaaf74b6d66e4656/src/lerobot/scripts/convert_dataset_v21_to_v30.py#L525-L540) defaults to uploading the converted dataset. With write access, it can delete old files on the Hub before uploading the new ones.
+
+To check the conversion locally first, copy the complete v2.1 dataset into a fresh directory such as `./dataset-copy`. The script replaces the directory at `--root` during conversion. Use a copy, keep the original elsewhere, and pass `--push-to-hub false` to prevent remote changes.
+
+```bash
+python -m lerobot.scripts.convert_dataset_v21_to_v30 \
+  --repo-id="HF_USER/DATASET_ID" --root="./dataset-copy" --push-to-hub false
+```
+
+Alternatively, to migrate the dataset on the Hub, run the following command with write access to the repository.
 
 ```bash
 python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id="HF_USER/DATASET_ID"
