@@ -73,43 +73,32 @@ The card is now ready for storing offline maps.
 Formatting permanently deletes all data on the microSD card. Back up any important files before proceeding.
 
 :::
-### Step2. Create the Directory Structure
-For MUI to recognize your maps, they must be placed in a specific folder hierarchy on the root of your SD card:
-1. Create a folder named maps (lowercase).
-2. Inside maps, create a subfolder for the style, such as CartoDark.
-3. The final path should look like: SD_ROOT/maps/CartoDark/
 
+### Step 2. Download the Offline Maps
 
-###  Step3. Download the Offline Map
-
-[Click here](https://github.com/meshtastic/device-ui/tree/master/maps) to download the offline map package from the official download page. 
-
-The downloaded package contains all required map data for MUI. `atlas.zip`, `dark-matter-brown.zip`, `osm.zip`, `positron.zip`are four different types of map file packages. You can choose one or more of your favorites to download.
+Choose one or more map styles from the [Meshtastic map packages](https://github.com/meshtastic/device-ui/tree/master/maps) and download the corresponding ZIP files.
 
 <p style={{textAlign: 'center'}}><img src="https://files.seeedstudio.com/wiki/SenseCAP/Wio_Tracker_L2/Downloadmap.png" alt="pir" width={400} height="auto" /></p>
 
-###  Step 4. Copy the Map Files
+### Step 3. Extract the ZIP Files
 
-1. Open the microSD card.
-2. Extract the downloaded ZIP package into the `maps` folder
+Extract each ZIP file directly to the **root of the microSD card**. Keep the folder structure intact. Each ZIP already contains the lowercase `maps` folder and a subfolder for its style.
 
-The directory should look like this:
+If the card already has a `maps` folder, merge the contents so that all styles sit side by side. Extracting a ZIP inside `maps` creates an extra level (`maps/maps/`) that prevents MUI from finding the styles.
+
+### Step 4. Check the Map Folders
+
+Check that each style you downloaded appears directly under `maps`. For example, `osm.zip` extracts to `maps/openstreetmap/`. Keep the folder names as supplied.
+
+With all four styles installed, the card should have the following folder structure.
 
 ```text
-microSD
-└── maps
-    ├── atlas
-        └── 0
-        └── ...
-        └── 8
-    ├── dark-matter-brown
-    └── osm
+microSD/
+└── maps/
+    ├── atlas/
+    ├── dark-matter-brown/
+    ├── openstreetmap/
+    └── positron/
 ```
 
-:::note
-
-Do not rename the **maps** folder unless otherwise instructed.
-
-:::
-
-Safely eject the microSD card after the copy process is complete. Then you can insert the card to L2 and check the map.
+Safely eject the microSD card and insert it into your Wio Tracker L2. In MUI, long-press the **Map** button to see the available styles.
