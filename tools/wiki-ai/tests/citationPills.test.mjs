@@ -237,4 +237,117 @@ describe('end-of-block citation pills', () => {
     assert.equal(markdown.includes('dangerouslySetInnerHTML'), false);
     assert.match(markdown, /createCitationRuntime/);
   });
+
+  function proseHtml(html) {
+    return html.replace(/<span class="citePills"[\s\S]*$/, '');
+  }
+
+  function proseText(html) {
+    return proseHtml(html)
+      .replace(/<[^>]+>/g, '')
+      .replace(/&quot;/g, '"')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&amp;/g, '&');
+  }
+
+  it('keeps original spaces when citations sit next to strong, emphasis, or inline code', () => {
+    const spaced = renderCited(`**XIAO** [E1](<${WIKI}>) supports Wi-Fi.`, sources);
+    assert.equal(proseText(spaced), 'XIAO supports Wi-Fi.');
+    assert.match(proseHtml(spaced), /<strong>XIAO<\/strong>/);
+    assert.equal(proseText(spaced).includes('XIAOsupports'), false);
+
+    const afterStrong = renderCited(`Use **XIAO**[E1](<${WIKI}>) with USB.`, sources);
+    assert.equal(proseText(afterStrong), 'Use XIAO with USB.');
+    assert.match(proseHtml(afterStrong), /<strong>XIAO<\/strong>/);
+    assert.equal(proseText(afterStrong).includes('XIAOwith'), false);
+
+    const beforeStrong = renderCited(`Use [E1](<${WIKI}>)**USB**.`, sources);
+    assert.equal(proseText(beforeStrong), 'Use USB.');
+    assert.match(proseHtml(beforeStrong), /<strong>USB<\/strong>/);
+    assert.equal(proseText(beforeStrong).includes('UseUSB'), false);
+
+    const afterCode = renderCited('Use `GPIO`[E2] for output.', [
+      {id: 'E2', kind: 'knowledge-base', url: null},
+    ]);
+    assert.equal(proseText(afterCode), 'Use GPIO for output.');
+    assert.match(proseHtml(afterCode), /<code>GPIO<\/code>/);
+    assert.equal(proseText(afterCode).includes('GPIOfor'), false);
+
+    const betweenStrong = renderCited(`**A** [E1](<${WIKI}>) **B**`, sources);
+    assert.equal(proseText(betweenStrong), 'A B');
+    assert.match(proseHtml(betweenStrong), /<strong>A<\/strong> <strong>B<\/strong>/);
+
+    const emphasis = renderCited(`Use *XIAO* [E1](<${WIKI}>) now.`, sources);
+    assert.equal(proseText(emphasis), 'Use XIAO now.');
+    assert.match(proseHtml(emphasis), /<em>XIAO<\/em>/);
+
+    const deleted = renderCited(`Use ~~old~~ [E1](<${WIKI}>) pin.`, sources);
+    assert.equal(proseText(deleted), 'Use old pin.');
+    assert.match(proseHtml(deleted), /<del>old<\/del>/);
+
+    const ordinary = renderCited(`See [the guide](${GUIDE}) [E1](<${WIKI}>) next.`, sources);
+    assert.equal(proseText(ordinary), 'See the guide next.');
+    assert.match(proseHtml(ordinary), />the guide</);
+
+    const chinese = renderCited('中文 [E2] 说明。', [{id: 'E2', kind: 'knowledge-base', url: null}]);
+    assert.equal(proseText(chinese), '中文 说明。');
+    const japanese = renderCited('日本語[E2]です。', [{id: 'E2', kind: 'knowledge-base', url: null}]);
+    assert.equal(proseText(japanese), '日本語です。');
+    const punct = renderCited(`Hello [E1](<${WIKI}>).`, sources);
+    assert.equal(proseText(punct), 'Hello.');
+    const consecutive = renderCited(`See [E1](<${WIKI}>) [E3](<${GUIDE}>) now.`, sources);
+    assert.equal(proseText(consecutive), 'See now.');
+  });
+
+  it('keeps ordinary links whose full label is not a bare evidence id', () => {
+    const mixed = renderCited(`Read [E1 **board pinout**](${WIKI}) first.`, sources);
+    assert.match(mixed, /href="https:\/\/wiki\.seeedstudio\.com\/Grove-Beginner-Kit-For-Arduino\/"/);
+    assert.match(mixed, /<strong>board pinout<\/strong>/);
+    assert.match(proseText(mixed), /Read E1 board pinout first\./);
+    assert.equal(proseText(mixed).includes('Read first.'), false);
+    assert.equal(mixed.includes('citePill'), false);
+
+    const coded = renderCited(`Read [E1 \`pin\`](${WIKI}) first.`, sources);
+    assert.match(coded, /href="https:\/\/wiki\.seeedstudio\.com\/Grove-Beginner-Kit-For-Arduino\/"/);
+    assert.match(coded, /<code>pin<\/code>/);
+    assert.match(proseText(coded), /Read E1 pin first\./);
+    assert.equal(coded.includes('citePill'), false);
+
+    const confirmed = renderCited(`Read [E1](${WIKI}) first.`, sources);
+    assert.equal(proseText(confirmed), 'Read first.');
+    assert.match(confirmed, /citePill/);
+  });
+
+  it('protects escaped markers, nested citations, code, and reference links', () => {
+    const escaped = renderCited('See \\[E2] for more.', [{id: 'E2', kind: 'knowledge-base', url: null}]);
+    assert.equal(proseText(escaped), 'See [E2] for more.');
+    assert.equal(escaped.includes('citePill'), false);
+    assert.equal(escaped.includes('Seeed Knowledge Base'), false);
+
+    const escapedPublic = renderCited(`See \\[E1](<${WIKI}>) for more.`, sources);
+    assert.match(proseText(escapedPublic), /\[E1\]/);
+    assert.equal(escapedPublic.includes('citePill'), false);
+
+    const nested = renderCited('**See *this [E2]*** for more.', [{id: 'E2', kind: 'knowledge-base', url: null}]);
+    assert.equal(proseText(nested), 'See this for more.');
+    assert.match(proseHtml(nested), /<strong>See <em>this<\/em><\/strong>/);
+    assert.equal(nested.includes('<div></div>'), false);
+    assert.equal(nested.includes('wikiCiteRemoved'), false);
+    assert.match(nested, /Seeed Knowledge Base/);
+
+    const coded = renderCited('Inline `[E2]` stays.', [{id: 'E2', kind: 'knowledge-base', url: null}]);
+    assert.match(coded, /<code>\[E2\]<\/code>/);
+    assert.equal(coded.includes('citePill'), false);
+
+    const referenced = renderCited('See [E2][kb] later.\n\n[kb]: https://wiki.seeedstudio.com/x/', [
+      {id: 'E2', kind: 'knowledge-base', url: null},
+    ]);
+    assert.match(referenced, />E2</);
+    assert.equal(referenced.includes('citePill'), false);
+
+    const unknown = renderCited('Unknown [E9] stays.', [{id: 'E2', kind: 'knowledge-base', url: null}]);
+    assert.match(unknown, /\[E9\]/);
+    assert.equal(unknown.includes('citePill'), false);
+  });
 });

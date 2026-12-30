@@ -11,14 +11,22 @@ const BLOCKS = new Set(['paragraph', 'heading', 'tableCell']);
 const PHRASING_PARENTS = new Set(['paragraph', 'heading', 'tableCell', 'emphasis', 'strong', 'delete', 'link']);
 const SEPARATOR_TEXT = /^[\s,;:，；、]*$/;
 const TRAIL_PUNCTUATION = /^[。．.，,；;：:！!？?、）】」]/;
+const MARKDOWN_ESCAPABLE = /[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]/;
 
 function nodeLabel(node) {
-  if (!node || !Array.isArray(node.children)) {
+  if (!node) {
     return '';
   }
-  return node.children
-    .map((child) => (child && child.type === 'text' && typeof child.value === 'string' ? child.value : ''))
-    .join('');
+  if (node.type === 'text' || node.type === 'inlineCode') {
+    return typeof node.value === 'string' ? node.value : '';
+  }
+  if (node.type === 'image' || node.type === 'imageReference') {
+    return '\uFFFC';
+  }
+  if (Array.isArray(node.children)) {
+    return node.children.map((child) => nodeLabel(child)).join('');
+  }
+  return typeof node.value === 'string' ? node.value : '';
 }
 
 function isConfirmedLink(node, byId) {
@@ -37,7 +45,35 @@ function isKnowledgeNode(node) {
   return Boolean(node && node.type === 'wikiKnowledgeCite' && node.data && node.data.citation);
 }
 
-function splitKnowledgeText(value, byId) {
+function sourceSlice(node, source) {
+  const start = node && node.position && node.position.start && node.position.start.offset;
+  const end = node && node.position && node.position.end && node.position.end.offset;
+  if (typeof source !== 'string' || typeof start !== 'number') {
+    return null;
+  }
+  return source.slice(start, typeof end === 'number' ? end : source.length);
+}
+
+function citationOpenEscaped(node, source, value, index) {
+  const slice = sourceSlice(node, source);
+  if (slice == null || typeof value !== 'string' || value[index] !== '[') {
+    return false;
+  }
+  let cursor = 0;
+  let decoded = 0;
+  while (decoded < index && cursor < slice.length) {
+    if (slice[cursor] === '\\' && cursor + 1 < slice.length && MARKDOWN_ESCAPABLE.test(slice[cursor + 1])) {
+      cursor += 2;
+      decoded += 1;
+      continue;
+    }
+    cursor += 1;
+    decoded += 1;
+  }
+  return slice[cursor] === '\\' && slice[cursor + 1] === '[';
+}
+
+function splitKnowledgeText(value, byId, node, source) {
   if (typeof value !== 'string' || value.indexOf('[') === -1) {
     return null;
   }
@@ -55,7 +91,12 @@ function splitKnowledgeText(value, byId) {
       break;
     }
     const label = value.slice(index + 1, close);
-    if (!confirmedKnowledgeCitation(label, byId) || value[close + 1] === '(') {
+    if (
+      !confirmedKnowledgeCitation(label, byId) ||
+      value[close + 1] === '(' ||
+      value[close + 1] === '[' ||
+      citationOpenEscaped(node, source, value, index)
+    ) {
       index += 1;
       continue;
     }
@@ -80,7 +121,7 @@ function splitKnowledgeText(value, byId) {
   return parts;
 }
 
-function expandKnowledge(children, byId) {
+function expandKnowledge(children, byId, source) {
   if (!Array.isArray(children)) {
     return [];
   }
@@ -94,14 +135,14 @@ function expandKnowledge(children, byId) {
       continue;
     }
     if (child.type === 'text') {
-      const parts = splitKnowledgeText(child.value, byId);
+      const parts = splitKnowledgeText(child.value, byId, child, source);
       if (parts) {
         next.push(...parts);
         continue;
       }
     }
     if (Array.isArray(child.children) && child.type !== 'link') {
-      child.children = expandKnowledge(child.children, byId);
+      child.children = expandKnowledge(child.children, byId, source);
     }
     next.push(child);
   }
@@ -152,14 +193,45 @@ function isEmptyPhrasing(node) {
   if (node.type !== 'emphasis' && node.type !== 'strong' && node.type !== 'delete') {
     return false;
   }
-  return node.children.every((child) => !child || (child.type === 'text' && !String(child.value || '').trim()));
+  return node.children.every(
+    (child) => !child || isRemoved(child) || (child.type === 'text' && !String(child.value || '').trim()),
+  );
 }
 
-function joinAroundRemoval(before, after) {
+function leadingText(node) {
+  if (!node) {
+    return '';
+  }
+  if (node.type === 'text' || node.type === 'inlineCode') {
+    return String(node.value || '');
+  }
+  if (!Array.isArray(node.children)) {
+    return typeof node.value === 'string' ? node.value : '';
+  }
+  for (const child of node.children) {
+    const text = leadingText(child);
+    if (text) {
+      return text;
+    }
+  }
+  return '';
+}
+
+function joinAroundRemoval(before, after, {atStart = false} = {}) {
   let left = typeof before === 'string' ? before : '';
   let right = typeof after === 'string' ? after : '';
   if (/^[ \t]*$/.test(left)) {
-    return right.replace(/^[ \t]+/, '');
+    if (atStart) {
+      return right.replace(/^[ \t]+/, '');
+    }
+    const trimmedRight = right.replace(/^[ \t]+/, '');
+    if (!trimmedRight) {
+      return left ? ' ' : '';
+    }
+    if (TRAIL_PUNCTUATION.test(trimmedRight)) {
+      return trimmedRight;
+    }
+    return ` ${trimmedRight}`;
   }
   if (/[ \t]+$/.test(left)) {
     if (right === '' || TRAIL_PUNCTUATION.test(right)) {
@@ -175,10 +247,16 @@ function joinAroundRemoval(before, after) {
 }
 
 function stitchChildren(children) {
+  if (!Array.isArray(children)) {
+    return [];
+  }
   const items = [];
   for (const child of children) {
     if (!child) {
       continue;
+    }
+    if (Array.isArray(child.children) && PHRASING_PARENTS.has(child.type) && child.type !== 'link') {
+      child.children = stitchChildren(child.children);
     }
     if (isEmptyPhrasing(child)) {
       continue;
@@ -194,24 +272,39 @@ function stitchChildren(children) {
       index += 1;
       continue;
     }
-    while (index < items.length && (isRemoved(items[index]) || (items[index].type === 'text' && SEPARATOR_TEXT.test(items[index].value || '') && looksLikeCitationGap(items, index)))) {
+    while (
+      index < items.length &&
+      (isRemoved(items[index]) ||
+        (items[index].type === 'text' &&
+          SEPARATOR_TEXT.test(items[index].value || '') &&
+          looksLikeCitationGap(items, index)))
+    ) {
       index += 1;
     }
     const previous = stitched[stitched.length - 1];
     const following = items[index];
     if (previous && previous.type === 'text' && following && following.type === 'text') {
-      previous.value = joinAroundRemoval(previous.value, following.value);
+      previous.value = joinAroundRemoval(previous.value, following.value, {atStart: false});
       index += 1;
       continue;
     }
     if (previous && previous.type === 'text' && (!following || following.type !== 'text')) {
-      previous.value = joinAroundRemoval(previous.value, following && following.type === 'text' ? following.value : '');
+      const right = following ? leadingText(following) : '';
+      if (!following) {
+        previous.value = previous.value.replace(/[ \t]+$/, '');
+      } else if (TRAIL_PUNCTUATION.test(right)) {
+        previous.value = previous.value.replace(/[ \t]+$/, '');
+      }
       if (!previous.value) {
         stitched.pop();
       }
     }
     if (following && following.type === 'text' && (!previous || previous.type !== 'text')) {
-      following.value = joinAroundRemoval('', following.value);
+      if (!previous) {
+        following.value = following.value.replace(/^[ \t]+/, '');
+      } else if (TRAIL_PUNCTUATION.test(following.value.replace(/^[ \t]+/, ''))) {
+        following.value = following.value.replace(/^[ \t]+/, '');
+      }
     }
   }
   return mergeText(stitched.filter((child) => child && !(child.type === 'text' && child.value === '')));
@@ -284,25 +377,18 @@ function appendPills(node, pills, blocks, nextId) {
   });
 }
 
-function rewriteInlineBlock(node, byId, blocks, nextId) {
+function rewriteInlineBlock(node, byId, blocks, nextId, source) {
   if (!node || !Array.isArray(node.children) || byId.size === 0) {
     return;
   }
-  node.children = expandKnowledge(node.children, byId);
+  node.children = expandKnowledge(node.children, byId, source);
   const collected = [];
   node.children = extractCitations(node.children, byId, collected);
   node.children = stitchChildren(node.children);
-  if (Array.isArray(node.children)) {
-    for (const child of node.children) {
-      if (child && Array.isArray(child.children) && PHRASING_PARENTS.has(child.type) && child.type !== 'link') {
-        child.children = stitchChildren(child.children);
-      }
-    }
-  }
   appendPills(node, groupBlockCitations(collected), blocks, nextId);
 }
 
-function rewriteListItem(node, byId, blocks, nextId) {
+function rewriteListItem(node, byId, blocks, nextId, source) {
   if (!node || !Array.isArray(node.children)) {
     return;
   }
@@ -317,31 +403,41 @@ function rewriteListItem(node, byId, blocks, nextId) {
       }
     }
     const holder = {type: 'paragraph', children: phrasing};
-    rewriteInlineBlock(holder, byId, blocks, nextId);
+    rewriteInlineBlock(holder, byId, blocks, nextId, source);
     node.children = holder.children.concat(nested);
   }
   for (const child of node.children) {
     if (isBlockChild(child)) {
-      walkBlocks(child, byId, blocks, nextId);
+      walkBlocks(child, byId, blocks, nextId, source);
     }
   }
 }
 
-function walkBlocks(node, byId, blocks, nextId) {
+function walkBlocks(node, byId, blocks, nextId, source) {
   if (!node || typeof node !== 'object' || SKIPPED.has(node.type) || !Array.isArray(node.children)) {
     return;
   }
   if (BLOCKS.has(node.type)) {
-    rewriteInlineBlock(node, byId, blocks, nextId);
+    rewriteInlineBlock(node, byId, blocks, nextId, source);
     return;
   }
   if (node.type === 'listItem') {
-    rewriteListItem(node, byId, blocks, nextId);
+    rewriteListItem(node, byId, blocks, nextId, source);
     return;
   }
   for (const child of node.children) {
-    walkBlocks(child, byId, blocks, nextId);
+    walkBlocks(child, byId, blocks, nextId, source);
   }
+}
+
+function markdownSource(file) {
+  if (!file) {
+    return '';
+  }
+  if (typeof file.value === 'string') {
+    return file.value;
+  }
+  return String(file);
 }
 
 export function createCitationRuntime(sources) {
@@ -349,13 +445,13 @@ export function createCitationRuntime(sources) {
   const blocks = new Map();
   const nextId = {value: 1};
   function plugin() {
-    return function transform(tree) {
+    return function transform(tree, file) {
       blocks.clear();
       nextId.value = 1;
       if (byId.size === 0) {
         return;
       }
-      walkBlocks(tree, byId, blocks, nextId);
+      walkBlocks(tree, byId, blocks, nextId, markdownSource(file));
     };
   }
   return {plugin, blocks, byId};

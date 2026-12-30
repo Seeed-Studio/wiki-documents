@@ -18,6 +18,7 @@ const {
   pauseWelcomeInviteDisplay,
   remainingWelcomeInviteHideMs,
   resumeWelcomeInviteDisplay,
+  createWelcomeInviteHoverFocusGuard,
   WELCOME_INVITE_DISMISS_SUPPRESS_MS,
   WELCOME_INVITE_IDLE_SUPPRESS_MS,
   WELCOME_INVITE_OPEN_SUPPRESS_MS,
@@ -229,6 +230,169 @@ describe('welcome invite policy', () => {
     );
   });
 
+  it('updates shownAt on each new legitimate display and restarts the 24 hour window', () => {
+    const storage = memoryStorage();
+    const idlePage = {shown: false, dismissed: false, opened: false};
+    const t0 = 1_700_000_000_000;
+    markWelcomeInviteShown(t0, storage);
+    assert.equal(readWelcomeInviteRecord(storage).shownAt, t0);
+    resetWelcomeInviteRuntime();
+    assert.equal(
+      isWelcomeInviteSuppressed({
+        record: readWelcomeInviteRecord(storage),
+        now: t0 + WELCOME_INVITE_IDLE_SUPPRESS_MS - 1000,
+        page: idlePage,
+      }),
+      true,
+    );
+
+    const t1 = t0 + WELCOME_INVITE_IDLE_SUPPRESS_MS;
+    assert.equal(
+      isWelcomeInviteSuppressed({
+        record: readWelcomeInviteRecord(storage),
+        now: t1,
+        page: idlePage,
+      }),
+      false,
+    );
+    markWelcomeInviteShown(t1, storage);
+    const second = readWelcomeInviteRecord(storage);
+    assert.equal(second.shownAt, t1);
+    assert.equal(second.dismissedAt, 0);
+    assert.equal(second.openedAt, 0);
+
+    resetWelcomeInviteRuntime();
+    assert.equal(
+      isWelcomeInviteSuppressed({
+        record: readWelcomeInviteRecord(storage),
+        now: t1 + 20_000,
+        page: idlePage,
+      }),
+      true,
+    );
+    assert.equal(
+      isWelcomeInviteSuppressed({
+        record: readWelcomeInviteRecord(storage),
+        now: t1 + 60 * 60 * 1000,
+        page: idlePage,
+      }),
+      true,
+    );
+    assert.equal(
+      isWelcomeInviteSuppressed({
+        record: readWelcomeInviteRecord(storage),
+        now: t1 + WELCOME_INVITE_IDLE_SUPPRESS_MS - 1000,
+        page: idlePage,
+      }),
+      true,
+    );
+    assert.equal(
+      isWelcomeInviteSuppressed({
+        record: readWelcomeInviteRecord(storage),
+        now: t1 + WELCOME_INVITE_IDLE_SUPPRESS_MS,
+        page: idlePage,
+      }),
+      false,
+    );
+
+    const t2 = t1 + WELCOME_INVITE_IDLE_SUPPRESS_MS;
+    markWelcomeInviteShown(t2, storage);
+    const third = readWelcomeInviteRecord(storage);
+    assert.equal(third.shownAt, t2);
+    resetWelcomeInviteRuntime();
+    assert.equal(
+      isWelcomeInviteSuppressed({
+        record: third,
+        now: t2 + WELCOME_INVITE_IDLE_SUPPRESS_MS - 1000,
+        page: idlePage,
+      }),
+      true,
+    );
+    assert.equal(
+      isWelcomeInviteSuppressed({
+        record: third,
+        now: t2 + WELCOME_INVITE_IDLE_SUPPRESS_MS,
+        page: idlePage,
+      }),
+      false,
+    );
+  });
+
+  it('restarts the 24 hour window after dismiss and open limits expire', () => {
+    const idlePage = {shown: false, dismissed: false, opened: false};
+    const dismissedStorage = memoryStorage();
+    const dismissedAt = 2_000_000;
+    markWelcomeInviteDismissed(dismissedAt, dismissedStorage);
+    resetWelcomeInviteRuntime();
+    const afterDismiss = dismissedAt + WELCOME_INVITE_DISMISS_SUPPRESS_MS;
+    assert.equal(
+      isWelcomeInviteSuppressed({
+        record: readWelcomeInviteRecord(dismissedStorage),
+        now: afterDismiss,
+        page: idlePage,
+      }),
+      false,
+    );
+    markWelcomeInviteShown(afterDismiss, dismissedStorage);
+    const dismissedShown = readWelcomeInviteRecord(dismissedStorage);
+    assert.equal(dismissedShown.shownAt, afterDismiss);
+    assert.equal(dismissedShown.dismissedAt, dismissedAt);
+    assert.equal(dismissedShown.openedAt, 0);
+    resetWelcomeInviteRuntime();
+    assert.equal(
+      isWelcomeInviteSuppressed({
+        record: dismissedShown,
+        now: afterDismiss + WELCOME_INVITE_IDLE_SUPPRESS_MS - 1000,
+        page: idlePage,
+      }),
+      true,
+    );
+    assert.equal(
+      isWelcomeInviteSuppressed({
+        record: dismissedShown,
+        now: afterDismiss + WELCOME_INVITE_IDLE_SUPPRESS_MS,
+        page: idlePage,
+      }),
+      false,
+    );
+
+    const openedStorage = memoryStorage();
+    const openedAt = 3_000_000;
+    markWelcomeInviteOpened(openedAt, openedStorage);
+    resetWelcomeInviteRuntime();
+    const afterOpen = openedAt + WELCOME_INVITE_OPEN_SUPPRESS_MS;
+    assert.equal(
+      isWelcomeInviteSuppressed({
+        record: readWelcomeInviteRecord(openedStorage),
+        now: afterOpen,
+        page: idlePage,
+      }),
+      false,
+    );
+    markWelcomeInviteShown(afterOpen, openedStorage);
+    const openedShown = readWelcomeInviteRecord(openedStorage);
+    assert.equal(openedShown.shownAt, afterOpen);
+    assert.equal(openedShown.openedAt, openedAt);
+    assert.equal(openedShown.dismissedAt, 0);
+    resetWelcomeInviteRuntime();
+    assert.equal(
+      isWelcomeInviteSuppressed({
+        record: openedShown,
+        now: afterOpen + 20_000,
+        page: idlePage,
+      }),
+      true,
+    );
+    assert.equal(
+      isWelcomeInviteSuppressed({
+        record: openedShown,
+        now: afterOpen + WELCOME_INVITE_IDLE_SUPPRESS_MS,
+        page: idlePage,
+      }),
+      false,
+    );
+  });
+
   it('does not extend stored suppress windows after refresh or remount', () => {
     const storage = memoryStorage();
     const now = 20_000;
@@ -400,5 +564,48 @@ describe('welcome invite copy and presentation', () => {
     assert.equal(wikiAi.includes('welcomeInvite'), false);
     assert.match(launcher, /CHRISTMAS_HAT_START_MS = Date.parse\('2026-12-23T00:00:00\+08:00'\)/);
     assert.match(launcher, /nowMs >= CHRISTMAS_HAT_START_MS && nowMs < CHRISTMAS_HAT_END_MS/);
+  });
+
+  it('keeps the hide countdown paused while hover or focus remains', () => {
+    const guard = createWelcomeInviteHoverFocusGuard();
+    guard.onPointerEnter();
+    guard.onFocusIn();
+    guard.onFocusOut(false);
+    assert.equal(guard.interacting(), true);
+    assert.equal(guard.canResume(true), false);
+
+    guard.reset();
+    guard.onFocusIn();
+    guard.onPointerEnter();
+    guard.onPointerLeave();
+    assert.equal(guard.interacting(), true);
+    assert.equal(guard.canResume(true), false);
+
+    guard.onFocusOut(false);
+    assert.equal(guard.interacting(), false);
+    assert.equal(guard.canResume(true), true);
+    assert.equal(guard.canResume(false), false);
+
+    guard.onPointerEnter();
+    guard.onPointerEnter();
+    assert.equal(guard.canResume(true), false);
+    guard.onPointerLeave();
+    guard.onPointerLeave();
+    assert.equal(guard.canResume(true), true);
+
+    const invite = readFileSync(new URL('../../../src/components/WikiAI/components/WelcomeInvite.jsx', import.meta.url), 'utf8');
+    assert.match(invite, /createWelcomeInviteHoverFocusGuard/);
+    assert.match(invite, /onMouseEnter/);
+    assert.match(invite, /onMouseLeave/);
+    assert.match(invite, /focusin/);
+    assert.match(invite, /focusout/);
+    assert.equal(invite.includes('interactingRef'), false);
+
+    beginWelcomeInviteDisplay(1000);
+    assert.equal(pauseWelcomeInviteDisplay(4000), 12000);
+    assert.equal(pauseWelcomeInviteDisplay(8000), 12000);
+    assert.equal(resumeWelcomeInviteDisplay(9000), 12000);
+    assert.equal(resumeWelcomeInviteDisplay(10000), 11000);
+    assert.equal(remainingWelcomeInviteHideMs(10000), 11000);
   });
 });

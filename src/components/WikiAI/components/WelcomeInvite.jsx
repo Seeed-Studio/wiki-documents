@@ -8,6 +8,7 @@ import {
   canOfferWelcomeInvite,
   canRestoreWelcomeInviteDisplay,
   clearWelcomeInviteRecord,
+  createWelcomeInviteHoverFocusGuard,
   endWelcomeInviteDisplay,
   hasRecentWelcomeInviteChat,
   isAvailabilityConfirmed,
@@ -46,7 +47,10 @@ export default function WelcomeInvite({availability, chatOpen = false, christmas
   const [visible, setVisible] = useState(false);
   const rootRef = useRef(null);
   const visibleRef = useRef(false);
-  const interactingRef = useRef(false);
+  const interactionRef = useRef(null);
+  if (!interactionRef.current) {
+    interactionRef.current = createWelcomeInviteHoverFocusGuard();
+  }
   const hideTimerRef = useRef(0);
   const availabilityRef = useRef(availability);
   const chatOpenRef = useRef(chatOpen);
@@ -73,11 +77,12 @@ export default function WelcomeInvite({availability, chatOpen = false, christmas
       } else {
         pauseWelcomeInviteDisplay();
       }
+      interactionRef.current.reset();
       visibleRef.current = false;
       setVisible(false);
     };
     const armHide = () => {
-      if (!visibleRef.current || interactingRef.current || !pageIsVisible()) {
+      if (!visibleRef.current || interactionRef.current.interacting() || !pageIsVisible()) {
         return;
       }
       const remaining = resumeWelcomeInviteDisplay();
@@ -88,7 +93,7 @@ export default function WelcomeInvite({availability, chatOpen = false, christmas
       clearHide();
       hideTimerRef.current = window.setTimeout(() => {
         hideTimerRef.current = 0;
-        if (interactingRef.current || !pageIsVisible()) {
+        if (interactionRef.current.interacting() || !pageIsVisible()) {
           pauseWelcomeInviteDisplay();
           return;
         }
@@ -165,7 +170,7 @@ export default function WelcomeInvite({availability, chatOpen = false, christmas
 
     if (isWikiAiDevTestPanel()) {
       window.__wikiAiClearWelcomeInvite = () => {
-        interactingRef.current = false;
+        interactionRef.current.reset();
         hideBubble(true);
         clearWelcomeInviteRecord();
         sync();
@@ -198,7 +203,6 @@ export default function WelcomeInvite({availability, chatOpen = false, christmas
   }, [availability, chatOpen]);
 
   const pauseAutoHide = () => {
-    interactingRef.current = true;
     pauseWelcomeInviteDisplay();
     if (hideTimerRef.current) {
       window.clearTimeout(hideTimerRef.current);
@@ -210,10 +214,9 @@ export default function WelcomeInvite({availability, chatOpen = false, christmas
   const resumeAutoHide = () => {
     const root = rootRef.current;
     if (root && root.contains(document.activeElement)) {
-      return;
+      interactionRef.current.onFocusIn();
     }
-    interactingRef.current = false;
-    if (!visibleRef.current || !pageIsVisible()) {
+    if (!interactionRef.current.canResume(pageIsVisible()) || !visibleRef.current) {
       return;
     }
     const remaining = resumeWelcomeInviteDisplay();
@@ -228,7 +231,7 @@ export default function WelcomeInvite({availability, chatOpen = false, christmas
     }
     hideTimerRef.current = window.setTimeout(() => {
       hideTimerRef.current = 0;
-      if (interactingRef.current || !pageIsVisible()) {
+      if (interactionRef.current.interacting() || !pageIsVisible()) {
         pauseWelcomeInviteDisplay();
         return;
       }
@@ -247,16 +250,21 @@ export default function WelcomeInvite({availability, chatOpen = false, christmas
     if (!node) {
       return undefined;
     }
-    const onFocusIn = () => interactingPauseRef.current();
+    const onFocusIn = () => {
+      interactionRef.current.onFocusIn();
+      interactingPauseRef.current();
+    };
     const onFocusOut = (event) => {
       if (node.contains(event.relatedTarget)) {
         return;
       }
+      interactionRef.current.onFocusOut(false);
       interactingResumeRef.current();
     };
     node.addEventListener('focusin', onFocusIn);
     node.addEventListener('focusout', onFocusOut);
     if (node.contains(document.activeElement)) {
+      interactionRef.current.onFocusIn();
       interactingPauseRef.current();
     }
     return () => {
@@ -275,8 +283,14 @@ export default function WelcomeInvite({availability, chatOpen = false, christmas
       className={[styles.welcomeInvite, christmasHat ? styles.welcomeInviteWithHat : ''].filter(Boolean).join(' ')}
       role="status"
       aria-live="polite"
-      onMouseEnter={pauseAutoHide}
-      onMouseLeave={resumeAutoHide}>
+      onMouseEnter={() => {
+        interactionRef.current.onPointerEnter();
+        pauseAutoHide();
+      }}
+      onMouseLeave={() => {
+        interactionRef.current.onPointerLeave();
+        resumeAutoHide();
+      }}>
       <button
         type="button"
         className={styles.welcomeInviteBody}

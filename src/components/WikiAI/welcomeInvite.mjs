@@ -135,6 +135,37 @@ export function readWelcomeInvitePageMemory() {
   return {...pageMemory};
 }
 
+export function createWelcomeInviteHoverFocusGuard() {
+  let pointerInside = false;
+  let focusInside = false;
+  return {
+    onPointerEnter() {
+      pointerInside = true;
+    },
+    onPointerLeave() {
+      pointerInside = false;
+    },
+    onFocusIn() {
+      focusInside = true;
+    },
+    onFocusOut(focusStillInside) {
+      if (!focusStillInside) {
+        focusInside = false;
+      }
+    },
+    interacting() {
+      return pointerInside || focusInside;
+    },
+    canResume(pageVisible) {
+      return pageVisible !== false && !pointerInside && !focusInside;
+    },
+    reset() {
+      pointerInside = false;
+      focusInside = false;
+    },
+  };
+}
+
 export function remainingWelcomeInviteHideMs(now = Date.now()) {
   if (!pageMemory.active) {
     return 0;
@@ -300,10 +331,23 @@ export function canOfferWelcomeInvite({
   return isWelcomeInviteAvailabilityReady(availability, availabilityConfirmed);
 }
 
+function welcomeInviteRecordSuppressed(record, now) {
+  const openedAt = finiteTime(record.openedAt);
+  if (openedAt && now - openedAt < WELCOME_INVITE_OPEN_SUPPRESS_MS) {
+    return true;
+  }
+  const dismissedAt = finiteTime(record.dismissedAt);
+  if (dismissedAt && now - dismissedAt < WELCOME_INVITE_DISMISS_SUPPRESS_MS) {
+    return true;
+  }
+  const shownAt = finiteTime(record.shownAt);
+  return Boolean(shownAt && now - shownAt < WELCOME_INVITE_IDLE_SUPPRESS_MS);
+}
+
 export function markWelcomeInviteShown(now = Date.now(), storage = defaultWelcomeInviteStorage()) {
   beginWelcomeInviteDisplay(now);
   const current = readWelcomeInviteRecord(storage);
-  if (current.shownAt) {
+  if (welcomeInviteRecordSuppressed(current, now)) {
     notifyWelcomeInvite();
     return current;
   }
