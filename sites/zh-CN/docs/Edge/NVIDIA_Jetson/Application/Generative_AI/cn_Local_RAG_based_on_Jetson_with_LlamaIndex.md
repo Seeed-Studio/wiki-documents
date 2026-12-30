@@ -1,6 +1,6 @@
 ---
-description: 基于 Jetson 和 LlamaIndex 的本地 RAG
-title: 使用 LlamaIndex 的 RAG
+description: Jetson 可使用 LlamaIndex 构建本地 RAG，使 LLM 回答基于私有文档，并减少离线 AI 流程中的幻觉。
+title: 在 Jetson 上使用 LlamaIndex 为 LLM 应用构建本地 RAG
 keywords:
   - Edge
   - reComputer
@@ -37,7 +37,7 @@ url: https://wiki.seeedstudio.com/cn/Local_RAG_based_on_Jetson_with_LlamaIndex/
 			<th>reComputer（基于 RAM >= 16GB 的 Jetson）</th>
 		</tr>
     <tr>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" style={{width:800, height:'auto'}}/></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" style={{width:800, height:'auto'}} alt="reComputer J4012 硬件元件概览，含端口与连接器"/></div></td>
     </tr>
 		<tr>
 			<td><div class="get_one_now_container" style={{textAlign: 'center'}}>

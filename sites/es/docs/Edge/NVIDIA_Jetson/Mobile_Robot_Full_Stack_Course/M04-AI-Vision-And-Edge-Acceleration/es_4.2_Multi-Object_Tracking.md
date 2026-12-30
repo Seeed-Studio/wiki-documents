@@ -1,6 +1,6 @@
 ---
-title: "4.2 Seguimiento de múltiples objetos"
-description: "Curso integral de robótica móvil: 4.2 Seguimiento de múltiples objetos"
+title: "Seguimiento multiobjeto en NVIDIA Jetson para robots móviles"
+description: "El módulo de seguimiento multiobjeto de NVIDIA Jetson usa código de experimentos de GitHub y compilaciones del espacio de trabajo ROS para detectar, seguir y visualizar varios objetos en la visión de IA de robots móviles."
 keywords:
   - reComputer
   - Jetson

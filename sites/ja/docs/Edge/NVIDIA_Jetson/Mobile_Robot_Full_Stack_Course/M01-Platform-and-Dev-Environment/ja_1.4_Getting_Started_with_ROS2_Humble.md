@@ -1,5 +1,5 @@
 ---
-title: "1.4 ROS 2 Humble 入門"
+title: "モバイルロボット向け Jetson ROS 2 Humble クイックスタート"
 description: "移動ロボットのフルスタックコース：1.4 ROS 2 Humble 入門"
 keywords:
   - reComputer

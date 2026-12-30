@@ -1,6 +1,6 @@
 ---
 description: 一个为 Seeed Studio NVIDIA Jetson 设备整理的 JetPack 7.2 分类资源中心，涵盖新平台特性、迁移指南、刷机、驱动、开发者工具、推理与应用。
-title: JetPack 7.2 资源中心
+title: 面向 NVIDIA Jetson Orin 的 JetPack 7.2 资源中心
 keywords:
   - NVIDIA Jetson
   - JetPack 7.2

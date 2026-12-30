@@ -24,7 +24,7 @@ This wiki provides a tutorial on how to run VLM on [reComputer J4012 Jetson Orin
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmgif.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmgif.gif" alt="Animated VLM inference demo on reComputer" />
 </div>
 
 ## Requirements
@@ -33,7 +33,7 @@ Before proceeding with the setup process, please ensure that your system meets t
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="reComputer J4012 hardware required for VLM" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -104,7 +104,7 @@ sudo docker ps
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmfig2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmfig2.png" alt="Getting started diagram for VLM on reComputer" />
 </div>
 
 ## Add the RTSP stream input

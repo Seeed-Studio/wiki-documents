@@ -1,6 +1,6 @@
 ---
 description: JetPack 7.2 上で NVIDIA DeepStream 9.1 をインストールして使用する方法を説明します。エージェント機能、自然言語によるパイプライン開発、ビデオ解析、メモリ計画、移行ガイドを含みます。
-title: JetPack 7.2 上の DeepStream
+title: エッジ AI パイプライン向け Jetson JetPack 7.2 上の DeepStream
 keywords:
   - JetPack 7.2
   - DeepStream
@@ -24,7 +24,7 @@ NVIDIA DeepStream は、Jetson エコシステムにおける高速化された�
 **2026 年 7 月 31 日** 時点で、**DeepStream 9.1** が最新リリースであり、Jetson プラットフォーム表で **JetPack 7.2 GA / Jetson Linux 39.2** を明示的にターゲットとする最初の DeepStream リリースです。**Jetson Orin** と **Jetson Thor** の両方をサポートします。
 
 <div align="center">
-  <img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" />
+  <img width={1000} src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" alt="JetPack 7.2 上の最適化済み DeepStream デモ結果" />
 </div>
 
 :::info

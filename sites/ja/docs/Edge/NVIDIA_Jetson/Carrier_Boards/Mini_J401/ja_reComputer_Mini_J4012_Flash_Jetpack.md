@@ -1,6 +1,6 @@
 ---
 description: この記事では、NVIDIA Jetson Orin デバイスを迅速に展開できるよう、J401-Mini キャリアボードに JetPack 6.0 をフラッシュする方法について、デバイス概要、準備、Force Recovery モードへの移行、ワンクリックスクリプトによるフラッシュ手順までを説明します。
-title: Jetpack をフラッシュする
+title: reComputer Mini J4012 Jetson キャリアボードに JetPack を書き込む
 keywords:
   - reComputer Mini
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/recomputer-mini-1.webp
@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/ja/recomputer_mini_j401_getting_started/
 reComputer Mini は NVIDIA Jetson Orin Nano/Orin NX モジュールを搭載した小型 AI コンピュータで、最大 100 TOPS の AI 性能を発揮します。底面には PCIe ポートを備え、豊富な拡張性を提供するとともに、柔軟なカスタマイズも可能です。システム全体はドローン、巡回ロボット、配送ロボットなどの自律マシンへの組み込みを想定して設計されています。54V DC 入力に直接対応しており、バッテリー駆動システムで幅広く利用できます。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/recomputer-mini-1.jpg"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/recomputer-mini-1.jpg" alt="JetPack フラッシュ用の reComputer J401-Mini キャリアボードセットアップ"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -214,19 +214,19 @@ reComputer Mini は NVIDIA Jetson Orin Nano/Orin NX モジュールを搭載し�
 ## ハードウェア概要
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B1.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B1.png" alt="reComputer J401-Mini ハードウェア概要、B1 コネクタと部品レイアウト"/>
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B2.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B2.png" alt="reComputer J401-Mini ハードウェア概要、B2 コネクタと部品レイアウト"/>
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B3.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B3.png" alt="reComputer J401-Mini ハードウェア概要、B3 コネクタと部品レイアウト"/>
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B4.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B4.png" alt="reComputer J401-Mini ハードウェア概要、B4 コネクタと部品レイアウト"/>
 </div>
 
 ## JetPack OS をフラッシュする
@@ -386,7 +386,7 @@ Ubuntu ホストマシンでターミナルを開き、コマンド `sha256sum <
 <summary> 手順 </summary>
 
 <div align="center">
-  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/reComputer_mini_rec.png" />
+  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/reComputer_mini_rec.png" alt="USB 接続された強制リカバリモードの reComputer J401-Mini" />
 </div>
 
 - **Step 1.**  USB2.0 DEVICE ポートと Ubuntu ホスト PC の間を USB Micro-B ケーブルで接続します。
@@ -406,7 +406,7 @@ Linux ホスト PC でターミナルウィンドウを開き、コマンド `ls
 以下の画像は Orin Nx 16GB の例です：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png" alt="強制リカバリー ステップ 3：reComputer J401-Mini の FC REC ボタン"/>
 </div>
 <!-- 
 ### Flash to Jetson with Single Command
@@ -451,7 +451,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 フラッシュ処理が成功すると、次のような出力が表示されます
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="mfi_recomputer-orin-j401 にディレクトリを変更するターミナルコマンド"/></div>
 
 :::note
 フラッシュコマンドの実行には 2〜10 分かかる場合があります。
@@ -460,7 +460,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 **Step 3:** ボード上の HDMI コネクタを使用して J501 をディスプレイに接続し、初期設定を完了します：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="reComputer Orin J401 書き込み用の JetPack 6 設定"/>
 </div>
 
 :::info

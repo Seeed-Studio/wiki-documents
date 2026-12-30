@@ -309,3 +309,136 @@ test('buildSiteFileUrl and generateLlmsIndexes preserve non-root baseUrl', () =>
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+function getIndexSection(txt, heading) {
+  const marker = `## ${heading}\n`;
+  const start = txt.indexOf(marker);
+  assert.ok(start >= 0, `Missing section: ${heading}`);
+  const from = start + marker.length;
+  const next = txt.indexOf('\n## ', from);
+  return next < 0 ? txt.slice(from) : txt.slice(from, next);
+}
+
+test('generateLlmsIndexes builds Jetson index with root, subdirectory, and FAQ docs', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'llms-jetson-test-'));
+  try {
+    const fixtures = [
+      {
+        id: 'Edge/NVIDIA_Jetson/Jetson_Debug_Guide',
+        title: 'Jetson Debug Guide',
+        desc: 'Debug UART, recovery mode, and serial console steps for Jetson devices.',
+        permalink: '/jetson_debug_guide',
+        source: '@site/docs/Edge/NVIDIA_Jetson/Jetson_Debug_Guide.mdx',
+        body: '# Jetson Debug Guide\n\nDebug UART, recovery mode, and serial console steps for Jetson devices.',
+      },
+      {
+        id: 'Edge/NVIDIA_Jetson/Application/Computer_Vision/YOLOv8_custom_classification',
+        title: 'YOLOv8 Custom Classification on Jetson',
+        desc: 'Train and deploy a custom YOLOv8 classification model on Jetson.',
+        permalink: '/yolov8_jetson',
+        source: '@site/docs/Edge/NVIDIA_Jetson/Application/Computer_Vision/YOLOv8_custom_classification.mdx',
+        body: '# YOLOv8 Custom Classification on Jetson\n\nTrain and deploy a custom YOLOv8 classification model on Jetson.',
+      },
+      {
+        id: 'Edge/NVIDIA_Jetson/FAQs/jetson_faq',
+        title: 'Jetson Platform FAQ',
+        desc: 'Common Jetson flashing, power, and camera troubleshooting answers.',
+        permalink: '/jetson_platform_faq',
+        source: '@site/docs/Edge/NVIDIA_Jetson/FAQs/jetson_faq.mdx',
+        body: '# Jetson Platform FAQ\n\nCommon Jetson flashing, power, and camera troubleshooting answers.',
+      },
+      {
+        id: 'FAQ/Jetson/jetson_usb_faq',
+        title: 'Jetson USB FAQ',
+        desc: 'Recover Jetson USB device mode and serial gadget connections.',
+        permalink: '/jetson_usb_faq',
+        source: '@site/docs/FAQ/Jetson/jetson_usb_faq.mdx',
+        body: '# Jetson USB FAQ\n\nRecover Jetson USB device mode and serial gadget connections.',
+      },
+      {
+        id: 'Sensor/SeeedStudio_XIAO/intro',
+        title: 'XIAO Intro',
+        desc: 'XIAO family overview.',
+        permalink: '/xiao_intro',
+        source: '@site/docs/Sensor/SeeedStudio_XIAO/intro.md',
+        body: '# XIAO Intro\n\nOverview of the full XIAO family and shared form factor.',
+      },
+    ];
+
+    const emittedByPermalink = new Map();
+    for (const f of fixtures) {
+      const slug = f.permalink.slice(1);
+      const mdPath = path.join(tmpDir, `${slug}.md`);
+      fs.writeFileSync(mdPath, `${f.body}\n`, 'utf8');
+      emittedByPermalink.set(f.permalink, {
+        markdownPath: mdPath,
+        mdUrl: `https://wiki.seeedstudio.com/${slug}.md`,
+      });
+    }
+
+    const loadedVersion = {
+      docs: fixtures.map((f) => ({
+        id: f.id,
+        title: f.title,
+        description: f.desc,
+        permalink: f.permalink,
+        source: f.source,
+      })),
+      sidebars: {
+        ProductSidebar: [
+          { type: 'category', label: 'XIAO', link: { type: 'doc', id: 'Sensor/SeeedStudio_XIAO/intro' }, items: [] },
+        ],
+      },
+    };
+
+    const stats = generateLlmsIndexes({
+      siteConfig: { url: 'https://wiki.seeedstudio.com' },
+      outDir: tmpDir,
+      loadedVersion,
+      emittedByPermalink,
+    });
+
+    assert.equal(stats.jetsonCount, 4);
+    assert.equal(stats.xiaoCount, 1);
+    assert.equal(stats.groveCount, 0);
+    assert.equal(stats.displaysCount, 0);
+    assert.equal(stats.mcuSensorsCount, 0);
+    assert.equal(stats.totalCount, fixtures.length);
+
+    const jetsonPath = path.join(tmpDir, 'llms-jetson.txt');
+    assert.ok(fs.existsSync(jetsonPath));
+    const jetsonTxt = fs.readFileSync(jetsonPath, 'utf8');
+    const xiaoTxt = fs.readFileSync(path.join(tmpDir, 'llms-xiao.txt'), 'utf8');
+    const rootTxt = fs.readFileSync(path.join(tmpDir, 'llms.txt'), 'utf8');
+
+    const rootUrl = 'https://wiki.seeedstudio.com/jetson_debug_guide.md';
+    const appUrl = 'https://wiki.seeedstudio.com/yolov8_jetson.md';
+    const faqsUrl = 'https://wiki.seeedstudio.com/jetson_platform_faq.md';
+    const faqJetsonUrl = 'https://wiki.seeedstudio.com/jetson_usb_faq.md';
+    const xiaoUrl = 'https://wiki.seeedstudio.com/xiao_intro.md';
+
+    const moreSection = getIndexSection(jetsonTxt, 'More Jetson Docs');
+    const faqSection = getIndexSection(jetsonTxt, 'Troubleshooting & FAQ');
+    const appSection = getIndexSection(jetsonTxt, 'Applications & Tutorials');
+
+    assert.ok(moreSection.includes(rootUrl));
+    assert.ok(!faqSection.includes(rootUrl));
+    assert.ok(faqSection.includes(faqsUrl));
+    assert.ok(faqSection.includes(faqJetsonUrl));
+    assert.ok(appSection.includes(appUrl));
+    assert.ok(rootTxt.includes('https://wiki.seeedstudio.com/llms-jetson.txt'));
+    assert.ok(rootTxt.includes('https://wiki.seeedstudio.com/llms-xiao.txt'));
+
+    for (const url of [rootUrl, appUrl, faqsUrl, faqJetsonUrl]) {
+      assert.equal(jetsonTxt.split(url).length - 1, 1, `${url} should appear once in the Jetson index`);
+      assert.ok(!xiaoTxt.includes(url), `${url} should not appear in the XIAO index`);
+    }
+    assert.ok(xiaoTxt.includes(xiaoUrl));
+    assert.ok(!jetsonTxt.includes(xiaoUrl));
+
+    assert.ok(jetsonTxt.includes('J4011 (Orin NX 8GB)'));
+    assert.ok(!jetsonTxt.includes('J3011 (Orin NX 8GB)'));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

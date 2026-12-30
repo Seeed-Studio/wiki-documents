@@ -1,6 +1,6 @@
 ---
 description: Explica por que a gravação com initrd falha com mount.nfs access denied quando o host Ubuntu usa um sistema de arquivos raiz ZFS e como contornar isso em dispositivos Seeed Jetson.
-title: Gravação Initrd Falha em Host ZFS (mount.nfs access denied)
+title: Falha na gravação Initrd do Jetson em host ZFS (acesso negado do mount.nfs)
 tags:
   - JetPack
   - Gravação

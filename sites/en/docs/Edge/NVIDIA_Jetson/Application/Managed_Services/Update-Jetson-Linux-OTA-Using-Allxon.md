@@ -1,5 +1,5 @@
 ---
-description: Update Jetson Linux Over-the-Air Using Allxon
+description: "Jetson Linux over-the-air updates with Allxon let you deploy OTA payload packages to NVIDIA Jetson devices without hosting your own update server."
 title: OTA Update NVIDIA Jetson Using Allxon
 keywords:
   - Sorftware Allxon

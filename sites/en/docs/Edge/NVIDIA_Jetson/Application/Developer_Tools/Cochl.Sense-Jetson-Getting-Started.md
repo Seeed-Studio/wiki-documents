@@ -1,6 +1,6 @@
 ---
-description: Deploy AI model with Cochl.Sense on NVIDIA Jetson Devices
-title: Getting Started with Cochl.Sense
+description: "Cochl.Sense is a machine listening platform for NVIDIA Jetson devices that enables building and deploying sound recognition and deep learning applications on edge hardware."
+title: "Getting Started with Cochl.Sense on NVIDIA Jetson"
 tags:
   - AI model deploy
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -15,7 +15,7 @@ url: https://wiki.seeedstudio.com/Cochl.Sense-Jetson-Getting-Started/
 
 # Getting Started with Cochl.Sense on NVIDIA® Jetson Devices
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Cochl.Sense/1.gif" style={{width:700, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Cochl.Sense/1.gif" style={{width:700, height:'auto'}} alt="Cochl.Sense getting started guide cover for NVIDIA Jetson devices" /></div>
 
 In this tutorial, you are going to build a sound recognition system that runs on the NVIDIA Jetson board using Cochl.Sense. [Cochl.Sense](https://www.cochl.ai) is a Machine Listening development platform for deploying deep learning applications on edge devices such as NVIDIA® Jetson devices. 
 
@@ -82,57 +82,57 @@ Deploying your first machine listening project only takes a couple of minutes! B
 
 **Step 1:** Open a web browser from your Jetson. In order to create a new project, [sign up](https://dashboard.cochl.ai) for a free Cochl account and sign into your Dashboard account. 
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/2.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/2.png" alt="Cochl Dashboard project creation form with name and device fields" /></div>
 
 **Step 2:** After you sign in, click the **+ New project** button. Name your project, select **Edge SDK** from Product type, and **select tags** to add target sounds you want to detect. 
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/3.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/3.png" alt="Cochl Dashboard showing newly created project details and API keys" /></div>
 
 ### 2. Download SDK and source code for sample application
 
 **Step 1:** Click on the project you just made, and click **Cochl.Sense SDK** to visit the external link to download the SDK file at [Cochl Docs](https://docs.cochl.ai).
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/4.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/4.png" alt="SDK download page with Cochl.Sense SDK and sample application links" /></div>
 
 **Step 2:** On the **Cochl Docs** page, click on the **Resources** on the left tab.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/5.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/5.png" alt="Terminal commands downloading Cochl.Sense SDK for Jetson" /></div>
 
 **Step 3:** Scroll down to find the **Download Link** for C++ SDK and Python SDK. In this tutorial, we are downloading the `AArch64` SDK because we are using the Jetson platform.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/6.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/6.png" alt="Unzipped SDK folder contents with libraries and sample source code" /></div>
 
 **Step 4:** Open a new tab, go to [this repo](https://github.com/cochlearai/sense-sdk-cpp-tutorials) for Sense-sdk C++ tutorials, and download the source code.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/7.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/7.png" alt="Sample application source tree with main and configuration files" /></div>
 
 **Step 5:** Extract what you’ve just downloaded.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/8.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/8.png" alt="README instructions for building sample application on Jetson" /></div>
 
 **Step 6:** Move the sense folder to `sense-sdk-cpp-tutorials-main` folder. Below is how the `sense-sdk-cpp-tutorials-main` folder looks like.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/9.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/9.png" alt="Code editor showing sample application initialization and SDK import" /></div>
 
 ### 3. Authenticate your sample application
 
 **Step 1:** Go to the `example` folder, find the `sense-stream.cc` file, and open it with any text editor.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/10.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/10.png" alt="Terminal setting Cochl.Sense API key and project ID for authentication" /></div>
 
 **Step 2:** Go back to the browser, open the project page, navigate to the **Settings** page, and copy the `Project key`. 
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/11.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/11.png" alt="Authentication request example using Cochl.Sense SDK credentials" /></div>
 
 **Step 3:** Go to the `sense-stream.cc` file you opened with the text editor. Paste the `Project Key` that you just copied to replace the `"Your project key"` line and **save** the file.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/12.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/12.png" alt="Successful authentication log output from sample application" /></div>
 
 ### 4. Run your sound detection application
 
 **Step 1:** Open the Terminal from your Jetson.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/13.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/13.png" alt="Terminal running sound detection application on NVIDIA Jetson" /></div>
 
 **Step 2:** Run the following commands to install dependencies
 
@@ -154,7 +154,7 @@ g++ -fopenmp examples/sense-stream.cc -I./sense/include/ -lsense-core -L./sense/
 ./sense-stream 
 ```
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/14.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/14.png" alt="Microphone input selection and sound detection configuration UI" /></div>
 
 :::note
 Please note that the Gunshot detection cannot be detected well when you play from speakers, as the model was trained to best work with real gunshots.
@@ -164,7 +164,7 @@ Please note that the Gunshot detection cannot be detected well when you play fro
 
 **Step 6:** If you want to view your detection results from the web, go to your **Dashboard** and click the Analytics tab and set the time range next to the **Filter** button.
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/15.png" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Cochl.Sense/15.png" alt="Live sound detection results dashboard with detected audio events" /></div>
 
 Congratulations! You have successfully deployed a real-time Machine Listening application. You can go further and build your custom Smart Cities or Smart Home applications or integrate with other applications. If you’re interested in other Machine Listening technologies, you can visit [this page](https://labs.cochl.ai) and try other Cochl solutions like Music identification, Music content analysis or Speaker verification. 
 

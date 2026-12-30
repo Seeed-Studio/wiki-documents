@@ -27,7 +27,7 @@ Live VLM WebUI は、リアルタイムの Vision Language Model インタラク
 
 <!-- <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/live_vlm_webui/webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/live_vlm_webui/webui.png" alt="reComputer Jetson デプロイ用の Live VLM WebUI インターフェース" />
 </div> -->
 
 
@@ -44,12 +44,12 @@ Live VLM WebUI は、リアルタイムの Vision Language Model インタラク
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110311-recomputer-super-j3010_1.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-114110311-recomputer-super-j3010_1.jpg" style={{width:400, height:'auto'}} alt="VLM WebUI の前提条件向け reComputer Super J3010 Jetson ハードウェア"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-114090066--x10-usb-camera.jpg" style={{width:400, height:'auto'}} alt="ライブ VLM WebUI の前提条件の入力として使用される X10 USB カメラ"/>
             </div>
         </td>
     </tr>
@@ -125,7 +125,7 @@ live-vlm-webui
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/live_vlm_webui/config.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/live_vlm_webui/config.png" alt="reComputer Jetson で VLM WebUI を実行するための設定ファイル" />
 </div>
 
 ## 効果のデモンストレーション

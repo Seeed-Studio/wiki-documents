@@ -1,5 +1,5 @@
 ---
-title: "6.2 全局与局部路径规划算法"
+title: "面向移动机器人的 Jetson 全局与局部路径规划算法"
 description: "移动机器人全栈课程：6.2 全局与局部路径规划算法"
 keywords:
   - reComputer

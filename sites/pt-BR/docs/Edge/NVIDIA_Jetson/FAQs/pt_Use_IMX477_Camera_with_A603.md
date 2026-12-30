@@ -1,5 +1,5 @@
 ---
-description: usar câmera IMX477 com a placa carrier A603 Jetson
+description: Use a câmera IMX477 de 12.3MP com a placa carrier A603 Jetson baixando o pacote de drivers e regravando o JetPack para ativar a entrada da câmera.
 title: Usar Câmera IMX477 com Placa Carrier A603 Jetson
 keywords:
   - reComputer
@@ -37,7 +37,7 @@ Após a conclusão da gravação do sistema, conecte a câmera CSI e use o segui
 nvgstcapture-1.0 --sensor-id=0
 ```
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera.png" alt="Módulo de câmera IMX477 conectado à placa de suporte Jetson A603 no Jetpack 6.0" /></div>
 
 
 ## Jetpack 6.2

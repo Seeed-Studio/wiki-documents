@@ -1,6 +1,6 @@
 ---
 draft: true
-description: reComputer Mini J401 v2 硬件与接口使用指南
+description: reComputer Mini J401 v2 Jetson 硬件概览介绍了接口、连接器、供电和端口，便于部署紧凑型 NVIDIA Jetson AI 应用。
 title: reComputer Mini J401 v2 硬件与接口使用指南
 keywords:
   - reComputer Mini

@@ -33,7 +33,7 @@ The design is **inspired by** [WorldMM](https://worldmm.github.io) (CVPR 2026) m
 
 <div align="center">
     <img width={700}
-     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/5/-/5-100020039-recomputer-mini-j501---carrier-board-for-jetson-agx-orin.jpg" />
+     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/5/-/5-100020039-recomputer-mini-j501---carrier-board-for-jetson-agx-orin.jpg" alt="reComputer Mini J501 carrier board for Jetson AGX Orin" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>

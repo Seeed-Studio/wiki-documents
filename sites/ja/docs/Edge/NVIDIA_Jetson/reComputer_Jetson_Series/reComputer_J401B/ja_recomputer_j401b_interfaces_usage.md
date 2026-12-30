@@ -1,6 +1,6 @@
 ---
 description: このwikiは、reComputer J401Bキャリアボードのハードウェアインターフェースと機能に関する包括的なガイドを提供します。4Gモジュールのインストール、SSD/Wi-Fi拡張、カメラ接続、GPIOの使用、ファン制御などが含まれます。
-title: J401Bインターフェースの使用方法
+title: reComputer J401B Jetson インターフェース使用ガイド
 tags:
   - J401 キャリアボード
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/J401B/j401b_interfaces.webp
@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/ja/recomputer_j401b_interfaces_usage/
 ## はじめに
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401B/j401b_interfaces.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401B/j401b_interfaces.png" alt="キャリアボード上のポートとコネクタを示す J401B インターフェース概要"/>
 </div>
 
 このwikiでは、reComputer J401Bの様々なハードウェアとインターフェースについて紹介し、プロジェクトのアイデアを拡張するための使用方法を説明します。
@@ -66,7 +66,7 @@ reComputer J401Bには、4Gをサポートするmini PCIeコネクタが搭載�
 
 ### 接続の概要
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Jetson-connect-J401.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Jetson-connect-J401.gif" alt="接続概要で J401 キャリアボードに接続された Jetson モジュール"/></div>
 
 :::note
 接続が正しい場合、電源アダプターを接続すると電源インジケーターが点灯します。
@@ -88,7 +88,7 @@ M.2 Key M は、PCIe（Peripheral Component Interconnect Express）インター�
 
 付属の SSD を取り外して新しいものをインストールしたい場合は、以下の手順に従ってください。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-Install-new-ssd.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-Install-new-ssd.gif" alt="J401 キャリアボードのスロットへの新しい SSD の取り付け"/></div>
 
 ### 使用方法
 
@@ -113,13 +113,13 @@ M.2 Key Eは、Wi-FiやBluetoothカードなどの無線通信モジュールを
 
 ### 接続概要
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-wifi-model.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-wifi-model.gif" alt="J401 ボードに Wi-Fi モジュールを接続"/></div>
 
 ### 使用方法
 
 wifi/bluetoothモジュールをインストール後、右上角にwifi/bluetoothアイコンが表示されます。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif" alt="J401 の Wi-Fi および Bluetooth テストの使用セットアップ"/></div>
 
 #### Wi-Fiテスト
 
@@ -127,7 +127,7 @@ wifi/bluetoothモジュールをインストール後、右上角にwifi/bluetoo
 ifconfig
 ```
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-test.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-test.png" alt="無線接続結果を示す J401 の Wi-Fi テスト"/></div>
 
 #### Bluetoothテスト
 
@@ -140,7 +140,7 @@ connect xx:xx:xx:xx #connect target bluetooth
 paired-devices #show all paired devices
 ```
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png" alt="ペアリングとデバイススキャン結果を示す J401 の Bluetooth テスト"/></div>
 
 ## CSI カメラ
 
@@ -172,7 +172,7 @@ CSI は Camera Serial Interface の略です。これは、イメージセンサ
 
 ここで、2つの CSI カメラコネクタは **CAM0 と CAM1** としてマークされています。2つのコネクタのうちどちらか一方にカメラを1台接続するか、または両方のコネクタに同時に2台のカメラを接続することができます。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera-connect-J401.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera-connect-J401.gif" alt="CSI インターフェイス経由で J401 キャリアボードに接続されたカメラ"/></div>
 
 ### 使用方法
 
@@ -182,7 +182,7 @@ CSI は Camera Serial Interface の略です。これは、イメージセンサ
 sudo /opt/nvidia/jetson-io/jetson-io.py
 ```
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-cameral.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-cameral.gif" alt="ライブ映像キャプチャを含む J401 カメラの使用例" /></div>
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -238,7 +238,7 @@ RTCはReal-Time Clockの略です。これは、メインシステムクロッ�
 
 以下に示すように、**3V CR1220コイン電池**をボード上のRTCソケットに接続します。電池の**プラス（+）**端が上向きになるようにしてください。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell-back.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell-back.gif" alt="J401 ボードの裏面にコイン電池を接続"/></div>
 
 </TabItem>
 
@@ -246,7 +246,7 @@ RTCはReal-Time Clockの略です。これは、メインシステムクロッ�
 
 以下に示すように、**JSTコネクタ付き3V CR2302コイン電池**をボード上の2ピン1.25mm JSTソケットに接続します：
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell.gif" alt="J401 の RTC ヘッダにコイン電池を接続"/></div>
 
 </TabItem>
 </Tabs>
@@ -259,7 +259,7 @@ RTCはReal-Time Clockの略です。これは、メインシステムクロッ�
 
 - **ステップ3：** Ubuntuデスクトップで、右上角のドロップダウンメニューをクリックし、`Settings > Date & Time`に移動し、イーサネットケーブルでネットワークに接続して**Automatic Date & Time**を選択し、日付/時刻を自動的に取得します。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png" alt="ステップ 13 と表示された J401 の使用例"/></div>
 
 :::note
 イーサネット経由でインターネットに接続していない場合は、ここで手動で日付/時刻を設定できます。
@@ -273,7 +273,7 @@ sudo hwclock
 
 以下のような出力が表示されますが、これは正しい日付/時刻ではありません。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-RTC.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-RTC.png" alt="J401 の RTC バッテリーとリアルタイムクロックの使用セットアップ"/></div>
 
 - **ステップ 5:** 以下のコマンドを入力して、ハードウェアクロック時刻を現在のシステムクロック時刻に変更します。
 
@@ -851,13 +851,13 @@ UARTインターフェースは以下のピンを使用しています。また�
 </table>
 </div>
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-UART-connect.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-UART-connect.gif" alt="シリアルピンとアダプターを使用した J401 の UART 接続"/></div>
 
 #### 使用方法
 
 - **ステップ 1:** Windows ラップトップに [PuTTy](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) をインストールし、以下のように PuTTy を設定します：
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-windows-uart-set.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-windows-uart-set.png" alt="J401 使用向けの Windows UART シリアル設定"/></div>
 
 - **ステップ 2:** Jetson に PuTTy をインストールし、ターミナル（ALT+Ctrl+T）を開いて以下のコマンドを入力します。
 
@@ -873,7 +873,7 @@ sudo apt install putty
 
 結果は以下の通りです：
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-uart-result.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-uart-result.gif" alt="シリアルターミナル出力を示す J401 の UART テスト結果"/></div>
 
 ### I2C
 
@@ -969,7 +969,7 @@ J401を[Grove-3軸デジタル加速度計](https://www.seeedstudio.com/Grove-3-
 </table>
 </div>
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-connect.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-connect.gif" alt="SDA と SCL の配線を示す J401 の I2C 接続"/></div>
 
 #### テスト
 
@@ -985,7 +985,7 @@ i2cdetect -y -r 7
 
 以下のような結果が表示されます。I2Cに接続する前は、チャンネル7でI2Cデバイスが検出されませんでしたが、接続後はアドレス0x19のI2Cデバイスが検出されました。:
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-test.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-test.png" alt="デバイススキャン出力を示す J401 の I2C テスト"/></div>
 
 :::info
 一般的なIOピンをロジック制御に使用したい場合は、[このwiki](/ja/reComputer_Jetson_GPIO)を参照してください。

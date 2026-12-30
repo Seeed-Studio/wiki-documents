@@ -1,6 +1,6 @@
 ---
-description: Placa Carrier A607
-title: Placa Carrier A607
+description: A placa carrier A607 permite gravar o sistema JetPack em um SSD NVMe para os módulos NVIDIA Jetson Orin NX e Orin Nano.
+title: Gravar o sistema JetPack na placa carrier A607 Jetson Orin NX/Nano
 keywords:
   - Edge
   - reComputer
@@ -17,7 +17,7 @@ url: https://wiki.seeedstudio.com/pt-br/reComputer_A607_Flash_System/
 
 # Gravar o sistema JetPack na Placa Carrier A607 (compatível com NVIDIA Jetson Orin NX/Nano)
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/1.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/1.png" alt="Placa carrier A607 com Jetson Orin NX/Nano pronta para gravação do OS JetPack" /></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/A607-Carrier-Board-for-Jetson-Orin-NX-Nano-p-5634.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> Adquira Agora 🖱️</font></span></strong></a>
@@ -37,11 +37,11 @@ Antes de prosseguirmos para as etapas de instalação, precisamos garantir que a
 
 **Passo 1.** Conecte um cabo USB entre o conector Tipo-C da placa e o PC host com Linux
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/3.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/3.png" alt="Capa de jumper FC REC da placa carrier A607 para o modo de recuperação forçada" /></div>
 
 **Passo 2.** Pressione o botão RECOVERY e, mantendo esse botão pressionado, conecte o adaptador de energia ao conector DC JACK na placa para ligá-la
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/2.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/2.png" alt="Localização do jumper FC REC do modo de recuperação forçada da placa carrier A607" /></div>
 
 **Passo 3.** No PC host com Linux, abra uma janela do Terminal e insira o comando `lsusb`. Se o conteúdo retornado tiver uma das seguintes saídas de acordo com o Jetson SoM que você utiliza, então a placa está em modo force recovery.
 
@@ -52,7 +52,7 @@ Antes de prosseguirmos para as etapas de instalação, precisamos garantir que a
 
 A imagem abaixo é para Orin NX 16GB
 
-<div align="center"><img width="{700}" src="https://files.seeedstudio.com/wiki/A607/4.png" /></div>
+<div align="center"><img width="{700}" src="https://files.seeedstudio.com/wiki/A607/4.png" alt="Jumper FC REC e conexão USB-C do modo de recuperação forçada da placa carrier A607" /></div>
 
 **Passo 4.** Remova o fio jumper
 
@@ -148,11 +148,11 @@ Aqui usaremos o NVIDIA L4T **35.3.1** para instalar o **Jetpack 5.1.1** na Placa
 
 **Passo 1:** [Baixe](https://developer.nvidia.com/embedded/jetson-linux-r3531) os drivers NVIDIA no PC host. Os drivers necessários são mostrados abaixo:
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Módulo Jetson Orin NX montado na placa carrier A607" /></div>
 
 **Passo 2:** Mova os drivers de periféricos baixados anteriormente para a mesma pasta dos drivers NVIDIA. Agora você verá três arquivos compactados na mesma pasta.
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/A607/5.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/A607/5.png" alt="Conectores e pinos de recuperação da placa carrier Jetson Orin NX A607" /></div>
 
 **Passo 3:** Extraia **Jetson_Linux_R35.3.1_aarch64.tbz2** e **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2** navegando até a pasta que contém esses arquivos, aplique as alterações e instale os pré-requisitos necessários
 
@@ -174,7 +174,7 @@ unzip A607-Orin-NX-JP5.1.1.zip
 
 Aqui será perguntado se deseja substituir os arquivos. Digite **A** e pressione **ENTER** para substituir os arquivos necessários
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A607/7.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A607/7.jpg" alt="Placa carrier Jetson Orin NX A607 com USB-C e jumper FC REC" /></div>
 
 **Passo 5:** Configure seu nome de usuário, senha e hostname para que você não precise passar pelo assistente de instalação do Ubuntu depois que o dispositivo concluir a inicialização
 
@@ -210,7 +210,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device sda1 \
 
 Você verá a seguinte saída se o processo de gravação for bem-sucedido
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="Pen drive USB conectado à placa carrier A607 para a gravação do JetPack" /></div>
 
 ### Jetson Orin Nano
 
@@ -218,11 +218,11 @@ Aqui usaremos o NVIDIA L4T **35.3.1** para instalar o **Jetpack 5.1.1** na Placa
 
 **Passo 1:** [Baixe](https://developer.nvidia.com/embedded/jetson-linux-r3531) os drivers NVIDIA no PC host. Os drivers necessários são mostrados abaixo:
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Módulo Jetson Orin Nano montado na placa carrier A607" /></div>
 
 **Passo 2:** Mova os drivers de periféricos baixados anteriormente para a mesma pasta dos drivers NVIDIA. Agora você verá três arquivos compactados na mesma pasta.
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/A607/8.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/A607/8.png" alt="Conectores e pinos de recuperação da placa carrier Jetson Orin Nano A607" /></div>
 
 **Passo 3:** Extraia **Jetson_Linux_R35.3.1_aarch64.tbz2** e **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2** navegando até a pasta que contém esses arquivos, aplique as alterações e instale os pré-requisitos necessários
 
@@ -247,7 +247,7 @@ unzip A607-Orin-Nano-4GB-JP5.1.1.zip
 
 Aqui será perguntado se deseja substituir os arquivos. Digite **A** e pressione **ENTER** para substituir os arquivos necessários
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A607/10.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A607/10.jpg" alt="Configuração da unidade flash USB da placa carrier A607 com Jetson Orin Nano de 4GB" /></div>
 
 **Passo 5:** Configure seu nome de usuário, senha e hostname para que você não precise entrar no assistente de instalação do Ubuntu depois que o dispositivo terminar de inicializar
 
@@ -283,7 +283,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device sda1 \
 
 Você verá a seguinte saída se o processo de gravação for bem-sucedido
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="Pen drive USB inserido na porta USB da placa carrier A607" /></div>
 </TabItem>
 
 <TabItem value="JP6.0" label="JP6.0">
@@ -292,11 +292,11 @@ Aqui usaremos o NVIDIA L4T **36.3** para instalar o **Jetpack 6.0** na Placa Car
 
 **Passo 1:** [Baixe](https://developer.nvidia.com/embedded/jetson-linux-r363) os drivers NVIDIA no PC host. Os drivers necessários são mostrados abaixo:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Pen drive USB conectado à placa carrier A607 durante a gravação" /></div>
 
 **Passo 2:** Mova os drivers periféricos baixados anteriormente para a mesma pasta dos drivers NVIDIA. Agora você verá três arquivos compactados na mesma pasta.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/compressed_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/compressed_files.png" alt="Arquivos compactados do JetPack OS copiados para uma unidade flash USB" /></div>
 
 **Passo 3:** Extraia **Jetson_Linux_R36.3.0_aarch64.tbz2** e **Tegra_Linux_Sample-Root-Filesystem_R36.3.0_aarch64.tbz2** navegando até a pasta que contém esses arquivos, aplique as alterações e instale os pré-requisitos necessários
 
@@ -318,7 +318,7 @@ sudo unzip A607-JP6.0.zip
 
 Aqui será perguntado se deseja substituir os arquivos. Digite **A** e pressione **ENTER** para substituir os arquivos necessários:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/replace_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/replace_files.png" alt="Substituição dos arquivos do JetPack OS no pen drive USB" /></div>
 
 **Passo 5:** Grave o sistema em um SSD NVMe:
 
@@ -329,7 +329,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 Você verá a seguinte saída se o processo de gravação for bem-sucedido:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="Pen drive USB conectado à placa carrier A607 para a gravação de recuperação" /></div>
 
 </TabItem>
 
@@ -339,17 +339,17 @@ Aqui usaremos o NVIDIA L4T **36.4** para instalar o **Jetpack 6.1** na Placa Car
 
 **Passo 1:** [Baixe](https://developer.nvidia.com/embedded/jetson-linux-r3640) os drivers NVIDIA no PC host. Os drivers necessários são mostrados abaixo:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="Pen drive USB inserido na placa carrier A607 para a instalação do sistema operacional JetPack" /></div>
 
 **Passo 2:** Mova os drivers periféricos baixados anteriormente para a mesma pasta dos drivers NVIDIA. Agora você verá três arquivos compactados na mesma pasta.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/a607_jp6.1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/a607_jp6.1.png" alt="Arquivos de gravação JetPack 6.1 do A607 na unidade flash USB" /></div>
 
 :::note
 Você pode usar o seguinte comando para verificar se o arquivo baixado está completo.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/verify_download_file.webp"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/verify_download_file.webp" alt="Verificação do arquivo do JetPack OS baixado na unidade flash USB"/>
 </div>
 :::
 
@@ -381,7 +381,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 Você verá a seguinte saída se o processo de gravação for bem-sucedido:
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="Pen drive USB conectado à placa carrier A607 para a gravação do sistema operacional" /></div>
 
 </TabItem>
 

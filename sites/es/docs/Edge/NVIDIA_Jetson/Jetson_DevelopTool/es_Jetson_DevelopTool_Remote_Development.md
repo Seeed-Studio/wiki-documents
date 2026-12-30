@@ -1,6 +1,6 @@
 ---
 description: Accede a VS Code Server, Jupyter Lab, escritorio remoto VNC, terminal SSH y herramientas de agentes de IA en tu dispositivo Jetson — además de Compartir Red del PC y la inicialización Jetson Init en el primer arranque — usando Seeed Jetson DevelopTool.
-title: Desarrollo remoto
+title: Desarrollo remoto en Jetson con code-server basado en el navegador
 keywords:
   - reComputer
   - Jetson
@@ -23,7 +23,7 @@ url: https://wiki.seeedstudio.com/es/jetson_developtool_remote_development/
 
 El módulo **Remote Dev** te ofrece acceso desde el navegador a un entorno de desarrollo completo que se ejecuta directamente en tu Jetson, sin necesidad de conectar un monitor o teclado al dispositivo.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-remote-dev.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-remote-dev.png" style={{width:800, height:'auto'}} alt="UI de desarrollo remoto con opciones de conexión de dispositivos"/></div>
 
 ## Herramientas disponibles
 
@@ -77,7 +77,7 @@ Haz clic en **Install** junto al agente deseado. La herramienta gestiona toda la
 
 El módulo **PC Network Sharing** te permite compartir la conexión a internet de tu PC host con el dispositivo Jetson a través de un cable Ethernet directo; es útil cuando el Jetson no tiene tarjeta Wi‑Fi instalada o cuando trabajas en un entorno de laboratorio sin un router local.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-network-share.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-network-share.png" style={{width:800, height:'auto'}} alt="Interfaz de uso compartido de red del PC que muestra la configuración de la carpeta compartida"/></div>
 
 ### Cómo funciona
 
@@ -115,7 +115,7 @@ Haz clic en **Disable Sharing** para detener el puente y restaurar la configurac
 
 El módulo **Jetson Init** proporciona un asistente guiado por terminal serie que te guía a través de la configuración de primer arranque de NVIDIA (configuración OEM) sin necesidad de conectar un monitor o teclado al Jetson. Es la forma recomendada de inicializar un dispositivo Jetson recién flasheado.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-jetson-init.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-jetson-init.png" style={{width:800, height:'auto'}} alt="Interfaz de inicialización de Jetson con controles de estado de configuración"/></div>
 
 ### Cuándo usar Jetson Init
 
@@ -138,7 +138,7 @@ El módulo **Jetson Init** proporciona un asistente guiado por terminal serie qu
 4. Selecciona el **puerto serie** correcto (por ejemplo `COM3` en Windows, `/dev/ttyUSB0` en Linux) y establece la velocidad en baudios a **115200**.
 5. Haz clic en **Connect**.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/connect-jetson-init.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/connect-jetson-init.png" style={{width:800, height:'auto'}} alt="Jetson conectado al host para la configuración de inicialización"/></div>
 
 6. El asistente detecta el mensaje de primer arranque y te guía a través de:
    - Aceptar el acuerdo de licencia de NVIDIA

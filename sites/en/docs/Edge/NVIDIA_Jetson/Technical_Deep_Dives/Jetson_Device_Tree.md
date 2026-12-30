@@ -92,7 +92,7 @@ In other words, a certain **PCIe Power Enable** signal on the Carrier Board sche
 
 So we can build a very important relationship here:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_device_tree/devicetree_flow2.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_device_tree/devicetree_flow2.png" alt="Device tree flow diagram illustrating PCIe/NVMe configuration example" /></div>
 
 In other words, **the boot log shows the result, while the Device Tree is one of the important configuration sources that produce that result.**
 
@@ -256,7 +256,7 @@ grep -n "pcie" running.dts
 grep -n "usb" running.dts
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_device_tree/running_devicetree.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_device_tree/running_devicetree.png" alt="Command-line output verifying the currently active device tree" /></div>
 
 When debugging the Device Tree, what you should really confirm is not only which DTS you modified, but more importantly whether the system is actually loading the modified version.
 

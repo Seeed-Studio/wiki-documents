@@ -1,5 +1,5 @@
 ---
-title: "1.4 Introducción a ROS 2 Humble"
+title: "Inicio rápido de ROS 2 Humble en Jetson para robots móviles"
 description: "Curso integral de robótica móvil: 1.4 Introducción a ROS 2 Humble"
 keywords:
   - reComputer

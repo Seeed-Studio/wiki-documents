@@ -1,6 +1,6 @@
 ---
 description: Frequently asked questions and troubleshooting tips for Seeed Jetson DevelopTool — covering flashing, SSH, VNC, network sharing, and more.
-title: FAQ
+title: "Jetson Developer Tool FAQ: Device Detection and Recovery"
 keywords:
   - reComputer
   - Jetson

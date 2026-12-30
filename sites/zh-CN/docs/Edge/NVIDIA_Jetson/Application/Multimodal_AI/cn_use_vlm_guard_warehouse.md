@@ -1,6 +1,6 @@
 ---
 description: 本教程介绍如何在 reComputer Industrial J4012 上使用 Llava 监控您的仓库，并通过 RS485 控制警示灯颜色，帮助确保仓库安全。
-title: 使用 Llava 守护您的仓库
+title: 在 reComputer J4012 上使用 LLaVa 进行仓库安全监控
 keywords:
   - Multimodal
   - LLava
@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/cn/vlm/
 
 <div align="center">
     <img width={800}
-     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110191.jpg" />
+     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110110191.jpg" alt="部署 Llava 仓库守卫的前提条件" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>

@@ -1,6 +1,6 @@
 ---
-description: 在 reComputer 上部署 Riva 和 Llama2
-title: 使用 Llama-Factory 进行微调
+description: 在 NVIDIA Jetson 上使用 Llama Factory 微调本地大语言模型，为嵌入式开发和边缘推理提供自定义私有 AI 流程。
+title: 在 NVIDIA Jetson 上使用 Llama Factory 微调 LLM
 keywords:
   - reComputer
   - LLM
@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/cn/Finetune_LLM_on_Jetson/
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run.gif" alt="Llama-Factory 介绍中的命令行运行输出" />
 </div>
 
 Llama-Factory 提供了一个高度便捷的大语言模型微调工具，支持常见的大语言模型、数据集和微调方法。通过这个平台，我们可以轻松定制私有大语言模型。
@@ -45,7 +45,7 @@ Llama-Factory 提供了一个高度便捷的大语言模型微调工具，支持
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/agx_orin.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/agx_orin.png" alt="用于前提条件的 Jetson AGX Orin 开发套件" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -86,7 +86,7 @@ reComputer run llama-factory
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run_llama_factory.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run_llama_factory.png" alt="在 Jetson 终端上运行 Llama-Factory 命令" />
 </div>
 
 然后我们可以打开网页浏览器并访问该地址来打开 WebUI：
@@ -101,14 +101,14 @@ http://127.0.0.1:7860
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run_train.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run_train.png" alt="运行 Llama-Factory 训练的终端命令" />
 </div>
 
 最后，点击 `start` 按钮开始训练。
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/training.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/training.png" alt="微调的训练进度日志" />
 </div>
 
 :::note
@@ -119,7 +119,7 @@ http://127.0.0.1:7860
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/train_result.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/train_result.png" alt="微调后的训练结果摘要" />
 </div>
 
 ### 测试微调后的模型
@@ -132,14 +132,14 @@ http://127.0.0.1:7860
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/load_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/load_model.png" alt="在 Llama-Factory 中加载微调模型" />
 </div>
 
 **步骤2.** 在 `Input` 文本框中输入中文提示，点击 `Submit` 按钮，并在 `Chatbot` 文本框中查看大语言模型的输出结果。
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/test_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/test_model.png" alt="使用提示词响应测试微调后的模型" />
 </div>
 
 从测试结果可以看出，微调后的模型已经具备了用中文与人类对话的能力。如果您希望您的模型具有更高级的能力，请尝试使用更多样化的微调数据集来训练您的模型！

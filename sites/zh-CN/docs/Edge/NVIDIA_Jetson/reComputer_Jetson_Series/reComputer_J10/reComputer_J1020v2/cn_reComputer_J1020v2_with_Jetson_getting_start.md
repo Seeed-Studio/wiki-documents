@@ -1,5 +1,5 @@
 ---
-description: 将 JetPack 刷写到 reComputer J4012（J401 载板）
+description: reComputer J1020v2 是一款紧凑型 Jetson Nano 边缘 AI 设备，具备丰富扩展、工业外设和散热管理，适合在边缘部署 DNN 模型。
 title: reComputer J1020v2 入门指南
 keywords:
   - reComputer
@@ -15,7 +15,7 @@ url: https://wiki.seeedstudio.com/cn/reComputer_J1020v2_with_Jetson_getting_star
 
 # reComputer J1020v2 入门指南
 
-<div align="center"><img width ="800" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110061441.jpg"/></div>
+<div align="center"><img width ="800" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/1/110061441.jpg" alt="用于入门的 reComputer J1020v2 正面视图"/></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
 <a class="get_one_now_item" href="https://www.seeedstudio.com/reComputer-J1020-v2-w-o-power-adapter-p-5608.html" target="_blank">

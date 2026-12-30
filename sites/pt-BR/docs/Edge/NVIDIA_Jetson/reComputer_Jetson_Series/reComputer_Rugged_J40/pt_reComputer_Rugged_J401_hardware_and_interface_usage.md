@@ -1,5 +1,5 @@
 ---
-description: Uso de hardware e interfaces do reComputer Rugged J401
+description: O uso de hardware e interfaces do reComputer Rugged J401 Jetson cobre conectores M12, proteção IP66, resistência a vibração e expansão para projetos externos exigentes.
 title: Uso de Hardware e Interfaces do reComputer Rugged J401
 keywords:
   - reComputer Rugged
@@ -34,17 +34,17 @@ Este wiki apresenta os diversos hardwares e interfaces do reComputer Rugged J40 
 ## Visão Geral do Hardware
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw1.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw1.png" alt="Vista 1 da visão geral do hardware do reComputer Rugged J401"/>
   <p>Vista Lateral 1</p>
 </div>
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw2.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw2.png" alt="Vista 2 da visão geral do hardware do reComputer Rugged J401"/>
   <p>Vista Lateral 2</p>
 </div>
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw3.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw3.png" alt="Vista 3 da visão geral do hardware do reComputer Rugged J401"/>
   <p>Vista Inferior</p>
 </div>
 
@@ -338,7 +338,7 @@ done
 
 ### Conexão de Hardware
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged/poe_connect.png" alt="" />
+  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged/poe_connect.png" alt="Configuração da conexão do cabo PoE do reComputer Rugged J401" />
 </div>
 
 ### Habilitando a Saída PoE
@@ -489,7 +489,7 @@ timeout 20 gst-launch-1.0 -v rtspsrc location="rtsp://<user>:<password>@192.168.
 ```
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged/rugged_poe.png" alt="" />
+  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged/rugged_poe.png" alt="Conector robusto PoE do reComputer Rugged J401 para o caminho X11/Xv" />
 </div>
 
 Para uma câmera H.264 use `rtph264depay ! h264parse` em vez de `rtph265depay ! h265parse`; o restante do pipeline permanece inalterado.

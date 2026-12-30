@@ -24,7 +24,7 @@ url: https://wiki.seeedstudio.com/cn/run_vlm_on_recomputer/
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmgif.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmgif.gif" alt="reComputer 上的 VLM 推理动画演示" />
 </div>
 
 ## 要求
@@ -33,7 +33,7 @@ url: https://wiki.seeedstudio.com/cn/run_vlm_on_recomputer/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="VLM 所需的 reComputer J4012 硬件" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -102,7 +102,7 @@ sudo docker ps
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmfig2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmfig2.png" alt="reComputer 上 VLM 的入门示意图" />
 </div>
 
 ## 添加 RTSP 流输入

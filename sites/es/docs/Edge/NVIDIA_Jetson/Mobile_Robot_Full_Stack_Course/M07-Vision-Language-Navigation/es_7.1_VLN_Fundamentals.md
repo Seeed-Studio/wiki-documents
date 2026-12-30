@@ -1,5 +1,5 @@
 ---
-title: "7.1 Introducción a la navegación basada en visión y lenguaje"
+title: "Fundamentos de navegación visión-lenguaje en Jetson"
 description: "Curso integral de robótica móvil: 7.1 Introducción a la navegación basada en visión y lenguaje"
 keywords:
   - reComputer

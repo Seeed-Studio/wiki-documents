@@ -1,5 +1,5 @@
 ---
-title: "M04 AI 视觉与边缘加速"
+title: "Jetson 移动机器人 AI 视觉与边缘加速模块"
 description: "移动机器人全栈课程：M04 AI 视觉与边缘加速"
 keywords:
   - reComputer

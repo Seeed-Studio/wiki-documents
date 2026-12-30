@@ -1,6 +1,6 @@
 ---
 description: Data Upload and Label with alwaysAI on NVIDIA Jetson devices
-title: Getting Started with alwaysAI
+title: "alwaysAI Getting Started on NVIDIA Jetson Devices"
 tags:
   - Data Label
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/alwaysAI-Jetson-Getting-Started/
 
 # Getting Started with alwaysAI on NVIDIA® Jetson Devices
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/thumb-5.gif"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/thumb-5.gif" alt="alwaysAI Jetson getting started thumbnail with dashboard and device" /></div>
 
 [alwaysAI](https://alwaysai.co) is an essential Computer Vision development platform for creating and deploying machine learning applications on Edge devices such as NVIDIA® Jetson devices. Developing and deploying these applications is simply too complex and time-consuming, requiring deep knowledge of a huge array of computer vision technologies and techniques that are more relevant and accessible to specialists than everyday developers. alwaysAI removes these barriers and makes creating computer vision apps easy, fast and effective.
 
@@ -123,7 +123,7 @@ su - $USER
 docker run hello-world
 ```
 
-<div align="center"><img width= "{630}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/2.png"/></div>
+<div align="center"><img width= "{630}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/2.png" alt="Terminal screenshot setting up alwaysAI environment on Jetson device" /></div>
 
 ### Sign up for alwaysAI account
 
@@ -137,17 +137,17 @@ After completing the environment setups on development machine and Jetson device
 
 **Step 1.** Visit the [alwaysAI dashboard](https://console.alwaysai.co/dashboard) and create a new project by clicking **New Project** button
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/4.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/4.png" alt="alwaysAI dashboard Create Project form with name and template fields" /></div>
 
 **Step 2.** Choose **Object Detection** as a starting template, enter a project name and click **Create Project**
 
-<div align="center"><img width="{550}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/5.png"/></div>
+<div align="center"><img width="{550}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/5.png" alt="alwaysAI dashboard project template selection list" /></div>
 
 **Step 3.** Click **Click Here To View Your Project** to enter your newly created project
 
 Now you will see information about the newly created project such as the model used and other useful details
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/6.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/6.png" alt="alwaysAI dashboard project overview after creation" /></div>
 
 For the default **Object Detection Project**, **mobilenet_ssd** is used as the model which has been trained with **Pascal VOC dataset**. This means, this application can recognize **20 objects classes** such as person, bird, cat, cow, dog, horse, sheep, aeroplane, bicycle, boat, bus, car, motorbike, train, bottle, chair, dining table, potted plant, sofa, tv/monitor.
 
@@ -155,21 +155,21 @@ However, this model is not optimized to run for Jetson hardware and will run wit
 
 **Step 4.** Click on the three dots next to the model and click **Delete**
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/32.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/32.png" alt="alwaysAI dashboard project editor with workflow blocks" /></div>
 
 **Step 5.** Click **Add New Model** and click **Go to Model Catalog** to enter the alwaysAI Model Catalog
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/33.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/33.png" alt="alwaysAI dashboard block configuration panel" /></div>
 
 **Step 6.** Type **ssd_mobilenet_v1_coco_2018_01_28_xavier_nx** in the search box and click **+ Use this Model**
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/34.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/34.png" alt="alwaysAI dashboard model selection dropdown" /></div>
 
 This model which has been trained with **COCO dataset** which can recognize **80 objects classes** such as person, bicycle, car, motorcycle, airplane, bus, train, truck, boat, traffic light, fire hydrant, stop sign, parking meter, bench, bird, cat, dog, horse, sheep, cow, elephant, bear, zebra, giraffe, backpack, umbrella, handbag, tie, suitcase, frisbee, skis, snowboard, sports ball, kite, baseball bat, baseball glove, skateboard, surfboard, tennis racket, bottle, wine glass, cup, fork, knife, spoon, bowl, banana, apple, sandwich, orange, broccoli, carrot, hot dog, pizza, donut, cake, chair, couch, potted plant, bed, dining table, toilet, tv, laptop, mouse, remote, keyboard, cell phone, microwave, oven, toaster, sink, refrigerator, book, clock, vase, scissors, teddy bear, hair drier, toothbrush
 
 **Step 7.** Select the previously created project (My First Project in this case) and click **Add To Project**
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/35.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/35.png" alt="alwaysAI dashboard publish project button" /></div>
 
 Now we have successfully added the model to our project!
 
@@ -189,27 +189,27 @@ You wil be prompted to enter the username and password of alwaysAI account when 
 
 **Step 2.** Select the project that you created before on alwaysAI dashboard
 
-<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/7.png"/></div>
+<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/7.png" alt="Terminal on development computer running alwaysAI deploy command" /></div>
 
 **Step 3.** Choose **Remote device** as **destination**
 
-<div align="center"><img width= "{600}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/8.png"/></div>
+<div align="center"><img width= "{600}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/8.png" alt="alwaysAI dashboard device selection for deployment" /></div>
 
 **Step 4.** Press **Y** to create the private key file
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/9.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/9.png" alt="alwaysAI dashboard Jetson device connection status" /></div>
 
 **Step 5.** Click **Add a new device** to add your Jetson device as a remote device
 
-<div align="center"><img width="{570}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/10.png"/></div>
+<div align="center"><img width="{570}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/10.png" alt="Deployment progress dialog for Jetson device" /></div>
 
 **Step 6.** Choose **device mode** as **Development**
 
-<div align="center"><img width="{570}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/11.png"/></div>
+<div align="center"><img width="{570}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/11.png" alt="Terminal logs during alwaysAI deployment on Jetson" /></div>
 
 **Step 7.** Enter a **device name**
 
-<div align="center"><img width="{500}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/36.png"/></div>
+<div align="center"><img width="{500}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/36.png" alt="alwaysAI dashboard deployment page with project status" /></div>
 
 **Step 8.** Enter the **username** of Jetson device along with **hostname/IP address** as follows
 
@@ -217,7 +217,7 @@ You wil be prompted to enter the username and password of alwaysAI account when 
 lakshanthad@192.168.2.156
 ```
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/37.png"/></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/37.png" alt="Jetson device details panel in alwaysAI dashboard" /></div>
 
 :::note
 Here username of Jetson device is **lakshanthad** and IP address is **192.168.2.156**
@@ -225,15 +225,15 @@ Here username of Jetson device is **lakshanthad** and IP address is **192.168.2.
 
 **Step 9.** Enter the **password** of Jetson device when prompted
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/38.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/38.png" alt="Run project button in alwaysAI dashboard" /></div>
 
 **Step 10.** When it asks for the **location** to run the app, leave the default location and press **ENTER**. Here the default location is set as **alwaysai/test**. This is the project directory inside the Jetson device
 
-<div align="center"><img width="{750}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/39.png"/></div>
+<div align="center"><img width="{750}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/39.png" alt="Live video preview panel for deployed project" /></div>
 
 Now we have successfully initialized the project on the Jetson device using the development computer via SSH
 
-<div align="center"><img width="{750}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/17.png"/></div>
+<div align="center"><img width="{750}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/17.png" alt="Object detection overlay on live camera feed" /></div>
 
 Before moving to installing the app on the Jetson device, we need to make a small change in the main code to change the model name and the inference engine type.
 
@@ -253,7 +253,7 @@ aai app install
 
 You will see the following output if it is successfully installed
 
-<div align="center"><img width= "{600}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/40.png"/></div>
+<div align="center"><img width= "{600}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/40.png" alt="Deployment success notification in alwaysAI dashboard" /></div>
 
 :::note
 If you encounter errors at this step, you can first try to redeploy using the `aai app install --clean` method. Double check that the jetpack version is the **requested version 4.6. This can be checked by typing the command `sudo apt-cache show nvidia-jetpack`. If the version number is correct, make sure that you completed the Jetson system installation along with the**Jetson SDK components**. This will help you solve most issues.
@@ -273,7 +273,7 @@ aai app start
 
 Now you will see the following output on the command-line
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/41.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/41.png" alt="Live camera feed with bounding boxes around detected objects" /></div>
 
 **Step 3.** Open a web browser and type the **http://localhost:5000** to open the video stream
 
@@ -281,11 +281,11 @@ Now you will see the following output on the command-line
 http://localhost:5000
 ```
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/person-small.gif"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/person-small.gif" alt="Small person detection thumbnail with bounding box" /></div>
 
 As you can see, the people are being detected in real-time and the confidence percentage for each label is shown on the interface. Also the inference time on the **Jetson Xavier** is **0.009s which is about 111 fps**.
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/car-small.gif"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/car-small.gif" alt="Small car detection thumbnail with bounding box" /></div>
 
 The above is another demo using the same model.
 
@@ -381,13 +381,13 @@ You wil be prompted to enter the username and password of alwaysAI account when 
 
 **Step 6.** Select **Create new project**
 
-<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/21.jpg"/></div>
+<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/21.jpg" alt="License Plate Detector project in alwaysAI dashboard" /></div>
 
 **Step 7.** Type a **Project Name**
 
 **Step 8.** Select to initialize project **As an empty app**
 
-<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/26.jpg"/></div>
+<div align="center"><img width= "{720}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/26.jpg" alt="License plate detection preview with plate bounding box" /></div>
 
 **Step 9.** Repeat the same steps as **Deploy your project on the Jetson device using development computer** section, starting from **Step 3** until **Step 11**
 
@@ -399,7 +399,7 @@ aai app start
 
 Now you will see the following output on the command-line
 
-<div align="center"><img width="{700}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/23.jpg"/></div>
+<div align="center"><img width="{700}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/23.jpg" alt="License Plate Detector configuration settings" /></div>
 
 As you can see, we are using the **vehicle_license_mobilenet_ssd model** and this model is able to identify vehicles and license plates.
 
@@ -409,7 +409,7 @@ As you can see, we are using the **vehicle_license_mobilenet_ssd model** and thi
 http://localhost:5000
 ```
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/25.gif"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/25.gif" alt="License plate text output from detector" /></div>
 
 In this demo, the inference is being performed on the 2 videos [here](https://github.com/alwaysai/license-plate-detector/tree/main/video) and as you can see, the vehicles and the license plates on the video stream are being detected and the confidence percentage for each label is shown on the interface.
 
@@ -449,31 +449,31 @@ You can learn more about alwaysAI Enterprise Edition here.
 
 **Step 1.** Prepare your dataset for training. Make sure your dataset is in **PascalVOC format** and then arrange all the images and labels in 2 directories and zip the file as follows
 
-<div align="center"><img width="{350}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/27.jpg"/></div>
+<div align="center"><img width="{350}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/27.jpg" alt="alwaysAI dataset upload screen for custom model training" /></div>
 
 **Step 2.** Go to [alwaysAI dashboard](https://console.alwaysai.co/dashboard), click **Datasets** on the left navigation pane and click **Upload a Dataset**
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/28.jpg"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/28.jpg" alt="Custom model training progress dashboard" /></div>
 
 **Step 3.** After the dataset uploading is finished, click **Train**
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/29.jpg"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/29.jpg" alt="Deploy trained custom model to Jetson device" /></div>
 
 **Step 4.** Here you can change training settings according to your preference and then click **Start training**
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/30.jpg"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/30.jpg" alt="alwaysAI custom model training and deployment workflow screenshot" /></div>
 
 You will see the following output after the training is finished
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/31.jpg"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/31.jpg" alt="alwaysAI model training configuration screen for custom deployment" /></div>
 
 Now the trained model is available in your account. You can use this model on your object detection project as follows
 
 **Step 5.** Navigate to `Models > My Models` and click on the model that we just trained
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/42.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/42.png" alt="alwaysAI deployment options screen for trained custom model" /></div>
 
-<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/43.png"/></div>
+<div align="center"><img width= "{1000}" src="https://files.seeedstudio.com/wiki/alwaysAI/pics/43.png" alt="alwaysAI deployed custom model monitoring or inference screen" /></div>
 
 **Step 6.** As you can see, you can use the command below in the root directory of your object detection app
 

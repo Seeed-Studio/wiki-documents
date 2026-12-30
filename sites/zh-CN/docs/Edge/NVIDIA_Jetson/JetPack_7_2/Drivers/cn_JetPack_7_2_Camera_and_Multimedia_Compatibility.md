@@ -1,6 +1,6 @@
 ---
 description: 为 Seeed Studio Jetson 设备预留的 JetPack 7.2 相机、GMSL、CSI、多媒体和加速视频兼容性指南。
-title: JetPack 7.2 相机与多媒体兼容性
+title: Jetson JetPack 7.2 相机与多媒体兼容性
 keywords:
   - JetPack 7.2
   - camera

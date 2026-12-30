@@ -1,6 +1,6 @@
 ---
-title: "4.2 複数物体追跡"
-description: "移動ロボットフルスタックコース：4.2 複数物体追跡"
+title: "モバイルロボット向け NVIDIA Jetson マルチオブジェクトトラッキング"
+description: "NVIDIA Jetson のマルチオブジェクトトラッキングモジュールは、GitHub の実験コードと ROS ワークスペースのビルドを使い、モバイルロボットの AI ビジョン向けに複数物体を検出、追跡、可視化します。"
 keywords:
   - reComputer
   - Jetson

@@ -1,6 +1,6 @@
 ---
-description: Cómo formatear la salida de LLM usando Langchain en Jetson
-title: Formatear salida con Langchain
+description: Los dispositivos de IA en el borde Jetson usan Langchain para formatear las salidas de modelos de lenguaje grandes en señales de control estructuradas para asistentes de hogar inteligente y chatbots locales.
+title: Formatear la salida del LLM con Langchain en NVIDIA Jetson
 keywords:
   - reComputer
   - LLM
@@ -22,7 +22,7 @@ En las familias modernas, la tendencia hacia los hogares inteligentes se está v
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/ai_assistant.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/ai_assistant.png" alt="Interfaz de chat del asistente de IA para la introducción al formato de salida de LangChain" />
 </div>
 
 En esta wiki, aprenderás cómo usar Langchain para formatear la salida de modelos de lenguaje grandes y desplegarlo en dispositivos de computación en el borde. Específicamente, usar la poderosa capacidad de comprensión de los modelos de lenguaje grandes para construir un chatbot local, y luego utilizar las herramientas de Langchain para fijar el formato de salida del modelo grande.
@@ -161,7 +161,7 @@ if __name__ == '__main__':
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/format_llm_opt.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/format_llm_opt.gif" alt="Opciones de formato de salida de LLM para implementar en dispositivos de borde" />
 </div>
 
 ## ¿Plan de próximos pasos?

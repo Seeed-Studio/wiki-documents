@@ -44,5 +44,5 @@ cd vl822-fw
 お気軽に[フォーラム](https://forum.seeedstudio.com/)に問題を投稿してください。
 
 <div>
-  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" /></a></p>
+  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" alt="reComputer と VEYE カメラの互換性に関する Tech Support の新製品ノート" /></a></p>
 </div>

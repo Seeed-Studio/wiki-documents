@@ -1,5 +1,5 @@
 ---
-title: "7.1 Introdução à Navegação por Visão e Linguagem"
+title: "Fundamentos de navegação visão-linguagem no Jetson"
 description: "Curso full-stack de robótica móvel: 7.1 Introdução à Navegação por Visão e Linguagem"
 keywords:
   - reComputer

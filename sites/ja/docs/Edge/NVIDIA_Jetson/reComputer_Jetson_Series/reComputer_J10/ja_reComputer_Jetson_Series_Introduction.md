@@ -1,5 +1,5 @@
 ---
-description: reComputer for Jetson Series
+description: Seeed reComputer for NVIDIA Jetson は、産業用途のコンピュータビジョン、ロボティクス、リアルタイム推論ワークロード向けのコンパクトな AI エッジコンピュータシリーズです。
 title: reComputer for Jetson Series Introduction
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_Jetson_Series_Introduction
@@ -16,7 +16,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 # reComputer for Jetson シリーズ紹介
 
-<div align="center"><img width={900} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/reComputerheadline.png" /></div>
+<div align="center"><img width={900} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/reComputerheadline.png" alt="reComputer for Jetson シリーズの見出しバナー" /></div>
 
 ## ✨ コントリビュータープロジェクト
 
@@ -33,7 +33,7 @@ reComputer for Jetsonシリーズは、NVIDIA の先進的なAI組み込みシ�
 | 製品                 | [reComputer J1010](https://www.seeedstudio.com/Jetson-10-1-A0-p-5336.html ) | [reComputer J1020](https://www.seeedstudio.com/Jetson-10-1-H0-p-5335.html) | [reComputer J2011](https://www.seeedstudio.com/Jetson-20-1-H1-p-5328.html)   | [reComputer J2012](https://www.seeedstudio.com/Jetson-20-1-H2-p-5329.html)   |
 |-------------------------|----------------|----------------|------------------|------------------|
 | SKU | 110061362 |110061361 |110061363 | 110061401 |
-|          サイドビュー               |  <img src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview3_1.png" />|     <img src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" />          |     <img src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" />            |    <img src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png"  />            |
+|          サイドビュー               |  <img src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview3_1.png" alt="ポートとステータスインジケーターを示す reComputer 正面図" />|     <img src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" alt="ポートとステータスインジケーターを示す reComputer 正面図" />          |     <img src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" alt="ポートとステータスインジケーターを示す reComputer 正面図" />            |    <img src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png"  alt="ポートとステータスインジケーターを示す reComputer 正面図" />            |
 | 搭載モジュール         | Jetson Nano 4GB   | Jetson Nano 4GB   | Jetson Xavier NX 8GB | Jetson Xavier NX 16GB |
 | 動作キャリアボード | J1010 Carrier Board  | Jetson A206           | Jetson A206             |Jetson A206             |
 | 電源インターフェース         | Type-Cコネクタ  | DC電源アダプタ           | DC電源アダプタ             | DC電源アダプタ            |
@@ -178,7 +178,7 @@ reComputer for Jetsonシリーズは、NVIDIA の先進的なAI組み込みシ�
 <div class="document">
 <div class="document">
 <p class="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"> </p>
-<p class="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"><a href="https://files.seeedstudio.com/wiki/reComputer/NVIDIA-Jetson-Devices-and-carrier-boards-comparision_00.png" target="_blank" rel="noopener"><img src="https://files.seeedstudio.com/wiki/reComputer/NVIDIA-Jetson-Devices-and-carrier-boards-comparision_00.png" alt="" /></a></p>
+<p class="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"><a href="https://files.seeedstudio.com/wiki/reComputer/NVIDIA-Jetson-Devices-and-carrier-boards-comparision_00.png" target="_blank" rel="noopener"><img src="https://files.seeedstudio.com/wiki/reComputer/NVIDIA-Jetson-Devices-and-carrier-boards-comparision_00.png" alt="NVIDIA Jetson モジュール搭載デバイスの比較表" /></a></p>
 </div>
 </div>
 
@@ -187,7 +187,7 @@ reComputer for Jetsonシリーズは、NVIDIA の先進的なAI組み込みシ�
 <div class="document">
 <div class="document">
 <p class="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"> </p>
-<p class="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"><a href="https://files.seeedstudio.com/wiki/reComputer/NVIDIA-Jetson-Devices-and-carrier-boards-comparision_01.png" target="_blank" rel="noopener"><img src="https://files.seeedstudio.com/wiki/reComputer/NVIDIA-Jetson-Devices-and-carrier-boards-comparision_01.png" alt="" /></a></p>
+<p class="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"><a href="https://files.seeedstudio.com/wiki/reComputer/NVIDIA-Jetson-Devices-and-carrier-boards-comparision_01.png" target="_blank" rel="noopener"><img src="https://files.seeedstudio.com/wiki/reComputer/NVIDIA-Jetson-Devices-and-carrier-boards-comparision_01.png" alt="NVIDIA Jetson 対応キャリアボードの比較表" /></a></p>
 </div>
 </div>
 

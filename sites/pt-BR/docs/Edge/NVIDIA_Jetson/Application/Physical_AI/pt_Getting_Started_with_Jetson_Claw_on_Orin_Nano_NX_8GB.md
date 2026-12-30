@@ -15,7 +15,7 @@ updatedAt: '2026-04-03'
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/jetson/jetson-claw-fornt.png" />
+     src="https://files.seeedstudio.com/wiki/jetson/jetson-claw-fornt.png" alt="Vista frontal da placa de suporte Jetson-Claw para Orin Nano ou NX 8GB" />
 </div>
 
 Este wiki apresenta passo a passo uma construção prática de inicialização do Jetson-Claw para **Jetson Orin Nano 8GB** e **Jetson Orin NX 8GB**. Toda a pilha é executada localmente no Jetson: instalamos o `nanobot`, expandimos o espaço de swap para um carregamento de modelo mais seguro, compilamos o `llama.cpp` com CUDA, baixamos um modelo GGUF `Qwen3.5 4B`, fazemos o `nanobot` usar um backend local `llama.cpp` e, por fim, conectamos o bot ao **Feishu** para que você possa controlá‑lo via chat.
@@ -29,7 +29,7 @@ Aqui está listada a performance de LLMs locais para diferentes módulos Jetson.
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/jetson/benchmark_jetson.jpg" />
+     src="https://files.seeedstudio.com/wiki/jetson/benchmark_jetson.jpg" alt="Gráfico de resultados de benchmark do desempenho do Jetson Orin Nano e NX 8GB" />
 </div>
 
 ## O que você irá construir
@@ -49,7 +49,7 @@ Aqui está listada a performance de LLMs locais para diferentes módulos Jetson.
 Este guia usa o **reComputer Super J3011** como a plataforma Jetson de referência:
 
 <div align="center">
-    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/2/-/2-114110311-recomputer-super-j3010-nano-8g.jpg" style={{width:400, height:'auto'}}/>
+    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/2/-/2-114110311-recomputer-super-j3010-nano-8g.jpg" style={{width:400, height:'auto'}} alt="Caixa de IA de borda Seeed reComputer Super J3010 Nano 8GB para Jetson Orin Nano"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -166,7 +166,7 @@ Escolha o arquivo **`Qwen3.5-4B.Q4_K_M.gguf`** na página do Hugging Face:
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/gguf.jpg" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/gguf.jpg" alt="Listagem de arquivos do modelo Qwen3.5 4B GGUF para baixar pesos quantizados" />
 </div>
 
 Se o repositório usar o mesmo nome de arquivo do exemplo deste guia, você também pode baixá-lo com:
@@ -392,28 +392,28 @@ Depois que a habilidade estiver instalada, você pode enviar uma solicitação p
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/ask.png" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/ask.png" alt="Mensagem de chat do Feishu fazendo uma pergunta ao bot de monitoramento Jetson-Claw" />
 </div>
 
 Se nenhuma pessoa for detectada, o resultado do monitoramento pode parecer com isto:
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/no-person.png" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/no-person.png" alt="Resultado de monitoramento do Feishu mostrando que nenhuma pessoa foi detectada na visão da câmera" />
 </div>
 
 Se uma pessoa for detectada, o Jetson-Claw pode retornar um alerta por meio do Feishu:
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/have-person.png" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/have-person.png" alt="Resultado de monitoramento do Feishu mostrando uma pessoa detectada na visão da câmera" />
 </div>
 
 A habilidade de monitoramento também pode enviar de volta a imagem capturada do resultado:
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/monitor-res.jpg" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/monitor-res.jpg" alt="Cartão do Feishu exibindo os resultados de monitoramento de detecção de pessoas do Jetson-Claw" />
 </div>
 
 ## Solução de problemas

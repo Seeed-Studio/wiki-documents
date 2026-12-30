@@ -31,7 +31,7 @@ url: https://wiki.seeedstudio.com/cn/jetson_fisheye_surround_view_demo/
 
 {/* <div align="center">
   <img width={900}
-   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_01.gif" />
+   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_01.gif" alt="Jetson AGX Thor 上四摄像头鱼眼环视演示概览" />
 </div> */}
 
 <div class="video-container">
@@ -59,12 +59,12 @@ YOLO 回答**目标在哪里**。VLM 回答**场景是什么样**。占用图是
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_01.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://files.seeedstudio.com/wiki/reComputer_Robotics_J601/Getting_Start/robotics_j601_carrier_board_getting_started_01.jpg" style={{width:400, height:'auto'}} alt="Robotics J601 载板入门概览"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-101090101-3mp-gmsl2-camera-module-190-degree.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/0/-/0-101090101-3mp-gmsl2-camera-module-190-degree.jpg" style={{width:400, height:'auto'}} alt="3MP GMSL2 190 度鱼眼摄像头模块"/>
             </div>
         </td>
     </tr>
@@ -131,7 +131,7 @@ YOLO 回答**目标在哪里**。VLM 回答**场景是什么样**。占用图是
 
 <div align="center">
   <img width={900}
-   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_03.png" />
+   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_03.png" alt="Jetson AGX Thor 上四个鱼眼摄像头的硬件连接示意图" />
 </div>
 
 :::tip
@@ -220,7 +220,7 @@ http://<board-ip>:8787/
 
 <div align="center">
   <img width={900}
-   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_02.png" />
+   src="https://files.seeedstudio.com/wiki/Thor/jetson_fisheye_surround_view_demo_02.png" alt="Jetson 鱼眼环视演示的校准 Web UI" />
 </div>
 
 标定 UI 用于：

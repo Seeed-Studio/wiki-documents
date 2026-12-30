@@ -1,6 +1,6 @@
 ---
 description: Jetson のソフトウェアエコシステムにおいて、JetPack、Jetson Linux / L4T、Ubuntu、Linux Kernel、UEFI の階層的な関係をソフトウェアスタックマップで明確にします。
-title: JetPack、L4T、Ubuntu、Kernel、UEFI の関係とは？
+title: Jetson における JetPack、L4T、Ubuntu、カーネル、UEFI の関係
 keywords:
   - jetson
   - jetpack
@@ -52,7 +52,7 @@ JetPack
 └── ...
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/jetpack_architecture.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/jetpack_architecture.png" alt="層とコンポーネントを示す JetPack ソフトウェアアーキテクチャスタック"/></div>
 
 この図はすべてを網羅しているわけではありませんが、本記事で扱う用語同士の関係を示すには十分です。より完全なアーキテクチャ図は記事の最後に掲載します。
 
@@ -190,7 +190,7 @@ Firmware
 
 Jetson では、`cat /etc/os-release` を実行するだけで Ubuntu のバージョンを確認できます。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/os_release.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/os_release.png" alt="Jetson ユーザースペースのバージョン詳細を示す Ubuntu os-release 出力"/></div>
 
 ---
 
@@ -253,7 +253,7 @@ Jetson では、デバイスを「ハードウェアに電源が入った状態�
 
 Jetson のターミナルで `cat /sys/class/dmi/id/bios_version` を実行して、UEFI バージョンを確認します：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/uefi_version.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/uefi_version.png" alt="現在の Jetson UEFI リリースを示す UEFI ファームウェアバージョン出力"/></div>
 
 ---
 
@@ -261,7 +261,7 @@ Jetson のターミナルで `cat /sys/class/dmi/id/bios_version` を実行し�
 
 もちろん、ここで扱った内容は Jetson のブート関連トピックのごく一部に過ぎません。詳細は NVIDIA のウェブサイトで確認できます。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/nvidia_ecosystem.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/nvidia_ecosystem.png" alt="UEFI、L4T、JetPack、Ubuntu を結ぶ NVIDIA Jetson エコシステム図"/></div>
 
 画像出典: https://developer.nvidia.com/embedded/jetpack
 

@@ -1,5 +1,5 @@
 ---
-description: Introdução ao reComputer Industrial
+description: Os sistemas reComputer Industrial Jetson oferecem de 20 a 100 TOPS de desempenho de IA com Jetpack 5.1.3 para análise de vídeo, detecção de objetos, NLP, imagens médicas e robótica.
 title: Introdução ao reComputer Industrial
 keywords:
   - reComputer
@@ -18,7 +18,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 # Introdução ao reComputer Industrial
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/2.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/2.png" alt="Visão geral de introdução ao reComputer Industrial"/></div>
 
 A série reComputer industrial oferece sistemas completos incluindo módulos NVIDIA Jetson™ Xavier NX/ Orin Nano/ Orin NX/, com desempenho de IA variando de 20 TOPS a 100 TOPS. Pré-instalado com Jetpack 5.1.3, o reComputer industrial simplifica o desenvolvimento, sendo ideal para criar aplicações de análise de vídeo, detecção de objetos, processamento de linguagem natural, imagem médica e robôs, o que traz transformação digital para setores como cidades inteligentes, segurança, automação industrial e fábricas inteligentes.
 
@@ -243,11 +243,11 @@ Opções de personalização disponíveis: identidade visual com logotipo, embal
 
 ### Sistema completo
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/3.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/3.jpg" alt="Vista do gabinete do sistema completo reComputer Industrial"/></div>
 
 ### Placa carrier
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/4.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/4.jpg" alt="Vista dos componentes da placa carrier reComputer Industrial"/></div>
 
 ## Gravar o JetPack
 
@@ -321,7 +321,7 @@ Agora você precisa entrar no modo de recuperação na placa reComputer Industri
 3. Conecte o **conector de alimentação de bloco terminal de 2 pinos** incluído ao conector de alimentação na placa e conecte a fonte de alimentação incluída com um cabo de energia para ligar a placa.
 4. Solte o botão de recuperação.
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/97.png"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/97.png" alt="Etapas do modo de recuperação forçada do reComputer Industrial"/></div>
 
 :::note
 Certifique-se de ligar o dispositivo enquanto mantém o botão RECOVERY pressionado, caso contrário ele não entrará no modo de recuperação
@@ -436,17 +436,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Agora ele começará a gravar a imagem do sistema na placa. Se a gravação for bem-sucedida, você verá a saída abaixo
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Saída de terminal do comando de gravação no Jetson"/></div>
 
 - **Passo 4:** Conecte a placa a um monitor usando o conector HDMI na placa e finalize a configuração inicial
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="Saída de terminal do progresso da gravação no Jetson"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="Tela de seleção de dispositivo da gravação no Jetson"/></div>
 
 Depois disso, a placa será reiniciada e estará pronta para uso!
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="Tela de status da gravação no Jetson"/></div>
   </TabItem>
 <TabItem value="Method 2" label="Method 2">
 
@@ -497,7 +497,7 @@ sudo ./tools/l4t_flash_prerequisites.sh
 
 - **Passo 2:** Mova os drivers de periféricos baixados para a mesma pasta do diretório **Linux_For_Tegra**
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/125.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/125.png" alt="Tela do log de conclusão da gravação no Jetson"/></div>
 
 - **Passo 3:** Extraia o arquivo .zip do driver baixado. Aqui instalamos adicionalmente o pacote **unzip**, que é necessário para descompactar o arquivo .zip
 
@@ -508,7 +508,7 @@ sudo unzip xxxx.zip # Replace xxxx with the driver file name
 
 Aqui será perguntado se deseja substituir os arquivos. Digite A e pressione ENTER para substituir os arquivos necessários
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/126.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/126.png" alt="Tela de verificação após a gravação no Jetson"/></div>
 
 - **Passo 4:** Navegue até o diretório **Linux_for_Tegra** e execute o comando de gravação (flash) como a seguir
 
@@ -524,17 +524,17 @@ sudo ADDITIONAL_DTB_OVERLAY_OPT="BootOrderNvme.dtbo" ./tools/kernel_flash/l4t_in
 
 Agora ele começará a gravar a imagem do sistema na placa. Se a gravação for bem-sucedida, você verá a saída abaixo
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Saída do terminal do comando de gravação do Xavier NX"/></div>
 
 - **Passo 5:** Conecte a placa a um monitor usando o conector HDMI na placa e finalize a configuração inicial
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="Saída do terminal do progresso de gravação do Xavier NX"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="Tela de seleção de dispositivo para gravação do Xavier NX"/></div>
 
 Depois disso, a placa será reiniciada e você verá o seguinte
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="Tela de status de gravação do Xavier NX"/></div>
 
 - **Passo 6:** Abra uma janela de terminal no dispositivo, execute o seguinte, o dispositivo será reiniciado e ficará pronto para uso!
 
@@ -631,11 +631,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Agora ele começará a gravar a imagem do sistema na placa. Se a gravação for bem-sucedida, você verá a saída abaixo
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Saída do terminal do comando de gravação do Xavier NX"/></div>
 
 - **Passo 4:** Conecte o J401 a um monitor usando o conector HDMI na placa e finalize a configuração inicial:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Tela de configuração do JetPack 6 para Xavier NX"/></div>
 
 :::info
 Conclua a **Configuração do Sistema** de acordo com suas necessidades.
@@ -706,17 +706,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Agora ele começará a gravar a imagem do sistema na placa. Se a gravação for bem-sucedida, você verá a saída abaixo
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Saída do terminal do comando de gravação do Xavier NX"/></div>
 
 - **Passo 4:** Conecte a placa a um monitor usando o conector HDMI na placa e finalize a configuração inicial
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/104.png" alt="Saída do terminal do progresso de gravação do Xavier NX"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/105.png" alt="Tela de seleção de dispositivo para gravação do Xavier NX"/></div>
 
 Depois disso, a placa será reiniciada e estará pronta para uso!
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/106.png" alt="Tela de status de gravação do Xavier NX"/></div>
 </TabItem>
 
 <TabItem value="Jetpack 6.1" label="Jetpack6.1">
@@ -782,11 +782,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Agora ele começará a gravar a imagem do sistema na placa. Se a gravação for bem-sucedida, você verá a saída abaixo
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Saída do terminal do comando de gravação do Xavier NX"/></div>
 
 - **Passo 4:** Conecte o J401 a um monitor usando o conector HDMI na placa e finalize a configuração inicial:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Tela de configuração do JetPack 6 para Xavier NX"/></div>
 
 :::info
 Conclua a **Configuração do Sistema** de acordo com suas necessidades.
@@ -866,11 +866,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Agora ele começará a gravar a imagem do sistema na placa. Se a gravação for bem-sucedida, você verá a saída abaixo
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Saída do terminal do comando de gravação do Xavier NX"/></div>
 
 - **Passo 4:** Conecte a placa a um monitor usando o conector HDMI na placa e finalize a configuração inicial
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Tela de configuração do JetPack 6 para Xavier NX"/></div>
 
 :::info
 Conclua a **Configuração do Sistema** de acordo com suas necessidades.
@@ -878,7 +878,7 @@ Conclua a **Configuração do Sistema** de acordo com suas necessidades.
 
 - **Passo 4:** Conecte o J401 a um monitor usando o conector HDMI na placa e finalize a configuração inicial:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Tela de configuração do JetPack 6 para Xavier NX"/></div>
 
 :::info
 Conclua a **Configuração do Sistema** de acordo com suas necessidades.
@@ -949,11 +949,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Agora ele começará a gravar a imagem do sistema na placa. Se a gravação for bem-sucedida, você verá a saída abaixo
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/99.png" alt="Saída do terminal do comando de gravação do Xavier NX"/></div>
 
 - **Passo 4:** Conecte a placa a um monitor usando o conector HDMI na placa e finalize a configuração inicial
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Tela de configuração do JetPack 6 para Xavier NX"/></div>
 
 :::info
 Conclua a **Configuração do Sistema** de acordo com suas necessidades.

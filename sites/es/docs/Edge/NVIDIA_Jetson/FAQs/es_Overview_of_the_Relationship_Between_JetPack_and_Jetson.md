@@ -1,5 +1,5 @@
 ---
-description: descripción general de la relación entre jetpack y jetson
+description: Los componentes de JetPack aclaran la relación entre los módulos NVIDIA Jetson y los paquetes de software de JetPack como BSP, CUDA y TensorRT para la implementación de IA y robótica.
 title: Descripción General de la Relación Entre Jetpack y Jetson
 keywords:
   - jetson
@@ -44,7 +44,7 @@ JetPack es una colección de paquetes de software que incluye dos componentes pr
 
 - y más
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer/nvidia-jetpack-6-0-stack.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer/nvidia-jetpack-6-0-stack.png" alt="Diagrama de la pila de software de JetPack 6.0 que muestra las capas BSP, CUDA, TensorRT y Jetson Linux"/></div>
 
 ## 2. ¿Cuál es la relación entre JetPack y Ubuntu?
 

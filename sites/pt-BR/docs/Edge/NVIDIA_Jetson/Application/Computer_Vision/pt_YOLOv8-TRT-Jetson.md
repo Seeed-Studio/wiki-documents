@@ -1,6 +1,6 @@
 ---
 description: Implantar YOLOv8 no NVIDIA Jetson usando TensorRT - Rotulagem de Dados, Treinamento de Modelo de IA, Implantação de Modelo de IA
-title: Implantar YOLOv8 com TensorRT
+title: Implantar YOLOv8 no NVIDIA Jetson com TensorRT
 tags:
   - Rotulagem de Dados
   - Treinamento de modelo de IA
@@ -29,7 +29,7 @@ Diferentes tarefas de visão computacional serão apresentadas aqui, tais como:
 - Rastreamento de Objetos
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/8.gif
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="reComputer J4012 com câmera executando a implantação de YOLOv8 TensorRT"/></div>
 
 ## Pré-requisitos
 
@@ -167,7 +167,7 @@ Se você encontrar quaisquer erros ao executar os comandos acima, tente adiciona
 :::
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/2.gif
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Comandos de terminal instalando o Ultralytics YOLOv8 para uso de modelos pré-treinados"/></div>
 
 :::note
 O acima é executado em um reComputer J4012/ reComputer Industrial J4012 e usa o modelo YOLOv8s treinado com entrada 640x640 e TensorRT com precisão FP16.
@@ -267,7 +267,7 @@ Se você encontrar quaisquer erros ao executar os comandos acima, tente adiciona
 
 (atualizar com inferência 224)
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/5.gif
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Saída do terminal baixando o modelo pré-treinado yolov8n.pt"/></div>
 
 :::note
 O acima é executado em um reComputer J4012/ reComputer Industrial J4012 e usa o modelo YOLOv8s-cls treinado com entrada 224x224 e TensorRT com precisão FP16. Além disso, certifique-se de passar o argumento **imgsz=224** dentro do comando de inferência com exports TensorRT porque o mecanismo de inferência aceita tamanho de imagem 640 por padrão ao usar modelos TensorRT.
@@ -366,7 +366,7 @@ Se você encontrar algum erro ao executar os comandos acima, tente adicionar "de
 :::
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/3.gif
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Linha de comando executando o modelo pré-treinado YOLOv8 em uma imagem de exemplo"/></div>
 
 :::note
 O exemplo acima é executado em um reComputer J4012/ reComputer Industrial J4012 e usa o modelo YOLOv8s-seg treinado com entrada 640x640 e usando precisão TensorRT FP16.
@@ -475,7 +475,7 @@ Se você encontrar algum erro ao executar os comandos acima, tente adicionar "de
 :::
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/4.gif
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Saída do console da inferência do modelo pré-treinado YOLOv8"/></div>
 
 </TabItem>
 <TabItem value="track" label="Rastreamento de Objetos">
@@ -505,10 +505,10 @@ Se você encontrar algum erro ao executar os comandos acima, tente adicionar "de
 :::
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/6.gif
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Resultado de detecção de exemplo com caixas delimitadoras do YOLOv8"/></div>
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/7.gif
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Imagem de amostra anotada da inferência do modelo YOLOv8 pré-treinado"/></div>
 
 </TabItem>
 </Tabs>
@@ -546,7 +546,7 @@ Se você encontrar um erro sobre cmake, pode ignorá-lo. Por favor, seja pacient
 Depois que o arquivo de modelo TensorRT (.engine) for criado, você verá a saída a seguir
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/1.jpg
-" style={{width:800, height:'auto'}}/></div>
+" style={{width:800, height:'auto'}} alt="Benchmark no terminal mostrando a melhoria de velocidade de inferência TensorRT"/></div>
 
 - **Etapa 2.** Se você quiser passar argumentos adicionais, pode fazê-lo seguindo a tabela abaixo
 
@@ -633,126 +633,126 @@ Aqui usamos o Ultralytics HUB para carregar o projeto do Roboflow e depois trein
 - **Passo 2.** Depois de fazer login com a conta recém‑criada, você verá o seguinte painel
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/2.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Árvore de pastas do conjunto de dados para o treinamento personalizado do YOLOv8"/></div>
 
 - **Passo 3.** Visite [este URL](https://app.roboflow.com/login) e registre-se para uma conta Roboflow
 
 - **Passo 4.** Depois de fazer login com a conta recém‑criada, você verá o seguinte painel
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/11.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Comando de terminal iniciando o treinamento do YOLOv8 em um conjunto de dados personalizado"/></div>
 
 - **Passo 5.** Crie um novo workspace e crie um novo projeto dentro do workspace seguindo [este guia wiki](https://wiki.seeedstudio.com/pt-br/YOLOv5-Object-Detection-Jetson/#anotar-conjunto-de-dados-usando-roboflow) que preparamos. Você também pode [ver aqui](https://blog.roboflow.com/getting-started-with-roboflow) para aprender mais na documentação oficial do Roboflow.
 
 - **Passo 6.** Depois que você tiver alguns projetos dentro do seu workspace, ele ficará como mostrado abaixo
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/12.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Barra de progresso de treinamento com métricas de epoch e batch"/></div>
 
 - **Passo 7.** Vá para **Settings** e clique em **Roboflow API**
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/13.jpg
-" style={{width:300, height:'auto'}}/></div>
+" style={{width:300, height:'auto'}} alt="Log do terminal das iterações e perdas do treinamento YOLOv8"/></div>
 
 - **Passo 8.** Clique no botão **copy** para copiar a **Private API Key**
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/14.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Saída das métricas de validação após o treinamento do YOLOv8"/></div>
 
 - **Passo 9.** Volte para o painel do Ultralytics HUB, clique em **Integrations**, cole a API Key que copiamos antes na coluna vazia e clique em **Add**
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/15.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Curvas de perda de treinamento e mAP do modelo YOLOv8"/></div>
 
 - **Passo 10** Se você vir o nome do seu workspace listado, isso significa que a integração foi bem‑sucedida
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/16.jpg
-" style={{width:550, height:'auto'}}/></div>
+" style={{width:550, height:'auto'}} alt="Matriz de confusão do detector YOLOv8 treinado"/></div>
 
 - **Passo 11** Navegue até **Datasets** e você verá todos os seus projetos do Roboflow aqui
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/17.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Curva de precisão-recall do modelo YOLOv8 treinado"/></div>
 
 - **Passo 12** Clique em um projeto para verificar mais detalhes sobre o conjunto de dados. Aqui selecionei um conjunto de dados que pode detectar maçãs saudáveis e danificadas
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/18.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Exemplos de detecção em imagens de validação após o treinamento"/></div>
 
 - **Passo 13** Clique em **Train Model**
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/19.jpg
-" style={{width:500, height:'auto'}}/></div>
+" style={{width:500, height:'auto'}} alt="Comando de terminal exportando o modelo YOLOv8 treinado para TensorRT"/></div>
 
 - **Passo 14** Selecione a **Architecture**, defina um **Model name (optional)** e clique em **Continue**. Aqui selecionamos YOLOv8s como arquitetura do modelo
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/22.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Log de conversão para engine TensorRT do modelo YOLOv8"/></div>
 
 - **Passo 15** Em **Advanced options**, configure as definições de acordo com a sua preferência, copie e cole o código do Colab (ele será colado depois no workspace do Colab) e clique em **Open Google Colab**
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/24.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Saída de benchmark comparando as velocidades de inferência de modelos treinados"/></div>
 
 - **Passo 16** Faça login na sua conta Google se ainda não tiver feito
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/25.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Arquivo YAML do conjunto de dados que define as classes para o treinamento do YOLOv8"/></div>
 
 - **Passo 17** Navegue até `Runtime > Change runtime type`
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/26.jpg
-" style={{width:500, height:'auto'}}/></div>
+" style={{width:500, height:'auto'}} alt="Interface de anotação de imagens com caixas delimitadoras para treinamento"/></div>
 
 - **Passo 18** Selecione **GPU** em **Hardware accelerator**, o mais alto disponível em **GPU type** e clique em **Save**
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/27.jpg
-" style={{width:500, height:'auto'}}/></div>
+" style={{width:500, height:'auto'}} alt="Resumo da divisão do conjunto de dados para imagens de treino e validação"/></div>
 
 - **Passo 19** Clique em **Connect**
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/28.jpg
-" style={{width:250, height:'auto'}}/></div>
+" style={{width:250, height:'auto'}} alt="Comando de terminal verificando GPU e CUDA para o treinamento"/></div>
 
 - **Passo 20** Clique no botão **RAM, Disk** para verificar o uso de recursos de hardware
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/31.jpg
-" style={{width:600, height:'auto'}}/></div>
+" style={{width:600, height:'auto'}} alt="Diretório de resultados contendo os melhores pesos e métricas"/></div>
 
 - **Passo 21** Clique no botão **Play** para executar a primeira célula de código
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/29.jpg
-" style={{width:750, height:'auto'}}/></div>
+" style={{width:750, height:'auto'}} alt="arquivo de modelo treinado best.pt na pasta do projeto"/></div>
 
 - **Passo 22** Cole a célula de código que copiamos anteriormente do Ultralytics HUB na seção **Start** e execute‑a para iniciar o treinamento
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/30.jpg
-" style={{width:650, height:'auto'}}/></div>
+" style={{width:650, height:'auto'}} alt="Comando de terminal testando a inferência com o modelo treinado"/></div>
 
 - **Passo 23** Agora, se você voltar ao Ultralytics HUB, verá a mensagem **Connected**. Clique em **Done**
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/32.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Imagem de saída anotada do modelo YOLOv8 treinado"/></div>
 
 - **Passo 24** Aqui você verá **Box Loss, Class Loss e Object Loss** em tempo real enquanto o modelo está sendo treinado no Google Colab
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/33.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Quadro de vídeo com detecções do modelo YOLOv8 treinado"/></div>
 
 - **Passo 25** Depois que o treinamento terminar, você verá a seguinte saída no Google Colab
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/34.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Tabela de desempenho comparando modelos pré-treinados e modelos treinados"/></div>
 
 - **Passo 26** Agora volte para o Ultralytics HUB, vá até a aba **Preview** e envie uma imagem de teste para verificar como o modelo treinado está se comportando
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/35.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Saída do terminal de treinamento do YOLOv8 para a etapa 35"/></div>
 
 - **Passo 26** Finalmente vá até a aba **Deploy** e baixe o modelo treinado no formato que você preferir para fazer inferência com o YOLOv8. Aqui escolhemos PyTorch.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/36.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Saída do terminal de treinamento do YOLOv8 para a etapa 36"/></div>
 
 Agora você pode usar este modelo baixado com as tarefas que explicamos anteriormente neste wiki. Você só precisa substituir o arquivo de modelo pelo seu modelo.
 
@@ -770,17 +770,17 @@ Aqui usamos um ambiente Google Colaboratory para realizar o treinamento na nuvem
 - **Passo 1.** Clique [aqui](https://colab.research.google.com/gist/lakshanthad/9fbe33058cb7cab49ac8fc345143d849/yolov5-training-for-jetson.ipynb) para abrir um workspace do Google Colab já preparado e siga as etapas mencionadas no workspace
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/39.jpg
-" style={{width:800, height:'auto'}}/></div>
+" style={{width:800, height:'auto'}} alt="Gráfico de progresso de treinamento do YOLOv8 para a etapa 39"/></div>
 
 Depois que o treinamento terminar, você verá uma saída como a seguir:
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/40.jpg
-" style={{width:800, height:'auto'}}/></div>
+" style={{width:800, height:'auto'}} alt="Gráfico de progresso de treinamento do YOLOv8 para a etapa 40"/></div>
 
 - **Passo 2.** Na aba Files, se você navegar até `runs/train/exp/weights`, verá um arquivo chamado **best.pt**. Este é o modelo gerado a partir do treinamento. Baixe este arquivo e copie‑o para o seu dispositivo Jetson, pois este é o modelo que vamos usar depois para inferência no dispositivo Jetson.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/41.jpg
-" style={{width:500, height:'auto'}}/></div>
+" style={{width:500, height:'auto'}} alt="Gráfico de progresso de treinamento do YOLOv8 para a etapa 41"/></div>
 
 Agora você pode usar este modelo baixado com as tarefas que explicamos anteriormente neste wiki. Você só precisa substituir o arquivo de modelo pelo seu modelo.
 
@@ -810,7 +810,7 @@ pip install ultralytics
 - **Passo 3.** No Roboflow, dentro do seu projeto, vá para **Versions**, selecione **Export Dataset**, selecione **Format** como **YOLOv8**, escolha **download zip to computer** e clique em **Continue**
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/42.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Gráfico de progresso de treinamento do YOLOv8 para a etapa 42"/></div>
 
 - **Passo 4.** Extraia o arquivo zip baixado
 
@@ -827,12 +827,12 @@ Aqui o tamanho da imagem é definido como 640x640. Usamos o batch-size como -1 p
 Depois que o treinamento for concluído, você verá uma saída como a seguir:
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/43.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Gráfico de progresso de treinamento do YOLOv8 para a etapa 43"/></div>
 
 - **Passo 6.** Dentro de **runs/detect/train/weights**, você verá um arquivo chamado **best.pt**. Este é o modelo gerado a partir do treinamento. Baixe este arquivo e copie-o para o seu dispositivo Jetson porque este é o modelo que usaremos depois para inferência no dispositivo Jetson.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/44.png
-" style={{width:500, height:'auto'}}/></div>
+" style={{width:500, height:'auto'}} alt="Gráfico de progresso de treinamento do YOLOv8 para a etapa 44"/></div>
 
 Agora você pode usar este modelo baixado com as tarefas que explicamos anteriormente neste wiki. Você só precisa substituir o arquivo de modelo pelo seu modelo.
 
@@ -885,7 +885,7 @@ Por exemplo:
 Isso produzirá resultados de desempenho como a seguir juntamente com um arquivo .engine gerado. Por padrão, ele converterá ONNX em um arquivo otimizado TensorRT em precisão FP32 e você poderá ver a saída como a seguir
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/46.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Captura de tela da preparação para a implantação do YOLOv8 TensorRT"/></div>
 
 Se você quiser precisão **FP16**, que oferece melhor desempenho do que **FP32**, você pode executar o comando acima da seguinte forma
 
@@ -904,14 +904,14 @@ No entanto, se você quiser precisão **INT8**, que oferece melhor desempenho do
 Abaixo resumimos os resultados que obtivemos de todas as quatro tarefas de visão computacional rodando no reComputer J4012/ reComputer Industrial J4012.
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/45.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Resultados de inferência TensorRT para implantação do YOLOv8"/></div>
 
 ## Demo Extra: Detector e Contador de Exercícios com YOLOv8
 
 Nós construímos um aplicativo demo de estimativa de pose para detecção e contagem de exercícios com YOLOv8 usando o modelo YOLOv8-Pose. Você pode conferir o projeto [aqui](https://github.com/yuyoujiang/Exercise-Counter-with-YOLOv8-on-NVIDIA-Jetson) para saber mais sobre este demo e implantá-lo no seu próprio dispositivo Jetson!
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/YOLOV8-TRT/9.gif
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="Saída da demonstração do detector e contador de exercícios usando YOLOv8"/></div>
 
 ## Configuração Manual do YOLOv8 para NVIDIA Jetson
 

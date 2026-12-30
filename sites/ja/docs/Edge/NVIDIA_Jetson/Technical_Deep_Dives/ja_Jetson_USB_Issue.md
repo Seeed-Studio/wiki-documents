@@ -21,7 +21,7 @@ last_update:
 
 例えば、USB 3.0 カメラを接続したのに、`lsusb -t` を実行してみると速度が `480M` しか出ていない、というケースがあります。つまり、本来 USB 3.0 をサポートしているこのデバイスが、Jetson 上では USB 2.0 でしか動作していないということです。このとき、多くの人の最初の反応は「USB 3.0 のドライバが動いていないのでは？」というものですが、実際には話はそれほど単純ではありません。というのも、Jetson SoC からあなたの手元の USB デバイスに至るまでの間には、実はかなり多くの要素が存在しているからです。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/usb_data_path.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/usb_data_path.png" alt="ホスト、コントローラ、デバイスの接続を示す Jetson USB データパス図"/></div>
 
 これらのどのレイヤで問題が起きても、USB 3.x デバイスが最終的に USB 2.0 でしか動作しない、という結果になり得ます。
 
@@ -40,7 +40,7 @@ last_update:
 
 まずは NVIDIA Jetson モジュールの仕様から見ていきましょう。各モジュールには固定のリソースがあり、これを一般的にネイティブインターフェースと呼びます。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/jetson_modules.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/jetson_modules.png" alt="USB ポート数とコネクタ位置を示す Jetson Orin NX モジュール"/></div>
 
 画像出典: https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/
 
@@ -62,13 +62,13 @@ Jetson Orin Nano と Jetson Orin NX について、NVIDIA は 3x USB 3.2 Gen2 �
 
 J401 のデータシートでは、最終的にユーザに対して 4x USB 3.2 Type-A と 1x USB 2.0 Type-C を提供しています。Type-C ポートは Device Mode で動作し、主にシステムの書き込みに使用されます。一方、4 つの Type-A ポートは Host Mode で動作し、周辺機器の接続に使われます。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/j401_ports.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/j401_ports.png" alt="前面および背面コネクターを含む reComputer Classic J401 の USB ポート配置"/></div>
 
 しかしここで、とても興味深い疑問が出てきます。Orin NX にはネイティブの USB3 ポートが 3 つしかないのに、なぜ J401 には USB3 Type-A ポートが 4 つあるのでしょうか？
 
 その答えは、ボードのオープンソース[回路図](https://files.seeedstudio.com/wiki/J401/reComputer_J401_SCH_V1.0.pdf)にすでに示されています。それは **USB Hub** です。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/j401_blockdiagram.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/j401_blockdiagram.png" alt="USB ポートのルーティングとコントローラを示す reComputer J401 ブロック図"/></div>
 
 キャリアボードは 1 本の USB3.2 チャネルを 4 つの USB 3.2 Type-A ポートに拡張しています。回路図をさらに詳しく見ると、この Hub が `VL822-Q7` であることが分かります。
 
@@ -111,7 +111,7 @@ USB2 Type-A ポートには通常、VBUS、D+、D-、GND の 4 本の配線が�
 
 キャリアボードの回路図に戻りましょう。VL822-Q7 には HSD0+/HSD0- と SSTX0+/SSTX0-、SSRX0+/SSRX0- の両方があります。ここで HSD は USB2 High-Speed チャネルに対応し、SSTX / SSRX は USB SuperSpeed チャネルに対応します。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/vl822_schematic.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/vl822_schematic.png" alt="USB2 ペアを内蔵した USB3 ポート配線を示す VL822 回路図"/></div>
 
 したがって、J401 の実際の USB アーキテクチャは、実は次のようなイメージに近くなります。
 
@@ -173,7 +173,7 @@ Link Speed
 
 手元の reComputer Classic J4012 に USB 3.0 対応の Orbbec カメラを接続し、`lsusb -t` コマンドを実行すると、下図のような情報が返ってきました。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/lsusb_camera.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/lsusb_camera.png" alt="接続された USB カメラデバイスを一覧表示する Linux lsusb 出力"/></div>
 
 ここでは 2 つのバスがはっきりと見えますが、これは USB2 Root Hub と SuperSpeed Root Hub の 2 つの論理トポロジに対応しています。
 
@@ -250,7 +250,7 @@ Orbbec Camera
 
 ## 次に 480M バスを見てみましょう
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/lsusb_480m.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_usb/lsusb_480m.png" alt="バス上の 480 Mbps USB2 デバイスを示す lsusb の出力"/></div>
 
 この下にも情報があることに注意してください：
 

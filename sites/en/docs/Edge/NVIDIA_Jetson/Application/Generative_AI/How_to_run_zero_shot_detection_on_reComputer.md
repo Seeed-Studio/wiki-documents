@@ -24,7 +24,7 @@ This wiki provides a tutorial on how to run Zero-Shot Detection on [reComputer J
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig1.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig1.gif" alt="Zero-shot detection overview diagram for reComputer introduction" />
 </div>
 
 ## Requirements
@@ -33,7 +33,7 @@ Before proceeding with the setup process, please ensure that your system meets t
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="reComputer J4012 hardware unit shown for system requirements" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -104,7 +104,7 @@ sudo docker ps
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig2.png" alt="Getting Started setup flow for running zero-shot detection on reComputer" />
 </div>
 
 ## Add the RTSP stream input

@@ -1,6 +1,6 @@
 ---
 description: このwikiでは、ollamaとAnythingLLMを使用してJetsonデバイス上にローカル知識ベースを設定する方法を説明します。大規模言語モデルの強力な機能を活用して、作業効率の向上を目指します。
-title: ローカルAIアシスタント
+title: ローカル AI のために Jetson へ Ollama と AnythingLLM をデプロイする
 keywords:
   - reComputer
   - LLM
@@ -27,7 +27,7 @@ url: https://wiki.seeedstudio.com/ja/local_ai_ssistant/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" alt="はじめにセクションのローカル AI アシスタント概要" />
 </div>
 
 このwikiでは、[ollama](https://ollama.com/)と[AnythingLLM](https://anythingllm.com/)を使用してJetsonデバイス上にローカル知識ベースを設定する方法を説明します。大規模言語モデルの強力な機能を活用して、作業効率の向上を目指します。
@@ -43,7 +43,7 @@ url: https://wiki.seeedstudio.com/ja/local_ai_ssistant/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/AGX-Orin.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/AGX-Orin.png" alt="前提条件として示された NVIDIA AGX Orin モジュール" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -120,7 +120,7 @@ Jetsonターミナルで `ifconfig` コマンドを入力すると、IPアドレ
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/anythingllm-init.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/anythingllm-init.png" alt="インストール中の AnythingLLM 初期化画面" />
 </div>
 
 画面上のプロンプトに従って、AnythingLLMの設定を完了してください。
@@ -131,7 +131,7 @@ Jetsonターミナルで `ifconfig` コマンドを入力すると、IPアドレ
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/select-ollama.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/select-ollama.png" alt="Ollama が選択された AnythingLLM バックエンド選択画面" />
 </div>
 
 最後に、必要なドキュメントをインポートします。大規模言語モデルは、インポートされたドキュメントに基づいて質問に回答します。
@@ -140,7 +140,7 @@ Jetsonターミナルで `ifconfig` コマンドを入力すると、IPアドレ
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/inport-doc.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/inport-doc.png" alt="セットアップ中の AnythingLLM ドキュメントインポートダイアログ" />
 </div>
 
 この時点で、独自のローカル知識ベースの設定が正常に完了しました。
@@ -155,7 +155,7 @@ Jetsonターミナルで `ifconfig` コマンドを入力すると、IPアドレ
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/test.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/test.png" alt="アシスタント実行後のテストチャット操作" />
 </div>
 
 <details>

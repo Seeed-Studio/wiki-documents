@@ -1,6 +1,6 @@
 ---
-description: Implementar Riva e Llama2 no reComputer
-title: Ajuste fino com Llama-Factory
+description: Ajuste modelos de linguagem grandes locais no NVIDIA Jetson usando o Llama Factory, permitindo fluxos de IA privados e personalizados para desenvolvimento embarcado e inferência na borda.
+title: Ajustar LLMs com Llama Factory no NVIDIA Jetson
 keywords:
   - reComputer
   - LLM
@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/pt-br/Finetune_LLM_on_Jetson/
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run.gif" alt="Saída de execução pela linha de comando na introdução do Llama-Factory" />
 </div>
 
 Llama-Factory fornece uma ferramenta de ajuste fino de modelos de linguagem grande extremamente conveniente, que suporta modelos de linguagem grandes comuns, conjuntos de dados e métodos de ajuste fino. Com essa plataforma, podemos facilmente personalizar modelos de linguagem grandes privados.
@@ -45,7 +45,7 @@ Já testamos a viabilidade deste wiki no reComputer [Orin NX 16GB](https://www.s
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/agx_orin.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/agx_orin.png" alt="Kit de desenvolvimento Jetson AGX Orin para os pré-requisitos" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -87,7 +87,7 @@ reComputer run llama-factory
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run_llama_factory.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run_llama_factory.png" alt="Execução de comandos do Llama-Factory no terminal do Jetson" />
 </div>
 
 Em seguida, podemos abrir um navegador web e acessar o endereço para abrir a WebUI:
@@ -102,14 +102,14 @@ Aqui, usamos o conjunto de dados `alpaca_zh` para fazer o ajuste fino do modelo 
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run_train.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run_train.png" alt="Comando de terminal executando o treinamento do Llama-Factory" />
 </div>
 
 Por fim, clique no botão `start` para iniciar o treinamento.
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/training.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/training.png" alt="Logs de progresso de treinamento para o ajuste fino" />
 </div>
 
 :::note
@@ -120,7 +120,7 @@ Após concluir o ajuste fino, você pode encontrar o modelo ajustado no diretór
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/train_result.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/train_result.png" alt="Resumo dos resultados de treinamento após o ajuste fino" />
 </div>
 
 ### Testando o Modelo com Ajuste Fino
@@ -133,14 +133,14 @@ Por fim, podemos usar o Llama-Factory com o modelo ajustado para testar se ele d
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/load_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/load_model.png" alt="Carregando modelo com fine-tuning no Llama-Factory" />
 </div>
 
 **Passo 2.** Digite um prompt em chinês na caixa de texto `Input`, clique no botão `Submit` e verifique o resultado de saída do modelo de linguagem grande na caixa de texto `Chatbot`.
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/test_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/test_model.png" alt="Teste do modelo com ajuste fino usando a resposta ao prompt" />
 </div>
 
 Pelos resultados do teste, podemos ver que o modelo ajustado já tem a capacidade de conversar com humanos em chinês. Se você quiser que seu modelo tenha capacidades mais avançadas, tente usar um conjunto de dados de ajuste fino mais diverso para treinar seu modelo!

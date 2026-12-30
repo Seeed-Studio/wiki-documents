@@ -24,7 +24,7 @@ CLIPなどの生成AI vision transformerにより、オープンボキャブラ�
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig1.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig1.gif" alt="reComputer 紹介用のゼロショット検出概要図" />
 </div>
 
 ## 要件
@@ -33,7 +33,7 @@ CLIPなどの生成AI vision transformerにより、オープンボキャブラ�
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="システム要件向けに示される reComputer J4012 ハードウェアユニット" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -104,7 +104,7 @@ sudo docker ps
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig2.png" alt="reComputer でゼロショット検出を実行するための入門セットアップフロー" />
 </div>
 
 ## RTSP ストリーム入力の追加

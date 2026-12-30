@@ -1,6 +1,6 @@
 ---
 description: Guia reservado para a plataforma unificada Orin e Thor do JetPack 7.2, fluxo de trabalho de instalação via ISO e considerações sobre a arquitetura SBSA.
-title: Plataforma Unificada JetPack 7.2, ISO e SBSA
+title: Configuração de ISO unificada e SBSA no Jetson JetPack 7.2
 keywords:
   - JetPack 7.2
   - unified ISO

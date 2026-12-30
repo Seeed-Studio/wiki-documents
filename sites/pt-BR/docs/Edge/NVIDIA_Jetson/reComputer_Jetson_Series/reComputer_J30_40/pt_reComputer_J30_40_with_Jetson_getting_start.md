@@ -1,5 +1,5 @@
 ---
-description: Gravar o JetPack no reComputer J4012 (placa carrier J401)
+description: O reComputer J30/40 com Jetson Orin oferece até 100 TOPS de desempenho de IA, inclui um módulo de produção, dissipador, adaptador de energia e Jetpack 5.1.3 pré-instalado.
 title: Introdução ao reComputer J30/40
 keywords:
   - reComputer

@@ -1,5 +1,5 @@
 ---
-description: 如何为 Seeed 的 Jetson BSP 构建源代码项目
+description: Seeed Jetson BSP 源码流程可用于获取、整理、编译并将 L4T 36.4.3 或其他 Jetson 版本刷写到兼容设备。
 title: 如何为 Seeed 的 Jetson BSP 构建源代码项目
 keywords:
   - jetson
@@ -26,13 +26,13 @@ url: https://wiki.seeedstudio.com/cn/how_to_build_the_source_code_project_for_se
 如果您不确定 L4T 版本与 JetPack 版本之间的关系，可以参考此链接：
 https://developer.nvidia.com/embedded/jetpack-archive。
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/L4T-jetpack.png
-"/></div>
+" alt="显示用于 Jetson BSP 工作区设置的 L4T 版本选择的 NVIDIA JetPack 页面"/></div>
 
 搜索您想要编译的特定 **L4T (Linux for Tegra)** 版本，例如：
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg" alt="L4T 链接到 NVIDIA Jetson Linux BSP 文档的 Google 搜索结果"/></div>
 
 <!-- 点击网页后,下载并准备示例根文件系统、NVIDIA官方BSP以及用于交叉编译的工具链,如下所示。
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png"/></div> -->
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png" alt="将 BSP、rootfs 和工具链软件包下载到工作区的命令序列"/></div> -->
 
 从 NVIDIA 提取官方 BSP，您将得到一个名为 `Linux_for_Tegra` 的目录。然后，将根文件系统归档文件提取到官方 `Linux_for_Tegra` 目录中：
 
@@ -61,7 +61,7 @@ git clone https://github.com/Seeed-Studio/Linux_for_Tegra.git -b r36.4.3 --depth
 
 Seeed Jetson 的 BSP 源代码可在**此 [GitHub 仓库](https://github.com/Seeed-Studio/Linux_for_Tegra/tree/main)** 中获取。
 您可以查看不同的分支来找到您所需的 L4T 版本，因为每个分支对应不同的 L4T 发布版本。
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/github_L4T.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/github_L4T.jpg" alt="用于 Jetson BSP 项目设置的 L4T 源码 GitHub 仓库页面"/></div>
 
 然后覆盖原始源代码：
 
@@ -124,7 +124,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh \
 
 将 `recomputer-orin-j401` 替换为您正在使用的设备名称。您需要提供一个有效的 `device name` 作为参数，您可以通过检查 `Linux_for_Tegra` 根目录中的 .conf 文件名来找到。这些文件名的前缀对应有效的 `device name` 参数。
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/device_name.png
-"/></div>
+" alt="为 Seeed Jetson BSP 源码项目设置设备名称的终端命令"/></div>
 
 因此，**L4T 36.4.3** 的可用设备名称参数如下。**j40** 和 **j30** 系列使用相同的配置文件：
 

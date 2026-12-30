@@ -1,6 +1,6 @@
 ---
-description: Memory Expansion
-title: Memory Expansion
+description: "reComputer J10 Jetson memory expansion uses external NVMe or USB storage to increase available space beyond the 16 GB eMMC for JetPack training and deployment."
+title: "reComputer J10 Jetson Memory Expansion Guide"
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_Jetson_Memory_Expansion
 last_update:
@@ -27,7 +27,7 @@ The first sector on the disk where the system is installed is called the **Maste
 1. In the above two phases, we do not need to modify the part of the kernel that loads the functional modules with the ramfs (phase 1), so even if reComputer has been expanded, it will still need to use eMMC.
 2. What we need to modify is the second phase, which mounts the root filesystem to external memory, thus enabling the expansion.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/2.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/2.png" alt="Capacity expansion fundamentals diagram for memory upgrade" /></div>
 
 ## Notes On Capacity Expansion
 
@@ -58,10 +58,10 @@ SSD, also known as Solid State Drives, is often used as the primary storage devi
     </tr>
     <tr>
       <th align="center">Side View</th>
-      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" /></div></td>
-      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" /></div></td>
-      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" /></div></td>
-      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" /></div></td>
+      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" alt="Carrier board front view showing M.2 slot for SSD expansion" /></div></td>
+      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" alt="Carrier board front view showing M.2 slot for SSD expansion" /></div></td>
+      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" alt="Carrier board front view showing M.2 slot for SSD expansion" /></div></td>
+      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" alt="Carrier board front view showing M.2 slot for SSD expansion" /></div></td>
     </tr>
     <tr>
       <th align="center">Equipped Module</th>
@@ -107,7 +107,7 @@ The following conditions need to be met for the expansion solution using SSDs, w
     The updated JetPack version has not been tested for expansion, so the stability or success of the expansion cannot be guaranteed, please follow this tutorial carefully.
 
     The SSD needs to be M.2 M-Key, otherwise it will not match the interface on the carrier board.
-    <div align="center"><img width="300" src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/3.jpeg"/></div>
+    <div align="center"><img width="300" src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/3.jpeg" alt="Software and hardware requirements for memory expansion" /></div>
 
     Storage devices with non-extended fourth generation file systems (Ext4) cannot complete expansion operations.
 
@@ -121,27 +121,27 @@ Follow the steps in the [Hardware Instructions](https://wiki.seeedstudio.com/reC
 
 Use the shortcut `Ctrl+F` or click the Ubuntu icon in the upper left corner to search for **Disks** and open the Disks tool that comes with Ubuntu 18.04.
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/1.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/1.png" alt="First step in SSD memory expansion procedure" /></div>
 
 Select your SSD on the left side and then select **Format Disk** in the upper right corner under the menu bar.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd1.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd1.jpg" alt="Step 1 installing SSD onto carrier board" /></div>
 
 Format your SSD to GPT format. A pop-up window will appear asking you to confirm and enter your user password.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd3.png" alt="Step 3 securing SSD in M.2 slot" /></div>
 
 Then, we click on the middle **+** to add a disk character.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd6.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd6.png" alt="Step 6 connecting SSD to carrier board" /></div>
 
 Click on "Next".
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd7.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd7.png" alt="Step 7 finalizing SSD installation" /></div>
 
 Please give your SSD a name and select **Ext4** in the type and click "Create". At this point we have completed the SSD prep according to the expansion requirements.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd8.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd8.png" alt="Step 8 verifying installed SSD capacity" /></div>
 
 **Step 3.** Build the root directory to the SSD
 
@@ -166,15 +166,15 @@ Execute the following command to complete the configuration of rootfs.
 ./setup-service.sh
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/9.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/9.png" alt="Step 9 expanding memory capacity" /></div>
 
 When you restart reComputer, you will see that the eMMC has become an external storage device on the main interface, and you will see that the system footprint has been reduced, so the expansion was successful.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/11.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/11.png" alt="Step 11 configuring expanded storage" /></div>
 
 !!!Attention
     The default SSD path in the script file is `/dev/nvme0n1p1`, which is also the path assigned by default by reComputer. If you find that your SSD path does not match this with the command `sudo fdisk -l`, change the path of all `/dev/nvme0n1p1` in the files **copy-rootfs-ssd.sh**, **data/setssdroot.service**, and **data/setssdroot.sh** in rootOnNVMe to the path where your SSD is located.
-   <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/21.png" /></div>
+   <div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/21.png" alt="Step 21 completing SSD expansion workflow" /></div>
 
     The above expansion will not remove the original root directory contents from the eMMC. If you do not want to boot from the SSD, you can remove the SSD and the system will still boot from the eMMC.
 
@@ -193,7 +193,7 @@ USB storage devices, such as USB flash drives and mobile hard drives, are widely
     </tr>
     <tr>
       <th align="center">Side View</th>
-      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview3_1.png" /></div></td>
+      <td align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview3_1.png" alt="Front view of reComputer showing USB port for storage expansion" /></div></td>
     </tr>
     <tr>
       <th align="center">Equipped Module</th>
@@ -255,27 +255,27 @@ cd bootFromUSB
 
 Connect a USB storage device to reComputer and open the Disks tool that comes with Ubuntu 18.04 by using the shortcut `Ctrl+F` or by clicking the Ubuntu icon in the upper left corner and searching for **Disks**.
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/1.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/1.png" alt="First step in USB storage expansion procedure" /></div>
 
 Select your USB storage device on the left side and then select **Format Disk** in the upper right corner under the menu bar.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd1.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd1.jpg" alt="Step 1 inserting USB storage device" /></div>
 
 Format your USB storage device to GPT format. A pop-up window will appear asking you to confirm and enter your user password.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd2.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd2.png" alt="Step 2 connecting USB drive to port" /></div>
 
 Then, we click on the middle **+** to add a disk character.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd4.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd4.png" alt="Step 4 configuring USB storage" /></div>
 
 Click on "Next".
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd5.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd5.png" alt="Step 5 mounting USB storage device" /></div>
 
 Please give your USB storage device a name and select **Ext4** in the type and click "Create". At this point we have completed the USB storage device prep according to the expansion requirements.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd6.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/sd6.png" alt="Step 6 verifying USB capacity expansion" /></div>
 
 **Step 3.** Mounting a USB storage device
 
@@ -284,7 +284,7 @@ The USB storage device prepared according to **step 2** can be seen in the Disks
 !!!Note
  If you find that your USB device has been automatically mounted after formatting, skip this step.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/60.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/60.png" alt="Step 60 checking expanded storage capacity" /></div>
 
 We use the following command to mount the USB device.
 
@@ -416,7 +416,7 @@ LABEL primary
 
 Save the file and restart reComputer, the system root will switch to the USB storage device and the expansion is complete.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/62.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/62.png" alt="Terminal editing APPEND $cbootargs for boot configuration" /></div>
 
 ## Restore System Backup Via Serial Console
 
@@ -430,19 +430,19 @@ When your system does not boot properly due to an error, or for some other reaso
       <th align="center">Description</th>  
     </tr>
     <tr>
-      <th align="center"><div align="center"><img width={100} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/7.jpeg" /></div></th>
+      <th align="center"><div align="center"><img width={100} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/7.jpeg" alt="Tools and materials prepared for memory expansion" /></div></th>
       <td align="left">Ubuntu host x1</td>
     </tr>
     <tr>
-      <th align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/reComputerheadline.png" /></div></th>
+      <th align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/reComputerheadline.png" alt="reComputer headline graphic for memory expansion" /></div></th>
       <td align="left">Unable to access the system reComputer Jetson x1</td>
     </tr>
     <tr>
-      <th align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/5.png" /></div></th>
+      <th align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/5.png" alt="Materials list for memory expansion" /></div></th>
       <td align="left"><a href="https://www.seeedstudio.com/USB-To-Uart-5V-3V3-p-1832.html?queryID=cb30ad1a9d75c9ef437912535186b130&objectID=1112&indexName=bazaar_retailer_products">UART to USB module x1</a></td>
     </tr>
     <tr>
-      <th align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/6.png" /></div></th>
+      <th align="center"><div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/6.png" alt="Hardware components for memory expansion" /></div></th>
       <td align="left"><a href="https://www.seeedstudio.com/1-pin-dual-female-jumper-wire-100mm-50pcs-pack-p-260.html?queryID=a51c4491cb6b462a1e844c832c98c52a&objectID=2042&indexName=bazaar_retailer_products">Female to female DuPont wire x3</a></td>
     </tr>
   </tbody>
@@ -456,7 +456,7 @@ Connect the reComputer to the UART to USB module according to the wiring instruc
 
 <table align="center">
   <tbody><tr>
-      <td colSpan={3}><div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/8.jpeg" /></div></td>
+      <td colSpan={3}><div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/8.jpeg" alt="Step 8 accessing serial console via USB" /></div></td>
     </tr>
     <tr>
       <td align="center">reComputer</td>
@@ -502,13 +502,13 @@ After waiting for the installation to complete, enter the command to start minic
 sudo minicom
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/40.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/40.png" alt="Step 40 viewing serial console output" /></div>
 
 **Step 3.** Preparing to configure minicom
 
 In the minicom menu bar, we open the serial port and configure it so that we can get the reComputer startup information through minicom. In the menu bar, press the keyboard **o** key to access the configuration screen. Use the keyboard up and down arrow keys to control the cursor to move to **Serial port setup**.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/41.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/41.png" alt="Step 41: terminal command to start serial console session" /></div>
 
 **Step 4.** Connecting reComputer to the Ubuntu host
 
@@ -520,21 +520,21 @@ dmesg --follow
 
 At this point we will power up the reComputer and connect the UART to USB module with the reComputer connected to the Ubuntu host via the USB port. The command line window will show the name of the newly connected device, we need to find the fragment starting with **tty** and write it down.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/44.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/44.png" alt="Step 44: serial console login prompt after connection" /></div>
 
 **Step 5.** U-boot operation
 
 Go back to minicom and fill in the device name obtained in **step 4** into **Serial Device**. Also, check whether the baud rate is configured to **115200**.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/42.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/42.png" alt="Step 42: device serial port cable connected for console access" /></div>
 
 After modifying, enter to save. Select **Save setup as dfl** and exit the minicom interface.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/43.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/43.png" alt="Step 43: PuTTY serial settings for console access" /></div>
 
 Re-enter the command `sudo minicom` and after entering minicom, we will see the reComputer startup information in the window.
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/45.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/45.png" alt="Step 45: command output confirming serial console connection" /></div>
 
 We can troubleshoot why reComputer fails to boot by using the information returned and by using the command help to see all the commands available under the U-boot system. Knowing how to use these commands is necessary to solve the problem, but of course it can be difficult.
 

@@ -1,5 +1,5 @@
 ---
-description: reComputer for Jetson 教程和练习
+description: reComputer Jetson 教程和练习介绍计算机视觉基础、边缘 AI 开发，以及在 NVIDIA Jetson 驱动的 reComputer 设备上的实践项目。
 title: reComputer for Jetson 教程和练习
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_Jetson_Series_Tutorials_Exercise

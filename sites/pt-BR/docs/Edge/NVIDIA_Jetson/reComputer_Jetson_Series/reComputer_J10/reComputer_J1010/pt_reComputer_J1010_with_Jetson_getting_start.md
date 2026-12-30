@@ -1,5 +1,5 @@
 ---
-description: Gravar JetPack no reComputer J4012 (placa-carrier J401)
+description: O reComputer J1010 é um computador de borda compacto NVIDIA Jetson Nano 4GB com 128 núcleos CUDA, 16GB eMMC, microSD, USB 3.0, HDMI e M.2 Key E para Wi-Fi e LTE.
 title: Primeiros passos com o reComputer J1010
 keywords:
   - reComputer
@@ -15,7 +15,7 @@ url: https://wiki.seeedstudio.com/pt-br/reComputer_J1010_with_Jetson_getting_sta
 
 # Primeiros passos com o reComputer J1010
 
-<div align="center"><img width ="800" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-110061362-recomputer-j1010-first.jpg"/></div>
+<div align="center"><img width ="800" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-110061362-recomputer-j1010-first.jpg" alt="Visão geral do dispositivo reComputer J1010 no guia de introdução"/></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
 <a class="get_one_now_item" href="https://www.seeedstudio.com/Jetson-10-1-A0-p-5336.html" target="_blank">

@@ -1,6 +1,6 @@
 ---
-description: J501キャリアボードのハードウェアとインターフェース使用方法
-title: インターフェース使用方法
+description: NVIDIA Jetson AGX Orin 向け reServer Industrial J501 キャリアボードは、ハードウェアインターフェースと MAX96724 による GMSL 拡張を扱い、最大 8 台のカメラに対応します。
+title: Jetson J501 キャリアボードのハードウェアインターフェース使用方法
 tags:
   - J501
   - Jetson
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/ja/j501_carrier_board_interfaces_usage/
 ---
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/j501.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/j501.png" alt="J501 インターフェースポート配置の概要"/>
 </div>
 
 このwikiでは、J501キャリアボード上の様々なハードウェアとインターフェースについて、プロジェクトアイデアを拡張するための使用方法を紹介します。
@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/ja/j501_carrier_board_interfaces_usage/
 GMSL機能を有効にするには、J501キャリアボードと[GMSL拡張ボード](https://www.seeedstudio.com/reServer-Industrial-J501-GMSL-extension-board-p-5949.html)を組み合わせる必要があります。J501 GMSL拡張ボードは、NVIDIA® Jetson AGX Orin™と互換性のあるreServer Industrial J501キャリアボードに最大8台のGMSLカメラを接続するために設計されています。この拡張ボードはデシリアライザー「MAX96724」を使用しています。
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl.png" alt="GMSL カメラインターフェースコネクタの配置"/>
 </div>
 
 ### 対応カメラ
@@ -36,7 +36,7 @@ GMSL機能を有効にするには、J501キャリアボードと[GMSL拡張ボ�
 ### ハードウェア接続
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl_connectoin.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl_connectoin.png" alt="GMSL カメラのハードウェア接続図"/>
 </div>
 
 - **ステップ1.** J501キャリアボードに銅製スタンドオフを取り付けます。
@@ -56,7 +56,7 @@ ls /dev/video*
 ```
 
 <div align="center">
-  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/ls_cam.png"/>
+  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/ls_cam.png" alt="カメラデバイスを一覧表示するターミナル出力"/>
 </div>
 
 **ステップ2.** ビデオインターフェース設定ツールをインストールします。
@@ -104,7 +104,7 @@ gst-launch-1.0 v4l2src device=/dev/video7  ! xvimagesink -ev
 ```
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl_result.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/gmsl_result.png" alt="GMSL カメラテスト結果の出力"/>
 </div>
 
 ## ギガビットイーサネットコネクタ
@@ -115,7 +115,7 @@ J501には2つのイーサネットポートがあります。
 - eth1: 10ギガビットイーサネットポート。
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/internet.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/internet.png" alt="インターネット状態付きのギガビットイーサネットコネクタ"/>
 </div>
 
 各イーサネットポートには2つのLED（緑と黄色）があります：
@@ -128,7 +128,7 @@ J501には2つのイーサネットポートがあります。
 reServer J501キャリアボードは2x SATA 2.5" HDD/SSDをサポートし、SATAデータコネクタと電源コネクタの両方を備えています。以下のようにHDD/SSDを接続できます：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/sata_connection.jpeg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/sata_connection.jpeg" alt="SATA コネクタとケーブルの接続"/>
 </div>
 
 ### 使用方法
@@ -136,7 +136,7 @@ reServer J501キャリアボードは2x SATA 2.5" HDD/SSDをサポートし、SA
 Jetsonデバイスシステムが起動した後、`lsblk`で接続されたSATAドライブを確認できます。
 
 <div align="center">
-  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsblk.png"/>
+  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsblk.png" alt="SATA ストレージデバイスを示す lsblk の出力"/>
 </div>
 
 ## M.2 Key M
@@ -159,7 +159,7 @@ sudo dd if=/dev/zero of=tempfile bs=1M count=1024 conv=fdatasync
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/test_nvme.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/test_nvme.png" alt="NVMe テストコマンドの出力"/>
 </div>
 
 :::danger
@@ -175,7 +175,7 @@ Intel Dual Band Wireless-Ac 8265 w/Bluetooth 8265.NGWMGモジュールの使用�
 ### ハードウェア接続
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/wifi_connection.jpeg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/wifi_connection.jpeg" alt="Wi-Fi アンテナのハードウェア接続"/>
 </div>
 
 ### 使用方法
@@ -183,7 +183,7 @@ Intel Dual Band Wireless-Ac 8265 w/Bluetooth 8265.NGWMGモジュールの使用�
 Wi-Fiモジュールを取り付けてデバイスの電源を入れた後、デバイスのWi-FiとBluetoothの設定を構成できます。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif" alt="J401 の Wi-Fi および Bluetooth テスト出力"/>
 </div>
 
 もちろん、以下のコマンドを使用してデバイスの動作状態を確認することもできます。
@@ -193,7 +193,7 @@ ifconfig
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/wifi_ifconfig.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/wifi_ifconfig.png" alt="Wi-Fi インターフェースを示す ifconfig の出力"/>
 </div>
 
 ```bash
@@ -201,7 +201,7 @@ bluetoothctl
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/bluetoothctl.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/bluetoothctl.png" alt="Bluetooth デバイスをスキャンする bluetoothctl の出力"/>
 </div>
 
 ## M.2 Key B
@@ -211,7 +211,7 @@ J501キャリアボードには、4Gおよび5Gモジュールをサポートす
 ### ハードウェア接続
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/5G_connection.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/5G_connection.png" alt="5G モジュールのハードウェア接続"/>
 </div>
   
 ## Mini PCIe
@@ -223,7 +223,7 @@ J501キャリアボードには、4GおよびLoRaモジュールをサポート�
 #### ハードウェア接続
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/minipcie_4g.jpeg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/minipcie_4g.jpeg" alt="Mini PCIe 4G モジュールの取り付け"/>
 </div>
 
 - **ステップ1.** 20ピンヘッダーの**SIM_MUX_SEL**と**GND**ピンの間にジャンパーを追加します。
@@ -256,13 +256,13 @@ sudo minicom -D /dev/ttyUSB2 -b 115200
 **ステップ4.** コマンド「AT」を入力してEnterを押します。「OK」という応答が表示されれば、4Gモジュールが正常に動作しています。
 
 <div align="center">
-  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/22.jpg"/>
+  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/22.jpg" alt="使用手順のターミナル出力ステップ 22"/>
 </div>
 
 **ステップ5.** コマンド「ATI」を入力してモジュール情報を確認します。
 
 <div align="center">
-  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/23.png"/>
+  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/23.png" alt="使用手順のターミナル出力ステップ 23"/>
 </div>
 
 ## DI/DO/CAN
@@ -270,7 +270,7 @@ sudo minicom -D /dev/ttyUSB2 -b 115200
 J501キャリアボードは4つのデジタル入力と4つのデジタル出力チャンネルをサポートしており、すべて光学的に絶縁されているため、電圧スパイクやその他の電気的外乱からメインボードを効果的に保護します。この同じコネクタには2つのCANインターフェースもあり、これについてはこのwikiで後述します。
 
 <div align="center">
-  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido.jpeg"/>
+  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido.jpeg" alt="DI/DO/CAN コネクタのピン配置概要"/>
 </div>
 
 <table>
@@ -364,7 +364,7 @@ J501キャリアボードは4つのデジタル入力と4つのデジタル出�
 以下の図に従ってDIの接続を行うことができます。DI線に直列に抵抗を追加することをお勧めします。ここでは、DI1ピンに接続された4.7kΩ抵抗でテストしました。
 
 <div align="center">
-  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_di.png"/>
+  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_di.png" alt="デジタル入力 DI の接続概要"/>
 </div>
 
 ### DIの使用方法
@@ -399,7 +399,7 @@ cat value
 以下の図に従ってDOの接続を行うことができます。DO線には直列に抵抗を追加することをお勧めします。ここでは4.7kΩ抵抗でテストしました。
 
 <div align="center">
-  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_do.png"/>
+  <img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_do.png" alt="デジタル出力 DO の接続概要"/>
 </div>
 
 ### DO の使用方法
@@ -439,7 +439,7 @@ CANインターフェースは絶縁電源を使用しているため、CANイ�
 CANバスをテストしてインターフェースするには、以下に示すようにUSB to CANアダプターをボード上のCANコネクターに接続します：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_can.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/dido_can.png" alt="USB to CAN アダプターの接続概要"/>
 </div>
 
 ここでは、当社のBazaarで入手可能な[USB to CAN Analyzer Adapter](https://www.seeedstudio.com/USB-CAN-Analyzer-p-2888.html)とUSBケーブルを使用しています。
@@ -491,31 +491,31 @@ sudo chmod +x can_init.sh
 **ステップ4.** ターミナルでifconfigと入力すると、CANインターフェースが有効になっていることが確認できます。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/can.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/can.png" alt="USB to CAN アダプター使用コマンドの出力"/>
 </div>
 
 **ステップ5.** 以前にインストールしたCANソフトウェアを開きます。この場合、使用しているCANアダプターに応じてインストールしたソフトウェアを開きます。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/42.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/42.jpg" alt="USB to CAN 使用出力ステップ 42"/>
 </div>
 
 **ステップ6.** USB to CANアダプターをPCに接続し、Windowsの検索バーで検索して**デバイスマネージャー**を開きます。接続されたアダプターが**ポート (COM & LPT)**の下に表示されます。ここに表示されているシリアルポートをメモしてください。下の画像によると、シリアルポートは**COM9**です。
 
 <div align="center">
-  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/43.png"/>
+  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/43.png" alt="USB to CAN 使用出力ステップ 43"/>
 </div>
 
 **ステップ7.** CANソフトウェアを開き、**COM**セクションの横にある**Refresh**をクリックし、ドロップダウンメニューをクリックして接続されたアダプターに応じてシリアルポートを選択します。**COM bps**はデフォルトのままにして、**Open**をクリックします。
 
 <div align="center">
-  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/44.jpg"/>
+  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/44.jpg" alt="USB to CAN 使用出力ステップ 44"/>
 </div>
 
 **ステップ8.** **Mode**と**CAN bps**はデフォルトのままにし、**Type**を**Standard frame**に変更して**Set and Start**をクリックします。
 
 <div align="center">
-  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/45.png"/>
+  <img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/45.png" alt="USB to CAN 使用出力ステップ 45"/>
 </div>
 
 **ステップ9.** reComputer Industrialで、以下のコマンドを実行してPCにCAN信号を送信します：
@@ -527,7 +527,7 @@ cansend can0 123#abcdabcd
 ソフトウェアで受信した上記の信号が以下のように表示されます
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/46.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/46.png" alt="USB to CAN 使用出力ステップ 46"/>
 </div>
 
 **ステップ10.** reComputer Industrialで、以下のコマンドを実行してPCからのCAN信号の受信を待機します：
@@ -539,13 +539,13 @@ candump can0 &
 **ステップ11.** CANソフトウェアで、**Send a single frame**をクリックします：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/47.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/47.png" alt="USB to CAN 使用出力ステップ 47"/>
 </div>
 
 これで、以下のようにreComputer Industrialで受信されることが確認できます：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png" alt="USB to CAN 使用出力ステップ 50"/>
 </div>
 
 :::info
@@ -561,7 +561,7 @@ reServer J501キャリアボードには合計5つのUSBポートがあります
 Jetsonターミナルで`watch -n 1 lsusb -tv`を入力してUSBポートを調べることができます。USBデバイスが接続されると、そのポートの詳細情報がここに表示されます。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/usb_lsusb.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/usb_lsusb.png" alt="接続されている USB デバイスを一覧表示する lsusb の出力"/>
 </div>
 
 さらに、[M.2 Key M](#m2-key-m)を参照してUSBストレージデバイスの読み書き速度をテストすることができます。
@@ -587,7 +587,7 @@ import TabItem from '@theme/TabItem';
 以下に示すように、3V CR1220コイン電池をボード上のRTCソケットに接続します。バッテリーの**プラス（+）**端子が上向きになるようにしてください。
 
 <div align="center">
-  <img width ="220" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/11.jpg"/>
+  <img width ="220" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/11.jpg" alt="ケーブルがデバイスに差し込まれている様子を示す Ethernet ポート接続図"/>
 </div>
 
 </TabItem>
@@ -597,7 +597,7 @@ import TabItem from '@theme/TabItem';
 以下に示すように、JSTコネクタ付きの3V CR2302コイン電池をボード上の**2ピン 1.25mm** JSTソケットに接続します
 
 <div align="center">
-  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/12.jpg"/>
+  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/12.jpg" alt="アダプターをデバイスに差し込んだ状態を示す USB-C 電源接続図"/>
 </div>
 
 </TabItem>
@@ -612,7 +612,7 @@ import TabItem from '@theme/TabItem';
 **ステップ3.** Ubuntuデスクトップで、右上角のドロップダウンメニューをクリックし、`Settings > Date & Time`に移動し、イーサネットケーブルでネットワークに接続して**Automatic Date & Time**を選択し、日付/時刻を自動的に取得します。
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png" alt="デバイスをモニターと周辺機器に接続する使用手順"/>
 </div>
 
 :::note
@@ -628,7 +628,7 @@ sudo hwclock
 以下のような出力が表示されますが、これは正しい日付/時刻ではありません：
 
 <div align="center">
-  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/14.png"/>
+  <img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/14.png" alt="ネットワークインターフェース確認用のターミナルコマンドのスクリーンショット"/>
 </div>
 
 **ステップ5.** 以下のコマンドを入力して、ハードウェアクロック時刻を現在のシステムクロック時刻に変更します：
@@ -718,7 +718,7 @@ J501ボードのオンボードファンインターフェースは、nvfancontr
 さらに、jtopツールを使用してファン速度を手動で設定することもできます。
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/jtop.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/jtop.png" alt="ファン速度とシステムリソース使用状況を示す jtop ツールのスクリーンショット"/>
 </div>
 
 ## HDMI

@@ -1,6 +1,6 @@
 ---
 description: 通过 USB 以完全无头方式运行 A603 Jetson 载板，共享主机的网络，并在没有键盘的情况下从错误的启动配置中恢复
-title: A603 的无头设置、网络共享与启动恢复
+title: Jetson A603 无头设置、网络共享与启动恢复
 keywords:
   - reComputer
   - A603

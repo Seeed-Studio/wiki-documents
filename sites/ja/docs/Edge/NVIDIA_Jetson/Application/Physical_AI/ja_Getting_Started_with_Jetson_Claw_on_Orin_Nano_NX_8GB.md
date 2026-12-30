@@ -15,7 +15,7 @@ updatedAt: '2026-04-03'
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/jetson/jetson-claw-fornt.png" />
+     src="https://files.seeedstudio.com/wiki/jetson/jetson-claw-fornt.png" alt="Orin Nano または NX 8GB 向け Jetson-Claw キャリアボードの正面図" />
 </div>
 
 このWikiでは、**Jetson Orin Nano 8GB** と **Jetson Orin NX 8GB** 向けの、実践的な Jetson-Claw スターター構成について説明します。スタック全体は Jetson 上でローカル動作します。`nanobot` をインストールし、モデル読み込みを安全にするためにスワップ領域を拡張し、CUDA 対応で `llama.cpp` をコンパイルし、`Qwen3.5 4B` GGUF モデルをダウンロードし、`nanobot` のバックエンドをローカルの `llama.cpp` に切り替え、最後にボットを **Feishu** に接続して、チャットから制御できるようにします。
@@ -29,7 +29,7 @@ updatedAt: '2026-04-03'
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/jetson/benchmark_jetson.jpg" />
+     src="https://files.seeedstudio.com/wiki/jetson/benchmark_jetson.jpg" alt="Jetson Orin Nano および NX 8GB の性能ベンチマーク結果チャート" />
 </div>
 
 ## 構築するもの
@@ -49,7 +49,7 @@ updatedAt: '2026-04-03'
 本ガイドでは、リファレンス Jetson プラットフォームとして **reComputer Super J3011** を使用します。
 
 <div align="center">
-    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/2/-/2-114110311-recomputer-super-j3010-nano-8g.jpg" style={{width:400, height:'auto'}}/>
+    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/2/-/2-114110311-recomputer-super-j3010-nano-8g.jpg" style={{width:400, height:'auto'}} alt="Jetson Orin Nano 向け Seeed reComputer Super J3010 Nano 8GB エッジ AI ボックス"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -166,7 +166,7 @@ Hugging Face のページで **`Qwen3.5-4B.Q4_K_M.gguf`** ファイルを選択�
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/gguf.jpg" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/gguf.jpg" alt="量子化済み重みをダウンロードするための Qwen3.5 4B GGUF モデルファイル一覧" />
 </div>
 
 リポジトリ側のファイル名が本ガイドの例と同じであれば、次のようにしてダウンロードすることもできます。
@@ -392,28 +392,28 @@ cp -r ~/JetsonClaw-SKILLS/person-detection ~/.nanobot/workspace/skills/
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/ask.png" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/ask.png" alt="Jetson-Claw 監視ボットに質問する Feishu チャットメッセージ" />
 </div>
 
 人が検出されない場合、監視結果は次のようになります：
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/no-person.png" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/no-person.png" alt="カメラ映像で人物が検出されなかったことを示す Feishu 監視結果" />
 </div>
 
 人が検出された場合、Jetson-Claw は Feishu を通じてアラートを返すことができます：
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/have-person.png" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/have-person.png" alt="カメラ映像で人物が検出されたことを示す Feishu 監視結果" />
 </div>
 
 監視スキルは、取得した結果画像も返すことができます：
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/Jetson/claw/monitor-res.jpg" />
+     src="https://files.seeedstudio.com/wiki/Jetson/claw/monitor-res.jpg" alt="Jetson-Claw の人物検出監視結果を表示する Feishu カード" />
 </div>
 
 ## トラブルシューティング

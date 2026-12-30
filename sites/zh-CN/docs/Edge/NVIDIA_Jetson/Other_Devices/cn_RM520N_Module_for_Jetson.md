@@ -34,7 +34,7 @@ RM520N 是一款工业级模块，仅适用于工业和商业应用。它几乎�
 
 ## 规格参数
 <div align="center">
-  <img width ="950" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/specification.png"/>
+  <img width ="950" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/specification.png" alt="Quectel RM520N 模块规格表"/>
 </div>
 
 ## 支持的设备
@@ -51,7 +51,7 @@ RM520N 是一款工业级模块，仅适用于工业和商业应用。它几乎�
 ## 硬件连接
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/hardware_connection.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/hardware_connection.png" alt="用于 Jetson 载板的 RM520N 硬件连接图"/>
 </div>
 
 :::danger
@@ -66,7 +66,7 @@ RM520N 是一款工业级模块，仅适用于工业和商业应用。它几乎�
 步骤 2. 调整支撑螺丝的位置。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/support_screw.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/support_screw.png" alt="安装 RM520N 模块的支撑螺丝位置"/>
 </div>
 
 步骤 3. 将 5G 模块插入 M.2 Key B 端口。
@@ -76,7 +76,7 @@ RM520N 是一款工业级模块，仅适用于工业和商业应用。它几乎�
 步骤 5. 在前面板安装 5G SIM 卡。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/sim.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/sim.jpg" alt="RM520N 模块上的 SIM 卡槽及插入"/>
 </div>
 
 ## 配置 5G 模块
@@ -102,14 +102,14 @@ AT+QNWPREFCFG="mode_pref",LTE
 要验证网络质量，您可以使用网速测试工具来测试网络速度。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/speed_test.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/speed_test.png" alt="RM520N 模块的 5G 测速结果"/>
 </div>
 
 
 已知问题：我们发现这种配置方法允许 5G 模块正常连接到网络，但 mmcli 信息显示异常。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/mmcli.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/mmcli.png" alt="显示 RM520N 模块状态的 mmcli 命令输出"/>
 </div>
 
 ## 技术支持与产品讨论

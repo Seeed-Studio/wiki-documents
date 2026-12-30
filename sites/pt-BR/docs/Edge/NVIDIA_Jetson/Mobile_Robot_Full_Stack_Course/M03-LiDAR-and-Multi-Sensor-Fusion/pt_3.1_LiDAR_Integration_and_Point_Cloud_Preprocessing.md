@@ -1,5 +1,5 @@
 ---
-title: "3.1 Integração de LiDAR e pré-processamento de nuvens de pontos"
+title: "Integração de LiDAR e pré-processamento de nuvem de pontos no Jetson"
 description: "Curso completo de robótica móvel: 3.1 Integração de LiDAR e pré-processamento de nuvens de pontos"
 keywords:
   - reComputer

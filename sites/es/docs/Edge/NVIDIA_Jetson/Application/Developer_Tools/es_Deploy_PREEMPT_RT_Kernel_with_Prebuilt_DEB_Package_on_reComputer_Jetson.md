@@ -171,7 +171,7 @@ Esta es la diferencia que los experimentos hacen visible: en el kernel estándar
 
 Durante los experimentos, el hilo de interferencia mantiene el núcleo objetivo fijado al 100% en jtop, mientras que los otros núcleos permanecen mayormente inactivos:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_demo_cpu3_load.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_demo_cpu3_load.png" alt="Demostración de GPIO en ejecución bajo carga de CPU3 durante la configuración de la prueba"/></div>
 
 ### Latencia de cyclictest
 
@@ -195,7 +195,7 @@ sudo cyclictest -m -S -p90 -i1000 -D30s
 
 La imagen siguiente muestra una ejecución de ejemplo en el kernel estándar: la latencia media de cada hilo se mantiene entre 8 y 21 µs —engañosamente cerca del kernel en tiempo real— pero la latencia máxima se dispara hasta 1.909 µs, más de **60 veces** el techo del kernel en tiempo real, sin forma de predecir cuándo ocurre:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/5.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/5.png" alt="Resultados de latencia de Cyclictest para el kernel PREEMPT_RT"/></div>
 
 El kernel en tiempo real tiene un techo rígido en la latencia máxima: por muy pesada que se vuelva la carga, nunca se descontrola. Este determinismo es precisamente para lo que sirve un kernel en tiempo real.
 
@@ -213,11 +213,11 @@ En el kernel estándar, los flancos que caen dentro de la ventana del spinlock s
 
 Kernel estándar: la onda cuadrada se distorsiona y se detiene siempre que se mantiene el spinlock:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_square_wave_standard_kernel.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_square_wave_standard_kernel.png" alt="Jitter de onda cuadrada GPIO en el kernel estándar"/></div>
 
 Kernel en tiempo real: una onda cuadrada continua (base de tiempo 500 µs/div):
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_square_wave_realtime_kernel.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/zzd/gpio_square_wave_realtime_kernel.png" alt="Jitter de onda cuadrada GPIO en el kernel de tiempo real"/></div>
 
 ### Control de motor servo EtherCAT
 

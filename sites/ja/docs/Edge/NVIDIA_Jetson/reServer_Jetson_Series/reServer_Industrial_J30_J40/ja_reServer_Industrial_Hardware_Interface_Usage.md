@@ -1,5 +1,5 @@
 ---
-description: reServer Industrial ハードウェアインターフェースの使用方法
+description: reServer Industrial J30/J40 Jetson システムは、2 基の 2.5 インチ SATA ベイ、5 つのイーサネットポート、RS232/422/485、CAN、USB3.1、絶縁 DI/DO を備え、ファンレス映像分析に対応します。
 title: reServer Industrial ハードウェアインターフェースの使用方法
 keywords:
   - reServer
@@ -19,9 +19,9 @@ import TabItem from '@theme/TabItem';
 
 # ハードウェアおよびインターフェースの使用方法
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/2.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/2.jpg" alt="ファイル 2：reServer ハードウェアおよびインターフェース使用概要"/></div>
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/3.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/3.jpg" alt="ファイル 3：reServer ハードウェアおよびインターフェース使用のポートラベル"/></div>
 
 reServer Industrial には 2 基の 2.5 インチ SATA HDD / SSD ドライブベイが搭載されており、ビデオ解析アプリケーションにおいて数百本のローカルビデオ映像を容易に保存できます。さらに、5 つの RJ-45 Ethernet ポート、1 つの RS232/422/485、4 つのアイソレート DI/DO、1 つの CAN、4 つの USB3.1 など、複数の接続オプションを備えています。ファンレス設計と多様な取り付けオプションにより、-20 ～ 60 ℃ の範囲で展開でき、より過酷な環境や高負荷用途に最適です。
 
@@ -49,7 +49,7 @@ reServer Industrial には 5 つの RJ45 GbE ポートがあり、そのうち 4
 
 reServer Industrial には 10/100/1000Mbps 仕様の Ethernet ポートが 5 つあり、そのうち 4 つは PSE 802.3 af 15 W に対応しており、PoE カメラをこれらのポート（LAN1～LAN4）に直接接続できます。これらは PCIe to Ethernet（LAN7430-I/Y9X）モジュール経由で接続されています。一方、左端の残りの Ethernet ポート（LAN0）は、インターネット接続用にルーターへ接続するためだけに使用されます。
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reServer-Industrial/5.jpg"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reServer-Industrial/5.jpg" alt="ファイル 5：reServer Gigabit Ethernet RJ45 コネクタのクローズアップ"/></div>
 
 各 Ethernet ポートには 2 つの LED（緑と黄）があり、それぞれ次のことを示します
 
@@ -133,7 +133,7 @@ reServer Industrial には 10/100/1000Mbps 仕様の Ethernet ポートが 5 つ
 
 reServer Industrial は 2 台の SATA 2.5 インチ HDD/SSD をサポートしており、SATA データおよび電源コネクタの両方を備えています。HDD / SSD には次のように接続できます
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/23.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/23.jpg" alt="ファイル 23：reServer SATA コネクタおよびストレージインターフェース"/></div>
 
 ### 使用方法
 
@@ -143,7 +143,7 @@ reServer Industrial は 2 台の SATA 2.5 インチ HDD/SSD をサポートし�
 lsblk
 ```
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/28.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/28.png" alt="ファイル 28：reServer SATA 使用コマンドのターミナル出力"/></div>
 
 ## RTC
 
@@ -155,13 +155,13 @@ reServer Industrial には、RTC バッテリーに接続する 2 つの異な�
 
 下図のように、**3V CR1220 コイン電池**をボード上の RTC ソケットに接続します。バッテリーの **プラス (+)** 側が上向きになっていることを確認してください
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/6.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/6.jpg" alt="ファイル 6：reServer 接続概要インターフェース図"/></div>
 
 - 方法 2:
 
 下図のように、**JST コネクタ付き 3V CR2302 コイン電池**をボード上の 2 ピン 1.25mm JST ソケットに接続します
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/7.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/7.jpg" alt="ファイル 7：reServer 接続概要の配線図"/></div>
 
 ### 使用方法
 
@@ -171,7 +171,7 @@ reServer Industrial には、RTC バッテリーに接続する 2 つの異な�
 
 - **ステップ 3:** Ubuntu デスクトップで右上のドロップダウンメニューをクリックし、`Settings > Date & Time` に移動して、Ethernet ケーブルでネットワークに接続し、**Automatic Date & Time** を選択して日付と時刻を自動取得します
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png" alt="ファイル 13：reServer 使用コマンド出力のスクリーンショット"/></div>
 
 :::note
 Ethernet 経由でインターネットに接続していない場合は、ここで日付と時刻を手動で設定できます
@@ -185,7 +185,7 @@ sudo hwclock
 
 次のような出力が表示されますが、これは正しい日付 / 時刻ではありません
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/14.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/14.png" alt="ファイル 14：reServer 使用設定ターミナルのスクリーンショット"/></div>
 
 - **ステップ 5:** 次のコマンドを入力して、ハードウェアクロックの時刻を現在のシステムクロックの時刻に変更します
 
@@ -273,11 +273,11 @@ sudo systemctl status hwtosys.service
 
 - **ステップ 1:** プリインストールされている SSD のネジを取り外します
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/8.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/8.jpg" alt="ファイル 8：reServer 接続概要のハードウェア写真"/></div>
 
 - **ステップ 2:** SSD コネクタからスライドさせて SSD を取り外します
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/9.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/9.jpg" alt="ファイル 9：reServer 接続概要のケーブルレイアウト図"/></div>
 
 - **ステップ 3:** 新しい SSD を挿入し、ネジを締め直します
 
@@ -310,19 +310,19 @@ reServer Industrial には 4G および LoRa モジュールをサポートす�
 
 - **ステップ 2:** 付属のスタンドオフを取り外します。このスタンドオフは M.2 Key B インターフェースを使用する場合にのみ必要です
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/10.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/10.jpg" alt="ファイル 10：reServer 4G モジュール接続概要図"/></div>
 
 - **ステップ 3:** 4G モジュールを mini PCIe スロットに差し込み、あらかじめ取り付けられているネジを 2 つの穴に締めて 4G モジュールを固定します
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/11.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/11.jpg" alt="ファイル 11：reServer 4G モジュールの SIM およびアンテナ接続レイアウト"/></div>
 
 - **ステップ 4:** **MAIN** とラベルされたアンテナコネクタにアンテナを接続します。ここでは IPEX コネクタを使用する必要があります
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/12.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/12.jpg" alt="ファイル 12：reServer 4G モジュールハードウェア接続写真"/></div>
 
 - **ステップ 5:** 4G 対応 nano SIM カードを、SIM カードの金属面が上向きになるようにボード上の SIM カードスロットに挿入します。ここではカードを内部のバネに当たるまで奥まで押し込み、跳ね返ってロックされるまで挿入します。
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/13.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/13.jpg" alt="ファイル 13：reServer 4G モジュール接続概要のターミナル出力"/></div>
 
 :::note
 SIM カードを取り外したい場合は、内部のバネに当たるまでカードを押し込むと、SIM がスロットから出てきます
@@ -330,7 +330,7 @@ SIM カードを取り外したい場合は、内部のバネに当たるまで�
 
 - **ステップ 6:** **J8 (Control and UART) Header** 上の **SIM_MUX_SEL** ピンと **GND** ピンの間にジャンパを追加します
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/14.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/14.jpg" alt="ファイル 14：reServer 4G モジュール接続概要コマンドのスクリーンショット"/></div>
 
 - **ステップ 6:** ボードの電源を入れます
 
@@ -351,7 +351,7 @@ echo 1 > value
 
 EC25 モジュールの場合、ボードの起動直後に LED2 が緑色に点灯します。EC20 モジュールの場合は、上記のようにモジュールをリセットした後に LED2 が緑色に点灯します
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/15.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/15.jpg" alt="ファイル 15：reServer 4G モジュールのテストダイヤル AT コマンドターミナル"/></div>
 
 - **ステップ 2:** minicom をインストールします
 
@@ -370,11 +370,11 @@ sudo minicom -D /dev/ttyUSB2 -b 115200
 
 - **ステップ 5:** **"AT"** コマンドを入力して Enter を押します。応答として "OK" が表示されれば、4G モジュールは正常に動作しています
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/22.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/22.jpg" alt="ファイル 22：reServer 4G モジュールのテストダイヤルコマンド出力"/></div>
 
 - **ステップ 6:** **"ATI"** コマンドを入力してモジュール情報を確認します
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/23.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/23.png" alt="ファイル 23：reServer 4G モジュールのダイヤルテスト成功出力"/></div>
 
 - **ステップ 7:** モジュールをテストするため、以下のコマンドを入力して別の電話番号に発信します
 
@@ -384,7 +384,7 @@ ATD<phone_number>;
 
 すると次のような出力が表示されます
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/24.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/24.jpg" alt="ファイル 24：reServer 4G モジュールのダイヤルテスト設定スクリーンショット"/></div>
 
 入力した電話番号で着信を受け取ることができれば、モジュールは期待どおりに動作しています
 
@@ -400,7 +400,7 @@ EC25 モジュールを使用している場合は、以下の手順に従って
 AT+CGDCONT=1,"IP","YOUR_APN"
 ```
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/89.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/89.jpg" alt="ファイル 89：reServer 4G モジュールのインターネット接続コマンド出力"/></div>
 
 接続に成功すると、上の画像のように **OK** と出力されます
 
@@ -416,7 +416,7 @@ AT+CFUN=1,1
 
 - **ステップ 4:** **ifconfig** と入力すると、**usb0** インターフェースに IP アドレスが表示されます
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/93.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/93.png" alt="ファイル 93：reServer 4G モジュールのインターネット接続状態スクリーンショット"/></div>
 
 - **ステップ 5:** 次のように Web サイトに ping を送信して、インターネット接続があるかどうかを確認できます
 
@@ -424,7 +424,7 @@ AT+CFUN=1,1
 ping -I usb0 www.bing.com -c 5
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/94.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/94.png" alt="ファイル 94：reServer 4G モジュールのインターネット接続ターミナル出力"/></div>
 
 ##### EC20 モジュール
 
@@ -448,11 +448,11 @@ AT+CGDCONT=1,"IP","YOUR_APN"
 
 - **ステップ 6:** **ifconfig** と入力すると、**usb1** インターフェースに IP アドレスが表示されます
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/90.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/90.jpg" alt="ファイル 90：reServer 4G モジュールのインターネット接続テスト結果"/></div>
 
 - **ステップ 7:** 次のように URL に ping を送信して、インターネット接続があるかどうかを確認できます
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/92.png"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/92.png" alt="ファイル 92：reServer 4G モジュールのインターネット接続設定"/></div>
 
 #### 4G モジュールの使用方法 - GPS に接続
 
@@ -495,11 +495,11 @@ $GPVTG,,T,,M,,N,,K,N*2C
 
 - **ステップ 2:** LoRa モジュールを mini PCIe スロットに差し込み、あらかじめ取り付けられているネジを 2 つの穴に締めて LoRa モジュールを固定します
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/16.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/16.jpg" alt="ファイル 16：reServer LoRa モジュール接続概要図"/></div>
 
 - **ステップ 3:** アンテナコネクタにアンテナを接続します。ここでは IPEX コネクタを使用する必要があります
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/17.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/17.jpg" alt="ファイル 17：reServer LoRa モジュールのアンテナおよびハードウェア接続レイアウト"/></div>
 
 :::note
 **J8 (Control and UART) Header** 上の **SIM_MUX_SEL** ピンと **GND** ピンの間にジャンパがないことを確認してください。このジャンパは 4G モジュールを使用する場合にのみ必要です
@@ -519,7 +519,7 @@ i2cdetect -r -y 7
 
 次のような出力が表示されれば、モジュールはシステムに認識されています
 
-<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/29.png"/></div>
+<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/29.png" alt="ファイル 29：reServer LoRa RF テストコマンドのターミナル出力"/></div>
 
 - **ステップ 2:** 以下のコマンドを入力して、LoRa 信号送信ツールをコンパイルおよびビルドします
 
@@ -534,7 +534,7 @@ sudo ./test_loragw_hal_tx -r 1250 -m LORA -f 867.1 -s 12 -b 125 -n 1000 -z 100 -
 
 次のような結果が表示され、LoRa モジュール上の LED が赤色に変われば、モジュールは RF 信号を正常に送信していることを意味します
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/78.jpg"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/78.jpg" alt="ファイル 78：reServer LoRa RF テスト設定のスクリーンショット"/></div>
 
 送信を停止するには、キーボードで **CTRL + C** を押します。
 
@@ -571,31 +571,31 @@ sudo ./lora_pkt_fwd -c global_conf.json.sx1250.EU868.USB
 
 上記のコマンドを実行すると、以下のような出力が表示され、最後の行に **concentrator EUI** 情報が表示されます。この情報は後で TTN でゲートウェイを設定する際に使用するので、必ず控えておいてください
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/79.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/79.jpg" alt="ファイル 79：reServer USB EU868 モジュールハードウェア接続図"/></div>
 
 - **ステップ 3：** [この URL](https://console.cloud.thethings.network) にアクセスして TTN コンソールに入り、任意のリージョンを選択します
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/80.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/80.png" alt="reServer USB EU868 モジュール接続図 1"/></div>
 
 - **ステップ 4：** すでにアカウントをお持ちの場合はログインし、アカウントをお持ちでない場合は新規登録します
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/81.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/81.png" alt="reServer USB EU868 モジュール接続図 2"/></div>
 
 - **ステップ 5：** **Go to gateways** をクリックします
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/82.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/82.png" alt="reServer USB EU868 モジュール接続図 3"/></div>
 
 - **ステップ 6：** **+ Register gateway** をクリックします
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/83.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/83.png" alt="reServer USB EU868 モジュール接続図 4"/></div>
 
 - **ステップ 7：** 先ほど取得した **Concentrator EUI** を **Gateway EUI** セクションに入力し、**Confirm** をクリックします
 
-<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/84.jpg"/></div>
+<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/84.jpg" alt="reServer USB EU868 モジュール接続図 5"/></div>
 
 - **ステップ 8：** 使用している LoRa モジュールに応じて **Frequency plan** を入力します。ここではモジュールの US915 バージョンを使用しているため、**United Stated 902-928 MHz, FSB 2 (used by TTN)** を選択しています。その後 **Register gateway** をクリックします
 
-<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/85.jpg"/></div>
+<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/85.jpg" alt="reServer USB EU868 モジュール接続図 6"/></div>
 
 :::note
 **Gateway ID** は自動的に入力されていますが、任意の値に変更することもできます。**Gateway name** は必須ではありませんが、必要に応じて入力することもできます
@@ -603,7 +603,7 @@ sudo ./lora_pkt_fwd -c global_conf.json.sx1250.EU868.USB
 
 - **ステップ 9：** ゲートウェイのメインホームページに表示されている **Gateway Server Address** を控えておきます
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/86.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/86.jpg" alt="reServer USB EU868 モジュール接続図 7"/></div>
 
 - **ステップ 9：** reTerminal Industrial 上で、**lora_pkt_fwd** コマンドと一緒に使用した **global_conf_json** ファイルを編集します。ここで **gateway_ID**、**server_address**、**serv_port_up**、**serv_port_down** の各オプションを次のように変更する必要があります
 
@@ -612,7 +612,7 @@ sudo ./lora_pkt_fwd -c global_conf.json.sx1250.EU868.USB
   - serv_port_up: 1700
   - serv_port_down: 1700
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/87.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/87.png" alt="reServer USB EU868 モジュール接続図 8"/></div>
 
 - **ステップ 10：** パケットフォワーダーを再実行します
 
@@ -622,7 +622,7 @@ sudo ./lora_pkt_fwd -c global_conf.json.sx1250.US915
 
 以下のような出力が表示されれば、デバイスは TTN への接続に成功しています
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/88.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/88.jpg" alt="reServer USB EU868 モジュール接続図 9"/></div>
 
 ## M.2 Key B
 
@@ -634,19 +634,19 @@ reServer Industrial には 4G および 5G モジュールをサポートする 
 
 - **ステップ 2：** スタンドオフが所定の位置にあることを確認し、スタンドオフ上部のネジを取り外します
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/18.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/18.jpg" alt="reServer 5G モジュール接続概要図 1"/></div>
 
 - **ステップ 2：** 5G モジュールを M.2 Key B スロットに差し込み、スタンドオフのネジを締めて 5G モジュールを固定します（スタンドオフについて説明）
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/19.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/19.jpg" alt="reServer 5G モジュール接続概要図 2"/></div>
 
 - **ステップ 3：** モジュール上のアンテナコネクタに 4 本のアンテナを接続します。ここでは IPEX 4 コネクタを使用する必要があります
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/20.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/20.jpg" alt="reServer 5G モジュール接続概要図 3"/></div>
 
 - **ステップ 4：** ボード上の SIM カードスロットに 5G 対応 nano SIM カードを挿入します。このとき、SIM カードの金属面が下向きになるようにしてください。内部のスプリングに当たるまでカードを奥まで押し込み、跳ね返ってロックされる状態にします。
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/13.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/13.jpg" alt="reServer 5G モジュール接続概要図 4"/></div>
 
 :::note
 SIM カードを取り外したい場合は、内部のスプリングに当たるまでカードを押し込むと、SIM がスロットから出てきます
@@ -702,7 +702,7 @@ SIM8202G-M2 5G モジュールを使用する場合、モジュールは自動�
 
 上記が実行されると、LED2 が緑色に点灯します
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/15.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/15.jpg" alt="reServer 5G モジュールテストダイヤルのターミナルスクリーンショット 1"/></div>
 
 - **ステップ 2：** minicom をインストールします
 
@@ -719,11 +719,11 @@ sudo minicom -D /dev/ttyUSB2 -b 115200
 
 - **ステップ 4：** コマンド **"AT"** を入力して Enter キーを押します。応答として "OK" が表示されれば、5G モジュールは正常に動作しています
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/107.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/107.png" alt="reServer 5G モジュールテストダイヤルのターミナルスクリーンショット 2"/></div>
 
 - **ステップ 6：** コマンド **"ATI"** を入力してモジュール情報を確認します
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/108.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/108.png" alt="reServer 5G モジュールテストダイヤルのターミナルスクリーンショット 3"/></div>
 
 - **ステップ 7：** モジュールをテストするために、以下のコマンドを入力して別の電話番号に発信します
 
@@ -733,7 +733,7 @@ ATD<phone_number>;
 
 すると、以下のような出力が表示されます
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/109.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/109.png" alt="reServer 5G モジュールテストダイヤルのターミナルスクリーンショット 4"/></div>
 
 ### 5G モジュールの使用 - インターネット接続
 
@@ -743,7 +743,7 @@ ATD<phone_number>;
 
 reServer Industrial は 4 チャンネルのデジタル入力と 4 チャンネルのデジタル出力をサポートしており、すべて光アイソレーションされているため、電圧スパイクやその他の電気的ノイズからメインボードを効果的に保護します。同じコネクタには CAN インターフェースもあり、これについては本 wiki の後半で説明します
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/37.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/37.png" alt="reServer DI/DO インターフェース接続概要"/></div>
 
 ### DI/ DO ピン割り当て表
 
@@ -856,7 +856,7 @@ reServer Industrial は 4 チャンネルのデジタル入力と 4 チャンネ
 
 以下の図に従って DI の接続を行うことができます。DI ラインには直列に抵抗を追加することをお勧めします。ここでは DI1 ピンに 4.7kΩ の抵抗を接続してテストしました。
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/38.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/38.png" alt="端子台を含む reServer DI 接続概要"/></div>
 
 ### DI の使用方法
 
@@ -902,7 +902,7 @@ gpioinfo gpiochip0
 ```
 BGA 番号に基づいて対応する **line offset** を見つけます。DI1 の **line offset** は `105` です。
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/reserver-di.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/reserver-di.jpg" alt="reServer DI 使用時のターミナルテスト出力"/></div>
 
 
 :::note
@@ -925,7 +925,7 @@ sudo gpioget gpiochip0 105
 
 以下の図に従って DO の接続を行うことができます。DO ラインには直列に抵抗を追加することをお勧めします。ここでは 4.7kΩ の抵抗でテストしています
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/39.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/39.png" alt="端子台を含む reServer DO 接続概要"/></div>
 
 ### DO の使用方法
 
@@ -969,7 +969,7 @@ gpioinfo gpiochip0
 ```
 BGA 番号に基づいて対応する **line offset** を見つけます。DO1 の **line offset** は `51` です。
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/reserver-do.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/reserver-do.jpg" alt="reServer DO 使用時のターミナルテスト出力"/></div>
 
 
 
@@ -1003,7 +1003,7 @@ reServer Industrial には、5Mbps の CAN FD（Controller Area Network Flexible
 
 CAN バスをテストおよびインターフェースするには、以下に示すように、ボード上の CAN コネクタに USB-CAN アダプタを接続します
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/40.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/40.png" alt="reServer USB-CAN アダプタ接続概要"/></div>
 
 ここでは、Bazaar で入手可能な [USB to CAN Analyzer Adapter with USB Cable](https://www.seeedstudio.com/USB-CAN-Analyzer-p-2888.html) を使用しています。
 
@@ -1023,23 +1023,23 @@ sudo ip link set can0 up
 
 - **ステップ 4:** ターミナルで **ifconfig** と入力すると、CAN インターフェースが有効になっていることがわかります
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/41.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/41.png" alt="reServer USB-CAN アダプタ使用スクリーンショット 1"/></div>
 
 - **ステップ 5:** 事前にインストールした CAN ソフトウェアを開きます。この場合、使用している CAN アダプタに対応してインストールしたソフトウェアを開きます
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/42.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/42.jpg" alt="reServer USB-CAN アダプタ使用スクリーンショット 2"/></div>
 
 - **ステップ 6:** USB-CAN アダプタを PC に接続し、Windows の検索バーで **Device Manager** を検索して開きます。すると、**Ports (COM & LPT)** の下に接続されたアダプタが表示されます。ここに表示されているシリアルポートをメモします。下図によると、シリアルポートは **COM9** です
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/43.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/43.png" alt="reServer USB-CAN アダプタ使用スクリーンショット 3"/></div>
 
 - **ステップ 7:** CAN ソフトウェアを開き、**COM** セクションの横にある **Refresh** をクリックし、ドロップダウンメニューをクリックして接続されたアダプタに対応するシリアルポートを選択します。**COM bps** はデフォルトのままにして **Open** をクリックします
 
-<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/44.jpg"/></div>
+<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/44.jpg" alt="reServer USB-CAN アダプタ使用スクリーンショット 4"/></div>
 
 - **ステップ 8:** **Mode** と **CAN bps** はデフォルトのままにし、**Type** を **Standard frame** に変更して **Set and Start** をクリックします
 
-<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/45.png"/></div>
+<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/45.png" alt="reServer USB-CAN アダプタ使用スクリーンショット 5"/></div>
 
 - **ステップ 9:** reServer Industrial 上で、PC に CAN 信号を送信するために次のコマンドを実行します
 
@@ -1049,7 +1049,7 @@ cansend can0 123#abcdabcd
 
 すると、下図のようにソフトウェア側で上記の信号が受信されていることがわかります
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/46.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/46.png" alt="reServer USB-CAN アダプタ使用スクリーンショット 6"/></div>
 
 - **ステップ 10:** reServer Industrial 上で、PC からの CAN 信号を受信するのを待つために次のコマンドを実行します
 
@@ -1059,11 +1059,11 @@ candump can0 &
 
 - **ステップ 11:** CAN ソフトウェア上で **Send a single frame** をクリックします
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/47.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/47.png" alt="reServer USB-CAN アダプタ使用スクリーンショット 7"/></div>
 
 すると、reServer Industrial 側で次のように受信されていることがわかります
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png" alt="CAN 使用のために reServer Industrial に接続された USB-to-CAN アダプター"/></div>
 
 #### reTerminal DM との接続概要
 
@@ -1071,7 +1071,7 @@ candump can0 &
 
 以下の画像を参照して、reServer Industrial と reTerminal DM を CAN 経由で接続します
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/49.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/49.png" alt="reServer Industrial と reTerminal DM の接続概要"/></div>
 
 ### reTerminal DM の使用方法
 
@@ -1103,7 +1103,7 @@ sudo ip link set can0 up
 
 - **ステップ 5:** 両方のデバイスで **ifconfig** と入力すると、CAN インターフェースが有効になっていることがわかります
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/41.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/41.png" alt="使用のために reTerminal DM に接続された reServer Industrial"/></div>
 
 - **ステップ 6:** reTerminal DM 上で、reServer Industrial からの CAN 信号を受信するのを待つために次を実行します
 
@@ -1119,7 +1119,7 @@ cansend can0 123#abcdabcd
 
 すると、次のように reTerminal DM によって受信されているのが確認できます
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png" alt="reTerminal DM と組み合わせた reServer Industrial のポート使用"/></div>
 
 - **Step 8:** **Step 6 と Step 7** を、デバイスを入れ替えて繰り返します。reTerminal DM を使用して CAN 信号を送信し、reServer Industrial を使用して受信します
 
@@ -1129,7 +1129,7 @@ reServer Industrial には RS232、RS422、RS485 通信プロトコルをサポ�
 
 DIP スイッチパネルは次のようになっています：
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/21.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/21.jpg" alt="reServer Industrial 上の RS232、RS422、RS485 インターフェースポート"/></div>
 
 そして、以下の表は DIP スイッチの位置に基づく各モードを説明しています
 
@@ -1256,7 +1256,7 @@ DIP スイッチパネルは次のようになっています：
 
 - **Step 1:** [このウェブサイト](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) にアクセスし、PC のアーキテクチャに応じた Putty をダウンロードします
 
-<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/60.png"/></div>
+<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/60.png" alt="RS232/RS422/RS485 インターフェース配線図"/></div>
 
 ここでは、使用している PC（X86 Windows 64-bit マシン）に合わせて Putty を選択しました
 
@@ -1266,7 +1266,7 @@ DIP スイッチパネルは次のようになっています：
 
 接続を行う際は、DB9 コネクタのピン番号と以下の表を参照してください
 
-<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/61.png"/></div>
+<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/61.png" alt="reServer Industrial シリアルインターフェースの全体接続概要"/></div>
 
 <table>
   <thead>
@@ -1349,7 +1349,7 @@ DIP スイッチパネルは次のようになっています：
 
 - **Step 2:** ここでは DIP スイッチの設定に 2 つのオプションがあります。001 モードまたは 101 モードのいずれかです。各モードのスイッチ位置は以下のとおりです
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/64.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/64.png" alt="reServer Industrial の RS232 接続概要"/></div>
 
 - **Step 3:** USB から RS232 へのアダプタを DB9 コネクタに接続します
 
@@ -1361,7 +1361,7 @@ DIP スイッチパネルは次のようになっています：
 
 - **Step 1:** 使用しているアダプタ用のドライバをインストールする必要がある場合があります。または Windows が自動的にドライバをインストールする場合もあります。Windows の検索で **Device Manager** と入力してデバイスマネージャーを開き、接続されたアダプタが COM デバイスとして表示されているか確認します。
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/67.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/67.jpg" alt="reServer Industrial での RS232 使用例"/></div>
 
 - **Step 2:** アダプタが表示されない場合は、使用しているアダプタに応じてドライバをインストールする必要があります。これらのドライバは一般的にメーカーのウェブサイトで入手できます。ここで使用しているアダプタの場合は、[このページ](https://www.ugreen.com/pages/download) にアクセスし、型番として **20201** を検索して、該当するドライバをダウンロードします
 
@@ -1370,11 +1370,11 @@ DIP スイッチパネルは次のようになっています：
   - Local echo: Force on
   - Local line editing: Force on
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png" alt="reServer Industrial での RS232 シリアル通信の使用"/></div>
 
 - **Step 4:** **Session** を選択し、**Coonection type** で **Serial** を選択し、**Device Manager** に表示されているシリアルポート番号を設定し、Speed はデフォルト（9600）のままにして **Open** をクリックします
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/71.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/71.jpg" alt="reServer Industrial での RS232 デバイス設定の使用"/></div>
 
 - **Step 4:** reServer Industrial のターミナルウィンドウで、次のコマンドを入力して reServer Industrial から PC へ信号を送信します
 
@@ -1385,7 +1385,7 @@ sudo echo "RS232 message from reServer Industrial" > /dev/ttyTHS0
 
 すると、このメッセージが Putty 上に表示されます
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/72.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/72.jpg" alt="reServer Industrial での RS232 データ伝送の使用"/></div>
 
 - **Step 5:** reTerminal Industrial のターミナルウィンドウで、次のコマンドを入力して PC からの信号を待ち受けます
 
@@ -1395,7 +1395,7 @@ sudo cat /dev/ttyTHS0
 
 - **Step 6:** Putty 上で任意の文字を入力し、**ENTER** を押すと、その内容が reServer Industrial のターミナルウィンドウに表示されます
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/73.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/73.png" alt="reServer Industrial での RS232 端末アプリケーションの使用"/></div>
 
 ### RS422 接続概要
 
@@ -1405,11 +1405,11 @@ sudo cat /dev/ttyTHS0
 
 - **ステップ 2:** ここでは DIP スイッチを設定するための 2 つのオプションがあります。000 モードまたは 100 モードのいずれかです。各モードのスイッチ位置は以下のように示されています
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/65.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/65.png" alt="reServer Industrial の RS422 接続概要"/></div>
 
 - **ステップ 3:** 下図のようにジャンパーワイヤーを使用して USB-RS422 アダプタを DB9 コネクタに接続します。ここでは上記で紹介したアダプタを接続しています
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/74.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/74.png" alt="RS422 シリアルポート接続図"/></div>
 
 - **ステップ 4:** もう一方の端を PC の USB ポートのいずれかに接続します
 
@@ -1419,7 +1419,7 @@ sudo cat /dev/ttyTHS0
 
 - **ステップ 1:** 使用しているアダプタ用のドライバをインストールする必要がある場合がありますが、Windows が自動的にドライバをインストールすることもあります。Windows の検索で **Device Manager** と入力してデバイスマネージャーを開き、接続されたアダプタが COM デバイスとして表示されているか確認します。
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/75.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/75.png" alt="reServer Industrial での RS422 シリアル通信の使用"/></div>
 
 - **ステップ 2:** アダプタが表示されない場合は、使用しているアダプタに応じてドライバをインストールする必要があります。これらのドライバは一般的にメーカーのウェブサイトで見つけることができます。ここで使用しているアダプタ用のドライバは [this page](https://www.dtechelectronics.com/front/downloads/downloadssearch/user_downloadscat_id/0/search_value/rs485) から入手できます
 
@@ -1428,11 +1428,11 @@ sudo cat /dev/ttyTHS0
   - Local echo: Force on
   - Local line editing: Force on
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png" alt="reServer Industrial での RS422 データ伝送の使用"/></div>
 
 - **ステップ 4:** **Session** を選択し、**Coonection type** の下で **Serial** を選択し、**Device Manager** に表示されているシリアルポート番号を設定し、Speed はデフォルト（9600）のままにして **Open** をクリックします
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/76.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/76.png" alt="reServer Industrial での RS422 端末アプリケーションの使用"/></div>
 
 - **ステップ 4:** reServer Industrial のターミナルウィンドウで、reServer Industrial から PC へ信号を送信するために次のコマンドを入力します
 
@@ -1459,11 +1459,11 @@ sudo cat /dev/ttyTHS0
 
 - **ステップ 2:** ここでは DIP スイッチを設定するための 3 つのオプションがあります。010 モード、011 モード、または 110 モードのいずれかです。各モードのスイッチ位置は以下のように示されています
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/66.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/66.png" alt="reServer Industrial の RS485 接続概要"/></div>
 
 - **ステップ 3:** 下図のようにジャンパーワイヤーを使用して USB-RS422 アダプタを DB9 コネクタに接続します。ここでは上記で紹介したアダプタを接続しています
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/77.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/77.png" alt="RS485 シリアルポート接続図"/></div>
 
 - **ステップ 4:** もう一方の端を PC の USB ポートのいずれかに接続します
 
@@ -1473,7 +1473,7 @@ sudo cat /dev/ttyTHS0
 
 - **ステップ 1:** 使用しているアダプタ用のドライバをインストールする必要がある場合がありますが、Windows が自動的にドライバをインストールすることもあります。Windows の検索で **Device Manager** と入力してデバイスマネージャーを開き、接続されたアダプタが COM デバイスとして表示されているか確認します。
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/75.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/75.png" alt="reServer Industrial での RS485 シリアル通信の使用"/></div>
 
 - **ステップ 2:** アダプタが表示されない場合は、使用しているアダプタに応じてドライバをインストールする必要があります。これらのドライバは一般的にメーカーのウェブサイトで見つけることができます。ここで使用しているアダプタ用のドライバは [this page](https://www.dtechelectronics.com/front/downloads/downloadssearch/user_downloadscat_id/0/search_value/rs485) から入手できます
 
@@ -1482,11 +1482,11 @@ sudo cat /dev/ttyTHS0
   - Local echo: Force on
   - Local line editing: Force on
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png" alt="reServer Industrial での RS485 データ伝送の使用"/></div>
 
 - **ステップ 4:** **Session** を選択し、**Coonection type** の下で **Serial** を選択し、**Device Manager** に表示されているシリアルポート番号を設定し、Speed はデフォルト（9600）のままにして **Open** をクリックします
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/76.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/76.png" alt="reServer Industrial での RS485 端末アプリケーションの使用"/></div>
 
 - **ステップ 4:** reServer Industrial のターミナルウィンドウで、reServer Industrial から PC へ信号を送信するために次のコマンドを入力します
 
@@ -1549,7 +1549,7 @@ sudo dd if=/dev/$1 of=/dev/null bs=100M count=10
 
 下図のように、ボード上には緑色の LED が 1 つあります。デフォルトでは、デバイスが正常に動作していることを示す LED として機能します。ただし、この LED はシステムから ON および OFF するようにプログラムすることもできます
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/22.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/22.jpg" alt="reServer Industrial の設定可能な LED インジケータ"/></div>
 
 ### 使用方法
 
@@ -1613,7 +1613,7 @@ jtop
 
 すると **jtop** アプリケーションが次のように起動します
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/30.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/30.png" alt="reServer Industrial のシステム性能監視ダッシュボード"/></div>
 
 - **ステップ 4:** ここではアプリケーションのさまざまなページを切り替えて、すべての機能を確認できます！
 
@@ -1621,13 +1621,13 @@ jtop
 
 reServer Industrial には、外部 TPM モジュールを接続するための TPM インターフェースが搭載されています。ここでは Infineon SLB9670 ベースの TPM2.0 モジュールでテストしました。
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/24.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/24.jpg" alt="reServer Industrial 上の TPM モジュール接続"/></div>
 
 ### 接続概要
 
 下図のように TPM モジュールを TPM コネクタに接続します
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/27.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/27.jpg" alt="reServer Industrial ハードウェア接続概要"/></div>
 
 ### 使用方法
 
@@ -1640,7 +1640,7 @@ ls /dev/tpm* -l
 
 すると、次のような出力が表示されます
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/116.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/116.png" alt="reServer Industrial ハードウェアインターフェース使用図"/></div>
 
 ## reServer Industrial の最大パフォーマンス
 
@@ -1652,7 +1652,7 @@ reServer Industrial で最大パフォーマンスを有効にしたい場合は
 sudo nvpmodel -m 0
 ```
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/35.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/35.jpg" alt="reServer Industrial の最大パフォーマンス構成"/></div>
 
 ここでボードを再起動するために **YES** と入力するよう求められます  
 
@@ -1907,5 +1907,5 @@ gpiochip0: GPIOs 348-511, parent: platform/2200000.gpio, tegra234-gpio:
 遠慮なく、私たちの[フォーラム](https://forum.seeedstudio.com/)に問題を投稿してください。
 
 <div>
-  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" /></a></p>
+  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" alt="reServer Industrial の新製品テクニカルサポート情報" /></a></p>
 </div>

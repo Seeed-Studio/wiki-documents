@@ -24,7 +24,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 <!-- change image -->
 
 <div align="center">
-  <img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/1-reComputer-Mini-bundle.jpg"/>  
+  <img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/1-reComputer-Mini-bundle.jpg" alt="包含主板、配件和包装的 reComputer Mini 套装"/>
 </div>
 
 reComputer Mini 是一款由 NVIDIA Jetson Orin Nano/Orin NX 模组驱动的小型 AI 计算机，可提供高达 100 TOPS 的 AI 性能。它在底部配备 PCIe 接口，以提供丰富的扩展能力，并且可以灵活定制。整个系统专为嵌入到无人机、巡逻机器人、配送机器人等自主机器中而设计。它可以直接接入 54V 直流输入，能够广泛应用于电池供电系统。
@@ -226,23 +226,23 @@ reComputer Mini 是一款由 NVIDIA Jetson Orin Nano/Orin NX 模组驱动的小�
 ## 硬件总览
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/hardware_overview.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/hardware_overview.png" alt="带接口和连接器的 reComputer Mini 硬件概览"/>
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B1.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B1.png" alt="显示 reComputer Mini 连接器的硬件概览视图 B1"/>
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B2.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B2.png" alt="突出显示 reComputer Mini 端口的硬件概览视图 B2"/>
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B3.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B3.png" alt="显示 reComputer Mini 接口的硬件概览视图 B3"/>
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B4.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/B4.png" alt="详述 reComputer Mini 组件的硬件概览视图 B4"/>
 </div>
 
 ## 刷写 JetPack 操作系统
@@ -392,7 +392,7 @@ Jetpack6 镜像文件大小约为 **16.7GB**，下载大约需要 60 分钟。�
 <summary> 分步说明 </summary>
 
 <div align="center">
-  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/reComputer_mini_rec.png" />
+  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/reComputer_mini_rec.png" alt="通过 USB-C 连接的 reComputer Mini 强制恢复模式" />
 </div>
 
 - **步骤 1.**  使用 USB Micro-B 线缆连接 USB2.0 DEVICE 接口和 Ubuntu 主机电脑。
@@ -412,7 +412,7 @@ Jetpack6 镜像文件大小约为 **16.7GB**，下载大约需要 60 分钟。�
 下图为 Orin Nx 16GB 的示例：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png" alt="步骤 3 进入 reComputer Mini 强制恢复模式的示意图"/>
 </div>
 <!-- 
 ### Flash to Jetson with Single Command
@@ -457,7 +457,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 如果刷写过程成功，你将看到如下输出
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="终端命令示例 cd mfi_recomputer-orin-j401"/></div>
 
 :::note
 刷写命令可能会运行 2-10 分钟。
@@ -466,7 +466,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 **步骤 3：** 使用板载的 **带 DisplayPort 的 USB Type-C** 将 J401 连接到显示器，并完成初始配置设置：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="reComputer Orin J401 的 JetPack 6 配置界面"/>
 </div>
 
 :::info

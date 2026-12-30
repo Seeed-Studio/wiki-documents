@@ -1,5 +1,5 @@
 ---
-description: ...
+description: イメージベースの OTA 更新により、reComputer J3010 または J3011 デバイス上の Jetson Linux を JetPack 5.1.3 から JetPack 6.0 へアップグレードできます。
 title: イメージベースのOTA（Over-the-Air）アップデートによるJetson Linuxの更新
 keywords:
   - reComputer
@@ -44,7 +44,7 @@ wget https://developer.nvidia.com/downloads/embedded/l4t/r35_release_v5.0/releas
 :::
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/bsp_jp5.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/bsp_jp5.png" alt="OTA 更新用に JetPack 5.1.3 BSP を準備するターミナルコマンド"/>
 </div>
 
 ### 1.2 JP5.1.3のシステムイメージをビルドする
@@ -115,7 +115,7 @@ sudo  BOARDID=<BOARDID> BOARDSKU=<BOARDSKU> FAB=<FAB>  BOARDREV=<BOARDREV> CHIP_
 コンパイルが正常に完了すると、`Linux_for_Tegra`ディレクトリにシステムイメージパッケージが生成されます。
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/build_jp5.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/build_jp5.png" alt="JetPack 5.1.3 のシステムイメージビルドログ"/>
 </div>
 
 ### 1.3 JP5.1.3をデバイスにフラッシュする（オプション）
@@ -143,7 +143,7 @@ wget https://developer.nvidia.com/downloads/embedded/l4t/r36_release_v3.0/releas
 ```
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/bsp_jp6.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/bsp_jp6.png" alt="OTA 更新用に JetPack 6 BSP を準備するターミナルコマンド"/>
 </div>
 
 ### 2.2 JP6のシステムイメージをビルドする
@@ -159,7 +159,7 @@ sudo BOARDID=<BOARDID> BOARDSKU=<BOARDSKU> FAB=<FAB> BOARDREV=<BOARDREV> CHIP_SK
 ```
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/build_jp6.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/ota/build_jp6.png" alt="JetPack 6 のシステムイメージビルドログ"/>
 </div>
 
 ### 2.3 OTAペイロードパッケージの生成

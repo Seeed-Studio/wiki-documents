@@ -36,7 +36,7 @@ NVIDIA `NemoClaw` is an open-source reference stack that simplifies running Open
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/overview.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/overview.png" alt="Project overview diagram for controlling a robot arm with NemoClaw on Jetson Thor" />
 </div>
 
 ## 2. Hardware Requirements
@@ -57,12 +57,12 @@ NVIDIA `NemoClaw` is an open-source reference stack that simplifies running Open
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/img_v3_0210p_67d75fe6-a1fe-40a9-b025-ac92efb1bbbg_1.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/img_v3_0210p_67d75fe6-a1fe-40a9-b025-ac92efb1bbbg_1.jpg" style={{width:400, height:'auto'}} alt="Hardware requirements list for Jetson Thor robot arm control setup" />
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}} alt="Hardware kit components for robot arm control on Jetson Thor" />
             </div>
         </td>
     </tr>
@@ -92,7 +92,7 @@ NVIDIA `NemoClaw` is an open-source reference stack that simplifies running Open
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/hardware_connection.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/hardware_connection.jpg" alt="Hardware connection diagram for Jetson Thor and robot arm" />
 </div>
 
 :::info
@@ -110,7 +110,7 @@ If everything is connected correctly, you should see output similar to:
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/check_device.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/check_device.png" alt="Terminal output checking connected devices after hardware setup" />
 </div>
 
 ## 4. System and Dependency Setup
@@ -126,7 +126,7 @@ ollama pull nemotron3:33b
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/download_llm.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/download_llm.png" alt="Terminal downloading Ollama LLM model for robot control" />
 </div>
 
 ### 4.2 Install NemoClaw
@@ -447,7 +447,7 @@ You should enter a working OpenClaw app environment:
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/openclaw_webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/openclaw_webui.png" alt="OpenClaw WebUI interface for NemoClaw installation" />
 </div>
 
 :::info
@@ -470,7 +470,7 @@ python -c "import torch; print(torch.cuda.is_available())"
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/gpu_torch.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/gpu_torch.png" alt="GPU PyTorch runtime library configuration output" />
 </div>
 
 ## 5. Device Permission Setup
@@ -508,7 +508,7 @@ Access:
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/robot_webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/robot_webui.png" alt="Robot arm WebUI backend startup screen" />
 </div>
 
 ### 6.2 Start Keyboard Listener (Optional)

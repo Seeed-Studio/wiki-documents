@@ -1,6 +1,6 @@
 ---
 description: Navegue e instale aplicações de IA no seu dispositivo Jetson usando o App Market no Seeed Jetson DevelopTool — incluindo YOLOv8, Ollama, DeepSeek e Node-RED.
-title: App Market
+title: Mercado de aplicativos Jetson para instalar aplicações de IA
 keywords:
   - reComputer
   - Jetson
@@ -21,7 +21,7 @@ url: https://wiki.seeedstudio.com/pt-br/jetson_developtool_app_market/
 
 O módulo **App Market** permite que você navegue e instale aplicações de IA populares diretamente no seu dispositivo Jetson — sem necessidade de comandos Docker manuais ou gerenciamento de dependências.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-app-market.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-app-market.png" style={{width:800, height:'auto'}} alt="UI do App Market mostrando os aplicativos disponíveis e a navegação"/></div>
 
 ## Aplicações disponíveis
 
@@ -40,11 +40,11 @@ O módulo **App Market** permite que você navegue e instale aplicações de IA 
 2. Abra a aba **App Market**.
 3. Navegue pelos apps disponíveis ou use a barra de pesquisa para filtrar por categoria.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/appmarket-categories.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/appmarket-categories.png" style={{width:800, height:'auto'}} alt="Blocos de categorias do App Market para selecionar tipos de aplicativos"/></div>
 
 4. Clique em **Install** no app desejado.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/appmarket-app-cards.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/appmarket-app-cards.png" style={{width:800, height:'auto'}} alt="Cartões de aplicativos do App Market com ícones, nomes e botões de instalação"/></div>
 
 5. A ferramenta fará o pull da imagem Docker apropriada e a configurará automaticamente para a versão JetPack do seu Jetson.
 6. Depois de instalado, clique em **Launch** para iniciar o app e obter a URL de acesso (para apps baseados na web) ou as informações de conexão.

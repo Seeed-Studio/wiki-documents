@@ -1,6 +1,6 @@
 ---
-description: reComputerでローカルLLMテキスト画像生成を実行する方法
-title: Stable Diffusionを使ったText2Image
+description: Jetson reComputer はローカルで Stable Diffusion のテキスト画像生成を実行し、クラウド API に依存せず NVIDIA Jetson ハードウェア上でプロンプトを画像に変換します。
+title: Stable Diffusion を用いた Jetson reComputer のローカル LLM テキスト画像生成
 keywords:
   - Contributor
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -50,7 +50,7 @@ url: https://wiki.seeedstudio.com/ja/How_to_run_local_llm_text_to_image_on_reCom
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="Stable Diffusion の要件向け reComputer J4012 ハードウェア" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -89,7 +89,7 @@ source kerasStableEnvironment/bin/activate
 ```
 
 アクティブになると、プロンプトの前にその名前が表示されます
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/1_prompt_bash.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/1_prompt_bash.png" alt="Python 仮想環境を作成するための Bash ターミナルプロンプト" /></div>
 
 仮想環境に入る
 
@@ -114,7 +114,7 @@ dpkg -l | grep -i jetpack
 
 結果にはjetpackのバージョンが表示されるはずです：
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/2_jetpack_version.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/2_jetpack_version.png" alt="インストールされている JetPack バージョンを表示するターミナル出力" />
 </div>
 
 ```bash
@@ -209,12 +209,12 @@ Image.fromarray(image[0]).save("keras_generate_image.png")
 
 スクリプトの実行中、以下のような統計情報が表示されます
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/3_statistics.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/3_statistics.png" alt="テキストから画像へのワークフロー中の Keras 統計出力" />
 </div>
 
 しばらくすると、以下のような結果が得られます
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/4_keras_generate_image.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/4_keras_generate_image.png" alt="Keras が生成したサンプル画像出力" />
 </div>
 
 ### ステップ 1.2 - Hugging Face
@@ -228,7 +228,7 @@ Hugging Face にアクセスして、モデルを表示することを選択し�
 
 左側には、表示したいモデルのタイプを選択できるフィルターがあります。
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/5_huggingface.png" />
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/5_huggingface.png" alt="Stable Diffusion の Hugging Face モデルリポジトリページ" />
 </div>
 利用可能なモデルはたくさんありますが、text-to-imageモデルに焦点を当てます。
 
@@ -258,7 +258,7 @@ Hugging Face には多くの[text-to-image モデル](https://huggingface.co/mod
 
 モデルカードには、モデルを使用するために必要なすべての情報が記載されています。
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/6_stable_diffusion_v1_5.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/6_stable_diffusion_v1_5.png" alt="Hugging Face 上の Stable Diffusion v1.5 モデルカード"/>
 </div>
 
 Hugging Face の diffusers ライブラリを使用します。
@@ -295,11 +295,11 @@ python stableDiffusion.py
 **覚えておいてください：** これは多くのスペースを必要とします。モデルのチェックポイントがダウンロードされています。これは一度だけ実行されます。
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/7_model_download.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/7_model_download.png" alt="Stable Diffusion v1.5 モデルファイルをダウンロードするターミナル"/>
 </div>
 しばらくすると、結果は以下のようになります
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/8_result_stablediffusion.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/8_result_stablediffusion.png" alt="Stable Diffusion v1.5 で生成したサンプル画像"/>
 </div>
 
 **SDXL-Turbo**
@@ -325,7 +325,7 @@ image.save("sdxl-turbo.png")
 これは本当に高速で画像を生成します。スクリプトの実行から終了まで約30秒かかります。
 結果は以下の通りです
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/9_sdxl-turbo.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/9_sdxl-turbo.png" alt="SDXL Turbo のモデルカードまたは生成出力"/>
 </div>
 
 アニメやサイバーパンク専用にトレーニングされたモデルなど、他のモデルも試すことができます。
@@ -403,13 +403,13 @@ python app.py
 
 以下のように表示されるはずです：
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/10_run_flask.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/10_run_flask.png" alt="ターミナルで実行中の Flask API サーバー"/>
 </div>
 
 次に、ブラウザを開いて、8080ポートでJetsonデバイスにアクセスしてみてください。
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/11_browser_access.png"/>
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/12_accessed_flask.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/11_browser_access.png" alt="ローカル Flask API エンドポイントにアクセスするブラウザ"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/12_accessed_flask.png" alt="アクセスした Flask API からのブラウザ応答"/>
 </div>
 
 ここで行ったのは、Flaskクラスをインポートすることでした
@@ -444,7 +444,7 @@ curl http://192.168.2.230:8080/generate_image
 ```
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/13_curl.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/13_curl.png" alt="ターミナルで Flask API をテストする curl コマンド"/>
 </div>
 APIの作成方法がわかったので、実際に作成してみましょう。
 
@@ -525,22 +525,22 @@ if __name__ == "__main__":
 
 CLI では、画像が生成されている様子を確認できます
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/14_generating_image_api.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/14_generating_image_api.png" alt="テキストプロンプトから画像を生成する API リクエスト"/>
 </div>
 
 しばらくすると、ブラウザで画像を確認できます
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/15_image_API_generated.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/15_image_API_generated.png" alt="Stable Diffusion API が返した画像"/>
 </div>
 
 画像が送信されたことも確認できます
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/16_cli_generated.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/16_cli_generated.png" alt="CLI で生成された Stable Diffusion 画像出力"/>
 </div>
 
 curl を使用して画像を取得し、保存することもできます。
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/17_cli_generating.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/17_cli_generating.png" alt="Stable Diffusion 画像を生成している CLI"/>
 </div>
 
 プロンプトを指定したい場合（そうすべきです）、URL は次のようになります
@@ -584,14 +584,14 @@ Found compatible container dustynv/stable-diffusion-webui:r35.3.1 (2024-02-02, 7
 
 コンテナのダウンロードが開始されます。
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/18_container_downloading.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/18_container_downloading.png" alt="Stable Diffusion v1.5 のファイルをダウンロードしているコンテナ"/>
 </div>
 
 完了後、モデルをダウンロードしてポート7860でサーバーを実行します。
 
 私の場合、最初はうまく動作しませんでした。何度リフレッシュボタンを押しても、選択できるチェックポイントが表示されませんでした。
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/20_no_checkpoint.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/20_no_checkpoint.png" alt="checkpoint ファイル欠落を示すターミナルエラー"/>
 </div>
 
 調べてみると、ストレージ容量が100%使用されていることがわかりました。
@@ -628,27 +628,27 @@ rm -rf huggingface
 
 今、モデルがダウンロードされています。
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/21_mode_downloading.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/21_mode_downloading.png" alt="Stable Diffusion モデルをダウンロードするターミナル"/>
 </div>
 そしてチェックポイントがあります
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/22_checkpoint.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/22_checkpoint.png" alt="Stable Diffusion v1.5 のチェックポイント選択"/>
 </div>
 
 ブラウザを開いて、JetsonのIPアドレスとポートにアクセスし、AUTOMATIC1111のStable Diffusion webguiを実行します
 
 *http://JetsonIPAddress:7860*
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/19_jetson_webgui.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/19_jetson_webgui.png" alt="Stable Diffusion v1.5 用の Jetson WebGUI"/>
 </div>
 
 これで遊ぶことができます。
 デフォルトモデルで作成された画像をいくつか紹介します。
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/23_creating_image1.gif"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/23_creating_image1.gif" alt="画像を生成している Stable Diffusion v1.5 WebGUI"/>
 </div>
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/24_creating_image2.gif"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/24_creating_image2.gif" alt="2 枚目の画像を生成している Stable Diffusion v1.5 WebGUI"/>
 </div>
 
 #### Stable Diffusion XL
@@ -675,14 +675,14 @@ wget -P $MODEL_DIR https://huggingface.co/stabilityai/stable-diffusion-xl-refine
 
 これで2つのモデルが追加で利用できるようになりました。
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/25_models.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/25_models.png" alt="Stable Diffusion XL のモデル選択リスト"/>
 </div>
 
 これは以下のプロンプトでXLモデルを使用して生成された例です：
 >A Portrait, fashionable model wearing futuristic clothing, in a cyberpunk roof-top environment, with a neon-lit city background, backlit by vibrant city glow, fashion photography
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/26_neon_xl.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/26_neon_xl.png" alt="Stable Diffusion XL における SDXL Neon モデルの出力"/>
 </div>
 試してみてください。一部のオプションが選択されている場合、動作しない可能性があることを覚えておいてください。
 
@@ -698,7 +698,7 @@ wget -P $MODEL_DIR https://huggingface.co/stabilityai/stable-diffusion-xl-refine
 
 [DreamShaper XL](https://civitai.com/models/112902/dreamshaper-xl)という名前のモデルをダウンロードして試してみます。
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/27_dreamshaperxl.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/27_dreamshaperxl.png" alt="Stable Diffusion に追加された DreamShaper XL モデル"/>
 </div>
 
 一部のモデルは動作しない可能性があることを覚えておいてください。
@@ -721,19 +721,19 @@ wget -P $MODEL_DIR https://huggingface.co/stabilityai/stable-diffusion-xl-refine
 ネガティブプロンプトなしで、以下の結果を得ました
 
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/28_dreamshaperxl_image_result.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/28_dreamshaperxl_image_result.png" alt="DreamShaper XL モデルの画像結果"/>
 </div>
 
 これらの設定で：
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/29_dreamshaperXL_settings.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/29_dreamshaperXL_settings.png" alt="WebGUI の DreamShaper XL 生成設定"/>
 </div>
 
 *Stable Diffusion XL*モデルを使用したサイバーパンクガールの上記のプロンプトを覚えていますか？
 
 こちらが新しい画像です。同じプロンプトで、*DreamShaper XL*を使用して上記と同じ設定で生成されました
 <div align="center">
-    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/30_cyberpunkGirl.png"/>
+    <img width={800} src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/30_cyberpunkGirl.png" alt="追加した Stable Diffusion モデルで生成したサイバーパンクの少女"/>
 </div>
 
 ご覧のように、調整するパラメータを知っていれば、素晴らしい画像を作成できます。:)

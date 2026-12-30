@@ -1,5 +1,5 @@
 ---
-title: "5.2 完全な SLAM：ループ閉じ込みとグローバルマップの最適化"
+title: "Jetson SLAM のループクロージャと大域地図最適化"
 description: "移動ロボットのフルスタックコース：5.2 完全な SLAM：ループ閉じ込みとグローバルマップの最適化"
 keywords:
   - reComputer

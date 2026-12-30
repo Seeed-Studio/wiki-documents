@@ -1,6 +1,6 @@
 ---
-description: Docker 入门指南
-title: Docker 入门指南
+description: reComputer J1020 使用 Jetson Nano 模块运行 Docker 容器，用于图像分类、目标检测、分割和语音处理等边缘 AI 工作负载。
+title: 在 reComputer J1020 上开始使用 Jetson Docker
 keywords:
   - Edge
   - reComputer Application
@@ -18,11 +18,11 @@ url: https://wiki.seeedstudio.com/cn/jetson-docker-getting-started/
 
 > 这是 [Ajeet](https://collabnix.com/author/ajeetraina) 在 [collabnix.com](https://collabnix.com) 上撰写的[博客](https://collabnix.com/getting-started-with-docker-on-seeed-studios-recomputer-powered-by-nvidia-jetson)的转载。所有功劳归于他。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/1.jpeg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/1.jpeg" alt="reComputer Jetson Nano 的 Docker 入门概览" /></div>
 
 上周，我很幸运地第一次接触到了 Seeed Studio 最新的 [reComputer J1020](https://www.seeedstudio.com/Jetson-10-1-H0-p-5335.html) 边缘 AI 设备。reComputer J1020 由 Jetson Nano 开发套件驱动。它是一台小巧的、手掌大小的强大计算机，为嵌入式开发者带来了现代 AI 的力量。这台售价 259 美元的小型设备围绕 NVIDIA Jetson Nano 系统模块构建，专为边缘 AI 应用而设计。该设备让您能够并行运行多个神经网络，用于图像分类、目标检测、分割和语音处理等应用。凭借丰富的扩展模块、工业外设和热管理，reComputer J1020 已准备好帮助您通过将流行的 DNN 模型和 ML 框架部署到边缘并进行高性能推理，来加速和扩展下一代 AI 产品，用于实时分类和目标检测、姿态估计、语义分割和自然语言处理 (NLP) 等任务。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/2.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/2.jpg" alt="在 reComputer Jetson Nano 上安装或配置 Docker 的步骤" /></div>
 
 ## reComputer J1020 的独特之处是什么？
 
@@ -73,7 +73,7 @@ url: https://wiki.seeedstudio.com/cn/jetson-docker-getting-started/
 - WiFi 键盘和鼠标的 USB 接收器
 - HDMI 连接到您的显示器
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/3.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/3.jpg" alt="reComputer Jetson Nano 硬件设置，含电源、网络与外设" /></div>
 
 ## 运行 CUDA deviceQuery
 
@@ -133,7 +133,7 @@ Result = PASS
 
 ## 在 reComputer Jetson Nano 上运行 Docker
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/4.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/4.png" alt="reComputer Jetson Nano 上 Docker 运行的终端输出" /></div>
 
 [Docker](https://www.docker.com) 是一套用于创建、共享和运行独立容器的软件开发工具。它是一个容器化平台，将您的应用程序及其所有依赖项打包在一个 docker 容器中，以确保您的应用程序在任何环境中都能无缝运行。Docker 容器是一个标准化单元，可以即时创建以部署特定的应用程序或环境。
 
@@ -255,7 +255,7 @@ docker run --rm -it --gpus all -v /run/jtop.sock:/run/jtop.sock ajeetraina/jetso
 
 您将看到以下结果：
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/jetson-docker/5.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/jetson-docker/5.png" alt="显示 Jetson 系统监控的 JTOP Docker 容器界面" /></div>
 
 在我们的下一篇博客文章中，我们将看到如何使用运行在 Docker 容器内的 OpenDatacam 来实现车辆识别。敬请期待！
 

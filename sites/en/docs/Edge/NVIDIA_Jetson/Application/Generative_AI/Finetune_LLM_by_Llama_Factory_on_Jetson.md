@@ -1,6 +1,6 @@
 ---
-description: Deploy Riva and Llama2 on reComputer
-title: Finetune with Llama-Factory
+description: "Fine-tune local large language models on NVIDIA Jetson using Llama Factory, enabling custom private AI workflows for embedded development and edge inference."
+title: "Fine-Tune LLMs with Llama Factory on NVIDIA Jetson"
 keywords:
   - reComputer
   - LLM
@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/Finetune_LLM_on_Jetson/
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run.gif" alt="Command-line run output in Llama-Factory introduction" />
 </div>
 
 Llama-Factory provides a highly convenient large language model fine-tuning tool that supports common large language models, datasets, and fine-tuning methods. With this platform, we can easily customize private large language models.
@@ -45,7 +45,7 @@ We have already tested the feasibility of this wiki on reComputer [Orin NX 16GB]
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/agx_orin.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/agx_orin.png" alt="Jetson AGX Orin developer kit for prerequisites" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -87,7 +87,7 @@ reComputer run llama-factory
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run_llama_factory.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run_llama_factory.png" alt="Running Llama-Factory commands on Jetson terminal" />
 </div>
 
 We can then open a web browser and access the address to open the WebUI:
@@ -102,14 +102,14 @@ Here, we use the `alpaca_zh` dataset to fine-tune the `Phi-1.5` model, enabling 
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run_train.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run_train.png" alt="Terminal command running Llama-Factory training" />
 </div>
 
 Finally, click the `start` button to initiate the training.
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/training.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/training.png" alt="Training progress logs for fine-tuning" />
 </div>
 
 :::note
@@ -120,7 +120,7 @@ After completing the fine-tuning, you can find the fine-tuned model in the save 
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/train_result.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/train_result.png" alt="Training result summary after fine-tuning" />
 </div>
 
 ### Testing the Fine-tuned Model.
@@ -133,14 +133,14 @@ Finally, we can use Llama-Factory with the fine-tuned model to test if it indeed
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/load_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/load_model.png" alt="Loading fine-tuned model in Llama-Factory" />
 </div>
 
 **Step2.** Enter a Chinese prompt in the `Input` text box, click the `Submit` button, and check the output result of the large language model in the `Chatbot` text box.
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/test_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/test_model.png" alt="Testing fine-tuned model with prompt response" />
 </div>
 
 From the test results, we can see that the fine-tuned model already has the capability to talk with human in Chinese. If you want your model to have more advanced capabilities, try using a more diverse set of fine-tuning data to train your model!

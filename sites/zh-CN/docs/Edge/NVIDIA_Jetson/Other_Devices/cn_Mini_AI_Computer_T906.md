@@ -1,6 +1,6 @@
 ---
-description: 在 T906 迷你电脑上刷写 Jetpack
-title: T906 迷你电脑
+description: Mini AI Computer T906 采用 Jetson AGX Orin 32GB 模块，最高提供 200 TOPS AI 性能，并使用 JetPack 5.0.2，适用于边缘 AI、视觉和机器人部署。
+title: Jetson AGX Orin Mini AI Computer T906 入门指南
 tags:
   - Mini PC 刷写 JetPack
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -351,21 +351,21 @@ sku:
 
 ## 尺寸
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/dimensions.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/dimensions.png" alt="T906 Mini PC 尺寸图，标注长度、宽度和高度" /></div>
 
 ## 硬件描述
 
 ### 串口
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/serial.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/serial.png" alt="T906 Mini PC 串口在板上的位置与连接器" /></div>
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/serial_pin.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/serial_pin.png" alt="T906 串口引脚定义图，显示 TX、RX、GND 和电压引脚" /></div>
 
 ### 多功能接口
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/multifunc.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/multifunc.png" alt="T906 Mini PC 多功能接口连接器与端口布局" /></div>
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/multifunc_pin.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/multifunc_pin.png" alt="T906 多功能接口引脚定义，含 GPIO、UART、I2C 和 SPI 信号" /></div>
 
 ## 刷写操作系统
 
@@ -417,7 +417,7 @@ sudo . /flash.sh jetson-agx-orin-devkit mmcblk0p1
 
 您应该在 `Terminal` 输出中看到类似的消息。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/flash_success.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/flash_success.png" alt="写入镜像后刷写工具中的 T906 OS 刷写成功界面" /></div>
 
 ## 外设
 
@@ -428,19 +428,19 @@ sudo . /flash.sh jetson-agx-orin-devkit mmcblk0p1
 
 - **步骤 1.** 启动进入系统后，请点击箭头所示的网络图标，将出现网络设置。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/settings.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/settings.png" alt="T906 桌面设置窗口，已打开 Wi-Fi 连接面板" /></div>
 
 - **步骤 2.** 在 Wi-Fi 部分，请选择并点击 `Select Network`。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/wifi.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/wifi.png" alt="T906 Wi-Fi 网络列表，显示可用无线接入点" /></div>
 
 - **步骤 3.** 在提示窗口中选择您的 Wi-Fi 网络并点击 `connect`。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/wifi_select.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/wifi_select.png" alt="T906 Wi-Fi 网络选择，目标 SSID 已高亮" /></div>
 
 - **步骤 4.** 请在 `Authentication required` 窗口中输入 Wi-Fi 密码。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/wifi_pass.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/wifi_pass.png" alt="T906 Wi-Fi 密码对话框，提示输入网络安全密钥" /></div>
 
 ### 4G 拨号网络
 
@@ -624,11 +624,11 @@ sudo cat /sys/kernel/debug/gpio| grep '326'
 
 - **步骤 1.** 请安装 GPS 模块并将 GPS 天线连接到 GPS 端口。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_antenna.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_antenna.png" alt="Mini PC 上的 T906 GPS 天线接口及已连接天线" /></div>
 
 - **步骤 2.** 系统启动后，您可以在主目录位置找到 twork 文件夹，双击进入并右键单击鼠标按钮，选择 `Open in Terminal`。
   
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_folder.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_folder.png" alt="T906 文件管理器，显示 GPS 演示或脚本文件夹内容" /></div>
 
 - **步骤 3.** 在 `Terminal` 窗口中，请输入以下命令：
 
@@ -638,15 +638,15 @@ sudo ./bd.gps_serialport
 
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_script.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_script.png" alt="T906 终端正在运行 GPS 测试脚本或命令" /></div>
 
 正确的结果应该类似于：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_info.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_info.png" alt="T906 终端输出，显示 GPS 位置、时间或卫星信息" /></div>
 
 如果您看到以下输出，这意味着定位不成功，可能是信号太弱无法锁定位置，请前往开阔区域将设备暴露在外以获得更多信号来锁定位置。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_error.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/AI_Computer_T906/image/GPS_error.png" alt="T906 终端 GPS 脚本错误信息，提示设备缺失或权限不足" /></div>
 
 ## 使用 NVMe SSD 作为系统根文件系统驱动器
 
@@ -661,27 +661,27 @@ sudo ./bd.gps_serialport
 
   使用快捷键 `Ctrl+F` 或点击左上角的 Ubuntu 图标搜索 **Disks** 并打开 Ubuntu 18.04 自带的磁盘工具。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/1.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/1.png" alt="T906 NVMe rootfs 设置步骤，显示磁盘分区或挂载状态" /></div>
 
   在左侧选择您的 SSD，然后在菜单栏右上角选择 **Format Disk**。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd1.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd1.jpg" alt="T906 NVMe SSD rootfs 准备过程，显示设备列表或分区" /></div>
 
   将您的 SSD 格式化为 GPT 格式。会出现一个弹出窗口要求您确认并输入用户密码。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd3.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd3.png" alt="T906 NVMe SSD rootfs 步骤，显示文件系统格式化或复制进度" /></div>
 
   然后，我们点击中间的 **+** 来添加磁盘字符。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd6.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd6.png" alt="T906 NVMe SSD rootfs 步骤，显示 fstab 或启动配置编辑" /></div>
 
   点击"Next"。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd7.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd7.png" alt="T906 NVMe SSD rootfs 步骤，显示重启或启动验证输出" /></div>
 
   请为您的 SSD 命名，在类型中选择 **Ext4** 并点击"Create"。此时我们已经根据扩展要求完成了 SSD 的准备工作。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd8.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/ssd8.png" alt="T906 NVMe SSD rootfs 步骤，显示从 SSD 成功启动" /></div>
 
 - **步骤 3.** 将根目录构建到 SSD
 
@@ -713,16 +713,16 @@ cd rootOnNVMe/
 
 ```
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/9.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/9.png" alt="T906 NVMe rootfs 设置截图，显示命令输出或配置" /></div>
 
   当您重启 reComputer 时，您会看到 eMMC 已经成为主界面上的外部存储设备，并且您会看到系统占用空间已经减少，因此扩展成功了。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/11.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/11.png" alt="T906 NVMe rootfs 设置截图，显示验证命令输出" /></div>
 
 !!!Attention
     脚本文件中的默认 SSD 路径是 `/dev/nvme0n1p1`，这也是 reComputer 默认分配的路径。如果您使用命令 `sudo fdisk -l` 发现您的 SSD 路径与此不匹配，请将 rootOnNVMe 中的文件 **copy-rootfs-ssd.sh**、**data/setssdroot.service** 和 **data/setssdroot.sh** 中所有 `/dev/nvme0n1p1` 的路径更改为您的 SSD 所在的路径。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/21.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/kuorong/21.png" alt="T906 NVMe rootfs 设置截图，显示最终系统状态" /></div>
 
 上述扩展不会从 eMMC 中删除原始根目录内容。如果您不想从 SSD 启动，您可以移除 SSD，系统仍将从 eMMC 启动。
 

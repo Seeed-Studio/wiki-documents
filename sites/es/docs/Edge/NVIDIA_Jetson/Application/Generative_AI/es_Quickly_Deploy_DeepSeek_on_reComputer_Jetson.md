@@ -25,7 +25,7 @@ DeepSeek es una suite de modelos de IA de vanguardia optimizada para eficiencia,
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/deepseek.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/deepseek.png" alt="Logotipo de DeepSeek para desplegar modelos en reComputer Jetson" />
 </div>
 
 Esta wiki proporciona una guía paso a paso para desplegar modelos [DeepSeek](https://www.deepseek.com/) en dispositivos reComputer Jetson para inferencia de IA eficiente en el borde.
@@ -41,7 +41,7 @@ En esta wiki, lograremos las siguientes tareas usando el [reComputer J4012 - Com
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" alt="Vista de producto del módulo de IA Jetson reComputer J4012" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -71,7 +71,7 @@ curl -fsSL https://ollama.com/install.sh | sh
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/install_ollama.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/install_ollama.png" alt="Comandos de terminal que instalan el motor de inferencia Ollama" />
 </div>
 
 Este script descargará automáticamente y configurará Ollama en tu sistema, habilitando inferencia local sin problemas para aplicaciones de IA.
@@ -82,7 +82,7 @@ Ollama ahora soporta varias versiones de los modelos DeepSeek, permitiéndonos d
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/ollama_deepseek.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/ollama_deepseek.png" alt="Sesión de terminal de Ollama que descarga o ejecuta el modelo DeepSeek" />
 </div>
 
 ```bash
@@ -93,7 +93,7 @@ Una vez que el modelo haya terminado de cargar, puedes ingresar tu consulta en l
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/load_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/load_model.png" alt="Salida de terminal al cargar el modelo DeepSeek en Ollama" />
 </div>
 
 ## Demostración de Efectos

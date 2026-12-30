@@ -1,5 +1,5 @@
 ---
-title: "6.1 Instalação e configuração do ROS 2 Nav2"
+title: "Instalação e configuração do ROS 2 Nav2 no Jetson para robôs móveis"
 description: "Curso full-stack de robótica móvel: 6.1 Instalação e configuração do ROS 2 Nav2"
 keywords:
   - reComputer

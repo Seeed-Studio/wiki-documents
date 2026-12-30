@@ -1,6 +1,6 @@
 ---
 description: Liste as possíveis causas de problemas de tempo limite durante o processo de gravação do Jetson.
-title: Resolver o Problema de Erro de UUID
+title: Corrigir o erro de UUID do Jetson durante a inicialização e o terminal de recuperação
 keywords:
   - reComputer
   - jetpack
@@ -25,13 +25,13 @@ Mesmo sem modificar nenhum conteúdo relacionado ao kernel do Jetson, o disposit
 
 Inicialmente, o sistema misteriosamente falha ao montar a partição do usuário, resultando em falhas contínuas de inicialização, como mostrado na imagem abaixo:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/UUID-error.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/UUID-error.jpg" alt="Saída do terminal mostrando uma mensagem de erro UUID durante os sintomas"/></div>
 
 **Sistema entra em modo de recuperação**
 
 Em seguida, o sistema entra de forma anormal no modo de Recuperação (terminal de resgate):
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/rc-terminal.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/rc-terminal.png" alt="Janela de terminal do reComputer exibindo a saída de erro relacionada a UUID"/></div>
 
 Esse problema normalmente ocorre quando o processo de inicialização encontra arquivos de sistema corrompidos ou flags de partição incorretas, fazendo com que o sistema não consiga inicializar normalmente e caia em um ambiente de shell de recuperação. O erro de UUID indica que o sistema não consegue identificar ou montar corretamente o sistema de arquivos raiz, o que é essencial para a operação normal.
 

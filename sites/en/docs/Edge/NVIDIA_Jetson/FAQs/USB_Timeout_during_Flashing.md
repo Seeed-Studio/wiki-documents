@@ -1,6 +1,6 @@
 ---
-description: Common Jetson flashing errors and how to troubleshoot them.
-title: Common Flashing Errors and How to Fix Them
+description: "Jetson flashing troubleshooting helps resolve USB timeout, NFS mount, host environment, missing tools, and first boot OEM setup errors during recovery."
+title: "Jetson USB Flashing Timeout and Common Error Fixes"
 keywords:
   - reComputer
   - Jetson
@@ -34,7 +34,7 @@ Before troubleshooting a specific error, confirm the following:
 ## Error: USB Timeout During Flashing
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/timeout_issue.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/timeout_issue.png" alt="Timeout issue terminal output for USB flashing failure" />
 </div>
 
 Typical symptoms include messages such as:
@@ -69,7 +69,7 @@ We strongly recommend using a dedicated physical Ubuntu host for flashing.
 ## Error: NFS Mount Failure During Flashing
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/nfs_error.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/nfs_error.png" alt="Terminal output showing NFS mount failure during flashing" />
 </div>
 
 Typical logs may include:
@@ -135,7 +135,7 @@ Use Ubuntu 20.04 or Ubuntu 22.04 as the flashing host instead of Ubuntu 24.04.
 ## Error: `could not find tegrarcm_v2`
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/tegrarcm_v2_failed.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/tegrarcm_v2_failed.jpg" alt="Terminal error could not find tegrarcm_v2 during flashing" />
 </div>
 
 Typical log:
@@ -155,7 +155,7 @@ Use an x86 Ubuntu host PC for flashing.
 ## Error: Stuck At OEM Configuration After First Boot
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/oem_failed.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/oem_failed.png" alt="Device stuck at OEM configuration after first boot" />
 </div>
 
 Typical message:

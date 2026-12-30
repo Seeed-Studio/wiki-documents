@@ -1,6 +1,6 @@
 ---
 description: Deploy NVIDIA TensorRT Edge-LLM on JetPack 7.2 by exporting a model on an x86 GPU host, building the runtime on Jetson Orin or Jetson Thor, generating a TensorRT engine, and validating C++ inference.
-title: Deploy TensorRT Edge-LLM on JetPack 7.2
+title: "Deploy TensorRT Edge-LLM on NVIDIA Jetson with JetPack 7.2"
 keywords:
   - Jetson
   - TensorRT

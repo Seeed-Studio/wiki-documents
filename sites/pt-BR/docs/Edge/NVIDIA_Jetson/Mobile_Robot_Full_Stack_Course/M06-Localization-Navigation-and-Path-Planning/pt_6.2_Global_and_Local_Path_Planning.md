@@ -1,5 +1,5 @@
 ---
-title: "6.2 Algoritmos de Planejamento Global e Local de Caminhos"
+title: "Algoritmos de planejamento de caminho global e local no Jetson para robôs móveis"
 description: "Curso completo de robótica móvel: 6.2 Algoritmos de Planejamento Global e Local de Caminhos"
 keywords:
   - reComputer

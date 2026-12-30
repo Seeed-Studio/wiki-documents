@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/pt-br/recomputer_jetson_mini_hardware_interfac
 ---
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/reComputer_mini.jpg"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/reComputer_mini.jpg" alt="Unidade compacta de computador de IA de borda reComputer Mini"/>
 </div>
 
 Este wiki apresenta os diversos hardwares e interfaces do reComputer mini J40 Série e como usá-los para expandir suas ideias de projeto.
@@ -32,7 +32,7 @@ Este wiki apresenta os diversos hardwares e interfaces do reComputer mini J40 S�
 ## Visão Geral das Interfaces de Hardware
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/recomputer_mini/hardware_overview.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/recomputer_mini/hardware_overview.png" alt="Diagrama de visão geral das interfaces de hardware das portas e conectores do reComputer Mini"/>
 </div>
 
 ## Alimentação
@@ -40,7 +40,7 @@ Este wiki apresenta os diversos hardwares e interfaces do reComputer mini J40 S�
 O reComputer Mini está equipado com uma interface de alimentação **12–54V (XT30)**, compatível com uma ampla faixa de entrada de tensão (12V a 54V), o que o torna adequado para diversos ambientes de fornecimento de energia.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/power.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/power.png" alt="Conector de entrada de energia e conexão da fonte de alimentação do reComputer Mini"/>
 </div>
 
 ## Display
@@ -48,7 +48,7 @@ O reComputer Mini está equipado com uma interface de alimentação **12–54V (
 O produto é equipado com uma porta Type‑C com funcionalidade Host + DP (DisplayPort), o que significa que ela não apenas suporta transferência de dados, mas também permite conectar um monitor por meio dessa porta, proporcionando saída de vídeo de alta qualidade.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/display.png"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/display.png" alt="Portas de saída de vídeo e conexão do monitor no reComputer Mini"/>
 </div>
 
 ## M.2 Key E para WIFI e Bluetooth
@@ -60,7 +60,7 @@ Recomendamos usar a placa de rede sem fio Intel Dual Band RTL8822CE.
 ### Conexão de Hardware
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/wifi.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/wifi.png" alt="Instalação do conector da antena Wi-Fi e do módulo sem fio no reComputer Mini"/>
 </div>
 
 ### Instruções de Uso
@@ -68,7 +68,7 @@ Recomendamos usar a placa de rede sem fio Intel Dual Band RTL8822CE.
 Depois de instalar o módulo Wi‑Fi e ligar o dispositivo, podemos configurar as configurações de Wi‑Fi e Bluetooth do dispositivo.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif" alt="Saída do terminal mostrando os resultados dos testes de Wi-Fi e Bluetooth no reComputer J401"/>
 </div>
 
 Claro, também podemos verificar o status de operação do dispositivo usando os seguintes comandos.
@@ -78,7 +78,7 @@ ifconfig
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/wifi_ifconfig.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/wifi_ifconfig.png" alt="saída do comando ifconfig mostrando a configuração da interface Wi-Fi"/>
 </div>
 
 ```bash
@@ -86,7 +86,7 @@ bluetoothctl
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/bluetoothctl.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/bluetoothctl.png" alt="saída de terminal do comando bluetoothctl para gerenciamento de dispositivos Bluetooth"/>
 </div>
 
 ## M.2 Key M para SSD
@@ -103,7 +103,7 @@ Se você quiser remover o SSD incluso e instalar um novo, precisa garantir que s
 - Estar em conformidade com a especificação de tamanho **2242**.
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/ssd.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/ssd.png" alt="Slot de instalação de SSD M.2 e conexão da unidade NVMe no reComputer Mini"/>
 </div>
 
 ### Instruções de Uso
@@ -115,7 +115,7 @@ sudo dd if=/dev/zero of=tempfile bs=1M count=1024 conv=fdatasync
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/test_nvme.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/test_nvme.png" alt="Saída do terminal verificando a detecção do SSD NVMe e o teste de armazenamento"/>
 </div>
 
 :::danger
@@ -128,14 +128,14 @@ Execute o comando `sudo rm tempfile` para excluir os arquivos de cache após a c
 
 O reComputer Mini possui uma **porta Ethernet Gigabit RJ45 (10/100/1000M)** na placa de expansão.
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/network_photo.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/network_photo.png" alt="Cabo Ethernet conectado à porta de rede do reComputer Mini"/>
 </div>
 
 ### Instruções de Uso
 
 Digite `ifconfig` no terminal e você poderá ver que o nome do dispositivo mapeado pela interface Ethernet é `eth0`:
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_mini/network_ifconfig.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_mini/network_ifconfig.png" alt="saída do ifconfig mostrando o IP e o status da interface Ethernet"/>
 </div>
 
 Conecte o **reComputer Mini** ao **PC** usando um cabo Ethernet Gigabit RJ45. Com a ferramenta `iperf`, podemos testar brevemente a taxa de transmissão da interface Ethernet.
@@ -148,7 +148,7 @@ sudo apt install iperf3
 
 Abra o terminal no PC e digite `iperf3 -s`.
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_mini/iperf3PC.jpg"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_mini/iperf3PC.jpg" alt="teste de taxa de transferência de rede iperf3 entre o PC e o reComputer Mini"/>
 </div>
 
 Em seguida, abra o terminal no **reComputer Mini** e digite `iperf3 -c <IP of your PC>`.
@@ -161,7 +161,7 @@ iperf3 -c 192.168.12.211
 Então, com base nos resultados mostrados na figura abaixo, você pode ver que a velocidade de transmissão Ethernet do reComputer Mini pode alcançar o nível gigabit.
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_mini/networkspeed.jpg"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/recomputer_mini/networkspeed.jpg" alt="Resultados do teste de velocidade de rede mostrando o desempenho de largura de banda"/>
 </div>
 
 ## USB
@@ -171,18 +171,18 @@ Então, com base nos resultados mostrados na figura abaixo, você pode ver que a
 A placa carrier do reComputer Mini possui um total de 4 portas USB: 2 portas USB 3.2 Type‑A, 1 porta USB 2.0 Micro‑B para flash e 1 porta USB 2.0 GH1.25. E a placa de expansão possui 4 portas USB 3.0 Type‑A.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/USBshow.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/USBshow.jpg" alt="Portas USB e dispositivos USB conectados no reComputer Mini"/>
 </div>
 
 No [datasheet](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_mini_datasheet_V1.0.pdf), você pode encontrar o diagrama de fiação da interface **USB 2.0** GH‑1.25 de 5 pinos conforme mostrado abaixo:
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/usb2.0-datasheet.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/usb2.0-datasheet.png" alt="Especificação da porta USB 2.0 do datasheet do reComputer Mini"/>
 </div>
 
 Podemos seguir o procedimento a seguir para conectar um dispositivo de armazenamento ao reComputer mini via USB 3.2/USB 2.0/USB 3.0 para testar as velocidades de leitura e gravação USB. As **Instruções de Uso** exibirão os próximos passos.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/USBLINK.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/USBLINK.jpg" alt="Diagrama de conexão de dispositivos USB para reComputer Mini"/>
 </div>
 
 ### Instruções de Uso
@@ -190,7 +190,7 @@ Podemos seguir o procedimento a seguir para conectar um dispositivo de armazenam
 Podemos digitar `watch -n 1 lsusb -tv` no terminal do Jetson para sondar as portas USB. Assim que um dispositivo USB for conectado, as informações detalhadas sobre essa porta serão exibidas aqui.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/usb_lsusb.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/usb_lsusb.png" alt="saída do comando lsusb listando dispositivos USB conectados"/>
 </div>
 
 Depois de conectar o dispositivo de armazenamento via USB 3.2/USB 2.0/USB 3.0, insira o seguinte comando no terminal para visualizar a partição mapeada pelo dispositivo de armazenamento:
@@ -200,7 +200,7 @@ ls /dev/sd*
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/sda1.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/sda1.png" alt="Saída do terminal mostrando os detalhes da partição de armazenamento USB sda1"/>
 </div>
 
 **/dev/sda1** é a partição mapeada por um dispositivo de armazenamento conectado via USB. Se vários dispositivos forem inseridos, eles podem ter nomes de partição mapeados diferentes. Por exemplo: **/dev/sdb1**.
@@ -217,7 +217,7 @@ sudo ./USBIO /dev/sda1
 
 As velocidades de leitura e gravação para uma transferência de 1GB de dados em um SSD externo conectado via USB 3.2 são as seguintes:
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/usb-write-read.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/usb-write-read.jpg" alt="Comandos demonstrando o teste de gravação e leitura do armazenamento USB"/>
 </div>
 O programa também é aplicável para testar outras interfaces USB.
 
@@ -229,7 +229,7 @@ Para o uso da interface USB Micro‑B, consulte [este wiki](https://wiki.seeedst
 
 A placa carrier do reComputer Mini possui duas interfaces UART GH‑1.25 de 4 pinos: **UART1** e **UART-DEBUG**.
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/uart_photo.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/uart_photo.png" alt="Header UART e conector serial no reComputer Mini"/>
 </div>
 
 ### UART1
@@ -238,7 +238,7 @@ A placa carrier do reComputer Mini possui duas interfaces UART GH‑1.25 de 4 pi
 
 No [datasheet](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_mini_datasheet_V1.0.pdf), você pode encontrar o diagrama de fiação da interface **UART1** GH‑1.25 de 4 pinos conforme mostrado abaixo:
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/uart1_datasheet.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/uart1_datasheet.png" alt="Diagrama de pinagem UART1 do datasheet do reComputer Mini"/>
 </div>
 
 Para testar e monitorar a funcionalidade de transmissão e recepção da **UART1**, selecione um módulo [UART-to-USB](https://www.seeedstudio.com/USB-To-Uart-5V-3V3-p-1832.html?qid=eyJjX3NlYXJjaF9xdWVyeSI6InVhcnQgdXNiIiwiY19zZWFyY2hfcmVzdWx0X3BvcyI6MSwiY190b3RhbF9yZXN1bHRzIjoxMywiY19zZWFyY2hfcmVzdWx0X3R5cGUiOiJQcm9kdWN0IiwiY19zZWFyY2hfZmlsdGVycyI6InN0b3JlQ29kZTpbcmV0YWlsZXJdICYmIHF1YW50aXR5X2FuZF9zdG9ja19zdGF0dXM6WzFdIn0%3D) adequado (com base em seus requisitos), conecte‑o de acordo com o diagrama de fiação no datasheet e, em seguida, instale o cutecom.
@@ -246,17 +246,17 @@ Para testar e monitorar a funcionalidade de transmissão e recepção da **UART1
 Conecte uma extremidade à interface GH‑1.25 de 4 pinos da **UART1** e conecte a outra extremidade à porta USB, garantindo que Tx esteja conectado a Rx e Rx a Tx.
 As Instruções de Uso exibirão os próximos passos.
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/UARTLINK.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/UARTLINK.jpg" alt="Diagrama de conexão do enlace serial UART para reComputer Mini"/>
 </div>
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/uart2usb.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/uart2usb.png" alt="Fiação do adaptador USB para UART para comunicação serial"/>
 </div>
 
 #### Instruções de Uso
 
 O número de porta serial reconhecido pelo sistema para a UART1 é: **/dev/ttyTHS1**. Você pode verificá‑lo digitando o seguinte comando no terminal:
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/ttyTHS.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/ttyTHS.png" alt="Saída do terminal mostrando a configuração do dispositivo serial ttyTHS"/>
 </div>
 
 Instale o **Cutecom** para testar a transmissão e recepção de dados da **UART1**:
@@ -274,10 +274,10 @@ sudo cutecom
 
 Defina os parâmetros de acordo com a figura abaixo: em um terminal, selecione **/dev/ttyTHS1** para a opção “device”. No outro terminal, o “device” deve ser escolhido **com base no módulo UART-para-USB que você está usando**. Você pode inserir mensagens no campo “Input” para testar a transmissão e recepção de dados.
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/cutecom_uart1.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/cutecom_uart1.png" alt="Terminal serial do CuteCom conectado à interface UART1"/>
 </div>
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/cutecom_uart.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/cutecom_uart.png" alt="Terminal UART do CuteCom exibindo dados de comunicação serial"/>
 </div>
 
 ### UART-DEBUG
@@ -286,15 +286,15 @@ Defina os parâmetros de acordo com a figura abaixo: em um terminal, selecione *
 
 No [datasheet](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_mini_datasheet_V1.0.pdf), você pode encontrar o diagrama de fiação para a interface UART-DEBUG de 4 pinos GH-1.25, conforme mostrado abaixo:
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/UART-DEBUG.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/UART-DEBUG.png" alt="Configuração da conexão do console de depuração UART para reComputer Mini"/>
 </div>
 
 Para testar **UART-DEBUG**, você também precisa de um módulo **UART-para-USB**, que deve ser conectado ao seu **PC** conforme mostrado na figura abaixo.
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/UARTDBdraw.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/UARTDBdraw.png" alt="Diagrama de fiação da porta de depuração UART para reComputer Mini"/>
 </div>
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/UART-DEBUG_photo.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/UART-DEBUG_photo.jpg" alt="Cabo de depuração UART físico conectado ao reComputer Mini"/>
 </div>
 
 #### Instruções de Uso
@@ -305,17 +305,17 @@ Primeiro, instale a ferramenta de login via porta serial [**MobaXterm**](https:/
 Em seguida, abra o **“Device Manager”** no seu PC para verificar a porta COM mapeada pelo módulo **UART-para-USB**.
 Para testar **UART-DEBUG**, você também precisa de um módulo **UART-para-USB**, que deve ser conectado ao seu **PC** conforme mostrado na figura abaixo.
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/mobax1.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/mobax1.png" alt="Configuração de sessão do MobaXterm para conectar ao reComputer Mini"/>
 </div>
 
 Abra o [**MobaXterm**](https://mobaxterm.mobatek.net/) no **PC**, clique em “Session” e depois em “Serial”. Selecione a porta COM com base na que foi mapeada no **“Device Manager”** e defina a taxa de transmissão para 115200.
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/mobax2.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/mobax2.png" alt="Janela do terminal MobaXterm após conectar ao reComputer Mini"/>
 </div>
 
 Após inserir o nome de usuário e a senha, você fará login no terminal do reComputer Mini via **UART-DEBUG**.
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/mobax3.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/mobax3.png" alt="Saída do terminal MobaXterm da execução de comandos no reComputer Mini"/>
 </div>
 
 <!-- ### Button and Lights -->
@@ -327,7 +327,7 @@ O reComputer Mini possui interfaces RTC, fornecendo medição de tempo precisa m
 Conecte uma bateria tipo moeda CR2032 de 3V com conector JST ao soquete JST de 2 pinos 1,25 mm na placa.
 
 <div align="center">
-  <img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/rtc.png"/>
+  <img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/rtc.png" alt="Diagrama do conector da bateria RTC do reComputer Mini"/>
 </div>
 
 <!-- #### Usage Instruction -->
@@ -363,7 +363,7 @@ jtop
 ```
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/jtop.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/jtop.png" alt="terminal do jtop mostrando a velocidade da ventoinha e o status térmico do reComputer Mini"/>
 </div>
 
 <!-- ### 5G module -->
@@ -372,7 +372,7 @@ jtop
 
 O reComputer mini possui duas interfaces CAN, com quatro interfaces CAN externas na placa de expansão. **CAN0** é composta por dois **conectores XT30 (2+2)**, enquanto **CAN1** é composta por dois conectores **GH-1.25 de 4 pinos**.
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/can-photo.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/can-photo.png" alt="Foto do conector do barramento CAN do reComputer Mini"/>
 </div>
 
 ### Comunicação CAN0/CAN1
@@ -381,27 +381,27 @@ O reComputer mini possui duas interfaces CAN, com quatro interfaces CAN externas
 
 No [datasheet](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_mini_datasheet_V1.0.pdf), você pode encontrar o diagrama de fiação para a interface CAN0/CAN1, conforme mostrado abaixo:
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/can1-datasheet.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/can1-datasheet.png" alt="Diagrama de pinagem CAN1 do reComputer Mini do datasheet de hardware"/>
 </div>
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/can0-datasheet.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/can0-datasheet.png" alt="Diagrama de pinagem CAN0 do reComputer Mini do datasheet de hardware"/>
 </div>
 
 Antes de usar CAN0 e CAN1, remova a tampa inferior e coloque ambos os resistores de terminação de 120Ω na posição ON.
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/robotics/Actuator/myactuator/7.png" />
+     src="https://files.seeedstudio.com/wiki/robotics/Actuator/myactuator/7.png" alt="Foto da conexão de hardware CAN do reComputer Mini" />
 </div>
 
 Aqui, demonstraremos o envio contínuo de dados de CAN0 para CAN1 a uma taxa de transmissão de 125 kbps por 30 segundos.
 Primeiro, conforme mostrado na figura abaixo, conecte as linhas de sinal de CAN0 às de CAN1. Especificamente, conecte **CAN0_H a CAN1_H** e **CAN0_L a CAN1_L**.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/CANdraw.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/CANdraw.jpg" alt="Diagrama de fiação do barramento CAN do reComputer Mini"/>
 </div>
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/CAN0toCAN1.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/CAN0toCAN1.jpg" alt="Diagrama de fiação de CAN0 para CAN1 do reComputer Mini"/>
 </div>
 
 #### Instruções de Uso
@@ -417,7 +417,7 @@ ifconfig -a
 Aqui, `can0` corresponde à interface **CAN0**, e `can1` corresponde à interface **CAN1**.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/can_express.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/can_express.jpg" alt="Interface do software CanExpress para testes CAN do reComputer Mini"/>
 </div>
 
 Instale `can-utils` no terminal:
@@ -443,12 +443,12 @@ sudo ./canTest.sh
 
 Ao observar os dois terminais, você verá que, no **Terminal 1**, o número de bytes enviados a partir de **CAN0** está aumentando.
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/canTX.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/canTX.jpg" alt="Saída do comando de transmissão do CanExpress para CAN do reComputer Mini"/>
 </div>
 
 O **Terminal 2** imprimirá os dados recebidos por **CAN1** de **CAN0**.
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/canRX.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/canRX.jpg" alt="Saída do comando de recepção do CanExpress para CAN do reComputer Mini"/>
 </div>
 
 Você precisa habilitar o **CAN** antes de usá-lo no seu programa. Execute este comando no terminal:
@@ -465,17 +465,17 @@ A tensão de saída de **CAN0-PPOWER** teoricamente é igual à tensão de entra
 Forneceremos diferentes tensões à entrada **DC** e, em seguida, mediremos a tensão de saída de **CAN0-PPOWER**.
 Use uma fonte de alimentação estável e um multímetro, e conecte de acordo com o diagrama abaixo.
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/CAN0connet.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/CAN0connet.png" alt="Diagrama do conector de saída de alimentação CAN0 do reComputer Mini"/>
 </div>
 
 Quando a entrada **DC** é `26.3V`, o multímetro mede a saída de **CAN0-POWER** como sendo `26.03V`.
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/CAN0-power1.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/CAN0-power1.jpg" alt="Diagrama de pinagem da saída de alimentação CAN0 do reComputer Mini"/>
 </div>
 
 Quando a entrada **DC** é `12.6V`, o multímetro mede a saída de **CAN0-POWER** como sendo `12.48V`.
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/CAN0-power2.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/CAN0-power2.jpg" alt="Diagrama de fiação da saída de alimentação CAN0 do reComputer Mini"/>
 </div>
 
 Com base nos resultados de teste acima, pode-se ver que a saída de **CAN0-POWER** é próxima à entrada **DC**.
@@ -489,10 +489,10 @@ A placa de expansão do reComputer possui duas interfaces IIC **GH-1.25 de 4 pin
 
 No [datasheet](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_mini_datasheet_V1.0.pdf), você pode encontrar o diagrama de fiação para a interface IIC0/IIC1 GH-1.25 de 4 pinos, conforme mostrado abaixo:
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/IIC0-datasheet.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/IIC0-datasheet.jpg" alt="Diagrama de pinagem IIC0 do reComputer Mini do datasheet de hardware"/>
 </div>
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/IIC1-datasheet.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/IIC1-datasheet.jpg" alt="Diagrama de pinagem IIC1 do reComputer Mini do datasheet de hardware"/>
 </div>
 
 Selecione um dispositivo de interface IIC para teste; a escolha é sua. Aqui, um [sensor de interface IIC](https://www.seeedstudio.com/Grove-Temperature-Humidity-Sensor-V2-0-DHT20-p-4967.html?qid=eyJjX3NlYXJjaF9xdWVyeSI6IkkyYyIsImNfc2VhcmNoX3Jlc3VsdF9wb3MiOjQ3LCJjX3RvdGFsX3Jlc3VsdHMiOjUxLCJjX3NlYXJjaF9yZXN1bHRfdHlwZSI6IlByb2R1Y3QiLCJjX3NlYXJjaF9maWx0ZXJzIjoic3RvcmVDb2RlOltyZXRhaWxlcl0gJiYgcXVhbnRpdHlfYW5kX3N0b2NrX3N0YXR1czpbMV0ifQ%3D%3D) é conectado ao I2C0/I2C1 para fins de teste.
@@ -500,7 +500,7 @@ Selecione um dispositivo de interface IIC para teste; a escolha é sua. Aqui, um
 O processo de teste aqui envolve a varredura dos endereços dos dispositivos conectados externamente em IIC0/IIC1.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/IICdraw.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/IICdraw.png" alt="Diagrama de fiação do barramento IIC do reComputer Mini"/>
 </div>
 
 ### Instruções de Uso
@@ -522,7 +522,7 @@ i2cdetect -l
 
 A interface externa **IIC0-J7** na placa de expansão corresponde a `i2c-1 i2c c240000.i2c`, e a interface externa **IIC1-J7** corresponde a `i2c-7 i2c c250000.i2c`.
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/iic-l.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/iic-l.jpg" alt="Saída do terminal listando os dispositivos IIC do reComputer Mini"/>
 </div>
 
 Após conectar o dispositivo I2C externo e definir seu endereço, abra dois terminais diferentes e insira os seguintes comandos para fazer a varredura em I2C0 e I2C1:
@@ -533,10 +533,10 @@ sudo i2cdetect -y -r 7
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/iic0-addr.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/iic0-addr.png" alt="Saída de detecção de endereços de dispositivos IIC0 do reComputer Mini"/>
 </div>
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/iic1-addr.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/iic1-addr.png" alt="Saída de detecção de endereços de dispositivos IIC1 do reComputer Mini"/>
 </div>
 
 Podemos ver que o dispositivo conectado ao **I2C0** está definido para o endereço `0x15`, e o dispositivo conectado ao **I2C1** está definido para o endereço `0x19`.
@@ -550,16 +550,16 @@ A placa de expansão do reComputer possui uma interface SPI externa **GH-1.25 de
 No [datasheet](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer_mini_datasheet_V1.0.pdf), você pode encontrar o diagrama de fiação para a interface SPI GH-1.25 de 6 pinos, conforme mostrado abaixo:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/spi-datasheet.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/spi-datasheet.jpg" alt="Diagrama de pinagem SPI do reComputer Mini do datasheet de hardware"/>
 </div>
 
 Se você não utilizar um módulo SPI-para-USB externo, pode conectar diretamente a interface SPI **GH-1.25 de 6 pinos** para testar a transmissão e recepção de dados. Conecte **MOSI** a **MISO** e **CS0** a **SCK**.
 O diagrama de fiação é o seguinte:
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/SPIdraw.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/SPIdraw.png" alt="Diagrama de fiação SPI do reComputer Mini"/>
 </div>
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/spi-photo.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/spi-photo.jpg" alt="Foto do conector SPI do reComputer Mini"/>
 </div>
 
 ### Instruções de Uso
@@ -581,7 +581,7 @@ ls -l /dev/spi*
 ```
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/spi-dev.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/spi-dev.png" alt="Saída do terminal listando os dispositivos SPI do reComputer Mini"/>
 </div>
 
 Insira o seguinte comando no terminal para executar o programa de teste de SPI：
@@ -592,7 +592,7 @@ sudo ./spidev_test -v
 
 Você pode observar os dados sendo transmitidos e recebidos no SPI0 na Placa de Expansão (J17).
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/spi-res.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/recomputer_mini/spi-res.jpg" alt="Saída do terminal com o resultado do teste SPI do reComputer Mini"/>
 </div>
 
 ## Recursos

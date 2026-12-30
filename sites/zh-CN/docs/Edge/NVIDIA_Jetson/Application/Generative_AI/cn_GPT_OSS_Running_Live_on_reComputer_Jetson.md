@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/cn/deploy_gptoss_on_jetson/
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/deploy_gptoss_super.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/deploy_gptoss_super.png" alt="在 reComputer Jetson 上运行 GPT-OSS 的部署概览" />
 </div>
 
 [NVIDIA Jetson](https://www.seeedstudio.com/tag/nvidia.html)系列是一个顶级的边缘计算平台，以其卓越的功耗效率和紧凑的外形因子而闻名。与此同时，[GPT-OSS-20B](https://github.com/openai/gpt-oss)代表了免费开源大语言模型的前沿技术。它们的融合不仅展示了边缘设备的未开发潜力，还为离线AI应用开创了新的可能性。
@@ -41,7 +41,7 @@ url: https://wiki.seeedstudio.com/cn/deploy_gptoss_on_jetson/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/recomputer_super.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/recomputer_super.png" alt="用于运行 GPT-OSS 的 reComputer Jetson 设备及前提条件" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -79,7 +79,7 @@ cmake --build build --parallel
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/install_llamacpp.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/install_llamacpp.png" alt="在 reComputer Jetson 上安装 llama.cpp 的终端命令" />
 </div>
 
 :::note
@@ -92,7 +92,7 @@ cmake --build build --parallel
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/download_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/download_model.png" alt="正在将 GPT-OSS 模型文件下载到 reComputer Jetson" />
 </div>
 
 步骤2. 安装模型转换所需的依赖项。
@@ -132,7 +132,7 @@ python convert_hf_to_gguf.py --outfile /home/seeed/Downloads/gpt-oss /home/seeed
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/run.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/run.gif" alt="终端使用 llama.cpp 服务器启动 GPT-OSS 推理" />
 </div>
 
 ## 使用 WebUI 进行推理（可选）
@@ -155,14 +155,14 @@ open-webui serve
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/openwebui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/openwebui.png" alt="在 reComputer Jetson 上为 GPT-OSS 运行的 Open WebUI 界面" />
 </div>
 
 然后，打开浏览器并导航到 `http://<jetson的ip地址>:8080` 来启动 Open WebUI。
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/browser.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/browser.png" alt="显示 GPT-OSS 的 Open WebUI 聊天的浏览器窗口" />
 </div>
 
 :::info
@@ -173,7 +173,7 @@ open-webui serve
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/set_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/gpt_oss/set_model.png" alt="已设为 GPT-OSS 的 Open WebUI 模型选择器" />
 </div>
 
 ## 效果演示

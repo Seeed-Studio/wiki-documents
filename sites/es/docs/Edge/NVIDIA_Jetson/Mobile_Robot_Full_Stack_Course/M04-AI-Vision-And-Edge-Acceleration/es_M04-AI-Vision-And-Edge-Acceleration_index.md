@@ -1,5 +1,5 @@
 ---
-title: "M04 Visión con IA y aceleración en el borde"
+title: "Módulo de visión de IA y aceleración en el borde para robots móviles Jetson"
 description: "Curso integral de robótica móvil: M04 Visión con IA y aceleración en el borde"
 keywords:
   - reComputer

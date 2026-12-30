@@ -1,6 +1,6 @@
 ---
 description: 特定のSSDからJetPack5が起動に失敗する問題を解決する
-title: 特定のSSDからJetPack5が起動に失敗する問題を解決する
+title: 特定の SSD による Jetson JetPack 5 の起動失敗を修正する
 keywords:
   - jetson
   - jetpack
@@ -20,7 +20,7 @@ url: https://wiki.seeedstudio.com/ja/issue_of_jetpack5_failing_to_boot_from_cert
 ## 1. 問題
 
 JetPack 5をJetsonのSSDにフラッシュした場合、フラッシュプロセスが正常に完了したとしても、システムの起動に失敗する可能性があります。起動時に以下のエラーが発生する場合があります：
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/other/jetpack_boot_failure.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer/other/jetpack_boot_failure.jpg" alt="起動中の JetPack5 SSD 起動失敗エラーログ"/></div>
 
 この問題はNVIDIAの公式フォーラムでも報告されています。ファイルシステムの非互換性やフラッシュプロセス中の不完全な消去が原因で起動に失敗する可能性があります。
 これまでのところ、**JetsonデバイスでJetPack 6をフラッシュして使用する際には、同様の問題は観察されていません。**
@@ -31,7 +31,7 @@ JetPack 5をJetsonのSSDにフラッシュした場合、フラッシュプロ�
 ### オプション A
 
 まず、正常に起動しないSSDをJetsonデバイスから取り外し、SSDエンクロージャー（以下の画像に示すような互換性のあるエンクロージャー）を使用してPCに接続します。ドライブのフォーマットを実行してください。
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/Jetson/nvme-faslhing.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/Jetson/nvme-faslhing.jpg" alt="JetPack 起動復旧用の NVMe 書き込み端末出力"/></div>
 
 次に、ターミナルで以下のコマンドを入力して、PCにマウントされたSSDを特定します。これは`sda`、`sdb`などの名前で表示される場合があります：
 ```bash
@@ -40,7 +40,7 @@ lsblk
 
 挿入したSSDがどの名前に対応するかわからない場合は、マウントされたディレクトリの内容を確認できます：
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/ssd-mount.jpg
-"/></div>
+" alt="JetPack 起動修正後に端末に表示されたマウント済み SSD ファイルシステムの一覧"/></div>
 
 画像のマウントされたディレクトリを例として、**Jetson固有のデバイスツリー**があるかどうかを確認します：
 ```bash
@@ -50,7 +50,7 @@ ls /your_path/boot
 
 JetsonのSSDの場合、以下の画像のような結果が表示されます：
 <div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/device-tree-example.png
-"/></div>
+" alt="マウント済み SSD 起動パーティション上のデバイスツリーファイルを示すターミナルの ls 出力"/></div>
 
 **SSDのマウントされたディレクトリ内の他のファイルの内容も確認して、それがJetsonのものであることをさらに確認できます。**
 

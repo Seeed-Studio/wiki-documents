@@ -1,5 +1,5 @@
 ---
-title: "2.4 Unión BEV multicámara y fundamentos de percepción de visión envolvente"
+title: "Fundamentos de unión BEV multicámara y vista envolvente en Jetson"
 description: "Curso integral de robótica móvil: 2.4 Unión BEV multicámara y fundamentos de percepción de visión envolvente"
 keywords:
   - reComputer

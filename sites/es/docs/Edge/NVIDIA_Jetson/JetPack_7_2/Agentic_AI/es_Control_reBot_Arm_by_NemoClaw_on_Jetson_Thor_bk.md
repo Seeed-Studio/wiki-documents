@@ -36,7 +36,7 @@ NVIDIA `NemoClaw` es una pila de referencia de código abierto que simplifica la
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/overview.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/overview.png" alt="Diagrama de visión general del proyecto para controlar un brazo robótico con NemoClaw en Jetson Thor" />
 </div>
 
 ## 2. Requisitos de hardware
@@ -57,12 +57,12 @@ NVIDIA `NemoClaw` es una pila de referencia de código abierto que simplifica la
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/img_v3_0210p_67d75fe6-a1fe-40a9-b025-ac92efb1bbbg_1.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/img_v3_0210p_67d75fe6-a1fe-40a9-b025-ac92efb1bbbg_1.jpg" style={{width:400, height:'auto'}} alt="Lista de requisitos de hardware para la configuración de control del brazo robótico Jetson Thor"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}} alt="Componentes del kit de hardware para el control del brazo robótico en Jetson Thor"/>
             </div>
         </td>
     </tr>
@@ -92,7 +92,7 @@ NVIDIA `NemoClaw` es una pila de referencia de código abierto que simplifica la
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/hardware_connection.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/hardware_connection.jpg" alt="Diagrama de conexión de hardware para Jetson Thor y el brazo robótico" />
 </div>
 
 :::info
@@ -110,7 +110,7 @@ Si todo está conectado correctamente, deberías ver una salida similar a:
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/check_device.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/check_device.png" alt="Salida del terminal que comprueba los dispositivos conectados tras la configuración del hardware" />
 </div>
 
 ## 4. Configuración del sistema y dependencias
@@ -126,7 +126,7 @@ ollama pull nemotron3:33b
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/download_llm.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/download_llm.png" alt="Terminal que descarga el modelo LLM de Ollama para el control del robot" />
 </div>
 
 ### 4.2 Instalar NemoClaw
@@ -447,7 +447,7 @@ Deberías entrar en un entorno de aplicación OpenClaw funcional:
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/openclaw_webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/openclaw_webui.png" alt="Interfaz de OpenClaw WebUI para la instalación de NemoClaw" />
 </div>
 
 :::info
@@ -470,7 +470,7 @@ python -c "import torch; print(torch.cuda.is_available())"
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/gpu_torch.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/gpu_torch.png" alt="Salida de configuración de la biblioteca de tiempo de ejecución de GPU PyTorch" />
 </div>
 
 ## 5. Configuración de permisos del dispositivo
@@ -508,7 +508,7 @@ Acceso:
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/robot_webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/rebot_arm_nemoclaw/robot_webui.png" alt="Pantalla de inicio del backend de WebUI del brazo robótico" />
 </div>
 
 ### 6.2 Iniciar el listener de teclado (opcional)

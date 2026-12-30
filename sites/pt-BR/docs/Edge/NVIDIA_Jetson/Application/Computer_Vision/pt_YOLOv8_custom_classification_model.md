@@ -1,6 +1,6 @@
 ---
-description: Treine e implemente um modelo de classificação personalizado com YOLOv8
-title: Treine e implemente um modelo de classificação personalizado com YOLOv8
+description: As placas Jetson podem treinar e implantar modelos personalizados de classificação de imagens YOLOv8 usando Python, PyTorch e NVIDIA CUDA para aplicações de visão computacional.
+title: Treinar e implantar classificação personalizada YOLOv8 no Jetson
 keywords:
   - yolov8
   - modelo de classificação personalizado
@@ -41,7 +41,7 @@ Para este tutorial, vamos precisar de uma Nvidia [Jetson Orin NX 16GB](https://w
 
 <div align="center">
     <img width={600}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="Configuração de hardware do reComputer J4012 com portas conectadas e placa carrier Jetson" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -69,13 +69,13 @@ Se você vai se conectar ao seu reComputer com monitor, teclado e mouse, pule a 
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/1_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/1_image.png" alt="Posição da chave de modo de inicialização do reComputer J4012" />
 </div>
 Está tudo bem, mas não vamos precisar de gráficos e, em modo ocioso, está consumindo cerca de 1.5GB de memória.
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/2_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/2_image.png" alt="Saída do console serial para alteração do modo de inicialização" />
 </div>
 
 Vamos fazer com que ele inicie na linha de comando.
@@ -118,7 +118,7 @@ sudo nvpmodel -q
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/3_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/3_image.png" alt="Comando de terminal selecionando o modo de energia do Jetson" />
 </div>
 
 Vamos selecionar o modo de potência máxima para o treinamento do nosso modelo
@@ -129,14 +129,14 @@ sudo nvpmodel -m 0
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/4_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/4_image.png" alt="Saída listando os modos de energia Jetson disponíveis" />
 </div>
 
 Após uma reinicialização, podemos confirmar que estamos rodando em potência máxima
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/5_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/5_image.png" alt="Status confirmado do modo de energia do Jetson no terminal" />
 </div>
 
 ## Treinando o modelo
@@ -175,14 +175,14 @@ Depois de selecionar seu conjunto de dados, selecione "Download Dataset". - Voc�
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/7_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/7_image.png" alt="Estrutura do modelo de classificação YOLOv8 e visão geral do treinamento" />
 </div>
 
 Em seguida, selecione *Folder Structure* em Format e selecione *show download code*.
 
 <div align="center">
     <img width={500}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/8_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/8_image.png" alt="Curvas de progresso de treinamento do modelo personalizado YOLOv8" />
 </div>
 
 Depois, selecione *Jupyter* se você for usar um Jupyter Notebook ou *Terminal* se estiver planejando fazer isso no terminal.
@@ -190,7 +190,7 @@ Depois, selecione *Jupyter* se você for usar um Jupyter Notebook ou *Terminal* 
 Eu selecionei Jupyter, para usar isso em um notebook Jupyter. Copie o código.
 <div align="center">
     <img width={500}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/9_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/9_image.png" alt="Resultados da avaliação do modelo para classificação YOLOv8" />
 </div>
 
 ## Criando o ambiente
@@ -274,12 +274,12 @@ python setup.py install
 Depois de um tempo, ele será compilado e instalado.
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/10_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/10_image.png" alt="Página do modelo YOLOv8 com pesos pré-treinados disponíveis" />
 </div>
 Depois de instalar, vamos ver se o Cuda está disponível.
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/11_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/11_image.png" alt="Saída do terminal ao preparar os arquivos do modelo YOLOv8" />
 </div>
 
 Pela linha de comando
@@ -319,7 +319,7 @@ Como isto é para classificação de imagens, não precisamos rotular as imagens
 O YOLOv8 saberá as classes, não apenas a partir do arquivo de configuração que vamos criar depois, mas também a partir dos diretórios.
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/12_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/12_image.png" alt="Saída do terminal ao instalar o pacote Ultralytics YOLOv8" />
 </div>
 
 ### Treinar
@@ -355,7 +355,7 @@ Para a classificação, vamos usar um dos [modelos pré‑treinados já disponí
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/13_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/13_image.png" alt="Exemplo de nome de classe do conjunto de dados personalizado 13" />
 </div>
 
 Esses modelos foram treinados no ImageNet e são ajustados para classificação.
@@ -381,21 +381,21 @@ Agora que está executando, aqui estão algumas estatísticas usando jtop (tegra
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/14_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/14_image.png" alt="Exemplo de nome de classe do conjunto de dados personalizado 14" />
 </div>
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/15_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/15_image.png" alt="Exemplo de nome de classe do conjunto de dados personalizado 15" />
 </div>
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/16_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/16_image.png" alt="Exemplo de nome de classe do conjunto de dados personalizado 16" />
 </div>
 
 Depois de algumas horas, o treinamento é concluído.
 <div align="center">
     <img width={500}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/17_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/17_image.png" alt="Exemplo de nome de classe do conjunto de dados personalizado 17" />
 </div>
 
 Agora, vamos ver como o modelo se comporta. Vamos testá‑lo.
@@ -407,30 +407,30 @@ yolo task=classify mode=predict model='./runs/classify/train6/weights/best.pt' s
 Isto fará o yolo entrar nos diretórios de teste e tentar prever cada
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/18_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/18_image.png" alt="Exemplo de nome de classe do conjunto de dados personalizado 18" />
 </div>
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/19_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/19_image.png" alt="Exemplo de nome de classe do conjunto de dados personalizado 19" />
 </div>
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/20_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/20_image.png" alt="Exemplo de nome de classe do conjunto de dados personalizado 20" />
 </div>
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/21_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/21_image.png" alt="Exemplo de nome de classe do conjunto de dados personalizado 21" />
 </div>
 
 Os resultados estão todos corretos. Vamos tentar com duas imagens que ele nunca viu.
 
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/22_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/22_image.png" alt="Exemplo de nome de classe do conjunto de dados personalizado 22" />
 </div>
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/23_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/23_image.png" alt="Exemplo de nome de classe do conjunto de dados personalizado 23" />
 </div>
 
 ```bash
@@ -439,7 +439,7 @@ yolo task=classify mode=predict model='./runs/classify/train6/weights/best.pt' s
 
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/24_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/24_image.png" alt="Exemplo 24 de nome de classe do conjunto de dados personalizado" />
 </div>
 
 ```bash
@@ -448,7 +448,7 @@ yolo task=classify mode=predict model='./runs/classify/train6/weights/best.pt' s
 
 <div align="center">
     <img width={300}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/25_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/25_image.png" alt="Exemplo 25 de nome de classe do conjunto de dados personalizado" />
 </div>
 
 Vou dizer que esses resultados estão ótimos
@@ -563,7 +563,7 @@ Sou eu, no meu computador desktop. Basta usar *ssh -X username@jetson_ip* e a ja
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/26_image.png" />
+     src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/YOLOv8_custom_classification_reComputer_J4012/26_image.png" alt="Módulo de câmera conectado ao reComputer J4012 para inferência de classificação" />
 </div>
 
 Agora, vamos tentar executar inferência em um feed de vídeo, exibindo a classe com a maior probabilidade

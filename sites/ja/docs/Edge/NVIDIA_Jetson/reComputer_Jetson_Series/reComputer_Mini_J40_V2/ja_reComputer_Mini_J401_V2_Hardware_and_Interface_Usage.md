@@ -1,6 +1,6 @@
 ---
 draft: true
-description: reComputer Mini J401 v2 のハードウェアとインターフェースの使用方法
+description: reComputer Mini J401 v2 Jetson のハードウェア概要では、コンパクトな NVIDIA Jetson AI アプリケーションをデプロイするためのインターフェース、コネクタ、電源、ポートを説明します。
 title: reComputer Mini J401 v2 のハードウェアとインターフェースの使用方法
 keywords:
   - reComputer Mini

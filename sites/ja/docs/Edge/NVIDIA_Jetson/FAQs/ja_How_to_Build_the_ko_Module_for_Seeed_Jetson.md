@@ -1,5 +1,5 @@
 ---
-description: Seeed の Jetson BSP 向けドライバーモジュールのビルド方法
+description: JetPack 6.2 を使用して Seeed Jetson BSP 上で .ko ドライバーモジュールを構築します。コンパイル手順、ロード時の注意、PL2303 USB シリアル変換の例を含みます。
 title: Seeed の Jetson BSP 向けドライバーモジュールのビルド方法
 keywords:
   - jetson
@@ -38,17 +38,17 @@ Seeed の BSP がまだサポートしていないカメラについては、Git
 L4T のバージョンと JetPack のバージョンの対応関係が不明な場合は、次のリンクを参照してください：
 https://developer.nvidia.com/embedded/jetpack-archive.
 <div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/L4T-jetpack.png
-"/></div>
+" alt="Jetson BSP ワークスペース準備における L4T と JetPack のバージョン情報"/></div>
 
 コンパイルする **L4T（Linux for Tegra）** のリリースを検索します。例：
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/google_L4T.jpg" alt="L4T Jetson BSP ソースダウンロードの Google 検索結果"/></div>
 
 <!-- ウェブページを開いたら、以下に示すように、サンプルルートファイルシステム、NVIDIA 公式の BSP、およびクロスコンパイルに使用するツールチェーンをダウンロードして準備します。
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png"/></div> -->
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-BSP-rootfs-toolchain.png" alt="Jetson ワークスペース内の BSP、rootfs、toolchain のダウンロードリンク"/></div> -->
 
 NVIDIA のウェブサイトから対応する BSP のソースコードをダウンロードします：
 <div align="center">
-<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-src.png"/>
+<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/download-src.png" alt="Seeed Jetson BSP ドライバーモジュールのソースコードダウンロードページ"/>
 </div>
 
 ダウンロードした BSP ソースコードのアーカイブを作業ディレクトリに配置し、ターミナルで次のコマンドを実行して完全に展開します：
@@ -84,7 +84,7 @@ sudo find . -type f -name "*<keyword>*"
 sudo find . -type f -name "*pl2303*"
 ```
 <div align="center">
-<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/path-pl2303.png"/>
+<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/path-pl2303.png" alt="pl2303 カーネルモジュールディレクトリのパスを表示するターミナル"/>
 </div>
 
 コンパイル用の新しいワークスペースを作成します。ターミナルに表示されたソースパスに従って、ドライバーのソースコードをこのワークスペースにコピーします。
@@ -101,7 +101,7 @@ clean:
 
 ワークスペースにはソースファイルと `Makefile` の両方が含まれ、以下の図のようになります：
 <div align="center">
-<img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/wkspace-ko.png"/>
+<img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/wkspace-ko.png" alt="コンパイル済み .ko カーネルモジュールを含むワークスペースディレクトリ一覧"/>
 </div>
 
 コンパイルする前に、シンボリックリンクを作成する必要があります：
@@ -120,7 +120,7 @@ make
 
 コンパイル後、現在のディレクトリに `.ko` ファイルが生成されます：
 <div align="center">
-<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/compiled-ko.png"/>
+<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/compiled-ko.png" alt="コンパイル済みの .ko カーネルモジュールファイルを表示するターミナル出力"/>
 </div>
 
 
@@ -131,7 +131,7 @@ sudo cp pl2303.ko /lib/modules/$(uname -r)/kernel/drivers/usb/serial/
 
 コンパイル済みの `.ko` ドライバーモジュールの配置先パスのプレフィックスは、常に `/lib/modules/$(uname -r)/kernel/` です。サフィックスはドライバーモジュールの種類によって異なり、ソースコードの相対パスから推測できます。これにより、配置先の完全なパスが得られます： 
 <div align="center">
-<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/mark_path.png"/>
+<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/mark_path.png" alt="シンボリックリンク作成用に強調表示されたカーネルモジュールパス"/>
 </div>
 
 
@@ -143,7 +143,7 @@ sudo modprobe pl2303
 
 正常にロードされたら、`modinfo <driver_name>` を実行して確認できます：
 <div align="center">
-<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/modinfo-pl.png"/>
+<img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/modinfo-pl.png" alt="pl2303 カーネルモジュールの modinfo コマンド出力"/>
 </div>
 
 

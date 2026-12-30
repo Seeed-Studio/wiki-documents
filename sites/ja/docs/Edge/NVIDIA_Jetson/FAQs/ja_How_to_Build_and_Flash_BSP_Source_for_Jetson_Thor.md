@@ -21,7 +21,7 @@ url: https://wiki.seeedstudio.com/ja/how_to_build_and_flash_bsp_source_for_jetso
 # Jetson Thor 向け BSP ソースのビルドとフラッシュ方法
 
 <div align="center">
-  <img width ="700" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png"/>
+  <img width ="700" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" alt="Jetson Thor BSP のビルドおよび書き込みキットの構成部品"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -90,13 +90,13 @@ cd thor-dev/linux_for_tegra
 まず、ホスト PC を **HDMI コネクタ近くの USB Type-C フラッシュポート**に接続します：
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/flash-Thor-dev.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/flash-Thor-dev.png" alt="USB リカバリーモードでの BSP 書き込み用 Thor 開発ボードのセットアップ"/>
 </div>
 
 サイドボタンは以下の通りです：
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/JAT-Button-Side_white.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/JAT-Button-Side_white.png" alt="リカバリーモード用の Thor 開発ボード上の白い JAT 側面ボタン"/>
 </div>
 
 画像内のボタン定義：
@@ -129,7 +129,7 @@ USB リカバリモードの Thor は通常、以下のように列挙されま�
 参考画像：
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/recovery-mode.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/recovery-mode.png" alt="Thor 開発ボードが USB リカバリーモードに入ることを示す表示"/>
 </div>
 
 ## 3. ビルドとフラッシュ
@@ -279,7 +279,7 @@ sudo apt install nvidia-jetpack
 Thor が正常に起動せず、以下の画像のような `mmap` エラーが画面に表示される場合は、USB リカバリモードに再入し、ボードを再フラッシュしてください：
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/mmap-error-thor.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/mmap-error-thor.png" alt="起動中に mmap エラーを示す Jetson Thor の起動ログ"/>
 </div>
 
 フラッシュワークスペースから以下のコマンドを実行します：

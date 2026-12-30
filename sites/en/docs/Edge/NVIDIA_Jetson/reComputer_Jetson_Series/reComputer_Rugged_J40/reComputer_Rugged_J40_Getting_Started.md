@@ -1,5 +1,5 @@
 ---
-description: Getting Started with reComputer Rugged J40
+description: "reComputer Rugged J40 pairs a rugged industrial enclosure with selectable NVIDIA Jetson modules for edge AI, robotics, vision, and harsh-environment deployments."
 title: Getting Started with reComputer Rugged Series
 keywords:
   - reComputer Rugged

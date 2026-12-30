@@ -1,6 +1,6 @@
 ---
 description: Flashea o migra un dispositivo Jetson compatible de Seeed Studio a JetPack 7.2, usando Seeed Jetson DevelopTool para el flujo de trabajo recomendado de flasheo completo y una carga útil OTA validada basada en imagen para despliegues gestionados.
-title: Flasheo y actualización OTA a JetPack 7.2
+title: Flasheo y actualización OTA de Jetson a JetPack 7.2
 keywords:
   - JetPack 7.2
   - Jetson Linux 39.2
@@ -87,7 +87,7 @@ Consulta [Instalación de DevelopTool](/es/jetson_developtool_installation/) par
 Abre **Flash Center** en Seeed Jetson DevelopTool.
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}} alt="Pantalla de la interfaz de Flash Center después de abrir la aplicación"/>
 </div>
 
 ### Paso 3: Seleccionar el dispositivo exacto y la imagen JetPack 7.2
@@ -95,7 +95,7 @@ Abre **Flash Center** en Seeed Jetson DevelopTool.
 Selecciona el producto Seeed o la configuración de carrier board exactos y luego selecciona **L4T 39.2 / JetPack 7.2** cuando esté disponible para ese objetivo.
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}} alt="Pantalla de Flash Center para seleccionar el dispositivo y la imagen de JetPack 7.2"/>
 </div>
 
 :::caution
@@ -113,7 +113,7 @@ Si L4T 39.2 no se ofrece para el producto seleccionado, detente y comprueba:
 Haz clic en **Download / Extract BSP**. DevelopTool descarga el paquete de firmware, admite descargas reanudables, verifica la suma de comprobación cuando se proporciona y extrae el BSP.
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}} alt="Pantalla de Flash Center que muestra la descarga, verificación y extracción del BSP"/>
 </div>
 
 No continúes si la verificación de la descarga o la extracción fallan. Elimina un paquete incompleto solo después de confirmar que DevelopTool no puede reanudarlo.

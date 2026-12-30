@@ -25,7 +25,7 @@ VNC é uma ferramenta de desktop remoto que permite controlar remotamente o seu 
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" alt="Dispositivo Jetson reComputer J4012 usado para a configuração de VNC" />
 </div>
 
 - [Um Hdmi Dummy Plug](https://www.cytron.io/p-full-size-hdmi-dummy-plug-for-headless-setup).
@@ -36,7 +36,7 @@ Se você não quiser conectar um monitor, deve usar um **`HDMI Dummy Plug`** par
 
 <div align="center">
     <img width={300}
-     src="https://static.cytron.io/image/cache/catalog/products/CA-HDMI-DMP/HDMI%20USB%20(a)-800x800.png" />
+     src="https://static.cytron.io/image/cache/catalog/products/CA-HDMI-DMP/HDMI%20USB%20(a)-800x800.png" alt="Conexões HDMI e USB no reComputer J4012" />
 </div>
 
 ## Primeiros Passos
@@ -96,7 +96,7 @@ Cole o código a seguir no local abaixo, garantindo que o formato seja o mesmo q
 
 <div align="center">
       <img width={700}
-      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig1.png" />
+      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig1.png" alt="Terminal do Ubuntu instalando o pacote x11vnc" />
   </div>
 
 ### Compilar e iniciar
@@ -151,7 +151,7 @@ Você precisará saber o endereço IP do seu kit de desenvolvimento Jetson para 
 **Passo 1.** Pesquise por `Startup Application Preferences` no aplicativo.
 <div align="center">
       <img width={700}
-      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig2.png" />
+      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig2.png" alt="Janela de aplicativos de inicialização do GNOME para adicionar o servidor VNC" />
   </div>
 
 **Passo 2.** Clique no botão `Add`, e você pode preencher os campos `Name` e `Comment` com qualquer texto. No campo `Command`, adicione a seguinte instrução:
@@ -162,14 +162,14 @@ nohup /usr/lib/vino/vino-server > /dev/null 2>&1 &
 
 <div align="center">
       <img width={700}
-      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig3.png" />
+      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig3.png" alt="Caixa de diálogo Adicionar programa de inicialização com o comando do servidor VNC" />
   </div>
 
 Clique em `Save` e reinicie o reComputer. Desconecte o monitor e conecte o **HDMI Dummy Plug** ao Jetson. Agora, você pode verificar através do VNC.
 
 <div align="center">
       <img width={700}
-      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig4.png" />
+      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig4.png" alt="Saída do terminal mostrando o servidor VNC em execução após o login" />
   </div>
 
 ## Suporte Técnico & Discussão de Produtos

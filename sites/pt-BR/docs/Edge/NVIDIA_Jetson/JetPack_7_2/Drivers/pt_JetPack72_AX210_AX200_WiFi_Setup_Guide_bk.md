@@ -1,6 +1,6 @@
 ---
 description: Esta FAQ explica como restaurar módulos Wi‑Fi compatíveis após atualizar dispositivos Seeed Jetson para o JetPack 7.2, incluindo instalação dos drivers Intel AX210/AX200 e Realtek RTL8852BE, descompressão de firmware e etapas de validação.
-title: Guia de Configuração de Módulo Sem Fio no JetPack 7.2
+title: Guia de configuração Wi-Fi AX210/AX200 para Seeed Jetson JetPack 7.2
 keywords:
   - Jetson
   - JetPack 7.2
@@ -520,7 +520,7 @@ Uma configuração bem-sucedida deve mostrar o dispositivo Wi‑Fi, os módulos 
 O seguinte resultado do AX210 mostra o estado final com Wi‑Fi habilitado após o reparo:
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/AX210Wi-Fi/jp72-ax210.png" />
+  <img width="800" src="https://files.seeedstudio.com/wiki/AX210Wi-Fi/jp72-ax210.png" alt="Saída de lsmod no terminal verificando que os módulos sem fio AX210 foram carregados no JetPack 7.2" />
 </div>
 
 ## Solução de problemas

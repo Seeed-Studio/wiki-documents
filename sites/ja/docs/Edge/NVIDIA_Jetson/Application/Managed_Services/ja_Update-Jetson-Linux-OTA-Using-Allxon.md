@@ -1,5 +1,5 @@
 ---
-description: Allxonを使用してJetson LinuxをOver-the-Air更新する
+description: Allxon を使った Jetson Linux のオーバーザエア更新により、独自の更新サーバーを用意せずに NVIDIA Jetson デバイスへ OTA ペイロードパッケージを配布できます。
 title: AllxonでNVIDIA JetsonをOTA更新する
 keywords:
   - Sorftware Allxon

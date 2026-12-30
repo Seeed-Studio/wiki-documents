@@ -1,5 +1,5 @@
 ---
-title: "2.1 GMSL2: Integración multicámara de grado automotriz"
+title: "Integración multicámara GMSL2 de grado automotriz en Jetson"
 description: "Curso integral de robótica móvil: 2.1 GMSL2: Integración multicámara de grado automotriz"
 keywords:
   - reComputer

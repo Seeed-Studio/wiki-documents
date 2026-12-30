@@ -26,7 +26,7 @@ Este wiki explica como combinar OpenClaw e LeRobot no Jetson Thor para controlar
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/soarm_claw.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/soarm_claw.png" alt="Garra SO-Arm acoplada ao braço robótico para controle do OpenClaw" />
 </div>
 
 :::note
@@ -59,12 +59,12 @@ Neste guia, o OpenClaw cuida do planejamento do agente e da orquestração de ta
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}} alt="Foto da lista de dispositivos mostrando os componentes e acessórios do kit SO-Arm"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-100046482-so-arm-101-assembled-kit-pro.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-100046482-so-arm-101-assembled-kit-pro.jpg" style={{width:400, height:'auto'}} alt="Kit SO-Arm 101 Pro montado com braço robótico e base"/>
             </div>
         </td>
     </tr>
@@ -107,7 +107,7 @@ Se um nó serial for detectado na saída do terminal, a conexão de hardware est
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/check_serial.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/check_serial.png" alt="Lista de verificação de inicialização mostrando o status da porta serial do SO-Arm" />
 </div>
 
 ## Configuração do Sistema no Jetson Thor
@@ -133,7 +133,7 @@ source ~/.bashrc
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/conda.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/conda.png" alt="Tela de criação do ambiente Conda instalando as dependências do OpenClaw" />
 </div>
 
 Crie o ambiente LeRobot:
@@ -357,7 +357,7 @@ http://127.0.0.1:18789/wiki
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/webui.png" alt="Página de configuração da OpenClaw web UI para controlar o SO-Arm" />
 </div>
 
 ## Conectar e Calibrar SO-Arm

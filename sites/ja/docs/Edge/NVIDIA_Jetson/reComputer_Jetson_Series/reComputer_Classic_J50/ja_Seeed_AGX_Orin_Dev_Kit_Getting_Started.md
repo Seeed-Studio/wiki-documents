@@ -26,7 +26,7 @@ reComputer Classic J501 は、NVIDIA® Jetson AGX Orin™ モジュール（32GB
 本製品は JetPack 7.2（JetPack 6.2 と互換）に対応し、NVIDIA 公式 BSP の書き込みと `sudo apt upgrade` によるシステム更新をサポートします。また、CUDA、TensorRT、DeepStream、Isaac ROS、PyTorch、ROS 2/1 などのツールチェーンやフレームワークと互換性があり、自律ロボット、インテリジェントビジョン、マルチセンサーフュージョンなどのエッジ AI システムの開発を加速します。
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/100006184-gallery_img_1.jpg"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/100006184-gallery_img_1.jpg" alt="JetPack フラッシュとインターフェース使用向け reComputer J501 概要"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -93,7 +93,7 @@ reComputer Classic J501 は、NVIDIA® Jetson AGX Orin™ モジュール（32GB
 **側面図 1** — ボタン / 電源 / ネットワーク / ディスプレイ：
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_side_view_1.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_side_view_1.png" alt="ポートとコネクタを含む reComputer J501 ハードウェア側面ビュー"/>
 </div>
 
 1. 電源ボタン  2. リカバリーボタン  3. リセットボタン  4. LED - 電源/ACT  5. USB Type-C - 電源  6. DC 5525 9~20V（DC 電源ジャック）  7. 10 GbE（10 ギガビットイーサネットポート）  8. USB Type-A × 2  9. ディスプレイポート
@@ -101,7 +101,7 @@ reComputer Classic J501 は、NVIDIA® Jetson AGX Orin™ モジュール（32GB
 **側面図 2** — 拡張インターフェース：
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_side_view_2.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_side_view_2.png" alt="ポートと取り付けポイントを示す reComputer J501 反対側ビュー"/>
 </div>
 
 1. PCIe x16 拡張  2. 書き込み用 USB Type-C  3. 40 ピンコネクター（40 ピン拡張ヘッダー）  4. USB 3.2 Type-A × 2
@@ -109,7 +109,7 @@ reComputer Classic J501 は、NVIDIA® Jetson AGX Orin™ モジュール（32GB
 **底面図** — 内部キャリアボードのインターフェース：
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_bottom_view.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_bottom_view.png" alt="ヒートシンクの通気口と取り付け穴を示す reComputer J501 底面ビュー"/>
 </div>
 
 1. 自動化ヘッダー（J42）  2. RTC バッテリーコネクター（J13）  3. JTAG ヘッダー（J502）  4. M.2 Key E（WiFi/BT モジュール付属）  5. オーディオヘッダー（J511）  6. カメラコネクター（J509）  7. M.2 Key M（128G SSD 付属）
@@ -220,7 +220,7 @@ JetPack 6.2.2 イメージの SHA256 値は提供されていません。
 Ubuntu ホストマシンでターミナルを開き、コマンド `sha256sum <File>` を実行して、ダウンロードしたファイルの SHA256 ハッシュ値を取得します。得られたハッシュ値が Wiki に記載された SHA256 ハッシュ値と一致すれば、ダウンロードしたファームウェアが完全で破損していないことを確認できます。
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_sha256sum.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_sha256sum.png" alt="sha256sum チェックサムで JetPack イメージを検証しているターミナル出力"/>
 </div>
 :::
 
@@ -243,7 +243,7 @@ Ubuntu ホストマシンでターミナルを開き、コマンド `sha256sum <
 | その他の USB ポート     | Type-C（電源） / Micro-B（デバッグ） / USB 3.2 Type-A 4個   | **リカバリー用ポートを間違えて接続しないでください**                                |
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_recovery_button.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_recovery_button.png" alt="強制リカバリモード用の reComputer J501 リカバリボタン位置"/>
 </div>
 
 **ステップ 1.** USB Type-C データケーブルを使用して、キャリアボードの**書き込み用 USB Type-C** ポート（側面図2、番号 #2）を Ubuntu ホスト PC に接続します。
@@ -262,7 +262,7 @@ Ubuntu ホストマシンでターミナルを開き、コマンド `sha256sum <
 以下の画像は AGX Orin 64GB の例です：
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_lsusb_recovery.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_lsusb_recovery.png" alt="フラッシュ前の Jetson リカバリーデバイスを示す lsusb の出力"/>
 </div>
 
 </details>
@@ -278,7 +278,7 @@ sudo tar xpf mfi_xxxx.tar.gz
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_extract_image.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_extract_image.png" alt="JetPack イメージの tar.gz アーカイブを展開するターミナルコマンド"/>
 </div>
 
 **ステップ 2：** 以下のコマンドを実行して、JetPack システムを NVMe SSD に書き込みます：
@@ -290,13 +290,13 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_start.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_start.png" alt="JetPack フラッシュディレクトリに入るターミナルの cd コマンド"/>
 </div>
 
 書き込みが成功すると、以下の出力が表示されます（`Successfully flashed the QSPI` / `Successfully flashed the eMMC` / `Flashing success`）：
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_success.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_success.png" alt="JetPack の書き込みが正常に完了したことを示すターミナル出力"/>
 </div>
 
 :::note
@@ -306,7 +306,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 **ステップ 3：** DP ケーブル（または付属の DP→HDMI ケーブル）を使用してディスプレイを接続し、デバイスの電源を入れて、システムの初期設定（言語、ユーザー名、ネットワークなど）を完了します。
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_boot_desktop.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_boot_desktop.png" alt="JetPack 起動とログイン後の reComputer J501 デスクトップ"/>
 </div>
 
 ## 🔌 インターフェースの使用方法
@@ -330,7 +330,7 @@ J501 には M.2 Key M スロット（J4）が1つあり、**PCIe Gen4 x4 NVMe SS
 M.2 Key M の位置は「ハードウェア概要」の底面図の番号7に示されています。筐体のネジを取り外した後、NVMe SSD をスロットに挿入し、ネジで固定します。
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_m2_key_m_ssd.jpg"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_m2_key_m_ssd.jpg" alt="ストレージ拡張用に NVMe SSD が取り付けられた M.2 Key M スロット"/>
 </div>
 
 ### 使用手順
@@ -350,7 +350,7 @@ sudo nvme smart-log /dev/nvme0n1
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2m_nvme_status.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2m_nvme_status.png" alt="M.2 Key M 上の NVMe SSD 状態を確認するターミナル出力"/>
 </div>
 
 **ステップ 3.** 書き込み性能をテストします：
@@ -368,7 +368,7 @@ dd if=~/ssd/test of=/dev/null bs=1024M
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2m_ssd_speed.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2m_ssd_speed.png" alt="NVMe SSD の速度テスト結果を表示するターミナル出力"/>
 </div>
 
 :::danger
@@ -382,7 +382,7 @@ M.2 Key E スロット（J5）は、無線接続用の M.2 2230 Wi-Fi / Bluetoot
 ### ハードウェア接続
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_m2_key_e_wifi.jpeg"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_m2_key_e_wifi.jpeg" alt="無線接続用に Wi-Fi モジュールが取り付けられた M.2 Key E スロット"/>
 </div>
 
 :::tip
@@ -417,7 +417,7 @@ iw phy phy0 info | grep -E "Band [0-9]"
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2e_wifi_test.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2e_wifi_test.png" alt="M.2 Key E モジュールの Wi-Fi インターフェースをテストしているターミナル出力"/>
 </div>
 
 **性能テスト：**
@@ -448,7 +448,7 @@ sudo ethtool end0
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_ethernet_ethtool.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_ethernet_ethtool.png" alt="Ethernet のリンク速度とデュプレックスを示す ethtool のターミナル出力"/>
 </div>
 
 イーサネットポートの速度をテストするには、次のように `iperf3` を使用します（接続先サーバーに接続されたイーサネットケーブルが必要です）：
@@ -481,7 +481,7 @@ lsusb -t
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_usb_topology.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_usb_topology.png" alt="USB デバイスのトポロジーを示す lsusb のターミナル出力"/>
 </div>
 
 ### USB-A 速度テスト
@@ -561,7 +561,7 @@ sudo chmod +x test_usb.sh
 **ステップ 3.** 対応するシリアルポートを選択し、ボーレートを **115200** に設定して "OK" をクリックします。
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_mobaxterm_serial_session.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_mobaxterm_serial_session.png" alt="reComputer デバッグポートに接続した MobaXterm シリアルセッション"/>
 </div>
 
 **ステップ 4.** ユーザー名とパスワードを使用して reComputer Classic J501 にログインします。
@@ -613,13 +613,13 @@ Classic J501 の40ピンヘッダー（J30、「ハードウェア概要」の�
 ヘッダーの物理的な位置を下図に示します（USB Type-A ポートの隣、緑色の矢印で表示）：
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_40pin_header_photo.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_40pin_header_photo.png" alt="ボード上の reComputer J501 40 ピン拡張ヘッダー"/>
 </div>
 
 ピン配置を下図に示します：
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_40pin_header_pinout.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_40pin_header_pinout.png" alt="GPIO、I2C、SPI、UART、CAN、I2S、PWM 用の 40 ピンヘッダーのピン配置図"/>
 </div>
 
 :::note

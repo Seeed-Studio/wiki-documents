@@ -1,5 +1,5 @@
 ---
-description: 使用 Allxon 进行 Jetson Linux 无线更新
+description: 通过 Allxon 进行 Jetson Linux 空中更新，无需自建更新服务器即可向 NVIDIA Jetson 设备部署 OTA 负载包。
 title: 使用 Allxon 进行 NVIDIA Jetson OTA 更新
 keywords:
   - Sorftware Allxon

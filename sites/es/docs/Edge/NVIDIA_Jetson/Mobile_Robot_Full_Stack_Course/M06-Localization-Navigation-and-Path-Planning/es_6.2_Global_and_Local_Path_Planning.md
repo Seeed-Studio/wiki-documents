@@ -1,5 +1,5 @@
 ---
-title: "6.2 Algoritmos de planificación de rutas globales y locales"
+title: "Algoritmos de planificación de rutas global y local en Jetson para robots móviles"
 description: "Curso integral de robótica móvil: 6.2 Algoritmos de planificación de rutas globales y locales"
 keywords:
   - reComputer

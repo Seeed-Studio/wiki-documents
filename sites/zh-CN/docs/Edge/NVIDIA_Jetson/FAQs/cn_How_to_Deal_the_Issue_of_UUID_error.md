@@ -1,6 +1,6 @@
 ---
 description: 列出 Jetson 刷机过程中超时问题的可能原因。
-title: 解决 UUID 错误问题
+title: 修复 Jetson 启动和恢复终端中的 UUID 错误
 keywords:
   - reComputer
   - jetpack
@@ -25,13 +25,13 @@ url: https://wiki.seeedstudio.com/cn/deal_the_issue_of_UUID/
 
 最初，系统神秘地无法挂载用户分区，导致持续的启动失败，如下图所示：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/UUID-error.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/UUID-error.jpg" alt="症状出现时显示 UUID 错误信息的终端输出"/></div>
 
 **系统进入恢复模式**
 
 系统随后异常进入恢复模式（救援终端）：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/rc-terminal.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/other/rc-terminal.png" alt="显示 UUID 相关错误输出的 reComputer 终端窗口"/></div>
 
 此问题通常发生在启动过程中遇到损坏的系统文件或错误的分区标志时，导致系统无法正常启动并进入恢复 shell 环境。UUID 错误表明系统无法正确识别或挂载根文件系统，而这对正常运行是必需的。
 

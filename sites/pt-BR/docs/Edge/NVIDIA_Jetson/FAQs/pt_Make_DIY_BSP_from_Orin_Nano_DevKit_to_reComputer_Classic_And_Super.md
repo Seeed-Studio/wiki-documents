@@ -222,7 +222,7 @@ test -f kernel/dtb/tegra234-p3767-camera-p3768-imx219-quad-seeed.dtbo
   </TabItem>
 </Tabs>
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-2-verify.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-2-verify.png" alt="Terminal verificando o nome do arquivo do pacote BSP baixado após o ajuste"/></div>
 
 ## 2. Fazer backup do ambiente completo do DevKit
 
@@ -259,7 +259,7 @@ Você deve ver:
 - `nvme0n1p1.tar.zst` (ou o APP grande convertido posteriormente) tem **escala de GB**
 - `QSPI0.img` existe (este é o QSPI do **DevKit**; o Híbrido não deve reutilizá-lo como QSPI da placa de destino)
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-3.3-verify.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-3.3-verify.png" alt="Saída do terminal confirmando que a verificação do BSP do reComputer foi aprovada"/></div>
 
 Recomendado: criar snapshot imediatamente:
 
@@ -283,7 +283,7 @@ Artefatos:
 - `mfi_jetson-orin-nano-devkit-nvme/`
 - `mfi_jetson-orin-nano-devkit-nvme.tar.gz`
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-4-artifacts.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-4-artifacts.png" alt="Arquivos de imagem BSP DIY gerados para a compilação da mesma placa de suporte do Orin Nano DevKit"/></div>
 
 :::danger
 **Apenas para regravação do DevKit. Não grave a placa de destino com este pacote.**
@@ -499,7 +499,7 @@ cd Linux_for_Tegra
 sudo tar czf mfi_recomputer-orin-j401.tar.gz mfi_recomputer-orin-j401
 ```
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-6.3-artifacts.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-6.3-artifacts.png" alt="Arquivos do pacote de imagem mfi montados para o BSP do reComputer"/></div>
 
   </TabItem>
   <TabItem value="super" label="reComputer Super">
@@ -718,11 +718,11 @@ Classic deve focar em validar a configuração de câmera dupla (`imx219-dual-se
 
 **No dispositivo: modelo / DTB**
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-7.4.1-model-dtb.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-7.4.1-model-dtb.png" alt="listagem do arquivo model.dtb na saída de verificação BSP do SKU 0005"/></div>
 
 **No dispositivo: CUDA instalada no DevKit original ainda funciona**
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-7.4.1-cuda-nvcc.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/FAQ/dk-to-classic/section-7.4.1-cuda-nvcc.png" alt="saída de nvcc --version nos resultados de verificação CUDA do SKU 0005"/></div>
 
   </TabItem>
   <TabItem value="super" label="reComputer Super">

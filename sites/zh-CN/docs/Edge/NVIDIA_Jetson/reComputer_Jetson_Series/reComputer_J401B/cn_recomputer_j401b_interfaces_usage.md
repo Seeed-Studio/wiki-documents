@@ -1,6 +1,6 @@
 ---
 description: 本wiki提供了reComputer J401B载板硬件接口和功能的全面指南，包括4G模块安装、SSD/Wi-Fi扩展、摄像头连接、GPIO使用和风扇控制。
-title: J401B接口使用
+title: reComputer J401B Jetson 接口使用指南
 tags:
   - J401载板
 image: https://files.seeedstudio.com/wiki/reComputer-Jetson/J401B/j401b_interfaces.webp
@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/cn/recomputer_j401b_interfaces_usage/
 ## 介绍
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401B/j401b_interfaces.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401B/j401b_interfaces.png" alt="J401B 接口概览，显示载板上的端口和连接器"/>
 </div>
 
 本wiki介绍了reComputer J401B上的各种不同硬件和接口，以及如何使用它们来扩展您的项目想法。
@@ -66,7 +66,7 @@ reComputer J401B配备了一个支持4G的mini PCIe连接器。
 
 ### 连接概述
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Jetson-connect-J401.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Jetson-connect-J401.gif" alt="连接概览中已连接到 J401 载板的 Jetson 模块"/></div>
 
 :::note
 如果连接正确，当您连接电源适配器时，您将看到电源指示灯亮起。
@@ -88,7 +88,7 @@ M.2 Key M 是一种 M.2 连接器物理和电气布局的规范，支持使用 P
 
 如果您想要移除附带的 SSD 并安装新的 SSD，可以按照以下步骤操作。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-Install-new-ssd.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-Install-new-ssd.gif" alt="正在将新 SSD 安装到 J401 载板插槽"/></div>
 
 ### 使用方法
 
@@ -113,13 +113,13 @@ M.2 Key E 是一种 M.2 连接器的物理和电气布局规范，支持无线�
 
 ### 连接概述
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-wifi-model.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-wifi-model.gif" alt="将 Wi-Fi 模块连接到 J401 载板"/></div>
 
 ### 使用方法
 
 安装 wifi/bluetooth 模块后，您可以在右上角看到 wifi/bluetooth 图标。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-bluetooth-test.gif" alt="J401 Wi-Fi 和蓝牙测试使用设置"/></div>
 
 #### Wi-Fi 测试
 
@@ -127,7 +127,7 @@ M.2 Key E 是一种 M.2 连接器的物理和电气布局规范，支持无线�
 ifconfig
 ```
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-test.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-wifi-test.png" alt="J401 Wi-Fi 测试及无线连接结果"/></div>
 
 #### 蓝牙测试
 
@@ -140,7 +140,7 @@ connect xx:xx:xx:xx #connect target bluetooth
 paired-devices #show all paired devices
 ```
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-bluetooth-test.png" alt="J401 蓝牙测试，含配对和设备扫描结果"/></div>
 
 ## CSI 摄像头
 
@@ -172,7 +172,7 @@ CSI 代表摄像头串行接口。它是一种规范，描述了用于将视频�
 
 这里的 2 个 CSI 摄像头连接器标记为 **CAM0 和 CAM1**。您可以将一个摄像头连接到 2 个连接器中的任意一个，或者同时将 2 个摄像头连接到两个连接器上。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera-connect-J401.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/camera-connect-J401.gif" alt="通过 CSI 接口连接到 J401 载板的摄像头"/></div>
 
 ### 使用方法
 
@@ -182,7 +182,7 @@ CSI 代表摄像头串行接口。它是一种规范，描述了用于将视频�
 sudo /opt/nvidia/jetson-io/jetson-io.py
 ```
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-cameral.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-cameral.gif" alt="J401 摄像头使用示例，含实时视频采集" /></div>
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -238,7 +238,7 @@ RTC 代表实时时钟。它是一个独立于主系统时钟跟踪当前时间�
 
 将 **3V CR1220 纽扣电池** 连接到板上的 RTC 插座，如下所示。确保电池的 **正极 (+)** 端朝上。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell-back.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell-back.gif" alt="将纽扣电池连接到 J401 载板背面"/></div>
 
 </TabItem>
 
@@ -246,7 +246,7 @@ RTC 代表实时时钟。它是一个独立于主系统时钟跟踪当前时间�
 
 将 **带 JST 连接器的 3V CR2302 纽扣电池** 连接到板上的 2 针 1.25mm JST 插座，如下所示：
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-connect-coin-cell.gif" alt="将纽扣电池连接到 J401 RTC 排针"/></div>
 
 </TabItem>
 </Tabs>
@@ -259,7 +259,7 @@ RTC 代表实时时钟。它是一个独立于主系统时钟跟踪当前时间�
 
 - **步骤 3：** 在 Ubuntu 桌面上，点击右上角的下拉菜单，导航到 `Settings > Date & Time`，通过以太网电缆连接到网络并选择 **Automatic Date & Time** 以自动获取日期/时间。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png" alt="标注为步骤 13 的 J401 使用示例"/></div>
 
 :::note
 如果您没有通过以太网连接到互联网，可以在此处手动设置日期/时间。
@@ -273,7 +273,7 @@ sudo hwclock
 
 您将看到如下所示的输出，这不是正确的日期/时间。
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-RTC.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-RTC.png" alt="J401 RTC 电池与实时时钟使用设置"/></div>
 
 - **步骤 5：** 通过输入以下命令将硬件时钟时间更改为当前系统时钟时间。
 
@@ -851,13 +851,13 @@ UART 接口使用下面的引脚，或者您可以在 J401 上使用另一个 UA
 </table>
 </div>
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-UART-connect.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-UART-connect.gif" alt="J401 UART 连接，使用串口引脚和适配器"/></div>
 
 #### 使用方法
 
 - **步骤 1：** 在您的 Windows 笔记本电脑上安装 [PuTTy](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)，并按如下设置 PuTTy：
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-windows-uart-set.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-windows-uart-set.png" alt="J401 使用的 Windows UART 串口设置"/></div>
 
 - **步骤 2：** 在 Jetson 上安装 PuTTy，打开您的终端（ALT+Ctrl+T）并输入以下命令。
 
@@ -873,7 +873,7 @@ sudo apt install putty
 
 结果如下所示：
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-uart-result.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-uart-result.gif" alt="J401 UART 测试结果，显示串口终端输出"/></div>
 
 ### I2C
 
@@ -969,7 +969,7 @@ I2C 接口使用如下引脚，或者您可以在 J401 上使用其他 I2C 接�
 </table>
 </div>
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-connect.gif"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-connect.gif" alt="J401 I2C 连接，含 SDA 和 SCL 接线"/></div>
 
 #### 测试
 
@@ -985,7 +985,7 @@ i2cdetect -y -r 7
 
 您将看到如下结果，在连接到 I2C 之前，通道 7 上没有检测到 I2C 设备，但之后检测到了地址为 0x19 的 I2C 设备：
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-test.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/J401-I2C-test.png" alt="J401 I2C 测试及设备扫描输出"/></div>
 
 :::info
 如果您想使用通用 IO 引脚进行逻辑控制，请参考[此 wiki](/cn/reComputer_Jetson_GPIO)。

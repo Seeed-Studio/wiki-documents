@@ -1,6 +1,6 @@
 ---
 description: このチュートリアルでは、WSL2 を使用して Windows 上で JetPack をフラッシュする方法を説明します。
-title: WSL2 で JetPack をフラッシュする
+title: Windows 上の WSL2 を使って Jetson に JetPack を書き込む
 tags:
   - JetPack
   - WSL2
@@ -66,7 +66,7 @@ usbipd --version
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/jetpack_host.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/jetpack_host.png" alt="JetPack ホストオプションを含む WSL ディストリビューション一覧" />
 </div>
 
 Microsoft Store からディストリビューションをインストールするか、コマンドラインを使用します:
@@ -136,7 +136,7 @@ zcat /proc/config.gz | grep RNDIS
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/check_custom_kernel.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/check_custom_kernel.png" alt="カスタムカーネルの RNDIS サポートを確認するターミナル出力" />
 </div>
 
 ## JetPack をフラッシュする
@@ -188,7 +188,7 @@ sha256sum mfi_recomputer-<xxxx>.tar.gz
 
 <div align="center">
     <img width={600}
-     src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png" alt="SHA256 チェックサム検証ステップ 3 のターミナル出力" />
 </div>
 
 :::note
@@ -213,7 +213,7 @@ usbipd list
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_list.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_list.png" alt="接続された USB デバイスを示す usbipd list 出力" />
 </div>
 
 **デバイスをバインドする**（PowerShell で実行）:
@@ -230,7 +230,7 @@ usbipd bind -b 1-1 -f
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_list_shared.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_list_shared.png" alt="共有された Windows USB デバイスを含む usbipd list 出力" />
 </div>
 
 **WSL にアタッチする**（PowerShell で実行）:
@@ -250,7 +250,7 @@ WSL Attached
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_attach_apx.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_attach_apx.png" alt="APX デバイスを対象とする usbipd attach コマンド" />
 </div>
 
 :::tip
@@ -275,7 +275,7 @@ Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_rndis.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_rndis.png" alt="アタッチされた RNDIS ネットワークデバイスを示す usbipd 出力" />
 </div>
 
 これでデバイスは正常に WSL に接続されました。
@@ -355,7 +355,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/flash_send_blob.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/flash_send_blob.png" alt="デバイスへ blob を送信しているフラッシュターミナル出力" />
 </div>
 
 :::tip
@@ -366,7 +366,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/flash_success.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/flash_success.png" alt="JetPack の書き込み成功を示すターミナル出力" />
 </div>
 
 フラッシュが完了したら、WSL から USB デバイスをデタッチできます：
@@ -377,7 +377,7 @@ usbipd detach -b 1-1
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_detached.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_detached.png" alt="書き込み後の usbipd detach コマンド出力" />
 </div>
 
 ## トラブルシューティング

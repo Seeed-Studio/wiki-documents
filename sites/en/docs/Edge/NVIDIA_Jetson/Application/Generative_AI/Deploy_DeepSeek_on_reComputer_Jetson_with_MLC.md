@@ -39,7 +39,7 @@ In this wiki, we will accomplish the following tasks using the [reComputer J4012
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" alt="reComputer J4012 hardware required for DeepSeek MLC deployment" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -119,7 +119,7 @@ Before we copy the installation commands, we can modify the relevant parameters 
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/deploy_deepseek.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/deploy_deepseek.png" alt="DeepSeek deployment command on reComputer Jetson using MLC" />
 </div>
 
 Open the terminal window on the Jetson device, paste the installation command we just copied into the terminal, and press the `Enter` key on the keyboard to run the command.
@@ -127,7 +127,7 @@ When we see the following content in the terminal window, it means the deepseek 
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/success_install_deepseek.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/success_install_deepseek.png" alt="Terminal output confirming successful DeepSeek installation" />
 </div>
 
 At this point, we can open a new terminal window and enter the following command to test if the model can perform inference correctly.
@@ -152,7 +152,7 @@ curl http://0.0.0.0:9000/v1/chat/completions \
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/get_response.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/get_response.png" alt="DeepSeek chat response generated on reComputer Jetson" />
 </div>
 
 ### Install Open WebUI
@@ -170,7 +170,7 @@ After the installer finishes running, you can enter `http://<ip_of_jetson>:8080`
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/install_webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/install_webui.png" alt="Open WebUI installation command for DeepSeek deployment" />
 </div>
 
 Then, we need to configure the large model inference engine for OpenWebUI.
@@ -183,14 +183,14 @@ For example, if the IP address of my Jetson device is `192.168.49.241`, my URL s
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/cfg_model.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/cfg_model.png" alt="Open WebUI model configuration settings for DeepSeek" />
 </div>
 
 After saving the configuration, we can create a new chat window to experience the extremely fast inference speed of the local DeepSeek model!
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/chat.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/chat.png" alt="Open WebUI chat interface with DeepSeek response" />
 </div>
 
 ### Test Inference Speed
@@ -247,7 +247,7 @@ print(f"Tokens per second: {tokens_per_second:.2f} tokens/second")
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/test_infer_speed.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/mlc/test_infer_speed.png" alt="DeepSeek inference speed benchmark output on Jetson" />
 </div>
 
 The calculation results show that the inference speed of the MLC-compiled deepseek1.5B model deployed on the Jetson Orin NX device is approximately **60 tokens/s**.

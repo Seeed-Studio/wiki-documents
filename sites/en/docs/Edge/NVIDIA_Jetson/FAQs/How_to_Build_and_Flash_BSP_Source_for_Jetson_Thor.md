@@ -21,7 +21,7 @@ url: https://wiki.seeedstudio.com/how_to_build_and_flash_bsp_source_for_jetson_t
 # How to Build and Flash BSP Source for Jetson Thor
 
 <div align="center">
-  <img width ="700" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png"/>
+  <img width ="700" src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" alt="Jetson Thor BSP build and flash kit components" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -90,13 +90,13 @@ Use `sudo tar xpf` when extracting the package so file ownership and permissions
 First connect the host PC to the **USB Type-C flashing port near the HDMI connector**:
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/flash-Thor-dev.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/flash-Thor-dev.png" alt="Thor dev board setup for BSP flashing in USB recovery mode" />
 </div>
 
 The side buttons are shown below:
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/JAT-Button-Side_white.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/JAT-Button-Side_white.png" alt="White JAT side button on Thor dev board for recovery mode" />
 </div>
 
 Button definitions in the image:
@@ -129,7 +129,7 @@ Thor in USB recovery mode is typically enumerated as:
 Reference image:
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/recovery-mode.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/recovery-mode.png" alt="Thor dev board entering USB recovery mode indicator" />
 </div>
 
 ## 3. Build and Flash
@@ -279,7 +279,7 @@ sudo apt install nvidia-jetpack
 If Thor does not boot normally and the screen shows an `mmap` error like the image below, re-enter USB recovery mode and reflash the board:
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/mmap-error-thor.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/Thor-dev/mmap-error-thor.png" alt="Jetson Thor boot log showing mmap error during startup" />
 </div>
 
 Run the following command from the flashing workspace:

@@ -1,6 +1,6 @@
 ---
-description: Dockerを始める
-title: Dockerを始める
+description: reComputer J1020 は Jetson Nano モジュールを使い、画像分類、物体検出、セグメンテーション、音声処理などのエッジ AI ワークロード向けに Docker コンテナを実行します。
+title: reComputer J1020 での Jetson Docker 入門
 keywords:
   - Edge
   - reComputer Application
@@ -18,11 +18,11 @@ url: https://wiki.seeedstudio.com/ja/jetson-docker-getting-started/
 
 > これは[collabnix.com](https://collabnix.com)の[Ajeet](https://collabnix.com/author/ajeetraina)によって書かれた[ブログ](https://collabnix.com/getting-started-with-docker-on-seeed-studios-recomputer-powered-by-nvidia-jetson)の再投稿です。すべてのクレジットは彼に帰属します。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/1.jpeg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/1.jpeg" alt="reComputer Jetson Nano 向け Docker 入門の概要" /></div>
 
 先週、私は初めてSeeed Studioの最新[reComputer J1020](https://www.seeedstudio.com/Jetson-10-1-H0-p-5335.html)エッジAIデバイスにアクセスする幸運に恵まれました。reComputer J1020はJetson Nano開発キットによって駆動されています。これは小さく、手のひらサイズの強力なコンピューターで、組み込み開発者に現代AIの力をもたらします。この259ドルの小さなデバイスは、NVIDIA Jetson Nanoシステムオンモジュールを中心に構築され、エッジAIアプリケーション向けに設計されています。このデバイスでは、画像分類、物体検出、セグメンテーション、音声処理などのアプリケーション向けに複数のニューラルネットワークを並列実行できます。豊富な拡張モジュール、産業用周辺機器、熱管理により、reComputer J1020は人気のDNNモデルとMLフレームワークをエッジに展開し、リアルタイム分類と物体検出、姿勢推定、セマンティックセグメンテーション、自然言語処理（NLP）などのタスクに対して高性能で推論を行うことで、次世代AI製品の加速とスケールを支援する準備が整っています。
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/2.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/2.jpg" alt="reComputer Jetson Nano での Docker のインストールまたは設定手順" /></div>
 
 ## reComputer J1020の独自性とは？
 
@@ -73,7 +73,7 @@ url: https://wiki.seeedstudio.com/ja/jetson-docker-getting-started/
 - WiFiキーボードとマウス用USBレシーバー
 - ディスプレイへのHDMI接続
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/3.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/3.jpg" alt="電源、ネットワーク、周辺機器を含む reComputer Jetson Nano ハードウェアセットアップ" /></div>
 
 ## CUDA deviceQueryの実行
 
@@ -133,7 +133,7 @@ Result = PASS
 
 ## reComputer Jetson Nano での Docker の実行
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/4.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/4.png" alt="reComputer Jetson Nano で Docker が動作しているターミナル出力" /></div>
 
 [Docker](https://www.docker.com) は、個別のコンテナを作成、共有、実行するためのソフトウェア開発ツールスイートです。これは、アプリケーションとそのすべての依存関係を Docker コンテナの形でパッケージ化するコンテナ化プラットフォームであり、アプリケーションがあらゆる環境でシームレスに動作することを保証します。Docker Container は、特定のアプリケーションや環境をデプロイするために即座に作成できる標準化されたユニットです。
 
@@ -256,7 +256,7 @@ docker run --rm -it --gpus all -v /run/jtop.sock:/run/jtop.sock ajeetraina/jetso
 
 次の結果が表示されます：
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/jetson-docker/5.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/jetson-docker/5.png" alt="Jetson システム監視を表示する JTOP Docker コンテナのインターフェース" /></div>
 
 次のブログ投稿では、Dockerコンテナ内で動作するOpenDatacamを使用して車両識別を実装する方法を紹介します。お楽しみに！
 

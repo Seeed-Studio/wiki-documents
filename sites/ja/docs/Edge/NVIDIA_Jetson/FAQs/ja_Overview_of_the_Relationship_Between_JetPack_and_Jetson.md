@@ -1,5 +1,5 @@
 ---
-description: jetpackとjetsonの関係の概要
+description: JetPack コンポーネントは、AI およびロボティクスのデプロイ向けに、NVIDIA Jetson モジュールと BSP、CUDA、TensorRT などの JetPack ソフトウェアパッケージの関係を説明します。
 title: JetPackとJetsonの関係の概要
 keywords:
   - jetson
@@ -44,7 +44,7 @@ JetPackは2つの主要コンポーネントを含むソフトウェアパッケ
 
 - その他
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer/nvidia-jetpack-6-0-stack.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer/nvidia-jetpack-6-0-stack.png" alt="BSP、CUDA、TensorRT、Jetson Linux の各層を示す JetPack 6.0 ソフトウェアスタック図"/></div>
 
 ## 2. JetPackとUbuntuの関係は何ですか？
 

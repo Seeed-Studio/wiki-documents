@@ -1,5 +1,5 @@
 ---
-title: "移動ロボットのフルスタック開発実践"
+title: "NVIDIA Jetson モバイルロボットフルスタック開発コース"
 description: "移動ロボットのフルスタック講座：reComputer J501 を使い、センサーと AI 認識から SLAM、Nav2、視覚言語ナビゲーション、マニピュレーションまでを備えた移動ロボットを構築します"
 keywords:
   - reComputer

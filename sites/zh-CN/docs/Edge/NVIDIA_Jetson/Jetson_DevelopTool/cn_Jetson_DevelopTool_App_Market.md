@@ -1,6 +1,6 @@
 ---
 description: 使用 Seeed Jetson DevelopTool 中的 App Market 在 Jetson 设备上浏览并安装 AI 应用程序——包括 YOLOv8、Ollama、DeepSeek 和 Node-RED。
-title: App Market
+title: 用于安装 AI 应用的 Jetson 应用市场
 keywords:
   - reComputer
   - Jetson
@@ -21,7 +21,7 @@ url: https://wiki.seeedstudio.com/cn/jetson_developtool_app_market/
 
 **App Market** 模块允许你在 Jetson 设备上直接浏览并安装流行的 AI 应用程序——无需手动输入 Docker 命令或管理依赖。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-app-market.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-app-market.png" style={{width:800, height:'auto'}} alt="显示可用应用与导航的 App Market 界面"/></div>
 
 ## 可用应用
 
@@ -40,11 +40,11 @@ url: https://wiki.seeedstudio.com/cn/jetson_developtool_app_market/
 2. 打开 **App Market** 选项卡。
 3. 浏览可用应用，或使用搜索栏按类别筛选。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/appmarket-categories.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/appmarket-categories.png" style={{width:800, height:'auto'}} alt="用于选择应用类型的 App Market 分类磁贴"/></div>
 
 4. 在目标应用上点击 **Install**。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/appmarket-app-cards.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/appmarket-app-cards.png" style={{width:800, height:'auto'}} alt="带图标、名称和安装按钮的 App Market 应用卡片"/></div>
 
 5. 工具会自动拉取合适的 Docker 镜像，并根据你的 Jetson 的 JetPack 版本进行配置。
 6. 安装完成后，点击 **Launch** 启动应用，并获取访问 URL（针对基于 Web 的应用）或连接信息。

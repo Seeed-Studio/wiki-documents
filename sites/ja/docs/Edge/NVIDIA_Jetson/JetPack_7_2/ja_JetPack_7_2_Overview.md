@@ -1,6 +1,6 @@
 ---
 description: Seeed Studio NVIDIA Jetson デバイス向け JetPack 7.2 リソースを分類したハブページです。新しいプラットフォーム機能、マイグレーションガイド、フラッシュ、ドライバ、開発ツール、推論、およびアプリケーションを網羅します。
-title: JetPack 7.2 リソースハブ
+title: NVIDIA Jetson Orin 向け JetPack 7.2 リソースハブ
 keywords:
   - NVIDIA Jetson
   - JetPack 7.2

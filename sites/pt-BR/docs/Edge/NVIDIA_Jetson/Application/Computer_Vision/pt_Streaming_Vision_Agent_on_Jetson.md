@@ -33,7 +33,7 @@ O design é **inspirado por** as ideias de memória multimodal do [WorldMM](http
 
 <div align="center">
     <img width={700}
-     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/5/-/5-100020039-recomputer-mini-j501---carrier-board-for-jetson-agx-orin.jpg" />
+     src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/5/-/5-100020039-recomputer-mini-j501---carrier-board-for-jetson-agx-orin.jpg" alt="Placa carrier reComputer Mini J501 para Jetson AGX Orin" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>

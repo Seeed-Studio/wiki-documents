@@ -1,5 +1,5 @@
 ---
-description: Jetson Xavier AGX H01にJetpackをフラッシュする
+description: 対応する方法で Jetson Xavier AGX H01 Kit のドライバーをインストールし、NVIDIA Jetson AGX Xavier エッジ AI ハードウェアでカメラ、ディスプレイ、周辺機器を有効にします。
 title: Jetson Xavier AGX H01
 tags:
   - NVIDIA Jetson H01
@@ -27,7 +27,7 @@ tags:
 
 # Jetson Xavier AGX H01 Kit ドライバーインストール
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputerzhongwen/first_1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/recomputerzhongwen/first_1.png" alt="Jetson Xavier AGX H01 キットのドライバーインストールの最初の手順" /></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/Jetson-Xavier-AGX-H01-Kit-p-5283.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ購入取 🖱️</font></span></strong></a>
@@ -53,11 +53,11 @@ tags:
 
 ボードにはリカバリーボタンがあり、これは3つのボタンの中央にあります。リカバリーボタンを押したまま電源を入れると、Force Recovery Modelに入ります。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/recomputerzhongwen/driver1.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/recomputerzhongwen/driver1.png" alt="Jetson Xavier AGX H01 の強制リカバリーモードコマンド出力" /></div>
 
 Jetson Xavier AGX H01をType-Cデータ転送ケーブルでUbuntu ホストPCに接続します。
 
-<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/recomputerzhongwen/driver.png" /></div>
+<div align="center"><img width={400} src="https://files.seeedstudio.com/wiki/recomputerzhongwen/driver.png" alt="USB 経由で強制リカバリモードに入った Jetson Xavier AGX H01" /></div>
 
 #### 必要なドライバー
 
@@ -116,17 +116,17 @@ Jetpackシステムの異なるバージョンに対応する異なるバージ�
 
 - **ステップ 1**. NVIDIAからホストPCにドライバーを[ダウンロード](https://developer.nvidia.com/embedded/linux-tegra-r3271)します。必要な32.7.1ドライバーは以下に示されています：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/H01Driver/h01driver4.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/H01Driver/h01driver4.png" alt="Jetson Xavier AGX H01 はじめに：ドライバインストールの概要" /></div>
 
 - **ステップ 2**. ホストPCに追加で必要なインストールファイル**H01_Drivers**を[ダウンロード](https://files.seeedstudio.com/wiki/H01Driver/H01_Driver.zip)します。
 
 **ステップ 1**でダウンロードしたファイルを**H01_Drivers**と同じフォルダに移動します。これで同じフォルダに3つの解凍されたファイルが表示されます。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/H01Driver/h01drivera.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/H01Driver/h01drivera.png" alt="Jetson Xavier AGX H01 はじめに：ハードウェアセットアップ図" /></div>
 
 - **ステップ 3**. **AGX_H01_Drivers.zip**ファイルを解凍します。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/H01Driver/h01driver1b.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/H01Driver/h01driver1b.png" alt="Jetson Xavier AGX H01 はじめに：ボードのポート配置" /></div>
 
 - **ステップ 4**. フォルダでターミナルを開き、残りのファイルを解凍します。以下のコマンドを実行します：
 
@@ -138,18 +138,18 @@ cd ..
 sudo  ./apply_binaries.sh
 ```
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/H01Driver/h01driver5.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/H01Driver/h01driver5.png" alt="Jetson Xavier AGX H01 はじめに：ドライバインストール手順" /></div>
 
 !!!Note
     他の場所でファイルをダウンロードした場合は、ファイルへのパスを追加してください。この例では "/Desktop/AGX/" です。ファイル内で直接ターミナルを開いた場合、パスは自動的に追加されます。
 
 コマンドラインは以下のようになります：
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/recomputerzhongwen/agx0.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/recomputerzhongwen/agx0.png" alt="はじめに向けの Jetson AGX Xavier ボード概要" /></div>
 
 - **ステップ 5**. 戻って、ダウンロードした **H01_Driver** ファイルから解凍したファイル **Jetson_Linux_R32.6.1_aarch64.tbz2** にファイルをコピー＆ペーストします。
 
-<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/H01Driver/h01driver6.png" /></div>
+<div align="center"><img width={300} src="https://files.seeedstudio.com/wiki/H01Driver/h01driver6.png" alt="Jetson Xavier AGX H01 はじめに：ソフトウェアインストール画面" /></div>
 
 以下がコマンドです：
 
@@ -162,11 +162,11 @@ sudo ./flash.sh jetson-xavier mmcblk0p1
 
 フラッシュが実行され、進行状況は以下のようになります：
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/recomputerzhongwen/agx2.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/recomputerzhongwen/agx2.png" alt="Jetson AGX Xavier H01 はじめに：電源および I/O 接続" /></div>
 
 最終結果は以下のようになります：
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/recomputerzhongwen/agx3.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/recomputerzhongwen/agx3.png" alt="Jetson AGX Xavier H01 はじめに：完了したハードウェアセットアップ" /></div>
 
 ## 技術サポート & 製品ディスカッション
 

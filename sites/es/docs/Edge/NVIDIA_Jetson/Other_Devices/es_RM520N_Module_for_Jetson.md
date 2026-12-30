@@ -34,7 +34,7 @@ Gracias a un rico conjunto de protocolos de Internet, interfaces estándar de la
 
 ## Especificaciones
 <div align="center">
-  <img width ="950" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/specification.png"/>
+  <img width ="950" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/specification.png" alt="Tabla de especificaciones del módulo Quectel RM520N"/>
 </div>
 
 ## Dispositivos Compatibles
@@ -51,7 +51,7 @@ Solo se listan arriba los dispositivos probados.
 ## Conexión de Hardware
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/hardware_connection.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/hardware_connection.png" alt="Diagrama de conexión de hardware del RM520N para la placa portadora Jetson"/>
 </div>
 
 :::danger
@@ -66,7 +66,7 @@ Paso 1. Preparar todos los materiales que se utilizarán.
 Paso 2. Ajustar la posición del tornillo de soporte.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/support_screw.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/support_screw.png" alt="Ubicación del tornillo de soporte para montar el módulo RM520N"/>
 </div>
 
 Paso 3. Insertar el módulo 5G en el puerto M.2 Key B.
@@ -76,7 +76,7 @@ Paso 4. Apretar los tornillos de fijación e instalar la antena.
 Paso 5. Instalar la tarjeta SIM 5G en el panel frontal.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/sim.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/sim.jpg" alt="Ranura de la tarjeta SIM e inserción en el módulo RM520N"/>
 </div>
 
 ## Configurar el Módulo 5G
@@ -102,14 +102,14 @@ Si todo va bien, su dispositivo ahora debería poder acceder a internet normalme
 Para verificar la calidad de la red, puede usar una herramienta de prueba de velocidad para probar la velocidad de la red.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/speed_test.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/speed_test.png" alt="Resultado de la prueba de velocidad 5G del módulo RM520N"/>
 </div>
 
 
 Problema conocido: Hemos encontrado que este método de configuración permite al módulo 5G conectarse a la red normalmente, pero la información de mmcli muestra anomalías.
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/mmcli.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/5G/mmcli.png" alt="salida del comando mmcli que muestra el estado del módulo RM520N"/>
 </div>
 
 ## Soporte Técnico y Discusión de Productos

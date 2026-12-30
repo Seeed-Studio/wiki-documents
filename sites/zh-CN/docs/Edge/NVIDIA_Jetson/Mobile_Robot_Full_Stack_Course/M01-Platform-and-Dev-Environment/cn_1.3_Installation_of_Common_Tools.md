@@ -1,5 +1,5 @@
 ---
-title: "1.3 基础软件安装与配置"
+title: "1.3 为 Jetson 移动机器人安装常用工具"
 description: "移动机器人全栈课程：1.3 基础软件安装与配置"
 keywords:
   - reComputer

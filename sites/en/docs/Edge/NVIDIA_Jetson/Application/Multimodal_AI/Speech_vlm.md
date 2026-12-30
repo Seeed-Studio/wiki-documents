@@ -1,6 +1,6 @@
 ---
 description: This wiki provides a tutorial on how to run a visual language model with speech interaction on the reComputer AGX Orin 64G.
-title: Run VLM with speech interaction
+title: "Run VLM with Speech Interaction on reComputer Jetson"
 keywords:
   - Multimodal
   - NanoVLM
@@ -28,7 +28,7 @@ The Visual Language Model (VLM) is a multimodal model optimized for the Nvidia J
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/vlmgif.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/vlmgif.gif" alt="Animated demo of VLM speech interaction on Jetson" />
 </div>
 
 ### [SenseVoice Introduction](https://github.com/FunAudioLLM/SenseVoice/tree/main)
@@ -37,7 +37,7 @@ SenseVoice is an open-source model focused on high-accuracy multilingual speech 
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/sensevoice2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/sensevoice2.png" alt="SenseVoice speech recognition model introduction screenshot" />
 </div>
 
 ### [TTS (Text-to-Speech) Introduction](https://github.com/coqui-ai/TTS)
@@ -46,7 +46,7 @@ The TTS model is a high-performance deep learning model for text-to-speech tasks
 
 <div align="center">
     <img width={800}
-     src="https://raw.githubusercontent.com/coqui-ai/TTS/main/images/coqui-log-green-TTS.png" />
+     src="https://raw.githubusercontent.com/coqui-ai/TTS/main/images/coqui-log-green-TTS.png" alt="Coqui TTS terminal log with green text output" />
 </div>
 
 ## Prerequisites
@@ -61,7 +61,7 @@ We have already tested the feasibility of this wiki on reComputer [Orin NX 16GB]
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/agx_orin.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/agx_orin.png" alt="Jetson AGX Orin developer kit for prerequisites" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -149,7 +149,7 @@ speech_vlm/
 
     <div align="center">
         <img width={800}
-        src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/dockerps.png" />
+        src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/dockerps.png" alt="Terminal docker ps output listing running containers" />
     </div>
 
 2. Add RTSP stream to VLM
@@ -189,7 +189,7 @@ We will obtain a camera ID, this ID is very important and needs to be recorded, 
 
 <div align="center">
     <img width={800}
-    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/set_id.png" />
+    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/set_id.png" alt="Setting speaker or device ID in usage configuration" />
 </div>
 
 3. Run vlm_voice.py
@@ -446,7 +446,7 @@ After the program starts, it will scan all audio input and output devices. You w
 
 <div align="center">
     <img width={800}
-    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/select_mic.png" />
+    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/select_mic.png" alt="Microphone selection prompt during model initialization" />
 </div>
 
 4. View result
@@ -496,7 +496,7 @@ sudo python3 view_rtsp.py
 
 <div align="center">
     <img width={800}
-    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/view_result.png" />
+    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/view_result.png" alt="Interface showing VLM response after model initialization" />
 </div>
 
 ### Demonstration

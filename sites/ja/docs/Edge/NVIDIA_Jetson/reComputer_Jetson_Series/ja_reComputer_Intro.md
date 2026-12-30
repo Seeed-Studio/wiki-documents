@@ -1,5 +1,5 @@
 ---
-description: reComputer-Jetson® ガイド
+description: reComputer Jetson シリーズのサポートは、インストールのトラブルシューティング、eMMC ストレージの制限、VEYE カメラの互換性、技術サポート窓口を扱います。
 title: reComputer-Jetson® ガイド
 keywords:
   - Edge
@@ -15,7 +15,7 @@ updatedAt: '2025-09-19'
 url: https://wiki.seeedstudio.com/ja/reComputer_Intro/
 ---
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-J4012/5.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-J4012/5.png" style={{width:800, height:'auto'}} alt="reComputer Jetson ガイド図 5"/></div>
 
 ## reComputer-Jetson® を始める
 
@@ -29,8 +29,8 @@ url: https://wiki.seeedstudio.com/ja/reComputer_Intro/
  </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/recomputerzhongwen/rekaiji1.jpg" style={{width:300, height:'auto'}}/></div></td>
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/products/102991695/J202%20FRONT.png" style={{width:300, height:'auto'}}/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/recomputerzhongwen/rekaiji1.jpg" style={{width:300, height:'auto'}} alt="reComputer Jetson 入門セットアップの概要"/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/products/102991695/J202%20FRONT.png" style={{width:300, height:'auto'}} alt="reComputer J202 前面パネルビュー"/></div></td>
     </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
@@ -55,8 +55,8 @@ url: https://wiki.seeedstudio.com/ja/reComputer_Intro/
  </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-J4012/5.png" style={{width:300, height:'auto'}}/></div></td>
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-J4012/5.png" style={{width:300, height:'auto'}}/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-J4012/5.png" style={{width:300, height:'auto'}} alt="reComputer Jetson の入門図 5"/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-J4012/5.png" style={{width:300, height:'auto'}} alt="reComputer Jetson の入門図 5"/></div></td>
     </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
@@ -84,9 +84,9 @@ url: https://wiki.seeedstudio.com/ja/reComputer_Intro/
  </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/j1010.jpg" style={{width:300, height:'auto'}}/></div></td>
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/j1020.jpg" style={{width:300, height:'auto'}}/></div></td>
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/j1020v2.jpg" style={{width:300, height:'auto'}}/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/j1010.jpg" style={{width:300, height:'auto'}} alt="reComputer J1010 OS インストールのスクリーンショット"/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/j1020.jpg" style={{width:300, height:'auto'}} alt="reComputer J1020 OS インストールのスクリーンショット"/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/j1020v2.jpg" style={{width:300, height:'auto'}} alt="reComputer J1020 v2 OS インストールのスクリーンショット"/></div></td>
     </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
@@ -108,9 +108,9 @@ url: https://wiki.seeedstudio.com/ja/reComputer_Intro/
  </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/j30.jpg" style={{width:300, height:'auto'}}/></div></td>
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/A603.jpg" style={{width:300, height:'auto'}}/></div></td>
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/A607.jpg" style={{width:300, height:'auto'}}/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/j30.jpg" style={{width:300, height:'auto'}} alt="reComputer J30 OS インストールのスクリーンショット"/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/A603.jpg" style={{width:300, height:'auto'}} alt="A603 OS インストール手順のスクリーンショット"/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/A607.jpg" style={{width:300, height:'auto'}} alt="A607 OS インストール手順のスクリーンショット"/></div></td>
     </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
@@ -132,9 +132,9 @@ url: https://wiki.seeedstudio.com/ja/reComputer_Intro/
  </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/A203.jpg" style={{width:300, height:'auto'}}/></div></td>
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/A205.jpg" style={{width:300, height:'auto'}}/></div></td>
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/jetson_mate.jpg" style={{width:300, height:'auto'}}/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/A203.jpg" style={{width:300, height:'auto'}} alt="A203 OS インストール手順のスクリーンショット"/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/A205.jpg" style={{width:300, height:'auto'}} alt="A205 OS インストール手順のスクリーンショット"/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/jetson_mate.jpg" style={{width:300, height:'auto'}} alt="Jetson Mate OS インストールインターフェース"/></div></td>
     </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
@@ -158,9 +158,9 @@ url: https://wiki.seeedstudio.com/ja/reComputer_Intro/
  </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recoder.gif" style={{width:300, height:'auto'}}/></div></td>
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Real-Time-Whisper.gif" style={{width:300, height:'auto'}}/></div></td>
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/23_creating_image1.gif" style={{width:2000, height:'auto'}}/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recoder.gif" style={{width:300, height:'auto'}} alt="reCoder アプリケーションインターフェース"/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Real-Time-Whisper.gif" style={{width:300, height:'auto'}} alt="リアルタイム Whisper デモ画面"/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/23_creating_image1.gif" style={{width:2000, height:'auto'}} alt="アプリケーションガイド手順 23 の画像作成"/></div></td>
     </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
@@ -188,9 +188,9 @@ url: https://wiki.seeedstudio.com/ja/reComputer_Intro/
  </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/MLC_LLM.gif" style={{width:1400, height:'auto'}}/></div></td>
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan22.jpg" style={{width:300, height:'auto'}}/></div></td>
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/node-red/36.png" style={{width:300, height:'auto'}}/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/MLC_LLM.gif" style={{width:1400, height:'auto'}} alt="MLC LLM アプリケーションインターフェース"/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/SecurityCheck/Security_Scan22.jpg" style={{width:300, height:'auto'}} alt="Security Scan アプリケーションのスクリーンショット"/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/node-red/36.png" style={{width:300, height:'auto'}} alt="アプリケーションガイド図 36"/></div></td>
     </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
@@ -218,9 +218,9 @@ url: https://wiki.seeedstudio.com/ja/reComputer_Intro/
  </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/demo_dashcamnet.png" style={{width:300, height:'auto'}}/></div></td>
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" style={{width:300, height:'auto'}}/></div></td>
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson-docker/4.png" style={{width:300, height:'auto'}}/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson/reComputer_Intro/demo_dashcamnet.png" style={{width:300, height:'auto'}} alt="DashCamNet デモ出力のスクリーンショット"/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/DeepStream/demo-optimized.gif" style={{width:300, height:'auto'}} alt="最適化済みデモアプリケーションのスクリーンショット"/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/jetson-docker/4.png" style={{width:300, height:'auto'}} alt="アプリケーションガイド図 4"/></div></td>
     </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
@@ -248,9 +248,9 @@ url: https://wiki.seeedstudio.com/ja/reComputer_Intro/
  </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Allxon/JetPack-OTA/thumb.png" style={{width:300, height:'auto'}}/></div></td>
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_engine.png" style={{width:300, height:'auto'}}/></div></td>
-        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu3.png" style={{width:300, height:'auto'}}/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Allxon/JetPack-OTA/thumb.png" style={{width:300, height:'auto'}} alt="アプリケーションセクションのサムネイルプレビュー"/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_is_all_you_need/inference_engine.png" style={{width:300, height:'auto'}} alt="推論エンジンアプリケーション図"/></div></td>
+        <td class="table-trnobg"><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Jetson-Nano-MaskCam/tu3.png" style={{width:300, height:'auto'}} alt="アプリケーションチュートリアル 3 のスクリーンショット"/></div></td>
     </tr>
     <tr class="table-trnobg"></tr>
     <tr class="table-trnobg">

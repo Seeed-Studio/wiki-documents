@@ -1,6 +1,6 @@
 ---
-title: "M10 综合项目"
-description: "移动机器人全栈课程：M10 综合项目"
+title: "Jetson 移动机器人 M10 综合结业项目"
+description: "Jetson 移动机器人 M10 结业项目提供 GitHub 代码和配置，用于基于相机的香蕉检测、考虑围栏的导航以及受夹爪限制的拾取放置任务。"
 keywords:
   - reComputer
   - Jetson

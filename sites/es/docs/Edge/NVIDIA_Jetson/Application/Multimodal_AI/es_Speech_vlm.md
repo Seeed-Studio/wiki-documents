@@ -1,6 +1,6 @@
 ---
 description: Este wiki proporciona un tutorial sobre cómo ejecutar un modelo de lenguaje visual con interacción de voz en el reComputer AGX Orin 64G.
-title: Ejecutar VLM con interacción de voz
+title: Ejecutar un VLM con interacción por voz en reComputer Jetson
 keywords:
   - Multimodal
   - NanoVLM
@@ -28,7 +28,7 @@ El Modelo de Lenguaje Visual (VLM) es un modelo multimodal optimizado para la pl
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/vlmgif.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/vlmgif.gif" alt="Demostración animada de interacción por voz VLM en Jetson" />
 </div>
 
 ### [Introducción a SenseVoice](https://github.com/FunAudioLLM/SenseVoice/tree/main)
@@ -37,7 +37,7 @@ SenseVoice es un modelo de código abierto enfocado en reconocimiento de voz mul
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/sensevoice2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/sensevoice2.png" alt="Captura de pantalla de la introducción del modelo de reconocimiento de voz SenseVoice" />
 </div>
 
 ### [Introducción a TTS (Texto a Voz)](https://github.com/coqui-ai/TTS)
@@ -46,7 +46,7 @@ El modelo TTS es un modelo de aprendizaje profundo de alto rendimiento para tare
 
 <div align="center">
     <img width={800}
-     src="https://raw.githubusercontent.com/coqui-ai/TTS/main/images/coqui-log-green-TTS.png" />
+     src="https://raw.githubusercontent.com/coqui-ai/TTS/main/images/coqui-log-green-TTS.png" alt="Registro de terminal de Coqui TTS con salida de texto verde" />
 </div>
 
 ## Prerrequisitos
@@ -61,7 +61,7 @@ Ya hemos probado la viabilidad de este wiki en reComputer [Orin NX 16GB](https:/
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/agx_orin.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/agx_orin.png" alt="Kit de desarrollo Jetson AGX Orin para los requisitos previos" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -149,7 +149,7 @@ speech_vlm/
 
     <div align="center">
         <img width={800}
-        src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/dockerps.png" />
+        src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/dockerps.png" alt="Salida de docker ps en terminal que lista los contenedores en ejecución" />
     </div>
 
 2. Añadir flujo RTSP al VLM
@@ -189,7 +189,7 @@ Obtendremos un ID de cámara, este ID es muy importante y necesita ser registrad
 
 <div align="center">
     <img width={800}
-    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/set_id.png" />
+    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/set_id.png" alt="Configuración del altavoz o del ID del dispositivo en la configuración de uso" />
 </div>
 
 3. Ejecutar vlm_voice.py
@@ -446,7 +446,7 @@ Después de que el programa se inicie, escaneará todos los dispositivos de entr
 
 <div align="center">
     <img width={800}
-    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/select_mic.png" />
+    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/select_mic.png" alt="Indicación de selección de micrófono durante la inicialización del modelo" />
 </div>
 
 4. Ver resultado
@@ -496,7 +496,7 @@ sudo python3 view_rtsp.py
 
 <div align="center">
     <img width={800}
-    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/view_result.png" />
+    src="https://files.seeedstudio.com/wiki/reComputer/Application/Multimodal_ai/audio_vlm/view_result.png" alt="Interfaz que muestra la respuesta del VLM tras la inicialización del modelo" />
 </div>
 
 ### Demostración

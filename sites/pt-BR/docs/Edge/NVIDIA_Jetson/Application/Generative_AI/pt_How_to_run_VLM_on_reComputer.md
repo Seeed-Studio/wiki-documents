@@ -24,7 +24,7 @@ Este wiki fornece um tutorial sobre como executar VLM no [reComputer J4012 Jetso
 
 <div align="center">
     <img width={900}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmgif.gif" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmgif.gif" alt="Demonstração animada de inferência VLM no reComputer" />
 </div>
 
 ## Requisitos
@@ -33,7 +33,7 @@ Antes de prosseguir com o processo de configuração, verifique se o seu sistema
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/reComputer_J4012.png" alt="Hardware reComputer J4012 necessário para VLM" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -104,7 +104,7 @@ sudo docker ps
 
 <div align="center">
     <img width={1000}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmfig2.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmfig2.png" alt="Diagrama de primeiros passos para VLM no reComputer" />
 </div>
 
 ## Adicionar a Entrada de Fluxo RTSP

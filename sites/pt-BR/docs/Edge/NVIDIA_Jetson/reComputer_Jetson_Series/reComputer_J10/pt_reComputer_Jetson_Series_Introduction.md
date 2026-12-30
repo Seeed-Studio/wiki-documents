@@ -1,5 +1,5 @@
 ---
-description: reComputer para a Série Jetson
+description: O Seeed reComputer for NVIDIA Jetson é uma família compacta de computadores de IA na borda para cargas de trabalho de visão computacional, robótica e inferência em tempo real em implantações industriais.
 title: Introdução ao reComputer para a Série Jetson
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_Jetson_Series_Introduction
@@ -16,7 +16,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 # Introdução ao reComputer para a Série Jetson
 
-<div align="center"><img width={900} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/reComputerheadline.png" /></div>
+<div align="center"><img width={900} src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/reComputerheadline.png" alt="Banner de título da série reComputer for Jetson" /></div>
 
 ## ✨ Projeto de Contribuidores
 
@@ -33,7 +33,7 @@ A série é compatível com a pilha de software NVIDIA Jetson, fluxos de trabalh
 | Produto                 | [reComputer J1010](https://www.seeedstudio.com/Jetson-10-1-A0-p-5336.html ) | [reComputer J1020](https://www.seeedstudio.com/Jetson-10-1-H0-p-5335.html) | [reComputer J2011](https://www.seeedstudio.com/Jetson-20-1-H1-p-5328.html)   | [reComputer J2012](https://www.seeedstudio.com/Jetson-20-1-H2-p-5329.html)   |
 |-------------------------|----------------|----------------|------------------|------------------|
 | SKU | 110061362 |110061361 |110061363 | 110061401 |
-|          Vista lateral               |  <img src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview3_1.png" />|     <img src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" />          |     <img src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" />            |    <img src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png"  />            |
+|          Vista lateral               |  <img src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview3_1.png" alt="Vista frontal do reComputer com portas e indicadores de status" />|     <img src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" alt="Vista frontal do reComputer com portas e indicadores de status" />          |     <img src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png" alt="Vista frontal do reComputer com portas e indicadores de status" />            |    <img src="https://files.seeedstudio.com/wiki/recomputer-Jetson-20-1-H1/frontview5.png"  alt="Vista frontal do reComputer com portas e indicadores de status" />            |
 | Módulo incluso         | Jetson Nano 4GB   | Jetson Nano 4GB   | Jetson Xavier NX 8GB | Jetson Xavier NX 16GB |
 | Placa carrier em operação | Placa carrier J1010  | Jetson A206           | Jetson A206             |Jetson A206             |
 | Interface de energia         | Conector Type-C  | Adaptador de energia DC           | Adaptador de energia DC             | Adaptador de energia DC            |
@@ -178,7 +178,7 @@ Aqui apresentamos tabelas mais completas sobre a comparação de dispositivos al
 <div class="document">
 <div class="document">
 <p class="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"> </p>
-<p class="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"><a href="https://files.seeedstudio.com/wiki/reComputer/NVIDIA-Jetson-Devices-and-carrier-boards-comparision_00.png" target="_blank" rel="noopener"><img src="https://files.seeedstudio.com/wiki/reComputer/NVIDIA-Jetson-Devices-and-carrier-boards-comparision_00.png" alt="" /></a></p>
+<p class="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"><a href="https://files.seeedstudio.com/wiki/reComputer/NVIDIA-Jetson-Devices-and-carrier-boards-comparision_00.png" target="_blank" rel="noopener"><img src="https://files.seeedstudio.com/wiki/reComputer/NVIDIA-Jetson-Devices-and-carrier-boards-comparision_00.png" alt="Tabela comparativa de dispositivos alimentados por módulos NVIDIA Jetson" /></a></p>
 </div>
 </div>
 
@@ -187,7 +187,7 @@ Aqui apresentamos tabelas mais completas sobre a comparação de dispositivos al
 <div class="document">
 <div class="document">
 <p class="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"> </p>
-<p class="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"><a href="https://files.seeedstudio.com/wiki/reComputer/NVIDIA-Jetson-Devices-and-carrier-boards-comparision_01.png" target="_blank" rel="noopener"><img src="https://files.seeedstudio.com/wiki/reComputer/NVIDIA-Jetson-Devices-and-carrier-boards-comparision_01.png" alt="" /></a></p>
+<p class="paragraph text-align-type-left pap-line-1.3 pap-line-rule-auto pap-spacing-before-3pt pap-spacing-after-3pt"><a href="https://files.seeedstudio.com/wiki/reComputer/NVIDIA-Jetson-Devices-and-carrier-boards-comparision_01.png" target="_blank" rel="noopener"><img src="https://files.seeedstudio.com/wiki/reComputer/NVIDIA-Jetson-Devices-and-carrier-boards-comparision_01.png" alt="Tabela comparativa de placas carrier compatíveis com NVIDIA Jetson" /></a></p>
 </div>
 </div>
 

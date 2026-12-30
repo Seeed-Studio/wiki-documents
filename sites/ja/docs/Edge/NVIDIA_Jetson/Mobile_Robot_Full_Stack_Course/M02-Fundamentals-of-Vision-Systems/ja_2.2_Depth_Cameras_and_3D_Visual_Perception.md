@@ -1,5 +1,5 @@
 ---
-title: "2.2 深度カメラと3D視覚認識"
+title: "Jetson の深度カメラと 3D 視覚認識の基礎"
 description: "移動ロボットのフルスタックコース：2.2 深度カメラと3D視覚認識"
 keywords:
   - reComputer

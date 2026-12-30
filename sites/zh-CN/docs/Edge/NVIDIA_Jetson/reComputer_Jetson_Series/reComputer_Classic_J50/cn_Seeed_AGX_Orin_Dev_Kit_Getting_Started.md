@@ -26,7 +26,7 @@ reComputer Classic J501 是一款基于 NVIDIA® Jetson AGX Orin™ 模块（32G
 该产品支持 JetPack 7.2（兼容 JetPack 6.2），支持烧录 NVIDIA 官方 BSP 并通过 `sudo apt upgrade` 更新系统，兼容 CUDA、TensorRT、DeepStream、Isaac ROS、PyTorch 和 ROS 2/1 等工具链和框架，加速自主机器人、智能视觉和多传感器融合等边缘 AI 系统的开发。
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/100006184-gallery_img_1.jpg"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/100006184-gallery_img_1.jpg" alt="reComputer J501 烧录 JetPack 与接口使用概览"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -93,7 +93,7 @@ reComputer Classic J501 是一款基于 NVIDIA® Jetson AGX Orin™ 模块（32G
 **侧视图 1** — 按钮 / 电源 / 网络 / 显示：
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_side_view_1.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_side_view_1.png" alt="reComputer J501 硬件侧视图，含端口与连接器"/>
 </div>
 
 1. 电源按钮  2. 恢复按钮  3. 复位按钮  4. LED - 电源/活动  5. USB Type-C - 供电  6. DC 5525 9~20V（DC 电源插孔）  7. 10 GbE（万兆以太网接口）  8. USB Type-A × 2  9. DisplayPort 接口
@@ -101,7 +101,7 @@ reComputer Classic J501 是一款基于 NVIDIA® Jetson AGX Orin™ 模块（32G
 **侧视图 2** — 扩展接口：
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_side_view_2.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_side_view_2.png" alt="reComputer J501 另一侧视图，展示端口与安装点"/>
 </div>
 
 1. PCIe x16 扩展接口  2. 用于烧录的 USB Type-C 接口  3. 40 针连接器（40 针扩展排针）  4. USB 3.2 Type-A × 2
@@ -109,7 +109,7 @@ reComputer Classic J501 是一款基于 NVIDIA® Jetson AGX Orin™ 模块（32G
 **底视图** — 内部载板接口：
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_bottom_view.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_bottom_view.png" alt="reComputer J501 底部视图，展示散热器通风口与安装孔"/>
 </div>
 
 1. 自动化排针（J42）  2. RTC 电池连接器（J13）  3. JTAG 排针（J502）  4. M.2 Key E（附带 WiFi/BT 模块）  5. 音频排针（J511）  6. 摄像头连接器（J509）  7. M.2 Key M（附带 128G SSD）
@@ -220,7 +220,7 @@ JetPack 6.2.2 镜像的 SHA256 值尚未提供。
 在 Ubuntu 主机上打开终端，运行命令 `sha256sum <File>`，获取下载文件的 SHA256 哈希值。如果得到的哈希值与 Wiki 中提供的 SHA256 哈希值一致，则表明下载的固件完整无损。
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_sha256sum.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_sha256sum.png" alt="使用 sha256sum 校验和验证 JetPack 镜像的终端输出"/>
 </div>
 :::
 
@@ -243,7 +243,7 @@ JetPack 6.2.2 镜像的 SHA256 值尚未提供。
 | 其他 USB 端口     | Type-C（电源）/ Micro-B（调试）/ 4 个 USB 3.2 Type-A   | **请勿将其他端口误认为恢复端口并连接**                                |
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_recovery_button.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_recovery_button.png" alt="reComputer J501 强制恢复模式的恢复按钮位置"/>
 </div>
 
 **步骤 1.** 使用 USB Type-C 数据线将载板上的**用于烧录的 USB Type-C 端口**（侧视图 2，标号 2）连接到 Ubuntu 主机。
@@ -262,7 +262,7 @@ JetPack 6.2.2 镜像的 SHA256 值尚未提供。
 下图是 AGX Orin 64GB 的示例：
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_lsusb_recovery.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_lsusb_recovery.png" alt="显示刷写前 Jetson 恢复设备的 lsusb 输出"/>
 </div>
 
 </details>
@@ -278,7 +278,7 @@ sudo tar xpf mfi_xxxx.tar.gz
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_extract_image.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_extract_image.png" alt="解压 JetPack 镜像 tar.gz 压缩包的终端命令"/>
 </div>
 
 **步骤 2：** 执行以下命令，将 JetPack 系统烧录到 NVMe SSD：
@@ -290,13 +290,13 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_start.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_start.png" alt="终端 cd 命令进入 JetPack 刷写目录"/>
 </div>
 
 如果烧录成功，您将看到以下输出（`Successfully flashed the QSPI` / `Successfully flashed the eMMC` / `Flashing success`）：
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_success.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_success.png" alt="显示 JetPack 烧录成功完成的终端输出"/>
 </div>
 
 :::note
@@ -306,7 +306,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 **步骤 3：** 使用 DP 线缆（或随附的 DP→HDMI 线缆）连接显示器，启动设备并完成系统初始配置（语言、用户名、网络等）。
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_boot_desktop.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/flash_boot_desktop.png" alt="reComputer J501 在 JetPack 启动并登录后的桌面"/>
 </div>
 
 ## 🔌 接口使用
@@ -330,7 +330,7 @@ J501 配备 1 个 M.2 Key M 插槽（J4），支持 **PCIe Gen4 x4 NVMe SSD**（
 M.2 Key M 的位置如“硬件概述”中的底视图标号 7 所示。拆下外壳螺丝后，将 NVMe SSD 插入插槽并用螺丝固定。
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_m2_key_m_ssd.jpg"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_m2_key_m_ssd.jpg" alt="已安装 NVMe SSD 以扩展存储的 M.2 Key M 插槽"/>
 </div>
 
 ### 使用说明
@@ -350,7 +350,7 @@ sudo nvme smart-log /dev/nvme0n1
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2m_nvme_status.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2m_nvme_status.png" alt="检查 M.2 Key M 上 NVMe SSD 状态的终端输出"/>
 </div>
 
 **步骤 3.** 测试写入性能：
@@ -368,7 +368,7 @@ dd if=~/ssd/test of=/dev/null bs=1024M
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2m_ssd_speed.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2m_ssd_speed.png" alt="显示 NVMe SSD 速度测试结果的终端输出"/>
 </div>
 
 :::danger
@@ -382,7 +382,7 @@ M.2 Key E 插槽（J5）支持 M.2 2230 Wi-Fi / 蓝牙模块，用于无线连�
 ### 硬件连接
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_m2_key_e_wifi.jpeg"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/hardware_m2_key_e_wifi.jpeg" alt="已安装 Wi-Fi 模块以实现无线连接的 M.2 Key E 插槽"/>
 </div>
 
 :::tip
@@ -417,7 +417,7 @@ iw phy phy0 info | grep -E "Band [0-9]"
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2e_wifi_test.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_m2e_wifi_test.png" alt="测试 M.2 Key E 模块 Wi-Fi 接口的终端输出"/>
 </div>
 
 **性能测试：**
@@ -448,7 +448,7 @@ sudo ethtool end0
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_ethernet_ethtool.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_ethernet_ethtool.png" alt="显示 Ethernet 链路速率和双工模式的 ethtool 终端输出"/>
 </div>
 
 要测试以太网端口速率，请按以下方式使用 `iperf3`（需要使用网线连接到对端服务器）：
@@ -481,7 +481,7 @@ lsusb -t
 ```
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_usb_topology.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_usb_topology.png" alt="显示 USB 设备拓扑的 lsusb 终端输出"/>
 </div>
 
 ### USB-A 速率测试
@@ -561,7 +561,7 @@ sudo chmod +x test_usb.sh
 **步骤 3.** 选择对应的串口，将波特率设置为 **115200**，然后点击 "OK"。
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_mobaxterm_serial_session.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_mobaxterm_serial_session.png" alt="已连接到 reComputer 调试口的 MobaXterm 串口会话"/>
 </div>
 
 **步骤 4.** 使用用户名和密码登录 reComputer Classic J501。
@@ -613,13 +613,13 @@ Classic J501 的 40 针排针（J30，参见“硬件概览”的侧视图 2，�
 排针的物理位置如下图所示（绿色箭头所指，位于 USB Type-A 端口旁）：
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_40pin_header_photo.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_40pin_header_photo.png" alt="reComputer J501 板上的 40 针扩展排针"/>
 </div>
 
 引脚定义如下图所示：
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_40pin_header_pinout.png"/>
+  <img width="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Classic_J501/interface_40pin_header_pinout.png" alt="GPIO、I2C、SPI、UART、CAN、I2S、PWM 的 40 针排针引脚图"/>
 </div>
 
 :::note

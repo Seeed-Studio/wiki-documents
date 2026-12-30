@@ -1,6 +1,6 @@
 ---
 description: How to connect your Seeed Jetson device to the host PC using Seeed Jetson DevelopTool via USB or Ethernet.
-title: Connect Device
+title: "Connect a Jetson Device with Seeed Jetson DevelopTool"
 keywords:
   - reComputer
   - Jetson
@@ -53,7 +53,7 @@ On Windows, USB passthrough via WSL2 requires the `usbipd` tool. Native Linux is
 
 For all non-flashing features, the DevelopTool connects to Jetson over SSH via Ethernet (or Wi-Fi if configured).
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-device-connection.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-device-connection.png" style={{width:800, height:'auto'}} alt="Device connection UI for Ethernet and SSH settings" /></div>
 
 **Steps:**
 
@@ -62,7 +62,7 @@ For all non-flashing features, the DevelopTool connects to Jetson over SSH via E
 3. Enter the Jetson's IP address, SSH username, and password in the **Device Connection** panel.
 4. Click **Connect**.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/connect-device-connection.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/connect-device-connection.png" style={{width:800, height:'auto'}} alt="Ethernet and SSH device connection panel in the app" /></div>
 
 Once connected, the device status panel shows real-time CPU, GPU, memory, and temperature information.
 

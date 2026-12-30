@@ -1,6 +1,6 @@
 ---
 description: Lista completa dos dispositivos Jetson da Seeed Studio e versões de firmware L4T compatíveis com o Seeed Jetson DevelopTool.
-title: Dispositivos compatíveis
+title: Dispositivos e versões de L4T compatíveis com o Seeed Jetson DevelopTool
 keywords:
   - reComputer
   - Jetson

@@ -1,5 +1,5 @@
 ---
-title: "Desenvolvimento Full-Stack de Robôs Móveis na Prática"
+title: "Curso de desenvolvimento full-stack de robôs móveis NVIDIA Jetson"
 description: "Curso de desenvolvimento full-stack de robôs móveis: construa um robô móvel, desde sensores e percepção por IA até SLAM, Nav2, navegação por visão e linguagem e manipulação no reComputer J501"
 keywords:
   - reComputer

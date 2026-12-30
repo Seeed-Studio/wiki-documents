@@ -20,8 +20,8 @@ url: https://wiki.seeedstudio.com/es/how_to_establish_the_ethercat_on_jetson/
 Este documento utiliza el [**recomputer robotics J401**](https://www.seeedstudio.com/reComputer-Robotics-Carrier-board-p-6442.html) como **maestro EtherCAT** y el [**MyActuator X4**](https://www.seeedstudio.com/Myactuator-X4-P12-5-10-Planetarty-Actuator-p-6470.html) como **esclavo** para demostrar cómo establecer comunicación entre un Jetson y dispositivos EtherCAT.
 
 <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '5px' }}>
-    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/6/-/6-114110327-recomputer-robotics-carrier-board.jpg"  style={{ height: 'auto', maxWidth: '50%' }}/>
-    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/4/-/4-114090069--myactuator-x4-p12.5-10-planetarty-actuator.jpg"  style={{ height: 'auto', maxWidth: '50%' }}/>
+    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/6/-/6-114110327-recomputer-robotics-carrier-board.jpg"  style={{ height: 'auto', maxWidth: '50%' }} alt="Placa portadora de robótica reComputer con conectores para Jetson y EtherCAT"/>
+    <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/4/-/4-114090069--myactuator-x4-p12.5-10-planetarty-actuator.jpg"  style={{ height: 'auto', maxWidth: '50%' }} alt="Actuador planetario MyActuator X4 P12.5-10 para control de motor EtherCAT"/>
 </div>
 
 
@@ -30,13 +30,13 @@ Este documento utiliza el [**recomputer robotics J401**](https://www.seeedstudio
 Como maestro EtherCAT, el Jetson típicamente utiliza su **interfaz Ethernet** para conectarse a dispositivos esclavos EtherCAT.
 
 <div align="center"><img width ="700" 
-    src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/eth.jpg"/>
+    src="https://files.seeedstudio.com/wiki/reComputer-Jetson/robotics_j401/eth.jpg" alt="Cable Ethernet conectado al puerto de red EtherCAT de Jetson"/>
 </div>
 
 
 Dado que muchos dispositivos esclavos no proporcionan un puerto Ethernet estándar, a menudo se requiere un adaptador para convertir la conexión Ethernet en una **interfaz de 4 pines (Tx+, Tx–, Rx+, Rx–)**.
 <div align="center"><img width ="600" 
-    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/EtherCAT-tran.png"/>
+    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/EtherCAT-tran.png" alt="Módulo transceptor EtherCAT conectado al puerto de red de Jetson"/>
 </div>
 
 :::note
@@ -77,7 +77,7 @@ sudo lsmod | grep "ec_"
 ```
 
 <div align="center"><img width ="800" 
-    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethercat-ko.png"/>
+    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethercat-ko.png" alt="Archivo del módulo del kernel EtherCAT usado durante la instalación del controlador"/>
 </div>
 
 
@@ -107,7 +107,7 @@ ls /de/EtherCAT*
 ```
 
 <div align="center"><img width ="800" 
-    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethercat0.png"/>
+    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethercat0.png" alt="Archivo de configuración EtherCAT ethercat0 para la configuración del maestro"/>
 </div>
 
 (**opcional**) Si `/dev/EtherCAT` no se encuentra, intente cargar los módulos del kernel manualmente:
@@ -139,7 +139,7 @@ sudo ethercat rescan
 sudo ethercat master
 ```
 <div align="center"><img width ="800" 
-    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethercat-frame.png"/>
+    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethercat-frame.png" alt="Trama de comunicación EtherCAT capturada durante la prueba de esclavo en Jetson"/>
 </div>
 
 
@@ -152,7 +152,7 @@ sudo ethercat slaves -v
 
 
 <div align="center"><img width ="700" 
-    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethercat-slave.png"/>
+    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/ethercat-slave.png" alt="Dispositivo esclavo EtherCAT conectado a Jetson para la prueba de comunicación"/>
 </div>
 
 Ver el estado del dispositivo EtherCAT con índice `0`:
@@ -164,7 +164,7 @@ sudo ethercat pdos -p 0 #0 to n
 El parámetro después de `-p` puede ser cualquier valor de `0` a `n`.
 
 <div align="center"><img width ="800" 
-    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/slave0.png"/>
+    src="https://files.seeedstudio.com/wiki/recomputer-j501-mini/slave0.png" alt="Salida de estado del dispositivo EtherCAT slave0 durante la prueba de comunicación"/>
 </div>
 
 
@@ -297,7 +297,7 @@ sudo ./ethercat_master
 
 Después de ejecutar el programa, espera aproximadamente dos segundos — el motor comenzará a moverse en bucle.
 <div align="center"><img width ="500" 
-    src="https://files.seeedstudio.com/wiki/robotics/Actuator/myactuator/ethercat-loop2.gif"/>
+    src="https://files.seeedstudio.com/wiki/robotics/Actuator/myactuator/ethercat-loop2.gif" alt="Ejemplo de bucle de control de motor EtherCAT para MyActuator X4 en Jetson"/>
 </div>
 
 

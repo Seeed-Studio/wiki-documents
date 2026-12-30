@@ -1,6 +1,6 @@
 ---
 description: Crie um movimento personalizado do Microduck selecionando um template, definindo fases e recompensas, registrando a tarefa, treinando-a e exportando ONNX.
-title: Criar um Movimento Personalizado do Microduck
+title: Treinamento de movimentos Microduck personalizados para robôs Jetson
 image: https://files.seeedstudio.com/wiki/micro_duck-jetson/microduck_jetson_rl_cover.png
 slug: /ai_robotics_microduck_rl_custom_motion_training
 sku: 114110312, 100006184

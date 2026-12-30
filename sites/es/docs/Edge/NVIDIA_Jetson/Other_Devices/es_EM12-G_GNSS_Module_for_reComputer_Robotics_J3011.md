@@ -29,13 +29,13 @@ Esta guía utiliza la placa carrier J401 en reComputer Robotics J3011 como ejemp
 - **Los nombres de los dispositivos serie pueden cambiar**: Este wiki utiliza `/dev/ttyUSB1` como puerto de datos NMEA predeterminado y `/dev/ttyUSB2` como puerto de comandos AT predeterminado. Los nodos serie USB reales dependen del orden de enumeración del kernel, por lo que los puertos también pueden aparecer como `ttyUSB0`, `ttyUSB3` u otros nodos. Si un comando informa que el archivo no existe, ejecuta primero `ls /dev/ttyUSB* /dev/ttyACM*`, confirma el nodo de dispositivo real y reemplaza el nombre del puerto en los comandos siguientes.
 - **Se requiere posicionamiento en exteriores**: Es muy poco probable que un primer fix GNSS tenga éxito en interiores. Realiza la prueba completa en un área abierta al aire libre.
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/1.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/1.png" alt="Notas de uso del módulo GNSS EM12-G para reComputer Robotics J3011"/></div>
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/2.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/2.png" alt="Notas importantes para la instalación y configuración del módulo GNSS EM12-G"/></div>
 
 ## Instalación de hardware
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/3.jpg"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/3.jpg" alt="Módulo GNSS EM12-G instalado en el hardware de reComputer Robotics J3011"/></div>
 
 Después de instalar el módulo en el dispositivo, conecta una **antena pasiva** al contacto marcado con `G` en el módulo. Coloca el dispositivo en un área abierta al aire libre. La primera búsqueda de satélites puede tardar entre 3 y 5 minutos.
 
@@ -93,7 +93,7 @@ Después de confirmar que el nodo de dispositivo existe, ejecuta el siguiente co
 sudo stdbuf -oL cat /dev/ttyUSB1
 ```
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/4.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/4.png" alt="Salida del comando de detección de dispositivo serie para el módulo GNSS EM12-G"/></div>
 
 ## Configurar comandos AT
 
@@ -103,7 +103,7 @@ Abre otra ventana de terminal y conéctate al puerto de comandos AT. El puerto p
 sudo minicom -D /dev/ttyUSB2 -b 115200
 ```
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/5.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/5.png" alt="Comandos de terminal que configuran comandos AT para el módulo GNSS EM12-G"/></div>
 
 Después de entrar en `minicom`, configura la salida NMEA y habilita GNSS:
 
@@ -124,7 +124,7 @@ Después de habilitar GNSS, se debería devolver `OK` en la terminal de comandos
 
 El siguiente ejemplo muestra información de posicionamiento que contiene datos válidos de latitud y longitud:
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/6.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/GNSS_for_jetson/6.png" alt="Secuencia de comandos que habilita GNSS en el módulo EM12-G para reComputer J3011"/></div>
 
 ## Soporte técnico y debate sobre el producto
 

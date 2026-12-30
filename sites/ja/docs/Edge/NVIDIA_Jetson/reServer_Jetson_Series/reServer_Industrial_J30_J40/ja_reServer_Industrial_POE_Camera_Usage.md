@@ -25,7 +25,7 @@ import TabItem from '@theme/TabItem';
 
 reServer Industrial は、**4 つの PoE PSE Ethernet ポート（LAN1–LAN4）** と **1 つのアップリンクポート（LAN0）** を備えたエッジ AI NVR として設計されています。**ネットワーク IP カメラ**（RTSP/ONVIF）および **産業用 PoE カメラ** を 1 本の Ethernet ケーブルだけで給電・接続でき、別途電源アダプタを用意する必要はありません。
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reServer-Industrial/5.jpg"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reServer-Industrial/5.jpg" alt="ビデオ監視用に PoE カメラを接続した reServer Industrial"/></div>
 
 :::info
 すべての Ethernet ポートと PoE 仕様の概要については、[reServer Industrial Hardware Interface Usage — Gigabit Ethernet Connectors](https://wiki.seeedstudio.com/ja/reserver_industrial_hardware_interface_usage/#gigabit-ethernet-connectors) を参照してください。

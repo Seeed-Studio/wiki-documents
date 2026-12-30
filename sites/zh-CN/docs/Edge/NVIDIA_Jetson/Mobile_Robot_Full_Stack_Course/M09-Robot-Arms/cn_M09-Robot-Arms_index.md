@@ -1,6 +1,6 @@
 ---
-title: "M9 机械臂"
-description: "移动机器人全栈课程：M9 机械臂"
+title: "M09 机械臂：面向 Jetson 移动操作的全栈课程"
+description: "Jetson 机械臂模块提供 GitHub 代码和配置，用于 M09 中的舵机驱动抓取、香蕉拾取和移动操作任务。"
 keywords:
   - reComputer
   - Jetson

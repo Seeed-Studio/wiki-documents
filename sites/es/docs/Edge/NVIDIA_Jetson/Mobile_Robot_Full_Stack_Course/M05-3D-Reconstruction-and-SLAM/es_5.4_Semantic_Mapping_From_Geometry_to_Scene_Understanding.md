@@ -1,5 +1,5 @@
 ---
-title: "5.4 Mapeo semántico: del espacio geométrico a la comprensión de escenas"
+title: "Mapeo semántico en Jetson para la comprensión de escenas de robots móviles"
 description: "Curso integral de robótica móvil: 5.4 Mapeo semántico: del espacio geométrico a la comprensión de escenas"
 keywords:
   - reComputer

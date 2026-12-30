@@ -1,6 +1,6 @@
 ---
 description: 为 Jetson AGX Orin 32GB 上的 JetPack 7.2 MAXN_SUPER 和 Jetson Thor 上的多实例 GPU 预留的指南。
-title: JetPack 7.2 MAXN_SUPER 和 MIG
+title: Jetson JetPack 7.2 MAXN_SUPER 与 MIG 设置
 keywords:
   - JetPack 7.2
   - MAXN_SUPER

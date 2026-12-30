@@ -1,6 +1,6 @@
 ---
 description: 本wiki介绍了reComputer J401-Mini载板的硬件和接口，其接口使用方法与reComputer J30/40 Mini相同。
-title: 接口使用
+title: Jetson reComputer J401-Mini 载板硬件接口
 tags:
   - J401 Mini载板
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/cn/j401_mini_carrierboard_hardware_interfaces_
 # reComputer Mini 硬件和接口使用
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/recomputer-mini-1.jpg"/>  
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/mini/recomputer-mini-1.jpg" alt="reComputer Mini 硬件概览及接口与端口使用"/>
 </div>
 
 本wiki介绍了reComputer J401-Mini载板上的各种不同硬件和接口，以及如何使用它们来扩展您的项目想法。

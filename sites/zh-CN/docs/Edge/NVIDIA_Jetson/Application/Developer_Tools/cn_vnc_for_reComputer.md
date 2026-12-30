@@ -25,7 +25,7 @@ VNC是一个远程桌面工具，允许您从其他PC设备远程控制您的reC
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" alt="用于 VNC 设置的 reComputer J4012 Jetson 设备" />
 </div>
 
 - [一个HDMI虚拟插头](https://www.cytron.io/p-full-size-hdmi-dummy-plug-for-headless-setup)。
@@ -36,7 +36,7 @@ VNC是一个远程桌面工具，允许您从其他PC设备远程控制您的reC
 
 <div align="center">
     <img width={300}
-     src="https://static.cytron.io/image/cache/catalog/products/CA-HDMI-DMP/HDMI%20USB%20(a)-800x800.png" />
+     src="https://static.cytron.io/image/cache/catalog/products/CA-HDMI-DMP/HDMI%20USB%20(a)-800x800.png" alt="reComputer J4012 上的 HDMI 和 USB 连接" />
 </div>
 
 ## 开始使用
@@ -96,7 +96,7 @@ VNC是一个远程桌面工具，允许您从其他PC设备远程控制您的reC
 
 <div align="center">
       <img width={700}
-      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig1.png" />
+      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig1.png" alt="正在安装 x11vnc 软件包的 Ubuntu 终端" />
   </div>
 
 ### 编译和启动
@@ -151,7 +151,7 @@ VNC是一个远程桌面工具，允许您从其他PC设备远程控制您的reC
 **步骤 1.** 在应用程序中搜索 `Startup Application Preferences`。
 <div align="center">
       <img width={700}
-      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig2.png" />
+      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig2.png" alt="用于添加 VNC 服务器的 GNOME 启动应用程序窗口" />
   </div>
 
 **步骤 2.** 点击 `Add` 按钮，您可以在 `Name` 和 `Comment` 字段中填入任何文本。在 `Command` 字段中，添加以下指令：
@@ -162,14 +162,14 @@ nohup /usr/lib/vino/vino-server > /dev/null 2>&1 &
 
 <div align="center">
       <img width={700}
-      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig3.png" />
+      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig3.png" alt="包含 VNC 服务器命令的添加启动程序对话框" />
   </div>
 
 点击 `Save` 并重启 reComputer。断开显示器连接并将 **HDMI 虚拟插头** 连接到 Jetson。现在，您可以通过 VNC 进行验证。
 
 <div align="center">
       <img width={700}
-      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig4.png" />
+      src="https://files.seeedstudio.com/wiki/reComputer/Application/vnc_for_jetson/fig4.png" alt="显示登录后 VNC 服务器正在运行的终端输出" />
   </div>
 
 ## 技术支持与产品讨论

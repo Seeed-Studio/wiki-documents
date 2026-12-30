@@ -1,6 +1,6 @@
 ---
-description: Primeiros Passos com Docker
-title: Primeiros Passos com Docker
+description: O reComputer J1020 usa um módulo Jetson Nano para executar contêineres Docker em cargas de trabalho de IA na borda, como classificação de imagens, detecção de objetos, segmentação e processamento de fala.
+title: Primeiros passos com Docker no Jetson reComputer J1020
 keywords:
   - Edge
   - reComputer Application
@@ -18,11 +18,11 @@ url: https://wiki.seeedstudio.com/pt-br/jetson-docker-getting-started/
 
 > Esta é uma republicação do [blog](https://collabnix.com/getting-started-with-docker-on-seeed-studios-recomputer-powered-by-nvidia-jetson) escrito por [Ajeet](https://collabnix.com/author/ajeetraina) em [collabnix.com](https://collabnix.com). Todos os créditos vão para ele.
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/1.jpeg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/1.jpeg" alt="Visão geral de introdução ao Docker para reComputer Jetson Nano" /></div>
 
 Na semana passada, tive a sorte de ter acesso pela primeira vez ao mais recente dispositivo de borda de IA Seeed Studio [reComputer J1020](https://www.seeedstudio.com/Jetson-10-1-H0-p-5335.html). O reComputer J1020 é alimentado pelo kit de desenvolvimento Jetson Nano. É um pequeno e poderoso computador do tamanho da palma da mão que traz o poder da IA moderna para desenvolvedores embarcados. Este pequeno dispositivo de US$ 259 é construído em torno do módulo de sistema NVIDIA Jetson Nano e projetado para aplicações de Edge AI. Este dispositivo permite executar várias redes neurais em paralelo para aplicações como classificação de imagens, detecção de objetos, segmentação e processamento de fala. Com ricos módulos de extensão, periféricos industriais e gerenciamento térmico, o reComputer J1020 está pronto para ajudar você a acelerar e escalar o produto de IA de próxima geração, implantando modelos DNN populares e frameworks de ML na borda e fazendo inferência com alto desempenho, para tarefas como classificação e detecção de objetos em tempo real, estimação de pose, segmentação semântica e processamento de linguagem natural (NLP).
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/2.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/2.jpg" alt="Etapas de instalação ou configuração do Docker no reComputer Jetson Nano" /></div>
 
 ## O que há de único no reComputer J1020?
 
@@ -73,7 +73,7 @@ Para começar, você precisará ter os conectores mínimos abaixo em uso:
 - Receptor USB para teclado e mouse Wi-Fi
 - Conectividade HDMI com seu monitor
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/3.jpg" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/3.jpg" alt="Configuração de hardware do reComputer Jetson Nano com energia, rede e periféricos" /></div>
 
 ## Executando CUDA deviceQuery
 
@@ -133,7 +133,7 @@ Result = PASS
 
 ## Executando Docker no reComputer Jetson Nano
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/4.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/jetson-docker/4.png" alt="Saída do terminal do Docker em execução no reComputer Jetson Nano" /></div>
 
 [Docker](https://www.docker.com) é um conjunto de ferramentas de desenvolvimento de software para criar, compartilhar e executar contêineres individuais. É uma plataforma de conteinerização que empacota sua aplicação e todas as suas dependências juntas na forma de um contêiner Docker para garantir que sua aplicação funcione perfeitamente em qualquer ambiente. Um contêiner Docker é uma unidade padronizada que pode ser criada sob demanda para implantar uma aplicação ou ambiente específico.
 
@@ -256,7 +256,7 @@ docker run --rm -it --gpus all -v /run/jtop.sock:/run/jtop.sock ajeetraina/jetso
 
 Você verá os seguintes resultados:
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/jetson-docker/5.png" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/jetson-docker/5.png" alt="Interface do contêiner Docker do JTOP mostrando o monitoramento do sistema Jetson" /></div>
 
 Em nosso próximo post no blog, veremos como implementar identificação de veículos usando OpenDatacam rodando dentro de um contêiner Docker. Fique ligado!
 

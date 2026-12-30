@@ -1,5 +1,5 @@
 ---
-description: Jetson 常见问题
+description: Jetson 使用常见问题涵盖 reComputer eMMC 空间不足等常见情况，并为 Jetson 系列产品提供实用的故障排除步骤。
 title: Jetson 使用常见问题
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /Jetson_FAQ

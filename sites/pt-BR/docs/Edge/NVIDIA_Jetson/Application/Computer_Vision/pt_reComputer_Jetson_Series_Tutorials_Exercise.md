@@ -1,5 +1,5 @@
 ---
-description: Tutoriais e Exercícios reComputer para Jetson
+description: Os tutoriais e exercícios do reComputer Jetson ensinam os fundamentos da visão computacional, o desenvolvimento de IA na borda e projetos práticos em dispositivos reComputer com NVIDIA Jetson.
 title: Tutoriais e Exercícios reComputer para Jetson
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_Jetson_Series_Tutorials_Exercise

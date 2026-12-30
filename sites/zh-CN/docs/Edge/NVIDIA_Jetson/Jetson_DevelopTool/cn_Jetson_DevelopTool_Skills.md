@@ -1,6 +1,6 @@
 ---
 description: 在 Seeed Jetson DevelopTool 中使用 Skills 模块，在 Jetson 设备上一键运行 50+ 内置自动化脚本，用于驱动、AI 框架和系统调优。
-title: Skills
+title: Jetson Skills：50 多个一键安装与配置脚本
 keywords:
   - reComputer
   - Jetson
@@ -20,7 +20,7 @@ url: https://wiki.seeedstudio.com/cn/jetson_developtool_skills/
 
 **Skills** 模块提供 50+ 内置自动化脚本，可处理常见的 Jetson 安装和配置任务——从安装驱动到部署 AI 框架——只需一键即可完成。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-skills.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-skills.png" style={{width:800, height:'auto'}} alt="Skills 用户界面"/></div>
 
 ## Skill 分类
 
@@ -73,11 +73,11 @@ url: https://wiki.seeedstudio.com/cn/jetson_developtool_skills/
 2. 打开 **Skills** 选项卡。
 3. 按分类浏览或通过关键字搜索。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-header.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-header.png" style={{width:800, height:'auto'}} alt="运行 Skill 章节标题"/></div>
 
 4. 在目标 Skill 上点击 **Run**。
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-cards.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/skills-cards.png" style={{width:800, height:'auto'}} alt="Running a Skill 下的技能卡片"/></div>
 
 5. 日志窗口会实时显示执行输出。
 

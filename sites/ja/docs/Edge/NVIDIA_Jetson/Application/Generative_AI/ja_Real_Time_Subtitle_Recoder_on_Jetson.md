@@ -1,6 +1,6 @@
 ---
-description: Nvidia Jetson上でのリアルタイム字幕レコーダー
-title: リアルタイム字幕レコーダー
+description: NVIDIA Jetson は会議向けにリアルタイム音声字幕をローカルで生成し、プライバシーを高め、クラウド録音や安定したインターネットへの依存を避けます。
+title: NVIDIA Jetson でのリアルタイム音声字幕生成
 keywords:
   - Edge
   - reComputer
@@ -22,7 +22,7 @@ url: https://wiki.seeedstudio.com/ja/Real_Time_Subtitle_Recoder_on_Nvidia_Jetson
 
 現在、私たちは毎日多くの会議を行っていますが、会議の内容の一部は公開を意図していません。会議内容をクラウドに送信して録音し、字幕を返すことは、会議のプライバシーに重大な脅威をもたらす可能性があります。そして最も重要なことは、インターネットが遅延した場合、会議内容を失う可能性があることです。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recoder.gif" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recoder.gif" alt="ライブ文字起こしパネルと字幕設定を備えたリアルタイム字幕レコーダー紹介 UI" /></div>
 
 ここで、[Jetson上での音声字幕生成](https://github.com/yuyoujiang/Real-time-Subtitle-Recorder-on-Jetson)をご紹介します。これは、インターネット上での情報漏洩を回避しながら、リアルタイムの音声から字幕へのサービスを提供できます。会議内容は、AIモデルを使用して字幕形式で転写され、画面に表示されることで、会議のプライバシーを保護し、会議記録者の作業負荷を軽減できます。
 

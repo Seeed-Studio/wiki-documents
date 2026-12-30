@@ -1,6 +1,6 @@
 ---
-description: 在 NVIDIA Jetson 设备上开始使用 Roboflow
-title: 开始使用 Roboflow
+description: NVIDIA Jetson 上的 Roboflow Inference 可部署已训练的 AI 模型，并在 Jetson 边缘 AI 设备上进行实时摄像头推理。
+title: NVIDIA Jetson 上的 Roboflow Inference 入门指南
 tags:
   - 数据标注
   - AI 模型训练
@@ -29,7 +29,7 @@ url: https://wiki.seeedstudio.com/cn/Roboflow-Jetson-Getting-Started/
 以及像 CLIP 和 SAM 这样的基础模型。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/9.gif
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="用于 Roboflow Inference 的 NVIDIA Jetson 硬件设置"/></div>
 
 ## 先决条件
 
@@ -72,7 +72,7 @@ Roboflow 为每个人提供了 50,000+ 个即用型 AI 模型，让您能够以�
 - **步骤 2：** 这里模型名称将遵循"model_name/version"格式。在这种情况下，它是 **people-detection-general/7**。我们将在本 wiki 后面开始推理时使用这个模型名称。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/1.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="显示可用计算机视觉模型的 Roboflow Universe 页面"/></div>
 
 ## 获取 Roboflow API 密钥
 
@@ -83,7 +83,7 @@ Roboflow 为每个人提供了 50,000+ 个即用型 AI 模型，让您能够以�
 - **步骤 2：** 登录账户，导航到 `Projects > Workspaces > <your_workspace_name> > Roboflow API`，然后点击"Private API Key"部分旁边的**复制**
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/2.jpg
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="显示 API 密钥生成设置的 Roboflow 仪表板"/></div>
 
 请保存这个私钥，因为我们稍后会需要它。
 
@@ -168,7 +168,7 @@ inference.Stream(
 最后，您将看到如下结果
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/11.gif
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="终端使用 pip 命令安装 Roboflow 软件包"/></div>
 
 ---
 
@@ -190,7 +190,7 @@ sudo docker run --network=host --runtime=nvidia roboflow/roboflow-inference-serv
 如果您看到以下输出，推理服务器已成功启动
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/3.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="用于 Roboflow Inference 的 Jetson 服务器配置"/></div>
 
 #### 客户端设置 - Jetson/ PC
 
@@ -247,7 +247,7 @@ sudo docker ps
 ```
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/5.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="在 Jetson 上搭建 Roboflow 服务器的终端命令"/></div>
 
 - **步骤 4：** 基于您刚刚构建的 Docker 镜像启动一个 Docker 容器
 
@@ -258,7 +258,7 @@ docker run --privileged --net=host --runtime=nvidia roboflow/roboflow-inference-
 如果您看到以下输出，推理服务器已成功启动
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Roboflow-inference/6.png
-" style={{width:1000, height:'auto'}}/></div>
+" style={{width:1000, height:'auto'}} alt="在 Jetson 上运行并带有推理 endpoint 的 Roboflow 服务器"/></div>
 
 #### 客户端设置 - Jetson/ PC
 

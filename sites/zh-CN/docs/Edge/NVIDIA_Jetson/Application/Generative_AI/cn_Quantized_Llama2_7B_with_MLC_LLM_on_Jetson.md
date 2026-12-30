@@ -1,6 +1,6 @@
 ---
-description: 在 Jetson 上使用 MLC LLM 量化 Llama2-7B
-title: 使用 MLC 实现更快推理
+description: 在 Jetson 上使用 MLC LLM 进行量化 Llama2-7B 推理，可实现更快的边缘生成式 AI、更低的内存占用和可落地的部署。
+title: 在 Jetson 上使用 MLC LLM 进行量化 Llama2-7B 推理
 keywords:
   - Edge
   - reComputer
@@ -26,7 +26,7 @@ url: https://wiki.seeedstudio.com/cn/Quantized_Llama2_7B_with_MLC_LLM_on_Jetson/
 
 在这个项目中，我们介绍了 [Llama2-7B](https://huggingface.co/meta-llama/Llama-2-7b-hf) 的量化版本，这是一个在 1.5TB 数据上训练的大型语言模型，并将其部署在 Jetson Orin 上。我们还利用 [机器学习编译器大语言模型](https://llm.mlc.ai)(MLC LLM) 来加速模型的推理速度。通过在 [Jetson Orin NX](https://www.seeedstudio.com/reComputer-J4012-p-5586.html) 上部署量化的 Llama2-7B 和 MLC LLM，开发者可以构建强大的自然语言处理应用程序，在边缘设备上提供高精度和低延迟。
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/MLC_LLM.gif" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/MLC_LLM.gif" alt="介绍 MLC 推理工作流的 MLC LLM 标志或项目品牌" /></div>
 
 ## 硬件组件
 
@@ -36,7 +36,7 @@ url: https://wiki.seeedstudio.com/cn/Quantized_Llama2_7B_with_MLC_LLM_on_Jetson/
    <th>reComputer（或其他基于 Jetson 的设备）</th>
   </tr>
     <tr>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" style={{width:1000, height:'auto'}}/></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" style={{width:1000, height:'auto'}} alt="reComputer J4012 硬件元件图，展示端口与连接器"/></div></td>
     </tr>
   <tr>
    <td><div class="get_one_now_container" style={{textAlign: 'center'}}>

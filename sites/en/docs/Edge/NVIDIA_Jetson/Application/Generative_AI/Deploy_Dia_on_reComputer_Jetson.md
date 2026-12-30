@@ -27,7 +27,7 @@ url: https://wiki.seeedstudio.com/deploy_dia_on_jetson/
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/dia.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/dia.png" alt="Dia logo introducing deployment on reComputer Jetson" />
 </div>
 
 <div style={{textAlign: 'justify', textJustify: 'inter-word'}}>
@@ -46,7 +46,7 @@ In this wiki, we will accomplish the following tasks using the [reComputer J4012
 
 <div align="center">
     <img width={800} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/deepseek/j4012.png" alt="reComputer J4012 hardware shown as a prerequisite for deploying Dia" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -70,7 +70,7 @@ Of course, you can also remotely access the Jetson device via SSH over the local
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/dependencies.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/dependencies.png" alt="Terminal output installing dependencies for Dia on reComputer Jetson" />
 </div>
 
 2. On your Jetson device, execute the following command in the terminal to install:
@@ -102,7 +102,7 @@ vim pyproject.toml
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/comment_out.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/comment_out.png" alt="Code snippet with a line commented out during Dia download and installation" />
 </div>
 
 :::note
@@ -125,7 +125,7 @@ python app.py
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/launch.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/dia/launch.png" alt="Terminal command launching Dia after installation on reComputer Jetson" />
 </div>
 
 :::info

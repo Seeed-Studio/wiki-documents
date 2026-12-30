@@ -1,5 +1,5 @@
 ---
-description: Jetson 社区项目
+description: Jetson 社区项目展示了基于 reComputer Jetson 系列构建的计算机视觉和边缘 AI 应用，涵盖机器人、检测和推理。
 title: Jetson 社区项目
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_Jetson_Series_Projects

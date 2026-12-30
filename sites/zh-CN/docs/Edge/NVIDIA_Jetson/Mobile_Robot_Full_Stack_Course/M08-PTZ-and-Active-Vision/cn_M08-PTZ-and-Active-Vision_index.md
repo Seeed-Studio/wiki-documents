@@ -1,5 +1,5 @@
 ---
-title: "M8 执行层：云台与主动视觉"
+title: "NVIDIA Jetson 移动机器人 M08：PTZ 云台与主动视觉"
 description: "移动机器人全栈课程：M8 执行层：云台与主动视觉"
 keywords:
   - reComputer

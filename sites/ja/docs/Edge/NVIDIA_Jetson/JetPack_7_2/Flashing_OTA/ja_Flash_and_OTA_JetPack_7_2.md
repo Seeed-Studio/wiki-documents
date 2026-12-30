@@ -1,6 +1,6 @@
 ---
 description: 推奨されるフルフラッシュワークフローとして Seeed Jetson DevelopTool を使用し、管理されたデプロイ向けには検証済みのイメージベース OTA ペイロードを用いて、対応する Seeed Studio Jetson デバイスを JetPack 7.2 へフラッシュまたは移行します。
-title: JetPack 7.2 へのフラッシュと OTA アップグレード
+title: Jetson を JetPack 7.2 へ書き込みおよび OTA アップグレードする
 keywords:
   - JetPack 7.2
   - Jetson Linux 39.2
@@ -87,7 +87,7 @@ seeed-jetson-developer
 Seeed Jetson DevelopTool で **Flash Center** を開きます。
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-flash-center.png" style={{width:800, height:'auto'}} alt="アプリケーション起動後の Flash Center UI 画面"/>
 </div>
 
 ### ステップ 3: 正確なデバイスと JetPack 7.2 イメージを選択する
@@ -95,7 +95,7 @@ Seeed Jetson DevelopTool で **Flash Center** を開きます。
 正確な Seeed 製品またはキャリアボード構成を選択し、そのターゲットで利用可能な場合は **L4T 39.2 / JetPack 7.2** を選択します。
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-select-device.png" style={{width:800, height:'auto'}} alt="デバイスと JetPack 7.2 イメージを選択する Flash Center 画面"/>
 </div>
 
 :::caution
@@ -113,7 +113,7 @@ Seeed Jetson DevelopTool で **Flash Center** を開きます。
 **Download / Extract BSP** をクリックします。DevelopTool はファームウェアパッケージをダウンロードし、ダウンロードの再開をサポートし、提供されている場合はチェックサムを検証し、BSP を展開します。
 
 <div style={{textAlign:'center'}}>
-  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}}/>
+  <img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/flash-step1-prepare-bsp.png" style={{width:800, height:'auto'}} alt="BSP のダウンロード、検証、展開を示す Flash Center 画面"/>
 </div>
 
 ダウンロードの検証または展開に失敗した場合は、先へ進まないでください。DevelopTool が再開できないことを確認してから、不完全なパッケージのみを削除してください。

@@ -1,6 +1,6 @@
 ---
 description: この記事では、NVIDIA Jetson Orin NX/Nano モジュールをサポートする A608 キャリアボードに JetPack オペレーティングシステムを書き込む方法について、詳細なガイドを提供します。前提条件や強制リカバリモードへの移行から、システムイメージとドライバのダウンロード、最終的に NVMe SSD、USB フラッシュドライブ、または SD カードへ OS をフラッシュする手順までを網羅し、ユーザーがシステムのインストールと起動を問題なく完了できるようにします。
-title: A608 キャリアボード
+title: A608 Jetson キャリアボードに JetPack OS を書き込む
 keywords:
   - Edge
   - reComputer
@@ -19,7 +19,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 # JetPack OS を A608 キャリアボードにフラッシュする (NVIDIA Jetson Orin NX/Nano 対応)
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/A608CB.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/A608CB.jpg" alt="Jetson Orin NX/Nano での JetPack OS フラッシュ用 A608 キャリアボード概要" /></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/Jetson-A608-Carrier-Board-for-Orin-NX-Orin-Nano-Series-p-5853.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong></a>
@@ -75,7 +75,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 **ステップ 3.** GH1.25MM ロッキング端子線を使用して Recovery の pin1 と pin2 を短絡させ、リカバリモードに入るようにします。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/hardware_connection.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/hardware_connection.png" alt="A608 キャリアボードを強制リカバリーモードにするハードウェア接続図" /></div>
 
 **ステップ 4.** デバイスの電源をオンにします。
 
@@ -88,7 +88,7 @@ import JetsonLeadQuote from '@site/src/components/JetsonLeadQuote';
 
 以下の画像は Orin NX 8GB の例です
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/lsusb.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/lsusb.png" alt="A608 キャリアボードが Force Recovery Mode であることを確認するターミナルの lsusb 出力" /></div>
 
 **ステップ 6.** 短絡用のワイヤを取り外します
 
@@ -102,13 +102,13 @@ import TabItem from '@theme/TabItem';
 
 **ステップ 1.** ホスト PC 上で [Download](https://developer.nvidia.com/embedded/jetson-linux-r3531) から NVIDIA ドライバをダウンロードします。必要なドライバは以下のとおりです。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/nvidia_driver.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/nvidia_driver.png" alt="A608 Force Recovery Mode ワークフローの NVIDIA ドライバインストール画面" /></div>
 
 **ステップ 2.** [Download](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZ5nv2iWBQlIvPq7_aTQiucBp_HUwDmFNgkBMR04SI_teg?e=wseTuy) から周辺機器ドライバをダウンロードし、すべてのドライバを同じフォルダに入れます。
 
 同じフォルダ内に 3 つの圧縮ファイルが表示されます。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/drivers.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/drivers.png" alt="A608 キャリアボードの強制リカバリーモード用ドライバー選択リスト" /></div>
 
 **ステップ 3.** システムイメージを準備します。
 
@@ -153,7 +153,7 @@ cp -r ./608_jp511/Linux_for_Tegra/* ./Linux_for_Tegra/
 
 フラッシュ処理が正常に完了すると、次のような出力が表示されます。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/flash.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/flash.png" alt="A608 キャリアボードの強制リカバリーモード向けフラッシュコマンドのターミナル出力" /></div>
 
 フラッシュ後、Jetson デバイスの電源を再投入し、システムにログインします。
 </TabItem>
@@ -162,13 +162,13 @@ cp -r ./608_jp511/Linux_for_Tegra/* ./Linux_for_Tegra/
 ここでは NVIDIA L4T 35.4.1 を使用して、Jetson Orin NX モジュールを搭載した A608 キャリアボードに Jetpack 5.1.2 をインストールします。
 
 **ステップ 1.** ホスト PC 上で [Download](https://developer.nvidia.com/embedded/jetson-linux-r3541) から NVIDIA ドライバをダウンロードします。必要なドライバは以下のとおりです。
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" alt="ステップ 5.1.2 P1 A608 Force Recovery モードのハードウェア接続" /></div>
 
 **ステップ 2.** [Download](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZcvwwGTgLBBq_M_pAa2tmEB-pZmFQraF9v9JcdiqcRbLA?e=Px98MO) から周辺機器ドライバをダウンロードし、すべてのドライバを同じフォルダに入れます。
 
 同じフォルダ内に 3 つの圧縮ファイルが表示されます。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P2.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P2.png" alt="ステップ 5.1.2 P2 A608 Force Recovery モードのハードウェア接続" /></div>
 
 **ステップ 3.** システムイメージを準備します。
 
@@ -212,7 +212,7 @@ cp -r ./608_jp512/Linux_for_Tegra/* ./Linux_for_Tegra/
 
 フラッシュ処理が正常に完了すると、次のような出力が表示されます。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" alt="ステップ 5.1.2 P3 A608 Force Recovery モードのハードウェア接続" /></div>
 
 フラッシュ後、Jetson デバイスの電源を再投入し、システムにログインします。
 
@@ -223,13 +223,13 @@ cp -r ./608_jp512/Linux_for_Tegra/* ./Linux_for_Tegra/
 ここでは NVIDIA L4T 36.3 を使用して、Jetson Orin NX モジュールを搭載した A608 キャリアボードに Jetpack 6.0 をインストールします。
 
 **ステップ 1.** ホスト PC 上で [Download](https://developer.nvidia.com/embedded/jetson-linux-r363) から NVIDIA ドライバをダウンロードします。必要なドライバは以下のとおりです。
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" alt="ステップ 5.1.2 P1 A608 キャリアボードのリカバリーモード設定画面" /></div>
 
 **ステップ 2.** [Download](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EZdUUKln2yBKhPS8yegaLzMBWZm2MtIaFnHbFYkwazArzA?e=blzKtI) から周辺機器ドライバをダウンロードし、すべてのドライバを同じフォルダに入れます。
 
 同じフォルダ内に 3 つの圧縮ファイルが表示されます。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/6.0.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/6.0.png" alt="A608 キャリアボード用の JetPack 6.0 リカバリモード設定画面" /></div>
 
 **ステップ 3.** システムイメージを準備します。
 
@@ -257,7 +257,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 フラッシュ処理が正常に完了すると、次のような出力が表示されます。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" alt="ステップ 5.1.2 P3 A608 キャリアボードのリカバリーモード設定画面" /></div>
 
 フラッシュ後、Jetson デバイスの電源を再投入し、システムにログインします。
 
@@ -268,13 +268,13 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 ここでは、NVIDIA L4T 36.4 を使用して、Jetson Orin NX モジュールを搭載した A608 キャリアボードに Jetpack 6.1 をインストールします。
 
 **Step 1.** ホスト PC 上で [NVIDIA ドライバ](https://developer.nvidia.com/embedded/jetson-linux-r3640) をダウンロードします。必要なドライバは以下のとおりです。
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P1.png" alt="ステップ 5.1.2 P1 A608 キャリアボードのリカバリーモード設定画面" /></div>
 
 **Step 2.** [周辺機器ドライバ](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EVrGntfS1wxHhrgnwGeHQmQBtQ0gvHj4udkREIDIACvFDw?e=5B07Za) をダウンロードし、すべて同じフォルダに入れます。
 
 同じフォルダ内に 3 つの圧縮ファイルが表示されます。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/a608_jp6.1.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/a608_jp6.1.png" alt="A608 JetPack 6.1 強制リカバリーモードフラッシュ画面" /></div>
 
 **Step 3.** システムイメージを準備します。
 
@@ -301,7 +301,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 フラッシュ処理が成功すると、次のような出力が表示されます。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" alt="ステップ 5.1.2 P3 A608 キャリアボードのリカバリーモード設定画面" /></div>
 
 フラッシュ後、Jetson デバイスの電源を再投入し、システムにログインします。
 
@@ -312,13 +312,13 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 ここでは、NVIDIA L4T 36.4.3 を使用して、Jetson Orin NX モジュールを搭載した A608 キャリアボードに Jetpack 6.2 をインストールします。
 
 **Step 1.** ホスト PC 上で [NVIDIA ドライバ](https://developer.nvidia.com/embedded/jetson-linux-r3643) をダウンロードします。必要なドライバは以下のとおりです。
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/jp6.2.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/jp6.2.png" alt="A608 用の JetPack 6.2 強制リカバリモード設定画面" /></div>
 
 **Step 2.** [周辺機器ドライバ](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/EYGdRLSx_oxDjagkG2J6GTYBB9TDLvTKagnRfQcbz6gplA?e=sswKna) をダウンロードし、すべて同じフォルダに入れます。
 
 同じフォルダ内に 3 つの圧縮ファイルが表示されます。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/jp62_files.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/jp62_files.png" alt="A608 キャリアボードの強制リカバリモード用 JP6.2 ファイル一覧" /></div>
 
 **Step 3.** システムイメージを準備します。
 
@@ -343,7 +343,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 フラッシュ処理が成功すると、次のような出力が表示されます。
 
-<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" /></div>
+<div align="center"><img width="{800}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/5.1.2_P3.png" alt="ステップ 5.1.2 P3 A608 キャリアボードのリカバリーモード設定画面" /></div>
 
 フラッシュ後、Jetson デバイスの電源を再投入し、システムにログインします。
 

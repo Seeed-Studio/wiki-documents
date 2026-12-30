@@ -1,5 +1,5 @@
 ---
-description: reComputer Rugged J401 的硬件和接口使用
+description: reComputer Rugged J401 Jetson 硬件与接口使用说明涵盖 M12 连接器、IP66 防护、抗振动以及面向恶劣户外项目的扩展能力。
 title: reComputer Rugged J401 硬件和接口使用
 keywords:
   - reComputer Rugged
@@ -34,17 +34,17 @@ import {ruggedJ401DocNav} from '@site/src/data/jetson/productDocNavigation';
 ## 硬件总览
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw1.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw1.png" alt="reComputer Rugged J401 硬件概览视图 1"/>
   <p>侧视图 1</p>
 </div>
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw2.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw2.png" alt="reComputer Rugged J401 硬件概览视图 2"/>
   <p>侧视图 2</p>
 </div>
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw3.png"/>
+  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged_J401/hardware_veiw3.png" alt="reComputer Rugged J401 硬件概览视图 3"/>
   <p>底视图</p>
 </div>
 
@@ -338,7 +338,7 @@ done
 
 ### 硬件连接
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged/poe_connect.png" alt="" />
+  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged/poe_connect.png" alt="reComputer Rugged J401 PoE 线缆连接设置" />
 </div>
 
 ### 启用 PoE 输出
@@ -489,7 +489,7 @@ timeout 20 gst-launch-1.0 -v rtspsrc location="rtsp://<user>:<password>@192.168.
 ```
 
 <div align="center">
-  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged/rugged_poe.png" alt="" />
+  <img width="1000" src="https://files.seeedstudio.com/wiki/rugged/rugged_poe.png" alt="用于 X11/Xv 路径的 reComputer Rugged J401 PoE 加固连接器" />
 </div>
 
 对于 H.264 相机，请使用 `rtph264depay ! h264parse` 来替代 `rtph265depay ! h265parse`；其余管线保持不变。

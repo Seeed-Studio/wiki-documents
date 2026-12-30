@@ -1,5 +1,5 @@
 ---
-title: "5.1 ロボットの動きの推定：ビジュアルオドメトリとLiDAR慣性オドメトリ"
+title: "Jetson ロボットの運動推定：視覚オドメトリと LiDAR 慣性オドメトリ"
 description: "移動ロボットのフルスタック講座：5.1 ロボットの動きの推定：ビジュアルオドメトリとLiDAR慣性オドメトリ"
 keywords:
   - reComputer

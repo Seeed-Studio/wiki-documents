@@ -89,7 +89,7 @@ enable-active-high
 
 ここから、次のような非常に重要な関係性を導くことができます：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_device_tree/devicetree_flow2.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_device_tree/devicetree_flow2.png" alt="PCIe/NVMe 設定例を示すデバイスツリーのフロー図"/></div>
 
 つまり、**ブートログは結果を示しており、その結果を生み出す重要な設定ソースのひとつが Device Tree である** ということです。
 
@@ -253,7 +253,7 @@ grep -n "pcie" running.dts
 grep -n "usb" running.dts
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_device_tree/running_devicetree.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_device_tree/running_devicetree.png" alt="現在アクティブなデバイスツリーを確認するコマンドライン出力"/></div>
 
 デバイスツリーをデバッグする際に本当に確認すべきなのは、どの DTS を変更したかだけでなく、システムが実際にその変更済みバージョンを読み込んでいるかどうかです。
 

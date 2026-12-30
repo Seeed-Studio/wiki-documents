@@ -1,6 +1,6 @@
 ---
 description: この FAQ では、Seeed Jetson デバイスを JetPack 7.2 にアップグレードした後に、Intel AX210/AX200 および Realtek RTL8852BE のドライバインストール、ファームウェアの解凍、検証手順を含め、サポートされる Wi-Fi モジュールを復旧する方法を説明します。
-title: JetPack 7.2 無線モジュールセットアップガイド
+title: Seeed Jetson JetPack 7.2 Wi-Fi モジュール設定ガイド
 keywords:
   - Jetson
   - JetPack 7.2
@@ -513,7 +513,7 @@ lsmod | grep -E 'iwl|rtw89'
 次の AX210 の結果は、修復後に Wi-Fi が有効になった最終状態を示しています：
 
 <div align="center">
-  <img width="800" src="https://files.seeedstudio.com/wiki/AX210Wi-Fi/jp72-ax210.png" />
+  <img width="800" src="https://files.seeedstudio.com/wiki/AX210Wi-Fi/jp72-ax210.png" alt="JetPack 7.2 で AX210 ワイヤレスモジュールが読み込まれていることを確認するターミナル出力" />
 </div>
 
 ## トラブルシューティング

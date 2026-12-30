@@ -1,5 +1,5 @@
 ---
-title: "1.4 Primeiros passos com ROS 2 Humble"
+title: "Início rápido do ROS 2 Humble no Jetson para robôs móveis"
 description: "Curso full-stack de robótica móvel: 1.4 Primeiros passos com ROS 2 Humble"
 keywords:
   - reComputer

@@ -1,6 +1,6 @@
 ---
 draft: true
-description: Getting Started with reComputer Mini J401 v2
+description: "reComputer Mini J401 v2 is a compact Jetson carrier board with shared I/O, letting you choose J401 or J4012 modules for AI workloads, memory, and power budgets."
 title: Getting Started with reComputer Mini J401 v2
 keywords:
   - reComputer Mini

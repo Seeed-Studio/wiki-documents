@@ -1,5 +1,5 @@
 ---
-title: "8.1 云台电机控制与主动目标跟踪"
+title: "NVIDIA Jetson PTZ 云台电机控制与主动目标跟踪"
 description: "移动机器人全栈课程：8.1 云台电机控制与主动目标跟踪"
 keywords:
   - reComputer

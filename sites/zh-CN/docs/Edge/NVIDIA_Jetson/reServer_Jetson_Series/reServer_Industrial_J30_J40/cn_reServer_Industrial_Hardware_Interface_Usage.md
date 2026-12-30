@@ -1,5 +1,5 @@
 ---
-description: reServer Industrial 硬件接口使用
+description: reServer Industrial J30/J40 Jetson 系统配备 2 个 2.5 英寸 SATA 托架、五个以太网端口、RS232/422/485、CAN、USB3.1 和隔离 DI/DO，适用于无风扇视频分析。
 title: reServer Industrial 硬件接口使用
 keywords:
   - reServer
@@ -19,9 +19,9 @@ import TabItem from '@theme/TabItem';
 
 # 硬件与接口使用
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/2.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/2.jpg" alt="文件 2：reServer 硬件与接口使用概览"/></div>
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/3.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reServer-Industrial/3.jpg" alt="文件 3：reServer 硬件与接口使用端口标签"/></div>
 
 reServer Industrial 配备 2 个 2.5" SATA HDD/ SSD 硬盘位，可在视频分析应用中轻松存储数百段本地视频录像。同时，它还提供多种连接选项，包括 5 个 RJ-45 以太网端口、1 个 RS232/422/485、4 路隔离 DI/DO、1 路 CAN、4× USB3.1。无风扇设计配合多样化的安装方式，可在 -20 至 60 ℃ 范围内部署，非常适合更为严苛的环境和更重的负载。
 
@@ -49,7 +49,7 @@ reServer Industrial 具有 5 个 RJ45 GbE 端口，其中 4 个为 PoE PSE 端�
 
 reServer Industrial 上有 5 个以太网端口，规格为 10/100/1000Mbps，其中 4 个端口支持 PSE 802.3 af 15 W，您可以将 PoE 摄像头直接连接到这些端口（LAN1-LAN4）。这些端口通过 PCIe 转以太网（LAN7430-I/Y9X）模块连接。然而，最左侧剩余的以太网端口（LAN0）仅用于连接到路由器以访问互联网。
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reServer-Industrial/5.jpg"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reServer-Industrial/5.jpg" alt="文件 5：reServer Gigabit Ethernet RJ45 连接器特写"/></div>
 
 每个以太网端口上有 2 个 LED（绿色和黄色），其指示含义如下
 
@@ -133,7 +133,7 @@ reServer Industrial 上有 5 个以太网端口，规格为 10/100/1000Mbps，�
 
 reServer Industrial 支持 2 个 SATA 2.5" HDD/SSD，并配备 SATA 数据和电源连接器。您可以按如下方式连接 HDD/ SSD
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/23.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/23.jpg" alt="文件 23：reServer SATA 连接器与存储接口"/></div>
 
 ### 使用方法
 
@@ -143,7 +143,7 @@ reServer Industrial 支持 2 个 SATA 2.5" HDD/SSD，并配备 SATA 数据和电
 lsblk
 ```
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/28.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/28.png" alt="文件 28：reServer SATA 使用命令终端输出"/></div>
 
 ## RTC
 
@@ -155,13 +155,13 @@ reServer Industrial 提供 2 种不同方式连接 RTC 电池
 
 将一颗 **3V CR1220 纽扣电池** 连接到板上的 RTC 插座，如下图所示。请确保电池的 **正极 (+)** 朝上
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/6.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/6.jpg" alt="文件 6：reServer 连接概览接口图"/></div>
 
 - 方法 2：
 
 将一颗带 JST 连接器的 **3V CR2302 纽扣电池** 连接到板上的 2 针 1.25mm JST 插座，如下图所示
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/7.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reServer-Industrial/7.jpg" alt="文件 7：reServer 连接概览接线图"/></div>
 
 ### 使用方法
 
@@ -171,7 +171,7 @@ reServer Industrial 提供 2 种不同方式连接 RTC 电池
 
 - **步骤 3：** 在 Ubuntu 桌面上，点击右上角的下拉菜单，导航到 `Settings > Date & Time`，通过以太网线连接到网络，并选择 **Automatic Date & Time** 以自动获取日期/时间
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/13.png" alt="文件 13：reServer 使用命令输出截图"/></div>
 
 :::note
 如果尚未通过以太网连接到互联网，可以在此手动设置日期/时间
@@ -185,7 +185,7 @@ sudo hwclock
 
 您将看到类似如下的输出，这并不是正确的日期/时间
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/14.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/14.png" alt="文件 14：reServer 使用配置终端截图"/></div>
 
 - **步骤 5：** 通过输入以下命令，将硬件时钟时间更改为当前系统时钟时间
 
@@ -273,11 +273,11 @@ sudo systemctl status hwtosys.service
 
 - **步骤 1：** 拆下预装 SSD 的固定螺丝
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/8.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/8.jpg" alt="文件 8：reServer 连接概览硬件照片"/></div>
 
 - **步骤 2：** 将 SSD 从 SSD 连接器中滑出以移除
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/9.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/9.jpg" alt="文件 9：reServer 连接概览线缆布局图"/></div>
 
 - **步骤 3：** 插入新的 SSD 并重新拧紧螺丝
 
@@ -310,19 +310,19 @@ reServer Industrial 配备了一个 mini PCIe 接口，支持 4G 和 LoRa 模块
 
 - **步骤 2：** 拆下预装的支柱。只有在使用 M.2 Key B 接口时才需要这个支柱
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/10.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/10.jpg" alt="文件 10：reServer 4G 模块连接概览图"/></div>
 
 - **步骤 3：** 将 4G 模块插入 mini PCIe 插槽，使用预装的螺丝并拧紧到 2 个螺丝孔上，以固定 4G 模块
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/11.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/11.jpg" alt="文件 11：reServer 4G 模块 SIM 与天线连接布局"/></div>
 
 - **步骤 4：** 将天线连接到标有 **MAIN** 的天线接口。这里需要使用 IPEX 接头
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/12.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/12.jpg" alt="文件 12：reServer 4G 模块硬件连接照片"/></div>
 
 - **步骤 5：** 将支持 4G 的 nano SIM 卡插入板卡上的 SIM 卡槽，确保 SIM 卡的金属面朝上。将卡完全推入，直到顶到内部弹簧并弹回，即可锁定到位。
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/13.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/13.jpg" alt="文件 13：reServer 4G 模块连接概览终端输出"/></div>
 
 :::note
 如果你想取出 SIM 卡，向内按压 SIM 卡以顶到内部弹簧，这样 SIM 卡就会从卡槽中弹出
@@ -330,7 +330,7 @@ reServer Industrial 配备了一个 mini PCIe 接口，支持 4G 和 LoRa 模块
 
 - **步骤 6：** 在 **J8（控制和 UART）排针** 上的 **SIM_MUX_SEL** 和 **GND** 引脚之间添加一个跳线帽
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/14.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/14.jpg" alt="文件 14：reServer 4G 模块连接概览命令截图"/></div>
 
 - **步骤 6：** 给板卡上电
 
@@ -351,7 +351,7 @@ echo 1 > value
 
 对于 EC25 模块，板卡启动后 LED2 会立即亮起绿色。对于 EC20 模块，在按照上述说明复位模块之后，LED2 会亮起绿色
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/15.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/15.jpg" alt="文件 15：reServer 4G 模块测试拨号 AT 命令终端"/></div>
 
 - **步骤 2：** 安装 minicom
 
@@ -370,11 +370,11 @@ sudo minicom -D /dev/ttyUSB2 -b 115200
 
 - **步骤 5：** 输入命令 **"AT"** 并按回车。如果你看到响应为 "OK"，说明 4G 模块工作正常
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/22.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/22.jpg" alt="文件 22：reServer 4G 模块测试拨号命令输出"/></div>
 
 - **步骤 6：** 输入命令 **"ATI"** 来查看模块信息
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/23.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/23.png" alt="文件 23：reServer 4G 模块拨号测试成功输出"/></div>
 
 - **步骤 7：** 为了测试模块，输入以下命令拨打另一个电话号码
 
@@ -384,7 +384,7 @@ ATD<phone_number>;
 
 你将会看到如下输出
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/24.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/24.jpg" alt="文件 24：reServer 4G 模块拨号测试配置截图"/></div>
 
 如果输入的电话号码能够接到来电，则说明模块工作正常
 
@@ -400,7 +400,7 @@ ATD<phone_number>;
 AT+CGDCONT=1,"IP","YOUR_APN"
 ```
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/89.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/89.jpg" alt="文件 89：reServer 4G 模块互联网连接命令输出"/></div>
 
 连接成功后，它应输出 **OK**，如上图所示
 
@@ -416,7 +416,7 @@ AT+CFUN=1,1
 
 - **步骤 4：** 输入 **ifconfig**，你会在 **usb0** 接口上看到一个 IP 地址
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/93.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/93.png" alt="文件 93：reServer 4G 模块互联网连接状态截图"/></div>
 
 - **步骤 5：** 你可以尝试按如下方式 ping 一个网站，以检查是否具有互联网连接
 
@@ -424,7 +424,7 @@ AT+CFUN=1,1
 ping -I usb0 www.bing.com -c 5
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/94.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/94.png" alt="文件 94：reServer 4G 模块互联网连接终端输出"/></div>
 
 ##### EC20 模块
 
@@ -448,11 +448,11 @@ AT+CGDCONT=1,"IP","YOUR_APN"
 
 - **步骤 6：** 输入 **ifconfig**，你会在 **usb1** 接口上看到一个 IP 地址
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/90.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/90.jpg" alt="文件 90：reServer 4G 模块互联网连接测试结果"/></div>
 
 - **步骤 7：** 你可以尝试按如下方式 ping 一个 URL，以检查是否具有互联网连接
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/92.png"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/92.png" alt="文件 92：reServer 4G 模块互联网连接配置"/></div>
 
 #### 4G 模块使用 - 连接到 GPS
 
@@ -495,11 +495,11 @@ $GPVTG,,T,,M,,N,,K,N*2C
 
 - **步骤 2：** 将 LoRa 模块插入 mini PCIe 插槽，并使用预装的螺丝拧紧到 2 个螺丝孔上，以固定 LoRa 模块
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/16.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/16.jpg" alt="文件 16：reServer LoRa 模块连接概览图"/></div>
 
 - **步骤 3：** 将天线连接到天线接口。这里需要使用 IPEX 接头
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/17.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/17.jpg" alt="文件 17：reServer LoRa 模块天线与硬件连接布局"/></div>
 
 :::note
 确保在 **J8（控制和 UART）排针** 上的 **SIM_MUX_SEL** 和 **GND** 引脚之间没有跳线帽。该跳线帽只在使用 4G 模块时才需要
@@ -519,7 +519,7 @@ i2cdetect -r -y 7
 
 如果你看到如下输出，说明系统已经检测到该模块
 
-<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/29.png"/></div>
+<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/29.png" alt="文件 29：reServer LoRa RF 测试命令终端输出"/></div>
 
 - **步骤 2：** 输入以下命令来编译并构建 LoRa 信号发送工具
 
@@ -534,7 +534,7 @@ sudo ./test_loragw_hal_tx -r 1250 -m LORA -f 867.1 -s 12 -b 125 -n 1000 -z 100 -
 
 如果你看到如下结果，并且 LoRa 模块上的 LED 变为红色，则表示模块正在成功发送射频信号
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/78.jpg"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/78.jpg" alt="文件 78：reServer LoRa RF 测试配置截图"/></div>
 
 要停止发送，你可以在键盘上按 **CTRL + C**。
 
@@ -571,31 +571,31 @@ sudo ./lora_pkt_fwd -c global_conf.json.sx1250.EU868.USB
 
 运行上述命令后，你会看到如下输出，最后一行会显示 **concentrator EUI** 信息。请保存好这条信息，因为我们稍后在使用 TTN 配置网关时会用到它
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/79.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/79.jpg" alt="文件 79：reServer USB EU868 模块硬件连接图"/></div>
 
 - **步骤 3：** 访问 [此 URL](https://console.cloud.thethings.network) 进入 TTN 控制台，并选择你所在的区域
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/80.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/80.png" alt="reServer USB EU868 模块连接示意图 1"/></div>
 
 - **步骤 4：** 如果你已经有账号，请登录；如果还没有账号，请注册一个新账号
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/81.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/81.png" alt="reServer USB EU868 模块连接示意图 2"/></div>
 
 - **步骤 5：** 点击 **Go to gateways**
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/82.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/82.png" alt="reServer USB EU868 模块连接示意图 3"/></div>
 
 - **步骤 6：** 点击 **+ Register gateway**
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/83.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/83.png" alt="reServer USB EU868 模块连接示意图 4"/></div>
 
 - **步骤 7：** 在 **Gateway EUI** 部分输入之前获取到的 **Concentrator EUI**，然后点击 **Confirm**
 
-<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/84.jpg"/></div>
+<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/84.jpg" alt="reServer USB EU868 模块连接示意图 5"/></div>
 
 - **步骤 8：** 根据你正在使用的 LoRa 模块输入 **Frequency plan**。这里我们使用的是该模块的 US915 版本，因此选择 **United Stated 902-928 MHz, FSB 2 (used by TTN)**。之后点击 **Register gateway**
 
-<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/85.jpg"/></div>
+<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/85.jpg" alt="reServer USB EU868 模块连接示意图 6"/></div>
 
 :::note
 **Gateway ID** 已经为你自动填写。不过，你可以将其更改为任意你喜欢的内容。**Gateway name** 不是必填项，不过你也可以根据自己的喜好填写
@@ -603,7 +603,7 @@ sudo ./lora_pkt_fwd -c global_conf.json.sx1250.EU868.USB
 
 - **步骤 9：** 在网关的主主页上记下 **Gateway Server Address**
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/86.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/86.jpg" alt="reServer USB EU868 模块连接示意图 7"/></div>
 
 - **步骤 9：** 在 reTerminal Industrial 上，编辑我们之前与 **lora_pkt_fwd** 命令一起使用的 **global_conf_json** 文件。这里你需要按如下方式更改 **gateway_ID**、**server_address**、**serv_port_up** 和 **serv_port_down** 选项
 
@@ -612,7 +612,7 @@ sudo ./lora_pkt_fwd -c global_conf.json.sx1250.EU868.USB
   - serv_port_up: 1700
   - serv_port_down: 1700
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/87.png"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/87.png" alt="reServer USB EU868 模块连接示意图 8"/></div>
 
 - **步骤 10：** 重新运行数据包转发器
 
@@ -622,7 +622,7 @@ sudo ./lora_pkt_fwd -c global_conf.json.sx1250.US915
 
 如果你看到如下输出，则表示设备已成功连接到 TTN
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/88.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/88.jpg" alt="reServer USB EU868 模块连接示意图 9"/></div>
 
 ## M.2 Key B
 
@@ -634,19 +634,19 @@ reServer Industrial 配备了一个 M.2 Key B 接口，支持 4G 和 5G 模块�
 
 - **步骤 2：** 确保支柱已安装到位，然后卸下支柱上的顶端螺丝
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/18.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/18.jpg" alt="reServer 5G 模块连接概览图 1"/></div>
 
 - **步骤 2：** 将 5G 模块滑入 M.2 Key B 插槽，并拧上支柱螺丝以固定 5G 模块（此处说明支柱）
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/19.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/19.jpg" alt="reServer 5G 模块连接概览图 2"/></div>
 
 - **步骤 3：** 将 4 根天线连接到模块上的天线连接器。这里你需要使用 IPEX 4 连接器
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/20.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/20.jpg" alt="reServer 5G 模块连接概览图 3"/></div>
 
 - **步骤 4：** 将支持 5G 的 nano SIM 卡插入板子上的 SIM 卡槽，确保 SIM 卡的金属面朝下。这里需要将卡完全插入，使其在碰到内部弹簧后弹回并锁定到位。
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/13.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/13.jpg" alt="reServer 5G 模块连接概览图 4"/></div>
 
 :::note
 如果你想取出 SIM 卡，向内按压卡片以触发内部弹簧，这样 SIM 卡就会从卡槽中弹出
@@ -702,7 +702,7 @@ reServer Industrial 配备了一个 M.2 Key B 接口，支持 4G 和 5G 模块�
 
 执行完上述操作后，LED2 会亮起绿色
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/15.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/15.jpg" alt="reServer 5G 模块测试拨号终端截图 1"/></div>
 
 - **步骤 2：** 安装 minicom
 
@@ -719,11 +719,11 @@ sudo minicom -D /dev/ttyUSB2 -b 115200
 
 - **步骤 4：** 输入命令 **"AT"** 并按回车。如果你看到响应为 "OK"，则说明 5G 模块工作正常
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/107.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/107.png" alt="reServer 5G 模块测试拨号终端截图 2"/></div>
 
 - **步骤 6：** 输入命令 **"ATI"** 来查看模块信息
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/108.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/108.png" alt="reServer 5G 模块测试拨号终端截图 3"/></div>
 
 - **步骤 7：** 为了测试模块，输入以下命令拨打另一个电话号码
 
@@ -733,7 +733,7 @@ ATD<phone_number>;
 
 然后你会看到如下输出
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/109.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/109.png" alt="reServer 5G 模块测试拨号终端截图 4"/></div>
 
 ### 5G 模块使用 - 连接到互联网
 
@@ -743,7 +743,7 @@ ATD<phone_number>;
 
 reServer Industrial 支持 4 路数字输入和 4 路数字输出通道，全部采用光耦隔离，可有效保护主板免受电压尖峰或其他电气干扰的影响。在同一连接器上还有一个 CAN 接口，我们将在本 wiki 的后面进行讨论
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/37.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/37.png" alt="reServer DI/DO 接口连接概览"/></div>
 
 ### DI/ DO 引脚分配表
 
@@ -856,7 +856,7 @@ reServer Industrial 支持 4 路数字输入和 4 路数字输出通道，全部
 
 你可以按照下图为 DI 进行连接。最好在 DI 线上串联一个电阻。这里我们测试时在 DI1 引脚上连接了一个 4.7kΩ 电阻。
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/38.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/38.png" alt="带接线端子的 reServer DI 连接概览"/></div>
 
 ### DI 使用方法
 
@@ -902,7 +902,7 @@ gpioinfo gpiochip0
 ```
 根据 BGA 编号找到对应的 **line offset**。DI1 的 **line offset** 为 `105`。
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/reserver-di.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/reserver-di.jpg" alt="reServer DI 使用的终端测试输出"/></div>
 
 
 :::note
@@ -925,7 +925,7 @@ sudo gpioget gpiochip0 105
 
 你可以按照下图为 DO 进行连接。最好在 DO 线上串联一个电阻。这里我们使用了 4.7kΩ 电阻进行测试。
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/39.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/39.png" alt="带接线端子的 reServer DO 连接概览"/></div>
 
 ### DO 使用方法
 
@@ -969,7 +969,7 @@ gpioinfo gpiochip0
 ```
 根据 BGA 编号找到对应的 **line offset**。DO1 的 **line offset** 为 `51`。
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/reserver-do.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/reserver-do.jpg" alt="reServer DO 使用的终端测试输出"/></div>
 
 
 
@@ -1003,7 +1003,7 @@ reServer Industrial 具有一个 CAN 接口，支持 5Mbps 速率的 CAN FD（�
 
 要测试并与 CAN 总线进行通信，请将 USB 转 CAN 适配器连接到板上的 CAN 接口，如下图所示。
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/40.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/40.png" alt="reServer USB 转 CAN 适配器连接概览"/></div>
 
 这里我们使用了在 Bazaar 上提供的 [USB to CAN Analyzer Adapter with USB Cable](https://www.seeedstudio.com/USB-CAN-Analyzer-p-2888.html)。
 
@@ -1023,23 +1023,23 @@ sudo ip link set can0 up
 
 - **步骤 4：** 在终端中输入 **ifconfig**，你将看到 CAN 接口已启用
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/41.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/41.png" alt="reServer USB 转 CAN 适配器使用截图 1"/></div>
 
 - **步骤 5：** 打开你之前安装的 CAN 软件。在本例中，我们将打开根据所用 CAN 适配器安装的软件。
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/42.jpg"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/42.jpg" alt="reServer USB 转 CAN 适配器使用截图 2"/></div>
 
 - **步骤 6：** 将 USB 转 CAN 适配器连接到 PC，并通过 Windows 搜索栏搜索打开 **Device Manager**。现在你会在 **Ports (COM & LPT)** 下看到已连接的适配器。记下这里列出的串口。根据下图，串口为 **COM9**。
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/43.png"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/43.png" alt="reServer USB 转 CAN 适配器使用截图 3"/></div>
 
 - **步骤 7：** 打开 CAN 软件，点击 **COM** 部分旁边的 **Refresh**，点击下拉菜单并根据已连接的适配器选择串口。保持 **COM bps** 为默认值并点击 **Open**。
 
-<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/44.jpg"/></div>
+<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/44.jpg" alt="reServer USB 转 CAN 适配器使用截图 4"/></div>
 
 - **步骤 8：** 保持 **Mode** 和 **CAN bps** 为默认值，将 **Type** 更改为 **Standard frame** 并点击 **Set and Start**
 
-<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/45.png"/></div>
+<div align="center"><img width ="250" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/45.png" alt="reServer USB 转 CAN 适配器使用截图 5"/></div>
 
 - **步骤 9：** 在 reServer Industrial 上执行以下命令，将 CAN 信号发送到 PC
 
@@ -1049,7 +1049,7 @@ cansend can0 123#abcdabcd
 
 现在你会看到软件接收到上述信号，如下图所示
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/46.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/46.png" alt="reServer USB 转 CAN 适配器使用截图 6"/></div>
 
 - **步骤 10：** 在 reServer Industrial 上执行以下命令，等待从 PC 接收 CAN 信号
 
@@ -1059,11 +1059,11 @@ candump can0 &
 
 - **步骤 11：** 在 CAN 软件上点击 **Send a single frame**
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/47.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/47.png" alt="reServer USB 转 CAN 适配器使用截图 7"/></div>
 
 现在你会看到 reServer Industrial 收到了该信号，如下所示
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png" alt="USB 转 CAN 适配器已连接到 reServer Industrial 以使用 CAN"/></div>
 
 #### 与 reTerminal DM 的接线概览
 
@@ -1071,7 +1071,7 @@ candump can0 &
 
 参考下图，通过 CAN 连接 reServer Industrial 和 reTerminal DM
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/49.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/49.png" alt="reServer Industrial 与 reTerminal DM 的连接概览"/></div>
 
 ### 与 reTerminal DM 的使用方法
 
@@ -1103,7 +1103,7 @@ sudo ip link set can0 up
 
 - **步骤 5：** 如果你在两台设备上都输入 **ifconfig**，你会看到 CAN 接口已启用
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/41.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/41.png" alt="连接到 reTerminal DM 以供使用的 reServer Industrial"/></div>
 
 - **步骤 6：** 在 reTerminal DM 上执行以下命令，等待从 reServer Industrial 接收 CAN 信号
 
@@ -1119,7 +1119,7 @@ cansend can0 123#abcdabcd
 
 现在你会看到 reTerminal DM 收到了如下信息
 
-<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png"/></div>
+<div align="center"><img width ="750" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/50.png" alt="reServer Industrial 与 reTerminal DM 配合使用的接口"/></div>
 
 - **步骤 8：** 重复 **步骤 6 和步骤 7**，但交换设备的角色。使用 reTerminal DM 发送 CAN 信号，并使用 reServer Industrial 接收
 
@@ -1129,7 +1129,7 @@ reServer Industrial 具有一个 DB9 接口，支持 RS232、RS422 和 RS485 通
 
 你可以看到如下所示的 DIP 拨码开关面板：
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/21.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/21.jpg" alt="reServer Industrial 上的 RS232、RS422 和 RS485 接口端口"/></div>
 
 下面的表格根据 DIP 拨码开关的位置解释了不同的模式
 
@@ -1256,7 +1256,7 @@ reServer Industrial 具有一个 DB9 接口，支持 RS232、RS422 和 RS485 通
 
 - **步骤 1：** 访问[这个网站](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)，并根据你电脑的架构下载 Putty
 
-<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/60.png"/></div>
+<div align="center"><img width ="500" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/60.png" alt="RS232/RS422/RS485 接口接线图"/></div>
 
 这里我们根据所使用的电脑选择了 Putty，该电脑是一台 X86 Windows 64 位机器
 
@@ -1266,7 +1266,7 @@ reServer Industrial 具有一个 DB9 接口，支持 RS232、RS422 和 RS485 通
 
 你可以参考 DB9 接口的引脚编号和下表来进行连接
 
-<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/61.png"/></div>
+<div align="center"><img width ="300" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/61.png" alt="reServer Industrial 串行接口的总体连接概览"/></div>
 
 <table>
   <thead>
@@ -1349,7 +1349,7 @@ reServer Industrial 具有一个 DB9 接口，支持 RS232、RS422 和 RS485 通
 
 - **步骤 2：** 这里我们有 2 种方式来设置 DIP 拨码开关：001 模式或 101 模式。每种模式下的开关位置如下所示
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/64.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/64.png" alt="reServer Industrial 的 RS232 连接概览"/></div>
 
 - **步骤 3：** 将 USB 转 RS232 适配器连接到 DB9 接口
 
@@ -1361,7 +1361,7 @@ reServer Industrial 具有一个 DB9 接口，支持 RS232、RS422 和 RS485 通
 
 - **步骤 1：** 你可能需要为所使用的适配器安装驱动程序，或者 Windows 会自动为你安装驱动。通过在 Windows 搜索中输入 **Device Manager** 打开设备管理器，并检查是否可以看到已连接的适配器作为一个 COM 设备。
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/67.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/67.jpg" alt="reServer Industrial 上的 RS232 用法示例"/></div>
 
 - **步骤 2：** 如果你看不到该适配器，则需要根据你使用的适配器安装相应的驱动。通常可以在制造商网站上找到这些驱动。对于我们使用的适配器，你可以访问[此页面](https://www.ugreen.com/pages/download)，搜索型号 **20201** 并下载相应驱动
 
@@ -1370,11 +1370,11 @@ reServer Industrial 具有一个 DB9 接口，支持 RS232、RS422 和 RS485 通
   - Local echo: Force on
   - Local line editing: Force on
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png" alt="reServer Industrial 上的 RS232 串口通信用法"/></div>
 
 - **步骤 4：** 选择 **Session**，在 **Coonection type** 下选择 **Serial**，根据你在 **Device Manager** 中看到的内容设置串口号，保持速率为默认值（9600），然后点击 **Open**
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/71.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/71.jpg" alt="reServer Industrial 上的 RS232 设备配置用法"/></div>
 
 - **步骤 4：** 在 reServer Industrial 终端窗口中输入以下内容，将信号从 reServer Industrial 发送到电脑
 
@@ -1385,7 +1385,7 @@ sudo echo "RS232 message from reServer Industrial" > /dev/ttyTHS0
 
 现在你会在 Putty 上看到这条消息
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/72.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/72.jpg" alt="reServer Industrial 上的 RS232 数据传输用法"/></div>
 
 - **步骤 5：** 在 reTerminal Industrial 终端窗口中输入以下内容，以等待从电脑接收信号
 
@@ -1395,7 +1395,7 @@ sudo cat /dev/ttyTHS0
 
 - **步骤 6：** 在 Putty 中输入任意内容，按下 **ENTER**，它将显示在 reServer Industrial 的终端窗口中
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/73.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/73.png" alt="reServer Industrial 上的 RS232 终端应用用法"/></div>
 
 ### RS422 连接概览
 
@@ -1405,11 +1405,11 @@ sudo cat /dev/ttyTHS0
 
 - **步骤 2：** 这里我们有 2 种方式来设置 DIP 开关。可以设置为 000 模式或 100 模式。每种模式下的开关位置如下所示
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/65.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/65.png" alt="reServer Industrial 的 RS422 连接概览"/></div>
 
 - **步骤 3：** 按如下所示使用跳线将 USB 转 RS422 适配器连接到 DB9 接头。这里我们连接的是上面提到的适配器
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/74.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/74.png" alt="RS422 串口连接图"/></div>
 
 - **步骤 4：** 将另一端连接到 PC 上的一个 USB 端口
 
@@ -1419,7 +1419,7 @@ sudo cat /dev/ttyTHS0
 
 - **步骤 1：** 你可能需要为正在使用的适配器安装驱动程序，或者 Windows 会自动为你安装驱动程序。在 Windows 搜索中输入 **Device Manager** 进入设备管理器，并检查是否可以看到已连接的适配器作为一个 COM 设备。
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/75.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/75.png" alt="reServer Industrial 上的 RS422 串口通信用法"/></div>
 
 - **步骤 2：** 如果你看不到适配器，则需要根据你正在使用的适配器来安装驱动程序。通常可以在制造商网站上找到这些驱动程序。对于我们正在使用的适配器，你可以参考 [this page](https://www.dtechelectronics.com/front/downloads/downloadssearch/user_downloadscat_id/0/search_value/rs485)
 
@@ -1428,11 +1428,11 @@ sudo cat /dev/ttyTHS0
   - Local echo: Force on
   - Local line editing: Force on
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png" alt="reServer Industrial 上的 RS422 数据传输用法"/></div>
 
 - **步骤 4：** 选择 **Session**，在 **Coonection type** 下选择 **Serial**，根据在 **Device Manager** 中看到的内容设置串口号，将 Speed 保持默认值（9600），然后点击 **Open**
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/76.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/76.png" alt="reServer Industrial 上的 RS422 终端应用用法"/></div>
 
 - **步骤 4：** 在 reServer Industrial 终端窗口中输入以下内容，从 reServer Industrial 向 PC 发送信号
 
@@ -1459,11 +1459,11 @@ sudo cat /dev/ttyTHS0
 
 - **步骤 2：** 这里我们有 3 种方式来设置 DIP 开关。可以设置为 010 模式、011 模式或 110 模式。每种模式下的开关位置如下所示
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/66.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/66.png" alt="reServer Industrial 的 RS485 连接概览"/></div>
 
 - **步骤 3：** 按如下所示使用跳线将 USB 转 RS422 适配器连接到 DB9 接头。这里我们连接的是上面提到的适配器
 
-<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/77.png"/></div>
+<div align="center"><img width ="650" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/77.png" alt="RS485 串口连接图"/></div>
 
 - **步骤 4：** 将另一端连接到 PC 上的一个 USB 端口
 
@@ -1473,7 +1473,7 @@ sudo cat /dev/ttyTHS0
 
 - **步骤 1：** 你可能需要为正在使用的适配器安装驱动程序，或者 Windows 会自动为你安装驱动程序。在 Windows 搜索中输入 **Device Manager** 进入设备管理器，并检查是否可以看到已连接的适配器作为一个 COM 设备。
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/75.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/75.png" alt="reServer Industrial 上的 RS485 串口通信用法"/></div>
 
 - **步骤 2：** 如果你看不到适配器，则需要根据你正在使用的适配器来安装驱动程序。通常可以在制造商网站上找到这些驱动程序。对于我们正在使用的适配器，你可以参考 [this page](https://www.dtechelectronics.com/front/downloads/downloadssearch/user_downloadscat_id/0/search_value/rs485)
 
@@ -1482,11 +1482,11 @@ sudo cat /dev/ttyTHS0
   - Local echo: Force on
   - Local line editing: Force on
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/69.png" alt="reServer Industrial 上的 RS485 数据传输用法"/></div>
 
 - **步骤 4：** 选择 **Session**，在 **Coonection type** 下选择 **Serial**，根据在 **Device Manager** 中看到的内容设置串口号，将 Speed 保持默认值（9600），然后点击 **Open**
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/76.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/76.png" alt="reServer Industrial 上的 RS485 终端应用用法"/></div>
 
 - **步骤 4：** 在 reServer Industrial 终端窗口中输入以下内容，从 reServer Industrial 向 PC 发送信号
 
@@ -1549,7 +1549,7 @@ sudo dd if=/dev/$1 of=/dev/null bs=100M count=10
 
 板上有一个绿色 LED，如下图所示。默认情况下，它用作指示设备运行正常的 LED。不过，你也可以通过系统编程来控制该 LED 的开和关
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/22.jpg"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/reServer-Industrial/22.jpg" alt="reServer Industrial 上的可配置 LED 指示灯"/></div>
 
 ### 使用方法
 
@@ -1613,7 +1613,7 @@ jtop
 
 现在 **jtop** 应用将如下所示打开
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/30.png"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/30.png" alt="reServer Industrial 系统性能监控仪表盘"/></div>
 
 - **步骤 4：** 在这里你可以在应用的不同页面之间切换，并探索所有功能！
 
@@ -1621,13 +1621,13 @@ jtop
 
 reServer Industrial 提供 TPM 接口以连接外部 TPM 模块。这里我们使用基于 Infineon SLB9670 的 TPM2.0 模块进行了测试。
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/24.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/24.jpg" alt="reServer Industrial 上的 TPM 模块连接"/></div>
 
 ### 连接概览
 
 按如下所示将 TPM 模块连接到 TPM 接口
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/27.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reServer-Industrial/27.jpg" alt="reServer Industrial 硬件连接概览"/></div>
 
 ### 使用方法
 
@@ -1640,7 +1640,7 @@ ls /dev/tpm* -l
 
 然后你会看到如下输出
 
-<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/116.png"/></div>
+<div align="center"><img width ="700" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/116.png" alt="reServer Industrial 硬件接口使用示意图"/></div>
 
 ## reServer Industrial 的最大性能
 
@@ -1652,7 +1652,7 @@ ls /dev/tpm* -l
 sudo nvpmodel -m 0
 ```
 
-<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/35.jpg"/></div>
+<div align="center"><img width ="600" src="https://files.seeedstudio.com/wiki/reComputer-Industrial/35.jpg" alt="reServer Industrial 的最高性能配置"/></div>
 
 此时系统会要求输入 **YES** 以重启主板  
 
@@ -1907,5 +1907,5 @@ gpiochip0: GPIOs 348-511, parent: platform/2200000.gpio, tegra234-gpio:
 如有任何问题，欢迎在我们的[论坛](https://forum.seeedstudio.com/)中提交。
 
 <div>
-  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" /></a></p>
+  <br /><p style={{textAlign: 'center'}}><a href="https://www.seeedstudio.com/act-4.html?utm_source=wiki&utm_medium=wikibanner&utm_campaign=newproducts" target="_blank"><img src="https://files.seeedstudio.com/wiki/Wiki_Banner/new_product.jpg" alt="reServer Industrial 的新产品技术支持信息" /></a></p>
 </div>

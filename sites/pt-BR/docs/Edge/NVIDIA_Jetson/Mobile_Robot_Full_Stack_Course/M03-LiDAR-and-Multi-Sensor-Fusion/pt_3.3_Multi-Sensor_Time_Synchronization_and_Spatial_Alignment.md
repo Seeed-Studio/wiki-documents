@@ -1,5 +1,5 @@
 ---
-title: "3.3 Sincronização temporal e alinhamento espacial de múltiplos sensores"
+title: "Sincronização temporal e alinhamento espacial multissensor no Jetson"
 description: "Curso completo de robótica móvel: 3.3 Sincronização temporal e alinhamento espacial de múltiplos sensores"
 keywords:
   - reComputer

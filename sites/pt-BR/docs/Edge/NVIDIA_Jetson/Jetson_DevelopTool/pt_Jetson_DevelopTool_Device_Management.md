@@ -1,6 +1,6 @@
 ---
 description: Use o módulo Device Management no Seeed Jetson DevelopTool para executar diagnósticos, detectar periféricos e monitorar o status do dispositivo em tempo real.
-title: Device Management
+title: Painel de gerenciamento de dispositivos Jetson para diagnóstico de hardware
 keywords:
   - reComputer
   - Jetson
@@ -19,7 +19,7 @@ url: https://wiki.seeedstudio.com/pt-br/jetson_developtool_device_management/
 
 O módulo **Device Management** fornece um painel rápido para entender o estado atual do seu dispositivo Jetson conectado — diagnósticos de hardware, detecção de periféricos e métricas do sistema em tempo real — tudo isso sem abrir um terminal.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-devices.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-devices.png" style={{width:800, height:'auto'}} alt="Interface de gerenciamento de dispositivos listando os dispositivos conectados"/></div>
 
 ## Conectando a um dispositivo
 
@@ -31,7 +31,7 @@ Insira o endereço IP do Jetson, o nome de usuário SSH e a senha no painel de c
 
 Depois de conectado, o painel exibe:
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-info-cards.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-info-cards.png" style={{width:800, height:'auto'}} alt="Cartões de informações do sistema do dispositivo mostrando detalhes de hardware e do SO"/></div>
 
 | Info | Descrição |
 |------|-------------|
@@ -56,19 +56,19 @@ Clique em **Detect Peripherals** para verificar o hardware conectado:
 
 Clique em **Run All Checks** para executar uma verificação de integridade com um clique. A ferramenta verifica automaticamente Rede, GPU / Torch, Docker, jtop, câmera USB, disco de boot e outros componentes principais, exibindo cada resultado em linha com um status de aprovado / reprovado e atalhos para correções rápidas.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-diagnostics-full.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-diagnostics-full.png" style={{width:800, height:'auto'}} alt="Painel de diagnóstico do dispositivo com resultados completos do diagnóstico rápido"/></div>
 
 ### Detecção de periféricos
 
 Clique em **Peripherals Only** para verificar o hardware conectado — USB-WiFi, módulo 5G, Bluetooth, SSD NVMe, câmeras e monitor HDMI — sem executar o conjunto completo de diagnósticos.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-peripherals.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-peripherals.png" style={{width:800, height:'auto'}} alt="Visualização de detecção de periféricos listando os dispositivos conectados"/></div>
 
 ### Instalar PyTorch
 
 Se a verificação **GPU / Torch** mostrar "Not installed", clique no botão **Install PyTorch** para abrir o assistente de instalação. A ferramenta detecta automaticamente a sua versão do JetPack e seleciona o wheel NVIDIA PyTorch correspondente. Você também pode escolher o ambiente de destino do Python (Python do sistema ou um novo ambiente conda Miniforge).
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-install-pytorch.png" style={{width:600, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-install-pytorch.png" style={{width:600, height:'auto'}} alt="Interface de instalação do PyTorch no dispositivo com opções de configuração"/></div>
 
 Clique em **Start Install** para começar. A instalação é executada em segundo plano — clique em **Run in Background** para continuar usando a ferramenta enquanto ela é concluída.
 

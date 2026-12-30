@@ -1,6 +1,6 @@
 ---
 description: Use a software stack map to clarify the layered relationship among JetPack, Jetson Linux / L4T, Ubuntu, Linux Kernel, and UEFI in the Jetson software ecosystem.
-title: What Is the Relationship Between JetPack, L4T, Ubuntu, Kernel, and UEFI?
+title: "Jetson JetPack L4T Ubuntu Kernel and UEFI Relationship"
 keywords:
   - jetson
   - jetpack
@@ -55,7 +55,7 @@ JetPack
 └── ...
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/jetpack_architecture.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/jetpack_architecture.png" alt="JetPack software architecture stack showing layers and components" /></div>
 
 This diagram is not exhaustive, but it is enough to show the relationships among the terms covered in this article. A more complete architecture diagram is provided at the end of this article.
 
@@ -193,7 +193,7 @@ We will explain more details in later articles. For now, there are two key point
 
 On Jetson, you can simply run `cat /etc/os-release` to check the Ubuntu version.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/os_release.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/os_release.png" alt="Ubuntu os-release output showing Jetson user-space version details" /></div>
 
 ---
 
@@ -256,7 +256,7 @@ Points to note here:
 
 Run `cat /sys/class/dmi/id/bios_version` in the Jetson terminal to check the UEFI version:
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/uefi_version.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/uefi_version.png" alt="UEFI firmware version output showing current Jetson UEFI release" /></div>
 
 ---
 
@@ -264,7 +264,7 @@ Today we put several common boot-related concepts of the Jetson software stack t
 
 Of course, what we covered today is only a small part of Jetson boot-related topics. You can find more on NVIDIA's website.
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/nvidia_ecosystem.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetpack_l4t_ubuntu_kernel_uefi/nvidia_ecosystem.png" alt="NVIDIA Jetson ecosystem diagram linking UEFI, L4T, JetPack, and Ubuntu" /></div>
 
 Image source: https://developer.nvidia.com/embedded/jetpack
 

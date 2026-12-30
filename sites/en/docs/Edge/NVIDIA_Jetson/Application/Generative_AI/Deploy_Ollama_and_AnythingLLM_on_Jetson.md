@@ -1,6 +1,6 @@
 ---
 description: This wiki will demonstrate how to set up a local knowledge base on Jetson devices with ollama and AnythingLLM. By leveraging the powerful capabilities of large language models, we aim to enhance our work efficiency.
-title: Local AI Assistant
+title: "Deploy Ollama and AnythingLLM on Jetson for Local AI"
 keywords:
   - reComputer
   - LLM
@@ -27,7 +27,7 @@ Local AI Assistant is an artificial intelligence application that runs on local 
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" alt="Local AI assistant overview in the introduction section" />
 </div>
 
 In this wiki, we will demonstrate how to set up a local knowledge base on Jetson devices with [ollama](https://ollama.com/) and [AnythingLLM](https://anythingllm.com/). By leveraging the powerful capabilities of large language models, we aim to enhance our work efficiency.
@@ -43,7 +43,7 @@ In this wiki, we will accomplish the following tasks using the [NVIDIA® Jetson 
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/AGX-Orin.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/AGX-Orin.png" alt="NVIDIA AGX Orin module shown as a prerequisite" />
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -120,7 +120,7 @@ You can enter the `ifconfig` command on the Jetson terminal to find its IP addre
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/anythingllm-init.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/anythingllm-init.png" alt="AnythingLLM initialization screen during install" />
 </div>
 
 Follow the on-screen prompts to complete the configuration of AnythingLLM.
@@ -131,7 +131,7 @@ Please note that on the configuration page of `LLM Perference`, we should select
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/select-ollama.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/select-ollama.png" alt="AnythingLLM backend selection with Ollama chosen" />
 </div>
 
 Finally, import the necessary documents. The large language model will then answer questions based on the imported documents.
@@ -140,7 +140,7 @@ Finally, import the necessary documents. The large language model will then answ
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/inport-doc.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/inport-doc.png" alt="AnythingLLM document import dialog during setup" />
 </div>
 
 At this point, you have successfully set up your own local knowledge base.
@@ -155,7 +155,7 @@ Enter questions in the dialogue box, and the large language model will provide a
 
 <div align="center">
     <img width={800}
-     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/test.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/test.png" alt="Test chat interaction after running the assistant" />
 </div>
 
 <details>

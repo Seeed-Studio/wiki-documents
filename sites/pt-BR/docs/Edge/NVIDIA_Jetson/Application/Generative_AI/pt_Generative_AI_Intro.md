@@ -17,7 +17,7 @@ url: https://wiki.seeedstudio.com/pt-br/Generative_AI_Intro/
 
 <div style={{textAlign:'center'}}>
     <a href="https://github.com/Seeed-Projects/jetson-examples">
-        <img src="https://files.seeedstudio.com/wiki/reComputer/deploy-genai-on-jetson.png" style={{width:800, height:'auto'}}/>
+        <img src="https://files.seeedstudio.com/wiki/reComputer/deploy-genai-on-jetson.png" style={{width:800, height:'auto'}} alt="Implantação de IA generativa no reComputer Jetson com diagrama de fluxo de trabalho"/>
     </a>
 </div>
 
@@ -37,12 +37,12 @@ A geração de texto é uma tecnologia que utiliza aprendizagem profunda e model
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" style={{width:300, height:'auto'}} alt="Interface de chat do assistente de IA gerando texto no reComputer Jetson"/>
                 </div>
             </td>
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/workflow.png" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/Local_Voice_Chatbot/workflow.png" style={{width:300, height:'auto'}} alt="Pipeline do fluxo de trabalho de geração de texto do prompt até a resposta do assistente de IA"/>
                 </div>
             </td>
         </tr>
@@ -72,7 +72,7 @@ A geração de imagem, ao interpretar descrições de texto de entrada, permite 
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/28_dreamshaperxl_image_result.png" style={{width:300, height:'300'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/wiki-ranger/Contributions/Nvidia_Jetson_recomputer_LLM_texto-to-image/28_dreamshaperxl_image_result.png" style={{width:300, height:'300'}} alt="Imagens geradas usando o modelo DreamShaper XL no Jetson"/>
                 </div>
             </td>
         </tr>
@@ -105,12 +105,12 @@ A geração de áudio pode produzir áudios realistas e de alta qualidade, inclu
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recoder.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recoder.gif" style={{width:300, height:'auto'}} alt="Interface do gravador de áudio capturando voz para o fluxo de trabalho de IA generativa"/>
                 </div>
             </td>
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Real-Time-Whisper.gif" style={{width:300, height:'300'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/Real-Time-Whisper.gif" style={{width:300, height:'300'}} alt="Demonstração de transcrição Whisper em tempo real em execução no reComputer Jetson"/>
                 </div>
             </td>
         </tr>
@@ -146,7 +146,7 @@ A tecnologia de geração multimodal combina diversas formas de dados, como text
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmgif.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/vlm/vlmgif.gif" style={{width:300, height:'auto'}} alt="Demonstração animada de geração multimodal visão-linguagem no Jetson"/>
                 </div>
             </td>
         </tr>
@@ -191,12 +191,12 @@ RAG (Retrieval-Augmented Generation) é uma tecnologia que combina mecanismos de
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/local-ai-assistant/ai-assistant.png" style={{width:300, height:'auto'}} alt="Interface de chat do assistente de IA usando geração aumentada por recuperação"/>
                 </div>
             </td>
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/RAG-MLC-Jetson.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/RAG-MLC-Jetson.gif" style={{width:300, height:'auto'}} alt="Pipeline RAG com MLC LLM no reComputer Jetson"/>
                 </div>
             </td>
         </tr>
@@ -256,17 +256,17 @@ RAG (Retrieval-Augmented Generation) é uma tecnologia que combina mecanismos de
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Llama-Factory/run.gif" style={{width:300, height:'auto'}} alt="Execução de um comando de demonstração de IA generativa no terminal do reComputer Jetson"/>
                 </div>
             </td>
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/MLC_LLM.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/MLC_LLM.gif" style={{width:300, height:'auto'}} alt="Interface de implantação de modelo MLC LLM no Jetson"/>
                 </div>
             </td>
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig1.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/zero_shot_detection/fig1.gif" style={{width:300, height:'auto'}} alt="Figura 1 visão geral das ferramentas de IA generativa no reComputer Jetson"/>
                 </div>
             </td>
         </tr>
@@ -328,7 +328,7 @@ RAG (Retrieval-Augmented Generation) é uma tecnologia que combina mecanismos de
         <tr class="table-trnobg">
             <td class="table-trnobg">
                 <div style={{textAlign:'center'}}>
-                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/format_llm_opt.gif" style={{width:300, height:'auto'}}/>
+                    <img src="https://files.seeedstudio.com/wiki/reComputer/Application/Format_LLM_Opt/format_llm_opt.gif" style={{width:300, height:'auto'}} alt="Fluxo de trabalho de otimização de formato LLM para implantação de IA generativa"/>
                 </div>
             </td>
         </tr>

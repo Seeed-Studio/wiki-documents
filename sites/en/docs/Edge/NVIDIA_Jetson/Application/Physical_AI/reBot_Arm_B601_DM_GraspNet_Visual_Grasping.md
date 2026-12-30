@@ -29,7 +29,7 @@ This wiki explains how to deploy the **reBot Arm B601-DM visual grasping demo** 
 Version 1.0 of this guide focuses on a reliable single-Jetson deployment and daily operation flow. The default setup uses **Orbbec Gemini 2** as the RGB-D camera, **YOLO11n-seg TensorRT** for target filtering, and **GraspNet** for generic 6-DoF grasp pose generation.
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/graspnet/front-graspnet.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/graspnet/front-graspnet.png" alt="Front view of reBot Arm B601-DM GraspNet visual grasping setup" />
 </div>
 
 <div class="table-center">
@@ -40,7 +40,7 @@ Version 1.0 of this guide focuses on a reliable single-Jetson deployment and dai
   <tr>
     <td>
       <div style={{ textAlign: 'center' }}>
-        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-e26052001-rebot-arm-b601-dm-bundle-with-jetson-thor.jpg" style={{ width: 600, height: 'auto' }} />
+        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-e26052001-rebot-arm-b601-dm-bundle-with-jetson-thor.jpg" style={{ width: 600, height: 'auto' }} alt="reBot Arm B601-DM bundle with Jetson Thor for GraspNet visual grasping" />
       </div>
     </td>
   </tr>
@@ -391,7 +391,7 @@ http://<jetson_ip>:8090
 ```
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/graspnet/web.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/graspnet/web.png" alt="Browser-based GraspNet web demo UI for reBot Arm B601-DM" />
 </div>
 
 Use preview mode to confirm camera stream, YOLO detections, target filtering, and grasp-point generation. Click the infer or refresh control in the Web UI to update GraspNet preview.

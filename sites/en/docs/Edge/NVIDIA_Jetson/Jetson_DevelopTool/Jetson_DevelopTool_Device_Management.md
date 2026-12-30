@@ -1,6 +1,6 @@
 ---
 description: Use the Device Management module in Seeed Jetson DevelopTool to run diagnostics, detect peripherals, and monitor real-time device status.
-title: Device Management
+title: "Jetson Device Management Dashboard for Hardware Diagnostics"
 keywords:
   - reComputer
   - Jetson
@@ -19,7 +19,7 @@ url: https://wiki.seeedstudio.com/jetson_developtool_device_management/
 
 The **Device Management** module provides a quick dashboard for understanding the current state of your connected Jetson device — hardware diagnostics, peripheral detection, and live system metrics — all without opening a terminal.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-devices.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/ui-devices.png" style={{width:800, height:'auto'}} alt="Device management interface listing connected devices" /></div>
 
 ## Connecting to a Device
 
@@ -31,7 +31,7 @@ Enter the Jetson's IP address, SSH username, and password in the connection pane
 
 Once connected, the dashboard displays:
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-info-cards.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-info-cards.png" style={{width:800, height:'auto'}} alt="Device system info cards showing hardware and OS details" /></div>
 
 | Info | Description |
 |------|-------------|
@@ -56,19 +56,19 @@ Click **Detect Peripherals** to scan for connected hardware:
 
 Click **Run All Checks** to run a one-click health check. The tool auto-checks Network, GPU / Torch, Docker, jtop, USB Camera, Boot Disk, and other key components, displaying each result inline with a pass / fail status and quick-fix shortcuts.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-diagnostics-full.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-diagnostics-full.png" style={{width:800, height:'auto'}} alt="Device diagnostics panel with full quick diagnostic results" /></div>
 
 ### Peripheral Detection
 
 Click **Peripherals Only** to scan connected hardware — USB-WiFi, 5G module, Bluetooth, NVMe SSD, cameras, and HDMI display — without running the full diagnostic suite.
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-peripherals.png" style={{width:800, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-peripherals.png" style={{width:800, height:'auto'}} alt="Peripheral detection view listing connected devices" /></div>
 
 ### Install PyTorch
 
 If the **GPU / Torch** check shows "Not installed", click the **Install PyTorch** button to open the installation wizard. The tool auto-detects your JetPack version and selects the matching NVIDIA PyTorch wheel. You can also choose the Python target environment (system Python or a new Miniforge conda env).
 
-<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-install-pytorch.png" style={{width:600, height:'auto'}}/></div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Seeed-Jetson-DevelopTool/devices-install-pytorch.png" style={{width:600, height:'auto'}} alt="Device PyTorch installation interface with setup options" /></div>
 
 Click **Start Install** to begin. The installation runs in the background — click **Run in Background** to continue using the tool while it completes.
 

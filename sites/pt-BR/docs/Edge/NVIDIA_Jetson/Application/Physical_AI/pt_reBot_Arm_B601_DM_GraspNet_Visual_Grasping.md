@@ -29,7 +29,7 @@ Este wiki explica como implantar o **demo de preensão visual do reBot Arm B601-
 A versão 1.0 deste guia foca em uma implantação confiável com um único Jetson e no fluxo de operação diária. A configuração padrão usa **Orbbec Gemini 2** como câmera RGB-D, **YOLO11n-seg TensorRT** para filtragem de alvos e **GraspNet** para geração genérica de poses de preensão 6-DoF.
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/graspnet/front-graspnet.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/graspnet/front-graspnet.png" alt="Vista frontal da configuração de preensão visual GraspNet do reBot Arm B601-DM" />
 </div>
 
 <div class="table-center">
@@ -40,7 +40,7 @@ A versão 1.0 deste guia foca em uma implantação confiável com um único Jets
   <tr>
     <td>
       <div style={{ textAlign: 'center' }}>
-        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-e26052001-rebot-arm-b601-dm-bundle-with-jetson-thor.jpg" style={{ width: 600, height: 'auto' }} />
+        <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-e26052001-rebot-arm-b601-dm-bundle-with-jetson-thor.jpg" style={{ width: 600, height: 'auto' }} alt="pacote reBot Arm B601-DM com Jetson Thor para preensão visual GraspNet" />
       </div>
     </td>
   </tr>
@@ -391,7 +391,7 @@ http://<jetson_ip>:8090
 ```
 
 <div align="center">
-  <img width={900} src="https://files.seeedstudio.com/wiki/graspnet/web.png" />
+  <img width={900} src="https://files.seeedstudio.com/wiki/graspnet/web.png" alt="UI de demonstração web do GraspNet baseada em navegador para reBot Arm B601-DM" />
 </div>
 
 Use o modo de pré-visualização para confirmar o fluxo da câmera, detecções YOLO, filtragem de alvos e geração de pontos de preensão. Clique no controle de inferência ou atualização na interface Web para atualizar a pré-visualização do GraspNet.

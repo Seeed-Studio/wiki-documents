@@ -1,6 +1,6 @@
 ---
 description: This tutorial shows how to flash JetPack on Windows using WSL2.
-title: Flash JetPack with WSL2
+title: "Flash JetPack on Jetson Using WSL2 on Windows"
 tags:
   - JetPack
   - WSL2
@@ -66,7 +66,7 @@ For specific version requirements, please refer to [NVIDIA SDK Manager documenta
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/jetpack_host.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/jetpack_host.png" alt="WSL distribution list with JetPack host option" />
 </div>
 
 Install distributions from Microsoft Store or use command line:
@@ -136,7 +136,7 @@ zcat /proc/config.gz | grep RNDIS
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/check_custom_kernel.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/check_custom_kernel.png" alt="Terminal output verifying custom kernel RNDIS support" />
 </div>
 
 ## Flash JetPack
@@ -188,7 +188,7 @@ Your device will enter force recovery mode.
 
 <div align="center">
     <img width={600}
-     src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-J4012/3.png" alt="SHA256 checksum verification step 3 terminal output" />
 </div>
 
 :::note
@@ -213,7 +213,7 @@ You should see your device listed as **APX**, indicating it's in force recovery 
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_list.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_list.png" alt="usbipd list output showing connected USB devices" />
 </div>
 
 **Bind the device** (in PowerShell):
@@ -230,7 +230,7 @@ Use `usbipd list` again to verify the STATE has changed to **Shared(forced)**.
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_list_shared.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_list_shared.png" alt="usbipd list output with shared Windows USB devices" />
 </div>
 
 **Attach to WSL** (in PowerShell):
@@ -250,7 +250,7 @@ WSL Attached
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_attach_apx.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_attach_apx.png" alt="usbipd attach command targeting APX device" />
 </div>
 
 :::tip
@@ -275,7 +275,7 @@ Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_rndis.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_rndis.png" alt="usbipd output showing attached RNDIS network device" />
 </div>
 
 The device has successfully connected to WSL.
@@ -355,7 +355,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/flash_send_blob.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/flash_send_blob.png" alt="Flash terminal output sending blob to device" />
 </div>
 
 :::tip
@@ -366,7 +366,7 @@ When the flash process completes successfully, you will see output similar to:
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/flash_success.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/flash_success.png" alt="Terminal output showing successful JetPack flash" />
 </div>
 
 After flashing completes, you can detach the USB device from WSL:
@@ -377,7 +377,7 @@ usbipd detach -b 1-1
 
 <div align="center">
     <img width={700}
-     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_detached.png" />
+     src="https://files.seeedstudio.com/wiki/Flash_JetPack_with_WSL2/usbipd_detached.png" alt="usbipd detach command output after flashing" />
 </div>
 
 ## Troubleshooting

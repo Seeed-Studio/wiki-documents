@@ -49,7 +49,7 @@ cd ~/RT_ws
 
 Ve a [NVIDIA Jetson Linux R36.4.4](https://developer.nvidia.com/embedded/jetson-linux-r3644), descarga los cuatro archivos resaltados en la imagen de abajo y colócalos en el espacio de trabajo `~/RT_ws`.
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/1.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/1.png" alt="Comandos de terminal que crean el espacio de trabajo y descargan los archivos de sistema de JetPack 6.2.1"/></div>
 
 Descarga el paquete ZIP del código fuente desde [Seeed-Studio/Linux_for_Tegra](https://github.com/Seeed-Studio/Linux_for_Tegra), o clona el repositorio:
 
@@ -59,7 +59,7 @@ git clone https://github.com/Seeed-Studio/Linux_for_Tegra.git
 
 Debido a que este nombre de directorio puede entrar en conflicto con el nombre de directorio oficial de NVIDIA, se recomienda descargar el paquete ZIP y extraerlo siguiendo los pasos de esta guía.
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/2.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/2.png" alt="BSP y código fuente del kernel de JetPack 6.2.1 descargados y organizados en el directorio del espacio de trabajo"/></div>
 
 Comprueba que existan los siguientes archivos en `~/RT_ws`:
 
@@ -72,7 +72,7 @@ ls -lh \
   Linux_for_Tegra-r36.4.4.zip
 ```
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/3.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/3.png" alt="Listado del espacio de trabajo que muestra archivos de sistema descargados y scripts de compilación para reComputer Jetson"/></div>
 
 ## Instalar dependencias en el host
 
@@ -244,7 +244,7 @@ kernel/dtb/tegra234-j401-p3768-0000+p3767-0004-recomputer.dtb
 
 Pon el interruptor `REC` del dispositivo en `ON` y conecta el PC host x86 al puerto `Debug/Device` que está junto a él con un cable USB.
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/4.jpg"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/4.jpg" alt="salida de lsusb que muestra el dispositivo NVIDIA APX mientras reComputer Jetson está en modo de recuperación"/></div>
 
 En el PC host, ejecuta:
 
@@ -406,7 +406,7 @@ T: 0 (  1290) P:99 I:1000 C:100000 Min: 5  Act:10 Avg: 7  Max: 18
 T: 1 (  1291) P:99 I:1000 C:100000 Min: 4  Act: 9 Avg: 7  Max: 20
 ```
 
-<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/5.png"/></div>
+<div align="center"><img width="800" src="https://files.seeedstudio.com/wiki/RT_for_jetson/5.png" alt="Salida del terminal que confirma la versión del kernel PREEMPT_RT y la ruta del DTB cargado"/></div>
 
 Si las comprobaciones anteriores se superan, el kernel en tiempo real PREEMPT_RT se ha instalado correctamente.
 

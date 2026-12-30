@@ -1,6 +1,6 @@
 ---
 description: Este wiki presenta las características de la placa portadora J501 y explica cómo flashear el sistema Jetpack en la placa portadora J501.
-title: Flashear Jetpack
+title: Primeros pasos con reServer Industrial J501 (Jetson AGX Orin)
 keywords:
   - reServer
   - Jetson
@@ -18,7 +18,7 @@ url: https://wiki.seeedstudio.com/es/reserver_j501_getting_started/
 # Primeros pasos con reServer J501
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/reServer_J501.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/reServer_J501.png" alt="Foto de producto del servidor de IA en el borde reServer J501"/>
 </div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
@@ -133,7 +133,7 @@ La placa portadora J501 es una potente placa de expansión que admite módulos N
 ## Descripción general del hardware
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/hardware_overview.jpeg"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/hardware_overview.jpeg" alt="Diagrama de descripción general del hardware de reServer J501 con puertos y conectores"/>
 </div>
 
 ## Flashear el sistema operativo JetPack en la placa portadora J501
@@ -322,7 +322,7 @@ Antes de poder continuar con los pasos de instalación, debemos asegurarnos de q
 **Paso 1.** Mantén presionado el botón de recuperación forzada sin soltarlo.
 
 <div align="center">
-  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/button.jpg" />
+  <img width="{600}" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/button.jpg" alt="Primer plano de la ubicación del botón de recuperación para entrar en Force Recovery Mode" />
 </div>
 
 **Paso 2.** Enciende la placa portadora conectando el cable de alimentación.
@@ -339,7 +339,7 @@ Antes de poder continuar con los pasos de instalación, debemos asegurarnos de q
 La siguiente imagen es para AGX Orin 32GB
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J501/lsusb.png" alt="Salida de terminal de lsusb que lista el dispositivo de recuperación NVIDIA durante el modo de recuperación forzada"/>
 </div>
 
 </details>
@@ -364,7 +364,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --flash-only --massflash 1 --netwo
 
 Verás la siguiente salida si el proceso de flasheo se realiza correctamente
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-J4012/4.png" alt="Captura de pantalla del paso 4 que muestra el comando cd mfi_recomputer-orin-j401 en la terminal"/></div>
 
 :::note
 El comando de flasheo puede ejecutarse durante 2-10 minutos.
@@ -373,7 +373,7 @@ El comando de flasheo puede ejecutarse durante 2-10 minutos.
 **Paso 3:** Conecta la J501 a una pantalla usando el conector HDMI de la placa y completa la configuración inicial:
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/J401/jetpack6_configuration.png" alt="Archivo de configuración de JetPack 6 tras introducir mfi_recomputer-orin-j401"/>
 </div>
 
 :::info

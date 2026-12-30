@@ -26,7 +26,7 @@ updatedAt: '2026-09-23'
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/soarm_claw.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/soarm_claw.png" alt="OpenClaw 制御用にロボットアームへ取り付けた SO-Arm クローグリッパー" />
 </div>
 
 :::note
@@ -59,12 +59,12 @@ updatedAt: '2026-09-23'
     <tr>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/i/m/image-kit-3.png" style={{width:400, height:'auto'}} alt="SO-Arm キットの構成部品とアクセサリーを示すデバイス一覧写真"/>
             </div>
         </td>
         <td>
             <div style={{textAlign:'center'}}>
-                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-100046482-so-arm-101-assembled-kit-pro.jpg" style={{width:400, height:'auto'}}/>
+                <img src="https://media-cdn.seeedstudio.com/media/catalog/product/cache/bb49d3ec4ee05b6f018e93f896b8a25d/1/-/1-100046482-so-arm-101-assembled-kit-pro.jpg" style={{width:400, height:'auto'}} alt="ロボットアームとベースを含む組み立て済み SO-Arm 101 Pro キット"/>
             </div>
         </td>
     </tr>
@@ -107,7 +107,7 @@ ls /dev/ttyACM*
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/check_serial.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/check_serial.png" alt="SO-Arm のシリアルポート状態を示す電源投入チェックリスト" />
 </div>
 
 ## Jetson Thor上でのシステムセットアップ
@@ -133,7 +133,7 @@ source ~/.bashrc
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/conda.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/conda.png" alt="OpenClaw の依存関係をインストールしている Conda 環境作成画面" />
 </div>
 
 LeRobot用の環境を作成します:
@@ -357,7 +357,7 @@ http://127.0.0.1:18789/wiki
 
 <div align="center">
     <img width={900} 
-     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/webui.png" />
+     src="https://files.seeedstudio.com/wiki/reComputer-Jetson/openclaw/webui.png" alt="SO-Arm 制御用の OpenClaw web UI 設定ページ" />
 </div>
 
 ## SO-Armの接続とキャリブレーション

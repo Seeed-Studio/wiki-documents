@@ -237,6 +237,7 @@ module.exports = function seeedMarkdownRoutesPlugin(context) {
           llmsStats.groveCount > 0 ? `llms-grove.txt (${llmsStats.groveCount})` : '',
           llmsStats.displaysCount > 0 ? `llms-displays.txt (${llmsStats.displaysCount})` : '',
           llmsStats.mcuSensorsCount > 0 ? `llms-mcu-sensors.txt (${llmsStats.mcuSensorsCount})` : '',
+          llmsStats.jetsonCount > 0 ? `llms-jetson.txt (${llmsStats.jetsonCount})` : '',
         ].filter(Boolean);
         console.log(
           `[markdown-routes] Generated llms.txt (${(llmsStats.rootBytes / 1024).toFixed(1)} KiB) and ${parts.join(', ')} covering ${llmsStats.totalCount} docs`,

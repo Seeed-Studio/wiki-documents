@@ -1,5 +1,5 @@
 ---
-description: Jetson Community Projects
+description: "Jetson community projects showcase computer vision and edge AI applications built on reComputer Jetson series for robotics, detection, and inference."
 title: Jetson Community Projects
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_Jetson_Series_Projects

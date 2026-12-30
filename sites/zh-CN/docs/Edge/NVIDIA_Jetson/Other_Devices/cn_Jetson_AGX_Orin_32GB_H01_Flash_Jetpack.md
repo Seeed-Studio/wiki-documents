@@ -1,5 +1,5 @@
 ---
-description: 将 JetPack 刷写到 NVIDIA® Jetson AGX Orin 32GB H01 套件
+description: Jetson AGX Orin 32GB H01 Kit 支持 JetPack 刷写，配备 5V 电源、优化的风扇插槽和 BL-M8822CP1 Wi-Fi 模块，便于稳定使用配件。
 title: NVIDIA® Jetson AGX Orin 32GB H01 套件
 tags:
   - NVIDIA Jetson H01
@@ -16,7 +16,7 @@ url: https://wiki.seeedstudio.com/cn/Jetson_AGX_Orin_32GB_H01_Flash_Jetpack/
 
 <!-- # Flash JetPack to NVIDIA® Jetson AGX Orin 32GB H01 Kit  -->
 
-<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/6.png"/></div>
+<div align="center"><img width ="400" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/6.png" alt="Jetson AGX Orin 32GB H01 套件概览，含载板和模块"/></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/AGX-Orin-32GB-H01-Kit-p-5569.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a>
@@ -43,14 +43,14 @@ url: https://wiki.seeedstudio.com/cn/Jetson_AGX_Orin_32GB_H01_Flash_Jetpack/
 
 - **步骤 1：** 板卡上有一个恢复按键，它位于下图所示的三个按键的中间。按住恢复按键，然后将板卡连接到电源即可进入强制恢复模式。
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/4.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/4.jpg" alt="Jetson AGX Orin H01 上的强制恢复模式按钮与跳线设置"/></div>
 
 - **步骤 2：** 使用 USB Type-C 数据传输线将 Jetson AGX Orin 32GB H01 套件与 Ubuntu 主机电脑连接。
 
-<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/5.jpg"/></div>
+<div align="center"><img width ="350" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/5.jpg" alt="Jetson AGX Orin H01 载板上恢复模式排针引脚位置"/></div>
 
 - **步骤 3：** 在 Ubuntu 主机上使用 `lsusb` 命令，确认设备是否已进入恢复模式。
-<div align="center"><img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/h01/check_rec.png"/></div>
+<div align="center"><img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/h01/check_rec.png" alt="通过 lsusb 确认 Jetson 处于恢复模式的终端输出"/></div>
 
 :::info
 如果日志中出现 `0955:7223 NVIDIA Corp.`，则表示设备已进入恢复模式。
@@ -142,11 +142,11 @@ import TabItem from '@theme/TabItem';
 
 - **步骤 1：** 在主机电脑上下载合适的 NVIDIA 驱动。所需驱动如下所示：
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="开始刷写 Jetson AGX Orin H01 的刷写命令终端输出"/></div>
 
 - **步骤 2：** 将之前下载的外设驱动移动到与 NVIDIA 驱动相同的文件夹中。现在你会在同一文件夹中看到三个压缩文件。
 
-<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/7.png"/></div>
+<div align="center"><img width ="450" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/7.png" alt="Jetson AGX Orin H01 bootloader 与 rootfs 的刷写进度日志"/></div>
 
 - **步骤 3：** 通过进入包含这些文件的文件夹，解压 **Jetson_Linux_R35.1.0_aarch64.tbz2** 和 **Tegra_Linux_Sample-Root-Filesystem_R35.1.0_aarch64.tbz2**，并应用更改
 
@@ -169,7 +169,7 @@ unzip AGX-Orin-32GB-H01-JP5.0.2.zip
 
 此时会询问是否替换文件。输入 **A** 并按下 **ENTER** 以替换必要的文件
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/3.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/3.jpg" alt="显示在主机 PC 上为 Jetson AGX Orin 执行烧录脚本的终端"/></div>
 
 - **步骤 5：** 将系统刷写到 eMMC
 
@@ -180,7 +180,7 @@ sudo ./flash.sh jetson‐agx‐orin‐devkit mmcblk0p1
 
 如果刷写过程成功，你会看到如下输出
 
-<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/9.jpg"/></div>
+<div align="center"><img width ="1000" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/9.jpg" alt="Jetson AGX Orin 32GB H01 的刷写完成消息"/></div>
 
 ### 遇到的错误
 
@@ -227,7 +227,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
   --showlogs --network usb0 jetson-agx-orin-devkit external
 ```
 
-<div align="center"><img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/h01/flash_successful.png"/></div>
+<div align="center"><img width ="900" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/h01/flash_successful.png" alt="解决恢复模式错误后终端日志显示刷写成功"/></div>
 
 烧录完成后，设备会自动重启。
 
@@ -241,13 +241,13 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 \
 - **步骤 1：** 在主机 PC 上[下载](https://developer.nvidia.com/embedded/jetson-linux-r363) NVIDIA 驱动程序。所需驱动程序如下所示：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="显示 Jetson 刷写期间未检测到 USB 设备的错误日志"/>
 </div>
 
 - **步骤 2：** 将之前下载的外设驱动移动到与 NVIDIA 驱动相同的文件夹中。现在你会在同一文件夹中看到 3 个压缩文件。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/files.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/files.png" alt="用于 Jetson AGX Orin H01 烧录包的已下载 BSP 文件文件夹"/>
 </div>
 
 - **步骤 3：** 通过进入包含这些文件的文件夹并应用更改，解压 **Jetson_Linux_R36.3.0_aarch64.tbz2** 和 **Tegra_Linux_Sample-Root-Filesystem_R36.3.0_aarch64.tbz2**：
@@ -272,7 +272,7 @@ sudo unzip AGX-Orin-H01-JP6.0.zip
 此时会询问是否替换文件。输入 **A** 并按下 **ENTER** 以替换必要的文件。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/extract_drivers.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/extract_drivers.png" alt="解压 NVIDIA Jetson 驱动包的终端命令"/>
 </div>
 
 - **步骤 5：** 将系统烧录到 eMMC
@@ -285,7 +285,7 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 如果烧录过程成功，你会看到如下输出：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png" alt="修复驱动解压后刷写成功的终端输出"/>
 </div>
 
 </TabItem>
@@ -297,20 +297,20 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 - **步骤 1：** 在 Ubuntu 主机 PC 上[下载](https://developer.nvidia.com/embedded/jetson-linux-r3640) NVIDIA 驱动程序。所需驱动程序如下所示：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="缺少 rootfs 或分区设置的刷写错误日志"/>
 </div>
 
 - **步骤 2：** 将之前下载的外设驱动移动到与 NVIDIA 驱动相同的文件夹中。现在你会在同一文件夹中看到 3 个压缩文件。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/a605_jp6.1.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/a605_jp6.1.png" alt="Jetson AGX Orin H01 在 JetPack 6.1 刷写时的错误日志"/>
 </div>
 
 :::note
 你可以使用以下命令来验证下载的文件是否完整。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/verify_download_file.webp"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/verify_download_file.webp" alt="已下载 Jetson BSP 压缩包的校验和验证"/>
 </div>
 :::
 
@@ -343,7 +343,7 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 如果烧录过程成功，你会看到如下输出：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png" alt="验证已下载 BSP 文件后的成功烧录输出"/>
 </div>
 
 :::info
@@ -364,7 +364,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 - **步骤 1：** 在 Ubuntu 主机 PC 上[下载](https://developer.nvidia.com/embedded/jetson-linux-r3643) NVIDIA 驱动程序。所需驱动程序如下所示：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="第二次烧录尝试日志，显示恢复模式连接错误"/>
 </div>
 
 - **步骤 2：** 将之前下载的外设驱动移动到与 NVIDIA 驱动相同的文件夹中。现在你会在同一文件夹中看到 3 个压缩文件。
@@ -374,14 +374,14 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 :::
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/a605_jp6.1.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/a605_jp6.1.png" alt="Jetson AGX Orin H01 板的 JetPack 6.1 烧录错误"/>
 </div>
 
 :::note
 你可以使用以下命令来验证下载的文件是否完整。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/verify_download_file.webp"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/verify_download_file.webp" alt="验证已下载刷写包完整性的终端命令"/>
 </div>
 :::
 
@@ -414,7 +414,7 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 如果烧录过程成功，你会看到如下输出：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png" alt="修复恢复模式后刷写成功完成的日志"/>
 </div>
 
 :::info
@@ -435,7 +435,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 - **步骤 1：** 在 Ubuntu 主机 PC 上[下载](https://developer.nvidia.com/embedded/jetpack/downloads/archive-7.2#:~:text=Jetson%20Linux%2039.2%20%286%2F02%2F2026%29) NVIDIA BSP 和 RootFS 软件包。所需的 Jetson Linux 39.2.0 文件如下所示：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/other/7.2-H01.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/other/7.2-H01.png" alt="Jetson AGX Orin H01 使用 JetPack 7.2 刷写的错误日志"/>
 </div>
 
 你也可以使用以下命令来下载这些文件：
@@ -448,7 +448,7 @@ wget https://developer.nvidia.com/downloads/embedded/L4T/r39_Release_v2.0/releas
 - **步骤 2：** 下载 Jetson AGX Orin 32GB H01 Kit JetPack 7.2 外设驱动包 [605_jp72.tbz2](https://seeedstudio88-my.sharepoint.com/:u:/g/personal/youjiang_yu_seeedstudio88_onmicrosoft_com/IQAOW5tcK2vPTagiGOFw9oMcAYITLgRqj_dXQJMchlUeGOk?e=8ar0lu)，然后将其放入与 NVIDIA BSP 和 RootFS 软件包相同的文件夹中。现在你会在同一文件夹中看到 3 个压缩文件。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/other/Seeed_AGX_Orin_Dev_Kit_JP72_downloaded_files.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/other/Seeed_AGX_Orin_Dev_Kit_JP72_downloaded_files.png" alt="Seeed AGX Orin Dev Kit JP7.2 已下载的 BSP 文件文件夹"/>
 </div>
 
 - **步骤 3：** 解压 **Jetson_Linux_R39.2.0_aarch64.tbz2** 和 **Tegra_Linux_Sample-Root-Filesystem_R39.2.0_aarch64.tbz2**，然后应用 NVIDIA 二进制文件：
@@ -481,7 +481,7 @@ sudo ./flash.sh jetson-agx-orin-devkit internal
 如果烧录过程成功，你会看到如下输出：
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/Orin-AGX-H01/flash_successful.png" alt="Jetson AGX Orin H01 最终刷写成功的终端输出"/>
 </div>
 
 :::info

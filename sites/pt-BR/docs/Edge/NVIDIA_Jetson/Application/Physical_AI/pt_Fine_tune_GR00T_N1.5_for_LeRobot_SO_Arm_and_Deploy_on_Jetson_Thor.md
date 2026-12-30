@@ -29,7 +29,7 @@ Este wiki explica como **ajustar fino o NVIDIA Isaac GR00T N1.5** para o **braç
 - Dicas de solução de problemas e armadilhas comuns  
 
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/other/cover1.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/other/cover1.png" alt="Capa do fine-tuning do Isaac GR00T N1.5 no Jetson Thor com o braço SO-101"/>
 </div>
 
 <p></p>
@@ -44,12 +44,12 @@ O **Kit de Desenvolvimento NVIDIA® Jetson AGX Thor™** é uma potência para I
 
 Você pode obter o Kit de Desenvolvimento Jetson AGX Thor na Seeed Studio aqui: [Seeed – NVIDIA Jetson AGX Thor™ Developer Kit](https://www.seeedstudio.com/NVIDIA-Jetson-AGX-Thor-Developer-Kit-p-9965.html)
 <div align="center">
-  <img width ="1000" src="https://files.seeedstudio.com/wiki/other/thor-post.png"/>
+  <img width ="1000" src="https://files.seeedstudio.com/wiki/other/thor-post.png" alt="Kit de desenvolvimento Jetson Thor mostrado em uma bancada"/>
 </div>
 
 Os itens de hardware incluídos na caixa são uma unidade Thor e um adaptador de energia:
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/other/physical.jpeg"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/other/physical.jpeg" alt="Componentes físicos do módulo Jetson Thor e da placa carrier"/>
 </div>
 
 ### Gravando a Imagem de Sistema do Thor
@@ -66,12 +66,12 @@ Itens Necessários para a Gravação:
 Primeiro, baixe a imagem de sistema em formato ISO para o Thor a partir do site oficial da NVIDIA. Clique [aqui](https://developer.nvidia.com/embedded/jetpack/downloads) para acessar a página de download:
 
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/other/38.2-iso.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/other/38.2-iso.png" alt="Página de download da imagem do sistema Jetson Thor 38.2"/>
 </div>
 
 Instale o Balena Etcher na máquina host. Para baixar o instalador, clique [aqui](https://etcher.balena.io/#:~:text=DOWNLOAD-,Download%20Etcher,-ASSET) e selecione a versão apropriada com base no sistema operacional do host:
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/other/balena.jpg"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/other/balena.jpg" alt="Balena Etcher usado para gravar a imagem do sistema Jetson Thor"/>
 </div>
 
 Depois de baixar o arquivo de imagem ISO e instalar com sucesso o **Balena Etcher**, insira a unidade USB na máquina host. Em seguida, inicie o **Balena Etcher** para criar uma unidade USB inicializável para gravar o Thor:
@@ -82,25 +82,25 @@ Este processo irá formatar a unidade USB. Certifique-se de fazer backup de quai
 Selecione o arquivo de imagem ISO baixado no seu armazenamento local e, em seguida, escolha o dispositivo de destino — ou seja, sua unidade USB.
 <mark>Certifique-se de verificar cuidadosamente o nome do dispositivo de destino e o diretório de montagem!</mark>  Clique em `Flash!` e aguarde a conclusão do processo. Quando terminar, a unidade USB para gravar o sistema no Thor estará pronta:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/step1.png" width="300"/>
-  <img src="https://files.seeedstudio.com/wiki/other/target.png" width="300"/>
-  <img src="https://files.seeedstudio.com/wiki/other/flash-U.png" width="300"/>
+  <img src="https://files.seeedstudio.com/wiki/other/step1.png" width="300" alt="Etapa 1 do Balena Etcher: seleção do arquivo de imagem do sistema Thor"/>
+  <img src="https://files.seeedstudio.com/wiki/other/target.png" width="300" alt="Seleção da unidade de destino do Balena Etcher para o módulo Thor"/>
+  <img src="https://files.seeedstudio.com/wiki/other/flash-U.png" width="300" alt="Placa Thor em modo de recuperação USB para gravação do sistema"/>
 </div>
 
 <p></p>
 
 Em seguida, insira a unidade USB preparada, o teclado, o cabo de vídeo (DP/HDMI) e a fonte de alimentação (Type-C) na placa Thor para iniciar o processo de gravação.
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/other/flash-insert.jpg"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/other/flash-insert.jpg" alt="Inserção de uma unidade USB no Jetson Thor para gravação"/>
 </div>
 
 <p></p>
 
 Ligue o Thor e entre na interface de boot. Selecione `Boot Manager` e, em seguida, escolha a unidade USB que foi inserida no Thor (com base no nome da sua unidade USB). Pressione Esc para retornar ao menu anterior e selecione `Continue`:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/BootM.png" width="300"/>
-  <img src="https://files.seeedstudio.com/wiki/other/selectU.png" width="300"/>
-  <img src="https://files.seeedstudio.com/wiki/other/continue.png" width="300"/>
+  <img src="https://files.seeedstudio.com/wiki/other/BootM.png" width="300" alt="Menu de inicialização do Jetson Thor para o modo de gravação"/>
+  <img src="https://files.seeedstudio.com/wiki/other/selectU.png" width="300" alt="Seleção do dispositivo de inicialização USB no menu de inicialização do Thor"/>
+  <img src="https://files.seeedstudio.com/wiki/other/continue.png" width="300" alt="Prompt de continuação do instalador para a imagem do sistema Thor"/>
 </div>
 
 <p></p>
@@ -108,19 +108,19 @@ Ligue o Thor e entre na interface de boot. Selecione `Boot Manager` e, em seguid
 Após uma breve tela preta, a seguinte interface aparecerá. Selecione `Jetson Thor options` e pressione Enter. Em seguida, escolha a opção
 `Flash Jetson AGX Thor Developer Kit on NVMe 0.2.0-r38.2` para gravar a imagem de sistema na unidade de estado sólido NVMe do Thor:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/option.png" width="450"/>
-  <img src="https://files.seeedstudio.com/wiki/other/flash-M2.png" width="450"/>
+  <img src="https://files.seeedstudio.com/wiki/other/option.png" width="450" alt="Tela de opções de instalação do Thor"/>
+  <img src="https://files.seeedstudio.com/wiki/other/flash-M2.png" width="450" alt="Gravação da imagem do sistema Jetson Thor no SSD M.2"/>
 </div>
 
 Uma grande quantidade de informações de log será exibida na tela. Aguarde aproximadamente **15 minutos**. Quando essa etapa for concluída, o dispositivo reiniciará automaticamente e avançará para a próxima interface. Aguarde até que a barra de **Update Progress** atinja 100%, o que indica que o processo de gravação foi concluído com sucesso:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/option.png" width="450"/>
-  <img src="https://files.seeedstudio.com/wiki/other/flash-M2.png" width="450"/>
+  <img src="https://files.seeedstudio.com/wiki/other/option.png" width="450" alt="Menu de opções de instalação do Thor"/>
+  <img src="https://files.seeedstudio.com/wiki/other/flash-M2.png" width="450" alt="Seleção de SSD M.2 para flash do sistema Thor"/>
 </div>
 
 Após a gravação, você pode prosseguir com a configuração inicial do sistema:
 <div align="center">
-  <img width ="700" src="https://files.seeedstudio.com/wiki/other/ubuntu24.png"/>
+  <img width ="700" src="https://files.seeedstudio.com/wiki/other/ubuntu24.png" alt="Área de trabalho do Ubuntu 24 após gravar o Jetson Thor"/>
 </div>
 
 :::warning
@@ -559,13 +559,13 @@ Os procedimentos de coleta de dados são essencialmente os mesmos para ambos os 
 Para transmitir duas câmeras USB simultaneamente no Thor, após conectar uma câmera à porta USB-A, você também precisará usar um **hub USB externo conectado via porta USB Type-C**. Isso garante que a segunda câmera USB seja montada em um controlador de hub USB diferente dentro do Thor.
  Um exemplo de hub USB Type-C compatível é mostrado abaixo:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/hub.png" height="400"/>
+  <img src="https://files.seeedstudio.com/wiki/other/hub.png" height="400" alt="Hub do braço robótico SO-101 conectado para coleta de dados"/>
 </div>
 
 
 A base USB Type-C deve ser conectada a portas específicas no Thor para garantir que os periféricos funcionem corretamente, conforme mostrado abaixo:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/thor-typec.png" height="400"/>
+  <img src="https://files.seeedstudio.com/wiki/other/thor-typec.png" height="400" alt="Porta USB Type-C do Jetson Thor conectada ao braço SO-101"/>
 </div>
 
 ### Configuração do Ambiente Lerobot (opcional)
@@ -660,27 +660,27 @@ Você precisará registrar uma conta para usar a plataforma. Esta seção aprese
 - Criar uma Instância de Servidor em Nuvem -passo 1
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train0.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train0.png" width="600" alt="Tela de login da plataforma de treinamento na nuvem"/>
 </div>
 
 - Criar uma Instância de Servidor em Nuvem -passo 2
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train1.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train1.png" width="600" alt="Painel da plataforma de treinamento na nuvem"/>
 </div>
 
 - Criar uma Instância de Servidor em Nuvem -passo 3
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train2.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train2.png" width="600" alt="Página de upload do conjunto de dados na plataforma de treinamento na nuvem"/>
 </div>
 
 **Iniciar o Jupyter Notebook baseado na Web**：
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/jnote0.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/jnote0.png" width="600" alt="Jupyter notebook para configuração de treinamento na nuvem"/>
 </div>
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/jnote1.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/jnote1.png" width="600" alt="Célula do Jupyter notebook para configuração de treinamento"/>
 </div>
 
 ### Treinando o Modelo e Exportando do Servidor
@@ -738,7 +738,7 @@ As configurações padrão de fine-tuning exigem ~25G de VRAM. Se você não tiv
 :::
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train4.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train4.png" width="600" alt="Progresso do trabalho de treinamento na plataforma em nuvem"/>
 </div>
 
 :::note
@@ -749,7 +749,7 @@ Se você quiser treinar ou fazer fine-tuning do Gr00t em um servidor, pode consu
 
 A solução é: primeiro comprima a pasta de destino em um arquivo `.zip` ou `.tar.gz` e, em seguida, baixe o arquivo compactado pela interface do notebook. Consulte a figura abaixo como exemplo.
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/train5.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/train5.png" width="600" alt="Tela de exportação do modelo para o checkpoint GR00T N1.5"/>
 </div>
 
 ## Inferência do Isaac GR00T N1.5 no Thor
@@ -765,7 +765,7 @@ Os modelos pré-treinados do GR00T N1.5 estão disponíveis via **Hugging Faces*
 [https://huggingface.co/nvidia/GR00T-N1.5-3B/tree/main](https://huggingface.co/nvidia/GR00T-N1.5-3B/tree/main)
 
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/gr00tD.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/gr00tD.png" width="600" alt="Estrutura de diretórios do conjunto de dados GR00T no terminal"/>
 </div>
 
 Todas as dependências necessárias para a inferência do GR00T já foram pré-configuradas em uma imagem Docker dedicada.
@@ -841,7 +841,7 @@ As configurações padrão de fine-tuning exigem cerca de 25G de VRAM. Se você 
 
 Para obter desempenho ideal, recomenda-se reproduzir o mais fielmente possível a configuração do mundo real usada durante a coleta de dados ao implantar modelos GR00T com fine-tuning. Isso porque as capacidades de generalização do modelo são limitadas.
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/deploy.jpg" width="400"/>
+  <img src="https://files.seeedstudio.com/wiki/other/deploy.jpg" width="400" alt="Implantação do GR00T N1.5 no Jetson Thor com SO-101"/>
 </div>
 
 Dentro do contêiner Docker, abra um terminal e inicie o serviço de inferência do GR00T:
@@ -856,7 +856,7 @@ python scripts/inference_service.py --server \
 
 Quando a inicialização for bem-sucedida, o terminal deverá exibir logs semelhantes a:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/deploy1.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/deploy1.png" width="600" alt="Comando de terminal iniciando a inferência do GR00T N1.5"/>
 </div>
 
 Abra outro terminal e use o seguinte comando para entrar no mesmo contêiner a partir de um shell diferente:
@@ -881,7 +881,7 @@ Substitua `index_or_path` pelo número de índice da sua câmera; você pode enc
 
 Quando o processo do cliente for iniciado com sucesso, a seguinte saída deverá aparecer:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/deploy2.png" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/deploy2.png" width="600" alt="Braço SO-101 realizando tarefa de inferência do GR00T N1.5"/>
 </div>
 
 :::tip
@@ -892,7 +892,7 @@ Certifique-se de que cada junta se mova em toda a sua faixa de movimento para ga
 
 Depois que tudo estiver configurado, o GR00T N1.5 poderá ser implantado com sucesso no Jetson AGX Thor. O sistema e o ambiente de hardware agora estão verificados para suportar inferência completa:
 <div align="center">
-  <img src="https://files.seeedstudio.com/wiki/other/123.gif" width="600"/>
+  <img src="https://files.seeedstudio.com/wiki/other/123.gif" width="600" alt="Captura de tela da saída de inferência do GR00T N1.5 para implantação do braço SO-101"/>
 </div>
 
 ## FAQ
@@ -927,7 +927,7 @@ https://github.com/juliagoda/CH341SER
 
 **P9: A porta Type-C do Thor não reconhece um hub externo**  
 Para usar um hub externo via Type-C do Thor, conecte-o à porta Type-C mais próxima do conector QSFP28. (Ambas as portas Type-C fornecem energia, mas apenas a especificada oferece suporte confiável ao hub.)
-<div align="center"> <img src="https://files.seeedstudio.com/wiki/other/thor-typec.png" height="200"/> </div>
+<div align="center"> <img src="https://files.seeedstudio.com/wiki/other/thor-typec.png" height="200" alt="Diagrama da porta USB Type-C do Jetson Thor referenciado nas FAQ"/> </div>
 
 **P10: Ao gravar com uma placa de captura, o sistema depois diz que a senha do usuário está incorreta**  
 Ao usar uma área de trabalho com placa de captura durante a gravação, pode ocorrer um bug de entrada de teclado (a entrada não corresponde ao que é digitado). Verifique cuidadosamente a senha do usuário ao defini-la.

@@ -1,5 +1,5 @@
 ---
-title: "8.1 Control de motores de un gimbal y seguimiento activo de objetivos"
+title: "Control de motores del gimbal PTZ y seguimiento activo de objetivos en NVIDIA Jetson"
 description: "Curso integral de robótica móvil: 8.1 Control de motores de un gimbal y seguimiento activo de objetivos"
 keywords:
   - reComputer

@@ -65,7 +65,7 @@ Camera 是 Jetson 平台上最常见的外设之一。从机器人视觉、工�
 
 需要注意的是，IMX219 的 Sensor 规格可能与当前驱动实际暴露的模式并不完全一致。后续实验都是基于设备枚举结果展开的。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/test_platform.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/test_platform.jpg" alt="带 IMX219 模块和主机连接的 Jetson 摄像头实机测试平台"/></div>
 
 本文后续实验中使用的文件，统一保存在 Jetson 上的 `~/jetson-camera-test` 目录中。
 
@@ -77,7 +77,7 @@ Camera 是 Jetson 平台上最常见的外设之一。从机器人视觉、工�
 
 对于典型的 MIPI CSI Bayer Camera，数据需要经过多个硬件模块。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/camera_data_path.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/camera_data_path.png" alt="Jetson 摄像头数据路径：从传感器经 CSI、ISP 到主机应用程序"/></div>
 
 需要注意的是，上图展示的是逻辑关系；这并不意味着 ISP 在物理上一定连接在 VI 的 DMA 输出之后。实际的数据传输和内存访问由 SoC 内部硬件以及 NVIDIA Camera Framework 共同管理。
 
@@ -111,7 +111,7 @@ ISP 可以对 RAW 数据进行处理，最终将图像交给 Argus、GStreamer�
 
 ## 3. Sensor：图像数据从哪里来？
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/image_sensor.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/image_sensor.png" alt="将光线转换为 RAW Bayer 像素数据的 Sony IMX219 图像传感器"/></div>
 
 Camera 数据链的起点是 Image Sensor，其主要作用是将镜头成像的光学图像转换为数字图像数据。以 Sony IMX219 为例，Sensor 内部主要包含感光像素阵列、模拟信号处理电路、模数转换器（ADC）以及 MIPI CSI-2 数据输出接口。
 
@@ -126,7 +126,7 @@ Camera 数据链的起点是 Image Sensor，其主要作用是将镜头成像的
 
 我们日常看到的彩色图像通常包含三个颜色通道：红、绿和蓝。但对于典型的 Bayer Sensor，一颗像素通常只记录一种颜色的采样值。例如，RGGB 排列如下图所示。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/bayer_rggb.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/bayer_rggb.png" alt="显示图像传感器数据原始滤色布局的 RGGB Bayer 图案网格"/></div>
 
 因此，Sensor 输出的 RAW Bayer 数据并不等同于一幅完整的 RGB 彩色图像。要得到完整的彩色图像，需要通过 Demosaicing 等算法重建颜色信息。
 
@@ -169,7 +169,7 @@ sudo apt install v4l-utils -y
 v4l2-ctl --version
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/install_v4l2.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/install_v4l2.png" alt="在 Jetson 上安装 v4l2-utils 并检查摄像头设备的终端命令"/></div>
 
 然后运行：
 
@@ -180,7 +180,7 @@ v4l2-ctl --list-devices
 
 一个正确注册的 CSI Camera 通常会显示对应的 Video Device。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/video_devices.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/video_devices.png" alt="列出 Sony IMX219 相机 /dev/video 设备的终端输出"/></div>
 
 在这里可以看到，Jetson 识别到了一颗 IMX219 Camera，并创建了两个 video 设备节点。接下来，我们查看详细的设备信息：
 
@@ -332,7 +332,7 @@ Sensor 生成图像后，需要通过物理接口将数据发送到 Jetson。IMX
 
 CSI-2 定义了相机数据的传输协议，而 D-PHY 是常见的物理层实现。对于典型的 D-PHY 连接，相机通过差分数据通道和时钟通道传输信息。CSI-2 发送的不仅仅是像素数据，还包括用于区分帧、数据类型和通道的包信息，例如：帧开始、帧结束、数据类型、虚拟通道、像素负载等。接收端需要正确识别这些信息，才能将连续的数据流还原为对应的图像帧。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/mipi_csi2_dphy.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/mipi_csi2_dphy.png" alt="传感器与 Jetson 之间 MIPI CSI-2 通道和 D-PHY 信令示意图"/></div>
 
 *图片来源：* *https://blog.zhaw.ch/high-performance/2017/02/28/mipi-csidsi-interface-for-general-purpose-data-acquisition/*
 
@@ -350,7 +350,7 @@ reComputer Classic J3010 使用两个 Data Lane，因此在均匀分配后，每
 
 这意味着在上述采集条件下，每条 Data Lane 平均每秒需要承载约 **311 Mbps 的有效像素数据**。但这并不是实际的通道速率需求，实际计算还需要考虑 CSI-2 包开销、Sensor 时序以及相应的带宽裕量。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/csi2_circuit.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/csi2_circuit.png" alt="CSI-2 电路图，显示通道数、时钟和数据带宽路径"/></div>
 
 *图片来源：* *https://files.seeedstudio.com/wiki/J401/reComputer_J401_SCH_V1.0.pdf*
 
@@ -364,7 +364,7 @@ reComputer Classic J3010 使用两个 Data Lane，因此在均匀分配后，每
 
 对于单个相机，数据流通常比较简单。但在多个相机共享 CSI 数据链路的场景中，可能会使用 Virtual Channel。Virtual Channel 允许在同一条 CSI-2 链路上传输不同的逻辑数据流。例如：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/virtual_channel.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/virtual_channel.png" alt="将传感器流映射到 Jetson CSI 通道的 NVCSI 虚拟通道图"/></div>
 
 在 GMSL2 相机系统中，多个 Sensor 可以通过 Serializer 和 Deserializer 将数据送入 Jetson，然后通过 Virtual Channel 区分不同的视频流。因此，在多相机调试中，CSI Port、Virtual Channel 和 VI Channel 的映射关系非常重要。
 
@@ -438,7 +438,7 @@ seeed@ubuntu:~$
 
 结合实际日志，可以将当前 IMX219 的 Media Controller 拓扑简化为下图。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/media_topology.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/media_topology.png" alt="media-ctl -p 显示 Jetson 相机媒体控制器拓扑的终端输出"/></div>
 
 **需要注意的是，Media Graph 描述的是内核中注册的拓扑本身；它本身不能证明高速 CSI 数据已经正常传输。**
 
@@ -484,7 +484,7 @@ VI 通过 DMA 等机制传输图像数据，避免由 CPU 逐像素搬运相机�
 
 简化后的采集流程如下：
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/v4l2_frame_capture.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/v4l2_frame_capture.png" alt="V4L2 帧捕获流程示意图，展示缓冲区入队与出队"/></div>
 
 这也是 V4L2 使用 MMAP 等 Buffer 机制的原因。
 
@@ -496,7 +496,7 @@ VI 通过 DMA 等机制传输图像数据，避免由 CPU 逐像素搬运相机�
 v4l2-ctl -d /dev/video0 --get-fmt-video
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/get_fmt_video.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/get_fmt_video.png" alt="v4l2-ctl --get-fmt-video 显示 RAW Bayer 格式的终端输出"/></div>
 
 运行一次 100 帧的 RAW 采集测试：
 
@@ -524,7 +524,7 @@ v4l2-ctl -d /dev/video0 \
 ls -lh imx219.raw
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/raw_file.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/raw_file.png" alt="从 Jetson 摄像头传感器捕获的原始 Bayer 图像文件输出"/></div>
 
 ### 6.3 为什么 RAW10 不一定只占用 10 位？
 
@@ -548,7 +548,7 @@ ls -lh imx219.raw
 
 通过 V4L2 成功捕获 RAW 图像后，我们得到了 `imx219.raw` 文件。但 RAW Bayer 数据并不是普通的 RGB 彩色图像，无法被常规图片查看器正确显示。要将其转换为彩色图像，首先需要根据实际内存布局读取像素数据，然后通过 **Demosaicing** 算法还原 RGB 图像。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/bayer_demosaic.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/bayer_demosaic.png" alt="将 RGGB 原始像素转换为彩色图像的 Bayer 去马赛克过程"/></div>
 
 *图片来源：* *https://jetsonhacks.com/2022/01/13/in-depth-cameras/*
 
@@ -616,7 +616,7 @@ print("Output: imx219-gray.png")
 print("Output: imx219-demosaic.png")
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/imx219_demosaic.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/imx219_demosaic.png" alt="从捕获的 RAW Bayer 数据保存的 IMX219 去马赛克彩色图像"/></div>
 
 :::info
 **OpenCV 转换得到的图像并不等同于经过 NVIDIA ISP 处理后的图像。** 由于缺少完整的白平衡、色彩校正、降噪等处理，最终图像在亮度上可能偏暗、色彩也可能不够准确。
@@ -664,7 +664,7 @@ ISP（Image Signal Processor，图像信号处理器）负责将 Sensor 的原�
 gst-inspect-1.0 nvarguscamerasrc
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/gst_inspect.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/gst_inspect.png" alt="gst-inspect-1.0 列出 Argus 相机插件的终端输出"/></div>
 
 如果插件信息能够正常显示，说明 GStreamer 可以找到该插件。
 
@@ -721,9 +721,9 @@ gst-launch-1.0 -e \
 ls -lh imx219-isp.jpg
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/isp_ls.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/isp_ls.png" alt="列出用于 Argus 相机采集的 ISP 设备文件的终端输出"/></div>
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/imx219_isp.jpg"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/imx219_isp.jpg" alt="在 Jetson 上通过 Argus 捕获的 IMX219 ISP 图像"/></div>
 
 与上文 OpenCV Demosaic 图像相比，经过 ISP 处理的图像在色彩、亮度和噪声优化方面更加完整。这里的结论是：**V4L2 主要用于获取 Sensor 的 RAW 图像，而 Argus 则可以调用 NVIDIA ISP 生成经过更完整图像处理的彩色图像。**
 
@@ -735,7 +735,7 @@ ls -lh imx219-isp.jpg
 
 通过前面的实验，我们使用了两种不同的方式进行图像采集。一种是 V4L2，另一种是 Argus。它们都可以使用 Jetson 底层的 Camera 硬件，但使用路径和适用场景不同。
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/v4l2_vs_argus.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/v4l2_vs_argus.png" alt="Jetson 上 V4L2 与 Argus 摄像头数据路径对比图"/></div>
 
 ### 8.1 V4L2 RAW 采集
 
@@ -830,7 +830,7 @@ GitHub 中保存的是 Device Tree 源码，而 Jetson 实际使用的是在启�
 sudo grep -rla 'imx219' /proc/device-tree 2>/dev/null
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/grep_imx219.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/grep_imx219.png" alt="在当前设备树中 grep imx219 条目的终端输出"/></div>
 
 读取实际的 Sensor Mode 参数：
 
@@ -855,7 +855,7 @@ do
 done
 ```
 
-<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/sensor_mode.png"/></div>
+<div align="center"><img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/technical_deep_dives/jetson_camera/sensor_mode.png" alt="IMX219 帧尺寸和格式的设备树传感器模式属性"/></div>
 
 ---
 

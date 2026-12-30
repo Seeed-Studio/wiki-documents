@@ -1,6 +1,6 @@
 ---
 description: Reserved JetPack 7.2 camera, GMSL, CSI, multimedia, and accelerated video compatibility guide for Seeed Studio Jetson devices.
-title: JetPack 7.2 Camera and Multimedia Compatibility
+title: "Jetson JetPack 7.2 Camera and Multimedia Compatibility"
 keywords:
   - JetPack 7.2
   - camera

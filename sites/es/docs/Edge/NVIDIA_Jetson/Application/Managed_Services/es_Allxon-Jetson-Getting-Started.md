@@ -1,6 +1,6 @@
 ---
-description: Gestión Remota con Allxon en Dispositivos NVIDIA Jetson
-title: Primeros Pasos con Allxon
+description: La gestión de dispositivos en el borde de Allxon permite la supervisión remota, las actualizaciones OTA y la conectividad segura para implementaciones de IA e IoT con NVIDIA Jetson.
+title: Primeros pasos con Allxon en dispositivos NVIDIA Jetson
 tags:
   - Gestión remota
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png

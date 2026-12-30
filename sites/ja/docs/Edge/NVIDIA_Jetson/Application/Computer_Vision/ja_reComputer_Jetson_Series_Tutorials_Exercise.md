@@ -1,5 +1,5 @@
 ---
-description: reComputer for Jetson チュートリアルと演習
+description: reComputer Jetson のチュートリアルと演習では、コンピュータビジョンの基礎、エッジ AI 開発、NVIDIA Jetson 搭載 reComputer デバイス上の実践プロジェクトを学びます。
 title: reComputer for Jetson チュートリアルと演習
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /reComputer_Jetson_Series_Tutorials_Exercise

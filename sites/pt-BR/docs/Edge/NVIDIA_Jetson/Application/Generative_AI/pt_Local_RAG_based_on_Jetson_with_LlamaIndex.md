@@ -1,6 +1,6 @@
 ---
-description: RAG local baseado em Jetson com LlamaIndex
-title: RAG com LlamaIndex
+description: O Jetson permite RAG local com LlamaIndex para fundamentar as respostas do LLM em documentos privados e reduzir alucinações em fluxos de IA offline.
+title: RAG local no Jetson com LlamaIndex para aplicações LLM
 keywords:
   - Edge
   - reComputer
@@ -37,7 +37,7 @@ E aqui apresentamos o [RAG baseado em Jetson](https://github.com/Seeed-Projects/
 			<th>reComputer (baseado em Jetson com RAM >= 16GB)</th>
 		</tr>
     <tr>
-      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" style={{width:800, height:'auto'}}/></div></td>
+      <td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A608/recomputerj4012.jpg" style={{width:800, height:'auto'}} alt="Visão geral dos componentes de hardware do reComputer J4012 com portas e conectores"/></div></td>
     </tr>
 		<tr>
 			<td><div class="get_one_now_container" style={{textAlign: 'center'}}>

@@ -1,6 +1,6 @@
 ---
-description: A607 载板
-title: A607 载板
+description: A607 载板支持将 JetPack 系统刷写到 NVMe SSD，适用于 NVIDIA Jetson Orin NX 和 Orin Nano 模块。
+title: 为 A607 Jetson Orin NX/Nano 载板刷写 JetPack 系统
 keywords:
   - Edge
   - reComputer
@@ -17,7 +17,7 @@ url: https://wiki.seeedstudio.com/cn/reComputer_A607_Flash_System/
 
 # 将 JetPack 操作系统刷写到 A607 载板（支持 NVIDIA Jetson Orin NX/Nano）
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/1.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/1.png" alt="已准备好刷写 JetPack OS 的配备 Jetson Orin NX/Nano 的 A607 载板" /></div>
 
 <div class="get_one_now_container" style={{textAlign: 'center'}}>
     <a class="get_one_now_item" href="https://www.seeedstudio.com/A607-Carrier-Board-for-Jetson-Orin-NX-Nano-p-5634.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 立即获取 🖱️</font></span></strong></a>
@@ -37,11 +37,11 @@ url: https://wiki.seeedstudio.com/cn/reComputer_A607_Flash_System/
 
 **步骤 1.** 使用 USB 线连接载板上的 Type-C 接口和 Linux 主机 PC
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/3.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/3.png" alt="用于强制恢复模式的 A607 载板 FC REC 跳线帽" /></div>
 
 **步骤 2.** 按住 RECOVERY 按钮，在按住该按钮的同时，将电源适配器连接到载板上的 DC JACK 为载板供电
 
-<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/2.png" /></div>
+<div align="center"><img width={600} src="https://files.seeedstudio.com/wiki/A607/2.png" alt="A607 载板强制恢复模式 FC REC 跳线位置" /></div>
 
 **步骤 3.** 在 Linux 主机 PC 上，打开终端窗口并输入命令 `lsusb`。如果返回的内容根据您使用的 Jetson SoM 包含以下输出之一，则载板处于强制恢复模式。
 
@@ -52,7 +52,7 @@ url: https://wiki.seeedstudio.com/cn/reComputer_A607_Flash_System/
 
 下图是 Orin NX 16GB 的示例
 
-<div align="center"><img width="{700}" src="https://files.seeedstudio.com/wiki/A607/4.png" /></div>
+<div align="center"><img width="{700}" src="https://files.seeedstudio.com/wiki/A607/4.png" alt="A607 载板强制恢复模式 FC REC 跳线与 USB-C 连接" /></div>
 
 **步骤 4.** 移除跳线
 
@@ -148,11 +148,11 @@ import TabItem from '@theme/TabItem';
 
 **步骤 1：** 在主机 PC 上[下载](https://developer.nvidia.com/embedded/jetson-linux-r3531) NVIDIA 驱动程序。所需的驱动程序如下所示：
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="安装在 A607 载板上的 Jetson Orin NX 模块" /></div>
 
 **步骤 2：** 将之前下载的外设驱动程序移动到与 NVIDIA 驱动程序相同的文件夹中。现在您将在同一文件夹中看到三个压缩文件。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/A607/5.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/A607/5.png" alt="Jetson Orin NX A607 载板连接器和恢复引脚" /></div>
 
 **步骤 3：** 通过导航到包含这些文件的文件夹来解压 **Jetson_Linux_R35.3.1_aarch64.tbz2** 和 **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2**，应用更改并安装必要的先决条件
 
@@ -174,7 +174,7 @@ unzip A607-Orin-NX-JP5.1.1.zip
 
 这里会询问是否替换文件。输入 **A** 并按 **ENTER** 键来替换必要的文件
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A607/7.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A607/7.jpg" alt="带 USB-C 和 FC REC 跳线的 Jetson Orin NX A607 载板" /></div>
 
 **步骤 5：** 配置您的用户名、密码和主机名，这样设备启动完成后就不需要进入 Ubuntu 安装向导
 
@@ -210,7 +210,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device sda1 \
 
 如果刷写过程成功，您将看到以下输出
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="为烧录 JetPack 而连接到 A607 载板的 USB 闪存盘" /></div>
 
 ### Jetson Orin Nano
 
@@ -218,11 +218,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device sda1 \
 
 **步骤 1：** 在主机 PC 上[下载](https://developer.nvidia.com/embedded/jetson-linux-r3531) NVIDIA 驱动程序。所需的驱动程序如下所示：
 
-<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={700} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="安装在 A607 载板上的 Jetson Orin Nano 模块" /></div>
 
 **步骤 2：** 将之前下载的外设驱动程序移动到与 NVIDIA 驱动程序相同的文件夹中。现在您将在同一文件夹中看到三个压缩文件。
 
-<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/A607/8.png" /></div>
+<div align="center"><img width={500} src="https://files.seeedstudio.com/wiki/A607/8.png" alt="Jetson Orin Nano A607 载板连接器和恢复引脚" /></div>
 
 **步骤 3：** 通过导航到包含这些文件的文件夹来解压 **Jetson_Linux_R35.3.1_aarch64.tbz2** 和 **Tegra_Linux_Sample-Root-Filesystem_R35.3.1_aarch64.tbz2**，应用更改并安装必要的先决条件
 
@@ -247,7 +247,7 @@ unzip A607-Orin-Nano-4GB-JP5.1.1.zip
 
 这里会询问是否替换文件。输入 **A** 并按 **ENTER** 键来替换必要的文件
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A607/10.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A607/10.jpg" alt="4GB Jetson Orin Nano A607 载板 USB 闪存盘设置" /></div>
 
 **步骤 5：** 配置您的用户名、密码和主机名，这样设备启动完成后就不需要进入 Ubuntu 安装向导
 
@@ -283,7 +283,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device sda1 \
 
 如果刷写过程成功，您将看到以下输出
 
-<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={1000} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="插入 A607 载板 USB 端口的 USB 闪存盘" /></div>
 </TabItem>
 
 <TabItem value="JP6.0" label="JP6.0">
@@ -292,11 +292,11 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device sda1 \
 
 **步骤 1：** 在主机 PC 上[下载](https://developer.nvidia.com/embedded/jetson-linux-r363) NVIDIA 驱动程序。所需的驱动程序如下所示：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="烧录过程中连接到 A607 载板的 USB 闪存盘" /></div>
 
 **步骤 2：** 将之前下载的外设驱动程序移动到与 NVIDIA 驱动程序相同的文件夹中。现在您将在同一文件夹中看到三个压缩文件。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/compressed_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/compressed_files.png" alt="已复制到 USB 闪存盘的压缩 JetPack OS 文件" /></div>
 
 **步骤 3：** 通过导航到包含这些文件的文件夹来解压 **Jetson_Linux_R36.3.0_aarch64.tbz2** 和 **Tegra_Linux_Sample-Root-Filesystem_R36.3.0_aarch64.tbz2**，应用更改并安装必要的先决条件
 
@@ -318,7 +318,7 @@ sudo unzip A607-JP6.0.zip
 
 这里会询问是否替换文件。输入 **A** 并按 **ENTER** 键来替换必要的文件：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/replace_files.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/replace_files.png" alt="替换 U 盘上的 JetPack OS 文件" /></div>
 
 **步骤 5：** 将系统刷写到 NVMe SSD：
 
@@ -329,7 +329,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 如果刷写过程成功，您将看到以下输出：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="为恢复烧录而连接到 A607 载板的 USB 闪存盘" /></div>
 
 </TabItem>
 
@@ -339,17 +339,17 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 **步骤 1：** 在主机 PC 上[下载](https://developer.nvidia.com/embedded/jetson-linux-r3640) NVIDIA 驱动程序。所需的驱动程序如下所示：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/Jetson-AGX-Orin-32GB-H01-Kit/2.jpg" alt="为安装 JetPack 操作系统而插入 A607 载板的 USB 闪存盘" /></div>
 
 **步骤 2：** 将之前下载的外设驱动程序移动到与 NVIDIA 驱动程序相同的文件夹中。现在您将在同一文件夹中看到三个压缩文件。
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/a607_jp6.1.png" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/a607_jp6.1.png" alt="USB 闪存盘上的 A607 JetPack 6.1 刷写文件" /></div>
 
 :::note
 您可以使用以下命令来验证下载的文件是否完整。
 
 <div align="center">
-  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/verify_download_file.webp"/>
+  <img width ="800" src="https://files.seeedstudio.com/wiki/reComputer-Jetson/A607/verify_download_file.webp" alt="验证 USB 闪存盘上下载的 JetPack OS 文件"/>
 </div>
 :::
 
@@ -380,7 +380,7 @@ sudo ./tools/kernel_flash/l4t_initrd_flash.sh --external-device nvme0n1p1 -c too
 
 如果刷写过程成功，您将看到以下输出：
 
-<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" /></div>
+<div align="center"><img width={800} src="https://files.seeedstudio.com/wiki/A603/10.jpg" alt="为烧录操作系统而连接到 A607 载板的 USB 闪存盘" /></div>
 
 </TabItem>
 

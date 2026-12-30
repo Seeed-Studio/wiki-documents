@@ -1,5 +1,5 @@
 ---
-description: Introdução ao uso do reComputer Rugged J40
+description: O reComputer Rugged J40 combina um gabinete industrial robusto com módulos NVIDIA Jetson selecionáveis para IA na borda, robótica, visão e implantações em ambientes adversos.
 title: Introdução ao uso da linha reComputer Rugged 
 keywords:
   - reComputer Rugged
