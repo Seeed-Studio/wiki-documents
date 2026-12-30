@@ -34,12 +34,12 @@ import TabItem from '@theme/TabItem';
 
 ## はじめに
 
-Seeed Studio XIAO CH32X035 は、WCH CH32X035G8U6 マイクロコントローラーを従来の XIAO フォームファクターに搭載したコンパクトな開発ボードです。このマイクロコントローラーは、最大 48 MHz で動作する 32 ビット QingKe V4C コア、ネイティブのフルスピード USB、12 ビット ADC、PWM 出力に対応したハードウェアタイマーを備えています。また、アドレス指定可能な RGB LED とバッテリー電圧検出回路を搭載しており、スペースが限られたセンサー、USB 周辺機器、バッテリー駆動の用途に適しています。
+Seeed Studio XIAO CH32X035 は、WCH CH32X035G8U6 マイクロコントローラを従来の XIAO フォームファクタに搭載したコンパクトな RISC-V 開発ボードです。このマイクロコントローラは、最大 48 MHz で動作する 32 ビット QingKe V4C コア、ネイティブのフルスピード USB、12 ビット ADC、PWM 出力を備えたハードウェアタイマーを搭載しています。また、アドレス指定可能な RGB LED とバッテリー電圧検出回路を備え、スペースが限られたセンサー、USB 周辺機器、バッテリー駆動の用途に適しています。
 
 ### 特長
 
-- **コンパクトな XIAO フォームファクター。** 従来の XIAO レイアウトにより、センサーや拡張ボード向けの一般的なインターフェースがボードの端に配置されています。
-- **ネイティブ USB 対応の RISC-V。** CH32X035G8U6 は、QingKe V4C RISC-V コアとネイティブのフルスピード USB デバイス対応を組み合わせています。
+- **コンパクトな XIAO フォームファクタ。** 従来の XIAO レイアウトにより、センサーや拡張ボード向けの一般的なインターフェースがボードの端に配置されています。
+- **ネイティブ USB を備えた RISC-V。** CH32X035G8U6 は、QingKe V4C RISC-V コアとネイティブのフルスピード USB デバイス対応を組み合わせています。
 - **オンボード周辺機能。** アドレス指定可能な RGB LED とバッテリー電圧検出回路により、状態表示とバッテリー監視が可能です。
 
 ### 仕様
@@ -48,9 +48,9 @@ Seeed Studio XIAO CH32X035 は、WCH CH32X035G8U6 マイクロコントローラ
 
 | 製品 | XIAO CH32X035 |
 |---------|-----------|
-| **プロセッサー** | WCH CH32X035G8U6<br/>QingKe V4C RISC-V コア、最大 48 MHz |
+| **プロセッサ** | WCH CH32X035G8U6<br/>QingKe V4C RISC-V コア、最大 48 MHz |
 | **RAM** | 20 KB SRAM |
-| **フラッシュメモリ** | 62 KB オンチップフラッシュメモリ（デフォルトの TinyUF2 レイアウトではアプリケーションに 46 KB を使用可能） |
+| **フラッシュ** | 62 KB オンチップフラッシュ（デフォルトの TinyUF2 レイアウトではアプリケーションに 46 KB を使用可能） |
 | **LED** | 緑色のユーザー LED × 1<br/>アドレス指定可能な RGB LED × 1 |
 | **インターフェース** | GPIO × 18<br/>ADC 入力 × 10<br/>PWM × 17<br/>UART × 1（デフォルト）<br/>I²C × 1<br/>SPI × 1<br/>USB Type-C × 1 |
 | **ボタン** | RESET ボタン × 1<br/>BOOT ボタン × 1 |
@@ -75,8 +75,8 @@ Seeed Studio XIAO CH32X035 は、WCH CH32X035G8U6 マイクロコントローラ
   <table>
     <tr><th align="center">XIAO ピン</th><th align="center">機能</th><th align="center">チップピン</th><th align="center">代替機能</th><th align="center">説明</th><th align="center">Arduino 名</th></tr>
     <tr><td align="center">5V</td><td align="center">VBUS</td><td align="center"></td><td align="center"></td><td align="center">USB VBUS 電源</td><td align="center"></td></tr>
-    <tr><td align="center">GND</td><td align="center">GND</td><td align="center"></td><td align="center"></td><td align="center">電源グランド</td><td align="center"></td></tr>
-    <tr><td align="center">3V3</td><td align="center">3V3_OUT</td><td align="center"></td><td align="center"></td><td align="center">オンボードレギュレーターからの 3.3 V 出力</td><td align="center"></td></tr>
+    <tr><td align="center">GND</td><td align="center">GND</td><td align="center"></td><td align="center"></td><td align="center">電源グラウンド</td><td align="center"></td></tr>
+    <tr><td align="center">3V3</td><td align="center">3V3_OUT</td><td align="center"></td><td align="center"></td><td align="center">オンボードレギュレータからの 3.3 V 出力</td><td align="center"></td></tr>
     <tr><td align="center">D0</td><td align="center">A0</td><td align="center">PA0</td><td align="center">TIM2_CH1</td><td align="center">GPIO、ADC AIN0、PWM</td><td align="center">0</td></tr>
     <tr><td align="center">D1</td><td align="center">A1</td><td align="center">PA1</td><td align="center">TIM2_CH2</td><td align="center">GPIO、ADC AIN1、PWM</td><td align="center">1</td></tr>
     <tr><td align="center">D2</td><td align="center">A2</td><td align="center">PA2</td><td align="center">TIM2_CH3, USART2_TX</td><td align="center">GPIO、ADC AIN2、PWM、UART TX</td><td align="center">2</td></tr>
@@ -107,7 +107,7 @@ Seeed Studio XIAO CH32X035 は、WCH CH32X035G8U6 マイクロコントローラ
 
 ### ハードウェアの準備
 
-以下のものが必要です：
+必要なもの：
 
 - Seeed Studio XIAO CH32X035 × 1
 - コンピューター × 1
@@ -135,7 +135,7 @@ Arduino を初めて使用する場合は、[Arduino 入門ガイド](https://wi
 
 - **ステップ 2.** Arduino アプリケーションを起動します。
 
-- **ステップ 3.** WCH 開発ボードのパッケージインデックスを追加します。
+- **ステップ 3.** WCH 開発ボードパッケージのインデックスを追加します。
 
     **File > Preferences > Additional boards manager URLs** に次の URL を追加し、**OK** をクリックします：
 
@@ -152,15 +152,15 @@ Arduino を初めて使用する場合は、[Arduino 入門ガイド](https://wi
 
 :::note
 
-XIAO CH32X035 のサポートは WCH Arduino コアへの組み込みに向けて審査中のため、このパッケージを使用してボードのサポートを追加できます。
+XIAO CH32X035 のサポートは WCH Arduino コアへの組み込みに向けて審査中ですが、このパッケージを使用してボードのサポートを追加できます。
 
 スクリプトを実行する前に、Arduino IDE の **Boards Manager** から WCH の **CH32 MCU EVT Boards** パッケージのバージョン `1.0.8-dev.4` をインストールしてください。コアをインストールしたら、お使いのオペレーティングシステムに応じて以下の手順に従ってください。
 
 <Tabs>
 <TabItem value="windows" label="Windows" default>
 
-1. Arduino IDE を閉じます。[XIAO CH32X035 Arduino サポートパッケージ](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-arduino-support-v1.1.zip)をダウンロードして展開します。
-2. `install.ps1` を含むフォルダーで PowerShell を開き、次のコマンドを実行します：
+1. Arduino IDE を終了します。[XIAO CH32X035 Arduino サポートパッケージ](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-arduino-support-v1.1.zip)をダウンロードして展開します。
+2. `install.ps1` を含むフォルダーで PowerShell を開き、次のコマンドを実行します。
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\install.ps1
@@ -169,10 +169,10 @@ XIAO CH32X035 のサポートは WCH Arduino コアへの組み込みに向け�
 </TabItem>
 <TabItem value="macos" label="macOS">
 
-これらの手順には Apple シリコン搭載の Mac が必要です。このバージョンの WCH ツールチェーンは Intel ベースの Mac をサポートしていません。
+これらの手順には Apple シリコン搭載の Mac が必要です。このバージョンの WCH ツールチェーンは Intel ベースの Mac に対応していません。
 
-1. Arduino IDE を閉じます。
-2. ターミナルを開き、以下のブロック全体を実行します。サポートパッケージが `~/Downloads/XIAO-CH32X035` にダウンロードされ、展開された後、インストーラーが実行されます。
+1. Arduino IDE を終了します。
+2. ターミナルを開き、以下のブロック全体を実行します。サポートパッケージを `~/Downloads/XIAO-CH32X035` にダウンロードして展開し、インストーラーを実行します。
 
    ```bash
    dir="$HOME/Downloads/XIAO-CH32X035"
@@ -192,7 +192,7 @@ XIAO CH32X035 のサポートは WCH Arduino コアへの組み込みに向け�
 
 ## Arduino IDE で最初のプログラムを書き込む {#run-your-first-blink-program}
 
-このサンプルでは、オンボードの緑色 LED を点滅させます。
+この例では、オンボードの緑色 LED を点滅させます。
 
 ### ステップ 1. Blink デモを開く
 
@@ -200,7 +200,7 @@ XIAO CH32X035 ボードのサポートを追加したら、Arduino IDE を開き
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-04-arduino-open-blink-example.png" alt="Opening Blink from File > Examples > 01.Basics in Arduino IDE" style={{width:1000, maxWidth:'100%', height:'auto'}}/></div>
 
-**Seeed Studio XIAO CH32X035** を選択し、**Tools** メニューで次の設定を確認します：
+**Seeed Studio XIAO CH32X035** を選択し、**Tools** メニューで次の設定を確認します。
 
 - **Flash layout:** `16K Bootloader (app at 0x4000)`
 - **Upload method:** `UF2`
@@ -211,14 +211,14 @@ XIAO CH32X035 ボードのサポートを追加したら、Arduino IDE を開き
 ### ステップ 2. R で書き込みモードに入る {#upload-with-r-button}
 
 1. ボードから USB-C ケーブルを取り外します。
-2. **R（RESET）** を押したまま、USB-C データケーブルを再接続します。コンピューターに `XIAO035BOOT` ドライブが表示されたら、**R** を離します。
+2. **R（RESET）** を押したまま USB-C データケーブルを再接続します。コンピューターに `XIAO035BOOT` ドライブが表示されたら、**R** を離します。
 3. ファイルマネージャーに `XIAO035BOOT` が表示されたら、Arduino IDE で **Upload** をクリックします。**書き込む前に、コンピューターに Python 3 がインストールされていることを確認してください。**
 
    <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-05-arduino-click-upload.png" alt="Upload button in the Arduino IDE toolbar" style={{width:850, maxWidth:'100%', height:'auto'}}/></div>
 
 :::tip
 
-**R** ボタンには、書き込みモードへの移行と、現在のスケッチの再起動という 2 つの機能があります。
+**R** ボタンには、書き込みモードへの移行と現在のスケッチの再起動という 2 つの機能があります。
 
 1. **書き込みモードに入る**
    - **USB-C が接続されていない場合：** **R** を押したまま USB-C ケーブルを接続します。`XIAO035BOOT` が表示されたら **R** を離します。
@@ -229,7 +229,7 @@ XIAO CH32X035 ボードのサポートを追加したら、Arduino IDE を開き
 
      <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-06-hold-r-2s-uf2-drive.gif" alt="Hold R for about 2 seconds to open the XIAO035BOOT drive" style={{width:560, maxWidth:'100%', height:'auto'}}/></div>
 
-   ドライブが表示されない場合は、[XIAO035BOOT が見つからない場合はどうすればよいですか？](#XIAO035BOOTが見つからない)を参照してください。
+   ドライブが表示されませんか？[XIAO035BOOT が見つからない場合は？](#XIAO035BOOTが見つからない)を参照してください。
 
 2. **現在のスケッチを再起動する**
    - **R** を短く押して離すと、スケッチが再起動します。
@@ -244,20 +244,20 @@ XIAO CH32X035 ボードのサポートを追加したら、Arduino IDE を開き
 
 ## UF2 ファイルを手動で書き込む {#upload-uf2-manually}
 
-Arduino IDE で Upload をクリックする代わりに、TinyUF2 を使用してスケッチを手動で書き込むこともできます。**16K Bootloader (app at 0x4000)** のフラッシュレイアウトで XIAO CH32X035 用にビルドされた `.uf2` ファイルを使用してください。
+Arduino IDE で Upload をクリックする代わりに、TinyUF2 を使ってスケッチを手動で書き込むこともできます。**16K Bootloader (app at 0x4000)** のフラッシュレイアウトで XIAO CH32X035 向けにビルドされた `.uf2` ファイルを使用してください。
 
 1. [R で書き込みモードに入る](#Rボタンで書き込む)の手順に従って、`XIAO035BOOT` ドライブを開きます。
 2. `.uf2` ファイルを `XIAO035BOOT` ドライブにドラッグします。
 
-書き込みが正常に完了すると、ボードは書き込みモードを終了し、新しいスケッチを実行します。例えば、Blink を書き込んだ後は、緑色のユーザー LED が 1 秒間点灯し、1 秒間消灯する動作を繰り返します。
+書き込みが成功すると、ボードは書き込みモードを終了し、新しいスケッチを実行します。例えば、Blink を書き込んだ後は、緑色のユーザー LED が 1 秒間点灯し、1 秒間消灯する動作を繰り返します。
 
 ## RGB LED を使ってみる
 
-XIAO CH32X035 には、アドレス指定可能な **WS2812B** RGB LED が 1 個搭載されています。以下のサンプルでは、Arduino IDE でこれを制御する方法を示します。
+XIAO CH32X035 には、アドレス指定可能な **WS2812B** RGB LED が 1 個搭載されています。以下の例では、Arduino IDE でこれを制御する方法を示します。
 
-以下の ZIP ファイルをダウンロードします。
+以下の ZIP ファイルをダウンロードしてください。
 
-📄 **[ZIP]** <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-onboard-rgb.zip" download>オンボード RGB サンプル</a>
+📄 **[ZIP]** <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-onboard-rgb.zip" download>オンボード RGB のサンプル</a>
 
 <details>
 <summary>OnboardRGB.ino を表示</summary>
@@ -377,9 +377,9 @@ void loop()
 
 </details>
 
-**ステップ 1.** ZIP ファイルを展開し、Arduino IDE で `OnboardRGB/OnboardRGB.ino` を開きます。付属の `WS2812_CH32.cpp` と `WS2812_CH32.h` は、スケッチと同じフォルダーに置いてください。
+**ステップ 1.** ZIP ファイルを展開し、Arduino IDE で `OnboardRGB/OnboardRGB.ino` を開きます。付属の `WS2812_CH32.cpp` と `WS2812_CH32.h` ファイルは、スケッチと同じフォルダーに置いてください。
 
-**ステップ 2.** <a href="#R-ボタンでアップロード">R でアップロードモードに入る</a>の手順に従って、スケッチをアップロードします。
+**ステップ 2.** <a href="#upload-with-r-button">R ボタンでアップロードモードに入る</a>の手順に従って、スケッチをアップロードします。
 
 オンボードの緑色のユーザー LED と RGB LED が、1 秒ずつ交互に点灯します。RGB LED は点灯するたびに、赤、緑、青の順に色が変わります。
 
@@ -387,13 +387,13 @@ void loop()
 
 ## バッテリーと電源管理
 
-この Arduino のサンプルは、オンボード ADC でバッテリー電圧を測定し、Arduino IDE のシリアルモニターに測定値を 1 秒ごとに表示します。
+この Arduino のサンプルは、オンボード ADC でバッテリー電圧を測定し、Arduino IDE のシリアルモニターに 1 秒ごとに測定値を表示します。
 
 - **ステップ 1.** XIAO CH32X035、USB-C データケーブル、バッテリーを用意します。
 
 - **ステップ 2.** <a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XiaoCh32x035_BatteryVoltage.zip" download="XiaoCh32x035_BatteryVoltage.zip">Arduino バッテリー電圧サンプルの ZIP ファイル</a>をダウンロードして展開し、Arduino IDE で `XiaoCh32x035_BatteryVoltage.ino` を開きます。`.ino` ファイルと `.h` ファイルが同じスケッチフォルダー内に残るよう、展開したフォルダー構造を維持してください。
 
-  Arduino IDE で **Tools > USB support (if available) > USB CDC Serial (default)** を選択し、[R でアップロードモードに入る](#R-ボタンでアップロード)の手順に従います。
+  Arduino IDE で **Tools > USB support (if available) > USB CDC Serial (default)** を選択し、[R ボタンでアップロードモードに入る](#R-ボタンでアップロード)の手順に従います。
 
 <details>
 <summary>XiaoCh32x035_BatteryVoltage.ino</summary>
@@ -595,14 +595,14 @@ BAT: <mV>mV(raw=<count>,div=2,VDD=<mV>mV)
 
 - `BAT` はミリボルト単位のバッテリー電圧です。
 - `raw` は ADC の生のカウント値です。
-- `div` は電圧変換の倍率です。分圧回路によってバッテリー電圧が半分になるため、スケッチは測定値を 2 倍します。
-- `VDD` は内部基準電圧から推定された、ミリボルト単位の ADC 基準電圧です。
+- `div` は電圧の変換倍率です。分圧回路によってバッテリー電圧が半分になるため、スケッチは測定値を 2 倍します。
+- `VDD` はミリボルト単位の ADC 基準電圧で、内部基準電圧から推定されます。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-09-battery-voltage-serial-monitor.png" alt="Battery voltage readings in the Arduino IDE Serial Monitor" style={{width:740, maxWidth:'100%', height:'auto'}}/></div>
 
 :::warning
 
-ここで選択した USB CDC シリアルポートはシリアル出力の表示専用であり、UF2 ファイルのアップロードには使用できません。スケッチをアップロードするには、[R でアップロードモードに入る](#R-ボタンでアップロード)の手順に従ってください。
+ここで選択した USB CDC シリアルポートはシリアル出力の表示専用であり、UF2 ファイルのアップロードには使用できません。スケッチをアップロードするには、[R ボタンでアップロードモードに入る](#R-ボタンでアップロード)の手順に従ってください。
 
 :::
 
@@ -654,7 +654,7 @@ pinMode(resetButton, INPUT_PULLUP);
 checkResetButton();
 ```
 
-**スケッチに長い待機時間がある場合：** 以下のヘルパーを `setup()` の前に追加し、`delay(500);` のような呼び出しを `waitWithReset(500);` に置き換えると、短いボタン押下を見逃さなくなります。
+**スケッチに長い待機時間がある場合：** 以下のヘルパー関数を `setup()` の前に追加し、`delay(500);` のような呼び出しを `waitWithReset(500);` に置き換えることで、短いボタン押下を見逃さないようにします。
 
 ```cpp
 void waitWithReset(unsigned long durationMs) {
@@ -733,10 +733,9 @@ void loop() {
 
 </details>
 
-[R でアップロードモードに入る](#R-ボタンでアップロード)の手順に従います。緑色の LED がゆっくり点滅したら、USB を接続したまま **R** を短く押します。LED が素早く3回点滅してから再びゆっくり点滅すれば、スケッチは再起動しています。
+[R でアップロードモードに入る](#R-ボタンでアップロード)の手順に従います。緑色の LED がゆっくり点滅したら、USB を接続したまま **R** を短く押します。LED が素早く3回点滅した後、再びゆっくり点滅すれば、スケッチは再起動しています。
 */}
 
-{/* 画像または GIF：緑色の LED がゆっくり点滅 → R を短く押す → 素早く3回点滅 → ゆっくりした点滅を再開。 */}
 
 ## オンボードの TinyUF2 ブートローダーを復元する {#restore-tinyuf2}
 
@@ -748,15 +747,15 @@ void loop() {
 - TinyUF2 ブートローダーが上書きされた。
 
 :::caution
-復旧によって現在のアプリケーションが上書きされる場合があります。バックアップを取り、バッテリー、外部電源、その他の WCH ボードを取り外してください。
+復元によって現在のアプリケーションが上書きされる場合があります。バックアップを取り、バッテリー、外部電源、その他の WCH ボードを取り外してください。
 :::
 
-### ステップ1. ブートローダーを書き込む
+### ステップ 1. ブートローダーを書き込む
 
 <Tabs>
 <TabItem value="windows" label="Windows" default>
 
-1. [XIAO CH32X035 ブートローダー復旧キット](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip)をダウンロードして展開します。
+1. [XIAO CH32X035 ブートローダー復元キット](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/xiao-ch32x035-bootloader-recovery.zip)をダウンロードして展開します。
 2. Zadig を使用して WinUSB ドライバーをインストールします。
 
 <details>
@@ -767,7 +766,7 @@ void loop() {
 3. 現在のドライバーがすでに **WinUSB** の場合は、インストールをスキップします。それ以外の場合は、右側で **WinUSB** を選択し、**Install Driver** または **Replace Driver** をクリックします。
 
    <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-bootloader-zadig-install-winusb.png" alt="Select USB Module (1A86:55E0) and replace the driver with WinUSB" style={{width:480, maxWidth:'100%', height:'auto'}}/></div>
-4. **B** を押しながら USB-C を再度接続します。左側に **WinUSB** が表示されていることを確認し、Zadig を閉じます。
+4. **B** を押しながら USB-C を再度接続します。左側に **WinUSB** と表示されていることを確認し、Zadig を閉じます。
 
    <div style={{textAlign:'center'}}><img loading="lazy" src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-bootloader-zadig-confirm-winusb.png" alt="Confirm the current driver is WinUSB" style={{width:480, maxWidth:'100%', height:'auto'}}/></div>
 
@@ -781,7 +780,7 @@ USB Module が表示されなくなった場合は、B を使って USB ISP モ�
 </TabItem>
 <TabItem value="macos" label="macOS">
 
-追加の USB ドライバーは必要ありません。ターミナルで以下のコマンドを実行し、復旧ツールをダウンロード、展開、起動します。
+追加の USB ドライバーは不要です。ターミナルで以下のコマンドを実行し、復元ツールをダウンロード、展開、起動します。
 
 ```bash
 dir="$HOME/Downloads/XIAO-CH32X035"
@@ -797,9 +796,11 @@ mkdir -p "$dir" &&
 </TabItem>
 </Tabs>
 
-`Bootloader flashed successfully.` と表示されたら、ステップ2に進みます。
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-bootloader-flashed-successfully.png" alt="Terminal log showing the bootloader flash verification and success message" style={{width:1000, maxWidth:'100%', aspectRatio:'1680 / 480', objectFit:'cover', objectPosition:'bottom'}}/></div>
 
-### ステップ2. Blink UF2 をアップロードする
+`Bootloader flashed successfully.` と表示されたら、ステップ 2 に進みます。
+
+### ステップ 2. Blink UF2 をアップロードする
 
 1. USB-C を取り外します。
 2. **R (RESET)** を押しながら USB-C を再接続します。`XIAO035BOOT` が表示されたら R を離します。
@@ -821,13 +822,17 @@ mkdir -p "$dir" &&
 - **📄[回路図]** [XIAO CH32X035 回路図](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XIAO_CH32X035_V1.00_SCH_261202.pdf)
 - **🗃️[PCB 設計ファイル]**
   - [XIAO CH32X035 KiCad プロジェクト](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XIAO_CH32X035_V1.00_SCH%26PCB_261202.zip)
+- **🗃️[PCB 設計ライブラリ]**
+  - [XIAO シリーズ KiCad フットプリント](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/New_XIAO_Series_Footprints.zip)
+  - [XIAO シリーズ KiCad 回路図シンボル](https://files.seeedstudio.com/wiki/XIAO-KiCad-Library/XIAO_Series_SCH_Symbols.zip)
+- **🗃️[3D モデル]** [XIAO CH32X035 3D モデル](https://files.seeedstudio.com/wiki/XIAO-CH32X035/downloads/getting-started/XIAO_CH32X035_3D.zip)
 
 <!-- - **[GitHub]** [WCH CH32X035 SDK とリファレンス例](https://github.com/openwch/ch32x035)
 - **[GitHub]** [WCH Arduino コア](https://github.com/openwch/arduino_core_ch32) -->
 
 ## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただき、ありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。ご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
+弊社製品をお選びいただきありがとうございます。製品をできるだけ快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数の連絡窓口をご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>

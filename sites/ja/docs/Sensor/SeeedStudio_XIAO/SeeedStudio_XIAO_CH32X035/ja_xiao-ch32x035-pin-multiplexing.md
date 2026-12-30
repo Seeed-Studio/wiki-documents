@@ -1,5 +1,5 @@
 ---
-description: "XIAO CH32X035（WCH CH32X035G8U6 RISC-V）のピン多重化ガイド。18本のデジタル入出力、17本のPWM出力、10チャンネルのADC、ハードウェアUART、I2C、SPIについて説明します。"
+description: "XIAO CH32X035（WCH CH32X035G8U6 RISC-V）のピン多重化ガイド。18個のデジタルI/O、17個のPWM出力、10個のADCチャンネル、ハードウェアUART、I2C、SPIについて説明します。"
 title: Seeed Studio XIAO CH32X035のピン多重化
 keywords:
   - Seeed Studio XIAO CH32X035
@@ -18,27 +18,27 @@ url: https://wiki.seeedstudio.com/ja/xiao_ch32x035_pin_multiplexing/
 updatedAt: '2026-12-15'
 ---
 
-# Seeed Studio XIAO CH32X035 のピン多重化
+# Seeed Studio XIAO CH32X035のピン多重化
 
 <div style={{textAlign: 'center'}}>
   <img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-hero.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:600, maxWidth:'100%', height:'auto'}}/>
 </div>
 
-Seeed Studio XIAO CH32X035 は、デジタルおよびアナログピン、オンボード LED、ハードウェア UART、I²C、SPI インターフェースを備えています。このガイドでは、実践的な例を通してこれらのインターフェースの使い方を説明します。
+Seeed Studio XIAO CH32X035には、デジタルピンとアナログピン、オンボードLED、ハードウェアUART、I²C、SPIインターフェースが搭載されています。このガイドでは、実例を通してこれらのインターフェースの使い方を説明します。
 
 ## ハードウェアの概要
 
-### XIAO CH32X035 の表面
+### XIAO CH32X035の表面
 
 <div style={{textAlign:'center'}}><a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-front.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-front.png" alt="XIAO CH32X035 front pinout" loading="lazy" style={{width:1000,maxWidth:'100%',height:'auto'}}/></a></div>
 
-### XIAO CH32X035 の裏面
+### XIAO CH32X035の裏面
 
 <div style={{textAlign:'center'}}><a href="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-back.png" target="_blank" rel="noopener noreferrer"><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/getting-started/gs-00-pinout-back.png" alt="XIAO CH32X035 back pinout" loading="lazy" style={{width:1000,maxWidth:'100%',height:'auto'}}/></a></div>
 
 ## デジタル
 
-Seeed Studio XIAO CH32X035 は、D0 から D10 までのデジタル入出力を備えています。これらの例では、D0 を使って Grove LED を点滅させ、D1 を使って Expansion Base for XIAO の USER ボタンの状態を読み取ります。
+Seeed Studio XIAO CH32X035は、D0からD10までのデジタルI/Oを備えています。これらの例では、D0を使ってGrove LEDを点滅させ、D1を使ってExpansion Base for XIAOのUSERボタンの状態を読み取ります。
 
 ### ハードウェアの準備
 
@@ -50,16 +50,15 @@ Seeed Studio XIAO CH32X035 は、D0 から D10 までのデジタル入出力を
   </table>
 </div>
 
-- Seeed Studio XIAO CH32X035 を Grove Base for XIAO に取り付けます。
-- Grove LED を **A0/D0** に接続します。
+- Seeed Studio XIAO CH32X035をGrove Base for XIAOに取り付けます。
+- Grove LEDを**A0/D0**に接続します。
 
-<div style={{textAlign:'center'}}>{/* Image: grove-led-wiring.png. Grove LED connected to the A0/D0 Grove socket. */}</div>
 
 ### ソフトウェアの実装
 
-次のスケッチを使って、D0 に接続した Grove LED を点滅させます。
+次のスケッチを使用して、D0に接続したGrove LEDを点滅させます。
 
-**ステップ 1.** スケッチを Arduino IDE にコピーします。
+**ステップ1.** スケッチをArduino IDEにコピーします。
 
 ```cpp
 void setup() {
@@ -74,11 +73,10 @@ void loop() {
 }
 ```
 
-**ステップ 2.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R でアップロードモードに入る](/ja/xiao-ch32x035-getting-started#R-ボタンでアップロード)を参照してください。
+**ステップ2.** **R**を押しながらUSB-Cを接続して電源を入れるか、この機能に対応したスケッチの実行中に**R**を約2秒間押し続けます。**XIAO035BOOT**が表示されたら、Arduino IDEで**Upload**をクリックします。[Rボタンでアップロードモードに入る](/ja/xiao-ch32x035-getting-started#Rボタンでアップロード)を参照してください。
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
-外部 LED が約 500 ミリ秒間点灯し、約 500 ミリ秒間消灯します。
+外部LEDが約500ミリ秒間点灯し、約500ミリ秒間消灯します。
 
 <div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/pin-multiplexing/pm-01-grove-led-blink.gif" alt="Grove LED blinking" style={{width:480, height:'auto'}}/></div>
 
@@ -92,15 +90,14 @@ void loop() {
   </table>
 </div>
 
-Seeed Studio XIAO CH32X035 を Seeed Studio Expansion Base for XIAO に取り付けます。アクティブローの **USER** ボタンは D1 に接続されています。
+Seeed Studio XIAO CH32X035をSeeed Studio Expansion Base for XIAOに取り付けます。アクティブローの**USER**ボタンはD1に接続されています。
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-user-button.png. XIAO mounted on the Expansion Base for XIAO with the USER button and XIAO green LED labeled. */}</div>
 
 ### ソフトウェアの実装
 
-次のスケッチを使って、ベースの D1 に接続された USER ボタンの状態を読み取ります。
+次のスケッチを使用して、D1に接続されたベースのUSERボタンの状態を読み取ります。
 
-**ステップ 1.** スケッチを Arduino IDE にコピーします。
+**ステップ1.** スケッチをArduino IDEにコピーします。
 
 ```cpp
 constexpr unsigned long debounceMs = 25;
@@ -133,17 +130,16 @@ void loop() {
 }
 ```
 
-**ステップ 2.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R でアップロードモードに入る](/ja/xiao-ch32x035-getting-started#R-ボタンでアップロード)を参照してください。
+**ステップ2.** **R**を押しながらUSB-Cを接続して電源を入れるか、この機能に対応したスケッチの実行中に**R**を約2秒間押し続けます。**XIAO035BOOT**が表示されたら、Arduino IDEで**Upload**をクリックします。[Rボタンでアップロードモードに入る](/ja/xiao-ch32x035-getting-started#Rボタンでアップロード)を参照してください。
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
-Expansion Base for XIAO の **USER** ボタンを押し続けると、XIAO の緑色のユーザー LED が点灯します。ボタンを離すと LED が消灯します。
+Expansion Base for XIAOの**USER**ボタンを押し続けると、XIAOの緑色のユーザーLEDが点灯します。ボタンを離すとLEDが消灯します。
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-user-button-result.png. Green user LED lit while the Expansion Base for XIAO USER button is held. */}</div> -->
+-->
 
-## デジタルピンを PWM として使用
+## デジタルピンをPWMとして使用
 
-Seeed Studio Expansion Base for XIAO には、D3 に接続されたブザーがあります。USER ボタンを押すと音が鳴ります。
+Seeed Studio Expansion Base for XIAOには、D3にブザーが接続されています。USERボタンを押すと音が鳴ります。
 
 ### ハードウェアの準備
 
@@ -155,16 +151,15 @@ Seeed Studio Expansion Base for XIAO には、D3 に接続されたブザーが�
   </table>
 </div>
 
-Seeed Studio XIAO CH32X035 を Seeed Studio Expansion Base for XIAO に取り付けます。**USER** ボタンは D1 を、パッシブブザーは D3 を使用します。
+Seeed Studio XIAO CH32X035をSeeed Studio Expansion Base for XIAOに取り付けます。**USER**ボタンはD1を使用し、パッシブブザーはD3を使用します。
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-buzzer-location.png. Expansion Base for XIAO USER button and onboard buzzer locations. */}</div>
 
 ### ソフトウェアの実装
 
-**ステップ 1.** スケッチを Arduino IDE にコピーします。
+**ステップ1.** スケッチをArduino IDEにコピーします。
 
 <details>
-<summary>Arduino スケッチ</summary>
+<summary>Arduinoスケッチ</summary>
 
 ```cpp
 constexpr unsigned int buzzerHz = 2700;
@@ -209,23 +204,21 @@ void loop() {
 
 </details>
 
-**ステップ 2.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R でアップロードモードに入る](/ja/xiao-ch32x035-getting-started#r-ボタンでアップロード)を参照してください。
+**ステップ2.** **R**を押しながらUSB-Cを接続して電源を入れるか、この機能に対応したスケッチの実行中に**R**を約2秒間押し続けます。**XIAO035BOOT**が表示されたら、Arduino IDEで**Upload**をクリックします。[Rボタンでアップロードモードに入る](/ja/xiao-ch32x035-getting-started#Rボタンでアップロード)を参照してください。
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
-**USER** を繰り返し押して離します。ボタンを押している間はブザーが鳴り、離すと止まります。
+**USER**を繰り返し押して離します。ボタンを押している間はブザーが鳴り、離すと止まります。
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-buzzer-result.gif. Show the USER button being pressed and released. */}</div>
 
 ## アナログ
 
-Seeed Studio XIAO CH32X035 は、外部アナログ入力用に A0 から A3 を備えています。この例では A0 を読み取り、12 ビットの ADC 値をシリアルモニターに出力します。
+Seeed Studio XIAO CH32X035は、外部アナログ入力用にA0からA3を備えています。この例ではA0を読み取り、12ビットのADC値をシリアルモニターに出力します。
 
 ### ハードウェアの準備
 
 <div class="table-center">
   <table align="center">
-    <tr><th>Seeed Studio XIAO CH32X035</th><th>Grove Base for XIAO</th><th>Grove Rotary Angle Sensor</th></tr>
+    <tr><th>Seeed Studio XIAO CH32X035</th><th>Grove Base for XIAO</th><th>Grove 回転角度センサー</th></tr>
     <tr><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/xiao-ch32x035-product-card.jpg" alt="Seeed Studio XIAO CH32X035" style={{width:'auto', height:180, maxWidth:'100%', objectFit:'contain'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Grove-Shield-for-Seeeduino-XIAO/img/xiao_-Preview-25.png" alt="Grove Base for XIAO" style={{width:250, height:'auto'}}/></div></td><td><div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/Grove-Rotary_Angle_Sensor/img/rotary.jpg" alt="Grove Rotary Angle Sensor" style={{width:250, height:'auto'}}/></div></td></tr>
     <tr><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Shield-for-Seeeduino-XIAO-p-4621.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong></a></div></td><td><div class="get_one_now_container" style={{textAlign:'center'}}><a class="get_one_now_item" href="https://www.seeedstudio.com/Grove-Rotary-Angle-Sensor.html" target="_blank"><strong><span><font color={'FFFFFF'} size={"4"}> 今すぐ入手 🖱️</font></span></strong></a></div></td></tr>
   </table>
@@ -234,7 +227,6 @@ Seeed Studio XIAO CH32X035 は、外部アナログ入力用に A0 から A3 を
 - Seeed Studio XIAO CH32X035 を Grove Base for XIAO に取り付けます。
 - 回転角度センサーを **A0/D0** に接続します。
 
-<div style={{textAlign:'center'}}>{/* Image: rotary-a0-wiring.png. Rotary angle sensor plugged into the A0/D0 Grove socket. */}</div>
 
 ### ソフトウェアの実装
 
@@ -253,11 +245,10 @@ void loop() {
 }
 ```
 
-**ステップ 2.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R でアップロードモードに入る](/ja/xiao-ch32x035-getting-started#r-ボタンでアップロード)を参照してください。
+**ステップ 2.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R ボタンでアップロードモードに入る](/ja/xiao-ch32x035-getting-started#R-ボタンでアップロード)を参照してください。
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
-**次に、**シリアルモニターを **115200** で開きます。
+**次に、** **115200** でシリアルモニターを開きます。
 
 ノブを回し、12 ビットの生の読み取り値が変化することを確認します。ノブを回すと、読み取り値は **0～4095** の範囲で変化します。
 
@@ -265,7 +256,7 @@ void loop() {
 
 ## UART
 
-`Serial` を使用して、USB シリアルモニターで出力を確認します。`Serial1` は **D6/TX** と **D7/RX** の USART1 を使用します。
+USB シリアルモニターで出力を確認するには `Serial` を使用します。`Serial1` は **D6/TX** と **D7/RX** の USART1 を使用します。
 
 ### ハードウェアの準備
 
@@ -281,9 +272,7 @@ void loop() {
   </table>
 </div>
 
-<div style={{textAlign:'center'}}>{/* Image: uart-receive-connections.png. Center a pin-to-pin diagram showing adapter TX to D7/RX, adapter RX to D6/TX, and GND to GND. */}</div>
 
-<div style={{textAlign:'center'}}>{/* Image: uart-receive-wiring.png. Adapter TX to D7/RX, adapter RX to D6/TX, and GND to GND, with VCC disconnected and the XIAO powered over USB-C. */}</div>
 
 ### ソフトウェアの実装
 
@@ -321,9 +310,8 @@ void loop() {
 }
 ```
 
-**ステップ 2.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R でアップロードモードに入る](/ja/xiao-ch32x035-getting-started#r-ボタンでアップロード)を参照してください。
+**ステップ 2.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R ボタンでアップロードモードに入る](/ja/xiao-ch32x035-getting-started#R-ボタンでアップロード)を参照してください。
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
 **ステップ 3.** まず USB-C 経由で XIAO に電源を供給し、次に USB-UART アダプターをコンピューターに接続します。
 
@@ -335,11 +323,10 @@ Arduino のシリアルモニターに、USB-UART アダプターから送信さ
 
 USB CDC が有効な場合、スケッチが実行されて `Serial.begin(...)` が呼び出されると、XIAO は USB シリアルポート（Windows では COM ポート）として表示されます。**Serial Monitor** で出力を確認するには、Arduino IDE でそのポートを選択します。
 
-**注意：USB シリアルポートはアップロードポートとして使用できません。** スケッチをアップロードするには、[R ボタンを使ったアップロード手順](/ja/xiao-ch32x035-getting-started#r-ボタンでアップロード)に従ってください。
+**注意：USB シリアルポートはアップロードポートとして使用できません。** スケッチをアップロードするには、[R ボタンを使ったアップロード手順](/ja/xiao-ch32x035-getting-started#R-ボタンでアップロード)に従ってください。
 
 :::
 
-<div style={{textAlign:'center'}}>{/* Image: uart-receive-result.png. Adapter terminal sending CH32 hello and XIAO Serial Monitor showing the received line. */}</div>
 
 ## I²C
 
@@ -357,7 +344,6 @@ USB CDC が有効な場合、スケッチが実行されて `Serial.begin(...)` 
 
 Seeed Studio XIAO CH32X035 を Seeed Studio Expansion Base for XIAO に取り付けます。OLED と PCF8563 は同じ I²C バスを共有します。
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-rtc-wiring.png. Center a photo of the Seeed Studio XIAO CH32X035 mounted on the expansion base. */}</div>
 
 ### ソフトウェアの実装
 
@@ -367,7 +353,6 @@ Seeed Studio XIAO CH32X035 を Seeed Studio Expansion Base for XIAO に取り付
 
 - **U8g2**
 
-<div style={{textAlign:'center'}}>{/* Image: arduino-library-manager-u8g2.png. Show the U8g2 entry in Arduino IDE Library Manager. */}</div>
 
 以下のリンクから最新リリースの ZIP をダウンロードすることもできます。Arduino IDE で **Sketch > Include Library > Add .ZIP Library...** を選択し、ダウンロードした ZIP を選びます。
 
@@ -395,19 +380,19 @@ void setup() {
 void loop() {}
 ```
 
-**ステップ 3.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R でアップロードモードに入る](/ja/xiao-ch32x035-getting-started#R-ボタンでアップロード)を参照してください。
+**ステップ 3.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R ボタンでアップロードモードに入る](/ja/xiao-ch32x035-getting-started#R-ボタンでアップロード)を参照してください。
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
 画面に `CH32 hello world` が正しい向きで 1 行に表示されます。
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-oled-result.png. OLED showing CH32 hello world in the correct orientation. */}</div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/pin-multiplexing/pm-03-oled-hello-world.jpg" alt="OLED displaying CH32 hello world on one line" style={{width:380, maxWidth:'100%', height:'auto'}}/></div>
+
 
 #### OLED に RTC の時刻を表示する
 
-**ステップ 1.** Arduino IDE の **Library Manager** で最新の **U8g2** をインストールし、**Sketch > Include Library > Add .ZIP Library...** を使用して、以下の ZIP から **PCF8563** をインストールします。
+**ステップ 1.** Arduino IDE の **Library Manager** で最新版の **U8g2** をインストールし、次に **Sketch > Include Library > Add .ZIP Library...** を使用して、以下の ZIP から **PCF8563** をインストールします。
 
-[Arduino ライブラリのインストールガイド](https://wiki.seeedstudio.com/ja/How_to_install_Arduino_Library/)に従って、ZIP から U8g2 をインストールすることもできます。
+[Arduino ライブラリのインストールガイド](https://wiki.seeedstudio.com/ja/How_to_install_Arduino_Library/)に従って、U8g2 を ZIP からインストールすることもできます。
 
 <div class="github_container" style={{textAlign: 'center'}}>
     <a class="github_item" href="https://github.com/olikraus/u8g2/tags" target="_blank">
@@ -459,16 +444,16 @@ void loop() {
 
 **ステップ 3.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R でアップロードモードに入る](/ja/xiao-ch32x035-getting-started#R-ボタンでアップロード)を参照してください。
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
 - **1 行目：** `CH32 hello world`。
 - **2 行目：** RTC の時刻は `12:00:00` から始まり、1 秒ごとに進みます。
+
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/pin-multiplexing/pm-04-oled-rtc-time.jpg" alt="OLED showing CH32 hello world and the RTC time" style={{width:380, maxWidth:'100%', height:'auto'}}/></div>
 
 :::note 開始時刻
 開始時刻を変更するには、`setHour()`、`setMinut()`、`setSecond()` を編集します。スケッチは起動するたびに開始時刻を設定します。
 :::
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-rtc-result.png. OLED retaining CH32 hello world with HH:MM:SS underneath. */}</div>
 
 ## SPI
 
@@ -488,15 +473,12 @@ Expansion Base for XIAO の microSD スロットは、XIAO の SPI バスを使�
 - FAT16 または FAT32 の microSD カードを挿入します。この例は **8 GB の FAT32** カードでテストされています。
 - スロットは **D2/CS**、**D8/SCK**、**D9/MISO**、**D10/MOSI** を使用します。
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-microsd-slot.png. Back of the Expansion Base for XIAO with the microSD slot and insertion orientation visible. */}</div>
 
 ### ソフトウェアの実装
 
-**ステップ 1.** Arduino IDE の **Library Manager** で、Bill Greiman による最新の **SdFat** と **U8g2** をインストールします。
+**ステップ 1.** Arduino IDE の **Library Manager** で、Bill Greiman による **SdFat** と **U8g2** の最新版をインストールします。
 
-<div style={{textAlign:'center'}}>{/* Image: arduino-library-manager-sdfat.png. Show the SdFat entry by Bill Greiman. */}</div>
 
-<div style={{textAlign:'center'}}>{/* Image: arduino-library-manager-u8g2.png. Show the U8g2 entry. */}</div>
 
 以下の ZIP ファイルをダウンロードし、Arduino IDE の **Sketch > Include Library > Add .ZIP Library...** を使用してインストールすることもできます。
 
@@ -581,9 +563,8 @@ void loop() {
 
 </details>
 
-**ステップ 3.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R ボタンで書き込みモードに入る](/ja/xiao-ch32x035-getting-started#R-ボタンで書き込み)を参照してください。
+**ステップ 3.** **R** を押しながら USB-C を接続して電源を入れるか、この機能に対応したスケッチの実行中に **R** を約 2 秒間押し続けます。**XIAO035BOOT** が表示されたら、Arduino IDE で **Upload** をクリックします。[R でアップロードモードに入る](/ja/xiao-ch32x035-getting-started#R-ボタンでアップロード)を参照してください。
 
-<div style={{textAlign:'center'}}>{/* Image: xiao-ch32x035-uf2-upload.gif. Show R held during power-on, the XIAO035BOOT drive appearing, and the Arduino IDE Upload button. */}</div>
 
 **次に、**シリアルモニターを **115200** で開きます。
 
@@ -591,11 +572,12 @@ void loop() {
 - **シリアルモニター：** microSD の読み書き：成功。
 - **ファイルが存在する場合：** スケッチはファイルが存在することを表示し、既存のファイルを保持します。
 
-<div style={{textAlign:'center'}}>{/* Image: expansion-microsd-result.png. OLED showing microSD R/W, CH32-01.TXT, and PASS. */}</div>
+<div style={{textAlign:'center'}}><img src="https://files.seeedstudio.com/wiki/XIAO-CH32X035/pin-multiplexing/pm-05-microsd-result.jpg" alt="Successful microSD read/write test showing PASS" style={{width:380, maxWidth:'100%', height:'auto'}}/></div>
+
 
 ## 技術サポートと製品に関するディスカッション
 
-弊社製品をお選びいただきありがとうございます。製品をできるだけスムーズにご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のお問い合わせ窓口をご用意しています。
+弊社製品をお選びいただきありがとうございます。製品を快適にご利用いただけるよう、さまざまなサポートを提供しています。お客様のご希望やニーズに合わせて、複数のコミュニケーションチャネルをご用意しています。
 
 <div class="button_tech_support_container">
 <a href="https://forum.seeedstudio.com/" class="button_forum"></a>
