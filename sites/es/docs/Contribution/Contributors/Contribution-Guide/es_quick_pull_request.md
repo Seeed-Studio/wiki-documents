@@ -1,52 +1,52 @@
 ---
-description: Cómo Hacer - Rápido y Simplificado
-title: Pull Request Rápido
+description: Guía rápida y simplificada
+title: Solicitud de incorporación rápida
 keywords:
-  - Community
-  - Projects
+  - Comunidad
+  - Proyectos
 image: https://files.seeedstudio.com/wiki/wiki-platform/S-tempor.png
 slug: /quick_pull_request
 last_update:
   date: 09/01/2024
   author: Matthew
-createdAt: '2025-09-03'
-updatedAt: '2025-09-03'
+createdAt: '2024-08-27'
+updatedAt: '2024-09-01'
 url: https://wiki.seeedstudio.com/es/quick_pull_request/
 ---
 
 ### ¡Gracias por considerar contribuir a nuestros archivos de seeed-studio!
 
-Este proceso de contribución simplificado, es para poder hacer PR de archivos rápidamente (no necesitas desplegar sitios web localmente). Si quieres verificar los cambios o la página agregada localmente, puedes hacer clic [aquí](/es/full_steps_pull_request).
+Este proceso de contribución simplificado permite enviar archivos rápidamente mediante una solicitud de incorporación, sin necesidad de desplegar sitios web localmente. Si deseas comprobar los cambios o la página añadida localmente, haz clic [aquí](/es/full_steps_pull_request).
 
 
 ## Código TODO EN UNO
 
-Imagina que solo agregas archivos md e imágenes:
+Imagina que solo añades archivos Markdown e imágenes:
 
-1. Por favor visita el [Repositorio de Github de la Plataforma Wiki de Seeed Studio](https://github.com/Seeed-Studio/wiki-documents/tree/docusaurus-version) y luego haz `fork` del repositorio 'wiki-documents' como tuyo.
+1. Visita el [repositorio de GitHub de la plataforma Wiki de Seeed Studio](https://github.com/Seeed-Studio/wiki-documents/tree/docusaurus-version) y crea tu propia bifurcación (`fork`) del repositorio 'wiki-documents'.
 
-2. Copia todo el código de una vez y ejecuta los comandos (recuerda reemplazar `{your repo}` con tu repositorio forkeado):
+2. Copia todo el código de una vez y ejecuta los comandos (recuerda sustituir `{your repo}` por tu repositorio bifurcado):
 
 :::tip
 Por ejemplo, si mi nombre de usuario de GitHub es `MatthewJeffson`, mi primer comando es: `git clone --no-checkout --depth 1 https://github.com/MatthewJeffson/wiki-documents.git`
 :::
 
 ```bash
-git clone --no-checkout --depth 1 https://github.com/{your repo}}/wiki-documents.git
+git clone --no-checkout --depth 1 https://github.com/YOUR_GITHUB_USERNAME/wiki-documents.git
 cd wiki-documents
 git sparse-checkout init --cone
-git sparse-checkout set sidebars.js docs 
+git sparse-checkout set sites/en Contributor_Files
 git switch docusaurus-version
 git pull origin docusaurus-version
 ```
 
-Habrá una carpeta llamada "wiki-documents" en tu PC.
+Aparecerá una carpeta llamada "wiki-documents" en tu PC.
 
-2. Almacena todos los archivos (Los archivos markdown e imágenes) en la carpeta "Contributor_Files":
+2. Guarda todos los archivos (los archivos Markdown y las imágenes) en la carpeta "Contributor_Files":
 
 <p style={{textAlign: 'center'}}><img src="http://files.seeedstudio.com/wiki/wiki-platform/contributor/files_stored.png" alt="pir" width={800} height="auto" /></p>
 
-3. Sube todos los archivos a GitHub, ejecutando estos comandos:
+3. Sube todos los archivos a GitHub ejecutando estos comandos:
 
 ```
 git add .
@@ -54,47 +54,47 @@ git commit -m "Add new document"
 git push origin docusaurus-version
 ```
 
-4. Haz clic en "Pull Request" en tu repositorio lateral y todo está hecho.
+4. Haz clic en "Pull Request" en tu repositorio y habrás terminado.
 
-<strong><font color={'8DC215'} size={"5"}>¡Hecho!</font></strong>
+<strong><font color={'8DC215'} size={"5"}>¡Listo!</font></strong>
 
-## Introducción PASO A PASO con Auto-Verificación
+## Introducción PASO A PASO con comprobación automática
 
-Aquí está la introducción para lo anterior, y presentando códigos de Auto-verificación.
+A continuación se explica el proceso anterior y se presentan los comandos de comprobación automática.
 
-1. Primero, clona el repositorio usando el siguiente comando:
+1. Primero, clona el repositorio con el siguiente comando:
 
    ```
    git clone --no-checkout --depth 1 https://github.com/Seeed-Studio/wiki-documents.git
    ```
 
-   Aquí, usamos dos opciones:
-   - `--no-checkout`: Clona el repositorio sin hacer checkout de ningún archivo, solo obteniendo los metadatos del repositorio. Esto acelera el proceso de clonado.
-   - `--depth 1`: Clona solo el último commit de archivos y metadatos, sin obtener todo el historial. Esto reduce aún más la cantidad de datos descargados.
+   Aquí utilizamos dos opciones:
+   - `--no-checkout`: Clona el repositorio sin extraer ningún archivo, obteniendo únicamente los metadatos del repositorio. Esto acelera el proceso de clonación.
+   - `--depth 1`: Clona únicamente la confirmación más reciente de los archivos y metadatos, sin obtener todo el historial. Esto reduce aún más la cantidad de datos descargados.
 
-2. Después de clonar, navega al directorio del repositorio:
+2. Después de clonar, accede al directorio del repositorio:
 
    ```
    cd wiki-documents
    ```
 
-3. A continuación, habilita la función de sparse checkout de Git:
+3. A continuación, activa la función de extracción selectiva de Git:
 
    ```
    git sparse-checkout init --cone
    ```
 
-   Sparse checkout permite hacer checkout solo de un subconjunto de archivos en el repositorio, en lugar de todo el repositorio. La opción `--cone` habilita el modo cono, que soporta coincidencia de rutas más flexible.
+   La extracción selectiva permite extraer solo un subconjunto de archivos del repositorio, en lugar del repositorio completo. La opción `--cone` activa el modo de cono, que admite una coincidencia de rutas más flexible.
 
-4. Luego, configura las reglas de sparse checkout:
+4. Después, configura las reglas de extracción selectiva:
 
    ```
-   git sparse-checkout set sidebars.js docs
+   git sparse-checkout set sites/en Contributor_Files
    ```
 
-   Este comando le dice a Git que haga checkout solo del archivo `sidebars.js` y del directorio `docs`. `sidebars.js` es el archivo de configuración de Docusaurus, y el directorio `docs` contiene todos los documentos Markdown.
+   Este comando extrae el directorio del sitio Wiki en inglés (`sites/en/`), incluidos sus archivos de documentación y `sidebars.js`, así como el directorio `Contributor_Files/` del nivel raíz, utilizado para guardar los nuevos archivos de contribución.
 
-5. Después de configurar las reglas de sparse checkout, asegúrate de cambiar a la rama `docusaurus-version`:
+5. Después de configurar las reglas de extracción selectiva, asegúrate de cambiar a la rama `docusaurus-version`:
 
    ```
    git switch docusaurus-version
@@ -102,34 +102,34 @@ Aquí está la introducción para lo anterior, y presentando códigos de Auto-ve
 
    Este paso es necesario porque la documentación se desarrolla y mantiene en esta rama.
 
-6. Después de cambiar a la rama objetivo, obtén los archivos y directorios configurados:
+6. Después de cambiar a la rama de destino, descarga los archivos y directorios configurados:
 
    ```
    git pull origin docusaurus-version
    ```
 
-   Este comando obtiene la última versión de `sidebars.js` y `docs` de la rama `docusaurus-version` del repositorio remoto.
+   Este comando descarga la versión más reciente de `sites/en/` y `Contributor_Files/` desde la rama `docusaurus-version` del repositorio remoto.
 
-7. Ahora, los contribuyentes pueden agregar nuevos archivos Markdown en el directorio `docs` y modificar el archivo `sidebars.js` para agregar las rutas de los nuevos documentos.
+7. Ahora, los colaboradores pueden colocar los nuevos archivos Markdown y sus imágenes relacionadas en la carpeta `Contributor_Files` del nivel raíz. Este flujo de contribución rápida no requiere modificar `sidebars.js` ni colocar archivos directamente en `sites/en/docs/`.
 
-8. Después de agregar nuevos documentos, usa la herramienta Lint Markdown para verificar la sintaxis de los nuevos archivos:
+8. Después de añadir nuevos documentos, utiliza la herramienta Lint Markdown para comprobar la sintaxis de los nuevos archivos:
 
    ```
    npm install -g @lint-md/cli
-   npx @lint-md/cli docs/new-file.md
+   npx @lint-md/cli Contributor_Files/new-file.md
    ```
 
-   Si hay errores de sintaxis o violaciones de convenciones en los nuevos archivos, Lint Markdown proporcionará avisos. Los contribuyentes pueden hacer modificaciones basadas en los avisos hasta que no haya mensajes de error.
+   Si hay errores de sintaxis o incumplimientos de las convenciones en los nuevos archivos, Lint Markdown mostrará avisos. Los colaboradores pueden realizar modificaciones según los avisos hasta que no aparezcan mensajes de error.
 
-9. Si los contribuyentes quieren corregir automáticamente algunos errores de sintaxis comunes, pueden usar la opción `--fix`:
+9. Si los colaboradores desean corregir automáticamente algunos errores de sintaxis comunes, pueden utilizar la opción `--fix`:
 
    ```
-   npx @lint-md/cli docs/new-file.md --fix
+   npx @lint-md/cli Contributor_Files/new-file.md --fix
    ```
 
-   Este comando corregirá automáticamente algunos problemas de formato comunes, como espacios faltantes entre texto chino e inglés, uso incorrecto de puntos suspensivos, etc.
+   Este comando corregirá automáticamente algunos problemas de formato comunes, como la falta de espacios entre texto chino e inglés, el uso incorrecto de puntos suspensivos, etc.
 
-10. Finalmente, después de completar todas las modificaciones, los contribuyentes pueden hacer commit de los cambios y subirlos al repositorio remoto:
+10. Por último, después de completar todas las modificaciones, los colaboradores pueden confirmar los cambios y subirlos al repositorio remoto:
 
     ```
     git add .
@@ -137,8 +137,8 @@ Aquí está la introducción para lo anterior, y presentando códigos de Auto-ve
     git push origin docusaurus-version
     ```
 
-    Con esto, el nuevo documento se agrega exitosamente a la rama `docusaurus-version` del repositorio remoto.
+    Con esto, el nuevo documento se habrá añadido correctamente a la rama `docusaurus-version` del repositorio remoto.
 
-Al usar la herramienta Lint Markdown en los pasos 8 y 9, podemos asegurar que los documentos recién agregados se adhieran a las convenciones, mejorando la calidad general y consistencia de la documentación.
+Al utilizar la herramienta Lint Markdown en los pasos 8 y 9, podemos garantizar que los documentos recién añadidos cumplan las convenciones, lo que mejora la calidad y la coherencia generales de la documentación.
 
-Este proceso de contribución simplificado, junto con el uso de sparse checkout y Lint Markdown, optimiza el flujo de trabajo para los contribuyentes, haciéndolo más eficiente y fácil de usar.
+Este proceso de contribución simplificado, junto con el uso de la extracción selectiva y Lint Markdown, optimiza el flujo de trabajo de los colaboradores y lo hace más eficiente y fácil de usar.
