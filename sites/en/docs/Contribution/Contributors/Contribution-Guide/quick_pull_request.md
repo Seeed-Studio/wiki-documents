@@ -32,10 +32,10 @@ For example, if my GitHub username is `MatthewJeffson`, my first command is: `gi
 :::
 
 ```bash
-git clone --no-checkout --depth 1 https://github.com/{your repo}}/wiki-documents.git
+git clone --no-checkout --depth 1 https://github.com/YOUR_GITHUB_USERNAME/wiki-documents.git
 cd wiki-documents
 git sparse-checkout init --cone
-git sparse-checkout set sidebars.js docs 
+git sparse-checkout set sites/en Contributor_Files
 git switch docusaurus-version
 git pull origin docusaurus-version
 ```
@@ -89,10 +89,10 @@ Here are the introduction for the above, and presenting Auto-check codes.
 4. Then, configure the sparse checkout rules:
 
    ```
-   git sparse-checkout set sidebars.js docs
+   git sparse-checkout set sites/en Contributor_Files
    ```
 
-   This command tells Git to check out only the `sidebars.js` file and the `docs` directory. `sidebars.js` is the Docusaurus configuration file, and the `docs` directory contains all the Markdown documents.
+   This command checks out the English Wiki site directory (`sites/en/`), including its documentation files and `sidebars.js`, as well as the root-level `Contributor_Files/` directory used to store new contribution files.
 
 5. After configuring the sparse checkout rules, ensure you switch to the `docusaurus-version` branch:
 
@@ -108,15 +108,15 @@ Here are the introduction for the above, and presenting Auto-check codes.
    git pull origin docusaurus-version
    ```
 
-   This command pulls the latest version of `sidebars.js` and `docs` from the `docusaurus-version` branch of the remote repository.
+   This command pulls the latest version of `sites/en/` and `Contributor_Files/` from the `docusaurus-version` branch of the remote repository.
 
-7. Now, contributors can add new Markdown files in the `docs` directory and modify the `sidebars.js` file to add the paths of the new documents.
+7. Now, contributors can place new Markdown files and their related images in the root-level `Contributor_Files` folder. This quick contribution workflow does not require modifying `sidebars.js` or placing files directly in `sites/en/docs/`.
 
 8. After adding new documents, use the Lint Markdown tool to check the syntax of the new files:
 
    ```
    npm install -g @lint-md/cli
-   npx @lint-md/cli docs/new-file.md
+   npx @lint-md/cli Contributor_Files/new-file.md
    ```
 
    If there are any syntax errors or violations of conventions in the new files, Lint Markdown will provide prompts. Contributors can make modifications based on the prompts until there are no error messages.
@@ -124,7 +124,7 @@ Here are the introduction for the above, and presenting Auto-check codes.
 9. If contributors want to automatically fix some common syntax errors, they can use the `--fix` option:
 
    ```
-   npx @lint-md/cli docs/new-file.md --fix
+   npx @lint-md/cli Contributor_Files/new-file.md --fix
    ```
 
    This command will automatically fix some common formatting issues, such as missing spaces between Chinese and English text, incorrect use of ellipsis, etc.
