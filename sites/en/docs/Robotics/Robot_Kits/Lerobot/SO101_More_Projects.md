@@ -21,6 +21,7 @@ url: https://wiki.seeedstudio.com/seeed_so101_more_projects/
 
 import '/src/css/rebot-wiki-style.css';
 import {So101Demos, So101Resources} from '@site/src/components/robotics/So101MoreProjects';
+import So101CommunityInvitation from '@site/src/components/robotics/So101CommunityInvitation';
 
 <div className="rebot-page soarm-guide">
 
@@ -42,5 +43,7 @@ See how the community uses the SO-101 to track moving targets, play tic-tac-toe,
 <So101Resources />
 
 </section>
+
+<So101CommunityInvitation />
 
 </div>
