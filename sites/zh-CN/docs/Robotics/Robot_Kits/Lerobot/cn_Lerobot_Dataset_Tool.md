@@ -77,7 +77,16 @@ LeRobot 提供 `convert_dataset_v21_to_v30` 转换脚本，用于把已有的 v2
     <h4>运行迁移命令</h4>
     <p className="rebot-step-label">第 2 步</p>
 
-在已安装 LeRobot 的环境中执行以下命令，将 Hub 上的 v2.1 数据集转换为 v3.0：
+[此版本的迁移脚本](https://github.com/Seeed-Projects/lerobot/blob/d490e472a5d1a207cfe0255caaaf74b6d66e4656/src/lerobot/scripts/convert_dataset_v21_to_v30.py#L525-L540)默认上传转换后的数据集。如果账号有写入权限，脚本可能在上传前删除 Hub 上的旧文件。
+
+如需先在本地检查转换结果，请将完整的 v2.1 数据集复制到新目录（例如 `./dataset-copy`）。转换过程中，脚本会替换 `--root` 指向的目录。请使用副本，另行保留原始数据，并传入 `--push-to-hub false` 以免改动远程仓库。
+
+```bash
+python -m lerobot.scripts.convert_dataset_v21_to_v30 \
+  --repo-id="HF_USER/DATASET_ID" --root="./dataset-copy" --push-to-hub false
+```
+
+如需直接迁移 Hub 上的数据集，请确认账号拥有目标仓库的写入权限，再运行以下命令。
 
 ```bash
 python -m lerobot.scripts.convert_dataset_v21_to_v30 --repo-id="HF_USER/DATASET_ID"
