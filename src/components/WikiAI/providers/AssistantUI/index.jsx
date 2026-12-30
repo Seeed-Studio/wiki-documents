@@ -9,7 +9,6 @@ import {
   useLocalRuntime,
 } from '@assistant-ui/react';
 import {isAbortError, toPublicErrorText, WikiAIRequestError} from '../../api/errors.mjs';
-import {isSafeHttpUrl} from '../../api/linkify.mjs';
 import {lastUserQuestion} from '../../api/mock.mjs';
 import {messagesForModel} from '../../api/modelMessages.mjs';
 import {streamChat} from '../../api/client.mjs';
@@ -18,12 +17,11 @@ import {consumeMockQuota, isQuotaExhausted, limitActions, normalizeQuota, should
 import {sanitizeAgentSession} from '../../api/sessionState.mjs';
 import {setDebugLiveSource} from '../../api/debugExport.mjs';
 import {commitTrackedAnswer} from '../../api/runRecord.mjs';
-import {answerContent, applyAnswerEvent, createAnswerState, safeSources} from '../../api/snapshot.mjs';
+import {answerContent, applyAnswerEvent, createAnswerState} from '../../api/snapshot.mjs';
 import {assertAgentMessage, streamWikiAgent} from '../../api/wikiAgent.mjs';
 import {officialSupportTarget} from '../../api/supportTicket.mjs';
 import wikiAiConfig from '../../config';
 import {ERROR_MESSAGE_KEYS} from '../../i18n.mjs';
-import {SourceList} from '../../components/SourceCard';
 import ThinkingButton from '../../components/ThinkingButton';
 import AgentProgress from '../../components/AgentProgress';
 import MessageActions from '../../components/MessageActions';
@@ -116,40 +114,12 @@ function Pending() {
   );
 }
 
-function listedUrlSources(content) {
-  if (!Array.isArray(content)) {
-    return [];
-  }
-  const found = [];
-  for (const item of content) {
-    if (!item || item.type !== 'source' || item.sourceType !== 'url' || !isSafeHttpUrl(item.url)) {
-      continue;
-    }
-    found.push({
-      partId: typeof item.id === 'string' ? item.id : '',
-      title: item.title,
-      url: item.url,
-    });
-  }
-  return found;
-}
-
 function SourcePart() {
-  const part = useAuiState((state) => (state.part.type === 'source' ? state.part : null));
-  const sources = useAuiState((state) => listedUrlSources(state.message && state.message.content));
-  if (!part || part.sourceType !== 'url' || !isSafeHttpUrl(part.url)) {
-    return null;
-  }
-  const first = sources[0];
-  if (first && first.partId && part.id && first.partId !== part.id) {
-    return null;
-  }
-  const listed = sources.length > 0 ? sources : [{title: part.title, url: part.url}];
-  return <SourceList sources={listed} />;
+  return null;
 }
 
-function AgentSources({data}) {
-  return <SourceList sources={safeSources(data && data.sources)} />;
+function AgentSources() {
+  return null;
 }
 
 function AssistantError() {
