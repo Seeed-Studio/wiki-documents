@@ -28,7 +28,7 @@ import Steppers from '@site/src/components/utils/Stepper';
         <th>XIAO ePaper Display Board EE04</th>
     </tr>
     <tr>
-    <td><div align="center"><img width ={300} src="https://files.seeedstudio.com/wiki/Epaper/EE04/EE04_2.jpg"/></div>
+    <td><div align="center"><img width ={300} src="https://files.seeedstudio.com/wiki/Epaper/EE04/EE04_2.jpg" alt="XIAO ePaper Display Board EE04"/></div>
     <div class="get_one_now_container" style={{textAlign: 'center'}}>
         <a class="get_one_now_item" href="https://www.seeedstudio.com/XIAO-ePaper-Display-Board-EE04-p-6560.html" target="_blank">
                 <strong><span><font color={'FFFFFF'} size={"4"}> Get One Now 🖱️</font></span></strong>
@@ -99,7 +99,7 @@ Powered by **XIAO ESP32-S3** Plus, the display board EE04 supports both **24-pin
 3. **User buttons**: KEY0 = GPIO2, KEY1 = GPIO3, KEY2 = GPIO5. All are active low with an external 10K pull-up and a 100 nF debounce capacitor; configure them as `INPUT_PULLUP` and queue presses while the panel refreshes.
 4. **Battery ADC**: read `A0` (**GPIO1**) only while `ADC_EN` (**A5 / GPIO6**) is HIGH; GPIO6 drives a TPS22916 load switch into a 10K/10K divider (ratio 2.0). On the 12-bit ADC use `(adcValue / 4095.0) * 3.3 * 2.0`.
 5. **Jumper cap**: place the jumper on the side matching the panel connector (24-pin or 50-pin). A wrong jumper setting can give a blank display or damage the panel.
-6. **Reserved onboard SPI1 bus**: the onboard SPI flash U5 (ZB25VQ32DSJG) and font chip U6 (GT30L32S4W) share the SPI1 bus on GPIO13 (`SPI1_CLK`), GPIO12 (`SPI1_MISO`), GPIO11 (`SPI1_MOSI`), GPIO39 (`SPI1_CS0`, font chip) and GPIO40 (`SPI1_CS1`, flash). Do not reuse these pins. Do not assign GPIO40/GPIO41 to I2C — the SY6974B control pins (SY_SCL/SY_SDA/SY_INT) are not connected to any XIAO GPIO in the schematic (V1.2 and V1.4).
+6. **Reserved onboard SPI1 bus**: the onboard SPI flash U5 (ZB25VQ32DSJG) and font chip U6 (GT30L32S4W) share the SPI1 bus on GPIO11 (`SPI1_CLK`), GPIO12 (`SPI1_MISO`), GPIO13 (`SPI1_MOSI`), GPIO39 (`SPI1_CS0`, font chip) and GPIO40 (`SPI1_CS1`, flash). Do not reuse these pins. Do not assign GPIO40/GPIO41 to I2C — the SY6974B control pins (SY_SCL/SY_SDA/SY_INT) are not connected to any XIAO GPIO in the schematic (V1.2 and V1.4).
 7. **Color refresh time**: a 7.3-inch Spectra 6 panel takes about 30–40 s per refresh (measured about 36.5 s). This is normal and not a hang.
 :::
 
@@ -139,9 +139,9 @@ Compile with arduino-cli before giving me the final code.
 | D12 | GPIO39 | Onboard font chip select (SPI1_CS0) | Reserved onboard SPI1; do not reuse |
 | D13 | GPIO40 | Onboard SPI flash select (SPI1_CS1) | Reserved onboard SPI1; do not reuse |
 | D16 | GPIO10 | Panel data/command (EDP_DC) | |
-| D17 | GPIO13 | Onboard SPI1 clock (SPI1_CLK) | Shared by U5 flash and U6 font chip; do not reuse |
+| D17 | GPIO13 | Onboard SPI1 MOSI (SPI1_MOSI) | Shared by U5 flash and U6 font chip; do not reuse |
 | D18 | GPIO12 | Onboard SPI1 MISO (SPI1_MISO) | Shared by U5 flash and U6 font chip; do not reuse |
-| D19 | GPIO11 | Onboard SPI1 MOSI (SPI1_MOSI) | Shared by U5 flash and U6 font chip; do not reuse |
+| D19 | GPIO11 | Onboard SPI1 clock (SPI1_CLK) | Shared by U5 flash and U6 font chip; do not reuse |
 | EN | EN | Reset button (SW2) | Wired to the XIAO EN pin |
 
 </div>
