@@ -27,7 +27,7 @@ export function applyAnswerEvent(state, event, now) {
     return {...state, text: state.text + event.text, progress: markActivityGenerating(state.progress)};
   }
   if (event.type === 'reset') {
-    return {...state, text: ''};
+    return {...state, text: '', sources: []};
   }
   if (event.type === 'queue') {
     const position = event.position;
